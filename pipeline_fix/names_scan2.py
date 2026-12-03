@@ -120,6 +120,6 @@ if __name__ == "__main__":
     print(f"{'book':26} {'major':8} {'n':>5} {'minor':8} {'n':>5} {'jac':>4}")
     for r in rows:
         print(f"{r['book'][:26]:26} {r['major']:8} {r['n_major']:5} {r['minor']:8} {r['n_minor']:5} {r['jac']:4}")
-    json.dump(rows, open("scratch/name_pairs2.json", "w", encoding="utf-8"),
+    json.dump(rows, open("work/scratch/name_pairs2.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("total", len(rows))

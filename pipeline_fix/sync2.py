@@ -68,7 +68,7 @@ from xml.etree import ElementTree as ET
 ROOT = "E:/Translate"
 OUT_EPUB_DIR = os.path.join(ROOT, "out")
 REPORT = os.path.join(ROOT, "pipeline_fix", "sync_report2.txt")
-BACKUP = os.path.join(ROOT, "_bak", "work_prewrite_20261029")
+BACKUP = os.path.join(ROOT, "work", "_bak", "work_prewrite_20261029")
 NS = "{http://www.idpf.org/2007/opf}"
 
 ITAL_OPEN = "\u27e6i\u27e7"

@@ -27,8 +27,8 @@ def batches(items, n=8):
 
 
 def main():
-    rows = json.load(open("scratch/name_cands2.json", encoding="utf-8"))
-    out_path = "scratch/name_verdicts2.json"
+    rows = json.load(open("work/scratch/name_cands2.json", encoding="utf-8"))
+    out_path = "work/scratch/name_verdicts2.json"
     done = {}
     if os.path.exists(out_path):
         for r in json.load(open(out_path, encoding="utf-8")):

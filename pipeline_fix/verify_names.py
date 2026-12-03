@@ -94,7 +94,7 @@ def evidence(pairs: list[tuple[str, str]], root: str) -> dict:
 
 def main():
     roots = book_roots()
-    data = json.load(open("scratch/audit/name_verdicts.json", encoding="utf-8"))
+    data = json.load(open("work/scratch/audit/name_verdicts.json", encoding="utf-8"))
     report = {}
     for book, rows in data.items():
         same = [(r["major"], r["minor"]) for r in rows if r["verdict"] == "same"]
@@ -109,7 +109,7 @@ def main():
         report[book] = {"root": root,
                         "pairs": [{"major": a, "minor": b, **ev[(a, b)]}
                                   for a, b in same]}
-    json.dump(report, open("scratch/audit/name_verified.json", "w", encoding="utf-8"),
+    json.dump(report, open("work/scratch/audit/name_verified.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     ok = sum(1 for b in report.values() for p in b.get("pairs", []) if p.get("agree"))
     bad = sum(1 for b in report.values() for p in b.get("pairs", []) if not p.get("agree"))

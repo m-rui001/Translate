@@ -39,7 +39,7 @@ def main():
         results.append({'file': epub.name, 'works': len(books),
                         'paragraphs': sum(len(b['source']) for b in books),
                         'epub_validation': report})
-    backup = ROOT / 'scratch/audit_20261117/backup/黑暗的心（坟头草译）.epub'
+    backup = ROOT / 'work/scratch/audit_20261117/backup/黑暗的心（坟头草译）.epub'
     changed = None
     if '--with-local-backups' in sys.argv:
         assert backup.is_file(), f'Local backup required: {backup}'

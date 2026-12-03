@@ -64,6 +64,6 @@ if __name__ == "__main__":
                          "n_major": cnt[major], "n_minor": cnt[minor],
                          "ctx_major": ctx(t, major), "ctx_minor": ctx(t, minor)})
     rows.sort(key=lambda r: -(r["n_major"] + r["n_minor"]))
-    json.dump(rows, open("scratch/name_cands.json", "w", encoding="utf-8"),
+    json.dump(rows, open("work/scratch/name_cands.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("candidates", len(rows))

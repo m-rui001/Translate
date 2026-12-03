@@ -62,7 +62,7 @@ except Exception:                          # noqa: BLE001
 GUT = os.path.join(ROOT, "work", "work_gutenberg")
 PUB = os.path.join(ROOT, "work", "work_pub")
 OUT = os.path.join(ROOT, "out")
-BAK = os.path.join(ROOT, "_bak", "work_revisions_20261030")
+BAK = os.path.join(ROOT, "work", "_bak", "work_revisions_20261030")
 REPORT = os.path.join(HERE, "revisions_report.txt")
 
 # A pair this similar is the same paragraph, proofread. Below it, the difference is too large to

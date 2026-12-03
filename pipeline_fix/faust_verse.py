@@ -35,7 +35,7 @@ def paras(html):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--threads", type=int, default=12)
-    ap.add_argument("--out", default="scratch/faust_verse.json")
+    ap.add_argument("--out", default="work/scratch/faust_verse.json")
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
 

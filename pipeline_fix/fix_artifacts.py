@@ -22,7 +22,7 @@ import shutil
 import sys
 
 ROOT = "E:/Translate"
-BAK = os.path.join(ROOT, "_bak", "artifact_fix_20261030")
+BAK = os.path.join(ROOT, "work", "_bak", "artifact_fix_20261030")
 
 FIXES = [
     ("work/work_gutenberg/effi/out/c014/c02/final.txt", "登记官罗德的遗孀的遗孀三天前", "登记官罗德的遗孀三天前"),

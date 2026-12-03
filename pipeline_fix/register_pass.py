@@ -129,7 +129,7 @@ def process(path: str) -> dict:
             s = s[:a] + html.escape(new, quote=False) + s[z:]
             changed += 1
     if log:
-        with open("scratch/audit/register_log.jsonl", "a", encoding="utf-8") as fh:
+        with open("work/scratch/audit/register_log.jsonl", "a", encoding="utf-8") as fh:
             for row in log:
                 fh.write(json.dumps(row, ensure_ascii=False) + "\n")
         items[ii] = (info, s.encode("utf-8"))

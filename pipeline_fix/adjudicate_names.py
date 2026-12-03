@@ -69,7 +69,7 @@ def ask(batch):
 
 
 def main():
-    data = json.load(open("scratch/audit/name_pairs.json", encoding="utf-8"))
+    data = json.load(open("work/scratch/audit/name_pairs.json", encoding="utf-8"))
     jobs = []
     for book, pairs in data.items():
         for i in range(0, len(pairs), 8):
@@ -95,7 +95,7 @@ def main():
     with ThreadPoolExecutor(8) as ex:
         for book, out in ex.map(run, jobs):
             results.setdefault(book, []).extend(out)
-    json.dump(results, open("scratch/audit/name_verdicts.json", "w", encoding="utf-8"),
+    json.dump(results, open("work/scratch/audit/name_verdicts.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     same = sum(1 for v in results.values() for r in v if r["verdict"] == "same")
     print("pairs", sum(len(v) for v in results.values()), "same", same)

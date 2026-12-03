@@ -51,7 +51,7 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline_whale"))
 import llm                      # noqa: E402
 
 CACHE = os.path.join(ROOT, "work", "work_polish2", "reports", "review_cache")
-BACKUP = os.path.join(ROOT, "_bak", "work_reviewfix_20261030")
+BACKUP = os.path.join(ROOT, "work", "_bak", "work_reviewfix_20261030")
 REPORT = os.path.join(ROOT, "pipeline_fix", "reviewfix_report.txt")
 
 ADJUDGE_SYS = (

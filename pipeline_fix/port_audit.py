@@ -32,8 +32,8 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline_fix"))
 import sync_revisions as R   # noqa: E402
 import sync2 as S            # noqa: E402
 
-AUDIT = os.path.join(ROOT, "scratch", "audit_applied.json")
-BACKUP = os.path.join(ROOT, "_bak", "work_auditport_20261030")
+AUDIT = os.path.join(ROOT, "work", "scratch", "audit_applied.json")
+BACKUP = os.path.join(ROOT, "work", "_bak", "work_auditport_20261030")
 REPORT = os.path.join(ROOT, "pipeline_fix", "port_audit_report.txt")
 WS = re.compile(r"\s")
 

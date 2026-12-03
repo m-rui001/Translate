@@ -10,7 +10,7 @@ for f in os.listdir("out"):
 
 
 def main():
-    rows = json.load(open("scratch/name_verdicts2_stable.json", encoding="utf-8"))
+    rows = json.load(open("work/scratch/name_verdicts2_stable.json", encoding="utf-8"))
     by_book = {}
     for r in rows:
         by_book.setdefault(r["book"], []).append((r["minor"], r["major"]))

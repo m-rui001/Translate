@@ -16,6 +16,6 @@ for p in sorted(glob.glob("out/*.epub")):
         out[book].append({**r,
                           "ctx_major": N.context(t, r["major"], 24),
                           "ctx_minor": N.context(t, r["minor"], 24)})
-json.dump(out, open("scratch/audit/name_pairs.json", "w", encoding="utf-8"),
+json.dump(out, open("work/scratch/audit/name_pairs.json", "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
 print(len(out), sum(len(v) for v in out.values()))

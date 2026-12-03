@@ -67,8 +67,8 @@ def one(rec):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--inp", default="scratch/audit_full.jsonl")
-    ap.add_argument("--out", default="scratch/audit_verified.jsonl")
+    ap.add_argument("--inp", default="work/scratch/audit_full.jsonl")
+    ap.add_argument("--out", default="work/scratch/audit_verified.jsonl")
     ap.add_argument("--threads", type=int, default=24)
     a = ap.parse_args()
     recs = []

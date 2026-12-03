@@ -7,9 +7,9 @@ from adjudicate_names2 import SYSTEM, batches
 
 
 def main():
-    rows = [r for r in json.load(open("scratch/name_verdicts2.json", encoding="utf-8")) if r["same"]]
+    rows = [r for r in json.load(open("work/scratch/name_verdicts2.json", encoding="utf-8")) if r["same"]]
     cands = {(r["book"], r["major"], r["minor"]): r for r in
-             json.load(open("scratch/name_cands2.json", encoding="utf-8"))}
+             json.load(open("work/scratch/name_cands2.json", encoding="utf-8"))}
     items = []
     for r in rows:
         c = cands[(r["book"], r["major"], r["minor"])]
@@ -42,7 +42,7 @@ def main():
         if isinstance(r, Exception):
             continue
         stable += [x for x in r if x["same"]]
-    json.dump(stable, open("scratch/name_verdicts2_stable.json", "w", encoding="utf-8"),
+    json.dump(stable, open("work/scratch/name_verdicts2_stable.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("stable", len(stable), "of", len(items))
     for x in sorted(stable, key=lambda y: -y["n_major"])[:25]:

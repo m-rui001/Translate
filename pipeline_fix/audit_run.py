@@ -104,7 +104,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--threads", type=int, default=24)
-    ap.add_argument("--out", default="scratch/audit.jsonl")
+    ap.add_argument("--out", default="work/scratch/audit.jsonl")
     ap.add_argument("--book", default="")
     a = ap.parse_args()
 

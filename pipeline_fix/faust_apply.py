@@ -3,7 +3,7 @@ import json, os, re, shutil, zipfile
 from html import escape
 
 EPUB = "out/浮士德上册（坟头草译）.epub"
-verse = json.load(open("scratch/faust_verse.json", encoding="utf-8"))
+verse = json.load(open("work/scratch/faust_verse.json", encoding="utf-8"))
 by_file = {}
 for v in verse:
     by_file.setdefault(v["file"], {})[v["idx"]] = v["lines"]

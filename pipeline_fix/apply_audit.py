@@ -39,7 +39,7 @@ def apply_names(s, book):
 
 
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else "scratch/audit_verified.jsonl"
+    path = sys.argv[1] if len(sys.argv) > 1 else "work/scratch/audit_verified.jsonl"
     recs = [json.loads(l) for l in open(path, encoding="utf-8")]
     by_book = defaultdict(list)
     for r in recs:
@@ -103,7 +103,7 @@ def main():
         stats["applied"] += sum(changed.values())
         print("  %-24s %3d  %s" % (book[:24], sum(changed.values()), dict(changed)))
 
-    json.dump(report, open("scratch/audit_applied.json", "w", encoding="utf-8"),
+    json.dump(report, open("work/scratch/audit_applied.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(dict(stats))
 

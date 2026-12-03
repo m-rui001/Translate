@@ -63,8 +63,8 @@ def split(src, n=6000):
 
 
 if __name__ == "__main__":
-    srcs = {"星期一或星期二": open("scratch/audit/monday_src.txt", encoding="utf-8").read(),
-            "蓝与绿": open("scratch/audit/green_src.txt", encoding="utf-8").read()}
+    srcs = {"星期一或星期二": open("work/scratch/audit/monday_src.txt", encoding="utf-8").read(),
+            "蓝与绿": open("work/scratch/audit/green_src.txt", encoding="utf-8").read()}
     res = {}
     for k, v in srcs.items():
         parts = split(v)
@@ -75,7 +75,7 @@ if __name__ == "__main__":
             got.append(z)
             print(f"{k} {i+1}/{len(parts)} {len(p)}->{len(z)} {time.time()-t0:.0f}s", flush=True)
         res[k] = "\n\n".join(got)
-    json.dump(res, open("scratch/audit/monday_zh.json", "w", encoding="utf-8"),
+    json.dump(res, open("work/scratch/audit/monday_zh.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     for k, v in res.items():
         print(k, len(v))

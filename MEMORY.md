@@ -4051,7 +4051,8 @@ legacy（pf_*/jb_*/cent_* 等旧流程中间文件，不参与任何现行 EPUB 
   `.tmp/`（182 个临时脚本）、`scratch_lotr/`、`scratch_proust125/` 全部 untrack 并删除。
   **全部可从 git 历史取回**（`git checkout <commit> -- <path>`）。
 - 移：62 份报告 → `docs/`；源书 → `books/`；`work_*/`、`_pol/`、`_recovered_*/`、`_sync_test/` → `work/`。
-  `_bak/`、`scratch/` 因被运行中的 python 进程占用未能移动，仍在根目录（均已 ignore）。
+  `_bak/`、`scratch/` 起初因被运行中的 python 进程占用未能移动，进程退出后已补做归入 `work/`；
+  21 个脚本里的 `scratch/`、`_bak` 引用同步改为 `work/scratch/`、`work/_bak`（`scan_lost.py` 的 SKIP 名单除外）。
 - 改：128 个脚本里对 `work_*` 的引用统一改为 `work/work_*`（Path 拼接 / `os.path.join` / 相对字符串三类），
   `python -m compileall` 全绿。**注意**：`pipeline_fix/_analyze.py`、`_fix3.py` 在 HEAD 里本就是坏文件（反斜杠转义），已随调试脚本一并删除。
 - 结论：`pipeline*/` 不能整体挪进子目录——脚本用 `ROOT = Path(__file__).parents[1]`
