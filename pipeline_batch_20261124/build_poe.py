@@ -17,7 +17,7 @@ from xml.etree import ElementTree as ET
 
 stamp = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "work_batch_20261124"
+WORK = ROOT / "work" / "work_batch_20261124"
 TITLE = "黑猫：爱伦·坡短篇五则"
 OUT = ROOT / "out" / f"{TITLE}（坟头草译）.epub"
 UID = "urn:translate:poe-five-tales-20261124"

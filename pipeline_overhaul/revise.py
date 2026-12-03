@@ -59,7 +59,7 @@ def terms_for(book: str, text: str, zh_text: str) -> str:
                 rows.append(f"{k}={v}")
     elif book == "soledad":
         if _sol_g is None:
-            _sol_g = common.load_json(os.path.join(common.ROOT, "work_soledad/glossary.json"), {})
+            _sol_g = common.load_json(os.path.join(common.ROOT, "work", "work_soledad/glossary.json"), {})
         for k, v in _sol_g.items():
             if k.startswith("_"):
                 continue

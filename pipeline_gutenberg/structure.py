@@ -654,10 +654,10 @@ if __name__ == "__main__":
     import sys
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     sys.stdout.reconfigure(encoding="utf-8")
-    for name in sorted(os.listdir(os.path.join(root, "work_gutenberg", "src"))):
+    for name in sorted(os.listdir(os.path.join(root, "work", "work_gutenberg", "src"))):
         if not name.endswith(".txt"):
             continue
-        raw = open(os.path.join(root, "work_gutenberg", "src", name),
+        raw = open(os.path.join(root, "work", "work_gutenberg", "src", name),
                    encoding="utf-8", errors="replace").read()
         lines = strip_licence(raw).split("\n")
         print(f"{name[:-4]:16s} {diagnose(lines)}")

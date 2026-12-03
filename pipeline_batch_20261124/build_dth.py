@@ -18,7 +18,7 @@ from xml.etree import ElementTree as ET
 
 stamp = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "work_batch_20261124"
+WORK = ROOT / "work" / "work_batch_20261124"
 TITLE = "三半球的传说：邓萨尼短篇十二则"
 OUT = ROOT / "out" / f"{TITLE}（坟头草译）.epub"
 UID = "urn:translate:dunsany-three-hemispheres-20261124"

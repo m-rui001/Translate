@@ -21,15 +21,15 @@ import re
 import sys
 
 ROOT = "E:/Translate"
-BAK = os.path.join(ROOT, "work_polish2", "_backup_polish3")
+BAK = os.path.join(ROOT, "work", "work_polish2", "_backup_polish3")
 PATTERNS = (
-    "work_proust/out/*/*/final.txt",
-    "work_gutenberg/*/out/*/c*/final.txt",
-    "work_whale/out/*/*/final.txt",
-    "work_soledad/out/*/*/final.txt",
-    "work_camus/out/*/final.txt",
-    "work_chekhov/out/*/final.txt",
-    "work_zauberberg/out/*/*/final.txt",
+    "work/work_proust/out/*/*/final.txt",
+    "work/work_gutenberg/*/out/*/c*/final.txt",
+    "work/work_whale/out/*/*/final.txt",
+    "work/work_soledad/out/*/*/final.txt",
+    "work/work_camus/out/*/final.txt",
+    "work/work_chekhov/out/*/final.txt",
+    "work/work_zauberberg/out/*/*/final.txt",
 )
 
 
@@ -47,7 +47,7 @@ def units():
     for pat in PATTERNS:
         for f in glob.glob(os.path.join(ROOT, pat)):
             yield f
-    for f in glob.glob(os.path.join(ROOT, "work_overhaul/lotr/final/*.json")):
+    for f in glob.glob(os.path.join(ROOT, "work", "work_overhaul/lotr/final/*.json")):
         if not f.endswith(".polished.json"):
             yield f
 
@@ -96,7 +96,7 @@ def main() -> int:
     for it in sorted(flagged, key=lambda z: -z["count"])[:25]:
         print(f"  {it['count']:3d} hits  {it['file']}  e.g. {it['hits'][:3]}")
     if flagged:
-        p = os.path.join(ROOT, "work_polish2", "_shift_issues.json")
+        p = os.path.join(ROOT, "work", "work_polish2", "_shift_issues.json")
         json.dump(flagged, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"wrote {p}")
     return 0

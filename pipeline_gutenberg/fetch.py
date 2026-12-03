@@ -24,7 +24,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC = os.path.join(ROOT, "work_gutenberg", "src")
+SRC = os.path.join(ROOT, "work", "work_gutenberg", "src")
 
 URLS = [
     "https://www.gutenberg.org/cache/epub/{gid}/pg{gid}.txt",

@@ -33,7 +33,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import terms  # noqa: E402
 
-BAK = os.path.join(ROOT, "work_polish2", "_backup_polish3")
+BAK = os.path.join(ROOT, "work", "work_polish2", "_backup_polish3")
 
 # Drifts confirmed by eye against the pre-polish text. Left side is the damage, right
 # side is the glossary form.
@@ -43,11 +43,11 @@ CONFIRMED = {
 }
 
 PATTERNS = {
-    "whale": "work_whale/out/*/*/final.txt",
-    "soledad": "work_soledad/out/*/*/final.txt",
-    "camus": "work_camus/out/*/final.txt",
-    "chekhov": "work_chekhov/out/*/final.txt",
-    "zauberberg": "work_zauberberg/out/*/*/final.txt",
+    "whale": "work/work_whale/out/*/*/final.txt",
+    "soledad": "work/work_soledad/out/*/*/final.txt",
+    "camus": "work/work_camus/out/*/final.txt",
+    "chekhov": "work/work_chekhov/out/*/final.txt",
+    "zauberberg": "work/work_zauberberg/out/*/*/final.txt",
     "lotr": None,      # json book, handled separately
 }
 
@@ -64,7 +64,7 @@ def book_texts(book: str) -> list[tuple[str, str, list[str]]]:
         for f in sorted(glob.glob(os.path.join(ROOT, pat))):
             out.append((f, "txt", paras(open(f, encoding="utf-8").read())))
     elif book == "lotr":
-        for f in sorted(glob.glob(os.path.join(ROOT, "work_overhaul/lotr/final/*.json"))):
+        for f in sorted(glob.glob(os.path.join(ROOT, "work", "work_overhaul/lotr/final/*.json"))):
             if f.endswith(".polished.json"):
                 continue
             out.append((f, "json", json.load(open(f, encoding="utf-8"))["texts"]))

@@ -20,7 +20,7 @@ import sys
 from collections import Counter
 
 ROOT = "E:/Translate"
-BAK = os.path.join(ROOT, "work_polish2", "_backup_polish3")
+BAK = os.path.join(ROOT, "work", "work_polish2", "_backup_polish3")
 
 # Terms worth protecting: multi-character names that are not ordinary vocabulary.
 TERMS = {
@@ -38,9 +38,9 @@ def paras(t: str) -> list[str]:
 
 
 def units():
-    for pat in ("work_whale/out/*/*/final.txt", "work_soledad/out/*/*/final.txt"):
+    for pat in ("work/work_whale/out/*/*/final.txt", "work/work_soledad/out/*/*/final.txt"):
         for f in glob.glob(os.path.join(ROOT, pat)):
-            yield "whale" if "work_whale" in f else "soledad", f
+            yield "whale" if "work/work_whale" in f else "soledad", f
 
 
 def main() -> int:

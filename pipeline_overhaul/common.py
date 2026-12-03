@@ -16,7 +16,7 @@ import os
 import re
 
 ROOT = "E:/Translate"
-WORK = os.path.join(ROOT, "work_overhaul")
+WORK = os.path.join(ROOT, "work", "work_overhaul")
 
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
@@ -49,7 +49,7 @@ def save_json(path: str, obj) -> None:
 
 def whale_chapters() -> list[str]:
     ids = []
-    idx = load_json(os.path.join(ROOT, "work_whale/chunks/index.json"), {})
+    idx = load_json(os.path.join(ROOT, "work", "work_whale/chunks/index.json"), {})
     ids = list(idx.keys())
     order = ([c for c in ids if c in ("front_ety", "front_ext")] +
              sorted([c for c in ids if c.startswith("ch")], key=lambda x: int(x[2:])) +
@@ -59,9 +59,9 @@ def whale_chapters() -> list[str]:
 
 def build_whale() -> None:
     for cid in whale_chapters():
-        spec = load_json(os.path.join(ROOT, f"work_whale/chunks/{cid}.json"))
+        spec = load_json(os.path.join(ROOT, f"work/work_whale/chunks/{cid}.json"))
         blocks = [b for c in spec["chunks"] for b in c]
-        md = os.path.join(ROOT, f"work_whale/out/{cid}/chapter.md")
+        md = os.path.join(ROOT, f"work/work_whale/out/{cid}/chapter.md")
         if not os.path.exists(md):
             print("  skip (no chapter.md)", cid)
             continue
@@ -85,16 +85,16 @@ def build_whale() -> None:
 # ────────────────────────────────────────────── soledad
 
 def soledad_chapters() -> list[str]:
-    d = os.path.join(ROOT, "work_soledad/src")
+    d = os.path.join(ROOT, "work", "work_soledad/src")
     return sorted(os.path.splitext(f)[0] for f in os.listdir(d)
                   if f.startswith("capitulo") and f.endswith(".json"))
 
 
 def build_soledad() -> None:
     for cid in soledad_chapters():
-        spec = load_json(os.path.join(ROOT, f"work_soledad/src/{cid}.json"))
+        spec = load_json(os.path.join(ROOT, f"work/work_soledad/src/{cid}.json"))
         blocks = spec["blocks"]
-        md = os.path.join(ROOT, f"work_soledad/out/{cid}/chapter.md")
+        md = os.path.join(ROOT, f"work/work_soledad/out/{cid}/chapter.md")
         if not os.path.exists(md):
             print("  skip", cid)
             continue

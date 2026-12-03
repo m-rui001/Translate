@@ -85,13 +85,13 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     # source of truth first: the JSON the assembler reads, then the finished books
     targets: list[tuple[str, list[str]]] = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "work_*", "**", "*.json"), recursive=True)):
+    for f in sorted(glob.glob(os.path.join(ROOT, "work", "work_*", "**", "*.json"), recursive=True)):
         if f.endswith(".polished.json") or "_backup" in f or "_pre_writeback" in f:
             continue
         t = texts_json(f)
         if t:
             targets.append((os.path.relpath(f, ROOT), t))
-    for f in sorted(glob.glob(os.path.join(ROOT, "work_*", "**", "final.txt"), recursive=True)):
+    for f in sorted(glob.glob(os.path.join(ROOT, "work", "work_*", "**", "final.txt"), recursive=True)):
         if "_backup" in f:
             continue
         targets.append((os.path.relpath(f, ROOT), texts_final(f)))

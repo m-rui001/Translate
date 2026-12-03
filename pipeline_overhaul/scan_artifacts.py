@@ -17,7 +17,7 @@ def has_dup(t):
 
 def scan(book):
     bad = []
-    for f in sorted(glob.glob("work_overhaul/%s/final/*.json" % book)):
+    for f in sorted(glob.glob("work/work_overhaul/%s/final/*.json" % book)):
         d = json.load(open(f, encoding="utf-8"))
         for i, t in enumerate(d["texts"]):
             if has_dup(t):

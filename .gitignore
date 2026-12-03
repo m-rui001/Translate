@@ -1,12 +1,9 @@
-# Source books and intermediate work are not part of the code repo.
-/*.pdf
-/*.epub
-/*.fb2
-/work_*/
+# 源书与中间产物不入库（可重新下载/重建）
+/books/
+/work/
 /scratch/
 /_bak/
-/_recovered_*/
-/_sync_test/
+/.tmp/
 /node_modules/
 __pycache__/
 *.pyc
@@ -14,17 +11,16 @@ __pycache__/
 *.bak_writer
 *.bak_xm
 *.log
-_batch*.txt
-_files.txt
-_smoke.out
-/models.json
+
+# 根目录一次性脚本与临时输出
 /_*.py
 /_*.json
 /_*.out
+/_batch*.txt
+/_files.txt
+/models.json
 .env
 
-# GITenberg raw-source cache (regenerable)
-_pol/
+# GITenberg 原文缓存（可重建）
+/_pol/
 .pi/subagent-history.json
-work_batch_*/*_check.txt
-work_batch_*/*_cmp.txt

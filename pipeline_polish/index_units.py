@@ -31,11 +31,11 @@ import re
 import sys
 
 ROOT = "E:/Translate"
-GUT = os.path.join(ROOT, "work_gutenberg")
-PROUST_CHUNKS = os.path.join(ROOT, "work_proust", "chunks")
-PROUST_OUT = os.path.join(ROOT, "work_proust", "out")
-PROUST_OUT_IND = os.path.join(ROOT, "work_proust", "out_ind")
-POLISH2 = os.path.join(ROOT, "work_polish2")
+GUT = os.path.join(ROOT, "work", "work_gutenberg")
+PROUST_CHUNKS = os.path.join(ROOT, "work", "work_proust", "chunks")
+PROUST_OUT = os.path.join(ROOT, "work", "work_proust", "out")
+PROUST_OUT_IND = os.path.join(ROOT, "work", "work_proust", "out_ind")
+POLISH2 = os.path.join(ROOT, "work", "work_polish2")
 
 
 def paras(text: str) -> list[str]:

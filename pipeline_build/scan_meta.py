@@ -106,7 +106,7 @@ def main() -> int:
     dups: list[str] = []
 
     # 1. plain-text finals
-    pats = ["work_*/out/**/final.txt", "work_*/final/*.txt"]
+    pats = ["work/work_*/out/**/final.txt", "work/work_*/final/*.txt"]
     files = sorted({f for pat in pats for f in glob.glob(os.path.join(ROOT, pat), recursive=True)})
     for f in files:
         if "_backup" in f or "_pre_writeback" in f:
@@ -116,7 +116,7 @@ def main() -> int:
 
     # 2. chapter JSON -- the path has a variable number of levels: `work_overhaul/lotr/
     # final/` but also `work_pub/<key>/src/`, so glob recursively.
-    for f in sorted(glob.glob(os.path.join(ROOT, "work_*", "**", "*.json"), recursive=True)):
+    for f in sorted(glob.glob(os.path.join(ROOT, "work", "work_*", "**", "*.json"), recursive=True)):
         if f.endswith(".polished.json") or "_backup" in f or "_pre_writeback" in f:
             continue
         scan(os.path.relpath(f, ROOT), texts_of_json(f), hits, dups)

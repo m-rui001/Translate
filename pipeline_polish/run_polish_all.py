@@ -47,10 +47,10 @@ sys.path.insert(0, HERE)
 import polish_engine as PE
 
 ROOT = "E:/Translate"
-GUT = os.path.join(ROOT, "work_gutenberg")
-PROUST_CHUNKS = os.path.join(ROOT, "work_proust", "chunks")
-PROUST_OUT = os.path.join(ROOT, "work_proust", "out")
-BACKUP = os.path.join(ROOT, "work_polish2", "_backup_polish3")
+GUT = os.path.join(ROOT, "work", "work_gutenberg")
+PROUST_CHUNKS = os.path.join(ROOT, "work", "work_proust", "chunks")
+PROUST_OUT = os.path.join(ROOT, "work", "work_proust", "out")
+BACKUP = os.path.join(ROOT, "work", "work_polish2", "_backup_polish3")
 
 _lock = threading.Lock()
 STATS = {"ok": 0, "skip": 0, "fail": 0, "kept": 0, "chars": 0, "cached": 0}
@@ -136,8 +136,8 @@ def proust_units() -> list[dict]:
 # a directory of `final.txt` files, or a JSON chapter with parallel `texts`/`types`
 # arrays. `form` tells `do_unit` which writer to use.
 PLAIN_BOOKS = {
-    "whale": "work_whale", "soledad": "work_soledad", "camus": "work_camus",
-    "chekhov": "work_chekhov", "zauberberg": "work_zauberberg",
+    "whale": "work/work_whale", "soledad": "work/work_soledad", "camus": "work/work_camus",
+    "chekhov": "work/work_chekhov", "zauberberg": "work/work_zauberberg",
 }
 
 
@@ -157,7 +157,7 @@ def plain_units() -> list[dict]:
     return units
 
 
-PUB = os.path.join(ROOT, "work_pub")
+PUB = os.path.join(ROOT, "work", "work_pub")
 
 
 def pub_units(books: list[str] | None) -> list[dict]:
@@ -202,7 +202,7 @@ def pub_units(books: list[str] | None) -> list[dict]:
 
 
 def lotr_units() -> list[dict]:
-    root = os.path.join(ROOT, "work_overhaul", "lotr", "final")
+    root = os.path.join(ROOT, "work", "work_overhaul", "lotr", "final")
     units = []
     if not os.path.isdir(root):
         return units

@@ -20,7 +20,7 @@ for f in os.listdir("out"):
 
 # 工作目录名（bovary / emma …）→ 中文书名，取自各书 index.json 的 title_zh
 import glob as _glob
-for idx in _glob.glob("work_*/*/src/index.json"):
+for idx in _glob.glob("work/work_*/*/src/index.json"):
     try:
         d = json.load(open(idx, encoding="utf-8"))
     except Exception:

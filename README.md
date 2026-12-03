@@ -4,9 +4,17 @@
 
 ## 仓库内容
 
+```
+README.md  LICENSE  MEMORY.md      # 说明、许可、工程日志
+pipeline*/                        # 代码（见下）
+out/                              # 成品 EPUB
+docs/                             # 逐轮修复/审读记录、作业准则、流程复盘
+books/  work/                     # 源书与中间产物（不入库，本地保留）
+```
+
 - `pipeline*/`：各阶段代码。`pipeline` 为主流水线（抽取、翻译、术语表、引号与体例修复、组装），`pipeline_new`/`pipeline_build`/`pipeline_overhaul` 为换代与整书重建，`pipeline_fix`/`pipeline_polish` 为定向校订，`pipeline_pub`/`pipeline_gutenberg`/`pipeline_private`/`pipeline_proust`/`pipeline_whale` 为具体书系的工作流。
-- `out/`：96 本 EPUB（长篇 40 余种、短篇集 50 余种，含邓萨尼、布莱克伍德、坡、比尔斯诸家的分册选译）。
-- `MEMORY.md`：工程日志（决策、失败模式、验收数字）；`REPAIR_2026-*.md`：逐轮修复记录；`API_STATUS.md`：模型通道实测状态；`experience.md`、`PIPELINE_REVIEW.md`：流程复盘。
+- `out/`：成品 EPUB（长篇 40 余种、短篇集 50 余种，含邓萨尼、布莱克伍德、坡、比尔斯诸家的分册选译）。
+- `MEMORY.md`：工程日志（决策、失败模式、验收数字）。`docs/`：`REPAIR_2026-*.md` 逐轮修复记录、`REVIEW_2026-*.md` 逐册审读、`POLISH_BRIEF`/`POLISH_LEDGER` 校订准则与进度、`API_STATUS.md` 模型通道实测状态、`experience.md`/`PIPELINE_REVIEW.md` 流程复盘。
 
 ## 流水线要点
 
@@ -23,7 +31,7 @@
   - `FREEAI_BASE` / `FREEAI_KEY`：本地 OpenAI 兼容网关（默认 `http://127.0.0.1:8317`）。
   - `CSSM_KEY`：cssmapi 兼容端点（如使用）。
   - `MODELS_JSON`：本机模型清单路径（默认 `models.json`）。
-- 各工作流脚本多为一次性工具，路径与书名按当时的 `work_*/` 目录写死；复用时需按新目录调整。
+- 各工作流脚本多为一次性工具，书名与分片按当时的批次写死；中间产物统一在 `work/`（原 `work_*/`、`scratch/`、`_bak/` 等已归入），源书在 `books/`，复用时需按新目录调整。
 
 ## 质量与局限
 
@@ -33,7 +41,7 @@
 
 - 代码与文档：MIT，见 `LICENSE`。
 - 译文：原作若仍在版权保护期内，译文属于衍生作品，权利归原作者与出版方；本仓库仅作研究与备份，不主张译文版权。权利人可提交下架请求。
-- 历史原文 PDF/EPUB/FB2 等源书文件不纳入仓库。2026-11-17新增批次在 `pipeline_batch_20261117/` 保存所选公版短篇的原文、译文、采集HTML及埃格顿原刊8页扫描，以便复核和重建；其他历史工作目录仍未纳入版本管理。
+- 历史原文 PDF/EPUB/FB2 等源书文件不纳入仓库，本地放在 `books/`。2026-11-17新增批次在 `pipeline_batch_20261117/` 保存所选公版短篇的原文、译文、采集HTML及埃格顿原刊8页扫描，以便复核和重建；其他历史工作目录仍未纳入版本管理。
 
 ## 成品
 

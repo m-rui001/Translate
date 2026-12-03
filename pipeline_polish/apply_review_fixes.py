@@ -50,7 +50,7 @@ import polish_engine as PE      # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "pipeline_whale"))
 import llm                      # noqa: E402
 
-CACHE = os.path.join(ROOT, "work_polish2", "reports", "review_cache")
+CACHE = os.path.join(ROOT, "work", "work_polish2", "reports", "review_cache")
 BACKUP = os.path.join(ROOT, "_bak", "work_reviewfix_20261030")
 REPORT = os.path.join(ROOT, "pipeline_fix", "reviewfix_report.txt")
 
@@ -98,7 +98,7 @@ def locate(book: str, unit: str, issue: dict) -> tuple[str, int, str] | None:
     # (the 15 public-domain books built from the gutenberg source). Prefer
     # work_pub, fall back to work_gutenberg so gutenberg-only issues are fixable.
     path = None
-    for tree in ("work_pub", "work_gutenberg"):
+    for tree in ("work/work_pub", "work/work_gutenberg"):
         p = os.path.join(ROOT, tree, book, "out", *unit.split("/"), "final.txt")
         if os.path.exists(p):
             path = p

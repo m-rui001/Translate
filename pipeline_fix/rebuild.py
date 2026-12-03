@@ -99,7 +99,7 @@ FAUST_SCENES = [
 
 
 def build_dubliners() -> dict:
-    root = os.path.join(ROOT, "work_pub", "dubliners", "out")
+    root = os.path.join(ROOT, "work", "work_pub", "dubliners", "out")
     ids = [c for c in cids(root) if chapter_text(root, c)]
     items = []
     for title, cid in zip(DUBLIN, ids):
@@ -114,7 +114,7 @@ def build_dubliners() -> dict:
 
 
 def build_monday() -> dict:
-    root = os.path.join(ROOT, "work_pub", "mondaytuesday", "out")
+    root = os.path.join(ROOT, "work", "work_pub", "mondaytuesday", "out")
     ids = [c for c in cids(root) if chapter_text(root, c)]
     # c001 is the title page, c002 was dropped by the extractor; six stories remain
     # in order. The two missing ones are appended from the supplementary file.
@@ -143,7 +143,7 @@ def build_monday() -> dict:
 
 
 def build_voyage() -> dict:
-    root = os.path.join(ROOT, "work_pub", "voyageout", "out")
+    root = os.path.join(ROOT, "work", "work_pub", "voyageout", "out")
     ids = [c for c in cids(root) if chapter_text(root, c)]
     items = []
     for i, cid in enumerate(ids, 1):
@@ -160,7 +160,7 @@ def build_voyage() -> dict:
 
 
 def build_immensee() -> dict:
-    root = os.path.join(ROOT, "work_gutenberg", "immensee", "out")
+    root = os.path.join(ROOT, "work", "work_gutenberg", "immensee", "out")
     ids = [c for c in cids(root) if chapter_text(root, c)]
     ids = [c for c in ids if c != "c001"]          # Gutenberg boilerplate
     items = []
@@ -180,7 +180,7 @@ def build_immensee() -> dict:
 
 
 def build_faust() -> dict:
-    root = os.path.join(ROOT, "work_pub", "faust", "out")
+    root = os.path.join(ROOT, "work", "work_pub", "faust", "out")
     ps = chapter_text(root, "c001")
     start = ps.index("献词", 28) if "献词" in ps[28:] else 28
     ps = ps[start:]
@@ -224,7 +224,7 @@ PART_TAIL = re.compile(r"^(第[一二三四]部终?|…+|小说终)$")
 
 
 def build_fortunata() -> dict:
-    root = os.path.join(ROOT, "work_gutenberg", "fortunata", "out")
+    root = os.path.join(ROOT, "work", "work_gutenberg", "fortunata", "out")
     ids = [c for c in cids(root) if chapter_text(root, c)]
     items, part = [], "第一部"
     for cid in ids:

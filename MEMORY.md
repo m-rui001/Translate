@@ -4041,3 +4041,18 @@ gr_s07[6] 圣歌六行、hd2_s05[23] 四行、hv_s17[6] 十四行体、mj2_s04[8
 mj2_s05[53] 约翰·奥斯汀铭文、tw_s25[1]、lc_s03[27] 三重名单。
 legacy（pf_*/jb_*/cent_* 等旧流程中间文件，不参与任何现行 EPUB 构建）
 可能仍有粘连，暂不处理。
+
+## 2026-11-27 仓库瘦身
+
+根目录从 250+ 个散件收敛为 `README / LICENSE / MEMORY + pipeline*/ + out/ + docs/ + books/ + work/`。
+
+- 删：根目录 101 个一次性 `polish_*.py`/`fix_lotr_*.py`、`_dump.txt`、`scratch_faust_de.txt`；
+  `pipeline_fix/_*.py`、`pipeline_gutenberg/_*.py` 等 30 个调试/备份脚本；
+  `.tmp/`（182 个临时脚本）、`scratch_lotr/`、`scratch_proust125/` 全部 untrack 并删除。
+  **全部可从 git 历史取回**（`git checkout <commit> -- <path>`）。
+- 移：62 份报告 → `docs/`；源书 → `books/`；`work_*/`、`_pol/`、`_recovered_*/`、`_sync_test/` → `work/`。
+  `_bak/`、`scratch/` 因被运行中的 python 进程占用未能移动，仍在根目录（均已 ignore）。
+- 改：128 个脚本里对 `work_*` 的引用统一改为 `work/work_*`（Path 拼接 / `os.path.join` / 相对字符串三类），
+  `python -m compileall` 全绿。**注意**：`pipeline_fix/_analyze.py`、`_fix3.py` 在 HEAD 里本就是坏文件（反斜杠转义），已随调试脚本一并删除。
+- 结论：`pipeline*/` 不能整体挪进子目录——脚本用 `ROOT = Path(__file__).parents[1]`
+  并跨目录 import（`from pipeline_build import build_all`），移动会全线断裂。

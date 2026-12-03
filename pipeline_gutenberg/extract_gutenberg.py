@@ -119,8 +119,8 @@ def to_blocks(lines: list[str], skip_head: bool = False, title: str = "") -> lis
 def run(book: str, min_paras: int = 3) -> dict:
     import books_meta
     meta = books_meta.BOOKS[book]
-    src = os.path.join(ROOT, "work_gutenberg", "src", book + ".txt")
-    out = os.path.join(ROOT, "work_gutenberg", book, "src")
+    src = os.path.join(ROOT, "work", "work_gutenberg", "src", book + ".txt")
+    out = os.path.join(ROOT, "work", "work_gutenberg", book, "src")
     os.makedirs(out, exist_ok=True)
 
     raw = open(src, encoding="utf-8", errors="replace").read()

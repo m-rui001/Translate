@@ -15,7 +15,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-WORK = ROOT / "work_batch_20261124"
+WORK = ROOT / "work" / "work_batch_20261124"
 OUT = ROOT / "out"
 TITLE = "仙境囚徒"
 AUTHOR = "阿尔杰农·布莱克伍德"

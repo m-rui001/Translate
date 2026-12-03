@@ -6,7 +6,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'work_batch_20261117_egerton'
+WORK = ROOT / 'work' / 'work_batch_20261117_egerton'
 
 def main():
     WORK.mkdir(parents=True, exist_ok=True)

@@ -28,8 +28,8 @@ import structure                      # noqa: E402
 from extract_gutenberg import build_blocks   # noqa: E402
 import books as booklist              # noqa: E402
 
-SRC = os.path.join(ROOT, "work_pub", "src")
-OUT = os.path.join(ROOT, "work_pub")
+SRC = os.path.join(ROOT, "work", "work_pub", "src")
+OUT = os.path.join(ROOT, "work", "work_pub")
 
 
 def _all_in_front_or_back(lines: list[str], starts: list[int],

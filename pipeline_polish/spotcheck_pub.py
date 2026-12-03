@@ -15,7 +15,7 @@ import re
 import sys
 
 ROOT = "E:/Translate"
-OUT = os.path.join(ROOT, "work_polish2", "reports")
+OUT = os.path.join(ROOT, "work", "work_polish2", "reports")
 
 SCRIPT = {
     "cyrillic": re.compile(r"[\u0400-\u04ff]"),
@@ -32,18 +32,18 @@ PARA = re.compile(r"\n\s*\n")
 
 
 def units(books=None):
-    for fp in sorted(glob.glob(os.path.join(ROOT, "work_pub", "*", "out", "*", "c*", "final.txt"))):
+    for fp in sorted(glob.glob(os.path.join(ROOT, "work", "work_pub", "*", "out", "*", "c*", "final.txt"))):
         if os.path.getsize(fp) == 0:
             continue
-        book = os.path.relpath(fp, os.path.join(ROOT, "work_pub")).split(os.sep)[0]
+        book = os.path.relpath(fp, os.path.join(ROOT, "work", "work_pub")).split(os.sep)[0]
         if books and book not in books:
             continue
-        rel = os.path.relpath(fp, os.path.join(ROOT, "work_pub", book, "out"))
+        rel = os.path.relpath(fp, os.path.join(ROOT, "work", "work_pub", book, "out"))
         yield book, rel.replace(os.sep, "/")[:-len("/final.txt")], fp
 
 
 def src_paras(book, cid, i):
-    p = os.path.join(ROOT, "work_pub", book, "chunks", cid + ".json")
+    p = os.path.join(ROOT, "work", "work_pub", book, "chunks", cid + ".json")
     if not os.path.exists(p):
         return None
     try:

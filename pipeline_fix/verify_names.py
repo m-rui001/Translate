@@ -29,7 +29,7 @@ def book_roots() -> dict[str, str]:
     import books as pub
     roots = {}
     for m in pub.PUBLIC:
-        for base in ("work_pub", "work_gutenberg"):
+        for base in ("work/work_pub", "work/work_gutenberg"):
             d = os.path.join(base, m["key"])
             if os.path.isdir(os.path.join(d, "chunks")):
                 roots[m["title_zh"]] = d
@@ -37,7 +37,7 @@ def book_roots() -> dict[str, str]:
     try:
         import books_meta as gm
         for m in getattr(gm, "BOOKS", []):
-            d = os.path.join("work_gutenberg", m["key"])
+            d = os.path.join("work/work_gutenberg", m["key"])
             if os.path.isdir(os.path.join(d, "chunks")):
                 roots.setdefault(m["title_zh"], d)
     except Exception:                                            # noqa: BLE001

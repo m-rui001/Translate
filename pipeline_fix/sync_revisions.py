@@ -59,8 +59,8 @@ try:
 except Exception:                          # noqa: BLE001
     books_meta = None
 
-GUT = os.path.join(ROOT, "work_gutenberg")
-PUB = os.path.join(ROOT, "work_pub")
+GUT = os.path.join(ROOT, "work", "work_gutenberg")
+PUB = os.path.join(ROOT, "work", "work_pub")
 OUT = os.path.join(ROOT, "out")
 BAK = os.path.join(ROOT, "_bak", "work_revisions_20261030")
 REPORT = os.path.join(HERE, "revisions_report.txt")

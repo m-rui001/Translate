@@ -6,7 +6,7 @@ import json
 import os
 import re
 
-_Z = os.path.join(os.path.dirname(__file__), "..", "work_proust", "glossary_zhou.json")
+_Z = os.path.join(os.path.dirname(__file__), "..", "work", "work_proust", "glossary_zhou.json")
 
 # Confirmed in Zhou's published text (see mine_zhou_glossary.py)
 _ZHOU = {

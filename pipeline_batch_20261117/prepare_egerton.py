@@ -2,7 +2,7 @@ from pathlib import Path
 import json
 
 HERE = Path(__file__).resolve().parent
-WORK = HERE.parent / 'work_batch_20261117_egerton'
+WORK = HERE.parent / 'work' / 'work_batch_20261117_egerton'
 
 def main():
     book = json.loads((WORK / 'source.json').read_text(encoding='utf-8'))

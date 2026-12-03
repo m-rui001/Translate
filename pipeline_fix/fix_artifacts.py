@@ -25,13 +25,13 @@ ROOT = "E:/Translate"
 BAK = os.path.join(ROOT, "_bak", "artifact_fix_20261030")
 
 FIXES = [
-    ("work_gutenberg/effi/out/c014/c02/final.txt", "登记官罗德的遗孀的遗孀三天前", "登记官罗德的遗孀三天前"),
-    ("work_gutenberg/maias/out/c002/c05/final.txt", "在两局牌之间两局牌之间，", "在两局牌之间，"),
-    ("work_pub/buddenbrooks/out/c002/c01/final.txt", "隔着窗子隔着窗子朝街上张望", "隔着窗子朝街上张望"),
-    ("work_pub/buddenbrooks/out/c059/c02/final.txt", "其中其中大部分他打算出租", "其中大部分他打算出租"),
-    ("work_pub/toerless/out/c003/c03/final.txt", "并非并非因为他是浪荡子", "并非因为他是浪荡子"),
-    ("work_gutenberg/maxhavelaar/out/c002/c08/final.txt", "我说我说我是德罗斯托佩尔", "我说我是德罗斯托佩尔"),
-    ("work_pub/buddenbrooks/out/c082/c00/final.txt", "请个请个女看护来", "请个女看护来"),
+    ("work/work_gutenberg/effi/out/c014/c02/final.txt", "登记官罗德的遗孀的遗孀三天前", "登记官罗德的遗孀三天前"),
+    ("work/work_gutenberg/maias/out/c002/c05/final.txt", "在两局牌之间两局牌之间，", "在两局牌之间，"),
+    ("work/work_pub/buddenbrooks/out/c002/c01/final.txt", "隔着窗子隔着窗子朝街上张望", "隔着窗子朝街上张望"),
+    ("work/work_pub/buddenbrooks/out/c059/c02/final.txt", "其中其中大部分他打算出租", "其中大部分他打算出租"),
+    ("work/work_pub/toerless/out/c003/c03/final.txt", "并非并非因为他是浪荡子", "并非因为他是浪荡子"),
+    ("work/work_gutenberg/maxhavelaar/out/c002/c08/final.txt", "我说我说我是德罗斯托佩尔", "我说我是德罗斯托佩尔"),
+    ("work/work_pub/buddenbrooks/out/c082/c00/final.txt", "请个请个女看护来", "请个女看护来"),
 ]
 
 

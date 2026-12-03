@@ -145,7 +145,7 @@ def detect_parts(book_dir: str) -> dict[str, int]:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     bad: list[str] = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "work_pub", "*", "src", "index.json"))):
+    for p in sorted(glob.glob(os.path.join(ROOT, "work", "work_pub", "*", "src", "index.json"))):
         d = json.load(open(p, encoding="utf-8"))
         book = d["book"]
         bt = TITLE_ZH.get(book, d.get("title_zh", book))
@@ -170,7 +170,7 @@ def main() -> None:
             c["title_zh"] = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "",
                                    c["title_zh"])
         if book != "urteil":
-            parts = detect_parts(os.path.join(ROOT, "work_pub", book, "src"))
+            parts = detect_parts(os.path.join(ROOT, "work", "work_pub", book, "src"))
             if parts and max(parts.values()) > 1:
                 for c in d["chapters"]:
                     pn = parts.get(c["id"], 1)

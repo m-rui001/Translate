@@ -22,7 +22,7 @@ import re
 import sys
 
 ROOT = "E:/Translate"
-BAK = os.path.join(ROOT, "work_polish2", "_backup_polish3")
+BAK = os.path.join(ROOT, "work", "work_polish2", "_backup_polish3")
 
 CJK = re.compile(r"[\u4e00-\u9fff]")
 NUM = re.compile(r"\d+")
@@ -53,15 +53,15 @@ def load_backup(f: str, form: str) -> list[str] | None:
 
 def targets() -> list[tuple[str, str]]:
     out = []
-    for pat in ("work_proust/out/*/*/final.txt",
-                "work_gutenberg/*/out/*/c*/final.txt",
-                "work_whale/out/*/*/final.txt",
-                "work_soledad/out/*/*/final.txt",
-                "work_camus/out/*/final.txt",
-                "work_chekhov/out/*/final.txt",
-                "work_zauberberg/out/*/*/final.txt"):
+    for pat in ("work/work_proust/out/*/*/final.txt",
+                "work/work_gutenberg/*/out/*/c*/final.txt",
+                "work/work_whale/out/*/*/final.txt",
+                "work/work_soledad/out/*/*/final.txt",
+                "work/work_camus/out/*/final.txt",
+                "work/work_chekhov/out/*/final.txt",
+                "work/work_zauberberg/out/*/*/final.txt"):
         out += [(f, "txt") for f in glob.glob(os.path.join(ROOT, pat))]
-    out += [(f, "json") for f in glob.glob(os.path.join(ROOT, "work_overhaul/lotr/final/*.json"))
+    out += [(f, "json") for f in glob.glob(os.path.join(ROOT, "work", "work_overhaul/lotr/final/*.json"))
             if not f.endswith(".polished.json")]
     return out
 
@@ -109,7 +109,7 @@ def main() -> int:
         print(f"  {it[1]:8s} {os.path.relpath(it[0], ROOT)[:58]:58s} "
               f"p{it[2]} {it[3]} {it[4]}")
     if issues:
-        with open(os.path.join(ROOT, "work_polish2", "_verify_issues.json"),
+        with open(os.path.join(ROOT, "work", "work_polish2", "_verify_issues.json"),
                   "w", encoding="utf-8") as fh:
             json.dump([{"file": it[0], "kind": it[1], "para": it[2],
                         "detail": str(it[3]), "note": it[4]} for it in issues],

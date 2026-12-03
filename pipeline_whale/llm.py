@@ -30,7 +30,7 @@ except Exception:  # noqa: BLE001
     pass
 
 MODELS_JSON = os.environ.get("MODELS_JSON", "models.json")
-LOG_PATH = os.environ.get("WHALE_LOG", "work_whale/llm_calls.jsonl")
+LOG_PATH = os.environ.get("WHALE_LOG", "work/work_whale/llm_calls.jsonl")
 PROXY = os.environ.get("LOCAL_PROXY", "")
 
 # Primary writer since 2026-10-26. cssmapi.fun answered /v1/models but hung

@@ -21,7 +21,7 @@ ROOT = "E:/Translate"
 sys.path.insert(0, os.path.join(ROOT, "pipeline_whale"))
 import llm
 
-OUT = os.path.join(ROOT, "work_polish2", "reports")
+OUT = os.path.join(ROOT, "work", "work_polish2", "reports")
 PARA = re.compile(r"\n\s*\n")
 
 SYS = (
@@ -40,7 +40,7 @@ SYS = (
 )
 
 
-def units(books=None, trees=("work_pub",)):
+def units(books=None, trees=("work/work_pub",)):
     out = []
     for tree in trees:
         for fp in sorted(glob.glob(os.path.join(ROOT, tree, "*", "out", "*", "c*",
@@ -111,7 +111,7 @@ def main():
     ap.add_argument("--per-book", type=int, default=1)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--books", default="")
-    ap.add_argument("--trees", default="work_pub",
+    ap.add_argument("--trees", default="work/work_pub",
                     help="comma-separated work trees to sample (work_pub,work_gutenberg)")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--limit", type=int, default=0)

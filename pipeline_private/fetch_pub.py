@@ -26,7 +26,7 @@ from pipeline_private.books import PUBLIC          # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SRC = os.path.join(ROOT, "work_pub", "src")
+SRC = os.path.join(ROOT, "work", "work_pub", "src")
 
 UA = "Mozilla/5.0 (compatible; translate-pipeline/1.0)"
 URLS = [

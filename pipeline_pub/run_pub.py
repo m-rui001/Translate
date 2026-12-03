@@ -97,8 +97,8 @@ def log(msg: str) -> None:
 
 def chunk_plan(key: str) -> dict:
     """Chunk every chapter once, cached under work_pub/<key>/chunks."""
-    src = os.path.join(ROOT, "work_pub", key, "src")
-    cdir = os.path.join(ROOT, "work_pub", key, "chunks")
+    src = os.path.join(ROOT, "work", "work_pub", key, "src")
+    cdir = os.path.join(ROOT, "work", "work_pub", key, "chunks")
     os.makedirs(cdir, exist_ok=True)
     plan = {}
     for p in sorted(glob.glob(os.path.join(src, "c*.json"))):
@@ -221,7 +221,7 @@ def is_front_matter(spec: dict) -> bool:
 
 
 def run_book(key: str, workers: int, resume: bool, polish: bool = False) -> dict:
-    work = os.path.join(ROOT, "work_pub", key)
+    work = os.path.join(ROOT, "work", "work_pub", key)
     out_root = os.path.join(work, "out")
     os.makedirs(out_root, exist_ok=True)
 

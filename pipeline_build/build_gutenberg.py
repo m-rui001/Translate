@@ -38,7 +38,7 @@ import books_meta               # noqa: E402
 import titles_src                # noqa: E402
 import build_pub as PB           # noqa: E402  (heading helpers)
 
-GUT = os.path.join(ROOT, "work_gutenberg")
+GUT = os.path.join(ROOT, "work", "work_gutenberg")
 OUT = os.path.join(ROOT, "out")
 
 CJK = re.compile(r"[\u4e00-\u9fff]")

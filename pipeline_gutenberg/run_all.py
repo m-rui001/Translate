@@ -82,8 +82,8 @@ def make_render(gl: dict):
 
 def chunk_plan(book: str) -> dict:
     """Chunk every chapter once, cached under work_gutenberg/<book>/chunks."""
-    src = os.path.join(ROOT, "work_gutenberg", book, "src")
-    cdir = os.path.join(ROOT, "work_gutenberg", book, "chunks")
+    src = os.path.join(ROOT, "work", "work_gutenberg", book, "src")
+    cdir = os.path.join(ROOT, "work", "work_gutenberg", book, "chunks")
     os.makedirs(cdir, exist_ok=True)
     plan = {}
     for p in sorted(glob.glob(os.path.join(src, "c*.json"))):
@@ -126,7 +126,7 @@ def analyse(book: str, spec: dict, chapter_dir: str) -> str:
 
 
 def run_book(book: str, workers: int, audit: bool, resume: bool) -> dict:
-    work = os.path.join(ROOT, "work_gutenberg", book)
+    work = os.path.join(ROOT, "work", "work_gutenberg", book)
     out_root = os.path.join(work, "out")
     os.makedirs(out_root, exist_ok=True)
 

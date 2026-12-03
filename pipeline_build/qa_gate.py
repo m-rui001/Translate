@@ -38,7 +38,7 @@ INSCOPE = (
 )
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORK = os.path.join(ROOT, "work_batch_20261124")
+WORK = os.path.join(ROOT, "work", "work_batch_20261124")
 OUT = os.path.join(ROOT, "out")
 CANON = os.path.join(WORK, "canon.json")
 

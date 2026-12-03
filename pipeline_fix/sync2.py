@@ -192,7 +192,7 @@ class Slot:
 def discover_work_books() -> dict[str, str]:
     """book key -> layout tag, for every work tree we can write back to."""
     books = {}
-    for wroot in sorted(glob.glob(os.path.join(ROOT, "work_*"))):
+    for wroot in sorted(glob.glob(os.path.join(ROOT, "work", "work_*"))):
         if not os.path.isdir(wroot):
             continue
         base = os.path.basename(wroot)
@@ -200,14 +200,14 @@ def discover_work_books() -> dict[str, str]:
             od = os.path.join(wroot, sub, "out")
             if os.path.isdir(od):
                 books[base + "/" + sub] = "out-tree"
-        if base == "work_proust":
+        if base == "work/work_proust":
             books[base] = "proust"
             continue
         od = os.path.join(wroot, "out")
         if os.path.isdir(od):
             books[base] = "out-tree"
-    if os.path.isdir(os.path.join(ROOT, "work_overhaul", "lotr", "final")):
-        books["work_overhaul/lotr-json"] = "lotr-json"
+    if os.path.isdir(os.path.join(ROOT, "work", "work_overhaul", "lotr", "final")):
+        books["work/work_overhaul/lotr-json"] = "lotr-json"
     return books
 
 
@@ -244,7 +244,7 @@ def slots_from_out_tree(out_dir: str):
 def slots_from_proust():
     files, slots = {}, []
     for vol in PROUST_VOL_ORDER:
-        base = os.path.join(ROOT, "work_proust", PROUST_VOL_BASE[vol], vol)
+        base = os.path.join(ROOT, "work", "work_proust", PROUST_VOL_BASE[vol], vol)
         if not os.path.isdir(base):
             continue
         for cd in natsorted(os.listdir(base)):
@@ -259,7 +259,7 @@ def slots_from_proust():
 
 
 def lotr_json_paths() -> list[str]:
-    fs = [f for f in glob.glob(os.path.join(ROOT, "work_overhaul", "lotr",
+    fs = [f for f in glob.glob(os.path.join(ROOT, "work", "work_overhaul", "lotr",
                                             "final", "*.json"))
           if not f.endswith(".polished.json")]
     fs = [f for f in fs

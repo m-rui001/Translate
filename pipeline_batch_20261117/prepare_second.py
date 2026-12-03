@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WORK = HERE.parent / 'work_batch_20261117_second'
+WORK = HERE.parent / 'work' / 'work_batch_20261117_second'
 
 def main():
     from fetch_second import BodyParser, CATALOG

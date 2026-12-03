@@ -70,7 +70,7 @@ def main() -> int:
     targets = [a for a in sys.argv[1:] if not a.startswith("-")] or ["*"]
     books = []
     for t in targets:
-        books += sorted(glob.glob(os.path.join(ROOT, "work_gutenberg", t)))
+        books += sorted(glob.glob(os.path.join(ROOT, "work", "work_gutenberg", t)))
     nfix = nfile = nbad = 0
     for b in books:
         for f in sorted(glob.glob(os.path.join(b, "out", "*", "c*", "final.txt"))):

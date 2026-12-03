@@ -13,7 +13,7 @@ def find_dup(t):
 
 for book in ["whale"]:
     n = 0
-    for f in sorted(glob.glob("work_overhaul/%s/final/*.json" % book)):
+    for f in sorted(glob.glob("work/work_overhaul/%s/final/*.json" % book)):
         d = json.load(open(f, encoding="utf-8"))
         for i, t in enumerate(d["texts"]):
             s = find_dup(t)

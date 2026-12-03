@@ -57,7 +57,7 @@ import build_all as B           # noqa: E402  (shared page/package builders)
 import books as booklist        # noqa: E402  (the public/private split and metadata)
 import run_pub                  # noqa: E402  (is_front_matter)
 
-PUB = os.path.join(ROOT, "work_pub")
+PUB = os.path.join(ROOT, "work", "work_pub")
 OUT = os.path.join(ROOT, "out")
 
 CJK = re.compile(r"[\u4e00-\u9fff]")

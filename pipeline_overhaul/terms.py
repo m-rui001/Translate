@@ -181,7 +181,7 @@ def main() -> None:
         from glossary import G as base
         cids = common.whale_chapters()
     else:
-        base = common.load_json(os.path.join(common.ROOT, "work_soledad/glossary.json"), {})
+        base = common.load_json(os.path.join(common.ROOT, "work", "work_soledad/glossary.json"), {})
         cids = common.soledad_chapters()
 
     os.makedirs(os.path.join(common.WORK, a.book, "terms_raw"), exist_ok=True)

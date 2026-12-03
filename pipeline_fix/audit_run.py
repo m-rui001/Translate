@@ -42,7 +42,7 @@ SKIP_BOOKS = {"faust", "neuegedichte", "stundenbuch", "betrachtung", "jedermann"
 
 def pairs():
     out = []
-    for plan in sorted(glob.glob("work_*/*/chunks/c*.json")):
+    for plan in sorted(glob.glob("work/work_*/*/chunks/c*.json")):
         root = os.path.dirname(os.path.dirname(plan))
         cid = os.path.basename(plan)[:-5]
         book = root.replace("\\", "/").split("/")[-1]

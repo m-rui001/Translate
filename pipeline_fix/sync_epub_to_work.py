@@ -101,7 +101,7 @@ def chapter_key_vol(name):
 
 def find_work_books():
     books = {}
-    for wroot in sorted(glob.glob(os.path.join(ROOT, "work_*"))):
+    for wroot in sorted(glob.glob(os.path.join(ROOT, "work", "work_*"))):
         if not os.path.isdir(wroot):
             continue
         placed = False
@@ -459,7 +459,7 @@ def main():
     lines.append("Per-book report:")
     lines.append("-" * 86)
     lines.append("%-32s %-20s %-12s %-5s %5s %5s %7s %7s %6s %s" % (
-        "epub", "work_book", "layout", "algn", "uChap", "eChap", "eHanz", "mHanz", "delta", "stat"))
+        "epub", "work/work_book", "layout", "algn", "uChap", "eChap", "eHanz", "mHanz", "delta", "stat"))
     for r in sorted(report, key=lambda x: x[0]):
         lines.append("%-32s %-20s %-12s %-5s %5d %5d %7d %7d %6.3f %s" % (
             r[0][:31], r[1][:19], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]))

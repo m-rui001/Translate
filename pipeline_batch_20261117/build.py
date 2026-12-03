@@ -11,7 +11,7 @@ from xml.etree import ElementTree as ET
 import datetime
 stamp = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'work_batch_20261117'
+WORK = ROOT / 'work' / 'work_batch_20261117'
 TITLE = '风与雾：邓萨尼短篇三则（选译）'
 OUT = ROOT / 'out' / f'{TITLE}（坟头草译）.epub'
 
@@ -27,13 +27,13 @@ def main():
     data_file = 'translations.json'
     uid = 'urn:translate:dunsany-three-20261117'
     if second:
-        WORK = ROOT / 'work_batch_20261117_second'
+        WORK = ROOT / 'work' / 'work_batch_20261117_second'
         TITLE = '无歌之国：邓萨尼短篇七则（选译）'
         OUT = ROOT / 'out' / f'{TITLE}（坟头草译）.epub'
         data_file = 'second_translations.json'
         uid = 'urn:translate:dunsany-seven-20261117'
     if egerton:
-        WORK = ROOT / 'work_batch_20261117_egerton'
+        WORK = ROOT / 'work' / 'work_batch_20261117_egerton'
         TITLE = '一部失落的杰作'
         OUT = ROOT / 'out' / f'{TITLE}（坟头草译）.epub'
         data_file = 'egerton_translations.json'

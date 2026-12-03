@@ -7,7 +7,7 @@ import re
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'work_batch_20261117_second'
+WORK = ROOT / 'work' / 'work_batch_20261117_second'
 CATALOG = [
     (7, 'raft_builders', 'The Raft-Builders', '造筏人'),
     (12, 'prayer_of_flowers', 'The Prayer of the Flower', '花的祈祷'),

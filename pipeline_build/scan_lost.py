@@ -118,7 +118,7 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
 
     files = []
-    for pat in ("work_*/**/*.json", "work_*/**/final.txt"):
+    for pat in ("work/work_*/**/*.json", "work/work_*/**/final.txt"):
         for f in glob.glob(os.path.join(ROOT, pat), recursive=True):
             if any(s in f for s in SKIP):
                 continue

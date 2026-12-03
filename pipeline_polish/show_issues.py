@@ -8,7 +8,7 @@ import re
 import sys
 
 ROOT = "E:/Translate"
-BAK = os.path.join(ROOT, "work_polish2", "_backup_polish3")
+BAK = os.path.join(ROOT, "work", "work_polish2", "_backup_polish3")
 
 
 def paras(t: str) -> list[str]:
@@ -19,7 +19,7 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     kind = sys.argv[1] if len(sys.argv) > 1 else "REWRITE"
     limit = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-    issues = [x for x in json.load(open(os.path.join(ROOT, "work_polish2",
+    issues = [x for x in json.load(open(os.path.join(ROOT, "work", "work_polish2",
                                                      "_verify_issues.json"),
                                         encoding="utf-8"))
               if x["kind"] == kind]
