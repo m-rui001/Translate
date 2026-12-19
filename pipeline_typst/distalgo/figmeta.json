@@ -1,0 +1,342 @@
+{
+ "1": {
+  "w": 170.08,
+  "h": 53.86,
+  "name": "\\PGraph"
+ },
+ "2": {
+  "w": 170.08,
+  "h": 323.15,
+  "name": "\\PWalk"
+ },
+ "3": {
+  "w": 170.08,
+  "h": 158.74,
+  "name": "\\PCycle"
+ },
+ "4": {
+  "w": 226.77,
+  "h": 235.28,
+  "name": "\\PNeighbourhood"
+ },
+ "6": {
+  "w": 226.77,
+  "h": 136.06,
+  "name": "\\PPackingCovering"
+ },
+ "7": {
+  "w": 226.77,
+  "h": 240.94,
+  "name": "\\PPartitions"
+ },
+ "8": {
+  "w": 170.08,
+  "h": 206.93,
+  "name": "\\PFactorisation"
+ },
+ "9": {
+  "w": 226.77,
+  "h": 90.71,
+  "name": "\\PPnnA"
+ },
+ "10": {
+  "w": 226.77,
+  "h": 62.36,
+  "name": "\\PPnnB"
+ },
+ "11": {
+  "w": 226.77,
+  "h": 70.87,
+  "name": "\\PPnnC"
+ },
+ "12": {
+  "w": 226.77,
+  "h": 90.71,
+  "name": "\\PPnnD"
+ },
+ "13": {
+  "w": 226.77,
+  "h": 283.46,
+  "name": "\\PMaximalMatching"
+ },
+ "14": {
+  "w": 226.77,
+  "h": 331.65,
+  "name": "\\PVCThreeApx"
+ },
+ "15": {
+  "w": 226.77,
+  "h": 331.65,
+  "name": "\\PVCThreeApxB"
+ },
+ "16": {
+  "w": 226.77,
+  "h": 181.42,
+  "name": "\\PVCThreeApxC"
+ },
+ "18": {
+  "w": 226.77,
+  "h": 311.81,
+  "name": "\\PCoveringMap"
+ },
+ "19": {
+  "w": 170.08,
+  "h": 155.91,
+  "name": "\\PCoveringMapB"
+ },
+ "20": {
+  "w": 170.08,
+  "h": 56.69,
+  "name": "\\PCoveringMapC"
+ },
+ "21": {
+  "w": 226.77,
+  "h": 297.64,
+  "name": "\\PThreeReg"
+ },
+ "22": {
+  "w": 226.77,
+  "h": 141.73,
+  "name": "\\PCyclesAndCovers"
+ },
+ "25": {
+  "w": 226.77,
+  "h": 65.2,
+  "name": "\\PSameNeigh"
+ },
+ "26": {
+  "w": 85.04,
+  "h": 68.03,
+  "name": "\\PCoverExFourReg"
+ },
+ "27": {
+  "w": 226.77,
+  "h": 311.81,
+  "name": "\\PCoverExThreeReg"
+ },
+ "29": {
+  "w": 198.43,
+  "h": 68.03,
+  "name": "\\PCoverExThreeRegB"
+ },
+ "30": {
+  "w": 226.77,
+  "h": 73.7,
+  "name": "\\PNeighEx"
+ },
+ "36": {
+  "w": 226.77,
+  "h": 226.77,
+  "name": "\\PUniqueIds"
+ },
+ "37": {
+  "w": 226.77,
+  "h": 226.77,
+  "name": "\\PGather"
+ },
+ "38": {
+  "w": 226.77,
+  "h": 243.78,
+  "name": "\\PGreedy"
+ },
+ "50": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroTopo"
+ },
+ "51": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroCol"
+ },
+ "53": {
+  "w": 195.59,
+  "h": 19.84,
+  "name": "\\PIntroDegOne"
+ },
+ "54": {
+  "w": 195.59,
+  "h": 19.84,
+  "name": "\\PIntroDegTwo"
+ },
+ "55": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroTwo"
+ },
+ "56": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroId"
+ },
+ "57": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdA"
+ },
+ "58": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdAA"
+ },
+ "59": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdB"
+ },
+ "60": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdBB"
+ },
+ "61": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdC"
+ },
+ "62": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdCC"
+ },
+ "63": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdD"
+ },
+ "64": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdDD"
+ },
+ "65": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdE"
+ },
+ "66": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdEE"
+ },
+ "67": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdBad"
+ },
+ "68": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroIdDir"
+ },
+ "69": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroMis"
+ },
+ "78": {
+  "w": 223.94,
+  "h": 45.35,
+  "name": "\\PIntroLbTwoA"
+ },
+ "79": {
+  "w": 223.94,
+  "h": 45.35,
+  "name": "\\PIntroLbTwoPN"
+ },
+ "80": {
+  "w": 223.94,
+  "h": 51.02,
+  "name": "\\PIntroLbTwoB"
+ },
+ "81": {
+  "w": 223.94,
+  "h": 51.02,
+  "name": "\\PIntroLbTwoC"
+ },
+ "82": {
+  "w": 223.94,
+  "h": 19.84,
+  "name": "\\PIntroLbTwoD"
+ },
+ "83": {
+  "w": 223.94,
+  "h": 45.35,
+  "name": "\\PIntroLbTwoE"
+ },
+ "86": {
+  "w": 170.08,
+  "h": 212.6,
+  "name": "\\PWave"
+ },
+ "87": {
+  "w": 170.08,
+  "h": 189.92,
+  "name": "\\PBFS"
+ },
+ "88": {
+  "w": 223.94,
+  "h": 181.42,
+  "name": "\\PLeader"
+ },
+ "89": {
+  "w": 170.08,
+  "h": 178.58,
+  "name": "\\PDFS"
+ },
+ "90": {
+  "w": 223.94,
+  "h": 161.57,
+  "name": "\\PPipeline"
+ },
+ "91": {
+  "w": 1035.0,
+  "h": 405.0,
+  "name": "\\PClocks"
+ },
+ "92": {
+  "w": 261.0,
+  "h": 320.0,
+  "name": "\\PCoverFreeSet"
+ },
+ "93": {
+  "w": 747.0,
+  "h": 692.0,
+  "name": "\\PBipartiteModel"
+ },
+ "94": {
+  "w": 637.0,
+  "h": 1340.0,
+  "name": "\\PBipartiteModelExamples"
+ },
+ "95": {
+  "w": 870.0,
+  "h": 500.0,
+  "name": "\\PRoundElimination"
+ },
+ "96": {
+  "w": 579.0,
+  "h": 22.0,
+  "name": "\\PSOPathIntuition"
+ },
+ "97": {
+  "w": 664.0,
+  "h": 304.0,
+  "name": "\\PSOPathLBConstruction"
+ },
+ "98": {
+  "w": 816.0,
+  "h": 1334.0,
+  "name": "\\PSOFullTree"
+ },
+ "99": {
+  "w": 724.0,
+  "h": 148.0,
+  "name": "\\PEncodingThreeColoring"
+ },
+ "100": {
+  "w": 722.0,
+  "h": 102.0,
+  "name": "\\PRandomizedRE"
+ }
+}

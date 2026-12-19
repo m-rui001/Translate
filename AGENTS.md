@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-`E:/Translate` ("坟头草译") is a Python translation and book-production pipeline that turns foreign-language books into Chinese EPUBs. It covers source extraction, chunked LLM translation, terminology/style enforcement, deterministic text cleanup, guarded polish, EPUB assembly, and automated QA.
+`E:/Translate` ("坟头草译") 把外文书译成中文成品。**2026-12-19 起进入 Typst 阶段**：旧 Python 管线脚本已从仓库删除，翻译由子 agent 直接完成（`hc:` 免费模型仅作辅助），新书用 **Typst** 写作并用 `typst compile` 产出 PDF，插图用 CeTZ 重绘。历史 EPUB（128 本）保留在 `out/`，旧数据/文档归档在 `archive/`。
 
 Current editorial direction (supersedes the public-domain/literary-only wording in `README.md`):
 
@@ -12,11 +12,21 @@ Current editorial direction (supersedes the public-domain/literary-only wording 
 - Use subagents for parallel book scouting, research, translation, and polish work.
 - Do thorough, evidence-backed work; avoid superficial edits or token checks.
 
-Final deliverables live in `out/` as `书名（坟头草译）.epub`. Source books (`books/`), intermediates (`work/`), and one-off scripts are local and mostly gitignored. Code in `pipeline*/`, deliverables in `out/`, and review/QA records in `docs/` are tracked.
+Final deliverables live in `out/` (历史 `书名（坟头草译）.epub`；新书 `书名（坟头草译）.pdf` 及其 Typst 源)。当前目录布局：
+
+- `books/` — 原始书稿（本地，gitignored；可放在此或由子 agent 下载到 `work/typst/<book>/raw/`）
+- `out/` — 成品（EPUB / PDF）
+- `pipeline_typst/<book>/` — 新书 Typst 源工程（可重放，tracked）
+- `work/typst/<book>/` — 新书中间产物（`raw/`、`extracted/` 等，gitignored）
+- `work/scratch/` — 临时文件/探测结果；`work/legacy/` — 旧管线中间产物
+- `docs/` — `reviews/`、`repairs/`、`notes/`
+- `archive/` — 旧管线归档数据（批量译文、修订 JSON、报告等）
+- `AGENTS.md`、`README.md`、`MEMORY.md`、`LICENSE`
 
 ## Architecture & Data Flow
 
-1. **Extract / fetch** — source EPUB/PDF/FB2/TXT -> chapter JSON with `{id, title_en, title_zh, blocks}`; blocks are `{"type":"p","text":...}` or `{"type":"verse","lines":[...]}`. Main paths: `pipeline/extract.py`, `pipeline_gutenberg/extract_gutenberg.py`, `pipeline_new/epub_extract.py`.
+> 以下 1–4 为旧 Python/EPUB 管线说明（脚本已于 2026-12-19 删除，仅作历史与 `archive/` 数据参考）；当前新书流程见本文件「Typst 排版（2026-12-19 起）」。
+1. **Extract / fetch** — source EPUB/PDF/FB2/TXT -> chapter JSON with `{id, title_en, title_zh, blocks}`; blocks are `{"type":"p","text":...}` or `{"type":"verse","lines":[...]}`. （旧路径：`pipeline/extract.py`, `pipeline_gutenberg/extract_gutenberg.py`, `pipeline_new/epub_extract.py`。）
 2. **Plan and translate** — per-chapter `analysis.txt`, `chunks.json`, and `chunkNN/` directories. Drivers (`pipeline/run.py`, `pipeline_new/run_new.py`, `pipeline_whale/run.py`, etc.) use `ThreadPoolExecutor`. `workflow*.py` runs staged LLM prompts (draft -> critique -> revised draft -> review -> final -> optional proofread -> deterministic cleanup -> structure repair). Accepted text is saved as `chunkNN/final.txt` with `meta.json`; chapter output is assembled to `chapter.md`. Chunk finals are a source of truth.
 3. **Terminology, style, and cleanup** — `glossary.py` injects only relevant name/term pairs per chunk; `style.py` carries the Chinese prose/format contract. Deterministic cleanup and repairs live in `postprocess.py`, `hygiene.py`, `normalise_quotes.py`, `fix_quotes.py`, `normalize_names.py`. Guarded LLM polish and alignment live in `polish.py`, `polish2.py`, `audit_polish.py`, and `pipeline_polish/`.
 4. **Assemble and QA** — shared builders (`pipeline_build/build_all.py`, `build_gutenberg.py`, `build_pub.py`) and per-book/batch builders write EPUBs to `out/`. Revisions in `pipeline_gutenberg/revisions/<book>.json` override extracted/translated content before packaging. Mechanical gates and semantic spot checks run afterward.
@@ -124,6 +134,21 @@ Check individual scripts for hardcoded book keys, work directories, and extra fl
 
 ## Runtime/Tooling Preferences
 
+- **Required runtime**: Python 3.13 on Windows; invoke `python`. Use `-X utf8` or `PYTHONIOENCODING=utf-8` for Chinese console output.
+- **Typst 排版（2026-12-19 起）**：
+  - 之后的新书排版/文档写作统一用 **Typst**（`.typ`），不要再用 LaTeX 语法或旧 HTML 拼装那一套；本机 `typst` 0.15.1 已装，AI 用 Typst skill 已装到 `~/.agents/skills/typst/`（来源 `lucifer1004/claude-skill-typst`，含 `SKILL.md`、语法/排版/表格/学术/migration 文档、API 与宏包搜索脚本）。写 `.typ` 前先读该 skill 的 `SKILL.md` 对应章节；用 `typst compile` 验证，按需导出 HTML/PNG/pdftotext 检查。
+  - 数学公式写 Typst 数学（`$...$`），不做 Unicode 上下标近似；中文排版设 `#set text(lang: "zh")`，注意中文字体、标点、段落缩进与外文字体回退。
+  - **插图重绘**：需要插图时用 **CeTZ**（`@preview/cetz`，当前 0.5.x）重绘而非截位图；CeTZ 代码要简洁、优雅、结构清晰，并写**中文注释**。每次编译成功后都要把渲染出的图与原图/参考图做视觉对比（导出 PNG 并用图像查看，核对布局、标注、比例、线型与文字），不一致就迭代重绘，直到忠实原图。**禁止直接放从原 PDF 裁出的带英文正文/英文图注的位图**（会截断、带入页眉页脚）；裁图必须紧贴图形边界，示意图一律 CeTZ 重绘并中文化。
+  - **统一中文版式契约（2026-12-19 起，所有书强制）**：
+    - 字体回退栈：`#set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.2–10.5pt, lang: "zh", region: "cn")`（西文用 Times New Roman，中文回退思源宋体；不要只设 `Noto Serif SC`，否则英文弯引号/标点会出现异常间距）；标题用 `Noto Sans SC`。
+    - Typst 的 `par.leading` 是**行间附加空隙**，不是行高倍数：中文正文用 `0.82–0.9em`（默认约 0.65em），图注/表格/引用块用 `0.7–0.78em`；**禁止 `leading: 1.3em` 以上**（会导致行距翻倍）。
+    - 首行缩进全局 `#set par(justify: true, leading: 0.85em, spacing: 0.8em, first-line-indent: (amount: 2em, all: true))`；标题、图注、表格、公式、列表内 `first-line-indent: 0pt`。
+    - 图注/表注：位于固定宽度块（约 88%）内，正文式两端对齐、行距 0.72em，不要用 `align(center)` 让多行图注逐行居中。
+    - 列表项：用 `grid(columns: (auto, 1fr))` 或与标号等宽悬挂缩进（约 1.05em），禁止把 `1.` 写进正文却配 1.5–2.7em 悬挂缩进（换行错位）。
+    - 参考文献：`grid(columns: (auto, 1fr), column-gutter: 0.45em)` + 9.2–9.6pt，西文优先 Times New Roman，按组加小标题；编号条目对齐、悬挂清晰。
+    - 交叉引用：译文不得出现 `第?节/第?页/图?`；原文的 Sec./Eq./Fig./page 引用要按语义落到 `第 X 节/式 X/图 X`（不能统一译成「页」）；编译后扫描 PDF 文本确认无 `?`。
+    - 数学：不得残留 `""_(...)` / `""^(...)` 空基上下标（`"H" ""_(2) "O"` 会排成 H 2 O）；写 `"H"_2"O"`、`10^(-4) "K"`、`°"C"`；`\!` 负细空格是 `#h(-0.17em)` 左右，不是 `#h(-1em)`。
+  - **交付前强制视觉 QA（编译成功≠完成）**：每本书必须用 `pymupdf` 渲染并实际查看至少 8 类代表页 —— 封面、目录、正文跨页、含行间公式页、图页（每个 CeTZ 图单独渲染）、长图注页、表页、参考文献页；检查行距、缩进、标题层级、断页、重叠/裁切、英文字符串残留。再跑文本级扫描：`?`/`[[`/`@ref`/`""_(`/`\ref`/`TODO`/`{{`、PDF 书签数、页数、字体嵌入。子 agent 报告必须附这些实际渲染检查的结论，不能只报「compile 0 errors」。
 - **Required runtime**: Python 3.13 on Windows; invoke `python`. Use `-X utf8` or `PYTHONIOENCODING=utf-8` for Chinese console output.
 - **Dependencies**: no manifest, lockfile, or setup config exists. Inferred third-party packages are `requests`, `lxml`, and `pymupdf`; `opencc` is optional (some gates silently skip it). Most scripts otherwise use the standard library.
 - **External commands**: EPUB generation is pure Python (`zipfile` + XML). Shell/PowerShell helpers exist in `pipeline/supervise.sh`, `pipeline/kill_all.ps1`, and `pipeline_proust/assemble_when_done.sh` and may expect local processes such as a proxy at `127.0.0.1:8317` or `/e/tools/freeai/cliproxy/cli-proxy-api.exe`.

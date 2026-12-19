@@ -1,0 +1,24 @@
+{
+ "1": [
+  {
+   "num": "1.1",
+   "block": "#tabcap(\"1.1\")[具有不同平均晶粒尺寸（$d$）的材料中每个晶粒的位错数。假设多晶材料中的位错密度（$rho$）为 $10^(12) \"m\"^(-2)$ 或 $10^(13) \"m\"^(-2)$]\n#block(width: 100%, above: 0.25em, below: 0.9em)[\n  #set par(first-line-indent: 0em, justify: false, leading: 0.58em)\n  #text(size: 8.6pt)[\n    #table(\n      columns: (2.7fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),\n      inset: (x: 4pt, y: 3.2pt),\n      align: center + horizon,\n      stroke: (x, y) => if y == 0 { (top: 0.8pt + luma(80), bottom: 0.6pt + luma(80)) } else { (bottom: 0.3pt + luma(190)) },\n      table.header([平均晶粒尺寸 $d \\/ \"µm\"$], [100], [50], [10], [5], [1], [0.5], [0.1]),\n      [每晶粒位错数（$rho = 10^(12) \"m\"^(-2)$）], [10,000], [2,500], [100], [25], [1], [0.25], [0.01],\n      [每晶粒位错数（$rho = 10^(13) \"m\"^(-2)$）], [100,000], [25,000], [1,000], [250], [10], [2.5], [0.1]\n    )\n  ]\n]"
+  }
+ ],
+ "5": [
+  {
+   "num": "5.1",
+   "block": "#tabcap(\"5.1\")[由第一性原理与 EAM 势计算得到的能量因子，用于评估位错芯的弹性能（Tsuru et al. 2013）。转载自 J. Phys: Condens. Matter.，第 25 卷，Tsuru et al.，表 1(c)，版权所有（2020），经 IOP 许可]\n#block(width: 100%, above: 0.25em, below: 0.9em)[\n  #set par(first-line-indent: 0em, justify: false, leading: 0.58em)\n  #text(size: 8.6pt)[\n    #table(\n      columns: (1.2fr, 1.4fr, 1.4fr, 1.4fr, 1.4fr),\n      inset: (x: 4pt, y: 3.2pt),\n      align: center + horizon,\n      stroke: (x, y) => if y == 0 { (top: 0.8pt + luma(80), bottom: 0.6pt + luma(80)) } else { (bottom: 0.3pt + luma(190)) },\n      table.header([方法], [基面 $chevron.l a chevron.r$ $K_e$ (GPa)], [基面 $chevron.l a chevron.r$ $K_s$ (GPa)], [柱面 $chevron.l a chevron.r$ $K_e$ (GPa)], [柱面 $chevron.l a chevron.r$ $K_s$ (GPa)]),\n      [DFT], [3.88], [2.93], [4.10], [2.98],\n      [EAM], [2.49], [2.03], [4.55], [3.52]\n    )\n  ]\n]"
+  },
+  {
+   "num": "5.2",
+   "block": "#tabcap(\"5.2\")[六方 Mg 的晶格参数与弹性常数]\n#block(width: 100%, above: 0.25em, below: 0.9em)[\n  #set par(first-line-indent: 0em, justify: false, leading: 0.58em)\n  #text(size: 8.6pt)[\n    #table(\n      columns: (2.0fr, 1fr, 0.9fr, 1fr, 1fr, 1fr, 1fr, 1fr),\n      inset: (x: 4pt, y: 3.2pt),\n      align: center + horizon,\n      stroke: (x, y) => if y == 0 { (top: 0.8pt + luma(80), bottom: 0.6pt + luma(80)) } else { (bottom: 0.3pt + luma(190)) },\n      table.header([方法], [$a$ (Å)], [$c\\/a$], [$c_(11)$], [$c_(33)$], [$c_(12)$], [$c_(13)$], [$c_(44)$]),\n      [DFT], [3.203], [1.614], [62.4], [70.9], [22.0], [21.9], [11.7],\n      [实验值（Hearmon 1979）], [3.209], [1.623], [59.3], [61.5], [25.7], [21.4], [16.4]\n    )\n  ]\n]"
+  }
+ ],
+ "10": [
+  {
+   "num": "10.1",
+   "block": "#tabcap(\"10.1\")[小疲劳裂纹的定义（Ritchie and Lankford 1986）]\n#block(width: 100%, above: 0.25em, below: 0.9em)[\n  #set par(first-line-indent: 0em, justify: false, leading: 0.58em)\n  #text(size: 8.2pt)[\n    #table(\n      columns: (1.4fr, 2.1fr, 2.1fr, 2.2fr),\n      inset: (x: 4pt, y: 3.2pt),\n      align: left + top,\n      stroke: (x, y) => if y == 0 { (top: 0.8pt + luma(80), bottom: 0.6pt + luma(80)) } else { (bottom: 0.3pt + luma(190)) },\n      table.header([小裂纹类型], [特征], [临界裂纹长度的判据], [参考文献]),\n      [微观结构小裂纹], [取决于微观结构；概率性裂纹扩展], [临界微观结构尺寸，例如晶粒尺寸], [（Goto 1994；Omura 等，2017；Koyama 等，2017a；Chowdhury 和 Sehitoglu 2016）],\n      [力学小裂纹], [$Delta K$ 不可用], [塑性区尺寸], [（Hironobu 等，1992；Li 等，2017a）],\n      [物理小裂纹], [尺寸小，裂纹扩展呈非稳态], [工程裂纹长度，例如 $< 0.5\\/1.0 \"mm\"$], [（Suresh 和 Ritchie 1984；Fukumura 等，2017）],\n      [化学小裂纹], [裂纹表面的化学反应显著起作用], [最大至 10 mm，取决于反应动力学与频率], [（Gangloff 1985）]\n    )\n  ]\n]"
+  }
+ ]
+}
