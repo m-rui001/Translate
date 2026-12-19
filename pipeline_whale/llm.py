@@ -107,12 +107,17 @@ NS_PROVIDER = {
     "mm": "cc-switch-mini-max",
     "in": "intern-ai",
     "ds": "bailian",
+    # Current hcnsec/cc-switch channels (models.json); used when the local
+    # 8317 gateway is unavailable. These endpoints are reachable via LOCAL_PROXY.
+    "hc": "hcnsec",
+    "hm": "cc-switch-mini-max-en",
 }
-# xm/x2 measured together at 3.37 ok/s at 12-way (6 each) and 2.88 at 16, so 6 is the
-# per-key optimum; the two share one host, which is why going wider only queues.
+# xm/x2 measured together at 3.37 ok/s at 12-way (6 each) and 2.88 at 16, so 6 is
+# the per-key optimum; the two share one host, which is why going wider only queues.
 LIMITS = {"lc": 10, "cs": 160, "csf": 12, "ox": 6, "oxc": 3, "oxg": 4, "oxd": 3,
           "xm": 6, "x2": 6, "ia": 4, "qw": 4, "km": 3, "gl": 3, "ds": 3,
-          "mm": 3, "in": 3}
+          "mm": 3, "in": 3, "hc": 4, "hm": 4}
+FORCE_PROXY = {"hc", "hm"}
 # bailian rejects a temperature on some of its models; omit the field there
 NO_TEMPERATURE = {"km"}
 # models that burn the budget on hidden reasoning before answering: demand room
@@ -224,6 +229,10 @@ def chat(messages, model: str, temperature=0.7, max_tokens=8000, tag="",
         body["enable_thinking"] = True
     else:
         body["enable_thinking"] = False
+    # hcnsec's reasoning models accept OpenAI's effort hint; "low" cuts hidden
+    # reasoning from thousands of tokens to negligible amounts on real chunks.
+    if ns in FORCE_PROXY:
+        body["reasoning_effort"] = os.environ.get("HCN_REASONING_EFFORT", "low")
     if benched(model):
         raise RuntimeError(f"{model} benched after repeated hard failures")
     sem = _sem(ns)
@@ -232,9 +241,12 @@ def chat(messages, model: str, temperature=0.7, max_tokens=8000, tag="",
         t0 = time.time()
         sem.acquire()
         try:
-            routes = [{"http": "", "https": ""}]
-            if PROXY:
-                routes.append({"http": PROXY, "https": PROXY})
+            if PROXY and ns in FORCE_PROXY:
+                routes = [{"http": PROXY, "https": PROXY}, {"http": "", "https": ""}]
+            else:
+                routes = [{"http": "", "https": ""}]
+                if PROXY:
+                    routes.append({"http": PROXY, "https": PROXY})
             r, err = None, None
             for pr in routes:
                 try:

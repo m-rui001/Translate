@@ -152,6 +152,41 @@ BOOKS = {
         "lang": "en", "gids": [4465, 4466, 4467, 4468], "died": 1909,
         "note": "英国心理小说先驱，中文无全译；四卷全译",
     },
+
+    # ── Non-fiction / essays ─────────────────────────────────────────────────
+    "analysisofmind": {
+        "title_zh": "心的分析", "title_src": "The Analysis of Mind",
+        "author_zh": "伯特兰·罗素", "author_src": "Bertrand Russell",
+        "lang": "en", "gids": [2529], "died": 1970,
+        "profile": "essay",
+        "note": "一九二一年哲学心理学讲稿；扩展公版文学之外的年代与主题，据 Project Gutenberg 第2529号文本译出",
+    },
+    "onachinesescreen": {
+        "title_zh": "在中国屏风上", "title_src": "On a Chinese Screen",
+        "author_zh": "威廉·萨默塞特·毛姆", "author_src": "W. Somerset Maugham",
+        "lang": "en", "gids": [48788], "died": 1965,
+        "min_paras": 1,
+        "exclude": ["c001"],
+        "profile": "sketch",
+        "note": "一九二二年中国各地旅行速写五十八篇；扩展公版文学之外的年代与主题，据 Project Gutenberg 第48788号文本译出",
+    },
+    "we": {
+        "title_zh": "我们", "title_src": "We",
+        "author_zh": "叶甫盖尼·扎米亚京", "author_src": "Yevgeny Zamyatin",
+        "lang": "en", "gids": [61963], "died": 1937,
+        "exclude": ["c002", "c004"],
+        "profile": "fiction",
+        "synopsis_lines": True,
+        "note": "一九二四年俄文反乌托邦小说，据 Project Gutenberg 第61963号英译本（Gregory Zilboorg 译）译出；扩展公版文学之外的年代与主题",
+    },
+    "wiganpier": {
+        "title_zh": "通往威根码头之路", "title_src": "The Road to Wigan Pier",
+        "author_zh": "乔治·奥威尔", "author_src": "George Orwell",
+        "lang": "en", "gids": [], "died": 1950,
+        "profile": "essay",
+        "source_url": "https://gutenberg.net.au/ebooks02/0200391h.html",
+        "note": "一九三七年英国北部煤矿区调查报道与社会主义论辩，据 Project Gutenberg Australia 电子本（0200391h）十三节全文译出；扩展公版文学之外的年代与主题",
+    },
 }
 
 

@@ -38,6 +38,8 @@ CALL_TIMEOUT = float(os.environ.get("WF_TIMEOUT", "600"))
 # chat_pool walks the whole writer pool after a failure, so retries multiply across
 # every model: 4 retries over 8 models is 32 dead requests before a chunk gives up.
 CALL_RETRIES = int(os.environ.get("WF_RETRIES", "4"))
+# Reasoning models can spend the default 16k budget before emitting content.
+FIRST_TOKENS = int(os.environ.get("WF_FIRST_TOKENS", "16000"))
 
 SYS_WRITER = (
     "你是当代最优秀的中文文学译者之一，长期翻译十九世纪英美散文与诗歌，"
@@ -382,7 +384,7 @@ def translate_chunk(blocks, outdir, pools, tag_, nums=True, resume=True,
             break
         try:
             t1 = call(p_first(source, analysis_text, gl, extra), SYS_WRITER,
-                      pool, 16000, 0.72, "first")
+                      pool, FIRST_TOKENS, 0.72, "first")
         except Exception as e:  # noqa: BLE001
             meta["skipped"].append(f"first:{str(e)[:100]}")
             pool = pool[1:]
@@ -401,7 +403,7 @@ def translate_chunk(blocks, outdir, pools, tag_, nums=True, resume=True,
         try:
             t1 = call(p_first(source, analysis_text, gl, extra) +
                       f"\n\n上一次的输出有这些问题：{prob or '不完整'}。请严格逐段对应重译。",
-                      SYS_WRITER, [pool[0]], 16000, 0.6, "first_retry")
+                      SYS_WRITER, [pool[0]], FIRST_TOKENS, 0.6, "first_retry")
             got2 = tag(t1, "first_translation") or strip_fence(t1)
             if len(got2) >= min_ok and (not structure_problem(blocks, got2)
                                         or len(got2) > len(got)):

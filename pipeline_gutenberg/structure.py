@@ -435,7 +435,10 @@ def contents_anchored(lines: list[str], min_count: int = 3) -> list[int]:
 
     heads: list[str] = []
     end_of_contents = start
-    for j, l in enumerate(lines[start + 1:start + 80], start + 1):
+    # Long contents lists (58 entries in Maugham's *On a Chinese Screen*, each
+    # separated by a blank line) run past 80 lines; the loop stops at the first
+    # unparsable line anyway, so give it room for a full-length table.
+    for j, l in enumerate(lines[start + 1:start + 240], start + 1):
         t = l.strip()
         # entries are separated by blank lines, so gaps are not the end of the
         # block; only an unparsable line is
@@ -545,13 +548,21 @@ def allcaps_titles(lines: list[str], min_count: int = 3) -> list[int]:
             if l.strip() and len(l.strip()) > 2
             and l.strip() == l.strip().upper()
             and l.strip("_*=-— ") != ""
-            and len(l.strip().split()) <= 8
+            and (len(l.strip().split()) <= 8
+                 or re.match(r"^(?:LECTURE|CHAPTER|PART|BOOK|SECTION)\b",
+                             l.strip()))
             # A heading is flush with the left margin. Every false positive on this
             # shelf was indented: `Dubliners` sets three newspaper clippings inside
             # "A Painful Case" at five spaces (`     A PAINFUL CASE`,
             # `     ROYAL EXCHANGE WARD`), `Buddenbrooks` runs the author line in from
             # the edge, and `Tess` indents its epigraph. No real chapter heading does.
             and not l[:1].isspace()
+            # A heading starts with a letter or digit. A quoted ALL-CAPS shout
+            # (`"WHY?`, `"FANCY`, `"STOP!"`) or an emphasised word (`_MEPHI_`)
+            # is body text that merely happens to sit alone between blanks; in
+            # Zamyatin's *We* those false hits split records 27 and 31 and
+            # stranded the exclamations as one-paragraph chapters.
+            and l.strip()[:1].isalnum()
             and _standalone(lines, i)]
     if len(caps) < min_count:
         return []

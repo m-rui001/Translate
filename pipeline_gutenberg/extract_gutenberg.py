@@ -24,6 +24,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import os
 import re
@@ -47,8 +48,17 @@ LICENCE_LINE = re.compile(
     r"^(?:End of (?:the )?Project Gutenberg.*|\*\*\* ?END OF.*|"
     r"Produced by .{0,80}|Updated editions will replace the previous one.*|"
     r"This eBook is for the use of anyone anywhere.*)$", re.I)
-# Gutenberg italic marking, always a balanced pair inside one line
-ITAL = re.compile(r"(?<!\w)_([^_\n]{1,200})_(?!\w)")
+# Standalone end-matter: a closing "THE END.", the printer's imprint, or the
+# proofreader's notes after the text. Everything from this line on is editorial
+# matter, not prose, so the final chapter must stop there.
+END_MATTER = re.compile(
+    r"^(?:THE END\.?|"
+    r"(?i:Transcriber'?s notes?:?)|"
+    r"(?i:PRINTED IN (?:GREAT BRITAIN|ENGLAND|THE UNITED STATES)\b.*))$")
+# Gutenberg italic marking, always a balanced pair inside one line. The span can
+# be a whole quoted poem or paragraph, so 200 chars truncated real emphasis in
+# *On a Chinese Screen*; 1000 covers a full paragraph without going greedy.
+ITAL = re.compile(r"(?<!\w)_([^_\n]{1,1000})_(?!\w)")
 
 
 def mark_italics(s: str) -> str:
@@ -77,7 +87,8 @@ def fold(lines: list[str]) -> str:
     return mark_italics(out)
 
 
-def build_blocks(lines: list[str], starts: list[int]) -> list[tuple[str, list[dict]]]:
+def build_blocks(lines: list[str], starts: list[int],
+                 synopsis_lines: bool = False) -> list[tuple[str, list[dict]]]:
     """Split at `starts`, returning (chapter title, blocks) pairs."""
     chapters: list[tuple[str, list[dict]]] = []
     front = lines[:starts[0]] if starts else lines
@@ -86,20 +97,47 @@ def build_blocks(lines: list[str], starts: list[int]) -> list[tuple[str, list[di
         end = starts[j + 1] if j + 1 < len(starts) else len(lines)
         body = lines[at:end]
         title = body[0].strip()
-        chapters.append((title, to_blocks(body[1:], skip_head=True, title=title)))
+        content_at = 1
+        # A heading can carry its ALL-CAPS title on the next line, either flush
+        # (wrapped heading) or after a blank line:
+        #   CHAPTER I.            XXXIX
+        #   THE TWO SISTERS.      <blank>
+        #                         THE MISSIONARY LADY
+        # Keep the title in the chapter heading instead of turning it into the
+        # chapter's first paragraph.
+        if title.isupper() and len(body) > 1:
+            j = 1
+            while j < len(body) and not body[j].strip():
+                j += 1
+            nxt = body[j].strip() if j < len(body) else ""
+            if nxt and nxt.isupper() and len(nxt.split()) <= 8 \
+                    and not nxt.startswith(("*", "[")):
+                title = title + " " + nxt
+                content_at = j + 1
+        chapters.append((title, to_blocks(body[content_at:], skip_head=True,
+                                          title=title,
+                                          synopsis_lines=synopsis_lines)))
     return chapters
 
 
-def to_blocks(lines: list[str], skip_head: bool = False, title: str = "") -> list[dict]:
+def to_blocks(lines: list[str], skip_head: bool = False, title: str = "",
+              synopsis_lines: bool = False) -> list[dict]:
     blocks: list[dict] = []
     if title:
         blocks.append({"type": "head", "text": title})
     buf: list[str] = []
+    first_para = True
 
     def flush():
-        nonlocal buf
+        nonlocal buf, first_para
         if buf:
-            t = fold(buf)
+            if (synopsis_lines and first_para and len(buf) >= 2
+                    and all(len(x) <= 60 and x[:1].isupper()
+                            and not re.search(r"[.?!,;:]$", x) for x in buf)):
+                t = " — ".join(buf)
+            else:
+                t = fold(buf)
+            first_para = False
             if t:
                 blocks.append({"type": "p", "text": t})
             buf = []
@@ -111,6 +149,9 @@ def to_blocks(lines: list[str], skip_head: bool = False, title: str = "") -> lis
             continue
         if JUNK.match(line) or LICENCE_LINE.match(line):
             continue
+        if END_MATTER.match(line):
+            flush()
+            break
         buf.append(line)
     flush()
     return blocks
@@ -119,6 +160,7 @@ def to_blocks(lines: list[str], skip_head: bool = False, title: str = "") -> lis
 def run(book: str, min_paras: int = 3) -> dict:
     import books_meta
     meta = books_meta.BOOKS[book]
+    min_paras = int(meta.get("min_paras", min_paras))
     src = os.path.join(ROOT, "work", "work_gutenberg", "src", book + ".txt")
     out = os.path.join(ROOT, "work", "work_gutenberg", book, "src")
     os.makedirs(out, exist_ok=True)
@@ -127,7 +169,14 @@ def run(book: str, min_paras: int = 3) -> dict:
     lines = structure.strip_licence(raw).split("\n")
     kind, starts = structure.chapter_starts(lines)
 
-    chapters = build_blocks(lines, starts)
+    chapters = build_blocks(lines, starts,
+                            synopsis_lines=bool(meta.get("synopsis_lines")))
+    # Re-extraction can produce fewer chapters than the previous run (fixing a
+    # false heading removes its split). Leftover cNNN.json files would still be
+    # globbed by the chunker and the builder, resurrecting the old split as
+    # extra chapters, so clear the directory before writing the new set.
+    for old in glob.glob(os.path.join(out, "c*.json")):
+        os.remove(old)
     index, kept = [], 0
     for i, (title, blocks) in enumerate(chapters, 1):
         paras = [b for b in blocks if b["type"] == "p" and b["text"].strip()]

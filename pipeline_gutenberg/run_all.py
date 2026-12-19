@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -38,8 +39,17 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline_whale"))
 
 import workflow as wf            # noqa: E402
 import chunk as chunktool       # noqa: E402
+import books_meta               # noqa: E402
+import essay_prompts            # noqa: E402
+import sketch_prompts           # noqa: E402
+import fiction_prompts          # noqa: E402
 
-WRITER = ["lc:deepseek-v4.1-flash"]  # local freeai gateway :8317 (NOT openox)
+def _pool(env: str, default: str) -> list[str]:
+    return [m.strip() for m in os.environ.get(env, default).split(",") if m.strip()]
+
+WRITER = _pool("GUT_WRITER", "hc:MiniMax-M3.1-Flash,hm:MiniMax-M78")
+AUDITOR = _pool("GUT_AUDITOR", "hm:MiniMax-M78")
+POLISHER = _pool("GUT_POLISHER", "hc:MiniMax-M3.1-Flash,hm:MiniMax-M78")
 _print_lock = threading.Lock()
 
 
@@ -85,17 +95,30 @@ def chunk_plan(book: str) -> dict:
     src = os.path.join(ROOT, "work", "work_gutenberg", book, "src")
     cdir = os.path.join(ROOT, "work", "work_gutenberg", book, "chunks")
     os.makedirs(cdir, exist_ok=True)
+    meta = books_meta.BOOKS.get(book, {})
+    exclude = set(meta.get("exclude") or ())
     plan = {}
     for p in sorted(glob.glob(os.path.join(src, "c*.json"))):
         cid = os.path.splitext(os.path.basename(p))[0]
-        cache = os.path.join(cdir, cid + ".json")
-        if os.path.exists(cache):
-            plan[cid] = json.load(open(cache, encoding="utf-8"))
+        if cid in exclude:
             continue
         d = json.load(open(p, encoding="utf-8"))
+        sig = hashlib.sha1(
+            json.dumps(d.get("blocks", []), ensure_ascii=False,
+                       sort_keys=True).encode("utf-8")).hexdigest()
+        cache = os.path.join(cdir, cid + ".json")
+        if os.path.exists(cache):
+            cached = json.load(open(cache, encoding="utf-8"))
+            # Re-extraction can change a chapter's blocks while keeping its cid.
+            # Never reuse a plan (or its cached translations) from stale source.
+            if (cached.get("src_sig") == sig
+                    and cached.get("title_src") == d.get("title", "")):
+                plan[cid] = cached
+                continue
         chunks = chunktool.chunk_blocks(d["blocks"])
         spec = {"id": cid, "title_src": d.get("title", ""),
-                "title_zh": d.get("title", ""), "chunks": chunks}
+                "title_zh": d.get("title", ""), "src_sig": sig,
+                "chunks": chunks}
         json.dump(spec, open(cache, "w", encoding="utf-8"), ensure_ascii=False)
         plan[cid] = spec
     return plan
@@ -112,11 +135,15 @@ def analyse(book: str, spec: dict, chapter_dir: str) -> str:
         text = "（短章，无需整体分析。）"
     else:
         try:
+            # Analysis keeps to the first writer: reasoning-heavy secondary models
+            # can spend the 2,500-token analysis budget before emitting content.
             text, _ = wf.llm.chat_pool(
                 [{"role": "system", "content": wf.SYS_AUDITOR},
                  {"role": "user", "content": wf.p_analysis(
                      spec["title_src"], spec["title_zh"], body[:9000])}],
-                WRITER, max_tokens=2500, temperature=0.4,
+                WRITER[:1],
+                max_tokens=int(os.environ.get("WF_ANALYSIS_TOKENS", "2500")),
+                temperature=0.4,
                 tag=f"{book}:{spec['id']}:analysis", timeout=300)
             text = wf.tag(text, "analysis") or text
         except Exception as e:      # noqa: BLE001
@@ -130,19 +157,32 @@ def run_book(book: str, workers: int, audit: bool, resume: bool) -> dict:
     out_root = os.path.join(work, "out")
     os.makedirs(out_root, exist_ok=True)
 
+    meta = books_meta.BOOKS.get(book, {})
+    if meta.get("profile") == "essay":
+        essay_prompts.apply(wf, meta)
+    elif meta.get("profile") == "sketch":
+        sketch_prompts.apply(wf, meta)
+    elif meta.get("profile") == "fiction":
+        fiction_prompts.apply(wf, meta)
+
     gl = load_glossary(work)
     wf.rel_gl, wf.render_gl = make_render(gl)
 
     plan = chunk_plan(book)
+    for cid in plan:
+        os.makedirs(os.path.join(out_root, cid), exist_ok=True)
+    with ThreadPoolExecutor(max_workers=min(workers, max(1, len(plan)))) as ex:
+        futs = {ex.submit(analyse, book, spec, os.path.join(out_root, cid)): cid
+                for cid, spec in plan.items()}
+        analyses = {futs[f]: f.result() for f in as_completed(futs)}
     units = []
     for cid, spec in plan.items():
-        cdir = os.path.join(out_root, cid)
-        os.makedirs(cdir, exist_ok=True)
-        analysis = analyse(book, spec, cdir)
+        analysis = analyses[cid]
         for i, blocks in enumerate(spec["chunks"]):
             units.append((cid, i, blocks, analysis))
 
-    pools = {"writer": WRITER, "auditor": [], "polisher": WRITER, "explorer": []}
+    pools = {"writer": WRITER, "auditor": AUDITOR if audit else [],
+             "polisher": POLISHER, "explorer": []}
     t0 = time.time()
     ok = cached = fail = 0
 

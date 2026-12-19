@@ -88,6 +88,9 @@ FRONT_LABELS = {
     ("haidedorf", "c001"): "前言",        # dedication to the readers who checked the text
     ("maias", "c001"): "版本说明",        # editor's note on the two-volume original
     ("timar", "c001"): "插图说明",        # illustration credit
+    ("analysisofmind", "c003"): "丛书说明",  # Muirhead Library of Philosophy blurb
+    ("analysisofmind", "c004"): "前言",      # author's preface
+    ("we", "c003"): "译者前言",              # Gregory Zilboorg's foreword to We
 }
 
 # Books whose last chunks are the translator's endnotes, which the extractor handed over as
@@ -278,9 +281,11 @@ def collect(book: str) -> list[dict]:
         m = chapter_meta(book, cid)
         title = (m.get("title_zh") or "").strip()
         src = (m.get("title_src") or "").strip()
-        front = not source_has_head(book, cid)
+        front = (not source_has_head(book, cid)
+                 or (book, cid) in FRONT_LABELS)
         if front:
             label = FRONT_LABELS.get((book, cid), "卷首")
+            texts = PB.drop_repeated_head(label, texts)
             items.append({"id": cid, "texts": texts, "types": ["p"] * len(texts),
                           "notes": load_notes(book, cid), "title_zh": label,
                           "title_en": src, "links": {}, "old_texts": None,
@@ -289,13 +294,15 @@ def collect(book: str) -> list[dict]:
         ordinal += 1
         # the heading we will print, resolved before we look for its copy in the body
         shown = title if any("\u4e00" <= c <= "\u9fff" for c in title) else titles_src.title_for(src, ordinal)
+        mapped = bool(titles_src.NAMED.get(titles_src.norm(src)))
         texts = PB.drop_repeated_head(shown, texts)
         while texts:
             head = texts[0].strip()
             if not is_numeral_head(head):
                 break
             texts.pop(0)
-        if (source_has_chapter_name(book, cid) and texts and PB.is_chapter_name(texts[0])
+        if (not mapped and source_has_chapter_name(book, cid) and texts
+                and PB.is_chapter_name(texts[0])
                 and not re.fullmatch(r"(?:[一二三四五六七八九十百零]+|[IVXLCDM]+|\d{1,4})", texts[0].strip())):
             cand = texts.pop(0).strip()
             if cand and not re.search(r"[\[\]［］【】〔〕]|[A-Za-zÀ-ÿ]{3,}", cand):
