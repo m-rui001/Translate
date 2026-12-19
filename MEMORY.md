@@ -4057,3 +4057,31 @@ legacy（pf_*/jb_*/cent_* 等旧流程中间文件，不参与任何现行 EPUB 
   `python -m compileall` 全绿。**注意**：`pipeline_fix/_analyze.py`、`_fix3.py` 在 HEAD 里本就是坏文件（反斜杠转义），已随调试脚本一并删除。
 - 结论：`pipeline*/` 不能整体挪进子目录——脚本用 `ROOT = Path(__file__).parents[1]`
   并跨目录 import（`from pipeline_build import build_all`），移动会全线断裂。
+
+## 2026-12-19 新书四册（非虚构/速写/小说）与流水线扩展
+
+按「扩展公版文学之外的年代与主题」新增并全译四册，`out/` 达 128 EPUB：
+
+- **心的分析**（罗素，`analysisofmind`）：PG #2529，17 章；哲学讲稿用 `essay` profile。
+- **在中国屏风上**（毛姆，`onachinesescreen`）：PG #48788，58 篇速写，`sketch` profile；
+  目录 58 条（`structure.py` contents 扫描 80→240 行）、正文 italic 跨段上限 200→1000 字符。
+- **我们**（扎米亚京，`we`）：PG #61963，41 章，`fiction` profile；开头人物表按
+  `synopsis_lines` 用破折号合并成段；`exclude` 去掉重复的版权/目录章。
+- **通往威根码头之路**（奥威尔，`wiganpier`）：PG Australia 0200391h 十三节，新增
+  `extract_html.py`（`html-headings` 结构，无需 Gutenberg 纯文本标头）。
+
+流水线修补（`pipeline_gutenberg/`、`pipeline_build/`）：
+
+- `run_all.py`：chunk 缓存加入 `src_sig`（源 blocks 的 SHA1）与 `title_src` 校验，
+  重抽取后源文变化绝不复用旧计划/旧译文；`GUT_WRITER`/`GUT_AUDITOR`/`GUT_POLISHER`
+  环境变量选模型池；分析阶段只用 writer 首位模型。
+- `extract_gutenberg.py`：`END_MATTER` 截断 `THE END.`/校勘记/印刷铭；ALL-CAPS 标题
+  次行并入章题；重抽取前清空旧 `c*.json` 防幽灵章；`min_paras` 可按书覆盖。
+- `build_gutenberg.py`：`FRONT_LABELS` 标注卷首章（丛书说明/前言/译者前言）；
+  `titles_src.NAMED` 命中的章题不再把正文首行当章名剥掉。
+- 逐册回放清理：`work/work_gutenberg/{analysisofmind,we,wiganpier}/fix_*.py`
+  （残留英文词、德文引文、强调标记、倒置引号、被转成汉字的号码）；本轮再补
+  我们「cloudy、cobwebby」与威根「Nevertheless」两处漏译。
+
+终态：128 EPUB，verify_epub / typo_check / clean_check 0 问题，qa_gate in-scope clean。
+待逐句通读：以上新四册尚未逐句过，存量待读清单见 2026-11-27 七轮。
