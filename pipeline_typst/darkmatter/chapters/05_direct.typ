@@ -126,7 +126,7 @@
 
 其中 $N_A$ 是阿伏伽德罗常数，$A$ 是靶原子核的原子质量数。我们也可以把该速率表达为如下形式（见习题 5.6）：
 
-#eqn("5.17")[$ R tilde.eq 1.3 ("events")/("tonne year") [100/A times sigma/(10^(-40) "cm"^2) times chevron.l v chevron.r/(220 "km s"^(-1)) times rho_0/(0.3 "GeV cm"^(-3))] . $]
+#eqn("5.17")[$ R tilde.eq 1.3 ("events")/("tonne year") [100/A times sigma/(10^(-40) "cm"^2) times chevron.l frac(v, 220 "km s"^(-1)) chevron.r times rho_0/(0.3 "GeV cm"^(-3))] . $]
 
 这意味着，即使对于弱能标相互作用截面和相对较重的原子核，我们也预期少量事件，即每吨探测器材料每年约 1 个事件。正如我们已预料的，实际情况更复杂；下面分别考察不同效应。
 
@@ -605,7 +605,7 @@ $ (dif R)/(dif E_R) prop e^(-(E_R \/ E_0) r) , $
 + 讨论平均反冲能量如何依赖于 DM 粒子质量与靶质量。
 
 *5.6（数值速率估计）* 从散射率简单关系 $R = N_T phi_0 sigma$ 出发，推导本章给出的表达式：
-$ R tilde.eq 1.3 ("events")/("tonne year") [100/A times sigma/(10^(-38) "cm"^2) times chevron.l v chevron.r/(220 "km s"^(-1)) times rho_0/(0.3 "GeV cm"^(-3))] . $
+$ R tilde.eq 1.3 ("events")/("tonne year") [100/A times sigma/(10^(-38) "cm"^2) times chevron.l frac(v, 220 "km s"^(-1)) chevron.r times rho_0/(0.3 "GeV cm"^(-3))] . $
 这一速率对实验考虑意味着什么？
 
 *5.7（DM—原子核散射的相干条件）* 考察弹性散射的相干条件。利用德布罗意波长 $lambda = planck\/q$ 计算动量转移 $q = 5, 10, 30, 100 "MeV"\/c$ 下的 $lambda$。
