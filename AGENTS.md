@@ -7,6 +7,7 @@
 Current editorial direction (supersedes the public-domain/literary-only wording in `README.md`):
 
 - Select beyond public-domain and strictly literary books: widen publication years and themes.
+- **版权/许可协议不设限**：CC BY-NC / BY-NC-ND / 保留所有权利（All rights reserved）的商业教材与专著都可选译，授权由公司后续统一解决；只需能取得全书原文、且优先无完整中译的 2018+ 前沿/高阶书。
 - Keep finding and translating new books; do not stop after one completed book.
 - Prefer natural, idiomatic Chinese; eliminate translationese ("翻译腔").
 - Use subagents for parallel book scouting, research, translation, and polish work.
