@@ -1,0 +1,21 @@
+#import "../../template.typ": *
+#reflist((
+  [World Health Organization. Conceptual framework for the international classification for patient safety. Contract No.: WHO/IER/PSP/2010.2. Geneva: WHO; 2009.],
+  [World Health Organization. Medication errors: WHO technical series on safer primary care. Geneva: World Health Organization; 2016.],
+  [Sandars J, Esmail A. The frequency and nature of med- ical error in primary care: understanding the diversity across studies. Fam Pract. 2003;20(3):231–6.],
+  [Wallace E, Lowry J, Smith SM, et al. The epidemiol- ogy of malpractice claims in primary care: a system- atic review. BMJ Open. 2013;3:e002929. https://doi. org/10.1136/bmjopen-2013-002929.],
+  [de Wet C, O’Donnell C, Bowie P. Developing a preliminary ‘never event’ list for general practice using consensus-building methods. Br J Gen Pract. 2014;64(620):e159–67.],
+  [de Wet C, Bradley N, Bowie P. Significant event analysis: a comparative study of knowledge, pro- cess and attitudes in primary care. J Eval Clin Pract. 2011;17:1207–15.],
+  [Jones R. Editor’s briefing. Br J Gen Pract. 2014;64:161–208.],
+  [Harmsen CG, et al. Communicating risk using absolute risk reduction or prolongation of life for- mats: cluster-randomised trial in general practice. Br J Gen Pract. 2014;64(621):e199–207. https://doi. org/10.3399/bjgp14X677824.],
+  [Piccardi C, et al. Social disparities in patient safety in primary care: a systematic review. Int J Equity Health. 2018;17(1):114. https://doi.org/10.1186/ s12939-018-0828-7.],
+  [Houston N, Bowie P. The Scottish patient safety pro- gramme in primary care: context, interventions, and early outcomes. Scott Med J. 2015;60:192–5. https:// doi.org/10.1177/0036933015606577.],
+  [Esmail A. Measuring and monitoring safety: a primary care perspective. London: The Health Foundation; 2013.],
+  [The Health Foundation. Evidence scan: levels of harm in primary care. 2011. https://www.health.org.uk/ publications/levels-of-harm-in-primary-care.],
+  [Panesar SS, deSilva D, Carson-Stevens A, et al. How safe is primary care? A systematic review. BMJ Qual Saf. 2016;25:544–53.],
+  [De Wet C. Editorial: Patient safety and general practice: traversing the tightrope. Br J Gen Pract. 2014;64(621):164–5.],
+  [Elder NC, Dovey SM. Classification of medical errors and preventable adverse events in primary care: a synthesis of the literature. J Fam Pract. 2002;51(11):927–31.],
+  [WHO patient safety curriculum guide: multi- professional edition. Il Manuale del Percorso Formativo sulla Sicurezza del Paziente. Edizione mul- tidisciplinare. © Azienda ULSS 20 di Verona; 2014.],
+  [McKay J, Bradley N, Lough M, Bowie P. A review of significant events analysed in general practice: implications for the quality and safety of patient care. BMC Fam Pract. 2009;10:61. https://doi. org/10.1186/1471-2296-10-61.],
+  [González-Formoso C, et al. Effectiveness of an educational intervention to improve the safety cul- ture in primary care: a randomized trial. BMC Fam Pract. 2019;20(1):15. https://doi.org/10.1186/ s12875-018-0901-8. Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license and indicate if changes were made. E. Alti and A. Mereu],
+))

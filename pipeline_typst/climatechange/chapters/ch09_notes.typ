@@ -1,0 +1,56 @@
+#import "../template.typ": *
+// 第 9 章章末注释
+#block(above: 1.1em, below: 0.3em)[
+  #set par(first-line-indent: 0pt)
+  #text(size: 12.5pt, weight: "bold", fill: c-accent)[注　释]
+]
+#block(width: 100%, above: 0.5em)[
+#notes(
+  [NASA/JPL (2018). Our Solar System Features Eight Planets, NASA Jet Propulsion Laboratory (accessed July 27, 2023), https://www.jpl.nasa.gov/images/pia11800-our-solar-system-features-eight-planets.],
+  [Scotese and Wright (2018).],
+  [数据来自 Lisiecki and Raymo (2005)。],
+  [前八幅图像来自 https://commons.wikimedia.org。Shackleton、Imbrie 和 Hayes 的照片来自 Grove (2008)。],
+  [Redrawn from Milankovitch (1941).],
+  [Laskar et al. (2004).],
+  [Laskar et al. (2004).],
+  [Laskar et al. (2004).],
+  [Milankovitch (1941).],
+  [Hays et al. (1976).],
+  [Lisiecki and Raymo (2005).],
+  [Lisiecki and Raymo (2005).],
+  [Scotese and Wright (2018).],
+  [Laskar et al. (2004).],
+  [Lisiecki and Raymo (2005).],
+  [Abe-Ouchi et al. (2013).],
+  [Google Earth Blue Marble: https://sos.noaa.gov/catalog/datasets/blue-marble-sea-level-ice-and-vegetation-changes-19000bc-10000ad/.],
+  [Luthi et al. (2008).],
+  [Shakun et al. (2015).],
+  [Kunkelova et al. (2018).],
+  [Hinnov (2018) and Huang (2018).],
+  [Berger (1978) and Berger and Loutre (1991).],
+  [Huang (2018).],
+  [例如见《Geologic Time Scale 2020》（2020）各章“Cyclostratigraphy”（旋回地层学）部分的参考文献，该书由 Felix M. Gradstein、James G. Ogg、Mark D. Schmitz 和 Gabi M. Ogg 编，Elsevier。https://doi.org/10.1016/B978-0-12-824360-2.00001-2。],
+  [Olsen et al. (1996).],
+  [Royer et al. (2004).],
+  [Sellwood and Valdes (2006).],
+  [Kutzback and Gallimore (1989).],
+  [Olsen et al. (1996).],
+  [Bahr et al. (2020).],
+  [Huang (2018).],
+  [引自 Schlische (2022)，https://eps.rutgers.edu/research/virtual-geo/projects/geology-of-the-newark-rift-basin/1377-compound-cycles；修改自 Olsen et al. (1989)。],
+  [Montanez and Poulsen (2013).],
+  [Fielding (2021).],
+  [Aretz et al. (2020) and Fielding (2021).],
+  [Figure 6E in: Fielding (2021).],
+  [Fang et al. (2018).],
+  [Ganopolski et al. (2016); Maslin (2020); and Milankovitch (1941).],
+  [https://scied.ucar.edu/learning-zone/sun-space-weather/sunspots.],
+  [Dewitte and Nevens (2016).],
+  [Hoyt and Schatten (1998).],
+  [IAC 瑞士数据下载自 https://www.co2.earth/historical-co2-datasets。],
+  [https://data.giss.nasa.gov/gistemp/graphs/graph_data/Global_Mean_Estimates_based_on_Land_and_Ocean_Data/graph.txt.],
+  [https://commons.wikimedia.org/wiki/File:Rhonegletscher1870.jpg；公有领域艺术作品。],
+  [NASA，https://www.nasa.gov/content/goddard/sdo-observes-largest-sunspot-of-the-solar-cycle/。公有领域。],
+  [例如：Gray et al. (2010) 和 IPCC (2013, 2021)。],
+)
+]

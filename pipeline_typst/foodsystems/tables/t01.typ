@@ -1,0 +1,37 @@
+#import "../template.typ": *
+#tabcap("1", [东地中海区域国家在家庭、餐饮服务和零售层面的食物浪费估算量。数据来源：联合国环境规划署（UNEP），《2021 年食物浪费指数报告》。])
+#table(
+  columns: (2.25fr, 1.12fr, 1.1fr, 1fr),
+  stroke: (x, y) => (top: if y == 0 { 1pt + c-green } else { 0.3pt + luma(205) }, bottom: if y == 1 { 0.7pt + c-green } else { 0.3pt + luma(205) }, left: none, right: none),
+  inset: (x: 4pt, y: 2.9pt), align: (left + horizon, center + horizon),
+  table.header(
+    table.cell(rowspan: 2, align: left + horizon, fill: c-soft, text(weight: "bold", size: 8.4pt, fill: c-green-d)[国家]),
+    table.cell(colspan: 3, fill: c-soft, align: center + horizon, text(weight: "bold", size: 8.4pt, fill: c-green-d)[食物浪费量（千克/人/年）]),
+    table.cell(fill: c-soft, text(weight: "bold", size: 8.2pt)[家庭]),
+    table.cell(fill: c-soft, text(weight: "bold", size: 8.2pt)[餐饮服务]),
+    table.cell(fill: c-soft, text(weight: "bold", size: 8.2pt)[零售]),
+  ),
+  [阿富汗], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[82]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [巴林], table.cell(fill: rgb("#fff29a"), text(size: 8.1pt)[132]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[26]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[13]),
+  [吉布提], table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[100]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [埃及], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[91]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [伊朗], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[71]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [伊拉克], table.cell(fill: rgb("#fff29a"), text(size: 8.1pt)[120]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [约旦], table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[93]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [科威特], table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[95]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[26]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[13]),
+  [黎巴嫩], table.cell(fill: rgb("#fff29a"), text(size: 8.1pt)[105]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [利比亚], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[76]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [摩洛哥], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[91]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [阿曼], table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[95]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[26]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[13]),
+  [巴基斯坦], table.cell(fill: rgb("#fff29a"), text(size: 8.1pt)[74]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [巴勒斯坦], table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[101]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [卡塔尔], table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[95]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[26]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[13]),
+  [沙特阿拉伯], table.cell(fill: rgb("#c2d59b"), text(size: 8.1pt)[105]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[26]), table.cell(fill: rgb("#c2d59b"), text(size: 8.1pt)[20]),
+  [索马里], table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[103]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [苏丹], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[97]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [叙利亚], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[104]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [突尼斯], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[91]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+  [阿拉伯联合酋长国], table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[95]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[26]), table.cell(fill: rgb("#f6c79b"), text(size: 8.1pt)[13]),
+  [也门], table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[104]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[28]), table.cell(fill: rgb("#f4b0b0"), text(size: 8.1pt)[16]),
+)
+#tabnote[注：单元格颜色表示作者对相应数据的置信水平：绿色 = 高，黄色 = 中等，橙色 = 低，红色 = 很低。]

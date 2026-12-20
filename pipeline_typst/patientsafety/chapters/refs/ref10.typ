@@ -1,0 +1,17 @@
+#import "../../template.typ": *
+#reflist((
+  [Kaplan G, Bo-Linn G, Carayon P, Pronovost P, Rouse W, Reid P, Saunders R. Bringing a systems approach to health, Discussion Paper. Institute of Medicine and National Academy Engineering. 2013.],
+  [Palumbo R. Contextualizing co-production of health care: a systematic literature review. Int J Public Sect Manag. 2016;29(1):72–90. https://doi.org/10.1108/ IJPSM-07-2015-0125.],
+  [Carayon P, Wooldridge AR. Improving patient safety in the patient journey: contributions from human fac- tors engineering. In: Smith AE, editor. Women in industrial and systems engineering. Key advances and perspective in emerging topics, Women in engi- neering and science, vol. 12. Cham: Springer; 2019. p. 275–99.],
+  [Vincent C, Amalberti R. Safer healthcare-strategies for the real world, vol.],
+  [Cham: Springer Open; 2016. p. 47–57. 5. McCarthy S, O’Raghallaigh P, Woodworth S, Lim YL, Kenny LC, Adam F. An integrated patient jour- ney mapping tool for embedding quality in healthcare service reform. J Decis Syst. 2016;25(Suppl 1):354– 68. https://doi.org/10.1080/12460125.2016.1187394.],
+  [International Ergonomics Association (IEA). Definition and domains of ergonomics. https://www. iea.cc/whats/. Accessed 23 Dec 2019.],
+  [International Meeting about Patient safety for new medical generations—Florence, 31 Aug and 1 Sept 2018. http://iea2018.org/?page\_id=4373. Accessed 23 Dec 2019.],
+  [Castro EM, Van Regenmortel T, Vanhaecht K, Sermeus W, Van Hecke A. Patient empowerment, patient participation and patient-centeredness in hos- pital care: a concept analysis based on a literature review. Patient Educ Couns. 2016;99(12):1923–39. https://doi.org/10.1016/j.pec.2016.07.026. Epub 2016 Jul 18.],
+  [Coulter A, Ellins J. Effectiveness of strategies for informing, educating, and involving patients. Br Med J. 2007;335:24–7.],
+  [IOM. Health literacy: a prescription to end confusion. Washington DC: National Academies Press, 2004; Am J Prev Med. 2009;36(5):446–51.],
+  [Mosconi P, Colombo C, Satolli R, Liberati A. PartecipaSalute, an Italian project to involve lay Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license and indicate if changes were made. people, patients’ associations and scientific-medical representatives on the health debate. Health Expect. 2007;10:194–204.],
+  [Mosconi P, Satolli R, Colombo C, Villani W. Does a consumer training work? A follow-up sur- vey of the PartecipaSalute training programs. Health Res Policy Syst. 2012;10:27. https://doi. org/10.1186/1478-4505-10-27.],
+  [Ocloo J, Matthews R. From tokenism to empower- ment: progressing patient and public involvement in healthcare improvement. BMJ Qual Saf. 2016;25:626– 32. https://doi.org/10.1136/bmjqs-2015-004839.],
+  [Chalmers I, Bracken MB, Djulbegovic B, Garattini S, Grant J, Gülmezoglu AM, Howells DW, Ioannidis JP, Oliver S. How to increase value and reduce waste when research priorities are set. Lancet. 2014;383:156–65. https://doi.org/10.1016/S0140-6736(13)62229-1.],
+))

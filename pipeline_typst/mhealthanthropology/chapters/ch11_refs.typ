@@ -1,0 +1,14 @@
+#import "../template.typ": *
+#reflist((
+  [Haenssgen, M. 2018. ‘The struggle for digital inclusion: Phones, healthcare and marginalisation in rural India’, World Development 104: 358–74. https:\/\/doi.org\/10.1016\/j.world dev.2017.12.023.],
+  [Haenssgen, M. 2019. ‘Manifestations, drivers and frictions of mobile phone use in low- and middle-income country settings: A mixed methods analysis of rural India and China’, Journal of Development Studies 55 (8): 1834–58.],
+  [Haenssgen, M. and P. Ariana. 2017. ‘The societal implications of technology diffusion: Uncovering the unintended consequences of people’s health-related mobile phone use in rural India and China’, World Development 94: 286–304.],
+  [Hampshire, K., G. Porter, S. A. Owusu, S. Mariwah, A. Abane, E. Robson, A. Munthali, A. DeLannoy, A. Bango, N. Gunguluza and J. Milner. 2015. ‘Informal mHealth: How are young people using mobile phones to bridge healthcare gaps in Sub-Saharan Africa?’ Social Science & Medicine 142: 90–9. https:\/\/doi.org\/10.1016\/j.socscimed.2015.07.033.],
+  [Hampshire, K., G. Porter, S. Mariwah, A. Munthali, E. Robson, S. A. Owusu, A. Abane and J. Milner. 2017. ‘Who bears the cost of “informal mHealth”? Health-workers’ mobile phone practices and associated political–moral economies of care in Ghana and Malawi’, Health Policy & Planning 32: 34–42. https:\/\/doi.org\/10.1093\/heapol\/czw095.],
+  [Hampshire, K., T. Mwase-Vuma, K. Alemu, A. Abane, A. Munthali, T. Awoke, S. Mariwah, E. Chamdimba, S. A. Owusu, E. Robson, M. Castelli, Z. Shkedy, N. Shawa, J. Abel and A. Kasim. 2021. ‘Informal mHealth at scale in Africa: Opportunities and challenges’, World Development 140: 105257. https:\/\/doi.org\/10.1016\/j.worlddev.2020.105257.],
+  [Last, M. 1981. ‘The importance of knowing about not knowing’, Social Science & Medicine 15B (3): 387–92.],
+  [Lupton, D. 2013. ‘Quantifying the body: Monitoring and measuring health in the age of mHealth technologies’, Critical Public Health 23 (4): 393–403.],
+  [Neumark, T. and R. J. Prince. 2021. ‘Digital health in East Africa: Innovation, experimentation and the market’, Global Policy 12: 65–74. https:\/\/doi.org\/10.1111\/1758-5899.12990.],
+  [Porter, G., K. Hampshire, A. Abane, A. Munthali, E. Robson, A. Bango, A. de Lannoy, N. Gunguluza, A. Tanle, S. Owusu and J. Milner. 2015. ‘Intergenerational relations and the power of the cell phone: Perspectives on young people’s phone usage in sub-Saharan Africa’, Geoforum 64: 37– 46. https:\/\/doi.org\/10.1016\/j.geoforum.2015.06.002.],
+  [Whyte, S. R., L. Meinert and J. Twebaze. 2013. ‘Therapeutic clientship: Belonging in Uganda’s projectified landscape of AIDS care’. In When People Come First: Anthropology and social innovation in global health, edited by João Biehl and Adriana Petryna, 140–65. Princeton, NJ: Princeton University Press.],
+))

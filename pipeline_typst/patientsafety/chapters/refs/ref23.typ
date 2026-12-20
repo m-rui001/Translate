@@ -1,0 +1,23 @@
+#import "../../template.typ": *
+#reflist((
+  [Kauffman HM, McBride MA, Cherikh WS, Spain PC, Delmonico FL. Transplant tumor regis- try: donor related malignancies. Transplantation. 2002;74:358–62.],
+  [Desai R, Collett D, Watson CJ, Johnson P, Evans T, Neuberger J. Cancer transmission from organ donors – unavoidable but low risk. Transplantation. 2012;94:1200–7.],
+  [Desai R, Collett D, Watson CJE, Johnson P, Evans T, Neuberger J. Estimated risk of cancer transmission from organ donor to graft recipient in a national trans- plantation registry. BJS. 2014;101:768–74.],
+  [Kauffman HM, Cherikh WS, McBride MA, Cheng Y, Hanto DW. Deceased donor with a past his- tory of malignancy: an Organ Procurement and Transplantation Network/United Network of Organ Sharing update. Transplantation. 2007;84:272–4.],
+  [Sack FU, Lange R, Mehmanesh H, Amman K, Schnabel P, Zimmermann R, Dengler T, Otto HF, Hagl S. Transferral of extrathoracic donor neoplasm by the cardiac allograft. J Heart Lung Transplant. 1997;16(3):298–301.],
+  [Barrou B, Bitker MO, Delcourt A, Ourahma S, Richard F. Fate of renal tubulopapillary adenoma transmitted by an organ donor. Transplantation. 2001;72(3):540–1.],
+  [Llamas F, Gallego E, Salinas A, Virseda J, Pérez J, Ortega A, Nam SH, Gómez C. Sarcomatoid renal cell carcinoma in a renal transplant recipient. Transplant Proc. 2009;10:4422–4.],
+  [Ferreira GF, Azevedo de Oliveira R, Jorge LB, Nahas WC, Saldanha LB, Ianhez LE, Srougi M. Urothelial carcinoma transmission via kidney transplantation. Nephrol Dial Transplant. 2010;25:641–3.],
+  [Forbes GB, Goggin MJ, Dische FE, Saeed IT, Parsons V, Harding MJ, Bewick M, Rudge CT. Accidental transplantation of bronchial carcinoma from a cadaver donor to two recipients of renal allografts. J Clin Pathol. 1981;34(2):109–15.],
+  [Winter TC, Keller PR, Lee FT Jr, Pozniak MA. Donor- derived malignancy: transmission of small-cell lung cancer via renal transplantation. J Ultrasound Med. 2001;20(5):559–62.],
+  [Lipshutz GS, Baxter-Lowe LA, Nguyen T, Jones KD, Ascher NL, Feng S. Death from donor-transmitted malignancy despite emergency liver retransplantation. Liver Transpl. 2003;9(10):1102–7.],
+  [Nair BT, Bhat SH, Narayan UV, Sukumar S, Saheed M, Kurien G, Sudhindran S. Donate organs not malig- nancies: postoperative small cell lung carcinoma in a marginal living kidney donor. Transplant Proc. 2007;39(10):3477–80.],
+  [Zelinkova Z, Geurts-Giele I, Verheij J, Metselaar H, Dinjens W, Dubbink HJ, Taimr P. Donor-transmitted Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license and indicate if changes were made. metastasis of colorectal carcinoma in a transplanted liver. Transpl Int. 2012;25(1):e10–5.],
+  [Ison MG, Nalesnik MA. An update on donor-derived disease transmission in organ transplantation. Am J Transpl. 2011;11:1123–30.],
+  [Zwald FO, Christenson LJ, Billingsley EM, Zeitouni NC, Ratner D, Bordeaux J, Patel MJ, Brown MD, Proby CM, Euvrard S, Otley CC, Stasko T, Melanoma Working Group of the International Transplant Skin Cancer Collaborative and Skin Care in Organ Transplant Patients, Europe. Melanoma in solid organ transplant recipients. Am J Transplant. 2010;10(5):1297–304.],
+  [Strauss DC, Thomas M. Transmission of donor melanoma by organ transplantation. Lancet Oncol. 2010;11:790–6.],
+  [MacKie RM, Reid R, Junor B. Fatal melanoma trans- ferred in a donated kidney 16 years after melanoma surgery. N Engl J Med. 2003;348:567–8.],
+  [Bajai NS, Watt C, Hadjiliadis D, Gillespie C, Haas AR, Pochettino A, Mendez J, Sterman DH, Schuchter LM, Christie JD, Lee JC, Ahya VN. Donor trans- mission of malignant melanoma in a lung transplant recipient 32 years after curative resection. Transpl Int. 2010;23(7):e26–31.],
+  [Braun-Parvez L, Charlin E, Caillard S, Ducloux D, Wolf P, Rolle F, Golfier F, Flicoteaux H, Bergerat JP, Moulin B. Gestational choriocarcinoma transmis- sion following multiorgan donation. Am J Transplant. 2010;10(11):2541–6.],
+  [Petrini C, Trapani S, Riva L, Floridia G, Gainotti S, Lombardini L, Masiero L, Rizzato L, Costa AN. Organ transplantation from nonstandard risk donors: midway between rigid and flexible rules. Transplant Proc. 2019;51(9):2856–9.],
+))

@@ -1,0 +1,22 @@
+#import "../../template.typ": *
+#references((
+  "Baume, D. and Scanlon, E. (2018) ‘What the research says about how and why learning happens’. In R. Luckin (ed.), Enhancing Learning and Teaching with Technology: What the research says (1st edn). London: UCL IoE Press, 2–13.",
+  "Brown, S. (1984) ‘Videocassettes’. In A. W. Bates (ed.), The Role of Technology in Distance Education. London: Croom Helm, 43–56.",
+  "Brown, S. (1998) ‘Re-inventing the university’. ALT-J Association for Learning Technology Journal, 6 (3), 30–7. Accessed 27 June 2022. http://repository.alt.ac.uk/281/1/ALT_J_Vol6_ No3_1998_Reinventing%20the%20university.pdf.",
+  "Carlsen, A., Holmberg, C., Neghina, C. and Owusu-Boampong, A. (2016) Closing the Gap: Opportunities for distance education to benefit adult learners in higher education. Hamburg: UNESCO Institute for Lifelong Learning (UIL). Accessed 28 June 2022. https://unesdoc. unesco.org/ark:/48223/pf0000243264.",
+  "Daniel, J. (2012) ‘Dual-mode universities in higher education: Way station or final destination?’ Open Learning: The Journal of Open, Distance and E-Learning, 27 (1), 89–95.",
+  "Glaver, G. W. (1991) ‘Technology affordances’. In S. Robertson, M. Olson and J. Olson (eds), CHI ’91: Proceedings of the SIGCHI Conference on Human Factors in Computing Systems. New York: Association for Computing Machinery, 79–84. Accessed 15 January 2022. https:// dl.acm.org/doi/proceedings/10.1145/1978942.",
+  "Gulc, E. (2006) ‘Using blended learning to accommodate different learning styles’, Higher Education Academy. Accessed 27 December 2021. https://s3.eu-west-2.amazonaws.com/assets.creode. advancehe-document-manager/documents/hea/private/2917_1568036925.pdf.",
+  "Hurst, F. (2001) ‘The death of distance learning’. Educause Quarterly, 3, 58–60. Accessed 18 January 2022. https://er.educause.edu/-/media/files/articles/2001/9/eqm0138.pdf?la=en&hash= AEC66239713D92568FA1F1517785C88A1BD365D1.",
+  "Jisc (2021) ‘Teaching staff digital experience insights survey 2020/21: UK higher education (HE) survey findings’, report, November. Accessed 17 December 2021. https://repository.jisc. ac.uk/8568/1/DEI-HE-teaching-report-2021.pdf.",
+  "Keegan, J. (1980) ‘On defining distance education’. Distance Education, 1 (1), 13–36.",
+  "Kirschner, P. A. (2002) ‘Can we support CSCL? Educational, social and technological affordances for learning’. In P. A. Kirschner (ed.), Three Worlds of CSCL: Can we support CSCL? Heerlen: Open University of the Netherlands, 7–47.",
+  "Laurillard, D. (2002) Rethinking University Teaching: A conversational framework for the effective use of learning technologies. London: Routledge Falmer.",
+  "Lederman, D. (2020) ‘How teaching changed in the (forced) shift to remote’, Inside Higher Education, 22 April. Accessed 17 December 2021. https://www.insidehighered.com/digitallearning/article/2020/04/22/how-professors-changed-their-teaching-springs-shiftremote?utm_source=Inside+Higher+Ed&utm_campaign=be8f8da570-DNU_2019_COPY_ 02&utm_medium=email&utm_term=0_1fcbc04421-be8f8da570-198221877&mc_cid=be 8f8da570&mc_eid=8dbe0024a7.",
+  "Lewis, R. and Spencer, D. (1986) What Is Open Learning? London: Council for Educational Technology.",
+  "Moore, M. G. (1973) ‘Towards a theory of independent learning and teaching’. Journal of Higher Education, 44 (9), 661–79.",
+  "Perry, W. (1976) Open University: A personal account by the first vice-chancellor. Buckingham: Open University Press.",
+  "Rowntree, D. (1994) Preparing Materials for Open, Distance and Flexible Learning. London: Kogan Page.",
+  "Russell, T. L. (2001) The No Significant Difference Phenomenon (5th edn). N.p.: IDECC.",
+  "UNESCO (United Nations Educational, Scientific and Cultural Organization) (2020) ‘1.37 billion students now home as COVID-19 school closures expand, ministers scale up multimedia approaches to ensure learning continuity’, UNESCO press release, 24 March. Accessed 28 June 2022. https://en.unesco.org/news/137-billion-students-now-home-covid-19-school-closuresexpand-ministers-scale-multimedia.",
+))
