@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "probprog",
+  "title": "概率编程导论",
+  "subtitle": "",
+  "original_title": "An Introduction to Probabilistic Programming",
+  "authors": [
+    "Jan-Willem van de Meent",
+    "Brooks Paige",
+    "Hongseok Yang",
+    "Frank Wood"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书为研究生水平的概率编程导论，既面向希望使用概率编程系统的读者，也介绍设计与构建这些系统所需的技术。内容先讨论基于模型的推理与一阶概率编程语言中的基本推断算法，继而引入高阶概率编程语言及其基于求值的推断，最后介绍可微编程、自动微分、哈密顿蒙特卡洛以及概率编程与深度学习的结合。",
+  "keywords": [
+    "概率编程",
+    "贝叶斯推断",
+    "概率编程语言",
+    "哈密顿蒙特卡洛",
+    "自动微分",
+    "可微编程",
+    "深度学习",
+    "推断算法"
+  ],
+  "pages": 140,
+  "cjk_chars": 108775,
+  "word_count": 119663,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/概率编程导论（坟头草译）.pdf"
+}

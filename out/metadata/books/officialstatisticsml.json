@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "officialstatisticsml",
+  "title": "官方统计中的机器学习：基础与进展",
+  "subtitle": "",
+  "original_title": "Foundations and Advances of Machine Learning in Official Statistics",
+  "authors": [
+    "Florian Dumpert"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2025",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.1007/978-3-032-10004-7",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书由多位作者合作撰写，系统讨论机器学习在官方统计中的基础与进展。全书分为方法学，法律、伦理与质量，技术，以及应用案例四部分，内容涵盖官方统计生产中的误差框架、基于重采样的性能估计与置信区间、机器学习的质量维度与指南、可解释性与公平性、法律问题、云原生数据科学平台，以及就业局招聘广告分析、企业活动自动编码、统计匹配和检索增强生成等应用。",
+  "keywords": [
+    "官方统计",
+    "机器学习",
+    "质量评估",
+    "重采样",
+    "可解释性",
+    "公平性",
+    "云原生平台",
+    "应用案例"
+  ],
+  "pages": 211,
+  "cjk_chars": 189067,
+  "word_count": 211244,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/官方统计中的机器学习：基础与进展（坟头草译）.pdf"
+}

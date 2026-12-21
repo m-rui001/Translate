@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "entangledbrain",
+  "title": "纠缠的大脑：知觉、认知与情绪如何交织",
+  "subtitle": "",
+  "original_title": "The Entangled Brain: How Perception, Cognition, and Emotion Are Woven Together",
+  "authors": [
+    "Luiz Pessoa"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "MIT Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9780262544603",
+    "9780262372107",
+    "9780262372114"
+  ],
+  "source_doi": "",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书主张从网络与复杂系统的视角理解大脑，反对把脑功能简单归因于孤立脑区的模块化观点。作者结合解剖学、神经生理学、复杂系统理论与进化视角，讨论知觉、认知与情绪如何通过大规模脑网络的相互作用而彼此交织，并以恐惧消退、情绪与动机、前额叶功能等为例，说明网络交互与涌现特性在脑功能中的核心地位。",
+  "keywords": [
+    "认知神经科学",
+    "复杂系统",
+    "网络神经科学",
+    "脑网络",
+    "知觉",
+    "认知",
+    "情绪",
+    "涌现"
+  ],
+  "pages": 125,
+  "cjk_chars": 127663,
+  "word_count": 134607,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/纠缠的大脑：知觉、认知与情绪如何交织（坟头草译）.pdf"
+}

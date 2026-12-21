@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "idealizedmind",
+  "title": "理想化的心智：从基于模型的科学到认知科学",
+  "subtitle": "",
+  "original_title": "The Idealized Mind: From Model-Based Science to Cognitive Science",
+  "authors": [
+    "Michael D. Kirchhoff"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "MIT Press",
+  "source_year": "2025",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.7551/mitpress/15860.001.0001",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书处于认知科学与科学哲学的交汇处。作者主张关于心智的科学模型是理想化的模型，并试图在此前提下为一种科学实在论辩护。围绕模型与地图、理想化的标准观点与非字面观点、神经表征、计算模型中的内容与机制、多模型与解释多元论以及自由能原理等议题，本书论证理想化并非对实在的歪曲，而是科学中普遍使用的抽象解释工具。",
+  "keywords": [
+    "科学哲学",
+    "理想化",
+    "科学实在论",
+    "认知科学哲学",
+    "科学建模",
+    "神经表征",
+    "计算模型",
+    "自由能原理"
+  ],
+  "pages": 105,
+  "cjk_chars": 121581,
+  "word_count": 128033,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/理想化的心智：从基于模型的科学到认知科学（坟头草译）.pdf"
+}

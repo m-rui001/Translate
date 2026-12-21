@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "embeddedsystems",
+  "title": "嵌入式系统设计：信息物理系统基础与物联网",
+  "subtitle": "",
+  "original_title": "Embedded System Design: Embedded Systems Foundations of Cyber-Physical Systems, and the Internet of Things",
+  "authors": [
+    "Peter Marwedel"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.1007/978-3-030-60910-8",
+  "source_license": "CC BY 4.0",
+  "description": "本书原著由 Springer Nature Switzerland AG 于 2021 年出版，以 CC BY 4.0 许可开放获取。中译本在保留原著章节结构、术语体系与引用编号的基础上译成中文，并按中文阅读习惯重新排版；所有图示、表格、公式与参考文献均依据原著整理或重绘。原著中图片与第三方材料的版权归各原权利人所有。中译本中的错误与疏漏由译者负责。",
+  "keywords": [
+    "嵌入式系统",
+    "信息物理系统",
+    "物联网",
+    "系统设计",
+    "实时系统",
+    "嵌入式软件"
+  ],
+  "pages": 245,
+  "cjk_chars": 168342,
+  "word_count": 188625,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/嵌入式系统设计：信息物理系统基础与物联网（坟头草译）.pdf"
+}

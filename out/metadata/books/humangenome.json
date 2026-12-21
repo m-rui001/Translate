@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "humangenome",
+  "title": "人类基因组使用指南：人类群体遗传学、变异与疾病导论",
+  "subtitle": "",
+  "original_title": "An Owner’s Guide to the Human Genome: An Introduction to Human Population Genetics, Variation and Disease",
+  "authors": [
+    "Jonathan K. Pritchard"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Stanford University",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY 4.0",
+  "description": "本书由斯坦福大学遗传学家普里查德撰写，是一本面向初学者的现代人类基因组学导论，从人群中的遗传差异出发，讲解基因组的基本数量关系、遗传漂变、自然选择、群体结构与祖源、全基因组关联分析，以及单基因与复杂性状、疾病遗传学等内容，帮助读者理解人类遗传变异的来源与后果。",
+  "keywords": [
+    "人类基因组",
+    "群体遗传学",
+    "遗传变异",
+    "遗传漂变",
+    "祖源分析",
+    "全基因组关联分析",
+    "疾病遗传学"
+  ],
+  "pages": 299,
+  "cjk_chars": 175704,
+  "word_count": 190188,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/人类基因组使用指南（坟头草译）.pdf"
+}

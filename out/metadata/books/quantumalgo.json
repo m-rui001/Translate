@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "quantumalgo",
+  "title": "量子算法讲义",
+  "subtitle": "",
+  "original_title": "Lecture Notes on Quantum Algorithms",
+  "authors": [
+    "Andrew M. Childs"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2025",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书为 Andrew M. Childs 所著量子算法讲义的中文译本，系统梳理量子算法的主要分支。全书从量子数据与电路预备知识讲起，介绍量子电路的普适性、Clifford+T 合成、量子傅里叶变换与相位估计、隐藏子群问题及其在密码中的应用、非阿贝尔群傅里叶分析与 Kuperberg 算法、量子游走与无序搜索、查询复杂度、哈密顿量模拟、量子信号处理及绝热量子计算等专题。",
+  "keywords": [
+    "量子算法",
+    "量子计算",
+    "量子傅里叶变换",
+    "隐藏子群问题",
+    "量子游走",
+    "查询复杂度",
+    "哈密顿量模拟",
+    "绝热计算"
+  ],
+  "pages": 151,
+  "cjk_chars": 83612,
+  "word_count": 87786,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/量子算法讲义（坟头草译）.pdf"
+}

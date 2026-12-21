@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "distrl",
+  "title": "分布强化学习",
+  "subtitle": "",
+  "original_title": "Distributional Reinforcement Learning",
+  "authors": [
+    "Marc G. Bellemare",
+    "Will Dabney",
+    "Mark Rowland"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "The MIT Press",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书系统阐述分布强化学习的理论与算法，将策略回报视为随机分布而非仅关注期望值。内容涵盖回报分布、分布贝尔曼算子与度量、分布动态规划、增量算法、控制、统计泛函、线性函数逼近和深度强化学习，并以具体应用示例说明其建模与决策价值。",
+  "keywords": [
+    "分布强化学习",
+    "强化学习",
+    "回报分布",
+    "动态规划",
+    "贝尔曼方程",
+    "函数逼近",
+    "深度学习"
+  ],
+  "pages": 203,
+  "cjk_chars": 140349,
+  "word_count": 152856,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/分布强化学习（坟头草译）.pdf"
+}

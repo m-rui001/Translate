@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "indoeuropeanlanguagefamily",
+  "title": "印欧语系：系统发育视角",
+  "subtitle": "",
+  "original_title": "The Indo-European Language Family",
+  "authors": [
+    "Thomas Olander"
+  ],
+  "authors_zh": [
+    "托马斯·奥兰德"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Cambridge University Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9781108499798",
+    "9781108731522",
+    "9781108758666"
+  ],
+  "source_doi": "10.1017/9781108758666",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书原版为开放获取出版物，可从剑桥大学出版社在线获取。全书共十五章，另有导论所附的术语说明与各章参考文献；正文含 19 幅插图、9 张表格及大量印欧语历史比较语言学例证。中文版说明：书中转写保留原著使用的国际音标、希腊文、梵文、楔形文字转写及历史语言学重建记号（带星号形式）。语法术语与语言名称采用汉语学界通行译名；部分专门术语首次出现时附原文，以便对照。",
+  "keywords": [
+    "印欧语系",
+    "历史比较语言学",
+    "系统发育分析",
+    "原始印欧语",
+    "语言演化",
+    "语言谱系",
+    "梵语",
+    "古希腊语"
+  ],
+  "pages": 97,
+  "cjk_chars": 95894,
+  "word_count": 113374,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/印欧语系：系统发育视角（坟头草译）.pdf"
+}

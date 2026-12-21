@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "pbr",
+  "title": "基于物理的渲染：从理论到实现（第 4 版）",
+  "subtitle": "",
+  "original_title": "Physically Based Rendering: From Theory to Implementation, Fourth Edition",
+  "authors": [
+    "Matt Pharr",
+    "Wenzel Jakob",
+    "Greg Humphreys"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "MIT Press",
+  "source_year": "2023",
+  "source_edition": "第4版",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书为基于物理渲染的经典教材第 4 版，既讲解物理与数学原理，也结合 pbrt 系统给出实现，内容涵盖蒙特卡洛积分、几何与变换、辐射度量学与颜色、相机与胶片、形状与求交加速、采样与重建、反射模型、纹理与材质、体积散射、光源以及光线传输等。",
+  "keywords": ["基于物理的渲染", "计算机图形学", "光线追踪", "蒙特卡洛积分", "反射模型", "辐射度量学", "pbrt"],
+  "pages": 985,
+  "cjk_chars": 521832,
+  "word_count": 664673,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/基于物理的渲染（坟头草译）.pdf"
+}

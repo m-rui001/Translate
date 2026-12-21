@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "voiceinterfaces",
+  "title": "界面的声音：希伯来语动词的句法、语义与形态学",
+  "subtitle": "",
+  "original_title": "Voice at the Interfaces: The Syntax, Semantics, and Morphology of the Hebrew Verb",
+  "authors": [
+    "Itamar Kastner"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Language Science Press",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.5281/zenodo.3865067",
+  "source_license": "CC BY 4.0",
+  "description": "本书以现代希伯来语动词系统为对象，提出以句法为基础并与音系、语义相接口的论元结构交替理论。分两编：第一编讨论希伯来语论元结构，分析 Voice 的配价、未指定 Voice、Voice−D 与 Voice+D、被动与名词化、句法及物性与语义及物性以及 Voice 的特征；第二编探讨跨语言推论，揭示对形态—句法接口的启示。",
+  "keywords": [
+    "希伯来语",
+    "动词形态",
+    "论元结构",
+    "句法",
+    "语义",
+    "形态学",
+    "生成语法",
+    "句法—语义接口"
+  ],
+  "pages": 153,
+  "cjk_chars": 78648,
+  "word_count": 99954,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/界面的声音：希伯来语动词的句法、语义与形态学（坟头草译）.pdf"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "sistersbrotherhood",
+  "title": "兄弟会中的姐妹们：哲学学习中的疏离与包容",
+  "subtitle": "",
+  "original_title": "Sisters of the Brotherhood: Alienation and Inclusion in Learning Philosophy",
+  "authors": [
+    "Erika Ruonakoski"
+  ],
+  "authors_zh": [
+    "埃丽卡·鲁奥纳科斯基"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "SPRINGERBRIEFS IN PHILOSOPHY",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031166693",
+    "9783031166709"
+  ],
+  "source_doi": "10.1007/978-3-031-16670-9",
+  "source_license": "CC BY 4.0",
+  "description": "本译本将原书译为中文并重新排版，章题、节题与正文为中文，脚注按全书连续编号，参考文献保留原书英文条目，索引词条附原文以便检索并沿用原书页码，封面沿用原书封面图版。",
+  "keywords": [
+    "哲学教育",
+    "性别研究",
+    "女性哲学",
+    "疏离与包容",
+    "高等教育",
+    "女性主义哲学"
+  ],
+  "pages": 61,
+  "cjk_chars": 67015,
+  "word_count": 72568,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/兄弟会中的姐妹们：哲学学习中的疏离与包容（坟头草译）.pdf"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "zkproofs",
+  "title": "证明、论证与零知识",
+  "subtitle": "",
+  "original_title": "Proofs, Arguments, and Zero-Knowledge",
+  "authors": [
+    "Justin Thaler"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书系统介绍可验证计算与零知识证明的理论和构造，从交互式证明、多证明者交互式证明、概率可检验证明与交互式预言机证明讲起，结合Fiat–Shamir变换、承诺方案和多项式承诺，讨论简洁非交互式知识论证及递归组合等实用技术。",
+  "keywords": [
+    "零知识证明",
+    "可验证计算",
+    "交互式证明",
+    "概率可检验证明",
+    "多项式承诺",
+    "简洁论证",
+    "密码学",
+    "递归证明"
+  ],
+  "pages": 251,
+  "cjk_chars": 232930,
+  "word_count": 246342,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/证明、论证与零知识（坟头草译）.pdf"
+}

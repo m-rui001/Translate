@@ -1,0 +1,60 @@
+#import "../template.typ": *
+#refs-heading()
+#let refs = (
+  [Anderson, P., Butcher, K., & Levine, P. (2003). Economic perspectives on childhood obesity. _Economic Perspectives, 27_(3), 30–49.],
+  [Arkes, J. (2012). Longitudinal association between marital disruption and child BMI and obesity. _Obesity, 20_(8), 1696–1702.],
+  [Atkins, R., & Matsuba, M. K. (2008). Association of personality and the likelihood of serious unintentional injury during childhood. _Journal of Pediatric Nursing, 23_(6), 451–459.],
+  [Averett, S., & Stifel, D. (2010). Race and gender differences in the cognitive effects of childhood overweight. _Applied Economics Letters, 17_(17), 1673–1679.],
+  [Berger, L. (2004). Income, family structure, and child maltreatment risk. _Children and Youth Services Review, 26_(8), 725–799.],
+  [Berger, L., Hill, J., & Waldfogel, J. (2005). Maternity leave, early maternal employment and child health and development in the US. _Economic Journal, 115_(501), F29–F47.],
+  [Bumpass, L., & Sweet, J. (1989). National estimates of cohabitation. _Demography, 26_(4), 615–625.],
+  [Bumpass, L., & Lu, H. (2000). Trends in cohabitation and implications for children’s family contexts in the United States. _Population Studies, 54_, 29–41.],
+  [Caldwell, B., & Bradley, R. (1984). _Home observation for measurement of the environment_. Little Rock: University of Arkansas at Little Rock, Center for Child Development and Education.],
+  [Cheadle, J., & Goosby, B. (2010). Birth weight, cognitive development, and life chances: A comparison of siblings from childhood into early adulthood. _Social Science Research, 39_(4), 570–584.],
+  [Chia, Y. F. (2013). Dollars and pounds: The impact of family income on childhood weight. _Applied Economics, 45_(14), 1931–1941.],
+  [Colen, C., & Ramey, D. (2014). Is breast truly best? Estimating the effects of breastfeeding on long-term child health and wellbeing in the United States using sibling comparisons. _Social Science and Medicine, 109_, 55–65.],
+  [Courtemanche, C. (2009). Longer hours and larger waistlines? The relationship between work hours and obesity. _Forum for Health Economics and Policy, 12_(2). doi:10.2202/1558-9544.1123.],
+  [Currie, J., & Reagan, P. (2003). Distance to hospital and children’s use of preventive care: Is being closer better, and for whom? _Economic Inquiry, 41_(3), 378–392.],
+  [D’Onofrio, B., Goodnight, J., Van Hulle, C., Rodgers, J., Rathouz, P., Waldman, I., & Lahey, B. (2009a). A quasi-experimental analysis of the association between family income and offspring conduct problems. _Journal of Abnormal Child Psychology, 37_(3), 415–429.],
+  [D’Onofrio, B., Goodnight, J., Van Hulle, C., Rodgers, J., Rathouz, P., Waldman, I., & Lahey, B. (2009b). Maternal age at childbirth and offspring disruptive behaviors: Testing the causal hypothesis. _Journal of Child Psychology and Psychiatry, 50_(8), 1018–1028.],
+  [D’Onofrio, B., Van Hulle, C., Waldman, I., Rodgers, J., Harden, K. P., Rathouz, P., & Lahey, B. (2008). Smoking during pregnancy and offspring externalizing problems: An exploration of genetic and environmental confounds. _Development and Psychopathology, 20_(1), 139–164.],
+  [Donahue, K., Van Hulle, C., Rodgers, J., & D’Onofrio, B. (2014). Psychosocial predictors of adolescent sexual risk behavior: A quasi-experimental analysis in a nationally representative sample of american youths. _Journal of Adolescent Health, 54_(2), S15–S16.],
+  [Dunn, L., & Dunn, L. (1981). _PPVT-R revised manual_. Circle Pines, Minnesota: American Guidance Service, Inc..],
+  [Faith, M., Heshka, S., Keller, K., Sherry, B., Matz, P., Pietrobelli, A., & Allison, D. (2003). Maternal-child feeding patterns and child body weight: Findings from a population-based sample. _Archives of Pediatrics and Adolescent Medicine, 157_(9), 926–932.],
+  [Goodnight, J., Lahey, B., Van Hulle, C., Rodgers, J., Rathouz, P., Waldman, I., & D’Onofrio, B. (2012). A quasi-experimental analysis of the influence of neighborhood disadvantage on child and adolescent conduct problems. _Journal of Abnormal Psychology, 121_(1), 95–108.],
+  [Harter, S. (1985). _Manual for the self-perception profile for children_. Denver, Colorado: University of Denver.],
+  [Hayward, M., & Gorman, B. (2004). The long arm of childhood: The influence of early-life social conditions on men’s mortality. _Demography, 41_(1), 87–108.],
+  [Huang, D., Lanza, H. I., Wright-Volel, K., & Anglin, M. D. (2013). Developmental trajectories of childhood obesity and risk behaviors in adolescence. _Journal of Adolescence, 36_(1), 139–148.],
+  [Huang, D., Lanza, H. I., & Anglin, M. D. (2014). Trajectory of adolescent obesity: Exploring the impact of prenatal to childhood experiences. _Journal of Child and Family Studies, 23_(6), 1090–1101.],
+  [Jaffee, S., Van Hulle, C., & Rodgers, J. (2011). Effects of nonmaternal care in the first 3 years on children’s academic skills and behavioral functioning in childhood and early adolescence: A sibling comparison study. _Child Development, 82_(4), 1076–1091.],
+  [Joyce, T., Kaestner, R., & Korenman, S. (2000). The effect of pregnancy intention on child development. _Demography, 37_(1), 83–94.],
+  [Kennedy, S., & Bumpass, L. (2008). Cohabitation and children’s living arrangements: New estimates from the United States. _Demographic Research, 19_, 1663–1692. doi:10.4054/DemRes.2008.19.47.],
+  [Li, C., Mayo, M. S., & Ahluwalia, J. (2003). Maternal smoking during pregnancy, birth weight, and childhood overweight: A suppression effect model. _Annals of Epidemiology, 13_(8), 569.],
+  [Li, C., Kaur, H., Choi, W., Huang, T., Lee, R., & Ahluwalia, J. S. (2005). Additive interactions of maternal prepregnancy BMI and breast-feeding on childhood overweight. _Obesity Research, 13_(2), 362–371.],
+  [Liu, E., Cheng, H., Matsumoto, T., & Chou, S. (2009). Maternal full-time employment and overweight children: Parametric, semi-parametric, and non-parametric assessment. _Journal of Econometrics, 152_(1), 61–69.],
+  [Manning, W. D., & Smock, P. (2005). Measuring and modeling cohabitation: New perspectives from qualitative data. _Journal of Marriage and the Family, 67_(4), 989–1002.],
+  [Mendle, J., Harden, K. P., Turkheimer, E., Van Hulle, C., D’Onofrio, B., Brooks-Gunn, J., Rodgers, J., Emery, R., & Lahey, B. (2009). Associations between father absence and age of first sexual intercourse. _Child Development, 80_(5), 1463–1480.],
+  [Miller, D. (2011). Maternal work and child overweight and obesity: The importance of timing. _Journal of Family and Economic Issues, 32_(2), 204–218.],
+  [Mott, J. (1999). Personal and family predictors of children’s medically attended injuries that occurred in the home. _Injury Prevention, 5_(3), 189–193.],
+  [Reagan, P., Salsberry, P., & Olsen, R. (2007). Does the measure of economic disadvantage matter? Exploring the effect of individual and relative deprivation on intrauterine growth restriction. _Social Science and Medicine, 64_(10), 2016–2029.],
+  [Rodgers, J., Bard, D., Johnson, A., D’Onofrio, B., & Miller, W. (2008). The cross-generational mother–daughter–aunt–niece design: Establishing validity of the MDAN design with NLSY fertility variables. _Behavior Genetics, 38_(6), 567–578.],
+  [Salsberry, P., & Reagan, P. (2005). Dynamics of early childhood overweight. _Pediatrics, 116_(6), 1329–1338.],
+  [Salsberry, P., & Reagan, P. (2007). Taking the long view: The prenatal environment and early adolescent overweight. _Research in Nursing and Health, 30_(3), 297–307.],
+  [Seipel, M., & Shafer, K. (2013). The effect of prenatal and postnatal care on childhood obesity. _Social Work, 58_(3), 241–252.],
+  [Stewart, L., Liu, Y., & Rodriguez, E. (2012). Maternal unemployment and childhood overweight: Is there a relationship? _Journal of Epidemiology and Community Health, 66_(7), 641–646.],
+  [Strauss, R. (2000). Childhood obesity and self-esteem. _Pediatrics, 105_(1), N1–N5.],
+  [Strohschein, L. (2005). Household income histories and child mental health trajectories. _Journal of Health and Social Behavior, 46_(4), 359–375.],
+  [Veit, C., & Ware, J. (1983). The structure of psychological distress and well-being in general populations. _Journal of Consulting and Clinical Psychology, 51_(5), 730–742.],
+  [Ware, J., Jr., Kosinski, M., & Keller, S. (1995). _SF-12: How to score the SF-12 physical and mental health summary scales_. New England Medical Center, Boston, MA: The Health Institute.],
+  [Wechsler, D. (1974). _Wechsler intelligence scale for children-revised_. New York: Psychological Corporation.],
+  [Wolfe, J. (2015). The effects of socioeconomic status on child and adolescent physical health: An organization and systematic comparison of measures. _Social Indicators Research, 123_(1), 39–58.],
+)
+#[
+#set par(first-line-indent: 0pt, leading: 0.74em, spacing: 0.3em, justify: false)
+#grid(columns: (auto, 1fr), column-gutter: 0.45em, row-gutter: 0.42em,
+  ..range(refs.len()).map(i => (
+    [#text(size: 9.3pt, fill: luma(70), weight: "bold")[[#(i + 1)]]],
+    [#text(size: 9.3pt, refs.at(i))]
+  )).flatten()
+)
+]

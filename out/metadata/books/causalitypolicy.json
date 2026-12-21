@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "causalitypolicy",
+  "title": "政策研究中的因果推断：多元工具箱",
+  "subtitle": "",
+  "original_title": "Causality in Policy Studies: A Pluralist Toolbox",
+  "authors": [
+    "Alessia Damonte",
+    "Fedra Negri"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031129810",
+    "9783031129827"
+  ],
+  "source_doi": "10.1007/978-3-031-12982-7",
+  "source_license": "CC BY 4.0",
+  "description": "本书为中文译本，依 CC BY 4.0 许可发表；原书章节各自亦标注了同一许可。译本中的改动包括：文字译为中文、图表与公式改用 Typst 重建与排版、部分图片以 CeTZ 重绘。",
+  "keywords": [
+    "因果推断",
+    "政策研究",
+    "公共政策",
+    "研究方法",
+    "因果识别",
+    "社会科学方法论"
+  ],
+  "pages": 149,
+  "cjk_chars": 140278,
+  "word_count": 156821,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/政策研究中的因果推断：多元工具箱（坟头草译）.pdf"
+}

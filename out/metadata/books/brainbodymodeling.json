@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "brainbodymodeling",
+  "title": "大脑与人体建模 2020：计算人体模型",
+  "subtitle": "",
+  "original_title": "Brain and Human Body Modeling 2020: Computational Human Models Presented at EMBC 2019 and the BRAIN Initiative® 2019 Meeting",
+  "authors": [
+    "Sergey N. Makarov",
+    "Gregory M. Noetscher",
+    "Aapo Nummenmaa"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030456221",
+    "9783030456238",
+    "9783030212933"
+  ],
+  "source_doi": "10.1007/978-3-030-45623-8",
+  "source_license": "CC BY 4.0",
+  "description": "本书汇集肿瘤治疗电场、经颅电刺激与磁刺激、脑电与脑磁建模、神经回路建模以及人体计算模型等研究，讨论多尺度大脑与人体建模方法，并涉及核磁共振安全评估、射频场与比吸收率仿真、植入式医疗器械刺激和计算体模构建等工程应用。",
+  "keywords": [
+    "计算人体模型",
+    "肿瘤治疗电场",
+    "经颅电刺激",
+    "脑电建模",
+    "磁共振安全",
+    "比吸收率",
+    "神经工程"
+  ],
+  "pages": 276,
+  "cjk_chars": 119381,
+  "word_count": 144828,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/大脑与人体建模 2020：计算人体模型（坟头草译）.pdf"
+}

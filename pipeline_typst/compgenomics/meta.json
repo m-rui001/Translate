@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "compgenomics",
+  "title": "基于R的计算基因组学",
+  "subtitle": "",
+  "original_title": "Computational Genomics with R",
+  "authors": [
+    "Altuna Akalin"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Chapman & Hall/CRC",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY-NC-SA 4.0",
+  "description": "本书以R语言为工具介绍计算基因组学的分析方法，内容从基因组学基础、R编程与统计方法开始，覆盖无监督与监督机器学习、基因组区间操作、高通量测序读段质控与比对，以及RNA-seq、ChIP-seq、亚硫酸氢盐测序甲基化和多组学数据分析等常见任务。",
+  "keywords": [
+    "计算基因组学",
+    "R语言",
+    "生物信息学",
+    "机器学习",
+    "高通量测序",
+    "RNA测序",
+    "DNA甲基化",
+    "多组学"
+  ],
+  "pages": 279,
+  "cjk_chars": 138901,
+  "word_count": 168879,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/基于R的计算基因组学（坟头草译）.pdf"
+}

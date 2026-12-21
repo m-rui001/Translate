@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "actuariallearning",
+  "title": "精算学习与应用的统计基础",
+  "subtitle": "",
+  "original_title": "Statistical Foundations of Actuarial Learning and its Applications",
+  "authors": [
+    "Mario V. Wüthrich",
+    "Michael Merz"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031124082",
+    "9783031124099"
+  ],
+  "source_doi": "10.1007/978-3-031-12409-9",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统介绍保险精算中统计建模的理论基础与实践方法，内容涵盖统计建模循环、指数离散族、估计与决策理论、预测评估、广义线性模型、贝叶斯方法、正则化与期望最大化，以及神经网络、循环网络、卷积网络和自然语言处理等深度学习方法在精算定价与预测中的应用。",
+  "keywords": [
+    "精算学",
+    "统计建模",
+    "指数离散族",
+    "广义线性模型",
+    "贝叶斯方法",
+    "深度学习",
+    "保险定价"
+  ],
+  "pages": 376,
+  "cjk_chars": 209795,
+  "word_count": 232344,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/精算学习与应用的统计基础（坟头草译）.pdf"
+}

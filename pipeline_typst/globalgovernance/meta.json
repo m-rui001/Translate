@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "globalgovernance",
+  "title": "变化世界中的全球治理",
+  "subtitle": "",
+  "original_title": "Global Governance in a World of Change",
+  "authors": [
+    "Michael N. Barnett",
+    "Jon C.W. Pevehouse",
+    "Kal Raustiala"
+  ],
+  "authors_zh": [
+    "迈克尔·N·巴尼特",
+    "乔恩·C·W·皮夫豪斯",
+    "卡尔·劳斯蒂亚拉"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Cambridge University Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9781108843232",
+    "9781108824118"
+  ],
+  "source_doi": "10.1017/9781108915199",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书从层级、网络与市场等治理模式入手，比较安全、贸易、气候变化、人道主义、全球卫生、武装冲突和清洁能源等领域的全球治理实践，分析非正式治理、专家网络、治理合法性与机构多样性，探讨变化世界中全球治理格局的演进及其效果。",
+  "keywords": [
+    "全球治理",
+    "国际组织",
+    "层级治理",
+    "网络治理",
+    "气候变化治理",
+    "全球卫生",
+    "国际安全",
+    "合法性"
+  ],
+  "pages": 169,
+  "cjk_chars": 180870,
+  "word_count": 205140,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/变化世界中的全球治理（坟头草译）.pdf"
+}

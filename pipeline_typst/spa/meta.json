@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "spa",
+  "title": "静态程序分析",
+  "subtitle": "",
+  "original_title": "Static Program Analysis",
+  "authors": [
+    "Anders Møller",
+    "Michael I. Schwartzbach"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Aarhus University",
+  "source_year": "2008",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书是静态程序分析课程的讲义，介绍在不运行程序的前提下自动推理程序行为并保证其性质的原理与方法。内容涵盖类型分析、格理论、控制流图、数据流分析、不动点算法、加宽与收窄、路径敏感与关系分析、过程间与上下文敏感分析、指针分析以及抽象解释，采用基于约束的分析框架并配以示例。",
+  "keywords": [
+    "静态程序分析",
+    "数据流分析",
+    "抽象解释",
+    "指针分析",
+    "格理论",
+    "程序验证",
+    "编译优化"
+  ],
+  "pages": 130,
+  "cjk_chars": 71167,
+  "word_count": 78891,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/静态程序分析（坟头草译）.pdf"
+}

@@ -1,0 +1,26 @@
+#import "../template.typ": *
+#refhead()
+#refs((
+  ("1", "Power analysis of embedded software: A first step towards software power minimization. IEEE Transactions on Very Large Scale Integration (VLSI) Systems, 2(4):437–445, 1994."),
+  ("2", "S. Anwar, K. Hwang, and W. Sung. Structured pruning of deep convolutional neural networks. J. Emerg. Technol. Comput. Syst., 13(3), 2017."),
+  ("3", "M. Bahri, A. Bifet, J. Gama, H. M. Gomes, and S. Maniu. Data stream analysis: Foundations, major tasks and tools. WIREs Data Mining and Knowledge Discovery, 11(3):e1405, 2021."),
+  ("4", "B. Baker, O. Gupta, N. Naik, and R. Raskar. Designing neural network architectures using reinforcement learning. In International Conference on Learning Representations, 2017."),
+  ("5", "C. Banbury, V. J. Reddi, P. Torelli, J. Holleman, N. Jeffries, C. Kiraly, P. Montino, D. Kanter, S. Ahmed, D. Pau, et al. Mlperf tiny benchmark. arXiv preprint arXiv:2106.07597, 2021."),
+  ("6", "R. Banner, Y. Nahshan, and D. Soudry. Post training 4-bit quantization of convolutional networks for rapid-deployment. Advances in Neural Information Processing Systems, 32, 2019."),
+  ("7", "Y. Bengio, N. Léonard, and A. Courville. Estimating or propagating gradients through stochastic neurons for conditional computation. arXiv preprint arXiv:1308.3432, 2013."),
+  ("8", "H. Cai, C. Gan, T. Wang, Z. Zhang, and S. Han. Once-for-all: Train one network and specialize it for efficient deployment. In International Conference on Learning Representations, 2020."),
+  ("9", "A. Canziani, A. Paszke, and E. Culurciello. An Analysis of Deep Neural Network Models for Practical Applications. arXiv:1605.07678 [cs], 2017."),
+  ("10", "K. Deb, A. Pratap, S. Agarwal, and T. Meyarivan. A fast and elitist multiobjective genetic algorithm: Nsga-ii. IEEE Transactions on Evolutionary Computation, 6(2):182–197, 2002."),
+  ("11", "M. Denil, B. Shakibi, L. Dinh, M. Ranzato, and N. de Freitas. Predicting parameters in deep learning. Advances in Neural Information Processing Systems, 26, 2013."),
+  ("12", "M. Deutel, G. Kontes, C. Mutschler, and J. Teich. Augmented random search for multi-objective bayesian optimization of neural networks, 2023."),
+  ("13", "M. Deutel, P. Woller, C. Mutschler, and J. Teich. Energy-efficient deployment of deep learning applications on cortex-m based microcontrollers using deep compression. In MBMV 2023; 26th Workshop, pages 1–12. VDE, 2023."),
+  ("14", "S. Han, H. Mao, and W. J. Dally. Deep compression: Compressing deep neural networks with pruning, trained quantization and huffman coding. arXiv preprint arXiv:1510.00149, 2015."),
+  ("15", "S. Han, H. Mao, and W. J. Dally. Deep compression: Compressing deep neural networks with pruning, trained quantization and huffman coding. International Conference on Learning Representations (ICLR), 2016."),
+  ("16", "S. Han, J. Pool, J. Tran, and W. Dally. Learning both weights and connections for efficient neural network. Advances in neural information processing systems, 28, 2015."),
+  ("17", "S. Hanson and L. Pratt. Comparing biases for minimal network construction with backpropagation. Advances in Neural Information Processing Systems, 1, 1988."),
+  ("18", "B. Hassibi and D. Stork. Second order derivatives for network pruning: Optimal brain surgeon. Advances in neural information processing systems, 5, 1992."),
+  ("19", "K. He, X. Zhang, S. Ren, and J. Sun. Deep residual learning for image recognition. Conference on Computer Vision and Pattern Recognition, 2016."),
+  ("20", "S. Hershey, S. Chaudhuri, D. P. W. Ellis, J. F. Gemmeke, A. Jansen, R. C. Moore, M. Plakal, D. Platt, R. A. Saurous, B. Seybold, M. Slaney, R. J. Weiss, and K. Wilson. CNN architectures for large-scale audio classification. In 2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), pages 131–135, 2017."),
+  ("21", "B. Herzog, S. Reif, J. Hemp, T. Hönig, and W. Schröder-Preikschat. Resource-demand estimation for edge tensor processing units. ACM Transactions on Embedded Computing Systems (TECS), 21(5):1–24, 2022."),
+  ("22", "T. Hönig, B. Herzog, and W. Schröder-Preikschat. Energy-demand estimation of embedded devices using deep artificial neural networks. In Proceedings of the 34th ACM/SIGAPP Symposium on Applied Computing, pages 617–624, 2019."),
+))

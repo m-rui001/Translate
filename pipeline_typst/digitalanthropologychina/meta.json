@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "digitalanthropologychina",
+  "title": "数字人类学看中国",
+  "subtitle": "",
+  "original_title": "Understanding China through Digital Anthropology",
+  "authors": [
+    "Daniel Miller",
+    "Xinyuan Wang"
+  ],
+  "authors_zh": [
+    "丹尼尔·米勒",
+    "王心远"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UCL Press",
+  "source_year": "2026",
+  "source_edition": "",
+  "source_isbn": [
+    "9781800089891",
+    "9781800089907",
+    "9781800089914",
+    "9781800089921"
+  ],
+  "source_doi": "10.14324/111.9781800089914",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书是一部以数字人类学视角研究当代中国的民族志文集。全书由导论、八章专题研究与结论组成，分别考察经期追踪应用中的规范性与性道德、社交媒体上的“恩施性”、云南香格里拉松茸贸易的数字网络、草根女性的社交电商实践、上海养老机构中的医疗数据工作、湖南广电到芒果超媒的青春与怀旧建构、算法推荐系统内部的“幽灵”，以及中国数字人类学研究综述。各章作者均为在中国田野中工作的学者，力图从具体的生活经验出发，理解数字技术如何塑造中国人的日常世界。原书由 UCL Press 于 2026 年出版，依",
+  "keywords": [
+    "数字人类学",
+    "民族志",
+    "当代中国",
+    "社交媒体",
+    "数字平台",
+    "田野调查",
+    "电商实践",
+    "医疗数据"
+  ],
+  "pages": 151,
+  "cjk_chars": 144537,
+  "word_count": 168230,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/数字人类学看中国（坟头草译）.pdf"
+}

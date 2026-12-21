@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "underactuated",
+  "title": "欠驱动机器人：行走、奔跑、游泳、飞行与操作算法",
+  "subtitle": "",
+  "original_title": "Underactuated Robotics: Algorithms for Walking, Running, Swimming, Flying, and Manipulation",
+  "authors": [
+    "Russ Tedrake"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书为 MIT 6.832 课程讲义，讨论欠驱动机器人的非线性动力学与控制，强调把机械设计、被动动力学与优化、学习等计算方法结合。内容从单摆、小车摆、四旋翼、行走与奔跑模型出发，延伸至动态规划、线性二次调节器、轨迹优化、估计与强化学习，并涵盖步行、游泳与飞行等系统。",
+  "keywords": [
+    "欠驱动机器人",
+    "机器人动力学",
+    "非线性控制",
+    "运动规划",
+    "动态规划",
+    "强化学习",
+    "优化控制"
+  ],
+  "pages": 287,
+  "cjk_chars": 176513,
+  "word_count": 188777,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/欠驱动机器人（坟头草译）.pdf"
+}

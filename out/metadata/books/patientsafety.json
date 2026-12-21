@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "patientsafety",
+  "title": "患者安全与临床风险管理教科书",
+  "subtitle": "",
+  "original_title": "Textbook of Patient Safety and Clinical Risk Management",
+  "authors": [
+    "Liam Donaldson",
+    "Walter Ricciardi",
+    "Susan Sheridan",
+    "Riccardo Tartaglia"
+  ],
+  "authors_zh": [
+    "利亚姆·唐纳森",
+    "沃尔特·里恰尔迪",
+    "苏珊·谢里登",
+    "里卡多·塔尔塔利亚"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.1007/978-3-030-59403-9",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统讨论患者安全与临床风险管理的核心概念、方法与实践，内容涉及人的差错、安全文化、患者参与、指南与最佳实践、不良事件调查与风险评估，并覆盖感染防控、重症、外科、急诊、妇产、内科、肿瘤、骨科、精神卫生、儿科、放射、检验及初级保健等临床场景与医疗机构管理。",
+  "keywords": [
+    "患者安全",
+    "临床风险管理",
+    "医疗质量",
+    "人的因素",
+    "安全文化",
+    "不良事件",
+    "用药安全",
+    "医疗机构"
+  ],
+  "pages": 353,
+  "cjk_chars": 302686,
+  "word_count": 351189,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/患者安全与临床风险管理教科书（坟头草译）.pdf"
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "mhealthanthropology",
+  "title": "移动健康的民族志进路",
+  "subtitle": "",
+  "original_title": "An Anthropological Approach to mHealth",
+  "authors": [
+    "Charlotte Hawkins",
+    "Patrick Awondo",
+    "Daniel Miller"
+  ],
+  "authors_zh": [
+    "夏洛特·霍金斯",
+    "帕特里克·阿旺多",
+    "丹尼尔·米勒"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UCL Press",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9781787354234"
+  ],
+  "source_doi": "10.14324/111.9781787354234",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书是 ASSA 项目（智能手机与智慧老龄化人类学研究）的成果之一，基于在九个国家十个田野点开展的民族志研究，探讨中老年人群如何在日常照护中使用智能手机和即时通信应用。全书分“语境化移动医疗”“为移动医疗提供洞见”和“设计移动医疗”三部分，分析自上而下的健康应用推广的局限，并提倡从用户既有的“自下而上的智能”实践出发设计移动健康干预。",
+  "keywords": [
+    "移动健康",
+    "医学人类学",
+    "民族志",
+    "智能手机",
+    "数字健康",
+    "远程照护",
+    "老龄化",
+    "即时通信"
+  ],
+  "pages": 132,
+  "cjk_chars": 127450,
+  "word_count": 143169,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/移动健康的民族志进路（坟头草译）.pdf"
+}

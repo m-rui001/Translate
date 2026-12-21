@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "hyperparametertuning",
+  "title": "使用 R 的机器学习与深度学习超参数调优：实用指南",
+  "subtitle": "",
+  "original_title": "Hyperparameter Tuning for Machine and Deep Learning with R: A Practical Guide",
+  "authors": [
+    "Eva Bartz",
+    "Thomas Bartz-Beielstein",
+    "Martin Zaefferer",
+    "Olaf Mersmann"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY 4.0",
+  "description": "本书围绕使用 R 语言进行机器学习与深度学习的超参数调优展开，介绍超参数调优的基本概念、性能度量、模型选择与评估流程，讨论弹性网、决策树、随机森林、梯度提升、支持向量机和神经网络等方法的超参数，并讲解代理优化、SPOT 工具箱、排名与严重性分析及实践案例。",
+  "keywords": [
+    "超参数调优",
+    "机器学习",
+    "深度学习",
+    "R语言",
+    "代理优化",
+    "模型选择",
+    "SPOT"
+  ],
+  "pages": 258,
+  "cjk_chars": 92619,
+  "word_count": 112815,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/使用 R 的机器学习与深度学习超参数调优：实用指南（坟头草译）.pdf"
+}

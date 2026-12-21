@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "musicpsychology",
+  "title": "音乐体验与技能的心理视角：西巴尔干与西欧研究",
+  "subtitle": "",
+  "original_title": "Psychological Perspectives on Musical Experiences and Skills: Research in the Western Balkans and Western Europe",
+  "authors": [
+    "Blanka Bogunović",
+    "Renee Timmers",
+    "Sanela Nikolić"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Open Book Publishers",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.11647/OBP.0389",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本文集汇集西巴尔干与西欧学者的音乐心理学研究，围绕音乐体验与技能展开。内容涵盖音乐审美情绪与情感维度、儿童声音体验与想象、青少年音乐偏好与价值观、现场音乐听众、音乐学生练习与表演中的他人影响、4E 音乐认知、音乐记忆、动机与人格、音乐表演焦虑，以及音乐学生的健康与福祉。",
+  "keywords": [
+    "音乐心理学",
+    "音乐认知",
+    "情绪",
+    "神经科学",
+    "实验心理学",
+    "音乐治疗"
+  ],
+  "pages": 168,
+  "cjk_chars": 147366,
+  "word_count": 176140,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/音乐体验与技能的心理视角（坟头草译）.pdf"
+}

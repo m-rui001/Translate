@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "machineconsciousness",
+  "title": "人与机器意识",
+  "subtitle": "",
+  "original_title": "Human and Machine Consciousness",
+  "authors": [
+    "David Gamez"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Open Book Publishers",
+  "source_year": "2018",
+  "source_edition": "",
+  "source_isbn": [
+    "9781783742981",
+    "9781783742998",
+    "9781783743001"
+  ],
+  "source_doi": "10.11647/OBP.0107",
+  "source_license": "CC BY 4.0",
+  "description": "本书从科学哲学角度探讨意识与机器意识问题。作者辨析朴素实在论、意识难问题、第一人称报告与意识测量，主张建立意识状态与物理状态之间的数学理论，并借助计算机搜索此类理论；随后评估关于意识的信息理论与计算理论，讨论意识的实验检验、推论及改变与增强，为婴儿、动物和机器的意识研究提供框架。",
+  "keywords": [
+    "意识科学",
+    "机器意识",
+    "意识哲学",
+    "意识测量",
+    "人工智能",
+    "信息理论",
+    "计算理论",
+    "身心问题"
+  ],
+  "pages": 109,
+  "cjk_chars": 93241,
+  "word_count": 101138,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/人与机器意识（坟头草译）.pdf"
+}

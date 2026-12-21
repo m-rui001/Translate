@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "beginningalgebraicgeometry",
+  "title": "代数几何初阶",
+  "subtitle": "",
+  "original_title": "Beginning in Algebraic Geometry",
+  "authors": [
+    "Emily Clader",
+    "Dustin Ross"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2025",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.1007/978-3-031-88819-9",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书以多项式方程解集的几何与多项式代数之间的对应为主线，先介绍多项式环、理想与簇，再讨论不可约性、坐标环、多项式映射、零点定理、维数、光滑性和乘积，最后进入射影簇、拟射影簇与相关映射。内容以仿射簇为起点逐步展开，面向学过抽象代数入门课程的本科生。",
+  "keywords": [
+    "代数几何",
+    "多项式环",
+    "仿射簇",
+    "射影簇",
+    "理想与簇",
+    "零点定理",
+    "坐标环"
+  ],
+  "pages": 249,
+  "cjk_chars": 156552,
+  "word_count": 158295,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/代数几何初阶（坟头草译）.pdf"
+}

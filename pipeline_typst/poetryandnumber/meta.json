@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "poetryandnumber",
+  "title": "希腊罗马古代的诗歌与数字",
+  "subtitle": "",
+  "original_title": "Poetry and Number in Graeco-Roman Antiquity",
+  "authors": [
+    "Max Leventhal"
+  ],
+  "authors_zh": [
+    "马克斯·莱文塔尔"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Cambridge University Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9781009123044",
+    "9781009124171"
+  ],
+  "source_doi": "10.1017/9781009127295",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "诗歌与数学似乎相隔天壤。然而，不少希腊和罗马诗人把计数与计算织入诗句。本书把卡利马科斯、卡图卢斯、阿基米德等人的作品，与亚历山大里亚的莱奥尼达斯声名不显的等数值体铭辞、以及《帕拉丁铭辞集》第十四卷中保存的匿名算术诗并置对话，揭示了“数”在古代诗歌中所扮演的种种角色。全书尤其聚焦计数与算术，表明对这两种操作的讨论、拒斥或实践，如何与关于诗歌本质的更宽广观念联系在一起。在这些文本中，作诗、读诗、解诗与评诗，都显现出数字的维度。由此得到一条理解希腊与拉丁诗歌的富有启发的新路径，它跨越了现代学科的分界。",
+  "keywords": [
+    "古典诗歌",
+    "古希腊文学",
+    "古罗马文学",
+    "数字与计数",
+    "算术诗",
+    "文学研究"
+  ],
+  "pages": 105,
+  "cjk_chars": 114666,
+  "word_count": 122354,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/希腊罗马古代的诗歌与数字（坟头草译）.pdf"
+}

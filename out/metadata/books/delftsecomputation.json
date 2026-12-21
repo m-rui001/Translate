@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "delftsecomputation",
+  "title": "代尔夫特计算基础（第二版）",
+  "subtitle": "",
+  "original_title": "Delftse Foundations of Computation, 2nd edition",
+  "authors": [
+    "Stefan Hugtenburg",
+    "Neil Yorke-Smith"
+  ],
+  "authors_zh": [
+    "斯特凡·胡赫滕堡",
+    "尼尔·约克-史密斯"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "TU Delft OPEN Publishing",
+  "source_year": "2022",
+  "source_edition": "第二版",
+  "source_isbn": [
+    "9789463665988",
+    "9789463665971"
+  ],
+  "source_doi": "10.5074/t.2022.005",
+  "source_license": "CC BY-NC-SA 4.0",
+  "description": "本书是代尔夫特理工大学“推理与逻辑”课程的中文译本，面向计算机科学专业低年级学生，系统介绍命题逻辑、谓词逻辑、证明方法、集合、函数与关系、递归与树、布尔可满足性及验证工具等计算基础，配有例题、习题与部分解答，帮助读者养成精确推理与形式化表达的能力。",
+  "keywords": [
+    "计算基础",
+    "数理逻辑",
+    "命题逻辑",
+    "谓词逻辑",
+    "集合论",
+    "证明方法",
+    "计算机科学"
+  ],
+  "pages": 60,
+  "cjk_chars": 43765,
+  "word_count": 45802,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/代尔夫特计算基础（第二版）（坟头草译）.pdf"
+}

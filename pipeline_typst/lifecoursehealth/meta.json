@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "lifecoursehealth",
+  "title": "生命历程健康发育手册",
+  "subtitle": "",
+  "original_title": "Handbook of Life Course Health Development",
+  "authors": [
+    "Neal Halfon",
+    "Christopher B. Forrest",
+    "Richard M. Lerner",
+    "Elaine M. Faustman"
+  ],
+  "authors_zh": [
+    "尼尔·哈尔丰",
+    "克里斯托弗·B. 福雷斯特",
+    "理查德·M. 勒纳",
+    "伊莱恩·M. 福斯特曼"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer International Publishing",
+  "source_year": "2018",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.1007/978-3-319-47143-3",
+  "source_license": "CC BY 4.0",
+  "description": "本书从生命历程健康发育视角，汇集健康、发育、流行病学、心理学与公共政策等领域研究，阐释健康如何在孕前、童年、青少年到成年阶段逐步形成。全书分理论框架、生命阶段、重大健康状况、横向议题、方法论和未来方向等部分，讨论肥胖、糖尿病、孤独症、口腔与听力健康等议题及纵向研究方法。",
+  "keywords": [
+    "生命历程",
+    "健康发展",
+    "公共卫生",
+    "儿童发育",
+    "流行病学",
+    "健康差异",
+    "纵向研究"
+  ],
+  "pages": 444,
+  "cjk_chars": 361768,
+  "word_count": 479696,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/生命历程健康发育手册（坟头草译）.pdf"
+}

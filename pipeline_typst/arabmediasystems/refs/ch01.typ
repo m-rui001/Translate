@@ -1,0 +1,22 @@
+#import "../template.typ": *
+#refs-list(
+  [AbuKhalil (1998). Historical dictionary of Lebanon. Asian Historical Dictionaries: Vol. 30. Lanham: Scarecrow Press.],
+  [Arab Ad (2020, February 18). Lebanon: Advertising in times of crisis. http://arabadonline.com/en/details/advertising/lebanon-advertising-in-a-time-of-crisis],
+  [Buccianti, A., & El-Richani, S. (2015). After the Arab uprisings: The prospects for a media that serves the public. BBC Media Action Policy Briefing, 14. http://downloads.bbc.co.uk/mediaaction/pdf/policybriefing/after-the-arab-uprisings-sept-2015.pdf],
+  [Dajani, N. (2013). The myth of media freedom in Lebanon. Arab Media and Society, 18. https://www.arabmediasociety.com/the-myth-of-media- freedom-in-lebanon/],
+  [Dennis, E. E., Martin, J. D., & Hassan, F. (2019). Media use in the Middle East, 2019: A seven-nation survey by Northwestern University in Qatar. www.mideastmedia.org/survey/2019],
+  [El-Richani, S. (2013). The Lebanese broadcasting system: A battle between political parallelism, commercialism and de-facto liberalism. In T. Guaaybess (Ed.), National broadcasting and state policy in Arab countries (pp. 69–82). London: Palgrave Macmillan.],
+  [——. (2015). Pierre Daher: Sheikh, baron, and mogul of LBC. In D. Della Ratta, N. Sakr, & J. Skovgaard-Petersen (Eds.), Arab media moguls (pp. 49–62). London, New York: I. B. Tauris.],
+  [——. (2016). The Lebanese media: Anatomy of a system in perpetual crisis. New York: Palgrave Macmillan.],
+  [——. (2020). Whither the Lebanese Press? The trials and tribulations facing the Lebanese press. In N. Mellor & N. Miladi (Eds.), Handbook for Arab media. London: Routledge.],
+  [Executive (Middle East) (2017, May 11). Unleash the speed. Gale General Onefile. https://go.gale.com/ps/i.do?p=ITOF&u=aucairo&id=GALE|A49 6403834&v=2.1&it=r&sid=ITOF&asid=02d91840],
+  [Freedom House (2017, November 20). Freedom on the net 2017: Lebanon. https://www.justice.gov/eoir/page/file/1180896/download],
+  [Hodali, D. (2019, May 7). Lebanon–Telecommunication in government hands. Deutsche Welle. https://www.dw.com/en/lebanon-telecommunication- in-government-hands/a-48634796-0],
+  [International Telecommunication Union (2019). ICT Data. https://www.itu.int/en/ITU-D/Statistics/Documents/statistics/2019/Individuals\_Internet\_2000-2018\_Jun2019.xls],
+  [Khazaal, N. (2018). Pretty liar: Television, language, and gender in wartime Lebanon. New York: Syracuse University Press.],
+  [Kraidy, M., & Khalil, J. (2009). Arab television industries. Basingstoke: Palgrave Macmillan.],
+  [Nötzold, K. (2015). The Hariris, father and son: The making and unmaking of moguldom? In D. Della Ratta, N. Sakr, & J. Skovgaard-Petersen (Eds.), Arab media moguls (pp. 63–80). London, New York: I. B. Tauris.],
+  [Rugh, W. A. (2004). Arab mass media: Newspapers, radio, and television in Arab politics. London: Praeger.],
+  [UNHCR (2017). Mid-year trends 2016. https://www.unhcr.org/dach/ wp-content/uploads/sites/27/2017/04/midyeartrends\_2016.pdf],
+  [——. (2020). Lebanon fact sheet. https://reliefweb.int/sites/reliefweb.int/ files/resources/UNHCR%20Lebanon%20COVID-19%20Update%20-%20 16APR20\_0\_0.pdf],
+)

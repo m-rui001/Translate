@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "foundationsneuroscience",
+  "title": "神经科学基础",
+  "subtitle": "",
+  "original_title": "Foundations of Neuroscience",
+  "authors": [
+    "Casey L. Henley"
+  ],
+  "authors_zh": [
+    "凯西·亨利"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Michigan State University Libraries",
+  "source_year": "2021",
+  "source_edition": "第二版",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY-NC-SA 4.0",
+  "description": "本书面向初学神经科学的本科生，以短小精悍、聚焦单一概念的章节，系统介绍神经元的结构与功能、离子运动与膜电位、动作电位、突触传递与神经递质、神经系统解剖、感觉系统、运动系统、神经内分泌系统与行为神经科学。全书配有大量插图、动画与章末自测题，并附全书术语表与图像详细替代文本，适合作为神经生物学入门课程的开放教材。",
+  "keywords": [
+    "神经科学",
+    "神经元",
+    "动作电位",
+    "突触传递",
+    "神经递质",
+    "感觉系统",
+    "运动系统",
+    "神经内分泌"
+  ],
+  "pages": 296,
+  "cjk_chars": 183672,
+  "word_count": 187865,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/神经科学基础（坟头草译）.pdf"
+}

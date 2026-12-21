@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "diffprog",
+  "title": "可微编程要义",
+  "subtitle": "",
+  "original_title": "The Elements of Differentiable Programming",
+  "authors": [
+    "Mathieu Blondel",
+    "Vincent Roulet"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2026",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "人工智能近来取得了令人瞩目的进展，其推动力来自大模型、海量数据集、加速硬件，以及同样重要的可微编程的变革性力量。这一新的编程范式使得对复杂计算机程序（包括含有控制流和数据结构的程序）进行端到端微分成为可能，从而使基于梯度的程序参数优化成为可能。作为一种新兴范式，可微编程建立在计算机科学与应用数学的若干领域之上，包括自动微分、图模型、优化和统计学。本书对可微编程中有用的基本概念进行了全面综述。我们采用两个主要视角，即优化的视角与概率的视角，二者之间存在清晰的类比。可微编程不仅仅是对程序进行微分，还包括对旨在被微分的程序进行深思熟虑的设计。通过使程序可微，我们内在地引入了程序执行之上的概率分布，从而提供了一种量化与程序输出相关的不确定性的",
+  "keywords": [
+    "可微编程",
+    "自动微分",
+    "梯度优化",
+    "概率视角",
+    "神经网络",
+    "控制流",
+    "数据结构",
+    "微分方程"
+  ],
+  "pages": 261,
+  "cjk_chars": 113822,
+  "word_count": 122612,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/可微编程要义（坟头草译）.pdf"
+}

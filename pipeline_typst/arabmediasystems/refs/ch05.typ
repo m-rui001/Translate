@@ -1,0 +1,22 @@
+#import "../template.typ": *
+#refs-list(
+  [Al-Husseini, A. (2008). #emph[Iraq], #emph[in the past and present]. \[in Arabic\]. Baghdad: Maktaba Tariq al-Ilm.],
+  [Ali, W. H. (2018). #emph[Modernism and stability in the political Iraqi system after 2003] \[in Arabic\]. Berlin: Arab Democratic Centre for Strategic, Political and Economic Studies. https://democraticac.de/?p=51243],
+  [Al-Mashhadani, S. S. (2013). #emph[History of Iraqi media in Iraq] \[in Arabic\]. Amman: Dar Osama],
+  [Al-Rawi, K. H. (1992). #emph[History of radio and television in Iraq] \[in Arabic\]. Baghdad: Dar Al-Hikma for Printing and Publishing.],
+  [Al-Ruwashdi, A., Al-Mahmud, A., & Adnan, A. (2010). Religious Satellite Channels in Iraq \[in Arabic\] #emph[Haq News.] http://www.al-aqidah.com/ dimofinf/contents/moxiemanager/sheechannels\_haqnews.netl29-1-2010. pdf],
+  [Al-Sarraj, I. (2017, 26 December). #emph[A year’s total of violations against] #emph[journalists in Iraq] \[in Arabic\]. https://arabic.sputniknews.com/ arab\_world/201712261028758112-/],
+  [Bakr, M. (1969). #emph[The Iraqi Press and Its Political], #emph[Social and Cultural Trends]#[] (#emph[1869]– #emph[1921])#emph[.] Baghdad, Al-Rashad Press.],
+  [Batti, F. (1961). #emph[Iraqi Press]:#emph[Birth and development] \[in Arabic\]#[]#emph[.] Baghdad: Dar Al-Bilad.],
+  [Batti, S. R. (1985). #emph[Iraq’s press] \[in Arabic\]. Baghdad: Dar Al-Kindi.],
+  [Fidh (2018). #emph[Iraq. Sexual and gender-based crimes Committed against the Yazidi] #emph[community]:#emph[The role of foreign fighters in organizing ISIS] \[in Arabic\]. https://www.fidh.org/IMG/pdf/sexual\_violence\_against\_yazidis.pdf],
+  [Independent High Electoral Commission of Iraq (2017). #emph[Parties Approved by The] #emph[Independent High Electoral Commission in Iraq Until 25/12/2017] \[in Arabic\]. http://www.ihec.iq/HOME/IconFiles/pageC9.aspx],
+  [Iraqi Media House (2015). Promoters of Hate. The fourteenth media monitoring report \[in Arabic\]. https://www.imh-org.com/ fourteenth-report-promoters-of-hate],
+  [Iraqi Ministry of Planning (2018). #emph[Iraq statistical summary for 2018]:#emph[Central] #emph[Statistical Organization] \[in Arabic\]. http://cosit.gov.iq/ar/?option=com\_cont ent&view=article&layout=edit&id=1220],
+  [Khalil, S. (2018, February 24). Kuwait Seizes Iraqi Lands with Premeditation \[in Arabic\]. #emph[Rawabet Center for Research and Strategic Studies]. https://rawabetcenter.com/archives/62986],
+  [NRT (2019). #emph[Reports]:#emph[Iraq is the most expensive Internet provider among Arab countries] \[in Arabic\]. https://www.nrttv.com/AR/News.aspx?id=14067&MapID=2],
+  [Radhi, W. F. (2010). #emph[Radio and television in Iraq] \[in Arabic\]. Baghdad: Dar An-Nahrayn.],
+  [Sadoon, G., & Tariq, I. (2019). #emph[Defending freedom of press in Iraq society]:#emph[Report on] #emph[monitoring indicators on violations against Iraqi journalists] \[in Arabic\]. https://pfaa-iq.com/?cat=5],
+  [Salloom, S. (2017). #emph[Protections of religious], #emph[ethnic and linguistic minorities in Iraq]:#emph[An] #emph[analytic study within the international], #emph[regional and national frames] \[in Arabic\]. Baghdad: Koofa University.],
+  [Transparency International (2018). #emph[Index 2018]. https://www.transparency.org/ cpi2018],
+)

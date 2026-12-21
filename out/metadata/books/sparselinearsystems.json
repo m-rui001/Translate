@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "sparselinearsystems",
+  "title": "稀疏线性系统算法",
+  "subtitle": "",
+  "original_title": "Algorithms for Sparse Linear Systems",
+  "authors": [
+    "Jennifer Scott",
+    "Miroslav Tůma"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Birkhäuser",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031258190",
+    "9783031258206"
+  ],
+  "source_doi": "10.1007/978-3-031-25820-6",
+  "source_license": "CC BY 4.0",
+  "description": "本书以算法为导向，系统介绍求解稀疏线性系统的经典直接法与代数预条件子。内容涵盖稀疏矩阵及其图表示、矩阵因子分解引论、稀疏 Cholesky 分解的符号阶段与数值分解阶段、稀疏 LU 因子分解与多波前法、稳定性与主元选择、稀疏矩阵排序算法，以及不完全因子分解和稀疏近似逆预条件子等。全书使用不依赖编程语言的伪代码，强调稀疏结构与实际实现。",
+  "keywords": [
+    "稀疏矩阵",
+    "线性系统",
+    "稀疏 Cholesky 分解",
+    "稀疏 LU 分解",
+    "矩阵排序",
+    "代数预条件子",
+    "不完全因子分解",
+    "近似逆预条件子"
+  ],
+  "pages": 151,
+  "cjk_chars": 85617,
+  "word_count": 97566,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/稀疏线性系统算法（坟头草译）.pdf"
+}

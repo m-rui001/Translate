@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "epidemiology",
+  "title": "流行病学",
+  "subtitle": "",
+  "original_title": "Epidemiology",
+  "authors": [
+    "Charlotte Baker"
+  ],
+  "authors_zh": [
+    "夏洛特·贝克"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Virginia Tech University Libraries",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9781957213637",
+    "9781957213620",
+    "9781957213644",
+    "9781957213651"
+  ],
+  "source_doi": "10.21061/epidemiology",
+  "source_license": "CC BY-NC-SA 4.0",
+  "description": "《流行病学》是一部开放许可教材，面向没有公共卫生背景的临床医学生，尤其是攻读医学学位的学生。全书以运动医学与损伤预防的示例和应用为线索，介绍流行病学的基本术语与概念，帮助医学生准备美国执业医师资格考试（USMLE）第一步，并完成从学生到临床医生的过渡。内容包括流行病学的一般概念与术语、研究设计及其与临床问题的关系、流行病学在临床诊断与疾病筛查中的应用；结尾部分讨论流行病学研究中的误差来源，包括偏倚、混杂与效应修饰。本书以通俗易懂、包容性强的图表与实例，以及以视觉方式总结各章的学习指南而著称。",
+  "keywords": [
+    "流行病学",
+    "研究设计",
+    "偏倚",
+    "混杂",
+    "疾病筛查",
+    "临床诊断",
+    "医学教育"
+  ],
+  "pages": 82,
+  "cjk_chars": 59141,
+  "word_count": 63376,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/流行病学（坟头草译）.pdf"
+}

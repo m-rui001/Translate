@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "goodresearchpractice",
+  "title": "非临床药理学与生物医学的良好研究实践",
+  "subtitle": "",
+  "original_title": "Good Research Practice in Non-Clinical Pharmacology and Biomedicine",
+  "authors": [
+    "Anton Bespalov",
+    "Martin C. Michel",
+    "Thomas Steckler"
+  ],
+  "authors_zh": [
+    "安东·别斯帕洛夫",
+    "马丁·C·米歇尔",
+    "托马斯·施特克勒"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030336554",
+    "9783030336561"
+  ],
+  "source_doi": "10.1007/978-3-030-33656-1",
+  "source_license": "CC BY 4.0",
+  "description": "本书汇集非临床药理学与生物医学领域良好研究实践的相关论述，涉及研究质量、循证医学原理的应用、临床前研究设计原则、探索与验证的张力、盲法与随机化、对照基线管理、研究工具质量、遗传背景与性别影响、数据存储与荟萃分析等方面。",
+  "keywords": ["良好研究实践", "临床前研究", "药理学", "生物医学", "研究可重复性", "实验设计", "研究质量"],
+  "pages": 233,
+  "cjk_chars": 220631,
+  "word_count": 255439,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/非临床药理学与生物医学的良好研究实践（坟头草译）.pdf"
+}

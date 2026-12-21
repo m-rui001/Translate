@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "computationalphysiology",
+  "title": "计算生理学：Simula 暑期学校 2023 学生报告",
+  "subtitle": "",
+  "original_title": "Simula Summer School 2023 – Student Reports",
+  "authors": [
+    "Kimberly J. McCabe"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031531446",
+    "9783031531453"
+  ],
+  "source_doi": "10.1007/978-3-031-53145-3",
+  "source_license": "CC BY 4.0",
+  "description": "本书是 Simula 计算生理学暑期学校 2023 的学生报告集，收录多篇围绕可兴奋组织多尺度建模的研究报告，涉及星形胶质细胞膜特性与脑组织微观流体流动、轴突束电磁建模、心脏缺血与心律失常风险分层、胎儿缺血的无创检测、胰岛 β 细胞网络重构以及脑动脉瘤血流动力学等内容。",
+  "keywords": [
+    "计算生理学",
+    "多尺度建模",
+    "可兴奋组织",
+    "心脏建模",
+    "神经建模",
+    "生物医学工程"
+  ],
+  "pages": 69,
+  "cjk_chars": 37767,
+  "word_count": 45649,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/计算生理学：Simula 暑期学校 2023 学生报告（坟头草译）.pdf"
+}

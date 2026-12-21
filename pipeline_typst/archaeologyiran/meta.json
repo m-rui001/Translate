@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "archaeologyiran",
+  "title": "伊朗考古：从旧石器时代到阿契美尼德帝国",
+  "subtitle": "",
+  "original_title": "The Archaeology of Iran from the Palaeolithic to the Achaemenid Empire",
+  "authors": [
+    "Roger Matthews",
+    "Hassan Fazeli Nashli"
+  ],
+  "authors_zh": [
+    "罗杰·马修斯",
+    "哈桑·法泽利·纳什利"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Routledge",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9781032123325",
+    "9780415691697",
+    "9781003224129"
+  ],
+  "source_doi": "10.4324/9781003224129",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书系统梳理伊朗从旧石器时代至阿契美尼德帝国的考古证据，按时间与地区双线展开：先述伊朗的自然环境与考古调查史，继而讨论旧石器时代人口、新石器时代驯化、铜石并用时代社会复杂化、原埃兰与埃兰文明、青铜时代跨区域网络及伊朗东部社会，最后考察铁器时代的村庄、城市与帝国，并总结相关主题与争论。",
+  "keywords": [
+    "伊朗考古",
+    "旧石器时代",
+    "新石器时代",
+    "埃兰文明",
+    "青铜时代",
+    "铁器时代",
+    "阿契美尼德帝国",
+    "考古学"
+  ],
+  "pages": 559,
+  "cjk_chars": 383605,
+  "word_count": 489932,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/伊朗考古：从旧石器时代到阿契美尼德帝国（坟头草译）.pdf"
+}

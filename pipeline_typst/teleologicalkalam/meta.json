@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "teleologicalkalam",
+  "title": "再论目的论论证与卡拉姆宇宙论论证",
+  "subtitle": "",
+  "original_title": "The Teleological and Kalam Cosmological Arguments Revisited",
+  "authors": [
+    "Andrew Loke"
+  ],
+  "authors_zh": [
+    "安德鲁·洛克"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Palgrave Macmillan",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030944025",
+    "9783030944032"
+  ],
+  "source_doi": "10.1007/978-3-030-94403-2",
+  "source_license": "CC BY 4.0",
+  "description": "本书从形而上学与科学哲学角度重新论证目的论论证和卡拉姆宇宙论论证。作者先讨论因果性与自然规律、为因果原则辩护，继而依据宇宙的微调与秩序性展开目的论推理，并论证存在一个无因、超越、非物质且具有自由意志与巨大力量的第一因，最后回应关于设计推论与“缝隙之神”等经典异议，得出终极设计的结论。",
+  "keywords": [
+    "目的论论证",
+    "卡拉姆宇宙论论证",
+    "宗教哲学",
+    "自然神学",
+    "宇宙微调",
+    "第一因",
+    "形而上学",
+    "设计论证"
+  ],
+  "pages": 134,
+  "cjk_chars": 172355,
+  "word_count": 185116,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/再论目的论论证与卡拉姆宇宙论论证（坟头草译）.pdf"
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "allocationmicro",
+  "title": "配置、分配与政策：微观经济学笔记、习题与解答",
+  "subtitle": "",
+  "original_title": "Allocation, Distribution, and Policy: Notes, Problems, and Solutions in Microeconomics",
+  "authors": [
+    "Samuel Bowles",
+    "Weikai Chen"
+  ],
+  "authors_zh": [
+    "塞缪尔·鲍尔斯",
+    "陈伟凯"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Open Book Publishers",
+  "source_year": "2025",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.11647/OBP.0466",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书是塞缪尔·鲍尔斯与陈伟凯编写的微观经济学教材，立足后瓦尔拉斯微观经济学框架，以笔记、习题与解答的形式组织，共16章，涵盖策略互动、偏好与行为、公共品与机制设计、协调失灵、讨价还价、委托代理、经济阶级、劳动与信贷市场、风险与不平等、合作演化等主题，强调通过动手解题掌握经济学建模方法。",
+  "keywords": [
+    "微观经济学",
+    "后瓦尔拉斯经济学",
+    "配置与分配",
+    "习题集",
+    "机制设计",
+    "协调失灵",
+    "策略互动"
+  ],
+  "pages": 169,
+  "cjk_chars": 110727,
+  "word_count": 114507,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/配置、分配与政策：微观经济学笔记、习题与解答（坟头草译）.pdf"
+}

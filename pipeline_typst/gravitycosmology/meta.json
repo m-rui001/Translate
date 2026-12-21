@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "gravitycosmology",
+  "title": "引力、宇宙学与天体物理学",
+  "subtitle": "与女性先驱者一同探索与发现之旅",
+  "original_title": "Gravity, Cosmology, and Astrophysics: A Journey of Exploration and Discovery with Female Pioneers",
+  "authors": [
+    "Betti Hartmann",
+    "Jutta Kunz"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031420955",
+    "9783031420962"
+  ],
+  "source_doi": "10.1007/978-3-031-42096-2",
+  "source_license": "CC BY 4.0",
+  "description": "本书为《物理学讲义》第 1022 卷的开放获取论文集，由 Hartmann 与 Kunz 编，聚焦引力、宇宙学与天体物理学的多个前沿课题。内容涵盖虫洞与标量扰动、相对论黏滞环面、黑洞阴影与吸积盘、Kerr 双星动力学、中子星与恒星结构、f(R) 引力与标量场、宇宙弦引力波、全息纠缠及 Coleman 真空衰变等，并附有更正与术语表。",
+  "keywords": [
+    "引力理论",
+    "宇宙学",
+    "天体物理学",
+    "广义相对论",
+    "黑洞",
+    "虫洞",
+    "中子星",
+    "引力波"
+  ],
+  "pages": 184,
+  "cjk_chars": 107907,
+  "word_count": 119263,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/引力、宇宙学与天体物理学（坟头草译）.pdf"
+}

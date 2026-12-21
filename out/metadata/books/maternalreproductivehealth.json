@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "maternalreproductivehealth",
+  "title": "全球孕产妇与生殖健康人类学：从政策空间到实践场所",
+  "subtitle": "",
+  "original_title": "Anthropologies of Global Maternal and Reproductive Health: From Policy Spaces to Sites of Practice",
+  "authors": [
+    "Lauren J. Wallace",
+    "Margaret E. MacDonald",
+    "Katerini T. Storeng"
+  ],
+  "authors_zh": [
+    "劳伦·J·华莱士",
+    "玛格丽特·E·麦克唐纳",
+    "卡特里尼·T·斯托伦"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2022",
+  "source_edition": "第一版",
+  "source_isbn": [
+    "9783030845131",
+    "9783030845148"
+  ],
+  "source_doi": "10.1007/978-3-030-84514-8",
+  "source_license": "CC BY 4.0",
+  "description": "本书将政策本身视为民族志的研究对象，考察全球改善孕产妇与生殖健康的各项政策：追踪其制定过程与政治角力、它们在不同情境中的实施机制，以及人们与政策后果的切身相遇。全书由一篇导论和十章民族志研究构成，跨越全球、国家与地方多个尺度，涵盖塞尔维亚、乌干达、布基纳法索、坦桑尼亚、印度、印度尼西亚、巴西与美国等地，围绕实施脱节与政策修辞、政策矛盾心理、权威知识与实践的争夺、证据的兴起及其用途四条主线展开，展示医学人类学如何为理解与改进全球卫生政策作出独特贡献。",
+  "keywords": [
+    "医学人类学",
+    "全球卫生",
+    "孕产妇健康",
+    "生殖健康",
+    "卫生政策",
+    "民族志",
+    "政策实施"
+  ],
+  "pages": 128,
+  "cjk_chars": 124397,
+  "word_count": 144661,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/全球孕产妇与生殖健康人类学：从政策空间到实践场所（坟头草译）.pdf"
+}

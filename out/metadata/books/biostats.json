@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "biostats",
+  "title": "现代生物学中的现代统计学",
+  "subtitle": "",
+  "original_title": "Modern Statistics for Modern Biology",
+  "authors": [
+    "Susan Holmes",
+    "Wolfgang Huber"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Cambridge University Press",
+  "source_year": "2019",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY-NC-SA 2.0",
+  "description": "本书以 R 与 Bioconductor 为计算平台，面向生物学研究者介绍现代统计学方法。全书由问题与数据类型驱动，涵盖离散数据生成模型、统计建模、数据可视化、混合模型、聚类、假设检验、多元分析、高通量计数数据与广义线性模型、网络与树、图像数据、监督学习及高通量实验设计，强调探索性数据分析、重抽样与模拟等实践技能。",
+  "keywords": [
+    "生物统计学",
+    "R 语言",
+    "Bioconductor",
+    "统计建模",
+    "数据可视化",
+    "多元统计分析",
+    "高通量数据",
+    "机器学习"
+  ],
+  "pages": 515,
+  "cjk_chars": 203067,
+  "word_count": 237475,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/现代生物学中的现代统计学（坟头草译）.pdf"
+}

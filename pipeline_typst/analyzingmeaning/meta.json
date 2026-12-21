@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "analyzingmeaning",
+  "title": "分析意义：语义学与语用学导论（第三版）",
+  "subtitle": "",
+  "original_title": "Analyzing Meaning: An Introduction to Semantics and Pragmatics",
+  "authors": [
+    "Paul R. Kroeger"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Language Science Press",
+  "source_year": "2022",
+  "source_edition": "第三版",
+  "source_isbn": [
+    "9783961103904",
+    "9783985540488"
+  ],
+  "source_doi": "10.5281/zenodo.6855854",
+  "source_license": "CC BY-SA 4.0",
+  "description": "本书从语言学视角介绍人类语言中的意义研究，系统讲解词汇语义学、组合语义学与语用学。全书分为基础概念、词义、会话隐涵、组合语义学、情态与条件句、时态与体六编，兼顾描写性说明与基本逻辑记号，配有练习，适合高年级本科生和研究生入门使用，也可供田野调查与语言描写参考。",
+  "keywords": [
+    "语义学",
+    "语用学",
+    "词汇语义",
+    "组合语义学",
+    "会话隐涵",
+    "语言学导论"
+  ],
+  "pages": 236,
+  "cjk_chars": 164421,
+  "word_count": 202514,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/分析意义：语义学与语用学导论（坟头草译）.pdf"
+}

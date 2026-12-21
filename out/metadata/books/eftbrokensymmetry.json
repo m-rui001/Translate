@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "eftbrokensymmetry",
+  "title": "自发破缺对称性的有效场论",
+  "subtitle": "",
+  "original_title": "Effective Field Theory for Spontaneously Broken Symmetry",
+  "authors": [
+    "Tomáš Brauner"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031483776",
+    "9783031483783"
+  ],
+  "source_doi": "10.1007/978-3-031-48378-3",
+  "source_license": "CC BY-NC 4.0",
+  "description": "对称性自科学诞生之日起就伴随着我们理解自然内部运行机制的尝试。自发对称破缺（SSB）这一强有力的概念，使人们能够把复杂的实验现象学与自然规律的简单性调和起来。因此，它几乎是每一部量子场论教材中必不可少的要素。然而，教科书层次的通常处理，只不过给出了这一学科在 20 世纪 60 年代早期发展阶段的简化版本。这很难公正地体现 SSB 的丰富性与美感。此外，过去二十年中该领域的发展，显著加深了我们对量子多体系统中 SSB 的理解。本书试图填补文献中的这一空白，从有效场论（EFT）的视角给出 SSB 图景的最新综述。",
+  "keywords": [
+    "有效场论",
+    "自发对称破缺",
+    "量子场论",
+    "对称性",
+    "量子多体系统",
+    "粒子物理",
+    "理论物理"
+  ],
+  "pages": 193,
+  "cjk_chars": 169958,
+  "word_count": 178179,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/自发破缺对称性的有效场论（坟头草译）.pdf"
+}

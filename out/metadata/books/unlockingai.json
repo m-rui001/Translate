@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "unlockingai",
+  "title": "解锁人工智能：从理论到应用",
+  "subtitle": "",
+  "original_title": "Unlocking Artificial Intelligence: From Theory to Applications",
+  "authors": [
+    "Christopher Mutschler",
+    "Christian Münzenmayer",
+    "Norman Uhlmann",
+    "Alexander Martin"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031648311",
+    "9783031648328"
+  ],
+  "source_doi": "10.1007/978-3-031-64832-8",
+  "source_license": "CC BY 4.0",
+  "description": "改编、分发与复制，但须注明原作者与来源、提供许可协议链接，并说明是否作出修改。本书中由第三方提供的图片或其他材料，其许可情况可能另作说明；凡未在材料署名中另行注明者，均纳入本书的 CC BY 4.0 许可范围。本中文译本在忠实传达原意的基础上对正文、图题、表题与公式作了中文处理，原书图表版权归原作者所有。中文版排版使用 Typst 0.15.1。译本仅供学习、研究与交流使用；如发现译文或排版疏漏，欢迎指正。",
+  "keywords": [
+    "人工智能",
+    "机器学习",
+    "深度学习",
+    "自动化机器学习",
+    "强化学习",
+    "不确定性量化",
+    "组合优化",
+    "工业应用"
+  ],
+  "pages": 223,
+  "cjk_chars": 171042,
+  "word_count": 198910,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/解锁人工智能：从理论到应用（坟头草译）.pdf"
+}

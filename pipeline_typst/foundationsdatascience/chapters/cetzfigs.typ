@@ -1,0 +1,100 @@
+// 关键示意图的 CeTZ 矢量重绘（中文标注，附与原图的视觉对照）
+#import "@preview/cetz:0.5.3": canvas, draw
+
+// 图 2.2　高维单位球：体积集中在距球面宽度 1/d 的薄环带内
+#let cetz-2-2 = canvas({
+  import draw: *
+  // 外圆（半径 1）与内圆（半径 1 - 1/d）
+  circle((0, 0), radius: 1.55, fill: rgb("#eef4f7"), stroke: (paint: rgb("#1f3a56"), thickness: 0.9pt))
+  circle((0, 0), radius: 1.24, fill: white, stroke: (paint: rgb("#2c7f78"), thickness: 0.7pt, dash: "dashed"))
+  line((0, 0), (1.55, 0), stroke: (paint: rgb("#1f3a56"), thickness: 0.6pt))
+  line((0, 0), (1.24, 0), stroke: (paint: rgb("#2c7f78"), thickness: 0.6pt))
+  // 原点与引线
+  circle((0, 0), radius: 0.035, fill: rgb("#1f3a56"), stroke: none)
+  content((0.1, -0.2), [$O$], anchor: "west", size: 9.5pt)
+  // 环带标注
+  line((1.06, 0.58), (1.78, 0.95), stroke: (paint: rgb("#b06a1f"), thickness: 0.55pt))
+  content((1.82, 0.95), [宽度 $1/d$ 的环带], anchor: "west", size: 9pt, fill: rgb("#7a4812"))
+  // 半径标注
+  content((0.63, 0.2), [$1$], anchor: "south", size: 9.5pt)
+  content((0.45, -0.16), [$1 - 1/d$], anchor: "north", size: 8.4pt, fill: rgb("#2c7f78"))
+})
+
+// 图 3.2　矩阵的奇异值分解 $A = U Sigma V^T$ 的尺寸关系
+#let cetz-3-2 = canvas({
+  import draw: *
+  let mbox(x, y, w, h, label, fill: rgb("#f3f7fa")) = {
+    rect((x, y), (x + w, y + h), fill: fill, stroke: (paint: rgb("#1f3a56"), thickness: 0.75pt))
+    content((x + w / 2, y + h / 2), label, size: 10pt)
+  }
+  mbox(0, -0.75, 1.45, 1.9, [$A$])
+  content((0.72, 0.75), [$n times d$], size: 8.4pt, fill: rgb("#5a6b7a"))
+  content((1.75, 0.15), [$=$], size: 11pt)
+  mbox(2.05, -0.75, 0.85, 1.9, [$U$], fill: rgb("#eaf4f2"))
+  content((2.47, 0.75), [$n times r$], size: 8.4pt, fill: rgb("#345e5a"))
+  mbox(3.35, -0.3, 0.85, 1.1, [$Sigma$], fill: rgb("#fbf4e8"))
+  content((3.77, 0.55), [$r times r$], size: 8.4pt, fill: rgb("#7a5a26"))
+  mbox(4.65, -0.75, 0.95, 1.9, [$V^T$], fill: rgb("#eaf4f2"))
+  content((5.12, 0.75), [$r times d$], size: 8.4pt, fill: rgb("#345e5a"))
+  // 中文说明
+  content((1.35, -1.3), [原矩阵], size: 8.6pt, fill: rgb("#5a6b7a"))
+  content((2.47, -1.3), [左奇异向量矩阵], size: 8.6pt, fill: rgb("#345e5a"))
+  content((3.77, -1.3), [奇异值对角矩阵], size: 8.6pt, fill: rgb("#7a5a26"))
+  content((5.12, -1.3), [右奇异向量矩阵], size: 8.6pt, fill: rgb("#345e5a"))
+})
+
+// 图 4.1　有向图与强连通分量示意
+#let cetz-4-1 = canvas({
+  import draw: *
+  let node(p, lab, fill: white) = {
+    circle(p, radius: 0.17, fill: fill, stroke: (paint: rgb("#1f3a56"), thickness: 0.75pt))
+    content(p, lab, size: 8pt)
+  }
+  let edge(a, b, bend: 0) = {
+    if bend == 0 {
+      line(a, b, mark: (end: "stealth", fill: rgb("#1f3a56"), scale: 0.55), stroke: (paint: rgb("#1f3a56"), thickness: 0.65pt))
+    } else {
+      curve(a, b, relative: true, ..(if bend > 0 { ((0.0, 0.0), (0.15, bend * 0.55), (b.at(0) - a.at(0) - 0.1, b.at(1) - a.at(1) + bend * 0.55)) } else { ((0.0, 0.0), (0.15, bend * 0.55), (b.at(0) - a.at(0) - 0.1, b.at(1) - a.at(1) + bend * 0.55)) }),
+        mark: (end: "stealth", fill: rgb("#1f3a56"), scale: 0.55), stroke: (paint: rgb("#1f3a56"), thickness: 0.65pt))
+    }
+  }
+  // (a) 左侧含无出边顶点，右侧为无入边的强连通分量 A
+  let p1 = (0.1, 0.55); let p2 = (1.25, 1.05); let p3 = (1.25, 0.05)
+  node(p1, [$s$]); node(p2, [$a$]); node(p3, [$b$])
+  edge(p1, p2); edge(p1, p3); edge(p2, p3); edge(p3, p2)
+  content((1.25, -0.38), [分量 $A$], size: 8.3pt, fill: rgb("#2c7f78"))
+  content((0.1, 2.0), [(a)], size: 9pt, fill: rgb("#5a6b7a"))
+  // (b) 三个强连通分量 B、C（链状连接）
+  let q1 = (0.15, -1.75); let q2 = (1.15, -1.55); let q3 = (1.15, -2.25)
+  let q4 = (2.35, -1.4); let q5 = (2.35, -2.35)
+  let q6 = (3.55, -1.65); let q7 = (3.55, -2.25)
+  for (p, l) in ((q1, [$u$]), (q2, [$v$]), (q3, [$w$]), (q4, [$x$]), (q5, [$y$]), (q6, [$z$]), (q7, [$t$])) { node(p, l) }
+  edge(q1, q2); edge(q2, q3); edge(q3, q2); edge(q3, q4); edge(q4, q5); edge(q5, q4); edge(q5, q6); edge(q6, q7); edge(q7, q6)
+  content((1.15, -2.75), [分量 $B$], size: 8.3pt, fill: rgb("#2c7f78"))
+  content((2.35, -2.82), [分量 $C$], size: 8.3pt, fill: rgb("#2c7f78"))
+  content((0.15, -4.1), [(b)], size: 9pt, fill: rgb("#5a6b7a"))
+})
+
+// 图 10.2　压缩感知中的矩阵—向量乘法 $A x = b$
+#let cetz-10-2 = canvas({
+  import draw: *
+  // 矩阵 A
+  rect((0, -0.6), (1.55, 1.2), fill: rgb("#eef4f7"), stroke: (paint: rgb("#1f3a56"), thickness: 0.8pt))
+  content((0.78, 0.3), [$A$], size: 12pt)
+  content((0.78, 0.88), [$n$ 行], size: 8.4pt, fill: rgb("#5a6b7a"))
+  content((0.78, -0.88), [$d$ 列], size: 8.4pt, fill: rgb("#5a6b7a"))
+  content((1.95, 0.3), [$times$], size: 11pt)
+  // 向量 x
+  rect((2.35, 0.3), (2.85, 2.05), fill: rgb("#eaf4f2"), stroke: (paint: rgb("#2c7f78"), thickness: 0.75pt))
+  content((2.6, 1.18), [$x$], size: 10pt)
+  content((2.6, 2.35), [$d$ 维], size: 8.4pt, fill: rgb("#345e5a"))
+  content((3.25, 0.3), [$=$], size: 11pt)
+  // 结果向量 b
+  rect((3.6, 0.3), (4.05, 1.55), fill: rgb("#fbf4e8"), stroke: (paint: rgb("#b06a1f"), thickness: 0.75pt))
+  content((3.82, 0.92), [$b$], size: 10pt)
+  content((3.82, 1.85), [$n$ 维], size: 8.4pt, fill: rgb("#7a4812"))
+  // 中文说明
+  content((0.78, -1.38), [观测矩阵], size: 7.6pt, fill: rgb("#5a6b7a"))
+  content((2.55, -1.38), [稀疏信号], size: 7.6pt, fill: rgb("#345e5a"))
+  content((4.15, -1.38), [观测值], size: 7.6pt, fill: rgb("#7a4812"))
+})

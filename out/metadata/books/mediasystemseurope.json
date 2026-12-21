@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "mediasystemseurope",
+  "title": "欧洲媒体体系：连续性与非连续性",
+  "subtitle": "",
+  "original_title": "The Media Systems in Europe: Continuities and Discontinuities",
+  "authors": [
+    "Stylianos Papathanassopoulos",
+    "Andrea Miconi"
+  ],
+  "authors_zh": [
+    "斯特利亚诺斯·帕帕萨纳索普洛斯",
+    "安德烈亚·米科尼"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Switzerland AG",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031322150",
+    "9783031322167"
+  ],
+  "source_doi": "10.1007/978-3-031-32216-7",
+  "source_license": "Creative Commons Attribution 4.0 International",
+  "description": "本书是项目 EUMEPLAT——欧洲媒体平台：评估欧洲文化的正面与负面外部性（European Media Platforms: Assessing Positive and Negative Externalities for European Culture）——的一部分，该项目获得欧盟“地平线 2020”研究与创新计划资助，资助协议编号为 101004488。书中的信息与观点属于作者，不必然反映欧盟的官方意见。欧盟机构与团体，以及代表其行事的任何个人，均不对书中信息的使用承担责任。",
+  "keywords": [
+    "媒体体系",
+    "欧洲",
+    "比较媒介研究",
+    "政治传播",
+    "政治平行主义",
+    "公共服务广播",
+    "数字化",
+    "新闻专业主义"
+  ],
+  "pages": 121,
+  "cjk_chars": 97746,
+  "word_count": 111032,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/欧洲媒体体系：连续性与非连续性（坟头草译）.pdf"
+}

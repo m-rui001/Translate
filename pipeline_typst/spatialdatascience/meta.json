@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "spatialdatascience",
+  "title": "空间数据科学：基于 R 的应用",
+  "subtitle": "",
+  "original_title": "Spatial Data Science: With Applications in R",
+  "authors": [
+    "Edzer Pebesma",
+    "Roger Bivand"
+  ],
+  "authors_zh": [
+    "埃德泽·佩贝斯马",
+    "罗杰·比万德"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Routledge",
+  "source_year": "2023",
+  "source_edition": "第1版",
+  "source_isbn": [],
+  "source_doi": "10.1201/9780429459016",
+  "source_license": "",
+  "description": "本书以 R 语言为工具介绍空间数据科学的方法与实践。全书共十七章，从坐标参考系统、几何与球面几何、属性与数据立方体等基础概念入手，结合 sf 与 stars 等包讲解空间数据的读写、绘制、大数据与云原生处理，并系统介绍点模式分析、空间插值、地统计学、空间自相关度量、空间回归与空间计量经济模型，附有 R 基础等附录。",
+  "keywords": [
+    "空间数据科学",
+    "R 语言",
+    "地理信息科学",
+    "空间统计",
+    "坐标参考系统",
+    "点模式分析",
+    "地统计学",
+    "空间回归"
+  ],
+  "pages": 197,
+  "cjk_chars": 78935,
+  "word_count": 109440,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/空间数据科学：基于 R 的应用（坟头草译）.pdf"
+}

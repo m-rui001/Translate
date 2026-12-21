@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "entrepreneurialsociety",
+  "title": "创业型社会：欧盟改革战略",
+  "subtitle": "",
+  "original_title": "The Entrepreneurial Society: A Reform Strategy for the European Union",
+  "authors": [
+    "Niklas Elert",
+    "Magnus Henrekson",
+    "Mark Sanders"
+  ],
+  "authors_zh": [
+    "尼克拉斯·埃勒特",
+    "马格努斯·亨雷克松",
+    "马克·桑德斯"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2019",
+  "source_edition": "",
+  "source_isbn": [
+    "9783662595855",
+    "9783662595862"
+  ],
+  "source_doi": "10.1007/978-3-662-59586-2",
+  "source_license": "CC BY 4.0",
+  "description": "本书是 FIRES 项目的研究成果，提出一套面向欧盟的创业型社会改革战略。全书共八章，围绕创业作为增长与包容之源，从法治与产权保护、税收制度、储蓄与金融、劳动力市场与社会保障、可竞争的市场进入与退出，以及人力资本动员等方面展开分析，主张各国应结合自身制度条件推进改革，而非照搬单一模式。",
+  "keywords": [
+    "创业型社会",
+    "欧盟改革",
+    "创业政策",
+    "制度经济学",
+    "创新集群",
+    "税收制度",
+    "劳动力市场",
+    "人力资本"
+  ],
+  "pages": 82,
+  "cjk_chars": 75341,
+  "word_count": 88188,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/创业型社会：欧盟改革战略（坟头草译）.pdf"
+}

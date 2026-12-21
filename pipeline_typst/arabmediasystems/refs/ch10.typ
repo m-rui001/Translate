@@ -1,0 +1,22 @@
+#import "../template.typ": *
+#refs-list(
+  [Abu Shanab, H. (1987). #emph[Communications’ strategy in the State of Kuwait]. Kuwait: Al-Resala Publications.],
+  [Al-Enezi, M. (2015). This is Kuwait, a term that signals Kuwait radio’s history of success. #emph[KUNA.] https://www.kuna.net.kw/ArticlePrintPage. aspx?id=2424349&language=en],
+  [Al-Qassemi, S. (2011, May 31). Gulf governments take to social media. #emph[Middle] #emph[East Online]. http://middle-east-online.com/english/?id=46414],
+  [Al-Rasheed, A., & Chenoufi, M. (2008). #emph[Pioneer of Kuwaiti journalism]:#emph[Sheikh] #emph[AbduI Aziz Al Rasheed]#[] (#emph[1887]–#emph[1938 AD])#emph[and Majallat Al Kuwait]#[] (#emph[1928]–#emph[1930 AD])#emph[.] Kuwait: Kuwait University.],
+  [Asiri, A. (2007). #emph[The political system in Kuwait]:#emph[Principles and practices]. Kuwait: Alwatan.],
+  [CAIT (2016). #emph[Consolidated Kuwait national ICT indicators report 2016.] The Council Agency for Information Technology of the Kuwait government. https://www.e.gov.kw/sites/kgoArabic/Forms/Final\_Consolidated\_English\_Report\_single\_Pages.pdf],
+  [Central Intelligence Agency (2019). #emph[The world factbook]. Washington: Central Intelligence Agency.],
+  [Dashti, A., & Al-Fadhli, S. (2011). The Impact of Online Journalism on the Freedom of the Press: A Case Study of Kuwait. #emph[International Journal of Instructional Media], #emph[38]#[] (1), 47–59.],
+  [Freedom House (2019). #emph[Country report]:#emph[Kuwait.] https://freedomhouse.org/ country/kuwait/freedom-world/2019],
+  [Greenfield, R. (2013, July 12). In Kuwait, Instagram accounts are big business. #emph[The] #emph[Atlantic Wire]. https://www.theatlantic.com/technology/archive/2013/07/ kuwait-instagram-accounts-are-big-business/313382/],
+  [Kuwait National Assembly (2019). #emph[The process of democratic live] \[in Arabic\]. http://www.kna.kw/clt-html5/index.asp],
+  [Ministry of Information (2019). https://www.media.gov.kw/],
+  [Saleh, S. (2016, January 28). Kuwait tops the world in terms of Twitter use. #emph[Al-Nahar]. http://www.annaharkw.com/annahar/ArticlePrint.aspx?id=6279 23&mode=print],
+  [Salem, P. (2007). Kuwait: Politics in a participatory emirate. #emph[Carnegie Endowment] #emph[for International Peace]. https://www.files.ethz.ch/isn/157954/CMEC\_3\_salem\_kuwait\_final1.pdf],
+  [Shayji, A. (2009, February 3). Kuwait: A democratic model in trouble.#emph[Carnegie] #emph[Endowment for International Peace.] https://carnegieendowment.org/ sada/22700],
+  [Tétreault, M. (2012, November 1). Looking for revolution in Kuwait. #emph[Middle East] #emph[Research and Information Project]. http://www.merip.org/mero/mero110112],
+  [Wheeler, D. (2003). The Internet and youth subcultures in Kuwait. #emph[Journal of] #emph[Computer-Mediated Communication], #emph[8]#[] (2).],
+  [Wheeler, D., & Mintz, L. (2010, April 15). The Internet and political change in Kuwait. #emph[Foreign Policy.] http://mideast.foreignpolicy.com/posts/2010/04/15/ the\_Internet\_and\_political\_change\_in\_kuwait],
+  [World Population Review (2019). #emph[Kuwait population]. http://worldpopulation review.com/search/?query=kuwait],
+)

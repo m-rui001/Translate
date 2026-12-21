@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "metaanalysis",
+  "title": "用 R 做元分析：实践指南",
+  "subtitle": "",
+  "original_title": "Doing Meta-Analysis in R: A Hands-On Guide",
+  "authors": [
+    "Mathias Harrer",
+    "Pim Cuijpers",
+    "Toshi A. Furukawa",
+    "David D. Ebert"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "CRC Press",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书是使用 R 进行元分析的实践指南，面向应用研究者、学生与数据科学工作者。全书从问题界定、研究检索与效应量计算讲起，逐步介绍效应量合并、研究间异质性、元回归、发表偏倚与敏感性分析，以及网络元分析和多水平模型等进阶方法，并提供大量 R 代码、实例、图表与问答，帮助读者完成完整的元分析流程。",
+  "keywords": [
+    "元分析",
+    "R 语言",
+    "效应量",
+    "研究异质性",
+    "系统评价",
+    "发表偏倚",
+    "元回归",
+    "循证研究"
+  ],
+  "pages": 314,
+  "cjk_chars": 202078,
+  "word_count": 223965,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/用 R 做元分析：实践指南（坟头草译）.pdf"
+}

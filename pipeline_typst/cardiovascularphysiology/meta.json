@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "cardiovascularphysiology",
+  "title": "临床前学生的心血管病理生理学",
+  "subtitle": "",
+  "original_title": "Cardiovascular Pathophysiology for Pre-clinical Students",
+  "authors": [
+    "Andrew Binks"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Virginia Tech Publishing",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.21061/cardiovascularpathophysiology",
+  "source_license": "CC BY-NC-SA 4.0",
+  "description": "本书是面向本科医学预科（pre-clinical）学生的心血管病理生理学基础教材，依据 USMLE 内容指南编写，按疾病逐章介绍心律失常、心力衰竭、高血压、瓣膜病、心音与杂音、先天性心脏病与缺血性心脏病，并附前言、作者简介与教师资源。原书由 Virginia Tech Publishing 于 2022 年出版，依 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License（CC BY-NC-SA 4.0）许可发布。本中文译本同样依 CC BY-NC-SA 4.0 许可发布。",
+  "keywords": [
+    "心血管病理生理学",
+    "心脏病学",
+    "心律失常",
+    "心力衰竭",
+    "高血压",
+    "瓣膜病",
+    "先天性心脏病",
+    "医学教育"
+  ],
+  "pages": 56,
+  "cjk_chars": 25403,
+  "word_count": 29893,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/临床前学生的心血管病理生理学（坟头草译）.pdf"
+}

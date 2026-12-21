@@ -113,4 +113,4 @@ description: 'Chinese Typst book translation & typesetting quality contract. Use
 
 ## 6. 子 agent 任务模板（复制使用）
 
-> 你负责把《原书名》(作者, 年份, 许可, 页数/章数, 图/表/公式数) 译成中文 Typst 书，源码放 `pipeline_typst/<book>/`，原始资料/临时文件只放 `work/typst/<book>/`，成品 `out/<中文书名>（坟头草译）.pdf`。先读 `~/.agents/skills/typst/SKILL.md` 与 `~/.agents/skills/typst-book-zh/SKILL.md`（或仓库 `skills/typst-book-zh/SKILL.md`）。遵守其中统一版式契约、TeX 零残留、完整性审计与 8 类页视觉抽查；关键示意图用 CeTZ 重绘并 PNG 对照原图。完成后报告：页数/书签、章节与图表公式统计、扫描结果、**实际查看过的页码与发现**、残余风险。
+> 你负责把《原书名》(作者, 年份, 许可, 页数/章数, 图/表/公式数) 译成中文 Typst 书，源码放 `pipeline_typst/<book>/`，原始资料/临时文件只放 `work/typst/<book>/`，成品 `out/<中文书名>（坟头草译）.pdf`。先读 `~/.agents/skills/typst/SKILL.md` 与 `~/.agents/skills/typst-book-zh/SKILL.md`（或仓库 `skills/typst-book-zh/SKILL.md`）。遵守其中统一版式契约、TeX 零残留、完整性审计与 8 类页视觉抽查；关键示意图用 CeTZ 重绘并 PNG 对照原图。**交付前必须完成元信息自动化**：确保 `pipeline_typst/<book>/meta.json`（书名/原书名/作者/译者/原出版社/年份/ISBN/DOI/简介/关键词）已生成并人工核对明显异常，然后从仓库根目录运行 `python -X utf8 pipeline_typst/tools/book_meta.py sync --project <book> --all`，把 DocInfo+XMP 写入成品 PDF 并刷新 `out/metadata/` 汇总；有错先改 `meta.json` 或 `CURATED_FIXES` 再用 `apply --project <book> --all` 重导出。完成后报告：页数/书签、章节与图表公式统计、扫描结果、**实际查看过的页码与发现**、元信息字段覆盖与残余风险。

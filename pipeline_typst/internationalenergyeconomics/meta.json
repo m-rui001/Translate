@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "internationalenergyeconomics",
+  "title": "国际能源经济学 Palgrave 手册",
+  "subtitle": "",
+  "original_title": "The Palgrave Handbook of International Energy Economics",
+  "authors": [
+    "Manfred Hafner",
+    "Giacomo Luciani"
+  ],
+  "authors_zh": [
+    "曼弗雷德·哈夫纳",
+    "贾科莫·卢恰尼"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Palgrave Macmillan",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030868833",
+    "9783030868840"
+  ],
+  "source_doi": "10.1007/978-3-030-86884-0",
+  "source_license": "CC BY 4.0",
+  "description": "本书为国际能源经济学手册，分为四部分：能源生产与分配经济学涵盖油气、煤炭、电力、核能、水电、太阳能、风能、地热及储能与电网；能源交易与价格发现讨论原油、石油产品、天然气、煤炭、电力与碳市场；全球能源趋势涉及能源转型、需求、补贴与能源可及性；最后分区域考察各大洲能源与经济。",
+  "keywords": [
+    "能源经济学",
+    "能源市场",
+    "电力系统",
+    "可再生能源",
+    "能源转型",
+    "碳交易",
+    "能源政策",
+    "国际能源"
+  ],
+  "pages": 422,
+  "cjk_chars": 399350,
+  "word_count": 429102,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/国际能源经济学 Palgrave 手册（坟头草译）.pdf"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "dltheory",
+  "title": "深度学习理论原理：理解神经网络的有效理论进路",
+  "subtitle": "",
+  "original_title": "The Principles of Deep Learning Theory: An Effective Theory Approach to Understanding Neural Networks",
+  "authors": [
+    "Daniel A. Roberts",
+    "Sho Yaida"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书以有效理论方法研究深度学习，从神经网络的基本构型出发，借助统计场论与重整化群思想分析无限宽与有限宽网络的初始化、训练动力学、神经正切核、贝叶斯学习与梯度下降等主题，尝试解释深度学习中泛化与学习的若干理论问题。",
+  "keywords": ["深度学习理论", "有效理论", "神经网络", "重整化群", "统计物理", "神经正切核", "泛化理论"],
+  "pages": 263,
+  "cjk_chars": 190085,
+  "word_count": 195057,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/深度学习理论原理（坟头草译）.pdf"
+}

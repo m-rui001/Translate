@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "bioinspiredinformation",
+  "title": "仿生信息通路：从神经科学到神经电子学",
+  "subtitle": "",
+  "original_title": "Bio-Inspired Information Pathways: From Neuroscience to Neurotronics",
+  "authors": [
+    "Martin Ziegler",
+    "Thomas Mussenbrock",
+    "Hermann Kohlstedt"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031367045",
+    "9783031367052"
+  ],
+  "source_doi": "10.1007/978-3-031-36705-2",
+  "source_license": "CC BY 4.0",
+  "description": "本书是一部跨学科论文集，系统介绍从神经科学到神经电子学的仿生信息通路。全书共十七章，围绕忆阻器件与神经形态计算，讨论氧化还原忆阻器、MemFlash 浮栅晶体管、银基细丝器件建模、CMOS 集成与 TEM 表征，并延伸至仿生声学与视觉传感、脉冲振荡器网络、类脑神经元及海马学习行为仿真，呈现多学科交叉前沿。",
+  "keywords": [
+    "忆阻器",
+    "神经形态计算",
+    "神经电子学",
+    "仿生信息通路",
+    "类脑计算",
+    "神经科学",
+    "仿生传感",
+    "振荡器网络"
+  ],
+  "pages": 295,
+  "cjk_chars": 176222,
+  "word_count": 211579,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/仿生信息通路：从神经科学到神经电子学（坟头草译）.pdf"
+}

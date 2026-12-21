@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "distalgo",
+  "title": "分布式算法 2020",
+  "subtitle": "",
+  "original_title": "Distributed Algorithms 2020",
+  "authors": [
+    "Juho Hirvonen",
+    "Jukka Suomela"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Aalto University",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY 4.0",
+  "description": "本书为分布式算法教材，以直观方式介绍分布式计算的基础模型与核心思想。内容涵盖图论基础、端口编号的 PN 模型、唯一标识符的 LOCAL 模型、带宽受限的 CONGEST 模型与随机算法，并讨论覆盖映射、局部邻域、轮消除、无汇定向与着色的困难性等主题，每章配有测验、练习与文献注记。",
+  "keywords": [
+    "分布式算法",
+    "分布式计算",
+    "LOCAL 模型",
+    "CONGEST 模型",
+    "图论",
+    "随机算法",
+    "算法下界"
+  ],
+  "pages": 107,
+  "cjk_chars": 52483,
+  "word_count": 54731,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/分布式算法（坟头草译）.pdf"
+}

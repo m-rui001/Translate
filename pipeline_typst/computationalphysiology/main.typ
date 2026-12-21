@@ -1,0 +1,37 @@
+#import "template.typ": *
+
+#show: book
+
+// 封面与版权页不编页码
+#set page(numbering: none, footer: none)
+#cover-page()
+#imprint-page()
+
+// 目录：罗马数字页码
+#set page(numbering: "i", footer: context [
+  #set text(size: 8.8pt, fill: luma(125))
+  #align(center)[#counter(page).display()]
+])
+#counter(page).update(1)
+#toc-head
+#v(0.55em)
+#outline(title: none, depth: 2, indent: auto)
+
+// 前置部分（继续罗马数字）
+#include "chapters/ch00_front.typ"
+
+// 正文：阿拉伯数字页码从 1 开始
+#pagebreak()
+#set page(numbering: "1", footer: context [
+  #set text(size: 8.8pt, fill: luma(125))
+  #align(center)[#counter(page).display()]
+])
+#counter(page).update(1)
+
+#include "chapters/ch01.typ"
+#include "chapters/ch02.typ"
+#include "chapters/ch03.typ"
+#include "chapters/ch04.typ"
+#include "chapters/ch05.typ"
+#include "chapters/ch06.typ"
+#include "chapters/ch07.typ"

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "llmfoundations",
+  "title": "大语言模型基础",
+  "subtitle": "",
+  "original_title": "Foundations of Large Language Models",
+  "authors": [
+    "Tong Xiao",
+    "Jingbo Zhu"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2026",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "Creative Commons Attribution-NonCommercial 4.0 Unported License.",
+  "description": "大语言模型起源于自然语言处理，但无疑已成为近年来人工智能领域最具革命性的技术进步之一。大语言模型带来的一个重要洞见是：关于世界和语言的知识可以通过大规模语言建模任务获得，由此我们可以构建一个处理多样问题的通用模型。这一发现深刻影响了自然语言处理及许多相关学科的研究方法。我们已经从使用大量标注数据从零训练专用系统，转向利用大规模预训练获得基础模型，再对其进行微调、对齐和提示的新范式。本书旨在概述大语言模型的基本概念并介绍相关技术。顾名思义，本书更关注大语言模型的基础方面，而非全面覆盖所有前沿方法。全书共六章：讨如何扩展模型训练以及处理长文本。助模型解决复杂问题。如果读者具备一定的机器学习和自然语言处理背景，并对 Transformer 等神经网络有一定了解，阅读本书将非常轻松。然而即使没有这些预备知识也完全没问题，我们尽可能使各章内容自包含，确保读者不会承受过大的阅读难度。本书内容取自自然语言处理中神经网络与大语言模型综合入门资料的一部分。希望了解更多背景",
+  "keywords": [
+    "大语言模型",
+    "自然语言处理",
+    "预训练",
+    "生成模型",
+    "提示学习",
+    "对齐",
+    "推断优化",
+    "推理"
+  ],
+  "pages": 219,
+  "cjk_chars": 131327,
+  "word_count": 150690,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/大语言模型基础（坟头草译）.pdf"
+}

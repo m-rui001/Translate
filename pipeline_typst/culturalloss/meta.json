@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "culturalloss",
+  "title": "文化损失的经济学：北美原住民社群的伤害与韧性",
+  "subtitle": "",
+  "original_title": "The Economics of Cultural Loss: Harm and Resilience in North American Indigenous Communities",
+  "authors": [
+    "Mukesh Eswaran"
+  ],
+  "authors_zh": [
+    "穆克什·埃斯瓦兰"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Open Book Publishers",
+  "source_year": "2025",
+  "source_edition": "",
+  "source_isbn": [
+    "9781805116486",
+    "9781805116493",
+    "9781805116509"
+  ],
+  "source_doi": "10.11647/OBP.0477",
+  "source_license": "CC BY 4.0",
+  "description": "本书运用经济学工具分析北美原住民文化遭受侵蚀的后果及其韧性来源，构建融入土地、集体活动、扩展家庭与文化归属感的经济模型，讨论美国《道斯法案》、加拿大保留地私有化尝试、历史创伤与“绝望之死”，并解释文化因素如何影响原住民福祉。",
+  "keywords": [
+    "文化经济学",
+    "原住民研究",
+    "文化损失",
+    "历史创伤",
+    "北美原住民",
+    "韧性",
+    "福祉"
+  ],
+  "pages": 82,
+  "cjk_chars": 81238,
+  "word_count": 92900,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/文化损失的经济学：北美原住民社群的伤害与韧性（坟头草译）.pdf"
+}

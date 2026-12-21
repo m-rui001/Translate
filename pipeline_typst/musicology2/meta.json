@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "musicology2",
+  "title": "开放获取音乐学（第二卷）",
+  "subtitle": "",
+  "original_title": "Open Access Musicology, Volume Two",
+  "authors": [
+    "Daniel Barolsky",
+    "Louis Epstein"
+  ],
+  "authors_zh": [
+    "丹尼尔·巴罗尔斯基",
+    "路易斯·爱泼斯坦"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Lever Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9781643150499",
+    "9781643150505"
+  ],
+  "source_doi": "10.3998/mpub.12714424",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书是《开放获取音乐学》第二卷，收录六篇音乐学专题论文，涵盖拉丁美洲古典音乐的去殖民化、数字人文与民族志知识再现、启蒙时代音乐沙龙中的女性音乐能动性、异域音乐想象中的种族化装饰、十六世纪复调音乐与调式范式，以及瓦格纳论指挥中的反犹主义美学，展现当代音乐学在方法、视角与社会议题上的多元探索。",
+  "keywords": [
+    "音乐学",
+    "数字人文",
+    "音乐史",
+    "乐谱分析",
+    "学术出版",
+    "音乐理论"
+  ],
+  "pages": 94,
+  "cjk_chars": 86259,
+  "word_count": 91963,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/开放获取音乐学（第二卷）（坟头草译）.pdf"
+}

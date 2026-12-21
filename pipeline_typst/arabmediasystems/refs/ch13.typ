@@ -1,0 +1,23 @@
+#import "../template.typ": *
+#refs-list(
+  [Abdel Rahman, A. (2002). #emph[Contemporary issues in Arab journalism] \[in Arabic\]. Cairo: Dar Al-Arabi.],
+  [Badr, H. (2019). Transformation, social media and hybrid media systems– Rethinking media visibility of counter-issues in North Africa before and after the Arab Uprisings. #emph[IEMed Mediterranean Yearbook 2019]. https://www.iemed.org/observatori/arees-danalisi/arxius-adjunts/anuari/med.2019/ Counter-Issues\_Media\_Visibility\_North\_Africa\_Hanan\_Badr\_IEMed\_MedYearbook2019.pdf],
+  [Badr, H., & Richter, C. (2018). Collective self-determination in autocracies? Agenda building in the interaction of (digital) media and activists during anti-torture protests in Egypt \[in German\]. #emph[Medien & Kommunikation], #emph[66]#[] (4), 542–61.],
+  [Egypt Independent. (2015, April 30). Baseera: 32% of Egyptians believe media is free. #emph[Egypt Independent], https://ww.egyptindependent.com/baseera-32- egyptians-believe-media-free/],
+  [El-Din Hafez, S. (1993). #emph[Sorrows of press freedom] \[in Arabic\] Cairo: Al-Ahram Center for Political and Strategic Studies.],
+  [El-Gody, A. (2009). The media system in Egypt \[in German\]. In Hans-Bredow-Institut (Ed.), #emph[International handbook of media]\[in German\] (pp. 731–51). Baden-Baden: Nomos.],
+  [El-Sherif, S. (2015). #emph[The special-interest media]:#emph[TV and radio broadcasting]\[in Arabic\]. Cairo: Al-Nahda Publishers. Freedom House. (n.d.). #emph[Freedom House country reports on Egypt]. http://www.freedomhouse.org/country/egypt\#.VDYl5hbYohY],
+  [Ghali, M. (2015). The journalists’ vision on the financial and managerial corruption of official newspaper adminstrations. #emph[Egyptian Journal of Journalism Research], #emph[1]#[] (1), 31–127.],
+  [Hackett, C. (2011, February 26). How many Christians are there in Egypt? #emph[Pew] #emph[Research Center]. https://www.pewresearch.org/2011/02/16/how-many- christians-are-there-in-egypt/],
+  [Hamzawy, A. (2017). Egypt after the 2013 military coup: Law-making in service of the new authoritarianism. #emph[Philosophy & Social Criticism], #emph[43]#[] (4–5),392–405. https://doi.org/10.1177/0191453717695367],
+  [Mamdouh, R. (2018). Egypt’s new media laws: Rearranging legislative building blocks to maximize control. #emph[MadaMasr.] https://madamasr.com/ en/2018/07/17/feature/politics/egypts-new-media-laws-rearranging-legislative-building-blocks-to-maximize-control/],
+  [Miri, K. (2015). The National Journalism Authority. #emph[Egyptian Currents], #emph[13]#[] (4), 77–80.],
+  [Pole, A. (2010). #emph[Blogging the political]:#emph[Politics and participation in a networked] #emph[society]. London: Routledge.],
+  [Reporters Without Borders. (2019a). #emph[Egypt country report]. https://rsf.org/en/ taxonomy/term/156],
+  [——. (2019b). #emph[Media ownership monitor]:#emph[Egypt]. https://egypt.mom-rsf.org/en/ owners/companies/],
+  [Richter, C. (2011). #emph[Media strategies of Egyptian Islamists in the context of] #emph[democratization]\[in German\]. Berlin: Frank & Timme.],
+  [Roll, S. (2013). Egypt’s business elite after Mubarak: A powerful player between generals and Brotherhood. #emph[SWP Research Paper]. https://www.swp-berlin. org/en/publication/egypts-business-elite-after-mubarak],
+  [Ryan, V. (2019) Google is Deepening its Involvement with Egypt’s Repressive Government. #emph[The Intercept]. https://theintercept.com/2019/08/18/google- egypt-office-sisi/],
+  [Sakr, N. (2013). #emph[Transformations in Egyptian journalism]. London: I.B. Tauris.],
+  [UNESCO (2013). #emph[Assessment of Media Development in Egypt. Based on UNESCO’s] #emph[Media Development Indicators]. Paris: United Nations Educational, Scientific and Cultural Organization.],
+)

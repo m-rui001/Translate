@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "nonlinearacoustics",
+  "title": "非线性声学（第三版）",
+  "subtitle": "",
+  "original_title": "Nonlinear Acoustics, 3rd ed.",
+  "authors": [
+    "Mark F. Hamilton",
+    "David T. Blackstock"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "ASA Press",
+  "source_year": "2024",
+  "source_edition": "第三版",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统介绍非线性声学的理论与应用，内容涵盖非线性声学发展史、参数 B/A、模型方程、无损与有耗流体中的行波与激波、频散、辐射压力与声悬浮、声流、声束、固体中的有限振幅波、摄动方法、数值计算、射线理论以及统计现象等。",
+  "keywords": [
+    "非线性声学",
+    "声学",
+    "波动",
+    "流体力学",
+    "冲击波",
+    "声传播"
+  ],
+  "pages": 231,
+  "cjk_chars": 114901,
+  "word_count": 127391,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/非线性声学（坟头草译）.pdf"
+}

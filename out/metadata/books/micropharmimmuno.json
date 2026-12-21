@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "micropharmimmuno",
+  "title": "临床前学生的微生物学、药理学与免疫学",
+  "subtitle": "",
+  "original_title": "Microbiology, Pharmacology, and Immunology for Pre-Clinical Students",
+  "authors": [
+    "Jennifer L. Cleveland",
+    "Andrew P. Binks",
+    "Renée J. LeClair"
+  ],
+  "authors_zh": [
+    "珍妮弗·L·克利夫兰",
+    "安德鲁·P·宾克斯",
+    "勒妮·J·勒克莱尔"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Virginia Tech Publishing",
+  "source_year": "2025",
+  "source_edition": "",
+  "source_isbn": [
+    "9781962841054"
+  ],
+  "source_doi": "10.21061/micropharmimmuno",
+  "source_license": "CC BY 4.0",
+  "description": "本书是一部经同行评议的开放获取教材，旨在填补本科医学教育（UME）的空白，支持医学院临床前阶段的免疫学、微生物学、系统感染与药物治疗总论教学。内容对标美国执业医师资格考试（USMLE®），改编自久负盛名的 OpenStax 微生物学教材。与传统的按学科编排的教材不同，本书依据课程结构组织内容，以促进综合、跨学科的知识传递。全书共 9 章及 2 个附录，配有大量显微照片、示意图、病例联系表格与章末小结，便于学生在整合式课程中快速查阅与复习。",
+  "keywords": [
+    "微生物学",
+    "药理学",
+    "免疫学",
+    "临床前医学教育",
+    "系统感染",
+    "药物治疗",
+    "开放获取教材"
+  ],
+  "pages": 376,
+  "cjk_chars": 310282,
+  "word_count": 327022,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/临床前学生的微生物学、药理学与免疫学（坟头草译）.pdf"
+}

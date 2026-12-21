@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "salutogenesis",
+  "title": "健康生成论手册（第二版）",
+  "subtitle": "",
+  "original_title": "The Handbook of Salutogenesis, Second Edition",
+  "authors": [
+    "Maurice B. Mittelmark",
+    "Georg F. Bauer",
+    "Lenneke Vaandrager",
+    "Jürgen M. Pelikan",
+    "Shifra Sagy",
+    "Monica Eriksson",
+    "Bengt Lindström",
+    "Claudia Meier Magistretti"
+  ],
+  "authors_zh": [
+    "莫里斯·B·米特尔马克",
+    "格奥尔格·F·鲍尔",
+    "伦内克·范德拉赫",
+    "于尔根·M·佩利坎",
+    "希夫拉·萨吉",
+    "莫妮卡·埃里克松",
+    "本特·林德斯特伦",
+    "克劳迪娅·迈尔·马吉斯特雷蒂"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Switzerland AG",
+  "source_year": "2022",
+  "source_edition": "第二版",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY 4.0",
+  "description": "本书是健康生成论领域的综合性参考手册，从亚伦·安东诺夫斯基的奠基工作出发，梳理健康生成论的历史与核心概念，重点讨论连贯感、生命历程中的健康生成、健康促进场所、医疗保健环境与挑战性社会环境中的应用，并展望相关理论、方法、培训与未来研究方向。",
+  "keywords": [
+    "健康生成论",
+    "连贯感",
+    "健康促进",
+    "公共卫生",
+    "生命历程",
+    "健康资源",
+    "健康生成模型"
+  ],
+  "pages": 553,
+  "cjk_chars": 448142,
+  "word_count": 555392,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/健康生成论手册（第二版）（坟头草译）.pdf"
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "epigenetics",
+  "title": "表观遗传学导论",
+  "subtitle": "",
+  "original_title": "Introduction to Epigenetics",
+  "authors": [
+    "Renato Paro",
+    "Ueli Grossniklaus",
+    "Raffaella Santoro",
+    "Anton Wutz"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030686697",
+    "9783030686703"
+  ],
+  "source_doi": "10.1007/978-3-030-68670-3",
+  "source_license": "CC BY 4.0",
+  "description": "“Learning Materials in Biosciences”丛书以紧凑而精炼的方式探讨某一特定的生物学、生物医学、生物化学、生物工程或细胞生物学主题。丛书教材源自全球知名高校权威学者为高年级本科生、硕士生和研究生开设的讲座，并经过撰写整理。 各册教材旨在引导读者深入理解所涵盖的概念，为读者提供该学科的基础洞见，并使其具备独立思考与进一步研究该主题的能力。彩色插图、逐步操作流程和要点小结以通俗易懂的方式帮助学习与理解。 本丛书不仅面向学生，也是教师和讲师备课授课的宝贵工具。 有关本丛书的",
+  "keywords": [
+    "表观遗传学",
+    "染色质",
+    "组蛋白修饰",
+    "DNA甲基化",
+    "基因沉默",
+    "基因组印记",
+    "剂量补偿",
+    "癌症表观遗传学"
+  ],
+  "pages": 168,
+  "cjk_chars": 113543,
+  "word_count": 128282,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/表观遗传学导论（坟头草译）.pdf"
+}

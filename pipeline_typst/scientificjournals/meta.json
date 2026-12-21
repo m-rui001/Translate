@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "scientificjournals",
+  "title": "科学期刊史：皇家学会的出版事业 1665—2015",
+  "subtitle": "",
+  "original_title": "A History of Scientific Journals: Publishing at the Royal Society, 1665–2015",
+  "authors": [
+    "Aileen Fyfe",
+    "Noah Moxham",
+    "Julie McDougall-Waters",
+    "Camilla Mørk Røstvik"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UCL Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9781800082335",
+    "9781800082328"
+  ],
+  "source_doi": "10.14324/111.9781800082328",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书依据皇家学会档案，考察《哲学汇刊》及皇家学会出版事业自 1665 年至 2015 年的历史。作者挑战“科学期刊自 1665 年创立以来几乎未变”的起源神话，考察编辑决策实践、审稿与修订、知识流通、财务与商业模式、集体编辑与商业出版关系等主题，展示科学期刊如何在三百五十年间不断演变。",
+  "keywords": [
+    "科学期刊",
+    "科学出版",
+    "皇家学会",
+    "哲学汇刊",
+    "学术传播",
+    "期刊史",
+    "同行评审",
+    "开放获取"
+  ],
+  "pages": 305,
+  "cjk_chars": 257327,
+  "word_count": 310747,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/科学期刊史：皇家学会的出版事业 1665-2015（坟头草译）.pdf"
+}

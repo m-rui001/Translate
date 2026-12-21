@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "lawforcs",
+  "title": "计算机科学家所需的法律",
+  "subtitle": "",
+  "original_title": "Law for Computer Scientists and Other Folk",
+  "authors": [
+    "Mireille Hildebrandt"
+  ],
+  "authors_zh": [
+    "米蕾耶·希尔德布兰特"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Oxford University Press",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书面向计算机科学家介绍法律基础知识，先阐述法律的作用、法律效果、公法私法与刑法的区分以及管辖权等概念结构，再讨论隐私与数据保护、网络犯罪、版权与私法责任等网络法领域，并展望法律、代码、伦理与人工智能带来的前沿问题。",
+  "keywords": ["法律基础", "网络法", "数据保护", "隐私法", "网络犯罪", "知识产权", "人工智能法"],
+  "pages": 159,
+  "cjk_chars": 167803,
+  "word_count": 173934,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/计算机科学家所需的法律（坟头草译）.pdf"
+}

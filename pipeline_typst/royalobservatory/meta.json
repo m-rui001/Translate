@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "royalobservatory",
+  "title": "格林尼治皇家天文台 1881–1939：变动世界中的天文学、天文学家与遗产",
+  "subtitle": "",
+  "original_title": "The Royal Observatory, Greenwich, 1881–1939: Astronomy, astronomers and heritage in a changing world",
+  "authors": [
+    "Lee T. Macdonald"
+  ],
+  "authors_zh": [
+    "李·T. 麦克唐纳"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UCL Press",
+  "source_year": "2026",
+  "source_edition": "",
+  "source_isbn": [
+    "9781806550432",
+    "9781806550449",
+    "9781806550456",
+    "9781806550463"
+  ],
+  "source_doi": "10.14324/111.9781806550456",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书由李·T. 麦克唐纳撰写，是格林尼治皇家天文台1881年至1939年间的历史研究，接续乔治·艾里退休后的空白，从天文台运作、天文研究、授时与航海等公共服务以及作为观测站址的变迁四个方面，考察新旧天文学的互动及天文台在社会与政治世界中的演变。",
+  "keywords": [
+    "皇家天文台",
+    "天文学史",
+    "格林尼治",
+    "天文观测",
+    "科学史",
+    "英国天文学"
+  ],
+  "pages": 167,
+  "cjk_chars": 166233,
+  "word_count": 179226,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/格林尼治皇家天文台 1881-1939（坟头草译）.pdf"
+}

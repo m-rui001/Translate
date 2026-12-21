@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "onlinedistanceeducation",
+  "title": "互联世界的在线与远程教育",
+  "subtitle": "",
+  "original_title": "Online and Distance Education for a Connected World",
+  "authors": [
+    "Linda Amrane-Cooper",
+    "David Baume",
+    "Stephen Brown",
+    "Stylianos Hatzipanagos",
+    "Philip Powell",
+    "Sarah Sherman",
+    "Alan Tait"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UCL Press",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9781800084810",
+    "9781800084803",
+    "9781800084797",
+    "9781800084827"
+  ],
+  "source_doi": "10.14324/111.9781800084797",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书为原书的中文全译本，依 CC BY-NC 4.0 许可翻译；书中插图经重新绘制，图题、表题、标题与行文均已译为中文，参考文献保留原文著录格式。译文中的人名、机构名与术语首次出现时附原文，以便对照。",
+  "keywords": [
+    "在线教育",
+    "远程教育",
+    "混合式学习",
+    "数字学习",
+    "开放教育",
+    "课程设计",
+    "教育技术",
+    "就业能力"
+  ],
+  "pages": 205,
+  "cjk_chars": 223771,
+  "word_count": 245567,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/互联世界的在线与远程教育（坟头草译）.pdf"
+}

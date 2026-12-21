@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "fullyactuated",
+  "title": "全驱系统方法（第一卷）：全局全驱系统",
+  "subtitle": "",
+  "original_title": "Fully Actuated System Approach: Volume I. Global Fully Actuated Systems",
+  "authors": [
+    "Guang-Ren Duan"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2026",
+  "source_edition": "",
+  "source_isbn": [
+    "9789819683949",
+    "9789819683956"
+  ],
+  "source_doi": "10.1007/978-981-96-8395-6",
+  "source_license": "",
+  "description": "本书系统阐述全驱系统方法（FAS）的理论框架。全书共十二章，在回顾状态空间方法的基础上，提出物理全驱系统与数学全驱系统模型，讨论闭环动态的任意配置、干扰抑制与解耦、鲁棒与自适应控制、严格反馈系统及高阶反步法、基于观测器的控制等课题，并给出在航天器姿态控制等工程领域的应用，附录收录参数化求解与部分定理证明。",
+  "keywords": [
+    "全驱系统方法",
+    "控制理论",
+    "状态空间",
+    "鲁棒控制",
+    "自适应控制",
+    "反步法",
+    "航天器控制",
+    "观测器"
+  ],
+  "pages": 351,
+  "cjk_chars": 118312,
+  "word_count": 137078,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/全驱系统方法（第一卷）：全局全驱系统（坟头草译）.pdf"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "pulmonaryphysiology",
+  "title": "临床前学生的呼吸生理学",
+  "subtitle": "",
+  "original_title": "Pulmonary Physiology for Pre-clinical Students",
+  "authors": [
+    "Andrew Binks"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Virginia Tech Publishing",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.21061/pulmonaryphysiology",
+  "source_license": "CC BY-NC-SA 4.0",
+  "description": "本书是面向本科医学预科（pre-clinical）学生的呼吸生理学基础教材，依据 USMLE 内容指南编写，覆盖肺力学、肺容积与顺应性、气流与气道阻力、气体交换、肺循环、通气／血流匹配、酸碱平衡、气体运输、呼吸调控与呼吸困难等 18 个专题。原书由 Virginia Tech Publishing 于 2022 年出版，依 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License（CC BY-NC-SA 4.0）许可发布。本中文译本同样依 CC BY-NC-SA 4.0 许可发布。",
+  "keywords": [
+    "呼吸生理学",
+    "肺力学",
+    "气体交换",
+    "通气灌注匹配",
+    "酸碱平衡",
+    "呼吸调控",
+    "临床前医学教育"
+  ],
+  "pages": 97,
+  "cjk_chars": 51826,
+  "word_count": 55921,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/临床前学生的呼吸生理学（坟头草译）.pdf"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "molecularecology",
+  "title": "分子生态学与进化：导论",
+  "subtitle": "",
+  "original_title": "Molecular Ecology & Evolution: An Introduction",
+  "authors": [
+    "Drew Davinack"
+  ],
+  "authors_zh": [
+    "德鲁·达维纳克"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Wheaton College Open Press",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书是面向生物学及相关专业高年级本科生的分子生态学导论教材，融合分子生物学、遗传学与生态学，介绍分子标记、物种与种群、群体遗传学、谱系地理学、保护遗传学、行为学概念以及基因组学等主题，说明如何利用种群内外的遗传变异研究生物多样性与演化过程。",
+  "keywords": [
+    "分子生态学",
+    "进化生物学",
+    "群体遗传学",
+    "分子标记",
+    "谱系地理学",
+    "保护遗传学",
+    "基因组学"
+  ],
+  "pages": 71,
+  "cjk_chars": 60366,
+  "word_count": 64401,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/分子生态学与进化导论（坟头草译）.pdf"
+}

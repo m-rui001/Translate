@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "aerospaceshm",
+  "title": "航空航天结构健康监测损伤检测系统",
+  "subtitle": "",
+  "original_title": "Structural Health Monitoring Damage Detection Systems for Aerospace",
+  "authors": [
+    "Markus G. R. Sause",
+    "Elena Jasiūnienė"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030721916",
+    "9783030721923"
+  ],
+  "source_doi": "10.1007/978-3-030-72192-3",
+  "source_license": "CC BY 4.0",
+  "description": "本书为航空航天结构健康监测领域的开放获取编著，系统介绍飞机结构损伤检测技术。全书围绕航空航天监测任务、缺陷类型与工程要求展开，依次讲解超声与导波检测、基于振动响应的损伤检测、声发射、应变监测及光纤传感等方法，并讨论数据缩减策略、无线传感与系统集成路线，最后总结各类技术的优缺点与未来研究方向。",
+  "keywords": [
+    "结构健康监测",
+    "航空航天结构",
+    "损伤检测",
+    "超声检测",
+    "声发射",
+    "振动分析",
+    "应变监测",
+    "数据缩减"
+  ],
+  "pages": 173,
+  "cjk_chars": 113936,
+  "word_count": 141517,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/航空航天结构健康监测损伤检测系统（坟头草译）.pdf"
+}

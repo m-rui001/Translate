@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "differentialgeometry",
+  "title": "微分几何：从弹性曲线到 Willmore 曲面",
+  "subtitle": "",
+  "original_title": "Differential Geometry: From Elastic Curves to Willmore Surfaces",
+  "authors": [
+    "Ulrich Pinkall",
+    "Oliver Gross"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Birkhäuser",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031398377",
+    "9783031398384"
+  ],
+  "source_doi": "10.1007/978-3-031-39838-4",
+  "source_license": "CC BY 4.0",
+  "description": "本书源于 2020 年春季学期在柏林工业大学（Technische Universität Berlin）开设的一门曲线与曲面微分几何课程。全书 13 章大致对应那个学期的 13 周教学内容。像牛顿、伯努利和欧拉这样的微分学先驱，都曾立即把自己的思想应用于曲线与曲面问题。1673 年，牛顿定义了一条平面曲线的曲率 𝜅；1691 年，雅各布·伯努利刻画了弹性平面曲线（历史概览参见 [30]、[25] 或 [3]），也就是在所有端点固定的曲线中使弯曲能量积分 ∫𝜅2 d𝑠 达到极小的曲线。1859 年，基尔霍夫（Kirchhoff）指出，弹性曲线的切向量遵循旋转陀螺轴的运动规律 [19]。即便在今天，曲线微分几何在其他科学中的许多应用——从 DNA 链的盘绕（参见 [37]）到计算机生成图像中的头发建模（参见 [4]）——仍然围绕弹性曲线展开。我们对曲线理论的阐述强调它与变分法的联系，并将相当深入地探讨弹性曲线。曲线理论还有动态的一面，即研究曲线随时间的形变。1906 年，列维-奇维塔（Levi-Civita）的学生达·里奥斯（Da Rios）推导出一个演化方程 [33]，即所谓的“细丝流”（filament flow），用来描述流体中涡丝的运动（第 5.3 节）。1932 年，列维-奇维塔写下了细丝在该流动下保持形状不变时应满足的方程 [24]。1991 年，兰格（Langer）与珀尔莱恩（Perline）证明，这类细丝可能的形状恰好由弹性曲线给出 [31]，而这一事实当年未能被列维-奇维塔发现。早在 1972 年，桥本（Hasimoto）就已证明细丝流是一种所谓的孤子方程 [15]。时",
+  "keywords": [
+    "微分几何",
+    "曲线与曲面",
+    "弹性曲线",
+    "Willmore曲面",
+    "曲率",
+    "几何分析"
+  ],
+  "pages": 109,
+  "cjk_chars": 37043,
+  "word_count": 39084,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/微分几何：从弹性曲线到 Willmore 曲面（坟头草译）.pdf"
+}

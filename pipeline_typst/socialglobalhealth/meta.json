@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "socialglobalhealth",
+  "title": "全球公共卫生的社会科学视角",
+  "subtitle": "",
+  "original_title": "Social Science Perspectives on Global Public Health",
+  "authors": [
+    "Vincent La Placa",
+    "Julia Morgan"
+  ],
+  "authors_zh": [
+    "文森特·拉普拉卡",
+    "朱莉娅·摩根"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Routledge",
+  "source_year": "2023",
+  "source_edition": "第一版",
+  "source_isbn": [
+    "9780367652098",
+    "9780367652111",
+    "9781000713329",
+    "9781000713336",
+    "9781003128373"
+  ],
+  "source_doi": "10.4324/9781003128373",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书以社会正义为视角，探讨当代全球健康与福祉中既有及新兴的议题。全书分为两编：第一编介绍全球公共卫生中的伦理学、经济学、健康差异与全球化等关键概念；第二编各章则探讨公共卫生干预的设计与实施、社会企业的作用、气候变化、可持续性与健康、口腔健康、暴力、安宁疗护、心理健康、孤独感、营养以及多元性别等具体挑战。各章在第一编理论框架的基础上展开，并将实质性内容与更广泛的语境相联结。本书采取包容性的全球视角，是全球健康、公共卫生与医学社会学专业本科生和研究生的重要读物。",
+  "keywords": ["全球公共卫生", "社会科学", "健康公平", "健康不平等", "社会正义", "公共卫生政策", "医学社会学"],
+  "pages": 134,
+  "cjk_chars": 108554,
+  "word_count": 134283,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/全球公共卫生的社会科学视角（坟头草译）.pdf"
+}

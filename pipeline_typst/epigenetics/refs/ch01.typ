@@ -1,0 +1,13 @@
+#let refs = (
+  "Banigan EJ, Mirny LA (2020) Loop extrusion: theory meets single-molecule experiments. Curr Opin Cell Biol 64:124–138. https://doi.org/10.1016/j.ceb.2020.04.011",
+  "Ganji M, Shaltiel IA, Bisht S, Kim E, Kalichava A, Haering CH, Dekker C (2018) Real-time imaging of DNA loop extrusion by condensin. Science 360(6384):102–105. https://doi.org/10.1126/science. aar7831",
+  "Guttman M, Amit I, Garber M, French C, Lin MF, Feldser D, Huarte M, Zuk O, Carey BW, Cassady JP, Cabili MN, Jaenisch R, Mikkelsen TS, Jacks T, Hacohen N, Bernstein BE, Kellis M, Regev A, Rinn JL, Lander ES (2009) Chromatin signature reveals over a thousand highly conserved large non-coding RNAs in mammals. Nature 458(7235):223–227. https://doi.org/10.1038/nature07672",
+  "Guy J, Gan J, Selfridge J, Cobb S, Bird A (2007) Reversal of neurological defects in a mouse model of Rett syndrome. Science 315(5815):1143–1147. https://doi.org/10.1126/science.1138389",
+  "Hirota T, Lipp JJ, Toh BH, Peters JM (2005) Histone H3 serine 10 phosphorylation by Aurora B causes HP1 dissociation from heterochromatin. Nature 438(7071):1176–1180. https://doi.org/10.1038/ nature04254",
+  "Kim Y, Shi Z, Zhang H, Finkelstein IJ, Yu H (2019) Human cohesin compacts DNA by loop extrusion. Science 366(6471):1345–1349. https://doi.org/10.1126/science.aaz4475",
+  "Luger K, Mader AW, Richmond RK, Sargent DF, Richmond TJ (1997) Crystal structure of the nucleosome core particle at 2.8 A resolution. Nature 389(6648):251–260. https://doi.org/10.1038/38444",
+  "Markaki Y, Smeets D, Fiedler S, Schmid VJ, Schermelleh L, Cremer T, Cremer M (2012) The potential of 3D-FISH and super-resolution structured illumination microscopy for studies of 3D nuclear architecture: 3D structured illumination microscopy of defined chromosomal structures visualized by 3D (immuno)-FISH opens new perspectives for studies of nuclear architecture. BioEssays 34(5):412–426. https://doi.org/10.1002/bies.201100176",
+  "Olins AL, Olins DE (1974) Spheroid chromatin units (v bodies). Science 183(4122):330–332. https://doi. org/10.1126/science.183.4122.330",
+  "Schotta G, Lachner M, Sarma K, Ebert A, Sengupta R, Reuter G, Reinberg D, Jenuwein T (2004) A silencing pathway to induce H3-K9 and H4-K20 trimethylation at constitutive heterochromatin. Genes Dev 18(11):1251–1262. https://doi.org/10.1101/gad.300704",
+  "Stevens TJ, Lando D, Basu S, Atkinson LP, Cao Y, Lee SF, Leeb M, Wohlfahrt KJ, Boucher W, O’Shaughnessy-Kirwan A, Cramard J, Faure AJ, Ralser M, Blanco E, Morey L, Sanso M, Palayret MGS, Lehner B, Di Croce L, Wutz A, Hendrich B, Klenerman D, Laue ED (2017) 3D structures of individual mammalian genomes studied by single-cell Hi-C. Nature 544(7648):59–64. https://doi. org/10.1038/nature21429",
+)

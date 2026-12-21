@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "macro",
+  "title": "高级宏观经济学：简明指南",
+  "subtitle": "",
+  "original_title": "Advanced Macroeconomics: An Easy Guide",
+  "authors": [
+    "Filipe Campante",
+    "Federico Sturzenegger",
+    "Andrés Velasco"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "LSE Press",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "9781909890688",
+    "9781909890695"
+  ],
+  "source_doi": "10.31389/lsepress.ame",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书面向政策分析讲授高级宏观经济学，内容涵盖新古典与内生增长模型、世代交叠模型、消费与投资、实际经济周期、新凯恩斯主义波动理论、失业、财政政策与货币政策等主题，并讨论动态随机一般均衡方法在宏观经济政策制定中的应用。",
+  "keywords": [
+    "宏观经济学",
+    "经济增长",
+    "世代交叠模型",
+    "实际经济周期",
+    "新凯恩斯主义",
+    "财政政策",
+    "货币政策",
+    "动态随机一般均衡"
+  ],
+  "pages": 260,
+  "cjk_chars": 196101,
+  "word_count": 204006,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/高级宏观经济学（坟头草译）.pdf"
+}

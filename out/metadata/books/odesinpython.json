@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "odesinpython",
+  "title": "用 Python 求解常微分方程",
+  "subtitle": "",
+  "original_title": "Solving Ordinary Differential Equations in Python",
+  "authors": [
+    "Joakim Sundnes"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031467677",
+    "9783031467684"
+  ],
+  "source_doi": "10.1007/978-3-031-46768-4",
+  "source_license": "CC BY 4.0",
+  "description": "官方译本；译文依同一 CC BY 4.0 许可发布，允许在注明原作者与译者、并标明改动的前提下复制、传播与改编。译本说明：本书完整译自原书 2024 年版，共 5 章及附录 A，保留全部插图、表格、Python 代码、公式、参考文献与索引。代码中的注释与文档字符串已译为中文，变量名、函数名及代码逻辑保持原样。书中所有数据图均紧边界取自原书，示意图则使用 CeTZ 重绘并以中文标注。",
+  "keywords": [
+    "常微分方程",
+    "Python",
+    "数值解法",
+    "初值问题",
+    "龙格-库塔法",
+    "科学计算"
+  ],
+  "pages": 92,
+  "cjk_chars": 41228,
+  "word_count": 47293,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/用 Python 求解常微分方程（坟头草译）.pdf"
+}

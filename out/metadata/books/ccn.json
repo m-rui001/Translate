@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "ccn",
+  "title": "计算认知神经科学（第五版）",
+  "subtitle": "",
+  "original_title": "Computational Cognitive Neuroscience",
+  "authors": [
+    "Randall C. O’Reilly",
+    "Yuko Munakata",
+    "Michael J. Frank",
+    "Thomas E. Hazy"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2024",
+  "source_edition": "第五版",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY 4.0",
+  "description": "本书为《计算认知神经科学》第五版，系统介绍用计算模型理解大脑与认知的进路。全书分两部分：第一部分从单个神经元、神经网络与学习机制出发，介绍 Leabra 计算框架；第二部分据此讨论脑区、知觉与注意、记忆、运动控制与强化学习、执行功能以及语言等认知功能。各章结合生物学背景、数学表述与可运行模拟，展示简单神经机制如何组织成复杂的认知能力。",
+  "keywords": [
+    "计算认知神经科学",
+    "神经元模型",
+    "神经网络",
+    "突触可塑性",
+    "记忆",
+    "运动控制",
+    "执行功能",
+    "语言"
+  ],
+  "pages": 165,
+  "cjk_chars": 124178,
+  "word_count": 131072,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/计算认知神经科学（坟头草译）.pdf"
+}

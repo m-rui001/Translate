@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "neomania",
+  "title": "新事狂",
+  "subtitle": "创新执念如何令科学失灵，又该如何重建信任",
+  "original_title": "Neomania: How Our Obsession With Innovation is Failing Science, and How to Restore Trust",
+  "authors": [
+    "Krist Vaesen"
+  ],
+  "authors_zh": [
+    "克里斯·瓦埃森"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Open Book Publishers",
+  "source_year": "2026",
+  "source_edition": "",
+  "source_isbn": [
+    "9781805117810",
+    "9781805117827",
+    "9781805117834",
+    "9781805117858",
+    "9781805117841"
+  ],
+  "source_doi": "10.11647/OBP.0507",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书从科学的复现危机出发，分析学术界对新颖性和创新的执念如何造成方法论、理论、可推广性与适用性等多重危机，讨论开放科学的回应及其局限，并提出通过研究纲领、集体协调与科研评价改革来重建科学信任的制度方案。",
+  "keywords": [
+    "科学哲学",
+    "科学社会学",
+    "复现危机",
+    "新颖性偏好",
+    "开放科学",
+    "科研评价",
+    "科学政策"
+  ],
+  "pages": 83,
+  "cjk_chars": 77504,
+  "word_count": 87084,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/新事狂（坟头草译）.pdf"
+}

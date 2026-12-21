@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "plastonconcept",
+  "title": "塑变子概念：结构材料的塑性变形",
+  "subtitle": "",
+  "original_title": "The Plaston Concept: Plastic Deformation in Structural Materials",
+  "authors": [
+    "Isao Tanaka",
+    "Nobuhiro Tsuji",
+    "Haruyuki Inui"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9789811677144",
+    "9789811677151"
+  ],
+  "source_doi": "10.1007/978-981-16-7715-1",
+  "source_license": "CC BY 4.0",
+  "description": "本书由田中、辻与乾主编，提出并系统阐释“塑变子”概念，将结构材料中的塑性变形理解为原子协同运动形成的基本变形过程，内容涵盖块体纳米结构金属的强度—延性权衡、位错与向错、缺陷形核的第一性原理计算，以及钢、镁合金等材料的微观组织、纳米力学表征与同步辐射研究。",
+  "keywords": [
+    "塑变子",
+    "塑性变形",
+    "结构材料",
+    "纳米结构金属",
+    "位错",
+    "向错",
+    "第一性原理计算",
+    "镁合金"
+  ],
+  "pages": 218,
+  "cjk_chars": 105336,
+  "word_count": 124078,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/塑变子概念：结构材料的塑性变形（坟头草译）.pdf"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "feedbacksystems",
+  "title": "反馈系统：面向科学家与工程师的导论",
+  "subtitle": "",
+  "original_title": "Feedback Systems: An Introduction for Scientists and Engineers",
+  "authors": [
+    "Karl Johan Åström",
+    "Richard M. Murray"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Princeton University Press",
+  "source_year": "2021",
+  "source_edition": "第二版",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书是 Åström 与 Murray 所著《反馈系统》第二版的中文译本，面向理工科读者系统讲解反馈控制的基本原理与方法。全书从反馈概念与反馈原理入手，介绍系统建模、动态特性与线性系统，进而讨论状态反馈、输出反馈、卡尔曼滤波、传递函数、频域分析与 PID 控制，并涵盖频域设计、鲁棒性能、基本限制及系统架构设计，配有实例与习题。",
+  "keywords": [
+    "反馈控制",
+    "控制系统",
+    "状态空间",
+    "频域分析",
+    "PID 控制",
+    "卡尔曼滤波",
+    "鲁棒控制",
+    "系统建模"
+  ],
+  "pages": 323,
+  "cjk_chars": 247072,
+  "word_count": 258142,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/反馈系统：面向科学家与工程师的导论（坟头草译）.pdf"
+}

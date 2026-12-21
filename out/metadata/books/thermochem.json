@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "thermochem",
+  "title": "热力学与化学（第二版）",
+  "subtitle": "",
+  "original_title": "Thermodynamics and Chemistry",
+  "authors": [
+    "Howard DeVoe"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Howard DeVoe",
+  "source_year": "2020",
+  "source_edition": "第二版",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY 4.0",
+  "description": "本书是德沃编写的物理化学教材第二版中文译本，系统讲授热力学与化学的关联，内容涵盖SI单位与量纲、热力学第一、第二和第三定律、热力学势、纯物质相变与相平衡、混合物与电解质溶液、化学反应平衡、相律与相图以及原电池等，并配有数学附录。",
+  "keywords": [
+    "热力学",
+    "化学热力学",
+    "热力学定律",
+    "相平衡",
+    "化学平衡",
+    "电解质溶液",
+    "原电池"
+  ],
+  "pages": 321,
+  "cjk_chars": 232821,
+  "word_count": 252594,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/化学热力学（坟头草译）.pdf"
+}

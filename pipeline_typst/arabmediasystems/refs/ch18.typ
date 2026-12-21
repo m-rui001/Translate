@@ -1,0 +1,23 @@
+#import "../template.typ": *
+#refs-list(
+  [Benchenna, A., Ksikes, D., & Marchetti, D. (2017). The media in Morocco: A highly political economy, the case of the paper and on-line press since the early 1990s. #emph[The Journal of North African Studies], #emph[22]#[] (3), 386–410.],
+  [El Kadoussi, A. (2016). The Moroccan independent press: Issues of independence and political opposition. #emph[International Journal of Social Science and Humanities Research], 4(4), 299–306.],
+  [——. (2018). Four phases in the history of the Moroccan private press. #emph[The Journal] #emph[of North African Studies], Online first. DOI: 10.1080/13629387.2018.1434510],
+  [——. (2020). The perception of self-censorship among Moroccan journalists. #emph[The Journal of North African Studies]. Online first. DOI: 10.1080/13629387.2020.1771310.],
+  [Hespress. (2018, November 14). #emph[Advertising budgets in Morocco decline] \[in Arabic\]. https://www.hespress.com/economie/412277.html],
+  [Ibahrine, M. (2007). #emph[The Internet and politics in Morocco]:#emph[The political use of the] #emph[Internet by Islam oriented political movements]. Berlin: VDM Verlag.],
+  [——. (2009). Massenmedien in Marokko. In #emph[Internationales Handbuch für Medien] #emph[2009] \[in German\]. Hans-Bredow-Institut. Baden-Baden: Nomos.],
+  [——. (2020). The emergence of a news website ecosystem: An exploratory study of Hespress. #emph[Journalism Practice.]14(8), 971–90. https://doi.org/10.1080/17512786. 2019.1679037],
+  [Le Desk & Reporters Without Borders. (2017). #emph[Media ownership monitor]:#emph[Morocco]. http://maroc.mom-rsf.org/en/],
+  [Lerner, D. (1958). #emph[The passing of traditional society]:#emph[Modernizing the Middle East]. New York: Free Press.],
+  [Levitsky, S., & Way, L. (2002). Elections without democracy: The rise of competitive authoritarianism. #emph[Journal of Democracy], #emph[13]#[] (2), 51–65.],
+  [Madani, M., Maghraoui, D., & Zerhouni, S. (2012). #emph[The 2011 Moroccan] #emph[Constitution]:#emph[A critical analysis]. https://www.idea.int/sites/default/files/ publications/the-2011-moroccan-constitution-critical-analysis.pdf],
+  [Morocco World News. (2019). #emph[Moroccans spend 2 hours watching TV], #emph[2 minutes] #emph[reading], #emph[exercising]. https://www.moroccoworldnews.com/2019/01/262899/ moroccan-tv-reading-exercising-hcp/],
+  [Oxford Business Group. (2019). #emph[New plan and updated legislation provide a] #emph[boost for Morocco’s IT sector]. https://oxfordbusinessgroup.com/overview/ building-new-plan-and-updated-legislation-have-provided-boost-0],
+  [Reporters Without Borders. (2019). #emph[Data of press freedom ranking] #emph[2019]. https://rsf.org/en/ranking\_table],
+  [Zaid, B. (2010). #emph[Public Service Television Policy and National Development in] #emph[Morocco]:#emph[Contents], #emph[Production], #emph[and Audiences]. Saarbrücken: VDM.],
+  [——. (2017). The authoritarian trap in state/media structures in Morocco’s political transition. #emph[The Journal of North African Studies], #emph[22]#[] (3), 340–60.],
+  [——. (2018). Comparative study of broadcast regulators in the Arab world. #emph[International Journal of Communication], #emph[12], 4401–20.],
+  [Zaid, B., El Kaddoussi, A., & Ibahrine, M. (2020). The Uneasy Journey of the Moroccan Press. In N. Miladi & N. Mellor (Eds.) #emph[Routledge Handbook of Arab Media]. London: Routledge.],
+  [Zaid, B., & Ibahrine, M. (2011). Mapping digital media: Morocco. #emph[The Open] #emph[Society Foundation]. https://www.opensocietyfoundations.org/publications/ mapping-digital-media-morocco\#publications\_download],
+)

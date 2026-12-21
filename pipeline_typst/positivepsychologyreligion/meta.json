@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "positivepsychologyreligion",
+  "title": "积极心理学、宗教与灵性手册",
+  "subtitle": "",
+  "original_title": "Handbook of Positive Psychology, Religion, and Spirituality",
+  "authors": [
+    "Edward B. Davis",
+    "Everett L. Worthington Jr.",
+    "Sarah A. Schnitker"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.1007/978-3-031-10274-5",
+  "source_license": "CC BY 4.0",
+  "description": "本书是一部跨学科手册，旨在整合积极心理学与宗教和灵性心理学两个研究领域。全书分八篇，内容涉及两个领域的历史与理论关系、研究方法与测量、不同宗教与文化传统中的研究、青少年与成人灵性发展、幸福与福祉、性格优势与美德，以及临床、家庭、工作与灾后情境中的应用，并展望该交叉领域的未来方向。",
+  "keywords": [
+    "积极心理学",
+    "宗教心理学",
+    "灵性",
+    "幸福感",
+    "美德",
+    "宽恕",
+    "心理健康",
+    "文化差异"
+  ],
+  "pages": 274,
+  "cjk_chars": 257319,
+  "word_count": 314620,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/积极心理学、宗教与灵性手册（坟头草译）.pdf"
+}

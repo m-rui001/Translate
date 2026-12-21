@@ -1,0 +1,23 @@
+#import "../template.typ": *
+#refs-list(
+  [Al Bayan (2017). National Media Council Reveals Study on Media Credibility \[in Arabic\]. Dec. 10. https://www.albayan.ae/across-the-uae/ news-and-reports/2017-12-10-1.3126797],
+  [Ayish, M. (2003). Media convergence in the United Arab Emirates: A survey of evolving patterns. #emph[Convergence], #emph[9]#[] (3), 77–87. https://doi.org/ 10.1177/135485650300900306],
+  [Boyd, D. (1999). #emph[Broadcasting in the Arab world]:#emph[A survey of the electronic media in] #emph[the Middle East]. Ames: Iowa State University Press.],
+  [Dwyer, T. (2010). #emph[Media Convergence]. Berkshire: Open University Press.],
+  [El Emarat Al Yawm (2019, May 27). #emph[Al Jaber]:#emph[National media are genuine partners] #emph[in sustainable development]\[in Arabic\]. https://www.emaratalyoum.com/ local-section/other/2019-05-27-1.1217652],
+  [Emirates 24/7 (2017, April 14). #emph[UAE tops advertising spending in Gulf region]. https://www.emirates247.com/business/uae-tops-advertising-spending- in-gulf-region-2017-04-14-1.651315],
+  [Gibbs, J. (2019). Business news in a Loyalist Press environment. #emph[Journalism], (October), https://doi.org/10.1177/1464884919878352],
+  [International Telecommunication Union (2018). #emph[Global and regional ICT data]. https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx],
+  [National Media Council (2018). #emph[Electronic media regulation]. http://nmc.gov.ae/ en-us/NMC/Documents/Electronic%20Media%20Regulation.pdf],
+  [Northwestern University-Qatar (2018). #emph[Media use in the Middle East]. http://www.mideastmedia.org/survey/2018/],
+  [Nouwais, A. (1984). #emph[Mass media in the United Arab Emirates] \[in Arabic\] Abu Dhabi: Sahwa Publishing and Distribution Company.],
+  [Rugh, W. A. (2004). #emph[Arab mass media]:#emph[Newspapers], #emph[radio], #emph[and television in Arab] #emph[politics]. Westport: Praeger.],
+  [Statista (2016). #emph[Advertising expenditure in the United Arab Emirates from] #emph[2004 to 2018], #emph[by medium]. https://www.statista.com/statistics/386530/ advertising-expenditures-by-medium-uae/],
+  [Tabour, A. (2000). #emph[The development of media organizations in the UAE and its effects] #emph[on cultural development] \[in Arabic\]. Abu Dhabi: Cultural Foundation.],
+  [UAE Government. (2018a). #emph[Economy.] https://u.ae/en/about-the-uae/economy],
+  [——. (2018b). #emph[The UAE strategy for the fourth industrial revolution.] https://u.ae/ en/about-the-uae/strategies-initiatives-and-awards/federal-governments- strategies-and-plans/the-uae-strategy-for-the-fourth-industrial-revolution],
+  [——. (2019). #emph[UAE Artificial Intelligence strategy]. https://ai.gov.ae/about-us/],
+  [UAE Journalists Association (2018). #emph[Code of Ethics] \[in Arabic\]. https://uaeja. org/ar/pages/30/الصحفي-الشرف-ميثاق],
+  [Vision 2021 (2019). #emph[National agenda]. https://www.vision2021.ae/en/national-agenda-2021],
+  [WAM (2019, April 17). #emph[IMF forecasts UAE’s nominal GDP to grow 4.7 percent to] #emph[AED1.673 trillion in 2019]. http://wam.ae/en/details/1395302756253],
+)

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "particleaccelerators",
+  "title": "粒子加速器物理导论：使用 ZGOUBI 的束流动力学模拟指南",
+  "subtitle": "",
+  "original_title": "Understanding the Physics of Particle Accelerators: A Guide to Beam Dynamics Simulations Using ZGOUBI",
+  "authors": [
+    "François Méot"
+  ],
+  "authors_zh": [
+    "弗朗索瓦·梅奥"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2024",
+  "source_edition": "第1版",
+  "source_isbn": [
+    "9783031599781",
+    "9783031599798"
+  ],
+  "source_doi": "10.1007/978-3-031-59979-8",
+  "source_license": "CC BY 4.0",
+  "description": "本书是粒子加速器物理的入门教材，以 ZGOUBI 程序为主线介绍束流动力学模拟。内容从数值模拟与静电系统起步，依次讲解经典回旋加速器、相对论回旋加速器、电子感应加速器、微加速器、同步回旋加速器、弱聚焦与强聚焦同步加速器、标度型与线性型 FFAG、束流线、谱仪与质量分离器，并提供基本原理、公式与习题解答。",
+  "keywords": [
+    "粒子加速器",
+    "束流动力学",
+    "ZGOUBI",
+    "回旋加速器",
+    "同步加速器",
+    "FFAG",
+    "束流线",
+    "数值模拟"
+  ],
+  "pages": 557,
+  "cjk_chars": 172249,
+  "word_count": 194277,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/粒子加速器物理导论：使用 ZGOUBI 的束流动力学模拟指南（坟头草译）.pdf"
+}

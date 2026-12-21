@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "electrolysers",
+  "title": "电解槽、燃料电池与电池：分析建模",
+  "subtitle": "",
+  "original_title": "Electrolysers, Fuel Cells and Batteries: Analytical modelling",
+  "authors": [
+    "J. W. Haverkort"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "TU Delft OPEN Publishing",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9789463668538",
+    "9789463668552"
+  ],
+  "source_doi": "10.59490/tb.93",
+  "source_license": "CC BY 4.0",
+  "description": "本书由哈弗科特撰写，围绕电解槽、燃料电池与电池等电化学装置的分析建模展开，从电化学基础与输运过程讲起，依次讨论多孔电极、电池、燃料电池、电解槽和氧化还原液流电池，结合热力学与动力学方程建立简化模型，并附有章节练习与公式表。",
+  "keywords": [
+    "电化学",
+    "电解槽",
+    "燃料电池",
+    "电池",
+    "多孔电极",
+    "输运过程",
+    "分析建模"
+  ],
+  "pages": 118,
+  "cjk_chars": 66096,
+  "word_count": 71529,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/电解槽、燃料电池与电池：分析建模（坟头草译）.pdf"
+}

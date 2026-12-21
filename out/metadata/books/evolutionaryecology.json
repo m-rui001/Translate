@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "evolutionaryecology",
+  "title": "进化生态学中的模型",
+  "subtitle": "",
+  "original_title": "Models in Evolutionary Ecology",
+  "authors": [
+    "Alan R. Rogers"
+  ],
+  "authors_zh": [
+    "艾伦·R. 罗杰斯"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Self-published",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书介绍进化生态学中常用的模型与分析方法，内容涵盖群体遗传学、最优化及其在窝卵数与觅食生态学中的应用、自然选择的协方差表述与亲缘选择、进化博弈论的图解与代数方法，以及年龄结构群体增长与生活史演化，并结合 Maple 计算工具进行演示。",
+  "keywords": [
+    "进化生态学",
+    "群体遗传学",
+    "自然选择",
+    "进化博弈论",
+    "生活史演化",
+    "亲缘选择",
+    "最优化模型"
+  ],
+  "pages": 106,
+  "cjk_chars": 58853,
+  "word_count": 63206,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-20",
+  "compiled_at": "2026-12-20",
+  "pdf": "out/进化生态学中的模型（坟头草译）.pdf"
+}

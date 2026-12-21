@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "sharingeconomyeurope",
+  "title": "欧洲共享经济：发展、实践与矛盾",
+  "subtitle": "",
+  "original_title": "The Sharing Economy in Europe: Developments, Practices, and Contradictions",
+  "authors": [
+    "Vida Česnuitytė",
+    "Andrzej Klimczuk",
+    "Cristina Miguel",
+    "Gabriela Avram"
+  ],
+  "authors_zh": [
+    "维达·切斯努伊蒂特",
+    "安杰伊·克利姆丘克",
+    "克里斯蒂娜·米格尔",
+    "加布里埃拉·阿夫拉姆"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Palgrave Macmillan",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030868963",
+    "9783030868970"
+  ],
+  "source_doi": "10.1007/978-3-030-86897-0",
+  "source_license": "Creative Commons Attribution 4.0",
+  "description": "本书基于欧洲多国研究人员的调查与案例，考察共享经济的概念界定、公共政策与法律框架，以及在出行、住宿、食品供应链、金融众筹、教育、知识与数据共享、照护等领域的发展，分析共享经济在欧洲各国的实践差异、社会影响与内在矛盾。",
+  "keywords": [
+    "共享经济",
+    "协作经济",
+    "数字平台",
+    "公共政策",
+    "欧洲研究",
+    "出行共享",
+    "住宿共享",
+    "众筹"
+  ],
+  "pages": 159,
+  "cjk_chars": 137551,
+  "word_count": 166974,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/欧洲共享经济：发展、实践与矛盾（坟头草译）.pdf"
+}

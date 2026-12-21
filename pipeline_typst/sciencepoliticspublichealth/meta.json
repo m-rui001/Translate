@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "sciencepoliticspublichealth",
+  "title": "为公共卫生融合科学与政治",
+  "subtitle": "",
+  "original_title": "Integrating Science and Politics for Public Health",
+  "authors": [
+    "Patrick Fafard",
+    "Adèle Cassola",
+    "Evelyne de Leeuw"
+  ],
+  "authors_zh": [
+    "帕特里克·法法尔",
+    "阿黛尔·卡索拉",
+    "埃芙琳·德·勒乌"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Palgrave Macmillan",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030989842",
+    "9783030989859"
+  ],
+  "source_doi": "10.1007/978-3-030-98985-9",
+  "source_license": "CC BY 4.0",
+  "description": "公共卫生已日益将其视野拓宽：从十九世纪诞生时的环境卫生与传染病、职业病防治，到二战后对不健康生活方式的关注，再到晚近对健康及其（再）资源分配不均的关切。如今人们认识到，卫生、生活方式与健康公平共同构成了卫生与社会／可持续发展的复杂（乃至“棘手”）政策议程，皆属于“健康的社会决定因素”。这一广阔的新公共卫生议程需要更精细地理解政府与政策过程，而政治学正是系统研究政治与政府的学科。本书汇集来自公共卫生、政策理论与政治学领域的专家，系统阐述政治学“置身于公共卫生之中、关于公共卫生、与公共卫生同行”的三重意涵，考察证据与政治如何相互作用，并借助政策理论、比较政治学与治理研究，提出改善公共卫生政策与人群健康的机制方案。",
+  "keywords": [
+    "公共卫生",
+    "政治学",
+    "公共政策",
+    "健康公平",
+    "健康社会决定因素",
+    "政策过程",
+    "科学政治"
+  ],
+  "pages": 138,
+  "cjk_chars": 137962,
+  "word_count": 163020,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/为公共卫生融合科学与政治（坟头草译）.pdf"
+}

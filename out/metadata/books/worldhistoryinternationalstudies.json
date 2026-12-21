@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "worldhistoryinternationalstudies",
+  "title": "国际研究的世界史",
+  "subtitle": "",
+  "original_title": "World History for International Studies",
+  "authors": [
+    "Isabelle Duyvesteyn",
+    "Anne Marieke van der Wal"
+  ],
+  "authors_zh": [
+    "伊莎贝尔·杜伊费斯泰因"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Leiden University Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9789087284008",
+    "9789400604452"
+  ],
+  "source_doi": "10.24415/9789087284008",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书由莱顿大学国际研究学士项目的“全球史”课程团队撰写，为初涉世界史的学生提供一部融会贯通、兼顾教学法的手册。全书以交流、贸易、政治秩序、奴隶制、宗教、战争、认同、现代性、人权与生态等主题为经，以世界各区域的个案与史料为纬，引导读者在长时段与地方情境之间往返，理解人类经验如何在全球互动中展开。",
+  "keywords": [
+    "世界史",
+    "国际研究",
+    "全球史",
+    "跨文化交流",
+    "贸易",
+    "政治秩序",
+    "殖民主义",
+    "现代性"
+  ],
+  "pages": 202,
+  "cjk_chars": 137253,
+  "word_count": 157347,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/国际研究的世界史（坟头草译）.pdf"
+}

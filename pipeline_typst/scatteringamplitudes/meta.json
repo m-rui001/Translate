@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "scatteringamplitudes",
+  "title": "量子场论中的散射振幅",
+  "subtitle": "",
+  "original_title": "Scattering Amplitudes in Quantum Field Theory",
+  "authors": [
+    "Simon Badger",
+    "Johannes Henn",
+    "Jan Christoph Plefka",
+    "Simone Zoia"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY 4.0",
+  "description": "本书为量子场论中散射振幅的入门讲义，面向硕士与博士阶段学生。内容涵盖必要的量子场论基础与旋量—螺旋度形式、树级振幅的因子化性质与 BCFW 递推、双拷贝关系、圈级被积函数与单圈振幅的约化方法、圈积分技术及特殊函数，并配有大量习题与详细解答。全书强调在壳方法与规范不变构件，展示如何以现代技术高效计算粒子散射振幅。",
+  "keywords": [
+    "量子场论",
+    "散射振幅",
+    "在壳方法",
+    "微扰论",
+    "圈积分",
+    "BCFW 递推",
+    "规范理论",
+    "费曼积分"
+  ],
+  "pages": 177,
+  "cjk_chars": 86574,
+  "word_count": 92826,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/量子场论中的散射振幅（坟头草译）.pdf"
+}

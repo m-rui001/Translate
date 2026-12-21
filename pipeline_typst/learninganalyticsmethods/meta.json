@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "learninganalyticsmethods",
+  "title": "学习分析方法与教程：基于 R 的实用指南",
+  "subtitle": "",
+  "original_title": "Learning Analytics Methods and Tutorials: A Practical Guide Using R",
+  "authors": [
+    "Mohammed Saqr",
+    "Sonsoles López-Pernas"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Switzerland AG",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031544637",
+    "9783031544644"
+  ],
+  "source_doi": "10.1007/978-3-031-54464-4",
+  "source_license": "CC BY 4.0",
+  "description": "本书是一本面向学习分析研究者与实践者的完整方法与教程指南。全书分为五篇共 22 章：入门篇介绍教育数据集、R 语言入门、数据清洗与整理、入门统计学以及数据可视化与报告；机器学习篇涵盖预测建模、基于相异度的聚类与潜在剖面分析；时序方法篇介绍序列分析、VaSSTra 纵向动力学建模、马尔可夫模型与过程挖掘、多通道序列分析及教育过程挖掘；网络分析篇讨论社会网络分析、社区检测、时序网络分析、认知网络分析与有序网络分析；心理测量篇讲述心理网络、因子分析与结构方程模型，并以复杂系统视角展望教育研究的未来。",
+  "keywords": [
+    "学习分析",
+    "教育数据挖掘",
+    "R 语言",
+    "机器学习",
+    "序列分析",
+    "网络分析",
+    "心理测量",
+    "教育研究"
+  ],
+  "pages": 555,
+  "cjk_chars": 211518,
+  "word_count": 248322,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/学习分析方法与教程：基于 R 的实用指南（坟头草译）.pdf"
+}

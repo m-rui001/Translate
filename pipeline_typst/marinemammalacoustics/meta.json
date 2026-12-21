@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "marinemammalacoustics",
+  "title": "喧闹海洋中的海洋哺乳动物声学",
+  "subtitle": "",
+  "original_title": "Marine Mammal Acoustics in a Noisy Ocean",
+  "authors": [
+    "Christine Erbe",
+    "Dorian Houser",
+    "Ann Bowles",
+    "Michael B. Porter"
+  ],
+  "authors_zh": [
+    "克里斯蒂娜·埃尔贝",
+    "多里安·豪泽",
+    "安·鲍尔斯",
+    "迈克尔·B·波特"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "ASA Press",
+  "source_year": "2025",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.1007/978-3-031-77022-7",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统介绍海洋哺乳动物声学及其在噪声环境中的研究进展。全书先阐述海洋声学基础与水下噪声源，继而分门别类讨论须鲸、齿鲸、鳍脚类、水獭与海牛的发声、回声定位和交流行为，并讲解海洋哺乳动物的听觉机制、噪声的生理影响与行为反应，最后探讨噪声效应的生物学意义及水下噪声管理实践。",
+  "keywords": [
+    "海洋哺乳动物",
+    "生物声学",
+    "水声学",
+    "水下噪声",
+    "回声定位",
+    "听觉生理",
+    "噪声管理",
+    "海洋保护"
+  ],
+  "pages": 442,
+  "cjk_chars": 191468,
+  "word_count": 304164,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/喧闹海洋中的海洋哺乳动物声学（坟头草译）.pdf"
+}

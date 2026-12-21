@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "causalinference",
+  "title": "因果推断：如果",
+  "subtitle": "",
+  "original_title": "Causal Inference: What If",
+  "authors": [
+    "Miguel A. Hernán",
+    "James M. Robins"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Chapman & Hall/CRC",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "",
+  "description": "本书是流行病学家赫南与罗宾斯合著的因果推断经典教材，分为“无模型的因果推断”与“用模型进行因果推断”两编，从因果效应的定义出发，系统讲解随机化试验、观察性研究、有向无环图、混杂与选择偏倚，以及标准化、逆概率加权、g公式、工具变量和敏感性分析等方法。",
+  "keywords": ["因果推断", "流行病学", "有向无环图", "混杂偏倚", "逆概率加权", "工具变量", "观察性研究"],
+  "pages": 300,
+  "cjk_chars": 272046,
+  "word_count": 284492,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/因果推断：如果（坟头草译）.pdf"
+}

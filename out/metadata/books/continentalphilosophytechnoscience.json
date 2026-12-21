@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "continentalphilosophytechnoscience",
+  "title": "技术科学的大陆哲学",
+  "subtitle": "",
+  "original_title": "Continental Philosophy of Technoscience",
+  "authors": [
+    "Hub Zwart"
+  ],
+  "authors_zh": [
+    "胡布·兹瓦特"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Switzerland AG",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030845698",
+    "9783030845704"
+  ],
+  "source_doi": "10.1007/978-3-030-84570-4",
+  "source_license": "CC BY 4.0",
+  "description": "本书由胡布·兹瓦特撰写，尝试让大陆哲学与当代技术科学正面对话，借助黑格尔、马克思、恩格斯、德日进、巴什拉、海德格尔、拉康与阿尔都塞等思想家的资源，围绕辩证法、精神分析与现象学展开论述，探讨技术科学的内在否定性、科学实践与自然哲学等问题。",
+  "keywords": [
+    "技术科学",
+    "大陆哲学",
+    "辩证法",
+    "现象学",
+    "精神分析",
+    "自然哲学",
+    "黑格尔"
+  ],
+  "pages": 129,
+  "cjk_chars": 172966,
+  "word_count": 183327,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/技术科学的大陆哲学（坟头草译）.pdf"
+}

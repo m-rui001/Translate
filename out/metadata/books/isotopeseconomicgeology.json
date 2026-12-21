@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "isotopeseconomicgeology",
+  "title": "经济地质、成矿与勘查中的同位素",
+  "subtitle": "",
+  "original_title": "Isotopes in Economic Geology, Metallogenesis and Exploration",
+  "authors": [
+    "David Huston",
+    "Jens Gutzmer"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031278969",
+    "9783031278976"
+  ],
+  "source_doi": "10.1007/978-3-031-27897-6",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统介绍同位素在地质年代学、成矿作用与矿产勘查中的应用，内容涵盖放射性同位素定年原理和方法、矿床形成时代的确定，以及轻稳定同位素和金属稳定同位素在示踪成矿物质来源、流体与硫来源、矿床指纹及成矿过程中的应用。",
+  "keywords": [
+    "同位素地质学",
+    "经济地质",
+    "成矿作用",
+    "放射性定年",
+    "稳定同位素",
+    "矿床成因",
+    "金属稳定同位素",
+    "矿产勘查"
+  ],
+  "pages": 379,
+  "cjk_chars": 266593,
+  "word_count": 345205,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/经济地质、成矿与勘查中的同位素（坟头草译）.pdf"
+}

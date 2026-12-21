@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "socialaffectiveneuroscience",
+  "title": "日常人际互动的社会与情感神经科学：从理论到方法",
+  "subtitle": "",
+  "original_title": "Social and Affective Neuroscience of Everyday Human Interaction: From Theory to Methodology",
+  "authors": [
+    "Paulo Sérgio Boggio",
+    "Tanja S. H. Wingenbach",
+    "Marília Lira da Silveira Coêlho",
+    "William Edgar Comfort",
+    "Lucas Murrins Marques",
+    "Marcus Vinicius C. Alves"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [],
+  "source_doi": "10.1007/978-3-031-08651-9",
+  "source_license": "CC BY 4.0",
+  "description": "序 言“社会与情感神经科学：值得回答的开放问题”社会与情感神经科学在过去十年间声名鹊起、备受青睐，它不仅拥有了自己的学术会议、专业期刊，甚至设立了研究生培养项目。这理所应当：这一主题不仅本身趣味盎然，还具有极高的临床相关性，高度跨学科；而对年轻科学家而言，或许最重要的是，它充满了尚未得到回答的开放问题。简言之，它能为每一个人提供感兴趣的内容。本书收录的这批章节同样如此：它们编织出一条贯通整个领域的完整路径，纵览各种理论、基础研究与临床研究以及研究方法。沿途，它提出了该领域所面临的或许最有趣、也最困难的问题——每一个学生和教师都应当认真思考这些问题。开篇的几章就已经把我们引向了它们。一个由来已久的问题始于我们所用的词语：有哪些类别或维度可以帮助我们组织对社会行为的理解？可能的结构有很多。最一般的大概是趋近或回避这一维度，但它过于宽泛，因为并不专属于社会领域。情绪（第",
+  "keywords": [
+    "社会神经科学",
+    "情感神经科学",
+    "人际互动",
+    "社会认知",
+    "情绪",
+    "研究方法",
+    "心理学"
+  ],
+  "pages": 183,
+  "cjk_chars": 144006,
+  "word_count": 182934,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/日常人际互动的社会与情感神经科学：从理论到方法（坟头草译）.pdf"
+}

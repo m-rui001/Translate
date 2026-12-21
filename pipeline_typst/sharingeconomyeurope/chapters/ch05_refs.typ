@@ -1,0 +1,72 @@
+#import "../template.typ": refs
+
+=== 参考文献
+#refs((
+  [Andersson, Lennart, Andreas Gläfke, Timo Möller, and Tobias Schneiderbauer. 2020. Why Shared Mobility Is Poised to Make a Comeback after the Crisis. Atlanta: McKinsey & Co. Accessed November 15, 2020. https://www.mckinsey.com/\~/media/McKinsey/Industries/AutomotiveandAssembly/OurInsights/Whysharedmobilityispoisedtomakeacomebackafterthecrisis/Why-shared-mobility-is-poised-to-make-a-comeback-after-the-crisis-vF.pdf?shouldIndex=false.],
+  [Articonf. 2020. ‘How COVID-19 Affects Carsharing? Ridesharing Business Post-Pandemic.’ Accessed November 15, 2020. https://articonf.eu/howcovid-19-affects-carsharing/.],
+  [Baltova, Stela, and Albena Vutsova. 2021. ‘Setting the Stage of the Sharing Economy: The Case of Bulgaria.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [Barbezieux, Philippe, and Camille Herody. 2019. ‘Rapport Au Premier Ministre Sur l’économie Collaborative. Mission Confiée à Pascal Terrasse Député de l’Ardeche.’ Hôtel de Matignon. Accessed March 15, 2021. https://www.gouvernement.fr/sites/default/files/document/document/2016/02/08.02.2016\_rapport\_au\_premier\_ministre\_sur\_leconomie\_collaborative.pdf.],
+  [BCS (Bundesverband CarSharing). 2019. CarSharing in Deutschland Jahresbericht \[Annual Report\] 2018/19. Berlin: Bundesverband CarSharing e.V.],
+  [Bettega, Mela, Raul Masu, and Alves Pereira Diogo, Vera Lúcia. 2021. ‘Collaborative Economy in Portugal: The Recent Evolution.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [Bucsky, Péter. 2020. ‘Modal Share Changes Due to COVID-19: The Case of Budapest.’ Transportation Research Interdisciplinary Perspectives vol. 8: 100141. Accessed May 10, 2021. https://doi.org/10.1016/j.trip.2020.100141.],
+  [´Ciri´c, Maja, Svetlana Ignjatijevi´c, Aleksandra Fedajev, Marija Pani´c, Dejan Sekuli´c, Tanja Staniši´c, Miljan Lekovi´c, and Sanela Arsi´c. 2021. ‘Serbia: Sharing Economy as a New Market Trend and Business Model.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [CIVITAS (Cleaner and Better Transport in Cities). 2016. Smart Choices for Cities. Cities towards Mobility 2.0: Connect, Share and Go! Porto: CIVITAS Initiative.],
+  [Crozet, Yves, Georgina Santos, and Jean Coldefy. 2019. Shared Mobility, MaaS and the Regulatory Challenges of Urban Mobility. Brussels: Centre on Regulation in Europe CERRE. Accessed March 8, 2021. https://cerre.eu/wp-content/uploads/2020/07/190827\_CERRE\_MaaS\_FinalReport.pdf.],
+  [Elkington, John Brett. 1999. Cannibals with Forks: The Triple Bottom Line of Sustainability. New Society Publishers. Oxford: Capstone Publishing.https://doi.org/10.1002/tqem.3310080106.],
+  [Eltis. 2020. ‘Overview of Policy Relating to E-Scooters in European Countries.’ 2020. https://www.eltis.org/resources/case-studies/overview-policy-relating-e-scooters-european-countries.],
+  [European Commission. 2016. ‘A European Agenda for the Collaborative Economy.’ COM(2016) 356 final. Communication from the Commission to the European Parliament, the European Economic and Social Committee of the Regions. Accessed November 15, 2020. Brussels: European Commission. https://ec.europa.eu/docsroom/documents/16881/attachments/2/translations/en/renditions/pdf.],
+  [European Commission. 2019. Transport in the European Union Current Trends and Issues. Brussels: European Commission, Directorate-General Mobility and Transport. Accessed November 15, 2020. https://ec.europa.eu/transport/sites/transport/files/2019-transport-in-the-eu-current-trends-and-issues.pdf.],
+  [European Commission. 2020. ‘Walking and Cycling as Transport Modes | Mobility and Transport.’ Accessed November 15, 2020. https://ec.europa.eu/transport/road\_safety/specialist/knowledge/pedestrians/pedestrians\_and\_cyclists\_unprotected\_road\_users/walking\_and\_cycling\_as\_transport\_modes\_en.],
+  [Eurostat. 2020a. Eurostat Regional Yearbook. Luxembourg: Publications Office of the European Union. Accessed March 8, 2021. https://doi.org/10.2785/98733.],
+  [Eurostat. 2020b. ‘Transport Statistics at Regional Level.’ Statistics Explained. Accessed March 8, 2021. https://ec.europa.eu/eurostat/statisticsexplained/.],
+  [Freeman, R. Edward. 1984. Strategic Management: A Stakeholder Approach. Boston: Pitman.],
+  [Freeman, R. Edward, Jeffrey S. Harrison, Andrew C. Wicks, Bidhan L. Parmar, and Simon de Colle. 2010. Stakeholder Theory: The State of the Art. Cambridge: Cambridge University Press.],
+  [Garcia-Teruel, Rosa M. 2021. ‘An Introduction to the Collaborative Economy in Spain.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [Halvorsen, Trond, Christoph Lutz, and Johan Barstad. 2021. ‘The Sharing Economy in Norway: Emerging Trends and Debates.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [Institut Montaigne. 2019. ‘Travailleurs Des Plateformes: Liberté Oui, Protection Aussi.’ Paris: Institut Montaigne. Accessed March 8, 2021. https://www.institutmontaigne.org/ressources/pdfs/publications/travailleurs-des-plateformes-liberte-oui-protection-aussi-rapport.pdf.],
+  [Karlsson, Emil. 2019. ‘Transforming the ‘Uber-Model’ into a Cooperative.’ COST Action Sharing and Caring, Short Stories. Accessed March 8, 2021. http://sharingandcaring.eu/case-study/transforming-uber-modelcooperative.],
+  [Klimczuk, Andrzej, Vida Česnuitytė, and Gabriela Avram, eds. 2021. The Collaborative Economy in Action: European Perspectives. Limerick, Ireland: University of Limerick.],
+  [Lanamaki, Arto. 2018. ‘Uber in Helsinki, Finland, after the Deregulation in July 2018.’ COST Action Sharing and Caring, Short Stories. Accessed March 8, 2021. http://sharingandcaring.eu/case-study/uber-helsinki-finland-after-deregulation-july-2018.],
+  [Lewkowicz, Myriam. 2021. ‘France: An Ecosystem Favourable to the Development of the Sharing Economy.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [Litman, Todd. 2021. ‘Developing Indicators for Sustainable and Livable Transport Planning.’ Victoria Transport Policy Institute. Accessed March 8, 2021. http://www.vtpi.org/wellmeas.pdf.],
+  [Lozzi, Giacomo, Maria Rodrigues, Edoardo Marcucci, Tharsis Teoh, Valerio Gatta, and Valerio Pacelli. 2020. Research for TRAN Committee: COVID- 19 and Urban Mobility: Impacts and Perspectives. Brussels: European Parliament, Policy Department for Structural and Cohesion Policies. Accessed November 15, 2020. https://www.europarl.europa.eu/thinktank/en/document.html?reference=IPOL\_IDA(2020)652213.],
+  [Lukasiewicz, Agnieszka, and Aleksandra Nadolska. 2021. ‘Poland: Country Report on the Sharing Economy.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [Machado, Cláudia A. Soares, Nicolas Patrick Marie de Salles Hue, Fernando Tobal Berssaneti, and José Alberto Quintanilha. 2018. ‘An Overview of Shared Mobility.’ Sustainability (Switzerland) 10 (12): 1–21. https://doi.org/10.3390/su10124342.],
+  [MarketsandMarkets Research Private Ltd. 2020 ‘COVID-19 Impact on Ride Sharing Market by Service Type, Data Service, and Region: Forecast to 2021.’ Accessed November 15, 2020. https://www.marketsandmarkets.com/Market-Reports/covid-19-impact-on-ride-sharing-market-15098676.html.],
+  [Meddin, Russell, Paul DeMaio, Oliver O’Brien, Renata Rabello, Chumin Yu, Jess Seamon, Thiago Benicchio, Deng Han, and Jacob Mason. 2020. ‘The Meddin Bike-Sharing World Map.’ Accessed November 15, 2020. http://bikesharingworldmap.com/.],
+  [Mitrovi´c Dankulov, Marija, Maria Del Mar Alonso-Almeida, Fariya Sharmeen, and Agnieszka Lukasiewicz. 2020. ‘Social Networks Theory: Definitions and Practice.’ In Digital Social Networks and Travel Behaviour in Urban Environments, edited by Pnina O. Plaut and Dalit Shach-Pinsly, 7–26. Milton Park, Abingdon, Oxon; New York, NY: Routledge. https://doi.org/10.4324/9780429488719.],
+  [Mobility Foresights. 2020. ‘E Scooter Sharing Market 2019–2024.’ Accessed December 15, 2020. https://mobilityforesights.com/product/scooter-sharing-market-report/.],
+  [Movmi. 2019. ‘Car-Sharing Industry: Carsharing Market & Growth 2019.’ 2019. Accessed December 15, 2020. https://movmi.net/carsharing-marketgrowth-2019/.],
+  [Munzarova, Simona. 2019. ‘Electric Scooter Sharing: LIME in the Czech Republic.’ COST Action Sharing and Caring, Short Stories. 2019. Accessed December 15, 2020. http://sharingandcaring.eu/case-study/electric-scootersharing-lime-czech-republic.],
+  [Rodenbach, Johannes, Jeffrey Mathis, Andrea Chicco, Marco Diana, Johannes Rodenbach Marco Diana, Peter Wells, and Stefano Beccaria. 2018. ‘Car Sharing in Europe: A Multidimensional Classification and Inventory.’ Deliverable D2.1, Research and Innovation action H2020-MG-2016–2017, Shared Mobility Opportunities and Challenges foR European Cities. Torino. Accessed March 8, 2021. http://stars-h2020.eu/wp-content/uploads/2019/06/STARS-D2.1.pdf.],
+  [Santos, Georgina. 2018. ‘Sustainability and Shared Mobility Models.’ Sustainability 10 (3194): 1–13. https://doi.org/10.3390/su10093194.],
+  [Schiller, Thomas, Julia Scheidl, and Thomas Pottebaum. 2017. ‘Car Sharing in Europe: Business Models, National Variations and Upcoming Disruptions.’ Monitor Deloitte, no. 6: 1–8. Accessed March 15, 2021. https://www2.deloitte.com/content/dam/Deloitte/de/Documents/consumer-industrial-products/CIP-Automotive-Car-Sharing-in-Europe.pdf.],
+  [Shaheen, Susan, Nelson Chan, Apaar Bansal, and Adam Cohen. 2015. Shared Mobility: A Sustainability & Technologies Workshop: Definitions, Industry Developments, and Early Understanding. Berkley, CA: University of California. Accessed March 15, 2021. https://escholarship.org/content/qt2f61q30s/qt2f61q30s.pdf.],
+  [Sharing and Caring COST Action CA16121. 2020. ‘Short Stories.’ Accessed November 15, 2020. http://sharingandcaring.eu/short-stories.],
+  [Simonovits, Bori, Anikó Bernát, and Bálint Balázs. 2021. ‘The Fragile Landscape of the Sharing Economy in Hungary.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [Standing, Craig, Susan Standing, and Sharon Biermann. 2019. ‘The Implications of the Sharing Economy Fortransport.’ Transport Reviews 39 (2): 226–42. https://doi.org/10.1080/01441647.2018.1450307.],
+  [Tetrevova, Libena. 2021. ‘The Sharing Economy in Practice in the Czech Republic: A Small Post-Communist Economy.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [United Nations. 2016. Mobilising Sustainable Transport for Development. Analysis and Policy Recommendations from the United Nations Secretary-General’s High-Level Advisory Group on Sustainable Transport. New York, NY: United Nations. https://doi.org/10.18356/2c1884f4-en.],
+  [UNPF (United Nations Population Fund). 2015. Transforming Our World: The 2030 Agenda for Sustainable Development. A/RES/70/1. New York: United Nations Population Fund. Accessed November 15, 2020. https://www.unfpa.org/sites/default/files/resource-pdf/Resolution\_A\_RES\_70\_1\_EN.pdf.],
+  [Valerio, Stefano, Monica Postiglione, Venere Stefania Sanna, Chiara Bassetti, and Giulia Priora. 2021. ‘Italian Style: Legislative Developments in Accommodation, Mobility, Food, Delivery, and Transport in Italy’s Collaborative and Sharing Economy.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick. Forthcoming.],
+  [Wikipedia. 2020. ‘List of Bicycle-Sharing Systems.’ Accessed November 15, 2020. https://en.wikipedia.org/wiki/List\_of\_bicycle-sharing\_systems.],
+  [World Commission on Environment and Development. 1987. Our Common Future. New York: United Nations. Accessed February 7, 2021. https://sustainabledevelopment.un.org/content/documents/5987ourcommon-future.pdf.],
+  [Završnik, Aleš, Katja Simonˇciˇc, Manja Kitek Kuzman, and Tomaž Kušar. 2021. ‘A Snapshot of Slovenia’s Collaborative Economy.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+  [Zehle, Soenke, Hannes Käfer, Julia Hartnik, and Michael Schmitz. 2021. ‘Germany: Co-creating Cooperative and Sharing Economies.’ In The Collaborative Economy in Action: European Perspectives, edited by Andrzej Klimczuk, Vida Česnuitytė, and Gabriela Avram. Limerick, Ireland: University of Limerick.],
+))
+
+=== 推荐阅读
+#refs((
+  [Cohen, Boyd, and Jan Kietzmann. 2014. ‘Ride On! Mobility Business Models for the Sharing Economy.’ Organization & Environment 27 (3): 279–296.],
+  [Nail, Thomas. 2018. The Ontology of Motion. Edinburgh: Edinburgh University Press. https://doi.org/10.1215/10418385-438298.],
+  [Sassen, Saskia. 2014. Expulsions: Brutality and Complexity in the Global Economy. Cambridge, MA: Harvard University Press.],
+  [Vaughan, Robert, and Raphael Daverio. 2017. Assessing the Size and Presence of the Collaborative Economy in Europe. Brussels: European Commission, Directorate-General for Internal Market, Industry, Entrepreneurship and SMEs. https://doi.org/10.2873/971404.],
+))
+
+=== 相关网站
+#refs((
+  [CIVITAS (Cleaner and Better Transport in Cities): https://civitas-initiative.eu.],
+  [European Commission webpage about the urban mobility issues. https://ec.europa.eu/transport/themes/urban/urban\_mobility\_en.],
+  [The European Cyclists’ Federation (ECF): https://ecf.com/topics/bike-sharing.],
+  [World Transit Research: https://www.worldtransitresearch.info.],
+))

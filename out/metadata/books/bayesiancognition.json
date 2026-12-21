@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "bayesiancognition",
+  "title": "贝叶斯认知模型：逆向工程心智",
+  "subtitle": "",
+  "original_title": "Bayesian Models of Cognition: Reverse Engineering the Mind",
+  "authors": [
+    "Thomas L. Griffiths",
+    "Nick Chater",
+    "Joshua B. Tenenbaum"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "The MIT Press",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "9780262049412"
+  ],
+  "source_doi": "10.7551/mitpress/8765.001.0001",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书由格里菲斯、查特与特南鲍姆等认知科学家编写，系统介绍以贝叶斯方法研究认知的思路，将心智视为一台通过概率推断解决归纳与泛化问题的推理机器，内容涵盖贝叶斯推断基础、历史脉络、概率编程与各类认知应用，分为基础与高级主题两部分，适合认知科学、心理学与人工智能领域的学习者。",
+  "keywords": [
+    "贝叶斯推断",
+    "认知科学",
+    "认知模型",
+    "概率编程",
+    "逆向工程",
+    "心智"
+  ],
+  "pages": 442,
+  "cjk_chars": 398551,
+  "word_count": 434201,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-19",
+  "compiled_at": "2026-12-19",
+  "pdf": "out/贝叶斯认知模型：逆向工程心智（坟头草译）.pdf"
+}

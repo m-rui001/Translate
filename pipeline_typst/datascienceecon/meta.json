@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "datascienceecon",
+  "title": "经济学与金融学的数据科学：方法论与应用",
+  "subtitle": "",
+  "original_title": "Data Science for Economics and Finance: Methodologies and Applications",
+  "authors": [
+    "Sergio Consoli",
+    "Diego Reforgiato Recupero",
+    "Michaela Saisana"
+  ],
+  "authors_zh": [
+    "塞尔吉奥·孔索利",
+    "迭戈·雷福尔贾托·雷库佩罗",
+    "米凯拉·赛萨纳"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030668907",
+    "9783030668914"
+  ],
+  "source_doi": "10.1007/978-3-030-66891-4",
+  "source_license": "CC BY 4.0",
+  "description": "本书由欧盟委员会联合研究中心等机构的研究者编著，论述数据科学在经济学与金融学中的方法论与应用。开篇概述大数据、机器学习与语义网技术，随后分章讨论监督学习与企业动态预测、机器学习可解释性、金融稳定监测、信用评分、衍生品数据分类、宏观经济即时预测、央行新数据源、财经新闻情感分析、ESG 新闻挖掘、金融知识图谱、新闻叙事与市场风险及网络分析等案例。",
+  "keywords": [
+    "数据科学",
+    "经济学",
+    "金融学",
+    "机器学习",
+    "大数据",
+    "自然语言处理",
+    "时间序列分析",
+    "网络分析"
+  ],
+  "pages": 199,
+  "cjk_chars": 163387,
+  "word_count": 185645,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/经济学与金融学的数据科学：方法论与应用（坟头草译）.pdf"
+}
