@@ -17,6 +17,8 @@
 #let c-soft2 = rgb("#f7fafc")
 #let c-line = rgb("#b9cdd8")
 #let c-ink = luma(22)
+// 下标辅助（章节中写作 G#sub[olf] 等）
+#let sub(body) = text(size: 0.68em, baseline: -0.22em, body)
 
 // 统一版式包装器：main.typ 以 `#show: book` 启用
 #let book(body) = {

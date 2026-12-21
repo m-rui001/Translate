@@ -213,7 +213,7 @@ $i = sqrt(-1)$。存在条件、各种可能围道 $L$ 以及性质与应用见 
   #refitem(3)[A. M. Mathai (2005): A pathway to matrix-variate gamma and normal densities, *Linear Algebra and its Applications*, 410, 198–216.]
   #refitem(4)[A. M. Mathai (2013): Fractional integral operators in the complex matrix-variate case, *Linear Algebra and its Applications*, 439, 2901–2913.]
   #refitem(5)[A. M. Mathai (2014): Fractional integral operators involving many matrix variables, *Linear Algebra and its Applications*, 446, 196–215.]
-  #refitem(6)[A. M. Mathai (2015): Fractional differential operators in the complex matrix-variate case, *Linear Algebra and its Applications*, 478, 200–217.]
+  #refitem(6)[A. M. Mathai (2015): Fractional partialerential operators in the complex matrix-variate case, *Linear Algebra and its Applications*, 478, 200–217.]
   #refitem(7)[A. M. Mathai and Hans J. Haubold (1988): *Modern Problems in Nuclear and Neutrino Astrophysics*, Akademie-Verlag, Berlin.]
   #refitem(8)[A. M. Mathai and Hans J. Haubold (2017a): *Linear Algebra: A Course for Physicists and Engineers*, De Gruyter, Germany.]
   #refitem(9)[A. M. Mathai and Hans J. Haubold (2017b): *Probability and Statistics: A Course for Physicists and Engineers*, De Gruyter, Germany.]

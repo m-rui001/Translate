@@ -17,7 +17,41 @@ G 蛋白偶联受体（GPCR）又称代谢型受体，介导比离子型受体�
 
 G 蛋白是具有三个亚基的酶：α、β 和 γ。在 G 蛋白复合物的静息状态下，α 亚基与一个 GDP 分子结合。α 亚基有多种类型，每种都在神经元中启动不同的细胞级联反应。
 
-#figimg("13.2", [非活性 G 蛋白复合物的结构。G 蛋白由三个亚基组成——α（Gα）、β 和 γ——静息状态下 GDP 与 α 亚基结合。该复合物等待神经递质与 GPCR 结合后被激活。], "figures/FoN_OER_12-2_G-Protein-Complex.png")
+#figcetz("13.2", [非活性 G 蛋白复合物的结构。G 蛋白由三个亚基组成——α（Gα）、β 和 γ——静息状态下 GDP 与 α 亚基结合。该复合物等待神经递质与 GPCR 结合后被激活。], canvas({
+  import draw: *
+  // 细胞膜：磷脂双分子层（亲水头部朝向细胞外液与胞质，疏水尾部相对排列）
+  for i in range(24) {
+    let x = 0.70 + i * 0.45
+    circle((x, 5.55), radius: 0.115, fill: rgb("#8fb8d8"), stroke: none)
+    circle((x, 4.75), radius: 0.115, fill: rgb("#8fb8d8"), stroke: none)
+    line((x, 5.43), (x, 4.87), stroke: 0.7pt + luma(150))
+  }
+  content((0.72, 6.42), text(size: 8.0pt, fill: luma(95))[细胞外], anchor: "west")
+  content((0.72, 4.18), text(size: 8.0pt, fill: luma(95))[细胞内], anchor: "west")
+  // 非活性 G 蛋白复合体：α 亚基结合 GDP，与 β、γ 亚基组成三聚体
+  // γ 亚基先绘制，使 β 亚基覆盖其一部分，表现二者的紧密结合
+  circle((6.80, 4.02), radius: 0.40, fill: rgb("#8a67ae"), stroke: 1.0pt + rgb("#f4f7f9"))
+  content((6.80, 4.02), text(size: 9.0pt, weight: "bold", fill: white)[γ], anchor: "center")
+  rect((2.55, 2.35), (5.05, 3.95), radius: 0.75, fill: rgb("#a9ded7"), stroke: 1.0pt + c-main)
+  content((4.28, 3.20), text(size: 9.4pt, weight: "bold", fill: c-main-d)[Gα 亚基], anchor: "center")
+  circle((5.95, 3.35), radius: 0.60, fill: rgb("#4f79ad"), stroke: 1.0pt + rgb("#f4f7f9"))
+  content((5.95, 3.35), text(size: 10.2pt, weight: "bold", fill: white)[β], anchor: "center")
+  // GDP 结合在 α 亚基上，表示静息（非活性）状态
+  rect((1.90, 2.62), (3.08, 3.30), radius: 0.32, fill: rgb("#c4e6ad"), stroke: 0.9pt + rgb("#4d8a3a"))
+  content((2.49, 2.96), text(size: 7.8pt, weight: "bold", fill: rgb("#2f5e23"))[GDP], anchor: "center")
+  // 右侧中文标注
+  let lab = (size: 8.6pt, weight: "bold", fill: c-main-d)
+  content((8.75, 6.28), text(..lab)[磷脂双分子层], anchor: "west")
+  line((8.62, 6.10), (8.68, 5.66), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((0.52, 3.35), text(..lab)[Gα 亚基], anchor: "west")
+  line((2.00, 3.32), (2.52, 3.12), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((8.75, 4.02), text(..lab)[Gγ 亚基], anchor: "west")
+  line((8.62, 3.98), (7.10, 3.96), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((8.75, 3.02), text(..lab)[Gβ 亚基], anchor: "west")
+  line((8.62, 3.02), (6.48, 3.22), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+  // 状态说明
+  content((2.10, 1.48), text(size: 8.2pt, fill: luma(70))[静息状态：α 亚基结合 GDP，G 蛋白复合物处于非活性状态], anchor: "west")
+}))
 
 === G 蛋白偶联受体
 

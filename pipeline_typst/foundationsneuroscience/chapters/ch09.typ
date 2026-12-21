@@ -39,7 +39,54 @@
 
 化学突触是发育成熟神经系统中的主要突触类型，突触前与突触后神经元之间不形成物理连接。相反，突触前末梢与突触后膜之间存在一个称为突触间隙的间隙。
 
-#figimg("9.2", [化学突触的神经元之间没有直接物理接触。神经递质储存在突触前末梢的突触小泡中，释放后扩散通过突触间隙，与嵌入突触后膜的受体结合。], "figures/FoN_OER_8-2_Chemical-Synapse.png")
+#figcetz("9.2", [化学突触的神经元之间没有直接物理接触。神经递质储存在突触前末梢的突触小泡中，释放后扩散通过突触间隙，与嵌入突触后膜的受体结合。], canvas({
+  import draw: *
+  // 突触前末梢（上方）与突触后神经元（下方）
+  rect((1.10, 3.00), (5.10, 6.00), radius: 0.28, fill: rgb("#eef5f8"), stroke: 1.1pt + c-main)
+  rect((1.10, 0.30), (5.10, 2.05), radius: 0.22, fill: c-soft2, stroke: 0.9pt + c-line)
+  // 动作电位到达末梢的示意箭头
+  content((3.10, 7.55), text(size: 8.6pt, weight: "bold", fill: c-main-d)[动作电位传入], anchor: "center")
+  line((3.10, 7.25), (3.10, 6.10), stroke: 1.3pt + c-main, mark: (end: ">", fill: c-main, scale: 0.55))
+  content((3.10, 5.62), text(size: 9.0pt, weight: "bold", fill: c-main-d)[突触前末梢], anchor: "center")
+  content((3.10, 1.15), text(size: 9.0pt, weight: "bold", fill: c-main-d)[突触后神经元], anchor: "center")
+  // 突触前膜与突触后膜
+  line((1.35, 3.00), (4.85, 3.00), stroke: 2.2pt + c-main)
+  line((1.25, 2.05), (4.95, 2.05), stroke: 2.2pt + c-accent)
+  // 突触小泡：内含神经递质分子；下方两枚已停靠在活性区
+  let ves = ((2.00, 4.98), (2.98, 5.02), (3.98, 4.92), (2.26, 4.18), (3.38, 4.22), (4.36, 4.12), (2.05, 3.33), (3.40, 3.33))
+  for (x, y) in ves {
+    circle((x, y), radius: 0.27, fill: rgb("#eaf6f4"), stroke: 1.0pt + c-accent)
+    for (dx, dy) in ((-0.08, 0.07), (0.09, 0.06), (-0.05, -0.09), (0.10, -0.07)) {
+      circle((x + dx, y + dy), radius: 0.048, fill: c-accent, stroke: none)
+    }
+  }
+  // 释放到突触间隙中的神经递质
+  for (x, y) in ((1.80, 2.78), (2.32, 2.64), (2.86, 2.76), (3.30, 2.58), (3.78, 2.72), (4.22, 2.58), (4.62, 2.74), (3.60, 2.44)) {
+    circle((x, y), radius: 0.070, fill: c-accent, stroke: none)
+  }
+  // 突触后膜上的受体；两个受体已与神经递质结合
+  for rx in (1.80, 2.50, 3.20, 3.90, 4.55) {
+    rect((rx - 0.13, 1.84), (rx + 0.13, 2.26), radius: 0.06, fill: rgb("#c68045"), stroke: 0.5pt + rgb("#8a4f12"))
+  }
+  for (x, y) in ((1.80, 2.38), (3.20, 2.38)) {
+    circle((x, y), radius: 0.075, fill: c-accent, stroke: none)
+  }
+  // 图例：神经递质
+  circle((6.30, 7.15), radius: 0.075, fill: c-accent, stroke: none)
+  content((6.50, 7.15), text(size: 8.6pt, fill: c-main-d)[神经递质], anchor: "west")
+  // 右侧中文标注与指示线
+  let lab = (size: 8.6pt, weight: "bold", fill: c-main-d)
+  content((6.30, 6.25), text(..lab)[突触小泡], anchor: "west")
+  line((6.15, 6.12), (4.30, 5.20), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((6.30, 5.12), text(..lab)[突触前膜], anchor: "west")
+  line((6.15, 5.05), (4.88, 3.18), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((6.30, 3.95), text(..lab)[突触间隙], anchor: "west")
+  line((6.15, 3.88), (4.78, 2.70), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((6.30, 2.75), text(..lab)[突触后膜], anchor: "west")
+  line((6.15, 2.68), (5.05, 2.18), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((6.30, 1.55), text(..lab)[受体], anchor: "west")
+  line((6.15, 1.62), (4.72, 2.00), stroke: 0.6pt + luma(125), mark: (end: ">", fill: luma(115), scale: 0.45))
+}))
 
 在化学突触处，动作电位到达突触前末梢引起的去极化促使神经递质释放，神经递质作用于突触后神经元细胞膜上的特化受体。化学突触的结构和功能使其比电突触慢，并且只能单向传递信号。
 

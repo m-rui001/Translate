@@ -112,7 +112,7 @@
     [解释静息膜电位与平衡电位的区别。],
     [利用下表的浓度值，用能斯特方程计算钾的平衡电位。],
   )
-  #tableblock("A.1", [思考细胞（Thinking Cell）中离子的胞内/外浓度（mM）和平衡电位（mV）值。], table(
+  #tableblock("3.2", [思考细胞（Thinking Cell）中离子的胞内/外浓度（mM）和平衡电位（mV）值。], table(
     columns: (1.0fr, 1.3fr, 1.3fr, 1.2fr),
     align: (x, y) => left + horizon,
     stroke: tstroke,

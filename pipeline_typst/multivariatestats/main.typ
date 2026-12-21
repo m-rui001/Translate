@@ -14,7 +14,7 @@
     place(top + left, dx: 0mm, dy: 64mm, rect(width: 210mm, height: 2.2mm, fill: rgb("#b2894a"), stroke: none))
     place(top + left, dx: 20mm, dy: 14mm, [
       #set par(first-line-indent: 0pt, leading: 0.75em)
-      #set text(font: ("Times New Roman", "Noto Sans SC"), size: 9pt, fill: rgb("#d7e2ee"), tracking: 0.12em)[
+      #text(font: ("Times New Roman", "Noto Sans SC"), size: 9pt, fill: rgb("#d7e2ee"), tracking: 0.12em)[
         SPRINGER · 2022 · OPEN ACCESS（CC BY 4.0）
       ]
     ])
@@ -37,7 +37,7 @@
         ]
       ]
       #v(8mm)
-      #line(length: 46mm, stroke: 1.6pt + rgb("#b2894a"))
+      #rect(width: 46mm, height: 1.6pt, fill: rgb("#b2894a"), stroke: none)
       #v(7mm)
       #text(font: ("Times New Roman", "Noto Serif SC"), size: 13pt, fill: rgb("#2c3e50"))[
         Arak M. Mathai　·　Serge B. Provost　·　Hans J. Haubold　著
@@ -62,10 +62,10 @@
     place(top + right, dx: -18mm, dy: 20mm, {
       set text(font: ("Times New Roman",), size: 9.5pt, fill: rgb("#8ba4bc"))
       grid(columns: (auto, auto, auto, auto), column-gutter: 7mm, row-gutter: 4mm,
-        [$a_(11)$], [$a_(12)$], [$dots.c$], [$a_(1n)$],
-        [$a_(21)$], [$a_(22)$], [$dots.c$], [$a_(2n)$],
+        [$a_(11)$], [$a_(12)$], [$dots.c$], [$a_(1,n)$],
+        [$a_(21)$], [$a_(22)$], [$dots.c$], [$a_(2,n)$],
         [$dots.v$], [$dots.v$], [$dots.down$], [$dots.v$],
-        [$a_(m1)$], [$a_(m2)$], [$dots.c$], [$a_(mn)$],
+        [$a_(m,1)$], [$a_(m,2)$], [$dots.c$], [$a_(m,n)$],
       )
     })
   })
@@ -93,7 +93,7 @@
 ]
 
 // ---------- 正文（阿拉伯页码，从 1 开始） ----------
-#page(numbering: "1")
+#set page(numbering: "1")
 #counter(page).update(1)
 
 #include "chapters/01_ch1.typ"

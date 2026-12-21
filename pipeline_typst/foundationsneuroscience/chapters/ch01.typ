@@ -7,7 +7,64 @@
 
 神经元是脑的基本单位。其主要功能是在体内短距离和长距离地传递电信号，并具有电兴奋性和化学兴奋性。神经元的功能取决于其结构。典型神经元由树突、胞体、轴突（含轴丘）和突触前末梢组成。
 
-#figimg("1.1", [完整神经元结构。典型神经元由接收输入的树突、含细胞核的胞体、产生动作电位的轴丘、传导信号的有髓鞘轴突，以及释放神经递质与其他细胞通信的突触前末梢组成。], "figures/FoN_OER_1-1_Neuron.png")
+#figcetz("1.1", [完整神经元结构。典型神经元由接收输入的树突、含细胞核的胞体、产生动作电位的轴丘、传导信号的有髓鞘轴突，以及释放神经递质与其他细胞通信的突触前末梢组成。], canvas({
+  import draw: *
+  // 树突：自胞体呈树枝状向左侧和下方伸展（青绿色）
+  let dstroke = (paint: c-accent, thickness: 1.25pt)
+  // 胞体与细胞核
+  circle((3.5, 4.2), radius: 1.0, fill: rgb("#eef5f8"), stroke: 1.3pt + c-main)
+  circle((3.5, 4.2), radius: 0.36, fill: rgb("#dcebf2"), stroke: 0.9pt + c-main)
+  bezier((2.87, 4.93), (0.92, 6.45), (2.40, 5.40), (1.70, 5.90), stroke: dstroke)
+  line((0.95, 6.45), (0.35, 7.15), stroke: dstroke)
+  line((0.95, 6.45), (1.22, 7.25), stroke: dstroke)
+  bezier((2.62, 4.45), (0.48, 4.90), (1.95, 4.45), (1.15, 4.70), stroke: dstroke)
+  line((0.50, 4.90), (0.28, 5.65), stroke: dstroke)
+  line((0.50, 4.90), (0.35, 4.15), stroke: dstroke)
+  bezier((2.75, 3.55), (0.98, 2.80), (2.15, 3.35), (1.55, 3.05), stroke: dstroke)
+  line((1.00, 2.80), (0.30, 2.45), stroke: dstroke)
+  line((1.00, 2.80), (0.62, 2.00), stroke: dstroke)
+  bezier((3.25, 3.32), (2.28, 1.95), (2.95, 2.85), (2.55, 2.35), stroke: dstroke)
+  line((2.30, 1.95), (1.55, 1.35), stroke: dstroke)
+  line((2.30, 1.95), (2.35, 1.15), stroke: dstroke)
+  bezier((3.88, 3.38), (4.72, 2.00), (4.05, 2.95), (4.40, 2.45), stroke: dstroke)
+  line((4.72, 2.00), (5.50, 1.35), stroke: dstroke)
+  line((4.72, 2.00), (4.15, 1.20), stroke: dstroke)
+  bezier((4.20, 4.88), (4.95, 5.62), (4.55, 5.35), (4.73, 5.82), stroke: dstroke)
+  line((4.95, 5.62), (5.45, 6.22), stroke: dstroke)
+  line((4.95, 5.62), (4.55, 6.35), stroke: dstroke)
+  // 轴丘与轴突（深蓝色），外面包裹灰色的髓鞘节段
+  line((4.47, 4.20), (12.50, 4.15), stroke: 2.2pt + c-main)
+  line((4.50, 4.20), (5.25, 4.17), stroke: 3.2pt + c-main)
+  for x in (5.85, 7.25, 8.65, 10.05, 11.45) {
+    rect((x - 0.48, 3.88), (x + 0.48, 4.44), radius: 0.22,
+         fill: luma(212), stroke: 0.7pt + luma(120))
+  }
+  // 郎飞结为髓鞘节段之间裸露的轴突间隙
+  // 突触前末梢：轴突末端分支并以终扣结束
+  let tstroke = (paint: c-accent, thickness: 1.3pt)
+  line((12.50, 4.15), (13.15, 4.78), stroke: tstroke)
+  line((12.50, 4.15), (13.25, 4.15), stroke: tstroke)
+  line((12.50, 4.15), (13.15, 3.52), stroke: tstroke)
+  circle((13.17, 4.80), radius: 0.13, fill: c-accent, stroke: none)
+  circle((13.28, 4.15), radius: 0.13, fill: c-accent, stroke: none)
+  circle((13.17, 3.50), radius: 0.13, fill: c-accent, stroke: none)
+  // 中文标注与指示线
+  content((3.50, 4.20), text(size: 7.2pt, fill: c-main-d)[细胞核], anchor: "center")
+  line((3.35, 6.02), (3.45, 5.32), stroke: 0.6pt + luma(135), mark: (end: ">", fill: luma(125), scale: 0.45))
+  content((3.35, 6.35), text(size: 8.6pt, weight: "bold", fill: c-main-d)[胞体], anchor: "center")
+  line((1.28, 7.32), (1.05, 6.80), stroke: 0.6pt + luma(135), mark: (end: ">", fill: luma(125), scale: 0.45))
+  content((1.32, 7.62), text(size: 8.6pt, weight: "bold", fill: c-accent)[树突], anchor: "center")
+  line((5.02, 3.55), (4.82, 4.05), stroke: 0.6pt + luma(135), mark: (end: ">", fill: luma(125), scale: 0.45))
+  content((5.22, 3.28), text(size: 8.6pt, weight: "bold", fill: c-main-d)[轴丘], anchor: "center")
+  line((8.88, 3.36), (8.68, 4.00), stroke: 0.6pt + luma(135), mark: (end: ">", fill: luma(125), scale: 0.45))
+  content((9.05, 3.08), text(size: 8.6pt, weight: "bold", fill: c-main-d)[轴突], anchor: "center")
+  line((6.37, 4.98), (6.55, 4.32), stroke: 0.6pt + luma(135), mark: (end: ">", fill: luma(125), scale: 0.45))
+  content((6.12, 5.30), text(size: 8.4pt, weight: "bold", fill: c-main-d)[郎飞结], anchor: "center")
+  line((7.55, 4.98), (7.25, 4.48), stroke: 0.6pt + luma(135), mark: (end: ">", fill: luma(125), scale: 0.45))
+  content((7.82, 5.30), text(size: 8.6pt, weight: "bold", fill: c-main-d)[髓鞘], anchor: "center")
+  line((12.52, 2.86), (12.55, 3.42), stroke: 0.6pt + luma(135), mark: (end: ">", fill: luma(125), scale: 0.45))
+  content((12.52, 2.52), text(size: 8.6pt, weight: "bold", fill: c-accent)[突触前末梢], anchor: "center")
+}))
 
 #keypoint[神经元的结构决定其功能。]
 

@@ -4,7 +4,7 @@
 //  所有坐标单位为 cm；中文标注与注释。
 // ============================================================
 #import "@preview/cetz:0.5.3": canvas, draw
-#import draw: *
+#import draw: line, circle, content, arc
 
 #let ink = rgb("#1c2733")
 #let soft = rgb("#5b6b7c")
@@ -114,7 +114,6 @@
   let X = (4.2, 0.5)
   let Y = (1.15, 1.15)
   let Z = (0, 4.4)
-  let Pt = (x, y, z) = (O.at(0) + x / 10 * X.at(0) + y / 10 * Y.at(0), O.at(1) + x / 10 * X.at(1) + y / 10 * Y.at(1) + z / 10 * Z.at(1) + y / 10 * Y.at(1))
   let P = (x, y, z) => (x + 0.12 * y, 0.10 * x + 0.30 * y + z)
   // 用简单斜投影：x 向右、y 向右上、z 向上
   let box(c) = c

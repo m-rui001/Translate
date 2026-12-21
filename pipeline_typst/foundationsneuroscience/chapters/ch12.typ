@@ -100,7 +100,7 @@ GABA 受体和甘氨酸受体是氯通道。由于膜对氯通透性增加是抑
 
 #quiz-box(prompt: [多次尝试测验可获得不同题目！])[
   #text(size: 9.2pt)[以下问题涉及一个假想的细胞——“思考细胞”（Thinking Cell）。该细胞的特性见下表。在所有情况下，突触后膜均为树突。请利用表中的信息回答以下问题。]
-  #tableblock("A.1", [思考细胞中离子的胞内/外浓度（mM）和平衡电位（mV）值。], table(
+  #tableblock("12.1", [思考细胞中离子的胞内/外浓度（mM）和平衡电位（mV）值。], table(
     columns: (1.0fr, 1.3fr, 1.3fr, 1.2fr),
     align: (x, y) => left + horizon,
     stroke: tstroke,

@@ -11,7 +11,46 @@
 
 正如第 1 章所述，动作电位是电位（即细胞内外电荷差）的一次非常短暂的变化。在动作电位期间，跨膜电位从负的静息值变为正值，然后再恢复。
 
-#figimg("6.1", [动作电位波形。动作电位是膜电位的一次短暂而显著的变化：从静息水平经快速去极化达到正值，随后复极化并出现超极化后电位，最终回到静息水平。], "figures/FoN_OER_6-1_Action-Potential.png")
+#figcetz("6.1", [动作电位波形。动作电位是膜电位的一次短暂而显著的变化：从静息水平经快速去极化达到正值，随后复极化并出现超极化后电位，最终回到静息水平。], canvas({
+  import draw: *
+  // 坐标轴：纵轴为膜电位（mV），横轴为时间
+  line((1.15, 0.95), (12.15, 0.95), stroke: 1.0pt + luma(45), mark: (end: ">", fill: luma(45), scale: 0.55))
+  line((1.15, 0.95), (1.15, 7.10), stroke: 1.0pt + luma(45), mark: (end: ">", fill: luma(45), scale: 0.55))
+  content((0.42, 4.55), text(size: 8.6pt, fill: c-main-d)[膜电位（mV）], angle: 90deg, anchor: "center")
+  content((12.32, 0.95), text(size: 8.4pt, fill: c-main-d)[时间], anchor: "west")
+  // 0 mV 刻度线与 0 标签
+  line((1.05, 5.40), (1.25, 5.40), stroke: 1.0pt + luma(45))
+  content((0.98, 5.40), text(size: 8.2pt)[0], anchor: "east")
+  // 静息膜电位与阈电位参考线（虚线）
+  line((1.15, 2.30), (11.45, 2.30), stroke: (paint: luma(120), thickness: 0.7pt, dash: "dashed"))
+  line((1.15, 3.80), (11.45, 3.80), stroke: (paint: c-amber, thickness: 0.8pt, dash: "dashed"))
+  content((11.30, 1.96), text(size: 8.2pt, fill: luma(75))[静息膜电位（−65 mV）], anchor: "east")
+  content((11.30, 4.08), text(size: 8.2pt, weight: "bold", fill: c-amber)[阈电位（−55 mV）], anchor: "east")
+  // 动作电位曲线：局部 EPSP 总和达到阈值后触发上升相
+  let apstroke = (paint: c-main, thickness: 1.7pt)
+  line((1.25, 2.30), (1.95, 2.30), stroke: apstroke)
+  bezier((1.95, 2.30), (2.45, 2.95), (2.10, 2.30), (2.28, 2.95), stroke: apstroke)
+  bezier((2.45, 2.95), (2.78, 2.45), (2.62, 2.95), (2.64, 2.45), stroke: apstroke)
+  bezier((2.78, 2.45), (3.20, 3.20), (2.92, 2.45), (3.02, 3.20), stroke: apstroke)
+  bezier((3.20, 3.20), (3.45, 2.60), (3.34, 3.20), (3.34, 2.60), stroke: apstroke)
+  bezier((3.45, 2.60), (3.98, 3.80), (3.58, 2.60), (3.78, 3.36), stroke: apstroke)
+  // 去极化（上升相）：电压门控钠通道开放，钠离子内流
+  bezier((3.98, 3.80), (5.08, 6.95), (4.26, 5.20), (4.55, 6.72), stroke: apstroke)
+  // 复极化（下降相）：钠通道失活，电压门控钾通道开放，钾离子外流
+  bezier((5.08, 6.95), (6.05, 1.68), (5.50, 5.55), (5.50, 2.25), stroke: apstroke)
+  // 超极化后电位与随后的恢复
+  bezier((6.05, 1.68), (6.75, 2.30), (6.25, 1.20), (6.48, 2.30), stroke: apstroke)
+  line((6.75, 2.30), (12.00, 2.30), stroke: apstroke)
+  // 中文标注
+  content((5.08, 7.55), text(size: 8.6pt, weight: "bold", fill: c-main-d)[动作电位峰值（超射）], anchor: "center")
+  line((5.08, 7.28), (5.08, 7.02), stroke: 0.6pt + luma(120), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((2.88, 4.78), text(size: 8.4pt, weight: "bold", fill: c-main-d)[去极化], anchor: "center")
+  line((3.48, 4.74), (4.22, 4.88), stroke: 0.6pt + luma(120), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((7.38, 4.95), text(size: 8.4pt, weight: "bold", fill: c-main-d)[复极化], anchor: "center")
+  line((6.95, 4.82), (5.80, 4.40), stroke: 0.6pt + luma(120), mark: (end: ">", fill: luma(115), scale: 0.45))
+  content((7.95, 1.18), text(size: 8.4pt, weight: "bold", fill: c-accent)[超极化后电位], anchor: "center")
+  line((7.45, 1.20), (6.18, 1.48), stroke: 0.6pt + luma(120), mark: (end: ">", fill: luma(115), scale: 0.45))
+}))
 
 === 传播
 

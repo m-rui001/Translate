@@ -17,10 +17,14 @@
 // ===== 正文（阿拉伯页码，从 1 开始） =====
 #set page(numbering: "1")
 #counter(page).update(1)
+#include "chapters/01_immune.typ"
+#include "chapters/02_micro.typ"
 #include "chapters/03_skin.typ"
 #include "chapters/04_gi.typ"
 #include "chapters/05_resp.typ"
+#include "chapters/06_circ.typ"
 #include "chapters/07_urinary.typ"
 #include "chapters/08_nervous.typ"
 #include "chapters/09_pharm.typ"
 #include "chapters/10_appA.typ"
+#include "chapters/11_appB.typ"
