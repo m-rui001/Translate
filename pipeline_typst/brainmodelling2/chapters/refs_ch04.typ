@@ -1,0 +1,21 @@
+// 第 4 章参考文献（原文条目，自动抽取校对）
+#let refs-ch04 = (
+  "Amestoy P, Duff I, L’Excellent JY (2000) Multifrontal parallel distributed symmetric and unsymmetric solvers. Computer Methods in Applied Mechanics and Engineering 184(2):501–520, doi:10.1016/S0045-7825(99)00242-X",
+  "Ballarin F (2023) Multiphenics - easy prototyping of multiphysics problems in FEniCS. https: //multiphenics.github.io/",
+  "Baldent O (2014) Imaging of the cerebrospinal fluid circulation, Cambridge University Press, pp 121–138. doi:10.1017/CBO9781139382816.013, editor: Rigamonti, Daniele",
+  "Beavers GS, Joseph DD (1967) Boundary Conditions at a Naturally Permeable Wall. Journal of Fluid Mechanics 30(1):197–207, doi:10.1017/S0022112067001375",
+  "Biot MA (1941) General Theory of Three-Dimensional Consolidation. Journal of Applied Physics 12(2):155–164, doi:10.1063/1.1712886",
+  "Causemann M, Vinje V, Rognes ME (2022) Human intracranial pulsatility during the cardiac cycle: a computational modelling framework. Fluids and Barriers of the CNS 19(1):1–17, doi:10.1186/s12987-022-00376-2",
+  "Domogo AA, Reinstrup P, Ottesen JT (2023) Mechanistic-mathematical modeling of intracranial pressure (ICP) profiles over a single heart cycle. The fundament of the ICP curve form. Journal of Theoretical Biology 564:111451, doi:10.1016/j.jtbi.2023.111451",
+  "Fultz NE, Bonmassar G, Setsompop K, Stickgold RA, Rosen BR, Polimeni JR, Lewis LD (2019) Coupled electrophysiological, hemodynamic, and cerebrospinal fluid oscillations in human sleep. Science 366(6465):628–631, doi:10.1126/science.aax5440",
+  "Hu Y, Schneider T, Wang B, Zorin D, Panozzo D (2020) Fast Tetrahedral Meshing in the Wild. ACM Trans Graph 39(4), doi:10.1145/3386569.3392385",
+  "Lee JJ, Mardal KA, Winther R (2017) Parameter-Robust Discretization and Preconditioning of Biot’s Consolidation Model. SIAM Journal on Scientific Computing 39(1):A1–A24, doi:10.1137/15M1029473",
+  "Linninger, Andreas A and Tangen, Kevin and Hsu, Chih-Yang and Frim, David (2016) Cerebrospinal Fluid Mechanics and Its Coupling to Cerebrovascular Dynamics. Annual Review of Fluid Mechanics 48(1):219–257, doi:10.1146/annurev-fluid-122414-034321",
+  "Oyarz´ua R, Ruiz-Baier R (2016) Locking-Free Finite Element Methods for Poroelasticity. SIAM Journal on Numerical Analysis 54(5):2951–2973, doi:10.1137/15M1050082",
+  "Ruiz-Baier R, Taffetani M, Westermeyer HD, Yotov I (2022) The Biot-Stokes coupling using total pressure: Formulation, analysis and application to interfacial flow in the eye. Computer Methods in Applied Mechanics and Engineering 389:114384, doi:10.1016/j.cma.2021.114384",
+  "Saffman PG (1971) On the Boundary Condition at the Surface of a Porous Medium. Studies in Applied Mathematics 50(2):93–101, doi:10.1002/sapm197150293",
+  "Sullivan CB, Kaszynski AA (2019) PyVista: 3D plotting and mesh analysis through a streamlined interface for the Visualization Toolkit (VTK). Journal of Open Source Software 4(37):1450, doi:10.21105/joss.01450",
+  "Unnerbäck M, Ottesen JT, Reinstrup P (2018) ICP curve morphology and intracranial flow-volume changes: a simultaneous ICP and cine phase contrast MRI study in humans. Acta Neurochirurgica 160(2):219–224, doi:10.1007/s00701-017-3435-2",
+  "Vinje V, Ringstad G, Lindstrøm EK, Valnes LM, Rognes ME, Eide PK, Mardal KA (2019) Respiratory influence on cerebrospinal fluid flow – a computational study based on long-term intracranial pressure measurements. Scientific Reports 9(1):9732, doi:10.1038/s41598-019-46055-5",
+  "Wagshul ME, Eide PK, Madsen JR (2011) The pulsating brain: A review of experimental and clinical studies of intracranial pulsatility. Fluids and Barriers of the CNS 8(1):1–23, doi:10.1186/20458118-8-5",
+)

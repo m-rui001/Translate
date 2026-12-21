@@ -1,0 +1,23 @@
+// 第 5 章参考文献（原文条目，自动抽取校对）
+#let refs-ch05 = (
+  "Eide PK, Vatnehol SAS, Emblem KE, Ringstad G (2018) Magnetic resonance imaging provides evidence of glymphatic drainage from human brain to cervical lymph nodes. Scientific Reports 8(1):1–10, doi:10.1038/s41598-018-25666-4",
+  "Eide PK, Vinje V, Pripp AH, Mardal KA, Ringstad G (2021) Sleep deprivation impairs molecular clearance from the human brain. Brain 144(3):863–874, doi:10.1093/brain/awaa443",
+  "Filippi CG, Watts R (2022) Imaging of Glymphatic Flow and Neurodegeneration, Springer, Cham, pp 849–860. doi:10.1007/978-3-030-82367-2 71",
+  "Fischl B (2012) FreeSurfer. NeuroImage 62(2):774–781, doi:10.1016/j.neuroimage.2012.01.021",
+  "Iliff JJ, et al. (2013) Brain-wide pathway for waste clearance captured by contrast-enhanced MRI. The Journal of clinical investigation 123(3):1299–1309, doi:10.1172/JCI67677",
+  "Mardal KA, Rognes M, Thompson T, Valnes L (2022) Mathematical Modeling of the Human Brain: From Magnetic Resonance Images to Finite Element Simulation. Springer, Cham, doi:10.1007/978-3-030-95136-8",
+  "Pooley RA (2005) Fundamental Physics of MR Imaging. RadioGraphics 25(4):1087–1099, doi:10.1148/rg.254055027",
+  "Reuter M, Rosas HD, Fischl B (2010) Highly accurate inverse consistent registration: A robust approach. NeuroImage 53(4):1181–1196, doi:10.1016/j.neuroimage.2010.07.020",
+  "Reuter M, Schmansky NJ, Rosas HD, Fischl B (2012) Within-subject template estimation for unbiased longitudinal image analysis. NeuroImage 61(4):1402–1418, doi:10.1016/j.neuroimage.2012.02.084",
+  "Ringstad G, Eide PK (2020) Cerebrospinal fluid tracer efflux to parasagittal dura in humans. Nature Communications 11(1):354, doi:10.1038/s41467-019-14195-x",
+  "Ringstad G, Vatnehol SAS, Eide PK (2017) Glymphatic MRI in idiopathic normal pressure hydrocephalus. Brain 140(10):2691–2705, doi:10.1093/brain/awx191",
+  "Rohrer M, Bauer H, Mintorovitch J, Requardt M, Weinmann HJ (2005) Comparison of Magnetic Properties of MRI Contrast Media Solutions at Different Magnetic Field Strengths. Investigative Radiology 40(11):715–724, doi:10.1097/01.rli.0000184756.66360.d3",
+  "Taylor AJ, Salerno M, Dharmakumar R, Jerosch-Herold M (2016) T1 Mapping: Basics Techniques and Clinical Applications. JACC: Cardiovascular Imaging 9(1):67–81, doi:10.1016/j.jcmg.2015.11.005",
+  "Valnes LM, Mitusch SK, Ringstad G, Eide PK, Funke SW, Mardal KA (2020) Apparent diffusion coefficient estimates based on 24 hours tracer movement support glymphatic transport in human cerebral cortex. Scientific Reports 10(1):1–12, doi:10.1038/s41598-020-66042-5",
+  "Vinje V, Zapf B, Ringstad G, Eide PK, Rognes ME, Mardal KA (2023) Human brain solute transport quantified by glymphatic MRI-informed biophysics during sleep and sleep deprivation. Fluids and Barriers of the CNS 20(1):62, doi:10.1186/s12987-023-00459-8",
+  "Watts R, Steinklein J, Waldman L, Zhou X, Filippi C (2019) Measuring Glymphatic Flow in Man Using Quantitative Contrast-Enhanced MRI. American Journal of Neuroradiology 40(4):648651, doi:10.3174/ajnr.A5931",
+  "Yang L, et al. (2013) Evaluating glymphatic pathway function utilizing clinically relevant intrathecal infusion of CSF tracer. Journal of Translational Medicine 11(1):1–9, doi:10.1186/1479-587611-107",
+  "Zapf B, Dokken JS, Riseth J (2024a) csftracermodeling/csftracermodeling: Submitted code. doi:10.5281/zenodo.10807300",
+  "Zapf B, Valnes LM, Mardal KA, Zikatanov L (2024b) mri2fem-chp5-dataset: v1.0.0. doi:10.5281/zenodo.14629938",
+  "Zapf B, Zeinhofer M, Mardal KA (2024c) Inverse transport parameter estimation. In: Dokken JS, et al. (eds) Mathematical modeling of the human brain (vol II): from glymphatics to deep learning, Springer",
+)

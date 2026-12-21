@@ -1,0 +1,21 @@
+// 第 9 章参考文献（原文条目，自动抽取校对）
+#let refs-ch09 = (
+  "Al-Baali M, Spedicato E, Maggioni F (2014) Broyden’s quasi-Newton methods for a nonlinear system of equations and unconstrained optimization: a review and open problems. Optimization Methods and Software 29(5):937–954, doi:10.1080/10556788.2013.856909",
+  "Alnæs MS, et al. (2015) The fenics project version 1.5. Archive of Numerical Software 3, doi:10.11588/ans.2015.100.20553",
+  "Andreev R, Scherzer O, Zulehner W (2015) Simultaneous optical flow and source estimation: Space-time discretization and preconditioning. Applied Numerical Mathematics 96:72–81, doi:10.1016/j.apnum.2015.04.007",
+  "Benamou JD, Brenier Y (2000) A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem. Numerische Mathematik 84(3):375–393, doi:10.1007/s002110050002",
+  "Chen X, Tran AP, Elkin R, Benveniste H, Tannenbaum AR (2023) Visualizing Fluid Flows via Regularized Optimal Mass Transport with Applications to Neuroscience. Journal of Scientific Computing 97(2):26, doi:10.1007/s10915-023-02337-9",
+  "Chen X, Benveniste H, Tannenbaum AR (2024) Unbalanced regularized optimal mass transport with applications to fluid flows in the brain. Scientific Reports 14(1):1111, doi:10.1038/s41598023-50874-y",
+  "Farrell PE, Ham DA, Funke SW, Rognes ME (2013) Automated derivation of the adjoint of highlevel transient finite element programs. SIAM Journal on Scientific Computing 35(4):C369C393, doi:10.1137/120873558",
+  "Glowinski R, Song Y, Yuan X, Yue H (2022) Bilinear Optimal Control of an Advection-ReactionDiffusion System. SIAM Review 64(2):392–421, doi:10.1137/21M1389778",
+  "Hinze M, Pinnau R, Ulbrich M, Ulbrich S (2008) Optimization with PDE constraints, vol 23. Springer Science & Business Media, doi:10.1007/978-1-4020-8839-1",
+  "Liu DC, Nocedal J (1989) On the limited memory BFGS method for large scale optimization. Mathematical Programming 45(1):503–528, doi:10.1007/BF01589116",
+  "Mitusch SK, Funke SW, Dokken JS (2019) dolfin-adjoint 2018.1: automated adjoints for FEniCS and Firedrake. Journal of Open Source Software 4(38):1292, doi:10.21105/joss.01292",
+  "Mueller M, Karasev P, Kolesov I, Tannenbaum A (2013) Optical Flow Estimation for Flame Detection in Videos. IEEE Transactions on Image Processing 22(7):2786–2797, doi:10.1109/TIP.2013.2258353",
+  "Ratner V, Zhu L, Kolesov I, Nedergaard M, Benveniste H, Tannenbaum A (2015) Optimal-masstransfer-based estimation of glymphatic transport in living brain. In: Ourselin S, Styner MA (eds) Medical Imaging 2015: Image Processing, International Society for Optics and Photonics, SPIE, vol 9413, p 94131J, doi:10.1117/12.2076289",
+  "Ratner V, Gao Y, Lee H, Elkin R, Nedergaard M, Benveniste H, Tannenbaum A (2017) Cerebrospinal and interstitial fluid transport via the glymphatic pathway modeled by optimal mass transport. NeuroImage 152:530–537, doi:10.1016/j.neuroimage.2017.03.021",
+  "Ringstad G, Valnes LM, Dale AM, Pripp AH, Vatnehol SAS, Emblem KE, Mardal KA, Eide PK (2018) Brain-wide glymphatic enhancement and clearance in humans assessed with MRI. JCI Insight 3(13), doi:10.1172/jci.insight.121537",
+  "Rognes ME (2024) meg-simula/optimal-transport-fenics: v1.0. doi:10.5281/zenodo.10623495",
+  "Vinje V, Zapf B, Ringstad G, Eide PK, Rognes ME, Mardal KA (2023) Human brain solute transport quantified by glymphatic MRI-informed biophysics during sleep and sleep deprivation. Fluids and Barriers of the CNS 20(1):62, doi:10.1186/s12987-023-00459-8",
+  "Wildes RP, Amabile MJ, Lanzillotto AM, Leu TS (2000) Recovering Estimates of Fluid Flow from Image Sequence Data. Computer Vision and Image Understanding 80(2):246–266, doi:10.1006/cviu.2000.0874",
+)

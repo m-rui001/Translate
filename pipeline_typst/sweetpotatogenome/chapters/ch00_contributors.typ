@@ -1,0 +1,51 @@
+#import "../template.typ": *
+
+#heading(level: 1, outlined: true, bookmarked: true)[撰稿人]
+
+#block(width: 100%)[
+  #set par(first-line-indent: 0pt, leading: 0.82em, spacing: 0.65em, justify: true)
+  #set text(size: 9.6pt)
+#grid(columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.55em, align: (left + top, left + top),
+[Victor A. Amankwaah], [加纳库马西 CSIR-作物研究所],
+[Maria Andrade], [莫桑比克马普托国际马铃薯中心],
+[Camila Ferreira Azevedo], [巴西维索萨联邦大学农学系],
+[C. Robin Buell], [美国佐治亚大学应用遗传技术中心、植物育种遗传与基因组研究所及作物与土壤科学系，雅典，GA],
+[曹清河（Qinghe Cao）], [中国农业科学院甘薯研究所／江苏徐淮地区徐州农业科学研究所，徐州],
+[Edward Carey], [加纳库马西国际马铃薯中心（CIP）],
+[吉列尔梅·达席尔瓦·佩雷拉（Guilherme da Silva Pereira）], [巴西维索萨联邦大学农学系，MG],
+[卡拉·克里斯蒂娜·达席尔瓦（Carla Cristina da Silva）], [巴西维索萨联邦大学农学系],
+[加布里埃尔·德西凯拉·热斯泰拉（Gabriel de Siqueira Gesteira）], [美国北卡罗来纳州立大学园艺科学系／生物信息学研究中心，罗利，NC],
+[Bryan J. Ellerbrock], [美国克莱姆森大学，SC],
+[费章君（Zhangjun Fei）], [美国博伊斯·汤普森研究所，伊萨卡，NY；美国农业部农业研究服务局 Robert W. Holley 农业与健康中心，伊萨卡，NY],
+[Wolfgang Grüneberg], [秘鲁利马国际马铃薯中心],
+[John P. Hamilton], [美国佐治亚大学应用遗传技术中心及作物与土壤科学系，雅典，GA],
+[黄德宝（Debao Huang）], [美国北卡罗来纳州立大学园艺科学系，罗利，NC],
+[磯部祥子（Sachiko Isobe）], [日本 Kazusa DNA 研究所，千叶县木更津；东京大学农学生命科学研究科，东京],
+[Srikanth Kumar Karaikal], [美国博伊斯·汤普森研究所，伊萨卡，NY；美国康奈尔大学，伊萨卡，NY],
+[Mercy Kitavi], [美国佐治亚大学应用遗传技术中心，雅典，GA；美国密歇根州立大学研究技术支撑设施（RTSF）基因组学核心，东兰辛，MI],
+[郭相洙（Sang-Soo Kwak）], [韩国生命工学研究院植物系统工程研究中心，大田],
+[Don LaBonte], [美国路易斯安那州立大学植物、环境与土壤科学学院 131 J.C. Miller Hall，巴吞鲁日，LA],
+[刘庆昌（Qingchang Liu）], [中国农业大学农学与生物技术学院甘薯生物学与生物技术重点实验室，北京],
+[刘武生（Wusheng Liu）], [美国北卡罗来纳州立大学园艺科学系，罗利，NC],
+[Chase Livengood], [美国北卡罗来纳州立大学园艺科学系，罗利，NC],
+[马代夫（Daifu Ma）], [中国农业科学院甘薯研究所／江苏徐淮地区徐州农业科学研究所，徐州],
+[马塞洛·莫利纳里（Marcelo Mollinari）], [美国北卡罗来纳州立大学园艺科学系／生物信息学研究中心，罗利，NC],
+[Lukas A. Mueller], [美国博伊斯·汤普森研究所，伊萨卡，NY；美国康奈尔大学，伊萨卡，NY],
+[Christine M. Nyaga], [美国博伊斯·汤普森研究所，伊萨卡，NY；美国康奈尔大学，伊萨卡，NY],
+[博尼·迈克尔·奥洛卡（Bonny Michael Oloka）], [美国北卡罗来纳州立大学园艺科学系，罗利，NC],
+[博德·A. 奥卢科卢（Bode A. Olukolu）], [美国田纳西大学昆虫学与植物病理学系，诺克斯维尔，TN],
+[Kenneth V. Pecota], [美国北卡罗来纳州立大学园艺科学系，罗利，NC],
+[若昂·里卡多·巴切加·费若·罗萨（João Ricardo Bachega Feijó Rosa）], [巴西维索萨联邦大学，维索萨],
+[Christiano C. Simoes], [美国博伊斯·汤普森研究所，伊萨卡，NY],
+[Olusegun Olusesan Sobowale], [巴西维索萨联邦大学，维索萨],
+[鲁本·滕多·萨利（Reuben Tendo Ssali）], [乌干达坎帕拉国际马铃薯中心（CIP）],
+[田中胜（Masaru Tanaka）], [日本国立农业与食品产业技术综合研究机构九州冲绳农业研究中心，宫崎县都城],
+[Innocent Vulou Unzimai], [巴西维索萨联邦大学农学系],
+[Arthur Villordon], [美国路易斯安那州立大学农业中心甘薯研究站，蔡斯，LA],
+[吴山（Shan Wu）], [美国博伊斯·汤普森研究所，伊萨卡，NY],
+[贝纳德·亚达（Benard Yada）], [乌干达国家农业研究组织国立作物资源研究所，坎帕拉],
+[G. 克雷格·延乔（G. Craig Yencho）], [美国北卡罗来纳州立大学园艺科学系，罗利，NC],
+[尹雄汉（Ung-Han Yoon）], [韩国农村振兴厅国立农业科学院基因组部，全州],
+[曾昭邦（Zhao-Bang Zeng）], [美国北卡罗来纳州立大学园艺科学系／生物信息学研究中心，罗利，NC],
+)
+]
