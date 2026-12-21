@@ -606330,18 +606330,39 @@ endstream
 endobj
 
 66401 0 obj
-<</Title<FEFF57FA4E8E7269740676846E3267D3FF1A4ECE74068BBA52305B9E73B0FF087B2C0020003400207248FF09>/Author<FEFF004D006100740074002000500068006100720072002C002000570065006E007A0065006C0020004A0061006B006F0062002C00200047007200650067002000480075006D0070006800720065007900730020002F0020575F5934834900208BD1>/Creator(Typst 0.15.1)/ModDate(D:20261219204352+08'00)/CreationDate(D:20261219204352+08'00)>>
+<</Title<FEFF57FA4E8E7269740676846E3267D3FF1A4ECE74068BBA52305B9E73B0FF087B2C0020003400207248FF09>/Author<FEFF004D006100740074002000500068006100720072002C002000570065006E007A0065006C0020004A0061006B006F0062002C00200047007200650067002000480075006D007000680072006500790073FF1B575F5934834900208BD1>/Creator(Typst 0.15.1)/ModDate(D:20261221180110+0800)/CreationDate(D:20261219204352+08'00)/Subject<FEFF672C4E664E3A57FA4E8E726974066E3267D376847ECF5178655967507B2C0020003400207248FF0C65E28BB289E3726974064E0E65705B66539F7406FF0C4E5F7ED354080020007000620072007400207CFB7EDF7ED951FA5B9E73B0FF0C51855BB96DB576D68499727953616D1B79EF5206300151E04F554E0E53D8636230018F905C045EA691CF5B664E0E989C8272300176F8673A4E0E80F6724730015F6272B64E0E6C424EA452A0901F300191C768374E0E91CD5EFA300153CD5C046A21578B30017EB974064E0E67508D2830014F5379EF65635C04300151496E904EE553CA51497EBF4F208F937B493002>/Keywords<FEFF57FA4E8E7269740676846E3267D3002C00208BA17B97673A56FE5F625B66002C002051497EBF8FFD8E2A002C00208499727953616D1B79EF5206002C002053CD5C046A21578B002C00208F905C045EA691CF5B66002C00200070006200720074002C0020539F4E66540DFF1A0050006800790073006900630061006C006C0079002000420061007300650064002000520065006E0064006500720069006E0067003A002000460072006F006D0020005400680065006F0072007900200074006F00200049006D0070006C0065006D0065006E0074006100740069006F006E002C00200046006F0075007200740068002000450064006900740069006F006E002C0020539F72485E744EFDFF1A0032003000320033>/Producer(Typst)/Trapped null>>
 endobj
 
 66402 0 obj
-<</Type/Metadata/Subtype/XML/Length 1250>>
+<</Type/Metadata/Subtype/XML/Length 2306>>
 stream
-<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="xmp-writer"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"  xmlns:xmp="http://ns.adobe.com/xap/1.0/"  xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"  xmlns:xmpTPg="http://ns.adobe.com/xap/1.0/t/pg/"  xmlns:pdf="http://ns.adobe.com/pdf/1.3/" ><dc:title><rdf:Alt><rdf:li xml:lang="x-default">基于物理的渲染：从理论到实现（第 4 版）</rdf:li></rdf:Alt></dc:title><dc:creator><rdf:Seq><rdf:li>Matt Pharr, Wenzel Jakob, Greg Humphreys / 坟头草 译</rdf:li></rdf:Seq></dc:creator><xmp:CreatorTool>Typst 0.15.1</xmp:CreatorTool><dc:language><rdf:Bag><rdf:li>zh</rdf:li></rdf:Bag></dc:language><xmp:ModifyDate>2026-12-19T20:43:52+08:00</xmp:ModifyDate><xmp:CreateDate>2026-12-19T20:43:52+08:00</xmp:CreateDate><xmpTPg:NPages>985</xmpTPg:NPages><dc:format>application/pdf</dc:format><xmpMM:InstanceID>KlKDzjdxfvy8hMQe/YXN5A==</xmpMM:InstanceID><xmpMM:DocumentID>1yVcz6w6H/k7gfYmOpvWQQ==</xmpMM:DocumentID><xmpMM:RenditionClass>proof</xmpMM:RenditionClass><pdf:PDFVersion>1.7</pdf:PDFVersion></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="r"?>
+<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="坟头草译 book_meta.py">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+    xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+    xmlns:pdfaid="http://www.aiim.org/pdfa/ns/id/">
+   <dc:title><rdf:Alt><rdf:li xml:lang="x-default">基于物理的渲染：从理论到实现（第 4 版）</rdf:li></rdf:Alt></dc:title>
+   <dc:creator><rdf:Seq><rdf:li>Matt Pharr</rdf:li><rdf:li>Wenzel Jakob</rdf:li><rdf:li>Greg Humphreys</rdf:li><rdf:li>坟头草</rdf:li></rdf:Seq></dc:creator>
+   <dc:description><rdf:Alt><rdf:li xml:lang="x-default">本书为基于物理渲染的经典教材第 4 版，既讲解物理与数学原理，也结合 pbrt 系统给出实现，内容涵盖蒙特卡洛积分、几何与变换、辐射度量学与颜色、相机与胶片、形状与求交加速、采样与重建、反射模型、纹理与材质、体积散射、光源以及光线传输等。</rdf:li></rdf:Alt></dc:description>
+   <dc:subject><rdf:Bag><rdf:li>基于物理的渲染</rdf:li><rdf:li>计算机图形学</rdf:li><rdf:li>光线追踪</rdf:li><rdf:li>蒙特卡洛积分</rdf:li><rdf:li>反射模型</rdf:li><rdf:li>辐射度量学</rdf:li><rdf:li>pbrt</rdf:li><rdf:li>原著：Physically Based Rendering: From Theory to Implementation, Fourth Edition</rdf:li><rdf:li>原出版社：MIT Press</rdf:li><rdf:li>原版年份：2023</rdf:li></rdf:Bag></dc:subject>
+   <dc:language><rdf:Bag><rdf:li>zh-CN</rdf:li></rdf:Bag></dc:language>
+   <dc:publisher><rdf:Bag><rdf:li>坟头草译</rdf:li></rdf:Bag></dc:publisher>
+   <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">CC BY-NC-ND 4.0</rdf:li></rdf:Alt></dc:rights>
+   <xmp:CreatorTool>Typst + book_meta.py</xmp:CreatorTool>
+   <xmp:CreateDate>2026-12-21T18:01:10+08:00</xmp:CreateDate>
+   <pdf:Keywords>基于物理的渲染, 计算机图形学, 光线追踪, 蒙特卡洛积分, 反射模型, 辐射度量学, pbrt, 原著：Physically Based Rendering: From Theory to Implementation, Fourth Edition, 原出版社：MIT Press, 原版年份：2023</pdf:Keywords>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>
 endstream
 endobj
 
 66403 0 obj
-<</Type/Catalog/Pages 1 0 R/Metadata 66402 0 R/PageLabels 658 0 R/Lang(zh)/StructTreeRoot 659 0 R/MarkInfo<</Marked true/Suspects false>>/ViewerPreferences<</Direction/L2R>>/Outlines 657 0 R>>
+<</Type/Catalog/Pages 1 0 R/Metadata 66402 0 R/PageLabels 658 0 R/Lang(zh-CN)/StructTreeRoot 659 0 R/MarkInfo<</Marked true/Suspects false>>/ViewerPreferences<</Direction/L2R>>/Outlines 657 0 R>>
 endobj
 
 xref
@@ -672748,11 +672769,11 @@ xref
 0090138570 00000 n 
 0090641699 00000 n 
 0090666677 00000 n 
-0090667094 00000 n 
-0090668425 00000 n 
+0090668171 00000 n 
+0090670558 00000 n 
 
 trailer
-<</Size 66404/Info 66401 0 R/Root 66403 0 R/ID[(1yVcz6w6H/k7gfYmOpvWQQ==)<8AE3BBB735BDA2BDE7A688B280F6B2C4>]>>
+<</Size 66404/Info 66401 0 R/Root 66403 0 R/ID[(1yVcz6w6H/k7gfYmOpvWQQ==)<E7BCEBC00B8E79B4F52DE424F7D596C7>]>>
 startxref
-90668638
+90670774
 %%EOF
