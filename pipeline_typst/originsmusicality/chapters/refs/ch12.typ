@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Baars, B. J. (1988). A cognitive theory of consciousness. Cambridge: Cambridge University Press.]
@@ -31,7 +33,7 @@
   #ref-entry[Margulis, E. H., & Beatty, A. P. (2008). Musical style, psychoaesthetics, and prospects for entropy as an analytic tool. Computer Music Journal, 32(4), 64–78. doi:10.1162/comj.2008.32.4.64]
   #ref-entry[Martindale, C. (1990). The clockwork muse: The predictability of artistic change. New York: Basic Books]
   #ref-entry[McCorduck, P. (1991). Aaron’s code: Meta-art, artificial intelligence and the work of Harold Cohen. New York: Freeman.]
-  #ref-entry[McLoughlin, M., Lamoni, L., Garland, E., Ingram, S., Kirke, A., Noad, M., et al. (2016). Preliminary results from a computational multi agent modelling approach to study humpback whale song cultural transmission. In S. Roberts, C. Cuskley, L. McCrohon, L. Barcelóe- Coblijn, O. Feher, & T. Verhoef (Eds.), The evolution of language: Proceedings of the 11th International Conference. http://www.evolang.org.]
+  #ref-entry[McLoughlin, M., Lamoni, L., Garland, E., Ingram, S., Kirke, A., Noad, M., et al. (2016). Preliminary results from a computational multi agent modelling approach to study humpback whale song cultural transmission. In S. Roberts, C. Cuskley, L. McCrohon, L. Barcelóe- Coblijn, O. Feher, & T. Verhoef (Eds.), The evolution of language: Proceedings of the 11th International Conference. http:\/\/www.evolang.org.]
   #ref-entry[Meyer, L. B. (1956). Emotion and meaning in music. Chicago: University of Chicago Press.]
   #ref-entry[Miller, G. F. (1997). Protean primates: The evolution of adaptive unpredictability in competition and courtship. In A. Whiten & R. W. Byrne (Eds.), Machiavellian intelligence II: Extensions and evaluations (pp. 312–340). Cambridge: Cambridge University Press.]
   #ref-entry[Morell, V. (2014). When the bat sings. Science, 344(6190), 1334–1337. doi:10.1126/science.344.6190.1334]

@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Arcadi, A. C. (1996). Phrase structure of wild chimpanzee pant hoots: Patterns of production and interpopulation variability. American Journal of Primatology, 39(3), 159–178.]

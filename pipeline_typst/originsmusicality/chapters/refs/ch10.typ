@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Abecasis, G. R., Auton, A., Brooks, L. D., DePristo, M. A., Durbin, R. M., Handsaker, R. E., et al. (2012). An integrated map of genetic variation from 1,092 human genomes. Nature, 491(7422), 56–65. doi:10.1038/nature11632]

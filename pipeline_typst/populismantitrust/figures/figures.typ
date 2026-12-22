@@ -77,7 +77,7 @@
   draw.content((10.75, 5), text(font: ("Noto Sans SC",), size: 11pt, weight: "bold", fill: ink)[民主])
   draw.content((6, 0.75), text(font: ("Noto Sans SC",), size: 11pt, weight: "bold", fill: ink)[竞争法])
   // 弧线编号
-  let lab = text(font: ("Times New Roman",), size: 8.5pt, weight: "bold", fill: gray)
+  let lab = text.with(font: ("Times New Roman",), size: 8.5pt, weight: "bold", fill: gray)
   draw.content((1.55, 8.45), lab[B1], anchor: "center")
   draw.content((9.85, 8.45), text(font: ("Times New Roman",), size: 8.5pt, weight: "bold", fill: gray)[A1], anchor: "center")
   draw.content((4.35, 8.10), text(font: ("Times New Roman",), size: 8.5pt, weight: "bold", fill: gray)[B4], anchor: "center")
@@ -99,7 +99,7 @@
   draw.content((0, 3.10), text(font: ("Noto Sans SC",), size: 9pt, fill: ink)[对自由市场经济模式的重新评价])
   draw.content((1.55, -0.42), text(font: ("Noto Sans SC",), size: 8.6pt, fill: ink)[制衡与法治的削弱], anchor: "north")
   // 象限标题
-  let q = text(font: ("Noto Sans SC",), size: 13pt, weight: "bold", fill: rgb("#3a3f45"))
+  let q = text.with(font: ("Noto Sans SC",), size: 13pt, weight: "bold", fill: rgb("#3a3f45"))
   draw.content((-1.75, 1.55), q[边缘化], anchor: "center")
   draw.content((1.75, 1.55), q[解构], anchor: "center")
   draw.content((-1.75, -1.15), q[有限影响], anchor: "center")

@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Agnetta, B., & Rochat, P. (2004). Imitative games by 9-, 14-, and 18- month old infants. Infancy, 6(1), 1–36. doi:10.1207/s15327078in0601\_1 Álvarez, R., & Siemens, L. (1988). The lithophonic use of large natural rocks in the prehistoric Canary Islands. In E. Hickman & D. Hughes (Eds.), The archaeology of early music cultures: Third International Meeting of the ICTM Study Group on Music Archaeology (pp. 1–10). Bonn, Germany: Verlag für systematische Musikwissenschaft.]

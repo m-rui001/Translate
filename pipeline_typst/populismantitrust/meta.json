@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "populismantitrust",
+  "title": "民粹主义与反垄断",
+  "subtitle": "民粹政府对竞争法体系的影响",
+  "original_title": "Populism and Antitrust: The Illiberal Influence of Populist Government on the Competition Law System",
+  "authors": [
+    "Maciej Bernatt"
+  ],
+  "authors_zh": [
+    "马切伊·贝尔纳特"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Cambridge University Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9781108482837",
+    "9781108609548"
+  ],
+  "source_doi": "10.1017/9781108609548",
+  "source_license": "版权保留（Cambridge University Press 2022）",
+  "description": "本书考察民粹政府对竞争法体系的影响，以匈牙利和波兰为主要案例，同时参照捷克、委内瑞拉、南非和印度等国的经验，分析民粹主义如何通过拆解制衡与法治、拥抱以国家为中心的经济愿景与经济爱国主义影响竞争主管机构的独立性、运作能力、职权范围、司法审查、执法实践与倡导作用，并在区域层面讨论欧盟竞争法体系所面临的信任赤字与法治挑战。",
+  "keywords": [
+    "民粹主义",
+    "反垄断",
+    "竞争法",
+    "欧盟法",
+    "法治",
+    "非自由主义",
+    "匈牙利",
+    "波兰"
+  ],
+  "pages": 138,
+  "cjk_chars": 146694,
+  "word_count": 22909,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/民粹主义与反垄断：民粹政府对竞争法体系的影响（坟头草译）.pdf"
+}

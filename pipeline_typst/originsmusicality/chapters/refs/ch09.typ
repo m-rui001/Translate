@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Abrams, D. A., Bhatara, A., Ryali, S., Balaban, E., Levitin, D. J., & Menon, V. (2011). Decoding temporal structure in music and speech relies on shared brain resources but elicits different fine-scale spatial patterns. Cerebral Cortex, 21(7), 1507–1518. doi:10.1093/cercor/bhq198]

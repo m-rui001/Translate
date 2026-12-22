@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Aarts, B. (2004). Modelling linguistic gradience. Studies in Language, 28(1), 1–49. doi:10.1075/sl.28.1.02aar]

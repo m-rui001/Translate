@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Albrecht, J. D., & Huron, D. (2014). A statistical approach to tracing the historical development of major and minor pitch distributions, 1400–1750. Music Perception, 31(3), 223–243. doi:10.1525/mp.2014.31.3.223]

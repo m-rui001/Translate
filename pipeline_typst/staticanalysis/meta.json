@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "staticanalysis",
+  "title": "静态分析导论：抽象解释视角",
+  "subtitle": "",
+  "original_title": "Introduction to Static Analysis: An Abstract Interpretation Perspective",
+  "authors": [
+    "Xavier Rival",
+    "Kwangkeun Yi"
+  ],
+  "authors_zh": [
+    "泽维尔·里瓦尔",
+    "李光根"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "The MIT Press",
+  "source_year": "2020",
+  "source_edition": "第一版",
+  "source_isbn": [
+    "978-0-262-04341-0"
+  ],
+  "source_doi": "",
+  "source_license": "Copyright © 2020 The MIT Press. All rights reserved.",
+  "description": "本书是静态分析与抽象解释领域的入门教材，系统阐述程序语义、抽象、组合式与转换式抽象解释、格与不动点、数值与非关系型抽象域、关系型抽象域、高级分析技术、实际工具使用与实现，并覆盖指针、函数、数组、字符串、动态内存、形状、并发等高级语言特性的抽象方法，以及语义性质分类和专门分析框架。",
+  "keywords": [
+    "静态分析",
+    "抽象解释",
+    "程序分析",
+    "抽象域",
+    "不动点",
+    "组合式语义",
+    "转换式语义",
+    "形状分析",
+    "类型推断"
+  ],
+  "pages": 165,
+  "cjk_chars": 131352,
+  "word_count": 137673,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/静态分析导论：抽象解释视角（坟头草译）.pdf"
+}

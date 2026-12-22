@@ -276,12 +276,12 @@ PCA 竞争保护职权预算有限，除其他后果外，导致竞争保护部�
       #set text(size: 8.5pt)
       #for (i, y) in (2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019).enumerate() {
         if i > 0 { h(0.42em) }
-        y
+        str(y)
       }
     ],
   ),
-  [#set text(size: 8.6pt)[竞争职权]], [#text(size: 8.5pt)[65]], [#text(size: 8.5pt)[69]], [#text(size: 8.5pt)[67]], [#text(size: 8.5pt)[48]], [#text(size: 8.5pt)[69]], [#text(size: 8.5pt)[38]], [#text(size: 8.5pt)[19]], [#text(size: 8.5pt)[18]], [#text(size: 8.5pt)[19]], [#text(size: 8.5pt)[3]], [#text(size: 8.5pt)[11]],
-  [#set text(size: 8.6pt)[消费者职权]], [#text(size: 8.5pt)[153]], [#text(size: 8.5pt)[160]], [#text(size: 8.5pt)[180]], [#text(size: 8.5pt)[193]], [#text(size: 8.5pt)[210]], [#text(size: 8.5pt)[135]], [#text(size: 8.5pt)[64]], [#text(size: 8.5pt)[43]], [#text(size: 8.5pt)[66]], [#text(size: 8.5pt)[34]], [#text(size: 8.5pt)[52]],
+  [#text(size: 8.6pt)[竞争职权]], [#text(size: 8.5pt)[65]], [#text(size: 8.5pt)[69]], [#text(size: 8.5pt)[67]], [#text(size: 8.5pt)[48]], [#text(size: 8.5pt)[69]], [#text(size: 8.5pt)[38]], [#text(size: 8.5pt)[19]], [#text(size: 8.5pt)[18]], [#text(size: 8.5pt)[19]], [#text(size: 8.5pt)[3]], [#text(size: 8.5pt)[11]],
+  [#text(size: 8.6pt)[消费者职权]], [#text(size: 8.5pt)[153]], [#text(size: 8.5pt)[160]], [#text(size: 8.5pt)[180]], [#text(size: 8.5pt)[193]], [#text(size: 8.5pt)[210]], [#text(size: 8.5pt)[135]], [#text(size: 8.5pt)[64]], [#text(size: 8.5pt)[43]], [#text(size: 8.5pt)[66]], [#text(size: 8.5pt)[34]], [#text(size: 8.5pt)[52]],
 )) <tab41>
 #align(center)[#text(size: 8pt, fill: rgb("#555e68"))[来源：PCA 网站。]]
 
@@ -296,12 +296,12 @@ PCA 竞争保护职权预算有限，除其他后果外，导致竞争保护部�
       #set text(size: 8.5pt)
       #for (i, y) in (2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019).enumerate() {
         if i > 0 { h(0.38em) }
-        y
+        str(y)
       }
     ],
   ),
-  [#set text(size: 8.6pt)[竞争职权]], [#text(size: 8.5pt)[8]], [#text(size: 8.5pt)[6]], [#text(size: 8.5pt)[12]], [#text(size: 8.5pt)[10]], [#text(size: 8.5pt)[20]], [#text(size: 8.5pt)[20]], [#text(size: 8.5pt)[17]], [#text(size: 8.5pt)[14]], [#text(size: 8.5pt)[16]], [#text(size: 8.5pt)[16]], [#text(size: 8.5pt)[14]],
-  [#set text(size: 8.6pt)[消费者职权]], [#text(size: 8.5pt)[51]], [#text(size: 8.5pt)[45]], [#text(size: 8.5pt)[46]], [#text(size: 8.5pt)[50]], [#text(size: 8.5pt)[56]], [#text(size: 8.5pt)[69]], [#text(size: 8.5pt)[59]], [#text(size: 8.5pt)[53]], [#text(size: 8.5pt)[30]], [#text(size: 8.5pt)[28]], [#text(size: 8.5pt)[N/A]],
+  [#text(size: 8.6pt)[竞争职权]], [#text(size: 8.5pt)[8]], [#text(size: 8.5pt)[6]], [#text(size: 8.5pt)[12]], [#text(size: 8.5pt)[10]], [#text(size: 8.5pt)[20]], [#text(size: 8.5pt)[20]], [#text(size: 8.5pt)[17]], [#text(size: 8.5pt)[14]], [#text(size: 8.5pt)[16]], [#text(size: 8.5pt)[16]], [#text(size: 8.5pt)[14]],
+  [#text(size: 8.6pt)[消费者职权]], [#text(size: 8.5pt)[51]], [#text(size: 8.5pt)[45]], [#text(size: 8.5pt)[46]], [#text(size: 8.5pt)[50]], [#text(size: 8.5pt)[56]], [#text(size: 8.5pt)[69]], [#text(size: 8.5pt)[59]], [#text(size: 8.5pt)[53]], [#text(size: 8.5pt)[30]], [#text(size: 8.5pt)[28]], [#text(size: 8.5pt)[N/A]],
 )) <tab42>
 #align(center)[#text(size: 8pt, fill: rgb("#555e68"))[来源：HCA 年度报告。]]
 

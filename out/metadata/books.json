@@ -4922,6 +4922,54 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/欧洲媒体体系：连续性与非连续性（坟头草译）.pdf"
   },
+  "populismantitrust": {
+    "schema": 1,
+    "id": "populismantitrust",
+    "title": "民粹主义与反垄断",
+    "subtitle": "民粹政府对竞争法体系的影响",
+    "original_title": "Populism and Antitrust: The Illiberal Influence of Populist Government on the Competition Law System",
+    "authors": [
+      "Maciej Bernatt"
+    ],
+    "authors_zh": [
+      "马切伊·贝尔纳特"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Cambridge University Press",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "9781108482837",
+      "9781108609548"
+    ],
+    "source_doi": "10.1017/9781108609548",
+    "source_license": "版权保留（Cambridge University Press 2022）",
+    "description": "本书考察民粹政府对竞争法体系的影响，以匈牙利和波兰为主要案例，同时参照捷克、委内瑞拉、南非和印度等国的经验，分析民粹主义如何通过拆解制衡与法治、拥抱以国家为中心的经济愿景与经济爱国主义影响竞争主管机构的独立性、运作能力、职权范围、司法审查、执法实践与倡导作用，并在区域层面讨论欧盟竞争法体系所面临的信任赤字与法治挑战。",
+    "keywords": [
+      "民粹主义",
+      "反垄断",
+      "竞争法",
+      "欧盟法",
+      "法治",
+      "非自由主义",
+      "匈牙利",
+      "波兰"
+    ],
+    "pages": 138,
+    "cjk_chars": 146694,
+    "word_count": 22909,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/民粹主义与反垄断：民粹政府对竞争法体系的影响（坟头草译）.pdf"
+  },
   "climatechange": {
     "schema": 1,
     "id": "climatechange",
@@ -8034,6 +8082,56 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/阿拉伯媒体体系（坟头草译）.pdf"
   },
+  "staticanalysis": {
+    "schema": 1,
+    "id": "staticanalysis",
+    "title": "静态分析导论：抽象解释视角",
+    "subtitle": "",
+    "original_title": "Introduction to Static Analysis: An Abstract Interpretation Perspective",
+    "authors": [
+      "Xavier Rival",
+      "Kwangkeun Yi"
+    ],
+    "authors_zh": [
+      "泽维尔·里瓦尔",
+      "李光根"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "The MIT Press",
+    "source_year": "2020",
+    "source_edition": "第一版",
+    "source_isbn": [
+      "978-0-262-04341-0"
+    ],
+    "source_doi": "",
+    "source_license": "Copyright © 2020 The MIT Press. All rights reserved.",
+    "description": "本书是静态分析与抽象解释领域的入门教材，系统阐述程序语义、抽象、组合式与转换式抽象解释、格与不动点、数值与非关系型抽象域、关系型抽象域、高级分析技术、实际工具使用与实现，并覆盖指针、函数、数组、字符串、动态内存、形状、并发等高级语言特性的抽象方法，以及语义性质分类和专门分析框架。",
+    "keywords": [
+      "静态分析",
+      "抽象解释",
+      "程序分析",
+      "抽象域",
+      "不动点",
+      "组合式语义",
+      "转换式语义",
+      "形状分析",
+      "类型推断"
+    ],
+    "pages": 165,
+    "cjk_chars": 131352,
+    "word_count": 137673,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/静态分析导论：抽象解释视角（坟头草译）.pdf"
+  },
   "spa": {
     "schema": 1,
     "id": "spa",
@@ -8496,6 +8594,52 @@
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
     "pdf": "out/音乐体验与技能的心理视角（坟头草译）.pdf"
+  },
+  "originsmusicality": {
+    "schema": 1,
+    "id": "originsmusicality",
+    "title": "音乐性的起源",
+    "subtitle": "",
+    "original_title": "The Origins of Musicality",
+    "authors": [
+      "Henkjan Honing"
+    ],
+    "authors_zh": [],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "The MIT Press",
+    "source_year": "2018",
+    "source_edition": "",
+    "source_isbn": [
+      "9780262037457",
+      "9780262344531"
+    ],
+    "source_doi": "",
+    "source_license": "All rights reserved",
+    "description": "本书由音乐认知学者 Henkjan Honing 编，汇集认知生物学、认知神经科学、动物认知、民族音乐学、分子遗传学、人类学、发展心理学与计算认知等领域的国际学者，系统考察音乐性的起源。全书分四部分十四章：导论提出音乐性研究议程；第二部分给出生物音乐学的四条原则、音乐起源理论的五项基本约束、听觉场景分析与音乐创造、以及音乐作为心智转化技术的立场陈述；第三部分从跨文化、跨物种与跨领域视角综述音乐与音乐性的比较研究、节拍感知的神经机制、音乐与言语加工的神经重叠以及音乐性个体差异的生物学基础；第四部分讨论音乐、语言与动物鸣唱的结构建构建模、创造力的演化根源、音乐情感诱导的行为生物学以及 Carl Stumpf 与音乐性研究开端的历史个案。",
+    "keywords": [
+      "音乐性",
+      "音乐认知",
+      "音乐起源",
+      "生物音乐学",
+      "演化生物学",
+      "比较认知",
+      "音乐神经科学",
+      "民族音乐学"
+    ],
+    "pages": 207,
+    "cjk_chars": 170620,
+    "word_count": 157774,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/音乐性的起源（坟头草译）.pdf"
   },
   "powerofmusic": {
     "schema": 1,

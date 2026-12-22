@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Amagai, S., Dooling, R. J., Shamma, S., Kidd, T. L., & Lohr, B. (1999). Detection of modulation in spectral envelopes and linear-rippled noises by budgerigars (Melopsittacus undulatus). Journal of the Acoustical Society of America, 105(3), 2029–2035. doi:10.1121/1.426736]
@@ -57,8 +59,8 @@
   #ref-entry[Hoeschele, M., Weisman, R. G., & Sturdy, C. B. (2012). Pitch chroma discrimination, generalization, and transfer tests of octave equivalence in humans. Attention, Perception, and Psychophysics, 74(8), 1742– 1760. doi:10.3758/s13414-012-0364-2]
   #ref-entry[Honing, H., ten Cate, C., Peretz, I., & Trehub, S. E. (2015). Without it no music: Cognition, biology, and evolution of musicality. Philosophical Transactions of the Royal Society B: Biological Sciences, 370(1664), 1–8. doi:10.1098/rstb.2014.0088]
   #ref-entry[Hulse, S. H., Bernard, D. J., & Braaten, R. F. (1995). Auditory discrimination of chord-based spectral structures by European starlings (Sturnus vulgaris). Journal of Experimental Psychology: General, 124(4), 409–423. doi:10.1037/0096-3445.124.4.409]
-  #ref-entry[Hulse, S. H., & Cynx, J. (1985). Relative pitch perception is constrained by absolute pitch in songbirds (Mimus, Molothrus, and Sturnus). Journal of Comparative Psychology, 99(2), 176–196. doi:10.1037//0735-7036.99.2.176]
-  #ref-entry[Hulse, S. H., & Cynx, J. (1986). Interval and contour in serial pitch perception by a passerine bird, the European starling (Sturnus vulgaris). Journal of Comparative Psychology, 100(3), 215–228. doi:10.1037//0735-7036.100.3.215]
+  #ref-entry[Hulse, S. H., & Cynx, J. (1985). Relative pitch perception is constrained by absolute pitch in songbirds (Mimus, Molothrus, and Sturnus). Journal of Comparative Psychology, 99(2), 176–196. doi:10.1037\/\/0735-7036.99.2.176]
+  #ref-entry[Hulse, S. H., & Cynx, J. (1986). Interval and contour in serial pitch perception by a passerine bird, the European starling (Sturnus vulgaris). Journal of Comparative Psychology, 100(3), 215–228. doi:10.1037\/\/0735-7036.100.3.215]
   #ref-entry[Hulse, S. H., Cynx, J., & Humpal, J. (1984). Absolute and relative pitch discrimination in serial pitch perception by birds. Journal of Experimental Psychology: General, 113(1), 38–54. doi:10.1037/0096- 3445.113.1.38]
   #ref-entry[Hulse, S. H., Humpal, J., & Cynx, J. (1984). Discrimination and generalization of rhythmic and arrhythmic sound patterns by European starlings (Sturnus vulgaris). Music Perception, 1(4), 442– 464. doi:10.2307/40285272]
   #ref-entry[Izumi, A. (2000). Japanese monkeys perceive sensory consonance of chords. Journal of the Acoustical Society of America, 108(6), 3073– 3078. doi:10.1121/1.1323461]
@@ -69,7 +71,7 @@
   #ref-entry[Lau, B. K., & Werner, L. A. (2012). Perception of missing fundamental pitch by 3- and 4-month-old human infants. Journal of the Acoustical Society of America, 132(6), 3874–3882. doi:10.1121/1.4763991]
   #ref-entry[Lohr, B., & Dooling, R. J. (1998). Detection of changes in timbre and harmonicity in complex sounds by zebra finches (Taeniopygia guttata) and budgerigars (Melopsittacus undulatus). Journal of Comparative Psychology, 112(1), 36–47. doi:10.1037/0735- 7036.112.1.36]
   #ref-entry[Macar, F., Coull, J., & Vidal, F. (2006). The supplementary motor area in motor and perceptual time processing: fMRI studies. Cognitive Processing, 7(2), 89–94. doi:10.1007/s10339-005-0025-7]
-  #ref-entry[MacDougall-Shackleton, S. A., & Hulse, S. H. (1996). Concurrent absolute and relative pitch processing by European starlings (Sturnus vulgaris). Journal of Comparative Psychology, 110(2), 139–146. doi:10.1037//0735-7036.110.2.139]
+  #ref-entry[MacDougall-Shackleton, S. A., & Hulse, S. H. (1996). Concurrent absolute and relative pitch processing by European starlings (Sturnus vulgaris). Journal of Comparative Psychology, 110(2), 139–146. doi:10.1037\/\/0735-7036.110.2.139]
   #ref-entry[McDermott, J., & Hauser, M. (2004). Are consonant intervals music to their ears? Spontaneous acoustic preferences in a nonhuman primate. Cognition, 94(2), B11–B21. doi:10.1016/j.cognition.2004.04.004]
   #ref-entry[McDermott, J., & Hauser, M. D. (2007). Nonhuman primates prefer slow tempos but dislike music overall. Cognition, 104(3), 654–668. doi:10.1016/j.cognition.2006.07.011]
   #ref-entry[Mendez, J. C., Prado, L., Mendoza, G., & Merchant, H. (2010). Temporal and spatial categorization in human and non-human primates. Frontiers in Integrative Neuroscience, 5, 1–10. doi:10.3389/fnint.2011.00050]
@@ -92,7 +94,7 @@
   #ref-entry[Papoutsoglou, S. E., Karakatsouli, N., Psarrou, A., Apostolidou, S., Papoutsoglou, E. S., Batzina, A., et al. (2015). Gilthead seabream (Sparus aurata) response to three music stimuli (Mozart—“Eine kleine Nachtmusik,” Anonymous—“Romanza,” Bach—“Violin Concerto No. 1”) and white noise under recirculating water conditions. Fish Physiology and Biochemistry, 42(1), 219–232. doi:10.1007/s10695- 014-0018-5]
   #ref-entry[Patel, A. D. (2003). Language, music, syntax and the brain. Nature Neuroscience, 6(7), 674–681. doi:10.1038/nn1082]
   #ref-entry[Patel, A. D., Iversen, J. R., Bregman, M. R., & Schulz, I. (2009a). Experimental evidence for synchronization to a musical beat in a nonhuman animal. Current Biology, 19(10), 827–830. doi:10.1016/j.cub.2009.03.038]
-  #ref-entry[Patel, A. D., Iversen, J. R., Bregman, M. R., & Schulz, I. (2009b). Studying synchronization to a musical beat in nonhuman animals. Annals of the New York Academy of Sciences, 1169, 459–469. doi:10.1111/j.1749-6632.2009.04581.x \>Porter, D., & Neuringer, A. (1984). Music discriminations by pigeons. Journal of Experimental Psychology: Animal Behavior Processes, 10(2), 138–148. doi:10.1037//0097-7403.10.2.138]
+  #ref-entry[Patel, A. D., Iversen, J. R., Bregman, M. R., & Schulz, I. (2009b). Studying synchronization to a musical beat in nonhuman animals. Annals of the New York Academy of Sciences, 1169, 459–469. doi:10.1111/j.1749-6632.2009.04581.x \>Porter, D., & Neuringer, A. (1984). Music discriminations by pigeons. Journal of Experimental Psychology: Animal Behavior Processes, 10(2), 138–148. doi:10.1037\/\/0097-7403.10.2.138]
   #ref-entry[Ralston, J. V., & Herman, L. M. (1995). Perception and generalization of frequency contours by a bottlenose dolphin (Tursiops truncatus). Journal of Comparative Psychology, 109(3), 268–277. doi:10.1037/0735-7036.109.3.268]
   #ref-entry[Reinert, J. (1965). Takt und Rhythmusunterscheidung bei Dohlen. Zeitschrift für Tierpsychologie, 22(6), 623–671. doi:10.1111/j.1439- 0310.1965.tb01683.x]
   #ref-entry[Repp, B. H. (2005). Sensorimotor synchronization: A review of the tapping literature. Psychonomic Bulletin and Review, 12(6), 969–992. doi:10.3758/bf03206433]

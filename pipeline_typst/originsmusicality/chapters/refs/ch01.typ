@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Blacking, J. (1973). How musical is man? The Jessie and John Danz Lectures. Seattle: University of Washington Press.]
@@ -5,7 +7,7 @@
   #ref-entry[Bregman, M. R., Patel, A. D., & Gentner, T. Q. (2016). Songbirds use spectral shape, not pitch, for sound pattern recognition. Proceedings of the National Academy of Sciences of the United States of America, 113(6), 1666–1671. doi:10.1073/pnas.1515380113]
   #ref-entry[Brown, S. (2000). The “musilanguage” model of music evolution. In N. Wallin, S. Brown, & B. Merker (Eds.), The origins of music (pp. 271– 300). Cambridge, MA: MIT Press.]
   #ref-entry[Brown, S., & Jordania, J. (2011). Universals in the world’s musics. Psychology of Music, 41(2), 229–248. doi:10.1177/0305735611425896]
-  #ref-entry[Brown, S., Savage, P. E., Ko, A. M.-S., Stoneking, M., Ko, Y.-C., Loo, J.- H.,& Trejaut, J. A. (2014). Correlations in the population structure of music, genes and language. Proceedings of the Royal Society of London B: Biological Sciences, 281(1774): 20132072. http://doi.org/http://dx.doi.org/10.1098/rspb.2013.2072]
+  #ref-entry[Brown, S., Savage, P. E., Ko, A. M.-S., Stoneking, M., Ko, Y.-C., Loo, J.- H.,& Trejaut, J. A. (2014). Correlations in the population structure of music, genes and language. Proceedings of the Royal Society of London B: Biological Sciences, 281(1774): 20132072. http:\/\/doi.org/http:\/\/dx.doi.org/10.1098/rspb.2013.2072]
   #ref-entry[Call, J., & Tomasello, M. (2008). Does the chimpanzee have a theory of mind? Thirty years later. Trends in Cognitive Sciences, 12(5), 187–192. doi:10.1016/j.tics.2008.02.010]
   #ref-entry[Conard, N. J., Malina, M., & Münzel, S. C. (2009). New flutes document the earliest musical tradition in southwestern Germany. Nature, 460(7256), 737–740. doi:10.1038/nature08169]
   #ref-entry[Cross, I. (2007). Music and cognitive evolution. In R. I. M. Dunbar & L. Barrett (Eds.), Oxford handbook of evolutionary psychology (pp. 649–667). Oxford: Oxford University Press.]
@@ -15,7 +17,7 @@
   #ref-entry[de Waal, F. B. M., & Ferrari, P. F. (2012). The primate mind. Cambridge, MA: Harvard University Press.]
   #ref-entry[Deutsch, D. (2013). The psychology of music (3rd ed.). London: Academic Press. doi:10.1016/B978-0-12-381460-9.00007-9]
   #ref-entry[Dissanayake, E. (2008). If music is the food of love, what about survival and reproductive success? Musicae Scientiae \[Special issue\], 12(1), 169–195.]
-  #ref-entry[Doolittle, E. L., Gingras, B., Endres, D. M., & Fitch, W. T. (2014). Overtone-based pitch selection in hermit thrush song: Unexpected convergence with scale construction in human music. Proceedings of the National Academy of Sciences, 11(46), 1–6. http://doi.org/ 10.1073/pnas.1406023111]
+  #ref-entry[Doolittle, E. L., Gingras, B., Endres, D. M., & Fitch, W. T. (2014). Overtone-based pitch selection in hermit thrush song: Unexpected convergence with scale construction in human music. Proceedings of the National Academy of Sciences, 11(46), 1–6. http:\/\/doi.org/ 10.1073/pnas.1406023111]
   #ref-entry[Dunbar, R. I. M. (2010). The social role of touch in humans and primates: Behavioural function and neurobiological mechanisms. Neuroscience and Biobehavioral Reviews, 34(2), 260–268. doi:10.1016/j.neubiorev.2008.07.001]
   #ref-entry[Dunbar, R. I. M. (2012). On the evolutionary function of song and dance. In N. Bannan (Ed.), Music, language, and human evolution (pp. 201–214). Oxford: Oxford University Press.]
   #ref-entry[Fitch, W. T. (2006). The biology and evolution of music: A comparative perspective. Cognition, 100(1), 173–215. doi:10.1016/j.cognition.2005.11.009]

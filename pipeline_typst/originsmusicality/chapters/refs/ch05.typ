@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Balaban, E. (2006). Cognitive developmental biology: History, process, and fortune’s wheel. Cognition, 101(2), 298–332. doi:10.1016/j.cognition.2006.04.006]
@@ -65,7 +67,7 @@
   #ref-entry[Tomlinson, G. (2015). A million years of music: The emergence of human modernity. Cambridge, MA: MIT Press.]
   #ref-entry[Trainor, L. J. (2015). The origins of music in auditory scene analysis and the roles of evolution and culture in musical creation. Philosophical Transactions of the Royal Society of London B: Biological Sciences, 370(1664), 1–14. doi:10.1098/rstb.2014.0089]
   #ref-entry[Trainor, L. J., & Cirelli, L. (2015). Rhythm and interpersonal synchrony in early social development. Annals of the New York Academy of Sciences, 1337, 45–52. doi:10.1111/nyas.12649]
-  #ref-entry[Trehub, S. E. (2003). The developmental origins of musicality. Nature Neuroscience, 6(7), 669–673. van der Schyff, D. (2013). Music, culture and the evolution of the human mind: Looking beyond dichotomies. Hellenic Journal of Music, Education and Culture, 4, http://hejmec.eu/journal/index.php/HeJMEC/article/viewFile/40/37.]
+  #ref-entry[Trehub, S. E. (2003). The developmental origins of musicality. Nature Neuroscience, 6(7), 669–673. van der Schyff, D. (2013). Music, culture and the evolution of the human mind: Looking beyond dichotomies. Hellenic Journal of Music, Education and Culture, 4, http:\/\/hejmec.eu/journal/index.php/HeJMEC/article/viewFile/40/37.]
   #ref-entry[Wilson, E. O. (2012). The social conquest of earth. New York: Norton.]
   #ref-entry[Wrangham, R. (2009). Catching fire: How cooking made us human. New York: Basic Books.]
   #ref-entry[Yuan, J., Rosenberg, J. R., & Patel, A. D. (2016). An empirical study of dogs howling to music. In T. Zanto (Ed.), Proceedings of the 14th International Conference on Music Perception and Cognition (pp. 557–560). Adelaide: Causal Productions.]

@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Abraham, O. (1923). Tonometrische Untersuchungen an einem deutschen Volkslied \[Tonometric investigations of a German folk song\]. Psychologische Forschung: Zeitschrift für Psychologie und ihre Grenzwissenschaften, 4(1), 1–22. doi:10.1007/bf00410630.]
@@ -9,7 +11,7 @@
   #ref-entry[Brown, S., Merker, B., & Wallin, N. L. (2000). An introduction to evolutionary musicology. In N. L. Wallin, B. Merker, & S. Brown (Eds.), The origins of music (pp. 3–24). Cambridge, MA: MIT Press.]
   #ref-entry[Bücher, K. (1899). Arbeit und Rhythmus \[Labor and rhythm\]. Leipzig: Teubner. de la Motte-Haber, H. (2012). Carl Stumpf: Impulses towards a cognitive theory of musical evolution (D. Trippett, Trans.). In D. Trippett (Ed.), Carl Stumpf: The origins of music (pp. 3–16). Oxford: Oxford University Press.]
   #ref-entry[Fechner, G. Th. (1860). Elemente der Psychophysik. Leipzig: Breitkopf und Härtel.]
-  #ref-entry[Fisette, D. (2015). Carl Stumpf. In E. N. Zalta (Ed.), The Stanford Encyclopedia of Philosophy. http://plato.stanford.edu/archives/spr2015/entries/stumpf/.]
+  #ref-entry[Fisette, D. (2015). Carl Stumpf. In E. N. Zalta (Ed.), The Stanford Encyclopedia of Philosophy. http:\/\/plato.stanford.edu/archives/spr2015/entries/stumpf/.]
   #ref-entry[Fitzner, F. (2014). Die zergliederte Einheit: Aufschreibesystem und gestalt-theoretischer Anspruch bei Carl Stumpf und Erich M. von Hornbostel \[The dissected unity: Discoursive networks and gestalt theoretical claims in Carl Stumpf and Erich M. von Hornbostel\]. In E. Aschermann & M. Kaiser-el-Safti (Eds.), Gestalt und Gestaltung in interdisziplinärer Perspektive (pp. 191–203). Frankfurt: Lang.]
   #ref-entry[Gembris, H. (1998). Grundlagen musikalischer Begabung und Entwicklung. Augsburg: Wißner.]
   #ref-entry[Gurney, E. (1880). The power of sound. London: Smith, Elder & Co.]
@@ -74,7 +76,7 @@
   #ref-entry[Wallin, N. L., Merker, B., & Brown, S. (Eds.). (2000). The origins of music. Cambridge, MA: MIT Press.]
   #ref-entry[Weber, E. H. (1835). Ueber den Tastsinn \[On the sense of touch\]. Archiv für Anatomie, Physiologie und wissenschaftliche Medicin, 1, 152–159.]
   #ref-entry[Weber, E. H. (1846). Tastsinn und Gemeingefühl \[Touch and sensorium commune\]. In R. Wagner (Ed.), Handwörterbuch der Physiologie mit Rücksicht auf physiologische Pathologie \[Encyclopedia of physiology with consideration of physiological pathology\] (Vol. 3, Pt. 2, pp. 481–588). Braunschweig: Vieweg.]
-  #ref-entry[Wertheimer, M. (1909). Musik der Wedda \[Music of the Vedda people\]. Sammelbände der Internationalen Musikgesellschaft, 11, 300–309. World Health Organization. (2016). International statistical classification of diseases and related health problems (10th ed.). http://apps.who.int/classifications/icd10/browse/2016/en\#/R48.8.]
+  #ref-entry[Wertheimer, M. (1909). Musik der Wedda \[Music of the Vedda people\]. Sammelbände der Internationalen Musikgesellschaft, 11, 300–309. World Health Organization. (2016). International statistical classification of diseases and related health problems (10th ed.). http:\/\/apps.who.int/classifications/icd10/browse/2016/en\#/R48.8.]
   #ref-entry[Wundt, W. (1908). Völkerpsychologie: Eine Untersuchung der Entwicklungsgesetze von Sprache, Mythus und Sitte \[Völkerpsychologie: An investigation of the developmental laws of language, myth and custom\], Vol. 3: Die Kunst \[Art\] (2nd rev. ed.). Leipzig: Engelmann.]
   #ref-entry[Zatorre, R. (2005). Music, the food of neuroscience? Nature, 434, 312– 315. doi:10.1038/434312a]
   #ref-entry[Ziegler, S. (2006). Die Wachszylinder des Berliner Phonogramm- Archivs \[The wax cylinders of the Berlin Phonogram Archive\]. Berlin: Ethnologisches Museum, Staatliche Museen zu Berlin—Preußischer Kulturbesitz.]

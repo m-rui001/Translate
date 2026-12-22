@@ -1,3 +1,5 @@
+#import "../../template.typ": *
+
 #refs-heading()
 #refs-list[
   #ref-entry[Abler, W. L. (1989). On the particulate principle of self-diversifying systems. Journal of Social and Biological Structures, 12(1), 1–13. doi:10.1016/0140-1750(89)90015-8]

@@ -33,7 +33,7 @@
   ]
 }
 #let part-heading(num, title) = {
-  heading(level: 1, numbering: none, outlined: true, bookmarked: true)[第#num部分　#title]
+  heading(level: 1, numbering: none, outlined: true, bookmarked: true)[第#(num)部分　#title]
 }
 #let sec(title) = {
   heading(level: 2, outlined: false, bookmarked: true)[#title]
@@ -98,7 +98,8 @@
 #let cetz-draw(body, width: 82%, max-scale: 1.5) = {
   layout(size => {
     let natural = measure(body)
-    let factor = calc.min(max-scale, size.width * width / natural.width) * 100%
+    let nw = natural.width
+    let factor = if nw <= 0pt { 100% } else { calc.min(max-scale, size.width * width / nw) * 100% }
     align(center, scale(x: factor, y: factor, reflow: true, body))
   })
 }
@@ -204,7 +205,7 @@
       columns: (auto, 1fr),
       column-gutter: 0.5em,
       align: (left + top, left + top),
-      [#set text(size: 9.1pt)[#num]],
+      [#text(size: 9.1pt)[#num]],
       [#set text(size: 9.1pt); #body],
     )
   ]

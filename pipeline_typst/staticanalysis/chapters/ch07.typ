@@ -12,7 +12,7 @@
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[本章结构] 我们遵循前几章阐述的方法论:先定义语义,再固定抽象,最后从语义与抽象导出分析。7.1 节定义程序的表示,回顾具体语义,并展示它与具体解释器实现的关系。7.2 节描述表示抽象值的各种数据结构及其基本操作的实现。7.3 节聚焦于表达式与条件的静态分析实现。最后两节描述前面深入研究过的两类分析:7.4 节讨论基于组合式语义的静态分析器(如第 3 章所示),7.5 节描述基于转换式语义的静态分析器(如第 4 章所示)。
 
-== 具体语义与具体解释器
+== 7.1　具体语义与具体解释器
 
 设计分析的第一步是定义程序的语法及其语义。本节覆盖这一阶段。
 
@@ -25,15 +25,15 @@
 #figc("7.1", [程序语法。(a) 文法;(b) OCaml 数据类型。], width: 88%, [
 #codeblock[
 #codeblock[
-#raw(block: true, lang: "text", ```
+```text
 (* (a) Grammar of programs *)
 e ::= c | x | e0 + e1 | e0 - e1 | e0 * e1 ...
 b ::= e0 <= e1 | e0 >= e1 ...
 c ::= skip | (x := e) | (x := input) | if b then c0 else c1
     | while b do c | c0; c1
-```)
+```
 #v(0.3em)
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* (b) OCaml data types *)
 type const = int
 type var = int
@@ -50,7 +50,7 @@ type command =
   | Cseq of command * command
 type label = int
 type com = label * command
-```)
+```
 ]]])
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[内存状态(或内存)的表示] 现在我们看到,具体语义与解释器惊人地接近——解释器读入抽象语法树和初始内存状态,并从该内存状态开始执行程序求值。
@@ -64,7 +64,7 @@ type com = label * command
 
 #figc("7.2", [内存状态与状态的类型定义。], width: 72%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 type mem = const array
 
 let read x m = m.(x)
@@ -75,7 +75,7 @@ let write x v m =
   m'
 
 type state = label * mem
-```)
+```
 ]])
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[表达式的语义] 图 7.3(a) 回顾了第 3 章定义的表达式语义,图 7.3(b) 给出了这一求值算法的实现。为清晰起见,我们在定义上方的注释中给出函数 `sem_expr` 的类型。该求值函数输入表达式和内存,返回表达式在该内存中的值。它像语义一样对表达式语法递归定义。它借助函数 `binop` 对任意一对值计算任意二元算子的应用结果,方式与 $f_dot$ 相同(该函数很简单,故省略)。注意,这个解释器遵循的结构与表达式语义完全一致。
@@ -84,14 +84,14 @@ type state = label * mem
 
 #figc("7.3", [表达式求值。(a) 语义;(b) 解释器。], width: 78%, [
 #codeblock[
-#raw(block: true, lang: "text", ```
+```text
 (a) Semantics of expressions
 [[c]]_M = { (c, m) ; m | ... }      (c, m) => m'
 [[x]]_M = { (x, m) ; m | ... }      (x, m) => M(x)
 [[e0 (+) e1]]_M = ...
-```)
+```
 #v(0.25em)
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* sem_expr : expr -> mem -> const *)
 let rec sem_expr e m =
   match e with
@@ -99,22 +99,22 @@ let rec sem_expr e m =
   | Evar x -> read x m
   | Ebop (b, e0, e1) ->
       binop b (sem_expr e0 m) (sem_expr e1 m)
-```)
+```
 ]])
 
 #figc("7.4", [布尔表达式求值。(a) 语义;(b) 解释器。], width: 78%, [
 #codeblock[
-#raw(block: true, lang: "text", ```
+```text
 (a) Semantics of Boolean expressions
 [[e0 = e1]]_M = ...
 [[x <= n]]_M = ...
-```)
+```
 #v(0.25em)
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* sem_cond : cond -> mem -> bool *)
 let sem_cond (r, x, n) m =
   relop r (read x m) n
-```)
+```
 ]])
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[命令的组合式语义] 图 7.5(a) 回顾命令语义的定义。由于它作用于内存状态的集合,该语义的形式与表达式和条件的语义略有不同。因此,对应的解释器与命令语义不同,因为它只模拟程序的一次运行。
@@ -123,7 +123,7 @@ let sem_cond (r, x, n) m =
 
 #figc("7.5", [命令求值。(a) 语义;(b) 解释器。], width: 88%, [
 #codeblock[
-#raw(block: true, lang: "text", ```
+```text
 (a) Compositional semantics of commands
 [[skip]]_M = M
 [[c0; c1]]_M = [[c1]]_M o [[c0]]_M
@@ -131,9 +131,9 @@ let sem_cond (r, x, n) m =
 [[x := input]]_M = ...
 [[if b then c0 else c1]]_M = ...
 [[while b do c]]_M = lfp(...)
-```)
+```
 #v(0.25em)
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* eval_com : command -> mem -> mem *)
 let rec eval_com c m =
   match c with
@@ -145,7 +145,7 @@ let rec eval_com c m =
       if sem_cond b m then eval_com c0 m else eval_com c1 m
   | Cwhile (b, c) ->
       if sem_cond b m then eval_com c (eval_com (Cwhile (b, c)) m) else m
-```)
+```
 ]])
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[命令的转换式语义] 我们也可以为第 4 章使用的转换关系提供实现,它表达程序如何从一步状态转移到下一个状态。下文用数据类型 `prog` 表示程序。为了在程序中导航,我们假定已定义如下两个函数:
@@ -157,7 +157,7 @@ let rec eval_com c m =
 
 #figc("7.6", [单步转换。], width: 88%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* step : prog -> state -> state *)
 let step p (l, m) =
   let (_, c) = find p l in
@@ -171,34 +171,34 @@ let step p (l, m) =
       if sem_cond b m then (first c0, m) else (first c1, m)
   | Cwhile (b, c) ->
       if sem_cond b m then (first c, m) else (lnext, m)
-```)
+```
 ]])
 
 在每个情况中,我们注意到其定义遵循与图 7.5 的组合式语义相同的结构。例如对于赋值命令,它也先求值表达式并执行写操作,然后返回得到的内存状态以及下一条要执行的语句对应的标号。对于输入语句,该函数假定从预言机读入一个值,从而计算单次执行。从这一角度看,它与图 7.5 的定义相似。
 
 对该函数的调用求值对应于程序执行的单步(注意对于循环命令它不执行任何迭代)。要计算完整执行,只需反复调用该函数 `step`。
 
-== 抽象域的实现
+== 7.2　抽象域的实现
 
-正如第 3 章所指出的,通常最好将抽象的设计与抽象解释器本身的设计分开。本章遵循同样的方法;因此,本节聚焦于抽象域的实现、表示抽象元素的数据结构,以及它们的基本操作(bottom 与 top 常量、抽象包含测试、抽象并、拓宽、标量操作、条件测试等)。
+正如第 3 章所指出的,通常最好将抽象的设计与抽象解释器本身的设计分开。本章遵循同样的方法;因此,本节聚焦于抽象域的实现、表示抽象元素的数据结构,以及它们的基本操作(bot 与 top 常量、抽象包含测试、抽象并、拓宽、标量操作、条件测试等)。
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[数据类型] 首先需要确定非关系型抽象的表示。在这一段中,我们假定使用例 3.6(图 3.5(b))定义的基于符号的值抽象域。本节末尾将讨论其他非关系型抽象域。
 
-抽象元素的类型见图 7.7。类型 `val_abs` 描述值抽象域的元素,它是一个和类型,包含四个构造器,分别对应每个抽象元素 $bottom, top, [>= 0], [<= 0]$。类型 `nr_abs` 描述非关系型抽象域的元素,用数组表示函数(因此它与具体解释器使用的类型 `mem` 非常相似;此外我们假定它支持相同的 `read` 和 `write` 操作,以访问或修改与变量相关的抽象值)。
+抽象元素的类型见图 7.7。类型 `val_abs` 描述值抽象域的元素,它是一个和类型,包含四个构造器,分别对应每个抽象元素 $bot, top, [>= 0], [<= 0]$。类型 `nr_abs` 描述非关系型抽象域的元素,用数组表示函数(因此它与具体解释器使用的类型 `mem` 非常相似;此外我们假定它支持相同的 `read` 和 `write` 操作,以访问或修改与变量相关的抽象值)。
 
 #figc("7.7", [非关系型抽象机器表示。], width: 68%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 type val_abs = Abot | Atop | Apos | Aneg
 type nr_abs = val_abs array
-```)
+```
 ]])
 
-#text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[值抽象域上的操作] 图 7.8 展示了值抽象域操作的源代码。其中包括:决定抽象序关系对一对抽象元素是否成立的函数 `val_incl`;实现 $phi_V$ 操作、把常量映射到其抽象过近似元素的函数 `val_cst`(在常量抽象的情形下它正好是最佳抽象函数);过近似条件测试效应的函数 `val_sat`;过近似具体并的函数 `val_ajoin`;以及为语言中每个算子 $dot$ 实现相应计算的函数 `val_binop`(未完整展示)。函数 `val_sat` 输入一个抽象值,按由比较算子和常量表达的条件对其进行细化;例如 `val_sat Csup 8 Atop` 返回 `Apos`,因为所有大于 8 的数都是正数。这些函数的结构都非常直接。函数 `val_binop`、`val_sat` 和 `val_join` 通过情况分析定义,正如它们所实现的数学函数一样。此外,常量 `val_top` 是 top 抽象值,它过近似任意标量集合;最后,常量 `val_bot` 定义 bottom 元素。注意该格的高度有限,因此 `val_join` 不仅可作为抽象并算子,还可作为拓宽使用(如 3.3.3 节所示)。
+#text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[值抽象域上的操作] 图 7.8 展示了值抽象域操作的源代码。其中包括:决定抽象序关系对一对抽象元素是否成立的函数 `val_incl`;实现 $phi_V$ 操作、把常量映射到其抽象过近似元素的函数 `val_cst`(在常量抽象的情形下它正好是最佳抽象函数);过近似条件测试效应的函数 `val_sat`;过近似具体并的函数 `val_ajoin`;以及为语言中每个算子 $dot$ 实现相应计算的函数 `val_binop`(未完整展示)。函数 `val_sat` 输入一个抽象值,按由比较算子和常量表达的条件对其进行细化;例如 `val_sat Csup 8 Atop` 返回 `Apos`,因为所有大于 8 的数都是正数。这些函数的结构都非常直接。函数 `val_binop`、`val_sat` 和 `val_join` 通过情况分析定义,正如它们所实现的数学函数一样。此外,常量 `val_top` 是 top 抽象值,它过近似任意标量集合;最后,常量 `val_bot` 定义 bot 元素。注意该格的高度有限,因此 `val_join` 不仅可作为抽象并算子,还可作为拓宽使用(如 3.3.3 节所示)。
 
 #figc("7.8", [值抽象上的操作实现。], width: 86%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 type val_abs = Abot | Atop | Apos | Aneg
 let val_bot = Abot
 let val_top = Atop
@@ -221,14 +221,14 @@ let val_binop o v0 v1 =
   | Badd, Atop, _ | Badd, _, Atop -> Atop
   | Badd, Acst i0, Acst i1 -> Acst (i0 + i1)
   | ...
-```)
+```
 ]])
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[非关系型抽象域上的操作] 图 7.9 展示了非关系型抽象元素上操作的实现。函数 `nr_is_le` 通过检查每个变量上的包含关系来决定抽象序关系,因此它归结为对抽象环境的迭代。函数 `nr_join` 计算存储集合之并的过近似,同样逐分量进行。函数 `nr_is_bot` 检查抽象元素是否精确描述空的内存状态集合。最后,函数 `nr_bot` 输入一个抽象元素,返回在同一组变量上描述空存储集合的元素。注意这些函数只是使用了值抽象域上的操作。
 
 #figc("7.9", [非关系型抽象上的操作实现。], width: 86%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* nr_bot : nr_abs -> nr_abs *)
 let nr_bot aenv = Array.map (fun _ -> Abot) aenv
 (* nr_is_bot : nr_abs -> bool *)
@@ -246,20 +246,20 @@ let nr_join aenv0 aenv1 =
   Array.mapi
     (fun x a0 -> val_join a0 (read x aenv1))
     aenv0
-```)
+```
 ]])
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[使用另一个非关系型抽象域] 图 7.7、7.8、7.9 给出的抽象域实现看起来紧凑而平凡,但它对应一个非常简单的抽象域。实际的静态分析很可能需要表达力强得多的抽象域。如前一段所述,对于基于不同值抽象的非关系型域,我们只需复用图 7.9 的代码,并把符号格(包括图 7.7 的类型 `val_abs` 和图 7.9 所示操作)的实现替换为新的(也更现实的)值抽象域实现。为了说明这一点,我们考虑值抽象域的一个替代实现,它基于常量抽象。该值抽象基于以下抽象元素:
 
-- $bottom$,表示没有值(与通常一样);
+- $bot$,表示没有值(与通常一样);
 - 形如 $[n]_C$ 的抽象元素,对所有标量 $n$——元素 $[n]_C$ 只表示标量值 $n$;
 - $top$,表示任意值集合。
 
-值抽象域的这一实现见图 7.10。抽象元素表示的数据类型归结为一个简单和类型,有三个构造器,分别对应 $bottom$、形如 $[n]_C$ 的元素和 $top$。各操作紧随这一定义,其代码也相当直接。
+值抽象域的这一实现见图 7.10。抽象元素表示的数据类型归结为一个简单和类型,有三个构造器,分别对应 $bot$、形如 $[n]_C$ 的元素和 $top$。各操作紧随这一定义,其代码也相当直接。
 
 #figc("7.10", [值抽象的替代实现:常量。], width: 86%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 type val_cst = Abot | Acst of int | Atop
 let val_bot = Abot
 let val_top = Atop
@@ -282,12 +282,12 @@ let val_binop o v0 v1 =
   | Badd, Atop, _ | Badd, _, Atop -> Atop
   | Badd, Acst i0, Acst i1 -> Acst (i0 + i1)
   | ...
-```)
+```
 ]])
 
 实现更复杂的非关系型域(例如区间)会遵循同样的原则。显然,当值域有无限链时需要一个单独的拓宽算子。使用关系型抽象域则需要更根本的改动,因为类型 `nr_abs` 不再复用,图 7.9 的所有函数都需要替换为实现完全不同算法的代码。本书不讨论这一主题,读者可参考 APRON 库 [63] 以了解关系型抽象域的接口。
 
-== 表达式与条件的静态分析
+== 7.3　表达式与条件的静态分析
 
 现在我们假定标量抽象域的实现已可用,并遵循 7.2 节所示结构。本节实现标量表达式和布尔条件的静态分析函数。事实上,这些函数既对基于组合式语义的分析(第 3 章)有用,也对基于转换式语义的分析(第 4 章)有用。
 
@@ -301,14 +301,14 @@ let val_binop o v0 v1 =
 
 #figc("7.11", [标量表达式的静态分析。(a) 定义;(b) 实现。], width: 84%, [
 #codeblock[
-#raw(block: true, lang: "text", ```
+```text
 (a) Static analysis of expressions
-[[c]]^# = lambda M^#. ...
-[[x]]^# = lambda M^#. M^#(x)
-[[e0 (+) e1]]^# = lambda M^#. [[e0]]^#(M^#) (+) [[e1]]^#(M^#)
-```)
+[[c]]^\# = lambda M^\#. ...
+[[x]]^\# = lambda M^\#. M^\#(x)
+[[e0 (+) e1]]^\# = lambda M^\#. [[e0]]^\#(M^\#) (+) [[e1]]^\#(M^\#)
+```
 #v(0.25em)
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* ai_expr : expr -> nr_abs -> val_abs *)
 let rec ai_expr e aenv =
   match e with
@@ -316,14 +316,14 @@ let rec ai_expr e aenv =
   | Evar x -> read x aenv
   | Ebop (b, e0, e1) ->
       val_binop b (ai_expr e0 aenv) (ai_expr e1 aenv)
-```)
+```
 ]])
 
-#text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[条件测试的分析] 正如 3.3 节和 4.4.4 节所指出的,条件测试 $B$ 的分析由函数 $cal(F)_B$ 或 $"filter"_B$ 的抽象解释构成,它根据状态是否满足 $B$ 将其过滤。如 5.5.1 节所指出,它可以被视为对布尔表达式标准语义(图 7.4 回顾)的后向分析,并用从条件导出的信息来丰富抽象状态。因此,它的结构与 `ai_expr` 不同。图 7.12 中的函数 `ai_cond` 应用 7.2 节定义的函数 `val_sat`,计算满足条件 $B$ 的值的可靠过近似。若条件不可行则返回抽象状态 $bottom$,否则返回细化后的抽象状态。
+#text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[条件测试的分析] 正如 3.3 节和 4.4.4 节所指出的,条件测试 $B$ 的分析由函数 $cal(F)_B$ 或 $"filter"_B$ 的抽象解释构成,它根据状态是否满足 $B$ 将其过滤。如 5.5.1 节所指出,它可以被视为对布尔表达式标准语义(图 7.4 回顾)的后向分析,并用从条件导出的信息来丰富抽象状态。因此,它的结构与 `ai_expr` 不同。图 7.12 中的函数 `ai_cond` 应用 7.2 节定义的函数 `val_sat`,计算满足条件 $B$ 的值的可靠过近似。若条件不可行则返回抽象状态 $bot$,否则返回细化后的抽象状态。
 
 #figc("7.12", [条件测试的静态分析代码。], width: 76%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* ai_cond : cond -> nr_abs -> nr_abs *)
 let ai_cond (o, x, n) aenv =
   let v = read x aenv in
@@ -333,16 +333,16 @@ let cneg (o, x, n) = (* negate comparison *)
   match o with
   | Cinfeq -> (Csup, x, n)
   | Csup -> (Cinfeq, x, n)
-```)
+```
 ]])
 
-== 基于组合式语义的静态分析
+== 7.4　基于组合式语义的静态分析
 
 至此,我们已经实现了与抽象域相关的操作,以及分析表达式和条件的函数。基于这些,现在构造一个静态分析器:它输入程序和抽象前置条件(对于完整程序的开头通常定义为 $top$,表示该点没有可用信息),计算过近似所有程序行为的抽象后置条件。该分析实现 3.3 节的定义。
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[命令的分析] 命令的抽象语义由一个函数组成,它输入抽象前置条件并返回过近似的抽象后置条件。在 3.3 节中它通过对语法的归纳定义。图 7.13(a) 回顾了该定义。函数 `ai_com` 的直接实现见图 7.13(b),也通过对语法的归纳进行。让我们更具体地讨论几种命令的情况。
 
-当输入抽象元素表示空的内存状态集合时,分析立即返回 bottom 元素。
+当输入抽象元素表示空的内存状态集合时,分析立即返回 bot 元素。
 
 序列的分析归结为各子命令分析的复合,正如具体语义复合各子命令的语义一样。与具体语义一样,赋值命令的分析求值表达式并把结果写入变量对应的位置。与具体语义的唯一区别在于,表达式的求值发生在值抽象域中(使用 `ai_expr`),而不是在机器整数集合上。
 
@@ -350,19 +350,19 @@ let cneg (o, x, n) = (* negate comparison *)
 
 #figc("7.13", [程序的抽象解释。(a) 抽象语义;(b) 抽象解释器代码。], width: 90%, [
 #codeblock[
-#raw(block: true, lang: "text", ```
+```text
 (a) Abstract semantics of commands
-[[skip]]^#(M^#) = M^#
-[[c0; c1]]^#(M^#) = [[c1]]^#([[c0]]^#(M^#))
-[[x := e]]^#(M^#) = M^#[x |-> [[e]]^#(M^#)]
-[[x := input]]^#(M^#) = M^#[x |-> top]
-[[if b then c0 else c1]]^#(M^#) =
-    [[c0]]^#(F_b^#(M^#)) join^# [[c1]]^#(F_{not b}^#(M^#))
-[[while b do c]]^#(M^#) =
-    F_{not b}^#(lfp([[c]]^# o F_b^#, M^#))
-```)
+[[skip]]^\#(M^\#) = M^\#
+[[c0; c1]]^\#(M^\#) = [[c1]]^\#([[c0]]^\#(M^\#))
+[[x := e]]^\#(M^\#) = M^\#[x |-> [[e]]^\#(M^\#)]
+[[x := input]]^\#(M^\#) = M^\#[x |-> top]
+[[if b then c0 else c1]]^\#(M^\#) =
+    [[c0]]^\#(F_b^\#(M^\#)) join^\# [[c1]]^\#(F_{not b}^\#(M^\#))
+[[while b do c]]^\#(M^\#) =
+    F_{not b}^\#(lfp([[c]]^\# o F_b^\#, M^\#))
+```
 #v(0.25em)
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* postlfp : (nr_abs -> nr_abs) -> nr_abs -> nr_abs *)
 let rec postlfp f a =
   let anext = f a in
@@ -384,7 +384,7 @@ let rec ai_com (l, c) aenv =
     | Cwhile (b, c) ->
         let f_loop = fun a -> ai_com c (ai_cond b a) in
         ai_cond (cneg b) (postlfp f_loop aenv)
-```)
+```
 ]])
 
 循环命令的情况更复杂也更有趣。循环的分析需要计算一串抽象迭代序列,直到收敛(3.3.3 节)。为实现这一点,我们定义高阶函数 `postlfp`:它输入函数 $f$ 和抽象元素 $a$,检查 $(f a)$ 按抽象序是否小于 $a$;若是则终止;否则计算抽象并并递归调用自身以再计算一个迭代。循环的分析随后简单地使用这个函数:以函数 `f_loop` 作为参数调用它,该函数描述循环一次迭代的分析,包括条件测试的分析(要留在循环中条件应求值为真)和循环体的分析。当迭代返回循环头不变量时,对循环退出再次应用条件测试的分析(此时条件应求值为假)。
@@ -395,22 +395,22 @@ let rec ai_com (l, c) aenv =
 
 如 3.3 节所述,这个静态分析函数很容易插桩,以同时累积任意程序点上可达状态的抽象。这一修改需要一个把标号映射到局部抽象状态的全局表,并支持两个函数:
 
-- `storage_find : label -> nr_abs`(取回给定标号处记录的——可能为 bottom 的——抽象状态);
+- `storage_find : label -> nr_abs`(取回给定标号处记录的——可能为 bot 的——抽象状态);
 - `storage_add : label -> nr_abs -> unit`(更新给定标号处的抽象状态)。
 
 于是,累积任意程序点上可达抽象状态只需在函数 `ai_com` 开头加一行:把参数 `aenv` 与之前关联到全局表中 $l$ 的元素做并:
 
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 storage_add l (nr_join aenv (storage_find l))
-```)
+```
 ]
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[优化抽象状态的表示] 到目前为止,我们有意识地选择了一种代码更简单但效率较低的表示。选择高效的数据结构对于实现高效的静态分析算法至关重要。
 
-首先,抽象状态可以表示为聚合积(例 5.5)。目前我们让 bottom 抽象状态表示为 `val_bot` 元素的数组,这使得检测 bottom 很低效。相比之下,聚合积表示建议用和类型描述 `nr_abs`,一个情况表示 bottom 抽象状态,另一个情况表示非 bottom 抽象状态。
+首先,抽象状态可以表示为聚合积(例 5.5)。目前我们让 bot 抽象状态表示为 `val_bot` 元素的数组,这使得检测 bot 很低效。相比之下,聚合积表示建议用和类型描述 `nr_abs`,一个情况表示 bot 抽象状态,另一个情况表示非 bot 抽象状态。
 
-其次,对非 bottom 抽象状态使用数组结构会在 `write` 中造成低效的复制。实际的静态分析器会使用更高效的数据结构,例如持久化结构,来减轻这种复制的需要。
+其次,对非 bot 抽象状态使用数组结构会在 `write` 中造成低效的复制。实际的静态分析器会使用更高效的数据结构,例如持久化结构,来减轻这种复制的需要。
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[改进分析] 在第 5 章中我们展示了几项高级静态分析技术。其中许多可以应用到本节展示的静态分析器,而不会给代码增加太多复杂度。
 
@@ -423,7 +423,7 @@ storage_add l (nr_join aenv (storage_find l))
 5.2 节介绍了几种循环分析技术,如循环展开、延迟拓宽和递减迭代。它们都可以在函数 `postlfp` 和 `ai_com` 内部实现。例如,下面的 `postlfp` 函数会把所有循环展开两次:
 
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 let rec postlfp f a =
   let rec loop n a =
     if n = 0 then a
@@ -433,12 +433,12 @@ let rec postlfp f a =
       else loop (n - 1) (nr_join a anext)
   in
   loop 2 a
-```)
+```
 ]
 
 该函数使用累加器分别对展开的迭代和未展开的迭代求并,除此之外,它的行为与最初的 `postlfp` 版本完全相同。
 
-== 基于转换式语义的静态分析
+== 7.5　基于转换式语义的静态分析
 
 现在给出第二个版本分析的实现,它依赖第 4 章的转换式框架。
 
@@ -460,7 +460,7 @@ let rec postlfp f a =
 
 #figc("7.14", [转换关系的抽象。], width: 88%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* ai_step : com -> label -> nr_abs
  *        -> (label * nr_abs) list *)
 let rec ai_step (l, c) lnext aenv =
@@ -477,7 +477,7 @@ let rec ai_step (l, c) lnext aenv =
   | Cwhile (b, c) ->
       [ (fst c, ai_cond b aenv);
         (lnext, ai_cond (cneg b) aenv) ]
-```)
+```
 ]])
 
 #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")[全局迭代函数] 为在抽象中计算任意长步序列的效应,需要对函数 `ai_step` 进行迭代。在第 4 章中这是用工作表算法完成的。因此,我们现在给出该算法的一个实现,见图 7.15。该函数过程如下:
@@ -491,7 +491,7 @@ let rec ai_step (l, c) lnext aenv =
 
 #figc("7.15", [转换式语义的抽象解释:全局迭代器。], width: 88%, [
 #codeblock[
-#raw(block: true, lang: "ocaml", ```
+```ocaml
 (* ai_iter : prog -> nr_abs -> unit *)
 let ai_iter p aenv =
   let (l, c) = first p in
@@ -513,7 +513,7 @@ let ai_iter p aenv =
            T.add lnext wlist
       ) aposts
   done
-```)
+```
 ]])
 
 当函数 `ai_iter` 终止时,工作表为空,这意味着分析在所有标号(程序点)处都已稳定,因此 `global_tbl` 存储了所有可能到达程序中每个标号(程序点)的内存状态的可靠过近似。
