@@ -1,0 +1,17 @@
+#table(
+  columns: 9,
+  align: left + horizon,
+  stroke: none,
+  table.hline(stroke: 0.5pt),
+  [*模式*], [*1*], [*2*], [*3*], [*4*], [*5*], [*6*], [*7*], [*8*],
+  table.hline(stroke: 0.5pt),
+  [*频率 [赫兹]*], [440], [880], [1320], [1760], [2200], [2640], [3080], [3520],
+  [*音符*], [$A_4$], [$A_5$], [$E_5$], [$A_6$], [$C^"sharp"_1/D^"flat"_7$], [$E_7$], [$F^"sharp"_7/G^"flat"_7$], [$A_7$],
+  table.hline(stroke: 0.5pt),
+  table.cell(rowspan: 5)[*音程*], [根音], [八度], [五度], [第二八度], [], [五度], [], [第三八度],
+  table.cell(colspan: 2)[八度 (2:1)], [], table.cell(colspan: 3)[大三度 (5:4)], [], [], [],
+  [], table.cell(colspan: 2)[五度 (3:2)], [], table.cell(colspan: 3)[小三度 (6:5)], [], [],
+  [], [], table.cell(colspan: 2)[四度 (4:3)], [], [], [], [],
+  [], [], [], table.cell(colspan: 3)[大三和弦 (4:5:6)], [], [], [],
+  table.hline(stroke: 0.5pt),
+)

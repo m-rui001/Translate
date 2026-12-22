@@ -1,0 +1,16 @@
+#table(
+  columns: (auto, auto, auto, auto),
+  align: (left, center, left, right),
+  stroke: none,
+  table.hline(stroke: 0.5pt),
+  [正方形], [绝热变换], [圆形], [Δf/<f>],
+  table.hline(stroke: 0.5pt),
+  [$f_(1,1) = c/("sqr"t(2) L_x)$ \ $f_(1,1) = 0.707 c/L_x$], [正方形与圆形示意图], [$f_(0,1) = (j_(0,1) c)/(2 "sqr"t(π) L_x)$ \ $f_(0,1) = 0.678 c/L_x$], [−4.2%],
+  table.hline(stroke: 0.5pt),
+  [$f_(1,2) = (c "sqr"t(5))/(2 L_x)$ \ $f_(1,2) = 1.118 c/L_x$], [正方形与圆形示意图], [$f_(1,1) = (j_(1,1) c)/(2 "sqr"t(π) L_x)$ \ $f_(1,1) = 1.081 c/L_x$], [−3.4%],
+  table.hline(stroke: 0.5pt),
+  [$f_(2,2) = (c "sqr"t(2))/(L_x)$ \ $f_(2,2) = 1.414 c/L_x$], [正方形与圆形示意图], [$f_(2,1) = (j_(2,1) c)/(2 "sqr"t(π) L_x)$ \ $f_(2,1) = 1.449 c/L_x$], [+2.4%],
+  table.hline(stroke: 0.5pt),
+  [$f_(4,3) = (5 c)/(2 L_x)$ \ $f_(4,3) = 2.500 c/L_x$], [正方形与圆形示意图], [$f_(2,3) = (j_(2,3) c)/(2 "sqr"t(π) L_x)$ \ $f_(2,3) = 2.870 c/L_x$], [+13.8%],
+  table.hline(stroke: 0.5pt),
+)
