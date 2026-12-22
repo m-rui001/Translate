@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "simplicialhomotopy",
+  "title": "单纯与树状同伦理论",
+  "subtitle": "",
+  "original_title": "Simplicial and Dendroidal Homotopy Theory",
+  "authors": [
+    "Gijs Heuts",
+    "Ieke Moerdijk"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-031-10446-6",
+    "978-3-031-10447-3"
+  ],
+  "source_doi": "10.1007/978-3-031-10447-3",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统阐述树状集与树状空间理论及其与拓扑操作子、无穷环路空间的关系。全书记述单纯集与树状集的基本理论、模型范畴与左 Bousfield 局部化方法、树状空间与完备树状 Segal 空间、左纤维化与协变模型结构，并证明无穷操作子、单纯操作子与同伦相干神经理论之间的等价。",
+  "keywords": [
+    "同伦理论",
+    "树状集",
+    "树状空间",
+    "无穷操作子",
+    "单纯集",
+    "模型范畴",
+    "Bousfield 局部化",
+    "单纯操作子",
+    "同伦相干神经"
+  ],
+  "pages": 209,
+  "cjk_chars": 169665,
+  "word_count": 9237,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/单纯与树状同伦理论（坟头草译）.pdf"
+}

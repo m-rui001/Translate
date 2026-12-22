@@ -8,45 +8,19 @@
 
 #show: book
 
-// ---------- 封面 ----------
-#set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#f4f7fb"), {
-  place(top + left, dx: 18mm, dy: 22mm, canvas({
-    import "@preview/cetz:0.5.3": canvas, draw
-    import draw: *
-    // 抽象散射示意图：两束入射粒子经相互作用区散射为三束出射粒子
-    set-style(stroke: (paint: rgb("#1a3c6e").lighten(40%), thickness: 0.9pt))
-    line((-1.2, 0.7), (3.0, 0.2))
-    line((-1.2, 0.3), (3.0, -0.5))
-    line((1.4, 0.4), (4.4, 1.0))
-    line((1.4, 0.1), (4.4, 0.0))
-    line((1.4, -0.2), (4.4, -0.9))
-    circle((1.0, 0.25), radius: 0.32, fill: rgb("#1a3c6e").lighten(65%), stroke: (paint: rgb("#1a3c6e").lighten(25%), thickness: 0.8pt))
-    set-style(stroke: (paint: rgb("#1a3c6e").lighten(15%), thickness: 0.7pt))
-    line((0.72, 0.45), (0.90, 0.48))
-    line((1.10, 0.48), (1.28, 0.45))
-    line((0.72, 0.05), (0.90, 0.08))
-    line((1.10, 0.08), (1.28, 0.05))
-  }))
-  pad(left: 22mm, right: 20mm, top: 105mm)[
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 11pt, tracking: 0.25em, fill: rgb("#2f6497"))[理论物理 · 译本]
-    #v(9mm)
-    #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 44pt, weight: "bold", fill: rgb("#16324f"))[量子场论中的散射振幅]
-    #v(6mm)
-    #box(width: 38mm, height: 1.6pt, fill: rgb("#b07a2a"))
-    #v(7mm)
-    #block(width: 140mm)[
-      #set par(leading: 0.85em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 15pt, fill: luma(55))[Scattering Amplitudes in Quantum Field Theory]
-    ]
-    #v(1fr)
-    #text(size: 13pt, fill: luma(35))[Simon Badger　Johannes Henn　Jan Christoph Plefka　Simone Zoia　著]
-    #v(2mm)
-    #text(size: 10pt, fill: luma(60))[Lecture Notes in Physics, Volume 1021]
-    #v(12mm)
-    #text(size: 12pt, fill: luma(40))[坟头草　译]
-  ]
-})
+#cover-page-kit((
+  layout: "dark", motif: "waves", seed: 12,
+  bg: rgb("#1e1733"), deep: rgb("#1e1733"), panel: rgb("#2a2145"), ink: rgb("#f5f0e6"), subink: rgb("#bcb2d6"), accent: rgb("#d3a54b"), accent2: rgb("#a08fd0"), m1: rgb("#a08fd0"), m2: rgb("#d3a54b"), m3: rgb("#2a2145"),
+  size: 36pt,
+  series: "LECTURE NOTES IN PHYSICS · 1021",
+  title: ("量子场论中的散射振幅",),
+  orig: "Scattering Amplitudes in Quantum Field Theory",
+  tags: "量子场论 · 散射振幅 · 微扰论 · 规范场",
+  authors: "Simon Badger 等　著",
+  authors_orig: "Badger · Henn · Plefka · Zoia · Springer 2024",
+  pub: "Springer　·　2024",
+  foot: "开放获取 · CC BY 4.0",
+))
 
 // ---------- 扉页 ----------
 #pagebreak()

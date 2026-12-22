@@ -1,0 +1,63 @@
+#import "../template.typ": *
+
+#refhead()
+
+#subsec([原始文献])
+#refs-list(
+  [Guillaume de Berneville, _La Vie de saint Gilles_, ed. and trans. by Françoise Laurent (Paris: Champion, 2003).],
+  [Ogden, Amy V., ed. and trans., _La Vie de sainte Euphrosine_, MLA Texts and Translations (New York: Modern Language Association, forthcoming 2021).],
+  [Peter Lombard, _The Sentences_, trans. by Giulio Silano (Toronto: PIMS, 2007).],
+  [Storey, Christopher, ed., _La Vie de saint Alexis: Texte du Manuscrit de Hildesheim_ (Geneva: Droz, 1968).],
+)
+
+#subsec([研究文献])
+#refs-list(
+  [Bernau, Anke, ‘The Translation of Purity in the Old English Lives of St Eugenia and St Euphrosyne’, _Bulletin of the John Rylands University Library of Manchester_,  86.2 (2004), 11-37.],
+  [Bouchard, Constance Brittain, _“Every Valley Shall be Exalted”: The Discourse of_ _Opposites in Twelfth-Century Thought_ (Ithaca: Cornell University, 2003).],
+  [Bynum, Caroline Walker, _Jesus as Mother: Studies in the Spirituality of the High_ _Middle Ages_ (Berkeley: University of California, 1982).],
+  [Cadden, Joan, ‘Trouble in the Earthly Paradise: The Regime of Nature in Late Medieval Christian Culture’, in _The Moral Authority of Nature_, ed. by Lorraine  Daston and Fernando Vidal (Chicago: University of Chicago, 2010), pp. 207-31.],
+  [Campbell, Emma, ‘Epistemology of the Cloister: Knowledge, Identity, and Place in Old French Saints’ Lives’, _Journal of Medieval Religious Cultures_, 36.2 (2010),  205-32.],
+  [—, ‘Hagiography, Gender, and the Power of Social Norms’, in _Hagiography and the_ _History of Latin Christendom, 500-1500_, ed. by Samantha Kahn Herrick (Leiden:  Brill, 2019), pp. 375-96.],
+  [—, _Medieval Saints’ Lives: The Gift, Kinship and Community in Old French Hagiog-_ _raphy_ (Woodbridge: Brewer, 2008).],
+  [—, ‘Translating Gender in Thirteenth-Century French Cross-dressing Narratives: _Le Roman de Silence_ and _La Vie de Sainte Euphrosine_’, _Journal of Medieval and_  _Early Modern Studies_, 49.2 (2019), 233-64.],
+  [Clark, David, _Between Medieval Men: Male Friendship and Desire in Early Medieval_ _English Literature_ (Oxford: Oxford University, 2009).],
+  [Cullum, P.H., ‘Gendering Charity in Medieval Hagiography’, in _Gender and Holiness:_ _Men, Women and Saints in Late Medieval Europe_, ed. by Samantha J.E. Riches  and Sarah Salih (London: Routledge, 2002), pp. 135-51.],
+  [Elliott, Dyan, ‘Rubber Soul: Theology, Hagiography, and the Spirit World of the High Middle Ages’, in _From Beasts to Souls: Gender and Embodiment in Medieval_  _Europe_, ed. by E. Jane Burns and Peggy McCracken (Notre Dame: University of  Notre Dame, 2013), pp. 89-120.],
+  [Fradenburg, Louise, and Carla Freccero, ‘Introduction: Caxton, Foucault, and the Pleasures of History’, in _Premodern Sexualities_, ed. by Louise Fradenburg and  Carla Freccero (New York: Routledge, 1996), pp. xiii-xxiv.],
+  [Gaunt, Simon, ‘Straight Minds/“Queer” Wishes in Old French Hagiography’, in _Premodern Sexualities_, ed. by Louise Fradenburg and Carla Freccero (New York:  Routledge, 1996), pp. 155-73.],
+  [Grossel, Marie-Geneviève, ‘Quand l’enfant se convertit: Vies des saintes Euphrosine et Cristine, Barlaam et Josaphat ….’, in _Pouvoir, liens de parenté et structures_  _épiques : actes du deuxième colloque international du REARE (Réseau Eur-Africain_  _de recherche sur les épopées): Amiens (17-19 septembre 2002)_ (Amiens: Centre  d’Études Médiévales, 2003), pp. 82-93.],
+  [Gutt, Blake, ‘Transgender Genealogy in _Tristan de Nanteuil_’, _Exemplaria_, 30.2 (2018), 129-46.],
+  [Hotchkiss, Valerie R., _Clothes Make the Man: Female Cross Dressing in Medieval_ _Europe_ (New York: Garland, 1996).],
+  [Kelly, Molly Robinson, _The Hero’s Place: Medieval Literary Traditions of Space and_ _Belonging_ (Washington, DC: Catholic University of America, 2009).],
+  [Lewis, Katherine J., ‘Male Saints and Devotional Masculinity in Late Medieval England’, _Gender and History_, 24.1 (2012), 112-33.],
+  [Lifshitz, Felice, _Religious Women in Early Carolingian Francia: A Study of Manuscript_ _Transmission and Monastic Culture_ (New York: Fordham University, 2014).],
+  [Lochrie, Karma, _Heterosyncrasies: Female Sexuality When Normal Wasn’t_ (Minneapolis: University of Minnesota, 2005).],
+  [Lowerre, Sandra, ‘To Rise beyond their Sex: The Representation of Female Cross-Dressing Saints in Caxton’s _Vitas Patrum_’, in _Riddles, Knights and Cross-Dressing_  _Saints. Essays on Medieval English Language and Literature_, ed. by Thomas  Honegger (Bern: Peter Lang, 2004), pp. 55-94.],
+  [McCulloch, Florence, ‘Saint Euphrosine, Saint Alexis, and the Turtledove’, _Romania_, 98 (1977), 168-85.],
+  [Mills, Robert, _Suspended Animation: Pain, Pleasure and Punishment in Medieval_ _Culture_ (London: Reaktion, 2005).],
+  [—, ‘Visibly Trans? Picturing Saint Eugenia in Medieval Art’, _TSQ: Transgender_ _Studies Quarterly_, 5.4 (2018), 540-64.],
+  [More, Alison, ‘Convergence, Conversion, and Transformation: Gender and Sanctity in 13th-c. Liège’, in _Representing Medieval Genders and Sexualities in Europe:_  _Construction, Transformation, and Subversion, 600-1530_, ed. by Elizabeth  L’Estrange and Alison More (London: Routledge, 2016), pp. 33-48.],
+  [Murray, Jacqueline, ‘One Flesh, Two Sexes, Three Genders?’, in _Gender and Chris-_ _tianity in Medieval Europe: New Perspectives_, ed. by Lisa M. Bitel (Philadelphia:  University of Pennsylvania, 2008), pp. 34-51, 110-113.],
+  [—, ‘Thinking about Gender: The Diversity of Medieval Perspectives’, in _Power of_ _the Weak: Studies on Medieval Women_, ed. by Jennifer Carpenter and Sally-Beth  MacLean (Urbana: University of Illinois, 1995), pp. 1-26.],
+  [Norris, Robin, ‘Genre Trouble: Reading the Old English _Vita_ of Saint Euphrosyne’, in _Writing Women Saints in Anglo-Saxon England_, ed. by Paul E. Szarmach  (Toronto: University of Toronto, 2013), pp. 121-39.],
+  [Ogden, Amy V., ‘The Centrality of Margins: Medieval French Genders and Genres Reconfigured’, _French Forum_, 30.1 (2005), 1-23.],
+  [—, _Hagiography, Romance and the_ Vie de sainte Eufrosine (Princeton: Edward C. Armstrong, 2003).],
+  [Phillips, Kim M., ‘Gender and Sexuality’, in _The Routledge History of Medieval_ _Christianity, 1050-1500_, ed. by R.N. Swanson (London: Routledge, 2015), pp. 309-21.],
+  [Riches, Samantha J.E., ‘St George as a Male Virgin Martyr’, in _Gender and Holiness:_ _Men, Women and Saints in Late Medieval Europe_, ed. by Samantha J.E. Riches  and Sarah Salih (London: Routledge, 2002), pp. 65-85.],
+  [Schäfer-Althaus, Sarah, _The Gendered Body: Female Sanctity, Gender Hybridity and_ _the Body in Women’s Hagiography_ (Heidelberg: Universitätsverlag Winter, 2016).],
+  [Stallcup, Stephen, ‘The Old English Life of Saint Euphrosyne and the Economics of Sanctity’, in _Anonymous Interpolations in Ælfric’s Lives of Saints_, ed. by Robin  Norris (Kalamazoo: Medieval Institute, 2011), pp. 13-28.],
+  [Storey, Christopher, _An Annotated Bibliography and Guide to Alexis Studies (la Vie_ _de Saint Alexis)_ (Geneva: Droz, 1987).],
+  [—, ‘_La Vie de sainte Euphrosine_: A Reminder of a Neglected Thirteenth-Century Poem’, _French Studies_, 31.4 (1977), 385-93.],
+  [_Tobler-Lommatzsch Altfranzösisches Wörterbuch_ (Berlin: Weidmann, 1925).],
+  [Vitz, Evelyn Birge, ‘Gender and Martyrdom’, _Medievalia et Humanistica_, 26 (1999), 79-99.],
+  [Amy V. Ogden, Associate Professor at the University of Virginia (USA),],
+  [studies saints’ Lives written in the French vernaculars and their manuscript],
+  [and social contexts. In addition to publications on _Eufrosine_ (_Hagiography,_],
+  [_Romance and the Vie de sainte Eufrosine_, 2003; _The Life of Saint Eufrosine in_],
+  [_Old French Verse, with English Translation_, 2021), she is the director of the],
+  [web-based ‘Lives of the Saints: The Medieval French Hagiography Project’],
+  [(http://www.frenchsaintslives.org/). Other relevant publications include ‘The],
+  [Centrality of Margins: Medieval French Genders and Genres Reconfigured’,],
+  [_French Forum_, 2005 and _Wace, The Hagiographical Works_, 2013, with Jean],
+  [Blacker and Glyn Burgess.],
+)

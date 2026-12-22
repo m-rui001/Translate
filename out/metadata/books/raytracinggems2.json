@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "raytracinggems2",
+  "title": "光线追踪精粹 II：基于 DXR、Vulkan 与 OptiX 的下一代实时渲染",
+  "subtitle": "",
+  "original_title": "Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX",
+  "authors": [
+    "Adam Marrs",
+    "Peter Shirley",
+    "Ingo Wald"
+  ],
+  "authors_zh": [
+    "亚当·马尔斯",
+    "彼得·雪莉",
+    "英戈·瓦尔德"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Apress / Springer Nature",
+  "source_year": "2021",
+  "source_edition": "第一版（开放获取）",
+  "source_isbn": [
+    "978-1-4842-7184-1",
+    "978-1-4842-7185-8"
+  ],
+  "source_doi": "10.1007/978-1-4842-7185-8",
+  "source_license": "© 2021 NVIDIA；CC BY-NC-ND 4.0（署名-非商业性使用-禁止演绎 4.0）",
+  "description": "本书是《光线追踪精粹》系列第二卷，汇集 50 篇由 NVIDIA、Epic Games、Remedy 等业界与学术界专家撰写的文章，系统讲解基于 DXR、Vulkan Ray Tracing 与 OptiX 的下一代实时光线追踪技术，涵盖基础求交与着色、采样与降噪、着色与特效、API 与工具、体积与光谱渲染、游戏引擎集成等主题。",
+  "keywords": [
+    "光线追踪",
+    "实时渲染",
+    "DXR",
+    "Vulkan",
+    "OptiX",
+    "路径追踪",
+    "着色器绑定表",
+    "降噪",
+    "全局光照",
+    "采样",
+    "GPU"
+  ],
+  "pages": 393,
+  "cjk_chars": 192818,
+  "word_count": 192818,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/光线追踪精粹 II：基于 DXR、Vulkan 与 OptiX 的下一代实时渲染（坟头草译）.pdf"
+}

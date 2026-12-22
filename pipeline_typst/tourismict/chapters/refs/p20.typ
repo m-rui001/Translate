@@ -1,0 +1,25 @@
+#import "../../template.typ": *
+#refhead()
+#refs-list(
+  [1. Leung, X.Y., Bai, B., Erdem, M.: Hotel social media marketing: a study on message strategy and its effectiveness. J. Hosp. Tour. Technol. 8(2), 239–255 (2017)],
+  [2. Ferrer-Rosell, B., Martin-Fuentes, E., Marine-Roig, E.: Do hotels talk on facebook about themselves or about their destinations? In: Pesonen, J., Neidhardt, J. (eds.) Information and Communication Technologies in Tourism 2019, pp. 344–356. Springer, Cham (2019). https:/\/ doi.org/10.1007/978-3-030-05940-8\_27],
+  [3. Cervellon, M.C., Galipienzo, D.: Facebook pages content, does it really matter? consumers’ responses to luxury hotel posts with emotional and informational content. J. Travel Tour. Mark. 32(4), 428–437 (2015)],
+  [4. Gretzel, U, Yoo, K.H., Purifoy, M.: Online travel review study: role and impact of online travel reviews. Texas A & M University. Department of Recreation, Park and Tourism Sciences. Laboratory for Intelligent Systems in Tourism (2007)],
+  [5. Deb, M., Lomo-David, E.: On the hedonic versus utilitarian message appeal in building buying intention in the luxury hotel industry. J. Hosp. Tour. Manag. 45, 615–621 (2020). https:/\/doi. org/10.1016/j.jhtm.2020.10.015],
+  [6. Giglio, S., Pantano, E., Bilotta, E., Melewar, T.C.: Branding luxury hotels: evidence from the analysis of consumers’ “big” visual data on TripAdvisor. J. Bus. Res. 119, 495–501 (2020). https:/\/doi.org/10.1016/j.jbusres.2019.10.053],
+  [7. Liu-Lastres, B.: Beyond simple messaging: a review of crisis communication research in hospitality and tourism. Int. J. Contemp. Hosp. Manag. 34(5), 1959–1983 (2022). https:/\/doi. org/10.1108/IJCHM-11-2021-1404],
+  [8. Kwok, L., Lee, J., Han, S.H.: Crisis communication on social media: what types of COVID-19 messages get the attention? Cornell Hosp. Q. (2021)],
+  [9. Zizka, L., Chen, M.-M., Zhang, E., Favre, A.: Communicating to tourists during and postCovid-19: What do they want (need) to hear? In: Stienmetz, J.L., Ferrer-Rosell, B., Massimo, D. (eds.) ENTER 2022, pp. 235–244. Springer, Cham (2022). https:/\/doi.org/10.1007/978-3030-94751-4\_21],
+  [10. Rival, I.Q.: Social Media Industry Benchmark Report (2022)],
+  [11. Balomenou, N., Garrod, B.: Photographs in tourism research: prejudice, power, performance and participant-generated images. Tour. Manag. 70, 201 (2019)],
+  [12. Song, S.G., Kim, D.Y.: A pictorial analysis of destination images on Pinterest: the case of Tokyo, Kyoto, and Osaka, Japan. J. Travel Tour. Mark. 33(5), 687–701 (2016). https:/\/doi. org/10.1080/10548408.2016.1167384],
+  [13. Michael, N., Fusté-Forné, F.: Marketing of luxurious gastronomic experiences on social media: the visual storytelling of luxury hotels. Int. J. Tour. Res. (2022). https:/\/doi.org/10. 1002/jtr.2548],
+  [14. Wang, R., Luo, J., Huang, S.S.: Developing an artificial intelligence framework for online destination image photos identification. J. Destin. Mark. Manag. 18, 100512 (2020). https:/\/ doi.org/10.1016/j.jdmm.2020.100512],
+  [15. Zhang, K., Chen, Y., Li, C.: Discovering the tourists’ behaviors and perceptions in a tourism destination by analyzing photos’ visual content with a computer deep learning model: the case of Beijing. Tour. Manag. 75, 595 (2019)],
+  [16. Arabadzhyan, A., Figini, P., Vici, L.: Measuring destination image: a novel approach based on visual data mining: a methodological proposal and an application to European islands. J. Destin. Mark. Manag. 20, 100611 (2021)],
+  [17. Arefieva, V., Egger, R., Yu, J.: A machine learning approach to cluster destination image on Instagram. Tour. Manag. 85, 104318 (2021)],
+  [18. Yu, J., Egger, R.: Color and engagement in touristic Instagram pictures: a machine learning approach. Ann. Tour. Res. 89, 103204 (2021)],
+  [19. Ren, M., Vu, H.Q., Li, G., Law, R.: Large-scale comparative analyses of hotel photo content posted by managers and customers to review platforms based on deep learning: implications for hospitality marketers. J. Hosp. Market. Manag. 30(1), 96–119 (2021). https:/\/doi.org/10. 1080/19368623.2020.1765226],
+  [20. Amatulli, C., De Angelis, M., Stoppani, A.: The appeal of sustainability in luxury hospitality: an investigation on the role of perceived integrity. Tour. Manag. 83, 104228 (2021). https:/\/ doi.org/10.1016/j.tourman.2020 153],
+  [21. Šerić, M., Mikulić, J.: Building brand equity through communication consistency in luxury hotels: an impact-asymmetry analysis. J. Hosp. Tour. Insights 3(4), 451–468 (2020). https:/\/ doi.org/10.1108/JHTI-11-2019-0119],
+)

@@ -1,0 +1,81 @@
+#import "../style.typ": *
+
+#heading(level: 2, numbering: none)[参考文献]
+
+#block(above: 0.6em, below: 0.6em, {
+  set par(first-line-indent: 0pt, leading: 0.74em, spacing: 0.42em, justify: true)
+  set text(size: 8.8pt)
+  let refs = (
+    [Agnew DC (2007) Earth tides. In Treatise on geophysics 3:163–195],
+    [Aki K, Richards PG (2009) Quantitative seismology, 2nd edn. University Science Books, Mill Valley],
+    [Allègre V, Brodsky EE, Xue L et al (2016) Using earth-tide induced water pressure changes to measure in situ permeability: a comparison with long-term pumping tests. Water Resour Res 52:3113–3126. https://doi.org/10.1002/2015WR017346],
+    [Ansari E, Bidgoli TS, Hollenbach A (2019) Accelerated fill-up of the Arbuckle Group aquifer and links to U.S. midcontinent seismicity. J Geophys Res Solid Earth 124:2670–2683. https://doi.org/10.1029/2018JB016926],
+    [Barbour AJ, Norbeck JH, Rubinstein JL (2017) The effects of varying injection rates in Osage County, Oklahoma, on the 2016 Mw 5.8 Pawnee earthquake. Seismol Res Lett 88:1040–1053. https://doi.org/10.1785/0220170003],
+    [Barbour AJ, Xue L, Roeloffs E et al (2019) Leakage and increasing fluid pressure detected in Oklahoma’s wastewater disposal reservoir. J Geophys Res Solid Earth 124:2896–2919. https:// doi.org/10.1029/2019JB017327],
+    [Barry DA, Barry SJ, Parlange J-Y (1996) Capillarity correction to periodic solutions of shallow flow approximation. Coast Estuar Stud 50:495–510],
+    [Beaumont C, Berger J (1975) An analysis of tidal strain observations from the United States of America: I. The laterally homogeneous tide. Bull Seismol Soc Am 65(6):1613–1629],
+    [Bear J (1972) Dynamics of fluids in porous media. Dover, New York],
+    [Bower DR (1983) Bedrock fracture parameters from the interpretation of well tides. J Geophys Res 88:5025–5035],
+    [Brodsky EE, Roeloffs E, Woodcock D et al (2003) A mechanism for sustained groundwater pressure changes induced by distant earthquakes. J Geophys Res 108:2390. https://doi.org/10.1029/2002JB002321],
+    [Byerly P, Blanchard FG (1935) Well gauges as seismographs. Nature 135:303–304],
+    [Carslaw HS, Jaeger JC (1959) Conduction of heat in solids, 2nd edn. Clarendon Press, Oxford, UK],
+    [Cooper HH, Bredehoeft JD, Papadopoulos IS et al (1965) The response of well-aquifer system to seismic waves. J Geophys Res 70(16):3915–3926],
+    [Detournay E, Cheng AHD (1993) Fundamentals of poroelasticity, Vol. II of comprehensive rock engineering: principles, practice & projects, pp 113–171. Pergamon Press],
+    [Doan ML, Brodsky EE, Prioul R et al (2006) Tidal analysis of borehole pressure: a tutorial, Schlumberger-Doll Research Report, Cambridge, Mass],
+    [Elkhoury JE, Brodsky EE, Agnew DC (2006) Seismic waves increase permeability. Nature 441(7097):1135–1138],
+    [Ellsworth WL (2013) Injection-induced earthquakes. Science 341(6142). https://doi.org/10.1126/ science.1225942],
+    [Evans K, Beavan J, Simpson D (1991) Estimating aquifer parameters from analysis of forced fluctua- tions in well level: An example from the Nubian formation near Aswan, Egypt 1. Hydrogeological background and large-scale permeability estimates. J Geophys Res 96:12127–12137],
+    [Feng Q, Zhan H (2015) On the aquitard–aquifer interface flow and the drawdown sensitivity with a partially penetrating pumping well in an anisotropic leaky confined aquifer. J Hydrol 521:74–83],
+    [Fetter CW (1999) Contaminant hydrogeology. Prentice Hall, Upper Saddle River, NJ],
+    [Gillham RW (1984) The capillary fringe and its effect on water-table response. J Hydrol 67(1– 4):307–324. https://doi.org/10.1016/0022-1694(84)90248-8],
+    [Hanson JM, Owen LB (1982) Fracture orientation analysis by the solid Earth tidal strain method. Society Petroleum Engineers AIME Paper, SPE11070. https://doi.org/10.2118/11070-MS],
+    [Hantush MS, Jacob CE (1955) Non-steady Green’s functions for an infinite strip of leaky aquifers. Trans Am Geophys Union 36(1):101–112. https://doi.org/10.1029/TR036i001p00101],
+    [Harrison JC (1974) Cavity and topography effects on the measurement of tilt and strain, EOS. Trans Am Geophys Union 56:1151],
+    [Hsieh P, Bredehoeft J, Farr J (1987) Determination of aquifer permeability from earthtide analysis. Water Resour Res 23:1824–1832],
+    [Hsieh PA, Cooley RL (1995) Comment on’Horizontal aquifer movement in a Theis-Thiem confined system’ by Donald C. Helm. Water Resour Res 31(12):3107–3111],
+    [Hussein ME, Odling NE, Clark RA (2013) Borehole water level response to barometric pressure as an indicator of aquifer vulnerability. Water Resour Res 49(10):7102–7119],
+    [Ingebritsen SE, Manga M (2019) Earthquake hydrogeology. Water Resour Res 55:5212–5216. https://doi.org/10.1029/2019wr025341],
+    [Jacob CE (1940) The flow of water in an elastic artesian aquifer. EOS Trans AGU 21:574–586],
+    [Langenbruch C, Zoback MD (2016) How will induced seismicity in Oklahoma respond to decreased saltwater injection rates? Sci Adv 2(11):e1601542. https://doi.org/10.1126/sciadv.1601542],
+    [Langenbruch C, Weingarten M, Zoback MD (2018) Physics-based forecasting of man-made earth- quake hazards in Oklahoma and Kansas. Nat Commun 9:2946. https://doi.org/10.1038/s41467-018-06167-4],
+    [Lay and Wallace (1995) Modern Global Seismology, San Diego: Academic Press, 521],
+    [Liao X, Wang CY, Liu CP (2015) Disruption of groundwater systems by earthquakes. Geophys Res Lett 42(22):9758–9763],
+    [Liao X Wang CY (2018) Seasonal permeability change of the shallow crust inferred from deep well monitoring. Geophys Res Lett 45:11130–11136. https://doi.org/10.1029/2018gl080161],
+    [Love AEH (1911) Some problems of geodynamics. Cambridge University Press, Cambridge],
+    [Meyboom P (1967) Groundwater studies in the Assiniboine River drainage basin, Part II. Hydrologic characteristics of phreatophytic vegetation in south-central Saskatchewan. Bull Geol Surv Canada 139:18–23],
+    [Morgan BC, Murray KE (2015) Characterizing small-scale permeability of the Arbuckle Group, Oklahoma. Open File Report OF2–2015, 1–12. National Archives and Records Administration,],
+    [Mualem Y (1976) A new model for predicting the hydraulic conductivity of unsaturated porous media. Water Resour Res 12:513–522],
+    [Neuman SP, Witherspoon PA (1969) Applicability of current theories of flow in leaky aquifers. Water Resour Res 5(4):817–829],
+    [Odling NE, Serrano RP, Hussein MEA et al (2015) Detecting the vulnerability of groundwater in semi-confined aquifers using barometric response functions. J Hydrol 520:143–156],
+    [Rahi K, Halihan T (2009) Estimating selected hydraulic parameters of the Arbuckle-Simpson aquifer from the analysis of naturally-induced stresses, Report, Oklahoma Water Resource Board 31],
+    [Roeloffs EA (1996) Poroelastic techniques in the study of earthquake-related hydrologic phenomena. Adv Geophys 37:135–195],
+    [Rojstaczer S (1988) Determination of fluid flow properties from the response of water levels in wells to atmospheric loading. Water Resour Res 24(11):1927–1938. https://doi.org/10.1029/WR024i011p01927],
+    [Schoenball M, Ellsworth WL (2017) Waveform-relocated earthquake catalog for Oklahoma and southern Kansas illuminates the Regional Fault Network. Seismol Res Lett 88(5):1252–1258. https://doi.org/10.1785/0220170083],
+    [Shi Z, Hu X, Wang CY (2020) Hydro-mechanical coupling in the shallow crust–Insight from groundwater level and satellite radar imagery in a mining area, J Hydro, https://doi.org/10.1016/ j.jhydrol.2020.125649],
+    [Shih DCF (2009) Storage in confined aquifer: spectral analysis of ground-water responses to seismic Rayleigh waves. J Hydrol 374:83–91],
+    [Stein S, Wysession M (2003) An introduction to seismology, earthquakes, and earth structure. Blackwell, New York],
+    [Sun X, Xiang Y, Shi Z (2018) Estimating the hydraulic parameters of a confined aquifer based on the response of groundwater levels to seismic Rayleigh waves. Geophys J Int 213:919–930],
+    [Sun X, Xiang Y, Shi Z (2019) Changes in permeability caused by two consecutive earthquakes— insights from the responses of a well-aquifer system to seismic waves. Geophys Res Lett 46:10367–10374. https://doi.org/10.1029/2019GL084704],
+    [Sun X, Shi Z, Xiang Y (2020) Frequency dependence of in-situ transmissivity estimation of well- aquifer systems from periodic loadings, Water Resources Research (in press)],
+    [Turner IL, Nielsen P (1997) Rapid water table fluctuations within the beach face: Implications for swash zone sediment mobility? Coast Eng 32(1):45–59. https://doi.org/10.1016/S0378-3839(97)00015-X],
+    [Van Genuchten MT (1980) A closed-form equation for predicting the hydraulic conductivity of unsaturated soils 1. Soil Sci Soc Am J 44:892–898],
+    [Wang CY, Chia Y, Wang PL et al (2009) Role of S waves and Love waves in coseismic permeability enhancement. Geophys Res Lett 36: https://doi.org/10.1029/2009GL037330],
+    [Wang CY, Doan ML, Xue L et al (2018) Tidal response of groundwater in a leaky aquifer— Application to Oklahoma. Water Resour Res 54:8019–8033. https://doi.org/10.1029/2018WR],
+    [Wang CY, Zhu AY, Liao X et al (2019) Capillary effects on groundwater response to Earth tides. Water Resour Res 55:6886–6895. https://doi.org/10.1029/2019WR025166],
+    [Wang HF (2000) Theory of linear poroelasticity with applications to geomechanics and hydroge- ology. Princeton University Press, New Jersey],
+    [Witherspoon PA, Freeze RA (1972) The role of aquitards in multiple aquifer systems. Geotimes 17(4):22–24],
+    [Xue L, Li HB, Brodsky EE et al (2013) Continuous permeability measurements record healing inside the Wenchuan earthquake fault zone. Science 340:1555–1559],
+    [Xue L, Brodsky EE, Erskine J et al (2016) A permeability and compliance contrast measured hydrogeologically on the San Andreas Fault. Geochem Geophys Geosyst 17:858–871. https:// doi.org/10.1002/2015GC006167],
+    [Yan R, Woith H, Wang R (2014) Groundwater level changes induced by the 2011 Tohoku earthquake in China mainland. Geophys J Int 199:533–548. https://doi.org/10.1093/gji/ggu196],
+    [Zhang Y, Wang CY, Fu LY et al (2019a) Unexpected far-field hydrological response to a great earthquake. Earth Planetary Sci Lett 519:202–212. https://doi.org/10.1016/j.epsl.2019.05.007],
+    [Zhang H, Shi Z, Wang G et al (2019b) Large earthquake reshapes the groundwater flow system: insight from the water-level response to Earth tides and atmospheric pressure in a deep well. Water Resour Res 55:4207–4219. https://doi.org/10.1029/2018WR024608],
+    [Zhu AY, Wang CY (2020) Response of leaky aquifers to earth tides—interpreted with numerical simulation. J Hydrol 581:124458. https://doi.org/10.1016/j.jhydrol.2019.124458],
+  )
+  grid(
+    columns: (2.1em, 1fr), column-gutter: 0.45em, row-gutter: 0.45em,
+    ..refs.enumerate().map(pair => {
+      let (i, r) = pair
+      (align(left + top, [#("[" + str(i + 1) + "]")]), align(left + top, r))
+    }).flatten(),
+  )
+})

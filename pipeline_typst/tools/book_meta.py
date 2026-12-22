@@ -1853,8 +1853,9 @@ def export_all(records: dict[str, dict[str, object]]) -> None:
     # 每本书单独一份 JSON，便于直接给平台/脚本使用
     per = META_OUT / "books"
     per.mkdir(exist_ok=True)
-    for rec in ordered.values():
-        (per / f"{rec['id']}.json").write_text(
+    for key, rec in ordered.items():
+        rid = str(rec.get("id") or key)
+        (per / f"{rid}.json").write_text(
             json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
     write_html(ordered)
@@ -2075,6 +2076,8 @@ def cmd_extract(args: argparse.Namespace) -> int:
         old = load_existing(project, pdf, pmap)
         if old and not args.force:
             rec = dict(old)
+            if project and not rec.get("id"):
+                rec["id"] = project.name
             # 仅刷新体积/页数/路径等自动字段
             info = extract_book(pdf, project)
             rec["pages"] = info.get("pages", rec.get("pages", 0))
@@ -2115,6 +2118,8 @@ def cmd_apply(args: argparse.Namespace) -> int:
         rec = None
         if project and meta_path(project).exists():
             rec = json.loads(meta_path(project).read_text(encoding="utf-8"))
+            if not rec.get("id"):
+                rec["id"] = project.name
         if not rec:
             rec = build_record(pdf, project)
             if project:

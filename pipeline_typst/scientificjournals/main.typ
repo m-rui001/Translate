@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // 《科学期刊史：皇家学会的出版事业 1665—2015》
 // 原作者：Aileen Fyfe, Noah Moxham, Julie McDougall-Waters, Camilla Mørk Røstvik
 // 中文翻译：坟头草
@@ -9,30 +10,22 @@
   author: ("Aileen Fyfe", "Noah Moxham", "Julie McDougall-Waters", "Camilla Mørk Røstvik", "坟头草（译）"),
 )
 
-// ---------- 封面 ----------
-#page(numbering: none)[
-  #set par(first-line-indent: 0pt)
-  #v(2.2cm)
-  #align(center)[
-    #text(size: 10pt, fill: luma(115), tracking: 0.14em)[A HISTORY OF SCIENTIFIC JOURNALS]
-    #v(0.18cm)
-    #text(size: 8.8pt, fill: luma(125), tracking: 0.08em)[PUBLISHING AT THE ROYAL SOCIETY, 1665–2015]
-    #v(1.15cm)
-    #text(size: 31pt, weight: "bold", fill: accent)[科学期刊史]
-    #v(0.45cm)
-    #text(size: 16pt, fill: luma(45))[皇家学会的出版事业]
-    #v(0.25cm)
-    #text(size: 13.5pt, fill: luma(75))[1665—2015]
-    #v(1.9cm)
-    #text(size: 13pt)[艾琳·法伊夫　诺亚·莫克瑟姆]
-    #v(0.15cm)
-    #text(size: 13pt)[朱莉·麦克杜格尔-沃特斯　卡米拉·默克·勒斯特维克　著]
-    #v(2.3cm)
-    #text(size: 13pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.4pt, fill: luma(130))[据 UCL Press 2022 年开放获取版译出（CC BY-NC 4.0）])
-]
+#cover-page-kit((
+  layout: "split", motif: "arches", seed: 3,
+  bg: rgb("#f7f0e8"), deep: rgb("#3a1220"), ink: rgb("#fbf3e6"), subink: rgb("#766a61"), accent: rgb("#ddad62"), accent2: rgb("#edcd9c"), accent_ink: rgb("#9c5a20"), bodyink: rgb("#33131f"), m1: rgb("#4a1a2c"), m2: rgb("#b3702a"), m3: rgb("#f7f0e8"),
+  serif: true,
+  size: 44pt,
+  subsize: 18pt,
+  series: "UCL PRESS · SCIENCE HISTORY",
+  title: ("科学期刊史",),
+  zhsub: "皇家学会的出版事业 1665—2015",
+  orig: "A History of Scientific Journals: Publishing at the Royal Society, 1665–2015",
+  tags: "科学史 · 期刊出版 · 皇家学会 · 知识传播",
+  authors: "Aileen Fyfe 等　著",
+  authors_orig: "Fyfe · Moxham · McDougall-Waters · Røstvik · UCL Press 2022",
+  pub: "UCL Press　·　2022",
+  foot: "开放获取 · CC BY 4.0",
+))
 
 // ---------- 书名页 ----------
 #page(numbering: none)[

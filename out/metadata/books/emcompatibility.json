@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "emcompatibility",
+  "title": "电磁兼容设计精要：理论与实践",
+  "subtitle": "",
+  "original_title": "Design for Electromagnetic Compatibility-In a Nutshell: Theory and Practice",
+  "authors": [
+    "Reto B. Keller"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Cham",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031141867",
+    "9783031141874"
+  ],
+  "source_doi": "10.1007/978-3-031-14186-7",
+  "source_license": "CC BY 4.0",
+  "description": "本书是电磁兼容（EMC）设计领域的开放获取教材，系统讲解从基础物理到工程实践的完整知识体系。全书涵盖法规与标准、分贝与频谱、传输线、电磁场与天线、趋肤效应、元器件、噪声耦合、屏蔽、接地、滤波以及 EMC 设计准则，并附有常数、复数与矢量、电磁学、麦克斯韦方程、材料特性、电化序、摩擦起电、各国法规、EMC 测试装置与设备、AWG 线规及经验法则等附录，适合电子工程师与 EMC 设计人员学习参考。",
+  "keywords": [
+    "电磁兼容",
+    "EMC",
+    "电磁干扰",
+    "EMI",
+    "屏蔽",
+    "接地",
+    "滤波",
+    "传输线",
+    "天线",
+    "噪声耦合",
+    "趋肤效应"
+  ],
+  "pages": 254,
+  "cjk_chars": 94807,
+  "word_count": 122000,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/电磁兼容设计精要：理论与实践（坟头草译）.pdf"
+}

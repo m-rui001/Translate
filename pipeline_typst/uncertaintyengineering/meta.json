@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "uncertaintyengineering",
+  "title": "驾驭机械工程中的不确定性",
+  "subtitle": "",
+  "original_title": "Mastering Uncertainty in Mechanical Engineering",
+  "authors": [
+    "Peter F. Pelz",
+    "Peter Groche",
+    "Marc E. Pfetsch",
+    "Maximilian Schaeffner"
+  ],
+  "authors_zh": [
+    "彼得·F. 佩尔茨",
+    "彼得·格罗歇",
+    "马克·E. 普费奇",
+    "马克西米利安·舍夫纳"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Switzerland AG (Springer Tracts in Mechanical Engineering)",
+  "source_year": "2021",
+  "source_edition": "corrected publication 2021",
+  "source_isbn": [
+    "978-3-030-78353-2",
+    "978-3-030-78354-9"
+  ],
+  "source_doi": "10.1007/978-3-030-78354-9",
+  "source_license": "CC BY 4.0",
+  "description": "本书由德国达姆施塔特工业大学 SFB 805 协同研究中心的数十位机械工程、数学、法学、历史学与语言学研究者合作撰写，系统阐述机械工程产品全生命周期中不确定性的驾驭之道。全书分为七章：第 1 章提出总体框架与可持续系统设计动机；第 2 章区分数据不确定性、模型不确定性与结构不确定性；第 3 章给出贯穿过程链的五种互补方法以及稳健性、灵活性、韧性三大策略，并介绍模块化主动弹簧—阻尼系统、主动空气弹簧与 3D 伺服压力机三个验证系统；第 4 章讨论不确定性的识别、量化、评价与可视化；第 5 章汇集面向不确定性的技术要求、产品设计、过程链传播控制与半主动/主动过程操纵等方法与技术；第 6 章展开稳健性、灵活性与韧性的具体策略与优化设计；第 7 章展望未来。书末附术语表。",
+  "keywords": [
+    "机械工程",
+    "不确定性",
+    "稳健设计",
+    "灵活性",
+    "韧性",
+    "产品生命周期",
+    "优化设计",
+    "过程链",
+    "主动系统",
+    "3D 伺服压力机"
+  ],
+  "pages": 316,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/驾驭机械工程中的不确定性（坟头草译）.pdf",
+  "cjk_chars": 212962,
+  "word_count": 236688
+}

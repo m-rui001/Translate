@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "introhci",
+  "title": "人机交互导论",
+  "subtitle": "",
+  "original_title": "Introduction to Human-Computer Interaction",
+  "authors": [
+    "Kasper Hornbæk",
+    "Per Ola Kristensson",
+    "Antti Oulasvirta"
+  ],
+  "authors_zh": [
+    "卡斯帕·霍恩贝克",
+    "佩尔·奥拉·克里斯滕松",
+    "安蒂·奥拉维尔塔"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Oxford University Press",
+  "source_year": "2025",
+  "source_edition": "第一版",
+  "source_isbn": [
+    "9780192864543",
+    "9780192864550"
+  ],
+  "source_doi": "10.1093/oso/9780192864543.001.0001",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书是牛津大学出版社 2025 年出版的人机交互导论性教材，作者为 Kasper Hornbæk、Per Ola Kristensson 与 Antti Oulasvirta。全书分为九大部分、共 46 章，系统介绍人机交互的学科概貌、理解人的知觉/运动/认知/需求/体验/协作/沟通、用户研究方法、交互理论、用户界面与交互技术、设计、工程与评估，并在末章总结合集人机交互原则。内容兼顾理论、设计与工程实践，配有大量论文案例、插图、表格与练习。",
+  "keywords": [
+    "人机交互",
+    "HCI",
+    "用户界面",
+    "交互设计",
+    "用户体验",
+    "可用性",
+    "用户研究",
+    "认知心理学",
+    "交互技术",
+    "评估方法"
+  ],
+  "pages": 568,
+  "cjk_chars": 506613,
+  "word_count": 538520,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/人机交互导论（坟头草译）.pdf"
+}

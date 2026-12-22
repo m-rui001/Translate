@@ -1,0 +1,153 @@
+#import "../template.typ": *
+#pagebreak(weak: true)
+
+#heading(level: 1, numbering: none, outlined: true, bookmarked: true)[参考文献]
+#block(below: 1.0em)[
+  #set par(first-line-indent: 0pt)
+  #text(font: "Times New Roman", size: 10.2pt, fill: luma(112))[References]
+  #v(0.25em)
+  #line(length: 100%, stroke: 0.9pt + accent2)
+ ]
+#set par(first-line-indent: 0pt, justify: false, leading: 0.72em)
+
+- 1. J. F. Adams. Stable homotopy and generalised homology. University of Chicago press, 1974.
+- 2. D. W. Anderson. Fibrations and geometric realizations. Bulletin of the American Mathematical Society, 84(5):765–788, 1978.
+- 3. D. Ara, D.-C. Cisinski, and I. Moerdijk. The dendroidal category is a test category. In Mathematical Proceedings of the Cambridge Philosophical Society, volume 167, pages 107–121. Cambridge University Press, 2019.
+- 4. D. Ara, M. Groth, and J. J. Gutiérrez. On autoequivalences of the (∞, 1)-category of ∞-operads. Mathematische Zeitschrift, 281(3-4):807–848, 2015.
+- 5. G. Arone and V. Turchin. On the rational homology of high-dimensional analogues of spaces of long knots. Geometry & Topology, 18(3):1261–1322, 2014.
+- 6. M. Artin and B. Mazur. Etale homotopy, volume 100. Springer Lecture Notes, 1969.
+- 7. S. Axelrod and I. M. Singer. Chern-Simons perturbation theory. II. Journal of Diﬀerential Geometry, 39(1):173–213, 1994.
+- 8. C. Balteanu, Z. Fiedorowicz, R. Schwänzl, and R. M. Vogt. Iterated monoidal categories. Advances in Mathematics, 176(2):277–349, 2003.
+- 9. D. A. Barber. A comparison of models for the Fulton–MacPherson operads. PhD thesis, University of Sheﬃeld, 2017.
+- 10. M. G. Barratt and P. J. Eccles. Γ+-structures—I: A free group functor for stable homotopy theory. Topology, 13(1):25–45, 1974.
+- 11. C. Barwick. From operator categories to higher operads. Geometry & Topology, 22(4):1893–1959, 2018.
+- 12. M. Bašić. On the combinatorics of faces of trees and anodyne extensions of dendroidal sets. Glasnik matematički, 53(2):403–436, 2018.
+- 13. M. Bašić and T. Nikolaus. Dendroidal sets as models for connective spectra. Journal of K-theory, 14(3):387–421, 2014.
+- 14. A. Beilinson and V. G. Drinfeld. Chiral algebras, volume 51 of Mathematical Surveys and Monographs. American Mathematical Soc., 2004.
+- 15. T. Beke. Sheaﬁﬁable homotopy model categories. Mathematical Proceedings of the Cambridge Philosophical Society, 129(3):447–475, 2000.
+- 16. C. Berger and I. Moerdijk. Axiomatic homotopy theory for operads. Commentarii Mathematici Helvetici, 78(4):805–831, 2003.
+- 17. C. Berger and I. Moerdijk. The Boardman–Vogt resolution of operads in monoidal model categories. Topology, 45(5):807–849, 2006.
+- 18. C. Berger and I. Moerdijk. On an extension of the notion of Reedy category. Mathematische Zeitschrift, 269(3-4):977–1004, 2011.
+- 19. J. E. Bergner. A model category structure on the category of simplicial categories. Transactions of the American Mathematical Society, 359(5):2043–2058, 2007. Surveys in Mathematics
+- 20. J. E. Bergner. Three models for the homotopy theory of homotopy theories. Topology, 46(4):397–436, 2007.
+- 21. J. M. Boardman and R. M. Vogt. Homotopy invariant algebraic structures on topological spaces, volume 347. Springer Lecture Notes, 1973.
+- 22. P. Boavida de Brito, G. Horel, and M. Robertson. Operads of genus zero curves and the Grothendieck–Teichmüller group. Geometry & Topology, 23(1):299–346, 2019.
+- 23. P. Boavida de Brito and I. Moerdijk. Dendroidal spaces, Γ-spaces and the special Barratt-Priddy-Quillen theorem. Journal für die reine und angewandte Mathematik, 760:229–265, 2020.
+- 24. P. Boavida de Brito and M. S. Weiss. The conﬁguration category of a product. Proceedings of the American Mathematical Society, 146(10):4497–4512, 2018.
+- 25. P. Boavida de Brito and M. S. Weiss. Spaces of smooth embeddings and conﬁguration categories. Journal of Topology, 11(1):65–143, 2018.
+- 26. P. Bonventre and L. A. Pereira. Equivariant dendroidal sets and simplicial operads. arXiv preprint arXiv:1911.06399, 2019.
+- 27. P. Bonventre and L. A. Pereira. Equivariant dendroidal Segal spaces and G–∞–operads. Algebraic & Geometric Topology, 20(6):2687–2778, 2020.
+- 28. A. K. Bousﬁeld. The localization of spaces with respect to homology. Topology, 14(2):133–150, 1975.
+- 29. A. K. Bousﬁeld. The localization of spectra with respect to homology. Topology, 18(4):257–281, 1979.
+- 30. A. K. Bousﬁeld. Homotopical localizations of spaces. American Journal of Mathematics, 119(6):1321–1354, 1997.
+- 31. A. K. Bousﬁeld and E. M. Friedlander. Homotopy theory ofγ-spaces, spectra, and bisimplicial sets. In Geometric applications of homotopy theory II, pages 80–130. Springer, 1978.
+- 32. A. K. Bousﬁeld and D. M. Kan. Homotopy limits, completions and localizations, volume 304. Springer Lecture Notes, 1972.
+- 33. K. S. Brown. Abstract homotopy theory and generalized sheaf cohomology. Transactions of the American Mathematical Society, 186:419–458, 1973.
+- 34. G. Caviglia and J. J. Gutiérrez. Morita homotopy theory for (∞, 1)-categories and ∞-operads. In Forum Mathematicum, volume 31, pages 661–684. De Gruyter, 2019.
+- 35. G. Caviglia and G. Horel. Rigidiﬁcation of higher categorical structures. Algebraic & Geometric Topology, 16(6):3533–3562, 2016.
+- 36. M. Ching. Bar constructions for topological operads and the Goodwillie derivatives of the identity. Geometry & Topology, 9(2):833–934, 2005.
+- 37. M. Ching. Bar–cobar duality for operads in stable homotopy theory. Journal of Topology, 5(1):39–80, 2012.
+- 38. H. Chu and R. Haugseng. Enriched ∞-operads. Advances in Mathematics, 361, 2020.
+- 39. H. Chu, R. Haugseng, and G. Heuts. Two models for the homotopy theory of ∞-operads. Journal of Topology, 11(4):857–873, 2018.
+- 40. D.-C. Cisinski and I. Moerdijk. Dendroidal sets as models for homotopy operads. Journal of Topology, 4(2):257–299, 2011.
+- 41. D.-C. Cisinski and I. Moerdijk. Dendroidal Segal spaces and ∞-operads. Journal of Topology, 6(3):675–704, 2013.
+- 42. D.-C. Cisinski and I. Moerdijk. Dendroidal sets and simplicial operads. Journal of Topology, 6(3):705–756, 2013.
+- 43. D.-C. Cisinski and I. Moerdijk. Note on the tensor product of dendroidal sets. arXiv preprint arXiv:1403.6507, 2014.
+- 44. J. Conant and K. Vogtmann. On a theorem of Kontsevich. Algebraic & Geometric Topology, 3(2):1167–1224, 2003.
+- 45. J.-M. Cordier. Sur la notion de diagramme homotopiquement cohérent. Cahiers de topologie et géométrie diﬀérentielle catégoriques, 23(1):93–112, 1982.
+- 46. S. E. Crans. Quillen closed model structures for sheaves. Journal of Pure and Applied Algebra, 101(1):35–57, 1995.
+- 47. E. B. Curtis. Simplicial homotopy theory. Advances in Mathematics, 6(2):107–209, 1971.
+- 48. P. Deligne. Théorie de Hodge, III. Publications Mathématiques de l’Institut des Hautes Études Scientiﬁques, 44(1):5–77, 1974.
+- 49. D. Dugger. Universal homotopy theories. Advances in Mathematics, 164(1):144–176, 2001.
+- 50. W. G. Dwyer and D. M. Kan. Function complexes in homotopical algebra. Topology, 19(4):427–440, 1980.
+- 51. W. G. Dwyer and D. M. Kan. Simplicial localizations of categories. J. Pure Appl. Algebra, 17(3):267–284, 1980.
+- 52. W. G. Dwyer and J. Spalinski. Homotopy theories and model categories. Handbook of algebraic topology, 73:126, 1995.
+- 53. T. Dyckerhoﬀand M. Kapranov. Higher Segal spaces. Springer, 2019.
+- 54. S. Eilenberg and J. A. Zilber. Semi-simplicial complexes and singular homology. Annals of Mathematics, pages 499–513, 1950.
+- 55. A. D. Elmendorf and M. A. Mandell. Rings, modules, and algebras in inﬁnite loop space theory. Advances in Mathematics, 205(1):163–228, 2006.
+- 56. E. D. Farjoun. Cellular spaces, null spaces and homotopy localization. Springer, 2006.
+- 57. Z. Fiedorowicz and R. M. Vogt. An additivity theorem for the interchange of En structures. Advances in Mathematics, 273:421–484, 2015.
+- 58. B. Fresse. Koszul duality of operads. Cont. Math, 346:115–215, 2004.
+- 59. E. M. Friedlander. Etale Homotopy of Simplicial Schemes, volume 104 of Annals of Mathematics Studies. Princeton University Press, 1982.
+- 60. W. Fulton and R. MacPherson. A compactiﬁcation of conﬁguration spaces. Annals of Mathematics, 139(1):183–225, 1994.
+- 61. P. Gabriel and M. Zisman. Calculus of fractions and homotopy theory, volume 35 of Grundlehren. Springer, 1967.
+- 62. D. Gepner and R. Haugseng. Enriched ∞-categories via non-symmetric ∞-operads. Advances in Mathematics, 279:575–716, 2015.
+- 63. D. Gepner, R. Haugseng, and J. Kock. ∞-operads as analytic monads. arXiv preprint arXiv:1712.06469, 2017.
+- 64. E. Getzler. Batalin-Vilkovisky algebras and two-dimensional topological ﬁeld theories. Communications in mathematical physics, 159(2):265–285, 1994.
+- 65. E. Getzler and J. D. S. Jones. Operads, homotopy algebra and iterated integrals for double loop spaces. arXiv preprint hep-th/9403055, 1994.
+- 66. E. Getzler and M. M. Kapranov. Cyclic operads and cyclic homology. In Geometry, topology, and physics, pages 167–201. International Press, 1995.
+- 67. E. Getzler and M. M. Kapranov. Modular operads. Compositio Mathematica, 110(1):65–125, 1998.
+- 68. V. Ginzburg and M. Kapranov. Koszul duality for operads. Duke mathematical journal, 76(1):203–272, 1994.
+- 69. P. G. Goerss and J. F. Jardine. Simplicial homotopy theory. Birkhäuser, 1999.
+- 70. F. Göppl. A spectral sequence for spaces of maps between operads. arXiv preprint arXiv:1810.05589, 2018.
+- 71. J. J. Gutiérrez, A. Lukacs, and I. Weiss. Dold–Kan correspondence for dendroidal abelian groups. Journal of Pure and Applied Algebra, 215(7):1669–1687, 2011.
+- 72. P. Hackney, M. Robertson, and D. Yau. Higher cyclic operads. Algebraic & Geometric Topology, 19(2):863–940, 2019.
+- 73. P. Hackney, M. Robertson, and D. Yau. A graphical category for higher modular operads. Advances in Mathematics, 365:107044, 2020.
+- 74. P. Hackney, M. Robertson, and D. Yau. Modular operads and the nerve theorem. Advances in Mathematics, 370:107206, 2020.
+- 75. P. Hackney, M. Robertson, and D. Y. Yau. Inﬁnity properads and inﬁnity wheeled properads. Springer, 2015.
+- 76. R. Haugseng. ∞-operads via symmetric sequences. Mathematische Zeitschrift, 301(1):115–171, 2022.
+- 77. G. Heuts. Algebras over inﬁnity-operads. arXiv preprint arXiv:1110.1776, 2011.
+- 78. G. Heuts. An inﬁnite loop space machine for inﬁnity-operads. arXiv preprint arXiv:1112.0625, 2011.
+- 79. G. Heuts. Goodwillie approximations to higher categories. Memoirs of the American Mathematical Society, 272(1333), 2021.
+- 80. G. Heuts, V. Hinich, and I. Moerdijk. On the equivalence between Lurie’s model and the dendroidal model for inﬁnity-operads. Advances in Mathematics, 302:869–1043, 2016.
+- 81. G. Heuts and I. Moerdijk. Left ﬁbrations and homotopy colimits. Mathematische Zeitschrift, 279(3-4):723–744, 2015.
+- 82. M. A. Hill, M. J. Hopkins, and D. C. Ravenel. Equivariant Stable Homotopy Theory and the Kervaire Invariant Problem, volume 40. Cambridge University Press, 2021.
+- 83. V. Hinich. Homological algebra of homotopy algebras. Communications in algebra, 25(10):3291–3323, 1997.
+- 84. P. S. Hirschhorn. Model categories and their localizations. Number 99 in Mathematical Surveys and Monographs. American Mathematical Soc., 2009.
+- 85. A. Hirschowitz and C. Simpson. Descente pour les n-champs (descent for n-stacks). arXiv preprint math/9807049, 1998.
+- 86. E. Hoﬀbeck and I. Moerdijk. Shuﬄes of trees. European Journal of Combinatorics, 71:55–72, 2018.
+- 87. E. Hoﬀbeck and I. Moerdijk. Homology of inﬁnity-operads. arXiv preprint arXiv:2105.11943, 2021.
+- 88. M. Hovey. Model categories. Number 63 in Mathematical Surveys and Monographs. American Mathematical Soc., 2007.
+- 89. L. Illusie. Complexe cotangent et déformations II, volume 283. Springer Lecture Notes, 1972.
+- 90. A. Joyal. The Theory of Quasi-categories and its Applications. Lectures at the CRM (Barcelona)(2008).
+- 91. A. Joyal. Letter to Alexander Grothendieck. Dated 11/4/84, 1984.
+- 92. A. Joyal. Quasi-categories and Kan complexes. Journal of Pure and Applied Algebra, 175(1-3):207–222, 2002.
+- 93. A. Joyal and J. Kock. Feynman graphs, and nerve theorem for compact symmetric multicategories. Electronic Notes in Theoretical Computer Science, 270(2):105–113, 2011.
+- 94. A. Joyal and M. Tierney. Quasi-categories vs Segal spaces. In Categories in algebra, geometry and mathematical physics, volume 431 of Contemp. Math. Amer. Math. Soc., 2007.
+- 95. D. M. Kan. Abstract homotopy. Proceedings of the National Academy of Sciences of the United States of America, 41(12):1092, 1955.
+- 96. D. M. Kan. On css complexes. American Journal of Mathematics, 79(3):449–476, 1957.
+- 97. D. M. Kan. A combinatorial deﬁnition of homotopy groups. Annals of Mathematics, pages 282–312, 1958.
+- 98. D. M. Kan. On homotopy theory and css groups. Annals of Mathematics, pages 38–53, 1958.
+- 99. J. Kock. Polynomial functors and trees. International Mathematics Research Notices, 2011(3):609–673, 2010.
+- 100. M. Kontsevich and Y. Soibelman. Deformations of algebras over operads and the Deligne conjecture. Math. Phys. Stud, 21:255–307, 2000.
+- 101. K. Lamotke. Semisimpliziale algebraische Topologie, volume 147 of Grundlehren. Springer-Verlag, 1968.
+- 102. B. Le Grignou. From homotopy operads to inﬁnity-operads. Journal of Noncommutative Geometry, 11(1):309–365, 2017.
+- 103. J.-L. Loday. La renaissance des opérades. Astérisque, 237:47–74, 1996.
+- 104. J.-L. Loday and B. Vallette. Algebraic operads, volume 346 of Grundlehren. Springer, 2012.
+- 105. J. Lurie. Higher Topos Theory. Princeton University Press, 2009.
+- 106. J. Lurie. Higher algebra, 2012.
+- 107. S. MacLane. Categorical algebra. Bulletin of the American Mathematical Society, 71(1):40–106, 1965.
+- 108. S. Mahanta. C∗-algebraic drawings of dendroidal sets. Algebraic & Geometric Topology, 19(3):1171–1206, 2019.
+- 109. E. Mann and M. Robalo. Brane actions, categoriﬁcations of Gromov–Witten theory and quantum K–theory. Geometry & Topology, 22(3):1759–1836, 2018.
+- 110. M. Markl, S. Shnider, and J. D. Stasheﬀ. Operads in algebra, topology and physics. Number 96 in Mathematical Surveys and Monographs. American Mathematical Soc., 2002.
+- 111. J. P. May. Simplicial objects in algebraic topology, volume 11. University of Chicago Press, 1967.
+- 112. J. P. May. The Geometry of Iterated Loop Spaces, volume 271 of Lecture Notes in Mathematics. Springer, 1972.
+- 113. D. McDuﬀand G. Segal. Homology ﬁbrations and the “group-completion” theorem. Inventiones mathematicae, 31(3):279–284, 1976.
+- 114. I. Moerdijk and J. Nuiten. Minimal ﬁbrations of dendroidal sets. Algebraic & Geometric Topology, 16(6):3581–3614, 2016.
+- 115. I. Moerdijk and B. Toën. Simplicial methods for operads and algebraic geometry. Advanced Courses in Mathematics. CRM Barcelona. Birkhäuser, 2010.
+- 116. I. Moerdijk and I. Weiss. Dendroidal sets. Algebraic & Geometric Topology, 7(3):1441–1470, 2007.
+- 117. I. Moerdijk and I. Weiss. On inner Kan complexes in the category of dendroidal sets. Advances in Mathematics, 221(2):343–389, 2009.
+- 118. J. C. Moore. Semi-simplicial complexes and postnikov systems. In Symposium Internationale de Topologica Algebraica, pages 232–247, 1958.
+- 119. F. Morel and V. Voevodsky. A1-homotopy theory of schemes. Inst. Hautes Études Sci. Publ. Math., 90, 1999.
+- 120. T. Nikolaus. Algebraic K-theory of inﬁnity-operads. Journal of K-theory, 14:614–641, 2014.
+- 121. D. Pavlov and J. Scholbach. Admissibility and rectiﬁcation of colored symmetric operads. Journal of Topology, 11(3):559–601, 2018.
+- 122. L. A. Pereira. Equivariant dendroidal sets. Algebraic & Geometric Topology, 18(4):2179–2244, 2018.
+- 123. D. G. Quillen. Homotopical algebra, volume 43. Springer, 1967.
+- 124. D. G. Quillen. Rational homotopy theory. Annals of Mathematics, 2:205–295, 1969.
+- 125. D. G. Quillen. On the (co-) homology of commutative rings. In Proc. Symp. Pure Math, volume 17, pages 65–87, 1970.
+- 126. D. G. Quillen. Higher algebraic K-theory. I. Springer Lecture Notes in Math., 341:85–147, 1973.
+- 127. C. L. Reedy. Homotopy theory of model categories. unpublished manuscript, 1974.
+- 128. C. W. Rezk. Spaces of algebra structures and cohomology of operads. PhD thesis, Massachusetts Institute of Technology, 1996.
+- 129. C. W. Rezk. A model for the homotopy theory of homotopy theory. Transactions of the American Mathematical Society, 353(3):973–1007, 2001.
+- 130. M. Robertson. The homotopy theory of simplicially enriched multicategories. arXiv preprint arXiv:1111.4146, 2011.
+- 131. P. Salvatore. Conﬁguration operads, minimal models and rational curves. PhD thesis, University of Oxford, 1998.
+- 132. P. Salvatore. A cell decomposition of the Fulton–MacPherson operad. arXiv preprint arXiv:1906.07694, 2019.
+- 133. G. Segal. Categories and cohomology theories. Topology, 13(3):293–312, 1974.
+- 134. D. P. Sinha. Manifold-theoretic compactiﬁcations of conﬁguration spaces. Selecta Mathematica, 10(3):391–428, 2004.
+- 135. J. D. Stasheﬀ. Homotopy associativity of H-spaces. I, II. Trans. Amer. Math. Soc. 108 (1963), 275-292; ibid., 108:293–312, 1963.
+- 136. D. Sullivan. Geometric topology, part I: Localization, periodicity and Galois symmetry. Notes, MIT, 1970.
+- 137. B. Toën. Operations on derived moduli spaces of branes. arXiv preprint arXiv:1307.0405, 2013.
+- 138. B. Vallette. A Koszul duality for props. Transactions of the American Mathematical Society, 359(10):4865–4943, 2007.
+- 139. R. M. Vogt. Homotopy limits and colimits. Mathematische Zeitschrift, 134(1):11–52, 1973.
+- 140. T. Walde. 2–Segal spaces as invertible inﬁnity-operads. Algebraic & Geometric Topology, 21(1):211–246, 2021.
+- 141. M. S. Weiss. Truncated operads and simplicial spaces. Tunisian Journal of Mathematics, 1(1):109–126, 2019.

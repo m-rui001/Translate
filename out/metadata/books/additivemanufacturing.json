@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "additivemanufacturing",
+  "title": "增材制造指南",
+  "subtitle": "",
+  "original_title": "A Guide to Additive Manufacturing",
+  "authors": [
+    "Damir Godec",
+    "Joamin Gonzalez-Gutierrez",
+    "Axel Nordin",
+    "Eujin Pei",
+    "Julia Ureña Alcázar"
+  ],
+  "authors_zh": [
+    "达米尔·戈德茨",
+    "霍阿明·冈萨雷斯-古铁雷斯",
+    "阿克塞尔·诺丁",
+    "裴跃金",
+    "胡莉娅·乌雷尼亚·阿尔卡萨尔"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Switzerland AG",
+  "source_year": "2022",
+  "source_edition": "corrected publication 2022",
+  "source_isbn": [
+    "9783031058622",
+    "9783031058639"
+  ],
+  "source_doi": "10.1007/978-3-031-05863-9",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统介绍增材制造（AM）的基本概念、工艺分类、通用流程、标准化、面向增材制造的设计（DfAM）、工艺仿真与拓扑优化、典型应用、材料与工艺参数开发，以及功能梯度材料与功能梯度增材制造。全书由欧盟 Horizon 2020 项目 INEX-ADAM 联盟的五所研究机构合作编写，共 8 章，涵盖从 SLA、DLP、PolyJet、粘结剂喷射、粉末床熔融到材料挤出的主要增材制造技术，兼顾聚合物与金属两大材料体系，并配有大量工艺示意图、工程照片与数据图表，可作为增材制造教学与工程实践的参考用书。",
+  "keywords": [
+    "增材制造",
+    "3D 打印",
+    "光固化",
+    "粉末床熔融",
+    "材料挤出",
+    "面向增材制造的设计",
+    "拓扑优化",
+    "功能梯度材料"
+  ],
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "pdf": "out/增材制造指南（坟头草译）.pdf",
+  "pages": 237,
+  "cjk_chars": 120742,
+  "word_count": 134445
+}

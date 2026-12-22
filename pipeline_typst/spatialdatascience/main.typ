@@ -1,7 +1,22 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
 
-#cover-page()
+#cover-page-kit((
+  layout: "light", motif: "contours", seed: 4,
+  bg: rgb("#f3efe6"), deep: rgb("#0e3b3e"), panel: rgb("#125457"), ink: rgb("#14343a"), subink: rgb("#64706c"), accent: rgb("#1f7a74"), accent2: rgb("#e8c78f"), m1: rgb("#d9c58f"), m2: rgb("#f0b06a"), m3: rgb("#125457"),
+  size: 44pt,
+  subsize: 19pt,
+  series: "ROUTLEDGE · DATA SCIENCE",
+  title: ("空间数据科学",),
+  zhsub: "基于 R 的应用",
+  orig: "Spatial Data Science: With Applications in R",
+  tags: "空间数据 · R · 地理信息 · 空间统计",
+  authors: "Edzer Pebesma　Roger Bivand　著",
+  authors_orig: "Routledge · 2023",
+  pub: "Routledge　·　2023",
+  foot: "中文全译本",
+))
 #title-page()
 
 #set page(numbering: "i")

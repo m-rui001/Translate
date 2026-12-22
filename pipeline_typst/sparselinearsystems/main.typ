@@ -1,7 +1,20 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
 
-#cover-page()
+#cover-page-kit((
+  layout: "dark", motif: "mesh", seed: 7,
+  bg: rgb("#0b1f2a"), deep: rgb("#0b1f2a"), panel: rgb("#12313f"), ink: rgb("#f2f4ee"), subink: rgb("#a9c1cc"), accent: rgb("#6fc3b8"), accent2: rgb("#e6b45e"), m1: rgb("#6fc3b8"), m2: rgb("#e6b45e"), m3: rgb("#12313f"),
+  size: 40pt,
+  series: "BIRKHÄUSER · NUMERICAL ANALYSIS",
+  title: ("稀疏线性系统算法",),
+  orig: "Algorithms for Sparse Linear Systems",
+  tags: "数值线性代数 · 稀疏矩阵 · 迭代法 · 科学计算",
+  authors: "Jennifer Scott　Miroslav Tůma　著",
+  authors_orig: "Birkhäuser · 2023",
+  pub: "Birkhäuser　·　2023",
+  foot: "开放获取 · CC BY 4.0",
+))
 #title-page()
 
 #set page(numbering: "i")

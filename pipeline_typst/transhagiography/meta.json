@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "transhagiography",
+  "title": "中世纪圣徒传记中的跨性别与性别酷儿主体",
+  "subtitle": "",
+  "original_title": "Trans and Genderqueer Subjects in Medieval Hagiography",
+  "authors": [
+    "Alicia Spencer-Hall",
+    "Blake Gutt"
+  ],
+  "authors_zh": [
+    "阿莉西亚·斯宾塞-霍尔",
+    "布莱克·古特"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Amsterdam University Press",
+  "source_year": "2021",
+  "source_edition": "Hagiography Beyond Tradition",
+  "source_isbn": [
+    "978 94 6298 824 8",
+    "978 90 4854 026 6"
+  ],
+  "source_doi": "10.5117/9789462988248",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书是首部系统考察中世纪圣徒传记中跨性别与性别酷儿主体的跨学科论文集。十篇专题论文与导论、尾声、术语指南一道，重新审视圣徒传记这一传统文类中被二元性别规范遮蔽的身体、身份与欲望：从被指派为女性身份而死去的修士约瑟夫、卡普格雷夫笔下的圣凯瑟琳、跨性别先知胡安娜·德·拉·克鲁斯，到尼基塔斯·大卫笔下的牧首伊格纳提奥斯、中世纪艺术中带有非二元意味的基督伤口与圣欧弗洛西娜手稿插图、铁器时代斯堪的纳维亚墓葬中的性别酷儿死者，直至《南特伊的特里斯坦》与圣马里诺斯等文本中的跨性别圣徒。各章兼采历史学、艺术史、文学分析与跨性别研究视角，展现跨性别经验在中世纪圣徒传记中始终存在，并为当代跨性别研究提供历史纵深。",
+  "keywords": [
+    "中世纪圣徒传记",
+    "跨性别研究",
+    "性别酷儿",
+    "中世纪研究",
+    "酷儿理论",
+    "圣徒崇拜",
+    "性别理论"
+  ],
+  "pages": 162,
+  "pdf": "out/中世纪圣徒传记中的跨性别与性别酷儿主体（坟头草译）.pdf",
+  "cjk_chars": 171280,
+  "word_count": 193399
+}

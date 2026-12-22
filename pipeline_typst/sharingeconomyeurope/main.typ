@@ -1,55 +1,25 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
 
 #set heading(numbering: none)
 #set document(title: "欧洲共享经济：发展、实践与矛盾")
 
-// ———— 封面 ————
-#page(margin: 0cm, numbering: none)[
-  #place(top + left, rect(width: 100%, height: 0.65cm, fill: rgb("#1c4450"), stroke: none))
-  #place(top + left, dy: 0.65cm, rect(width: 100%, height: 0.2cm, fill: rgb("#c08a45"), stroke: none))
-  #v(3.9cm)
-  #align(center)[
-    #text(font: ("Times New Roman", "Noto Sans SC"), size: 11.5pt,
-          fill: rgb("#5c6b78"), weight: "bold", tracking: 1pt)[Palgrave Macmillan · Springer Nature]
-    #v(1.0em)
-    #block(width: 84%)[
-      #set par(leading: 0.72em, first-line-indent: 0pt, justify: false)
-      #align(center, text(font: ("Noto Sans SC", "Times New Roman"), size: 35pt,
-                          weight: "bold", fill: rgb("#1c4450"))[欧洲共享经济])
-      #v(0.22em)
-      #align(center, text(font: ("Noto Sans SC", "Times New Roman"), size: 20pt,
-                          fill: rgb("#1c4450"))[发展、实践与矛盾])
-    ]
-    #v(1.7em)
-    #line(length: 5cm, stroke: 0.8pt + rgb("#c08a45"))
-    #v(1.5em)
-    #block(width: 82%)[
-      #set par(leading: 0.8em, first-line-indent: 0pt, justify: false)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 12.5pt,
-            fill: rgb("#33474f"))[The Sharing Economy in Europe: \
-      Developments, Practices, and Contradictions]
-    ]
-    #v(2.5em)
-    #block(width: 84%)[
-      #set par(leading: 0.8em, first-line-indent: 0pt, justify: false)
-      #text(size: 11.2pt)[
-        维达·切斯努伊蒂特　安杰伊·克利姆丘克\
-        克里斯蒂娜·米格尔　加布里埃拉·阿夫拉姆　编
-      ]
-      #v(0.45em)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 9.8pt, fill: rgb("#4a5661"))[
-        Vida Česnuitytė · Andrzej Klimczuk · Cristina Miguel · Gabriela Avram (eds.)
-      ]
-    ]
-    #v(2.9em)
-    #text(size: 10.5pt, fill: rgb("#4a5661"))[中译本　坟头草　译]
-  ]
-  #place(bottom + center, dy: -1.4cm)[
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 9pt, fill: rgb("#7a8b99"))[Palgrave Macmillan]
-  ]
-  #place(bottom + left, rect(width: 100%, height: 0.35cm, fill: rgb("#1c4450"), stroke: none))
-]
+#cover-page-kit((
+  layout: "split", motif: "network", seed: 10,
+  bg: rgb("#f2efe6"), deep: rgb("#0e3336"), ink: rgb("#f5f1e4"), subink: rgb("#687069"), accent: rgb("#dfa85e"), accent2: rgb("#ecd3a0"), accent_ink: rgb("#9a6522"), bodyink: rgb("#14343a"), m1: rgb("#165257"), m2: rgb("#b77a30"), m3: rgb("#f2efe6"),
+  size: 42pt,
+  subsize: 18pt,
+  series: "PALGRAVE · ECONOMICS",
+  title: ("欧洲共享经济",),
+  zhsub: "发展、实践与矛盾",
+  orig: "The Sharing Economy in Europe: Developments, Practices, and Contradictions",
+  tags: "共享经济 · 平台经济 · 欧洲 · 劳动",
+  authors: "Vida Česnuitytė 等　编",
+  authors_orig: "Česnuitytė · Klimczuk · Miguel · Avram (Eds.)",
+  pub: "Palgrave Macmillan　·　2022",
+  foot: "开放获取 · CC BY 4.0",
+))
 
 // ———— 版权页 ————
 #page(numbering: none)[

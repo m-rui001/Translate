@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "lfg",
+  "title": "词汇功能语法手册",
+  "subtitle": "",
+  "original_title": "Handbook of Lexical Functional Grammar",
+  "authors": [
+    "Mary Dalrymple"
+  ],
+  "authors_zh": [
+    "玛丽·达尔林普尔"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Language Science Press",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-96110-424-6",
+    "978-3-98554-082-2"
+  ],
+  "source_doi": "10.5281/zenodo.10037797",
+  "source_license": "CC BY 4.0",
+  "description": "本书是词汇功能语法（Lexical Functional Grammar, LFG）领域的综合性手册，由玛丽·达尔林普尔主编。全书分七编共四十三章：第一编阐述 LFG 的架构与核心概念；第二编讨论照应、一致、格、复合谓语、并列、小句结构、无界依存、否定、名词短语、代词并入、提升与控制等语法现象；第三编处理 Glue 语义、论元结构与映射理论、韵律、信息结构与形态等模块与接口；第四编涉及历史语言学及最优性理论；第五编考察形式与计算性质、计算实现与应用、树库驱动的剖析与语法归纳、LFG 树库；第六编按语系与地区综述非洲、澳大利亚、南岛、凯尔特、大陆西日耳曼、芬兰-乌戈尔、罗曼、斯堪的纳维亚、闪米特、汉语族与斯拉夫语言研究；第七编将 LFG 与认知及构式语法、依存语法、HPSG、最简方案、角色与指称语法、更简句法及树邻接语法进行比较。书末附术语表与索引。",
+  "keywords": [
+    "词汇功能语法",
+    "LFG",
+    "句法理论",
+    "f-结构",
+    "c-结构",
+    "功能结构",
+    "成分结构",
+    "语言类型学",
+    "计算语言学"
+  ],
+  "pages": 1020,
+  "cjk_chars": 760421,
+  "word_count": 966847,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/词汇功能语法手册（坟头草译）.pdf"
+}

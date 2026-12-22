@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // ============================================================
 //  《街头数学》中文译本 —— 主文件
 //  使用 Typst 0.15.1 与 CeTZ 0.5.3 排版
@@ -79,43 +80,23 @@
 #set page(header: running-header())
 
 // ============================================================
-//  封面
-// ============================================================
-#set page(header: none, margin: 0pt)
-#block(width: 100%, height: 240mm, fill: rgb("#f5f2ea"), {
-  // 封面几何装饰：以 CeTZ 绘制
-  place(top + right, dx: -8mm, dy: 8mm, canvas({
-    import draw: *
-    set-style(stroke: (paint: rgb("#1f4e79").lighten(40%), thickness: 0.6pt))
-    // 一组逐渐旋转的等腰直角三角形，呼应“图像证明”
-    for i in range(0, 9) {
-      group({
-        rotate(i * 45deg, origin: (0, 0))
-        line((0, 0), (1.62, 0), (0, 1.62), close: true, stroke: (paint: rgb("#1f4e79").lighten(20% + i * 6%), thickness: 0.55pt))
-      })
-    }
-    set-style(stroke: none, fill: rgb("#1f4e79").lighten(75%))
-    circle((0, 0), radius: 0.16)
-  }))
-  pad(left: 20mm, top: 34mm, right: 18mm, bottom: 8mm)[
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 10pt, tracking: 0.3em, fill: accent)[数学思维 · 译本]
-    #v(10mm)
-    #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 48pt, weight: "bold", fill: rgb("#16324f"))[街头数学]
-    #v(7mm)
-    #line(length: 30mm, stroke: 1.6pt + rgb("#b07a2a"))
-    #v(8mm)
-    #block(width: 105mm)[
-      #set par(leading: 0.85em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 16pt, fill: luma(55))[有根据的猜测与\ 伺机而动的解题艺术]
-    ]
-    #v(1fr)
-    #text(size: 12pt, fill: luma(45))[桑乔伊·马哈詹　著]
-    #v(3mm)
-    #text(size: 10.5pt, fill: luma(55))[卡弗·A. 米德　序]
-    #v(9mm)
-    #text(size: 11pt, fill: luma(45))[坟头草　译]
-  ]
-})
+#cover-page-kit((
+  layout: "light", motif: "mesh", seed: 6,
+  bg: rgb("#f3f1e9"), deep: rgb("#16213e"), panel: rgb("#1d2b4f"), ink: rgb("#17213a"), subink: rgb("#676b76"), accent: rgb("#9c6b22"), accent2: rgb("#e5c47f"), m1: rgb("#9fb3d9"), m2: rgb("#e5c47f"), m3: rgb("#1d2b4f"),
+  w: 170mm,
+  h: 240mm,
+  size: 42pt,
+  subsize: 15pt,
+  series: "MIT PRESS · MATHEMATICS",
+  title: ("街头数学",),
+  zhsub: "有根据的猜测与伺机而动的解题艺术",
+  orig: "Street-Fighting Mathematics: The Art of Educated Guessing and Opportunistic Problem Solving",
+  tags: "数学思维 · 估算 · 量纲分析 · 解题",
+  authors: "桑乔伊·马哈詹　著",
+  authors_orig: "Sanjoy Mahajan · MIT Press, 2010",
+  pub: "MIT Press　·　2010",
+  foot: "中文全译本",
+))
 
 // ---------- 内封 ----------
 #pagebreak()

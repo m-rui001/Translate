@@ -1,4 +1,49 @@
 {
+  "transhagiography": {
+    "schema": 1,
+    "id": "transhagiography",
+    "title": "中世纪圣徒传记中的跨性别与性别酷儿主体",
+    "subtitle": "",
+    "original_title": "Trans and Genderqueer Subjects in Medieval Hagiography",
+    "authors": [
+      "Alicia Spencer-Hall",
+      "Blake Gutt"
+    ],
+    "authors_zh": [
+      "阿莉西亚·斯宾塞-霍尔",
+      "布莱克·古特"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Amsterdam University Press",
+    "source_year": "2021",
+    "source_edition": "Hagiography Beyond Tradition",
+    "source_isbn": [
+      "978 94 6298 824 8",
+      "978 90 4854 026 6"
+    ],
+    "source_doi": "10.5117/9789462988248",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "本书是首部系统考察中世纪圣徒传记中跨性别与性别酷儿主体的跨学科论文集。十篇专题论文与导论、尾声、术语指南一道，重新审视圣徒传记这一传统文类中被二元性别规范遮蔽的身体、身份与欲望：从被指派为女性身份而死去的修士约瑟夫、卡普格雷夫笔下的圣凯瑟琳、跨性别先知胡安娜·德·拉·克鲁斯，到尼基塔斯·大卫笔下的牧首伊格纳提奥斯、中世纪艺术中带有非二元意味的基督伤口与圣欧弗洛西娜手稿插图、铁器时代斯堪的纳维亚墓葬中的性别酷儿死者，直至《南特伊的特里斯坦》与圣马里诺斯等文本中的跨性别圣徒。各章兼采历史学、艺术史、文学分析与跨性别研究视角，展现跨性别经验在中世纪圣徒传记中始终存在，并为当代跨性别研究提供历史纵深。",
+    "keywords": [
+      "中世纪圣徒传记",
+      "跨性别研究",
+      "性别酷儿",
+      "中世纪研究",
+      "酷儿理论",
+      "圣徒崇拜",
+      "性别理论"
+    ],
+    "pages": 162,
+    "pdf": "out/中世纪圣徒传记中的跨性别与性别酷儿主体（坟头草译）.pdf",
+    "cjk_chars": 171280,
+    "word_count": 193399
+  },
   "pulmonaryphysiology": {
     "schema": 1,
     "id": "pulmonaryphysiology",
@@ -185,6 +230,54 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/为公共卫生融合科学与政治（坟头草译）.pdf"
   },
+  "phonology20c": {
+    "schema": 1,
+    "id": "phonology20c",
+    "title": "二十世纪音系学（第二版，修订扩充版）",
+    "subtitle": "",
+    "original_title": "Phonology in the Twentieth Century: Second edition, revised and expanded",
+    "authors": [
+      "Stephen R. Anderson"
+    ],
+    "authors_zh": [
+      "斯蒂芬·R. 安德森"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Language Science Press",
+    "source_year": "2021",
+    "source_edition": "第二版，修订扩充版（History and Philosophy of the Language Sciences 5）",
+    "series": "History and Philosophy of the Language Sciences 5",
+    "source_isbn": [
+      "978-3-96110-327-0",
+      "978-3-98554-023-5"
+    ],
+    "source_doi": "10.5281/zenodo.5509618",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统梳理二十世纪音系学理论的发展史，从索绪尔、喀山学派、布拉格学派、哥本哈根学派、伦敦学派、美国结构主义（博厄斯、萨丕尔、布卢姆菲尔德及其后继者），到生成音系学、《英语音系》、自然生成音系学、自然音系学、节律音系学、自主音段音系学与优选论，以“规则与表征”的张力为线索考察各学派对声音结构的理论建构。第二版修订并扩充了原版内容，增补了大量史学研究成果、学者照片与新版前言，将叙述延伸至二十世纪末。",
+    "keywords": [
+      "音系学",
+      "语言学史",
+      "结构主义语言学",
+      "生成音系学",
+      "区别特征",
+      "优选论",
+      "规则与表征"
+    ],
+    "pages": 282,
+    "cjk_chars": 336052,
+    "word_count": 336052,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/二十世纪音系学（第二版，修订扩充版）（坟头草译）.pdf"
+  },
   "onlinedistanceeducation": {
     "schema": 1,
     "id": "onlinedistanceeducation",
@@ -285,6 +378,110 @@
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
     "pdf": "out/人与机器意识（坟头草译）.pdf"
+  },
+  "aioceanography": {
+    "schema": 1,
+    "id": "aioceanography",
+    "title": "人工智能海洋学",
+    "subtitle": "",
+    "original_title": "Artificial Intelligence Oceanography",
+    "authors": [
+      "Xiaofeng Li",
+      "Fan Wang"
+    ],
+    "authors_zh": [
+      "李雪峰",
+      "王凡"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Singapore",
+    "source_year": "2023",
+    "source_edition": "第一版",
+    "source_isbn": [
+      "978-981-19-6374-2",
+      "978-981-19-6375-9"
+    ],
+    "source_doi": "10.1007/978-981-19-6375-9",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "本书汇集人工智能在海洋学中应用的最新研究，涵盖纯数据驱动的预报、数据集重构以及从遥感影像中检测或提取海洋特征。全书围绕海洋大数据与多种机器学习、深度学习方法展开，包括海表温度与次表层温盐重构、中尺度涡与海平面异常检测、海冰分类与制图、内孤立波与船舶检测、潮滩水边线提取、有害藻华识别以及底栖生物检测与定量等主题，阐明了人工智能技术推动海洋科学快速发展的巨大潜力。",
+    "keywords": [
+      "人工智能",
+      "海洋学",
+      "深度学习",
+      "遥感",
+      "海洋大数据",
+      "海表温度",
+      "海冰",
+      "目标检测"
+    ],
+    "pages": 216,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/人工智能海洋学（坟头草译）.pdf",
+    "cjk_chars": 100429,
+    "word_count": 125460
+  },
+  "introhci": {
+    "schema": 1,
+    "id": "introhci",
+    "title": "人机交互导论",
+    "subtitle": "",
+    "original_title": "Introduction to Human-Computer Interaction",
+    "authors": [
+      "Kasper Hornbæk",
+      "Per Ola Kristensson",
+      "Antti Oulasvirta"
+    ],
+    "authors_zh": [
+      "卡斯帕·霍恩贝克",
+      "佩尔·奥拉·克里斯滕松",
+      "安蒂·奥拉维尔塔"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Oxford University Press",
+    "source_year": "2025",
+    "source_edition": "第一版",
+    "source_isbn": [
+      "9780192864543",
+      "9780192864550"
+    ],
+    "source_doi": "10.1093/oso/9780192864543.001.0001",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "本书是牛津大学出版社 2025 年出版的人机交互导论性教材，作者为 Kasper Hornbæk、Per Ola Kristensson 与 Antti Oulasvirta。全书分为九大部分、共 46 章，系统介绍人机交互的学科概貌、理解人的知觉/运动/认知/需求/体验/协作/沟通、用户研究方法、交互理论、用户界面与交互技术、设计、工程与评估，并在末章总结合集人机交互原则。内容兼顾理论、设计与工程实践，配有大量论文案例、插图、表格与练习。",
+    "keywords": [
+      "人机交互",
+      "HCI",
+      "用户界面",
+      "交互设计",
+      "用户体验",
+      "可用性",
+      "用户研究",
+      "认知心理学",
+      "交互技术",
+      "评估方法"
+    ],
+    "pages": 568,
+    "cjk_chars": 506613,
+    "word_count": 538520,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/人机交互导论（坟头草译）.pdf"
   },
   "humangenome": {
     "schema": 1,
@@ -440,6 +637,47 @@
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
     "pdf": "out/从内部理解人工智能（坟头草译）.pdf"
+  },
+  "quantumshannon": {
+    "schema": 1,
+    "id": "quantumshannon",
+    "title": "从经典到量子香农理论",
+    "subtitle": "",
+    "original_title": "From Classical to Quantum Shannon Theory",
+    "authors": [
+      "Mark M. Wilde"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Cambridge University Press / arXiv",
+    "source_year": "2019",
+    "source_edition": "arXiv:1106.1445v8",
+    "source_isbn": [],
+    "source_doi": "10.48550/arXiv.1106.1445",
+    "source_license": "CC BY-NC-SA 3.0",
+    "description": "本书系统讲述从经典香农理论到量子香农理论的完整理论体系，涵盖无噪与有噪量子理论、纯化量子理论、单元量子协议、距离度量、经典与量子信息论、典型性、装填引理与覆盖引理、舒马赫压缩、纠缠操控、经典通信、纠缠辅助经典通信、相干通信、私密经典通信、量子通信与通信资源权衡等主题。",
+    "keywords": [
+      "量子香农理论",
+      "量子信息论",
+      "量子信道",
+      "量子纠错",
+      "纠缠",
+      "容量定理"
+    ],
+    "pages": 371,
+    "cjk_chars": 303776,
+    "word_count": 319885,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/从经典到量子香农理论（坟头草译）.pdf"
   },
   "delftsecomputation": {
     "schema": 1,
@@ -632,6 +870,57 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/伊朗考古：从旧石器时代到阿契美尼德帝国（坟头草译）.pdf"
   },
+  "heattransfer": {
+    "schema": 1,
+    "id": "heattransfer",
+    "title": "传热学教程（第6版）",
+    "subtitle": "",
+    "original_title": "A Heat Transfer Textbook, Sixth Edition",
+    "authors": [
+      "John H. Lienhard V",
+      "John H. Lienhard IV"
+    ],
+    "authors_zh": [
+      "约翰·H. 林哈德五世",
+      "约翰·H. 林哈德四世"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Phlogiston Press",
+    "source_year": "2024",
+    "source_edition": "第6版（Version 6.00，2024年4月19日）",
+    "source_isbn": [],
+    "source_doi": "",
+    "source_license": "© 2024 John H. Lienhard V and John H. Lienhard IV，保留所有权利；作者授权个人使用与非营利教学用途下载打印",
+    "description": "本书是林哈德父子编写的经典工程传热学教材第六版中文全译本。全书共11章，分为五部分：第一部分讲述传热的基本模式、导热方程、热阻、总传热系数与换热器设计；第二部分分析热传导，包括导热方程的求解、量纲分析、翅片设计、非稳态与多维导热；第三部分讨论对流传热，涵盖层流与湍流边界层、管内与绕流强制对流、自然对流与膜状凝结、沸腾及其他相变传热；第四部分讲述辐射传热；第五部分介绍传质。书末附有材料热物性数据、单位换算与符号表，并包含引文索引与主题索引。全书配有大量例题、习题与图表。",
+    "keywords": [
+      "传热学",
+      "热传导",
+      "热对流",
+      "热辐射",
+      "传质",
+      "换热器",
+      "边界层",
+      "自然对流",
+      "沸腾",
+      "凝结",
+      "热物性",
+      "工程热物理"
+    ],
+    "pages": 420,
+    "cjk_chars": 157271,
+    "word_count": 179584,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/传热学教程（第6版）（坟头草译）.pdf"
+  },
   "hyperparametertuning": {
     "schema": 1,
     "id": "hyperparametertuning",
@@ -781,6 +1070,61 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/兄弟会中的姐妹们：哲学学习中的疏离与包容（坟头草译）.pdf"
   },
+  "raytracinggems2": {
+    "schema": 1,
+    "id": "raytracinggems2",
+    "title": "光线追踪精粹 II：基于 DXR、Vulkan 与 OptiX 的下一代实时渲染",
+    "subtitle": "",
+    "original_title": "Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX",
+    "authors": [
+      "Adam Marrs",
+      "Peter Shirley",
+      "Ingo Wald"
+    ],
+    "authors_zh": [
+      "亚当·马尔斯",
+      "彼得·雪莉",
+      "英戈·瓦尔德"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Apress / Springer Nature",
+    "source_year": "2021",
+    "source_edition": "第一版（开放获取）",
+    "source_isbn": [
+      "978-1-4842-7184-1",
+      "978-1-4842-7185-8"
+    ],
+    "source_doi": "10.1007/978-1-4842-7185-8",
+    "source_license": "© 2021 NVIDIA；CC BY-NC-ND 4.0（署名-非商业性使用-禁止演绎 4.0）",
+    "description": "本书是《光线追踪精粹》系列第二卷，汇集 50 篇由 NVIDIA、Epic Games、Remedy 等业界与学术界专家撰写的文章，系统讲解基于 DXR、Vulkan Ray Tracing 与 OptiX 的下一代实时光线追踪技术，涵盖基础求交与着色、采样与降噪、着色与特效、API 与工具、体积与光谱渲染、游戏引擎集成等主题。",
+    "keywords": [
+      "光线追踪",
+      "实时渲染",
+      "DXR",
+      "Vulkan",
+      "OptiX",
+      "路径追踪",
+      "着色器绑定表",
+      "降噪",
+      "全局光照",
+      "采样",
+      "GPU"
+    ],
+    "pages": 393,
+    "cjk_chars": 192818,
+    "word_count": 192818,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/光线追踪精粹 II：基于 DXR、Vulkan 与 OptiX 的下一代实时渲染（坟头草译）.pdf"
+  },
   "socialglobalhealth": {
     "schema": 1,
     "id": "socialglobalhealth",
@@ -929,6 +1273,93 @@
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
     "pdf": "out/全驱系统方法（第一卷）：全局全驱系统（坟头草译）.pdf"
+  },
+  "civilsocietyelites": {
+    "schema": 1,
+    "id": "civilsocietyelites",
+    "title": "公民社会精英",
+    "subtitle": "探索公民社会行动者的构成、再生产、整合与争夺",
+    "original_title": "Civil Society Elites: Exploring the Composition, Reproduction, Integration, and Contestation of Civil Society Actors at the Top",
+    "authors": [
+      "Håkan Johansson",
+      "Anna Meeuwisse"
+    ],
+    "authors_zh": [
+      "奥坎·约翰松",
+      "安娜·米乌维瑟"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Palgrave Macmillan / Springer Nature",
+    "source_year": "2024",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-031-40150-3"
+    ],
+    "source_doi": "10.1007/978-3-031-40150-3",
+    "source_license": "CC BY 4.0",
+    "description": "本书首次系统提出“公民社会精英”概念，将其作为与政治精英和经济精英并列的精英群体加以考察。全书由导论、十三章专题研究与结论组成，围绕公民社会精英的构成、再生产、整合与争夺四条主线，比较意大利、波兰、瑞典、英国、丹麦、香港、美国及欧盟层面的经验，探讨谁占据公民社会顶层职位、其权力与特权如何形成和维持、如何与其他精英群体整合，以及来自内外的挑战如何重塑公民社会权力的分配。",
+    "keywords": [
+      "公民社会精英",
+      "精英研究",
+      "非营利组织",
+      "公民社会",
+      "寡头制",
+      "权力精英",
+      "精英整合",
+      "精英再生产"
+    ],
+    "pages": 134,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/公民社会精英：探索公民社会行动者的构成、再生产、整合与争夺（坟头草译）.pdf",
+    "cjk_chars": 122109,
+    "word_count": 137413
+  },
+  "vetprevmed": {
+    "schema": 1,
+    "id": "vetprevmed",
+    "title": "兽医预防医学",
+    "subtitle": "",
+    "original_title": "Veterinary Preventive Medicine",
+    "authors": [
+      "Margaret Root Kustritz"
+    ],
+    "authors_zh": [
+      "玛格丽特·鲁特·库斯特里茨"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "明尼苏达大学出版社",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "9781946135827"
+    ],
+    "source_doi": "",
+    "source_license": "CC BY-NC 4.0",
+    "description": "预防医学的目标是保护、促进并维持健康与福祉，预防疾病、失能与死亡。兽医预防医学是兽医临床实践的重要组成部分。本书源自明尼苏达大学兽医学院的课程讲义，系统讲解兽医预防医学的核心内容：动物术语与生产术语、疫苗与免疫接种（介绍、个体动物、生产动物）、寄生虫防控、繁殖控制、幼龄动物护理、牙科学、行为学、营养学基础与草食动物、杂食及肉食动物营养、生物安全、庭院家禽/笼养鸟/鱼类/爬行动物/两栖动物、哺乳动物 I 与哺乳动物 II（有袋类）、药物管理，以及非传统宠物物种概览与常见疾病附录。全书兼顾犬猫等伴侣动物与牛、羊、猪、马、家禽等生产动物，突出临床实用性与动物福利。",
+    "keywords": [],
+    "pages": 195,
+    "cjk_chars": 163670,
+    "word_count": 166850,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/兽医预防医学（坟头草译）.pdf"
   },
   "memoryconsistency": {
     "schema": 1,
@@ -1195,7 +1626,7 @@
       "函数逼近",
       "深度学习"
     ],
-    "pages": 203,
+    "pages": 199,
     "cjk_chars": 140349,
     "word_count": 152856,
     "format": "A4 PDF",
@@ -1300,6 +1731,54 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/创业型社会：欧盟改革战略（坟头草译）.pdf"
   },
+  "simplicialhomotopy": {
+    "schema": 1,
+    "id": "simplicialhomotopy",
+    "title": "单纯与树状同伦理论",
+    "subtitle": "",
+    "original_title": "Simplicial and Dendroidal Homotopy Theory",
+    "authors": [
+      "Gijs Heuts",
+      "Ieke Moerdijk"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-031-10446-6",
+      "978-3-031-10447-3"
+    ],
+    "source_doi": "10.1007/978-3-031-10447-3",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统阐述树状集与树状空间理论及其与拓扑操作子、无穷环路空间的关系。全书记述单纯集与树状集的基本理论、模型范畴与左 Bousfield 局部化方法、树状空间与完备树状 Segal 空间、左纤维化与协变模型结构，并证明无穷操作子、单纯操作子与同伦相干神经理论之间的等价。",
+    "keywords": [
+      "同伦理论",
+      "树状集",
+      "树状空间",
+      "无穷操作子",
+      "单纯集",
+      "模型范畴",
+      "Bousfield 局部化",
+      "单纯操作子",
+      "同伦相干神经"
+    ],
+    "pages": 209,
+    "cjk_chars": 169665,
+    "word_count": 9237,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/单纯与树状同伦理论（坟头草译）.pdf"
+  },
   "indoeuropeanlanguagefamily": {
     "schema": 1,
     "id": "indoeuropeanlanguagefamily",
@@ -1340,7 +1819,7 @@
       "梵语",
       "古希腊语"
     ],
-    "pages": 97,
+    "pages": 165,
     "cjk_chars": 95894,
     "word_count": 113374,
     "format": "A4 PDF",
@@ -1445,6 +1924,122 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/变化世界中的全球治理（坟头草译）.pdf"
   },
+  "forestsoils": {
+    "schema": 1,
+    "id": "forestsoils",
+    "title": "变化条件下的美国森林与牧场土壤：综合科学评估",
+    "subtitle": "",
+    "original_title": "Forest and Rangeland Soils of the United States Under Changing Conditions: A Comprehensive Science Synthesis",
+    "authors": [
+      "Richard V. Pouyat",
+      "Deborah S. Page-Dumroese",
+      "Toral Patel-Weynand",
+      "Linda H. Geiser"
+    ],
+    "authors_zh": [
+      "理查德·V. 普亚特",
+      "黛博拉·S. 佩奇-杜姆罗斯",
+      "托拉尔·帕特尔-韦南德",
+      "琳达·H. 盖瑟"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2020",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-030-45215-5",
+      "978-3-030-45216-2"
+    ],
+    "source_doi": "10.1007/978-3-030-45216-2",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统评估变化条件下的美国森林与牧场土壤，涵盖土壤碳、土壤与水、生物地球化学循环、土壤生物多样性、湿地与湿生土壤、城市土壤、土壤管理与恢复、土壤制图监测与评估，以及未来挑战与机遇；正文十章并附区域概要、土壤网络与资源、研究问题汇总及参考文献。",
+    "keywords": [
+      "森林土壤",
+      "牧场土壤",
+      "土壤碳",
+      "土壤水文",
+      "土壤生物多样性",
+      "湿地土壤",
+      "城市土壤",
+      "土壤管理",
+      "土壤制图",
+      "气候变化"
+    ],
+    "pages": 276,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/变化条件下的美国森林与牧场土壤：综合科学评估（坟头草译）.pdf",
+    "cjk_chars": 222350,
+    "word_count": 273774
+  },
+  "livedreligion": {
+    "schema": 1,
+    "id": "livedreligion",
+    "title": "古代地中海世界的活态宗教",
+    "subtitle": "从考古学、历史学与古典学进路看宗教转型",
+    "original_title": "Lived Religion in the Ancient Mediterranean World: Approaching Religious Transformations from Archaeology, History and Classics",
+    "authors": [
+      "Valentino Gasparini",
+      "Maik Patzelt",
+      "Rubina Raja",
+      "Anna-Katharina Rieger",
+      "Jörg Rüpke",
+      "Emiliano Rubens Urciuoli"
+    ],
+    "authors_zh": [
+      "瓦伦蒂诺·加斯帕里尼",
+      "迈克·帕策尔特",
+      "鲁比娜·拉亚",
+      "安娜-卡塔琳娜·里格尔",
+      "约尔格·吕普克",
+      "埃米利亚诺·鲁本斯·乌尔丘奥利"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "De Gruyter",
+    "source_year": "2020",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-11-055757-2",
+      "978-3-11-055759-6",
+      "978-3-11-055794-7"
+    ],
+    "source_doi": "10.1515/9783110557596",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "本书汇集“活态古代宗教”（Lived Ancient Religion）研究项目的成果，从考古学、历史学与古典学等多学科视角，考察古代地中海世界宗教实践、经验、身体与空间的动态转型。全书分为四编：第一编“体验宗教”关注宗教经验的语言表达、赞美诗形式、出神预言、对神明的称呼、朝圣与诅咒仪式；第二编“一种名为身体的‘物’”探讨解剖还愿物、疼痛中的身体、圣徒崇拜的物质中介与殉道者的身体消费；第三编“活态场所”分析圣地挪用、地方神祇认同、帕尔米拉宴饮邀请与罗马郊区墓葬空间；第四编“转换符码”讨论象征性哀悼、异象文本、非犹太人的犹太仪式实践、尤利安皇帝与早期基督教的经典挪用。",
+    "keywords": [
+      "活态宗教",
+      "古代地中海",
+      "宗教转型",
+      "宗教经验",
+      "身体",
+      "圣地",
+      "物质文化",
+      "早期基督教",
+      "罗马帝国宗教"
+    ],
+    "pages": 269,
+    "cjk_chars": 247313,
+    "word_count": 287696,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/古代地中海世界的活态宗教（坟头草译）.pdf"
+  },
   "diffprog": {
     "schema": 1,
     "id": "diffprog",
@@ -1488,6 +2083,56 @@
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
     "pdf": "out/可微编程要义（坟头草译）.pdf"
+  },
+  "peerlearning": {
+    "schema": 1,
+    "id": "peerlearning",
+    "title": "同伴学习的力量：促进学生的学习过程与结果",
+    "subtitle": "促进学生的学习过程与结果",
+    "original_title": "The Power of Peer Learning: Fostering Students’ Learning Processes and Outcomes",
+    "authors": [
+      "Omid Noroozi",
+      "Bram De Wever"
+    ],
+    "authors_zh": [
+      "奥米德·诺鲁齐",
+      "布拉姆·德·韦弗"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Cham",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-031-29411-2",
+      "978-3-031-29410-5"
+    ],
+    "source_doi": "10.1007/978-3-031-29411-2",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统汇集同伴学习领域的前沿研究，探讨书面与口头同伴反馈、同伴评价、同伴评议、同伴互动与同伴对话如何激发教育情境中的学习过程与结果。全书分为概念、方法、技术与实证四部分，共十七章：既提出高等教育合作团队工作中同伴评价的四大支柱框架、开展学习分析范围综述与多源反馈整合研究，也考察比较判断与标准清单、随机行动者导向模型、STEAM 教学设计评价等方法论议题，介绍虚拟现实反馈、网络评价平台、群体意识工具与 Viewbrics 视频增强量规等技术方案，并通过 PeerTeach、同伴反馈取向、在线探究学习、社会与学术整合、在线培训、反馈态度与采纳以及学生能动性等实证研究，呈现同伴学习的多维图景。",
+    "keywords": [
+      "同伴学习",
+      "同伴评价",
+      "同伴反馈",
+      "合作学习",
+      "协作学习",
+      "技术增强学习",
+      "学习分析",
+      "高等教育"
+    ],
+    "pages": 272,
+    "cjk_chars": 159074,
+    "word_count": 192830,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/同伴学习的力量：促进学生的学习过程与结果（坟头草译）.pdf"
   },
   "marinemammalacoustics": {
     "schema": 1,
@@ -1539,6 +2184,51 @@
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
     "pdf": "out/喧闹海洋中的海洋哺乳动物声学（坟头草译）.pdf"
+  },
+  "quaternions": {
+    "schema": 1,
+    "id": "quaternions",
+    "title": "四元数代数",
+    "subtitle": "",
+    "original_title": "Quaternion Algebras",
+    "authors": [
+      "John Voight"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2021",
+    "source_edition": "Graduate Texts in Mathematics 288",
+    "source_isbn": [
+      "978-3-030-56692-0",
+      "978-3-030-56694-4"
+    ],
+    "source_doi": "10.1007/978-3-030-56694-4",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统讲述四元数代数的代数、算术、分析以及几何与拓扑理论。从哈密顿四元数的乘法法则与矩阵表示出发，依次讨论对合、二次型、三元二次型与克利福德代数、单代数与布劳尔群；进而研究格、序、极大序与判别式、四元数理想与类集、皮卡群、勃兰特群胚、积分表示论与三元二次型的对应；并展开艾希勒质量公式、ζ 函数、阿代尔与伊代尔框架、强逼近、最优嵌入与选择性；最后进入双曲几何、基本域、四元数算术群的体积公式、经典模形式、勃兰特矩阵、超奇异椭圆曲线与四元数乘阿贝尔曲面。",
+    "keywords": [
+      "四元数代数",
+      "代数数论",
+      "中心单代数",
+      "序与理想",
+      "模形式",
+      "双曲几何",
+      "算术几何"
+    ],
+    "pages": 597,
+    "cjk_chars": 305742,
+    "word_count": 328597,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/四元数代数（坟头草译）.pdf"
   },
   "causalinference": {
     "schema": 1,
@@ -1623,7 +2313,7 @@
       "殖民主义",
       "现代性"
     ],
-    "pages": 202,
+    "pages": 192,
     "cjk_chars": 137253,
     "word_count": 157347,
     "format": "A4 PDF",
@@ -1681,6 +2371,146 @@
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
     "pdf": "out/国际能源经济学 Palgrave 手册（坟头草译）.pdf"
+  },
+  "intosoilscience": {
+    "schema": 1,
+    "id": "intosoilscience",
+    "title": "土壤科学导论（第二版）",
+    "subtitle": "",
+    "original_title": "Introduction to Soil Science, Second Edition",
+    "authors": [
+      "Amber Anderson",
+      "Rivka Fidel"
+    ],
+    "authors_zh": [
+      "安伯·安德森",
+      "瑞芙卡·菲德尔"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Iowa State University Digital Press",
+    "source_year": "2025",
+    "source_edition": "第二版",
+    "source_isbn": [],
+    "source_doi": "10.31274/isudp.2025.201",
+    "source_license": "CC BY 4.0",
+    "description": "本书是开放获取的土壤科学入门教材第二版，系统介绍土壤的功能、发育与分类、物理性质、地理与制图、水分、通气与氧化还原、化学与矿物学、管理、侵蚀、肥力、土壤生物与有机质，并附案例研究与采用反馈表。第二版新增土壤水分运移、土壤化学、盐渍化土壤等内容。",
+    "keywords": [
+      "土壤科学",
+      "土壤物理",
+      "土壤化学",
+      "土壤生物",
+      "土壤分类",
+      "土壤制图",
+      "土壤水分",
+      "土壤肥力",
+      "土壤侵蚀",
+      "湿地"
+    ],
+    "pages": 174,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/土壤科学导论(第二版)(坟头草译).pdf",
+    "cjk_chars": 81975,
+    "word_count": 86918
+  },
+  "hydraulicscivil": {
+    "schema": 1,
+    "id": "hydraulicscivil",
+    "title": "土木工程水力学：含实验与开源代码的教程",
+    "subtitle": "",
+    "original_title": "Hydraulics in Civil Engineering: A Course with Experiments and Open-Source-Codes",
+    "authors": [
+      "Christoph Rapp"
+    ],
+    "authors_zh": [
+      "克里斯托夫·拉普"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Cham",
+    "source_year": "2024",
+    "source_edition": "第1版",
+    "source_isbn": [
+      "978-3-031-54860-4"
+    ],
+    "source_doi": "10.1007/978-3-031-54860-4",
+    "source_license": "CC BY 4.0",
+    "description": "克里斯托夫·拉普（Christoph Rapp）所著《土木工程水力学：含实验与开源代码的教程》中文全译本。全书分为水力学基础、应用水力学、习题与解答、工程实例四部分，涵盖流体性质、静水力学、伯努利方程、动量方程、管流、明渠恒定与非恒定流、地下水、实验与开源 Octave 代码、工程实例及附录推导。",
+    "keywords": [
+      "水力学",
+      "流体力学",
+      "静水力学",
+      "明渠流",
+      "管流",
+      "地下水",
+      "水头损失",
+      "堰流",
+      "水跃",
+      "OpenFOAM",
+      "Octave"
+    ],
+    "pages": 245,
+    "cjk_chars": 83822,
+    "word_count": 91740,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/土木工程水力学：含实验与开源代码的教程（坟头草译）.pdf"
+  },
+  "radiationbelts": {
+    "schema": 1,
+    "id": "radiationbelts",
+    "title": "地球辐射带物理学：理论与观测",
+    "subtitle": "",
+    "original_title": "Physics of Earth's Radiation Belts: Theory and Observations",
+    "authors": [
+      "Hannu E. J. Koskinen",
+      "Emilia K. J. Kilpua"
+    ],
+    "authors_zh": [
+      "汉努·E. J. 科斯基宁",
+      "埃米莉亚·K. J. 基尔普亚"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "9783030821661",
+      "9783030821678"
+    ],
+    "source_doi": "10.1007/978-3-030-82167-8",
+    "source_license": "CC BY 4.0",
+    "description": "",
+    "keywords": [],
+    "pages": 173,
+    "cjk_chars": 113318,
+    "word_count": 124992,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/地球辐射带物理学：理论与观测（坟头草译）.pdf"
   },
   "compgenomics": {
     "schema": 1,
@@ -1866,6 +2696,121 @@
     "compiled_at": "2026-12-19",
     "pdf": "out/塑变子概念：结构材料的塑性变形（坟头草译）.pdf"
   },
+  "additivemanufacturing": {
+    "schema": 1,
+    "id": "additivemanufacturing",
+    "title": "增材制造指南",
+    "subtitle": "",
+    "original_title": "A Guide to Additive Manufacturing",
+    "authors": [
+      "Damir Godec",
+      "Joamin Gonzalez-Gutierrez",
+      "Axel Nordin",
+      "Eujin Pei",
+      "Julia Ureña Alcázar"
+    ],
+    "authors_zh": [
+      "达米尔·戈德茨",
+      "霍阿明·冈萨雷斯-古铁雷斯",
+      "阿克塞尔·诺丁",
+      "裴跃金",
+      "胡莉娅·乌雷尼亚·阿尔卡萨尔"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Nature Switzerland AG",
+    "source_year": "2022",
+    "source_edition": "corrected publication 2022",
+    "source_isbn": [
+      "9783031058622",
+      "9783031058639"
+    ],
+    "source_doi": "10.1007/978-3-031-05863-9",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统介绍增材制造（AM）的基本概念、工艺分类、通用流程、标准化、面向增材制造的设计（DfAM）、工艺仿真与拓扑优化、典型应用、材料与工艺参数开发，以及功能梯度材料与功能梯度增材制造。全书由欧盟 Horizon 2020 项目 INEX-ADAM 联盟的五所研究机构合作编写，共 8 章，涵盖从 SLA、DLP、PolyJet、粘结剂喷射、粉末床熔融到材料挤出的主要增材制造技术，兼顾聚合物与金属两大材料体系，并配有大量工艺示意图、工程照片与数据图表，可作为增材制造教学与工程实践的参考用书。",
+    "keywords": [
+      "增材制造",
+      "3D 打印",
+      "光固化",
+      "粉末床熔融",
+      "材料挤出",
+      "面向增材制造的设计",
+      "拓扑优化",
+      "功能梯度材料"
+    ],
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "pdf": "out/增材制造指南（坟头草译）.pdf",
+    "pages": 237,
+    "cjk_chars": 120742,
+    "word_count": 134445
+  },
+  "multiphaseprocesses": {
+    "schema": 1,
+    "id": "multiphaseprocesses",
+    "title": "多相液体系统中的集成化学过程：从化学反应到过程设计与操作",
+    "subtitle": "",
+    "original_title": "Integrated Chemical Processes in Liquid Multiphase Systems: From Chemical Reaction to Process Design and Operation",
+    "authors": [
+      "Matthias Kraume",
+      "Sabine Enders",
+      "Anja Drews",
+      "Reinhard Schomäcker",
+      "Sebastian Engell",
+      "Kai Sundmacher"
+    ],
+    "authors_zh": [
+      "马蒂亚斯·克劳梅",
+      "萨宾娜·恩德斯",
+      "安雅·德鲁斯",
+      "赖因哈德·舍梅克",
+      "塞巴斯蒂安·恩格尔",
+      "凯·孙德马赫"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "De Gruyter",
+    "source_year": "2022",
+    "source_edition": "初版",
+    "source_isbn": [
+      "9783110709438",
+      "9783110709858",
+      "9783110709919"
+    ],
+    "source_doi": "10.1515/9783110709858",
+    "source_license": "CC BY 4.0",
+    "description": "本书是德国科学基金会合作研究中心/跨区域项目 63（CRC/TR 63“多相液体系统中的集成化学过程”，InPROMPT）的最终科学报告。全书围绕热致变色多相系统、微乳液系统和皮克林乳液三类先进液–液多相体系，贯通分子尺度的热力学与反应动力学、界面传质与相分离、过程表征与小型装置验证、系统建模与实时优化，直至集成过程设计与溶剂筛选，系统阐述了以均相催化转化生物基原料并高效回收催化剂为目标的集成化学过程工程方法。",
+    "keywords": [
+      "多相系统",
+      "化学过程工程",
+      "热致变色多相系统",
+      "微乳液",
+      "皮克林乳液",
+      "均相催化",
+      "氢甲酰化",
+      "过程设计",
+      "化学反应工程",
+      "传质"
+    ],
+    "pages": 293,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/多相液体系统中的集成化学过程：从化学反应到过程设计与操作（坟头草译）.pdf",
+    "cjk_chars": 115071,
+    "word_count": 145401
+  },
   "bandit": {
     "schema": 1,
     "id": "bandit",
@@ -1908,6 +2853,64 @@
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
     "pdf": "out/多臂赌博机算法（坟头草译）.pdf"
+  },
+  "simulationchambers": {
+    "schema": 1,
+    "id": "simulationchambers",
+    "title": "大气模拟舱实用指南",
+    "subtitle": "实验设计、物理化学表征与数据分析",
+    "original_title": "A Practical Guide to Atmospheric Simulation Chambers",
+    "authors": [
+      "Jean-François Doussin",
+      "Hendrik Fuchs",
+      "Astrid Kiendler-Scharr",
+      "Paul Seakins",
+      "John Wenger"
+    ],
+    "authors_zh": [
+      "让-弗朗索瓦·杜桑",
+      "亨德里克·富克斯",
+      "阿斯特丽德·金德勒—沙尔",
+      "保罗·西金斯",
+      "约翰·温格"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Cham",
+    "source_year": "2023",
+    "source_edition": "第1版",
+    "source_isbn": [
+      "978-3-031-22276-4",
+      "978-3-031-22277-1"
+    ],
+    "source_doi": "10.1007/978-3-031-22277-1",
+    "source_license": "CC BY 4.0",
+    "description": "欧洲 EUROCHAMP 社区合作编写的首部大气模拟舱实用指南中文全译本。全书共九章，系统介绍大气模拟舱的历史与应用、模拟舱设计考量、温度压力湿度混合时间稀释速率光解频率及气相与颗粒物壁损失的物理化学表征、实验前清洗与空白对照、气相痕量气体与氧化剂（OH、NO3、Cl、O3 等）的加入与原位产生、颗粒物/矿物尘/烟尘/生物气溶胶及真实排放源的引入、离线分析采样技术、相对速率/产物产率/SOA 产率/新粒子生成/箱式模型与光催化实验的数据分析方法，以及云过程、海气界面和冰冻圈—大气界面过程研究。",
+    "keywords": [
+      "大气化学",
+      "模拟舱",
+      "烟雾箱",
+      "气溶胶",
+      "光化学",
+      "空气质量",
+      "云物理",
+      "海气界面",
+      "海冰",
+      "EUROCHAMP"
+    ],
+    "pages": 240,
+    "cjk_chars": 119189,
+    "word_count": 175884,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/大气模拟舱实用指南（坟头草译）.pdf"
   },
   "brainbodymodeling": {
     "schema": 1,
@@ -1997,7 +3000,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/大规模凸优化（坟头草译）.pdf"
+    "pdf": "out/大规模凸优化：基于单调算子的算法与分析（坟头草译）.pdf"
   },
   "llmfoundations": {
     "schema": 1,
@@ -2042,6 +3045,58 @@
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
     "pdf": "out/大语言模型基础（坟头草译）.pdf"
+  },
+  "nursingsimulation": {
+    "schema": 1,
+    "id": "nursingsimulation",
+    "title": "如何利用模拟提升护理胜任力？",
+    "subtitle": "",
+    "original_title": "How Can we Use Simulation to Improve Competencies in Nursing?",
+    "authors": [
+      "Iben Akselbo",
+      "Ingvild Aune"
+    ],
+    "authors_zh": [
+      "伊本·阿克塞尔博",
+      "英格维尔德·奥内"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Cham",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-031-10398-8",
+      "978-3-031-10399-5"
+    ],
+    "source_doi": "10.1007/978-3-031-10399-5",
+    "source_license": "CC BY 4.0",
+    "description": "本书面向高等医疗教育教师，尤其是护理与助产教育工作者，系统讨论如何将模拟用作学习方法以提升护理胜任力。全书由序言、编者前言与十章组成，内容涵盖模拟的历史与教育学视角（科尔布经验学习、舍恩反思性实践）、护理本科与研究生教育中的模拟应用、肿瘤护理进修与硕士课程中的情境模拟、手术室护理非技术性技能模拟（SPLINTS-no）、安宁疗护跨专业团队合作的在线模拟试点、批判性回应过程（CRP）复盘结构、无教师情境下的同伴互学、引导者培训课程、VR-SIMI 模型与 360° 视频在精神科模拟中的应用，以及沉浸式虚拟现实在助产与放射学解剖学教学中的实践。",
+    "keywords": [
+      "护理教育",
+      "模拟教学",
+      "患者安全",
+      "胜任力",
+      "跨专业教育",
+      "复盘",
+      "非技术性技能",
+      "虚拟现实",
+      "360° 视频",
+      "引导者培训"
+    ],
+    "pages": 70,
+    "cjk_chars": 64284,
+    "word_count": 64284,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/如何利用模拟提升护理胜任力？（坟头草译）.pdf"
   },
   "learninganalyticsmethods": {
     "schema": 1,
@@ -2181,6 +3236,52 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/实域与复域中的多元统计分析（坟头草译）.pdf"
   },
+  "evidencesoftware": {
+    "schema": 1,
+    "id": "evidencesoftware",
+    "title": "实证软件工程：基于公开可用数据",
+    "subtitle": "基于公开可用数据",
+    "original_title": "Evidence-based Software Engineering: based on the publicly available data",
+    "authors": [
+      "Derek M. Jones"
+    ],
+    "authors_zh": [
+      "德里克·M·琼斯"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Knowledge Software, Ltd",
+    "source_year": "2020",
+    "source_edition": "第一版",
+    "source_isbn": [],
+    "source_doi": "",
+    "source_license": "CC BY-SA 4.0",
+    "source_url": "https://www.knosof.co.uk/ESEUR/ESEUR.pdf",
+    "description": "本书基于公开可得的软件工程实证数据，系统梳理软件工程领域关于人的认知、项目组织、开发工作量、缺陷与可靠性、代码与语言、数据统计等方面的经验知识，介绍如何用统计方法与公开数据回答“软件工程中什么才是真的”这一问题。",
+    "keywords": [
+      "软件工程",
+      "实证研究",
+      "经验软件工程",
+      "统计学",
+      "R语言",
+      "软件度量",
+      "可靠性",
+      "误差控制"
+    ],
+    "pages": 862,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/实证软件工程：基于公开可用数据（坟头草译）.pdf",
+    "cjk_chars": 370379,
+    "word_count": 434225
+  },
   "embeddedsystems": {
     "schema": 1,
     "id": "embeddedsystems",
@@ -2312,6 +3413,57 @@
     "compiled_at": "2026-12-19",
     "pdf": "out/应用密码学研究生教程（坟头草译）.pdf"
   },
+  "appliedsde": {
+    "schema": 1,
+    "id": "appliedsde",
+    "title": "应用随机微分方程",
+    "subtitle": "",
+    "original_title": "Applied Stochastic Differential Equations",
+    "authors": [
+      "Simo Särkkä",
+      "Arno Solin"
+    ],
+    "authors_zh": [
+      "西莫·萨尔卡",
+      "阿尔诺·索林"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Cambridge University Press",
+    "source_year": "2019",
+    "source_edition": "IMS Textbooks",
+    "source_isbn": [
+      "978-1-316-51008-7",
+      "978-1-316-64946-6",
+      "978-1-108-18673-5"
+    ],
+    "source_doi": "10.1017/9781108186735",
+    "source_license": "作者公开 PDF（仅限个人使用，不得改编、出售或再分发）",
+    "description": "本书系统讲解随机微分方程（SDE）的应用理论、数值方法与统计推断。内容涵盖常微分方程基础、布朗运动与白噪声驱动的 SDE、伊藤微积分与随机积分、SDE 的概率分布与统计量、线性 SDE 的统计性质、Girsanov 定理与 Feynman–Kac 公式等工具、SDE 的数值模拟、非线性 SDE 的近似方法、滤波与平滑理论、SDE 模型中的参数估计，以及 SDE 在高斯过程与机器学习中的应用。全书配有大量例题、算法和习题，兼顾直觉理解与工程实现。",
+    "keywords": [
+      "随机微分方程",
+      "伊藤微积分",
+      "布朗运动",
+      "数值模拟",
+      "卡尔曼滤波",
+      "参数估计",
+      "高斯过程",
+      "机器学习"
+    ],
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "pages": 150,
+    "cjk_chars": 72795,
+    "word_count": 252832,
+    "compiled_at": "2026-12-22",
+    "pdf": "out/应用随机微分方程（坟头草译）.pdf"
+  },
   "metricalgebraicgeometry": {
     "schema": 1,
     "id": "metricalgebraicgeometry",
@@ -2358,6 +3510,42 @@
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
     "pdf": "out/度量代数几何（坟头草译）.pdf"
+  },
+  "petrology": {
+    "schema": 1,
+    "id": "petrology",
+    "title": "开放岩石学：火成岩与变质岩及其过程导论",
+    "subtitle": "",
+    "original_title": "Petrology: An Introduction to Igneous and Metamorphic Rocks and Processes",
+    "authors": [
+      "Dexter Perkins"
+    ],
+    "authors_zh": [
+      "德克斯特·珀金斯"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [],
+    "source_doi": "10.31356/oers030",
+    "source_license": "CC BY-NC-SA 4.0",
+    "description": "",
+    "keywords": [],
+    "pages": 214,
+    "cjk_chars": 184833,
+    "word_count": 191429,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/开放岩石学：火成岩与变质岩及其过程导论（坟头草译）.pdf"
   },
   "musicology2": {
     "schema": 1,
@@ -2499,6 +3687,63 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/微分几何：从弹性曲线到 Willmore 曲面（坟头草译）.pdf"
   },
+  "publicadmingermany": {
+    "schema": 1,
+    "id": "publicadmingermany",
+    "title": "德国公共行政",
+    "subtitle": "",
+    "original_title": "Public Administration in Germany",
+    "authors": [
+      "Sabine Kuhlmann",
+      "Isabella Proeller",
+      "Dieter Schimanke",
+      "Jan Ziekow"
+    ],
+    "authors_zh": [
+      "萨宾·库尔曼",
+      "伊莎贝拉·普罗勒",
+      "迪特·希曼克",
+      "扬·齐科"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Palgrave Macmillan",
+    "source_year": "2021",
+    "source_edition": "",
+    "source_series": "Governance and Public Management",
+    "source_isbn": [
+      "9783030536961",
+      "9783030536978"
+    ],
+    "source_doi": "10.1007/978-3-030-53697-8",
+    "source_license": "CC BY 4.0",
+    "description": "本书由德国公共行政领域二十七位学者与实务专家共同撰写，系统介绍德国公共行政的制度基础与当代改革。全书分四编二十二章：第一编考察多层级体系中的德国公共行政，包括宪政国家、行政联邦制、欧洲化、联邦行政、联邦内政行政、社会保险机构与州及地方自治；第二编分析政治与行政关系、行政程序、监督问责、公务员制度与公共财政；第三编讨论统一后东德行政转型、多层级行政区划与职能改革、公共服务供给的制度分化以及参与式行政与共同生产；第四编聚焦数字化转型、联邦部委官僚制与更好规制、人力资源管理以及新控制模型与财务管理改革。书末附德英行政术语对照表。",
+    "keywords": [
+      "公共行政",
+      "德国",
+      "行政联邦制",
+      "多层级治理",
+      "地方自治",
+      "公务员制度",
+      "公共财政",
+      "行政改革",
+      "数字化转型",
+      "更好规制"
+    ],
+    "pages": 153,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/德国公共行政（坟头草译）.pdf",
+    "cjk_chars": 165630,
+    "word_count": 176891
+  },
   "patientsafety": {
     "schema": 1,
     "id": "patientsafety",
@@ -2550,6 +3795,59 @@
     "compiled_at": "2026-12-20",
     "pdf": "out/患者安全与临床风险管理教科书（坟头草译）.pdf"
   },
+  "postwararchitecture": {
+    "schema": 1,
+    "id": "postwararchitecture",
+    "title": "战后意大利与英国之间的建筑：交流与跨文化影响",
+    "subtitle": "",
+    "original_title": "Post-war Architecture between Italy and the UK: Exchanges and transcultural influences",
+    "authors": [
+      "Lorenzo Ciccarelli",
+      "Clare Melhuish"
+    ],
+    "authors_zh": [
+      "洛伦佐·奇卡雷利",
+      "克莱尔·梅尔休伊什"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "UCL Press",
+    "source_year": "2021",
+    "source_edition": "",
+    "source_isbn": [
+      "9781800080850",
+      "9781800080843",
+      "9781800080836",
+      "9781800080867",
+      "9781800080874"
+    ],
+    "source_doi": "10.14324/111.9781800080836",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "本书由多位建筑史学者撰写，系统考察二战后意大利与英国之间在建筑、城市规划、大学校园、教会建筑及建筑教育等领域的交流与跨文化影响。全书分“人物与论争”“设计战后城市”“建设福利国家”三部分，讨论班纳姆、罗杰斯、阿尔比尼、马丁、德·卡洛、卡彭、斯彭斯等人物，以及 CIAM 暑期学校、新城规划、新大学、CLASP 预制学校与战后教堂等案例，呈现两国在现代主义、传统、福利国家与民主重建中的相互借鉴与分歧。",
+    "keywords": [
+      "建筑史",
+      "战后建筑",
+      "意大利建筑",
+      "英国建筑",
+      "跨文化交流",
+      "城市规划",
+      "现代建筑",
+      "福利国家"
+    ],
+    "pages": 147,
+    "cjk_chars": 125564,
+    "word_count": 281403,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/战后意大利与英国之间的建筑：交流与跨文化影响（坟头草译）.pdf"
+  },
   "continentalphilosophytechnoscience": {
     "schema": 1,
     "id": "continentalphilosophytechnoscience",
@@ -2597,6 +3895,110 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/技术科学的大陆哲学（坟头草译）.pdf"
   },
+  "pacificpasts": {
+    "schema": 1,
+    "id": "pacificpasts",
+    "title": "揭示太平洋的过去",
+    "subtitle": "大洋洲考古学史",
+    "original_title": "Uncovering Pacific Pasts: Histories of Archaeology in Oceania",
+    "authors": [
+      "Hilary Howes",
+      "Tristen Jones",
+      "Matthew Spriggs"
+    ],
+    "authors_zh": [
+      "希拉里·豪斯",
+      "特里斯坦·琼斯",
+      "马修·斯普里格斯"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "ANU Press",
+    "source_year": "2022",
+    "source_edition": "Pacific Series",
+    "source_isbn": [
+      "9781760464868",
+      "9781760464875"
+    ],
+    "source_doi": "10.22459/UPP.2021",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "本书配合2020年开放的“揭示太平洋的过去”（Uncovering Pacific Pasts）全球联动展览，以38家收藏机构的太平洋文物与档案藏品为线索，讲述大洋洲考古学自16世纪欧洲探索以来至当代职业化的历史。全书分四编、共36章，由导论性综论与具体器物传记交错构成：从早期航海者的“人造珍奇”、传教士与殖民地官员的发掘，到20世纪人类学与考古学的兴起、拉皮塔陶器的发现与传播研究，以及战后太平洋本地考古学机构的建立与本土考古学家的成长。",
+    "keywords": [
+      "太平洋考古学",
+      "大洋洲",
+      "考古学史",
+      "物质文化",
+      "藏品传记",
+      "拉皮塔",
+      "波利尼西亚",
+      "美拉尼西亚",
+      "民族志收藏"
+    ],
+    "pages": 359,
+    "cjk_chars": 235970,
+    "word_count": 281397,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/揭示太平洋的过去：大洋洲考古学史（坟头草译）.pdf"
+  },
+  "radiobiology": {
+    "schema": 1,
+    "id": "radiobiology",
+    "title": "放射生物学教程",
+    "subtitle": "从辐射物理到临床与空间应用",
+    "original_title": "Radiobiology Textbook",
+    "authors": [
+      "Sarah Baatout"
+    ],
+    "authors_zh": [
+      "萨拉·巴图特"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Cham",
+    "source_year": "2023",
+    "source_edition": "第一版",
+    "source_isbn": [
+      "978-3-031-18810-7"
+    ],
+    "source_doi": "10.1007/978-3-031-18810-7",
+    "source_license": "CC BY 4.0",
+    "description": "本书由 Sarah Baatout 主编，126 位国际专家共同编写，系统阐述放射生物学从基础到临床与空间应用的全部核心内容：辐射与物质相互作用的物理化学基础、放射性衰变与剂量学、分子放射生物学（DNA 损伤与修复、染色质、氧化应激、细胞周期、细胞死亡）、机制建模与微剂量学、临床放射肿瘤学、放疗与化疗/靶向/免疫/热疗等联合治疗、个体放射敏感性与生物标志物、事故与职业暴露、环境放射生物学、空间放射生物学、辐射防护剂与放射增敏剂，以及辐射暴露的伦理、法律与社会问题。全书配有大量图解、表格、例题与参考文献，适合放射生物学、医学物理、放射肿瘤学、核医学、环境与空间生命科学等专业的学生、研究者和临床人员使用。",
+    "keywords": [
+      "放射生物学",
+      "电离辐射",
+      "DNA 损伤修复",
+      "放射治疗",
+      "临床放射生物学",
+      "辐射剂量学",
+      "微剂量学",
+      "相对生物效应",
+      "肿瘤乏氧",
+      "放射增敏剂",
+      "辐射防护剂",
+      "生物剂量学",
+      "环境放射生物学",
+      "空间放射生物学",
+      "辐射防护"
+    ],
+    "pages": 272,
+    "format": "A4 PDF",
+    "pdf": "out/放射生物学教程（坟头草译）.pdf",
+    "cjk_chars": 79677,
+    "word_count": 163316
+  },
   "causalitypolicy": {
     "schema": 1,
     "id": "causalitypolicy",
@@ -2641,6 +4043,57 @@
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
     "pdf": "out/政策研究中的因果推断：多元工具箱（坟头草译）.pdf"
+  },
+  "althistdh": {
+    "schema": 1,
+    "id": "althistdh",
+    "title": "数字人文的另类历史书写",
+    "subtitle": "",
+    "original_title": "Alternative Historiographies of the Digital Humanities",
+    "authors": [
+      "Dorothy Kim",
+      "Adeline Koh"
+    ],
+    "authors_zh": [
+      "多萝西·金",
+      "阿德琳·科"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "punctum books",
+    "source_year": "2021",
+    "source_edition": "",
+    "source_isbn": [
+      "978-1-953035-57-8",
+      "978-1-953035-58-5"
+    ],
+    "source_doi": "10.53288/0274.1.00",
+    "source_license": "CC BY-NC-SA 4.0",
+    "description": "本书是一部批判性数字人文文集，由多萝西·金与阿德琳·科编，汇集文化研究、媒介考古学、后殖民与去殖民理论、原住民研究及黑人未来主义等视角，重审数字人文的历史谱系、种族与性别政治、语言与代表性问题。全书分为“呈现”“历史”“实践”“方法”“原住民未来”“打破数字人文与黑人未来”等编，追问数字人文如何与白人至上主义、冷战计算、帝国叙事、单语主义及学科守门纠缠，并想象更具包容性与正义的未来。",
+    "keywords": [
+      "数字人文",
+      "另类历史",
+      "批判数字人文",
+      "媒介考古学",
+      "种族与性别",
+      "原住民未来主义",
+      "黑人未来主义",
+      "去殖民",
+      "文化研究"
+    ],
+    "pages": 170,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/数字人文的另类历史书写（坟头草译）.pdf",
+    "cjk_chars": 160445,
+    "word_count": 189637
   },
   "digitalanthropologychina": {
     "schema": 1,
@@ -2887,6 +4340,58 @@
     "compiled_at": "2026-12-19",
     "pdf": "out/新兴电池技术助力清洁能源转型（坟头草译）.pdf"
   },
+  "tourismict": {
+    "schema": 1,
+    "id": "tourismict",
+    "title": "旅游信息与通信技术 2023",
+    "subtitle": "ENTER 2023 电子旅游会议论文集",
+    "original_title": "Information and Communication Technologies in Tourism 2023: Proceedings of the ENTER 2023 eTourism Conference, January 18–20, 2023",
+    "authors": [
+      "Berta Ferrer-Rosell",
+      "David Massimo",
+      "Katerina Berezina"
+    ],
+    "authors_zh": [
+      "贝尔塔·费雷尔-罗塞尔",
+      "大卫·马西莫",
+      "卡特琳娜·贝雷齐娜"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer, Cham",
+    "source_year": "2023",
+    "source_edition": "Springer Proceedings in Business and Economics",
+    "source_isbn": [
+      "978-3-031-25752-0"
+    ],
+    "source_doi": "10.1007/978-3-031-25752-0",
+    "source_license": "CC BY 4.0",
+    "description": "本书为 ENTER 2023 电子旅游会议论文集，收录 41 篇经双盲评审的研究论文与短文，涵盖技术与智能旅游、社交媒体与用户生成内容、目的地治理与管理、旅游市场大数据分析与预测、酒店业中的元宇宙，以及第四次工业革命在旅游与酒店业中的可持续解决方案等主题。",
+    "keywords": [
+      "旅游信息与通信技术",
+      "电子旅游",
+      "社交媒体",
+      "用户生成内容",
+      "目的地管理",
+      "大数据预测",
+      "元宇宙",
+      "可持续旅游",
+      "ENTER 2023"
+    ],
+    "pages": 203,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/旅游信息与通信技术 2023（坟头草译）.pdf",
+    "cjk_chars": 176046,
+    "word_count": 205476
+  },
   "socialaffectiveneuroscience": {
     "schema": 1,
     "id": "socialaffectiveneuroscience",
@@ -2977,6 +4482,63 @@
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
     "pdf": "out/暗物质导论：证据、候选者与实验搜寻（坟头草译）.pdf"
+  },
+  "foundationsrobotics": {
+    "schema": 1,
+    "id": "foundationsrobotics",
+    "title": "机器人学基础：基于 Python 与 ROS 的多学科方法",
+    "subtitle": "基于 Python 与 ROS 的多学科方法",
+    "original_title": "Foundations of Robotics: A Multidisciplinary Approach with Python and ROS",
+    "authors": [
+      "Damith Herath",
+      "David St-Onge"
+    ],
+    "authors_zh": [
+      "达米斯·赫拉斯",
+      "大卫·圣翁热"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Nature Singapore",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "9789811919824",
+      "9789811919831"
+    ],
+    "source_doi": "10.1007/978-981-19-1983-1",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "本书是一部面向多学科读者的机器人学开放获取教材，由 Damith Herath 与 David St-Onge 主编，汇集机器人学、教育、设计、计算机科学与心理学等领域作者的贡献。全书分为语境化设计、嵌入式设计、交互设计与项目实践四个部分，共 18 章，从自动机与机器人学的历史谱系、机器人教学法与设计思维讲起，系统介绍 Python 编程与版本控制、ROS1/ROS2、几何与四元数及贝叶斯统计等数学基础，进而讨论传感器、执行器、控制、导航、定位与建图、机械臂运动学与动力学、多机器人系统、CAD/CAM 原型制作、社交机器人交互设计、机器人安全、从线性回归到深度学习，以及机器人伦理；并以六足机器人搭建和 ROS 移动机械臂实验室作为实践项目，配有大量插图、表格、习题与代码示例。",
+    "keywords": [
+      "机器人学",
+      "ROS",
+      "Python",
+      "运动学",
+      "动力学",
+      "导航",
+      "定位与建图",
+      "多机器人系统",
+      "社交机器人",
+      "机器人伦理",
+      "传感器",
+      "执行器"
+    ],
+    "pages": 342,
+    "cjk_chars": 250403,
+    "word_count": 269829,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/机器人学基础：基于 Python 与 ROS 的多学科方法（坟头草译）.pdf",
+    "code_listings": 59,
+    "code_listings_note": "Python/ROS 代码块 54 个 + 算法伪代码框 5 个；原书字母编号代码截图 19 幅已全部转写为 Typst 代码/算法块",
+    "code_images_remaining": 0
   },
   "manipulation": {
     "schema": 1,
@@ -3113,6 +4675,61 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/格林尼治皇家天文台 1881-1939（坟头草译）.pdf"
   },
+  "forestentomology": {
+    "schema": 1,
+    "id": "forestentomology",
+    "title": "森林昆虫学与病理学：第一卷：昆虫学",
+    "subtitle": "",
+    "original_title": "Forest Entomology and Pathology, Volume 1: Entomology",
+    "authors": [
+      "Jeremy D. Allison",
+      "Timothy D. Paine",
+      "Bernard Slippers",
+      "Michael J. Wingfield"
+    ],
+    "authors_zh": [],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Nature Switzerland AG, Cham",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "9783031115523",
+      "9783031115530"
+    ],
+    "source_doi": "10.1007/978-3-031-11553-0",
+    "source_license": "CC BY 4.0",
+    "description": "中文全译本，译自 Springer 2023 年开放获取版（CC BY 4.0）。全书共 23 章，涵盖昆虫形态与功能、森林节肢动物多样性、昆虫生态学、种群动态、昆虫与天敌及植物的相互作用、昆虫与森林演替，以及食叶昆虫、小蠹虫、食菌小蠹、蛀干昆虫、刺吸式昆虫、造瘿昆虫、顶梢与根系害虫、生殖结构害虫等主要类群，并论述有害生物综合治理、空间动态、监测与监视、育林学、森林健康、气候变化与森林昆虫入侵管理。全书完整保留原书插图、表格、图注、表注、参考文献并重排；正文中的学名保持拉丁文斜体，关键示意图配中文说明。译本依同一 CC BY 4.0 许可发布，非 Springer Nature 官方译本。",
+    "keywords": [
+      "森林昆虫学",
+      "森林病理学",
+      "昆虫生态学",
+      "种群动态",
+      "森林害虫",
+      "小蠹虫",
+      "食叶昆虫",
+      "蛀干昆虫",
+      "刺吸式害虫",
+      "造瘿昆虫",
+      "有害生物综合治理",
+      "育林学",
+      "气候变化",
+      "森林入侵物种"
+    ],
+    "pages": 720,
+    "cjk_chars": 368736,
+    "word_count": 520428,
+    "format": "170×240 mm PDF",
+    "edition_note": "中文全译本（第一卷：昆虫学）",
+    "publication_date": "2026-12-21",
+    "compiled_at": "2026-12-21",
+    "pdf": "out/森林昆虫学与病理学：第一卷：昆虫学（坟头草译）.pdf"
+  },
   "probprog": {
     "schema": 1,
     "id": "probprog",
@@ -3192,7 +4809,7 @@
       "强化学习",
       "优化控制"
     ],
-    "pages": 287,
+    "pages": 288,
     "cjk_chars": 176513,
     "word_count": 188777,
     "format": "A4 PDF",
@@ -3398,6 +5015,98 @@
     "compiled_at": "2026-12-19",
     "pdf": "out/气象与海洋学中的基本数值方法（坟头草译）.pdf"
   },
+  "waterearthquakes": {
+    "schema": 1,
+    "id": "waterearthquakes",
+    "title": "水与地震",
+    "subtitle": "",
+    "original_title": "Water and Earthquakes",
+    "authors": [
+      "Chi-Yuen Wang",
+      "Michael Manga"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2021",
+    "source_edition": "",
+    "source_isbn": [
+      "9783030643089",
+      "9783030643096"
+    ],
+    "source_doi": "10.1007/978-3-030-64308-9",
+    "source_license": "CC BY 4.0",
+    "description": "本书是 Chi-Yuen Wang 与 Michael Manga 所著《Water and Earthquakes》（Springer，Lecture Notes in Earth System Sciences，2021）的完整中文译本。全书共 14 章，系统讨论地下水与地震的相互作用：从孔隙弹性理论、地下水流动与热输送，到受水影响的地震、潮汐与气压响应、地下水位、河流流量、地下水温度与化学组成、间歇泉、液化、泥火山、水文前兆及展望。书中保留全部插图、表格、编号公式、参考文献与索引；数据图与照片采用原书图件紧边界裁切，示意图以 CeTZ 重绘并配中文标注。",
+    "keywords": [
+      "地震水文学",
+      "地下水",
+      "孔隙压力",
+      "液化",
+      "间歇泉",
+      "泥火山",
+      "水文前兆",
+      "岩石渗透率"
+    ],
+    "pages": 331,
+    "cjk_chars": 126798,
+    "word_count": 145817,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-21",
+    "compiled_at": "2026-12-21",
+    "pdf": "out/水与地震（坟头草译）.pdf"
+  },
+  "introductionhydrology": {
+    "schema": 1,
+    "id": "introductionhydrology",
+    "key": "introductionhydrology",
+    "title": "水文学导论",
+    "subtitle": "",
+    "original_title": "Introduction to Hydrology",
+    "authors": [
+      "Matti Leppäranta",
+      "Juhani Virta",
+      "Timo Huttula"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "University of Helsinki / Helsinki University Library (Helda Open Books)",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "978-951-51-8262-3"
+    ],
+    "source_doi": "10.31885/9789515182623",
+    "source_license": "CC BY-NC 4.0",
+    "source_translator": "Joonatan Ala-Könni",
+    "description": "本书系统介绍水文学的基础知识与研究方法，涵盖水文观测与统计分析、量纲分析与水文模型、水的物理性质与水循环、水文气象学（辐射、降水、蒸发与积雪）、湖泊、河流、地下水与冻土、径流与水质模型，以及气候变化下的水资源未来，并附数学基础与习题。",
+    "keywords": [
+      "水文学",
+      "水循环",
+      "水文气象学",
+      "湖泊",
+      "河流",
+      "地下水",
+      "径流",
+      "水资源"
+    ],
+    "pages": 172,
+    "pdf": "out/水文学导论（坟头草译）.pdf",
+    "cjk_chars": 86555,
+    "word_count": 90070
+  },
   "aquaticparasitology": {
     "schema": 1,
     "id": "aquaticparasitology",
@@ -3538,6 +5247,52 @@
     "compiled_at": "2026-12-20",
     "pdf": "out/流行病学（坟头草译）.pdf"
   },
+  "marinepollution": {
+    "schema": 1,
+    "id": "marinepollution",
+    "title": "海洋污染：监测、管理与减缓",
+    "subtitle": "",
+    "original_title": "Marine Pollution—Monitoring, Management and Mitigation",
+    "authors": [
+      "Amanda Reichelt-Brushett"
+    ],
+    "authors_zh": [
+      "阿曼达·赖歇尔特-布鲁谢特"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-031-10126-7",
+      "978-3-031-10127-4"
+    ],
+    "source_doi": "10.1007/978-3-031-10127-4",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统介绍海洋污染的监测、管理与减缓，由三篇十六章构成：第一篇讲解研究海洋污染的实用方法与手段（污染背景、污染物采集与测定、生物体与群落响应评估）；第二篇分门别类探讨营养盐与富营养化、金属与类金属、石油与天然气、农药与杀生剂、持久性有机污染物、塑料、放射性、大气二氧化碳与海洋化学变化、其他重要海洋污染物及海洋新污染物；第三篇讨论多重压力源、污染减缓与生态修复，以及海洋污染相关的国际法规、立法与政策框架。各章附有专栏、图表的原始出处、学习问题与活动及参考文献，书末附单位换算表、元素周期表与索引。",
+    "keywords": [
+      "海洋污染",
+      "环境监测",
+      "生态毒理学",
+      "海洋生态修复",
+      "海洋环境管理",
+      "国际海洋法规"
+    ],
+    "pages": 342,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/海洋污染：监测、管理与减缓（坟头草译）.pdf",
+    "cjk_chars": 233669,
+    "word_count": 293460
+  },
   "dltheory": {
     "schema": 1,
     "id": "dltheory",
@@ -3622,6 +5377,55 @@
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
     "pdf": "out/化学热力学（坟头草译）.pdf"
+  },
+  "molecularbeams": {
+    "schema": 1,
+    "id": "molecularbeams",
+    "title": "物理与化学中的分子束：从奥托·斯特恩的开创性探索到当代成就",
+    "subtitle": "",
+    "original_title": "Molecular Beams in Physics and Chemistry: From Otto Stern's Pioneering Exploits to Present-Day Feats",
+    "authors": [
+      "Bretislav Friedrich",
+      "Horst Schmidt-Böcking"
+    ],
+    "authors_zh": [],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2021",
+    "source_edition": "",
+    "source_isbn": [
+      "9783030639624",
+      "9783030639631"
+    ],
+    "source_doi": "10.1007/978-3-030-63963-1",
+    "source_license": "CC BY 4.0",
+    "description": "1919 年，奥托·斯特恩在法兰克福大学完成了首次使用分子束的定量实验，由此开创了分子束方法。一个多世纪以来，这一方法从测量气体分子速度分布、发现质子磁矩与验证波粒二象性，发展到斯特恩-格拉赫干涉测量、彭宁阱精密物理、超快动量成像、冷分子操控、物质波衍射与液体微射流等前沿领域。本书为奥托·斯特恩分子束实验百年纪念研讨会（2019，法兰克福）的论文集，由 Bretislav Friedrich 与 Horst Schmidt-Böcking 主编，共 27 章，分为历史视角、量子物理基础与精密测量、飞秒与阿秒科学、冷分子与受控分子、物质波、奇异分子束六个部分，系统回顾了分子束方法的历史与科学遗产，并展示了其在当代物理与化学中的广泛应用。",
+    "keywords": [
+      "分子束",
+      "奥托·斯特恩",
+      "斯特恩-格拉赫实验",
+      "量子物理",
+      "精密测量",
+      "化学物理",
+      "物质波",
+      "冷分子",
+      "反应显微镜",
+      "科学史"
+    ],
+    "pages": 409,
+    "cjk_chars": 295691,
+    "word_count": 336607,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/物理与化学中的分子束：从奥托·斯特恩的开创性探索到当代成就（坟头草译）.pdf"
   },
   "biostats": {
     "schema": 1,
@@ -3710,6 +5514,51 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/理想化的心智：从基于模型的科学到认知科学（坟头草译）.pdf"
   },
+  "understandingacoustics": {
+    "schema": 1,
+    "id": "understandingacoustics",
+    "title": "理解声学：实验主义者视角的声音与振动",
+    "subtitle": "",
+    "original_title": "Understanding Acoustics: An Experimentalist's View of Sound and Vibration",
+    "authors": [
+      "Steven L. Garrett"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Nature",
+    "source_year": "2020",
+    "source_edition": "2nd",
+    "source_isbn": [
+      "9783030447861",
+      "9783030447878"
+    ],
+    "source_doi": "10.1007/978-3-030-44787-8",
+    "source_license": "CC BY 4.0",
+    "description": "本书是 Steven L. Garrett 的开放获取教材《Understanding Acoustics》第二版中文全译本。全书从简谐振子、弦与杆的振动、薄膜与板、理想气体、集总声学元件、耗散流体力学、一维与三维声传播、反射折射、辐射散射一直讲到非线性声学，强调实验测量、量纲分析与工程直觉，配有大量实验曲线、示意图、例题和习题。",
+    "keywords": [
+      "声学",
+      "振动",
+      "实验物理",
+      "流体力学",
+      "声波",
+      "非线性声学",
+      "开放获取教材"
+    ],
+    "pages": 639,
+    "cjk_chars": 420000,
+    "word_count": 450000,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/理解声学：实验主义者视角的声音与振动（坟头草译）.pdf"
+  },
   "sweetpotatogenome": {
     "schema": 1,
     "id": "sweetpotatogenome",
@@ -3750,7 +5599,7 @@
       "基因编辑",
       "类胡萝卜素"
     ],
-    "pages": 123,
+    "pages": 124,
     "cjk_chars": 91140,
     "word_count": 120312,
     "format": "A4 PDF",
@@ -3944,6 +5793,55 @@
     "compiled_at": "2026-12-19",
     "pdf": "out/用 R 做元分析：实践指南（坟头草译）.pdf"
   },
+  "emcompatibility": {
+    "schema": 1,
+    "id": "emcompatibility",
+    "title": "电磁兼容设计精要：理论与实践",
+    "subtitle": "",
+    "original_title": "Design for Electromagnetic Compatibility-In a Nutshell: Theory and Practice",
+    "authors": [
+      "Reto B. Keller"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Cham",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "9783031141867",
+      "9783031141874"
+    ],
+    "source_doi": "10.1007/978-3-031-14186-7",
+    "source_license": "CC BY 4.0",
+    "description": "本书是电磁兼容（EMC）设计领域的开放获取教材，系统讲解从基础物理到工程实践的完整知识体系。全书涵盖法规与标准、分贝与频谱、传输线、电磁场与天线、趋肤效应、元器件、噪声耦合、屏蔽、接地、滤波以及 EMC 设计准则，并附有常数、复数与矢量、电磁学、麦克斯韦方程、材料特性、电化序、摩擦起电、各国法规、EMC 测试装置与设备、AWG 线规及经验法则等附录，适合电子工程师与 EMC 设计人员学习参考。",
+    "keywords": [
+      "电磁兼容",
+      "EMC",
+      "电磁干扰",
+      "EMI",
+      "屏蔽",
+      "接地",
+      "滤波",
+      "传输线",
+      "天线",
+      "噪声耦合",
+      "趋肤效应"
+    ],
+    "pages": 254,
+    "cjk_chars": 94807,
+    "word_count": 122000,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/电磁兼容设计精要：理论与实践（坟头草译）.pdf"
+  },
   "electrolysers": {
     "schema": 1,
     "id": "electrolysers",
@@ -4032,6 +5930,105 @@
     "compiled_at": "2026-12-20",
     "pdf": "out/界面的声音：希伯来语动词的句法、语义与形态学（坟头草译）.pdf"
   },
+  "socialworkpsychodrama": {
+    "schema": 1,
+    "id": "socialworkpsychodrama",
+    "title": "社会工作、社会测量与心理剧：面向团体治疗师、社区领袖和社会工作者的体验式方法",
+    "subtitle": "面向团体治疗师、社区领袖和社会工作者的体验式方法",
+    "original_title": "Social Work, Sociometry, and Psychodrama: Experiential Approaches for Group Therapists, Community Leaders, and Social Workers",
+    "authors": [
+      "Scott Giacomucci"
+    ],
+    "authors_zh": [
+      "斯科特·贾科穆奇"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Nature Singapore",
+    "source_year": "2021",
+    "source_edition": "Psychodrama in Counselling, Coaching and Education, Vol. 1",
+    "source_isbn": [
+      "978-981-33-6341-0",
+      "978-981-33-6342-7"
+    ],
+    "source_doi": "10.1007/978-981-33-6342-7",
+    "source_license": "CC BY 4.0",
+    "description": "本书首次系统地将雅各布·L·莫雷诺的社会测量、心理剧与团体心理治疗方法与社会工作的历史、哲学、理论及实务整合起来，涵盖创伤知情实践、人际神经生物学、优势视角、循证实践，以及团体、个体、社区、组织与教育督导中的应用。",
+    "keywords": [
+      "社会工作",
+      "社会测量",
+      "心理剧",
+      "团体治疗",
+      "团体工作",
+      "创伤治疗",
+      "体验式治疗",
+      "莫雷诺",
+      "社会剧",
+      "角色理论"
+    ],
+    "pages": 246,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/社会工作、社会测量与心理剧：面向团体治疗师、社区领袖和社会工作者的体验式方法（坟头草译）.pdf",
+    "cjk_chars": 222080,
+    "word_count": 260136
+  },
+  "datamanagement": {
+    "schema": 1,
+    "id": "datamanagement",
+    "title": "社会科学家的数据管理：从文件到数据库",
+    "subtitle": "",
+    "original_title": "Data Management for Social Scientists: From Files to Databases",
+    "authors": [
+      "Nils B. Weidmann"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Cambridge University Press",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "9781108995184",
+      "9781108845670",
+      "9781108990424"
+    ],
+    "source_doi": "10.1017/9781108995184",
+    "source_license": "CC BY-NC 4.0",
+    "description": "本书是面向社会科学研究者的数据管理实用教材，系统讲解从平面文件到关系数据库的完整技术谱系：文件格式与电子表格、R 与 tidyverse 的数据整理、SQL 与关系数据库的多表联结和索引优化，以及空间数据、文本数据和网络数据等特殊数据类型。全书以政治学与社会科学研究实例贯穿，强调可复现、可文档化的数据处理流程。",
+    "keywords": [
+      "数据管理",
+      "社会科学",
+      "R",
+      "SQL",
+      "PostgreSQL",
+      "关系数据库",
+      "空间数据",
+      "文本数据",
+      "网络数据",
+      "可复现研究"
+    ],
+    "pages": 118,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/社会科学家的数据管理：从文件到数据库（坟头草译）.pdf",
+    "cjk_chars": 91840,
+    "word_count": 100799
+  },
   "foundationsneuroscience": {
     "schema": 1,
     "id": "foundationsneuroscience",
@@ -4076,6 +6073,48 @@
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
     "pdf": "out/神经科学基础（坟头草译）.pdf"
+  },
+  "privatelaw": {
+    "schema": 1,
+    "id": "privatelaw",
+    "title": "私法理论的新方向",
+    "subtitle": "",
+    "original_title": "New Directions in Private Law Theory",
+    "authors": [
+      "Fabiana Bettini",
+      "Martin Fischer",
+      "Charles Mitchell",
+      "Prince Saprai"
+    ],
+    "authors_zh": [],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "UCL Press",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "9781800085640",
+      "9781800085633",
+      "9781800085626",
+      "9781800085657"
+    ],
+    "source_doi": "10.14324/111.9781800085626",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "",
+    "keywords": [],
+    "pages": 170,
+    "cjk_chars": 186319,
+    "word_count": 210583,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/私法理论的新方向（坟头草译）.pdf"
   },
   "scientificjournals": {
     "schema": 1,
@@ -4401,7 +6440,7 @@
       "束流线",
       "数值模拟"
     ],
-    "pages": 557,
+    "pages": 578,
     "cjk_chars": 172249,
     "word_count": 194277,
     "format": "A4 PDF",
@@ -4502,6 +6541,51 @@
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
     "pdf": "out/纠缠的大脑：知觉、认知与情绪如何交织（坟头草译）.pdf"
+  },
+  "nanophotonicimaging": {
+    "schema": 1,
+    "id": "nanophotonicimaging",
+    "title": "纳米尺度光子成像",
+    "subtitle": "",
+    "original_title": "Nanoscale Photonic Imaging",
+    "authors": [
+      "Tim Salditt",
+      "Alexander Egner",
+      "D. Russell Luke"
+    ],
+    "authors_zh": [],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2020",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-030-34412-2"
+    ],
+    "source_doi": "10.1007/978-3-030-34413-9",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统介绍纳米尺度光子成像的物理基础、成像方法与前沿进展，内容涵盖受激发射损耗显微、相干 X 射线成像、X 射线光学、结构光照明显微、相位恢复算法、波导与全息、高次谐波与极紫外光源、多层波带片及一维离散时间相位恢复等。",
+    "keywords": [
+      "纳米光子学",
+      "超分辨成像",
+      "X 射线成像",
+      "相位恢复",
+      "光学显微",
+      "波带片"
+    ],
+    "pages": 386,
+    "cjk_chars": 201048,
+    "word_count": 201048,
+    "format": "PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/纳米尺度光子成像（坟头草译）.pdf"
   },
   "cellmolecular": {
     "schema": 1,
@@ -4691,6 +6775,107 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/经济学与金融学的数据科学：方法论与应用（坟头草译）.pdf"
   },
+  "sheepvet": {
+    "schema": 1,
+    "id": "sheepvet",
+    "title": "绵羊兽医实践",
+    "subtitle": "",
+    "original_title": "The Practice of Sheep Veterinary Medicine",
+    "authors": [
+      "Kym Abbott"
+    ],
+    "authors_zh": [
+      "基姆·阿博特"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "University of Adelaide Press",
+    "source_year": "2018",
+    "source_edition": "",
+    "source_isbn": [
+      "9781925261776",
+      "9781925261783"
+    ],
+    "source_doi": "10.20851/sheep-medicine",
+    "source_license": "CC BY-NC-ND 4.0",
+    "description": "本书是面向为绵羊生产者提供临床服务的兽医的临床参考书，以澳大利亚绵羊放牧生产体系为主要背景。全书共 20 章，前六章介绍兽医服务、农场经营、生产体系、羊毛与肉产品、遗传学以及放牧绵羊的能量与蛋白质营养，其余各章系统论述自然交配与人工控制繁殖、蠕虫病、被皮与眼部疾病、微量元素与维生素缺乏、断奶羔羊管理、跛行、猝死，以及中枢神经、消化道、肝、泌尿、血液淋巴和呼吸系统疾病，兼顾疾病发生机制、诊断、防治与羊群健康规划。",
+    "keywords": [
+      "绵羊",
+      "兽医",
+      "绵羊疾病",
+      "羊群健康",
+      "放牧",
+      "美利奴羊",
+      "羊毛",
+      "繁殖",
+      "寄生虫",
+      "反刍动物"
+    ],
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/绵羊兽医实践（坟头草译）.pdf",
+    "pages": 377,
+    "cjk_chars": 391972,
+    "word_count": 425990
+  },
+  "compilerdesign": {
+    "schema": 1,
+    "id": "compilerdesign",
+    "title": "编译器与语言设计导论（第二版）",
+    "subtitle": "",
+    "original_title": "Introduction to Compilers and Language Design, Second Edition",
+    "authors": [
+      "Douglas Thain"
+    ],
+    "authors_zh": [
+      "道格拉斯·塞恩"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "作者自出版（University of Notre Dame）",
+    "source_year": "2026",
+    "source_edition": "第二版（2026 年 7 月 28 日修订）",
+    "source_isbn": [
+      "979-8-655-18026-0"
+    ],
+    "source_doi": "",
+    "source_license": "Copyright © 2026 Douglas Thain；允许免费下载并打印 PDF 版供个人使用，未经作者同意禁止商业性分发、印刷或复制，保留其他一切权利。",
+    "description": "本书是一本面向本科教学的编译器入门教材，系统讲解从扫描、解析、抽象语法树、语义分析、中间表示、内存组织、汇编语言到代码生成与优化的完整编译流程。全书以自创的 B-Minor 小语言和 X86-64、ARM 汇编为主线，配合大量代码示例、文法、图表和习题，并在附录中给出课程项目、B-Minor 语言定义与 C 语言编码规范。",
+    "keywords": [
+      "编译器",
+      "程序语言",
+      "词法分析",
+      "语法分析",
+      "抽象语法树",
+      "语义分析",
+      "中间表示",
+      "代码生成",
+      "优化",
+      "B-Minor",
+      "X86-64",
+      "ARM"
+    ],
+    "pages": 132,
+    "cjk_chars": 77475,
+    "word_count": 87544,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/编译器与语言设计导论（坟头草译）.pdf"
+  },
   "eftbrokensymmetry": {
     "schema": 1,
     "id": "eftbrokensymmetry",
@@ -4829,6 +7014,55 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/航空航天结构健康监测损伤检测系统（坟头草译）.pdf"
   },
+  "artanachronic": {
+    "schema": 1,
+    "id": "artanachronic",
+    "title": "艺术、历史与1990年以来的时代错位干预",
+    "subtitle": "",
+    "original_title": "Art, History, and Anachronic Interventions Since 1990",
+    "authors": [
+      "Eva Kernbauer"
+    ],
+    "authors_zh": [
+      "埃娃·克恩鲍尔"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Routledge",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "978-0-367-76325-1",
+      "978-0-367-76326-8",
+      "978-1-003-16641-2"
+    ],
+    "source_doi": "10.4324/9781003166412",
+    "source_license": "CC BY-NC 4.0",
+    "description": "本书考察1990年以来介入、描绘并概念化历史的当代艺术实践，涵盖卡德尔·阿提亚、雅埃尔·巴尔塔纳、扎丽娜·宾吉、迈克尔·布鲁姆、马修·白金汉、塔西塔·迪恩、哈伦·法罗基与安德烈·乌日克、奥默·法斯特、安德烈娅·盖尔、利亚姆·吉利克与菲利普·帕雷诺、希瓦·K、阿马尔·坎瓦尔、布舒拉·哈利利、德曼塔斯·纳尔克维丘斯、温德琳·范·奥尔登博格、瓦利德·拉德、迪尔克·施密特、埃丽卡·谭与阿彼察邦·韦拉斯哈古等艺术家的作品。全书对艺术对历史书写及其理论基础的贡献进行方法论再审视，把时代错位作为实验方法，并讨论仿虚构、反事实历史、证词、过去的幽灵与阴魂、乌托邦以及历史的“司法化”。",
+    "keywords": [
+      "艺术史",
+      "当代艺术",
+      "历史书写",
+      "时代错位",
+      "反事实历史",
+      "乌托邦",
+      "档案",
+      "纪录片"
+    ],
+    "pages": 245,
+    "cjk_chars": 161753,
+    "word_count": 161753,
+    "format": "PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-21",
+    "compiled_at": "2026-12-21",
+    "pdf": "out/艺术、历史与1990年以来的时代错位干预（坟头草译）.pdf"
+  },
   "streetfightingmath": {
     "schema": 1,
     "id": "streetfightingmath",
@@ -4871,7 +7105,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/街头数学（坟头草译）.pdf"
+    "pdf": "out/街头数学：有根据的猜测与伺机而动的解题艺术（坟头草译）.pdf"
   },
   "epigenetics": {
     "schema": 1,
@@ -5139,7 +7373,7 @@
       "密码学",
       "递归证明"
     ],
-    "pages": 251,
+    "pages": 252,
     "cjk_chars": 232930,
     "word_count": 246342,
     "format": "A4 PDF",
@@ -5147,6 +7381,55 @@
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
     "pdf": "out/证明、论证与零知识（坟头草译）.pdf"
+  },
+  "lfg": {
+    "schema": 1,
+    "id": "lfg",
+    "title": "词汇功能语法手册",
+    "subtitle": "",
+    "original_title": "Handbook of Lexical Functional Grammar",
+    "authors": [
+      "Mary Dalrymple"
+    ],
+    "authors_zh": [
+      "玛丽·达尔林普尔"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Language Science Press",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-96110-424-6",
+      "978-3-98554-082-2"
+    ],
+    "source_doi": "10.5281/zenodo.10037797",
+    "source_license": "CC BY 4.0",
+    "description": "本书是词汇功能语法（Lexical Functional Grammar, LFG）领域的综合性手册，由玛丽·达尔林普尔主编。全书分七编共四十三章：第一编阐述 LFG 的架构与核心概念；第二编讨论照应、一致、格、复合谓语、并列、小句结构、无界依存、否定、名词短语、代词并入、提升与控制等语法现象；第三编处理 Glue 语义、论元结构与映射理论、韵律、信息结构与形态等模块与接口；第四编涉及历史语言学及最优性理论；第五编考察形式与计算性质、计算实现与应用、树库驱动的剖析与语法归纳、LFG 树库；第六编按语系与地区综述非洲、澳大利亚、南岛、凯尔特、大陆西日耳曼、芬兰-乌戈尔、罗曼、斯堪的纳维亚、闪米特、汉语族与斯拉夫语言研究；第七编将 LFG 与认知及构式语法、依存语法、HPSG、最简方案、角色与指称语法、更简句法及树邻接语法进行比较。书末附术语表与索引。",
+    "keywords": [
+      "词汇功能语法",
+      "LFG",
+      "句法理论",
+      "f-结构",
+      "c-结构",
+      "功能结构",
+      "成分结构",
+      "语言类型学",
+      "计算语言学"
+    ],
+    "pages": 1020,
+    "cjk_chars": 760421,
+    "word_count": 966847,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/词汇功能语法手册（坟头草译）.pdf"
   },
   "bayesiancognition": {
     "schema": 1,
@@ -5239,6 +7522,54 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/超越媒介边界（第一卷）：多模态媒介间的跨媒介关系（坟头草译）.pdf"
   },
+  "sportpsychology": {
+    "schema": 1,
+    "id": "sportpsychology",
+    "title": "运动与锻炼心理学精要：开放获取教材",
+    "subtitle": "",
+    "original_title": "Essentials of Exercise and Sport Psychology: An Open Access Textbook",
+    "authors": [
+      "Zachary Zenko",
+      "Leighton Jones"
+    ],
+    "authors_zh": [
+      "扎卡里·曾科",
+      "莱顿·琼斯"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Society for Transparency, Openness, and Replication in Kinesiology (STORK)",
+    "source_year": "2021",
+    "source_edition": "",
+    "source_isbn": [
+      "978-0-578-93236-1"
+    ],
+    "source_doi": "10.51224/B1000",
+    "source_license": "CC BY 4.0",
+    "description": "本书是运动与锻炼心理学开放获取教材，由 Zachary Zenko 与 Leighton Jones 主编，全书33章，系统梳理身体活动与锻炼的心理动机、情感与心理健康、运动心理技能、教练与群体动力学、运动员效能、压力与组织压力、损伤康复及职业发展等主题，兼顾理论、实证研究与应用实践。",
+    "keywords": [
+      "运动心理学",
+      "锻炼心理学",
+      "身体活动",
+      "动机",
+      "运动表现",
+      "心理健康",
+      "运动损伤康复"
+    ],
+    "pages": 297,
+    "cjk_chars": 323823,
+    "word_count": 552281,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/运动与锻炼心理学精要：开放获取教材（坟头草译）.pdf"
+  },
   "evolutionaryecology": {
     "schema": 1,
     "id": "evolutionaryecology",
@@ -5282,6 +7613,55 @@
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
     "pdf": "out/进化生态学中的模型（坟头草译）.pdf"
+  },
+  "animalbioacoustics": {
+    "schema": 1,
+    "id": "animalbioacoustics",
+    "title": "通过声音探索动物行为：第一卷：方法",
+    "subtitle": "",
+    "original_title": "Exploring Animal Behavior Through Sound: Volume 1: Methods",
+    "authors": [
+      "Christine Erbe",
+      "Jeanette A. Thomas"
+    ],
+    "authors_zh": [],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Nature Switzerland AG（联合 ASA Press）",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "9783030975388",
+      "9783030975401"
+    ],
+    "source_doi": "10.1007/978-3-030-97540-1",
+    "source_license": "CC BY 4.0",
+    "description": "本书是动物生物声学方法学的系统教材，由 Christine Erbe 与 Jeanette A. Thomas 主编，汇集全球专家撰写。全书共 13 章，从声音记录与分析设备的历史、设备选型与校准、生物声学数据与元数据的采集归档、声学基本术语与信号处理讲起，继而阐述空气与水下声传播的源—路径—接收器模型、声景生态分析、动物声音的自动检测与分类、基础数据分析工具与统计概念、动物的行为与生理听力测量方法、动物的振动与声通信、蝙蝠、齿鲸、鸟类与食虫动物的回声定位，以及噪声对各类动物的影响。书中配有大量设备照片、声谱图、示意图、数据图表与参考文献，适合生物声学、生态学与保护生物学的研究者、学生及环境管理人员参考。",
+    "keywords": [
+      "动物生物声学",
+      "声学记录",
+      "水听器",
+      "声谱图",
+      "信号处理",
+      "声传播",
+      "声景生态学",
+      "回声定位",
+      "噪声影响",
+      "动物行为"
+    ],
+    "pages": 443,
+    "cjk_chars": 292308,
+    "word_count": 336451,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/通过声音探索动物行为：第一卷：方法（坟头草译）.pdf"
   },
   "logicalverification": {
     "schema": 1,
@@ -5739,7 +8119,7 @@
       "实验设计",
       "研究质量"
     ],
-    "pages": 233,
+    "pages": 232,
     "cjk_chars": 220631,
     "word_count": 255439,
     "format": "A4 PDF",
@@ -5747,6 +8127,56 @@
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
     "pdf": "out/非临床药理学与生物医学的良好研究实践（坟头草译）.pdf"
+  },
+  "academiclibraries": {
+    "schema": 1,
+    "id": "academiclibraries",
+    "title": "非洲高校图书馆",
+    "subtitle": "",
+    "original_title": "Academic Libraries in Africa",
+    "authors": [
+      "Maria Frahm-Arp"
+    ],
+    "authors_zh": [
+      "玛丽亚·弗拉姆-阿尔普"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "UJ Press (University of Johannesburg)",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "978-1-7764605-3-3",
+      "978-1-7764605-2-6",
+      "978-1-7764605-4-0",
+      "978-1-7764605-5-7"
+    ],
+    "source_doi": "10.36615/9781776460533",
+    "source_license": "CC BY-NC 4.0",
+    "description": "本书考察非洲高校图书馆在第四次工业革命与联合国可持续发展目标背景下面临的挑战与机遇。全书由一篇导论与十二章专题研究组成，分别讨论：利用 Web 2.0 技术培养津巴布韦中学生的阅读习惯；尼日利亚四所高校研究生科研活动中的开放获取与图书馆角色；坦桑尼亚高校图书馆通过开放获取促进学术交流；斯里兰卡异步教学中以线上答疑时段增强师生互动；乌干达坎帕拉城市菜农的信息需求与高校图书馆的社区服务；尼日利亚公共图书馆振兴与可持续发展目标；图书馆在弥合普遍识字差距中的作用；津巴布韦高校图书馆数字媒体平台的内容策略；低资源环境下的离线互联网远程学习；新冠疫情期间图书馆与读者保持联系的新技术实践；高校图书馆与学生学业成绩的关系；以及信息通信技术技能对新冠疫情期间学生在线学习参与度的影响。",
+    "keywords": [
+      "非洲高校图书馆",
+      "开放获取",
+      "学术交流",
+      "信息素养",
+      "可持续发展目标",
+      "第四次工业革命",
+      "数字图书馆",
+      "远程学习"
+    ],
+    "pages": 104,
+    "cjk_chars": 81583,
+    "word_count": 94638,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/非洲高校图书馆（坟头草译）.pdf"
   },
   "nonlinearalgebra": {
     "schema": 1,
@@ -5879,6 +8309,151 @@
     "compiled_at": "2026-12-21",
     "pdf": "out/面向机器学习的凸优化（坟头草译）.pdf"
   },
+  "parallelprogramming": {
+    "schema": 1,
+    "id": "parallelprogramming",
+    "title": "面向科学与工程的并行编程",
+    "subtitle": "",
+    "original_title": "Parallel Programming in MPI and OpenMP: The Art of HPC, Volume 2",
+    "authors": [
+      "Victor Eijkhout"
+    ],
+    "authors_zh": [
+      "维克托·艾克豪特"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Texas Advanced Computing Center, The University of Texas at Austin",
+    "source_year": "2022",
+    "source_edition": "2nd edition (continually updated, formatted January 19, 2026)",
+    "source_isbn": [
+      "978-1-387-40028-7"
+    ],
+    "source_doi": "",
+    "source_license": "CC BY 4.0",
+    "description": "本书是 Victor Eijkhout 所著《The Art of HPC》系列第二卷的中文全译本，系统讲解科学计算中的并行编程。全书以 MPI 与 OpenMP 为主线，涵盖集合通信、点对点通信、派生数据类型、单边通信、MPI I/O、拓扑、线程与任务、GPU 卸载，并介绍 PETSc、CUDA、Kokkos、SYCL/DPC++、Fortran 协数组与 Python 多进程等编程模型，还包含课程项目、教学法与完整索引。",
+    "keywords": [
+      "并行编程",
+      "科学计算",
+      "MPI",
+      "OpenMP",
+      "PETSc",
+      "CUDA",
+      "Kokkos",
+      "SYCL",
+      "高性能计算"
+    ],
+    "pages": 388,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本，依据 2026 年持续更新版译出",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/面向科学与工程的并行编程（坟头草译）.pdf",
+    "cjk_chars": 141251,
+    "word_count": 190750
+  },
+  "corporatefinance": {
+    "schema": 1,
+    "id": "corporatefinance",
+    "title": "面向长期价值的企业金融",
+    "subtitle": "",
+    "original_title": "Corporate Finance for Long-Term Value",
+    "authors": [
+      "Dirk Schoenmaker",
+      "Willem Schramade"
+    ],
+    "authors_zh": [],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-031-35009-2"
+    ],
+    "source_doi": "10.1007/978-3-031-35009-2",
+    "source_license": "CC BY 4.0",
+    "description": "本书是一部面向长期价值的企业金融教材，将财务价值、社会价值与环境价值纳入公司财务分析框架，系统讨论公司目标、综合价值创造、公司治理、贴现率与估值方法、债券与股票估值、私募股权、风险—收益分析、资本成本、资本结构、股利与回购、报告与投资者关系、并购以及期权等主题。",
+    "keywords": [
+      "公司金融",
+      "长期价值",
+      "综合价值",
+      "可持续金融",
+      "ESG",
+      "资本成本",
+      "估值",
+      "公司治理",
+      "风险管理"
+    ],
+    "pages": 356,
+    "cjk_chars": 308540,
+    "word_count": 321618,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/面向长期价值的企业金融（坟头草译）.pdf"
+  },
+  "musicdigitalmedia": {
+    "schema": 1,
+    "id": "musicdigitalmedia",
+    "title": "音乐与数字媒体：行星人类学",
+    "subtitle": "行星人类学",
+    "original_title": "Music and Digital Media: A Planetary Anthropology",
+    "authors": [
+      "Georgina Born"
+    ],
+    "authors_zh": [
+      "乔治娜·博恩"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "UCL Press",
+    "source_year": "2022",
+    "source_edition": "",
+    "source_isbn": [
+      "978-1-80008-243-4",
+      "978-1-80008-244-1",
+      "978-1-80008-245-8",
+      "978-1-80008-246-5"
+    ],
+    "source_doi": "10.14324/111.9781800082434",
+    "source_license": "CC BY-NC 4.0",
+    "description": "本书由乔治娜·博恩主编，是欧洲研究理事会“音乐、数字化与中介”（MusDig）项目的集体成果。全书以“行星人类学”为视野，收录导论、八篇跨区域民族志研究、一篇比较性后记与索引，考察内罗毕“原生数字”唱片业、布宜诺斯艾利斯独立音乐部门、北印度民间音乐数字归档、Spotify 与法外平台上的音乐消费、Max 音乐软件的物质性、蒙特利尔电子声学传统的再中介、英国高校数字艺术音乐教育中的多元主义，以及互联网之后的跨媒介音乐美学，提出兼顾美学、物质技术与社会中介的比较研究框架。",
+    "keywords": [
+      "音乐人类学",
+      "数字媒体",
+      "中介",
+      "行星人类学",
+      "民族志",
+      "音乐技术",
+      "流行音乐产业",
+      "电子声学音乐"
+    ],
+    "pages": 245,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/音乐与数字媒体：行星人类学（坟头草译）.pdf",
+    "cjk_chars": 266508,
+    "word_count": 306339
+  },
   "musicpsychology": {
     "schema": 1,
     "id": "musicpsychology",
@@ -5969,6 +8544,156 @@
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
     "pdf": "out/音乐的力量：证据探索（坟头草译）.pdf"
+  },
+  "strandcorrosion": {
+    "schema": 1,
+    "id": "strandcorrosion",
+    "title": "预应力混凝土结构中的钢绞线腐蚀",
+    "subtitle": "",
+    "original_title": "Strand Corrosion in Prestressed Concrete Structures",
+    "authors": [
+      "Lei Wang"
+    ],
+    "authors_zh": [
+      "王磊"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Nature Singapore",
+    "source_year": "2023",
+    "source_edition": "",
+    "source_isbn": [
+      "9789819920563",
+      "9789819920549"
+    ],
+    "source_doi": "10.1007/978-981-99-2054-9",
+    "source_license": "CC BY 4.0",
+    "description": "本书系统总结预应力混凝土结构中钢绞线腐蚀的研究成果，涵盖人工气候环境下锈蚀钢绞线的形貌、蚀坑分布、拉伸力学性能与本构模型，锈蚀产物填充与锈胀开裂试验及细观数值模拟，锈胀开裂后钢绞线与混凝土的黏结性能与考虑钢绞线旋转效应的黏结—滑移模型，先张法构件锈胀开裂下的预应力损失与传递长度预测，后张法梁中钢绞线断裂后的二次锚固与残余预应力，以及灌浆缺陷和不同锈蚀程度下后张法梁的抗弯性能与考虑黏结退化的承载力预测。全书共 9 章，含示意图、试验照片、数据图、表格和参考文献。本中文译本保留原书章节、公式、图、表与参考文献结构，图题与表题均已译为中文。",
+    "keywords": [
+      "预应力混凝土",
+      "钢绞线腐蚀",
+      "锈胀开裂",
+      "黏结性能",
+      "预应力损失",
+      "后张法梁",
+      "抗弯承载力",
+      "结构耐久性"
+    ],
+    "pages": 156,
+    "pdf": "out/预应力混凝土结构中的钢绞线腐蚀（坟头草译）.pdf",
+    "cjk_chars": 82981,
+    "word_count": 91401
+  },
+  "foodeconomics": {
+    "schema": 1,
+    "id": "foodeconomics",
+    "title": "食物经济学：农业、营养与健康",
+    "subtitle": "",
+    "original_title": "Food Economics: Agriculture, Nutrition, and Health",
+    "authors": [
+      "William A. Masters",
+      "Amelia B. Finaret"
+    ],
+    "authors_zh": [
+      "威廉·A·马斯特斯",
+      "阿梅莉亚·B·菲纳雷特"
+    ],
+    "author_role": "著",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Palgrave Macmillan / Springer Nature",
+    "source_year": "2024",
+    "source_edition": "",
+    "source_isbn": [
+      "978-3-031-53839-1",
+      "978-3-031-53840-7"
+    ],
+    "source_doi": "10.1007/978-3-031-53840-7",
+    "source_license": "CC BY 4.0",
+    "description": "本书由威廉·A·马斯特斯与阿梅莉亚·B·菲纳雷特撰写，系统介绍食物经济学的基本原理与分析工具：从消费者与生产者选择、市场均衡与结构、贸易与价值链，到外部性、公共品、贫困与不平等、营养与健康、宏观经济与长期发展。全书结合大量图表、数据与案例，说明经济学如何解释农业、食品系统、营养和健康的相互关系，并帮助读者评估政策与干预。",
+    "keywords": [
+      "食物经济学",
+      "农业经济学",
+      "食品系统",
+      "营养与健康",
+      "市场需求",
+      "国际贸易",
+      "价值链",
+      "公共政策"
+    ],
+    "pages": 219,
+    "cjk_chars": 247557,
+    "word_count": 249458,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/食物经济学：农业、营养与健康（坟头草译）.pdf"
+  },
+  "uncertaintyengineering": {
+    "schema": 1,
+    "id": "uncertaintyengineering",
+    "title": "驾驭机械工程中的不确定性",
+    "subtitle": "",
+    "original_title": "Mastering Uncertainty in Mechanical Engineering",
+    "authors": [
+      "Peter F. Pelz",
+      "Peter Groche",
+      "Marc E. Pfetsch",
+      "Maximilian Schaeffner"
+    ],
+    "authors_zh": [
+      "彼得·F. 佩尔茨",
+      "彼得·格罗歇",
+      "马克·E. 普费奇",
+      "马克西米利安·舍夫纳"
+    ],
+    "author_role": "编",
+    "translator": [
+      "坟头草"
+    ],
+    "language": "zh-CN",
+    "original_language": "en",
+    "publisher": "坟头草译",
+    "source_publisher": "Springer Nature Switzerland AG (Springer Tracts in Mechanical Engineering)",
+    "source_year": "2021",
+    "source_edition": "corrected publication 2021",
+    "source_isbn": [
+      "978-3-030-78353-2",
+      "978-3-030-78354-9"
+    ],
+    "source_doi": "10.1007/978-3-030-78354-9",
+    "source_license": "CC BY 4.0",
+    "description": "本书由德国达姆施塔特工业大学 SFB 805 协同研究中心的数十位机械工程、数学、法学、历史学与语言学研究者合作撰写，系统阐述机械工程产品全生命周期中不确定性的驾驭之道。全书分为七章：第 1 章提出总体框架与可持续系统设计动机；第 2 章区分数据不确定性、模型不确定性与结构不确定性；第 3 章给出贯穿过程链的五种互补方法以及稳健性、灵活性、韧性三大策略，并介绍模块化主动弹簧—阻尼系统、主动空气弹簧与 3D 伺服压力机三个验证系统；第 4 章讨论不确定性的识别、量化、评价与可视化；第 5 章汇集面向不确定性的技术要求、产品设计、过程链传播控制与半主动/主动过程操纵等方法与技术；第 6 章展开稳健性、灵活性与韧性的具体策略与优化设计；第 7 章展望未来。书末附术语表。",
+    "keywords": [
+      "机械工程",
+      "不确定性",
+      "稳健设计",
+      "灵活性",
+      "韧性",
+      "产品生命周期",
+      "优化设计",
+      "过程链",
+      "主动系统",
+      "3D 伺服压力机"
+    ],
+    "pages": 316,
+    "format": "A4 PDF",
+    "edition_note": "中文全译本",
+    "publication_date": "2026-12-22",
+    "compiled_at": "2026-12-22",
+    "pdf": "out/驾驭机械工程中的不确定性（坟头草译）.pdf",
+    "cjk_chars": 212962,
+    "word_count": 236688
   },
   "macro": {
     "schema": 1,

@@ -1,0 +1,28 @@
+#import "../../template.typ": *
+#refhead()
+#refs-list(
+  [1. Cezar, A., Ögüt, H.: Analyzing conversion rates in online hotel booking: the role of customer reviews, recommendations and rank order in search listings. Int. J. Contemp. Hosp. Manag. 28(2), 286–304 (2016)],
+  [2. Coba, L., Rook, L., Zanker, M.: Choosing between hotels: impact of bimodal rating summary statistics and maximizing behavioral tendency. Inf. Technol. Tourism 22(1), 167–186 (2020)],
+  [3. De Langhe, B., Fernbach, P.M., Lichtenstein, D.R.: Navigating by the stars: investigating the actual and perceived validity of online user ratings. J. Consum. Res. 42(6), 817–833 (2016)],
+  [4. Feigenbaum, E.A., Simon, H.A.: A theory of the serial position eﬀect. Br. J. Psychol. 53(3), 307–320 (1962)],
+  [5. Gavilan, D., Avello, M., Martinez-Navarro, G.: The inﬂuence of online ratings and reviews on hotel booking consideration. Tour. Manage. 66, 53–61 (2018)],
+  [6. Jannach, D., Lerche, L., Zanker, M.: Recommending based on implicit feedback. In: Brusilovsky, P., He, D. (eds.) Social Information Access. LNCS, vol. 10100, pp. 510–569. Springer, Cham (2018). https:/\/doi.org/10.1007/978-3-319-90092-6\_14],
+  [7. Jannach, D., Zanker, M., Felfernig, A., Friedrich, G.: Recommender Systems: an Introduction. Cambridge University Press, Cambridge (2010)],
+  [8. Jannach, D., Zanker, M., Fuchs, M.: Leveraging multi-criteria customer feedback for satisfaction analysis and improved recommendations. Inf. Technol. Tourism 14(2), 119–149 (2014). https:/\/doi.org/10.1007/s40558-014-0010-z],
+  [9. Joachims, T., Granka, L., Pan, B., Hembrooke, H., Radlinski, F., Gay, G.: Evaluating the accuracy of implicit feedback from clicks and query reformulations in web search. ACM Trans. Inf. Syst. (TOIS) 25(2), 7–es (2007)],
+  [10. Levi, A., Mokryn, O., Diot, C., Taft, N.: Finding a needle in a haystack of reviews: cold start context-based hotel recommender system. In: Proceedings of the Sixth ACM Conference on Recommender Systems, pp. 115–122 (2012)],
+  [11. Lin, K.P., Lai, C.Y., Chen, P.C., Hwang, S.Y.: Personalized hotel recommendation using text mining and mobile browsing tracking. In: 2015 IEEE International Conference on Systems, Man, and Cybernetics, pp. 191–196. IEEE (2015)],
+  [12. Liu, T.Y.: Learning to rank for information retrieval. Found. Trends Inf. Retr. 3(3), 225–331 (2009)],
+  [13. Lockyer, T.: The perceived importance of price as one hotel selection dimension. Tour. Manage. 26(4), 529–537 (2005)],
+  [14. Ludewig, M., Jannach, D.: Learning to rank hotels for search and recommendation from session-based interaction logs and meta data. In: Proceedings of the Workshop on ACM Recommender Systems Challenge. RecSys Challenge 2019. Association for Computing Machinery, New York (2019)],
+  [15. Nilashi, M., bin Ibrahim, O., Ithnin, N., Sarmin, N.H.: A multi-criteria collaborative ﬁltering recommender system for the tourism domain using expectation maximization (EM) and PCA–ANFIS. Electron. Commer. Res. Appl. 14(6), 542– 562 (2015)],
+  [16. Nong, S.Z., Fong, L.H.N.: “Better Not Let Me Know”: the mediating role of regret on the relation between social comparison discrepancy in online hotel review and revisit intention. In: Stienmetz, J.L., Ferrer-Rosell, B., Massimo, D. (eds.) ENTER 2022, pp. 87–96. Springer, Cham (2022). https:/\/doi.org/10.1007/978-3030-94751-4\_9],
+  [17. O’Mahony, M.P., Smyth, B.: Learning to recommend helpful hotel reviews. In: Proceedings of the Third ACM Conference on Recommender Systems, pp. 305– 308 (2009)],
+  [18. Ricci, F.: Recommender systems in tourism. In: Handbook of e-Tourism, pp. 1–18 (2020)],
+  [19. Rossetti, M., Stella, F., Zanker, M.: Analyzing user reviews in tourism with topic models. Inf. Technol. Tourism 16(1), 5–21 (2015). https:/\/doi.org/10.1007/s40558015-0035-y],
+  [20. Srisuan, J., Hanskunatai, A.: The ensemble of Naïve Bayes classiﬁers for hotel searching. In: 2014 International Computer Science and Engineering Conference (ICSEC), pp. 168–173. IEEE (2014)],
+  [21. Stávková, J., Stejskal, L., Toufarová, Z., et al.: Factors inﬂuencing consumer behaviour. ZEMEDELSKA EKONOMIKA-PRAHA 54(6), 276 (2008)],
+  [22. Yang, W.S., Hwang, S.Y.: iTravel: a recommender system in mobile peer-to-peer environment. J. Syst. Softw. 86(1), 12–20 (2013)],
+  [23. Yu, Z., Xu, H., Yang, Z., Guo, B.: Personalized travel package with multi-pointof-interest recommendation based on crowdsourced user footprints. IEEE Trans. Hum. Mach. Syst. 46(1), 151–158 (2015)],
+  [24. Zeng, J., Li, F., Liu, H., Wen, J., Hirokawa, S.: A restaurant recommender system based on user preference and location in mobile environment. In: 2016 5th IIAI International Congress on Advanced Applied Informatics (IIAI-AAI), pp. 55–60. IEEE (2016)],
+)

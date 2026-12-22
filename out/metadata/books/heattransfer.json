@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "heattransfer",
+  "title": "传热学教程（第6版）",
+  "subtitle": "",
+  "original_title": "A Heat Transfer Textbook, Sixth Edition",
+  "authors": [
+    "John H. Lienhard V",
+    "John H. Lienhard IV"
+  ],
+  "authors_zh": [
+    "约翰·H. 林哈德五世",
+    "约翰·H. 林哈德四世"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Phlogiston Press",
+  "source_year": "2024",
+  "source_edition": "第6版（Version 6.00，2024年4月19日）",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "© 2024 John H. Lienhard V and John H. Lienhard IV，保留所有权利；作者授权个人使用与非营利教学用途下载打印",
+  "description": "本书是林哈德父子编写的经典工程传热学教材第六版中文全译本。全书共11章，分为五部分：第一部分讲述传热的基本模式、导热方程、热阻、总传热系数与换热器设计；第二部分分析热传导，包括导热方程的求解、量纲分析、翅片设计、非稳态与多维导热；第三部分讨论对流传热，涵盖层流与湍流边界层、管内与绕流强制对流、自然对流与膜状凝结、沸腾及其他相变传热；第四部分讲述辐射传热；第五部分介绍传质。书末附有材料热物性数据、单位换算与符号表，并包含引文索引与主题索引。全书配有大量例题、习题与图表。",
+  "keywords": [
+    "传热学",
+    "热传导",
+    "热对流",
+    "热辐射",
+    "传质",
+    "换热器",
+    "边界层",
+    "自然对流",
+    "沸腾",
+    "凝结",
+    "热物性",
+    "工程热物理"
+  ],
+  "pages": 420,
+  "cjk_chars": 157271,
+  "word_count": 179584,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/传热学教程（第6版）（坟头草译）.pdf"
+}

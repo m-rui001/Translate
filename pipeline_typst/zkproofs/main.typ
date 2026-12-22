@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // 证明、论证与零知识 —— 中文 Typst 书稿主文件
 // Justin Thaler, Proofs, Arguments, and Zero-Knowledge (2023 draft)
 // 译：坟头草译
@@ -6,6 +7,20 @@
 #set document(title: "证明、论证与零知识", author: "Justin Thaler")
 
 #show: book
+
+#cover-page-kit((
+  layout: "dark", motif: "tree", seed: 9,
+  bg: rgb("#141a3a"), deep: rgb("#141a3a"), panel: rgb("#1e2750"), ink: rgb("#f4f2fb"), subink: rgb("#b3b8d8"), accent: rgb("#e2aa52"), accent2: rgb("#8f9be8"), m1: rgb("#8f9be8"), m2: rgb("#e2aa52"), m3: rgb("#1e2750"),
+  size: 40pt,
+  series: "PROOFS, ARGUMENTS, AND ZERO-KNOWLEDGE",
+  title: ("证明、论证与零知识",),
+  orig: "Proofs, Arguments, and Zero-Knowledge",
+  tags: "密码学 · 零知识证明 · 交互式证明 · 简洁论证",
+  authors: "Justin Thaler　著",
+  authors_orig: "Georgetown University · 2023 Draft",
+  pub: "2023",
+  foot: "中文全译本",
+))
 
 // ── 扉页 ──────────────────────────────────────────────────────────────
 #page(numbering: none, header: none, margin: (x: 2.8cm, y: 2.8cm))[

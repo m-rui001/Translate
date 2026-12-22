@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "understandingacoustics",
+  "title": "理解声学：实验主义者视角的声音与振动",
+  "subtitle": "",
+  "original_title": "Understanding Acoustics: An Experimentalist's View of Sound and Vibration",
+  "authors": [
+    "Steven L. Garrett"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature",
+  "source_year": "2020",
+  "source_edition": "2nd",
+  "source_isbn": [
+    "9783030447861",
+    "9783030447878"
+  ],
+  "source_doi": "10.1007/978-3-030-44787-8",
+  "source_license": "CC BY 4.0",
+  "description": "本书是 Steven L. Garrett 的开放获取教材《Understanding Acoustics》第二版中文全译本。全书从简谐振子、弦与杆的振动、薄膜与板、理想气体、集总声学元件、耗散流体力学、一维与三维声传播、反射折射、辐射散射一直讲到非线性声学，强调实验测量、量纲分析与工程直觉，配有大量实验曲线、示意图、例题和习题。",
+  "keywords": [
+    "声学",
+    "振动",
+    "实验物理",
+    "流体力学",
+    "声波",
+    "非线性声学",
+    "开放获取教材"
+  ],
+  "pages": 639,
+  "cjk_chars": 420000,
+  "word_count": 450000,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/理解声学：实验主义者视角的声音与振动（坟头草译）.pdf"
+}

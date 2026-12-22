@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "tourismict",
+  "title": "旅游信息与通信技术 2023",
+  "subtitle": "ENTER 2023 电子旅游会议论文集",
+  "original_title": "Information and Communication Technologies in Tourism 2023: Proceedings of the ENTER 2023 eTourism Conference, January 18–20, 2023",
+  "authors": [
+    "Berta Ferrer-Rosell",
+    "David Massimo",
+    "Katerina Berezina"
+  ],
+  "authors_zh": [
+    "贝尔塔·费雷尔-罗塞尔",
+    "大卫·马西莫",
+    "卡特琳娜·贝雷齐娜"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer, Cham",
+  "source_year": "2023",
+  "source_edition": "Springer Proceedings in Business and Economics",
+  "source_isbn": [
+    "978-3-031-25752-0"
+  ],
+  "source_doi": "10.1007/978-3-031-25752-0",
+  "source_license": "CC BY 4.0",
+  "description": "本书为 ENTER 2023 电子旅游会议论文集，收录 41 篇经双盲评审的研究论文与短文，涵盖技术与智能旅游、社交媒体与用户生成内容、目的地治理与管理、旅游市场大数据分析与预测、酒店业中的元宇宙，以及第四次工业革命在旅游与酒店业中的可持续解决方案等主题。",
+  "keywords": [
+    "旅游信息与通信技术",
+    "电子旅游",
+    "社交媒体",
+    "用户生成内容",
+    "目的地管理",
+    "大数据预测",
+    "元宇宙",
+    "可持续旅游",
+    "ENTER 2023"
+  ],
+  "pages": 203,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/旅游信息与通信技术 2023（坟头草译）.pdf",
+  "cjk_chars": 176046,
+  "word_count": 205476
+}

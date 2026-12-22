@@ -193,7 +193,7 @@
   set-style(stroke: (paint: ink, thickness: 0.9pt), fill: light)
   rect((0, 0), (2.2, 1.35))
   set-style(stroke: none)
-  content((1.1, 0.67), [花园], fill: luma(60))
+  content((1.1, 0.67), text(fill: luma(60), [花园]))
   content((1.1, -0.26), [$a$])
   content((-0.24, 0.67), [$b$], anchor: "east")
 })

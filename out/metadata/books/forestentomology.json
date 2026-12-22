@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "forestentomology",
+  "title": "森林昆虫学与病理学：第一卷：昆虫学",
+  "subtitle": "",
+  "original_title": "Forest Entomology and Pathology, Volume 1: Entomology",
+  "authors": [
+    "Jeremy D. Allison",
+    "Timothy D. Paine",
+    "Bernard Slippers",
+    "Michael J. Wingfield"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Switzerland AG, Cham",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9783031115523",
+    "9783031115530"
+  ],
+  "source_doi": "10.1007/978-3-031-11553-0",
+  "source_license": "CC BY 4.0",
+  "description": "中文全译本，译自 Springer 2023 年开放获取版（CC BY 4.0）。全书共 23 章，涵盖昆虫形态与功能、森林节肢动物多样性、昆虫生态学、种群动态、昆虫与天敌及植物的相互作用、昆虫与森林演替，以及食叶昆虫、小蠹虫、食菌小蠹、蛀干昆虫、刺吸式昆虫、造瘿昆虫、顶梢与根系害虫、生殖结构害虫等主要类群，并论述有害生物综合治理、空间动态、监测与监视、育林学、森林健康、气候变化与森林昆虫入侵管理。全书完整保留原书插图、表格、图注、表注、参考文献并重排；正文中的学名保持拉丁文斜体，关键示意图配中文说明。译本依同一 CC BY 4.0 许可发布，非 Springer Nature 官方译本。",
+  "keywords": [
+    "森林昆虫学",
+    "森林病理学",
+    "昆虫生态学",
+    "种群动态",
+    "森林害虫",
+    "小蠹虫",
+    "食叶昆虫",
+    "蛀干昆虫",
+    "刺吸式害虫",
+    "造瘿昆虫",
+    "有害生物综合治理",
+    "育林学",
+    "气候变化",
+    "森林入侵物种"
+  ],
+  "pages": 720,
+  "cjk_chars": 368736,
+  "word_count": 520428,
+  "format": "170×240 mm PDF",
+  "edition_note": "中文全译本（第一卷：昆虫学）",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/森林昆虫学与病理学：第一卷：昆虫学（坟头草译）.pdf"
+}

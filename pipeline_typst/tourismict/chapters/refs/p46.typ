@@ -1,0 +1,28 @@
+#import "../../template.typ": *
+#refhead()
+#refs-list(
+  [1. Cantallops, A.S., Salvi, F.: New consumer behavior: a review of research on eWOM and hotels. Int. J. Hosp. Manag. 36, 41–51 (2014)],
+  [2. Litvin, S.W., Goldsmith, R.E., Pan, B.: Electronic word-of-mouth in hospitality and tourism management. Tour. Manage. 29(3), 458–468 (2008)],
+  [3. Wirtz, J., Chew, P.: The effects of incentives, deal proneness, satisfaction and tie strength on word-of-mouth behaviour. Int. J. Serv. Ind. Manag. 13(2), 141–162 (2002)],
+  [4. Browning, V., So, K.K.F., Sparks, B.: The influence of online reviews on consumers’ attributions of service quality and control for service standards in hotels. J. Travel Tour. Mark. 30(1–2), 23–40 (2013)],
+  [5. Ye, Q., Law, R., Gu, B.: The impact of online user reviews on hotel room sales. Int. J. Hosp. Manag. 28(1), 180–182 (2009)],
+  [6. Sparks, B.A., So, K.K.F., Bradley, G.L.: Responding to negative online reviews: The effects of hotel responses on customer inferences of trust and concern. Tour. Manage. 53, 74–85 (2016) 347],
+  [7. Chen, Y., et al.: Does managerial response moderate the relationship between online review characteristics and review helpfulness? Curr. Issue Tour. 25(16), 2679–2694 (2022)],
+  [8. Matzat, U., Snijders, C.: Rebuilding trust in online shops on consumer review sites: sellers’ responses to user-generated complaints. J. Comput.-Mediat. Commun. 18(1), 62–79 (2012)],
+  [9. Sparks, B.A., Bradley, G.L.: A “Triple A” typology of responding to negative consumergenerated online reviews. J. Hosp. Tour. Res. 41(6), 719–745 (2017)],
+  [10. Yu, I.Y., Wan, L.C., Yi, X.: Managerial response to negative online reviews in the service industry: a tactic-based and culture-based model. J. Glob. Mark. 34(3), 238–248 (2021)],
+  [11. Casado-Díaz, A.B., et al.: Negative online reviews and webcare strategies in social media: effects on hotel attitude and booking intentions. Curr. Issue Tour. 23(4), 418–422 (2020)],
+  [12. Skard, S., Nysveen, H.: Trusting beliefs and loyalty in B-to-B self-services. J. Bus. Bus. Mark. 23(4), 257–276 (2016)],
+  [13. Cheng, X., et al.: An investigation on online reviews in sharing economy driven hospitality platforms: a viewpoint of trust. Tour. Manage. 71, 366–377 (2019)],
+  [14. Park, S., Tussyadiah, I.P.: How guests develop trust in hosts: an investigation of trust formation in P2P accommodation. J. Travel Res. 59(8), 1402–1412 (2020)],
+  [15. Bearden, W.O., Shimp, T.A.: The use of extrinsic cues to facilitate product adoption. J. Mark. Res. 19(2), 229–239 (1982)],
+  [16. Mayer, R.C., Davis, J.H., Schoorman, F.D.: An integrative model of organizational trust. Acad. Manag. Rev. 20(3), 709–734 (1995)],
+  [17. McKnight, D.H., Choudhury, V., Kacmar, C.: The impact of initial consumer trust on intentions to transact with a web site: a trust building model. J. Strateg. Inf. Syst. 11(3–4), 297–323 (2002)],
+  [18. Wu, J.-J., Chang, Y.-S.: Effect of transaction trust on e-commerce relationships between travel agencies. Tour. Manage. 27(6), 1253–1261 (2006)],
+  [19. Wang, W.-T., Wang, Y.-S., Liu, E.-R.: The stickiness intention of group-buying websites: the integration of the commitment–trust theory and e-commerce success model. Inf. Manag. 53(5), 625–642 (2016)],
+  [20. Pyle, M.A., Smith, A.N., Chevtchouk, Y.: In eWOM we trust: using naïve theories to understand consumer trust in a complex eWOM marketspace. J. Bus. Res. 122, 145–158 (2021)],
+  [21. Xu, X., Zhao, Y.: Examining the influence of linguistic characteristics of online managerial response on return customers’ change in satisfaction with hotels. Int. J. Hosp. Manag. 102, 103146 (2022)],
+  [22. Lee, J.-S., et al.: Does love become hate or forgiveness after a double deviation? The case of hotel loyalty program members. Tour. Manage. 84, 104279 (2021)],
+  [23. Viglia, G., Dolnicar, S.: A review of experiments in tourism and hospitality. Ann. Tour. Res. 80, 102858 (2020)],
+  [24. Surachartkumtonkun, J.N., Grace, D., Ross, M.: Unfair customer reviews: third-party perceptions and managerial responses. J. Bus. Res. 132, 631–640 (2021)],
+)

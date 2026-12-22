@@ -116,7 +116,7 @@
   rect((0, 0), (tx(2.2), ty(4)))
   set-style(stroke: none)
   content((tx(40), ty(4.55)), [归并矩形])
-  content((tx(38), ty(2.0)), [普查数据], fill: luma(80))
+  content((tx(38), ty(2.0)), text(fill: luma(80), [普查数据]))
   content((tx(2.2), ty(4.22)), [婴儿], anchor: "south-west")
   content((tx(80) + 0.08, -0.06), [年龄（岁）], anchor: "west")
   content((-0.36, ty(2.3)), [×$10^6$ / yr], anchor: "east", angle: 90deg)

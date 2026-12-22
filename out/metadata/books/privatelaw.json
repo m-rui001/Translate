@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "privatelaw",
+  "title": "私法理论的新方向",
+  "subtitle": "",
+  "original_title": "New Directions in Private Law Theory",
+  "authors": [
+    "Fabiana Bettini",
+    "Martin Fischer",
+    "Charles Mitchell",
+    "Prince Saprai"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UCL Press",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9781800085640",
+    "9781800085633",
+    "9781800085626",
+    "9781800085657"
+  ],
+  "source_doi": "10.14324/111.9781800085626",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "",
+  "keywords": [],
+  "pages": 170,
+  "cjk_chars": 186319,
+  "word_count": 210583,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/私法理论的新方向（坟头草译）.pdf"
+}

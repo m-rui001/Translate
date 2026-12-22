@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #import "@preview/cetz:0.3.4": canvas, draw, coordinate
 
@@ -5,7 +6,19 @@
 
 // 封面与扉页不编页码
 #set page(numbering: none, footer: none)
-#cover-page()
+#cover-page-kit((
+  layout: "split", motif: "network", seed: 9,
+  bg: rgb("#f2efe6"), deep: rgb("#0e3336"), ink: rgb("#f5f1e4"), subink: rgb("#687069"), accent: rgb("#dfa85e"), accent2: rgb("#ecd3a0"), accent_ink: rgb("#9a6522"), bodyink: rgb("#14343a"), m1: rgb("#165257"), m2: rgb("#b77a30"), m3: rgb("#f2efe6"),
+  size: 40pt,
+  series: "PALGRAVE · PUBLIC HEALTH",
+  title: ("为公共卫生融合", "科学与政治"),
+  orig: "Integrating Science and Politics for Public Health",
+  tags: "公共卫生 · 政策科学 · 治理 · 健康",
+  authors: "Patrick Fafard　Adèle Cassola　Evelyne de Leeuw　编",
+  authors_orig: "Palgrave Macmillan · 2022",
+  pub: "Palgrave Macmillan　·　2022",
+  foot: "开放获取 · CC BY 4.0",
+))
 #title-page()
 
 // 目录：罗马数字页码

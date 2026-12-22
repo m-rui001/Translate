@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "pacificpasts",
+  "title": "揭示太平洋的过去",
+  "subtitle": "大洋洲考古学史",
+  "original_title": "Uncovering Pacific Pasts: Histories of Archaeology in Oceania",
+  "authors": [
+    "Hilary Howes",
+    "Tristen Jones",
+    "Matthew Spriggs"
+  ],
+  "authors_zh": [
+    "希拉里·豪斯",
+    "特里斯坦·琼斯",
+    "马修·斯普里格斯"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "ANU Press",
+  "source_year": "2022",
+  "source_edition": "Pacific Series",
+  "source_isbn": [
+    "9781760464868",
+    "9781760464875"
+  ],
+  "source_doi": "10.22459/UPP.2021",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书配合2020年开放的“揭示太平洋的过去”（Uncovering Pacific Pasts）全球联动展览，以38家收藏机构的太平洋文物与档案藏品为线索，讲述大洋洲考古学自16世纪欧洲探索以来至当代职业化的历史。全书分四编、共36章，由导论性综论与具体器物传记交错构成：从早期航海者的“人造珍奇”、传教士与殖民地官员的发掘，到20世纪人类学与考古学的兴起、拉皮塔陶器的发现与传播研究，以及战后太平洋本地考古学机构的建立与本土考古学家的成长。",
+  "keywords": [
+    "太平洋考古学",
+    "大洋洲",
+    "考古学史",
+    "物质文化",
+    "藏品传记",
+    "拉皮塔",
+    "波利尼西亚",
+    "美拉尼西亚",
+    "民族志收藏"
+  ],
+  "pages": 359,
+  "cjk_chars": 235970,
+  "word_count": 281397,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/揭示太平洋的过去：大洋洲考古学史（坟头草译）.pdf"
+}

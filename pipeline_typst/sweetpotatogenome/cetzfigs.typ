@@ -76,45 +76,49 @@
 // ---------- 图 4.1 分子标记技术发明时间线 ----------
 #let cetz-fig4-1() = canvas({
   import draw: *
-  let W = 15.0
-  let y0 = 0
-  let x(yr) = (yr - 1960) / (2020 - 1960) * W
-  // 三代标记的底色带
-  rect((0, 0.16), (W * 0.22, 0.58), fill: rgb("#dbe7f3"), stroke: none)
-  rect((W * 0.24, 0.16), (W * 0.62, 0.58), fill: rgb("#e4f0dc"), stroke: none)
-  rect((W * 0.64, 0.16), (W, 0.58), fill: rgb("#f6e4cf"), stroke: none)
-  content((W * 0.11, 0.37), text(size: 8pt, weight: "bold", fill: rgb("#3b6cb0"))[第一代标记])
-  content((W * 0.43, 0.37), text(size: 8pt, weight: "bold", fill: rgb("#4f7a3a"))[第二代标记])
-  content((W * 0.82, 0.37), text(size: 8pt, weight: "bold", fill: rgb("#b0652a"))[第三代标记])
-  // 时间轴与年份刻度
-  line((0, y0), (W, y0), stroke: (paint: luma(60), thickness: 1.2pt))
-  for yr in range(1960, 2021, step: 10) {
-    line((x(yr), y0 - 0.12), (x(yr), y0 + 0.12), stroke: 0.7pt)
-    content((x(yr), y0 - 0.38), text(size: 7.5pt)[#yr])
-  }
-  // 标记节点：三行错落排列，避免标签重叠
-  let marks = (
-    (1966, "同工酶", "Lewontin & Hubby", 1.42, 0.0),
-    (1969, "RFLP", "Pardue & Gall", 2.20, 0.0),
-    (1990, "RAPD", "Williams 等", 1.42, 0.0),
-    (1994, "SSR/ISSR", "Zietkiewicz 等", 2.20, 0.0),
-    (1995, "AFLP", "Vos 等", 1.42, 0.0),
-    (1998, "SNP 芯片", "Pinkel 等", 2.20, 0.0),
-    (2008, "GBS", "Baird 等", 1.42, -0.35),
-    (2011, "GBS", "Elshire 等", 2.20, -0.35),
-    (2012, "ddRADseq", "Peterson 等", 1.42, 0.35),
-    (2013, "SLAF-seq", "Sun 等", 2.20, 0.35),
-    (2018, "GBSpoly", "Wadl 等", 1.42, 0.0),
+  let W = 14.6
+  let rowh = 0.56
+  let top = 6.25
+  let rows = (
+    (1966, "同工酶", "Lewontin & Hubby"),
+    (1969, "RFLP", "Pardue & Gall"),
+    (1990, "RAPD", "Williams 等"),
+    (1994, "SSR/ISSR", "Zietkiewicz 等"),
+    (1995, "AFLP", "Vos 等"),
+    (1998, "SNP 芯片", "Pinkel 等"),
+    (2008, "GBS", "Baird 等"),
+    (2011, "GBS", "Elshire 等"),
+    (2012, "ddRADseq", "Peterson 等"),
+    (2013, "SLAF-seq", "Sun 等"),
+    (2018, "GBSpoly", "Wadl 等"),
   )
-  for m in marks {
-    let yr = m.at(0); let nm = m.at(1); let ref = m.at(2); let yy = m.at(3); let dx = m.at(4)
-    let px = x(yr)
-    let cx = px + dx
-    line((px, y0), (cx, yy - 0.30), stroke: (paint: luma(130), thickness: 0.6pt))
-    circle((px, y0), radius: 0.08, fill: rgb("#b0652a"), stroke: none)
-    rect((cx - 0.95, yy - 0.30), (cx + 0.95, yy + 0.32), fill: white, stroke: (paint: luma(150), thickness: 0.5pt), radius: 0.04)
-    content((cx, yy + 0.12), text(size: 7.2pt, weight: "bold")[#nm])
-    content((cx, yy - 0.11), text(size: 6.0pt, fill: luma(70))[#yr · #ref])
+  let gcols = (rgb("#3b6cb0"), rgb("#4f7a3a"), rgb("#b0652a"))
+  let gbgs = (rgb("#e7eff8"), rgb("#edf4e7"), rgb("#f9ecdd"))
+  let groups = ((0, 2, "第一代标记"), (2, 6, "第二代标记"), (6, 11, "第三代标记"))
+  // 分组底色带
+  for (gi, g) in groups.enumerate() {
+    let (a, b, label) = g
+    let ytop = top - a * rowh + rowh * 0.46
+    let ybot = top - (b - 1) * rowh - rowh * 0.46
+    rect((0.02, ybot), (W - 0.02, ytop), fill: gbgs.at(gi), stroke: none, radius: 0.05)
+    content((0.83, (ytop + ybot) / 2), text(size: 7.8pt, weight: "bold", fill: gcols.at(gi))[#label])
+  }
+  // 列标题
+  content((0.83, top + 0.62), text(size: 7.0pt, fill: luma(110), weight: "bold")[代际])
+  content((2.12, top + 0.62), text(size: 7.0pt, fill: luma(110), weight: "bold")[年份])
+  content((5.45, top + 0.62), text(size: 7.0pt, fill: luma(110), weight: "bold")[分子标记技术])
+  content((10.55, top + 0.62), text(size: 7.0pt, fill: luma(110), weight: "bold")[代表文献])
+  // 竖向时间轴
+  let xax = 3.28
+  line((xax, top), (xax, top - 10 * rowh), stroke: (paint: luma(130), thickness: 1.1pt))
+  for (i, r) in rows.enumerate() {
+    let yy = top - i * rowh
+    let gi = if i < 2 { 0 } else if i < 6 { 1 } else { 2 }
+    let yr = r.at(0); let nm = r.at(1); let ref = r.at(2)
+    circle((xax, yy), radius: 0.078, fill: gcols.at(gi), stroke: white)
+    content((2.12, yy), text(size: 8.8pt, weight: "bold", fill: luma(35))[#yr])
+    content((5.45, yy), text(size: 8.6pt, weight: "bold", fill: luma(30))[#nm])
+    content((10.55, yy), text(size: 7.8pt, fill: luma(60))[#ref #yr])
   }
 })
 

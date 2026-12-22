@@ -1,54 +1,24 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
 // ============================================================
 //  前置部分：封面、扉页、版权页、献词、致谢、插图目录
 // ============================================================
 
-// ---------- 封面 ----------
-#set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#f2f1ec"), {
-  place(top + left, dx: 0mm, dy: 0mm, block(width: 210mm, height: 10mm, fill: accent))
-  // 宇宙—秩序—设计的抽象同心弧与星点
-  place(top + right, dx: -18mm, dy: 24mm, {
-    let c = rgb("#2f5d86")
-    for r in (13mm, 23mm, 33mm, 44mm) {
-      place(top + left, dx: 44mm - r, dy: 0mm,
-        circle(radius: r, stroke: (paint: c.lighten(68%), thickness: 0.7pt), fill: none))
-    }
-    place(top + left, dx: 41mm, dy: 3mm, circle(radius: 2.8mm, fill: gold.lighten(15%), stroke: none))
-    place(top + left, dx: 23mm, dy: 17mm, circle(radius: 1.5mm, fill: accent.lighten(40%), stroke: none))
-    place(top + left, dx: 65mm, dy: 15mm, circle(radius: 1.1mm, fill: accent.lighten(55%), stroke: none))
-    place(top + left, dx: 72mm, dy: 30mm, circle(radius: 0.9mm, fill: gold.lighten(30%), stroke: none))
-    place(top + left, dx: 10mm, dy: 35mm, circle(radius: 1.2mm, fill: accent.lighten(50%), stroke: none))
-    place(top + left, dx: 51mm, dy: 9mm, line(start: (0mm, 0mm), end: (11mm, 8mm), stroke: 0.5pt + c.lighten(55%)))
-  })
-  pad(left: 23mm, right: 23mm, top: 94mm, bottom: 15mm)[
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 9.5pt, tracking: 0.14em, fill: accent2)[PALGRAVE 宗教哲学前沿]
-    #v(8mm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 33pt, weight: "bold", fill: accent)[再论目的论论证与]
-    #v(1.2mm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 33pt, weight: "bold", fill: accent)[卡拉姆宇宙论论证]
-    #v(7.5mm)
-    #block(width: 44mm, height: 1.2pt, fill: gold)
-    #v(7mm)
-    #block(width: 150mm)[
-      #set par(leading: 0.95em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 13pt, fill: luma(55))[The Teleological and Kalam]
-      #linebreak()
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 13pt, fill: luma(55))[Cosmological Arguments Revisited]
-      #v(2.5mm)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 11pt, fill: luma(68))[Andrew Loke]
-    ]
-    #v(25mm)
-    #text(size: 12.5pt, fill: luma(30))[安德鲁·洛克　著]
-    #v(2.8mm)
-    #text(size: 9.5pt, fill: luma(58))[香港浸会大学宗教与哲学系]
-    #v(13mm)
-    #text(size: 12pt, fill: luma(38))[坟头草　译]
-    #v(8mm)
-    #text(size: 9pt, fill: luma(58))[Palgrave Macmillan / Springer Nature　开放获取（CC BY 4.0）　2022]
-  ]
-})
+#cover-page-kit((
+  layout: "split", motif: "orbits", seed: 5,
+  bg: rgb("#f4f1e8"), deep: rgb("#152b45"), ink: rgb("#f8f4e8"), subink: rgb("#6c6b63"), accent: rgb("#ddb060"), accent2: rgb("#ecd09c"), accent_ink: rgb("#9a6a22"), bodyink: rgb("#16283c"), m1: rgb("#1e3c5e"), m2: rgb("#b57b2e"), m3: rgb("#f4f1e8"),
+  serif: true,
+  size: 34pt,
+  series: "PALGRAVE FRONTIERS IN PHILOSOPHY OF RELIGION",
+  title: ("再论目的论论证与", "卡拉姆宇宙论论证"),
+  orig: "The Teleological and Kalam Cosmological Arguments Revisited",
+  tags: "宗教哲学 · 目的论论证 · 卡拉姆论证 · 宇宙论",
+  authors: "安德鲁·洛克（Andrew Loke）　著",
+  authors_orig: "香港浸会大学宗教与哲学系 · Palgrave Macmillan 2022",
+  pub: "Palgrave Macmillan　·　2022",
+  foot: "开放获取 · CC BY 4.0",
+))
 
 // ---------- 扉页 ----------
 #pagebreak()

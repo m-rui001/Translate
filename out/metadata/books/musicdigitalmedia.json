@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "musicdigitalmedia",
+  "title": "音乐与数字媒体：行星人类学",
+  "subtitle": "行星人类学",
+  "original_title": "Music and Digital Media: A Planetary Anthropology",
+  "authors": [
+    "Georgina Born"
+  ],
+  "authors_zh": [
+    "乔治娜·博恩"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UCL Press",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "978-1-80008-243-4",
+    "978-1-80008-244-1",
+    "978-1-80008-245-8",
+    "978-1-80008-246-5"
+  ],
+  "source_doi": "10.14324/111.9781800082434",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书由乔治娜·博恩主编，是欧洲研究理事会“音乐、数字化与中介”（MusDig）项目的集体成果。全书以“行星人类学”为视野，收录导论、八篇跨区域民族志研究、一篇比较性后记与索引，考察内罗毕“原生数字”唱片业、布宜诺斯艾利斯独立音乐部门、北印度民间音乐数字归档、Spotify 与法外平台上的音乐消费、Max 音乐软件的物质性、蒙特利尔电子声学传统的再中介、英国高校数字艺术音乐教育中的多元主义，以及互联网之后的跨媒介音乐美学，提出兼顾美学、物质技术与社会中介的比较研究框架。",
+  "keywords": [
+    "音乐人类学",
+    "数字媒体",
+    "中介",
+    "行星人类学",
+    "民族志",
+    "音乐技术",
+    "流行音乐产业",
+    "电子声学音乐"
+  ],
+  "pages": 245,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/音乐与数字媒体：行星人类学（坟头草译）.pdf",
+  "cjk_chars": 266508,
+  "word_count": 306339
+}

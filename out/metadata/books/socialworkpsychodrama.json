@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "socialworkpsychodrama",
+  "title": "社会工作、社会测量与心理剧：面向团体治疗师、社区领袖和社会工作者的体验式方法",
+  "subtitle": "面向团体治疗师、社区领袖和社会工作者的体验式方法",
+  "original_title": "Social Work, Sociometry, and Psychodrama: Experiential Approaches for Group Therapists, Community Leaders, and Social Workers",
+  "authors": [
+    "Scott Giacomucci"
+  ],
+  "authors_zh": [
+    "斯科特·贾科穆奇"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Singapore",
+  "source_year": "2021",
+  "source_edition": "Psychodrama in Counselling, Coaching and Education, Vol. 1",
+  "source_isbn": [
+    "978-981-33-6341-0",
+    "978-981-33-6342-7"
+  ],
+  "source_doi": "10.1007/978-981-33-6342-7",
+  "source_license": "CC BY 4.0",
+  "description": "本书首次系统地将雅各布·L·莫雷诺的社会测量、心理剧与团体心理治疗方法与社会工作的历史、哲学、理论及实务整合起来，涵盖创伤知情实践、人际神经生物学、优势视角、循证实践，以及团体、个体、社区、组织与教育督导中的应用。",
+  "keywords": [
+    "社会工作",
+    "社会测量",
+    "心理剧",
+    "团体治疗",
+    "团体工作",
+    "创伤治疗",
+    "体验式治疗",
+    "莫雷诺",
+    "社会剧",
+    "角色理论"
+  ],
+  "pages": 246,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/社会工作、社会测量与心理剧：面向团体治疗师、社区领袖和社会工作者的体验式方法（坟头草译）.pdf",
+  "cjk_chars": 222080,
+  "word_count": 260136
+}

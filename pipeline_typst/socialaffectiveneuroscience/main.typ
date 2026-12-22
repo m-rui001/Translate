@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // ============================================================
 //  《日常人际互动的社会与情感神经科学：从理论到方法》
 //  中文 Typst 源工程 · 编译：typst compile main.typ "../../out/日常人际互动的社会与情感神经科学：从理论到方法（坟头草译）.pdf"
@@ -12,7 +13,19 @@
 )
 
 // ---------------- 封面与扉页 ----------------
-#cover-page()
+#cover-page-kit((
+  layout: "light", motif: "network", seed: 5,
+  bg: rgb("#f4f2ec"), deep: rgb("#16324f"), panel: rgb("#1c3a58"), ink: rgb("#16283a"), subink: rgb("#6a6a63"), accent: rgb("#a8702a"), accent2: rgb("#e8c98e"), m1: rgb("#8fb6d8"), m2: rgb("#e2aa52"), m3: rgb("#1c3a58"),
+  size: 38pt,
+  series: "SPRINGER · NEUROSCIENCE",
+  title: ("日常人际互动的", "社会与情感神经科学"),
+  orig: "Social and Affective Neuroscience of Everyday Human Interaction: From Theory to Methodology",
+  tags: "社会神经科学 · 情感 · 人际互动 · 方法论",
+  authors: "Paulo Sérgio Boggio 等　著",
+  authors_orig: "Boggio · Wingenbach · Coêlho et al. · Springer 2023",
+  pub: "Springer　·　2023",
+  foot: "开放获取 · CC BY 4.0",
+))
 #imprint-page()
 
 // ---------------- 前置部分（罗马页码） ----------------

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "academiclibraries",
+  "title": "非洲高校图书馆",
+  "subtitle": "",
+  "original_title": "Academic Libraries in Africa",
+  "authors": [
+    "Maria Frahm-Arp"
+  ],
+  "authors_zh": [
+    "玛丽亚·弗拉姆-阿尔普"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UJ Press (University of Johannesburg)",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "978-1-7764605-3-3",
+    "978-1-7764605-2-6",
+    "978-1-7764605-4-0",
+    "978-1-7764605-5-7"
+  ],
+  "source_doi": "10.36615/9781776460533",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书考察非洲高校图书馆在第四次工业革命与联合国可持续发展目标背景下面临的挑战与机遇。全书由一篇导论与十二章专题研究组成，分别讨论：利用 Web 2.0 技术培养津巴布韦中学生的阅读习惯；尼日利亚四所高校研究生科研活动中的开放获取与图书馆角色；坦桑尼亚高校图书馆通过开放获取促进学术交流；斯里兰卡异步教学中以线上答疑时段增强师生互动；乌干达坎帕拉城市菜农的信息需求与高校图书馆的社区服务；尼日利亚公共图书馆振兴与可持续发展目标；图书馆在弥合普遍识字差距中的作用；津巴布韦高校图书馆数字媒体平台的内容策略；低资源环境下的离线互联网远程学习；新冠疫情期间图书馆与读者保持联系的新技术实践；高校图书馆与学生学业成绩的关系；以及信息通信技术技能对新冠疫情期间学生在线学习参与度的影响。",
+  "keywords": [
+    "非洲高校图书馆",
+    "开放获取",
+    "学术交流",
+    "信息素养",
+    "可持续发展目标",
+    "第四次工业革命",
+    "数字图书馆",
+    "远程学习"
+  ],
+  "pages": 104,
+  "cjk_chars": 81583,
+  "word_count": 94638,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/非洲高校图书馆（坟头草译）.pdf"
+}

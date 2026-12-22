@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "publicadmingermany",
+  "title": "德国公共行政",
+  "subtitle": "",
+  "original_title": "Public Administration in Germany",
+  "authors": [
+    "Sabine Kuhlmann",
+    "Isabella Proeller",
+    "Dieter Schimanke",
+    "Jan Ziekow"
+  ],
+  "authors_zh": [
+    "萨宾·库尔曼",
+    "伊莎贝拉·普罗勒",
+    "迪特·希曼克",
+    "扬·齐科"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Palgrave Macmillan",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_series": "Governance and Public Management",
+  "source_isbn": [
+    "9783030536961",
+    "9783030536978"
+  ],
+  "source_doi": "10.1007/978-3-030-53697-8",
+  "source_license": "CC BY 4.0",
+  "description": "本书由德国公共行政领域二十七位学者与实务专家共同撰写，系统介绍德国公共行政的制度基础与当代改革。全书分四编二十二章：第一编考察多层级体系中的德国公共行政，包括宪政国家、行政联邦制、欧洲化、联邦行政、联邦内政行政、社会保险机构与州及地方自治；第二编分析政治与行政关系、行政程序、监督问责、公务员制度与公共财政；第三编讨论统一后东德行政转型、多层级行政区划与职能改革、公共服务供给的制度分化以及参与式行政与共同生产；第四编聚焦数字化转型、联邦部委官僚制与更好规制、人力资源管理以及新控制模型与财务管理改革。书末附德英行政术语对照表。",
+  "keywords": [
+    "公共行政",
+    "德国",
+    "行政联邦制",
+    "多层级治理",
+    "地方自治",
+    "公务员制度",
+    "公共财政",
+    "行政改革",
+    "数字化转型",
+    "更好规制"
+  ],
+  "pages": 153,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/德国公共行政（坟头草译）.pdf",
+  "cjk_chars": 165630,
+  "word_count": 176891
+}

@@ -1,0 +1,28 @@
+#import "../../template.typ": *
+#refhead()
+#refs-list(
+  [1. Ladd, P.: Understanding Deaf Culture. In Search of Deafhood. Channel View Publications, UK (2003)],
+  [2. Darcy, S., McKercher, B., Schweinsberg, S.: From tourism and disability to accessible tourism: a perspective article. Tourism Rev. 1(75), 140–144 (2020)],
+  [3. Gillovic, B., McIntosh, A.: Accessibility and inclusive tourism development: current state and future agenda. Sustainability 12(22), 9722 (2020)],
+  [4. Kalargyrou, V., Kalargiros, E., Kutz, D.: Social entrepreneurship and disability inclusion in the hospitality industry. Int. J. Hosp. Tour. Adm. 21(3), 308–334 (2020)],
+  [5. World Health Organisation. https:/\/www.who.int/news-room/fact-sheets/detail/deafness-andhearing-loss. Accessed 14 Oct 2022],
+  [6. Louw, C., Swanepoel, W., Eikelboom, R.H., Hugo, J.: Prevalence of hearing loss at primary health care clinics in South Africa. Afr. Health Sci. 18(2), 313–320 (2018)],
+  [7. Koller, O., Forster, J. & Ney, H., (2015). Continuous sign language recognition: Towards large vocabulary statistical recognition systems handling multiple signers. Comput. Vis. Image Understanding 141, 108–125 (2015)],
+  [8. Jain, D., Franz, R., Findlater, L., Cannon, J., Kushalnagar, R., Froehlich, J.: Towards accessible conversations in a mobile context for people who are deaf and hard of hearing. In: Proceedings of the 20th International ASSETS ‘18: ACM SIGACCESS Conference on Computers and Accessibility, pp. 81–92. Association for Computing Machinery, New York (2018)],
+  [9. Friedner, M., Kusters, A.: Deaf anthropology. Annu. Rev. Anthropol. 49(1), 31–47 (2020)],
+  [10. Rainoldi, M., Yu, C.-E., Neuhofer, B.: The museum learning experience through the visitors’ eyes: an eye tracking exploration of the physical context. In: Rainoldi, M., Jooss, M. (eds.) Eye Tracking in Tourism. Springer Nature Switzerland AG. Switzerland (2020)],
+  [11. Doherty, S., Kruger. J-L.: The development of eye tracking in empirical research on subtitling and captioning. In: Seeing into Screens: Eye Tracking and the Moving Image. Dwyer, T., Perkins, C., Redmond, S., Sita, J. (eds) Bloomsbury Publishing, USA (2018)],
+  [12. Krejtz, I., Krejtz, K., Wisiecka, K., Abramczyk, M., Olszanowski, M., Duchowski, A.T.: Attention dynamics during emotion recognition by deaf and hearing individuals. J. Deaf Stud. Deaf Educ. 25(1), 10–21 (2020)],
+  [13. Friedner, M., Kusters, A.: On the possibilities and limits of" DEAF DEAF SAME": Tourism and empowerment camps in Adamorobe (Ghana), Bangalore and Mumbai (India). Disability Stud. Quart. 34(3), 1–22 (2014)],
+  [14. Lane, H.: The mask of Benevolence. Disabling the Deaf Community. Dawn Sign Press, USA (1999)],
+  [15. Moriarty, E., Kusters, A.: Deaf cosmopolitanism: calibrating as a moral process. Int. J. Multiling. 18(2), 285–302 (2021)],
+  [16. Zajadacz, A.: Sources of tourist information used by Deaf people. Case study: the Polish Deaf community, Current Issues in Tourism 17(5), 434–454 (2014)],
+  [17. Schindler, M., Doderer, J.H., Simon, A.L., Schaernicht, E., Lilienthal, A.J., Schäfer, K.: Small number enumeration processes of deaf or hard-of-hearing students: a study using eye tracking and artificial intelligence. Front. Psychol. 13, 909775 (2022)],
+  [18. Bergstrom, J.R., Schall, A.: Eye Tracking in user Experience Design. Elsevier, London (2014)],
+  [19. Bojko, A.: Eye Tracking the User Experience: A practical Guide to Research. Rosenfield Media, New York (2013)],
+  [20. Eghbal-Azar, K., Widlok, T.: Potentials and limitations of mobile eye tracking in visitor studies: Evidence from field research at two museum exhibitions in Germany. Soc. Sci. Comput. Rev. 31(1), 103–118 (2013)],
+  [21. Chua, H.F., Boland, J.E., Nisbett, R.E.: Cultural variation in eye movements during scene perception. Proceedings of the National Academy of Sciences, U S A. 200 (2005)],
+  [22. Savin, G.D., Fles, eriu, C., Batrancea, L.: Eye tracking and tourism research: a systematic literature review. J. Vacat. Mark. 28(3), 285–302 (2022)],
+  [23. Kiefer, P., Giannopoulos, I., Kremer, D., Schlieder, C., Raubal, M.: Starting to get bored: An outdoor eye tracking study of tourists exploring a city panorama. In: Proceedings ETRA ‘14: Proceedings of the Symposium on Eye Tracking Research and Applications, pp. 315–318 Association for Computing Machinery, USA (2014)],
+  [24. Rørbæk Olesen, A., Holdgaard, N., Løvlie, A.S.: Co-designing a co-design tool to strengthen ideation in digital experience design at museums. Int. J. CoCreation Des. Arts 18(2), 227–242 (2022)],
+)

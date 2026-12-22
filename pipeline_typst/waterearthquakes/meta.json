@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "waterearthquakes",
+  "title": "水与地震",
+  "subtitle": "",
+  "original_title": "Water and Earthquakes",
+  "authors": [
+    "Chi-Yuen Wang",
+    "Michael Manga"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030643089",
+    "9783030643096"
+  ],
+  "source_doi": "10.1007/978-3-030-64308-9",
+  "source_license": "CC BY 4.0",
+  "description": "本书是 Chi-Yuen Wang 与 Michael Manga 所著《Water and Earthquakes》（Springer，Lecture Notes in Earth System Sciences，2021）的完整中文译本。全书共 14 章，系统讨论地下水与地震的相互作用：从孔隙弹性理论、地下水流动与热输送，到受水影响的地震、潮汐与气压响应、地下水位、河流流量、地下水温度与化学组成、间歇泉、液化、泥火山、水文前兆及展望。书中保留全部插图、表格、编号公式、参考文献与索引；数据图与照片采用原书图件紧边界裁切，示意图以 CeTZ 重绘并配中文标注。",
+  "keywords": [
+    "地震水文学",
+    "地下水",
+    "孔隙压力",
+    "液化",
+    "间歇泉",
+    "泥火山",
+    "水文前兆",
+    "岩石渗透率"
+  ],
+  "pages": 331,
+  "cjk_chars": 126798,
+  "word_count": 145817,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/水与地震（坟头草译）.pdf"
+}

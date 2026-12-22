@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "simulationchambers",
+  "title": "大气模拟舱实用指南",
+  "subtitle": "实验设计、物理化学表征与数据分析",
+  "original_title": "A Practical Guide to Atmospheric Simulation Chambers",
+  "authors": [
+    "Jean-François Doussin",
+    "Hendrik Fuchs",
+    "Astrid Kiendler-Scharr",
+    "Paul Seakins",
+    "John Wenger"
+  ],
+  "authors_zh": [
+    "让-弗朗索瓦·杜桑",
+    "亨德里克·富克斯",
+    "阿斯特丽德·金德勒—沙尔",
+    "保罗·西金斯",
+    "约翰·温格"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Cham",
+  "source_year": "2023",
+  "source_edition": "第1版",
+  "source_isbn": [
+    "978-3-031-22276-4",
+    "978-3-031-22277-1"
+  ],
+  "source_doi": "10.1007/978-3-031-22277-1",
+  "source_license": "CC BY 4.0",
+  "description": "欧洲 EUROCHAMP 社区合作编写的首部大气模拟舱实用指南中文全译本。全书共九章，系统介绍大气模拟舱的历史与应用、模拟舱设计考量、温度压力湿度混合时间稀释速率光解频率及气相与颗粒物壁损失的物理化学表征、实验前清洗与空白对照、气相痕量气体与氧化剂（OH、NO3、Cl、O3 等）的加入与原位产生、颗粒物/矿物尘/烟尘/生物气溶胶及真实排放源的引入、离线分析采样技术、相对速率/产物产率/SOA 产率/新粒子生成/箱式模型与光催化实验的数据分析方法，以及云过程、海气界面和冰冻圈—大气界面过程研究。",
+  "keywords": [
+    "大气化学",
+    "模拟舱",
+    "烟雾箱",
+    "气溶胶",
+    "光化学",
+    "空气质量",
+    "云物理",
+    "海气界面",
+    "海冰",
+    "EUROCHAMP"
+  ],
+  "pages": 240,
+  "cjk_chars": 119189,
+  "word_count": 175884,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/大气模拟舱实用指南（坟头草译）.pdf"
+}

@@ -1,29 +1,22 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
-// 封面与前置部分
-#page(header: none, footer: none, numbering: none)[
-  #v(4.2cm)
-  #align(center)[
-    #text(font: ("Noto Serif SC", "Times New Roman"), size: 28pt, weight: "bold", fill: rgb("#1a3c6e"))[界面的声音]
-    #v(0.5cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 14pt, fill: rgb("#233d5c"))[希伯来语动词的句法、语义与形态学]
-    #v(1.6cm)
-    #line(length: 55%, stroke: 0.6pt + rgb("#9fb0c4"))
-    #v(1.4cm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 15pt)[Itamar Kastner]
-    #v(0.25cm)
-    #text(size: 10.5pt)[University of Edinburgh]
-    #v(1.2cm)
-    #text(size: 12pt)[坟头草　译]
-    #v(2.2cm)
-    #set par(first-line-indent: 0pt)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 11pt, style: "italic")[Voice at the Interfaces:\ The Syntax, Semantics, and Morphology of the Hebrew Verb]
-    #v(0.3cm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 9.5pt)[Language Science Press · Open Generative Syntax 8 · 2020]
-    #v(1.5cm)
-    #text(size: 8.8pt, fill: rgb("#555555"))[据原书 CC BY 4.0 许可协议译出，供学习交流。]
-  ]
-]
+#cover-page-kit((
+  layout: "split", motif: "waves", seed: 9,
+  bg: rgb("#f4eff1"), deep: rgb("#2b1c42"), ink: rgb("#f8f2e9"), subink: rgb("#746c73"), accent: rgb("#dcb066"), accent2: rgb("#ecd0a5"), accent_ink: rgb("#9a6824"), bodyink: rgb("#2a1d3e"), m1: rgb("#3a2a5e"), m2: rgb("#b47a32"), m3: rgb("#f4eff1"),
+  serif: true,
+  size: 44pt,
+  subsize: 16pt,
+  series: "LANGUAGE SCIENCE PRESS · OPEN GENERATIVE SYNTAX 8",
+  title: ("界面的声音",),
+  zhsub: "希伯来语动词的句法、语义与形态学",
+  orig: "Voice at the Interfaces: The Syntax, Semantics, and Morphology of the Hebrew Verb",
+  tags: "语言学 · 希伯来语 · 句法 · 形态学",
+  authors: "Itamar Kastner　著",
+  authors_orig: "University of Edinburgh · Language Science Press 2020",
+  pub: "Language Science Press　·　2020",
+  foot: "开放获取 · CC BY 4.0",
+))
 
 #pagebreak()
 #set page(numbering: "i")

@@ -106,20 +106,20 @@
   draw.line((1.55, 4.0), (2.4, 4.75), (3.9, 5.05), (5.6, 4.95), (7.2, 4.65), (7.55, 3.9), (6.6, 3.1), (5.25, 2.7), (3.8, 2.75), (2.5, 3.15), close: true, fill: rgb("#93c47d").lighten(5%), stroke: (paint: rgb("#4e7d3a"), thickness: 0.7pt))
   // 尼日尔河
   draw.line((1.55, 1.9), (2.3, 2.6), (3.1, 3.0), (4.2, 3.25), (5.1, 3.75), (5.9, 4.1), (6.8, 3.85), (7.0, 3.1), (7.5, 2.55), (8.15, 2.1), (8.6, 1.45), (8.75, 0.9), stroke: (paint: rgb("#4a90c2"), thickness: 1.4pt))
-  draw.content((7.55, 2.85), [尼日尔河], size: 8pt, fill: rgb("#2f6b95"))
+  draw.content((7.55, 2.85), text(size: 8pt, fill: rgb("#2f6b95"), {[尼日尔河]}))
   // 城市
   draw.circle((2.75, 4.45), radius: 0.09, fill: rgb("#c0392b"), stroke: none)
-  draw.content((2.75, 4.85), [昆比·萨利赫], size: 8.5pt)
+  draw.content((2.75, 4.85), text(size: 8.5pt, {[昆比·萨利赫]}))
   draw.circle((6.35, 4.7), radius: 0.09, fill: rgb("#c0392b"), stroke: none)
-  draw.content((6.35, 5.05), [廷巴克图], size: 8.5pt)
+  draw.content((6.35, 5.05), text(size: 8.5pt, {[廷巴克图]}))
   draw.circle((7.15, 4.25), radius: 0.09, fill: rgb("#c0392b"), stroke: none)
-  draw.content((7.35, 4.5), [加奥], size: 8.5pt)
+  draw.content((7.35, 4.5), text(size: 8.5pt, {[加奥]}))
   draw.circle((4.55, 3.35), radius: 0.09, fill: rgb("#c0392b"), stroke: none)
-  draw.content((4.55, 2.95), [杰内], size: 8.5pt)
+  draw.content((4.55, 2.95), text(size: 8.5pt, {[杰内]}))
   // 区域名称
-  draw.content((4.1, 4.15), [*马里帝国*], size: 13pt, fill: rgb("#234d1c"))
-  draw.content((10.2, 6.55), [西苏丹], size: 10pt, fill: rgb("#6b5a34"))
-  draw.content((10.2, 6.1), [（示意）], size: 7.5pt, fill: rgb("#6b5a34"))
+  draw.content((4.1, 4.15), text(size: 13pt, fill: rgb("#234d1c"), {[*马里帝国*]}))
+  draw.content((10.2, 6.55), text(size: 10pt, fill: rgb("#6b5a34"), {[西苏丹]}))
+  draw.content((10.2, 6.1), text(size: 7.5pt, fill: rgb("#6b5a34"), {[（示意）]}))
 }))
 
 我们常把沙漠想象为天然屏障，但随着单峰骆驼约在公元前3000—前2500年间在阿拉伯半岛被驯化并随后扩散到北非与萨赫勒，穿越沙漠的移动变得容易和频繁得多。与尼罗河在古埃及的作用相似，尼日尔河是苏丹西部社会的生命线。许多重要的贸易与统治城市，如廷巴克图、杰内与加奥，都坐落在这条长达四千多公里、从几内亚高地东流又向西注入大西洋尼日尔三角洲的河流两岸。除马里的内陆三角洲外，这条河并不像尼罗河那样提供同等程度的肥沃淤泥沉积，使其两岸的农耕更具挑战。然而，它是一条非常易于航行的河流，使人们能用大型独木舟沿河上下贸易。萨赫勒的人民地处连接撒哈拉以南非洲与当时已知世界其余部分的贸易网络十字路口，这使他们成为赤道非洲诸社会与北非之间贸易的中介。三个相继的帝国在此兴盛并主导该地区：加纳帝国（约公元300—约1100年）、马里帝国（约1235—1670年）与桑海帝国（1375—1591年）。

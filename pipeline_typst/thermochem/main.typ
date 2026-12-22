@@ -5,7 +5,21 @@
 
 // 封面与扉页不编页码
 #set page(numbering: none, footer: none)
-#cover-page()
+#cover-page-kit((
+  layout: "light", motif: "crystal", seed: 9,
+  bg: rgb("#f4f1e8"), deep: rgb("#3a2430"), panel: rgb("#4a2c3a"), ink: rgb("#33202a"), subink: rgb("#6f6468"), accent: rgb("#9c3b48"), accent2: rgb("#e6c79a"), m1: rgb("#e3c59c"), m2: rgb("#e09a6a"), m3: rgb("#4a2c3a"),
+  size: 44pt,
+  subsize: 18pt,
+  series: "OPEN TEXTBOOK · PHYSICAL CHEMISTRY",
+  title: ("热力学与化学",),
+  zhsub: "第二版",
+  orig: "Thermodynamics and Chemistry",
+  tags: "热力学 · 化学 · 相平衡 · 化学势",
+  authors: "Howard DeVoe　著",
+  authors_orig: "University of Maryland · 2020",
+  pub: "2020",
+  foot: "开放获取 · 中文全译本",
+))
 #title-page()
 
 // 目录：罗马数字页码

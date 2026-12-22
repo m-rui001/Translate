@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "sportpsychology",
+  "title": "运动与锻炼心理学精要：开放获取教材",
+  "subtitle": "",
+  "original_title": "Essentials of Exercise and Sport Psychology: An Open Access Textbook",
+  "authors": [
+    "Zachary Zenko",
+    "Leighton Jones"
+  ],
+  "authors_zh": [
+    "扎卡里·曾科",
+    "莱顿·琼斯"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Society for Transparency, Openness, and Replication in Kinesiology (STORK)",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "978-0-578-93236-1"
+  ],
+  "source_doi": "10.51224/B1000",
+  "source_license": "CC BY 4.0",
+  "description": "本书是运动与锻炼心理学开放获取教材，由 Zachary Zenko 与 Leighton Jones 主编，全书33章，系统梳理身体活动与锻炼的心理动机、情感与心理健康、运动心理技能、教练与群体动力学、运动员效能、压力与组织压力、损伤康复及职业发展等主题，兼顾理论、实证研究与应用实践。",
+  "keywords": [
+    "运动心理学",
+    "锻炼心理学",
+    "身体活动",
+    "动机",
+    "运动表现",
+    "心理健康",
+    "运动损伤康复"
+  ],
+  "pages": 297,
+  "cjk_chars": 323823,
+  "word_count": 552281,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/运动与锻炼心理学精要：开放获取教材（坟头草译）.pdf"
+}

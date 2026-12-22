@@ -3,7 +3,6 @@
 //  The Sweetpotato Genome (Yencho, Olukolu & Isobe eds., Springer 2025)
 //  Compendium of Plant Genomes, CC BY 4.0
 // ============================================================
-#import "@preview/cetz:0.5.3": canvas, draw
 
 #let accent = rgb("#7a4a1f")
 #let accent2 = rgb("#b0652a")
@@ -11,102 +10,46 @@
 #let ink-soft = luma(95)
 #let rule-gray = luma(180)
 
-// 封面装饰：甘薯块根与藤蔓（CeTZ 绘制）
-#let cover-art() = canvas({
-  import draw: *
-  // 背景暖色光圈
-  circle((0, 0.1), radius: 2.35, fill: rgb("#f6ead9"), stroke: none)
-  // 藤蔓与心形叶
-  let stem = (paint: rgb("#4f7a3a"), thickness: 2.2pt)
-  bezier((-2.4, -1.1), (-1.4, 0.1), (-0.5, 0.9), (0.5, 1.55), stroke: stem)
-  bezier((0.5, 1.55), (1.3, 1.0), (1.9, 0.3), (2.35, -0.5), stroke: stem)
-  bezier((-1.2, 0.35), (-1.0, 0.75), (-0.55, 0.95), (-0.2, 1.05), stroke: (paint: rgb("#6d9b50"), thickness: 1.3pt))
-  // 叶片
-  let leaf(center, ang, sc, col) = {
-    let pts = ()
-    for k in range(0, 24) {
-      let t = k / 23 * 2 * calc.pi
-      // 心形参数方程，旋转缩放
-      let x0 = 16 * calc.pow(calc.sin(t), 3) / 16
-      let y0 = -(13 * calc.cos(t) - 5 * calc.cos(2 * t) - 2 * calc.cos(3 * t) - calc.cos(4 * t)) / 16
-      pts.push((x0 * sc, y0 * sc))
-    }
-    let rot(p) = {
-      let (x, y) = p
-      let a = ang * 1deg
-      (center.at(0) + x * calc.cos(a) - y * calc.sin(a), center.at(1) + x * calc.sin(a) + y * calc.cos(a))
-    }
-    let rp = pts.map(rot)
-    line(..rp, close: true, fill: col, stroke: (paint: rgb("#3e6429"), thickness: 0.7pt))
-  }
-  leaf((-0.2, 1.15), -12, 0.78, rgb("#5e9142"))
-  leaf((1.45, 0.72), 38, 0.62, rgb("#73a652"))
-  leaf((-1.65, 0.1), -62, 0.58, rgb("#6c9e4c"))
-  leaf((0.8, 1.7), 18, 0.48, rgb("#86b765"))
-  // 三枚甘薯块根
-  let root(center, ang, sc, col) = {
-    let pts = ()
-    for k in range(0, 40) {
-      let t = k / 39 * 2 * calc.pi
-      let x0 = 0.95 * calc.cos(t)
-      let y0 = 0.38 * calc.sin(t) * (1 - 0.18 * calc.cos(t)) + 0.07 * calc.sin(2 * t)
-      let a = ang * 1deg
-      pts.push((center.at(0) + sc * (x0 * calc.cos(a) - y0 * calc.sin(a)), center.at(1) + sc * (x0 * calc.sin(a) + y0 * calc.cos(a))))
-    }
-    line(..pts, close: true, fill: col, stroke: (paint: rgb("#8a4a1e"), thickness: 0.9pt))
-    // 高光
-    let a = ang * 1deg
-    let h0 = (center.at(0) + sc * (-0.4 * calc.cos(a) + 0.14 * calc.sin(a)), center.at(1) + sc * (-0.4 * calc.sin(a) - 0.14 * calc.cos(a)))
-    let h1 = (center.at(0) + sc * (0.25 * calc.cos(a) + 0.16 * calc.sin(a)), center.at(1) + sc * (0.25 * calc.sin(a) - 0.16 * calc.cos(a)))
-    line(h0, h1, stroke: (paint: rgb("#f3c79b").transparentize(20%), thickness: 2.2pt))
-  }
-  root((-0.55, -0.75), -18, 1.05, rgb("#c06b2f"))
-  root((0.95, -0.15), 42, 0.85, rgb("#a8522a"))
-  root((-0.1, 0.05), 8, 0.68, rgb("#d08a45"))
-}, length: 2cm)
+// 封面装饰：1846 年 Étienne Denisse《Flore d'Amérique》甘薯植物学图版（公有领域），裁切羽化
+#let cover-art() = image("figures/cover_botanical.png", width: 11.2cm)
 
 #let cover-page() = {
-  page(numbering: none, header: none, margin: (x: 2.0cm, y: 2.0cm))[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(0.9cm)
-    #align(center)[
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 11pt, fill: accent2, tracking: 2.5pt)[植物基因组纲要]
-    ]
-    #v(0.55em)
-    #align(center)[
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 36pt, weight: "bold", fill: accent)[甘薯基因组]
-    ]
-    #v(0.85em)
-    #align(center)[
-      #line(length: 38%, stroke: 1.1pt + accent2)
-    ]
-    #v(0.6em)
-    #align(center)[
-      #text(font: "Times New Roman", size: 15pt, fill: luma(65))[The Sweetpotato Genome]
-    ]
-    #v(0.55em)
-    #align(center)[
-      #text(size: 11.5pt, fill: luma(55))[G. 克雷格·延乔　博德·A. 奥卢科卢　磯部祥子　编]
-    ]
-    #v(0.3em)
-    #align(center)[
-      #text(size: 9.6pt, fill: luma(80))[G. Craig Yencho · Bode A. Olukolu · Sachiko Isobe　Editors]
-    ]
-    #v(0.5em)
-    #align(center)[
-      #text(size: 11pt, fill: luma(55))[坟头草　译]
-    ]
-    #v(0.4cm)
-    #align(center)[
-      #box(width: 13cm, height: 9.2cm)[#align(center + horizon)[#cover-art()]]
-    ]
-    #v(1fr)
-    #align(center)[
-      #text(size: 9pt, fill: luma(100))[Springer，2025　·　DOI: 10.1007/978-3-031-65003-1]
-    ]
-    #v(0.25em)
-    #align(center)[
-      #text(size: 8.5pt, fill: luma(120))[CC BY 4.0　·　据原书英文版译出]
+  page(numbering: none, header: none, margin: 0pt)[
+    #block(width: 100%, height: 100%, fill: rgb("#f5f0e6"))[
+      #set par(first-line-indent: 0pt, leading: 0.7em, justify: false)
+      // 左侧色带
+      #place(top + left, rect(width: 1.0cm, height: 100%, fill: rgb("#1c4737")))
+      #place(top + left, dx: 1.0cm, rect(width: 0.12cm, height: 100%, fill: rgb("#c5843e")))
+
+      // 书名区
+      #place(top + left, dx: 2.7cm, dy: 2.1cm, block(width: 14.8cm)[
+        #text(size: 8.2pt, tracking: 0.18em, fill: rgb("#526874"), font: "Times New Roman")[COMPENDIUM OF PLANT GENOMES]
+        #h(0.7em)
+        #text(size: 8.2pt, tracking: 0.12em, fill: rgb("#526874"), font: ("Noto Sans SC", "Times New Roman"))[植物基因组纲要]
+        #v(0.42cm)
+        #line(length: 100%, stroke: 0.55pt + rgb("#c9c0ad"))
+        #v(0.75cm)
+        #text(size: 11.5pt, fill: rgb("#5a6770"), font: "Times New Roman")[The Sweetpotato Genome]
+        #v(0.32cm)
+        #text(size: 36pt, weight: "bold", fill: rgb("#14342a"), font: ("Noto Serif SC", "Noto Sans SC"))[甘薯基因组]
+        #v(0.5cm)
+        #text(size: 12pt, fill: rgb("#243b46"), font: ("Noto Serif SC", "Noto Sans SC"))[G. 克雷格·延乔　博德·A. 奥卢科卢　磯部祥子　编]
+        #v(0.2cm)
+        #text(size: 9.5pt, fill: rgb("#5a6770"), font: "Times New Roman")[G. Craig Yencho · Bode A. Olukolu · Sachiko Isobe　Editors]
+      ])
+
+      // 植物学装饰
+      #place(top + right, dx: -1.1cm, dy: 13.2cm, cover-art())
+
+      // 底部信息
+      #place(bottom + left, dx: 2.7cm, dy: -2.0cm, block(width: 14.8cm)[
+        #line(length: 100%, stroke: 0.5pt + rgb("#c9c0ad"))
+        #v(0.38cm)
+        #grid(columns: (1fr, auto), align: (left + bottom, right + bottom),
+          [#text(size: 12.5pt, fill: rgb("#14342a"), font: ("Noto Serif SC", "Noto Sans SC"))[坟头草　译]],
+          [#text(size: 8.5pt, fill: rgb("#5b6a72"), font: "Times New Roman")[Springer · Compendium of Plant Genomes · 2025　·　CC BY 4.0]],
+        )
+      ])
     ]
   ]
 }
@@ -131,6 +74,8 @@
       #set par(first-line-indent: 0pt, leading: 0.85em)
       #text(size: 9.3pt, fill: luma(70))[
         本书据 G. Craig Yencho、Bode A. Olukolu 与 Sachiko Isobe 主编的 *The Sweetpotato Genome*（Cham: Springer, 2025；Compendium of Plant Genomes 丛书；#link("https://doi.org/10.1007/978-3-031-65003-1")[doi:10.1007/978-3-031-65003-1]）译出。原书以 Creative Commons Attribution 4.0 International（CC BY 4.0）许可协议开放获取。译文保留原著署名；专业术语首次出现时附原文，基因名、品种名与文献引用保留原文，插图沿用原书或据原图以 CeTZ 重绘为中文标注。
+
+        封面图版取自 Étienne Denisse《Flore d'Amérique》（1843–1846）甘薯（*Ipomoea batatas*）植物学插图，属公有领域。
       ]
     ]
     #v(1fr)

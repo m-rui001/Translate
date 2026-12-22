@@ -1,7 +1,20 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
 
-#cover-page()
+#cover-page-kit((
+  layout: "split", motif: "contours", seed: 2,
+  bg: rgb("#f5efe2"), deep: rgb("#132e2b"), ink: rgb("#fbf5e8"), subink: rgb("#6f6a5e"), accent: rgb("#d9a45a"), accent2: rgb("#e6c78f"), accent_ink: rgb("#a06a25"), bodyink: rgb("#142a28"), m1: rgb("#1b4a44"), m2: rgb("#b06a2c"), m3: rgb("#f5efe2"),
+  size: 40pt,
+  series: "ROUTLEDGE · PUBLIC HEALTH",
+  title: ("全球公共卫生的", "社会科学视角"),
+  orig: "Social Science Perspectives on Global Public Health",
+  tags: "全球健康 · 公共卫生 · 社会科学 · 卫生政策",
+  authors: "Vincent La Placa　Julia Morgan　编",
+  authors_orig: "Routledge · 2023",
+  pub: "Routledge　·　2023",
+  foot: "中文全译本",
+))
 #title-page()
 #copyright-page()
 #dedication-page()

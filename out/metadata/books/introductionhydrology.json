@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "introductionhydrology",
+  "key": "introductionhydrology",
+  "title": "水文学导论",
+  "subtitle": "",
+  "original_title": "Introduction to Hydrology",
+  "authors": [
+    "Matti Leppäranta",
+    "Juhani Virta",
+    "Timo Huttula"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "University of Helsinki / Helsinki University Library (Helda Open Books)",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "978-951-51-8262-3"
+  ],
+  "source_doi": "10.31885/9789515182623",
+  "source_license": "CC BY-NC 4.0",
+  "source_translator": "Joonatan Ala-Könni",
+  "description": "本书系统介绍水文学的基础知识与研究方法，涵盖水文观测与统计分析、量纲分析与水文模型、水的物理性质与水循环、水文气象学（辐射、降水、蒸发与积雪）、湖泊、河流、地下水与冻土、径流与水质模型，以及气候变化下的水资源未来，并附数学基础与习题。",
+  "keywords": [
+    "水文学",
+    "水循环",
+    "水文气象学",
+    "湖泊",
+    "河流",
+    "地下水",
+    "径流",
+    "水资源"
+  ],
+  "pages": 172,
+  "pdf": "out/水文学导论（坟头草译）.pdf",
+  "cjk_chars": 86555,
+  "word_count": 90070
+}

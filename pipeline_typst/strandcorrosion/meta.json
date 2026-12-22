@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "strandcorrosion",
+  "title": "预应力混凝土结构中的钢绞线腐蚀",
+  "subtitle": "",
+  "original_title": "Strand Corrosion in Prestressed Concrete Structures",
+  "authors": [
+    "Lei Wang"
+  ],
+  "authors_zh": [
+    "王磊"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Singapore",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "9789819920563",
+    "9789819920549"
+  ],
+  "source_doi": "10.1007/978-981-99-2054-9",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统总结预应力混凝土结构中钢绞线腐蚀的研究成果，涵盖人工气候环境下锈蚀钢绞线的形貌、蚀坑分布、拉伸力学性能与本构模型，锈蚀产物填充与锈胀开裂试验及细观数值模拟，锈胀开裂后钢绞线与混凝土的黏结性能与考虑钢绞线旋转效应的黏结—滑移模型，先张法构件锈胀开裂下的预应力损失与传递长度预测，后张法梁中钢绞线断裂后的二次锚固与残余预应力，以及灌浆缺陷和不同锈蚀程度下后张法梁的抗弯性能与考虑黏结退化的承载力预测。全书共 9 章，含示意图、试验照片、数据图、表格和参考文献。本中文译本保留原书章节、公式、图、表与参考文献结构，图题与表题均已译为中文。",
+  "keywords": [
+    "预应力混凝土",
+    "钢绞线腐蚀",
+    "锈胀开裂",
+    "黏结性能",
+    "预应力损失",
+    "后张法梁",
+    "抗弯承载力",
+    "结构耐久性"
+  ],
+  "pages": 156,
+  "pdf": "out/预应力混凝土结构中的钢绞线腐蚀（坟头草译）.pdf",
+  "cjk_chars": 82981,
+  "word_count": 91401
+}

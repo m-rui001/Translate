@@ -1,5 +1,22 @@
+#import "../coverkit.typ": cover-page-kit
 // 欠驱动机器人 —— 前置部分：扉页、目录、前言
 #import "template.typ": *
+
+#cover-page-kit((
+  layout: "dark", motif: "gears", seed: 7,
+  bg: rgb("#132a2c"), deep: rgb("#132a2c"), panel: rgb("#1b3a3c"), ink: rgb("#f2f0e8"), subink: rgb("#a8c0be"), accent: rgb("#e0a45a"), accent2: rgb("#7fc2bd"), m1: rgb("#7fc2bd"), m2: rgb("#e0a45a"), m3: rgb("#1b3a3c"),
+  size: 44pt,
+  subsize: 16pt,
+  series: "MIT 6.832 · OPEN COURSE NOTES",
+  title: ("欠驱动机器人",),
+  zhsub: "行走、奔跑、游泳、飞行与操作算法",
+  orig: "Underactuated Robotics: Algorithms for Walking, Running, Swimming, Flying, and Manipulation",
+  tags: "机器人学 · 欠驱动 · 控制 · 动力学",
+  authors: "Russ Tedrake　著",
+  authors_orig: "MIT · underactuated.mit.edu · 2024",
+  pub: "2024",
+  foot: "中文全译本",
+))
 
 // ── 扉页 ──────────────────────────────────────────────────────────────
 #page(numbering: none, header: none, margin: (x: 2.8cm, y: 2.8cm))[

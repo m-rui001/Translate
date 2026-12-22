@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "hydraulicscivil",
+  "title": "土木工程水力学：含实验与开源代码的教程",
+  "subtitle": "",
+  "original_title": "Hydraulics in Civil Engineering: A Course with Experiments and Open-Source-Codes",
+  "authors": [
+    "Christoph Rapp"
+  ],
+  "authors_zh": [
+    "克里斯托夫·拉普"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Cham",
+  "source_year": "2024",
+  "source_edition": "第1版",
+  "source_isbn": [
+    "978-3-031-54860-4"
+  ],
+  "source_doi": "10.1007/978-3-031-54860-4",
+  "source_license": "CC BY 4.0",
+  "description": "克里斯托夫·拉普（Christoph Rapp）所著《土木工程水力学：含实验与开源代码的教程》中文全译本。全书分为水力学基础、应用水力学、习题与解答、工程实例四部分，涵盖流体性质、静水力学、伯努利方程、动量方程、管流、明渠恒定与非恒定流、地下水、实验与开源 Octave 代码、工程实例及附录推导。",
+  "keywords": [
+    "水力学",
+    "流体力学",
+    "静水力学",
+    "明渠流",
+    "管流",
+    "地下水",
+    "水头损失",
+    "堰流",
+    "水跃",
+    "OpenFOAM",
+    "Octave"
+  ],
+  "pages": 245,
+  "cjk_chars": 83822,
+  "word_count": 91740,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/土木工程水力学：含实验与开源代码的教程（坟头草译）.pdf"
+}

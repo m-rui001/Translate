@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "civilsocietyelites",
+  "title": "公民社会精英",
+  "subtitle": "探索公民社会行动者的构成、再生产、整合与争夺",
+  "original_title": "Civil Society Elites: Exploring the Composition, Reproduction, Integration, and Contestation of Civil Society Actors at the Top",
+  "authors": [
+    "Håkan Johansson",
+    "Anna Meeuwisse"
+  ],
+  "authors_zh": [
+    "奥坎·约翰松",
+    "安娜·米乌维瑟"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Palgrave Macmillan / Springer Nature",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-031-40150-3"
+  ],
+  "source_doi": "10.1007/978-3-031-40150-3",
+  "source_license": "CC BY 4.0",
+  "description": "本书首次系统提出“公民社会精英”概念，将其作为与政治精英和经济精英并列的精英群体加以考察。全书由导论、十三章专题研究与结论组成，围绕公民社会精英的构成、再生产、整合与争夺四条主线，比较意大利、波兰、瑞典、英国、丹麦、香港、美国及欧盟层面的经验，探讨谁占据公民社会顶层职位、其权力与特权如何形成和维持、如何与其他精英群体整合，以及来自内外的挑战如何重塑公民社会权力的分配。",
+  "keywords": [
+    "公民社会精英",
+    "精英研究",
+    "非营利组织",
+    "公民社会",
+    "寡头制",
+    "权力精英",
+    "精英整合",
+    "精英再生产"
+  ],
+  "pages": 134,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/公民社会精英：探索公民社会行动者的构成、再生产、整合与争夺（坟头草译）.pdf",
+  "cjk_chars": 122109,
+  "word_count": 137413
+}

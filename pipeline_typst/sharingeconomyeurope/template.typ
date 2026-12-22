@@ -31,7 +31,7 @@
     set par(first-line-indent: 0pt, justify: false)
     block(above: 0.95em, below: 0.45em, text(size: 11.4pt, it.body))
   }
-  show footnote: set text(size: 8.8pt)
+  show footnote.entry: set text(size: 8.8pt)
   show table.cell: set par(first-line-indent: 0pt, leading: 0.7em, justify: false, spacing: 0.25em)
   show table.cell: set text(size: 8.6pt)
   body

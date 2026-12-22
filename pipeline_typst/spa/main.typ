@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // 静态程序分析 —— 中文 Typst 书稿主文件
 // 原著：Anders Møller、Michael I. Schwartzbach, Static Program Analysis (2026 修订版)
 // 翻译：坟头草译
@@ -7,27 +8,19 @@
 
 #show: book-style
 
-// ---------- 封面 ----------
-#page(numbering: none)[
-  #v(3.2cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.28em)[STATIC PROGRAM ANALYSIS]
-    #v(1.0cm)
-    #text(size: 32pt, weight: "bold", font: ("Noto Serif SC",))[静态程序分析]
-    #v(0.7cm)
-    #text(size: 13pt, fill: luma(80))[Anders Møller　Michael I. Schwartzbach　著]
-    #v(0.35cm)
-    #text(size: 10.5pt, fill: luma(100))[奥胡斯大学计算机科学系]
-    #v(2.8cm)
-    #text(size: 15pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.8pt, fill: luma(130))[
-    原文版权 © 2008–2026 Anders Møller & Michael I. Schwartzbach \
-    采用 CC BY-NC-ND 4.0 许可协议发布；本译本仅供学习交流。\
-    2026 年 10 月 15 日修订版
-  ])
-]
+#cover-page-kit((
+  layout: "dark", motif: "tree", seed: 8,
+  bg: rgb("#132a2c"), deep: rgb("#132a2c"), panel: rgb("#1b3a3c"), ink: rgb("#f2f0e8"), subink: rgb("#a8c0be"), accent: rgb("#e0a45a"), accent2: rgb("#7fc2bd"), m1: rgb("#7fc2bd"), m2: rgb("#e0a45a"), m3: rgb("#1b3a3c"),
+  size: 44pt,
+  series: "AARHUS UNIVERSITY · COMPUTER SCIENCE",
+  title: ("静态程序分析",),
+  orig: "Static Program Analysis",
+  tags: "程序分析 · 编译原理 · 静态验证 · 抽象解释",
+  authors: "Anders Møller　Michael I. Schwartzbach　著",
+  authors_orig: "Aarhus University · 2008",
+  pub: "Aarhus University　·　2008",
+  foot: "中文全译本",
+))
 
 // ---------- 版权页 ----------
 #page(numbering: none)[
