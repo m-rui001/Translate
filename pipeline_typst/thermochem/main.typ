@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #import "figures.typ": *
 
