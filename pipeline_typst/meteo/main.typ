@@ -4,6 +4,7 @@
 // Stockholm University Press, 2022, CC BY 4.0
 // 中文翻译：坟头草
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set document(title: "气象与海洋学中的基本数值方法（坟头草译）", author: "Kristofer Döös, Peter Lundberg, Aitor Aldama Campino")
 #set page(

@@ -30,7 +30,7 @@ $ (dot(c)_t)/(c_t) = sigma [f'(k_t) - rho] $
 
 效用函数为#super[4]
 
-#eqn("3.1")[$ integral_0^infinity u(c_t) e^{n t} e^{-rho t} dif t $]
+#eqn("3.1")[$ integral_0^infinity u(c_t) e^(n t) e^(-rho t) dif t $]
 
 其中 $c_t$ 表示人均消费，$rho > n$ 是时间偏好率。#super[5] 假设 $u'(c_t) > 0$，$u''(c_t) <= 0$，且稻田条件（Inada conditions）得到满足。
 

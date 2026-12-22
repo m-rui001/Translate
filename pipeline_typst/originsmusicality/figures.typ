@@ -285,3 +285,156 @@
 })
 
 
+
+// ------------------------------------------------------------
+// 图 3.1 自多样化系统的颗粒原理（示意）
+// ------------------------------------------------------------
+#let _part_square(x, y, s: 0.34, fill: white, stroke: c-ink) = {
+  draw.rect((x, y), (x + s, y + s), fill: fill, stroke: (paint: stroke, thickness: 0.9pt))
+}
+#let _part_tri(x, y, s: 0.4, fill: white, stroke: c-ink) = {
+  draw.line((x, y), (x + s / 2, y + s * 0.82), (x + s, y), close: true, fill: fill, stroke: (paint: stroke, thickness: 0.9pt))
+}
+
+#let fig3_1() = canvas({
+  import draw: *
+  // (a) 混合系统：空心圆 + 实心圆 = 灰圆
+  cdot(0.55, 1.75, r: 0.42, fill: white, stroke: (paint: c-ink, thickness: 1.0pt))
+  clabel(0.95, 1.75, [+], size: 12pt)
+  cdot(1.45, 1.75, r: 0.42, fill: c-navy)
+  clabel(1.85, 1.75, [=], size: 12pt)
+  cdot(2.35, 1.75, r: 0.42, fill: luma(150))
+  clabel(1.45, 0.55, [(a) 混合系统：成分相互平均，不产生新实体], size: 7.6pt)
+  // (b) 颗粒系统：正方形 + 三角形 = 组合体（各自保持个体性）
+  _part_square(3.55, 1.35, s: 0.62)
+  clabel(4.40, 1.66, [+], size: 12pt)
+  _part_tri(4.62, 1.35, s: 0.66)
+  clabel(5.50, 1.66, [=], size: 12pt)
+  _part_square(5.78, 1.35, s: 0.62)
+  _part_tri(6.08, 1.35, s: 0.66, fill: c-grey)
+  clabel(5.25, 0.55, [(b) 颗粒系统：成分保持个体性，组合产生新实体], size: 7.6pt)
+  // (c) 由一两个离散元素生成的无穷组合之极小样本
+  let shapes = (
+    ((0.0, 0.0, 0.32, 0.0), (0.0, 1.0, 0.32, 0.0), (1.0, 0.0, 0.32, 0.0)),
+    ((0.0, 0.0, 0.32, 0.0), (1.0, 0.0, 0.32, 0.0), (2.0, 0.0, 0.32, 0.0), (2.0, 0.0, 0.32, 1.0)),
+    ((0.0, 0.0, 0.32, 0.0), (1.0, 0.0, 0.32, 0.0), (0.0, 0.0, 0.32, 1.0), (1.0, 0.0, 0.32, 1.0)),
+    ((0.0, 0.0, 0.32, 0.0), (1.0, 0.0, 0.32, 0.0), (0.5, 0.0, 0.32, 1.0)),
+    ((0.0, 0.0, 0.32, 0.0), (1.0, 0.0, 0.32, 0.0), (0.0, 0.0, 0.32, 1.0), (0.0, 0.0, 0.32, 2.0)),
+  )
+  let ox = 7.35
+  for (k, pts) in shapes.enumerate() {
+    let bx = ox + (k % 3) * 1.18
+    let by = 1.95 - (k // 3) * 1.05
+    for (j, (dx, dy, s, _)) in pts.enumerate() {
+      draw.rect((bx + dx * 0.34, by + dy * 0.34), (bx + dx * 0.34 + s, by + dy * 0.34 + s), fill: if calc.rem(k + j, 2) == 0 { c-navy } else { c-teal }, stroke: none, radius: 0.03)
+    }
+  }
+  clabel(8.85, 0.55, [(c) 离散非平均元素组合的无穷生成力之样本], size: 7.6pt)
+})
+
+// ------------------------------------------------------------
+// 图 4.1 谐波结构与同时呈现声音时听觉客体数量的判定
+// ------------------------------------------------------------
+#let _freq_y(f) = 0.45 + (f - 100) / 1500 * 3.05
+#let _freq_bar(x0, x1, f, paint: c-navy, w: 1.6pt) = {
+  let y = _freq_y(f)
+  draw.line((x0, y), (x1, y), stroke: (paint: paint, thickness: w))
+}
+
+#let fig4_1() = canvas({
+  import draw: *
+  let pw = 1.55
+  let xs = (0.95, 3.50, 6.05, 8.60)
+  // 坐标轴与面板标签
+  for (k, x0) in xs.enumerate() {
+    draw.line((x0, 0.45), (x0, 3.55), stroke: (paint: c-ink, thickness: 0.8pt))
+    draw.line((x0, 0.45), (x0 + pw, 0.45), stroke: (paint: c-ink, thickness: 0.8pt))
+    clabel(x0 + pw / 2, 3.80, [(#("ABCD".at(k)))], size: 9.5pt, weight: "bold")
+  }
+  // 频率轴标签（仅第一面板标刻度）
+  clabel(0.55, 3.78, [频率 (Hz)], size: 7.8pt)
+  for f in (200, 400, 800, 1200, 1600) {
+    let y = _freq_y(f)
+    cline((0.90, y), (0.95, y), thickness: 0.6pt)
+    clabel(0.62, y, str(f), size: 6.8pt)
+  }
+  // A：单一复合音
+  for f in (200, 400, 600, 800, 1000, 1200, 1400, 1600) {
+    _freq_bar(xs.at(0) + 0.10, xs.at(0) + pw - 0.10, f)
+  }
+  // B：两个复合音（f0 = 200 与 260），谐波交错
+  for f in (200, 400, 600, 800, 1000, 1200, 1400, 1600) {
+    _freq_bar(xs.at(1) + 0.10, xs.at(1) + pw - 0.10, f, paint: c-navy, w: 1.5pt)
+  }
+  for f in (260, 520, 780, 1040, 1300, 1560) {
+    _freq_bar(xs.at(1) + 0.10, xs.at(1) + pw - 0.10, f, paint: c-teal, w: 1.5pt)
+  }
+  // C：200 Hz 复合音中一个谐波失谐（1200 → 1235）
+  for f in (200, 400, 600, 800, 1000, 1400, 1600) {
+    _freq_bar(xs.at(2) + 0.10, xs.at(2) + pw - 0.10, f)
+  }
+  _freq_bar(xs.at(2) + 0.62, xs.at(2) + pw - 0.10, 1235, paint: c-gold, w: 1.8pt)
+  // 失谐标注
+  cline((xs.at(2) + 0.30, _freq_y(1235)), (xs.at(2) + 0.62, _freq_y(1235)), paint: c-gold, thickness: 0.6pt, dash: "dashed")
+  clabel(xs.at(2) + 0.48, 2.78, [失谐], size: 6.8pt, fill: c-gold)
+  // D：缺失基频（f0 = 200 缺失）
+  for f in (400, 600, 800, 1000, 1200, 1400, 1600) {
+    _freq_bar(xs.at(3) + 0.10, xs.at(3) + pw - 0.10, f)
+  }
+  cline((xs.at(3) + 0.10, _freq_y(200)), (xs.at(3) + pw - 0.10, _freq_y(200)), paint: luma(120), thickness: 0.7pt, dash: "dashed")
+  clabel(xs.at(3) + pw / 2 + 0.12, _freq_y(200) - 0.20, [f0 缺失，仍闻 200 Hz], size: 6.6pt, fill: luma(70))
+})
+
+// ------------------------------------------------------------
+// 图 4.2 音高接近性与速度对顺序声音流中听觉客体数量的影响
+// ------------------------------------------------------------
+#let fig4_2() = canvas({
+  import draw: *
+  let pw = 2.55
+  let xs = (0.95, 4.05, 7.15)
+  for (k, x0) in xs.enumerate() {
+    draw.line((x0, 0.65), (x0, 3.65), stroke: (paint: c-ink, thickness: 0.7pt))
+    draw.line((x0, 0.65), (x0 + pw, 0.65), stroke: (paint: c-ink, thickness: 0.7pt))
+    clabel(x0 + pw / 2, 3.92, [(#("ABC".at(k)))], size: 9.5pt, weight: "bold")
+  }
+  clabel(0.45, 3.88, [频率], size: 7.8pt)
+  clabel(9.55, 0.35, [时间], size: 7.8pt)
+  // 共用三行高度：高、低
+  let yh = 2.75
+  let yl = 1.45
+  let seg(x0, t0, t1, y) = {
+    draw.line((x0 + t0, y), (x0 + t1, y), stroke: (paint: c-navy, thickness: 2.0pt))
+  }
+  let dlink(x0, t0, y0, t1, y1) = {
+    draw.line((x0 + t0, y0), (x0 + t1, y1), stroke: (paint: c-ink, thickness: 0.6pt, dash: "dashed"))
+  }
+  // A：快节拍、音高接近 → 单一听觉客体，听到“奔马”节奏
+  let a = xs.at(0)
+  for (t0, t1, y) in (
+    (0.12, 0.30, yh), (0.44, 0.62, yl), (0.76, 0.94, yh),
+    (1.16, 1.34, yh), (1.48, 1.66, yl), (1.80, 1.98, yh),
+    (2.20, 2.38, yh), (2.52, 2.70, yl), (2.84, 3.02, yh),
+  ) { seg(a, t0, t1, y) }
+  dlink(a, 0.30, yh, 0.44, yl); dlink(a, 0.62, yl, 0.76, yh)
+  dlink(a, 0.94, yh, 1.16, yh); dlink(a, 1.34, yh, 1.48, yl)
+  dlink(a, 1.66, yl, 1.80, yh); dlink(a, 1.98, yh, 2.20, yh)
+  dlink(a, 2.38, yh, 2.52, yl); dlink(a, 2.70, yl, 2.84, yh)
+  clabel(a + pw / 2, 0.22, [单一听觉客体（奔马节奏）], size: 7.6pt)
+  // B：频率相隔远 → 两个听觉客体
+  let b = xs.at(1)
+  let bh = 3.05
+  let bl = 1.10
+  for t in (0.15, 0.95, 1.75) { draw.line((b + t, bh), (b + t + 0.18, bh), stroke: (paint: c-navy, thickness: 2.0pt)) }
+  for t in (0.55, 1.35, 2.15) { draw.line((b + t, bl), (b + t + 0.18, bl), stroke: (paint: c-navy, thickness: 2.0pt)) }
+  clabel(b + pw / 2, 0.22, [两个听觉客体：高声部与低声部], size: 7.6pt)
+  // C：慢速 → 再次整合为单一听觉客体
+  let c = xs.at(2)
+  for (t0, t1, y) in (
+    (0.15, 0.38, yh), (0.55, 0.78, yl), (0.95, 1.18, yh),
+    (1.50, 1.73, yh), (1.90, 2.13, yl), (2.30, 2.53, yh),
+  ) { seg(c, t0, t1, y) }
+  dlink(c, 0.38, yh, 0.55, yl); dlink(c, 0.78, yl, 0.95, yh)
+  dlink(c, 1.18, yh, 1.50, yh); dlink(c, 1.73, yh, 1.90, yl)
+  dlink(c, 2.13, yl, 2.30, yh)
+  clabel(c + pw / 2, 0.22, [慢速：重新整合为单一听觉客体], size: 7.6pt)
+})

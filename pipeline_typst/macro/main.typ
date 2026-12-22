@@ -3,6 +3,7 @@
 // 中文翻译：坟头草
 // 原书：Advanced Macroeconomics: An Easy Guide, LSE Press, 2021/2024, CC BY-NC 4.0
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set document(
   title: "高级宏观经济学：简明指南",
