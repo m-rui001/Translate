@@ -144,7 +144,7 @@ Wilks 把 $|Sigma|$ 称为广义方差或散布平方（整体散布的度量）
 
 #exmp("5.5a.1")[设 $3 times 3$ Hermitian 正定矩阵 $tilde(S)$ 具有自由度 $m = 5$、参数 $Sigma = mat(3, -i, 0; i, 2, i; 0, -i, 2)$ 的复 Wishart 密度，按 2×2 分块，求 $tilde(Y)_1, tilde(Y)_2, tilde(Y)_3$ 的密度。]
 
-#sol[计算 $B = Sigma_22 - Sigma_21 Sigma_11^(-1) Sigma_12 = 2 - 2/5 = 8/5$，$B^(-1) = 5/8$，$Sigma_11^(-1) = 1/5 mat(2, -i; i, 3)$。则 $y_1 = tilde(Y)_1$ 的密度为 $y_1^2 e^{-(5/8) y_1}/((5/8)^3 Gamma(3))$，$0 <= y_1 < infinity$；$y_2 = tilde(Y)_2$ 的密度为 $y_2^4 e^{-y_2/2}/(2^5 Gamma(5))$，$0 <= y_2 < infinity$；$tilde(Y)_3 = tilde(S)_11$ 的密度为 $|det(tilde(S)_11)|^(5 - 2) e^(-"tr"(Sigma_11^(-1) tilde(S)_11))/(|det(Sigma_11)|^5 Gamma_tilde_2 (5))$。]
+#sol[计算 $B = Sigma_22 - Sigma_21 Sigma_11^(-1) Sigma_12 = 2 - 2/5 = 8/5$，$B^(-1) = 5/8$，$Sigma_11^(-1) = 1/5 mat(2, -i; i, 3)$。则 $y_1 = tilde(Y)_1$ 的密度为 $y_1^2 e^(-(5/8) y_1)/((5/8)^3 Gamma(3))$，$0 <= y_1 < infinity$；$y_2 = tilde(Y)_2$ 的密度为 $y_2^4 e^(-y_2/2)/(2^5 Gamma(5))$，$0 <= y_2 < infinity$；$tilde(Y)_3 = tilde(S)_11$ 的密度为 $|det(tilde(S)_11)|^(5 - 2) e^(-"tr"(Sigma_11^(-1) tilde(S)_11))/(|det(Sigma_11)|^5 Gamma_tilde_2 (5))$。]
 
 #heading(level: 3, outlined: true, bookmarked: true)[5.5.8　与几何概率问题的联系]
 

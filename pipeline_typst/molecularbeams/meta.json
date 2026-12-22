@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "molecularbeams",
+  "title": "物理与化学中的分子束：从奥托·斯特恩的开创性探索到当代成就",
+  "subtitle": "",
+  "original_title": "Molecular Beams in Physics and Chemistry: From Otto Stern's Pioneering Exploits to Present-Day Feats",
+  "authors": [
+    "Bretislav Friedrich",
+    "Horst Schmidt-Böcking"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030639624",
+    "9783030639631"
+  ],
+  "source_doi": "10.1007/978-3-030-63963-1",
+  "source_license": "CC BY 4.0",
+  "description": "1919 年，奥托·斯特恩在法兰克福大学完成了首次使用分子束的定量实验，由此开创了分子束方法。一个多世纪以来，这一方法从测量气体分子速度分布、发现质子磁矩与验证波粒二象性，发展到斯特恩-格拉赫干涉测量、彭宁阱精密物理、超快动量成像、冷分子操控、物质波衍射与液体微射流等前沿领域。本书为奥托·斯特恩分子束实验百年纪念研讨会（2019，法兰克福）的论文集，由 Bretislav Friedrich 与 Horst Schmidt-Böcking 主编，共 27 章，分为历史视角、量子物理基础与精密测量、飞秒与阿秒科学、冷分子与受控分子、物质波、奇异分子束六个部分，系统回顾了分子束方法的历史与科学遗产，并展示了其在当代物理与化学中的广泛应用。",
+  "keywords": [
+    "分子束",
+    "奥托·斯特恩",
+    "斯特恩-格拉赫实验",
+    "量子物理",
+    "精密测量",
+    "化学物理",
+    "物质波",
+    "冷分子",
+    "反应显微镜",
+    "科学史"
+  ],
+  "pages": 409,
+  "cjk_chars": 295691,
+  "word_count": 336607,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/物理与化学中的分子束：从奥托·斯特恩的开创性探索到当代成就（坟头草译）.pdf"
+}

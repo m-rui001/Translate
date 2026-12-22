@@ -281,7 +281,7 @@ $ hat(θ)_k = θ + β_1x_(1k) + β_2x_(2k) + β_3x_(1k)x_(2k)+ ε_k + ζ_k $ <eq
 #callout("boxdmetar", [#strong[“MVRegressionData”数据集]])[
 #v(2.0mm)
 
-`MVRegressionData` 数据集直接包含在 #strong[{dmetar}] 包中。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(MVRegressionData)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/MVRegressionData.rda")[Internet]下载数据集作为\_.rda\_文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+`MVRegressionData` 数据集直接包含在 #strong[{dmetar}] 包中。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(MVRegressionData)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/MVRegressionData.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 首先，让我们看一下数据框的结构：

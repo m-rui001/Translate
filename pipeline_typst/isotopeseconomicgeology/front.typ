@@ -1,53 +1,10 @@
 #import "template.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "cover_b2.typ": b2cover-page
 // ============================================================
 //  前置部分：封面、扉页、版权页、丛书与编者说明
 // ============================================================
-#set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#eef5f4"), {
-  place(top + left, dx: 0mm, dy: 0mm, block(width: 210mm, height: 7mm, fill: accent))
-  // 右侧装饰：矿化流体与同位素衰减曲线
-  place(top + right, dx: -16mm, dy: 34mm, canvas({
-    import draw: *
-    set-style(stroke: (paint: rgb("#1f6f78").lighten(20%), thickness: 1.2pt))
-    let pts = range(0, 61).map(i => {
-      let x = i * 0.12
-      let y = 1.4 * calc.exp(-0.32 * x) * calc.sin(2.4 * x + 0.4) + 0.5 * calc.exp(-0.09 * x) * calc.cos(1.3 * x)
-      (x, y)
-    })
-    line(..pts)
-    set-style(stroke: (paint: rgb("#123f4a").lighten(55%), thickness: 0.6pt))
-    line((0, -0.7), (7.3, -0.7))
-    for i in range(0, 5) {
-      line((i * 1.5 + 0.1, -1.15), (i * 1.5 + 1.25, -1.15))
-      rect((i * 1.5, -1.05), (i * 1.5 + 1.35, -0.85), fill: rgb("#1f6f78").lighten(62%), stroke: none)
-    }
-  }))
-  pad(left: 24mm, right: 22mm, top: 86mm, bottom: 16mm)[
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 10.5pt, tracking: 0.2em, fill: accent2)[Mineral Resource Reviews · SGA 矿床地质学会丛书]
-    #v(8mm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 33pt, weight: "bold", fill: accent)[经济地质、成矿与勘查中的]
-    #v(1mm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 33pt, weight: "bold", fill: accent)[同位素]
-    #v(7mm)
-    #block(width: 42mm, height: 1pt, fill: rgb("#b07a2a"))
-    #v(7mm)
-    #block(width: 148mm)[
-      #set par(leading: 0.9em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 12.5pt, fill: luma(55))[Isotopes in Economic Geology, Metallogenesis and Exploration]
-      #v(2mm)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt, fill: luma(65))[David Huston　Jens Gutzmer　编]
-    ]
-    #v(28mm)
-    #text(size: 12.5pt, fill: luma(35))[David Huston　Jens Gutzmer　编]
-    #v(2mm)
-    #text(size: 9.5pt, fill: luma(60))[Geoscience Australia · Helmholtz Institute Freiberg]
-    #v(12mm)
-    #text(size: 12pt, fill: luma(40))[坟头草　译]
-    #v(8mm)
-    #text(size: 9pt, fill: luma(60))[Springer　Open Access　2023]
-  ]
-})
+#b2cover-page()
 
 // ---------- 扉页 ----------
 #pagebreak()

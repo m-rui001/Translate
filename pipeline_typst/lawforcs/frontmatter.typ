@@ -1,4 +1,5 @@
 // Front matter: title, copyright, dedication, acknowledgements, reading guide, glossary, abbreviations.
+#import "cover_b2.typ": b2cover-page
 
 #let glossary-entry(term, refs, sub: false) = block(
   width: 100%,
@@ -21,22 +22,7 @@
 #let abbr-row(a, m) = (text(font: "Noto Sans SC", weight: "bold")[#a], m)
 
 #let title-page() = {
-  pagebreak(weak: true)
-  v(4.2cm)
-  align(center)[
-    #set par(first-line-indent: 0em, justify: false)
-    #text(font: "Noto Sans SC", size: 28pt, weight: "bold")[计算机科学家所需的法律]
-    #v(0.5em)
-    #text(font: "Noto Sans SC", size: 14pt, fill: luma(70))[Law for Computer Scientists and Other Folk]
-    #v(2.2em)
-    #text(size: 15pt)[米蕾耶·希尔德布兰特　著]
-    #v(0.5em)
-    #text(size: 13pt)[坟头草　译]
-    #v(3.2em)
-    #line(length: 38%, stroke: 0.5pt + luma(150))
-    #v(1.2em)
-    #text(size: 10pt, fill: luma(90))[牛津大学出版社　2020　|　中文译本]
-  ]
+  b2cover-page()
   pagebreak(weak: true)
   v(1.2cm)
   [

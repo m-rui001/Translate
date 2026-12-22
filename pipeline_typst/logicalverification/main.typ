@@ -1,28 +1,11 @@
 #import "style.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #show: book
 
 #set document(title: "逻辑验证指南（2026 桌面版）", author: "Anne Baanen 等")
 #set heading(numbering: none)
-#page(numbering: none)[
-  #set par(first-line-indent: 0em)
-  #align(center + horizon)[
-    #text(size: 26pt, weight: "bold", fill: c-main)[逻辑验证指南]
-    #v(0.8em)
-    #text(size: 14pt, fill: luma(70))[The Hitchhiker's Guide to #linebreak() Logical Verification]
-    #v(1.6em)
-    #text(size: 12pt)[2026 桌面版 · 2026 年 1 月 30 日]
-    #v(1.5em)
-    #text(size: 11pt)[
-      Anne Baanen　Alexander Bentkamp　Jasmin Blanchette#linebreak()
-      Xavier Généreux　Johannes Hölzl　Jannis Limperg
-    ]
-    #v(2em)
-    #text(size: 10pt, fill: luma(100))[Lean 4 交互式定理证明教程]
-    #v(0.4em)
-    #text(size: 9pt, fill: luma(120))[坟头草 译]
-  ]
-]
+#b2cover-page()
 #pagebreak()
 #set heading(numbering: (..nums) => {
   let n = nums.pos()

@@ -25,29 +25,7 @@
 
 #show link: set text(fill: rgb("#1f4e79"))
 
-// ---------- 封面 ----------
-#page(numbering: none)[
-  #v(2.8cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.28em)[ADVANCED MACROECONOMICS]
-    #v(0.25cm)
-    #text(size: 10pt, fill: luma(120), tracking: 0.3em)[AN EASY GUIDE]
-    #v(1.1cm)
-    #text(size: 31pt, weight: "bold")[高级宏观经济学]
-    #v(0.45cm)
-    #text(size: 17pt)[简明指南]
-    #v(2.0cm)
-    #text(size: 15pt)[Filipe Campante　Federico Sturzenegger　Andrés Velasco　著]
-    #v(0.45cm)
-    #text(size: 11pt, fill: luma(90))[Johns Hopkins University　Universidad de San Andrés　London School of Economics]
-    #v(0.35cm)
-    #text(size: 11pt, fill: luma(90))[LSE Press　2021 年初版 / 2024 年修订重印]
-    #v(2.2cm)
-    #text(size: 14pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.5pt, fill: luma(130))[原文 © 2021 作者，LSE Press 出版，CC BY-NC 4.0 许可；本译本仅供学习交流。])
-]
+#b2cover-page()
 
 // ---------- 版权页 ----------
 #page(numbering: none)[

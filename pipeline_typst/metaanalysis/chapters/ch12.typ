@@ -207,7 +207,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 #v(2.0mm)
 
-如果您还没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/TherapyFormats.rda")[Internet]下载数据集作为\_.rda\_文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+如果您还没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/TherapyFormats.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 让我们看一下数据。
@@ -572,12 +572,12 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 在我们的示例中，我们将再次使用`TherapyFormats` 数据集，我们已经使用该数据集来拟合频率论网络元分析。但是，有必要进行调整稍微调整一下我们的数据结构，以便可以在 #strong[{gemtc}] 中使用。
 
-原始 `TherapyFormats` 数据集包括列 `TE` 和 `seTE`，其中包含标准化平均差和标准误差，如果我们想在 #strong[{gemtc}] 中使用此类相对效应数据，我们必须重新调整数据框，使每一行代表一个单一的结果。此外，我们必须通过在效果大小列中填写`NA`来指定在比较中使用哪个治疗组。我们已将数据集的重塑版本保存为名称`TherapyFormatsGeMTC`#footnote[我们还准备了一个\_R\_小插图，描述如何将“更宽”#strong[{netmeta}]格式的网络荟萃分析数据转换为相对效果大小数据所需的“更长”格式。 #strong[{gemtc}] 该插图可以在线找到：https://www.protectlab.org/vignettes/reshape-gemtc/]。
+原始 `TherapyFormats` 数据集包括列 `TE` 和 `seTE`，其中包含标准化平均差和标准误差，如果我们想在 #strong[{gemtc}] 中使用此类相对效应数据，我们必须重新调整数据框，使每一行代表一个单一的结果。此外，我们必须通过在效果大小列中填写`NA`来指定在比较中使用哪个治疗组。我们已将数据集的重塑版本保存为名称`TherapyFormatsGeMTC`#footnote[我们还准备了一个#emph("R")小插图，描述如何将“更宽”#strong[{netmeta}]格式的网络荟萃分析数据转换为相对效果大小数据所需的“更长”格式。 #strong[{gemtc}] 该插图可以在线找到：https://www.protectlab.org/vignettes/reshape-gemtc/]。
 
 #callout("boxinfo", [#strong[“TherapyFormatsGeMTC”数据集]])[
 #v(2.0mm)
 
-`TherapyFormatsGeMTC` 数据集是 #strong[{dmetar}] 包的一部分。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(TherapyFormatsGeMTC)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/TherapyFormatsGeMTC.rda")[Internet]下载数据集作为\_.rda\_文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+`TherapyFormatsGeMTC` 数据集是 #strong[{dmetar}] 包的一部分。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(TherapyFormatsGeMTC)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/TherapyFormatsGeMTC.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 `TherapyFormatsGeMTC`数据集实际上是一个包含两个元素的列表，其中一个元素称为`data`。该元素是我们拟合模型所需的数据框。让我们来看看吧。
@@ -707,7 +707,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 ==== 评估不一致：Nodesplit 方法
 
-与 #strong[{netmeta}] 包一样，#strong[{gemtc}] 包也为我们提供了一种评估网络模型一致性的方法：#emph[nodesplit] 方法（​​Dias 等人，2010）。此过程背后的想法类似于我们之前描述的网络分割方法（Net Splitting）。为了执行\_nodesplit\_分析，我们使用`mtc.nodesplit`函数，使用与`mcmc2`中相同的设置。我们将结果保存为`nodesplit`。
+与 #strong[{netmeta}] 包一样，#strong[{gemtc}] 包也为我们提供了一种评估网络模型一致性的方法：#emph[nodesplit] 方法（​​Dias 等人，2010）。此过程背后的想法类似于我们之前描述的网络分割方法（Net Splitting）。为了执行#emph("nodesplit")分析，我们使用`mtc.nodesplit`函数，使用与`mcmc2`中相同的设置。我们将结果保存为`nodesplit`。
 
 请注意，节点分割模型计算可能需要很长时间，甚至长达几个小时，具体取决于网络的复杂程度。
 
@@ -850,7 +850,7 @@ $ "SUCRA"_j = frac(sum_(b=1)^(a-1)"cum"_(j b), a-1) $ <eq-nw16>
 #callout("boxinfo", [#strong[延伸阅读]])[
 #v(2.0mm)
 
-我们对使用\_R\_进行网络元分析的简要介绍到此结束。我们描述了网络元分析背后的一般思想、与之相关的假设和一些注意事项、可以进行网络元分析的两种不同的统计方法，以及它们如何在 #emph[R] 中实现。
+我们对使用#emph("R")进行网络元分析的简要介绍到此结束。我们描述了网络元分析背后的一般思想、与之相关的假设和一些注意事项、可以进行网络元分析的两种不同的统计方法，以及它们如何在 #emph[R] 中实现。
 
 #v(2.0mm)
 
@@ -858,7 +858,7 @@ $ "SUCRA"_j = frac(sum_(b=1)^(a-1)"cum"_(j b), a-1) $ <eq-nw16>
 
 #v(2.0mm)
 
-《用于决策的网络元分析》是了解更多关于网络元分析及其如何在实践中应用的优秀资源，由 Dias 和同事 @dias2018network#h(0pt) 编写。本书还提供了几个实践示例，并展示了如何使用开源软件\_WinBUGS\_运行网络元分析模型。 Efthimiou 等人的开放获取论文中可以找到对网络元分析“最新技术”的更简短（且相当技术性）的概述。 @efthimiou2016getreal#h(0pt)。
+《用于决策的网络元分析》是了解更多关于网络元分析及其如何在实践中应用的优秀资源，由 Dias 和同事 @dias2018network#h(0pt) 编写。本书还提供了几个实践示例，并展示了如何使用开源软件#emph("WinBUGS")运行网络元分析模型。 Efthimiou 等人的开放获取论文中可以找到对网络元分析“最新技术”的更简短（且相当技术性）的概述。 @efthimiou2016getreal#h(0pt)。
 ]
 
 #align(right)[#text(fill: accent)[■]]

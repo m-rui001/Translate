@@ -52,15 +52,15 @@
 
 其中 Π 为总通胀率。然后，注意到企业会使劳动的边际产量等于工资，我们将 (22.11) 中的工资设为劳动的边际产量 $alpha L^{alpha - 1}$。经过一些化简，我们得到方程
 
-#eqn("22.12")[$ Pi = 1 - (1 - gamma) (Y/Y^f)^{1-alpha} $]
+#eqn("22.12")[$ Pi = 1 - (1 - gamma) (Y/Y^f)^(1-alpha) $]
 
 其中 $Y^f$ 表示充分就业产出。注意，这实际上起到了菲利普斯曲线的作用：更高的通胀对应更高的产出。其直觉很直接：随着通胀上升，实际工资下降，企业会雇用更多劳动。鉴于模型中的刚性，这是一个稳态关系。如果通胀足够高，名义工资刚性就不再起约束作用，总供给曲线变为垂直，如图 22.1 所示。总需求则直接由 (22.7) 结合费雪关系 (22.8) 以及如下形式的泰勒规则得到：
 
-#eqn("22.13")[$ 1 + i = (1 + i^*) (Pi_t/Pi^*)^{phi_Pi} $]
+#eqn("22.13")[$ 1 + i = (1 + i^*) (Pi_t/Pi^*)^(phi_Pi) $]
 
 将两者代入，我们得到：
 
-#eqn("22.14")[$ Y = D + (2 + rho)(1 + n)D (Pi^*)^{phi_Pi} / (1 + i^*) dot (1/Pi^{phi_Pi - 1}) $]
+#eqn("22.14")[$ Y = D + (2 + rho)(1 + n)D (Pi^*)^(phi_Pi) / (1 + i^*) dot (1/Pi^(phi_Pi - 1)) $]
 
 图 22.1 中 AD 曲线的上半部分（即通胀较高、利率不受约束时）描绘的就是这一关系。随着通胀上升，中央银行会以超过一比一的幅度提高名义利率（因为 $phi_Pi > 1$），这进而提高了实际利率并减少需求。
 
@@ -76,23 +76,23 @@
 
 现在让我们设想一个人们在没有货币的情况下进行交易的情形（在当今 Venmo、电子钱包等盛行的世界里，这并非什么牵强的假设，而且随着时间推移会变得越来越不牵强）。是什么决定了价格水平？#super[2] 价格水平的财政理论（FTPL），顾名思义，关注财政政策在决定价格水平中的作用。当然，是政府在印制货币并发行债务，然后通过税收来回收货币。为了建立直觉，让我们设想政府发行的债务需要在期末偿还。税收将用于此目的，财政结果记为 $s_t$。财政理论假定
 
-#eqn("22.16")[$ B_{t-1}/P_t = s_t $]
+#eqn("22.16")[$ B_(t-1)/P_t = s_t $]
 
 价格水平会进行调整，使债务的实际价值等于预期盈余。为什么会这样？设想价格水平低于使债务实际价值等于预期盈余的水平。这意味着最终回收的货币将少于债务的价值。这表明经济主体存在可用于支出的资源超额需求，他们会用这些资源推高价格水平。如果价格水平使债务价值小于将被回收的金额，这意味着人们变得更穷，从而减少支出，价格水平就会下降。简言之，当债务的实际价值等于预期盈余时，经济处于均衡。方程 (22.16) 并不是政府的预算约束。预算约束是
 
-#eqn("22.17")[$ B_{t-1} = s_t P_t + M_t $]
+#eqn("22.17")[$ B_(t-1) = s_t P_t + M_t $]
 
 关键在于不存在对 $M_t$ 的需求。这正是使 (22.16) 成为均衡条件的原因。在上面的推理中，我们把 $s_t$ 视为外生的，但我们也可以考虑财政政策是内生的情形，即财政政策为了实现某个特定的 $P_t$ 而进行调整。在这种情况下，我们说我们有一个被动的财政政策。我们稍后会回到这一点。当然，这一直觉可以扩展到多期情形。在跨期设定下，预算约束变为
 
-#eqn("22.18")[$ M_{t-1} + B_{t-1} = P_t s_t + M_t + B_t E_t[1/(1 + i_t)] $]
+#eqn("22.18")[$ M_(t-1) + B_(t-1) = P_t s_t + M_t + B_t E_t[1/(1 + i_t)] $]
 
-但由于均衡中人们不持有货币，并利用 $(1 + i) = (1 + rho) P_{t+1}/P_t$ 这一事实，我们可以将其写为
+但由于均衡中人们不持有货币，并利用 $(1 + i) = (1 + rho) P_(t+1)/P_t$ 这一事实，我们可以将其写为
 
-#eqn("22.19")[$ B_{t-1} = P_t s_t + B_t E_t[1/(1 + i_t)] = P_t s_t + B_t E_t[1/(1 + rho) dot (P_t/P_{t+1})] $]
+#eqn("22.19")[$ B_(t-1) = P_t s_t + B_t E_t[1/(1 + i_t)] = P_t s_t + B_t E_t[1/(1 + rho) dot (P_t/P_(t+1))] $]
 
 通过向前迭代（并假设一个横截条件），很容易求解该方程，得到
 
-#eqn("22.20")[$ B_{t-1}/P_t = E_t sum_(j=0)^infinity s_{t+j}/(1 + rho)^j $]
+#eqn("22.20")[$ B_(t-1)/P_t = E_t sum_(j=0)^infinity s_(t+j)/(1 + rho)^j $]
 
 这个方程将价格水平确定为债务实际价值与预期财政盈余的贴现现值之间相互作用的结果。同样，右边是要被回收的美元数量，左边是私人部门手中资产的实际价值。如果前者大于未来盈余，就会出现推动价格上升的总需求效应。设想政府发行债务，但承诺增加为融资所需的盈余。按照这一观点，这对总需求或价格水平没有影响。事实上，这解释了为什么大规模财政赤字对价格水平没有产生影响。按照这一观点，要想推高通胀，你需要发行债务并承诺不征税！简言之，你需要承诺不负责任的行为。用克里斯·西姆斯（Chris Sims，2016）的话说：“财政扩张可以在零利率下限处取代无效的货币政策，但财政扩张并不等同于赤字融资。它要求赤字以产生通胀为目标，并以产生通胀为条件。这些赤字必须被视为由未来的通胀来融资，而不是由未来的税收或支出削减来融资。”注意，从这个角度看，中央银行资产负债表中资产的大幅增加（如上一章的量化宽松操作）并不会影响价格水平。政府（美联储）发行债务以换取商业资产。如果资产和负债支付相似的利率，这不会影响未来盈余，只是以相同的金额同时增加了资产和负债。这一结果与中央银行在固定汇率制度下积累（外汇）准备金时所发生的情况并无太大不同。货币负债的增加伴随着 backing（准备支持）的增加，通常被认为不会引发通胀。总之，在这一框架下，伴随量化宽松而来的大规模扩张不一定会产生通胀压力。最后，FTPL 展示了财政政策与货币政策之间的相互作用。设想一家中央银行提高利率。如果财政盈余不变，这会减少盈余并产生通胀。通常之所以不假设提高利率会增加通胀，是因为人们假设利率的提高会自动导致财政盈余的增加，以支付更高的利息成本。但按照这一观点，这种反应并不是必然的，它只是我们做出的一个假设。
 
@@ -100,11 +100,11 @@
 
 FTPL 对利率政策的稳定性有什么看法？让我们在第 15 章讨论的新凯恩斯主义模型的框架内分析这个问题。与往常一样，行为方程包括新凯恩斯主义 IS 曲线（NKIS）：
 
-#eqn("22.21")[$ log(Y_t) = E_t[log(Y_{t+1})] - sigma (i_t - E_t pi_{t+1}) $]
+#eqn("22.21")[$ log(Y_t) = E_t[log(Y_(t+1))] - sigma (i_t - E_t pi_(t+1)) $]
 
 以及新凯恩斯主义菲利普斯曲线（NKPC）：
 
-#eqn("22.22")[$ pi_t = kappa y_t + beta E_t [pi_{t+1}] . $]
+#eqn("22.22")[$ pi_t = kappa y_t + beta E_t [pi_(t+1)] . $]
 
 以及一个外生利率规则
 
@@ -112,7 +112,7 @@ FTPL 对利率政策的稳定性有什么看法？让我们在第 15 章讨论�
 
 注意，我们使用的是在传统 NK 框架中会导致不稳定的外生利率规则。现在的关键创新是模型中加入了债务与 GDP 之比演化的一条方程。债务与 GDP 之比的对数的动态可以近似为
 
-#eqn("22.24")[$ d_{t+1} + s_{t+1} = d_t + (i_{t+1} - pi_{t+1}) - g_{t+1} . $]
+#eqn("22.24")[$ d_(t+1) + s_(t+1) = d_t + (i_(t+1) - pi_(t+1)) - g_(t+1) . $]
 
 债务与 GDP 之比从其前期值出发，按基本赤字加实际利率减增长率的速度增长。与传统 NK 模型的区别在于，NK 模型假设 $s_t$ 会进行调整以平衡预算、使债务可持续，例如以被动的方式对利率变化作出反应。这正是我们在此放弃的假设。把利率代入其他方程，我们得到一个以当前变量表示未来变量的方程组，其系数矩阵为
 
@@ -134,9 +134,9 @@ FTPL 对利率政策的稳定性有什么看法？让我们在第 15 章讨论�
 
 你可以查阅数学附录，确认该微分方程的解具有如下形式
 
-#eqn("22.28")[$ q_t = integral_0^infinity c e^{-r t} dif t + B e^{r t} = c/r + B e^{r t} , $]
+#eqn("22.28")[$ q_t = integral_0^infinity c e^(-r t) dif t + B e^(r t) = c/r + B e^(r t) , $]
 
-其中 $B$ 是任意数（我们用字母 $B$ 并非巧合）。这个解有两项。我们把 $c/r$ 称为资产的基本价值（自然，也就是息票流的贴现现值）。$B e^{r t}$ 这一项是泡沫项，它没有内在价值。我们有时把这一项称为“理性泡沫”。除非我们任意强加一个终端条件（比如要求 $q$ 在某个给定时期之后不超过某个边界），否则满足上述微分方程的每一个 $q$ 值都是候选解。可能解的集合如图 22.2 所示，该图画出了微分方程的动态。如果 $q$ 从 $bar(q)$ 的右侧开始，它将趋于无穷大；如果从 $bar(q)$ 的左侧开始，它将趋于零。所有这些路径都满足相关的套利条件和相应的微分方程。在继续之前，需要注意的重要一点是，泡沫项具有非常紧凑的结构：它以 $r$ 的速度增长。这是直观的：资产只有在其基本价值之上定价，当且仅当行为人预期这笔额外的成本也将永远带来所要求的回报率。因此，资产价格的暂时性上升不可能与泡沫相关联。#super[6] 我们能否排除这些泡沫路径？如果 $r > g$——即利率大于增长率——那么泡沫最终会变得如此之大，以至于它不可能继续以所要求的速度增长（想象它变得比整个经济还大！）。但如果它不能增长，它就不能存在；而如果它在某一时刻不存在，那么通过逆向归纳，它在之前的任何时刻也不可能存在。在动态有效的经济体中，泡沫不可能存在。这是泡沫中不可持续的成分；但泡沫还有破坏稳定的成分。大多数借款合同都要求抵押品。家庭用他们的住房作为抵押品；金融中介机构
+其中 $B$ 是任意数（我们用字母 $B$ 并非巧合）。这个解有两项。我们把 $c/r$ 称为资产的基本价值（自然，也就是息票流的贴现现值）。$B e^(r t)$ 这一项是泡沫项，它没有内在价值。我们有时把这一项称为“理性泡沫”。除非我们任意强加一个终端条件（比如要求 $q$ 在某个给定时期之后不超过某个边界），否则满足上述微分方程的每一个 $q$ 值都是候选解。可能解的集合如图 22.2 所示，该图画出了微分方程的动态。如果 $q$ 从 $bar(q)$ 的右侧开始，它将趋于无穷大；如果从 $bar(q)$ 的左侧开始，它将趋于零。所有这些路径都满足相关的套利条件和相应的微分方程。在继续之前，需要注意的重要一点是，泡沫项具有非常紧凑的结构：它以 $r$ 的速度增长。这是直观的：资产只有在其基本价值之上定价，当且仅当行为人预期这笔额外的成本也将永远带来所要求的回报率。因此，资产价格的暂时性上升不可能与泡沫相关联。#super[6] 我们能否排除这些泡沫路径？如果 $r > g$——即利率大于增长率——那么泡沫最终会变得如此之大，以至于它不可能继续以所要求的速度增长（想象它变得比整个经济还大！）。但如果它不能增长，它就不能存在；而如果它在某一时刻不存在，那么通过逆向归纳，它在之前的任何时刻也不可能存在。在动态有效的经济体中，泡沫不可能存在。这是泡沫中不可持续的成分；但泡沫还有破坏稳定的成分。大多数借款合同都要求抵押品。家庭用他们的住房作为抵押品；金融中介机构
 
 #fig("22.2")[泡沫路径的解]
 
@@ -210,7 +210,7 @@ FTPL 对利率政策的稳定性有什么看法？让我们在第 15 章讨论�
 
 它与式 (22.35) 几乎完全相同。和之前一样，$r_t$ 随 $d_t$ 递增：更大的政府债务存量要求更高的利率。把这一表达式代入政府预算约束 (22.39) 以消去 $r_t - n$，我们得到
 
-#eqn("22.42")[$ dot(d)_t = (r_t - n + p) d_t + s = y^{-1}(n + gamma)(p + rho) d_t^2 - (n - p + gamma - rho) d_t + s. $]
+#eqn("22.42")[$ dot(d)_t = (r_t - n + p) d_t + s = y^(-1)(n + gamma)(p + rho) d_t^2 - (n - p + gamma - rho) d_t + s. $]
 
 注意到 $dot(d)_t = 0$ 意味着
 
@@ -248,31 +248,31 @@ FTPL 对利率政策的稳定性有什么看法？让我们在第 15 章讨论�
 
 == 22.4　附录 1
 
-设 $N_{t, tau}$ 为在 $tau$ 时刻出生的世群在 $t$ 时刻的规模。在 $tau$ 时刻出生的世群的初始规模为 $n N_tau$。此外，在 $tau$ 时刻出生的人在 $t >= tau$ 时仍然存活的概率为 $e^{-p(t-tau)}$。由此可得
+设 $N_(t, tau)$ 为在 $tau$ 时刻出生的世群在 $t$ 时刻的规模。在 $tau$ 时刻出生的世群的初始规模为 $n N_tau$。此外，在 $tau$ 时刻出生的人在 $t >= tau$ 时仍然存活的概率为 $e^(-p(t-tau))$。由此可得
 
-#eqn("22.49")[$ N_{t, tau} = n N_tau e^{-p(t-tau)} $]
+#eqn("22.49")[$ N_(t, tau) = n N_tau e^(-p(t-tau)) $]
 
-现在，$N_t = N_tau e^{(n-p)(t-tau)}$，因此
+现在，$N_t = N_tau e^((n-p)(t-tau))$，因此
 
-#eqn("22.50")[$ (N_{t, tau})/(N_t) = n e^{-p(t-tau)} e^{-(n-p)(t-tau)} = n e^{-n(t-tau)} $]
+#eqn("22.50")[$ (N_(t, tau))/(N_t) = n e^(-p(t-tau)) e^(-(n-p)(t-tau)) = n e^(-n(t-tau)) $]
 
-我们得出结论：在 $tau$ 时刻出生的世群在 $t$ 时刻的相对规模为 $n e^{-n(t-tau)}$。对任意变量 $x_{t, tau}$，定义人均（或平均）$x_t$ 为
+我们得出结论：在 $tau$ 时刻出生的世群在 $t$ 时刻的相对规模为 $n e^(-n(t-tau))$。对任意变量 $x_(t, tau)$，定义人均（或平均）$x_t$ 为
 
-#eqn("22.51")[$ x_t = integral_(-infinity)^t (N_{t, tau} x_{t, tau})/(N_t) dif tau $]
+#eqn("22.51")[$ x_t = integral_(-infinity)^t (N_(t, tau) x_(t, tau))/(N_t) dif tau $]
 
-#eqn("22.52")[$ x_t = integral_(-infinity)^t x_{t, tau} n e^{-n(t-tau)} dif tau $]
+#eqn("22.52")[$ x_t = integral_(-infinity)^t x_(t, tau) n e^(-n(t-tau)) dif tau $]
 
 对于属于 $tau$ 时刻出生世群的个人，其在 $t$ 时刻的禀赋收入为
 
-#eqn("22.53")[$ y_{t, tau} = ((n + gamma))/n y e^{-gamma(t-tau)} $]
+#eqn("22.53")[$ y_(t, tau) = ((n + gamma))/n y e^(-gamma(t-tau)) $]
 
 其中 $y$ 为常数。接下来定义 $t$ 时刻的人均（或平均）禀赋为
 
-#eqn("22.54")[$ y_t = integral_(-infinity)^t y_{t, tau} n e^{-n(t-tau)} dif tau $]
+#eqn("22.54")[$ y_t = integral_(-infinity)^t y_(t, tau) n e^(-n(t-tau)) dif tau $]
 
-#eqn("22.55")[$ y_t = y ((n + gamma))/n integral_(-infinity)^t e^{-gamma(t-tau)} n e^{-n(t-tau)} dif tau $]
+#eqn("22.55")[$ y_t = y ((n + gamma))/n integral_(-infinity)^t e^(-gamma(t-tau)) n e^(-n(t-tau)) dif tau $]
 
-#eqn("22.56")[$ y_t = y (n + gamma) integral_(-infinity)^t e^{(n+gamma)(tau-t)} dif tau $]
+#eqn("22.56")[$ y_t = y (n + gamma) integral_(-infinity)^t e^((n+gamma)(tau-t)) dif tau $]
 
 #eqn("22.57")[$ y_t = y $]
 
@@ -280,29 +280,29 @@ FTPL 对利率政策的稳定性有什么看法？让我们在第 15 章讨论�
 
 以下推导遵循 Blanchard（1985）。设在 $tau$ 时刻出生的人在 $t$ 时刻的人力财富为
 
-#eqn("22.58")[$ h_{t, tau} = integral_t^infinity y_{s, tau} e^{-integral_t^s (r_v + p) dif v} dif s $]
+#eqn("22.58")[$ h_(t, tau) = integral_t^infinity y_(s, tau) e^(-integral_t^s (r_v + p) dif v) dif s $]
 
 在 $tau$ 时刻出生的个人在 $s$ 时刻的收入为（这就是关键的递减收入路径假设）
 
-#eqn("22.59")[$ y_{s, tau} = ((n + gamma))/n y e^{-gamma(s-tau)} = ((n + gamma))/n y e^{-gamma(s-t)} e^{gamma(t-tau)} $]
+#eqn("22.59")[$ y_(s, tau) = ((n + gamma))/n y e^(-gamma(s-tau)) = ((n + gamma))/n y e^(-gamma(s-t)) e^(gamma(t-tau)) $]
 
-因此，$h_{t, tau}$ 的表达式可以写成
+因此，$h_(t, tau)$ 的表达式可以写成
 
-#eqn("22.60")[$ h_{t, tau} = e^{gamma(tau-t)} integral_t^infinity ((n + gamma))/n y e^{-integral_t^s (r_v + p + gamma) dif v} dif s $]
+#eqn("22.60")[$ h_(t, tau) = e^(gamma(tau-t)) integral_t^infinity ((n + gamma))/n y e^(-integral_t^s (r_v + p + gamma) dif v) dif s $]
 
 接下来定义在 $t$ 时刻仍然存活的人所持有的人均（或平均）人力财富，由下式给出
 
-#eqn("22.61")[$ h_t = integral_(-infinity)^t h_{t, tau} n e^{n(tau-t)} dif tau $]
+#eqn("22.61")[$ h_t = integral_(-infinity)^t h_(t, tau) n e^(n(tau-t)) dif tau $]
 
-利用 $h_{t, tau}$ 的表达式，上式可以写成
+利用 $h_(t, tau)$ 的表达式，上式可以写成
 
-#eqn("22.62")[$ h_t = integral_(-infinity)^t {integral_t^infinity ((n + gamma))/n y e^{-integral_t^s (r_v + p + gamma) dif v} dif s} e^{gamma(tau-t)} n e^{n(tau-t)} dif tau $]
+#eqn("22.62")[$ h_t = integral_(-infinity)^t {integral_t^infinity ((n + gamma))/n y e^(-integral_t^s (r_v + p + gamma) dif v) dif s} e^(gamma(tau-t)) n e^(n(tau-t)) dif tau $]
 
 其中花括号中的表达式对所有个体都相同。由此可得
 
-#eqn("22.63")[$ h_t = (n + gamma) integral_t^infinity {integral_(-infinity)^t y e^{-integral_t^s (r_v + p + gamma) dif v} dif s} e^{(n+gamma)(tau-t)} dif tau $]
+#eqn("22.63")[$ h_t = (n + gamma) integral_t^infinity {integral_(-infinity)^t y e^(-integral_t^s (r_v + p + gamma) dif v) dif s} e^((n+gamma)(tau-t)) dif tau $]
 
-#eqn("22.64")[$ h_t = integral_t^infinity y e^{-integral_t^s (r_v + p + gamma) dif v} dif s $]
+#eqn("22.64")[$ h_t = integral_t^infinity y e^(-integral_t^s (r_v + p + gamma) dif v) dif s $]
 
 最后，对时间 $t$ 求导，我们得到
 
@@ -314,29 +314,29 @@ FTPL 对利率政策的稳定性有什么看法？让我们在第 15 章讨论�
 
 可以证明，在 $s$ 时刻出生的个体在 $t$ 时刻的个人欧拉方程为
 
-#eqn("22.66")[$ (dot(c)_{t, tau})/(c_{t, tau}) = r_t - rho $]
+#eqn("22.66")[$ (dot(c)_(t, tau))/(c_(t, tau)) = r_t - rho $]
 
 该个体的现值预算约束为
 
-#eqn("22.67")[$ integral_t^infinity c_{s, tau} e^{-integral_t^s (r_v + p) dif v} dif s = b_{t, tau} + h_{t, tau} $]
+#eqn("22.67")[$ integral_t^infinity c_(s, tau) e^(-integral_t^s (r_v + p) dif v) dif s = b_(t, tau) + h_(t, tau) $]
 
 利用此处的欧拉方程，我们有
 
-#eqn("22.68")[$ integral_t^infinity c_{t, tau} e^{integral_t^s (r_v - rho) dif v} e^{-integral_t^s (r_v + p) dif v} dif s = b_{t, tau} + h_{t, tau} $]
+#eqn("22.68")[$ integral_t^infinity c_(t, tau) e^(integral_t^s (r_v - rho) dif v) e^(-integral_t^s (r_v + p) dif v) dif s = b_(t, tau) + h_(t, tau) $]
 
-#eqn("22.69")[$ integral_t^infinity c_{t, tau} e^{-(p+rho)(s-t)} dif s = b_{t, tau} + h_{t, tau} $]
+#eqn("22.69")[$ integral_t^infinity c_(t, tau) e^(-(p+rho)(s-t)) dif s = b_(t, tau) + h_(t, tau) $]
 
-#eqn("22.70")[$ c_{t, tau} = (p + rho) (b_{t, tau} + h_{t, tau}) $]
+#eqn("22.70")[$ c_(t, tau) = (p + rho) (b_(t, tau) + h_(t, tau)) $]
 
 接下来推导人均消费函数，由下式给出
 
-#eqn("22.71")[$ c_t = integral_(-infinity)^t c_{t, tau} n e^{-n(t-tau)} dif tau $]
+#eqn("22.71")[$ c_t = integral_(-infinity)^t c_(t, tau) n e^(-n(t-tau)) dif tau $]
 
 利用式（22.70），上式变为
 
-#eqn("22.72")[$ c_t = (p + rho) integral_(-infinity)^t (b_{t, tau} + h_{t, tau}) n e^{-n(t-tau)} dif tau $]
+#eqn("22.72")[$ c_t = (p + rho) integral_(-infinity)^t (b_(t, tau) + h_(t, tau)) n e^(-n(t-tau)) dif tau $]
 
-#eqn("22.73")[$ c_t = (p + rho) integral_(-infinity)^t b_{t, tau} n e^{-n(t-tau)} dif tau + (p + rho) integral_(-infinity)^t h_{t, tau} n e^{-n(t-tau)} dif tau $]
+#eqn("22.73")[$ c_t = (p + rho) integral_(-infinity)^t b_(t, tau) n e^(-n(t-tau)) dif tau + (p + rho) integral_(-infinity)^t h_(t, tau) n e^(-n(t-tau)) dif tau $]
 
 #eqn("22.74")[$ c_t = (p + rho) (b_t + h_t) $]
 

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "livedreligion",
+  "title": "古代地中海世界的活态宗教",
+  "subtitle": "从考古学、历史学与古典学进路看宗教转型",
+  "original_title": "Lived Religion in the Ancient Mediterranean World: Approaching Religious Transformations from Archaeology, History and Classics",
+  "authors": [
+    "Valentino Gasparini",
+    "Maik Patzelt",
+    "Rubina Raja",
+    "Anna-Katharina Rieger",
+    "Jörg Rüpke",
+    "Emiliano Rubens Urciuoli"
+  ],
+  "authors_zh": [
+    "瓦伦蒂诺·加斯帕里尼",
+    "迈克·帕策尔特",
+    "鲁比娜·拉亚",
+    "安娜-卡塔琳娜·里格尔",
+    "约尔格·吕普克",
+    "埃米利亚诺·鲁本斯·乌尔丘奥利"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "De Gruyter",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-11-055757-2",
+    "978-3-11-055759-6",
+    "978-3-11-055794-7"
+  ],
+  "source_doi": "10.1515/9783110557596",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书汇集“活态古代宗教”（Lived Ancient Religion）研究项目的成果，从考古学、历史学与古典学等多学科视角，考察古代地中海世界宗教实践、经验、身体与空间的动态转型。全书分为四编：第一编“体验宗教”关注宗教经验的语言表达、赞美诗形式、出神预言、对神明的称呼、朝圣与诅咒仪式；第二编“一种名为身体的‘物’”探讨解剖还愿物、疼痛中的身体、圣徒崇拜的物质中介与殉道者的身体消费；第三编“活态场所”分析圣地挪用、地方神祇认同、帕尔米拉宴饮邀请与罗马郊区墓葬空间；第四编“转换符码”讨论象征性哀悼、异象文本、非犹太人的犹太仪式实践、尤利安皇帝与早期基督教的经典挪用。",
+  "keywords": [
+    "活态宗教",
+    "古代地中海",
+    "宗教转型",
+    "宗教经验",
+    "身体",
+    "圣地",
+    "物质文化",
+    "早期基督教",
+    "罗马帝国宗教"
+  ],
+  "pages": 269,
+  "cjk_chars": 247313,
+  "word_count": 287696,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/古代地中海世界的活态宗教（坟头草译）.pdf"
+}

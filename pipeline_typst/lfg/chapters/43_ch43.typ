@@ -1,0 +1,1 @@
+#refitem[Crabbé, Benoît, Denys Duchier, Claire Gardent, Joseph Le Roux & Yannick Parmentier. 2013. XMG: eXtensible MetaGrammar. Computational Linguistics 39(3). 591–629. DOI: 10.1162/COLI\_a\_00144.]

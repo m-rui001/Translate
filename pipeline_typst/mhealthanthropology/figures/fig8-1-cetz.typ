@@ -2,7 +2,7 @@
 
 // 图 8.1 土佐町健康检查示意图：以 CeTZ 重绘原手绘插图，全部对话气泡改为中文。
 // 原图：Laura Haapio-Kirk。重绘保留原图的“对话与活动”主题与主要人物/场景分组。
-#let fig81() = canvas({
+#let fig81() = context canvas({
   import draw: *
   let ink = rgb("#123f5a")
   let teal = rgb("#2c6e73")
@@ -13,7 +13,7 @@
   let red = rgb("#b5533c")
 
   // 背景纸面
-  draw.rect((0, 0), (15.6, 18.2), fill: paper, stroke: none, radius: 0.12)
+  draw.rect((0, -0.35), (15.6, 18.2), fill: paper, stroke: none, radius: 0.12)
   // 顶部标题条
   draw.rect((0, 17.55), (15.6, 18.2), fill: teal, stroke: none)
   draw.content((7.8, 17.87), text(size: 10.5pt, weight: "bold", fill: white)[土佐町年度健康检查：对话与活动], anchor: "center")
@@ -23,16 +23,18 @@
   draw.rect((7.9, 12.1), (15.3, 17.25), fill: card, stroke: 0.5pt + rgb("#d8cfbd"), radius: 0.15)
   draw.rect((7.9, 5.6), (15.3, 11.8), fill: card, stroke: 0.5pt + rgb("#d8cfbd"), radius: 0.15)
   draw.rect((0.3, 4.6), (7.6, 9.2), fill: card, stroke: 0.5pt + rgb("#d8cfbd"), radius: 0.15)
-  draw.rect((0.3, 0.5), (15.3, 4.3), fill: card, stroke: 0.5pt + rgb("#d8cfbd"), radius: 0.15)
+  draw.rect((0.3, 1.15), (15.3, 4.3), fill: card, stroke: 0.5pt + rgb("#d8cfbd"), radius: 0.15)
 
   // 通用：对话气泡
   let bubble(x, y-top, w, h, body, fill: white, stroke: ink) = {
-    draw.rect((x, y-top - h), (x + w, y-top), fill: fill, stroke: 0.75pt + stroke, radius: 0.14)
-    draw.content((x + 0.17, y-top - 0.15), block(width: (w - 0.34) * 1cm, {
+    let box-body = block(width: (w - 0.34) * 1cm, {
       set par(justify: true, leading: 0.55em, first-line-indent: 0pt)
       set text(size: 7.1pt, fill: ink, font: ("Noto Serif SC", "Times New Roman"))
       body
-    }), anchor: "north-west")
+    })
+    let bh = calc.max(h, measure(box-body).height / 1cm + 0.36)
+    draw.rect((x, y-top - bh), (x + w, y-top), fill: fill, stroke: 0.75pt + stroke, radius: 0.14)
+    draw.content((x + 0.17, y-top - 0.15), box-body, anchor: "north-west")
   }
 
   // 通用：坐姿人物
@@ -132,7 +134,7 @@
   draw.line((1.62, 7.7), (1.9, 7.95), stroke: 0.8pt + ink)
 
   // ---------- 下方：稻农聚会、饮酒会、清酒 ----------
-  bubble(4.9, 4.05, 5.55, 1.25, [
+  bubble(4.9, 4.05, 4.35, 1.25, [
     有个稻农小组。我们办“饮酒会”，聚在一起\
     跳舞、玩游戏。社交真的很棒。
   ])
@@ -140,8 +142,8 @@
     我们爱清酒和酒。\
     所以真的很棒，我觉得。
   ])
-  seated(6.0, 1.6, blue)
-  seated(7.35, 1.6, ochre)
+  seated(6.0, 1.75, blue)
+  seated(7.35, 1.75, ochre)
   draw.rect((6.4, 2.1), (6.7, 2.32), fill: white, stroke: 0.6pt + ink, radius: 0.04)
   // 干杯小线
   draw.line((6.55, 2.32), (7.2, 2.65), stroke: 0.8pt + ink)
@@ -149,13 +151,13 @@
   draw.line((4.65, 2.1), (4.25, 3.05), stroke: 0.8pt + ink)
 
   // 右侧补充坐着的人物，呼应原图多人围坐的场景（置于气泡下方，避免遮挡文字）
-  seated(11.7, 1.55, blue)
-  seated(13.0, 1.55, ochre)
-  seated(14.05, 1.55, blue)
+  seated(11.7, 1.75, blue)
+  seated(13.0, 1.75, ochre)
+  seated(14.05, 1.75, blue)
 
   // ---------- 底部词汇注释 ----------
-  draw.line((0.55, 0.95), (15.05, 0.95), stroke: 0.5pt + rgb("#c9bfa9"))
-  draw.content((0.6, 0.72), block(width: 14.2cm, {
+  draw.line((0.55, 1.02), (15.05, 1.02), stroke: 0.5pt + rgb("#c9bfa9"))
+  draw.content((0.6, 0.84), block(width: 14.2cm, {
     set par(justify: true, leading: 0.55em, first-line-indent: 0pt)
     set text(size: 6.6pt, fill: luma(70), font: ("Noto Serif SC", "Times New Roman"))
     [\* 注：“nomikai”意为饮酒会；“joshikai”是其变体，意为女子会；“obaakai”是仿其形式，戏称“奶奶会”。原图中的人物为参加健康检查的当地居民与志愿者。]

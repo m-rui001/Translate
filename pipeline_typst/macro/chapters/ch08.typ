@@ -14,7 +14,7 @@
 
 市场经济由个体和企业构成。个体存活两期。他们为企业工作，获得工资；同时把储蓄借给企业，获得租金利率。一个在时期 $t$ 出生的个体在时期 $t$ 消费 $c_{1 t}$，在时期 $t+1$ 消费 $c_{2 t+1}$，其效用为
 
-#eqn("8.1")[$ frac(c_{1 t}^((sigma - 1)/sigma) - 1, (sigma - 1)/sigma) + (1 + rho)^(-1) frac(c_{2 t+1}^((sigma - 1)/sigma) - 1, (sigma - 1)/sigma), quad rho >= 0, sigma >= 0. $]
+#eqn("8.1")[$ frac(c_(1 t)^((sigma - 1)/sigma) - 1, (sigma - 1)/sigma) + (1 + rho)^(-1) frac(c_(2 t+1)^((sigma - 1)/sigma) - 1, (sigma - 1)/sigma), quad rho >= 0, sigma >= 0. $]
 
 注意，下标“1”指年轻时的消费，“2”标记年老时的消费。个体只在生命的第一期工作，无弹性地供给一单位劳动，并获得实际工资 $w_t$。他们消费第一期收入的一部分，把其余部分储蓄起来，以资助第二期退休时的消费。时期 $t$ 年轻人的储蓄形成了资本存量，该资本存量与时期 $t+1$ 年轻一代供给的劳动相结合，用于生产时期 $t+1$ 的产出。模型的时间结构见图 8.1。时期 $t$ 出生并在时期 $t$ 工作的个体数量为 $L_t$。人口以速率 $n$ 增长，因此 $L_t = L_0 (1 + n)^t$。
 
@@ -24,25 +24,25 @@
 
 个体 考虑一个在时期 $t$ 出生的个体。他的最大化问题是
 
-#eqn("8.2")[$ max_(c_{1 t}, c_{2 t+1}) {frac(c_{1 t}^((sigma - 1)/sigma) - 1, (sigma - 1)/sigma) + (1 + rho)^(-1) frac(c_{2 t+1}^((sigma - 1)/sigma) - 1, (sigma - 1)/sigma)} $]
+#eqn("8.2")[$ max_(c_(1 t), c_(2 t+1)) {frac(c_(1 t)^((sigma - 1)/sigma) - 1, (sigma - 1)/sigma) + (1 + rho)^(-1) frac(c_(2 t+1)^((sigma - 1)/sigma) - 1, (sigma - 1)/sigma)} $]
 
 约束条件为
 
-#eqn("8.3")[$ c_{1 t} + s_t = w_t, $]
+#eqn("8.3")[$ c_(1 t) + s_t = w_t, $]
 
-#eqn("8.4")[$ c_{2 t+1} = (1 + r_(t+1)) s_t, $]
+#eqn("8.4")[$ c_(2 t+1) = (1 + r_(t+1)) s_t, $]
 
 其中 $w_t$ 是时期 $t$ 获得的工资，$r_(t+1)$ 是从时期 $t$ 持有到时期 $t+1$ 的储蓄所支付的利率。在第二期，个体消费其全部财富，包括利息和本金。（注意，这假设了代际之间不存在利他主义，即人们并不关心给后代留下遗产。这一点至关重要。）最大值的一阶条件为
 
-#eqn("8.5")[$ c_{1 t}^(-1/sigma) - (1 + rho)^(-1) (1 + r_(t+1)) c_{2 t+1}^(-1/sigma) = 0, $]
+#eqn("8.5")[$ c_(1 t)^(-1/sigma) - (1 + rho)^(-1) (1 + r_(t+1)) c_(2 t+1)^(-1/sigma) = 0, $]
 
 它可以改写为
 
-#eqn("8.6")[$ frac(c_{2 t+1}, c_{1 t}) = ((1 + r_(t+1)) / (1 + rho))^sigma. $]
+#eqn("8.6")[$ frac(c_(2 t+1), c_(1 t)) = ((1 + r_(t+1)) / (1 + rho))^sigma. $]
 
 这就是时期 $t$ 出生的这一代人的欧拉方程。注意，它在离散时间下具有与我们在 NGM 情境中推导出的欧拉方程（拉姆齐规则）完全相同的直觉。
 
-接下来，利用式（8.3）和式（8.4）替换掉 $c_{1 t}$ 和 $c_{2 t+1}$ 并整理，我们得到
+接下来，利用式（8.3）和式（8.4）替换掉 $c_(1 t)$ 和 $c_(2 t+1)$ 并整理，我们得到
 
 #eqn("8.7")[$ s_t = frac(1, (1 + r_(t+1))^(1 - sigma) (1 + rho)^sigma + 1) w_t. $]
 
@@ -66,11 +66,11 @@
 
 商品市场均衡要求每一期的商品需求等于供给，或者等价地，投资等于储蓄：
 
-#eqn("8.11")[$ K_{t+1} - K_t = L_t s(w_t, r_{t+1}) - K_t $]
+#eqn("8.11")[$ K_(t+1) - K_t = L_t s(w_t, r_(t+1)) - K_t $]
 
 等式左边是净投资：即 $t$ 与 $t+1$ 之间资本存量的变化。等式右边是净储蓄：第一项是年轻人的储蓄；第二项是老年人的负储蓄。从两边消去 $K_t$ 可知，$t+1$ 时期的资本等于 $t$ 时期年轻人的储蓄。两边同除以 $L_t$，得到以人均形式表示的资本运动方程：
 
-#eqn("8.12")[$ (1 + n) k_{t+1} = s(w_t, r_{t+1}) $]
+#eqn("8.12")[$ (1 + n) k_(t+1) = s(w_t, r_(t+1)) $]
 
 劳动服务是无弹性供给的；$t$ 时期资本服务的供给由年轻人在 $t-1$ 时期做出的储蓄决策决定。当工资和资本租金率使得企业愿意使用可获得的劳动与资本服务数量时，要素市场达到均衡。因此，要素市场均衡条件由方程 (8.9) 和 (8.10) 给出。
 
@@ -78,23 +78,23 @@
 
 资本积累方程 (8.12) 与要素市场均衡条件 (8.9) 和 (8.10) 一起，隐含了资本存量的动态行为：
 
-#eqn("8.13")[$ k_{t+1} = frac(s[w(k_t), r(k_{t+1})], 1 + n) $]
+#eqn("8.13")[$ k_(t+1) = frac(s[w(k_t), r(k_(t+1))], 1 + n) $]
 
 或者
 
-#eqn("8.14")[$ k_{t+1} = frac(s[f(k_t) - k_t f'(k_t), f'(k_{t+1})], 1 + n) $]
+#eqn("8.14")[$ k_(t+1) = frac(s[f(k_t) - k_t f'(k_t), f'(k_(t+1))], 1 + n) $]
 
-最后一个方程隐含了 $k_{t+1}$ 与 $k_t$ 之间的关系。我们将其称为储蓄轨迹。储蓄轨迹的性质取决于如下导数：
+最后一个方程隐含了 $k_(t+1)$ 与 $k_t$ 之间的关系。我们将其称为储蓄轨迹。储蓄轨迹的性质取决于如下导数：
 
-#eqn("8.15")[$ frac(d k_{t+1}, d k_t) = frac(-s_w (k_t) k_t f''(k_t), 1 + n - s_r (k_{t+1}) f''(k_{t+1})) $]
+#eqn("8.15")[$ frac(d k_(t+1), d k_t) = frac(-s_w (k_t) k_t f''(k_t), 1 + n - s_r (k_(t+1)) f''(k_(t+1))) $]
 
-该表达式的分子为正，反映了 $t$ 时期资本存量的增加会提高工资，从而增加储蓄这一事实。分母的符号不确定，因为利率上升对储蓄的影响是不确定的。如果 $s_r >= 0$，则 (8.15) 中的分母为正，从而 $d k_{t+1} / d k_t$ 也为正。图 8.2 中的储蓄轨迹概括了经济的动态行为和稳态行为。图 8.2 中的 45 度线是稳态（即 $k_{t+1} = k_t$ 的点）必然位于其上的那条线。储蓄轨迹 $s$ 与该线相交的任何一点都是一个稳态。我们画出了一条只与 45 度线相交一次的轨迹，因而保证了稳态资本存量既存在又唯一。但这并不是唯一可能的情形。在对效用函数和（或）生产函数施加进一步限制之前，该模型既不能保证存在具有正资本存量的稳态均衡，也不能保证其唯一性。如果存在一个具有正资本存量的唯一均衡，它会是稳定的吗？为回答这个问题，在稳态附近求导数的值：
+该表达式的分子为正，反映了 $t$ 时期资本存量的增加会提高工资，从而增加储蓄这一事实。分母的符号不确定，因为利率上升对储蓄的影响是不确定的。如果 $s_r >= 0$，则 (8.15) 中的分母为正，从而 $d k_(t+1) / d k_t$ 也为正。图 8.2 中的储蓄轨迹概括了经济的动态行为和稳态行为。图 8.2 中的 45 度线是稳态（即 $k_(t+1) = k_t$ 的点）必然位于其上的那条线。储蓄轨迹 $s$ 与该线相交的任何一点都是一个稳态。我们画出了一条只与 45 度线相交一次的轨迹，因而保证了稳态资本存量既存在又唯一。但这并不是唯一可能的情形。在对效用函数和（或）生产函数施加进一步限制之前，该模型既不能保证存在具有正资本存量的稳态均衡，也不能保证其唯一性。如果存在一个具有正资本存量的唯一均衡，它会是稳定的吗？为回答这个问题，在稳态附近求导数的值：
 
-#eqn("8.16")[$ frac(d k_{t+1}, d k_t)|_{SS} = frac(-s_w k^* f''(k^*), 1 + n - s_r f''(k^*)) $]
+#eqn("8.16")[$ frac(d k_(t+1), d k_t)|_(SS) = frac(-s_w k^* f''(k^*), 1 + n - s_r f''(k^*)) $]
 
 #fig("8.2")[稳态资本存量]
 
-（局部）稳定性要求 $frac(d k_{t+1}, d k_t)|_{SS}$ 的绝对值小于 1：
+（局部）稳定性要求 $frac(d k_(t+1), d k_t)|_(SS)$ 的绝对值小于 1：
 
 $ frac(-s_w k^* f''(k^*), 1 + n - s_r f''(k^*)) < 1. $
 
@@ -116,9 +116,9 @@ $ frac(-s_w k^* f''(k^*), 1 + n - s_r f''(k^*)) < 1. $
 
 将 (8.17) 和 (8.19) 代入 (8.12)，得到
 
-#eqn("8.20")[$ k_{t+1} = frac(1 - alpha, 2 + rho) frac(1, 1 + n) k_t^alpha $]
+#eqn("8.20")[$ k_(t+1) = frac(1 - alpha, 2 + rho) frac(1, 1 + n) k_t^alpha $]
 
-这就是新的资本运动规律。按照惯例，将稳态定义为 $k_{t+1} = k_t = k^*$ 的情形。方程 (8.20) 隐含稳态由下式给出：
+这就是新的资本运动规律。按照惯例，将稳态定义为 $k_(t+1) = k_t = k^*$ 的情形。方程 (8.20) 隐含稳态由下式给出：
 
 #eqn("8.21")[$ k^* = [frac(1 - alpha, 2 + rho) frac(1, 1 + n)]^(1/(1 - alpha)) $]
 
@@ -130,7 +130,7 @@ $ frac(-s_w k^* f''(k^*), 1 + n - s_r f''(k^*)) < 1. $
 
 同样，这一稳态水平随 $rho$ 和 $n$ 的上升而下降。
 
-经济系统会到达稳态吗？局部稳定性要求 $frac(d k_{t+1}, d k_t)$ 在绝对值上小于 1，在本例中这意味着
+经济系统会到达稳态吗？局部稳定性要求 $frac(d k_(t+1), d k_t)$ 在绝对值上小于 1，在本例中这意味着
 
 #eqn("8.23")[$ (1 - alpha)/(alpha) (1)/(2 + rho) (1 + n) (k^*)^(alpha - 1) = alpha < 1, $]
 
@@ -200,7 +200,7 @@ $ (partial x_"SS")/(partial k_"SS") = 0. $
 
 ……当前美国的情形——安全利率预计将在很长一段时间内低于增长率——与其说是例外，不如说是历史上的常态。如果未来如同过去，这就意味着债务滚动，即发行债务而事后不增税，很可能是可行的。直白地说，公共债务可能没有财政成本。毫不奇怪，在 2020/2021 年间，为应对 Covid-19 疫情，许多国家的行为就好像它们可以通过发债获取无限的资源。如果动态无效率存在且预计将持续到未来，那么这就意味着那种做法是可行的。相反，如果经济是动态有效的，那么债务的增加将要求日后征收更多的税。第二个问题与泡沫的可能性有关，即没有内在价值的资产。通过套利，泡沫资产的价格必须遵循一个典型的定价方程
 
-#eqn("8.31")[$ (1 + r) P_t = P_{t+1} $]
+#eqn("8.31")[$ (1 + r) P_t = P_(t+1) $]
 
 这里为简化起见假定利率不变。该方程的解为
 
@@ -214,51 +214,51 @@ OLG 模型可以通过一个精巧的机制在连续时间中建模：一个不�
 
 我们同样假设效用函数为对数形式，这将使代数运算更为简便。在时刻 $t$，出生于时刻 $tau$ 的那一代的代表性个体最大化
 
-#eqn("8.33")[$ integral_t^infinity log(c_{s, tau}) e^(-(rho + p)(s - t)) dif s, $]
+#eqn("8.33")[$ integral_t^infinity log(c_(s, tau)) e^(-(rho + p)(s - t)) dif s, $]
 
 其约束为流量预算约束
 
-#eqn("8.34")[$ dot(a)_{t, tau} = (r_t + p) a_{t, tau} + y_{t, tau} - c_{t, tau}, $]
+#eqn("8.34")[$ dot(a)_(t, tau) = (r_t + p) a_(t, tau) + y_(t, tau) - c_(t, tau), $]
 
-其中 $a_{t, tau}$ 是个体持有的资产存量，$y_{t, tau}$ 是劳动收入。另一个约束是“无庞氏骗局条件”（no-Ponzi game condition），它要求如果个体在时刻 $s$ 仍然存活，则
+其中 $a_(t, tau)$ 是个体持有的资产存量，$y_(t, tau)$ 是劳动收入。另一个约束是“无庞氏骗局条件”（no-Ponzi game condition），它要求如果个体在时刻 $s$ 仍然存活，则
 
-#eqn("8.35")[$ lim_(s -> infinity) a_{s, tau} e^(-integral_t^s (r_v + p) dif v) >= 0. $]
+#eqn("8.35")[$ lim_(s -> infinity) a_(s, tau) e^(-integral_t^s (r_v + p) dif v) >= 0. $]
 
 如果我们将第一个约束向前积分（参见我们的数学附录！），并利用第二个约束，我们得到
 
-#eqn("8.36")[$ integral_t^infinity c_{s, tau} e^(-integral_t^s (r_v + p) dif v) dif s <= a_{t, tau} + h_{t, tau}, $]
+#eqn("8.36")[$ integral_t^infinity c_(s, tau) e^(-integral_t^s (r_v + p) dif v) dif s <= a_(t, tau) + h_(t, tau), $]
 
 其中
 
-#eqn("8.37")[$ h_{t, tau} = integral_t^infinity y_{s, tau} e^(-integral_t^s (r_v + p) dif v) dif s $]
+#eqn("8.37")[$ h_(t, tau) = integral_t^infinity y_(s, tau) e^(-integral_t^s (r_v + p) dif v) dif s $]
 
 可以被视为人力资本。因此，消费的现值不能超过可用资产，这一约束将始终以等式形式成立。在对数效用下，个体欧拉方程是我们熟悉的形式
 
-#eqn("8.38")[$ dot(c)_{s, tau} = (r_s - rho) c_{s, tau}, $]
+#eqn("8.38")[$ dot(c)_(s, tau) = (r_s - rho) c_(s, tau), $]
 
 将其向前积分可得
 
-#eqn("8.39")[$ c_{s, tau} = c_{t, tau} e^(integral_t^s (r_v - rho) dif v). $]
+#eqn("8.39")[$ c_(s, tau) = c_(t, tau) e^(integral_t^s (r_v - rho) dif v). $]
 
 将其代入现值预算约束，我们得到个体消费函数
 
-#eqn("8.40")[$ c_{t, tau} integral_t^infinity e^(-(rho + p)(s - t)) dif s = a_{t, tau} + h_{t, tau}, $]
+#eqn("8.40")[$ c_(t, tau) integral_t^infinity e^(-(rho + p)(s - t)) dif s = a_(t, tau) + h_(t, tau), $]
 
-#eqn("8.40")[$ c_{t, tau} = (rho + p)(a_{t, tau} + h_{t, tau}), $]
+#eqn("8.40")[$ c_(t, tau) = (rho + p)(a_(t, tau) + h_(t, tau)), $]
 
-即个体消费其可用资产的一个固定份额，这是对数效用下的标准结果。至此，我们完成了对每一代中代表性个体行为的描述。下一个任务是在各代（或各队列）之间进行加总。令 $N_{t, tau}$ 表示出生于 $tau$ 的队列在时刻 $t$ 的规模。用 $N_tau$ 表示时刻 $tau$ 存活人口的总规模，我们可以把出生于 $tau$ 的队列的初始规模（即在 $tau$ 时新来到世界的人数）写为 $n N_tau$。此外，出生于 $tau$ 的人在 $t >= tau$ 时仍然存活的概率为 $e^(-p(t - tau))$。由此可得
+即个体消费其可用资产的一个固定份额，这是对数效用下的标准结果。至此，我们完成了对每一代中代表性个体行为的描述。下一个任务是在各代（或各队列）之间进行加总。令 $N_(t, tau)$ 表示出生于 $tau$ 的队列在时刻 $t$ 的规模。用 $N_tau$ 表示时刻 $tau$ 存活人口的总规模，我们可以把出生于 $tau$ 的队列的初始规模（即在 $tau$ 时新来到世界的人数）写为 $n N_tau$。此外，出生于 $tau$ 的人在 $t >= tau$ 时仍然存活的概率为 $e^(-p(t - tau))$。由此可得
 
-#eqn("8.41")[$ N_{t, tau} = n N_tau e^(-p(t - tau)). $]
+#eqn("8.41")[$ N_(t, tau) = n N_tau e^(-p(t - tau)). $]
 
 现在考虑死亡和出生，我们可以把时刻 $t$ 存活的总人口规模写成过去某一时刻 $tau$ 存活人口规模的函数：$N_t = N_tau e^((n - p)(t - tau))$。由此可得
 
-#eqn("8.42")[$ (N_{t, tau})/(N_t) = n e^(-p(t - tau)) e^(-(n - p)(t - tau)) = n e^(-n(t - tau)). $]
+#eqn("8.42")[$ (N_(t, tau))/(N_t) = n e^(-p(t - tau)) e^(-(n - p)(t - tau)) = n e^(-n(t - tau)). $]
 
-我们得出结论：出生于 $tau$ 的队列在时刻 $t$ 的相对规模就是 $n e^(-n(t - tau))$。对任意变量 $x_{t, tau}$，定义人均（或平均）值 $x_t$ 为
+我们得出结论：出生于 $tau$ 的队列在时刻 $t$ 的相对规模就是 $n e^(-n(t - tau))$。对任意变量 $x_(t, tau)$，定义人均（或平均）值 $x_t$ 为
 
-#eqn("8.43")[$ x_t = integral_(-infinity)^t x_{t, tau} ((N_{t, tau})/(N_t)) dif tau $]
+#eqn("8.43")[$ x_t = integral_(-infinity)^t x_(t, tau) ((N_(t, tau))/(N_t)) dif tau $]
 
-#eqn("8.43")[$ x_t = integral_(-infinity)^t x_{t, tau} n e^(-n(t - tau)) dif tau. $]
+#eqn("8.43")[$ x_t = integral_(-infinity)^t x_(t, tau) n e^(-n(t - tau)) dif tau. $]
 
 将这一定义应用于式（8.40）中的个体消费，我们有
 
@@ -266,15 +266,15 @@ OLG 模型可以通过一个精巧的机制在连续时间中建模：一个不�
 
 即人均消费与人均资产成比例，其中
 
-#eqn("8.45")[$ a_t = integral_(-infinity)^t a_{t, tau} n e^(-n(t - tau)) dif tau $]
+#eqn("8.45")[$ a_t = integral_(-infinity)^t a_(t, tau) n e^(-n(t - tau)) dif tau $]
 
 以及
 
-#eqn("8.46")[$ h_t = integral_(-infinity)^t h_{t, tau} n e^(-n(t - tau)) dif tau $]
+#eqn("8.46")[$ h_t = integral_(-infinity)^t h_(t, tau) n e^(-n(t - tau)) dif tau $]
 
-分别是非人力财富和人力财富。下面分别考察二者，先看人力财富。利用式（8.37）中 $h_{t, tau}$ 的表达式，它可以写为
+分别是非人力财富和人力财富。下面分别考察二者，先看人力财富。利用式（8.37）中 $h_(t, tau)$ 的表达式，它可以写为
 
-#eqn("8.47")[$ h_t = integral_(-infinity)^t {integral_t^infinity y_{s, tau} e^(-integral_t^s (r_v + p) dif v) dif s} n e^(-n(t - tau)) dif tau. $]
+#eqn("8.47")[$ h_t = integral_(-infinity)^t {integral_t^infinity y_(s, tau) e^(-integral_t^s (r_v + p) dif v) dif s} n e^(-n(t - tau)) dif tau. $]
 
 现在，如果劳动收入对某一时刻 $s$ 所有存活的个体都相同，我们有
 
@@ -294,17 +294,17 @@ OLG 模型可以通过一个精巧的机制在连续时间中建模：一个不�
 
 这具有我们熟悉的、直观的资产定价解释。如果我们把人力资本视为一种资产，那么等式右边就是该资产的收益率，包括资本利得 $dot(h)_t$ 和“红利” $y_t$，二者都以资产价值 $h_t$ 的比例表示。它必须等于等式左边的个体折现率 $r_t + p$。接下来考察非人力财富的演化。对式（8.45）中的 $a_t$ 关于 $t$ 求导（再次使用莱布尼茨法则！），我们有
 
-#eqn("8.52")[$ dot(a)_t = n a_t + n integral_(-infinity)^t {-a_{t, tau} n e^(-n(t - tau)) + e^(-n(t - tau)) dot(a)_{t, tau}} dif tau, $]
+#eqn("8.52")[$ dot(a)_t = n a_t + n integral_(-infinity)^t {-a_(t, tau) n e^(-n(t - tau)) + e^(-n(t - tau)) dot(a)_(t, tau)} dif tau, $]
 
-#eqn("8.52")[$ dot(a)_t = n a_{t, 0} - n a_t + n integral_(-infinity)^t dot(a)_{t, tau} e^(-n(t - tau)) dif tau, $]
+#eqn("8.52")[$ dot(a)_t = n a_(t, 0) - n a_t + n integral_(-infinity)^t dot(a)_(t, tau) e^(-n(t - tau)) dif tau, $]
 
-由于 $a_{t, 0}$ 是出生时的非人力财富，对所有队列而言均为零，我们有
+由于 $a_(t, 0)$ 是出生时的非人力财富，对所有队列而言均为零，我们有
 
-#eqn("8.53")[$ dot(a)_t = -n a_t - n integral_(-infinity)^t dot(a)_{t, tau} e^(-n(t - tau)) dif tau, $]
+#eqn("8.53")[$ dot(a)_t = -n a_t - n integral_(-infinity)^t dot(a)_(t, tau) e^(-n(t - tau)) dif tau, $]
 
-#eqn("8.53")[$ dot(a)_t = -n a_t + integral_(-infinity)^t {(r_t + p) a_{t, tau} + y_t - c_{t, tau}} n e^(-n(t - tau)) dif tau, $]
+#eqn("8.53")[$ dot(a)_t = -n a_t + integral_(-infinity)^t {(r_t + p) a_(t, tau) + y_t - c_(t, tau)} n e^(-n(t - tau)) dif tau, $]
 
-#eqn("8.53")[$ dot(a)_t = -n a_t + (r_t + p) integral_(-infinity)^t a_{t, tau} n e^(-n(t - tau)) dif tau + y_t integral_(-infinity)^t n e^(-n(t - tau)) dif tau - integral_(-infinity)^t c_{t, tau} n e^(-n(t - tau)) dif tau, $]
+#eqn("8.53")[$ dot(a)_t = -n a_t + (r_t + p) integral_(-infinity)^t a_(t, tau) n e^(-n(t - tau)) dif tau + y_t integral_(-infinity)^t n e^(-n(t - tau)) dif tau - integral_(-infinity)^t c_(t, tau) n e^(-n(t - tau)) dif tau, $]
 
 #eqn("8.53")[$ dot(a)_t = [r_t - (n - p)] a_t + y_t - c_t. $]
 
@@ -360,7 +360,7 @@ OLG 模型可以通过一个精巧的机制在连续时间中建模：一个不�
 
 引入退休（即生命晚期一段没有收入的时期）在分析上颇为繁琐，但正如布兰查德（Blanchard，1985）所证明的，存在一种易于建模、具有相同内涵并产生相同效果的替代方案：假设只要个体存活，其劳动收入就会逐渐下降。我们来看一看。布兰查德（1985）假设每个个体一开始拥有一单位有效劳动，此后其可用劳动以速率 $gamma > 0$ 递减。在时刻 $t$，出生于 $tau$ 世代的人的劳动收入为 $w_t e^(-gamma (t - tau))$，其中 $w_t$ 是时刻 $t$ 每单位有效劳动的市场工资。由此，$tau$ 世代成员的个人人力财富为
 
-#eqn("8.62")[$ h_{t, tau} = integral_t^infinity w_s e^(-gamma (s - tau)) e^(-integral_t^s (r_v + p) dif v) dif s. $]
+#eqn("8.62")[$ h_(t, tau) = integral_t^infinity w_s e^(-gamma (s - tau)) e^(-integral_t^s (r_v + p) dif v) dif s. $]
 
 采用与基准模型相同的推导方法，我们得到一个修正的欧拉方程
 
@@ -380,7 +380,7 @@ OLG 模型可以通过一个精巧的机制在连续时间中建模：一个不�
 
 === 8.3.3　重温开放经济中的经常账户
 
-我们还可以把小型开放经济作为一个特例来重新考察。为此，让我们回到 $gamma = 0$ 的情形，并考虑当经济开放时会发生什么：此时资产不再是资本，而是一种支付固定世界利率 $r$ 的外国债券 $f_t$。同时，为简单起见，劳动收入现在是外生禀赋 $y_{t, tau} = y$，对所有时刻 $t$ 和所有世代 $tau$ 都成立。两个关键的微分方程现在变为
+我们还可以把小型开放经济作为一个特例来重新考察。为此，让我们回到 $gamma = 0$ 的情形，并考虑当经济开放时会发生什么：此时资产不再是资本，而是一种支付固定世界利率 $r$ 的外国债券 $f_t$。同时，为简单起见，劳动收入现在是外生禀赋 $y_(t, tau) = y$，对所有时刻 $t$ 和所有世代 $tau$ 都成立。两个关键的微分方程现在变为
 
 #eqn("8.66")[$ dot(c)_t = (r - rho) c_t - n(p + rho) f_t, quad dot(f)_t = [r - (n - p)] f_t + y - c_t, $]
 

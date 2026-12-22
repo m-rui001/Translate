@@ -1,8 +1,9 @@
 // 《临床前学生的微生物学、药理学与免疫学》中文译本
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 #show: book
 
-#cover-page()
+#b2cover-page()
 #title-page()
 #copyright-page()
 #toc-page()

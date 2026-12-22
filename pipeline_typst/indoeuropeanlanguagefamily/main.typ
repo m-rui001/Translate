@@ -1,11 +1,12 @@
 #import "template.typ": *
 #import "figures.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #show: book
 
 // 封面、扉页、版权页不编页码
 #set page(numbering: none, footer: none)
-#cover-page()
+#b2cover-page()
 #title-page()
 #copyright-page()
 

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "intosoilscience",
+  "title": "土壤科学导论（第二版）",
+  "subtitle": "",
+  "original_title": "Introduction to Soil Science, Second Edition",
+  "authors": [
+    "Amber Anderson",
+    "Rivka Fidel"
+  ],
+  "authors_zh": [
+    "安伯·安德森",
+    "瑞芙卡·菲德尔"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Iowa State University Digital Press",
+  "source_year": "2025",
+  "source_edition": "第二版",
+  "source_isbn": [],
+  "source_doi": "10.31274/isudp.2025.201",
+  "source_license": "CC BY 4.0",
+  "description": "本书是开放获取的土壤科学入门教材第二版，系统介绍土壤的功能、发育与分类、物理性质、地理与制图、水分、通气与氧化还原、化学与矿物学、管理、侵蚀、肥力、土壤生物与有机质，并附案例研究与采用反馈表。第二版新增土壤水分运移、土壤化学、盐渍化土壤等内容。",
+  "keywords": [
+    "土壤科学",
+    "土壤物理",
+    "土壤化学",
+    "土壤生物",
+    "土壤分类",
+    "土壤制图",
+    "土壤水分",
+    "土壤肥力",
+    "土壤侵蚀",
+    "湿地"
+  ],
+  "pages": 174,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/土壤科学导论(第二版)(坟头草译).pdf",
+  "cjk_chars": 81975,
+  "word_count": 86918
+}

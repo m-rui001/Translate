@@ -92,11 +92,11 @@
 
 将 (11.19) 两边同除以 $1 - e^{-r T}$，再同乘以 $r$，得到
 
-#eqn("11.20")[$ c^* = frac(r b_0 + r integral_0^T w_t e^{-r t} dif t, 1 - e^{-r T}) $]
+#eqn("11.20")[$ c^* = frac(r b_0 + r integral_0^T w_t e^(-r t) dif t, 1 - e^(-r T)) $]
 
 该式右端可以理解为行为人在 0 时刻的持久收入，也就是其最优消费量。那么此时的储蓄是多少？定义
 
-#eqn("11.21")[$ s_t = w_t + r b_t - c_t = r (b_t - frac(r integral_0^T w_t e^{-r t} dif t, 1 - e^{-r T})) + (w_t - frac(r b_0, 1 - e^{-r T})) $]
+#eqn("11.21")[$ s_t = w_t + r b_t - c_t = r (b_t - frac(r integral_0^T w_t e^(-r t) dif t, 1 - e^(-r T))) + (w_t - frac(r b_0, 1 - e^(-r T))) $]
 
 因此，当 a) 债券持有量相对于其持久水平较高，以及 b) 当前工资收入相对于其持久水平较高时，储蓄就高。反之，当当前收入低于持久收入时，储蓄可以为负。于是，个人利用储蓄和借贷来平滑消费路径。（我们之前在哪里见过这一点？）这正是弗里德曼（Friedman, 1957）的核心思想。在此之前，经济学家习惯于用一种经验法则来思考，即消费是当前可支配收入的线性函数。但如果你凭直觉想一想，事实果真如此吗？事实证明，数据同样否定了这种看法，而弗里德曼（Friedman, 1957）对此给出了解释。
 
@@ -104,7 +104,7 @@
 
 还要注意，若 $w_t = w$，则消费的表达式变为
 
-#eqn("11.22")[$ c^* = frac(r b_0 + r w integral_0^T e^{-r t} dif t, 1 - e^{-r T}) = frac(r b_0, 1 - e^{-r T}) + w $]
+#eqn("11.22")[$ c^* = frac(r b_0 + r w integral_0^T e^(-r t) dif t, 1 - e^(-r T)) = frac(r b_0, 1 - e^(-r T)) + w $]
 
 此外，若 $T -> infinity$，则上式变为
 
@@ -112,19 +112,19 @@
 
 它有清晰的解释：$r b_0 + w$ 是行为人能够永久（恒定）地消费下去的数量。那么债券持有量随时间的路径如何？继续考虑 $w$ 恒定但 $T$ 有限的情形。此时债券方程 (11.15) 变为
 
-#eqn("11.24")[$ b_t = frac((e^{r t} - 1), r) (w - c^*) + b_0 e^{r t} $]
+#eqn("11.24")[$ b_t = frac((e^(r t) - 1), r) (w - c^*) + b_0 e^(r t) $]
 
 将 (11.22) 代入其中，得到
 
-#eqn("11.25")[$ b_t = b_0 (frac(1 - e^{-r (T - t)}, 1 - e^{-r T}) - 1) < b_0 $]
+#eqn("11.25")[$ b_t = b_0 (frac(1 - e^(-r (T - t)), 1 - e^(-r T)) - 1) < b_0 $]
 
 注意到
 
-#eqn("11.26")[$ frac(dif b_t, dif t) = -r (frac(e^{-r (T - t)}, 1 - e^{-r T})) b_0 < 0 $]
+#eqn("11.26")[$ frac(dif b_t, dif t) = -r (frac(e^(-r (T - t)), 1 - e^(-r T))) b_0 < 0 $]
 
 #fig("11.1")[恒定收入下的债券持有量]
 
-#eqn("11.27")[$ frac(d^2 b_t, dif t^2) = -r^2 (frac(e^{-r (T - t)}, 1 - e^{-r T})) b_0 < 0 $]
+#eqn("11.27")[$ frac(d^2 b_t, dif t^2) = -r^2 (frac(e^(-r (T - t)), 1 - e^(-r T))) b_0 < 0 $]
 
 因此债券持有量不断下降，且以加速的速度下降，直到 $T$ 时刻被耗尽。图 11.1 展示了这一路径。
 
@@ -136,39 +136,39 @@
 
 于是，我们可以利用 (11.20) 来求出恒定消费是多少：
 
-#eqn("11.29")[$ c^* = frac(r b_0 + w^H r integral_0^{T'} e^{-r t} dif t + w^L r integral_{T'}^T e^{-r t} dif t, 1 - e^{-r T}) $]
+#eqn("11.29")[$ c^* = frac(r b_0 + w^H r integral_0^(T') e^(-r t) dif t + w^L r integral_(T')^T e^(-r t) dif t, 1 - e^(-r T)) $]
 
-#eqn("11.30")[$ c^* = frac(r b_0 + w^H (1 - e^{-r T'}) + w^L (e^{-r T'} - e^{-r T}), 1 - e^{-r T}) $]
+#eqn("11.30")[$ c^* = frac(r b_0 + w^H (1 - e^(-r T')) + w^L (e^(-r T') - e^(-r T)), 1 - e^(-r T)) $]
 
 对于 $t < T'$，储蓄由下式给出：
 
 $ s_t = w^H + r b_t - c_t $
 
-#eqn("11.31")[$ s_t = r (b_t - frac(b_0, 1 - e^{-r T})) + (w^H - frac(w^H (1 - e^{-r T'}) + w^L (e^{-r T'} - e^{-r T}), 1 - e^{-r T})) $]
+#eqn("11.31")[$ s_t = r (b_t - frac(b_0, 1 - e^(-r T))) + (w^H - frac(w^H (1 - e^(-r T')) + w^L (e^(-r T') - e^(-r T)), 1 - e^(-r T))) $]
 
 这条路径上的债券持有量是多少？此时债券方程 (11.15) 在 $t < T'$ 时变为
 
-#eqn("11.32")[$ b_t = b_0 (frac(1 - e^{-r (T - t)}, 1 - e^{-r T})) + frac((e^{r t} - 1), r) (w^H - frac(w^L (e^{-r T'} - e^{-r T}), 1 - e^{-r T})) $]
+#eqn("11.32")[$ b_t = b_0 (frac(1 - e^(-r (T - t)), 1 - e^(-r T))) + frac((e^(r t) - 1), r) (w^H - frac(w^L (e^(-r T') - e^(-r T)), 1 - e^(-r T))) $]
 
 注意到
 
-#eqn("11.33")[$ frac(dif b_t, dif t) = -r b_0 (frac(e^{-r T}, 1 - e^{-r T})) e^{r t} + (w^H - w^L) (frac(e^{-r T'} - e^{-r T}, 1 - e^{-r T})) e^{r t} $]
+#eqn("11.33")[$ frac(dif b_t, dif t) = -r b_0 (frac(e^(-r T), 1 - e^(-r T))) e^(r t) + (w^H - w^L) (frac(e^(-r T') - e^(-r T), 1 - e^(-r T))) e^(r t) $]
 
-#eqn("11.34")[$ frac(d^2 b_t, dif t^2) = -r b_0 (frac(e^{-r T}, 1 - e^{-r T})) r e^{r t} + (w^H - w^L) (frac(e^{-r T'} - e^{-r T}, 1 - e^{-r T})) r e^{r t} $]
+#eqn("11.34")[$ frac(d^2 b_t, dif t^2) = -r b_0 (frac(e^(-r T), 1 - e^(-r T))) r e^(r t) + (w^H - w^L) (frac(e^(-r T') - e^(-r T), 1 - e^(-r T))) r e^(r t) $]
 
 因此，若 $b_0$ 足够小，债券持有量在 $t < T'$ 时以递增的速度增加。将其代入 (11.31)，我们得到
 
-$ s_t = -(frac(e^{-r (T - t)}, 1 - e^{-r T})) (r b_0 + w^H) - w^H [1 - (frac(e^{-r T'} - e^{-r T}, 1 - e^{-r T})) (1 - e^{r t})] - w^L (frac(e^{-r T'} - e^{-r T}, 1 - e^{-r T})) e^{r t} $
+$ s_t = -(frac(e^(-r (T - t)), 1 - e^(-r T))) (r b_0 + w^H) - w^H [1 - (frac(e^(-r T') - e^(-r T), 1 - e^(-r T))) (1 - e^(r t))] - w^L (frac(e^(-r T') - e^(-r T), 1 - e^(-r T))) e^(r t) $
 
 因此，又一次地，当当前工资收入高于持久工资收入时，储蓄较高。化简后，最后一个表达式变为
 
-#eqn("11.35")[$ s_t = -r b_0 (frac(e^{-r T}, 1 - e^{-r T})) e^{r t} + (w^H - w^L) (frac(e^{-r T'} - e^{-r T}, 1 - e^{-r T})) e^{r t} $]
+#eqn("11.35")[$ s_t = -r b_0 (frac(e^(-r T), 1 - e^(-r T))) e^(r t) + (w^H - w^L) (frac(e^(-r T') - e^(-r T), 1 - e^(-r T))) e^(r t) $]
 
 注意到
 
-#eqn("11.36")[$ frac(dif s_t, dif t) = -r b_0 (frac(e^{-r T}, 1 - e^{-r T})) r e^{r t} + (w^H - w^L) (frac(e^{-r T'} - e^{-r T}, 1 - e^{-r T})) r e^{r t} $]
+#eqn("11.36")[$ frac(dif s_t, dif t) = -r b_0 (frac(e^(-r T), 1 - e^(-r T))) r e^(r t) + (w^H - w^L) (frac(e^(-r T') - e^(-r T), 1 - e^(-r T))) r e^(r t) $]
 
-#eqn("11.37")[$ frac(d^2 s_t, dif t^2) = -r b_0 (frac(e^{-r T}, 1 - e^{-r T})) r^2 e^{r t} + (w^H - w^L) (frac(e^{-r T'} - e^{-r T}, 1 - e^{-r T})) r^2 e^{r t} $]
+#eqn("11.37")[$ frac(d^2 s_t, dif t^2) = -r b_0 (frac(e^(-r T), 1 - e^(-r T))) r^2 e^(r t) + (w^H - w^L) (frac(e^(-r T') - e^(-r T), 1 - e^(-r T))) r^2 e^(r t) $]
 
 因此，若 $b_0$ 足够小，债券持有量会以加速的速度上升，直到 $T'$ 时刻。图 11.2 展示了这一路径。这就是消费平滑：由于当前工资高于未来工资，行为人最优地积累资产。
 

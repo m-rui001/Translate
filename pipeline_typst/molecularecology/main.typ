@@ -5,6 +5,7 @@
 
 #import "template.typ": *
 #import "figures.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set document(
   title: "分子生态学与进化：导论",
@@ -18,33 +19,7 @@
 #set heading(numbering: none)
 #show: book
 
-// ---------- 封面 ----------
-#page(numbering: none, margin: (x: 2.0cm, top: 2.2cm, bottom: 2.0cm))[
-  #v(1.1cm)
-  #align(center)[
-    #text(size: 10pt, fill: luma(110), tracking: 0.14em)[MOLECULAR ECOLOGY & EVOLUTION: AN INTRODUCTION]
-    #v(1.0cm)
-    #line(length: 52%, stroke: 1.2pt + c-accent)
-    #v(0.8cm)
-    #text(size: 34pt, weight: "bold", fill: c-accent)[分子生态学与进化]
-    #v(0.35cm)
-    #text(size: 22pt, weight: "bold", fill: luma(45))[导　论]
-    #v(0.55cm)
-    #text(size: 12.5pt, fill: luma(75))[为惠顿学院 BIO 317 课程设计]
-    #v(0.9cm)
-    #line(length: 52%, stroke: 0.6pt + luma(150))
-    #v(1.1cm)
-    #text(size: 15pt)[德鲁·达维纳克　著]
-    #v(0.25cm)
-    #text(size: 11pt, fill: luma(85))[Drew Davinack]
-    #v(0.45cm)
-    #text(size: 11pt, fill: luma(85))[惠顿学院 OpenPress　·　2024]
-    #v(2.0cm)
-    #text(size: 14pt)[坟头草　译]
-    #v(0.35cm)
-    #text(size: 9.5pt, fill: luma(110))[CC BY-NC 4.0　知识共享·署名—非商业性使用]
-  ]
-]
+#b2cover-page()
 
 // ---------- 版权页 ----------
 #page(numbering: none)[

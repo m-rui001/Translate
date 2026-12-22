@@ -1,7 +1,8 @@
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 #show: book
 
-#cover-page()
+#b2cover-page()
 #title-page()
 
 #set page(numbering: "i", header: none)

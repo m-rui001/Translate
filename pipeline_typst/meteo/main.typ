@@ -62,27 +62,7 @@
 #show table: set par(first-line-indent: 0em, justify: false)
 #show figure: set par(first-line-indent: 0em, justify: false)
 
-// ---------- 封面 ----------
-#page(numbering: none)[
-  #v(2.2cm)
-  #align(center)[
-    #text(size: 10pt, fill: luma(110), tracking: 0.25em)[BASIC NUMERICAL METHODS IN METEOROLOGY AND OCEANOGRAPHY]
-    #v(0.5cm)
-    #text(size: 26pt, weight: "bold", font: ("Times New Roman", "Noto Serif SC"))[气象与海洋学中的\ 基本数值方法]
-    #v(0.35cm)
-    #text(size: 11.5pt, fill: luma(70))[Kristofer Döös　Peter Lundberg　Aitor Aldama Campino]
-    #v(0.25cm)
-    #text(size: 10pt, fill: luma(100))[Stockholm University Press，2022（CC BY 4.0）]
-    #v(0.7cm)
-    #block(width: 55%)[
-      #line(length: 100%, stroke: 0.6pt + luma(160))
-    ]
-    #v(0.4cm)
-    #text(size: 13pt, font: ("Noto Serif SC",))[坟头草　译]
-    #v(0.2cm)
-    #text(size: 9.5pt, fill: luma(110))[据英文原版译出，全部插图、公式与习题均已保留]
-  ]
-]
+#b2cover-page()
 
 // ---------- 版权信息 ----------
 #page(header: none)[

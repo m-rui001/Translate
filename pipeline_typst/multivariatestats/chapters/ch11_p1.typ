@@ -70,7 +70,7 @@
 #ceq($ Sigma = Psi + Lambda Phi Lambda' => Sigma - Psi = Lambda Phi Lambda', $)
 其中 $Lambda Phi Lambda'$ 是半正定且秩为 $r$ 的矩阵，因为 $p times r$（$r <= p$）矩阵 $Lambda$ 满秩 $r$ 且 $Phi > O$（正定）。于是存在性问题也可陈述如下：给定 $p times p$ 实正定矩阵 $Sigma > O$，能否找到对角元为正的对角矩阵 $Psi$，使得 $Sigma - Psi$ 是指定秩 $r$ 的实半正定矩阵，并能够表示为某个 $p times r$、秩为 $r$（$r <= p$）的矩阵 $B$ 的 $B B'$？关于此存在性问题，现有结果大多可见 Anderson (2003) 以及 Anderson 与 Rubin (1956)。若一组参数存在且模型唯一确定，则称模型是识别的（identified），或称可识别的（identifiable）。因子分析背景下的识别或可识别性概念已由 Ihara 与 Kano (1995)、Wegge (1996)、Allman 等 (2009) 以及 Chen 等 (2020) 等研究过。
 
-假设 $Phi = I$ 将施加 $r(r + 1) / 2$ 个条件。然而 $r^2 = r(r+1)/2 + r(r-1)/2$。因此，在要求 $Phi = I$ 之后，还可施加 $r(r - 1) / 2$ 个附加条件。注意当 $Phi = I$ 时，$Lambda^* Phi Lambda^{*'} = Lambda^* Lambda^{*'} = Lambda A^(-1) A^{-1'} Lambda'$，若它等于假设 $Phi = I$ 时的 $Lambda Lambda'$，则意味着 $(A' A)^(-1) = I$ 或 $A' A = I$，即 $A$ 是正交规范矩阵。因此在条件 $Phi = I$ 下，任意 $r times r$ 矩阵 $A$ 变为正交规范矩阵。此时变换 $Y = Lambda A$ 是正交规范变换或坐标轴旋转。求解估计与假设检验问题需要如下具有 $r(r + 1) / 2$ 个不同元素的 $r times r$ 对称矩阵：
+假设 $Phi = I$ 将施加 $r(r + 1) / 2$ 个条件。然而 $r^2 = r(r+1)/2 + r(r-1)/2$。因此，在要求 $Phi = I$ 之后，还可施加 $r(r - 1) / 2$ 个附加条件。注意当 $Phi = I$ 时，$Lambda^* Phi Lambda^(*') = Lambda^* Lambda^(*') = Lambda A^(-1) A^(-1') Lambda'$，若它等于假设 $Phi = I$ 时的 $Lambda Lambda'$，则意味着 $(A' A)^(-1) = I$ 或 $A' A = I$，即 $A$ 是正交规范矩阵。因此在条件 $Phi = I$ 下，任意 $r times r$ 矩阵 $A$ 变为正交规范矩阵。此时变换 $Y = Lambda A$ 是正交规范变换或坐标轴旋转。求解估计与假设检验问题需要如下具有 $r(r + 1) / 2$ 个不同元素的 $r times r$ 对称矩阵：
 #eqn("11.3.5", $ Delta = Lambda' Psi^(-1) Lambda $)
 据此，可通过要求 $Delta$ 为对角元互异的对角矩阵，即 $Delta = "diag"(eta_1, dots, eta_r)$，$eta_j > 0$，$j = 1, dots, r$，来施加 $r(r - 1) / 2$ 个条件。这施加了 $r(r+1)/2 - r = r(r-1)/2$ 个条件。因此，为使模型可识别，或为使 $Lambda, Phi, Psi$ 中所有参数唯一确定，可施加条件 $Phi = I$，并要求 $Delta = Lambda' Psi^(-1) Lambda$ 为对角元为正的对角矩阵。这两个条件对模型给出 $r(r+1)/2 + r(r-1)/2 = r^2$ 个限制，模型便成为识别的。
 
@@ -94,8 +94,8 @@
 在心理测验情形中，或针对模型 (11.3.1)，当测验分数 $x_j$ 乘以标量 $c_j$ 时，因子载荷 $lambda_(j 1), dots, lambda_(j r)$、误差项 $e_j$ 和一般效应 $mu_j$ 都乘以 $c_j$，即 $c_j x_j = c_j mu_j + c_j (lambda_(j 1) f_1 + dots.c + lambda_(j r) f_r) + c_j e_j$。设 $"Cov"(X) = Sigma = (sigma_(i j))$，即 $"Cov"(x_i, x_j) = sigma_(i j)$，$X' = (x_1, dots, x_p)$，$D = "diag"(1 / sqrt(sigma_(11)), dots, 1 / sqrt(sigma_(p p)))$。考虑模型
 #eqn("11.3.6", $ D X = D M + D Lambda F + D cal(E) => "Cov"(D X) = D Sigma D = D Lambda Phi Lambda' D + D Psi D. $)
 若令 $X^* = D X$，$M^* = D M$，$Lambda^* = D Lambda$，$cal(E)^* = D cal(E)$，则得到如下模型及所得协方差矩阵：
-#eqn("11.3.7", $ X^* = M^* + Lambda^* F + cal(E)^* => Sigma^* = "Cov"(X^*) = Lambda^* "Cov"(F) Lambda^{*'} + Psi^* => D Sigma D = D Lambda Phi Lambda' D + D Psi D => R = Lambda^* Phi Lambda^{*'} + Psi^*, $)
-其中 $R = (r_(i j))$ 是 $X$ 的相关矩阵。值得注意的一点是，识别条件 $Phi = I$ 及 $Lambda^{*'} Psi^{*-1} Lambda^*$ 为对角矩阵变为如下：$Phi = I$ 且 $Lambda^{*'} Psi^{*-1} Lambda^* = Lambda' D D^(-1) Psi^(-1) D^(-1) D Lambda = Lambda' Psi^(-1) Lambda$ 为对角矩阵，即 $Lambda' Psi^(-1) Lambda$ 在模型的尺度变换下，或在 $X^* = D X$ 与 $Psi^* = D Psi D$ 下不变。
+#eqn("11.3.7", $ X^* = M^* + Lambda^* F + cal(E)^* => Sigma^* = "Cov"(X^*) = Lambda^* "Cov"(F) Lambda^(*') + Psi^* => D Sigma D = D Lambda Phi Lambda' D + D Psi D => R = Lambda^* Phi Lambda^(*') + Psi^*, $)
+其中 $R = (r_(i j))$ 是 $X$ 的相关矩阵。值得注意的一点是，识别条件 $Phi = I$ 及 $Lambda^(*') Psi^(*-1) Lambda^*$ 为对角矩阵变为如下：$Phi = I$ 且 $Lambda^(*') Psi^(*-1) Lambda^* = Lambda' D D^(-1) Psi^(-1) D^(-1) D Lambda = Lambda' Psi^(-1) Lambda$ 为对角矩阵，即 $Lambda' Psi^(-1) Lambda$ 在模型的尺度变换下，或在 $X^* = D X$ 与 $Psi^* = D Psi D$ 下不变。
 
 #heading(level: 2, outlined: true, bookmarked: true)[11.4　参数的极大似然估计]
 

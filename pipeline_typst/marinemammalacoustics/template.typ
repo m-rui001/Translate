@@ -13,73 +13,139 @@
 #let ink-soft = luma(95)
 #let rule-gray = luma(180)
 
-// 封面装饰：喧闹海洋中的鲸与声波（CeTZ 原创示意）
+// 封面装饰：喧闹海洋中的鲸与声波（CeTZ 手绘风格，平滑曲线）
 #let cover-art() = canvas({
   import draw: *
-  // 海水渐变层（横向条带）
-  for i in range(0, 14) {
-    let y0 = -2.2 + i * 0.32
-    rect((-3.2, y0), (3.2, y0 + 0.32), fill: rgb("#e6f4f7").darken(i * 1.8%), stroke: none)
+  let deep = rgb("#1b5f7c")
+  let deep2 = rgb("#154d65")
+  let wavecol = rgb("#2f8aa3")
+  let pale = rgb("#eaf4f7")
+  // 背景圆角卡片
+  rect((-3.55, -2.35), (3.55, 2.35), fill: pale, stroke: none, radius: 0.10)
+  // 底部柔和水层（平滑波带）
+  let band(base, amp, phase, col) = {
+    let pts = ()
+    for j in range(0, 61) {
+      let x = -3.48 + 6.96 * j / 60
+      let y = base + amp * calc.sin(x * 0.95 + phase) + 0.28 * amp * calc.sin(x * 2.1 + phase * 1.7)
+      pts.push((x, y))
+    }
+    pts.push((3.48, -2.28))
+    pts.push((-3.48, -2.28))
+    line(..pts, close: true, fill: col, stroke: none)
   }
-  // 海面波纹
+  band(-1.38, 0.20, 0.4, rgb("#dceef3"))
+  band(-1.86, 0.16, 2.0, rgb("#cfe6ed"))
+  // 海面波线
   for k in range(0, 3) {
-    let pts = range(0, 61).map(j => {
-      let x = -3.1 + j * 0.103
-      (x, 1.92 - k * 0.14 + 0.06 * calc.sin(j * 0.5 + k * 1.1) + 0.03 * calc.sin(j * 0.93))
-    })
-    line(..pts, stroke: (paint: rgb("#1f7a8c").transparentize(35% + k * 15%), thickness: 0.8pt))
+    let pts = ()
+    for j in range(0, 61) {
+      let x = -3.45 + 6.9 * j / 60
+      let y = 1.92 - k * 0.13 + 0.055 * calc.sin(x * 1.9 + k * 1.1) + 0.025 * calc.sin(x * 3.7 + k)
+      pts.push((x, y))
+    }
+    line(..pts, stroke: (paint: wavecol.transparentize(42% + k * 14%), thickness: 0.8pt))
   }
-  // 声波同心弧（鲸的声信号）
-  for k in range(0, 4) {
-    let r = 0.55 + k * 0.38
-    let a0 = -58deg
-    let a1 = 68deg
-    let pts = range(0, 25).map(j => {
-      let a = a0 + (a1 - a0) * j / 24
-      (-0.55 + r * calc.cos(a), 0.55 + r * calc.sin(a) * 0.72)
-    })
-    line(..pts, stroke: (paint: accent2.transparentize(20% + k * 14%), thickness: 0.9pt))
+  // 三次贝塞尔采样
+  let cubic-pts(segs, n: 14) = {
+    let pts = ()
+    for (p0, p1, p2, p3) in segs {
+      let start = if pts.len() == 0 { 0 } else { 1 }
+      for k in range(start, n + 1) {
+        let tt = k / n
+        let u = 1 - tt
+        pts.push((
+          u*u*u * p0.at(0) + 3*u*u*tt * p1.at(0) + 3*u*tt*tt * p2.at(0) + tt*tt*tt * p3.at(0),
+          u*u*u * p0.at(1) + 3*u*u*tt * p1.at(1) + 3*u*tt*tt * p2.at(1) + tt*tt*tt * p3.at(1),
+        ))
+      }
+    }
+    pts
   }
-  // 鲸鱼轮廓（座头鲸简化侧影）
-  let hull = (
-    (-2.45, 0.18), (-2.05, 0.55), (-1.45, 0.72), (-0.80, 0.64), (-0.25, 0.38),
-    (0.25, 0.28), (0.72, 0.34), (1.08, 0.50), (1.30, 0.66), (1.55, 0.52),
-    (1.38, 0.20), (1.10, -0.02), (0.55, -0.18), (0.10, -0.24), (-0.45, -0.36),
-    (-1.15, -0.48), (-1.80, -0.40), (-2.25, -0.18), (-2.45, 0.18)
-  )
-  line(..hull, close: true, fill: rgb("#2c6e8f").lighten(12%), stroke: (paint: accent, thickness: 1.0pt))
-  // 腹部（浅色）
-  let belly = (
-    (-2.20, -0.10), (-1.65, -0.34), (-1.05, -0.40), (-0.45, -0.30), (0.10, -0.16),
-    (0.55, -0.10), (0.10, -0.22), (-0.45, -0.34), (-1.15, -0.46), (-1.80, -0.38), (-2.20, -0.10)
-  )
-  line(..belly, close: true, fill: rgb("#cfe6ee"), stroke: none)
+  // 声波弧线（从鲸头向左前方扩散）
+  for k in range(0, 3) {
+    let r = 0.42 + k * 0.33
+    let pts = ()
+    for j in range(0, 25) {
+      let ang = (118 + 124 * j / 24) * 1deg
+      pts.push((-2.43 + r * calc.cos(ang), 0.02 + r * calc.sin(ang)))
+    }
+    line(..pts, stroke: (paint: wavecol.transparentize(30% + k * 18%), thickness: 1.05pt))
+  }
+  // 鲸身平滑轮廓（面向左）
+  let whale = cubic-pts((
+    ((-2.55, -0.02), (-2.52, 0.30), (-2.28, 0.60), (-1.78, 0.68)),
+    ((-1.78, 0.68), (-1.26, 0.77), (-0.68, 0.58), (-0.10, 0.44)),
+    ((-0.10, 0.44), (0.48, 0.30), (1.05, 0.22), (1.50, 0.30)),
+    ((1.50, 0.30), (1.80, 0.36), (2.12, 0.55), (2.42, 0.66)),
+    ((2.42, 0.66), (2.28, 0.40), (2.12, 0.20), (2.02, 0.02)),
+    ((2.02, 0.02), (2.22, -0.06), (2.42, -0.22), (2.52, -0.48)),
+    ((2.52, -0.48), (2.20, -0.34), (1.86, -0.20), (1.52, -0.12)),
+    ((1.52, -0.12), (1.12, -0.20), (0.62, -0.30), (0.02, -0.42)),
+    ((0.02, -0.42), (-0.58, -0.55), (-1.25, -0.64), (-1.85, -0.50)),
+    ((-1.85, -0.50), (-2.16, -0.43), (-2.38, -0.26), (-2.55, -0.02)),
+  ), n: 16)
+  line(..whale, close: true, fill: deep, stroke: (paint: deep2, thickness: 0.85pt))
+  // 浅色腹部
+  let belly = cubic-pts((
+    ((-2.46, -0.10), (-2.34, -0.30), (-2.05, -0.42), (-1.60, -0.45)),
+    ((-1.60, -0.45), (-1.00, -0.50), (-0.35, -0.46), (0.36, -0.34)),
+    ((0.36, -0.34), (0.75, -0.28), (1.10, -0.22), (1.42, -0.12)),
+    ((1.42, -0.12), (0.95, -0.24), (0.42, -0.34), (-0.10, -0.44)),
+    ((-0.10, -0.44), (-0.70, -0.56), (-1.35, -0.64), (-1.90, -0.48)),
+    ((-1.90, -0.48), (-2.20, -0.40), (-2.42, -0.26), (-2.46, -0.10)),
+  ), n: 14)
+  line(..belly, close: true, fill: rgb("#cfe7ee"), stroke: none)
   // 胸鳍
-  line((-1.15, -0.22), (-0.72, -0.62), (-0.48, -0.50), (-0.82, -0.26), close: true,
-       fill: rgb("#3d83a3"), stroke: (paint: accent, thickness: 0.8pt))
-  // 尾鳍
-  line((1.10, 0.10), (1.62, 0.40), (1.92, 0.52), (1.66, 0.22), (1.86, -0.06), (1.42, 0.02), close: true,
-       fill: rgb("#2c6e8f").lighten(8%), stroke: (paint: accent, thickness: 0.9pt))
-  // 眼与腹褶
-  circle((-2.00, 0.28), radius: 0.045, fill: accent)
+  let fin = cubic-pts((
+    ((-1.15, -0.30), (-1.30, -0.56), (-1.38, -0.86), (-1.16, -1.10)),
+    ((-1.16, -1.10), (-1.01, -0.79), (-0.86, -0.52), (-0.82, -0.27)),
+    ((-0.82, -0.27), (-0.93, -0.28), (-1.05, -0.29), (-1.15, -0.30)),
+  ), n: 12)
+  line(..fin, close: true, fill: rgb("#1b607b"), stroke: (paint: deep2, thickness: 0.7pt))
+  // 眼与嘴
+  circle((-2.12, 0.17), radius: 0.045, fill: deep2)
+  circle((-2.135, 0.185), radius: 0.013, fill: white)
+  let mouth = cubic-pts((((-2.52, -0.04), (-2.41, -0.05), (-2.29, -0.07), (-2.19, -0.09)),), n: 10)
+  line(..mouth, stroke: (paint: deep2, thickness: 0.65pt))
+  // 喉部腹褶
   for k in range(0, 4) {
-    bezier((-1.70 - k * 0.12, -0.24 + k * 0.03), (-1.35 - k * 0.12, -0.36 + k * 0.03),
-           (-1.05 - k * 0.12, -0.36 + k * 0.03), (-0.75 - k * 0.12, -0.28 + k * 0.03),
-           stroke: (paint: rgb("#7fb3c6"), thickness: 0.6pt))
+    let pleat = cubic-pts(((
+      (-2.28 + 0.02 * k, -0.12 - 0.028 * k),
+      (-2.02, -0.20 - 0.045 * k),
+      (-1.65, -0.28 - 0.035 * k),
+      (-1.30 + 0.04 * k, -0.35 + 0.01 * k),
+    ),), n: 8)
+    line(..pleat, stroke: (paint: rgb("#8ebdcd").transparentize(35%), thickness: 0.5pt))
   }
   // 气泡
-  let bubbles = ((-2.35, 1.25, 0.07), (-2.05, 1.60, 0.05), (-1.72, 1.32, 0.04), (-2.55, 0.95, 0.05), (-1.42, 1.70, 0.035), (-0.95, 1.35, 0.05))
+  let bubbles = (
+    (-2.78, 1.05, 0.070), (-2.45, 1.37, 0.052), (-2.10, 1.16, 0.045),
+    (-2.98, 0.72, 0.050), (-1.70, 1.47, 0.040), (-1.38, 1.22, 0.048),
+    (-0.92, 1.47, 0.035), (-2.62, 1.68, 0.038),
+  )
   for (bx, by, br) in bubbles {
-    circle((bx, by), radius: br, stroke: (paint: accent2.transparentize(35%), thickness: 0.6pt), fill: none)
+    circle((bx, by), radius: br, stroke: (paint: wavecol.transparentize(30%), thickness: 0.65pt), fill: rgb("#ffffff").transparentize(55%))
   }
-  // 远处船舶剪影（噪声源）
-  line((1.75, 1.90), (2.65, 1.90), (2.55, 1.78), (1.85, 1.78), close: true, fill: rgb("#8a4f2a").lighten(25%), stroke: none)
-  rect((2.02, 1.90), (2.38, 2.05), fill: rgb("#8a4f2a").lighten(20%), stroke: none)
-  rect((2.12, 2.05), (2.28, 2.16), fill: rgb("#8a4f2a").lighten(30%), stroke: none)
-  for k in range(0, 3) {
-    line((1.70 - k * 0.28, 1.86 - k * 0.10), (1.62 - k * 0.28, 1.86 - k * 0.10), stroke: (paint: rgb("#8a4f2a").transparentize(25% + k * 15%), thickness: 0.8pt))
+  // 远处的小船（噪声源，剪影）
+  let hull = cubic-pts((
+    ((2.05, 1.96), (2.18, 1.88), (2.72, 1.88), (2.88, 1.96)),
+    ((2.88, 1.96), (2.80, 1.86), (2.72, 1.82), (2.58, 1.81)),
+    ((2.58, 1.81), (2.32, 1.79), (2.14, 1.84), (2.05, 1.96)),
+  ), n: 10)
+  line(..hull, close: true, fill: rgb("#b67c55"), stroke: none)
+  rect((2.38, 1.94), (2.58, 2.02), fill: rgb("#c6936d"), stroke: none)
+  rect((2.43, 2.02), (2.50, 2.10), fill: rgb("#d3a580"), stroke: none)
+  // 船后淡淡的水波
+  for k in range(0, 2) {
+    let pts = ()
+    for j in range(0, 15) {
+      let x = 1.55 - k * 0.22 - j * 0.055
+      pts.push((x, 1.86 - k * 0.07 - 0.02 * calc.sin(j * 0.8)))
+    }
+    line(..pts, stroke: (paint: wavecol.transparentize(55% + k * 12%), thickness: 0.65pt))
   }
-}, length: 1.72cm)
+}, length: 2.0cm)
 
 #let cover-page() = {
   page(numbering: none, header: none, margin: (x: 2.0cm, y: 1.9cm))[

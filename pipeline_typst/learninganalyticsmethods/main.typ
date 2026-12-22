@@ -1,11 +1,12 @@
 #import "template.typ": *
 #import "figures.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #show: book
 
 // 封面与扉页不编页码
 #set page(numbering: none, footer: none)
-#cover-page()
+#b2cover-page()
 #title-page()
 
 // 前言部分：罗马数字页码

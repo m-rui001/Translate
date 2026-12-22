@@ -51,7 +51,7 @@
 
   set heading(numbering: none)
   set footnote(numbering: "1")
-  show footnote: set text(size: 8.4pt, font: "Noto Serif SC")
+  show footnote.entry: set text(size: 8.4pt, font: "Noto Serif SC")
   set figure.caption(separator: "　")
 
   // Heading styles: level 1 = Part / front matter, 2 = Chapter,

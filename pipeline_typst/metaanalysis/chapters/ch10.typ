@@ -106,10 +106,10 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 
 我们看到，与随机效应模型相比，该公式现在包含#strong[两个]异质性项。第一个是$ζ_((2)i j)$，它代表第 2 级的#strong[簇内]异质性（即簇$j$内的#strong[真实]效应大小遵循平均值为$κ_j$的分布）。另一个是$ζ_((3)j)$，第3级的#strong[簇间]异质性。因此，拟合三级荟萃分析模型不仅仅涉及一个异质性方差参数$τ^2$的估计。我们必须估计两个 $τ^2$ 值：一个用于级别 2，另一个用于级别 3。
 
-#strong[{metafor}] 包特别适合拟合元分析三层模型。它使用（受限的）最大似然程序来执行此操作。以前，我们主要使用 #strong[{meta}] 包的函数来运行荟萃分析。我们这样做是因为这个包的技术含量较低，因此更适合初学者。然而，正如我们在 第 8.3.3 节 中看到的那样，一旦数据准备正确，#strong[{metafor}] 包也相当容易使用。到底如何使用#strong[{metafor}]来拟合\_R\_中的三级模型将是下一节的主题#footnote[请注意，最新版本的#strong[{meta}]现在也允许实现三级元分析模型。在我们在第 4.2 节中介绍的所有元分析池函数中，现在有一个名为`cluster`的参数。该参数允许定义数据集中变量的名称，该数据集中包含每个效应大小所属的（第 3 级）簇。如果指定了`cluster`参数，则会自动拟合分层三层模型。例如，我们可以通过运行 `metagen(TE, seTE, cluster = InterventionType, data = ThirdWave)` 将荟萃分析从 第 4.2.1 节 转换为三层模型。尽管如此，学习如何使用 #strong[{meta}] 拟合三层模型还是很有意义的：首先因为 #strong[{meta}] 也在后台使用 #strong[{metafor}] 来拟合这些类型的模型，其次因为我们在本章中介绍的 `rma.mv` 函数非常通用。正如我们将在第 10.4 节中看到的那样，它的用途远不止“简单”的分层三层模型。]。
+#strong[{metafor}] 包特别适合拟合元分析三层模型。它使用（受限的）最大似然程序来执行此操作。以前，我们主要使用 #strong[{meta}] 包的函数来运行荟萃分析。我们这样做是因为这个包的技术含量较低，因此更适合初学者。然而，正如我们在 第 8.3.3 节 中看到的那样，一旦数据准备正确，#strong[{metafor}] 包也相当容易使用。到底如何使用#strong[{metafor}]来拟合#emph("R")中的三级模型将是下一节的主题#footnote[请注意，最新版本的#strong[{meta}]现在也允许实现三级元分析模型。在我们在第 4.2 节中介绍的所有元分析池函数中，现在有一个名为`cluster`的参数。该参数允许定义数据集中变量的名称，该数据集中包含每个效应大小所属的（第 3 级）簇。如果指定了`cluster`参数，则会自动拟合分层三层模型。例如，我们可以通过运行 `metagen(TE, seTE, cluster = InterventionType, data = ThirdWave)` 将荟萃分析从 第 4.2.1 节 转换为三层模型。尽管如此，学习如何使用 #strong[{meta}] 拟合三层模型还是很有意义的：首先因为 #strong[{meta}] 也在后台使用 #strong[{metafor}] 来拟合这些类型的模型，其次因为我们在本章中介绍的 `rma.mv` 函数非常通用。正如我们将在第 10.4 节中看到的那样，它的用途远不止“简单”的分层三层模型。]。
 
 
-== 10.2　在\_R\_ 中拟合三级荟萃分析模型 <multilevel-R>
+== 10.2　在#emph("R") 中拟合三级荟萃分析模型 <multilevel-R>
 
 如前所述，我们需要 #strong[{metafor}] 包来拟合三级荟萃分析模型。因此，我们需要首先从我们的库中加载它。
 
@@ -122,7 +122,7 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 
 `Chernobyl` 数据集是 #strong[{dmetar}] 包的一部分。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(Chernobyl)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。
 
-如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/Chernobyl.rda")[Internet]下载数据集作为\_.rda\_文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/Chernobyl.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 #r-code("# Load data set from 'dmetar'\nlibrary(dmetar)\ndata(\"Chernobyl\")")

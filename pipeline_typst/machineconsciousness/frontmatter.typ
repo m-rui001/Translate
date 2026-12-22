@@ -1,22 +1,7 @@
 // 前置部分：扉页、版权页、献词、题辞、致谢、目录、插图目录
 #import "template.typ": *
-#page(numbering: none)[
-  #set par(first-line-indent: 0pt)
-  #v(3.6cm)
-  #align(center)[
-    #text(font: ("Noto Sans SC", "Arial"), size: 30pt, weight: "bold", fill: rgb("#1a3c6e"))[人与机器意识]
-    #v(0.5cm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 15pt, fill: rgb("#444444"))[Human and Machine Consciousness]
-    #v(2.8cm)
-    #text(size: 14.5pt)[David Gamez 著]
-    #v(0.55cm)
-    #text(size: 13pt)[坟头草译]
-  ]
-  #v(1fr)
-  #align(center)[
-    #text(size: 9.5pt, fill: rgb("#666666"))[据 Open Book Publishers 2018 年版译出]
-  ]
-]
+#import "cover_b2.typ": b2cover-page
+#b2cover-page()
 
 #pagebreak()
 

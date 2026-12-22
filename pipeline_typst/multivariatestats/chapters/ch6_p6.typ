@@ -63,7 +63,7 @@
 #ceq($ epsilon' epsilon |_(beta = hat(beta)) = X' X - X' Z' (Z Z')^(-1) Z X = X' [I - Z' (Z Z')^(-1) Z] X, $)
 使得
 #eqn("6.10.5", $ s^2 = epsilon' epsilon |_(beta = hat(beta)) = X' [I - Z' (Z Z')^(-1) Z] X, $)
-其中 $I - Z' (Z Z')^{-1} Z$ 是幂等的，秩为 $(n - 1) - q$。注意到若 (i) 中 $beta_o = 0$ 而我们未消去 $beta_o$ 直接进行，则 $beta$ 的阶为 $(q + 1) times 1$，而 $I - Z' (Z Z')^{-1} Z$ 的秩为 $n - (q + 1) = n - 1 - q$；反之若 $beta_o != 0$ 且已从模型中消去 $beta_o$，则 $I - Z' (Z Z')^{-1} Z$ 的秩为 $(n - 1) - q$，保持不变，因为 $sum_(j = 1)^n (x_j - overline(x))^2 = X' [I - 1/n J J'] X$，$J' = (1, dots, 1)$，且 $I - 1/n J J'$ 的秩为 $n - 1$。
+其中 $I - Z' (Z Z')^(-1) Z$ 是幂等的，秩为 $(n - 1) - q$。注意到若 (i) 中 $beta_o = 0$ 而我们未消去 $beta_o$ 直接进行，则 $beta$ 的阶为 $(q + 1) times 1$，而 $I - Z' (Z Z')^(-1) Z$ 的秩为 $n - (q + 1) = n - 1 - q$；反之若 $beta_o != 0$ 且已从模型中消去 $beta_o$，则 $I - Z' (Z Z')^(-1) Z$ 的秩为 $(n - 1) - q$，保持不变，因为 $sum_(j = 1)^n (x_j - overline(x))^2 = X' [I - 1/n J J'] X$，$J' = (1, dots, 1)$，且 $I - 1/n J J'$ 的秩为 $n - 1$。
 
 为检验关于 $beta$ 的假设，需要关于 $epsilon_j$ 的某些分布假设。设 $epsilon_j ~ N_1 (0, sigma^2)$，$sigma^2 > 0$，$j = 1, dots, n$，相互独立分布。则 $x_j ~ N_1 (beta' Z_j, sigma^2)$，$j = 1, dots, n$ 相互独立分布，但不同分布，因为均值依赖于 $j$。在 $epsilon_j$ 的正态性假设下，容易看出 $beta$ 与 $sigma^2$ 的最小二乘估计与极大似然估计一致。还可以观察到 $sigma^2$ 由 $s/n$ 估计，其中 $n$ 为样本容量。此简单线性回归情形中，参数空间为 ${(beta, sigma^2) | sigma^2 > 0}$。因此在正态性假设下，似然函数 $L$ 的最大值由
 #ceq($ max L = (e^(-n/2) n^(n/2))/((2 pi)^(n/2) [s^2]^(n/2)) quad "(vi)" $)
@@ -74,7 +74,7 @@
 #eqn("6.10.6", $ = (X' [I - Z' (Z Z')^(-1) Z] X)/(X' [I - Z' (Z Z')^(-1) Z] X + X' Z' (Z Z')^(-1) Z X) = 1/(1 + u_1), $)
 其中
 #ceq($ u_1 = (X' Z' (Z Z')^(-1) Z X)/(X' [I - Z' (Z Z')^(-1) Z] X) = (s_o^2 - s^2)/(s^2), quad "(viii)" $)
-矩阵 $Z' (Z Z')^{-1} Z$ 与 $I - Z' (Z Z')^{-1} Z$ 均为幂等的、相互正交的，秩分别为 $q$ 与 $(n - 1) - q$。我们可以将 $s_o^2 - s^2$ 解释为由假设引起的平方和，$s^2$ 解释为残差部分。在正态性假设下，由 3.4.1 节讨论的二次型独立性可知 $s_o^2 - s^2$ 与 $s^2$ 独立分布；此外，它们作为秩为 $q$ 与 $(n - 1) - q$ 的幂等矩阵的二次型的表示意味着 $(s_o^2 - s^2)/sigma^2 ~ chi_q^2$ 且 $s^2/sigma^2 ~ chi_((n - 1) - q)^2$。相应地，在原假设下，
+矩阵 $Z' (Z Z')^(-1) Z$ 与 $I - Z' (Z Z')^(-1) Z$ 均为幂等的、相互正交的，秩分别为 $q$ 与 $(n - 1) - q$。我们可以将 $s_o^2 - s^2$ 解释为由假设引起的平方和，$s^2$ 解释为残差部分。在正态性假设下，由 3.4.1 节讨论的二次型独立性可知 $s_o^2 - s^2$ 与 $s^2$ 独立分布；此外，它们作为秩为 $q$ 与 $(n - 1) - q$ 的幂等矩阵的二次型的表示意味着 $(s_o^2 - s^2)/sigma^2 ~ chi_q^2$ 且 $s^2/sigma^2 ~ chi_((n - 1) - q)^2$。相应地，在原假设下，
 #eqn("6.10.7", $ u_2 = ((s_o^2 - s^2)/q)/(s^2/((n - 1) - q)) ~ F_(q, n - 1 - q), $)
 即自由度为 $q$ 与 $n - 1 - q$ 的 $F$ 统计量。因此，我们对 $lambda$ 的小值，或等价地对 $u_2$ 的大值或 $F_(q, n - 1 - q)$ 的大值拒绝 $H_o$。于是准则如下：
 #eqn("6.10.8", $ "拒绝" H_o "，若" u_2 "的观测值" >= F_(q, n - 1 - q, alpha), quad P r{F_(q, n - 1 - q) >= F_(q, n - 1 - q, alpha)} = alpha. $)
@@ -86,7 +86,7 @@
 #ceq($ EE[hat(beta)] = (Z Z')^(-1) Z EE(X) = (Z Z')^(-1) Z Z' beta = beta, quad EE[X] = Z' beta, $)
 并且
 #ceq($ "Cov"(hat(beta)) = (Z Z')^(-1) Z ["Cov"(X)] Z' (Z Z')^(-1) = (Z Z')^(-1) Z (sigma^2 I) Z' (Z Z')^(-1) = sigma^2 (Z Z')^(-1). $)
-在关于 $x_j$ 的正态性假设下，$hat(beta) ~ N_q (beta, sigma^2 (Z Z')^(-1))$。设 $(Z Z')^{-1}$ 的第 $(r, r)$ 个对角元为 $b_(r r)$，则参数向量 $beta$ 第 $r$ 个分量的估计 $hat(beta)_r$ 分布为 $hat(beta)_r ~ N_1 (beta_r, sigma^2 b_(r r))$，从而
+在关于 $x_j$ 的正态性假设下，$hat(beta) ~ N_q (beta, sigma^2 (Z Z')^(-1))$。设 $(Z Z')^(-1)$ 的第 $(r, r)$ 个对角元为 $b_(r r)$，则参数向量 $beta$ 第 $r$ 个分量的估计 $hat(beta)_r$ 分布为 $hat(beta)_r ~ N_1 (beta_r, sigma^2 b_(r r))$，从而
 #eqn("6.10.9", $ (hat(beta)_r - beta_r)/(hat(sigma) sqrt(b_(r r))) ~ t_(n - 1 - q), $)
 其中 $t_(n - 1 - q)$ 表示自由度为 $n - 1 - q$ 的 Student-$t$ 分布，$hat(sigma)^2 = s^2/(n - 1 - q)$ 是 $sigma^2$ 的无偏估计。将 $s^2$ 用 $epsilon' epsilon$ 表示，容易看出 $EE[s^2] = (n - 1 - q) sigma^2$，其中 $s^2$ 是整个参数空间中的最小二乘最小值。因此，可用 (6.10.9) 所指定的 Student-$t$ 统计量或其平方 $t_(n - 1 - q)^2$（它服从自由度为 1 与 $n - 1 - q$ 的 $F$ 分布，即 $t_(n - 1 - q)^2 ~ F_(1, n - 1 - q)$）检验关于 $beta_r$ 的假设并构造该参数的置信区间。
 

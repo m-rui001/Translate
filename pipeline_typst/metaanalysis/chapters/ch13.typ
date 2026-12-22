@@ -181,7 +181,7 @@ $hat(R)$ 值代表我们在讨论贝叶斯网络元分析 (Assessing Model Conve
 
 #fig-block((image("../figures/ch13_ch13-0091_0_ecdf_sep.png", width: 50%),), [图 13.4　后验分布的经验累积分布函数图])
 
-我们可以使用`ecdf`函数在\_R\_中定义一个ECDF，然后检查我们的池效应小于0.30的概率。代码如下所示：
+我们可以使用`ecdf`函数在#emph("R")中定义一个ECDF，然后检查我们的池效应小于0.30的概率。代码如下所示：
 
 #r-code("smd.ecdf <- ecdf(post.samples$smd)\nsmd.ecdf(0.3)")
 

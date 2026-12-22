@@ -46,8 +46,8 @@
   line((0, 0), Q, stroke: 1.1pt + acc2)
   line(P, S, stroke: 1.1pt + acc2)
   line(Q, S, stroke: 1.1pt + acc)
-  content((-0.62, 2.55), lab([$U = overline(O P)$]), anchor: "east", size: 7.4pt)
-  content((1.75, 1.02), lab([$V = overline(O Q)$]), size: 7.4pt)
+  content((-0.62, 2.55), anchor: "east", text(size: 7.4pt, {lab([$U = overline(O P)$])}))
+  content((1.75, 1.02), text(size: 7.4pt, {lab([$V = overline(O Q)$])}))
   // 顶点
   for (pt, name, pos) in ((P, [$P$], (-0.12, 0.25)), (Q, [$Q$], (0.05, -0.42)), (S, [$S$], (0.28, 0.12))) {
     circle(pt, radius: 0.06, fill: ink)
@@ -76,11 +76,11 @@
   line((0, 0), (0, 4.8), stroke: 0.7pt + soft, mark: (end: (symbol: ">", fill: soft)))
   for i in range(1, 5) {
     line((i, 0), (i, 0.10), stroke: 0.6pt + soft)
-    content((i, -0.32), lab[#i], size: 7pt)
+    content((i, -0.32), text(size: 7pt, {lab[#i]}))
   }
   for y in (1, 2, 3, 4) {
     line((0, y), (0.10, y), stroke: 0.6pt + soft)
-    content((-0.28, y), lab[#(y * 10)], size: 7pt)
+    content((-0.28, y), text(size: 7pt, {lab[#(y * 10)]}))
   }
   content((5.25, -0.35), lab([物品], size: 7pt), anchor: "west")
   content((-0.55, 4.55), lab([每周支出], size: 6.8pt), anchor: "east")
@@ -156,11 +156,11 @@
   content((-0.20, 2.45), lab([第二主成分], size: 6.6pt), anchor: "east")
   for x in (-0.9, 0.9, 1.8, 2.7, 3.6) {
     line((x, 0), (x, 0.09), stroke: 0.5pt + soft)
-    content((x, -0.35), lab[#x], size: 6pt)
+    content((x, -0.35), text(size: 6pt, {lab[#x]}))
   }
   for y in (-2, -1, 1, 2) {
     line((0, y), (0.09, y), stroke: 0.5pt + soft)
-    content((-0.25, y), lab[#y], size: 6pt)
+    content((-0.25, y), text(size: 6pt, {lab[#y]}))
   }
   let pts = (
     ("A_1", (-0.55, -0.75)), ("A_2", (0.35, 0.65)), ("A_3", (1.95, 2.15)),

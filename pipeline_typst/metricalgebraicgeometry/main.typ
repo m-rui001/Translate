@@ -5,6 +5,7 @@
 #import "style.typ": *
 #import "figures.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "cover_b2.typ": b2cover-page
 
 #set document(
   title: "度量代数几何",
@@ -13,48 +14,7 @@
 
 #show: book
 
-// ---------- 封面 ----------
-#page(numbering: none, margin: (x: 2cm, top: 2.2cm, bottom: 2cm))[
-  #v(1.4cm)
-  #align(center)[
-    #text(size: 9.5pt, fill: luma(110), tracking: 0.22em)[OBERWOLFACH SEMINARS　53]
-    #v(0.7cm)
-    #text(size: 11pt, fill: luma(90), font: "Times New Roman")[Metric Algebraic Geometry]
-    #v(0.25cm)
-    #text(size: 28pt, weight: "bold", font: ("Noto Sans SC", "Times New Roman"))[度量代数几何]
-    #v(0.55cm)
-    #line(length: 42%, stroke: 0.7pt + luma(150))
-    #v(0.45cm)
-    #text(size: 13.5pt, font: "Times New Roman")[Paul Breiding　·　Kathlén Kohn　·　Bernd Sturmfels]
-  ]
-  #v(0.9cm)
-  #align(center, canvas({
-    import draw: *
-    set-style(stroke: (thickness: 0.8pt))
-    // 抽象代数曲线与法向距离示意（封面装饰）
-    let curve = ((0.0, 0.15), (0.45, 0.68), (1.0, 0.82), (1.55, 0.42), (2.05, 0.36), (2.55, 0.72), (3.1, 0.52), (3.65, 0.05), (4.15, -0.28), (4.7, -0.12), (5.2, 0.18))
-    line(..curve, stroke: (paint: rgb("#1f4e79"), thickness: 1.4pt))
-    line(..curve.map(p => (p.at(0), p.at(1) - 0.14)), stroke: (paint: rgb("#c0392b"), thickness: 0.7pt, dash: "dashed"))
-    let pts = ((1.0, 0.82), (2.05, 0.36), (3.1, 0.52), (4.15, -0.28))
-    for p in pts {
-      let q = (p.at(0) + 0.3, p.at(1) + 0.42)
-      line(p, q, stroke: (paint: rgb("#0f6b5c"), thickness: 0.7pt))
-      circle(p, radius: 0.045, fill: rgb("#c0392b"), stroke: none)
-      circle(q, radius: 0.035, fill: rgb("#0f6b5c"), stroke: none)
-    }
-    circle((2.05, 0.36), radius: 0.12, stroke: (paint: rgb("#5a3e7a"), thickness: 0.7pt))
-  }))
-  #v(1.2cm)
-  #align(center)[
-    #text(size: 12pt)[坟头草　译]
-    #v(0.35cm)
-    #text(size: 9pt, fill: luma(105))[Birkhäuser　·　Oberwolfach Seminars 第 53 卷　·　2024]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.5pt, fill: luma(125))[
-    原著以 Creative Commons Attribution 4.0 International 许可发布；本译本供学习与研究使用。
-  ])
-]
+#b2cover-page()
 
 // ---------- 版权与许可 ----------
 #page(numbering: none)[

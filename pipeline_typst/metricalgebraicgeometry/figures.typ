@@ -48,7 +48,7 @@
   circle(pL, radius: 0.055, fill: _blue, stroke: none)
   content((0.73, 0.18), $r_1$, anchor: "south")
   content((1.55, 0.18), $r_2$, anchor: "south")
-  content((1.10, -0.19), $p_L$, stroke: none, fill: _blue)
+  content((1.10, -0.19), text(fill: _blue, $p_L$))
   // 切点
   let a1 = (0.57, 0.76)
   let a2 = (1.32, -0.71)
@@ -78,8 +78,8 @@
   // 两条长度为 a 的蓝色线段
   line((-1.25, 0), (0, 0.95), stroke: (paint: _blue, thickness: 1.0pt))
   line((1.25, 0), (0, 0.95), stroke: (paint: _blue, thickness: 1.0pt))
-  content((-0.58, 0.38), $a$, fill: _blue)
-  content((0.58, 0.38), $a$, fill: _blue)
+  content((-0.58, 0.38), text(fill: _blue, $a$))
+  content((0.58, 0.38), text(fill: _blue, $a$))
 })
 
 // ================= 第 4 章 =================
@@ -145,14 +145,14 @@
   line(..arc1, stroke: (paint: rgb("#e67e22"), thickness: 1.1pt))
   line((1.45, 1.03), (2.22, -1.02), stroke: (paint: _blue, thickness: 0.85pt))
   content((-1.42, 0.52), $X$, anchor: "east")
-  content((0.78, 0.88), [切平面], size: 8pt)
-  content((2.05, -1.28), $V$, anchor: "north", fill: _blue)
+  content((0.78, 0.88), text(size: 8pt, {[切平面]}))
+  content((2.05, -1.28), text(fill: _blue, $V$), anchor: "north")
   // 右侧对偶曲面 X^∨ 与蓝色直线
   let e2 = _ellipse-pts(4.1, -0.1, 1.2, 0.52)
   line(..e2, close: true, fill: rgb("#f4d03f").lighten(18%), stroke: (paint: rgb("#b7950b"), thickness: 0.7pt))
   line((2.55, 0.72), (5.48, -0.92), stroke: (paint: _blue, thickness: 0.85pt))
   content((5.38, 0.35), $X^∨$, anchor: "west")
-  content((5.05, -1.05), $V^∨$, anchor: "north", fill: _blue)
+  content((5.05, -1.05), text(fill: _blue, $V^∨$), anchor: "north")
   // 切线接触点
   circle((3.25, 0.21), radius: 0.055, fill: rgb("#e67e22"), stroke: none)
   circle((4.55, -0.35), radius: 0.055, fill: rgb("#e67e22"), stroke: none)
@@ -169,15 +169,15 @@
     fill: _purple.transparentize(75%), stroke: (paint: _purple, thickness: 0.65pt))
   let vp = (0.02, -0.55)
   circle(vp, radius: 0.06, fill: _blue, stroke: none)
-  content((0.16, -0.66), $v$, anchor: "north-west", fill: _blue)
+  content((0.16, -0.66), text(fill: _blue, $v$), anchor: "north-west")
   line(vp, (-1.12, 0.38), stroke: (paint: _red, thickness: 0.55pt))
   line(vp, (-1.62, -0.62), stroke: (paint: _red, thickness: 0.55pt))
   line(vp, (-2.65, 0.22), stroke: (paint: _red, thickness: 0.55pt))
   for p in ((-1.12, 0.38), (-1.62, -0.62), (-2.65, 0.22)) { circle(p, radius: 0.045, fill: _purple, stroke: none) }
-  content((-1.1, 0.55), $p_1$, size: 8pt, fill: _purple)
-  content((-1.72, -0.83), $p_2$, size: 8pt, fill: _purple)
+  content((-1.1, 0.55), text(size: 8pt, fill: _purple, {$p_1$}))
+  content((-1.72, -0.83), text(size: 8pt, fill: _purple, {$p_2$}))
   content((-3.45, 0.65), $X$, anchor: "east")
-  content((-0.58, 0.95), $H$, size: 8pt, fill: _purple)
+  content((-0.58, 0.95), text(size: 8pt, fill: _purple, {$H$}))
   // 右图：X^∨, H^∨, v^∨
   let e2 = _ellipse-pts(2.75, 0, 1.15, 0.52)
   line(..e2, close: true, fill: rgb("#f4d03f").lighten(15%), stroke: (paint: rgb("#b7950b"), thickness: 0.7pt))
@@ -185,15 +185,15 @@
     fill: _blue.transparentize(78%), stroke: (paint: _blue, thickness: 0.65pt))
   let vpv = (-0.62, 0.05)
   circle(vpv, radius: 0.06, fill: _red, stroke: none)
-  content((-0.78, 0.15), $v^∨$, anchor: "south-east", fill: _red)
+  content((-0.78, 0.15), text(fill: _red, $v^∨$), anchor: "south-east")
   line(vpv, (1.32, 0.25), stroke: (paint: _red, thickness: 0.55pt))
   line(vpv, (2.05, 0.25), stroke: (paint: _red, thickness: 0.55pt))
   line(vpv, (3.35, -0.2), stroke: (paint: _red, thickness: 0.55pt))
   for q in ((1.32, 0.25), (2.05, 0.25), (3.35, -0.2)) { circle(q, radius: 0.045, fill: _purple, stroke: none) }
-  content((1.28, 0.45), $q_1$, size: 8pt, fill: _purple)
-  content((2.06, 0.45), $q_2$, size: 8pt, fill: _purple)
+  content((1.28, 0.45), text(size: 8pt, fill: _purple, {$q_1$}))
+  content((2.06, 0.45), text(size: 8pt, fill: _purple, {$q_2$}))
   content((4.05, 0.62), $X^∨$, anchor: "west")
-  content((1.0, 0.84), $H^∨$, size: 8pt, fill: _blue)
+  content((1.0, 0.84), text(size: 8pt, fill: _blue, {$H^∨$}))
 })
 
 // ================= 第 5 章 =================
@@ -258,7 +258,7 @@
   line(..cpts, close: true, stroke: (paint: luma(60), thickness: 0.65pt, dash: "dashed"))
   // 圆心（焦点）
   circle((0, -0.35), radius: 0.07, fill: luma(120), stroke: none)
-  content((0.18, -0.55), [曲率中心], size: 8.2pt, anchor: "west", fill: luma(60))
+  content((0.18, -0.55), anchor: "west", text(size: 8.2pt, fill: luma(60), {[曲率中心]}))
   // 绿色曲线（圆弧的上方一段）
   let arc = range(25).map(i => {
     let t = (100 + i * 3.2) * 1deg
@@ -272,14 +272,14 @@
   // 单位法向量 N(x)（红色，指向曲率中心）
   let nx = (-0.22, -0.55)
   line(px, (px.at(0) + nx.at(0), px.at(1) + nx.at(1)), stroke: (paint: _red, thickness: 1.1pt), mark: (end: "stealth", scale: 0.65))
-  content((px.at(0) - 0.42, px.at(1) - 0.55), $N(x)$, size: 9pt, fill: _red, anchor: "east")
+  content((px.at(0) - 0.42, px.at(1) - 0.55), anchor: "east", text(size: 9pt, fill: _red, {$N(x)$}))
   // 切向量 T(x)（黄色）
   line(px, (px.at(0) + 0.72, px.at(1) - 0.05), stroke: (paint: _yellow.darken(15%), thickness: 1.1pt), mark: (end: "stealth", scale: 0.65))
-  content((px.at(0) + 0.55, px.at(1) - 0.25), $T(x)$, size: 9pt, fill: _yellow.darken(25%), anchor: "north")
+  content((px.at(0) + 0.55, px.at(1) - 0.25), anchor: "north", text(size: 9pt, fill: _yellow.darken(25%), {$T(x)$}))
   // 变化后的法向量 Ndot(x)（红色，略向反切线方向倾斜）
   let nd = (0.10, -0.62)
   line(px, (px.at(0) + nd.at(0), px.at(1) + nd.at(1)), stroke: (paint: _red, thickness: 0.85pt, dash: "dotted"), mark: (end: "stealth", scale: 0.55))
-  content((px.at(0) + 0.28, px.at(1) - 0.60), $dot(N)(x)$, size: 9pt, fill: _red, anchor: "north")
+  content((px.at(0) + 0.28, px.at(1) - 0.60), anchor: "north", text(size: 9pt, fill: _red, {$dot(N)(x)$}))
 })
 
 // ================= 第 10 章 =================
@@ -320,9 +320,9 @@
       }
     }
   }
-  content((-1.9, 1.55), [输入层], size: 8.2pt)
-  content((0, 1.05), [隐藏层], size: 8.2pt)
-  content((1.9, 1.35), [输出层], size: 8.2pt)
+  content((-1.9, 1.55), text(size: 8.2pt, {[输入层]}))
+  content((0, 1.05), text(size: 8.2pt, {[隐藏层]}))
+  content((1.9, 1.35), text(size: 8.2pt, {[输出层]}))
 })
 
 // 图 10.1：两层全连接神经网络
@@ -346,21 +346,21 @@
   line(root, left); line(root, right)
   line(left, ll); line(left, lr)
   line(right, rl); line(right, rr)
-  content((root.at(0), root.at(1) + 0.2), $s$, size: 9pt)
-  content((-1.35, 0.35), $s$, size: 9pt)
-  content((-1.35, -0.38), $1 - s$, size: 9pt)
-  content((0.28, 1.02), $s$, size: 9pt)
-  content((0.28, 0.57), $1 - s$, size: 9pt)
-  content((0.28, -0.57), $s$, size: 9pt)
-  content((0.28, -1.02), $1 - s$, size: 9pt)
+  content((root.at(0), root.at(1) + 0.2), text(size: 9pt, {$s$}))
+  content((-1.35, 0.35), text(size: 9pt, {$s$}))
+  content((-1.35, -0.38), text(size: 9pt, {$1 - s$}))
+  content((0.28, 1.02), text(size: 9pt, {$s$}))
+  content((0.28, 0.57), text(size: 9pt, {$1 - s$}))
+  content((0.28, -0.57), text(size: 9pt, {$s$}))
+  content((0.28, -1.02), text(size: 9pt, {$1 - s$}))
   for (p, y, lab) in ((ll, 1.25, $p_0$), (lr, 0.35, $p_1$), (rl, -0.35, $p_1$), (rr, -1.25, $p_2$)) {
     circle(p, radius: 0.045, fill: _ink, stroke: none)
-    content((p.at(0) + 0.2, y), lab, size: 9pt, anchor: "west")
+    content((p.at(0) + 0.2, y), anchor: "west", text(size: 9pt, {lab}))
   }
-  content((1.85, 1.25), [两次正面], size: 8pt, anchor: "west")
-  content((1.85, 0.35), [一正一反], size: 8pt, anchor: "west")
-  content((1.85, -0.35), [一反一正], size: 8pt, anchor: "west")
-  content((1.85, -1.25), [两次反面], size: 8pt, anchor: "west")
+  content((1.85, 1.25), anchor: "west", text(size: 8pt, {[两次正面]}))
+  content((1.85, 0.35), anchor: "west", text(size: 8pt, {[一正一反]}))
+  content((1.85, -0.35), anchor: "west", text(size: 8pt, {[一反一正]}))
+  content((1.85, -1.25), anchor: "west", text(size: 8pt, {[两次反面]}))
 })
 
 // ================= 第 12 章 =================
@@ -381,7 +381,7 @@
     for j in range(2) {
       let x = gx + (j + 0.5) * s
       let y = gy + (0.5 - i) * s
-      content((x, y), vals.at(2 * i + j), size: 10pt)
+      content((x, y), text(size: 10pt, {vals.at(2 * i + j)}))
     }
   }
   // 右侧张量 B：前后两个 2×2 面
@@ -400,7 +400,7 @@
   let vals2 = ("5", "6", "7", "8")
   for i in range(2) {
     for j in range(2) {
-      content((bx + (j + 0.5) * s2, by + (0.5 - i) * s2), vals2.at(2 * i + j), size: 10pt)
+      content((bx + (j + 0.5) * s2, by + (0.5 - i) * s2), text(size: 10pt, {vals2.at(2 * i + j)}))
     }
   }
   // 前面（k = 1）
@@ -409,7 +409,7 @@
   line((ox, oy), (ox + 2 * s2, oy), dash: "dotted")
   for i in range(2) {
     for j in range(2) {
-      content((ox + (j + 0.5) * s2, oy + (0.5 - i) * s2), vals.at(2 * i + j), size: 10pt)
+      content((ox + (j + 0.5) * s2, oy + (0.5 - i) * s2), text(size: 10pt, {vals.at(2 * i + j)}))
     }
   }
   // 连接前后面的虚线棱
@@ -429,18 +429,18 @@
   let p3 = (-0.25, 0.75)
   // 像平面 H（竖直线段）
   line((-1.65, -0.05), (-1.65, 1.05), stroke: (paint: _blue, thickness: 0.8pt))
-  content((-1.78, 1.05), $H$, anchor: "east", fill: _blue)
+  content((-1.78, 1.05), text(fill: _blue, $H$), anchor: "east")
   line(c, p3, stroke: (paint: _ink, thickness: 0.65pt))
   let pimg = (c.at(0) + (p3.at(0) - c.at(0)) * 0.52, c.at(1) + (p3.at(1) - c.at(1)) * 0.52)
   circle(pimg, radius: 0.055, fill: _red, stroke: none)
-  content((pimg.at(0) - 0.15, pimg.at(1) - 0.18), $C(x)$, anchor: "east", fill: _red, size: 8.5pt)
+  content((pimg.at(0) - 0.15, pimg.at(1) - 0.18), anchor: "east", text(size: 8.5pt, fill: _red, {$C(x)$}))
   circle(p3, radius: 0.055, fill: _ink, stroke: none)
-  content((p3.at(0) + 0.15, p3.at(1) + 0.04), $x = (x, y, z)$, anchor: "west", size: 8.5pt)
+  content((p3.at(0) + 0.15, p3.at(1) + 0.04), anchor: "west", text(size: 8.5pt, {$x = (x, y, z)$}))
   circle(c, radius: 0.055, fill: _ink, stroke: none)
   content((c.at(0) + 0.1, c.at(1) + 0.02), $c$, anchor: "west")
   line((-2.0, -0.95), (-0.6, -0.95), stroke: (paint: luma(120), thickness: 0.5pt, dash: "dashed"))
-  content((-0.55, -0.95), $(0, 0, 1)$, anchor: "west", size: 8pt, fill: luma(80))
-  content((-1.65, -1.35), [标准位置], size: 8.5pt)
+  content((-0.55, -0.95), anchor: "west", text(size: 8pt, fill: luma(80), {$(0, 0, 1)$}))
+  content((-1.65, -1.35), text(size: 8.5pt, {[标准位置]}))
   // 右图：任意标定相机
   let c2 = (1.0, -0.95)
   let p32 = (3.1, 0.78)
@@ -449,19 +449,19 @@
   let q3 = (1.3, 0.72)
   let q4 = (1.9, 1.82)
   line(q1, q2, q3, q4, close: true, fill: _blue.transparentize(82%), stroke: (paint: _blue, thickness: 0.7pt))
-  content((2.45, 1.42), $H$, anchor: "west", fill: _blue)
+  content((2.45, 1.42), text(fill: _blue, $H$), anchor: "west")
   line(c2, p32, stroke: (paint: _ink, thickness: 0.65pt))
   let pimg2 = (1.78, 0.23)
   circle(pimg2, radius: 0.055, fill: _red, stroke: none)
-  content((1.6, 0.35), $C(x)$, anchor: "south-east", fill: _red, size: 8.5pt)
+  content((1.6, 0.35), anchor: "south-east", text(size: 8.5pt, fill: _red, {$C(x)$}))
   circle(p32, radius: 0.055, fill: _ink, stroke: none)
   content((p32.at(0) + 0.12, p32.at(1) + 0.05), $x$, anchor: "west")
   circle(c2, radius: 0.055, fill: _ink, stroke: none)
   content((c2.at(0) - 0.12, c2.at(1) + 0.02), $c$, anchor: "east")
   // 旋转平移箭头
   line((0.35, -0.25), (0.85, 0.15), stroke: (paint: _green, thickness: 0.7pt), mark: (end: "stealth", scale: 0.55))
-  content((0.15, 0.0), $R, t$, size: 8.5pt, fill: _green)
-  content((1.9, -1.35), [任意位置（旋转与平移）], size: 8.5pt)
+  content((0.15, 0.0), text(size: 8.5pt, fill: _green, {$R, t$}))
+  content((1.9, -1.35), text(size: 8.5pt, {[任意位置（旋转与平移）]}))
 })
 
 // 图 13.2：两个相机中心在对方图像中的像（对极点）
@@ -471,11 +471,11 @@
   // 左像平面
   line((-2.2, 0.8), (-0.85, 0.62), (-0.7, -0.72), (-2.05, -0.5), close: true,
     fill: luma(235), stroke: (paint: _ink, thickness: 0.65pt))
-  content((-1.9, 1.0), [图像平面 1], size: 8pt)
+  content((-1.9, 1.0), text(size: 8pt, {[图像平面 1]}))
   // 右像平面
   line((0.8, 0.78), (2.15, 0.92), (2.28, -0.55), (0.95, -0.72), close: true,
     fill: luma(235), stroke: (paint: _ink, thickness: 0.65pt))
-  content((1.25, 1.1), [图像平面 2], size: 8pt)
+  content((1.25, 1.1), text(size: 8pt, {[图像平面 2]}))
   // 相机中心与基线
   let c1 = (-1.6, -1.25)
   let c2 = (1.75, -1.25)
@@ -489,15 +489,15 @@
   let e2 = (1.42, 0.08)
   circle(e1, radius: 0.06, fill: _red, stroke: none)
   circle(e2, radius: 0.06, fill: _red, stroke: none)
-  content((e1.at(0) + 0.15, e1.at(1) + 0.15), $e_1$, fill: _red, size: 9pt)
-  content((e2.at(0) - 0.15, e2.at(1) + 0.15), $e_2$, fill: _red, size: 9pt, anchor: "east")
+  content((e1.at(0) + 0.15, e1.at(1) + 0.15), text(size: 9pt, fill: _red, {$e_1$}))
+  content((e2.at(0) - 0.15, e2.at(1) + 0.15), anchor: "east", text(size: 9pt, fill: _red, {$e_2$}))
   // 由 c2 透过左图像点到 c1 的投影线，以及反向
   line(c2, e1, stroke: (paint: _red, thickness: 0.5pt))
   line(c1, e2, stroke: (paint: _red, thickness: 0.5pt))
   // 空间点与两条投影线
   let xpt = (0.0, 1.35)
   circle(xpt, radius: 0.055, fill: _ink, stroke: none)
-  content((xpt.at(0), xpt.at(1) + 0.12), $x$, size: 9pt)
+  content((xpt.at(0), xpt.at(1) + 0.12), text(size: 9pt, {$x$}))
   line(c1, xpt, stroke: (paint: luma(80), thickness: 0.55pt))
   line(c2, xpt, stroke: (paint: luma(80), thickness: 0.55pt))
 })

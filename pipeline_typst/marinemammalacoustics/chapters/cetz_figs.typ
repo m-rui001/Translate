@@ -23,12 +23,12 @@
       circle((x + disp, yy), radius: 0.055, fill: sea.darken(15%), stroke: none)
     }
   }
-  content((0.3, 6.55), align(left)[水粒子分布], size: 8.5pt, fill: soft)
+  content((0.3, 6.55), text(size: 8.5pt, fill: soft, {align(left)[水粒子分布]}))
   // 标注压缩与稀疏区
   line((2.75, 4.62), (2.75, 5.00), stroke: (paint: acc, thickness: 0.7pt), mark: (end: (symbol: ">", fill: acc)))
-  content((1.85, 4.35), align(center)[压缩区（声压高）], size: 8pt, fill: acc)
+  content((1.85, 4.35), text(size: 8pt, fill: acc, {align(center)[压缩区（声压高）]}))
   line((4.45, 4.62), (4.45, 5.00), stroke: (paint: sea, thickness: 0.7pt), mark: (end: (symbol: ">", fill: sea)))
-  content((5.65, 4.35), align(center)[稀疏区（声压低）], size: 8pt, fill: sea)
+  content((5.65, 4.35), text(size: 8pt, fill: sea, {align(center)[稀疏区（声压低）]}))
   // 下：压力波形
   let pts = range(0, 121).map(j => {
     let x = 0.7 + j * 0.118
@@ -38,17 +38,17 @@
   // 坐标轴
   line((0.7, 2.35), (14.6, 2.35), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
   line((0.7, 0.95), (0.7, 3.75), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
-  content((14.3, 1.95), $x$, size: 9pt)
-  content((1.15, 3.65), $p$, size: 9pt)
+  content((14.3, 1.95), text(size: 9pt, {$x$}))
+  content((1.15, 3.65), text(size: 9pt, {$p$}))
   // 波峰/波谷参考线
   line((2.35, 0.95), (2.35, 3.35), stroke: (paint: luma(150), thickness: 0.6pt, dash: "dashed"))
   line((4.00, 0.95), (4.00, 3.35), stroke: (paint: luma(150), thickness: 0.6pt, dash: "dashed"))
-  content((2.35, 0.72), align(center)[高压], size: 8pt)
-  content((4.00, 0.72), align(center)[低压], size: 8pt)
+  content((2.35, 0.72), text(size: 8pt, {align(center)[高压]}))
+  content((4.00, 0.72), text(size: 8pt, {align(center)[低压]}))
   // 波长标注
   line((5.60, 3.62), (8.90, 3.62), stroke: 0.7pt + ink, mark: (both: (symbol: ">", fill: ink)))
-  content((7.25, 3.92), align(center)[波长 $lambda$], size: 8.5pt)
-  content((11.2, 0.55), align(center)[压力波随距离交替起伏；\ 一个完整周期对应一个波长], size: 8pt, fill: soft)
+  content((7.25, 3.92), text(size: 8.5pt, {align(center)[波长 $lambda$]}))
+  content((11.2, 0.55), text(size: 8pt, fill: soft, {align(center)[压力波随距离交替起伏；\ 一个完整周期对应一个波长]}))
 })
 
 // ---------- 图 1.2：Pekeris 波导示意 ----------
@@ -68,21 +68,21 @@
   line((0.6, -0.95), (0.6, 5.65), stroke: 0.7pt + luma(110))
   line((11.4, -0.95), (11.4, 5.65), stroke: 0.7pt + luma(110))
   // 密度/声速标注
-  content((6.0, 4.75), align(center)[海水：$c = 1500 "m/s"$，$rho = 1000 "kg/m"^3$], size: 8.5pt, fill: sea.darken(35%))
-  content((6.0, 0.55), align(center)[海底：$c = 2000 "m/s"$，$rho = 1000 "kg/m"^3$], size: 8.5pt, fill: luma(55))
-  content((6.0, 6.15), align(center)[海面（声压释放边界）], size: 8pt, fill: soft)
+  content((6.0, 4.75), text(size: 8.5pt, fill: sea.darken(35%), {align(center)[海水：$c = 1500 "m/s"$，$rho = 1000 "kg/m"^3$]}))
+  content((6.0, 0.55), text(size: 8.5pt, fill: luma(55), {align(center)[海底：$c = 2000 "m/s"$，$rho = 1000 "kg/m"^3$]}))
+  content((6.0, 6.15), text(size: 8pt, fill: soft, {align(center)[海面（声压释放边界）]}))
   // 深度标注
   line((10.75, 1.15), (10.75, 5.65), stroke: 0.7pt + luma(90), mark: (both: (symbol: ">", fill: luma(90))))
-  content((11.05, 3.40), align(left)[$100 "m"$], size: 8.5pt)
+  content((11.05, 3.40), text(size: 8.5pt, {align(left)[$100 "m"$]}))
   // 声源与接收器
   let src = (2.2, 3.95)
   let rec = (8.9, 2.85)
   circle(src, radius: 0.12, fill: acc, stroke: none)
-  content((1.75, 4.25), align(center)[声源], size: 8.5pt, fill: acc)
+  content((1.75, 4.25), text(size: 8.5pt, fill: acc, {align(center)[声源]}))
   // 接收器（倒三角）
   line((rec.at(0) - 0.17, rec.at(1) + 0.17), (rec.at(0) + 0.17, rec.at(1) + 0.17), (rec.at(0), rec.at(1) - 0.16), close: true,
        fill: sea.darken(30%), stroke: none)
-  content((8.9, 3.18), align(center)[接收器], size: 8.5pt, fill: sea.darken(35%))
+  content((8.9, 3.18), text(size: 8.5pt, fill: sea.darken(35%), {align(center)[接收器]}))
   // 声线：直达、海面反射、海底反射、透射入海底
   line(src, rec, stroke: (paint: acc, thickness: 0.9pt))
   let hit-s = (4.65, 5.65)
@@ -94,7 +94,7 @@
   line(hit-b, rec, stroke: (paint: rgb("#5c7a2b"), thickness: 0.9pt))
   line(src, (3.45, 1.15), stroke: (paint: rgb("#8a6b2e"), thickness: 0.8pt, dash: "dashed"))
   line((3.45, 1.15), (4.35, -0.45), stroke: (paint: rgb("#8a6b2e"), thickness: 0.8pt, dash: "dashed"))
-  content((3.75, -0.55), align(center)[透射波], size: 7.5pt, fill: rgb("#7a5b1e"))
+  content((3.75, -0.55), text(size: 7.5pt, fill: rgb("#7a5b1e"), {align(center)[透射波]}))
 })
 
 // ---------- 图 1.4：Lloyd 镜面（海面反射）中的直达与反射声线 ----------
@@ -107,14 +107,14 @@
     let x = 0.5 + k * 0.45
     line((x, 4.0), (x + 0.22, 4.28), stroke: (paint: luma(175), thickness: 0.5pt))
   }
-  content((9.75, 4.30), align(center)[海面（理想反射面）], size: 8pt, fill: soft)
-  content((2.0, 6.35), align(center)[虚源（强度相反，位于 $z_s$ 上方）], size: 8pt, fill: acc)
+  content((9.75, 4.30), text(size: 8pt, fill: soft, {align(center)[海面（理想反射面）]}))
+  content((2.0, 6.35), text(size: 8pt, fill: acc, {align(center)[虚源（强度相反，位于 $z_s$ 上方）]}))
   // 垂直坐标轴 z（向下）
   line((0.9, 4.0), (0.9, 0.55), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
-  content((0.62, 2.1), align(center)[$z$], size: 9pt)
+  content((0.62, 2.1), text(size: 9pt, {align(center)[$z$]}))
   // 水平距离轴 r
   line((0.9, 0.75), (10.6, 0.75), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
-  content((10.3, 1.02), align(center)[$r$], size: 9pt)
+  content((10.3, 1.02), text(size: 9pt, {align(center)[$r$]}))
   // 声源（z_s）与虚源（-z_s）
   let src = (1.9, 2.35)
   let img = (1.9, 5.65)
@@ -123,9 +123,9 @@
   circle(img, radius: 0.12, fill: white, stroke: (paint: acc, thickness: 0.9pt))
   line((src.at(0) - 0.17, src.at(1) + 0.17), (src.at(0) + 0.17, src.at(1) + 0.17), (src.at(0), src.at(1) - 0.16), close: true,
        fill: ink, stroke: none)
-  content((1.55, 2.05), align(right)[声源 $z_s$], size: 8.5pt, fill: acc)
-  content((1.55, 5.95), align(right)[虚源 $-z_s$], size: 8.5pt, fill: acc)
-  content((8.9, 1.58), align(center)[接收器 $z$], size: 8.5pt, fill: sea.darken(35%))
+  content((1.55, 2.05), text(size: 8.5pt, fill: acc, {align(right)[声源 $z_s$]}))
+  content((1.55, 5.95), text(size: 8.5pt, fill: acc, {align(right)[虚源 $-z_s$]}))
+  content((8.9, 1.58), text(size: 8.5pt, fill: sea.darken(35%), {align(center)[接收器 $z$]}))
   // 声线：直达线（实线）与虚源反射线（虚线）
   line(src, rec, stroke: (paint: acc, thickness: 1.0pt))
   line(img, rec, stroke: (paint: acc, thickness: 0.9pt, dash: "dashed"))
@@ -136,8 +136,8 @@
   line((0.9, 5.65), (1.9, 5.65), stroke: (paint: luma(170), thickness: 0.5pt, dash: "dotted"))
   line((0.9, 2.35), (1.9, 2.35), stroke: (paint: luma(170), thickness: 0.5pt, dash: "dotted"))
   line((0.9, 1.35), (8.9, 1.35), stroke: (paint: luma(170), thickness: 0.5pt, dash: "dotted"))
-  content((6.2, 2.35), align(center)[$R_"direct"$（直达声线）], size: 8pt, fill: acc)
-  content((4.2, 5.05), align(center)[$R_"image"$（虚源声线）], size: 8pt, fill: acc)
+  content((6.2, 2.35), text(size: 8pt, fill: acc, {align(center)[$R_"direct"$（直达声线）]}))
+  content((4.2, 5.05), text(size: 8pt, fill: acc, {align(center)[$R_"image"$（虚源声线）]}))
 })
 
 // ---------- 图 11.1：PCAD 与 PCoD 概念框架（中文重绘） ----------
@@ -167,13 +167,13 @@
     let x = xs.at(idx)
     rect((x - box-w / 2, ys-top - box-h / 2), (x + box-w / 2, ys-top + box-h / 2),
       fill: sea-fill, stroke: (paint: sea, thickness: 0.8pt), radius: 0.08)
-    content((x, ys-top), align(center, lab), size: 6.0pt, fill: ink)
+    content((x, ys-top), text(size: 6.0pt, fill: ink, {align(center, lab)}))
     if idx < 4 {
       line((x + box-w / 2 + 0.06, ys-top), (xs.at(idx + 1) - box-w / 2 - 0.10, ys-top),
         stroke: (paint: soft, thickness: 0.8pt), mark: (end: (symbol: ">", fill: soft)))
     }
   }
-  content((7.45, 5.15), align(center)[PCAD：声干扰的种群后果（2005）], size: 8.5pt, fill: sea.darken(25%))
+  content((7.45, 5.15), text(size: 8.5pt, fill: sea.darken(25%), {align(center)[PCAD：声干扰的种群后果（2005）]}))
   // 下排：PCoD
   for (idx, lab) in bot-labels.enumerate() {
     let x = xs.at(idx)
@@ -181,16 +181,16 @@
     let col = if idx == 2 { acc } else { sea }
     rect((x - box-w / 2, ys-bot - box-h / 2), (x + box-w / 2, ys-bot + box-h / 2),
       fill: fill, stroke: (paint: col, thickness: 0.8pt), radius: 0.08)
-    content((x, ys-bot), align(center, lab), size: 6.0pt, fill: ink)
+    content((x, ys-bot), text(size: 6.0pt, fill: ink, {align(center, lab)}))
     if idx < 4 {
       line((x + box-w / 2 + 0.06, ys-bot), (xs.at(idx + 1) - box-w / 2 - 0.10, ys-bot),
         stroke: (paint: soft, thickness: 0.8pt), mark: (end: (symbol: ">", fill: soft)))
     }
   }
-  content((7.45, 0.32), align(center)[PCoD：广义干扰的种群后果（含噪声及其他应激源）], size: 8.5pt, fill: acc.darken(10%))
+  content((7.45, 0.32), text(size: 8.5pt, fill: acc.darken(10%), {align(center)[PCoD：广义干扰的种群后果（含噪声及其他应激源）]}))
   // 两排之间的阶段标注
   for (idx, txt) in ([暴露与行为], [生理与健康], [个体整合], [种群外推]).enumerate() {
     let x = (xs.at(idx) + xs.at(idx + 1)) / 2
-    content((x, 2.65), align(center)[#txt], size: 6.8pt, fill: soft)
+    content((x, 2.65), text(size: 6.8pt, fill: soft, {align(center)[#txt]}))
   }
 })

@@ -1,5 +1,6 @@
 // 从内部理解人工智能：面向 AI 安全的机制可解释性现状（中文译本）
 // Typst 0.15+
+#import "cover_b2.typ": b2cover-page
 #set page(
   paper: "a4",
   margin: (x: 2.0cm, top: 2.2cm, bottom: 2.0cm),
@@ -47,29 +48,7 @@
 // 源文段落标记 [P] 仅用于分段，不显示
 #show regex("\\[P\\] ?"): none
 
-// ================= 封面 =================
-#page(header: none, footer: none)[
-  #v(3.2cm)
-  #align(center)[
-    #text(size: 27pt, weight: "bold")[从内部理解人工智能]
-    #v(0.5cm)
-    #text(size: 16pt)[面向 AI 安全的机制可解释性现状]
-    #v(1.6cm)
-    #text(size: 11pt, fill: luma(80))[Understanding AI from the Inside:]
-    #v(0.15cm)
-    #text(size: 11pt, fill: luma(80))[The State of Mechanistic Interpretability for AI Safety]
-    #v(2.2cm)
-    #text(size: 13pt)[坟头草 译]
-    #v(2.6cm)
-    #block(width: 78%)[
-      #set text(size: 9.3pt, fill: luma(80))
-      #set par(first-line-indent: 0em, leading: 0.7em)
-      原著：Fazl Barez, Tung-Yu Wu, Hunar Batra, et al.（2026）\
-      原文：arXiv:2611.08438v2 [cs.CL]\
-      项目主页：https://tsglab.github.io/mi_survey/
-    ]
-  ]
-]
+#b2cover-page()
 
 // ================= 扉页信息与摘要 =================
 #page(header: none)[

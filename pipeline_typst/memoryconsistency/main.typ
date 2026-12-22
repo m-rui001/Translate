@@ -3,6 +3,7 @@
 // 原书：A Primer on Memory Consistency and Cache Coherence, Second Edition (2020)
 // 中文翻译：坟头草
 #import "style.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set document(title: "内存一致性与缓存一致性引论（第二版）", author: "Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill, David A. Wood")
 #set page(
@@ -72,25 +73,7 @@
 #show table: set par(first-line-indent: 0em, justify: false)
 #show figure: set par(first-line-indent: 0em, justify: false)
 
-// ---------- 封面 ----------
-#page(numbering: none)[
-  #v(3.0cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.3em)[A PRIMER ON MEMORY CONSISTENCY AND CACHE COHERENCE]
-    #v(0.4cm)
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.2em)[SECOND EDITION]
-    #v(1.0cm)
-    #text(size: 28pt, weight: "bold")[内存一致性与\ 缓存一致性引论]
-    #v(0.5cm)
-    #text(size: 13pt, fill: luma(90))[第二版]
-    #v(2.0cm)
-    #text(size: 14pt)[维贾伊·纳加拉詹（Vijay Nagarajan）\ 丹尼尔·J. 索林（Daniel J. Sorin）\ 马克·D. 希尔（Mark D. Hill）\ 大卫·A. 伍德（David A. Wood）　著]
-    #v(1.8cm)
-    #text(size: 15pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 9pt, fill: luma(130))[本译本仅供学习交流，原文版权归原作者及出版方所有。])
-]
+#b2cover-page()
 
 // ---------- 版权与摘要 ----------
 #page(numbering: none)[

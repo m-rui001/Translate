@@ -1,30 +1,8 @@
 // 机器人操作 —— 前置部分：扉页、目录、前言、译者说明
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 
-// ── 扉页 ──────────────────────────────────────────────────────────────
-#page(numbering: none, header: none, margin: (x: 2.8cm, y: 2.8cm))[
-  #set align(center)
-  #v(2.2cm)
-  #text(size: 34pt, weight: "bold", font: "Noto Sans SC")[机器人操作]
-  #v(1.0em)
-  #text(size: 15pt, font: "Noto Sans SC", fill: rgb("#333333"))[感知、规划与控制]
-  #v(1.2cm)
-  #text(size: 11.5pt, font: "Libertinus Serif", fill: rgb("#555555"))[
-    Robotic Manipulation: Perception, Planning, and Control
-  ]
-  #v(1.5cm)
-  #line(length: 42%, stroke: 0.7pt + rgb("#888888"))
-  #v(1.5cm)
-  #text(size: 17pt)[Russ Tedrake 著]
-  #v(0.35em)
-  #text(size: 11pt, fill: rgb("#555555"))[MIT 课程讲义（2026 年在线工作笔记）]
-  #v(2.6cm)
-  #text(size: 15pt)[坟头草译]
-  #v(0.7em)
-  #text(size: 10pt, fill: rgb("#555555"))[据 manipulation.mit.edu 2026 年版工作笔记译出]
-  #v(0.3em)
-  #text(size: 10pt, fill: rgb("#555555"))[12 章 + 5 个附录]
-]
+#b2cover-page()
 
 // ── 目录 ──────────────────────────────────────────────────────────────
 #page(header: none)[

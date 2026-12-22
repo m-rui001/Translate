@@ -169,7 +169,7 @@ $ frac(hat(θ)_k, "SE"_(hat(θ)_k)) = β_0 + β_1 frac(1, "SE"_(hat(θ)_k)) $ <e
 
 #fig-block((image("../figures/ch09_ch09-0086_0_eggers-1_sep.png", width: 100%), image("../figures/ch09_ch09-0086_1_eggers-2_sep.png", width: 100%), image("../figures/ch09_ch09-0086_2_eggers-3_sep.png", width: 100%), image("../figures/ch09_ch09-0086_3_eggers-4_sep.png", width: 100%),), [图 9.3　Egger 回归检验示意图], cols: 2)
 
-让我们看看当我们将这样的回归模型拟合到`m.gen` 中的数据时会得到什么结果。使用\_R\_，我们可以提取`m.gen`中的原始数据来计算响应`y`和我们的预测器`x`。在下面的代码中，我们使用管道 (第 2.5.3 节) 和 `mutate` 函数来执行此操作，该函数是 #strong[{tidyverse}] 的一部分。之后，我们使用 #strong[l]inear #strong[m]odel 函数 `lm` 在精度 `x` 上回归 $z$ 分数 `y`。在管道的最后一部分，我们请求结果的`summary`。
+让我们看看当我们将这样的回归模型拟合到`m.gen` 中的数据时会得到什么结果。使用#emph("R")，我们可以提取`m.gen`中的原始数据来计算响应`y`和我们的预测器`x`。在下面的代码中，我们使用管道 (第 2.5.3 节) 和 `mutate` 函数来执行此操作，该函数是 #strong[{tidyverse}] 的一部分。之后，我们使用 #strong[l]inear #strong[m]odel 函数 `lm` 在精度 `x` 上回归 $z$ 分数 `y`。在管道的最后一部分，我们请求结果的`summary`。
 
 #r-code("# Load required package\nlibrary(tidyverse)\n\nm.gen$data %>% \n  mutate(y = TE/seTE, x = 1/seTE) %>% \n  lm(y ~ x, data = .) %>% \n  summary()")
 
@@ -615,7 +615,7 @@ P 曲线分析通过​​ 33% 功效的测试实现了这一点。这个想法�
 
 总体而言，这些结果表明证据价值的存在，并且存在真正的非零效应。我们仍然不能排除发表偏见影响了我们荟萃分析的结果。但是，根据 p 曲线的结果，我们可以得出结论，我们发现的汇总效应并非完全虚假；这不仅仅是选择性报道造成的“海市蜃楼”。
 
-有趣的是，这一发现与我们使用一些小型研究效果方法获得的结果并不真正一致。 PET-PEESE (PET-PEESE) 和极限荟萃分析方法 (Rücker's Limit Meta-Analysis Method) 估计的校正平均效应大约为零#footnote[细心的读者可能已经意识到，对于小研究效应方法，异常值没有被删除，这可能导致了不同的结果。我们通过重新运行 PET-PEESE 和没有统计异常值的限制荟萃分析来检查这种可能性，这导致与之前基本相同的结果。如果你愿意的话，你可以尝试在\_R\_中亲自验证一下。]。
+有趣的是，这一发现与我们使用一些小型研究效果方法获得的结果并不真正一致。 PET-PEESE (PET-PEESE) 和极限荟萃分析方法 (Rücker's Limit Meta-Analysis Method) 估计的校正平均效应大约为零#footnote[细心的读者可能已经意识到，对于小研究效应方法，异常值没有被删除，这可能导致了不同的结果。我们通过重新运行 PET-PEESE 和没有统计异常值的限制荟萃分析来检查这种可能性，这导致与之前基本相同的结果。如果你愿意的话，你可以尝试在#emph("R")中亲自验证一下。]。
 
 
 ==== P 曲线效应大小估计 <p-curve-es>

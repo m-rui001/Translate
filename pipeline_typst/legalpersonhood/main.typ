@@ -1,24 +1,9 @@
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 #show: book
 
 // ===== 封面 =====
-#page(margin: (top: 3cm, bottom: 3cm, x: 2.5cm), numbering: none)[
-  #set par(first-line-indent: 0pt, justify: false, leading: 0.9em)
-  #align(center)[#block[
-  #v(3.2cm)
-  #text(font: ("Noto Serif SC", "Times New Roman"), size: 31pt, weight: "bold")[法律人格理论]
-  #v(0.8em)
-  #text(size: 13pt, fill: rgb("#444444"))[A Theory of Legal Personhood]
-  #v(2.2cm)
-  #text(size: 14pt)[维萨·A. J. 库尔基 著]
-  #v(0.5em)
-  #text(size: 11pt)[Visa A. J. Kurki]
-  #v(1.1cm)
-  #text(size: 11pt)[牛津大学出版社 · 牛津法律哲学丛书]
-  #v(3.8cm)
-  #text(size: 10.5pt, fill: rgb("#555555"))[坟头草 译]
-  ]]
-]
+#b2cover-page()
 
 // ===== 前置页（罗马页码） =====
 #set page(paper: "a4", margin: (top: 2.3cm, bottom: 2.3cm, x: 2.2cm), numbering: "i")

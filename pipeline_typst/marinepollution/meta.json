@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "marinepollution",
+  "title": "海洋污染：监测、管理与减缓",
+  "subtitle": "",
+  "original_title": "Marine Pollution—Monitoring, Management and Mitigation",
+  "authors": [
+    "Amanda Reichelt-Brushett"
+  ],
+  "authors_zh": [
+    "阿曼达·赖歇尔特-布鲁谢特"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-031-10126-7",
+    "978-3-031-10127-4"
+  ],
+  "source_doi": "10.1007/978-3-031-10127-4",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统介绍海洋污染的监测、管理与减缓，由三篇十六章构成：第一篇讲解研究海洋污染的实用方法与手段（污染背景、污染物采集与测定、生物体与群落响应评估）；第二篇分门别类探讨营养盐与富营养化、金属与类金属、石油与天然气、农药与杀生剂、持久性有机污染物、塑料、放射性、大气二氧化碳与海洋化学变化、其他重要海洋污染物及海洋新污染物；第三篇讨论多重压力源、污染减缓与生态修复，以及海洋污染相关的国际法规、立法与政策框架。各章附有专栏、图表的原始出处、学习问题与活动及参考文献，书末附单位换算表、元素周期表与索引。",
+  "keywords": [
+    "海洋污染",
+    "环境监测",
+    "生态毒理学",
+    "海洋生态修复",
+    "海洋环境管理",
+    "国际海洋法规"
+  ],
+  "pages": 342,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/海洋污染：监测、管理与减缓（坟头草译）.pdf",
+  "cjk_chars": 233669,
+  "word_count": 293460
+}

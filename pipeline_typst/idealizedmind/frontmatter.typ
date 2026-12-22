@@ -1,20 +1,6 @@
-// 前置部分：封面、版权页、献词
-#set page(numbering: none)
+#import "cover_b2.typ": b2cover-page
 
-#v(5.2cm)
-#align(center)[
-  #text(font: ("Times New Roman", "Noto Serif SC"), size: 30pt, weight: "bold", fill: rgb("#1a3c6e"))[理想化的心智]
-  #v(0.9em)
-  #text(font: ("Times New Roman", "Noto Sans SC"), size: 16pt, fill: rgb("#233d5c"))[从基于模型的科学到认知科学]
-  #v(2.6em)
-  #line(length: 32%, stroke: 0.8pt + rgb("#9aa8b8"))
-  #v(2.2em)
-  #text(size: 13.5pt)[Michael D. Kirchhoff　著]
-  #v(0.7em)
-  #text(size: 11.5pt)[坟头草　译]
-  #v(5.2cm)
-  #text(size: 10pt, fill: rgb("#555555"))[The MIT Press　·　2025]
-]
+#b2cover-page()
 
 #pagebreak()
 #set page(numbering: "i")

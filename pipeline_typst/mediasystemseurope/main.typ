@@ -1,39 +1,10 @@
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set heading(numbering: none)
 #set document(title: "欧洲媒体体系：连续性与非连续性")
 
-// ———— 封面 ————
-#page(margin: 0cm, numbering: none)[
-  #place(top + left, rect(width: 100%, height: 0.55cm, fill: rgb("#1f3b57"), stroke: none))
-  #v(4.2cm)
-  #align(center)[
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 12pt, fill: rgb("#5c6b78"), weight: "bold")[Springer 媒体与政治传播研究丛书]
-    #v(0.9em)
-    #block(width: 82%)[
-      #set par(leading: 0.72em, first-line-indent: 0pt, justify: false)
-      #align(center, text(font: ("Noto Sans SC", "Times New Roman"), size: 33pt, weight: "bold", fill: rgb("#1f3b57"))[欧洲媒体体系])
-      #v(0.15em)
-      #align(center, text(font: ("Noto Sans SC", "Times New Roman"), size: 21pt, fill: rgb("#1f3b57"))[连续性与非连续性])
-    ]
-    #v(1.8em)
-    #line(length: 5cm, stroke: 0.8pt + rgb("#7a8b99"))
-    #v(1.6em)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 13pt)[The Media Systems in Europe: Continuities and Discontinuities]
-    #v(2.4em)
-    #text(size: 11.5pt)[
-      斯特利亚诺斯·帕帕萨纳索普洛斯　安德烈亚·米科尼　编\
-    ]
-    #v(0.5em)
-    #text(size: 10.3pt, fill: rgb("#4a5661"))[Stylianos Papathanassopoulos · Andrea Miconi（eds.）]
-    #v(3.2em)
-    #text(size: 10.5pt, fill: rgb("#4a5661"))[中译本　坟头草　译]
-  ]
-  #place(bottom + center, dy: -1.5cm)[
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 9.2pt, fill: rgb("#7a8b99"))[Springer Studies in Media and Political Communication]
-  ]
-  #place(bottom + left, rect(width: 100%, height: 0.35cm, fill: rgb("#1f3b57"), stroke: none))
-]
+#b2cover-page()
 
 // ———— 版权页 ————
 #page(numbering: none)[

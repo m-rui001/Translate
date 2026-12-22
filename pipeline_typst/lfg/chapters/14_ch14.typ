@@ -1,0 +1,36 @@
+  \_马耳他语\_
+  \_冰岛语\_
+  \_匈牙利语\_
+  \_韩语\_
+  \_日语\_
+  \_荷兰语\_
+  \_德语\_
+  \_意大利语\_
+  \_丹麦语\_
+  \_意大利语\_
+  \_意大利语\_
+  \_匈牙利语\_
+  \_希腊语\_
+  \_韩语\_
+  \_埃维语（安洛方言）\_
+  \_萨波特克语\_
+  \_欧洲葡萄牙语\_
+  \_欧洲葡萄牙语\_
+  \_欧洲葡萄牙语\_
+  \_阿迪格语\_
+  \_马尔加什语\_
+  \_古希腊语\_
+  \_日语\_
+  \_日语\_
+  \_日语\_
+  \_日语\_
+  \_马耳他语\_
+  \_拉丁语\_
+  \_拉丁语\_
+  \_埃及阿拉伯语\_
+  \_埃及阿拉伯语\_
+  \_赛伊达阿尔及利亚阿拉伯语，1908\_
+  \_吉杰勒阿尔及利亚阿拉伯语，1954\_
+  \_丹麦语\_
+#refitem[Landau, Idan. 2016. Against the null comitative analysis of partial control. *Linguistic Inquiry* 47(3). 572–580. DOI: 10.1162/ling\_a\_00222.]
+#refitem[Landau, Idan. 2020. Nonobligatory control with communication verbs: New evidence and implications. *Linguistic Inquiry* 51(1). 75–96. DOI: 10.1162/ling\_a\_00332.]

@@ -172,7 +172,7 @@ $B_tilde_p (alpha, beta) = B_tilde_p (beta, alpha)$。其积分表示为
 #eqn("5.3.10", $ EE[u_2^h] = (Gamma_p (alpha + h))/(Gamma_p (alpha)) (Gamma_p (alpha + beta))/(Gamma_p (alpha + beta + h)), quad "Re"(alpha + h) > (p - 1)/2. $)
 若 $p times p$ 实正定矩阵 $Z$ 具有参数 $(alpha, beta)$ 的实矩阵变量 2 型 beta 密度，$u_3 = |Z|$，则
 #eqn("5.3.11", $ EE[u_3^h] = (Gamma_p (alpha + h))/(Gamma_p (alpha)) (Gamma_p (beta - h))/(Gamma_p (beta)), quad -"Re"(alpha) + (p - 1)/2 < "Re"(h) < "Re"(beta) - (p - 1)/2. $)
-由 (5.3.9) 还可得结构表示 $|X| = product_(j=1)^p x_j$，其中 $x_j$ 为独立实标量 gamma 变量，形状参数 $alpha - (j - 1)/2$、尺度参数 $lambda_j^{-1}$（$lambda_j$ 为 $B$ 的特征值），即密度 $lambda_j^(alpha - (j-1)/2)/Gamma(alpha - (j-1)/2) x_j^(alpha - (j-1)/2 - 1) e^(-lambda_j x_j)$。类似地，$|Y| = product_(j=1)^p y_j$，$y_j$ 为实标量 1 型 beta，参数 $(alpha - (j - 1)/2, beta)$；$|Z| = product_(j=1)^p z_j$，$z_j$ 为实标量 2 型 beta，参数 $(alpha - (j - 1)/2, beta - (j - 1)/2)$。
+由 (5.3.9) 还可得结构表示 $|X| = product_(j=1)^p x_j$，其中 $x_j$ 为独立实标量 gamma 变量，形状参数 $alpha - (j - 1)/2$、尺度参数 $lambda_j^(-1)$（$lambda_j$ 为 $B$ 的特征值），即密度 $lambda_j^(alpha - (j-1)/2)/Gamma(alpha - (j-1)/2) x_j^(alpha - (j-1)/2 - 1) e^(-lambda_j x_j)$。类似地，$|Y| = product_(j=1)^p y_j$，$y_j$ 为实标量 1 型 beta，参数 $(alpha - (j - 1)/2, beta)$；$|Z| = product_(j=1)^p z_j$，$z_j$ 为实标量 2 型 beta，参数 $(alpha - (j - 1)/2, beta - (j - 1)/2)$。
 
 #heading(level: 4, outlined: true, bookmarked: true)[5.3a.2　复情形行列式的任意矩]
 

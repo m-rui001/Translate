@@ -229,7 +229,7 @@
   set figure(numbering: none)
   show figure.caption: it => it.body
   set footnote(numbering: "1")
-  show footnote: set text(size: 8.4pt)
+  show footnote.entry: set text(size: 8.4pt)
   set page(header: context {
     let p = counter(page).get().first()
     if p > 1 {

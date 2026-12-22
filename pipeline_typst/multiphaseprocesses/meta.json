@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "multiphaseprocesses",
+  "title": "多相液体系统中的集成化学过程：从化学反应到过程设计与操作",
+  "subtitle": "",
+  "original_title": "Integrated Chemical Processes in Liquid Multiphase Systems: From Chemical Reaction to Process Design and Operation",
+  "authors": [
+    "Matthias Kraume",
+    "Sabine Enders",
+    "Anja Drews",
+    "Reinhard Schomäcker",
+    "Sebastian Engell",
+    "Kai Sundmacher"
+  ],
+  "authors_zh": [
+    "马蒂亚斯·克劳梅",
+    "萨宾娜·恩德斯",
+    "安雅·德鲁斯",
+    "赖因哈德·舍梅克",
+    "塞巴斯蒂安·恩格尔",
+    "凯·孙德马赫"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "De Gruyter",
+  "source_year": "2022",
+  "source_edition": "初版",
+  "source_isbn": [
+    "9783110709438",
+    "9783110709858",
+    "9783110709919"
+  ],
+  "source_doi": "10.1515/9783110709858",
+  "source_license": "CC BY 4.0",
+  "description": "本书是德国科学基金会合作研究中心/跨区域项目 63（CRC/TR 63“多相液体系统中的集成化学过程”，InPROMPT）的最终科学报告。全书围绕热致变色多相系统、微乳液系统和皮克林乳液三类先进液–液多相体系，贯通分子尺度的热力学与反应动力学、界面传质与相分离、过程表征与小型装置验证、系统建模与实时优化，直至集成过程设计与溶剂筛选，系统阐述了以均相催化转化生物基原料并高效回收催化剂为目标的集成化学过程工程方法。",
+  "keywords": [
+    "多相系统",
+    "化学过程工程",
+    "热致变色多相系统",
+    "微乳液",
+    "皮克林乳液",
+    "均相催化",
+    "氢甲酰化",
+    "过程设计",
+    "化学反应工程",
+    "传质"
+  ],
+  "pages": 293,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/多相液体系统中的集成化学过程：从化学反应到过程设计与操作（坟头草译）.pdf",
+  "cjk_chars": 115071,
+  "word_count": 145401
+}
