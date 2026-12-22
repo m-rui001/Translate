@@ -123,7 +123,8 @@ NG 场在基态中消失。因此取真空期望值（VEV）后，比较我们�
 
 插入用 $|n, bold(p) chevron.r$ 表示的完备性关系并利用平移性质（6.6），VEV（6.8）可改写为
 
-#eqn("6.9")[$ chevron.l 0| [Q_Omega(t), Phi] |0 chevron.r = sum_(n, bold(p)) integral_Omega d^d x (exp(-i p_n dot x) chevron.l 0|J^0(0)|n, bold(p) chevron.r chevron.l n, bold(p)|Phi|0 chevron.r - exp(+i p_n dot x) chevron.l 0|Phi|n, bold(p) chevron.r chevron.l n, bold(p)|J^0(0)|0 chevron.r) . $]
+#eqn("6.9")[$ chevron.l 0| [Q_Omega(t), Phi] |0 chevron.r = sum_(n, bold(p)) integral_Omega d^d x (exp(-i p_n dot x) chevron.l 0|J^0(0)|n, bold(p) chevron.r chevron.l n, bold(p)|Phi|0 chevron.r \
+  quad - exp(+i p_n dot x) chevron.l 0|Phi|n, bold(p) chevron.r chevron.l n, bold(p)|J^0(0)|0 chevron.r) . $]
 
 这里 $p_n$ 是 $|n, bold(p) chevron.r$ 能量–动量的简写。现在回想 SSB 意味着简并基态存在。即使选取唯一真空 $|0 chevron.r$，其他替代基态也不会消失。它们在 $bold(p) = 0$ 的态 $|n, bold(0) chevron.r$ 中贡献于（6.9）。这是值得担心的吗？
 
@@ -135,7 +136,8 @@ NG 场在基态中消失。因此取真空期望值（VEV）后，比较我们�
 
 现在可以切换到无限体积。这要求把基态归一化改为 $chevron.l m, bold(p)|n, bold(q) chevron.r = (2 pi)^d delta_(m n) delta^d(bold(p) - bold(q))$，并把（6.9）中对 $bold(p)$ 的求和替换为积分。保持 $Omega$ 仍有限，对 $bold(x)$ 的积分就相当于一的傅里叶变换：$integral_Omega d^d x e^(i bold(p) dot bold(x)) equiv (2 pi)^d delta_Omega^d(bold(p))$。记号强调 $delta_Omega^d(bold(p))$ 是狄拉克 $delta$ 函数的有限体积近似。于是有
 
-#eqn("6.11")[$ chevron.l 0| [Q_Omega(t), Phi] |0 chevron.r = sum_n integral d^d p (exp[-i E_n(bold(p)) t] delta_Omega^d(bold(p)) chevron.l 0|J^0(0)|n, bold(p) chevron.r chevron.l n, bold(p)|Phi|0 chevron.r - exp[+i E_n(bold(p)) t] delta_Omega^d(-bold(p)) chevron.l 0|Phi|n, bold(p) chevron.r chevron.l n, bold(p)|J^0(0)|0 chevron.r) , $]
+#eqn("6.11")[$ chevron.l 0| [Q_Omega(t), Phi] |0 chevron.r = sum_n integral d^d p (exp[-i E_n(bold(p)) t] delta_Omega^d(bold(p)) chevron.l 0|J^0(0)|n, bold(p) chevron.r chevron.l n, bold(p)|Phi|0 chevron.r \
+  quad - exp[+i E_n(bold(p)) t] delta_Omega^d(-bold(p)) chevron.l 0|Phi|n, bold(p) chevron.r chevron.l n, bold(p)|J^0(0)|0 chevron.r) , $]
 
 其中 $E_n(bold(p)) = p_n^0$ 是态 $|n, bold(p) chevron.r$ 的色散关系。
 
@@ -338,11 +340,14 @@ NG 玻色子的定义性质是它与对称性及其自发破缺的关系。在�
 
 当然，（6.31）只是形式上的，因为我们知道自发破缺对称性的生成元作为希尔伯特空间上的算符不良定义。因此我假定（6.31）对有限体积电荷 $Q_(plus.minus Omega)$ 也成立，至多相差在 $Omega -> infinity$ 极限下消失的修正。例如，如果电荷密度满足局域对易关系 $[Q, J_(plus.minus)^0(bold(x))] = plus.minus q J_(plus.minus)^0(bold(x))$，这就可以保证。于是可以通过关于 $H_mu$ 的“时间演化”定义一对相关电荷：
 
-#eqn("6.32")[$ Q_(plus.minus Omega)^mu(t) equiv integral_Omega d^d x exp(i H_mu t - i bold(P) dot bold(x)) J_(plus.minus)^0(0) exp(-i H_mu t + i bold(P) dot bold(x)) = e^(-i mu Q t) Q_(plus.minus Omega)(t) e^(+i mu Q t) = e^(plus.minus i mu q t) Q_(plus.minus Omega)(t) . $]
+#eqn("6.32")[$ Q_(plus.minus Omega)^mu(t) equiv integral_Omega d^d x exp(i H_mu t - i bold(P) dot bold(x)) J_(plus.minus)^0(0) exp(-i H_mu t + i bold(P) dot bold(x)) \
+  quad = e^(-i mu Q t) Q_(plus.minus Omega)(t) e^(+i mu Q t) = e^(plus.minus i mu q t) Q_(plus.minus Omega)(t) . $]
 
 重新定义的意义在于，多体系统的谱由 $H_mu$ 而非 $H$ 的本征态组成。我将保留记号 $E_n(bold(p))$ 表示本征态 $|n, bold(p) chevron.r$ 中 $H_mu$ 的本征值（激发能量）。遵循与 6.2.1 节相同步骤便得到（6.11）的类似式：
 
-#eqn("6.33")[$ chevron.l 0|_mu [Q_(+ Omega)(t), J_-^0(0)] |0 chevron.r_mu = e^(i mu q t) chevron.l 0|_mu [Q_(+ Omega)^mu(t), J_-^0(0)] |0 chevron.r_mu = e^(i mu q t) sum_n integral d^d p (exp[-i E_n(bold(p)) t] delta_Omega^d(bold(p)) |chevron.l 0|_mu J_+^0(0)|n, bold(p) chevron.r|^2 - exp[+i E_n(bold(p)) t] delta_Omega^d(-bold(p)) |chevron.l 0|_mu J_-^0(0)|n, bold(p) chevron.r|^2) . $]
+#eqn("6.33")[$ chevron.l 0|_mu [Q_(+ Omega)(t), J_-^0(0)] |0 chevron.r_mu = e^(i mu q t) chevron.l 0|_mu [Q_(+ Omega)^mu(t), J_-^0(0)] |0 chevron.r_mu \
+  quad = e^(i mu q t) sum_n integral d^d p (exp[-i E_n(bold(p)) t] delta_Omega^d(bold(p)) |chevron.l 0|_mu J_+^0(0)|n, bold(p) chevron.r|^2 \
+  quad - exp[+i E_n(bold(p)) t] delta_Omega^d(-bold(p)) |chevron.l 0|_mu J_-^0(0)|n, bold(p) chevron.r|^2) . $]
 
 在 $mu$ 与 $q$ 为正时，$Q_(+ Omega)^mu(t)$ 的对易子 VEV 在 $Omega -> infinity$ 极限下与时间无关的假定保证对任何本征态 $|n, bold(p) chevron.r$，$lim_(bold(p) -> 0) chevron.l 0|_mu J_-^0(0)|n, bold(p) chevron.r = 0$。另一方面，假定初始 VEV 非零保证存在态使得 $chevron.l 0|_mu J_+^0(0)|n, bold(p) chevron.r != 0$，并且
 

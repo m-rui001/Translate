@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "foodeconomics",
+  "title": "食物经济学：农业、营养与健康",
+  "subtitle": "",
+  "original_title": "Food Economics: Agriculture, Nutrition, and Health",
+  "authors": [
+    "William A. Masters",
+    "Amelia B. Finaret"
+  ],
+  "authors_zh": [
+    "威廉·A·马斯特斯",
+    "阿梅莉亚·B·菲纳雷特"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Palgrave Macmillan / Springer Nature",
+  "source_year": "2024",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-031-53839-1",
+    "978-3-031-53840-7"
+  ],
+  "source_doi": "10.1007/978-3-031-53840-7",
+  "source_license": "CC BY 4.0",
+  "description": "本书由威廉·A·马斯特斯与阿梅莉亚·B·菲纳雷特撰写，系统介绍食物经济学的基本原理与分析工具：从消费者与生产者选择、市场均衡与结构、贸易与价值链，到外部性、公共品、贫困与不平等、营养与健康、宏观经济与长期发展。全书结合大量图表、数据与案例，说明经济学如何解释农业、食品系统、营养和健康的相互关系，并帮助读者评估政策与干预。",
+  "keywords": [
+    "食物经济学",
+    "农业经济学",
+    "食品系统",
+    "营养与健康",
+    "市场需求",
+    "国际贸易",
+    "价值链",
+    "公共政策"
+  ],
+  "pages": 219,
+  "cjk_chars": 247557,
+  "word_count": 249458,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/食物经济学：农业、营养与健康（坟头草译）.pdf"
+}

@@ -80,7 +80,8 @@ $G$ 的所有其他元素称为在态 $rho$ 中自发破缺。这就是我们对
 
 假设所有这些可观测量及其非平凡线性组合都破坏（部分）$G$ 对称性。换言之，表示 $R$ 在其分解中不含 $G$ 的任何单态。那么作为密度算符定义（5.8）与对称化引理的简单推论，
 
-#eqn("5.11")[$ chevron.l A_i chevron.r_(overline(rho)) = tr(overline(rho) A_i) = 1/|G| sum_(g in G) tr(U(g) rho U(g)^dagger A_i) = 1/|G| sum_(g in G) tr(rho U(g)^dagger A_i U(g)) = 1/|G| sum_(g in G) R(g)_i^j chevron.l A_j chevron.r_rho = 0 . $]
+#eqn("5.11")[$ chevron.l A_i chevron.r_(overline(rho)) = tr(overline(rho) A_i) = 1/|G| sum_(g in G) tr(U(g) rho U(g)^dagger A_i) \
+  quad = 1/|G| sum_(g in G) tr(rho U(g)^dagger A_i U(g)) = 1/|G| sum_(g in G) R(g)_i^j chevron.l A_j chevron.r_rho = 0 . $]
 
 我们本可以预料到：在 $G$ 不变态 $overline(rho)$ 中，任何破坏对称性的可观测量的平均值都为零。
 
@@ -116,7 +117,8 @@ $G$ 的所有其他元素称为在态 $rho$ 中自发破缺。这就是我们对
 
 而修改后的配分函数为 $Z(lambda) = tr e^(-beta H(lambda)) = tr exp[-beta(H - lambda_i A_i)]$。哈密顿量 $H$ 在群 $G$ 下的对称性，反映在配分函数在其变量变换 $lambda_i -> lambda_j R(g)_i^j$ 下的不变性中。这来自简单运算：
 
-#eqn("5.15")[$ Z(lambda) = tr(U(g)^dagger e^(-beta H(lambda)) U(g)) = tr exp[-beta U(g)^dagger H(lambda) U(g)] = tr exp[-beta(H - lambda_i R(g)_i^j A_j)] = Z(lambda R(g)) . $]
+#eqn("5.15")[$ Z(lambda) = tr(U(g)^dagger e^(-beta H(lambda)) U(g)) = tr exp[-beta U(g)^dagger H(lambda) U(g)] \
+  quad = tr exp[-beta(H - lambda_i R(g)_i^j A_j)] = Z(lambda R(g)) . $]
 
 通过 $Z(lambda) equiv e^(-beta F(lambda))$ 把配分函数换成自由能 $F(lambda)$ 是方便的。自由能继承配分函数在 $lambda_i$ 的 $G$ 变换下的对称性。此外，它使计算存在微扰时 $A_i$ 的统计平均变得容易：
 
@@ -264,7 +266,8 @@ $G$ 的所有其他元素称为在态 $rho$ 中自发破缺。这就是我们对
 
 的算符，其中 $f$ 假定为实解析函数。这类算符包括哈密顿量本身（$f(bold(p)) = bold(p)^2\/(2m)$）、动量算符 $bold(P) = sum_bold(p) bold(p) a_bold(p)^dagger a_bold(p)$ 以及粒子数算符 $Q_1 = sum_bold(p) a_bold(p)^dagger a_bold(p)$。由（5.34）显然所有算符 $Q_f$ 彼此对易，因此都守恒。由（4.34），它们以参数 $epsilon$ 诱导 $psi(bold(x))$ 的局域变换 $delta psi(bold(x)) = -i epsilon f(-i nabla) psi(bold(x))$。除了类（5.34），任何由 $a_0$ 与 $a_0^dagger$ 构造的厄米算符都与哈密顿量对易，因而也代表守恒电荷。然而并非所有这些都来自局域诺特流。两个值得注意的例外是关于 $a_0$ 与 $a_0^dagger$ 线性的两个可能厄米算符。我把它们与它们生成的对称变换一起列出：
 
-#eqn("5.35")[$ Q_R equiv i integral d^d x [psi(bold(x)) - psi^dagger(bold(x))] = i sqrt(V) (a_0 - a_0^dagger) , quad psi -> psi - epsilon ; quad Q_I equiv integral d^d x [psi(bold(x)) + psi^dagger(bold(x))] = sqrt(V) (a_0 + a_0^dagger) , quad psi -> psi - i epsilon . $]
+#eqn("5.35")[$ Q_R equiv i integral d^d x [psi(bold(x)) - psi^dagger(bold(x))] = i sqrt(V) (a_0 - a_0^dagger) , quad psi -> psi - epsilon ; \
+  quad Q_I equiv integral d^d x [psi(bold(x)) + psi^dagger(bold(x))] = sqrt(V) (a_0 + a_0^dagger) , quad psi -> psi - i epsilon . $]
 
 有了手头所有对称变换，相应的诺特流可以用 4.2.1 节概述的技巧从拉格朗日量（5.29）提取。
 

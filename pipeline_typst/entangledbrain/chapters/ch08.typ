@@ -48,14 +48,14 @@
     nd(0.8, -3.85, [P₂]); nd(1.8, -3.85, [I₂]); nd(2.8, -3.85, [B], fill: rgb("#dce9f5"))
     ar((1.2, -2.95), (1.4, -2.95)); ar((2.2, -2.95), (2.4, -2.95))
     ar((1.2, -3.85), (1.4, -3.85)); ar((2.2, -3.85), (2.4, -3.85))
-    // 相互正向耦合
-    line((3.2, -2.72), (4.25, -2.72), (4.25, -3.25), stroke: 0.9pt + rgb("#2d6b4a"), mark: (end: "stealth", fill: rgb("#2d6b4a"), scale: 0.55))
-    line((4.25, -3.52), (4.25, -4.08), (3.2, -4.08), stroke: 0.9pt + rgb("#2d6b4a"), mark: (end: "stealth", fill: rgb("#2d6b4a"), scale: 0.55))
-    content((4.55, -3.4), text(size: 7pt, fill: rgb("#2d6b4a"))[相互促进])
+    // 相互正向耦合：A -> B 与 B -> A
+    line((3.2, -2.80), (4.12, -2.80), (4.12, -3.72), (3.2, -3.72), stroke: 0.9pt + rgb("#2d6b4a"), mark: (end: "stealth", fill: rgb("#2d6b4a"), scale: 0.55))
+    line((3.2, -4.02), (4.55, -4.02), (4.55, -2.88), (3.2, -2.88), stroke: 0.9pt + rgb("#2d6b4a"), mark: (end: "stealth", fill: rgb("#2d6b4a"), scale: 0.55))
+    content((4.82, -3.35), text(size: 7pt, fill: rgb("#2d6b4a"))[相互促进], anchor: "west")
     // 各自的负反馈
     line((2.8, -3.2), (2.8, -3.42), (1.8, -3.42), (1.8, -3.2), stroke: 0.8pt + rgb("#b5651d"), mark: (end: "bar", fill: rgb("#b5651d"), scale: 0.55))
     line((2.8, -4.1), (2.8, -4.32), (1.8, -4.32), (1.8, -4.1), stroke: 0.8pt + rgb("#b5651d"), mark: (end: "bar", fill: rgb("#b5651d"), scale: 0.55))
-    content((4.2, -4.55), text(size: 7pt, fill: rgb("#8a5a2b"))[各自均含负反馈])
+    content((2.3, -4.58), text(size: 7pt, fill: rgb("#8a5a2b"))[各自均含负反馈])
   }, length: 1.55cm)
 }, width: 96%)
 

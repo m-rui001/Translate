@@ -121,7 +121,8 @@
 
 其中 $dif h$ 是 $H_(x_0)$ 上的不变测度，归一化为 $H_(x_0)$ 总体积为 1#footnote[不熟悉群积分的读者可在 [9] 第 3 章找到更多信息。我不细究细节，因为本书不再需要群积分。]。归一化保证在原点附近 $Psi^i = psi^i + cal(O)(psi^2)$。因此 $Psi^i$ 是原点某邻域内一组良定义坐标。在这些新坐标中，各向同性群的作用是线性的。这可通过简短运算看出：
 
-#eqn("7.11")[$ Psi'^i(Psi, h') = integral_(H_(x_0)) dif h D(h^(-1))^i_j F^j(F(psi, h'), h) = integral_(H_(x_0)) dif h D(h^(-1))^i_j F^j(psi, h h') = D(h')^i_j integral_(H_(x_0)) dif(h h') [D(h h')^(-1)]^j_k psi'^k(psi, h h') = D(h')^i_j Psi^j , $]
+#eqn("7.11")[$ Psi'^i(Psi, h') = integral_(H_(x_0)) dif h D(h^(-1))^i_j F^j(F(psi, h'), h) = integral_(H_(x_0)) dif h D(h^(-1))^i_j F^j(psi, h h') \
+  quad = D(h')^i_j integral_(H_(x_0)) dif(h h') [D(h h')^(-1)]^j_k psi'^k(psi, h h') = D(h')^i_j Psi^j , $]
 
 对任意 $h' in H_(x_0)$，其中分别使用了群合成律（7.2）、积分测度的不变性、矩阵 $D(h)$ 的表示性质以及新坐标定义（7.10）。这就完成了如下陈述的证明：各向同性群 $H_(x_0)$ 的作用可以通过适当坐标选择线性化。
 
@@ -274,7 +275,8 @@
 
 检验 MC 形式如何受 $G$ 在陪集空间上的作用影响是有启发性的。这直接来自（7.25）。简单验证可得对给定 $g in G$：
 
-#eqn("7.34")[$ omega_parallel(pi) ->^g omega_parallel(pi'(pi, g)) = h(pi, g) omega_parallel(pi) h(pi, g)^(-1) - i h(pi, g) dif h(pi, g)^(-1) , quad omega_perp(pi) ->^g omega_perp(pi'(pi, g)) = h(pi, g) omega_perp(pi) h(pi, g)^(-1) . $]
+#eqn("7.34")[$ omega_parallel(pi) ->^g omega_parallel(pi'(pi, g)) = h(pi, g) omega_parallel(pi) h(pi, g)^(-1) - i h(pi, g) dif h(pi, g)^(-1) , \
+  quad omega_perp(pi) ->^g omega_perp(pi'(pi, g)) = h(pi, g) omega_perp(pi) h(pi, g)^(-1) . $]
 
 注意（7.31）如何保证 $omega_parallel(pi')$ 仍取值于李代数 $frak(h)$。变换规则（7.34）虽在当前不直接使用，但将帮助我们在 7.4 节理解 MC 形式的几何意义。
 
@@ -308,7 +310,8 @@
 
 最后，（7.37）可以迭代求解其余部分：
 
-#eqn("7.41")[$ xi_A^a(pi) = delta_A^a - (f_(A b)^a - 1/2 delta_A^a f_(e b)^e) pi^b + (1/2 f_(A b)^alpha f_(alpha c)^a - 1/3 delta_A^a f_(e b)^B f_(B c)^e + 1/2 delta_A^a f_(e b)^d f_(d c)^e) pi^b pi^c + cal(O)(pi^3) , quad k_A^alpha(pi) = delta_A^alpha - (f_(A a)^alpha - 1/2 delta_A^alpha f_(e a)^e) pi^a + (1/2 f_(A a)^beta f_(beta b)^alpha - 1/3 delta_A^alpha f_(e a)^B f_(B b)^e + 1/2 delta_A^alpha f_(e a)^d f_(d b)^e) pi^a pi^b + cal(O)(pi^3) . $]
+#eqn("7.41")[$ xi_A^a(pi) = delta_A^a - (f_(A b)^a - 1/2 delta_A^a f_(e b)^e) pi^b + (1/2 f_(A b)^alpha f_(alpha c)^a - 1/3 delta_A^a f_(e b)^B f_(B c)^e + 1/2 delta_A^a f_(e b)^d f_(d c)^e) pi^b pi^c + cal(O)(pi^3) , \
+  quad k_A^alpha(pi) = delta_A^alpha - (f_(A a)^alpha - 1/2 delta_A^alpha f_(e a)^e) pi^a + (1/2 f_(A a)^beta f_(beta b)^alpha - 1/3 delta_A^alpha f_(e a)^B f_(B b)^e + 1/2 delta_A^alpha f_(e a)^d f_(d b)^e) pi^a pi^b + cal(O)(pi^3) . $]
 
 有了这些显式表达式，容易说明标准非线性实现的一些一般性质。例如各向同性群 $H$ 的作用化为坐标的线性伴随变换 $xi_alpha^a(pi) = -f_(alpha b)^a pi^b$。同样得到 $k_alpha^beta(pi) = delta_alpha^beta$，这是对任意 $g in H$ 有 $h(pi, g) = g$ 的无穷小版本。
 

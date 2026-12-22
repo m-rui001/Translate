@@ -71,7 +71,7 @@
   show enum: set par(first-line-indent: 0pt)
   show table: set par(first-line-indent: 0pt, justify: false)
   show figure: set par(first-line-indent: 0pt, justify: false)
-  show footnote: set text(size: 8.6pt)
+  show footnote.entry: set text(size: 8.6pt)
   set list(indent: 1.25em, body-indent: 0.45em, marker: text(fill: c-green)[•])
   set enum(indent: 1.35em, body-indent: 0.45em)
   body

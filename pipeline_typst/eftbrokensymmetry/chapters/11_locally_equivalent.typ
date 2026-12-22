@@ -11,7 +11,8 @@
 
 考虑一组（不必是标量）场 $psi^i$ 的理论，假设其作用量在两个不同连续对称性类下不变。如第 4 章所知，相关诺特流可以通过计算作用量在相应局域化变换下的变分提取。这些变换的演化形式一般可以写成
 
-#eqn("11.1")[$ delta_1 psi^i(x) = epsilon_(1 A)(x) F_A^i[psi, x](x) + partial_mu epsilon_(1 A)(x) K_A^(i mu)[psi, x](x) + ... , quad delta_2 psi^i(x) = epsilon_(2 A)(x) F_A^i[psi, x](x) + partial_mu epsilon_(2 A)(x) K_A^(i mu)[psi, x](x) + ... . $]
+#eqn("11.1")[$ delta_1 psi^i(x) = epsilon_(1 A)(x) F_A^i[psi, x](x) + partial_mu epsilon_(1 A)(x) K_A^(i mu)[psi, x](x) + ... , \
+  quad delta_2 psi^i(x) = epsilon_(2 A)(x) F_A^i[psi, x](x) + partial_mu epsilon_(2 A)(x) K_A^(i mu)[psi, x](x) + ... . $]
 
 如前，方括号记号表示场及其导数的局域函数，也可能显式依赖时空坐标。此外 $epsilon_(1 A)(x)$ 与 $epsilon_(2 A)(x)$ 是变换的局域化参数。（11.1）中参数导数的出现暗示允许变换的一般局域化；省略号代表含 $epsilon_(1 A)(x)$ 与 $epsilon_(2 A)(x)$ 更高导数的项。原对称性通过把坐标依赖参数约化为常数 $epsilon_(1 A)(x) -> epsilon_(1 A)$、$epsilon_(2 A)(x) -> epsilon_(2 A)$ 恢复。若存在一组光滑函数 $f^A_B(x)$ 使得令
 
@@ -21,7 +22,8 @@
 
 局域等价对称变换应给出相同的作用量变分，用相应诺特流表示为
 
-#eqn("11.3")[$ delta S = integral d^D x J_(2 A)^mu[psi, x](x) partial_mu epsilon_(2 A)(x) = integral d^D x J_(1 A)^mu[psi, x](x) partial_mu epsilon_(1 A)(x) = integral d^D x J_(1 A)^mu[psi, x](x) (f^B_A(x) partial_mu epsilon_(2 B)(x) + epsilon_(2 B)(x) partial_mu f^B_A(x)) . $]
+#eqn("11.3")[$ delta S = integral d^D x J_(2 A)^mu[psi, x](x) partial_mu epsilon_(2 A)(x) = integral d^D x J_(1 A)^mu[psi, x](x) partial_mu epsilon_(1 A)(x) \
+  quad = integral d^D x J_(1 A)^mu[psi, x](x) (f^B_A(x) partial_mu epsilon_(2 B)(x) + epsilon_(2 B)(x) partial_mu f^B_A(x)) . $]
 
 然而后一表达式对常数 $epsilon_(2 A)$ 不会自动消失，正如它应当的那样。为确保这一点，必须施加可积条件
 
@@ -120,7 +122,8 @@
 
 为说明背景规范化形式体系，需要规范化母对称性。最容易先对易准不变伽利略子项分部积分，使每个 $phi$ 因子至少带一个导数。然后只需把每个 $partial_mu phi$ 替换为 $D_mu phi equiv partial_mu phi - A_mu$。这给出规范化作用量
 
-#eqn("11.20")[$ tilde(S)\{phi, A\} = -sum_(n=0)^D c_n epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) integral d^D x D_(mu_1) phi(x) D_(nu_1) phi(x) product_(i=2)^n [partial_(mu_i) D_(nu_i) phi(x)] + integral d^D x cal(L)_("int")(partial D phi)(x) . $]
+#eqn("11.20")[$ tilde(S)\{phi, A\} = -sum_(n=0)^D c_n epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) integral d^D x D_(mu_1) phi(x) D_(nu_1) phi(x) product_(i=2)^n [partial_(mu_i) D_(nu_i) phi(x)] \
+  quad + integral d^D x cal(L)_("int")(partial D phi)(x) . $]
 
 它在同时规范变换 $delta phi(x) = epsilon_1(x)$ 与 $delta A_mu(x) = partial_mu epsilon_1(x)$ 下明显不变。后者对应于（11.8）中 $tilde(F)_(1 mu) = 0$、$tilde(K)_(1 nu)^(1 mu) = delta_nu^mu$；不存在含 $epsilon_1(x)$ 更高导数的项。一致性条件（11.10）由 $R^mu = 0$ 平凡满足，于是（11.11）给出
 
@@ -256,7 +259,9 @@
 
 结果表明，完成任务的最小设置包括背景空间度规 $g_(r s)(bold(x))$ 与 $U(1)$ 对称性的规范场 $A_mu(bold(x))$ [3]。在无穷小局域平移 $bold(x)' = bold(x) + bold(epsilon)(bold(x), t)$ 与参数为 $alpha(bold(x), t)$ 的 $U(1)$ 变换组合下，背景场变化为
 
-#eqn("11.48")[$ delta g_(r s)(bold(x)) = -epsilon^u(bold(x)) partial_u g_(r s)(bold(x)) - g_(u s)(bold(x)) partial_r epsilon^u(bold(x)) - g_(r u)(bold(x)) partial_s epsilon^u(bold(x)) , quad delta A_0(bold(x)) = partial_0 alpha(bold(x)) - epsilon^u(bold(x)) partial_u A_0(bold(x)) - A_u(bold(x)) partial_0 epsilon^u(bold(x)) , quad delta A_r(bold(x)) = partial_r alpha(bold(x)) - epsilon^u(bold(x)) partial_u A_r(bold(x)) - A_u(bold(x)) partial_r epsilon^u(bold(x)) - m g_(r s)(bold(x)) partial_0 epsilon^s(bold(x)) . $]
+#eqn("11.48")[$ delta g_(r s)(bold(x)) = -epsilon^u(bold(x)) partial_u g_(r s)(bold(x)) - g_(u s)(bold(x)) partial_r epsilon^u(bold(x)) - g_(r u)(bold(x)) partial_s epsilon^u(bold(x)) , \
+  quad delta A_0(bold(x)) = partial_0 alpha(bold(x)) - epsilon^u(bold(x)) partial_u A_0(bold(x)) - A_u(bold(x)) partial_0 epsilon^u(bold(x)) , \
+  quad delta A_r(bold(x)) = partial_r alpha(bold(x)) - epsilon^u(bold(x)) partial_u A_r(bold(x)) - A_u(bold(x)) partial_r epsilon^u(bold(x)) - m g_(r s)(bold(x)) partial_0 epsilon^s(bold(x)) . $]
 
 前两行取预期形式。真正唯一非平凡成分是（11.48）第三行最后一项，它依赖质量参数 $m$。这反映空间平移与伽利略推动在薛定谔场上的实现是中心扩张的，$m$ 扮演中心电荷角色。相关非相对论时空几何称为牛顿–嘉当几何。关于牛顿–嘉当时空中非相对论场论的更多细节见 [4, 5]，关于非相对论几何更广泛背景见 [6]。
 
@@ -272,7 +277,8 @@
 
 接下来，伽利略推动的流 $B^(mu r)$ 可以通过使用（11.9）以及 $delta_psi tilde(S) = integral d^D x B_r^mu partial_mu v^r$ 识别。把（11.45）代入（11.48），发现一致性条件（11.10）由 $R_r^mu = 0$ 满足。这通过（11.11）导致
 
-#eqn("11.51")[$ B^(0 r)[psi, bold(x)](bold(x)) = -m x^r ((delta tilde(S)\{psi, g, A\})/(delta A_0(bold(x))))|_("vac") + m t ((delta tilde(S)\{psi, g, A\})/(delta A_r(bold(x))))|_("vac") , quad B^(r s)[psi, bold(x)](bold(x)) = -m x^s ((delta tilde(S)\{psi, g, A\})/(delta A_r(bold(x))))|_("vac") + 2 t ((delta tilde(S)\{psi, g, A\})/(delta g_(r s)(bold(x))))|_("vac") . $]
+#eqn("11.51")[$ B^(0 r)[psi, bold(x)](bold(x)) = -m x^r ((delta tilde(S)\{psi, g, A\})/(delta A_0(bold(x))))|_("vac") + m t ((delta tilde(S)\{psi, g, A\})/(delta A_r(bold(x))))|_("vac") , \
+  quad B^(r s)[psi, bold(x)](bold(x)) = -m x^s ((delta tilde(S)\{psi, g, A\})/(delta A_r(bold(x))))|_("vac") + 2 t ((delta tilde(S)\{psi, g, A\})/(delta g_(r s)(bold(x))))|_("vac") . $]
 
 利用（11.49）与（11.50）可把它们合并为 $B^(mu r) = m x^r J^mu + t T^(mu r)$，这正是（11.47）去掉 $N^(mu r)$ 项。这与上面结论一致：规范化作用量 $tilde(S)\{psi, g, A\}$ 在（11.48）下不变的假定导致 $N^(mu r) = 0$。
 
@@ -308,7 +314,8 @@
 
 局域化，其中 $bold(A)(bold(x))$ 现在是变量 $A_mu(bold(x))$ 的空间部分。在无穷小层次，这等价于（11.42）取 $alpha(bold(x)) = -bold(epsilon)(bold(x)) dot bold(A)(bold(x))$。遵循与 11.3.3 节相同推理，我们得到 EM 张量的修改关系：
 
-#eqn("11.55")[$ T^(0 r)[psi, bold(x)](bold(x)) = -m J^r[psi, bold(x)](bold(x)) - 2 A_r(bold(x)) J^0[psi, bold(x)](bold(x))|_("vac") , quad T^(r s)[psi, bold(x)](bold(x)) = 2 ((delta tilde(S)\{psi, g, A\})/(delta g_(r s)(bold(x))))|_("vac") - 2 A_s(bold(x)) J^r[psi, bold(x)](bold(x))|_("vac") , $]
+#eqn("11.55")[$ T^(0 r)[psi, bold(x)](bold(x)) = -m J^r[psi, bold(x)](bold(x)) - 2 A_r(bold(x)) J^0[psi, bold(x)](bold(x))|_("vac") , \
+  quad T^(r s)[psi, bold(x)](bold(x)) = 2 ((delta tilde(S)\{psi, g, A\})/(delta g_(r s)(bold(x))))|_("vac") - 2 A_s(bold(x)) J^r[psi, bold(x)](bold(x))|_("vac") , $]
 
 这推广（11.50）到均匀磁背景。这里“vac”指背景矢势 $A_mu(bold(x))|_("vac") = (1\/2) delta_mu^r epsilon_(r s u) B^s x^u$。$J^mu[psi, bold(x)]$ 的分量仍由（11.49）给出。
 

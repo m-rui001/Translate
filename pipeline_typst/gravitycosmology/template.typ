@@ -59,7 +59,7 @@
   show enum: set par(first-line-indent: 0pt)
   show table: set par(first-line-indent: 0pt, justify: false)
   show figure: set par(first-line-indent: 0pt, justify: false)
-  show footnote: set text(size: 8.4pt)
+  show footnote.entry: set text(size: 8.4pt)
   body
 }
 

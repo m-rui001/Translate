@@ -99,7 +99,7 @@
   draw.content((3.1, 3.92), [$M$])
   let plane1 = ((1.25, 2.65), (2.3, 2.45), (2.68, 3.02), (1.63, 3.24))
   draw.line(..plane1, close: true, fill: grey, stroke: (paint: luma(120), thickness: 0.6pt))
-  draw.content((2.62, 2.3), [$T_p M$], size: 7pt)
+  draw.content((2.62, 2.3), text(size: 7pt, {[$T_p M$]}))
   // 切向量 X, Y
   draw.circle((1.94, 2.85), radius: 0.045, fill: ink)
   draw.content((1.74, 2.6), [$p$])

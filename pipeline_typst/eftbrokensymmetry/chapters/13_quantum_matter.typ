@@ -475,7 +475,8 @@ MC 形式的 $omega_parallel$ 部分是平凡的。由 $omega_P = H dif t + bold
 
 希望检验这一点的读者可能发现以下恒等式有用,
 
-#eqn("13.70", $ epsilon_(r_1 dots.c r_d) dif xi^s ∧ dif xi^(r_1) ∧ dots.c ∧ dif xi^(r_(n-1)) ∧ dif x^(r_n) ∧ dots.c ∧ dif x^(r_d) = -(d-n+1) / n epsilon_(r_1 dots.c r_d) dif x^s ∧ dif xi^(r_1) ∧ dots.c ∧ dif xi^(r_n) ∧ dif x^(r_(n+1)) ∧ dots.c ∧ dif x^(r_d) . $)
+#eqn("13.70", $ epsilon_(r_1 dots.c r_d) dif xi^s ∧ dif xi^(r_1) ∧ dots.c ∧ dif xi^(r_(n-1)) ∧ dif x^(r_n) ∧ dots.c ∧ dif x^(r_d) \
+  = -(d-n+1) / n epsilon_(r_1 dots.c r_d) dif x^s ∧ dif xi^(r_1) ∧ dots.c ∧ dif xi^(r_n) ∧ dif x^(r_(n+1)) ∧ dots.c ∧ dif x^(r_d) . $)
 
 接下来通过施加与上面相同的约束 $xi = nabla pi$ 来消去辅助场 $xi^r$。经过一些运算,$D$-形式势 (13.69) 随后给出 $(d+1)$ 个准不变拉格朗日量(调整了整体归一化),
 

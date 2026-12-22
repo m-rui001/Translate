@@ -52,13 +52,13 @@
     // 圆角外框
     rect((0, 0), (8.2, 8.6), radius: 0.14, fill: rgb("#f7fbff"), stroke: (paint: accent.lighten(20%), thickness: 1.2pt))
     // 推理式 p → q, p ⊢ q
-    content((2.15, 7.35), [p], size: 30pt, fill: accent, weight: "bold")
-    content((4.1, 7.35), text(size: 26pt, fill: accent)[→], size: 26pt)
-    content((6.05, 7.35), [q], size: 30pt, fill: accent, weight: "bold")
-    content((4.1, 5.75), [p], size: 30pt, fill: accent, weight: "bold")
+    content((2.15, 7.35), text(size: 30pt, weight: "bold", fill: accent, {[p]}))
+    content((4.1, 7.35), text(size: 26pt, {text(size: 26pt, fill: accent)[→]}))
+    content((6.05, 7.35), text(size: 30pt, weight: "bold", fill: accent, {[q]}))
+    content((4.1, 5.75), text(size: 30pt, weight: "bold", fill: accent, {[p]}))
     line((1.65, 4.75), (6.55, 4.75), stroke: 1.5pt + accent)
-    content((4.1, 3.65), [q], size: 30pt, fill: accent, weight: "bold")
-    content((4.1, 1.75), text(size: 10pt, fill: luma(95))[逻辑推理 · 证明 · 集合 · 关系], size: 10pt)
+    content((4.1, 3.65), text(size: 30pt, weight: "bold", fill: accent, {[q]}))
+    content((4.1, 1.75), text(size: 10pt, {text(size: 10pt, fill: luma(95))[逻辑推理 · 证明 · 集合 · 关系]}))
   })))
   // 底部出版社信息
   place(bottom + right, dx: -18mm, dy: -20mm, block(width: 122mm)[

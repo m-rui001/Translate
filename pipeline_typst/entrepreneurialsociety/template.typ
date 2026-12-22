@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《创业型社会：欧盟改革战略》中文译本 —— 统一版式与组件
 //  The Entrepreneurial Society: A Reform Strategy for the European Union
@@ -17,37 +18,33 @@
 #let book-title-short = "创业型社会"
 
 // ---------- 封面 ----------
-#let cover-page() = {
-  page(numbering: none, header: none, margin: (x: 2cm, y: 2cm))[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(3.4cm)
-    #align(center)[
-      #text(font: ("Times New Roman", "Noto Sans SC"), size: 11.5pt, fill: accent2, tracking: 2.2pt)[THE ENTREPRENEURIAL SOCIETY]
-      #v(0.5em)
-      #text(font: ("Times New Roman", "Noto Sans SC"), size: 13pt, fill: luma(90), tracking: 0.8pt)[A REFORM STRATEGY FOR THE EUROPEAN UNION]
-      #v(1.0em)
-      #line(length: 30%, stroke: 1.2pt + accent2)
-      #v(1.0em)
-      #text(font: ("Times New Roman", "Noto Sans SC"), size: 42pt, weight: "bold", fill: accent)[创业型社会]
-      #v(0.55em)
-      #text(font: ("Times New Roman", "Noto Sans SC"), size: 22pt, weight: "bold", fill: accent2)[欧盟改革战略]
-    ]
-    #v(4.2em)
-    #align(center)[
-      #text(size: 13pt, fill: luma(45))[尼克拉斯·埃勒特　马格努斯·亨雷克松　马克·桑德斯　著]
-      #v(0.55em)
-      #text(font: "Times New Roman", size: 11.5pt, fill: luma(75))[Niklas Elert, Magnus Henrekson and Mark Sanders]
-      #v(1.2em)
-      #text(size: 12.5pt, fill: luma(70))[坟头草　译]
-    ]
-    #v(1fr)
-    #align(center)[
-      #text(size: 9.5pt, fill: luma(110))[施普林格出版社　2019]
-      #v(0.3em)
-      #text(size: 9pt, fill: luma(115))[国际创业研究丛书　第 98 卷]
-    ]
-  ]
-}
+#let cover-page() = b1-cover(
+  layout: "light",
+  motif: "bars",
+  bg: rgb("#1d3a24"),
+  bg2: rgb("#2c5636"),
+  accent: rgb("#e6c15a"),
+  paper: rgb("#f5f2e8"),
+  ink: rgb("#132018"),
+  light-ink: rgb("#e9e2d8"),
+  serif: true,
+  tag: "ENTREPRENEURSHIP · 欧盟研究",
+  title: "创业型社会",
+  subtitle: "欧盟改革战略",
+  orig: "The Entrepreneurial Society: A Reform Strategy for the European Union",
+  authors: "尼克拉斯·埃勒特　马格努斯·亨雷克松　马克·桑德斯　著",
+  authors-en: "Niklas Elert · Magnus Henrekson · Mark Sanders",
+  translator: "坟头草　译",
+  source: "原著：Springer，2019 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 108mm,
+  motif-y: 154mm,
+  motif-scale: 0.86,
+)
 
 // ---------- 扉页 ----------
 #let title-page() = {
@@ -330,7 +327,7 @@
     #set text(size: 8.0pt, fill: luma(55))
     #it
   ]
-  show footnote: set text(size: 8.7pt)
+  show footnote.entry: set text(size: 8.7pt)
   set math.equation(numbering: none)
   show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif SC"))
   set page(header: context {

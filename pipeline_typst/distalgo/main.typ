@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 分布式算法 2020（Distributed Algorithms 2020）
 // 作者：Juho Hirvonen、Jukka Suomela（Aalto 大学）
 // 中文翻译：坟头草
@@ -26,24 +27,32 @@
 #show link: set text(fill: rgb("#1f4e79"))
 
 // ---------- 封面 ----------
-#page(numbering: none)[
-  #v(3.6cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.32em)[DISTRIBUTED ALGORITHMS 2020]
-    #v(1cm)
-    #text(size: 32pt, weight: "bold")[分布式算法]
-    #v(0.5cm)
-    #text(size: 18pt, fill: luma(70))[2020]
-    #v(2.4cm)
-    #text(size: 15pt)[Juho Hirvonen　Jukka Suomela　著]
-    #v(0.5cm)
-    #text(size: 11.5pt, fill: luma(90))[Aalto 大学，芬兰]
-    #v(2.6cm)
-    #text(size: 14pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 9pt, fill: luma(130))[原文采用 CC BY 4.0 许可协议；本译本仅供学习交流。])
-]
+#b1-cover(
+  layout: "dark",
+  motif: "network",
+  bg: rgb("#1c3245"),
+  bg2: rgb("#2a4860"),
+  accent: rgb("#f0a04b"),
+  paper: rgb("#f2f4f5"),
+  ink: rgb("#14202a"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "DISTRIBUTED ALGORITHMS 2020",
+  title: "分布式算法 2020",
+  subtitle: "",
+  orig: "Distributed Algorithms 2020",
+  authors: "Juho Hirvonen　Jukka Suomela　著",
+  translator: "坟头草　译",
+  source: "原著：Aalto University，2020 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 18pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 
 // ---------- 目录 ----------
 #set page(numbering: "i")

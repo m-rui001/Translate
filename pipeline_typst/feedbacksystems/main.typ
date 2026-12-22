@@ -5,67 +5,11 @@
 // ============================================================
 #import "template.typ": *
 #import "@preview/cetz:0.5.3": canvas
+#import "cover_b2.typ": b2cover-page
 
 #show: book
 
-// ---------- 封面 ----------
-#set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#f2f6fa"), {
-  place(top + left, dx: 18mm, dy: 22mm, canvas({
-    import "@preview/cetz:0.5.3": canvas, draw
-    import draw: *
-    // 抽象反馈回路示意图
-    set-style(stroke: (paint: rgb("#1a3c6e").lighten(55%), thickness: 0.7pt))
-    let col = rgb("#1a3c6e").lighten(30%)
-    set-style(stroke: (paint: col, thickness: 0.9pt), fill: white)
-    // 求和点
-    circle((2.0, 2.2), radius: 0.32)
-    // 控制器与被控过程方框
-    rect((3.2, 1.55), (5.4, 2.85))
-    rect((7.0, 1.55), (9.8, 2.85))
-    // 连线
-    line((0.2, 2.2), (1.68, 2.2))
-    line((2.32, 2.2), (3.2, 2.2))
-    line((5.4, 2.2), (7.0, 2.2))
-    line((9.8, 2.2), (11.4, 2.2))
-    // 反馈支路
-    line((10.5, 2.2), (10.5, 0.65), (2.0, 0.65), (2.0, 1.88))
-    // 箭头
-    line((1.95, 2.25), (2.0, 2.2), (2.05, 2.25))
-    line((3.15, 2.25), (3.2, 2.2), (3.25, 2.25))
-    line((6.95, 2.25), (7.0, 2.2), (7.05, 2.25))
-    line((11.35, 2.25), (11.4, 2.2), (11.45, 2.25))
-    // 标签
-    set-style(stroke: none, fill: col)
-    content((4.3, 2.2), [$C(s)$])
-    content((8.4, 2.2), [$P(s)$])
-    content((6.2, 2.2), [$−$], stroke: none)
-    content((9.9, 2.45), [$u$])
-    content((11.0, 2.45), [$y$])
-  }))
-  pad(left: 24mm, right: 22mm, top: 92mm, bottom: 16mm)[
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 10.5pt, tracking: 0.2em, fill: rgb("#2f6497"))[控制科学与工程 · 经典教材译本]
-    #v(8mm)
-    #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 40pt, weight: "bold", fill: rgb("#16324f"))[反馈系统]
-    #v(4mm)
-    #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 21pt, fill: rgb("#24496f"))[面向科学家与工程师的导论]
-    #v(8mm)
-    #block(width: 42mm, height: 0.9pt, fill: rgb("#b07a2a"))
-    #v(8mm)
-    #block(width: 135mm)[
-      #set par(leading: 1.55em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 13pt, fill: luma(55))[Feedback Systems: An Introduction for Scientists and Engineers]
-      #v(1mm)
-      #text(size: 10.5pt, fill: luma(65))[Second Edition]
-    ]
-    #v(1fr)
-    #text(size: 13pt, fill: luma(35))[Karl Johan Åström　Richard M. Murray　著]
-    #v(2mm)
-    #text(size: 9.5pt, fill: luma(60))[Lund University　California Institute of Technology]
-    #v(9mm)
-    #text(size: 12pt, fill: luma(40))[坟头草　译]
-  ]
-})
+#b2cover-page()
 
 // ---------- 扉页 ----------
 #pagebreak()

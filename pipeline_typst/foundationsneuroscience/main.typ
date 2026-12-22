@@ -1,4 +1,5 @@
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set document(
   title: "神经科学基础（Foundations of Neuroscience）",
@@ -7,7 +8,7 @@
 
 #show: book
 
-#cover-page()
+#b2cover-page()
 #title-page()
 #copyright-page()
 #toc-page()

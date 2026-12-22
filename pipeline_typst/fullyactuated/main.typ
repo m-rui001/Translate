@@ -1,7 +1,8 @@
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 #show: book
 #set document(title: "全驱系统方法（第一卷）：全局全驱系统", author: "Guang-Ren Duan")
-#cover()
+#b2cover-page()
 #set page(numbering: "i")
 #counter(page).update(1)
 #include "frontmatter.typ"

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "forestsoils",
+  "title": "变化条件下的美国森林与牧场土壤：综合科学评估",
+  "subtitle": "",
+  "original_title": "Forest and Rangeland Soils of the United States Under Changing Conditions: A Comprehensive Science Synthesis",
+  "authors": [
+    "Richard V. Pouyat",
+    "Deborah S. Page-Dumroese",
+    "Toral Patel-Weynand",
+    "Linda H. Geiser"
+  ],
+  "authors_zh": [
+    "理查德·V. 普亚特",
+    "黛博拉·S. 佩奇-杜姆罗斯",
+    "托拉尔·帕特尔-韦南德",
+    "琳达·H. 盖瑟"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-030-45215-5",
+    "978-3-030-45216-2"
+  ],
+  "source_doi": "10.1007/978-3-030-45216-2",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统评估变化条件下的美国森林与牧场土壤，涵盖土壤碳、土壤与水、生物地球化学循环、土壤生物多样性、湿地与湿生土壤、城市土壤、土壤管理与恢复、土壤制图监测与评估，以及未来挑战与机遇；正文十章并附区域概要、土壤网络与资源、研究问题汇总及参考文献。",
+  "keywords": [
+    "森林土壤",
+    "牧场土壤",
+    "土壤碳",
+    "土壤水文",
+    "土壤生物多样性",
+    "湿地土壤",
+    "城市土壤",
+    "土壤管理",
+    "土壤制图",
+    "气候变化"
+  ],
+  "pages": 276,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/变化条件下的美国森林与牧场土壤：综合科学评估（坟头草译）.pdf",
+  "cjk_chars": 222350,
+  "word_count": 273774
+}

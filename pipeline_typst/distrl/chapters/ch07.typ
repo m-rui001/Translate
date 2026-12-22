@@ -367,7 +367,7 @@ $Q_eta(x, a) arrow.l (1 - alpha) Q_eta(x, a) + alpha underbrace(sum_(a' in cal(A
 当动作间隙为零时，策略序列 $pi_k, pi_(k+1), dots$ 可能会随着时间持续变化，具体取决于贪心选择规则。尽管所有最优动作的最优价值都相同（这保证了期望价值收敛到 $Q^\*$），但它们可能对应不同的分布。因此，分布价值迭代——即使使用保均值投影——也可能将不同最优策略的分布混合在一起。即便 $(pi_k)_(k >= 0)$ 收敛，它所收敛到的策略也可能取决于初始条件（习题 7.5）。在最坏的情况下，迭代序列 $(eta_k)_(k >= 0)$ 甚至可能不收敛，以下例子将说明这一点。
 
 
-#fig("7.3", [左：一个马尔可夫决策过程，其中回报函数估计序列 $(eta_k)_{k >= 0}$ 不收敛（例 7.11）。右：以 $c_0 = 1$ 开始时，$(x, a)$ 处的回报分布函数估计随 $k$ 的变化。每个 $k$ 处的一对点表示该分布的支撑集。], w: 88%)
+#fig("7.3", [左：一个马尔可夫决策过程，其中回报函数估计序列 $(eta_k)_(k >= 0)$ 不收敛（例 7.11）。右：以 $c_0 = 1$ 开始时，$(x, a)$ 处的回报分布函数估计随 $k$ 的变化。每个 $k$ 处的一对点表示该分布的支撑集。], w: 88%)
 
 
 *例 7.11（未能收敛）。* 考虑一个只有一个非终止状态 $x$ 和两个动作 $a$、$b$ 的马尔可夫决策过程（图 7.3 左）。动作 $a$ 获得奖励 $0$ 并使状态保持不变，而动作 $b$ 以相等概率获得奖励 $-1$ 或 $1$，并转移到一个终止状态。注意，采取任一动作所得到的回报的期望均为 $0$。
@@ -447,20 +447,20 @@ sum_(t=0)^(l-1) gamma^t R_t + gamma^l G^(pi^ast)(X_l, A_l).
 $
 
 由于
-$eta_{K+l} = T^pi_{K+l-1} dots T^pi_K eta_K$，
+$eta_(K+l) = T^pi_(K+l-1) dots T^pi_K eta_K$，
 根据命题 4.11 逐步应用可得
 
-$G_{K+l}(x,a) = D(sum_(t=0)^(l-1) gamma^t R_t + gamma^l G_K(X_l, A_l)).$
+$G_(K+l)(x,a) = D(sum_(t=0)^(l-1) gamma^t R_t + gamma^l G_K(X_l, A_l)).$
 
 因此，
 
-$W_p(eta_{K+l}(x,a), eta_(bar(pi))(x,a)) = W_p(G_{K+l}(x,a), G_(bar(pi))(x,a))$
+$W_p(eta_(K+l)(x,a), eta_(bar(pi))(x,a)) = W_p(G_(K+l)(x,a), G_(bar(pi))(x,a))$
 
 $= W_p(sum_(t=0)^(l-1) gamma^t R_t + gamma^l G_K(X_l, A_l), sum_(t=0)^(l-1) gamma^t R_t + gamma^l G_(pi^\*)(X_l, A_l)).$
 
 于是，
 
-$W_p(eta_{K+l}(x,a), eta_(bar(pi))(x,a)) <= W_p(gamma^l G_K(X_l, A_l), gamma^l G_(pi^\*)(X_l, A_l))$
+$W_p(eta_(K+l)(x,a), eta_(bar(pi))(x,a)) <= W_p(gamma^l G_K(X_l, A_l), gamma^l G_(pi^\*)(X_l, A_l))$
 
 $= gamma^l W_p(G_K(X_l, A_l), G_(pi^\*)(X_l, A_l))$
 
@@ -647,7 +647,7 @@ $sum_(t=1)^oo gamma^(t-1) R_t >= (b_0 - R_0) / gamma,$
 
 并任意打破平局。选择规则 $G~$ 本身定义为
 
-$G~(eta)(a | x, b) = G~(G)(a | x, b) = 1_{a = a^G(x, b)}.$
+$G~(eta)(a | x, b) = G~(G)(a | x, b) = 1_(a = a^G(x, b)).$
 
 算法首先将所有 $x in cal(X)$、$b in cal(B)$ 和 $a in cal(A)$ 对应的 $eta_0(x, b, a)$ 初始化为 $delta_0$，然后进行迭代：
 

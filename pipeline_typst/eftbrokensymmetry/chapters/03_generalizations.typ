@@ -136,7 +136,8 @@ $H$ 的生成元记作 $Q_(alpha,beta,...)$。作为（3.4）的直接推论，�
 
 真空部分等于 $cal(L)_("vac") = (1\/2) m^2 v^2 - (lambda\/4) v^4 = m^4\/(4 lambda)$。拉格朗日量的双线性部分与相互作用部分分别为
 
-#eqn("3.17")[$ cal(L)_("bilin") = -2M chi partial_0 pi - 1/2 (nabla chi)^2 - 1/2 m^2 chi^2 - 1/2 (nabla pi)^2 , quad cal(L)_("int") = -lambda v chi^3 - lambda/4 chi^4 - (M/v) chi^2 partial_0 pi - (chi/v + chi^2/(2v^2)) (nabla pi)^2 , $]
+#eqn("3.17")[$ cal(L)_("bilin") = -2M chi partial_0 pi - 1/2 (nabla chi)^2 - 1/2 m^2 chi^2 - 1/2 (nabla pi)^2 , \
+  quad cal(L)_("int") = -lambda v chi^3 - lambda/4 chi^4 - (M/v) chi^2 partial_0 pi - (chi/v + chi^2/(2v^2)) (nabla pi)^2 , $]
 
 其中我已丢弃一些相当于全时间导数的贡献。
 
@@ -222,11 +223,13 @@ $H$ 的生成元记作 $Q_(alpha,beta,...)$。作为（3.4）的直接推论，�
 
 到 NG 场的二阶（这是确定有效拉格朗日量双线性部分所需的），可得
 
-#eqn("3.32")[$ bold(Xi) = -2M v partial_0 pi^3 - 2M (pi times partial_0 pi)^3 + delta_(a b) nabla pi^a dot nabla pi^b + cal(O)(pi^3) . $]
+#eqn("3.32")[$ bold(Xi) = -2M v partial_0 pi^3 - 2M (pi times partial_0 pi)^3 \
+  quad + delta_(a b) nabla pi^a dot nabla pi^b + cal(O)(pi^3) . $]
 
 把它用于（3.24），就得到
 
-#eqn("3.33")[$ cal(L) approx 2M^2 (partial_0 pi^3) 1/(2m^2 - nabla^2) (partial_0 pi^3) - 1/2 (nabla pi^3)^2 + M(pi^1 partial_0 pi^2 - pi^2 partial_0 pi^1) - 1/2 (nabla pi^1)^2 - 1/2 (nabla pi^2)^2 + cal(O)(pi^3) . $]
+#eqn("3.33")[$ cal(L) approx 2M^2 (partial_0 pi^3) 1/(2m^2 - nabla^2) (partial_0 pi^3) - 1/2 (nabla pi^3)^2 \
+  quad + M(pi^1 partial_0 pi^2 - pi^2 partial_0 pi^1) - 1/2 (nabla pi^1)^2 - 1/2 (nabla pi^2)^2 + cal(O)(pi^3) . $]
 
 $pi^3$ 的色散关系与单复场模型（3.13）相同，即（3.19）。然而 $pi^1, pi^2$ 扇区很不一样。（3.33）的第二行只是伪装下的自由薛定谔理论；$pi^1, pi^2$ 是复薛定谔场的实部与虚部。相应的色散关系为 $E(bold(p)) = bold(p)^2\/(2M)$。有趣的是，$pi^1, pi^2$ 扇区的双线性拉格朗日量完全来自有效拉格朗日量（3.24）中关于 $bold(Xi)$ 线性的项。因此它对底层拉格朗日量（3.27）中势的选择不敏感。
 

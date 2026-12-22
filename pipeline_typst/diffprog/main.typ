@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 #import "template.typ": *
 #show: book
 
@@ -7,26 +8,32 @@
 )
 
 // 封面
-#page(numbering: none)[
-  #set par(first-line-indent: 0pt)
-  #align(center)[
-    #v(4.2cm)
-    #text(size: 30pt, weight: "bold", fill: rgb("#1a3c6e"), font: ("Arial", "Noto Sans SC"))[可微编程要义]
-    #v(0.6cm)
-    #text(size: 14pt, fill: rgb("#445566"), font: ("Arial", "Noto Sans SC"))[The Elements of Differentiable Programming]
-    #v(2.2cm)
-    #text(size: 14pt)[Mathieu Blondel #h(1.2em) Vincent Roulet]
-    #v(0.35cm)
-    #text(size: 10.5pt, fill: rgb("#555555"))[Google DeepMind]
-    #v(2.4cm)
-    #text(size: 15pt, weight: "bold", font: ("Arial", "Noto Sans SC"))[坟头草 译]
-    #v(3.0cm)
-    #text(size: 9.5pt, fill: rgb("#666666"))[
-      依据 *The Elements of Differentiable Programming*（arXiv:2403.14606v4，2026 年 8 月 3 日版）译出\
-      原文作者：Mathieu Blondel、Vincent Roulet
-    ]
-  ]
-]
+#b1-cover(
+  layout: "dark",
+  motif: "flow",
+  bg: rgb("#101a33"),
+  bg2: rgb("#1b2c55"),
+  accent: rgb("#7cc4e8"),
+  paper: rgb("#f1f4f8"),
+  ink: rgb("#10162a"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "DIFFERENTIABLE PROGRAMMING · 可微编程",
+  title: "可微编程要义",
+  subtitle: "",
+  orig: "The Elements of Differentiable Programming",
+  authors: "Mathieu Blondel　Vincent Roulet　著",
+  translator: "坟头草　译",
+  source: "原著：作者自出版，2026",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 18pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 
 // 摘要
 #page(numbering: none)[

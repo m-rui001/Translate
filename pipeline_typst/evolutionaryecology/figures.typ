@@ -147,28 +147,62 @@
 // ---------- 图 9.1、9.2、9.3 ----------
 #let fig-9-1() = image("figures/fig_9_1.png", width: 58%)
 #let fig-9-2() = canvas(length: 1.5cm, {
-  draw.line((0, 0), (5.2, 0), stroke: 0.9pt, mark: (end: "stealth", scale: 0.45))
-  draw.line((0, 0), (0, 5.2), stroke: 0.9pt, mark: (end: "stealth", scale: 0.45))
-  // 猎物响应 RY(x)：实线（水平阶梯）
-  draw.line((0, 0.15), (2.5, 0.15), stroke: 1.1pt + ink)
-  draw.line((2.5, 4.85), (5.0, 4.85), stroke: 1.1pt + ink)
-  draw.line((2.5, 0.15), (2.5, 4.85), stroke: (paint: gray, thickness: 0.5pt, dash: "dotted"))
-  // 捕食者响应 RX(y)：虚线（竖直阶梯）
-  draw.line((5.0, 0.15), (5.0, 2.5), stroke: (paint: ink, thickness: 1.0pt, dash: "dashed"))
-  draw.line((0.0, 2.5), (5.0, 2.5), stroke: (paint: ink, thickness: 1.0pt, dash: "dashed"))
-  draw.line((0.0, 2.5), (0.0, 5.0), stroke: (paint: ink, thickness: 1.0pt, dash: "dashed"))
-  draw.circle((2.5, 2.5), radius: 0.07, fill: ink, stroke: none)
-  draw.content((2.62, 2.42), text(size: 8.2pt, fill: ink)[$(1/2, 1/2)$], anchor: "west")
+  // 全部坐标保持为正，避免图元/标注被画布边界裁切。
+  // 坐标映射：原点 (0.9, 0.9)，绘图区边长 4.2；横轴 x，纵轴 y。
+  let ox = 0.9
+  let oy = 0.9
+  let L = 4.2
+  let X(x) = ox + L * x
+  let Y(y) = oy + L * y
+  let axis-stroke = 0.9pt + ink
+  let solid-stroke = 1.25pt + ink
+  let dashed-stroke = (paint: ink, thickness: 0.95pt, dash: "dashed")
+  let guide-stroke = (paint: luma(120), thickness: 0.6pt, dash: "dotted")
+
+  // 坐标轴与刻度
+  draw.line((ox, oy), (X(1) + 0.32, oy), stroke: axis-stroke,
+    mark: (end: (symbol: "stealth", fill: ink, scale: 0.42)))
+  draw.line((ox, oy), (ox, Y(1) + 0.32), stroke: axis-stroke,
+    mark: (end: (symbol: "stealth", fill: ink, scale: 0.42)))
+  draw.line((X(0.5), oy - 0.08), (X(0.5), oy + 0.08), stroke: 0.6pt + ink)
+  draw.line((ox - 0.08, Y(0.5)), (ox + 0.08, Y(0.5)), stroke: 0.6pt + ink)
+  draw.content((X(0.5), oy - 0.32), text(size: 8pt, fill: ink)[$1\/2$], anchor: "center")
+  draw.content((ox - 0.34, Y(0.5)), text(size: 8pt, fill: ink)[$1\/2$], anchor: "center")
+  draw.content((X(1) + 0.48, oy), text(size: 9pt, fill: ink)[$x$], anchor: "west")
+  draw.content((ox, Y(1) + 0.48), text(size: 9pt, fill: ink)[$y$], anchor: "south")
+
+  // 猎物响应 R_Y(x)：x < 1/2 时 y = 1；x > 1/2 时 y = 0（实线阶梯）
+  let y-hi = Y(0.93)
+  let y-lo = Y(0.07)
+  draw.line((ox, y-hi), (X(0.5), y-hi), stroke: solid-stroke)
+  draw.line((X(0.5), y-lo), (X(1), y-lo), stroke: solid-stroke)
+  draw.line((X(0.5), y-lo), (X(0.5), y-hi), stroke: guide-stroke)
+
+  // 捕食者响应 R_X(y)：y < 1/2 时 x = 1；y > 1/2 时 x = 0（虚线阶梯）
+  let x-lo = X(0.07)
+  let x-hi = X(0.93)
+  draw.line((x-hi, y-lo), (x-hi, Y(0.5)), stroke: dashed-stroke)
+  draw.line((x-lo, Y(0.5)), (x-lo, y-hi), stroke: dashed-stroke)
+  draw.line((x-lo, Y(0.5)), (x-hi, Y(0.5)), stroke: guide-stroke)
+
+  // 交点与标注，置于空白处避免压线
+  draw.circle((X(0.5), Y(0.5)), radius: 0.07, fill: ink, stroke: none)
+  draw.content((X(0.5) + 0.16, Y(0.5) + 0.30),
+    text(size: 8.2pt, fill: ink)[$(1\/2, 1\/2)$], anchor: "west")
+
   // 箭头：逆时针循环
-  draw.line((3.6, 4.1), (3.0, 4.55), stroke: 0.8pt + red, mark: (end: "stealth", scale: 0.4))
-  draw.line((0.9, 4.1), (1.45, 4.45), stroke: 0.8pt + red, mark: (end: "stealth", scale: 0.4))
-  draw.line((3.6, 0.85), (3.15, 1.25), stroke: 0.8pt + red, mark: (end: "stealth", scale: 0.4))
-  draw.line((0.9, 0.85), (0.55, 1.25), stroke: 0.8pt + red, mark: (end: "stealth", scale: 0.4))
-  draw.content((5.05, -0.32), text(size: 8.4pt, fill: ink)[$x$], anchor: "center")
-  draw.content((-0.32, 5.05), text(size: 8.4pt, fill: ink)[$y$], anchor: "east")
-  draw.content((3.9, 4.75), text(size: 8pt, fill: ink)[$R_Y(x)$ 实线], anchor: "west")
-  draw.content((0.25, 3.25), text(size: 8pt, fill: ink)[$R_X(y)$ 虚线], anchor: "west")
-  draw.content((2.5, -0.32), text(size: 8pt, fill: ink)[0.5], anchor: "center")
+  let arrow(a, b) = draw.line(a, b, stroke: 0.85pt + red,
+    mark: (end: (symbol: "stealth", fill: red, scale: 0.4)))
+  arrow((X(0.78), Y(0.80)), (X(0.60), Y(0.88)))   // 右上：向左上
+  arrow((X(0.20), Y(0.80)), (X(0.08), Y(0.62)))   // 左上：向左下
+  arrow((X(0.20), Y(0.20)), (X(0.10), Y(0.08)))   // 左下：向右下
+  arrow((X(0.78), Y(0.20)), (X(0.92), Y(0.34)))   // 右下：向右上
+
+  // 图例放在横轴下方，避免与曲线及交点标注重叠
+  draw.line((X(0.10), 0.12), (X(0.22), 0.12), stroke: solid-stroke)
+  draw.content((X(0.25), 0.12), text(size: 7.8pt, fill: ink)[$R_Y(x)$ 实线], anchor: "west")
+  draw.line((X(0.56), 0.12), (X(0.66), 0.12), stroke: dashed-stroke)
+  draw.content((X(0.69), 0.12), text(size: 7.8pt, fill: ink)[$R_X(y)$ 虚线], anchor: "west")
 })
 #let fig-9-3() = image("figures/fig_9_3.png", width: 56%)
 

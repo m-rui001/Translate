@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 《自发破缺对称性的有效场论》
 // 原作者：Tomáš Brauner
 // 原书：Effective Field Theory for Spontaneously Broken Symmetry
@@ -10,28 +11,32 @@
 #set document(title: "自发破缺对称性的有效场论（坟头草译）", author: "Tomáš Brauner（坟头草译）")
 
 // ---------- 封面 ----------
-#page(numbering: none, header: none, margin: 2.2cm)[
-  #v(2.0cm)
-  #align(center)[
-    #text(size: 9.5pt, fill: luma(110), tracking: 0.2em, font: "Times New Roman")[LECTURE NOTES IN PHYSICS · VOLUME 1023]
-    #v(0.6cm)
-    #text(size: 27pt, weight: "bold", font: ("Times New Roman", "Noto Serif SC"))[自发破缺对称性的\ 有效场论]
-    #v(0.45cm)
-    #text(size: 11.8pt, fill: luma(60), font: "Times New Roman")[Effective Field Theory for Spontaneously Broken Symmetry]
-    #v(0.65cm)
-    #text(size: 12pt, fill: luma(55))[Tomáš Brauner　著]
-    #v(0.2cm)
-    #text(size: 9.8pt, fill: luma(100), font: "Times New Roman")[Springer · Lecture Notes in Physics 1023 · 2024]
-    #v(0.75cm)
-    #block(width: 50%)[
-      #line(length: 100%, stroke: 0.6pt + luma(160))
-    ]
-    #v(0.42cm)
-    #text(size: 13.5pt, font: ("Times New Roman", "Noto Serif SC"))[坟头草　译]
-    #v(0.2cm)
-    #text(size: 9.4pt, fill: luma(110))[据英文原版全译，保留全部章节、公式、图、表与参考文献]
-  ]
-]
+#b1-cover(
+  layout: "dark",
+  motif: "orbit",
+  bg: rgb("#101a33"),
+  bg2: rgb("#1b2c55"),
+  accent: rgb("#7cc4e8"),
+  paper: rgb("#f1f4f8"),
+  ink: rgb("#10162a"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "LECTURE NOTES IN PHYSICS · 有效场论",
+  title: "自发破缺对称性的有效场论",
+  subtitle: "",
+  orig: "Effective Field Theory for Spontaneously Broken Symmetry",
+  authors: "Tomáš Brauner　著",
+  translator: "坟头草　译",
+  source: "原著：Springer，2024 · CC BY-NC 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 
 // ---------- 版权页 ----------
 #page(header: none)[

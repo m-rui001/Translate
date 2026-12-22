@@ -292,7 +292,7 @@
     #set text(size: 8.1pt, fill: luma(55))
     #it
   ]
-  show footnote: set text(size: 8.8pt)
+  show footnote.entry: set text(size: 8.8pt)
   set math.equation(numbering: none)
   show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif SC"))
   set page(header: context {

@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 《暗物质导论：证据、候选者与实验搜寻》
 // 原作者：Laura Baudis
 // 原书：Introduction to Dark Matter: Evidence, Candidates, and Experimental Searches
@@ -63,28 +64,32 @@
 #show footnote.entry: set text(size: 8.6pt)
 
 // ---------- 封面 ----------
-#page(numbering: none, header: none)[
-  #v(2.1cm)
-  #align(center)[
-    #text(size: 9.5pt, fill: luma(110), tracking: 0.22em, font: "Times New Roman")[LECTURE NOTES IN PHYSICS · VOLUME 1052]
-    #v(0.55cm)
-    #text(size: 26pt, weight: "bold", font: ("Times New Roman", "Noto Serif SC"))[暗物质导论：\ 证据、候选者与实验搜寻]
-    #v(0.4cm)
-    #text(size: 12pt, fill: luma(60), font: "Times New Roman")[Introduction to Dark Matter:\ Evidence, Candidates, and Experimental Searches]
-    #v(0.55cm)
-    #text(size: 11.5pt, fill: luma(60))[Laura Baudis　著]
-    #v(0.2cm)
-    #text(size: 10pt, fill: luma(100), font: "Times New Roman")[Springer · Lecture Notes in Physics 1052 · 2026]
-    #v(0.7cm)
-    #block(width: 52%)[
-      #line(length: 100%, stroke: 0.6pt + luma(160))
-    ]
-    #v(0.4cm)
-    #text(size: 13pt, font: ("Times New Roman", "Noto Serif SC"))[坟头草　译]
-    #v(0.2cm)
-    #text(size: 9.5pt, fill: luma(110))[据英文原版译出，全部章节、公式、图题、习题与参考文献均已保留]
-  ]
-]
+#b1-cover(
+  layout: "dark",
+  motif: "particles",
+  bg: rgb("#101a33"),
+  bg2: rgb("#1b2c55"),
+  accent: rgb("#7cc4e8"),
+  paper: rgb("#f1f4f8"),
+  ink: rgb("#10162a"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "ASTROPARTICLE PHYSICS · 粒子天体物理",
+  title: "暗物质导论",
+  subtitle: "证据、候选者与实验搜寻",
+  orig: "Introduction to Dark Matter: Evidence, Candidates, and Experimental Searches",
+  authors: "Laura Baudis　著",
+  translator: "坟头草　译",
+  source: "原著：Springer，2026 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 
 // ---------- 版权信息 ----------
 #page(header: none)[

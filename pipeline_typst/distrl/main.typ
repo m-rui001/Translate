@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 《分布强化学习》中文译本
 // Marc G. Bellemare, Will Dabney, Mark Rowland 著；坟头草 译
 // Typst 0.15+
@@ -6,27 +7,32 @@
 #show: book
 
 // ================= 封面 =================
-#page(header: none, footer: none)[
-  #v(2.6cm)
-  #align(center)[
-    #text(size: 29pt, weight: "bold", fill: rgb("#1a3c6e"))[分布强化学习]
-    #v(0.7cm)
-    #text(size: 14pt, fill: rgb("#233d5c"))[Distributional Reinforcement Learning]
-    #v(1.8cm)
-    #line(length: 55%, stroke: 0.7pt + rgb("#1a3c6e"))
-    #v(1.2cm)
-    #text(size: 13.5pt)[Marc G. Bellemare　Will Dabney　Mark Rowland]
-    #v(0.4cm)
-    #text(size: 10.5pt, fill: luma(90))[The MIT Press · 2023]
-    #v(2.0cm)
-    #text(size: 12.5pt)[坟头草　译]
-    #v(0.4cm)
-    #text(size: 9.5pt, fill: luma(115))[中文学术译本 · 依据 MIT Press 2023 年版]
-  ]
-]
-
-// ================= 目录 =================
-#pagebreak()
+#b1-cover(
+  layout: "dark",
+  motif: "curve",
+  bg: rgb("#2e1a3e"),
+  bg2: rgb("#4a2b5e"),
+  accent: rgb("#f0a35e"),
+  paper: rgb("#f6f1ec"),
+  ink: rgb("#1e1628"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "REINFORCEMENT LEARNING · 强化学习",
+  title: "分布强化学习",
+  subtitle: "",
+  orig: "Distributional Reinforcement Learning",
+  authors: "Marc G. Bellemare　Will Dabney　Mark Rowland　著",
+  translator: "坟头草　译",
+  source: "原著：The MIT Press，2023",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 18pt,
+  auth-size: 10pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 #set text(size: 10pt)
 #outline(
   title: [#text(size: 19pt, weight: "bold", fill: rgb("#1a3c6e"))[目录]],

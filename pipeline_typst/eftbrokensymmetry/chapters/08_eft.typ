@@ -61,7 +61,8 @@ MC 形式的分量 $omega^A$ 与矢量场 $xi^A$ 在良定义意义下相互对�
 
 在 $G$ 下，MC 形式的未破缺部分与破缺部分变换为
 
-#eqn("8.9")[$ omega_parallel(pi) ->^g omega_parallel(pi'(pi, g)) = h(pi, g) omega_parallel(pi) h(pi, g)^(-1) - i h(pi, g) dif h(pi, g)^(-1) , quad omega_perp(pi) ->^g omega_perp(pi'(pi, g)) = h(pi, g) omega_perp(pi) h(pi, g)^(-1) . $]
+#eqn("8.9")[$ omega_parallel(pi) ->^g omega_parallel(pi'(pi, g)) = h(pi, g) omega_parallel(pi) h(pi, g)^(-1) - i h(pi, g) dif h(pi, g)^(-1) , \
+  quad omega_perp(pi) ->^g omega_perp(pi'(pi, g)) = h(pi, g) omega_perp(pi) h(pi, g)^(-1) . $]
 
 用微分几何语言，$G\/H$ 上张量场的无穷小对称变换由沿矢量场 $xi^A$ 的李导数给出。结合（8.3）与（8.9）因而对应于
 
@@ -201,7 +202,9 @@ $g_(a b)$ 与 $overline(g)_(a b)$ 项必须严格 $G$ 不变。确实，假如�
 
 让我总结迄今所得。所作基本假定是：内部对称群 $G$ 自发破缺到子群 $H$，但连续时空平移与空间旋转对称性保持完整。于是在 $d >= 2$ 空间维中，有效拉格朗日量中至多含 NG 场两个导数的部分取一般形式
 
-#eqn("8.33")[$ cal(L)_("eff")^((0, 1)) = c_a(pi) dot(pi)^a , quad cal(L)_("eff")^((2, 0)) = -1/2 kappa_(c d) omega_a^c(pi) omega_b^d(pi) nabla pi^a dot nabla pi^b - 1/2 lambda_(c d) omega_a^c(pi) omega_b^d(pi) epsilon_(r s) partial_r pi^a partial_s pi^b , quad cal(L)_("eff")^((0, 2)) = 1/2 overline(kappa)_(c d) omega_a^c(pi) omega_b^d(pi) dot(pi)^a dot(pi)^b . $]
+#eqn("8.33")[$ cal(L)_("eff")^((0, 1)) = c_a(pi) dot(pi)^a , quad cal(L)_("eff")^((2, 0)) = -1/2 kappa_(c d) omega_a^c(pi) omega_b^d(pi) nabla pi^a dot nabla pi^b \
+  quad - 1/2 lambda_(c d) omega_a^c(pi) omega_b^d(pi) epsilon_(r s) partial_r pi^a partial_s pi^b , \
+  quad cal(L)_("eff")^((0, 2)) = 1/2 overline(kappa)_(c d) omega_a^c(pi) omega_b^d(pi) dot(pi)^a dot(pi)^b . $]
 
 这里 $kappa_(a b)$ 与 $overline(kappa)_(a b)$ 是常数对称 $H$ 不变矩阵：
 
@@ -300,7 +303,8 @@ Leutwyler [7] 证明，$W\{A\}$ 的规范不变性足以确保有效作用量 $S
 
 定义规范化 MC 形式，可以使类比显式。这个取值于 $frak(g)$ 的 1-形式可以再次拆成未破缺与破缺部分 $Omega = Omega_parallel + Omega_perp$。它们在 $G$ 局域作用下继承变换规则（8.9）：
 
-#eqn("8.48")[$ Omega_parallel(pi, A) ->^g Omega_parallel(pi', A') = h(pi, g) Omega_parallel(pi, A) h(pi, g)^(-1) - i h(pi, g) dif h(pi, g)^(-1) , quad Omega_perp(pi, A) ->^g Omega_perp(pi', A') = h(pi, g) Omega_perp(pi, A) h(pi, g)^(-1) . $]
+#eqn("8.48")[$ Omega_parallel(pi, A) ->^g Omega_parallel(pi', A') = h(pi, g) Omega_parallel(pi, A) h(pi, g)^(-1) - i h(pi, g) dif h(pi, g)^(-1) , \
+  quad Omega_perp(pi, A) ->^g Omega_perp(pi', A') = h(pi, g) Omega_perp(pi, A) h(pi, g)^(-1) . $]
 
 第二步是认识到可以暂时忘掉 $Omega_parallel, Omega_perp$ 用 NG 场 $pi^a$ 与规范场 $A_mu^A$ 表示的起源。为构造有效作用量，我们需要的只是 $-Omega_parallel$ 像 $H$ 的规范场一样变换，而 $Omega_perp$ 在 $H$ 伴随作用下线性变换。一旦找到局域 $H$ 不变作用量 $S_("eff")\{Omega_parallel, Omega_perp\}$，就可以用（8.47）重构对 $pi^a, A_mu^A$ 的依赖。现在通过对 $Omega_parallel$ 与 $Omega_perp$ 变分作用量定义两个新矢量场：
 
@@ -360,7 +364,9 @@ Leutwyler [7] 证明，$W\{A\}$ 的规范不变性足以确保有效作用量 $S
 
 是在局域 $G$ 变换下协变的 NG 场导数的正确定义。总之，至二阶导数的有效拉格朗日量于是可以写成
 
-#eqn("8.60")[$ cal(L)_("eff")^((0, 1)) = -sigma_A omega_a^A(pi) dot(pi)^a + sigma_A nu_B^A(pi) A_0^B , quad cal(L)_("eff")^((2, 0)) = -1/2 kappa_(c d) omega_a^c(pi) omega_b^d(pi) D pi^a dot D pi^b - 1/2 lambda_(c d) omega_a^c(pi) omega_b^d(pi) epsilon_(r s) D_r pi^a D_s pi^b , quad cal(L)_("eff")^((0, 2)) = 1/2 overline(kappa)_(c d) omega_a^c(pi) omega_b^d(pi) D_0 pi^a D_0 pi^b . $]
+#eqn("8.60")[$ cal(L)_("eff")^((0, 1)) = -sigma_A omega_a^A(pi) dot(pi)^a + sigma_A nu_B^A(pi) A_0^B , \
+  quad cal(L)_("eff")^((2, 0)) = -1/2 kappa_(c d) omega_a^c(pi) omega_b^d(pi) D pi^a dot D pi^b - 1/2 lambda_(c d) omega_a^c(pi) omega_b^d(pi) epsilon_(r s) D_r pi^a D_s pi^b , \
+  quad cal(L)_("eff")^((0, 2)) = 1/2 overline(kappa)_(c d) omega_a^c(pi) omega_b^d(pi) D_0 pi^a D_0 pi^b . $]
 
 #example("8.7", [
   描述系统统计多体态的化学势可以作为恒定时间规范场引入其拉格朗日量（见 [11] 第 2 章）。因此在（8.60）中替换 $A_mu^A -> delta_mu^0 mu^A$ 允许我们分析一组化学势 $mu^A$ 对 EFT 的影响。特别地，可以由此确定化学势触发的基态及其上 NG 模式谱。详细讨论见 [12]，那里用此设置确定 6.4.3 节引入的有质量 NG 玻色子谱。\
@@ -448,7 +454,9 @@ Leutwyler [7] 证明，$W\{A\}$ 的规范不变性足以确保有效作用量 $S
 
 有了这些准备，由最低阶有效拉格朗日量（8.33）得到的 EoM 可以写成
 
-#eqn("8.74")[$ sigma_(a b) omega_0^b - (overline(kappa)_(a b) D_0 omega_0^b - f_(a b)^d overline(kappa)_(c d) omega_0^b omega_0^c) + (kappa_(a b) delta^(r s) D_r omega_s^b - f_(a b)^d kappa_(c d) delta^(r s) omega_r^b omega_s^c) + 1/2 (f_(a b)^d lambda_(c d) + f_(b c)^d lambda_(a d) + f_(c a)^d lambda_(b d)) epsilon_(r s) omega_r^b omega_s^c + m_rho R(U(pi))^rho_sigma R(i Q_a)^sigma_tau eta_tau = 0 . $]
+#eqn("8.74")[$ sigma_(a b) omega_0^b - (overline(kappa)_(a b) D_0 omega_0^b - f_(a b)^d overline(kappa)_(c d) omega_0^b omega_0^c) \
+  quad + (kappa_(a b) delta^(r s) D_r omega_s^b - f_(a b)^d kappa_(c d) delta^(r s) omega_r^b omega_s^c) \
+  quad + 1/2 (f_(a b)^d lambda_(c d) + f_(b c)^d lambda_(a d) + f_(c a)^d lambda_(b d)) epsilon_(r s) omega_r^b omega_s^c + m_rho R(U(pi))^rho_sigma R(i Q_a)^sigma_tau eta_tau = 0 . $]
 
 这看起来并不特别优雅，但还不算太糟。具体应用中常常缺少（8.74）中的一项或多项。最后一项在严格对称极限下显然消失。正比于 $epsilon_(r s)$ 的项在 $d != 2$ 空间维不存在。此外，所有含三个破缺指标结构常数 $f_(a b)^c$ 之类的项对对称陪集空间消失（见 7.3.2 节）。最后一个使（8.74）形式大幅简化的特殊情形值得明确写出。
 
@@ -467,7 +475,9 @@ Leutwyler [7] 证明，$W\{A\}$ 的规范不变性足以确保有效作用量 $S
 #notebox[
   若想知道 EoM 如何依赖外部规范场 $A_mu^A$ 呢？看起来可以通过把（8.74）中处处把 $omega_mu^a$ 与 $omega_mu^alpha$ 替换为规范化对应物 $Omega_mu^a, Omega_mu^alpha$ 来得到规范不变 EoM。然而这一天真猜测隐藏着微妙之处。第一，我们从 8.1 与 8.2 节知道存在允许的 $sigma_(a b)$ 值，使 $G$ 对称性不能规范化。问题在于并非（8.74）的每个修改都使它成为良定义变分方程。也就是说，可能无法自下而上从规范化 EoM 构造拉格朗日量。不难证明，规范化 EoM 的一致性与相应作用量的背景规范不变性要求 $sigma_(a b)$ 满足约束（8.28）。\
   第二，即使 $G$ 对称性可规范化，也不明显的是把 $omega_mu^a$ 与 $omega_mu^alpha$ 最小替换为 $Omega_mu^a$ 与 $Omega_mu^alpha$ 是否给出正确规范化 EoM。重复 EoM 推导但这次从规范化拉格朗日量（8.60）出发，得到的是（8.74）的如下代替：
-  #eqn("8.77")[$ -f_(a b)^C sigma_C Omega_0^b - (overline(kappa)_(a b) D_0 Omega_0^b - f_(a b)^d overline(kappa)_(c d) Omega_0^b Omega_0^c) + (kappa_(a b) delta^(r s) D_r Omega_s^b - f_(a b)^d kappa_(c d) delta^(r s) Omega_r^b Omega_s^c) + 1/2 (f_(a b)^d lambda_(c d) + f_(b c)^d lambda_(a d) + f_(c a)^d lambda_(b d)) epsilon_(r s) Omega_r^b Omega_s^c - 1/2 lambda_(a b) epsilon_(r s) U(pi)^(-1) F_(r s) U(pi) + m_rho R(U(pi))^rho_sigma R(i Q_a)^sigma_tau eta_tau = 0 . $]
+  #eqn("8.77")[$ -f_(a b)^C sigma_C Omega_0^b - (overline(kappa)_(a b) D_0 Omega_0^b - f_(a b)^d overline(kappa)_(c d) Omega_0^b Omega_0^c) \
+  quad + (kappa_(a b) delta^(r s) D_r Omega_s^b - f_(a b)^d kappa_(c d) delta^(r s) Omega_r^b Omega_s^c) \
+  quad + 1/2 (f_(a b)^d lambda_(c d) + f_(b c)^d lambda_(a d) + f_(c a)^d lambda_(b d)) epsilon_(r s) Omega_r^b Omega_s^c - 1/2 lambda_(a b) epsilon_(r s) U(pi)^(-1) F_(r s) U(pi) + m_rho R(U(pi))^rho_sigma R(i Q_a)^sigma_tau eta_tau = 0 . $]
   这里 $F_(mu nu) equiv partial_mu A_nu - partial_nu A_mu - i[A_mu, A_nu]$ 是 $A_mu$ 的场强张量。第一项的轻微修改与 $G$ 对称性只有在 $sigma_(a b) = -f_(a b)^C sigma_C$ 时才能规范化的事实一致。然而最重要的是存在一个无法通过对（8.74）天真规范化猜到的额外项。这有有趣后果。即使 2-形式 $(1\/2) lambda_(a b) omega^a(pi) and omega^b(pi)$ 闭，从而只贡献表面项，规范化它也会导致拉格朗日量以及 EoM 的非平凡修改。
 ]
 

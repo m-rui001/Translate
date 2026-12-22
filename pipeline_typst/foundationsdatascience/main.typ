@@ -1,6 +1,7 @@
 // 《数据科学基础》中文译本 · 主文件
 // 编译：typst compile main.typ "../../out/数据科学基础（坟头草译）.pdf"
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #show: book
 
@@ -9,7 +10,7 @@
   author: ("Avrim Blum", "John Hopcroft", "Ravindran Kannan", "坟头草"),
 )
 
-#cover-page()
+#b2cover-page()
 #imprint-page()
 
 #set page(numbering: "i")

@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 #import "template.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
 
@@ -7,78 +8,32 @@
 #set page(header: none, numbering: none, margin: (x: 2.3cm, top: 2.2cm, bottom: 2.0cm))
 #set par(first-line-indent: 0pt)
 
-#block(height: 100%, width: 100%)[
-  #align(center)[
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 9.5pt, fill: luma(95), tracking: 0.06em)[
-      Compact Textbooks in Mathematics
-    ]
-  ]
-  #v(1.25em)
-  #line(length: 100%, stroke: 0.6pt + luma(150))
-  #v(4.6em)
-  #align(center)[
-    #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", size: 35pt, fill: accent, tracking: 0.08em)[
-      微分几何
-    ]
-    #v(0.85em)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 18.5pt, fill: accent2)[
-      从弹性曲线到 Willmore 曲面
-    ]
-    #v(1.5em)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt, fill: luma(95))[
-      Differential Geometry: From Elastic Curves to Willmore Surfaces
-    ]
-    #v(2.4em)
-    #canvas({
-      import draw: *
-      // 抽象曲线与曲面纹样
-      let blue = rgb("#2f6f8f")
-      let gold = rgb("#b07a45")
-      bezier(
-        (0.4, 0.7), (2.0, 2.0), (4.2, -0.9), (6.2, 0.9),
-        stroke: (paint: blue, thickness: 1.5pt),
-      )
-      bezier(
-        (6.2, 0.9), (7.6, 2.1), (9.2, 0.2), (10.2, 1.0),
-        stroke: (paint: blue, thickness: 1.5pt),
-        mark: (end: "stealth", fill: blue, scale: 0.7),
-      )
-      bezier(
-        (0.2, -0.4), (2.6, 0.6), (4.0, 1.4), (6.0, 0.2),
-        stroke: (paint: gold, thickness: 1.1pt, dash: ("dot", 2pt)),
-      )
-      bezier(
-        (6.0, 0.2), (7.8, -0.8), (9.0, 0.9), (10.4, 0.5),
-        stroke: (paint: gold, thickness: 1.1pt, dash: ("dot", 2pt)),
-      )
-      circle((5.2, 0.75), radius: 0.24, fill: rgb("#eef4f8"), stroke: 1.2pt + blue)
-      line((5.2, 0.75), (6.1, 1.25), stroke: 1.1pt + blue, mark: (end: "stealth", fill: blue, scale: 0.55))
-    })
-    #v(2.3em)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 14pt, fill: luma(25))[
-      Ulrich Pinkall　·　Oliver Gross
-    ]
-    #v(0.75em)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 10.3pt, fill: luma(85))[
-      著　·　Birkhäuser / Springer Nature 2024
-    ]
-  ]
-  #v(1fr)
-  #align(center)[
-    #line(length: 42%, stroke: 0.50pt + luma(150))
-    #v(0.75em)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 12.2pt, fill: accent)[坟头草　译]
-    #v(0.5em)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 8.6pt, fill: luma(105))[
-      中文译本 · 依据 CC BY 4.0 许可译出
-    ]
-  ]
-]
-
-// ============================================================
-//  版权与许可页（罗马数字 i）
-// ============================================================
-#pagebreak()
+#b1-cover(
+  layout: "dark",
+  motif: "curve",
+  bg: rgb("#161b44"),
+  bg2: rgb("#262e66"),
+  accent: rgb("#5fd0d8"),
+  paper: rgb("#f2f1f7"),
+  ink: rgb("#14152b"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "DIFFERENTIAL GEOMETRY · 微分几何",
+  title: "微分几何",
+  subtitle: "从弹性曲线到 Willmore 曲面",
+  orig: "Differential Geometry: From Elastic Curves to Willmore Surfaces",
+  authors: "Ulrich Pinkall　Oliver Gross　著",
+  translator: "坟头草　译",
+  source: "原著：Birkhäuser，2024 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 #set page(numbering: "i", number-align: center, header: none, margin: (inside: 2.1cm, outside: 1.8cm, top: 2.1cm, bottom: 1.9cm))
 #counter(page).update(1)
 #set par(first-line-indent: 0pt, leading: 0.86em, spacing: 0.7em)

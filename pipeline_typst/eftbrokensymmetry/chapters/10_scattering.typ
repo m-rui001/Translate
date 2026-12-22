@@ -160,7 +160,9 @@ NG 玻色子可以是作用量中某个场的基本激发。带中间单粒子 N
 
 为看出曲率张量如何进入振幅，让我明确写出最简单的四粒子与五粒子振幅情形：
 
-#eqn("10.25")[$ cal(A)_(a_1 a_2 a_3 a_4)(p_1, p_2, p_3, p_4) = -s_(24) R_(a_1 a_2 a_3 a_4) - s_(34) R_(a_1 a_3 a_2 a_4) , quad cal(A)_(a_1 a_2 a_3 a_4 a_5)(p_1, p_2, p_3, p_4, p_5) = -s_(45) hat(nabla)_(a_3) R_(a_1 a_4 a_2 a_5) - s_(25) hat(nabla)_(a_4) R_(a_1 a_2 a_3 a_5) - s_(35) hat(nabla)_(a_4) R_(a_1 a_3 a_2 a_5) - s_(34) hat(nabla)_(a_5) R_(a_1 a_3 a_2 a_4) - (s_(24) + s_(45)) hat(nabla)_(a_5) R_(a_1 a_2 a_3 a_4) . $]
+#eqn("10.25")[$ cal(A)_(a_1 a_2 a_3 a_4)(p_1, p_2, p_3, p_4) = -s_(24) R_(a_1 a_2 a_3 a_4) - s_(34) R_(a_1 a_3 a_2 a_4) , \
+  quad cal(A)_(a_1 a_2 a_3 a_4 a_5)(p_1, p_2, p_3, p_4, p_5) = -s_(45) hat(nabla)_(a_3) R_(a_1 a_4 a_2 a_5) - s_(25) hat(nabla)_(a_4) R_(a_1 a_2 a_3 a_5) \
+  quad - s_(35) hat(nabla)_(a_4) R_(a_1 a_3 a_2 a_5) - s_(34) hat(nabla)_(a_5) R_(a_1 a_3 a_2 a_4) - (s_(24) + s_(45)) hat(nabla)_(a_5) R_(a_1 a_2 a_3 a_4) . $]
 
 这里我为能量–动量为 $p_i^mu$、味为 $a_i$ 的粒子散射振幅引入了紧凑记号。所有能量–动量（现在及以后）都取向内。变量 $s_(i j) equiv (p_i + p_j)^2$ 把标准曼德尔施塔姆变量推广到任意粒子数过程。最后为记号简洁省略了曲率张量的自变量 $(0)$。
 
@@ -170,7 +172,8 @@ NG 玻色子可以是作用量中某个场的基本激发。带中间单粒子 N
 
 有了上述评论，让我们看结果。第一，四粒子振幅在任一个能量–动量 $p_i^mu$ 取零的极限下消失。这归结为相对论性四粒子散射过程的非常特殊运动学。五粒子振幅更有趣。我们的表达式被设计得使最后一个粒子的软极限透明#footnote[振幅当然在能量–动量与味标签的任何同时置换下不变。这种置换不变性只是隐藏在紧凑表达式（10.25）中。]：
 
-#eqn("10.26")[$ lim_(p_5 -> 0) cal(A)_(a_1 a_2 a_3 a_4 a_5)(p_1, p_2, p_3, p_4, p_5) = -s_(24) hat(nabla)_(a_5) R_(a_1 a_2 a_3 a_4) - s_(34) hat(nabla)_(a_5) R_(a_1 a_3 a_2 a_4) = hat(nabla)_(a_5) cal(A)_(a_1 a_2 a_3 a_4)(p_1, p_2, p_3, p_4) . $]
+#eqn("10.26")[$ lim_(p_5 -> 0) cal(A)_(a_1 a_2 a_3 a_4 a_5)(p_1, p_2, p_3, p_4, p_5) = -s_(24) hat(nabla)_(a_5) R_(a_1 a_2 a_3 a_4) - s_(34) hat(nabla)_(a_5) R_(a_1 a_3 a_2 a_4) \
+  quad = hat(nabla)_(a_5) cal(A)_(a_1 a_2 a_3 a_4)(p_1, p_2, p_3, p_4) . $]
 
 这是几何软定理的特例：
 
@@ -232,7 +235,8 @@ NG 玻色子可以是作用量中某个场的基本激发。带中间单粒子 N
   #eqn("10.40")[$ cal(A)_(1 1 2 2)(p_1, p_2, p_3, p_4) = (3 s_(12))/(4v^2) , quad cal(A)_(theta theta 2 2)(p_1, p_2, p_3, p_4) = -(s_(12))/(4v^2) . $]
   由置换不变性，同类结果适用于把 $p_3^mu$ 或 $p_4^mu$ 取零的软极限。另一方面，从（10.38）显然，$cal(A)_(theta 1 2 2 2)(p_1, ..., p_5)$ 对 $p_1^mu$ 或 $p_2^mu$ 的软极限消失。\
   （10.37）中的三次相互作用算符可以通过场重定义 $pi^a = phi^a + c theta epsilon_(a b) phi^b$（$c equiv 1\/(2v)$）移除。这导致拉格朗日量
-  #eqn("10.41")[$ cal(L)_("eff")^((2)) = 1/2 (1 + c^2 theta^2) partial_mu bold(phi) dot partial^mu bold(phi) + 1/2 (1 - c^2 bold(phi)^2) (partial_mu theta)^2 + (c^2)/4 partial_mu(theta^2) partial^mu(bold(phi)^2) + (c^3)/3 partial_mu(theta^3) bold(phi) times partial^mu bold(phi) + (c^2)/2 (1 + c^2 theta^2) [bold(phi) times partial_mu bold(phi)]^2 - c bold(phi)^2 partial_mu theta , $]
+  #eqn("10.41")[$ cal(L)_("eff")^((2)) = 1/2 (1 + c^2 theta^2) partial_mu bold(phi) dot partial^mu bold(phi) + 1/2 (1 - c^2 bold(phi)^2) (partial_mu theta)^2 + (c^2)/4 partial_mu(theta^2) partial^mu(bold(phi)^2) \
+    quad + (c^3)/3 partial_mu(theta^3) bold(phi) times partial^mu bold(phi) + (c^2)/2 (1 + c^2 theta^2) [bold(phi) times partial_mu bold(phi)]^2 - c bold(phi)^2 partial_mu theta , $]
   其中我使用记号 $bold(phi) equiv (phi^1, phi^2)$ 与 $bold(phi) times partial_mu bold(phi) equiv epsilon_(a b) phi^a partial_mu phi^b$ 以避免指标泛滥。（10.41）第二行第一项通过分部积分等价于 $-(c^3\/3) theta^3 bold(phi) times square bold(phi)$，因而不贡献于理论的树级五粒子振幅。所有这类振幅因此编码在单个算符 $-c^3 partial^mu theta bold(phi)^2 (bold(phi) times partial_mu bold(phi))$ 中。这表明 $cal(A)_(theta 1 2 2 2)$ 与 $cal(A)_(theta 2 1 1 1)$ 是唯一非零五粒子振幅，使重现（10.38）变得容易。
 ])
 
@@ -346,11 +350,14 @@ DBI 拉格朗日量（10.49）不含任何无导数字段这一事实自动保�
 
 其中 $Lambda_(D+2)$ 是质量量纲为 $D + 2$ 的（非零）常数，$epsilon_(mu nu)$ 是无迹对称参数张量。这是广义局域变换的另一个非平凡例子。为检查（10.56）是否使拉格朗日量（10.55）准不变，只需考察相应作用量平移的变分 $delta_epsilon S_("Gal")$ 关于 $pi$。直接计算给出
 
-#eqn("10.57")[$ (delta(delta_epsilon S_("Gal")))/(delta pi) = 2 sum_(n=0)^D c_n [n(n + 1) X_n + 1/Lambda_(D+2) (D - n)(D - n - 1) X_(n+2)] , quad X_n equiv epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) epsilon_(mu_n nu_n) product_(i=1)^(n-1) (partial_(mu_i) partial_(nu_i) pi) ; $]
+#eqn("10.57")[$ (delta(delta_epsilon S_("Gal")))/(delta pi) = 2 sum_(n=0)^D c_n [n(n + 1) X_n + 1/Lambda_(D+2) (D - n)(D - n - 1) X_(n+2)] , \
+  quad X_n equiv epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) epsilon_(mu_n nu_n) product_(i=1)^(n-1) (partial_(mu_i) partial_(nu_i) pi) ; $]
 
 希望验证的读者可能想利用辅助恒等式
 
-#eqn("10.58")[$ epsilon^(mu_1 ... mu_(n+2) lambda_(n+3) ... lambda_D) epsilon^(nu_1 ... nu_(n+2) lambda_(n+3) ... lambda_D) epsilon_(mu_(n+2) nu_(n+2)) product_(i=1)^(n+1) (partial_(mu_i) partial_(nu_i) pi) = 1/((D - n)(D - n - 1)) epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) [epsilon_(alpha beta) n (partial_alpha partial_(mu_n) pi)(partial_beta partial_(nu_n) pi) product_(i=1)^(n-1) (partial_(mu_i) partial_(nu_i) pi) - (partial_alpha partial_beta pi) product_(i=1)^n (partial_(mu_i) partial_(nu_i) pi)] . $]
+#eqn("10.58")[$ epsilon^(mu_1 ... mu_(n+2) lambda_(n+3) ... lambda_D) epsilon^(nu_1 ... nu_(n+2) lambda_(n+3) ... lambda_D) epsilon_(mu_(n+2) nu_(n+2)) product_(i=1)^(n+1) (partial_(mu_i) partial_(nu_i) pi) \
+  quad = 1/((D - n)(D - n - 1)) epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) \
+  quad times [epsilon_(alpha beta) n (partial_alpha partial_(mu_n) pi)(partial_beta partial_(nu_n) pi) product_(i=1)^(n-1) (partial_(mu_i) partial_(nu_i) pi) - (partial_alpha partial_beta pi) product_(i=1)^n (partial_(mu_i) partial_(nu_i) pi)] . $]
 
 拉格朗日量（10.55）的准不变性现在等价于（10.57）消失，导致耦合 $c_n$ 的递推关系，其解为
 
@@ -370,7 +377,8 @@ DBI 拉格朗日量（10.49）不含任何无导数字段这一事实自动保�
 
 考虑单种 NG 玻色子的 EFT。该 EFT 的对称性由角动量算符 $J_(mu nu)$ 与能量–动量 $P_mu$ 以及自发破缺标量生成元 $Q$ 生成。$J_(mu nu)$ 与 $P_mu$ 之间的交换关系由庞加莱代数固定。此外 $[J_(mu nu), Q] = 0$ 表示 $Q$ 是标量，而 $[P_mu, Q] = 0$ 是 $Q$ 生成内部对称性所需。现在添加洛伦兹矢量算符 $K_mu$，生成负责散射振幅软极限增强的尝试性隐藏对称性。洛伦兹不变性把 $K_mu$ 与其他生成元的交换关系限制为#footnote[在 $D = 3$ 或 $D = 4$ 时空维，部分交换关系可加入含 LC 张量的附加项。不过结果证明这些无关紧要，因为它们要么被雅可比恒等式禁止，要么可吸收进生成元重定义。]
 
-#eqn("10.61")[$ [J_(mu nu), K_lambda] = i(g_(nu lambda) K_mu - g_(mu lambda) K_nu) , quad [P_mu, K_nu] = i(a g_(mu nu) Q + b J_(mu nu)) , quad [K_mu, K_nu] = i c J_(mu nu) , quad [K_mu, Q] = i(d P_mu + e K_mu) . $]
+#eqn("10.61")[$ [J_(mu nu), K_lambda] = i(g_(nu lambda) K_mu - g_(mu lambda) K_nu) , quad [P_mu, K_nu] = i(a g_(mu nu) Q + b J_(mu nu)) , \
+  quad [K_mu, K_nu] = i c J_(mu nu) , quad [K_mu, Q] = i(d P_mu + e K_mu) . $]
 
 参数 $a, b, c, d, e$ 不能任意取值，因为要对应良定义李代数，交换关系必须满足一组雅可比恒等式。直接计算导致代数独立约束 $a e = 0$、$b = 0$、$c = -a d$。若 $[P_mu, K_nu]$ 非零（这是 $K_mu$ 生成对称性影响散射振幅动量依赖所必需的），则 $a$ 也必须非零。通过 $Q -> Q\/a$ 重定义 $Q$ 吸收它后，（10.61）中未被洛伦兹不变性固定的三个交换关系约化为
 

@@ -24,8 +24,8 @@
     // 芯片主体
     rect((cx - 1.25, cy - 1.25), (cx + 1.25, cy + 1.25), radius: 0.12, fill: rgb("#1d4a6b"), stroke: (paint: rgb("#8fb3cc"), thickness: 1pt))
     rect((cx - 0.72, cy - 0.72), (cx + 0.72, cy + 0.72), radius: 0.06, fill: rgb("#245c82"), stroke: (paint: rgb("#b8d0e0"), thickness: 0.7pt))
-    content((cx, cy + 0.18), [CPS], size: 15pt, fill: rgb("#f2f6fa"))
-    content((cx, cy - 0.32), [嵌入式系统], size: 7pt, fill: rgb("#d8e6f0"))
+    content((cx, cy + 0.18), text(size: 15pt, fill: rgb("#f2f6fa"), {[CPS]}))
+    content((cx, cy - 0.32), text(size: 7pt, fill: rgb("#d8e6f0"), {[嵌入式系统]}))
     // 芯片引脚
     for i in range(6) {
       let off = -0.9 + i * 0.36
@@ -34,10 +34,10 @@
       line((cx+off, cy - 1.25), (cx+off, cy - 1.85), stroke: (paint: rgb("#8fb3cc"), thickness: 0.7pt))
       line((cx+off, cy + 1.25), (cx+off, cy + 1.85), stroke: (paint: rgb("#8fb3cc"), thickness: 0.7pt))
     }
-    content((0.55, 6.45), [感知], size: 7pt, fill: rgb("#c9d9e6"))
-    content((7.45, 6.65), [通信], size: 7pt, fill: rgb("#c9d9e6"))
-    content((0.55, 0.55), [控制], size: 7pt, fill: rgb("#c9d9e6"))
-    content((7.35, 0.75), [计算], size: 7pt, fill: rgb("#c9d9e6"))
+    content((0.55, 6.45), text(size: 7pt, fill: rgb("#c9d9e6"), {[感知]}))
+    content((7.45, 6.65), text(size: 7pt, fill: rgb("#c9d9e6"), {[通信]}))
+    content((0.55, 0.55), text(size: 7pt, fill: rgb("#c9d9e6"), {[控制]}))
+    content((7.35, 0.75), text(size: 7pt, fill: rgb("#c9d9e6"), {[计算]}))
   }))
   pad(left: 22mm, right: 22mm, top: 88mm, bottom: 18mm)[
     #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 10.5pt, tracking: 0.18em, fill: rgb("#e0a45c"))[计算机科学与工程 · 嵌入式与信息物理系统]

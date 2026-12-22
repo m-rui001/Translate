@@ -31,11 +31,11 @@
   import draw: *
   set-style(stroke: (paint: rgb("#173f5f"), thickness: 0.9pt), fill: white)
   rect((0.3, 0.2), (12.6, 2.5), radius: 0.18, stroke: (paint: rgb("#173f5f"), thickness: 1.1pt))
-  content((6.45, 2.15), [信息物理系统（CPS）], size: 10pt)
+  content((6.45, 2.15), text(size: 10pt, {[信息物理系统（CPS）]}))
   rect((0.8, 0.55), (5.0, 1.55), radius: 0.1, fill: rgb("#eaf1f7"))
-  content((2.9, 1.05), [嵌入式系统], size: 10pt)
+  content((2.9, 1.05), text(size: 10pt, {[嵌入式系统]}))
   rect((6.9, 0.55), (12.1, 1.55), radius: 0.1, fill: rgb("#f3efe7"))
-  content((9.5, 1.05), [物理环境], size: 10pt)
+  content((9.5, 1.05), text(size: 10pt, {[物理环境]}))
 }), width: 76%)
 
 在美国国家科学基金会的项目征集指南中，还提到了通信 [412]：“新兴的 CPS 将是协调的、分布式的和互联的，并且必须具有鲁棒性和响应性。”
@@ -315,28 +315,28 @@ Sundmaeker 等人关于物联网的报告 [516] 中也包含了一份挑战清�
   import draw: *
   set-style(stroke: (paint: rgb("#173f5f"), thickness: 0.8pt), fill: white)
   // 左侧输入
-  content((0.9, 4.55), [应用领域知识], size: 7.2pt)
+  content((0.9, 4.55), text(size: 7.2pt, {[应用领域知识]}))
   rect((0.15, 3.55), (1.75, 4.35), radius: 0.12, fill: rgb("#f6f2e9"))
-  content((0.95, 3.95), [硬件组件], size: 7.2pt)
+  content((0.95, 3.95), text(size: 7.2pt, {[硬件组件]}))
   rect((0.15, 2.55), (1.75, 3.35), radius: 0.12, fill: rgb("#f6f2e9"))
-  content((0.95, 2.95), [系统软件\ (RTOS …)], size: 7.2pt)
+  content((0.95, 2.95), text(size: 7.2pt, {[系统软件\ (RTOS …)]}))
   // 规约 -> 设计库
   rect((2.4, 3.25), (4.0, 4.05), radius: 0.12, fill: rgb("#eaf1f7"))
-  content((3.2, 3.65), [规约], size: 8pt)
+  content((3.2, 3.65), text(size: 8pt, {[规约]}))
   rect((4.75, 2.75), (7.15, 4.35), radius: 0.12, fill: rgb("#eaf1f7"))
-  content((5.95, 3.9), [设计库], size: 8pt)
-  content((5.95, 3.35), [版本管理\ 设计模型], size: 6.5pt)
+  content((5.95, 3.9), text(size: 8pt, {[设计库]}))
+  content((5.95, 3.35), text(size: 6.5pt, {[版本管理\ 设计模型]}))
   // 映射 -> 优化 -> 评估/确认 -> 测试
   rect((7.75, 3.9), (9.85, 4.55), radius: 0.12, fill: rgb("#eaf1f7"))
-  content((8.8, 4.22), [应用映射], size: 8pt)
+  content((8.8, 4.22), text(size: 8pt, {[应用映射]}))
   rect((7.75, 2.75), (9.85, 3.45), radius: 0.12, fill: rgb("#eaf1f7"))
-  content((8.8, 3.1), [优化], size: 8pt)
+  content((8.8, 3.1), text(size: 8pt, {[优化]}))
   rect((7.35, 1.55), (10.25, 2.25), radius: 0.12, fill: rgb("#eaf1f7"))
-  content((8.8, 1.9), [评估与确认], size: 8pt)
+  content((8.8, 1.9), text(size: 8pt, {[评估与确认]}))
   rect((9.55, 0.4), (11.5, 1.05), radius: 0.12, fill: white, stroke: (paint: rgb("#173f5f"), thickness: 0.8pt, dash: "dashed"))
-  content((10.52, 0.72), [测试], size: 8pt)
+  content((10.52, 0.72), text(size: 8pt, {[测试]}))
   rect((12.05, 3.65), (13.55, 4.45), radius: 0.12, fill: rgb("#eaf1f7"))
-  content((12.8, 4.05), [设计], size: 8pt)
+  content((12.8, 4.05), text(size: 8pt, {[设计]}))
   // 箭头
   for (a, b) in ((
     ((0.95, 2.5), (0.95, 2.15)), ((0.95, 1.95), (2.0, 1.4)), ((3.2, 3.2), (4.85, 3.55)),
@@ -351,8 +351,8 @@ Sundmaeker 等人关于物联网的报告 [516] 中也包含了一份挑战清�
   // 从硬件/系统软件进入设计库
   line((1.75, 2.95), (4.75, 3.1), mark: (end: "stealth", fill: rgb("#173f5f")))
   // 标号（中文说明）
-  content((6.2, 5.0), [迭代设计循环], size: 7pt, fill: rgb("#b5651d"))
-  content((2.2, 1.0), [测试生成（可选）], size: 6.6pt, fill: rgb("#666666"))
+  content((6.2, 5.0), text(size: 7pt, fill: rgb("#b5651d"), {[迭代设计循环]}))
+  content((2.2, 1.0), text(size: 6.6pt, fill: rgb("#666666"), {[测试生成（可选）]}))
 }), width: 86%)
 
 例如，这就引出了图 1.9 所示的 SpecC [173] 设计流程这一具体情形。在该情形中，包含了一组特定的设计步骤，例如体系结构探索、通信综合以及软硬件编译。这些术语的确切含义在本书中并不重要。在图 1.9 的情形中，每个步骤都明确显示了确认与评估，但它们被包装在一个更大的框中。
@@ -376,15 +376,15 @@ Sundmaeker 等人关于物联网的报告 [516] 中也包含了一份挑战清�
   for r in (0.85, 1.55, 2.25) {
     line((4.7, 2.4 + r), (4.7 - r*0.866, 2.4 - r*0.5), (4.7 + r*0.866, 2.4 - r*0.5), close: true, stroke: (paint: rgb("#9fb3c8"), thickness: 0.55pt))
   }
-  content((4.7, 5.42), [行为（Behavioral）], size: 8.5pt)
-  content((1.25, 0.68), [结构（Structural）], size: 8.5pt)
-  content((8.15, 0.68), [几何（Geometrical）], size: 8.5pt)
-  content((7.15, 2.0), [高层抽象], size: 7.5pt, fill: rgb("#555555"))
-  content((5.75, 1.55), [低层抽象], size: 7.5pt, fill: rgb("#555555"))
+  content((4.7, 5.42), text(size: 8.5pt, {[行为（Behavioral）]}))
+  content((1.25, 0.68), text(size: 8.5pt, {[结构（Structural）]}))
+  content((8.15, 0.68), text(size: 8.5pt, {[几何（Geometrical）]}))
+  content((7.15, 2.0), text(size: 7.5pt, fill: rgb("#555555"), {[高层抽象]}))
+  content((5.75, 1.55), text(size: 7.5pt, fill: rgb("#555555"), {[低层抽象]}))
   // 红色设计路径
   set-style(stroke: (paint: rgb("#c0392b"), thickness: 1.6pt), fill: none)
   line((4.25, 4.2), (3.25, 3.7), (3.9, 3.0), (3.2, 2.55), (4.0, 2.0), (5.2, 1.45), (6.15, 1.05), mark: (end: "stealth", fill: rgb("#c0392b")))
-  content((2.6, 3.55), [设计路径], size: 8pt, fill: rgb("#c0392b"))
+  content((2.6, 3.55), text(size: 8pt, fill: rgb("#c0392b"), {[设计路径]}))
 }), width: 64%)
 
 前面三个图表明，许多设计流程都采用图 1.8 的迭代流程。图 1.8 中迭代的性质可能引起讨论。理想情况下，我们希望描述系统的性质，然后让某种智能工具完成其余工作。设计细节的自动生成称为综合。

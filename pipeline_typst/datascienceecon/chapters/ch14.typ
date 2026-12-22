@@ -42,7 +42,7 @@
   let arr(a, b, lab, bend: 0pt) = {
     draw.line(a, b, stroke: 0.8pt + ink, mark: (end: "stealth"))
     if lab != none {
-      draw.content(((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2 + bend), text(size: 9pt, lab), anchor: "center", fill: white, padding: 1.4pt)
+      draw.content(((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2 + bend), text(size: 9pt, lab), anchor: "center", frame: "rect", stroke: none, fill: white, padding: 1.4pt)
     }
   }
   // 节点

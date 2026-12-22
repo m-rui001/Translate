@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 经济学与金融学的数据科学：方法论与应用
 // 原书：Data Science for Economics and Finance: Methodologies and Applications
 // 编者：Sergio Consoli, Diego Reforgiato Recupero, Michaela Saisana
@@ -19,30 +20,33 @@
 #show: book
 
 // ---------- 封面 ----------
-#page(numbering: none, margin: (x: 2.2cm, top: 2.4cm, bottom: 2.2cm))[
-  #v(2.2cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.14em)[DATA SCIENCE FOR ECONOMICS AND FINANCE]
-    #v(0.3cm)
-    #text(size: 9.5pt, fill: luma(120), tracking: 0.10em)[METHODOLOGIES AND APPLICATIONS]
-    #v(1.2cm)
-    #text(size: 30pt, weight: "bold")[经济学与金融学的]
-    #v(0.45cm)
-    #text(size: 30pt, weight: "bold")[数据科学]
-    #v(0.7cm)
-    #text(size: 17pt)[方法论与应用]
-    #v(2.1cm)
-    #text(size: 14pt)[塞尔吉奥·孔索利　迭戈·雷福尔贾托·雷库佩罗　米凯拉·赛萨纳　编]
-    #v(0.45cm)
-    #text(size: 10.5pt, fill: luma(80))[Sergio Consoli　Diego Reforgiato Recupero　Michaela Saisana]
-    #v(0.55cm)
-    #text(size: 11pt, fill: luma(90))[施普林格（Springer）　2021]
-    #v(1.8cm)
-    #text(size: 14pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.5pt, fill: luma(120))[原文 © 2021 编者及作者，CC BY 4.0 许可；本译本仅供学习交流。])
-]
+#b1-cover(
+  layout: "dark",
+  motif: "bars",
+  bg: rgb("#12294a"),
+  bg2: rgb("#1d3d6b"),
+  accent: rgb("#e3a857"),
+  paper: rgb("#f4f0e7"),
+  ink: rgb("#16202e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "DATA SCIENCE FOR ECONOMICS & FINANCE",
+  title: "经济学与金融学的数据科学",
+  subtitle: "方法论与应用",
+  orig: "Data Science for Economics and Finance: Methodologies and Applications",
+  authors: "塞尔吉奥·孔索利　迭戈·雷福尔贾托·雷库佩罗　米凯拉·赛萨纳　编",
+  authors-en: "Sergio Consoli · Diego Reforgiato Recupero · Michaela Saisana",
+  translator: "坟头草　译",
+  source: "原著：Springer，2021 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 20pt,
+  auth-size: 10.8pt,
+  en-size: 8.6pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 
 // ---------- 版权页 ----------
 #page(numbering: none)[

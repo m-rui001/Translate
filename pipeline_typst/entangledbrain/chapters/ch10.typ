@@ -101,14 +101,14 @@
     for p in ((2.2, 1.3), (2.5, 1.0), (2.8, 1.25), (2.4, 1.4)) { circle(p, radius: 0.05, fill: rgb("#8a5a2b"), stroke: none) }
     // 面板 B：重叠
     content((0.0, 0.25), text(size: 9.6pt, weight: "bold")[B　重叠])
-    circle((0.9, -0.55), radius: 0.58, fill: rgb("#dce9f5").transparentize(35%), stroke: 0.8pt + rgb("#5b7fa6"))
-    circle((2.05, -0.55), radius: 0.58, fill: rgb("#f6d9b8").transparentize(35%), stroke: 0.8pt + rgb("#b07a2a"))
-    content((0.55, -0.55), text(size: 8.6pt)[网络 1])
-    content((1.48, -0.55), text(size: 8.6pt)[1/2])
-    content((2.4, -0.55), text(size: 8.6pt)[网络 2])
-    for p in ((0.48, -0.4), (0.75, -0.8), (0.85, -0.35)) { circle(p, radius: 0.05, fill: rgb("#1f4e79"), stroke: none) }
-    for p in ((2.2, -0.4), (2.45, -0.75), (2.35, -0.3)) { circle(p, radius: 0.05, fill: rgb("#8a5a2b"), stroke: none) }
-    for p in ((1.25, -0.45), (1.38, -0.72)) { circle(p, radius: 0.05, fill: rgb("#5a3a6b"), stroke: none) }
+    circle((0.8, -0.55), radius: 0.64, fill: rgb("#dce9f5").transparentize(35%), stroke: 0.8pt + rgb("#5b7fa6"))
+    circle((1.72, -0.55), radius: 0.64, fill: rgb("#f6d9b8").transparentize(35%), stroke: 0.8pt + rgb("#b07a2a"))
+    content((0.5, -0.55), text(size: 8.4pt)[网络 1])
+    content((1.26, -0.55), text(size: 8pt)[1/2])
+    content((2.02, -0.55), text(size: 8.4pt)[网络 2])
+    for p in ((0.42, -0.4), (0.62, -0.8), (0.52, -0.3)) { circle(p, radius: 0.05, fill: rgb("#1f4e79"), stroke: none) }
+    for p in ((2.1, -0.4), (2.32, -0.75), (2.22, -0.3)) { circle(p, radius: 0.05, fill: rgb("#8a5a2b"), stroke: none) }
+    for p in ((1.2, -0.45), (1.3, -0.72)) { circle(p, radius: 0.05, fill: rgb("#5a3a6b"), stroke: none) }
   }, length: 2.1cm)
 }, width: 90%)
 

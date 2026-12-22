@@ -11,7 +11,7 @@
       line((x, y), (x, y + 0.48), stroke: 1.2pt + rgb("#1f4e79"), mark: (end: "stealth", scale: 0.45))
     }
   }
-  content((-0.65, -1.48), [低于 $T_C$])
+  content((-0.65, -1.48), text(size: 8pt)[低于 $T_C$])
   // 右:高温无序,自旋杂乱
   rect((1.35, -1.2), (4.45, 0.55), stroke: 0.5pt + luma(170), radius: 0.05)
   let angs = (0.2, 1.1, 2.4, 0.8, 1.8, 2.9, 0.5, 2.0, 1.3, 2.6, 0.9, 1.6)
@@ -25,7 +25,7 @@
       k += 1
     }
   }
-  content((2.9, -1.48), [高于 $T_C$])
+  content((2.9, -1.48), text(size: 8pt)[高于 $T_C$])
 })
 
 #let fig_2_1() = canvas({
@@ -457,65 +457,65 @@
 
 #let fig_13_1() = canvas({
   import draw: *
-  // 左:向列相
-  rect((-2.6, -0.9), (-0.2, 0.9), stroke: 0.5pt + luma(175), radius: 0.05)
+  // 左:向列相（棒与底部标签留出空隙）
+  rect((-2.8, -1.2), (-0.2, 1.0), stroke: 0.5pt + luma(175), radius: 0.05)
   for i in range(0, 3) {
     for j in range(0, 2) {
-      let x = -2.15 + i * 0.65
-      let y = -0.45 + j * 0.7
-      line((x - 0.18, y - 0.25), (x + 0.18, y + 0.25), stroke: 1.6pt + rgb("#1f4e79"), line-cap: "round")
+      let x = -2.35 + i * 0.7
+      let y = -0.42 + j * 0.8
+      line((x - 0.17, y - 0.23), (x + 0.17, y + 0.23), stroke: 1.6pt + rgb("#1f4e79"), line-cap: "round")
     }
   }
-  content((-1.4, -0.75), text(size: 8pt)[向列相])
-  // 右:近晶-A 层
-  rect((0.5, -0.9), (2.9, 0.9), stroke: 0.5pt + luma(175), radius: 0.05)
+  content((-1.5, -0.96), anchor: "center", text(size: 8pt)[向列相])
+  // 右:近晶-A 层（层线与棒、标签均不接触）
+  rect((0.5, -1.2), (3.0, 1.0), stroke: 0.5pt + luma(175), radius: 0.05)
   for j in range(0, 3) {
-    let y = -0.55 + j * 0.55
-    line((0.65, y), (2.75, y), stroke: 0.4pt + luma(180))
+    let y = -0.5 + j * 0.55
+    line((0.65, y), (2.85, y), stroke: 0.4pt + luma(185))
     for i in range(0, 3) {
-      let x = 1.05 + i * 0.6
-      line((x - 0.12, y - 0.15), (x + 0.12, y + 0.15), stroke: 1.3pt + rgb("#b04a2f"), line-cap: "round")
+      let x = 1.1 + i * 0.6
+      line((x - 0.11, y - 0.14), (x + 0.11, y + 0.14), stroke: 1.3pt + rgb("#b04a2f"), line-cap: "round")
     }
   }
-  content((1.7, -0.75), text(size: 8pt)[近晶-A])
+  content((1.75, -0.96), anchor: "center", text(size: 8pt)[近晶-A])
 })
 
 #let fig_13_2() = canvas({
   import draw: *
-  let items = ("破缺生成元", "对称性冗余", "序参量涨落冗余", "次级序参量(有能隙)", "物理 NG 场")
+  let items = ("破缺生成元", "对称性冗余", "序参量涨落冗余", "次级序参量（有能隙）", "物理 NG 场")
   for (k, txt) in items.enumerate() {
-    let y = 0.95 - k * 0.48
+    let y = 1.34 - k * 0.68
     if k == 0 or k == 4 {
-      rect((-1.6, y - 0.16), (1.6, y + 0.16), stroke: 0.5pt + rgb("#1f4e79"), fill: rgb("#eef3f8"), radius: 0.04)
+      rect((-2.25, y - 0.21), (2.25, y + 0.21), stroke: 0.6pt + rgb("#1f4e79"), fill: rgb("#eef3f8"), radius: 0.05)
     } else {
-      rect((-1.6, y - 0.16), (1.0, y + 0.16), stroke: 0.5pt + luma(150), radius: 0.04)
+      rect((-2.25, y - 0.21), (2.25, y + 0.21), stroke: 0.5pt + luma(150), radius: 0.05)
     }
-    content((if k == 0 or k == 4 {0.0} else {-0.3}, y), text(size: 7.5pt, txt))
-    if k > 0 { line((0, y + 0.32), (0, y + 0.18), stroke: 0.5pt, mark: (end: "stealth", scale: 0.35)) }
+    content((0, y), anchor: "center", text(size: 8pt, txt))
+    if k > 0 { line((0, y + 0.46), (0, y + 0.24), stroke: 0.55pt + luma(100), mark: (end: "stealth", scale: 0.4)) }
   }
 })
 
 #let fig_13_3() = canvas({
   import draw: *
-  line((-2.6, -0.9), (2.6, -0.9), stroke: 0.5pt + luma(80), mark: (end: "stealth", scale: 0.45))
-  line((-1.8, -1.1), (-1.8, 1.2), stroke: 0.5pt + luma(80), mark: (end: "stealth", scale: 0.45))
-  content((2.3, -1.25), text(size: 8pt)[$z$])
-  content((-1.55, 1.15), text(size: 8pt)[$phi$])
+  line((-2.5, -1.25), (2.5, -1.25), stroke: 0.5pt + luma(80), mark: (end: "stealth", scale: 0.45))
+  line((-1.9, -1.38), (-1.9, 1.0), stroke: 0.5pt + luma(80), mark: (end: "stealth", scale: 0.45))
+  content((2.3, -1.52), anchor: "center", text(size: 8pt)[$z$])
+  content((-1.65, 0.86), anchor: "center", text(size: 8pt)[$phi$])
   let pts = ()
   let pts2 = ()
-  for t in range(0, 36) {
-    let z = -2.3 + t * 0.13
-    let y = -0.35 + 0.45 * z + 0.10 * z * z
+  for t in range(0, 40) {
+    let z = -1.9 + t * 0.1
+    let y = -0.6 + 0.45 * z + 0.10 * z * z
     pts.push((z, y))
-    let y2 = -0.35 + 0.45 * (z - 0.35) + 0.10 * (z - 0.35) * (z - 0.35)
+    let y2 = -0.6 + 0.45 * (z - 0.5) + 0.10 * (z - 0.5) * (z - 0.5)
     pts2.push((z, y2))
   }
   for k in range(0, pts.len() - 1) {
     line(pts.at(k), pts.at(k + 1), stroke: 0.9pt + rgb("#1f4e79"))
     line(pts2.at(k), pts2.at(k + 1), stroke: 0.8pt + rgb("#b04a2f"), dash: "dashed")
   }
-  line((0.9, -0.35), (1.25, -0.35), stroke: 0.6pt, mark: (end: "stealth", scale: 0.4))
-  content((0.95, 0.0), text(size: 8pt)[$pi(z)$])
+  line((1.25, 0.09), (1.25, -0.23), stroke: 0.6pt + luma(70), mark: (end: "stealth", scale: 0.4))
+  content((1.73, -0.12), anchor: "center", text(size: 8pt)[$pi(z)$])
 })
 
 #let fig_14_1() = canvas({

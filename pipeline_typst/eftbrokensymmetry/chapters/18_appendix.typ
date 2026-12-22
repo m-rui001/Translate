@@ -657,7 +657,9 @@ Killing 方程只给等距群 $G$ 李代数信息。整个群重构因此受李�
 
 也许更重要的是,法坐标允许系统地把 $g_(a b)(x)$ 按 $x^a$ 幂展开为 $x_0$ 处黎曼曲率张量及其协变导数的幂级数。到坐标四阶,级数读作
 
-#eqn("A.106", $ g_(a b)(x) = g_(a b)(0) - 1/3 x^c x^d R_(a c b d)(0) - 1/6 x^c x^d x^e (hat(nabla)_e R)_(a c b d)(0) \ &quad - 1/20 x^c x^d x^e x^f (hat(nabla)_e hat(nabla)_f R)_(a c b d)(0) + 2/45 x^c x^d x^e x^f R_(a c g d)(0) R^g_(e b f)(0) + dots.c , $)
+#eqn("A.106", $ g_(a b)(x) = g_(a b)(0) - 1/3 x^c x^d R_(a c b d)(0) \
+  - 1/6 x^c x^d x^e (hat(nabla)_e R)_(a c b d)(0) - 1/20 x^c x^d x^e x^f (hat(nabla)_e hat(nabla)_f R)_(a c b d)(0) \
+  + 2/45 x^c x^d x^e x^f R_(a c g d)(0) R^g_(e b f)(0) + dots.c , $)
 
 其中我用度规降低了 $R_(a b c d)$ 第一指标。(A.106) 推导是技术性的,故跳过细节。感兴趣读者可在 [8] 找到易懂形式的论证与更多结果汇编。
 

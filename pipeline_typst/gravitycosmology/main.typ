@@ -3,44 +3,13 @@
 //       Lecture Notes in Physics 1022, Springer 2023（CC BY 4.0；2024 年更正）
 // 中文翻译：坟头草
 #import "template.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set document(title: "引力、宇宙学与天体物理学（坟头草译）",
               author: "Betti Hartmann, Jutta Kunz 编")
 #show: book
 
-// ---------- 封面 ----------
-#page(numbering: none, header: none)[
-  #v(2.1cm)
-  #align(center)[
-    #text(size: 9.4pt, fill: luma(110), tracking: 0.16em)[LECTURE NOTES IN PHYSICS · VOLUME 1022]
-    #v(0.35cm)
-    #text(size: 9.4pt, fill: luma(110))[Gravity, Cosmology, and Astrophysics]
-    #v(0.15cm)
-    #text(size: 9.4pt, fill: luma(110))[A Journey of Exploration and Discovery with Female Pioneers]
-    #v(0.9cm)
-    #text(size: 25.5pt, weight: "bold", font: ("Times New Roman", "Noto Serif SC"))[
-      引力、宇宙学与天体物理学
-    ]
-    #v(0.35cm)
-    #text(size: 14pt, weight: "bold", font: ("Times New Roman", "Noto Serif SC"))[
-      与女性先驱者一同探索与发现之旅
-    ]
-    #v(0.75cm)
-    #text(size: 12pt, fill: luma(70))[Betti Hartmann　　Jutta Kunz　编]
-    #v(0.25cm)
-    #text(size: 10pt, fill: luma(100))[Jocelyn Bell Burnell　序]
-    #v(0.25cm)
-    #text(size: 10pt, fill: luma(100))[Springer，2023（CC BY 4.0）]
-    #v(0.85cm)
-    #block(width: 55%)[
-      #line(length: 100%, stroke: 0.6pt + luma(160))
-    ]
-    #v(0.45cm)
-    #text(size: 13pt)[坟头草　译]
-    #v(0.25cm)
-    #text(size: 9.4pt, fill: luma(110))[全书十二章均保留原文全部公式、图表与参考文献]
-  ]
-]
+#b2cover-page()
 
 // ---------- 版权信息 ----------
 #page(numbering: none, header: none)[

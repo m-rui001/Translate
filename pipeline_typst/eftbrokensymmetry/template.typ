@@ -29,7 +29,11 @@
 ]
 
 #let figimg(num, body, width: 80%) = figbox(num, body, image("../figures/fig_" + num.replace(".", "_") + ".png", width: width), width: width)
-#let figcetz(num, cap, drawing, width: 78%) = figbox(num, cap, drawing, width: width)
+#let figcetz(num, cap, drawing, width: 78%) = figbox(num, cap, layout(size => {
+  let natural = measure(drawing)
+  let factor = calc.min(1.5, size.width * width / natural.width)
+  scale(x: factor * 100%, y: factor * 100%, reflow: true, drawing)
+}), width: width)
 
 // 表题（置于表格上方）
 #let tabcap(num, cap) = block(width: 100%, above: 0.85em, below: 0.25em)[

@@ -108,7 +108,8 @@
 
 尽管看起来复杂，（12.14）实际上以相当简单的方式编码了 $G$ 通过左矩阵乘法的作用。确实，让我们形式上把点 $(pi^a, chi^rho, x^mu)$ 表示为 $T_x(U(pi), chi^rho)$。那么任意 $g in G$ 的左乘给出
 
-#eqn("12.15")[$ T_g compose T_x(U(pi), chi^rho) = T_(X(x, g)) compose T_(g_0(x, g))(U(pi), chi^rho) = T_(X(x, g))(U(pi'(pi, g_0(x, g))) h(pi, g_0(x, g)), D(h(pi, g_0(x, g)))^rho_sigma chi^sigma) , $]
+#eqn("12.15")[$ T_g compose T_x(U(pi), chi^rho) = T_(X(x, g)) compose T_(g_0(x, g))(U(pi), chi^rho) \
+  quad = T_(X(x, g))(U(pi'(pi, g_0(x, g))) h(pi, g_0(x, g)), D(h(pi, g_0(x, g)))^rho_sigma chi^sigma) , $]
 
 这恰好在（12.10）的矩阵记号中复制（12.14）。这表明实际上不必像（12.13）那样把每个 $g in G$ 分解为 $H_x$ 元素与纯时空变换的乘积。只需观察到对任意 $x in M$ 与 $g in G$，$T_(X(x, g))^(-1) g T_x$ 固定 $cal(M)$ 的原点因而属于 $H_0$。
 
@@ -166,7 +167,9 @@
 
 由此立即得 $H_0 tilde.eq S O(d, 1) times G_("int")$，$H_((psi_0, 0)) tilde.eq S O(d, 1) times H_("int")$，其中 $H_("int") subset G_("int")$ 是点 $psi_0 in cal(M)$ 的各向同性群。毫不奇怪，最终得到一组 NG 变量 $pi^a$，参数化陪集空间 $H_0\/H_((psi_0, 0)) tilde.eq G_("int")\/H_("int")$。按（12.10）与（12.14），群元素 $(g_("s.t."), g_("int")) in I S O(d, 1) times G_("int")$ 通过
 
-#eqn("12.19")[$ U(pi) ->^((g_("s.t."), g_("int"))) U(pi'(pi, g_("int"))) = g_("int") U(pi) h_("int")(pi, g_("int"))^(-1) , quad chi^rho ->^((g_("s.t."), g_("int"))) chi'^rho(chi, pi, g_("int")) = D(h_("int")(pi, g_("int")))^rho_sigma chi^sigma , quad x^mu ->^((g_("s.t."), g_("int"))) x'^mu(x, g_("s.t.")) = (T_(g_("s.t.")) x)^mu $]
+#eqn("12.19")[$ U(pi) ->^((g_("s.t."), g_("int"))) U(pi'(pi, g_("int"))) = g_("int") U(pi) h_("int")(pi, g_("int"))^(-1) , \
+  quad chi^rho ->^((g_("s.t."), g_("int"))) chi'^rho(chi, pi, g_("int")) = D(h_("int")(pi, g_("int")))^rho_sigma chi^sigma , \
+  quad x^mu ->^((g_("s.t."), g_("int"))) x'^mu(x, g_("s.t.")) = (T_(g_("s.t.")) x)^mu $]
 
 作用于标准坐标 $(pi^a, chi^rho, x^mu)$。这里 $h_("int") in H_("int")$，$D(h_("int"))$ 是 $H_("int")$ 的矩阵表示。最后 $T_(g_("s.t."))$ 定义庞加莱群在闵可夫斯基时空上的作用。这当然众所周知，抽象记号只是显式考虑使用闵可夫斯基以外其他坐标 $x^mu$ 的可能性。
 

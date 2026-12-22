@@ -5,6 +5,7 @@
 
 #import "template.typ": *
 #import "figures.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set document(
   title: "进化生态学中的模型",
@@ -19,26 +20,7 @@
 #show: book
 
 // ---------- 封面 ----------
-#page(numbering: none, margin: (x: 2.2cm, top: 2.4cm, bottom: 2.2cm))[
-  #v(2.6cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.18em)[MODELS IN EVOLUTIONARY ECOLOGY]
-    #v(1.2cm)
-    #text(size: 31pt, weight: "bold")[进化生态学中的模型]
-    #v(2.2cm)
-    #text(size: 15pt)[艾伦·R. 罗杰斯　著]
-    #v(0.45cm)
-    #text(size: 11pt, fill: luma(80))[Alan R. Rogers]
-    #v(0.7cm)
-    #text(size: 11pt, fill: luma(90))[犹他大学人类学系]
-    #v(0.35cm)
-    #text(size: 11pt, fill: luma(90))[2022 年 11 月 18 日]
-    #v(2.2cm)
-    #text(size: 14pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.5pt, fill: luma(120))[原文 © 2022 Alan R. Rogers，保留所有权利；本译本仅供学习交流。])
-]
+#b2cover-page()
 
 // ---------- 版权页 ----------
 #page(numbering: none)[

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "foundationsrobotics",
+  "title": "机器人学基础：基于 Python 与 ROS 的多学科方法",
+  "subtitle": "基于 Python 与 ROS 的多学科方法",
+  "original_title": "Foundations of Robotics: A Multidisciplinary Approach with Python and ROS",
+  "authors": [
+    "Damith Herath",
+    "David St-Onge"
+  ],
+  "authors_zh": [
+    "达米斯·赫拉斯",
+    "大卫·圣翁热"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Singapore",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9789811919824",
+    "9789811919831"
+  ],
+  "source_doi": "10.1007/978-981-19-1983-1",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书是一部面向多学科读者的机器人学开放获取教材，由 Damith Herath 与 David St-Onge 主编，汇集机器人学、教育、设计、计算机科学与心理学等领域作者的贡献。全书分为语境化设计、嵌入式设计、交互设计与项目实践四个部分，共 18 章，从自动机与机器人学的历史谱系、机器人教学法与设计思维讲起，系统介绍 Python 编程与版本控制、ROS1/ROS2、几何与四元数及贝叶斯统计等数学基础，进而讨论传感器、执行器、控制、导航、定位与建图、机械臂运动学与动力学、多机器人系统、CAD/CAM 原型制作、社交机器人交互设计、机器人安全、从线性回归到深度学习，以及机器人伦理；并以六足机器人搭建和 ROS 移动机械臂实验室作为实践项目，配有大量插图、表格、习题与代码示例。",
+  "keywords": [
+    "机器人学",
+    "ROS",
+    "Python",
+    "运动学",
+    "动力学",
+    "导航",
+    "定位与建图",
+    "多机器人系统",
+    "社交机器人",
+    "机器人伦理",
+    "传感器",
+    "执行器"
+  ],
+  "pages": 342,
+  "cjk_chars": 250403,
+  "word_count": 269829,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/机器人学基础：基于 Python 与 ROS 的多学科方法（坟头草译）.pdf",
+  "code_listings": 59,
+  "code_listings_note": "Python/ROS 代码块 54 个 + 算法伪代码框 5 个；原书字母编号代码截图 19 幅已全部转写为 Typst 代码/算法块",
+  "code_images_remaining": 0
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "evidencesoftware",
+  "title": "实证软件工程：基于公开可用数据",
+  "subtitle": "基于公开可用数据",
+  "original_title": "Evidence-based Software Engineering: based on the publicly available data",
+  "authors": [
+    "Derek M. Jones"
+  ],
+  "authors_zh": [
+    "德里克·M·琼斯"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Knowledge Software, Ltd",
+  "source_year": "2020",
+  "source_edition": "第一版",
+  "source_isbn": [],
+  "source_doi": "",
+  "source_license": "CC BY-SA 4.0",
+  "source_url": "https://www.knosof.co.uk/ESEUR/ESEUR.pdf",
+  "description": "本书基于公开可得的软件工程实证数据，系统梳理软件工程领域关于人的认知、项目组织、开发工作量、缺陷与可靠性、代码与语言、数据统计等方面的经验知识，介绍如何用统计方法与公开数据回答“软件工程中什么才是真的”这一问题。",
+  "keywords": [
+    "软件工程",
+    "实证研究",
+    "经验软件工程",
+    "统计学",
+    "R语言",
+    "软件度量",
+    "可靠性",
+    "误差控制"
+  ],
+  "pages": 862,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/实证软件工程：基于公开可用数据（坟头草译）.pdf",
+  "cjk_chars": 370379,
+  "word_count": 434225
+}

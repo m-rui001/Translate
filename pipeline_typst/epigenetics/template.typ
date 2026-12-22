@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 #import "figures.typ": figdims
 #import "cetz_figs.typ": cetz_fig85c, cetz_fig91
 
@@ -231,27 +232,29 @@
 }
 
 // ===== 封面 =====
-#let cover() = [
-  #align(center)[
-    #v(1.9cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 12pt, fill: rgb("#555555"))[Learning Materials in Biosciences]
-    #v(1.1cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 31pt, weight: "bold", fill: rgb("#1d3f63"))[表观遗传学导论]
-    #v(0.55cm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 15pt, fill: rgb("#35556f"))[*Introduction to Epigenetics*]
-    #v(1.5cm)
-    #text(font: ("Noto Serif SC", "Times New Roman"), size: 13pt)[Renato Paro　Ueli Grossniklaus
-    #linebreak() Raffaella Santoro　Anton Wutz　著]
-    #v(1.5cm)
-    #line(length: 52%, stroke: 0.6pt + rgb("#8aa4bd"))
-    #v(0.7cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 15pt)[坟头草　译]
-    #v(0.4cm)
-    #text(size: 10pt, fill: rgb("#555555"))[中文译本 · 依据 CC BY 4.0 许可译出]
-    #v(1.9cm)
-  ]
-  #align(center)[
-    #text(size: 9.5pt, fill: rgb("#666666"))[原书：R. Paro, U. Grossniklaus, R. Santoro, A. Wutz,
-    *Introduction to Epigenetics*, Springer, 2021]
-  ]
-]
+#let cover() = b1-cover(
+  layout: "dark",
+  motif: "helix",
+  bg: rgb("#2e1a3e"),
+  bg2: rgb("#4a2b5e"),
+  accent: rgb("#f0a35e"),
+  paper: rgb("#f6f1ec"),
+  ink: rgb("#1e1628"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "LEARNING MATERIALS IN BIOSCIENCES",
+  title: "表观遗传学导论",
+  subtitle: "",
+  orig: "Introduction to Epigenetics",
+  authors: "Renato Paro　Ueli Grossniklaus　Raffaella Santoro　Anton Wutz　著",
+  translator: "坟头草　译",
+  source: "原著：Springer，2021 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 18pt,
+  auth-size: 10pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)

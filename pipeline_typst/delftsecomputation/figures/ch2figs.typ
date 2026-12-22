@@ -198,24 +198,24 @@
 
   // a：灰色正方形，第 3 行第 1 列
   rect((cx(1) - 0.12, cy(3) - 0.12), (cx(1) + 0.12, cy(3) + 0.12), fill: rgb("#b9b9b9"), stroke: 0.7pt + luma(80))
-  content((cx(1), cy(3) - 0.22), [a], size: 8pt)
+  content((cx(1), cy(3) - 0.22), text(size: 8pt, {[a]}))
 
   // b：蓝色三角形，第 3 行第 4 列
   let bx = cx(4); let by = cy(3)
   line((bx, by + 0.15), (bx - 0.14, by - 0.12), (bx + 0.14, by - 0.12), close: true, fill: rgb("#2daee6"), stroke: 0.7pt + luma(60))
-  content((bx, by - 0.24), [b], size: 8pt)
+  content((bx, by - 0.24), text(size: 8pt, {[b]}))
 
   // c：蓝色圆形，第 2 行第 3 列
   circle((cx(3), cy(2)), radius: 0.13, fill: rgb("#2daee6"), stroke: 0.7pt + luma(60))
-  content((cx(3), cy(2) - 0.23), [c], size: 8pt)
+  content((cx(3), cy(2) - 0.23), text(size: 8pt, {[c]}))
 
   // d：灰色圆形，第 1 行第 4 列
   circle((cx(4), cy(1)), radius: 0.13, fill: rgb("#b9b9b9"), stroke: 0.7pt + luma(80))
-  content((cx(4), cy(1) - 0.23), [d], size: 8pt)
+  content((cx(4), cy(1) - 0.23), text(size: 8pt, {[d]}))
 
   // e：红色圆形，第 1 行第 2 列
   circle((cx(2), cy(1)), radius: 0.13, fill: rgb("#e23b3b"), stroke: 0.7pt + luma(60))
-  content((cx(2), cy(1) - 0.23), [e], size: 8pt)
+  content((cx(2), cy(1) - 0.23), text(size: 8pt, {[e]}))
 }, length: 1.8cm)
 
 // 习题 2.3 第 3 题：两个电路

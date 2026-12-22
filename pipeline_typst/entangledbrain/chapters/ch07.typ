@@ -89,15 +89,15 @@
     }
     node(0.6, 1.15, [区域2])
     node(0.6, -0.2, [区域1])
-    // 前馈：区域1 -> 区域2
-    line((0.15, 0.78), (0.15, 0.15), stroke: 1.1pt + rgb("#1f4e79"), mark: (end: "stealth", fill: rgb("#1f4e79"), scale: 0.6))
-    content((1.95, 0.45), text(size: 9pt, fill: rgb("#1f4e79"))[前馈（自下而上）])
-    // 反馈：区域2 -> 区域1
-    line((1.05, 0.15), (1.05, 0.78), stroke: 1.1pt + rgb("#b5651d"), mark: (end: "stealth", fill: rgb("#b5651d"), scale: 0.6))
-    content((1.95, -0.05), text(size: 9pt, fill: rgb("#8a5a2b"))[反馈（自上而下）])
-    // 预测信号标注
-    line((2.75, 1.1), (3.15, 1.1), stroke: 0.6pt + luma(120))
-    content((2.8, 0.88), text(size: 8.8pt, fill: luma(70))[预测信号])
+    // 前馈（蓝色）：区域1 -> 区域2
+    line((0.18, 0.20), (0.18, 0.75), stroke: 1.1pt + rgb("#1f4e79"), mark: (end: "stealth", fill: rgb("#1f4e79"), scale: 0.6))
+    content((2.1, 0.48), text(size: 9pt, fill: rgb("#1f4e79"))[前馈（自下而上）], anchor: "west")
+    // 反馈（橙色）：区域2 -> 区域1
+    line((1.02, 0.75), (1.02, 0.20), stroke: 1.1pt + rgb("#b5651d"), mark: (end: "stealth", fill: rgb("#b5651d"), scale: 0.6))
+    content((2.1, -0.02), text(size: 9pt, fill: rgb("#8a5a2b"))[反馈（自上而下）], anchor: "west")
+    // 图例说明：反馈即预测信号
+    line((2.12, -0.52), (2.52, -0.52), stroke: 1.1pt + rgb("#b5651d"), mark: (end: "stealth", fill: rgb("#b5651d"), scale: 0.55))
+    content((2.65, -0.52), text(size: 8.4pt, fill: luma(70))[预测信号], anchor: "west")
   }, length: 2cm)
 }, width: 68%)
 

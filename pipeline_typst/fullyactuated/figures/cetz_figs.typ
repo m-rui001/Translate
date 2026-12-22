@@ -4,11 +4,15 @@
 #let _ink = rgb("#222222")
 #let _blue = rgb("#2f5d8a")
 #let _red = rgb("#b23a3a")
-#let _lbl(body, size: 7.5pt) = text(size: size, fill: _ink, body)
+#let _lbl(body, size: 7.5pt) = text(size: size, body)
+
+// CeTZ 0.5.3 的 draw.content 不读取顶层 fill/size 等文字样式；包一层 wrap 统一着色。
+#let _ct(a, b, fill: _ink, ..rest) = draw.content(a, b, wrap: it => text(fill: fill, it), ..rest)
 
 // 图 1.2 状态空间方法与全驱系统方法示意
 #let fig12() = canvas(length: 0.72cm, {
   import draw: *
+  let content = _ct
   // 左侧：状态空间方法
   rect((0, 0), (5.6, 4.3), stroke: 0.8pt + _blue, radius: 0.12, fill: rgb("#f4f8fc"))
   content((2.8, 3.85), _lbl(size: 8.2pt)[状态空间方法], fill: _blue)
@@ -34,6 +38,7 @@
 // 图 1.3 全局全驱、子全驱与 UC-FAS 的关系
 #let fig13() = canvas(length: 0.72cm, {
   import draw: *
+  let content = _ct
   circle((4.9, 2.5), radius: 2.35, fill: rgb("#e7f1fb"), stroke: 0.8pt + _blue)
   circle((6.7, 2.5), radius: 1.72, fill: rgb("#f7c58b"), stroke: 0.7pt + rgb("#a8641a"))
   circle((8.75, 2.5), radius: 1.08, fill: rgb("#2e9d8a"), stroke: 0.7pt + rgb("#1b6b5e"))
@@ -47,6 +52,7 @@
 // 图 1.4 第一卷的结构
 #let fig14() = canvas(length: 0.65cm, {
   import draw: *
+  let content = _ct
   circle((6.0, 4.2), radius: 1.45, fill: rgb("#3f6fa8"), stroke: 0.8pt + _blue)
   content((6.0, 4.55), _lbl(size: 8pt)[第一部分], fill: white)
   content((6.0, 4.12), _lbl(size: 8.4pt)[基本理论], fill: white)
@@ -69,6 +75,7 @@
 // 图 3.1 全局全驱系统方法的一般流程
 #let fig31() = canvas(length: 0.65cm, {
   import draw: *
+  let content = _ct
   let bx(p, w, h, t, c: _blue) = {
     rect(p, (p.at(0)+w, p.at(1)+h), radius: 0.08, stroke: 0.75pt + c, fill: rgb("#f4f8fc"))
     content((p.at(0)+w/2, p.at(1)+h/2), _lbl(size: 6.8pt)[#t], fill: _ink)
@@ -94,6 +101,7 @@
 // 图 4.1 粗-精跟踪系统
 #let fig41() = canvas(length: 0.62cm, {
   import draw: *
+  let content = _ct
   rect((0, 1.2), (11.2, 5.8), radius: 0.1, stroke: 0.6pt + rgb("#888888"), fill: rgb("#fafafa"), dash: "dashed")
   content((5.6, 5.45), _lbl(size: 7.2pt)[粗跟踪子系统], fill: _blue)
   content((1.1, 5.0), _lbl(size: 6.7pt)[$d$ 干扰], fill: _ink)
@@ -127,6 +135,7 @@
 // 图 6.1 变换 (6.3) 的示意
 #let fig61() = canvas(length: 0.68cm, {
   import draw: *
+  let content = _ct
   // 左列：z 及其导数
   content((0.8, 4.95), _lbl(size: 7.5pt)[$z$], fill: _ink)
   content((0.8, 4.05), _lbl(size: 7.5pt)[$dot(z)$], fill: _ink)
@@ -155,6 +164,7 @@
 // 图 6.2 弹性关节机器人
 #let fig62() = canvas(length: 0.62cm, {
   import draw: *
+  let content = _ct
   // 基座 J2
   rect((0.2, 0.5), (1.8, 2.4), radius: 0.1, stroke: 0.8pt + _ink, fill: rgb("#dde7f2"))
   content((1.0, 1.4), _lbl(size: 7.5pt)[基座 $J_2$], fill: _ink)
@@ -181,6 +191,7 @@
 // 图 6.3 多弹簧-质量系统
 #let fig63() = canvas(length: 0.62cm, {
   import draw: *
+  let content = _ct
   let mass(x, y, w: 0.75, h: 0.55, label: none) = {
     rect((x, y), (x+w, y+h), stroke: 0.7pt + _ink, fill: rgb("#dde7f2"))
     if label != none { content((x+w/2, y+h/2), _lbl(size: 6.2pt)[#label], fill: _ink) }

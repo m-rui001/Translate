@@ -5,7 +5,6 @@
 // ===== 封面 =====
 #set page(numbering: none, margin: (x: 2.2cm, y: 2.4cm))
 #cover()
-#pagebreak()
 #set page(margin: (x: 2.25cm, top: 2.35cm, bottom: 2.2cm))
 
 // ===== 前置部分（罗马数字页码）=====

@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 深度学习理论原理（The Principles of Deep Learning Theory）中文译本
 // Typst 0.15+ 主文件
 #import "template.typ": book, chp, heading-numbering
@@ -5,29 +6,32 @@
 #show: book
 
 // ================= 封面 =================
-#page(header: none, footer: none)[
-  #v(2.5cm)
-  #align(center)[
-    #text(size: 28pt, weight: "bold", fill: rgb("#1a3c6e"))[深度学习理论原理]
-    #v(0.55cm)
-    #text(size: 15pt, fill: rgb("#233d5c"))[理解神经网络的有效理论进路]
-    #v(1.8cm)
-    #line(length: 55%, stroke: 0.7pt + rgb("#1a3c6e"))
-    #v(1.2cm)
-    #text(size: 12.5pt, fill: luma(70))[The Principles of Deep Learning Theory]
-    #v(0.2cm)
-    #text(size: 11pt, fill: luma(95))[An Effective Theory Approach to Understanding Neural Networks]
-    #v(2.2cm)
-    #text(size: 13pt)[Daniel A. Roberts　Sho Yaida]
-    #v(0.35cm)
-    #text(size: 10.5pt, fill: luma(85))[与 Boris Hanin 合作研究]
-    #v(1.7cm)
-    #text(size: 12.5pt)[坟头草　译]
-  ]
-]
-
-// ================= 目录 =================
-#pagebreak()
+#b1-cover(
+  layout: "dark",
+  motif: "network",
+  bg: rgb("#1c2228"),
+  bg2: rgb("#2c353e"),
+  accent: rgb("#e88b3a"),
+  paper: rgb("#f4f2ee"),
+  ink: rgb("#171b1f"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "DEEP LEARNING THEORY · 深度学习理论",
+  title: "深度学习理论原理",
+  subtitle: "理解神经网络的有效理论进路",
+  orig: "The Principles of Deep Learning Theory: An Effective Theory Approach to Understanding Neural Networks",
+  authors: "Daniel A. Roberts　Sho Yaida　著",
+  translator: "坟头草　译",
+  source: "原著：作者自出版，2021",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 40pt,
+  sub-size: 22pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 #set text(size: 10.2pt)
 #outline(
   title: [#text(size: 19pt, weight: "bold", fill: rgb("#1a3c6e"))[目录]],

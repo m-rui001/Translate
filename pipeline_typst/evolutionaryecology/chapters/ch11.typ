@@ -89,10 +89,15 @@ Rindos [59] 同意进化可以产生不适应的文化形式。然而他还声�
 
 要回答定量问题，就需要定量模型，这里提供的模型是对刚才讨论的假设的一个简单表述。假设有两个环境状态，标记为 0 和 1；有两种以同样方式标记的行为；个体适应度按如下方式取决于行为与环境：
 
-#grid(
-  columns: (auto, auto, auto), column-gutter: 1.4em, row-gutter: 0.35em,
+#table(
+  columns: (auto, auto, auto),
+  column-gutter: 1.4em,
+  inset: (x: 0.45em, y: 0.38em),
   align: (center + horizon, center + horizon, center + horizon),
-  stroke: (x, y) => if y == 0 { (bottom: 0.5pt) } else if y == 1 { (bottom: 0.45pt) } else if x == 0 { none } else { none },
+  stroke: none,
+  table.hline(y: 0, stroke: 0.55pt),
+  table.hline(y: 1, stroke: 0.5pt),
+  table.hline(y: 3, stroke: 0.55pt),
   [], [*环境状态 0*], [*环境状态 1*],
   [*行为 0*], [$w + b$], [$w - b$],
   [*行为 1*], [$w - b$], [$w + b$],

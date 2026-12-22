@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 《电解槽、燃料电池与电池：分析建模》
 // 原书：J.W. Haverkort, Electrolysers, Fuel Cells and Batteries: Analytical modelling
 // TU Delft OPEN Publishing, 2025, v1.2, CC BY 4.0
@@ -30,36 +31,32 @@
 )
 
 // ---------- 封面 ----------
-#page(numbering: none, header: none, margin: (x: 1.8cm, top: 1.8cm, bottom: 1.6cm))[
-  #block(width: 100%, height: 100%, fill: rgb("#eef4f9"), inset: 0pt, radius: 0pt)[
-    #place(top + left, dx: 1cm, dy: 1cm, rect(width: 1.2cm, height: 18.5cm, fill: rgb("#1f4e79"), stroke: none))
-    #place(left + horizon, dx: 3.0cm)[
-      #block(width: 14.6cm)[
-        #text(size: 9.5pt, fill: rgb("#1f4e79"), tracking: 0.12em, font: ("Times New Roman", "Noto Sans SC"))[TU DELFT OPEN TEXTBOOK · 电化学工程]
-        #v(0.55cm)
-        #text(size: 27pt, weight: "bold", fill: rgb("#16324f"), font: ("Noto Serif SC", "Times New Roman"))[电解槽、燃料电池与电池]
-        #v(0.18cm)
-        #text(size: 17pt, weight: "bold", fill: rgb("#1f4e79"), font: ("Noto Serif SC", "Times New Roman"))[分析建模]
-        #v(0.7cm)
-        #line(length: 7.5cm, stroke: 1.1pt + rgb("#1f4e79"))
-        #v(0.55cm)
-        #text(size: 12.5pt)[J. W. Haverkort　著]
-        #v(0.22cm)
-        #text(size: 11.5pt, fill: luma(70))[坟头草　译]
-        #v(1.9cm)
-        #block(width: 12.5cm, fill: white, inset: (x: 12pt, y: 9pt), radius: 3pt, stroke: none)[
-          #set par(first-line-indent: 0em, leading: 0.72em, justify: false)
-          #text(size: 8.6pt, fill: luma(90))[Electrolysers, Fuel Cells and Batteries: Analytical modelling]
-          #v(0.12cm)
-          #text(size: 8.6pt, fill: luma(90))[TU Delft OPEN Publishing · 2025 · v1.2 · CC BY 4.0]
-        ]
-      ]
-    ]
-    #place(bottom + left, dx: 3.0cm, dy: -1.3cm)[
-      #text(size: 9pt, fill: luma(110))[中文翻译版 · 2026]
-    ]
-  ]
-]
+#b1-cover(
+  layout: "split",
+  motif: "molecule",
+  bg: rgb("#0d3b4f"),
+  bg2: rgb("#14546b"),
+  accent: rgb("#f2a65a"),
+  paper: rgb("#f4f1ea"),
+  ink: rgb("#13232e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "ELECTROCHEMICAL ENERGY · 电化学能源",
+  title: "电解槽、燃料电池与电池",
+  subtitle: "分析建模",
+  orig: "Electrolysers, Fuel Cells and Batteries: Analytical modelling",
+  authors: "J. W. Haverkort　著",
+  translator: "坟头草　译",
+  source: "原著：TU Delft OPEN Publishing，2024 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 20pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 // ---------- 书名页 ----------
 #page(numbering: none, header: none)[

@@ -1,9 +1,10 @@
 #import "template.typ": *
 #import "figures.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #show: book
 
-#cover-page()
+#b2cover-page()
 
 // ---------------- 扉页 / 版权页 ----------------
 #page(numbering: none, header: none)[

@@ -50,11 +50,11 @@
   content((2.0, 4.85), text(size: 11pt, weight: "bold", "I"))
 
   // 角度与几何标注
-  content((4.95, 2.65), $h$, size: 9pt)
-  content((2.65, 2.85), $gamma$, fill: red, size: 9pt)
-  content((6.4, 1.55), $beta$, fill: red, size: 9pt)
-  content((5.2, 1.45), $theta$, fill: red, size: 9pt)
-  content((3.9, 1.9), $alpha$, fill: red, size: 9pt)
+  content((4.95, 2.65), text(size: 9pt, {$h$}))
+  content((2.65, 2.85), text(size: 9pt, fill: red, {$gamma$}))
+  content((6.4, 1.55), text(size: 9pt, fill: red, {$beta$}))
+  content((5.2, 1.45), text(size: 9pt, fill: red, {$theta$}))
+  content((3.9, 1.9), text(size: 9pt, fill: red, {$alpha$}))
   // 小角弧示意
   line((2.35, 1.8), (2.9, 2.2), stroke: 0.5pt + red)
   line((5.35, 1.8), (5.8, 1.55), stroke: 0.5pt + red)
@@ -126,9 +126,9 @@
   content((4.15, 2.0), text(size: 9pt, weight: "bold", fill: ink, "谐振腔"))
   // 腔内轴子 -> 光子
   line((2.35, 1.15), (3.3, 1.15), stroke: (paint: red, thickness: 0.9pt, dash: "dashed"), mark: (end: (symbol: ">", fill: red)))
-  content((2.72, 1.45), $a$, fill: red, size: 9pt)
+  content((2.72, 1.45), text(size: 9pt, fill: red, {$a$}))
   line((4.15, 1.15), (5.1, 1.15), stroke: 0.9pt + rgb("#2f6f8f"), mark: (end: (symbol: ">", fill: rgb("#2f6f8f"))))
-  content((4.62, 1.4), $gamma$, fill: rgb("#2f6f8f"), size: 9pt)
+  content((4.62, 1.4), text(size: 9pt, fill: rgb("#2f6f8f"), {$gamma$}))
 
   // 信号链路：前置放大器 -> 乘法器 -> FFT
   line((4.15, 3.0), (4.15, 3.75), stroke: 0.8pt + ink)
@@ -164,7 +164,7 @@
   line(..sp, stroke: 0.8pt + red)
   content((9.35, 2.52), text(size: 7.8pt, "功率"))
   content((10.0, 0.28), text(size: 7.8pt, "频率"))
-  content((8.95, 1.95), $m_a$, fill: red, size: 8pt)
+  content((8.95, 1.95), text(size: 8pt, fill: red, {$m_a$}))
 })
 
 // ---------- 图 6.6：穿墙光实验 ----------
@@ -207,7 +207,7 @@
 
   // 轴子穿墙（虚线）
   line((3.9, 2.15), (6.25, 2.15), stroke: (paint: red, thickness: 0.9pt, dash: "dashed"), mark: (end: (symbol: ">", fill: red)))
-  content((4.65, 2.35), $a$, fill: red, size: 9pt)
+  content((4.65, 2.35), text(size: 9pt, fill: red, {$a$}))
 
   // 再生光子束
   line((5.95, 1.75), (9.25, 1.75), stroke: 1.4pt + green, mark: (end: (symbol: ">", fill: green)))

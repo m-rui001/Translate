@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《数字人类学看中国》中文译本版式
 //  Daniel Miller & Xinyuan Wang (eds.),
@@ -181,36 +182,33 @@
 }
 
 // ---------- 封面 / 扉页 / 版权页 ----------
-#let cover-page() = page(margin: 2.4cm)[
-  #set par(first-line-indent: 0pt, justify: false)
-  #set text(font: ("Noto Sans SC", "Times New Roman"))
-  #v(2.0cm)
-  #align(center)[
-    #text(size: 11pt, fill: accent2, weight: "bold", tracking: 0.08em)[UNDERSTANDING CHINA THROUGH DIGITAL ANTHROPOLOGY]
-    #v(0.75cm)
-    #text(size: 34pt, weight: "bold", fill: accent)[数字人类学\ 看中国]
-    #v(0.5cm)
-    #text(size: 13.5pt, fill: luma(55))[透过数字人类学理解中国]
-  ]
-  #v(1.0cm)
-  #align(center)[
-    #line(length: 60%, stroke: 1.2pt + accent)
-    #v(0.55cm)
-    #text(size: 15pt)[Daniel Miller　王心远　编]
-    #v(0.3cm)
-    #text(size: 11pt, fill: luma(70))[Daniel Miller and Xinyuan Wang (eds.)]
-    #v(0.85cm)
-    #text(size: 13pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center)[
-    #set text(size: 8.8pt, fill: luma(90))
-    #set par(leading: 0.72em)
-    © 2026 编者与各章作者。原书由伦敦大学学院出版社（UCL Press）出版。\
-    依 CC BY-NC 4.0（署名—非商业性使用）许可发布。本中文译本为原著的衍生物。\
-    #link("https://creativecommons.org/licenses/by-nc/4.0/")[creativecommons.org/licenses/by-nc/4.0]
-  ]
-]
+#let cover-page() = b1-cover(
+  layout: "light",
+  motif: "globe",
+  bg: rgb("#5a2a1e"),
+  bg2: rgb("#7a3c2b"),
+  accent: rgb("#e8b86a"),
+  paper: rgb("#f7f1e6"),
+  ink: rgb("#24150f"),
+  light-ink: rgb("#e9e2d8"),
+  serif: true,
+  tag: "DIGITAL ANTHROPOLOGY · 数字人类学",
+  title: "数字人类学看中国",
+  subtitle: "",
+  orig: "Understanding China through Digital Anthropology",
+  authors: "丹尼尔·米勒　王心远　编",
+  authors-en: "Daniel Miller · Xinyuan Wang",
+  translator: "坟头草　译",
+  source: "原著：UCL Press，2026 · CC BY-NC 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 40pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 108mm,
+  motif-y: 154mm,
+  motif-scale: 0.86,
+)
 
 #let title-page() = page(margin: 2.4cm)[
   #set par(first-line-indent: 0pt, justify: false)

@@ -35,17 +35,17 @@
     }
     // 表头
     content((0.55, 2.22), text(size: 9.6pt, weight: "bold")[过程])
-    content((1.55, 2.22), text(size: 9.6pt, weight: "bold")[区域1])
-    content((2.65, 2.22), text(size: 9.6pt, weight: "bold")[区域2])
+    content((1.85, 2.22), text(size: 9.6pt, weight: "bold")[区域1])
+    content((3.05, 2.22), text(size: 9.6pt, weight: "bold")[区域2])
     // 行：过程 A、B
-    lab(0.55, 1.5, 0.85, 0.52, [过程 A], fill: rgb("#dce9f5"))
-    lab(0.55, 0.7, 0.85, 0.52, [过程 B], fill: rgb("#f6d9b8"))
-    lab(1.55, 1.5, 0.95, 0.52, [受损], fill: rgb("#f7d7d7"))
-    lab(2.65, 1.5, 0.95, 0.52, [保留], fill: rgb("#dff0df"))
-    lab(1.55, 0.7, 0.95, 0.52, [保留], fill: rgb("#dff0df"))
-    lab(2.65, 0.7, 0.95, 0.52, [受损], fill: rgb("#f7d7d7"))
-    content((1.6, -0.02), text(size: 8.6pt, fill: rgb("#6b4a20"))[交叉解离：区域1 影响过程 A 而不影响 B；])
-    content((1.6, -0.32), text(size: 8.6pt, fill: rgb("#6b4a20"))[区域2 影响过程 B 而不影响 A。])
+    lab(0.55, 1.5, 1.25, 0.52, [过程 A], fill: rgb("#dce9f5"))
+    lab(0.55, 0.7, 1.25, 0.52, [过程 B], fill: rgb("#f6d9b8"))
+    lab(1.85, 1.5, 1.0, 0.52, [受损], fill: rgb("#f7d7d7"))
+    lab(3.05, 1.5, 1.0, 0.52, [保留], fill: rgb("#dff0df"))
+    lab(1.85, 0.7, 1.0, 0.52, [保留], fill: rgb("#dff0df"))
+    lab(3.05, 0.7, 1.0, 0.52, [受损], fill: rgb("#f7d7d7"))
+    content((1.75, -0.05), text(size: 8.6pt, fill: rgb("#6b4a20"))[交叉解离：区域1 影响过程 A 而不影响 B；])
+    content((1.75, -0.38), text(size: 8.6pt, fill: rgb("#6b4a20"))[区域2 影响过程 B 而不影响 A。])
   }, length: 2cm)
 }, width: 62%)
 
