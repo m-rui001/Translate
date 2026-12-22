@@ -94,37 +94,37 @@
     line(..torso, close: true, fill: rgb("#f6e6dc"), stroke: 0.9pt + rgb("#a9846c"))
     // 母体心脏
     circle((-1.05, 2.65), radius: 0.45, fill: rgb("#d98b8b"), stroke: 0.6pt + rgb("#8f3f3f"))
-    content((-1.05, 2.65), [母体], size: 5.8pt, fill: white)
+    content((-1.05, 2.65), text(size: 5.8pt, fill: white, {[母体]}))
     // 子宫与胎儿
     circle((0.15, -0.55), radius: 1.55, fill: rgb("#e8d5ec").transparentize(20%), stroke: 0.7pt + rgb("#8a5f9a"))
-    content((1.05, -1.6), [子宫], size: 6.2pt, fill: rgb("#6b4a78"))
+    content((1.05, -1.6), text(size: 6.2pt, fill: rgb("#6b4a78"), {[子宫]}))
     circle((0.3, -0.75), radius: 0.55, fill: rgb("#e7b1a4"), stroke: 0.6pt + rgb("#9c5a4c"))
-    content((0.3, -0.75), [胎儿], size: 5.8pt, fill: white)
+    content((0.3, -0.75), text(size: 5.8pt, fill: white, {[胎儿]}))
     // 电极：肢体导联（红）
     for (x, y, lab) in ((-2.45, 3.25, "RA"), (2.45, 3.25, "LA"), (-2.45, -2.85, "RL"), (2.45, -2.85, "LL")) {
       circle((x, y), radius: 0.18, fill: rgb("#c0392b"), stroke: 0.4pt + white)
-      content((x + (if lab == "RA" or lab == "RL" { -0.5 } else { 0.5 }), y), [#lab], size: 6.2pt)
+      content((x + (if lab == "RA" or lab == "RL" { -0.5 } else { 0.5 }), y), text(size: 6.2pt, {[#lab]}))
     }
     // 胸导联 V1-V6（红）
     let vx = (-1.95, -1.35, -0.75, 0.25, 0.95, 1.65)
     let vy = (1.3, 1.45, 1.6, 1.6, 1.45, 1.3)
     for k in range(6) {
       circle((vx.at(k), vy.at(k)), radius: 0.16, fill: rgb("#c0392b"), stroke: 0.4pt + white)
-      content((vx.at(k), vy.at(k) + 0.3), [V#(k + 1)], size: 5.4pt)
+      content((vx.at(k), vy.at(k) + 0.3), text(size: 5.4pt, {[V#(k + 1)]}))
     }
     // 腹部导联（蓝）
     for (x, y, lab) in ((-1.35, -1.3, "A41"), (0.15, -1.7, "A52"), (1.55, -1.15, "A63")) {
       circle((x, y), radius: 0.17, fill: rgb("#2c6f9f"), stroke: 0.4pt + white)
-      content((x + (if lab == "A41" { -0.62 } else if lab == "A63" { 0.62 } else { 0 }), y - 0.38), [#lab], size: 6.0pt)
+      content((x + (if lab == "A41" { -0.62 } else if lab == "A63" { 0.62 } else { 0 }), y - 0.38), text(size: 6.0pt, {[#lab]}))
     }
     // 图例
     rect((4.05, 2.1), (6.35, 3.7), fill: rgb("#fbf8f4"), stroke: 0.5pt + luma(170), radius: 2pt)
     circle((4.28, 3.32), radius: 0.12, fill: rgb("#c0392b"))
-    content((5.32, 3.32), [肢体/胸导联], size: 6.2pt)
+    content((5.32, 3.32), text(size: 6.2pt, {[肢体/胸导联]}))
     circle((4.28, 2.88), radius: 0.12, fill: rgb("#2c6f9f"))
-    content((5.32, 2.88), [腹部导联], size: 6.2pt)
-    content((5.2, 2.42), [A41、A52、A63], size: 6.0pt)
-    content((0, -4.25), [孕妇躯干电极示意（简化重绘）：标准 12 导联 $+$ 3 个腹部导联], size: 6.8pt, fill: luma(65))
+    content((5.32, 2.88), text(size: 6.2pt, {[腹部导联]}))
+    content((5.2, 2.42), text(size: 6.0pt, {[A41、A52、A63]}))
+    content((0, -4.25), text(size: 6.8pt, fill: luma(65), {[孕妇躯干电极示意（简化重绘）：标准 12 导联 $+$ 3 个腹部导联]}))
   })))
 })
 

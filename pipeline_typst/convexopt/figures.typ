@@ -408,8 +408,8 @@
   draw.rect((0.7, -0.82), (1.45, -0.62), fill: _orange.lighten(80%), stroke: 0.4pt + _orange)
   draw.content((1.08, -0.72), text(size: 5.2pt)[主体 6 写])
   draw.content((1.92, -0.72), text(size: 5.4pt)[$x_2^k$])
-  draw.content((3.1, -0.72), text(size: 5.2pt)[未定义], fill: luma(140))
-  draw.content((3.1, -1.44), text(size: 5.4pt)[$x_3^k$], fill: _blue)
+  draw.content((3.1, -0.72), text(size: 5.2pt, fill: luma(140))[未定义])
+  draw.content((3.1, -1.44), text(size: 5.4pt, fill: _blue)[$x_3^k$])
   draw.rect((2.55, -2.26), (3.35, -2.06), fill: _green.lighten(82%), stroke: 0.4pt + _green)
   draw.content((2.95, -2.16), text(size: 5.2pt)[主体 3 读])
   draw.content((3.95, -2.16), text(size: 5.4pt)[$x_4^k$])
@@ -450,7 +450,7 @@
     }
   }
   draw.content((0.42, 0.55), text(size: 5.6pt)[主体 1 与 2 并发写])
-  draw.content((5.55, -0.62), text(size: 5.4pt)[结果 $y=[2,1,1]$], fill: _red)
+  draw.content((5.55, -0.62), text(size: 5.4pt, fill: _red)[结果 $y=[2,1,1]$])
 })
 
 #let fig-spherical-triangle() = canvas(length: 0.85cm, {

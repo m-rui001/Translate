@@ -197,15 +197,15 @@ $D = \{x: 10 < x < 20\}$
 #ex[
 #sublist[
 #sub("a.", [
-$f_{1}("John")   = 1$#linebreak()
-$f_{1}("Paul")   = 1$#linebreak()
-$f_{1}("George") = 1$#linebreak()
-$f_{1}("Ringo")  = 1$#linebreak()
+$f_(1)("John")   = 1$#linebreak()
+$f_(1)("Paul")   = 1$#linebreak()
+$f_(1)("George") = 1$#linebreak()
+$f_(1)("Ringo")  = 1$#linebreak()
 in all other cases, $f_1(x) = 0$
 ])
 #sub("b.", [
-$f_{2}(x) = 1$ iff $10 < x < 20$#linebreak()
-in all other cases, $f_{2}(x) = 0$
+$f_(2)(x) = 1$ iff $10 < x < 20$#linebreak()
+in all other cases, $f_(2)(x) = 0$
 ])
 ] 
 ]

@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 大规模凸优化：基于单调算子的算法与分析
 // 原作者：Ernest K. Ryu & Wotao Yin（Large-Scale Convex Optimization: Algorithms and Analyses via Monotone Operators, 2023）
 // 中文翻译：坟头草
@@ -56,26 +57,32 @@
 // 公式中的中文说明
 
 // ---------- 封面 ----------
-#page(numbering: none)[
-  #v(3.0cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.32em)[LARGE-SCALE CONVEX OPTIMIZATION]
-    #v(0.25cm)
-    #text(size: 10pt, fill: luma(120), tracking: 0.2em)[ALGORITHMS & ANALYSES VIA MONOTONE OPERATORS]
-    #v(1.0cm)
-    #text(size: 30pt, weight: "bold")[大规模凸优化]
-    #v(0.45cm)
-    #text(size: 16pt)[基于单调算子的算法与分析]
-    #v(2.1cm)
-    #text(size: 15pt)[Ernest K. Ryu　&　Wotao Yin　著]
-    #v(0.5cm)
-    #text(size: 12pt, fill: luma(80))[2023 年 4 月 20 日编译版]
-    #v(2.4cm)
-    #text(size: 14pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 9pt, fill: luma(130))[本译本仅供学习交流，原文版权归作者 Ernest K. Ryu 与 Wotao Yin 所有。])
-]
+#b1-cover(
+  layout: "dark",
+  motif: "curve",
+  bg: rgb("#12294a"),
+  bg2: rgb("#1d3d6b"),
+  accent: rgb("#e3a857"),
+  paper: rgb("#f4f0e7"),
+  ink: rgb("#16202e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "OPTIMIZATION · 最优化",
+  title: "大规模凸优化",
+  subtitle: "基于单调算子的算法与分析",
+  orig: "Large-Scale Convex Optimization: Algorithms and Analyses via Monotone Operators",
+  authors: "Ernest K. Ryu　Wotao Yin　著",
+  translator: "坟头草　译",
+  source: "原著：Cambridge University Press，2023",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 
 // ---------- 献词 ----------
 #page(numbering: none)[

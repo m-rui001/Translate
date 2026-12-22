@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《现代生物学中的现代统计学》中文译本 —— 版式与自定义组件
 //  Modern Statistics for Modern Biology (Holmes & Huber)
@@ -170,27 +171,32 @@
   body
 }
 
-#let cover-page() = {
-  page(numbering: none, margin: (x: 2cm, y: 2cm))[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(5.2cm)
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 12pt, fill: accent2, tracking: 2pt)[现代生物学中的]
-    #v(0.4em)
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 34pt, weight: "bold", fill: accent)[现代统计学]
-    #v(1.2em)
-    #line(length: 42%, stroke: 1.2pt + accent2)
-    #v(1.2em)
-    #text(font: "Times New Roman", size: 15pt, fill: luma(60))[Modern Statistics for Modern Biology]
-    #v(3.8em)
-    #text(size: 12pt, fill: luma(60))[Susan Holmes　·　Wolfgang Huber　著]
-    #v(0.6em)
-    #text(size: 12pt, fill: luma(60))[坟头草　译]
-    #v(1fr)
-    #text(size: 9pt, fill: luma(100))[Cambridge University Press, 2019 / 2026 在线版]
-    #v(0.3em)
-    #text(size: 9pt, fill: luma(100))[CC BY-NC-SA 2.0]
-  ]
-}
+#let cover-page() = b1-cover(
+  layout: "split",
+  motif: "dots",
+  bg: rgb("#0d3b4f"),
+  bg2: rgb("#14546b"),
+  accent: rgb("#f2a65a"),
+  paper: rgb("#f4f1ea"),
+  ink: rgb("#13232e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "COMPUTATIONAL BIOLOGY · 计算生物学",
+  title: "现代生物学中的现代统计学",
+  subtitle: "",
+  orig: "Modern Statistics for Modern Biology",
+  authors: "Susan Holmes　Wolfgang Huber　著",
+  translator: "坟头草　译",
+  source: "原著：Cambridge University Press，2019 · CC BY-NC-SA 2.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 18pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 #let title-page() = {
   page(numbering: none)[

@@ -75,7 +75,7 @@
   align(center, box(width: 92%, canvas({
     import draw: *
     // 左：长轴切面示意
-    content((-4.6, 3.15), [左心室长轴切面（17 个 AHA 节段）], size: 8.2pt, weight: "bold")
+    content((-4.6, 3.15), text(size: 8.2pt, weight: "bold", {[左心室长轴切面（17 个 AHA 节段）]}))
     // 外轮廓（心外膜）与内轮廓（心内膜）
     line((-5.3, 2.4), (-5.15, -1.5), stroke: 1.2pt + rgb("#b05a5a"))
     line((-5.3, 2.4), (-0.9, 2.4), stroke: 1.2pt + rgb("#b05a5a"))
@@ -92,25 +92,25 @@
     for k in (1, 2, 3, 4) {
       line((-4.98 + k*0.13, 2.3), (-4.85 + k*0.13, -1.32), stroke: 0.35pt + rgb("#996b32"))
     }
-    content((-4.2, 2.72), [基底部], size: 7.2pt)
-    content((-2.5, -2.55), [心尖部], size: 7.2pt)
-    content((-6.55, 0.8), [心外膜面\ 第 10 层], size: 7.2pt)
-    content((0.1, 0.8), [心内膜面\ 第 1 层], size: 7.2pt)
+    content((-4.2, 2.72), text(size: 7.2pt, {[基底部]}))
+    content((-2.5, -2.55), text(size: 7.2pt, {[心尖部]}))
+    content((-6.55, 0.8), text(size: 7.2pt, {[心外膜面\ 第 10 层]}))
+    content((0.1, 0.8), text(size: 7.2pt, {[心内膜面\ 第 1 层]}))
     line((-6.05, 0.35), (-4.95, 0.1), stroke: 0.5pt + luma(60), mark: (end: "stealth", scale: 0.4))
     line((-0.3, 0.35), (-0.98, 0.1), stroke: 0.5pt + luma(60), mark: (end: "stealth", scale: 0.4))
     // 右：10 层柱状示意
-    content((3.2, 3.45), [心肌壁 10 层与瘢痕比例], size: 8.2pt, weight: "bold")
+    content((3.2, 3.45), text(size: 8.2pt, weight: "bold", {[心肌壁 10 层与瘢痕比例]}))
     let bx = 2.35
     let bw = 1.4
     for k in range(10) {
       let yy = -0.85 + k * 0.33
       let fillc = if k == 0 { rgb("#e8a0a0") } else if k == 9 { rgb("#f3c6c6") } else { rgb("#f2e4cf") }
       rect((bx, yy), (bx + bw, yy + 0.3), fill: fillc, stroke: 0.4pt + luma(150))
-      content((bx - 0.35, yy + 0.15), [#(k + 1)], size: 6.6pt)
+      content((bx - 0.35, yy + 0.15), text(size: 6.6pt, {[#(k + 1)]}))
     }
-    content((bx + bw/2, 2.72), [心外膜], size: 7.2pt)
-    content((bx + bw/2, -1.18), [心内膜], size: 7.2pt)
-    content((4.75, 1.2), [瘢痕阈值：\ 50% FWHM], size: 7.4pt)
+    content((bx + bw/2, 2.72), text(size: 7.2pt, {[心外膜]}))
+    content((bx + bw/2, -1.18), text(size: 7.2pt, {[心内膜]}))
+    content((4.75, 1.2), text(size: 7.4pt, {[瘢痕阈值：\ 50% FWHM]}))
     line((4.15, 0.95), (3.82, 0.48), stroke: 0.5pt + luma(60), mark: (end: "stealth", scale: 0.4))
   })))
 })
@@ -138,15 +138,15 @@
     for (x, y) in ((-0.8, 1.1), (-0.1, 0.55), (-1.3, -0.25), (0.35, 1.35), (0.65, 0.1), (-0.45, -0.75), (0.9, 0.95), (0.2, 1.75)) {
       circle((x, y), radius: 0.085, fill: rgb("#2f8a55"), stroke: 0.4pt + rgb("#1f5f3a"))
     }
-    content((-4.55, -0.35), [瘢痕核心], size: 7.2pt, fill: rgb("#7a2f2f"))
+    content((-4.55, -0.35), text(size: 7.2pt, fill: rgb("#7a2f2f"), {[瘢痕核心]}))
     line((-3.95, -0.15), (-3.18, 0.08), stroke: 0.5pt + rgb("#7a2f2f"), mark: (end: "stealth", scale: 0.4))
-    content((-4.45, 1.45), [边界带], size: 7.4pt, fill: rgb("#8a3a3a"))
+    content((-4.45, 1.45), text(size: 7.4pt, fill: rgb("#8a3a3a"), {[边界带]}))
     line((-3.7, 1.35), (-3.35, 0.75), stroke: 0.5pt + rgb("#8a3a3a"), mark: (end: "stealth", scale: 0.4))
-    content((2.15, 1.5), [传播波前包围区域（近瘢痕区）], size: 7.4pt, fill: rgb("#7a5a14"))
+    content((2.15, 1.5), text(size: 7.4pt, fill: rgb("#7a5a14"), {[传播波前包围区域（近瘢痕区）]}))
     line((2.1, 1.3), (0.95, 0.75), stroke: 0.5pt + rgb("#7a5a14"), mark: (end: "stealth", scale: 0.4))
-    content((2.2, -0.95), [候选刺激点（最多 17 个）], size: 7.4pt, fill: rgb("#1f5f3a"))
+    content((2.2, -0.95), text(size: 7.4pt, fill: rgb("#1f5f3a"), {[候选刺激点（最多 17 个）]}))
     line((1.9, -0.8), (1.15, -0.15), stroke: 0.5pt + rgb("#1f5f3a"), mark: (end: "stealth", scale: 0.4))
-    content((0, -2.35), [从边界带出发的 Eikonal 传播：波前在短时间 $Delta t$ 内扩展], size: 7.2pt, fill: luma(70))
+    content((0, -2.35), text(size: 7.2pt, fill: luma(70), {[从边界带出发的 Eikonal 传播：波前在短时间 $Delta t$ 内扩展]}))
   })))
 })
 
@@ -166,24 +166,24 @@
     rect((-3.1, -0.85), (-0.1, 0.75), fill: rgb("#eef5f8"), stroke: 0.8pt + accent, radius: 2pt)
     rect((0.4, -0.85), (3.4, 0.75), fill: rgb("#eaf4f2"), stroke: 0.8pt + accent2, radius: 2pt)
     rect((3.9, -0.85), (6.9, 0.75), fill: rgb("#fbf4e8"), stroke: 0.8pt + rgb("#b06a1f"), radius: 2pt)
-    content((-5.1, 0.42), [#text(size: 7.6pt, weight: "bold")[心脏双心室网格]], size: 7.6pt, anchor: "center")
-    content((-5.1, -0.16), [基于 LGE MRI \ 个体化几何], size: 6.2pt, fill: luma(55), anchor: "center")
-    content((-1.6, 0.42), [#text(size: 7.6pt, weight: "bold")[图构建]], size: 7.6pt, anchor: "center")
-    content((-1.6, -0.16), [17 节点 · 72 边 \ 全局结构 $+$ 局部特征], size: 6.2pt, fill: luma(55), anchor: "center")
-    content((1.9, 0.42), [#text(size: 7.6pt, weight: "bold")[GCN 分类器]], size: 7.6pt, anchor: "center")
-    content((1.9, -0.16), [两层隐藏层 \ $h = 2$，39 个参数], size: 6.2pt, fill: luma(55), anchor: "center")
-    content((5.4, 0.42), [#text(size: 7.6pt, weight: "bold")[风险预测]], size: 7.6pt, anchor: "center")
-    content((5.4, -0.16), [折返（1）\ 无折返（0）], size: 6.2pt, fill: luma(55), anchor: "center")
+    content((-5.1, 0.42), anchor: "center", text(size: 7.6pt, {[#text(size: 7.6pt, weight: "bold")[心脏双心室网格]]}))
+    content((-5.1, -0.16), anchor: "center", text(size: 6.2pt, fill: luma(55), {[基于 LGE MRI \ 个体化几何]}))
+    content((-1.6, 0.42), anchor: "center", text(size: 7.6pt, {[#text(size: 7.6pt, weight: "bold")[图构建]]}))
+    content((-1.6, -0.16), anchor: "center", text(size: 6.2pt, fill: luma(55), {[17 节点 · 72 边 \ 全局结构 $+$ 局部特征]}))
+    content((1.9, 0.42), anchor: "center", text(size: 7.6pt, {[#text(size: 7.6pt, weight: "bold")[GCN 分类器]]}))
+    content((1.9, -0.16), anchor: "center", text(size: 6.2pt, fill: luma(55), {[两层隐藏层 \ $h = 2$，39 个参数]}))
+    content((5.4, 0.42), anchor: "center", text(size: 7.6pt, {[#text(size: 7.6pt, weight: "bold")[风险预测]]}))
+    content((5.4, -0.16), anchor: "center", text(size: 6.2pt, fill: luma(55), {[折返（1）\ 无折返（0）]}))
     for (x0, x1) in ((-3.52, -3.18), (-0.02, 0.32), (3.48, 3.82)) {
       line((x0, -0.05), (x1, -0.05), stroke: 0.8pt + luma(50), mark: (end: "stealth", scale: 0.5))
     }
     // 上方特征说明框
     rect((-4.1, 1.15), (2.9, 2.45), fill: rgb("#f7fafb"), stroke: 0.55pt + luma(150), radius: 2pt)
-    content((-0.6, 2.14), [全局特征：17 个 AHA 节段作为节点，相邻连接为边（72 条）], size: 6.3pt, fill: luma(55), anchor: "center")
-    content((-0.6, 1.80), [节点局部特征：节段体积与瘢痕体积（单位：ml）], size: 6.3pt, fill: luma(55), anchor: "center")
-    content((-0.6, 1.46), [模型输出：该病例发生折返的概率及二分类风险], size: 6.3pt, fill: luma(55), anchor: "center")
+    content((-0.6, 2.14), anchor: "center", text(size: 6.3pt, fill: luma(55), {[全局特征：17 个 AHA 节段作为节点，相邻连接为边（72 条）]}))
+    content((-0.6, 1.80), anchor: "center", text(size: 6.3pt, fill: luma(55), {[节点局部特征：节段体积与瘢痕体积（单位：ml）]}))
+    content((-0.6, 1.46), anchor: "center", text(size: 6.3pt, fill: luma(55), {[模型输出：该病例发生折返的概率及二分类风险]}))
     line((-0.6, 1.13), (-0.6, 0.78), stroke: 0.55pt + luma(90), mark: (end: "stealth", scale: 0.4))
-    content((0.15, -1.25), [训练与评估：104 个训练病例（25 位患者）/ 25 个测试病例（5 位患者），80%–20% 划分], size: 6.4pt, fill: luma(70), anchor: "center")
+    content((0.15, -1.25), anchor: "center", text(size: 6.4pt, fill: luma(70), {[训练与评估：104 个训练病例（25 位患者）/ 25 个测试病例（5 位患者），80%–20% 划分]}))
   })))
 })
 

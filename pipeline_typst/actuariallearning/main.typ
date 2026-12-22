@@ -6,8 +6,6 @@
 
 // ---------- 封面 ----------
 #coverpage()
-#pagebreak()
-
 // ---------- 前置部分（罗马数字页码） ----------
 #set page(numbering: "i")
 #counter(page).update(1)

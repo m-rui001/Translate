@@ -136,7 +136,7 @@ optimal variables: 5.999999990155606 11.999999983361798", lang: "text")
 #pit([(a)], [将上述优化问题转化为标准形式的 LP。])
 #pit([(b)], [使用 CVXPY 求解该优化问题，并写出 CVXPY 实现的脚本。])
 
-#prob("2.3", "线性分类")[考虑线性分类问题，其目标是找到一条直线形式的边界，能够区分正常邮件和垃圾邮件。给定训练数据集 $\{(x^((i)), y^((i)))\}_{i=1}^m$，存放在文件 “train.csv” 中。该文件位于 \ #link("http://csuh.kaist.ac.kr/convex_book/PS2/train.csv")[http://csuh.kaist.ac.kr/convex_book/PS2/train.csv]。这里 $x^((i)) := (x_1^((i)), x_2^((i)))$ 表示第 $i$ 个样本，$y^((i))$ 表示其对应标签（正常邮件 $= +1$；垃圾邮件 $= -1$）。]
+#prob("2.3", "线性分类")[考虑线性分类问题，其目标是找到一条直线形式的边界，能够区分正常邮件和垃圾邮件。给定训练数据集 $\{(x^((i)), y^((i)))\}_(i=1)^m$，存放在文件 “train.csv” 中。该文件位于 \ #link("http://csuh.kaist.ac.kr/convex_book/PS2/train.csv")[http://csuh.kaist.ac.kr/convex_book/PS2/train.csv]。这里 $x^((i)) := (x_1^((i)), x_2^((i)))$ 表示第 $i$ 个样本，$y^((i))$ 表示其对应标签（正常邮件 $= +1$；垃圾邮件 $= -1$）。]
 #pit([(a)], [$m$ 和 $x^((i))$ 的维数分别是多少？])
 #pit([(b)], [使用 Python 在二维空间中可视化数据点。提示：可以使用 Python 包 `matplotlib.pyplot`，其用法见附录 A.2。])
 #pit([(c)], [为线性分类器建立优化问题，并使用 CVXPY 求解，同时写出 CVXPY 实现的脚本。])

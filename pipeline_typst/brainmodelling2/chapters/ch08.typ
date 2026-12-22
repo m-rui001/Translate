@@ -61,7 +61,7 @@ PVS 与 ECS 区室之间的交换被建模为通过星形胶质细胞终足之�
   line(..branch, stroke: 4.2pt + rgb("#27b6c8"))
   line(..vessel, stroke: 2.2pt + rgb("#c0392b"))
   line(..branch, stroke: 2.2pt + rgb("#c0392b"))
-  content((4.35, 3.7), [$V$], size: 9pt)
+  content((4.35, 3.7), text(size: 9pt, {[$V$]}))
   // 虚线放大引线
   line((0.95, 4.05), (1.35, 3.95), stroke: 0.7pt + luma(60), dash: "dashed")
   line((0.95, 3.25), (1.35, 1.25), stroke: 0.7pt + luma(60), dash: "dashed")
@@ -72,11 +72,11 @@ PVS 与 ECS 区室之间的交换被建模为通过星形胶质细胞终足之�
   for (x, y, r) in ((5.35, 3.85, 0.2), (5.95, 4.15, 0.18), (6.15, 3.45, 0.22), (5.6, 3.35, 0.15)) {
     circle((x, y), radius: r, fill: white, stroke: 0.4pt + luma(140))
   }
-  content((7.05, 4.25), [$V_"ecs"$], size: 9pt)
+  content((7.05, 4.25), text(size: 9pt, {[$V_"ecs"$]}))
   rect((5.5, 1.1), (7.0, 2.55), fill: rgb("#fbfbf8"), stroke: 0.8pt + luma(50))
   line((5.75, 1.35), (6.2, 1.85), (6.5, 1.6), stroke: 3.4pt + rgb("#27b6c8"))
   line((5.8, 2.35), (6.35, 2.05), (6.85, 2.35), stroke: 3.4pt + rgb("#27b6c8"))
-  content((6.55, 0.72), [$V_"pvs"$], size: 9pt)
+  content((6.55, 0.72), text(size: 9pt, {[$V_"pvs"$]}))
   line((7.25, 3.4), (7.85, 3.1), stroke: 1pt + luma(30), mark: (end: "stealth", fill: luma(30), scale: 0.55))
   line((7.25, 1.55), (7.85, 1.7), stroke: 1pt + luma(30), mark: (end: "stealth", fill: luma(30), scale: 0.55))
   // ---- 右侧：体积分数堆叠柱 ----
@@ -88,9 +88,9 @@ PVS 与 ECS 区室之间的交换被建模为通过星形胶质细胞终足之�
   rect((bx0, 2.55), (bx1, 3.55), fill: rgb("#e6d6bd"), stroke: 0.5pt + luma(150))
   rect((bx0, 1.72), (bx1, 2.55), fill: rgb("#27b6c8"), stroke: 0.5pt + luma(150))
   rect((bx0, 1.1), (bx1, 1.72), fill: rgb("#c0392b"), stroke: 0.5pt + luma(150))
-  content(((bx0 + bx1) / 2, 3.05), [$V_"ecs" = n_e V$], size: 8.5pt)
-  content(((bx0 + bx1) / 2, 2.13), [$V_"pvs" = n_p V$], size: 8.5pt)
-  content(((bx0 + bx1) / 2, 1.41), [$V_b$], size: 8.5pt, fill: white)
+  content(((bx0 + bx1) / 2, 3.05), text(size: 8.5pt, {[$V_"ecs" = n_e V$]}))
+  content(((bx0 + bx1) / 2, 2.13), text(size: 8.5pt, {[$V_"pvs" = n_p V$]}))
+  content(((bx0 + bx1) / 2, 1.41), text(size: 8.5pt, fill: white, {[$V_b$]}))
 }), width: 96%)
 
 === 8.2.1　双区室 ECS–PVS 扩散—弥散模型
@@ -207,19 +207,19 @@ PVS 与 ECS 区室之间的交换被建模为通过星形胶质细胞终足之�
   line((0, 2.1), (6, 2.1), stroke: 0.7pt + luma(30), dash: "dashed")
   // L 厚度双向箭头
   line((5.55, 2.1), (5.55, 3.15), stroke: 0.9pt + luma(30), mark: (start: "stealth", end: "stealth", fill: luma(30), scale: 0.5))
-  content((5.85, 2.62), [$L$], size: 8pt)
+  content((5.85, 2.62), text(size: 8pt, {[$L$]}))
   // k_e 与 k_p 箭头
   line((1.35, 2.15), (1.35, 3.1), stroke: 1pt + luma(20), mark: (start: "stealth", end: "stealth", fill: luma(20), scale: 0.5))
-  content((1.35, 1.72), [$k_e$], size: 9pt)
+  content((1.35, 1.72), text(size: 9pt, {[$k_e$]}))
   line((vx - 0.45, 2.95), (vx - 0.08, 3.75), stroke: 1pt + luma(20), mark: (end: "stealth", fill: luma(20), scale: 0.5))
-  content((vx - 0.78, 2.55), [$k_p$], size: 9pt)
+  content((vx - 0.78, 2.55), text(size: 9pt, {[$k_p$]}))
   // 文字标注
-  content((0.6, 3.55), [$bold("SAS")$], size: 8pt)
-  content((0.62, 1.3), [ECS], size: 8pt)
+  content((0.6, 3.55), text(size: 8pt, {[$bold("SAS")$]}))
+  content((0.62, 1.3), text(size: 8pt, {[ECS]}))
   line((3.95, 1.0), (4.55, 1.35), stroke: 0.5pt + luma(60))
-  content((4.95, 1.45), [$bold("PVS")$], size: 8pt)
-  content((0.5, 5.35), [蛛网膜下腔], size: 7.5pt)
-  content((0.55, 0.5), [细胞外间隙], size: 7.5pt)
+  content((4.95, 1.45), text(size: 8pt, {[$bold("PVS")$]}))
+  content((0.5, 5.35), text(size: 7.5pt, {[蛛网膜下腔]}))
+  content((0.55, 0.5), text(size: 7.5pt, {[细胞外间隙]}))
   // ================= 右图：PVS 与血液、ECS 的转移 =================
   let cx = 9.6
   let cy = 2.65
@@ -239,12 +239,12 @@ PVS 与 ECS 区室之间的交换被建模为通过星形胶质细胞终足之�
   circle((cx, cy), radius: 0.68, fill: rgb("#c0392b"), stroke: none)
   // 转移箭头
   line((cx - 0.95, cy - 0.1), (cx - 0.62, cy - 0.1), stroke: 0.9pt + luma(20), mark: (start: "stealth", end: "stealth", fill: luma(20), scale: 0.5))
-  content((cx - 1.33, cy - 0.42), [$t_(p b)$], size: 8.5pt)
+  content((cx - 1.33, cy - 0.42), text(size: 8.5pt, {[$t_(p b)$]}))
   line((cx + 0.95, cy + 0.55), (cx + 1.75, cy + 1.25), stroke: 0.9pt + luma(20), mark: (end: "stealth", fill: luma(20), scale: 0.5))
-  content((cx + 2.05, cy + 0.95), [$t_(e p)$], size: 8.5pt)
-  content((cx, cy + 1.0), [$bold("PVS")$], size: 7.5pt)
-  content((cx + 0.2, cy + 0.02), [血液], size: 8pt, fill: white)
-  content((cx + 1.3, cy + 1.75), [ECS], size: 8pt)
+  content((cx + 2.05, cy + 0.95), text(size: 8.5pt, {[$t_(e p)$]}))
+  content((cx, cy + 1.0), text(size: 7.5pt, {[$bold("PVS")$]}))
+  content((cx + 0.2, cy + 0.02), text(size: 8pt, fill: white, {[血液]}))
+  content((cx + 1.3, cy + 1.75), text(size: 8pt, {[ECS]}))
 }), width: 100%)
 
 *区室间转移系数。*　我们用下式建模两个区室 $alpha$ 与 $beta$ 之间的转移系数：

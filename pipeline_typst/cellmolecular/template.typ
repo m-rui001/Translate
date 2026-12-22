@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 #import "figures.typ": figmap, figsize
 
 // ===== 全书统一版式（通过 #show: book 生效）=====
@@ -154,28 +155,31 @@
 ]
 
 // ===== 封面 =====
-#let cover() = [
-  #align(center)[
-    #v(2.2cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 13pt, fill: rgb("#4a4a4a"))[Gerald Bergtrom 著]
-    #v(1.4cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 30pt, weight: "bold", fill: rgb("#1d3f63"))[细胞与分子生物学]
-    #v(0.5cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 19pt, weight: "bold", fill: rgb("#1d3f63"))[我们所知与如何发现]
-    #v(0.9cm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 13pt)[*Cell and Molecular Biology:*
-    #linebreak() *What We Know & How We Found Out*]
-    #v(0.5cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 12pt)[第五版（5e）· 2022 年 10 月修订]
-    #v(1.8cm)
-    #line(length: 55%, stroke: 0.6pt + rgb("#8aa4bd"))
-    #v(0.7cm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 15pt)[坟头草 译]
-    #v(0.35cm)
-    #text(size: 10pt, fill: rgb("#555555"))[中文译本 · 依据 CC BY 4.0 许可译出]
-    #v(2cm)
-  ]
-  #align(center)[
-    #text(size: 9.5pt, fill: rgb("#666666"))[原书：Gerald Bergtrom, *Cell and Molecular Biology: What We Know & How We Found Out*, 5th ed., 2022]
-  ]
-]
+#let cover() = b1-cover(
+  layout: "split",
+  motif: "cells",
+  bg: rgb("#2e1a3e"),
+  bg2: rgb("#4a2b5e"),
+  accent: rgb("#f0a35e"),
+  paper: rgb("#f6f1ec"),
+  ink: rgb("#1e1628"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "CELL & MOLECULAR BIOLOGY · 生物学",
+  title: "细胞与分子生物学",
+  subtitle: "我们所知与如何发现",
+  orig: "Cell and Molecular Biology: What We Know & How We Found Out",
+  edition-label: "第五版",
+  authors: "杰拉尔德·伯格特罗姆　著",
+  authors-en: "Gerald Bergtrom",
+  translator: "坟头草　译",
+  source: "原著：作者自出版，2022 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 40pt,
+  sub-size: 22pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)

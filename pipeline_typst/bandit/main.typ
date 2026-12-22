@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《多臂赌博机算法》（Bandit Algorithms）中文译本 —— 主文件
 //  原作者：Tor Lattimore & Csaba Szepesvári
@@ -94,40 +95,36 @@
 // ============================================================
 //  封面
 // ============================================================
-#page(numbering: none, header: none, margin: 0pt)[
-  #block(width: 100%, height: 240mm, fill: rgb("#f4f1e8"), {
-    // 封面装饰：由 CeTZ 绘制的置信区间与臂的示意图
-    place(top + right, dx: -8mm, dy: 8mm, canvas({
-      import draw: *
-      set-style(stroke: (paint: rgb("#1f4e79").lighten(35%), thickness: 0.55pt))
-      // 五条误差棒，示意不同臂的置信区间
-      for i in range(0, 5) {
-        let x = i * 0.9
-        let y = 0.6 + 0.22 * i + 0.3 * calc.sin(i * 1.7)
-        line((x - 0.22, y), (x + 0.22, y))
-        line((x - 0.22, y - 0.09), (x - 0.22, y + 0.09))
-        line((x + 0.22, y - 0.09), (x + 0.22, y + 0.09))
-        circle((x, y), radius: 0.055, fill: rgb("#1f4e79").lighten(20%), stroke: none)
-      }
-      set-style(stroke: (paint: rgb("#1f4e79").lighten(65%), thickness: 0.45pt))
-      line((0, 0.1), (4.2, 0.1))
-      line((0, 0.1), (0, 2.4))
-    }))
-    pad(left: 20mm, top: 44mm, right: 18mm)[
-      #text(size: 9.5pt, fill: luma(90), tracking: 0.22em)[BANDIT ALGORITHMS]
-      #v(0.5cm)
-      #text(size: 30pt, weight: "bold", fill: accent)[多臂赌博机算法]
-      #v(0.25cm)
-      #text(size: 11.5pt, fill: luma(70))[Tor Lattimore　&　Csaba Szepesvári　著]
-      #v(0.35cm)
-      #text(size: 10pt, fill: luma(100))[Cambridge University Press, 2020]
-      #v(4.6cm)
-      #text(size: 13pt)[坟头草　译]
-      #v(0.2cm)
-      #text(size: 8.5pt, fill: luma(120))[网络自由版（含勘误）中文全译本]
-    ]
-  })
-]
+#b1-cover(
+  layout: "dark",
+  motif: "bars",
+  page-width: 170mm,
+  page-height: 240mm,
+  scale-x: 80.95%,
+  scale-y: 80.81%,
+  bg: rgb("#1c2228"),
+  bg2: rgb("#2c353e"),
+  accent: rgb("#e88b3a"),
+  paper: rgb("#f4f2ee"),
+  ink: rgb("#171b1f"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "ONLINE LEARNING · 在线学习",
+  title: "多臂赌博机算法",
+  subtitle: "",
+  orig: "Bandit Algorithms",
+  authors: "Tor Lattimore　Csaba Szepesvári　著",
+  translator: "坟头草　译",
+  source: "原著：Cambridge University Press，2020",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 18pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 
 // ============================================================
 //  前言与记号

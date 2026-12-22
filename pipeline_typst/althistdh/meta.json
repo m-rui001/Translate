@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "althistdh",
+  "title": "数字人文的另类历史书写",
+  "subtitle": "",
+  "original_title": "Alternative Historiographies of the Digital Humanities",
+  "authors": [
+    "Dorothy Kim",
+    "Adeline Koh"
+  ],
+  "authors_zh": [
+    "多萝西·金",
+    "阿德琳·科"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "punctum books",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "978-1-953035-57-8",
+    "978-1-953035-58-5"
+  ],
+  "source_doi": "10.53288/0274.1.00",
+  "source_license": "CC BY-NC-SA 4.0",
+  "description": "本书是一部批判性数字人文文集，由多萝西·金与阿德琳·科编，汇集文化研究、媒介考古学、后殖民与去殖民理论、原住民研究及黑人未来主义等视角，重审数字人文的历史谱系、种族与性别政治、语言与代表性问题。全书分为“呈现”“历史”“实践”“方法”“原住民未来”“打破数字人文与黑人未来”等编，追问数字人文如何与白人至上主义、冷战计算、帝国叙事、单语主义及学科守门纠缠，并想象更具包容性与正义的未来。",
+  "keywords": [
+    "数字人文",
+    "另类历史",
+    "批判数字人文",
+    "媒介考古学",
+    "种族与性别",
+    "原住民未来主义",
+    "黑人未来主义",
+    "去殖民",
+    "文化研究"
+  ],
+  "pages": 170,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/数字人文的另类历史书写（坟头草译）.pdf",
+  "cjk_chars": 160445,
+  "word_count": 189637
+}

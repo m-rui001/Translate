@@ -15,7 +15,7 @@
       }
       let syms = ([…], [B], $X_1$, $X_2$, [⋯], $X_2$, $X_2$, [B], […])
       for (i, s) in syms.enumerate() {
-        content((x0 + (i + 0.5) * cw, y0 + h / 2), s, fill: none)
+        content((x0 + (i + 0.5) * cw, y0 + h / 2), s)
       }
       // 上方说明文字与括线
       line((x0 + 1.6 * cw, y0 + h + 0.05), (x0 + 7.4 * cw, y0 + h + 0.05), stroke: 0.7pt + ink)

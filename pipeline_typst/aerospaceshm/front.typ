@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 #import "@preview/cetz:0.5.3": canvas
 #import "template.typ": *
 // ============================================================
@@ -6,52 +7,32 @@
 
 // ---------- 封面 ----------
 #set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#eef3f8"), {
-  // 顶部装饰带
-  place(top + left, dx: 0mm, dy: 0mm, block(width: 210mm, height: 7mm, fill: accent))
-  // 右侧抽象无损检测波形
-  place(top + right, dx: -18mm, dy: 30mm, canvas({
-    import "@preview/cetz:0.5.3": canvas, draw
-    import "@preview/cetz:0.5.3": draw
-    import draw: *
-    set-style(stroke: (paint: rgb("#2f6497").lighten(25%), thickness: 1.1pt))
-    let pts = range(0, 26).map(i => (i * 0.28, if i > 6 and i < 20 { calc.sin(i * 1.3) * calc.exp(-((i - 12.5)/3.5) * ((i - 12.5)/3.5)) * 0.85 } else { 0 }))
-    line(..pts)
-    set-style(stroke: (paint: rgb("#16324f").lighten(55%), thickness: 0.6pt))
-    line((0, -0.15), (7.1, -0.15))
-    for i in range(0, 4) {
-      line((i * 2.2 + 0.2, -1.05), (i * 2.2 + 1.9, -1.05))
-      rect((i * 2.2 + 0.1, -1.0), (i * 2.2 + 2.1, -0.8), fill: rgb("#2f6497").lighten(55%), stroke: none)
-    }
-  }))
-  pad(left: 24mm, right: 22mm, top: 86mm, bottom: 16mm)[
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 10.5pt, tracking: 0.22em, fill: accent2)[Springer 航空航天技术丛书]
-    #v(8mm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 35pt, weight: "bold", fill: accent)[航空航天结构健康监测]
-    #v(2mm)
-    #text(font: ("Times New Roman", "Noto Serif SC"), size: 35pt, weight: "bold", fill: accent)[损伤检测系统]
-    #v(8mm)
-    #block(width: 42mm, height: 1pt, fill: rgb("#b07a2a"))
-    #v(7mm)
-    #block(width: 140mm)[
-      #set par(leading: 0.9em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 13pt, fill: luma(55))[Structural Health Monitoring Damage Detection Systems for Aerospace]
-      #v(2mm)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt, fill: luma(65))[Markus G. R. Sause　Elena Jasiūnienė　编]
-    ]
-    #v(30mm)
-    #text(size: 13pt, fill: luma(35))[Markus G. R. Sause　Elena Jasiūnienė　编]
-    #v(2mm)
-    #text(size: 9.5pt, fill: luma(60))[奥格斯堡大学　考纳斯理工大学]
-    #v(12mm)
-    #text(size: 12pt, fill: luma(40))[坟头草　译]
-    #v(8mm)
-    #text(size: 9pt, fill: luma(60))[Springer　Open Access　2021（2022 年更正版）]
-  ]
-})
-
-// ---------- 扉页 ----------
-#pagebreak()
+#b1-cover(
+  layout: "dark",
+  motif: "waves",
+  bg: rgb("#1c3245"),
+  bg2: rgb("#2a4860"),
+  accent: rgb("#f0a04b"),
+  paper: rgb("#f2f4f5"),
+  ink: rgb("#14202a"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "AEROSPACE STRUCTURES · 航空航天结构",
+  title: "航空航天结构健康监测损伤检测系统",
+  subtitle: "",
+  orig: "Structural Health Monitoring Damage Detection Systems for Aerospace",
+  authors: "Markus G. R. Sause　Elena Jasiūnienė　编",
+  translator: "坟头草　译",
+  source: "原著：Springer，2021 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 29pt,
+  sub-size: 18pt,
+  auth-size: 10pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 #set page(header: none, numbering: none, margin: (x: 22mm, y: 26mm))
 #align(center)[
   #v(20mm)

@@ -89,8 +89,8 @@
   show enum: set par(first-line-indent: 0pt)
   show table: set par(first-line-indent: 0pt, justify: false)
   show figure: set par(first-line-indent: 0pt, justify: false)
-  show footnote: set text(size: 8.6pt)
-  show footnote: set par(first-line-indent: 0pt, leading: 0.68em, spacing: 0.35em)
+  show footnote.entry: set text(size: 8.6pt)
+  show footnote.entry: set par(first-line-indent: 0pt, leading: 0.68em, spacing: 0.35em)
   show raw: set text(font: ("Consolas", "Noto Sans SC"), size: 9pt)
   body
 }

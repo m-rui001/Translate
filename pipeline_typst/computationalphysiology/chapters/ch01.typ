@@ -43,12 +43,12 @@
 #let fig1_body = canvas({
   import draw: *
   // ---------- A：脑组织示意 ----------
-  content((-6.95, 5.35), [A], size: 9.5pt, weight: "bold")
+  content((-6.95, 5.35), text(size: 9.5pt, weight: "bold", {[A]}))
   rect((-6.4, 2.85), (6.4, 5.15), fill: rgb("#eef5f8"), stroke: 0.7pt + luma(150), radius: 2pt)
   rect((-6.05, 3.05), (-5.55, 4.95), fill: rgb("#f3c6c6"), stroke: 0.6pt + rgb("#b05a5a"), radius: 1pt)
   rect((5.55, 3.05), (6.05, 4.95), fill: rgb("#f3c6c6"), stroke: 0.6pt + rgb("#b05a5a"), radius: 1pt)
-  content((-5.8, 5.35), [血管], size: 6.8pt)
-  content((5.8, 5.35), [血管], size: 6.8pt)
+  content((-5.8, 5.35), text(size: 6.8pt, {[血管]}))
+  content((5.8, 5.35), text(size: 6.8pt, {[血管]}))
   for (x, y, r) in ((-4.35, 4.15, 0.44), (-3.05, 3.38, 0.48), (-2.1, 4.35, 0.4), (3.0, 4.2, 0.44), (4.25, 3.45, 0.48), (2.25, 3.22, 0.4)) {
     circle((x, y), radius: r, fill: rgb("#d9c2e6"), stroke: 0.6pt + rgb("#7d5a96"))
     for a in (0, 60, 120, 180, 240, 300) {
@@ -60,9 +60,9 @@
     line((x, y), (x + 0.42, y - 0.36), stroke: 0.45pt + luma(110))
   }
   rect((-1.5, 3.05), (1.5, 4.85), fill: rgb("#fbe7c8").transparentize(40%), stroke: 0.55pt + rgb("#c58b2c"), radius: 2pt)
-  content((0, 2.58), [星形胶质细胞（紫）· 神经元（灰）· 细胞外间隙（浅蓝）· 输入区（黄）], size: 6.9pt)
+  content((0, 2.58), text(size: 6.9pt, {[星形胶质细胞（紫）· 神经元（灰）· 细胞外间隙（浅蓝）· 输入区（黄）]}))
   // ---------- B：一维计算域 ----------
-  content((-6.95, 2.58), [B], size: 9.5pt, weight: "bold")
+  content((-6.95, 2.58), text(size: 9.5pt, weight: "bold", {[B]}))
   let x0 = -6.0
   let x1 = 6.0
   let ytop = 1.72
@@ -74,21 +74,21 @@
   rect((-1.3, ybot - 0.04), (1.3, ytop + 0.04), fill: rgb("#fbe7c8").transparentize(60%), stroke: none)
   rect((x0 - 0.32, ybot), (x0, ytop), fill: rgb("#f3c6c6"), stroke: 0.5pt + rgb("#b05a5a"))
   rect((x1, ybot), (x1 + 0.32, ytop), fill: rgb("#f3c6c6"), stroke: 0.5pt + rgb("#b05a5a"))
-  content((x0 + 1.55, 1.36), [ICS（星形胶质细胞）], size: 6.9pt, fill: rgb("#5d3f73"))
-  content((x0 + 1.55, 0.64), [ECS（细胞外间隙）], size: 6.9pt, fill: rgb("#2e5f7a"))
-  content((-6.5, 1.98), [左血管], size: 6.3pt)
-  content((6.5, 1.98), [右血管], size: 6.3pt)
-  content((0, 2.12), [输入区 $[L_1, L_2]$　$j_"input"^"K" = -j_"input"^"Na"$], size: 6.9pt, fill: rgb("#8a5e12"))
+  content((x0 + 1.55, 1.36), text(size: 6.9pt, fill: rgb("#5d3f73"), {[ICS（星形胶质细胞）]}))
+  content((x0 + 1.55, 0.64), text(size: 6.9pt, fill: rgb("#2e5f7a"), {[ECS（细胞外间隙）]}))
+  content((-6.5, 1.98), text(size: 6.3pt, {[左血管]}))
+  content((6.5, 1.98), text(size: 6.3pt, {[右血管]}))
+  content((0, 2.12), text(size: 6.9pt, fill: rgb("#8a5e12"), {[输入区 $[L_1, L_2]$　$j_"input"^"K" = -j_"input"^"Na"$]}))
   line((0, 1.93), (0, 1.74), stroke: 0.7pt + rgb("#c58b2c"), mark: (end: "stealth", scale: 0.5))
   line((1.9, 1.36), (3.1, 1.36), stroke: 0.7pt + rgb("#7d5a96"), mark: (end: "stealth", scale: 0.5))
-  content((3.45, 1.36), [$bold(u)_i$], size: 7.2pt)
+  content((3.45, 1.36), text(size: 7.2pt, {[$bold(u)_i$]}))
   line((2.1, 0.64), (3.2, 0.64), stroke: 0.7pt + rgb("#2e5f7a"), mark: (end: "stealth", scale: 0.5))
   line((3.5, 0.64), (4.6, 0.64), stroke: 0.7pt + rgb("#2e5f7a"), mark: (end: "stealth", scale: 0.5))
-  content((5.25, 0.64), [$j_"decay"^"K"$, $j_"decay"^"Na"$], size: 6.7pt)
+  content((5.25, 0.64), text(size: 6.7pt, {[$j_"decay"^"K"$, $j_"decay"^"Na"$]}))
   line((4.25, 0.08), (5.1, 0.08), stroke: 0.7pt + rgb("#4c7f9b"), mark: (end: "stealth", scale: 0.5))
-  content((5.5, 0.08), [$bold(u)_e$], size: 7.2pt)
-  content((0, -0.42), [跨膜转运：漏通道 $j_"leak"^"Na", j_"leak"^"K", j_"leak"^"Cl"$；$"Na"^+ slash "K"^+$ 泵 $j_"pump"$；跨膜水流 $w_m$], size: 6.8pt, fill: luma(60))
-  content((0, -0.9), [$x = 0$（左血管）至 $300$ µm（右血管）], size: 6.9pt)
+  content((5.5, 0.08), text(size: 7.2pt, {[$bold(u)_e$]}))
+  content((0, -0.42), text(size: 6.8pt, fill: luma(60), {[跨膜转运：漏通道 $j_"leak"^"Na", j_"leak"^"K", j_"leak"^"Cl"$；$"Na"^+ slash "K"^+$ 泵 $j_"pump"$；跨膜水流 $w_m$]}))
+  content((0, -0.9), text(size: 6.9pt, {[$x = 0$（左血管）至 $300$ µm（右血管）]}))
 })
 #figblock("1.1", [由 Sætra 等人构建的模型示意图（经 Sætra 等人 2023 [2] 许可转载）。A：两条血管之间的脑组织，含星形胶质细胞（紫色）、神经元（灰色），以及中部具有神经元活动的细胞外间隙。B：系统表示为一维区域，包括 ICS（星形胶质细胞）与 ECS。神经元活动由输入区内 $"Na"^+$ 和 $"K"^+$ 的输入电流（$j_"input"^"K"$ 与 $j_"input"^"Na"$）以及整个区域上的衰减电流（$j_"decay"^"K"$ 与 $j_"decay"^"Na"$）表示。跨膜电流建模为内向整流 $"K"^+$ 电流（$j_"Kir"$）、$"Na"^+$ 与 $"Cl"^-$ 漏电流（$j_"leak"^"Na"$ 与 $j_"leak"^"Cl"$），以及 $"Na"^+ slash "K"^+$ 泵电流（$j_"pump"$）。细胞内与细胞外电流（$j_i^k$ 与 $j_e^k$）由电扩散和对流驱动。细胞内、外空间中的区室流体流动分别记为 $bold(u)_i$ 与 $bold(u)_e$，跨膜流体流动记为 $w_m$。], {
   align(center, box(width: 100%, fig1_body))

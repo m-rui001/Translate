@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《金属材料蠕变的基本建模与理论》中文译本版式
 //  Rolf Sandström, Basic Modeling and Theory of Creep of Metallic Materials
@@ -201,37 +202,32 @@
 }
 
 // ---------- 封面 / 扉页 ----------
-#let cover-page() = page(margin: 2.4cm)[
-  #set par(first-line-indent: 0pt, justify: false)
-  #set text(font: ("Noto Sans SC", "Times New Roman"))
-  #v(2.0cm)
-  #align(center)[
-    #text(size: 10.8pt, fill: accent2, weight: "bold")[SPRINGER SERIES IN MATERIALS SCIENCE · 339]
-    #v(0.85cm)
-    #text(size: 30pt, weight: "bold", fill: accent)[金属材料蠕变的\ 基本建模与理论]
-    #v(0.55cm)
-    #text(size: 13.2pt, fill: luma(60))[Basic Modeling and Theory of Creep of Metallic Materials]
-  ]
-  #v(1.05cm)
-  #align(center)[
-    #line(length: 62%, stroke: 1.2pt + accent)
-    #v(0.55cm)
-    #text(size: 15pt)[Rolf Sandström　著]
-    #v(0.35cm)
-    #text(size: 12.2pt, fill: luma(60))[瑞典皇家理工学院（KTH）材料科学与工程系]
-    #v(0.85cm)
-    #text(size: 13pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center)[
-    #set text(size: 8.8pt, fill: luma(90))
-    #set par(leading: 0.72em)
-    © 2024 The Editor(s) (if applicable) and The Author(s)，Springer Nature。\
-    依 Creative Commons Attribution 4.0 International（CC BY 4.0）许可开放获取发表。\
-    本中文译本为原著的衍生物，依同一许可发布。\
-    #link("https://creativecommons.org/licenses/by/4.0/")[creativecommons.org/licenses/by/4.0]
-  ]
-]
+#let cover-page() = b1-cover(
+  layout: "split",
+  motif: "lattice",
+  bg: rgb("#1c3245"),
+  bg2: rgb("#2a4860"),
+  accent: rgb("#f0a04b"),
+  paper: rgb("#f2f4f5"),
+  ink: rgb("#14202a"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "MATERIALS SCIENCE · 材料科学",
+  title: "金属材料蠕变的基本建模与理论",
+  subtitle: "",
+  orig: "Basic Modeling and Theory of Creep of Metallic Materials",
+  authors: "Rolf Sandström　著",
+  translator: "坟头草　译",
+  source: "原著：Springer Nature，2024 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 33pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 #let title-page() = page(margin: 2.4cm)[
   #set par(first-line-indent: 0pt, justify: false)

@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《细菌基因组：树与网络》中文译本 —— 版式与组件
 //  Bacterial Genomes: Trees and Networks (Aswin Sai Narain Seshasayee, 2025)
@@ -56,55 +57,33 @@
   }
 }, length: 1.9cm)
 
-#let cover-page() = {
-  page(numbering: none, header: none, margin: (x: 2.0cm, y: 2.0cm))[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(1.2cm)
-    #align(center)[
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 11pt, fill: accent2, tracking: 2.5pt)[生命科学译丛]
-    ]
-    #v(0.6em)
-    #align(center)[
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 34pt, weight: "bold", fill: accent)[细菌基因组]
-    ]
-    #v(0.15em)
-    #align(center)[
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 25pt, weight: "bold", fill: accent3)[树与网络]
-    ]
-    #v(0.8em)
-    #align(center)[
-      #line(length: 38%, stroke: 1.1pt + accent2)
-    ]
-    #v(0.6em)
-    #align(center)[
-      #text(font: "Times New Roman", size: 14pt, fill: luma(65))[Bacterial Genomes: Trees and Networks]
-    ]
-    #v(0.6em)
-    #align(center)[
-      #text(size: 11.5pt, fill: luma(55))[阿斯温·赛·纳拉因·塞沙萨耶　著]
-    ]
-    #v(0.35em)
-    #align(center)[
-      #text(size: 10.5pt, fill: luma(75))[Aswin Sai Narain Seshasayee]
-    ]
-    #v(0.6em)
-    #align(center)[
-      #text(size: 11pt, fill: luma(55))[坟头草　译]
-    ]
-    #v(0.7cm)
-    #align(center)[
-      #box(width: 13cm, height: 9.8cm)[#align(center + horizon)[#cover-art()]]
-    ]
-    #v(1fr)
-    #align(center)[
-      #text(size: 9pt, fill: luma(100))[Open Book Publishers，2025　·　DOI: 10.11647/OBP.0446]
-    ]
-    #v(0.25em)
-    #align(center)[
-      #text(size: 8.5pt, fill: luma(120))[CC BY-NC 4.0　·　据原书英文版译出]
-    ]
-  ]
-}
+#let cover-page() = b1-cover(
+  layout: "split",
+  motif: "tree",
+  bg: rgb("#0f3d33"),
+  bg2: rgb("#1a5a4a"),
+  accent: rgb("#e8b04b"),
+  paper: rgb("#f4f1e8"),
+  ink: rgb("#14231d"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "OPEN BOOK PUBLISHERS · 基因组学",
+  title: "细菌基因组",
+  subtitle: "树与网络",
+  orig: "Bacterial Genomes: Trees and Networks",
+  authors: "阿斯温·赛·纳拉因·塞沙萨耶　著",
+  authors-en: "Aswin Sai Narain Seshasayee",
+  translator: "坟头草　译",
+  source: "原著：Open Book Publishers，2025 · CC BY-NC 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 #let title-page() = {
   page(numbering: none, header: none)[

@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 《精算学习与应用的统计基础》中文版样式
 // 原著：Mario V. Wüthrich, Michael Merz, Statistical Foundations of Actuarial Learning and its Applications (Springer, 2023)
 // 中文翻译：坟头草
@@ -130,31 +131,32 @@
 )
 
 // ---------- 结构页 ----------
-#let coverpage() = {
-  set page(numbering: none, margin: 0cm)
-  block(width: 100%, height: 100%, {
-    place(top + left, rect(width: 100%, height: 1.05cm, fill: c-main, stroke: none))
-    place(top + left, dx: 1.2cm, dy: 1.6cm,
-      text(size: 10pt, fill: c-accent, tracking: 0.08em)[SPRINGER ACTUARIAL])
-    v(7.1cm)
-    align(center, {
-      text(size: 12.5pt, fill: luma(90))[Springer Actuarial 系列]
-      v(0.7cm)
-      text(size: 27pt, weight: "bold", fill: c-main)[精算学习与应用的统计基础]
-      v(0.55cm)
-      text(size: 12.4pt, fill: luma(70))[Statistical Foundations of Actuarial Learning and its Applications]
-      v(1.3cm)
-      text(size: 12pt)[Mario V. Wüthrich　•　Michael Merz　著]
-      v(0.45cm)
-      text(size: 11.2pt)[坟头草　译]
-      v(2.0cm)
-      text(size: 10pt, fill: luma(110))[Springer]
-    })
-    place(bottom + center, dy: -1.1cm,
-      text(size: 9pt, fill: luma(110))[开放获取（CC BY 4.0）中文译本])
-    place(bottom + left, rect(width: 100%, height: 0.55cm, fill: c-accent, stroke: none))
-  })
-}
+#let coverpage() = b1-cover(
+  layout: "dark",
+  motif: "curve",
+  bg: rgb("#12294a"),
+  bg2: rgb("#1d3d6b"),
+  accent: rgb("#e3a857"),
+  paper: rgb("#f4f0e7"),
+  ink: rgb("#16202e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "SPRINGER ACTUARIAL · 精算科学",
+  title: "精算学习与应用的统计基础",
+  subtitle: "",
+  orig: "Statistical Foundations of Actuarial Learning and its Applications",
+  authors: "Mario V. Wüthrich　Michael Merz　著",
+  translator: "坟头草　译",
+  source: "原著：Springer，2023 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 18pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 
 #let partpage(title, sub: none) = {
   pagebreak(weak: false)

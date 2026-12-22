@@ -42,15 +42,15 @@
   import draw: *
   line((0,0),(5.6,0), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
   line((0,0),(0,3.8), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
-  content((5.3,-0.38), size: 8.5pt, [$pi_i$])
-  content((-0.45,3.6), size: 8.5pt, [$u_i$])
+  content((5.3,-0.38), text(size: 8.5pt, {[$pi_i$]}))
+  content((-0.45,3.6), text(size: 8.5pt, {[$u_i$]}))
   line((0.2,0.65),(3.1,2.6), stroke: 1.2pt + blue)
   line((3.1,2.6),(5.0,2.6), stroke: 1.2pt + blue)
   line((0.2,0.65),(5.0,0.65), stroke: 0.55pt + gray)
-  content((5.05,0.62), size: 8pt, fill: gray, [$0$])
+  content((5.05,0.62), text(size: 8pt, fill: gray, {[$0$]}))
   circle((3.1,2.6), radius: 0.08, fill: red)
-  content((3.1,-0.38), size: 8pt, [$1\/2$])
-  content((0.45,2.05), size: 8pt, fill: blue, [$u_i (pi_i)$])
+  content((3.1,-0.38), text(size: 8pt, {[$1\/2$]}))
+  content((0.45,2.05), text(size: 8pt, fill: blue, {[$u_i (pi_i)$]}))
 })]
 
 #aside([互惠偏好])[具有互惠偏好的人，对自认为慷慨或维护了其他社会规范的他人收益赋予正价值，对自认为苛待他人的收益赋予负价值。因此，具有互惠偏好的人即使付出成本，也可能帮助维护规范者并惩罚违反规范者。]
@@ -100,8 +100,8 @@ $ e_i^* = cases(1 & a_j > 1\/2, [0, 1] & a_j = 1\/2, 0 & a_j < 1\/2) $
   import draw: *
   line((0,0),(4.8,0), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
   line((0,0),(0,4.8), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
-  content((4.6,-0.4), size: 8.5pt, [$e_i$])
-  content((-0.45,4.6), size: 8.5pt, [$e_j$])
+  content((4.6,-0.4), text(size: 8.5pt, {[$e_i$]}))
+  content((-0.45,4.6), text(size: 8.5pt, {[$e_j$]}))
   line((0,0),(4.2,4.2), stroke: (paint: gray, thickness: 0.55pt, dash: "dashed"))
   line((0,4.2),(2.1,4.2), stroke: 1pt + blue)
   line((2.1,4.2),(2.1,2.1), stroke: 1pt + blue)
@@ -109,13 +109,13 @@ $ e_i^* = cases(1 & a_j > 1\/2, [0, 1] & a_j = 1\/2, 0 & a_j < 1\/2) $
   line((2.1,0),(2.1,2.1), stroke: 1pt + red)
   line((2.1,2.1),(4.2,2.1), stroke: 1pt + red)
   for p in ((0,0),(2.1,2.1),(4.2,4.2)) { circle(p, radius: 0.08, fill: ink) }
-  content((4.25,4.2), size: 8pt, [$1$])
-  content((2.1,-0.4), size: 8pt, [$1\/2$])
-  content((4.25,-0.4), size: 8pt, [$1$])
-  content((-0.35,2.1), size: 8pt, [$1\/2$])
-  content((-0.3,4.2), size: 8pt, [$1$])
-  content((3.15,4.55), size: 8pt, fill: blue, [$e_j (e_i)$])
-  content((2.55,1.25), size: 8pt, fill: red, [$e_i (e_j)$])
+  content((4.25,4.2), text(size: 8pt, {[$1$]}))
+  content((2.1,-0.4), text(size: 8pt, {[$1\/2$]}))
+  content((4.25,-0.4), text(size: 8pt, {[$1$]}))
+  content((-0.35,2.1), text(size: 8pt, {[$1\/2$]}))
+  content((-0.3,4.2), text(size: 8pt, {[$1$]}))
+  content((3.15,4.55), text(size: 8pt, fill: blue, {[$e_j (e_i)$]}))
+  content((2.55,1.25), text(size: 8pt, fill: red, {[$e_i (e_j)$]}))
 })]
 
 #sec("3.3")[他涉偏好：利他主义与互惠]

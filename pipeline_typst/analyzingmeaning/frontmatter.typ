@@ -1,30 +1,36 @@
+#import "_b1_cover.typ": b1-cover
 #import "template.typ": *
 #import "refs.typ": *
 // 前言与前置部分
 
 // 封面
-#page(numbering: none)[
-  #set par(first-line-indent: 0pt)
-  #align(center)[
-    #v(3.4cm)
-    #text(size: 34pt, weight: "bold", fill: rgb("#1a3c6e"), font: ("Noto Sans SC", "Arial"))[分析意义]
-    #v(0.55cm)
-    #text(size: 17pt, fill: rgb("#334e68"), font: ("Noto Sans SC", "Arial"))[语义学与语用学导论]
-    #v(0.3cm)
-    #text(size: 12pt, fill: rgb("#55708a"), font: ("Times New Roman", "Noto Sans SC"))[An Introduction to Semantics and Pragmatics]
-    #v(0.25cm)
-    #text(size: 11.5pt, fill: rgb("#55708a"))[第三版]
-    #v(2.1cm)
-    #text(size: 15pt)[Paul R. Kroeger 著]
-    #v(0.5cm)
-    #text(size: 14pt, weight: "bold")[坟头草 译]
-    #v(2.8cm)
-    #text(size: 10.5pt, fill: rgb("#555555"), font: ("Times New Roman", "Noto Sans SC"))[
-      Textbooks in Language Sciences 5\
-      Language Science Press
-    ]
-  ]
-]
+#b1-cover(
+  layout: "light",
+  motif: "bubbles",
+  bg: rgb("#4a1c24"),
+  bg2: rgb("#6b2a35"),
+  accent: rgb("#e0b06a"),
+  paper: rgb("#f7f1e9"),
+  ink: rgb("#241417"),
+  light-ink: rgb("#e9e2d8"),
+  serif: true,
+  tag: "SEMANTICS & PRAGMATICS · 语言学",
+  title: "分析意义",
+  subtitle: "语义学与语用学导论",
+  orig: "Analyzing Meaning: An Introduction to Semantics and Pragmatics",
+  edition-label: "第三版",
+  authors: "Paul R. Kroeger　著",
+  translator: "坟头草　译",
+  source: "原著：Language Science Press，2022 · CC BY-SA 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 108mm,
+  motif-y: 154mm,
+  motif-scale: 0.86,
+)
 
 // 版权页
 #page(numbering: none)[

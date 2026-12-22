@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《面向机器学习的凸优化》中文译本 —— 版式与组件
 //  Changho Suh, Convex Optimization for Machine Learning
@@ -36,35 +37,32 @@
 }
 
 // ---------- 封面 ----------
-#let cover-page() = {
-  page(numbering: none, margin: (x: 2cm, y: 2cm))[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(3.4cm)
-    #align(center)[
-      #text(font: ("Times New Roman", "Noto Sans SC"), size: 12pt, fill: accent2, tracking: 2.5pt)[CONVEX OPTIMIZATION FOR MACHINE LEARNING]
-      #v(0.7em)
-      #text(font: ("Noto Sans SC", "Times New Roman"), size: 36pt, weight: "bold", fill: accent)[面向机器学习的]
-      #v(0.15em)
-      #text(font: ("Noto Sans SC", "Times New Roman"), size: 36pt, weight: "bold", fill: accent)[凸优化]
-      #v(0.8em)
-      #line(length: 42%, stroke: 1.2pt + accent2)
-      #v(0.7em)
-      #text(font: "Times New Roman", size: 16pt, fill: luma(65))[Convex Optimization for Machine Learning]
-    ]
-    #v(4.2em)
-    #align(center)[
-      #text(size: 13.5pt, fill: luma(35))[Changho Suh　著]
-      #v(0.55em)
-      #text(size: 12.5pt, fill: luma(55))[坟头草　译]
-    ]
-    #v(1fr)
-    #align(center)[
-      #text(size: 9.2pt, fill: luma(105))[Now Publishers　·　2022]
-      #v(0.2em)
-      #text(size: 8.8pt, fill: luma(120))[中文译本依据 CC BY-NC 4.0 许可译出，仅供学习与研究使用]
-    ]
-  ]
-}
+#let cover-page() = b1-cover(
+  layout: "dark",
+  motif: "curve",
+  bg: rgb("#161b44"),
+  bg2: rgb("#262e66"),
+  accent: rgb("#5fd0d8"),
+  paper: rgb("#f2f1f7"),
+  ink: rgb("#14152b"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "MACHINE LEARNING · 机器学习",
+  title: "面向机器学习的凸优化",
+  subtitle: "",
+  orig: "Convex Optimization for Machine Learning",
+  authors: "Changho Suh　著",
+  translator: "坟头草　译",
+  source: "原著：Now Publishers，2022 · CC BY-NC 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 
 // ---------- 扉页 ----------
 #let title-page() = {

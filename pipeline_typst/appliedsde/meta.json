@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "appliedsde",
+  "title": "应用随机微分方程",
+  "subtitle": "",
+  "original_title": "Applied Stochastic Differential Equations",
+  "authors": [
+    "Simo Särkkä",
+    "Arno Solin"
+  ],
+  "authors_zh": [
+    "西莫·萨尔卡",
+    "阿尔诺·索林"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Cambridge University Press",
+  "source_year": "2019",
+  "source_edition": "IMS Textbooks",
+  "source_isbn": [
+    "978-1-316-51008-7",
+    "978-1-316-64946-6",
+    "978-1-108-18673-5"
+  ],
+  "source_doi": "10.1017/9781108186735",
+  "source_license": "作者公开 PDF（仅限个人使用，不得改编、出售或再分发）",
+  "description": "本书系统讲解随机微分方程（SDE）的应用理论、数值方法与统计推断。内容涵盖常微分方程基础、布朗运动与白噪声驱动的 SDE、伊藤微积分与随机积分、SDE 的概率分布与统计量、线性 SDE 的统计性质、Girsanov 定理与 Feynman–Kac 公式等工具、SDE 的数值模拟、非线性 SDE 的近似方法、滤波与平滑理论、SDE 模型中的参数估计，以及 SDE 在高斯过程与机器学习中的应用。全书配有大量例题、算法和习题，兼顾直觉理解与工程实现。",
+  "keywords": [
+    "随机微分方程",
+    "伊藤微积分",
+    "布朗运动",
+    "数值模拟",
+    "卡尔曼滤波",
+    "参数估计",
+    "高斯过程",
+    "机器学习"
+  ],
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "pages": 150,
+  "cjk_chars": 72795,
+  "word_count": 252832,
+  "compiled_at": "2026-12-22",
+  "pdf": "out/应用随机微分方程（坟头草译）.pdf"
+}

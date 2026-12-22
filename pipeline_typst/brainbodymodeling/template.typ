@@ -77,8 +77,8 @@
   show enum: set par(first-line-indent: 0pt)
   show table: set par(first-line-indent: 0pt, justify: false)
   show figure: set par(first-line-indent: 0pt, justify: false)
-  show footnote: set text(size: 8.4pt)
-  show footnote: set par(first-line-indent: 0pt, leading: 0.66em)
+  show footnote.entry: set text(size: 8.4pt)
+  show footnote.entry: set par(first-line-indent: 0pt, leading: 0.66em)
   show raw: set text(font: ("Consolas", "Noto Sans SC"), size: 8.8pt)
   show raw.where(block: true): it => block(
     width: 100%, fill: luma(246), stroke: 0.5pt + luma(220),

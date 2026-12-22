@@ -172,7 +172,7 @@ $bold(D)$ 的定义与 $bold(A)$ 的对称性意味着
     }
     for (k, p) in nodes.enumerate() {
       circle(p, radius: 0.28, fill: white, stroke: 0.9pt + luma(25))
-      content(p, str(k + 1), size: 8pt)
+      content(p, text(size: 8pt, {str(k + 1)}))
     }
   }),
   $ bold(A) = mat(0, 1, 1, 0; 1, 0, 1, 1; 1, 1, 0, 1; 0, 1, 1, 0), quad bold(L) = mat(2, -1, -1, 0; -1, 3, -1, -1; -1, -1, 3, -1; 0, -1, -1, 2) $

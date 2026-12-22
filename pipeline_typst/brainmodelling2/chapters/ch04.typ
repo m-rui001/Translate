@@ -32,14 +32,14 @@
   line((-0.21, 0.15), (-0.21, -3.15), stroke: 0.5pt + rgb("#33506a"))
   line((0.05, 0.15), (0.05, -3.15), stroke: 0.5pt + rgb("#33506a"))
   // 图内中文与符号标注
-  content((0, 0.15), [$bold("脑室")$], size: 8.5pt, fill: rgb("#23465f"))
-  content((0.82, -1.95), [导水管], size: 8pt, fill: rgb("#23465f"))
-  content((-2.9, 1.55), [脑脊液空间 $Omega_f$], size: 9pt, fill: rgb("#23465f"))
-  content((2.35, 1.0), [脑实质 $Omega_p$], size: 9pt, fill: rgb("#7a3b48"))
-  content((4.55, 0.35), [$Sigma$], size: 11pt)
-  content((0, 3.62), [颅骨边界 $Gamma_"skull"$], size: 8.5pt)
-  content((-3.6, -3.72), [$Gamma_"SC"$], size: 9pt)
-  content((2.6, -3.72), [$Gamma_"SAS"$], size: 9pt)
+  content((0, 0.15), text(size: 8.5pt, fill: rgb("#23465f"), {[$bold("脑室")$]}))
+  content((0.82, -1.95), text(size: 8pt, fill: rgb("#23465f"), {[导水管]}))
+  content((-2.9, 1.55), text(size: 9pt, fill: rgb("#23465f"), {[脑脊液空间 $Omega_f$]}))
+  content((2.35, 1.0), text(size: 9pt, fill: rgb("#7a3b48"), {[脑实质 $Omega_p$]}))
+  content((4.55, 0.35), text(size: 11pt, {[$Sigma$]}))
+  content((0, 3.62), text(size: 8.5pt, {[颅骨边界 $Gamma_"skull"$]}))
+  content((-3.6, -3.72), text(size: 9pt, {[$Gamma_"SC"$]}))
+  content((2.6, -3.72), text(size: 9pt, {[$Gamma_"SAS"$]}))
   // 指向边界的细引线
   line((3.3, 0.25), (3.92, 0.45), stroke: 0.5pt + luma(80))
   line((-2.1, -3.1), (-2.6, -3.45), stroke: 0.5pt + luma(80))
@@ -378,21 +378,21 @@ icp_ventricle = [p(ventricle_mid) for p in ICP_time_series]
     for (t, lbl) in ((0, "0"), (2, "2"), (4, "4"), (6, "6"), (8, "8")) {
       let x = t / 8 * xm
       line((x, 0), (x, -0.09), stroke: 0.5pt + luma(40))
-      content((x, -0.38), lbl, size: 7pt)
+      content((x, -0.38), text(size: 7pt, {lbl}))
     }
     for (v, lbl) in ((-0.04, "−0.04"), (-0.02, "−0.02"), (0, "0"), (0.02, "0.02"), (0.04, "0.04")) {
       let y = v / 0.04 * ym
       line((0, y), (-0.09, y), stroke: 0.5pt + luma(40))
-      content((-0.55, y), lbl, size: 6.5pt)
+      content((-0.55, y), text(size: 6.5pt, {lbl}))
     }
     for (v, lbl) in ((-10, "−10"), (0, "0"), (10, "10")) {
       let y = v / 10 * ym
       line((xm, y), (xm + 0.09, y), stroke: 0.5pt + luma(40))
-      content((xm + 0.38, y), lbl, size: 6.5pt)
+      content((xm + 0.38, y), text(size: 6.5pt, {lbl}))
     }
-    content((xm / 2, -0.85), [时间 $t$ [s]], size: 7.5pt)
-    content((0.95, ym + 0.42), [导水管流量 [ml/s]], size: 7pt, fill: rgb("#1f5f8b"))
-    content((xm - 0.75, ym + 0.42), [血流量 [ml/s]], size: 7pt, fill: rgb("#b06a1f"))
+    content((xm / 2, -0.85), text(size: 7.5pt, {[时间 $t$ [s]]}))
+    content((0.95, ym + 0.42), text(size: 7pt, fill: rgb("#1f5f8b"), {[导水管流量 [ml/s]]}))
+    content((xm - 0.75, ym + 0.42), text(size: 7pt, fill: rgb("#b06a1f"), {[血流量 [ml/s]]}))
     // 净血流量曲线（橙色，约 1 Hz）
     let pts_b = range(0, 161).map(i => {
       let t = i / 20
@@ -407,10 +407,10 @@ icp_ventricle = [p(ventricle_mid) for p in ICP_time_series]
     line(..pts_a, stroke: 1.1pt + rgb("#1f5f8b"))
     // 图例
     line((0.3, ym + 0.05), (0.85, ym + 0.05), stroke: 1.1pt + rgb("#1f5f8b"))
-    content((1.02, ym + 0.05), [导水管流量], size: 6.8pt)
+    content((1.02, ym + 0.05), text(size: 6.8pt, {[导水管流量]}))
     line((3.0, ym + 0.05), (3.55, ym + 0.05), stroke: 1.1pt + rgb("#c47a2c"))
-    content((3.72, ym + 0.05), [净血流量], size: 6.8pt)
-    content((xm / 2, -1.55), [(a)], size: 8pt)
+    content((3.72, ym + 0.05), text(size: 6.8pt, {[净血流量]}))
+    content((xm / 2, -1.55), text(size: 8pt, {[(a)]}))
   }),
   canvas({
     import draw: *
@@ -421,15 +421,15 @@ icp_ventricle = [p(ventricle_mid) for p in ICP_time_series]
     for (t, lbl) in ((0, "0"), (2, "2"), (4, "4"), (6, "6"), (8, "8")) {
       let x = t / 8 * xm
       line((x, -ym), (x, -ym - 0.08), stroke: 0.5pt + luma(40))
-      content((x, -ym - 0.38), lbl, size: 7pt)
+      content((x, -ym - 0.38), text(size: 7pt, {lbl}))
     }
     for (v, lbl) in ((-0.05, "−0.05"), (0, "0"), (0.05, "0.05")) {
       let y = v / 0.05 * ym
       line((0, y), (-0.09, y), stroke: 0.5pt + luma(40))
-      content((-0.5, y), lbl, size: 6.5pt)
+      content((-0.5, y), text(size: 6.5pt, {lbl}))
     }
-    content((xm / 2, -ym - 0.85), [时间 $t$ [s]], size: 7.5pt)
-    content((1.15, ym + 0.42), ["ICP" [mmHg]], size: 7pt)
+    content((xm / 2, -ym - 0.85), text(size: 7.5pt, {[时间 $t$ [s]]}))
+    content((1.15, ym + 0.42), text(size: 7pt, {["ICP" [mmHg]]}))
     // 三条曲线：脑室 ICP、SAS ICP 与两者之差
     let pts_v = range(0, 161).map(i => {
       let t = i / 20
@@ -448,12 +448,12 @@ icp_ventricle = [p(ventricle_mid) for p in ICP_time_series]
     line(..pts_d, stroke: 1.0pt + rgb("#3d8f6a"))
     // 图例
     line((0.25, ym - 0.15), (0.75, ym - 0.15), stroke: 1pt + rgb("#1f5f8b"))
-    content((0.92, ym - 0.15), [脑室 ICP], size: 6.5pt)
+    content((0.92, ym - 0.15), text(size: 6.5pt, {[脑室 ICP]}))
     line((0.25, ym + 0.12), (0.75, ym + 0.12), stroke: 1pt + rgb("#c47a2c"))
-    content((0.92, ym + 0.12), [SAS ICP], size: 6.5pt)
+    content((0.92, ym + 0.12), text(size: 6.5pt, {[SAS ICP]}))
     line((0.25, ym + 0.39), (0.75, ym + 0.39), stroke: 1pt + rgb("#3d8f6a"))
-    content((0.92, ym + 0.39), [$Delta "ICP"$], size: 6.5pt)
-    content((xm / 2, -ym - 1.55), [(b)], size: 8pt)
+    content((0.92, ym + 0.39), text(size: 6.5pt, {[$Delta "ICP"$]}))
+    content((xm / 2, -ym - 1.55), text(size: 8pt, {[(b)]}))
   }),
 ), width: 100%)
 

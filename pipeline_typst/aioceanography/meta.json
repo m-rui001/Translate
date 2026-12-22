@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "aioceanography",
+  "title": "人工智能海洋学",
+  "subtitle": "",
+  "original_title": "Artificial Intelligence Oceanography",
+  "authors": [
+    "Xiaofeng Li",
+    "Fan Wang"
+  ],
+  "authors_zh": [
+    "李雪峰",
+    "王凡"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Singapore",
+  "source_year": "2023",
+  "source_edition": "第一版",
+  "source_isbn": [
+    "978-981-19-6374-2",
+    "978-981-19-6375-9"
+  ],
+  "source_doi": "10.1007/978-981-19-6375-9",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书汇集人工智能在海洋学中应用的最新研究，涵盖纯数据驱动的预报、数据集重构以及从遥感影像中检测或提取海洋特征。全书围绕海洋大数据与多种机器学习、深度学习方法展开，包括海表温度与次表层温盐重构、中尺度涡与海平面异常检测、海冰分类与制图、内孤立波与船舶检测、潮滩水边线提取、有害藻华识别以及底栖生物检测与定量等主题，阐明了人工智能技术推动海洋科学快速发展的巨大潜力。",
+  "keywords": [
+    "人工智能",
+    "海洋学",
+    "深度学习",
+    "遥感",
+    "海洋大数据",
+    "海表温度",
+    "海冰",
+    "目标检测"
+  ],
+  "pages": 216,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/人工智能海洋学（坟头草译）.pdf",
+  "cjk_chars": 100429,
+  "word_count": 125460
+}

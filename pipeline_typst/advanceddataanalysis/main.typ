@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 《高级数据分析：初等视角》
 // 原作者：Cosma Rohilla Shalizi（Advanced Data Analysis from an Elementary Point of View）
 // 中文翻译：坟头草
@@ -9,26 +10,33 @@
 )
 
 // ---------- 封面 ----------
-#page(numbering: none)[
-  #v(2.7cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.18em)[ADVANCED DATA ANALYSIS]
-    #v(0.2cm)
-    #text(size: 9.5pt, fill: luma(120), tracking: 0.12em)[FROM AN ELEMENTARY POINT OF VIEW]
-    #v(1.2cm)
-    #text(size: 30pt, weight: "bold", fill: accent)[高级数据分析]
-    #v(0.5cm)
-    #text(size: 16pt, fill: luma(50))[初等视角]
-    #v(2.0cm)
-    #text(size: 15pt)[Cosma Rohilla Shalizi　著]
-    #v(0.45cm)
-    #text(size: 11.5pt, fill: luma(90))[2025/2026 年草案]
-    #v(2.6cm)
-    #text(size: 14pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.5pt, fill: luma(130))[本译本仅供学习交流；原文版权归作者 Cosma Rohilla Shalizi 所有。])
-]
+#b1-cover(
+  layout: "dark",
+  motif: "dots",
+  bg: rgb("#161b44"),
+  bg2: rgb("#262e66"),
+  accent: rgb("#5fd0d8"),
+  paper: rgb("#f2f1f7"),
+  ink: rgb("#14152b"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "DATA SCIENCE · 统计学习",
+  title: "高级数据分析",
+  subtitle: "初等视角",
+  orig: "Advanced Data Analysis from an Elementary Point of View",
+  edition-label: "2025–2026 草稿",
+  authors: "Cosma Rohilla Shalizi　著",
+  translator: "坟头草　译",
+  source: "原著：作者自出版，2025",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 
 // ---------- 献词 ----------
 #page(numbering: none)[

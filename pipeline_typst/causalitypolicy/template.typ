@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《政策研究中的因果推断：多元工具箱》中文译本 —— 版式与组件
 //  Causality in Policy Studies: A Pluralist Toolbox
@@ -16,37 +17,32 @@
 #let in-body = state("in-body", false)
 
 // ---------- 封面 ----------
-#let cover-page() = {
-  page(numbering: none, margin: (x: 2cm, y: 2cm), header: none)[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(3.6cm)
-    #align(center)[
-      #text(font: ("Times New Roman", "Noto Sans SC", "Microsoft YaHei"), size: 11.5pt, fill: accent2, tracking: 2.4pt)[TEXTS IN QUANTITATIVE POLITICAL ANALYSIS]
-      #v(1.2em)
-      #text(font: ("Times New Roman", "Noto Sans SC", "Microsoft YaHei"), size: 31pt, weight: "bold", fill: accent)[政策研究中的因果推断]
-      #v(0.55em)
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 31pt, weight: "bold", fill: accent)[多元工具箱]
-      #v(0.85em)
-      #line(length: 38%, stroke: 1.2pt + accent2)
-      #v(0.8em)
-      #text(font: "Times New Roman", size: 17pt, fill: luma(55))[Causality in Policy Studies]
-      #v(0.25em)
-      #text(font: "Times New Roman", size: 14pt, fill: luma(75))[A Pluralist Toolbox]
-    ]
-    #v(3.6em)
-    #align(center)[
-      #text(size: 13pt, fill: luma(40))[Alessia Damonte　·　Fedra Negri　编]
-      #v(0.7em)
-      #text(size: 12.5pt, fill: luma(70))[坟头草　译]
-    ]
-    #v(1fr)
-    #align(center)[
-      #text(font: "Times New Roman", size: 9.2pt, fill: luma(105))[Springer　·　2023]
-      #v(0.25em)
-      #text(size: 8.8pt, fill: luma(115))[中文译本依据 CC BY 4.0 许可译出]
-    ]
-  ]
-}
+#let cover-page() = b1-cover(
+  layout: "light",
+  motif: "dag",
+  bg: rgb("#12294a"),
+  bg2: rgb("#1d3d6b"),
+  accent: rgb("#e3a857"),
+  paper: rgb("#f4f0e7"),
+  ink: rgb("#16202e"),
+  light-ink: rgb("#e9e2d8"),
+  serif: true,
+  tag: "POLITICAL ANALYSIS · 政策科学",
+  title: "政策研究中的因果推断",
+  subtitle: "多元工具箱",
+  orig: "Causality in Policy Studies: A Pluralist Toolbox",
+  authors: "Alessia Damonte　Fedra Negri　编",
+  translator: "坟头草　译",
+  source: "原著：Springer，2023 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 20pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 108mm,
+  motif-y: 154mm,
+  motif-scale: 0.86,
+)
 
 // ---------- 扉页 ----------
 #let title-page() = {

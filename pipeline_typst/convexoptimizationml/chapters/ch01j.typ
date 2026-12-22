@@ -3,7 +3,7 @@
 
 #pset(3)
 
-#prob("3.1", "基于间隔的线性分类器与最小二乘分类器")[考虑正常邮件与垃圾邮件分类。给定训练数据集 $\{(x^((i)), y^((i)))\}_{i=1}^m$，它与我们在题 2.3 中使用的文件 “train.csv” 相同。记住该文件位于：\ #link("http://csuh.kaist.ac.kr/convex_book/PS2/train.csv")[http://csuh.kaist.ac.kr/convex_book/PS2/train.csv]。本题中你将构建两个分类器：（i）基于间隔的线性分类器；（ii）最小二乘分类器。你还要用测试数据集 $\{(x_"test"^((i)), y_"test"^((i)))\}_{i=1}^{m_"test"}$ 比较测试误差性能。测试数据集是另一个文件 “test.csv”，位于：\ #link("http://csuh.kaist.ac.kr/convex_book/PS3/test.csv")[http://csuh.kaist.ac.kr/convex_book/PS3/test.csv]。你需要编写 CVXPY 实现脚本。]
+#prob("3.1", "基于间隔的线性分类器与最小二乘分类器")[考虑正常邮件与垃圾邮件分类。给定训练数据集 $\{(x^((i)), y^((i)))\}_(i=1)^m$，它与我们在题 2.3 中使用的文件 “train.csv” 相同。记住该文件位于：\ #link("http://csuh.kaist.ac.kr/convex_book/PS2/train.csv")[http://csuh.kaist.ac.kr/convex_book/PS2/train.csv]。本题中你将构建两个分类器：（i）基于间隔的线性分类器；（ii）最小二乘分类器。你还要用测试数据集 $\{(x_"test"^((i)), y_"test"^((i)))\}_(i=1)^(m_"test")$ 比较测试误差性能。测试数据集是另一个文件 “test.csv”，位于：\ #link("http://csuh.kaist.ac.kr/convex_book/PS3/test.csv")[http://csuh.kaist.ac.kr/convex_book/PS3/test.csv]。你需要编写 CVXPY 实现脚本。]
 #pit([(a)], [为基于间隔的线性分类器建立 LP，利用训练数据求解并设计分类器。])
 #pit([(b)], [为最小二乘分类器建立优化问题，求解并设计分类器。])
 #pit([(c)], [使用 Python 计算 (a) 和 (b) 中设计的两个分类器的测试误差。就测试误差而言哪个分类器更好？])
@@ -13,7 +13,7 @@
 #eqn("1.152", $ y = x^T w + c $)
 #pit([], [其中 $x in RR^d$ 和 $y in RR$ 分别表示分类器的输入和输出，$w in RR^d$ 和 $c in RR$ 分别表示线性权重和偏置。令])
 #eq([$ A := mat(delim: "[", x^((1)T), 1; x^((2)T), 1; dots.v, dots.v; x^((m)T), 1) in RR^(m times (d+1)), quad overline(w) := mat(delim: "[", w; c) in RR^(d+1), quad b := mat(delim: "[", y^((1)); y^((2)); dots.v; y^((m))) in RR^m $])
-#pit([], [其中 $\{(x^((i)), y^((i)))\}_{i=1}^m$ 表示题 3.1 中使用的训练数据集。你需要编写 CVXPY 实现脚本。])
+#pit([], [其中 $\{(x^((i)), y^((i)))\}_(i=1)^m$ 表示题 3.1 中使用的训练数据集。你需要编写 CVXPY 实现脚本。])
 #pit([(a)], [建立允许偏置的最小二乘问题，利用训练数据集设计分类器。])
 #pit([(b)], [利用训练后的分类器以及题 3.1 中的测试数据集计算测试误差，并将其性能与题 3.1 中设计的普通最小二乘分类器进行比较。])
 

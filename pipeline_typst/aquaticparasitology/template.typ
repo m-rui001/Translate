@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《水生寄生虫学：海洋与淡水寄生虫的生态和环境概念及意义》
 //  中文译本 —— 版式与组件
@@ -51,53 +52,33 @@
   }
 }, length: 1.65cm)
 
-#let cover-page() = {
-  page(numbering: none, header: none, margin: (x: 2.0cm, y: 2.0cm))[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(1.0cm)
-    #align(center)[
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 10.5pt, fill: accent2, tracking: 2.5pt)[生命科学译丛]
-    ]
-    #v(0.55em)
-    #align(center)[
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 31pt, weight: "bold", fill: accent)[水生寄生虫学]
-    ]
-    #v(0.35em)
-    #align(center)[
-      #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 16.5pt, weight: "bold", fill: accent3)[海洋与淡水寄生虫的生态和环境概念及意义]
-    ]
-    #v(0.7em)
-    #align(center)[#line(length: 40%, stroke: 1.1pt + accent2)]
-    #v(0.55em)
-    #align(center)[
-      #text(font: "Times New Roman", size: 12pt, fill: luma(65))[Aquatic Parasitology: Ecological and Environmental Concepts and Implications of Marine and Freshwater Parasites]
-    ]
-    #v(0.7em)
-    #align(center)[
-      #text(size: 11pt, fill: luma(55))[尼科·J·斯密特　贝恩德·苏雷斯　编]
-    ]
-    #v(0.3em)
-    #align(center)[
-      #text(font: "Times New Roman", size: 10pt, fill: luma(75))[Nico J. Smit · Bernd Sures]
-    ]
-    #v(0.55em)
-    #align(center)[
-      #text(size: 11pt, fill: luma(55))[坟头草　译]
-    ]
-    #v(0.5cm)
-    #align(center)[
-      #box(width: 13.6cm, height: 9.6cm)[#align(center + horizon)[#cover-art()]]
-    ]
-    #v(1fr)
-    #align(center)[
-      #text(size: 9pt, fill: luma(100))[Springer，2025　·　DOI: 10.1007/978-3-031-83903-0]
-    ]
-    #v(0.25em)
-    #align(center)[
-      #text(size: 8.5pt, fill: luma(120))[CC BY 4.0　·　据原书英文版译出]
-    ]
-  ]
-}
+#let cover-page() = b1-cover(
+  layout: "split",
+  motif: "cells",
+  bg: rgb("#0d3b4f"),
+  bg2: rgb("#14546b"),
+  accent: rgb("#f2a65a"),
+  paper: rgb("#f4f1ea"),
+  ink: rgb("#13232e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "AQUATIC PARASITOLOGY · 水生寄生虫学",
+  title: "水生寄生虫学",
+  subtitle: "海洋与淡水寄生虫的生态和环境概念及意义",
+  orig: "Aquatic Parasitology: Ecological and Environmental Concepts and Implications of Marine and Freshwater Parasites",
+  authors: "尼科·J·斯密特　贝恩德·苏雷斯　编",
+  authors-en: "Nico J. Smit · Bernd Sures",
+  translator: "坟头草　译",
+  source: "原著：Springer，2025 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 #let title-page() = {
   page(numbering: none, header: none)[

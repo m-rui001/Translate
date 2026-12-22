@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "corporatefinance",
+  "title": "面向长期价值的企业金融",
+  "subtitle": "",
+  "original_title": "Corporate Finance for Long-Term Value",
+  "authors": [
+    "Dirk Schoenmaker",
+    "Willem Schramade"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-031-35009-2"
+  ],
+  "source_doi": "10.1007/978-3-031-35009-2",
+  "source_license": "CC BY 4.0",
+  "description": "本书是一部面向长期价值的企业金融教材，将财务价值、社会价值与环境价值纳入公司财务分析框架，系统讨论公司目标、综合价值创造、公司治理、贴现率与估值方法、债券与股票估值、私募股权、风险—收益分析、资本成本、资本结构、股利与回购、报告与投资者关系、并购以及期权等主题。",
+  "keywords": [
+    "公司金融",
+    "长期价值",
+    "综合价值",
+    "可持续金融",
+    "ESG",
+    "资本成本",
+    "估值",
+    "公司治理",
+    "风险管理"
+  ],
+  "pages": 356,
+  "cjk_chars": 308540,
+  "word_count": 321618,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/面向长期价值的企业金融（坟头草译）.pdf"
+}

@@ -87,7 +87,7 @@
 
 #eq([$ A := mat(delim: "[", \{a_i\}_(i in S_("beam" 1)); \{a_i\}_((i in S_("beam" 2))); dots.v; \{a_i\}_((i in S_("beam" m)))), quad b := mat(delim: "[", b_1; b_2; dots.v; b_m). $])
 
-这里 $\{a_i\}_{i in S_("beam" 1)}$ 是一个 $n_"grid"$ 维行向量，其中对 $i in S_("beam" 1)$ 读取 $a_i$，其余位置为 0，$n_"grid"$ 表示网格总数。例如，若 $n_"grid" = 10$ 且 $S_("beam" 1) = \{1, 5, 9\}$，则
+这里 $\{a_i\}_(i in S_("beam" 1))$ 是一个 $n_"grid"$ 维行向量，其中对 $i in S_("beam" 1)$ 读取 $a_i$，其余位置为 0，$n_"grid"$ 表示网格总数。例如，若 $n_"grid" = 10$ 且 $S_("beam" 1) = \{1, 5, 9\}$，则
 
 #eqn("1.151", $ \{a_i\}_(i in S_("beam" 1)) = [a_1, 0, 0, 0, a_5, 0, 0, 0, a_9, 0]. $)
 

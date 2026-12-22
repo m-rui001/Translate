@@ -13,13 +13,13 @@
   content((2.3, -1.25), $ (cal(Y), cal(H)) $, anchor: "west")
   // 上行：X 把 (Ω, F) 映入 (X, G)
   line((0.35, 0.08), (1.55, 0.08), ..arr)
-  content((0.95, 0.28), $ X $, size: 9pt)
+  content((0.95, 0.28), text(size: 9pt, {$ X $}))
   // 下行：Y 直接映入 (Y, H)
   line((0.1, -0.12), (1.55, -1.05), ..arr)
-  content((0.55, -0.52), $ Y $, size: 9pt)
+  content((0.55, -0.52), text(size: 9pt, {$ Y $}))
   // 右列：f 从 (X, G) 到 (Y, H)
   line((2.5, -0.42), (2.5, -0.92), ..arr)
-  content((2.75, -0.66), $ f $, size: 9pt)
+  content((2.75, -0.66), text(size: 9pt, {$ f $}))
 })
 
 // 图 2.4：条件期望的因子分解（交换图）
@@ -33,9 +33,9 @@
   line((1.35, 0.72), (0.55, -0.38), ..arr)
   line((2.05, 0.72), (2.85, -0.38), ..arr)
   line((0.85, -0.55), (2.55, -0.55), ..arr)
-  content((0.82, 0.16), $ Y $, size: 9pt)
-  content((2.55, 0.16), $ EE[X | Y] $, size: 9pt)
-  content((1.7, -0.78), $ f $, size: 9pt)
+  content((0.82, 0.16), text(size: 9pt, {$ Y $}))
+  content((2.55, 0.16), text(size: 9pt, {$ EE[X | Y] $}))
+  content((1.7, -0.78), text(size: 9pt, {$ f $}))
 })
 
 // 通用协议示意框：rows 为若干行文字，按原书“若干带横线的交互步骤”样式绘制

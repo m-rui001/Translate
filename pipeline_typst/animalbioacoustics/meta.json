@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "animalbioacoustics",
+  "title": "通过声音探索动物行为：第一卷：方法",
+  "subtitle": "",
+  "original_title": "Exploring Animal Behavior Through Sound: Volume 1: Methods",
+  "authors": [
+    "Christine Erbe",
+    "Jeanette A. Thomas"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Nature Switzerland AG（联合 ASA Press）",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "9783030975388",
+    "9783030975401"
+  ],
+  "source_doi": "10.1007/978-3-030-97540-1",
+  "source_license": "CC BY 4.0",
+  "description": "本书是动物生物声学方法学的系统教材，由 Christine Erbe 与 Jeanette A. Thomas 主编，汇集全球专家撰写。全书共 13 章，从声音记录与分析设备的历史、设备选型与校准、生物声学数据与元数据的采集归档、声学基本术语与信号处理讲起，继而阐述空气与水下声传播的源—路径—接收器模型、声景生态分析、动物声音的自动检测与分类、基础数据分析工具与统计概念、动物的行为与生理听力测量方法、动物的振动与声通信、蝙蝠、齿鲸、鸟类与食虫动物的回声定位，以及噪声对各类动物的影响。书中配有大量设备照片、声谱图、示意图、数据图表与参考文献，适合生物声学、生态学与保护生物学的研究者、学生及环境管理人员参考。",
+  "keywords": [
+    "动物生物声学",
+    "声学记录",
+    "水听器",
+    "声谱图",
+    "信号处理",
+    "声传播",
+    "声景生态学",
+    "回声定位",
+    "噪声影响",
+    "动物行为"
+  ],
+  "pages": 443,
+  "cjk_chars": 292308,
+  "word_count": 336451,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/通过声音探索动物行为：第一卷：方法（坟头草译）.pdf"
+}

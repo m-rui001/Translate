@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 《气候变化：地球科学视角》
 // 原作者：Kristen St. John, Lawrence Krissek（编）
 // 原书：Climate Change: A Geoscience Perspective, Springer, 2025, CC BY 4.0
@@ -50,24 +51,32 @@
 #show link: set text(fill: rgb("#1f4e79"))
 
 // ---------- 封面 ----------
-#page(numbering: none, header: none)[
-  #v(1.7cm)
-  #align(center)[
-    #text(size: 9.5pt, fill: luma(110), tracking: 0.22em)[CLIMATE CHANGE: A GEOSCIENCE PERSPECTIVE]
-    #v(0.55cm)
-    #text(size: 25pt, weight: "bold", font: ("Times New Roman", "Noto Serif SC"))[气候变化：\ 地球科学视角]
-    #v(0.4cm)
-    #text(size: 11.5pt, fill: luma(70))[克里斯滕·圣约翰　劳伦斯·克里塞克　编]
-    #v(0.2cm)
-    #text(size: 10pt, fill: luma(100))[Springer，2025（CC BY 4.0）]
-    #v(0.65cm)
-    #block(width: 52%)[#line(length: 100%, stroke: 0.6pt + luma(160))]
-    #v(0.4cm)
-    #text(size: 13pt)[坟头草　译]
-    #v(0.18cm)
-    #text(size: 9.2pt, fill: luma(110))[据英文原版译出，保留全部章节、专栏、插图、表格、公式与参考文献]
-  ]
-]
+#b1-cover(
+  layout: "split",
+  motif: "globe",
+  bg: rgb("#0d3b4f"),
+  bg2: rgb("#14546b"),
+  accent: rgb("#f2a65a"),
+  paper: rgb("#f4f1ea"),
+  ink: rgb("#13232e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "GEOSCIENCE · 地球科学",
+  title: "气候变化",
+  subtitle: "地球科学视角",
+  orig: "Climate Change: A Geoscience Perspective",
+  authors: "Kristen St. John　Lawrence Krissek　编",
+  translator: "坟头草　译",
+  source: "原著：Springer，2025 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 10pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 // ---------- 版权页 ----------
 #page(numbering: none, header: none)[

@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《基于 R 的计算基因组学》中文译本 —— 版式与自定义组件
 //  Computational Genomics with R (Altuna Akalin et al.)
@@ -137,29 +138,32 @@
   body
 }
 
-#let cover-page() = {
-  page(numbering: none, header: none, margin: (x: 2cm, y: 2cm))[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(4.8cm)
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 12pt, fill: accent2, tracking: 2pt)[计算基因组学系列]
-    #v(0.5em)
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 32pt, weight: "bold", fill: accent)[基于 R 的]
-    #v(0.15em)
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 36pt, weight: "bold", fill: accent)[计算基因组学]
-    #v(1.15em)
-    #line(length: 42%, stroke: 1.2pt + accent2)
-    #v(1.15em)
-    #text(font: "Times New Roman", size: 15pt, fill: luma(60))[Computational Genomics with R]
-    #v(3.7em)
-    #text(size: 12pt, fill: luma(60))[Altuna Akalin 等　著]
-    #v(0.55em)
-    #text(size: 12pt, fill: luma(60))[坟头草　译]
-    #v(1fr)
-    #text(size: 9pt, fill: luma(100))[Chapman \& Hall/CRC，2020　·　在线更新版]
-    #v(0.3em)
-    #text(size: 9pt, fill: luma(100))[CC BY-NC-SA 4.0]
-  ]
-}
+#let cover-page() = b1-cover(
+  layout: "dark",
+  motif: "helix",
+  bg: rgb("#0f3d33"),
+  bg2: rgb("#1a5a4a"),
+  accent: rgb("#e8b04b"),
+  paper: rgb("#f4f1e8"),
+  ink: rgb("#14231d"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "COMPUTATIONAL GENOMICS · 计算基因组学",
+  title: "基于R的计算基因组学",
+  subtitle: "",
+  orig: "Computational Genomics with R",
+  authors: "Altuna Akalin　著",
+  translator: "坟头草　译",
+  source: "原著：Chapman & Hall/CRC，2020 · CC BY-NC-SA 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 
 #let title-page() = {
   page(numbering: none, header: none)[

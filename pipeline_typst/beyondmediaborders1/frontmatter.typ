@@ -1,27 +1,35 @@
+#import "_b1_cover.typ": b1-cover
 // 前置部分：封面、版权页、前言、序言、致谢、关于本书、目录、图表目录、撰稿人简介
 #import "template.typ": *
 #set page(numbering: none)
 
 // ---------------- 封面 ----------------
-#v(3.6cm)
-#align(center)[
-  #text(font: ("Times New Roman", "Noto Serif SC"), size: 28pt, weight: "bold", fill: rgb("#1a3c6e"))[超越媒介边界（第一卷）]
-  #v(0.9em)
-  #text(font: ("Times New Roman", "Noto Sans SC"), size: 16pt, fill: rgb("#233d5c"))[多模态媒介间的跨媒介关系]
-  #v(1.2em)
-  #text(size: 10.5pt, fill: rgb("#555555"), style: "italic")[Beyond Media Borders, Volume 1:\
-    Intermedial Relations among Multimodal Media]
-  #v(2.6em)
-  #line(length: 32%, stroke: 0.8pt + rgb("#9aa8b8"))
-  #v(2.2em)
-  #text(size: 13.5pt)[Lars Elleström　编]
-  #v(0.7em)
-  #text(size: 11.5pt)[坟头草　译]
-  #v(4.8cm)
-  #text(size: 10pt, fill: rgb("#555555"))[Palgrave Macmillan　·　2021]
-]
-
-#pagebreak()
+#b1-cover(
+  layout: "light",
+  motif: "mosaic",
+  bg: rgb("#4a1c24"),
+  bg2: rgb("#6b2a35"),
+  accent: rgb("#e0b06a"),
+  paper: rgb("#f7f1e9"),
+  ink: rgb("#241417"),
+  light-ink: rgb("#e9e2d8"),
+  serif: true,
+  tag: "INTERMEDIALITY · 跨媒介研究",
+  title: "超越媒介边界（第一卷）",
+  subtitle: "多模态媒介间的跨媒介关系",
+  orig: "Beyond Media Borders, Volume 1: Intermedial Relations among Multimodal Media",
+  authors: "Lars Elleström　编",
+  translator: "坟头草　译",
+  source: "原著：Palgrave Macmillan，2021 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 20pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 108mm,
+  motif-y: 154mm,
+  motif-scale: 0.86,
+)
 #set page(numbering: "i")
 #counter(page).update(1)
 

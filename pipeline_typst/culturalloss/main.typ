@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 文化损失的经济学：北美原住民社群的伤害与韧性
 // 原作者：Mukesh Eswaran
 // 中文翻译：坟头草
@@ -14,28 +15,33 @@
 #set heading(numbering: none)
 
 // ---------- 封面 ----------
-#page(numbering: none, header: none)[
-  #v(1.7cm)
-  #align(center)[
-    #rect(width: 4.4cm, height: 0.25cm, fill: c-accent)
-    #v(0.75cm)
-    #text(size: 9pt, fill: luma(120), tracking: 0.2em, font: ("Times New Roman", "Noto Serif SC"))[THE ECONOMICS OF CULTURAL LOSS]
-    #v(0.25cm)
-    #text(size: 8.2pt, fill: luma(130), font: ("Times New Roman", "Noto Serif SC"))[Harm and Resilience in North American Indigenous Communities]
-    #v(1.05cm)
-    #text(size: 30pt, weight: "bold", font: ("Noto Sans SC", "Times New Roman"), fill: c-deep)[文化损失的经济学]
-    #v(0.5cm)
-    #text(size: 15.5pt, fill: c-accent)[北美原住民社群的伤害与韧性]
-    #v(2.0cm)
-    #text(size: 13.5pt)[穆克什·埃斯瓦兰　著]
-    #v(0.25cm)
-    #text(size: 10pt, fill: luma(105), font: ("Times New Roman", "Noto Serif SC"))[Mukesh Eswaran]
-    #v(2.2cm)
-    #text(size: 12.5pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.5pt, fill: luma(125))[Open Book Publishers　2025])
-]
+#b1-cover(
+  layout: "light",
+  motif: "arch",
+  bg: rgb("#5a2a1e"),
+  bg2: rgb("#7a3c2b"),
+  accent: rgb("#e8b86a"),
+  paper: rgb("#f7f1e6"),
+  ink: rgb("#24150f"),
+  light-ink: rgb("#e9e2d8"),
+  serif: true,
+  tag: "ECONOMIC ANTHROPOLOGY · 经济人类学",
+  title: "文化损失的经济学",
+  subtitle: "北美原住民社群的伤害与韧性",
+  orig: "The Economics of Cultural Loss: Harm and Resilience in North American Indigenous Communities",
+  authors: "穆克什·埃斯瓦兰　著",
+  authors-en: "Mukesh Eswaran",
+  translator: "坟头草　译",
+  source: "原著：Open Book Publishers，2025 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 40pt,
+  sub-size: 22pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 108mm,
+  motif-y: 154mm,
+  motif-scale: 0.86,
+)
 
 // ---------- 版权页 ----------
 #page(numbering: none, header: none)[

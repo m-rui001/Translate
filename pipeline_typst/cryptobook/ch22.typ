@@ -175,8 +175,8 @@ _注 22.2_ 定义 22.3 要求在密钥生成时指定 $t$ 与 $N$。然而，本
 
 - 在初始化阶段，密钥生成器生成 $N$ 个密钥对 $(upright("pk")_i, upright("sk")_i) arrow.l G()$，其中 $i = 1, dots.h, N$，并将密钥 $upright("sk")_i$ 交给签名服务器 $i$。公开验证密钥为 $upright("pk") := (upright("pk")_1, dots.h, upright("pk")_N)$，而组合器公钥与之相同，即 $upright("pk")_c := upright("pk")$。更准确地说，我们把门限密钥生成 $G(N, t)$ 定义为一个输出 $(upright("pk"), upright("pk"), upright("sk")_1, dots.h, upright("sk")_N)$ 的算法。
 - 为了对消息 $m$ 进行签名，签名服务器 $i$（其中 $i in {1, dots.h, N}$）输出签名份额 $sigma_i arrow.l S(upright("sk")_i, m)$。
-- 组合器从签名服务器收集 $t$ 个签名份额，并把全部 $t$ 个份额作为完整签名输出。更详细地，算法 $C(upright("pk")_c, m, cal(J), {sigma_j}_{j in cal(J)})$，其中 $upright("pk")_c = (upright("pk")_1, dots.h, upright("pk")_N)$ 且 $|cal(J)| = t$，首先检查每个 $sigma_j$ 是否是在 $upright("pk")_j$ 下对 $m$ 的有效签名。若否，则输出 $upright("reject")(cal(J)^*)$，其中 $cal(J)^*$ 是 $sigma_j$ 无效的那些下标 $j$ 的集合。否则，它输出签名 $sigma := (cal(J), {sigma_j}_{j in cal(J)})$。
-- 最后，算法 $V(upright("pk"), m, sigma)$，其中 $upright("pk") = (upright("pk")_1, dots.h, upright("pk")_N)$ 且 $sigma = (cal(J), {sigma_j}_{j in cal(J)})$，若 $|cal(J)| = t$ 且每个 $sigma_j$ 都是在 $upright("pk")_j$ 下对 $m$ 的有效签名，则输出 $upright("accept")$。
+- 组合器从签名服务器收集 $t$ 个签名份额，并把全部 $t$ 个份额作为完整签名输出。更详细地，算法 $C(upright("pk")_c, m, cal(J), {sigma_j}_(j in cal(J)))$，其中 $upright("pk")_c = (upright("pk")_1, dots.h, upright("pk")_N)$ 且 $|cal(J)| = t$，首先检查每个 $sigma_j$ 是否是在 $upright("pk")_j$ 下对 $m$ 的有效签名。若否，则输出 $upright("reject")(cal(J)^*)$，其中 $cal(J)^*$ 是 $sigma_j$ 无效的那些下标 $j$ 的集合。否则，它输出签名 $sigma := (cal(J), {sigma_j}_(j in cal(J)))$。
+- 最后，算法 $V(upright("pk"), m, sigma)$，其中 $upright("pk") = (upright("pk")_1, dots.h, upright("pk")_N)$ 且 $sigma = (cal(J), {sigma_j}_(j in cal(J)))$，若 $|cal(J)| = t$ 且每个 $sigma_j$ 都是在 $upright("pk")_j$ 下对 $m$ 的有效签名，则输出 $upright("accept")$。
 
 该方案满足门限签名方案的安全性与鲁棒性要求（见习题 22.3）。然而，该方案的一个主要缺点是，其性能随 $t$ 的增长而退化。特别地，签名的大小随 $t$ 线性增长，验证签名的时间也是如此。我们的目标是构造一个门限签名方案，其中签名的大小和验证时间与参数 $N$ 和 $t$ 无关。
 
@@ -231,7 +231,7 @@ $ (upright("pk") = g^alpha, quad H(m) = g^beta, quad sigma = g^(alpha beta)) $
   
   _注：_ 注意 $sigma_i$ 是在公钥 $u_i = g^(alpha_i)$ 下关于 $m$ 的一个普通 BLS 签名。
 
-- $C(upright("pk")_c, m, cal(J), {sigma_j}_{j in cal(J)}) -> sigma$，其中 $cal(J)$ 是 ${1, dots.h, N}$ 的一个大小为 $t$ 的子集，且 $upright("pk")_c = (upright("pk")_1, dots.h, upright("pk")_N) = (u_1, dots.h, u_N)$：
+- $C(upright("pk")_c, m, cal(J), {sigma_j}_(j in cal(J))) -> sigma$，其中 $cal(J)$ 是 ${1, dots.h, N}$ 的一个大小为 $t$ 的子集，且 $upright("pk")_c = (upright("pk")_1, dots.h, upright("pk")_N) = (u_1, dots.h, u_N)$：
   - _第 1 步_：验证所有 $t$ 个签名份额是否有效：令 $cal(J)^*$ 为所有满足
     $V_"BLS"(u_j, m, sigma_j) = upright("reject")$
     的 $j in cal(J)$ 的集合；若 $cal(J)^*$ 非空，则输出 $upright("blame")(cal(J)^*)$ 并终止；
@@ -243,7 +243,7 @@ $ (upright("pk") = g^alpha, quad H(m) = g^beta, quad sigma = g^(alpha beta)) $
   
     更明确地，签名 $sigma$ 按如下方式计算：
     $sigma arrow.l product_(j in cal(J)) (sigma_j)^(lambda_j) in G$
-    其中指数 ${lambda_j}_{j in cal(J)}$ 是拉格朗日插值系数，它们只依赖于集合 $cal(J)$，如引理 22.1 中所计算的那样。
+    其中指数 ${lambda_j}_(j in cal(J))$ 是拉格朗日插值系数，它们只依赖于集合 $cal(J)$，如引理 22.1 中所计算的那样。
 
 - $V(upright("pk"), m, sigma)$：输出 $V_"BLS"(upright("pk"), m, sigma)$。
 
@@ -293,10 +293,10 @@ BLS 门限签名方案可以通过多种方式加以强化。首先，该系统�
 
 除了签名方案的安全性之外，门限签名方案还应当对试图破坏签名生成过程的恶意签名服务器具有鲁棒性。我们定义任何实用的门限签名方案都应提供的两个鲁棒性性质。
 
-假设一个组合器收到关于给定消息 $m$ 的 $t$ 个签名份额的集合 ${sigma_j}_{j in cal(J)}$。根据定义 22.3，组合器将输出一个签名 $sigma$，或者一个特殊消息 $upright("blame")(cal(J)^*)$，其中 $cal(J)^*$ 是 $cal(J)$ 的一个非空子集。
+假设一个组合器收到关于给定消息 $m$ 的 $t$ 个签名份额的集合 ${sigma_j}_(j in cal(J))$。根据定义 22.3，组合器将输出一个签名 $sigma$，或者一个特殊消息 $upright("blame")(cal(J)^*)$，其中 $cal(J)^*$ 是 $cal(J)$ 的一个非空子集。
 
 - 如果组合器的输出是 $upright("blame")(cal(J)^*)$，那么我们希望所有签名份额 $sigma_j$（$j in cal(J)^*$）都是“坏的”，即它们是由行为不端的签名服务器错误生成的。若一个门限签名方案保证这种情况总是发生，则称该方案提供_准确问责_（accurate blaming）。
-- 否则，组合器的输出是关于给定消息 $m$ 的签名 $sigma$。如果没有高效攻击者能够以不可忽略的概率使组合器输出一个在 $m$ 上无效的签名，则称该门限签名方案是_一致的_（consistent）。当组合器输出一个有效签名时，我们说给定的份额集合 ${sigma_j}_{j in cal(J)}$ 对 $m$ 是_有效的_。
+- 否则，组合器的输出是关于给定消息 $m$ 的签名 $sigma$。如果没有高效攻击者能够以不可忽略的概率使组合器输出一个在 $m$ 上无效的签名，则称该门限签名方案是_一致的_（consistent）。当组合器输出一个有效签名时，我们说给定的份额集合 ${sigma_j}_(j in cal(J))$ 对 $m$ 是_有效的_。
 
 若一个门限签名方案同时满足这两个性质，则称其是_鲁棒的_。
 
@@ -308,9 +308,9 @@ BLS 门限签名方案可以通过多种方式加以强化。首先，该系统�
 
 如果一个门限签名方案 $cal(S) = (G, S, V, C)$ 满足以下条件，则称其提供_准确问责_：
 
-对于 $G(N, t)$ 的所有可能输出 $(upright("pk"), upright("pk")_c, upright("sk")_1, dots.h, upright("sk")_N)$、所有消息 $m$、所有大小为 $t$ 的子集 $cal(J) subset.eq {1, dots.h, N}$，以及所有签名份额集合 ${sigma_j}_{j in cal(J)}$：
+对于 $G(N, t)$ 的所有可能输出 $(upright("pk"), upright("pk")_c, upright("sk")_1, dots.h, upright("sk")_N)$、所有消息 $m$、所有大小为 $t$ 的子集 $cal(J) subset.eq {1, dots.h, N}$，以及所有签名份额集合 ${sigma_j}_(j in cal(J))$：
 
-$C(upright("pk")_c, m, cal(J), {sigma_j}_{j in cal(J)}) = upright("blame")(cal(J)^*) ==> Pr[S(upright("sk")_j, m) = sigma_j] = quad quad forall j in cal(J)^*$
+$C(upright("pk")_c, m, cal(J), {sigma_j}_(j in cal(J))) = upright("blame")(cal(J)^*) ==> Pr[S(upright("sk")_j, m) = sigma_j] = quad quad forall j in cal(J)^*$
 
 换言之，如果组合器算法输出 $upright("blame")(cal(J)^*)$，那么 $sigma_j$（$j in cal(J)^*$）不可能是 $S(upright("sk")_j, m)$ 的输出。这保证了输出 $S(upright("sk")_j, m)$ 的诚实服务器不会被问责。这一要求是无条件的：即使是拥有无限计算能力的攻击者也不能使诚实服务器被问责。
 
@@ -322,8 +322,8 @@ $C(upright("pk")_c, m, cal(J), {sigma_j}_{j in cal(J)}) = upright("blame")(cal(J
 
 - 攻击者向挑战者发送多项式有界的允许参数 $N$ 和 $t$，其中 $0 < t <= N$。
 - 挑战者运行 $(upright("pk"), upright("pk")_c, upright("sk")_1, dots.h, upright("sk")_N) arrow.l G(N, t)$，并把所有这些数据发送给攻击者。
-- 攻击者输出一个消息 $m$、一个大小为 $t$ 的子集 $cal(J) subset.eq {1, dots.h, N}$，以及一个签名份额集合 ${sigma_j}_{j in cal(J)}$。
-- 如果 $C(upright("pk")_c, m, cal(J), {sigma_j}_{j in cal(J)})$ 输出一个签名 $sigma$（而不是一条 “blame” 消息），但 $V(upright("pk"), m, sigma) = upright("reject")$，则我们说攻击者赢得游戏。
+- 攻击者输出一个消息 $m$、一个大小为 $t$ 的子集 $cal(J) subset.eq {1, dots.h, N}$，以及一个签名份额集合 ${sigma_j}_(j in cal(J))$。
+- 如果 $C(upright("pk")_c, m, cal(J), {sigma_j}_(j in cal(J)))$ 输出一个签名 $sigma$（而不是一条 “blame” 消息），但 $V(upright("pk"), m, sigma) = upright("reject")$，则我们说攻击者赢得游戏。
 
 我们把攻击者 $cal(A)$ 关于 $cal(S)$ 的优势记为 $upright("conSIGadv")[cal(A), cal(S)]$，即攻击者 $cal(A)$ 赢得该游戏的概率。∎
 
@@ -331,7 +331,7 @@ $C(upright("pk")_c, m, cal(J), {sigma_j}_{j in cal(J)}) = upright("blame")(cal(J
 
 如果一个门限签名方案 $cal(S)$ 对于所有高效攻击者 $cal(A)$，量 $upright("conSIGadv")[cal(A), cal(S)]$ 都是可忽略的，则称该方案是_一致的_。
 
-乍看之下，似乎每个门限签名方案 $(G, S, V, C)$ 都可以很容易地被改造成一致的：构造一个新方案 $(G, S, V, C)$，其中 $C(upright("pk")_c, m, cal(J), {sigma_j}_{j in cal(J)})$ 的做法如下：(i) 对相同输入运行 $C$，(ii) 若 $C$ 输出一个签名 $sigma$，检查 $sigma$ 对 $m$ 是否有效，(iii) 若有效，则输出 $sigma$；否则终止。这保证了如果 $C$ 输出一个签名，则该签名必定对 $m$ 有效。然而，这行不通，因为 $C$ 不能简单地终止：如果它不输出签名，它就必须把所提供的至少一个签名份额标记为无效。但是，当 $C$ 从 $C$ 得到一个无效签名时，它并不知道该问责哪一个签名份额。因此，我们必须把一致性作为一个显式的性质加以要求。
+乍看之下，似乎每个门限签名方案 $(G, S, V, C)$ 都可以很容易地被改造成一致的：构造一个新方案 $(G, S, V, C)$，其中 $C(upright("pk")_c, m, cal(J), {sigma_j}_(j in cal(J)))$ 的做法如下：(i) 对相同输入运行 $C$，(ii) 若 $C$ 输出一个签名 $sigma$，检查 $sigma$ 对 $m$ 是否有效，(iii) 若有效，则输出 $sigma$；否则终止。这保证了如果 $C$ 输出一个签名，则该签名必定对 $m$ 有效。然而，这行不通，因为 $C$ 不能简单地终止：如果它不输出签名，它就必须把所提供的至少一个签名份额标记为无效。但是，当 $C$ 从 $C$ 得到一个无效签名时，它并不知道该问责哪一个签名份额。因此，我们必须把一致性作为一个显式的性质加以要求。
 
 == 定义 22.7（鲁棒性）
 
@@ -361,13 +361,13 @@ $upright("thSIGadv")[cal(A), cal(S)_"thBLS"] = upright("SIGadv")[cal(B), cal(S)_
 
 我们知道，存在唯一的次数至多为 $t - 1$ 的多项式 $omega in ZZ_q[x]$，使得 $omega(0) = alpha$ 且对每个 $ell in cal(L)$ 有 $omega(ell) = alpha_(ell)$。此外，对于 $i in {1, dots.h, N} without cal(L)$，密钥份额 $upright("sk")_i = alpha_i$ 满足 $omega(i) = alpha_i$。
 
-攻击者 $cal(B)$ 还需要把 $upright("pk")_c$ 交给 $cal(A)$。回顾一下，$upright("pk")_c = (u_1, dots.h, u_N)$，其中 $u_i = g^(alpha_i) = g^(omega(i))$，$i = 1, dots.h, N$。对于 $ell in cal(L)$，攻击者 $cal(B)$ 可以直接计算 $u_(ell) = g^(alpha_(ell))$，因为 $cal(B)$ 知道 $alpha_(ell)$ 的值。对于每个 $i in {1, dots.h, N} without cal(L)$，攻击者 $cal(B)$ 可以通过“指数插值”计算 $u_i$，即应用推论 22.2，取 $cal(J) := cal(L) union {0}$ 和 $j^* := i$，从群元素集合 ${g^(omega(j))}_{j in cal(J)}$ 计算 $u_i = g^(omega(i))$；更明确地，$cal(B)$ 计算 $u_i$ 为
+攻击者 $cal(B)$ 还需要把 $upright("pk")_c$ 交给 $cal(A)$。回顾一下，$upright("pk")_c = (u_1, dots.h, u_N)$，其中 $u_i = g^(alpha_i) = g^(omega(i))$，$i = 1, dots.h, N$。对于 $ell in cal(L)$，攻击者 $cal(B)$ 可以直接计算 $u_(ell) = g^(alpha_(ell))$，因为 $cal(B)$ 知道 $alpha_(ell)$ 的值。对于每个 $i in {1, dots.h, N} without cal(L)$，攻击者 $cal(B)$ 可以通过“指数插值”计算 $u_i$，即应用推论 22.2，取 $cal(J) := cal(L) union {0}$ 和 $j^* := i$，从群元素集合 ${g^(omega(j))}_(j in cal(J))$ 计算 $u_i = g^(omega(i))$；更明确地，$cal(B)$ 计算 $u_i$ 为
 
 $u_i arrow.l upright("pk")_0^(lambda_i) dot g^(product_(ell in cal(L)) alpha_(ell) dot lambda_(i ell))$
 
 其中 $lambda_(upright("ij"))$ 是如引理 22.1 中那样计算的拉格朗日插值系数。
 
-接下来，当 $cal(A)$ 对某个消息 $m in cal(M)$ 发起签名查询时，攻击者 $cal(B)$ 把该查询转发给它自己的挑战者，并得到 $sigma = H(m)^alpha = H(m)^(omega(0))$。现在 $cal(B)$ 需要向 $cal(A)$ 发送关于 $m$ 的所有签名份额。也就是说，$cal(B)$ 需要在不知道秘密密钥 $alpha$ 的情况下构造 $sigma_1, dots.h, sigma_N$。回顾一下，对 $i = 1, dots.h, N$，有 $sigma_i = H(m)^(alpha_i) = H(m)^(omega(i))$。对于 $ell in cal(L)$，攻击者 $cal(B)$ 可以直接计算 $sigma_(ell) = H(m)^(alpha_(ell))$，因为它知道 $alpha_(ell)$ 的值。对于 $i in {1, dots.h, N} without cal(L)$，攻击者 $cal(B)$ 可以再次通过“指数插值”计算 $sigma_i$，即再次应用推论 22.2，取 $cal(J)$ 和 $j^* = 0$（如上段所述），从群元素集合 ${H(m)^(omega(j))}_{j in cal(J)}$ 计算 $sigma_i = H(m)^(alpha_i) = H(m)^(omega(i))$；更明确地，$cal(B)$ 计算 $sigma_i$ 为
+接下来，当 $cal(A)$ 对某个消息 $m in cal(M)$ 发起签名查询时，攻击者 $cal(B)$ 把该查询转发给它自己的挑战者，并得到 $sigma = H(m)^alpha = H(m)^(omega(0))$。现在 $cal(B)$ 需要向 $cal(A)$ 发送关于 $m$ 的所有签名份额。也就是说，$cal(B)$ 需要在不知道秘密密钥 $alpha$ 的情况下构造 $sigma_1, dots.h, sigma_N$。回顾一下，对 $i = 1, dots.h, N$，有 $sigma_i = H(m)^(alpha_i) = H(m)^(omega(i))$。对于 $ell in cal(L)$，攻击者 $cal(B)$ 可以直接计算 $sigma_(ell) = H(m)^(alpha_(ell))$，因为它知道 $alpha_(ell)$ 的值。对于 $i in {1, dots.h, N} without cal(L)$，攻击者 $cal(B)$ 可以再次通过“指数插值”计算 $sigma_i$，即再次应用推论 22.2，取 $cal(J)$ 和 $j^* = 0$（如上段所述），从群元素集合 ${H(m)^(omega(j))}_(j in cal(J))$ 计算 $sigma_i = H(m)^(alpha_i) = H(m)^(omega(i))$；更明确地，$cal(B)$ 计算 $sigma_i$ 为
 
 $sigma_i arrow.l sigma^(lambda_i) dot H(m)^(product_(ell in cal(L)) alpha_(ell) dot lambda_(i ell))$
 

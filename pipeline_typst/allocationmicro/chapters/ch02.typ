@@ -144,18 +144,18 @@ c) 当 $alpha > 0 > beta > alpha + beta + gamma$ 时为斗鸡（鹰鸽）博弈�
   import draw: *
   line((0,0),(5.6,0), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
   line((0,0),(0,4.4), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
-  content((5.35,-0.35), size: 8.5pt, [$sigma$])
-  content((-0.4,4.2), size: 8.5pt, [$mu$])
+  content((5.35,-0.35), text(size: 8.5pt, {[$sigma$]}))
+  content((-0.4,4.2), text(size: 8.5pt, {[$mu$]}))
   line((0,1.9),(2.6,1.9), stroke: 1.3pt + blue)
   line((2.6,1.9),(2.6,0.5), stroke: 1.3pt + blue)
   line((0,0.5),(2.6,0.5), stroke: 1.3pt + blue)
   line((2.6,0),(2.6,1.9), stroke: 1.3pt + red)
   line((2.6,1.9),(4.8,1.9), stroke: 1.3pt + red)
   circle((2.6,1.9), radius: 0.09, fill: ink)
-  content((2.6,-0.4), size: 8pt, [$sigma^*$])
-  content((-0.45,1.9), size: 8pt, [$mu^*$])
-  content((3.4,3.6), size: 8.5pt, fill: blue, [$sigma (mu)$])
-  content((3.8,1.4), size: 8.5pt, fill: red, [$mu (sigma)$])
+  content((2.6,-0.4), text(size: 8pt, {[$sigma^*$]}))
+  content((-0.45,1.9), text(size: 8pt, {[$mu^*$]}))
+  content((3.4,3.6), text(size: 8.5pt, fill: blue, {[$sigma (mu)$]}))
+  content((3.8,1.4), text(size: 8.5pt, fill: red, {[$mu (sigma)$]}))
 })]
 
 #ans-title

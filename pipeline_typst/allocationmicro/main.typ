@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 配置、分配与政策：微观经济学笔记、习题与解答
 // 原作者：Samuel Bowles, Weikai Chen
 // 中文翻译：坟头草
@@ -21,30 +22,33 @@
 #show: book
 
 // ---------- 封面 ----------
-#page(numbering: none, margin: (x: 2.2cm, top: 2.4cm, bottom: 2.2cm))[
-  #v(2.5cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.18em)[ALLOCATION, DISTRIBUTION, AND POLICY]
-    #v(0.3cm)
-    #text(size: 9.5pt, fill: luma(120), tracking: 0.12em)[NOTES, PROBLEMS, AND SOLUTIONS IN MICROECONOMICS]
-    #v(1.2cm)
-    #text(size: 31pt, weight: "bold")[配置、分配与政策]
-    #v(0.55cm)
-    #text(size: 17pt)[微观经济学笔记、习题与解答]
-    #v(2.2cm)
-    #text(size: 15pt)[塞缪尔·鲍尔斯　陈伟凯　著]
-    #v(0.45cm)
-    #text(size: 11pt, fill: luma(80))[Samuel Bowles　Weikai Chen]
-    #v(0.55cm)
-    #text(size: 11pt, fill: luma(90))[Open Book Publishers　与圣塔菲研究所（Santa Fe Institute）合作出版]
-    #v(0.35cm)
-    #text(size: 11pt, fill: luma(90))[2025]
-    #v(2.0cm)
-    #text(size: 14pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.5pt, fill: luma(120))[原文 © 2025 Samuel Bowles and Weikai Chen，CC BY-NC 4.0 许可；本译本仅供学习交流。])
-]
+#b1-cover(
+  layout: "light",
+  motif: "bars",
+  bg: rgb("#4a1c24"),
+  bg2: rgb("#6b2a35"),
+  accent: rgb("#e0b06a"),
+  paper: rgb("#f7f1e9"),
+  ink: rgb("#241417"),
+  light-ink: rgb("#e9e2d8"),
+  serif: true,
+  tag: "MICROECONOMICS · 微观经济学",
+  title: "配置、分配与政策",
+  subtitle: "微观经济学笔记、习题与解答",
+  orig: "Allocation, Distribution, and Policy: Notes, Problems, and Solutions in Microeconomics",
+  authors: "塞缪尔·鲍尔斯　陈伟凯　著",
+  authors-en: "Samuel Bowles · Weikai Chen",
+  translator: "坟头草　译",
+  source: "原著：Open Book Publishers，2025 · CC BY-NC 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 40pt,
+  sub-size: 22pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 108mm,
+  motif-y: 154mm,
+  motif-scale: 0.86,
+)
 
 // ---------- 版权页 ----------
 #page(numbering: none)[

@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《计算认知神经科学》（第五版）中文译本 —— 主文件
 //  Randall C. O'Reilly, Yuko Munakata, Michael J. Frank,
@@ -12,57 +13,33 @@
 
 // ---------- 封面 ----------
 #set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#f4f7fb"), {
-  // 顶部色带
-  place(top + left, rect(width: 100%, height: 9mm, fill: rgb("#1b4a6b"), stroke: none))
-  // 神经元网络示意图（CeTZ 绘制）
-  place(top + left, dx: 76mm, dy: 116mm, canvas({
-    import draw: *
-    // 三层网络：输入层—隐藏层—输出层
-    let layers = (
-      ((0, -1.6), (0, -0.55), (0, 0.55), (0, 1.6)),
-      ((2.4, -2.0), (2.4, -1.0), (2.4, 0), (2.4, 1.0), (2.4, 2.0)),
-      ((4.8, -1.1), (4.8, 0), (4.8, 1.1)),
-    )
-    // 全连接：浅色细线
-    for a in layers.at(0) {
-      for b in layers.at(1) { line(a, b, stroke: 0.45pt + rgb("#1b4a6b").lighten(70%)) }
-    }
-    for b in layers.at(1) {
-      for c in layers.at(2) { line(b, c, stroke: 0.45pt + rgb("#1b4a6b").lighten(70%)) }
-    }
-    // 节点：输入层蓝、隐藏层橙、输出层青绿
-    for p in layers.at(0) { circle(p, radius: 0.20, fill: rgb("#2f6497"), stroke: none) }
-    for p in layers.at(1) { circle(p, radius: 0.24, fill: rgb("#b07a2a"), stroke: none) }
-    for p in layers.at(2) { circle(p, radius: 0.20, fill: rgb("#2a8a7a"), stroke: none) }
-  }))
-  pad(left: 22mm, right: 20mm, top: 28mm)[
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 10.5pt, tracking: 0.25em, fill: rgb("#2f6497"))[认知神经科学 · 计算模型]
-    #v(8mm)
-    #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 42pt, weight: "bold", fill: rgb("#16324f"))[计算认知神经科学]
-    #v(6mm)
-    #box(width: 38mm, height: 1.6pt, fill: rgb("#b07a2a"))
-    #v(7mm)
-    #block(width: 150mm)[
-      #set par(leading: 0.8em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 15pt, fill: luma(55))[Computational Cognitive Neuroscience]
-      #v(1.5mm)
-      #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 11.5pt, fill: luma(65))[Fifth Edition]
-    ]
-  ]
-  // 底部作者与译者信息
-  place(bottom + left, dx: 22mm, dy: -22mm, block(width: 160mm)[
-    #set par(first-line-indent: 0pt, leading: 0.8em)
-    #text(size: 10.5pt, fill: luma(35))[Randall C. O'Reilly　Yuko Munakata　Michael J. Frank　Thomas E. Hazy　著]
-    #v(1mm)
-    #text(size: 9pt, fill: luma(55))[多位贡献者　著]
-    #v(6mm)
-    #text(size: 10.5pt, fill: luma(35))[坟头草　译]
-  ])
-})
-
-// ---------- 扉页 ----------
-#pagebreak()
+#b1-cover(
+  layout: "dark",
+  motif: "network",
+  bg: rgb("#0d3b4f"),
+  bg2: rgb("#14546b"),
+  accent: rgb("#f2a65a"),
+  paper: rgb("#f4f1ea"),
+  ink: rgb("#13232e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "COGNITIVE NEUROSCIENCE · 认知神经科学",
+  title: "计算认知神经科学",
+  subtitle: "",
+  orig: "Computational Cognitive Neuroscience",
+  edition-label: "第五版",
+  authors: "Randall C. O’Reilly　Yuko Munakata　Michael J. Frank　Thomas E. Hazy　著",
+  translator: "坟头草　译",
+  source: "原著：作者自出版，2024 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 40pt,
+  sub-size: 18pt,
+  auth-size: 10pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 #set page(header: none, numbering: none, margin: (x: 22mm, y: 26mm))
 #align(center)[
   #v(25mm)

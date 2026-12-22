@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 应用密码学研究生教程
 // 原著：Dan Boneh, Victor Shoup, A Graduate Course in Applied Cryptography (Version 0.6, Jan. 2023)
 // 中文翻译：坟头草
@@ -50,24 +51,33 @@
 }
 
 // ---------- 封面 ----------
-#page(numbering: none)[
-  #v(3.0cm)
-  #align(center)[
-    #text(size: 10.5pt, fill: luma(110), tracking: 0.22em)[A GRADUATE COURSE IN APPLIED CRYPTOGRAPHY]
-    #v(0.9cm)
-    #text(size: 30pt, weight: "bold")[应用密码学研究生教程]
-    #v(0.7cm)
-    #text(size: 13pt, fill: luma(90))[第 0.6 版（2023 年 1 月）]
-    #v(2.2cm)
-    #text(size: 15pt)[Dan Boneh　Victor Shoup　著]
-    #v(0.5cm)
-    #text(size: 13pt)[坟头草　译]
-    #v(2.4cm)
-    #text(size: 9.5pt, fill: luma(120))[本译本仅供学习交流，原文版权归作者所有。]
-  ]
-  #v(1fr)
-  #align(center, text(size: 9pt, fill: luma(130))[译自：https://toc.cryptobook.us/book.pdf])
-]
+#b1-cover(
+  layout: "dark",
+  motif: "blocks",
+  bg: rgb("#1c2228"),
+  bg2: rgb("#2c353e"),
+  accent: rgb("#e88b3a"),
+  paper: rgb("#f4f2ee"),
+  ink: rgb("#171b1f"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "APPLIED CRYPTOGRAPHY · 密码学",
+  title: "应用密码学研究生教程",
+  subtitle: "",
+  orig: "A Graduate Course in Applied Cryptography",
+  edition-label: "VERSION 0.6 · 2023",
+  authors: "Dan Boneh　Victor Shoup　著",
+  translator: "坟头草　译",
+  source: "原著：作者自出版，2023",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 
 // ---------- 前言 ----------
 #set page(numbering: "i")

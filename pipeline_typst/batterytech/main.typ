@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 《新兴电池技术助力清洁能源转型：成本、可持续性与性能分析》
 // 原书：Stefano Passerini, Linda Barelli, Manuel Baumann, Jens F. Peters, Marcel Weil (eds.)
 // Emerging Battery Technologies to Boost the Clean Energy Transition: Cost, Sustainability, and Performance Analysis
@@ -68,28 +69,32 @@
 #show figure: set par(first-line-indent: 0em, justify: false)
 
 // ---------- 封面 ----------
-#page(numbering: none, header: none)[
-  #v(2.0cm)
-  #align(center)[
-    #text(size: 9.5pt, fill: luma(110), tracking: 0.18em)[EMERGING BATTERY TECHNOLOGIES TO BOOST THE CLEAN ENERGY TRANSITION]
-    #v(0.45cm)
-    #text(size: 25pt, weight: "bold", font: ("Noto Serif SC", "Times New Roman"))[新兴电池技术 \ 助力清洁能源转型]
-    #v(0.4cm)
-    #text(size: 13pt, fill: luma(60), font: ("Noto Serif SC", "Times New Roman"))[成本、可持续性与性能分析]
-    #v(0.75cm)
-    #block(width: 55%)[
-      #line(length: 100%, stroke: 0.6pt + luma(160))
-    ]
-    #v(0.5cm)
-    #text(size: 11pt, fill: luma(50))[Stefano Passerini　Linda Barelli　Manuel Baumann \ Jens F. Peters　Marcel Weil　编]
-    #v(0.3cm)
-    #text(size: 10pt, fill: luma(90))[The Materials Research Society Series \ Springer，2024（CC BY 4.0）]
-    #v(0.8cm)
-    #text(size: 13pt, font: ("Noto Serif SC",))[坟头草　译]
-    #v(0.25cm)
-    #text(size: 9.2pt, fill: luma(110))[据英文原版译出，全部章节、公式、图表与参考文献均已保留]
-  ]
-]
+#b1-cover(
+  layout: "split",
+  motif: "circuit",
+  bg: rgb("#0d3b4f"),
+  bg2: rgb("#14546b"),
+  accent: rgb("#f2a65a"),
+  paper: rgb("#f4f1ea"),
+  ink: rgb("#13232e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "THE MATERIALS RESEARCH SOCIETY SERIES",
+  title: "新兴电池技术助力清洁能源转型",
+  subtitle: "成本、可持续性与性能分析",
+  orig: "Emerging Battery Technologies to Boost the Clean Energy Transition: Cost, Sustainability, and Performance Analysis",
+  authors: "Stefano Passerini　Linda Barelli　Manuel Baumann　Jens F. Peters　Marcel Weil　编",
+  translator: "坟头草　译",
+  source: "原著：Springer，2024 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 33pt,
+  sub-size: 18pt,
+  auth-size: 10pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 // ---------- 版权信息 ----------
 #page(numbering: none, header: none)[

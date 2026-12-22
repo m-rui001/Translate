@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "compilerdesign",
+  "title": "编译器与语言设计导论（第二版）",
+  "subtitle": "",
+  "original_title": "Introduction to Compilers and Language Design, Second Edition",
+  "authors": [
+    "Douglas Thain"
+  ],
+  "authors_zh": [
+    "道格拉斯·塞恩"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "作者自出版（University of Notre Dame）",
+  "source_year": "2026",
+  "source_edition": "第二版（2026 年 7 月 28 日修订）",
+  "source_isbn": [
+    "979-8-655-18026-0"
+  ],
+  "source_doi": "",
+  "source_license": "Copyright © 2026 Douglas Thain；允许免费下载并打印 PDF 版供个人使用，未经作者同意禁止商业性分发、印刷或复制，保留其他一切权利。",
+  "description": "本书是一本面向本科教学的编译器入门教材，系统讲解从扫描、解析、抽象语法树、语义分析、中间表示、内存组织、汇编语言到代码生成与优化的完整编译流程。全书以自创的 B-Minor 小语言和 X86-64、ARM 汇编为主线，配合大量代码示例、文法、图表和习题，并在附录中给出课程项目、B-Minor 语言定义与 C 语言编码规范。",
+  "keywords": [
+    "编译器",
+    "程序语言",
+    "词法分析",
+    "语法分析",
+    "抽象语法树",
+    "语义分析",
+    "中间表示",
+    "代码生成",
+    "优化",
+    "B-Minor",
+    "X86-64",
+    "ARM"
+  ],
+  "pages": 132,
+  "cjk_chars": 77475,
+  "word_count": 87544,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/编译器与语言设计导论（坟头草译）.pdf"
+}

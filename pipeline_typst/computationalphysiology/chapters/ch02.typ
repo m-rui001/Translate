@@ -62,21 +62,21 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
     import draw: *
     rect((-3.1, -1.7), (3.1, 1.7), fill: rgb("#d79a94"), stroke: 0.8pt + luma(60), radius: 1pt)
     rect((-1.9, -1.0), (1.3, -0.05), fill: rgb("#e9b37d"), stroke: 0.8pt + luma(60), radius: 1pt)
-    content((1.9, 1.05), [$Omega_e$], size: 11pt)
-    content((0.95, -0.55), [$Omega_i$], size: 11pt)
-    content((-2.45, 0.42), [$Gamma$], size: 11pt)
+    content((1.9, 1.05), text(size: 11pt, {[$Omega_e$]}))
+    content((0.95, -0.55), text(size: 11pt, {[$Omega_i$]}))
+    content((-2.45, 0.42), text(size: 11pt, {[$Gamma$]}))
     // n_i（由细胞内指向外）
     line((-0.75, -0.05), (-0.75, 0.85), stroke: 0.8pt + luma(30), mark: (end: "stealth", scale: 0.55))
-    content((-0.48, 0.75), [$bold(n)_i$], size: 10pt)
+    content((-0.48, 0.75), text(size: 10pt, {[$bold(n)_i$]}))
     // n_e（由细胞外指向内）
     line((0.25, -0.05), (0.25, -0.68), stroke: 0.8pt + luma(30), mark: (end: "stealth", scale: 0.55))
-    content((0.62, -0.45), [$bold(n)_e$], size: 10pt)
+    content((0.62, -0.45), text(size: 10pt, {[$bold(n)_e$]}))
     // 外边界法向
     line((0.8, 1.7), (0.8, 2.55), stroke: 0.8pt + luma(30), mark: (end: "stealth", scale: 0.55))
-    content((1.15, 2.3), [$bold(n)_e$], size: 10pt)
-    content((2.25, 2.25), [$partial Omega_e$], size: 10.5pt)
-    content((-2.6, 1.35), [细胞外域], size: 8.4pt, fill: rgb("#5a2f2b"))
-    content((0.9, -0.28), [细胞膜], size: 7.8pt, fill: rgb("#5a2f2b"))
+    content((1.15, 2.3), text(size: 10pt, {[$bold(n)_e$]}))
+    content((2.25, 2.25), text(size: 10.5pt, {[$partial Omega_e$]}))
+    content((-2.6, 1.35), text(size: 8.4pt, fill: rgb("#5a2f2b"), {[细胞外域]}))
+    content((0.9, -0.28), text(size: 7.8pt, fill: rgb("#5a2f2b"), {[细胞膜]}))
   })))
 })
 
@@ -210,18 +210,18 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
     import draw: *
     rect((0, 0), (4, 4), fill: rgb("#d79a94"), stroke: 0.8pt + luma(50))
     rect((1, 1), (3, 3), fill: rgb("#e9b37d"), stroke: 0.8pt + luma(50))
-    content((3.45, 2.55), [$Omega_e$], size: 10.5pt)
-    content((2.0, 2.0), [$Omega_i$], size: 10.5pt)
-    content((0.43, 0.43), [$Gamma$], size: 10pt)
+    content((3.45, 2.55), text(size: 10.5pt, {[$Omega_e$]}))
+    content((2.0, 2.0), text(size: 10.5pt, {[$Omega_i$]}))
+    content((0.43, 0.43), text(size: 10pt, {[$Gamma$]}))
     line((0.58, 0.6), (1.02, 1.0), stroke: 0.6pt + luma(40), mark: (end: "stealth", scale: 0.45))
-    content((-0.32, -0.28), [$(0, 0)$], size: 8.6pt)
-    content((4.28, -0.28), [$(1, 0)$], size: 8.6pt)
-    content((4.28, 4.05), [$(1, 1)$], size: 8.6pt)
-    content((-0.32, 4.05), [$(0, 1)$], size: 8.6pt)
-    content((0.95, 0.66), [$(0.25, 0.25)$], size: 6.8pt)
-    content((3.05, 0.66), [$(0.75, 0.25)$], size: 6.8pt)
-    content((3.05, 3.32), [$(0.75, 0.75)$], size: 6.8pt)
-    content((0.95, 3.32), [$(0.25, 0.75)$], size: 6.8pt)
+    content((-0.32, -0.28), text(size: 8.6pt, {[$(0, 0)$]}))
+    content((4.28, -0.28), text(size: 8.6pt, {[$(1, 0)$]}))
+    content((4.28, 4.05), text(size: 8.6pt, {[$(1, 1)$]}))
+    content((-0.32, 4.05), text(size: 8.6pt, {[$(0, 1)$]}))
+    content((0.95, 0.66), text(size: 6.8pt, {[$(0.25, 0.25)$]}))
+    content((3.05, 0.66), text(size: 6.8pt, {[$(0.75, 0.25)$]}))
+    content((3.05, 3.32), text(size: 6.8pt, {[$(0.75, 0.75)$]}))
+    content((0.95, 3.32), text(size: 6.8pt, {[$(0.25, 0.75)$]}))
   })))
 })
 
@@ -308,19 +308,19 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
   align(center, box(width: 98%, canvas({
     import draw: *
     // 上图：无髓轴突
-    content((-6.2, 2.35), [（a）无髓单轴突（纵切面）], size: 8pt, weight: "bold")
+    content((-6.2, 2.35), text(size: 8pt, weight: "bold", {[（a）无髓单轴突（纵切面）]}))
     rect((-6.0, 1.15), (6.0, 1.95), fill: rgb("#d79a94"), stroke: 0.7pt + luma(70))
     rect((-6.0, 1.42), (6.0, 1.68), fill: rgb("#e9b37d"), stroke: 0.7pt + luma(70))
-    content((6.45, 1.86), [$Omega_e$], size: 6.8pt)
-    content((6.45, 1.30), [$Omega_i$], size: 6.8pt)
-    content((2.0, 1.72), [$Gamma$], size: 8.0pt)
-    content((0.0, 2.18), [$L$], size: 8.4pt)
+    content((6.45, 1.86), text(size: 6.8pt, {[$Omega_e$]}))
+    content((6.45, 1.30), text(size: 6.8pt, {[$Omega_i$]}))
+    content((2.0, 1.72), text(size: 8.0pt, {[$Gamma$]}))
+    content((0.0, 2.18), text(size: 8.4pt, {[$L$]}))
     line((-6.5, 1.9), (-6.0, 1.9), stroke: 0.5pt + luma(50))
-    content((-6.85, 1.9), [$r_"ex"$], size: 6.5pt)
+    content((-6.85, 1.9), text(size: 6.5pt, {[$r_"ex"$]}))
     line((-6.5, 1.32), (-6.0, 1.32), stroke: 0.5pt + luma(50))
-    content((-6.85, 1.32), [$r_"in"$], size: 6.5pt)
+    content((-6.85, 1.32), text(size: 6.5pt, {[$r_"in"$]}))
     // 下图：有髓轴突
-    content((-6.2, 0.15), [（b）有髓单轴突（纵切面）], size: 8pt, weight: "bold")
+    content((-6.2, 0.15), text(size: 8pt, weight: "bold", {[（b）有髓单轴突（纵切面）]}))
     rect((-6.0, -1.25), (6.0, -0.25), fill: rgb("#d79a94"), stroke: 0.7pt + luma(70))
     // 髓鞘节段（灰色块）
     let xs = (-5.3, -4.3, -3.3, -2.3, -1.3, -0.3, 0.7, 1.7, 2.7, 3.7, 4.7)
@@ -329,13 +329,13 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
     }
     // 郎飞结处裸露的轴突内部（连续显示）
     rect((-6.0, -1.0), (6.0, -0.5), fill: rgb("#e9b37d"), stroke: 0.5pt + luma(70))
-    content((6.45, -0.42), [$Omega_e$], size: 6.8pt)
-    content((6.45, -1.08), [$Omega_i$], size: 6.8pt)
-    content((1.0, -0.78), [$Gamma$], size: 8pt)
+    content((6.45, -0.42), text(size: 6.8pt, {[$Omega_e$]}))
+    content((6.45, -1.08), text(size: 6.8pt, {[$Omega_i$]}))
+    content((1.0, -0.78), text(size: 8pt, {[$Gamma$]}))
     // 标注
-    content((-3.9, -0.08), [$l_"myel"$], size: 7.4pt)
-    content((-0.9, -1.48), [$l_"node"$], size: 7.4pt)
-    content((2.4, -0.08), [$L$], size: 8.4pt)
+    content((-3.9, -0.08), text(size: 7.4pt, {[$l_"myel"$]}))
+    content((-0.9, -1.48), text(size: 7.4pt, {[$l_"node"$]}))
+    content((2.4, -0.08), text(size: 8.4pt, {[$L$]}))
   })))
 })
 
@@ -376,11 +376,11 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
         let cx = -1.2 + i * 1.2
         let cy = -1.2 + j * 1.2
         circle((cx, cy), radius: 0.45, fill: rgb("#e9b37d"), stroke: 0.7pt + luma(55))
-        content((cx, cy), [$Omega_i$], size: 6.8pt)
+        content((cx, cy), text(size: 6.8pt, {[$Omega_i$]}))
       }
     }
-    content((1.62, 1.62), [$Omega_e$], size: 8pt, fill: rgb("#27536b"))
-    content((-1.75, 1.68), [$Gamma$], size: 8pt)
+    content((1.62, 1.62), text(size: 8pt, fill: rgb("#27536b"), {[$Omega_e$]}))
+    content((-1.75, 1.68), text(size: 8pt, {[$Gamma$]}))
     line((-1.5, 1.58), (-1.43, 1.28), stroke: 0.5pt + luma(40), mark: (end: "stealth", scale: 0.4))
   })))
 })

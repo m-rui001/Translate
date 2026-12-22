@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 分布式共识与区块链基础（ Foundations of Distributed Consensus and Blockchains ）
 // 原作者：Elaine Shi（2020 年预印草稿）；中文翻译：坟头草
 #import "style.typ": *
@@ -43,24 +44,34 @@
 )
 
 // ---------- 封面 ----------
-#page(numbering: none)[
-  #v(3.2cm)
-  #align(center)[
-    #text(size: 11pt, fill: luma(110), tracking: 0.35em)[FOUNDATIONS OF DISTRIBUTED CONSENSUS AND BLOCKCHAINS]
-    #v(0.9cm)
-    #text(size: 30pt, weight: "bold")[分布式共识与区块链基础]
-    #v(0.6cm)
-    #text(size: 13pt, fill: luma(90))[从飞机控制到加密货币的共识理论]
-    #v(2.2cm)
-    #text(size: 15pt)[伊莱恩·施（Elaine Shi）　著]
-    #v(0.5cm)
-    #text(size: 12pt, fill: luma(80))[2020 年预印草稿]
-    #v(2.6cm)
-    #text(size: 14pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center, text(size: 9pt, fill: luma(130))[本译本仅供学习交流，原文版权归作者 Elaine Shi 所有。])
-]
+#b1-cover(
+  layout: "dark",
+  motif: "blocks",
+  bg: rgb("#161b44"),
+  bg2: rgb("#262e66"),
+  accent: rgb("#5fd0d8"),
+  paper: rgb("#f2f1f7"),
+  ink: rgb("#14152b"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "DISTRIBUTED SYSTEMS · 分布式系统",
+  title: "分布式共识与区块链基础",
+  subtitle: "从飞机控制到加密货币的共识理论",
+  orig: "Foundations of Distributed Consensus and Blockchains",
+  edition-label: "2020 年预印草稿",
+  authors: "伊莱恩·施　著",
+  authors-en: "Elaine Shi",
+  translator: "坟头草　译",
+  source: "原著：作者自出版，2020",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 36pt,
+  sub-size: 20pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 158mm,
+  motif-scale: 0.9,
+)
 
 // ---------- 献词 ----------
 #page(numbering: none)[

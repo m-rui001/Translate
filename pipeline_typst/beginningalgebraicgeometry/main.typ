@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // 代数几何初阶
 // Beginning in Algebraic Geometry
 // Emily Clader, Dustin Ross
@@ -14,58 +15,32 @@
 #show: book
 
 // ---------- 封面 ----------
-#page(numbering: none, margin: (x: 2cm, top: 2.2cm, bottom: 2cm))[
-  #v(1.1cm)
-  #align(center)[
-    #text(size: 9.5pt, fill: luma(110), tracking: 0.22em)[UNDERGRADUATE TEXTS IN MATHEMATICS]
-    #v(0.7cm)
-    #text(size: 11pt, fill: luma(90), font: "Times New Roman")[Beginning in Algebraic Geometry]
-    #v(0.25cm)
-    #text(size: 29pt, weight: "bold", font: ("Noto Sans SC", "Times New Roman"))[代数几何初阶]
-    #v(0.55cm)
-    #line(length: 42%, stroke: 0.7pt + luma(150))
-    #v(0.45cm)
-    #text(size: 13.5pt, font: "Times New Roman")[Emily Clader　·　Dustin Ross]
-  ]
-  #v(0.9cm)
-  #align(center, canvas({
-    import draw: *
-    set-style(stroke: (thickness: 0.8pt))
-    // 代数曲线与坐标轴示意（封面装饰）
-    let axes = 2.4
-    line((-axes, 0), (axes, 0), stroke: (paint: luma(120), thickness: 0.6pt), mark: (end: "stealth", scale: 0.5))
-    line((0, -1.55), (0, 1.85), stroke: (paint: luma(120), thickness: 0.6pt), mark: (end: "stealth", scale: 0.5))
-    let para = range(61).map(i => {
-      let x = -1.75 + 3.5 * i / 60
-      (x, -1.15 + x * x * 0.42)
-    })
-    line(..para, stroke: (paint: rgb("#1f6fb2"), thickness: 1.5pt))
-    let circ = range(73).map(i => {
-      let t = 2 * calc.pi * i / 72
-      (0.45 + 0.85 * calc.cos(t), 0.62 + 0.42 * calc.sin(t))
-    })
-    line(..circ, close: true, stroke: (paint: rgb("#c0392b"), thickness: 1.3pt))
-    let cub = range(61).map(i => {
-      let t = -1.42 + 2.84 * i / 60
-      let y2 = t * t * t - t * t
-      (t - 0.55, if y2 >= 0 { -0.25 + 0.3 * calc.sqrt(y2) } else { -0.25 })
-    })
-    line(..cub, stroke: (paint: rgb("#0f6b5c"), thickness: 1.2pt))
-    for p in ((0, -1.15), (1, -0.73), (0.45, 1.04)) {
-      circle(p, radius: 0.045, fill: rgb("#c0392b"), stroke: none)
-    }
-  }))
-  #v(1.2cm)
-  #align(center)[
-    #text(size: 12pt)[坟头草　译]
-    #v(0.35cm)
-    #text(size: 9pt, fill: luma(105))[Springer　·　Undergraduate Texts in Mathematics　·　2025]
-  ]
-  #v(1fr)
-  #align(center, text(size: 8.5pt, fill: luma(125))[
-    原著以 Creative Commons Attribution-NonCommercial 4.0 International 许可发布；本译本供学习与研究使用。
-  ])
-]
+#b1-cover(
+  layout: "dark",
+  motif: "curve",
+  bg: rgb("#161b44"),
+  bg2: rgb("#262e66"),
+  accent: rgb("#5fd0d8"),
+  paper: rgb("#f2f1f7"),
+  ink: rgb("#14152b"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "UNDERGRADUATE TEXTS IN MATHEMATICS",
+  title: "代数几何初阶",
+  subtitle: "",
+  orig: "Beginning in Algebraic Geometry",
+  authors: "Emily Clader　Dustin Ross　著",
+  translator: "坟头草　译",
+  source: "原著：Springer，2025 · CC BY-NC 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 18pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 
 // ---------- 版权与许可 ----------
 #page(numbering: none)[

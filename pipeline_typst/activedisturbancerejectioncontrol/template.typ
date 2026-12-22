@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《自抗扰控制：从原理到实践》中文译本版式
 //  Gernot Herbst, Rafal Madonski, Active Disturbance Rejection Control:
@@ -245,41 +246,32 @@
 ]
 
 // ---------- 封面 / 扉页 ----------
-#let cover-page() = page(margin: 2.4cm)[
-  #set par(first-line-indent: 0pt, justify: false)
-  #set text(font: sans)
-  #v(2.0cm)
-  #align(center)[
-    #text(size: 11pt, fill: accent2, weight: "bold", tracking: 1pt)[CONTROL ENGINEERING · 控制工程]
-    #v(0.7cm)
-    #text(size: 33pt, weight: "bold", fill: accent)[自抗扰控制]
-    #v(0.25cm)
-    #text(size: 20pt, weight: "bold", fill: accent)[从原理到实践]
-    #v(0.65cm)
-    #text(size: 13pt, fill: luma(60))[Active Disturbance Rejection Control]
-    #v(0.18cm)
-    #text(size: 13pt, fill: luma(60))[From Principles to Practice]
-  ]
-  #v(1.0cm)
-  #align(center)[
-    #line(length: 62%, stroke: 1.2pt + accent)
-    #v(0.55cm)
-    #text(size: 15pt)[Gernot Herbst　Rafal Madonski　著]
-    #v(0.35cm)
-    #text(size: 12.5pt, fill: luma(60))[Springer · Control Engineering]
-    #v(0.9cm)
-    #text(size: 13pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center)[
-    #set text(size: 8.8pt, fill: luma(90))
-    #set par(leading: 0.72em)
-    © 2025 The Author(s)，Springer Nature Switzerland AG。\
-    依 CC BY 4.0（署名 4.0 国际）许可出版，开放获取。\
-    本中文译本为原著的衍生物，依同一许可发布。\
-    #link("https://creativecommons.org/licenses/by/4.0/")[creativecommons.org/licenses/by/4.0]
-  ]
-]
+#let cover-page() = b1-cover(
+  layout: "split",
+  motif: "waves",
+  bg: rgb("#12294a"),
+  bg2: rgb("#1d3d6b"),
+  accent: rgb("#e3a857"),
+  paper: rgb("#f4f0e7"),
+  ink: rgb("#16202e"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "CONTROL ENGINEERING · 控制工程",
+  title: "自抗扰控制",
+  subtitle: "从原理到实践",
+  orig: "Active Disturbance Rejection Control",
+  authors: "Gernot Herbst　Rafal Madonski　著",
+  translator: "坟头草　译",
+  source: "原著：Birkhäuser，2025 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 #let title-page() = page(margin: 2.4cm)[
   #set par(first-line-indent: 0pt, justify: false)

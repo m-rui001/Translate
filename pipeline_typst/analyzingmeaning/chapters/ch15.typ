@@ -534,7 +534,7 @@ Named functions:#linebreak()
 
 Anonymous functions:#linebreak()
 
-#table(columns: 2, align: center + horizon, inset: (x: 5pt, y: 3.2pt), stroke: none, [\[$"λ"x. x - 4$\]], [$["λ"x. x - 4](13) = 9$], [\[$"λ"x. 3x^2 + 1$\]], [$["λ"x. 3x^{2} + 1](3) = 28$])
+#table(columns: 2, align: center + horizon, inset: (x: 5pt, y: 3.2pt), stroke: none, [\[$"λ"x. x - 4$\]], [$["λ"x. x - 4](13) = 9$], [\[$"λ"x. 3x^2 + 1$\]], [$["λ"x. 3x^(2) + 1](3) = 28$])
 
 ]
 

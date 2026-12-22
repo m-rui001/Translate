@@ -588,9 +588,9 @@
   content((5.358, -3.286), anchor: "center", text(size: 9pt)[$c$])
   content((7.858, -0.476), anchor: "center", text(size: 9pt)[$cal(A)$])
   content((0.524, -1.191), anchor: "west", text(size: 9pt)[$r arrow.l^(upright(R)) { 0 , 1 , dots.h , 36 }$])
-  content((5.358, -4.477), anchor: "center", text(size: 9pt)[\_bet\_])
+  content((5.358, -4.477), anchor: "center", text(size: 9pt)[#emph("bet")])
   content((0.381, -5.358), anchor: "west", text(size: 9pt)[$italic(o u t c o m e) arrow.l W ( r , b e t )$])
-  content((2.191, -6.608), anchor: "west", text(size: 9pt)[\_outcome\_])
+  content((2.191, -6.608), anchor: "west", text(size: 9pt)[#emph("outcome")])
 })),
   "fig:2-3": align(center, canvas({
   import draw: *
@@ -605,9 +605,9 @@
   content((5.358, -3.286), anchor: "center", text(size: 9pt)[$c$])
   content((7.858, -0.476), anchor: "center", text(size: 9pt)[$cal(A)$])
   content((0.524, -1.191), anchor: "west", text(size: 9pt)[$r arrow.l^(upright(R)) { 0 , 1 , dots.h , 36 }$])
-  content((5.358, -4.477), anchor: "center", text(size: 9pt)[\_bet\_])
+  content((5.358, -4.477), anchor: "center", text(size: 9pt)[#emph("bet")])
   content((0.381, -5.358), anchor: "west", text(size: 9pt)[$italic(o u t c o m e) arrow.l W ( r , b e t )$])
-  content((2.191, -6.608), anchor: "west", text(size: 9pt)[\_outcome\_])
+  content((2.191, -6.608), anchor: "west", text(size: 9pt)[#emph("outcome")])
 })),
   "fig:2-4": align(center, canvas({
   import draw: *

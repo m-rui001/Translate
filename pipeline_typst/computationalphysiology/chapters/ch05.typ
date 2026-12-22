@@ -51,16 +51,16 @@
     for k in range(4) {
       let b = boxes.at(k)
       rect((b.at(0), b.at(1)), (b.at(2), b.at(3)), fill: if k == 3 { rgb("#fbf4e8") } else { rgb("#eef5f8") }, stroke: 0.8pt + (if k == 3 { rgb("#b06a1f") } else { accent }), radius: 2pt)
-      content(((b.at(0) + b.at(2)) / 2, 0.46), [#text(size: 7.8pt, weight: "bold")[#caps.at(k)]], size: 7.8pt, anchor: "center")
-      content(((b.at(0) + b.at(2)) / 2, -0.18), [#subs.at(k)], size: 6.0pt, fill: luma(60), anchor: "center")
+      content(((b.at(0) + b.at(2)) / 2, 0.46), anchor: "center", text(size: 7.8pt, {[#text(size: 7.8pt, weight: "bold")[#caps.at(k)]]}))
+      content(((b.at(0) + b.at(2)) / 2, -0.18), anchor: "center", text(size: 6.0pt, fill: luma(60), {[#subs.at(k)]}))
     }
     for k in range(3) {
       let x0 = boxes.at(k).at(2) + 0.08
       let x1 = boxes.at(k + 1).at(0) - 0.08
       line((x0, 0.05), (x1, 0.05), stroke: 0.8pt + luma(50), mark: (end: "stealth", scale: 0.5))
     }
-    content((0, 1.4), [输入：膜片钳数据（1021 个细胞，6 个结果指标）与电压钳方案], size: 6.8pt, fill: luma(60))
-    content((5.05, -1.2), [输出：异质 β 细胞群体用于组织级仿真], size: 6.8pt, fill: luma(60))
+    content((0, 1.4), text(size: 6.8pt, fill: luma(60), {[输入：膜片钳数据（1021 个细胞，6 个结果指标）与电压钳方案]}))
+    content((5.05, -1.2), text(size: 6.8pt, fill: luma(60), {[输出：异质 β 细胞群体用于组织级仿真]}))
   })))
 })
 

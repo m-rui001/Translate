@@ -1,26 +1,31 @@
+#import "_b1_cover.typ": b1-cover
 // 封面
-#page(margin: (x: 2cm, y: 1.8cm), header: none, footer: none)[
-  #align(center + horizon)[
-    #set par(first-line-indent: 0pt, justify: false)
-    #text(size: 10pt, fill: rgb("#5a6b7c"), font: ("Times New Roman", "Noto Sans SC"), tracking: 0.12em)[MIT PRESS · 开放获取]
-    #v(2.2cm)
-    #text(size: 33pt, weight: "bold", fill: rgb("#17365d"), font: ("Times New Roman", "Noto Serif SC"), tracking: 0.06em)[贝叶斯认知模型]
-    #v(0.55cm)
-    #text(size: 19pt, fill: rgb("#2c5282"), font: ("Times New Roman", "Noto Serif SC"), tracking: 0.12em)[逆向工程心智]
-    #v(0.5cm)
-    #line(length: 5.2cm, stroke: 1.1pt + rgb("#4a6a8a"))
-    #v(1.4cm)
-    #text(size: 10.5pt, fill: rgb("#4b5563"), font: ("Times New Roman", "Noto Serif SC"))[
-      #text(weight: "bold", size: 11pt)[Thomas L. Griffiths　Nick Chater　Joshua B. Tenenbaum]　编
-    ]
-    #v(0.35cm)
-    #text(size: 10pt, fill: rgb("#4b5563"), font: ("Times New Roman", "Noto Serif SC"))[
-      #emph[Bayesian Models of Cognition: Reverse Engineering the Mind]
-    ]
-    #v(3.4cm)
-    #text(size: 11.5pt, fill: rgb("#17365d"), font: ("Times New Roman", "Noto Serif SC"), tracking: 0.08em)[坟头草　译]
-  ]
-]
+#b1-cover(
+  layout: "dark",
+  motif: "network",
+  bg: rgb("#2e1a3e"),
+  bg2: rgb("#4a2b5e"),
+  accent: rgb("#f0a35e"),
+  paper: rgb("#f6f1ec"),
+  ink: rgb("#1e1628"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "COGNITIVE SCIENCE · 认知科学",
+  title: "贝叶斯认知模型",
+  subtitle: "逆向工程心智",
+  orig: "Bayesian Models of Cognition: Reverse Engineering the Mind",
+  authors: "Thomas L. Griffiths　Nick Chater　Joshua B. Tenenbaum　编",
+  translator: "坟头草　译",
+  source: "原著：The MIT Press，2024 · CC BY-NC-ND 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 10pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 
 // 版权页
 #page(margin: (x: 2.4cm, y: 2.4cm), header: none, numbering: none)[

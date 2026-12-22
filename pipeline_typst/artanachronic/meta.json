@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "artanachronic",
+  "title": "艺术、历史与1990年以来的时代错位干预",
+  "subtitle": "",
+  "original_title": "Art, History, and Anachronic Interventions Since 1990",
+  "authors": [
+    "Eva Kernbauer"
+  ],
+  "authors_zh": [
+    "埃娃·克恩鲍尔"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Routledge",
+  "source_year": "2022",
+  "source_edition": "",
+  "source_isbn": [
+    "978-0-367-76325-1",
+    "978-0-367-76326-8",
+    "978-1-003-16641-2"
+  ],
+  "source_doi": "10.4324/9781003166412",
+  "source_license": "CC BY-NC 4.0",
+  "description": "本书考察1990年以来介入、描绘并概念化历史的当代艺术实践，涵盖卡德尔·阿提亚、雅埃尔·巴尔塔纳、扎丽娜·宾吉、迈克尔·布鲁姆、马修·白金汉、塔西塔·迪恩、哈伦·法罗基与安德烈·乌日克、奥默·法斯特、安德烈娅·盖尔、利亚姆·吉利克与菲利普·帕雷诺、希瓦·K、阿马尔·坎瓦尔、布舒拉·哈利利、德曼塔斯·纳尔克维丘斯、温德琳·范·奥尔登博格、瓦利德·拉德、迪尔克·施密特、埃丽卡·谭与阿彼察邦·韦拉斯哈古等艺术家的作品。全书对艺术对历史书写及其理论基础的贡献进行方法论再审视，把时代错位作为实验方法，并讨论仿虚构、反事实历史、证词、过去的幽灵与阴魂、乌托邦以及历史的“司法化”。",
+  "keywords": [
+    "艺术史",
+    "当代艺术",
+    "历史书写",
+    "时代错位",
+    "反事实历史",
+    "乌托邦",
+    "档案",
+    "纪录片"
+  ],
+  "pages": 245,
+  "cjk_chars": 161753,
+  "word_count": 161753,
+  "format": "PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-21",
+  "compiled_at": "2026-12-21",
+  "pdf": "out/艺术、历史与1990年以来的时代错位干预（坟头草译）.pdf"
+}

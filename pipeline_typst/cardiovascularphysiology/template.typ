@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《临床前学生的心血管病理生理学》中文译本版式
 //  Andrew Binks, Cardiovascular Pathophysiology for Pre-Clinical Students
@@ -252,37 +253,32 @@
 ]
 
 // ---------- 封面 / 扉页 ----------
-#let cover-page() = page(margin: 2.4cm)[
-  #set par(first-line-indent: 0pt, justify: false)
-  #set text(font: ("Noto Sans SC", "Times New Roman"))
-  #v(2.2cm)
-  #align(center)[
-    #text(size: 11.5pt, fill: accent2, weight: "bold")[CARDIOVASCULAR PATHOPHYSIOLOGY FOR PRE-CLINICAL STUDENTS]
-    #v(0.8cm)
-    #text(size: 32pt, weight: "bold", fill: accent)[临床前学生的\ 心血管病理生理学]
-    #v(0.55cm)
-    #text(size: 14pt, fill: luma(60))[Cardiovascular Pathophysiology for Pre-Clinical Students]
-  ]
-  #v(1.1cm)
-  #align(center)[
-    #line(length: 62%, stroke: 1.2pt + accent)
-    #v(0.55cm)
-    #text(size: 15pt)[Andrew Binks　著]
-    #v(0.35cm)
-    #text(size: 12.5pt, fill: luma(60))[弗吉尼亚理工大学（Virginia Tech）]
-    #v(0.9cm)
-    #text(size: 13pt)[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center)[
-    #set text(size: 8.8pt, fill: luma(90))
-    #set par(leading: 0.72em)
-    © 2022 Andrew Binks，Virginia Tech Publishing。\
-    依 CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）许可发布。\
-    本中文译本为原著的衍生物，依同一许可发布。\
-    #link("https://creativecommons.org/licenses/by-nc-sa/4.0/")[creativecommons.org/licenses/by-nc-sa/4.0]
-  ]
-]
+#let cover-page() = b1-cover(
+  layout: "split",
+  motif: "pulse",
+  bg: rgb("#4a1420"),
+  bg2: rgb("#6d2233"),
+  accent: rgb("#f2a677"),
+  paper: rgb("#f7f1ed"),
+  ink: rgb("#251216"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "MEDICAL PHYSIOLOGY · 基础医学",
+  title: "临床前学生的心血管病理生理学",
+  subtitle: "",
+  orig: "Cardiovascular Pathophysiology for Pre-clinical Students",
+  authors: "Andrew Binks　著",
+  translator: "坟头草　译",
+  source: "原著：Virginia Tech Publishing，2022 · CC BY-NC-SA 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 33pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 112mm,
+  motif-y: 186mm,
+  motif-scale: 0.78,
+)
 
 #let title-page() = page(margin: 2.4cm)[
   #set par(first-line-indent: 0pt, justify: false)

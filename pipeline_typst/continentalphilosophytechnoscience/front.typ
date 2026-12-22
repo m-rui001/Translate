@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 #import "template.typ": *
 
 // ============================================================
@@ -6,47 +7,33 @@
 
 // ---------- 封面 ----------
 #set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#f1f5f9"), {
-  place(top + left, dx: 0mm, dy: 0mm, block(width: 210mm, height: 9mm, fill: accent))
-  // 抽象几何装饰：循环—否定—扬弃的三角关系
-  place(top + right, dx: -20mm, dy: 26mm, {
-    let w = 58mm
-    let h = 58mm
-    place(top + left, dx: 0mm, dy: 0mm, circle(radius: 2.2mm, fill: rgb("#2d6392").lighten(20%), stroke: none))
-    place(top + right, dx: 0mm, dy: 0mm, circle(radius: 2.2mm, fill: rgb("#2d6392").lighten(55%), stroke: none))
-    place(bottom + center, dx: 0mm, dy: 0mm, circle(radius: 2.2mm, fill: rgb("#b07a2a").lighten(15%), stroke: none))
-    place(top + left, dx: 58mm, dy: 58mm, line(start: (-58mm, 0mm), end: (-29mm, -58mm), stroke: 0.7pt + rgb("#2d6392").lighten(35%)))
-    place(top + left, dx: 58mm, dy: 58mm, line(start: (0mm, 0mm), end: (-29mm, -58mm), stroke: 0.7pt + rgb("#2d6392").lighten(35%)))
-    place(top + left, dx: 58mm, dy: 58mm, line(start: (0mm, 0mm), end: (-58mm, 0mm), stroke: 0.7pt + rgb("#2d6392").lighten(35%)))
-  })
-  pad(left: 24mm, right: 24mm, top: 92mm, bottom: 16mm)[
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 10pt, tracking: 0.18em, fill: accent2)[工程技术哲学系列　第 38 卷]
-    #v(9mm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 37pt, weight: "bold", fill: accent)[技术科学的]
-    #v(1.5mm)
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 37pt, weight: "bold", fill: accent)[大陆哲学]
-    #v(8mm)
-    #block(width: 42mm, height: 1.2pt, fill: rgb("#b07a2a"))
-    #v(7mm)
-    #block(width: 148mm)[
-      #set par(leading: 0.95em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 13.5pt, fill: luma(55))[Continental Philosophy of Technoscience]
-      #v(2.5mm)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 11pt, fill: luma(68))[Hub Zwart]
-    ]
-    #v(28mm)
-    #text(size: 12.5pt, fill: luma(35))[胡布·兹瓦特　著]
-    #v(2.5mm)
-    #text(size: 9.6pt, fill: luma(60))[鹿特丹伊拉斯谟大学　哲学学院]
-    #v(14mm)
-    #text(size: 12pt, fill: luma(40))[坟头草　译]
-    #v(9mm)
-    #text(size: 9pt, fill: luma(60))[Springer　开放获取（CC BY 4.0）　2022]
-  ]
-})
-
-// ---------- 扉页 ----------
-#pagebreak()
+#b1-cover(
+  layout: "light",
+  motif: "orbit",
+  bg: rgb("#1c3245"),
+  bg2: rgb("#2a4860"),
+  accent: rgb("#f0a04b"),
+  paper: rgb("#f2f4f5"),
+  ink: rgb("#14202a"),
+  light-ink: rgb("#e9e2d8"),
+  serif: true,
+  tag: "PHILOSOPHY OF ENGINEERING AND TECHNOLOGY 38",
+  title: "技术科学的大陆哲学",
+  subtitle: "",
+  orig: "Continental Philosophy of Technoscience",
+  authors: "胡布·兹瓦特　著",
+  authors-en: "Hub Zwart",
+  translator: "坟头草　译",
+  source: "原著：Springer Nature Switzerland AG，2022 · CC BY 4.0",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 40pt,
+  sub-size: 18pt,
+  auth-size: 12.5pt,
+  en-size: 9pt,
+  motif-x: 108mm,
+  motif-y: 154mm,
+  motif-scale: 0.86,
+)
 #set page(header: none, numbering: none, margin: (x: 23mm, y: 25mm))
 #align(center)[
   #v(22mm)

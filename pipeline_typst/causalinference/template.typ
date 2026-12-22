@@ -1,3 +1,4 @@
+#import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《因果推断：如果》中文译本 —— 版式与自定义组件
 //  Causal Inference: What If (Hernán & Robins)
@@ -14,33 +15,32 @@
 #let book-title = "因果推断：如果"
 
 // ---------- 封面 ----------
-#let cover-page() = {
-  page(numbering: none, margin: (x: 2cm, y: 2cm))[
-    #set par(first-line-indent: 0pt, justify: false)
-    #v(4.6cm)
-    #align(center)[
-      #text(font: ("Times New Roman", "Noto Sans SC", "Microsoft YaHei"), size: 13pt, fill: accent2, tracking: 3pt)[CAUSAL INFERENCE]
-      #v(0.5em)
-      #text(font: ("Times New Roman", "Noto Sans SC", "Microsoft YaHei"), size: 40pt, weight: "bold", fill: accent)[因果推断：如果]
-      #v(0.9em)
-      #line(length: 36%, stroke: 1.3pt + accent2)
-      #v(0.9em)
-      #text(font: "Times New Roman", size: 19pt, fill: luma(60))[Causal Inference: What If]
-    ]
-    #v(5.4em)
-    #align(center)[
-      #text(size: 13.5pt, fill: luma(45))[Miguel A. Hernán　·　James M. Robins　著]
-      #v(0.7em)
-      #text(size: 13pt, fill: luma(70))[坟头草　译]
-    ]
-    #v(1fr)
-    #align(center)[
-      #text(size: 9pt, fill: luma(110))[Chapman & Hall/CRC　·　2026 在线版]
-      #v(0.25em)
-      #text(size: 9pt, fill: luma(110))[中文译本仅供学习交流]
-    ]
-  ]
-}
+#let cover-page() = b1-cover(
+  layout: "dark",
+  motif: "dag",
+  bg: rgb("#0f3d33"),
+  bg2: rgb("#1a5a4a"),
+  accent: rgb("#e8b04b"),
+  paper: rgb("#f4f1e8"),
+  ink: rgb("#14231d"),
+  light-ink: rgb("#cfd9e6"),
+  serif: false,
+  tag: "CAUSAL INFERENCE · 因果推断",
+  title: "因果推断",
+  subtitle: "如果",
+  orig: "Causal Inference: What If",
+  authors: "Miguel A. Hernán　James M. Robins　著",
+  translator: "坟头草　译",
+  source: "原著：Chapman & Hall/CRC，2020",
+  foot-right: "中文全译本 · 坟头草译",
+  title-size: 44pt,
+  sub-size: 24pt,
+  auth-size: 10.8pt,
+  en-size: 9pt,
+  motif-x: 104mm,
+  motif-y: 114mm,
+  motif-scale: 0.98,
+)
 
 // ---------- 扉页 ----------
 #let title-page() = {
