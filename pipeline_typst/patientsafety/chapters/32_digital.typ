@@ -59,7 +59,7 @@
     let node(x, y, label, items, dx0, dy0, dx1, dy1) = {
       draw.content((x, y + 1.2), text(size: 8pt, weight: "bold", fill: c-main-d, label), anchor: "center")
       draw.content((x, y - 0.25), box(width: 4.6cm, text(size: 7.3pt, fill: ink, items)), anchor: "center",
-        padding: (x: 6pt, y: 5pt), fill: boxc, stroke: 0.6pt + linec, radius: 2pt)
+        frame: "rect", padding: (x: 6pt, y: 5pt), fill: boxc, stroke: 0.6pt + linec)
       draw.line((x + dx0, y + dy0), (x + dx1, y + dy1), stroke: (paint: linec, thickness: 1.1pt))
     }
     node(0, 4.6, [制造商], [✓ 销售增加\\ ✓ 客户忠诚度\\ ✓ 设备寿命延长], 0, -0.75, 0, -1.45)
@@ -133,7 +133,7 @@
     // 各阶段节点
     for (i, p) in pts.enumerate() {
       draw.content(p, box(width: 3.3cm, height: 1.15cm, align(center + horizon, text(size: 8pt, fill: ink, labels.at(i)))), anchor: "center",
-        fill: white, stroke: 0.9pt + c-main, radius: 3pt, padding: 5pt)
+        frame: "rect", fill: white, stroke: 0.9pt + c-main, padding: 5pt)
     }
   })
 }, width: 92%)

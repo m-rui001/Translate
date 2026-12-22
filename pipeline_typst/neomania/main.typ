@@ -5,6 +5,7 @@
 
 #import "template.typ": *
 #import "figures.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #show: book
 
@@ -14,36 +15,7 @@
 
 #set page(header: none)
 
-// ==================== 封面 ====================
-#page(margin: (x: 2.4cm, top: 2.6cm, bottom: 2.4cm), numbering: none)[
-  #set par(first-line-indent: 0pt, justify: false)
-  #v(2.2cm)
-  #align(center, {
-    line(length: 22%, stroke: 0.8pt + c-rule)
-    v(0.8em)
-    text(size: 11pt, fill: c-muted, tracking: 0.22em)[NEOMANIA]
-    v(0.9em)
-    text(size: 38pt, weight: "bold", fill: c-deep)[新事狂]
-    v(0.5em)
-    text(size: 15pt, fill: ink)[创新执念如何令科学失灵，又该如何重建信任]
-    v(1.2em)
-    line(length: 22%, stroke: 0.8pt + c-rule)
-  })
-  #v(6.2cm)
-  #align(center, {
-    text(size: 13pt)[克里斯·瓦埃森　著]
-    v(0.5em)
-    text(size: 11.5pt, fill: c-muted)[Krist Vaesen]
-    v(1.4em)
-    text(size: 12pt)[坟头草　译]
-  })
-  #v(1fr)
-  #align(center, {
-    text(size: 9.5pt, fill: c-muted)[根据 Open Book Publishers 2026 年版译出]
-    v(0.5em)
-    text(size: 9.5pt, fill: c-muted)[CC BY-NC 4.0　Open Access]
-  })
-]
+#b2cover-page()
 
 // ==================== 版权页 ====================
 #set page(numbering: "i")

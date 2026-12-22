@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // ============================================================
 //  《量子计算讲义》中文译本 —— 主文件
 //  Ronald de Wolf, Quantum Computing: Lecture Notes (v6, 2026)
@@ -8,46 +9,19 @@
 
 #show: book
 
-// ---------- 封面 ----------
-#set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#f4f7fb"), {
-  place(top + left, dx: 18mm, dy: 22mm, canvas({
-    import "@preview/cetz:0.5.3": canvas, draw
-    import draw: *
-    set-style(stroke: (paint: rgb("#1a3c6e").lighten(55%), thickness: 0.6pt))
-    // 抽象的量子线路装饰：几条导线、Hadamard 门与受控非
-    for i in range(0, 5) {
-      line((0, i * 0.9), (13, i * 0.9))
-    }
-    set-style(stroke: (paint: rgb("#1a3c6e").lighten(35%), thickness: 0.8pt), fill: white)
-    rect((2.2, 2.55), (3.2, 3.15))
-    rect((5.4, 0.75), (6.4, 1.35))
-    rect((5.4, 2.55), (6.4, 3.15))
-    circle((8.4, 2.85), radius: 0.12, fill: rgb("#1a3c6e").lighten(35%), stroke: none)
-    line((8.4, 2.85), (8.4, 0.9))
-    circle((8.4, 0.9), radius: 0.26, fill: white)
-    line((8.14, 0.9), (8.66, 0.9))
-    line((8.4, 0.64), (8.4, 1.16))
-  }))
-  pad(left: 22mm, right: 20mm, top: 105mm, bottom: 14mm)[
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 11pt, tracking: 0.25em, fill: rgb("#2f6497"))[理论计算机科学 · 译本]
-    #v(9mm)
-    #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 48pt, weight: "bold", fill: rgb("#16324f"))[量子计算讲义]
-    #v(6mm)
-    #box(width: 38mm, height: 1.6pt, fill: rgb("#b07a2a"))
-    #v(7mm)
-    #block(width: 130mm)[
-      #set par(leading: 0.85em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 15pt, fill: luma(55))[Quantum Computing: Lecture Notes]
-    ]
-    #v(1fr)
-    #text(size: 13pt, fill: luma(35))[Ronald de Wolf　著]
-    #v(2mm)
-    #text(size: 10pt, fill: luma(60))[QuSoft, CWI and University of Amsterdam]
-    #v(12mm)
-    #text(size: 12pt, fill: luma(40))[坟头草　译]
-  ]
-})
+#cover-page-kit((
+  layout: "dark", motif: "circuit", seed: 1,
+  bg: rgb("#0f2238"), deep: rgb("#0f2238"), panel: rgb("#16304b"), ink: rgb("#ffffff"), subink: rgb("#b9c9da"), accent: rgb("#e2aa52"), accent2: rgb("#7fb3d5"), m1: rgb("#7fb3d5"), m2: rgb("#e2aa52"), m3: rgb("#16304b"),
+  size: 44pt,
+  series: "LECTURE NOTES · QUANTUM COMPUTING",
+  title: ("量子计算讲义",),
+  orig: "Quantum Computing: Lecture Notes",
+  tags: "量子计算 · 量子算法 · 理论计算机科学",
+  authors: "Ronald de Wolf　著",
+  authors_orig: "QuSoft, CWI and University of Amsterdam",
+  pub: "arXiv　·　2026",
+  foot: "中文全译本",
+))
 
 // ---------- 扉页 ----------
 #pagebreak()

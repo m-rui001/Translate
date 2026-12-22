@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // 概率编程导论（An Introduction to Probabilistic Programming）中文译本
 // Typst 0.15.1
 #import "template.typ": *
@@ -8,32 +9,19 @@
   author: ("Jan-Willem van de Meent", "Brooks Paige", "Hongseok Yang", "Frank Wood", "坟头草 译"),
 )
 
-// ================= 封面 =================
-#page(header: none, footer: none)[
-  #set par(first-line-indent: 0em)
-  #align(center)[
-    #v(3.4cm)
-    #text(size: 30pt, weight: "bold", fill: rgb("#1a3c6e"), font: ("Arial", "Noto Sans SC"))[概率编程导论]
-    #v(0.7cm)
-    #text(size: 14pt, fill: rgb("#445566"), font: ("Times New Roman", "Noto Serif SC"))[An Introduction to Probabilistic Programming]
-    #v(2.3cm)
-    #text(size: 13pt)[Jan-Willem van de Meent#h(1.4em)Brooks Paige]
-    #v(0.25cm)
-    #text(size: 13pt)[Hongseok Yang#h(1.4em)Frank Wood]
-    #v(0.5cm)
-    #text(size: 9.5pt, fill: luma(90))[
-      University of Amsterdam#h(1.2em)University College London / Alan Turing Institute\
-      KAIST#h(1.2em)University of British Columbia
-    ]
-    #v(2.5cm)
-    #text(size: 15pt, weight: "bold", font: ("Arial", "Noto Sans SC"))[坟头草 译]
-    #v(2.8cm)
-    #text(size: 9.3pt, fill: luma(90))[
-      依据 arXiv:1809.10756v2（2021 年 10 月 19 日版）译出\
-      原文作者：Jan-Willem van de Meent、Brooks Paige、Hongseok Yang、Frank Wood
-    ]
-  ]
-]
+#cover-page-kit((
+  layout: "dark", motif: "tree", seed: 5,
+  bg: rgb("#141a3a"), deep: rgb("#141a3a"), panel: rgb("#1e2750"), ink: rgb("#f4f2fb"), subink: rgb("#b3b8d8"), accent: rgb("#e2aa52"), accent2: rgb("#8f9be8"), m1: rgb("#8f9be8"), m2: rgb("#e2aa52"), m3: rgb("#1e2750"),
+  size: 44pt,
+  series: "PROBABILISTIC PROGRAMMING · LECTURE NOTES",
+  title: ("概率编程导论",),
+  orig: "An Introduction to Probabilistic Programming",
+  tags: "概率编程 · 贝叶斯推断 · 概率模型 · 机器学习",
+  authors: "Jan-Willem van de Meent 等　著",
+  authors_orig: "van de Meent · Paige · Yang · Wood (2021)",
+  pub: "arXiv:1809.10756　·　2021",
+  foot: "中文全译本",
+))
 
 // ================= 翻译说明 =================
 #page(header: none, footer: none)[

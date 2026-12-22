@@ -28,6 +28,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(i)], [利用电磁体间隙中的圆柱对称磁场（图 3.1）来维持离子在圆形轨迹上],
@@ -63,6 +64,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(i)], [第一个坏处：能量限制。由于离子质量的相对论性增加而导致等时性丧失的结果，因此“\[...\]建造比现有回旋加速器更大的回旋加速器似乎是无用的\[...\]半径为 37 的加速室足以产生 11 MeV 能量的氘核，这是尽可能高的\[...\]”\[6\]，或者以不同的形式：“如果你在 20 世纪 40 年代读研究生，这个不等式（ $- 1 < k < 0$）加速器理论讨论结束”\[7\]。],
@@ -140,7 +142,7 @@ $)
 
 循环运动的稳定性——初始速度矢量定义了回旋偶极子中面的参考闭合轨道； $alpha$ 或 v 中的小扰动会在参考点附近产生新轨道。另一方面，轴向速度分量 $v_y$ 会导致离子随时间垂直、线性地偏离参考值，因为没有轴向恢复力。下一节将研究必要的场特性，以确保将循环运动限制在中平面参考轨道附近。
 
-#fig("3.8", [沿参考圆形轨道移动框架$( M_0 wide s thin x thin y )$。曲率$1 / R_0$沿轨道恒定，$( M_0 wide s thin x thin y )$可以视为等效于圆柱框架$( upright("cal")(C) wide theta thin R_0 thin y )$], "figures/fig_3_7.jpg", width: 86%)
+#fig("3.8", [沿参考圆形轨道移动框架$( M_0 wide s thin x thin y )$。曲率$1 / R_0$沿轨道恒定，$( M_0 wide s thin x thin y )$可以视为等效于圆柱框架$( cal(C) wide theta thin R_0 thin y )$], "figures/fig_3_7.jpg", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[3.2.2　弱聚焦]
 
@@ -157,7 +159,7 @@ $)
  & B_R ( 0 + y ) = y underbrace(frac(partial B_R, partial y)|_0, = frac(partial B_y, partial R)|_(R_0)) + frac(y^3, 3 !) frac(partial^3 B_R, partial y^3)|_0 + dots.h.c approx y frac(partial B_y, partial R)|_(R_0)
 $)
 
-使用这些，并注意$accent(( * ), ̇) = d ( * ) / d t$，运动坐标系中运动微分方程的线性近似可写为
+使用这些，并注意$std.math.accent(( * ), ̇) = d ( * ) / d t$，运动坐标系中运动微分方程的线性近似可写为
 
 #eqn("3.8", $
 F_x = m dot.double(x) = - q v B_y ( R ) & + frac(m v^2, R_0 + x) approx - q v (B_y ( R_0 ) + frac(partial B_y, partial R)|_(R_0) #h(-0.17em) #h(-0.17em) x) + frac(m v^2, R_0) (1 - x / R_0)\
@@ -195,10 +197,10 @@ $)
 - 1 < k < 0
 $)
 
-几何聚焦注意事项：与弧长$upright("cal")(L)$的磁体曲率相关的焦距是通过对$frac(d^2 x, d s^2) + 1 / R_0^2 x = 0$积分并与聚焦特性$Delta x' = - x / f$辨识得到的，即：
+几何聚焦注意事项：与弧长$cal(L)$的磁体曲率相关的焦距是通过对$frac(d^2 x, d s^2) + 1 / R_0^2 x = 0$积分并与聚焦特性$Delta x' = - x / f$辨识得到的，即：
 
 #eqn("3.13", $
-Delta x' = integral frac(d^2 x, d s^2) d s approx frac(- x, R^2) integral d s = frac(- x upright("cal")(L), R^2) thin upright("thus") f = R^2 / upright("cal")(L)
+Delta x' = integral frac(d^2 x, d s^2) d s approx frac(- x, R^2) integral d s = frac(- x cal(L), R^2) thin upright("thus") f = R^2 / cal(L)
 $)
 
 #fig("3.11", [径向运动稳定性。 $p = m v$处的轨迹弧表示：$k = 0$（细黑线）、$- 1 < k < 0$（粗蓝线）和$k = - 1$（同心虚线圆）的情况。 k 朝$- 1$ 方向减小会减少几何聚焦，增加轴向聚焦。拉普拉斯力和离心力的合力$F_t = - q v B + m v^2 / r$在I处为零，如果$F_t$在i处朝向I，即$q v B_i < m v^2 / R_i$，并且在e处也朝向I，即运动稳定。 $q v B_e > m v^2 / R_e$], "figures/fig_3_10.jpg", width: 86%)
@@ -273,13 +275,13 @@ $)
 A $delta p$ 动量抵消导致 (式（3.20）
 
 #eqn("3.22", $
-frac(delta upright("cal")(C), upright("cal")(C)) = frac(delta R, R) = frac(delta x, R) = alpha frac(delta p, p) quad upright("with") quad alpha = frac(1, 1 + k) = 1 / nu_R^2
+frac(delta cal(C), cal(C)) = frac(delta R, R) = frac(delta x, R) = alpha frac(delta p, p) quad upright("with") quad alpha = frac(1, 1 + k) = 1 / nu_R^2
 $)
 
-与 $alpha$ 动量压缩，正量：轨道长度随动量增加。代入$frac(delta beta, beta) = 1 / gamma^2 frac(delta p, p)$，转周期变化$T_(upright("rev")) = upright("cal")(C) / beta c$随动量写入
+与 $alpha$ 动量压缩，正量：轨道长度随动量增加。代入$frac(delta beta, beta) = 1 / gamma^2 frac(delta p, p)$，转周期变化$T_(upright("rev")) = cal(C) / beta c$随动量写入
 
 #eqn("3.23", $
-frac(delta T_(upright("rev")), T_(upright("rev"))) = frac(delta upright("cal")(C), C) - frac(delta beta, beta) = (alpha - 1 / gamma^2) frac(delta p, p)
+frac(delta T_(upright("rev")), T_(upright("rev"))) = frac(delta cal(C), C) - frac(delta beta, beta) = (alpha - 1 / gamma^2) frac(delta p, p)
 $)
 
 给定$- 1 < k < 0$和$gamma gt.tilde 1$，则得出$alpha - 1 / gamma^2 > 0$：公转周期随着能量的增加而增加，半径的增加快于速度的增加。
@@ -360,13 +362,13 @@ $)
 
 G = 1.7928474 (质子), –0.178 (Li), –0.143 (氘核), –4.184 ($""^3$He) ... 此方程中的$bold("S")$ 位于离子静止坐标系中，所有其他量均位于实验室坐标系中。
 
-如果离子在偶极子的中平面$bold("B")_(upright(parallel)) = 0$ 中移动，则进动轴平行于磁场矢量$bold("B")_y$，因此$upright(bold(omega))_(upright("sp")) = q / m thin ( 1 + G gamma ) bold("B")_y$。轨迹弧$upright("cal")(L)$上的自旋进动角为
+如果离子在偶极子的中平面$bold("B")_(upright(parallel)) = 0$ 中移动，则进动轴平行于磁场矢量$bold("B")_y$，因此$upright(bold(omega))_(upright("sp")) = q / m thin ( 1 + G gamma ) bold("B")_y$。轨迹弧$cal(L)$上的自旋进动角为
 
 #eqn("3.31", $
-theta_(upright("sp") thin thin L a b) = 1 / v integral_(( upright("cal")(L) )) omega_(upright("sp")) thin d s = ( 1 + G gamma ) frac(integral_(( upright("cal")(L) )) B thin d s, B R) = ( 1 + G gamma ) alpha
+theta_(upright("sp") thin thin L a b) = 1 / v integral_(( cal(L) )) omega_(upright("sp")) thin d s = ( 1 + G gamma ) frac(integral_(( cal(L) )) B thin d s, B R) = ( 1 + G gamma ) alpha
 $)
 
-和 $alpha$ 速度矢量进动（图 3.16）。移动坐标系中的进动角（后者沿$upright("cal")(L)$旋转角度$alpha$）为
+和 $alpha$ 速度矢量进动（图 3.16）。移动坐标系中的进动角（后者沿$cal(L)$旋转角度$alpha$）为
 
 #eqn("3.32", $
 theta_(upright("sp")) = G gamma alpha
@@ -378,7 +380,7 @@ $)
 nu_(upright("sp")) = G gamma
 $)
 
-#fig("3.16", [恒定场中的自旋和速度矢量进动，分别从$bold("S")$到$bold("S")'$和$bold("v")$到$bold("v")'$。在移动坐标系中，沿圆弧$upright("cal")(L) = R alpha$的自旋进动为$G gamma alpha$，在实验室坐标系中，自旋进动为$( 1 + G gamma ) alpha$], "figures/fig_3_15.jpg", width: 86%)
+#fig("3.16", [恒定场中的自旋和速度矢量进动，分别从$bold("S")$到$bold("S")'$和$bold("v")$到$bold("v")'$。在移动坐标系中，沿圆弧$cal(L) = R alpha$的自旋进动为$G gamma alpha$，在实验室坐标系中，自旋进动为$( 1 + G gamma ) alpha$], "figures/fig_3_15.jpg", width: 86%)
 
 #heading(level: 2, outlined: true, bookmarked: true)[3.3　练习]
 
@@ -454,7 +456,7 @@ $)
 
 (c) 提供归一化速度 $beta = v / c$ 作为动能函数的图，包括数值和理论，在后一种情况下包括经典和相对论。
 
-(d) 提供速度 $Delta beta / beta$ 和轨道长度 $Delta upright("cal")(C) / upright("cal")(C)$ 的相对变化图，作为动能的函数，包括数值和理论。从它们的演化中可以得出结论：飞行时间随着能量的增加而增加。
+(d) 提供速度 $Delta beta / beta$ 和轨道长度 $Delta cal(C) / cal(C)$ 的相对变化图，作为动能的函数，包括数值和理论。从它们的演化中可以得出结论：飞行时间随着能量的增加而增加。
 
 (e) 重复前面的问题，假设谐波 h=3 RF 频率。
 
@@ -588,6 +590,7 @@ FAISTORE 可用于在 ZGOUBI.fai 样式输出文件中存储本地粒子数据�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [200 kV 峰值电压，],
@@ -721,13 +724,13 @@ R 值的差异似乎很弱，只有在 R 值足够小以至于一转的步数低
 DIPOLE 关键字提供了场的解析模型来模拟带有索引的扇形偶极子，即\[16，查找INDEX\]
 
 #eqn("3.35", $
-B_Z = upright("cal")(F ( theta )) B_0 [1 + k (frac(R - R_0, R_0)) + k' (frac(R - R_0, R_0))^2 + k'' (frac(R - R_0, R_0))^3]
+B_Z = cal(F ( theta )) B_0 [1 + k (frac(R - R_0, R_0)) + k' (frac(R - R_0, R_0))^2 + k'' (frac(R - R_0, R_0))^3]
 $)
 
-$R_0$ 是参考半径，$B_0 = B_Z ( R_0 ) |_(upright("cal")(F) equiv 1)$ 是参考场值，k 是场指数，$k' thin k^('')$ 齐次于其相对于 R 的一阶和二阶导数（式（3.11）. $upright("cal")(F ( theta ))$ 是一个方位角形状因子，由边缘场模型定义，在偶极子体中大概取值 1。在本例中，考虑硬边缘场模型，因此
+$R_0$ 是参考半径，$B_0 = B_Z ( R_0 ) |_(cal(F) equiv 1)$ 是参考场值，k 是场指数，$k' thin k^('')$ 齐次于其相对于 R 的一阶和二阶导数（式（3.11）. $cal(F ( theta ))$ 是一个方位角形状因子，由边缘场模型定义，在偶极子体中大概取值 1。在本例中，考虑硬边缘场模型，因此
 
 #eqn("3.36", $
-upright("cal")(F) = cases(delim: "{", 1 & upright("inside") , 0 & upright("outside")) upright("the") #h(0em) upright("dipole") #h(0em) upright("magnet")
+cal(F) = cases(delim: "{", 1 & upright("inside") , 0 & upright("outside")) upright("the") #h(0em) upright("dipole") #h(0em) upright("magnet")
 $)
 
 设置 DIPOLE 下的输入数据列表（表 3.6）需要仔细检查图 3.24，其中详细介绍了 DIPOLE 所组成的场区域的全角开口等几何参数，AT；参考角 ACN，允许将有效场边界定位在$omega^(+)$ 和 $omega^(-)$；场和索引； $A C N - omega^(+)$（入口）和$A C N - omega^(-)$（出口）的边缘场区域；楔角等
@@ -744,7 +747,7 @@ $)
 
 – 暂时径向场索引$k = 0$（恒定场$( R thin theta )$），
 
-– $upright("cal")(F)$ (式（3.36）) 的硬边场模型。例如，以这种方式，两个连续的 60 度扇区形成连续的 120 度扇区。
+– $cal(F)$ (式（3.36）) 的硬边场模型。例如，以这种方式，两个连续的 60 度扇区形成连续的 120 度扇区。
 
 $B_Z ( R thin theta )$ 的图表可以通过计算恒定半径轨道来生成，例如一系列能量范围在 0.12–5.52 MeV 的轨道。 DIPOLE\[IL = 2\] 导致 ZGOUBI.plt 中逐步记录粒子数据，包括粒子位置和磁场矢量；可以读取并绘制这些数据，以产生与图 3.20 类似的结果。
 
@@ -824,7 +827,7 @@ CPU 时间方面，一种或另一种方法可能更快，具体取决于问题�
 
 质子标准化速度$beta = v / c$ 作为射线追踪动能的函数，以及理论预期，即$beta ( E_k ) = p / ( E_k + M )$。
 
-#fig("3.28", [速度 $Delta beta / beta$（空心圆）、周长 $Delta upright("cal")(C) / upright("cal")(C)$（实心圆盘）和旋转时间 $Delta T / T$（三角形）的相对变化，作为能量的函数，来自射线追踪。还显示了后者的理论预期（实线），以供比较], "figures/fig_3_29.jpg", width: 86%)
+#fig("3.28", [速度 $Delta beta / beta$（空心圆）、周长 $Delta cal(C) / cal(C)$（实心圆盘）和旋转时间 $Delta T / T$（三角形）的相对变化，作为能量的函数，来自射线追踪。还显示了后者的理论预期（实线），以供比较], "figures/fig_3_29.jpg", width: 86%)
 
 (d) 相对速度、轨道长度和飞行时间。
 
@@ -1095,15 +1098,15 @@ $)
 
 #tabimg("3.23", [磁场扫描的模拟输入数据文件。 INCLUDE 段取自表 3.21], "figures/tab_3_22.jpg", width: 90%)
 
-#fig("3.41", [分别绕 200 keV（最小振幅）、1 MeV（中间）和 5 MeV（最大振幅）闭合轨道的径向（左）和轴向（右）近轴运动（后者为圆形，位于正中平面，半径分别为 $R_(200 thin k e V) = 12.924888$ cm、$R_(1 thin M e V) = 30.107898$ cm 和$R_(5 thin M e V) = 75.754671$ 厘米）。该图中的横轴是$s / upright("cal")(C)_E$：能量E处闭合轨道圆周上的路径长度，纵轴是运动偏移], "figures/fig_3_48.jpg", width: 86%)
+#fig("3.41", [分别绕 200 keV（最小振幅）、1 MeV（中间）和 5 MeV（最大振幅）闭合轨道的径向（左）和轴向（右）近轴运动（后者为圆形，位于正中平面，半径分别为 $R_(200 thin k e V) = 12.924888$ cm、$R_(1 thin M e V) = 30.107898$ cm 和$R_(5 thin M e V) = 75.754671$ 厘米）。该图中的横轴是$s / cal(C)_E$：能量E处闭合轨道圆周上的路径长度，纵轴是运动偏移], "figures/fig_3_48.jpg", width: 86%)
 
 波数的估计可以通过每次振荡圈数的倒数来获得，即
 
 #eqblock($
-nu_R = frac(upright("cal")(C)_E, Delta s_M)|_E quad upright("and ") quad nu_Z = frac(upright("cal")(C)_E, Delta s_M)|_E
+nu_R = frac(cal(C)_E, Delta s_M)|_E quad upright("and ") quad nu_Z = frac(cal(C)_E, Delta s_M)|_E
 $)
 
-和 $Delta s_M$ 是图 3.41 中关注的正弦曲线中两个连续最大值之间的测量距离，$upright("cal")(C)_E$ 是关注能量的闭合轨道长度。这两个量都是从 ZGOUBI.plt 中的运动记录中获得的。由此得出表 3.24 中的值，并将其与理论预期进行比较，即 (式（3.18）、$nu_R = sqrt(1 + k)$ 和 $nu_Z = sqrt(- k)$)。
+和 $Delta s_M$ 是图 3.41 中关注的正弦曲线中两个连续最大值之间的测量距离，$cal(C)_E$ 是关注能量的闭合轨道长度。这两个量都是从 ZGOUBI.plt 中的运动记录中获得的。由此得出表 3.24 中的值，并将其与理论预期进行比较，即 (式（3.18）、$nu_R = sqrt(1 + k)$ 和 $nu_Z = sqrt(- k)$)。
 
 振荡的最大幅度也是从ZGOUBI.plt 记录中获得的，这产生了表3.25 的结果。为了进行比较，理论值是（式（3.16）和3.17，分别为$x_0 = 0 thin x'_0 = T_0$和$y_0 = 0 thin y'_0 = P_0$）$hat(Y) = T_0 R_E / sqrt(1 + k)$和$hat(Z) = P_0 R_E / sqrt(- k)$。其中$R_E$表示能量E处的闭轨道半径（记录为：$R_E equiv R_0$在能量$E = 200$keV处，如上所述）。
 

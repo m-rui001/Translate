@@ -60,7 +60,7 @@ $)
 
 基本上是线性的。 $dot(B) = d B / d t$ 不超过几特斯拉/秒，加速循环的重复率约为赫兹量级。相反，如果磁体绕组是谐振电路的一部分，则磁场会从注入阈值振荡到最大值 $B ( t ) : B_0 arrow.r B_0 + hat(B)$，如电子感应加速器中那样。在这种情况下，重复率可以高达几十赫兹。无论如何，在这两种情况下，B 都会施加其定律，并且其他量（特别是 RF 频率）也将遵循。
 
-为了比较：在同步回旋加速器中，场是恒定的，因此加速可以在电压频率摆动允许的范围内尽可能快地循环（通常的做法是数百赫兹）。保守的每转 10 kV 需要 10,000 转，质子才能达到 100 MeV，速度 $0.046 < v / c < 0.43$ 从 1 到 100 MeV。为了简单起见，以$v approx c$为例，几米的周长，加速度因此需要$approx 10^4 times upright("cal")(C) / c approx$毫秒，可能允许kHz范围内的重复率，超过快速循环脉冲同步加速器所能达到的数量级。
+为了比较：在同步回旋加速器中，场是恒定的，因此加速可以在电压频率摆动允许的范围内尽可能快地循环（通常的做法是数百赫兹）。保守的每转 10 kV 需要 10,000 转，质子才能达到 100 MeV，速度 $0.046 < v / c < 0.43$ 从 1 到 100 MeV。为了简单起见，以$v approx c$为例，几米的周长，加速度因此需要$approx 10^4 times cal(C) / c approx$毫秒，可能允许kHz范围内的重复率，超过快速循环脉冲同步加速器所能达到的数量级。
 
 #heading(level: 3, outlined: true, bookmarked: true)[8.2.1　周期稳定性]
 
@@ -70,7 +70,7 @@ $)
 
 闭合轨道是固定的，如电子感应加速器中一样，并通过确保满足式（8.1） 的关系在加速过程中保持不变。在完美的环中，闭合轨道沿着弯曲磁体中的弧线并沿着漂移直线，如图 8.5 所示。粒子运动在 Serret-Frénet 框架 (O; s, x, y) 中定义，图 3.8。
 
-#fig("8.5", [一个四重对称结构，有四个长度为 2l 的漂移空间。参考动量$p_0$的轨道长度为$upright("cal")(C) = 2 pi rho_0 + 8 l$。 (O; s, x, y) 是沿着参考轨道的移动坐标系。动量轨道$p = p_0 + Delta p$（此处为$Delta p < 0$）与参考轨道的距离恒定为$Delta x = D_x frac(Delta p, p_0)$], "figures/fig_8_4.jpg", width: 86%)
+#fig("8.5", [一个四重对称结构，有四个长度为 2l 的漂移空间。参考动量$p_0$的轨道长度为$cal(C) = 2 pi rho_0 + 8 l$。 (O; s, x, y) 是沿着参考轨道的移动坐标系。动量轨道$p = p_0 + Delta p$（此处为$Delta p < 0$）与参考轨道的距离恒定为$Delta x = D_x frac(Delta p, p_0)$], "figures/fig_8_4.jpg", width: 86%)
 
 #heading(level: 4, outlined: true, bookmarked: true)[横向聚焦]
 
@@ -94,7 +94,7 @@ $)
 
 (i) 磁体曲率半径$rho_0$，
 
-(ii) 平均半径$R = thin upright("cal")(C) / 2 pi thin = rho_0 + N l / pi$（其中$upright("cal")(C)$为参考闭合轨道的长度，N为漂移数，2l其长度）（图8.5）也可以写成
+(ii) 平均半径$R = thin cal(C) / 2 pi thin = rho_0 + N l / pi$（其中$cal(C)$为参考闭合轨道的长度，N为漂移数，2l其长度）（图8.5）也可以写成
 
 #eqn("8.6", $
 R = rho_0 ( 1 + k ) thin #h(2em) k = frac(N l, pi rho_0)
@@ -104,7 +104,7 @@ $)
 
 几何聚焦
 
-横向运动稳定域的极限 $n arrow.r 1$ 对应于几何聚焦的取消（图 8.6）：在恒定场偶极子（径向场指数 n $=$ 0）中，以较大（相应较小）半径进入磁体的平行轨迹在磁场中的较长（相应较短）路径导致收敛。如果曲率中心与入口半径无关，则此效果会被取消（即，无论入口半径如何，弯曲角度都相同）：$O O' = 0$、$O'' O = 0$。如果外（内）半径处的轨迹经历更小（更大）的场以满足$B L = B rho thin = C^(s t)$，就会发生这种情况。微分 $B rho = C^(s t)$ 得到 $frac(Delta B, B) + frac(Delta rho, rho) = 0$，与 $Delta rho = Delta x$，因此产生 $n = - rho_0 / B_0 frac(Delta B, Delta x) = 1$。与曲率相关的焦距为（式（3.13）与$R = rho_0$）$f = rho_0^2 / upright("cal")(L)$。
+横向运动稳定域的极限 $n arrow.r 1$ 对应于几何聚焦的取消（图 8.6）：在恒定场偶极子（径向场指数 n $=$ 0）中，以较大（相应较小）半径进入磁体的平行轨迹在磁场中的较长（相应较短）路径导致收敛。如果曲率中心与入口半径无关，则此效果会被取消（即，无论入口半径如何，弯曲角度都相同）：$O O' = 0$、$O'' O = 0$。如果外（内）半径处的轨迹经历更小（更大）的场以满足$B L = B rho thin = C^(s t)$，就会发生这种情况。微分 $B rho = C^(s t)$ 得到 $frac(Delta B, B) + frac(Delta rho, rho) = 0$，与 $Delta rho = Delta x$，因此产生 $n = - rho_0 / B_0 frac(Delta B, Delta x) = 1$。与曲率相关的焦距为（式（3.13）与$R = rho_0$）$f = rho_0^2 / cal(L)$。
 
 楔形聚焦
 
@@ -135,8 +135,8 @@ $)
 弱折射率偶极场中的运动在第 3.2.2 节，经典回旋加速器章节中解决：在式（3.7）中将$rho$替换为R，$n = - rho_0 / B_0 frac(partial B_y, partial x)$替换为$- k$ (式（3.11），并在参考轨道上进行评估。移动坐标系中横向场分量的泰勒展开导致
 
 #eqn("8.9", $
-& B_y ( rho ) |_(upright(y = 0)) = B_0 ( 1 - n x / rho_0 ) + upright("cal")(O) ( x^2 )\
- & B_x ( 0 + y ) = - n B_0 / rho_0 y + upright("cal")(O) ( y^3 )
+& B_y ( rho ) |_(upright(y = 0)) = B_0 ( 1 - n x / rho_0 ) + cal(O) ( x^2 )\
+ & B_x ( 0 + y ) = - n B_0 / rho_0 y + cal(O) ( y^3 )
 $)
 
 假设横向稳定性：$0 < n < 1$。在近似 $d s approx v d t$ (式（3.14） 式（8.8）) 中，和 8.9 导出运动微分方程
@@ -151,7 +151,7 @@ $)
 mat(delim: "{", align: #left, frac(d^2 u, d s^2) + K_u (s) u = 0 quad K_u (s + S) = K_u (s); "偶极磁铁内：" quad K_x = frac(1 - n, rho_0^2), quad K_y = frac(n, rho_0^2); "在" s = s_0 "处的楔角：" quad K_((x, y)) = frac(plus.minus tan epsilon, rho_0) delta (s - s_0); "漂移空间内：" quad frac(1, rho_0) = 0, quad K_x = K_y = 0)
 $)
 
-这里$K_(upright("u")) ( s )$ 是周期性的，$S = 2 pi R / N$（$S = upright("cal")(C) / 4$ 例如在 4 周期环中，图 8.1 和 8.5）。
+这里$K_(upright("u")) ( s )$ 是周期性的，$S = 2 pi R / N$（$S = cal(C) / 4$ 例如在 4 周期环中，图 8.1 和 8.5）。
 
 式（8.11） 的解并不像回旋加速器中那样简单，其中环周围有一个常数 $K_(upright("u"))$（式（3.15） 导致正弦运动（式（3.17））。正弦运动增加了漂移，但仍然是一个合理的近似值，请参见下文，弱聚焦近似值。
 
@@ -297,10 +297,10 @@ $)
 
 色轨道长度
 
-在轴对称结构中，动量差异导致的闭轨长度差异$Delta upright("cal")(C) = 2 pi Delta R$ 来自偶极子，因为所有轨道在漂移中都是平行的（图 8.5）。因此，根据式（8.26），相对闭轨道延长因子或动量压缩为
+在轴对称结构中，动量差异导致的闭轨长度差异$Delta cal(C) = 2 pi Delta R$ 来自偶极子，因为所有轨道在漂移中都是平行的（图 8.5）。因此，根据式（8.26），相对闭轨道延长因子或动量压缩为
 
 #eqn("8.28", $
-alpha = frac(Delta upright("cal")(C), upright("cal")(C)) #scale(x: 180%, y: 180%)[/] frac(Delta p, p_0) equiv frac(Delta R, R) #scale(x: 180%, y: 180%)[/] frac(Delta p, p_0) = frac(1, ( 1 - n ) ( 1 + k )) approx 1 / nu_x^2
+alpha = frac(Delta cal(C), cal(C)) #scale(x: 180%, y: 180%)[/] frac(Delta p, p_0) equiv frac(Delta R, R) #scale(x: 180%, y: 180%)[/] frac(Delta p, p_0) = frac(1, ( 1 - n ) ( 1 + k )) approx 1 / nu_x^2
 $)
 
 与 $k = N l / pi rho_0$ (式（8.6）)。请注意，为旋转对称结构建立的动量压实与水平波数之间的关系$alpha approx 1 / nu_x^2$ (式（3.22）) 在添加漂移时仍然成立。
@@ -315,7 +315,7 @@ $)
 omega_(upright("rf")) = h omega_(upright("rev")) = h c / R frac(B ( t ), sqrt((frac(m_0 c, q rho))^2 + B^2 ( t )))
 $)
 
-通常，对于$upright("cal")(C) = 2 pi R approx 70$ m 圆周环，#footnote[SATURNE 1 弱聚焦同步加速器案例（图 8.1），参见。 练习 8.1，表 8.1]; 从注入（3.6 MeV 质子）时的$beta = v / c approx 0.09$ 加速到最高能量（3 GeV）时的$beta approx 1$，即公转周期$T_(upright("rev")) = upright("cal")(C) / beta c$ 和频率 $omega_(upright("rev")) / 2 pi = 1 / T_(upright("rev"))$ 跨度
+通常，对于$cal(C) = 2 pi R approx 70$ m 圆周环，#footnote[SATURNE 1 弱聚焦同步加速器案例（图 8.1），参见。 练习 8.1，表 8.1]; 从注入（3.6 MeV 质子）时的$beta = v / c approx 0.09$ 加速到最高能量（3 GeV）时的$beta approx 1$，即公转周期$T_(upright("rev")) = cal(C) / beta c$ 和频率 $omega_(upright("rev")) / 2 pi = 1 / T_(upright("rev"))$ 跨度
 
 #eqblock($
 {T_(upright("rev")) : 2.6 thin mu upright("s") arrow.r 0.24 thin mu upright("s")\
@@ -447,13 +447,13 @@ $)
 
 过渡能
 
-两个飞行时间状态之间的转换发生在$frac(d T_(upright("rev")), T_(upright("rev"))) = 0$ 时。使用$T = 2 pi / omega = upright("cal")(C) / v$，可以写成
+两个飞行时间状态之间的转换发生在$frac(d T_(upright("rev")), T_(upright("rev"))) = 0$ 时。使用$T = 2 pi / omega = cal(C) / v$，可以写成
 
 #eqblock($
-frac(d omega_(upright("rev")), omega_(upright("rev"))) = - frac(d T_(upright("rev")), T_(upright("rev"))) = frac(d v, v) - frac(d upright("cal")(C), upright("cal")(C))
+frac(d omega_(upright("rev")), omega_(upright("rev"))) = - frac(d T_(upright("rev")), T_(upright("rev"))) = frac(d v, v) - frac(d cal(C), cal(C))
 $)
 
-加上$frac(d v, v) = 1 / gamma^2 frac(d p, p)$和动量压缩$alpha = frac(d upright("cal")(C), upright("cal")(C)) thin / thin frac(d p, p)$，（式（8.28），就变成
+加上$frac(d v, v) = 1 / gamma^2 frac(d p, p)$和动量压缩$alpha = frac(d cal(C), cal(C)) thin / thin frac(d p, p)$，（式（8.28），就变成
 
 #eqn("8.32", $
 frac(d omega_(upright("rev")), omega_(upright("rev"))) = - frac(d T_(upright("rev")), T_(upright("rev"))) = (1 / gamma^2 - alpha) frac(d p, p) = eta frac(d p, p)
@@ -568,7 +568,7 @@ $)
 Delta tau_c = plus.minus 1 / omega_c (1 + gamma^2 psi^2)^(3 / 2) quad upright("with") quad omega_c = frac(3 gamma^3 c, 2 rho) upright(" the critical frequency")
 $)
 
-#fig("8.18", [实验室框架中的电子轨迹$upright("cal")(R)$（右）和$upright("cal")(R)'$ 中的电子轨迹平行于其速度（左）。辐射在$upright("cal")(R)'$中跨越$plus.minus p i / 2$角，被限制在$upright("cal")(R)$中开口$plus.minus Delta phi.alt_c approx plus.minus 1 / gamma$的前锥体中], "figures/fig_8_17.jpg", width: 86%)
+#fig("8.18", [实验室框架中的电子轨迹$cal(R)$（右）和$cal(R)'$ 中的电子轨迹平行于其速度（左）。辐射在$cal(R)'$中跨越$plus.minus p i / 2$角，被限制在$cal(R)$中开口$plus.minus Delta phi.alt_c approx plus.minus 1 / gamma$的前锥体中], "figures/fig_8_17.jpg", width: 86%)
 
 考虑到$gamma^2$双多普勒频移收缩，$Delta tau_c$因此对应于轨迹弧长$l_c approx c Delta tau_c times gamma^2 approx rho / gamma$。从观察者的角度来看，在所有频谱上积分的 SR 功率大部分包含在 rms 开度角中 \[26, 第 5.5.2 节\]（图 8.18）
 
@@ -735,9 +735,9 @@ $)
     inset: 3pt,
     stroke: none,
     table.hline(stroke: 0.7pt),
-    table.header([轨道长度，$upright("cal")(C)$], [厘米], [ 6890 ]),
+    table.header([轨道长度，$cal(C)$], [厘米], [ 6890 ]),
     table.hline(stroke: 0.4pt),
-    [平均半径，$R = upright("cal")(C) / 2 pi$], [厘米], [ 1096.58 ],
+    [平均半径，$R = cal(C) / 2 pi$], [厘米], [ 1096.58 ],
     [通管长度，2l], [厘米], [ 400 ],
     [磁半径，$rho_0$], [厘米], [ 841.93 ],
     [ $R / rho_0 = 1 + k$ ], [], [ 1.30246 ],
@@ -974,6 +974,7 @@ DIPOLE 用于模拟 90$""^compose$ 单元偶极子，本练习中数据设置为
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [DIPOLE 是在圆柱坐标系中定义的。],
@@ -1006,6 +1007,7 @@ SATURNE 环模拟使用硬边缘模型，但是，此时可能需要添加 DIPOL
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [弯曲扇区为 90$""^compose$，但是场区域范围 AT 必须包含 90$""^compose$ 扇区两端的边缘场。采用 5$""^compose$ 扩展（即 $A C E N T - omega^(+) = A T - A C E N T + omega^(-) = 5^compose$），总共 $A T = 100^compose$，允许 $R M times tan ( A C E N T - omega^(+) ) approx 74$ cm；这种大的延伸确保了在束流的整个径向偏移上 AT 扇区边界处的边缘场不会被截断。],
@@ -1207,6 +1209,7 @@ Fortran 工具unesFromFai\_iterate 可用于计算作为圈数或能量函数的
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [在 OBJET 下：第 1 行，更改$G gamma_R = 4 - nu_Z approx 3.1$ 上游的初始$G gamma approx 2.95$ 的参考刚度 BORO；第三行，请求单个粒子（“1 1 1”，代替 11，“1 11 1”）；第6行，将不变式$epsilon_Z / pi$设置为所需的值，$epsilon_Y / pi$值无关紧要。生成的对象：],
@@ -1407,6 +1410,7 @@ DIPOLE 用于模拟两个单元偶极子。在填写 DIPOLE 下的数据列表�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [DIPOLE 场是在圆柱坐标系中定义的。],
@@ -1472,6 +1476,7 @@ TWISS 命令沿序列（表 8.20）生成表 8.21 中所示的周期性束流矩
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [1.], [一种直接的方式是使用 OBJET\[KOBJ=5\] 并将如此获得的 13 粒子集传输到序列中；然后，ZGOUBI工具箱\[39\]中的betaFromPlt可用于根据逐步积分过程中记录在ZGOUBI.plt中的粒子坐标值，沿着序列逐步计算从原点开始的传输矩阵；],
@@ -1617,6 +1622,7 @@ Fortran 工具unesFromFai\_iterate 可用于将曲调计算为匝数或能量的
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [在OBJET：第1行下，将参考刚度BORO更改为合适的值，在要跨越的共振上游几千转；第三行，请求单个粒子（“1 1 1”，代替“1 11 1”）；第6行，将不变式$epsilon_Z / pi$设置为所需的值，$epsilon_Y / pi$值无关紧要；],

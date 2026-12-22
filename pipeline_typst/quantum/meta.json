@@ -22,7 +22,15 @@
   "source_doi": "",
   "source_license": "",
   "description": "本书是 Ronald de Wolf 的量子计算课程讲义，从理论计算机科学视角介绍量子计算与量子信息，内容涵盖量子力学与量子比特基础、Deutsch-Jozsa 算法、西蒙算法、傅里叶变换、Shor 分解算法、Grover 搜索、量子游走、哈密顿量模拟、HHL 算法、量子查询下界与量子复杂性理论等。",
-  "keywords": ["量子计算", "量子算法", "量子复杂性", "Shor 算法", "Grover 算法", "量子信息", "计算复杂性理论"],
+  "keywords": [
+    "量子计算",
+    "量子算法",
+    "量子复杂性",
+    "Shor 算法",
+    "Grover 算法",
+    "量子信息",
+    "计算复杂性理论"
+  ],
   "pages": 163,
   "cjk_chars": 129334,
   "word_count": 137678,

@@ -46,10 +46,14 @@
   )
   set par(
     justify: true,
-    leading: 0.85em,
-    spacing: 0.8em,
+    // 本书正文含大量行内分式/根式，过小的 leading 会让上下行相撞。
+    leading: 1.32em,
+    spacing: 0.9em,
     first-line-indent: (amount: 2em, all: true),
   )
+  // Typst 0.15 的 grid 行高少算最后一行的高度，导致多行网格项上下重叠；
+  // 统一 row-gutter 补回该差值，使列表/符号表各项不再相互压叠。
+  set grid(row-gutter: 0.75em)
   set heading(numbering: none)
 
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
@@ -249,12 +253,13 @@
   #for (i, it) in items.pos().enumerate() [
     #grid(
       columns: (auto, 1fr),
-      column-gutter: 0.55em,
+      row-gutter: 0.72em,
+    column-gutter: 0.55em,
       align: (right + top, left + top),
       [#if ordered [#(i + 1).] else [#sym.bullet]],
       it,
     )
-    #if i < n - 1 [ #v(0.28em) ]
+    #if i < n - 1 [ #v(0.72em) ]
   ]
 ]
 

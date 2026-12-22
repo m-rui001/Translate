@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "nursingsimulation",
+  "title": "如何利用模拟提升护理胜任力？",
+  "subtitle": "",
+  "original_title": "How Can we Use Simulation to Improve Competencies in Nursing?",
+  "authors": [
+    "Iben Akselbo",
+    "Ingvild Aune"
+  ],
+  "authors_zh": [
+    "伊本·阿克塞尔博",
+    "英格维尔德·奥内"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Cham",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-031-10398-8",
+    "978-3-031-10399-5"
+  ],
+  "source_doi": "10.1007/978-3-031-10399-5",
+  "source_license": "CC BY 4.0",
+  "description": "本书面向高等医疗教育教师，尤其是护理与助产教育工作者，系统讨论如何将模拟用作学习方法以提升护理胜任力。全书由序言、编者前言与十章组成，内容涵盖模拟的历史与教育学视角（科尔布经验学习、舍恩反思性实践）、护理本科与研究生教育中的模拟应用、肿瘤护理进修与硕士课程中的情境模拟、手术室护理非技术性技能模拟（SPLINTS-no）、安宁疗护跨专业团队合作的在线模拟试点、批判性回应过程（CRP）复盘结构、无教师情境下的同伴互学、引导者培训课程、VR-SIMI 模型与 360° 视频在精神科模拟中的应用，以及沉浸式虚拟现实在助产与放射学解剖学教学中的实践。",
+  "keywords": [
+    "护理教育",
+    "模拟教学",
+    "患者安全",
+    "胜任力",
+    "跨专业教育",
+    "复盘",
+    "非技术性技能",
+    "虚拟现实",
+    "360° 视频",
+    "引导者培训"
+  ],
+  "pages": 70,
+  "cjk_chars": 64284,
+  "word_count": 64284,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/如何利用模拟提升护理胜任力？（坟头草译）.pdf"
+}

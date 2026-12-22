@@ -33,20 +33,20 @@
 ]
 
 #notation-box([文本中使用的符号])[
-  #grid(columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.3em, align: (left + top, left + top),
+  #grid(columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.75em, align: (left + top, left + top),
     [a], [电子旋磁异常，$a = 1.15965 thin 10^(- 3)$],
     [$arrow(B)$; $B_(upright("x, y, s"))$; $B_0$], [场矢量；移动框架中的部件；参考$R_0$],
     [$B rho wide B rho_0$], [颗粒刚性：$B rho = p / q$；参考动力$p_0$],
-    [$upright("cal")(C)$; $upright("cal")(C)_0$], [轨道长度：$upright("cal")(C) = integral.cont d s = 2 pi R$；参考动力$p_0$],
+    [$cal(C)$; $cal(C)_0$], [轨道长度：$cal(C) = integral.cont d s = 2 pi R$；参考动力$p_0$],
     [E], [粒子能量],
     [$f_(upright("rev"))$, $f_(upright("rf"))$], [旋转和加速电压频率],
-    [$upright("cal")(H)$], [纵向哈密顿量],
+    [$cal(H)$], [纵向哈密顿量],
     [h], [谐波数，整数，$h = f_(upright("rf")) / f_(upright("rev"))$],
     [米； $m_0$;中号], [粒子质量；静息质量；质量（以 $e V / c^2$ 为单位）],
     [N], [环中的单元数],
     [$p wide p_0 wide delta p wide Delta p$], [粒子动量；参考动量；偏移量],
     [q], [粒子电荷],
-    [R], [平均轨道半径：$R = upright("cal")(C) thin / thin 2 pi$],
+    [R], [平均轨道半径：$R = cal(C) thin / thin 2 pi$],
     [射频], [射频],
     [s], [路径变量],
     [v], [粒子速度],
@@ -84,6 +84,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [使用线性磁体：四极子和/或组合功能偶极子 \[1, 2\]（图 11.1）—与使用高度非线性 AG 偶极子第 10 章 的标度 FFAG 光学元件相比。与后者一样，加速期间磁场是固定的；],
@@ -135,6 +136,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [自然色品导致动量增加的轨道具有减少的近轴调谐值（式（9.18）和9.19）；这里的规则是尽量减少 \[0, 0.5\] 区间内的调谐偏移（图 11.7）；],
@@ -163,7 +165,7 @@ $)
 由此可以推导出$delta$中的二阶哈密顿量，即
 
 #eqn("11.3", $
-upright("cal")(H) ( phi.alt thin delta thin t ) = 2 delta^2 / Delta^2 + 4 / 3 eta_1 / eta_0 delta^3 / Delta^2 + [ cos phi.alt - cos phi.alt_s + phi.alt sin phi.alt_s ]
+cal(H) ( phi.alt thin delta thin t ) = 2 delta^2 / Delta^2 + 4 / 3 eta_1 / eta_0 delta^3 / Delta^2 + [ cos phi.alt - cos phi.alt_s + phi.alt sin phi.alt_s ]
 $)
 
 哪里
@@ -181,7 +183,7 @@ phi.alt_(upright(f p i_1)) = pi - phi.alt_s thin & delta_(upright(f p i_2)) = - 
 phi.alt_(upright(f p i_2)) = phi.alt_s thin & delta_(upright(f p i_1)) = 0 &
 $)
 
-#fig("11.9", [纵向天沟运动的轮廓，$upright("cal")(H) ( phi.alt thin delta ) =$ 常数 \[18\]，以及稳定 ($upright("pfS")_(1 thin 2)$) 和不稳定 ($upright("pfI")_(1 thin 2)$) 固定点。这里的案例是$phi.alt_s = 0 thin Delta = 1$和$eta_1 / eta_0 = 1$], "figures/fig_11_8.jpg", width: 86%)
+#fig("11.9", [纵向天沟运动的轮廓，$cal(H) ( phi.alt thin delta ) =$ 常数 \[18\]，以及稳定 ($upright("pfS")_(1 thin 2)$) 和不稳定 ($upright("pfI")_(1 thin 2)$) 固定点。这里的案例是$phi.alt_s = 0 thin Delta = 1$和$eta_1 / eta_0 = 1$], "figures/fig_11_8.jpg", width: 86%)
 
 #fig("11.10", [纵向天沟运动的轮廓 ($phi.alt_s = 0 thin eta_1 / eta_0 = 1$)，从左到右，$Delta = 0.7 thin 1$ 和 1.3], "figures/fig_11_9.jpg", width: 86%)
 
@@ -292,6 +294,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [使用MULTIPOL和硬边模型；],
@@ -388,6 +391,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [周期轨道；],
@@ -434,6 +438,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [REBELOTE\[IOPT $=$ 1\] 结合 GOTO\[PASS\#\] 和 GOTO\[GOBACK\] 将波束切换到适当的子系统（返回环路、扩展器、组合器和直线加速器），],
@@ -542,6 +547,7 @@ Betatron 功能：上一个练习中处理了类似的问题（参见图 11.16�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [MCOBJET\[KOBJ $=$ 3\] 定义了一个 6D 束，由 5,000 个电子组成，此处 6D 发射率为空。由于 REBELOTE\[K $=$ 0\]，MCOBJET 在每次新传递开始时生成一组新的初始坐标（即新 D 值的周期轨道坐标 Y 和 T）],
@@ -592,6 +598,7 @@ eRHIC 直线加速器仿真输入数据文件如表 11.8 所示。跟踪结果�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [REBELOTE\[IOPT $=$ 1\] 与 GOTO\[PASS\#\] 和 GOTO\[GOBACK\] 结合将波束切换到适当的子系统（返回环路、扩展器、组合器和直线加速器），],

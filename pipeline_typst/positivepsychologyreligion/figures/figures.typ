@@ -296,7 +296,7 @@
   arw((10.05,8.35), (10.75,8.35), thick: 0.95pt)
   // 直接路径
   arw((4.7,6.25), (10.75,9.35), curve: ((6.7,5.7),(10.75,8.8)), thick: 0.7pt, dashed: true)
-  draw.content((8.0,11.95), text(font: fnt, size: 6.6pt, fill: gray)[路径：直接效应与间接效应], size: 6.6pt)
+  draw.content((8.0,11.95), text(size: 6.6pt, {text(font: fnt, size: 6.6pt, fill: gray)[路径：直接效应与间接效应]}))
   // 调节变量
   tbox(7.75, 2.45, 14.6, 1.15, [*调节因素*：文化背景 · 发展阶段 · 人格特质 · 宗教传统 · 应对资源 · 社会生态], fill: gray-l, size: 6.8pt)
   arw((7.75,3.05), (7.75,5.15), thick: 0.65pt)

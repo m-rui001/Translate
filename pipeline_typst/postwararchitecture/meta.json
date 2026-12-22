@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "postwararchitecture",
+  "title": "战后意大利与英国之间的建筑：交流与跨文化影响",
+  "subtitle": "",
+  "original_title": "Post-war Architecture between Italy and the UK: Exchanges and transcultural influences",
+  "authors": [
+    "Lorenzo Ciccarelli",
+    "Clare Melhuish"
+  ],
+  "authors_zh": [
+    "洛伦佐·奇卡雷利",
+    "克莱尔·梅尔休伊什"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "UCL Press",
+  "source_year": "2021",
+  "source_edition": "",
+  "source_isbn": [
+    "9781800080850",
+    "9781800080843",
+    "9781800080836",
+    "9781800080867",
+    "9781800080874"
+  ],
+  "source_doi": "10.14324/111.9781800080836",
+  "source_license": "CC BY-NC-ND 4.0",
+  "description": "本书由多位建筑史学者撰写，系统考察二战后意大利与英国之间在建筑、城市规划、大学校园、教会建筑及建筑教育等领域的交流与跨文化影响。全书分“人物与论争”“设计战后城市”“建设福利国家”三部分，讨论班纳姆、罗杰斯、阿尔比尼、马丁、德·卡洛、卡彭、斯彭斯等人物，以及 CIAM 暑期学校、新城规划、新大学、CLASP 预制学校与战后教堂等案例，呈现两国在现代主义、传统、福利国家与民主重建中的相互借鉴与分歧。",
+  "keywords": [
+    "建筑史",
+    "战后建筑",
+    "意大利建筑",
+    "英国建筑",
+    "跨文化交流",
+    "城市规划",
+    "现代建筑",
+    "福利国家"
+  ],
+  "pages": 147,
+  "cjk_chars": 125564,
+  "word_count": 281403,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/战后意大利与英国之间的建筑：交流与跨文化影响（坟头草译）.pdf"
+}

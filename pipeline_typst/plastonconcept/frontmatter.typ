@@ -1,39 +1,23 @@
+#import "./coverkit.typ": cover-page-kit
 // 封面、扉页、版权页、前言
 #import "template.typ": *
 
 // ---------- 封面 ----------
-#page(header: none, numbering: none, margin: 0pt)[
-  #block(width: 100%, height: 297mm, fill: rgb("#f3f6fa"), {
-    place(top + left, dx: 18mm, dy: 20mm, box(width: 174mm)[
-      #set par(first-line-indent: 0em)
-      #text(font: ("Noto Sans SC", "Arial"), size: 10pt, tracking: 0.22em, fill: rgb("#1f4e79"))[材料科学 · 金属物理 · 译本]
-    ])
-    place(top + left, dx: 20mm, dy: 58mm, box(width: 170mm)[
-      #set par(first-line-indent: 0em, leading: 1.1em)
-      #text(font: ("Noto Serif SC", "Times New Roman"), size: 34pt, weight: "bold", fill: rgb("#16324f"))[塑变子概念]
-      #v(4mm)
-      #text(font: ("Noto Serif SC", "Times New Roman"), size: 22pt, weight: "bold", fill: rgb("#16324f"))[结构材料的塑性变形]
-      #v(8mm)
-      #box(width: 40mm, height: 1.6pt, fill: rgb("#b07a2a"))
-      #v(8mm)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 13pt, fill: luma(45))[The Plaston Concept]
-      #linebreak()
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 11pt, fill: luma(75))[Plastic Deformation in Structural Materials]
-    ])
-    place(top + left, dx: 20mm, dy: 190mm, box(width: 170mm)[
-      #set par(first-line-indent: 0em, leading: 1.45em)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 12.5pt, fill: luma(35))[Isao Tanaka　Nobuhiro Tsuji　Haruyuki Inui　编]
-      #v(3mm)
-      #text(font: ("Times New Roman", "Noto Serif SC"), size: 11pt, fill: luma(65))[京都大学 ESISM]
-      #v(18mm)
-      #text(font: ("Noto Serif SC", "SimSun"), size: 14pt, fill: luma(30))[坟头草　译]
-    ])
-    place(bottom + left, dx: 20mm, dy: -18mm, box(width: 170mm)[
-      #set par(first-line-indent: 0em)
-      #text(size: 9.5pt, fill: luma(95))[Springer 2022 · 开放获取（CC BY 4.0）]
-    ])
-  })
-]
+#cover-page-kit((
+  layout: "dark", motif: "crystal", seed: 5,
+  bg: rgb("#12222a"), deep: rgb("#12222a"), panel: rgb("#1a3038"), ink: rgb("#f2f1e9"), subink: rgb("#a9bfc3"), accent: rgb("#e08a4a"), accent2: rgb("#7fb6c9"), m1: rgb("#7fb6c9"), m2: rgb("#e08a4a"), m3: rgb("#1a3038"),
+  size: 44pt,
+  subsize: 18pt,
+  series: "SPRINGER · MATERIALS",
+  title: ("塑变子概念",),
+  zhsub: "结构材料的塑性变形",
+  orig: "The Plaston Concept: Plastic Deformation in Structural Materials",
+  tags: "材料科学 · 塑性变形 · 结构材料 · 金属",
+  authors: "Isao Tanaka　Nobuhiro Tsuji　Haruyuki Inui　编",
+  authors_orig: "Kyoto University · Springer 2022",
+  pub: "Springer　·　2022",
+  foot: "开放获取 · CC BY 4.0",
+))
 
 // ---------- 扉页 ----------
 #page(header: none, numbering: none, margin: (x: 22mm, y: 25mm))[

@@ -5,6 +5,7 @@
 #import "template.typ": *
 #import "tables.typ": *
 #import "cetz_figs.typ": *
+#import "cover_b2.typ": b2cover-page
 
 #set document(title: "核与中微子天体物理学中的现代问题（坟头草译）", author: "Arak M. Mathai, Hans J. Haubold")
 #set page(
@@ -63,29 +64,7 @@
 #show table: set par(first-line-indent: 0em, justify: false)
 #show figure: set par(first-line-indent: 0em, justify: false)
 
-// ---------- 封面 ----------
-#page(numbering: none, header: none)[
-  #v(2.0cm)
-  #align(center)[
-    #text(size: 9.5pt, fill: luma(110), tracking: 0.18em)[MODERN PROBLEMS IN NUCLEAR AND NEUTRINO ASTROPHYSICS]
-    #v(0.35cm)
-    #text(size: 9.5pt, fill: luma(110))[Second Edition]
-    #v(0.8cm)
-    #text(size: 25pt, weight: "bold", font: ("Times New Roman", "Noto Serif SC"))[核与中微子天体物理学中的\ 现代问题]
-    #v(0.45cm)
-    #text(size: 12pt, fill: luma(70))[Arak M. Mathai　　Hans J. Haubold]
-    #v(0.28cm)
-    #text(size: 10pt, fill: luma(100))[Springer，2026（CC BY 4.0）]
-    #v(0.75cm)
-    #block(width: 55%)[
-      #line(length: 100%, stroke: 0.6pt + luma(160))
-    ]
-    #v(0.4cm)
-    #text(size: 13pt, font: ("Noto Serif SC",))[坟头草　译]
-    #v(0.2cm)
-    #text(size: 9.5pt, fill: luma(110))[据英文第二版译出，全部章节、公式、图表与索引均已保留]
-  ]
-]
+#b2cover-page()
 
 // ---------- 版权信息 ----------
 #page(header: none)[

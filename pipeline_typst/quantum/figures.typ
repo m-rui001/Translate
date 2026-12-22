@@ -252,15 +252,15 @@
   line(..pa, stroke: (thickness: 0.8pt), fill: none)
   line(..pb, stroke: (thickness: 0.8pt), fill: none)
   // 轴标签
-  content((-1.95, -0.28), [$-1$], anchor: "center", size: 6pt)
-  content((-1.48, -0.28), [$-1\/kappa$], anchor: "center", size: 6pt)
-  content((0, -0.28), [$0$], anchor: "center", size: 6pt)
-  content((1.48, -0.28), [$1\/kappa$], anchor: "center", size: 6pt)
-  content((1.95, -0.28), [$1$], anchor: "center", size: 6pt)
-  content((-0.24, -1.68), [$-kappa$], anchor: "east", size: 6pt)
-  content((-0.24, -0.62), [$-1$], anchor: "east", size: 6pt)
-  content((-0.24, 0.62), [$1$], anchor: "east", size: 6pt)
-  content((-0.24, 1.68), [$kappa$], anchor: "east", size: 6pt)
+  content((-1.95, -0.28), anchor: "center", text(size: 6pt, {[$-1$]}))
+  content((-1.48, -0.28), anchor: "center", text(size: 6pt, {[$-1\/kappa$]}))
+  content((0, -0.28), anchor: "center", text(size: 6pt, {[$0$]}))
+  content((1.48, -0.28), anchor: "center", text(size: 6pt, {[$1\/kappa$]}))
+  content((1.95, -0.28), anchor: "center", text(size: 6pt, {[$1$]}))
+  content((-0.24, -1.68), anchor: "east", text(size: 6pt, {[$-kappa$]}))
+  content((-0.24, -0.62), anchor: "east", text(size: 6pt, {[$-1$]}))
+  content((-0.24, 0.62), anchor: "east", text(size: 6pt, {[$1$]}))
+  content((-0.24, 1.68), anchor: "east", text(size: 6pt, {[$kappa$]}))
 })
 
 // ---------- 图 16.1：Alice 与 Bob 求解通信复杂度问题 ----------
@@ -269,42 +269,42 @@
   let rx = 1.35
   circle((-rx, ry), radius: 0.52, fill: white, stroke: (thickness: 0.7pt))
   circle((rx, ry), radius: 0.52, fill: white, stroke: (thickness: 0.7pt))
-  content((-rx, ry), [Alice], anchor: "center", size: 8pt)
-  content((rx, ry), [Bob], anchor: "center", size: 8pt)
+  content((-rx, ry), anchor: "center", text(size: 8pt, {[Alice]}))
+  content((rx, ry), anchor: "center", text(size: 8pt, {[Bob]}))
   // 输入与输出箭头
-  content((-rx, ry + 1.05), [$x in {0,1}^n$], anchor: "center", size: 7pt)
-  content((rx, ry + 1.05), [$y in {0,1}^n$], anchor: "center", size: 7pt)
+  content((-rx, ry + 1.05), anchor: "center", text(size: 7pt, {[$x in {0,1}^n$]}))
+  content((rx, ry + 1.05), anchor: "center", text(size: 7pt, {[$y in {0,1}^n$]}))
   line((-rx, ry + 0.88), (-rx, ry + 0.55), mark: (end: ">"))
   line((rx, ry + 0.88), (rx, ry + 0.55), mark: (end: ">"))
   line((-rx, ry - 0.55), (-rx, ry - 0.95), mark: (end: ">"))
   line((rx, ry - 0.55), (rx, ry - 0.95), mark: (end: ">"))
-  content((-rx, ry - 1.22), [$a$], anchor: "center", size: 8pt)
-  content((rx, ry - 1.22), [$f(x,y)$], anchor: "center", size: 8pt)
+  content((-rx, ry - 1.22), anchor: "center", text(size: 8pt, {[$a$]}))
+  content((rx, ry - 1.22), anchor: "center", text(size: 8pt, {[$f(x,y)$]}))
   // 双方之间的通信箭头
   line((-rx + 0.62, ry + 0.22), (rx - 0.62, ry + 0.22), mark: (end: ">"), stroke: (thickness: 0.65pt))
   line((rx - 0.62, ry), (-rx + 0.62, ry), mark: (end: ">"), stroke: (thickness: 0.65pt))
   line((-rx + 0.62, ry - 0.22), (rx - 0.62, ry - 0.22), mark: (end: ">"), stroke: (thickness: 0.65pt))
-  content((0, ry - 0.62), [通信], anchor: "center", size: 6.5pt)
+  content((0, ry - 0.62), anchor: "center", text(size: 6.5pt, {[通信]}))
 })
 
 // ---------- 图 16.2：量子指纹协议 ----------
 #let fig-fingerprint() = canvas(length: 1cm, {
   // 两个参与者框
   rect((-2.35, 1.55), (-0.85, 2.15), fill: white, stroke: (thickness: 0.7pt))
-  content((-1.6, 1.85), [Alice: $x$], anchor: "center", size: 8pt)
+  content((-1.6, 1.85), anchor: "center", text(size: 8pt, {[Alice: $x$]}))
   rect((0.85, 1.55), (2.35, 2.15), fill: white, stroke: (thickness: 0.7pt))
-  content((1.6, 1.85), [Bob: $y$], anchor: "center", size: 8pt)
+  content((1.6, 1.85), anchor: "center", text(size: 8pt, {[Bob: $y$]}))
   // 裁判
   rect((-1.15, -0.35), (1.15, 0.35), fill: white, stroke: (thickness: 0.7pt))
-  content((0, 0), [裁判], anchor: "center", size: 9pt)
+  content((0, 0), anchor: "center", text(size: 9pt, {[裁判]}))
   // 向裁判发送量子指纹
   line((-1.6, 1.52), (-0.55, 0.38), mark: (end: ">"), stroke: (thickness: 0.65pt))
   line((1.6, 1.52), (0.55, 0.38), mark: (end: ">"), stroke: (thickness: 0.65pt))
-  content((-1.45, 0.95), [$|phi_x⟩$], anchor: "east", size: 8pt)
-  content((1.45, 0.95), [$|phi_y⟩$], anchor: "west", size: 8pt)
+  content((-1.45, 0.95), anchor: "east", text(size: 8pt, {[$|phi_x⟩$]}))
+  content((1.45, 0.95), anchor: "west", text(size: 8pt, {[$|phi_y⟩$]}))
   // 裁判输出
   line((0, -0.38), (0, -0.95), mark: (end: ">"), stroke: (thickness: 0.65pt))
-  content((0, -1.22), [$x =? y$], anchor: "center", size: 8pt)
+  content((0, -1.22), anchor: "center", text(size: 8pt, {[$x =? y$]}))
 })
 
 // ---------- 图 16.3：SWAP 测试电路 ----------
@@ -317,7 +317,7 @@
   gate-box(0.55, 2.55, 0.55, 0.5, [$H$], size: 8.5pt)
   // 受控 SWAP
   rect((2.55, 0.72), (3.35, 1.98), fill: white, stroke: (thickness: 0.7pt))
-  content((2.95, 1.35), [SWAP], anchor: "center", size: 7pt)
+  content((2.95, 1.35), anchor: "center", text(size: 7pt, {[SWAP]}))
   cdot(2.95, 2.55)
   line((2.95, 2.55), (2.95, 1.98), stroke: (thickness: 0.65pt))
   gate-box(4.15, 2.55, 0.55, 0.5, [$H$], size: 8.5pt)
@@ -330,18 +330,18 @@
   let rx = 1.35
   circle((-rx, ry), radius: 0.52, fill: white, stroke: (thickness: 0.7pt))
   circle((rx, ry), radius: 0.52, fill: white, stroke: (thickness: 0.7pt))
-  content((-rx, ry), [Alice], anchor: "center", size: 8pt)
-  content((rx, ry), [Bob], anchor: "center", size: 8pt)
-  content((-rx, ry + 1.28), [$x$], anchor: "center", size: 9pt)
-  content((rx, ry + 1.28), [$y$], anchor: "center", size: 9pt)
+  content((-rx, ry), anchor: "center", text(size: 8pt, {[Alice]}))
+  content((rx, ry), anchor: "center", text(size: 8pt, {[Bob]}))
+  content((-rx, ry + 1.28), anchor: "center", text(size: 9pt, {[$x$]}))
+  content((rx, ry + 1.28), anchor: "center", text(size: 9pt, {[$y$]}))
   line((-rx, ry + 0.88), (-rx, ry + 0.55), mark: (end: ">"))
   line((rx, ry + 0.88), (rx, ry + 0.55), mark: (end: ">"))
   line((-rx, ry - 0.55), (-rx, ry - 0.95), mark: (end: ">"))
   line((rx, ry - 0.55), (rx, ry - 0.95), mark: (end: ">"))
-  content((-rx, ry - 1.22), [$a$], anchor: "center", size: 9pt)
-  content((rx, ry - 1.22), [$b$], anchor: "center", size: 9pt)
-  content((-2.75, ry + 1.28), [输入：], anchor: "east", size: 7pt)
-  content((-2.75, ry - 1.22), [输出：], anchor: "east", size: 7pt)
+  content((-rx, ry - 1.22), anchor: "center", text(size: 9pt, {[$a$]}))
+  content((rx, ry - 1.22), anchor: "center", text(size: 9pt, {[$b$]}))
+  content((-2.75, ry + 1.28), anchor: "east", text(size: 7pt, {[输入：]}))
+  content((-2.75, ry - 1.22), anchor: "east", text(size: 7pt, {[输出：]}))
 })
 
 // ---------- 图 18.1：BB84 中的四个状态 ----------
@@ -352,10 +352,10 @@
   // ±45° 对角向量
   line((0, 0), (1.18, 1.18), mark: (end: ">"), stroke: (thickness: 0.75pt))
   line((0, 0), (1.18, -1.18), mark: (end: ">"), stroke: (thickness: 0.75pt))
-  content((0.03, 1.83), [$|1⟩$], anchor: "center", size: 8pt)
-  content((1.82, 0), [$|0⟩$], anchor: "west", size: 8pt)
-  content((1.40, 1.40), [$|+⟩$], anchor: "west", size: 8pt)
-  content((1.40, -1.40), [$|-⟩$], anchor: "west", size: 8pt)
+  content((0.03, 1.83), anchor: "center", text(size: 8pt, {[$|1⟩$]}))
+  content((1.82, 0), anchor: "west", text(size: 8pt, {[$|0⟩$]}))
+  content((1.40, 1.40), anchor: "west", text(size: 8pt, {[$|+⟩$]}))
+  content((1.40, -1.40), anchor: "west", text(size: 8pt, {[$|-⟩$]}))
 })
 
 // ---------- 图 20.1：Hadamard 对 4 个单比特 Pauli 的共轭映射 ----------

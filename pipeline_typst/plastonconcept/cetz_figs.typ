@@ -23,18 +23,18 @@
   // 陶瓷（高强、低延性，左上蓝色竖带）
   set-style(stroke: (paint: rgb("#6f86c9"), thickness: 4pt))
   line((0.62, 3.4), (0.62, 4.95))
-  content((1.21, 4.78), [高强度陶瓷], size: 8pt)
+  content((1.21, 4.78), text(size: 8pt, {[高强度陶瓷]}))
   // 各材料类别标注
   set-style(fill: ink)
-  content((1.05, 3.55), [马氏体钢], size: 8pt, anchor: "west")
-  content((2.15, 2.55), [钛合金], size: 8pt)
-  content((3.75, 2.05), [高强钢], size: 8pt)
-  content((3.9, 1.05), [铝合金], size: 8pt)
-  content((5.7, 0.78), [超低碳钢], size: 8pt)
-  content((7.1, 0.42), [聚合物], size: 8pt)
+  content((1.05, 3.55), anchor: "west", text(size: 8pt, {[马氏体钢]}))
+  content((2.15, 2.55), text(size: 8pt, {[钛合金]}))
+  content((3.75, 2.05), text(size: 8pt, {[高强钢]}))
+  content((3.9, 1.05), text(size: 8pt, {[铝合金]}))
+  content((5.7, 0.78), text(size: 8pt, {[超低碳钢]}))
+  content((7.1, 0.42), text(size: 8pt, {[聚合物]}))
   // 终极结构材料目标区
   circle((6.45, 4.05), radius: 0.95, fill: rgb("#e21b2d"), stroke: none)
-  content((6.45, 4.05), [终极\ 结构材料], fill: white, size: 9pt)
+  content((6.45, 4.05), text(size: 9pt, fill: white, {[终极\ 结构材料]}))
   // 从香蕉曲线指向目标区的箭头
   set-style(stroke: (paint: rgb("#ec6f84"), thickness: 5pt), fill: none)
   line((4.75, 2.55), (5.75, 3.55), mark: (end: (symbol: ">", fill: rgb("#ec6f84"))))
@@ -72,7 +72,7 @@
   }
   // 失稳点包络线（下降曲线）
   bezier((0.85, 3.55), (1.55, 3.15), (2.25, 2.55), (3.05, 1.45), stroke: (paint: ink, thickness: 1.15pt))
-  content((3.30, 4.12), [晶粒细化：屈服强度提高], size: 8pt)
+  content((3.30, 4.12), text(size: 8pt, {[晶粒细化：屈服强度提高]}))
   line((2.9, 3.4), (2.25, 2.5), stroke: (paint: accent, thickness: 0.7pt), mark: (end: (symbol: ">", fill: accent)))
 })
 
@@ -86,7 +86,7 @@
   let titles = ([弹性变形], [塑变子形核], [塑变子运动])
   for i in range(3) {
     let x0 = xs.at(i)
-    content((x0 + 1.15, 3.65), titles.at(i), size: 8pt)
+    content((x0 + 1.15, 3.65), text(size: 8pt, {titles.at(i)}))
     // 晶格点阵（5 列 × 5 行）
     for r in range(5) {
       for c in range(5) {
@@ -108,27 +108,27 @@
       for (dx, dy) in ((0.0, 0.0), (0.16, 0.1), (-0.14, 0.12), (0.05, -0.16), (-0.12, -0.12)) {
         circle((x0 + 1.10 + dx, 1.52 + dy), radius: 0.05, fill: rgb("#d83c3c"), stroke: none)
       }
-      content((x0 + 0.95, 0.62), [原子协同\ 激发], size: 7pt)
+      content((x0 + 0.95, 0.62), text(size: 7pt, {[原子协同\ 激发]}))
     }
     if i == 2 {
       // 形变前沿与运动方向
       line((x0 + 1.62, 0.30), (x0 + 1.62, 2.75), stroke: (paint: accent, thickness: 1.1pt, dash: (array: (3pt, 2pt))))
-      content((x0 + 1.68, 2.95), [形变前沿], size: 7pt)
+      content((x0 + 1.68, 2.95), text(size: 7pt, {[形变前沿]}))
       line((x0 + 2.15, 2.55), (x0 + 2.85, 1.95), stroke: (paint: rgb("#2f78c4"), thickness: 4pt), mark: (end: (symbol: ">", fill: rgb("#2f78c4"))))
     }
   }
   // 小图注 (a)
-  content((0.25, -0.25), [(a)], size: 8pt)
+  content((0.25, -0.25), text(size: 8pt, {[(a)]}))
   // (b) 单晶
   rect((0.25, -2.45), (1.25, -0.75), fill: luma(227), stroke: 0.6pt + luma(120))
   line((0.75, -1.60), (1.25, -1.60), stroke: (paint: luma(90), thickness: 0.5pt, dash: (array: (2pt, 2pt))))
-  content((0.38, -1.72), [形核], size: 7pt)
-  content((1.02, -1.42), [生长], size: 7pt)
+  content((0.38, -1.72), text(size: 7pt, {[形核]}))
+  content((1.02, -1.42), text(size: 7pt, {[生长]}))
   circle((0.75, -1.90), radius: 0.09, fill: rgb("#d83c3c"), stroke: none)
   line((0.75, -2.80), (0.75, -2.58), stroke: (paint: ink, thickness: 0.7pt), mark: (end: (symbol: ">", fill: ink)))
   line((0.75, -0.62), (0.75, -0.40), stroke: (paint: ink, thickness: 0.7pt), mark: (end: (symbol: ">", fill: ink)))
-  content((0.72, -3.02), [单晶], size: 8pt)
-  content((0.25, -0.55), [(b)], size: 8pt)
+  content((0.72, -3.02), text(size: 8pt, {[单晶]}))
+  content((0.25, -0.55), text(size: 8pt, {[(b)]}))
   // (c) 多晶
   let cx = 2.55; let cy = -1.75
   let pts = ((0.0, 0.65), (0.62, 0.32), (0.62, -0.32), (0.0, -0.65), (-0.62, -0.32), (-0.62, 0.32))
@@ -140,12 +140,12 @@
   }
   circle((cx, cy), radius: 0.62, fill: luma(232), stroke: 0.7pt + luma(90))
   line((cx - 0.55, cy + 0.18), (cx + 0.05, cy + 0.02), stroke: (paint: rgb("#d83c3c"), thickness: 2.2pt))
-  content((cx + 0.05, cy + 0.52), [形变带], size: 7pt)
+  content((cx + 0.05, cy + 0.52), text(size: 7pt, {[形变带]}))
   line((cx - 0.05, cy + 0.06), (cx + 0.15, cy + 0.02), stroke: (paint: ink, thickness: 0.6pt), mark: (end: (symbol: ">", fill: ink)))
   line((cx, cy - 1.05), (cx, cy - 0.84), stroke: (paint: ink, thickness: 0.7pt), mark: (end: (symbol: ">", fill: ink)))
   line((cx, cy + 0.84), (cx, cy + 1.05), stroke: (paint: ink, thickness: 0.7pt), mark: (end: (symbol: ">", fill: ink)))
-  content((cx - 0.35, cy - 1.35), [多晶], size: 8pt)
-  content((1.85, -0.55), [(c)], size: 8pt)
+  content((cx - 0.35, cy - 1.35), text(size: 8pt, {[多晶]}))
+  content((1.85, -0.55), text(size: 8pt, {[(c)]}))
 })
 
 // ---------- 图 6.6：不同类型的塑变子示意 ----------
@@ -154,8 +154,8 @@
   import draw: *
   let panel(x0, y0, title, sub) = {
     rect((x0, y0), (x0 + 3.0, y0 + 1.55), fill: rgb("#9fe0a8"), stroke: none)
-    content((x0 + 0.05, y0 + 1.72), title, size: 8pt, anchor: "west")
-    if sub != none { content((x0 + 2.45, y0 + 1.72), sub, size: 7pt) }
+    content((x0 + 0.05, y0 + 1.72), anchor: "west", text(size: 8pt, {title}))
+    if sub != none { content((x0 + 2.45, y0 + 1.72), text(size: 7pt, {sub})) }
   }
   // (a) 简单位错
   panel(0, 2.6, [(a) 简单位错], none)
@@ -183,7 +183,7 @@
   line((3.55, 3.38), (6.05, 3.38), stroke: (paint: luma(40), thickness: 0.8pt, dash: (array: (3pt, 2pt))))
   // 剪切方向箭头
   line((5.85, 4.02), (6.12, 4.02), stroke: (paint: rgb("#c02020"), thickness: 0.8pt), mark: (end: (symbol: ">", fill: rgb("#c02020"))))
-  content((5.72, 4.32), [孪晶], size: 7pt)
+  content((5.72, 4.32), text(size: 7pt, {[孪晶]}))
   // (c) 同步剪切位错
   panel(0, 0.45, [(c) 同步剪切位错], none)
   line((0.15, 1.22), (2.85, 1.22), stroke: 0.8pt + ink)
@@ -198,7 +198,7 @@
   // (d) 带状位错
   panel(3.35, 0.45, [(d) 带状位错], none)
   rect((4.35, 0.65), (5.35, 1.65), fill: rgb("#a8d8ea"), stroke: none)
-  content((4.85, 1.15), [shuffling], size: 8pt)
+  content((4.85, 1.15), text(size: 8pt, {[shuffling]}))
   for yy in (1.62, 1.12) {
     line((5.65, yy), (5.65, yy + 0.25), stroke: 1.1pt + ink)
     line((5.65, yy), (5.65, yy - 0.20), stroke: 1.1pt + ink)

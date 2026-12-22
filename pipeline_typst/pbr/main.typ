@@ -1,3 +1,4 @@
+#import "./coverkit.typ": cover-page-kit
 // 基于物理的渲染：从理论到实现（第 4 版）中文译本
 #import "cetz_figs.typ": *
 #set document(title: "基于物理的渲染：从理论到实现（第 4 版）", author: "Matt Pharr, Wenzel Jakob, Greg Humphreys / 坟头草 译")
@@ -21,25 +22,21 @@
 #set table(stroke: 0.4pt + luma(180))
 
 
-#page(margin: 2cm, numbering: none, footer: none)[
-  #set align(center)
-  #v(2.4cm)
-  #text(size: 29pt, weight: "bold", font: "Noto Sans SC")[基于物理的渲染]
-  #v(0.5cm)
-  #text(size: 17pt, font: "Noto Sans SC")[从理论到实现]
-  #v(0.35cm)
-  #text(size: 13pt)[第 4 版]
-  #v(2.2cm)
-  #text(size: 13pt)[Matt Pharr　Wenzel Jakob　Greg Humphreys　著]
-  #v(0.7cm)
-  #text(size: 13pt)[坟头草　译]
-  #v(2.4cm)
-  #text(size: 9pt)[原书：Physically Based Rendering: From Theory to Implementation, Fourth Edition (2023)]
-  #v(0.25cm)
-  #text(size: 8.5pt)[原文 © 2023 Matt Pharr, Wenzel Jakob, Greg Humphreys，依 CC BY-NC-ND 4.0 许可发布。]
-  #v(0.25cm)
-  #text(size: 8.5pt)[中文译本仅供非商业学习使用。]
-]
+#cover-page-kit((
+  layout: "dark", motif: "prism", seed: 4,
+  bg: rgb("#1a1d21"), deep: rgb("#1a1d21"), panel: rgb("#24282d"), ink: rgb("#f5f1ea"), subink: rgb("#a9b3bf"), accent: rgb("#e88b3a"), accent2: rgb("#9fb3c8"), m1: rgb("#c9d3de"), m2: rgb("#e88b3a"), m3: rgb("#24282d"),
+  size: 44pt,
+  subsize: 18pt,
+  series: "MIT PRESS · FOURTH EDITION",
+  title: ("基于物理的渲染",),
+  zhsub: "从理论到实现（第 4 版）",
+  orig: "Physically Based Rendering: From Theory to Implementation, Fourth Edition",
+  tags: "计算机图形学 · 渲染 · 光线追踪 · 蒙特卡洛",
+  authors: "Matt Pharr　Wenzel Jakob　Greg Humphreys　著",
+  authors_orig: "MIT Press · 2023",
+  pub: "MIT Press　·　2023",
+  foot: "中文全译本",
+))
 
 #set page(numbering: "i", footer: context align(center)[#text(size: 8pt)[#counter(page).display()]])
 #outline(title: [目录], depth: 3)

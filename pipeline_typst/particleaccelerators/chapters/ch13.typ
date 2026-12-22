@@ -35,10 +35,10 @@
 磁谱仪是色散光学系统，它们根据粒子的 q/A 比来分离粒子。粒子轨迹偏转差异导致分离
 
 #eqn("13.1", $
-alpha = q / p integral_(upright("cal")(L)) B_y ( s ) d s
+alpha = q / p integral_(cal(L)) B_y ( s ) d s
 $)
 
-穿过磁性组件的路径 $upright("cal")(L)$。
+穿过磁性组件的路径 $cal(L)$。
 
 谱仪通常是成像系统，由引导场和聚焦场组成，设计用于在物体的焦面上提供图像，该物体是束流-目标相互作用体积。该成像过程中的“射线”是感兴趣粒子的轨迹。
 
@@ -111,6 +111,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [在偶极子末端匀场，或者在更大范围内，],
@@ -128,6 +129,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [如果谱仪包括四极透镜：对于四极透镜中大约恒定偏移 x 的轨迹，$Delta (integral B_y ( s ) thin d l) approx Delta B_y thin integral d l approx G x thin L$；],
@@ -142,6 +144,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [塑造间隙，在场校正中引入六极杆和高阶项，产生$B_y = B_0 (1 - n x / R + frac(n ( n - 1 ), 2) x^2 / R^2 + dots.h.c)$；],
@@ -368,6 +371,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [在ZGOUBI中安装HRS 90度弯曲磁铁。 BEND或者DIPOLE都可以用，无所谓。考虑边缘场（Enge 模型的系数（参见第 14.3.3 节）在表 13.3 中给出）。产生其传输矩阵。给出沿参考轨道的磁场图。],
@@ -397,6 +401,7 @@ DIPOLE\[-M\] 所需的 A1 和 A2 偶极子数据以及从 13.1 推导出来的�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [A1 和 A2 入射角 $T_E = - A C E N T + omega^(+)$，],

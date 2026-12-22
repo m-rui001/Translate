@@ -122,6 +122,7 @@ JINR 相加速器，680 MeV，$approx 3$ m 半径，质子同步回旋加速器�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [TOSCA关键字\[14\]和场映射：该方法在练习 3.6中设计，解答3.6。可以使用表 3.16“FieldMapSectorIndex.inc”中给出的 ZGOUBI 输入数据文件，该文件采用带有索引的 180$""^compose$ 扇形偶极子的场映射；],
@@ -153,6 +154,7 @@ JINR 相加速器，680 MeV，$approx 3$ m 半径，质子同步回旋加速器�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [PARTICUL\[PROTON\]是必要的，因为使用CAVITE：它允许将能量变化转化为刚性变化（ZGOUBI利用刚性推动颗粒），],
@@ -179,6 +181,7 @@ JINR 相加速器，680 MeV，$approx 3$ m 半径，质子同步回旋加速器�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [练习 10.1中设计了径向FFAG晶格，解见10.1；],

@@ -15,7 +15,7 @@
     let ink = luma(35)
     let bc(x, y, w, h, t, fill: white, sz: 7.4pt) = draw.content((x, y),
       box(width: w * 1cm, height: h * 1cm, align(center + horizon, text(size: sz, fill: ink, t))),
-      anchor: "center", fill: fill, stroke: 0.8pt + c-main-d, radius: 2pt, padding: 4pt)
+      anchor: "center", frame: "rect", fill: fill, stroke: 0.8pt + c-main-d, padding: 4pt)
     // 顶部两大模块
     bc(-3.6, 2.2, 6.0, 3.2, [*无过错补偿*\\ 申请（脑瘫报告）→ 审查 → 支付\\ 不论是否存在过失均予审查], fill: c-soft)
     bc(3.6, 2.2, 6.0, 3.2, [*调查／预防*\\ 分娩机构：病历、出生记录、实验室数据等\\ 家庭：提出问题\\ 形成报告（20—30 页）], fill: c-soft)
@@ -49,7 +49,7 @@
     let ink = luma(35)
     let bc(x, y, w, h, t, fill: white, sz: 7.4pt) = draw.content((x, y),
       box(width: w * 1cm, height: h * 1cm, align(center + horizon, text(size: sz, fill: ink, t))),
-      anchor: "center", fill: fill, stroke: 0.8pt + c-main-d, radius: 2pt, padding: 4pt)
+      anchor: "center", frame: "rect", fill: fill, stroke: 0.8pt + c-main-d, padding: 4pt)
     let ar(x1, y1, x2, y2, col: c-main-d) = draw.line((x1, y1), (x2, y2), stroke: 1.15pt + col, mark: (end: "stealth", scale: 0.55, fill: col))
     // 四个主体
     bc(-5.0, 0, 2.6, 1.7, [公共\\ 保险支付方], fill: c-soft)
@@ -121,7 +121,7 @@ JQ 已配备七个小组委员会作为工作组制作调查报告。每个小�
     let ink = luma(35)
     let bc(x, y, w, h, t, fill: white, sz: 7.2pt) = draw.content((x, y),
       box(width: w * 1cm, height: h * 1cm, align(center + horizon, text(size: sz, fill: ink, t))),
-      anchor: "center", fill: fill, stroke: 0.8pt + c-main-d, radius: 2pt, padding: 4pt)
+      anchor: "center", frame: "rect", fill: fill, stroke: 0.8pt + c-main-d, padding: 4pt)
     let ar(x1, y1, x2, y2) = draw.line((x1, y1), (x2, y2), stroke: 1.0pt + c-main-d, mark: (end: "stealth", scale: 0.5, fill: c-main-d))
     // 左侧输入
     bc(-5.2, 2.0, 3.2, 2.2, [分娩机构\\ 病历、实验室数据等\\ 机构资源数据], fill: c-soft)
@@ -207,7 +207,7 @@ JOCS-CP 根据 LDP 框架启动调查程序，前提是调查报告将被分娩�
     let ink = luma(35)
     let bc(x, y, w, h, t, fill: white, sz: 7.2pt) = draw.content((x, y),
       box(width: w * 1cm, height: h * 1cm, align(center + horizon, text(size: sz, fill: ink, t))),
-      anchor: "center", fill: fill, stroke: 0.8pt + c-main-d, radius: 2pt, padding: 4pt)
+      anchor: "center", frame: "rect", fill: fill, stroke: 0.8pt + c-main-d, padding: 4pt)
     let ar(x1, y1, x2, y2) = draw.line((x1, y1), (x2, y2), stroke: 1.1pt + c-main-d, mark: (end: "stealth", scale: 0.55, fill: c-main-d))
     bc(-4.0, 1.7, 5.6, 2.8, [*调查委员会*\\ 个案报告\\ 原因 / 评价 / 预防措施], fill: c-soft)
     bc(4.0, 1.7, 5.6, 2.8, [*预防委员会*\\ 汇总个案报告\\ 汇总分析 / 主题分析 / 预防措施建议], fill: c-accent-l)

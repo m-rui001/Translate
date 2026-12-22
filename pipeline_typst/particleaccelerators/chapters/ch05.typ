@@ -95,6 +95,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [动量电子，其动量满足$p = e B R$，绕半径为R的参考轨道进行贝塔振荡；],
@@ -121,6 +122,7 @@ SR 的详细理论及其属性可以在\[20\]中找到。同步加速器辐射�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [发射$k gt.eq 0$光子，其遵循泊松分布，在轨迹弧$Delta theta$上辐射的平均光子数。在这个表达式中，$r_0 = e^2 / thin 4 pi epsilon_0 m_0 c^2$是电子的经典半径（$r_0 = 2.818 dot.op 10^(- 15)$ m），e是它的电荷，$m_0 c^2$是它的静止能量，$epsilon_0 = 1 thin / thin 36 pi times 10^9$，$ℏ = h / 2 pi$，其中h是普朗克常数；],
@@ -138,7 +140,7 @@ Lambda = < k > = < k^2 > = frac(5 e r_0, 2 ℏ sqrt(3)) B rho Delta theta
 $)
 
 #eqn("5.9", $
-upright("cal")(P) ( epsilon.alt / epsilon.alt_c ) = frac(3, 5 pi) integral_0^(epsilon.alt / epsilon.alt_c) frac(d epsilon.alt, epsilon.alt_c) integral_(epsilon.alt / epsilon.alt_c)^oo K_(5 / 3) ( x ) d x
+cal(P) ( epsilon.alt / epsilon.alt_c ) = frac(3, 5 pi) integral_0^(epsilon.alt / epsilon.alt_c) frac(d epsilon.alt, epsilon.alt_c) integral_(epsilon.alt / epsilon.alt_c)^oo K_(5 / 3) ( x ) d x
 $)
 
 #eqn("5.10", $
@@ -166,10 +168,10 @@ $)
 转一圈（式（5.12）中的$Delta theta = 2 pi$，能量损失写为
 
 #eqn("5.14", $
-U_s med_(upright([ M e V / t u r n ])) = upright("cal")(C)_gamma frac(E_s^4 med_(upright([ G e V ])), rho_(upright([ m ]))) thin #h(2em) upright("cal")(C)_gamma = frac(4 pi, 3) frac(r_0, ( m_0 c^2 / e )^3)
+U_s med_(upright([ M e V / t u r n ])) = cal(C)_gamma frac(E_s^4 med_(upright([ G e V ])), rho_(upright([ m ]))) thin #h(2em) cal(C)_gamma = frac(4 pi, 3) frac(r_0, ( m_0 c^2 / e )^3)
 $)
 
-对于电子，$upright("cal")(C)_gamma = 8.85852 thin times 10^(- 5) thin upright("m/GeV")^3$。
+对于电子，$cal(C)_gamma = 8.85852 thin times 10^(- 5) thin upright("m/GeV")^3$。
 
 #heading(level: 2, outlined: true, bookmarked: true)[5.3　练习]
 
@@ -275,7 +277,7 @@ $bullet$ 检查闭合轨道和步长的影响。
 
 #codefig("figures/fig_5_4.jpg", width: 90%)
 
-这些结果证实了闭合轨道的稳定性，并得出预期距离 $N times upright("cal")(C) = 3.25656 times 10^6 times 2 pi R = 24.9632 times 10^6$ m，以及飞行时间 $N times upright("cal")(C) / c = 0.0833$ s。
+这些结果证实了闭合轨道的稳定性，并得出预期距离 $N times cal(C) = 3.25656 times 10^6 times 2 pi R = 24.9632 times 10^6$ m，以及飞行时间 $N times cal(C) / c = 0.0833$ s。
 
 #fig("5.4", [电子感应加速器中动能与转动的关系，在 3256566 圈内从 0.135 MeV 到 320 MeV。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[39,20\] 对于 E 与回合； 7 绘制], "figures/fig_5_5.jpg", width: 86%)
 
@@ -351,6 +353,7 @@ SRPRNT 提供根据蒙特卡洛 SR 逐步计算得出的统计数据。结果如
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [每个粒子每次通过的平均能量损失：0.7252923 keV，理论值为 0.7148976 keV（式（5.14）；],

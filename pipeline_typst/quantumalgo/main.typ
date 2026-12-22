@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // ============================================================
 //  《量子算法讲义》中文译本 —— 主文件
 //  Andrew M. Childs, Lecture Notes on Quantum Algorithms (2025-04-17)
@@ -9,46 +10,19 @@
 
 #show: book
 
-// ---------- 封面 ----------
-#set page(header: none, numbering: none, margin: 0pt)
-#block(width: 100%, height: 297mm, fill: rgb("#f4f7fb"), {
-  place(top + left, dx: 18mm, dy: 22mm, canvas({
-    import "@preview/cetz:0.5.3": canvas, draw
-    import draw: *
-    set-style(stroke: (paint: rgb("#1a3c6e").lighten(55%), thickness: 0.6pt))
-    // 抽象的量子算法线路：几条导线、Hadamard 门与受控相位门
-    for i in range(0, 5) {
-      line((0, i * 0.9), (13, i * 0.9))
-    }
-    set-style(stroke: (paint: rgb("#1a3c6e").lighten(35%), thickness: 0.8pt), fill: white)
-    rect((2.2, 2.55), (3.2, 3.15))
-    rect((5.4, 0.75), (6.4, 1.35))
-    rect((5.4, 2.55), (6.4, 3.15))
-    circle((8.4, 2.85), radius: 0.12, fill: rgb("#1a3c6e").lighten(35%), stroke: none)
-    line((8.4, 2.85), (8.4, 0.9))
-    circle((8.4, 0.9), radius: 0.26, fill: white)
-    line((8.14, 0.9), (8.66, 0.9))
-    line((8.4, 0.64), (8.4, 1.16))
-  }))
-  pad(left: 22mm, right: 20mm, top: 86mm, bottom: 10mm)[
-    #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 11pt, tracking: 0.25em, fill: rgb("#2f6497"))[理论计算机科学 · 讲义译本]
-    #v(9mm)
-    #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 48pt, weight: "bold", fill: rgb("#16324f"))[量子算法讲义]
-    #v(6mm)
-    #block(width: 38mm, height: 0.9pt, fill: rgb("#b07a2a"))
-    #v(7mm)
-    #block(width: 130mm)[
-      #set par(leading: 0.85em, first-line-indent: 0pt)
-      #text(font: ("Times New Roman", "Noto Serif SC", "SimSun"), size: 15pt, fill: luma(55))[Lecture Notes on Quantum Algorithms]
-    ]
-    #v(1fr)
-    #text(size: 13pt, fill: luma(35))[Andrew M. Childs　著]
-    #v(2mm)
-    #text(size: 10pt, fill: luma(60))[University of Maryland]
-    #v(8mm)
-    #text(size: 12pt, fill: luma(40))[坟头草　译]
-  ]
-})
+#cover-page-kit((
+  layout: "split", motif: "circuit", seed: 2,
+  bg: rgb("#f4f1e8"), deep: rgb("#152b45"), ink: rgb("#f8f4e8"), subink: rgb("#6c6b63"), accent: rgb("#ddb060"), accent2: rgb("#ecd09c"), accent_ink: rgb("#9a6a22"), bodyink: rgb("#16283c"), m1: rgb("#1e3c5e"), m2: rgb("#b57b2e"), m3: rgb("#f4f1e8"),
+  size: 44pt,
+  series: "LECTURE NOTES · QUANTUM ALGORITHMS",
+  title: ("量子算法讲义",),
+  orig: "Lecture Notes on Quantum Algorithms",
+  tags: "量子算法 · 量子查询 · 量子模拟",
+  authors: "Andrew M. Childs　著",
+  authors_orig: "University of Maryland · 2025",
+  pub: "2025",
+  foot: "中文全译本",
+))
 
 // ---------- 扉页 ----------
 #pagebreak()

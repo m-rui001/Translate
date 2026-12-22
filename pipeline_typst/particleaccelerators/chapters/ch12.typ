@@ -14,6 +14,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [加速器之间的束流传输，],
@@ -50,6 +51,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(i)], [非线性透镜OH（分别为OV），用于横向水平（分别为垂直）粒子密度分布的均匀化；],
@@ -148,6 +150,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [首先，计算式（12.2）的根$y'_l_i (y = Y_(2 n + 1) ( s ))$（在$2 n + 1 = 3$情况下进行分析，如果$2 n + 1 gt.eq 5$则进行数值计算），],
@@ -432,6 +435,7 @@ SR 及其在这些束流线型系统中的模拟已在前面的章节中讨论�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [45 GeV 电子束诊断和 SR 干扰，1990 年代在 LEP，来自一系列四个短偶极子，第 9.2.6 节 和文献 \[20–22\]],
@@ -572,6 +576,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [对于 BH，在 1 号（最右边）、6 号和 20 号（最左边）的位置，],
@@ -870,6 +875,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [在线下游端（目标）：束流发散为零，横向尺寸为几毫米到厘米（图 12.25）。四个四极透镜 QPL3-0 经过调谐以调整四个变量：$alpha_(Y thin Z) thin beta_(Y thin Z)$。最后一个 3 m 长的部分 SD1LB-SD1LA 包括两个扫描偶极子：水平 (BH) 和垂直 (BV)。],
@@ -920,6 +926,7 @@ ZGOUBI 工具箱中的 gnuplot 脚本文件 gnuplot\_OPTICS.gnu \[31\]，可用�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [参考轨道的值，根据该值计算传输系数和所得光学函数，],
@@ -937,7 +944,7 @@ ZGOUBI 工具箱中的 gnuplot 脚本文件 gnuplot\_OPTICS.gnu \[31\]，可用�
 
 输入模拟文件与第一种方法相同，表12.7。设置 OPTIONS\[.plt, IL $=$ 2\]，取消注释（如果有注释）拆分命令 DRIFT\[split, IL $=$ 2\] 在存在的各种漂移中，这将导致逐步数据记录在 ZGOUBI.plt 中。这允许使用 ZGOUBI 工具箱 \[32\] 中的后处理工具 betaFromPlt，从 ZGOUBI.plt 中读取的逐步数据计算光学函数。 SYSTEM 下的第二个 gnuplot 脚本（表 12.7）也在 ZGOUBI 工具箱 \[32\] 中找到，它执行两个任务，首先是对 betaFromPlt 的系统调用，然后绘制结果 betaFromPlt.out 的内容。结果图如图 12.29 所示。
 
-#fig("12.29", [沿扩展线的光学功能。在 ZGOUBI.plt 中读取跨光学元件的逐步粒子坐标，它们允许计算从原点 $s_0$ 到 s 的传输矩阵 $[ T_(i j) ] ( s arrow.l s_0 )$，从而允许传输束流矩阵 $sigma ( s ) = [ T_(i j) ] ( s arrow.l s_0 ) sigma ( s_0 ) accent([ T_(i j) ], ̃) ( s arrow.l s_0 )$], "figures/fig_12_29.jpg", width: 86%)
+#fig("12.29", [沿扩展线的光学功能。在 ZGOUBI.plt 中读取跨光学元件的逐步粒子坐标，它们允许计算从原点 $s_0$ 到 s 的传输矩阵 $[ T_(i j) ] ( s arrow.l s_0 )$，从而允许传输束流矩阵 $sigma ( s ) = [ T_(i j) ] ( s arrow.l s_0 ) sigma ( s_0 ) std.math.accent([ T_(i j) ], ̃) ( s arrow.l s_0 )$], "figures/fig_12_29.jpg", width: 86%)
 
 目标处的束流矩阵
 
@@ -1238,6 +1245,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [将父π介子初始动量区间更改为$p_pi i n [ 200 thin 400 ]$ MeV/c，],

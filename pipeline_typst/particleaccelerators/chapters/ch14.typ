@@ -51,13 +51,13 @@ $)
 这是 DIPOLE 元件（1972 年代 AIMANT \[1\] 的演变）或变体：DIPOLES、DIPOLE-M。磁体内的恒定磁场线是等心圆弧。磁体参考曲线是一条特定的圆弧，参考半径为$R_0$，其磁场值为$B_0$。中平面上的场可以写成
 
 #eqn("14.3", $
-B_Z ( r thin theta ) = upright("cal")(G) ( r thin theta ) B_0 (1 + N frac(r - R_0, R_0) + N' (frac(r - R_0, R_0))^2 + N'' (frac(r - R_0, R_0))^3 + dots.h.c)
+B_Z ( r thin theta ) = cal(G) ( r thin theta ) B_0 (1 + N frac(r - R_0, R_0) + N' (frac(r - R_0, R_0))^2 + N'' (frac(r - R_0, R_0))^3 + dots.h.c)
 $)
 
-$N^(( n )) = d^n N / d Y^n$ 是场指数和导数。 $upright("cal")(G) ( r thin theta )$ 描述了场的方位角形状，从体内的稳定值到远离磁铁的零。可以写成\[5\]的形式
+$N^(( n )) = d^n N / d Y^n$ 是场指数和导数。 $cal(G) ( r thin theta )$ 描述了场的方位角形状，从体内的稳定值到远离磁铁的零。可以写成\[5\]的形式
 
 #eqn("14.4", $
-upright("cal")(G) ( r thin theta ) = G_0 thin F ( d ( r thin theta ) )
+cal(G) ( r thin theta ) = G_0 thin F ( d ( r thin theta ) )
 $)
 
 ，其中$G_0$是常数因子，F(d)是场衰减的方便模型，例如第 14.3.3 节中讨论的Enge模型。在该模型中，取 $d ( r thin theta )$ 从粒子位置 (X, Y, Z) 到磁体 EFB 的距离，$lambda ( r )$ 场衰减的 r 相关特征范围（例如，表示偶极子间隙高度 $upright("gap") ( r )$ 的径向依赖性，使得$lambda ( r ) approx upright("gap") ( r )$）。后者允许对颤振的 r 依赖性及其对垂直聚焦的影响进行建模。
@@ -92,24 +92,24 @@ $)
 这是 MULTIPOL 元素。磁体内的恒定磁场线是直线。直偶极磁体的早期实例是 AGS 主偶极子（图 9.2），它结合了转向和聚焦，并且还具有一个小的六极缺陷组件 \[7\]。直偶极子笛卡尔坐标系中的多极分量 $B_(upright("n")) ( X thin Y thin Z )$ \[n = 1（偶极子）、2（四极子）、3（六极子）、...\] 通过微分从标量势导出
 
 #eqn("14.8", $
-V_n ( X thin Y thin Z ) = ( n ! )^2 (sum_(upright(q = 0))^oo ( - 1 )^q thin frac(upright("cal")(G)^(( 2 q )) ( X ) ( Y^2 + Z^2 )^q, 4^q q ! ( n + q ) !)) (sum_(upright(m = 0))^n frac(sin (m pi / 2) Y^(n - m) Z^m, m ! ( n - m ) !))
+V_n ( X thin Y thin Z ) = ( n ! )^2 (sum_(upright(q = 0))^oo ( - 1 )^q thin frac(cal(G)^(( 2 q )) ( X ) ( Y^2 + Z^2 )^q, 4^q q ! ( n + q ) !)) (sum_(upright(m = 0))^n frac(sin (m pi / 2) Y^(n - m) Z^m, m ! ( n - m ) !))
 $)
 
-其中$upright("cal")(G)^(( 2 q )) ( X ) = d^(2 q) upright("cal")(G) ( X ) / d X^(2 q)$。以纯偶极场为例
+其中$cal(G)^(( 2 q )) ( X ) = d^(2 q) cal(G) ( X ) / d X^(2 q)$。以纯偶极场为例
 
 #eqn("14.9", $
-V_1 ( X thin Y thin Z ) = upright("cal")(G) ( X ) thin Z - frac(upright("cal")(G)'' ( X ), 8) ( Y^2 + Z^2 ) + frac(upright("cal")(G)^(( 4 )) ( X ), 512) ( Y^2 + Z^2 ) thin Z . . .
+V_1 ( X thin Y thin Z ) = cal(G) ( X ) thin Z - frac(cal(G)'' ( X ), 8) ( Y^2 + Z^2 ) + frac(cal(G)^(( 4 )) ( X ), 512) ( Y^2 + Z^2 ) thin Z . . .
 $)
 
 和
 
 #eqn("14.10", $
-& B_X ( X thin Y thin Z ) = - frac(partial V_1, partial X) = upright("cal")(G)' ( X ) thin Z - frac(upright("cal")(G)''' ( X ), 8) ( Y^2 + Z^2 ) . . .\
- & B_Y ( X thin Y thin Z ) = - frac(partial V_1, partial Y) = - frac(upright("cal")(G)'' ( X ), 4) thin Y + frac(upright("cal")(G)^(( 4 )) ( X ), 256) thin Y Z . .\
- & B_Z ( X thin Y thin Z ) = - frac(partial V_1, partial Z) = upright("cal")(G) ( X ) - frac(upright("cal")(G)'' ( X ), 4) thin Z + frac(upright("cal")(G)^(( 4 )) ( X ), 512) ( Y^2 + 3 Z^2 ) . . .
+& B_X ( X thin Y thin Z ) = - frac(partial V_1, partial X) = cal(G)' ( X ) thin Z - frac(cal(G)''' ( X ), 8) ( Y^2 + Z^2 ) . . .\
+ & B_Y ( X thin Y thin Z ) = - frac(partial V_1, partial Y) = - frac(cal(G)'' ( X ), 4) thin Y + frac(cal(G)^(( 4 )) ( X ), 256) thin Y Z . .\
+ & B_Z ( X thin Y thin Z ) = - frac(partial V_1, partial Z) = cal(G) ( X ) - frac(cal(G)'' ( X ), 4) thin Z + frac(cal(G)^(( 4 )) ( X ), 512) ( Y^2 + 3 Z^2 ) . . .
 $)
 
-纵向形状因数$upright("cal")(G) ( X )$ 考虑了磁体末端的磁场衰减，它是使用第 14.3.3 节 中讨论的Enge 模型进行建模的。
+纵向形状因数$cal(G) ( X )$ 考虑了磁体末端的磁场衰减，它是使用第 14.3.3 节 中讨论的Enge 模型进行建模的。
 
 #heading(level: 3, outlined: true, bookmarked: true)[14.3.3　边缘场、建模与重叠]
 
@@ -127,7 +127,7 @@ $)
 
 其中 d 是到场边界的距离，$lambda approx$ 间隙孔径是衰减的程度。后者通常与偶极子中的间隙孔径或多极子中的 $r_(upright(p o l e t i p)) / ( n - 1 )$ 相称（$n = 2 thin 3 thin dots.h$ 对于四极子、六极子...）。
 
-#fig("14.3", [纵向磁场形状因数$upright("cal")(G) ( X )$（标准化为 1），沿磁体参考轴获取。实线：来自式（14.11）和14.12；方形标记：测量的现场数据。 $X = 0$ 是场图框中的原点，$X_(upright("EFB")) = - 5.62$ cm 处的垂直虚线是 EFB 的位置], "figures/fig_14_2.jpg", width: 86%)
+#fig("14.3", [纵向磁场形状因数$cal(G) ( X )$（标准化为 1），沿磁体参考轴获取。实线：来自式（14.11）和14.12；方形标记：测量的现场数据。 $X = 0$ 是场图框中的原点，$X_(upright("EFB")) = - 5.62$ cm 处的垂直虚线是 EFB 的位置], "figures/fig_14_2.jpg", width: 86%)
 
 作为说明，图 14.3 显示了与 BNL AGS 主磁体 \[8, 9\] 测量的端磁场相匹配的 F(d)，使用
 
@@ -160,11 +160,11 @@ $)
 ZGOUBI 允许使用叠加技术来模拟一系列相邻磁铁中的磁场。该方法包括通过添加个体贡献来计算任意位置$( r thin theta )$的中面场，即\[5\]
 
 #eqn("14.15", $
-B_Z ( r thin theta ) = & sum_(upright(i = 1 thin N)) B_(upright("Z,i")) ( r thin theta ) = sum_(upright(i = 1 thin N)) B_(upright("Z,0,i")) thin upright("cal")(F)_i ( r thin theta ) thin upright("cal")(R)_i ( r )\
+B_Z ( r thin theta ) = & sum_(upright(i = 1 thin N)) B_(upright("Z,i")) ( r thin theta ) = sum_(upright(i = 1 thin N)) B_(upright("Z,0,i")) thin cal(F)_i ( r thin theta ) thin cal(R)_i ( r )\
 frac(partial^(k + l) bold("B")_Z ( r thin theta ), partial theta^k partial r^l) = & sum_(upright(i = 1 thin N)) frac(partial^(k + l) bold("B")_(upright("Z,i")) ( r thin theta ), partial theta^k partial r^l)
 $)
 
-与$upright("cal")(F)_i ( r thin theta )$ 和$upright("cal")(R)_i ( r )$ 对于系列中的每个偶极子独立获取（例如根据式（10.7） 和 10.15）。请注意，这样做并不意味着场叠加在现实中适用（如果磁体间隔很近，可能会发生串扰），但它似乎允许紧密地再现磁体计算代码结果。
+与$cal(F)_i ( r thin theta )$ 和$cal(R)_i ( r )$ 对于系列中的每个偶极子独立获取（例如根据式（10.7） 和 10.15）。请注意，这样做并不意味着场叠加在现实中适用（如果磁体间隔很近，可能会发生串扰），但它似乎允许紧密地再现磁体计算代码结果。
 
 #heading(level: 4, outlined: true, bookmarked: true)[短光学元件]
 
@@ -267,24 +267,24 @@ $)
 四极透镜中的理论场可以从标量势的式（14.8）导出，其中$n = 2$得出
 
 #eqn("14.22", $
-V_2 ( X thin Y thin Z ) = upright("cal")(G) ( X ) Y Z - frac(upright("cal")(G)'' ( X ), 12) thin ( Y^2 + Z^2 ) Y Z + frac(upright("cal")(G)^(( 4 )) ( X ), 384) thin ( Y^2 + Z^2 )^2 Y Z - dots.h.c
+V_2 ( X thin Y thin Z ) = cal(G) ( X ) Y Z - frac(cal(G)'' ( X ), 12) thin ( Y^2 + Z^2 ) Y Z + frac(cal(G)^(( 4 )) ( X ), 384) thin ( Y^2 + Z^2 )^2 Y Z - dots.h.c
 $)
 
 和
 
 #eqn("14.23", $
-B_X ( X thin Y thin Z ) = - frac(partial V_2, partial X) = & upright("cal")(G)' ( X ) Y Z - frac(upright("cal")(G)''' ( X ), 12) thin ( Y^2 + Z^2 ) Y Z + dots.h.c
+B_X ( X thin Y thin Z ) = - frac(partial V_2, partial X) = & cal(G)' ( X ) Y Z - frac(cal(G)''' ( X ), 12) thin ( Y^2 + Z^2 ) Y Z + dots.h.c
 $)
 
 #eqn("14.24", $
-B_Y ( X thin Y thin Z ) = - frac(partial V_2, partial Y) = & upright("cal")(G) ( X ) Z - frac(upright("cal")(G)'' ( X ), 12) thin ( 3 Y^2 + Z^2 ) Z + dots.h.c
+B_Y ( X thin Y thin Z ) = - frac(partial V_2, partial Y) = & cal(G) ( X ) Z - frac(cal(G)'' ( X ), 12) thin ( 3 Y^2 + Z^2 ) Z + dots.h.c
 $)
 
 #eqn("14.25", $
-B_Z ( X thin Y thin Z ) = - frac(partial V_2, partial Z) = & upright("cal")(G) ( X ) Y - frac(upright("cal")(G)'' ( X ), 12) thin ( Y^2 + 3 Z^2 ) Y + dots.h.c
+B_Z ( X thin Y thin Z ) = - frac(partial V_2, partial Z) = & cal(G) ( X ) Y - frac(cal(G)'' ( X ), 12) thin ( Y^2 + 3 Z^2 ) Y + dots.h.c
 $)
 
-$upright("cal")(G) ( X )$ 由 式（14.4） 给出，而
+$cal(G) ( X )$ 由 式（14.4） 给出，而
 
 #eqn("14.26", $
 G_0 = B_0 / a #h(2em) upright("and") quad K = frac(G_0, B rho)
@@ -355,14 +355,14 @@ $)
 计算场向量$bold("B") ( X thin r )$的另一种方法是\[12\]中开发的椭圆积分技术，它分别构造$B_X ( X thin r )$和$B_r ( X thin r )$
 
 #eqn("14.33", $
-B_X ( X thin r ) = & frac(mu_0 N I, 4 pi) frac(c k, r) thin upright("cal")(X) thin [K + frac(r_0 - r, 2 r_0) ( Pi - K )]\
+B_X ( X thin r ) = & frac(mu_0 N I, 4 pi) frac(c k, r) thin cal(X) thin [K + frac(r_0 - r, 2 r_0) ( Pi - K )]\
 B_r ( X thin r ) = & mu_0 N I 1 / k sqrt(r_0 / r) thin [2 ( K - E ) - k^2 thin K]
 $)
 
-其中 K、E 和 $Pi$ 是三个完全椭圆积分，$upright("cal")(X)$ 是 X 和 L 相关的形状因子，并且
+其中 K、E 和 $Pi$ 是三个完全椭圆积分，$cal(X)$ 是 X 和 L 相关的形状因子，并且
 
 #eqblock($
-k = 2 sqrt(r_0 r) / sqrt(( r_0 + r )^2 + upright("cal")(X)^2) wide c = 2 sqrt(r_0 r) / ( r_0 + r )
+k = 2 sqrt(r_0 r) / sqrt(( r_0 + r )^2 + cal(X)^2) wide c = 2 sqrt(r_0 r) / ( r_0 + r )
 $)
 
 #fig("14.11", [左：粒子轨迹在 $L = 1$ m 螺线管上的水平 (Y) 和垂直 (Z) 投影，线圈上游和下游额外 1 m 范围，以考虑扩展的场衰减。粒子以零入射角从横向位置 $Y = Z = 0.5$ mm 发射。 $0.001 lt.eq r_0 / L lt.eq 0.2$ 范围内的示例螺线管半径/长度值表明，仅对于最小的 $r_0 / L = 0.001$，轨迹才会以 $Y = Z = 0.5$ mm 结束并且准零入射角（较粗的 Y(X) 和 Z(X) 曲线），而较大的 $r_0 / L$ 会导致最终要偏移的 Y(X) 和 Z(X)。右：场$B_X ( X thin r )$沿着各种$r_0 / L$值的轨迹经历，急剧下降的情况是针对$r_0 / L = 0.001$], "figures/fig_14_10.jpg", width: 86%)
@@ -397,6 +397,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [例如，FAISCEAU 在 ZGOUBI.res 中打印出从粒子坐标中提取的 CE 参数，],
@@ -649,6 +650,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [在 OBJET 之后添加一个长度为 $R M / tan ( 30^compose ) = 86.6025403784$ cm 的漂移，],
@@ -671,6 +673,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [在$X C = 0$，这意味着就在下游漂流的尽头，],

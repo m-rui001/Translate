@@ -78,7 +78,7 @@ $)
 V_(upright("pole")) = A thin x y
 $)
 
-位于磁场$arrow(B) = accent(g r a d, ⃗) thin V$ 的原点，处处垂直于等位线。具有中面几何对称性的组合函数偶极子是通过在 $plus.minus V_(upright("pole"))$ 处实现两个等势来定义的（图 9.10）。这会产生垂直场分量 $B_y = partial V / partial y = A x$，从而产生径向场指数
+位于磁场$arrow(B) = std.math.accent(g r a d, ⃗) thin V$ 的原点，处处垂直于等位线。具有中面几何对称性的组合函数偶极子是通过在 $plus.minus V_(upright("pole"))$ 处实现两个等势来定义的（图 9.10）。这会产生垂直场分量 $B_y = partial V / partial y = A x$，从而产生径向场指数
 
 #eqblock($
 n = - rho / B_y frac(partial B_y, partial x)|_(upright(y = 0)) = rho / B_y A
@@ -93,7 +93,7 @@ A 是一个常数，通常高达 $tilde.op 10$ T/m，参见式（9.3）。极轮
 在弯曲 AG 偶极子中，恒定场线是圆弧；该场沿着中平面中的弧引导参考粒子。中平面场可以表示为以下形式
 
 #eqn("9.4", $
-B_y ( r thin theta ) = upright("cal")(G) ( r thin theta ) B_0 (1 + n frac(r - r_0, r_0) + n' (frac(r - r_0, r_0))^2 + n'' (frac(r - r_0, r_0))^3 + . . .)
+B_y ( r thin theta ) = cal(G) ( r thin theta ) B_0 (1 + n frac(r - r_0, r_0) + n' (frac(r - r_0, r_0))^2 + n'' (frac(r - r_0, r_0))^3 + . . .)
 $)
 
 与 $r_0$ 参考（通常是轨道）半径。高阶指数，六极子$n'$，八极子$n'' thin dots.h$，可能是制造公差、磁饱和、磁轭随年变形等的残余效应，或者是设计中包含的，具有重要价值。
@@ -106,7 +106,7 @@ $)
 
 高阶多极透镜用于补偿不利影响：耦合、像差、空间电荷、阻抗等，以及束流操纵：控制耦合、谐振提取等。
 
-n 阶多极场（$n = 1 thin thin 2 thin thin 3 thin thin upright(e t c .)$：偶极子、四极子、六极子等）通过 $arrow(B) = accent(g r a d, ⃗) V$ 从拉普拉斯势导出 \[26\]
+n 阶多极场（$n = 1 thin thin 2 thin thin 3 thin thin upright(e t c .)$：偶极子、四极子、六极子等）通过 $arrow(B) = std.math.accent(g r a d, ⃗) V$ 从拉普拉斯势导出 \[26\]
 
 #eqn("9.5", $
 V_n = ( n ! )^2 {sum_(upright(q = 0))^oo ( - 1 )^q alpha_(upright("n,0"))^(( 2 q )) #h(-0.17em) ( s ) frac(( x^2 + y^2 )^q, 4^q q ! ( n + q ) !)} {sum_(m = 0)^n frac(x^(n - m) y^m, m ! ( n - m ) !) sin m pi / 2}
@@ -261,10 +261,10 @@ $)
 delta nu_(upright("x,y")) = xi_(upright("x,y")) thin frac(delta p, p)
 $)
 
-线性晶格具有自然色品。在距离 $upright("cal")(L)$ 上，由下式给出
+线性晶格具有自然色品。在距离 $cal(L)$ 上，由下式给出
 
 #eqn("9.19", $
-xi_(upright("x,y")) = frac(- 1, 4 pi) integral_(upright("cal")(L)) beta_(upright("x,y")) ( s ) K_(upright("x,y")) ( s ) d s
+xi_(upright("x,y")) = frac(- 1, 4 pi) integral_(cal(L)) beta_(upright("x,y")) ( s ) K_(upright("x,y")) ( s ) d s
 $)
 
 使用圆积分，如果是环则使用$integral.cont$。自然色品是一个负量：聚焦随着动量的增加而减少。
@@ -373,6 +373,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [如果 m 和 n 具有相反的符号，则共振会导致水平和垂直运动之间的能量交换：$frac(epsilon_x, | m |) + frac(epsilon_y, | n |) = upright("constant")$，$epsilon_x$ 的增加与$epsilon_y$ 的减少相关，反之亦然。例如，存在线性耦合时，$nu_x - nu_y = upright("integer")$、$epsilon_x + epsilon_y = upright("constant")$。无论如何，运动幅度的增加都可能导致粒子损失，这是回旋加速器中的一个问题，其中沃金肖共振$nu_x = 2 nu_y$由于$epsilon_y$的增加而导致垂直束流损失；],
@@ -400,6 +401,7 @@ $diamond.stroked.small$ $frac(d^2 x, d s^2) + K_x ( s ) x = O ( s ) x^3$：八�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [射频$f_(upright("rf")) = h f_(upright("rev"))$，],
@@ -466,13 +468,13 @@ $)
 $( phi.alt thin dot(phi.alt) / Omega_s )$ 相空间中的纵向运动在圆上。小振幅振荡的相位和能量或动量范围满足
 
 #eqn("9.31", $
-accent(Delta phi.alt, ̂) = frac(h eta E_s, p_s R Omega_s) accent(Delta E, ̂) / E_s = frac(h eta E_s, p_s R Omega_s) beta_s^2 accent(Delta p, ̂) / p
+std.math.accent(Delta phi.alt, ̂) = frac(h eta E_s, p_s R Omega_s) std.math.accent(Delta E, ̂) / E_s = frac(h eta E_s, p_s R Omega_s) beta_s^2 std.math.accent(Delta p, ̂) / p
 $)
 
 束长度为
 
 #eqn("9.32", $
-L_(upright("bunch")) = R / h accent(Delta phi.alt, ̂)
+L_(upright("bunch")) = R / h std.math.accent(Delta phi.alt, ̂)
 $)
 
 #heading(level: 5, outlined: true, bookmarked: true)[分离体]
@@ -495,6 +497,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(i)], [ $phi.alt_1 = pi - phi.alt_s$, ],
@@ -511,12 +514,12 @@ $)
 用动量来表达，
 
 #eqn("9.36", $
-plus.minus accent(Delta p, ̂) / p = plus.minus 1 / beta_s sqrt(frac(q hat(V), pi h eta E_s) [2 cos phi.alt_s - ( pi - 2 phi.alt_s ) sin phi.alt_s])
+plus.minus std.math.accent(Delta p, ̂) / p = plus.minus 1 / beta_s sqrt(frac(q hat(V), pi h eta E_s) [2 cos phi.alt_s - ( pi - 2 phi.alt_s ) sin phi.alt_s])
 $)
 
 其对$phi.alt_s$ 的依赖性如图 9.17 所示。固定铲斗模式，即$sin phi.alt_s = 0$，接受度最高。后者在加速铲斗模式下减小为$phi.alt_s arrow.r pi / 2$（图9.16）。
 
-#fig("9.16", [$( phi.alt thin d p / p )$ 相空间中的纵向运动分界线，以及一些稳定的无界运动。 SATURNE 2 的情况，注入能量为 50 MeV。从左到右依次为：$phi.alt_s = 0$（固定铲斗）、$phi.alt_s = 15 thin 30 thin$、$60^compose$。小运动以$phi.alt_s$为中心，其同步加速器调谐满足式（9.30）。动量接受度（分界线高度）满足式（9.36），分别为$plus.minus accent(Delta p, ̂) / p approx 0.00496 thin 0.00392 thin 0.00290$和0.00107], "figures/fig_9_19.jpg", width: 86%)
+#fig("9.16", [$( phi.alt thin d p / p )$ 相空间中的纵向运动分界线，以及一些稳定的无界运动。 SATURNE 2 的情况，注入能量为 50 MeV。从左到右依次为：$phi.alt_s = 0$（固定铲斗）、$phi.alt_s = 15 thin 30 thin$、$60^compose$。小运动以$phi.alt_s$为中心，其同步加速器调谐满足式（9.30）。动量接受度（分界线高度）满足式（9.36），分别为$plus.minus std.math.accent(Delta p, ̂) / p approx 0.00496 thin 0.00392 thin 0.00290$和0.00107], "figures/fig_9_19.jpg", width: 86%)
 
 #fig("9.17", [铲斗动量范围$#scale(x: 120%, y: 120%)[(]$标准化为$1 / beta_s sqrt(frac(q hat(V), pi h eta E_s)) #scale(x: 120%, y: 120%)[)]$对同步相位$phi.alt_s$的依赖性。其值在 $sqrt(2) arrow.r 0$ 中为 $sin phi.alt_s : thin 0 arrow.r 1$], "figures/fig_9_20.jpg", width: 86%)
 
@@ -525,14 +528,14 @@ $)
 运动方程式（9.33），假设缓慢的加速度$d T_(upright("rev")) / d t lt.double 1$，使得$p_s ( t )$，$eta$，可能为$hat(V)$，因此$Omega_s$ 在同步振荡期间变化缓慢，因此可以认为是恒定的。加速过程中的极端相位和动量偏移满足
 
 #eqn("9.37", $
-accent(Delta phi.alt, ̂) prop (frac(eta, R^2 gamma hat(V) cos phi.alt_s))^(1 / 4)\
-accent(Delta p, ̂) / p prop 1 / beta_s (frac(hat(V) cos phi.alt_s, eta gamma^3 R^2))^(1 / 4)
+std.math.accent(Delta phi.alt, ̂) prop (frac(eta, R^2 gamma hat(V) cos phi.alt_s))^(1 / 4)\
+std.math.accent(Delta p, ̂) / p prop 1 / beta_s (frac(hat(V) cos phi.alt_s, eta gamma^3 R^2))^(1 / 4)
 $)
 
 在固定轨道（半径R恒定）上加速的情况下，
 
 #eqn("9.38", $
-accent(Delta phi.alt, ̂) times accent(Delta p, ̂) = upright("constant")
+std.math.accent(Delta phi.alt, ̂) times std.math.accent(Delta p, ̂) = upright("constant")
 $)
 
 #heading(level: 5, outlined: true, bookmarked: true)[贝塔振荡的绝热阻尼]
@@ -564,7 +567,7 @@ epsilon_u = gamma_u ( s ) u^2 + 2 alpha_u ( s ) u u' + beta_u ( s ) u' ""^2 ( u 
 $)
 
 #eqn("9.42", $
-epsilon_l = frac(alpha E_s, 2 thin Omega_s) (accent(delta E, ̂) / E_s)^2
+epsilon_l = frac(alpha E_s, 2 thin Omega_s) (std.math.accent(delta E, ̂) / E_s)^2
 $)
 
 在随机SR的影响下，个体不变量一般无法确定，而是考虑粒子集合的平均值（下文中注明$overline(( * ))$），它们根据以下公式演化
@@ -588,13 +591,13 @@ $)
 $J_(n = x thin y thin l)$ 为分区数（晶格属性），分别为水平、垂直、纵向、
 
 #eqn("9.46", $
-J_x = 1 - upright("cal")(D) thin quad J_y = 1 thin quad J_l = 2 + upright("cal")(D)
+J_x = 1 - cal(D) thin quad J_y = 1 thin quad J_l = 2 + cal(D)
 $)
 
 哪里
 
 #eqblock($
-upright("cal")(D) = overline(D_x ( 1 - 2 n ) / rho^3) / overline(1 / rho^2)
+cal(D) = overline(D_x ( 1 - 2 n ) / rho^3) / overline(1 / rho^2)
 $)
 
 在此表达式中，$overline(( * )) = frac(1, 2 pi R) integral_(upright("dipoles")) ( * ) d s$，n 为场索引——组合函数偶极子的情况，$D_x$ 为色散函数，分区数满足 Robinson 定理
@@ -617,7 +620,7 @@ $)
     table.hline(stroke: 0.7pt),
     [], [E-损耗], [ $epsilon_(l thin e q)$ ], [ $sigma_l$ ], [ $tau_l$ ], [ $epsilon_(x thin e q)^(upright("a"))$ ], [ $tau_x$ ], [ $epsilon_(y thin e q)$ ], [ $tau_y$ ],
     [标度比例：], [ $gamma^(bold("4"))$ ], [ $gamma^(upright(bold(3 / 2)))$ ], [ $bold("1") / gamma^(upright(bold(1 / 2)))$ ], [ $bold("1") / gamma^(bold("3"))$ ], [ $gamma^(bold("2"))$ ], [ $bold("1") / gamma^(bold("3"))$ ], [], [ $bold("1") / gamma^(bold("3"))$ ],
-    [], [ $upright("cal")(C)_gamma E_s^4 / rho$ ], [ $frac(alpha E_s, Omega_s) frac(upright("cal")(C)_q gamma^2, J_l thin rho)$ ], [ $frac(alpha c, Omega_s) sigma_(frac(Delta E, E))$ ], [ $frac(T_(r e v) E_s, U_s J_l)$ ], [ $frac(upright("cal")(C)_q gamma^2, J_x rho) #h(-0.17em) overline(upright("cal")(H))$ ], [ $frac(T_(r e v) E_s, U_s J_x)$ ], [ $lt.double #h(-0.17em) epsilon_x$ ], [ $frac(T_(r e v) E_s, U_s J_y)$ ],
+    [], [ $cal(C)_gamma E_s^4 / rho$ ], [ $frac(alpha E_s, Omega_s) frac(cal(C)_q gamma^2, J_l thin rho)$ ], [ $frac(alpha c, Omega_s) sigma_(frac(Delta E, E))$ ], [ $frac(T_(r e v) E_s, U_s J_l)$ ], [ $frac(cal(C)_q gamma^2, J_x rho) #h(-0.17em) overline(cal(H))$ ], [ $frac(T_(r e v) E_s, U_s J_x)$ ], [ $lt.double #h(-0.17em) epsilon_x$ ], [ $frac(T_(r e v) E_s, U_s J_y)$ ],
     table.hline(stroke: 0.7pt),
   )
 ]
@@ -719,7 +722,7 @@ $)
 在薄透镜近似中，在 $G gamma plus.minus nu_y - n arrow.r 0$ 的谐振附近，这简化为四极场上的级数，
 
 #eqn("9.53", $
-mat(delim: "{", upright("cal")(R) e ( epsilon.alt_n^(upright("intr"))^plus.minus ) +; j thin upright("cal")(I) #h(-0.17em) m ( epsilon.alt_n^(upright("intr"))^plus.minus )) = frac(1 + G gamma_n, 4 pi) thin sum_(upright("Qpoles")) mat(delim: "{", cos ( G gamma_n alpha_i plus.minus phi_i ) +; j thin sin ( G gamma_n alpha_i plus.minus phi_i )) ( K L )_i thin sqrt(beta_(y thin i) epsilon_y / pi)
+mat(delim: "{", cal(R) e ( epsilon.alt_n^(upright("intr"))^plus.minus ) +; j thin cal(I) #h(-0.17em) m ( epsilon.alt_n^(upright("intr"))^plus.minus )) = frac(1 + G gamma_n, 4 pi) thin sum_(upright("Qpoles")) mat(delim: "{", cos ( G gamma_n alpha_i plus.minus phi_i ) +; j thin sin ( G gamma_n alpha_i plus.minus phi_i )) ( K L )_i thin sqrt(beta_(y thin i) epsilon_y / pi)
 $)
 
 #heading(level: 5, outlined: true, bookmarked: true)[自旋扩散]
@@ -754,8 +757,8 @@ SATURNE 2 是一个缺少偶极子的 FODO 晶格。其参数如表9.2所示。
     inset: 3pt,
     stroke: none,
     table.hline(stroke: 0.7pt),
-    [轨道长度，$upright("cal")(C)$], [米], [ 105.5556 ],
-    [平均半径，$R = upright("cal")(C) / 2 pi$], [米], [ 16.8 ],
+    [轨道长度，$cal(C)$], [米], [ 105.5556 ],
+    [平均半径，$R = cal(C) / 2 pi$], [米], [ 16.8 ],
     table.cell(colspan: 3)[直段，长度：],
     [– 短], [米], [ 0.716256 ],
     [– 长], [米], [ 3.92148 ],
@@ -810,6 +813,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [模拟第三整数共振附近的水平粒子运动。提供横向相空间的图。],
@@ -829,6 +833,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [将水平拾取器（HPU）、偶极子缺陷（HDEF，使用薄透镜 MULTIPOL，长度例如 1e-3 cm）和偶极子校正器（HKIC，使用薄透镜 MULTIPOL）放置在 FODO 单元的 QF 四极透镜中间，],
@@ -898,6 +903,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [RCS 几何和晶格的详细信息可以在文献 \[14\] 中找到，但是这里考虑的是环的简化 6 超周期版本，具有 6 个相同的长直线和 6 个相同的弧。 RCS 参数如表 9.3 所示。输入数据文件在表 9.4 和 9.5 中给出：聚焦和散焦弯曲以及聚焦和散焦双透镜透镜的定义； 表 9.6：FODO 单元的定义； 表 9.7：超级单元的定义； 表 9.8：6 超胞环的定义。产生环的光学参数。为此可以使用 TWISS 命令。生成环周围的闭合轨道和光学函数图。],
@@ -929,6 +935,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [生成输入数据文件，用于模拟图 9.21 中所示的 LEP 微型摆动偶极子之一中的电子轨迹。偶极子长度为 $L = 52.602$ cm，弯曲角 0.8 mrad。电子能量为$E = 45$GeV。产生沿$phi.alt = psi = 0$方向远距离观测的电场脉冲。产生它的光谱。检查各种量：电场脉冲的持续时间、频谱的临界频率等。],
@@ -954,6 +961,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [自旋极化离子以及在加速过程中保持极化的特殊装置和方法，包括调跳、部分和全部西伯利亚蛇等，],
@@ -1040,7 +1048,7 @@ $)
 
 MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流矩阵。 CAVITE 使用谐波 $h = 3$ 和同步相位 $30^compose$ 进行编程。
 
-各种跟踪结果如图9.25所示。加速过程中，贝塔振荡幅度衰减为$1 / sqrt(beta gamma)$（式（9.40））。在除能量之外的所有参数保持恒定的情况下，$accent(Delta p, ̂) / p$衰减为$1 / thin beta gamma^(1 / 4)$（式（9.37））。
+各种跟踪结果如图9.25所示。加速过程中，贝塔振荡幅度衰减为$1 / sqrt(beta gamma)$（式（9.40））。在除能量之外的所有参数保持恒定的情况下，$std.math.accent(Delta p, ̂) / p$衰减为$1 / thin beta gamma^(1 / 4)$（式（9.37））。
 
 (c) 势头接受。纵向分界线。
 
@@ -1052,6 +1060,7 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [超过几千回合：使用REBELOTE\[IPASS$=$几千\]，],
@@ -1105,7 +1114,7 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
     table.hline(stroke: 0.7pt),
     table.cell(colspan: 2)[], [理论], [数字],
     table.cell(colspan: 2)[同步。调$nu_s$ ($times 10^(- 4)$) (式（9.30）], [7.5779 (式（9.30）], [7.5758 (式（9.30）],
-    [ $accent(Delta p, ̂) / p$ ($times 10^(- 3)$) ], [ $phi.alt_s = 0$ ], [ 4.9562 ], [ 5.05 ],
+    [ $std.math.accent(Delta p, ̂) / p$ ($times 10^(- 3)$) ], [ $phi.alt_s = 0$ ], [ 4.9562 ], [ 5.05 ],
     table.cell(rowspan: 3)[(式（9.36）], [ $phi.alt_s = 15$ ], [ 3.9249 ], [ 3.97 ],
     [ $phi.alt_s = 30$ ], [ 2.9002 ], [ 2.94 ],
     [ $phi.alt_s = 60$ ], [ 1.0693 ], [ 1.10 ],
@@ -1137,6 +1146,7 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [使用 OBJET\[KOBJ$=$2\] 定义具有不同不变值的单个粒子。刚度的值并不重要；],
@@ -1176,6 +1186,7 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [表 9.4 中的输入文件，计算 BF 和 BD 之间的轨道，以便将其归零，],
@@ -1293,6 +1304,7 @@ $phi.alt = 0 thin psi = 0.2$ mrad 方向上产生的电脉冲和频谱如图 9.3
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [使用 OBJET\[KOBJ$=$2\] 定义单个粒子。如果初始坐标不在各自的色闭轨道上也没关系，因为共振强度不依赖于水平不变值；],

@@ -140,13 +140,13 @@ $ (n)_k := frac(n!, (n-k)!) = n(n-1) dots.c (n-k+1). $
 现在考虑式 (22.10) 的后一项。给定 X 发生，$Pr_τ[forall j, forall i in S_j, delta_(i j)=1]$ 与 σ 无关，因此设 σ 是使 X 发生的任意一个置换。换言之，我们只需计算一致地置换指标 i 的方法数。注意，对于某个 $j in U$，使 $x_i=j$ 的指标 i 的置换方法数为
 
 #eqn("22.14")[
-$ a(a-1) dots.c (a-|S_j|+1) = (a)_{|S_j|}. $
+$ a(a-1) dots.c (a-|S_j|+1) = (a)_(|S_j|). $
 ]
 
-类似地，对于某个 $j in.not U$，使 $x_i=j$ 的指标 i 的置换方法数为 $(b)_{|S_j|}$。此外，其余 n-s 个指标可以任意置换。因此有
+类似地，对于某个 $j in.not U$，使 $x_i=j$ 的指标 i 的置换方法数为 $(b)_(|S_j|)$。此外，其余 n-s 个指标可以任意置换。因此有
 
 #eqn("22.15")[
-$ Pr_(σ,τ)[forall j, forall i in S_j, delta_(i j)=1 | X] = frac((n-s)! product_(j in U) (a)_{|S_j|} product_(j in.not U) (b)_{|S_j|}, n!) = frac(product_(j in U) (a)_{|S_j|} product_(j in.not U) (b)_{|S_j|}, (n)_s). $
+$ Pr_(σ,τ)[forall j, forall i in S_j, delta_(i j)=1 | X] = frac((n-s)! product_(j in U) (a)_(|S_j|) product_(j in.not U) (b)_(|S_j|), n!) = frac(product_(j in U) (a)_(|S_j|) product_(j in.not U) (b)_(|S_j|), (n)_s). $
 ]
 
 该表达式是关于 $a,b$ 的 $s$ 次多项式。此外，它可以被 $a^u$ 和 $b^(t-u)$ 整除。因此 $P(m,a,b)$ 是关于 $m,a,b$ 的次数为 $t+s-u-(t-u)=s$ 的多项式。

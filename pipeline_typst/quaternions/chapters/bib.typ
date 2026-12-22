@@ -1,0 +1,571 @@
+#import "../style.typ": *
+
+
+= 参考文献
+
+- [AB2008] Abramenko, P. & Brown, K. S. (2008). Buildings: Theory and applications. Graduate Texts in Mathematics (Vol. 248). New York: Springer. 23.5.17
+- [AA66] Adams, J. F. & Atiyah, M. F. (1966). K-theory and the Hopf invariant. Quarterly Journal of Mathematics Oxford (2), 17, 31–38. 1.2
+- [Alb34] Albert, A. A. (1934). Integral domains of rational generalized quaternion algebras. Bulletin of the American Mathematical Society, 40, 164–176. 1.3, 14.2.8
+- [Alb39] Albert, A. A. (1939). Structure of algebras, AMS Colloquium Publications (Vol. 24). Providence, RI: American Mathematical Society. 1.3, 8.2.9
+- [Alb72] Albert, A. A. (1972). Tensor products of quaternion algebras. Proceedings of the American Mathematical Society, 35(1), 65–66. 8.2.9
+- [AH32] Albert, A. A. & Hasse, H. (1932). A determination of all normal division algebras over an algebraic number field. Transactions of the American Mathematical Society, 34(3), 722–726.
+- [Alp93] Alperin, R. C. (1993). PSL2(Z) = Z2 ∗ Z3. American Mathematical Monthly, 100(4), 385–386. 35.1.20
+- [AB2004] Alsina, M. & Bayer, P. (2004). Quaternion orders, quadratic forms, and Shimura curves, CRM Monograph Series (Vol. 22). American Mathematical Society: Providence, RI. 1.4, 14.2.13, 37.9.13
+- [Alt89] Altmann, S. L. (1989). Hamilton, Rodrigues, and the quaternion scandal. Mathematics Magazine, 62(5), 291–308. 1.1
+- [AO2005] Altmann, S. L. & Ortiz, E. L. (Eds.). (2005). Mathematics and social utopias in France: Olinde Rodrigues and his times. Providence, RI: American Mathematical Society. 1.1
+- [ART79] Amitsur, S. A., Rowen, L. H. & Tignol, J. P. (1979). Division algebras of degree 4 and 8 with involution. Israel Journal of Mathematics, 33, 133–148. 8.3.6
+- [Apo76] Apostol, T. M. (1976). Introduction to analytic number theory, Undergraduate Texts in Mathematics. New York-Heidelberg: Springer. 14.2
+- [Apo90] Apostol, T. M. (1990). Modular functions and Dirichlet series in number theory. New York: Springer. 35, 40.1
+- [And2005] Anderson, J. W. (2005). Hyperbolic geometry (2nd ed.). London: Springer. 33.1
+- [A-C2012] Arenas-Carmona, L. (2012). Maximal selectivity for orders in fields. Journal of Number Theory, 132(12), 2748–2755. 31.7.7
+- [A-C2013] Arenas-Carmona, L. (2013). Eichler orders, trees and representation fields. International Journal of Number Theory, 9(7), 1725–1741. 31.7.7
+- [Art26] Artin, E. (1926). Zur Theorie der hyperkomplexen Zahlen. Abhandlungen aus dem Mathematischen Seminar der Hamburgischen Universität, 5, 251–260. 7.3.11
+- [AT2008] Arhangel’skii, A. & Tkachenko, M. (2008). Topological groups and related structures, Atlantist Studies in Mathematics (Vol. 1). Hackensack, NJ: World Scientific Publishing Co. 34.1
+- [Arm88] Armstrong, M. A. (1988). Groups and symmetry, Undergraduate Texts in Mathematics. New York: Springer. 11.5
+- [Art50] Artin, E. (1950). The influence of J. H. M. Wedderburn on the development of modern algebra. Bulletin of the American Mathematical Society, 56(1), 65–72. 1.2
+- [Asl96] Aslaksen, H. (1996, Summer). Quaternionic determinants. The Mathematical Intelligencer, 18(3), 57–65. 2.20
+- [AM69] Atiyah, M. F. & Macdonald, I. G. (1969). Introduction to commutative algebra. Reading: Addison-Wesley. 9.2
+- [Ati67] Atiyah, M. F. (1967). K-theory. New York: W. A. Benjamin Inc.
+- [ABB2014] Auel, A., Bernardara, M. & Bolognesi, M. (2014). Fibrations in complete intersections of quadrics, Clifford algebras, derived categories, and rationality problems. Journal de Mathématiques Pures et Appliquées (9), 102(1), 249–291. 22.2.14
+- [ABGV2006] Auel, A., Brussel, E., Garibaldi, S. & Vishne, U. (2011). Open problems on central simple algebras. Transformation Groups, 16(1), 219–264. 7.5.5
+- [Auel2011] Auel, A. (2011, January). Clifford invariants of line bundle-valued quadratic forms. MPIM preprint series, no. 33. 22.2.14, 22.2.15
+- [Auel2015] Auel, A. (2015). Surjectivity of the total Clifford invariant and Brauer dimension. Journal of Algebra, 443, 395–421.
+- [AG60] Auslander, M. & Goldman, O. (1960). Maximal orders. Transactions of the American Mathematical Society, 97, 1–24. 15.17, 18.3
+- [BG2008] Baba, S. & Granath, H. (2008). Genus 2 curves with quaternionic multiplication. Canadian Journal of Mathematics, 60(4), 734–757. 43.2.10, 43.2.13, 43.2.15, 43.2.16, 43.2.20, 43.2.21
+- [Bae2002] Baez, J. C. (2002). The octonions. Bulletin of the American Mathematical Society (N.S.), 39, 145–205; Errata for “The octonions”. Bulletin of the American Mathematical Society (N.S.), 42, 213 (2005). 1.2
+- [Bae2005] Baez, J. C. (2005). On quaternions and octonions: Their geometry, arithmetic, and symmetries by John H. Conway and Derek A. Smith. Bulletin of the American Mathematical Society, 42, 229–243
+- [Bak71] Baker, A. (1966). Linear forms in the logarithms of algebraic numbers. Mathematika, 13, 204–216. 25.2.19
+- [Bal2007] Balaji Thiruvalloor Eesanaipaadi, V. (2007). Line-bundle-valued ternary quadratic forms over schemes. Journal of Pure and Applied Algebra, 208, 237–259
+- [Bas62] Bass, H. Injective dimension in Noetherian rings. Transactions of the American Mathematical Society, 102. 24.2.24
+- [Bas63] Bass, H. (1963). On the ubiquity of Gorenstein rings. Mathematische Zeitschrift, 82, 8–28. 24.2.24
+- [BHV2008] Bekka, B., de la Harpe, P. & Valette, A. (2008). Kazhdan’s property (T). Cambridge: Cambridge University Press. 29.3
+- [BCK93] Beukers, F., Calabi, E. & Kolk, J. (1993). Sums of generalized harmonic series and volumes. Nieuw Archief voor Wiskunde, 11, 217–224. 25.1
+- [Bea95] Beardon, A. (1995). The geometry of discrete groups. Graduate Texts in Mathematics (Vol. 91). New York: Springer. 33.1, 34.7, 37.3
+- [BP92] Benedetti, R. & Petronio, C. (1992). Lectures on hyperbolic geometry, Universitext. Berlin: Springer. 36.3.17
+- [BO2013] Berhuy, G., Oggier, F. (2013). An introduction to central simple algebras and their applications to wireless communication. Mathematical Surveys and Monographs (Vol. 191). Providence, RI: American Mathematical Society. 1.5
+- [BK2000] Berrick, A. J. & Keating, M. E. (2000). An introduction to rings and modules with K-theory in view. Cambridge Studies in Advanced Mathematics (Vol. 65). Cambridge: Cambridge University Press. 20.2
+- [Bha2004a] Bhargava, M. (2004). Higher composition laws. I. A new view on Gauss composition, and quadratic generalizations. Annals of Mathematics (2), 159, 217–250. 19.1
+- [Bia1892] Bianchi, L. (1892). Sui gruppi di sostituzioni lineari con coefficienti appartenenti a corpi quadratici immaginari. Mathematische Annalen, 40, 332–412. 36.4.4
+- [Bic85] Bichsel, W. (1985). Quadratische raeume mit werten in invertierbaren moduln, Ph.D. thesis, ETH Zürich. 22.2.14
+- [BK94] Bichsel, W. & Knus, M.-A. (1994). Quadratic forms with values in line bundles, Recent advances in real algebraic geometry and quadratic forms (Berkeley, CA, 1990, 1991; San Francisco, CA, 1991). Contemporary Mathematics (Vol. 155, pp. 293–306). Providence, RI: American Mathematical Society. 22.2.13, 22.2.14
+- [BL2004] Birkenhake, C. & Lange, H. (2004). Complex abelian varities (Second augmented ed.). Berlin: Springer. 8.5, 43.4
+- [Bol1887] Bolza, O. (1887). On binary sextics with linear transformations into themselves. American Journal of Mathematics, 10(1), 47–70. 43.3.4
+- [Bor62] Borel, A. (1962). Arithmetic properties of linear algebraic groups. In Proceedings of the International Congress of Mathematicians (Stockholm, 1962), Institute Mittag-Leffler, Djursholm, 1963 (pp. 10–22). 38.5.1
+- [Bor69] Borel, A. (1969). Introduction aux groupes arithmétiques, Publications de l’Institut de Mathématique de l’Université de Strasbourg, vol. XV, Actualités Scientifiques et Industrielles, No. 1341, Hermann, Paris. 38.5.1
+- [Bor81] Borel, A. (1981). Commensurability classes and volumes of hyperbolic 3-manifolds. The Annali della Scuola Normale Superiore di Pisa, Classe di Scienze (4), 8(1), 1–33.
+- [BHC62] Borel, A. (1962). Harish-Chandra, Arithmetic subgroups of algebraic groups. Annals of Mathematics (2), 75, 485–535. 38.5.6
+- [BS66] Borevich, Z. I. & Shafarevich, I. R. (1966). Number theory. New York: Academic Press. 26.2, 26.2.13, 26.2.19
+- [BM58] Bott, R. & Milnor, J. (1958). On the parallelizability of the spheres. Bulletin of the American Mathematical Society, 64, 87–89. 1.2
+- [Bou60] Bourbaki, N. (1966). Elements of mathematics: General topology, Part 1. Reading: Addison-Wesley. 34.5.4
+- [Bou98] Bourbaki, N. (1998). Commutative algebra, Chapters 1–7. Berlin: Springer. 9.2
+- [Bra13] Brandt, H. (1913). Zur Komposition der quaternären quadratischen Formen. Journal für die reine und angewandte Mathematik, 143, 106–129. 19.1
+- [Bra24] Brandt, H. (1924). Der Kompositionsbegriff bei den quaternären quadratischen Formen. Mathematische Annalen, 91(3–4), 300–315. 19.1
+- [Bra25] Brandt, H. (1925). Die Hauptklassen in der Kompositionstheorie der quaternären quadratischen Formen. Mathematische Annalen, 94(1), 166–175. 19.1
+- [Bra27] Brandt, H. (1927). Über eine Verallgemeinerung des Gruppenbegriffes. Mathematische Annalen, 96, 360–366. 19.3.11
+- [Bra28] Brandt, H. (1928). Idealtheorie in Quaternionenalgebren. Mathematische Annalen, 99, 1–29. 1.4, 17.1, 19.1, 25.1
+- [Bra37] Brandt, H. (1937). Zur Zahlentheorie der quadratische Formen. Jahresbericht der Deutschen Mathematiker-Vereinigung, 47, 149–159. 19.1
+- [Bra40] Brandt, H. (1940). Uber die Axiome des Gruppoids. Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich, 85, 95–104. Beiblatt (Festschrift Rudolph Fueter). 1.4, 19.3.11
+- [Bra41] Brandt, H. (1941). Uber die Zerlegungsgesetze der rationalen Zahlen in Quaternionen-Körpern. Mathematische Annalen, 117, 758–763. 1.4
+- [Bra43] Brandt, H. (1943). Zur Zahlentheorie der Quaternionen. Jahresbericht der Deutschen Mathematiker-Vereinigung, 53, 23–57. 1.4, 19.1, 22.5.13, 41.5.11
+- [BHN31] Brauer, R., Hasse, H. & Noether, E. (1932). Beweis eines Hauptsatzes in der Theorie der Algebren. Journal für die reine und angewandte Mathematik, 167, 399–404.
+- [Bre2010] Brešar, M. (2010). An elementary approach to Wedderburn’s structure theory. Expositiones Mathematicae, 28, 79–83. 7.2
+
+- [BH99] Bridson, M. R. & Haefliger, A. (1999). Metric spaces of non-positive curvature, Grundlehren der Mathematischen Wissenschaften (Vol. 319). Berlin: Springer. 33.2
+- [Bro61] Brown, B. H. (1961, November 3). Mathematics at Dartmouth: 1769–1961, Dedicatory Conference, Albert Bradley Center for Mathematics, Dartmouth College, Hanover.
+- [Bro87] Brown, R. (1987). From groups to groupoids: A brief survey. The Bulletin of the London Mathematical Society, 19, 113–134. 19.3.11
+- [Bruc71] Bruck, R. H. (1971). A survey of binary systems, third printing. Berlin: Springer. 19.3.11
+- [Brum63a] Brumer, A. (1963). The structure of hereditary orders, Ph.D. thesis, Princeton. 21.4
+- [Brum63b] Brumer, A. (1963). Structure of hereditary orders. Bulletin of the American Mathematical Society, 69, 721–724; Addendum to “Structure of hereditary orders”. Bulletin of the American Mathematical Society, 70, 185 (1964). 21.4
+- [Brz80] Brzezinski, J. (1980). Arithmetical quadratic surfaces of genus 0, I. Mathematica Scandinavica, 46, 183–208. 22.5.13, 24.3.11
+- [Brz82] Brzezinski, J. (1982). A characterization of Gorenstein orders in quaternion algebras. Mathematica Scandinavica, 50(1), 19–24. 15.11, 16.8, 22.5.13, 24.2.24
+- [Brz83a] Brzezinski, J. (1983). On orders in quaternion algebras. Communications in Algebra, 11(5), 501–522. 23.5, 24.1.5, 24.2.18, 24.5, 24.9
+- [Brz83b] Brzezinski, J. (1983). Spinor class groups of orders. Journal of Algebra, 84, 468–481. 20.7.23, 22.5.13
+- [Brz85] Brzezinski, J. (1985). Brauer-Severi schemes of orders, Orders and their applications (Oberwolfach, 1984). Lecture Notes in Mathematics (Vol. 1142, pp. 18–49). Berlin: Springer. 22.5.13, 24.3.11
+- [Brz87] Brzezinski, J. (1987). Riemann-Roch theorem for locally principal orders. Mathematische Annalen, 276, 529–536. 24.2.24
+- [Brz89] Brzezinski, J. (1989). A combinatorial class number formula. Journal für die reine und angewandte Mathematik, 402, 199–210. 30.4.22
+- [Brz90] Brzezinski, J. (1990). On automorphisms of quaternion orders. Journal für die reine und angewandte Mathematik, 403, 166–186. 24.1.5, 24.5.7, 24.5, 25.3, 26.1.14, 30.6.18
+- [Brz91] Brzezinski, J. (1991). On embedding numbers into quaternion orders. Commentarii Mathematici Helvetici, 66, 302–318. 30.6.18
+- [Brz95] Brzezinski, J. (1995). Definite quaternion orders of class number one. Journal de Théorie des Nombres de Bordeaux, 7, 93–96. 25.4
+- [Brz97] Brzezinski, J. (1997). A generalization of Eichler’s trace formula. Collectanea Mathematica, 48, 53–61. 30.9.12
+- [Brz98] Brzezinski, J. (1998). On traces of the Brandt-Eichler matrices. Journal de Théorie des Nombres de Bordeaux, 10(2), 273–285. 25.4
+
+- [B+2003] Bump, D., Cogdell, J. W., de Shalit, E., Gaitsgory, D., Kowalski, E. & Kudla, S. S. (2003). An introduction to the Langlands program, eds. J. Bernstein and S. Gelbart. Boston: Birkhäuser. 1.4
+- [BBI2001] Burago, D., Burago, Y. & Ivanov, S. (2001). A course in metric geometry, Graduate Studies in Mathematics (Vol. 33). American Mathematical Society. 33.2.8
+- [Bus55] Busemann, H. (1955). The geometry of geodesics. New York: Academic Press Inc. 33.2.8
+- [BFS2008] Buser, P., Flach, N. & Semmler, K.-D. (2008). Spectral rigidity and discreteness of 2233-groups, with an appendix by Colin MacLachlan and Gerhard Rosenberger. Mathematical Proceedings of the Cambridge Philosophical Society, 144(1), 145–180. 31.8
+- [BR85] Bushnell, C. J., Reiner, I. (1985). A survey of analytic methods in non-commutative number theory, Orders and their applications (Oberwolfach, 1984). Lecture Notes in Mathematics (Vol. 1142, pp. 50–87). Berlin: Springer. 26.3.14
+- [CFKP97] Cannon, J. W., Floyd, W. J., Kenyon, R. & Parry, W. R. (1997). Hyperbolic geometry, Flavors of geometry, ed. Silvio Levy, MSRI Publications (Vol. 31, pp. 59–115). Cambridge: Cambridge University Press. 33.1, 36.3.17
+- [CNP2005] Cardona, G., Nart, E. & Pujolas, J. (2005). Curves of genus two over fields of even characteristic. Mathematische Zeitschrift, 250, 177–201. 43.3.10
+- [CQ2005] Cardona, G. & Quer, J. (2005). Field of moduli and field of definition for curves of genus 2, Computational aspects of algebraic curves, Lecture Notes Series Computer (Vol. 13, pp. 71–83). Hackensack, NJ: World Scientific Publishing. 43.3.10, 43.3.13
+- [Cas78] Cassels, J. W. S. (1978). Rational quadratic forms. London: Academic Press. 4.2, 14.4.4, 14.4.12
+- [Cas86] Cassels, J. W. S. (1986). Local fields, London Mathematical Society Student Texts (Vol. 3). Cambridge: Cambridge University Press. 12.2, 13.2
+- [Cas97] Cassels, J. W. S. (1997). An introduction to the geometry of numbers. Berlin: Springer. 17.5
+- [Cas2010] Cassels, J. W. S. (2010). Global fields, Algebraic number theory (2nd ed., pp. 42–84), eds. J. W. S. Cassels and A. Frölich. London: London Mathematical Society. 14.4, 27.4, 27.4.16
+- [Cay1845a] Cayley, A. (1845). On certain results relating to quaternions. Philosophical Magazine, 26, 141–145. 1.2
+- [Cay1845b] Cayley, A. (1845). On Jacobi’s elliptic functions, in reply to the Rev. B. Bronwin; and on quaternions. Philosophical Magazine, 26, 208–211. 1.2
+- [CCL2013] Cerri, J.-P., Chaubert, J. & Lezowski, P. (2013). Euclidean totally definite quaternion fields over the rational field and over quadratic number fields. International Journal of Number Theory, 9(3), 653–673.
+
+- [CX2004] Chan, W. K. & Xu, F. (2004). On representations of spinor genera. Compositio Mathematica, 140(2), 287–300. 31.7, 31.7.7
+- [CDL2015] Chapman, A., Dolphin, A. & Laghribi, A. (2016). Total linkage of quaternion algebras and Pfister forms in characteristic two. Journal of Pure and Applied Algebra, 220, 3676–3691. 8.2
+- [Cha2020] Chari, S. (2020). Metacommutation of primes in central simple algebras. Journal of Number Theory, 206, 296–309.
+- [CGL2009] Charles, D., Goren, E. & Lauter, K. (2009). Families of Ramanujan graphs and quaternion algebras, Groups and Symmetries. CRM Proceedings Lecture Notes, 47, 53–80. 41.2.14
+- [Chev34] Chevalley, C. (1934). Sur certains idéaux dans un algèbre simple. Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg, 10, 83–105. 30.3.17
+- [Chev36] Chevalley, C. (1936). L’arithmétique dans les algèbres de matrices. Actualités Sci. Ind., 323.
+- [CSV2019] Chari, S., Smertnig, D. & Voight, J. (2019). On basic and Bass quaternion orders. arXiv:1903.00560. 24.5
+- [Chi2009] Childress, N. (2009). Class field theory, Universitext. New York: Springer. 27
+- [CF99] Chinburg, T. & Friedman, E. (1999). An embedding theorem for quaternion algebras. Journal of the London Mathematical Society (2), 60(1), 33–44. 31.1.8, 31.7, 31.7.7
+- [CF2000] Chinburg, T. & Friedman, E. (2000). The finite subgroups of maximal arithmetic Kleinian groups. Annales de l’Institut Fourier (Grenoble), 50(6), 1765–1798. 32.5, 32.6, 32.6.5
+- [Cli1878] Clifford, W. K. (1878). Applications of Grassmann’s extensive algebra. American Journal of Mathematics, 1, 350–358. 1.2
+- [Coh93] Cohen, H. (1993). A course in computational algebraic number theory. Graduate Texts in Mathematics (Vol. 138). Berlin: Springer-Verlag.
+- [CK2015] Cohn, H. & Kumar, A. (2015). Metacommutation of Hurwitz primes. Proceedings of the American Mathematical Society, 143(4), 1459–1469. 11.4.11
+- [Con] Conrad, K. (n.d) A multivariable Hensel’s lemma, preprint, http://kconrad.math.uconn.edu/blurbs/gradnumthy/multivarhensel.pdf.
+- [CG93] Conrey, J. B. & Ghosh, A. (1993). On the Selberg class of Dirichlet series: Small degrees. Duke Mathematical Journal, 72(3), 673–693.
+- [Con2012] Conway, J. B. (2012). A course in abstract analysis, Graduate Studies in Mathematics (Vol. 141). Providence, RI: American Mathematical Society. 3.2.11
+- [CSl88] Conway, J. H. & Sloane, N. J. A. (1988). Sphere packings, lattices and groups, Grundlehren der Mathematischen Wissenschaften (Vol. 290). New York: Springer. 11.5.7
+
+- [CSm2003] Conway, J. H. & Smith, D. A. (2003). On quaternions and octonions: Their geometry, arithmetic, and symmetry. Natick, MA: A. K. Peters Ltd. 1.2, 11.1, 11.2.4, 11.4.11, 11.5
+- [Cox89] Cox, D. A. (1989). Primes of the form x2 + ny2: Fermat, class field theory, and complex multiplication. New York: Wiley. 16.1, 16.5.19, 17.1, 30.9.9
+- [Coxtr40] Coxeter, H. S. M. (1940). The binary polyhedral groups and other generalizations of the quaternion group. Duke Mathematical Journal, 7, 367–379. 32.4
+- [Cro64] Crowe, M. J. (1964). A history of vector analysis. Mineola, NY: Dover Press. 1.1, 1.2
+- [CR62] Curtis, C. W. & Reiner, I. (1962). Representation theory of finite groups and associative algebras. New York: Wiley. 9.3
+- [CR81] Curtis, C. W. & Reiner, I. (1981). Methods of representation theory, Volume I: With applications to finite groups and orders. New York: Wiley. 7.2, 7.2.20, 7.9, 9.2, 10.2, 17.3.7, 17.7.27, 18.3.9, 20.1.4, 20.2, 20.3.6, 20.4, 20.6, 22.2, 24.4, 24.5
+- [CR87] Curtis, C. W. & Reiner, I. (1987). Methods of representation theory, Volume II: With applications to finite groups and orders. New York: Wiley. 12.4.4, 18.4.11, 20.1.4, 20.7, 20.7.13
+- [DT2008] Dasgupta, S. & Teitelbaum, J. (2008). The p-adic upper half plane, p-adic geometry, University Lecture Series (Vol. 45, pp. 65–121). Providence, RI: American Mathematical Society. 23.5
+- [Dei2005] Deitmar, A. (2005). A first course in harmonic analysis, Universitext (2nd ed.). New York: Springer. 29.3
+- [DE2009] Deitmar, A. & Echterhoff, S. (2009). Principles of harmonic analysis, Universitext. New York: Springer. 29.3, 29.3 .3, 29.3.10, 29.4
+- [Del71] Deligne, P. (1971). Travaux de Shimura, Séminaire Bourbaki, 23ème année (1970/71), Exp. No. 389, 123–165, Lecture Notes in Mathematics (Vol. 244). Berlin: Springer. 38.7.20, 43.8.7
+- [Del74] Deligne, P. (1974). La conjecture de Weil. I. Publications Mathématiques de l’IHÉS, 43, 273–307. 41.2.14
+- [DR80] Deligne, P. & Ribet, K. A. (1980). Values of abelian L-functions at negative integers over totally real fields. Inventiones Mathematicae, 59, 227–286. 26.1.9
+- [Dem2007] Dembélé, L. (2007). Quaternionic Manin symbols, Brandt matrices and Hilbert modular forms. Mathematics of Computation, 76(258), 1039–1057. 41.5.12
+- [DD2008] Dembélé, L. & Donnelly, S. (2008). Computing Hilbert modular forms over fields with nontrivial class group, Algorithmic number theory (Banff, 2008). Lecture Notes in Computer Science (Vol. 5011, pp. 371–386). Berlin: Springer. 41.5.12
+- [DV2013] Dembélé, L. & Voight, J. (2013). Explicit methods for Hilbert modular forms, Elliptic curves, Hilbert modular forms and Galois deformations (pp. 135–198). Basel: Birkhauser. 41.5.12
+
+- [dR71] de Rham, G. (1971). Sur les polygons générateurs de groups Fuchsiens. Enseignement Mathématique, 17, 49–61. 37.6.5
+- [DG89] Deturck, D. M. & Gordon, C. S. (1989). Isospectral deformations II: Trace formulas, metrics, and potentials, with an appendix by Kyung Bai Lee. Communications on Pure and Applied Mathematics, 42, 1067–1095. 31.8
+- [Deu41] Deuring, M. (1941). Die Typen der Multiplikatorenringe elliptischer Funktionenkörper. Abhandlungen aus dem mathematischen Seminar der Hansischen Universität, 14, 197–272. 42.1
+- [Deu51] Deuring, M. (1951). Die Anzahl der Typen von Maximalordnungen einer definiten Quaternionenalgebra mit primer Grundzahl. Über. Deutsch. Mat. Verein., 54, 24–41. 30.9
+- [Deu68] Deuring, M. (1968). Algebren, Ergebnisse der Mathematik und ihrer Grenzgebiete (Vol. 41). Berlin-New York: Springer. 29.10.24
+- [DS2005] Diamond, F. & Shurman, J. (2005). A first course in modular forms, Graduate Texts in Mathematics (Vol. 228). New York: Springer. 35, 40.1, 40.3, 40.5, 40.5.12
+- [Dic03] Dickson, L. E. (1903). Definitions of a linear associative algebra by independent postulates. Transactions of the American Mathematical Society, 4(1), 21–26. 1.2
+- [Dic12] Dickson, L. E. (1912). Linear algebras. Transactions of the American Mathematical Society, 13(1), 59–73. 1.2
+- [Dic14] Dickson, L. E. (1914). Linear associative algebras and abelian equations. Transactions of the American Mathematical Society, 15, 31–46. 1.2, 1.3
+- [Dic19] Dickson, L. E. (1919). On quaternions and their generalization and the history of the eight square theorem. Annals of Mathematics (2), 20(3), 155–171. 1.1, 1.3
+- [Dic23] Dickson, L. E. (1923). Algebras and their arithmetics. Chicago: The University of Chicago Press. 1.2, 1.3
+- [Dic24] Dickson, L. E. (1924). On the theory of numbers and generalized quaternions. American Journal of Mathematics, 46(1), 1–16. 1.3
+- [Dic71] Dickson, L. E. (1971). History of the theory of numbers, Volume II: Diophantine analysis. New York: Chelsea. 1.4
+- [DS2014] Diestel, J. & Spalsbury, A. (2014). The joys of Haar measure, Graduate Studies in Mathematics (Vol. 150). American Mathematical Society. 29.3
+- [Die48] Dieudonné, J. (1948). Sur les groupes classiques, Actualitiés scientifique et industrielles, no. 1040, Paris, Hermann. 3.5.3
+- [Die53] Dieudonné, J. (1953). On the structure of unitary groups (II). American Journal of Mathematics, 75, 665–678. 3.5.3
+- [DK95] Diek, A., Kantowski, R. (1995). Some Clifford algebra history, Clifford Algebras and Spinor Structures, Mathematics and Its Applications (Vol. 321, pp. 3–12). 1.2
+- [DM89] Dimitrić, R. & Goldsmith, B. (1989). The mathematical tourist: Sir William Rowan Hamilton. The Mathematical Intelligencer, 11(2), 29–30. 1.1
+- [Dix77] Dixmier, J. (1977). C∗-algebras, Translated from the French by Francis Jellett, North-Holland Mathematical Library (Vol. 15). North-Holland, Amsterdam. 3.2.11
+- [Don2011] Donaldson, S. (2011). Riemann surfaces. Oxford: Oxford University Press. 33.8.6
+- [Dra83] Draxl, P. K. (1983). Skew fields. Cambridge: Cambridge University Press. 7.5
+- [DK68] Drozd, Yu. A. & Kirichenko, V. V. (1968). Hereditary orders, Math. Inst. Acad. Sci. Ukranian SSR, translated from Ukrainskii Mat. Zhurnal, 20(2), 246–248. 21.4
+- [DKR67] Drozd, Yu. A., Kirichenko, V. V. & Roı̆ter, A. V. (1967). On hereditary and Bass orders, Math. USSR-Izvestija, translated from Izv. Akad. Nauk SSSR, 1(6), 1357–1375. 21.4, 24.2.24, 24.4, 24.5
+- [DK94] Drozd, Y. A. & Kirichenko, V. V. (1994). Finite dimensional algebras, with an appendix by Vlastimil Dlab, translated by Vlastimil Dlab. Berlin: Springer. 7.2, 7.9
+- [EGM2008] Edixhoven, B., van der Geer, G. & Moonen, B. (2008). Modular forms. Modular forms on Schiermonnikoog. Cambridge: Cambridge University Press. 1.4
+- [Eic36] Eichler, M. (1936). Untersuchungen in der Zahlentheorie der rationalen Quaternionenalgebren. Journal für die reine und angewandte Mathematik, 174, 129–159. 1.4, 23.4.22, 24.1.5, 24.5
+- [Eic37] Eichler, M. (1937). Bestimmung der Idealklassenzahl in gewissen normalen einfachen Algebren. Journal für die reine und angewandte Mathematik, 176, 192–202. 28.6.11
+- [Eic38a] Eichler, M. (1938). Allgemeine Kongruenzklasseneinteilungen der Ideale einfacher Algebren über algebraischen Zahlkörper und ihre L-Reihen. Journal für die reine und angewandte Mathematik, 179, 227–251. 26.8, 28.6.11
+- [Eic38b] Eichler, M. (1938). Über die Idealklassenzahl total definiter Quaternionenalgebren. Mathematische Zeitschrift, 43(1), 102–109. 26.1.14, 30.6.18
+- [Eic38c] Eichler, M. (1938). Über die Idealklassenzahl hyperkomplexer Systeme. Mathematische Zeitschrift, 43(1), 481–494. 28.6.11
+- [Eic53] Eichler, M. (1974). Quadratische Formen und orthogonale Gruppen, Grundlehren der mathematischen Wissenschaften (Vol. 63). New York: Springer. 1.4, 4.2, 4.2.19, 22.5.13
+- [Eic55-56] Eichler, M. (1955–56). Lectures on modular correspondences, Tata Institute of Fundamental Research, Bombay. 14.5.2, 25.3
+- [Eic56a] Eichler, M. (1956). Zahlentheorie, Zur, der Quaternionen-Algebren. Journal für die reine und angewandte Mathematik, 195, 127–151; Berichtigung zu der Arbeit “Zur Zahlentheorie der Quaternionen-Algebren”. Journal für die reine und angewandte Mathematik, 197, 220 (1957). 1.4, 23.4.22, 23.1, 25.3, 26.1.14, 30.3.17, 30.6.18, 30.8.8, 30.9.12, 41.5.11
+- [Eic56b] Eichler, M. (1956). Über die Darstellbarkeit von Mdoulformen durch Thetareihen. Journal für die reine und angewandte Mathematik, 195, 156–171. 1.4
+- [Eic56c] Eichler, M. (1956). Modular correspondences and their representations. Journal of the Indian Mathematical Society (N.S.), 20, 163–206. 23.4.22
+- [Eic58] Eichler, M. (1958). Quadratische Formen und Modulfunktionen. Acta Arithmetica, 4, 217–239. 1.4
+- [Eic73] Eichler, M. (1973). The basis problem for modular forms and the traces of the Hecke operators, Modular functions of one variable, I (Proceedings, International Summer School, University of Antwerp, Antwerp, 1972). Lecture Notes in Mathematics (Vol. 320, pp. 75–151). Berlin: Springer; Correction to: “The basis problem for modular forms and the traces of the Hecke operators”, Modular functions of one variable, IV (Proceedings, International Summer School, University of Antwerp, Antwerp, 1972), Lecture Notes in Mathematics (Vol. 476, pp. 145–147). Berlin: Springer (1975). 1.4, 23.4.22, 30.3.17, 30.6.18, 40.4, 41.5.11
+- [Eic77] Eichler, M. (1977). On theta functions of real algebraic number fields. Acta Arithmetica, 33, 269–292. 41.5.11
+- [EM45] Eilenberg, S. & Mac Lane, S. (1945). General theory of natural equivalences. Transactions of the American Mathematical Society, 58, 231–294. 19.3.11
+- [Elk98] Elkies, N. D. (1998). Shimura curve computations, Algorithmic number theory (Portland, OR, 1998). Lecture Notes in Computer Science (Vol. 1423, pp. 1–47). Berlin: Springer. 43.2.19
+- [EKM2008] Elman, R. S., Karpenko, N. & Merkurjev, A. (2008). The algebraic and geometric theory of quadratic forms (Vol. 56). American Mathematical Society. 6.3
+- [EGM98] Elstrodt, J., Grunewald, F. & Mennicke, J. (1998). Groups acting on hyperbolic space: Harmonic analysis and number theory. Berlin: Springer. 36.1, 40.2.24
+- [EP94] Epstein, D. B. A. & Petronio, C. (1994). An exposition of Poincaré’s polyhedron theorem. Enseignement Mathématique, 40, 113–170. 37.6, 37.6.5
+- [Ewe82] Ewell, J. A. (1982). A simple derivation of Jacobi’s four-square formula. Proceedings of the American Mathematical Society, 85(3), 323–326. 1.4
+- [Fad65] Faddeev, D. K. (1965). Introduction to multiplicative theory of modules of integral representations, Algebraic number theory and representations, Proceedings of the Steklov Institute of Mathematics (Vol. 80, pp. 164–210). Providence, RI: American Mathematical Society (1968). 15.6, 16.8, 20.3.6
+- [FD93] Farb, B. & Keith Dennis, R. (1993). Noncommutative algebra, Graduate Texts in Mathematics (Vol. 144). New York: Springer. 7.2
+- [Fen98] Fenster, D. D. (1998). Leonard Eugene Dickson and his work in the Arithmetics of Algebras. Archive for History of Exact Sciences, 52(2), 119–159. 1.2
+- [FS2007] Fenster, D. D. & Schwermer, J. (2007). Beyond class field theory: Helmut Hasse’s arithmetic in the theory of algebras in 1931. Archive for History of Exact Sciences, 61, 425–456. 1.3, 14.6
+- [Fin89] Fine, B. (1989). The algebraic theory of the Bianchi groups. New York: Marcel Dekker. 35.5, 36.4.4, 36.8
+- [Fit2011] Fitzgerald, R. W. (2011). Norm Euclidean quaternionic orders. INTEGERS, 11(A58). 17.10
+- [Fol95] Folland, G. (1995). A course in abstract harmonic analysis, Studies in Advanced Mathematics. Boca Raton, FL: CRC Press. 29.4
+- [For72] Ford, L. R. (1972). Automorphic functions (2nd ed.). New York: Chelsea. 33.1, 37.2.9
+- [FGS2016] Forsyth, A., Gurev, J. & Shrima, S. (2016). Metacommutation as a group action on the projective line over Fp. Proceedings of the American Mathematical Society, 144(11), 4583–4590.
+- [FK1890-2] Fricke, R. & Klein, F. (1890, 1892). Vorlesungen über die Theorie der elliptischen Modulfuctionen (Vols. 1 and 2). Leipzig: B.G. Teubner. 1.4, 1.4.4
+- [FK1897] Fricke, R. & Klein, F. (1897). Vorlesungen über die Theorie der automorphen Functionen. Erster Band: Die gruppentheoretischen Grundlagen. Leipzig: B.G. Teubner. 1.4
+- [FK12] Fricke, R. & Klein, F. (1912). Vorlesungen über die Theorie der automorphen Functionen. Zweiter Band: Die funktionentheoretischen Ausführungen und die Anwendungen. Leipzig: B.G. Teubner. 1.4
+- [Fro1878] Frobenius, F. G. (1878). Über lineare Substitutionen und bilineare Formen. Journal für die reine und angewandte Mathematik, 84, 1–63. 1.2
+- [Frö75] Fröhlich, A. (1975). Locally free modules over arithmetic orders. Journal für die reine und angewandte Mathematik, 274(275), 112–124. 20.7, 20.7.23
+- [Frö73] Fröhlich, A. (1973). The Picard group of noncommutative rings, in particular of orders. Transactions of the American Mathematical Society, 180, 1–45. 18.4.11
+- [FRU74] Fröhlich, A., Reiner, I. & Ullom, S. (1974). Class groups and Picard groups of orders. Proceedings of the London Mathematical Society (3), 29, 405–434. 20.7.23
+- [FT91] Fröhlich, A. & Taylor, M.J. (1991). Algebraic number theory, Cambridge Studies in Advanced Mathematics (Vol. 27). Cambridge: Cambridge University Press. 9.3
+- [Fuj58] Fujisaki, G. (1958). On the zeta-function of the simple algebra over the field of rational numbers. Journal of the Faculty of Science, University of Tokyo. Section I, 7, 567–604. 27.6, 29.10.24
+
+- [FH91] Fulton, W. & Harris, J. (1991). Representation theory: A first course, Graduate Texts in Mathematics (Vol. 129). New York: Springer. 2.17
+- [GV2018] Galbraith, S. D. & Vercauteren, F. (2018). Computational problems in supersingular elliptic curve isogenies. Quantum Information Science, 17(10), Art. 265, 22pp. 1.5
+- [Gar2004] Garibaldi, S. (2004). The characteristic polynomial and determinant are not ad hoc constructions. American Mathematical Monthly, 111(9), 761–778. 7.8
+- [GS2010] Garibaldi, S. & Saltman, D. J. (2010). Quaternion algebras with the same subfields, Quadratic forms, linear algebraic groups, and cohomology (pp. 225–238). New York: Springer. 8.2.6, 14.18
+- [Gau00] Gauss, C. F. (1900). Mutation des Raumes, in Carl Friedrich Gauss Werke (Vol. 8, pp. 357–361). König. Gesell. Wissen.: Göttingen. 1.1
+- [Gau86] Gauss, C. F. (1986). Disquisitiones arithmeticae, Translated and with a preface by Arthur A. Clarke, revised by William C. Waterhouse, Cornelius Greither, and A. W. Grootendorst, and with a preface by Waterhouse. New York: Springer. 25.1, 25.2.19, 30.1
+- [GMMR97] Gehring, F. W., Maclachlan, C., Martin, G. J. & Reid, A. W. (1997). Arithmeticity, discreteness and volume. Transactions of the American Mathematical Society, 349, 3611–3643. 32.7
+- [Gel84] Gelbart, S. (1984). An elementary introduction to the Langlands program. Bulletin of the American Mathematical Society (N.S.), 10(2), 177–219. 1.4, 41.5.11
+- [GM2004] Gelbart, S. S. & Miller, S. D. (2004). Riemann’s zeta function and beyond. Bulletin of the American Mathematical Society (N.S.), 41(1), 59–112. 26.3.15
+- [GG90] Gel’fand, I. M., Graev, M. I. & Pyatetskii-Shapiro, I. I. (1990). Representation theory and automorphic functions (K. A. Hirsch, Trans.), Generalized Functions (Vol. 6). Boston: Academic Press. 37.7
+- [Gib1891] Gibbs, J. W. (1891). On the rôle of quaternions in the algebra of vectors. Nature, 43, 511–513. 1.1
+- [Gir83] Girard, P. R. (1984). The quaternion group and modern physics. European Journal of Physics, 5, 25–32. 1.5
+- [GT2010] Giraud, O. & Thas, K. (2010). Hearing the shape of drums: Physical and mathematical aspects of isospectrality. Reviews of Modern Physics, 82, 2213–2255. 31.8
+- [God58a] Godement, R. (1958–1960). Les fonctions ζ des algèbres simples, I, Séminaire N. Bourbaki, exp. no. 171, 27–49. 29.10.24
+- [God58b] Godement, R. (1958–1960). Les fonctions ζ des algèbres simples, II, Séminaire N. Bourbaki, , exp. no. 176, 109–128. 29.10.24
+- [God62] Godement, R. (1962/63). Domaines fondamentaux des groupes arithmétiques, 1964 Séminaire Bourbaki, 1962/63, Fasc. 3, No. 257, Secrétariat mathématique, Paris. 38.5.6
+- [GJ72] Godement, R. & Jacquet, H. (1972). Zeta functions of simple algebras. Lecture Notes in Mathematics (Vol. 260). Berlin: Springer. 29.10.24
+- [Gol85] Goldfeld, D. (1985). Gauss’ class number problem for imaginary quadratic fields. Bulletin of the American Mathematical Society, 13, 23–37. 25.2.19
+- [Gor2000] Gordon, C. S. (2000). Survey of isospectral manifolds, Handbook of differential geometry (Vol. I, pp. 747–778). North-Holland, Amsterdam.
+- [Gor2009] Gordon, C. S. (2009). Sunada’s isospectrality technique: Two decades later, Spectral analysis in geometry and number theory, Contemporary Mathematics (Vol. 484, pp. 45–58). Providence, RI: American Mathematical Society.
+- [Gol71] Goldstein, L. J. (1971). Analytic number theory. Englewood Cliffs, N.J.: Prentice-Hall Inc. 27.4
+- [Gor2012] Gordon, C. S. (2012). Orbifolds and their spectra, Spectral geometry, Proceedings of Symposia in Pure Mathematics (Vol. 84, pp. 49–71). Providence, RI: American Mathematical Society.
+- [GWW92] Gordon, C., Webb, D. L. & Wolpert, S. (1992). One cannot hear the shape of a drum. Bulletin of the American Mathematical Society (N.S.), 27(1), 134–138. 31.8
+- [Gor52] Gorenstein, D. (1952). An arithmetic theory of adjoint plane curves. Transactions of the American Mathematical Society, 72, 414–436. 24.2.24
+- [Gou97] Gouvêa, F. Q. (1997). p-adic numbers: An introduction, Universitext (2nd ed.). Berlin: Springer. 12.1
+- [Gras1862] Grassmann, H. (1862). Die, Ausdehnungslehre. Vollstaändig und in strenger Form begründet [Extension theory]. Berlin: Wiegand. 1.1
+- [Grav1882] Graves, R. P. (1882). Life of Sir William Rowan Hamilton, Volume I, Dublin University Press. 1.1
+- [Grav1885] Graves, R. P. (1885). Life of Sir William Rowan Hamilton, Volume II, Dublin University Press. 1.1, 1.1
+- [Grav1889] Graves, R. P. (1889). Life of Sir William Rowan Hamilton, Volume III, Dublin University Press. 1.1, 1.1
+- [Gray94] Gray, J. (1994). On the history of the Riemann mapping theorem. Rendiconti del Circolo Matematico di Palermo, Serie II, Supplemento, 34, 47–94. 34.8.3
+- [Gray2000] Gray, J. (2000). Linear differential equations and group theory from Riemann to Poincaré (2nd ed.). Boston: Birkhäuser. 1.4
+- [Gray2013] Gray, J. (2013). Henri Poincaré: A scientific biography. Princeton: Princeton University Press. 1.4
+- [Gri28] Griffiths, L. W. (1928). Generalized quaternion algebras and the theory of numbers. American Journal of Mathematics, 50(2), 303–314. 1.3
+- [Gro87] Gross, B. H. (1987). Heights and the special values of L-series, Number theory (Montreal, Quebec, 1985). CMS Conference Proceedings (Vol. 7, pp. 115–187). Providence, RI: American Mathematical Society. 42.3.13
+- [Gro99] Gross, B. (1999). Algebraic modular forms. Israel Journal of Mathematics, 113, 61–93. 41.2.15
+- [GrLu2009] Gross, B. H. & Lucianovic, M. W. (2009). On cubic rings and quaternion rings. Journal of Number Theory, 129(6), 1468–1478. 3.15, 22.4, 22.4.3, 22.5.13, 24.2
+- [Gro85] Grosswald, E. (1985). Representations of integers as sums of squares. New York: Springer. 30.2
+- [GB2008] Grove, L. C. & Benson, C. T. (1985). Finite reflection groups (2nd ed.), Graduate Texts in Mathematics (Vol. 99). New York: Springer. 11.5
+- [GrLe87] Gruber, P. M. & Lekkerkerker, C. G. (1987). Geometry of numbers (2nd ed.). New York: North-Holland. 17.5
+- [GQ2004] Guo, X. & Qin, H. (2004). An embedding theorem for Eichler orders. Journal of Number Theory, 107(2), 207–214. 31.7, 31.7.7
+- [Grov2002] Grove, L. C. (2002). Classical groups and geometric algebra, Graduate Studies in Mathematics (Vol. 39). American Mathematical Society. 4.2, 6.3, 28.8
+- [Hae84] Haefliger, A. (1984). Groupoides d’holonomie et classifiants, Structure transverse des feuilletages, Toulouse 1982. Astérisque, 116, 70–97. 34.8.15
+- [HM2006] Hallouin, E. & Maire, C. (2006). Cancellation in totally definite quaternion algebras. Journal für die reine und angewandte Mathematik, 595, 189–213. 20.7
+- [Ham1843] Hamilton, W. R. (1843). On a new species of imaginary quantities connected with a theory of quaternions. Proceedings of the Royal Irish Academy, 2, 424–434. 1.1
+- [Ham1844] Hamilton, W. R. (1844). On quaternions, or on a new system of imaginaries in algebra: Copy of a letter from Sir William R. Hamilton to John T. Graves, Esq. on quaternions. Philosophical Magazine, 25, 489–495. 1.2
+- [Ham1853] Hamilton, W. R. (1853). Lectures on quaternions. Cambridge: Cambridge University Press. 1.1
+- [Ham1866] Hamilton, W. R. (1866). Elements of quaternions. Cambridge: Cambridge University Press. 1.1.5, 1.1
+- [Ham1899] Hamilton’s quaternions, review of Elements of quaternions. Nature, 387 (1899, August 24). 1.1
+- [Ham67] Hamilton, W. R. (1967). The mathematical papers of Sir William Rowan Hamilton, Vol. III: Algebra, H. Halberstam and R. E. Ingram (Eds.). Cambridge University Press. 1.1, 1.1
+- [Hanlon81] Hanlon, P. (1981). Applications of quaternions to the study of imaginary quadratic class groups, Ph.D. thesis, California Institute of Technology. 30.2
+- [Hankin80] Hankins, T. L. (1980). William Rowan Hamilton. Johns Hopkins University Press. 1.1, 1.1
+- [Hans2006] Hanson, A. J. (2006). Visualizing quaternions. San Francisco: Morgan Kaufmann. 1.5, 2.4.22
+- [Hap80] Happel, D. (1980). Klassifikationstheorie endlich-dimensionaler Algebren in der Zeit von 1880 bis 1920. Enseignement Mathématique (2), 26(1–2), 91–102. 1.2
+- [Har63a] Harada, M. (1963). Hereditary orders. Transactions of the American Mathematical Society, 107(2), 273–290. 20.3, 21.4
+- [Har63b] Harada, M. (1963). Structure of hereditary orders over local rings. Journal of Mathematics, Osaka City University, 14, 1–22. 21.4
+- [Har63c] Harada, M. (1963c). Hereditary orders in generalized quaternions Dτ. Journal of Mathematics, Osaka City University, 14, 71–81. 21.4
+- [Har1881] Hardy, A. S. (1881). Elements of quaternions. Boston: Ginn, Heath, and Company.
+- [HFK94] Hart, J. C., Francis, G. K. & Kauffman, L. H. (1994). Visualizing quaternion rotation. ACM Transactions on Graphics, 13(3), 256–276. 1.5
+- [Har77] Hartshorne, R. (1977). Algebraic geometry, Graduate Texts in Mathematics (Vol. 52). New York: Springer. 4.13, 9.16
+- [Hash77] Hashimoto, K. (1977). Twisted trace formula of the Brandt matrix. Proceedings of the Japan Academy, Series A, 53, 98–102. 30.6.18
+- [HM95] Hashimoto, K. & Murabayashi, N. (1995). Shimura curves as intersections of Humbert surfaces and defining equations of QM-curves of genus two. Tôhoku Mathematical Journal, 47, 271–296. 43.2.21
+- [Hass34] Hasse, H. (1934). Über gewisse Ideale in einer einfachen Algebra. Act. Sci. Ind. Paris, 109, 12–16. 30.3.17
+- [Hass52] Hasse, H. (1952). Über die Klassenzahl abelscher Zahlkörper. Berlin: Akademie-Verlag. 39.4.11
+- [Hass67] Hasse, H. (1967). History of class field theory. In J. W. S. Cassels & A. Fröhlich (Eds.), Algebraic number theory (pp. 266–279). New York: Academic Press. 1.3
+- [Haw2000] Hawkins, T. (2000). The emergence of the theory of Lie groups: An essay in the history of mathematics, 1869–1926. New York: Springer. 1.2
+- [Hec40] Hecke, E. (1940). Analytische Arithmetik der positiven quadratischen Formen. Danske Videnskabernes Selskab. Matematisk-fysiske Meddelelser, 17(12). 1.4, 41.5.11
+- [Heeg52] Heegner, K. (1952). Diophantische Analysis und Modulfunktionen. Mathematische Zeitschrift, 56, 227–253. 25.2.19
+- [Hel2001] Helgason, S. (2001). Differential geometry, Lie groups, and symmetric spaces, Graduate Studies in Mathematics (Vol. 34). Providence, RI: American Mathematical Society. 34.6.7
+- [Herm1854] Hermite, C. (1854). Sur la théorie des formes quadratiques: Premier mémoire. Journal für die reine und angewandte Mathematik, 47, 307–342. 22.5.13
+- [Hey29] Hey, K. (1929). Analytische Zahlentheorie in Systemen hyperkomplexer Zahlen, Ph.D. dissertation, Universität Hamburg. 25.1, 26.8, 29.10.24, 38.4.5
+- [Hij74] Hijikata, H. (1974). Explicit formula of the traces of Hecke operators for Γ₀(N). Journal of the Mathematical Society of Japan, 26(1), 56–82. 23.4, 23.4.22, 30.6, 30.6.18, 41.5.11
+
+= 参考文献
+
+- [HPS89a] Hijikata, H., Pizer, A. K. & Shemanske, T. R. (1989). 模形式在 $Gamma_0(N)$ 上的基问题. Memoirs of the American Mathematical Society, 82(418). 1.4, 24.5.7, 30.6.18, 41.5.11
+- [HPS89b] Hijikata, H., Pizer, A. & Shemanske, T. (1989). 四元数代数中的序. Journal für die reine und angewandte Mathematik, 394, 59–106. 24.5.7, 30.6.18
+- [HN94] Hijikata, H. & Nishida, K. (1994). 非半单代数中的 Bass 序. Journal of Mathematics Kyoto University, 34(4), 797–837. 21.4, 21.5
+- [HS73] Hijikata, H. & Saito, H. (1973). 关于模形式由 theta 级数表示, Number Theory, Algebraic Geometry, and Commutative Algebra in honor of Y. Akizuki (pp. 13–21). Kinokuniya, Tokyo. 41.5.11
+- [Hil32] Hilbert, D. (1932). 文集，第 1 卷：数论. Berlin: Springer. 14.6.4
+- [Hir53] Hirzebruch, F. (1953). 关于两个复变量的多值解析函数的四维黎曼曲面. Mathematische Annalen, 126, 1–22. 35.4
+- [Hir91] Hirzebruch, F. (1991). 除代数与拓扑, Numbers, Graduate Texts in Mathematics (Vol. 123, pp. 281–302). New York: Springer. 1.2
+- [HK2004] Hoehnke, H.-J. & Knus, M.-A. (2004). 代数、它们的不变量与 $K$-形式：纪念 Heinrich Brandt 逝世 50 周年, preprint, 2004. https://people.math.ethz.ch/~knus/papers/brandt04.pdf. 1.4
+- [Hun99] Huneke, C. (1999). Hyman Bass 与无处不在性：Gorenstein 环, Algebra, K-theory, groups, and education (New York, 1997). Contemporary Mathematics (Vol. 243, pp. 55–78). Providence, RI: American Mathematical Society. 24.2.24
+- [Hur1898] Hurwitz, A. (1898). 任意多个变量的二次型的复合, Nach. der köbig. Gesell. Wissen. Göttingen, Math.-Physik. Klasse, 309–316. 1.3
+- [Hur1896] Hurwitz, A. (1896). 四元数的数论. Nachrichten der Gesellschaft der Wissenschaften zu Göttingen, 314–340. 1.3
+- [Hur19] Hurwitz, A. (1919). 四元数的数论讲义. Berlin: Springer. 1.3, 11.1
+- [Ibu82] Ibukiyama, T. (1982). 关于具有某些最优嵌入的有理数域上除四元数代数的极大序. Nagoya Mathematical Journal, 88, 181–195. 15.5.7
+- [Igu60] Igusa, J.-I. (1960). genus 2 的模空间算术簇. Annals of Mathematics, 72(3), 612–649. 43.3.5, 43.3.8, 43.5.7
+- [Ive92] Iversen, B. (1992). 双曲几何, London Mathematical Society Student Texts (Vol. 25). Cambridge: Cambridge University Press. 33.1, 36.1
+- [Iwa92] Iwasawa, K. (1992). 致 J. Dieudonné 的信，日期为 1952 年 4 月 8 日, Zeta functions in geometry, N. Kurokawa and T. Sunada (Eds.), Advanced Studies in Pure Mathematics (Vol. 21, pp. 445–450). 29.10.24
+- [Jaci68] Jacobinski, H. (1968). 序上的格的属与分解. Acta Mathematica, 121, 1–29. 20.7.23
+- [Jaci71] Jacobinski, H. (1971). 关于遗传序的两个注记. Proceedings of the American Mathematical Society, 28(1), 1–8. 21.2, 21.4
+- [Jacn74] Jacobson, N. (1974). Abraham Adrian Albert（1905–1972）. Bulletin of the American Mathematical Society, 80, 1075–1100. 1.3
+- [Jacn2009] Jacobson, N. (2009). 域上的有限维除代数. Berlin: Springer. 7.2, 8.2
+- [JL70] Jacquet, H. & Langlands, R. (1970). $GL(2)$ 上的自守形式. Lecture Notes in Mathematics (Vol. 114). New York: Springer. 1.4, 41.5.11
+- [JKS97] Jagy, W. C., Kaplansky, I. & Schiemann, A. (1997). 有 913 个正则三元型. Mathematika, 44(2), 332–341. 25.4
+- [Jah2010] Jahangiri, M. (2010). 算术四元数群的生成元与一个丢番图问题. International Journal of Number Theory, 6(6), 1311–1328. 32.1
+- [Jan96] Janusz, G. J. (1996). 代数数域（第 2 版）, Graduate Studies in Mathematics (Vol. 7). Providence, RI: American Mathematical Society. 14.4, 14.4.4, 14.4.12, 27.5
+- [JS87] Jones, G. A. & Singerman, D. (1987). 复函数：代数与几何的观点. Cambridge University Press. 33.1, 34.7
+- [Jun97] Jun, S. (1997). 关于某些本原序. Journal of Korean Mathematical Society, 34(4), 791–807. 24.5.7
+- [Jun08] Jung, H. W. E. (1908). 两个相互独立变量 $x,y$ 的代数函数在点 $x=a,y=b$ 附近的表示. Journal für die reine und angewandte Mathematik, 133, 289–314. 35.4
+- [Kac66] Kac, M. (1966). 能否听出鼓的形状？. American Mathematical Monthly, 73(4), part II, 1–23.
+- [Kap69] Kaplansky, I. (1969). 四元数代数的子模. Proceedings of the London Mathematical Society (3), 19, 219–232. 16.6, 16.6.9, 16.8, 16.18, 19.5.8
+- [Kar2010] Karoubi, M. (2010). $K$-理论：初等导论, Cohomology of groups and algebraic K-theory, Advanced Lectures in Mathematics (ALM) (Vol. 12, pp. 197–215). Somerville, MA: International Press. 12.4.4
+- [Kat85] Katok, S. (1985). 闭测地线、周期与模形式的算术. Inventiones mathematicae, 80, 469–480. 43.2.8
+- [Kat92] Katok, S. (1992). 富克斯群. Chicago: University of Chicago Press. 33.1, 33.6, 37.3, 37.7
+- [Kat2007] Katok, S. (2007). 与实分析相比较的 $p$-进分析, Student Mathematical Library (Vol. 37). Providence, RI: American Mathematical Society. 12.1
+- [Ker58] Kervaire, M. (1958). $n>7$ 时 $n$-球面的不可平行化性. Proceedings of the National Academy of Sciences, 44, 280–283. 1.2
+- [Kil1888] Killing, W. (1888). 连续有限变换群的复合. Mathematische Annalen, 31, 252–290; Mathematische Annalen, 33, 1–48; Mathematische Annalen, 34, 57–122 (1889); Mathematische Annalen, 36(2), 161–189 (1890). 1.2
+- [Kir2005] Kirschmer, M. (2005). 四元数代数中的构造性理想理论, Ph.D. thesis, Universität Ulm. 17.7.25
+- [Kir2014] Kirschmer, M. (2014). 极大整二次型的一类属. Journal of Number Theory, 136, 375–393. 25.4.7
+- [KL2016] Kirschmer, M. & Lorch, D. (2016). 具有小类数的数域上的三元二次型. Journal of Number Theory, 161, 343–361. 26.7, 26.7.4
+- [KLwww] Kirschmer, M. & Lorch, D. 三元二次型的一类属, website http://www.math.rwth-aachen.de/~kirschme/orders/. 26.7.4
+- [Kle1878] Klein, F. (1878–1879). 椭圆函数的变换与五次方程的求解. Mathematische Annalen, 14, 111–172. 1.4
+- [Kle56] Klein, F. (1956). 二十面体及五次方程求解讲义, translated by George Gavin Morrice (2nd revised ed.). New York: Dover Publications. 32.4
+- [Kle79] Klein F. (1979). 19 世纪数学的发展, translated by M. Ackerman, Lie Groups: History, frontiers and applications (Vol. IX). Brookline, Massachusetts: Math Sci Press. 34.3.10
+- [Klt2000] Kleinert, E. (2000). 斜域中的单位, Progress in Mathematics (Vol. 186). Basel: Birkhäuser Verlag. 28.8, 38.4
+- [Kna2016] Knapp, A. W. (2016). 高等代数, digital 2nd edition, East Setauket, New York. 27.4
+- [Kne66a] Kneser, M. (1965). 代数群中的强逼近 I. Journal für die reine und angewandte Mathematik, 218, 190–203. 28.7.10, 28.8
+- [Kne66b] Kneser, M. (1966). 强逼近, Algebraic Groups and Discontinuous Subgroups (Boulder, Colorado, 1965). Proceedings of Symposia in Pure Mathematics (pp. 187–196). Providence, RI: American Mathematical Society. 28.7.10, 28.8
+- [KKOPS86] Kneser, M., Knus, M.-A., Ojanguren, M., Parimala, R. & Sridharan, R. (1986). 四元二次型的复合. Compositio Mathematica, 60(2), 133–150. 19.5.8
+- [Knu88] Knus, M.-A. (1988). 二次型、克利福德代数与旋量, Seminários de Matemática, 1. Universidade Estadual de Campinas, Instituto de Matemática, Estatística e Ciência da Computação, Campinas. 9.7
+- [Knu93] Knus, M.-A. (1993). 关于 Albert 型与两个四元数代数的张量积. Bulletin of the Belgian Mathematical Society, 45, 333–337. 8.2.6
+- [KMRT98] Knus, M.-A., Merkurjev, A., Rost, M. & Tignol, J.-P. (1998). 对合映射之书, American Mathematical Society Colloquium Publications (Vol. 44). Providence, RI: American Mathematical Society. 4.4.6, 5.6, 5.6.11
+- [Kob84] Koblitz, N. (1984). $p$-进数、$p$-进分析与 zeta 函数, Graduate Texts in Mathematics (Vol. 58, 2nd ed.). New York: Springer. 12.1
+- [Koh96] Kohel, D. (1996). 有限域上椭圆曲线的自同态环. Berkeley: University of California. Ph.D. thesis. 42.3.6
+- [Koh2001] Kohel, D. (2001). 四元数的 Hecke 模结构, Class field theory: Its centenary and prospect (Tokyo, 1998). K. Miyake (Ed.), Advanced Studies in Pure Mathematics (Vol. 30, pp. 177–195). Tokyo: Mathematical Society of Japan. 41.5.12
+- [KV2003] Kohel, D. R. & Verrill, H. A. (2003). Shimura 曲线的基本域. Journal de Théorie des Nombres de Bordeaux, 15, 205–222. 37.9.13
+- [Kör85] Körner, O. (1985). 关于中心皮卡群与局部四元数序的单位. Manuscripta Mathematica, 52, 203–225. 26.6
+- [Kör87] Körner, O. (1987). Eichler–Brandt 矩阵的迹与四元数序的型数. Proceedings of the Indian Academy of Sciences (Mathematical Sciences), 97(1–3), 189–199. 25.3, 26.1.14, 30.8.8, 30.9.12
+- [Kur79] Kurihara, A. (1979). 关于定义 Shimura 曲线的某些方程与 Mumford 一致化. Journal of the Faculty of Science, University of Tokyo. Section IA: Mathematics, 25(3), 277–300. 43.2
+- [Lam99] Lam, T.-Y. (1999). 模与环讲义, Graduate Texts in Mathematics (Vol. 189). New York: Springer. 7.2.20, 20.2.2, 20.3.6
+- [Lam2001] Lam, T.-Y. (2001). 非交换环初步, Graduate Texts in Mathematics (Vol. 131, 2nd ed.). New York: Springer. 7.2
+- [Lam2002] Lam, T.-Y. (2002). 四元数代数的链接. Bulletin of the Belgian Mathematical Society, 9, 415–418. 8.2.6
+- [Lam2003] Lam, T.-Y. (2003). Hamilton 四元数, Handbook of algebra (Vol. 3, pp. 429–454). North Holland, Amsterdam. 1
+- [Lam2005] Lam, T.-Y. (2005). 域上二次型导论, Graduate Studies in Mathematics (Vol. 67). Providence, RI: American Mathematical Society. 3.5.3, 4.2, 4.2.22, 4.5, 5.2, 5.4, 8.2.9, 26.8
+
+= 参考文献
+
+- [Lam2006] Lam, T.-Y. (2006). 射影模上的 Serre 问题，Springer 数学专著。柏林：Springer。20.7.24
+- [Lamo86] Lamotke, K. (1986). 正多面体与孤立奇点，高等数学讲义。布伦瑞克：Friedr. Vieweg and Sohn。32.4
+- [Lanc67] Lanczos, C. (1967). William Rowan Hamilton——一篇纪念文章。*American Scientist*, 55, 129–143。1.1
+- [Lang94] Lang, S. (1994). 代数数论，数学研究生教材（第 110 卷，第 2 版）。柏林：Springer。26.2, 26.2.18, 26.8.26, 27.4, 27.5
+- [Lang95] Lang, S. (1995). 模形式导论，D. Zagier 与 Walter Feit 作附录，数学科学基础丛书（第 222 卷）。柏林：Springer。40.1
+- [Lang82] Lang, S. (1982). 代数函数与阿贝尔函数导论，数学研究生教材（第 89 卷，第 2 版）。纽约：Springer。43.6
+- [Lat26] Latimer, C. G. (1926). 广义四元数代数的算术。*American Journal of Mathematics* (2), 27, 92–102。1.3
+- [Lat35] Latimer, C. G. (1935). 关于有理广义四元数代数的基本数。*Duke Mathematical Journal*, 1(4), 433–435。14.2.8
+- [Lat37] Latimer, C. G. (1937). 四元数代数中整数集的类。*Duke Mathematical Journal*, 3, 237–247。22.5.13
+- [Lee2011] Lee, J. M. (2011). 拓扑流形导论，数学研究生教材（第 202 卷，第 2 版）。纽约：Springer。34.5
+- [Lem2011] Lemurell, S. (2011). 四元数序与三元二次型。arXiv:1103.4922。16.12, 22.5.13, 24.1.5, 24.6
+- [Len96] Lenstra, Jr., H. W. (1996). 椭圆曲线的复乘结构。*Journal of Number Theory*, 56, 227–241。42.1
+- [LS91] Lenstra, H. W. & Stevenhagen, P. (1991). 一次素数与 Cebotarev 定理的代数情形。*Enseignement mathématique*, 37, 17–30。14.2.10
+- [Lev2013] Levin, A. (2013). 关于代数的分类，硕士论文，佛蒙特大学。3.5.11
+- [LR2011] Levy, L. S. & Robson, J. C. (2011). 遗传诺特素环与理想化子，数学调查与专著（第 174 卷）。普罗维登斯，罗得岛：美国数学学会。21.4.11
+- [Lew2006a] Lewis, D. W. (2006). 四元数代数与 Hamilton 四元数的代数遗产。*Irish Mathematical Society Bulletin*, 57, 41–64。1
+- [Lew2006b] Lewis, D. W. (2006). 代数的对合与反自同构。*Bulletin of the London Mathematical Society*, 38, 529–545。1.2
+- [LL2012] Li, W.-C. W. & Long, L. (2012). Atkin–Swinnerton-Dyer 同余与非同余模形式，《代数数论及相关主题 2012》，RIMS Kôkyûroku Bessatsu, B51，京都数学科学研究所（RIMS），2014（第 269–299 页）。arXiv:1303.6228。35.4.4
+
+- [Lin2012] Linowitz, B. (2012). 四元数代数中的选择性。*Journal of Number Theory*, 132(7), 1425–1437。31.7.7
+- [LS2012] Linowitz, B. & Shemanske, T. R. (2012). 将序嵌入中心单代数。*Journal de Théorie des Nombres de Bordeaux*, 24(2), 405–424。31.7.7
+- [LV2015] Linowitz, B. & Voight, J. (2015). 维数 2 与 3 的小型等谱非等距轨形。*Mathematische Zeitschrift*, 281(1–2), 523–569。
+- [Liv2001] Livné, R. (2001). 通信网络与 Hilbert 模形式，《代数几何在编码理论、物理学与计算中的应用》（Eilat, 2001）。NATO 科学丛书 II：数学、物理与化学（第 36 卷，第 255–270 页）。多德雷赫特：Kluwer Academic Publishers。41.2.14
+- [LP2010] Lobachevsky, N. I. (2010). 泛几何，A. Papadopoulos（编）。欧洲数学学会。33.1
+- [Loo53] Loomis, L. H. (1953). 抽象调和分析导论。普林斯顿：D. Van Nostrand Company Inc.。29.3
+- [LK2013] Lorch, D. & Kirschmer, M. (2013). 正整数格的单类属。*LMS Journal of Computation and Mathematics*, 16, 172–186。25.4, 25.4.7
+- [Lub2010] Lubotzky, A. (2010). 离散群、扩张图与不变测度，Jonathan D. Rogawski 作附录，再版。巴塞尔：Birkhäuser Verlag。41.2.14
+- [LPS88] Lubotzky, A., Phillips, R. & Sarnak, P. (1988). Ramanujan 图。*Combinatorica*, 8, 261–277。41.2.14
+- [Luc2003] Lucianovic, M. (2003). 四元数环、三元二次型与 PGSp(6) 上模形式的 Fourier 系数，博士论文，哈佛大学。22.5.13
+- [Macf1891] Macfarlane, A. (1891). 物理学代数原理。*Proceedings of the American Association for the Advancement of Science*, 15, 65–112。1.2
+- [Macf00] Macfarlane, A. (1900). 双曲四元数。*Proceedings of the Royal Society of Edinburgh*, 23, 169–180。1.2
+- [Macl2008] Maclachlan, C. (2008). 四元数代数中的最优嵌入。*Journal of Number Theory*, 128, 2852–2860。31.1.8, 31.6
+- [MR2003] Maclachlan, C. & Reid, A. W. (2003). 双曲 3-流形的算术，数学研究生教材（第 219 卷）。纽约：Springer。
+- [MacRos94] Maclachlan, C. & Rosenberger, G. (1994). 小体积等谱、非等距双曲 2-轨形。*Archiv der Mathematik (Basel)*, 62(1), 33–37。31.8
+- [Mard2007] Marden, A. (2007). 外圆：双曲 3-流形导论。剑桥：Cambridge University Press。36.1
+
+- [Marg88] Margulis, G. (1988). 组合方案的显式群论构造及其在扩张器与集中器设计中的应用。*Journal Problems of Information Transmission*, 39–46。41.2.14
+- [Mas88] Maskit, B. (1988). Kleinian 群。Springer。37.6.5
+- [Mas71] Maskit, B. (1971). 关于基本多边形的 Poincaré 定理。*Advances in Mathematics*, 7, 219–230。37.6.4, 37.6.5
+- [Mat46] Matchett, M. (1946). 关于伊代尔的 ζ 函数，博士论文，印第安纳大学。29.10.24
+- [Mat89] Matsumura, H. (1989). 交换环论，M. Reid 译，高等数学研究丛书（第 8 卷，第 2 版）。剑桥：Cambridge University Press。9.2, 22.2
+- [Mat69] Matsumoto, H. (1969). 关于分裂半单群的算术子群。*Annales Scientifiques de l’École Normale Supérieure* (4), 2, 1–62。12.4.4
+- [Max1869] Maxwell, J. C. (1869). 关于物理量的数学分类。*Proceedings of the London Mathematical Society*, 3, 224–232。1.1
+- [May66] May, K. O. (1966). 三维空间中向量除代数的不可能性。*American Mathematical Monthly*, 73(3), 289–291。1.1
+- [McC2011] McCarty, G. (2010). 拓扑学：带有拓扑群应用的导论。纽约：Dover。34.1, 34.3.11
+- [McCR87] McConnell, J. C. & Robson, J. C. (1987). 非交换诺特环，数学研究生教材（第 30 卷）。普罗维登斯，罗得岛：美国数学学会。18.3.9
+- [Mer82] Merkurjev, A. (1982). 关于二次范数剩余符号。*Soviet Mathematics Doklady*, 24, 1546–1551。8.3.6
+- [Mes91] Mestre, J.-F. (1991). 从模空间构造亏格 2 曲线，《代数几何中的有效方法》，数学进展（第 94 卷，第 313–334 页）。波士顿：Birkhäuser。43.3.13
+- [Milne80] Milne, J. S. (1980). Étale 上同调，普林斯顿数学丛书（第 33 卷）。普林斯顿：Princeton University Press。15.17
+- [Milne2017] Milne, J. S. (2017). 代数群：域上有限型群概形的理论，高等数学研究丛书（第 170 卷）。剑桥：Cambridge University Press。38.5
+- [Milne-CFT] Milne, J. S. 类域论。http://www.jmilne.org/math/CourseNotes/cft.html。14.6.10, 26.8
+- [Milne-SV] Milne, J. S. Shimura 簇导论。https://www.jmilne.org/math/xnotes/svi.html。38.7.20
+- [Mil64] Milnor, J. (1964). 某些流形上的 Laplace 算子的特征值。*Proceedings of the National Academy of Sciences of the United States of America*, 51, 542。
+- [Milno71] Milnor, J. (1971). 代数 K-理论导论，《数学年刊研究丛书》第 72 号。普林斯顿：Princeton University Press and University of Tokyo Press。12.4.4
+
+- [Milno82] Milnor, J. (1982). 双曲几何：最初 150 年。*Bulletin of the American Mathematical Society*, 6(1), 9–24。33.1, 36.5, 36.5.13
+- [Mir95] Miranda, R. (1995). 代数曲线与 Riemann 曲面，数学研究生教材（第 5 卷）。普罗维登斯，罗得岛：美国数学学会。33.8.6
+- [Miy2006] Miyake, T. (2006). 模形式，Yoshitaka Maeda 译自 1976 年日文原版，Springer 数学专著。柏林：Springer。28.7, 40.1, 40.4, 40.5
+- [Moe2002] Moerdijk, I. (2002). 作为群胚的轨形：导论，《数学与物理学中的轨形》（Madison, WI, 2001）。当代数学（第 310 卷，第 205–222 页）。普罗维登斯，罗得岛：美国数学学会。34.8.15
+- [MP1997] Moerdijk, I. & Pronk, D. A. (1997). 轨形、层与群胚。*K-Theory*, 12(1), 3–21。34.8.15
+- [Mol1893] Molien, T. (1893). 高阶复数系统。*Mathematische Annalen*, 41, 83–156；关于“高阶复数系统”一文的更正。*Mathematische Annalen*, 42, 308–312。1.2
+- [MW77] Montgomery, H. L. & Weinberger, P. J. (1977). 具有大类数的实二次域。*Mathematische Annalen*, 225(2), 173–176。26.7.1
+- [Moore35] Moore, E. H. (1935). 一般分析，第一部分，美国哲学学会回忆录（第 1 卷）。费城：American Philosophical Society。3.5.3
+- [Mor69] Mordell, L. J. (1969). Diophantine 方程，纯粹与应用数学（第 30 卷）。伦敦：Academic Press。11.4.4
+- [MT62] Mostow, G. D. & Tamagawa, T. (1962). 关于算术定义的齐性空间的紧性。*Annals of Mathematics* (2), 76, 446–463。38.5.6
+- [Mum70] Mumford, D. (1970). 阿贝尔簇，Tata 基础研究所数学研究丛书，第 5 号。牛津：Oxford University Press。8.5, 43.4
+- [Mun2004] Munn, W. D. (2004). 实闭域上有限维代数的对合。*Journal of the Australian Mathematical Society*, 77, 123–128。8.4.17
+- [Mur88] Murty, M. R. (1988). 某些算术级数中的素数。*Journal of Madras University, Section B*, 51, 161–169。14.2.10
+- [Neu99] Neukirch, J. (1999). 代数数论，数学科学基础丛书（第 322 卷）。柏林：Springer。12.2, 12.2.15, 13.2, 14.2.10, 14.4, 14.4.4, 14.4.12, 15.1, 26.2.18, 26.2, 26.8, 27.4, 27.5, 28.7.1, 28.7.2
+- [New72] Newman, M. (1972). 整数矩阵，纯粹与应用数学（第 45 卷）。纽约：Academic Press。17.2
+- [NSW2008] Neukirch, J., Schmidt, A. & Wingberg, K. (2008). 数域的上同调，数学科学基础丛书（第 323 卷，第 2 版）。柏林：Springer。14.6.10
+
+= 参考文献
+
+- [Nip74] Nipp, G. L. (1974). Quaternion orders associate with ternary lattices. *Pacific Journal of Mathematics*, 53(2), 525–537. 22.5.13
+- [Noe34] Noether, E. (1934). Zerfallende verschränkte Produkte und ihre Maximalordnungen. *Act. Sci. Ind. Paris*, 148, 15pp. 30.3.17
+- [ÓCa2000] Ó Cairbre, F. (2000). William Rowan Hamilton (1805–1865), Ireland’s greatest mathematician. *Ríocht na Midhe (Meath Archaeological and Historical Society)*, 11, 124–150. 1.1
+- [ÓCa2010] Ó Cairbre, F. (2010). Twenty years of the Hamilton walk. *Irish Mathematical Society Bulletin*, 65, 33–49. 1.1
+- [O’Do83] O’Donnell, S. (1983). William Rowan Hamilton. Boole Press Limited. 1.1
+- [Ogg69] Ogg, A. (1969). Modular forms and Dirichlet series. New York: W.A. Benjamin Inc. 40.4
+- [Ogg83] Ogg, A. (1983). Real points on Shimura curves, *Arithmetic and geometry*, Vol. I, *Progress in Mathematics* (Vol. 35, pp. 277–307). Boston: Birkhäuser Boston. 43.7
+- [O’Me73] O’Meara, O. T. (1973). Introduction to quadratic forms. Berlin: Springer. 4.2, 4.2.22, 4.5, 9.3, 9.3.6, 9.7, 14.6, 28.7.1, 28.7.2
+- [PS2014] Pacetti, A. & Sirolli, N. (2014). Computing ideal classes representatives in quaternion algebras. *Mathematics of Computation*, 83(289), 2479–2507. 24.6, 26.6.1
+- [Pall46] Pall, G. (1946). On generalized quaternions. *Transactions of the American Mathematical Society*, 59, 280–332. 22.5.13
+- [Pap2014] Papadopoulos, A. (2014). Metric spaces, convexity and non-positive curvature, *IRMA Lectures in Mathematics and Theoretical Physics* (Vol. 6, 2nd ed.). Zürich: European Mathematical Society. 33.2.8
+- [PS2018] Parzanchevski, O. & Sarnak, P. (2018). Super-golden-gates for PU(2). *Advances in Mathematics*, 327, 869–901. 1.5
+- [Pei1882] Peirce, B. (1881). Linear associative algebra. *American Journal of Mathematics*, 4(1–4), 97–229. 1.2
+- [Pet69] Peters, M. (1969). Ternäre und quaternäre quadratische Formen und Quaternionenalgebren. *Acta Arithmetica*, 15, 329–365. 22.5.13, 30.9.12
+- [Pie82] Pierce, R. S. (1982). Associative algebras. New York: Springer. 7.2, 7.9
+- [Piz73] Pizer, A. K. (1973). Type numbers of Eichler orders. *Journal für die reine und angewandte Mathematik*, 264, 76–102. 23.4.22, 30.9.12
+- [Piz76a] Pizer, A. (1976). On the arithmetic of quaternion algebras. *Acta Arithmetica*, 31(1), 61–89. 30.6.18, 30.8.8, 30.9.12
+- [Piz76b] Pizer, A. (1976). On the arithmetic of quaternion algebras. II. *Journal of the Mathematical Society of Japan*, 28(4), 676–688. 24.3.7, 30.6.18, 41.5.11
+- [Piz76c] Pizer, A. (1976). The representability of modular forms by theta series. *Journal of the Mathematical Society of Japan*, 28, 689–698. 30.6.18, 41.5.11
+- [Piz80a] Pizer, A. (1980). An algorithm for computing modular forms on Γ₀(N). *Journal of Algebra*, 64, 340–390. 15.5.7, 24.3.7, 41.5.12
+- [Piz80b] Pizer, A. (1980). Theta series and modular forms of level p²M. *Compositio Mathematica*, 40, 177–241. 30.6.18
+- [Pla69] Platonov, V. P. (1969). Strong approximation in algebraic groups and the Kneser-Tits conjecture. *Doklady Akademii Nauk BSSR*, 13(7), 585–587. 28.7.10
+- [Pla69-70] Platonov, V. (1969–1970). The strong approximation problem and the Kneser-Tits conjecture for algebraic groups. *Izvestiya Akademii Nauk SSSR, Ser. Math.*, 33(6), 1211–1219 (1969); Additions to ‘The strong approximation problem and the Kneser-Tits conjecture for algebraic groups’. *Izvestiya Akademii Nauk SSSR, Ser. Math.*, 33(4), 775–777 (1970). 28.7.10, 28.8
+- [PR94] Platonov, V. & Rapinchuk, A. (1994). Algebraic groups and number theory, *Pure and Applied Mathematics* (Vol. 139). Boston, MA: Academic Press Inc. 28.7.10, 38.5.6
+- [Pl83] Plesken, W. (1983). Group rings of finite groups over p-adic integers, *Lecture Notes in Mathematics*, no. 1026. Springer. 23.4.23
+- [Poi1882] Poincaré, H. (1882). Théorie des groups fuchsiens. *Acta Mathematica*, 1, 1–62. 37.6.5
+- [Poi1883] Poincaré, H. (1883). Mémoire sur les groupes Kleinéens. *Acta Mathematica*, 3, 49–92. 37.6.5
+- [Poi1908] Poincaré, H. (1908). Science et méthode. Paris: Flammarion. 1.4
+- [Pol2010] Pollack, P. (2010). Hypothesis H and an impossibility theorem of Ram Murty. *Rendiconti del Seminario Matematico Universitá e Politecnico di Torino*, 68(2), 183–197. 14.2.10
+- [Pra77] Prasad, G. (1977). Strong approximation for semi-simple groups over function fields. *Annals of Mathematics* (2), 105(3), 553–572. 28.7.10, 28.8
+- [Pre68] Prestel, A. (1968). Die elliptischen Fixpunkte der Hilbertschen Modulgruppen. *Mathematische Annalen*, 177, 181–209. 30.6.18
+- [Puj2012] Pujol, J. (2012). Hamilton, Rodrigues, Gauss, quaternions, and rotations: A historical reassessment. *Communications in Mathematical Analysis*, 13(2), 1–14. 1.1
+- [Puj2014] Pujol, J. (2014, June–July). On Hamilton’s nearly-forgotten early work on the relation between rotations and quaternions and on the composition of rotations. *American Mathematical Monthly*, 121, 515–522. 1.1
+- [Pyn2006] Pynchon, T. (2006). Against the day. Penguin Press. 1.1
+- [Rag72] Raghunathan, M. S. (1972). Discrete subgroups of Lie groups, *Ergebnisse der Mathematik und ihrer Grenzgebiete* (Vol. 68). New York-Heidelberg: Springer. 38.4.7
+- [Raj93] Rajwade, A. R. (1993). Squares, *Lecture Note Series* (Vol. 171). Cambridge: Cambridge University Press. 3.5.10
+- [RM99] Ramakrishnan, D. & Valenza, R. J. (1999). Fourier analysis on number fields, *Graduate Texts in Mathematics* (Vol. 186). New York: Springer. 27.4, 29.3
+- [Ran2011] Ranicki, A. (2011). Commentary on “On the parallelizability of the spheres” by R. Bott and J. Milnor and “On the nonexistence of elements of Hopf invariant one” by J. F. Adams. *Bulletin of the American Mathematical Society* (N.S.), 48(4), 509–511. 1.2
+- [Rap2014] Rapinchuk, A. S. (2014). Strong approximation for algebraic groups, *Thin groups and superstrong approximation*, *Mathematical Sciences Research Institute Publications* (Vol. 61, pp. 269–298). Cambridge: Cambridge University Press. 28.7.10
+- [Rat2006] Ratcliffe, J. G. (2006). Foundations of hyperbolic manifolds, *Graduate Texts in Mathematics* (Vol. 149, 2nd ed.). New York: Springer. 34.8, 36.1, 36.3.17, 36.5, 36.5, 37.6
+- [Reh76] Rehm, H. P. (1976). On a theorem of Gauss concerning the number of integral solutions of the equation x² + y² + z² = m, *Selected topics on ternary forms and norms* (Sem. Number Theory, California Institute of Technology, Pasadena, California, 1974/75), Paper No. 4, California Institute of Technology, Pasadena, California, 11pp. 30.2
+- [Rei70] Reiner, I. (1970). A survey of integral representation theory. *Bulletin of the American Mathematical Society*, 76(2), 159–227. 20.1.4
+- [Rei76] Reiner, I. (1976). Class groups and Picard groups of group rings and orders, *Conference Board of the Mathematical Sciences, Regional Conference Series in Mathematics*, no. 26. Providence, RI: American Mathematical Society. 20.1.4
+- [Rei2003] Reiner, I. (2003). Maximal orders. *London Mathematical Society Monographs* (N.S.) (Vol. 28). Oxford: Clarendon Press, Oxford University Press. 7.2.20, 7.5.5, 7.8.1, 7.8.12, 7.9, 9.2, 10.2, 13.4.3, 15.2, 16.3, 17.7.27, 17.8, 17.12, 18.2, 18.3, 18.3.1, 18.3.2, 20.4, 20.5, 20.5.5, 20.6, 20.7, 21.2.8, 21.4, 21.5.3, 21.6, 21.8, 23.3, 28.6.11
+- [Rib1989] Ribet, K. A. (1989). Bimodules and abelian surfaces, *Algebraic number theory: In honor of K. Iwasawa*. *Advances in Pure Mathematics*, 17, 359–407. 42.4
+- [Roq2006] Roquette, P. J. (2006). The Brauer-Hasse-Noether theorem in historical perspective, *Schr. Math.-Nat.wiss. Kl.* Berlin-Heidelberg: Springer. 1.3, 29.10.24
+- [Rod1840] Rodrigues, O. (1840). Des lois geometriques qui regissent les déplacements d’un système solide dans l’espace, et la variation des coordonnées provenant de ses déplacements considérés indépendamment des causes qui peuvent les produire. *Journal de Mathematiques Pures et Appliqués*, 5, 380–440. 1.1
+- [Ros2002] Rosen, M. (2002). Number theory in function fields, *Graduate Texts in Mathematics* (Vol. 210). New York: Springer. 29.13
+- [Rot2004] Rotger, V. (2004). The field of moduli of quaternionic multiplication on abelian varieties. *International Journal of Mathematics and Mathematical Sciences*, 49–52, 2795–2808. 43.6
+- [Rud87] Rudin, W. (1987). Real and complex analysis (3rd ed.). New York: McGraw-Hill. 29.3.2
+- [Sah72] Sah, C.-H. (1972). Symmetric bilinear forms and quadratic forms. *Journal of Algebra*, 20, 144–160. 8.2.6
+- [Sal99] Saltman, D. J. (1999). Lectures on division algebras, *CBMS regional conference series in mathematics* (Vol. 94). Providence, RI: American Mathematical Society. 7.5, 7.5.6
+- [San2017] Sands, J. (2017). Zeta-functions and ideal classes of quaternion orders. *Rocky Mountain Journal of Mathematics*, 47(4), 1277–1300. 26.5.22
+- [Sar90] Sarnak, P. (1990). Some applications of modular forms, *Cambridge Tracts in Mathematics* (Vol. 99). Cambridge University Press. 41.2.14
+- [Scha85] Scharlau, W. (1985). Quadratic and Hermitian forms. Berlin: Springer. 4.2, 4.2.22, 4.5, 9.7, 9.8
+- [Scha2009] Scharlau, R. (2009). Martin Kneser’s work on quadratic forms and algebraic groups, *Quadratic forms: Algebra, arithmetic, and geometry*, *Contemporary Mathematics* (Vol. 493, pp. 339–357). Providence, RI: American Mathematical Society. 1.3, 28.7.10, 29.11.9
+- [Schi35] Schilling, O. (1935). Über gewisse Beziehungen zwischen der Arithmetik hyperkomplexer Zahlsysteme und algebraischer Zahlkörper. *Mathematische Annalen*, 111(1), 372–398. 30.3.17
+- [Schn75] Schneider, V. (1975). Die elliptischen Fixpunkte zu Modulgruppen in Quaternionenschiefkörpern. *Mathematische Annalen*, 217(1), 29–45. 30.6.18
+- [Schn77] Schneider, V. (1977). Elliptische Fixpunkte und Drehfaktoren zur Modulgruppe in Quaternionenschiefkörpern über reellquadratischen Zahlkörpern. *Mathematische Zeitschrift*, 152(2), 145–163. 30.6.18
+- [Sco83] Scott, P. (1983). The geometries of 3-manifolds. *Bulletin of the London Mathematical Society*, 15, 401–487. 33.1, 34.8
+- [Ser73] Serre, J.-P. (1973). A course in arithmetic, *Graduate Texts in Mathematics* (Vol. 7). New York: Springer. 14.1, 14.2, 14.3, 25.2.19, 35, 40.1, 40.3
+- [Ser79] Serre, J.-P. (1979). Local fields, *Graduate Texts in Mathematics* (Vol. 67). New York: Springer. 8.3.7, 12.2, 12.2.15, 13.2, 13.4.7, 38.5
+- [Ser96] Serre, J.-P. (1996). Two letters on quaternions and modular forms (mod p). *Israel Journal of Mathematics*, 95, 281–299. 42.3.14
+- [Ser2003] Serre, J.-P. (2003). Trees, Translated by John Stillwell, corrected 2nd printing, *Springer Monographs in Mathematics*. Berlin: Springer. 23.5
+- [Sha90] Shapiro, D. B. (2000). Compositions of quadratic forms, *de Gruyter Expositions in Mathematics* (Vol. 33). Berlin: Walter de Gruyter. 1.3
+- [Shem86] Shemanske, T. R. (1986). Representations of ternary quadratic forms and the class number of imaginary quadratic fields. *Pacific Journal of Mathematics*, 122(1), 223–250. 30.1
+- [Shz63] Shimizu, H. (1963). On discontinuous groups operating on the product of the upper half planes. *Annals of Mathematics* (2), 77(1), 33–71. 30.6.18
+- [Shz65] Shimizu, H. (1965). On zeta functions of quaternion algebras. *Annals of Mathematics* (2), 81, 166–193. 1.4, 30.6.18, 39.1
+
+= 参考文献
+
+- [Shz72] Shimizu, H. (1972). GL2 上的 θ 级数与自守形式。*Journal of the Mathematical Society of Japan*, 24, 638–683。41.5.11
+- [Shi67] Shimura, G. (1967). 类域与代数曲线的 ζ 函数的构造。*Annals of Mathematics* (2), 85, 58–159。38.7.20, 43.1.9, 43.8.1, 43.8.2
+- [Shi71] Shimura, G. (1971). 自守函数算术理论导论，Kanô Memorial Lectures, no. 1, *Publications of the Mathematical Society of Japan*, no. 11, Iwanami Shoten, Tokyo, Princeton University Press, Princeton。28.2, 43.9.4, 43.9.5
+- [Shi75] Shimura, G. (1975). 有界对称域的一个算术商的实点。*Mathematische Annalen*, 215, 135–164。43.7
+- [Shi80] Shimura, G. (1980). 关于代数性的一些问题。载于 *Proceedings of the International Congress of Mathematicians* (Helsinki, 1978)，Academy of Science Fennica, Helsinki（第 373–379 页）。1.4
+- [Shi96] Shimura, G. (1996). 1996 年 Steele 奖。*Notices of the American Mathematical Society*, 43(11), 1340–1347。
+- [Sho85] Shoemake, K. (1985). 用四元数曲线制作旋转动画。*ACM SIGGRAPH Computer Graphics*, 19, 245–254。1.5
+- [Sie45] Siegel, C. L. (1945). 关于不连续群的一些注记。*Annals of Mathematics* (2), 46, 708–718。37.7
+- [Sie65] Siegel, C. L. (1965). 选定的函数论章节讲义（第 2 卷）。讲义。德国哥廷根大学。37.6.5
+- [Sie69] Siegel, C. L. (1969). 在整数点计算 ζ 函数。*Nachrichten der Akademie der Wissenschaften in Göttingen Mathematisch-Physikalische Klasse II*, 87–102。26.1.9
+- [Sie89] Siegel, C. L. (1989). 数的几何讲义。Berlin: Springer。17.5
+- [Sil2009] Silverman, J. H. (2009). 椭圆曲线的算术，*Graduate Texts in Mathematics*（第 106 卷，第 2 版）。New York: Springer。29.13, 40.1, 40.3.10, 42.1, 42.1.6, 42.1.7, 42.1.9, 42.1.11, 42.2.4, 42.2.7, 42.4.3, 43.3.1
+- [Sim2010] Simons, P. (2010). 向量及其他：几何代数及其哲学意义。*Dialectica*, 63(4), 381–395。1.1
+- [Sme2015] Smertnig, D. (2015). 关于全定四元数代数中的消去的一则注记。*Journal für die reine und angewandte Mathematik*, 707, 209–216。20.7, 20.7.24
+- [SV2019] Smertnig, D. & Voight, J. (2019). 具有局部自由消去性的定四元数序。*Transactions of the London Mathematical Society*, 6(1), 53–86。20.7, 20.7.24
+- [SW2005] Socrates, J. & Whitehouse, D. (2005). 非分歧希尔伯特模形式及其与椭圆曲线有关的例子。*Pacific Journal of Mathematics*, 219(2), 333–364。41.5.12
+- [Sol77] Solomon, L. (1977). ζ 函数与整表示理论。*Advances in Mathematics*, 26, 306–326。26.3.14
+
+- [Sta67] Stark, H. M. (1967). 类数为一的复二次域的完全确定。*Michigan Mathematical Journal*, 14, 1–27。25.2.19
+- [Sta2007] Stark, H. M. (2007). 高斯类数问题，*Analytic Number Theory: A Tribute to Gauss and Dirichlet*, *Clay Mathematics Proceedings*, no. 7（第 247–256 页）。Providence, RI: American Mathematical Society。25.2.19
+- [Sun85] Sunada, T. (1985). 黎曼覆盖与等谱流形。*Annals of Mathematics* (2), 121(1), 169–186。31.8
+- [Swa60] Swan, R. G. (1960). 诱导表示与投射模。*Annals of Mathematics* (2), 71, 552–578。20.7.13
+- [Swa62] Swan, R. G. (1962). 群环上的投射模与极大序。*Annals of Mathematics* (2), 76, 55–61。20.7.13
+- [Swa80] Swan, R. G. (1980). 强逼近与局部自由模。*Ring Theory and Algebra, III*, *Lecture Notes in Pure and Applied Mathematics*（第 55 卷，第 153–223 页）。New York: Dekker。20.7, 20.7.23, 28.8
+- [Swi74] Swinnerton-Dyer, H. P. F. (1974). 阿贝尔簇的解析理论，*London Mathematical Society, Lecture Note Series*, no. 14。London-New York: Cambridge University Press。43.4
+- [Syl1883] Sylvester, J. J. (1883–1884). 普适代数原理讲义。*American Journal of Mathematics*, 6(1), 270–286。1.2
+- [Tai1890] Tait, P. G. (1890). 四元数初等论述（第 3 版）。Cambridge: Cambridge University Press。1.1
+- [Tam66] Tamagawa, T. Adèles, 代数群与不连续子群，*Proceedings of Symposia in Pure Mathematics*（第 9 卷，第 113–121 页）。Providence, RI: American Mathematical Society。29.11.9
+- [Tate2010] Tate, J. T. (2010). 整体类域论，*Algebraic Number Theory*（第 163–203 页，第 2 版），J. W. S. Cassels and A. Frölich（编）。London: London Mathematical Society。27.5, 27.5.10, 27.5.13
+- [Tate67] Tate, J. T. (2010). 数域上的傅里叶分析与 Hecke 的 ζ 函数（1950 年学位论文），*Algebraic Number Theory*（第 305–347 页，第 2 版），J. W. S. Cassels and A. Frölich（编）。London: London Mathematical Society。29.2, 29.10.24
+- [Tho10] Thompson, S. P. (1910). Kelvin 勋爵、Largs 的 Kelvin 男爵传（第 II 卷）。London: Macmillan。1.1
+- [Tit79] Tits, J. (1979). 局部域上的约化群，*Automorphic Forms, Representations and L-Functions*（1977 年于俄勒冈州立大学 Corvallis 举行的专题会议论文集）。第 1 部分，*Proceedings of Symposia in Pure Mathematics*（第 33 卷，第 29–69 页）。Providence, RI: American Mathematical Society。23.5.17
+- [Thu97] Thurston, W. P. (1997). 三维几何与拓扑，Silvio Levy（编）（第 1 卷）。Princeton: Princeton University Press。33.8.3, 34.8, 36.5, 36.5.13
+
+- [Tig98] Tignol, J.-P. (1998). 带对合的代数与经典群。*European Congress of Mathematics, Vol. II*（Budapest, 1996），*Progress in Mathematics*（第 169 卷，第 244–258 页）。Basel: Birkhäuser。4.4.6
+- [vdB60] van der Blij, F. (1960/1961). 八元数的历史。*Simon Stevin*, 34, 106–125。1.2
+- [vdW76] van der Waerden, B. L. (1976). Hamilton 对四元数的发现。*Mathematics Magazine*, 49, 227–234。1.1
+- [vdW85] van der Waerden, B. L. (1985). 代数史。Berlin: Springer。1.2
+- [vPr2002] van Praag, P. (2002). 作为自反斜域的四元数。*Advances in Applied Clifford Algebras*, 12(2), 235–249。3.5.3
+- [Ven22] Venkov, B. A. (1922). 四元数代数的算术。*Izvestiya Akademi Nauk*, 205–220, 221–246。1.3, 30.1, 30.2
+- [Ven29] Venkov, B. A. (1929). 四元数代数的算术。*Izvestiya Akademi Nauk*, 489–509(532–562), 607–622。1.3, 30.1, 30.2
+- [VG74] Vignéras-Guého, M.-F. (1974). 全定四元数域的序的化简。*C. R. Acad. Sci. Paris Sér. A*, 279, 537–540。32.8
+- [Vig76a] Vignéras, M.-F. (1976). 希尔伯特群的数值不变量。*Mathematische Annalen*, 224(3), 189–215。30.6.18
+- [Vig76b] Vignéras, M.-F. (1976). 全定四元数域的序的化简。*Journal für die reine und angewandte Mathematik*, 286(287), 257–277。20.7
+- [Vig80a] Vignéras, M.-F. (1980). 四元数代数的算术，*Lecture Notes in Mathematics*（第 800 卷）。Berlin: Springer。21.4.10, 28.7, 28.9.23, 29.3, 30.8.8, 30.9.12, 31.1.8, 31.3, 31.8
+- [Vig80b] Vignéras, M.-F. (1980). 等谱而不同构的黎曼流形。*Annals of Mathematics* (2), 112(1), 21–32。
+- [Voi2006] Voight, J. (2006). 计算由共紧算术三角群产生的 Shimura 曲线上的 CM 点，*Algorithmic Number Theory*（ANTS VII, Berlin, 2006），F. Hess, S. Pauli, M. Pohst（编），*Lecture Notes in Computer Science*（第 4076 卷，第 406–420 页）。Berlin: Springer。43.8.2
+- [Voi2011a] Voight, J. (2011). 刻画任意基上的四元数环。*Journal für die reine und angewandte Mathematik*, 657, 113–134。22.2.14, 22.5.13, 22.5.14
+- [Voi2011b] Voight, J. (2011). 带标准对合的低秩环。*Illinois Journal of Mathematics*, 55(3), 1135–1154。3.5.5, 3.15
+- [Voi2013] Voight, J. (2013). 识别矩阵环：四元数代数与二次型的算法，*Quadratic and Higher Degree Forms*, *Developments in Mathematics*（第 31 卷，第 255–298 页）。New York: Springer。9.8
+- [VW2014] Voight, J. & Willis, J. (2014). 计算模形式的幂级数展开，*Computations with Modular Forms*，G. Boeckle and G. Wiese（编），*Contributions in Mathematical and Computational Sciences*（第 6 卷，第 331–361 页）。Berlin: Springer。43.9.7
+
+- [VZB2015] Voight, J. & Zureick–Brown, D. (2015). 叠曲线的典范环，arXiv:1501.04657。43.9.6
+- [Vos2009] Vostokov, S. V. (2009). 幂剩余的经典互反律作为阿贝尔积分定理的类比。*St. Petersburg Mathematical Journal*, 20(6), 929–936。14.6.4
+- [Wad86] Wadsworth, A. (1986). Merkurjev 定理的 Merkurjev 初等证明，*Applications of Algebraic K-Theory to Algebraic Geometry and Number Theory, Part II*（Boulder, Colorado, 1983），*Contemporary Mathematics*（第 55 卷，第 741–776 页）。Providence, RI: American Mathematical Society。8.3.6
+- [War89] Warner, S. (1989). 拓扑域，*North-Holland Mathematics Studies*（第 157 卷）。Amsterdam: North-Holland Publishing Co.。13.5.13
+- [Was97] Washington, L. C. (1997). 圆分域导论，*Graduate Texts in Mathematics*（第 83 卷，第 2 版）。New York: Springer。39.4.11
+- [Wate69] Waterhouse, W. C. (1969). 有限域上的阿贝尔簇。*Annales Scientifiques de l’École Normale Supérieure*, 第 4 辑，第 2 卷，521–560。42.2, 42.2.16
+- [Wate79] Waterhouse, W. C. (1979). 仿射群概形导论，*Graduate Texts in Mathematics*（第 66 卷）。New York-Berlin: Springer。
+- [Wats62] Watson, G. L. (1962). 不增加类数的二次型变换。*Proceedings of the London Mathematical Society* (3), 12, 577–587。25.4.7
+- [Wats75] Watson, G. L. (1975). 正三元二次型的单类属，II。*Mathematika*, 22, 1–11。25.4
+- [Wed08] Wedderburn, J. H. M. (1908). 关于超复数。*Proceedings of the London Mathematical Society* (2), 6, 77–118。1.2, 7.3.11
+- [WW2018] van Weerden, A. & Wepster, S. (2018). 被谈论最多的天才之一：Sir William Rowan Hamilton。*BSHM Bulletin*, 33(1), 2–20。1.1
+- [Weib2013] Weibel, C. A. (2013). *K-书：代数 K 理论导论*，*Graduate Studies in Mathematics*（第 145 卷）。Providence, RI: American Mathematical Society。12.4.4
+- [Weil60] Weil, A. (1960). 带对合的代数与经典群。*Journal of the Indian Mathematical Society*, 24, 589–623。4.4.6, 8.4.17
+- [Weil66] Weil, A. (1964–1966). ζ 函数与分布，*Séminaire Bourbaki*（第 9 卷，第 523–531 页）。29.10.24
+- [Weil74] Weil, A. (1974). 基础数论（第 3 版）。Berlin: Springer。12.2, 29.3, 29.10.24
+- [Weil82] Weil, A. (1982). 阿代尔与代数群，*Progress in Mathematics*。Boston: Birkhäuser。27.1.11, 27.6, 29.5, 29.8.8, 29.10, 29.10.4, 29.10.24, 29.11.9
+- [Wein96] Weinstein, A. (1996). 群胚：统一内在与外在对称性。*Notices of the American Mathematical Society*, 45, 848–859。19.3.11
+- [Wes] Weston, T. 虚二次域狄利克雷类数公式讲义，http://people.math.umass.edu/~weston/oldpapers/cnf.pdf。25.2.19
+
+= 参考文献
+
+[Whe62] Wheeler, L. P. (1962). *约西亚·威拉德·吉布斯：一位伟大思想家的生平史*。New Haven: Yale University Press。1.1
+
+[Will2001] Williams, D. P. (2001). *群胚布劳尔群入门*，载于 *分析、几何与物理学中的群胚*（Boulder, CO, 1999）。Contemporary Mathematics（第 282 卷，第 21–34 页）。Providence, RI: American Mathematical Society。19.3.11
+
+[Wils2009] Wilson, R. A. (2009). *有限单群*，Graduate Texts in Mathematics。London: Springer。11.9c
+
+[Zag94] Zagier, D. (1994). *ζ 函数的值及其应用*，载于 *第一届欧洲数学大会论文集*，第 II 卷（Paris, 1992）。Progress in Mathematics（第 120 卷，第 497–512 页）。Basel: Birkhäuser。25.2
+
+[Zas72] Zassenhaus, H. (1972). *关于序的单位元*。Journal of Algebra, 20, 368–395。38.4

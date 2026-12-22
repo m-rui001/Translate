@@ -8,6 +8,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [一些光学元件具有复杂的磁场或静电场，],
@@ -40,6 +41,7 @@ ZGOUBI 的初始版本是由 CEA-Saclay 的 D. Garetta 和 J. C. Faivre 在 1970
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [各种束流线和谱仪，],
@@ -80,6 +82,7 @@ OBJET：大多数情况下是第一个关键字，它定义了构成要传输的
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [DIPOLE：定义偶极磁铁；],
@@ -96,6 +99,7 @@ ZGOUBI 总共提供约 50 个磁性和/或静电光学元件 \[1、第 9 页、1
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [FAISCEAU、FAISTORE：分别在 ZGOUBI.res 或辅助输出文件中记录局部粒子坐标；],
@@ -112,6 +116,7 @@ ZGOUBI 总共提供约 50 个磁性和/或静电光学元件 \[1、第 9 页、1
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [自旋跟踪：SPNTRK，其数值数据包括初始自旋，这是求解 Thomas-BMT 方程所需的初始条件的必要成分；],
@@ -128,6 +133,7 @@ ZGOUBI 总共提供约 50 个磁性和/或静电光学元件 \[1、第 9 页、1
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [A 部分描述了关键字的作用和作用，以及代码的物理内容，特别是光学元件。],
@@ -144,6 +150,7 @@ ZGOUBI 总共提供约 50 个磁性和/或静电光学元件 \[1、第 9 页、1
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [OBJET\[KOBJ = 1\]代表关键字OBJET（生成粒子坐标），此处保留KOBJ = 1选项；],

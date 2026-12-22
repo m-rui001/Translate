@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
 #set document(
@@ -26,23 +27,19 @@
 #show outline.entry: set text(size: 9.6pt)
 #show outline.entry.where(level: 1): set text(weight: "bold", size: 10pt)
 
-// ==================== 封面 ====================
-#page(header: none, footer: none, margin: (x: 2.2cm, y: 2.2cm))[
-  #set par(first-line-indent: 0pt, leading: 0.7em)
-  #align(center + horizon)[
-    #text(size: 10.5pt, fill: luma(100), font: ("Times New Roman", "Noto Sans SC"))[ONLINE AND DISTANCE EDUCATION FOR A CONNECTED WORLD]
-    #v(1.2em)
-    #line(length: 30%, stroke: 0.8pt + luma(150))
-    #v(1.4em)
-    #text(size: 26pt, weight: "bold", font: ("Noto Sans SC", "Times New Roman"))[互联世界的#linebreak()在线与远程教育]
-    #v(1.6em)
-    #text(size: 12pt, fill: luma(70))[琳达·阿姆拉内-库珀　大卫·鲍姆　斯蒂芬·布朗#linebreak()斯蒂利亚诺斯·哈齐帕纳戈斯　菲利普·鲍威尔#linebreak()莎拉·舍曼　艾伦·泰特　编]
-    #v(2.2em)
-    #text(size: 11pt, fill: luma(90))[坟头草　译]
-    #v(3.0em)
-    #text(size: 10pt, fill: luma(110), font: ("Times New Roman", "Noto Sans SC"))[UCL Press · 2023]
-  ]
-]
+#cover-page-kit((
+  layout: "light", motif: "network", seed: 5,
+  bg: rgb("#f3efe6"), deep: rgb("#0e3b3e"), panel: rgb("#125457"), ink: rgb("#14343a"), subink: rgb("#64706c"), accent: rgb("#1f7a74"), accent2: rgb("#e8c78f"), m1: rgb("#d9c58f"), m2: rgb("#f0b06a"), m3: rgb("#125457"),
+  size: 38pt,
+  series: "UCL PRESS · 2023",
+  title: ("互联世界的", "在线与远程教育"),
+  orig: "Online and Distance Education for a Connected World",
+  tags: "在线教育 · 远程学习 · 开放教育 · 高等教育",
+  authors: "Linda Amrane-Cooper 等　编",
+  authors_orig: "Linda Amrane-Cooper, David Baume, Stephen Brown, et al. (Eds.)",
+  pub: "UCL Press　·　2023",
+  foot: "中文全译本 · CC BY-NC 4.0",
+))
 
 // ==================== 版权页 ====================
 #page(header: none, footer: none)[

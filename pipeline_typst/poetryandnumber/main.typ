@@ -1,10 +1,24 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
 #show: book
 
 // 封面与扉页不编页码
 #set page(numbering: none, footer: none)
-#cover-page()
+#cover-page-kit((
+  layout: "split", motif: "spiral", seed: 3,
+  bg: rgb("#f7f0e8"), deep: rgb("#3a1220"), ink: rgb("#fbf3e6"), subink: rgb("#766a61"), accent: rgb("#ddad62"), accent2: rgb("#edcd9c"), accent_ink: rgb("#9c5a20"), bodyink: rgb("#33131f"), m1: rgb("#4a1a2c"), m2: rgb("#b3702a"), m3: rgb("#f7f0e8"),
+  serif: true,
+  size: 38pt,
+  series: "CAMBRIDGE CLASSICAL STUDIES",
+  title: ("希腊罗马古代的", "诗歌与数字"),
+  orig: "Poetry and Number in Graeco-Roman Antiquity",
+  tags: "古典学 · 希腊罗马 · 诗歌 · 数字",
+  authors: "Max Leventhal　著",
+  authors_orig: "Cambridge University Press · 2022",
+  pub: "Cambridge University Press　·　2022",
+  foot: "中文全译本",
+))
 #title-page()
 #page(margin: 2.4cm)[
   #set par(first-line-indent: 0pt, justify: false)

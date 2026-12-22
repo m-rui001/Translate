@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "quaternions",
+  "title": "四元数代数",
+  "subtitle": "",
+  "original_title": "Quaternion Algebras",
+  "authors": [
+    "John Voight"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2021",
+  "source_edition": "Graduate Texts in Mathematics 288",
+  "source_isbn": [
+    "978-3-030-56692-0",
+    "978-3-030-56694-4"
+  ],
+  "source_doi": "10.1007/978-3-030-56694-4",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统讲述四元数代数的代数、算术、分析以及几何与拓扑理论。从哈密顿四元数的乘法法则与矩阵表示出发，依次讨论对合、二次型、三元二次型与克利福德代数、单代数与布劳尔群；进而研究格、序、极大序与判别式、四元数理想与类集、皮卡群、勃兰特群胚、积分表示论与三元二次型的对应；并展开艾希勒质量公式、ζ 函数、阿代尔与伊代尔框架、强逼近、最优嵌入与选择性；最后进入双曲几何、基本域、四元数算术群的体积公式、经典模形式、勃兰特矩阵、超奇异椭圆曲线与四元数乘阿贝尔曲面。",
+  "keywords": [
+    "四元数代数",
+    "代数数论",
+    "中心单代数",
+    "序与理想",
+    "模形式",
+    "双曲几何",
+    "算术几何"
+  ],
+  "pages": 597,
+  "cjk_chars": 305742,
+  "word_count": 328597,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/四元数代数（坟头草译）.pdf"
+}

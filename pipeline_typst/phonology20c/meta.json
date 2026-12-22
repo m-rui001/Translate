@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "phonology20c",
+  "title": "二十世纪音系学（第二版，修订扩充版）",
+  "subtitle": "",
+  "original_title": "Phonology in the Twentieth Century: Second edition, revised and expanded",
+  "authors": [
+    "Stephen R. Anderson"
+  ],
+  "authors_zh": [
+    "斯蒂芬·R. 安德森"
+  ],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Language Science Press",
+  "source_year": "2021",
+  "source_edition": "第二版，修订扩充版（History and Philosophy of the Language Sciences 5）",
+  "series": "History and Philosophy of the Language Sciences 5",
+  "source_isbn": [
+    "978-3-96110-327-0",
+    "978-3-98554-023-5"
+  ],
+  "source_doi": "10.5281/zenodo.5509618",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统梳理二十世纪音系学理论的发展史，从索绪尔、喀山学派、布拉格学派、哥本哈根学派、伦敦学派、美国结构主义（博厄斯、萨丕尔、布卢姆菲尔德及其后继者），到生成音系学、《英语音系》、自然生成音系学、自然音系学、节律音系学、自主音段音系学与优选论，以“规则与表征”的张力为线索考察各学派对声音结构的理论建构。第二版修订并扩充了原版内容，增补了大量史学研究成果、学者照片与新版前言，将叙述延伸至二十世纪末。",
+  "keywords": [
+    "音系学",
+    "语言学史",
+    "结构主义语言学",
+    "生成音系学",
+    "区别特征",
+    "优选论",
+    "规则与表征"
+  ],
+  "pages": 282,
+  "cjk_chars": 336052,
+  "word_count": 336052,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/二十世纪音系学（第二版，修订扩充版）（坟头草译）.pdf"
+}

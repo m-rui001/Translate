@@ -65,6 +65,7 @@ microtron的基本原理如下：
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [固定频率加速射频系统，],
@@ -80,15 +81,15 @@ microtron的基本原理如下：
 第一个轨道的长度是
 
 #eqn("6.1", $
-upright("cal")(C)_1 = m lambda_(upright("rf")) thin #h(2em) m gt.eq 2 thin upright(" integer")
+cal(C)_1 = m lambda_(upright("rf")) thin #h(2em) m gt.eq 2 thin upright(" integer")
 $)
 
-具有必须清除空腔的约束。顺便说一句，从这个约束可以算出 RF 的数量级：假设 $upright("cal")(C)_1 approx 30$ cm，即 $f_(upright("rf")) = c / lambda_(upright("rf")) approx 2 c / upright("cal")(C)_1 = upright("cal")(O) ( 10^9 )$，在 GHz 范围内。
+具有必须清除空腔的约束。顺便说一句，从这个约束可以算出 RF 的数量级：假设 $cal(C)_1 approx 30$ cm，即 $f_(upright("rf")) = c / lambda_(upright("rf")) approx 2 c / cal(C)_1 = cal(O) ( 10^9 )$，在 GHz 范围内。
 
 假设轨道长度增量为$l lambda_(upright("rf"))$，l为整数（注意$l = 1$最小化整体轨道偏移），则第n个轨道的长度为
 
 #eqn("6.2", $
-upright("cal")(C)_(upright("n")) = [m + ( n - 1 ) l] lambda_(upright("rf"))
+cal(C)_(upright("n")) = [m + ( n - 1 ) l] lambda_(upright("rf"))
 $)
 
 由$B R = p / e$和$p = beta E / c$，并假设$beta approx 1$为所有轨道等时性的必要条件，可得到腔的能量增量，
@@ -100,7 +101,7 @@ $)
 与
 
 #eqn("6.4", $
-Delta T_(upright("rev")) = Delta upright("cal")(C) / c = l lambda_(upright("rf")) / c
+Delta T_(upright("rev")) = Delta cal(C) / c = l lambda_(upright("rf")) / c
 $)
 
 旋转时间增量。第n个轨道的能量为
@@ -135,6 +136,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [几何聚焦将水平束流限制在闭合轨道附近，],
@@ -149,7 +151,7 @@ $)
 与经典微加速器一样，等时加速要求任何返回轨道的飞行时间是 RF 周期$T_(upright("rf")) = 2 pi / lambda_(upright("rf"))$ 的倍数。因此，只要$beta approx 1$，两个轨道之间的时间差（式（6.4）
 
 #eqblock($
-Delta T_(upright("rev")) = Delta upright("cal")(C) / c = l lambda_(upright("rf")) / c
+Delta T_(upright("rev")) = Delta cal(C) / c = l lambda_(upright("rf")) / c
 $)
 
 仍然成立。通过两个 180$""^compose$ 弯曲之间增加的漂移长度 L，直线加速器的能量增益写入 \[15\]
@@ -188,6 +190,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [楔形聚焦 \[5\]（参见 第 14.4.1 节），],
@@ -237,8 +240,8 @@ $)
     [轨道数 (n)], [ 10 ],
     [加速时的能量增益。间隙（$Delta E$）], [待定],
     [射频 ($f_(upright("rf"))$)], [2.8GHz],
-    [第一轨道长度 ($upright("cal")(C)_1$)], [ $2 times lambda_(upright("rf"))$ ],
-    [$n upright("th")$ 轨道长度 ($upright("cal")(C)_(upright("n")) )$], [ $( n + 1 ) lambda_(upright("rf"))$ ],
+    [第一轨道长度 ($cal(C)_1$)], [ $2 times lambda_(upright("rf"))$ ],
+    [$n upright("th")$ 轨道长度 ($cal(C)_(upright("n")) )$], [ $( n + 1 ) lambda_(upright("rf"))$ ],
     table.hline(stroke: 0.7pt),
   )
 ]
@@ -251,7 +254,7 @@ $)
     columns: (auto, 1fr),
     column-gutter: 0.55em,
     align: (right + top, left + top),
-    [•], [第 n 个轨道的预期周长，$upright("cal")(C)_(upright("n"))$ (式（6.2）,],
+    [•], [第 n 个轨道的预期周长，$cal(C)_(upright("n"))$ (式（6.2）,],
     [•], [第n个轨道的能量$E_(upright("n"))$（式（6.5）。],
   )
 ]
@@ -290,10 +293,11 @@ DIPOLE 可用于 180$""^compose$ 弯头部分。为简单起见，假设为硬�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [在OBJET下发射单个粒子；根据其几何定义\[21，图9\]，其发射半径取为（图6.4）DIPOLE发挥作用的必要条件；],
-    [•], [DIPOLE 中的积分步长远小于$upright("cal")(C)_1 = 2 lambda_(upright("rf")) = 21.4$ cm，以确保运动方程的精确数值积分；],
+    [•], [DIPOLE 中的积分步长远小于$cal(C)_1 = 2 lambda_(upright("rf")) = 21.4$ cm，以确保运动方程的精确数值积分；],
     [•], [CAVITE 下的能量增益为（式（6.7）与 $l = m - l = 1$）$Delta E = E_0 + E_i lt.tilde 2 E_i$；],
     [•], [REBELOTE\[IPASS $= 9$\]保证10转加速周期；],
     [•], [另外：增加弱场指数（式（3.11），保证垂直运动稳定性。该值取自经典回旋加速器第 3 章，练习 3.6，即，这个值足够小，一般微加速器式（6.1）–6.8仍然保持，有边际扰动。注意k是相对于定义的偶极子的中心，因此旋转一周的磁场不均匀；],
@@ -302,7 +306,7 @@ DIPOLE 可用于 180$""^compose$ 弯头部分。为简单起见，假设为硬�
 ]
 
 #eqblock($
-0 < Y_0 < upright("cal")(C)_1 / pi = 2 lambda_(upright("rf")) / pi arrow.r.double 0 < Y_0 < 6.8 thin upright("cm")
+0 < Y_0 < cal(C)_1 / pi = 2 lambda_(upright("rf")) / pi arrow.r.double 0 < Y_0 < 6.8 thin upright("cm")
 $)
 
 #eqblock($
@@ -341,6 +345,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [REBELOTE\[IOPT $= 1$\] 结合 GOTO\[PASS\#\] 和 GOTO\[GOBACK\] 将波束切换到适当的子系统（返回环路、扩展器、组合器和直线加速器），],

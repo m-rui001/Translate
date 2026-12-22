@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "nanophotonicimaging",
+  "title": "纳米尺度光子成像",
+  "subtitle": "",
+  "original_title": "Nanoscale Photonic Imaging",
+  "authors": [
+    "Tim Salditt",
+    "Alexander Egner",
+    "D. Russell Luke"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer",
+  "source_year": "2020",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-030-34412-2"
+  ],
+  "source_doi": "10.1007/978-3-030-34413-9",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统介绍纳米尺度光子成像的物理基础、成像方法与前沿进展，内容涵盖受激发射损耗显微、相干 X 射线成像、X 射线光学、结构光照明显微、相位恢复算法、波导与全息、高次谐波与极紫外光源、多层波带片及一维离散时间相位恢复等。",
+  "keywords": [
+    "纳米光子学",
+    "超分辨成像",
+    "X 射线成像",
+    "相位恢复",
+    "光学显微",
+    "波带片"
+  ],
+  "pages": 386,
+  "cjk_chars": 201048,
+  "word_count": 201048,
+  "format": "PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/纳米尺度光子成像（坟头草译）.pdf"
+}

@@ -241,10 +241,10 @@ $ ⟨"入口"|lambda⟩ = ±⟨"出口"|lambda⟩ $
 
 为了确定要等待多久，到达出口的概率才会接近其极限值，可以计算
 
-$ |p_("入口" -> "出口")(infinity) - p_("入口" -> "出口")(T)| <= sum_(lambda,lambda') |⟨"入口"|lambda⟩|^2 |⟨"入口"|lambda'⟩|^2 |1-e^{-i(lambda-lambda')T}| $
+$ |p_("入口" -> "出口")(infinity) - p_("入口" -> "出口")(T)| <= sum_(lambda,lambda') |⟨"入口"|lambda⟩|^2 |⟨"入口"|lambda'⟩|^2 |1-e^(-i(lambda-lambda')T)| $
 
 #eqn("17.47")[
-$ = sum_(lambda != lambda') ⟨"出口"|lambda⟩⟨lambda|"入口"⟩⟨"入口"|lambda'⟩⟨lambda'|"出口"⟩ frac(e^{i(lambda-lambda')T}-1, i(lambda-lambda')T) $
+$ = sum_(lambda != lambda') ⟨"出口"|lambda⟩⟨lambda|"入口"⟩⟨"入口"|lambda'⟩⟨lambda'|"出口"⟩ frac(e^(i(lambda-lambda')T)-1, i(lambda-lambda')T) $
 ]
 
 #eqn("17.48")[
@@ -261,7 +261,7 @@ $ = frac(2, Delta T), $
 
 其中，$Delta$ 表示 $A$ 的任意两个不同特征值之间的最小能隙。剩下的工作就是给出 $Delta$ 的下界。
 
-为了理解 $A$ 的谱，回忆一下，无限路径具有形式为 $e^{i p j}$ 的本征态。对于任意 $p$ 值，若态 $|lambda⟩$ 的振幅为 $⟨col j|lambda⟩ = e^{i p j}$，则对除 $0$、$n$、$n+1$、$2n+1$ 之外的所有 $j$，都有 $⟨col j|A|lambda⟩ = lambda⟨col j|lambda⟩$，其中特征值为 $lambda = 2sqrt(2)cos p$。对于 $j=0$ 和 $j=2n+1$，我们可以取在 $j=-1$ 和 $j=2n+2$ 处为零的 $e^{plus.minus i p j}$ 的线性组合，从而满足特征值条件，即
+为了理解 $A$ 的谱，回忆一下，无限路径具有形式为 $e^(i p j)$ 的本征态。对于任意 $p$ 值，若态 $|lambda⟩$ 的振幅为 $⟨col j|lambda⟩ = e^(i p j)$，则对除 $0$、$n$、$n+1$、$2n+1$ 之外的所有 $j$，都有 $⟨col j|A|lambda⟩ = lambda⟨col j|lambda⟩$，其中特征值为 $lambda = 2sqrt(2)cos p$。对于 $j=0$ 和 $j=2n+1$，我们可以取在 $j=-1$ 和 $j=2n+2$ 处为零的 $e^(plus.minus i p j)$ 的线性组合，从而满足特征值条件，即
 
 #eqn("17.51")[
 $ ⟨col j|lambda⟩ = cases(

@@ -83,10 +83,10 @@ $)
 能量和半径越低（越大），间隙就越大（越低）（图 10.4）。另一种方法是沿着并联间隙偶极子的两极分布电流绕组\[1,20,21\]。更一般地，在由弯曲和无场部分组成的晶格中，沿中平面 ($y = 0$) 中的轨道的磁场满足
 
 #eqn("10.7", $
-B ( R thin theta ) = B_0 thin (R / R_0)^k thin upright("cal")(F) ( R thin theta )
+B ( R thin theta ) = B_0 thin (R / R_0)^k thin cal(F) ( R thin theta )
 $)
 
-，其中$2 pi / N$周期性颤振因子$upright("cal")(F) ( R thin theta )$描述了沿轨道的场的方位角调制（与AVF回旋加速器的建模类似，参见第 4 章、式（4.4）、4.5和4.11）。
+，其中$2 pi / N$周期性颤振因子$cal(F) ( R thin theta )$描述了沿轨道的场的方位角调制（与AVF回旋加速器的建模类似，参见第 4 章、式（4.4）、4.5和4.11）。
 
 #fig("10.4", [聚焦和散焦 FFAG 部门], "figures/fig_10_3.jpg", width: 86%)
 
@@ -95,7 +95,7 @@ $)
 由标度场（式（10.5））得出，平均轨道半径和轨道长度分别满足动量依赖性，
 
 #eqn("10.8", $
-frac(R ( p ), R_0) = (frac(B rho, B rho_0))^(1 / ( k + 1 )) = (p / p_0)^(1 / ( k + 1 )) upright(" and ") quad upright("cal")(C) ( p ) = upright("cal")(C)_0 (p / p_0)^(frac(1, k + 1))
+frac(R ( p ), R_0) = (frac(B rho, B rho_0))^(1 / ( k + 1 )) = (p / p_0)^(1 / ( k + 1 )) upright(" and ") quad cal(C) ( p ) = cal(C)_0 (p / p_0)^(frac(1, k + 1))
 $)
 
 $R$\- 和 $rho$\- 半径圆弧共用一条公共线（图 10.5），其中写道
@@ -107,7 +107,7 @@ $)
 可以定义一个填充因子，
 
 #eqn("10.10", $
-p #h(-0.17em) f = upright(m a g n e t i c l e n g t h) / upright(o r b i t l e n g t h) = upright("cal")(L) / upright("cal")(C) = frac(N times A, 2 pi)
+p #h(-0.17em) f = upright(m a g n e t i c l e n g t h) / upright(o r b i t l e n g t h) = cal(L) / cal(C) = frac(N times A, 2 pi)
 $)
 
 #fig("10.5", [径向（直 EFB）或螺旋（虚线；螺旋角 $zeta$）FFAG 扇形偶极子的几何参数。 O 是环的中心，EFB 形成扇形角 A。$R$ 半径弧是一条恒定场线 (式（10.5）)。闭合轨道大约沿着 $rho$ 半径弧。两个弧共享相同的线], "figures/fig_10_4.jpg", width: 86%)
@@ -261,13 +261,13 @@ $)
 请注意，$R / R_0$\-同位性、$frac(2 pi, N)$\-旋转轨道相似性结果（其简化为径向晶格中的简单同位性，如$zeta = 0$）。螺旋扇区的中位平面场可以写成以下形式
 
 #eqn("10.15", $
-B ( R thin theta ) = B_0 thin (R / R_0)^k thin upright("cal")(F) (tan zeta thin ln R / R_0 - theta)
+B ( R thin theta ) = B_0 thin (R / R_0)^k thin cal(F) (tan zeta thin ln R / R_0 - theta)
 $)
 
-，其中$upright("cal")(F) (tan zeta thin ln R / R_0 - theta)$是$theta$的$frac(2 pi, N)$周期函数。方位角调制的方便模型假设场具有正弦依赖性，
+，其中$cal(F) (tan zeta thin ln R / R_0 - theta)$是$theta$的$frac(2 pi, N)$周期函数。方位角调制的方便模型假设场具有正弦依赖性，
 
 #eqn("10.16", $
-upright("cal")(F) ( R thin theta ) = 1 thin + thin f thin sin (N thin ( tan zeta thin ln R / R_0 - thin theta ))
+cal(F) ( R thin theta ) = 1 thin + thin f thin sin (N thin ( tan zeta thin ln R / R_0 - thin theta ))
 $)
 
 横向验收
@@ -281,13 +281,13 @@ $)
 给定轨道长度（式（10.8），公转周期可写为
 
 #eqn("10.17", $
-T_(upright("rev")) = frac(upright("cal")(C), beta c) = T_(upright("rev,0")) (p / p_0)^(frac(1, k + 1)) beta_0 / beta = T_(upright("rev,0")) (p / p_0)^(frac(- k, k + 1)) E / E_0
+T_(upright("rev")) = frac(cal(C), beta c) = T_(upright("rev,0")) (p / p_0)^(frac(1, k + 1)) beta_0 / beta = T_(upright("rev,0")) (p / p_0)^(frac(- k, k + 1)) E / E_0
 $)
 
 动量压缩和过渡$gamma$分别写，
 
 #eqn("10.18", $
-alpha = frac(Delta upright("cal")(C) / upright("cal")(C), Delta p / p) = frac(1, 1 + k) thin thin thin thin upright("and") thin thin thin thin thin thin thin gamma_(t r) = sqrt(1 / alpha) = sqrt(1 + k)
+alpha = frac(Delta cal(C) / cal(C), Delta p / p) = frac(1, 1 + k) thin thin thin thin upright("and") thin thin thin thin thin thin thin gamma_(t r) = sqrt(1 / alpha) = sqrt(1 + k)
 $)
 
 同步加速器加速
@@ -365,12 +365,13 @@ $)
 
 解答 10.1。
 
-FFAG 关键字基于式（10.7）和 14.15，提供运动逐步积分期间粒子位置处 N 个相邻偶极子的组合场的分析模型。场颤振因子$upright("cal")(F)_i ( R thin theta )$（式（14.15）基于第 14.3.3 节（式（14.11）.
+FFAG 关键字基于式（10.7）和 14.15，提供运动逐步积分期间粒子位置处 N 个相邻偶极子的组合场的分析模型。场颤振因子$cal(F)_i ( R thin theta )$（式（14.15）基于第 14.3.3 节（式（14.11）.
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [使用 FFAG 关键字，并考虑表 10.1 中的磁体和单元参数，生成用于单元模拟的输入数据文件。],
@@ -393,6 +394,7 @@ FFAG 关键字基于式（10.7）和 14.15，提供运动逐步积分期间粒�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [计算整个单元的周期轨道 $R ( theta )$ 的扫描，其中一些质子能量范围为 $12 lt.eq E lt.eq 200$ MeV。 REBELOTE\[IOP$=$1, N$=$1\] 可用于循环能量（通过更改 OBJET 下的相对粒子刚度 D），然后使用 FIT 来查找相关能量处的周期轨道。给出这些轨道 $R ( theta )$ 的图，并在单独的图上给出沿轨道的场 $B ( theta )$。这些数据可以从ZGOUBI.plt中读取，使用FFAG\[IL$=$2\]填充。],
@@ -412,10 +414,11 @@ FFAG 关键字基于式（10.7）和 14.15，提供运动逐步积分期间粒�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [计算并给出 12 单元环中径向和轴向波数的动量依赖性图（图 10.6）。使用以下两种方法之一来获取波数值：（i）从细胞传输矩阵，使用 MATRIX\[IORD$=$1，IFOC$=$11\]。在这种情况下，可以使用 REBELOTE\[IOP$=$1, N$=$1\] 来重复动量值。 (ii) 小振幅运动的傅立叶分析。将结果与理论进行比较（式（10.13）.],
-    [(b)], [可以观察到，径向波数随动量/轨道半径$R$恒定，这是根据比例定律（式（10.5））所预期的；然而，轴向波数是R相关的。在场模型中，使用FFAG\[$kappa$\] EFB参数，引入间隙高度的R相关性（式（10.6）：这相当于引入了边缘场范围的R依赖性，或者等效的场形状因子$upright("cal")(F) ( R thin theta )$（式（10.7），适当地改变轴向聚焦的$R$依赖性。找到的值$kappa$最小化了$nu_y$在能量区间$12 lt.eq E lt.eq 150$ MeV内的变化，提供了仿真来显示该方法的效率。],
+    [(b)], [可以观察到，径向波数随动量/轨道半径$R$恒定，这是根据比例定律（式（10.5））所预期的；然而，轴向波数是R相关的。在场模型中，使用FFAG\[$kappa$\] EFB参数，引入间隙高度的R相关性（式（10.6）：这相当于引入了边缘场范围的R依赖性，或者等效的场形状因子$cal(F) ( R thin theta )$（式（10.7），适当地改变轴向聚焦的$R$依赖性。找到的值$kappa$最小化了$nu_y$在能量区间$12 lt.eq E lt.eq 150$ MeV内的变化，提供了仿真来显示该方法的效率。],
     [(c)], [计算两个样本能量（12 和 150 MeV）下动量压缩和跃迁 $gamma_(t r)$ 的值。 TWISS 可以用于此目的，即 OBJET\[KOBJ$=$5\]。检查它们与径向波数的关系。],
   )
 ]
@@ -428,6 +431,7 @@ FFAG 关键字基于式（10.7）和 14.15，提供运动逐步积分期间粒�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [生成 12 和 150 MeV 下束穿过单元的轨迹图。取初始坐标均匀分布在初始近轴不变量上。 OBJET\[KOBJ$=$8\] 可用于定义该组粒子。],
@@ -443,6 +447,7 @@ FFAG 关键字基于式（10.7）和 14.15，提供运动逐步积分期间粒�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [在 12 单元环中的 $10 arrow.r 150$ MeV 加速循环中，对粒子的横向和纵向运动进行模拟，该运动采用小的初始不变量。假设以下 RF 参数：峰值电压$hat(V) = 40$ kVolts，同步相位$phi.alt_s = 20^compose$，谐波 h $=$ 1. 加速使用 CAVITE\[IOPT$=$6\]，它强制使用 PARTICUL 定义粒子类型；多圈是使用 REBELOTE 获得的。 SCALING\[IOPT$= -$2\] 用于从辅助文件（默认文件名 ZGOUBI.freqLaw.In）读取 CAVITE\[IOPT$=$6\] 的 RF 程序数据。],
@@ -463,12 +468,13 @@ FFAG 关键字基于式（10.7）和 14.15，提供运动逐步积分期间粒�
 
 解答 10.6。
 
-FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极子（或 AT 角范围内并排的几个扇形\[33，FFAG-SPI\] 部分）生成磁场，同时运动穿过磁体。 FFAG-SPI 可以根据 第 14.3.3 节 中描述的方法（图 10.18）对方位形状因子 $upright("cal")(F)_i ( R thin theta )$ 以及相邻条纹衰减的重叠进行建模。
+FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极子（或 AT 角范围内并排的几个扇形\[33，FFAG-SPI\] 部分）生成磁场，同时运动穿过磁体。 FFAG-SPI 可以根据 第 14.3.3 节 中描述的方法（图 10.18）对方位形状因子 $cal(F)_i ( R thin theta )$ 以及相邻条纹衰减的重叠进行建模。
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [使用 FFAG-SPI 关键字，生成 RACCAM 螺旋扇形偶极子中的中位平面场$B_Z ( R thin theta )$ 的图形。 OBJET\[KOBJ$=$1\] 可用于生成轨迹样本，而 OPTIONS\[CONSTY$=$ON\] 可用于强制这些轨迹处于恒定半径上。选项FFAG-SPI\[IL$=$2\]将在ZGOUBI.plt中记录步进轨迹场数据；随后可以绘制后者。],
@@ -489,6 +495,7 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [计算整个细胞周期轨道 $R ( theta )$ 的扫描，其中一些质子能量范围为 $15 lt.eq E lt.eq 180$ MeV。 REBELOTE\[IOPT$=$1\] 可用于循环能量（通过更改 OBJET 下的相对粒子刚度 D），然后使用 FIT 来查找相关能量处的周期轨道。给出这些轨道 $R ( theta )$ 的图，并在单独的图上给出沿轨道的场 $B ( theta )$。这些数据可以在射线追踪期间使用 FFAG-SPI\[IL$=$2\] 记录在 ZGOUBI.plt 中。],
@@ -505,11 +512,12 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [计算并给出 10 单元环中径向和轴向波数的动量依赖性图（图 10.10）。使用以下两种方法之一来获取波数值：(i) 从细胞传输矩阵，(ii) 从近轴运动的傅立叶分析。与预期相比（式（10.13）.],
     [(b)], [可以观察到，径向波数与动量恒定，或者等效于轨道半径$R$，这是从比例定律（式（10.5））中预期的。然而，轴向波数与R相关。请解释原因。],
-    [(c)], [在场模型中，按照式（10.6）引入间隙高度的R依赖性：这相当于引入边缘场范围的R依赖性，或者等效地引入场形状因子$upright("cal")(F) ( R thin theta )$（式（10.7），适合改变$R$\-轴向聚焦的依赖性。使用FIT程序，计算$kappa$的值，该值最小化能量区间$15 < E < 180$MeV内的$nu_y$的变化。],
+    [(c)], [在场模型中，按照式（10.6）引入间隙高度的R依赖性：这相当于引入边缘场范围的R依赖性，或者等效地引入场形状因子$cal(F) ( R thin theta )$（式（10.7），适合改变$R$\-轴向聚焦的依赖性。使用FIT程序，计算$kappa$的值，该值最小化能量区间$15 < E < 180$MeV内的$nu_y$的变化。],
     [(d)], [计算 15 和 180 MeV 处动量压缩和跃迁 $gamma_(t r)$ 的值。检查它们与径向波数的关系。],
   )
 ]
@@ -530,6 +538,7 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [生成二维$( nu_R thin nu_y )$ 波数扫描图，覆盖因 k 和$zeta$ 变化而产生的运动稳定区域。],
@@ -573,6 +582,7 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [为$k = 0.7$、径向扇区 DFD 单元构建输入数据文件，随后为 8 单元环构建输入数据文件。检查近轴参数，使用 OBJET\[KOBJ$=$5\] 和 MATRIX\[IORD$=$1, IFOC$=$11\] 或 TWISS，或 OBJET\[KOBJ$=$6\] 和矩阵\[IORD$=$2，IFOC$=$11\]。 第 10.3.1 节中的练习方法可用于构建单元。],
@@ -591,6 +601,7 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [设置 225 节单元、$k = 1390$、DFD 环。检查其参数。可以使用径向格练习（第 10.3.1 节）的方法来构建单元。检查近轴参数，使用 OBJET\[KOBJ$=$5\] 和 MATRIX\[IORD$=$1, IFOC$=$11\] 或 TWISS，或 OBJET\[KOBJ$=$6\] 和矩阵\[IORD$=$2，IFOC$=$11\]。],
@@ -634,6 +645,7 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [根据表10.3参数设置环的数据文件。可以使用径向格练习（第 10.3.1 节）的方法来构建单元。检查与表10.3数据的一致性。使用 OBJET\[KOBJ$=$5\] 和 MATRIX\[IORD$=$1、IFOC$=$11\] 或 TWISS 或 OBJET\[KOBJ$=$6\] 生成近轴参数并矩阵\[IORD$=$2，IFOC$=$11\]。],
@@ -651,6 +663,7 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [用于模拟 150 MeV 标度 FFAG 单元的输入数据文件。],
@@ -665,6 +678,7 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(b)], [$B_Z ( R thin theta ) |_(upright(Z = 0))$ 在径向扇区标度 FFAG 偶极子中的图。],
@@ -697,6 +711,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(c)], [生成 2D 中平面场图（TOSCA 可以处理）。],
@@ -719,6 +734,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [周期轨道。],
@@ -733,6 +749,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(b)], [拟似轨道。],
@@ -743,12 +760,13 @@ $)
 
 从图 10.20 可以看出，高能闭轨道扇贝约为$0.2 / 5.4 approx 3.7$%，低能闭轨道扇贝约为$0.2 / 4.5 approx 4.4$%。
 
-相似率$R / rho ( B rho )$预计将接近恒定，在几个%之内，因此证明了经常遇到的假设，即在所有方位角上，$R approx upright("cal")(C) / 2 pi$。可以针对这 10 种不同的刚度进行计算：从 ZGOUBI.plt 中记录的 $R ( theta )$、$B_Z ( theta )$ 数据中逐步读取$theta approx 15^compose$ 区域中的轨道半径 R 和场$B_Z$，后者产生$rho ( theta = 15^compose ) = B rho / B ( theta = 15^compose )$。结果如图 10.22 所示。
+相似率$R / rho ( B rho )$预计将接近恒定，在几个%之内，因此证明了经常遇到的假设，即在所有方位角上，$R approx cal(C) / 2 pi$。可以针对这 10 种不同的刚度进行计算：从 ZGOUBI.plt 中记录的 $R ( theta )$、$B_Z ( theta )$ 数据中逐步读取$theta approx 15^compose$ 区域中的轨道半径 R 和场$B_Z$，后者产生$rho ( theta = 15^compose ) = B rho / B ( theta = 15^compose )$。结果如图 10.22 所示。
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(c)], [轨道偏移。],
@@ -761,13 +779,14 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(d)], [轨道扇形],
   )
 ]
 
-gnuplot 脚本可以绘制扇形$| R ( theta ) - R | / R$。 $R ( theta )$是从ZGOUBI.plt（其中第10列）读取的，如(b)所示。平均轨道半径$R = upright("cal")(C) / 2 pi$的值可以使用式（10.11）和$p = q B rho = q times D times B O R O$来制定，其中D和BORO均从ZGOUBI.plt中读取（分别为第2和40列\[33，第 8.3 节\]）。
+gnuplot 脚本可以绘制扇形$| R ( theta ) - R | / R$。 $R ( theta )$是从ZGOUBI.plt（其中第10列）读取的，如(b)所示。平均轨道半径$R = cal(C) / 2 pi$的值可以使用式（10.11）和$p = q B rho = q times D times B O R O$来制定，其中D和BORO均从ZGOUBI.plt中读取（分别为第2和40列\[33，第 8.3 节\]）。
 
 #fig("10.20", [左：轨道扇形穿过 FFAG 关键字模拟中包含的 AT=30$""^compose$ 角范围，适用于 12-200 MeV 范围内的 10 种不同质子能量（从底部，半径较小，到顶部，半径较大）。右：沿着这些轨道经历的场，随着半径的增加而增加], "figures/fig_10_19.jpg", width: 86%)
 
@@ -779,6 +798,7 @@ gnuplot 脚本可以绘制扇形$| R ( theta ) - R | / R$。 $R ( theta )$是从
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [曲调的动量依赖性。],
@@ -789,7 +809,7 @@ MATRIX 用于计算波数，REBELOTE\[K$=$0;IOPT$=$1\] 用于以不同的动量�
 
 #fig("10.22", [左：DFD三重态聚焦偶极子的曲率半径$rho ( theta )$，能量范围$12 < E < 200$ MeV内的十个闭合轨道。右：$R / rho ( theta )$位于聚焦偶极子的中心区域；变化是$approx plus.minus 0.1 / 4.75 approx plus.minus 2 %$], "figures/fig_10_21.jpg", width: 86%)
 
-#fig("10.23", [平均闭轨道半径$R = upright("cal")(C) / 2 pi$ 对相对动量的依赖性，从 12 到 200 MeV。标记来自一圈射线追踪。实线来自理论，用于比较，在$k = 7.6$（表10.1）和参考动量$p_(upright("ref")) = 551.3$ MeV/c（150 MeV，半径$R_0 = 5.4$ m）采用式（10.8）之后。它们的区别仅在于$approx 1 %$], "figures/fig_10_22.jpg", width: 86%)
+#fig("10.23", [平均闭轨道半径$R = cal(C) / 2 pi$ 对相对动量的依赖性，从 12 到 200 MeV。标记来自一圈射线追踪。实线来自理论，用于比较，在$k = 7.6$（表10.1）和参考动量$p_(upright("ref")) = 551.3$ MeV/c（150 MeV，半径$R_0 = 5.4$ m）采用式（10.8）之后。它们的区别仅在于$approx 1 %$], "figures/fig_10_22.jpg", width: 86%)
 
 #tabimg("10.6", [模拟输入数据文件：计算 DFD 单元的一阶传输矩阵，用于一系列动量。在矩阵计算之前，通过 FIT 找到闭合轨道。接下来，REBELOTE 重复以获得新的动量值。 INCLUDE 获取表 10.4 的偶极子三重态段], "figures/tab_10_5.jpg", width: 90%)
 
@@ -807,6 +827,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(b)], [动量相关的轴向调整。],
@@ -839,6 +860,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [变化 $kappa$],
@@ -852,6 +874,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(d)], [动量压缩与过渡 $gamma_(t r)$],
@@ -860,7 +883,7 @@ $)
 
 TWISS 关键字与 OBJET\[KOBJ$=$5\] 同时使用，计算包括色品在内的各种一阶和二阶光学参数。 MATRIX\[IORD$=$2, IFOC$=$11\] 也可以与 OBJET\[KOBJ$=$6\] 同时使用。表 10.7 给出了典型的输入文件。结果如表 10.8 所示。
 
-预计动量压缩满足 $alpha = frac(Delta upright("cal")(C), upright("cal")(C)) / frac(Delta p, p) = 1 / ( 1 + k )$ (式（10.18）。在本设计中，三重态的所有三个偶极子中$k = 7.6$ (表 10.4)，产生 $alpha = 0.11628$。该近似值在高时有效射线追踪产生$alpha = 0.11620$（表10.7）的能量，但数值积分产生$alpha = 0.42528$的低能情况并非如此。这种差异可能是由于较小轨道半径（与边缘场范围相比更短的磁体）的较大颤动造成的，进一步的研究留给读者。
+预计动量压缩满足 $alpha = frac(Delta cal(C), cal(C)) / frac(Delta p, p) = 1 / ( 1 + k )$ (式（10.18）。在本设计中，三重态的所有三个偶极子中$k = 7.6$ (表 10.4)，产生 $alpha = 0.11628$。该近似值在高时有效射线追踪产生$alpha = 0.11620$（表10.7）的能量，但数值积分产生$alpha = 0.42528$的低能情况并非如此。这种差异可能是由于较小轨道半径（与边缘场范围相比更短的磁体）的较大颤动造成的，进一步的研究留给读者。
 
 #tabimg("10.7", [仿真输入数据文件：TWISS命令，获取束流矩阵、动量压缩、色品等。初始参考坐标在OBJET下为12 MeV； 150 MeV 的参考坐标（替代之前的坐标）已作为注释添加。 TWISS 是一个隐式 do-loop，它分 3 个阶段进行：首先计算动量粒子的调子，然后计算 $plus.minus delta p / p$ 非动量粒子；在每个阶段，FIT 确保参考粒子（11 组中的第一个粒子）位于闭合轨道上], "figures/tab_10_6.jpg", width: 90%)
 
@@ -874,6 +897,7 @@ TWISS 关键字与 OBJET\[KOBJ$=$5\] 同时使用，计算包括色品在内的�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [运动包络。],
@@ -898,6 +922,7 @@ TWISS 关键字与 OBJET\[KOBJ$=$5\] 同时使用，计算包括色品在内的�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(b)], [多圈跟踪，相空间。],
@@ -922,6 +947,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [FFAG 环中的加速周期，使用 RF 程序。],
@@ -938,6 +964,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(i)], [IL 设置为 0，以禁止输出到 ZGOUBI.plt，因为这样可以节省计算时间 - 另一种可能性是使用 OPTIONS\[.plt 0\]],
@@ -966,6 +993,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [PARTICUL\[PROTON\]是必要的，因为使用了CAVITE：它允许将能量变化转化为刚性变化（ZGOUBI利用刚性推动颗粒），],
@@ -981,9 +1009,10 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
-    [(i)], [搜索 10-200 MeV 范围内几十个能量的闭合轨道。相应的数据文件如表10.13所示。飞行时间源自路径长度和粒子速度，是轨道计算结果的一部分，因为 PARTICUL 提供了该目标所需的粒子数据。这就产生了射频频率的匝数依赖性，即$f_(upright("RF")) = h times f_(upright("rev")) = v / upright("cal")(C)$（此处为$h = 1$）。详细信息如下。请注意，在没有轨道缺陷或其他定制凸块的情况下，可以更简单地从理论轨道长度$upright("cal")(C) ( p ) = upright("cal")(C)_0 ( p / p_0 )^(frac(1, k + 1))$（式（10.8）；],
+    [(i)], [搜索 10-200 MeV 范围内几十个能量的闭合轨道。相应的数据文件如表10.13所示。飞行时间源自路径长度和粒子速度，是轨道计算结果的一部分，因为 PARTICUL 提供了该目标所需的粒子数据。这就产生了射频频率的匝数依赖性，即$f_(upright("RF")) = h times f_(upright("rev")) = v / cal(C)$（此处为$h = 1$）。详细信息如下。请注意，在没有轨道缺陷或其他定制凸块的情况下，可以更简单地从理论轨道长度$cal(C) ( p ) = cal(C)_0 ( p / p_0 )^(frac(1, k + 1))$（式（10.8）；],
     [(ii)], [将这些转频数据以正确的格式存储在 ZGOUBI.freqLaw.In（表 10.14）中。 ZGOUBI.freqLaw.In 不需要包含每个回合，ZGOUBI 将从提供的值集中进行插值。],
   )
 ]
@@ -996,6 +1025,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(b)], [横向运动。],
@@ -1010,6 +1040,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(c)], [跟踪粒子束。],
@@ -1038,6 +1069,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a, b)], [生成 2D 场地图。使用托斯卡。],
@@ -1076,6 +1108,7 @@ https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/FFAG/KEK150Me
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(c)], [将模型移至 CYCLOTRON。],
@@ -1098,6 +1131,7 @@ https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/cyclotron/PSI
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [周期轨道。],
@@ -1112,6 +1146,7 @@ https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/cyclotron/PSI
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [首先，从orbits.fai读取周期轨道坐标，],
@@ -1131,6 +1166,7 @@ SYSTEM 下接下来的两个 gnuplot 命令启动绘图，结果如图 10.31 所
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(b)], [轨道的同位旋转。],
@@ -1143,13 +1179,14 @@ SYSTEM 下接下来的两个 gnuplot 命令启动绘图，结果如图 10.31 所
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
-    [(c)], [图10.33比较了平均轨道半径$R = upright("cal")(C) / 2 pi$的数值与理论(式（10.8）值)，两者吻合良好。],
+    [(c)], [图10.33比较了平均轨道半径$R = cal(C) / 2 pi$的数值与理论(式（10.8）值)，两者吻合良好。],
   )
 ]
 
-#fig("10.33", [平均闭轨道半径$R = upright("cal")(C) / 2 pi$ 对相对动量的依赖性。标记来自一圈射线追踪。实线来自理论，用于比较，在对 $k = 5$（表 10.2）采用式（10.8）和参考动量$p_(upright("ref")) = 608.422$ MeV/c（180 MeV，半径$R_0 = 3.46031$ m）之后。它们的不同之处在于 $approx 1 %$], "figures/fig_10_33.jpg", width: 86%)
+#fig("10.33", [平均闭轨道半径$R = cal(C) / 2 pi$ 对相对动量的依赖性。标记来自一圈射线追踪。实线来自理论，用于比较，在对 $k = 5$（表 10.2）采用式（10.8）和参考动量$p_(upright("ref")) = 608.422$ MeV/c（180 MeV，半径$R_0 = 3.46031$ m）之后。它们的不同之处在于 $approx 1 %$], "figures/fig_10_33.jpg", width: 86%)
 
 #exer("10.8", [曲调的动量依赖性。])
 
@@ -1159,6 +1196,7 @@ SYSTEM 下接下来的两个 gnuplot 命令启动绘图，结果如图 10.31 所
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [曲调的动量依赖性。],
@@ -1183,6 +1221,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(b)], [轴向调整的 R 依赖性。],
@@ -1205,6 +1244,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(c)], [恒定轴向调整。],
@@ -1223,6 +1263,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(d)], [动量压缩和过渡 $gamma_(t r)$],
@@ -1231,7 +1272,7 @@ $)
 
 TWISS 关键字与 OBJET\[KOBJ$=$5\] 同时使用，计算包括色品在内的各种一阶和二阶光学参数。 MATRIX\[IORD$=$2, IFOC$=$11\] 也可以与 OBJET\[KOBJ$=$6\] 同时使用。表 10.18 给出了典型的输入文件。结果如表 10.19 所示。
 
-动量压缩预计满足$alpha = frac(Delta upright("cal")(C), upright("cal")(C)) / frac(Delta p, p) = 1 / ( 1 + k )$。在当前设计$k = 5$中，产生$alpha = 0.1666$。这种近似在高能量下是可以接受的，计算出$alpha = 0.1666$（表10.19），相当接近$1 / ( 1 + k )$，但是在低能下数值积分产生$alpha = 0.60$则不可接受。这种差异可能是由于较小轨道半径（与边缘场范围相比磁体较短）处较大的颤振造成的，进一步的研究留给读者。
+动量压缩预计满足$alpha = frac(Delta cal(C), cal(C)) / frac(Delta p, p) = 1 / ( 1 + k )$。在当前设计$k = 5$中，产生$alpha = 0.1666$。这种近似在高能量下是可以接受的，计算出$alpha = 0.1666$（表10.19），相当接近$1 / ( 1 + k )$，但是在低能下数值积分产生$alpha = 0.60$则不可接受。这种差异可能是由于较小轨道半径（与边缘场范围相比磁体较短）处较大的颤振造成的，进一步的研究留给读者。
 
 #tabimg("10.18", [仿真输入数据文件：TWISS 命令，获取周期束流矩阵、动量压缩、色品等。OBJET 下的初始参考坐标为 15 MeV。 TWISS 分 3 个阶段进行：首先计算动量粒子的音调，然后计算 $plus.minus delta p / p$ 非动量粒子；在每个阶段，FIT 确保参考粒子（11 组中的第一个粒子）位于闭合轨道上。 INCLUDE 使用表 10.15 中定义的 \#S\_RACCAMCell 到 \#E\_RACCAMCell 段], "figures/tab_10_17.jpg", width: 90%)
 
@@ -1263,6 +1304,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(1)], [FIT 和 MATRIX 序列找到闭合轨道和相关调谐，],
@@ -1285,6 +1327,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [射线追踪（即，对于\[15 MeV，180 MeV\]中获取的特定能量），],
@@ -1306,6 +1349,7 @@ DA 扫描是通过重复之前的（练习 10.11）稳定性极限搜索获得�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [首先，求在准零轴向不变条件下稳定水平运动的最大径向范围$[ x_(upright("min")) thin x_(upright("max")) ]$，],
@@ -1327,6 +1371,7 @@ ZGOUBI 工具箱中可用的外部程序 searchDA \[38\] 可以做到这一点�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [PARTICUL\[PROTON\]是必要的，因为使用了CAVITE：它允许将能量变化转化为刚性变化（ZGOUBI利用刚性推动颗粒），],
@@ -1343,9 +1388,10 @@ ZGOUBI 工具箱中可用的外部程序 searchDA \[38\] 可以做到这一点�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
-    [(i)], [搜索 15 到 180 MeV 范围内几十个能量的闭合轨道。飞行时间源自路径长度和粒子速度，是轨道计算结果的一部分，因为 PARTICUL 提供了该目标所需的粒子数据。这就产生了旋转周期的匝数依赖性，即$f_(upright("RF")) = h times f_(upright("rev")) = v / upright("cal")(C)$（假设射频谐波$upright("h") = 1$）。请注意，在没有轨道缺陷或其他特制颠簸的情况下，可以从理论轨道长度$upright("cal")(C) ( p ) = upright("cal")(C)_0 ( p / p_0 )^(frac(1, k + 1))$（式（10.8）；],
+    [(i)], [搜索 15 到 180 MeV 范围内几十个能量的闭合轨道。飞行时间源自路径长度和粒子速度，是轨道计算结果的一部分，因为 PARTICUL 提供了该目标所需的粒子数据。这就产生了旋转周期的匝数依赖性，即$f_(upright("RF")) = h times f_(upright("rev")) = v / cal(C)$（假设射频谐波$upright("h") = 1$）。请注意，在没有轨道缺陷或其他特制颠簸的情况下，可以从理论轨道长度$cal(C) ( p ) = cal(C)_0 ( p / p_0 )^(frac(1, k + 1))$（式（10.8）；],
     [(ii)], [在 ZGOUBI.freqLaw.In 中重新写入这些飞行时间数据，并正确格式化（参见表 10.14）。请注意，ZGOUBI.freqLaw.In 不需要包含所有匝数，ZGOUBI 将进行插值。],
   )
 ]

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "peerlearning",
+  "title": "同伴学习的力量：促进学生的学习过程与结果",
+  "subtitle": "促进学生的学习过程与结果",
+  "original_title": "The Power of Peer Learning: Fostering Students’ Learning Processes and Outcomes",
+  "authors": [
+    "Omid Noroozi",
+    "Bram De Wever"
+  ],
+  "authors_zh": [
+    "奥米德·诺鲁齐",
+    "布拉姆·德·韦弗"
+  ],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Springer Cham",
+  "source_year": "2023",
+  "source_edition": "",
+  "source_isbn": [
+    "978-3-031-29411-2",
+    "978-3-031-29410-5"
+  ],
+  "source_doi": "10.1007/978-3-031-29411-2",
+  "source_license": "CC BY 4.0",
+  "description": "本书系统汇集同伴学习领域的前沿研究，探讨书面与口头同伴反馈、同伴评价、同伴评议、同伴互动与同伴对话如何激发教育情境中的学习过程与结果。全书分为概念、方法、技术与实证四部分，共十七章：既提出高等教育合作团队工作中同伴评价的四大支柱框架、开展学习分析范围综述与多源反馈整合研究，也考察比较判断与标准清单、随机行动者导向模型、STEAM 教学设计评价等方法论议题，介绍虚拟现实反馈、网络评价平台、群体意识工具与 Viewbrics 视频增强量规等技术方案，并通过 PeerTeach、同伴反馈取向、在线探究学习、社会与学术整合、在线培训、反馈态度与采纳以及学生能动性等实证研究，呈现同伴学习的多维图景。",
+  "keywords": [
+    "同伴学习",
+    "同伴评价",
+    "同伴反馈",
+    "合作学习",
+    "协作学习",
+    "技术增强学习",
+    "学习分析",
+    "高等教育"
+  ],
+  "pages": 272,
+  "cjk_chars": 159074,
+  "word_count": 192830,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/同伴学习的力量：促进学生的学习过程与结果（坟头草译）.pdf"
+}

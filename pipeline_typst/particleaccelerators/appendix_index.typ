@@ -10,7 +10,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [AUTOREF])],
   )
 ]
@@ -19,7 +19,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [BEND])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [BREVOL])],
   )
@@ -29,7 +29,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [CAVITE])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [CHAMBR])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [CHANGREF])],
@@ -42,7 +42,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [DIPOLE])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [cyclotron（回旋加速器型）])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [DIPOLE-M])],
@@ -55,7 +55,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [EBMULT])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [EL2TUB])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [ELCYLDEF])],
@@ -69,7 +69,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [FAISCEAU])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [常见于多数练习，例如])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [FAISCNL])],
@@ -85,7 +85,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [GOTO])],
   )
 ]
@@ -94,7 +94,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [HISTO])],
   )
 ]
@@ -103,7 +103,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [IMAGE\[S, Z\]])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [INCLUDE])],
   )
@@ -113,7 +113,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [MATRIX])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [MCDESINT])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [MCOBJET])],
@@ -125,7 +125,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [OBJET])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [（或 MCOBJET）见于任何输入数据文件，例如])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [OPTICS])],
@@ -141,7 +141,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [PARTICUL])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [PICKUPS])],
   )
@@ -151,7 +151,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [QUADRUPOL])],
   )
 ]
@@ -160,7 +160,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [REBELOTE])],
   )
 ]
@@ -169,7 +169,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [SCALING])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [SOLENOID])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [SPINR])],
@@ -186,7 +186,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [TOSCA])],
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [TWISS])],
   )
@@ -196,7 +196,7 @@
 
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.38em)
-  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.35em,
+  #grid(columns: (1fr, 1fr), column-gutter: 1.2em, row-gutter: 0.75em,
     [#grid(columns: (1.15em, 1fr), column-gutter: 0.2em, align: (center + top, left + top), [#sym.bullet], [WIENFILTER])],
   )
 ]

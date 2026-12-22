@@ -96,19 +96,19 @@ $)
 $2 pi / N$周期性轴对称和场调制的简单方法可以假设正弦方位角形状因子
 
 #eqn("4.3", $
-upright("cal")(F) ( theta ) = 1 + f sin ( N theta )
+cal(F) ( theta ) = 1 + f sin ( N theta )
 $)
 
 例如，图 4.4 就是这种情况。因此，中平面场可以表示为以下形式
 
 #eqn("4.4", $
-B ( R thin theta ) = B_0 upright("cal")(R) ( R ) upright("cal")(F) ( theta )
+B ( R thin theta ) = B_0 cal(R) ( R ) cal(F) ( theta )
 $)
 
-与 $upright("cal")(R) ( R )$ 径向依赖性。轨道曲率沿着$frac(2 pi, N)$周期轨道变化，这需要区分局部聚焦指数$n = frac(rho ( s ), B ( s )) frac(d B, d rho)$和几何指数k（式（4.1），决定波数的全局量（式（4.6））。可以引入“颤振”因子来量化方位角调制的影响聚焦场，
+与 $cal(R) ( R )$ 径向依赖性。轨道曲率沿着$frac(2 pi, N)$周期轨道变化，这需要区分局部聚焦指数$n = frac(rho ( s ), B ( s )) frac(d B, d rho)$和几何指数k（式（4.1），决定波数的全局量（式（4.6））。可以引入“颤振”因子来量化方位角调制的影响聚焦场，
 
 #eqn("4.5", $
-F = (frac(< ( upright("cal")(F) - < upright("cal")(F) > )^2 >, < upright("cal")(F) >^2))^(1 / 2) arrow.r^(h a r d\
+F = (frac(< ( cal(F) - < cal(F) > )^2 >, < cal(F) >^2))^(1 / 2) arrow.r^(h a r d\
 e d g e) (R / rho - 1)^(1 / 2)
 $)
 
@@ -143,7 +143,7 @@ $)
 
 AVF 建模
 
-第 14.3.3 节（式（14.11），14.15）中讨论了超越式（4.3）简单正弦调制的方位角调制数值方法。它提供了整个束流偏移区域的$upright("cal")(F) ( theta )$建模，可能包括R依赖性$upright("cal")(F) ( R thin theta )$。该方法确保了相邻磁扇区之间$upright("cal")(F) ( R thin theta )$及其衍生物的连续性。在模拟练习中会用到它。
+第 14.3.3 节（式（14.11），14.15）中讨论了超越式（4.3）简单正弦调制的方位角调制数值方法。它提供了整个束流偏移区域的$cal(F) ( theta )$建模，可能包括R依赖性$cal(F) ( R thin theta )$。该方法确保了相邻磁扇区之间$cal(F) ( R thin theta )$及其衍生物的连续性。在模拟练习中会用到它。
 
 楔形聚焦
 
@@ -156,13 +156,13 @@ AVF 建模
 螺旋扇形几何结构于 1954 年在固定场交变梯度加速器 (FFAG) 研究背景下引入\[8\]，并在回旋加速器中得到应用（如 PSI 的 COMET 回旋加速器，图 4.1）。螺旋边缘（图 4.8）导致更强的轴向聚焦（式（4.12） 与径向扇区（式（4.6））相比，它还允许楔角随半径增加，因此保持对 k(R) 增加的适当补偿（式（4.1）。在螺旋扇区弯曲中，楔角在扇区的一侧为正，在另一侧为负（图 4.8），具有全局与径向扇区中的周期性场调制类似的方法（式（4.3））中，螺旋扇区 AVF 的便捷方法使用方位角形状因子。
 
 #eqn("4.10", $
-upright("cal")(F) ( R thin theta ) = 1 + f sin [N (theta - tan ( zeta ( R ) ) ln R / R_0)]
+cal(F) ( R thin theta ) = 1 + f sin [N (theta - tan ( zeta ( R ) ) ln R / R_0)]
 $)
 
 螺旋角 $zeta ( R )$ 是半径 R 的增函数，而中平面场现在写成以下形式
 
 #eqn("4.11", $
-B ( R thin theta ) = B_0 thin upright("cal")(R) ( R ) thin upright("cal")(F) ( R thin theta )
+B ( R thin theta ) = B_0 thin cal(R) ( R ) thin cal(F) ( R thin theta )
 $)
 
 #fig("4.8", [螺旋扇形偶极子的几何参数。环的中心位于 O，$zeta$ 是螺旋角（随半径增大），$epsilon$ 是楔角。在硬边场模型中，扇区内部的恒定场线是半径为R的圆弧；因此曲率半径$rho$沿着偶极子的闭合轨道变化], "figures/fig_4_7.jpg", width: 86%)
@@ -190,7 +190,7 @@ $)
 给定$B R_(upright(oo)) = gamma m_0 c / q$并使用$gamma = (1 - ( R / R_(upright(oo)) )^2)^(- 1 / 2)$，场的径向相关性可以用$R_(upright(oo))$来表示，即，
 
 #eqn("4.14", $
-B_0 upright("cal")(R) ( R ) = gamma B_0 = B_0 / sqrt(1 - ( R / R_(upright(oo)) )^2) #h(2em) upright("with") B_0 = frac(m_0 omega_(upright("rev")), q) = m_0 / q omega_(upright("rf")) / h
+B_0 cal(R) ( R ) = gamma B_0 = B_0 / sqrt(1 - ( R / R_(upright(oo)) )^2) #h(2em) upright("with") B_0 = frac(m_0 omega_(upright("rev")), q) = m_0 / q omega_(upright("rf")) / h
 $)
 
 并随着$R arrow.r R_(upright(oo))$ 走向无穷大。以质子为例，$m_0 / q = 1.6726 times 10^(- 27) [ upright("kg") ] thin / thin 1.6021 times 10^(- 19) [ C ] approx 10^(- 8)$、$B R_(upright(oo)) [ T thin m ] = gamma m_0 c / q approx 3 gamma$。假设例如在上场值$B = 1.64$ T 的区域中存在上$gamma = 1.64$ (600 MeV)，即可获得$R_(upright(oo))$ 的典型值，从而产生$R_(upright(oo)) approx 3$ m。
@@ -200,16 +200,16 @@ $)
 从方程 4.14 可以得出 式（4.4）, 4.11 的径向场形状因子可以写成
 
 #eqn("4.15", $
-upright("cal")(R) ( R ) = (1 - (R / R_(upright(oo)))^2)^(- 1 / 2)
+cal(R) ( R ) = (1 - (R / R_(upright(oo)))^2)^(- 1 / 2)
 $)
 
-一种可能的方法是使用 $upright("cal")(R) ( R )$ 的泰勒展开式（在该级数收敛半径的限制内），即
+一种可能的方法是使用 $cal(R) ( R )$ 的泰勒展开式（在该级数收敛半径的限制内），即
 
 #eqn("4.16", $
-upright("cal")(R) ( R ) = 1 + 1 / 2 (R / R_(upright(oo)))^2 + 3 / 8 (R / R_(upright(oo)))^4 + 5 / 16 (R / R_(upright(oo)))^6 + . . .
+cal(R) ( R ) = 1 + 1 / 2 (R / R_(upright(oo)))^2 + 3 / 8 (R / R_(upright(oo)))^4 + 5 / 16 (R / R_(upright(oo)))^6 + . . .
 $)
 
-$R / R_(upright(oo))$ 多项式中的系数是场指数及其导数，它们可以作为进一步细化等时性的起点，包括例如方位角场形状因子$upright("cal")(F) ( R thin theta )$（式（4.3），4.10）的副作用。
+$R / R_(upright(oo))$ 多项式中的系数是场指数及其导数，它们可以作为进一步细化等时性的起点，包括例如方位角场形状因子$cal(F) ( R thin theta )$（式（4.3），4.10）的副作用。
 
 AVF 回旋加速器中的径向场指数 k(R) 设计为满足等时性条件 (式（4.1）)。然而，将加速周期内的 RF 相位滑移降低到远低于$plus.minus pi / 2$，需要轨道偏移区域上的场值的公差低于$10^(- 5)$。这种严格的约束需要极点加工、匀场和其他校正线圈策略以满足式（4.1）。
 
@@ -277,6 +277,7 @@ Froissart-Stora 公式表明，如果缓慢地穿过共振（$a arrow.r 0$），
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [$B_Z ( R thin theta ) = B_0 [ thin 1 + f sin ( 4 ( theta - theta_i ) ) thin ]$（式（4.3），$theta_i$ 方位角的某个任意原点，待确定。提示：根据 $theta_i$ 值，闭合轨道可能与极半径成一定角度，如图 4.4 所示；在这种情况下TOSCA\[MOD.MOD1=22.1\] 需要非零的进出定位角 TE 和 TS，使用 KPOS 选项 \[20\] 来确定和说明；相反，正确选择 $theta_i$ 值可以实现更简单的 TE $=$ 0；],
@@ -351,6 +352,7 @@ Froissart-Stora 公式表明，如果缓慢地穿过共振（$a arrow.r 0$），
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [$lambda = 7$ cm 条纹范围（改变$lambda$ 会改变颤振，式（4.5），],
@@ -369,7 +371,7 @@ Froissart-Stora 公式表明，如果缓慢地穿过共振（$a arrow.r 0$），
 确定模型\[20, 式（6.3.19）\]中的一系列指标值$b_(upright(i = 1 thin n))$
 
 #eqn("4.21", $
-B_Z ( R thin theta ) = B_0 thin upright("cal")(F) ( R thin theta ) thin (1 + b_1 frac(R - R_0, R_0) + b_2 (frac(R - R_0, R_0))^2 + . . .)
+B_Z ( R thin theta ) = B_0 thin cal(F) ( R thin theta ) thin (1 + b_1 frac(R - R_0, R_0) + b_2 (frac(R - R_0, R_0))^2 + . . .)
 $)
 
 在能量范围 0.9–72 MeV 内，适当地使旋转周期最接近 R 无关（提示：使用 式（4.15） 的泰勒展开，并与 式（4.21） 中与 R 相关的因子进行识别。
@@ -414,7 +416,7 @@ $)
 
 (i) 场图方位角范围（在geneAVFMap 中设置为$360^compose$，表 4.3）可以更改，例如模拟 90 度扇区，用四个序列模拟完整的环。
 
-(ii) 假设中面对称，(O;X,Y) 平面中的场是轴向的。在本练习的第一部分中，场取径向恒定：$k = 0$，因此式（4.11）中的$upright("cal")(R) ( R ) = 1$。
+(ii) 假设中面对称，(O;X,Y) 平面中的场是轴向的。在本练习的第一部分中，场取径向恒定：$k = 0$，因此式（4.11）中的$cal(R) ( R ) = 1$。
 
 (iii) $B_Z ( R thin theta ) = B_0 [ thin 1 + f sin ( 4 ( theta - theta_i ) ) thin ]$ 中的方位角原点取于 $theta_i = pi / 2$，得出（表 4.3）
 
@@ -478,7 +480,7 @@ $diamond.stroked.small$ $Delta s = 5$ cm 的外壳
 
 #codefig("figures/fig_4_14.jpg", width: 90%)
 
-闭轨道坐标的变化对于最低能轨迹来说是相当大的，周长较小$upright("cal")(C) approx 2 pi times 13 approx 80$ cm，在$Delta s = 5$ cm 的情况下仅用16步覆盖。由于曲率较大，场矢量的高阶导数取很大的值，从而危及位置和速度矢量泰勒级数的收敛性\[20, 式（1.2.4）\]。 $Delta s = 5$ cm 情况还具有 FIT 程序收敛性差的特点，无法在小半径情况下将闭合轨道角归零，这是网格场插值的影响。
+闭轨道坐标的变化对于最低能轨迹来说是相当大的，周长较小$cal(C) approx 2 pi times 13 approx 80$ cm，在$Delta s = 5$ cm 的情况下仅用16步覆盖。由于曲率较大，场矢量的高阶导数取很大的值，从而危及位置和速度矢量泰勒级数的收敛性\[20, 式（1.2.4）\]。 $Delta s = 5$ cm 情况还具有 FIT 程序收敛性差的特点，无法在小半径情况下将闭合轨道角归零，这是网格场插值的影响。
 
 (d) 波数对能量和半径的依赖性。
 
@@ -506,18 +508,18 @@ MATRIX 允许 PRINT 命令（表 4.5），这会导致传输系数在 REBELOTE �
 
 (e) 颤振。
 
-轴向波数写为(式（4.8）$nu_y approx sqrt(- k + F^2) = F$。颤振由$F = (frac(< ( upright("cal")(F) - < upright("cal")(F) > )^2 >, < upright("cal")(F) >^2))^(1 / 2)$(式（4.5）)给出。这里使用的场调制表示为$upright("cal")(F) = 1 + f thin cos N theta$，f $=$ 0.9。
+轴向波数写为(式（4.8）$nu_y approx sqrt(- k + F^2) = F$。颤振由$F = (frac(< ( cal(F) - < cal(F) > )^2 >, < cal(F) >^2))^(1 / 2)$(式（4.5）)给出。这里使用的场调制表示为$cal(F) = 1 + f thin cos N theta$，f $=$ 0.9。
 
 #eqblock($
-< upright("cal")(F) > = 2 / pi integral_0^(pi / 2) ( 1 + f cos N theta ) thin d theta = 1
+< cal(F) > = 2 / pi integral_0^(pi / 2) ( 1 + f cos N theta ) thin d theta = 1
 $)
 
 #eqblock($
-< upright("cal")(F)^2 > = 2 / pi integral_0^(pi / 2) ( 1 + f cos N theta )^2 thin d theta = 1 + f^2 / 2
+< cal(F)^2 > = 2 / pi integral_0^(pi / 2) ( 1 + f cos N theta )^2 thin d theta = 1 + f^2 / 2
 $)
 
 #eqblock($
-F = (frac(< upright("cal")(F)^2 > - < upright("cal")(F) >^2, < upright("cal")(F) >^2))^(1 / 2) = f / sqrt(2) = 0.6364
+F = (frac(< cal(F)^2 > - < cal(F) >^2, < cal(F) >^2))^(1 / 2) = f / sqrt(2) = 0.6364
 $)
 
 #eqblock($
@@ -623,7 +625,7 @@ $)
 
 假设质子加速度超过 100 MeV，即$beta gamma gt.tilde 0.474$，则轴向聚焦需要$f > beta gamma sqrt(2) = 0.67$。这里取 f $=$ 0.9 的值。
 
-#tabcap("4.8")[轨道长度 ($upright("cal")(C)$)、旋转周期 ($T_(upright("rev"))$) 和旋转频率 ($f_(upright("rev")) = T_(upright("rev"))^(- 1)$)，作为 AVF 调制的函数。闭合轨道长度以及公转周期往往会随着调制的增加而减小]
+#tabcap("4.8")[轨道长度 ($cal(C)$)、旋转周期 ($T_(upright("rev"))$) 和旋转频率 ($f_(upright("rev")) = T_(upright("rev"))^(- 1)$)，作为 AVF 调制的函数。闭合轨道长度以及公转周期往往会随着调制的增加而减小]
 #block(width: 100%, above: 0.3em, below: 0.8em)[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.68em, spacing: 0.4em)
   #set text(size: 8.2pt)
@@ -633,7 +635,7 @@ $)
     inset: 3pt,
     stroke: none,
     table.hline(stroke: 0.7pt),
-    table.header([f], [$upright("cal")(C)$（厘米）], [$T_(upright("rev"))$ ($mu$s)], [$f_(upright("rev"))$ (MHz)]),
+    table.header([f], [$cal(C)$（厘米）], [$T_(upright("rev"))$ ($mu$s)], [$f_(upright("rev"))$ (MHz)]),
     table.hline(stroke: 0.4pt),
     [常数B], [ 81.20948 ], [ 0.13121691 ], [ 7.6209688 ],
     [ 0 ], [ 81.20948 ], [ 0.13121691 ], [ 7.6209688 ],
@@ -665,6 +667,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [f $=$ 0.1 的理论 2.4 MeV，在此模拟中得到证实，并且],
@@ -744,6 +747,7 @@ FIT 用于寻找特定刚度下的闭合轨道，对于一系列不同的刚度�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [FIT 下的第一个约束要求粒子 1 处于周期轨道上。该约束以 0.1 的权重强制执行，即大于第二个约束的 1；],
@@ -765,14 +769,14 @@ FIT 用于寻找特定刚度下的闭合轨道，对于一系列不同的刚度�
 式（4.21）中的索引可以表示为$b_1 = R_0 / B_0 frac(partial B, partial R) thin b_2 = frac(R_0^2, 2 B_0) frac(partial^2 B, partial R^2) thin b_3 = frac(R_0^3, 6 B_0) frac(partial^3 B, partial R^3)$等形式。将式（4.21）中的$( R - R_0 )^i$项展开，并按R的递增幂重新组织，因此将场的径向相关性写成以下形式
 
 #eqn("4.23", $
-& upright("cal")(R) ( R ) = ( 1 - b_1 + b_2 - b_3 + b_4 + . . . ) + R / R_0 ( b_1 - 2 b_2 + 3 b_3 - 4 b_4 + . . . )\
+& cal(R) ( R ) = ( 1 - b_1 + b_2 - b_3 + b_4 + . . . ) + R / R_0 ( b_1 - 2 b_2 + 3 b_3 - 4 b_4 + . . . )\
  & + (R / R_0)^2 ( b_2 - 3 b_3 + 6 b_4 + . . . ) + (R / R_0)^3 ( b_3 - 4 b_4 + . . . ) + . . .
 $)
 
 另一方面，等时性磁场 R 相关因子的泰勒级数展开，式（4.14），写道
 
 #eqn("4.24", $
-upright("cal")(R) ( R ) approx 1 / sqrt(1 - ( R / R_oo )^2) = 1 + frac(( R / R_oo )^2, 2) + frac(3 ( R / R_oo )^4, 8) + frac(5 ( R / R_oo )^6, 16) + . . .
+cal(R) ( R ) approx 1 / sqrt(1 - ( R / R_oo )^2) = 1 + frac(( R / R_oo )^2, 2) + frac(3 ( R / R_oo )^4, 8) + frac(5 ( R / R_oo )^6, 16) + . . .
 $)
 
 使用 式（4.23） 逐项识别，这会根据 $1 / R_0$ 的幂（$R_0$ 是已知量）产生索引 $b_i$，这些值用于定义 DIPOLES 中的场和索引。使用 FIT\[2\] 可以提高等时性的准确性：要求等时性（FIT\[2\] 中的约束）并允许从如上所述获得的初始值开始改变 DIPOLES 中的$b_i$ 索引（FIT\[2\] 中的变量）。
@@ -797,7 +801,7 @@ CYCLOTRON 提供了分离扇形回旋加速器的径向或螺旋扇形磁体中�
 
 此处模拟的 PSI 回旋加速器螺旋扇区的草图，对应于表 4.2 的回旋加速器输入数据列表，如图 4.23 所示。表 4.16 给出了回答问题 (a) 的注释版本。表 4.2 中关于用于模拟回旋加速器扇区的数据来源的注释：
 
-#fig("4.23", [CYCLOTRON 中 EFB 的表示，包含 AT 角的扇区。离子位置 $P ( R thin theta )$ 处的颤振值 $upright("cal")(F) ( R thin theta )$ 由到 EFB 的距离 d 确定。如果 AT 中有多个偶极子，则在计算 $P ( R thin theta )$ 处的场时，会考虑所有 EFB \[23\]], "figures/fig_4_30.jpg", width: 86%)
+#fig("4.23", [CYCLOTRON 中 EFB 的表示，包含 AT 角的扇区。离子位置 $P ( R thin theta )$ 处的颤振值 $cal(F) ( R thin theta )$ 由到 EFB 的距离 d 确定。如果 AT 中有多个偶极子，则在计算 $P ( R thin theta )$ 处的场时，会考虑所有 EFB \[23\]], "figures/fig_4_30.jpg", width: 86%)
 
 #tabimg("4.16", [仿真输入数据文件：一段PSI八扇区CYCLOTRON模型。数据文件设置用于扫描闭合轨道，从半径 R $=$ 204.1171097 cm 到 R $=$ 383.7131468 cm，分 15 个步骤。已逐行添加注释作为导引], "figures/tab_4_15.jpg", width: 90%)
 
@@ -807,6 +811,7 @@ CYCLOTRON 提供了分离扇形回旋加速器的径向或螺旋扇形磁体中�
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [入口 EFB：$omega = 11$ deg 和 $xi thin [ d e g ] = 3.5 + 35.10^(- 3) thin r + 3.10^(- 8) thin r^3$；],
@@ -814,7 +819,7 @@ CYCLOTRON 提供了分离扇形回旋加速器的径向或螺旋扇形磁体中�
   )
 ]
 
-(ii) 通过沿磁场图中不同半径的一系列闭合轨道拟合场衰减，得到径向场定律$upright("cal")(R) ( R )$，从而得到多项式系数$b_0$至$b_4$。特别是对 137 MeV 闭合轨道的拟合提供了边缘场系数 $C_0$ 至 $C_5$。
+(ii) 通过沿磁场图中不同半径的一系列闭合轨道拟合场衰减，得到径向场定律$cal(R) ( R )$，从而得到多项式系数$b_0$至$b_4$。特别是对 137 MeV 闭合轨道的拟合提供了边缘场系数 $C_0$ 至 $C_5$。
 
 (b) 极场剖面，闭合轨道。
 
@@ -842,7 +847,7 @@ CYCLOTRON 输入数据文件，表 4.16，可以针对各种粒子刚度运行�
 
 (d) 改善等时性。
 
-$upright("cal")(R) ( R )$（建立CYCLOTRON建模时式（4.21）中所占的场指数数量（仅问题（a）和（b）中为4个，$b_1$至$b_4$）迭代增加，1个每次都会重新运行 FIT 程序，直到显示收敛到一系列指标值，从而达到所需的等时性程度。额外的八个指标可以将等时性提高 50 倍。主场$B_0$ 也是变量的一部分，因为它允许轨道调整到周期性条件（闭合轨道）。包括在场指数数量迭代的最后阶段的 FIT 过程。
+$cal(R) ( R )$（建立CYCLOTRON建模时式（4.21）中所占的场指数数量（仅问题（a）和（b）中为4个，$b_1$至$b_4$）迭代增加，1个每次都会重新运行 FIT 程序，直到显示收敛到一系列指标值，从而达到所需的等时性程度。额外的八个指标可以将等时性提高 50 倍。主场$B_0$ 也是变量的一部分，因为它允许轨道调整到周期性条件（闭合轨道）。包括在场指数数量迭代的最后阶段的 FIT 过程。
 
 注意FIT程序约束：以轨道4、范围中间区域、飞行时间抛物线底部的飞行时间作为参考。它不会充当 FIT 中的约束，因为与 $10^(- 4)$ 相比，其权重为 $10^9$，并且其他 6 个轨道的权重更小。该轨道 4 最终达到旋转时间值$T_(upright("ref")) = 0.0147442157 upright(thin) mu s$。
 

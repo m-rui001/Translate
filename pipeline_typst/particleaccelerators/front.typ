@@ -83,6 +83,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [早在 20 世纪 50 年代，MURA 团队就设计了固定场交变梯度 (FFAG) 循环加速器，从近轴参数到动态接受性能，同时使用了龙格-库塔积分器和包括计算场图在内的磁场模型。],
@@ -117,6 +118,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [美国能源部 OSTI 存储库https:\//www.osti.gov/。],
@@ -139,6 +141,7 @@
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [简短的介绍和一些历史见解，],

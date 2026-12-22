@@ -7,7 +7,7 @@
 ]
 
 #notation-box([文本中使用的符号])[
-  #grid(columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.3em, align: (left + top, left + top),
+  #grid(columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.75em, align: (left + top, left + top),
     [$bold("A")$], [矢量势],
     [a], [电子旋磁异常，$a = 1.15965 times 10^(- 3)$],
     [B], [磁场],
@@ -26,7 +26,7 @@
     [$R_0 wide r_0$], [冷凝器等势半径],
     [s], [路径变量 $( * )' = d ( * ) / d s$],
     [T], [动能],
-    [t], [时间变量 $accent(( * ), ̇) = d ( * ) / d t$],
+    [t], [时间变量 $std.math.accent(( * ), ̇) = d ( * ) / d t$],
     [U], [势能],
     [$bold("v")$; $v_(s thin x thin y)$], [粒子的速度矢量；它的组成部分],
     [V; $V_i$], [电压],
@@ -34,7 +34,7 @@
 ]
 
 #notation-box([希腊符号])[
-  #grid(columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.3em, align: (left + top, left + top),
+  #grid(columns: (auto, 1fr), column-gutter: 0.8em, row-gutter: 0.75em, align: (left + top, left + top),
     [$alpha$], [轨迹偏转，$alpha = integral frac(E_perp thin d s, E rho)$],
     [$beta$], [v/c],
     [$delta p / p$, $delta$], [相对动量抵消],
@@ -116,13 +116,13 @@ $)
 力$bold("F")$在时间间隔$t_1$、$t_2$、超过$d bold("M") = bold("v dt")$的功为
 
 #eqn("2.4", $
-upright("cal")(T)_(1 thin 2) = integral_(t_1)^(t_2) bold("F") ( M thin t ) dot.op d bold("M")
+cal(T)_(1 thin 2) = integral_(t_1)^(t_2) bold("F") ( M thin t ) dot.op d bold("M")
 $)
 
 提高产量
 
 #eqblock($
-upright("cal")(T)_(1 thin 2) = integral_(t_1)^(t_2) frac(d, d t) (frac(m_0 bold("v"), ( 1 - v^2 / c^2 )^(1 / 2))) dot.op bold("v dt ") = integral_(t_1)^(t_2) frac(m_0 bold("v") dot.op d bold("v"), ( 1 - v^2 / c^2 )^(3 / 2))
+cal(T)_(1 thin 2) = integral_(t_1)^(t_2) frac(d, d t) (frac(m_0 bold("v"), ( 1 - v^2 / c^2 )^(1 / 2))) dot.op bold("v dt ") = integral_(t_1)^(t_2) frac(m_0 bold("v") dot.op d bold("v"), ( 1 - v^2 / c^2 )^(3 / 2))
 $)
 
 #eqn("2.5", $
@@ -132,13 +132,13 @@ $)
 因此，动能定义为 $T = m c^2 - m_0 c^2 = E - m_0 c^2$ 工作写道
 
 #eqn("2.6", $
-upright("cal")(T)_(1 thin 2) = E_2 - E_1 = T_2 - T_1
+cal(T)_(1 thin 2) = E_2 - E_1 = T_2 - T_1
 $)
 
 如果 $bold("F")$ 由与时间无关的势 V 导出，即 ，那么，与 $U = q V$，
 
 #eqn("2.7", $
-upright("cal")(T)_(1 thin 2) = E_2 - E_1 = T_2 - T_1 = - integral_(t_1)^(t_2) bold("grad") U dot.op d bold("M") = U_2 - U_1
+cal(T)_(1 thin 2) = E_2 - E_1 = T_2 - T_1 = - integral_(t_1)^(t_2) bold("grad") U dot.op d bold("M") = U_2 - U_1
 $)
 
 因此
@@ -150,7 +150,7 @@ $)
 在非相对论极限$v / c lt.double 1$，$gamma approx 1 + beta^2 / 2$ 因此，正如预期的那样
 
 #eqn("2.9", $
-upright("cal")(T)_(1 thin 2) = E_2 - E_1 arrow.r^(beta arrow.r 0) 1 / 2 m_0 ( v_2^2 - v_1^2 )
+cal(T)_(1 thin 2) = E_2 - E_1 arrow.r^(beta arrow.r 0) 1 / 2 m_0 ( v_2^2 - v_1^2 )
 $)
 
 #heading(level: 4, outlined: true, bookmarked: true)[均匀场中的运动]
@@ -247,6 +247,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [场也被认为垂直于轨迹，假设纵向速度具有恒定大小，],
@@ -308,6 +309,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [球形电容器，$R_0 = r_0$，静电势$phi.alt = E_0 r ( 1 / 2 - ln r / r_0 )$，以及],
@@ -521,6 +523,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [绘制穿过冷凝器的对称悬链线图。对照理论检查粒子的横向偏移和轨迹长度。],
@@ -541,6 +544,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [建立一个模拟，表明在近轴假设中，在圆柱形聚光镜中，发散束流在偏转 $alpha = pi / sqrt(2)$ 后重新聚焦。测试数值解的收敛性与积分步长的关系。],
@@ -558,6 +562,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [环的参数如表2.1所示。对聚焦镜头（LH，MOD = 22 和 LV，MOD = 21）和弯曲镜头（MA 和 MB，MOD = 11）使用带有适当 MOD 选项的 ELMIR。构建ZGOUBI输入数据文件。在实验室坐标中生成环的概要。产生铃声、色品。生成光学函数图。 TWISS 可以用于此目的。生成几十个转弯的水平或垂直轨迹图。],
@@ -613,6 +618,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [使用分析模型 EL2TUB 重现图 2.19。检查整个透镜的质子刚性的演变。],
@@ -652,6 +658,7 @@ $)
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [(a)], [根据这些信息，构建电子模拟的模拟文件。绘制其光学函数图。],
@@ -815,6 +822,7 @@ $bullet$ 环周围的轨迹。
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [使用单个粒子运行上一个问题，所有初始坐标和动量偏移设置为 EL2TUB\[IL = 2\]],
@@ -830,6 +838,7 @@ $bullet$ 环周围的轨迹。
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
   #grid(
     columns: (auto, 1fr),
+    row-gutter: 0.72em,
     column-gutter: 0.55em,
     align: (right + top, left + top),
     [•], [场图网格大小（即 EL2TUB 上的积分步长）：根据轨迹结果收敛所需增加网格密度],

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "quantumshannon",
+  "title": "从经典到量子香农理论",
+  "subtitle": "",
+  "original_title": "From Classical to Quantum Shannon Theory",
+  "authors": [
+    "Mark M. Wilde"
+  ],
+  "authors_zh": [],
+  "author_role": "著",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "Cambridge University Press / arXiv",
+  "source_year": "2019",
+  "source_edition": "arXiv:1106.1445v8",
+  "source_isbn": [],
+  "source_doi": "10.48550/arXiv.1106.1445",
+  "source_license": "CC BY-NC-SA 3.0",
+  "description": "本书系统讲述从经典香农理论到量子香农理论的完整理论体系，涵盖无噪与有噪量子理论、纯化量子理论、单元量子协议、距离度量、经典与量子信息论、典型性、装填引理与覆盖引理、舒马赫压缩、纠缠操控、经典通信、纠缠辅助经典通信、相干通信、私密经典通信、量子通信与通信资源权衡等主题。",
+  "keywords": [
+    "量子香农理论",
+    "量子信息论",
+    "量子信道",
+    "量子纠错",
+    "纠缠",
+    "容量定理"
+  ],
+  "pages": 371,
+  "cjk_chars": 303776,
+  "word_count": 319885,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/从经典到量子香农理论（坟头草译）.pdf"
+}

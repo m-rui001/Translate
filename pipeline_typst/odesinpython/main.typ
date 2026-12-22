@@ -7,6 +7,7 @@
 
 #import "style.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "cover_b2.typ": b2cover-page
 
 #show: book
 
@@ -17,51 +18,7 @@
 )
 
 // ============================================================
-//  封面
-// ============================================================
-#page(numbering: none, header: none, margin: 0pt)[
-  #block(width: 100%, height: 240mm, fill: rgb("#f4f1e8"), {
-    // 封面装饰：指数增长、衰减与振荡曲线，象征常微分方程的解
-    place(top + right, dx: -10mm, dy: 18mm, canvas({
-      import draw: *
-      set-style(stroke: (paint: rgb("#1f4e79").lighten(55%), thickness: 0.5pt))
-      // 坐标轴
-      line((0, 0), (4.2, 0))
-      line((0, 0), (0, 2.4))
-      // 指数增长曲线
-      let pts = ()
-      for i in range(0, 41) {
-        let x = i * 0.1
-        pts.push((x, 0.18 * calc.exp(0.65 * x) - 0.18))
-      }
-      line(..pts, stroke: (paint: rgb("#1f4e79"), thickness: 1.1pt))
-      // 衰减振荡曲线
-      let pts2 = ()
-      for i in range(0, 61) {
-        let x = i * 0.068
-        pts2.push((x, 1.65 * calc.exp(-0.55 * x) * calc.cos(2.0 * x) + 0.2))
-      }
-      line(..pts2, stroke: (paint: rgb("#8a5a2b"), thickness: 0.9pt))
-    }))
-    pad(left: 20mm, top: 46mm, right: 18mm)[
-      #text(size: 9pt, fill: luma(90), tracking: 0.18em)[SIMULA SPRINGERBRIEFS ON COMPUTING 15]
-      #v(0.45cm)
-      #text(size: 30pt, weight: "bold", fill: accent)[用 Python 求解#linebreak()常微分方程]
-      #v(0.32cm)
-      #text(size: 11pt, fill: luma(70))[Solving Ordinary Differential Equations in Python]
-      #v(0.5cm)
-      #line(length: 38%, stroke: 0.7pt + accent)
-      #v(0.45cm)
-      #text(size: 11.5pt, fill: luma(45))[Joakim Sundnes　著]
-      #v(0.28cm)
-      #text(size: 10pt, fill: luma(95))[Springer, 2024]
-      #v(4.3cm)
-      #text(size: 13pt)[坟头草　译]
-      #v(0.18cm)
-      #text(size: 8.5pt, fill: luma(115))[开放获取中文全译本]
-    ]
-  })
-]
+#b2cover-page()
 
 // ============================================================
 //  版权页与译本说明

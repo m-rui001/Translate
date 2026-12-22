@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "originsmusicality",
+  "title": "音乐性的起源",
+  "subtitle": "",
+  "original_title": "The Origins of Musicality",
+  "authors": [
+    "Henkjan Honing"
+  ],
+  "authors_zh": [],
+  "author_role": "编",
+  "translator": [
+    "坟头草"
+  ],
+  "language": "zh-CN",
+  "original_language": "en",
+  "publisher": "坟头草译",
+  "source_publisher": "The MIT Press",
+  "source_year": "2018",
+  "source_edition": "",
+  "source_isbn": [
+    "9780262037457",
+    "9780262344531"
+  ],
+  "source_doi": "",
+  "source_license": "All rights reserved",
+  "description": "本书由音乐认知学者 Henkjan Honing 编，汇集认知生物学、认知神经科学、动物认知、民族音乐学、分子遗传学、人类学、发展心理学与计算认知等领域的国际学者，系统考察音乐性的起源。全书分四部分十四章：导论提出音乐性研究议程；第二部分给出生物音乐学的四条原则、音乐起源理论的五项基本约束、听觉场景分析与音乐创造、以及音乐作为心智转化技术的立场陈述；第三部分从跨文化、跨物种与跨领域视角综述音乐与音乐性的比较研究、节拍感知的神经机制、音乐与言语加工的神经重叠以及音乐性个体差异的生物学基础；第四部分讨论音乐、语言与动物鸣唱的结构建构建模、创造力的演化根源、音乐情感诱导的行为生物学以及 Carl Stumpf 与音乐性研究开端的历史个案。",
+  "keywords": [
+    "音乐性",
+    "音乐认知",
+    "音乐起源",
+    "生物音乐学",
+    "演化生物学",
+    "比较认知",
+    "音乐神经科学",
+    "民族音乐学"
+  ],
+  "pages": 516,
+  "cjk_chars": 0,
+  "word_count": 157774,
+  "format": "A4 PDF",
+  "edition_note": "中文全译本",
+  "publication_date": "2026-12-22",
+  "compiled_at": "2026-12-22",
+  "pdf": "out/音乐性的起源（坟头草译）.pdf"
+}

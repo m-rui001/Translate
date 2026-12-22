@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 // ============================================================
 //  《用 Python 学渗流理论》中文译本 —— 主文件
 //  原作者：Anders Malthe-Sørenssen（Springer, 2024, CC BY 4.0）
@@ -32,65 +33,21 @@
 // 全部正文样式由 style.typ 中的 book 包装统一提供
 #show: book
 
-// ============================================================
-//  封面
-// ============================================================
-#page(numbering: none, header: none, margin: 0pt)[
-  #block(width: 100%, height: 240mm, fill: rgb("#f4f1e8"), {
-    // 右上角渗流簇装饰
-    place(top + right, dx: -9mm, dy: 7mm, canvas(length: 0.5cm, {
-      import draw: *
-      let rows = (
-        "..#....#..",
-        ".##..#.#..",
-        "..#.##.#..",
-        "...#..#...",
-        ".#.#.##.#.",
-        ".#...#..#.",
-        "..##....#.",
-      )
-      let cols = 10
-      let r = rows.len()
-      let col = accent.lighten(55%)
-      let dark = accent.lighten(15%)
-      set-style(stroke: (paint: accent.lighten(35%), thickness: 0.45pt))
-      for j in range(r) {
-        for i in range(cols) {
-          if rows.at(j).at(i) == "#" {
-            if i + 1 < cols and rows.at(j).at(i + 1) == "#" {
-              line((i, j), (i + 1, j))
-            }
-            if j + 1 < r and rows.at(j + 1).at(i) == "#" {
-              line((i, j), (i, j + 1))
-            }
-            circle((i, j), radius: 0.14, fill: dark, stroke: none)
-          } else {
-            circle((i, j), radius: 0.045, fill: luma(185), stroke: none)
-          }
-        }
-      }
-    }))
-    pad(left: 20mm, top: 42mm, right: 18mm)[
-      #text(size: 9pt, fill: luma(95), tracking: 0.18em)[LECTURE NOTES IN PHYSICS · 第 1029 卷]
-      #v(0.45cm)
-      #text(size: 30pt, weight: "bold", fill: accent)[用 Python 学渗流理论]
-      #v(0.3cm)
-      #text(size: 13.5pt, fill: luma(70))[Percolation Theory Using Python]
-      #v(0.85cm)
-      #line(length: 34%, stroke: 0.8pt + accent.lighten(35%))
-      #v(0.6cm)
-      #text(size: 12pt, fill: luma(55))[Anders Malthe-Sørenssen　著]
-      #v(0.35cm)
-      #text(size: 10pt, fill: luma(95))[奥斯陆大学 物理系 · 科学教育计算中心]
-      #v(0.25cm)
-      #text(size: 9.5pt, fill: luma(110))[Springer, 2024（开放获取，CC BY 4.0）]
-      #v(5.4cm)
-      #text(size: 13.5pt)[坟头草　译]
-      #v(0.25cm)
-      #text(size: 8.6pt, fill: luma(120))[面向统计物理与计算物理的无序介质渗流理论导论]
-    ]
-  })
-]
+#cover-page-kit((
+  layout: "light", motif: "network", seed: 11,
+  bg: rgb("#f5efe4"), deep: rgb("#1d2a33"), panel: rgb("#1d3b44"), ink: rgb("#1d2a33"), subink: rgb("#6b6a64"), accent: rgb("#b3502f"), accent2: rgb("#e8c07a"), m1: rgb("#e8c07a"), m2: rgb("#e08a5a"), m3: rgb("#1d3b44"),
+  w: 170mm,
+  h: 240mm,
+  size: 36pt,
+  series: "LECTURE NOTES IN PHYSICS · 1029",
+  title: ("用 Python 学", "渗流理论"),
+  orig: "Percolation Theory Using Python",
+  tags: "统计物理 · 渗流理论 · Python · 无序介质",
+  authors: "Anders Malthe-Sørenssen　著",
+  authors_orig: "University of Oslo · Springer 2024",
+  pub: "Springer　·　2024",
+  foot: "开放获取 · CC BY 4.0",
+))
 
 // ============================================================
 //  前言（罗马数字页码）

@@ -1,3 +1,4 @@
+#import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #import "figures.typ": *
 #import "refs.typ": *
@@ -6,7 +7,19 @@
 
 // 封面与扉页不编页码
 #set page(numbering: none, footer: none)
-#cover-page()
+#cover-page-kit((
+  layout: "light", motif: "waves", seed: 4,
+  bg: rgb("#f3efe6"), deep: rgb("#0e3b3e"), panel: rgb("#125457"), ink: rgb("#14343a"), subink: rgb("#64706c"), accent: rgb("#1f7a74"), accent2: rgb("#e8c78f"), m1: rgb("#d9c58f"), m2: rgb("#f0b06a"), m3: rgb("#125457"),
+  size: 40pt,
+  series: "VIRGINIA TECH PUBLISHING",
+  title: ("临床前学生的", "呼吸生理学"),
+  orig: "Pulmonary Physiology for Pre-clinical Students",
+  tags: "呼吸生理学 · 肺功能 · 临床前教育",
+  authors: "Andrew Binks　著",
+  authors_orig: "Virginia Tech Publishing · 2022",
+  pub: "Virginia Tech Publishing　·　2022",
+  foot: "开放获取 · 中文全译本",
+))
 #title-page()
 
 // 目录：罗马数字页码
