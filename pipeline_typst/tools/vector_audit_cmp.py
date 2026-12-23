@@ -18,15 +18,16 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 BOOK = "multiphaseprocesses"
-REV = ROOT / "work" / "vector_review" / BOOK
+# 成品与原始位图都在书内 figures/ 目录（不再复制到 work/vector_review）
+FIG = ROOT / "pipeline_typst" / BOOK / "figures"
 OUT = ROOT / "work" / "scratch" / "audit"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
 def build(stem: str) -> tuple[str, bool, str]:
-    orig = REV / f"{stem}.png"
-    typ = REV / f"{stem}.typ"
-    svg = REV / f"{stem}.svg"
+    orig = FIG / f"{stem}.png"
+    typ = FIG / f"{stem}.typ"
+    svg = FIG / f"{stem}.svg"
     if not orig.exists() or not typ.exists():
         return stem, False, "missing original/typ"
     # 1) 重编 SVG（确保 typ 与 svg 一致）
@@ -72,7 +73,7 @@ def main():
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
     if args.all:
-        stems = sorted(p.name[:-4] for p in REV.glob("*.typ"))
+        stems = sorted(p.name[:-4] for p in FIG.glob("*.typ"))
     else:
         stems = args.stems
     bad = []

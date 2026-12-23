@@ -14,10 +14,10 @@
 #import "@preview/cetz:0.5.0": canvas, draw
 
 #let u = 18 / 1061
-#set page(width: 18cm, height: 1125 * u * 1cm, margin: 0pt)
+#set page(width: 18cm, height: 488 * u * 1cm, margin: 0pt)
 #set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
 
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, if y < 637 { -(10000 + 637 - y) * u } else { -(y - 637) * u })
 
 // ------------------------- 调色板（PIL 取色） -------------------------
 #let c-bg     = rgb("#FFFFFF")

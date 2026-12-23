@@ -18,11 +18,11 @@
 // 画布：按原图 726 : 1407 的比例，宽 13 cm
 #let W = 13
 #let u = W / 726
-#set page(width: W * 1cm, height: 1407 * u * 1cm, margin: 0pt)
+#set page(width: W * 1cm, height: (1407 - 832) * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, -(y - 832) * u)
 
 // ---------------------------------------------------------------------
 // 调色板（取自原图）
@@ -72,102 +72,7 @@
 
 #canvas({
   // 铺满整页的白色背景，固定画布边界
-  draw.rect(P(0, 0), P(726, 1407), fill: white, stroke: none)
-
-  // ---------------- 三维坐标框 ----------------
-  // 竖直轴（左后棱）
-  draw.line(P(..A-top), P(..A-bot), stroke: axis-stroke)
-  // 顶边折线：A-top → B-top → C-top
-  draw.line(P(..A-top), P(..B-top), P(..C-top), stroke: axis-stroke)
-  // 后侧竖棱（自后上角向下，被灰色曲面部分遮挡）
-  draw.line(P(..B-top), P(436, 400), stroke: axis-stroke)
-  // 右侧竖棱
-  draw.line(P(..C-top), P(..C-bot), stroke: axis-stroke)
-  // 两条底轴：A-bot → F-bot → C-bot
-  draw.line(P(..A-bot), P(..F-bot), stroke: axis-stroke)
-  draw.line(P(..F-bot), P(..C-bot), stroke: axis-stroke)
-
-  // ---------------- 灰色曲面（填充多边形，位于坐标框之上） ----------------
-  draw.line(..pts(blob-pts), closed: true, fill: c-gray, stroke: c-gray)
-  // 重新描一遍被曲面底边压住的底轴线段，保证底轴轮廓清晰
-  draw.line(P(..A-bot), P(..F-bot), stroke: axis-stroke)
-  draw.line(P(..F-bot), P(..C-bot), stroke: axis-stroke)
-
-  // ---------------- 竖轴刻度与标注（0.0 – 1.2） ----------------
-  let z-dir = (-10, 0.5) // 竖轴刻度的向外（向左）方向
-  for i in range(0, 7) {
-    let v = i / 5          // 0.0, 0.2, …, 1.2（用除法避免浮点累积误差）
-    let t = v / 1.2
-    tick-mark(A-bot, A-top, t, z-dir, 10)
-    // 刻度值标签（水平排列在竖轴左侧）
-    let p = lerp(A-bot, A-top, t)
-    // 固定显示一位小数（6/5 等精确值显示为 1.2，0 显示为 0.0）
-    let vs = str(calc.round(v, digits: 1))
-    let vs = if vs.contains(".") { vs } else { vs + ".0" }
-    draw.content(
-      P(p.at(0) - 22, p.at(1)),
-      text(size: 10pt, fill: c-ink, [#vs]),
-      anchor: "center",
-    )
-  }
-  // 竖轴标题：10^11 X_{g,α}（竖排，自下而上阅读）
-  draw.content(
-    P(35, 255),
-    text(size: 11pt, fill: c-ink, weight: "bold", rotate(-90deg, reflow: true, $10^11 X_(g\,alpha)$)),
-    anchor: "center",
-  )
-
-  // ---------------- 底左轴：ε 轴（数值 100 – 400） ----------------
-  // 轴方向 A-bot → F-bot；向外法向（左下）
-  let e-out = (-0.513, 0.859)
-  // 线性映射：ε = 60 对应轴起点，ε = 440 对应轴终点
-  for e in range(100, 441, step: 20) {
-    let t = (e - 60) / 380
-    if t >= 0 and t <= 1 {
-      let major = calc.rem(e, 100) == 0
-      tick-mark(A-bot, F-bot, t, e-out, if major { 10 } else { 6 }, stroke-w: thin-stroke)
-      if major {
-        let p = lerp(A-bot, F-bot, t)
-        draw.content(
-          P(p.at(0) + e-out.at(0) * 24, p.at(1) + e-out.at(1) * 24),
-          text(size: 10pt, fill: c-ink, rotate(31deg, reflow: true, [#e])),
-          anchor: "center",
-        )
-      }
-    }
-  }
-  // 轴标题 ε（与轴平行倾斜）
-  draw.content(
-    P(165, 585),
-    text(size: 11pt, fill: c-ink, weight: "bold", rotate(31deg, reflow: true, $epsilon$)),
-    anchor: "center",
-  )
-
-  // ---------------- 底右轴：X_S 轴（数值 0.6 – 0.9） ----------------
-  // 轴方向 F-bot → C-bot；向外法向（右下）
-  let s-out = (0.365, 0.931)
-  for k in range(0, 21) {
-    let v = 0.52 + k * 0.02
-    let t = (v - 0.52) / 0.39
-    if t >= 0 and t <= 1 {
-      let major = calc.rem(k, 5) == 0
-      tick-mark(F-bot, C-bot, t, s-out, if major { 9 } else { 5 }, stroke-w: thin-stroke)
-      if major and v >= 0.6 - 1e-9 and v <= 0.9 + 1e-9 {
-        let p = lerp(F-bot, C-bot, t)
-        draw.content(
-          P(p.at(0) + s-out.at(0) * 22, p.at(1) + s-out.at(1) * 22),
-          text(size: 10pt, fill: c-ink, rotate(-20deg, reflow: true, [#calc.round(v, digits: 1)])),
-          anchor: "center",
-        )
-      }
-    }
-  }
-  // 轴标题 X_S
-  draw.content(
-    P(608, 604),
-    text(size: 11pt, fill: c-ink, weight: "bold", rotate(-20deg, reflow: true, $X_S$)),
-    anchor: "center",
-  )
+  draw.rect(P(0, 832), P(726, 1407), fill: white, stroke: none)
 
   // -------------------------------------------------------------------
   // 下半部：半对数曲线图
@@ -251,43 +156,4 @@
   )
   draw.line(..pts(curve-pts), stroke: stroke(paint: c-ink, thickness: 1.1pt, join: "round"))
 
-  // 底部英文图注（原图右侧被裁切，使用裁剪框还原裁切效果）
-// -------------------------------------------------------------------
-let cap-size = 12pt
-// 第一行：粗体 "Figure 3.38:" + 正文
-draw.content(
-  P(13, 681),
-  block(
-    width: 713 * u * 1cm,
-    height: 25 * u * 1cm,
-    clip: true,
-    {
-      text(size: cap-size, fill: c-ink, weight: "bold", [Figure 3.38:])
-      h(0.25em)
-      text(size: cap-size, fill: c-ink, [Predicted two-dimensional distribution function of the fo])
-    },
-  ),
-  anchor: "north-west",
-)
-// 第二行：含水溶液组成（C10E8 与 n-octylamine 的摩尔分数）
-draw.content(
-  P(13, 714),
-  block(
-    width: 713 * u * 1cm,
-    height: 25 * u * 1cm,
-    clip: true,
-    text(
-      size: cap-size,
-      fill: c-ink,
-      [aqueous solution containing C#sub[10]E#sub[8] (X#sub[C#sub[10]E#sub[8]] = 1.68 · 10#super[−5]) and n-octylamine],
-    ),
-  ),
-  anchor: "north-west",
-)
-// 第三行
-draw.content(
-  P(13, 747),
-  text(size: cap-size, fill: c-ink, [at #emph[T] = 298.15 K [203].]),
-  anchor: "north-west",
-)
-})
+  })

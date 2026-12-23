@@ -15,12 +15,12 @@
 #import "@preview/cetz:0.5.0": canvas, draw
 
 #let W = 966
-#let H = 740
+#let H = 265
 #let u = 18 / W
 #set page(width: 18cm, height: H * u * 1cm, margin: 0pt)
 #set text(font: ("Arial", "Noto Sans SC"), size: 9.6pt, lang: "zh", region: "cn")
 
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, if y < 475 { -(10000 + 475 - y) * u } else { -(y - 475) * u })
 
 #let c-blue = rgb("#00A0E0")   // 反应器气体通道与管口蓝色
 #let c-ink = rgb("#111111")

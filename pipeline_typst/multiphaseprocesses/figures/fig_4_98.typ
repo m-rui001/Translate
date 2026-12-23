@@ -15,11 +15,11 @@
 
 // 画布按原图比例 1062 : 1171，宽 18 cm
 #let u = 18 / 1062
-#set page(width: 18cm, height: 1171 * u * 1cm, margin: 0pt)
+#set page(width: 18cm, height: (1171 - 687) * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, -(y - 687) * u)
 // 1 px 对应的磅值（线宽换算）
 #let pt-per-px = (18 / 1062 * 72 / 2.54) * 1pt // ≈ 0.478 pt/px
 
@@ -117,96 +117,8 @@
 // 绘制
 // ---------------------------------------------------------------------
 #canvas({
-  // 白色满幅底
-  draw.rect((0, 0), (18, -1171 * u), fill: white, stroke: none)
-
-  // ===================================================================
-  // 上排两幅累积粒径分布
-  // ===================================================================
-  for (x0, x1, letter, px, cx) in ((95, 514, "(a)", 28, 40), (618, 1038, "(b)", 551, 575)) {
-    // 水平网格线（0.2–0.8）
-    for k in range(1, 5) {
-      let yy = 439 - k * 0.2 * 373
-      draw.line(P(x0, yy), P(x1, yy), stroke: grid-st)
-    }
-    // 坐标框
-    draw.rect(P(x0, 66), P(x1, 439), fill: none, stroke: frame-st)
-    // 刻入式刻度
-    for k in range(0, 6) {
-      let xx = x0 + k * 10 * (x1 - x0) / 50
-      draw.line(P(xx, 439), P(xx, 439 - 8), stroke: tick-st)
-    }
-    for k in range(0, 6) {
-      let yy = 439 - k * 0.2 * 373
-      draw.line(P(x0, yy), P(x0 + 8, yy), stroke: tick-st)
-    }
-    // 刻度文字
-    for k in range(0, 6) {
-      let xx = x0 + k * 10 * (x1 - x0) / 50
-      txt(str(k * 10), xx, 468, size: 11pt, anchor: "base")
-      let v = k * 0.2
-      let s = if k == 0 { "0" } else if k == 5 { "1" } else { str(calc.round(v, digits: 1)) }
-      txt(s, x0 - 8, 439 - k * 0.2 * 373 + 5, size: 11pt, anchor: "base-east")
-    }
-    // 轴标题
-    txt([Drop diameter d [μm]], (x0 + x1) / 2, 501, size: 12.5pt, anchor: "base")
-    draw.content(
-      P(px - 3, 252.5),
-      anchor: "center",
-      rotate(-90deg, reflow: true, text(size: 12.5pt, fill: c-ink)[Cumulative distribution $Q_0$ [-]]),
-    )
-    // 面板标号圆圈（原图为粗斜体）
-    draw.circle(P(cx, 32), radius: 17.5 * u, fill: none, stroke: stroke(paint: c-ink, thickness: 1.6 * pt-per-px))
-    draw.content(P(cx, 39), anchor: "base", text(size: 12pt, fill: c-ink, weight: "bold", style: "italic", letter))
-  }
-
-  // 面板 (a) 数据：菱形 + 实心圆（先画折线再画标记）
-  pl(a-diamond.map(((x, y)) => (x, y)), stroke: stroke(paint: c-lgray, thickness: 2.4 * pt-per-px, join: "round"))
-  pl(a-circle, stroke: stroke(paint: c-gray, thickness: 2.2 * pt-per-px, join: "round"))
-  for (x, y) in a-diamond { diamond(x, y) }
-  for (x, y) in a-circle { filled-circle(x, y) }
-
-  // 面板 (a) 图例框
-  draw.rect(P(169, 345), P(295, 408), fill: white, stroke: stroke(paint: c-ink, thickness: 2 * pt-per-px), radius: 9 * u)
-  pl(((196, 359), (222, 359)), stroke: stroke(paint: c-lgray, thickness: 2.2 * pt-per-px))
-  diamond(209, 359)
-  txt([H2000], 232, 365, size: 12pt)
-  pl(((196, 390), (222, 390)), stroke: stroke(paint: c-gray, thickness: 2.2 * pt-per-px))
-  filled-circle(209, 390)
-  txt([H20], 232, 396, size: 12pt)
-  // 右侧 d32 数值框
-  draw.rect(P(315, 345), P(467, 408), fill: white, stroke: stroke(paint: c-ink, thickness: 2 * pt-per-px), radius: 9 * u)
-  txt([#text(style: "italic")[d]#sub[3,2]= 12.4 μm], 330, 365, size: 12pt)
-  txt([#text(style: "italic")[d]#sub[3,2]= 6.6 μm], 330, 396, size: 12pt)
-
-  // 面板 (b) 数据：空心圆 + 实心圆
-  pl(b-open, stroke: stroke(paint: c-lgray, thickness: 2.2 * pt-per-px, join: "round"))
-  pl(b-filled, stroke: stroke(paint: c-gray, thickness: 2.2 * pt-per-px, join: "round"))
-  for (x, y) in b-open { open-circle(x, y) }
-  for (x, y) in b-filled { filled-circle(x, y) }
-
-  // 面板 (b) 图例框
-  draw.rect(P(751, 345), P(861, 408), fill: white, stroke: stroke(paint: c-ink, thickness: 2 * pt-per-px), radius: 9 * u)
-  pl(((780, 359), (806, 359)), stroke: stroke(paint: c-lgray, thickness: 2.2 * pt-per-px))
-  open-circle(793, 359)
-  txt([H18], 816, 365, size: 12pt)
-  pl(((780, 390), (806, 390)), stroke: stroke(paint: c-gray, thickness: 2.2 * pt-per-px))
-  filled-circle(793, 390)
-  txt([H20], 816, 396, size: 12pt)
-  // 右侧 d32 数值框
-  draw.rect(P(876, 345), P(1032, 408), fill: white, stroke: stroke(paint: c-ink, thickness: 2 * pt-per-px), radius: 9 * u)
-  txt([#text(style: "italic")[d]#sub[3,2]= 10.2 μm], 890, 365, size: 12pt)
-  txt([#text(style: "italic")[d]#sub[3,2]= 6.5 μm], 890, 396, size: 12pt)
-
-  // ===================================================================
-  // 图注（三行）
-  // ===================================================================
-  draw.content(
-    P(14, 568), anchor: "base-west",
-    text(size: 13pt, fill: c-ink)[#text(weight: "bold")[Figure 4.97:] Drop size distributions of w/o PEs stabilized by 1 wt% of (a) H20 and H2000,],
-  )
-  txt([water:1-dodecene 1:3 v/v, prepared with UT and (b) H20 and H18, water:dodecene 1:3 w/w,], 14, 601, size: 13pt)
-  txt([prepared with US. Distributions are a mean of triplicate measurements [111, 145].], 14, 634, size: 13pt)
+  // 白色满幅底（仅覆盖当前图）
+  draw.rect(P(0, 687), P(1062, 1171), fill: white, stroke: none)
 
   // ===================================================================
   // 下排面板 (a)：d32 vs 颗粒质量分数 w（0–20 μm，w 0–1.0）

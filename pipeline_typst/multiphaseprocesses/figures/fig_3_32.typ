@@ -4,7 +4,7 @@
 //             的 p_eq、K_f 以及 K_φ,PC-SAFT、K_x,PC-SAFT、K_x,exp 实验值表格；
 //   下半部分：K_x 随组成变化的半对数图（T = 95 / 105 / 115 °C 三组数据：
 //             蓝菱形、橙三角、灰方块为实验值，水平短线为 PC-SAFT 预测值）。
-// 原图：pipeline_typst/multiphaseprocesses/figures/fig_3_32.png（1062×920 px）
+// 原图：pipeline_typst/multiphaseprocesses/figures/fig_3_32.png（1062×920 px，上半部分表格已在正文表 3.3 排版，此处只取下半部分坐标图 y≥450）
 //
 // 绘制约定：
 //   * 坐标沿用原图像素值（左上为原点、y 向下），用 P(x, y) 换算到画布；
@@ -13,12 +13,12 @@
 #import "@preview/cetz:0.5.0": canvas, draw
 
 // 画布尺寸按原图比例 1062 : 920，宽 18 cm
-#let u = 18 / 1062
-#set page(width: 18cm, height: 920 * u * 1cm, margin: 0pt)
+#let u = 18 / 600
+#set page(width: 18cm, height: (920 - 450) * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Sans SC"), size: 14pt, lang: "en", region: "us")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, -(y - 450) * u)
 
 // ---------------------------------------------------------------------
 // 配色与样式
@@ -69,76 +69,10 @@
 // =====================================================================
 #canvas({
   // 白色底板：铺满整页，固定画布边界
-  draw.rect(P(0, 0), P(1062, 920), fill: white, stroke: none)
+  draw.rect(P(0, 450), P(600, 920), fill: white, stroke: none)
 
   // ===================================================================
-  // 一、表格
-  // ===================================================================
-  // 三条横线（顶线 y=14、表头线 y=96、底线 y=400），横跨 x=12~1048
-  for y in (14, 96, 400) {
-    draw.line(P(12, y), P(1048, y), stroke: rule-st)
-  }
-
-  // --- 表头第一行（中心 y = 42） ---
-  // 第 1 列：T（左对齐）
-  draw.content(P(14, 42), anchor: "west", HB([#M([T])]))
-  // 第 2 列：w_{n-decane} / w_{DMF}
-  draw.content(P(190, 42), anchor: "center", HB([
-    #M([w])#sub[#M([n − decane])] / #M([w])#sub[#M([DMF])]
-  ]))
-  // 第 3 列：p_eq
-  draw.content(P(352, 42), anchor: "center", HB([#M([p])#sub[#M([eq])]]))
-  // 第 4 列：K_f
-  draw.content(P(446, 42), anchor: "center", HB([#M([K])#sub[#M([f])]]))
-  // 第 5 列：K_{φ,PC-SAFT}
-  draw.content(P(618, 42), anchor: "center", HB([#M([K])#sub[#M([φ, PC − SAFT])]]))
-  // 第 6 列：K_{x,PC-SAFT}
-  draw.content(P(781, 42), anchor: "center", HB([#M([K])#sub[#M([x, PC − SAFT])]]))
-  // 第 7 列：K_{x,exp.}
-  draw.content(P(921, 42), anchor: "center", HB([#M([K])#sub[#M([x, exp.])]]))
-
-  // --- 表头第二行（中心 y = 71） ---
-  draw.content(P(14, 71), anchor: "west", HB([/°C]))
-  draw.content(P(190, 71), anchor: "center", HB([\/ (wt% wt%#super[−1])]))
-  draw.content(P(352, 71), anchor: "center", HB([\/ bar]))
-  draw.content(P(618, 71), anchor: "center", HB([\/ 10#super[8]]))
-  draw.content(P(781, 71), anchor: "center", HB([\/ 10#super[−8]]))
-  draw.content(P(921, 71), anchor: "center", HB([\/ 10#super[−8]]))
-
-  // --- 表格数据（9 行，中心 y = 122 + i×31.4） ---
-  //   每行数据依次为：T（仅每 3 行出现）、w 比、p_eq、K_f、K_φ、K_x,PC、K_x,exp
-  let rows = (
-    // [T, w, p, Kf, Kphi, KxPC, Kxexp]
-    ("95",  "80/20", "0.4",  "848.85", "3.36",  "38.45",  "18.69 ± 4.4"),
-    (none,        "60/40", "0.35", "848.85", "1.54",  "65.52",  "76.34 ± 18.7"),
-    (none,        "0/100", "0.29", "848.85", "0.18",  "369.62", "441.52 ± 137.2"),
-    ("105", "80/20", "0.74", "292.97", "13.81", "11.36",  "7.64 ± 1.6"),
-    (none,        "60/40", "0.58", "292.97", "5.17",  "18.77",  "20.92 ± 1.7"),
-    (none,        "0/100", "0.57", "292.97", "0.97",  "97.15",  "99.02 ± 12.0"),
-    ("115", "80/20", "1.11", "106.65", "36.82", "3.50",   "2.18 ± 0.4"),
-    (none,        "60/40", "0.98", "106.65", "17.49", "5.73",   "7.02 ± 0.6"),
-    (none,        "0/100", "0.81", "106.65", "2.54",  "26.71",  "45.43 ± 11.2"),
-  )
-  for (i, r) in rows.enumerate() {
-    let y = 122 + i * 31.4
-    // 温度列（左对齐）
-    if r.at(0) != none {
-      draw.content(P(14, y), anchor: "west", text(fill: c-ink, [#r.at(0)]))
-    }
-    // 质量比列（居中；原图中 0/100 略偏右，这里按原图分别定位）
-    let w-x = if r.at(1) == "0/100" { 239 } else { 226 }
-    draw.content(P(w-x, y), anchor: "center", text(fill: c-ink, [#r.at(1)]))
-    // p_eq 列（左对齐于 x=332）
-    draw.content(P(332, y), anchor: "west", text(fill: c-ink, [#r.at(2)]))
-    // K_f 列（右对齐于 x=508）
-    draw.content(P(508, y), anchor: "east", text(fill: c-ink, [#r.at(3)]))
-    // K_φ,PC-SAFT 列（右对齐于 x=672）
-    draw.content(P(672, y), anchor: "east", text(fill: c-ink, [#r.at(4)]))
-    // K_x,PC-SAFT 列（右对齐于 x=833）
-    draw.content(P(833, y), anchor: "east", text(fill: c-ink, [#r.at(5)]))
-    // K_x,exp. 列（居中于 x=970）
-    draw.content(P(970, y), anchor: "center", text(fill: c-ink, [#r.at(6)]))
-  }
+  // （原图上半部分表 3.3 已由正文排版，此处仅保留折线图；顶部旧表格代码已删除）
 
   // ===================================================================
   // 二、折线图（坐标框 x=118~561，y=494~830；纵轴为对数刻度）

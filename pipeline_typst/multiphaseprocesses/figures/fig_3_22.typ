@@ -15,11 +15,11 @@
 #import "@preview/cetz:0.5.0": canvas, draw
 
 #let u = 24 / 908
-#set page(width: 24cm, height: 1168 * u * 1cm, margin: 0pt)
+#set page(width: 24cm, height: (1168 - 704) * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, -(y - 704) * u)
 
 // ---------------------------------------------------------------------
 // 调色板与线型
@@ -216,8 +216,6 @@
 // 开始绘制
 // =====================================================================
 #canvas({
-  draw.rect(P(0, 0), P(908, 1168), fill: white, stroke: none)
-  top-plot()
+  draw.rect(P(0, 704), P(908, 1168), fill: white, stroke: none)
   bottom-plot()
-  caption()
 })

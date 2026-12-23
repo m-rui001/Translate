@@ -205,12 +205,13 @@
 ]
 
 // ===== 带编号的行间公式 =====
-#let eqn(num, body) = block(width: 100%, above: 0.72em, below: 0.72em)[
+#let eqn(num, body) = block(width: 100%, above: 0.9em, below: 0.9em)[
   #grid(
     columns: (1fr, auto),
     column-gutter: 0.8em,
     align: (center + horizon, right + horizon),
-    body,
+    // 强制行间公式（display style），避免分式上下标挤压/相邻公式重叠
+    math.equation(block: true, body),
     text(size: 9.4pt)[(#num)],
   )
 ]

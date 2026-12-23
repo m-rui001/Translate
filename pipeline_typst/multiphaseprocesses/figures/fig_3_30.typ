@@ -172,5 +172,5 @@
 
   // --- 轴标题（原图 K_x 为左上角水平字，非旋转） ---
   draw.content(P(25.5, 59), text(size: 16pt, fill: c-ink)[K#sub[x]], anchor: "center")
-  draw.content(P(292, 430), text(size: 15pt, fill: c-ink)[x#sub[ethanol,eq]], anchor: "center")
+  draw.content(P(292, 430), text(size: 15pt, fill: c-ink)[$x_("ethanol,eq")$], anchor: "center")
 })

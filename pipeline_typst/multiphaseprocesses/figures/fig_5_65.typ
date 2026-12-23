@@ -1,5 +1,5 @@
 // =====================================================================
-// 图 5.65 —— 目标函数曲面的三维示意（两幅叠加，含公式与图题裁切片段）
+// 图 5.65 —— 真实过程目标函数曲面的三维示意（仅保留原图下半部分的第二幅曲面；顶部公式与图 5.64 重复内容已裁掉）
 // 原图：pipeline_typst/multiphaseprocesses/figures/fig_5_65.png（1062×718 px）
 //
 // 绘制约定：
@@ -14,12 +14,12 @@
 #import "@preview/cetz:0.5.0": canvas, draw
 
 // 画布：原图 1062×718，宽 18 cm
-#let u = 18 / 1062
-#set page(width: 18cm, height: 718 * u * 1cm, margin: 0pt)
+#let u = 14 / 500
+#set page(width: 14cm, height: (920 - 534) * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "SimSun"), size: 9.5pt, fill: black, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, -(y - 534) * u)
 
 // ---------------------------------------------------------------------
 // 三维盒体参数（plot1，像素）：
@@ -182,47 +182,14 @@
 }
 
 #canvas({
-  // 白色画布底板：固定边界
-  draw.rect(P(0, 0), P(1062, 718), fill: white, stroke: none)
+  // 白色画布底板：固定边界（仅保留图 5.65 第二幅曲面，y 范围 534..920）
+  draw.rect(P(0, 534), P(500, 920), fill: white, stroke: none)
 
-  // ===================================================================
-  // 1. 顶部公式片段（书页左侧被裁切，仅还原可见部分）
-  // ===================================================================
-  draw.content(
-    P(405, 30),
-    text(size: 15pt)[$bold(upright(G))(bold(upright(y))_m, bold(upright(u))) <= 0$],
-    anchor: "west",
-  )
-  draw.content(P(1052, 30), text(size: 14pt)[(5.53c)], anchor: "east")
-  draw.content(
-    P(405, 92),
-    text(size: 15pt)[$bold(upright(u))^L <= bold(upright(u)) <= bold(upright(u))^U .$],
-    anchor: "west",
-  )
-  draw.content(P(1052, 92), text(size: 14pt)[(5.53d)], anchor: "east")
-
-  // ===================================================================
-  // 2. 第一幅曲面图（完整）＋ x 轴标签 u2、u1
-  // ===================================================================
-  plot3d(dy: 0, dot: (0.62, 0.65, rgb("#D90000")))
-  // 横轴标签 u2（左前缘外侧）与 u1（右前缘外侧）
-  draw.content(P(122, 434), text(size: 13pt)[u#sub[2]], anchor: "east")
-  draw.content(P(347, 448), text(size: 13pt)[u#sub[1]], anchor: "west")
-
-  // ===================================================================
-  // 3. 右侧图题（自动换行，两行）
-  // ===================================================================
-  draw.content(
-    P(480, 394),
-    block(width: 560 * u * 1cm)[
-      #text(size: 10.5pt)[#text(weight: "bold")[Figure 5.64:] Illustration of the objective function of the nominal model and its optimum.]
-    ],
-    anchor: "north-west",
-  )
-
-  // ===================================================================
-  // 4. 第二幅曲面图（下移 420 px，页面在 y=718 处裁切，仅露上半部）
-  // ===================================================================
+  // 第二幅曲面图（真实过程目标函数；平移 dy=420 保持原坐标）
   plot3d(dy: 420, dot: (0.2, 0.72, rgb("#00B050")), second: true)
-  draw.content(P(16, 700), text(size: 13pt, style: "italic")[J], anchor: "center")
+  // 横轴标签 u2（左前缘外侧）与 u1（右前缘外侧）
+  draw.content(P(122, 434 + 420), text(size: 13pt)[u#sub[2]], anchor: "east")
+  draw.content(P(347, 448 + 420), text(size: 13pt)[u#sub[1]], anchor: "west")
+  // 纵轴名 J
+  draw.content(P(16, 295 + 420), text(size: 13pt, style: "italic")[J], anchor: "center")
 })

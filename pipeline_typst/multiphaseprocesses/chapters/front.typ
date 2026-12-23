@@ -446,15 +446,18 @@ CRC/TR 63 聚焦于开发液体多相系统中均相催化过程所需的方法�
   text(font: ("Times New Roman", "Noto Serif SC"), unit),
   desc,
 )
-#let symtable(rows) = grid(
-  columns: (1.35fr, 1.7fr, 6.2fr),
-  column-gutter: 0.5em,
-  row-gutter: 0.24em,
-  align: (left + top, left + top, left + top),
-  stroke: (x, y) => if y == 0 { (bottom: 0.6pt + black) } else { none },
-  text(weight: "bold")[符号], text(weight: "bold")[单位], text(weight: "bold")[含义],
-  ..rows.flatten(),
-)
+#let symtable(rows) = {
+  show math.equation: set text(size: 9.5pt)
+  grid(
+    columns: (1.65fr, 1.65fr, 5.9fr),
+    column-gutter: 0.5em,
+    row-gutter: 0.24em,
+    align: (left + top, left + top, left + top),
+    stroke: (x, y) => if y == 0 { (bottom: 0.6pt + black) } else { none },
+    text(weight: "bold")[符号], text(weight: "bold")[单位], text(weight: "bold")[含义],
+    ..rows.flatten(),
+  )
+}
 #symtable((
   ("A", "J mol⁻¹", "亥姆霍兹自由能"), ("a", "m²", "面积"),
   ([$A_(c)$], "m²", "横截面积"), ([$A_(i)$], "—", "组分 i 的 Antoine A 参数"),

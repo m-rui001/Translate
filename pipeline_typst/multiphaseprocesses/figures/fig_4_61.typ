@@ -15,11 +15,11 @@
 
 // 画布：原图 1062 : 1184，宽 22 cm
 #let u = 22 / 1062
-#set page(width: 22cm, height: 1184 * u * 1cm, margin: 0pt)
+#set page(width: 22cm, height: (1184 - 665) * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, -(y - 665) * u)
 
 // 调色板（取自原图）
 #let c-ink  = rgb("#1A1A1A")
@@ -79,126 +79,8 @@
 }
 
 #canvas({
-  // ===================================================================
-  // 上排左：图 4.60 (a) 相图
-  // ===================================================================
-  panel-tag(36, 30, [a])
-  // 坐标：x 0..20 wt% → 85..526；y 45..90 °C → 425..98
-  let X(v) = 85 + 22.05 * v
-  let Y(v) = 425 - (v - 45) * 7.27
-  let xt = ()
-  for i in range(0, 11) {
-    xt.push((X(i * 2), str(i * 2)))
-  }
-  xt.push((X(19), none))
-  let yt = ()
-  let y-labels = ("45.0", "49.5", "54.0", "58.5", "63.0", "67.5", "72.0", "76.5", "81.0", "85.5", "90.0")
-  for i in range(0, 11) {
-    yt.push((Y(45 + 4.5 * i), y-labels.at(i)))
-  }
-  axes(78, 98, 527, 425, xt, yt)
-  // 次刻度（x 每 1 wt%，y 每 0.9 °C）
-  for i in range(0, 21) {
-    draw.line(P(X(i), 425), P(X(i), 420), stroke: thin)
-    draw.line(P(X(i), 98), P(X(i), 103), stroke: thin)
-  }
-  for i in range(0, 51) {
-    draw.line(P(78, Y(45 + 0.9 * i)), P(83, Y(45 + 0.9 * i)), stroke: thin)
-    draw.line(P(527, Y(45 + 0.9 * i)), P(522, Y(45 + 0.9 * i)), stroke: thin)
-  }
-  T(300, 463, sz: 14pt)[Surfactant concentration [wt%]]
-  draw.content(P(30, 262), rotate(-90deg, reflow: true, text(size: 14pt, fill: c-ink)[Temperature [°C]]), anchor: "center")
-
-  // 相边界曲线（中/上支与下支）
-  let up = ((6, 80.1), (8, 76.0), (10, 71.0), (12, 66.0), (14, 66.9), (16, 66.3))
-  let lo = ((6, 73.8), (8, 71.0), (10, 68.0), (12, 66.0), (14, 61.1), (16, 56.4))
-  line-series(up.map(p => (X(p.at(0)), Y(p.at(1)))))
-  line-series(lo.map(p => (X(p.at(0)), Y(p.at(1)))))
-  for p in up { mark(X(p.at(0)), Y(p.at(1)), "circle") }
-  for p in lo { mark(X(p.at(0)), Y(p.at(1)), "circle") }
-
-  // 区域标注
-  T(X(8.5), Y(74.5), [3φ], sz: 12pt)
-  T(X(14.7), Y(62.5), [1φ], sz: 12pt)
-  T(X(11.7), Y(77.6), [emulsion (2φ)], sz: 12.5pt)
-  T(X(11.7), Y(80.6), [water-in-oil], sz: 12.5pt)
-  T(X(9.3), Y(59.2), [emulsion (2φ)], sz: 12.5pt)
-  T(X(9.3), Y(62.1), [oil-in-water], sz: 12.5pt)
-
-  // ===================================================================
-  // 上排右：图 4.60 (b) 三相区温度随 EO 的变化
-  // ===================================================================
-  panel-tag(560, 30, [b])
-  // 坐标：x EO 5..9 → 648..1002（4.5 对应 593）；y 55..90 °C → 425..98
-  let XB(v) = 648 + 88.5 * (v - 5)
-  let YB(v) = 425 - (v - 55) * 9.343
-  let xtb = ((XB(5), [5]), (XB(6), [6]), (XB(7), [7]), (XB(8), [8]), (XB(9), [9]))
-  let ytb = ()
-  for i in range(0, 8) {
-    ytb.push((YB(55 + 5 * i), str(55 + 5 * i)))
-  }
-  axes(593, 98, 1047, 425, xtb, ytb)
-  // 次刻度：x 每 0.5，y 每 2.5
-  for i in range(0, 9) {
-    let px = XB(5 + 0.5 * i)
-    draw.line(P(px, 425), P(px, 420), stroke: thin)
-    draw.line(P(px, 98), P(px, 103), stroke: thin)
-  }
-  for i in range(0, 15) {
-    let py = YB(55 + 2.5 * i)
-    draw.line(P(593, py), P(598, py), stroke: thin)
-    draw.line(P(1047, py), P(1042, py), stroke: thin)
-  }
-  T(820, 463, sz: 14pt)[Degree of Ethoxylation (EO)]
-  draw.content(P(565, 262), rotate(-90deg, reflow: true, text(size: 14pt, fill: c-ink)[Temperature [°C]]), anchor: "center")
-
-  // 两条边界曲线：水包油（红）与油包水（黑）
-  let red-b = ((5, 64.2), (6, 68.3), (7, 76.2), (8, 85.0), (9, 86.7))
-  let blk-b = ((5, 59.0), (6, 63.3), (7, 71.1), (8, 78.1), (9, 82.1))
-  line-series(red-b.map(p => (XB(p.at(0)), YB(p.at(1)))), col: c-red, st: 1.6pt)
-  line-series(blk-b.map(p => (XB(p.at(0)), YB(p.at(1)))), col: c-ink, st: 1.6pt)
-  for p in red-b { mark(XB(p.at(0)), YB(p.at(1)), "circle", col: c-red, sz: 6) }
-  for p in blk-b { mark(XB(p.at(0)), YB(p.at(1)), "circle", col: c-ink, sz: 6) }
-  // 两曲线之间：斜线阴影（三相区）
-  for i in range(0, 16) {
-    let v = 5.1 + i * 0.245
-    let ylo = 59.0 + (v - 5) * 6.15
-    let yhi = 64.2 + (v - 5) * 6.5
-    if yhi > ylo + 1.2 {
-      draw.line(P(XB(v) - 5, YB(ylo)), P(XB(v) + 5, YB(yhi)), stroke: stroke(paint: c-ink, thickness: 0.9pt))
-    }
-  }
-  T(XB(9.05), YB(82.4), [3φ], sz: 12pt)
-  T(XB(6.55), YB(79.5), [emulsion], sz: 12pt, fill: c-red)
-  T(XB(6.55), YB(82.5), [water-in-oil], sz: 12pt, fill: c-red)
-  T(XB(7.6), YB(59.0), [emulsion], sz: 12pt)
-  T(XB(7.6), YB(62.0), [oil-in-water], sz: 12pt)
-
-  // 插图：两相/三相微观结构示意（矩形框内箭头与双连续结构）
-  draw.rect(P(866, 266), P(1035, 412), fill: white, stroke: axis-st)
-  // 两个斜向箭头
-  draw.line(P(884, 392), P(922, 292), stroke: thin)
-  draw.line(P(912, 300), P(922, 292), P(925, 306), stroke: thin)
-  draw.line(P(962, 290), P(1002, 394), stroke: thin)
-  draw.line(P(1000, 382), P(1002, 394), P(989, 389), stroke: thin)
-  // 两个“8”字形双连续液丝
-  let loop(x, y, r: 22) = {
-    draw.line(
-      ..((x - r, y), (x - r * 0.4, y - 16), (x + r * 0.6, y - 16), (x + r, y), (x + r * 0.4, y + 16), (x - r * 0.6, y + 16), (x - r, y)).map(p => P(p.at(0), p.at(1))),
-      stroke: stroke(paint: c-ink, thickness: 1.4pt),
-    )
-    draw.line(P(x - 10, y), P(x + 10, y), stroke: stroke(paint: c-ink, thickness: 1.2pt))
-  }
-  loop(890, 310, r: 26)
-  loop(922, 352, r: 30)
-  loop(985, 340, r: 26)
-
-  // ===================================================================
-  // 图注 Figure 4.60
-  // ===================================================================
-  draw.content(P(20, 520), text(size: 13pt, fill: c-ink)[#text(weight: "bold")[Figure 4.60:] (a) Phase diagram of 1-dodecene/water/Marilpal(24/70) and (b) temperature shift], anchor: "west")
-  draw.content(P(20, 544), text(size: 13pt, fill: c-ink)[of the three-phase area as a function of degree of ethoxylation with 1-dodecene/water/Marilpal], anchor: "west")
-  draw.content(P(20, 568), text(size: 13pt, fill: c-ink)[(24/50 – 90) [214].], anchor: "west")
+  // 白色底板，固定画布边界
+  draw.rect(P(0, 665), P(1062, 1184), fill: white, stroke: none)
 
   // ===================================================================
   // 下排左：初始氢甲酰化速率 vs 表面活性剂浓度

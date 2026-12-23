@@ -41,7 +41,7 @@
 #let hfield(uu, vv) = {
   let s0 = 1 / (1 + calc.exp(2.25))
   let s1 = 1 / (1 + calc.exp(-2.75))
-  let s = (1 / (1 + calc.exp(-(vv - 0.45) * 5)) - s0) / (s1 - s0)
+  let s = (1 / (1 + calc.exp(-(vv - 0.42) * 9)) - s0) / (s1 - s0)
   0.36 + 0.15 * uu + (0.43 + 0.06 * uu) * s
 }
 
@@ -105,19 +105,25 @@
   // 2. 曲面：13×13 网格，逐格填充浅灰 + 灰色网线
   // -------------------------------------------------------------------
   let n = 12
-  for j in range(0, n) {
-    for i in range(0, n) {
+  // 从远端（v 大）向近端（v 小）绘制，保证遮挡关系正确
+  for jj in range(0, n) {
+    let j = n - 1 - jj
+    for ii in range(0, n) {
+      let i = n - 1 - ii
       let u0 = i / n; let u1 = (i + 1) / n
       let v0 = j / n; let v1 = (j + 1) / n
       let p00 = proj(u0, v0, hfield(u0, v0))
       let p10 = proj(u1, v0, hfield(u1, v0))
       let p11 = proj(u1, v1, hfield(u1, v1))
       let p01 = proj(u0, v1, hfield(u0, v1))
+      // 按局部高度做灰阶明暗（高值区偏亮，低值区偏暗）
+      let hm = (hfield(u0, v0) + hfield(u1, v0) + hfield(u1, v1) + hfield(u0, v1)) / 4
+      let g = int(calc.round(178 + 58 * (hm - 0.36) / 0.64))
       draw.line(
         Q(p00.at(0), p00.at(1)), Q(p10.at(0), p10.at(1)),
         Q(p11.at(0), p11.at(1)), Q(p01.at(0), p01.at(1)),
         close: true,
-        fill: rgb("#D2D2D2"),
+        fill: rgb(g, g, g),
         stroke: stroke(paint: rgb("#6E6E6E"), thickness: 0.5pt),
       )
     }

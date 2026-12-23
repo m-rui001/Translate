@@ -18,11 +18,11 @@
 
 // ---------- 画布：按原图比例 943 : 988，宽 18 cm ----------
 #let u = 18 / 943
-#set page(width: 18cm, height: 988 * u * 1cm, margin: 0pt)
+#set page(width: 18cm, height: 439 * u * 1cm, margin: 0pt)
 #set text(font: ("Arial", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, if y < 549 { -(10000 + 549 - y) * u } else { -(y - 549) * u })
 
 // ---------- 调色板（取自原图） ----------
 #let c-black  = rgb("#000000") // 图注文字

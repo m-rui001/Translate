@@ -1,6 +1,6 @@
 ---
 name: vector-figures-cetz
-description: '位图插图 → 矢量图（AI 手写 CeTZ / typed-smiles 重绘）与严格自审流程。用于 pipeline_typst/<book>/figures 的模糊位图转矢量、生成 work/vector_review/<book> 审核目录、逐图严格审核与修补.'
+description: '位图插图 → 矢量图（AI 手写 CeTZ / typed-smiles 重绘）与严格自审流程。用于 pipeline_typst/<book>/figures 的模糊位图转矢量、逐图严格审核与修补；成品与原始位图同目录（不再加 `_new`，不再复制 review 目录）.'
 ---
 
 # 位图 → 矢量图（CeTZ / typed-smiles）重绘与严格自审
@@ -16,22 +16,22 @@ description: '位图插图 → 矢量图（AI 手写 CeTZ / typed-smiles 重绘�
 - 页面宽高比与原图一致（width 按复杂度 8–20cm）。
 - 代码注释用**中文、详细**，常量命名、helper 复用，结构优雅。
 - **不替换书内插图**（`.typ`/PDF）直到用户审核通过；只写审核目录。
-- 原图 + 新图放同一文件夹，新文件名 = 原图名 + `_new`；审核目录同时保留 `_new.typ` 源码供用户查看。
+- 原图 + 新图放同一文件夹（`pipeline_typst/<book>/figures/`）：`<stem>.png` 为原图，`<stem>.typ` 为 AI 手写源码，`<stem>.svg` 为编译产物；**文件名不加 `_new` 后缀**。审核通过后直接把 `figures.typ` 中该图 `path` 改为 `.svg`（保留原 w/h）。
 
 ## 2. 目录约定
 
 ```
 work/vector_review/<book>/
   <name>.png            原图（硬链接/拷贝）
-  <stem>_new.typ        AI 手写 CeTZ / typed-smiles 源码
-  <stem>_new.svg        由上面 .typ 编译的矢量图
+  <stem>.typ        AI 手写 CeTZ / typed-smiles 源码
+  <stem>.svg        由上面 .typ 编译的矢量图
   report.json           每图记录 {original,new,source,status,method,code}
   index.html            原图/新图并排对比页（含源码链接）
 work/vector_review/index.html     全部书目总览
 work/scratch/audit/<stem>_cmp.png   审核用上下对照图（上原图、下重绘）
 ```
 
-两者（`_new.typ` + `_new.svg`）齐全才算 `converted`；缺一个记为 `pending`。
+两者（`.typ` + `.svg`）齐全才算 `converted`；缺一个记为 `pending`。
 
 ## 3. 工具脚本（都在 `pipeline_typst/tools/`）
 
@@ -65,12 +65,16 @@ python -X utf8 pipeline_typst/tools/vector_audit_cmp.py --all   # ~2 分钟
 
 - **canvas 第一句画满幅白色矩形**：否则 CeTZ 按内容包围盒自动裁切，整幅坐标漂移（曾漂移 11px/34px）。全部图统一这样做。
 - 坐标沿用原图像素（左上原点、y 向下），`#let P(x, y) = (x*u, -y*u)` 换算，便于逐点对照原图；`u = 画布宽cm / 原图宽px`。
+- **原图 PNG 常把前一幅图 + 英文图注一起截进来**：`fig_5_40.png` 顶部是整幅 Figure 5.39 + 英文 caption，下面才是 Figure 5.40；`fig_3_16/3_22/3_29/3_39/4_12/4_61/4_94/4_98/5_14/5_31/5_35/5_40/5_43/5_47/5_65/5_69/5_76/6_18` 共 18 张都这样。正文已有前图的中文图注，所以必须裁掉顶部重复内容，否则前图会在成品里出现两次且夹带英文 caption；`fig_3_32` 则相反：顶部多截了正文表 3.3 的整张表（与 Typst 表重复）。审查时先看原始 `.png` 与 `<stem>_preview.png`，确认图内是否只剩当前编号的图。裁剪已验证做法（CeTZ y 向下坐标系）：只保留 `y >= Y0` 时把 `P(x,y)` 改为 `(x*u, (y-Y0)*u)`、page height 改为 `(H-Y0)*u*1cm`，并同步 `figures.typ` 里该图 `h`（w 不变）；**不要只改 page height 不偏移 P，否则裁到的是上半部分**（曾把表 3.32 裁成只剩表格、坐标图消失）。裁剪后必须渲染 PDF 页或预览确认当前图完整、顶部无残留前图/英文图注。
 - **`draw.arc` 的 `position` 是弧的起点**（在椭圆上），不是圆心！圆心 = 起点 − r·(cos start, sin start)；角度在 canvas 的 y 向上坐标系里算，换算屏幕 y 时用 `y_screen − r*sin(θ)`。弧方向画反会导致罐顶下凹/罐底上凸。
 - **旋转文字坑**：`draw.content(..., rotate: -90deg)` 参数无效；用 `text(size: ..., rotate(-90deg, reflow: true)[...])` 或 `angle:`；`rotate` 文字若 bbox 越出页面会把整幅内容带偏、右缘被裁（典型 `fig_3_21`、`fig_5_79`），加 `reflow: true` 并检查包围盒。
 - `box()` 内 `return` 会吞掉所有 `draw.*`（`fig_4_97` 坐标轴全丢）；helper 内不要 return。
 - `.map()` 回调内 `draw.*` 静默丢失（见 typst-book-zh skill），用 `for` 循环。
 - 箭头方向一致性：箭头翼线方向注意 y 翻转；箭头头部 `mark` 或手画翼线都要渲染核对指向。
 - 字号：缩放回原图宽度后应与原图字号接近（原图 14–18px 字高 ≈ 9–12pt，取决于 u）；同一张图字号层级一致。
+- **行距必须大于字号**：`lines-at(cx, cy, lh, rows)` 类辅助里 `lh` 要与字体 pt 匹配——`1pt ≈ 2.66px`（14cm/1062px 画布），9.7pt 字高约 26px 而 `lh: 22` 会让相邻行压字（`fig_4_62` 曾整框文字重叠）。多字号混排时按最大字号留 ≥1.15 倍行距，或把 `t-lg/t-md/t-sm` 降到与 `lh` 匹配；改完渲染对照图确认文字不再压线。
+- **图内文字可能是图源自带的英文图注/表**：`fig_5_31` 顶部曾把 Figure 5.30 整幅散点图 + 英文图注当成图 5.31 的一部分重绘（原 PNG 是联合截图）；图内出现了其他编号的 `Figure X.Y:`、`Table X` 或整块表格时，先核对当前 `id`，多半是裁剪残留而非原图内容，应裁掉而不是照抄。
+- **数据/几何图不要只凭“轮廓正确”判 PASS**：`fig_6_14` 的响应曲面曾画成倾斜平面（高度场未按压力 S 形上升 + 绘制顺序错误），与原图的弯曲 S 面语义不符；曲面/热图要检查 z 值范围、极值位置、曲面弯曲方向和前后遮挡顺序（背面先画、前面后画）。
 
 ### typed-smiles（有机结构首选）
 
@@ -99,7 +103,7 @@ python -X utf8 pipeline_typst/tools/vector_audit_cmp.py --all   # ~2 分钟
 ## 5. 并行重绘工作流（subagent）
 
 - 先筛候选（`image_features`/`suitable` 得 40–80% 候选），把适合的图分片写 `work/scratch/<book>_slice_N.txt`。
-- **每个 `task` agent 一次 8–12 张**（agent 预算约 200–300 req / 上下文 500K；超过 10 张会提前收尾）。每张给的契约：读原图 → 测量 → 写 `_new.typ` → `typst compile --format svg` → 渲染 PNG 对照 → 修 → 下一张。范例 `fig_4_14_new.typ` 可作模板。
+- **每个 `task` agent 一次 8–12 张**（agent 预算约 200–300 req / 上下文 500K；超过 10 张会提前收尾）。每张给的契约：读原图 → 测量 → 写 `.typ` → `typst compile --format svg` → 渲染 PNG 对照 → 修 → 下一张。范例 `fig_4_14.typ` 可作模板。
 - 长任务会分多波（wave）；每波完成后按「文件缺失」重新分片补发。
 - 工作完成后全局校验（最后一次编辑后）：
   ```bash
@@ -127,7 +131,7 @@ python -X utf8 pipeline_typst/tools/vector_audit_cmp.py --all   # ~2 分钟
 
 ### 发现问题的处理
 
-- 直接改 `_new.typ`（保持中文注释与优雅结构），用 `vector_audit_cmp.py <stem>` 重编并刷新对照图，**再看一次新对照图**确认修好。
+- 直接改 `.typ`（保持中文注释与优雅结构），用 `vector_audit_cmp.py <stem>` 重编并刷新对照图，**再看一次新对照图**确认修好。
 - 纯排版差异但语义/文字一致（分子朝向翻转、间距略差）可 PASS，但在备注写明。
 - 不可接受的口号式 PASS；汇报必须逐图一行：`<stem>  PASS | FIXED: <改了什么> | 备注`，汇总 `PASS x, FIXED x`。
 
@@ -142,8 +146,8 @@ python -X utf8 pipeline_typst/tools/vector_audit_cmp.py --all   # ~2 分钟
 
 ### 重绘 agent（每批 ≤10 张）
 
-> 用 AI 手写 CeTZ 代码把 `<book>` 的候选位图重绘成矢量图。有机结构必须用 `@preview/typed-smiles:0.14.0`（SMILES→骨架式），禁止手画苯环/碳链；禁止 vtracer 与 `<image>`。参考 `fig_4_14_new.typ`（page 尺寸比例、白色满幅底板固定 bbox、P(x,y) 像素坐标、中文常量与注释、typed-smiles 的 canvas length 键长设置）。每张：read 原图 → PIL 量坐标取色 → 写 `work/vector_review/<book>/<stem>_new.typ` → `typst compile --format svg`（0 error）→ 生成等宽 PNG 对照原图 → 修 → 下一张。只改分到的文件；不要动 report/index。完成后汇报每张 SMILES 要点与偏差。
+> 用 AI 手写 CeTZ 代码把 `<book>` 的候选位图重绘成矢量图。有机结构必须用 `@preview/typed-smiles:0.14.0`（SMILES→骨架式），禁止手画苯环/碳链；禁止 vtracer 与 `<image>`。参考 `fig_4_14.typ`（page 尺寸比例、白色满幅底板固定 bbox、P(x,y) 像素坐标、中文常量与注释、typed-smiles 的 canvas length 键长设置）。每张：read 原图 → PIL 量坐标取色 → 写 `work/vector_review/<book>/<stem>.typ` → `typst compile --format svg`（0 error）→ 生成等宽 PNG 对照原图 → 修 → 下一张。只改分到的文件；不要动 report/index。完成后汇报每张 SMILES 要点与偏差。
 
 ### 审核 agent（每批 13–14 张）
 
-> 逐张严格审核 `<book>` 的 CeTZ 重绘图：对照图 `work/scratch/audit/<stem>_cmp.png` + 原图 + `_new.typ` 源码。按审核清单 1–6 逐条核对（文字完整性、无多余、布局几何线型箭头颜色、无裁切重叠、数据/SMILES 正确、字号风格）。发现问题直接改 `_new.typ`，跑 `python -X utf8 pipeline_typst/tools/vector_audit_cmp.py <stem>` 重编刷新对照图并再看一次确认。汇报逐图 `<stem> PASS|FIXED … 备注`，汇总 PASS/FIXED，列不确定项。
+> 逐张严格审核 `<book>` 的 CeTZ 重绘图：对照图 `work/scratch/audit/<stem>_cmp.png` + 原图 + `.typ` 源码。按审核清单 1–6 逐条核对（文字完整性、无多余、布局几何线型箭头颜色、无裁切重叠、数据/SMILES 正确、字号风格）。发现问题直接改 `.typ`，跑 `python -X utf8 pipeline_typst/tools/vector_audit_cmp.py <stem>` 重编刷新对照图并再看一次确认。汇报逐图 `<stem> PASS|FIXED … 备注`，汇总 PASS/FIXED，列不确定项。

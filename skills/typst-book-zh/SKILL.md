@@ -63,6 +63,8 @@ description: 'Chinese Typst book translation & typesetting quality contract. Use
   - **封面必须好看（所有封面必须好看）**：禁止白底/米色底居中一小段黑字加大片空白（缩略图里像论文草稿）。每本封面必须有明确编辑设计：主题色/背景、清晰标题层级（中文名 30–44pt、原名/作者/译者/丛书条）、至少一个与主题相关的主视觉（CeTZ 克制抽象图形、书内图紧边界高分辨率裁切、或 Wikimedia PD/CC0 图版），底部出版信息；文字不出安全边距、不重叠裁切、深底浅字对比足够。批量交付前做 5 列 contact sheet（45dpi）逐格看，丑的继续改，不能只抽查单本。例：CeTZ 手绘生物形态被指“不真实、变形”时，改用高分辨率公有领域实景图。
 
 - **PDF 位图提取必须处理 SMask**：批量提取 PDF 位图时若忽略软掩码，成品会变成黑底图。提取图时必须把 base image 与 `smask` 合成后再铺白底；若图角/背景全黑，必须与原书对应页渲染对比，确认不是透明背景丢失。修图后逐页渲染抽查，并确认所有受影响图文件已实际写回（曾出现单文件未覆盖）。封面/插图同类问题按 P0 处理。
+- **公式编号必须连续，多行公式必须拆行**：同一 `eqn` 里出现两个等式、或相邻行把同一个公式写成两份 inline，通常意味着原稿被 OCR/翻译重复或漏了 `\` 换行；按编号连续性检查（如 13.11 后直接跳到 13.13 说明 13.12 丢失），每个 `#eqn` 只放一个等式或显式 `\` 分行。渲染页确认公式编号不压公式、不与公式重叠，重复的 inline 公式删掉后只保留编号行间公式。
+- **多行公式编号必须垂直居中**：`eqn` 的 grid 必须写 `align(center + horizon, body)` 与 `align(right + horizon, 编号)`；只写 `align(center, body)` / `align(right, 编号)` 会把 `(11.48)` 这类编号顶在多行公式第一行（已见 `eftbrokensymmetry`）。新增/修改 `#let eqn` 后扫描全部 `template.typ`，并对含 `\` 换行的公式页渲染确认编号位于整块公式的垂直中心；本仓库曾一次查出 26 本模板同问题。
 - **公式溢出机械扫描（强制）**：编译成功不等于无溢出。运行 `python -X utf8 pipeline_typst/tools/typst_qa.py --overflow`（或对单本 PDF 用 PyMuPDF `page.get_text("words")` 扫描）：任何词框越出物理页（`x0 < -0.5` / `x1 > width+0.5` / `y0 < -0.5` / `y1 > height+0.5`）必判为 P0 裁切；相对全书正文左右边界中位数再向内缩 12pt 仍越界的，也按公式/表格溢出检查。长等式链用 `\` 换行与 `&=` 对齐拆成多行；矩阵/向量方程优先在 `=`、`+` 或左右端断开；不得把公式编号挤出/压到公式上。修改后重新编译并重跑扫描直到 0 clip、无异常 margin。
 - **多步公式必须有真正的 Typst `\` 换行（批量必查）**：Typst 数学里连续空格不换行；源码里出现 `... &= ... &= ...` 或 `... = ... = ...` 却没有 `\` 时，整条等式链会被排成一行冲出页面。机械扫描 `#eqn`/`#dmath`/`$...$` 行内多 `=`/`&` 且无 `\` 的情况；每个等号/对齐点前补 ` \` 并改多行对齐，块内用 `&quad` 续行。改后必须重新渲染该页确认编号位置正常、没有新溢出。
 - **`op("stack")` 是伪排版**：Typst 没有 `stack(...)` 函数；`op("stack")(a, b, c)` 只会显示字面 `stack(a, b, c)` 并可能被页边裁掉（曾出现 `ack(gives,...)`）。表格数据用 `grid`/`table`，图上标签用 CeTZ 重绘或分行 `par`；全书扫描 PDF 文本 `stack(` 与源码 `op("stack")`，除非是确需的算子名。
@@ -90,6 +92,8 @@ description: 'Chinese Typst book translation & typesetting quality contract. Use
   - **Markdown 下划线斜体/脚标残留**：Typst markup 的斜体是真正 `_text_`，但转义后的 `\_Species\_` 会显示字面下划线；Markdown 残留 `\_Sarcocystis\_` 应改为 `_Sarcocystis_` 或 `#emph("Sarcocystis")`，不要留在 PDF 中。反向也要防误伤：URL（`ZHU\_Training\_Page`）、代码标识（`IW01\_selected`）、表格头、`X\_i` 这类脚标记号中的 `\_` 不是斜体，不能成对套成斜体；机械替换只处理边界清楚、内容为英文词/学名的成对 `\_...\_`，跳过 `$...$`、raw、URL，改后必须重编译并抽查。例：曾大量 `_Sarcocystis_` 下划线泄露。
    - **符号表/普通文本里的数学记号不能裸写**：`y_c`、`y_class`、`y_k^p`、`α_k`、`δ_eff` 在 Typst 普通文本/字符串表格里会原样显示 `_`/`^`；符号表的每个含上下标符号都应以 math 渲染（如 `$y_(c)$`、`$y_("class")$`、`$y_(k)^(p)$`、`$α_(k)$`），多字母下标用引号或圆括号包裹。例：符号表曾出现成列 `y_class`、`Z_i`、`α_k`。
   - **脚注样式必须用 `footnote.entry`**：`show footnote: set text(...)` 会同时作用于正文脚注标号和页底脚注，导致标号变成普通小字、在行末被挤到下一行单独成行；应写 `show footnote.entry: set text(...)` / `set par(...)`，只改页底条目，正文标号保持 Typst 默认上标。全书检查 `show footnote:`（无 `.entry`）并重编译。
+  - **`dot n` 不是 n 上方加点，而是 `⋅ n`！** Typst math 中 `dot` 是点乘符号；要表示 ṅ 必须写 `dot(n)`，带下标写 `dot(n)_(q,z)`（`dot(n_(q,z))` 会把点加在整个下标组上方）。同理实物量导数 `dot V` → `dot(V)`、`dot m` → `dot(m)`。误用会让分式 `/ dot n_(q,c,0)` 只把 `/ dot` 当分母、其余 `n` 掉到基线上，公式严重错位。全书 grep `dot ` 逐处判断：乘号点保留 `dot`，物理量上方点改 `dot(...)`；改后渲染公式密集页核对。
+  - **`#eqn` 模板必须强制行间公式（display style）**：`#let eqn(num, body) = block(...)[#grid(..., math.equation(block: true, body), ...)]`。若直接放传入的 `$...$` 行内方程，Typst 用 inline fraction 排版，分式上下高度被压缩，相邻两式（如式 2.21/2.22）会相互重叠、分子分母与 = 挤在一起；写了空行/加 `above`/`below` 都救不了。验证方法：编译两行连续分式公式页，渲染 PNG 确认行间有清晰间距、分式上下不接触；全书公式页随机抽查。
   - **CeTZ 图必须真正按目标宽度缩放**：`block(box(width: 88%, canvas(...)))` 不会拉伸 canvas 的自然坐标尺寸，图会缩成 5–7cm 小块、文字不可读；要用 `layout(size => { let natural = measure(body); let factor = calc.min(1.5, size.width * width / natural.width) * 100%; scale(x: factor, y: factor, reflow: true, body) })` 并限制放大上限（建议 1.5），避免饼图被放大成整页。改后必须渲染抽查流程图/饼图/柱状图。
   - **CeTZ 0.5.x `draw.content` 样式参数会失效**：`content` 的布局样式只读取 `padding / frame / fill / stroke / auto-scale / wrap`；**顶层传 `size:`、`weight:`、`style:` 会被忽略，传 `fill:`/`stroke:`/`radius:` 但没传 `frame:` 时也不会作用于文字或框**（默认 `frame: none`，`radius` 根本不被 content 支持）。表现是文字全用默认字号/黑色、标签白底缺失、节点框消失。正确写法：文字样式写进嵌套 `text(size: ..., fill: ..., body)`，或统一包 `content(a, b, fill: ..., ..rest) = draw.content(a, b, wrap: it => text(fill: fill, it), ..rest)`；需要底色/边框时显式加 `frame: "rect"`（或 `"circle"`），圆角框用 `draw.rect(..., radius: ...)` 另画再叠文字。全书扫描 `draw.content(...)` / `content(...)` 的顶层 `size|weight|style|fill|stroke|radius`，修后重编译抽查对应图页。
   - **行内公式密集的书要放大 `leading` 并给列表加 `row-gutter`**：正文 `leading: 0.85em` 遇行内分式/根式会让上下行字符相撞（公式密集页常见），该页正文需 `leading ≈ 1.32em`、`spacing ≈ 0.9em`，列表用 `row-gutter`；`0.85em` 不是所有数学书的铁律，须渲染公式密集页检查。裁原书位图时还要按源 PDF 文字 bbox 排除页眉（如页眉底部 42.8pt、图题顶部 49pt），否则会把页眉一起裁进图里。
@@ -99,6 +103,7 @@ description: 'Chinese Typst book translation & typesetting quality contract. Use
   - **Markdown 脚注 `^[n]` 与节标题层级**：`^[85]` 在 Typst 里显示字面 `^[85]`，应与文末 `#notes((...))` 对应改为 `#super[85]`；章标题由 `#ch-title` 负责时，章内编号节一律 `==`/`#sec`，不要用一级 `=` 把节标题渲染成居中章题。
 - **TeX 残留硬门禁**：任何一本书 PDF 文本不得出现 `\[A-Za-z]+` 命令（`\frac,\text,\ref,\emph,\mathrm,\begin,\end,\SA,\ell,\dots,\hat,\in,\times`…）、`$$`、`\begin{...}`、TikZ/tabbing/forest/xlisti 代码。代码块里合法的 `\n`,`\t`,`\r`，Lean 输入示例 `\fo`，和集合差 `\` 除外。
 - **行内公式必须紧贴 `$...$`（自动转写必查）**：Typst 中 `$ x $`（内侧带空格）是**行间公式**，会被排成独立居中公式行、把句子和标点拆成孤行。用 LaTeX/Markdown 批量转写时若把行内公式写成 `$ ... $`，整本书所有行内公式都会脱离正文（曾整本书行内公式全部脱离正文）。规则：正文行内一律写 `$x$`；只有 `#eqn`/`#eqbody`/`#eqmulti` 等 display 环境保留块公式。转换后抽看 2–3 个公式密集页，确认句子连续、标点不单独成行；机械扫描非 display 行中的 `$ `…` $` 应为 0。
+- **正文引用 vs 图表实体的完整性普查**：用脚本比较每章 `表\s*(\d+\.\d+)` 引用集合与 `#tabcap[表\s*(\d+\.\d+)` 标题集合、`图\s*(\d+\.\d+)` 引用集合与 `#figimg("id"`/`#figc("id"` 集合，差集就是缺失的表格/图（multiphaseprocesses 曾缺 18 张表、5 张图）。缺失表必须回原书 PDF 渲染页读取后补 Typst 表；缺失图要重绘并补 `figures.typ` meta，否则编译报 `dictionary does not contain key`。补表后要检查“孤表页”：若表被挤到下一页而下一节是一级标题（模板强制分页），会出现整页空白；把表/说明移到前一页有空位之处或调整前后顺序，渲染确认无空白页。
 - **标记文本换行是单个 `\`，不是 `\\`**：Typst 标记中 `\\` 渲染为字面反斜杠并**不换行**；`A\` + 换行才是真正换行。Python/LaTeX 转写脚本若用 `\\` 写行尾，PDF 会满页出现 `\` 前缀且行文连成一片（严重时整页成片出现）。规则：标记文本行尾用单个 `\`，改完 PDF 文本扫描孤立 `\` 必须为 0；代码块/raw 内不受影响。注意 `typst` 实测：`A\\ B` → `A\ B`，`C\`+NL → `C\nD`。
 - **自动转写禁止遗留占位符与脏公式截图（自动转写必查）**：`(代码)`、`(公式)`、`(接上文)`、`(按原文公式实现)` 等占位会原样进入成品；代码块必须从原文提取数据回填。PDF 裁出的 `*_eq*.png` 必须紧贴公式边界；若带入英文 lead-in/lead-out、半截公式、编号或正文（英文残句如 `which can be solved...`、`where c_i...`），改用 Typst 数学重排，不要把残图嵌进去。交付前扫描 PDF/源码：`\(代码\)|\(公式\)|\(接上文\)|按原文公式`、公式图内英文、可疑 `…` 截断段。
 - **LaTeX 转义/重音残留要分类清理**：正文成对的 `\_...\_` 会显示字面下划线，应改真正的 `_..._`（跳过 math/raw/URL/代码标识）；`Schr"{o}dinger`、`Verschr"{a}nkung` 这类 LaTeX 重音残留要转 Unicode；扫描 PDF `\_`、`"{`、孤立 `\`。另：自动生成段落若以 `…` 截断或夹带 `#h(0pt, weak: true)` 等排版补丁，要回查原文补全/清理后再交付。
@@ -190,6 +195,9 @@ description: 'Chinese Typst book translation & typesetting quality contract. Use
 | 图里带英文正文/图注、被裁断 | 直接裁原 PDF 图区域 | 紧边界重裁或 CeTZ 重绘 |
 | 括号泄露 `, [` / `[图 1.1]` | `#fig(...), [...]` 括号错位 | 修正调用参数 |
 | 公式 `E[∑X_t])` 多 `)` | 转换误删/误加括号 | 修正并用 compile 验括号平衡 |
+| 连续分式公式重叠、分母掉到基线上 | `#eqn` 直接放 `$...$` 行内公式；或 `dot n` 被解析为乘号点 | 模板用 `math.equation(block: true, body)`；物理量加点写 `dot(n)_i` |
+| 引用有“表 X”“图 X”但成品查无此表/图 | 抽译/排版缺实体 | 脚本比对引用与 caption；回原书渲染页补表/重绘并补 figmeta |
+| 整页仅一张表、其余空白 | 表被挤到新页 + 下一级标题强制分页 | 把表/说明移入前一页空位，或合并到相邻段落前后 |
 | `⟨v⟩/220` 而非 `⟨v/220⟩` | `chevron.l v chevron.r/(...)` | `chevron.l frac(v, 220 ...) chevron.r` |
 | 行距正常但符号重叠 | `#h(-1em)` | `#h(-0.17em)` |
 | `H 2 O` 间距怪 | `"H" ""_(2) "O"` | `"H"_2"O"` |
@@ -218,6 +226,12 @@ description: 'Chinese Typst book translation & typesetting quality contract. Use
  | 页面出现字面 `stack(...)` 或被裁成 `ack(...)` | 把表格/图标签写成 `op("stack")(...)` | 改 `grid/table` 或 CeTZ/分行文本，扫 `stack(`=0 |
  | 图注“图 2.1 图 2.1”重复编号 | helper 与 caption 都写编号 | 去掉 caption 开头 `图 N.N`；扫 `图 \d+\.\d+ 图`=0 |
  | 投影图点不在平面/射线上、平面多边形自交 | 手填示意坐标而非几何交点 | 用公式算交点/`t`，按凸序连多边形，渲染复核 |
+| 符号表数学符号比单位小、下标挤成团 | 8.5pt 正文继承给 Computer Modern 数学字体 | `symtable` 内 `show math.equation: set text(size: 9.5pt)`，符号列加宽到 1.65fr |
+| 表头多层分组错位（如“初始比 1/3”只占一个数据列） | grid 表头列数/跨列与数据列不一致 | 按原表核对：首列留空、每组按实际列数拆出子表头，编译后对照原页 |
+| 短表被拆到下一页、表题与表体分居两页 | 表未设不可断块 | 表题 + 表体一起 `block(breakable: false)`；多张表按节顺序重排，避免整页空白 |
+| 索引页码 400+ 与本书实际 280 页不符 | 索引沿用原书页码 | 索引页首注明“索引页码为原书页码”；若可重建则映射到译本页码 |
+| 图裁掉右侧英文说明后仍偏左、只占半宽 | 只裁了高度，canvas 宽度 W 未改 | 同时裁宽度并改 `W`、`u`、背景矩形与 `figmeta`，或调大图宽 |
+| 行间公式加 `block:true` 后页面底部越界 | 只改公式未查块间距与页尾 | 公式上下间距 0.9em；脚本扫每页文本块 `y1 > 页高-50` 与 `x1/x2` 越界 |
 
 ## 6. 子 agent 任务模板（复制使用）
 

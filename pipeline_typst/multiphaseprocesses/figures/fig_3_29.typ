@@ -15,11 +15,11 @@
 
 // 画布：原图 1056×1159，宽 20 cm
 #let u = 20 / 1056
-#set page(width: 20cm, height: 1159 * u * 1cm, margin: 0pt)
+#set page(width: 20cm, height: (1159 - 718) * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "en", region: "us")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, -(y - 718) * u)
 
 // ---------------------------------------------------------------------
 // 调色板（取自原图）
@@ -128,89 +128,8 @@
 // 开始绘制
 // =====================================================================
 #canvas({
-  // 白色底板：固定画布为原图范围 (0,0)~(1056,1159)
-  draw.rect(P(0, 0), P(1056, 1159), fill: white, stroke: none)
-
-  // ===================================================================
-  // 子图 (a) 吸附等温线
-  // ===================================================================
-  // --- 三条计算曲线（先画曲线，标记压在上面）---
-  plot-fn(a-px, a-py, langmuir(2.115), 0, 1, c-red)
-  plot-fn(a-px, a-py, langmuir(1.497), 0, 1, c-cyan)
-  plot-fn(a-px, a-py, langmuir(1.090), 0, 1, c-ink)
-  // --- 实验点 ---
-  for (x, v) in a-black-pts { square(a-px(x), a-py(v), c-ink) }
-  for (x, v) in a-cyan-pts  { square(a-px(x), a-py(v), c-cyan) }
-  for (x, v) in a-red-pts { square(a-px(x), a-py(v), c-red) }
-  // --- 坐标轴 ---
-  let a-xt = ((0.0, true), (0.1, false), (0.2, true), (0.3, false), (0.4, true), (0.5, false),
-    (0.6, true), (0.7, false), (0.8, true), (0.9, false), (1.0, true))
-  let a-yt = ((0.0, true), (0.1, false), (0.2, true), (0.3, false), (0.4, true), (0.5, false),
-    (0.6, true), (0.7, false), (0.8, true), (0.9, false), (1.0, true))
-  axes(74, 510, 447, a-px, a-py, a-xt, a-yt)
-  // --- 刻度数字 ---
-  let a-labels = ("0.0", "0.2", "0.4", "0.6", "0.8", "1.0")
-  for k in range(0, 6) {
-    draw.content(P(a-px(k * 0.2), 466), text(size: 11pt, fill: c-ink)[#a-labels.at(k)], anchor: "center")
-    draw.content(P(64, a-py(k * 0.2)), text(size: 11pt, fill: c-ink)[#a-labels.at(k)], anchor: "east")
-  }
-  // --- 轴标题 ---
-  draw.content(P(26, 271), rotate(-90deg, text(size: 13pt, fill: c-ink)[$w_1^I$]), anchor: "center")
-  draw.content(P(291, 497), text(size: 13pt, fill: c-ink)[$w_1^(II)$], anchor: "center")
-  // --- 图例（右下）---
-  legend-at(
-    ((c-ink, [T=283.15 K]), (c-cyan, [T=293.15 K]), (c-red, [T=303.15 K])),
-    338.5, 356, (281.5, 304.5, 327.5),
-  )
-
-  // ===================================================================
-  // 子图 (b) 溶胀度 q
-  // ===================================================================
-  // --- 三条线性回归直线：x 范围 0.048 ~ 0.595 ---
-  {
-    let xa = 0.048
-    let xb = 0.595
-    // 由原图直线两端点反算：黑 y=1.2203→1.3513，青 y=1.155→1.2985，红 y=1.0923→1.216
-    let lines = (
-      (c-ink, 1.2203, 1.3513),
-      (c-cyan, 1.1548, 1.2985),
-      (c-red, 1.0923, 1.2160),
-    )
-    for (col, ya, yb) in lines {
-      draw.line(P(b-px(xa), b-py(ya)), P(b-px(xb), b-py(yb)), stroke: stroke(paint: col, thickness: 1.5pt))
-    }
-  }
-  // --- 实验点 ---
-  for (x, v) in b-black-pts { square(b-px(x), b-py(v), c-ink) }
-  for (x, v) in b-cyan-pts  { square(b-px(x), b-py(v), c-cyan) }
-  for (x, v) in b-red-pts { square(b-px(x), b-py(v), c-red) }
-  // --- 坐标轴 ---
-  // x: 0..0.65，每 0.05 一条刻度，0.1 为主刻度
-  let b-xt = ((0.00, true), (0.05, false), (0.10, true), (0.15, false), (0.20, true), (0.25, false),
-    (0.30, true), (0.35, false), (0.40, true), (0.45, false), (0.50, true), (0.55, false),
-    (0.60, true), (0.65, false))
-  // y: 1.10..1.35，每 0.025 一条刻度，0.05 为主刻度
-  let b-yt = ((1.10, true), (1.125, false), (1.15, true), (1.175, false), (1.20, true),
-    (1.225, false), (1.25, true), (1.275, false), (1.30, true), (1.325, false), (1.35, true))
-  axes(607, 1043, 447, b-px, b-py, b-xt, b-yt)
-  // --- 刻度数字 ---
-  let b-xlabels = ("0.0", "0.1", "0.2", "0.3", "0.4", "0.5", "0.6")
-  for k in range(0, 7) {
-    draw.content(P(b-px(k * 0.1), 466), text(size: 11pt, fill: c-ink)[#b-xlabels.at(k)], anchor: "center")
-  }
-  let b-ylabels = ("1.10", "1.15", "1.20", "1.25", "1.30", "1.35")
-  for k in range(0, 6) {
-    let v = 1.10 + k * 0.05
-    draw.content(P(596, b-py(v)), text(size: 11pt, fill: c-ink)[#b-ylabels.at(k)], anchor: "east")
-  }
-  // --- 轴标题 ---
-  draw.content(P(574, 271), rotate(-90deg, text(size: 15pt, fill: c-ink)[$q$]), anchor: "center")
-  draw.content(P(803, 497), text(size: 13pt, fill: c-ink)[$w_1^I$], anchor: "center")
-  // --- 图例（右下）---
-  legend-at(
-    ((c-ink, [T=283.15 K]), (c-cyan, [T=293.15 K]), (c-red, [T=303.15 K])),
-    902, 919, (370.5, 393.5, 416.5),
-  )
+  // 白色底板：固定画布为当前图范围 (0,718)~(1056,1159)
+  draw.rect(P(0, 718), P(1056, 1159), fill: white, stroke: none)
 
   // ===================================================================
   // 子图 (c) 三种吸附剂的等温线对比
@@ -247,39 +166,4 @@
     366, 389, (965, 991.5, 1018),
   )
 
-  // ===================================================================
-  // 子图标识 (a) / (b)
-  // ===================================================================
-  panel-letter(30, 29, [a])
-  panel-letter(559, 29, [b])
-
-  // ===================================================================
-  // 图注（英文原文，逐行重现；首行“Figure 3.28:”加粗）
-  // ===================================================================
-  {
-    let cap = 12.2pt
-    let lx = 15
-    draw.content(
-      P(lx, 558),
-      text(size: cap, fill: c-ink, font: "Arial")[
-        #text(weight: "bold")[Figure 3.28:] (a) Adsorption isotherms of the binary system n-octane – 2,2,4-trimethylpentane on
-      ],
-      anchor: "west",
-    )
-    draw.content(
-      P(lx, 590),
-      text(size: cap, fill: c-ink, font: "Arial")[activated carbon and (b) degree of swelling at different temperatures, where the experiments are],
-      anchor: "west",
-    )
-    draw.content(
-      P(lx, 622),
-      text(size: cap, fill: c-ink, font: "Arial")[represented by symbols and the calculation results by lines. The lines were calculated by the],
-      anchor: "west",
-    )
-    draw.content(
-      P(lx, 657),
-      text(size: cap, fill: c-ink, font: "Arial")[adsorption model. The mass fraction of activated carbon was always 0.4 [83].],
-      anchor: "west",
-    )
-  }
 })

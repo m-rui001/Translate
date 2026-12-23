@@ -58,10 +58,10 @@
 }
 
 // 文字样式
-#let t-sm(body) = text(size: 7.2pt, fill: c-ink, body)
-#let t-md(body) = text(size: 8.2pt, fill: c-ink, body)
-#let t-lg(body) = text(size: 9.7pt, fill: c-ink, body)
-#let t-title(body) = text(size: 8.2pt, fill: c-ink, body)
+#let t-sm(body) = text(size: 6.8pt, fill: c-ink, body)
+#let t-md(body) = text(size: 7.6pt, fill: c-ink, body)
+#let t-lg(body) = text(size: 8.4pt, fill: c-ink, body)
+#let t-title(body) = text(size: 7.8pt, fill: c-ink, body)
 
 #canvas({
   // 白底铺满整页（固定画布边界）
@@ -138,7 +138,7 @@
   lines-at(263, 398, 23, (t-sm("- 其它模型(分析方法)"), t-lg("可用")))
   lines-at(701, 393, 21, (t-sm("模型  描述"), t-md("Sreal 中的动力学"), t-md("关于Io、Uo?")))
   lines-at(705, 1021, 22, (
-    text(size: 8.0pt, fill: c-ink, style: "italic", "Modelreal"),
+    text(size: 7.6pt, fill: c-ink, style: "italic", "Modelreal"),
     t-md("描述动力学"),
     t-md("在Sreal，关于"),
     t-sm(text(style: "italic", "Ireal，ureal") + " ?"),
@@ -216,7 +216,7 @@
   lines-at(700, 632, 22, (
     t-md("调整模型以计入"),
     t-sm("以获得额外影响"),
-    text(size: 8.6pt, fill: c-ink, style: "italic", "Model" + box(baseline: -2pt)[real] + " = f(I" + box(baseline: -2pt)[real] + ", u" + box(baseline: -2pt)[real] + ", P" + box(baseline: -2pt)[real] + ")"),
+    text(size: 7.8pt, fill: c-ink, style: "italic", "Model" + box(baseline: -2pt)[real] + " = f(I" + box(baseline: -2pt)[real] + ", u" + box(baseline: -2pt)[real] + ", P" + box(baseline: -2pt)[real] + ")"),
   ))
   lines-at(616, 741, 21, (t-md("代数数学"), t-sm("表达方式"), t-md("到 kineticdata")))
   lines-at(800, 741, 21, (t-md("集成"), t-sm("已更新的套餐"), t-sm(text(style: "italic", "Ireal，ureal"))))

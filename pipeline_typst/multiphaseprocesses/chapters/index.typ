@@ -1,5 +1,6 @@
 #import "../template.typ": *
 #ch-title[索引]
+#align(right)[#text(size: 8.5pt)[注：索引页码为原书页码。]]
 #text(size: 8.5pt)[
 #set par(leading: 0.55em, first-line-indent: 0em, justify: false)
 #columns(2)[

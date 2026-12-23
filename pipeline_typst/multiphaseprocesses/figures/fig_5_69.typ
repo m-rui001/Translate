@@ -18,11 +18,11 @@
 #let u = 18 / 970
 #let px-w = 970
 #let px-h = 1436
-#set page(width: 18cm, height: 1436 * u * 1cm, margin: 0pt)
+#set page(width: 18cm, height: 507 * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, if y < 929 { -(10000 + 929 - y) * u } else { -(y - 929) * u })
 
 // ---------------------------------------------------------------------
 // 基础工具

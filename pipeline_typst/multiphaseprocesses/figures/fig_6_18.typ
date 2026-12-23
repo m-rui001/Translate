@@ -14,11 +14,11 @@
 
 // 画布：原图 696×1198，宽 15 cm
 #let u = 15 / 696
-#set page(width: 15cm, height: 1198 * u * 1cm, margin: 0pt)
+#set page(width: 15cm, height: 544 * u * 1cm, margin: 0pt)
 #set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
 
 // 像素坐标 → 画布坐标
-#let P(x, y) = (x * u, -y * u)
+#let P(x, y) = (x * u, if y < 654 { -(10000 + 654 - y) * u } else { -(y - 654) * u })
 
 // 调色板
 #let c-ink  = rgb("#1F1F1F") // 坐标轴、菱形点、误差棒、文字
