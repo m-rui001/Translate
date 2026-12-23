@@ -420,7 +420,7 @@
       "海冰",
       "目标检测"
     ],
-    "pages": 216,
+    "pages": 228,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -516,7 +516,7 @@
       "全基因组关联分析",
       "疾病遗传学"
     ],
-    "pages": 299,
+    "pages": 292,
     "cjk_chars": 175704,
     "word_count": 190188,
     "format": "A4 PDF",
@@ -912,7 +912,7 @@
       "热物性",
       "工程热物理"
     ],
-    "pages": 420,
+    "pages": 417,
     "cjk_chars": 157271,
     "word_count": 179584,
     "format": "A4 PDF",
@@ -1116,7 +1116,7 @@
       "采样",
       "GPU"
     ],
-    "pages": 393,
+    "pages": 392,
     "cjk_chars": 192818,
     "word_count": 192818,
     "format": "A4 PDF",
@@ -1219,7 +1219,7 @@
       "民族志",
       "政策实施"
     ],
-    "pages": 128,
+    "pages": 129,
     "cjk_chars": 124397,
     "word_count": 144661,
     "format": "A4 PDF",
@@ -1265,7 +1265,7 @@
       "航天器控制",
       "观测器"
     ],
-    "pages": 351,
+    "pages": 346,
     "cjk_chars": 118312,
     "word_count": 137078,
     "format": "A4 PDF",
@@ -1352,7 +1352,7 @@
     "source_license": "CC BY-NC 4.0",
     "description": "预防医学的目标是保护、促进并维持健康与福祉，预防疾病、失能与死亡。兽医预防医学是兽医临床实践的重要组成部分。本书源自明尼苏达大学兽医学院的课程讲义，系统讲解兽医预防医学的核心内容：动物术语与生产术语、疫苗与免疫接种（介绍、个体动物、生产动物）、寄生虫防控、繁殖控制、幼龄动物护理、牙科学、行为学、营养学基础与草食动物、杂食及肉食动物营养、生物安全、庭院家禽/笼养鸟/鱼类/爬行动物/两栖动物、哺乳动物 I 与哺乳动物 II（有袋类）、药物管理，以及非传统宠物物种概览与常见疾病附录。全书兼顾犬猫等伴侣动物与牛、羊、猪、马、家禽等生产动物，突出临床实用性与动物福利。",
     "keywords": [],
-    "pages": 195,
+    "pages": 193,
     "cjk_chars": 163670,
     "word_count": 166850,
     "format": "A4 PDF",
@@ -1670,7 +1670,7 @@
       "会话隐涵",
       "语言学导论"
     ],
-    "pages": 236,
+    "pages": 234,
     "cjk_chars": 164421,
     "word_count": 202514,
     "format": "A4 PDF",
@@ -2125,7 +2125,7 @@
       "学习分析",
       "高等教育"
     ],
-    "pages": 272,
+    "pages": 268,
     "cjk_chars": 159074,
     "word_count": 192830,
     "format": "A4 PDF",
@@ -2264,7 +2264,7 @@
       "工具变量",
       "观察性研究"
     ],
-    "pages": 300,
+    "pages": 298,
     "cjk_chars": 272046,
     "word_count": 284492,
     "format": "A4 PDF",
@@ -2363,14 +2363,14 @@
       "能源政策",
       "国际能源"
     ],
-    "pages": 422,
+    "pages": 423,
     "cjk_chars": 399350,
     "word_count": 429102,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
-    "pdf": "out/国际能源经济学 Palgrave 手册（坟头草译）.pdf"
+    "pdf": "out/国际能源经济学手册（坟头草译）.pdf"
   },
   "intosoilscience": {
     "schema": 1,
@@ -2462,7 +2462,7 @@
       "OpenFOAM",
       "Octave"
     ],
-    "pages": 245,
+    "pages": 244,
     "cjk_chars": 83822,
     "word_count": 91740,
     "format": "A4 PDF",
@@ -2639,7 +2639,7 @@
       "植物育种",
       "多元统计"
     ],
-    "pages": 409,
+    "pages": 410,
     "cjk_chars": 188116,
     "word_count": 256050,
     "format": "A4 PDF",
@@ -2687,7 +2687,7 @@
       "第一性原理计算",
       "镁合金"
     ],
-    "pages": 218,
+    "pages": 217,
     "cjk_chars": 105336,
     "word_count": 124078,
     "format": "A4 PDF",
@@ -2802,7 +2802,7 @@
       "化学反应工程",
       "传质"
     ],
-    "pages": 293,
+    "pages": 286,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -2845,7 +2845,7 @@
       "序贯决策",
       "强化学习"
     ],
-    "pages": 442,
+    "pages": 452,
     "cjk_chars": 210758,
     "word_count": 232128,
     "format": "A4 PDF",
@@ -2903,7 +2903,7 @@
       "海冰",
       "EUROCHAMP"
     ],
-    "pages": 240,
+    "pages": 239,
     "cjk_chars": 119189,
     "word_count": 175884,
     "format": "A4 PDF",
@@ -2993,7 +2993,7 @@
       "优化算法",
       "算法分析"
     ],
-    "pages": 197,
+    "pages": 199,
     "cjk_chars": 76983,
     "word_count": 92990,
     "format": "A4 PDF",
@@ -3136,7 +3136,7 @@
       "心理测量",
       "教育研究"
     ],
-    "pages": 555,
+    "pages": 552,
     "cjk_chars": 211518,
     "word_count": 248322,
     "format": "A4 PDF",
@@ -3227,7 +3227,7 @@
       "典范相关分析",
       "聚类分析"
     ],
-    "pages": 415,
+    "pages": 407,
     "cjk_chars": 150103,
     "word_count": 158802,
     "format": "A4 PDF",
@@ -3314,7 +3314,7 @@
       "实时系统",
       "嵌入式软件"
     ],
-    "pages": 245,
+    "pages": 242,
     "cjk_chars": 168342,
     "word_count": 188625,
     "format": "A4 PDF",
@@ -3404,7 +3404,7 @@
       "安全证明",
       "TLS"
     ],
-    "pages": 779,
+    "pages": 777,
     "cjk_chars": 594223,
     "word_count": 626684,
     "format": "A4 PDF",
@@ -3502,7 +3502,7 @@
       "计算代数",
       "数据科学"
     ],
-    "pages": 151,
+    "pages": 152,
     "cjk_chars": 82028,
     "word_count": 89299,
     "format": "A4 PDF",
@@ -3538,7 +3538,7 @@
     "source_license": "CC BY-NC-SA 4.0",
     "description": "",
     "keywords": [],
-    "pages": 214,
+    "pages": 213,
     "cjk_chars": 184833,
     "word_count": 191429,
     "format": "A4 PDF",
@@ -3633,7 +3633,7 @@
       "中子星",
       "引力波"
     ],
-    "pages": 184,
+    "pages": 201,
     "cjk_chars": 107907,
     "word_count": 119263,
     "format": "A4 PDF",
@@ -3678,7 +3678,7 @@
       "曲率",
       "几何分析"
     ],
-    "pages": 109,
+    "pages": 111,
     "cjk_chars": 37043,
     "word_count": 39084,
     "format": "A4 PDF",
@@ -3939,7 +3939,7 @@
       "美拉尼西亚",
       "民族志收藏"
     ],
-    "pages": 359,
+    "pages": 357,
     "cjk_chars": 235970,
     "word_count": 281397,
     "format": "A4 PDF",
@@ -4035,7 +4035,7 @@
       "因果识别",
       "社会科学方法论"
     ],
-    "pages": 149,
+    "pages": 150,
     "cjk_chars": 140278,
     "word_count": 156821,
     "format": "A4 PDF",
@@ -4231,7 +4231,7 @@
       "韧性",
       "福祉"
     ],
-    "pages": 82,
+    "pages": 83,
     "cjk_chars": 81238,
     "word_count": 92900,
     "format": "A4 PDF",
@@ -4573,7 +4573,7 @@
       "强化学习",
       "位姿估计"
     ],
-    "pages": 169,
+    "pages": 164,
     "cjk_chars": 103013,
     "word_count": 110167,
     "format": "A4 PDF",
@@ -4809,7 +4809,7 @@
       "强化学习",
       "优化控制"
     ],
-    "pages": 288,
+    "pages": 286,
     "cjk_chars": 176513,
     "word_count": 188777,
     "format": "A4 PDF",
@@ -5101,7 +5101,7 @@
       "水文前兆",
       "岩石渗透率"
     ],
-    "pages": 331,
+    "pages": 332,
     "cjk_chars": 126798,
     "word_count": 145817,
     "format": "A4 PDF",
@@ -5332,7 +5332,7 @@
       "海洋环境管理",
       "国际海洋法规"
     ],
-    "pages": 342,
+    "pages": 339,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -5417,14 +5417,14 @@
       "电解质溶液",
       "原电池"
     ],
-    "pages": 321,
+    "pages": 320,
     "cjk_chars": 232821,
     "word_count": 252594,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/化学热力学（坟头草译）.pdf"
+    "pdf": "out/热力学与化学（第二版）（坟头草译）.pdf"
   },
   "molecularbeams": {
     "schema": 1,
@@ -5598,7 +5598,7 @@
       "非线性声学",
       "开放获取教材"
     ],
-    "pages": 639,
+    "pages": 644,
     "cjk_chars": 420000,
     "word_count": 450000,
     "format": "A4 PDF",
@@ -5697,7 +5697,7 @@
       "健康差异",
       "纵向研究"
     ],
-    "pages": 444,
+    "pages": 442,
     "cjk_chars": 361768,
     "word_count": 479696,
     "format": "A4 PDF",
@@ -5881,7 +5881,7 @@
       "噪声耦合",
       "趋肤效应"
     ],
-    "pages": 254,
+    "pages": 253,
     "cjk_chars": 94807,
     "word_count": 122000,
     "format": "A4 PDF",
@@ -5969,7 +5969,7 @@
       "生成语法",
       "句法—语义接口"
     ],
-    "pages": 153,
+    "pages": 152,
     "cjk_chars": 78648,
     "word_count": 99954,
     "format": "A4 PDF",
@@ -6019,7 +6019,7 @@
       "社会剧",
       "角色理论"
     ],
-    "pages": 246,
+    "pages": 245,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -6249,7 +6249,7 @@
       "心理健康",
       "文化差异"
     ],
-    "pages": 274,
+    "pages": 272,
     "cjk_chars": 257319,
     "word_count": 314620,
     "format": "A4 PDF",
@@ -6347,7 +6347,7 @@
       "不完全因子分解",
       "近似逆预条件子"
     ],
-    "pages": 151,
+    "pages": 152,
     "cjk_chars": 85617,
     "word_count": 97566,
     "format": "A4 PDF",
@@ -6671,7 +6671,7 @@
       "细胞周期",
       "生物学教材"
     ],
-    "pages": 402,
+    "pages": 401,
     "cjk_chars": 239827,
     "word_count": 266764,
     "format": "A4 PDF",
@@ -6814,7 +6814,7 @@
       "时间序列分析",
       "网络分析"
     ],
-    "pages": 199,
+    "pages": 198,
     "cjk_chars": 163387,
     "word_count": 185645,
     "format": "A4 PDF",
@@ -6960,7 +6960,7 @@
       "粒子物理",
       "理论物理"
     ],
-    "pages": 193,
+    "pages": 200,
     "cjk_chars": 169958,
     "word_count": 178179,
     "format": "A4 PDF",
@@ -7053,7 +7053,7 @@
       "应变监测",
       "数据缩减"
     ],
-    "pages": 173,
+    "pages": 175,
     "cjk_chars": 113936,
     "word_count": 141517,
     "format": "A4 PDF",
@@ -7515,7 +7515,7 @@
       "逆向工程",
       "心智"
     ],
-    "pages": 442,
+    "pages": 440,
     "cjk_chars": 398551,
     "word_count": 434201,
     "format": "A4 PDF",
@@ -7561,7 +7561,7 @@
       "传播理论",
       "媒介产品"
     ],
-    "pages": 119,
+    "pages": 117,
     "cjk_chars": 134901,
     "word_count": 142740,
     "format": "A4 PDF",
@@ -7609,7 +7609,7 @@
       "心理健康",
       "运动损伤康复"
     ],
-    "pages": 297,
+    "pages": 301,
     "cjk_chars": 323823,
     "word_count": 552281,
     "format": "A4 PDF",
@@ -7702,7 +7702,7 @@
       "噪声影响",
       "动物行为"
     ],
-    "pages": 443,
+    "pages": 448,
     "cjk_chars": 292308,
     "word_count": 336451,
     "format": "A4 PDF",
@@ -8352,7 +8352,7 @@
       "冲击波",
       "声传播"
     ],
-    "pages": 231,
+    "pages": 232,
     "cjk_chars": 114901,
     "word_count": 127391,
     "format": "A4 PDF",
@@ -8398,7 +8398,7 @@
       "深度学习",
       "生成对抗网络"
     ],
-    "pages": 190,
+    "pages": 191,
     "cjk_chars": 101110,
     "word_count": 110910,
     "format": "A4 PDF",
@@ -8543,7 +8543,7 @@
       "流行音乐产业",
       "电子声学音乐"
     ],
-    "pages": 245,
+    "pages": 244,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -8680,7 +8680,7 @@
       "学业成就",
       "社会凝聚力"
     ],
-    "pages": 340,
+    "pages": 339,
     "cjk_chars": 333624,
     "word_count": 412061,
     "format": "A4 PDF",
@@ -8830,7 +8830,7 @@
       "主动系统",
       "3D 伺服压力机"
     ],
-    "pages": 316,
+    "pages": 315,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -8920,7 +8920,7 @@
       "密度估计",
       "机器学习"
     ],
-    "pages": 630,
+    "pages": 622,
     "cjk_chars": 345072,
     "word_count": 386572,
     "format": "A4 PDF",
