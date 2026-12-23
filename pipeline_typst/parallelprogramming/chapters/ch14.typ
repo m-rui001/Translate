@@ -22,9 +22,9 @@ int MPI_T_finalize();
 
 详细程度级别是整数参数：
 
-```text
-MPI_T_VERBOSITY_{USER,TUNER,MPIDEV}_{BASIC,DETAIL,ALL}
-```
+#block(width: 100%, inset: 8pt, fill: luma(248), stroke: 0.5pt + luma(220), radius: 2pt, align(center)[
+  $"MPI_T_VERBOSITY"_("USER, TUNER, MPIDEV")_("BASIC, DETAIL, ALL")$
+])
 
 == 控制变量
 

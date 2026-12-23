@@ -936,11 +936,11 @@ head(ind, 3)
 - 默认情况下，我们把空间看作是平坦的——但实际上它可能有山丘和峡谷，使得地形中两点之间的距离不仅取决于它们的 $x$ 和 $y$ 位置，还取决于两者之间沿 $z$ 方向的上下起伏。我们可以把 $z$ 想象成“海拔高度”。你可以通过 #raw("propagate"); 的 #raw("x"); 参数来指定这样的地形。
 
 
-从数学上讲，我们可以说，不再是简单的默认情形（一个平坦的矩形或图像，其上定义欧氏度量），而是在一个具有特殊形状和特殊度量的黎曼流形上进行 Voronoi 分割。让我们用 $x$ 和 $y$ 表示图像的列坐标和行坐标，用 $z$ 表示海拔高度。对于由坐标 $( x \, y \, z )$ 和 $( x + upright("d") x \, y + upright("d") y \, z + upright("d") z )$ 定义的两个相邻点，它们之间的距离 $upright("d") s$ 就不再由 2D 图像上通常的欧氏度量给出，
+从数学上讲，我们可以说，不再是简单的默认情形（一个平坦的矩形或图像，其上定义欧氏度量），而是在一个具有特殊形状和特殊度量的黎曼流形上进行 Voronoi 分割。让我们用 $x$ 和 $y$ 表示图像的列坐标和行坐标，用 $z$ 表示海拔高度。对于由坐标 $( x \, y \, z )$ 和 $( x + dif x \, y + dif y \, z + dif z )$ 定义的两个相邻点，它们之间的距离 $dif s$ 就不再由 2D 图像上通常的欧氏度量给出，
 
 
 #align(center)[#grid(columns: (1fr, auto), align: horizon, column-gutter: 6pt, $
-upright("d") s^2 = upright("d") x^2 + upright("d") y^2
+dif s^2 = dif x^2 + dif y^2
 $, text(size: 9pt)[(11.3)])]
 
 
@@ -949,7 +949,7 @@ $, text(size: 9pt)[(11.3)])]
 
 
 #align(center)[#grid(columns: (1fr, auto), align: horizon, column-gutter: 6pt, $
-upright("d") s^2 = frac(2, lambda + 1) [lambda (upright("d") x^2 + upright("d") y^2) + upright("d") z^2] \,
+dif s^2 = frac(2, lambda + 1) [lambda (dif x^2 + dif y^2) + dif z^2] \,
 $, text(size: 9pt)[(11.4)])]
 
 
@@ -958,16 +958,16 @@ $, text(size: 9pt)[(11.4)])]
 
 
 #align(center)[#grid(columns: (1fr, auto), align: horizon, column-gutter: 6pt, $
-lambda = 1 : & quad upright("d") s^2 = upright("d") x^2 + upright("d") y^2 + upright("d") z^2\
+lambda = 1 : & quad dif s^2 = dif x^2 + dif y^2 + dif z^2\
 
-lambda = 0 : & quad upright("d") s^2 = 2 thin upright("d") z^2\
+lambda = 0 : & quad dif s^2 = 2 thin dif z^2\
 
-lambda arrow.r oo : & quad upright("d") s^2 = 2 (upright("d") x^2 + upright("d") y^2)\
+lambda arrow.r oo : & quad dif s^2 = 2 (dif x^2 + dif y^2)\
 $, text(size: 9pt)[(11.5)])]
 
 
 
-当 $lambda = 1$ 时，该度量退化为各向同性的欧氏度量，也就是说，沿 $z$ 方向的移动与沿 $x$ 或 $y$ 方向的移动同样“昂贵”或“遥远”。在 $lambda = 0$ 的极端情形下，只有沿 $z$ 方向的移动才起作用，而横向移动（沿 $x$ 或 $y$ 方向）对距离没有贡献。在另一个极端情形 $lambda arrow.r oo$ 中，只有横向移动起作用，而沿 $z$ 方向的移动则是“免费”的。相距较远的点之间的距离，可以通过沿它们之间最短路径对 $upright("d") s$ 求和得到。参数 $lambda$ 为横向移动（沿 $x$ 和 $y$ 轴）与纵向移动之间的相对权重提供了一个方便的控制手段。直观地说，如果你把自己想象成这样一片地形中的徒步者，通过选择 $lambda$，你可以指定自己愿意为翻越一座山而爬上爬下多少，还是宁愿绕着它走。在本节开头调用 #raw("propagate"); 时使用 #raw("lambda = 100");，这个值实际上相当于无穷大，因此我们处于式 11.5 的第三种边界情形。
+当 $lambda = 1$ 时，该度量退化为各向同性的欧氏度量，也就是说，沿 $z$ 方向的移动与沿 $x$ 或 $y$ 方向的移动同样“昂贵”或“遥远”。在 $lambda = 0$ 的极端情形下，只有沿 $z$ 方向的移动才起作用，而横向移动（沿 $x$ 或 $y$ 方向）对距离没有贡献。在另一个极端情形 $lambda arrow.r oo$ 中，只有横向移动起作用，而沿 $z$ 方向的移动则是“免费”的。相距较远的点之间的距离，可以通过沿它们之间最短路径对 $dif s$ 求和得到。参数 $lambda$ 为横向移动（沿 $x$ 和 $y$ 轴）与纵向移动之间的相对权重提供了一个方便的控制手段。直观地说，如果你把自己想象成这样一片地形中的徒步者，通过选择 $lambda$，你可以指定自己愿意为翻越一座山而爬上爬下多少，还是宁愿绕着它走。在本节开头调用 #raw("propagate"); 时使用 #raw("lambda = 100");，这个值实际上相当于无穷大，因此我们处于式 11.5 的第三种边界情形。
 
 
 就细胞分割而言，这些思想由 Thouis Jones 等人提出#raw("( Jones et al. 2005 ; Carpenter et al. 2006 )");，他们还编写了 #raw("propagate"); 所使用的高效算法。

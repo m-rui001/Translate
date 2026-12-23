@@ -29,7 +29,7 @@
   let stages = (
     (108deg, [1　界定定义]),
     (158deg, [2　审核与梳理]),
-    (210deg, [3　优先行动]),
+    (200deg, [3　优先行动]),
     (258deg, [4　衡量影响]),
   )
   for (a, t) in stages {
@@ -158,32 +158,31 @@
   // 虚线箭头：应用→1，应用→4
   line((1.0, 2.75), (1.0, 2.0), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
     mark: (end: ">", fill: dark))
-  line((1.95, 3.22), (2.2, 3.22), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
+  line((1.95, 3.0), (2.2, 3.0), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
     mark: (end: ">", fill: dark))
   // 阶段间虚线箭头
-  line((4.15, 2.85), (5.1, 2.55), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
+  line((4.15, 2.7), (5.1, 1.6), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
     mark: (end: ">", fill: dark))
-  line((6.08, 1.5), (5.95, 1.05), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
+  line((5.95, 1.05), (5.15, 0.8), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
     mark: (end: ">", fill: dark))
-  line((5.1, 0.55), (4.85, 0.35), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
+  line((3.65, 0.38), (2.0, 1.02), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
     mark: (end: ">", fill: dark))
-  line((3.65, 0.38), (2.6, 0.55), stroke: (paint: dark, thickness: 1pt, dash: "dotted"),
-    mark: (end: ">", fill: dark))
+
   // 5 评估发出实线箭头
   line((4.1, 1.05), (4.1, 1.05), stroke: none)
-  line((3.65, 1.38), (2.6, 1.38), stroke: (paint: dark, thickness: 1.2pt),
+  line((2.35, 1.38), (1.95, 1.38), stroke: (paint: dark, thickness: 1.2pt),
     mark: (end: ">", fill: dark))
-  line((4.2, 1.2), (5.1, 1.4), stroke: (paint: dark, thickness: 1.2pt),
+  line((4.1, 1.38), (5.1, 1.55), stroke: (paint: dark, thickness: 1.2pt),
     mark: (end: ">", fill: dark))
   line((3.85, 1.8), (3.85, 2.1), stroke: (paint: dark, thickness: 1.2pt),
     mark: (end: ">", fill: dark))
   line((3.85, 0.95), (3.85, 0.8), stroke: (paint: dark, thickness: 1.2pt),
     mark: (end: ">", fill: dark))
-  line((1.8, 1.4), (2.35, 1.6), stroke: (paint: luma(120), thickness: 1.1pt),
+  line((1.95, 1.45), (2.35, 1.6), stroke: (paint: luma(120), thickness: 1.1pt),
     mark: (end: ">", fill: luma(120)))
   // 图例
   rect((5.1, 3.15), (8.15, 3.95), radius: 0.12, fill: light, stroke: none)
-  content((5.25, 3.63), text(font: ("Noto Sans SC", "Times New Roman"), size: 8pt,
+  content((5.25, 3.63), anchor: "west", text(font: ("Noto Sans SC", "Times New Roman"), size: 8pt,
     weight: "bold", fill: dark)[↖ 阶段 1–5：#linebreak()MOOC 制作周期])
 })
 

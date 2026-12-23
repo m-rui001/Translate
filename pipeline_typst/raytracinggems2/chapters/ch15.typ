@@ -68,7 +68,7 @@ DXR 实例由以下结构指定。
        D3D12_GPU_VIRTUAL_ADDRESS AccelerationStructure;
     } D3D12_RAYTRACING_INSTANCE_DESC;
 ```
-影响 SBT 索引的参数:；#h(0pt, weak: true);InstanceContributionToHitGroupIndex#h(0pt, weak: true);:实例的 SBT 偏移 Ioffset。；InstanceMask:不决定调用哪条命中组,但可通过屏蔽跳过整个实例的遍历。
+影响 SBT 索引的参数:；InstanceContributionToHitGroupIndex:实例的 SBT 偏移 Ioffset。；InstanceMask:不决定调用哪条命中组,但可通过屏蔽跳过整个实例的遍历。
 
 #heading(level: 2)[TRACE RAY 参数]
 HLSL TraceRay 可在光线生成、最近命中与未命中着色器中调用。它接收加速结构、遍历配置的射线标志、实例掩码、影响 SBT 索引的参数、射线以及由最近命中\/任意命中\/未命中着色器更新的载荷。
@@ -84,7 +84,7 @@ HLSL TraceRay 可在光线生成、最近命中与未命中着色器中调用。
               RayDesc Ray,
               inout payload_t Payload);
 ```
-影响索引的参数:；#h(0pt, weak: true);InstanceInclusionMask#h(0pt, weak: true);:掩码与各实例 InstanceMask 按位与,非零才遍历该实例。；#h(0pt, weak: true);RayContributionToHitGroupIndex#h(0pt, weak: true);:射线的 SBT 偏移 Roffset。
+影响索引的参数:；InstanceInclusionMask:掩码与各实例 InstanceMask 按位与,非零才遍历该实例。；RayContributionToHitGroupIndex:射线的 SBT 偏移 Roffset。
 
 #block(width: 100%, above: 0.4em, below: 0.5em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.35em, justify: true)
@@ -93,10 +93,10 @@ HLSL TraceRay 可在光线生成、最近命中与未命中着色器中调用。
   )
 ]
 #heading(level: 3)[15.3.2　VULKAN KHR 光线追踪]
-更多文档见第 16 章、扩展规范 \[2, 3\] 与 #h(0pt, weak: true);GLSL\_EXT\_Ray\_Tracing#h(0pt, weak: true); 扩展 \[1\]。
+更多文档见第 16 章、扩展规范 \[2, 3\] 与 `GLSL_EXT_Ray_Tracing` 扩展 \[1\]。
 
 #heading(level: 2)[着色器记录与参数]
-Vulkan 把内嵌参数当作缓冲块,支持普通存储缓冲可传的多数类型(运行时大小数组除外)。着色器中通过 shaderRecordEXT 布局的缓冲类型访问内嵌参数。Vulkan 也可借 #h(0pt, weak: true);GLSL\_EXT\_buffer\_reference2#h(0pt, weak: true); 通过 SBT 传缓冲句柄:用 #h(0pt, weak: true);vkGetBufferDeviceAddress#h(0pt, weak: true); 取地址并作为 8 字节常量写入 SBT。下面最近命中着色器演示直接把几何索引与顶点缓冲引用写入 SBT,并用 #h(0pt, weak: true);GLSL\_EXT\_scalar\_block\_layout#h(0pt, weak: true); 允许缓冲中采用类 C 布局。
+Vulkan 把内嵌参数当作缓冲块,支持普通存储缓冲可传的多数类型(运行时大小数组除外)。着色器中通过 shaderRecordEXT 布局的缓冲类型访问内嵌参数。Vulkan 也可借 `GLSL_EXT_buffer_reference2` 通过 SBT 传缓冲句柄:用 vkGetBufferDeviceAddress 取地址并作为 8 字节常量写入 SBT。下面最近命中着色器演示直接把几何索引与顶点缓冲引用写入 SBT,并用 `GLSL_EXT_scalar_block_layout` 允许缓冲中采用类 C 布局。
 
 ```
   layout(buffer_reference , buffer_reference_align=8, scalar)
@@ -135,10 +135,10 @@ Vulkan 实例结构与 DXR 内存布局一致:
        uint64_t accelerationStructureReference;
     };
 ```
-影响索引的参数:；#h(0pt, weak: true);instanceShaderBindingTableRecordOffset#h(0pt, weak: true);:SBT 偏移 Ioffset。；mask:不决定调用哪条命中组,但可屏蔽跳过实例。
+影响索引的参数:；instanceShaderBindingTableRecordOffset:SBT 偏移 Ioffset。；mask:不决定调用哪条命中组,但可屏蔽跳过实例。
 
 #heading(level: 2)[TRACE RAY 参数]
-#h(0pt, weak: true);GLSL\_EXT\_ray\_tracing#h(0pt, weak: true); 的 traceRayEXT 可在光线生成、最近命中与未命中着色器调用,接收加速结构、射线标志、实例掩码、SBT 索引参数、射线及待更新载荷的索引。
+`GLSL_EXT_ray_tracing` 的 traceRayEXT 可在光线生成、最近命中与未命中着色器调用,接收加速结构、射线标志、实例掩码、SBT 索引参数、射线及待更新载荷的索引。
 
 ```
     void traceRayEXT(accelerationStructureEXT topLevel,
@@ -172,7 +172,7 @@ Vulkan 实例结构与 DXR 内存布局一致:
 OptiX \[8\] 更多文档见 OptiX 7 编程指南 \[7\] 与 SIGGRAPH OptiX 7 课程 \[10\]。
 
 #heading(level: 2)[着色器记录与参数]
-OptiX 支持在 SBT 中嵌入任意结构体,可含 CUDA 设备指针(指向缓冲)或纹理句柄。调用 #h(0pt, weak: true);optixGetSbtDataPointer#h(0pt, weak: true); 可取得指向当前记录内嵌参数的指针,返回 SBT 中着色器句柄之后部分的 void\*。
+OptiX 支持在 SBT 中嵌入任意结构体,可含 CUDA 设备指针(指向缓冲)或纹理句柄。调用 optixGetSbtDataPointer 可取得指向当前记录内嵌参数的指针,返回 SBT 中着色器句柄之后部分的 void\*。
 
 #heading(level: 2)[实例参数]
 OptiX 实例由 OptixInstance 结构指定:
@@ -222,10 +222,10 @@ optixTrace 可在光线生成、最近命中与未命中着色器调用,接收�
 示例用两种射线类型,每个几何每种类型有一个命中组(Rstride=2):第一类 Roffset=0 为主射线,第二类 Roffset=1 为阴影射线。主命中组的最近命中着色器通过载荷计算并返回表面法线与材质 ID;阴影命中组在载荷中标记遮挡。两组共用同一任意命中着色器,过滤 alpha 镂空纹理中透明部分的相交。每种射线类型都有未命中记录:主射线返回背景色,阴影射线标记未遮挡。命中组记录见图 15-3。此例每个实例有唯一 BLAS,因而有唯一几何集;记录按实例及 BLAS 内几何顺序写入,实例间不共享命中组,
 
 #note([主射线以 Roffset=0 追踪,阴影射线以 Roffset=1 追踪。])
-因此实例 i 的 SBT 偏移为 I\_i\_offset = I\_{i−1}\_offset + I\_{i−1}\_geom × Rstride (15.5),I\_0\_offset=0 (15.6),其中 I\_i\_geom 为实例 i 所用 BLAS 的几何数。
+因此实例 i 的 SBT 偏移为 $I_(i, "offset") = I_(i −1, "offset") + I_(i −1, "geom")  ×  "Rstride" (15.5),I_(0, "offset")=0 (15.6),$其中 $I_(i, "geom")$ 为实例 i 所用 BLAS 的几何数。
 
 #heading(level: 3)[15.4.2　以相同命中组参数实例化 BLAS]
-常见实例化用法是把同一网格(BLAS)以相同材质参数(内嵌着色器参数)放在场景多处;可让这些实例共享一条命中组记录,从而不增大 SBT。改为给每个唯一的实例化对象分配一个 SBT 偏移,同一对象的实例用相同 Ioffset。实例偏移分两步计算:先找出唯一实例化对象,构建唯一偏移列表 UI\_i\_offset = UI\_{i−1}\_offset + UI\_{i−1}\_geom × Rstride (15.7),UI\_0\_offset=0 (15.8)。每个唯一对象 i 的记录从其唯一偏移 UI\_i\_offset 开始写入,其各实例用该偏移共享记录。图 15-4 展示三个实例、两种射线类型的两只兔子共享同一偏移:I0offset=I1offset=UI0offset=0 (15.9);茶壶与 Lucy 的下一个唯一对象偏移为 I2offset=UI1offset=2。
+常见实例化用法是把同一网格(BLAS)以相同材质参数(内嵌着色器参数)放在场景多处;可让这些实例共享一条命中组记录,从而不增大 SBT。改为给每个唯一的实例化对象分配一个 SBT 偏移,同一对象的实例用相同 Ioffset。实例偏移分两步计算:先找出唯一实例化对象,构建唯一偏移列表 $"UI"_(i, "offset") = "UI"_(i −1, "offset") + "UI"_(i −1, "geom")  ×  "Rstride" (15.7),"UI"_(0, "offset")=0 (15.8)$。每个唯一对象 $i$ 的记录从其唯一偏移 $"UI"_(i, "offset")$ 开始写入，其各实例用该偏移共享记录。图 15-4 展示三个实例、两种射线类型的两只兔子共享同一偏移:I0offset=I1offset=UI0offset=0 (15.9);茶壶与 Lucy 的下一个唯一对象偏移为 I2offset=UI1offset=2。
 
 #fig([图 15-4], [15.4.3 渲染不透明几何时去掉阴影命中组], image("../figures/ch15_fig04.png", width: 11.98cm))
 #note([由使用它的场景几何着色;射线以 Rstride=2 追踪,主射线 Roffset=0,阴影射线 Roffset=1。])
@@ -240,11 +240,11 @@ optixTrace 可在光线生成、最近命中与未命中着色器调用,接收�
 #note([访问阴影命中组;所有对象参数存全局可访问缓冲,用实例、几何、图元 ID 索引。])
 
 #heading(level: 3)[15.4.5　动态更新 SBT]
-以上示例聚焦静态场景(程序开始时填充并上传一次 SBT)。但实时应用或动态场景中,每次场景变化都重分配、填充、上传整个 SBT 会耗费不必要带宽并影响性能,在场景频繁变化的游戏中尤甚。SBT 本身只是 GPU 上用作几何命中组记录查找表的缓冲,记录不必紧密排列也不必填满缓冲。可实现线性分配器,在实例进出场景时为其记录分配内存:分配大缓冲并在其中子分配,进入场景的实例请求 I\_i\_geom × Rstride 条记录
+以上示例聚焦静态场景(程序开始时填充并上传一次 SBT)。但实时应用或动态场景中,每次场景变化都重分配、填充、上传整个 SBT 会耗费不必要带宽并影响性能,在场景频繁变化的游戏中尤甚。SBT 本身只是 GPU 上用作几何命中组记录查找表的缓冲,记录不必紧密排列也不必填满缓冲。可实现线性分配器,在实例进出场景时为其记录分配内存:分配大缓冲并在其中子分配,进入场景的实例请求 $I_(i, "geom")  ×  "Rstride"$ 条记录
 
 #fig([图 15-7], [可用线性分配器管理 SBT 记录以处理动态场景,无需每次变化都重分配和重填整个 SBT。示例以两种射线类型展示用该方法更新], image("../figures/ch15_fig07.png", width: 11.98cm))
 #note([SBT 随对象进出更新:(a) 第 0 帧只有兔子和猴子,部分填充记录缓冲;(b) 第 1 帧茶壶与 Lucy 进入,占用末尾四条;(c) 第 2 帧猴子离开,留下未用内存。])
-分配起点即实例偏移 I\_i\_offset。每条记录仍需相同步长 HGstride,场景中可能用到的每个着色器都必须在管线创建时包含。图 15-7 展示动态场景三帧内对象进出时的更新。
+分配起点即实例偏移 $I_(i, "offset")$。每条记录仍需相同步长 HGstride,场景中可能用到的每个着色器都必须在管线创建时包含。图 15-7 展示动态场景三帧内对象进出时的更新。
 
 #heading(level: 2)[15.5　小结]
 本章给出跨 GPU 光线追踪 API 的统一 SBT 模型,并以一致方式介绍给新开发者;结合示例帮助理解 SBT 编程模型,也通过统一术语与 API 映射帮助熟悉某些 API 的开发者迁移知识。对新手,建议从 15.4.1 节基础示例开始,在自己的渲染器中实现以获取实践经验。本章未深入内存对齐、步长、记录间填充等 API 细节,网站上的交互式 SBT 构建工具 \[9\] 可用于探索:可创建 SBT、向记录添加参数、设置场景并虚拟追踪射线,观察各几何调用哪些记录。

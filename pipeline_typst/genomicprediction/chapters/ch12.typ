@@ -86,7 +86,7 @@ model_fit_Final<-model_Final %>% fit(
 
 模型在代码的 c) 部分编译;需要注意的重要事项是:(a) 现在损失函数是 `binary_crossentropy`,它适用于二分类响应变量;(b) 指定的优化器是 Adam 优化器 `optimizer_adam()`,它并非二分类数据专用;(c) 用于评估预测性能的指标是准确率,它度量正确分类案例的比例。在 d) 部分,使用标志(a 部分)中指定的 epoch 数、批量大小和验证集比例拟合模型。本例中,拟合过程使用早停方法完成。
 
-然后,上述名为 “Code\_Tuning\_With\_Flags\_Bin.R” 的代码在附录 1 给出的代码中被调用。附录 1 中给出的代码使用 tfruns 库(Allaire 2018)及 `tuning_run()` 函数执行网格搜索。实施的网格搜索如下所示:
+然后,上述名为 #raw("Code_Tuning_With_Flags_Bin.R") 的代码在附录 1 给出的代码中被调用。附录 1 中给出的代码使用 tfruns 库(Allaire 2018)及 `tuning_run()` 函数执行网格搜索。实施的网格搜索如下所示:
 
 ```
 runs.sp<-tuning_run("Code_Tuning_With_Flags_Bin_4HL.R",runs_dir = '_tuningE1',
@@ -107,12 +107,12 @@ table(columns: (1.16fr, 0.95fr, 0.74fr, 0.95fr, 0.84fr, 1.05fr, 1.37fr, 1.37fr),
   inset: 3pt,
   fill: (x, y) => if y < 1 { luma(238) } else { none },
   table.header(
-    table.cell(align: left + horizon)[#text(weight: "bold")[learn\_val]],
+    table.cell(align: left + horizon)[#text(weight: "bold")[#raw("learn_val")]],
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PCCC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PCCC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PCCC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[Kappa]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_Kappa]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[Kappa]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[灵敏度]],
     table.cell(align: center + horizon)[#text(weight: "bold")[特异度]]
   ),
@@ -392,12 +392,12 @@ table(columns: (1.16fr, 0.95fr, 0.74fr, 0.95fr, 0.74fr, 1.05fr, 1.37fr, 1.37fr),
   inset: 3pt,
   fill: (x, y) => if y < 1 { luma(238) } else { none },
   table.header(
-    table.cell(align: left + horizon)[#text(weight: "bold")[learn\_val]],
+    table.cell(align: left + horizon)[#text(weight: "bold")[#raw("learn_val")]],
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PCCC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PCCC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PCCC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[Kappa]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_Kappa]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[Kappa]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[灵敏度]],
     table.cell(align: center + horizon)[#text(weight: "bold")[特异度]]
   ),
@@ -654,9 +654,9 @@ table(columns: (2.20fr, 1.37fr, 0.74fr, 0.95fr, 0.84fr, 0.84fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
   table.cell(align: left + horizon)[0.005],
   table.cell(align: left + horizon)[Batan2012],
@@ -856,11 +856,11 @@ table(columns: (1.37fr, 0.74fr, 0.95fr, 1.26fr, 0.84fr, 1.05fr, 1.05fr, 0.95fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[Pearson]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_Pearson]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[Pearson]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]]
   ),
   table.cell(align: left + horizon)[EBU],
   table.cell(align: left + horizon)[产量],
@@ -975,7 +975,8 @@ yhat3 <- base_model %>%
 #c) Compiling the multi-trait model
 model <- keras_model(input,list(response_1=yhat1,response_2=yhat2,response_3=yhat3)) %>%
  compile(optimizer =optimizer_adam(lr=FLAGS$learning_rate),
- loss=list(response_1="binary_crossentropy",response_2="binary_crossentropy",response_3= "binary_crossentropy"),
+ loss=list(response_1="binary_crossentropy",response_2="binary_crossentropy",
+  response_3= "binary_crossentropy"),
  metrics=list(response_1="accuracy",response_2="accuracy",response_3="accuracy"),
  loss_weights=list(response_1=1,response_2=1,response_3=1)) ###1,3.2,0.024
 print_dot_callback <- callback_lambda(
@@ -1049,9 +1050,9 @@ table(columns: (0.84fr, 0.95fr, 0.74fr, 0.95fr, 0.74fr, 1.05fr, 1.37fr, 1.37fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PCCC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PCCC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PCCC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[Kappa]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_Kappa]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[Kappa]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[灵敏度]],
     table.cell(align: center + horizon)[#text(weight: "bold")[特异度]]
   ),
@@ -1191,7 +1192,8 @@ yhat3 <- base_model %>%
  layer_dense(units= 4, activation="softmax",name="response_3")
 #c) Compiling the multi-trait ordinal DNN model
 model <- keras_model(input,list(response_1=yhat1,response_2=yhat2,response_3=yhat3)) %>%compile(optimizer =optimizer_adam(lr=FLAGS$learning_rate),
-loss=list(response_1="categorical_crossentropy",response_2="categorical_crossentropy", response_3="categorical_crossentropy"),
+loss=list(response_1="categorical_crossentropy",response_2="categorical_crossentropy",
+  response_3="categorical_crossentropy"),
 metrics=list(response_1="accuracy",response_2="accuracy",response_3="accuracy"),
 loss_weights=list(response_1=1,response_2=1,response_3=1))
 print_dot_callback <- callback_lambda(
@@ -1264,9 +1266,9 @@ table(columns: (0.74fr, 0.95fr, 0.74fr, 0.95fr, 0.74fr, 1.05fr, 1.37fr, 1.37fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PCCC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PCCC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PCCC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[Kappa]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_Kappa]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[Kappa]]],
     table.cell(align: left + horizon)[#text(weight: "bold")[灵敏度]],
     table.cell(align: center + horizon)[#text(weight: "bold")[特异度]]
   ),
@@ -1451,9 +1453,9 @@ table(columns: (0.74fr, 1.37fr, 0.84fr, 1.05fr, 0.95fr, 0.84fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]]
   ),
   table.cell(align: left + horizon)[y1],
   table.cell(align: left + horizon)[Batan2012],
@@ -1535,7 +1537,10 @@ yhat4 <- base_model %>%
 #c) Compiling the multi-trait mixed DNN model
 Model=keras_model(input,list(response_1=yhat1,response_2=yhat2,response_3=yhat3,response_4=yhat4)) %>%
  compile(optimizer =optimizer_adam(lr=FLAGS$learning_rate),
-loss=list(response_1="categorical_crossentropy",response_2="mse",response_3="mse",response_4="binary_crossentropy"), metrics=list(response_1="accuracy",response_2="mse",response_3="mse",response_4="accuracy"), loss_weights=list(response_1=1,response_2=1,response_3=1,response_4=1))
+loss=list(response_1="categorical_crossentropy",response_2="mse",response_3="mse",
+  response_4="binary_crossentropy"), metrics=list(response_1="accuracy",
+  response_2="mse",response_3="mse",response_4="accuracy"),
+  loss_weights=list(response_1=1,response_2=1,response_3=1,response_4=1))
 print_dot_callback <- callback_lambda(
  on_epoch_end = function(epoch, logs) {
  if (epoch %% 20 == 0) cat("\n")
@@ -1544,10 +1549,13 @@ print_dot_callback <- callback_lambda(
 early_stop <- callback_early_stopping(monitor = c("val_loss"),mode='min', patience =50)
 # d) Fitting multi-trait mixed DNN model
 model_fit <- model %>%
-fit(x=X_trII,y=list(response_1=y_trII[,1],response_2=y_trII[,2],response_3=y_trII[,3],response_4=y_trII[,4]), epochs=FLAGS$Epoch1, batch_size =FLAGS$batchsize1, validation_split=FLAGS$val_split,verbose=0, callbacks =list(early_stop,print_dot_callback))
+fit(x=X_trII,
+ y=list(response_1=y_trII[,1],response_2=y_trII[,2],response_3=y_trII[,3],response_4=y_trII[,4]),
+ epochs=FLAGS$Epoch1, batch_size =FLAGS$batchsize1, validation_split=FLAGS$val_split,
+ verbose=0, callbacks =list(early_stop,print_dot_callback))
 ```
 
-多性状混合结局 DNN 模型的默认标志在 a) 部分。构建多性状混合结局 DNN 模型(b 部分)的过程仅在输出指定上不同。因为现在为每个响应变量指定了激活函数:第一个响应变量是三类别的有序输出,因此指定三个神经元和 softmax 激活函数。第二个响应变量是计数,因此指定一个 unit(神经元)和指数激活函数。第三个响应变量是连续,因此只指定一个神经元和线性激活函数(默认激活函数)。最后,最后一个响应变量是二分类,因此只指定一个神经元和 sigmoid 激活函数。关于编译过程(c 部分),由于具有多变量混合结局,我们必须指定混合损失函数。因此,本例中的混合损失函数由四种损失组成:“categorical\_crossentropy”、“mse”、“mse” 和 “binary\_crossentropy”,它们分别适用于有序、计数、连续和二分类响应变量的混合结局。需要相同类型的混合来指定评估预测准确性的指标,以保证它们与响应变量一致。因此,本例中指标规范包含:“accuracy”、“mse”、“mse” 和 “accuracy”。第一个指标用于有序响应变量,第二个用于计数输出,第三个用于连续结局,最后一个用于二分类结局。拟合过程(d 部分)与之前输出只有一种尺度的多变量深度学习模型的拟合过程完全相同。
+多性状混合结局 DNN 模型的默认标志在 a) 部分。构建多性状混合结局 DNN 模型(b 部分)的过程仅在输出指定上不同。因为现在为每个响应变量指定了激活函数:第一个响应变量是三类别的有序输出,因此指定三个神经元和 softmax 激活函数。第二个响应变量是计数,因此指定一个 unit(神经元)和指数激活函数。第三个响应变量是连续,因此只指定一个神经元和线性激活函数(默认激活函数)。最后,最后一个响应变量是二分类,因此只指定一个神经元和 sigmoid 激活函数。关于编译过程(c 部分),由于具有多变量混合结局,我们必须指定混合损失函数。因此,本例中的混合损失函数由四种损失组成:#raw("categorical_crossentropy")、“mse”、“mse” 和 #raw("binary_crossentropy"),它们分别适用于有序、计数、连续和二分类响应变量的混合结局。需要相同类型的混合来指定评估预测准确性的指标,以保证它们与响应变量一致。因此,本例中指标规范包含:“accuracy”、“mse”、“mse” 和 “accuracy”。第一个指标用于有序响应变量,第二个用于计数输出,第三个用于连续结局,最后一个用于二分类结局。拟合过程(d 部分)与之前输出只有一种尺度的多变量深度学习模型的拟合过程完全相同。
 
 上述用于训练多变量混合结局的标志(`Code_Tuning_With_Flags_MT_Mixed.R`)可用于附录 5。
 
@@ -1577,9 +1585,9 @@ table(columns: (0.84fr, 0.95fr, 0.74fr, 1.05fr, 0.74fr, 0.95fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: left + horizon)[#text(weight: "bold")[SE\_MAAPE]],
+    table.cell(align: left + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]],
     table.cell(align: left + horizon)[#text(weight: "bold")[PCCC]],
-    table.cell(align: left + horizon)[#text(weight: "bold")[SE\_PCCC]]
+    table.cell(align: left + horizon)[#text(weight: "bold")[SE#sub[PCCC]]]
   ),
   table.cell(align: left + horizon)[DTHD],
   table.cell(align: left + horizon)[Bed5IR],
@@ -1806,7 +1814,12 @@ for (e in 1:5){
  ###b) ###### Ordering in the same way all grids
  runs.sp=runs.sp[order(runs.sp$flag_units,runs.sp$flag_dropout1),]
  runs.sp$grid_length=1:nrow(runs.sp)
-Parameters=data.frame(grid_length=runs.sp$grid_length,metric_val_acc=runs.sp$metric_val_acc,flag_dropout1=runs.sp$flag_dropout1,flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,epochs_completed=runs.sp$epochs_completed,flag_learning_rate=runs.sp$flag_learning_rate, flag_activation1=runs.sp$flag_activation1)
+Parameters=data.frame(grid_length=runs.sp$grid_length,
+  metric_val_acc=runs.sp$metric_val_acc,flag_dropout1=runs.sp$flag_dropout1,
+  flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,
+  epochs_completed=runs.sp$epochs_completed,
+  flag_learning_rate=runs.sp$flag_learning_rate,
+  flag_activation1=runs.sp$flag_activation1)
  Hyperpar=rbind(Hyperpar,data.frame(Parameters))
  }
  Hyperpar %>%
@@ -2003,7 +2016,12 @@ for (e in 1:5){
  ###b) ###### Ordering in the same way all grids
  runs.sp=runs.sp[order(runs.sp$flag_units,runs.sp$flag_dropout1),]
  runs.sp$grid_length=1:nrow(runs.sp)
- Parameters=data.frame(grid_length=runs.sp$grid_length,metric_val_acc=runs.sp$metric_val_acc,flag_dropout1=runs.sp$flag_dropout1,flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,epochs_completed=runs.sp$epochs_completed,flag_learning_rate=runs.sp$flag_learning_rate, flag_activation1=runs.sp$flag_activation1)
+ Parameters=data.frame(grid_length=runs.sp$grid_length,
+  metric_val_acc=runs.sp$metric_val_acc,flag_dropout1=runs.sp$flag_dropout1,
+  flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,
+  epochs_completed=runs.sp$epochs_completed,
+  flag_learning_rate=runs.sp$flag_learning_rate,
+  flag_activation1=runs.sp$flag_activation1)
  Hyperpar=rbind(Hyperpar,data.frame(Parameters))
  }
  Hyperpar %>%
@@ -2188,7 +2206,12 @@ for (o in 1:5){
  ###b) ###### Ordering in the same way all grids
  runs.sp=runs.sp[order(runs.sp$flag_units,runs.sp$flag_Lasso_par),]
  runs.sp$grid_length=1:nrow(runs.sp)
- Parameters=data.frame(grid_length=runs.sp$grid_length,metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,epochs_completed=runs.sp$epochs_completed,flag_learning_rate=runs.sp$flag_learning_rate, flag_Lasso_par=runs.sp$flag_Lasso_par, flag_activation1=runs.sp$flag_activation1)
+ Parameters=data.frame(grid_length=runs.sp$grid_length,
+  metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,
+  flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,
+  epochs_completed=runs.sp$epochs_completed,
+  flag_learning_rate=runs.sp$flag_learning_rate,
+  flag_Lasso_par=runs.sp$flag_Lasso_par, flag_activation1=runs.sp$flag_activation1)
  Hyperpar=rbind(Hyperpar,data.frame(Parameters))
  }
  Hyperpar %>%
@@ -2604,7 +2627,8 @@ for (o in 1:5){
  # build multi-output model
  model <- keras_model(input,list(response_1=yhat1,response_2=yhat2,response_3=yhat3,response_4=yhat4)) %>%
  compile(optimizer =optimizer_adam(lr=lr_O),
- loss=list(response_1="categorical_crossentropy",response_2="mse",response_3="mse", response_4="binary_crossentropy"),
+ loss=list(response_1="categorical_crossentropy",response_2="mse",response_3="mse",
+  response_4="binary_crossentropy"),
  metrics=list(response_1="accuracy",response_2="mse", response_3="mse",response_4="accuracy"),
  loss_weights=c(response_1=1,response_2=1,response_3=1,response_4=1))
  print_dot_callback <- callback_lambda(

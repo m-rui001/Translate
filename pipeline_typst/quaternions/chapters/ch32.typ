@@ -181,7 +181,7 @@ tilde.eq bb(H)^1/{plus.minus 1}. $
 由推论 2.4.21，$bb(H)^1/{plus.minus 1} tilde.eq SO(3)$，所以 $Gamma$ 是有限旋转群；这些群已在命题 11.5.2 中分类。
 
 一般而言，我们希望对群 $Gamma$ 作共轭，从而归结到上述情形。我们可以在对 $F$ 作基扩张之后证明该引理，因此不妨设 $v$ 是复位，且 $B_v tilde.eq M_2(bb(C))$。于是
-$ B_v^times/F_v^times tilde.eq PGL_2(bb(C)) $，
+$ B_v^times/F_v^times tilde.eq PGL_2(bb(C)) ，$
 通过注入
 $ B^times/F^times arrow.r PGL_2(bb(C)) $
 我们得到 $PGL_2(bb(C))$ 的有限子群 $Gamma$。
@@ -189,7 +189,7 @@ $ B^times/F^times arrow.r PGL_2(bb(C)) $
 自然映射
 $ SL_2(bb(C)) arrow.r PGL_2(bb(C)) $
 是满射，因为我们可以用行列式的平方根重新缩放每个可逆矩阵，使其行列式为 $1$；其核为 ${plus.minus 1}$，从而得到同构
-$ PSL_2(bb(C)) tilde.eq PGL_2(bb(C)) $。
+$ PSL_2(bb(C)) tilde.eq PGL_2(bb(C)) 。$
 于是我们将 $Gamma$ 沿投影
 $ SL_2(bb(C)) arrow.r PSL_2(bb(C)) $
 提升为一个有限群（包含 $-1$）。我们有
@@ -212,9 +212,9 @@ $ chevron.l z, w chevron.r_Gamma :=
 1/\#Gamma sum_(gamma in Gamma) chevron.l gamma z, gamma w chevron.r. $
 
 选取关于 $chevron.l -, - chevron.r_Gamma$ 的一组标准正交基，并令 $T in SL_2(bb(C))$ 为相对于标准基的换基矩阵。于是
-$ chevron.l z,w chevron.r_Gamma = chevron.l T z,T w chevron.r $，
+$ chevron.l z,w chevron.r_Gamma = chevron.l T z,T w chevron.r ，$
 因此
-$ T Gamma T^(-1) subset.eq SU(2) $。
+$ T Gamma T^(-1) subset.eq SU(2) 。$
 现在由 (32.4.2) 及前一种情形即可得到结论。□
 
 
@@ -235,39 +235,39 @@ $ gamma := mat(1, 0; 0, zeta_m) $
 否则，由 $zeta_m + zeta_m^(-1) in F$，有 $[F(zeta_m):F] = 2$，其中 $zeta_m$ 是多项式
 $ T^2 - (zeta_m + zeta_m^(-1))T + 1 $
 的根。由引理 5.4.7，这意味着存在一个嵌入
-$ F(zeta_m) arrow.r B $；
+$ F(zeta_m) arrow.r B ；$
 令 $zeta$ 为 $zeta_m$ 在此嵌入下的像。若 $zeta$ 在 $P B^times$ 中的阶为 $d$，则
-$ Q(zeta_m + zeta_m^(-1), zeta_m)^d subset.eq F $；
+$ Q(zeta_m + zeta_m^(-1), zeta_m)^d subset.eq F ；$
 由于 $zeta_m n o t i n F$，当 $m$ 为奇数时必有 $d=m$，当 $m$ 为偶数时必有 $d=m/2$。令
-$ gamma = 1+zeta $。
+$ gamma = 1+zeta 。$
 则
-$ gamma^2 zeta^(-1) = 2 + zeta + zeta^(-1) in F^times $，
+$ gamma^2 zeta^(-1) = 2 + zeta + zeta^(-1) in F^times ，$
 所以 $gamma$ 在 $P B^times$ 中具有阶 $m$。
 
 
 *证明（续）.* 现在证明正向蕴含。设 $gamma in B^times$ 在 $P B^times$ 中的像具有阶 $m>2$，于是
-$ gamma^m = a in F^times $。
+$ gamma^m = a in F^times 。$
 我们在交换的 $F$-代数 $K := F[gamma]$ 中进行计算。令
-$ sigma := overline(gamma)gamma^(-1) in K^times $。
+$ sigma := overline(gamma)gamma^(-1) in K^times 。$
 那么
 $ sigma^m = overline(gamma)^m gamma^(-m)
 = overline(a)a^(-1) = 1 $ <32.5.2>
 所以 $sigma^m=1$。若 $sigma^d=1$ 且 $d mid m$，则
-$ gamma^d = sigma^d gamma^d = gamma^d in F^times $，
+$ gamma^d = sigma^d gamma^d = gamma^d in F^times ，$
 从而 $d=m$；因此 $sigma$ 在 $B^times$ 中具有阶 $m$。
 
 再次应用标准对合，得到
 $ overline(gamma) = gamma sigma = sigma gamma
 = overline(sigma)sigma gamma $ <32.5.3>
 因此 $sigma = sigma^(-1)$，从而
-$ sigma + sigma^(-1) in F $。
+$ sigma + sigma^(-1) in F 。$
 取适当的幂以使单位根相匹配，我们得到
-$ zeta_m + zeta_m^(-1) in F $。
+$ zeta_m + zeta_m^(-1) in F 。$
 
 最后，要么 $K$ 是 $B$ 中的一个二次域，此时由引理 5.4.7，$K$ 分裂 $B$；要么 $K$ 不是域，此时 $B tilde.eq M_2(F)$，于是 $F$ 已经分裂 $B$。
 
 最后证明唯一性。沿用前一段的记号，我们已经证明
-$ overline(gamma) = (1+sigma)gamma in F^times $，
+$ overline(gamma) = (1+sigma)gamma in F^times ，$
 所以 $gamma$ 与 $1+sigma$ 在 $P B^times$ 中生成同一个循环子群，其中 $sigma^m=1$。
 
 若 $K=F(sigma)$ 是一个域，则由斯科伦–诺特定理（推论 7.1.5），所有嵌入
@@ -299,7 +299,7 @@ $F$-代数 $K_m=F[gamma_m]$ 是可分的，并且在同构意义下唯一确定�
 与命题 32.5.1 相反，$P B^times$ 中阶为 $m=2$ 的循环子群有许多，其描述如下。
 
 *32.5.6.* 若 $gamma in P B^times$ 的阶为 $m=2$，则 $gamma^2=a in F^times$ 且 $gamma n o t i n F^times$。因此，要么 $a n o t i n F^(times 2)$；等价地，$K=F[gamma] tilde.eq F(sqrt(a))$ 是一个域，并且根据斯科伦–诺特定理，嵌入 $K arrow.r B$ 在 $B^times$ 中共轭意义下唯一；要么 $a in F^(times 2)$，此时经过缩放可令 $gamma^2=1$，于是 $B tilde.eq M_2(F)$，且 $gamma$ 共轭于
-$ mat(1, 0; 0, -1) $。
+$ mat(1, 0; 0, -1) 。$
 
 下面的推论表明，我们通常可以归约到偶数阶子群的情形。
 

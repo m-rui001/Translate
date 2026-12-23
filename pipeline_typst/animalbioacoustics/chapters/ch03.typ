@@ -38,7 +38,7 @@ Gannon（2014）提供了两个例子来说明潜在的不合伦理研究，并�
 
 受到保护以供蝙蝠安全栖息。偶尔的采样通过活捕（左下）和声学监测（右下）完成。除左下外所有照片均由作者拍摄（MNH野外生物学家采集蝙蝠标本，摄影：Florante A. Cruz；https://www.wikiwand.com/en/UPLB\_ Museum\_of\_Natural\_History；依据CC BY-SA 4.0许可；https://creativecommons.org/licenses/by-sa/4.0/
 
-#imgfig("3.4", [研究人员在南极洲录制虎鲸（Orcinus orca；左）和威德尔海豹（Leptonychotes weddellii；右）的照片。设备既受到保护以免被动物干扰，也不], "assets/figs/fig_3_4.png")
+#imgfig("3.4", [研究人员在南极洲录制虎鲸（Orcinus orca；左）和威德尔海豹（Leptonychotes weddellii；右）的照片。设备既受到保护以免被动物干扰，但也不会过于显眼而引起动物注意。注意右侧的研究人员与海豹保持一定距离，以免打扰它。], "assets/figs/fig_3_4.png")
 在研究变温陆生动物（如爬行动物、蛙类、蟾蜍、昆虫或其他无脊椎动物）时，记录环境温度和湿度尤为重要。在低环境温度下，变温动物活动较少，声音频率低于较高环境温度时。例如，Kissner et al. (1997) 的研究表明，变温动物（如响尾蛇 Crotalus viridis）的声音随环境温度和湿度而变化。
 
 #h2[3.3.3 动物因素]
@@ -77,7 +77,7 @@ Kaleidoscope Pro软件1（Wildlife Acoustics, Maynard, MA, USA）将叫声记录
 
 #tabblock("3.2", [加州海狮（Zalophus californianus）空气中发声声学测量示例数据表；na表示不适用。由Schwalm提供], (([速率], [单次], [均匀，2个一组], [单次], [加速，4个一组], [不规则，6个一组]), ([总时长（s）], [0.838], [5.211], [0.139], [3.477], [5.57]), ([至第二成分的间隔（s）], [na], [0.148], [na], [0.146], [0.146]), ([第一成分时长（s）], [0.838], [0.253], [0.139], [0.388], [0.165]), ([第一谐波间隔（Hz）], [453], [377], [na], [26], [400]), ([谐波], [是], [是], [否], [是], [是]), ([优势最低频率（Hz）], [491], [415], [294], [480], [427]), ([优势最高频率（Hz）], [943], [717], [720], [881], [747]), ([优势终止频率（Hz）], [755], [566], [534], [800], [667]), ([优势起始频率（Hz）], [642], [566], [640], [614], [587]), ([声音], [1], [2], [3], [4], [5]), ([日期], [2011年7月3日], [2011年7月4日], [2011年7月5日], [2011年7月9日], [2011年7月9日]),), breakable: true)
 #tabblock("3.3", [白颊长臂猿（Nomascus leucogenys）回放研究样本数据表；na 表示不适用。由 Yegge（2012）提供], (([视线外], [否], [否], [否], [否]), ([理毛], [否], [是], [否], [是]), ([移动], [跑], [na], [走], [na]), ([攀爬], [是], [否], [否], [否]), ([静止], [否], [是], [否], [是]), ([远离扬声器移动], [否], [否], [是], [否]), ([接近扬声器], [是], [否], [否], [否]), ([叫声次数], [0], [0], [2], [4]), ([同一象限内的配偶], [是], [否], [是], [是]), ([象限编号], [2], [2], [3], [4]), ([动物], [CJ], [Max], [CJ], [Max]), ([回放类型], [对照], [对照], [自身二重唱], [自身二重唱]), ([时间], [16:00], [16:00], [16:30], [16:30]), ([日期], [8月29日], [8月29日], [8月30日], [8月30日]), ([场次], [3], [3], [4], [4]),), breakable: true)
-#imgfig("3.6", [播放研究是指向一只动物或一群动物播放其叫声（或同种个体的叫声），然后记录其反应的研究。使用播放的研究已常用于哺乳动物（如松鼠、草原犬鼠、鼠兔、], "assets/figs/fig_3_6.png")
+#imgfig("3.6", [播放研究是指向一只动物或一群动物播放其叫声（或同种个体的叫声），然后记录其反应的研究。使用播放的研究已常用于哺乳动物（如松鼠、草原犬鼠、鼠兔、食肉动物和灵长类）、鸟类、爬行动物、鱼类及其他许多动物。画作《他主人的声音》由弗朗西斯·巴劳（Francis Barraud，1856–1924）创作。来源：Victor Talking Machine Company。公有领域；https://commons.wikimedia.org/wiki/File:His\_Master%27s\_Voice.jpg], "assets/figs/fig_3_6.png")
 对鱼类的回放研究已被用于确定从特定声音进行物种识别、分类不同的叫声类型、识别声音对鱼类行为的影响、研究叫声是如何编码的，以及测量与通信相关的叫声声学参数（Zelick et al. 1999）。例如，Myrberg and Riggio (1985) 研究双色雀鲷（Stegastes partitus）时发现，雄性对同种声音的回放比对其他物种的声音反应更频繁地发出声音，并且对非驻留鱼类的声音比对其最近邻居的声音更容易做出反应。将马拉维湖雄性慈鲷（Pseudotropheus zebra）声音回放给雌性慈鲷，导致它们比另一种马拉维湖慈鲷物种（Pseudotropheus emmiltos；Amorim et al. 2008）的对照雌鱼更早产卵。Simpson et al. (2011) 将不同珊瑚礁的环境声音回放给珊瑚礁鱼类，表明鱼类会接近其原生珊瑚礁的声音而非外来珊瑚礁的声音。Hawkins et al. (2014) 回放了脉冲式打桩声音的录音食肉动物和灵长类动物）、鸟类、爬行动物、鱼类以及许多其他动物。Francis Barraud (1856–1924) 的绘画《His Master’s Voice》。来源：Victor Talking Machine Company。公有领域；https://commons.wikimedia.org/wiki/File: His\_Master%27s\_Voice.jpg在海中中层水域吸引欧洲鲱（Sprattus sprattus）（图3.7）。
 
 许多鸟类通过接近投影仪甚至有时攻击扬声器来对自身或其他动物声音的回放做出反应（图3.8）。Emlen (1972) 通过改变靛蓝彩鹀（Passerina cyanea）鸣唱的组成部分并将修改后的鸣唱回放给雄性领域持有者，研究了信息如何在鸟鸣中编码。他量化了对修改后鸣唱的反应强度，从而推断出时间、结构和句法特征对个体识别和物种识别的重要性。
@@ -255,8 +255,8 @@ Hafner et al. (1997) 指出，附带辅助数据的动物录音收藏是生物�
   #set text(size: 8.6pt, fill: luma(75))
   Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license and indicate if changes were made.
 ]
-#imgfig("3.3", [野外条件往往与受控实验室环境形成鲜明对比。在美国内华达州，正在努力将蝙蝠（汤氏大耳蝠，Corynorhinus townsendii）从金矿作业中排除（左上）。录音确保在因矿物开采而摧毁隧道系统之前将动物排除。确定了缓解地点（右上），这些地点设有大门并], "assets/figs/fig_3_3.png")
-#imgfig("3.7", [黍鲱（Sprattus sprattus）鱼群对声音暴露的响应。垂直线表示每个声音序列的开始和结束。(a) 一个中等大小黍鲱鱼群的回声图，在声音开始后突然中断，几秒后重新出现为一个更密集的鱼群，位置略微更靠近海床。(b) 一个中等大小的黍鲱鱼群在声音开始时中断，], "assets/figs/fig_3_7.png")
+#imgfig("3.3", [野外条件往往与受控实验室环境形成鲜明对比。在美国内华达州，正在努力将蝙蝠（汤氏大耳蝠，Corynorhinus townsendii）从金矿作业中排除（左上）。录音确保在因矿物开采而摧毁隧道系统之前将动物排除。确定了缓解地点（右上），这些地点设有大门并受到保护，供蝙蝠安全栖息。偶尔的采样通过活体捕捉（左下）和声学监测（右下）完成。除左下照片外，所有照片均由作者拍摄（左下：MNH 野外生物学家采集蝙蝠标本，摄影 Florante A. Cruz；https://www.wikiwand.com/en/UPLB\_Museum\_of\_Natural\_History；按 CC BY-SA 4.0 许可；https://creativecommons.org/licenses/by-sa/4.0/）。], "assets/figs/fig_3_3.png")
+#imgfig("3.7", [黍鲱（Sprattus sprattus）鱼群对声音暴露的响应。垂直线表示每个声音序列的开始和结束。(a) 一个中等大小黍鲱鱼群的回声图，在声音开始后突然中断，几秒后重新出现为一个更密集的鱼群，位置略微更靠近海床。(b) 一个中等大小的黍鲱鱼群在声音开始时中断，几秒后重新出现在略微更靠近海床的位置。(c) 一个大型黍鲱鱼群在声音开始时中断，并在更深处以较低密度重新出现。(d) 一个小型黍鲱鱼群因声音暴露而密度增加。引自 Hawkins 等 2014。© Acoustical Society of America, 2014。版权所有。], "assets/figs/fig_3_7.png")
 #imgfig("3.8", [使用两种不同鸟类鸣声的回放实验示意图。录音和扬声器应匹配原始信号的频率范围和电平。由G Pavan提供], "assets/figs/fig_3_8.png")
 #imgfig("3.9", [非动物产生的声音会对水生录音产生不利影响，除非研究有一套能够区分噪声与动物发声的系统。仅仅将水听器或标记附着在海洋哺乳动物身上，就可能因水流绕过附着物体而产生流动噪声], "assets/figs/fig_3_9.png")
 #imgfig("3.10", [避免噪声伪影的系泊方案：(a) 记录仪置于海床上，(b) 记录仪通过弹力绳和降落伞状浮标悬挂于浮体下方，(c) 记录仪通过悬链线悬挂（Erbe et al. 2019）。\# Erbe], "assets/figs/fig_3_10_zh.png")

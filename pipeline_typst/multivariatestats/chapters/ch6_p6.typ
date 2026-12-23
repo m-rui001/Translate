@@ -105,7 +105,9 @@
 在最小化 $epsilon' epsilon = (X - Z' beta)'(X - Z' beta)$ 时，我们已确定 $beta$ 的最小二乘估计 $hat(beta)$、最小二乘最小值 $s^2$ 以及对应于 $beta$ 所致平方和的 $s_o^2 - s^2$ 可表达为
 #ceq($ hat(beta) = (Z Z')^(-1) Z X, quad s_o^2 - s^2 = X' Z' (Z Z')^(-1) Z X, quad s^2 = X' [I - Z' (Z Z')^(-1) Z] X, $)
 且
-#ceq($ Z' (Z Z')^(-1) Z = [Z' (Z Z')^(-1) Z]^2, quad I - Z' (Z Z')^(-1) Z = [I - Z' (Z Z')^(-1) Z]^2, quad [I - Z' (Z Z')^(-1) Z][Z' (Z Z')^(-1) Z] = O. $)
+#ceq($ Z' (Z Z')^(-1) Z &= [Z' (Z Z')^(-1) Z]^2, quad I - Z' (Z Z')^(-1) Z \
+    &= [I - Z' (Z Z')^(-1) Z]^2, quad [I - Z' (Z Z')^(-1) Z][Z' (Z Z')^(-1) Z] \
+    &= O. $)
 计算这些量：
 #ceq($ Z = mat(0, 1, -1, 2, -2; 0, -2, 1, -3, 4), quad Z Z' = mat(10, -17; -17, 30), $)
 #ceq($ |Z Z'| = 11, quad "Cof"(Z Z') = mat(30, 17; 17, 10), quad (Z Z')^(-1) = 1/11 mat(30, 17; 17, 10), $)

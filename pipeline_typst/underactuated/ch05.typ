@@ -19,7 +19,7 @@
 
 #utodo[在图中为各力添加下标。]
 
-#ufig-box([#image("figures/zmp_thrusters.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/zmp_thrusters.svg", width: 50%)], caption: [带有多个推进器的刚体飞行器模型。])
 
 设想你有一台飞行器，将它建模为重力场中的单个刚体，并在其上安装若干个力“推进器”。我们将在世界坐标系 $zws^W X^B$ 中描述刚体的位姿，由其位置 $\( x \, z \)$ 和姿态 $theta$ 参数化，并取质心位于该刚体坐标系的原点。从质心指向推进器 $i$ 的向量在世界坐标系中由 $zws^B p_W^(B_i)$ 给出，从而得到运动方程：
 
@@ -39,7 +39,7 @@
 
 遗憾的是，尽管问题已经十分困难，为了使其与腿式机器人相关，我们还需要加入更多约束。现在进一步假设，推进器只能在世界坐标系中的某些位置开启，如下图所示：
 
-#ufig-box([#image("figures/zmp_thrusters_w_regions.svg", width: 70%)], caption: none)
+#ufig-box([#image("figures/zmp_thrusters_w_regions.svg", width: 70%)], caption: [推进器仅在某些世界坐标位置才能施加推力时的情形。])
 
 即使各个区域都是凸的，这些区域的并集也不一定构成凸集。此外，这些位置通常是在世界坐标系中表示的，而不是在机器人坐标系中，例如
 
@@ -49,7 +49,7 @@
 
 在我看来，上述带有推进器的航天器问题是行走问题的一个核心组成部分。如果我们将行走机器人视为一个单一的刚体，$B$，并假设其腿部无质量，那么脚部就完全类似于可移动的推进器。如上所述，它们受到严格的约束------只有在接触地面时才能产生力，而且（通常）只能沿特定方向产生力，例如由“摩擦锥”所描述的情形（你可以推地面，但不能拉地面；对于库仑摩擦，平行于地面的力必须小于垂直于地面的力，这由摩擦系数描述，例如 $f_(i \, C_z)^(B_i) gt.eq 0 \, \| f_(i \, C_x)^(B_i) \| < mu f_(i \, C_z)^(B_i)$），其中 $C$ 是#link("multibody.html#contact")[接触坐标系]。
 
-#ufig-box([#image("figures/hovercraftLegs.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/hovercraftLegs.svg", width: 50%)], caption: [腿式机器人的足部接触力 $F_1$ 至 $F_4$ 示意图。])
 
 你能把脚／推进器放在哪些位置，取决于腿部的运动学；你能以多快的速度移动它们，则取决于腿部的完整动力学------这些约束很难处理。但刚体的实际动力学，$B$，实际上仍然只是航天器动力学，而且依然很简单！
 
@@ -59,7 +59,7 @@
 
 尽管这不是唯一重要的情形，但我们的机器人在平坦或近乎平坦的地形上行走是极为常见的。在这种情况下，即使机器人在多个位置与地面接触（例如两个脚跟和两个脚趾），质心动力学的约束也可以非常简洁地概括出来。
 
-#ufig-box([#image("figures/flat_terrain.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/flat_terrain.svg", width: 80%)], caption: [机器人在平坦地面上推地时所受的外力。])
 
 首先，在平坦地形上，$f_(i \, W_z)^(B_i)$ 表示接触点 $i$ 处力的法向分量。如果我们假设机器人只能推地面（而不能拉地面），那么这意味着
 
@@ -95,7 +95,7 @@
 
 首先，让我们回顾一下，对于刚体系统，我总是可以将许多外力的作用合成为作用于物体上的单一#emph[力旋量]（力和力矩）------这只是因为 $F_i$ 项在运动方程中是线性进入的。具体而言，任意点 $A$ 的位置 $p^A$：
 
-#ufig-box([#image("figures/zmp_derivation.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/zmp_derivation.svg", width: 50%)], caption: [将任意点 $A$ 处的多个外力合成单一力旋量 $F_"net"^A$、$tau_"net"^A$ 的示意图。])
 
 我可以将运动方程改写为
 
@@ -171,14 +171,14 @@ I dot.double(theta) = & sum_i \[ zws^B p_W^(B_i) times f_W^(B_i) \]_y = \[ zws^B
 
 ==== 5.3.2.1 ZMP“稳定性”指标
 
-#ufig-box([#image("figures/zmp_planning.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/zmp_planning.svg", width: 80%)], caption: [按所需时序指定期望 ZMP 的示意图。])
 
 我们在 DARPA Robotics Challenge 中使用的实现见 \[58\]，并已在 Drake 中提供：#link("https://drake.mit.edu/doxygen_cxx/classdrake_1_1planning_1_1_zmp_planner.html")[`ZmpPlanner`]。
 
 #ubox("例", [ZMP 规划器])[
 我编写了一个简单示例：以标称落脚点位置调用规划器，生成一条在双脚中心之间移动的简单标称 ZMP 轨迹，然后调用 `ZmpPlanner` 生成质心轨迹。
 
-#ufig-box([#image("figures/zmp_planner.svg", width: 90%)], caption: none)
+#ufig-box([#image("figures/zmp_planner.svg", width: 90%)], caption: [ZmpPlanner 生成的标称 ZMP 轨迹与质心轨迹示例。])
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/humanoids/zmp_planner.ipynb")[在 Colab 中打开笔记本]
 
@@ -263,7 +263,7 @@ I dot.double(theta) = & sum_i \[ zws^B p_W^(B_i) times f_W^(B_i) \]_y = \[ zws^B
 ]
 
 #ubox("习题 2", [理解零力矩点])[
-#ufig-box([#image("figures/exercises/foot_on_ground.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/exercises/foot_on_ground.svg", width: 50%)], caption: [平坦地面上简化腿式机器人的模型。])
 
 考虑一个抽象化的腿式机器人。假设足部（由点 HTP 围成）和长度为 $l$ 的腿均无质量。腿末端的质点 $m$ 代表机器人的身体。足部与腿通过 P 点的销关节连接。对于 (a,b,c,d) 各部分，假设 P 点销关节处没有驱动器。
 

@@ -199,7 +199,7 @@
 
 // ---------- 列表 ----------
 #let list-item(marker, body) = {
-  block(above: 0.21em, below: 0.21em, width: 100%)[
+  block(above: 0.5em, below: 0.5em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.82em)
     #grid(
       columns: (1.35em, 1fr),
@@ -259,6 +259,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Times New Roman", "Noto Sans SC"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => block(above: 0.2em, below: 0.55em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 18pt, fill: accent)

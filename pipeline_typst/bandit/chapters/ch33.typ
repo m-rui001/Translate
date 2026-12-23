@@ -90,7 +90,10 @@
 整理式 (33.5) 得到
 #eqn("(33.6)", $ sum_(i=1)^k E_(nu pi) [T_i(tau)] D(nu_i, nu_i') >= log (1/(4 delta)) $)，
 这蕴含 $E_(nu pi) [tau] > 0$。利用这一点、$c^*(nu)$ 的定义以及式 (33.6)，
-#eqn("(33.7)", $ (E_(nu pi) [tau])/c^*(nu) = E_(nu pi) [tau] sup_(alpha in cal(P)_(k-1)) inf_(nu' in cal(E)_"alt"(nu)) sum_(i=1)^k alpha_i D(nu_i, nu_i') >= E_(nu pi) [tau] inf_(nu' in cal(E)_"alt"(nu)) sum_(i=1)^k (E_(nu pi) [T_i(tau)]) / (E_(nu pi) [tau]) D(nu_i, nu_i') = inf_(nu' in cal(E)_"alt"(nu)) sum_(i=1)^k E_(nu pi) [T_i(tau)] D(nu_i, nu_i') >= log (1/(4 delta)) $)
+#eqn("(33.7)", $ (E_(nu pi) [tau])/c^*(nu) &= E_(nu pi) [tau] sup_(alpha in cal(P)_(k-1)) inf_(nu' in cal(E)_"alt"(nu)) sum_(i=1)^k alpha_i D(nu_i, nu_i') \
+  &>= E_(nu pi) [tau] inf_(nu' in cal(E)_"alt"(nu)) sum_(i=1)^k (E_(nu pi) [T_i(tau)]) / (E_(nu pi) [tau]) D(nu_i, nu_i') \
+  &= inf_(nu' in cal(E)_"alt"(nu)) sum_(i=1)^k E_(nu pi) [T_i(tau)] D(nu_i, nu_i') \
+  &>= log (1/(4 delta)) $)
 其中最后一个不等式来自式 (33.6)。整理即完成证明。
 特别地，当 $c^*(nu)^(-1) = 0$ 时，若假设 $E_(nu pi) [tau] < infinity$，会导致矛盾。]
 

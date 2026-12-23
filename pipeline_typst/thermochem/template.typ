@@ -1,3 +1,4 @@
+#import "@preview/chemformula:0.1.3": ch as chem
 // ============================================================
 //  《热力学与化学》（Thermodynamics and Chemistry）中文译本版式
 //  Howard DeVoe, 2nd ed. v10 (CC BY 4.0), TeXmacs 重排版 (CC BY-SA 4.0)
@@ -34,10 +35,10 @@
     columns: (1fr, auto),
     column-gutter: 10pt,
     align(center + horizon, body),
-    align(right)[
+    align(right + horizon)[
       #text(size: 9.5pt, fill: ink-soft)[(#num)]
-      #v(-0.35em)
-      #text(size: 8.8pt, fill: ink-soft)[(#cov)]
+      #v(-0.1em)
+      #text(size: 8.8pt, fill: ink-soft)[#cov]
     ],
   )
 ]
@@ -53,6 +54,7 @@
   #v(0.35em)
   #align(center)[
     #block(width: 88%)[
+      #set align(left)
       #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
       #set text(size: 9.4pt, fill: luma(45))
       #if num != none [
@@ -73,6 +75,7 @@
   #if num != none [
     #align(center)[
       #block(width: 88%)[
+        #set align(left)
         #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
         #set text(size: 9.4pt, fill: luma(45))
         #text(weight: "bold")[表 #num]　#caption
@@ -82,6 +85,7 @@
   ] else if caption != none [
     #align(center)[
       #block(width: 88%)[
+        #set align(left)
         #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
         #set text(size: 9.4pt)
         #caption

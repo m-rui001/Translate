@@ -42,9 +42,12 @@
 #heading(level: 3, outlined: true, bookmarked: true)[7.5.1　多元 F、Student-$t$ 与 Cauchy 密度]
 
 (7.5.4) 与 (7.5a.4) 中出现的密度针对 $p times p$ 正定矩阵 $U_2$ 与 $tilde(U)_2$，其微分元素为 $d U_2$ 与 $d tilde(U)_2$。像 $U_2$ 这样的正定矩阵可表为 $U_2 = T T'$，其中 $T$ 为 $p times n_1$（$p <= n_1$）的秩 $p$ 矩阵；可用 $d T$ 表示 $d U_2$。也可考虑格式 $U_2 = T C T'$，其中 $C > O$ 为 $n_1 times n_1$ 正定常矩阵。换言之，可从 (7.5.4) 得到 (7.4.1) 的格式，相应地由 (7.5a.4) 得到 (7.4a.1)。让我们重新考察 (7.4.1) 与 (7.4a.1) 中的表达式；对参数 $beta$ 与 $gamma$ 的特定值，它们可分别称为实域与复域中的矩形矩阵变量 F 密度与 Student-$t$ 密度。现在，在 (7.4.1) 中令 $p = 1$、$A = a > 0$，并插入位置参数向量 $mu$。所得密度为
-#eqn("7.5.5", $ h (X) d X = a^(gamma + q/2) |B|^(1/2) (Gamma (q/2) Gamma (gamma + q/2 + beta))/(pi^(q/2) Gamma (gamma + q/2) Gamma (beta)) [(X - mu) B (X - mu)']^gamma times [1 + a (X - mu) B (X - mu)']^(-(gamma + q/2 + beta)) d X $)
+#eqn("7.5.5", $ &h (X) d X \
+    &= a^(gamma + q/2) |B|^(1/2) (Gamma (q/2) Gamma (gamma + q/2 + beta))/(pi^(q/2) Gamma (gamma + q/2) Gamma (beta)) [(X - mu) B (X - mu)']^gamma times [1 + a (X - mu) B (X - mu)']^(-(gamma + q/2 + beta)) d X $)
 其中 $X$ 与 $mu$ 为 $1 times q$ 行向量；复域中相应的密度（记作 $tilde(h) (tilde(X))$）为
-#eqn("7.5a.5", $ tilde(h) (tilde(X)) d tilde(X) = |a|^(gamma + q) |det(B)| (Gamma (q) Gamma (gamma + q + beta))/(pi^q Gamma (gamma + q) Gamma (beta)) [(tilde(X) - tilde(mu)) B (tilde(X) - tilde(mu))^*]^gamma times [1 + a (tilde(X) - tilde(mu)) B (tilde(X) - tilde(mu))^*]^(-(gamma + q + beta)) d tilde(X). $)
+#eqn("7.5a.5", $ &tilde(h) (tilde(X)) d tilde(X) \
+    &= |a|^(gamma + q) |det(B)| (Gamma (q) Gamma (gamma + q + beta))/(pi^q Gamma (gamma + q) Gamma (beta)) [(tilde(X) - tilde(mu)) B (tilde(X) - tilde(mu))^*]^gamma \
+    &quad times [1 + a (tilde(X) - tilde(mu)) B (tilde(X) - tilde(mu))^*]^(-(gamma + q + beta)) d tilde(X). $)
 对参数的特定值，(7.5.5) 与 (7.5a.5) 中出现的密度可分别称为实域与复域中的多元 F 密度与 Student-$t$ 密度。为建模某些类型的信号过程，Kondo 等 (2020) 使用了一种特殊形式的复多元 Student-$t$ 分布，其中 $gamma = 0$，$a = 2/nu$，$beta = nu/2$，其形式如下。
 
 #heading(level: 4, outlined: true, bookmarked: true)[7.5a.1　自由度数为 $nu$ 的复多元 Student-$t$ 分布]
@@ -67,7 +70,8 @@ Kondo 等 (2020) 还提到了一种复多元 Cauchy 密度，它可在 (7.5a.6) 
 #heading(level: 2, outlined: true, bookmarked: true)[7.6　矩形矩阵变量 Dirichlet 密度：实情形]
 
 涉及一组实正定矩阵的实矩阵变量 1 型与 2 型 Dirichlet 模型，读者可参阅 5.8.6 与 5.8.7 节。相应的矩形矩阵变量情形将在本节考虑。设 $A_j > O$（$j = 1, dots, k$）为 $p times p$ 实正定常矩阵，$B_j$（$j = 1, dots, k$）为 $q_j times q_j$ 实正定常矩阵。设 $X_j$（$j = 1, dots, k$）为 $p times q_j$、$q_j >= p$、秩 $p$ 的实矩阵，其元素为不同实标量变量。考虑 $X_1, dots, X_k$ 的实值标量函数
-#eqn("7.6.1", $ f_1 (X_1, dots, X_k) = C_k |A_1 X_1 B_1 X'_1|^(gamma_1) dots.c |A_k X_k B_k X'_k|^(gamma_k) times |I - A_1^(1/2) X_1 B_1 X'_1 A_1^(1/2) - dots.c - A_k^(1/2) X_k B_k X'_k A_k^(1/2)|^(gamma_(k+1) - (p + 1)/2) $)
+#eqn("7.6.1", $ f_1 (X_1, dots, X_k) &= C_k |A_1 X_1 B_1 X'_1|^(gamma_1) dots.c |A_k X_k B_k X'_k|^(gamma_k) times |I - A_1^(1/2) X_1 B_1 X'_1 A_1^(1/2) - dots.c \
+    &quad - A_k^(1/2) X_k B_k X'_k A_k^(1/2)|^(gamma_(k+1) - (p + 1)/2) $)
 对 $A_j > O$，$B_j > O$，$A_j^(1/2) X_j B_j X'_j A_j^(1/2) > O$（$j = 1, dots, k$），$I - sum_(j=1)^k A_j^(1/2) X_j B_j X'_j A_j^(1/2) > O$，$Re (gamma_j + q_j/2) > (p - 1)/2$（$j = 1, dots, k$），且在别处 $f_1 = 0$，其中 $C_k$ 为归一化常数。该归一化常数可如下计算：令
 #ceq($ Y_j = A_j^(1/2) X_j B_j^(1/2) => d Y_j = |A_j|^(q_j/2) |B_j|^(p/2) d X_j, quad j = 1, dots, k, quad "(i)" $)
 则 $Y_1, dots, Y_k$ 的联合密度（记作 $f_2 (Y_1, dots, Y_k)$）为
@@ -89,13 +93,15 @@ Kondo 等 (2020) 还提到了一种复多元 Cauchy 密度，它可在 (7.5a.6) 
 于是 $A_k^(1/2) X_k B_k X'_k A_k^(1/2) = U - V_1 - dots.c - V_(k-1)$，且 $I - sum_(j=1)^k A_j^(1/2) X_j B_j X'_j A_j^(1/2) = I - V_k = I - U$。注意到
 #eqn("7.6.5", $ d X_1 ∧ dots.c ∧ d X_k = { product_(j=1)^k |A_j|^(-q_j/2) |B_j|^(-p/2) pi^(q_j p/2)/(Gamma_p (q_j/2)) } d V_1 ∧ dots.c ∧ d V_(k-1) ∧ d U, $)
 则 $V_1, dots, V_(k-1), U$ 的联合密度（记作 $f_3 (V_1, dots, V_(k-1), U)$）为
-#eqn("7.6.6", $ f_3 (V_1, dots, V_(k-1), U) = (Gamma_p (sum_(j=1)^k (gamma_j + q_j/2) + gamma_(k+1)))/({ product_(j=1)^k Gamma_p (gamma_j + q_j/2) } Gamma_p (gamma_(k+1))) { product_(j=1)^(k-1) |V_j|^(gamma_j + q_j/2 - (p + 1)/2) } times |U - V_1 - dots.c - V_(k-1)|^(gamma_k + q_k/2 - (p + 1)/2) |I - U|^(gamma_(k+1) - (p + 1)/2), $)
+#eqn("7.6.6", $ f_3 (V_1, dots, V_(k-1), U) &= (Gamma_p (sum_(j=1)^k (gamma_j + q_j/2) + gamma_(k+1)))/({ product_(j=1)^k Gamma_p (gamma_j + q_j/2) } Gamma_p (gamma_(k+1))) { product_(j=1)^(k-1) |V_j|^(gamma_j + q_j/2 - (p + 1)/2) } times |U - V_1 - dots.c \
+    &quad - V_(k-1)|^(gamma_k + q_k/2 - (p + 1)/2) |I - U|^(gamma_(k+1) - (p + 1)/2), $)
 其中
 #ceq($ |U - V_1 - dots.c - V_(k-1)| = |U| |I - U^(-1/2) V_1 U^(-1/2) - dots.c - U^(-1/2) V_(k-1) U^(-1/2)|. $)
 令 $W_j = U^(-1/2) V_j U^(-1/2)$，$j = 1, dots, k - 1$，对固定的 $U$ 有
 #ceq($ d V_1 ∧ dots.c ∧ d V_(k-1) = |U|^((k - 1)(p + 1)/2) d W_1 ∧ dots.c ∧ d W_(k-1). $)
 现在 $W_1, dots, W_(k-1), U$ 的联合密度（记作 $f_4 (W_1, dots, W_(k-1), U)$）为
-#eqn("7.6.7", $ f_4 (W_1, dots, W_(k-1), U) = C'_k |U|^(sum_(j=1)^k (gamma_j + q_j/2) - (p + 1)/2) |I - U|^(gamma_(k+1) - (p + 1)/2) { product_(j=1)^(k-1) |W_j|^(gamma_j + q_j/2 - (p + 1)/2) } times |I - W_1 - dots.c - W_(k-1)|^(gamma_k + q_k/2 - (p + 1)/2) $)
+#eqn("7.6.7", $ f_4 (W_1, dots, W_(k-1), U) &= C'_k |U|^(sum_(j=1)^k (gamma_j + q_j/2) - (p + 1)/2) |I - U|^(gamma_(k+1) - (p + 1)/2) { product_(j=1)^(k-1) |W_j|^(gamma_j + q_j/2 - (p + 1)/2) } times |I - W_1 \
+    &quad - dots.c - W_(k-1)|^(gamma_k + q_k/2 - (p + 1)/2) $)
 其中 $C'_k$ 为归一化常数。然后利用 $(k - 1)$ 元 1 型 Dirichlet 积分对 $W_1, dots, W_(k-1)$ 积分，得到结果：
 #ceq($ (product_(j=1)^k Gamma_p (gamma_j + q_j/2))/(Gamma_p (sum_(j=1)^k (gamma_j + q_j/2))) $)
 对 $Re (gamma_j + q_j/2) > (p - 1)/2$，$j = 1, dots, k$。相应地，$U$ 的边缘密度为
@@ -116,7 +122,8 @@ Kondo 等 (2020) 还提到了一种复多元 Cauchy 密度，它可在 (7.5a.6) 
 #heading(level: 3, outlined: true, bookmarked: true)[7.6.2　实矩阵变量 1 型 Dirichlet 密度的多元版本]
 
 对 $p = 1$，考虑 $f_2 (Y_1, dots, Y_k)$ 中 $Y_1, dots, Y_k$ 的联合密度，记作 $f_6 (Y_1, dots, Y_k)$。于是
-#eqn("7.6.13", $ f_6 (Y_1, dots, Y_k) = { product_(j=1)^k Gamma (q_j/2)/pi^(q_j/2) } (Gamma (sum_(j=1)^k (gamma_j + q_j/2) + gamma_(k+1)))/({ product_(j=1)^k Gamma (gamma_j + q_j/2) } Gamma (gamma_(k+1))) { product_(j=1)^k |Y_j Y'_j|^(gamma_j) } times |I - Y_1 Y'_1 - dots.c - Y_k Y'_k|^(gamma_(k+1) - (p + 1)/2), $)
+#eqn("7.6.13", $ f_6 (Y_1, dots, Y_k) &= { product_(j=1)^k Gamma (q_j/2)/pi^(q_j/2) } (Gamma (sum_(j=1)^k (gamma_j + q_j/2) + gamma_(k+1)))/({ product_(j=1)^k Gamma (gamma_j + q_j/2) } Gamma (gamma_(k+1))) { product_(j=1)^k |Y_j Y'_j|^(gamma_j) } times |I - Y_1 Y'_1 - dots.c \
+    &quad - Y_k Y'_k|^(gamma_(k+1) - (p + 1)/2), $)
 参数条件保持如前所述。注意到 $Y_j$ 具有形式 $Y_j = (y_(j 1), dots, y_(j q_j))$，故 $Y_j Y'_j = y_(j 1)^2 + dots.c + y_(j q_j)^2$。因此，由结构可见 (7.6.13) 中出现的密度具有有趣性质。例如，$Y_1, dots, Y_k$ 的所有子集也具有属于同一函数族的密度。相应地，$Y_1$ 的边缘密度为
 #eqn("7.6.14", $ f_7 (Y_1) = (Gamma (q_1/2))/pi^(q_1/2) (Gamma (gamma_1 + q_1/2 + gamma_2))/(Gamma (gamma_1 + q_1/2) Gamma (gamma_2)) [y_11^2 + dots.c + y_(1 q_1)^2]^(gamma_1) times [1 - y_11^2 - dots.c - y_(1 q_1)^2]^(gamma_2 + gamma_1 + q_1/2 - (p + 1)/2) $)
 对 $-infinity < y_(1 r) < infinity$，$r = 1, dots, q_1$，$0 < y_11^2 + dots.c + y_(1 q_1)^2 < 1$，$Re (gamma_1 + q_1/2) > 0$，$Re (gamma_2) > 0$，且在别处 $f_7 = 0$。如前所述，(7.6.14) 中的结构与涉及 1 型 beta 分布等向随机点的几何概率问题有关。因此 (7.6.13) 提示了把这类几何概率问题推广到以 1 型 Dirichlet 密度作为随机点潜在密度的可能性。这在几何概率文献中似乎尚未被讨论。
@@ -147,16 +154,19 @@ Kondo 等 (2020) 还提到了一种复多元 Cauchy 密度，它可在 (7.5a.6) 
 #heading(level: 2, outlined: true, bookmarked: true)[7.7　实矩形 Dirichlet 模型的推广]
 
 第一作者及其合作者已考虑实正定矩阵与 Hermitian 正定矩阵的 1 型与 2 型 Dirichlet 模型的若干类型推广。我们将把这些结果的某些推广到实域与复域的矩形矩阵变量情形。仍令 $X_j$ 为 $p times q_j$、$q_j >= p$、秩 $p$ 的矩阵，其元素为不同实标量变量，$j = 1, dots, k$。设实正定常矩阵 $A_j > O$、$B_j > O$，其中 $A_j$ 为 $p times p$，$B_j$ 为 $q_j times q_j$，$j = 1, dots, k$，如 7.6 节所定义。考虑实模型
-#eqn("7.7.1", $ f_11 (X_1, dots, X_k) = D_k |A_1^(1/2) X_1 B_1 X'_1 A_1^(1/2)|^(gamma_1) |I - A_1^(1/2) X_1 B_1 X'_1 A_1^(1/2)|^(beta_1) times |A_2^(1/2) X_2 B_2 X'_2 A_2^(1/2)|^(gamma_2) |I - sum_(j=1)^2 A_j^(1/2) X_j B_j X'_j A_j^(1/2)|^(beta_2) dots.c $)
+#eqn("7.7.1", $ f_11 (X_1, dots, X_k) &= D_k |A_1^(1/2) X_1 B_1 X'_1 A_1^(1/2)|^(gamma_1) |I - A_1^(1/2) X_1 B_1 X'_1 A_1^(1/2)|^(beta_1) times |A_2^(1/2) X_2 B_2 X'_2 A_2^(1/2)|^(gamma_2) |I \
+    &quad - sum_(j=1)^2 A_j^(1/2) X_j B_j X'_j A_j^(1/2)|^(beta_2) dots.c $)
 #ceq($ times |A_k^(1/2) X_k B_k X'_k A_k^(1/2)|^(gamma_k) |I - sum_(j=1)^k A_j^(1/2) X_j B_j X'_j A_j^(1/2)|^(gamma_(k+1) + beta_k - (p + 1)/2) $)
 对 $Re (gamma_j + q_j/2) > (p - 1)/2$（$j = 1, dots, k$），$Re (alpha_(k+1)) > (p - 1)/2$，以及其他稍后指定的条件，其中 $D_k$ 为归一化常数。为计算归一化常数，考虑如下变换：
 #ceq($ Z_j = A_j^(1/2) X_j B_j^(1/2) => d X_j = |A_j|^(-q_j/2) |B_j|^(-p/2) d Z_j, quad j = 1, dots, k, quad "(i)" $)
 于是模型 $f_11$ 变为 $f_12$，其中
-#eqn("7.7.2", $ f_12 (Z_1, dots, Z_k) = D_k { product_(j=1)^k |A_j|^(-q_j/2) |B_j|^(-p/2) } |Z_1 Z'_1|^(gamma_1) times |I - Z_1 Z'_1|^(beta_1) |Z_2 Z'_2|^(gamma_2) times |I - Z_1 Z'_1 - Z_2 Z'_2|^(beta_2) dots.c |Z_k Z'_k|^(gamma_k) |I - sum_(j=1)^k Z_j Z'_j|^(gamma_k + beta_k - (p + 1)/2). $)
+#eqn("7.7.2", $ f_12 (Z_1, dots, Z_k) &= D_k { product_(j=1)^k |A_j|^(-q_j/2) |B_j|^(-p/2) } |Z_1 Z'_1|^(gamma_1) times |I - Z_1 Z'_1|^(beta_1) |Z_2 Z'_2|^(gamma_2) times |I - Z_1 Z'_1 \
+    &quad - Z_2 Z'_2|^(beta_2) dots.c |Z_k Z'_k|^(gamma_k) |I - sum_(j=1)^k Z_j Z'_j|^(gamma_k + beta_k - (p + 1)/2). $)
 现在令
 #ceq($ Z_j Z'_j = S_j => d Z_j = pi^(q_j p/2)/(Gamma_p (q_j/2)) |S_j|^(q_j/2 - (p + 1)/2) d S_j, quad j = 1, dots, k, quad "(ii)" $)
 模型变为
-#eqn("7.7.3", $ f_13 (S_1, dots, S_k) = { product_(j=1)^k |A_j|^(-q_j/2) |B_j|^(-p/2) pi^(q_j p/2)/(Gamma_p (q_j/2)) } |S_1|^(gamma_1 + q_1/2 - (p + 1)/2) times |I - S_1|^(beta_1) |S_2|^(gamma_2 + q_2/2 - (p + 1)/2) |I - S_1 - S_2|^(beta_2) dots.c times |S_k|^(gamma_k + q_k/2 - (p + 1)/2) |I - sum_(j=1)^k S_j|^(gamma_k + beta_k - (p + 1)/2). $)
+#eqn("7.7.3", $ f_13 (S_1, dots, S_k) &= { product_(j=1)^k |A_j|^(-q_j/2) |B_j|^(-p/2) pi^(q_j p/2)/(Gamma_p (q_j/2)) } |S_1|^(gamma_1 + q_1/2 - (p + 1)/2) times |I - S_1|^(beta_1) |S_2|^(gamma_2 + q_2/2 - (p + 1)/2) |I \
+    &quad - S_1 - S_2|^(beta_2) dots.c times |S_k|^(gamma_k + q_k/2 - (p + 1)/2) |I - sum_(j=1)^k S_j|^(gamma_k + beta_k - (p + 1)/2). $)
 现在考虑变换 (5.8.20)，即
 #eqn("7.7.4", $ S_1 = Y_1; quad S_2 = (I - Y_1)^(1/2) Y_2 (I - Y_1)^(1/2); quad S_j = (I - Y_1)^(1/2) dots.c (I - Y_(j-1))^(1/2) Y_j (I - Y_(j-1))^(1/2) dots.c (I - Y_1)^(1/2) $)
 对 $j = 2, dots, k$。则 $Y_1, dots, Y_k$ 是相互独立分布的实矩阵变量 1 型 beta 随机变量，参数为 $(alpha_j = gamma_j + q_j/2, delta_j)$，$j = 1, dots, k$，其中

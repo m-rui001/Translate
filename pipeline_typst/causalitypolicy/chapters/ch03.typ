@@ -443,15 +443,21 @@ RD 设计背后的观念是：比较由迈蒙尼德规则所识别的注册人�
 
 我们有：
 
-#eqn("", $ lim_(r -> 0^-) E(Y_i | r_i = r) = lim_(r -> 0^-) E(Y_i (0) | r_i = r) + lim_(r -> 0^-) E(D_i (Y_i (1) - Y_i (0)) | r_i = r) = lim_(r -> 0^-) E(Y_i (0) | r_i = r) , $)
+#eqn("", $ lim_(r -> 0^-) E(Y_i | r_i = r) &= lim_(r -> 0^-) E(Y_i (0) | r_i = r) \
+  &quad + lim_(r -> 0^-) E(D_i (Y_i (1) - Y_i (0)) | r_i = r) \
+  &= lim_(r -> 0^-) E(Y_i (0) | r_i = r) , $)
 
 因为对于迈蒙尼德断点左侧的班级，$D_i$ 为零，因此第二项消失。对于 $r_i$ 高于零的班级，我们有：
 
-#eqn("", $ lim_(r -> 0^+) E(Y_i | r_i = r) = lim_(r -> 0^+) E(Y_i (0) | r_i = r) + lim_(r -> 0^+) E(D_i (Y_i (1) - Y_i (0)) | r_i = r) = lim_(r -> 0^+) E(Y_i (0) | r_i = r) + lim_(r -> 0^+) E(Y_i (1) - Y_i (0) | r_i = r) , $)
+#eqn("", $ lim_(r -> 0^+) E(Y_i | r_i = r) &= lim_(r -> 0^+) E(Y_i (0) | r_i = r) \
+  &quad + lim_(r -> 0^+) E(D_i (Y_i (1) - Y_i (0)) | r_i = r) \
+  &= lim_(r -> 0^+) E(Y_i (0) | r_i = r) \
+  &quad + lim_(r -> 0^+) E(Y_i (1) - Y_i (0) | r_i = r) , $)
 
 因为 $D_i$ 确定地为一。因此，断点处小班与大班之间的结果差异可以写成：
 
-#eqn("", $ lim_(r -> 0^+) E(Y_i | r_i = r) - lim_(r -> 0^-) E(Y_i | r_i = r) = lim_(r -> 0^+) E(Y_i (1) - Y_i (0) | r_i = r) + lim_(r -> 0^+) E(Y_i (0) | r_i = r) - lim_(r -> 0^-) E(Y_i (0) | r_i = r) . $)
+#eqn("", $ lim_(r -> 0^+) E(Y_i | r_i = r) - lim_(r -> 0^-) E(Y_i | r_i = r) &= lim_(r -> 0^+) E(Y_i (1) - Y_i (0) | r_i = r) \
+  &quad + lim_(r -> 0^+) E(Y_i (0) | r_i = r) - lim_(r -> 0^-) E(Y_i (0) | r_i = r) . $)
 
 与式 3.1 所讨论的朴素比较之间的平行关系令人瞩目：对小班（$r_i^+ = 0$）与大班（$r_i^- = 0$）结果的比较，等于对恰好位于 $r_i = 0$ 右侧单元的因果效应：
 

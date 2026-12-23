@@ -1076,7 +1076,7 @@ while ( not done ) {
       status.Is_cancelled()
   ```
 
-  如果需要，甚至还有对应的 `Set` 变体。见 \#link("https://mpi4py.readthedocs.io/en/stable/reference/mpi4py.MPI.Status.html")[https://mpi4py.readthedocs.io/en/stable/reference/mpi4py.MPI.Status.html]。
+  如果需要，甚至还有对应的 `Set` 变体。见 #link("https://mpi4py.readthedocs.io/en/stable/reference/mpi4py.MPI.Status.html")[https://mpi4py.readthedocs.io/en/stable/reference/mpi4py.MPI.Status.html]。
 ])
 
 #notebox("MPL", [Status 对象], [

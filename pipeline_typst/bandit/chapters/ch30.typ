@@ -196,23 +196,33 @@ $eta = sqrt(2(1 + log(d)) / ((1 + e^2) d n m)), quad beta = 1 / (eta m).$
 ])
 
 证明。首先注意 $A_t$ 几乎必然唯一定义，因而 $bar(A)_t = E[A_t | F_(t-1)]$ 也几乎必然唯一定义。因此，通过分离损失估计量中的偏差项，并借助习题 30.6，我们可以应用定理 28.4，得到
-#eqn("(30.6)", $ R_n(a) &= E[ sum_(t=1)^n ⟨A_t - a, y_t⟩ ] = E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t⟩ ]  &= E[ sum_(t=1)^n ⟨bar(A)_t - a, hat(Y)_t⟩ ] + E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t - hat(Y)_t⟩ ]  &<= "diam"_F(A)/η + E[ 1/η sum_(t=1)^n D_F(bar(A)_t, bar(A)_(t+1)) ] + E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t - hat(Y)_t⟩ ] $)
+#eqn("(30.6)", $ R_n(a) &= E[ sum_(t=1)^n ⟨A_t - a, y_t⟩ ] \
+  &= E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t⟩ ] \
+  &= E[ sum_(t=1)^n ⟨bar(A)_t - a, hat(Y)_t⟩ ] + E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t - hat(Y)_t⟩ ] \
+  &<= "diam"_F(A)/η + E[ 1/η sum_(t=1)^n D_F(bar(A)_t, bar(A)_(t+1)) ] \
+  &quad + E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t - hat(Y)_t⟩ ] $)
 
 三项中，直径最容易界定。对 $Z ~ Q$，
-#eqn("(30.7)", $ F(a) &= sup_(x in RR^d) (⟨a, x⟩ - F^*(x)) = sup_(x in RR^d) (⟨a, x⟩ - E[max_(b in A) ⟨b, x + Z⟩]  &>= -E[max_(b in A) ⟨b, Z⟩] >= -m E[||Z||_∞] = -m 1/d sum_(i=1)^d >= -m(1 + log(d)) $)
+#eqn("(30.7)", $ F(a) &= sup_(x in RR^d) (⟨a, x⟩ - F^*(x)) \
+  &= sup_(x in RR^d) (⟨a, x⟩ - E[max_(b in A) ⟨b, x + Z⟩] \
+  &>= -E[max_(b in A) ⟨b, Z⟩] >= -m E[||Z||_∞] = -m 1/d sum_(i=1)^d >= -m(1 + log(d)) $)
 
 其中第一个不等式由取 $x = 0$ 得到，第二个不等式由 Hölder 不等式以及对任意 $a in A$ 都有 $||a||_1 <= m$ 得到。最后一个等号并不平凡，并在习题 30.4 中说明。由最大函数的凸性以及 $Z$ 是中心的事实，我们还从式 (30.7) 得到 $F(a) <= 0$，这意味着
 #eqn("(30.8)", $ "diam"_F(A) = max_(a, b in A) F(a) - F(b) <= m(1 + log(d)) $)
 
 下一步是界定由 $F$ 诱导的布雷格曼散度（Bregman divergence）。我们将很快证明 $F^*$ 的 Hessian $∇^2 F^*(x)$ 存在，因此由定理 26.6 的部分 (b)
 
-并且由泰勒定理（在定理 26.12 中），存在一个 α ∈ [0, 1] 和 ξ = −η hat(L)\_(t-1) − αη hat(Y)\_t，使得
+并且由泰勒定理（在定理 26.12 中），存在一个 $alpha in [0, 1]$ 和 $xi = -eta hat(L)_(t-1) - alpha eta hat(Y)_t$，使得
 
-#eqn("(30.9)", $ D_F(bar(A)_t, bar(A)_(t+1)) = D_(F^*)(∇F(bar(A)_(t+1)), ∇F(bar(A)_t)) &= D_(F^*)(-η hat(L)_(t-1) - η hat(Y)_t, -η hat(L)_(t-1)) = (η^2/2) hat(Y)_t^T ∇^2 F^*(ξ) hat(Y)_t $)
+#eqn("(30.9)", $ D_F(bar(A)_t, bar(A)_(t+1)) &= D_(F^*)(∇F(bar(A)_(t+1)), ∇F(bar(A)_t)) \
+  &= D_(F^*)(-η hat(L)_(t-1) - η hat(Y)_t, -η hat(L)_(t-1)) \
+  &= (η^2/2) hat(Y)_t^T ∇^2 F^*(ξ) hat(Y)_t $)
 
 其中最后等式由泰勒定理得出（参见定理 26.12）。为了计算 Hessian 矩阵，我们使用变量替换来避免将梯度作用于不可微的 argmax：
 
-#ceq($ ∇^2 F^*(x) = ∇(∇F^*(x)) = ∇ E[a(x + Z)] = ∇ integral_(RR^d) a(x + z) q(z) d z  &= ∇ integral_(RR^d) a(u) q(u − x) d u = integral_(RR^d) a(u) (∇q(u − x))^T d u  &= integral_(RR^d) a(u) sign(u − x)^T q(u − x) d u = integral_(RR^d) a(x + z) sign(z)^T q(z) d z $)
+#ceq($ ∇^2 F^*(x) &= ∇(∇F^*(x)) = ∇ E[a(x + Z)] = ∇ integral_(RR^d) a(x + z) q(z) d z \
+  &= ∇ integral_(RR^d) a(u) q(u − x) d u = integral_(RR^d) a(u) (∇q(u − x))^T d u \
+  &= integral_(RR^d) a(u) sign(u − x)^T q(u − x) d u = integral_(RR^d) a(x + z) sign(z)^T q(z) d z $)
 
 利用 ξ 的定义以及 a(x) 非负这一事实，
 
@@ -222,7 +232,7 @@ $eta = sqrt(2(1 + log(d)) / ((1 + e^2) d n m)), quad beta = 1 / (eta m).$
 
 #eqn("(30.11)", $ ≤ exp(||α η hat(Y)_t||_1) integral_(RR^d) a(u − η hat(L)_(t-1))_i q(u) d u ≤ e^(P_(t i)) $)
 
-其中最后一个不等式成立，是因为 α ∈ [0, 1]，并且 hat(Y)\_(ti) ≤ β = d/(mη) e，ηm ≥ 1，且 hat(Y)\_t 至多有 m 个非零条目。从式 (30.9) 继续，我们有
+其中最后一个不等式成立，是因为 $alpha in [0, 1]$，并且 $hat(Y)_(t i) <= beta = floor(d/(m eta))$，$eta m >= 1$，且 $hat(Y)_t$ 至多有 $m$ 个非零条目。从式 (30.9) 继续，我们有
 
 #ceq($ (η^2/2) hat(Y)_t^T ∇^2 F^*(ξ) hat(Y)_t ≤ (e^2 η^2/2) sum_(i=1)^d P_(t i) hat(Y)_(t i) sum_(j=1)^d hat(Y)_(t j) ≤ (e^2 η^2/2) sum_(i=1)^d sum_(j=1)^d P_(t i) K_(t i) A_(t i) K_(t j) A_(t j) $)
 

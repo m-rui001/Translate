@@ -24,8 +24,8 @@
     content((1.55, -0.35), text(size: 9.2pt, fill: c)[$y_2$], stroke: none)
     content((2.2, -0.35), text(size: 9.2pt, fill: c)[…], stroke: none)
     // 宇宙标签
-    content((-1.6, -1.12), text(size: 9pt, fill: c)[U1], stroke: none)
-    content((1.5, -1.12), text(size: 9pt, fill: c)[U2], stroke: none)
+    content((-1.6, -1.22), text(size: 9pt, fill: c)[U1], stroke: none)
+    content((1.5, -1.22), text(size: 9pt, fill: c)[U2], stroke: none)
     line((-2.2, -0.95), (-0.25, -0.95), stroke: g + 0.5pt)
     line((0.25, -0.95), (2.2, -0.95), stroke: g + 0.5pt)
     content((0, -1.75), text(size: 7.6pt, fill: g)[B 处熵达到极小值；远离 B 的两个方向上熵都增加], stroke: none)

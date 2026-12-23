@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "../figures/figures.typ": *
 
-#chapter-head-cn("8", "全球卫生：一个寻找（徒劳地）层级的中心化网络", "Global Health: A Centralized Network Searching (in Vain) for Hierarchy", "苏埃里·穆恩（Suerie Moon）")
+#chapter-head-cn("8", [全球卫生：一个寻找（徒劳地）层级的#std.box[中心化网络]], "Global Health: A Centralized Network Searching (in Vain) for Hierarchy", "苏埃里·穆恩（Suerie Moon）")
 #counter(footnote).update(0)
 
 == 导论：全球治理与卫生

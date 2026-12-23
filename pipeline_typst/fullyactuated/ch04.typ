@@ -18,21 +18,17 @@
 
 其中 $n gt.eq 1$ 为整数，$x \,$$u in bb(R)^r$ 分别为状态向量和控制输入向量，$zeta in bb(R)^p$ 可表示参数向量、外部变量向量、时滞状态向量、未建模动态状态向量等；$f (x^((0 tilde.op n - 1)) \, zeta \, t) in bb(R)^r$ 是已知的充分光滑向量函数，而 $Delta f (x^((0 tilde.op n - 1)) \, zeta \, t) in bb(R)^r$ 是未知项，$B (x^((0 tilde.op n - 1)) \, zeta \, t) in bb(R)^(r times r)$ 是满足如下全驱条件的充分光滑矩阵函数：
 
-*假设 4.1* $upright("det") B (X \, zeta \, t) eq.not 0$ 或 $oo \, thin thin forall X in bb(R)^(n r) \,$$zeta in bb(R)^p \,$ 且 $t gt.eq 0$。
+*假设 4.1* $upright("det") B (X \, zeta \, t) eq.not 0$ 或 $oo \, thin thin forall X in bb(R)^(n r) \,$$zeta in bb(R)^p $ 且 $t gt.eq 0$。
 
 从表面上看，上述假设 4.1 似乎很严格。而实际上，上述 FAS (4.1) 代表了“完全能控”系统的一类相当一般的模型，既可以通过物理建模得到，也可以通过从其他类型模型转换得到（Duan, 2020a, 2020b, 2021a, 2021b, 2021c, 2021d, 2021e）。
 
 作为示范，我们再次指出，如下不确定性严格反馈系统（SFS）可以转换为 (4.1) 的形式：
 
-#eqn("4.2", $ {dot(x)_1 = f_1 (x_1 \, zeta \, t) + Delta f_1 (x_1 \, zeta \, t) + G_1 x_2\
-dot(x)_2 = f_2 (x_1 \, x_2 \, zeta \, t) + Delta f_2 (x_1 \, x_2 \, zeta \, t) + G_2 x_3\
-med med med med dots.v\
-dot(x)_(n - 1) = f_(n - 1) (x_(1 tilde.op n - 1) \, zeta \, t) + Delta f_(n - 1) (x_(1 tilde.op n - 1) \, zeta \, t) + G_(n - 1) x_n\
-dot(x)_n = f_n (x_(1 tilde.op n) \, zeta \, t) + Delta f_n (x_(1 tilde.op n) \, zeta \, t) + G_n u \, $)
+#eqn("4.2", $ cases(dot(x)_1 = f_1 (x_1 \, zeta \, t) + Delta f_1 (x_1 \, zeta \, t) + G_1 x_2, dot(x)_2 = f_2 (x_1 \, x_2 \, zeta \, t) + Delta f_2 (x_1 \, x_2 \, zeta \, t) + G_2 x_3, med med med med dots.v, dot(x)_(n - 1) = f_(n - 1) (x_(1 tilde.op n - 1) \, zeta \, t) + Delta f_(n - 1) (x_(1 tilde.op n - 1) \, zeta \, t) + G_(n - 1) x_n, dot(x)_n = f_n (x_(1 tilde.op n) \, zeta \, t) + Delta f_n (x_(1 tilde.op n) \, zeta \, t) + G_n u) $)
 
-其中 $x_i in bb(R)^r$，$i = 1 \, 2 \, dots.h \, n \,$ 为状态向量，$u in bb(R)^r$ 为控制输入，$f_i (x_(1 tilde.op i) \, zeta \, t)$ 和 $Delta f_i (x_(1 tilde.op i) \, zeta \, t) in bb(R)^r$，$i = 1 \, 2 \, dots.h \, n \,$ 为充分光滑向量函数，$G_i in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n \,$ 为一组非奇异矩阵。根据 Duan (2021b) 中的定理 3.1 或 3.6，我们有如下简化结果。
+其中 $x_i in bb(R)^r$，$i = 1 \, 2 \, dots.h \, n $ 为状态向量，$u in bb(R)^r$ 为控制输入，$f_i (x_(1 tilde.op i) \, zeta \, t)$ 和 $Delta f_i (x_(1 tilde.op i) \, zeta \, t) in bb(R)^r$，$i = 1 \, 2 \, dots.h \, n $ 为充分光滑向量函数，$G_i in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n $ 为一组非奇异矩阵。根据 Duan (2021b) 中的定理 3.1 或 3.6，我们有如下简化结果。
 
-*命题 4.1* 上述 SFS (4.2)，在 $G_i$，$i = 1 \, 2 \, dots.h \, n \,$ 非奇异的情况下，可以变换为如下形式
+*命题 4.1* 上述 SFS (4.2)，在 $G_i$，$i = 1 \, 2 \, dots.h \, n $ 非奇异的情况下，可以变换为如下形式
 
 #eqn("4.3", $ z^((n)) = f (z^((0 tilde.op n - 1)) \, zeta \, t) + Delta f (z^((0 tilde.op n - 1)) \, zeta \, t) + L_n u \, $)
 
@@ -46,7 +42,7 @@ Delta f \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) & = L_(0 tilde.op n - 1) m
 #eqn("4.6", $ f \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) & = L_(0 tilde.op n - 1) mat(delim: "[", f_1^(\( n - 1 \)) \( z \, zeta \, t \); f_2^(\( n - 2 \)) \( z \, x_2 \, zeta \, t \); dots.v; dot(f)_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \); f_n \( x_(1 tilde.op n) \, zeta \, t \)) \,\
 Delta f \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) & = L_(0 tilde.op n - 1) mat(delim: "[", Delta f_1^(\( n - 1 \)) \( z \, zeta \, t \); Delta f_2^(\( n - 2 \)) \( z \, x_2 \, zeta \, t \); dots.v; Delta dot(f)_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \); Delta f_n \( x_(1 tilde.op n) \, zeta \, t \)) \, $)
 
-其中 $L_0 = I \,$，并且在 (4.5)–(4.6) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n \,$ 及其导数均由某种变换给出或确定[见 Duan (2021b) 中的定理 3.1]。
+其中 $L_0 = I $，并且在 (4.5)–(4.6) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n $ 及其导数均由某种变换给出或确定[见 Duan (2021b) 中的定理 3.1]。
 
 类似地，通过 Duan (2021b) 中的定理 3.2、3.4 和 3.6 可以证明，Duan (2021b) 中提出的二阶及高阶 SFS，在适当加入不确定性后，也可以转换为 FAS (4.1) 的形式。
 
@@ -68,11 +64,7 @@ Delta f \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) & = L_(0 tilde.op n - 1) m
 
 在 (4.2) 中，其中 $d_i in bb(R)^p$ 和 $E_i in bb(R)^(r times p)$ 分别是外部扰动和常值分布矩阵，得到如下带扰动的 SFS：
 
-#eqn("4.9", $ {dot(x)_1 = f_1 (x_1 \, zeta \, t) + G_1 x_2 + E_1 d_1\
-dot(x)_2 = f_2 (x_1 \, x_2 \, zeta \, t) + G_2 x_3 + E_2 d_2\
-med med med med dots.v\
-dot(x)_(n - 1) = f_(n - 1) (x_(1 tilde.op n - 1) \, zeta \, t) + G_(n - 1) x_n + E_(n - 1) d_(n - 1)\
-dot(x)_n = f_n (x_(1 tilde.op n) \, zeta \, t) + G_n u + E_n d_n . $)
+#eqn("4.9", $ cases(dot(x)_1 = f_1 (x_1 \, zeta \, t) + G_1 x_2 + E_1 d_1, dot(x)_2 = f_2 (x_1 \, x_2 \, zeta \, t) + G_2 x_3 + E_2 d_2, med med med med dots.v, dot(x)_(n - 1) = f_(n - 1) (x_(1 tilde.op n - 1) \, zeta \, t) + G_(n - 1) x_n + E_(n - 1) d_(n - 1), dot(x)_n = f_n (x_(1 tilde.op n) \, zeta \, t) + G_n u + E_n d_n .) $)
 
 按照命题 4.1，我们可以将上述 SFS 转换为如下形式的 FAS：
 
@@ -139,8 +131,7 @@ dot(x)_n = f_n (x_(1 tilde.op n) \, zeta \, t) + G_n u + E_n d_n . $)
 
 给系统 (4.8) 添加一个输出方程，得到以下全驱系统模型：
 
-#eqn("4.18", $ {x^((n)) = f (x^((0 tilde.op n - 1)) \, zeta \, t) + B (x^((0 tilde.op n - 1)) \, zeta \, t) u + E d (t)\
-y = C x^((0 tilde.op n - 1)) \, $)
+#eqn("4.18", $ cases(x^((n)) = f (x^((0 tilde.op n - 1)) \, zeta \, t) + B (x^((0 tilde.op n - 1)) \, zeta \, t) u + E d (t), y = C x^((0 tilde.op n - 1))) $)
 
 其中 $y in bb(R)^m$ 是系统输出，$C in bb(R)^(m times n r)$ 是常值测量矩阵。
 
@@ -150,18 +141,15 @@ y = C x^((0 tilde.op n - 1)) \, $)
 
 对于上述带有干扰 $d (t)$ 的高阶系统 (4.18)，如果我们设计以下控制律：
 
-#eqn("4.19", $ {u = - B^(- 1) (x^((0 tilde.op n - 1)) \, zeta \, t) [f (x^((0 tilde.op n - 1)) \, zeta \, t) + u_0]\
-u_0 = A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) - v \, $)
+#eqn("4.19", $ cases(u = - B^(- 1) (x^((0 tilde.op n - 1)) \, zeta \, t) [f (x^((0 tilde.op n - 1)) \, zeta \, t) + u_0], u_0 = A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) - v) $)
 
 那么容易验证闭环系统为
 
-#eqn("4.20", $ {x^((n)) + A_(n - 1) x^((n - 1)) + dots.h.c + A_1 dot(x) + A_0 x = v + E d\
-y = C x^((0 tilde.op n - 1)) \, $)
+#eqn("4.20", $ cases(x^((n)) + A_(n - 1) x^((n - 1)) + dots.h.c + A_1 dot(x) + A_0 x = v + E d, y = C x^((0 tilde.op n - 1))) $)
 
 它也可以更紧凑地改写为
 
-#eqn("4.21", $ {x^((n)) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) = v + E d\
-y = C x^((0 tilde.op n - 1)) . $)
+#eqn("4.21", $ cases(x^((n)) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) = v + E d, y = C x^((0 tilde.op n - 1)) .) $)
 
 进一步记
 
@@ -169,8 +157,7 @@ y = C x^((0 tilde.op n - 1)) . $)
 
 那么上述式 (4.21) 也可以等价地变换为以下状态空间形式：
 
-#eqn("4.23", $ {dot(x)^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) x^((0 tilde.op n - 1)) + B_c v + B_c E d\
-y = C x^((0 tilde.op n - 1)) . $)
+#eqn("4.23", $ cases(dot(x)^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) x^((0 tilde.op n - 1)) + B_c v + B_c E d, y = C x^((0 tilde.op n - 1)) .) $)
 
 上述推导陈述了一个非常重要的事实：一旦非线性系统被表示为全驱系统模型，就可以利用全驱系统模型的全驱特性容易地为该系统设计控制器，并且闭环系统成为一个
 
@@ -180,7 +167,7 @@ y = C x^((0 tilde.op n - 1)) . $)
 
 *问题 4.1* 对于给定的 FAS (4.18)，确定控制律 (4.19) 中的系数矩阵 $A_(0 tilde.op n - 1)$，使得
 
-#eqn("4.24", $ J_(*) = ∥G_(d y) (s)∥_(*) \, upright(" ") * upright(" ") = 2 upright(" or ") oo \, $)
+#eqn("4.24", $ J_(*) = ∥G_(d y) (s)∥_(*) \, upright(" ") * upright(" ") = 2 upright("或") oo \, $)
 
 最小化，其中 $G_(d y) (s)$ 是由下式定义的从 $d$ 到 $y$ 的传递函数：
 
@@ -194,10 +181,9 @@ y = C x^((0 tilde.op n - 1)) . $)
 
 #eqn("4.26", $ Phi (0_(0 tilde.op n - 1)) V + B_c W = V F . $)
 
-*引理 4.1* 对于任意选定的矩阵 $F in bb(R)^(q times q) \,$，满足上述方程 (4.26) 的所有矩阵 $W in bb(R)^(r times q)$ 和 $V in bb(R)^(n r times q)$ 均由下式给出：
+*引理 4.1* 对于任意选定的矩阵 $F in bb(R)^(q times q) $，满足上述方程 (4.26) 的所有矩阵 $W in bb(R)^(r times q)$ 和 $V in bb(R)^(n r times q)$ 均由下式给出：
 
-#eqn("4.27", $ {V = V (Z \, F) = mat(delim: "[", Z; Z F; dots.v; Z F^(n - 1))\
-W = W (Z \, F) = Z F^n \, $)
+#eqn("4.27", $ cases(V = V (Z \, F) = mat(delim: "[", Z; Z F; dots.v; Z F^(n - 1)), W = W (Z \, F) = Z F^n) $)
 
 其中 $Z in bb(R)^(r times q)$ 是任意参数矩阵。
 
@@ -225,7 +211,7 @@ W = W (Z \, F) = Z F^n \, $)
 
 于是我们得到如下结果，它由 Duan (2015, p. 356) 中的定理 9.2 简化得到。
 
-*引理 4.3* 若 $Phi in bb(R)^(n times n)$ 为 Hurwitz，则对于任意正定矩阵 $Q in bb(R)^(n times n) \,$，李雅普诺夫方程
+*引理 4.3* 若 $Phi in bb(R)^(n times n)$ 为 Hurwitz，则对于任意正定矩阵 $Q in bb(R)^(n times n) $，李雅普诺夫方程
 
 #eq0($ Phi^(upright(T)) P + P Phi = - Q $)
 
@@ -245,7 +231,7 @@ $A_(0 tilde.op n - 1)$ 的显式解
 
 为了推导控制器 (4.19) 中系数矩阵 $A_(0 tilde.op n - 1)$ 的参数化解，可以直接使用命题 1.1，其可简要重述如下。
 
-*定理 4.1* 对于任意选定的矩阵 $F in bb(R)^(n r times n r) \,$，所有矩阵 $A_(0 tilde.op n - 1)$ 和 $V in bb(R)^(n r times n r)$ 满足 $det V eq.not 0$ 和
+*定理 4.1* 对于任意选定的矩阵 $F in bb(R)^(n r times n r) $，所有矩阵 $A_(0 tilde.op n - 1)$ 和 $V in bb(R)^(n r times n r)$ 满足 $det V eq.not 0$ 和
 
 #eqn("4.30", $ Phi (A_(0 tilde.op n - 1)) = V F V^(- 1) $)
 
@@ -275,7 +261,7 @@ $∥G_(d y) (s)∥_2$ 的参数化表达式
 
 基于引理 4.2 和 4.3 以及定理 4.1，可以得到以下结果，它给出了传递函数 (4.25) 的 H $""_2$ 范数的参数化表达式。
 
-*定理 4.2* 设 $F in bb(R)^(n r times n r)$ 为给定的 Hurwitz 矩阵，且 $f_i in bb(R)$ 和 $F_i in bb(R)^(n r times n r) \, i = 0 \, 1 \, 2 \, dots.h \, n r \,$ 由
+*定理 4.2* 设 $F in bb(R)^(n r times n r)$ 为给定的 Hurwitz 矩阵，且 $f_i in bb(R)$ 和 $F_i in bb(R)^(n r times n r) \, i = 0 \, 1 \, 2 \, dots.h \, n r $ 由
 
 #eqn("4.36", $ det (s I + F) = sum_(i = 0)^(n r) f_i s^i \, $)
 
@@ -290,8 +276,7 @@ $∥G_(d y) (s)∥_2$ 的参数化表达式
 
 其中 $V$ 由 (4.27) 给出，并且
 
-#eqn("4.39", $ {P_1 = - sum_(i = 0)^(n r - 1) F_i (V^(- 1) B_c E) (V^(- 1) B_c E)^(upright(T)) P_10^(- 1) (F^(upright(T)))^i\
-P_2 = - sum_(i = 0)^(n r - 1) F_i^(upright(T)) (C V)^(upright(T)) (C V) P_20^(- 1) F^i \, $)
+#eqn("4.39", $ cases(P_1 = - sum_(i = 0)^(n r - 1) F_i (V^(- 1) B_c E) (V^(- 1) B_c E)^(upright(T)) P_10^(- 1) (F^(upright(T)))^i, P_2 = - sum_(i = 0)^(n r - 1) F_i^(upright(T)) (C V)^(upright(T)) (C V) P_20^(- 1) F^i) $)
 
 其中
 
@@ -319,19 +304,17 @@ P_2 = - sum_(i = 0)^(n r - 1) F_i^(upright(T)) (C V)^(upright(T)) (C V) P_20^(- 
 
 其中 $a$ 和 $b$ 是两个正标量，作为 $F .$ 中的一个对角块包含在内。
 
-显然，在 $F \,$ 的选择中有相当多的自由度（DOFs），而另一方面，我们还有参数矩阵 $Z \,$，它提供 $r^2 n$ 个自由度。所有这些自由度都可以进一步利用来实现系统的附加性能（Duan, 1992a, 1993a; Duan et al., 2000; Duan & Zhao, 2020）。
+显然，在 $F $ 的选择中有相当多的自由度（DOFs），而另一方面，我们还有参数矩阵 $Z $，它提供 $r^2 n$ 个自由度。所有这些自由度都可以进一步利用来实现系统的附加性能（Duan, 1992a, 1993a; Duan et al., 2000; Duan & Zhao, 2020）。
 
 == 4.3 渐近干扰解耦
 
 向系统 (4.12) 添加两个输出方程，并将系统中的状态 $x^((0 tilde.op n - 1))$ 替换为测量输出 $y_m$，得到如下 FAS：
 
-#eqn("4.45", $ {x^((n)) = f (y_m \, zeta \, t) + B (y_m \, zeta \, t) u + E d^((0 tilde.op k - 1)) (t)\
-y_m = C_m x^((0 tilde.op n - 1))\
-y_r = C_r x^((0 tilde.op n - 1)) + E_r d^((0 tilde.op k - 1)) (t) \, $)
+#eqn("4.45", $ cases(x^((n)) = f (y_m \, zeta \, t) + B (y_m \, zeta \, t) u + E d^((0 tilde.op k - 1)) (t), y_m = C_m x^((0 tilde.op n - 1)), y_r = C_r x^((0 tilde.op n - 1)) + E_r d^((0 tilde.op k - 1)) (t)) $)
 
 其中 $y_m in bb(R)^(m_1)$ 是测量输出，$y_r in bb(R)^(m_2)$ 是被调节输出，$C_m \,$$C_r$ 和 $E_r$ 是适当维数的系数矩阵，且干扰 $d in bb(R)^p$ 由外源系统 (4.13) 生成，或等价地，由状态空间系统 (4.14) 生成。
 
-在本节中，考虑通过动态输出反馈在上述系统 (4.45) 中实现渐近干扰解耦。目的是找到一种控制律，对具有由外源系统 (4.13) 生成的干扰 $y_m \,$ 的给定 FAS (4.45)，采用测量输出 $d$ 的反馈，使得以下渐近输出调节要求
+在本节中，考虑通过动态输出反馈在上述系统 (4.45) 中实现渐近干扰解耦。目的是找到一种控制律，对具有由外源系统 (4.13) 生成的干扰 $y_m $ 的给定 FAS (4.45)，采用测量输出 $d$ 的反馈，使得以下渐近输出调节要求
 
 #eqn("4.46", $ lim_(t arrow.r oo) y_r (t) = 0 $)
 
@@ -347,11 +330,9 @@ y_r = C_r x^((0 tilde.op n - 1)) + E_r d^((0 tilde.op k - 1)) (t) \, $)
 
 考虑以下线性系统：
 
-#eqn("4.47", $ {dot(x) = A x + B u + E_w w\
-y = C_y x\
-e = C_e x + D_(e w) w \, $)
+#eqn("4.47", $ cases(dot(x) = A x + B u + E_w w, y = C_y x, e = C_e x + D_(e w) w) $)
 
-其中 $E_w$,$C_y$,$C_e$, 和 $D_(e w)$ 是适当维数的已知矩阵；$x in bb(R)^n$ 和 $med u in bb(R)^r$ 分别为状态和控制输入；$y in bb(R)^(m_1)$ 和 $e in bb(R)^(m_2)$ 分别为量测输出和被调输出；$w in bb(R)^p$ 是由外源系统产生的干扰
+其中 $E_w$、$C_y$、$C_e$ 和 $D_(e w)$ 是适当维数的已知矩阵；$x in bb(R)^n$ 和 $med u in bb(R)^r$ 分别为状态和控制输入；$y in bb(R)^(m_1)$ 和 $e in bb(R)^(m_2)$ 分别为量测输出和被调输出；$w in bb(R)^p$ 是由外源系统产生的干扰
 
 #eqn("4.48", $ dot(w) = S w \, $)
 
@@ -367,12 +348,11 @@ e = C_e x + D_(e w) w \, $)
 
 *引理 4.4* 假设系统 (4.47) 满足假设 4.2–4.3。设该系统的控制律设计为
 
-#eqn("4.49", $ {mat(delim: "[", dot(hat(x)); dot(hat(w))) = mat(delim: "[", A, E_w; 0, S) mat(delim: "[", hat(x); hat(w)) + mat(delim: "[", B; 0) u + mat(delim: "[", K_A; K_S) (C_y hat(x) - y)\
-u = mat(delim: "[", K thin thin, Gamma - K Pi) mat(delim: "[", hat(x); hat(w)) \, $)
+#eqn("4.49", $ cases(mat(delim: "[", dot(hat(x)); dot(hat(w))) = mat(delim: "[", A, E_w; 0, S) mat(delim: "[", hat(x); hat(w)) + mat(delim: "[", B; 0) u + mat(delim: "[", K_A; K_S) (C_y hat(x) - y), u = mat(delim: "[", K thin thin, Gamma - K Pi) mat(delim: "[", hat(x); hat(w))) $)
 
 其中 $K \, med K_A$ 和 $K_S$ 是任意矩阵，使得
 
-#eqn("4.50", $ A + B K upright(" and ") mat(delim: "[", A + K_A C_y, E_w; K_S C_y, S) $)
+#eqn("4.50", $ A + B K quad "和" quad mat(delim: "[", A + K_A C_y, E_w; K_S C_y, S) $)
 
 两者均为 Hurwitz；$Gamma$ 和 $Pi$ 是以下矩阵方程的解：
 
@@ -421,20 +401,15 @@ u = mat(delim: "[", K thin thin, Gamma - K Pi) mat(delim: "[", hat(x); hat(w)) \
 
 让我们为全驱系统 (4.45) 引入以下控制律：
 
-#eqn("4.60", $ {mat(delim: "[", dot(hat(x))^((0 tilde.op n - 1)); dot(hat(d))^((0 tilde.op k - 1))) = mat(delim: "[", Phi (0_(0 tilde.op n - 1)), B_c E; 0, Phi (S_(0 tilde.op k - 1))) mat(delim: "[", hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1))) + mat(delim: "[", B_c; 0) v\
-med med med med med med med med med med med med med med med med med med med med med med med med med med med med med + mat(delim: "[", L_x; L_d) (C_m hat(x)^((0 tilde.op n - 1)) - y_m)\
-v = mat(delim: "[", - K_(0 tilde.op n - 1) quad, Gamma + K_(0 tilde.op n - 1) Pi) mat(delim: "[", hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1)))\
-u = - B^(- 1) (y_m \, zeta \, t) (f (y_m \, zeta \, t) - v) \, $)
+#eqn("4.60", $ cases(mat(delim: "[", dot(hat(x))^((0 tilde.op n - 1)); dot(hat(d))^((0 tilde.op k - 1))) = mat(delim: "[", Phi (0_(0 tilde.op n - 1)), B_c E; 0, Phi (S_(0 tilde.op k - 1))) mat(delim: "[", hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1))) + mat(delim: "[", B_c; 0) v, med med med med med med med med med med med med med med med med med med med med med med med med med med med med med + mat(delim: "[", L_x; L_d) (C_m hat(x)^((0 tilde.op n - 1)) - y_m), v = mat(delim: "[", - K_(0 tilde.op n - 1) quad, Gamma + K_(0 tilde.op n - 1) Pi) mat(delim: "[", hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1))), u = - B^(- 1) (y_m \, zeta \, t) (f (y_m \, zeta \, t) - v)) $)
 
 其中
 
-#eqn("4.61", $ {K_(0 tilde.op n - 1) = - Z_1 F_1^n V^(- 1) (F_1 \, Z_1)\
-V (F_1 \, Z_1) = mat(delim: "[", Z_1; Z_1 F_1; dots.v; Z_1 F_1^(n - 1)) \, $)
+#eqn("4.61", $ cases(K_(0 tilde.op n - 1) = - Z_1 F_1^n V^(- 1) (F_1 \, Z_1), V (F_1 \, Z_1) = mat(delim: "[", Z_1; Z_1 F_1; dots.v; Z_1 F_1^(n - 1))) $)
 
 以及
 
-#eqn("4.62", $ {Pi = mat(delim: "[", Z_2; Z_2 Phi (S_(0 tilde.op k - 1)); dots.v; Z_2 Phi^(k - 1) (S_(0 tilde.op k - 1)))\
-Gamma = - E + Z_2 Phi^k (S_(0 tilde.op k - 1)) \, $)
+#eqn("4.62", $ cases(Pi = mat(delim: "[", Z_2; Z_2 Phi (S_(0 tilde.op k - 1)); dots.v; Z_2 Phi^(k - 1) (S_(0 tilde.op k - 1))), Gamma = - E + Z_2 Phi^k (S_(0 tilde.op k - 1))) $)
 
 其中 $F_1 in bb(C)^(n r times n r) \,$$Z_1 in bb(R)^(r times n r)$ 和 $Z_2 in bb(R)^(r times k p)$ 为某些参数矩阵。应用引理 4.1、4.4 和 4.5，可得以下结果。
 
@@ -442,7 +417,7 @@ Gamma = - E + Z_2 Phi^k (S_(0 tilde.op k - 1)) \, $)
 
 #li([1.], [#set par(first-line-indent: 0pt); $L_x$ 和 $L_d$ 是任意矩阵，使得 #parbreak #eqn("4.63", $ A_(c e) = mat(delim: "[", Phi (0_(0 tilde.op n - 1)), B_c E; 0, Phi (S_(0 tilde.op k - 1))) + mat(delim: "[", L_x; L_d) mat(delim: "[", C_m, 0) $) #parbreak 稳定；])
 #v(0.2em)
-#li([2.], [#set par(first-line-indent: 0pt); 参数 $F_1$ 是 Hurwitz 的，并且与参数 $Z_1 \,$ 一起还满足条件 $det V (F_1 \, Z_1) eq.not 0$；以及])
+#li([2.], [#set par(first-line-indent: 0pt); 参数 $F_1$ 是 Hurwitz 的，并且与参数 $Z_1 $ 一起还满足条件 $det V (F_1 \, Z_1) eq.not 0$；以及])
 #v(0.2em)
 #li([3.], [#set par(first-line-indent: 0pt); 由 (4.62) 给出的 $Z_2$ 和 $Pi$ 表达式中的参数 $Gamma$ 满足 #parbreak #eqn("4.64", $ C_r mat(delim: "[", Z_2; Z_2 Phi (S_(0 tilde.op k - 1)); dots.v; Z_2 Phi^(k - 1) (S_(0 tilde.op k - 1))) + E_r = 0 . $) #parbreak 则以下闭环系统是内部渐近稳定的： #parbreak #eqn("4.65", $ mat(delim: "[", dot(x)^((0 tilde.op n - 1)); dot(hat(x))^((0 tilde.op n - 1)); dot(hat(d))^((0 tilde.op k - 1))) = mat(delim: "[", Phi (0_(0 tilde.op n - 1)), - B_c K_(0 tilde.op n - 1), A_(c 2); - L_x C_m, A_(c 1), B_c E + A_(c 2); - L_d C_m, L_d C_m, Phi (S_(0 tilde.op k - 1))) mat(delim: "[", x^((0 tilde.op n - 1)); hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1))) \, $) #parbreak 其中 #parbreak #eq0($ A_(c 1) & = Phi (0_(0 tilde.op n - 1)) + L_x C_m - B_c K_(0 tilde.op n - 1) \,\
 A_(c 2) & = B_c (Gamma + K_(0 tilde.op n - 1) Pi) . $) #parbreak 此外，对于任意初始值 $x^((0 tilde.op n - 1)) (0) \, med zeta (0)$ 和 $d^((0 tilde.op k - 1)) (0)$，以下渐近输出调节要求总是满足： #parbreak #eqn("4.66", $ lim_(t arrow.r oo) y_r (t) = 0 . $)])
@@ -454,21 +429,15 @@ A_(c 2) & = B_c (Gamma + K_(0 tilde.op n - 1) Pi) . $) #parbreak 此外，对于
 
 则相应的闭环系统由下式给出
 
-#eqn("4.68", $ {x^((n)) = E d^((0 tilde.op k - 1)) + v\
-y_m = C_m x^((0 tilde.op n - 1))\
-y_r = C_r x^((0 tilde.op n - 1)) + E_r d^((0 tilde.op k - 1)) . $)
+#eqn("4.68", $ cases(x^((n)) = E d^((0 tilde.op k - 1)) + v, y_m = C_m x^((0 tilde.op n - 1)), y_r = C_r x^((0 tilde.op n - 1)) + E_r d^((0 tilde.op k - 1)) .) $)
 
 上述式 (4.68) 也可等价地改写为以下状态空间形式：
 
-#eqn("4.69", $ {dot(x)^((0 tilde.op n - 1)) = Phi (0_(0 tilde.op n - 1)) x^((0 tilde.op n - 1)) + B_c v + B_c E d^((0 tilde.op k - 1))\
-y_m = C_m x^((0 tilde.op n - 1))\
-y_r = C_r x^((0 tilde.op n - 1)) + E_r d^((0 tilde.op k - 1)) . $)
+#eqn("4.69", $ cases(dot(x)^((0 tilde.op n - 1)) = Phi (0_(0 tilde.op n - 1)) x^((0 tilde.op n - 1)) + B_c v + B_c E d^((0 tilde.op k - 1)), y_m = C_m x^((0 tilde.op n - 1)), y_r = C_r x^((0 tilde.op n - 1)) + E_r d^((0 tilde.op k - 1)) .) $)
 
 注意到上述 (4.69) 现在是一个 LTI 系统。对上述系统 (4.69) 应用引理 4.4，我们可以设计以下控制器 $v$ 以满足渐近输出调节要求 (4.46)：
 
-#eqn("4.70", $ {mat(delim: "[", dot(hat(x))^((0 tilde.op n - 1)); dot(hat(d))^((0 tilde.op k - 1))) = mat(delim: "[", Phi (0_(0 tilde.op n - 1)), B_c E; 0, Phi (S_(0 tilde.op k - 1))) mat(delim: "[", hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1))) + mat(delim: "[", B_c; 0) v\
-med med med med med med med med med med med med med med med med med med med med med med med med med med med + mat(delim: "[", L_x; L_d) (C_m hat(x)^((0 tilde.op n - 1)) - y_m)\
-v = mat(delim: "[", - K_(0 tilde.op n - 1) quad, Gamma + K_(0 tilde.op n - 1) Pi) mat(delim: "[", hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1))) \, $)
+#eqn("4.70", $ cases(mat(delim: "[", dot(hat(x))^((0 tilde.op n - 1)); dot(hat(d))^((0 tilde.op k - 1))) = mat(delim: "[", Phi (0_(0 tilde.op n - 1)), B_c E; 0, Phi (S_(0 tilde.op k - 1))) mat(delim: "[", hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1))) + mat(delim: "[", B_c; 0) v, med med med med med med med med med med med med med med med med med med med med med med med med med med med + mat(delim: "[", L_x; L_d) (C_m hat(x)^((0 tilde.op n - 1)) - y_m), v = mat(delim: "[", - K_(0 tilde.op n - 1) quad, Gamma + K_(0 tilde.op n - 1) Pi) mat(delim: "[", hat(x)^((0 tilde.op n - 1)); hat(d)^((0 tilde.op k - 1)))) $)
 
 其中矩阵 $L_x$ 和 $L_d$ 满足定理中的第一个条件，$K_(0 tilde.op n - 1)$ 使矩阵 $Phi (K_(0 tilde.op k - 1))$ 稳定，而 $Pi$ 和 $Gamma$ 是两个满足方程的矩阵
 
@@ -482,18 +451,18 @@ v = mat(delim: "[", - K_(0 tilde.op n - 1) quad, Gamma + K_(0 tilde.op n - 1) Pi
 
 #li([1.], [#set par(first-line-indent: 0pt); 根据定理 4.1，使 $K_(0 tilde.op n - 1)$ 稳定的矩阵 $Phi (K_(0 tilde.op k - 1))$ 由 (4.61) 给出，其中参数 $F_1$ 为 Hurwitz 的，且参数矩阵 $F_1$ 和 $Z_1$ 满足条件 $det V (F_1 \, Z_1) eq.not 0$；])
 #v(0.2em)
-#li([2.], [#set par(first-line-indent: 0pt); 应用引理 4.5，将 $F$ 和 $R$ 分别替换为 $Phi (S_(0 tilde.op k - 1))$ 和 $- E \,$，容易证明由 (4.62) 给出的矩阵 $Pi$ 和 $Gamma$ 满足上述非齐次 GSE (4.71)；并且])
+#li([2.], [#set par(first-line-indent: 0pt); 应用引理 4.5，将 $F$ 和 $R$ 分别替换为 $Phi (S_(0 tilde.op k - 1))$ 和 $- E $，容易证明由 (4.62) 给出的矩阵 $Pi$ 和 $Gamma$ 满足上述非齐次 GSE (4.71)；并且])
 #v(0.2em)
 #li([3.], [#set par(first-line-indent: 0pt); 当矩阵 $Pi$ 和 $Gamma$ 由 (4.62) 给出时，矩阵方程 (4.72) 等价于条件 (4.64)。])
 #v(0.2em)
 
 由上述三个事实，立即得到定理的结论。
 
-*注 4.4* 上述定理为 FAS (4.45) 中的干扰解耦问题提供了一种参数化方法。设计自由度由参数 $F_1 in bb(C)^(n r times n r) \,$$Z_1 in bb(R)^(r times n r)$ 和 $Z_2 in bb(R)^(r times k p) \,$ 显式给出，这些参数可进一步适当选取以满足闭环系统的附加性能要求。还应注意，满足上述定理 4.3 中第一个条件的 $L_x$ 和 $L_d$ 的显式参数化解，也可以利用线性系统的状态反馈 ESA 结果 (Duan, 1992b, 1993b, 1998, 2004, 2005) 容易地建立。我们指出，在满足定理中第一个条件的 $L_x$ 和 $L_d$ 的解中通常也存在某些自由度，而动态状态反馈的情形将在下一小节进一步讨论。
+*注 4.4* 上述定理为 FAS (4.45) 中的干扰解耦问题提供了一种参数化方法。设计自由度由参数 $F_1 in bb(C)^(n r times n r) \,$$Z_1 in bb(R)^(r times n r)$ 和 $Z_2 in bb(R)^(r times k p) $ 显式给出，这些参数可进一步适当选取以满足闭环系统的附加性能要求。还应注意，满足上述定理 4.3 中第一个条件的 $L_x$ 和 $L_d$ 的显式参数化解，也可以利用线性系统的状态反馈 ESA 结果 (Duan, 1992b, 1993b, 1998, 2004, 2005) 容易地建立。我们指出，在满足定理中第一个条件的 $L_x$ 和 $L_d$ 的解中通常也存在某些自由度，而动态状态反馈的情形将在下一小节进一步讨论。
 
 === 4.3.3 动态状态反馈情形
 
-在 $C_m = I_(n r) \,$ 的情形下，我们有 $y_m = x^((0 tilde.op n - 1))$，并且控制器 (4.60) 变为动态状态反馈控制器。在本小节中，我们旨在进一步给出在动态状态反馈情形下满足定理 4.3 中第一个条件的 $L_x$ 和 $L_d$ 设计的参数化解。
+在 $C_m = I_(n r) $ 的情形下，我们有 $y_m = x^((0 tilde.op n - 1))$，并且控制器 (4.60) 变为动态状态反馈控制器。在本小节中，我们旨在进一步给出在动态状态反馈情形下满足定理 4.3 中第一个条件的 $L_x$ 和 $L_d$ 设计的参数化解。
 
 首先，让我们给出由以下定义的矩阵对 $(Phi_E \, C_I)$ 的能观性（能检测性）的一个充要条件。
 
@@ -525,8 +494,7 @@ v = mat(delim: "[", - K_(0 tilde.op n - 1) quad, Gamma + K_(0 tilde.op n - 1) Pi
 
 则 $N (s)$ 和 $D (s)$ 可写成如下形式
 
-#eqn("4.78", $ {N (s) = sum_(i = 0)^omega N_i s^i \, med N_i in bb(R)^(k p times n r)\
-D (s) = sum_(i = 0)^omega D_i s^i \, med D_i in bb(R)^(n r times n r) . $)
+#eqn("4.78", $ cases(N (s) = sum_(i = 0)^omega N_i s^i \, med N_i in bb(R)^(k p times n r), D (s) = sum_(i = 0)^omega D_i s^i \, med D_i in bb(R)^(n r times n r) .) $)
 
 有了上述准备，可以陈述以下结果。
 
@@ -536,9 +504,7 @@ D (s) = sum_(i = 0)^omega D_i s^i \, med D_i in bb(R)^(n r times n r) . $)
 
 可由下式给出
 
-#eqn("4.80", $ {mat(delim: "[", L_x; L_d) = T^(- upright(T)) G^(upright(T))\
-T = sum_(i = 0)^omega mat(delim: "[", D_i; N_i) Z_0 F_0^i\
-G = sum_(i = 0)^(omega + 1) [D_(i - 1) - Phi^(upright(T)) (0_(0 tilde.op n - 1)) D_i] Z_0 F_0^i \, $)
+#eqn("4.80", $ cases(mat(delim: "[", L_x; L_d) = T^(- upright(T)) G^(upright(T)), T = sum_(i = 0)^omega mat(delim: "[", D_i; N_i) Z_0 F_0^i, G = sum_(i = 0)^(omega + 1) [D_(i - 1) - Phi^(upright(T)) (0_(0 tilde.op n - 1)) D_i] Z_0 F_0^i) $)
 
 其中
 
@@ -577,18 +543,18 @@ $hat(N) (s)$ 和 $hat(D) (s)$ 显然右互质，因为 $D (s)$ 和 $N (s)$ 右�
 
 分别。因此由 Duan (2015) 中的定理 2.1 和 4.3 可知，所有满足 (4.79) 的矩阵 $L_x$ 和 $L_d$ 均可由 (4.80) 给出，其中 $Z_0 in bb(R)^(n r times (n r + k p))$ 是满足约束 (4.82) 的参数矩阵。至此证明完成。
 
-*注 4.5* 注意，在 $C_m = I \,$ 的情况下，我们有
+*注 4.5* 注意，在 $C_m = I $ 的情况下，我们有
 
 #eqn("4.89", $ A_(c e) & = mat(delim: "[", Phi (0_(0 tilde.op n - 1)), B_c E; 0, Phi (S_(0 tilde.op k - 1))) + mat(delim: "[", L_x; L_d) mat(delim: "[", C_m, 0)\
  & = Phi_E + mat(delim: "[", L_x; L_d) C_I . $)
 
-在这种情况下，上述定理给出了一种参数化方法，用于设计满足定理 4.3 中第一个条件的增益 $L_x$ 和 $L_d$。结合定理 4.3 和 4.5，可得到通过动态状态反馈实现渐近干扰解耦的完整参数化方法。完整的显式 DOF 由参数 $F_0$ 和 $F_1 \,$ 以及 $Z_i \,$$i = 0 \, 1 \, 2$ 组成。这些 DOF 可进一步适当地用于实现附加的系统性能要求 (Duan, 1992a, 1993a; Duan et al., 2000; Duan & Zhao, 2020)。
+在这种情况下，上述定理给出了一种参数化方法，用于设计满足定理 4.3 中第一个条件的增益 $L_x$ 和 $L_d$。结合定理 4.3 和 4.5，可得到通过动态状态反馈实现渐近干扰解耦的完整参数化方法。完整的显式 DOF 由参数 $F_0$ 和 $F_1 $ 以及 $Z_i \,$$i = 0 \, 1 \, 2$ 组成。这些 DOF 可进一步适当地用于实现附加的系统性能要求 (Duan, 1992a, 1993a; Duan et al., 2000; Duan & Zhao, 2020)。
 
 *注 4.6* 整本书仅提供了全局 FAS 方法的一种示范，而子全驱系统的控制实际上是 FAS 方法更重要的研究课题。关于子全驱系统控制的一些思想已在作者的一些论文中讨论，例如 Duan (2021g, 2023b, 2023c, 2023e)，而关于子全驱系统方法更全面的介绍在本书第二卷 (Duan, 2026b) 中给出。最终，子全驱系统中的干扰抑制与解耦无疑是重要研究课题之一。
 
 == 4.4 一个说明性示例
 
-让我们考虑图 4.1 所示的粗-精跟踪系统。设计目标是衰减（或解耦）干扰 $d \,$ 的影响，并让最终角度 $theta_2$ 跟踪一个常值参考信号（不失一般性，可将其设为零）。粗系统的功能是捕获目标，并为精系统提供“良好”的输入。
+让我们考虑图 4.1 所示的粗-精跟踪系统。设计目标是衰减（或解耦）干扰 $d $ 的影响，并让最终角度 $theta_2$ 跟踪一个常值参考信号（不失一般性，可将其设为零）。粗系统的功能是捕获目标，并为精系统提供“良好”的输入。
 
 #figcetz(fig41(), [图 4.1　粗-精跟踪系统])
 
@@ -596,8 +562,7 @@ $hat(N) (s)$ 和 $hat(D) (s)$ 显然右互质，因为 $D (s)$ 和 $N (s)$ 右�
 
 根据图 4.1，粗跟踪子系统的原始模型可建立为
 
-#eqn("4.90", $ {c_1 \( d + mu dot(d) + u_1 \) = dot(tau)_1 + a_1 tau_1\
-dot.double(theta)_1 + D_1 \( theta_1 \, dot(theta)_1 \) dot(theta)_1 + K_1 (theta_1) = tau_1 . $)
+#eqn("4.90", $ cases(c_1 \( d + mu dot(d) + u_1 \) = dot(tau)_1 + a_1 tau_1, dot.double(theta)_1 + D_1 \( theta_1 \, dot(theta)_1 \) dot(theta)_1 + K_1 (theta_1) = tau_1 .) $)
 
 对 (4.90) 中的第二个方程取微分得到
 
@@ -623,8 +588,7 @@ dot.double(theta)_1 + D_1 \( theta_1 \, dot(theta)_1 \) dot(theta)_1 + K_1 (thet
 
 与此同时，精跟踪系统的原始模型为
 
-#eqn("4.94", $ {c_2 u_2 - c_2 theta_1 = dot(tau)_2 + a_2 tau_2\
-M_2 (theta_2) dot.double(theta)_2 + D_2 (theta_2 \, dot(theta)_2) dot(theta)_2 + K_2 (theta_2) = tau_2 . $)
+#eqn("4.94", $ cases(c_2 u_2 - c_2 theta_1 = dot(tau)_2 + a_2 tau_2, M_2 (theta_2) dot.double(theta)_2 + D_2 (theta_2 \, dot(theta)_2) dot(theta)_2 + K_2 (theta_2) = tau_2 .) $)
 
 通过类似过程，也可得到精子系统的全驱系统模型，即
 
@@ -664,11 +628,7 @@ B (theta_2) & = mat(delim: "[", c_1, 0; 0, c_2 M_2^(- 1) (theta_2)) \, $)
 
 且
 
-#eqn("4.103", $ {D_1 (theta_1 \, dot(theta)_1) = 20 dot(theta)_1 sin theta_1\
-K_1 (theta_1) = 15 cos theta_1\
-M_2 (theta_2) = 2 + cos theta_2\
-D_2 (theta_2 \, dot(theta)_2) = dot(theta)_2 sin theta_2\
-K_2 (theta_2) = 2 cos theta_2 . $)
+#eqn("4.103", $ cases(D_1 (theta_1 \, dot(theta)_1) = 20 dot(theta)_1 sin theta_1, K_1 (theta_1) = 15 cos theta_1, M_2 (theta_2) = 2 + cos theta_2, D_2 (theta_2 \, dot(theta)_2) = dot(theta)_2 sin theta_2, K_2 (theta_2) = 2 cos theta_2 .) $)
 
 === 4.4.2 干扰抑制
 
@@ -678,8 +638,7 @@ K_2 (theta_2) = 2 cos theta_2 . $)
 
 因此，所考虑的系统为
 
-#eqn("4.105", $ {accent(theta, ⃛) = f (theta^((0 tilde.op 2))) + B (theta_2) u + E_0 d'\
-y = theta_2 \, $)
+#eqn("4.105", $ cases(accent(theta, ⃛) = f (theta^((0 tilde.op 2))) + B (theta_2) u + E_0 d', y = theta_2) $)
 
 其中 $E_0$ 由 (4.102) 给出，且
 
@@ -691,13 +650,11 @@ y = theta_2 \, $)
 
 相应的闭环系统可写为
 
-#eqn("4.108", $ {accent(theta, ⃛) + A_2 dot.double(theta) + A_1 dot(theta) + A_0 theta = v + E_0 d'\
-y = theta_2 \, $)
+#eqn("4.108", $ cases(accent(theta, ⃛) + A_2 dot.double(theta) + A_1 dot(theta) + A_0 theta = v + E_0 d', y = theta_2) $)
 
 也可以写成以下状态空间形式：
 
-#eqn("4.109", $ {dot(theta)^((0 tilde.op 2)) = Phi (A_(0 tilde.op 2)) theta^((0 tilde.op 2)) + B_c v + B_c E_0 d'\
-y = C theta^((0 tilde.op 2)) \, $)
+#eqn("4.109", $ cases(dot(theta)^((0 tilde.op 2)) = Phi (A_(0 tilde.op 2)) theta^((0 tilde.op 2)) + B_c v + B_c E_0 d', y = C theta^((0 tilde.op 2))) $)
 
 其中
 
@@ -789,25 +746,15 @@ beta_min lt.eq beta lt.eq beta_max \, $)
 
 其中
 
-#eqn("4.128", $ {a_1^min = 1 \, med a_1^max = 1.5\
-a_2^min = 10 \, med a_2^max = 15\
-a_3^min = 25 \, med a_3^max = 35\
-a_4^min = 75 \, med a_4^max = 115\
-alpha_min^() = 120 \, med alpha_max^() = 180\
-beta_min = 550 \, med beta_max = 820 \, $)
+#eqn("4.128", $ cases(a_1^min = 1 \, med a_1^max = 1.5, a_2^min = 10 \, med a_2^max = 15, a_3^min = 25 \, med a_3^max = 35, a_4^min = 75 \, med a_4^max = 115, alpha_min^() = 120 \, med alpha_max^() = 180, beta_min = 550 \, med beta_max = 820) $)
 
 我们得到如下次优解
 
-#eqn("4.129", $ {Z = mat(delim: "[", Z_1, Z_2)\
-Z_1 = mat(delim: "[", - 51.4807, 139.1198, 225.5578; 25.0825, 61.6422, 148.3187)\
-Z_2 = mat(delim: "[", - 128.3527, - 132.9885, 2.4666; 107.6435, 12.7195, - 43.1168) \, $)
+#eqn("4.129", $ cases(Z = mat(delim: "[", Z_1, Z_2), Z_1 = mat(delim: "[", - 51.4807, 139.1198, 225.5578; 25.0825, 61.6422, 148.3187), Z_2 = mat(delim: "[", - 128.3527, - 132.9885, 2.4666; 107.6435, 12.7195, - 43.1168)) $)
 
 以及
 
-#eqn("4.130", $ {F = upright("diag") (- a_1 \, - a_2 \, - a_3 \, - a_4 \, mat(delim: "[", - alpha, beta; - beta, - alpha))\
-a_1 = 1.15987 \, med a_2 = 10.69849\
-a_3 = 24.98112 \, med a_4 = 96.37437\
-alpha = 132.58205 \, med beta = 550.26164 . $)
+#eqn("4.130", $ cases(F = upright("diag") (- a_1 \, - a_2 \, - a_3 \, - a_4 \, mat(delim: "[", - alpha, beta; - beta, - alpha)), a_1 = 1.15987 \, med a_2 = 10.69849, a_3 = 24.98112 \, med a_4 = 96.37437, alpha = 132.58205 \, med beta = 550.26164 .) $)
 
 对应于这些优化值，闭环极点为
 
@@ -841,10 +788,7 @@ dot(theta)_1 (0) & = dot.double(theta)_1 (0) = dot(theta)_2 (0) = dot.double(the
 
 极点配置方法也可用于设计控制律 (4.107) 中的系数矩阵 $A_(0 tilde.op 2)$。为了比较，我们还利用 place 函数得到了 $A_(0 tilde.op 2)$ 的另一个解。为了进行公平比较，闭环极点按 (4.131) 选取，并得到增益矩阵 $A_(0 tilde.op 2)$ 为
 
-#eqn("4.137", $ {A_(0 tilde.op 2) = mat(delim: "[", A_0, A_1, A_2)\
-A_0 = mat(delim: "[", 7.5039 times 10^4, 3.4648 times 10^5; - 1.0785 times 10^5, - 3.7044 times 10^5)\
-A_1 = mat(delim: "[", 1.2860 times 10^4, 3.7057 times 10^4; - 3.6006 times 10^4, - 2.7607 times 10^4)\
-A_2 = mat(delim: "[", - 1.6119 times 10^2, 7.4253 times 10^2; - 4.1287 times 10^2, - 2.3719 times 10^2) . $)
+#eqn("4.137", $ cases(A_(0 tilde.op 2) = mat(delim: "[", A_0, A_1, A_2), A_0 = mat(delim: "[", 7.5039 times 10^4, 3.4648 times 10^5; - 1.0785 times 10^5, - 3.7044 times 10^5), A_1 = mat(delim: "[", 1.2860 times 10^4, 3.7057 times 10^4; - 3.6006 times 10^4, - 2.7607 times 10^4), A_2 = mat(delim: "[", - 1.6119 times 10^2, 7.4253 times 10^2; - 4.1287 times 10^2, - 2.3719 times 10^2) .) $)
 
 对应于上述解的仿真也已进行，结果同样示于图 4.2 和图 4.3 以作比较。显然可以看出，所提方法在干扰抑制和控制能量消耗意义下更为有效。
 
@@ -868,9 +812,7 @@ A_2 = mat(delim: "[", - 1.6119 times 10^2, 7.4253 times 10^2; - 4.1287 times 10^
 
 #fig("figures/fig_4_3.jpg", [图 4.3　控制输入])
 
-#eqn("4.141", $ {accent(theta, ⃛) = f (theta^((0 tilde.op 2))) + B (theta_2) u + E_(0 tilde.op 1) d^((0 tilde.op 1))\
-y_r = C_r theta^((0 tilde.op 2)) + E_r d^((0 tilde.op 1)) (t)\
-y_m = C_m theta^((0 tilde.op 2)) \, $)
+#eqn("4.141", $ cases(accent(theta, ⃛) = f (theta^((0 tilde.op 2))) + B (theta_2) u + E_(0 tilde.op 1) d^((0 tilde.op 1)), y_r = C_r theta^((0 tilde.op 2)) + E_r d^((0 tilde.op 1)) (t), y_m = C_m theta^((0 tilde.op 2))) $)
 
 其中
 
@@ -888,8 +830,7 @@ $Pi$ 和 $Gamma$ 的设计
 
 根据定理 4.3，控制律 (4.60) 中矩阵 $Pi$ 和 $Gamma$ 的参数化表达式可由下式给出
 
-#eqn("4.145", $ {Pi = mat(delim: "[", Z; Z Phi (S_(0 tilde.op 1)); Z [Phi (S_(0 tilde.op 1))]^2)\
-Gamma = - E_(0 tilde.op 1) + Z Phi^3 (S_(0 tilde.op 1)) \, $)
+#eqn("4.145", $ cases(Pi = mat(delim: "[", Z; Z Phi (S_(0 tilde.op 1)); Z [Phi (S_(0 tilde.op 1))]^2), Gamma = - E_(0 tilde.op 1) + Z Phi^3 (S_(0 tilde.op 1))) $)
 
 其中实参数矩阵
 
@@ -947,10 +888,7 @@ L_d & = mat(delim: "[", 0, 0, 0, 0, 50, 0; 0, 0, 0, 0, - 510, 0) . $)
 
 #fig("figures/fig_4_4.jpg", [图 4.4　调节后的角度])
 
-#eqn("4.158", $ {mat(delim: "[", dot(hat(theta))^((0 tilde.op 2)); dot(hat(d))^((0 tilde.op 1))) = mat(delim: "[", Phi (0_(0 tilde.op 2)), B_c E_(0 tilde.op 1); 0, Phi (S_(0 tilde.op 1))) mat(delim: "[", hat(theta)^((0 tilde.op 2)); hat(d)^((0 tilde.op 1))) + mat(delim: "[", B_c; 0) v\
-med med med med med med med med med med med med med med med med med med med med med med med med med + mat(delim: "[", L_x; L_d) (hat(theta)^((0 tilde.op 2)) - theta^((0 tilde.op 2)))\
-v = mat(delim: "[", - K_(0 tilde.op 2) thin, Gamma + K_(0 tilde.op 2) Pi) mat(delim: "[", hat(theta)^((0 tilde.op 2)); hat(d)^((0 tilde.op 1)))\
-u = - B^(- 1) (theta_2) (f (theta^((0 tilde.op 2))) - v) \, $)
+#eqn("4.158", $ cases(mat(delim: "[", dot(hat(theta))^((0 tilde.op 2)); dot(hat(d))^((0 tilde.op 1))) = mat(delim: "[", Phi (0_(0 tilde.op 2)), B_c E_(0 tilde.op 1); 0, Phi (S_(0 tilde.op 1))) mat(delim: "[", hat(theta)^((0 tilde.op 2)); hat(d)^((0 tilde.op 1))) + mat(delim: "[", B_c; 0) v, med med med med med med med med med med med med med med med med med med med med med med med med med + mat(delim: "[", L_x; L_d) (hat(theta)^((0 tilde.op 2)) - theta^((0 tilde.op 2))), v = mat(delim: "[", - K_(0 tilde.op 2) thin, Gamma + K_(0 tilde.op 2) Pi) mat(delim: "[", hat(theta)^((0 tilde.op 2)); hat(d)^((0 tilde.op 1))), u = - B^(- 1) (theta_2) (f (theta^((0 tilde.op 2))) - v)) $)
 
 其中 $Pi$ 和 $Gamma$ 由 (4.150) 给出，$K_(0 tilde.op 2)$ 由 (4.151)–(4.153) 给出，$L_x$ 和 $L_d$ 分别由 (4.155) 和 (4.156) 给出。
 

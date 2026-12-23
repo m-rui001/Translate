@@ -22,7 +22,10 @@
 即 $hat(alpha)_i = x_(i .)/n_i - hat(mu)$。因此
 #eqn("13.1.2", $ hat(mu) = 1/n_(dot.c) x_(dot.c dot.c) quad "and" quad hat(alpha)_i = 1/n_i x_(i .) - hat(mu). $)
 把 $mu$ 与 $alpha_i$（$i = 1, dots, k$）的最小二乘估计代入误差平方和，得到最小二乘极小值。记该最小值为 $s^2$，
-#eqn("13.1.3", $ s^2 = sum_(i j) (x_(i j) - hat(mu) - hat(alpha)_i)^2 = sum_(i j) (x_(i j) - x_(dot.c dot.c)/n_(dot.c) - (x_(i .)/n_i - x_(dot.c dot.c)/n_(dot.c)))^2 = sum_(i j) (x_(i j) - x_(i .)/n_i)^2 = sum_(i j) (x_(i j) - x_(dot.c dot.c)/n_(dot.c))^2 - sum_(i j) (x_(i .)/n_i - x_(dot.c dot.c)/n_(dot.c))^2. $)
+#eqn("13.1.3", $ s^2 &= sum_(i j) (x_(i j) - hat(mu) - hat(alpha)_i)^2 \
+    &= sum_(i j) (x_(i j) - x_(dot.c dot.c)/n_(dot.c) - (x_(i .)/n_i - x_(dot.c dot.c)/n_(dot.c)))^2 \
+    &= sum_(i j) (x_(i j) - x_(i .)/n_i)^2 \
+    &= sum_(i j) (x_(i j) - x_(dot.c dot.c)/n_(dot.c))^2 - sum_(i j) (x_(i .)/n_i - x_(dot.c dot.c)/n_(dot.c))^2. $)
 展开平方时中间项变为 $-2 sum_(i j) (x_(i .)/n_i - x_(dot.c dot.c)/n_(dot.c))^2$，从而得到 (13.1.3) 中的表达式。此外有如下恒等式：
 #ceq($ sum_(i j) (x_(i .)/n_i - x_(dot.c dot.c)/n_(dot.c))^2 = sum_(i=1)^k n_i (x_(i .)/n_i - x_(dot.c dot.c)/n_(dot.c))^2 = sum_i x_(i .)^2/n_i - x_(dot.c dot.c)^2/n_(dot.c). $)
 现在考虑假设 $H_o: alpha_1 = alpha_2 = dots.c = alpha_k$，它等价于假设 $alpha_1 = alpha_2 = dots.c = alpha_k = 0$，因为按假定 $sum_i n_i alpha_i = 0$。如前进行，零假设 $H_o$ 下的最小二乘极小值（记作 $s_0^2$）为
@@ -55,21 +58,39 @@
 其中 $EE[dot]$ 表示期望值算子。正态性假定对检验假设与发展某些分布方面是必需的；不过多元变异分析也可不诉诸任何分布假定而建立。在实标量变量情形，我们极小化误差平方和，因为变异只涉及单个标量变量。在向量情形，若取 $E_(i j)$ 各元素平方之和 $E'_(i j) E_(i j)$ 并对所有 $i, j$ 求和，则只考虑了 $E_(i j)$ 各元素各自的变异；但向量情形中向量各元素之间存在联合变异，也须计入。因此应考虑全部平方项与交叉乘积项，即整个平方与交叉乘积矩阵。它由 $E_(i j) E'_(i j)$ 给出，故应考虑此矩阵并进行某种极小化。考虑
 #eqn("13.2.2", $ sum_(i j) E_(i j) E'_(i j) = sum_(i j) [X_(i j) - M - A_i][X_(i j) - M - A_i]'. $)
 为得到 $M$ 与 $A_i$（$i = 1, dots, k$）的估计，以极小化 $sum_(i j) E_(i j) E'_(i j)$ 的迹为准则。此迹中有形如 $[X_(i j) - M - A_i]'[X_(i j) - M - A_i]$ 的项。于是
-#ceq($ (partial)/(partial M) "tr"(sum_(i j) E_(i j) E'_(i j)) = sum_(i j) (partial)/(partial M) [X_(i j) - M - A_i]'[X_(i j) - M - A_i] = O => sum_(i j) X_(i j) - n_(dot.c) M - sum_i n_i A_i = O => hat(M) = 1/n_(dot.c) X_(dot.c dot.c), $)
+#ceq($ (partial)/(partial M) "tr"(sum_(i j) E_(i j) E'_(i j)) &= sum_(i j) (partial)/(partial M) [X_(i j) - M - A_i]'[X_(i j) - M - A_i] \
+    &= O \
+    &=> sum_(i j) X_(i j) - n_(dot.c) M - sum_i n_i A_i \
+    &= O \
+    &=> hat(M) \
+    &= 1/n_(dot.c) X_(dot.c dot.c), $)
 注意到已假定 $sum_i n_i A_i = O$。现在对特定 $i$ 关于 $A_i$ 求 $sum_(i j) E_(i j) E'_(i j)$ 的迹的导数，有
-#ceq($ (partial)/(partial A_i) "tr"(sum_(i j) E_(i j) E'_(i j)) = (partial)/(partial A_i) sum_(i j) [X_(i j) - M - A_i]'[X_(i j) - M - A_i] = O => sum_j [X_(i j) - M - A_i] = O => hat(A)_i = 1/n_i X_(i .) - hat(M) = 1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c). $)
+#ceq($ (partial)/(partial A_i) "tr"(sum_(i j) E_(i j) E'_(i j)) &= (partial)/(partial A_i) sum_(i j) [X_(i j) - M - A_i]'[X_(i j) - M - A_i] \
+    &= O \
+    &=> sum_j [X_(i j) - M - A_i] \
+    &= O \
+    &=> hat(A)_i \
+    &= 1/n_i X_(i .) - hat(M) \
+    &= 1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c). $)
 注意 $hat(M)$ 与 $hat(A)_i$（$i = 1, dots, k$）都只有一个临界向量。因此临界点或对应迹的极小值或极大值。但对任意 $M, A_i$，最大值出现在正无穷，故临界点 $(hat(M), hat(A)_i, i = 1, dots, k)$ 对应极小值。在这些估计处求值后，平方与交叉乘积矩阵（记作 $S$）如下：
-#eqn("13.2.3", $ S = sum_(i j) [X_(i j) - hat(M) - hat(A)_i][X_(i j) - hat(M) - hat(A)_i]' = sum_(i j) (X_(i j) - 1/n_i X_(i .))(X_(i j) - 1/n_i X_(i .))' = sum_(i j) (X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))(X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))' - sum_i n_i (1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))(1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))'. $)
+#eqn("13.2.3", $ S &= sum_(i j) [X_(i j) - hat(M) - hat(A)_i][X_(i j) - hat(M) - hat(A)_i]' \
+    &= sum_(i j) (X_(i j) - 1/n_i X_(i .))(X_(i j) - 1/n_i X_(i .))' \
+    &= sum_(i j) (X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))(X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))' - sum_i n_i (1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))(1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))'. $)
 注意如标量情形，中间项与最后一项将合并为上式中的第二项。现在施加假设 $H_o: A_1 = A_2 = dots.c = A_k = O$。注意 $A_j$ 相等自动意味着每个均为零，因为按模型 (13.2.1) 中的初始假定其加权和为零。在此假设下，模型为 $X_(i j) = M + E_(i j)$，按单变量情形进行，得到如下平方与交叉乘积矩阵（记作 $S_0$）：
 #eqn("13.2.4", $ S_0 = sum_(i j) (X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))(X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))', $)
 因此由 $A_i$ 引起的平方与交叉乘积矩阵为差
 #eqn("13.2.5", $ S_0 - S = sum_(i j) n_i (1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))(1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))'. $)
 于是多元数据的总变异有如下分解：
 #ceq($ S_0 = [S_0 - S] + S, quad "总变异" = ["由" A_i "引起的变异"] + ["残差变异"], $)
-#ceq($ sum_(i j) (X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))(X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))' = sum_(i j) n_i (1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))(1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))' + sum_(i j) (X_(i j) - 1/n_i X_(i .))(X_(i j) - 1/n_i X_(i .))'. $)
+#ceq($ sum_(i j) (X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))(X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))' &= sum_(i j) n_i (1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))(1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))' \
+    &quad + sum_(i j) (X_(i j) - 1/n_i X_(i .))(X_(i j) - 1/n_i X_(i .))'. $)
 在随机分量 $E_(i j) ~ N_p (O, Sigma)$（$Sigma > O$）的正态性假定下，由第 5 章的结果（$W_p (nu, Sigma)$ 表示自由度为 $nu$、参数矩阵为 $Sigma$ 的 Wishart 分布）有如下性质：
 #ceq($ "总变异" = S_0 = sum_(i j) (X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))(X_(i j) - 1/n_(dot.c) X_(dot.c dot.c))', quad S_0 ~ W_p (n_(dot.c) - 1, Sigma); $)
-#ceq($ "由" A_i "引起的变异" = S_0 - S = sum_(i j) n_i (1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))(1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))', quad S_0 - S ~ W_p (k - 1, Sigma) quad "under" A_1 = dots.c = A_k = O; $)
+#ceq($ "由" A_i "引起的变异" &= S_0 - S \
+    &= sum_(i j) n_i (1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))(1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))', quad S_0 - S ~ W_p (k - 1, Sigma) quad "under" A_1 \
+    &= dots.c \
+    &= A_k \
+    &= O; $)
 #ceq($ "残差变异" = S = sum_(i j) (X_(i j) - 1/n_i X_(i .))(X_(i j) - 1/n_i X_(i .))', quad S ~ W_p (n_(dot.c) - k, Sigma). $)
 可以把这些结果汇总成表格，称为多元变异分析表或 MANOVA 表，其中 df 表示相应 Wishart 分布的自由度，SSP 表示平方与交叉乘积矩阵。
 
@@ -90,7 +111,10 @@
 来自第 $i$ 个样本或第 $i$ 组（或接受第 $i$ 种处理的小区）的样本值为 $X_(i 1), X_(i 2), dots, X_(i n_i)$。此情形平均为 $sum_(j=1)^(n_i) X_(i j)/n_i = X_(i .)/n_i$，第 $i$ 个样本平方与乘积矩阵为
 #ceq($ S_i = sum_(j=1)^(n_i) (X_(i j) - X_(i .)/n_i)(X_(i j) - X_(i .)/n_i)'. $)
 由第 5 章，当 $E_(i j) ~ N_p (O, Sigma)$、$Sigma > O$ 时 $S_i ~ W_p (n_i - 1, Sigma)$。于是残差平方与乘积矩阵（记作矩阵 $V$）可写作
-#eqn("13.2.6", $ V = sum_(i j) (X_(i j) - X_(i .)/n_i)(X_(i j) - X_(i .)/n_i)' = sum_(i=1)^k sum_(j=1)^(n_i) (X_(i j) - X_(i .)/n_i)(X_(i j) - X_(i .)/n_i)' = sum_(i=1)^k S_i = S_1 + S_2 + dots.c + S_k, $)
+#eqn("13.2.6", $ V &= sum_(i j) (X_(i j) - X_(i .)/n_i)(X_(i j) - X_(i .)/n_i)' \
+    &= sum_(i=1)^k sum_(j=1)^(n_i) (X_(i j) - X_(i .)/n_i)(X_(i j) - X_(i .)/n_i)' \
+    &= sum_(i=1)^k S_i \
+    &= S_1 + S_2 + dots.c + S_k, $)
 其中 $S_i ~ W_p (n_i - 1, Sigma)$，$i = 1, dots, k$，且 $S_i$ 独立分布，因为 $k$ 组的样本值在组内与组间相互独立分布。因此 $S ~ W_p (nu, Sigma)$，$nu = (n_1 - 1) + (n_2 - 1) + dots.c + (n_k - 1) = n_(dot.c) - k$。注意 $overline(X)_i = X_(i .)/n_i$ 有 $"Cov"(overline(X)_i) = 1/n_i Sigma$，故 $sqrt(n_i)(overline(X)_i - overline(X))$ 为 iid $N_p (O, Sigma)$，其中 $overline(X) = X_(dot.c dot.c)/n_(dot.c)$。则由处理或由 $A_i$ 引起的平方与乘积矩阵（记作 $U$）如下：
 #ceq($ U = sum_(i=1)^k n_i (1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))(1/n_i X_(i .) - 1/n_(dot.c) X_(dot.c dot.c))' = sum_(i=1)^k n_i (overline(X)_i - overline(X))(overline(X)_i - overline(X))'. $)
 由于 $sqrt(n_i)(overline(X)_i - overline(X))$ 为 iid $N_p (O, Sigma)$，$U ~ W_p (k - 1, Sigma)$。而且 $U$ 与 $V$ 独立分布。原因如下：向量 $X_(i j) - X_(i .)/n_i$ 与 $X_(i .)/n_i$ 独立分布，因为正态样本中样本均值与样本方差（协方差矩阵）独立；故 $U$ 与 $V$ 独立分布。因此有如下结果：
@@ -104,7 +128,8 @@
 设 $E_(i j) ~ N_p (O, Sigma)$，$Sigma > O$，并设有来自与 $k$ 种处理相关的 $k$ 个组、容量为 $n_1, dots, n_k$ 的简单随机样本。则似然函数 $L$ 如下：
 #eqn("13.3.1", $ L = product_(i j) (e^(-1/2 (X_(i j) - M - A_i)' Sigma^(-1) (X_(i j) - M - A_i)))/((2 pi)^(p/2) |Sigma|^(1/2)) = (e^(-1/2 sum_(i j) (X_(i j) - M - A_i)' Sigma^(-1) (X_(i j) - M - A_i)))/((2 pi)^(p n_(dot.c)/2) |Sigma|^(n_(dot.c)/2)). $)
 $M$ 的极大似然估计/估计量（MLE）为 $hat(M) = X_(dot.c dot.c)/n_(dot.c) = overline(X)$，$A_i$ 的为 $hat(A)_i = X_(i .)/n_i - hat(M)$。为了得到 $Sigma$ 的 MLE，先注意指数是实标量，故等于其迹；把 $M$ 与 $A_i$ 的 MLE 代入后，指数可表示为
-#ceq($ -1/2 sum_(i j) [X_(i j) - hat(M) - hat(A)_i]' Sigma^(-1) [X_(i j) - hat(M) - hat(A)_i] = -1/2 sum_(i j) "tr"((X_(i j) - X_(i .)/n_i)' Sigma^(-1) (X_(i j) - X_(i .)/n_i)) = -1/2 sum_(i j) "tr"(Sigma^(-1) (X_(i j) - X_(i .)/n_i)(X_(i j) - X_(i .)/n_i)'). $)
+#ceq($ -1/2 sum_(i j) [X_(i j) - hat(M) - hat(A)_i]' Sigma^(-1) [X_(i j) - hat(M) - hat(A)_i] &= -1/2 sum_(i j) "tr"((X_(i j) - X_(i .)/n_i)' Sigma^(-1) (X_(i j) - X_(i .)/n_i)) \
+    &= -1/2 sum_(i j) "tr"(Sigma^(-1) (X_(i j) - X_(i .)/n_i)(X_(i j) - X_(i .)/n_i)'). $)
 按第 3 章估计程序，得 $Sigma$ 的 MLE 为
 #eqn("13.3.2", $ hat(Sigma) = 1/n_(dot.c) sum_(i j) (X_(i j) - X_(i .)/n_i)(X_(i j) - X_(i .)/n_i)'. $)
 代入 $hat(M)$、$hat(A)_i$ 与 $hat(Sigma)$ 后，似然比准则 $lambda$ 中的指数变为 $-1/2 n_(dot.c) "tr"(I_p) = -1/2 n_(dot.c) p$。故一般模型下似然函数 $L$ 的最大值为
@@ -135,8 +160,11 @@ $lambda$ 的一一函数为
 由 (13.3.7) 易见，$w$ 的 $h$ 阶矩具有独立分布的实标量 1 型 beta 随机变量之积的 $h$ 阶矩的形式。即
 #eqn("13.3.9", $ EE[w^h] = EE[w_1 w_2 dots.c w_p]^h, quad w = w_1 w_2 dots.c w_p, $)
 其中 $w_1, dots, w_p$ 独立分布，$w_j$ 为实标量 1 型 beta 随机变量，参数为 $((n_(dot.c) - k)/2 - (j - 1)/2, (k - 1)/2)$，$j = 1, dots, p$，要求 $n_(dot.c) - k > p - 1$ 且 $n_(dot.c) > k + p - 1$。因此 $w$ 的精确密度可由独立实标量 1 型 beta 随机变量之积的密度得到。对 $p$ 与 $k$ 的特殊值，可得初等函数形式的精确密度。不过一般情形下，与 (13.3.7) 所指定 $EE[w^h]$ 对应的精确密度可用 $G$ 函数表示；对 (13.3.8) 所给 $EE[lambda^h]$，精确密度可用 $H$ 函数表示。这些表示如下（记 $w$ 与 $lambda$ 的密度分别为 $f_w (w)$ 与 $f_lambda (lambda)$）：
-#eqn("13.3.10", $ f_w (w) = C_(p, k) G_(p, p)^(p, 0) (w | (n_(dot.c) - 1)/2 - (j - 1)/2 - 1, j = 1, dots, p; (n_(dot.c) - k)/2 - (j - 1)/2 - 1, j = 1, dots, p), quad 0 < w <= 1, $)
-#eqn("13.3.11", $ f_lambda (lambda) = C_(p, k) H_(p, p)^(p, 0) (lambda | ((n_(dot.c) - 1)/2 - (j - 1)/2 - n_(dot.c)/2, n_(dot.c)/2), j = 1, dots, p; ((n_(dot.c) - k)/2 - (j - 1)/2 - n_(dot.c)/2, n_(dot.c)/2), j = 1, dots, p), quad 0 < lambda <= 1, $)
+#eqn("13.3.10", $ f_w (w) &= C_(p, k) G_(p, p)^(p, 0) (w | (n_(dot.c) - 1)/2 - (j - 1)/2 - 1, j = 1, dots, p; (n_(dot.c) - k)/2 - (j - 1)/2 - 1, j = 1, dots, p), \
+    &quad 0 < w <= 1, $)
+#eqn("13.3.11", $ &f_lambda (lambda) \
+    &= C_(p, k) H_(p, p)^(p, 0) (lambda | ((n_(dot.c) - 1)/2 - (j - 1)/2 - n_(dot.c)/2, n_(dot.c)/2), j = 1, dots, p; ((n_(dot.c) - k)/2 - (j - 1)/2 - n_(dot.c)/2, n_(dot.c)/2), j = 1, dots, p), \
+    &quad 0 < lambda <= 1, $)
 其中 $n_(dot.c) > p + k - 1$，$p >= 1$，其他处 $f_w (w) = 0$、$f_lambda (lambda) = 0$。$G$ 与 $H$ 函数的计算可借助 Mathematica、MAPLE 等符号计算软件包完成。$G$ 与 $H$ 函数的理论考虑、应用及若干特例见 Mathai (1993) 与 Mathai、Saxena 和 Haubold (2010)。其中列出的特例也可用于计算 (13.3.10) 与 (13.3.11) 特定情形的密度。下一节列出某些特殊情形的显式密度结构。
 
 #heading(level: 3, outlined: true, bookmarked: true)[13.3.3　若干特殊情形]

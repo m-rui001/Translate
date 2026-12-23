@@ -84,7 +84,7 @@
   content((3.45, 1.36), text(size: 7.2pt, {[$bold(u)_i$]}))
   line((2.1, 0.64), (3.2, 0.64), stroke: 0.7pt + rgb("#2e5f7a"), mark: (end: "stealth", scale: 0.5))
   line((3.5, 0.64), (4.6, 0.64), stroke: 0.7pt + rgb("#2e5f7a"), mark: (end: "stealth", scale: 0.5))
-  content((5.25, 0.64), text(size: 6.7pt, {[$j_"decay"^"K"$, $j_"decay"^"Na"$]}))
+  content((5.25, 0.56), text(size: 6.1pt, {[$j_"decay"^"K"$, $j_"decay"^"Na"$]}))
   line((4.25, 0.08), (5.1, 0.08), stroke: 0.7pt + rgb("#4c7f9b"), mark: (end: "stealth", scale: 0.5))
   content((5.5, 0.08), text(size: 7.2pt, {[$bold(u)_e$]}))
   content((0, -0.42), text(size: 6.8pt, fill: luma(60), {[跨膜转运：漏通道 $j_"leak"^"Na", j_"leak"^"K", j_"leak"^"Cl"$；$"Na"^+ slash "K"^+$ 泵 $j_"pump"$；跨膜水流 $w_m$]}))

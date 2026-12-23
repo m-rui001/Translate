@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(7)
+#counter(math.equation).update(0)
 = 第 7 章　亚组分析 <subgroup>
 
 #fig-block((image("../figures/ch07_ch07-0002_fassade.jpg", width: 100%),), none)
@@ -155,7 +157,7 @@ Borenstein 和同事@borenstein2011introduction[第 19 章]#h(0pt) 认为所有�
 
 == 7.3　#emph[R] <subgroup-R>
 
-中的子组分析 是时候实现我们在 #emph[R] 中学到的知识了。使用 #strong[{meta}] 包进行子组分析相对简单。在#strong[{meta}]中的每个元分析函数中，都可以指定`subgroup`参数#footnote[在旧版本的#strong[{meta}]中（版本5.0-0之前），该参数称为`byvar`。]。这告诉函数哪个效应大小属于哪个子组并运行子组分析。 `subgroup` 参数接受 `character`、`factor`、`logical` 或 `numeric` 变量。我们唯一需要注意的是同一亚组中的研究具有完全相同的标签。
+中的子组分析 是时候实现我们在 #emph[R] 中学到的知识了。使用 #strong[meta] 包进行子组分析相对简单。在#strong[meta]中的每个元分析函数中，都可以指定`subgroup`参数#footnote[在旧版本的#strong[meta]中（版本5.0-0之前），该参数称为`byvar`。]。这告诉函数哪个效应大小属于哪个子组并运行子组分析。 `subgroup` 参数接受 `character`、`factor`、`logical` 或 `numeric` 变量。我们唯一需要注意的是同一亚组中的研究具有完全相同的标签。
 
 在这个例子中，我们再次使用我们的`m.gen`荟萃分析对象。我们用来计算荟萃分析的`ThirdWave`数据集包含一些带有子组信息的列。在这里，我们想要检查高偏倚风险与低偏倚风险的研究之间是否存在效应大小差异。偏差风险信息存储在`RiskOfBias`列中。
 
@@ -165,7 +167,7 @@ Borenstein 和同事@borenstein2011introduction[第 19 章]#h(0pt) 认为所有�
 
 我们看到数据集中的每项研究都有一个标签，指定其偏倚评估风险。当我们使用`metagen`计算荟萃分析时，该信息被内部保存在`m.gen`对象中。因此，要进行子组分析，我们可以使用 `update` 函数，为其提供 `m.gen` 对象，并使用 `subgroup` 参数来指定数据集中的哪一列包含子组标签。
 
-之前，我们还介绍了可以在有或没有跨亚组的 $τ^2$ 共同估计的情况下进行亚组分析。这可以在 #strong[{meta}] 中通过将 `tau.common` 设置为 `TRUE` 或 `FALSE` 来控制。现在，让我们使用每个子组中研究间异质性方差的单独估计。
+之前，我们还介绍了可以在有或没有跨亚组的 $τ^2$ 共同估计的情况下进行亚组分析。这可以在 #strong[meta] 中通过将 `tau.common` 设置为 `TRUE` 或 `FALSE` 来控制。现在，让我们使用每个子组中研究间异质性方差的单独估计。
 
 在我们的示例中，我们希望应用固定效应（复数）模型，并假设使用随机效应模型汇总子组内的研究。鉴于 `m.gen` 包含随机效应模型的结果（因为我们将 `comb.fixed` 设置为 `FALSE`，将 `comb.random` 设置为 `TRUE`），因此我们无需更改任何内容。由于最初的荟萃分析是使用随机效应模型进行的，因此`update`自动假设亚组内的研究也应使用随机效应模型进行汇总。
 
@@ -207,7 +209,7 @@ Borenstein 和同事@borenstein2011introduction[第 19 章]#h(0pt) 认为所有�
 [表 7.1　按偏倚风险分组的亚组分析结果])
 
 #callout("boxempty", none)[
-在上表中，第三列中的两个 $p$ 值显示子组特定效应是否显着。我们可以看到，高偏倚风险和低偏倚风险研究都是如此。同时，$p_("subgroup")$下的值表明，高偏倚风险和低偏倚风险研究之间的效果\_差异\_并不显着。
+在上表中，第三列中的两个 $p$ 值显示子组特定效应是否显着。我们可以看到，高偏倚风险和低偏倚风险研究都是如此。同时，$p_("subgroup")$下的值表明，高偏倚风险和低偏倚风险研究之间的效果_差异_并不显着。
 
 要提取子组特定的 $p$ 值，需要将 `update` 的结果保存到对象，然后使用 `$` 运算符从该对象中提取 `pval.random.w` 元素。
 

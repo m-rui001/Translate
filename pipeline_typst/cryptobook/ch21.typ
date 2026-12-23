@@ -16,17 +16,17 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$upright("Cert")_P$], [arrow.r.long], [],
+    [$upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := upright("Enc")_P(k, upright("id")_Q), sigma := upright("Sig")_Q(c, upright("id")_P), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$P$],
     [$dots.h.c$], [], [],
     [$P$], [---], [],
-    [$upright("Cert")_P$], [arrow.r.long], [],
+    [$upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c, sigma$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
   )
 ]
 
@@ -46,10 +46,10 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := upright("Enc")_P(k, upright("id")_Q), sigma := upright("Sig")_Q(r, c), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$P$],
   )
 ]
@@ -70,11 +70,11 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
-    [$r, upright("Cert")_R$], [arrow.r.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
+    [$r, upright("Cert")_R$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := upright("Enc")_P(k, upright("id")_Q), sigma := upright("Sig")_Q(r, c), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$R$],
   )
 ]
@@ -95,10 +95,10 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := upright("Enc")_P(k), sigma := upright("Sig")_Q(r, c, upright("id")_P), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$P$],
   )
 ]
@@ -111,16 +111,16 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := upright("Enc")_P(k), sigma := upright("Sig")_Q(r, c, upright("id")_P), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$P$],
     [$dots.h.c$], [], [],
     [$P$], [---], [],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$R$],
-    [$c, sigma := upright("Sig")_R(r, c, upright("id")_P), upright("Cert")_R$], [arrow.l.long], [],
+    [$c, sigma := upright("Sig")_R(r, c, upright("id")_P), upright("Cert")_R$], [$arrow.l.long$], [],
   )
 ]
 
@@ -138,10 +138,10 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := upright("Enc")_P(k, r), sigma := upright("Sig")_Q(r, c, upright("id")_P), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$P$],
   )
 ]
@@ -154,11 +154,11 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
-    [$c := upright("Enc")_P(k, r), sigma := upright("Sig")_Q(r, c, upright("id")_P), upright("Cert")_Q$], [arrow.l.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
+    [$c := upright("Enc")_P(k, r), sigma := upright("Sig")_Q(r, c, upright("id")_P), upright("Cert")_Q$], [$arrow.l.long$], [],
     [], [], [$P$],
     [], [], [$k$],
-    [$c, sigma := upright("Sig")_R(r, c, upright("id")_P), upright("Cert")_R$], [arrow.l.long], [],
+    [$c, sigma := upright("Sig")_R(r, c, upright("id")_P), upright("Cert")_R$], [$arrow.l.long$], [],
     [], [], [$R$],
   )
 ]
@@ -179,16 +179,16 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := upright("Enc")_P(k, upright("id")_Q), sigma := upright("Sig")_Q(r, c, upright("id")_P), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$P$],
     [$dots.h.c$], [], [],
     [$P$], [---], [],
-    [$r, upright("Cert")_P$], [arrow.r.long], [],
+    [$r, upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$R$],
-    [$c := upright("Enc")_P(k, upright("id")_R), sigma := upright("Sig")_R(r, c, upright("id")_P), upright("Cert")_R$], [arrow.l.long], [],
+    [$c := upright("Enc")_P(k, upright("id")_R), sigma := upright("Sig")_R(r, c, upright("id")_P), upright("Cert")_R$], [$arrow.l.long$], [],
   )
 )
 
@@ -213,10 +213,10 @@
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$upright("pk"), sigma_1 := upright("Sig")_P(upright("pk")), upright("Cert")_P$], [arrow.r.long], [],
+    [$upright("pk"), sigma_1 := upright("Sig")_P(upright("pk")), upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := E(upright("pk"), (k, upright("id")_Q)), sigma_2 := upright("Sig")_Q(upright("pk"), c, upright("id")_P), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$P$],
   )
 )
@@ -252,9 +252,9 @@ $ k arrow.l.double.long K, quad c arrow.l.double.long E(upright("pk"), (k, uprig
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$u := g^alpha, sigma_1 := upright("Sig")_P(u), upright("Cert")_P$], [arrow.r.long], [],
+    [$u := g^alpha, sigma_1 := upright("Sig")_P(u), upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k := H(u, v, v^alpha, upright("id")_Q)$],
-    [$v := g^beta, sigma_2 := upright("Sig")_Q(u, v, upright("id")_P), upright("Cert")_Q$], [arrow.l.long], [],
+    [$v := g^beta, sigma_2 := upright("Sig")_Q(u, v, upright("id")_P), upright("Cert")_Q$], [$arrow.l.long$], [],
     [$k := H(u, v, u^beta, upright("id")_Q)$], [], [$P$],
   )
 )
@@ -280,10 +280,10 @@ _不安全的变体。_ 由于协议 AKE2 与协议 AKE1 的相似性，第 21.2
     align: (center, center, center),
     stroke: none,
     [$P$], [], [$Q$],
-    [$upright("pk"), sigma_1 := upright("Sig")_P(upright("pk"), upright("id")_Q), upright("Cert")_P$], [arrow.r.long], [],
+    [$upright("pk"), sigma_1 := upright("Sig")_P(upright("pk"), upright("id")_Q), upright("Cert")_P$], [$arrow.r.long$], [],
     [], [], [$k$],
     [], [], [$c := E(upright("pk"), k), sigma_2 := upright("Sig")_Q(upright("pk"), c, upright("id")_P), upright("Cert")_Q$],
-    [$ ], [arrow.l.long], [ $],
+    [], [$arrow.l.long$], [],
     [], [], [$P$],
   )
 )
@@ -716,7 +716,7 @@ P
 
 == 带身份保护的可否认性
 
-现在我们在协议 AKE5 的基础上加入身份保护。这个新协议见图 21.11，称为协议 AKE6。主要思想是：用户 P 不再明文发送 $"g"^alpha$，而是发送一个“盲化”值 $"g"^("alpha"')$, 其中 "alpha"' = alpha + sigma，然后稍后以加密形式发送指数 sigma 以及 $upright("Cert")_P$（其中包含 P 的公钥 $"g"^alpha$）；随后 Q 可以通过验证 $"g"^alpha$ dot $"g"^sigma$ = $"g"^("alpha"')$ 来验证盲化。用户 Q 采用对称的策略。
+现在我们在协议 AKE5 的基础上加入身份保护。这个新协议见图 21.11，称为协议 AKE6。主要思想是：用户 P 不再明文发送 $"g"^alpha$，而是发送一个“盲化”值 $"g"^("alpha"')$，其中 $alpha' = alpha + sigma$，然后稍后以加密形式发送指数 $sigma$ 以及 $upright("Cert")_P$（其中包含 P 的公钥 $"g"^alpha$）；随后 Q 可以通过验证 $"g"^alpha dot "g"^sigma = "g"^("alpha"')$ 来验证盲化。用户 Q 采用对称的策略。
 
 #figure(
   table(
@@ -743,8 +743,8 @@ P
   $ ("k", ("k")_1, ("k")_2) ← H(("g"^("beta"') ("g")^nu)^(("alpha"'+mu)), (("g")^nu)^mu, "g"^("alpha"'), ("g")^mu, "g"^("beta"'), ("g")^nu), $
   （21.4）
   $("c")_2 arrow.l.double^R E_s(("k")_2, (sigma, upright("Cert")_P));$
-  P 使用密钥 $"k"_1$ 解密 $"c"_1$；如果解密失败，P 中止；否则，P 得到 (tau, $upright("Cert")_Q$) 并验证 $upright("Cert")_Q$；如果证书无效，P 中止；否则，P 从 $upright("Cert")_Q$ 中提取身份 $"id"_Q$ 以及 Q 的公钥 $"g"^beta$；P 验证 $"g"^beta$ dot $"g"^tau$ = $"g"^("beta"')$；如果验证失败，P 中止；否则，P 向 Q 发送 $"c"_2$；此外，P 成功终止，并输出会话密钥 k 以及伙伴身份 $"id"_Q$；
-+ Q 使用密钥 $"k"_2$ 解密 $"c"_2$；如果解密失败，Q 中止；否则，Q 得到 (sigma, $upright("Cert")_P$) 并验证 $upright("Cert")_P$；如果证书无效，Q 中止；否则，Q 从 $upright("Cert")_P$ 中提取身份 $"id"_P$ 以及 P 的公钥 $"g"^alpha$；Q 验证 $"g"^alpha$ dot $"g"^sigma$ = $"g"^("alpha"')$；如果验证失败，Q 中止；否则，Q 成功终止，并输出会话密钥 k 以及伙伴身份 $"id"_P$。
+  P 使用密钥 $"k"_1$ 解密 $"c"_1$；如果解密失败，P 中止；否则，P 得到 (tau, $upright("Cert")_Q$) 并验证 $upright("Cert")_Q$；如果证书无效，P 中止；否则，P 从 $upright("Cert")_Q$ 中提取身份 $"id"_Q$ 以及 Q 的公钥 $"g"^beta$；P 验证 $"g"^beta dot "g"^tau = "g"^("beta"')$；如果验证失败，P 中止；否则，P 向 Q 发送 $"c"_2$；此外，P 成功终止，并输出会话密钥 k 以及伙伴身份 $"id"_Q$；
++ Q 使用密钥 $"k"_2$ 解密 $"c"_2$；如果解密失败，Q 中止；否则，Q 得到 (sigma, $upright("Cert")_P$) 并验证 $upright("Cert")_P$；如果证书无效，Q 中止；否则，Q 从 $upright("Cert")_P$ 中提取身份 $"id"_P$ 以及 P 的公钥 $"g"^alpha$；Q 验证 $"g"^alpha dot "g"^sigma = "g"^("alpha"')$；如果验证失败，Q 中止；否则，Q 成功终止，并输出会话密钥 k 以及伙伴身份 $"id"_P$。
 
 为了完整地规定该协议，我们还必须规定 HSM 的接口。P 的 HSM 存储 alpha，以 sigma、mu、$"g"^("beta"')$ 和 $"g"^nu$ 作为输入，输出 (21.4) 中的哈希值。类似地，Q 的 HSM 存储 beta，以 tau、nu、$"g"^("alpha"')$ 和 $"g"^mu$ 作为输入，输出 (21.3) 中的哈希值。
 
@@ -895,7 +895,7 @@ P
 
   也就是说，有效会话密钥被设为这个诚实用户实例的“伙伴”的有效会话密钥。否则，`I.esk ← error`。
 
-实验 0 与实验 1 的描述到此结束。设 `$W_b$` 是敌手 `A` 在实验 `b` 中输出 1 的事件，我们定义 `A` 相对于给定 AKE 协议 `Π` 与伙伴函数 `pf` 的优势为：
+实验 0 与实验 1 的描述到此结束。设 $W_b$ 是敌手 $A$ 在实验 $b$ 中输出 1 的事件，我们定义 $A$ 相对于给定 AKE 协议 $Pi$ 与伙伴函数 $"pf"$ 的优势为：
 
 $
 "sKEadv[A, Pi, pf] := |Pr[W_0] - Pr[W_1]|."
@@ -933,15 +933,17 @@ $
 
 回顾协议 AKE1：
 
-P                                                        Q
- r, CertP  -------------------------------------------->
-                                                          k
-           $ c := upright("EncP")(k, upright("id")_Q), s := upright("Sig")_Q(r, c, upright("id")_P), $
-           CertQ   arrow.l -------------------------------------
- k           arrow.l -------------------------------------------
-P
+#boxed[
+#align(center)[
+$P quad quad quad quad quad quad quad quad Q$ \
+$r, "Cert"_P arrow.r.long quad quad quad quad quad quad quad quad quad quad quad k$ \
+$c := upright("Enc")_P (k, upright("id")_Q), quad sigma := upright("Sig")_Q (r, c, upright("id")_P), quad "Cert"_Q$ \
+$arrow.l.long quad quad quad quad quad quad quad quad quad quad quad quad quad k$ \
+$arrow.l.long$
+]
+]
 
-左侧的 `P` 的实例具有_左角色_，右侧的 `Q` 的实例具有_右角色_。在分析本章所有协议时我们都采用这一约定。当此协议终止时，`P` 的实例拥有会话密钥 `k` 和伙伴 ID `$upright("id")_Q$`，而 `Q` 的实例拥有会话密钥 `k` 和伙伴 ID `$upright("id")_P$`。
+左侧的 `P` 的实例具有_左角色_，右侧的 `Q` 的实例具有_右角色_。在分析本章所有协议时我们都采用这一约定。当此协议终止时，`P` 的实例拥有会话密钥 $k$ 和伙伴 ID $upright("id")_Q$，而 `Q` 的实例拥有会话密钥 $k$ 和伙伴 ID $upright("id")_P$。
 
 *定理 21.1。* 假设：随机数空间 `R` 的大小是 super-poly 的，底层公钥加密方案是 CCA 安全的，并且用户和 CA 所使用的底层签名方案是安全的，则协议 AKE1 是静态安全的认证密钥交换协议。
 
@@ -993,14 +995,15 @@ _腐化用户_（Compromise user）：敌手指定一个诚实用户 `U`。挑�
 
 回顾协议 AKE2：
 
-P                                                        Q
- $ upright("pk"), s_1 := upright("Sig")_P(upright("pk")), upright("CertP")  ---------------------------> $
-                                                          k
-           $ c := E(upright("pk"), (k, upright("id")_Q) ), $
-           $ s_2 := upright("Sig")_Q(upright("pk"), c, upright("id")_P), upright("CertQ") $
-                     arrow.l ------------------------------------
- k           arrow.l -------------------------------------------
-P
+#boxed[
+#align(center)[
+$P quad quad quad quad quad quad quad quad Q$ \
+$"pk", quad s_1 := "Sig"_P ("pk"), quad "Cert"_P arrow.r.long quad quad quad quad k$ \
+$c := E("pk", (k, "id"_Q)), quad s_2 := "Sig"_Q ("pk", c, "id"_P), quad "Cert"_Q arrow.l.long quad k$ \
+$k$ \
+$arrow.l.long$
+]
+]
 
 *定理 21.2。* 假设：底层公钥加密方案是 CCA 安全的，并且用户和 CA 所使用的底层签名方案是安全的，则协议 AKE2 是 PFS 安全的认证密钥交换协议。
 
@@ -1049,15 +1052,15 @@ _访问 HSM_（Access HSM）：敌手指定一个诚实用户 `U` 和一个值 `
 
 回顾协议 AKE3：
 
-P                                                        Q
- pk, CertP  --------------------------------------------->
-           $ c := E(upright("pk"), k), $
-           $ s_1 := upright("Sig")_Q(1, upright("pk"), c, upright("id")_P), upright("CertQ") $
-                     arrow.l ------------------------------------
- k           arrow.l -------------------------------------------
-           $ s_2 := upright("Sig")_P(2, upright("pk"), c, upright("id")_Q) $
-           --------------------------------------------->
- k                                                        Q
+#boxed[
+#align(center)[
+$P quad quad quad quad quad quad quad quad Q$ \
+$"pk", quad "Cert"_P arrow.r.long quad quad quad quad quad quad quad k$ \
+$c := E("pk", k), quad s_1 := "Sig"_Q (1, "pk", c, "id"_P), quad "Cert"_Q arrow.l.long quad k$ \
+$s_2 := "Sig"_P (2, "pk", c, "id"_Q) arrow.r.long quad quad quad quad quad k$ \
+$Q$
+]
+]
 
 *定理 21.3。* 假设：底层公钥加密方案是语义安全的并具有强不可预测密文（见 21.4.1 节），并且用户和 CA 所使用的底层签名方案是安全的，则协议 AKE3 是 HSM 安全的认证密钥交换协议。
 
@@ -1078,15 +1081,15 @@ P                                                        Q
 
 回顾协议 AKE4：
 
-P                                                        Q
- pk  ----------------------------------------------------->
-           $ c := E(upright("pk"), (k, k_1, k_2) ), $
-           $ c_1 := E^s(k_1, (upright("Sig")_Q(1, upright("pk"), c), upright("Cert")_Q)) $
-                     arrow.l ------------------------------------
- k           arrow.l -------------------------------------------
-           $ c_2 := E^s(k_2, (upright("Sig")_P(2, upright("pk"), c), upright("Cert")_P)) $
-           --------------------------------------------->
- k                                                        P
+#boxed[
+#align(center)[
+$P quad quad quad quad quad quad quad quad Q$ \
+$"pk" arrow.r.long quad quad quad quad quad quad quad quad quad quad k$ \
+$c := E("pk", (k, k_1, k_2)), quad c_1 := E_s (k_1, ("Sig"_Q (1, "pk", c), "Cert"_Q)) arrow.l.long quad k$ \
+$c_2 := E_s (k_2, ("Sig"_P (2, "pk", c), "Cert"_P)) arrow.r.long quad quad quad k$ \
+$P$
+]
+]
 
 *定理 21.4。* 假设：底层公钥加密方案是语义安全的并具有强不可预测密文（见 21.4.1 节），底层对称加密方案提供一次性密文完整性，并且用户和 CA 所使用的底层签名方案是安全的，则协议 AKE4 是 HSM 安全的认证密钥交换协议。
 
@@ -1172,12 +1175,13 @@ $ g^(alpha beta + alpha nu + mu beta). $
 
 #align(center)[
 #table(
-  columns: 2,
-  stroke: none,
-  align: center,
-)[$g^(alpha+sigma), g^mu$ #h(1fr) →], [],
-  [], [← #h(1fr) $g^(beta+tau), g^nu, c_1 := E_s(k_1, (tau, ("Cert")_Q))$, $k_Q^arrow(l)$],
-  [$c_2 := E_s(k_2, (sigma, ("Cert")_P))$ #h(1fr) → $k_P^arrow(l)$], [],
+    columns: 2,
+    stroke: none,
+    align: center,
+    [$g^(alpha+sigma), g^mu$ #h(1fr) →], [],
+    [], [← #h(1fr) $g^(beta+tau), g^nu, c_1 := E_s(k_1, (tau, ("Cert")_Q))$, $k_Q^arrow(l)$],
+    [$c_2 := E_s(k_2, (sigma, ("Cert")_P))$ #h(1fr) → $k_P^arrow(l)$], [],
+)
 ]
 
 $ (k, k_1, k_2) := H(g^((alpha+sigma+mu)(beta+tau+nu)), g^(mu nu), g^(alpha+sigma), g^mu, g^(beta+tau), g^nu) $
@@ -1546,7 +1550,7 @@ $w_i = [u slash a^gamma_i, v slash b^gamma_i] = [u, v][u, b]^(-gamma_i)[a, v]^(-
 
 于是我们有
 
-$w_2 / w_1 = [u, b]^(gamma_1 - gamma_2)[a, v]^(gamma_1 - gamma_2)[a, b]^(gamma_2^2 - gamma_1^2).$ quad (21.11)
+$w_2 / w_1 = [u, b]^(gamma_1 - gamma_2)[a, v]^(gamma_1 - gamma_2)[a, b]^(gamma_2^2 - gamma_1^2).$ #h(1fr) (21.11)
 
 由于我们知道 $a$ 的离散对数，(21.11) 中出现的量 $w_1, w_2, [a, v], [a, b], gamma_1, gamma_2$ 每一个要么已知，要么可由已知值轻松计算；此外，由于 $gamma_1 - gamma_2 != 0$，我们可以高效地从 (21.11) 中解出 $[u, b]$，即 $[s, t]$。$square$
 
@@ -1618,8 +1622,6 @@ PAKE 协议可以与单侧 AKE 协议（见第 21.6 节）有效地结合使用�
 其次，一旦客户端和服务器有了共享密码，通过由单侧 AKE 协议建立的安全信道运行 PAKE 协议不会有坏处。这样，敌手攻击 PAKE 协议的能力将受限于其成功实施钓鱼攻击的能力。
 
 == 案例研究：WiFi WPA3 协议中使用的 PAKE
-
-（待撰写。）
 
 == 使用在线可信第三方的密钥交换
 
@@ -1846,11 +1848,7 @@ $c_P := upright("Enc")_P (k), quad upright("id")_Q, quad r_Q, quad t_P := uprigh
 
 === 一个有趣的应用：建立 Tor 信道
 
-待撰写。
-
 === 注记
-
-文献引用待补充。
 
 === 练习
 

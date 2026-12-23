@@ -109,10 +109,10 @@ Ishikawa 和 Matsumoto 提出了类似的分析，后者的分析要广泛和细
       ("pred", "‘begin〈xcomp〉subj’"),
       ("subj", fs(("pred", "‘they’"))),
       ("xcomp", fs(
-        ("pred", "‘transportation〈subj, obj, obl#sub[goal]〉’"),
+        ("pred", [‘transportation〈subj, obj, obl#sub[goal]〉’]),
         ("subj", "—"),
         ("obj", fs(("pred", "‘goods’"))),
-        ("obl#sub[goal]", fs(
+        ([obl#sub[goal]], fs(
           ("pred", "‘to〈obj〉’"),
           ("case", "goal"),
           ("obj", fs(("pred", "‘Tokyo’")))
@@ -491,7 +491,7 @@ c-结构差异的性质仍有待充分阐明。
       ("subj", fs(("pred", "‘pro’"), ("pers", "1"), ("num", "sg"))),
       ("pred", "‘finish-make-read’"),
       ("obj", fs(("spec", "def"), ("gend", "fem"), ("num", "sg"), ("pred", "‘letter’"))),
-      ("obj#sub[θ]", fs(("case", "dat"), ("num", "sg"), ("pers", "3")))
+      ([obj#sub[θ]], fs(("case", "dat"), ("num", "sg"), ("pers", "3")))
     )
   ]
 ]

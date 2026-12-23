@@ -76,10 +76,10 @@
 }, width: 90%)
 
 #tableblock(17.1)[同伴评价培训活动][
-#table(
+#text(size: 8pt, table(
   columns: (1.2fr, 2.3fr, 2.5fr),
   align: (left + top, left + top, left + top),
-  stroke: 0.4pt + luma(170), inset: 3.5pt, text(size: 8pt)[
+  stroke: 0.4pt + luma(170), inset: 3.5pt, 
   table.header([*任务类型*], [*任务*], [*目标*]),
   [1. 个人反思与课堂讨论], [理解评价在学校中的作用], [理解并区分不同评价目的],
   [2. 个人反思与课堂讨论], [理解何种评价有帮助], [理解（a）反馈为了学习；（b）反馈质量很重要],
@@ -88,21 +88,21 @@
   [5. 自我评价], [评价自己的探究任务], [练习将作品与标准比较],
   [6. 课堂讨论与 PA1], [理解良好反馈的品质与同伴评价原则], [（a）学习何种反馈对他人有帮助；（b）理解同伴评价是帮助彼此前进；（c）练习同伴评价],
   [7. 课堂讨论], [理解如何回应反馈], [（a）学习评价反馈；（b）获得处理反馈的策略],
-  ],
-)
+  
+))
 ]
 
 #tableblock(17.2)[同伴评价的任务与实施][
-#table(
+#text(size: 7.4pt, table(
   columns: (0.65fr, 1.5fr, 1.5fr, 1.5fr, 1.15fr, 0.8fr),
   align: (left + top, left + top, left + top, left + top, left + top, left + top),
-  stroke: 0.4pt + luma(170), inset: 3pt, text(size: 7.4pt)[
+  stroke: 0.4pt + luma(170), inset: 3pt, 
   table.header([*安排*], [*评价任务*], [*评价标准*], [*评价之后*], [*所用时间*]),
   [PA1], [各组在教室中走动评价其他组的计划], [各组制定的技术项目计划：规划并建模一辆自主移动的火星车], [白板上呈现评价标准；反馈写在彩色便利贴上], [各组可在同伴评价后及搭建火星车期间修改计划], [任务：40 分钟；评价：30 分钟；修改：10 分钟],
   [PA2], [每名学生匿名评价另一名学生的实验报告（配对由教师与研究者规划）], [个人探究报告：测定火星车速度], [含三选一量规的评价标准，每项标准可提供书面评论], [学生有机会修改报告，然后交还教师作总结性评价], [任务：3 小时；评价：45 分钟；修改：45 分钟],
   [PA3.1–PA3.4], [作为配对或三人组的"组成员"，学生相互评价实验工作], [配对进行的化学探究（四项不同探究与同伴评价，如检验哪些物质溶于水）], [含三选一量规的评价标准，并要求在末尾提供至少一条积极评论], [学生通过圈选四个选项中最合适者标记其对反馈的认同；反馈表交还教师或研究者], [任务：4 × 15–30 分钟；评价：4 × 2–10 分钟],
-  ],
-)
+  
+))
 ]
 
 == 研究设计与数据
@@ -375,10 +375,10 @@ Maggie 说对自己能力的信心不足阻碍了修改。在自我祝贺的表�
     line((-3.05, -0.2), (2.35, -0.2), stroke: 0.9pt + black, mark: (end: "stealth"))
     line((-3.05, -0.55), (-1.75, -1.5), stroke: 0.9pt + black, mark: (end: "stealth"))
     line((-3.05, -0.75), (-1.35, -2.65), stroke: 0.9pt + black, mark: (end: "stealth"))
-    content((-2.2, 1.05), text(size: 8.5pt)[Rachel])
-    content((-0.4, 0.05), text(size: 8.5pt)[Lucas])
-    content((-2.45, -1.2), text(size: 8.5pt)[Nathan])
-    content((-1.95, -1.95), text(size: 8.5pt)[Maggie])
+    content((-2.45, 1.18), text(size: 8.5pt)[Rachel])
+    content((-0.4, 0.42), text(size: 8.5pt)[Lucas])
+    content((-2.95, -1.42), text(size: 8.5pt)[Nathan])
+    content((-2.45, -2.45), text(size: 8.5pt)[Maggie])
     line((1.35, 1.8), (2.35, 1.8), stroke: 0.9pt + black, mark: (end: "stealth"))
     line((1.35, 1.55), (2.35, 0.0), stroke: 0.9pt + black, mark: (end: "stealth"))
     line((1.35, -1.35), (2.35, -0.55), stroke: 0.9pt + black, mark: (end: "stealth"))

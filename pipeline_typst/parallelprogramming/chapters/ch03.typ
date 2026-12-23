@@ -659,7 +659,7 @@ MPI_Bcast(&input_argument,1,MPI_INT,0,comm);
       - 对每个列 $c = 1, dots, n$：
         - $A_(r c) <- A_(r c) - ell_r^((k)) A_(k c)$。
 
-  这里忽略右端项的更新或求逆。假设矩阵分布存储，每个进程保存一列。请把 Gauss-Jordan 算法实现为一系列广播：在第 $k$ 次迭代中，进程 $k$ 计算并广播缩放向量 ${ell_i^((k))}_i$。把右端项复制到所有处理器上。（本练习的骨架代码见 `jordan`。）
+  这里忽略右端项的更新或求逆。假设矩阵分布存储，每个进程保存一列。请把 Gauss-Jordan 算法实现为一系列广播：在第 $k$ 次迭代中，进程 $k$ 计算并广播缩放向量 $chevron.l ell_i^((k)) chevron.r_i$。把右端项复制到所有处理器上。（本练习的骨架代码见 `jordan`。）
 ])
 
 #exercise-box("3.10", [
@@ -674,12 +674,19 @@ MPI_Bcast(&input_argument,1,MPI_INT,0,comm);
 
 `MPI_Scan` 是包含式扫描，即包含当前进程自己的数据；`MPI_Exscan`（见第 3.4.1 节）是排除式扫描，不包含调用进程自己的数据。
 
-```text
-过程：      0        1                2                      …   p-1
-数据：      x_0      x_1              x_2                    …   x_{p-1}
-包含式：    x_0      x_0⊕x_1          x_0⊕x_1⊕x_2            …   ⊕_{i=0}^{p-1} x_i
-排除式：    未定义   x_0              x_0⊕x_1                …   ⊕_{i=0}^{p-2} x_i
-```
+#align(center)[
+  #set par(first-line-indent: 0pt, justify: false)
+  #grid(
+    columns: 6,
+    column-gutter: 1.5em,
+    row-gutter: 0.35em,
+    align: center + horizon,
+    [过程：], [0], [1], [2], [……], [$p - 1$],
+    [数据：], [$x_0$], [$x_1$], [$x_2$], [……], [$x_(p-1)$],
+    [包含式：], [$x_0$], [$x_0 ⊕ x_1$], [$x_0 ⊕ x_1 ⊕ x_2$], [……], [$⊕_(i=0)^(p-1) x_i$],
+    [排除式：], [未定义], [$x_0$], [$x_0 ⊕ x_1$], [……], [$⊕_(i=0)^(p-2) x_i$],
+  )
+]
 
 ```c
 // scan.c
@@ -1760,7 +1767,7 @@ switch(rank) {
 
 MPI 实现通常有多种算法，并动态地在它们之间切换。有时可以通过环境变量自行选择算法。
 
-#notebox("TACC", none, [对于 Intel MPI，见 \#link("https://software.intel.com/en-us/mpi-developer-reference-linux-i-mpi-adjust-family-environment-variables")[https://software.intel.com/en-us/mpi-developer-reference-linux-i-mpi-adjust-family-environment-variables]。])
+#notebox("TACC", none, [对于 Intel MPI，见 #link("https://software.intel.com/en-us/mpi-developer-reference-linux-i-mpi-adjust-family-environment-variables")[https://software.intel.com/en-us/mpi-developer-reference-linux-i-mpi-adjust-family-environment-variables]。])
 
 #sec("3.15", "复习题")
 

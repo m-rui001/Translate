@@ -189,8 +189,8 @@
     例如 C 成功证明其主张
   ])
   // 底部左：C 的权力
-  rect((-4.4, -1.25), (-2.1, -0.45), fill: rgb("#bdbdbd"), stroke: 0.6pt + luma(40), radius: 0.02)
-  content((-3.25, -0.85), anchor: "center", text(size: 8.5pt)[$T_1$：C 起诉的权力])
+  rect((-4.65, -1.25), (-2.1, -0.45), fill: rgb("#bdbdbd"), stroke: 0.6pt + luma(40), radius: 0.02)
+  content((-3.375, -0.85), anchor: "center", text(size: 8.5pt)[$T_1$：C 起诉的权力])
   // 底部右：D 的责任
   rect((-1.6, -1.25), (2.3, -0.45), fill: rgb("#bdbdbd"), stroke: 0.6pt + luma(40), radius: 0.02)
   content((0.35, -0.85), anchor: "center", text(size: 8.5pt)[$T_1$：D 被 C 起诉的责任])

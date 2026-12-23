@@ -16,6 +16,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.8em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"))
+  show heading: set block(sticky: true)
   show link: set text(fill: c-accent)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.68em, justify: true)
   show footnote.entry: set text(size: 8.4pt)
@@ -64,9 +65,16 @@
 // ---------- 带编号的行间公式 ----------
 #let eqn(num, body) = block(width: 100%, above: 0.72em, below: 0.72em, breakable: false,
   grid(columns: (1fr, auto), align(center, body),
-       align(right + horizon, text(size: 9.4pt, fill: luma(60))[(#num)])))
+       align(right + horizon, if num != none and num != "" { text(size: 9.4pt, fill: luma(60))[(#num)] })))
 
 // ---------- 图 ----------
+#let fitimg(src, width: 80%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 #let fig(num, cap, body) = block(width: 100%, above: 10pt, below: 11pt, breakable: false, {
   align(center, body)
   v(0.42em)

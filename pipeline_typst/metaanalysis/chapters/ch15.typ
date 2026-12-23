@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(15)
+#counter(math.equation).update(0)
 = 第 15 章　偏差图风险 <risk-of-bias-plots>
 
 #strong[作者：Luke A. McGuinness]
@@ -11,7 +13,7 @@
 McGuinness，L. A. (2021)。偏差图的风险。参见 Harrer, M.、Cuijpers, P.、Furukawa, T.A. 和 Ebert, D.D.，#emph[使用 R 进行元分析：实践指南]（在线版本）。 bookdown.org/MathiasHarrer/Doing\_Meta\_Analysis\_in\_R/rob-plots.html。
 ]
 
-在本章中，我们将描述如何使用 #strong[{robvis}] 包在 #emph[R] 中创建偏差风险图。
+在本章中，我们将描述如何使用 #strong[robvis] 包在 #emph[R] 中创建偏差风险图。
 
 
 == 15.1　简介
@@ -26,26 +28,26 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #fig-block((image("../figures/ch15_ch15-0012_0_robsummaryrevman.jpg", width: 75%),), [图 15.1　RevMan 输出示例。])
 
-为了避免所有这些，您现在可以使用 #strong[{robvis}] 包 @mcguinness2020risk#h(0pt)；@robvis#h(0pt) 在 R Studio 中自己轻松绘制偏差风险数字，该包提供将偏差风险评估汇总表转换为汇总图或红绿灯图的功能。
+为了避免所有这些，您现在可以使用 #strong[robvis] 包 @mcguinness2020risk#h(0pt)；@robvis#h(0pt) 在 R Studio 中自己轻松绘制偏差风险数字，该包提供将偏差风险评估汇总表转换为汇总图或红绿灯图的功能。
 
 
-=== 15.1.1　加载 #strong[{robvis}]
+=== 15.1.1　加载 #strong[robvis]
 
-假设您已经安装了 #strong[{dmetar}] 软件包（参见 第 2.3 节），请使用以下方法加载 #strong[{robvis}] 软件包：
+假设您已经安装了 #strong[dmetar] 软件包（参见 第 2.3 节），请使用以下方法加载 #strong[robvis] 软件包：
 
 #r-code("library(robvis)")
 
 
 === 15.1.2　导入偏差风险汇总表数据
 
-要生成绘图，我们首先必须将偏差风险评估结果从 #strong[Excel] 导入到#emph("R")。请注意，#strong[{robvis}] 需要您提供的数据的某些事实，因此在 Excel 中设置表格时请务必遵循以下指导：
+要生成绘图，我们首先必须将偏差风险评估结果从 #strong[Excel] 导入到#emph("R")。请注意，#strong[robvis] 需要您提供的数据的某些事实，因此在 Excel 中设置表格时请务必遵循以下指导：
 
 + 第一列标记为“研究”，包含研究标识符（例如 #strong[Anthony et al, 2019]）
 + 倒数第二列标记为“总体”，包含总体偏倚风险判断
 + 最后一列标记为“权重”，包含一些研究精度的衡量标准，例如荟萃分析中分配给每项研究的权重，或者如果未进行荟萃分析，则为每项研究的样本量）。更多详情请参见第 4.1.1 节。
 + 所有其他列均包含特定领域的偏倚风险评估结果。
 
-为了详细说明上述指导，请考虑具有 5 个域的 ROB2 工具作为示例。 #strong[{robvis}] 对该工具期望的结果数据集将有 8 列：
+为了详细说明上述指导，请考虑具有 5 个域的 ROB2 工具作为示例。 #strong[robvis] 对该工具期望的结果数据集将有 8 列：
 
 - #strong[第 1 列]：研究标识符
 - #strong[第 2-6 列]：每列一个 RoB2 域
@@ -67,18 +69,18 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 === 15.1.3　模板
 
-#strong[{robvis}] 通过使用您提供的数据填充特定于您使用的偏倚风险评估工具的模板数字来生成偏倚风险数字。目前，#strong[{robvis}] 包含以下三个工具的模板：
+#strong[robvis] 通过使用您提供的数据填充特定于您使用的偏倚风险评估工具的模板数字来生成偏倚风险数字。目前，#strong[robvis] 包含以下三个工具的模板：
 
 - #strong[ROB2]，用于随机对照试验的新 Cochrane 偏倚风险工具；
 - #strong[ROBINS-I]，非随机研究中的偏倚风险 - 干预工具；
 - #strong[QUADAS-2]，诊断准确性研究的质量和适用性，第 2 版。
 
-#strong[{robvis}] 还包含一个特殊的通用模板，标记为 ROB1。它设计用于与原始 Cochrane 偏倚风险工具一起用于随机对照试验，还可以用于可视化使用未包含在上面列表中的其他基于领域的工具进行的评估结果。有关使用此模板时所需的附加步骤的更多信息，请参阅第 15.4 节。
+#strong[robvis] 还包含一个特殊的通用模板，标记为 ROB1。它设计用于与原始 Cochrane 偏倚风险工具一起用于随机对照试验，还可以用于可视化使用未包含在上面列表中的其他基于领域的工具进行的评估结果。有关使用此模板时所需的附加步骤的更多信息，请参阅第 15.4 节。
 
 
 === 15.1.4　示例数据集
 
-#strong[{robvis}] 包包含上述每个模板的示例数据集。这些数据存储在以下对象中：
+#strong[robvis] 包包含上述每个模板的示例数据集。这些数据存储在以下对象中：
 
 - `data_rob2`：ROB2 工具的示例数据
 - `data_robins`：ROBINS-I 工具的示例数据
@@ -180,7 +182,7 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 == 15.3　交通灯图
 
-通常，研究人员希望为每项评估的研究提供每个领域的偏倚风险。生成的图通常称为交通灯图，可以通过 `rob_traffic_light` 函数使用 #strong[{robvis}] 生成。
+通常，研究人员希望为每项评估的研究提供每个领域的偏倚风险。生成的图通常称为交通灯图，可以通过 `rob_traffic_light` 函数使用 #strong[robvis] 生成。
 
 
 === 15.3.1　基础知识
@@ -263,7 +265,7 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 === 15.4.3　域名
 
-对于前面几节列出的其他工具，包含域级偏倚判断风险的列名称并不重要。例如，它们通常被命名为\_D1\_、#emph[D2]、\_D3\_等。但是，使用`"ROB1"`模板时，情况并非如此。
+对于前面几节列出的其他工具，包含域级偏倚判断风险的列名称并不重要。例如，它们通常被命名为_D1_、#emph[D2]、_D3_等。但是，使用`"ROB1"`模板时，情况并非如此。
 
 比较 data\_rob2 和 data\_rob1 的列标题（此处水平显示以便于比较）：
 
@@ -292,16 +294,16 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 == 15.5　服装化和保存
 
 
-=== 15.5.1　#strong[{ggplot2}] 包
+=== 15.5.1　#strong[ggplot2] 包
 
-两个 #strong[{robvis}] 函数（`rob_summary` 和 `rob_traffic_light`）都会生成 `ggplot` 对象，因此可以使用 #strong[{ggplot2}] 包中的函数进行自定义和保存。使用以下代码加载此包：
+两个 #strong[robvis] 函数（`rob_summary` 和 `rob_traffic_light`）都会生成 `ggplot` 对象，因此可以使用 #strong[ggplot2] 包中的函数进行自定义和保存。使用以下代码加载此包：
 
 #r-code("library(ggplot2)")
 
 
 === 15.5.2　修改您的绘图
 
-您可以使用 #strong[{ggplot2}] 函数对绘图进行一系列后期制作修改。一个有用的例子是向绘图添加标题：
+您可以使用 #strong[ggplot2] 函数对绘图进行一系列后期制作修改。一个有用的例子是向绘图添加标题：
 
 #r-code("# Make sure you have the ggplot2 package installed and loaded\nrob_summary(data_rob2, \"ROB2\") +\n  ggtitle(\"Your custom title\")")
 
@@ -310,7 +312,7 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 
 === 15.5.3　保存绘图
 
-为了避免绘图出现偏差的风险，我们首先使用 \<- 运算符将其分配给一个对象，然后使用 #strong[{ggplot2}] 包的 `ggsave` 函数保存它。
+为了避免绘图出现偏差的风险，我们首先使用 \<- 运算符将其分配给一个对象，然后使用 #strong[ggplot2] 包的 `ggsave` 函数保存它。
 
 保存摘要条形图时，我们建议使用以下代码，并使用默认的高度和宽度值。
 
@@ -321,7 +323,7 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 
 === 15.5.4　以不同格式保存
 
-使用上述功能，只需更改文件名的扩展名（例如从“.png”到“.pdf”）即可将绘图保存为多种格式。可接受的格式包括 .png、.pdf、.tiff 和 .svg#footnote[此格式需要您安装并加载 #strong[{svglite}] 包：`install.packages("svglite")`； `library(svglite)`.]。
+使用上述功能，只需更改文件名的扩展名（例如从“.png”到“.pdf”）即可将绘图保存为多种格式。可接受的格式包括 .png、.pdf、.tiff 和 .svg#footnote[此格式需要您安装并加载 #strong[svglite] 包：`install.packages("svglite")`； `library(svglite)`.]。
 
 例如，要将上面创建的条形图 (`rob_barplot`) 保存为 PDF：
 
@@ -330,7 +332,7 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 
 == 15.6　Web 应用程序
 
-为了让用户快速探索 robvis 的功能，创建了一个 Web 应用程序，它为 #strong[{robvis}] 包提供图形界面。
+为了让用户快速探索 robvis 的功能，创建了一个 Web 应用程序，它为 #strong[robvis] 包提供图形界面。
 
 网络应用程序可在#link("https://mcguinlu.shinyapps.io/robvis")[此处]使用。下面介绍了一个简短的指导演练。
 

@@ -33,6 +33,7 @@
 
   set heading(numbering: none)
   show heading: set text(font: "Noto Sans SC", lang: "zh")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     v(0.5em)
     align(center)[
@@ -97,6 +98,23 @@
   below: 1.1em,
   align(center)[
     #image(path, width: width)
+    #v(0.35em)
+    #block(width: 90%)[
+      #set text(size: 9pt)
+      #set par(justify: true, first-line-indent: 0em)
+      #caption-text
+    ]
+  ],
+)
+
+// 内容型图块（CeTZ 重绘）
+#let zfigc(body, caption-text, width: 100%) = block(
+  breakable: false,
+  width: 100%,
+  above: 1.1em,
+  below: 1.1em,
+  align(center)[
+    #body
     #v(0.35em)
     #block(width: 90%)[
       #set text(size: 9pt)

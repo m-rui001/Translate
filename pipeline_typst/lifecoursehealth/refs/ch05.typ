@@ -73,7 +73,7 @@
 )
 #[
 #set par(first-line-indent: 0pt, leading: 0.74em, spacing: 0.3em, justify: false)
-#grid(columns: (auto, 1fr), column-gutter: 0.45em, row-gutter: 0.42em,
+#grid(columns: (auto, 1fr), column-gutter: 0.45em, row-gutter: 0.34em,
   ..range(refs.len()).map(i => (
     [#text(size: 9.3pt, fill: luma(70), weight: "bold")[[#(i + 1)]]],
     [#text(size: 9.3pt, refs.at(i))]

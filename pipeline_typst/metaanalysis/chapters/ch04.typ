@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(4)
+#counter(math.equation).update(0)
 = 第 4 章　合并效应量 <pooling-es>
 
 #fig-block((image("../figures/ch04_ch04-0002_pooling_es.jpg", width: 100%),), none)
@@ -9,11 +11,11 @@
 
 充分的准备是做好一项元分析的关键要素，对接下来的各个步骤也大有裨益。我们可以向你保证，你花在前几章上的时间是值得的。
 
-在 #emph[R] 中，有许多包可以用来合并效应量。本章我们将重点介绍 #strong[{meta}] 包中的函数，该包已在 第 2.2 节 中安装。这个包对用户非常友好，只需几行代码就能给出几乎所有重要的元分析结果。在上一章中，我们讲过，效应量会因所关注的结局不同而呈现不同的“类型”。#strong[{meta}] 包为每一种效应量指标都提供了专门的元分析函数，而且这些函数的结构几乎完全相同。
+在 #emph[R] 中，有许多包可以用来合并效应量。本章我们将重点介绍 #strong[meta] 包中的函数，该包已在 第 2.2 节 中安装。这个包对用户非常友好，只需几行代码就能给出几乎所有重要的元分析结果。在上一章中，我们讲过，效应量会因所关注的结局不同而呈现不同的“类型”。#strong[meta] 包为每一种效应量指标都提供了专门的元分析函数，而且这些函数的结构几乎完全相同。
 
-因此，一旦我们对 #strong[{meta}] 包的工作原理有了基本了解，无论关注的是哪种效应量，编写元分析代码都会变得十分简单。本章将介绍 #strong[{meta}] 包的总体结构。当然，我们还会通过实际操作示例，更深入地探索该包的元分析函数。
+因此，一旦我们对 #strong[meta] 包的工作原理有了基本了解，无论关注的是哪种效应量，编写元分析代码都会变得十分简单。本章将介绍 #strong[meta] 包的总体结构。当然，我们还会通过实际操作示例，更深入地探索该包的元分析函数。
 
-#strong[{meta}] 包允许我们对效应量合并方式的诸多细节进行调整。正如前文所述，元分析存在许多“研究者自由度”。在可以采用的统计技术和方法上，我们有无数种选择，而一种方法是否优于另一种，往往取决于具体情境。
+#strong[meta] 包允许我们对效应量合并方式的诸多细节进行调整。正如前文所述，元分析存在许多“研究者自由度”。在可以采用的统计技术和方法上，我们有无数种选择，而一种方法是否优于另一种，往往取决于具体情境。
 
 因此，在开始用 #emph[R] 进行分析之前，我们必须先对元分析的统计假设及其背后的数学原理有一个基本了解。同样重要的是，我们还将讨论元分析背后的“思想”。在统计学中，这种“思想”体现为一个#strong[模型]，我们将看看元分析模型究竟是什么样子。
 
@@ -58,7 +60,7 @@ $ hat(θ)_k = θ + ε_k $ <eq-pes1>
 此前，我们只对#strong[单个]研究的真实效应量 $k$ 做出了论断。固定效应模型则更进一步。它告诉我们，如果我们求得了研究 $k$ 的真实效应量，那么这一效应量不仅对 $k$ 本身成立，而且对元分析中的#strong[所有]研究都成立。#strong[单个研究]的真实效应量 $θ_k$ 与#strong[总体]的合并效应量 $θ$ 是#strong[完全相同]的。
 
 #callout("boxinfo", [提示])[
-#strong[固定效应模型背后的思想]是：观察到的效应量可能因研究而异，但这仅仅是抽样误差所致。实际上，它们的真实效应量#strong[全都相同]：是固定不变的。因此，固定效应模型有时也被称为#strong[“等效应”]模型或#strong[“共同效应”]模型。#footnote[#strong[{metafor}] 包使用的是“等效应模型”（equal effects model）这一术语，而 #strong[{meta}] 包则使用“共同效应模型”（common effect model）。]
+#strong[固定效应模型背后的思想]是：观察到的效应量可能因研究而异，但这仅仅是抽样误差所致。实际上，它们的真实效应量#strong[全都相同]：是固定不变的。因此，固定效应模型有时也被称为#strong[“等效应”]模型或#strong[“共同效应”]模型。#footnote[#strong[metafor] 包使用的是“等效应模型”（equal effects model）这一术语，而 #strong[meta] 包则使用“共同效应模型”（common effect model）。]
 ]
 
 固定效应模型的公式告诉我们，观察到的效应量 $θ_k$ 之所以会偏离真实的总体效应，只有一个原因：抽样误差 $ε_k$。在 第 3.1 节 中，我们已经讨论过抽样误差与研究的样本量之间存在关联。在其他条件相同的情况下，样本量越大，抽样误差就越小。我们还了解到，抽样误差在数值上可以用#strong[标准误]来表示，而标准误同样会随着样本量的增大而变小。
@@ -87,13 +89,13 @@ $ hat(θ) = frac(sum^(K)_(k=1) hat(θ)_k w_k, sum^(K)_(k=1) w_k) $ <eq-pes3>
 
 对于二元效应量数据，还有其他计算加权平均值的方法，包括 #strong[Mantel-Haenszel]、#strong[Peto] 或 Bakbergenuly @bakbergenuly2020methods#h(0pt) 的样本量加权方法。我们将在Risk & Odds Ratios中讨论这些方法。
 
-#strong[{meta}] 包让固定效应元分析变得非常容易。不过在此之前，让我们先在 #emph[R] 中“手动”尝试一下逆方差合并。在本例中，我们将使用 `SuicidePrevention` 数据集，它已经在 第 2.4 节 中导入过了。
+#strong[meta] 包让固定效应元分析变得非常容易。不过在此之前，让我们先在 #emph[R] 中“手动”尝试一下逆方差合并。在本例中，我们将使用 `SuicidePrevention` 数据集，它已经在 第 2.4 节 中导入过了。
 
 #callout("boxdmetar", [#strong[“SuicidePrevention” 数据集]])[
-`SuicidePrevention` 数据集也直接包含在 #strong[{dmetar}] 包中。如果你已经安装了 #strong[{dmetar}] 并从库中加载了它，运行 `data(SuicidePrevention)` 就会自动将该数据集保存到你的 #emph[R] 环境中。此时数据集就可以使用了。如果你没有安装 #strong[{dmetar}]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/suicideprevention.rda")[互联网]下载该数据集的 #emph[.rda] 文件，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件即可将其导入。
+`SuicidePrevention` 数据集也直接包含在 #strong[dmetar] 包中。如果你已经安装了 #strong[dmetar] 并从库中加载了它，运行 `data(SuicidePrevention)` 就会自动将该数据集保存到你的 #emph[R] 环境中。此时数据集就可以使用了。如果你没有安装 #strong[dmetar]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/suicideprevention.rda")[互联网]下载该数据集的 #emph[.rda] 文件，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件即可将其导入。
 ]
 
-`SuicidePrevention` 数据集包含原始效果大小数据，这意味着我们必须首先计算效果大小。在此示例中，我们计算小样本调整标准化均差 (Hedges' $g$)。为此，我们使用 #strong[{esc}] 包 (Between-Group Standardized Mean Difference) 中的 `esc_mean_sd` 函数。
+`SuicidePrevention` 数据集包含原始效果大小数据，这意味着我们必须首先计算效果大小。在此示例中，我们计算小样本调整标准化均差 (Hedges' $g$)。为此，我们使用 #strong[esc] 包 (Between-Group Standardized Mean Difference) 中的 `esc_mean_sd` 函数。
 
 该函数还有一个额外的参数 `es.type`，通过该参数我们可以指定进行小样本校正（即将其设置为 `es.type = "g"`；第 3.4.1 节）。
 
@@ -183,7 +185,7 @@ $ w^*_k = frac(1, s^2_k+τ^2) $ <eq-pes7>
 
 $ hat(θ) = frac(sum^(K)_(k=1) hat(θ)_k w^*_k, sum^(K)_(k=1) w^*_k) $ <eq-pes8>
 
-估计 $τ^2$ 的方法有多种，其中大多数过于复杂，难以手工完成。不过幸运的是，这些估计量已在 #strong[{meta}] 包的函数中实现，该包会自动为我们完成计算。下面列出了最常用的估计量，以及它们在 #strong[{meta}] 中被引用时所用的代码：
+估计 $τ^2$ 的方法有多种，其中大多数过于复杂，难以手工完成。不过幸运的是，这些估计量已在 #strong[meta] 包的函数中实现，该包会自动为我们完成计算。下面列出了最常用的估计量，以及它们在 #strong[meta] 中被引用时所用的代码：
 
 - #strong[DerSimonian-Laird]（`"DL"`）估计量 @dersimonian1986meta#h(0pt)。
 - #strong[限制最大似然] (`"REML"`) 或 #strong[最大似然] (`"ML"`) 过程@viechtbauer2005bias#h(0pt)。
@@ -193,11 +195,11 @@ $ hat(θ) = frac(sum^(K)_(k=1) hat(θ)_k w^*_k, sum^(K)_(k=1) w^*_k) $ <eq-pes8>
 
 这是一个正在进行的研究问题，这些估计器中的哪一个对于不同类型的数据表现最好。其中一种方法是否优于另一种通常取决于参数，例如研究数量$k$、每项研究中的参与者数量$n$、不同研究之间的$n$差异以及$τ^2$有多大。多项研究分析了这些不同场景 @veroniki2016methods#h(0pt)；@viechtbauer2005bias#h(0pt)；@sidik2007comparison#h(0pt)；@langan2019comparison#h(0pt) 下 $τ^2$ 估计量的偏差。
 
-可以说，最常用的估计器是 DerSimonian 和 Laird 的估计器。估计器是在元分析人员过去常用的软件中实现的，例如#strong[RevMan]（由 Cochrane 开发的程序）或#strong[综合元分析]。它也曾经是 #strong[{meta}]#footnote[在较新版本的 #strong[{meta}] 中使用的默认估计器，现在使用限制最大似然 (`"REML"`) 估计器作为默认值。]。由于这一历史遗留问题，人们经常发现研究论文中“使用随机效应模型”与使用 DerSimonian-Laird 估计器同义。
+可以说，最常用的估计器是 DerSimonian 和 Laird 的估计器。估计器是在元分析人员过去常用的软件中实现的，例如#strong[RevMan]（由 Cochrane 开发的程序）或#strong[综合元分析]。它也曾经是 #strong[meta]#footnote[在较新版本的 #strong[meta] 中使用的默认估计器，现在使用限制最大似然 (`"REML"`) 估计器作为默认值。]。由于这一历史遗留问题，人们经常发现研究论文中“使用随机效应模型”与使用 DerSimonian-Laird 估计器同义。
 
 然而，人们发现该估计量可能存在偏差，特别是当研究数量较少且异质性较高时@hartung1999alternative#h(0pt)；@hartung2001refined#h(0pt)；@hartung2001tests#h(0pt)；@follmann1999valid#h(0pt)；@makambi2004effect#h(0pt)。这是一个很大的问题，因为荟萃分析的研究很少且异质性很高，这是很常见的。
 
-在一篇概述论文中，Veroniki 和同事@veroniki2016methods#h(0pt) 审查了各种 $τ^2$ 估计量的稳健性证据。他们推荐对二元和连续效应大小数据使用 Paule-Mandel 方法，并对连续结果使用限制最大似然估计。受限最大似然估计器也是 #strong[{metafor}] 包使用的默认方法。 Langan 及其同事最近进行的一项模拟研究
+在一篇概述论文中，Veroniki 和同事@veroniki2016methods#h(0pt) 审查了各种 $τ^2$ 估计量的稳健性证据。他们推荐对二元和连续效应大小数据使用 Paule-Mandel 方法，并对连续结果使用限制最大似然估计。受限最大似然估计器也是 #strong[metafor] 包使用的默认方法。 Langan 及其同事最近进行的一项模拟研究
 
 @langan2019comparison#h(0pt) 得出了类似的结果，但发现当研究的样本量变化很大时，Paule-Mandel 估计量可能不是最优的。 Bakbergenuly 及其同事@bakbergenuly2020methods#h(0pt) 的另一项研究发现，Paule-Mandel 估计量非常适合，特别是当研究数量较少时。 Sidik-Jonkman 估计器，也称为 #strong[模型误差方差方法]，仅在 $τ^2$ 非常大 @sidik2007comparison#h(0pt) 时才非常适合。
 
@@ -247,9 +249,9 @@ Knapp-Hartung 调整试图控制我们对研究间异质性估计的不确定性
 
 == 4.2　#emph[R] 中的效果大小池化 <pooling-es-r>
 
-是时候将我们学到的知识付诸实践了。在本章的其余部分中，我们将探讨如何直接在 #emph[R] 中运行不同效应大小的荟萃分析。我们将用来执行此操作的 #strong[{meta}] 包具有特殊的结构。它包含多个荟萃分析函数，每个函数都专注于一种类型的效应量数据。有一组参数可以在所有这些函数中以相同的方式指定；例如，如果我们想应用固定效应或随机效应模型，或者应该使用哪个 $τ^2$ 估计器。除此之外，还有#strong[特定于函数的]参数，这些参数允许我们调整仅与特定类型的数据相关的元分析的细节。
+是时候将我们学到的知识付诸实践了。在本章的其余部分中，我们将探讨如何直接在 #emph[R] 中运行不同效应大小的荟萃分析。我们将用来执行此操作的 #strong[meta] 包具有特殊的结构。它包含多个荟萃分析函数，每个函数都专注于一种类型的效应量数据。有一组参数可以在所有这些函数中以相同的方式指定；例如，如果我们想应用固定效应或随机效应模型，或者应该使用哪个 $τ^2$ 估计器。除此之外，还有#strong[特定于函数的]参数，这些参数允许我们调整仅与特定类型的数据相关的元分析的细节。
 
-图 4.4 提供了 #strong[{meta}] 结构的概述。为了确定使用哪个函数，我们首先必须明确我们想要合成什么样的效应量数据。最基本的区别是#strong[原始]和#strong[预先计算的]效果大小数据之间的区别。当我们拥有计算存储在数据框中的所需效果大小所需的所有必要信息但尚未计算实际效果大小时，我们会说“原始”数据。我们之前使用的`SuicidePrevention`数据集包含原始数据：两组的均值、标准差和样本量，需要计算标准化均值差。
+图 4.4 提供了 #strong[meta] 结构的概述。为了确定使用哪个函数，我们首先必须明确我们想要合成什么样的效应量数据。最基本的区别是#strong[原始]和#strong[预先计算的]效果大小数据之间的区别。当我们拥有计算存储在数据框中的所需效果大小所需的所有必要信息但尚未计算实际效果大小时，我们会说“原始”数据。我们之前使用的`SuicidePrevention`数据集包含原始数据：两组的均值、标准差和样本量，需要计算标准化均值差。
 
 另一方面，当效应量数据已经包含每项研究的最终效应量以及标准误差时，我们将效应量数据称为“预先计算的”。如果我们想使用效果度量的校正版本（例如 Hedges 的$g$、第 3.4.1 节），则必须在开始池化之前将此校正应用于预先计算的效果大小数据。
 
@@ -261,20 +263,20 @@ Knapp-Hartung 调整试图控制我们对研究间异质性估计的不确定性
 
 预先计算效应大小的选择函数是`metagen`。它的名字代表通用逆方差荟萃分析。如果我们将 `metagen` 与二进制数据（例如比例、风险比、优势比）一起使用，正如我们在 第 3.3.2 节 中所述，重要的是在使用函数之前对效应大小进行对数转换。
 
-当我们可以使用原始效应量数据时，#strong[{meta}] 为每种效应量类型都提供了专门的函数。对于均数、（标准化）均数差和相关系数，我们可以分别使用 `metamean`、`metacont` 和 `metacor` 函数。我们可以使用 `metarate`、`metaprop` 和 `metainc` 函数来合并（发病）率、比例和发病率比。当我们处理风险比或比值比时，则可以使用 `metabin` 函数。
+当我们可以使用原始效应量数据时，#strong[meta] 为每种效应量类型都提供了专门的函数。对于均数、（标准化）均数差和相关系数，我们可以分别使用 `metamean`、`metacont` 和 `metacor` 函数。我们可以使用 `metarate`、`metaprop` 和 `metainc` 函数来合并（发病）率、比例和发病率比。当我们处理风险比或比值比时，则可以使用 `metabin` 函数。
 
-#strong[{meta}] 中所有的元分析函数都遵循相同的结构。我们需要向这些函数提供（原始或预先计算好的）效应量数据，以及用于控制分析具体细节的其他参数。每个函数中都可以指定以下六个核心参数：
+#strong[meta] 中所有的元分析函数都遵循相同的结构。我们需要向这些函数提供（原始或预先计算好的）效应量数据，以及用于控制分析具体细节的其他参数。每个函数中都可以指定以下六个核心参数：
 
 - #strong[`studlab`]。该参数将每个效应量与一个#strong[研究标签]相关联。如果我们的数据集中存储了研究的名称或作者，只需指定相应列的名称即可（例如 `studlab = author`）。
-- #strong[`sm`]。该参数控制#strong[汇总测度]（summary measure），即我们想在元分析中使用的效应量指标。对于使用原始效应量数据的函数来说，这一选项尤为重要。#strong[{meta}] 包使用代码来表示不同的效应量格式，例如 `"SMD"` 或 `"OR"`。各函数可用的汇总测度并不相同，我们将在接下来的章节中针对每种情况讨论最常见的选项。
-- #strong[`fixed`]。我们需要为该参数提供一个逻辑值（`TRUE` 或 `FALSE`），以指示是否应计算固定效应模型的元分析#footnote[在 #strong[{meta}] 的旧版本（5.0-0 之前）中，该参数名为 `comb.fixed`。]。
-- #strong[`random`]。类似地，该参数控制是否应使用随机效应模型。如果 `comb.fixed` 和 `comb.random` 都被设置为 `TRUE`，则会同时计算并显示两种模型#footnote[在 #strong[{meta}] 的旧版本（5.0-0 之前）中，该参数名为 `comb.random`。]。
+- #strong[`sm`]。该参数控制#strong[汇总测度]（summary measure），即我们想在元分析中使用的效应量指标。对于使用原始效应量数据的函数来说，这一选项尤为重要。#strong[meta] 包使用代码来表示不同的效应量格式，例如 `"SMD"` 或 `"OR"`。各函数可用的汇总测度并不相同，我们将在接下来的章节中针对每种情况讨论最常见的选项。
+- #strong[`fixed`]。我们需要为该参数提供一个逻辑值（`TRUE` 或 `FALSE`），以指示是否应计算固定效应模型的元分析#footnote[在 #strong[meta] 的旧版本（5.0-0 之前）中，该参数名为 `comb.fixed`。]。
+- #strong[`random`]。类似地，该参数控制是否应使用随机效应模型。如果 `comb.fixed` 和 `comb.random` 都被设置为 `TRUE`，则会同时计算并显示两种模型#footnote[在 #strong[meta] 的旧版本（5.0-0 之前）中，该参数名为 `comb.random`。]。
 - #strong[`method.tau`]。该参数定义了 $τ^2$ 估计器。所有函数都使用我们在前一章中介绍过的不同估计器的代码（例如，对于 DerSimonian-Laird 方法：`method.tau = "DL"`）。
-- #strong[`method.random.ci`]。该参数控制使用随机效应模型时置信区间的计算方式。当设置 `method.random.ci = "HK"` 时，将应用 Knapp–Hartung 校正。在 #strong[{meta}] 的旧版本中，这一功能是通过将 `hakn` 参数设置为 `TRUE` 来控制的。在大多数情况下，建议使用 Knapp–Hartung 校正（见 Knapp-Hartung Adjustments）。
-- #strong[`data`]。在该参数中，我们向 #strong[{meta}] 提供元分析数据集的名称。
+- #strong[`method.random.ci`]。该参数控制使用随机效应模型时置信区间的计算方式。当设置 `method.random.ci = "HK"` 时，将应用 Knapp–Hartung 校正。在 #strong[meta] 的旧版本中，这一功能是通过将 `hakn` 参数设置为 `TRUE` 来控制的。在大多数情况下，建议使用 Knapp–Hartung 校正（见 Knapp-Hartung Adjustments）。
+- #strong[`data`]。在该参数中，我们向 #strong[meta] 提供元分析数据集的名称。
 - #strong[`title`]（#strong[非必需]）。该参数接受一个字符串，用于指定分析的名称。虽然不必为该参数提供输入，但它有助于我们之后识别该分析。
 
-还有一些其他参数，我们将在后面的章节中了解。在本指南中，我们无法逐一讨论 #strong[{meta}] 函数的#strong[所有]参数：这些参数超过 100 个。
+还有一些其他参数，我们将在后面的章节中了解。在本指南中，我们无法逐一讨论 #strong[meta] 函数的#strong[所有]参数：这些参数超过 100 个。
 
 所幸，这些参数中的大多数很少用到，或者设有合理的默认值。如有疑问，你随时可以在 #emph[R] 控制台中运行函数名，并在其前面加上问号（例如 `?metagen`），这样就会打开该函数的文档。
 
@@ -285,7 +287,7 @@ Knapp-Hartung 调整试图控制我们对研究间异质性估计的不确定性
 
 #v(2.0mm)
 
-默认参数由函数的编写者指定。它们将函数参数设为一个预定义的值，除非我们明确提供不同的值，否则该值会被自动使用。在 #strong[{meta}] 中，许多（但并非全部）参数都有默认值。
+默认参数由函数的编写者指定。它们将函数参数设为一个预定义的值，除非我们明确提供不同的值，否则该值会被自动使用。在 #strong[meta] 中，许多（但并非全部）参数都有默认值。
 
 #v(2.0mm)
 
@@ -293,7 +295,7 @@ Knapp-Hartung 调整试图控制我们对研究间异质性估计的不确定性
 
 #v(2.0mm)
 
-#strong[没有]默认值的参数则始终需要在函数调用中加以指定。#strong[{meta}] 包提供了一个名为 `gs` 的便捷函数，我们可以用它来查看某个特定参数所使用的默认值。例如，试着运行 `gs("method.tau")`。如果没有默认值，`gs` 将返回 `NULL`。
+#strong[没有]默认值的参数则始终需要在函数调用中加以指定。#strong[meta] 包提供了一个名为 `gs` 的便捷函数，我们可以用它来查看某个特定参数所使用的默认值。例如，试着运行 `gs("method.tau")`。如果没有默认值，`gs` 将返回 `NULL`。
 
 #v(2.0mm)
 
@@ -312,7 +314,7 @@ Knapp-Hartung 调整试图控制我们对研究间异质性估计的不确定性
 #callout("boxdmetar", [#strong[“ThirdWave” 数据集]])[
 #v(2.0mm)
 
-`ThirdWave` 数据集直接包含在 #strong[{dmetar}] 包中。如果你已经安装了 #strong[{dmetar}] 并从库中加载了它，运行 `data(ThirdWave)` 就会自动将该数据集保存到你的 #emph[R] 环境中，之后即可直接使用。如果你没有安装 #strong[{dmetar}]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/thirdwave.rda")[互联网]下载该数据集的 #emph[.rda] 文件，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件将其导入。
+`ThirdWave` 数据集直接包含在 #strong[dmetar] 包中。如果你已经安装了 #strong[dmetar] 并从库中加载了它，运行 `data(ThirdWave)` 就会自动将该数据集保存到你的 #emph[R] 环境中，之后即可直接使用。如果你没有安装 #strong[dmetar]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/thirdwave.rda")[互联网]下载该数据集的 #emph[.rda] 文件，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件将其导入。
 ]
 
 #r-code("library(tidyverse) # needed for 'glimpse'\nlibrary(dmetar)\nlibrary(meta)\n\ndata(ThirdWave)\nglimpse(ThirdWave)")
@@ -328,13 +330,13 @@ Knapp-Hartung 调整试图控制我们对研究间异质性估计的不确定性
 - #strong[`TE`]：数据集中包含已计算效应量的那一列的名称。
 - #strong[`seTE`]：存储效应量标准误的那一列的名称。
 
-其余参数都是我们在上一章已经介绍过的 #strong[{meta}] 通用参数。由于本分析处理的是标准化均数差，我们还要指定 `sm = "SMD"`。不过在本例中，这一设定并不会对结果产生实际影响，因为各研究的效应量已经计算完毕。它只是让函数在输出中将效应量标注为 SMD 而已。
+其余参数都是我们在上一章已经介绍过的 #strong[meta] 通用参数。由于本分析处理的是标准化均数差，我们还要指定 `sm = "SMD"`。不过在本例中，这一设定并不会对结果产生实际影响，因为各研究的效应量已经计算完毕。它只是让函数在输出中将效应量标注为 SMD 而已。
 
 至此，我们已掌握了首次调用 `metagen` 所需的全部信息。我们将把该函数的结果存储在一个名为 `m.gen` 的对象中。
 
 #r-code("m.gen <- metagen(TE = TE,\n                 seTE = seTE,\n                 studlab = Author,\n                 data = ThirdWave,\n                 sm = \"SMD\",\n                 fixed = FALSE,\n                 random = TRUE,\n                 method.tau = \"REML\",\n                 method.random.ci = \"HK\",\n                 title = \"Third Wave Psychotherapies\")")
 
-现在，我们的 `m.gen` 对象已经包含了全部元分析结果。要获得一个概览，一个简便的方法是使用 `summary` 函数#footnote[在 #strong[{meta}] 的旧版本（5.0-0 之前的版本）中，无需使用 `summary` 即可打印出这一概览，只需在 #emph[R] 控制台中直接调用新建的元分析对象即可。]。
+现在，我们的 `m.gen` 对象已经包含了全部元分析结果。要获得一个概览，一个简便的方法是使用 `summary` 函数#footnote[在 #strong[meta] 的旧版本（5.0-0 之前的版本）中，无需使用 `summary` 即可打印出这一概览，只需在 #emph[R] 控制台中直接调用新建的元分析对象即可。]。
 
 #r-code("summary(m.gen)")
 
@@ -348,23 +350,23 @@ Knapp-Hartung 调整试图控制我们对研究间异质性估计的不确定性
 - 在下面，我们看到了有关研究间异质性的结果。我们将在后面的章节中了解更多关于这里显示的一些结果，所以让我们只关注$τ^2$。在 `tau^2` 旁边，我们看到真实效应方差的估计：$τ^2$ = 0.08。我们看到`tau^2`的置信区间不包括零（0.03--0.35），这意味着$τ^2$显着大于零。所有这些都表明我们的数据中存在研究间异质性，并且随机效应模型是一个不错的选择。
 - 最后一部分提供了元分析的详细信息。可以看到，效应采用逆方差法进行合并，使用了限制性最大似然估计量，并应用了 Knapp–Hartung 校正。
 
-我们也可以直接访问存储在 `m.gen` 中的信息。#strong[{meta}] 生成的元分析结果默认存储了大量对象，查看文档中的 “value” 部分即可了解它们的含义。我们可以使用 `$` 运算符来打印分析中的特定结果。例如，合并效应就存储在 `TE.random` 中。
+我们也可以直接访问存储在 `m.gen` 中的信息。#strong[meta] 生成的元分析结果默认存储了大量对象，查看文档中的 “value” 部分即可了解它们的含义。我们可以使用 `$` 运算符来打印分析中的特定结果。例如，合并效应就存储在 `TE.random` 中。
 
 #r-code("m.gen$TE.random")
 
-即使我们指定了 `fixed = FALSE`，#strong[{meta}] 的函数在内部也总会同时计算固定效应模型的结果。因此，我们也可以获取基于固定效应模型的合并效应。
+即使我们指定了 `fixed = FALSE`，#strong[meta] 的函数在内部也总会同时计算固定效应模型的结果。因此，我们也可以获取基于固定效应模型的合并效应。
 
 #r-code("m.gen$TE.fixed")
 
 可以看到，该估计值与随机效应模型的结果相差较大。
 
-当我们想调整分析的某些细节时，`update` 函数会很有用。该函数需要以 #strong[{meta}] 对象作为输入，并指定我们想要修改的参数。假设我们想检验：如果使用 Paule-Mandel 估计量而非限制性最大似然估计量，结果是否会有实质性差异。可以使用以下代码来实现：
+当我们想调整分析的某些细节时，`update` 函数会很有用。该函数需要以 #strong[meta] 对象作为输入，并指定我们想要修改的参数。假设我们想检验：如果使用 Paule-Mandel 估计量而非限制性最大似然估计量，结果是否会有实质性差异。可以使用以下代码来实现：
 
 #r-code("m.gen_update <- update(m.gen, method.tau = \"PM\")\n\n# Get pooled effect\nm.gen_update$TE.random\n\n# Get tau^2 estimate\nm.gen_update$tau2")
 
 可以看到，虽然合并效应相差不大，但 Paule-Mandel 估计量给出的 $τ^2$ 近似值会稍大一些。
 
-最后，把结果保存下来以备后用总是很有帮助。使用 `save` 函数，可以轻松地将 #strong[{meta}] 生成的对象保存为 #emph[.rda]（#emph[R] 数据）文件。
+最后，把结果保存下来以备后用总是很有帮助。使用 `save` 函数，可以轻松地将 #strong[meta] 生成的对象保存为 #emph[.rda]（#emph[R] 数据）文件。
 
 #r-code("save(m.gen, file = \"path/to/my/meta-analysis.rda\") # example path")
 
@@ -391,7 +393,7 @@ Knapp-Hartung 调整试图控制我们对研究间异质性估计的不确定性
 
 #r-code("summary(m.cont)")
 
-查看输出并将其与我们在第 4.2.1 节中收到的输出进行比较，我们已经看到了#strong[{meta}]最伟大的资产之一。尽管`metagen`和`metacont`是需要不同数据类型的不同函数，但输出的结构看起来几乎相同。这使得解释结果变得非常容易。我们看到，根据随机效应模型的汇总效应为 $g=$ -0.23，95% 置信区间范围为 -0.09 到 -0.37。效果显着（$p=$0.006）。
+查看输出并将其与我们在第 4.2.1 节中收到的输出进行比较，我们已经看到了#strong[meta]最伟大的资产之一。尽管`metagen`和`metacont`是需要不同数据类型的不同函数，但输出的结构看起来几乎相同。这使得解释结果变得非常容易。我们看到，根据随机效应模型的汇总效应为 $g=$ -0.23，95% 置信区间范围为 -0.09 到 -0.37。效果显着（$p=$0.006）。
 
 我们看到效应量带有负号。在我们的元分析背景下，这代表了一个良好的结果，因为这意味着治疗组中的自杀意念低于对照组。为了让他人更清楚地理解这一点，我们也可以统一反转效应量的符号（例如改写为 $g=$ 0.23），这样正效应量就始终代表“积极”的结果。
 
@@ -497,7 +499,7 @@ Peto 方法也有其局限性。首先，它只能用于比值比。此外，模
 #callout("boxdmetar", [#strong[“DepressionMortality” 数据集]])[
 #v(2.0mm)
 
-`DepressionMortality` 数据集直接包含在 #strong[{dmetar}] 包中。如果你已经安装了 #strong[{dmetar}]，并在库中加载了它，那么运行 `data(DepressionMortality)` 就会自动将该数据集保存到你的 #emph[R] 环境中，之后即可直接使用。如果你没有安装 #strong[{dmetar}]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/depressionmortality.rda")[互联网]上以 #emph[.rda] 文件的格式下载该数据集，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件即可将其导入。
+`DepressionMortality` 数据集直接包含在 #strong[dmetar] 包中。如果你已经安装了 #strong[dmetar]，并在库中加载了它，那么运行 `data(DepressionMortality)` 就会自动将该数据集保存到你的 #emph[R] 环境中，之后即可直接使用。如果你没有安装 #strong[dmetar]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/depressionmortality.rda")[互联网]上以 #emph[.rda] 文件的格式下载该数据集，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件即可将其导入。
 ]
 
 我们先来看一看这个数据集：
@@ -593,7 +595,7 @@ $τ^2$ 的置信区间不包括零，表明研究之间存在显着的异质性�
 #callout("boxdmetar", [#strong["EatingDisorderPrevention" 数据集]])[
 #v(2.0mm)
 
-`EatingDisorderPrevention` 数据集包含在 #strong[{dmetar}] 包中。如果你已经安装了 #strong[{dmetar}] 并从库中加载了它，运行 `data(EatingDisorderPrevention)` 就会自动将该数据集保存到你的 #emph[R] 环境中，之后即可直接使用该数据集。如果你没有安装 #strong[{dmetar}]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/eatingdisorderprevention.rda")[互联网]下载该数据集的 #emph[.rda] 文件，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件即可将其导入。
+`EatingDisorderPrevention` 数据集包含在 #strong[dmetar] 包中。如果你已经安装了 #strong[dmetar] 并从库中加载了它，运行 `data(EatingDisorderPrevention)` 就会自动将该数据集保存到你的 #emph[R] 环境中，之后即可直接使用该数据集。如果你没有安装 #strong[dmetar]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/eatingdisorderprevention.rda")[互联网]下载该数据集的 #emph[.rda] 文件，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件即可将其导入。
 ]
 
 和往常一样，我们先来大致看一下数据：
@@ -619,11 +621,11 @@ $τ^2$ 的置信区间不包括零，表明研究之间存在显着的异质性�
 #callout("boxdmetar", [#strong[“HealthWellbeing” 数据集]])[
 #v(2.0mm)
 
-`HealthWellbeing` 数据集包含在 #strong[{dmetar}] 包中。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(HealthWellbeing)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。
+`HealthWellbeing` 数据集包含在 #strong[dmetar] 包中。如果您已安装 #strong[dmetar] 并从库中加载它，则运行 `data(HealthWellbeing)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。
 
 #v(2.0mm)
 
-如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/healthwellbeing.rda")[Internet]下载数据集作为\_.rda\_文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+如果您没有安装#strong[dmetar]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/healthwellbeing.rda")[Internet]下载数据集作为_.rda_文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 让我们看一下数据：
@@ -657,7 +659,7 @@ $τ^2$ 的置信区间不包括零，表明研究之间存在显着的异质性�
 #callout("boxinfo", [#strong["BdiScores" 数据集]])[
 #v(2.0mm)
 
-`BdiScores` 数据集直接包含在 #strong[{dmetar}] 包中。如果你已经安装了 #strong[{dmetar}] 并从库中加载了该包，那么运行 `data(BdiScores)` 就会自动将数据集保存到你的 #emph[R] 环境中，此时数据集即可直接使用。如果你没有安装 #strong[{dmetar}]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/bdiscores.rda")[互联网]下载该数据集的 #emph[.rda] 文件，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件将其导入。
+`BdiScores` 数据集直接包含在 #strong[dmetar] 包中。如果你已经安装了 #strong[dmetar] 并从库中加载了该包，那么运行 `data(BdiScores)` 就会自动将数据集保存到你的 #emph[R] 环境中，此时数据集即可直接使用。如果你没有安装 #strong[dmetar]，可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/bdiscores.rda")[互联网]下载该数据集的 #emph[.rda] 文件，将其保存到你的工作目录中，然后在 RStudio 窗口中点击该文件将其导入。
 ]
 
 #r-code("library(dmetar)\nlibrary(tidyverse)\nlibrary(meta)\ndata(BdiScores)\n\n# We only need the first four columns\nglimpse(BdiScores[,1:4])")
@@ -704,7 +706,7 @@ GLMM 不仅可以应用于比例，还可以应用于基于二进制和计数数
 #callout("boxdmetar", [#strong[“阿片类药物滥用”数据集]])[
 #v(2.0mm)
 
-`OpioidMisuse`数据集直接包含在#strong[{dmetar}]包中。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(OpioidMisuse)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/opioidmisuse.rda")[Internet]下载数据集作为\_.rda\_文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+`OpioidMisuse`数据集直接包含在#strong[dmetar]包中。如果您已安装 #strong[dmetar] 并从库中加载它，则运行 `data(OpioidMisuse)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[dmetar]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/opioidmisuse.rda")[Internet]下载数据集作为_.rda_文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 让我们加载数据集并查看一下：
@@ -767,4 +769,4 @@ GLMM 不仅可以应用于比例，还可以应用于基于二进制和计数数
 - 虽然固定效应模型假设存在一个真实效应大小，但随机效应模型指出真实效应大小在荟萃分析中也会有所不同。因此，随机效应模型的目标是找到数据背后的真实效应大小分布的平均值。
 - 真实效应大小的方差$τ^2$，也称为研究间异质性方差，必须在随机效应荟萃分析中进行估计。有多种方法可以实现此目的，哪种方法最有效取决于具体情况。
 - 计算合并效应大小的最常见方法是通过逆方差方法。然而，对于二进制结果数据，其他方法（例如 Mantel-Haenszel 方法）可能更可取。
-- 在 #strong[{meta}] 包中，有一个函数可以对预先计算的效果大小数据执行荟萃分析，以及一组可用于不同类型的“原始”结果数据的函数。
+- 在 #strong[meta] 包中，有一个函数可以对预先计算的效果大小数据执行荟萃分析，以及一组可用于不同类型的“原始”结果数据的函数。

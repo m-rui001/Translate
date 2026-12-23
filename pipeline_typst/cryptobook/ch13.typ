@@ -787,9 +787,9 @@ $B_(upright("sig"))$ 通过对询问中的给定数据直接运行算法 $D^upri
 
 最终，$A_(upright("ci"))$ 输出一个有效的密文伪造 (c, σ')，其中 σ' 是对消息 (c, $upright("id")_R$) 的有效签名。我们论证：消息-签名对 ((c, $upright("id")_R$), σ') 是签名方案 S 的一个强存在性伪造。这一论证唯一可能失败的情形是：$B_(upright("sig"))$ 此前曾向其挑战者请求过对 (c, $upright("id")_R$) 的签名，而挑战者回应了 σ'。注意，$B_(upright("sig"))$ 之所以会请求对 (c, $upright("id")_R$) 的签名，唯一的可能就是作为对来自 $A_(upright("ci"))$ 的 S→R 加密询问的响应的一部分。这正是我们本质性地利用“被签名的数据中包含身份 $upright("id")_R$”这一事实之处。由此我们得出结论：来自挑战者的签名不可能是 σ'，因为密文伪造 (c, σ') 必须不同于 $B_(upright("sig"))$ 生成的所有 S→R 密文。因此，((c, $upright("id")_R$), σ') 是对 S 的一个有效强存在性伪造，这正是所需结论。
 
-#strong[证明选择密文安全性。] 接下来我们概述 CCA 安全性的证明。稍微修改一下攻击游戏会更方便。设 Game 0 为 SC#sub[EtS] 挑战者与敌手 $A_(upright("cca"))$ 之间原始的签密 CCA 游戏。然后我们定义 Game 1，它与 Game 0 相同，只是在挑战者处理 S→R 解密询问的逻辑中加入了一条“特殊拒绝规则”。具体而言，给定一条 S→R 解密询问 (c-hat, σ-hat)，其中 σ-hat 是对 (c-hat, $upright("id")_R$) 的有效签名，且 c-hat 是此前某条 S→R 加密询问响应的第一个分量，挑战者无需进一步处理即返回 reject。
+#strong[证明选择密文安全性。] 接下来我们概述 CCA 安全性的证明。稍微修改一下攻击游戏会更方便。设 Game 0 为 SC#sub[EtS] 挑战者与敌手 $A_(upright("cca"))$ 之间原始的签密 CCA 游戏。然后我们定义 Game 1，它与 Game 0 相同，只是在挑战者处理 S→R 解密询问的逻辑中加入了一条“特殊拒绝规则”。具体而言，给定一条 S→R 解密询问 $(hat(c), hat(sigma))$，其中 $hat(sigma)$ 是对 ($hat(c)$, $upright("id")_R$) 的有效签名，且 $hat(c)$ 是此前某条 S→R 加密询问响应的第一个分量，挑战者无需进一步处理即返回 reject。
 
-不难看出，除非挑战者在 Game 1 中拒绝了一条在 Game 0 中本不会被拒绝的密文 (c-hat, σ-hat)，否则 Game 0 与 Game 1 的进行过程完全一致。然而，若 (c-hat, σ-hat) 是这样的密文，则 ((c-hat, $upright("id")_R$), σ-hat) 便是 S 的一个强存在性伪造。因此，我们可以构造敌手 $B_("sig")$，使其在针对 S 的强存在性伪造游戏中的优势等于这样的密文在 Game 1 中被拒绝的概率。
+不难看出，除非挑战者在 Game 1 中拒绝了一条在 Game 0 中本不会被拒绝的密文 $(hat(c), hat(sigma))$，否则 Game 0 与 Game 1 的进行过程完全一致。然而，若 $(hat(c), hat(sigma))$ 是这样的密文，则 (($hat(c)$, $upright("id")_R$), $hat(sigma)$) 便是 S 的一个强存在性伪造。因此，我们可以构造敌手 $B_("sig")$，使其在针对 S 的强存在性伪造游戏中的优势等于这样的密文在 Game 1 中被拒绝的概率。
 
 现在我们构造敌手 $B_(upright("cca"))$，使其 CCA 优势与 $A_(upright("cca"))$ 在 Game 1 中的优势相同。照例，$B_(upright("cca"))$ 与自己的 CCA 挑战者交互，同时在 Game 1 中扮演 $A_(upright("cca"))$ 的挑战者角色。
 
@@ -805,18 +805,18 @@ $A_(upright("cca"))$ 随后发出若干加密和解密询问。
 
 为回答一条 X→Y 加密询问，$B_(upright("cca"))$ 对询问中的给定数据运行算法 $E^upright("EtS")$。事实上，$B_(upright("cca"))$ 拥有完成此事所需的全部密钥。
 
-#strong[处理解密询问。] 首先考虑一条 S→R 解密询问 (c-hat, σ-hat)。敌手 $B_(upright("cca"))$ 执行如下步骤：
-+ 若 σ-hat 在 $upright("pk")_("SIG", S)$ 下不是对 (c-hat, $upright("id")_R$) 的有效签名，则返回 reject；
-+ 若 c-hat 是任何 S→R 加密询问响应的第一个分量，则返回 reject（这是我们在 Game 1 中引入的特殊拒绝规则）；
-+ 请 CCA 挑战者使用关联数据 $upright("id")_S$ 解密 c-hat，并返回结果（注意，由于第 1、2 步的逻辑，$B_(upright("cca"))$ 尚未针对 (c-hat, $upright("id")_S$) 向自己的挑战者发出过加密询问）。
+#strong[处理解密询问。] 首先考虑一条 S→R 解密询问 $(hat(c), hat(sigma))$。敌手 $B_(upright("cca"))$ 执行如下步骤：
++ 若 $hat(sigma)$ 在 $upright("pk")_("SIG", S)$ 下不是对 ($hat(c)$, $upright("id")_R$) 的有效签名，则返回 reject；
++ 若 $hat(c)$ 是任何 S→R 加密询问响应的第一个分量，则返回 reject（这是我们在 Game 1 中引入的特殊拒绝规则）；
++ 请 CCA 挑战者使用关联数据 $upright("id")_S$ 解密 $hat(c)$，并返回结果（注意，由于第 1、2 步的逻辑，$B_(upright("cca"))$ 尚未针对 ($hat(c)$, $upright("id")_S$) 向自己的挑战者发出过加密询问）。
 
-对于满足 $upright("id")_Y$ = $upright("id")_R$ 的 X→Y 解密询问 ($upright("id")_X$, $upright("id")_Y$, $upright("pk")_X$, (c-hat, σ-hat))，处理逻辑类似：
-+ 若 σ-hat 在 $upright("pk")_X$ 下不是对 (c-hat, $upright("id")_R$) 的有效签名，则返回 reject；
-+ 请 CCA 挑战者使用关联数据 $upright("id")_X$ 解密 c-hat，并返回结果（注意，由于 $upright("id")_X$ ≠ $upright("id")_S$，$B_(upright("cca"))$ 尚未针对 (c-hat, $upright("id")_X$) 向自己的挑战者发出过加密询问）。
+对于满足 $upright("id")_Y$ = $upright("id")_R$ 的 X→Y 解密询问 ($upright("id")_X$, $upright("id")_Y$, $upright("pk")_X$, $(hat(c), hat(sigma))$)，处理逻辑类似：
++ 若 $hat(sigma)$ 在 $upright("pk")_X$ 下不是对 ($hat(c)$, $upright("id")_R$) 的有效签名，则返回 reject；
++ 请 CCA 挑战者使用关联数据 $upright("id")_X$ 解密 $hat(c)$，并返回结果（注意，由于 $upright("id")_X$ ≠ $upright("id")_S$，$B_(upright("cca"))$ 尚未针对 ($hat(c)$, $upright("id")_X$) 向自己的挑战者发出过加密询问）。
 
 对于其他解密询问，我们拥有直接执行解密所需的全部密钥。
 
-#strong[收尾。] 最终，$A_(upright("cca"))$ 输出猜测 b-hat ∈ {0, 1}。这一猜测使 $B_(upright("cca"))$ 对其 CCA 挑战者具有与 $A_(upright("cca"))$ 在 Game 1 中相同的优势。∎
+#strong[收尾。] 最终，$A_(upright("cca"))$ 输出猜测 $hat(b)$ ∈ {0, 1}。这一猜测使 $B_(upright("cca"))$ 对其 CCA 挑战者具有与 $A_(upright("cca"))$ 在 Game 1 中相同的优势。∎
 
 #strong[定理 13.9.] 假设 E 是 CCA 安全的带关联数据公钥加密方案，S 是安全的签名方案，则 $upright("SC")_"StE"$ 是安全的签密方案。
 
@@ -832,47 +832,47 @@ $A_(upright("cca"))$ 随后发出若干加密和解密询问。
   c $arrow.l.double^R$ E($upright("pk")_R$, (m, σ), $upright("id")_S$)，其中 σ $arrow.l.double^R$ S($upright("sk")_S$, (m, $upright("id")_R$))，
 而是计算
   $ c arrow.l.double^R E(upright("pk")_R, (m, upright("dummy")), upright("id")_S)。 $
-将此称为 Game 1。在 E 的 CCA 安全性下，敌手在 Game 0 中攻破 CI 的优势必须与在 Game 1 中的相应优势不可区分地接近。然而，在 Game 1 中，由于挑战者从不对形如 ( dot , $upright("id")_R$) 的消息签名，在 Game 1 中攻破 CI 就等价于对恰好这样一条消息伪造签名。
+将此称为 Game 1。在 E 的 CCA 安全性下，敌手在 Game 0 中攻破 CI 的优势必须与在 Game 1 中的相应优势不可区分地接近。然而，在 Game 1 中，由于挑战者从不对形如 $(dot.op, upright("id")_R)$ 的消息签名，在 Game 1 中攻破 CI 就等价于对恰好这样一条消息伪造签名。
 
 在证明这两个安全性质时，我们需要利用一项技术性要求：签名是比特串，其长度仅取决于被签名的消息。∎
 
 === 基于 Diffie–Hellman 密钥交换的构造
 
-我们的下一个签密构造完全不使用签名。相反，我们使用第 10.4.1 节中 Diffie–Hellman 密钥交换协议的一个非交互式变体。该协议使用阶为素数 q 的群 G，其生成元为 g ∈ G。这一变体之所以被称为“非交互式”，是因为一旦每方公布其对协议的贡献——即对某个随机 α ∈ $Z_q$ 的 g^α——就不再需要任何交互即可在任意两方之间建立共享密钥。例如，一旦 Alice 公布 g^α、Bob 公布 g^β，他们的共享秘密便由 $g^(alpha beta)$ 导出。我们描述的签密方案可以由任意非交互式密钥交换构造，但这里我们具体地使用 Diffie–Hellman 密钥交换来呈现它。
+我们的下一个签密构造完全不使用签名。相反，我们使用第 10.4.1 节中 Diffie–Hellman 密钥交换协议的一个非交互式变体。该协议使用阶为素数 $q$ 的群 $G$，其生成元为 $g in G$。这一变体之所以被称为“非交互式”，是因为一旦每方公布其对协议的贡献——即对某个随机 $alpha in Z_q$ 的 $g^alpha$——就不再需要任何交互即可在任意两方之间建立共享密钥。例如，一旦 Alice 公布 $g^alpha$、Bob 公布 $g^beta$，他们的共享秘密便由 $g^(alpha beta)$ 导出。我们描述的签密方案可以由任意非交互式密钥交换构造，但这里我们具体地使用 Diffie–Hellman 密钥交换来呈现它。
 
 签密方案 $"SC"^"DH"$ 由以下三种成分构成：
-- 定义在 (K, M, C) 上的对称密码 E = ($E_s$, $D_s$)；
-- 阶为素数 q 的群 G，生成元 g ∈ G；
-- 哈希函数 H: $G^3$ × $I^2$ → K。
+- 定义在 $(K, M, C)$ 上的对称密码 $E = (E_s, D_s)$；
+- 阶为素数 $q$ 的群 $G$，生成元 $g in G$；
+- 哈希函数 $H : G^3 times I^2 -> K$。
 
-给定这些成分，系统 $"SC"^"DH"$ 定义在 (M, C, I) 上，工作方式如下：
-- 密钥生成算法 G 运行如下：
+给定这些成分，系统 $"SC"^"DH"$ 定义在 $(M, C, I)$ 上，工作方式如下：
+- 密钥生成算法 $G$ 运行如下：
   $ alpha arrow.l.double^R Z_q, quad h arrow.l g^alpha. $
-  公钥为 pk := h，秘密密钥为 sk := α。我们用 $h_X$ 表示与身份 $upright("id")_X$ 相关联的公钥，用 α_X 表示相应的秘密密钥。
-- E(α_S, $upright("id")_S$, $h_R$, $upright("id")_R$, m) 的工作方式是：首先导出用户 S 与 R 之间的 Diffie–Hellman 秘密，即 $h_(upright("SR"))$ := $g^(alpha_S dot alpha_R)$，然后用由 $h_(upright("SR"))$ 导出的密钥，以对称密码加密消息 m。更精确地说，加密过程如下，其中 $h_S$ := g^α_S：
+  公钥为 $"pk" := h$，秘密密钥为 $"sk" := alpha$。我们用 $h_X$ 表示与身份 $upright("id")_X$ 相关联的公钥，用 $alpha_X$ 表示相应的秘密密钥。
+- $E(alpha_S, upright("id")_S, h_R, upright("id")_R, m)$ 的工作方式是：首先导出用户 $S$ 与 $R$ 之间的 Diffie–Hellman 秘密，即 $h_(upright("SR")) := g^(alpha_S dot alpha_R)$，然后用由 $h_(upright("SR"))$ 导出的密钥，以对称密码加密消息 $m$。更精确地说，加密过程如下，其中 $h_S := g^(alpha_S)$：
   $ h_(upright("SR")) arrow.l (h_R)^alpha_S = g^(alpha_S dot alpha_R), $
   $ k arrow.l H(h_S, h_R, h_(upright("SR")), upright("id")_S, upright("id")_R), $
-  输出 c $arrow.l.double^R$ $E_s$(k, m)。
-- D($h_S$, $upright("id")_S$, α_R, $upright("id")_R$, c) 的工作方式如下，其中 $h_R$ := g^α_R：
+  输出 $c arrow.l.double^R E_s(k, m)$。
+- $D(h_S, upright("id")_S, alpha_R, upright("id")_R, c)$ 的工作方式如下，其中 $h_R := g^(alpha_R)$：
   $ h_(upright("SR")) arrow.l (h_S)^alpha_R = g^(alpha_S dot alpha_R), $
   $ k arrow.l H(h_S, h_R, h_(upright("SR")), upright("id")_S, upright("id")_R), $
-  输出 $D_s$(k, c)。
+  输出 $D_s(k, c)$。
 
 容易验证 $"SC"^"DH"$ 是正确的。为了陈述安全定理，我们必须首先引入一个新假设，称为双重交互式 CDH 假设。该假设与第 12.4 节引入的交互式 CDH 假设相关，但略强一些。
 
-直观上，双重交互式 CDH 假设断言：给定 DH 问题的一个随机实例 (g^α, g^β)，即使可以访问能识别形如 (g^α,  dot ,  dot ) 或 ( dot , g^β,  dot ) 的 DH 三元组的 DH 判定预言机，计算 $g^(alpha beta)$ 仍然是困难的。更正式地，该假设由如下攻击游戏定义。
+直观上，双重交互式 CDH 假设断言：给定 DH 问题的一个随机实例 $(g^alpha, g^beta)$，即使可以访问能识别形如 $(g^alpha, dot.op, dot.op)$ 或 $(dot.op, g^beta, dot.op)$ 的 DH 三元组的 DH 判定预言机，计算 $g^(alpha beta)$ 仍然是困难的。更正式地，该假设由如下攻击游戏定义。
 
-#strong[攻击游戏 13.7（双重交互式计算 Diffie–Hellman）。] 设 G 是由 g ∈ G 生成的阶为素数 q 的循环群。对于给定敌手 A，攻击游戏运行如下：
+#strong[攻击游戏 13.7（双重交互式计算 Diffie–Hellman）。] 设 $G$ 是由 $g in G$ 生成的阶为素数 $q$ 的循环群。对于给定敌手 $A$，攻击游戏运行如下：
 - 挑战者计算
   $ alpha, beta arrow.l.double^R Z_q, quad u arrow.l g^alpha, quad v arrow.l g^beta, quad w arrow.l g^(alpha beta), $
-  并把 (u, v) 交给敌手。
+  并把 $(u, v)$ 交给敌手。
 - 敌手向挑战者发出一列询问。每条询问是以下类型之一：
-  - α-询问：给定 (v~_t, w~_t) ∈ $G^2$，挑战者检验 v~_t^α = w~_t 是否成立；
-  - β-询问：给定 (u~_t, w~_t) ∈ $G^2$，挑战者检验 u~_t^β = w~_t 是否成立。
+  - $alpha$-询问：给定 $(tilde(v)_t, tilde(w)_t) in G^2$，挑战者检验 $tilde(v)_t^alpha = tilde(w)_t$ 是否成立；
+  - $beta$-询问：给定 $(tilde(u)_t, tilde(w)_t) in G^2$，挑战者检验 $tilde(u)_t^beta = tilde(w)_t$ 是否成立。
   无论是哪种情形，若等式成立，挑战者向敌手发送“是”，否则发送“否”。
-- 最后，敌手输出某个 w-hat ∈ G。
+- 最后，敌手输出某个 $hat(w) in G$。
 
-我们定义 A 在求解双重交互式计算 Diffie–Hellman 问题上的优势，记作 $upright("I2CDHadv")[A, G]$，为事件 w-hat = w 的概率。∎
+我们定义 $A$ 在求解双重交互式计算 Diffie–Hellman 问题上的优势，记作 $upright("I2CDHadv")[A, G]$，为事件 $hat(w) = w$ 的概率。∎
 
 #strong[定义 13.9（双重交互式计算 Diffie–Hellman 假设）。] 如果对所有高效敌手 A，量 $upright("I2CDHadv")[A, G]$ 都是可忽略的，我们就说双重交互式计算 Diffie–Hellman（$upright("I2CDH")$）假设对 G 成立。
 
@@ -900,9 +900,9 @@ $A_(upright("cca"))$ 随后发出若干加密和解密询问。
 
 让我们更精确地定义签密方案提供发送方腐化前向安全性意味着什么。其目标是：即使敌手获得了发送方的秘密密钥，CCA 安全性仍然得到保持。为此，我们对 CCA 安全游戏（攻击游戏 13.6）做一个小改动。
 
-#strong[攻击游戏 13.8（带发送方腐化前向安全性的 CCA 安全）。] 本游戏与攻击游戏 13.6 相同，只是将建立步骤修改如下：挑战者除了向敌手提供公钥 $upright("pk")_S$ 和 $upright("pk")_R$ 之外，还向敌手提供发送方的秘密密钥 $upright("sk")_S$。相应的优势记作 $upright("SC")^upright("CCA")$'adv[A, SC]。∎
+#strong[攻击游戏 13.8（带发送方腐化前向安全性的 CCA 安全）。] 本游戏与攻击游戏 13.6 相同，只是将建立步骤修改如下：挑战者除了向敌手提供公钥 $upright("pk")_S$ 和 $upright("pk")_R$ 之外，还向敌手提供发送方的秘密密钥 $upright("sk")_S$。相应的优势记作 $upright("SC")^upright("CCA")'upright("adv")[A, "SC"]$。∎
 
-#strong[定义 13.10.] 如果对所有高效敌手 A，值 $upright("SC")^upright("CCA")$'adv[A, SC] 都是可忽略的，我们就说签密方案 SC 提供前向安全性。
+#strong[定义 13.10.] 如果对所有高效敌手 $A$，值 $upright("SC")^upright("CCA")'upright("adv")[A, "SC"]$ 都是可忽略的，我们就说签密方案 $"SC"$ 提供前向安全性。
 
 #strong[先签名后加密的前向安全性。] 先签名后加密构造提供前向安全性：秘密密钥 $upright("sk")_S$ 仅用于对消息签名，对解密任何事情没有帮助。事实上，从定理 13.9 给出的具体安全界可以看出，$upright("SC")^upright("CCA")$ 优势的界完全不依赖于签名方案的安全性。
 
@@ -917,8 +917,8 @@ $A_(upright("cca"))$ 随后发出若干加密和解密询问。
 #strong[$"SC"^"DH"$ 的前向安全性。] $"SC"^"DH"$ 签密系统不是前向安全的：给定发送方的秘密密钥，敌手可以解密发送方生成的任何密文。所幸，我们可以增强 $"SC"^"DH"$，使其对发送方腐化提供前向安全性。
 
 #strong[增强的 $"SC"^"DH"$。] 使用第 13.7.4 节的记号，增强的 $"SC"^"DH"$ 签密系统记作 SC#sub[DH]，定义在 (M, G × C, I) 上，工作方式如下：
-- 密钥生成算法 G 与 $"SC"^"DH"$ 中相同。我们用 $h_X$ 表示与身份 $upright("id")_X$ 相关联的公钥，用 α_X 表示相应的秘密密钥。
-- E(α_S, $upright("id")_S$, $h_R$, $upright("id")_R$, m) 的工作方式如下，其中 $h_S$ := g^α_S：
+- 密钥生成算法 $G$ 与 $"SC"^"DH"$ 中相同。我们用 $h_X$ 表示与身份 $upright("id")_X$ 相关联的公钥，用 $alpha_X$ 表示相应的秘密密钥。
+- $E(alpha_S, upright("id")_S, h_R, upright("id")_R, m)$ 的工作方式如下，其中 $h_S := g^(alpha_S)$：
   $ beta arrow.l.double^R Z_q, $
   $ v arrow.l g^beta, $
   $ h_(upright("SR")) arrow.l (h_R)^alpha_S, $
@@ -926,13 +926,13 @@ $A_(upright("cca"))$ 随后发出若干加密和解密询问。
   $ k arrow.l H(v, w, h_S, h_R, h_(upright("SR")), upright("id")_S, upright("id")_R), $
   $ c arrow.l E_s(k, m), $
   输出 (v, c)。
-- D($h_S$, $upright("id")_S$, α_R, $upright("id")_R$, (v, c)) 的工作方式如下，其中 $h_R$ := g^α_R：
+- $D(h_S, upright("id")_S, alpha_R, upright("id")_R, (v, c))$ 的工作方式如下，其中 $h_R := g^(alpha_R)$：
   $ h_(upright("SR")) arrow.l (h_S)^alpha_R, $
   $ w arrow.l v^alpha_R, $
   $ k arrow.l H(v, w, h_S, h_R, h_(upright("SR")), upright("id")_S, upright("id")_R), $
   输出 $D_s$(k, c)。
 
-在这一方案中，对称加密密钥由长期秘密密钥 $h_(upright("SR"))$ = $g^(alpha_S dot alpha_R)$ 与一个临时秘密密钥 w = $g^(beta dot alpha_R)$ 共同导出。即使攻击者知道发送方的秘密密钥 α_S，临时秘密密钥仍保证 CCA 安全性。而如前所述，长期秘密密钥保证密文完整性。
+在这一方案中，对称加密密钥由长期秘密密钥 $h_(upright("SR")) = g^(alpha_S dot alpha_R)$ 与一个临时秘密密钥 $w = g^(beta dot alpha_R)$ 共同导出。即使攻击者知道发送方的秘密密钥 $alpha_S$，临时秘密密钥仍保证 CCA 安全性。而如前所述，长期秘密密钥保证密文完整性。
 
 下面的定理在更强的签密安全模型下证明了 SC#sub[DH] 的安全性。有趣的是，SC#sub[DH] 的 CCA 安全性证明只依赖于第 12.4 节中较简单的交互式 Diffie–Hellman 假设，而不是我们为证明 $"SC"^"DH"$ 的 CCA 安全性所用的双重交互式假设 $upright("I2CDH")$。
 
@@ -962,7 +962,7 @@ $A_(upright("cca"))$ 随后发出若干加密和解密询问。
 
 #strong[先签名后加密的不可否认性。] 对先签名后加密构造无法给出同样的论证。注意，在定理 13.9 给出的具体安全界中，$upright("SC")^upright("CI")$ 优势的界同时依赖于加密方案与签名方案的安全性。事实上，容易看出该方案无法提供我们这里定义的不可否认性。确实，给定解密密钥，总可以解密一个加密 (m, σ) 的密文，然后简单地将其重新加密，得到一个不同但仍然有效的密文。
 
-尽管先签名后加密不满足我们的不可否认性定义，它确实满足一个较弱的概念，对应于明文完整性而非密文完整性。粗略地说，这一性质对应于对攻击游戏 13.9 的一个修改：获胜条件被改为——要赢得游戏，其候选伪造 c-hat 必须解密为一条从未作为 S→R 加密询问提交过的消息。我们把充实该定义细节、并证明先签名后加密满足这一较弱不可否认性概念的工作留给读者。另见习题 9.15。
+尽管先签名后加密不满足我们的不可否认性定义，它确实满足一个较弱的概念，对应于明文完整性而非密文完整性。粗略地说，这一性质对应于对攻击游戏 13.9 的一个修改：获胜条件被改为——要赢得游戏，其候选伪造 $hat(c)$ 必须解密为一条从未作为 S→R 加密询问提交过的消息。我们把充实该定义细节、并证明先签名后加密满足这一较弱不可否认性概念的工作留给读者。另见习题 9.15。
 
 #strong[$"SC"^"DH"$ 的不可否认性。] $"SC"^"DH"$ 方案不提供不可否认性，而且是在很强的意义上：接收方可以和发送方一样好地加密任何消息。SC#sub[DH] 亦是如此。正因如此，这两种方案都提供了完全的可否认性——发送方总是可以（正确地）声称它生成的任何密文都可能是由接收方生成的。在现实世界的场景中，这种可否认性可能被视为一种特性而非缺陷。
 
@@ -1137,11 +1137,7 @@ _欧共体电子签名框架。_ 1999 年 12 月，欧洲议会通过了《电�
 
 === 一个有趣的应用：前向安全签名
 
-待撰写。
-
 === 注记
-
-文献引用待补充。
 
 === 习题
 

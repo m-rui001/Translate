@@ -21,13 +21,9 @@
 
 拉格朗日方程以及线动量与角动量定理等物理定律通常用于对物理系统建模。在此类应用中，所得到的子系统模型一般为二阶模型（Duan, 2020a, 2021a, 2021b）。基于这一事实，我们引入以下具有不确定性的二阶严格反馈非线性系统［另见 Duan (2021b)］：
 
-#eqn("9.1", $ {dot.double(x)_1 = f_1 \( x_1 \, dot(x)_1 \) + Delta f_1 \( x_1 \, dot(x)_1 \) + G_1 \( x_1 \, dot(x)_1 \) x_2\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + Delta f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) x_3\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) + Delta f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) + G_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) x_n\
-dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + Delta f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) u \, $)
+#eqn("9.1", $ cases(dot.double(x)_1 = f_1 \( x_1 \, dot(x)_1 \) + Delta f_1 \( x_1 \, dot(x)_1 \) + G_1 \( x_1 \, dot(x)_1 \) x_2, dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + Delta f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) x_3, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) + Delta f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) + G_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) x_n, dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + Delta f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) u) $)
 
-其中 $x_i in bb(R)^r$,$i = 1 \, 2 \, dots.h \, n \,$ 是状态向量，$u in bb(R)^r$ 是控制输入向量，$f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) in bb(R)^r$,$i = 1 \, 2 \, dots.h \, n \,$ 是一组充分光滑的向量函数，而 $Delta f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n \,$ 是一组充分光滑的未知向量函数。系数矩阵 $G_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) in bb(R)^(r times r)$, $i = 1 \, 2 \, dots.h \, n \,$ 是一组充分光滑的矩阵函数，满足以下全驱假设：
+其中 $x_i in bb(R)^r$,$i = 1 \, 2 \, dots.h \, n $ 是状态向量，$u in bb(R)^r$ 是控制输入向量，$f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) in bb(R)^r$,$i = 1 \, 2 \, dots.h \, n $ 是一组充分光滑的向量函数，而 $Delta f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n $ 是一组充分光滑的未知向量函数。系数矩阵 $G_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) in bb(R)^(r times r)$, $i = 1 \, 2 \, dots.h \, n $ 是一组充分光滑的矩阵函数，满足以下全驱假设：
 
 *假设 9.1* $det G_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) eq.not 0 \, #h(0em) forall x_i in bb(R)^r \, #h(0em) i = 1 \, 2 \, dots.h \, n .$
 
@@ -35,11 +31,7 @@ dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + Delta f_n \(
 
 值得指出的是，上述二阶严格反馈系统 (9.1) 还具有如下伴随形式：
 
-#eqn("9.2", $ {dot.double(x)_1 = f_1 \( x_1 \, dot(x)_1 \) + Delta f_1 \( x_1 \, dot(x)_1 \) + G_1 \( x_1 \, dot(x)_1 \) dot(x)_2\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + Delta f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) dot(x)_3\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) + Delta f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) + G_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) dot(x)_n\
-dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + Delta f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) u . $)
+#eqn("9.2", $ cases(dot.double(x)_1 = f_1 \( x_1 \, dot(x)_1 \) + Delta f_1 \( x_1 \, dot(x)_1 \) + G_1 \( x_1 \, dot(x)_1 \) dot(x)_2, dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + Delta f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) dot(x)_3, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) + Delta f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) + G_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) dot(x)_n, dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + Delta f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) u .) $)
 
 事实上，每个子系统中的最后一项 $G_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) dot(x)_(i + 1)$ 可以进一步推广为
 
@@ -51,32 +43,22 @@ dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + Delta f_n \(
 
 与不确定二阶严格反馈系统 (9.1) 相平行，我们引入如下具有未知非线性项的高阶（混合阶）严格反馈非线性系统：
 
-#eqn("9.3", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) + Delta f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) x_2\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + Delta f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) x_3\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \)\
-quad #h(0em) med med med med med med med med med med + Delta f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \) + G_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \) x_n\
-x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + Delta f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) u \, $)
+#eqn("9.3", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) + Delta f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) x_2, x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + Delta f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) x_3, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \), quad #h(0em) med med med med med med med med med med + Delta f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \) + G_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \) x_n, x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + Delta f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) u) $)
 
-其中 $m_i \, i = 1 \, 2 \, dots.h \, n \,$ 是一组正整数，$f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \)$，$Delta f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \) in bb(R)^r$，$k = 1 \, 2 \, dots.h \, n \,$ 是两组充分光滑的向量函数，$G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \) in bb(R)^(r times r)$，$k = 1 \, 2 \, dots.h \, n \,$ 是一组充分光滑的矩阵函数，满足如下全驱假设：
+其中 $m_i \, i = 1 \, 2 \, dots.h \, n $ 是一组正整数，$f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \)$，$Delta f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \) in bb(R)^r$，$k = 1 \, 2 \, dots.h \, n $ 是两组充分光滑的向量函数，$G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \) in bb(R)^(r times r)$，$k = 1 \, 2 \, dots.h \, n $ 是一组充分光滑的矩阵函数，满足如下全驱假设：
 
 *假设 9.2* $det G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \) eq.not 0 \, #h(0em) forall x_i in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n .$
 
 关于上述不确定混合阶严格反馈系统 (9.3) 的推导，我们作如下说明：
 
-#li([•], [#set par(first-line-indent: 0pt); 在物理系统的建模中，我们经常使用拉格朗日方程和线性和角动量定理等物理定律。在这种情况下，所获得子系统的原始模型是二阶的。另一方面，也有一些子系统由其他物理定律建模，例如著名的哈密顿定理，所获得的原始模型是一阶的。这样的操作得到一个混合阶 SFS (9.3)，其中 $m_i \,$$i = 1 \, 2 \, dots.h \, n \,$ 取值为 1 或 2。])
+#li([•], [#set par(first-line-indent: 0pt); 在物理系统的建模中，我们经常使用拉格朗日方程和线性和角动量定理等物理定律。在这种情况下，所获得子系统的原始模型是二阶的。另一方面，也有一些子系统由其他物理定律建模，例如著名的哈密顿定理，所获得的原始模型是一阶的。这样的操作得到一个混合阶 SFS (9.3)，其中 $m_i \,$$i = 1 \, 2 \, dots.h \, n $ 取值为 1 或 2。])
 #v(0.2em)
 #li([•], [#set par(first-line-indent: 0pt); 上面已经指出，混合阶 SFS 可以通过将 (9.1) 中的某些子系统等价地转换为若干个形如 (5.2) 的 FAS 模型而从二阶 SFS 得到。同时，(9.1) 中的某些子系统也可以转换为若干个一阶方程。这两种操作都得到混合阶 SFS。])
 #v(0.2em)
 
 平行地，上述混合阶 SFS (9.3) 也有一个伴随形式，其形式如下：
 
-#eqn("9.4", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) + Delta f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) dot(x)_2\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + Delta f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) dot(x)_3\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \)\
-upright("              ") + Delta f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \) + G_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \) dot(x)_n\
-x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + Delta f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) u . $)
+#eqn("9.4", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) + Delta f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) dot(x)_2, x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + Delta f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) dot(x)_3, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \), upright("              ") + Delta f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \) + G_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \) dot(x)_n, x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + Delta f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) u .) $)
 
 回顾一下，这种形式通常可以通过降低子系统的阶数转换为 (9.3) 的形式。这样做的一个附带结果是系统中的方程数量将会增加。
 
@@ -86,11 +68,11 @@ x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) 
 
 #eq0($ A_i^(0 tilde.op m) = [A_i]_(0 tilde.op m) \, i = 1 \, 2 \, dots.h \, n \, $)
 
-其中 $A_i \, i = 1 \, 2 \, dots.h \, n \,$ 是一系列适当维数的矩阵。
+其中 $A_i \, i = 1 \, 2 \, dots.h \, n $ 是一系列适当维数的矩阵。
 
 基于定理 5.1，在本节中我们给出二阶 SFS (9.1) 的一种直接反步设计方法，而不将系统转换为传统的一阶 SFS。为此，我们需要做一些准备。
 
-假设 $A_i^(0 tilde.op 1) in bb(R)^(1 times 2) \, i = 1 \, 2 \, dots.h \, n \,$ 是一组满足
+假设 $A_i^(0 tilde.op 1) in bb(R)^(1 times 2) \, i = 1 \, 2 \, dots.h \, n $ 是一组满足
 
 #eqn("9.5", $ upright("Re") lambda_k (Phi (A_i^(0 tilde.op 1))) lt.eq - mu / 2 \, quad k = 1 \, 2 \, $)
 
@@ -102,7 +84,7 @@ x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) 
 
 #eqn("9.7", $ Phi^(upright("T")) (A_i^(0 tilde.op 1)) P_i (A_i^(0 tilde.op 1)) + P_i (A_i^(0 tilde.op 1)) Phi (A_i^(0 tilde.op 1)) lt.eq - mu P_i (A_i^(0 tilde.op 1)) \, $)
 
-对于 $i = 1 \, 2 \, dots.h \, n \,$ 和某个正数 $gamma$。进一步，对于 $i = 1 \, 2 \, dots.h \, n \,$，定义
+对于 $i = 1 \, 2 \, dots.h \, n $ 和某个正数 $gamma$。进一步，对于 $i = 1 \, 2 \, dots.h \, n $，定义
 
 #eq0($ tilde(P)_i (A_i^(0 tilde.op 1)) = I_2^(zws^compose) P_i (A_i^(0 tilde.op 1)) \, $)
 
@@ -141,9 +123,7 @@ x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) 
 
 其中
 
-#eqn("9.14", $ {hat(f)_1 \( z_1 \, dot(z)_1 \) = f_1 \( z_1 \, dot(z)_1 \)\
-Delta hat(f)_1 \( z_1 \, dot(z)_1 \) = Delta f_1 \( z_1 \, dot(z)_1 \)\
-L_1 \( z_1 \, dot(z)_1 \) = G_1 \( z_1 \, dot(z)_1 \) . $)
+#eqn("9.14", $ cases(hat(f)_1 \( z_1 \, dot(z)_1 \) = f_1 \( z_1 \, dot(z)_1 \), Delta hat(f)_1 \( z_1 \, dot(z)_1 \) = Delta f_1 \( z_1 \, dot(z)_1 \), L_1 \( z_1 \, dot(z)_1 \) = G_1 \( z_1 \, dot(z)_1 \) .) $)
 
 如果存在一个非负标量连续函数 $rho_1 \( z_1 \, dot(z)_1 \)$ 使得
 
@@ -151,8 +131,7 @@ L_1 \( z_1 \, dot(z)_1 \) = G_1 \( z_1 \, dot(z)_1 \) . $)
 
 那么，通过将定理 5.1 应用于上述系统 (9.13)，第一个虚拟控制律可设计为
 
-#eqn("9.15", $ {alpha_1 = - L_1^(- 1) \( z_1 \, dot(z)_1 \) (A_1^(0 tilde.op 1) z_1^(\( 0 tilde.op 1 \)) + alpha_1^(*))\
-alpha_1^(*) = hat(f) ""_1 \( z_1 \, dot(z)_1 \) + frac(1, 4 epsilon) rho_1^2 \( z_1 \, dot(z)_1 \) P_(1 L)^(upright(T)) \( A_1^(0 tilde.op 1) \) z_1^(\( 0 tilde.op 1 \)) . $)
+#eqn("9.15", $ cases(alpha_1 = - L_1^(- 1) \( z_1 \, dot(z)_1 \) (A_1^(0 tilde.op 1) z_1^(\( 0 tilde.op 1 \)) + alpha_1^(*)), alpha_1^(*) = hat(f) ""_1 \( z_1 \, dot(z)_1 \) + frac(1, 4 epsilon) rho_1^2 \( z_1 \, dot(z)_1 \) P_(1 L)^(upright(T)) \( A_1^(0 tilde.op 1) \) z_1^(\( 0 tilde.op 1 \)) .) $)
 
 由该控制律得到的闭环子系统为
 
@@ -193,16 +172,15 @@ Delta h_1 & = & frac(partial alpha_1, partial dot(z)_1) Delta hat(f)_1 (z_1 \, d
 
 进一步对上述方程取微分，并利用 (9.19) 和 (9.1) 中的第二个方程，得到
 
-#eqn("9.21", $ dot.double(z)_2 & = Q_(2 F) (A_2^(0 tilde.op 1)) (dot(x)_2 - dot(alpha)_1) + Q_(2 L) (A_2^(0 tilde.op 1)) dot.double(x)_2\
- & = Q_(2 F) (A_2^(0 tilde.op 1)) (dot(x)_2 - h_1 \( z_1 \, dot(z)_1 \, z_2 \) - Delta h_1 \( z_1 \, dot(z)_1 \))\
- &  & + Q_(2 L) (A_2^(0 tilde.op 1)) (f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + Delta f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) x_3)\
- & = hat(f)_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + Delta hat(f) ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + L ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) x_3 \, $)
+#eqn("9.21", $ dot.double(z)_2 &= Q_(2 F) (A_2^(0 tilde.op 1)) (dot(x)_2 - dot(alpha)_1) + Q_(2 L) (A_2^(0 tilde.op 1)) dot.double(x)_2\
+ &= Q_(2 F) (A_2^(0 tilde.op 1)) (dot(x)_2 - h_1 \( z_1 \, dot(z)_1 \, z_2 \) - Delta h_1 \( z_1 \, dot(z)_1 \))\
+ &quad + Q_(2 L) (A_2^(0 tilde.op 1)) (f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) \
+ &quad quad + Delta f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) x_3)\
+ &= hat(f)_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + Delta hat(f) ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + L ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) x_3 \, $)
 
 其中
 
-#eqn("9.22", $ {hat(f)_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = Q_(2 F) (A_2^(0 tilde.op 1)) (dot(x)_2 - h_1 \( z_1 \, dot(z)_1 \, z_2 \)) + Q_(2 L) (A_2^(0 tilde.op 1)) f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \)\
-Delta hat(f) ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = - Q_(2 F) (A_2^(0 tilde.op 1)) Delta h_1 \( z_1 \, dot(z)_1 \) + Q_(2 L) (A_2^(0 tilde.op 1)) Delta f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \)\
-L ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = Q_(2 L) (A_2^(0 tilde.op 1)) G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) . $)
+#eqn("9.22", $ cases(hat(f)_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = Q_(2 F) (A_2^(0 tilde.op 1)) (dot(x)_2 - h_1 \( z_1 \, dot(z)_1 \, z_2 \)) + Q_(2 L) (A_2^(0 tilde.op 1)) f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \), Delta hat(f) ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = - Q_(2 F) (A_2^(0 tilde.op 1)) Delta h_1 \( z_1 \, dot(z)_1 \) + Q_(2 L) (A_2^(0 tilde.op 1)) Delta f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \), L ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = Q_(2 L) (A_2^(0 tilde.op 1)) G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) .) $)
 
 进一步令
 
@@ -226,8 +204,7 @@ L ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = Q_(2 L) (A_2^(0 tilde.op 1)
 
 则将定理 5.1 应用于系统 (9.26) 得到系统的第二个虚拟控制律为
 
-#eqn("9.28", $ {alpha_2 = - L_2^(- 1) \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) (A_2^(0 tilde.op 1) z_2^(\( 0 tilde.op 1 \)) + alpha_2^(*)) quad\
-alpha_2^(*) = frac(1, 4 epsilon) rho_2^2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) P_(2 L)^(upright(T)) \( A_2^(0 tilde.op 1) \) z_2^(\( 0 tilde.op 1 \)) thin + hat(f)_2^() \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + v_1 \, $)
+#eqn("9.28", $ cases(alpha_2 = - L_2^(- 1) \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) (A_2^(0 tilde.op 1) z_2^(\( 0 tilde.op 1 \)) + alpha_2^(*)) quad, alpha_2^(*) = frac(1, 4 epsilon) rho_2^2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) P_(2 L)^(upright(T)) \( A_2^(0 tilde.op 1) \) z_2^(\( 0 tilde.op 1 \)) thin + hat(f)_2^() \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + v_1) $)
 
 其中
 
@@ -247,18 +224,24 @@ alpha_2^(*) = frac(1, 4 epsilon) rho_2^2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)
 
 === 9.2.3 第三步
 
-由 (9.28) 定义的函数 $alpha_2$ 是 $z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \,$ 的函数，即
+由 (9.28) 定义的函数 $alpha_2$ 是 $z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) $ 的函数，即
 
 #eqn("9.33", $ alpha_2 = alpha_2 (z_1 \, dot(z)_1 \; z_2 \, dot(z)_2) . $)
 
 与第二步类似，对上述方程求导，并进一步分离其确定部分和不确定部分，得到
 
-#eqn("9.34", $ dot(alpha)_2 & = frac(partial alpha_2, partial z_(1 tilde.op 2)) dot(z)_(1 tilde.op 2) + frac(partial alpha_2, partial dot(z)_1) dot.double(z)_1 + frac(partial alpha_2, partial dot(z)_2) dot.double(z)_2\
- & = frac(partial alpha_2, partial z_(1 tilde.op 2)) dot(z)_(1 tilde.op 2) + frac(partial alpha_2, partial dot(z)_1) \( hat(f)_1 (z_1 \, dot(z)_1) + Delta hat(f)_1 (z_1 \, dot(z)_1) + G_1 x_2 \)\
- &  & + frac(partial alpha_2, partial dot(z)_2) (hat(f)_2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) + Delta hat(f)_2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) + L_2 x_3)\
- & = frac(partial alpha_2, partial z_(1 tilde.op 2)) dot(z)_(1 tilde.op 2) + frac(partial alpha_2, partial dot(z)_1) (hat(f)_1 (z_1 \, dot(z)_1) + G_1 x_2)\
- &  & + frac(partial alpha_2, partial dot(z)_2) (hat(f)_2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) + L_2 x_3) + frac(partial alpha_2, partial dot(z)_1) Delta hat(f)_1 (z_1 \, dot(z)_1) + frac(partial alpha_2, partial dot(z)_2) Delta hat(f)_2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)))\
- & = h_2 (z_(1 tilde.op 3)^((0 tilde.op 1))) + Delta h_2 (z_(1 tilde.op 3)^((0 tilde.op 1))) \, $)
+#eqn("9.34", $ dot(alpha)_2 &= frac(partial alpha_2, partial z_(1 tilde.op 2)) dot(z)_(1 tilde.op 2) + frac(partial alpha_2, partial dot(z)_1) dot.double(z)_1 \
+ &quad + frac(partial alpha_2, partial dot(z)_2) dot.double(z)_2\
+ &= frac(partial alpha_2, partial z_(1 tilde.op 2)) dot(z)_(1 tilde.op 2) \
+ &quad + frac(partial alpha_2, partial dot(z)_1) \( hat(f)_1 (z_1 \, dot(z)_1) + Delta hat(f)_1 (z_1 \, dot(z)_1) + G_1 x_2 \)\
+ &quad + frac(partial alpha_2, partial dot(z)_2) (hat(f)_2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) \
+ &quad quad + Delta hat(f)_2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) + L_2 x_3)\
+ &= frac(partial alpha_2, partial z_(1 tilde.op 2)) dot(z)_(1 tilde.op 2) \
+ &quad + frac(partial alpha_2, partial dot(z)_1) (hat(f)_1 (z_1 \, dot(z)_1) + G_1 x_2)\
+ &quad + frac(partial alpha_2, partial dot(z)_2) (hat(f)_2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) + L_2 x_3)\
+ &quad + frac(partial alpha_2, partial dot(z)_1) Delta hat(f)_1 (z_1 \, dot(z)_1) \
+ &quad + frac(partial alpha_2, partial dot(z)_2) Delta hat(f)_2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)))\
+ &= h_2 (z_(1 tilde.op 3)^((0 tilde.op 1))) + Delta h_2 (z_(1 tilde.op 3)^((0 tilde.op 1))) \, $)
 
 其中
 
@@ -306,8 +289,7 @@ P_(4 F)^(upright(T)) (A_4^(0 tilde.op 1)) z_4^((0 tilde.op 1)) & = dot(x)_4 . $)
 
 那么，通过将定理 5.1 应用于系统(9.40)，系统的第三个虚拟控制律可以设计为
 
-#eqn("9.42", $ {alpha_3 = - L_3^(- 1) \( z_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \) (A_3^(0 tilde.op 1) z_3^(\( 0 tilde.op 1 \)) + alpha_3^(*))\
-alpha_3^(*) = frac(1, 4 epsilon) rho_3^2 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \) P_(3 L)^(upright(T)) \( A_3^(0 tilde.op 1) \) z_3^(\( 0 tilde.op 1 \)) + hat(f)_3^() (x_(1 tilde.op 3)^(\( 0 tilde.op 1 \))) + v_2 \, $)
+#eqn("9.42", $ cases(alpha_3 = - L_3^(- 1) \( z_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \) (A_3^(0 tilde.op 1) z_3^(\( 0 tilde.op 1 \)) + alpha_3^(*)), alpha_3^(*) = frac(1, 4 epsilon) rho_3^2 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \) P_(3 L)^(upright(T)) \( A_3^(0 tilde.op 1) \) z_3^(\( 0 tilde.op 1 \)) + hat(f)_3^() (x_(1 tilde.op 3)^(\( 0 tilde.op 1 \))) + v_2) $)
 
 其中
 
@@ -331,14 +313,13 @@ alpha_3^(*) = frac(1, 4 epsilon) rho_3^2 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)
 
 #eqn("9.47", $ dot.double(z)_n = hat(f)_n \( z_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + Delta hat(f) ""_n \( z_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) + L_n \( z_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \) u . $)
 
-假设存在连续函数 $rho_i \( z_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) \, #h(0em) i = 1 \, 2 \, dots.h \, n \,$ 满足
+假设存在连续函数 $rho_i \( z_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) \, #h(0em) i = 1 \, 2 \, dots.h \, n $ 满足
 
 #eqn("9.48", $ lr(|Delta hat(f) ""_i \( z_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \)|) lt.eq rho_i \( z_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) \, #h(0em) i = 1 \, 2 \, dots.h \, n \, $)
 
 那么，通过将定理 5.1 应用于系统(9.47)，系统(9.1)的控制律最终可以设计为
 
-#eqn("9.49", $ {u = - L_n^(- 1) \( z_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) (A_n^(0 tilde.op 1) z_n^(\( 0 tilde.op 1 \)) + u^(*))\
-u^(*) = frac(1, 4 epsilon) rho_n^2 \( z_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) P_(n L)^(upright(T)) \( A_n^(0 tilde.op 1) \) z_n^(\( 0 tilde.op 1 \)) + hat(f)_n (z_(1 tilde.op n)^(\( 0 tilde.op 1 \))) + v_(n - 1) \, $)
+#eqn("9.49", $ cases(u = - L_n^(- 1) \( z_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) (A_n^(0 tilde.op 1) z_n^(\( 0 tilde.op 1 \)) + u^(*)), u^(*) = frac(1, 4 epsilon) rho_n^2 \( z_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) P_(n L)^(upright(T)) \( A_n^(0 tilde.op 1) \) z_n^(\( 0 tilde.op 1 \)) + hat(f)_n (z_(1 tilde.op n)^(\( 0 tilde.op 1 \))) + v_(n - 1)) $)
 
 其中
 
@@ -356,9 +337,7 @@ u^(*) = frac(1, 4 epsilon) rho_n^2 \( z_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \) P
 
 上述过程定义了 $x_(1 tilde.op n)^((0 tilde.op 1))$ 与 $z_(1 tilde.op n)^((0 tilde.op 1))$ 之间的一个变换如下：
 
-#eqn("9.53", $ {z_1^(\( 0 tilde.op 1 \)) = x_1^(\( 0 tilde.op 1 \))\
-tilde(P)_i (A_i^(0 tilde.op 1)) z_i^(\( 0 tilde.op 1 \)) = x_i^(\( 0 tilde.op 1 \)) - mat(delim: "[", alpha_(i - 1) \( x_(1 tilde.op i - 1) \); 0) \, #h(0em)\
-#h(2em) #h(2em) #h(2em) #h(2em) #h(2em) i = 2 \, 3 \, dots.h \, n . $)
+#eqn("9.53", $ cases(z_1^(\( 0 tilde.op 1 \)) = x_1^(\( 0 tilde.op 1 \)), tilde(P)_i (A_i^(0 tilde.op 1)) z_i^(\( 0 tilde.op 1 \)) = x_i^(\( 0 tilde.op 1 \)) - mat(delim: "[", alpha_(i - 1) \( x_(1 tilde.op i - 1) \); 0), #h(2em) #h(2em) #h(2em) #h(2em) #h(2em) i = 2 \, 3 \, dots.h \, n .) $)
 
 为了证明上述控制律 (9.49) 镇定系统 (9.1)，我们定义如下李雅普诺夫函数：
 
@@ -370,16 +349,11 @@ tilde(P)_i (A_i^(0 tilde.op 1)) z_i^(\( 0 tilde.op 1 \)) = x_i^(\( 0 tilde.op 1 
 
 按照定理 5.1 的证明，容易得到
 
-#eqn("9.56", $ {dot(V)_1 lt.eq - mu V_1 + epsilon + 2 (z_1^((0 tilde.op 1)))^(upright(T)) P_(1 L)^() \( A_1^(0 tilde.op 1) \) w_1\
-dot(V)_2 lt.eq - mu V_2 + epsilon + 2 (z_2^((0 tilde.op 1)))^(upright(T)) P_(2 L)^() \( A_2^(0 tilde.op 1) \) (w_2 - v_1)\
-upright("    ") dots.v quad\
-dot(V)_(n - 1) lt.eq - mu V_(n - 1) + epsilon + 2 (z_(n - 1)^((0 tilde.op 1)))^(upright(T)) P_(n - 1 \, L)^() \( A_(n - 1)^(0 tilde.op 1) \) (w_(n - 1) - v_(n - 2))\
-dot(V)_n lt.eq - mu V_n + epsilon + 2 (z_n^((0 tilde.op 1)))^(upright(T)) P_(n L)^() \( A_(n - 1)^(0 tilde.op 1) \) (- v_(n - 1)) . $)
+#eqn("9.56", $ cases(dot(V)_1 lt.eq - mu V_1 + epsilon + 2 (z_1^((0 tilde.op 1)))^(upright(T)) P_(1 L)^() \( A_1^(0 tilde.op 1) \) w_1, dot(V)_2 lt.eq - mu V_2 + epsilon + 2 (z_2^((0 tilde.op 1)))^(upright(T)) P_(2 L)^() \( A_2^(0 tilde.op 1) \) (w_2 - v_1), upright("    ") dots.v quad, dot(V)_(n - 1) lt.eq - mu V_(n - 1) + epsilon + 2 (z_(n - 1)^((0 tilde.op 1)))^(upright(T)) P_(n - 1 \, L)^() \( A_(n - 1)^(0 tilde.op 1) \) (w_(n - 1) - v_(n - 2)), dot(V)_n lt.eq - mu V_n + epsilon + 2 (z_n^((0 tilde.op 1)))^(upright(T)) P_(n L)^() \( A_(n - 1)^(0 tilde.op 1) \) (- v_(n - 1)) .) $)
 
 鉴于
 
-#eqn("9.57", $ {v_i = L_i (z_i^(\( 0 tilde.op 1 \))) P_(i L)^(upright(T)) (A_i^(0 tilde.op 1)) z_i^(\( 0 tilde.op 1 \)) quad\
-w_i = L_i (z_i^(\( 0 tilde.op 1 \))) P_(i + 1 \, L)^(upright(T)) (A_(i + 1)^(0 tilde.op 1)) z_(i + 1)^(\( 0 tilde.op 1 \)) \, i = 1 \, 2 \, dots.h \, n - 1 \, $)
+#eqn("9.57", $ cases(v_i = L_i (z_i^(\( 0 tilde.op 1 \))) P_(i L)^(upright(T)) (A_i^(0 tilde.op 1)) z_i^(\( 0 tilde.op 1 \)) quad, w_i = L_i (z_i^(\( 0 tilde.op 1 \))) P_(i + 1 \, L)^(upright(T)) (A_(i + 1)^(0 tilde.op 1)) z_(i + 1)^(\( 0 tilde.op 1 \)) \, i = 1 \, 2 \, dots.h \, n - 1) $)
 
 我们有
 
@@ -395,11 +369,11 @@ w_i = L_i (z_i^(\( 0 tilde.op 1 \))) P_(i + 1 \, L)^(upright(T)) (A_(i + 1)^(0 t
 
 上述过程清楚地证明了以下结果。
 
-*定理 9.1* 假设假设 9.1 成立。设 $mu$ 和 $epsilon$ 为任意给定的两个正数，$A_i^(0 tilde.op 1) \,$$P_i \( A_i^((0 tilde.op 1)) \)$ 和 $P_(i L) \( A_i^((0 tilde.op 1)) \) \, i = 1 \, 2 \, dots.h \, n - 1 \,$ 为如上所述的三组矩阵。假设存在一组非负连续标量函数 $rho_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) \, #h(0em) i = 1 \, 2 \, dots.h \, n \,$ 满足 (9.48)。那么，对于不确定二阶严格反馈系统 (9.1)，控制器 (9.49) 保证变换后的状态 $z_(1 tilde.op n)^((0 tilde.op 1))$ 收敛到如下椭球：
+*定理 9.1* 假设假设 9.1 成立。设 $mu$ 和 $epsilon$ 为任意给定的两个正数，$A_i^(0 tilde.op 1) \,$$P_i \( A_i^((0 tilde.op 1)) \)$ 和 $P_(i L) \( A_i^((0 tilde.op 1)) \) \, i = 1 \, 2 \, dots.h \, n - 1 $ 为如上所述的三组矩阵。假设存在一组非负连续标量函数 $rho_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \) \, #h(0em) i = 1 \, 2 \, dots.h \, n $ 满足 (9.48)。那么，对于不确定二阶严格反馈系统 (9.1)，控制器 (9.49) 保证变换后的状态 $z_(1 tilde.op n)^((0 tilde.op 1))$ 收敛到如下椭球：
 
 #eq0($ {z_(1 tilde.op n)^((0 tilde.op 1)) |sum_(i = 1)^n [(z_i^((0 tilde.op 1)))^(upright(T)) P_i \( A_i^((0 tilde.op 1)) \) z_i^((0 tilde.op 1))] lt.eq frac(n epsilon, mu)} . $)
 
-由上述定理可知，每个子系统的状态 $z_i^((0 tilde.op 1))$, $i = 1 \, 2 \, dots.h \, n \,$ 最终收敛到如下以原点为中心的椭球：
+由上述定理可知，每个子系统的状态 $z_i^((0 tilde.op 1))$, $i = 1 \, 2 \, dots.h \, n $ 最终收敛到如下以原点为中心的椭球：
 
 #eq0($ Theta_i^(mu \, epsilon) \( 0 \) = {z_i^((0 tilde.op 1)) |(z_i^((0 tilde.op 1)))^(upright(T)) P_i \( A_i^((0 tilde.op 1)) \) z_i^((0 tilde.op 1)) lt.eq frac(n epsilon, mu)} \, $)
 
@@ -407,13 +381,13 @@ w_i = L_i (z_i^(\( 0 tilde.op 1 \))) P_(i + 1 \, L)^(upright(T)) (A_(i + 1)^(0 t
 
 #eq0($ Theta_1^(mu \, epsilon) \( 0 \) = {x_1^((0 tilde.op 1)) |(x_1^((0 tilde.op 1)))^(upright(T)) P_1 \( A_1^((0 tilde.op 1)) \) x_1^((0 tilde.op 1)) lt.eq frac(n epsilon, mu)} . $)
 
-*注 9.1* 上述提出的二阶反步法可以很容易地修改以适用于另一种伴随严格反馈系统 (9.2)。事实上，对于严格反馈系统 (9.2)，我们只需取 $tilde(P)_i (A_i^(0 tilde.op 1)) = P_i (A_i^(0 tilde.op 1)) \, quad i = 1 \, 2 \, dots.h \, n \,$，在这种情况下，我们在理论上也有 $Q_(i L) (A_i^(0 tilde.op 1)) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n \,$，这保证了 $L_i (z_(1 tilde.op i)^((0 tilde.op 1))) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n .$
+*注 9.1* 上述提出的二阶反步法可以很容易地修改以适用于另一种伴随严格反馈系统 (9.2)。事实上，对于严格反馈系统 (9.2)，我们只需取 $tilde(P)_i (A_i^(0 tilde.op 1)) = P_i (A_i^(0 tilde.op 1)) \, quad i = 1 \, 2 \, dots.h \, n $，在这种情况下，我们在理论上也有 $Q_(i L) (A_i^(0 tilde.op 1)) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n $，这保证了 $L_i (z_(1 tilde.op i)^((0 tilde.op 1))) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n .$
 
 == 9.3 混合阶严格反馈系统的反步法
 
 与第 9.2 节类似，在本节中，我们同样基于定理 5.1，给出高阶严格反馈系统 (9.3) 的一种直接反步设计方法，而无需将其转化为传统的一阶严格反馈系统。与二阶情形平行，我们也作如下准备。
 
-假设 $A_i^(0 tilde.op m_i - 1) in bb(R)^(1 times m_i) \, i = 1 \, 2 \, dots.h \, n \,$ 是一组满足
+假设 $A_i^(0 tilde.op m_i - 1) in bb(R)^(1 times m_i) \, i = 1 \, 2 \, dots.h \, n $ 是一组满足
 
 #eqn("9.60", $ upright("Re") lambda_k (Phi (A_i^(0 tilde.op m_i - 1))) lt.eq - mu / 2 \, quad k = 1 \, 2 . . . \, m_i \, $)
 
@@ -421,7 +395,7 @@ w_i = L_i (z_i^(\( 0 tilde.op 1 \))) P_(i + 1 \, L)^(upright(T)) (A_(i + 1)^(0 t
 
 #eqn("9.61", $ Phi^(upright("T")) (A_i^(0 tilde.op m_i - 1)) P_i (A_i^(0 tilde.op m_i - 1)) + P_i (A_i^(0 tilde.op m_i - 1)) Phi (A_i^(0 tilde.op m_i - 1)) lt.eq - mu P_i (A_i^(0 tilde.op m_i - 1)) \, $)
 
-的正定解，其中 $i = 1 \, 2 \, dots.h \, n \,$ 且 $mu .$ 为某个正数。令
+的正定解，其中 $i = 1 \, 2 \, dots.h \, n $ 且 $mu .$ 为某个正数。令
 
 #eq0($ P_i (A_i^(0 tilde.op m_i - 1)) = [P_(i F) (A_i^(0 tilde.op m_i - 1)) quad dots.h.c quad P_(i L) (A_i^(0 tilde.op m_i - 1))] in bb(R)^(m_i times m_i) \, $)
 
@@ -463,9 +437,7 @@ w_i = L_i (z_i^(\( 0 tilde.op 1 \))) P_(i + 1 \, L)^(upright(T)) (A_(i + 1)^(0 t
 
 其中
 
-#eqn("9.67", $ {hat(f)_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \)\
-Delta hat(f)_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) = Delta f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \)\
-L_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) = G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) . $)
+#eqn("9.67", $ cases(hat(f)_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \), Delta hat(f)_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) = Delta f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \), L_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) = G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \) .) $)
 
 假设存在一个非负连续标量函数 $rho_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \)$ 满足
 
@@ -473,8 +445,7 @@ L_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) = G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \))
 
 将定理 5.1 应用于系统 (9.66)，得到第一个虚拟控制律为
 
-#eqn("9.68", $ {alpha_1 = - L_1^(- 1) \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) (A_1^(0 tilde.op m_1 - 1) z_1^(\( 0 tilde.op m_1 - 1 \)) + alpha_1^(*))\
-alpha_1^(*) = frac(1, 4 epsilon) rho_1^2 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) P_(1 L)^(upright(T)) \( A_1^(0 tilde.op m_1 - 1) \) z_1^(\( 0 tilde.op m_1 - 1 \)) + hat(f) ""_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) . $)
+#eqn("9.68", $ cases(alpha_1 = - L_1^(- 1) \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) (A_1^(0 tilde.op m_1 - 1) z_1^(\( 0 tilde.op m_1 - 1 \)) + alpha_1^(*)), alpha_1^(*) = frac(1, 4 epsilon) rho_1^2 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) P_(1 L)^(upright(T)) \( A_1^(0 tilde.op m_1 - 1) \) z_1^(\( 0 tilde.op m_1 - 1 \)) + hat(f) ""_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) .) $)
 
 由该控制律得到的闭环子系统为
 
@@ -496,10 +467,12 @@ alpha_1^(*) = frac(1, 4 epsilon) rho_1^2 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) P_
 
 求微分，可得
 
-#eqn("9.72", $ dot(alpha)_1 & = frac(partial alpha_1, partial z_1^(\( 0 tilde.op m_1 - 2 \))) z_1^(\( 1 tilde.op m_1 - 1 \)) + frac(partial alpha_1, partial z_1^((m_1 - 1))) z_1^((m_1))\
- & = frac(partial alpha_1, partial z_1^(\( 0 tilde.op m_1 - 2 \))) z_1^(\( 1 tilde.op m_1 - 1 \)) + frac(partial alpha_1, partial z_1^((m_1 - 1))) (hat(f)_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) + Delta hat(f)_1 (z_1^(\( 0 tilde.op m_1 - 1 \))))\
- &  & + frac(partial alpha_1, partial z_1^((m_1 - 1))) L_1 (z_1^(\( 0 tilde.op m_1 - 1 \))) (P_(2 L)^(upright(T)) (A_2^(0 tilde.op m_2 - 1)) z_2^((0 tilde.op m_2 - 1)) + alpha_1)\
- & = h_1 (z_i^(\( 0 tilde.op m_i - 1 \)) |""_(i = 1 tilde.op 2)) + Delta h_1 (z_i^(\( 0 tilde.op m_i - 1 \)) |""_(i = 1 tilde.op 2)) \, $)
+#eqn("9.72", $ dot(alpha)_1 &= frac(partial alpha_1, partial z_1^(\( 0 tilde.op m_1 - 2 \))) z_1^(\( 1 tilde.op m_1 - 1 \)) + frac(partial alpha_1, partial z_1^((m_1 - 1))) z_1^((m_1))\
+ &= frac(partial alpha_1, partial z_1^(\( 0 tilde.op m_1 - 2 \))) z_1^(\( 1 tilde.op m_1 - 1 \)) \
+ &quad + frac(partial alpha_1, partial z_1^((m_1 - 1))) (hat(f)_1 \( z_1^(\( 0 tilde.op m_1 - 1 \)) \) + Delta hat(f)_1 (z_1^(\( 0 tilde.op m_1 - 1 \))))\
+ &quad + frac(partial alpha_1, partial z_1^((m_1 - 1))) L_1 (z_1^(\( 0 tilde.op m_1 - 1 \))) \
+ &quad quad times (P_(2 L)^(upright(T)) (A_2^(0 tilde.op m_2 - 1)) z_2^((0 tilde.op m_2 - 1)) + alpha_1)\
+ &= h_1 (z_i^(\( 0 tilde.op m_i - 1 \)) |""_(i = 1 tilde.op 2)) + Delta h_1 (z_i^(\( 0 tilde.op m_i - 1 \)) |""_(i = 1 tilde.op 2)) \, $)
 
 其中
 
@@ -536,8 +509,9 @@ Delta h_1 (z_i^(\( 0 tilde.op m_i - 1 \)) |""_(i = 1 tilde.op 2)) & = frac(parti
 
 将(9.76)代入(9.74)可得
 
-#eqn("9.77", $ z_2^(\( m_2 \)) & = hat(f)_2 (z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2)) + Delta hat(f) ""_2 (z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2))\
- &  & + L_2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) (P_(3 L)^(upright(T)) (A_3^(0 tilde.op m_3 - 1)) z_3^(\( 0 tilde.op m_3 - 1 \)) + alpha_2) . $)
+#eqn("9.77", $ z_2^(\( m_2 \)) &= hat(f)_2 (z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2)) + Delta hat(f) ""_2 (z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2))\
+ &quad + L_2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) \
+ &quad quad times (P_(3 L)^(upright(T)) (A_3^(0 tilde.op m_3 - 1)) z_3^(\( 0 tilde.op m_3 - 1 \)) + alpha_2) . $)
 
 假设存在连续函数 $rho_2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \)$ 满足
 
@@ -545,8 +519,7 @@ Delta h_1 (z_i^(\( 0 tilde.op m_i - 1 \)) |""_(i = 1 tilde.op 2)) & = frac(parti
 
 将定理5.1应用于系统(9.77)，得到系统的第二个虚拟控制律为
 
-#eqn("9.79", $ {alpha_2 = - L_2^(- 1) \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) (A_2^(0 tilde.op m_2 - 1) z_2^(\( 0 tilde.op m_2 - 1 \)) + alpha_2^(*)) quad\
-alpha_2^(*) = frac(1, 4 epsilon) rho_2^2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) P_(2 L)^(upright(T)) \( A_2^(0 tilde.op m_2 - 1) \) z_2^(\( 0 tilde.op m_2 - 1 \)) + hat(f)_2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + v_1 \, $)
+#eqn("9.79", $ cases(alpha_2 = - L_2^(- 1) \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) (A_2^(0 tilde.op m_2 - 1) z_2^(\( 0 tilde.op m_2 - 1 \)) + alpha_2^(*)) quad, alpha_2^(*) = frac(1, 4 epsilon) rho_2^2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) P_(2 L)^(upright(T)) \( A_2^(0 tilde.op m_2 - 1) \) z_2^(\( 0 tilde.op m_2 - 1 \)) + hat(f)_2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op 2) \) + v_1) $)
 
 其中
 
@@ -570,15 +543,13 @@ alpha_2^(*) = frac(1, 4 epsilon) rho_2^2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i 
 
 #eqn("9.84", $ z_n^(\( m_n \)) = hat(f)_n \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + Delta hat(f) ""_n \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) + L_n \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) u . $)
 
-假设存在一组非负连续标量函数 $rho_k \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \) \, #h(0em) k = 1 \, 2 \, dots.h \, n \,$ 满足
+假设存在一组非负连续标量函数 $rho_k \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \) \, #h(0em) k = 1 \, 2 \, dots.h \, n $ 满足
 
 #eqn("9.85", $ lr(|Delta hat(f) ""_k \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \)|) lt.eq rho_k \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \) \, #h(0em) k = 1 \, 2 \, dots.h \, n . $)
 
 然后，通过将定理 5.1 应用于系统 (9.84)，系统 (9.3) 的控制律最终可设计为
 
-#eqn("9.86", $ {u = - L_n^(- 1) \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) (A_n^(0 tilde.op m_n - 1) z_n^(\( 0 tilde.op m_n - 1 \)) + u^(*))\
-u^(*) = frac(1, 4 epsilon) rho_n^2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) P_(n L)^(upright(T)) \( A_n^(0 tilde.op m_n - 1) \) z_n^(\( 0 tilde.op m_n - 1 \))\
-upright("               ") + hat(f)_n (z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n)) + v_(n - 1) \, $)
+#eqn("9.86", $ cases(u = - L_n^(- 1) \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) (A_n^(0 tilde.op m_n - 1) z_n^(\( 0 tilde.op m_n - 1 \)) + u^(*)), u^(*) = frac(1, 4 epsilon) rho_n^2 \( z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \) P_(n L)^(upright(T)) \( A_n^(0 tilde.op m_n - 1) \) z_n^(\( 0 tilde.op m_n - 1 \)), upright("               ") + hat(f)_n (z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n)) + v_(n - 1)) $)
 
 其中
 
@@ -594,21 +565,19 @@ upright("               ") + hat(f)_n (z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 t
 
 === 9.3.4 结论
 
-应当指出，上述过程还定义了 $z_i^(\( 0 tilde.op m_i - 1 \))$ 与 $x_i^(\( 0 tilde.op m_i - 1 \)) \,$$i = 1 \, 2 \, dots.h \, n \,$ 之间的状态变换，其形式为
+应当指出，上述过程还定义了 $z_i^(\( 0 tilde.op m_i - 1 \))$ 与 $x_i^(\( 0 tilde.op m_i - 1 \)) \,$$i = 1 \, 2 \, dots.h \, n $ 之间的状态变换，其形式为
 
-#eqn("9.90", $ {z_1^(\( 0 tilde.op m_1 - 1 \)) = x_1^(\( 0 tilde.op m_1 - 1 \))\
-tilde(P)_i (A_i^(0 tilde.op m_i - 1)) z_i^(\( 0 tilde.op m_i - 1 \)) = x_i^(\( 0 tilde.op m_i - 1 \)) - mat(delim: "[", alpha_(i - 1); 0) \, #h(0em)\
-#h(2em) #h(2em) #h(2em) #h(2em) #h(2em) i = 2 \, 3 \, dots.h \, n \, $)
+#eqn("9.90", $ cases(z_1^(\( 0 tilde.op m_1 - 1 \)) = x_1^(\( 0 tilde.op m_1 - 1 \)), tilde(P)_i (A_i^(0 tilde.op m_i - 1)) z_i^(\( 0 tilde.op m_i - 1 \)) = x_i^(\( 0 tilde.op m_i - 1 \)) - mat(delim: "[", alpha_(i - 1); 0), #h(2em) #h(2em) #h(2em) #h(2em) #h(2em) i = 2 \, 3 \, dots.h \, n) $)
 
 其中 $alpha_(i - 1) = alpha_(i - 1) \( x_k^(\( 0 tilde.op m_k - 1 \)) |_(#h(0em) k = 1 tilde.op i - 1) \)$。类似于定理 9.1 的证明，我们也可以证明以下结论。
 
-*定理 9.2* 假设假设 9.2 成立。设 $mu$ 和 $epsilon$ 为任意给定的两个正数，且 $A_i^(0 tilde.op m_i - 1) in bb(R)^(1 times m_i) \,$$i = 1 \, 2 \, dots.h \, n \,$ 为一组满足 (9.60) 的矩阵。假设存在一组非负连续标量函数 $rho_k \( z_i^((0 tilde.op m_i - 1)) |_(i = 1 tilde.op k) \) \,$$k = 1 \, 2 \, dots.h \, n \,$ 满足 (9.85)。则针对不确定高阶 SFS (9.3) 的控制器 (9.86) 保证变换后的状态 $z_i^((0 tilde.op m_i - 1)) \,$$i = 1 \, 2 \, dots.h \, n \,$ 最终收敛到以下椭球：
+*定理 9.2* 假设假设 9.2 成立。设 $mu$ 和 $epsilon$ 为任意给定的两个正数，且 $A_i^(0 tilde.op m_i - 1) in bb(R)^(1 times m_i) \,$$i = 1 \, 2 \, dots.h \, n $ 为一组满足 (9.60) 的矩阵。假设存在一组非负连续标量函数 $rho_k \( z_i^((0 tilde.op m_i - 1)) |_(i = 1 tilde.op k) \) \,$$k = 1 \, 2 \, dots.h \, n $ 满足 (9.85)。则针对不确定高阶 SFS (9.3) 的控制器 (9.86) 保证变换后的状态 $z_i^((0 tilde.op m_i - 1)) \,$$i = 1 \, 2 \, dots.h \, n $ 最终收敛到以下椭球：
 
 #eq0($ Theta_()^(mu \, epsilon) \( 0 \) = {z_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) |sum_(i = 1)^n (z_i^(\( 0 tilde.op m_i - 1 \)))^(upright(T)) P_i z_i^(\( 0 tilde.op m_i - 1 \)) lt.eq frac(n epsilon, mu)} \, $)
 
 其中 $P_i = P_i \( A_i^(0 tilde.op m_i - 1) \) .$
 
-由上述定理可知，各子系统的状态 $z_i^(\( 0 tilde.op m_i - 1 \)) \,$$i = 1 \, 2 \, dots.h \, n \,$ 最终收敛到以下以原点为中心的椭球：
+由上述定理可知，各子系统的状态 $z_i^(\( 0 tilde.op m_i - 1 \)) \,$$i = 1 \, 2 \, dots.h \, n $ 最终收敛到以下以原点为中心的椭球：
 
 #eq0($ Theta_i^(mu \, epsilon) \( 0 \) = {z_i^(\( 0 tilde.op m_i - 1 \)) |(z_i^(\( 0 tilde.op m_i - 1 \)))^(upright(T)) P_i z_i^(\( 0 tilde.op m_i - 1 \)) lt.eq frac(n epsilon, mu)} . $)
 
@@ -622,7 +591,7 @@ tilde(P)_i (A_i^(0 tilde.op m_i - 1)) z_i^(\( 0 tilde.op m_i - 1 \)) = x_i^(\( 0
 
 #eq0($ tilde(P)_i (A_i^(0 tilde.op m_i - 1)) = P_i (A_i^(0 tilde.op m_i - 1)) \, quad i = 1 \, 2 \, dots.h \, n \, $)
 
-而在这种情况下，理论上我们同样有 $Q_(i L) (A_i^(0 tilde.op m_i - 1)) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n \,$，因为 $Q_(i L) (A_i^(0 tilde.op m_i - 1))$ 可以很容易地被证明是某个正定矩阵的对角元素。
+而在这种情况下，理论上我们同样有 $Q_(i L) (A_i^(0 tilde.op m_i - 1)) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n $，因为 $Q_(i L) (A_i^(0 tilde.op m_i - 1))$ 可以很容易地被证明是某个正定矩阵的对角元素。
 
 *注 9.3* 前面一节和本节所讨论的二阶及高阶（混合阶）反步法都可以适当修改以处理信号跟踪的情形。具体而言，为了使 $x_1$ 跟踪给定的充分光滑信号 $x_1^(*) (t)$，我们只需将这些二阶及高阶反步法的第一步通过将 (9.9) 或 (9.63) 替换为
 
@@ -634,7 +603,7 @@ tilde(P)_i (A_i^(0 tilde.op m_i - 1)) z_i^(\( 0 tilde.op m_i - 1 \)) = x_i^(\( 0
 
 然后在后续步骤中妥善处理与参考信号 $x_1^(*) (t)$ 相关的项。
 
-*注 9.4* 上述针对高阶系统的高阶反步法在描述上显得更为复杂。应当指出，在许多具体工程应用中，$m_i \,$$i = 1 \, 2 \, dots.h \, n \,$ 通常取值为 1 和 2。因此事实是，在此类应用中，混合阶反步法甚至比二阶系统的方法更简单。
+*注 9.4* 上述针对高阶系统的高阶反步法在描述上显得更为复杂。应当指出，在许多具体工程应用中，$m_i \,$$i = 1 \, 2 \, dots.h \, n $ 通常取值为 1 和 2。因此事实是，在此类应用中，混合阶反步法甚至比二阶系统的方法更简单。
 
 *注 9.5* 对于具体的高阶实际系统，直接应用高阶反步法通常比应用普通一阶反步法需要更少的步骤，因为转换后的
 
@@ -652,9 +621,7 @@ tilde(P)_i (A_i^(0 tilde.op m_i - 1)) z_i^(\( 0 tilde.op m_i - 1 \)) = x_i^(\( 0
 
 对应于系统 (9.13) 的形式，我们有
 
-#eqn("9.91", $ {hat(f)_1 \( z_1 \, dot(z)_1 \) = z_1^2\
-Delta hat(f)_1 \( z_1 \, dot(z)_1 \) = Delta f_1 \( z_1 \)\
-L_1 \( z_1 \, dot(z)_1 \) = 1 . $)
+#eqn("9.91", $ cases(hat(f)_1 \( z_1 \, dot(z)_1 \) = z_1^2, Delta hat(f)_1 \( z_1 \, dot(z)_1 \) = Delta f_1 \( z_1 \), L_1 \( z_1 \, dot(z)_1 \) = 1 .) $)
 
 鉴于 (5.19)，我们可以取
 
@@ -690,8 +657,7 @@ L_1 \( z_1 \, dot(z)_1 \) = 1 . $)
 
 其中
 
-#eqn("9.97", $ {hat(f)_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = Q_(2 F) (A_2^(0 tilde.op 1)) (dot(x)_2 - h_1 \( z_1 \, dot(z)_1 \, x_2 \))\
-Delta hat(f) ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = - Q_(2 F) (A_2^(0 tilde.op 1)) Delta h_1 \( z_1 \) + Q_(2 L) (A_2^(0 tilde.op 1)) Delta f_2 \( x_1 \, dot(x)_2 \) . $)
+#eqn("9.97", $ cases(hat(f)_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = Q_(2 F) (A_2^(0 tilde.op 1)) (dot(x)_2 - h_1 \( z_1 \, dot(z)_1 \, x_2 \)), Delta hat(f) ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = - Q_(2 F) (A_2^(0 tilde.op 1)) Delta h_1 \( z_1 \) + Q_(2 L) (A_2^(0 tilde.op 1)) Delta f_2 \( x_1 \, dot(x)_2 \) .) $)
 
 注意到 (9.95)，我们有
 
@@ -710,27 +676,23 @@ Delta hat(f) ""_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) = - Q_(2 F) (A_2^(
 
 将定理 5.1 应用于系统 (9.96)，得到系统的鲁棒镇定控制律为
 
-#eqn("9.99", $ {u = - Q_(2 L)^(- 1) (A_2^(0 tilde.op 1)) (A_2^(0 tilde.op 1) z_2^(\( 0 tilde.op 1 \)) + hat(f)_2^() \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + alpha_2^(*) + v_1) quad\
-alpha_2^(*) = frac(1, 4 epsilon) rho_2^2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) P_(2 L)^(upright(T)) \( A_2^(0 tilde.op 1) \) z_2^(\( 0 tilde.op 1 \))\
-v_1 = P_(1 L)^(upright(T)) (A_1^(0 tilde.op 1)) z_1^(\( 0 tilde.op 1 \)) \, $)
+#eqn("9.99", $ cases(u = - Q_(2 L)^(- 1) (A_2^(0 tilde.op 1)) (A_2^(0 tilde.op 1) z_2^(\( 0 tilde.op 1 \)) + hat(f)_2^() \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) + alpha_2^(*) + v_1) quad, alpha_2^(*) = frac(1, 4 epsilon) rho_2^2 (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) P_(2 L)^(upright(T)) \( A_2^(0 tilde.op 1) \) z_2^(\( 0 tilde.op 1 \)), v_1 = P_(1 L)^(upright(T)) (A_1^(0 tilde.op 1)) z_1^(\( 0 tilde.op 1 \))) $)
 
-其中 $A_i^(0 tilde.op 1) = \[ A_i^0 A_i^1 \] in bb(R)^(1 times 2) \, i = 1 \, 2 \,$ 取为满足
+其中 $A_i^(0 tilde.op 1) = \[ A_i^0 A_i^1 \] in bb(R)^(1 times 2) \, i = 1 \, 2 $ 取为满足
 
 #eqn("9.100", $ upright("Re") lambda_i (Phi (A_k^(0 tilde.op 1))) < - mu / 2 \, i \, k = 1 \, 2 \, $)
 
-并且 $P_(i L)^() \( A_i^(0 tilde.op 1) \) \,$$i = 1 \, 2 \,$ 由 (9.6)–(9.7) 确定。
+并且 $P_(i L)^() \( A_i^(0 tilde.op 1) \) \,$$i = 1 \, 2 $ 由 (9.6)–(9.7) 确定。
 
 === 9.4.2 闭环系统
 
 由第 9.2 节所述二阶反步法的步骤可知，该鲁棒控制律所得闭环系统为
 
-#eqn("9.101", $ {dot.double(z)_1 + A_1^(0 tilde.op 1) z_1^(\( 0 tilde.op 1 \)) = phi.alt_1 + w_1\
-dot.double(z)_2 + A_2^(0 tilde.op 1) z_2^(\( 0 tilde.op 1 \)) = phi.alt_2 - v_1 \, $)
+#eqn("9.101", $ cases(dot.double(z)_1 + A_1^(0 tilde.op 1) z_1^(\( 0 tilde.op 1 \)) = phi.alt_1 + w_1, dot.double(z)_2 + A_2^(0 tilde.op 1) z_2^(\( 0 tilde.op 1 \)) = phi.alt_2 - v_1) $)
 
 其中
 
-#eqn("9.102", $ {phi.alt_1 = - frac(1, 4 epsilon) sigma_1^2 z_1^4 P_(1 L)^(upright(T)) \( A_1^(0 tilde.op 1) \) z_1^(\( 0 tilde.op 1 \)) + Delta f_1 \( z_1^() \)\
-phi.alt_2 = - frac(1, 4 epsilon) rho_2^2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) P_(2 L)^(upright(T)) \( A_2^(0 tilde.op 1) \) z_2^(\( 0 tilde.op 1 \)) + Delta hat(f)_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) \, $)
+#eqn("9.102", $ cases(phi.alt_1 = - frac(1, 4 epsilon) sigma_1^2 z_1^4 P_(1 L)^(upright(T)) \( A_1^(0 tilde.op 1) \) z_1^(\( 0 tilde.op 1 \)) + Delta f_1 \( z_1^() \), phi.alt_2 = - frac(1, 4 epsilon) rho_2^2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \) P_(2 L)^(upright(T)) \( A_2^(0 tilde.op 1) \) z_2^(\( 0 tilde.op 1 \)) + Delta hat(f)_2 \( z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \)) $)
 
 并且
 

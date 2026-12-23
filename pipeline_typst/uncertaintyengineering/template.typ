@@ -214,6 +214,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: sans, weight: "bold")
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false, leading: 0.65em, spacing: 0.55em)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
@@ -345,8 +346,8 @@
 ]
 
 // ---------- 目录 ----------
-#let toc-page() = page(margin: (x: 2.25cm, top: 2.35cm, bottom: 2.2cm))[
-  #set par(first-line-indent: 0pt)
-  #show outline.entry: set par(first-line-indent: 0pt, justify: false, leading: 0.72em)
-  #outline(title: text(size: 17pt, weight: "bold", fill: accent)[目　录], depth: 2, indent: auto)
-]
+#let toc-page() = {
+  set par(first-line-indent: 0pt)
+  show outline.entry: set par(first-line-indent: 0pt, justify: false, leading: 0.72em)
+  outline(title: text(size: 17pt, weight: "bold", fill: accent)[目　录], depth: 2, indent: auto)
+}

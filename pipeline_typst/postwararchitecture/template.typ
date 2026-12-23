@@ -56,6 +56,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false, leading: 0.55em, spacing: 0.4em)
 
   // 一级标题（章）

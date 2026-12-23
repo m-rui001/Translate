@@ -6,8 +6,7 @@
 
 定义两个矩阵算子为
 
-#eqn("B.1", $ {Pi [H (t)] eq.delta A (t) H (t) - frac(upright(d), upright(d) t) H (t)\
-Xi [H (t)] eq.delta H (t) A (t) + frac(upright(d), upright(d) t) H (t) \, $)
+#eqn("B.1", $ cases(Pi [H (t)] eq.delta A (t) H (t) - frac(upright(d), upright(d) t) H (t), Xi [H (t)] eq.delta H (t) A (t) + frac(upright(d), upright(d) t) H (t)) $)
 
 其中 $H (t)$ 为任意解析矩阵，并记
 
@@ -41,28 +40,23 @@ i \, j = &  & 1 \, 2 \, dots.h \, r \, k = 0 \, 1 \, dots.h \, mu_i - 1 . $)
 
 其中 $X_(i j)$ 是唯一确定的时间函数。
 
-*证明* 注意到 $macron(Q) (t)$ 和 $macron(Q)^(- 1) (t) \,$ 的表达式，我们有
+*证明* 注意到 $macron(Q) (t)$ 和 $macron(Q)^(- 1) (t) $ 的表达式，我们有
 
 #eq0($ &  & macron(Q)^(- 1) \( t \) macron(Q) \( t \)\
 = &  & mat(delim: "[", macron(q)_10^(upright(T)); dots.v; macron(q)_(1 \, mu_1 - 1)^(upright(T)); dots.v; macron(q)_(r 0)^(upright(T)); dots.v; macron(q)_(r \, mu_r - 1)^(upright(T))) mat(delim: "[", macron(q)_1^1, dots.h.c, macron(q)_(mu_1)^1, dots.h.c, macron(q)_1^r, dots.h.c, macron(q)_(mu_r)^r)\
 = &  & mat(delim: "[", macron(q)_10^(upright(T)) macron(q)_1^1, dots.h.c, macron(q)_10^(upright(T)) macron(q)_(mu_1)^1, dots.h.c, macron(q)_10^(upright(T)) macron(q)_1^r, dots.h.c, macron(q)_10^(upright(T)) macron(q)_(mu_r)^r; dots.v, dots.down, dots.v, dots.down, dots.v, dots.down, dots.v; macron(q)_(1 \, mu_1 - 1)^(upright(T)) macron(q)_1^1, dots.h.c, macron(q)_(1 \, mu_1 - 1)^(upright(T)) macron(q)_(mu_1)^1, dots.h.c, macron(q)_(1 \, mu_1 - 1)^(upright(T)) macron(q)_1^r, dots.h.c, macron(q)_(1 \, mu_1 - 1)^(upright(T)) macron(q)_(mu_r)^r; dots.v, dots.down, dots.v, dots.down, dots.v, dots.down, dots.v; macron(q)_(r 0)^(upright(T)) macron(q)_1^1, dots.h.c, macron(q)_(r 0)^(upright(T)) macron(q)_(mu_1)^1, dots.h.c, macron(q)_(r 0)^(upright(T)) macron(q)_1^r, dots.h.c, macron(q)_(r 0)^(upright(T)) macron(q)_(mu_r)^r; dots.v, dots.down, dots.v, dots.down, dots.v, dots.down, dots.v; macron(q)_(r \, mu_r - 1)^(upright(T)) macron(q)_1^1, dots.h.c, macron(q)_(r \, mu_r - 1)^(upright(T)) macron(q)_(mu_1)^1, dots.h.c, macron(q)_(r \, mu_r - 1)^(upright(T)) macron(q)_1^r, dots.h.c, macron(q)_(r \, mu_r - 1)^(upright(T)) macron(q)_(mu_r)^r) . $)
 
-#eqn("B.5", $ {macron(q)_(i \, j - 1)^(upright(T)) macron(q)_j^i = 1 \, j = 1 \, 2 \, dots.h.c \, mu_i \, i = 1 \, 2 \, dots.h.c \, r\
-macron(q)_(i \, k)^(upright(T)) macron(q)_j^l = 0 \, i eq.not l \, upright("or") thin k eq.not j - 1 . $)
+#eqn("B.5", $ cases(macron(q)_(i \, j - 1)^(upright(T)) macron(q)_j^i = 1 \, j = 1 \, 2 \, dots.h.c \, mu_i \, i = 1 \, 2 \, dots.h.c \, r, macron(q)_(i \, k)^(upright(T)) macron(q)_j^l = 0 \, i eq.not l \, upright("或") thin k eq.not j - 1 .) $)
 
 进一步，回忆
 
-#eq0($ {macron(q)_1^i = b_i\
-macron(q)_2^i = A \( t \) macron(q)_1^i - dot(macron(q))_1^i = Pi \[ macron(q)_1^i \] = Pi \[ b_i \]\
-macron(q)_3^i = A \( t \) macron(q)_2^i - dot(macron(q))_2^i = Pi \[ macron(q)_2^i \] = Pi^2 \[ b_i \]\
-med med med med med dots.v\
-macron(q)_(k + 1)^i = Pi^k \[ b_i \] . $)
+#eq0( $ cases(macron(q)_1^i = b_i, macron(q)_2^i = A \( t \) macron(q)_1^i - dot(macron(q))_1^i = Pi \[ macron(q)_1^i \] = Pi \[ b_i \], macron(q)_3^i = A \( t \) macron(q)_2^i - dot(macron(q))_2^i = Pi \[ macron(q)_2^i \] = Pi^2 \[ b_i \], med med med med med dots.v, macron(q)_(k + 1)^i = Pi^k \[ b_i \] .) $)
 
 将这些代入 (B.5)，并利用命题 B.1，最终得到 (B.3) 和 (B.4)。$square.filled.medium$
 
 基于以上内容，我们现在给出定理 2.3 的详细证明。
 
-对每个 $i = 1 \, 2 \, dots.h \, r \,$，我们定义
+对每个 $i = 1 \, 2 \, dots.h \, r $，我们定义
 
 #eq0($ z_i = macron(q)_(i \, mu_i - 1)^(upright(T)) x . $)
 
@@ -77,12 +71,9 @@ macron(q)_(k + 1)^i = Pi^k \[ b_i \] . $)
 
 然后，计算高阶导数直至第 $mu_i$ 阶，得到
 
-#eqn("B.8", $ {z_i^((2)) = Xi^2 [macron(q)_(i \, mu_i - 1)^(upright(T))] x\
-z_i^((3)) = Xi^3 [macron(q)_(i \, mu_i - 1)^(upright(T))] x\
-#h(2em) dots.v\
-z_i^((mu_i)) = Xi^(mu_i) [macron(q)_(i \, mu_i - 1)^(upright(T))] x + u_i + sum_(j = i + 1)^r X_(i j) u_j . $)
+#eqn("B.8", $ cases(z_i^((2)) = Xi^2 [macron(q)_(i \, mu_i - 1)^(upright(T))] x, z_i^((3)) = Xi^3 [macron(q)_(i \, mu_i - 1)^(upright(T))] x, #h(2em) dots.v, z_i^((mu_i)) = Xi^(mu_i) [macron(q)_(i \, mu_i - 1)^(upright(T))] x + u_i + sum_(j = i + 1)^r X_(i j) u_j .) $)
 
-此外，利用能控性指标的定义，不难看出行向量 $Xi^(mu_i) [macron(q)_(i \, mu_i - 1)^(upright(T))]$ 是 (2.117) 给出的 $P (t)$ 的各行的线性组合。即，存在线性系数 $l_(j k)^i (t) \,$$i \, j = 1 \, 2 \, dots.h \, r \,$$k = 0 \, 1 \, dots.h \, mu_i - 1 \,$，使得
+此外，利用能控性指标的定义，不难看出行向量 $Xi^(mu_i) [macron(q)_(i \, mu_i - 1)^(upright(T))]$ 是 (2.117) 给出的 $P (t)$ 的各行的线性组合。即，存在线性系数 $l_(j k)^i (t) \,$$i \, j = 1 \, 2 \, dots.h \, r \,$$k = 0 \, 1 \, dots.h \, mu_i - 1 $，使得
 
 #eq0($ Xi^(mu_i) [macron(q)_(i \, mu_i - 1)^(upright(T))] = sum_(j = 1)^r sum_(k = 0)^(mu_j - 1) l_(j k)^i (t) Xi^k [macron(q)_(i \, mu_i - 1)^(upright(T))] . $)
 
@@ -90,7 +81,7 @@ z_i^((mu_i)) = Xi^(mu_i) [macron(q)_(i \, mu_i - 1)^(upright(T))] x + u_i + sum_
 
 #eqn("B.9", $ z_k^((mu_k))|_(k = 1 tilde.op r) = L (t) z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op r) + B_z (t) u \, $)
 
-其中 $z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op r) = P (t) x \,$，且
+其中 $z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op r) = P (t) x $，且
 
 #eqn("B.10", $ L (t) = &  & mat(delim: "[", l_10^1, dots.h.c, l_(1 \, mu_1 - 1)^1, dots.h.c, l_(r 0)^1, dots.h.c, l_(r \, mu_r - 1)^1; l_10^2, dots.h.c, l_(1 \, mu_1 - 1)^2, dots.h.c, l_(r 0)^2, dots.h.c, l_(r \, mu_r - 1)^2; dots.v, , dots.v, , dots.v, dots.h.c, dots.v; l_10^r, dots.h.c, l_(1 \, mu_1 - 1)^r, dots.h.c, l_(r 0)^r, dots.h.c, l_(r \, mu_r - 1)^r) \,\
 B_z (t) = &  & mat(delim: "[", 1, X_12, dots.h.c, X_(1 r); #none, 1, dots.h.c, X_(2 r); #none, , dots.down, dots.v; #none, , , 1) . $)
@@ -116,7 +107,7 @@ B_z (t) = &  & mat(delim: "[", 1, X_12, dots.h.c, X_(1 r); #none, 1, dots.h.c, X
 
 #eqn("B.14", $ dot(x)^((0 tilde.op n - 1)) = Phi \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) + mat(delim: "[", 0_(\( n - 1 \) r); phi.alt \( x^((0 tilde.op n - 1)) \)) . $)
 
-由于 $A_i in bb(R) ""^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 \,$ 满足条件 (5.5)，存在一个正定矩阵 $P \( A_(0 tilde.op n - 1) \)$ 满足 (5.6)。然后，可以为系统 (B.14) 选择以下李雅普诺夫函数：
+由于 $A_i in bb(R) ""^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 $ 满足条件 (5.5)，存在一个正定矩阵 $P \( A_(0 tilde.op n - 1) \)$ 满足 (5.6)。然后，可以为系统 (B.14) 选择以下李雅普诺夫函数：
 
 #eq0($ V = 1 / 2 (x^((0 tilde.op n - 1)))^(upright(T)) P \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) . $)
 
@@ -171,7 +162,7 @@ lt.eq &  & epsilon . $)
 
 #eqn("B.18", $ dot(x)^((0 tilde.op n - 1)) = Phi \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) + mat(delim: "[", 0_(\( n - 1 \) r); H^(upright(T)) \( x^(\( 0 tilde.op n - 1 \)) \) tilde(theta)) . $)
 
-由于 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 \,$ 是一组矩阵，使得 $Phi \( A^(0 tilde.op n - 1) \)$ 稳定，因此存在满足 (5.28) 的正定矩阵 $P \( A_(0 tilde.op n - 1) \)$。因此，可为系统 (B.18) 选取如下李雅普诺夫函数：
+由于 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 $ 是一组矩阵，使得 $Phi \( A^(0 tilde.op n - 1) \)$ 稳定，因此存在满足 (5.28) 的正定矩阵 $P \( A_(0 tilde.op n - 1) \)$。因此，可为系统 (B.18) 选取如下李雅普诺夫函数：
 
 #eq0($ V = (x^((0 tilde.op n - 1)))^(upright(T)) P \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) + tilde(theta)^(upright(T)) tilde(theta) . $)
 
@@ -213,7 +204,7 @@ phi.alt_a \( x^((0 tilde.op n - 1)) \) = &  & H^(upright(T)) \( x^((0 tilde.op n
 
 #eqn("B.22", $ dot(x)^((0 tilde.op n - 1)) = Phi \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) + mat(delim: "[", 0_(\( n - 1 \) r); phi.alt_r + phi.alt_a) . $)
 
-当 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 \,$ 满足条件 (5.51) 时，我们知道存在一个正定矩阵 $P = P \( A_(0 tilde.op n - 1) \)$ 满足方程 (5.52)。因此，可以为系统 (B.22 ) 选取如下李雅普诺夫函数：
+当 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 $ 满足条件 (5.51) 时，我们知道存在一个正定矩阵 $P = P \( A_(0 tilde.op n - 1) \)$ 满足方程 (5.52)。因此，可以为系统 (B.22 ) 选取如下李雅普诺夫函数：
 
 #eqn("B.23", $ V = 1 / 2 \( x^((0 tilde.op n - 1)) \)^(upright(T)) P x^((0 tilde.op n - 1)) + 1 / 2 tilde(theta)^(upright("T")) tilde(theta) . $)
 
@@ -349,8 +340,7 @@ lt.eq &  & 0 \, $)
 
 首先，让我们考虑 $n = 2$ 的情形。在这种情况下，系统为
 
-#eqn("B.36", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + G_1 \( x_1 \, zeta \, t \) x_2\
-dot(x)_2 = f_2 \( x_1 \, x_2 \, zeta \, t \) + G_2 \( x_1 \, x_2 \, zeta \, t \) u . $)
+#eqn("B.36", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + G_1 \( x_1 \, zeta \, t \) x_2, dot(x)_2 = f_2 \( x_1 \, x_2 \, zeta \, t \) + G_2 \( x_1 \, x_2 \, zeta \, t \) u .) $)
 
 由 (B.36) 中的第一个方程可得
 
@@ -358,8 +348,7 @@ dot(x)_2 = f_2 \( x_1 \, x_2 \, zeta \, t \) + G_2 \( x_1 \, x_2 \, zeta \, t \)
 
 这给出如下变换
 
-#eqn("B.38", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z \, zeta \, t \) \[ dot(z) - f_1 \( z \, zeta \, t \) \] . $)
+#eqn("B.38", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z \, zeta \, t \) \[ dot(z) - f_1 \( z \, zeta \, t \) \] .) $)
 
 接下来，对 (B.36) 中第一个方程的两边求导，并将第二个方程代入所得结果，得到
 
@@ -386,17 +375,11 @@ h ""_2 (z^(\( 0 tilde.op 1 \)) \, zeta \, t) = &  & dot(f)_1 \( z \, zeta \, t \
 
 现在让我们假设当 $n = k$ 时定理成立。为方便起见，我们仍将 $u$ 记为 $x_(k + 1)$。在这种情况下，系统取如下形式：
 
-#eqn("B.43", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + G_1 \( x_1 \, zeta \, t \) x_2\
-dot(x)_2 = f_2 \( x_1 \, x_2 \, zeta \, t \) + G_2 \( x_1 \, x_2 \, zeta \, t \) x_3\
-quad #h(0em) quad #h(0em) dots.v\
-dot(x)_k = f_k \( x_(1 tilde.op k - 1) \, x_k \, zeta \, t \) + G_k \( x_(1 tilde.op k - 1) \, x_k \, zeta \, t \) x_(k + 1) \, $)
+#eqn("B.43", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + G_1 \( x_1 \, zeta \, t \) x_2, dot(x)_2 = f_2 \( x_1 \, x_2 \, zeta \, t \) + G_2 \( x_1 \, x_2 \, zeta \, t \) x_3, quad #h(0em) quad #h(0em) dots.v, dot(x)_k = f_k \( x_(1 tilde.op k - 1) \, x_k \, zeta \, t \) + G_k \( x_(1 tilde.op k - 1) \, x_k \, zeta \, t \) x_(k + 1)) $)
 
 其在如下变换下
 
-#eqn("B.44", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z \, zeta \, t \) \[ dot(z) - f_1 \( z \, zeta \, t \) \]\
-x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \[ z^(\( i \)) - h_i \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \] \, #h(0em)\
-#h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) i = 2 \, 3 \, dots.h \, k - 1 \, $)
+#eqn("B.44", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z \, zeta \, t \) \[ dot(z) - f_1 \( z \, zeta \, t \) \], x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \[ z^(\( i \)) - h_i \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \], #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) i = 2 \, 3 \, dots.h \, k - 1) $)
 
 可表示为如下高阶系统形式：
 
@@ -410,8 +393,7 @@ x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \[ z^(\( i \
 
 当 $n = k + 1$ 时，注意到系统的前 $k$ 个公式恰好是系统 (B.43)，由假设可知该系统可等价改写为
 
-#eqn("B.47", $ {z^(\( k \)) = h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) + L_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) x_(k + 1)\
-dot(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k) \, x_(k + 1) \, zeta \, t \) + G_(k + 1) \( x_(1 tilde.op k) \, x_(k + 1) \, zeta \, t \) u . $)
+#eqn("B.47", $ cases(z^(\( k \)) = h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) + L_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) x_(k + 1), dot(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k) \, x_(k + 1) \, zeta \, t \) + G_(k + 1) \( x_(1 tilde.op k) \, x_(k + 1) \, zeta \, t \) u .) $)
 
 由 (B.47) 中的第一个方程可得
 
@@ -419,10 +401,7 @@ dot(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k) \, x_(k + 1) \, zeta \, t \) + G_
 
 结合 (B.48) 与 (B.44) 得到如下变换
 
-#eqn("B.49", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z \, zeta \, t \) \[ dot(z) - f_1 \( z \, zeta \, t \) \]\
-x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \[ z^(\( i \)) - h_i \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \] \, #h(0em)\
-#h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) i = 2 \, 3 \, dots.h \, k . $)
+#eqn("B.49", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z \, zeta \, t \) \[ dot(z) - f_1 \( z \, zeta \, t \) \], x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \[ z^(\( i \)) - h_i \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \], #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) i = 2 \, 3 \, dots.h \, k .) $)
 
 进一步，对 (B.47) 中第一个方程两边求导，然后将第二个方程代入所得结果，得到
 
@@ -442,7 +421,7 @@ x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \[ z^(\( i \
 
 其中 $h_(k upright(+) 1) \( z^(\( 0 tilde.op k \)) \, zeta \, t \)$ 由 (6.6) 给出。
 
-最后，由 $G_k \( x_(1 tilde.op k - 1) \, x_k \, zeta \, t \) \, #h(0em) k = 1 \, 2 \, dots.h \, n \,$ 的非奇异性以及上述 $L_(k upright(+) 1) \( z^(\( 0 tilde.op k \)) \, zeta \, t \)$ 的定义可知，系统 (B.51) 是全驱的。因此，该定理在 $n = k + 1$ 的情形下也成立。因此，整个证明完成。
+最后，由 $G_k \( x_(1 tilde.op k - 1) \, x_k \, zeta \, t \) \, #h(0em) k = 1 \, 2 \, dots.h \, n $ 的非奇异性以及上述 $L_(k upright(+) 1) \( z^(\( 0 tilde.op k \)) \, zeta \, t \)$ 的定义可知，系统 (B.51) 是全驱的。因此，该定理在 $n = k + 1$ 的情形下也成立。因此，整个证明完成。
 
 === B.3.2 定理 6.3 的证明
 
@@ -450,8 +429,7 @@ x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, zeta \, t \) \[ z^(\( i \
 
 首先考虑 $n = 2$ 的情形。为方便起见，我们仍使用记号 $x_3$ 置于 $u$ 的位置，此时系统为
 
-#eqn("B.53", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_2\
-dot.double(x)_2 = f_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_3 . $)
+#eqn("B.53", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_2, dot.double(x)_2 = f_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_3 .) $)
 
 由 (B.53) 中的第一个方程可得
 
@@ -459,13 +437,11 @@ dot.double(x)_2 = f_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \,
 
 因此可得到如下变换
 
-#eqn("B.55", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \] \, $)
+#eqn("B.55", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \]) $)
 
 由此得到
 
-#eqn("B.56", $ {dot(x)_1 = dot(z)\
-dot(x)_2 =^Delta d_1^(x 2) \( z^(\( 0 tilde.op 3 \)) \, zeta \, t \) \, $)
+#eqn("B.56", $ cases(dot(x)_1 = dot(z), dot(x)_2 =^Delta d_1^(x 2) \( z^(\( 0 tilde.op 3 \)) \, zeta \, t \)) $)
 
 其中
 
@@ -506,17 +482,11 @@ dot(x)_2 =^Delta d_1^(x 2) \( z^(\( 0 tilde.op 3 \)) \, zeta \, t \) \, $)
 
 现在假设当 $n = k$ 时定理成立。为方便起见，我们仍将 $u$ 记为 $x_(k + 1)$，此时系统为
 
-#eqn("B.61", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_2\
-dot.double(x)_2 = f_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_3\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-dot.double(x)_k = f_k \( x_(1 tilde.op k - 1)^(\( 0 tilde.op 1 \)) \, x_k^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_k \( x_(1 tilde.op k - 1)^(\( 0 tilde.op 1 \)) \, x_k^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_(k + 1) \, $)
+#eqn("B.61", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_2, dot.double(x)_2 = f_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_2 \( x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_3, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, dot.double(x)_k = f_k \( x_(1 tilde.op k - 1)^(\( 0 tilde.op 1 \)) \, x_k^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_k \( x_(1 tilde.op k - 1)^(\( 0 tilde.op 1 \)) \, x_k^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_(k + 1)) $)
 
 该系统在如下变换下，
 
-#eqn("B.62", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \]\
-x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta \, t \) \[ z^(\( 2 i \)) - h_i \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta \, t \) \] \, #h(0em)\
-quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1 \, $)
+#eqn("B.62", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \], x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta \, t \) \[ z^(\( 2 i \)) - h_i \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1) $)
 
 可改写为
 
@@ -530,8 +500,7 @@ quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1 \, $)
 
 当 $n = k + 1$ 时，容易知道系统的前 $k$ 个方程恰好是系统 (B.61)。因此，由假设可知，此时系统可表示为
 
-#eqn("B.65", $ {z^(\( 2 k \)) = h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) + L_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) x_(k + 1)\
-dot.double(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_(k + 1) \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) u . $)
+#eqn("B.65", $ cases(z^(\( 2 k \)) = h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) + L_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) x_(k + 1), dot.double(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_(k + 1) \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) u .) $)
 
 由 (B.65) 中的第一个方程可得
 
@@ -539,10 +508,7 @@ dot.double(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_
 
 将上述方程与 (B.62) 结合得到
 
-#eqn("B.67", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \]\
-x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta \, t \) \[ z^(\( 2 i \)) - h_i \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta \, t \) \] \, #h(0em)\
-quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k . $)
+#eqn("B.67", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \], x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta \, t \) \[ z^(\( 2 i \)) - h_i \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k .) $)
 
 对 (B.65) 中第一个方程的两边求导，得到
 
@@ -559,7 +525,7 @@ quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k . $)
  &  & + L_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) f_(k + 1) \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \)\
  &  & + L_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) G_(k + 1) \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) u \, $)
 
-其中 $x_i \, #h(0em) i = 2 \, 3 \, dots.h \, k \,$ 及其导数由 (B.67) 给出。取
+其中 $x_i \, #h(0em) i = 2 \, 3 \, dots.h \, k $ 及其导数由 (B.67) 给出。取
 
 #eqn("B.69", $ L_(k + 1) \( z^(\( 0 tilde.op 2 k + 1 \)) \, zeta \, t \) = L_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) G_(k + 1) \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \, $)
 
@@ -567,7 +533,7 @@ quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k . $)
 
 #eqn("B.70", $ z^(\( 2 k + 2 \)) = h_(k + 1) \( z^(\( 0 tilde.op 2 k + 1 \)) \, zeta \, t \) + L ""_(k + 1) \( z^(\( 0 tilde.op 2 k + 1 \)) \, zeta \, t \) u . $)
 
-最后，由于 $G_k \( x_(1 tilde.op k - 1)^(\( 0 tilde.op 1 \)) \, x_k^(\( 0 tilde.op 1 \)) \, zeta \, t \) \, #h(0em) k = 1 \, 2 \, dots.h \, n \,$ 的非奇异性以及上述 $L_(k + 1) \( z^(\( 0 tilde.op 2 k + 1 \)) \, zeta \, t \)$ 的定义，系统(B.70)显然是全驱的。因此，定理在 $n = k + 1$ 的情形下也成立。因此，整个证明完成。
+最后，由于 $G_k \( x_(1 tilde.op k - 1)^(\( 0 tilde.op 1 \)) \, x_k^(\( 0 tilde.op 1 \)) \, zeta \, t \) \, #h(0em) k = 1 \, 2 \, dots.h \, n $ 的非奇异性以及上述 $L_(k + 1) \( z^(\( 0 tilde.op 2 k + 1 \)) \, zeta \, t \)$ 的定义，系统(B.70)显然是全驱的。因此，定理在 $n = k + 1$ 的情形下也成立。因此，整个证明完成。
 
 === B.3.3 定理 6.5 的证明
 
@@ -575,8 +541,7 @@ quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k . $)
 
 首先，让我们考虑 $n = 2$ 的情形。类似地，使用记号 $x_3$ 置于 $u$ 的位置，在这种情况下系统为
 
-#eqn("B.71", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) x_2\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) x_3 . $)
+#eqn("B.71", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) x_2, x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) x_3 .) $)
 
 由(B.71)中的第一个方程可得
 
@@ -584,13 +549,11 @@ x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.
 
 因此可以得到如下变换：
 
-#eqn("B.73", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \] \, $)
+#eqn("B.73", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \]) $)
 
 这进一步给出
 
-#eqn("B.74", $ {x_1^(\( i \)) = z^(\( i \)) \, #h(0em) i = 1 tilde.op m_1 - 1\
-x_2^(\( i \)) eq.delta d_i^(x 2) \( z^((0 tilde.op m_1 + i)) \, zeta \, t \) \, #h(0em) i = 1 tilde.op m_2 - 1 \, $)
+#eqn("B.74", $ cases(x_1^(\( i \)) = z^(\( i \)) \, #h(0em) i = 1 tilde.op m_1 - 1, x_2^(\( i \)) eq.delta d_i^(x 2) \( z^((0 tilde.op m_1 + i)) \, zeta \, t \) \, #h(0em) i = 1 tilde.op m_2 - 1) $)
 
 其中
 
@@ -631,17 +594,11 @@ L_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) = &  & G_1 \( z^(\( 0 tilde.
 
 现在假设定理在 $n = k$ 时成立。同样，为方便起见，我们仍将 $u$ 记为 $x_(k + 1)$，此时系统为
 
-#eqn("B.79", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) x_2\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) x_3\
-#h(2em) #h(2em) #h(2em) #h(2em) dots.v\
-x_k^(\( m_k \)) = f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) + G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) x_(k + 1) \, $)
+#eqn("B.79", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) x_2, x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) x_3, #h(2em) #h(2em) #h(2em) #h(2em) dots.v, x_k^(\( m_k \)) = f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) + G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) x_(k + 1)) $)
 
 其在如下变换下
 
-#eqn("B.80", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \]\
-x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \[ z^(\( p_i \)) - h_i \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \] \, #h(0em)\
-quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1 \, $)
+#eqn("B.80", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \], x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \[ z^(\( p_i \)) - h_i \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1) $)
 
 可表示为如下全驱系统：
 
@@ -655,8 +612,7 @@ quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1 \, $)
 
 当 $n = k + 1$ 时，系统的前 $k$ 个方程恰为系统 (B.79)。因此由假设可知，该系统等价于
 
-#eqn("B.83", $ {z^(\( p_k \)) = h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) + L_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) x_(k + 1)\
-x_(k + 1)^(\( m_(k + 1) \)) = f_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k + 1) \, zeta \, t \) + G_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k + 1) \, zeta \, t \) u . $)
+#eqn("B.83", $ cases(z^(\( p_k \)) = h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) + L_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) x_(k + 1), x_(k + 1)^(\( m_(k + 1) \)) = f_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k + 1) \, zeta \, t \) + G_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k + 1) \, zeta \, t \) u .) $)
 
 由 (B.83) 中的第一个方程，我们可以得到
 
@@ -664,15 +620,11 @@ x_(k + 1)^(\( m_(k + 1) \)) = f_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) uprigh
 
 将上述方程与 (B.80) 结合，得到如下变换
 
-#eqn("B.85", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \]\
-x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \[ z^(\( p_i \)) - h_i \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \] \, #h(0em)\
-quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k \, $)
+#eqn("B.85", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \], x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \[ z^(\( p_i \)) - h_i \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k) $)
 
 由此进一步得到
 
-#eqn("B.86", $ {x_1^(\( i \)) = z^(\( i \)) \, #h(0em) i = 1 tilde.op m_1 - 1\
-x_j^(\( i \)) =^Delta d_i^(x j) \( z^((0 tilde.op p_(j - 1) + i)) \, zeta \, t \) \, #h(0em) i = 1 tilde.op m_j - 1 \, #h(0em) j = 2 tilde.op k + 1 . $)
+#eqn("B.86", $ cases(x_1^(\( i \)) = z^(\( i \)) \, #h(0em) i = 1 tilde.op m_1 - 1, x_j^(\( i \)) =^Delta d_i^(x j) \( z^((0 tilde.op p_(j - 1) + i)) \, zeta \, t \) \, #h(0em) i = 1 tilde.op m_j - 1 \, #h(0em) j = 2 tilde.op k + 1 .) $)
 
 对 (B.83) 中第一个方程两边取 $m_(k + 1)$ 阶导数，然后将第二个方程代入所得结果，得到
 
@@ -695,7 +647,7 @@ x_j^(\( i \)) =^Delta d_i^(x j) \( z^((0 tilde.op p_(j - 1) + i)) \, zeta \, t \
 
 且 $h_(k + 1) \( z^(\( 0 tilde.op p_(k + 1) - 1 \)) \, zeta \, t \)$ 由 (6.38) 给出。
 
-最后，由 $G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \)$（$k = 1 \, 2 \, dots.h \, n \,$）的非奇异性，以及上述 $L_(k + 1) \( z^(\( 0 tilde.op p_(k + 1) - 1 \)) \, zeta \, t \)$ 的定义可知，系统 (B.88) 是全驱的。因此定理在 $n = k + 1$ 的情形下成立。从而整个证明完成。
+最后，由 $G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \)$（$k = 1 \, 2 \, dots.h \, n $）的非奇异性，以及上述 $L_(k + 1) \( z^(\( 0 tilde.op p_(k + 1) - 1 \)) \, zeta \, t \)$ 的定义可知，系统 (B.88) 是全驱的。因此定理在 $n = k + 1$ 的情形下成立。从而整个证明完成。
 
 == B.4 第7章定理的证明
 
@@ -723,8 +675,7 @@ x_j^(\( i \)) =^Delta d_i^(x j) \( z^((0 tilde.op p_(j - 1) + i)) \, zeta \, t \
 
 同时，回顾系统(7.33)，我们有以下方程：
 
-#eqn("B.94", $ {dot(macron(x))_(i 1) = macron(f)_(i 1) \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2) \) + mat(delim: "[", I_(r_(i - 1)), 0) macron(Q)_(i - 1)^(- 1) macron(G)_i \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2) \) macron(x)_(i + 1 \, 1)\
-dot(macron(x))_(i 2) = macron(f)_(i 2) \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2) \) + mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(- 1) macron(G)_i \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2) \) macron(x)_(i + 1 \, 1) . $)
+#eqn("B.94", $ cases(dot(macron(x))_(i 1) = macron(f)_(i 1) \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2) \) + mat(delim: "[", I_(r_(i - 1)), 0) macron(Q)_(i - 1)^(- 1) macron(G)_i \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2) \) macron(x)_(i + 1 \, 1), dot(macron(x))_(i 2) = macron(f)_(i 2) \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2) \) + mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(- 1) macron(G)_i \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2) \) macron(x)_(i + 1 \, 1) .) $)
 
 接下来，对式(B.91)两边求导并将(B.94)的第一个方程代入结果，我们得到
 
@@ -770,8 +721,7 @@ macron(G)_(1 tilde.op i) (dot.op) & = mat(delim: "[", macron(G)_(1 tilde.op i - 
 
 同时，回顾(7.33)，我们有以下方程：
 
-#eqn("B.102", $ {dot(macron(x))_(n 1) = macron(f)_(n 1) \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) + mat(delim: "[", I_(r_(n - 1)), 0) macron(Q)_(n - 1)^(- 1) macron(G)_n \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) macron(u)_1\
-dot(macron(x))_(n 2) = macron(f)_(n 2) \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) macron(Q)_(n - 1)^(- 1) macron(G)_n \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) macron(u)_1 . $)
+#eqn("B.102", $ cases(dot(macron(x))_(n 1) = macron(f)_(n 1) \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) + mat(delim: "[", I_(r_(n - 1)), 0) macron(Q)_(n - 1)^(- 1) macron(G)_n \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) macron(u)_1, dot(macron(x))_(n 2) = macron(f)_(n 2) \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) macron(Q)_(n - 1)^(- 1) macron(G)_n \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) macron(u)_1 .) $)
 
 与前面步骤中的讨论类似，对(B.99)两边求导并将(B.102)的第一个方程代入结果，我们得到
 
@@ -799,7 +749,7 @@ macron(G)_(1 tilde.op n) & = mat(delim: "[", macron(G)_(1 tilde.op n - 1) (dot.o
 
 我们通过 $n$ 步归纳法证明该定理。
 
-步骤 1：当 $i = 1 \,$ 时，我们有
+步骤 1：当 $i = 1 $ 时，我们有
 
 #eqn("B.107", $ dot.double(x)_1 & = f_1 (x_1^(\( 0 tilde.op 1 \))) + macron(G)_1 x_21\
  & = L_1 (x_1^(\( 0 tilde.op 1 \))) + macron(G)_(1 tilde.op 1) x_21 . $)
@@ -818,8 +768,7 @@ macron(G)_(1 tilde.op n) & = mat(delim: "[", macron(G)_(1 tilde.op n - 1) (dot.o
 
 我们还从系统 (7.38) 回忆以下方程：
 
-#eqn("B.109", $ {dot.double(x)_(i 1) = f_(i 1) + mat(delim: "[", I_(r_(i - 1)), 0) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1)\
-dot.double(x)_(i 2) = f_(i 2) + mat(delim: "[", 0, I_(r_i - r_(i - 1))) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1) . $)
+#eqn("B.109", $ cases(dot.double(x)_(i 1) = f_(i 1) + mat(delim: "[", I_(r_(i - 1)), 0) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1), dot.double(x)_(i 2) = f_(i 2) + mat(delim: "[", 0, I_(r_i - r_(i - 1))) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1) .) $)
 
 接下来，对式 (B.108) 两边取二阶导数，并将 (B.109) 的第一个方程代入所得结果，我们得到
 
@@ -858,8 +807,7 @@ macron(G)_(1 tilde.op i + 1) & = mat(delim: "[", macron(G)_(1 tilde.op i), 0; 0,
 
 我们从 (7.38) 回忆以下方程：
 
-#eqn("B.116", $ {dot.double(x)_(n 1) = f_(n 1) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1\
-dot.double(x)_(n 2) = f_(n 2) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 . $)
+#eqn("B.116", $ cases(dot.double(x)_(n 1) = f_(n 1) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1, dot.double(x)_(n 2) = f_(n 2) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 .) $)
 
 与前几步的讨论类似，对 (B.113) 两边取二阶导数，并将 (B.116) 的第一个方程代入所得结果，我们得到
 
@@ -888,7 +836,7 @@ macron(G)_(1 tilde.op n) & = mat(delim: "[", macron(G)_(1 tilde.op n - 1), 0; 0,
 
 我们通过 $n$ 步归纳法证明该定理。
 
-步骤 1：对于 $i = 1 \,$ 的情形，我们有
+步骤 1：对于 $i = 1 $ 的情形，我们有
 
 #eqn("B.121", $ x_1^(\( m_1 \)) & = f_1 (x_1^(\( 0 tilde.op m_1 - 1 \))) + macron(G)_1 x_21\
  & = L_1 \( x_1^(\( 0 tilde.op q_(1 tilde.op 1) - 1 \)) \) + macron(G)_(1 tilde.op 1) x_21 . $)
@@ -908,8 +856,7 @@ macron(G)_(1 tilde.op n) & = mat(delim: "[", macron(G)_(1 tilde.op n - 1), 0; 0,
 
 我们还回顾系统 (7.56) 中的以下方程：
 
-#eqn("B.123", $ {x_(i 1)^(\( m_i \)) = f_(i 1) + mat(delim: "[", I_(r_(i - 1)), 0) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1)\
-x_(i 2)^(\( m_i \)) = f_(i 2) + mat(delim: "[", 0, I_(r_i - r_(i - 1))) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1) . $)
+#eqn("B.123", $ cases(x_(i 1)^(\( m_i \)) = f_(i 1) + mat(delim: "[", I_(r_(i - 1)), 0) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1), x_(i 2)^(\( m_i \)) = f_(i 2) + mat(delim: "[", 0, I_(r_i - r_(i - 1))) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1) .) $)
 
 接下来，对等式 (B.122) 两边取 $m_i$ 阶导数，并将 (B.123) 的第一个方程代入所得结果，我们得到
 
@@ -949,8 +896,7 @@ macron(G)_(1 tilde.op i + 1) & = mat(delim: "[", macron(G)_(1 tilde.op i), 0; 0,
 
 我们从 (7.56) 回顾以下方程：
 
-#eqn("B.130", $ {x_(n 1)^(\( m_n \)) = f_(n 1) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1\
-x_(n 2)^(\( m_n \)) = f_(n 2) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 . $)
+#eqn("B.130", $ cases(x_(n 1)^(\( m_n \)) = f_(n 1) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1, x_(n 2)^(\( m_n \)) = f_(n 2) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 .) $)
 
 与前面步骤的讨论类似，对 (B.127) 两边取 $m_i$ 阶导数，并将 (B.130) 的第一个方程代入所得结果，我们得到
 
@@ -984,8 +930,7 @@ macron(G)_(1 tilde.op n) & = mat(delim: "[", macron(G)_(1 tilde.op n - 1), 0; 0,
 
 首先，考虑 $n = 2$ 的情形。在这种情况下，系统为
 
-#eqn("B.135", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \)\
-dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2) \, u \, zeta \, t \) . $)
+#eqn("B.135", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \), dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2) \, u \, zeta \, t \) .) $)
 
 由 (B.135) 中的第一个方程，我们可以解出 $x_2$ 如下：
 
@@ -993,8 +938,7 @@ dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2) 
 
 由此得到以下变换：
 
-#eqn("B.137", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \) . $)
+#eqn("B.137", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \) .) $)
 
 接下来，对 (B.135) 中第一个方程的两边求导，并将第二个方程代入所得结果，得到
 
@@ -1025,8 +969,7 @@ l ""_2 (z^(\( 0 tilde.op 1 \)) \, u \, zeta \, t) = &  & frac(partial g ""_1 \( 
 
 为清楚起见，我们还要考虑 $n = 3$ 的情形。在这种情况下，系统为
 
-#eqn("B.142", $ {dot.double(z) = h_2 (z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t) + l ""_2 (z^(\( 0 tilde.op 1 \)) \, u \, zeta \, t)\
-dot(x)_3 = f_3 \( x_(1 tilde.op 3) \, zeta \, t \) + g ""_3 \( x_(1 tilde.op 3) \, u \, zeta \, t \) . $)
+#eqn("B.142", $ cases(dot.double(z) = h_2 (z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t) + l ""_2 (z^(\( 0 tilde.op 1 \)) \, u \, zeta \, t), dot(x)_3 = f_3 \( x_(1 tilde.op 3) \, zeta \, t \) + g ""_3 \( x_(1 tilde.op 3) \, u \, zeta \, t \) .) $)
 
 通过将 (B.142) 第一个方程中的 $u$ 替换为变量 $x_3$，可得
 
@@ -1034,9 +977,7 @@ dot(x)_3 = f_3 \( x_(1 tilde.op 3) \, zeta \, t \) + g ""_3 \( x_(1 tilde.op 3) 
 
 由此得到以下变换：
 
-#eqn("B.144", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \)\
-x_3 = l_2^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_2 \, zeta \, t \) \, #h(0em) y_2 = dot.double(z) - h_2 (z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t) . $)
+#eqn("B.144", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \), x_3 = l_2^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_2 \, zeta \, t \) \, #h(0em) y_2 = dot.double(z) - h_2 (z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t) .) $)
 
 接下来，对(B.139)求导，将 $u$ 替换为 $x_3$，并将(B.142)中的第二个方程代入结果，得到
 
@@ -1065,17 +1006,11 @@ l ""_3 (z^(\( 0 tilde.op 2 \)) \, u \, zeta^(\( 0 tilde.op 1 \)) \, t) & = frac(
 
 现在让我们假设定理在 $n = k$ 时成立。为方便起见，我们仍将 $u$ 记为 $x_(k + 1)$。在这种情况下，系统具有如下形式：
 
-#eqn("B.148", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \)\
-dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \)\
-quad #h(0em) quad #h(0em) dots.v\
-dot(x)_k = f_k \( x_(1 tilde.op k) \, zeta \, t \) + g ""_k \( x_(1 tilde.op k) \, x_(k + 1) \, zeta \, t \) \, $)
+#eqn("B.148", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \), dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \), quad #h(0em) quad #h(0em) dots.v, dot(x)_k = f_k \( x_(1 tilde.op k) \, zeta \, t \) + g ""_k \( x_(1 tilde.op k) \, x_(k + 1) \, zeta \, t \)) $)
 
 其在如下变换下
 
-#eqn("B.149", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \)\
-x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, y_i \, zeta^(\( 0 tilde.op i - 2 \)) \, t \) \, y_i = z^((i)) - h_i \( z^(\( 0 tilde.op i - 1 \)) \, zeta^(\( 0 tilde.op i - 1 \)) \, t \) \,\
-#h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) i = 2 \, 3 \, dots.h \, k - 1 \, $)
+#eqn("B.149", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \), x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, y_i \, zeta^(\( 0 tilde.op i - 2 \)) \, t \) \, y_i = z^((i)) - h_i \( z^(\( 0 tilde.op i - 1 \)) \, zeta^(\( 0 tilde.op i - 1 \)) \, t \), #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) i = 2 \, 3 \, dots.h \, k - 1) $)
 
 可以表示为如下高阶系统形式：
 
@@ -1091,8 +1026,7 @@ x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, y_i \, zeta^(\( 0 tilde.o
 
 当 $n = k + 1$ 时，注意到系统的前 $k$ 个公式恰好是系统 (B.148)，系统 (8.1) 可以等价地改写为
 
-#eqn("B.152", $ {z^(\( k \)) = h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta^(\( 0 tilde.op k - 1 \)) \, t \) + l ""_k \( z^(\( 0 tilde.op k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op k - 2 \)) \, t \)\
-dot(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k + 1) \, zeta \, t \) + g ""_(k + 1) \( x_(1 tilde.op k + 1) \, u \, zeta \, t \) . $)
+#eqn("B.152", $ cases(z^(\( k \)) = h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta^(\( 0 tilde.op k - 1 \)) \, t \) + l ""_k \( z^(\( 0 tilde.op k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op k - 2 \)) \, t \), dot(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k + 1) \, zeta \, t \) + g ""_(k + 1) \( x_(1 tilde.op k + 1) \, u \, zeta \, t \) .) $)
 
 由 (B.152) 中的第一个方程可得
 
@@ -1100,10 +1034,7 @@ dot(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k + 1) \, zeta \, t \) + g ""_(k + 1
 
 将 (B.153) 与 (B.149) 结合，得到如下变换：
 
-#eqn("B.154", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \)\
-x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, y_i \, zeta^(\( 0 tilde.op i - 2 \)) \, t \) \, y_i = z^((i)) - h_i \( z^(\( 0 tilde.op i - 1 \)) \, zeta^(\( 0 tilde.op i - 1 \)) \, t \) \, #h(0em)\
-#h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) i = 2 \, 3 \, dots.h \, k . $)
+#eqn("B.154", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \), x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op i - 1 \)) \, y_i \, zeta^(\( 0 tilde.op i - 2 \)) \, t \) \, y_i = z^((i)) - h_i \( z^(\( 0 tilde.op i - 1 \)) \, zeta^(\( 0 tilde.op i - 1 \)) \, t \), #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) i = 2 \, 3 \, dots.h \, k .) $)
 
 进一步，对 (B.152) 中第一个方程的两边求导，然后将第二个方程代入所得结果，得到
 
@@ -1142,8 +1073,7 @@ l ""_(k + 1) \( z^(\( 0 tilde.op k \)) \, u \, zeta^(\( 0 tilde.op k - 1 \)) \, 
 
 首先，让我们考虑 $n = 2$ 的情形。为方便起见，我们仍在 $x_3$ 的位置使用记号 $u .$。在这种情况下，系统具有以下形式：
 
-#eqn("B.159", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \)\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \) . $)
+#eqn("B.159", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \), dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \) .) $)
 
 由 (B.159) 中的第一个方程，我们可以如下解出 $x_2$：
 
@@ -1151,13 +1081,11 @@ dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) +
 
 因此可以得到如下变换：
 
-#eqn("B.161", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, y_1 = dot.double(z) - med f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \, $)
+#eqn("B.161", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, y_1 = dot.double(z) - med f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \)) $)
 
 这给出
 
-#eqn("B.162", $ {dot(x)_1 = dot(z)\
-dot(x)_2 =^Delta d_1^(x_2) \( z^(\( 0 tilde.op 3 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t \) \, $)
+#eqn("B.162", $ cases(dot(x)_1 = dot(z), dot(x)_2 =^Delta d_1^(x_2) \( z^(\( 0 tilde.op 3 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t \)) $)
 
 其中
 
@@ -1204,14 +1132,11 @@ tilde(g)_1 \( z^(\( 0 tilde.op 2 \)) \, zeta \, t \) & = frac(partial g ""_1 \( 
 
 为清楚起见，让我们也考虑 $n = 3$ 的情形。为方便起见，我们仍在 $x_4$ 的位置使用记号 $u$。在这种情况下，系统为
 
-#eqn("B.167", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \)\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \)\
-dot.double(x)_3 = f_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, x_4 \, zeta \, t \) . $)
+#eqn("B.167", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \), dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \), dot.double(x)_3 = f_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, x_4 \, zeta \, t \) .) $)
 
 然后，按照上述 $n = 2$ 的过程，容易知道系统 (B.167) 的前两个方程恰好是系统 (B.164)。因此，由假设可知，在这种情况下系统 ( B.167) 可以表示为
 
-#eqn("B.168", $ {z^(\( 4 \)) = h_2 \( z^(\( 0 tilde.op 3 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \) + l ""_2 \( z^(\( 0 tilde.op 3 \)) \, x_3 \, zeta \, t \)\
-dot.double(x)_3 = f_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, x_4 \, zeta \, t \) . $)
+#eqn("B.168", $ cases(z^(\( 4 \)) = h_2 \( z^(\( 0 tilde.op 3 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \) + l ""_2 \( z^(\( 0 tilde.op 3 \)) \, x_3 \, zeta \, t \), dot.double(x)_3 = f_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, x_4 \, zeta \, t \) .) $)
 
 由 (B.168) 中的第一个方程可得
 
@@ -1219,9 +1144,7 @@ dot.double(x)_3 = f_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, zeta \, t \) +
 
 因此可以得到如下变换：
 
-#eqn("B.170", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, y_1 = dot.double(z) - med f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \)\
-x_3 = l_2^(- 1) \( z^(\( 0 tilde.op 3 \)) \, y_2 \, zeta \, t \) \, y_2 = z^(\( 4 \)) - med h_2 \( z^(\( 0 tilde.op 3 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \) \, $)
+#eqn("B.170", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, y_1 = dot.double(z) - med f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \), x_3 = l_2^(- 1) \( z^(\( 0 tilde.op 3 \)) \, y_2 \, zeta \, t \) \, y_2 = z^(\( 4 \)) - med h_2 \( z^(\( 0 tilde.op 3 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \)) $)
 
 由此进一步导出
 
@@ -1257,7 +1180,7 @@ tilde(g)_2 \( z^(\( 0 tilde.op 4 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \) & = fr
  & #h(0em) #h(0em) #h(0em) #h(0em) + tilde(g)_2 \( z^(\( 0 tilde.op 4 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \) f_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, zeta \, t \)\
  & #h(0em) #h(0em) #h(0em) #h(0em) + tilde(g)_2 \( z^(\( 0 tilde.op 4 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \) g ""_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, x_4 \, zeta \, t \) \, $)
 
-其中 $x_i \, #h(0em) i = 1 \, 2 \, 3 \,$ 及其导数由 (B.170 ) 和 (B.171) 给出。利用方程 (B.174) 并取
+其中 $x_i \, #h(0em) i = 1 \, 2 \, 3 $ 及其导数由 (B.170 ) 和 (B.171) 给出。利用方程 (B.174) 并取
 
 #eq0($ l ""_3 \( z^(\( 0 tilde.op 5 \)) \, x_4 \, zeta^(\( 0 tilde.op 2 \)) \, t \) = tilde(g)_2 \( z^(\( 0 tilde.op 4 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \) g ""_3 \( x_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, x_4 \, zeta \, t \) \, $)
 
@@ -1271,17 +1194,11 @@ tilde(g)_2 \( z^(\( 0 tilde.op 4 \)) \, zeta^(\( 0 tilde.op 2 \)) \, t \) & = fr
 
 现在假设定理在 $n = k$ 时成立。为方便起见，我们仍将 $u$ 记为 $x_(k + 1)$，此时系统具有如下形式
 
-#eqn("B.177", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \)\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \)\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-dot.double(x)_k = f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1) \, zeta \, t \) \, $)
+#eqn("B.177", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \), dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \), quad #h(0em) quad #h(0em) quad #h(0em) dots.v, dot.double(x)_k = f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1) \, zeta \, t \)) $)
 
 其在如下变换下：
 
-#eqn("B.178", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, #h(0em) y_1 = dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \)\
-x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op 2 i - 1 \)) \, y_i \, zeta^(\( 0 tilde.op 2 i - 4 \)) \, t \) \, #h(0em) y_i = z^(\( 2 i \)) - h_i \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta^(\( 0 tilde.op 2 i - 2 \)) \, t \) \, #h(0em)\
-quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1 \, $)
+#eqn("B.178", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, #h(0em) y_1 = dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \), x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op 2 i - 1 \)) \, y_i \, zeta^(\( 0 tilde.op 2 i - 4 \)) \, t \) \, #h(0em) y_i = z^(\( 2 i \)) - h_i \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta^(\( 0 tilde.op 2 i - 2 \)) \, t \), quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1) $)
 
 可以改写为
 
@@ -1335,8 +1252,7 @@ quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k - 1 \, $)
 
 当 $n = k + 1$ 时，容易知道系统的前 $k$ 个方程恰好是系统 (B.179)。因此，由假设可知，在这种情况下系统可以表示为
 
-#eqn("B.185", $ {z^(\( 2 k \)) = h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \) + l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
-dot.double(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_(k + 1) \( x_(1 tilde.op k + 1)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) . $)
+#eqn("B.185", $ cases(z^(\( 2 k \)) = h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \) + l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \), dot.double(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_(k + 1) \( x_(1 tilde.op k + 1)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) .) $)
 
 由 (B.185) 中的第一个方程可得
 
@@ -1344,10 +1260,7 @@ dot.double(x)_(k + 1) = f_(k + 1) \( x_(1 tilde.op k + 1)^(\( 0 tilde.op 1 \)) \
 
 将上述方程与 (B.178) 结合得到
 
-#eqn("B.187", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, #h(0em) y_1 = dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \)\
-x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op 2 i - 1 \)) \, y_i \, zeta^(\( 0 tilde.op 2 i - 4 \)) \, t \) \, #h(0em) y_i = z^(\( 2 i \)) - h_i \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta^(\( 0 tilde.op 2 i - 2 \)) \, t \) \, #h(0em)\
-quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k . $)
+#eqn("B.187", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, #h(0em) y_1 = dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \), x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op 2 i - 1 \)) \, y_i \, zeta^(\( 0 tilde.op 2 i - 4 \)) \, t \) \, #h(0em) y_i = z^(\( 2 i \)) - h_i \( z^(\( 0 tilde.op 2 i - 1 \)) \, zeta^(\( 0 tilde.op 2 i - 2 \)) \, t \), quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, k .) $)
 
 进一步，对 (B.185) 中第一个方程两边求导，得到
 
@@ -1376,7 +1289,7 @@ tilde(g)_k \( z^(\( 0 tilde.op 2 k \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \
  & #h(0em) #h(0em) #h(0em) #h(0em) + tilde(g)_k \( z^(\( 0 tilde.op 2 k \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \) f_(k + 1) \( x_(1 tilde.op k + 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \)\
  & #h(0em) #h(0em) #h(0em) #h(0em) + tilde(g)_k \( z^(\( 0 tilde.op 2 k \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \) g ""_(k + 1) \( x_(1 tilde.op k + 1)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) \, $)
 
-其中 $x_i \, #h(0em) i = 2 \, 3 \, dots.h \, k \,$ 及其导数由 (B.187) 给出或确定。取
+其中 $x_i \, #h(0em) i = 2 \, 3 \, dots.h \, k $ 及其导数由 (B.187) 给出或确定。取
 
 #eqn("B.189", $ &  & h_(k + 1) \( z^(\( 0 tilde.op 2 k + 1 \)) \, zeta^(\( 0 tilde.op 2 k \)) \, t \)\
 = &  & dot(tilde(f))_k \( z^(\( 0 tilde.op 2 k \)) \, zeta^(\( 0 tilde.op 2 k - 1 \)) \, t \) + dot(tilde(g))_k \( z^(\( 0 tilde.op 2 k \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \) dot(x)_(k + 1)\
@@ -1404,8 +1317,7 @@ tilde(g)_k \( z^(\( 0 tilde.op 2 k \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \
 
 首先，让我们考虑 $n = 2$ 的情形。在这种情况下，系统 (8.69) 为
 
-#eqn("B.192", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \)\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, u \, zeta \, t \) . $)
+#eqn("B.192", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \), x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, u \, zeta \, t \) .) $)
 
 基于假设 8.5，我们可以从 (B.192) 中的第一个方程解出 $x_2$，得到
 
@@ -1413,13 +1325,11 @@ x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.
 
 因此，可以得到以下状态变换：
 
-#eqn("B.194", $ {x_1 = z\
-x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \, $)
+#eqn("B.194", $ cases(x_1 = z, x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \)) $)
 
 进一步得到
 
-#eqn("B.195", $ {x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1\
-x_2^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, quad i = 1 \, 2 \, dots.h \, m_2 - 1 \, $)
+#eqn("B.195", $ cases(x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1, x_2^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, quad i = 1 \, 2 \, dots.h \, m_2 - 1) $)
 
 对 (B.192) 中第一个方程求一阶导数，得到
 
@@ -1464,21 +1374,17 @@ l ""_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, u \, t \) = & #h(0em) frac(par
 
 进一步，鉴于
 
-#eq0($ {h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \)\
-l ""_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) = g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) \, $)
+#eq0( $ cases(h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \), l ""_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) = g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \)) $)
 
 上述 (B.198) 在 $n = 2$ 的情形下即为 (8.78)。
 
 为清晰起见，让我们也考虑 $n = 3$ 的情形。类似地，在这种情况下，系统 (8.69) 是
 
-#eqn("B.201", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \)\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3 \, zeta \, t \)\
-x_3^(\( m_3 \)) = f_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, zeta \, t \) + g ""_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, u \, zeta \, t \) . $)
+#eqn("B.201", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \), x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3 \, zeta \, t \), x_3^(\( m_3 \)) = f_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, zeta \, t \) + g ""_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, u \, zeta \, t \) .) $)
 
 在方程 (B.198) 中将 $u$ 替换为变量 $x_3$，由此可得
 
-#eqn("B.202", $ {z^((p_2)) = h_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, t \) + l ""_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, x_3 \, zeta \, t \)\
-x_3^(\( m_3 \)) = f_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, zeta \, t \) + g ""_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, u \, zeta \, t \) . $)
+#eqn("B.202", $ cases(z^((p_2)) = h_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, t \) + l ""_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, x_3 \, zeta \, t \), x_3^(\( m_3 \)) = f_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, zeta \, t \) + g ""_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, u \, zeta \, t \) .) $)
 
 由 (B.202) 中的第一个方程，我们可以解出 $x_3$ 为
 
@@ -1486,15 +1392,11 @@ x_3^(\( m_3 \)) = f_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.
 
 因此，可以得到如下变换：
 
-#eqn("B.204", $ {x_1 = z\
-x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \)\
-x_3 = l_2^(- 1) \( z^(\( 0 tilde.op p_2 - 1 \)) \, y_2 \, zeta \, t \) \, y_2 = z^(\( p_2 \)) - h_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, t \) \, $)
+#eqn("B.204", $ cases(x_1 = z, x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \), x_3 = l_2^(- 1) \( z^(\( 0 tilde.op p_2 - 1 \)) \, y_2 \, zeta \, t \) \, y_2 = z^(\( p_2 \)) - h_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, t \)) $)
 
 这进一步给出
 
-#eqn("B.205", $ {x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1\
-x_2^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, quad i = 1 \, 2 \, dots.h \, m_2 - 1\
-x_3^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_2^(- 1) \( z^(\( 0 tilde.op p_2 - 1 \)) \, y_2 \, zeta \, t \) \, quad i = 1 \, 2 \, dots.h \, m_3 - 1 \, $)
+#eqn("B.205", $ cases(x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1, x_2^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, quad i = 1 \, 2 \, dots.h \, m_2 - 1, x_3^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_2^(- 1) \( z^(\( 0 tilde.op p_2 - 1 \)) \, y_2 \, zeta \, t \) \, quad i = 1 \, 2 \, dots.h \, m_3 - 1) $)
 
 对 (B.202) 中的第一个方程取一阶导数，得到
 
@@ -1534,17 +1436,11 @@ x_3^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_2^(- 1) \( z^(\( 0 tilde.op
 
 现在假设当 $n = k$ 时定理成立。为方便起见，我们仍将 $u$ 记为 $x_(k + 1)$，此时系统为
 
-#eqn("B.210", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \)\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3 \, zeta \, t \)\
-#h(2em) #h(0em) #h(0em) dots.v\
-x_k^(\( m_k \)) = f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) + g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) \, $)
+#eqn("B.210", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \), x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3 \, zeta \, t \), #h(2em) #h(0em) #h(0em) dots.v, x_k^(\( m_k \)) = f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) + g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \)) $)
 
 该式在如下变换下：
 
-#eqn("B.211", $ {x_1 = z\
-x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \)\
-x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op p_i - 1 \)) \, y_i \, zeta \, t \) \, y_i = z^(\( p_i \)) - h_i \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \,\
-quad quad quad i = 2 \, 3 \, dots.h \, k - 1 \, $)
+#eqn("B.211", $ cases(x_1 = z, x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \), x_(i + 1) = l_i^(- 1) \( z^(\( 0 tilde.op p_i - 1 \)) \, y_i \, zeta \, t \) \, y_i = z^(\( p_i \)) - h_i \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \), quad quad quad i = 2 \, 3 \, dots.h \, k - 1) $)
 
 可表示为如下全驱系统：
 
@@ -1573,9 +1469,7 @@ quad quad quad i = 2 \, 3 \, dots.h \, k - 1 \, $)
 
 当 $n = k + 1$ 时，系统的前 $k$ 个公式正是系统 (B.212)。因此，由假设可知，该系统等价于
 
-#eqn("B.213", $ {z^(\( p_k \)) = h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) + l ""_k \( z^(\( 0 tilde.op p_k - 1 \)) \, x_(k + 1) \, zeta \, t \)\
-x_(k + 1)^(\( m_(k + 1) \)) = f_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k + 1) \, zeta \, t \)\
-quad quad quad quad + g ""_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k + 1) \, u \, zeta \, t \) . $)
+#eqn("B.213", $ cases(z^(\( p_k \)) = h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) + l ""_k \( z^(\( 0 tilde.op p_k - 1 \)) \, x_(k + 1) \, zeta \, t \), x_(k + 1)^(\( m_(k + 1) \)) = f_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k + 1) \, zeta \, t \), quad quad quad quad + g ""_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k + 1) \, u \, zeta \, t \) .) $)
 
 由 (B.213) 中的第一个方程，我们可以得到
 
@@ -1583,15 +1477,11 @@ quad quad quad quad + g ""_(k + 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_
 
 将上述方程与 (B.211) 结合，得到如下变换：
 
-#eqn("B.215", $ {x_1 = z\
-x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \)\
-x_(j + 1) = l_j^(- 1) \( z^(\( 0 tilde.op p_j - 1 \)) \, y_j \, zeta \, t \) \, y_j = z^(\( p_j \)) - h_j \( z^(\( 0 tilde.op p_j - 1 \)) \, zeta \, t \) \,\
-quad quad quad j = 2 \, 3 \, dots.h \, k \, $)
+#eqn("B.215", $ cases(x_1 = z, x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \), x_(j + 1) = l_j^(- 1) \( z^(\( 0 tilde.op p_j - 1 \)) \, y_j \, zeta \, t \) \, y_j = z^(\( p_j \)) - h_j \( z^(\( 0 tilde.op p_j - 1 \)) \, zeta \, t \), quad quad quad j = 2 \, 3 \, dots.h \, k) $)
 
 这进一步给出
 
-#eqn("B.216", $ {x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1\
-x_(j + 1)^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_j^(- 1) \( z^(\( 0 tilde.op p_j - 1 \)) \, zeta \, t \) \, quad i = 1 \, 2 \, dots.h \, m_(j + 1) - 1 \, #h(0em) j = 1 \, 2 \, dots.h \, k . $)
+#eqn("B.216", $ cases(x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1, x_(j + 1)^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_j^(- 1) \( z^(\( 0 tilde.op p_j - 1 \)) \, zeta \, t \) \, quad i = 1 \, 2 \, dots.h \, m_(j + 1) - 1 \, #h(0em) j = 1 \, 2 \, dots.h \, k .) $)
 
 对 ( B.213) 中第一个方程的两边取一阶导数，得到
 

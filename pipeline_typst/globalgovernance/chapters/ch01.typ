@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "../figures/figures.typ": *
 
-#chapter-head-cn("1", "安全领域的治理转变：军事与安保服务及小武器比较", "Governance Shifts in Security: Military and Security Services and Small Arms Compared", "黛博拉·阿万特（Deborah Avant）")
+#chapter-head-cn("1", [安全领域的治理转变：军事与安保服务及#std.box[小武器比较]], "Governance Shifts in Security: Military and Security Services and Small Arms Compared", "黛博拉·阿万特（Deborah Avant）")
 #counter(footnote).update(0)
 
 学者们通常怀疑复杂治理是否与安全问题相关，但在军事与安保服务领域初生的规制中，复杂治理却十分明显。一系列多利益相关方倡议将国家和国际层级、市场与网络的行动连接起来。这一复杂治理体系已经取代了一个在很大程度上以国家和国际法控制雇佣兵为中心的层级体系。然而，在小武器治理中，复杂治理只是配角。在这里，国家层级之间的协调较少，立场截然相反的网络争夺它们的注意力，而市场基本缺席（尽管来自武器交易的商业资金流经国家层级和网络，但市场模式并未出现在治理过程中）。与这些制度配置相伴，广义上被定义为相关行为体之间协调的全球治理，在军事与安保服务领域有所进展，在小武器领域却倒退了。下文将比较这两个问题领域中治理模式的演变，说明结构与能动性的相互作用如何带来变化（或不带来变化），以及围绕这两个问题的治理如何有多有少。在此过程中，我主张：尽管复杂治理的“足够好”在某些人眼中也许还不够好，但它很可能已经是我们所能期望的最佳结果，而且比仅依赖自上而下、命令式和强制措施的治理形式更有可能解决问题。

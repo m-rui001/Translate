@@ -73,7 +73,7 @@ $ \( M^(mu nu) \)^i zws_j = upright(i) thin (x^mu thin frac(partial, partial x_n
 矩阵，满足 (1.8) 的对易关系。
 
 现在我们希望对洛伦兹群的可能表示进行分类。为此，我们暂时 放弃协变记号，
-定义转动生成子和 boosts 生成子
+定义转动生成子和助推（boost）生成子
 $ J_i := 1 / 2 thin epsilon.alt_(i j k) thin M_(j k) thin \, #h(2em) K_i := M_(0 i) thin \, $
 其中 $i \, j \, k = 1 \, 2 \, 3$ 只取遍空间指标。$J_i$ 满足
 $s u \( 2 \)$
@@ -129,7 +129,7 @@ $ \( S_(upright(L))^(mu nu) \)_alpha zws^beta = upright(i) / 4 thin \( sigma^mu 
 $\( macron(sigma)^mu \)^(dot(alpha) alpha) = \( upright(bold(1)) \, - arrow(sigma) \)$，且
 $\( sigma^mu \)_(alpha dot(alpha)) = epsilon.alt_(alpha beta) thin epsilon.alt_(dot(alpha) dot(beta)) thin \( macron(sigma)^mu \)^(dot(beta) beta) = \( upright(bold(1)) \, arrow(sigma) \)$；这里
 $arrow(sigma)$ 是泡利矩阵的集合，$epsilon.alt_(alpha beta)$
-是列维--奇维塔张量。#footnote[我们的约定汇总在附录~附录 A 中。]
+是列维--奇维塔张量。#footnote[我们的约定汇总在附录 A 中。]
 一个有质量外尔旋量场的自由拉格朗日量为
 
 $ cal(L)_(upright(W)) = upright(i) tilde(chi)_(dot(alpha)) thin \( macron(sigma)^mu \)^(dot(alpha) alpha) thin partial_mu chi_alpha - 1 / 2 thin m thin chi^alpha thin chi_alpha - 1 / 2 thin m^(*) thin tilde(chi)_(dot(alpha)) thin tilde(chi)^(dot(alpha)) thin \, $
@@ -237,8 +237,7 @@ $ psi arrow.r upright(e)^(upright(i) thin e thin alpha \( x \)) thin psi thin \,
 被协变导数 $D_mu = partial_mu - upright(i) e A_mu$ 所替代。
 
 #gray-box[
-#strong[量子电动力学。] 在狄拉克拉格朗日量中引入协变导数，我们便 leading
-到考虑如下理论
+#strong[量子电动力学。] 在狄拉克拉格朗日量中引入协变导数，我们便自然考虑如下理论
 $ cal(L)_(upright(Q E D)) = upright(i) thin macron(psi) thin gamma^mu thin D_mu psi - m thin macron(psi) psi - 1 / 4 thin F_(mu nu) thin F^(mu nu) thin \, $
 其中我们还加上了场强张量项 $1 / 4 F_(mu nu) F^(mu nu)$，
 它来自麦克斯韦的电磁理论。该项生成规范场 $A_mu$ 的动能项。回忆
@@ -271,7 +270,7 @@ $ psi_i \( x \) arrow.r U_i zws^j thin psi_j \( x \) thin \, $
 下再次保持不变，其中 $N_c times N_c$ 矩阵 $U_i zws^j$ 满足
 $U^dagger thin U = U thin U^dagger = upright(bold(1))$。 这些矩阵
 $U_i zws^j$ 张成幺正变换的李群 $upright("U") \( N_c \)$。 我们进一步
-specialize 到特殊幺正变换 $upright("SU") \( N_c \)$ 的情形，为此附加条件
+特化到特殊幺正变换 $upright("SU") \( N_c \)$ 的情形，为此附加条件
 $upright("det") \( U \) = 1$。
 
 我们将聚焦于由 $upright("SU") \( N_c \)$
@@ -329,7 +328,7 @@ $ upright(T r) \( T^a thin T^b \) = delta^(a b) thin . $
 $ f^(a b c) = - upright(i) / sqrt(2) thin upright(T r) \( thin T^a thin \[ T^b \, T^c \] thin \) thin \, $
 
 这使得结构常数在全部指标下是完全反对称的。#footnote[$upright("SU") \( N_c \)$
-生成元的 具体表达式可在附录~附录 A中找到。] 生成元的雅可比恒等式
+生成元的 具体表达式可在附录 A 中找到。] 生成元的雅可比恒等式
 
 $ #scale(x: 120%, y: 120%)[\[] T^a \, \[ T^b \, T^c \] #scale(x: 120%, y: 120%)[\]] + #scale(x: 120%, y: 120%)[\[] T^b \, \[ T^c \, T^a \] #scale(x: 120%, y: 120%)[\]] + #scale(x: 120%, y: 120%)[\[] T^c \, \[ T^a \, T^b \] #scale(x: 120%, y: 120%)[\]] = 0 $
 随后直接转化为如下关系
@@ -394,7 +393,7 @@ $cal(L)_(upright(Y M)) = - 1 / 4 thin F_(mu nu)^c thin F^(c thin mu nu)$。
 $upright("SU") \( 3 \)$ 之上。场的内容包括 8 个称为胶子的规范场
 $A_mu^a \( x \)$ $\( a = 1 \, dots.h \, 8 \)$， 以及 6 种味道的夸克场
 $psi_(I \, i)$（$i = 1 \, 2 \, 3$，$I = 1 \, dots.h \, 6$），
-见~fig.1.2。 QCD 的拉格朗日量为
+见图~1.2。 QCD 的拉格朗日量为
 $ cal(L)_(upright(Q C D)) = upright(i) thin macron(psi)_I^i thin thin cancel(D)_i zws^j psi_(I thin j) - m_I thin macron(psi)_I^i psi_(I thin i) - 1 / 4 thin F_(mu nu)^c thin F^(c thin mu nu) thin \, $
 其中质量 $m_I$ 的范围从夸克的 2 MeV 一直延伸到顶夸克的 172 GeV。
 ]
@@ -590,7 +589,7 @@ $h_(mu nu)$ 的四个分量进行规范固定。一个常用且方便的选择�
 规范（调和规范）：
 
 $ G_mu = partial^nu h_(mu nu) - 1 / 2 partial_mu h = 0 thin \, $
-that we shall also employ. 注意，这是调和坐标条件
+我们将采用这一选择。注意，这是调和坐标条件
 $g^(mu nu) Gamma^rho zws_(mu nu) = 0$（在广义相对论中经常被采用）的线性化（关于
 $kappa$）版本。要加到拉格朗日量中的规范固定项具有如下形式#footnote[与
 (1.62) 附近的规范理论讨论相类比，这里选取合适的规范固定参数
@@ -740,7 +739,7 @@ $macron(u) = u^dagger gamma^0$ 于是取如下形式
 
 $ macron(u)_(+) \( p \) = macron(v)_(-) \( p \) & = mat(delim: "(", lambda_alpha^(*), 0) thin mat(delim: "(", 0, upright(bold(1)); upright(bold(1)), 0) = mat(delim: "(", 0, tilde(lambda)_(dot(alpha))) := \[ tilde(lambda) \| thin \,\ macron(u)_(-) \( p \) = macron(v)_(+) \( p \) & = mat(delim: "(", 0, tilde(lambda)^(dot(alpha) thin *)) thin mat(delim: "(", 0, upright(bold(1)); upright(bold(1)), 0) = mat(delim: "(", lambda^alpha, 0) := chevron.l lambda \| thin . $
 
-在上面我们引入了一种巧妙的 bra-ket 记号，此后我们将频繁使用它。
+上面我们引入了一种巧妙的左矢--右矢记号，此后我们将频繁使用它。
 借助这种方式，我们可以把 (1.104) 改写为无指标的形式
 
 $ cancel(p) = \| lambda chevron.r \[ tilde(lambda) \| + \| tilde(lambda) \] chevron.l lambda \| thin \, $
@@ -964,7 +963,7 @@ $tilde(mu)_i$。振幅不依赖于这一选择，并且可以证明在移动
 $mu arrow.r mu + delta mu$ 下，引力子极化按如下方式变换
 
 $ epsilon.alt_(mu nu) arrow.r epsilon.alt'_(mu nu) = epsilon.alt_(mu nu) + 2 p_(\( mu) xi_(nu \)) thin \, $
-由与 (附录 A) 中相同的论证可知。这一改变当然不会改变振幅。
+由与上述相同的论证可知。这一改变当然不会改变振幅。
 
 == 胶子振幅的色分解
 现在让我们专注于非阿贝尔规范场论以及颜色的处理。将要发展的工具将使我们能够将颜色自由度与运动学自由度分离开来。有两种这样的形式体系可以用于高效的颜色管理，我们将对它们进行讨论：基于迹的形式体系和基于结构常数的形式体系。集中于耦合了物质的
@@ -1132,7 +1131,7 @@ $ #inlineimg("/figures/inline/ch1_intro_25.pdf") = - frac(upright(i), k^2 + upri
 $f^(a b c)$ 代入迹表达式 (1.132)，并连同恒等式 (1.133)
 一起，就能把所有内容约化为一串生成子。随后只提取 $T^a$
 的一种排列，就得到了色序顶点：
-#equnnum[$ L A T E X > > > #inlineimg("/figures/inline/ch1_intro_27.pdf") = upright(i) g / sqrt(2) #scale(x: 180%, y: 180%)[\[] \( p_1 - p_2 \)^(mu_3) eta^(mu_1 mu_2) + \( p_2 - p_3 \)^(mu_1) eta^(mu_2 mu_3) + \( p_3 - p_1 \)^(mu_2) eta^(mu_3 mu_1) #scale(x: 180%, y: 180%)[\]] $]
+#equnnum[$ #inlineimg("/figures/inline/ch1_intro_27.pdf") = upright(i) g / sqrt(2) #scale(x: 180%, y: 180%)[\[] \( p_1 - p_2 \)^(mu_3) eta^(mu_1 mu_2) + \( p_2 - p_3 \)^(mu_1) eta^(mu_2 mu_3) + \( p_3 - p_1 \)^(mu_2) eta^(mu_3 mu_1) #scale(x: 180%, y: 180%)[\]] $]
 $ #inlineimg("/figures/inline/ch1_intro_28.pdf") = upright(i) / 2 g^2 #scale(x: 180%, y: 180%)[\[] 2 eta_(mu_1 mu_3) eta_(mu_2 mu_4) - eta_(mu_1 mu_2) eta_(mu_3 mu_4) - eta_(mu_2 mu_3) eta_(mu_4 mu_1) #scale(x: 180%, y: 180%)[\]] $
 #equnnum[$ #inlineimg("/figures/inline/ch1_intro_29.pdf") = upright(i) g / sqrt(2) thin gamma^mu $]
 ]
@@ -1146,7 +1145,7 @@ $ #inlineimg("/figures/inline/ch1_intro_31.pdf") = upright(i) g / sqrt(2) thin \
 #exer-box("1.8")[
 #strong[色序的费曼规则]
 
-试由 (1.66) 的费曼规则推导式~附录 A 中色序四胶子顶点的形式。 解答参见 第~5
+试由 (1.66) 的费曼规则推导式 (1.150) 中色序四胶子顶点的形式。 解答参见 第~5
 章。
 ]
 #important-box([色序振幅的一般性质。])[
@@ -1317,7 +1316,7 @@ $ A_3^(upright("tree")) \( 1^(+) \, 2^(+) \, 3^(-) \) = - upright(i) g frac(\[ 1
 二者通过宇称变换相联系，宇称变换翻转螺旋度权重并交换
 $chevron.l i j chevron.r arrow.l.r \[ j i \]$。
 作为旋量演算的一个有益练习，我们现在从色序的费曼规则出发来推导这些振幅。
-利用 (附录 A) 中的三胶子顶点，我们得到
+利用 (1.150) 中的三胶子顶点，我们得到
 #equnnum[$ #h(-1em) A_3^(upright("tree")) \( 1^(-) \, 2^(-) \, 3^(+) \) #h(-1em) = #h(-1em) upright(i) g / sqrt(2) #scale(x: 180%, y: 180%)[\[] \( p_1 - p_2 \) #h(-1em) dot.op #h(-1em) epsilon.alt_(+ \, 3) thin epsilon.alt_(- \, 1) #h(-1em) dot.op #h(-1em) epsilon.alt_(- \, 2) $]
 $ + \( p_2 - p_3 \) #h(-1em) dot.op #h(-1em) epsilon.alt_(- \, 1) thin epsilon.alt_(- \, 2) #h(-1em) dot.op #h(-1em) epsilon.alt_(+ \, 3) + \( p_3 - p_1 \) #h(-1em) dot.op #h(-1em) epsilon.alt_(- \, 2) thin epsilon.alt_(+ \, 3) #h(-1em) dot.op #h(-1em) epsilon.alt_(- \, 1) #scale(x: 180%, y: 180%)[\]] \, $
 其中极化矢量的缩并由 (1.159) 给出。为三个胶子选取相同的参考动量旋量
@@ -1363,7 +1362,7 @@ $A \( 1^(-) \, 2^(-) \, 3^(+) \) #h(-1em) tilde.op #h(-1em) chevron.l 1 thin 2 c
 #example-box([示例：四胶子树级振幅])[
 我们现在计算最简单的非平凡树级色序胶子振幅，即具有分裂螺旋度分布的四胶子MHV振幅
 $A_4^(upright("tree")) \( 1^(-) \, 2^(-) \, 3^(+) \, 4^(+) \)$。
-利用(附录 A)中的色序费曼规则，我们看到图~1.6中的三个图贡献于振幅。
+利用 (1.150) 中的色序费曼规则，我们看到图~1.6 中的三个图贡献于振幅。
 
 #fig-box("1.6", "/figures/fig_ch1_intro_06.pdf", [贡献于四胶子分裂手征 MHV 振幅的三个颜色有序图。])
 
@@ -1375,9 +1374,6 @@ $ epsilon.alt_(- \, 1) dot.op epsilon.alt_(- \, 2) = epsilon.alt_(+ \, 3) dot.op
 全部为零，而唯一非零的收缩是
 $ epsilon.alt_(- \, 2) dot.op epsilon.alt_(+ \, 3) = - frac(chevron.l mu_3 thin lambda_2 chevron.r thin \[ mu_2 thin lambda_3 \], chevron.l lambda_3 thin mu_3 chevron.r thin \[ lambda_2 thin mu_2 \]) = - frac(chevron.l 12 chevron.r thin \[ 34 \], chevron.l 13 chevron.r thin \[ 24 \]) thin . $
 当然，必须对所有图使用相同的参考动量选择。
-该片段已经是完整的简体中文翻译，所有数学公式、LaTeX 命令、label/ref/cite
-均保持不变，正文（标题、说明文字）也已全部为中文。无需进一步翻译。原文即为目标输出：
-
 #block[
 图 I：
 
@@ -1449,8 +1445,8 @@ $ A_n^(upright("tree")) \( dots.h i^(+) dots.h j^(+) dots.h \) = \( - 1 \)^n upr
 $r_3^(alpha dot(alpha)) = mu_3^alpha thin tilde(mu)_3^(dot(alpha))$，
 证明第一个非平凡的 $macron(q) q g g$ 散射振幅为
 $ A_(macron(q) q g g)^(upright("tree")) \( 1_(macron(q))^(-) \, 2_q^(+) \, 3^(-) \, 4^(+) \) = - upright(i) g^2 frac(chevron.l 13 chevron.r^3 thin chevron.l 23 chevron.r, chevron.l 12 chevron.r thin chevron.l 23 chevron.r thin chevron.l 34 chevron.r thin chevron.l 41 chevron.r) thin . $
-并请确信该振幅的结果具有正确的螺旋度配置，如我们在纯胶子情形 (附录 A)
-中所做的那样。 解答见 第~5~章。
+并请确信该振幅的结果具有正确的螺旋度配置，如我们在纯胶子情形中
+所做的那样。 解答见 第~5~章。
 ]
 === 引力子树级振幅的消失
 <引力子树级振幅的消失>

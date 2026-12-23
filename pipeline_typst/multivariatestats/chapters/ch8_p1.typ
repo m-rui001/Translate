@@ -166,7 +166,9 @@
 对 $U_2 > O$，$Re (alpha_j) > (p - 1)/2$（$j = 1, 2$），且在别处为零。注意此分布不含尺度参数矩阵 $B$。用特征值表示 $U_2$ 并利用 (8.2.4)，可得如下结果：
 
 #thm("8.2.2")[设 $lambda_1 > lambda_2 > dots.c > lambda_p > 0$ 为行列式方程 (8.2.5) 的不同根，或等价地，各 $lambda_j$ 为 $U_2 = W_2^(-1/2) W_1 W_2^(-1/2)$（如 (8.2.5) 所定义）的特征值。则在整个正交群 $O_p$ 上积分后，$lambda_1, dots, lambda_p$ 的联合密度（记作 $g_1 (D)$，$D = "diag"(lambda_1, dots, lambda_p)$）为
-#eqn("8.2.7", $ g_1 (D) = (Gamma_p (alpha_1 + alpha_2))/(Gamma_p (alpha_1) Gamma_p (alpha_2)) { product_(j=1)^p lambda_j^(alpha_1 - (p + 1)/2) } { product_(j=1)^p (1 + lambda_j)^(-(alpha_1 + alpha_2)) } times pi^(p^2/2)/(Gamma_p (p/2)) { product_(i < j) (lambda_i - lambda_j) } d D, quad d D = d lambda_1 ∧ dots.c ∧ d lambda_p. $)]
+#eqn("8.2.7", $ g_1 (D) &= (Gamma_p (alpha_1 + alpha_2))/(Gamma_p (alpha_1) Gamma_p (alpha_2)) { product_(j=1)^p lambda_j^(alpha_1 - (p + 1)/2) } { product_(j=1)^p (1 + lambda_j)^(-(alpha_1 + alpha_2)) } times pi^(p^2/2)/(Gamma_p (p/2)) { product_(i < j) (lambda_i - lambda_j) } d D, \
+    &quad d D \
+    &= d lambda_1 ∧ dots.c ∧ d lambda_p. $)]
 
 #proof[对 (8.2.6) 给出的 $U_2$ 密度应用变换 $U_2 = P D P'$，$P P' = I$，$P' P = I$，其中 $P$ 为唯一正交矩阵，由定理 8.2.1，把正交矩阵 $P$ 对应的微分元素积分后有
 #ceq($ d U_2 = pi^(p^2/2)/(Gamma_p (p/2)) { product_(i < j) (lambda_i - lambda_j) } d D. $)

@@ -632,19 +632,13 @@ Simonoff (1996) 是对核平滑及相关方法的一本很好的实用入门书�
 
 == 习题
 
-#deq(none)[$-$]
+4.1 假设我们使用一个覆盖区域 $(-h/2, h/2)$ 的均匀（“箱式”）核。证明
 
-4.1 假设我们使用一个覆盖区域 ($h/2,h/2"".$ 的均匀（“箱式”）核。证明
+#deq("4.34")[$bb(E)[hat(mu)(0)] = bb(E)[mu(X) | X ∈ (-h/2, h/2)] = mu(0) + mu'(0) bb(E)[X | X ∈ (-h/2, h/2)] + (mu''(0))/2 bb(E)[X^2 | X ∈ (-h/2, h/2)] + o(h^2).$]
 
-#deq("4.34")[$"that" \ bb(E) bb(E)[{ frac(h, 2) frac(h, 2) }] \ [hat(mu)(0)] =mu(X)X ∈-, \_'bb(E)[{ frac(h, 2) frac(h, 2) }] \ =mu(0) +mu(0)X X ∈-, \ frac(mu^('')(0), 2) bb(E)[""_2{ frac(h, 2) frac(h, 2) }]_2 \ +X X ∈-,+o(h) \_("Showthat")bb(E)[""_("XXin")(""_(-) frac(h, 2) , frac(h, 2) )]_(=O(f'(0)h 2),"andthat")bb(E)[""_(X 2"Xin")(""_(-) frac(h, 2) , frac(h, 2) )]_(=O(h 2).) \ "Conclude" "that" "the" "over"-"all" "bias" i s O(h^2).$]
+证明 $bb(E)[X | X ∈ (-h/2, h/2)] = 0$，且 $bb(E)[X^2 | X ∈ (-h/2, h/2)] = h^2 \/ 12$。由此得出总偏差为 $O(h^2)$。
 
-4.2 利用式 4.21、4.17 和 4.16 证明，当
+4.2 利用式 4.21、4.17 和 4.16 证明，当带宽由交叉验证选取时，其收敛速度也是 $O(n^(-4/5))$。
 
-#deq(none)[$"the" "bandwidth" i s "selected" b y "cross"-"validation",i s "also" O(n^(-4/5)). \ -$]
-
-4.3 生成 1000 个数据点，其中 $X$ 在 −4 到 4 之间均匀分布，且 $Y$ =
-
-#deq(none)[$e^(7x)/(1 +e^(7x)) +epsilon,"with" epsilon "Gaussian" "and" "with" "variance" 0.01. "Use" "non"-"parametric" "regression" \ t o "estimate" mu(x),"and" "then" "use" E q.4.31 t o "find" "the" "average" "predictive" "comparison". "Now" \ r e-"run" "the" hat("simulation")"with" X "uniform" o n "the" ∩"val"[0, 0.5]"and" r e-"calculate" "the" "average"$]
-
-预测比较。发生了什么？
+4.3 生成 1000 个数据点，其中 $X$ 在 $-4$ 到 $4$ 之间均匀分布，且 $Y = e^(7x) / (1 + e^(7x)) + epsilon$，其中 $epsilon$ 为高斯噪声，方差为 0.01。使用非参数回归估计 $mu(x)$，然后用式 4.31 求出平均预测比较。现在把模拟中的 $X$ 改为在区间 $[0, 0.5]$ 上均匀分布，重新计算平均预测比较。发生了什么？
 

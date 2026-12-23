@@ -159,12 +159,12 @@ party 包的 `ctree()` 函数允许拟合条件决策树。回归树或分类树
 RF 是自助聚合的交互,它构建大量树的集合然后平均结果。每棵树使用适合每种响应变量类型(连续、二分类、分类和计数)的分裂准则(损失函数)构建。对于训练数据(Breiman 2001),RF 取 B 个自助样本,并随机选择自变量子集作为分裂树节点的候选预测变量。每棵决策树将在自助(重采样)数据中最小化平均损失函数,并使用以下算法构建:
 
 #listblock(
-  [•], [对于 b = 1, …, B 个自助样本 {y\_b, X\_b}],
+  [•], [对于 $b = 1, dots, B$ 个自助样本 ${y_b, X_b}$],
 )
 
-步骤 1。从训练数据集中抽取大小为 N\_train 的自助样本。
+步骤 1。从训练数据集中抽取大小为 $N_"train"$ 的自助样本。
 
-步骤 2。使用自助数据,按特定分裂准则(适合每种响应变量),通过递归重复以下步骤对树的每个终端节点生长随机森林树 T\_b,直到达到最小节点大小(终端节点的最小大小)。
+步骤 2。使用自助数据,按特定分裂准则(适合每种响应变量),通过递归重复以下步骤对树的每个终端节点生长随机森林树 $T_b$, 直到达到最小节点大小(终端节点的最小大小)。
 
 #listblock(
   [(a)], [(a) 从 p 个自变量(IV)中随机抽取 mtry 个;mtry 是用户指定的参数,应小于或等于 p(IV 总数)。],
@@ -174,14 +174,14 @@ RF 是自助聚合的交互,它构建大量树的集合然后平均结果。每�
 
 步骤 3。获得树集合 ${T_b}_1^B$。
 
-当响应变量为连续时,输入为 x\_i 的测试集个体($hat(y)_i$)的预测值计算为 $hat(y)_i = 1/B sum_(b = 1)^B T_b(bold(x)_i)$;当响应变量为二分类或分类时,预测值计算为 $hat(y)_(i c) = "majority vote" {hat(C)_b(bold(x)_i)}_1^B$,其中 $hat(C)_b(bold(x)_i)$ 是第 b 个 RF 树的类别预测。关于 RF 理论的细节,读者可参考 Breiman(2001)和 Waldmann(2016)。如上所述,分裂函数的选择非常重要,因为需要对每种响应变量类型使用不同分裂规则。
+当响应变量为连续时,输入为 $x_i$ 的测试集个体($hat(y)_i$)的预测值计算为 $hat(y)_i = 1/B sum_(b = 1)^B T_b(bold(x)_i)$;当响应变量为二分类或分类时,预测值计算为 $hat(y)_(i c) = "majority vote" {hat(C)_b(bold(x)_i)}_1^B$,其中 $hat(C)_b(bold(x)_i)$ 是第 $b$ 个 RF 树的类别预测。关于 RF 理论的细节,读者可参考 Breiman(2001)和 Waldmann(2016)。如上所述,分裂函数的选择非常重要,因为需要对每种响应变量类型使用不同分裂规则。
 
 此外,适当选择这些超参数可以显著改善模型预测性能,但最优值的选择取决于具体案例。下面给出这些调优参数对预测性能的重要性和影响,假设输入和响应变量对应同一时间点或个体。
 
 #listblock(
   [(a)], [(a) 森林中的树数量(ntree)。用于构建集成的决策树数量对预测性能有明确影响。树的数量越多,误差越小。但该趋势是渐近的:如果树的数量足够大,增加树数量不会显著提高预测准确率。此外,使用更多树需要更长计算时间。因此,树数量根据计算时间与预测性能之间的折中方案设定。每棵树使用约三分之二(63.2%)的观测构建树。其余观测称为袋外(OOB)。可以使用所有该观测为 OOB 的树预测第 i 个观测的响应。],
   [(b)], [(b) RF 中每次分裂随机考虑的自变量数量(mtry)。选择 mtry 参数值时必须考虑输入变量之间的相关性。输入变量高度相关时,最好使用较小值。一般而言,回归森林(连续输出)mtry = p/3,分类(二分类或分类输出)森林 $"mtry" = sqrt(p)$(p 为输入变量总数)。另一方面,如果有许多不相关输入变量,需要较大 mtry 值以获得更好预测。在任何问题中,都可能存在相对不重要(不相关)的自变量。与其余输入高度不相关的输入变量可能因其在分析中的独特作用而非常重要,或者如果与响应无关则在预测中完全不重要。],
-  [(c)], [(c) 节点大小。决策树通过递归划分训练集工作。决策树的每个节点 t 与训练集中的一组 n\_t 个观测相关:],
+  [(c)], [(c) 节点大小。决策树通过递归划分训练集工作。决策树的每个节点 $t$ 与训练集中的一组 $n_t$ 个观测相关:],
 )
 
 节点大小我们理解为最小节点大小;在图 15.5 中最小节点大小为 12。该参数本质上设定决策树的深度。每棵特定决策树的深度可以手动微调,或让算法自动选择。当决策树生长过深时,有过拟合风险。因此,该参数也需要调优。树的终端节点包含预测值,它们经树聚合(连续变量取平均,分类变量取多数票)以获得森林预测。这意味着在分类中每棵树为类别投票,多数票决定预测类别标签;而在连续响应变量中报告平均值作为预测性能。
@@ -194,19 +194,19 @@ RF 是自助聚合的交互,它构建大量树的集合然后平均结果。每�
 
 #eqn(none)[$ "SSE" = "SS" "E"_L 𝛺_L + "SS" "E"_R 𝛺_R \, $]
 
-其中 $"SS" "E"_L = sum_(i = 1)^L (y_i - overline(y_L))^2$ 表示左节点的平方误差和,L 表示包含左分区元素数量,$overline(y_L)$ 是左分区元素响应变量的均值,$Omega_L = n_L / n$ 是左节点观测比例。$"SS" "E"_R = sum_(i = 1)^R (y_i - overline(y_R))^2$ 表示右节点的平方误差和,R 是包含右分区元素数量,$overline(y_R)$ 是右分区元素响应变量的均值。$Omega_R = n_R / n$ 是右节点观测比例,n = n\_L + n\_R。当 Ω\_L = Ω\_R = 1 时,SSE 简化为未加权版本。
+其中 $"SS" "E"_L = sum_(i = 1)^L (y_i - overline(y_L))^2$ 表示左节点的平方误差和,L 表示包含左分区元素数量,$overline(y_L)$ 是左分区元素响应变量的均值,$Omega_L = n_L / n$ 是左节点观测比例。$"SS" "E"_R = sum_(i = 1)^R (y_i - overline(y_R))^2$ 表示右节点的平方误差和,R 是包含右分区元素数量,$overline(y_R)$ 是右分区元素响应变量的均值。$Omega_R = n_R / n$ 是右节点观测比例,$n = n_L + n_R$。当 $Omega_L = Omega_R = 1$ 时,SSE 简化为未加权版本。
 
 对于二分类和分类响应变量,有一些分裂准则选项。下面给出应最小化的加权 Gini 指数准则:
 
 #eqn(none)[$ "GI" = [sum_(i = 1)^C p_(L i) (1 - p_(L i))] 𝛺_L + [sum_(i = 1)^C p_(R i) (1 - p_(R i))] 𝛺_R \, $]
 
-其中 C 是响应变量中的类别数,$p_(L i) = n_(L i) / n_L$ 是类别 i 在左节点出现的概率,$Omega_L = n_L / n$ 是左节点观测比例,$p_(R i) = n_(R i) / n_R$ 是类别 i 在右节点出现的概率,$Omega_R = n_R / n$ 是右节点观测比例,n = n\_L + n\_R。使 Ω\_L = Ω\_R = 1 的 GI 简化为未加权 Gini 指数。
+其中 C 是响应变量中的类别数,$p_(L i) = n_(L i) / n_L$ 是类别 i 在左节点出现的概率,$Omega_L = n_L / n$ 是左节点观测比例,$p_(R i) = n_(R i) / n_R$ 是类别 i 在右节点出现的概率,$Omega_R = n_R / n$ 是右节点观测比例,$n = n_L + n_R$。使 $Omega_L = Omega_R = 1$ 的 GI 简化为未加权 Gini 指数。
 
 二分类和分类响应变量的另一种分裂准则是加权二元(或分类)交叉熵,定义为
 
 #eqn(none)[$ "CE" = - [sum_(i = 1)^C p_(L i) log (p_("Li"))] 𝛺_L - [sum_(i = 1)^C p_(R i) log (p_("Ri"))] 𝛺_R $]
 
-同样,通过使 Ω\_L = Ω\_R = 1,加权二元(或分类)交叉熵简化为未加权版本。大多数示例中,我们将使用用于生存、回归和分类的快速统一随机森林 randomForestSRC R 包。该包对 Breiman 随机森林(Breiman 2001)进行并行计算,适用于多种数据设置,包括回归、分类、右删失生存和竞争风险(Ishwaran and Kogalur 2008)。其他重要应用涵盖多变量分类/回归、分位数回归(见 quantreg)、无监督森林以及类别不平衡数据的新解决方案。然而,本章只使用 randomForestSRC 库说明二分类、分类和连续响应变量的单变量和多变量结局 RF 实施。RF 应用中可以调用不同分裂规则,还可以为每个预测变量计算变量重要性度量(VIM)。变量重要性有许多度量;回归树的一种常见方法是计算测试数据集中预测准确率的下降。对于每棵树,将数据的测试集部分通过树并记录预测误差(PE)。然后对每个预测变量随机置换并计算新的 PE。将两者之差对所有树取平均,并用差值的标准差归一化。预测准确率下降最大的变量最重要。这些 VIM 可显示在排名靠前变量的变量重要性图中。
+同样,通过使 $Omega_L = Omega_R = 1$,加权二元(或分类)交叉熵简化为未加权版本。大多数示例中,我们将使用用于生存、回归和分类的快速统一随机森林 randomForestSRC R 包。该包对 Breiman 随机森林(Breiman 2001)进行并行计算,适用于多种数据设置,包括回归、分类、右删失生存和竞争风险(Ishwaran and Kogalur 2008)。其他重要应用涵盖多变量分类/回归、分位数回归(见 quantreg)、无监督森林以及类别不平衡数据的新解决方案。然而,本章只使用 randomForestSRC 库说明二分类、分类和连续响应变量的单变量和多变量结局 RF 实施。RF 应用中可以调用不同分裂规则,还可以为每个预测变量计算变量重要性度量(VIM)。变量重要性有许多度量;回归树的一种常见方法是计算测试数据集中预测准确率的下降。对于每棵树,将数据的测试集部分通过树并记录预测误差(PE)。然后对每个预测变量随机置换并计算新的 PE。将两者之差对所有树取平均,并用差值的标准差归一化。预测准确率下降最大的变量最重要。这些 VIM 可显示在排名靠前变量的变量重要性图中。
 
 为在 randomForestSRC 包中实施 RF 模型,我们使用 `rfsrc()` 函数,下面展示其用法的主要元素:
 
@@ -271,7 +271,7 @@ Plot
 
 如上所述,使用 `rfsrc()` 时,连续响应变量的 RF 模型默认使用 mse 分裂规则拟合;然后使用 `model$importance` 提取矩阵 X 的每个自变量的变量重要性值;但只打印其中十个。当响应变量为分类变量时,VIM 值是概率;因此 VIM 输出是概率分布,即每个分类响应一个概率,每行(个体)之和为 1。因此,提取 VIM 应针对每个类别进行;例如 `model$importance[, 2]` 和 `model$importance[, C]` 分别提取响应变量类别 2 和 C 的 VIM。然后使用附录 1 中可用的 `plot_importance()`,只针对十个最重要的自变量生成图。对于上面给出的连续响应变量(GY)示例,该图见图 15.6。生成图 15.6 的完整代码见附录 2。
 
-#figx("figures/ch15_15_Fig6.png", "15.6", [数据集 Data\_Toy\_EYT.RData 中十个最重要预测变量的变量重要性度量(VIM)], width: 11.30cm)
+#figx("figures/ch15_15_Fig6.png", "15.6", [数据集 #raw("Data_Toy_EYT.RData") 中十个最重要预测变量的变量重要性度量(VIM)], width: 11.30cm)
 
 图 15.6 显示最重要的预测变量是环境的虚拟变量,而每个品系效应很小。然而,需要指出,该图中遗传效应和环境效应放在一起,但图 15.6 中所见并不罕见,因为在植物育种试验中环境主效应总是大于遗传效应。
 
@@ -319,13 +319,13 @@ table(columns: (0.95fr, 0.84fr, 1.05fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 
   table.header(
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[R2]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_R2]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[R2]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]]
   ),
   table.cell(align: left + horizon)[Bed5IR],
   table.cell(align: center + horizon)[0.0421],
@@ -402,9 +402,9 @@ table(columns: (0.95fr, 0.84fr, 0.95fr, 0.84fr, 1.05fr),
   table.header(
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PCCC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PCCC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PCCC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[Kappa]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_Kappa]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[Kappa]]]
   ),
   table.cell(align: left + horizon)[Bed5IR],
   table.cell(align: center + horizon)[0.7331],
@@ -439,9 +439,9 @@ table(columns: (0.95fr, 0.84fr, 0.95fr, 0.84fr, 1.05fr),
   table.header(
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PCCC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PCCC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PCCC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[Kappa]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_Kappa]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[Kappa]]]
   ),
   table.cell(align: left + horizon)[Bed5IR],
   table.cell(align: center + horizon)[0.7623],
@@ -470,7 +470,7 @@ table(columns: (0.95fr, 0.84fr, 0.95fr, 0.84fr, 1.05fr),
 
 前面介绍的流行 RF 模型最初是为连续、二分类和分类数据开发的。也有用于计数数据的 RF 模型(Chaudhuri et al. 1995; Loh 2002),可使用 party 包在 R 中实施(Therneau and Atkinson 2019)。然而,这些计数数据 RF 模型不适用于零过多的计数。为此,Lee and Jin(2006)提出了一种通过用零膨胀 Poisson 分布构建分裂准则来处理零过多计数的 RF 方法;但所提方法联合建模零过多部分和 Poisson 部分,这与使用两个模型的基本 hurdle 和零膨胀回归模型不同,从而允许两部分具有不同协变量效应。零过多由与计数值断开的过程产生,零过多可以独立建模。因此,零过多计数的经典回归模型使用逻辑模型预测零过多,并使用截断 Poisson 模型处理大于零的计数。
 
-因此,下面描述 Mathlouthi 等(2019)提出并由 Montesinos-López 等(2021)应用于基因组预测的两种零过多计数数据算法。第一种称为零改变 Poisson 随机森林(ZAP\_RF),另一种称为零改变 Poisson 自定义随机森林(ZAPC\_RF),两种算法\[零改变 Poisson(ZAP)回归模型\]都假设 Y = 0 的概率为 θ(0 ≤ θ \< 1),且在 Y \> 0 条件下 Y 服从参数 μ(μ \> 0)的零截断 Poisson 分布(Mathlouthi et al. 2019)。即它们基于 ZAP 随机变量:
+因此,下面描述 Mathlouthi 等(2019)提出并由 Montesinos-López 等(2021)应用于基因组预测的两种零过多计数数据算法。第一种称为零改变 Poisson 随机森林($"ZAP"_"RF"$),另一种称为零改变 Poisson 自定义随机森林($"ZAPC"_"RF"$),两种算法（零改变 Poisson（ZAP）回归模型）都假设 $Y = 0$ 的概率为 $theta$（$0 <= theta < 1$）,且在 $Y > 0$ 条件下 $Y$ 服从参数 $mu$（$mu > 0$）的零截断 Poisson 分布(Mathlouthi et al. 2019)。即它们基于 ZAP 随机变量:
 
 #eqn(none)[$ P (Y = y) = {theta #h(2em) y = 0\
  frac((1 - theta) exp (- mu) mu^y, (1 - exp (- mu)) y !) quad y > 0 $]
@@ -479,11 +479,11 @@ ZAP 的均值和方差为
 
 #eqn(none)[$ E \( Y \) = frac((1 - theta) exp (- mu), (1 - exp (- mu))) "and" med "Var" \( Y \) = (1 - theta) / (1 - exp (- mu)) (mu + mu^2) - ((1 - theta) / (1 - exp (- mu)) mu)^2 $]
 
-一般而言,零改变模型是两部分模型,第一部分是逻辑模型,第二部分是截断计数模型。然而,在 ZAP\_RF 和 ZAPC\_RF 下,不是像 ZAP 回归模型那样假设线性预测变量,而是假设协变量与响应之间通过 μ 和 θ 的联系由非参数联系函数给出(Mathlouthi et al. 2019),如:
+一般而言,零改变模型是两部分模型,第一部分是逻辑模型,第二部分是截断计数模型。然而,在 $"ZAP"_"RF"$ 和 $"ZAPC"_"RF"$ 下,不是像 ZAP 回归模型那样假设线性预测变量,而是假设协变量与响应之间通过 $mu$ 和 $theta$ 的联系由非参数联系函数给出(Mathlouthi et al. 2019),如:
 
 #eqn("15.1")[$ log (mu) = f_mu (bold(x)) med "and" med log (frac(theta, 1 - theta)) = f_theta (bold(x)) \, $]
 
-其中 f\_μ 和 f\_θ 是一般未知联系函数。可使用一般非参数灵活过程估计(15.1)中的 f\_μ 和 f\_θ。然而,这里我们分两步使用随机森林而不是参数模型:
+其中 $f_mu$ 和 $f_theta$ 是一般未知联系函数。可使用一般非参数灵活过程估计（15.1）中的 $f_mu$ 和 $f_theta$。然而,这里我们分两步使用随机森林而不是参数模型:
 
 步骤 1。零模型。对响应 I(Y = 0) 拟合二元 RF,即当 Y = 0 时二元变量取值 1,当 Y \> 0 时取值 0。该模型产生 $hat(theta)$ 的估计。
 
@@ -497,42 +497,46 @@ ZAP 的均值和方差为
 
 对于给定候选分裂,分别在两个子节点中计算(15.2)中给出的对数似然函数,最佳分裂是最大化以下值的分裂:
 
-#eqn(none)[$ accent(L L^(+), ̂) med ("left" med "node") + accent(L L^(+), ̂) med ("right" med "node") \, $]
+#eqn(none)[$ hat(L L^(+)) med ("left" med "node") + hat(L L^(+)) med ("right" med "node") \, $]
 
-其中 $accent(L L^(+), hat)$(左节点)和 $accent(L L^(+), hat)$(右节点)分别是每个节点的对数似然。
+其中 $hat(L L^(+))$（左节点）和 $hat(L L^(+))$（右节点）分别是每个节点的对数似然。
 
-一旦获得 μ 和 θ 的估计,在 ZAP\_RF 下 Y 的预测值通过下式获得:
+一旦获得 $mu$ 和 $theta$ 的估计,在 $"ZAP"_"RF"$ 下 $Y$ 的预测值通过下式获得:
 
 #eqn("15.3")[$ hat(Y) = frac((1 - hat(theta)) exp (- hat(mu)), (1 - exp (- hat(mu)))) $]
 
-需要指出,在上面给出的预测公式(15.3)中,$hat(Y)$ 等于 ZAP 模型的均值;而在 ZAPC\_RF 下,预测值通过下式获得:
+需要指出,在上面给出的预测公式(15.3)中,$hat(Y)$ 等于 ZAP 模型的均值;而在 $"ZAPC"_"RF"$ 下,预测值通过下式获得:
 
 #eqn("15.4")[$ hat(Y) = {0 \, #h(2em) hat(theta) > 0.5\
  hat(mu) \, #h(2em) hat(theta) lt.eq 0.5 $]
 
-ZAPC\_RF 如同传统逻辑回归,预测值是概率,若概率大于(或小于)某个概率阈值(大多数时候该阈值为 0.5),则将这些概率转换为二分类结局。然而,在 ZAPC\_RF 下,不是将概率转换为 0 和 1,而是如果 $hat(theta) > 0.5$(15.4),则转换为零;如果 $hat(theta) lt.eq 0.5$(15.4),则转换为估计的期望计数值($hat(mu)$)。ZAPC\_RF 与逻辑回归共有的一个限制是概率阈值不唯一,因为可以使用 0 到 1 之间的许多其他值。然而,大多数时候使用阈值 0.5,因为它假设没有先验信息,因此两个类别发生的概率相同(Montesinos-López et al. 2021)。
+$"ZAPC"_"RF"$ 如同传统逻辑回归,预测值是概率,若概率大于(或小于)某个概率阈值(大多数时候该阈值为 0.5),则将这些概率转换为二分类结局。然而,在 $"ZAPC"_"RF"$ 下,不是将概率转换为 0 和 1,而是如果 $hat(theta) > 0.5$(15.4),则转换为零;如果 $hat(theta) lt.eq 0.5$(15.4),则转换为估计的期望计数值($hat(mu)$)。$"ZAPC"_"RF"$ 与逻辑回归共有的一个限制是概率阈值不唯一,因为可以使用 0 到 1 之间的许多其他值。然而,大多数时候使用阈值 0.5,因为它假设没有先验信息,因此两个类别发生的概率相同(Montesinos-López et al. 2021)。
 
-ZAP\_RF 和 ZAPC\_RF 的实施可使用以下函数完成:
+$"ZAP"_"RF"$ 和 $"ZAPC"_"RF"$ 的实施可使用以下函数完成:
 
 ```
-tuning_model<-zap.rfsrc(X_training, y_training, ntree_theta=ntree_1, mtry_theta=mtry_1, nodesize_theta=nodesize_1,ntree_lambda=ntree_2, mtry_lambda=mtry_2, nodesize_lambda=nodesize_2)
+tuning_model<-zap.rfsrc(X_training, y_training, ntree_theta=ntree_1,
+  mtry_theta=mtry_1, nodesize_theta=nodesize_1,ntree_lambda=ntree_2,
+  mtry_lambda=mtry_2, nodesize_lambda=nodesize_2)
 predictions <- predict(tuning_model, X_testing, type="original")$predicted
 ```
 
-需要指出,对于 `zap.rfsrc()` 函数,我们需要提供带预测变量(X\_training)和计数响应变量(y\_training)的训练集。此外,如同 `rfsrc()` 函数,我们需要提供 ntree、mtry 和 nodesize;但需要为 ZAP\_RF 模型和 ZAPC\_RF 的两部分(零模型和截断模型)指定这些参数。以 `_theta` 结尾的参数用于零模型,以 `_lambda` 结尾的参数用于截断模型。需要指出,上面 `zap.rfsrc()` 中的指定对 ZAP\_RF 和 ZAPC\_RF 都有效,因为两个模型之间唯一差异是预测执行方式。因此,只需在 `predict()` 函数中将实施 ZAP\_RF 的 `type = "original"` 参数改为 `type = "custom"`,即可实施 ZAPC\_RF 模型。
+需要指出,对于 `zap.rfsrc()` 函数,我们需要提供带预测变量 $X_"training"$ 和计数响应变量 $y_"training"$的训练集。此外,如同 `rfsrc()` 函数,我们需要提供 ntree、mtry 和 nodesize;但需要为 $"ZAP"_"RF"$ 模型和 $"ZAPC"_"RF"$ 的两部分(零模型和截断模型)指定这些参数。以 `_theta` 结尾的参数用于零模型,以 `_lambda` 结尾的参数用于截断模型。需要指出,上面 `zap.rfsrc()` 中的指定对 $"ZAP"_"RF"$ 和 $"ZAPC"_"RF"$ 都有效,因为两个模型之间唯一差异是预测执行方式。因此,只需在 `predict()` 函数中将实施 $"ZAP"_"RF"$ 的 `type = "original"` 参数改为 `type = "custom"`,即可实施 $"ZAPC"_"RF"$ 模型。
 
-接下来,我们展示如何使用与前面示例相同的数据集实施 ZAP\_RF 模型。首先需要指出,实施本例所用的所有输入信息与前面示例相同(相同设计矩阵、相同调优网格等),只是现在为说明过程,假设响应变量为计数。但由于我们使用与前面示例相同的数据集(`Data_Toy_EYT.RData`),我们假设性状 DTHD 为计数。下面给出调优过程的基本 R 代码:
+接下来,我们展示如何使用与前面示例相同的数据集实施 $"ZAP"_"RF"$ 模型。首先需要指出,实施本例所用的所有输入信息与前面示例相同(相同设计矩阵、相同调优网格等),只是现在为说明过程,假设响应变量为计数。但由于我们使用与前面示例相同的数据集(`Data_Toy_EYT.RData`),我们假设性状 DTHD 为计数。下面给出调优过程的基本 R 代码:
 
 ```
-tuning_model=zap.rfsrc(X_inner_training, y_inner_training, ntree_theta=flags$ntree,  mtry_theta=flags$mtry, nodesize_theta=flags$nodesize, ntree_lambda=flags$ntree, mtry_lambda=flags$mtry,  nodesize_lambda=flags$nodesize)
+tuning_model=zap.rfsrc(X_inner_training, y_inner_training, ntree_theta=flags$ntree,
+  mtry_theta=flags$mtry, nodesize_theta=flags$nodesize, ntree_lambda=flags$ntree,
+  mtry_lambda=flags$mtry,  nodesize_lambda=flags$nodesize)
  predictions <- predict(tuning_model, X_inner_testing, type="original")$predicted
 ```
 
-用最佳超参数组合重新拟合模型的 R 代码与上面相同,唯一区别是不使用内层信息,而是使用整个训练集(inner\_training + tuning 集)。实施 ZAP\_RF 的完整代码见附录 5。
+用最佳超参数组合重新拟合模型的 R 代码与上面相同,唯一区别是不使用内层信息,而是使用整个训练集(#raw("inner_training") + tuning 集)。实施 $"ZAP"_"RF"$ 的完整代码见附录 5。
 
 表 15.4 表明,由于分类性状(DTHD)被假设为计数(仅用于说明),预测性能以连续性状所用指标(MAAPE、PC、R2、MSE)报告。表 15.4 显示,就 MAAPE、PC 和 R2 而言,最佳预测在环境 Bed5IR 和 EHT 中观察到;就 MSE 而言,最佳预测在环境 EHT 和 LHT 中观察到。
 
-#tabx("15.4", [分类性状(DTHD)假设为计数响应变量时 ZAP\_RF 模型下采用五折交叉验证的预测性能], {
+#tabx("15.4", [分类性状(DTHD)假设为计数响应变量时 $"ZAP"_"RF"$ 模型下采用五折交叉验证的预测性能], {
 table(columns: (0.95fr, 0.84fr, 1.05fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,
@@ -540,13 +544,13 @@ table(columns: (0.95fr, 0.84fr, 1.05fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 
   table.header(
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[R2]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_R2]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[R2]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]]
   ),
   table.cell(align: left + horizon)[Bed5IR],
   table.cell(align: center + horizon)[0.3328],
@@ -587,15 +591,15 @@ table(columns: (0.95fr, 0.84fr, 1.05fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 
 )
 }, size: 7.1pt, long: false)
 
-接下来,我们获得 ZAPC\_RF 下的预测,它只在 `predict()` 函数内指定 `type = "custom"` 与 ZAP\_RF 模型不同,如下所示。
+接下来,我们获得 $"ZAPC"_"RF"$ 下的预测,它只在 `predict()` 函数内指定 `type = "custom"` 与 $"ZAP"_"RF"$ 模型不同,如下所示。
 
 ```
 predictions <- predict(tuning_model, X_inner_testing, type="custom")$predicte
 ```
 
-因此,附录 5 中给出的代码也可用于实施 ZAPC\_RF,只需将 `type = "original"` 改为 `type = "custom"`。ZAPC\_RF 的预测性能见表 15.5。在 MAAPE 下,最佳预测在 Bed5IR 和 LHT 环境中观察到;在 PC、R2 和 MSE 下,最佳预测分别在环境 EHT 和 LHT 中观察到。
+因此,附录 5 中给出的代码也可用于实施 $"ZAPC"_"RF"$,只需将 `type = "original"` 改为 `type = "custom"`。$"ZAPC"_"RF"$ 的预测性能见表 15.5。在 MAAPE 下,最佳预测在 Bed5IR 和 LHT 环境中观察到;在 PC、R2 和 MSE 下,最佳预测分别在环境 EHT 和 LHT 中观察到。
 
-#tabx("15.5", [分类性状(DTHD)假设为计数响应变量时 ZAPC\_RF 模型下采用五折交叉验证的预测性能], {
+#tabx("15.5", [分类性状(DTHD)假设为计数响应变量时 $"ZAPC"_"RF"$ 模型下采用五折交叉验证的预测性能], {
 table(columns: (0.95fr, 0.84fr, 1.05fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,
@@ -603,13 +607,13 @@ table(columns: (0.95fr, 0.84fr, 1.05fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 
   table.header(
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[R2]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_R2]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[R2]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]]
   ),
   table.cell(align: left + horizon)[Bed5IR],
   table.cell(align: center + horizon)[0.4518],
@@ -656,7 +660,7 @@ table(columns: (0.95fr, 0.84fr, 1.05fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 
 
 训练任何统计机器学习模型来预测连续、二分类、分类和计数响应变量都是耗时任务,尤其是当训练数据集非常大时。当需要使用相同预测变量但不同响应变量训练多个模型时,时间消耗可能迅速失控。因此,对于非常大的问题,将多变量方法转换为单变量分析可能不合适。使用算法改编方法,可以经单次训练迭代直接创建同时预测一组两个或更多连续、二分类、分类或计数响应,甚至混合响应变量(连续、二分类和分类)的模型。更重要的是,当预测任务相关时(即响应值之间存在相关性或协方差),训练协调一致的多变量模型可能比训练多个不相交模型带来预测性能提升的潜在好处(Evgeniou and Pontil 2004)。
 
-RF 已被调整为处理连续、二分类、分类和混合(连续、二分类和分类)结局的多变量响应变量(Segal 1992; Larsen and Speckman 2004; Zhang 1998; De'Ath 2002; Faddoul et al. 2012; Segal and Xiao 2011; Glocker et al. 2012)。对于多变量回归分析,Tang and Ishwaran(2017)建议使用平均标准化方差分裂规则。假设每个观测有 q 个性状的度量,即 y\_i = (y\_(i,1), …, y\_(i,q))ᵀ,目标是最小化多变量平方和(MSS):
+RF 已被调整为处理连续、二分类、分类和混合(连续、二分类和分类)结局的多变量响应变量(Segal 1992; Larsen and Speckman 2004; Zhang 1998; De'Ath 2002; Faddoul et al. 2012; Segal and Xiao 2011; Glocker et al. 2012)。对于多变量回归分析,Tang and Ishwaran(2017)建议使用平均标准化方差分裂规则。假设每个观测有 $q$ 个性状的度量,即 $y_i = (y_(i,1), dots, y_(i,q))^"T"$, 目标是最小化多变量平方和（MSS）:
 
 #eqn("15.5")[$ "MSS" = sum_(j = 1)^q (sum_(i = 1)^L (y_(i j) - overline(y)_(L j))^2 + sum_(i = 1)^R (y_(i j) - overline(y)_(R j))^2 thin) \, $]
 
@@ -668,7 +672,7 @@ RF 已被调整为处理连续、二分类、分类和混合(连续、二分类�
 
 #eqn("15.7")[$ "MGI" = sum_(j = 1)^r (1 / C_j sum_(k = 1)^(C_j) (1 / n_L (sum_(i = 1)^L z_(i \( k \) j))^2 + 1 / n_R (sum_(i = 1)^R z_(i \( k \) j))^2)) \, $]
 
-其中 r 表示分类性状数量,响应变量 y\_(ij) 是来自 {1, …, C\_j}(C\_j ≥ 2)的类别标签,且 $z_(i(k) j) = 1_({y_(i j) = k})$。注意(15.7)中采用的归一化 1/C\_j 用于标准化该响应变量的 Gini 分裂贡献。注意(15.6)和(15.7)是等价优化问题,回归中关于 y\_(ij) 的优化,分类中关于 z\_(i(k)j) 的优化。这导致回归和分类设置中相似的理论分裂性质。鉴于这种相似性,可以组合两种分裂规则((15.6)和(15.7))形成复合分裂规则。混合结局分裂规则 MCI 是均方误差(15.6)和 Gini 指数分裂(15.7)的复合标准化分裂规则,即
+其中 $r$ 表示分类性状数量,响应变量 $y_(i j)$ 是来自 ${1, dots, C_j}$（$C_j >= 2$）的类别标签,且 $z_(i(k) j) = 1_({y_(i j) = k})$。注意（15.7）中采用的归一化 $1 / C_j$ 用于标准化该响应变量的 Gini 分裂贡献。注意（15.6）和（15.7）是等价优化问题,回归中关于 $y_(i j)$ 的优化,分类中关于 $z_(i(k) j)$ 的优化。这导致回归和分类设置中相似的理论分裂性质。鉴于这种相似性,可以组合两种分裂规则((15.6)和(15.7))形成复合分裂规则。混合结局分裂规则 MCI 是均方误差(15.6)和 Gini 指数分裂(15.7)的复合标准化分裂规则,即
 
 #eqn("15.8")[$ "MCI" = "MSS" + "MGI" \, $]
 
@@ -684,12 +688,13 @@ RF 已被调整为处理连续、二分类、分类和混合(连续、二分类�
 
 #eqn(none)[$ "CE" = sum_(k = 1)^S #scale(x: 180%, y: 180%)[\(] n_k^L n (hat(pi)_k^L) + n_k^R n (hat(pi)_k^R) $]
 
-假设有 r 个分类响应,并令 s\_j 为分类结局 f\_j 的不同值数量,j = 1, …, r。整个向量 (f\_1, …, f\_r) 可以通过单个变量 S 描述,取 $S = product_(j = 1)^r s_j$ 个可能值或状态,即每个状态对应原始变量的一个唯一组合。这样,原始分类响应向量被转换为具有 S 个可能值的单个多项结局,不失一般性假设其为 1, 2, …, S。该准则相当于将所有个体响应转换为具有 S 个值的单个分类结局,然后使用通常的熵准则。这符合我们尽可能不受假设约束的目标,但显然当 S 太大时该解决方案变得不切实际。此时需要降维。
+假设有 $r$ 个分类响应,并令 $s_j$ 为分类结局 $f_j$ 的不同值数量, $j = 1, dots, r$。整个向量 $(f_1, dots, f_r)$ 可以通过单个变量 $S$ 描述,取 $S = product_(j = 1)^r s_j$ 个可能值或状态,即每个状态对应原始变量的一个唯一组合。这样,原始分类响应向量被转换为具有 S 个可能值的单个多项结局,不失一般性假设其为 1, 2, …, S。该准则相当于将所有个体响应转换为具有 S 个值的单个分类结局,然后使用通常的熵准则。这符合我们尽可能不受假设约束的目标,但显然当 S 太大时该解决方案变得不切实际。此时需要降维。
 
 此外,为实施多变量 RF,我们将使用 `rfsrc()` 函数,但不是在 `~` 前只指定一个响应变量,而是需要在 `Multivar(GY, DTHD, DTMT, Height)` 函数或 `cbind(GY, DTHD, DTMT, Height)` 规范中指定至少两个响应变量,其中 GY、DTHD、DTMT、Height 表示四个响应变量。其余参数指定相同。例如,下面展示执行调优过程的基本代码:
 
 ```
- tuning_model <- rfsrc(Multivar(GY, DTHD, DTMT, Height) ~ ., data=DataInnerTraining, ntree=flags$ntree, mtry=flags$mtry, nodesize=flags$nodesize)
+ tuning_model <- rfsrc(Multivar(GY, DTHD, DTMT, Height) ~ ., data=DataInnerTraining,
+  ntree=flags$ntree, mtry=flags$mtry, nodesize=flags$nodesize)
  predictions <- predict(tuning_model, DataInnerTesting)
 ```
 
@@ -704,13 +709,13 @@ table(columns: (0.95fr, 0.84fr, 0.84fr, 1.05fr, 0.95fr, 0.84fr, 0.84fr, 0.84fr, 
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[R2]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_R2]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[R2]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]]
   ),
   table.cell(align: left + horizon)[Bed5IR],
   table.cell(align: left + horizon)[GY],
@@ -897,9 +902,9 @@ table(columns: (0.95fr, 0.84fr, 0.84fr, 0.95fr, 0.84fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[PCCC]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_PCCC]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[PCCC]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[Kappa]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_Kappa]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[Kappa]]]
   ),
   table.cell(align: left + horizon)[Bed5IR],
   table.cell(align: left + horizon)[DTHD],
@@ -987,13 +992,13 @@ table(columns: (0.95fr, 0.84fr, 0.74fr, 1.05fr, 0.74fr, 1.05fr, 0.74fr, 0.74fr, 
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: left + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: left + horizon)[#text(weight: "bold")[SE\_MAAPE]],
+    table.cell(align: left + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]],
     table.cell(align: left + horizon)[#text(weight: "bold")[PC]],
-    table.cell(align: left + horizon)[#text(weight: "bold")[SE\_PC]],
+    table.cell(align: left + horizon)[#text(weight: "bold")[SE#sub[PC]]],
     table.cell(align: left + horizon)[#text(weight: "bold")[R2]],
-    table.cell(align: left + horizon)[#text(weight: "bold")[SE\_R2]],
+    table.cell(align: left + horizon)[#text(weight: "bold")[SE#sub[R2]]],
     table.cell(align: left + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: left + horizon)[#text(weight: "bold")[SE\_MSE]]
+    table.cell(align: left + horizon)[#text(weight: "bold")[SE#sub[MSE]]]
   ),
   table.cell(align: left + horizon)[Bed5IR],
   table.cell(align: left + horizon)[GY],
@@ -1038,9 +1043,9 @@ table(columns: (0.95fr, 0.84fr, 0.74fr, 1.05fr, 0.74fr, 1.05fr, 0.74fr, 0.74fr, 
   table.cell(align: left + horizon)[Env],
   table.cell(align: left + horizon)[Trait],
   table.cell(align: left + horizon)[PCCC],
-  table.cell(align: left + horizon)[SE\_PCCC],
+  table.cell(align: left + horizon)[SE#sub[PCCC]],
   table.cell(align: left + horizon)[Kappa],
-  table.cell(align: left + horizon)[SE\_Kappa],
+  table.cell(align: left + horizon)[SE#sub[Kappa]],
   table.cell(align: left + horizon)[],
   table.cell(align: left + horizon)[],
   table.cell(align: left + horizon)[],

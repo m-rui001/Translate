@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "refs_ch10.typ": refs-ch10
 
-= 第 10 章　儿童与青少年期的社会认知发展与社会情感功能障碍
+= 第 10 章　儿童与青少年期的社会认知发展与#box[社会情感功能障碍]
 
 #authorline[Claudia Berlim de Mello、Thiago da Silva Gusmão Cardoso、Marcus Vinicius C. Alves]
 

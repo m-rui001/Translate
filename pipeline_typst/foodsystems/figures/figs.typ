@@ -161,21 +161,21 @@
   // 第一层：财政支持
   draw.rect((0.25, 8.55), (14.95, 9.85), fill: f-amber-l, stroke: 0.6pt + f-amber, radius: 0.1)
   _txt((7.6, 9.55), [财政支持], size: 8.4pt, weight: "bold", fill: f-amber)
-  _box(0.4, 8.58, 4.6, 9.38, text(size: 6.4pt)[价格激励 \\ 边境措施（进口限制、\\ 出口补贴等）\\ 市场价格支持], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
-  _box(4.95, 8.58, 9.1, 9.38, text(size: 6.4pt)[对生产者补贴 \\ 产出补贴 · 投入补贴 \\ 生产要素补贴], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
-  _box(9.45, 8.58, 14.8, 9.38, text(size: 6.4pt)[对消费者补贴 \\ 食品补贴 · 直接转移支付 \\ 现金转移], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
+  _box(0.4, 8.58, 4.6, 9.38, text(size: 6.4pt)[价格激励#linebreak()边境措施（进口限制、#linebreak() 出口补贴等）#linebreak() 市场价格支持], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
+  _box(4.95, 8.58, 9.1, 9.38, text(size: 6.4pt)[对生产者补贴#linebreak()产出补贴 · 投入补贴#linebreak()生产要素补贴], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
+  _box(9.45, 8.58, 14.8, 9.38, text(size: 6.4pt)[对消费者补贴#linebreak()食品补贴 · 直接转移支付#linebreak()现金转移], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
   // 箭头向下
   for x in (2.5, 7.0, 11.5) { _arrow((x, 8.55), (x, 7.95), color: f-amber) }
   // 第二层：市场、投入与生产
-  _box(0.4, 7.05, 4.6, 7.85, text(size: 6.8pt)[市场 \\ 农产品价格与贸易], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.8pt)
-  _box(4.95, 7.05, 9.1, 7.85, text(size: 6.6pt)[投入品的类型与使用 \\ 种子 · 肥料 · 农药 \\ 能源], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.6pt)
-  _box(9.45, 7.05, 14.8, 7.85, text(size: 6.6pt)[生产实践 \\ 作物 · 林业 \\ 渔业 · 水产养殖], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.6pt)
+  _box(0.4, 7.05, 4.6, 7.85, text(size: 6.8pt)[市场#linebreak()农产品价格与贸易], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.8pt)
+  _box(4.95, 7.05, 9.1, 7.85, text(size: 6.6pt)[投入品的类型与使用#linebreak()种子 · 肥料 · 农药#linebreak()能源], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.6pt)
+  _box(9.45, 7.05, 14.8, 7.85, text(size: 6.6pt)[生产实践#linebreak()作物 · 林业#linebreak()渔业 · 水产养殖], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.6pt)
   for (x1, x2) in ((2.5, 2.5), (7.0, 7.0), (11.5, 11.5)) { _arrow((x1, 7.05), (x2, 6.55), color: f-blue) }
   // 第三层：供应链
-  _box(0.4, 5.55, 3.55, 6.35, text(size: 7.6pt)[食物可得性 \\ 与多样性], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
-  _box(4.0, 5.55, 7.15, 6.35, text(size: 7.6pt)[食品加工 \\ 与制造], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
-  _box(7.6, 5.55, 10.75, 6.35, text(size: 7.6pt)[食品购买 \\ 与消费], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
-  _box(11.3, 5.55, 14.8, 6.35, text(size: 7.6pt)[对不健康食品征税 \\ 减少购买与消费], fill: f-red-l, stroke: 0.6pt + f-red, size: 7.6pt)
+  _box(0.4, 5.55, 3.55, 6.35, text(size: 7.6pt)[食物可得性#linebreak()与多样性], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
+  _box(4.0, 5.55, 7.15, 6.35, text(size: 7.6pt)[食品加工#linebreak()与制造], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
+  _box(7.6, 5.55, 10.75, 6.35, text(size: 7.6pt)[食品购买#linebreak()与消费], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
+  _box(11.3, 5.55, 14.8, 6.35, text(size: 7.6pt)[对不健康食品征税#linebreak()减少购买与消费], fill: f-red-l, stroke: 0.6pt + f-red, size: 7.6pt)
   _arrow((4.0, 5.95), (3.55, 5.95), color: f-green)
   _arrow((7.6, 5.95), (7.15, 5.95), color: f-green)
   _arrow((11.3, 5.95), (10.75, 5.95), color: f-red)
@@ -184,9 +184,9 @@
   _arrow((9.2, 5.55), (9.2, 5.0), color: f-green)
   // 第四层：膳食质量
   _txt((7.6, 4.72), [膳 食 质 量], size: 8.8pt, weight: "bold", fill: f-ink)
-  _box(0.4, 3.25, 5.0, 4.2, text(size: 8.2pt)[收入 \\ 可负担性与购买力], fill: f-amber-l, stroke: 0.6pt + f-amber, size: 8.2pt)
-  _box(5.25, 3.25, 9.85, 4.2, text(size: 8.2pt)[环境 \\ 土地、水与生物多样性], fill: f-green-l, stroke: 0.6pt + f-green, size: 8.2pt)
-  _box(10.1, 3.25, 14.8, 4.2, text(size: 8.2pt)[健康 \\ 营养状况与疾病风险], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 8.2pt)
+  _box(0.4, 3.25, 5.0, 4.2, text(size: 8.2pt)[收入#linebreak()可负担性与购买力], fill: f-amber-l, stroke: 0.6pt + f-amber, size: 8.2pt)
+  _box(5.25, 3.25, 9.85, 4.2, text(size: 8.2pt)[环境#linebreak()土地、水与生物多样性], fill: f-green-l, stroke: 0.6pt + f-green, size: 8.2pt)
+  _box(10.1, 3.25, 14.8, 4.2, text(size: 8.2pt)[健康#linebreak()营养状况与疾病风险], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 8.2pt)
   for x in (2.7, 7.55, 12.45) { _arrow((x, 5.0), (x, 4.2), color: f-gray) }
   draw.line((0.4, 2.72), (14.8, 2.72), stroke: (paint: f-green, thickness: 0.9pt))
   _txt((7.6, 2.35), [反馈：膳食质量与健康结果反过来影响消费、生产与政策], size: 7.2pt, fill: f-green)
@@ -354,7 +354,7 @@
   _box(0.3, 1.85, 4.6, 3.15, text(size: 6.9pt)[对更健康产品的需求], fill: f-amber-l, stroke: 0.6pt + f-amber)
   _arrow((2.5, 3.9), (2.5, 3.15), color: f-amber)
   draw.line((4.6, 2.5), (15.15, 2.5), (15.15, 7.4), (14.9, 7.4), stroke: (paint: f-amber, thickness: 0.75pt, dash: "dashed"), mark: (end: (symbol: ">", fill: f-amber, scale: 0.6)))
-  _box(5.1, 1.85, 14.9, 3.15, text(size: 6.9pt)[健康收益：钠、糖、反式脂肪摄入减少 \\ 非传染性疾病减少], fill: f-green-l, stroke: 0.6pt + f-green)
+  _box(5.1, 1.85, 14.9, 3.15, text(size: 6.9pt)[健康收益：钠、糖、反式脂肪摄入减少#linebreak()非传染性疾病减少], fill: f-green-l, stroke: 0.6pt + f-green)
   _arrow((3.2, 3.9), (5.1, 2.75), color: f-green)
 })
 
@@ -478,12 +478,12 @@
   draw.content((cx, cy), text(size: 8.4pt, weight: "bold", fill: white)[公共食品采购], anchor: "center")
   draw.circle((cx, cy), radius: 2.85, fill: none, stroke: (paint: f-green, thickness: 0.8pt, dash: "dashed"))
   let nodes = (
-    (90deg, [健康食品供应 \\ 与可得性]),
-    (30deg, [可持续农业生产 \\ 与本地采购]),
-    (-30deg, [小农与中小企业 \\ 增收和就业]),
-    (-90deg, [学校与公共机构 \\ 健康餐食]),
-    (-150deg, [减少食物损失 \\ 与浪费]),
-    (150deg, [公共健康与营养 \\ 状况改善]),
+    (90deg, [健康食品供应#linebreak()与可得性]),
+    (30deg, [可持续农业生产#linebreak()与本地采购]),
+    (-30deg, [小农与中小企业#linebreak()增收和就业]),
+    (-90deg, [学校与公共机构#linebreak()健康餐食]),
+    (-150deg, [减少食物损失#linebreak()与浪费]),
+    (150deg, [公共健康与营养#linebreak()状况改善]),
   )
   for (ang, t) in nodes {
     let x = cx + 4.35 * calc.cos(ang)
@@ -501,12 +501,12 @@
   draw.circle((cx, cy), radius: 0.9, fill: f-amber, stroke: 0.8pt + f-amber)
   draw.content((cx, cy), text(size: 8.4pt, weight: "bold", fill: white)[长期收益], anchor: "center")
   let nodes = (
-    (90deg, [学校供餐 \\ 营养餐与教育]),
-    (30deg, [出勤率与学习 \\ 表现提高]),
-    (-30deg, [教育成就 \\ 与技能发展]),
-    (-90deg, [就业、收入 \\ 与生产力]),
-    (-150deg, [健康与福祉 \\ 改善]),
-    (150deg, [社区与社会 \\ 经济发展]),
+    (90deg, [学校供餐#linebreak()营养餐与教育]),
+    (30deg, [出勤率与学习#linebreak()表现提高]),
+    (-30deg, [教育成就#linebreak()与技能发展]),
+    (-90deg, [就业、收入#linebreak()与生产力]),
+    (-150deg, [健康与福祉#linebreak()改善]),
+    (150deg, [社区与社会#linebreak()经济发展]),
   )
   for (ang, t) in nodes {
     let x = cx + 4.3 * calc.cos(ang)
@@ -704,9 +704,9 @@
   import draw: *
   _txt((7.6, 8.0), [生物强化的三条技术途径], size: 9.4pt, weight: "bold", fill: f-green)
   let top = (
-    (0.35, [农艺强化 \\ 施用富集肥料或有益微生物]),
-    (5.0, [传统植物育种 \\ 筛选与杂交高微量营养素品种]),
-    (9.65, [基因工程 \\ 导入或增强目标性状]),
+    (0.35, [农艺强化#linebreak()施用富集肥料或有益微生物]),
+    (5.0, [传统植物育种#linebreak()筛选与杂交高微量营养素品种]),
+    (9.65, [基因工程#linebreak()导入或增强目标性状]),
   )
   for (x, t) in top {
     _box(x, 6.0, x + 4.3, 7.35, text(size: 7.4pt, t), fill: f-green-l, stroke: 0.6pt + f-green)
@@ -726,9 +726,9 @@
     ([摩洛哥], [VA Sp（T）], rgb("#d9ead3")), ([突尼斯], [—], rgb("#f2f2f2")), ([利比亚], [—], rgb("#f2f2f2")),
     ([埃及], [Fe PM（R）], rgb("#d9ead3")), ([巴勒斯坦], [—], rgb("#f2f2f2")), ([约旦], [—], rgb("#f2f2f2")),
     ([黎巴嫩], [—], rgb("#f2f2f2")), ([叙利亚], [—], rgb("#f2f2f2")), ([伊拉克], [—], rgb("#f2f2f2")), ([伊朗], [Zn W（R）], rgb("#d9ead3")),
-    ([阿富汗], [—], rgb("#f2f2f2")), ([巴基斯坦], [Zn W（R/T）\\ VA M（R）\\ VA SP（T）], rgb("#d9ead3")),
+    ([阿富汗], [—], rgb("#f2f2f2")), ([巴基斯坦], [Zn W（R/T）#linebreak() VA M（R）#linebreak() VA SP（T）], rgb("#d9ead3")),
     ([科威特], [—], rgb("#f2f2f2")), ([巴林], [—], rgb("#f2f2f2")), ([卡塔尔], [—], rgb("#f2f2f2")),
-    ([沙特阿拉伯], [Zn W（T）\\ VA M（T）], rgb("#d9ead3")), ([阿联酋], [—], rgb("#f2f2f2")), ([阿曼], [—], rgb("#f2f2f2")),
+    ([沙特阿拉伯], [Zn W（T）#linebreak() VA M（T）], rgb("#d9ead3")), ([阿联酋], [—], rgb("#f2f2f2")), ([阿曼], [—], rgb("#f2f2f2")),
     ([也门], [—], rgb("#f2f2f2")), ([苏丹], [—], rgb("#f2f2f2")), ([索马里], [—], rgb("#f2f2f2")), ([吉布提], [—], rgb("#f2f2f2")),
   )
   let cols = 6

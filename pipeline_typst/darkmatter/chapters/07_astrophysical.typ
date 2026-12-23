@@ -244,7 +244,10 @@ $v_"esc"(r)$ 是距太阳中心 $r$ 处的局域逃逸速度。量 $Omega_v(w)$ 
 
 与直接探测情形一样，取 DM 服从速度弥散 $bar(v) = 270 "km/s"$ 的麦克斯韦—玻尔兹曼分布。于是俘获率可数值写为：
 
-#eqn("7.27")[$ Gamma_c approx 1.3 times 10^(21) "s"^(-1) (rho_0/(0.3 "GeV cm"^(-3))) (270 "km s"^(-1)/bar(v)) (100 "GeV"/m_chi) times [ (sigma_(chi p)/(10^(-42) "cm"^2)) S(m_chi\/m_p) + 1.1 (sigma_(chi "He")/(16 times 10^(-42) "cm"^2)) S(m_chi\/(4 m_p)) ] . $]
+#eqn("7.27")[$
+  Gamma_c &approx 1.3 times 10^(21) "s"^(-1) (rho_0/(0.3 "GeV cm"^(-3))) (270 "km s"^(-1)/bar(v)) (100 "GeV"/m_chi) \
+  &times [ (sigma_(chi p)/(10^(-42) "cm"^2)) S(m_chi\/m_p) + 1.1 (sigma_(chi "He")/(16 times 10^(-42) "cm"^2)) S(m_chi\/(4 m_p)) ] .
+$]
 
 该表达式假设俘获主要由与质子和氦核的相互作用引起，而较重原子核贡献较小。量 $S$ 包含相关动力学信息，由下式给出：
 

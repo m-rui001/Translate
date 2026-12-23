@@ -688,15 +688,17 @@ $ ⟦v⟧ = "JOIN"(v) $
 
 因此，我们基于幂集格的四个例子展示了所有可能的组合，如下图所示：
 
-#tab(table(
-  columns: (auto, auto, auto),
-  stroke: none,
-  align: (center, center, center),
-  inset: 6pt,
-  [], [*前向*], [*后向*],
-  [*可能（may）*], [到达定值], [活跃变量],
-  [*必然（must）*], [可用表达式], [非常忙表达式],
-), caption: [四类数据流分析的组合分类表。])
+#block(breakable: false)[
+  #tab(table(
+    columns: (auto, auto, auto),
+    stroke: none,
+    align: (center, center, center),
+    inset: 6pt,
+    [], [*前向*], [*后向*],
+    [*可能（may）*], [到达定值], [活跃变量],
+    [*必然（must）*], [可用表达式], [非常忙表达式],
+  ), caption: [四类数据流分析的组合分类表。])
+]
 
 这些分类大多只是名词上的，但了解它们可能为构造新分析提供灵感。
 

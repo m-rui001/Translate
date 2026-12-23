@@ -22,7 +22,11 @@
 可将此模型写为
 #ceq($ X = M + Lambda F + cal(E) $)
 其中 $Lambda = (lambda_(i j))$ 为 $p times r$（$r <= p$）满秩 $r$ 矩阵，$cal(E)$ 为 $p times 1$，$F$ 为 $r times 1$。在 (11.2.1) 中，$lambda_(i j) = a_(i j)$，$f_j = t_j$。于是 $EE[X] = M + Lambda EE[F] + EE[cal(E)] = M$，因为我们假设 $EE[F] = O$（零矩阵）且 $EE[cal(E)] = O$。当 $F$ 与 $cal(E)$ 不相关时，与 $X$ 相关的协方差矩阵（记作 $"Cov"(X) = Sigma$）为
-#eqn("11.2.2", $ Sigma = "Cov"(X) = EE{(X - M)(X - M)'} = EE{(Lambda F + cal(E))(Lambda F + cal(E))'} = Lambda "Cov"(F) Lambda' + "Cov"(cal(E)) + O = Lambda Phi Lambda' + Psi, $)
+#eqn("11.2.2", $ Sigma &= "Cov"(X) \
+    &= EE{(X - M)(X - M)'} \
+    &= EE{(Lambda F + cal(E))(Lambda F + cal(E))'} \
+    &= Lambda "Cov"(F) Lambda' + "Cov"(cal(E)) + O \
+    &= Lambda Phi Lambda' + Psi, $)
 其中 $F$ 与 $cal(E)$ 的协方差矩阵分别记作 $Phi > O$（正定）和 $Psi > O$。在上述表述中，$F$ 取为实向量随机变量。在简单线性模型中，$cal(E)$ 的协方差矩阵即 $Psi$ 通常取为 $sigma^2 I$，其中 $sigma^2 > 0$ 为实标量，$I$ 为单位矩阵。在更一般的情形中，$Psi$ 可取为对角元为正的对角矩阵；在这种模型中，各个 $e_j$ 互不相关，且方差不必相等。以下假设 (11.2.2) 中的协方差矩阵 $Psi$ 是对角元为正的对角矩阵。
 
 #heading(level: 3, outlined: true, bookmarked: true)[11.2.2　试验设计模型]
@@ -94,7 +98,14 @@
 在心理测验情形中，或针对模型 (11.3.1)，当测验分数 $x_j$ 乘以标量 $c_j$ 时，因子载荷 $lambda_(j 1), dots, lambda_(j r)$、误差项 $e_j$ 和一般效应 $mu_j$ 都乘以 $c_j$，即 $c_j x_j = c_j mu_j + c_j (lambda_(j 1) f_1 + dots.c + lambda_(j r) f_r) + c_j e_j$。设 $"Cov"(X) = Sigma = (sigma_(i j))$，即 $"Cov"(x_i, x_j) = sigma_(i j)$，$X' = (x_1, dots, x_p)$，$D = "diag"(1 / sqrt(sigma_(11)), dots, 1 / sqrt(sigma_(p p)))$。考虑模型
 #eqn("11.3.6", $ D X = D M + D Lambda F + D cal(E) => "Cov"(D X) = D Sigma D = D Lambda Phi Lambda' D + D Psi D. $)
 若令 $X^* = D X$，$M^* = D M$，$Lambda^* = D Lambda$，$cal(E)^* = D cal(E)$，则得到如下模型及所得协方差矩阵：
-#eqn("11.3.7", $ X^* = M^* + Lambda^* F + cal(E)^* => Sigma^* = "Cov"(X^*) = Lambda^* "Cov"(F) Lambda^(*') + Psi^* => D Sigma D = D Lambda Phi Lambda' D + D Psi D => R = Lambda^* Phi Lambda^(*') + Psi^*, $)
+#eqn("11.3.7", $ X^* &= M^* + Lambda^* F + cal(E)^* \
+    &=> Sigma^* \
+    &= "Cov"(X^*) \
+    &= Lambda^* "Cov"(F) Lambda^(*') + Psi^* \
+    &=> D Sigma D \
+    &= D Lambda Phi Lambda' D + D Psi D \
+    &=> R \
+    &= Lambda^* Phi Lambda^(*') + Psi^*, $)
 其中 $R = (r_(i j))$ 是 $X$ 的相关矩阵。值得注意的一点是，识别条件 $Phi = I$ 及 $Lambda^(*') Psi^(*-1) Lambda^*$ 为对角矩阵变为如下：$Phi = I$ 且 $Lambda^(*') Psi^(*-1) Lambda^* = Lambda' D D^(-1) Psi^(-1) D^(-1) D Lambda = Lambda' Psi^(-1) Lambda$ 为对角矩阵，即 $Lambda' Psi^(-1) Lambda$ 在模型的尺度变换下，或在 $X^* = D X$ 与 $Psi^* = D Psi D$ 下不变。
 
 #heading(level: 2, outlined: true, bookmarked: true)[11.4　参数的极大似然估计]
@@ -113,8 +124,14 @@
 因此
 #eqn("11.4.4", $ S = bold(X) (I - 1/n J J')(I - 1/n J J')' bold(X)' = bold(X) (I - 1/n J J') bold(X)'. $)
 由于 $(X_j - M)' Sigma^(-1) (X_j - M)$ 是实标量，我们有
-#eqn("11.4.5", $ sum_(j=1)^n (X_j - M)' Sigma^(-1) (X_j - M) = sum_(j=1)^n "tr"((X_j - M)' Sigma^(-1) (X_j - M)) = sum_(j=1)^n "tr"[Sigma^(-1) (X_j - M)(X_j - M)'] = "tr"[Sigma^(-1) sum_(j=1)^n (X_j - overline(X) + overline(X) - M)(X_j - overline(X) + overline(X) - M)'] = "tr"(Sigma^(-1) sum_(j=1)^n (X_j - overline(X))(X_j - overline(X))') + n "tr"[Sigma^(-1) (overline(X) - M)(overline(X) - M)'] = "tr"(Sigma^(-1) S) + n (overline(X) - M)' Sigma^(-1) (overline(X) - M). $)
+#eqn("11.4.5", $ &sum_(j=1)^n (X_j - M)' Sigma^(-1) (X_j - M) \
+    &= sum_(j=1)^n "tr"((X_j - M)' Sigma^(-1) (X_j - M)) \
+    &= sum_(j=1)^n "tr"[Sigma^(-1) (X_j - M)(X_j - M)'] \
+    &= "tr"[Sigma^(-1) sum_(j=1)^n (X_j - overline(X) + overline(X) - M)(X_j - overline(X) + overline(X) - M)'] \
+    &= "tr"(Sigma^(-1) sum_(j=1)^n (X_j - overline(X))(X_j - overline(X))') + n "tr"[Sigma^(-1) (overline(X) - M)(overline(X) - M)'] \
+    &= "tr"(Sigma^(-1) S) + n (overline(X) - M)' Sigma^(-1) (overline(X) - M). $)
 因此
 #eqn("11.4.6", $ L = (2 pi)^(-n p/2) |Sigma|^(-n/2) e^(-1/2 {"tr"(Sigma^(-1) S) + n (overline(X) - M)' Sigma^(-1) (overline(X) - M))}. $)
 将 (11.4.6) 对 $M$ 求导，令结果等于零向量并求解，得到 $M$ 的估计量，记作 $hat(M)$，为 $hat(M) = overline(X)$。于是在 $M = overline(X)$ 处计算的 $ln L$ 为
-#eqn("11.4.7", $ ln L = -(n p)/2 ln(2 pi) - n/2 ln |Sigma| - 1/2 "tr"(Sigma^(-1) S) = -(n p)/2 ln(2 pi) - n/2 ln |Lambda Phi Lambda' + Psi| - 1/2 "tr"[(Lambda Phi Lambda' + Psi)^(-1) S]. $)
+#eqn("11.4.7", $ ln L &= -(n p)/2 ln(2 pi) - n/2 ln |Sigma| - 1/2 "tr"(Sigma^(-1) S) \
+    &= -(n p)/2 ln(2 pi) - n/2 ln |Lambda Phi Lambda' + Psi| - 1/2 "tr"[(Lambda Phi Lambda' + Psi)^(-1) S]. $)

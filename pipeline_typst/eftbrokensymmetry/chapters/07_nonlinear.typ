@@ -310,8 +310,10 @@
 
 最后，（7.37）可以迭代求解其余部分：
 
-#eqn("7.41")[$ xi_A^a(pi) = delta_A^a - (f_(A b)^a - 1/2 delta_A^a f_(e b)^e) pi^b + (1/2 f_(A b)^alpha f_(alpha c)^a - 1/3 delta_A^a f_(e b)^B f_(B c)^e + 1/2 delta_A^a f_(e b)^d f_(d c)^e) pi^b pi^c + cal(O)(pi^3) , \
-  quad k_A^alpha(pi) = delta_A^alpha - (f_(A a)^alpha - 1/2 delta_A^alpha f_(e a)^e) pi^a + (1/2 f_(A a)^beta f_(beta b)^alpha - 1/3 delta_A^alpha f_(e a)^B f_(B b)^e + 1/2 delta_A^alpha f_(e a)^d f_(d b)^e) pi^a pi^b + cal(O)(pi^3) . $]
+#eqn("7.41")[$ & xi_A^a(pi) = delta_A^a - (f_(A b)^a - 1/2 delta_A^a f_(e b)^e) pi^b \
+  & quad + (1/2 f_(A b)^alpha f_(alpha c)^a - 1/3 delta_A^a f_(e b)^B f_(B c)^e + 1/2 delta_A^a f_(e b)^d f_(d c)^e) pi^b pi^c + cal(O)(pi^3) , \
+  & quad k_A^alpha(pi) = delta_A^alpha - (f_(A a)^alpha - 1/2 delta_A^alpha f_(e a)^e) pi^a \
+  & quad quad + (1/2 f_(A a)^beta f_(beta b)^alpha - 1/3 delta_A^alpha f_(e a)^B f_(B b)^e + 1/2 delta_A^alpha f_(e a)^d f_(d b)^e) pi^a pi^b + cal(O)(pi^3) . $]
 
 有了这些显式表达式，容易说明标准非线性实现的一些一般性质。例如各向同性群 $H$ 的作用化为坐标的线性伴随变换 $xi_alpha^a(pi) = -f_(alpha b)^a pi^b$。同样得到 $k_alpha^beta(pi) = delta_alpha^beta$，这是对任意 $g in H$ 有 $h(pi, g) = g$ 的无穷小版本。
 

@@ -1086,15 +1086,19 @@ IMAGE 和 IMAGEZ 关键字允许确认图像的位置，该位置似乎位于轴
 在此初步设置之后，FIT 然后负责对 ($phi.alt_F thin B_F )$ 和 ($phi.alt_D thin B_D )$) 进行微调，聚焦强度根据表 12.16 的假设计算，即质子，$B rho = 20.435$ T m ，因此$W = 20$ keV，极尖半径取为$a = 0.1$ m，则 FIT 过程产生电势 $phi.alt_(F thin D)$ 以及电势和场 $B_(F thin D)$，使得
 
 #eqblock($
-{phi.alt_F = - 927.33 thin upright(V)\
-B_F = 0.18950 thin upright(T) arrow.r.double {K_(F thin e) = frac(phi.alt_F, a W) = - 46.367 thin m^(- 2)\
-K_(F thin m) = frac(B_F, a B rho) = 92.732 thin m^(- 2) arrow.r.double K_(F thin m) = - 2 K_(F thin e)
+cases(delim: "{",
+  phi.alt_F & = - 927.33 thin upright(V),
+  B_F & = 0.18950 thin upright(T) arrow.r.double K_(F thin e) = frac(phi.alt_F, a W) = - 46.367 thin m^(- 2),
+  K_(F thin m) & = frac(B_F, a B rho) = 92.732 thin m^(- 2) arrow.r.double K_(F thin m) = - 2 K_(F thin e)
+)
 $)
 
 #eqblock($
-{phi.alt_D = 1378 thin upright(V)\
-B_D = - 0.28159 thin upright(T) arrow.r.double {K_(D thin e) = frac(phi.alt_D, a W) = 68.9017 thin m^(- 2)\
-K_(D thin m) = frac(B_D, a B rho) = - 137.80 thin m^(- 2) arrow.r.double K_(D thin m) = - 2 K_(D thin e)
+cases(delim: "{",
+  phi.alt_D & = 1378 thin upright(V),
+  B_D & = - 0.28159 thin upright(T) arrow.r.double K_(D thin e) = frac(phi.alt_D, a W) = 68.9017 thin m^(- 2),
+  K_(D thin m) & = frac(B_D, a B rho) = - 137.80 thin m^(- 2) arrow.r.double K_(D thin m) = - 2 K_(D thin e)
+)
 $)
 
 从 ZGOUBI.res 执行列表中，得到的一阶传输矩阵 $[ R_(i j) ]$ 如下：

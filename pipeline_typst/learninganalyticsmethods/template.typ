@@ -80,8 +80,15 @@
   ]
 ]
 
+#let fitimg(src, width: 86%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 #let fig(num, caption, body) = figblock(num, caption, body)
-#let imgfig(num, caption, path, width: 86%) = figblock(num, caption, image(path, width: width))
+#let imgfig(num, caption, path, width: 86%) = figblock(num, caption, fitimg(path, width: width))
 
 // ---------- 表块（表注在上，中文表题） ----------
 #let tabblock(num, caption, body, breakable: true) = block(
@@ -103,7 +110,7 @@
   #body
 ]
 #let tab(num, caption, body, breakable: true) = tabblock(num, caption, body, breakable: breakable)
-#let imgtab(num, caption, path, width: 96%) = tabblock(num, caption, image(path, width: width), breakable: false)
+#let imgtab(num, caption, path, width: 96%) = tabblock(num, caption, fitimg(path, width: width), breakable: false)
 
 // ---------- 提示 / 要点框 ----------
 #let notebox(title, body, col: accent) = block(

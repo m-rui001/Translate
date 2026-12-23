@@ -162,7 +162,7 @@ $ M(q) dot.double(q) + C(q, dot(q)) + K(q) = B(q) u, $
 
 图 3.6c 展示了一个平衡系统的简化示意图，该系统由小车上的倒立摆组成。为了对该系统建模，我们选择表示系统基座位移和速度的状态变量 $q$ 和 $dot(q)$，以及基座上方结构的转角和角速度 $theta$ 和 $dot(theta)$。（注意此处使用 $q$ 表示位置、$(q, theta)$ 表示完整构型变量集合时符号使用上的轻微不严谨。）我们令 $F$ 表示施加在系统基座上的力，假设其沿水平方向（与 $q$ 方向一致），并选择系统的位置和角度作为输出。在此定义下，系统的动力学可以使用牛顿力学计算，具有如下形式
 
-#eqn("3.9")[$ mat(M + m, -m l cos theta; -m l cos theta, J + m l^2) mat(dot.double(q), dot.double(theta)) + mat(c dot(q) + m l sin theta dot(theta)^2, gamma dot(theta) - m g l sin theta) = mat(F, 0), $]
+#eqn("3.9")[$ mat(M + m, -m l cos theta; -m l cos theta, J + m l^2) mat(dot.double(q); dot.double(theta)) + mat(c dot(q) + m l sin theta dot(theta)^2; gamma dot(theta) - m g l sin theta) = mat(F; 0), $]
 
 其中 $M$ 是基座的质量，$m$ 和 $J$ 是待平衡系统的质量和转动惯量，$l$ 是从基座到被平衡体质心的距离，$c$ 和 $gamma$ 是粘性摩擦系数，$g$ 是重力加速度。我们可以将系统的动力学改写为状态空间形式，定义状态为 $x = (q, theta, dot(q), dot(theta))$，输入为 $u = F$，输出为 $y = (q, theta)$。如果定义总质量和总转动惯量为
 
@@ -170,11 +170,17 @@ $ M_t = M + m, quad J_t = J + m l^2, $
 
 则运动方程变为
 
-$ frac(d, dif t) mat(q, theta, dot(q), dot(theta)) = mat( dot(q), dot(theta), (-m l s_theta c_theta dot(theta)^2 + m g(m l^2/J_t)s_theta + (c/M_t) dot(q) - (gamma/J_t) m l c_theta dot(theta) + u/M_t), (-m l^2 s_theta c_theta dot(theta)^2 + M_t g l s_theta - c l c_theta dot(q) - gamma(M_t/m) dot(theta) + l c_theta u) / J_t, ((M_t/m) - m(l c_theta)^2 / J_t) dot(q) ), quad y = mat(1, 0, 0, 0; 0, 1, 0, 0) x, $
+$ frac(d, dif t) mat(q; theta; dot(q); dot(theta)) &= mat(
+  dot(q);
+  dot(theta);
+  frac(-m l s_theta dot(theta)^2 + m g (m l^2/J_t) s_theta c_theta - c dot(q) - (gamma/J_t) m l c_theta dot(theta) + u, M_t - m (m l^2/J_t) c_theta^2);
+  frac(-m l^2 s_theta c_theta dot(theta)^2 + M_t g l s_theta - c l c_theta dot(q) - gamma (M_t/m) dot(theta) + l c_theta u, J_t (M_t/m) - m (l c_theta)^2)
+), \
+  &quad y = mat(1, 0, 0, 0; 0, 1, 0, 0) x, $
 
 其中我们使用了简写 $c_theta = cos theta$ 和 $s_theta = sin theta$。在许多情况下，角度 $theta$ 将非常接近 0，因此可以使用近似 $sin theta approx theta$ 和 $cos theta approx 1$。此外，如果 $dot(theta)$ 较小，我们可以忽略 $dot(theta)$ 中的二次及更高阶项。将这些近似代入方程，我们得到一个线性状态空间方程
 
-$ frac(d, dif t) mat(q, theta, dot(q), dot(theta)) = mat(0, 0, 1, 0; 0, 0, 0, 1; 0, m g l/J_t, -c J_t/mu, -gamma l m/mu; 0, -m g l/J_t, -c l m/mu, -gamma M_t/mu) mat(q, theta, dot(q), dot(theta)) + mat(0, 0, J_t/mu, l m/mu) u, $
+$ frac(d, dif t) mat(q; theta; dot(q); dot(theta)) = mat(0, 0, 1, 0; 0, 0, 0, 1; 0, m^2 l^2 g/mu, -c J_t/mu, -gamma l m/mu; 0, M_t m g l/mu, -c l m/mu, -gamma M_t/mu) mat(q; theta; dot(q); dot(theta)) + mat(0; 0; J_t/mu; l m/mu) u, $
 
 $ y = mat(1, 0, 0, 0; 0, 1, 0, 0) x, $
 

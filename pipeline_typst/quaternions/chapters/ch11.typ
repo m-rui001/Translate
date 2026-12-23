@@ -10,7 +10,7 @@
 赫尔维茨于 1919 年在一篇论著 [Hur19] 中发展了整四元数理论。关于四元数群与赫尔维茨序的更多现代而丰富的细节（以及许多其他内容），可参见 Conway–Smith [CSm2003] 的著作；Baez [Bae2005] 的评论也提供了易于理解的概览。
 
 本章考察从 $bb(R)$ 到 $bb(Q)$ 的哈密顿四元数的限制，即四元数代数
-$ B = ((-1,-1)_bb(Q)) $。我们进一步限制到具有整数坐标的元素
+$ B = ((-1,-1)_bb(Q)) 。$我们进一步限制到具有整数坐标的元素
 #eqn("11.1.1")[$bb(Z) chevron.l i, j chevron.r = bb(Z) + bb(Z)i + bb(Z)j + bb(Z)k,$]
 其中 $k := i j$。由例 10.2.4，这个环是 $B$ 中的一个序，称为利普希茨序。在本章剩余部分，我们将在 $bb(Z)$ 上工作，因此将简称“格”和“序”。
 
@@ -29,33 +29,33 @@ $ O = bb(Z) + bb(Z)i + bb(Z)j + bb(Z)omega
 式 (11.1.3) 中的序 $O$ 称为赫尔维茨序，它以指数 $2$ 包含 $bb(Z) chevron.l i, j chevron.r$。注意，如果 $alpha in O$，那么
 $ alpha in bb(Z) chevron.l i, j chevron.r $
 当且仅当
-$ op("trd")(alpha) in 2bb(Z) $。
+$ op("trd")(alpha) in 2bb(Z) 。$
 
 *证明.* 由习题 11.1，格 $O$ 是一个序。
 
 设 $O' s u p s e t n e q bb(Z) chevron.l i, j chevron.r$，并令
 $ alpha = t + x i + y j + z k in O' $
 其中 $t,x,y,z in bb(Q)$。则
-$ op("trd")(alpha) = 2t in bb(Z) $，
+$ op("trd")(alpha) = 2t in bb(Z) ，$
 所以由推论 10.3.6，有 $t in 1/2 bb(Z)$。同样，$alpha i in O'$，因此
 $ op("trd")(alpha i) = -2x in bb(Z) $
 且 $x in 1/2 bb(Z)$；同理，$y,z in 1/2 bb(Z)$。最后，
-$ op("nrd")(alpha) = t^2 + x^2 + y^2 + z^2 in bb(Z) $，
+$ op("nrd")(alpha) = t^2 + x^2 + y^2 + z^2 in bb(Z) ，$
 模 $4$ 考虑可知，$t,x,y,z$ 要么全都属于 $bb(Z)$，要么全都属于 $1/2 + bb(Z)$；因此 $alpha in O$，从而 $O' = O$。$square$
 
 *11.1.4.* 我们也可以用格的局部—整体字典（定理 9.1.1）重新表述这一计算。由于
-$ O[1/2] = bb(Z) chevron.l i, j chevron.r[1/2] $，
+$ O[1/2] = bb(Z) chevron.l i, j chevron.r[1/2] ，$
 对于每个奇素数 $p$，都有
-$ O_(p) = bb(Z) chevron.l i, j chevron.r_(p) $，
+$ O_(p) = bb(Z) chevron.l i, j chevron.r_(p) ，$
 而
-$ O_(2) s u p s e t n e q bb(Z) chevron.l i, j chevron.r_(2) $。
+$ O_(2) s u p s e t n e q bb(Z) chevron.l i, j chevron.r_(2) 。$
 
 == 11.2　▷赫尔维茨单位
 
 现在考察单位群；在本节中，令 $k := i j$。元素
 $ gamma = t + x i + y j + z k in bb(Z) chevron.l i, j chevron.r $
 是单位，当且仅当
-$ op("nrd")(gamma) = t^2 + x^2 + y^2 + z^2 in bb(Z)^times $，
+$ op("nrd")(gamma) = t^2 + x^2 + y^2 + z^2 in bb(Z)^times ，$
 即 $op("nrd")(gamma) = 1$。由于 $t,x,y,z in bb(Z)$，我们立即得到
 $ bb(Z) chevron.l i, j chevron.r^times = { plus.minus 1, plus.minus i, plus.minus j, plus.minus k } tilde.eq Q_8 $
 即阶为 $8$ 的四元数群。
@@ -73,21 +73,21 @@ $O^times tilde.eq "SL"_2(bb(F)_3)$。
 ]
 
 *证明.* 我们模 $3$ 约化。有一个环同态
-$ O arrow.r O/3O tilde.eq bb(F)_3 chevron.l i, j chevron.r tilde.eq ((-1,-1)_bb(F)_3) $。
+$ O arrow.r O/3O tilde.eq bb(F)_3 chevron.l i, j chevron.r tilde.eq ((-1,-1)_bb(F)_3) 。$
 
 由韦德伯恩小定理，有限域上的任意四元数代数都同构于矩阵环（习题 3.16、6.16 和 7.30）。具体地，元素
 $ epsilon = i + j + k $
 满足
-$ epsilon^2 = 0 in O/3O $。由 $epsilon$ 生成的左理想 $I$ 是一个 $bb(F)_3$-向量空间，我们计算得到它以
+$ epsilon^2 = 0 in O/3O 。$由 $epsilon$ 生成的左理想 $I$ 是一个 $bb(F)_3$-向量空间，我们计算得到它以
 $epsilon$ 和
 $ i epsilon = -1 - j + k $
 为基。正如式 (7.6.3)（命题 7.6.2）中那样，这给出一个同构
 $ O/3O arrow.r "M"_2(bb(F)_3) $
 ，其中
-$ i mapsto mat(0, -1; 1, 0), quad j mapsto mat(1, 1; 1, -1) $。
+$ i mapsto mat(0, -1; 1, 0), quad j mapsto mat(1, 1; 1, -1) 。$
 
 （这一陈述也可以在习题 11.3 中明确而独立地验证。）由于约化范数对应于行列式，且 $op("nrd")(O^times) = {1}$，我们得到群同态
-$ O^times arrow.r "SL"_2(bb(F)_3) $。如果 $gamma in O^times$ 且
+$ O^times arrow.r "SL"_2(bb(F)_3) 。$如果 $gamma in O^times$ 且
 $gamma - 1 in 3O$，则由直接检查可得 $gamma = 1$，所以该同态是单射。由于
 $\# O^times = \# "SL"_2(bb(F)_3) = 24$，
 映射
@@ -133,7 +133,7 @@ $O^times/{plus.minus 1} tilde.eq A_4$
 在 $bb(R)^3$ 中顶点为
 $ (plus.minus 1, plus.minus 1, plus.minus 1) = plus.minus i plus.minus j plus.minus k $
 的立方体内部，可以找到四个内接四面体。例如，四面体 $T$ 的顶点为
-$ i + j + k, quad i - j - k, quad -i + j - k, quad -i - j + k $。
+$ i + j + k, quad i - j - k, quad -i + j - k, quad -i - j + k 。$
 
 于是，元素 $plus.minus i, plus.minus j, plus.minus k$ 分别绕 $x,y,z$ 轴旋转角度 $pi$（因此交换具有相同 $x$、$y$、$z$ 坐标的点）。元素
 $plus.minus omega = plus.minus(-1 + i + j + k)/2$
@@ -150,10 +150,10 @@ $chevron.l omega chevron.r tilde.eq bb(Z)/3bb(Z)$
 通过共轭作用于 $Q_8$，循环地旋转元素 $i,j,k$。最后，群 $2T$ 有如下表示（习题 11.6）：
 #eqn("11.2.8")[$2T tilde.eq chevron.l r, s, t mid r^2 = s^3 = t^3 = r s t = -1 chevron.r$]
 其中
-$ r = i $，
-$ s = omega = (-1 + i + j + k)/2 $，
+$ r = i ，$
+$ s = omega = (-1 + i + j + k)/2 ，$
 以及
-$ t = (-1 + i + j - k)/2 $。
+$ t = (-1 + i + j - k)/2 。$
 
 最后指出，利普希茨序与赫尔维茨序之间的差异被额外的单位“覆盖”了。
 

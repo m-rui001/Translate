@@ -47,11 +47,15 @@ $ liminf_(n→∞) R_n / log(n) ≥ c^ ast (ν, E) = sum_(i: ∆_i > 0) ∆_i / 
 
 现在取 $A = \{T_i(n) > n/2\}$，并令 $R_n = R_n(pi, nu)$ 与 $R_(n_0) = R_n(pi, nu_0)$。于是，
 
-#ceq($ R_n + R_(n_0) >= (P_(nu pi)(A) Delta_i + P_(nu_0 pi)(A^c)(mu_(0i) - mu^*))/2  >= min\{Delta_i, mu_(0i) - mu^*\} (P_(nu pi)(A) + P_(nu_0 pi)(A^c))/2  >= min\{Delta_i, mu_(0i) - mu^*\}/4 exp(-E_(nu pi)[T_i(n)])(d_i + epsilon)) $)
+#ceq($ R_n + R_(n_0) &>= (P_(nu pi)(A) Delta_i + P_(nu_0 pi)(A^c)(mu_(0i) - mu^*))/2 \
+  &>= min\{Delta_i, mu_(0i) - mu^*\} (P_(nu pi)(A) + P_(nu_0 pi)(A^c))/2 \
+  &>= min\{Delta_i, mu_(0i) - mu^*\}/4 exp(-E_(nu pi)[T_i(n)])(d_i + epsilon)) $)
 
 整理并取下极限可得
 
-#ceq($ lim inf_(n -> infinity) E_(nu pi)[T_i(n)])/log(n) >= 1/(d_i + epsilon) lim inf_(n -> infinity) log( n min\{Delta_i, mu_(0i) - mu^*\}/(4 (R_n + R_(n_0))) )/log(n)  = 1/(d_i + epsilon) (1 - lim sup_(n -> infinity) log(R_n + R_(n_0))/log(n)) = 1/(d_i + epsilon) $)
+#ceq($ lim inf_(n -> infinity) E_(nu pi)[T_i(n)])/log(n) &>= 1/(d_i + epsilon) lim inf_(n -> infinity) log( n min\{Delta_i, mu_(0i) - mu^*\}/(4 (R_n + R_(n_0))) )/log(n) \
+  &= 1/(d_i + epsilon) (1 - lim sup_(n -> infinity) log(R_n + R_(n_0))/log(n)) \
+  &= 1/(d_i + epsilon) $)
 
 其中最后一个等号来自一致性的定义，该定义表明对任意 $p > 0$，存在常数 $C_p$，使得对充分大的 $n$ 有
 
@@ -92,7 +96,8 @@ $n in NN$，
 
 #proof[固定 $n in NN$。设 $i$ 在 $nu$ 中次优，并选取 $nu^0 in cal(E)(nu)$ 使得当 $j != i$ 时 $mu_j(nu^0) = mu_j(nu)$，且 $mu_i(nu^0) = mu_i + Delta_i (1 + epsilon)$。则由引理 16.3，取 $lambda = Delta_i (1 + epsilon)$，
 
-$ E_(nu pi) [T_i (n)] &>= 2/(Delta_i (1 + epsilon)^2) [ log(n/(2 C n p)) + log(min \{lambda - Delta_i, Delta_i\}/4) ]  &= 2/(Delta_i (1 + epsilon)^2) [ (1 - p) log (n) + log(epsilon Delta_i/(8 C)) ] $
+#ceq($ E_(nu pi) [T_i (n)] &>= 2/(Delta_i (1 + epsilon)^2) [ log(n/(2 C n p)) + log(min \{lambda - Delta_i, Delta_i\}/4) ] \
+  &= 2/(Delta_i (1 + epsilon)^2) [ (1 - p) log (n) + log(epsilon Delta_i/(8 C)) ] $)
 
 将其代入基本遗憾分解恒等式（引理 4.5）即得结果。]
 

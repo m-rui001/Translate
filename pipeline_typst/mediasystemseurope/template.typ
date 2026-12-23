@@ -8,6 +8,7 @@
            numbering: "1", number-align: center,
            footer: context align(center, text(size: 9pt, counter(page).display())))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     set par(first-line-indent: 0pt, justify: false)
     v(0.2em)

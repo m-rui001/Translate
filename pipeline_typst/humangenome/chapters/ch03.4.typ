@@ -12,13 +12,13 @@
 
 然而也越来越清楚古 DNA 研究需要极其谨慎。DNA 随时间降解，古代样本常含很少或没有剩余古 DNA。但除非极其小心，很容易用现代 DNA 污染样本。事实上这个发展中领域在 1990 年代初因高调但错误的报道而有些丢脸：声称从琥珀中困住数千万年的昆虫和植物甚至白垩纪恐龙骨头提取了 DNA#footnote[例如 Cano RJ, et al. *Science*. 1993；以及 Woodward SR, et al. *Science*. 1994。]。我们现在知道 DNA 极罕能存活超过数万年。
 
-#fig("3.72", image("../figures/fig3.72.png", width: 52%), [已灭绝斑驴是 1984 年古 DNA 测序首次应用。这张 1870 年颇为凄婉的照片显示最后几只斑驴之一。], source: "Frederick York，公有领域")
+#fig("3.72", fitimg("figures/fig3.72.png", width: 52%), [已灭绝斑驴是 1984 年古 DNA 测序首次应用。这张 1870 年颇为凄婉的照片显示最后几只斑驴之一。], source: "Frederick York，公有领域")
 
 但本案尼安德特标本初步检验很有希望，团队随后尝试 PCR 扩增线粒体 DNA 短片段。他们关注 mtDNA 原因与几年前走出非洲研究使用 mtDNA 相同：每个细胞拷贝数很高，且比基因组大多数核区域变异大得多。
 
 经过六年工作，在一篇被国际媒体广泛报道的论文中，Pääbo 团队报告成功从这块骨头测序 mtDNA#footnote[Krings M, et al. Neandertal DNA sequences and the origin of modern humans. *Cell*. 1997;90(1):19-30。]。实验策略用 PCR 扩增 13 个重叠短 DNA 片段共 379 bp；扩增子克隆到质粒载体，用传统 Sanger 测序。
 
-#fig("3.73", image("../figures/fig3.75.png", width: 60%), [首次尼安德特人测序（1997）。A. 从肱骨小片段获得 DNA。B. 简化系统发育树比较尼安德特人 mtDNA 与 986 条现代人类序列，显示尼安德特人 mtDNA 位于所有人类序列树之外。数字表示基于自举的分支顺序统计支持。], source: "修改自 Matthias Krings 等（1997）图 1、7a，经许可使用")
+#fig("3.73", fitimg("figures/fig3.75.png", width: 60%), [首次尼安德特人测序（1997）。A. 从肱骨小片段获得 DNA。B. 简化系统发育树比较尼安德特人 mtDNA 与 986 条现代人类序列，显示尼安德特人 mtDNA 位于所有人类序列树之外。数字表示基于自举的分支顺序统计支持。], source: "修改自 Matthias Krings 等（1997）图 1、7a，经许可使用")
 
 由于这些样本被研究者和博物馆工作人员处理超过 130 年，有人担心 PCR 可能扩增污染骨头的现代 DNA。为帮助解决，团队把另一块骨样本送到美国宾州州立大学合作者，他们能确认两个扩增子序列。以下是最初结果：
 
@@ -30,7 +30,7 @@
 
 故事下一阶段由 2000 年代初出现的大规模并行测序巨大技术进步推动。第一代尼安德特人测序依赖目标区域 PCR 扩增和 Sanger 测序。但用新测序方法，可从单个 DNA 分子随机混合物开始，每个分子是测序起始模板——无需扩增特定序列。这开启基因组测序可能。
 
-#fig("3.74", image("../figures/fig3.74.png", width: 54%), [克罗地亚 Vindija 洞穴。2010 年尼安德特人草图基因组来源。], source: "Tomislav Kranjcic，CC BY-SA 2.0")
+#fig("3.74", fitimg("figures/fig3.74.png", width: 54%), [克罗地亚 Vindija 洞穴。2010 年尼安德特人草图基因组来源。], source: "Tomislav Kranjcic，CC BY-SA 2.0")
 
 与此同时 Pääbo 实验室一直在筛查尼安德特人骨头寻找合适样本。他们从克罗地亚 Vindija 洞穴一块骨头发现 DNA 保存异常好。2006 年第一项研究用新兴测序技术 454 Sequencing（现已停用）对散布核基因组共 1 MB DNA 鸟枪测序#footnote[Green RE, et al. Analysis of one million base pairs of Neanderthal DNA. *Nature*. 2006;444(7117):330-6。]。他们与加州联合基因组研究所测序专家 Eddy Rubin 实验室共享小片段。Rubin 实验室收集 65 kb 尼安德特序列数据（我的实验室分析了 Rubin 论文数据）#footnote[Noonan JP, et al. Sequencing and analysis of Neanderthal genomic DNA. *Science*. 2006;314(5802):1113-8。]。
 
@@ -38,7 +38,7 @@
 
 这次重大失误之后，人们重新强调实验室技术尽量减少污染，为首次成功古人类基因组测序奠基。
 
-#fig("3.75", image("../figures/fig3.75.png", width: 50%), [Vindija 尼安德特人。不同个体骨碎片。从三块都回收了 DNA。], source: "Richard Green 等（2010）图 1a，经许可使用")
+#fig("3.75", fitimg("figures/fig3.75.png", width: 50%), [Vindija 尼安德特人。不同个体骨碎片。从三块都回收了 DNA。], source: "Richard Green 等（2010）图 1a，经许可使用")
 
 最终这项工作得到两项里程碑研究回报：2010 年论文报告 Vindija 低覆盖尼安德特人“草图”基因组，2014 年论文报告西伯利亚阿尔泰山高覆盖尼安德特人基因组#footnote[Green RE, et al. A draft sequence of the Neandertal genome. *Science*. 2010;328(5979):710-22；Prüfer K, et al. The complete genome sequence of a Neanderthal from the Altai Mountains. *Nature*. 2014;505(7481):43-9。]。2010 论文主要重磅结果是首次提供尼安德特人向现代人类基因流直接证据。我们现在知道所有非非洲人携带约 1.5%–2.0% 尼安德特人祖源。
 
@@ -56,7 +56,7 @@
 
 古 DNA 工作根本技术挑战是 DNA 随时间降解，因此感兴趣目标 DNA 越来越少，来自其他来源污染 DNA 越来越成问题。
 
-#fig("3.76", image("../figures/fig3.76.png", width: 58%), [长毛猛犸象牙齿。基因组 DNA 从这些 130 万年前牙齿提取，采集于西伯利亚东北部。], source: "Tom van der Valk 等（2021）扩展图 1，经许可使用")
+#fig("3.76", fitimg("figures/fig3.76.png", width: 58%), [长毛猛犸象牙齿。基因组 DNA 从这些 130 万年前牙齿提取，采集于西伯利亚东北部。], source: "Tom van der Valk 等（2021）扩展图 1，经许可使用")
 
 #subsec([DNA 降解])
 
@@ -74,7 +74,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 微生物 DNA 不太可能混淆分析，因为序列读段应不会比对到人类基因组，但如果 99% 读段无用测序会非常昂贵#footnote[对稀有珍贵样本仍可能值得。]。
 
-#fig("3.77", image("../figures/fig3.77.png", width: 56%), [古 DNA 洁净室工作。], source: "图由 Ron Pinhasi 善意提供，CC BY 4")
+#fig("3.77", fitimg("figures/fig3.77.png", width: 56%), [古 DNA 洁净室工作。], source: "图由 Ron Pinhasi 善意提供，CC BY 4")
 
 #subsec([现代人类 DNA 污染])
 
@@ -88,7 +88,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 典型鸟枪测序流程：在洁净室提取 DNA 建立 DNA 片段文库（红线表示附加每个 DNA 片段的短 DNA 条形码标识样本；加条形码后工作流可离开洁净室），然后建库、测序、去条形码、比对到参考基因组并进行古 DNA 特征损伤分析。
 
-#fig("3.78", image("../figures/fig3.78.png", width: 86%), [简化古 DNA 工作流程。顶行显示洁净室 DNA 提取创建 DNA 片段文库。红线表示附加每个 DNA 片段的短 DNA 条形码标识样本。一旦就位工作流可移出洁净室。])
+#fig("3.78", fitimg("figures/fig3.78.png", width: 86%), [简化古 DNA 工作流程。顶行显示洁净室 DNA 提取创建 DNA 片段文库。红线表示附加每个 DNA 片段的短 DNA 条形码标识样本。一旦就位工作流可移出洁净室。])
 
 #sec([古老型渐渗])
 
@@ -157,7 +157,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 现代人（CEU）衰减曲线指示混合时间约 4.7 万年前。2.4 万年前西伯利亚标本（Mal'ta）衰减曲线平得多——预期因为它更接近原始混合事件。把 Mal'ta 年龄与推断 Mal'ta 与尼安德特人混合间时间（2.2 万年）相加，得到非常接近 CEU 日期的估计。
 
-#fig("3.83", image("../figures/fig3.83.png", width: 78%), [尼安德特人混合 LD 衰减。图中显示现代欧洲人（CEU）和南西伯利亚早期人类标本 Mal'ta（碳定年 2.4 万年前）混合 LD 衰减。作者用现代 CEU 基因组估计混合时间 4.7 万年前，Mal'ta 基因组 2.2 万年前（结合 Mal'ta 年龄与 CEU 一致）。], source: "修改自 Priya Moorjani 等（2016）图 1b")
+#fig("3.83", fitimg("figures/fig3.83.png", width: 78%), [尼安德特人混合 LD 衰减。图中显示现代欧洲人（CEU）和南西伯利亚早期人类标本 Mal'ta（碳定年 2.4 万年前）混合 LD 衰减。作者用现代 CEU 基因组估计混合时间 4.7 万年前，Mal'ta 基因组 2.2 万年前（结合 Mal'ta 年龄与 CEU 一致）。], source: "修改自 Priya Moorjani 等（2016）图 1b")
 
 本文分析一起表明尼安德特人渐渗入解剖学现代人类约 4.5–5 万年前。这个日期非常重要含义：鉴于所有现今非非洲群体从这个渐渗事件继承尼安德特人祖源，这意味着主要走出非洲大迁徙不可能在此日期前开始全球扩散。化石证据知人类远早于此到达欧亚#footnote[早期现代人类化石在欧亚约 10 万年前；见 Harvati 等（2019）。]，但混合数据意味着早期人类扩张必须被 5 万年后这次扩张很大程度上或完全取代。
 
@@ -167,7 +167,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 第一件是罗马尼亚人类下颌骨称 Oase 1，约 4 万年前。该个体约 6–9% 尼安德特人祖源——远高于现代人类。最引人注目的是大部分尼安德特人祖源包含在 3 个各超过 50 cM 的块中。这意味着近期尼安德特人祖先，在过去 4–6 代内#footnote[Fu Q, et al. An early modern human from Romania with a recent Neanderthal ancestor. *Nature*. 2015;524(7564):216-9。]。
 
-#fig("3.84", image("../figures/fig3.84.png", width: 46%), [罗马尼亚约 4 万年前 Oase 1 人类下颌骨，有近期尼安德特人祖先。], source: "Eric Trinkaus 等（2003），经许可使用")
+#fig("3.84", fitimg("figures/fig3.84.png", width: 46%), [罗马尼亚约 4 万年前 Oase 1 人类下颌骨，有近期尼安德特人祖先。], source: "Eric Trinkaus 等（2003），经许可使用")
 
 更惊人者是 Denisova 洞穴非凡骨碎片。Denisova 洞穴在尼安德特人分布范围东缘、Denisovans 分布范围西缘，洞中发现两物种遗骸跨越数万年。但长期不清楚两古人类是否实际同时在那里。
 
@@ -210,7 +210,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 这项工作揭示 Denisovan 混合迷人复杂性：至少三次主要混合事件来自三个深度分化 Denisovan 谱系。一次混合事件在东亚人发现，与西伯利亚 Denisovan 密切相关。另两次只在 Papuans 发现，表明存在两个额外未知 Denisovan 谱系。作者估计它们与西伯利亚 Denisovans 约 30 万年前深度分化！
 
-#fig("3.85", image("../figures/fig3.85.png", width: 82%), [渐渗片段与阿尔泰 Denisovan 的分歧。每图 x 轴显示 Denisovan 渐渗块与阿尔泰 Denisovan 分歧（x 轴按人–Denisovan 分歧缩放）。y 轴对应至少指示大小的混合片段（东亚人大块更少）。色标指示每行最常见分歧水平：红最高，白中等。小块分歧估计噪声更大，因此信号在大尺寸最清晰。], source: "Guy Jacobs 等（2019）图 3，经许可使用")
+#fig("3.85", fitimg("figures/fig3.85.png", width: 82%), [渐渗片段与阿尔泰 Denisovan 的分歧。每图 x 轴显示 Denisovan 渐渗块与阿尔泰 Denisovan 分歧（x 轴按人–Denisovan 分歧缩放）。y 轴对应至少指示大小的混合片段（东亚人大块更少）。色标指示每行最常见分歧水平：红最高，白中等。小块分歧估计噪声更大，因此信号在大尺寸最清晰。], source: "Guy Jacobs 等（2019）图 3，经许可使用")
 
 这一发现——深度分化 Denisovan 谱系与大洋洲人祖先杂交，但未与其他已知人类群体——强烈提示这些 Denisovan 谱系本身已到达大洋洲。
 
@@ -220,13 +220,13 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 到故事这一点（约 2020 年），数据呈现一点难题。古代 Denisovans 仅知于西伯利亚单一洞穴，但现代人类 Denisovan 渐渗分析显示他们必定分布广泛。
 
-#fig("3.86", image("../figures/fig3.86.png", width: 58%), [白人崖溶洞（Baishiya Karst Cave）。这座海拔 3200 米藏传佛教圣地直到约 6 万年前是 Denisovans 家园。], source: "Dongju Zhang，CC BY-SA 4.0")
+#fig("3.86", fitimg("figures/fig3.86.png", width: 58%), [白人崖溶洞（Baishiya Karst Cave）。这座海拔 3200 米藏传佛教圣地直到约 6 万年前是 Denisovans 家园。], source: "Dongju Zhang，CC BY-SA 4.0")
 
 但 Denisova 洞穴实物遗骸非常有限——一根手指、一些骨碎片、一些牙齿，因此对 Denisovans 长相毫无概念。留下关键问题：我们在 Denisova 洞穴之外其他地方有 Denisovans 直接实物证据吗？不知道长相如何知道？
 
 故事下一章来自中国甘肃青藏高原边缘一个洞穴。1980 年一位藏族佛教僧侣用洞穴作圣地时发现一块形态非常不寻常的下颌骨。骨头送到兰州大学，在盒子里放了很多年。近三十年后引起兰州两位科学家 Fahu Chen 和 Dongju Zhang 注意#footnote[Chen F, et al. A late Middle Pleistocene Denisovan mandible from the Tibetan Plateau. *Nature*. 2019;569(7756):409-12。]。放射性测年表明颌骨（现称“夏河下颌骨”）约 16 万年——暗示来自古老型古人类。作者尝试 DNA 测序失败。
 
-#fig("3.87", image("../figures/fig3.87.png", width: 54%), [青藏高原夏河下颌骨。值得注意的是蛋白质测序提示 Denisovan 起源——提供西伯利亚 Denisova 洞穴之外首个 Denisovans 实物遗骸。], source: "Dongju Zhang，CC BY-SA 4.0")
+#fig("3.87", fitimg("figures/fig3.87.png", width: 54%), [青藏高原夏河下颌骨。值得注意的是蛋白质测序提示 Denisovan 起源——提供西伯利亚 Denisova 洞穴之外首个 Denisovans 实物遗骸。], source: "Dongju Zhang，CC BY-SA 4.0")
 
 但他们确实发现降解古蛋白质证据。应用质谱，他们能从六个胶原基因获得肽序列（胶原是骨中主要结构蛋白）。该技术相比 DNA 测序极其有限，但他们鉴定出一个氨基酸变异，夏河下颌骨携带匹配 Denisovan 基因组的衍生等位基因，而可用尼安德特序列和现代基因组都携带祖先等位基因#footnote[古蛋白质组学：Welker F, et al. *PNAS*. 2020；胶原蛋白比 DNA 更持久。]。鉴于尼安德特人与 Denisovans 共享多态性可能，这不是下颌骨是 Denisovan 的确定证据——但至少有提示性#footnote[作者还分析牙釉质蛋白和形态学支持 Denisovan 归属。]。
 
@@ -234,7 +234,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 排除可能现代人类污染后，他们在两个不同层发现清晰 Denisovan 线粒体 DNA 信号，分别约 10 万年和 6 万年。在下图中，两个 Bai shiya 层 mtDNA 与先前 Denisovan 序列聚类：
 
-#fig("3.88", image("../figures/fig3.88.png", width: 70%), [Baishiya mtDNA 与 Denisovans 聚类。系统发育树显示从洞穴沉积物回收 mtDNA 与 Denisova 洞穴 Denisovan mtDNA 密切关系。Sima（拥有 Denisovan 样 mtDNA 的早期尼安德特祖先）用作外群。], source: "Dongju Zhang 等（2020）图 4c，经许可使用")
+#fig("3.88", fitimg("figures/fig3.88.png", width: 70%), [Baishiya mtDNA 与 Denisovans 聚类。系统发育树显示从洞穴沉积物回收 mtDNA 与 Denisova 洞穴 Denisovan mtDNA 密切关系。Sima（拥有 Denisovan 样 mtDNA 的早期尼安德特祖先）用作外群。], source: "Dongju Zhang 等（2020）图 4c，经许可使用")
 
 蛋白质数据结合洞穴 Denisovan 存在确定证据，强烈提示夏河下颌骨是西伯利亚 Denisova 洞穴之外首个鉴定 Denisovan 化石。
 
@@ -242,7 +242,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 总之，虽然 Denisovans 最初从西伯利亚指骨碎片检测到，这根手指代表一个多样古人类支系，分布范围巨大从西伯利亚到西藏、中国东北、南到东南亚岛屿。
 
-#fig("3.89", image("../figures/fig3.89.png", width: 50%), [哈尔滨头骨，约 15 万年前来自中国东北，是暂定归入 Denisovan 谱系的中国化石之一。], source: "Xijun Ni 等（2020）图 2a，CC BY-NC-ND 4.0")
+#fig("3.89", fitimg("figures/fig3.89.png", width: 50%), [哈尔滨头骨，约 15 万年前来自中国东北，是暂定归入 Denisovan 谱系的中国化石之一。], source: "Xijun Ni 等（2020）图 2a，CC BY-NC-ND 4.0")
 
 #sec([尼安德特人与 Denisovans 的群体遗传学])
 
@@ -250,7 +250,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 拿到首批古基因组后，很自然看遗传变异基本性质包括杂合度，即单基因组中杂合位点比例。
 
-#fig("3.90", image("../figures/fig3.90.png", width: 44%), [回忆杂合度衡量两个单倍体基因组对应位置不同位点比例。理想模型下期望杂合度 $H = 4N_e mu$。见第 1.3 和 2.1 章。])
+#fig("3.90", fitimg("figures/fig3.90.png", width: 44%), [回忆杂合度衡量两个单倍体基因组对应位置不同位点比例。理想模型下期望杂合度 $H = 4N_e mu$。见第 1.3 和 2.1 章。])
 
 回忆你基因组中根据祖源大约每 1–2 kb 一个杂合位点——等价每 10 kb 约 5–10 个杂合位点。尼安德特人和 Denisovans 分析显示它们变异少得多，每 10 kb 仅 2 个杂合位点：
 
@@ -278,7 +278,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 此外 PSMC 分析#footnote[回忆 PSMC 用单基因组杂合位点分布估计过去群体大小（第 3.3 章）。]显示尼安德特人和 Denisovans 在灭绝前数十万年有效群体大小低：
 
-#fig("3.91", image("../figures/fig3.91.png", width: 76%), [古人类与现代群体 PSMC 指示尼安德特人和 Denisovans 相比 11 个多样现代群体长期群体大小降低。尼安德特和 Denisovan 线从估计样本年龄开始。时间尺度为距今年，已修改反映现代突变率估计。], source: "修改自 Kay Prüfer 等（2014）图 4，经许可使用")
+#fig("3.91", fitimg("figures/fig3.91.png", width: 76%), [古人类与现代群体 PSMC 指示尼安德特人和 Denisovans 相比 11 个多样现代群体长期群体大小降低。尼安德特和 Denisovan 线从估计样本年龄开始。时间尺度为距今年，已修改反映现代突变率估计。], source: "修改自 Kay Prüfer 等（2014）图 4，经许可使用")
 
 总之尼安德特人和 Denisovans 极长时间有效群体大小很小。鉴于地理范围巨大，这意味着群体密度很低——可能生活在小的分散群体中。低群体大小可能帮助解释为什么这些群体最终在与现代人类生态竞争或冲突中灭绝。
 
@@ -292,7 +292,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 为显示这点，他们用 *B 统计量*衡量任意给定位点周围功能 DNA 元件局部密度#footnote[我们在第 2.7 章讨论背景选择时遇到 $B$；见 Figure 2.123。]，#footnote[低 $B$ 表示高功能密度；McVicker 等（2009）定义。]。下图中基因组分 5 个 $B$ 箱。如你所见平均尼安德特人祖源比例在 Bin 1（功能序列密度最高）远低于 Bin 5（密度最低）：
 
-#fig("3.92", image("../figures/fig3.92.png", width: 70%), [尼安德特人祖源从功能区域耗竭。图中显示欧洲人（红）和东亚人（蓝）平均尼安德特人祖源随 McVicker $B$ 变化。], source: "修改自 Sriram Sankararaman 等（2014）图 2，经许可使用")
+#fig("3.92", fitimg("figures/fig3.92.png", width: 70%), [尼安德特人祖源从功能区域耗竭。图中显示欧洲人（红）和东亚人（蓝）平均尼安德特人祖源随 McVicker $B$ 变化。], source: "修改自 Sriram Sankararaman 等（2014）图 2，经许可使用")
 
 这与中性模型预测形成鲜明对比，因为中性下预期尼安德特人祖源均匀分布基因组，不管功能元件。相反若把低功能密度区域（Bin 5）近似中性基线，这意味着选择必定已从功能区域清除古人类祖源。
 
@@ -302,7 +302,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 这些物种形成早期阶段杂种仍可活可育但通常适合度降低。这反过来驱动针对导致不亲和特定等位基因的选择。虽然还不知道哪些基因或调控元件演化出不亲和性，可预测平均而言它们更可能在功能元件密度更高基因组区域。因此模型预测在人类祖源占多数群体中倾向针对尼安德特 DNA 选择，且该选择平均在低 $B$ 区域最强#footnote[模型预测选择强度与功能密度和重组率有关：Sankararaman 等（2014）。]。
 
-#fig("3.93", image("../figures/fig3.93.png", width: 54%), [杂种不亲和性驱动当代剑尾鱼选择，方式与模型 1 非常相似。在两个物种杂交群体中，选择针对对初始混合群体贡献较小的物种遗传物质。], source: "Molly Shumer 等（2014）图 1A，CC BY 3.0")
+#fig("3.93", fitimg("figures/fig3.93.png", width: 54%), [杂种不亲和性驱动当代剑尾鱼选择，方式与模型 1 非常相似。在两个物种杂交群体中，选择针对对初始混合群体贡献较小的物种遗传物质。], source: "Molly Shumer 等（2014）图 1A，CC BY 3.0")
 
 *模型 2：遗传负荷。* 尼安德特人和 Denisovans 因小 $N_e$ 有高有害等位基因负荷。第二个模型提出相反，尼安德特人和 Denisovans 可能有过多有害等位基因，混合后选择行动移除它们#footnote[遗传负荷模型：Sankararaman 等（2014）；以及 Harris K, Nielsen R. *PLoS Genetics*. 2016。]。
 
@@ -314,7 +314,7 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 那么我们从古人类得到好东西了吗？古人类混合只是遗传负担——还是得到有用东西？直观预期古人类可能对欧亚气候和病原体有有用适应——毕竟他们祖先在现代人类到达前已在欧亚数十万年。
 
-#fig("3.94", image("../figures/fig3.94.png", width: 46%), [雪靴兔的适应性渐渗。图片显示雪靴兔典型白色冬毛。在冬季雪覆盖较少地区，一些雪靴兔有棕色冬毛——这由于从相关物种 jackrabbits 渐渗的等位基因。], source: "Jacob W Frank，公有领域")
+#fig("3.94", fitimg("figures/fig3.94.png", width: 46%), [雪靴兔的适应性渐渗。图片显示雪靴兔典型白色冬毛。在冬季雪覆盖较少地区，一些雪靴兔有棕色冬毛——这由于从相关物种 jackrabbits 渐渗的等位基因。], source: "Jacob W Frank，公有领域")
 
 其他物种有许多*适应性渐渗*（adaptive introgression）例子，有利变异或单倍型在稀有杂交事件中在近缘物种间传递，然后可在受体群体扩散到高频率，常使适应新环境#footnote[适应性渐渗综述：Suarez-Gonzalez A, et al. *Trends in Ecology & Evolution*. 2018；以及 Hedrick PW. *Current Biology*. 2013。]。
 
@@ -326,13 +326,13 @@ DNA 衰减速率也极大取决于气候：冷冻样本理想（但冷冻人类�
 
 回答关键来自与古基因组比较。虽然藏族单倍型与其他人类单倍型远缘，它与已发表 Denisovan 基因组几乎相同：
 
-#fig("3.95", image("../figures/fig3.95.png", width: 78%), [藏族 EPAS1 单倍型匹配 Denisovan 基因组。图中显示 EPAS1 处 32.7 kb 区域单倍型变异。单倍型显示为行，SNP 为列，衍生等位基因黑色。顶部蓝箭头指示五个 SNP 块，在 Denisovans 与几乎所有藏族有利单倍型拷贝间相同。], source: "修改自 Emilia Huerta-Sánchez 等（2014）图 2，经许可使用")
+#fig("3.95", fitimg("figures/fig3.95.png", width: 78%), [藏族 EPAS1 单倍型匹配 Denisovan 基因组。图中显示 EPAS1 处 32.7 kb 区域单倍型变异。单倍型显示为行，SNP 为列，衍生等位基因黑色。顶部蓝箭头指示五个 SNP 块，在 Denisovans 与几乎所有藏族有利单倍型拷贝间相同。], source: "修改自 Emilia Huerta-Sánchez 等（2014）图 2，经许可使用")
 
 有了这些观察，EPAS1 故事更有趣。藏族高海拔关键适应之一实际从 Denisovans 渐渗。2014 年这特别神秘因为当时 Denisovan 遗骸只在西伯利亚 Denisova 洞穴检测到，尽管现在我们确实知道 Denisovans 实际在西藏。所以可推测高海拔适应 EPAS1 等位基因起源于藏族 Denisovans。不过故事仍有缺口：为什么西伯利亚 Denisovans 携带高海拔等位基因？这个等位基因如何传给现代藏族人，因为这个群体在西藏大概不够久直接接收等位基因#footnote[Denisovan 渐渗 EPAS1 单倍型进入现代人类可能通过中间群体；时间仍复杂。]。
 
 EPAS1 仍是我们从古人类适应性渐渗最强例子。其他频率增加的古老单倍型可能在免疫、病原体相互作用、色素沉着和代谢等过程中起作用#footnote[其他适应性渐渗候选：免疫基因如 TLR6/TLR1、HLA；以及缺氧适应。]。然而全基因组范围，古人类渐渗在驱动人类表型变异中总体重要性可能相当有限，尤其鉴于大多数古人类功能变异已被选择反对#footnote[大多数古人类功能变异受负选择；EPAS1 等少数例外。]。
 
-#fig("3.96", image("../figures/fig3.96.png", width: 48%), [切达人（Cheddar Man），1.03 万年前来自英格兰切达。1996 年电视节目声称找到当地小学教师是切达人后裔（！）——虽然如此直接特定联系一直难以置信，我们现在知道实际上当时英国人口几乎完全被随后移民浪潮取代。切达人是我们将很快见到的西狩猎采集者群体一部分。], source: "user:geni，CC BY-NC-SA 4.0")
+#fig("3.96", fitimg("figures/fig3.96.png", width: 48%), [切达人（Cheddar Man），1.03 万年前来自英格兰切达。1996 年电视节目声称找到当地小学教师是切达人后裔（！）——虽然如此直接特定联系一直难以置信，我们现在知道实际上当时英国人口几乎完全被随后移民浪潮取代。切达人是我们将很快见到的西狩猎采集者群体一部分。], source: "user:geni，CC BY-NC-SA 4.0")
 
 到目前为止我们关注用古 DNA 研究古人类及其与 *Homo sapiens* 关系。本章最后一节转向用古 DNA 研究我们自己史前史。
 
@@ -350,7 +350,7 @@ EPAS1 仍是我们从古人类适应性渐渗最强例子。其他频率增加�
 
 第 3.1 章讨论现今欧洲群体结构。如经典图（Figure 3.17，此处页边重现）所示，遗传变异与地理显著对应。什么过程产生这种模式？
 
-#fig("3.97", image("../figures/fig3.97.png", width: 62%), [基因映照地理：欧洲内部（2008）。现代欧洲人 PCA 投影。稍微旋转 PCA 轴后，PCA 投影显著反映国家地理位置，仅轻微扭曲。], source: "John Novembre 等（2008）图 1A，经许可使用")
+#fig("3.97", fitimg("figures/fig3.97.png", width: 62%), [基因映照地理：欧洲内部（2008）。现代欧洲人 PCA 投影。稍微旋转 PCA 轴后，PCA 投影显著反映国家地理位置，仅轻微扭曲。], source: "John Novembre 等（2008）图 1A，经许可使用")
 
 #subsec([两个模型与一条线索])
 
@@ -368,7 +368,7 @@ EPAS1 仍是我们从古人类适应性渐渗最强例子。其他频率增加�
 
 1991 年 9 月，意大利奥地利边界 Ötzal 阿尔卑斯山两位徒步者发现被冰雪部分覆盖的男尸。起初以为是在山中死亡的现代徒步者，但很快清楚实际是古代冷冻木乃伊——现定年约 5300 年前（农业到达后）。
 
-#fig("3.98", image("../figures/fig3.98.png", width: 46%), [冰人 Ötzi。具 5300 年历史尸体发现于意大利和奥地利边界部分埋在冰雪中。], source: "Andreas Keller 等（2012）图 1，CC BY-NC-SA 3.0")
+#fig("3.98", fitimg("figures/fig3.98.png", width: 46%), [冰人 Ötzi。具 5300 年历史尸体发现于意大利和奥地利边界部分埋在冰雪中。], source: "Andreas Keller 等（2012）图 1，CC BY-NC-SA 3.0")
 
 检查遗骸显示 Ötzi 携带铜斧、弓箭、浆果等财产在山中行走。一个肩膀被箭射中，很可能死因。最后几餐包括羱羊和鹿肉以及单粒小麦，可能在面包中。
 
@@ -376,11 +376,11 @@ EPAS1 仍是我们从古人类适应性渐渗最强例子。其他频率增加�
 
 人们可能天真预期他与中欧其他人聚类。但如下所示，他实际与现代大多数欧洲人分开聚类：事实上与现代撒丁岛人最相似！为什么？#footnote[撒丁岛位于地中海中部，在 Ötzi 发现地以南约 1000 km。]
 
-#fig("3.99", image("../figures/fig3.99.png", width: 66%), [Ötzi 基因组与现代撒丁岛人最相似。图中显示现代欧洲人和 Ötzi PCA（每点一个个体）。图左下区域包含来自两个数据集的撒丁岛个体。], source: "修改自 Andreas Keller 等（2012）图 3f，CC BY-NC-SA 3.0")
+#fig("3.99", fitimg("figures/fig3.99.png", width: 66%), [Ötzi 基因组与现代撒丁岛人最相似。图中显示现代欧洲人和 Ötzi PCA（每点一个个体）。图左下区域包含来自两个数据集的撒丁岛个体。], source: "修改自 Andreas Keller 等（2012）图 3f，CC BY-NC-SA 3.0")
 
 这个谜题答案指向塑造现代欧洲遗传结构最重要事件之一。我们很快讲。（现在给提示：不是因为 Ötzi 实际是撒丁岛人在阿尔卑斯滑雪度假出了可怕差错！）
 
-#fig("3.100", image("../figures/fig3.100.png", width: 50%), [肖维洞穴马，约 3.6 万年前。法国肖维–蓬达尔克洞穴壁显示大哺乳动物画包括马、狮、鬣狗、熊、鹿和披毛犀，以及人手印，用木炭和赭石绘制。], source: "Thomas T，CC BY-SA 3.0")
+#fig("3.100", fitimg("figures/fig3.100.png", width: 50%), [肖维洞穴马，约 3.6 万年前。法国肖维–蓬达尔克洞穴壁显示大哺乳动物画包括马、狮、鬣狗、熊、鹿和披毛犀，以及人手印，用木炭和赭石绘制。], source: "Thomas T，CC BY-SA 3.0")
 
 这件非凡艺术定年约最早与现代欧洲人有可检测遗传联系的欧洲人时代。
 
@@ -408,11 +408,11 @@ EPAS1 仍是我们从古人类适应性渐渗最强例子。其他频率增加�
 
 欧洲最后一次主要重塑来自东方。*颜那亚人*（Yamnaya）是生活在俄罗斯草原的绵羊和牛牧民。约 5000 年前他们从东方获得马匹并学会制造马车。这突然给他们放牧新机动性和长途携带补给能力。现在他们也扫入欧洲。接下来一千年他们向西向南扩散，在该地区贡献基因和文化。不同于较早农民扩张，草原扩张没有取代现存群体，而是扩散时常与他们混合。到 4000 年前草原扩张完全重塑欧洲遗传。
 
-#fig("3.101", image("../figures/fig3.101.png", width: 44%), [绳纹器陶器（Corded Ware）。这种风格由俄罗斯草原颜那亚人发展并在草原扩张中带入欧洲。定年 4800–4300 年前，德国。], source: "Einsamer Schütze，CC BY-SA 3.0")
+#fig("3.101", fitimg("figures/fig3.101.png", width: 44%), [绳纹器陶器（Corded Ware）。这种风格由俄罗斯草原颜那亚人发展并在草原扩张中带入欧洲。定年 4800–4300 年前，德国。], source: "Einsamer Schütze，CC BY-SA 3.0")
 
 这些替换如下所示。Clemens Weiß 用聚类程序 ADMIXTURE 建模约 3500 个古代和现代样本中三个主要祖源成分：WHG、安纳托利亚农民、草原/颜那亚，加上在东南欧相关的第四个伊朗成分。下面地图戏剧性显示平均祖源成分如何随时空变化#footnote[关于欧洲祖源时空变化，见 Clemens Weiß 未发表分析；以及 Haak 等（2015）。]：
 
-#fig("3.102", image("../figures/fig3.102.png", width: 86%), [过去 1 万年欧洲祖源变化。每幅地图显示特定时间切片（行）中特定祖源成分（列）的祖源分数等高线。等高线数值如右侧灰度图例。箭头指示主要人口扩张。这些地图通过运行 ADMIXTURE 并对时空比例拟合 3D 高斯过程模型估计。], source: "GP 开发、数据分析及未发表图由 Clemens Weiß 善意提供，CC BY 4")
+#fig("3.102", fitimg("figures/fig3.102.png", width: 86%), [过去 1 万年欧洲祖源变化。每幅地图显示特定时间切片（行）中特定祖源成分（列）的祖源分数等高线。等高线数值如右侧灰度图例。箭头指示主要人口扩张。这些地图通过运行 ADMIXTURE 并对时空比例拟合 3D 高斯过程模型估计。], source: "GP 开发、数据分析及未发表图由 Clemens Weiß 善意提供，CC BY 4")
 
 图清晰显示关键群体移动：
 

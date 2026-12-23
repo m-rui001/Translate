@@ -272,8 +272,8 @@
   content((1.2, 5.4), text(size: 8.0pt, weight: "bold", fill: luma(35))[资讯门户])
   // 左侧正文卡片
   rect((0.45, 0.55), (6.55, 4.8), fill: white, stroke: (paint: luma(190), thickness: 0.6pt), radius: 0.08)
-  content((1.1, 4.35), text(size: 9.0pt, weight: "bold", fill: luma(25))[人工智能的政治影响])
-  content((1.1, 3.95), text(size: 6.8pt, fill: soft)[技术与治理 · 评论])
+  content((0.85, 4.35), text(size: 9.0pt, weight: "bold", fill: luma(25))[人工智能的政治影响], anchor: "west")
+  content((0.85, 3.95), text(size: 6.8pt, fill: soft)[技术与治理 · 评论], anchor: "west")
   for i in range(5) {
     let y = 3.35 - i * 0.5
     rect((0.85, y), (6.15, y + 0.09), fill: luma(215), stroke: none)
@@ -291,8 +291,8 @@
   )
   for (i, (lab, col)) in recs.enumerate() {
     let y = 3.45 - i * 1.18
-    rect((7.15, y - 0.45), (8.2, y + 0.25), fill: col, stroke: none, radius: 0.06)
-    content((8.45, y - 0.08), text(size: 7.1pt, fill: luma(30))[#lab])
+    rect((7.15, y - 0.42), (10.45, y + 0.22), fill: col, stroke: none, radius: 0.06)
+    content((7.28, y - 0.10), text(size: 7.1pt, fill: luma(30))[#lab], anchor: "west")
   }
   // 箭头标注
   line((5.8, 5.38), (7.2, 4.72), stroke: (paint: orange, thickness: 0.8pt), mark: (end: "stealth", scale: 0.5, fill: orange))

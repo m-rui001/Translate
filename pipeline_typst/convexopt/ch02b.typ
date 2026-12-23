@@ -628,22 +628,22 @@ Peaceman–Rachford 与 Douglas–Rachford 分裂方法最早于 1955 年与 195
   (b) 对一切 $v in V$ 有 $NN_V(v) = V^perp$；
   (c) $Pi_V + Pi_(V^perp) = bb(I)$。]
 
-#exer("2.35")[凸锥的指示函数。设 $K subset.eq RR^n$ 是非空闭凸锥，即 $K$ 是非空闭集且对一切 $theta_1, theta_2 >= 0$，$x_1, x_2 in K => theta_1 x_1 + theta_2 x_2 in K$。设 $K^* = {u in RR^n | ⟨u, x⟩ >= 0 forall x in K}$ 为 $K$ 的对偶锥。证明：
+#exer("2.35")[凸锥的指示函数。设 $K subset.eq RR^n$ 是非空闭凸锥，即 $K$ 是非空闭集且对一切 $theta_1, theta_2 >= 0$，#box($x_1, x_2 in K => theta_1 x_1 + theta_2 x_2 in K$)。设 $K^* = {u in RR^n | ⟨u, x⟩ >= 0 forall x in K}$ 为 $K$ 的对偶锥。证明：
   (a) $(delta_K)^* = delta_(-K^*)$；
   (b) 对一切 $x in K$ 有 $NN_K(x) = {u in -K^* | ⟨u, x⟩ = 0}$；
   (c) $Pi_K + Pi_(-K^*) = bb(I)$。
   *注记。* 本题包含习题 2.34。]
 
-#exer("2.36")[算子的共识技巧。证明问题 $"求" x in RR^n: 0 in sum_(i=1)^m bb(A)_i x$（其中 $bb(A)_1, dots, bb(A)_m$ 是（多值）算子）等价于 $"求" x_1, dots, x_m in RR^n: 0 in mat(bb(A)_1 (x_1); dots.v; bb(A)_m (x_m)) + NN_C (x_1, dots, x_m)$，其中 $C = {(x_1, dots, x_m) in RR^(n m) | x_1 = dots.c = x_m}$ 是共识集。
+#exer("2.36")[算子的共识技巧。证明问题 $"求" x in RR^n: 0 in sum_(i=1)^m bb(A)_i x$（其中 $bb(A)_1, dots, bb(A)_m$ 是（多值）算子）#box[等价于] $"求" x_1, dots, x_m in RR^n: 0 in mat(bb(A)_1 (x_1); dots.v; bb(A)_m (x_m)) + NN_C (x_1, dots, x_m)$，其中 #box($C = {(x_1, dots, x_m) in RR^(n m) | x_1 = dots.c = x_m}$) 是共识集。
   *提示。* 证明 $C^perp = {(u_1, dots, u_m) in RR^(n m) | u_1 + dots.c + u_m = 0}$，并使用习题 2.34。]
 
-#exer("2.37")[变度量 DRS。考虑问题 $"求" x in RR^n: 0 in (bb(A) + bb(B))x$，其中 $bb(A)$ 与 $bb(B)$ 极大单调。假设 $Zer(bb(A) + bb(B)) != emptyset$。设 $M in RR^(n times n)$ 是对称正定矩阵。证明采用变度量 DRS 的 FPI
+#exer("2.37")[变度量 DRS。考虑问题 $"求" x in RR^n: 0 in (bb(A) + bb(B))x$，其中 $bb(A)$ 与 $bb(B)$ 极大单调。假设 #box($Zer(bb(A) + bb(B)) != emptyset$)。设 $M in RR^(n times n)$ 是对称正定矩阵。证明采用变度量 DRS 的 FPI
 
   #align(center, math.equation(block: true, numbering: none, $x^(k+1\/2) = bb(J)_(M^(-1) bb(B))(z^k); quad x^(k+1) = bb(J)_(M^(-1) bb(A))(2 x^(k+1\/2) - z^k); quad z^(k+1) = z^k + x^(k+1) - x^(k+1\/2)$))
 
   收敛。]
 
-#exer("2.38")[PPXA。考虑问题 $argmin_(x in RR^n) sum_(i=1)^m g_i (x)$，其中 $g_1, dots, g_m$ 是 $RR^n$ 上的 CCP 函数。设 $theta_1, dots, theta_m in RR$ 满足 $theta_i > 0$（$i = 1, dots, m$）且 $theta_1 + dots.c + theta_m = 1$。定义加权平均 $z_theta^k = theta_1 z_1^k + dots.c + theta_m z_m^k$，并记 $overline(z)_theta^k = (z_theta^k, dots, z_theta^k) in RR^(m n)$。并行邻近算法（PPXA）为
+#exer("2.38")[PPXA。考虑问题 $argmin_(x in RR^n) sum_(i=1)^m g_i (x)$，其中 $g_1, dots, g_m$ 是 $RR^n$ 上的 CCP 函数。设 #box($theta_1, dots, theta_m in RR$) 满足 $theta_i > 0$（$i = 1, dots, m$）且 $theta_1 + dots.c + theta_m = 1$。定义加权平均 $z_theta^k = theta_1 z_1^k + dots.c + theta_m z_m^k$，并记 $overline(z)_theta^k = (z_theta^k, dots, z_theta^k) in RR^(m n)$。并行邻近算法（PPXA）为
 
   #align(center, math.equation(block: true, numbering: none, $x_i^(k+1) = Prox_((1\/theta_i) g_i)(2 overline(z)_theta^k - z_i^k) quad (i = 1, dots, m); quad overline(z)^(k+1) = overline(z)^k + overline(x)^(k+1) - overline(z)_theta^k.$))
 

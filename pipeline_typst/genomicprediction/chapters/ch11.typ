@@ -486,7 +486,12 @@ runs.sp<-tuning_run("Code_Tuning_With_Flags_00.R",runs_dir = '_tuningE1',flags=l
  #### Ordering in the same way all grids
  runs.sp=runs.sp[order(runs.sp$flag_units,runs.sp$flag_dropout1),]
  runs.sp$grid_length=1:nrow(runs.sp)
- Parameters=data.frame(grid_length=runs.sp$grid_length,metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,epochs_completed=runs.sp$epochs_completed,flag_learning_rate=runs.sp$flag_learning_rate, flag_activation1=runs.sp$flag_activation1)
+ Parameters=data.frame(grid_length=runs.sp$grid_length,
+  metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,
+  flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,
+  epochs_completed=runs.sp$epochs_completed,
+  flag_learning_rate=runs.sp$flag_learning_rate,
+  flag_activation1=runs.sp$flag_activation1)
  Hyperpar=rbind(Hyperpar,data.frame(Parameters))
  }
 #####d) Summarizing the five inner fold by hyperparameter combination
@@ -566,7 +571,7 @@ MSE
 
 === 例 11.3 使用 dropout 的五折 CV 的 MaizeToy 示例
 
-接下来,我们对 MaizeToy 数据集执行五折 CV,但使用不同的 dropout 百分比,dropout 是一种正则化类型。需要指出的是,现在除了报告每一折的 MSE 外,我们还提供每个环境的 MSE。首先提供每个环境的 MSE,然后对五折取平均,输入为环境信息 + 品系信息(考虑标记信息)。获得这些结果所用的代码见附录 2。该代码也使用 `Code_Tuning_With_Flags_00.R`,但现在网格搜索不只针对两个超参数,因为我们为以下超参数使用两个值:units、batchsize 和 learning\_rate,这意味着需要评估的总组合数等于 $2^3 = 8$;而其余四个超参数 validation split、dropout、激活函数和 epoch 数分别固定为 0.20、0、relu 和 1000。下面给出附录 2 代码的关键部分:
+接下来,我们对 MaizeToy 数据集执行五折 CV,但使用不同的 dropout 百分比,dropout 是一种正则化类型。需要指出的是,现在除了报告每一折的 MSE 外,我们还提供每个环境的 MSE。首先提供每个环境的 MSE,然后对五折取平均,输入为环境信息 + 品系信息(考虑标记信息)。获得这些结果所用的代码见附录 2。该代码也使用 `Code_Tuning_With_Flags_00.R`,但现在网格搜索不只针对两个超参数,因为我们为以下超参数使用两个值:units、batchsize 和 #raw("learning_rate"),这意味着需要评估的总组合数等于 $2^3 = 8$;而其余四个超参数 validation split、dropout、激活函数和 epoch 数分别固定为 0.20、0、relu 和 1000。下面给出附录 2 代码的关键部分:
 
 ```
 runs.sp<-tuning_run("Code_Tuning_With_Flags_00.R",flags=list(dropout1= c(0),
@@ -598,9 +603,9 @@ table(columns: (1.16fr, 1.37fr, 0.74fr, 0.74fr, 0.84fr, 0.74fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
   table.cell(align: left + horizon)[0],
   table.cell(align: left + horizon)[EBU],
@@ -722,9 +727,9 @@ table(columns: (1.16fr, 1.37fr, 0.74fr, 0.84fr, 0.84fr, 0.74fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
   table.cell(align: left + horizon)[0],
   table.cell(align: left + horizon)[EBU],
@@ -865,9 +870,9 @@ table(columns: (1.26fr, 1.37fr, 0.74fr, 0.74fr, 0.84fr, 0.74fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
   table.cell(align: left + horizon)[1],
   table.cell(align: left + horizon)[EBU],
@@ -972,9 +977,9 @@ table(columns: (1.26fr, 0.55fr, 0.74fr, 0.84fr, 0.84fr, 0.84fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
   table.cell(align: left + horizon)[1],
   table.cell(align: left + horizon)[EBU],
@@ -1074,7 +1079,7 @@ model_Sec %>%
  layer_dense(units =1, activation =”linear”)
 ```
 
-这段代码唯一新增的部分是包含 `kernel_regularizer = regularizer_l2(Reg_l2_O)` 的部分,它指定 Ridge 正则化;在 `Ridge_values` 中使用了以下值:0.001、0.01、0.1、0.5、1。这里的网格由四个值组成,原因是有两个 unit 值(33、67)和两个批量大小值(28、56);我们使用 `sample = 1`,这意味着四个超参数都被评估。这些值中的每一个都会向网络总损失添加 Ridge\_val×weight\_coefficient\_value。由于该惩罚仅在训练时添加,该网络在训练时的损失将比测试时大得多。要重现这些结果,你可以在附录 A3 和 A4 中用上面提供的模型规范替换每次需要修改的 `kernel_regularizer = regularizer_l2(Reg_l2_O)` 中对应的 Ridge 正则化参数值。
+这段代码唯一新增的部分是包含 `kernel_regularizer = regularizer_l2(Reg_l2_O)` 的部分,它指定 Ridge 正则化;在 `Ridge_values` 中使用了以下值:0.001、0.01、0.1、0.5、1。这里的网格由四个值组成,原因是有两个 unit 值(33、67)和两个批量大小值(28、56);我们使用 `sample = 1`,这意味着四个超参数都被评估。这些值中的每一个都会向网络总损失添加 $"Ridge"_"val" times "weight"_"coefficient"_"value"$。由于该惩罚仅在训练时添加,该网络在训练时的损失将比测试时大得多。要重现这些结果,你可以在附录 A3 和 A4 中用上面提供的模型规范替换每次需要修改的 `kernel_regularizer = regularizer_l2(Reg_l2_O)` 中对应的 Ridge 正则化参数值。
 
 表 11.6 给出了不考虑 G × E 互作、使用以下 L2 正则化 lambda 值(0.001、0.01、0.1、0.5、1)并采用早停方法实施的输出。从表 11.6 可以看到,使用 L2 正则化超参数值 0.01 时获得最佳性能。
 
@@ -1088,9 +1093,9 @@ table(columns: (1.05fr, 1.37fr, 0.74fr, 0.74fr, 0.84fr, 0.74fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
   table.cell(align: left + horizon)[0.001],
   table.cell(align: left + horizon)[EBU],
@@ -1212,9 +1217,9 @@ table(columns: (1.05fr, 1.37fr, 0.74fr, 0.84fr, 0.84fr, 0.84fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
   table.cell(align: left + horizon)[0.001],
   table.cell(align: left + horizon)[EBU],
@@ -1332,13 +1337,13 @@ table(columns: (1.37fr, 1.37fr, 0.74fr, 0.84fr, 0.84fr, 0.84fr, 1.05fr),
   inset: 3pt,
   fill: (x, y) => if y < 1 { luma(238) } else { none },
   table.header(
-    table.cell(align: left + horizon)[#text(weight: "bold")[L1\_L2 值]],
+    table.cell(align: left + horizon)[#text(weight: "bold")[#raw("L1_L2") 值]],
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
   table.cell(align: left + horizon)[0.001],
   table.cell(align: left + horizon)[EBU],
@@ -1462,151 +1467,151 @@ table(columns: (2.11fr, 1.37fr, 0.74fr, 0.95fr, 0.84fr, 0.84fr, 1.05fr),
     table.cell(align: left + horizon)[#text(weight: "bold")[环境]],
     table.cell(align: left + horizon)[#text(weight: "bold")[性状]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MSE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MSE]],
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MSE]]],
     table.cell(align: center + horizon)[#text(weight: "bold")[MAAPE]],
-    table.cell(align: center + horizon)[#text(weight: "bold")[SE\_MAAPE]]
+    table.cell(align: center + horizon)[#text(weight: "bold")[SE#sub[MAAPE]]]
   ),
-  table.cell(align: left + horizon)[optimizer\_adam],
+  table.cell(align: left + horizon)[#raw("optimizer_adam")],
   table.cell(align: left + horizon)[EBU],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.7009],
   table.cell(align: center + horizon)[0.2456],
   table.cell(align: center + horizon)[0.1679],
   table.cell(align: center + horizon)[0.0098],
-  table.cell(align: left + horizon)[optimizer\_adam],
+  table.cell(align: left + horizon)[#raw("optimizer_adam")],
   table.cell(align: left + horizon)[KAK],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[0.6735],
   table.cell(align: center + horizon)[0.1827],
   table.cell(align: center + horizon)[0.1254],
   table.cell(align: center + horizon)[0.019],
-  table.cell(align: left + horizon)[optimizer\_adam],
+  table.cell(align: left + horizon)[#raw("optimizer_adam")],
   table.cell(align: left + horizon)[KTI],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.4192],
   table.cell(align: center + horizon)[0.295],
   table.cell(align: center + horizon)[0.1505],
   table.cell(align: center + horizon)[0.0157],
-  table.cell(align: left + horizon)[optimizer\_sgd],
+  table.cell(align: left + horizon)[#raw("optimizer_sgd")],
   table.cell(align: left + horizon)[EBU],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.457],
   table.cell(align: center + horizon)[0.3499],
   table.cell(align: center + horizon)[0.1702],
   table.cell(align: center + horizon)[0.0264],
-  table.cell(align: left + horizon)[optimizer\_sgd],
+  table.cell(align: left + horizon)[#raw("optimizer_sgd")],
   table.cell(align: left + horizon)[KAK],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[0.4953],
   table.cell(align: center + horizon)[0.1385],
   table.cell(align: center + horizon)[0.1074],
   table.cell(align: center + horizon)[0.014],
-  table.cell(align: left + horizon)[optimizer\_sgd],
+  table.cell(align: left + horizon)[#raw("optimizer_sgd")],
   table.cell(align: left + horizon)[KTI],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.2861],
   table.cell(align: center + horizon)[0.2312],
   table.cell(align: center + horizon)[0.1457],
   table.cell(align: center + horizon)[0.0236],
-  table.cell(align: left + horizon)[optimizer\_rmsprop],
+  table.cell(align: left + horizon)[#raw("optimizer_rmsprop")],
   table.cell(align: left + horizon)[EBU],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.7165],
   table.cell(align: center + horizon)[0.2187],
   table.cell(align: center + horizon)[0.1682],
   table.cell(align: center + horizon)[0.0093],
-  table.cell(align: left + horizon)[optimizer\_rmsprop],
+  table.cell(align: left + horizon)[#raw("optimizer_rmsprop")],
   table.cell(align: left + horizon)[KAK],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[0.862],
   table.cell(align: center + horizon)[0.2246],
   table.cell(align: center + horizon)[0.1484],
   table.cell(align: center + horizon)[0.0242],
-  table.cell(align: left + horizon)[optimizer\_rmsprop],
+  table.cell(align: left + horizon)[#raw("optimizer_rmsprop")],
   table.cell(align: left + horizon)[KTI],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.5172],
   table.cell(align: center + horizon)[0.2486],
   table.cell(align: center + horizon)[0.1582],
   table.cell(align: center + horizon)[0.0103],
-  table.cell(align: left + horizon)[optimizer\_adagrad],
+  table.cell(align: left + horizon)[#raw("optimizer_adagrad")],
   table.cell(align: left + horizon)[EBU],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[32.0716],
   table.cell(align: center + horizon)[2.8222],
   table.cell(align: center + horizon)[0.7224],
   table.cell(align: center + horizon)[0.009],
-  table.cell(align: left + horizon)[optimizer\_adagrad],
+  table.cell(align: left + horizon)[#raw("optimizer_adagrad")],
   table.cell(align: left + horizon)[KAK],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[19.0737],
   table.cell(align: center + horizon)[1.3223],
   table.cell(align: center + horizon)[0.7157],
   table.cell(align: center + horizon)[0.0146],
-  table.cell(align: left + horizon)[optimizer\_adagrad],
+  table.cell(align: left + horizon)[#raw("optimizer_adagrad")],
   table.cell(align: left + horizon)[KTI],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[26.0565],
   table.cell(align: center + horizon)[1.9791],
   table.cell(align: center + horizon)[0.7131],
   table.cell(align: center + horizon)[0.0079],
-  table.cell(align: left + horizon)[optimizer\_adadelta],
+  table.cell(align: left + horizon)[#raw("optimizer_adadelta")],
   table.cell(align: left + horizon)[EBU],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[39.5482],
   table.cell(align: center + horizon)[2.2787],
   table.cell(align: center + horizon)[0.7805],
   table.cell(align: center + horizon)[0.0018],
-  table.cell(align: left + horizon)[optimizer\_adadelta],
+  table.cell(align: left + horizon)[#raw("optimizer_adadelta")],
   table.cell(align: left + horizon)[KAK],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[24.0182],
   table.cell(align: center + horizon)[0.9201],
   table.cell(align: center + horizon)[0.7783],
   table.cell(align: center + horizon)[0.007],
-  table.cell(align: left + horizon)[optimizer\_adadelta],
+  table.cell(align: left + horizon)[#raw("optimizer_adadelta")],
   table.cell(align: left + horizon)[KTI],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[33.2928],
   table.cell(align: center + horizon)[2.8686],
   table.cell(align: center + horizon)[0.7779],
   table.cell(align: center + horizon)[0.0041],
-  table.cell(align: left + horizon)[optimizer\_adamax],
+  table.cell(align: left + horizon)[#raw("optimizer_adamax")],
   table.cell(align: left + horizon)[EBU],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.4955],
   table.cell(align: center + horizon)[0.1743],
   table.cell(align: center + horizon)[0.1664],
   table.cell(align: center + horizon)[0.0117],
-  table.cell(align: left + horizon)[optimizer\_adamax],
+  table.cell(align: left + horizon)[#raw("optimizer_adamax")],
   table.cell(align: left + horizon)[KAK],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[0.427],
   table.cell(align: center + horizon)[0.117],
   table.cell(align: center + horizon)[0.0932],
   table.cell(align: center + horizon)[0.0093],
-  table.cell(align: left + horizon)[optimizer\_adamax],
+  table.cell(align: left + horizon)[#raw("optimizer_adamax")],
   table.cell(align: left + horizon)[KTI],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.2982],
   table.cell(align: center + horizon)[0.2195],
   table.cell(align: center + horizon)[0.1522],
   table.cell(align: center + horizon)[0.0229],
-  table.cell(align: left + horizon)[optimizer\_nadam],
+  table.cell(align: left + horizon)[#raw("optimizer_nadam")],
   table.cell(align: left + horizon)[EBU],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.709],
   table.cell(align: center + horizon)[0.2438],
   table.cell(align: center + horizon)[0.168],
   table.cell(align: center + horizon)[0.0098],
-  table.cell(align: left + horizon)[optimizer\_nadam],
+  table.cell(align: left + horizon)[#raw("optimizer_nadam")],
   table.cell(align: left + horizon)[KAK],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[0.6759],
   table.cell(align: center + horizon)[0.1839],
   table.cell(align: center + horizon)[0.1255],
   table.cell(align: center + horizon)[0.0191],
-  table.cell(align: left + horizon)[optimizer\_nadam],
+  table.cell(align: left + horizon)[#raw("optimizer_nadam")],
   table.cell(align: left + horizon)[KTI],
   table.cell(align: left + horizon)[产量],
   table.cell(align: center + horizon)[1.4208],
@@ -1684,7 +1689,12 @@ for (o in 1:5){
  ###### Ordering in the same way all grids
  runs.sp=runs.sp[order(runs.sp$flag_units,runs.sp$flag_dropout1),]
  runs.sp$grid_length=1:nrow(runs.sp)
- Parameters=data.frame(grid_length=runs.sp$grid_length,metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,epochs_completed=runs.sp$epochs_completed,flag_learning_rate=runs.sp$flag_learning_rate, flag_activation1=runs.sp$flag_activation1)
+ Parameters=data.frame(grid_length=runs.sp$grid_length,
+  metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,
+  flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,
+  epochs_completed=runs.sp$epochs_completed,
+  flag_learning_rate=runs.sp$flag_learning_rate,
+  flag_activation1=runs.sp$flag_activation1)
  Hyperpar=rbind(Hyperpar,data.frame(Parameters))
  }
  Hyperpar %>%
@@ -1848,7 +1858,12 @@ for (e in 1:5){
  ###### Ordering in the same way all grids
  runs.sp=runs.sp[order(runs.sp$flag_units,runs.sp$flag_batchsize1,runs.sp$flag_learning_rate),]
  runs.sp$grid_length=1:nrow(runs.sp)
- Parameters=data.frame(grid_length=runs.sp$grid_length,metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,epochs_completed=runs.sp$epochs_completed,flag_learning_rate=runs.sp$flag_learning_rate, flag_activation1=runs.sp$flag_activation1)
+ Parameters=data.frame(grid_length=runs.sp$grid_length,
+  metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,
+  flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,
+  epochs_completed=runs.sp$epochs_completed,
+  flag_learning_rate=runs.sp$flag_learning_rate,
+  flag_activation1=runs.sp$flag_activation1)
  Hyperpar=rbind(Hyperpar,data.frame(Parameters))
  }
  Hyperpar %>%
@@ -2067,7 +2082,12 @@ for (o in 1:5){
  ###### Ordering in the same way all grids
  runs.sp=runs.sp[order(runs.sp$flag_units,runs.sp$flag_dropout1,runs.sp$flag_batchsize1),]
  runs.sp$grid_length=1:nrow(runs.sp)
- Parameters=data.frame(grid_length=runs.sp$grid_length,metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,epochs_completed=runs.sp$epochs_completed,flag_learning_rate=runs.sp$flag_learning_rate, flag_activation1=runs.sp$flag_activation1)
+ Parameters=data.frame(grid_length=runs.sp$grid_length,
+  metric_val_mse=runs.sp$metric_val_mse,flag_dropout1=runs.sp$flag_dropout1,
+  flag_units=runs.sp$flag_units, flag_batchsize1=runs.sp$flag_batchsize1,
+  epochs_completed=runs.sp$epochs_completed,
+  flag_learning_rate=runs.sp$flag_learning_rate,
+  flag_activation1=runs.sp$flag_activation1)
  Hyperpar=rbind(Hyperpar,data.frame(Parameters))
  }
  Hyperpar %>%

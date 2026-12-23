@@ -48,9 +48,9 @@
 
 *注 A.2* 本节表明，许多控制问题可以归约为这样一个特定的基本问题。在控制系统语境中，常见一个被转换为另一个。然而，上述这种特定转换在两个方面具有特殊性：
 
-#li([,], [#set par(first-line-indent: 0pt); 可被转换的问题范围惊人地广泛，正如我们已经看到的；以及])
+#li([1.], [#set par(first-line-indent: 0pt); 可被转换的问题范围惊人地广泛，正如我们已经看到的；以及])
 #v(0.2em)
-#li([), disturbance attenuation and decoupling (Duan], [#set par(first-line-indent: 0pt); 转换后得到的最终问题结果不是一类，而是一个单一问题，即特定矩阵对 $(Phi (0_(0 tilde.op n - 1)) \, B_(upright(c)))$ 的特征结构配置（ESA），它仅由两个参数 $n$ 和 $r .$ 确定。])
+#li([2.], [#set par(first-line-indent: 0pt); 干扰抑制与解耦 (Duan, 2021f)：转换后得到的最终问题结果不是一类，而是一个单一问题，即特定矩阵对 $(Phi (0_(0 tilde.op n - 1)) \, B_(upright(c)))$ 的特征结构配置（ESA），它仅由两个参数 $n$ 和 $r .$ 确定。])
 #v(0.2em)
 
 === A.1.2 一般参数解
@@ -63,8 +63,7 @@
 
 由下式给出
 
-#eqn("A.6", $ {A_(0 tilde.op n - 1) = - Z F^n V^(- 1) (Z \, F)\
-V = V (Z \, F) = mat(delim: "[", Z; Z F; dots.v; Z F^(n - 1)) \, $)
+#eqn("A.6", $ cases(A_(0 tilde.op n - 1) = - Z F^n V^(- 1) (Z \, F), V = V (Z \, F) = mat(delim: "[", Z; Z F; dots.v; Z F^(n - 1))) $)
 
 其中 $Z in bb(R)^(r times n r)$ 是任意参数矩阵，满足
 
@@ -86,7 +85,7 @@ Lambda_2 = &  & upright("diag") (mat(delim: "[", alpha_i, beta_i; - beta_i, alph
 #eqn("A.10", $ Lambda_1 = &  & upright("diag") (s_k \, #h(0em) k = 1 tilde.op m_1) \,\
 Lambda_2 = &  & upright("diag") (mat(delim: "[", alpha_i, beta_i; - beta_i, alpha_i) \, #h(0em) i = 1 tilde.op m_2) \, $)
 
-其中 $s_k \, #h(0em) k = 1 tilde.op m_1 \,$ 和 $alpha_i \, thin beta_i \, #h(0em) i = 1 tilde.op m_2 \,$ 是三组负标量。最终，矩阵 $F$ 具有 $m_1$ 个实特征值和 $m_2$ 对自共轭特征值。
+其中 $s_k \, #h(0em) k = 1 tilde.op m_1 $ 和 $alpha_i \, thin beta_i \, #h(0em) i = 1 tilde.op m_2 $ 是三组负标量。最终，矩阵 $F$ 具有 $m_1$ 个实特征值和 $m_2$ 对自共轭特征值。
 
 基于引理 A.1 和上述准备，可以推导出以下结果。
 
@@ -96,26 +95,21 @@ Lambda_2 = &  & upright("diag") (mat(delim: "[", alpha_i, beta_i; - beta_i, alph
 
 以及
 
-#eqn("A.12", $ {Psi^(upright(R)) = mat(delim: "[", Psi_1^(upright(R)), dots.h.c, Psi_(m_1)^(upright(R)))\
-Psi_k^(upright(R)) = Z_(1 \, k) s_k^n \, k = 1 tilde.op m_1 \, $)
+#eqn("A.12", $ cases(Psi^(upright(R)) = mat(delim: "[", Psi_1^(upright(R)), dots.h.c, Psi_(m_1)^(upright(R))), Psi_k^(upright(R)) = Z_(1 \, k) s_k^n \, k = 1 tilde.op m_1) $)
 
-#eqn("A.13", $ {V^(upright(R)) = mat(delim: "[", V_1^(upright(R)), dots.h.c, V_(m_1)^(upright(R)))\
-V_k^(upright(R)) = mat(delim: "[", Z_(1 \, k); Z_(1 \, k) s_k; dots.v; Z_(1 \, k) s_k^(n - 1)) \, k = 1 tilde.op m_1 \, $)
+#eqn("A.13", $ cases(V^(upright(R)) = mat(delim: "[", V_1^(upright(R)), dots.h.c, V_(m_1)^(upright(R))), V_k^(upright(R)) = mat(delim: "[", Z_(1 \, k); Z_(1 \, k) s_k; dots.v; Z_(1 \, k) s_k^(n - 1)) \, k = 1 tilde.op m_1) $)
 
-#eqn("A.14", $ {Psi^(upright(I)) = mat(delim: "[", V_(a_1)^n, V_(b_1)^n, dots.h.c, V_(a_(m_2))^n, V_(b_(m_2))^n)\
-V^(upright(I)) = mat(delim: "[", V_(a_1)^(upright(I)), V_(b_1)^(upright(I)), dots.h.c, V_(a_(m_2))^(upright(I)), V_(b_(m_2))^(upright(I)))\
-mat(delim: "[", V_(a_i)^(upright(I)), V_(b_i)^(upright(I))) = mat(delim: "[", V_(a_i)^0, V_(b_i)^0; V_(a_i)^1, V_(b_i)^1; dots.v, dots.v; V_(a_i)^(n - 1), V_(b_i)^(n - 1)) \, i = 1 tilde.op m_2 \, $)
+#eqn("A.14", $ cases(Psi^(upright(I)) = mat(delim: "[", V_(a_1)^n, V_(b_1)^n, dots.h.c, V_(a_(m_2))^n, V_(b_(m_2))^n), V^(upright(I)) = mat(delim: "[", V_(a_1)^(upright(I)), V_(b_1)^(upright(I)), dots.h.c, V_(a_(m_2))^(upright(I)), V_(b_(m_2))^(upright(I))), mat(delim: "[", V_(a_i)^(upright(I)), V_(b_i)^(upright(I))) = mat(delim: "[", V_(a_i)^0, V_(b_i)^0; V_(a_i)^1, V_(b_i)^1; dots.v, dots.v; V_(a_i)^(n - 1), V_(b_i)^(n - 1)) \, i = 1 tilde.op m_2) $)
 
-其中 $V_(a_i)^j \, thin V_(b_i)^j \, thin i = 1 tilde.op m_2 \, thin j = 0 tilde.op n \,$ 由迭代确定
+其中 $V_(a_i)^j \, thin V_(b_i)^j \, thin i = 1 tilde.op m_2 \, thin j = 0 tilde.op n $ 由迭代确定
 
-#eqn("A.15", $ {V_(a_i)^(j + 1) = alpha_i V_(a_i)^j - beta_i V_(b_i)^j\
-V_(b_i)^(j + 1) = beta_i V_(a_i)^j + alpha_i V_(b_i)^j \, i = 1 tilde.op m_2 \, #h(0em) j = 0 tilde.op n - 1 \, $)
+#eqn("A.15", $ cases(V_(a_i)^(j + 1) = alpha_i V_(a_i)^j - beta_i V_(b_i)^j, V_(b_i)^(j + 1) = beta_i V_(a_i)^j + alpha_i V_(b_i)^j \, i = 1 tilde.op m_2 \, #h(0em) j = 0 tilde.op n - 1) $)
 
 以及初始值
 
 #eqn("A.16", $ V_(a_i)^0 = Z_(2 \, i)^a \, #h(0em) V_(b_i)^0 = Z_(2 \, i)^b \, #h(0em) i = 1 tilde.op m_2 \, $)
 
-其中 $Z_(1 \, k) \,$$Z_(2 \, i)^a \,$$Z_(2 \, i)^b in bb(R)^r \, #h(0em) k = 1 tilde.op m_1 \, #h(0em) i = 1 tilde.op m_2 \,$ 是使矩阵 $V$ 非奇异的任意参数向量。
+其中 $Z_(1 \, k) \,$$Z_(2 \, i)^a \,$$Z_(2 \, i)^b in bb(R)^r \, #h(0em) k = 1 tilde.op m_1 \, #h(0em) i = 1 tilde.op m_2 $ 是使矩阵 $V$ 非奇异的任意参数向量。
 
 *证明* 由引理 A.1 可知，问题 A.2 的解由 (A.11) 给出，其中
 
@@ -135,9 +129,7 @@ V_(b_i)^(j + 1) = beta_i V_(a_i)^j + alpha_i V_(b_i)^j \, i = 1 tilde.op m_2 \, 
 
 根据上述矩阵 $F$ 的结构，我们将参数矩阵 $Z$ 表示为如下形式：
 
-#eqn("A.21", $ {Z = mat(delim: "[", Z_1, Z_2)\
-Z_1 = mat(delim: "[", Z_(1 \, 1), dots.h.c, Z_(1 \, m_1))\
-Z_2 = mat(delim: "[", Z_(2 \, 1)^a, Z_(2 \, 1)^b, dots.h.c, Z_(2 \, m_2)^a, Z_(2 \, m_2)^b) \, $)
+#eqn("A.21", $ cases(Z = mat(delim: "[", Z_1, Z_2), Z_1 = mat(delim: "[", Z_(1 \, 1), dots.h.c, Z_(1 \, m_1)), Z_2 = mat(delim: "[", Z_(2 \, 1)^a, Z_(2 \, 1)^b, dots.h.c, Z_(2 \, m_2)^a, Z_(2 \, m_2)^b)) $)
 
 其中 $Z_(1 \, k) \, Z_(2 \, i)^a \, Z_(2 \, i)^b in bb(R)^r \, #h(0em) k = 1 tilde.op m_1 \, #h(0em) i = 1 tilde.op m_2$。于是，由 (A.18) 可知，矩阵 $V^(upright(R))$ 和 $V^(upright(I))$ 可由下式得到
 
@@ -199,7 +191,7 @@ F_3 = &  & upright("diag") (mat(delim: "[", alpha_1, beta_1; - beta_1, alpha_1) 
 F_2 = &  & upright("diag") (s_1 \, s_2 \, mat(delim: "[", alpha_1, beta_1; - beta_1, alpha_1)) \,\
 F_3 = &  & upright("diag") (mat(delim: "[", alpha_1, beta_1; - beta_1, alpha_1) \, mat(delim: "[", alpha_2, beta_2; - beta_2, alpha_2)) \, $)
 
-其中 $s_k \, alpha_i \, beta_i \, #h(0em) k = 1 \, 2 \, 3 \, 4 \, #h(0em) i = 1 \, 2 \,$ 是一组负标量。基于定理 A.1，相应结果可立即推导如下。
+其中 $s_k \, alpha_i \, beta_i \, #h(0em) k = 1 \, 2 \, 3 \, 4 \, #h(0em) i = 1 \, 2 $ 是一组负标量。基于定理 A.1，相应结果可立即推导如下。
 
 *推论 A.1* 令 $n = r = 2$。则问题 A.2 的解由 (A.11) 给出，其中矩阵 $V$ 和 $Psi$ 为：
 
@@ -233,11 +225,9 @@ V = &  & mat(delim: "[", V_(a_1)^0, V_(b_1)^0, V_(a_2)^0, V_(b_2)^0; V_(a_1)^1, 
 
 其中
 
-#eq0($ {V_(a_i)^0 = Z_(2 \, i)^a \, #h(0em) V_(b_i)^0 = Z_(2 \, i)^b\
-V_(a_i)^(j + 1) = alpha_i V_(a_i)^j - beta_i V_(b_i)^j\
-V_(b_i)^(j + 1) = beta_i V_(a_i)^j + alpha_i V_(b_i)^j \, i = 1 \, 2 \, #h(0em) j = 0 \, 1 \, $)
+#eq0( $ cases(V_(a_i)^0 = Z_(2 \, i)^a \, #h(0em) V_(b_i)^0 = Z_(2 \, i)^b, V_(a_i)^(j + 1) = alpha_i V_(a_i)^j - beta_i V_(b_i)^j, V_(b_i)^(j + 1) = beta_i V_(a_i)^j + alpha_i V_(b_i)^j \, i = 1 \, 2 \, #h(0em) j = 0 \, 1) $)
 
-其中在上述三种情形中，所涉及的 $Z_(1 \, i) \,$$i = 1 tilde.op 4 \,$$Z_2^a \, Z_2^b$，以及 $Z_(2 \, i)^a$ 和 $Z_(2 \, i)^b \,$$i = 1 \, 2 \,$ 是使相应矩阵 $V$ 非奇异的任意参数向量。
+其中在上述三种情形中，所涉及的 $Z_(1 \, i) \,$$i = 1 tilde.op 4 \,$$Z_2^a \, Z_2^b$，以及 $Z_(2 \, i)^a$ 和 $Z_(2 \, i)^b \,$$i = 1 \, 2 $ 是使相应矩阵 $V$ 非奇异的任意参数向量。
 
 ==== 三阶系统的情形
 
@@ -266,11 +256,9 @@ V = &  & mat(delim: "[", Z_(1 \, 1) #h(0em), Z_(1 \, 2) #h(0em), Z_(1 \, 3) #h(0
 
 其中
 
-#eqn("A.39", $ {V_a^0 = Z_2^a \, #h(0em) V_b^0 = Z_2^b\
-V_a^(j + 1) = alpha_1 V_a^j - beta_1 V_b^j\
-V_b^(j + 1) = beta_1 V_a^j + alpha_1 V_b^j \, med j = 0 \, 1 \, 2 \, $)
+#eqn("A.39", $ cases(V_a^0 = Z_2^a \, #h(0em) V_b^0 = Z_2^b, V_a^(j + 1) = alpha_1 V_a^j - beta_1 V_b^j, V_b^(j + 1) = beta_1 V_a^j + alpha_1 V_b^j \, med j = 0 \, 1 \, 2) $)
 
-其中在上述两种情况下，所涉及的 $Z_(1 \, k) \,$$k = 1 tilde.op 6 \,$ 和 $Z_2^a \,$$Z_2^b$ 是任意参数向量，它们使相应的矩阵 $V$ 非奇异。
+其中在上述两种情况下，所涉及的 $Z_(1 \, k) \,$$k = 1 tilde.op 6 $ 和 $Z_2^a \,$$Z_2^b$ 是任意参数向量，它们使相应的矩阵 $V$ 非奇异。
 
 === A.2.2 三维输入的情况
 
@@ -295,9 +283,7 @@ V = &  & mat(delim: "[", Z_(1 \, 1) #h(0em), Z_(1 \, 2) #h(0em), Z_(1 \, 3) #h(0
 
 其中
 
-#eqn("A.42", $ {V_a^0 = Z_2^a \, #h(0em) V_b^0 = Z_2^b\
-V_a^(j + 1) = alpha_1 V_a^j - beta_1 V_b^j\
-V_b^(j + 1) = beta_1 V_a^j + alpha_1 V_b^j \, med j = 0 \, 1 \; $)
+#eqn("A.42", $ cases(V_a^0 = Z_2^a \, #h(0em) V_b^0 = Z_2^b, V_a^(j + 1) = alpha_1 V_a^j - beta_1 V_b^j, V_b^(j + 1) = beta_1 V_a^j + alpha_1 V_b^j \, med j = 0 \, 1 \;) $)
 
 (3) 在 $(m_1 \, m_2) = (2 \, 2)$ 的情况下，
 
@@ -306,17 +292,15 @@ V = &  & mat(delim: "[", Z_(1 \, 1) #h(0em), Z_(1 \, 2) #h(0em), V_(a_1)^0 #h(0e
 
 其中
 
-#eqn("A.43", $ {V_(a_i)^0 = Z_(2 \, i)^a \, #h(0em) V_(b_i)^0 = Z_(2 \, i)^b\
-V_(a_i)^(j + 1) = alpha_i V_(a_i)^j - beta_i V_(b_i)^j\
-V_(b_i)^(j + 1) = beta_i V_(a_i)^j + alpha_i V_(b_i)^j \, med i = 1 \, 2 \, #h(0em) j = 0 \, 1 \, $)
+#eqn("A.43", $ cases(V_(a_i)^0 = Z_(2 \, i)^a \, #h(0em) V_(b_i)^0 = Z_(2 \, i)^b, V_(a_i)^(j + 1) = alpha_i V_(a_i)^j - beta_i V_(b_i)^j, V_(b_i)^(j + 1) = beta_i V_(a_i)^j + alpha_i V_(b_i)^j \, med i = 1 \, 2 \, #h(0em) j = 0 \, 1) $)
 
-其中在上述三种情况下，所涉及的 $Z_(1 \, k) \,$$k = 1 tilde.op 6 \,$ 和 $Z_(2 \, i)^a \,$$Z_(2 \, i)^b \,$$i = 1 \, 2 \,$ 是任意参数向量，它们使相应的矩阵 $V$ 非奇异。
+其中在上述三种情况下，所涉及的 $Z_(1 \, k) \,$$k = 1 tilde.op 6 $ 和 $Z_(2 \, i)^a \,$$Z_(2 \, i)^b \,$$i = 1 \, 2 $ 是任意参数向量，它们使相应的矩阵 $V$ 非奇异。
 
 == A.3 特殊情况：单输入系统
 
 现在，本节我们考虑单输入系统的情况。
 
-已知，在闭环极点互异性要求下，单输入系统的特征值配置解是唯一的，与参数矩阵 $Z$ 无关。因此，本节假设矩阵 $F$ 具有互异特征值，同时，我们可以将参数矩阵 $Z$ 设为适当的固定矩阵。此外，问题 A.2 的解转化为参数向量 $a_(0 tilde.op n - 1)$，其中 $a_i \, #h(0em) i = 0 tilde.op n - 1 \,$ 为标量。
+已知，在闭环极点互异性要求下，单输入系统的特征值配置解是唯一的，与参数矩阵 $Z$ 无关。因此，本节假设矩阵 $F$ 具有互异特征值，同时，我们可以将参数矩阵 $Z$ 设为适当的固定矩阵。此外，问题 A.2 的解转化为参数向量 $a_(0 tilde.op n - 1)$，其中 $a_i \, #h(0em) i = 0 tilde.op n - 1 $ 为标量。
 
 根据定理 A.1，可得以下结果。
 
@@ -346,7 +330,7 @@ Psi_(upright(I)) = &  & mat(delim: "[", v_(a_1)^n, v_(b_1)^n, dots.h.c, v_(a_(m_
 V_(upright(R)) = &  & mat(delim: "[", 1, dots.h.c, 1; s_1, dots.h.c, s_(m_1); dots.v, dots.v, dots.v; s_1^(n - 1), dots.h.c, s_(m_1)^(n - 1)) \,\
 V_(upright(I)) = &  & mat(delim: "[", v_(a_1)^0, v_(b_1)^0, dots.h.c, v_(a_(m_2))^0, v_(b_(m_2))^0; v_(a_1)^1, v_(b_1)^1, dots.h.c, v_(a_(m_2))^1, v_(b_(m_2))^1; dots.v, dots.v, dots.v, dots.v, dots.v; v_(a_1)^(n - 1), v_(b_1)^(n - 1), dots.h.c, v_(a_(m_2))^(n - 1), v_(b_(m_2))^(n - 1)) \, $)
 
-其中 $v_(a_i)^k$ 和 $v_(b_i)^k \, #h(0em) i = 1 tilde.op m_2 \, #h(0em) k = 0 tilde.op n \,$ 如下给出：
+其中 $v_(a_i)^k$ 和 $v_(b_i)^k \, #h(0em) i = 1 tilde.op m_2 \, #h(0em) k = 0 tilde.op n $ 如下给出：
 
 #eqn("A.49", $ mat(delim: "[", v_(a_i)^0, v_(b_i)^0) = &  & mat(delim: "[", 1 #h(0em), 1) \,\
 mat(delim: "[", v_(a_i)^1, v_(b_i)^1) = &  & mat(delim: "[", alpha_i v_(a_i)^0 - beta_i v_(b_i)^0 #h(0em), beta_i v_(a_i)^0 + alpha_i v_(b_i)^0) \,\
@@ -383,27 +367,19 @@ V = &  & mat(delim: "[", 1, dots.h.c, 1 #h(0em), v_a^0 #h(0em), v_b^0; s_1, dots
 
 其中
 
-#eq0($ {v_a^0 = v_b^0 = 1\
-v_a^(i + 1) = alpha_1 v_a^i - beta_1 v_b^i\
-v_b^(i + 1) = beta_1 v_a^i + alpha_1 v_b^i \, med i = 0 tilde.op m_1 + 1 \; $)
+#eq0( $ cases(v_a^0 = v_b^0 = 1, v_a^(i + 1) = alpha_1 v_a^i - beta_1 v_b^i, v_b^(i + 1) = beta_1 v_a^i + alpha_1 v_b^i \, med i = 0 tilde.op m_1 + 1 \;) $)
 
 (3) 在 $m_2 = 2$ 的情况下，
 
-#eqn("A.54", $ {Psi = mat(delim: "[", Psi^(upright(R)), Psi^(upright(I)))\
-Psi^(upright(R)) = mat(delim: "[", s_1^(m_1 + 4), dots.h.c, s_(m_1)^(m_1 + 4))\
-Psi^(upright(I)) = mat(delim: "[", v_(a_1)^(m_1 + 4) #h(0em), v_(b_1)^(m_1 + 4) #h(0em), v_(a_2)^(m_1 + 4) #h(0em), v_(b_2)^(m_1 + 4)) \, $)
+#eqn("A.54", $ cases(Psi = mat(delim: "[", Psi^(upright(R)), Psi^(upright(I))), Psi^(upright(R)) = mat(delim: "[", s_1^(m_1 + 4), dots.h.c, s_(m_1)^(m_1 + 4)), Psi^(upright(I)) = mat(delim: "[", v_(a_1)^(m_1 + 4) #h(0em), v_(b_1)^(m_1 + 4) #h(0em), v_(a_2)^(m_1 + 4) #h(0em), v_(b_2)^(m_1 + 4))) $)
 
 和
 
-#eqn("A.55", $ {V = mat(delim: "[", V^(upright(R)), V^(upright(I)))\
-V^(upright(R)) = mat(delim: "[", 1, dots.h.c, 1; s_1, dots.h.c, s_(m_1); dots.v, dots.v, dots.v; s_1^(m_1 + 3), dots.h.c, s_(m_1)^(m_1 + 3))\
-V^(upright(I)) = mat(delim: "[", v_(a_1)^0, v_(b_1)^0, v_(a_2)^0, v_(b_2)^0; v_(a_1)^1, v_(b_1)^1, v_(a_2)^1, v_(b_2)^1; dots.v, dots.v, dots.v, dots.v; v_(a_1)^(m_1 + 3), v_(b_1)^(m_1 + 3), v_(a_2)^(m_1 + 3), v_(b_2)^(m_1 + 3)) \, $)
+#eqn("A.55", $ cases(V = mat(delim: "[", V^(upright(R)), V^(upright(I))), V^(upright(R)) = mat(delim: "[", 1, dots.h.c, 1; s_1, dots.h.c, s_(m_1); dots.v, dots.v, dots.v; s_1^(m_1 + 3), dots.h.c, s_(m_1)^(m_1 + 3)), V^(upright(I)) = mat(delim: "[", v_(a_1)^0, v_(b_1)^0, v_(a_2)^0, v_(b_2)^0; v_(a_1)^1, v_(b_1)^1, v_(a_2)^1, v_(b_2)^1; dots.v, dots.v, dots.v, dots.v; v_(a_1)^(m_1 + 3), v_(b_1)^(m_1 + 3), v_(a_2)^(m_1 + 3), v_(b_2)^(m_1 + 3))) $)
 
 其中
 
-#eq0($ {v_(a_i)^0 = v_(b_i)^0 = 1\
-v_(a_i)^(j + 1) = alpha_i v_(a_i)^j - beta_i v_(b_i)^j\
-v_(b_i)^(j + 1) = beta_i v_(a_i)^j + alpha_i v_(b_i)^j \, i = 1 \, 2 \, #h(0em) j = 0 tilde.op m_1 + 3 . $)
+#eq0( $ cases(v_(a_i)^0 = v_(b_i)^0 = 1, v_(a_i)^(j + 1) = alpha_i v_(a_i)^j - beta_i v_(b_i)^j, v_(b_i)^(j + 1) = beta_i v_(a_i)^j + alpha_i v_(b_i)^j \, i = 1 \, 2 \, #h(0em) j = 0 tilde.op m_1 + 3 .) $)
 
 == A.4 示例
 
@@ -436,7 +412,7 @@ Z_2^a = &  & mat(delim: "[", 1; 0) \, Z_2^b = mat(delim: "[", 0; 1) \, $)
 
 #eqn("A.61", $ J_2 J_1 q_1^((5)) + sum_(i = 0)^4 l_i (q_1^((1 tilde.op 4))) q_1^((i)) - k phi (tau) = k u \, $)
 
-其中 $q_1$ 是一个关节的角度，$J_1$ 和 $J_2$ 是关节的转动惯量，$k$ 是弹簧刚度，$tau$ 是电机的输出转矩，$u$ 是电机的电压输入，$phi (tau)$ 是分段连续函数，而 $l_i (q_1^((1 tilde.op 4))) \, #h(0em) i = 0 tilde.op 4 \,$ 是 Duan (2021b) 中给出的连续函数。
+其中 $q_1$ 是一个关节的角度，$J_1$ 和 $J_2$ 是关节的转动惯量，$k$ 是弹簧刚度，$tau$ 是电机的输出转矩，$u$ 是电机的电压输入，$phi (tau)$ 是分段连续函数，而 $l_i (q_1^((1 tilde.op 4))) \, #h(0em) i = 0 tilde.op 4 $ 是 Duan (2021b) 中给出的连续函数。
 
 于是该系统的控制问题转化为寻找向量 $a_(0 tilde.op 4)$ 使以下系统
 
@@ -465,7 +441,7 @@ V = &  & mat(delim: "[", 1, 1, 1, 1, 1; - 1, - 1, - 3, - 2, - 4; 1, - 1, 7, 2, 1
 
 。$quad triangle.filled.small.l$
 
-从这两个例子可以很容易看出，在应用 FAS 方法时，本附录给出的公式确实可以“直接”用于计算增益矩阵 $A_(0 tilde.op n - 1) \,$ 或参数向量 $a_(0 tilde.op n - 1) \,$。
+从这两个例子可以很容易看出，在应用 FAS 方法时，本附录给出的公式确实可以“直接”用于计算增益矩阵 $A_(0 tilde.op n - 1) $ 或参数向量 $a_(0 tilde.op n - 1) $。
 
 最后，我们给出简要总结。由于 FAS 方法的巨大优越性，对于许多类型系统的控制，总能获得具有期望特征结构的 LTI 闭环系统，包括但不限于所有能控线性系统、严格反馈非线性系统、所有反馈线性化系统以及一类能控标准型下的非线性系统。因此，通过 FAS 方法，动力系统的控制问题通常最终可转化为一个基本问题，即特定矩阵对 $(Phi (0_(0 tilde.op n - 1)) \, B_(upright(c)))$ 的 ESA 问题。由于这一基本问题的特殊重要性，本附录以显式形式给出了一个一般且完整的参数化解 Duan et al. (2024)。还处理了一些常见于
 

@@ -23,18 +23,18 @@ $ m a x i m a l arrow.r h e r e d i t a r y arrow.r E i c h l e r arrow.r B a s 
 对于序 $O subset.eq B$，上述每个蕴含一般都是严格的。
 
 给定一个序 $O$，定义其根理想化子为
-$ O^n a t u r a l = O_L(rad O) = O_R(rad O) $。
+$ O^n a t u r a l = O_L(rad O) = O_R(rad O) 。$
 我们有 $O subset.eq O^n a t u r a l$，并且等号成立当且仅当 $O$ 是遗传序。迭代这一构造，得到一个自然附属于 $O$ 的超序列：
 $ O = O_0 subset O_1 = O^n a t u r a l subset dots subset O_s $ (24.1.3)
 其中 $O_s$ 是遗传序。对序的更精细分类包括对链 (24.1.3) 进行显式分解。
 
 还有最后一种序的分类方法，它很好地推广到非交换情形；这一方法归功于 Brzezinski。作为类比，我们回忆二次域中的序由导子刻画。设 $K = QQ(sqrt(d_K))$，令 $ZZ_K$ 为 $K$ 的整数环，并令 $d_K in ZZ$ 为 $ZZ_K$ 的判别式。$K$ 中的一个序 $S$ 具有形式
-$ S = ZZ + f ZZ_K $，
+$ S = ZZ + f ZZ_K ，$
 其中 $f in ZZ_(ge 1)$ 是 $S$ 在其极大序中的导子，而 $S$ 的判别式为 $d = f^2 d_K$。即使在经典情形中，考察非基本判别式的二元二次型时，也会自然出现这些序。
 
 #prop("24.1.4")[
 设 $B$ 是 $QQ$ 上的四元数代数，且 $O subset.eq B$ 是一个序。则存在唯一的整数 $f(O) ge 1$ 以及 Gorenstein 序 $G o r(O)$，使得
-$ O = ZZ + f(O) G o r(O) $。
+$ O = ZZ + f(O) G o r(O) 。$
 
 两个序 $O, O'$ 同构，当且仅当 $f(O) = f(O')$ 且 $G o r(O) tilde.eq G o r(O')$。
 ]
@@ -50,10 +50,10 @@ $ O = ZZ + f(O) G o r(O) $。
 本节定义性质良好的 Gorenstein 序。关于 Gorenstein 环这一类的更多背景，见注 24.2.24。
 
 回忆余微分的定义（定义 15.6.15）：
-$ codiff(O) = O^s h a r p := { alpha in B : trd(alpha O) subset.eq R } subset.eq B $。
+$ codiff(O) = O^s h a r p := { alpha in B : trd(alpha O) subset.eq R } subset.eq B 。$
 
 我们有 $codiff(O)$ 是一个双边饱和 $O$-理想，且 $O subset.eq codiff(O)$（引理 15.6.16），并且
-$ disc(O) = [codiff(O) : O]_R $。
+$ disc(O) = [codiff(O) : O]_R 。$
 我们已经在第 16.8 节看到下面这一类序的重要性。
 
 #defn("24.2.1")[
@@ -75,7 +75,7 @@ $(i v)$ 所有饱和的左或右分式 $O$-理想作为 $O$-理想都是可逆�
 ]
 
 *证明.* 对于 $(i) equiv (i i)$，由于 $codiff(O)$ 是饱和的，由定理 20.3.3 可知，$O$ 是 Gorenstein 的，当且仅当 $codiff(O)$ 作为 $O$-双模是投射的。对于 $(i i) equiv (i i i)$，由命题 15.6.7，我们有作为 $R$ 上 $O$-双模的同构
-$ codiff(O) tilde.eq Hom_R(O, R) $。
+$ codiff(O) tilde.eq Hom_R(O, R) 。$
 最后，$(i) equiv (i v)$ 由推论 16.8.7 得出。$square$
 
 *24.2.4.* 我们还可以借助主定理 20.3.9：命题 24.2.3 中等价的左右两侧性质也全部等价。特别地，适当定义的左 Gorenstein 或右 Gorenstein 概念也会与之等价。
@@ -84,14 +84,14 @@ Gorenstein 条件可以通过范数层面如下检测。
 
 #lem("24.2.5")[
 我们有
-$ nrd(codiff(O)) discrd(O) subset.eq R $，
+$ nrd(codiff(O)) discrd(O) subset.eq R ，$
 且 $O$ 是 Gorenstein 的，当且仅当等号成立。
 ]
 
 *证明.* 参见命题 16.4.3 和 16.4.5：我们有
-$ [O : O^s h a r p]_R supset.eq N_(B|F)(O^s h a r p) = nrd(O^s h a r p)^2 $，
+$ [O : O^s h a r p]_R supset.eq N_(B|F)(O^s h a r p) = nrd(O^s h a r p)^2 ，$
 且等号成立当且仅当 $O^s h a r p$ 是局部主的。但是由引理 15.6.17，
-$ [O^s h a r p : O]_R = disc(O) = discrd(O)^2 $，
+$ [O^s h a r p : O]_R = disc(O) = discrd(O)^2 ，$
 合并这些等式即得结论。$square$
 
 下面的主要结果将 Gorenstein 条件与相应三元二次模的一个性质联系起来。设 $Q: M arrow.r L$ 是一个三元二次模。我们遵循 Gross–Lucianovic [GrLu2009, Propositions 6.1–6.2]，并考察奇 Clifford 双模。
@@ -108,7 +108,7 @@ $ Hom_R(Clf^0(Q), w e d g e^3 M tensor L^v e e) arrow.r Clf^1(Q)^v e e $ (24.2.7
 
 #rem("24.2.8")[
 若 $R$ 是 Dedekind 域，则为 $M$ 选取一个伪基后，可以写成
-$ M = a e_1 + b e_2 + c e_3 $，
+$ M = a e_1 + b e_2 + c e_3 ，$
 其中 $a,b,c$ 是分式理想；不失一般性，可以取 $L = l$ 为一个分式理想。于是
 $ w e d g e^3 M = a b c(e_1 w e d g e e_2 w e d g e e_3) tilde.eq a b c $
 正是 $M$ 的 Steinitz 类，而
@@ -117,26 +117,26 @@ $ w e d g e^3 M tensor L^v e e tilde.eq a b c l^(-1) $
 ]
 
 *证明.* 根据 Clifford 代数的构造，作为 $R$-模，我们有
-$ Clf^1(Q) tilde.eq M d i r e c t s u m w e d g e^3 M tensor L^v e e $，
+$ Clf^1(Q) tilde.eq M d i r e c t s u m w e d g e^3 M tensor L^v e e ，$
 所以
-$ Clf^1(Q)/M tilde.eq w e d g e^3 M tensor L^v e e $。
+$ Clf^1(Q)/M tilde.eq w e d g e^3 M tensor L^v e e 。$
 $Clf(Q)$ 中的乘法诱导出一个配对，并且由 $Clf(Q)$ 中乘法的结合律，该配对诱导出一个 $Clf^0(Q)$-双模同态。为证明这个配对诱导出同构，我们可以在局部进行论证，并设 $M tilde.eq R^3$，其基为 $e_1,e_2,e_3$，且 $L tilde.eq R$；此时二次型为
-$ Q(x, y, z) = a x^2 + b y^2 + c z^2 + u y z + v x z + w x y $。
+$ Q(x, y, z) = a x^2 + b y^2 + c z^2 + u y z + v x z + w x y 。$
 
 于是 $1, e_2 e_3, e_3 e_1, e_1 e_2$ 是 $Clf^0(Q)$ 的一个 $R$-基，而
 $ Clf^1(Q) = (R e_1 + R e_2 + R e_3) + R e_1 e_2 e_3 $
 且
-$ Clf^1(Q)/M tilde.eq R e_1 e_2 e_3 $。
+$ Clf^1(Q)/M tilde.eq R e_1 e_2 e_3 。$
 
 接着，我们相对于 $Clf^0(Q)$ 的基，计算 $Clf^1(Q)$ 的对偶基：
-$ e_1 e_2 e_3 - u e_1 - v e_2 - w e_3, e_1, e_2, e_3 $。 (24.2.9)
+$ e_1 e_2 e_3 - u e_1 - v e_2 - w e_3, e_1, e_2, e_3 。$ (24.2.9)
 
 例如，
-$ e_2 e_3(e_1 e_2 e_3) = e_2(-e_1 e_3 + v)e_2 e_3 equiv -e_2 e_1 e_3(e_2 e_3) mod M $，
+$ e_2 e_3(e_1 e_2 e_3) = e_2(-e_1 e_3 + v)e_2 e_3 equiv -e_2 e_1 e_3(e_2 e_3) mod M ，$
 
 所以
 $ e_2 e_3(e_1 e_2 e_3 - u e_1 - v e_2 - w e_3) equiv e_1(e_2 e_3)^2 - u e_1 e_2 e_3 $
-$ equiv e_1(u e_2 e_3) - u e_1 e_2 e_3 = 0 mod M $。
+$ equiv e_1(u e_2 e_3) - u e_1 e_2 e_3 = 0 mod M 。$
 
 其他乘积也可以用同样直接的方式计算。$square$
 
@@ -147,9 +147,9 @@ $O$ 是 Gorenstein 的，当且仅当其相关的三元二次模 $Q = psi_O$ 是
 ]
 
 *证明.* 该陈述是局部的，因此可以设 $R$ 是极大理想为 $p$ 的局部整环，并且 $M tilde.eq R^3$、$L tilde.eq R$，从而
-$ w e d g e^3 M tensor L^v e e tilde.eq R $。
+$ w e d g e^3 M tensor L^v e e tilde.eq R 。$
 令 $J = Clf^1(Q)$ 为奇 Clifford 双模，并将其视为左 $O$-模。由命题 24.2.6（具体地说，由 (24.2.7)），我们有作为左 $O$-模的同构
-$ Clf^1(Q) tilde.eq Hom_R(O, R) $。
+$ Clf^1(Q) tilde.eq Hom_R(O, R) 。$
 由命题 24.2.3 和 24.2.4（或者在右侧重复同样的论证），我们希望证明 $J$ 是主模。
 
 设 $Q$ 为本原形式。令 $alpha = x e_1 + y e_2 + z e_3$。计算得

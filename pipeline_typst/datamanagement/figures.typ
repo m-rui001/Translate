@@ -8,8 +8,8 @@
 // 原书图 1.1：实证社会科学的研究工作流
 #let fig-workflow() = canvas(length: 1cm, {
   import draw: *
-  // 灰色背景：本书涵盖的数据处理阶段
-  rect((-3.3, 0.45), (0.15, -1.75), fill: luma(225), stroke: none)
+  // 灰色背景：本书涵盖的数据处理阶段（原始数据集 → 分析数据集）
+  rect((-3.95, 0.45), (0.75, -1.85), fill: luma(225), stroke: none)
   // 三个阶段的矩形框
   rect((-5.6, 0.45), (-3.7, -0.25), stroke: 0.5pt + black, fill: white, radius: 0pt)
   content((-4.65, 0.1), align(center, fig-label("数据收集")))
@@ -17,19 +17,12 @@
   content((-1.7, 0.1), align(center, fig-label("数据处理")))
   rect((0.5, 0.45), (2.4, -0.25), stroke: 0.5pt + black, fill: white, radius: 0pt)
   content((1.45, 0.1), align(center, fig-label("数据分析")))
-  // 数据收集 → 原始数据集
-  line((-4.65, -0.25), (-4.65, -1.2), (-3.95, -1.2), stroke: 0.5pt + black)
-  content((-4.55, -1.55), fig-label("原始数据集"))
-  // 原始数据集 → 数据处理（向上箭头）
-  line((-3.35, -1.35), (-3.35, -0.9), (-1.7, -0.9), (-1.7, -0.25), stroke: 0.5pt + black)
-  line((-1.7, -0.55), (-1.7, -0.25), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
-  // 数据处理 → 分析数据集
-  line((-1.2, -0.25), (-1.2, -1.35), stroke: 0.5pt + black)
-  line((-1.2, -1.35), (-0.7, -1.35), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
-  content((-0.15, -1.55), fig-label("分析数据集"))
-  // 分析数据集 → 数据分析（向上箭头）
-  line((0.3, -1.35), (0.75, -1.35), (0.75, -0.65), (1.45, -0.65), (1.45, -0.25), stroke: 0.5pt + black)
-  line((1.45, -0.55), (1.45, -0.25), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
+  // 数据收集 → 原始数据集 → 数据处理
+  line((-4.65, -0.25), (-4.65, -1.35), (-3.25, -1.35), (-3.25, -0.9), (-1.7, -0.9), (-1.7, -0.25), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
+  content((-3.10, -1.70), fig-label("原始数据集"))
+  // 数据处理 → 分析数据集 → 数据分析
+  line((-1.2, -0.25), (-1.2, -1.35), (0.75, -1.35), (0.75, -0.65), (1.45, -0.65), (1.45, -0.25), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
+  content((-0.15, -1.70), fig-label("分析数据集"))
 })
 
 // 原书图 5.7：空间不平等得分直方图
@@ -214,19 +207,17 @@
   import draw: *
   let box(x, y, title, code) = {
     rect((x, y), (x + 2.8, y - 1.35), stroke: 0.45pt + luma(100), fill: white)
-    content((x + 1.325, y - 0.22), fig-label(title))
-    content((x + 1.4, y - 0.82), text(size: 5.5pt, font: "Consolas", code))
+    content((x + 1.4, y - 0.22), fig-label(title))
+    content((x + 1.4, y - 0.82), text(size: 6.3pt, font: "Consolas", code))
   }
-  box(-4.4, 0.8, "用户 A", "data2 <- db |>\n  filter(var1 > 0)")
-  box(-1.4, 0.8, "代码仓库", "data <- db %>%\n  select(var1)")
-  box(1.6, 0.8, "用户 B", "data <- db %>%\n  select(var1)")
+  box(-4.85, 0.8, "用户 A", "data2 <- db |>\nfilter(var1 > 0)")
+  box(-1.6, 0.8, "代码仓库", "data <- db %>%\nselect(var1)")
+  box(1.65, 0.8, "用户 B", "data <- db %>%\nselect(var1)")
   // 用户 A 推送到代码仓库
-  line((-1.4, -0.35), (-1.4, -0.02), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
+  line((-2.05, -0.25), (-1.62, -0.25), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
   // 代码仓库与用户 B 双向
-  line((1.35, -0.25), (1.33, -0.25), stroke: 0.5pt + black)
-  line((1.35, -0.45), (1.33, -0.45), stroke: 0.5pt + black)
-  line((1.5, -0.25), (1.52, -0.25), stroke: 0.5pt + black)
-  line((1.5, -0.45), (1.52, -0.45), stroke: 0.5pt + black)
+  line((1.20, -0.18), (1.63, -0.18), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
+  line((1.65, -0.40), (1.22, -0.40), stroke: 0.5pt + black, mark: (end: "stealth", scale: 0.6))
 })
 
 // 原书图 11.1：带城市信息的表（右），每个城市关联空间坐标（左）

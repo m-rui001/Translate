@@ -705,7 +705,7 @@ $bold(D)^tilde.op = (bold(D)^(-1) + sigma^(-2) bold(Z)^("T") bold(Z))^(-1)$ 且 
 
 #eqn(none)[$ "tr" (bold(D)^tilde.op^(\( t \)) bold(D)^(- 1)) = "tr" [(bold(D)^(\( t \)) - bold(D)^(\( t \)) bold(Z)^("T") (bold(Z) bold(D)^(\( t \)) bold(Z)^("T") + sigma^(2 \( t \)) bold(I)_n)^(- 1) bold(Z) bold(D)^(\( t \))) bold(D)^(- 1)] = sum_(k = 1)^K sigma_k^(2 \( t \)) / sigma_k^2 [q_k - sigma_k^(2 \( t \)) "tr" (bold(A)_k bold(Z)_k^T bold(V)^(- \( t \)) bold(Z)_k)] \, $]
 
-其中 V^(−(t)) = (ZD^((t)) Zᵀ + σ^(2(t)) I\_n)⁻¹。
+其中 $bold(V)^(-(t)) = (bold(Z) bold(D)^((t)) bold(Z)^"T" + sigma^(2(t)) bold(I)_n)^(-1)$。
 
 === 附录 3
 
@@ -877,7 +877,6 @@ A = mmer(y ~ Env, ,
  random= ~ vs(GID,Gu=G)+
  vs(ds(Env),GID,Gu=G),#or vs(at(Env),GID,Gu=G)
  rcov= ~ vs(units), data=dat_F)
-#Y = mu + Env + GID + GID:ENV
 #Y = mu + Env + GID + GID:ENV
 #Basic code to implement model (5.4) with heterogeneous environment and residuals variances
 A = mmer(y ~ Env,

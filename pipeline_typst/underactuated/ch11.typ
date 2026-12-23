@@ -128,7 +128,7 @@ upright("subject to") & quad upright(bold(A)) upright(bold(X)) - upright(bold(B)
 
 #ueq($ f \( x \) = x^2 + 3 sin^2 \( x \) . $)
 
-#ufig-box([#image("data/shot_pl_inequality.png", width: 78%)], caption: none)
+#ufig-box([#image("data/shot_pl_inequality.png", width: 78%)], caption: [函数 $f(x) = x^2 + 3 sin^2 x$ 的图像。])
 
 通过观察到对于 $a = pi / 4$、$b = frac(3 pi, 4)$，有
 
@@ -204,7 +204,7 @@ LQR / $cal(H)_2$ 控制是一个有利情形：我们知道，对于直接以 $u
 ]
 
 #ubox("例", [摆的起摆与平衡])[
-#ufig-box([#image("data/trajectory_gradient_descent_diagram.svg", width: 80%)], caption: none)
+#ufig-box([#image("data/trajectory_gradient_descent_diagram.svg", width: 80%)], caption: [轨迹梯度下降框图：plant、策略 $pi$、运行代价与积分器构成优化回路。])
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/policy_search/policy_search.ipynb")[在 Colab 中打开笔记本]
 ]

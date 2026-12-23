@@ -149,16 +149,6 @@
 
 包含的代码片段应可读。至少可在编辑器中正确缩进，然后放入 `verbatim` 环境。（终端窗口截图绝对是次优解。）但更好用 `listing` 包，它格式化代码并包含语法着色。例如：
 
-```text
-\lstset{language=C++} % or Fortran or so
-\begin{lstlisting}
-for (int i=0; i<N; i++)
-  s += 1;
-\end{lstlisting}
-```
-
-输出：
-
 ```c
 for (int i=0; i<N; i++)
   s += 1;

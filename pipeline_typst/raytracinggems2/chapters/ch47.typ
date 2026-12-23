@@ -26,7 +26,7 @@ Q2VKPT 项目由 Christoph Schied \[25\] 创建,利用光追把所有类型光�
 #heading(level: 2)[47.3　背景]
 游戏与电影场景可含大量光源,光源采样长期是学术与制作研究主题。目标是对所有光源 L\_l(l=0..K−1)求和,它们从 y∈L\_l 向着色点 x(法线 n、BSDF f\_r、视图方向 o)发光:
 
-#align(center)[#text(size: 9.5pt)[Ll l=0]]
+#align(center)[#text(size: 9.5pt)[$L_l$, $l = 0$]]
 对所有着色点与大量光源精确计算太贵;蒙特卡洛积分对每着色点仅在一个随机光源的一个随机点上计算被积函数随机变量 F,使 E\[F\]=L\_o:
 
 #note([yl(x) 把 x 投影到其正交平面。])
@@ -178,15 +178,20 @@ MIS \[31\] 启发式决定信任哪种采样技术:每个贡献 f(y) 的样本�
 #align(center, image("../figures/ch47_eq07.png", width: 12.12cm))
 平衡启发式权重 w\_i(y)=p\_i(y)\/Σ\_j p\_j(y) 可保留两者优点,且无论用哪种策略生成 y MC 估计形式相同:
 
+#eqn("47.12", [ $ = sum_(i=1)^2 integral_(cal(L)) w_i (y_i) f(y_i) dif y_i = integral_(cal(L)) (underbrace(sum_(i=1)^2 w_i (y_i), =1)) f(y) dif y. $ ])
 
+平衡启发式权重 $w_(i)(y)=p_(i)(y)/Σ_(j) p_(j)(y)$ 可保留两者优点,且无论用哪种策略生成 y MC 估计形式相同:
+
+#eqn("47.13", [ $ w_i (y) frac(f(y), p_i (y)) = frac(f(y), sum_j p_j (y)). $ ])
 
 #heading(level: 3)[47.5.2　随机多重重要性采样]
 下面把 BSDF 采样加入 Q2VKPT 光采样并适配 MIS,对光泽材质某些难例显著减噪与降噪器瑕疵(图 47-5)。挑战:算 MIS 权重分母 p1(y)+p2(y) 需知道从所有子集 J\_s 采样的边缘 PDF,而非仅一个子集;跨步方案中若射线以 p2 击中光,算 p1 至少需看该光源所在子集全部光。为免开销构造广义随机 MIS,避开对所有采点方式的边缘化(近期连续 MIS \[34\] 与广义离散 MIS \[12\] 讨论):设 I\_U 由均匀随机变量 U=(u1..u\_R)∈\[0,1\]^R 构造的子集,平衡启发式只对随机子集对应技术应用(式 47.14–47.15)。
 
-#align(center, image("../figures/ch47_eq08.png", width: 6.87cm))
+#eqn("47.14", [ $ E_(p_2 (y_2 | U) p_1 (y_1 | U) p(U)) [ sum_(i=1)^2 frac(f(y_i), p_1 (y_i | U) + p_2 (y_i)) ] &= integral_(cal(U)) integral_(cal(L)) integral_(cal(L)) sum_(i=1)^2 frac(f(y_i), p_1 (y_i | U) + p_2 (y_i)) p_i (y_i | U) underbrace(p(U), =1) \
+  &quad product_(j != i) underbrace(p_j (y_j | U) dif y_j, integral_(cal(L)) p_j (y_j | U) dif y_j = 1) dif y_i dif U $ ])
 
-#align(center, image("../figures/ch47_eq09.png", width: 9.25cm))
-(公式 47.15)
+#eqn("47.15", [ $ &= integral_(cal(U)) sum_(i=1)^2 integral_(cal(L)) frac(f(y_i), p_1 (y_i | U) + p_2 (y_i)) underbrace(p_i (y_i | U) dif y_i, "注：" thin p_2 (y | U) = p_2 (y)) dif U \
+  &= integral_(cal(L)) (underbrace(integral_(cal(U)) dif U, =1)) f(y) dif y. $ ])
 
 #note([但注意这种朴素随机化可能使 MIS 权重对降方差失效:BSDF 采样击中不在当前随机子集 I\_U 中的光源时 p1(y|U)=0,MIS 实际失效。])
 
@@ -194,15 +199,14 @@ MIS \[31\] 启发式决定信任哪种采样技术:每个贡献 f(y) 的样本�
 #heading(level: 3)[47.5.3　伪边缘 MIS]
 为好的降方差须确保随机子集也帮助 BSDF 命中的光源。关键洞见:不必在全边缘化或全随机化间选择,可只对一个随机变量边缘化:若子集内各光各用一个随机变量 u\_j 选,可对 u1 边缘化同时复用其他随机变量选的源信息(式 47.16–47.18)。p1(y|U) 对 u1 边缘化简单,结果 PDF 只依 u1 是否把 l 加入 I\_U;各事件概率乘相应 p1 值。只要保证任何 l 都能被 u1 选中,边缘密度 ∫p1(y|U)du1 对 BSDF 找到的任意 y∈L\_l 非零。
 
+#eqn("47.16", [ $ E_(p_2 (y_2 | U) p_1 (y_1 | U) p(U)) [ sum_(i=1)^2 frac(f(y_i), integral_([0,1]) p_1 (y_i | U) dif u_1 + p_2 (y_i)) ] \
+  &= integral_(cal(U)) sum_(i=1)^2 integral_(cal(L)) frac(f(y_i), underbrace(integral_([0,1]) p_1 (y_i | U) dif u_1 + p_2 (y_i), "注：不依赖" u_1)) p_i (y_i | U) dif y_i dif U $ ])
 
+#align(center)[#text(size: 8.8pt, fill: luma(70))[(见式 47.14 与 47.15）]]
 
-#align(center, image("../figures/ch47_eq10.png", width: 12.10cm))
+#eqn("47.17", [ $ = integral_([0,1])^(R-1) sum_(i=1)^2 integral_(cal(L)) frac(f(y_i), integral_([0,1]) p_1 (y_i | U) dif u_1 + p_2 (y_i)) (underbrace(integral_([0,1]) p_i (y_i | U) dif u_1, "注：" thin integral_([0,1]) p_2 (y | U) dif u_1 = p_2 (y))) dif y_i dif (u_2, ...) $ ])
 
-
-#align(center, image("../figures/ch47_eq11.png", width: 8.78cm))
-
-
-#align(center, image("../figures/ch47_eq12.png", width: 3.05cm))
+#eqn("47.18", [ $ = integral_(cal(L)) (underbrace(integral_([0,1])^(R-1) dif (u_2, ...), =1)) f(y) dif y. $ ])
 
 
 #heading(level: 3)[47.5.4　分层伪边缘 MIS]

@@ -54,7 +54,7 @@
 
 或总发射率 $epsilon$
 
-#eqn("10.4", $ epsilon equiv e(T)/e_b(T) = (integral_0^oo e_lambda(lambda, T) "d"lambda)/(sigma T^4) = (integral_0^oo epsilon_lambda e_(lambda b)(lambda, T) "d"lambda)/(sigma T^4) $)
+#eqn("10.4", $ epsilon equiv e(T)/e_b(T) = (integral_0^oo e_lambda(lambda, T) dif lambda)/(sigma T^4) = (integral_0^oo epsilon_lambda e_(lambda b)(lambda, T) dif lambda)/(sigma T^4) $)
 
 对真实物体，$epsilon$ 和 $epsilon_lambda$ 都大于零而小于 1；对黑体，$epsilon = epsilon_lambda = 1$。发射率完全由该物体表面性质及其温度决定，与物体所处环境无关。
 
@@ -80,15 +80,15 @@
   *实验 10.1*　找一支光斑尽量窄的手电筒，在暗室中分别以一定角度照向镜子、照向装满糖的碗表面以及各种其他表面。每次把手掌绕以光斑落点为中心的假想半球面移动，观察手掌被照亮的情况，并对每种表面的反射类型进行分类——至少在可见光波段内。　◆
 ]
 
-*辐射强度。* 为考虑几何形状对辐射换热的影响，必须思考方位角如何影响表面间的辐射。考虑图 10.4 上方所示圆形面元 $"d"A$ 发出的辐射。若该面元为黑体，其发射的辐射与同温度黑体空腔发出的辐射不可区分，且为漫射——各方向相同。若它是非黑但漫射，离开表面的热流密度仍与方向无关。因此，该漫射面元向任一方向发射能量的速率正比于 $"d"A$ 在垂直于观察方向上的投影面积，如图 10.4 右上所示。
+*辐射强度。* 为考虑几何形状对辐射换热的影响，必须思考方位角如何影响表面间的辐射。考虑图 10.4 上方所示圆形面元 $dif A$ 发出的辐射。若该面元为黑体，其发射的辐射与同温度黑体空腔发出的辐射不可区分，且为漫射——各方向相同。若它是非黑但漫射，离开表面的热流密度仍与方向无关。因此，该漫射面元向任一方向发射能量的速率正比于 $dif A$ 在垂直于观察方向上的投影面积，如图 10.4 右上所示。
 
-若在距 $"d"A$ 半径 $r$、夹角 $theta$ 处放置面积为 $"d"A_a$ 且垂直于半径的孔口，它所看到的 $"d"A$ 面积为 $cos theta dif A$。孔口接收的能量取决于它所张的立体角#footnote[立体角单位是球面度（sr）。1 sr 是面积等于半径平方的球冠所张的立体角。因此整个球面张 $4 pi r^2 \/ r^2 = 4 pi$ sr。孔口 $"d"A_a$ 张 $dif omega = dif A_a \/ r^2$。]。离开 $"d"A$ 并处于立体角 $"d"omega$ 内的辐射在传向 $"d"A_a$ 途中始终留在 $"d"omega$ 内。于是，用能量守恒定义辐射强度 $i$（$"W/m"^2 dot "sr"$）：
+若在距 $dif A$ 半径 $r$、夹角 $theta$ 处放置面积为 $dif A_a$ 且垂直于半径的孔口，它所看到的 $dif A$ 面积为 $cos theta dif A$。孔口接收的能量取决于它所张的立体角#footnote[立体角单位是球面度（sr）。1 sr 是面积等于半径平方的球冠所张的立体角。因此整个球面张 $4 pi r^2 \/ r^2 = 4 pi$ sr。孔口 $dif A_a$ 张 $dif omega = dif A_a \/ r^2$。]。离开 $dif A$ 并处于立体角 $dif omega$ 内的辐射在传向 $dif A_a$ 途中始终留在 $dif omega$ 内。于是，用能量守恒定义辐射强度 $i$（$"W/m"^2 dot "sr"$）：
 
-#eqn("10.6", $ "d"Q_"outgoing" = (i dif omega)(cos theta dif A) = "dA 发出的、被 dAa 截获的辐射能" $)
+#eqn("10.6", $ dif Q_"outgoing" = (i dif omega)(cos theta dif A) = "dA 发出的、被 dAa 截获的辐射能" $)
 
-注意，虽然 $"d"A$ 发出的热流密度随 $theta$ 减小（见图 10.4 右侧），漫射表面的辐射强度在所有方向上都均匀。
+注意，虽然 $dif A$ 发出的热流密度随 $theta$ 减小（见图 10.4 右侧），漫射表面的辐射强度在所有方向上都均匀。
 
-最后，用 $i$ 的定义把它表示成 $"d"A$ 热流密度的形式：将式 (10.6) 除以 $"d"A$ 并在整个半球上积分。为方便取 $r = 1$，并注意（见图 10.4）$dif omega = sin theta dif theta dif phi$。
+最后，用 $i$ 的定义把它表示成 $dif A$ 热流密度的形式：将式 (10.6) 除以 $dif A$ 并在整个半球上积分。为方便取 $r = 1$，并注意（见图 10.4）$dif omega = sin theta dif theta dif phi$。
 
 #eqn("10.7a", $ q_"outgoing" = integral_(phi=0)^(2pi) integral_(theta=0)^(pi\/2) i cos theta (sin theta dif theta dif phi) = pi i $)
 
@@ -126,7 +126,7 @@
 
 *辐射换热中的总吸收率。* 只考虑漫射表面，此时式 (10.8b) 是基尔霍夫定律的适当形式。考虑图 10.5 中的两块平板。设温度为 $T_1$ 的平板非黑，温度为 $T_2$ 的平板为黑体。则平板 1 到平板 2 的净传热等于平板 1 发射量与吸收量之差。由于到达平板 1 的全部辐射都来自温度为 $T_2$ 的黑体源，可写
 
-#eqn("10.9", $ q_"net" = integral_0^oo epsilon_(lambda 1)(T_1) e_(lambda b)(T_1) "d"lambda - integral_0^oo alpha_(lambda 1)(T_1) e_(lambda b)(T_2) "d"lambda $)
+#eqn("10.9", $ q_"net" = integral_0^oo epsilon_(lambda 1)(T_1) e_(lambda b)(T_1) dif lambda - integral_0^oo alpha_(lambda 1)(T_1) e_(lambda b)(T_2) dif lambda $)
 
 式中第一项为平板 1 的发射，第二项为平板 1 吸收的来自平板 2 的辐射。由式 (10.4)，第一个积分可写成总发射率形式 $epsilon_1 sigma T_1^4$。把第二个积分除以 $sigma T_2^4$ 定义总吸收率 $alpha_1(T_1, T_2)$。于是
 
@@ -227,9 +227,9 @@
 
 *黑体角系数 $F_(1-2)$ 的计算。* 当角系数不像图 10.6 那样显而易见，也不能用式 (10.12) 或 (10.15) 从其他角系数求出时，只能直接积分。下面说明做法。
 
-考虑较大黑体 1 和 2 上的两个微元 $"d"A_1$ 和 $"d"A_2$，如图 10.8 所示。物体 1 和 2 各自等温。由于微元 $"d"A_2$ 张立体角 $"d"omega_1$，由式 (10.6)
+考虑较大黑体 1 和 2 上的两个微元 $dif A_1$ 和 $dif A_2$，如图 10.8 所示。物体 1 和 2 各自等温。由于微元 $dif A_2$ 张立体角 $dif omega_1$，由式 (10.6)
 
-#align(center)[$ "d"Q_(1 "到" 2) = (i_1 dif omega_1)(cos beta_1 dif A_1) $]
+#align(center)[$ dif Q_(1 "到" 2) = (i_1 dif omega_1)(cos beta_1 dif A_1) $]
 
 而由式 (10.7b)，
 
@@ -239,13 +239,13 @@
 
 #align(center)[$ dif omega_1 = (cos beta_2 dif A_2)/s^2 $]
 
-其中 $s$ 是微元 1 到微元 2 的距离，$cos beta_2$ 的出现是因为 $"d"A_2$ 不一定垂直于 $s$。于是
+其中 $s$ 是微元 1 到微元 2 的距离，$cos beta_2$ 的出现是因为 $dif A_2$ 不一定垂直于 $s$。于是
 
-#align(center)[$ "d"Q_(1 "到" 2) = (sigma T_1^4)/pi (cos beta_1 cos beta_2 dif A_1 dif A_2 / s^2) $]
+#align(center)[$ dif Q_(1 "到" 2) = (sigma T_1^4)/pi (cos beta_1 cos beta_2 dif A_1 dif A_2 / s^2) $]
 
 同理，
 
-#align(center)[$ "d"Q_(2 "到" 1) = (sigma T_2^4)/pi (cos beta_2 cos beta_1 dif A_2 dif A_1 / s^2) $]
+#align(center)[$ dif Q_(2 "到" 1) = (sigma T_2^4)/pi (cos beta_2 cos beta_1 dif A_2 dif A_1 / s^2) $]
 
 故
 
@@ -769,9 +769,9 @@ $"CO"_2$ 中间两个模式的主要吸收波长为 15 µm，位于热红外段�
 
 #fig("10.19", [二氧化碳和水的振动模式。])
 
-*吸收率、透射率与发射率。* 图 10.20 表示单色强度为 $i_lambda$ 的辐射能穿过吸收气体。经过厚度 $"d"x$ 的微元，强度减少 $"d"i_lambda$：
+*吸收率、透射率与发射率。* 图 10.20 表示单色强度为 $i_lambda$ 的辐射能穿过吸收气体。经过厚度 $dif x$ 的微元，强度减少 $dif i_lambda$：
 
-#eqn("10.47", $ "d"i_lambda = -rho kappa_lambda i_lambda dif x $)
+#eqn("10.47", $ dif i_lambda = -rho kappa_lambda i_lambda dif x $)
 
 其中 $rho$ 为气体密度，$kappa_lambda$ 称为单色吸收系数。若气体把辐射散射出 $x$ 方向而进入其他方向，则用单色散射系数 $gamma_lambda$ 代替 $kappa_lambda$。若既吸收又散射，则用 $beta_lambda equiv kappa_lambda + gamma_lambda$（单色消光系数）#footnote[$kappa_lambda$、$gamma_lambda$、$beta_lambda$ 三个系数都按质量基准表示，也可按气体中各种分子的体积浓度表示。]代替 $kappa_lambda$。$kappa_lambda$、$beta_lambda$ 和 $gamma_lambda$ 的量纲均为 $"m"^2\/"kg"$。
 
@@ -795,11 +795,11 @@ $alpha_lambda$ 对 $lambda$ 的依赖通常非常强。如前所述，给定分�
 
 正如漫射固体表面的 $alpha_lambda$ 与 $epsilon_lambda$ 相等，气体中两者也相等。可通过考虑与含有它的黑体封闭腔处于热平衡的等温气体来证明。腔内辐射强度为气体与封闭腔温度下的黑体强度 $i_(lambda b)$。式 (10.47) 表明小段气体吸收辐射，使强度减少 $rho kappa_lambda i_(lambda b) dif x$。为维持平衡，气体必须发射等量辐射：
 
-#eqn("10.51", $ "d"i_lambda = rho kappa_lambda i_(lambda b) dif x $)
+#eqn("10.51", $ dif i_lambda = rho kappa_lambda i_(lambda b) dif x $)
 
 现在，若来自其他源的辐射穿过非散射等温气体，可把式 (10.47) 的吸收与式 (10.51) 的发射合并，形成称为传递方程的能量平衡：
 
-#eqn("10.52", $ ("d"i_lambda)/("d"x) = -rho kappa_lambda i_lambda + rho kappa_lambda i_(lambda b) $)
+#eqn("10.52", $ (dif i_lambda)/(dif x) = -rho kappa_lambda i_lambda + rho kappa_lambda i_(lambda b) $)
 
 积分该式得到与式 (10.48) 类似的结果：
 

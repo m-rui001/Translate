@@ -643,7 +643,7 @@ lines(grid.x, predict(np1, exdat = grid.x), lty = "dashed")
 
 #fig("10.12", [图中的点取自真实的非线性回归函数（以灰色显示）。黑色实线是核回归，虚线是局部线性回归。注意，局部线性模型比核回归更平滑，而且当真实曲线在数据边界（最右侧）处偏差不为零时，其偏差更小。], image("figures/fig_10_12.png", width: 86%))
 
-`npreg`.9 还有其他几个支持它的包， notably `KernSmooth`
+`npreg`.9 还有其他几个支持它的包，尤其是 `KernSmooth`
 
 ```r
 and locpoly.
@@ -673,19 +673,27 @@ Simonoff (1996) 是关于局部线性模型和局部多项式模型的一本很�
 
 == 习题
 
-10.1 假设我们试图从一个规模为 $n 0,""$ 的大总体中估计 $Y$ 的均值
+10.1 假设我们试图从一个规模为 $n_0$ 的大总体中估计 $Y$ 的均值
 
-#deq(none)[$s o y=n^(-1) product^n y. W e "observe" n<<n "members" o f "the" "population","with" "individual" i \ 0 j=1 j^0 \ "being" "included" ∈ "our" "sample" a "probability" ∝"ortional" t o pi i. \_(1. "Showthat")(product_(n y/pi))_""/ product_("has")^("with")^n 1/pi'i s a "consistent" "estimator" o f y,b y "showing" "that" \ i=1^(i i)i^'=1 i \ "that" i t i s "unbiased" "and" i t a "that" "shrinks" "with" n "towards" 0. \ 2. I s "the" "unweighted" "sample" "mean" n^(-1) product^("variance")^n y a "consistent" "estimator" o f y "when" "the" pi \ i=1^(i i) \ "are" "not" "all" "equal"?$]
+#deq(none)[$bar(y) = n_0^(-1) sum_(j=1)^(n_0) y_j.$]
+
+我们观测到该总体中 $n << n_0$ 个成员，其中个体 $i$ 被纳入样本的概率正比于 $pi_i$。
+
+1. 证明
+
+#deq(none)[$(sum_(i=1)^n y_i \/ pi_i) \/ (sum_(i=1)^n 1 \/ pi_i)$]
+
+是 $bar(y)$ 的相合估计量：说明它是无偏的，且其方差随 $n$ 增大而趋于 0。
+
+2. 当各 $pi_i$ 不全相等时，未加权样本均值 $n^(-1) sum_(i=1)^n y_i$ 是否仍是 $bar(y)$ 的相合估计量？
 
 10.2 证明式 10.13 的模型具有式 10.14 所给出的对数似然
 
 10.3 通过微积分计算验证式 10.4。
 
-10.4 $w_i$ = 1 是否既是式 10.3 与式 10.1 具有……的充分条件，也是必要条件？
+10.4 $w_i = 1$ 是否既是式 10.3 与式 10.1 具有相同最小值的充分条件，也是必要条件？
 
-#deq(none)[$"the" "same" "minimum"?$]
-
-10.5 $§10.2.2$ 证明了当存在异
+10.5 §10.2.2 证明了当存在异
 
 方差、并且我们知道并使用该方差时，WLS 给出的参数估计优于 OLS。修改代码，看看哪一种方法
 
@@ -693,11 +701,7 @@ Simonoff (1996) 是关于局部线性模型和局部多项式模型的一本很�
 
 10.6$§10.3.2$ 考察了 Old Faithful 间歇泉线性回归模型的残差，
 
-并指出这些残差意味着存在大量异方差。不过，这也许只是
-
-#deq(none)[$a n "artifact" o f "inap"∝"riately" "using" a "linear" "model". "Use" "either" "kernel" "regression" (c f. §6.4.2)$]
-
-或局部线性回归来估计给定喷发时长下等待时间的条件均值，看看
+并指出这些残差意味着存在大量异方差。不过，这也许只是不恰当地使用线性模型所造成的假象。使用核回归（参见 §6.4.2）或局部线性回归来估计给定喷发时长下等待时间的条件均值，看看
 
 表面上的异方差是否会消失。
 

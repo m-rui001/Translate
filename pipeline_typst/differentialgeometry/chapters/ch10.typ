@@ -107,7 +107,10 @@ $ integral_(partial M) kappa_g := sum_(j=1)^n integral_(gamma_j) kappa_g d s. $
   把 $eta(X)$ 看作 $Z$ 沿 $X$ 方向的旋转速度。由 $chevron.l nabla_X Z, Z chevron.r = 0$（这来自对 $chevron.l Z, Z chevron.r = 1$ 求导）以及 $Z, J Z$ 构成 $T_p M$ 的正定向基，必有
   $ nabla_X Z = eta(X) J Z. $
   利用此式、定理 9.2 的 (ii)、Gauss 方程（定理 9.8）以及定理 9.4 的 (i)，得到
-  $ d eta(U, V) = dif_U eta(V) - dif_V eta(U) = chevron.l nabla_U nabla_V Z, J Z chevron.r + chevron.l nabla_V Z, J nabla_U Z chevron.r - chevron.l nabla_V nabla_U Z, J Z chevron.r - chevron.l nabla_U Z, J nabla_V Z chevron.r = chevron.l nabla_U nabla_V Z, J Z chevron.r - chevron.l nabla_V nabla_U Z, J Z chevron.r = -K "det"(U, V), $
+  $ d eta(U, V) &= dif_U eta(V) - dif_V eta(U) \
+    &= chevron.l nabla_U nabla_V Z, J Z chevron.r + chevron.l nabla_V Z, J nabla_U Z chevron.r \
+    &quad - chevron.l nabla_V nabla_U Z, J Z chevron.r - chevron.l nabla_U Z, J nabla_V Z chevron.r \
+    &= chevron.l nabla_U nabla_V Z, J Z chevron.r - chevron.l nabla_V nabla_U Z, J Z chevron.r = -K "det"(U, V), $
   因此
   $ d eta = -K "det". $
   特别地，这意味着 $d eta$ 与 $Z$ 的选取无关。因此 Stokes 定理蕴涵
@@ -115,9 +118,12 @@ $ integral_(partial M) kappa_g := sum_(j=1)^n integral_(gamma_j) kappa_g d s. $
   对每个边界分支，$tilde(gamma)_j := f compose gamma_j$ 的测地曲率可以表示为 $kappa_j := chevron.l tilde(T)_j', tilde(N) times tilde(T)_j chevron.r$。于是，利用
   $ (d f(Z compose gamma))' = -chevron.l A gamma', Z compose gamma chevron.r tilde(N) + d f(nabla_(gamma') Z compose gamma), $
   有
-  $ kappa_j = chevron.l tilde(T)_j', tilde(N) times tilde(T) chevron.r = chevron.l (d f(T_j))', tilde(N) times d f(T) chevron.r = alpha' + eta(gamma'). $
+  $ kappa_j &= chevron.l tilde(T)_j', tilde(N) times tilde(T) chevron.r = chevron.l (d f(T_j))', tilde(N) times d f(T) chevron.r \
+    &= alpha' + eta(gamma'). $
   综合起来，得到
-  $ integral_(partial M) kappa_g = sum_(j=1)^n integral_(gamma_j) kappa_j = sum_(j=1)^n integral_(gamma_j) (alpha' + eta) = 2 pi sum_(j=1)^n ell_j(Z) + integral_(partial M) eta = 2 pi chi(M) - integral_M K "det". $
+  $ integral_(partial M) kappa_g &= sum_(j=1)^n integral_(gamma_j) kappa_j = sum_(j=1)^n integral_(gamma_j) (alpha' + eta) \
+    &= 2 pi sum_(j=1)^n ell_j(Z) + integral_(partial M) eta \
+    &= 2 pi chi(M) - integral_M K "det". $
   #h(1fr) □
 ]
 
@@ -175,6 +181,7 @@ $ integral_(partial M) kappa_g := sum_(j=1)^n integral_(gamma_j) kappa_g d s. $
   记标架曲线 $(tilde(gamma), tilde(N))$ 的副法曲率为 $kappa_g = chevron.l tilde(T)', tilde(N) times tilde(T) chevron.r$。因为 $Z'$ 是法向的，有
   $ 0 = chevron.l Z', tilde(N) times Z chevron.r = alpha' + kappa_g. $
   最后，由 Gauss–Bonnet 定理 10.6，
-  $ cal(M)(gamma) equiv alpha(b) - alpha(a) = integral_a^b alpha' = -integral_a^b kappa_g equiv integral_M K "det" quad (mod 2 pi ZZ). $
+  $ cal(M)(gamma) &equiv alpha(b) - alpha(a) = integral_a^b alpha' = -integral_a^b kappa_g \
+    &equiv integral_M K "det" quad (mod 2 pi ZZ). $
   #h(1fr) □
 ]

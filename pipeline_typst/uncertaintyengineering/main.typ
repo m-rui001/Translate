@@ -27,6 +27,7 @@
 #include "chapters/front.typ"
 
 // ---------------- 目录 ----------------
+#pagebreak(weak: true)
 #toc-page()
 
 // ---------------- 正文（阿拉伯页码） ----------------

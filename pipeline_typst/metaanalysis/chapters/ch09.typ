@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(9)
+#counter(math.equation).update(0)
 = 第 9 章　出版偏见 <pub-bias>
 
 #fig-block((image("../figures/ch09_ch09-0002_pub_bias.jpg", width: 100%),), none)
@@ -90,7 +92,7 @@
 
 当我们回想我们在 第 3.1 节 中学到的效应大小行为，以及讨论 第 4.1.1 节 (图 4.2) 中的固定效应模型时，就更容易理解为什么研究应该形成一个漏斗。标准误差表明研究的#strong[精度]：随着标准误差的减小，我们预计观察到的效应大小将成为真实效应大小的越来越好的估计量。当标准误差较高时，效应大小的精度较低，因此更有可能与总体中的实际效应相去甚远。
 
-我们现在将通过自己生成漏斗图来使这一点更加具体。在#strong[{meta}]包中，`meta::funnel`#footnote[本章中我们在调用`funnel`函数时总是附加`meta::`。这并不是绝对必要的，但实际上有时可能有助于避免错误消息（以及相关的混淆），因为 `metafor` 包中还有另一个 `funnel` 函数，我们在此不介绍它。] 函数可用于打印荟萃分析对象的漏斗图。在这里，我们为 `m.gen` 荟萃分析对象绘制了一个漏斗图。我们指定了另外两个参数，`xlim` 和 `studlab`。第一个控制图中 x 轴的限制，而后者告诉函数包含研究标签。运行 `meta::funnel` 后调用 `title` 函数会为绘图添加标题。
+我们现在将通过自己生成漏斗图来使这一点更加具体。在#strong[meta]包中，`meta::funnel`#footnote[本章中我们在调用`funnel`函数时总是附加`meta::`。这并不是绝对必要的，但实际上有时可能有助于避免错误消息（以及相关的混淆），因为 `metafor` 包中还有另一个 `funnel` 函数，我们在此不介绍它。] 函数可用于打印荟萃分析对象的漏斗图。在这里，我们为 `m.gen` 荟萃分析对象绘制了一个漏斗图。我们指定了另外两个参数，`xlim` 和 `studlab`。第一个控制图中 x 轴的限制，而后者告诉函数包含研究标签。运行 `meta::funnel` 后调用 `title` 函数会为绘图添加标题。
 
 我们的代码如下所示：
 
@@ -169,7 +171,7 @@ $ frac(hat(θ)_k, "SE"_(hat(θ)_k)) = β_0 + β_1 frac(1, "SE"_(hat(θ)_k)) $ <e
 
 #fig-block((image("../figures/ch09_ch09-0086_0_eggers-1_sep.png", width: 100%), image("../figures/ch09_ch09-0086_1_eggers-2_sep.png", width: 100%), image("../figures/ch09_ch09-0086_2_eggers-3_sep.png", width: 100%), image("../figures/ch09_ch09-0086_3_eggers-4_sep.png", width: 100%),), [图 9.3　Egger 回归检验示意图], cols: 2)
 
-让我们看看当我们将这样的回归模型拟合到`m.gen` 中的数据时会得到什么结果。使用#emph("R")，我们可以提取`m.gen`中的原始数据来计算响应`y`和我们的预测器`x`。在下面的代码中，我们使用管道 (第 2.5.3 节) 和 `mutate` 函数来执行此操作，该函数是 #strong[{tidyverse}] 的一部分。之后，我们使用 #strong[l]inear #strong[m]odel 函数 `lm` 在精度 `x` 上回归 $z$ 分数 `y`。在管道的最后一部分，我们请求结果的`summary`。
+让我们看看当我们将这样的回归模型拟合到`m.gen` 中的数据时会得到什么结果。使用#emph("R")，我们可以提取`m.gen`中的原始数据来计算响应`y`和我们的预测器`x`。在下面的代码中，我们使用管道 (第 2.5.3 节) 和 `mutate` 函数来执行此操作，该函数是 #strong[tidyverse] 的一部分。之后，我们使用 #strong[l]inear #strong[m]odel 函数 `lm` 在精度 `x` 上回归 $z$ 分数 `y`。在管道的最后一部分，我们请求结果的`summary`。
 
 #r-code("# Load required package\nlibrary(tidyverse)\n\nm.gen$data %>% \n  mutate(y = TE/seTE, x = 1/seTE) %>% \n  lm(y ~ x, data = .) %>% \n  summary()")
 
@@ -177,14 +179,14 @@ $ frac(hat(θ)_k, "SE"_(hat(θ)_k)) = β_0 + β_1 frac(1, "SE"_(hat(θ)_k)) $ <e
 
 在结果中，我们看到回归模型的截距为 $hat(β)_0$ = 4.11。这明显大于零（$t$ = 4.677，$p<$ 0.001），表明漏斗图中的数据确实不对称。总体而言，这证实了我们的初步发现，即存在小规模研究效应。然而，需要重申的是，尚不确定这种模式是否是由出版偏见造成的。
 
-执行 Egger 截距测试的更方便的方法是使用 #strong[{meta}] 中的 `metabias` 函数。该函数只需要元分析对象作为输入，并且我们必须将`method.bias`参数设置为`"linreg"`。如果我们将该函数应用于`m.gen`，我们会得到与之前相同的结果。
+执行 Egger 截距测试的更方便的方法是使用 #strong[meta] 中的 `metabias` 函数。该函数只需要元分析对象作为输入，并且我们必须将`method.bias`参数设置为`"linreg"`。如果我们将该函数应用于`m.gen`，我们会得到与之前相同的结果。
 
 #r-code("metabias(m.gen, method.bias = \"linreg\")")
 
 #callout("boxreport", [#strong[报告 Egger 检验的结果]])[
 #v(2.0mm)
 
-对于 Egger 的检验，通常报告截距值、其 95% 置信区间以及 $t$ 和 $p$ 值就足够了。在 #strong[{dmetar}] 包中，我们包含了一个名为 `eggers.test` 的便捷函数。该函数是`metabias`的包装，并以适合报告的格式提供 Egger 测试的结果。如果您没有安装#strong[{dmetar}]，您可以#link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/eggers.test.R")[在线]找到该函数的源代码。下面是一个示例：
+对于 Egger 的检验，通常报告截距值、其 95% 置信区间以及 $t$ 和 $p$ 值就足够了。在 #strong[dmetar] 包中，我们包含了一个名为 `eggers.test` 的便捷函数。该函数是`metabias`的包装，并以适合报告的格式提供 Egger 测试的结果。如果您没有安装#strong[dmetar]，您可以#link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/eggers.test.R")[在线]找到该函数的源代码。下面是一个示例：
 
 `eggers.test(m.gen)`
 ]
@@ -204,9 +206,9 @@ $ "SE"^*_("SMD"_("between"))= sqrt(frac(n_1+n_2, n_1n_2)) $ <eq-pub2>
 我们看到，尽管确切的值不同，但结果的解释仍然相同。这表明了我们之前的发现的稳健性。
 
 #callout("boxinfo", [#strong[直接在`metabias`]])[
-中使用Pustejovsky-Rodgers 方法 在#strong[{meta}] 的最新版本中，`metabias` 函数还包含一个选项，可以使用Pustejovsky 和Rodgers 提出的修正标准误公式进行Eggers 检验。可通过将`method.bias`设置为`"Pustejovsky"`来使用该选项。
+中使用Pustejovsky-Rodgers 方法 在#strong[meta] 的最新版本中，`metabias` 函数还包含一个选项，可以使用Pustejovsky 和Rodgers 提出的修正标准误公式进行Eggers 检验。可通过将`method.bias`设置为`"Pustejovsky"`来使用该选项。
 
-然而，只有当 #strong[{meta}] 元分析对象已分别在元素 `n.e` 和 `n.c` 中包含实验组和对照组的样本量时，这才有可能。当使用 `metagen` 对象时（如上面的示例），通常情况并非如此，因此需要手动添加这些值。让我们再次使用我们的`m.gen`元分析对象作为示例：
+然而，只有当 #strong[meta] 元分析对象已分别在元素 `n.e` 和 `n.c` 中包含实验组和对照组的样本量时，这才有可能。当使用 `metagen` 对象时（如上面的示例），通常情况并非如此，因此需要手动添加这些值。让我们再次使用我们的`m.gen`元分析对象作为示例：
 
 `m.gen$n.e = n1; m.gen$n.c = n2`
 
@@ -266,7 +268,7 @@ $ w_k = frac(1, (frac(1, a_k+c_k)+frac(1, b_k+d_k))) $ <eq-pub4>
 
 与修剪和填充方法相关的一个重要警告是，当研究间异质性很大时@peters2007performance#h(0pt)；@terrin2003adjusting#h(0pt)；@simonsohn2014p#h(0pt)，它不会产生可靠的结果。当研究没有得出一种真实的效果时，即使是大型研究也可能会大大偏离平均效果。这意味着此类研究也会被修剪和填充，尽管它们不太可能受到发表偏倚的影响。很容易看出这可能会导致无效结果。
 
-我们可以使用 #strong[{meta}] 中的 `trimfill` 函数将修剪和填充算法应用于我们的数据。该函数具有非常合理的默认值，因此只需为其提供我们的元分析对象就足够了。在我们的示例中，我们再次使用我们的 `m.gen` 对象。然而，在开始之前，让我们首先检查一下我们在荟萃分析中观察到的$I^2$异质性量。
+我们可以使用 #strong[meta] 中的 `trimfill` 函数将修剪和填充算法应用于我们的数据。该函数具有非常合理的默认值，因此只需为其提供我们的元分析对象就足够了。在我们的示例中，我们再次使用我们的 `m.gen` 对象。然而，在开始之前，让我们首先检查一下我们在荟萃分析中观察到的$I^2$异质性量。
 
 #r-code("m.gen$I2")
 
@@ -341,7 +343,7 @@ $ hat(θ)_("PET-PEESE")=cases("P"(β_(0_("PET")) = 0) <0.1 thin "and" thin hat(�
 
 理解这个 if-else 逻辑有点困难，但一个实际的例子可能有助于澄清问题。使用我们的 `m.gen` 荟萃分析对象，让我们看看 PET-PEESE 对真实效应大小的估计是多少。
 
-目前 #strong[{meta}] 中没有直接实现 PET-PEESE，因此我们使用线性模型函数 `lm` 编写自己的代码。然而，在拟合 PET 和 PEESE 模型之前，我们首先必须准备好数据框中所需的所有变量。我们将这个数据框称为`dat.petpeese`。当然，最重要的变量是标准化均值差。无论我们最初使用`metacont`还是`metagen`运行荟萃分析，每项研究计算出的SMD将始终存储在我们荟萃分析对象中的`TE`下。
+目前 #strong[meta] 中没有直接实现 PET-PEESE，因此我们使用线性模型函数 `lm` 编写自己的代码。然而，在拟合 PET 和 PEESE 模型之前，我们首先必须准备好数据框中所需的所有变量。我们将这个数据框称为`dat.petpeese`。当然，最重要的变量是标准化均值差。无论我们最初使用`metacont`还是`metagen`运行荟萃分析，每项研究计算出的SMD将始终存储在我们荟萃分析对象中的`TE`下。
 
 #r-code("# Build data set, starting with the effect size\ndat.petpeese <- data.frame(TE = m.gen$TE)")
 
@@ -416,9 +418,9 @@ $ hat(θ)_(*_k) = μ_* + sqrt(frac(τ^2, "SE"^2_k + τ^2))(hat(θ)_k - μ_*) $
 
 其中$"SE"^2_k$代表$k$的平方标准误差（即观察到的方差），$hat(θ)_k$是最初观察到的效应大小#footnote[这个公式可以从等式9.11的简化版本推导出来。有关如何做到这一点的技术描述可以在 Rücker 和同事@rucker2011treatment#h(0pt)，方程 2.4 至 2.6 中找到。]
 
-与 PET-PEESE 相比，Rücker 极限荟萃分析方法的一个优点是异质性方差 $τ^2$ 明确包含在模型中。另一个更实用的优点是，该方法可以直接应用在 #emph[R] 中，使用 `limitmeta` 函数。此功能包含在 #strong[{metasens}] 包 @metasens#h(0pt) 中。
+与 PET-PEESE 相比，Rücker 极限荟萃分析方法的一个优点是异质性方差 $τ^2$ 明确包含在模型中。另一个更实用的优点是，该方法可以直接应用在 #emph[R] 中，使用 `limitmeta` 函数。此功能包含在 #strong[metasens] 包 @metasens#h(0pt) 中。
 
-由于 #strong[{metasens}] 和 #strong[{meta}] 是由同一组研究人员开发的，因此它们通常可以非常无缝地协同工作。例如，要对 `m.gen` 元分析进行极限元分析，我们只需将其作为调用 `limitmeta` 中的第一个参数提供即可。
+由于 #strong[metasens] 和 #strong[meta] 是由同一组研究人员开发的，因此它们通常可以非常无缝地协同工作。例如，要对 `m.gen` 元分析进行极限元分析，我们只需将其作为调用 `limitmeta` 中的第一个参数提供即可。
 
 #r-code("# Install 'metasens', then load from library\nlibrary(metasens)\n\n# Run limit meta-analysis\nlimitmeta(m.gen)")
 
@@ -436,7 +438,7 @@ $ hat(θ)_(*_k) = μ_* + sqrt(frac(τ^2, "SE"^2_k + τ^2))(hat(θ)_k - μ_*) $
 
 #fig-block((image("../figures/ch09_ch09-0220_0_unnamed-chunk-238-1.png", width: 88%),), [图 9.5　漏斗图])
 
-请注意，`limitmeta` 不仅可以应用于使用标准化均值差的荟萃分析 - 可以使用任何类型的 #strong[{meta}] 荟萃分析对象。为了举例说明这一点，让我们检查`m.bin`的调整后效应大小，它使用风险比作为汇总度量。
+请注意，`limitmeta` 不仅可以应用于使用标准化均值差的荟萃分析 - 可以使用任何类型的 #strong[meta] 荟萃分析对象。为了举例说明这一点，让我们检查`m.bin`的调整后效应大小，它使用风险比作为汇总度量。
 
 #r-code("limitmeta(m.bin)")
 
@@ -495,7 +497,7 @@ P 曲线基于 $p$ 值的曲线。 $p$曲线就像直方图，显示荟萃分析
 
 要使用二项式检验，我们必须将 $p$ 曲线分成两部分。为此，我们计算 \<0.025 的 $p$ 值的数量，然后计算 \>0.025 的重要 $p$ 值的数量。由于 $p$ 曲线中的值范围可以从 0 到 0.05，因此我们本质上使用 #strong[x] 轴的中间作为截止点。当 $p$ 曲线确实右偏时，我们预计两组中 $p$ 值的数量不同。这是因为获得小于 0.025 的结果的概率 $p$ 远高于获得高于 0.025 的值的概率 $q$。
 
-想象一下我们的 $p$ 曲线包含八个值，其中七个低于 0.025。我们可以使用\_R\_中的`binom.test`函数来测试在$p$值小和高的可能性相同的原假设下找到此类数据的可能性#footnote[在原假设下，我们假设获得\<0.025结果的真实概率$p$是$π=$0.5。我们的目标是当总共有 $n=$ 8 项显着性研究时，计算获得 $k=$ 7 项或更多高度显着性研究的概率。该概率，即单边二项式检验的 $p$ 值，可以使用以下公式获得： $"P"(X≥ k) = sum_(k=7)^(8)frac(n!, k!(n-k)!)p^k(1-p)^(n-k)$ 其中 $p=$ 0.5，感叹号代表阶乘。求和符号告诉我们，我们必须将 $k=$ 7 或更高的值向右求和，直到 $k=n$。]。
+想象一下我们的 $p$ 曲线包含八个值，其中七个低于 0.025。我们可以使用_R_中的`binom.test`函数来测试在$p$值小和高的可能性相同的原假设下找到此类数据的可能性#footnote[在原假设下，我们假设获得\<0.025结果的真实概率$p$是$π=$0.5。我们的目标是当总共有 $n=$ 8 项显着性研究时，计算获得 $k=$ 7 项或更多高度显着性研究的概率。该概率，即单边二项式检验的 $p$ 值，可以使用以下公式获得： $"P"(X≥ k) = sum_(k=7)^(8)frac(n!, k!(n-k)!)p^k(1-p)^(n-k)$ 其中 $p=$ 0.5，感叹号代表阶乘。求和符号告诉我们，我们必须将 $k=$ 7 或更高的值向右求和，直到 $k=n$。]。
 
 由于我们假设小 $p$ 值比高 $p$ 值更频繁，因此我们可以通过将 `alternative` 参数设置为 `"greater"` 来使用单方面测试。
 
@@ -577,21 +579,21 @@ P 曲线分析通过​​ 33% 功效的测试实现了这一点。这个想法�
 
 ==== #emph[R] 中的 P 曲线分析
 
-到目前为止，我们已经了解了很多有关 p 曲线分析背后的理论，因此现在是我们开始在实际示例中应用该技术的时候了。幸运的是，p 曲线的发明者 Simonsohn、Simmons 和 Nelson 开发了一种应用程序，可以自动执行我们之前讨论的所有测试，并返回相关结果。这个 #strong[p 曲线应用程序] 也可以在#link("http://p-curve.com/")[在线]找到。要在 #emph[R] 中使用 p 曲线，我们可以求助于 `pcurve` 函数。此函数模拟应用程序的行为，专为使用 #strong[{meta}] 包创建的元分析对象而设计。
+到目前为止，我们已经了解了很多有关 p 曲线分析背后的理论，因此现在是我们开始在实际示例中应用该技术的时候了。幸运的是，p 曲线的发明者 Simonsohn、Simmons 和 Nelson 开发了一种应用程序，可以自动执行我们之前讨论的所有测试，并返回相关结果。这个 #strong[p 曲线应用程序] 也可以在#link("http://p-curve.com/")[在线]找到。要在 #emph[R] 中使用 p 曲线，我们可以求助于 `pcurve` 函数。此函数模拟应用程序的行为，专为使用 #strong[meta] 包创建的元分析对象而设计。
 
 #callout("boxdmetar", [#strong[“pcurve”函数]])[
 #v(2.0mm)
 
-`pcurve` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`pcurve` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 #v(2.0mm)
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/pcurve2.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{stringr}] 和 #strong[{poibin}] 软件包已安装并加载。
++ 确保 #strong[stringr] 和 #strong[poibin] 软件包已安装并加载。
 ]
 
-使用`pcurve`功能很简单。我们只需要为函数提供我们之前创建的 #strong[{meta}] 元分析对象。在此示例中，我们再次使用使用 `metagen` 函数 (第 4.2.1 节) 创建的 `m.gen` 元分析对象。
+使用`pcurve`功能很简单。我们只需要为函数提供我们之前创建的 #strong[meta] 元分析对象。在此示例中，我们再次使用使用 `metagen` 函数 (第 4.2.1 节) 创建的 `m.gen` 元分析对象。
 
 然而，在运行分析之前，我们删除了之前确定的两项外围研究（研究 3 和研究 16，请参阅 第 5.4 节）。稍后我们将介绍为什么这是一个好主意。
 
@@ -822,9 +824,9 @@ $ w(p_k) =cases((ω_1 thin thin thin "if" thin thin thin 0 ≤ p_k ≤ a_1), (ω
 
 在三参数选择模型中，单切点$a_1$ 设置为 0.025，相当于片面的 $p$ 值 0.05。这将 $p$ 值的范围分为两个容器：那些可以被认为具有统计显着性的容器和那些不显着的容器。因此，$ω_2$代表非显着性结果被选择发表的概率#footnote[P曲线（第 9.2.2 节）可以看作是一种特殊类型的三参数选择模型。它还使用$p$值0.05作为选择的切点，但只关注显着的结果（假设选择概率为100%）；并且假设$τ^2$为零。这意味着对于 p 曲线，实际上仅根据数据估计一个参数：真实效应大小$μ$.]。
 
-#strong[{metafor}] 包中的 `selmodel` 函数允许在 #emph[R] 中拟合各种选择模型 #footnote[在我们撰写本文时，`selmodel` 函数仅可通过 #strong[{metafor}] 的 #strong[开发版本] 使用。 #strong[{metafor}] 的开发版本可以通过首先安装 #strong[{remotes}] 包来下载，然后运行以下代码：`remotes::install_github("wviechtb/metafor")`。之后，可以从库中调用 #strong[{metafor}] 并且 `selmodel` 函数应该可用。请注意，当您阅读本文时，`selmodel`功能很可能已经集成到#strong[{metafor}]的标准版本中，这意味着不再需要安装开发版本。]。它也可以用于三参数选择模型，我们现在就尝试一下。和之前一样，我们将使用 `ThirdWave` 数据集作为示例。
+#strong[metafor] 包中的 `selmodel` 函数允许在 #emph[R] 中拟合各种选择模型 #footnote[在我们撰写本文时，`selmodel` 函数仅可通过 #strong[metafor] 的 #strong[开发版本] 使用。 #strong[metafor] 的开发版本可以通过首先安装 #strong[remotes] 包来下载，然后运行以下代码：`remotes::install_github("wviechtb/metafor")`。之后，可以从库中调用 #strong[metafor] 并且 `selmodel` 函数应该可用。请注意，当您阅读本文时，`selmodel`功能很可能已经集成到#strong[metafor]的标准版本中，这意味着不再需要安装开发版本。]。它也可以用于三参数选择模型，我们现在就尝试一下。和之前一样，我们将使用 `ThirdWave` 数据集作为示例。
 
-`selmodel` 函数仅接受由 #strong[{metafor}] 的 `rma` 函数创建的元分析对象（请参阅第 8.3.3 节）。因此，我们必须首先创建这样一个对象。在对 `rma` 的调用中，我们使用与 #strong[{meta}] 的 `metagen` 函数 (第 4.2.1 节) 相同的设置。
+`selmodel` 函数仅接受由 #strong[metafor] 的 `rma` 函数创建的元分析对象（请参阅第 8.3.3 节）。因此，我们必须首先创建这样一个对象。在对 `rma` 的调用中，我们使用与 #strong[meta] 的 `metagen` 函数 (第 4.2.1 节) 相同的设置。
 
 #r-code("library(metafor)\n\n# We name the new object 'm.rma'\nm.rma <- rma(yi = TE,        \n             sei = seTE,\n             data = ThirdWave,\n             slab = Author,\n             method = \"REML\",\n             test = \"knha\")")
 
@@ -892,7 +894,7 @@ Vevea 和 Woods @vevea2005publication#h(0pt) 提供了一些示例，说明此�
 
 在示例中，我们仅讨论了作为选择模型基础的阶跃函数。然而，应该注意的是，这并不是可以用来对选择过程进行建模的唯一类型的函数。 `selmodel` 函数还包含多个基于#strong[连续]分布的函数，例如半正态、逻辑或负指数选择模型。可以通过更改 `type` 参数的规范来选择这些模型。
 
-讨论所有这些模型超出了本指南的范围，但 `selmodel` 函数的文档提供了很好的介绍。加载 #strong[{metafor}] 后，您可以通过在 #emph[R] 中运行 `?selmodel` 来访问文档。
+讨论所有这些模型超出了本指南的范围，但 `selmodel` 函数的文档提供了很好的介绍。加载 #strong[metafor] 后，您可以通过在 #emph[R] 中运行 `?selmodel` 来访问文档。
 ]
 
 

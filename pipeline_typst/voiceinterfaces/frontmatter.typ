@@ -41,7 +41,7 @@
   ]
   #v(1.5cm)
   #text(size: 10pt)[
-    #emph[纪念 Asi、Edit、Greg、Irit 与 Maskit，\\
+    #emph[纪念 Asi、Edit、Greg、Irit 与 Maskit，\
     他们曾以善意待人。]
   ]
 ]

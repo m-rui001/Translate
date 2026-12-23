@@ -42,12 +42,12 @@ SAR 图像由 Sentinel-1A 在干涉宽幅（IW）模式下获取，幅宽 250 km
 #tabcap[表 1　SAR 图像信息]
 
 #figure(
-  table(
+  text(size: 7.6pt, table(
     columns: (auto, 4fr),
     align: (center, center, center, center),
     stroke: none,
     inset: 2pt,
-    text(size: 7.6pt)[
+    
       table.header([*编号*], [*成像日期*], [*中心位置*], [*用途*]),
       table.hline(stroke: 0.5pt),
       [1], [13/12/2018], [169.13W, 63.21N], [训练],
@@ -85,8 +85,8 @@ SAR 图像由 Sentinel-1A 在干涉宽幅（IW）模式下获取，幅宽 250 km
       [33], [06/05/2019], [167.72W, 66.17N], [适用性验证],
       [34], [06/05/2019], [168.42W, 64.70N], [适用性验证],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -193,12 +193,12 @@ PAM 输出与 CAM 输出分别经 CNN 层变换，两个变换结果逐元素求
 #tabcap[表 2　所有比较模型的评价结果]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 4fr),
     align: (left, center, center, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*模型*], [*精度（%）*], [*IoU*], [*精确率*], [*召回率*]),
       table.hline(stroke: 0.5pt),
       [CNNWang], [92.94], [0.8428], [0.8801], [0.9520],
@@ -208,8 +208,8 @@ PAM 输出与 CAM 输出分别经 CNN 层变换，两个变换结果逐元素求
       [U-NetPAM], [94.01], [0.8606], [0.9295], [0.9207],
       [DAU-Net], [94.39], [0.8673], [0.9355], [0.9225],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -224,19 +224,19 @@ U-Net 在精度和 IoU 上优于 CNNWang 与 DenseNetFCN，召回率与精确率
 #tabcap[表 3　使用 IA 的评价结果]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 4fr),
     align: (left, center, center, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*模型*], [*精度（%）*], [*IoU*], [*精确率*], [*召回率*]),
       table.hline(stroke: 0.5pt),
       [DAU-NetNIA], [92.48], [0.8183], [0.9554], [0.8508],
       [DAU-Net], [94.39], [0.8673], [0.9355], [0.9225],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -249,20 +249,20 @@ U-Net 在精度和 IoU 上优于 CNNWang 与 DenseNetFCN，召回率与精确率
 #tabcap[表 4　使用双极化信息的评价结果]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 4fr),
     align: (left, center, center, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*模型*], [*精度（%）*], [*IoU*], [*精确率*], [*召回率*]),
       table.hline(stroke: 0.5pt),
       [DAU-NetVH], [91.21], [0.7956], [0.9136], [0.8603],
       [DAU-NetVV], [93.25], [0.8375], [0.9523], [0.8742],
       [DAU-Net], [94.39], [0.8673], [0.9355], [0.9225],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -273,20 +273,20 @@ DAU-Net 编码器为 ResNet-34，设计实验评估另外两种基于 ResNet 的
 #tabcap[表 5　不同 ResNet 编码器的评价]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 4fr),
     align: (left, center, center, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*模型*], [*编码器*], [*精度（%）*], [*IoU*], [*精确率*], [*召回率*]),
       table.hline(stroke: 0.5pt),
       [DAU-Net18], [ResNet-18], [94.08], [0.8598], [0.9374], [0.9121],
       [DAU-Net50], [ResNet-50], [93.72], [0.8523], [0.9292], [0.9115],
       [DAU-Net], [ResNet-34], [94.39], [0.8673], [0.9355], [0.9225],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 

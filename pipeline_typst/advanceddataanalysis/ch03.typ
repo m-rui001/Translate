@@ -460,57 +460,29 @@ White (1994) 对可能存在设定错误的模型中的参数估计以及一些�
 
 == 习题
 
-3.1 假设我们的某个模型类包含了真实且正确的模型，但我们还
+3.1 假设我们的某个模型类包含了真实且正确的模型，但我们还考虑了更复杂、更灵活的模型类。偏差—方差权衡是否意味着，当数据足够多时，我们会越过真实模型，总是选择更灵活的东西？这是否意味着会存在“数据过多”这回事？
 
-考虑了更复杂、更灵活的模型类。偏差—方差权衡是否意味着，
+3.2 推导图 3.1 所示情形下泛化风险的公式，即该图代码中由 `true.risk` 函数给出的形式。特别地，请向自己说明常数 $0.5^2$ 和 $1 \/ 12$ 从何而来。
 
-当数据足够多时，我们会越过真实模型，总是选择更灵活的东西？
+3.3 #emph[“乐观”与自由度] 假设我们得到形如 $Y_i = mu(x_i) + epsilon_i$ 的数据，其中噪声项 $epsilon_i$ 均值为零、互不相关，且方差均为 $sigma^2$。我们使用线性平滑器（§1.5）从这 $n$ 个数据点估计 $hat(mu)$。该估计的“乐观”定义为
 
-（这意味着会存在“数据过多”这回事
+#deq("3.13")[$bb(E) [1/n sum_(i=1)^n (Y_i' - hat(mu)(x_i))^2] - bb(E) [1/n sum_(i=1)^n (Y_i - hat(mu)(x_i))^2],$]
 
-#deq(none)[$t o b e "reliable".""$]
+其中 $Y_i'$ 是 $Y_i$ 的独立副本。也就是说，乐观是模型对恰在相同 $x_i$ 取值处的独立新观测的均方误差，与样本内均方误差之差。
 
-3.2 推导图 3.1 所示情形下泛化风险的公式，即该图代码中
+1. 用 $n$、$sigma^2$ 和有效自由度数目（按 §1.5.3.2 的意义）给出乐观的公式。
 
-由 `true.risk` 函数给出的形式。特别地，请向
-
-#deq(none)[$"yourself" "where" "the" "constants" 0.5^2 "and" 1/12 "come" "from".$]
-
-3.3 #emph[“乐观”与自由度] 假设我们得到形如 $Y_i$ = $mu(x_i) +epsilon_i,""$ 的数据
-
-#deq("3.13")[$"where" "the" "noise" "terms" epsilon "have" "mean" "zero","are" "uncorrelated","and" "all" "have" "variance" sigma^2. W e \ i \ "use" a "linear" "smoother"(§1.5)t o "estimate" hat(mu)"from" n "such" "data" "points". "The" "optimism" o f "the" \ "estimate"^(14)i s \ |||| \ bb(E) frac(1, n) sum_(i=1)^(n) (Y^'-hat(mu)(x))^2-bb(E) frac(1, n) sum_(i=1)^(n) (Y_(-)hat(mu)(x))^2 \ i i i i \ "where" Y^'i s a n "independent" "copy" o f Y. "That" i s,"the" "optimism" i s "the" ∂"erence" "between" \ i i$]
-
-样本内均方误差，与模型对恰在
-
-#deq(none)[$"the" "same" x_i "values". \ 1. "Find" a "formula" "for" "the" "optimism" ∈ "terms" o f n,sigma^2,"and" "the" "number" o f "effective" °s \ o f "freedom"(∈ "the" "sense" o f 1.5.3.2). \ 2. "When"("and" "why")"does" bb(E)[ frac(1, n) product^(§)_(n(Y '-hat(mu)(x))2)]_(∂"erfromtherisk"?) \ i=1 i i \ (C f.§D.5.4.3.)$]
+2. 在什么情况下（以及为什么），$bb(E)[1/n sum_(i=1)^n (Y_i' - hat(mu)(x_i))^2]$ 会不同于风险？（参见 §D.5.4.3。）
 
 3.4 推导 Wahba 关于线性平滑器留一交叉验证的简捷公式：
 
 先推导式 3.9，再推导式 3.10，最后利用它们得到式 3.11。
 
-#deq(none)[$15_(×)$]
+3.5 #emph[选择后推断的危险，以及数据拆分的补救] 生成一个 $1000 × 101$ 的数组，其中所有元素都是独立同分布的标准高斯变量。我们把第一列作为响应变量 $Y$，其余列作为预测变量 $X_1, ..., X_100$。按设计，响应变量与预测变量之间不存在真实关系（但所有通常的线性—高斯建模假设都成立）。
 
-3.5 #emph[选择后推断的危险，以及数据拆分的补救]生成一个 1000
+1. 估计模型 $Y = beta_0 + beta_1 X_1 + beta_50 X_50 + epsilon$。提取整个模型的 $F$ 检验的 $p$ 值。将模拟、估计和检验重复 100 次，并绘制 $p$ 值的直方图。它看起来是什么样？它应当是什么样？
 
-×101 的数组，其中所有元素都是独立同分布的标准高斯变量。我们把第一
+2. 使用 `step` 函数通过前向逐步选择来选取线性模型。提取所选模型 $F$ 检验的 $p$ 值。重复 100 次并绘制 $p$ 值的直方图。解释正在发生什么。
 
-#deq(none)[$"column" "the" "response" "variable" Y ,"and" "the" "others" "the" "predictors" X 1,... X 100. B y "design",""$]
-
-响应变量与预测变量之间不存在真实关系（但所有通常的
-
-线性—高斯建模假设都成立）。
-
-#deq(none)[$1. "Estimate" "the" "model" Y=beta 0 +beta 1 X 1 +beta 50 X 50 +epsilon. "Extract" "the" p-"value" "for" "the" F "test"$]
-
-整个模型。将模拟、估计和检验重复 100 次，并绘制
-
-#deq(none)[$"the" "histogram" o f "the" p-"values". "What" "does" i t "look" "like"?"What" "should" i t "look" "like"?$]
-
-2. 使用`step`函数通过前向逐步选择来选取线性模型。提取
-
-#deq(none)[$p-"value" "for" "the" F-"test" o f "the" "selected" "model". "Repeat" 100 × "and" "plot" "the" "histogram" \ o f p-"values". "Explain" "whats" "going" o n. \ 3. "Again" "use" "step" t o "select" a "model" "based" o n "one" "random" 1000 × 101 "array". "Now" r e-"estimate" \ "the" "selected" "model" o n a "new" 1000 × 101 "array","and" "extract" "the" "new" p-"value". "Repeat"$]
-
-100 次，每次都使用新的选择集和推断集，并绘制……的直方图
-
-#deq(none)[$p-"values".$]
+3. 再次使用 `step` 基于一个随机的 $1000 × 101$ 数组来选取模型。现在在一个新的 $1000 × 101$ 数组上重新估计所选模型，并提取新的 $p$ 值。重复 100 次，每次都使用新的选择集和推断集，并绘制 $p$ 值的直方图。
 

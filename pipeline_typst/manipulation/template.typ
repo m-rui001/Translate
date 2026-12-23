@@ -38,6 +38,8 @@ show figure.caption: it => align(center)[#it.supplement #context it.counter.disp
 
 set heading(numbering: none)
 show heading: set text(font: "Noto Sans SC", lang: "zh")
+show heading: set block(sticky: true)
+show link: set text(fill: rgb("#1a5a9a"))
 show heading.where(level: 1): it => {
   pagebreak(weak: true)
   v(0.2em)
@@ -136,15 +138,8 @@ show outline.entry.where(level: 1): it => {
   #body
 ]
 
-// 作者待补小注
-#let todo-note(body) = block(
-  width: 100%,
-  above: 0.55em,
-  below: 0.55em,
-)[
-  #set par(first-line-indent: 0em, justify: false, leading: 0.5em)
-  #text(size: 8.8pt, fill: rgb("#777777"))[【原书待补】#body]
-]
+// 原书作者待补小注（已从正文移除，仅保留调用兼容）
+#let todo-note(body) = none
 
 // Drake 系统框图（对应原网页的 system_html 小图）
 #let sysbox(name, inputs: (), outputs: ()) = align(center)[

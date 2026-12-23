@@ -96,7 +96,7 @@ $V = F$ 中的一个 $R$-格与 $R$ 的一个分式理想是同一回事。
 (b) 存在非零的 $r in R$，使得 $r J subset.eq M$。
 
 (c) $J$ 是一个 $R$-格，当且仅当存在非零的 $r in R$，使得
-$ r M subset.eq J subset.eq r^(-1) M $。
+$ r M subset.eq J subset.eq r^(-1) M 。$
 ]
 
 *证明.* 首先证明 (a)。由于 $M F = V$，$R$-格 $M$ 包含 $V$ 的一组 $F$-基 $x_1, dots, x_n$，因此特别有
@@ -113,7 +113,7 @@ $ r s M subset.eq s M subset.eq J subset.eq r^(-1) M subset.eq (r s)^(-1) M . sq
 设 $R$ 是戴德金整环，$M subset.eq V$ 是一个 $R$-格，且 $y_1, dots, y_n$ 是 $V$ 的一组 $F$-基。则存在 $x_1, dots, x_n in M$ 以及分式理想 $a_1, dots, a_n$，使得
 $ M = a_1 x_1 plus.dot a_n x_n $ (9.3.7)
 并且对于 $j = 1, dots, n$，有
-$ x_j in F y_1 + dots + F y_j $。
+$ x_j in F y_1 + dots + F y_j 。$
 ]
 
 相应地，我们说每个 $R$-格 $M$ 都是完全可分解的（作为分式理想的直和），并称元素 $x_1, dots, x_n$ 是关于系数理想 $a_1, dots, a_n$ 的格的一组伪基。以基 $y_i$ 表示时，行向量为 $x_i$ 的矩阵按构造是下三角矩阵；不失一般性地（通过重新缩放），我们可以假设对角线元素都等于 $1$，此时称 $M$ 的伪基处于埃尔米特标准形。
@@ -123,7 +123,7 @@ $ x_j in F y_1 + dots + F y_j $。
 *定理 9.3.6 的证明.* 我们对 $n$ 作归纳。$n = 1$ 的情形对应于单个分式理想的情形。
 
 令
-$ W := F y_1 + dots + F y_(n-1) $，
+$ W := F y_1 + dots + F y_(n-1) ，$
 并令 $N = M intersection W$。则有交换图
 $ mat(
 0, arrow.r, N, arrow.r, M, arrow.r, M/N, arrow.r, 0;
@@ -131,7 +131,7 @@ $ mat(
 ) $ (9.3.8)
 
 由于 $N = W intersection M$，我们有 $M/N mapsto V/W$，而 $V/W tilde.eq F$，其投影到 $F y_n$ 上。因为 $M/N$ 非零且有限生成，由 9.2.4 可知 $M/N tilde.eq a subset.eq F$ 是一个分式理想，因而是投射模。因此，$R$-模的上方正合序列分裂（满射有截面），所以存在 $x in M$，使得作为 $R$-模
-$ M = N d i r e c t.sum a x $。
+$ M = N d i r e c t.sum a x 。$
 然后对 $N$ 应用归纳假设即可得到结论。 $square$
 
 一个将定理 9.3.6 推广的论证给出以下结果 [O’Me73, 81:11]。
@@ -139,7 +139,7 @@ $ M = N d i r e c t.sum a x $。
 #thm("9.3.9", title: [不变因子])[
 设 $R$ 是戴德金整环，且 $M, N subset.eq V$ 是 $R$-格。则 $M,N$ 存在公共伪基 $x_1, dots, x_n$；也就是说，存在 $V$ 的一组基 $x_1, dots, x_n$ 以及分式理想 $a_1, dots, a_n$ 和 $b_1, dots, b_n$，使得
 $ M = a_1 x_1 d i r e c t s u m dots d i r e c t s u m a_n x_n $
-$ N = b_1 x_1 d i r e c t s u m dots d i r e c t s u m b_n x_n $。
+$ N = b_1 x_1 d i r e c t s u m dots d i r e c t s u m b_n x_n 。$
 
 此外，令 $d_i := b_i a_i^(-1)$，则还可以令 $d_1 | dots | d_n$，并且这样的 $d_i$ 是唯一的。
 ]
@@ -173,7 +173,7 @@ $R_(2) = { r/s in bb(Q) : s "为奇数" }$
 设 $V$ 是有限维 $F$-向量空间，且 $M subset.eq V$ 是一个 $R$-格。对于 $R$ 的一个素理想 $p$，令
 $ M_(p) := M R_(p) subset.eq V $
 为 $M$ 关于 $R_(p)$ 的标量扩张；在乘法意义下将 $V = M F tilde.eq M tensor_R F$ 视为同一空间时，也可以类似地定义
-$ M_(p) := M tensor_R R_(p) $。
+$ M_(p) := M tensor_R R_(p) 。$
 无论采用哪一种观点，$M_(p)$ 都是 $V$ 中的一个 $R_(p)$-格。这样，$M$ 决定了一个由 $R$ 的素理想 $p$ 所指标化的集合 $(M_(p))_p$。
 
 *9.4.4.* 回到 9.2.1，一个有限生成的 $R$-模 $M$ 是投射模，当且仅当它是局部自由的，即对 $R$ 的每个素理想 $p$，$M_(p)$ 都是自由模。
@@ -195,7 +195,7 @@ $ M = sect_p M_(p) = sect_m M_(m) subset.eq V $
 ]
 
 *证明.* 只需对极大理想证明该命题，因为当 $m supset.eq p$ 时有 $M_(m) subset.eq M_(p)$。包含关系 $M subset.eq sect_m M_(m)$ 是显然的。反之，设 $x in V$ 满足对所有极大理想 $m$ 都有 $x in M_(m)$。令
-$ (M : x) := { r in R : r x in M } $。
+$ (M : x) := { r in R : r x in M } 。$
 则 $(M : x)$ 是 $R$ 的一个理想。对于 $R$ 的一个极大理想 $m$，由于 $x in M_(m)$，存在 $r_m in R setminus m$ 使得 $r_m x in M$。因此 $r_m in (M : x)$，从而 $(M : x)$ 不包含于 $R$ 的任何极大理想。因此 $(M : x) = R$，于是 $x in M$。$quad □$
 
 #cor("9.4.7")[
@@ -209,7 +209,7 @@ $ (M : x) := { r in R : r x in M } $。
 ]
 
 *证明.* 蕴含关系 (i) $arrow.r$ (ii) $arrow.r$ (iii) 是直接的；对于蕴含关系 (iii) $arrow.r$ (i)，由引理 9.4.6 有
-$ M = sect_p M_(p) subset.eq sect_p N_(p) = N $。$quad □$
+$ M = sect_p M_(p) subset.eq sect_p N_(p) = N 。$$quad □$
 
 特别地，由推论 9.4.7 可知，对于 $V$ 中的 $R$-格 $M,N$，有 $M = N$ 当且仅当对 $R$ 的所有素理想 $p$ 都有 $M_(p) = N_(p)$。
 
@@ -230,19 +230,19 @@ $N mapsto (N_(p))_p$
 ]
 
 *定理 9.4.9 的证明.* 设 $N subset.eq V$ 是一个 $R$-格。则存在 $0 ne r in R$ 使得
-$ r M subset.eq N subset.eq r^(-1) M $。
+$ r M subset.eq N subset.eq r^(-1) M 。$
 但是 $r$ 只包含于有限多个 $R$ 的素理想（极大理想）中，因此对于除有限多个素理想 $p$ 以外的所有 $p$，元素 $r$ 都是 $R_(p)$ 中的单位，从而 $M_(p) = N_(p)$。
 
 现在考虑所有格的集合 $(N_(p))_p$，其中对每个素理想 $p$，$N_(p)$ 是一个 $R_(p)$-格，并满足对于 $R$ 的除有限多个素理想 $p$ 外的所有 $p$，都有 $M_(p) = N_(p)$。给定这样的一个集合，定义
-$ N := sect_p N_(p) subset.eq V $。
+$ N := sect_p N_(p) subset.eq V 。$
 则 $N$ 是 $V$ 的一个 $R$-子模。我们证明它是 $V$ 中的一个 $R$-格。对于每个满足 $M_(p) ne N_(p)$ 的 $p$，存在 $r_p in R$ 使得
-$ r_p M_(p) subset.eq N_(p) subset.eq r_p^(-1) M_(p) $。
+$ r_p M_(p) subset.eq N_(p) subset.eq r_p^(-1) M_(p) 。$
 因此，如果 $r = product_p r_p$ 是这些元素的乘积，那么对于所有满足 $M_(p) ne N_(p)$ 的素理想 $p$，都有
-$ r M_(p) subset.eq N subset.eq r^(-1) M_(p) $。
+$ r M_(p) subset.eq N subset.eq r^(-1) M_(p) 。$
 另一方面，如果 $M_(p) = N_(p)$，那么已有
-$ r M_(p) subset.eq M_(p) = N_(p) subset.eq r^(-1) N_(p) = r^(-1) M_(p) $。
+$ r M_(p) subset.eq M_(p) = N_(p) subset.eq r^(-1) N_(p) = r^(-1) M_(p) 。$
 因此由推论 9.4.7，有
-$ r M subset.eq N subset.eq r^(-1) M $，
+$ r M subset.eq N subset.eq r^(-1) M ，$
 所以 $N$ 是一个 $R$-格。
 
 由引理 9.4.6，映射
@@ -256,23 +256,23 @@ $ (sect_q N_q)_(p) = N_(p) $
 接下来，我们简要定义完备化，并说明局部—整体字典在这一语境中同样成立。（从第 12 章开始，我们将在更一般的局部域语境中考察完备化，因此读者也许希望稍后再回到本节。）关于完备化（以及由此产生的拓扑）的一般参考资料，见 Atiyah–Macdonald [AM69, 第 10 章]、Matsumura [Mat89, 第 8 章]、Bourbaki [Bou98, 第 III 章，第 3 节]。
 
 为了避免深入交换代数，我们假设 $R$ 是一个 DVR，其极大理想为 $p$；例如，根据 9.4.5，我们可以取戴德金整环 $R$ 在一个素理想处的局部化。存在一个由整数 $n ge 1$ 所指标化的相容投影映射自然系统
-$ R/p^(n+1) arrow.r R/p^n $，
+$ R/p^(n+1) arrow.r R/p^n ，$
 我们定义 $R$ 在 $p$ 处的完备化为关于这个系统的逆（或射影）极限：
 #eqn("9.5.1")[$R_p := lim_(n arrow.r infinity) R/p^n
 := { a = (a_n)_n in product_(n=1)^infinity R/p^n :
 a_(n+1) equiv a_n " (mod " p^n ")" " 对所有 " n ge 1 } .$]
 
 完备化 $R_p$ 仍然是一个交换环，并且存在自然映射 $R arrow.r R_p$，定义为 $a mapsto (a)_n$。由于 $R$ 具有离散赋值，
-$ sect_(n=0)^infinity p^n = {0} $，
+$ sect_(n=0)^infinity p^n = {0} ，$
 所以这个映射是单射。此外，由于 $p$ 是极大理想，实际上这个包含关系经由
 $ R arrow.r R_(p) arrow.r R_p $
 分解，并且对所有 $e ge 1$ 都诱导出同构（习题 9.8）
 #eqn("9.5.2")[$R/p^e tilde.eq R_(p)/p^e R_(p) tilde.eq R_p/p^e R_p .$]
 特别地，完备化操作在某种意义上比局部化操作“更强”，并且 $R$ 上的赋值自然延拓到 $R_p$，因而
-$ R = F sect R_p subset.eq F_p $。
+$ R = F sect R_p subset.eq F_p 。$
 然而，一旦处于局部情形，完备化在格的语境中看起来相当类似，如下所示。令
-$ F_p := F tensor_R R_p $，
-$ V_p := V tensor_F F_p $。
+$ F_p := F tensor_R R_p ，$
+$ V_p := V tensor_F F_p 。$
 
 #lem("9.5.3")[
 设 $R$ 是一个极大理想为 $p subset.eq R$ 的 DVR。映射
@@ -283,34 +283,34 @@ $ M_p mapsto M_p sect V $
 ]
 
 *证明.* 设 $M subset.eq V$ 是一个 $R$-格。由 9.4.5，$M tilde.eq R^n$ 是一个自由的 $R$-模；取一组基
-$ M = R x_1 d i r e c t s u m dots d i r e c t s u m R x_n $。
+$ M = R x_1 d i r e c t s u m dots d i r e c t s u m R x_n 。$
 于是
-$ M_p = M tensor_R R_p tilde.eq R_p x_1 d i r e c t s u m dots d i r e c t s u m R_p x_n $。
+$ M_p = M tensor_R R_p tilde.eq R_p x_1 d i r e c t s u m dots d i r e c t s u m R_p x_n 。$
 令 $M' := M_p sect V subset.eq V_p$。则 $x' in M'$ 当且仅当
 $ x' = a_1 x_1 + dots + a_n x_n $
 且 $a_i in R_p sect F = R$，所以确实有 $M' = M$。
 
 反过来，设 $M_p subset.eq V_p$，并令 $M' := M_p sect V$。则
-$ (M')_p subset.eq M_p $，
+$ (M')_p subset.eq M_p ，$
 我们证明相反的包含关系。首先作一些准备。设 $y_1, dots, y_n$ 是 $V$ 的一组 $F$-基，并令
-$ N = R y_1 d i r e c t s u m dots d i r e c t s u m R y_n $。
+$ N = R y_1 d i r e c t s u m dots d i r e c t s u m R y_n 。$
 由引理 9.3.5，存在非零的 $r in R_p$ 使得
-$ r N_p subset.eq M_p subset.eq r^(-1) N_p $。
+$ r N_p subset.eq M_p subset.eq r^(-1) N_p 。$
 取 $s in R$ 使其赋值与 $r$ 相同，则 $r/s in R_p^times$，所以实际上可以假设 $r in R$。重新缩放基向量 $y_i$，并将 $r^2$ 替换为 $r$，我们可以假设
-$ (r N)_p = r N_p subset.eq M_p subset.eq N_p $。
+$ (r N)_p = r N_p subset.eq M_p subset.eq N_p 。$
 由上一段，有
-$ r N_p = r N tensor_R R_p subset.eq (M')_p $。
+$ r N_p = r N tensor_R R_p subset.eq (M')_p 。$
 
 令 $(r) = p^e$，并在每个坐标上应用 (9.5.2)，得到同构
-$ phi: N/r N tilde.eq N_p/r N_p $，
+$ phi: N/r N tilde.eq N_p/r N_p ，$
 它由自然包含映射 $N arrow.r N_p$ 诱导。现在证明所需的包含关系。设 $y in M_p$。取 $x in N subset.eq V$，使得
-$ phi(x + r N) = y + r N_p $。
+$ phi(x + r N) = y + r N_p 。$
 提升到 $N_p$ 后，我们发现存在
 $ z in r N_p subset.eq (M')_p subset.eq M_p $
 使得
-$ x = y + z in M_p sect V $，
+$ x = y + z in M_p sect V ，$
 因此
-$ y = x - z in (M')_p $。$quad □$
+$ y = x - z in (M')_p 。$$quad □$
 
 特别地，引理 9.5.3 表明，对于戴德金整环 $R$ 上格的局部—整体字典（定理 9.4.9），我们也可以使用素理想处完备化上的 $R_(p)$-格的集合 $(N_p)_p$。
 
@@ -324,7 +324,7 @@ $ y = x - z in (M')_p $。$quad □$
 定义 9.6.1 的这种形式，是用一个大的生成集（9.6.2）来替代使用给定基的做法；在下面的内容中，我们将经常采用这种形式。这里的行列式 $det(delta)$ 是以内蕴方式理解的，但选取 $V$ 的一个基后，可以通过矩阵的行列式计算。
 
 #lem("9.6.3")[$R$-指标 $[M : N]_R$ 是一个非零 $R$-模；若 $alpha in Aut_F(V)$，则
-$ [alpha M : N] = det(alpha)^(-1)[M : N] $。]
+$ [alpha M : N] = det(alpha)^(-1)[M : N] 。$]
 
 *证明.* 习题 9.10。□
 
@@ -334,12 +334,12 @@ $ [alpha M : N] = det(alpha)^(-1)[M : N] $。]
 *证明.* 令 $x_1, dots, x_n$ 为 $M$ 的一个 $R$-基，因而也是 $V$ 的一个 $F$-基。令 $y_1, dots, y_n$ 为 $N$ 的一个 $R$-基；于是映射 $x_i mapsto y_i$ 首先延拓为一个 $R$-线性同构 $M arrow.r~N$，继而延拓为一个 $F$-线性映射 $delta in End_F(V)$。显然，由构造可知 $delta(M) subset.eq N$，所以 $det(delta) in [M : N]_R$。
 
 反过来，令 $delta' in End_F(V)$ 满足 $delta'(M) subset.eq N$。映射 $delta' delta^(-1) : N arrow.r N$ 是一个 $R$-线性映射，因此
-$ det(delta' delta^(-1)) = det(delta') det(delta)^(-1) in R $，
+$ det(delta' delta^(-1)) = det(delta') det(delta)^(-1) in R ，$
 所以 $det(delta') in det(delta)R$。□
 
 #ex("9.6.5")[
 若 $N = r M$，其中 $r in R$，则
-$ [M : N]_R = r^n R $，
+$ [M : N]_R = r^n R ，$
 其中 $n = dim_F V$。]
 
 #ex("9.6.6")[
@@ -349,7 +349,7 @@ $ [M : N]_R = r^n R $，
 
 #lem("9.6.7")[
 令 $p$ 为 $R$ 的一个素理想，则
-$ [M_(p) : N_(p)]_(R_(p)) = ([M : N]_R)_(p) $。]
+$ [M_(p) : N_(p)]_(R_(p)) = ([M : N]_R)_(p) 。$]
 
 *证明.* 若 $delta(M) subset.eq N$，则由 $R_(p)$-线性性可得 $delta(M_(p)) subset.eq N_(p)$，从而得到包含关系 $(supset.eq)$。
 
@@ -358,9 +358,9 @@ $delta(x) in delta(M) subset.eq delta(M_(p)) subset.eq N_(p)$，
 因此存在 $y in N$ 和 $s in R setminus p$，使得 $s delta(x) = y in N$。
 
 令 $x_1, dots, x_m$ 生成 $M$ 作为 $R$-模；对于每个 $i$，取 $s_i in R setminus p$，使得 $s_i delta(x_i) in N$。令
-$ s := product_i s_i $。
+$ s := product_i s_i 。$
 则 $s delta(M) subset.eq N$，所以若 $n := dim_F V$，便有
-$ det(s delta) = s^n det(delta) in [M : N]_R $。
+$ det(s delta) = s^n det(delta) in [M : N]_R 。$
 最后，$s in R_(p)^times$，故
 $det(delta) in ([M : N]_R)_(p)$，所需结论得证。□
 
@@ -396,7 +396,7 @@ $ T(x, y) = Q(x + y) - Q(x) - Q(y) $
 
 #rem("9.7.2")[
 双线性条件 (2) 可以完全用 $Q$ 来表述：我们要求对所有 $x,y,z in M$，都有
-$ Q(x + y + z) = Q(x + y) + Q(x + z) + Q(y + z) - Q(x) - Q(y) - Q(z) $。]
+$ Q(x + y + z) = Q(x + y) + Q(x + z) + Q(y + z) - Q(x) - Q(y) - Q(z) 。$]
 
 #defn("9.7.3")[
 $R$ 上的二次模是一个二次映射 $Q: M arrow.r L$，其中 $M$ 是有限秩投射 $R$-模，而 $L$ 是秩为 $1$ 的投射 $R$-模。值域为 $L = R$ 的二次模称为 $R$ 上的二次型。
@@ -412,13 +412,13 @@ $ Q: M tensor_R F arrow.r L tensor_R F tilde.eq F $
 
 #ex("9.7.5")[
 若 $Q: M arrow.r L$ 是二次模，且 $a subset.eq R$ 是投射 $R$-理想，则由性质 (1)，$Q$ 自然延拓为二次模
-$ a M arrow.r a^2 L $。]
+$ a M arrow.r a^2 L 。$]
 
 #defn("9.7.6")[
 二次模 $Q: M arrow.r L$ 与 $Q': M' arrow.r L'$ 之间的相似是指一对 $R$-模同构
 $ f: M arrow.r~M' $ 和 $h: L arrow.r~L'$，
 满足对所有 $x in M$，
-$ Q'(f(x)) = h(Q(x)) $，
+$ Q'(f(x)) = h(Q(x)) ，$
 即下图交换：
 #eqn("9.7.7")[$Q: M arrow.r^f M', quad L arrow.r^h L', quad Q' c i r c f = h c i r c Q$]
 二次模之间的等距是值域 $L = L'$ 且 $h$ 为恒等映射的相似。]
@@ -435,7 +435,7 @@ $ Q'(f(x)) = h(Q(x)) $，
 二次模是非退化的，当且仅当其基扩张
 $ Q_F : M tensor_R F arrow.r L tensor_R F tilde.eq F $
 是非退化的，因为可以在 $F$ 上检测核。回顾判别式的定义（当 $char F ne 2$ 时见定义 4.3.3，一般情形见定义 6.3.1），我们得到：$Q$ 非退化，当且仅当
-$ disc Q_F ne 0 $。]
+$ disc Q_F ne 0 。$]
 
 二次模的判别式这一表面上的概念，在一般情形下的定义需要谨慎处理；我们将把它推迟到第 15.3 节，在那里将详细探讨判别式相关的概念。
 
@@ -446,7 +446,7 @@ $ disc Q_F ne 0 $。]
 
 #defn("9.7.13")[
 令 $Q: M arrow.r L$ 为二次模。$Q$ 的亏格 $Gen Q$ 是与 $Q$ 局部等距的二次模的集合，即对所有素理想 $p subset.eq R$，都有
-$ Q'_(p) tilde.eq Q_(p) $。
+$ Q'_(p) tilde.eq Q_(p) 。$
 类集 $Cl Q$ 是亏格中的等距类集合。]
 
 最后，我们对二次映射的值域作一些评论。
@@ -455,7 +455,7 @@ $ Q'_(p) tilde.eq Q_(p) $。
 二次模 $Q: M arrow.r L$ 称为本原的，如果 $Q(M)$ 作为 $R$-模生成 $L$。]
 
 *9.7.15.* 若 $Q: R^n arrow.r R$ 是二次型，写作
-$ Q(x_1, dots, x_n) = sum_(1 le i le j le n) a_(i j) x_i x_j in R[x_1, dots, x_n] $，
+$ Q(x_1, dots, x_n) = sum_(1 le i le j le n) a_(i j) x_i x_j in R[x_1, dots, x_n] ，$
 则 $Q$ 是本原的，当且仅当系数 $a_(i j)$ 生成单位理想 $R$。
 
 若 $R$ 是戴德金整环，则 $Q(M) subset.eq L$ 仍是投射的（在每个素理想处，它由具有最小赋值的元素生成），所以总可以将 $Q: M arrow.r L$ 替换为 $Q: M arrow.r Q(M)$，从而得到一个本原二次模；当 $R$ 是主理想整环时，在相似意义下，我们可以除以前一段中系数 $a_(i j)$ 的最大公因子。

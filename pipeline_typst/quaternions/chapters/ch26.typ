@@ -50,7 +50,7 @@ $ (O | m a t h f r a k p) = cases(
 据此，我们定义广义欧拉 $phi$ 函数和戴德金 $psi$ 函数：
 $ phi(D) := product_(m a t h f r a k p | D) (N(m a t h f r a k p) - 1) = N(D) product_(m a t h f r a k p | D) (1 - 1/N(m a t h f r a k p)) $
 以及
-$ psi(M) := product_(m a t h f r a k p^e || M) N(m a t h f r a k p)^(e-1)(N(m a t h f r a k p) + 1) = N(M) product_(m a t h f r a k p | M) (1 + 1/N(m a t h f r a k p)) $。
+$ psi(M) := product_(m a t h f r a k p^e || M) N(m a t h f r a k p)^(e-1)(N(m a t h f r a k p) + 1) = N(M) product_(m a t h f r a k p | M) (1 + 1/N(m a t h f r a k p)) 。$
 （回忆一下，$D$ 是无平方因子的；对任意 $D$，自然地有 $phi(D) = \#(R/D)^times$。）$psi$ 函数计算一个单位指数：见引理 26.6.7。
 
 艾希勒序的艾希勒质量公式（主定理 26.1.5）如下。
@@ -95,7 +95,7 @@ $ ζ_F(s) := sum_(a subset.eq R) 1 / N(a)^s $
 它通过与调和级数比较，在 $R e(s) > 1$ 时收敛，因此
 #eqn("26.2.9")[$ζ_F(s) = sum_([b] in Cl R) ζ_(F,[b])(s).$]
 现在注意到 $[a] = [b]$ 当且仅当 $a = alpha b$，其中非零
-$ alpha in b^(-1) = {x in F : x b subset.eq R} $，
+$ alpha in b^(-1) = {x in F : x b subset.eq R} ，$
 因此，满足 $[a] = [b]$ 的非零理想 $a subset.eq R$ 与 $b^(-1)/R^times$ 中的非零元素之间存在一个双射。于是
 #eqn("26.2.10")[$ζ_(F,[b])(s) = frac(1, N(b)^s) sum_(0 ne alpha in b^(-1)/R^times) 1/abs(Nm(alpha))^s.$]
 
@@ -110,9 +110,9 @@ $ N(t x) = t^n N(x) quad "对所有" x in X, t in bb(R)_(>0) $
 假设
 #eqn("26.2.13")[$X_(le 1) := {x in X : N(x) le 1} subset.eq bb(R)^n$]
 是一个有界子集，其体积为 $vol(X_(le 1))$。设 $Lambda subset.eq bb(R)^n$ 是 $bb(R)^n$ 中一个（满秩）$bb(Z)$-格，并令
-$ zeta_(Lambda,X)(s) := sum_(lambda in X sect Lambda) 1 / N(lambda)^s $。
+$ zeta_(Lambda,X)(s) := sum_(lambda in X sect Lambda) 1 / N(lambda)^s 。$
 那么当 $op("Re")(s) > 1$ 时，$zeta_(Lambda,X)(s)$ 收敛，并在 $s = 1$ 处有一个简单极点，其留数为
-$ zeta_(Lambda,X)^*(1) = lim_(s arrow.r 1) (s - 1) zeta_(Lambda,X)(s) = vol(X_(le 1)) / c o v o l(Lambda) $。]
+$ zeta_(Lambda,X)^*(1) = lim_(s arrow.r 1) (s - 1) zeta_(Lambda,X)(s) = vol(X_(le 1)) / c o v o l(Lambda) 。$]
 
 *证明.* 见 Borevich–Shafarevich [BS66, 第5章，第1.1节，定理1]。□
 
@@ -199,7 +199,7 @@ $ zeta_(Lambda,X)^*(1) = lim_(s arrow.r 1) (s - 1) zeta_(Lambda,X)(s) = vol(X_(l
 == 26.4　极大序中理想的计数
 
 现在我们来计数素数幂范数的理想。由局部—整体对应，有双射
-$ {I subset.eq O : nrd(I) = p^e} arrow.r {I_p subset.eq O_p : nrd(I_p) = p^e} $。
+$ {I subset.eq O : nrd(I) = p^e} arrow.r {I_p subset.eq O_p : nrd(I_p) = p^e} 。$
 因此，只需计算局部情形中的理想个数。本节对极大序进行这一计数。
 
 设 $p subset.eq R$ 是一个（非零）素理想，并令 $q := Nm(p)$。设 $O_p subset.eq B_p$ 是一个极大序。令
@@ -662,7 +662,7 @@ $xi(s) := pi^(-s/2) zeta(s) Gamma(s/2)$，
 现在转向四元数的推广。
 
 *26.8.11.* 定理 26.4.9 中 $zeta_B(s)$ 的分解，结合 $zeta_F(s)$ 的函数方程，蕴含了 $zeta_B(s)$ 的函数方程。这个函数方程最适合用完备的 ζ 函数来表述。回忆
-$ zeta_B(s) = zeta_F(2s) zeta_F(2s - 1) p r o d_(frak(p) | D) (1 - "Nm"(frak(p))^(1 - 2s)) $。
+$ zeta_B(s) = zeta_F(2s) zeta_F(2s - 1) p r o d_(frak(p) | D) (1 - "Nm"(frak(p))^(1 - 2s)) 。$
 
 正如函数 $zeta_F$ 完备化为具有简单函数方程的 $xi_F$ 一样，我们类似地将 $zeta_B$ 完备化为
 #eqn("26.8.12")[$xi_B(s) := xi_F(2s) xi_F(2s - 1) p r o d_(frak(p) | D) ("Nm"(frak(p))^s (1 - "Nm"(frak(p))^(1 - 2s))) p r o d_(v in Omega) (2s - 1)$]
@@ -673,7 +673,7 @@ $ zeta_B(s) = zeta_F(2s) zeta_F(2s - 1) p r o d_(frak(p) | D) (1 - "Nm"(frak(p))
 其中 $t$ 是分裂实位的个数，因此 $| "Pl"(F) | = |Omega| + t$，
 #eqn("26.8.14")[$Gamma_B(s) := Gamma_R(2s)^r Gamma_R(2s + 1)^(r-t) Gamma_R(2s - 1)^t Gamma_C(2s)^c Gamma_C(2s - 1)^c$]
 并且我们使用了公式
-$ (2s - 1) Gamma_R(2s - 1) = 2 (s - 1/2) pi^(-(2s-1)/2) Gamma(s - 1/2) = (2 pi) pi^(-(2s+1)/2) Gamma(s + 1/2) = 2 pi Gamma_R(2s + 1) $。
+$ (2s - 1) Gamma_R(2s - 1) = 2 (s - 1/2) pi^(-(2s-1)/2) Gamma(s - 1/2) = (2 pi) pi^(-(2s+1)/2) Gamma(s + 1/2) = 2 pi Gamma_R(2s + 1) 。$
 
 #rem("26.8.15")[完备化因子 (26.8.12) 并非任意选取；从伊代尔的观点看，它们具有自然的解释。也许这正是采用伊代尔方法的一个动机：也就是说，它有助于确定这类量！更多内容见第 29.8 节。]
 
@@ -724,7 +724,7 @@ $ e l l(s) = q^s (1-q^(1-2s)) = q^s - q^(1-s) $
 #thm("26.8.23", title: [哈塞范数定理])[设 $K supset.eq F$ 是一个可分二次域扩张，且 $b in F^times$。那么
 $ b in "Nm"_(K/F)(K^times) $
 当且仅当对所有（除一个以外的）位 $v in "Pl" F$，都有
-$ b in "Nm"_(K_v/F_v)(K_v^times) $。]
+$ b in "Nm"_(K_v/F_v)(K_v^times) 。$]
 
 *证明.* 考虑四元数代数 $B = (K, b | F)$。由主定理 5.4.4，$b in Nm_(K|F)(K^times)$ 当且仅当 $B tilde.eq M_2(F)$。由推论 26.8.22，这当且仅当对所有（除一个以外的）位 $v$，都有 $B_v tilde.eq M_2(F_v)$。再次应用主定理 5.4.4，这当且仅当对所有（除一个以外的）$v$，都有 $B_v tilde.eq M_2(F_v)$。□
 

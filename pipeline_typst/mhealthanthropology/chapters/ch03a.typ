@@ -1,5 +1,5 @@
 #import "../template.typ": *
-#chaphead(3, [雅温得的移动医疗倡议：“好技术”与“错误信息”之间], authors: ("帕特里克·阿旺多",), en: "mHealth initiatives in Yaoundé: between ‘good technology’ and ‘wrong messages’")
+#chaphead(3, [雅温得的移动医疗倡议：#box[“好技术”与“错误信息”之间]], authors: ("帕特里克·阿旺多",), en: "mHealth initiatives in Yaoundé: between ‘good technology’ and ‘wrong messages’")
 
 在本书所依托的“智能手机与智慧老龄化人类学研究”（ASSA）中，重要的是尝试带来一种不同的视角——一种源自我们对人们使用智能手机获取健康时想要什么、实际做了什么之观察的视角。在本章中，核心思路首先是让读者了解移动医疗在喀麦隆总体而言、特别是在雅温得意味着什么，然后把关于移动医疗的话语和强加移动医疗的尝试，与普通人的日常实践相对照。
 

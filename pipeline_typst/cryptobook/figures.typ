@@ -2376,7 +2376,7 @@
   content((10.001, -3.704), anchor: "east", text(size: 9pt)[$k_2$])
   content((5.027, -3.307), anchor: "center", text(size: 9pt)[级联])
 }))),
-  "fig:6-6": grid(columns: (1fr, 1fr,), column-gutter: 10pt, align(center, canvas({
+  "fig:6-6": grid(columns: (1fr, 1fr,), column-gutter: 10pt, align(center, scale(x: 64%, reflow: true, canvas({
   import draw: *
   line((0.265, -2.381), (1.588, -2.381), (1.588, -3.704), (0.265, -3.704), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
   line((0.000, -0.000), (1.852, -0.000), (1.852, -0.529), (0.000, -0.529), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
@@ -2414,7 +2414,7 @@
   content((9.657, -0.265), anchor: "center", text(size: 9pt)[$a_ell$])
   content((11.642, -2.953), anchor: "south", text(size: 9pt)[$italic(t a g)$])
   content((11.060, -1.365), anchor: "south-east", text(size: 9pt)[$k_1$])
-})), align(center, canvas({
+}))), align(center, scale(x: 64%, reflow: true, canvas({
   import draw: *
   line((1.323, -2.381), (2.646, -2.381), (2.646, -3.704), (1.323, -3.704), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
   line((1.058, -0.000), (2.910, -0.000), (2.910, -0.529), (1.058, -0.529), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
@@ -2454,7 +2454,7 @@
   content((0.053, -2.953), anchor: "south-west", text(size: 9pt)[$k$])
   content((10.716, -1.455), anchor: "center", text(size: 10pt)[$xor$])
   content((12.118, -1.365), anchor: "south-east", text(size: 9pt)[$k_1$])
-}))),
+})))),
   "fig:6-7": align(center, canvas({
   import draw: *
   line((1.852, -0.000), (3.969, -0.000), (3.969, -0.529), (1.852, -0.529), close: true, stroke: (paint: black, thickness: 0.7pt, ))

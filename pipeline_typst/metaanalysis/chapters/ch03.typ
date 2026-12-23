@@ -4,6 +4,8 @@
 = 第二部分　用 R 做元分析
 
 
+#counter("chap").update(3)
+#counter(math.equation).update(0)
 = 第 3 章　效应量 <effects>
 
 #fig-block((image("../figures/ch03_ch03-0003_effect_sizes.jpg", width: 100%),), none)
@@ -299,7 +301,7 @@ $ "SE"_("SMD"_("between")) = sqrt(frac(n_1+n_2, n_1n_2) + frac("SMD"^2_("between
 
 其中 $n_1$ 和 $n_2$ 为第 1 组和第 2 组的样本量，$"SMD"_("between")$ 则为计算得到的组间标准化均数差。
 
-#emph[R] 中有几个函数可以让我们一步计算$"SMD"_("between")$/Cohen 的$d$。在这里，我们使用 `esc_mean_sd` 函数，它是 #strong[{esc}] 包 @esc#h(0pt) 的一部分。我们之前没有使用过这个包，所以需要先安装它（参见第 2.2 节）。
+#emph[R] 中有几个函数可以让我们一步计算$"SMD"_("between")$/Cohen 的$d$。在这里，我们使用 `esc_mean_sd` 函数，它是 #strong[esc] 包 @esc#h(0pt) 的一部分。我们之前没有使用过这个包，所以需要先安装它（参见第 2.2 节）。
 
 #r-code("# Load esc package\nlibrary(esc)\n\n# Define the data we need to calculate SMD/d\n# This is just some example data that we made up\ngrp1m <- 50   # mean of group 1\ngrp2m <- 60   # mean of group 2\ngrp1sd <- 10  # sd of group 1\ngrp2sd <- 10  # sd of group 2\ngrp1n <- 100  # n of group1\ngrp2n <- 100  # n of group2\n\n# Calculate effect size\nesc_mean_sd(grp1m = grp1m, grp2m = grp2m, \n            grp1sd = grp1sd, grp2sd = grp2sd, \n            grp1n = grp1n, grp2n = grp2n)")
 
@@ -481,7 +483,7 @@ $ log "OR" = log_(e)("OR") $ <eq-es31>
 
 $ "SE"_(log "OR") = sqrt(frac(1, a)+frac(1, b)+frac(1, c)+frac(1, d)) $ <eq-es32>
 
-#strong[{esc}] 包中的 `esc_2x2` 函数提供了一种在 #emph[R] 中计算（对数）比值比的简便方法。
+#strong[esc] 包中的 `esc_2x2` 函数提供了一种在 #emph[R] 中计算（对数）比值比的简便方法。
 
 #r-code("library(esc)\n\n# Define data\ngrp1yes <- 45  # events in the treatment group\ngrp1no <- 98   # non-events in the treatment group\ngrp2yes <- 67  # events in the control group\ngrp2no <- 76   # non-events in the control group\n\n# Calculate OR by setting es.type to \"or\"\nesc_2x2(grp1yes = grp1yes, grp1no = grp1no,\n        grp2yes = grp2yes, grp2no = grp2no,\n        es.type = \"or\")\n\n# Calculate logOR by setting es.type to \"logit\"\nesc_2x2(grp1yes = grp1yes, grp1no = grp1no,\n              grp2yes = grp2yes, grp2no = grp2no,\n              es.type = \"logit\")")
 
@@ -610,7 +612,7 @@ $ "SE"_(log "IRR") = sqrt(frac(1, E_("treat"))+frac(1, E_("control"))) $ <eq-es3
 
 $ g = "SMD" × (1-frac(3, 4n-9)) $ <eq-es37>
 
-式中，$n$代表研究的总样本量。我们可以使用 #strong[{esc}] 包中的 `hedges_g` 函数轻松将非标准化 SMD/Cohen 的 $d$ 转换为 Hedges 的 $g$。
+式中，$n$代表研究的总样本量。我们可以使用 #strong[esc] 包中的 `hedges_g` 函数轻松将非标准化 SMD/Cohen 的 $d$ 转换为 Hedges 的 $g$。
 
 #r-code("# Load esc package\nlibrary(esc)\n\n# Define uncorrected SMD and sample size n\nSMD <- 0.5\nn <- 30\n\n# Convert to Hedges g\ng <- hedges_g(SMD, n)\ng")
 
@@ -707,7 +709,7 @@ $ "SE"_("SMD"_c) = frac("SMD"_c, "SMD")"SE"_("SMD") $ <eq-es47>
 
 如果你想进一步了解 Hunter 和 Schmidt 方法，可以阅读他们的著作 #strong[Methods of Meta-Analysis] @hunter2004methods#h(0pt)，该书提供了通俗易懂且全面的概述。在 Borenstein 等人 @borenstein2011introduction#h(0pt) 的第 38 章中，也可以找到一个较为简短的介绍。
 
-Hunter 和 Schmidt 的许多技术也已在一个名为 #link("https://psychmeta.com/")[#strong[{psychmeta}]] 的 #emph[R] 包中得到实现 @psychmeta#h(0pt)。
+Hunter 和 Schmidt 的许多技术也已在一个名为 #link("https://psychmeta.com/")[#strong[psychmeta]] 的 #emph[R] 包中得到实现 @psychmeta#h(0pt)。
 ]
 
 

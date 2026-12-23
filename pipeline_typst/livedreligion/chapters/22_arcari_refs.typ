@@ -31,7 +31,7 @@ Carlini, Antonio 2002. ‘Gli studi critici sul Pastore dopo la pubblicazione di
 
 Carston, Robyn 2002. Thoughts and Utterances. The Pragmatics of Explicit Communication. Oxford.
 
-Cavallo, Guglielmo 2016\#super\[6\]. Libri, editori e pubblico nel mondo antico. Rome.
+Cavallo, Guglielmo 2016#super[6]. Libri, editori e pubblico nel mondo antico. Rome.
 
 Choat, Malcom; Yuen-Collingridge, Rachel 2010. ‘The Egyptian Hermas: The Shepherd in Egypt before Constantine.’ In Early Christian Manuscripts. Examples of Applied Method and Approach, ed. Thomas J. Kraus, Tobias Nicklas. Texts and Editions for New Testament Study 5. Leiden-Boston. 191–212.
 
@@ -57,7 +57,7 @@ Grenfell, Bernard P.; Hunt, Arthur S. 1898. The Oxyrhynchus Papyri. Part I. Lond
 
 Gry, Léon 1938. Les dires prophétiques d’Esdras (IV. Esdras). Paris.
 
-Gutt, Ernst-August 2000\#super\[2\]. Translation and Relevance: Cognition and Context. Manchester.
+Gutt, Ernst-August 2000#super[2]. Translation and Relevance: Cognition and Context. Manchester.
 
 Güttgemanns, Erhardt 1987. ‘Die Semiotik des Traums in apokalyptischen Texten am Beispiel von Apokalypse Johannis 1ʹ, Linguistica biblica 59. 7–54.
 
@@ -101,7 +101,7 @@ Nickelsburg, George W.E. 2001. 1 Enoch 1. A Commentary on the Book of 1 Enoch, C
 
 Norelli, Enrico 1994. L’Ascensione di Isaia. Studi su un apocrifo al crocevia dei cristianesimi. Bologna.
 
-Norton, Jonathan D.H. 2013\#super\[2\]. Contours in the Text: Textual Variation in the Writings of Paul, Josephus and the Yahad. The Library of New Testament Studies 430. London.
+Norton, Jonathan D.H. 2013#super[2]. Contours in the Text: Textual Variation in the Writings of Paul, Josephus and the Yahad. The Library of New Testament Studies 430. London.
 
 Parker, David C. 1997. The Living Text of the Gospels. Cambridge.
 
@@ -125,7 +125,7 @@ Soja, Edward W. 1996. Thirdspace: Journeys to Los Angeles and Other Real-and-Ima
 
 Sperber, Dan 1978. Rethinking Symbolism, translated by A.L. Morton. Cambridge.
 
-Sperber, Dan; Wilson, Deirdre 1995\#super\[2\]. Relevance: Communication and Cognition. Oxford.
+Sperber, Dan; Wilson, Deirdre 1995#super[2]. Relevance: Communication and Cognition. Oxford.
 
 Sperber, Dan; Wilson, Deirdre 1998. ‘The Mapping between the Mental and the Public Lexicon.’ In Thought and Language. Interdisciplinary Themes, ed. Peter Carruthers, Jill Boucher. Cambridge. 184–200.
 

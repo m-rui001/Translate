@@ -151,7 +151,10 @@
     #set par(first-line-indent: 0pt)
     #text(size: 10.6pt, fill: accent2, it)
   ]
-  set math.equation(numbering: "(1)")
+  set math.equation(numbering: n => context {
+    let c = counter("chap").get().first()
+    if c == 0 { "(" + str(n) + ")" } else { "(" + str(c) + "." + str(n) + ")" }
+  })
   show raw.where(block: false): it => box(
     fill: luma(243),
     inset: (x: 2.2pt, y: 0.4pt),

@@ -59,7 +59,7 @@
   show heading.where(level: 2): it => {
     pagebreak(weak: true)
     block(above: 1.5cm, below: 1.15em, width: 100%)[
-      #set par(first-line-indent: 0pt, justify: false, leading: 0.66em)
+      #set par(first-line-indent: 0pt, justify: false, leading: 0.66em, linebreaks: "optimized")
       #line(length: 100%, stroke: 2.2pt + c-main)
       #v(0.55em)
       #text(size: 16.5pt, fill: c-main-d, it.body)
@@ -153,6 +153,7 @@
 // ---------------- 图注 / 图块 ----------------
 #let figcap(num, cap) = align(center)[
   #block(width: 88%)[
+    #set align(left)
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 9.0pt)[#text(weight: "bold", fill: c-main-d)[图 #num]　#cap]
   ]
@@ -175,7 +176,7 @@
 #let tc(body, size: 8.4pt) = text(size: size, body)
 #let tableblock(num, cap, body, breakable: false, above: 0.85em) = block(width: 100%, breakable: breakable, above: above, below: 0.9em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #block(width: 92%, align(center, {
+  #block(width: 92%, align(left, {
     set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     text(size: 9.0pt)[#text(weight: "bold", fill: c-main-d)[表 #num]　#cap]
   }))

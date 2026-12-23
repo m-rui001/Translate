@@ -4,6 +4,8 @@
 = 第一部分　入门
 
 
+#counter("chap").update(1)
+#counter(math.equation).update(0)
 = 第 1 章　引言 <intro>
 
 #fig-block((image("../figures/ch01_ch01-0003_balloon.jpg", width: 100%),), none)
@@ -304,7 +306,7 @@ Cummings 等人 @cummings2013conceiving#h(0pt) 提出了几条标准，可用于
 
 在通读全文时，你可能会发现所提供的信息不足以判断某项研究是否符合纳入条件。可能的情况是，该研究根本没有提供足够的研究设计方面的信息。另一种常见的情形是，研究结果报告的形式无法用于计算元分析所需的效应量指标。如果出现这种情况，你应当至少尝试两次联系该研究的通讯作者，索要所需的信息。只有在作者没有回应，且已发表文章中缺失的信息又至关重要时，你才可以排除该研究。
 
-一旦确定了最终要纳入的研究，我们就会将纳入过程的全部细节记录在一张#strong[流程图]中。此类流程图的一个常用模板由 #link("http://prisma-statement.org/PRISMAStatement/FlowDiagram")[PRISMA 指南]提供#footnote[Neal Haddaway 和 Luke McGuinness @prisma2020package#h(0pt) 最近开发了一个名为 #strong[{PRISMA2020}] 的包，可用于直接在 #emph[R] 中生成符合 PRISMA 2020 规范的流程图。该包的功能也可以通过一个交互式#link("https://estech.shinyapps.io/prisma_flowdiagram/")[网页应用]访问。]。这张流程图记录了我们在上文提到的所有必要信息：
+一旦确定了最终要纳入的研究，我们就会将纳入过程的全部细节记录在一张#strong[流程图]中。此类流程图的一个常用模板由 #link("http://prisma-statement.org/PRISMAStatement/FlowDiagram")[PRISMA 指南]提供#footnote[Neal Haddaway 和 Luke McGuinness @prisma2020package#h(0pt) 最近开发了一个名为 #strong[PRISMA2020] 的包，可用于直接在 #emph[R] 中生成符合 PRISMA 2020 规范的流程图。该包的功能也可以通过一个交互式#link("https://estech.shinyapps.io/prisma_flowdiagram/")[网页应用]访问。]。这张流程图记录了我们在上文提到的所有必要信息：
 
 + 我们通过检索#strong[电子数据库]识别出了多少条文献；
 + 我们通过#strong[其他来源]额外找到了多少条文献；

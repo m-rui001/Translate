@@ -6,7 +6,7 @@
 #let _sq(x, y, s, col) = draw.rect((x - s, y - s), (x + s, y + s), fill: col, stroke: (paint: col, thickness: 0pt))
 #let _ci(x, y, s, col) = draw.circle((x, y), radius: s, fill: col, stroke: (paint: col, thickness: 0pt))
 
-= 第 13 章　社会与情感神经科学中的脑成像方法：机器学习视角
+= 第 13 章　社会与情感神经科学中的脑成像方法：#box[机器学习视角]
 
 #authorline[Lucas R. Trambaiolli、Claudinei E. Biazoli Jr、João R. Sato]
 
@@ -235,7 +235,7 @@ PET 扫描是开创性的代谢与血流动力学成像方法。该技术使用�
 根据与 ML 模型的交互水平，特征选择算法还可以分为三种方法（Kohavi & John, 1997）（图 13.4）：过滤法、包装法与嵌入法。过滤法是最常用的程序。在其中，特征选择在模型归纳之前且独立于模型归纳进行（图 13.4a）。对于包装法，每个特征集都被提交给 ML 算法，并使用模型性能评估所选子集（图 13.4b）。最后，嵌入法将特征选择与模型归纳步骤合并，子集由 ML 模型内部创建（图 13.4c）。
 
 #figcetz("13.4", [特征选择算法与分类器之间的交互水平。(a) 在过滤法中，特征选择在分类器之前且与其分开进行。(b) 在包装法中，每个特征子集都被提交给分类器，并使用分类性能评估该样本。(c) 在嵌入法中，特征选择与分类器算法合并并同时发生。], {
-  canvas({
+  scale(x: 130%, y: 130%, reflow: true, canvas({
     import draw: *
     let box(x, y, w, h, txt, fillc: rgb("#eef3f7")) = {
       rect((x, y), (x + w, y + h), fill: fillc, stroke: (paint: c-main, thickness: 0.8pt), radius: 0.04)
@@ -266,7 +266,7 @@ PET 扫描是开创性的代谢与血流动力学成像方法。该技术使用�
     flow(5.30, [A　过滤法])
     flow(3.10, [B　包装法], fb: true)
     flow(0.90, [C　嵌入法], fb: true)
-  })
+  }))
 }, width: 94%)
 
 == 13.4　分类器的类型

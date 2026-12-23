@@ -124,20 +124,20 @@ SSENet 超参数通过参数调节确定，选取训练好的模型评估。把�
 #tabcap[表 1　不同输入的模型性能]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 2fr, auto, auto, auto, auto),
     align: (left, left, center, center, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8pt)[
+    
       table.header([*模型*], [*DNN 输入*], [*MAE 长度（m）*], [*MAE 宽度（m）*], [*MAPE 长度（%）*], [*MAPE 宽度（%）*]),
       table.hline(stroke: 0.5pt),
       [SSENet1], [$X_l, X_w$], [10.01], [2.65], [6.87], [9.89],
       [SSENet2], [$X_l, X_w, F_6$], [8.14], [2.27], [5.82], [9.22],
       [SSENet3], [$X_l, X_w, cos theta, F_6$], [7.88], [2.23], [5.53], [8.93],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -150,19 +150,19 @@ SSENet1 在三个模型中 MAE 与 MAPE 最大；加入 $F_6$ 后，SSENet2 长�
 #tabcap[表 2　采用 MSE 或 MSSE 的性能]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 2fr, auto, auto, auto, auto),
     align: (left, left, center, center, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8pt)[
+    
       table.header([*模型*], [*损失函数*], [*MAE 长度（m）*], [*MAE 宽度（m）*], [*MAPE 长度（%）*], [*MAPE 宽度（%）*]),
       table.hline(stroke: 0.5pt),
       [SSENetMSE], [MSE], [8.85], [2.20], [5.99], [8.81],
       [SSENetMSSE], [MSSE], [7.88], [2.23], [5.53], [8.93],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -177,12 +177,12 @@ SSENet 回归模型是 DNN 模型。选取梯度提升回归（GBR）[6]、支�
 #tabcap[表 3　不同模型的 MAE 与 MAPE]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, auto, auto, auto, auto, auto),
     align: (left, center, center, center, center, center),
     stroke: none,
     inset: 3pt,
-    text(size: 8.2pt)[
+    
       table.header([*模型*], [*输入*], [*MAE 长度（m）*], [*MAE 宽度（m）*], [*MAPE 长度（%）*], [*MAPE 宽度（%）*]),
       table.hline(stroke: 0.5pt),
       [LR], [RBB], [10.60], [2.86], [6.97], [10.47],
@@ -191,8 +191,8 @@ SSENet 回归模型是 DNN 模型。选取梯度提升回归（GBR）[6]、支�
       [DNN], [RBB], [10.79], [2.83], [7.27], [10.22],
       [SSENet], [图像], [7.88], [2.23], [5.53], [8.93],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 

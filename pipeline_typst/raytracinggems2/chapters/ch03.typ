@@ -34,7 +34,7 @@
 ```
 我们把距离与 vec3 类型交错排列，因为处理大量光线或把光线存入缓冲区时，这样能获得更好的内存 4 向量对齐。相机朝向有多种参数化方式，但我们总假定相机各轴正交归一，相机本身没有被剪切或拉伸。
 
-当相机朝向（即相机到世界变换）由 mat3x3 旋转矩阵 cameraRotation（其各列为相机空间坐标轴）和 vec3 投影中心 #h(0pt, weak: true);cameraTranslation#h(0pt, weak: true); 描述时，相机到世界变换为：
+当相机朝向（即相机到世界变换）由 mat3x3 旋转矩阵 cameraRotation（其各列为相机空间坐标轴）和 vec3 投影中心 cameraTranslation 描述时，相机到世界变换为：
 
 ```
     worldRay.dir = matmul(cameraRotation , cameraRay.dir);
@@ -84,11 +84,11 @@
   ray.min = 0.f;
   ray.max = INFINITY;
 ```
-我们用无穷大的位模式表示来规避 GLSL 与 HLSL 没有标准化无穷大或最大浮点字面量的限制……
+我们用无穷大的位模式表示来规避 GLSL 与 HLSL 没有标准化无穷大或最大浮点字面量的限制。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-1　Listing 3-1. DirectX MSAA 亚像素偏移，像素中心为 (0.5, 0.5)。（引自 \[10\]。）]
+清单 3-1　DirectX MSAA 亚像素偏移，像素中心为 (0.5, 0.5)。（引自 \[10\]。）]
 ```
     const vec3 s1[] = {{0.5f, 0.5f}};
     const vec3 s2[] = {{0.25f, 0.25f}, {0.75f, 0.75f}};
@@ -107,25 +107,17 @@
                    {0.0f, 0.5f}, {0.9375f, 0.75f},
                    {0.875f, 0.0625f}, {0.0625f, 0.0f}};
 ```
-#block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
-#set text(size: 9.2pt, weight: "bold")
-清单 3-1　Listing 3-1. 生成任意数量低差异……]
-```
-
-```
-……字面量\/常量，不过厂商支持如 1.\#INF 等扩展。对 OpenGL 4.1 及以上版本，除以零也会生成符号正确的无穷大。
+字面量\/常量方面，厂商支持如 1.\#INF 等扩展。对 OpenGL 4.1 及以上版本，除以零也会生成符号正确的无穷大。
 
 #heading(level: 3)[3.2.3　超采样]
-对每个像素或纹素的多条光线贡献取平均，可以降低混叠伪影。这正是光栅化下多重采样抗锯齿（MSAA）\[4\] 与时间抗锯齿（TAA）\[12\] 采用的策略。对光线追踪而言，光线必须在图像空间中偏移，这会改变其方向而不改变原点（正交相机相反）。要对每条光线施加亚像素偏移，只需在计算光线前修改其浮点像素坐标。偏移可手工选择，也可按数学模式生成。每像素 1、2、4、8、16 个采样的标准 DirectX MSAA 子采样模式见……
+对每个像素或纹素的多条光线贡献取平均，可以降低混叠伪影。这正是光栅化下多重采样抗锯齿（MSAA）\[4\] 与时间抗锯齿（TAA）\[12\] 采用的策略。对光线追踪而言，光线必须在图像空间中偏移，这会改变其方向而不改变原点（正交相机相反）。要对每条光线施加亚像素偏移，只需在计算光线前修改其浮点像素坐标。偏移可手工选择，也可按数学模式生成。每像素 1、2、4、8、16 个采样的标准 DirectX MSAA 子采样模式见清单 3-1。
 
-……亚像素偏移的通用生成模式是清单 3-2 中的 2,3 Halton 序列。由于计算耗时为样本数 N 的 O(N log N)，应当按所需样本数在 CPU 上预先计算，然后传入光线生成着色器。
+亚像素偏移的通用生成模式是清单 3-2 中的 2,3 Halton 序列。由于计算耗时为样本数 N 的 O(N log N)，应当按所需样本数在 CPU 上预先计算，然后传入光线生成着色器。
 
-#heading(level: 3)[3.2.4　视图相机]
-如今的消费级现实相机都把图像平面垂直于视图轴放置。职业摄影师也可能使用视图相机，它具有……
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-2　Listing 3-2. 生成 N 个 Halton 样本的 C 代码。]
+清单 3-2　生成 N 个 Halton 样本的 C 代码。]
 ```
   void generateHaltonSequence(int N, int b, float sequence[]) {
      int n = 0, d = 1;
@@ -159,14 +151,15 @@
      }
   }
 ```
-……相对视图轴与投影中心旋转、平移图像平面的额外自由度 \[8\]。这种物理设计曾经更常见，也是老式大画幅相机采用手风琴褶皱皮腔镜头的原因。视图相机可实现变形透视投影以及移轴\/倾角对焦。如今这些效果常在数字后期处理中模拟；光线追踪器可通过修改光线生成着色器在相机内生成这些效果。由于并不常见，这里不详细展开变换，但总体思路很简单：在计算从投影中心到虚拟像素的光线之前，先变换三维相机空间中的虚拟像素采样位置。
+#heading(level: 3)[3.2.4　视图相机]
+如今的消费级现实相机都把图像平面垂直于视图轴放置。职业摄影师也可能使用视图相机,它具有相对视图轴与投影中心旋转、平移图像平面的额外自由度 \[8\]。这种物理设计曾经更常见，也是老式大画幅相机采用手风琴褶皱皮腔镜头的原因。视图相机可实现变形透视投影以及移轴\/倾角对焦。如今这些效果常在数字后期处理中模拟；光线追踪器可通过修改光线生成着色器在相机内生成这些效果。由于并不常见，这里不详细展开变换，但总体思路很简单：在计算从投影中心到虚拟像素的光线之前，先变换三维相机空间中的虚拟像素采样位置。
 
 #heading(level: 3)[3.2.5　参数]
 为减小各代码清单篇幅，清单 3-3 把所有投影的全部参数作为全局变量给出。在多数情况下，某些……
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-3　Listing 3-3. 本章后续清单使用的全局参数。]
+清单 3-3　本章后续清单使用的全局参数。]
 ```
     // Edge-to-edge field of view, in radians
     float cameraFOVAngle;
@@ -216,7 +209,7 @@
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-4　Listing 3-4. 针孔透视投影。]
+清单 3-4　针孔透视投影。]
 ```
     // Pixel is the integer position >= 0 and < imageSize.
     Ray generatePinholeRay(vec2 pixel) {
@@ -238,7 +231,7 @@
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-5　Listing 3-5. 透镜相机投影。]
+清单 3-5　透镜相机投影。]
 ```
     Ray generateThinLensRay(vec2 pixel, vec2 lensOffset) {
 
@@ -281,7 +274,7 @@
 #note([相同水平视场(但垂直视场不同)。])
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-6　Listing 3-6. 广义 Panini 投影。]
+清单 3-6　广义 Panini 投影。]
 ```
   Ray paniniRay(vec2 pixel) {
      vec2 pixelCenterCoords = vec2(pixel) + vec2(0.5f) - (imageSize / 2.f);
@@ -310,11 +303,11 @@
      return Ray(vec3(0.f), 0.f, direction, INFINITY);
   }
 ```
-清单 3-6 实现的广义 Panini 投影推导如下：首先，把三维世界投影到围绕相机的单位半径竖直圆柱上；随后把圆柱针孔投影到位于主相机后方一定距离的第二台相机上。我们把这台两台相机间的距离称为 paniniDistance，可取任意非负数。增大该距离会在两种圆柱投影之间插值：0 = 直线圆柱投影，1 = 圆柱立体投影；当 paniniDistance 趋于无穷时，投影趋近于圆柱正交投影。另一个参数施加竖直压缩以拉直水平线，称为 #h(0pt, weak: true);paniniVerticalCompression#h(0pt, weak: true);，取值从 0（不压缩）到 1（完全压缩）。许多摄影软件会把其他全景格式后处理为 Panini 投影，光栅化游戏引擎也会把针孔投影后处理为 Panini。两种情况下缺点都是：图像中心被扩张处会模糊，边缘被压缩处会走样并出现空白区域。相比之下，光栅化管线……
+清单 3-6 实现的广义 Panini 投影推导如下：首先，把三维世界投影到围绕相机的单位半径竖直圆柱上；随后把圆柱针孔投影到位于主相机后方一定距离的第二台相机上。我们把这台两台相机间的距离称为 paniniDistance，可取任意非负数。增大该距离会在两种圆柱投影之间插值：0 = 直线圆柱投影，1 = 圆柱立体投影；当 paniniDistance 趋于无穷时，投影趋近于圆柱正交投影。另一个参数施加竖直压缩以拉直水平线，称为 paniniVerticalCompression，取值从 0（不压缩）到 1（完全压缩）。许多摄影软件会把其他全景格式后处理为 Panini 投影，光栅化游戏引擎也会把针孔投影后处理为 Panini。两种情况下缺点都是：图像中心被扩张处会模糊，边缘被压缩处会走样并出现空白区域。相比之下，光栅化管线……
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-7　Listing 3-7. 鱼眼投影。]
+清单 3-7　鱼眼投影。]
 ```
     Ray generateFisheyeRay(vec2 pixel) {
        vec2 clampedHalfFOV = min(cameraFovAngle , pi) / 2.f;
@@ -354,7 +347,7 @@
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-8　Listing 3-8. 带针孔投影透镜的参数化微透镜阵列。]
+清单 3-8　带针孔投影透镜的参数化微透镜阵列。]
 ```
   Ray generateLensletRay(ivec2 pixel, float numLenses, float lensSeparation) {
      vec2 unitCoord = (pixel.xy - imageSize / 2.f) / length(imageSize);
@@ -371,7 +364,7 @@
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-9　Listing 3-9. 把正方形图像中的像素中心映射到球面八面体光线。]
+清单 3-9　把正方形图像中的像素中心映射到球面八面体光线。]
 ```
     float signNotZero(in float k) {
        return (k >= 0.f) ? 1.f : -1.f;
@@ -408,7 +401,7 @@
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-10　Listing 3-10. 立方体贴图的逐面六纹理投影。]
+清单 3-10　立方体贴图的逐面六纹理投影。]
 ```
   vec3 generateCubeMapRay(vec2 pixel, int face, int API) {
      // Create the ray in the space of the cube map face.
@@ -457,7 +450,7 @@
 #fig([图 3-12], [正交投影。], image("../figures/ch03_fig13.png", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-11　Listing 3-11. 正交投影，其中视场以距离单位而非角度给出。]
+清单 3-11　正交投影，其中视场以距离单位而非角度给出。]
 ```
 
 ```
@@ -474,7 +467,7 @@
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 3-12　Listing 3-12. 使用球面斐波那契映射生成全方向均匀、低差异光线。]
+清单 3-12　使用球面斐波那契映射生成全方向均匀、低差异光线。]
 ```
     vec3 sphericalFibonacci(float i, float n) {
        const float PHI = sqrt(5) * 0.5f + 0.5f;

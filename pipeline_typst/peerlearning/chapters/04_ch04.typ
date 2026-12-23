@@ -270,7 +270,7 @@ Bouwer 等人（2018）发现的比较判断对学生写作表现的积极效应
 #sec[附录]
 表 4.10、4.11、4.12 见下。
 
-#tableblock(4.10)[条件对总反馈量、积极反馈量与消极反馈量影响的广义混合效应模型结果][
+#tableblock("4.10")[条件对总反馈量、积极反馈量与消极反馈量影响的广义混合效应模型结果][
   #set text(size: 6.8pt)
   #show table.cell: set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
   #table(columns: (0.8fr, 1.4fr, 1fr, 1.5fr, 1fr, 1.5fr, 1fr, 1.3fr, 1fr, 1.3fr, 0.9fr, 0.9fr), stroke: 0.35pt + luma(150), inset: 2pt,

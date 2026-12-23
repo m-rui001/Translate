@@ -91,6 +91,13 @@
   body
 }
 
+#let fitimg(src, width: 80%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 // 图块：图片/绘图 + 图注（88% 宽、两端对齐、0.72em 行距）
 #let fig(id, body, caption, source: none) = {
   block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
@@ -100,6 +107,7 @@
       #v(0.35em)
       #align(center)[
         #block(width: 88%)[
+          #set align(left)
           #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
           #set text(size: 9.2pt, fill: luma(55))
           #if id != none [#text(weight: "bold")[图 #id]　]
@@ -119,6 +127,7 @@
     #v(0.35em)
     #align(center)[
       #block(width: 88%)[
+        #set align(left)
         #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
         #set text(size: 9.2pt, fill: luma(55))
         #if id != none [#text(weight: "bold")[表 #id]　]

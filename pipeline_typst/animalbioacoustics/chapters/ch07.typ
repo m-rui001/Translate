@@ -35,7 +35,7 @@
 
 在许多无尾两栖类物种中，雄性聚集并产生复杂程度各异的傍晚合唱以向雌性求偶（即求偶发声；Grafe 2005）。大多数雄性无尾两栖类物种通过声囊循环气流产生主要能量在 400 Hz 至 10 kHz 之间的鸣叫（图 7.5c; Cunnington and Fahrig 2010; Narins and Meenderink 2014; Villanueva-Rivera 2014），尽管某些物种产生的声音可延伸至超声范围（即 \>20 kHz; Feng et al. 2006; Arch et al. 2008）。白唇蛙（Leptodactylus albilabris）在发声时还会用声囊敲击下方基质，从而产生地震信号，这可能在与同种个体的地震交流中发挥作用（Narins 1990）。至少 35 种陆龟的求偶发声也已被记录。Galeotti et al.（2005）详细研究了 11 种陆龟的鸣叫特征，揭示其优势频率在 110 至 600 Hz 之间，能量在 100 Hz 至 3 kHz 之间。蛇在受到威胁时可能发出宽带嘶嘶声（3–13 kHz; Young 1991）、响尾声（2–23 kHz; Young and Brown 1993）或摩擦声（200 Hz–11 kHz; Young 2003）。鳄鱼产生主要能量 \<2 kHz 的声音（如
 
-#imgfig("7.4", [哥斯达黎加拉斯克鲁塞斯生物站次生湿林早晨两个不同时刻声景的比较。上方声谱图记录于 Zammara smaragdina 蝉晨间合唱开始前数分钟，显示七种鸟类的发声（Arremon aurantiirostris、Picumnus olivaceus、Arremon torquatus、], "assets/figs/fig_7_4.png")
+#imgfig("7.4", [哥斯达黎加拉斯克鲁塞斯生物站次生湿林早晨两个不同时刻声景的比较。上方声谱图记录于 Zammara smaragdina 蝉晨间合唱开始前数分钟，显示七种鸟类的发声（Arremon aurantiirostris、Picumnus olivaceus、Arremon torquatus、Catharus aurantiirostris、Arremon aurantiirostris、Phaeothlypis fulvicauda 和 Formicarius analis）。下方声谱图记录于同一地点，恰在蝉晨间合唱开始后。© Hart 等（2015）；https://academic.oup.com/view-large/figure/79529274/beheco\_arv018\_f0001.jpeg。按 CC BY 3.0 许可发布；https://creativecommons.org/licenses/by/3.0/], "assets/figs/fig_7_4.png")
 Vergne et al. 2009, 2011; Reber et al. 2017）。鳄鱼幼体在孵化前、孵化中和孵化后发出鸣叫，其功能是同步孵化、提醒母鳄幼体即将出壳并保持联系（Vergne et al. 2011; Chabert et al. 2015）。成年鳄鱼在求偶、领域防御以及维持与后代的群体凝聚力时发出鸣叫（图 7.6; Vergne et al. 2009; Reber et al. 2017）。
 
 Catharus aurantiirostris、Arremon aurantiirostris、Phaeothlypis fulvicauda 和 Formicarius analis）。下方声谱图记录于同一地点，恰在蝉晨鸣开始之后。\# Hart et al. (2015); https://academic.oup.com/view-large/figure/79529274/ beheco\_arv018\_f0001.jpeg。依据 CC BY 3.0 发布；https://creativecommons.org/licenses/by/3.0/哺乳动物物种发声的频率对某些类群而言与其体型成反比（Bowling et al. 2017）。例如，非洲象（Loxodonta africana）和亚洲象（Elephas maximus）在次声范围内发声（即 \<20 Hz；基本频率低至 14 Hz）。这些低频鸣叫的功能是在远达 2.5 km 的距离上协调移动并宣告个体的
@@ -51,7 +51,7 @@ Catharus aurantiirostris、Arremon aurantiirostris、Phaeothlypis fulvicauda 和
 
 海洋哺乳动物，如北极熊（Ursus maritimus）、鳍足类（即海豹、海狮和海象）以及海獭（Enhydra lutris nereis）也会产生空气中声音。哺乳期的雌性北极熊在与幼崽发起或持续身体接触时，经常发出低强度、重复的脉冲声（20 Hz–2 kHz；Wemmer et al. 1976）。鳍足类产生的空气中声音主要能量\<9 kHz（图7.8）。母兽和幼崽通过各自独特的叫声相互识别，这有助于它们在群体中所有其他个体之间重新团聚（Insley et al. 2010），而雄性在争斗行为中发出各自独特的叫声（如Fernández-Juricic et al. 1999；Van Parijs and Kovacs 2002）。雌性
 
-#imgfig("7.8", [（a）新西兰毛皮海狮（Arctocephalus forsteri）和（b）澳大利亚海狮（Neophoca cinerea）发出的空气中发声。\# Erbe et al. (2017)；], "assets/figs/fig_7_8.png")
+#imgfig("7.8", [（a）新西兰毛皮海狮（Arctocephalus forsteri）和（b）澳大利亚海狮（Neophoca cinerea）发出的空气中发声。\# Erbe et al. (2017)；https://doi.org/10.1007/s40857-017-0101-z。按 CC BY 4.0 许可发布；https://creativecommons.org/licenses/by/4.0/], "assets/figs/fig_7_8.png")
 #imgfig("7.9", [狗吠声（a）和咩咩叫的羊（b）的声谱图示例。羊的咩叫声由一只母羊（实线框）、她的羔羊（虚线框）和一只远处的羔羊（点线框）发出], "assets/figs/fig_7_9.png")
 和幼崽海獭产生各自独特的叫声，主要能量\<5 kHz，这些叫声似乎也起到分离个体之间联络叫声的作用（McShane et al. 1995）。
 
@@ -204,7 +204,7 @@ Danielsen and Heegaard (1995) 比较了印度尼西亚苏门答腊东部未受�
 
 a P μ 1 e r B d \[ ytis n e D la rtc e p S r e w o P 2/Hz\]频率 \[Hz\]
 
-#imgfig("7.27", [澳大利亚珀斯峡谷年度声景的功率谱密度百分位数和概率密度图。最强的声源是侏儒蓝鲸和附近船只，位于 10–200 Hz，], "assets/figs/fig_7_27_zh.png")
+#imgfig("7.27", [澳大利亚珀斯峡谷年度声景的功率谱密度百分位数和概率密度图。最强的声源是侏儒蓝鲸和附近船只，位于 10–200 Hz，座头鲸位于 300 Hz，鱼类位于 2 kHz，而最常见的声源是 10–100 Hz 的远距离航运和 300 Hz–3 kHz 的风（Erbe 等 2016b）。], "assets/figs/fig_7_27_zh.png")
 7.5.3.3 声景地图 声景地图字面上就是在地图上显示声级。此类地图主要通过建模多个声源在该区域分布的声音传播来生成。模型结果可通过点测量（即在选定地点录音；Erbe et al. 2014, 2021; Schoeman et al. 2022）进行验证。声地图可针对特定感兴趣的频率（如与人类听力学相关；Bozkurt and Demirkale 2017）或指定的接收器高度或深度（如海面下迁徙的鲸类；Tennessen and Parks 2016; Bagočius and Narščius 2018）来制作。声音传播地图通常聚焦于特定声源（如公路或铁路；图7.28；Aletta and Kang 2015; Drozdova et al. 2019）。
 
 Maglio et al.（2015）开发了一个近实时模型，显示利古里亚海中单个船只的声音传播。然而， focus也可以放在指定时间范围内的累积或平均声级上，以0.14 0.12 0.1概率密度0.08 0.06 0.04 0.02识别人类或动物因噪声暴露而面临长期风险的区域。Erbe et al.（2012）根据年度船舶轨迹计算了平均声级地图，以突出加拿大海岸沿线船舶噪声超过欧洲100 dB re 1 μPa rms标准的区域（图7.29）。同样的概念后来被用于识别（a）强声级与高动物密度重叠的区域（识别风险区域；图7.30；Erbe et al. 2014），以及（b）低声级与高动物密度重叠的区域（识别保护管理的机遇区域；图7.30；Williams et al. 2015）。
@@ -229,7 +229,7 @@ Maglio et al.（2015）开发了一个近实时模型，显示利古里亚海中
 
 这些指数及其他指数被编写在共享软件R包中，如seewave（Sueur et al. 2008a; Sueur 2018）、soundecology（Villanueva-Rivera and Pijanowski 2018）和bioacoustics（Marchal et al. 2020）。然而，对长期录音的分析也可以旨在通过聆听、观察声谱图以及使用声音识别工具来识别各个
 
-#imgfig("7.31", [意大利萨索弗拉蒂诺完整自然保护区三个地点的生物声学指数（BI）和声学复杂度指数（ACI），显示出强烈的], "assets/figs/fig_7_31.png")
+#imgfig("7.31", [意大利萨索弗拉蒂诺完整自然保护区三个地点的生物声学指数（BI）和声学复杂度指数（ACI），显示出强烈的日出峰值，随后逐渐下降，并在日落时出现第二个峰值。], "assets/figs/fig_7_31.png")
 物种的特征，以确定特定声音模型的存在和重现。R包monitoR（Katz et al. 2016）可用于识别用户定义的声音模型。
 
 应当指出，在两种不同环境中应用的声学指数可能产生混杂的结果，因此这些指数对环境变化和不同声景组成的稳健性受到了质疑（Harris et al. 2016; Bolgan et al. 2018a）。Parks et al.（2014）发现地震气枪脉冲干扰了熵指数，因此在大西洋中经常检测到地震勘探的区域，该指数未能准确反映物种丰富度。Bolgan et al.（2018a）评估了声学复杂度指数对鱼类声音丰度（即声音数量）和多样性（即不同叫声数量）细微变化的稳健性；两者均改变了指数值。因此，很难推断该指数的变化究竟源于鱼类丰度的变化还是鱼类物种多样性的变化。生物声和人为声在频率和时间上可以重叠，也可以随频率和时间而变化。声学指数的表现很大程度上取决于计算各种量时所使用的频率和时间分辨率，并受到时间（和空间）模式以及局部（且随时间变化的）声音传播条件的影响（Mooney et al. 2020）。因此，声学指数有时针对特定环境进行调校，限制了跨环境和跨时间的可比性。

@@ -50,12 +50,12 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
 #tabcap[表 1　向日葵 8 号通道设置[4]]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 3fr),
     align: (center, center),
     stroke: none,
     inset: 2.5pt,
-    text(size: 8pt)[
+    
       table.header([*通道*], [*波长（μm）*], [*观测对象*]),
       table.hline(stroke: 0.5pt),
       [1], [0.46], [植被、气溶胶观测与彩色图像合成],
@@ -75,8 +75,8 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
       [15], [12.3], [云图与海表温度],
       [16], [13.3], [云高],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -141,12 +141,12 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
 #tabcap[表 4　不同参数的 CNN 中心定位模型结果（例如 C1 表示第一卷积层，P1 表示第一池化层；C1(32@$3 times 3$) 表示第一卷积层有 32 个 $3 times 3$ 卷积核）]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 3fr),
     align: (left, left, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8pt)[
+    
       table.header([*模型*], [*参数*], [*MLE（km）*]),
       table.hline(stroke: 0.5pt),
       [CNN-L 3], [C1(32@$10 times 10$), P1($3 times 3$)；C2(64@$5 times 5$), P2($3 times 3$)；C3(128@$3 times 3$), P3($3 times 3$)；C4(256@$3 times 3$), P4($2 times 2$)；Dropout = 0.5，FC1024，FC128], [40.1],
@@ -155,8 +155,8 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
       table.hline(stroke: 0.3pt),
       [CNN-L 5], [C1(32@$10 times 10$), P1($3 times 3$)；C2(64@$8 times 8$), P2($3 times 3$)；C3(128@$4 times 4$), P3($3 times 3$)；C4(256@$4 times 4$), P4($2 times 2$)；Dropout = 0.5，FC1024，FC128], [41.8],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -167,19 +167,19 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
 #tabcap[表 5　CNN-L 3 模型的平均定位误差（km）]
 
 #figure(
-  table(
+  text(size: 7.9pt, table(
     columns: (auto, 8fr),
     align: (center, center),
     stroke: none,
     inset: 2.5pt,
-    text(size: 7.9pt)[
+    
       table.header([*TC 类别*], [*NC*], [*TD*], [*TS*], [*H1*], [*H2*], [*H3*], [*H4*], [*H5*]),
       table.hline(stroke: 0.5pt),
       [数据数量], [17], [203], [298], [99], [43], [33], [18], [3],
       [MLE（km）], [90], [53], [37], [32], [25], [28], [21], [15],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -227,12 +227,12 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
 #tabcap[表 7　以不同通道图像为输入的 CNN TC 强度估计模型结果]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 4fr),
     align: (center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*模型*], [*波长（μm）*], [*精度（%）*], [*RMSE（kt）*]),
       table.hline(stroke: 0.5pt),
       [CNN-I 1], [3.9], [78.1], [12.14],
@@ -248,8 +248,8 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
       [CNN-I 11], [6.2, 10.4, 12.3], [82.5], [10.89],
       [CNN-I 12], [3.9, 6.2, 10.4, 12.3], [82.9], [10.64],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -260,12 +260,12 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
 #tabcap[表 8　不同参数的 CNN TC 强度估计模型结果]
 
 #figure(
-  table(
+  text(size: 7.8pt, table(
     columns: (auto, 3fr),
     align: (left, center, center),
     stroke: none,
     inset: 2.6pt,
-    text(size: 7.8pt)[
+    
       table.header([*模型*], [*参数*], [*精度*], [*RMSE（kt）*]),
       table.hline(stroke: 0.5pt),
       [CNN-I 13], [C1(16@$10 times 10$), P1($3 times 3$)；C2(32@$5 times 5$), P2($3 times 3$)；C3(64@$3 times 3$), P3($3 times 3$)；C4(128@$3 times 3$), P4($3 times 3$)；Dropout = 0.5，FC1024，FC128], [82.9%], [10.64],
@@ -278,8 +278,8 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
       table.hline(stroke: 0.3pt),
       [CNN-I 16], [C1(32@$10 times 10$), P1($3 times 3$)；C2(64@$5 times 5$), P2($3 times 3$)；C3(128@$3 times 3$), P3($3 times 3$)；C4(256@$3 times 3$), P4($3 times 3$)；Dropout = 0.5，FC1024，FC128], [86.0%], [10.06],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -292,12 +292,12 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
 #tabcap[表 9　CNN-I 16 多分类模型的混淆矩阵]
 
 #figure(
-  table(
+  text(size: 7.6pt, table(
     columns: (auto, 9fr),
     align: (center, center),
     stroke: none,
     inset: 2pt,
-    text(size: 7.6pt)[
+    
       table.header([*模型类别*], [*NC*], [*TD*], [*TS*], [*H1*], [*H2*], [*H3*], [*H4*], [*H5*], [*合计*]),
       table.hline(stroke: 0.5pt),
       [NC], [22], [3], [0], [0], [0], [0], [0], [0], [25],
@@ -310,20 +310,20 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
       [H5], [0], [0], [0], [0], [0], [0], [0], [3], [3],
       [合计], [35], [386], [552], [178], [85], [62], [36], [4], [1338],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
 #tabcap[表 10　CNN-I 16（二分类报告标题按原书）分类报告]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 3fr),
     align: (center, center),
     stroke: none,
     inset: 2.5pt,
-    text(size: 8pt)[
+    
       table.header([*TC 类别*], [*P（%）*], [*R（%）*], [*F1（%）*]),
       table.hline(stroke: 0.5pt),
       [NC], [63], [88], [73],
@@ -336,8 +336,8 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
       [H5], [75], [100], [85],
       [合计], [86], [86], [86],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -350,19 +350,19 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
 #tabcap[表 11　FOCAL\_LOSS 函数中的 $a_t$ 与 $r$ 值]
 
 #figure(
-  table(
+  text(size: 7.9pt, table(
     columns: (auto, 8fr),
     align: (center, center),
     stroke: none,
     inset: 2.4pt,
-    text(size: 7.9pt)[
+    
       table.header([*TC 类别*], [*NC*], [*TD*], [*TS*], [*H1*], [*H2*], [*H3*], [*H4*], [*H5*]),
       table.hline(stroke: 0.5pt),
       [$r$], [2], [2], [2], [2], [2], [2], [2], [2],
       [$a_t$（%）], [97], [70], [60], [86], [94], [95], [97], [99.7],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -392,12 +392,12 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
 #tabcap[表 13　CNN-I 18 二分类模型的混淆矩阵]
 
 #figure(
-  table(
+  text(size: 7.6pt, table(
     columns: (auto, 9fr),
     align: (center, center),
     stroke: none,
     inset: 2pt,
-    text(size: 7.6pt)[
+    
       table.header([*模型类别*], [*NC*], [*TD*], [*TS*], [*H1*], [*H2*], [*H3*], [*H4*], [*H5*], [*合计*]),
       table.hline(stroke: 0.5pt),
       [NC], [24], [2], [0], [0], [0], [0], [0], [0], [26],
@@ -410,8 +410,8 @@ AHI 的 16 个通道覆盖整个西北太平洋：3 个可见光、3 个近红�
       [H5], [0], [0], [0], [0], [0], [0], [0], [4], [4],
       [合计], [35], [386], [552], [178], [85], [62], [36], [4], [1338],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -420,12 +420,12 @@ CNN-I 18 二分类模型的混淆矩阵与分类报告见表 13、14。与多分
 #tabcap[表 14　CNN-I 18 二分类模型的分类报告]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 3fr),
     align: (center, center),
     stroke: none,
     inset: 2.5pt,
-    text(size: 8pt)[
+    
       table.header([*TC 类别*], [*P（%）*], [*R（%）*], [*F1（%）*]),
       table.hline(stroke: 0.5pt),
       [NC], [69], [92], [79],
@@ -438,8 +438,8 @@ CNN-I 18 二分类模型的混淆矩阵与分类报告见表 13、14。与多分
       [H5], [100], [100], [100],
       [合计], [89], [89], [89],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 

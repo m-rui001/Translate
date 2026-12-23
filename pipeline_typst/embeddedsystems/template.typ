@@ -118,6 +118,13 @@
 ]
 
 // ---------- 插图（裁切位图） ----------
+#let fitimg(src, width: 72%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 #let fig(num, body, path, width: 72%) = block(
   width: 100%,
   above: 0.85em,
@@ -125,7 +132,7 @@
   breakable: false,
 )[
   #set par(first-line-indent: 0pt, leading: 0.72em)
-  #align(center)[#image(figroot + path, width: width)]
+  #align(center, fitimg(figroot + path, width: width))
   #v(0.28em)
   #block(width: 88%)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)

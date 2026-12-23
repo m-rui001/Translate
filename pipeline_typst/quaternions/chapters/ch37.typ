@@ -94,12 +94,12 @@ $g = mat(d, c; overline(c), overline(d)) in PSU(1, 1) c u r v e a r r o w D^2$
 *37.2.5.* 现在我们继续对集合 (37.2.4) 给出一个简洁的描述。由 (37.2.1)，有 $rho(w,0) le rho(g w,0)$ 当且仅当
 #eqn("37.2.6")[$abs(w) le abs((d w + c)/(c w + d))$]
 展开 (37.2.6)，并稍作耐心计算（习题 37.5），可见这等价于
-$ abs(c w + d) ge 1 $。
+$ abs(c w + d) ge 1 。$
 
 不过，我们也可以如下更概念性地推导这一点。$D^2$ 上的双曲度量（定义 33.7.1）是不变的，因此
-$ d s = abs(d w)/(1 - abs(w)^2) = abs(d(g w))/(1 - abs(g w)^2) = d s' $，
+$ d s = abs(d w)/(1 - abs(w)^2) = abs(d(g w))/(1 - abs(g w)^2) = d s' ，$
 所以由链式法则，
-$ abs(d g/d w(w)) = ((1 - abs(g w)^2)/(1 - abs(w)^2)) $。
+$ abs(d g/d w(w)) = ((1 - abs(g w)^2)/(1 - abs(w)^2)) 。$
 于是
 #eqn("37.2.7")[$abs(w) le abs(g w) arrow.r abs(d g/d w(w)) = 1/abs(c w + d)^2 le 1 arrow.r abs(c w + d) ge 1$]
 
@@ -107,7 +107,7 @@ $ abs(d g/d w(w)) = ((1 - abs(g w)^2)/(1 - abs(w)^2)) $。
 
 #defn("37.2.8")[
 等距圆 $I(g)$ 定义为
-$ I(g) = { w in bb(C) : d g/d w(w) = 1 } = { w in bb(C) : abs(c w + d) = 1 } $。
+$ I(g) = { w in bb(C) : d g/d w(w) = 1 } = { w in bb(C) : abs(c w + d) = 1 } 。$
 ]
 
 当且仅当 $g(0)=0$ 时 $c=0$，而这又当且仅当 $g in op("Stab")_(op("PSU")(1,1))(0)$。在此情形下，$g w = (d/bar(d)) w$，其中 $abs(d/bar(d))=1$，即为绕原点的旋转。否则，$c ne 0$，此时 $I(g)$ 是半径为 $1/abs(c)$、中心为 $-d/c in bb(C)$ 的圆。
@@ -118,7 +118,7 @@ $ rho(w,0) = rho(g w,0) $ 当且仅当 $w in I(g)$；
 $ rho(w,0) > rho(g w,0) $ 当且仅当 $w in i n t(I(g))$。
 
 特别地，
-$ ◊(Gamma;0) = c l( union_(gamma in Gamma setminus "Stab"_Gamma(0)) e x t(I(gamma)) ) $。
+$ ◊(Gamma;0) = c l( union_(gamma in Gamma setminus "Stab"_Gamma(0)) e x t(I(gamma)) ) 。$
 
 这一刻画归功于 Ford [For72, Theorem 7, §20]。
 
@@ -168,7 +168,7 @@ $ ◊ i n t e r s e c t gamma ◊ i n t e r s e c t gamma' ◊ $
 ]
 
 *证明.* 设 $L$ 是一条边，且 $L subset.eq ◊ i n t e r s e c t gamma ◊$，其中 $gamma$ 是唯一的元素。回忆 37.3.3 中的约定：若 $gamma^2 ne 1$，则等号成立，并且
-$ gamma^(-1) L = ◊ i n t e r s e c t gamma^(-1) ◊ = L^* ne L $，
+$ gamma^(-1) L = ◊ i n t e r s e c t gamma^(-1) ◊ = L^* ne L ，$
 所以由唯一性，$L$ 的等价类只包含 $L,L^*$。若 $gamma^2=1$，则 $L$ 在 $gamma$ 的不动点处与 $gamma L=L^*$ 相交；同样，$L$ 的等价类只包含 $L,L^*$。在两种情形下，我们都得到 $P$ (37.3.6) 是一个边配对。□
 
 *37.3.8.* 现在我们给出点 $w in b d(◊)$ 邻域中 $◊$ 的一个标准图景。
@@ -295,12 +295,12 @@ $ ◊(x_0) = sect_(gamma in Gamma) H(x_0, gamma^(-1) x_0); $
 ]
 
 *证明.* 由于 $A$ 有界，
-$ sup({rho(x, x_0) : x in A}) = r < infinity $。
+$ sup({rho(x, x_0) : x in A}) = r < infinity 。$
 
 由定理 34.5.1，轨道 $Gamma x_0$ 是离散的，且 $abs(Stab_Gamma(x_0)) < infinity$；又因为闭球按假设是紧的，所以满足
 $ rho(gamma x_0, x_0) = rho(x_0, gamma^(-1) x_0) le 2r $
 的 $gamma in Gamma$ 只有有限多个。对于其余的 $gamma in Gamma$ 以及所有 $x in A$，有
-$ rho(x, gamma^(-1) x_0) ge rho(x_0, gamma^(-1) x_0) - rho(x, x_0) > 2r - r = r ge rho(x, x_0) $，
+$ rho(x, gamma^(-1) x_0) ge rho(x_0, gamma^(-1) x_0) - rho(x, x_0) > 2r - r = r ge rho(x, x_0) ，$
 因此 $x in H(gamma; x_0)$，如图 37.4.14 所示。□
 
 
@@ -310,21 +310,21 @@ $ rho(x, gamma^(-1) x_0) ge rho(x_0, gamma^(-1) x_0) - rho(x, x_0) > 2r - r = r 
 
 #lem("37.4.16")[
 我们有
-$ i n t(◊(x_0)) = {x in ◊ : rho(x, x_0) < rho(gamma x, x_0) " for all " gamma in Gamma - Stab_Gamma(x_0)} $。
+$ i n t(◊(x_0)) = {x in ◊ : rho(x, x_0) < rho(gamma x, x_0) " for all " gamma in Gamma - Stab_Gamma(x_0)} 。$
 
 由引理 37.4.16 可知，当且仅当存在 $gamma in Gamma - Stab_Gamma(x_0)$ 使得
-$ rho(x, x_0) = rho(gamma x, x_0) $，
+$ rho(x, x_0) = rho(gamma x, x_0) ，$
 才有 $x in b d ◊(x_0)$。
 ]
 
 *证明.* 设 $x in ◊$，并令 $U$ 是 $x$ 的一个有界开邻域。由引理 37.4.13，对于除有限多个 $gamma in Gamma$ 之外的所有 $gamma$，都有 $U subset.eq H(gamma; x_0)$，因而
-$ U intersection ◊ = U intersection_i H(x_0, gamma_i^(-1) x_0) $，
+$ U intersection ◊ = U intersection_i H(x_0, gamma_i^(-1) x_0) ，$
 其中交集取遍有限多个满足 $gamma_i n o t i n Stab_Gamma(x_0)$ 的 $gamma_i in Gamma$，如图 37.4.17 所示。
 
 #fig("37.4.17")[$U$ 的邻域]
 
 于是
-$ U intersection i n t(◊) = U intersection_i i n t H(x_0, gamma_i^(-1) x_0) $。
+$ U intersection i n t(◊) = U intersection_i i n t H(x_0, gamma_i^(-1) x_0) 。$
 
 引理由式 (37.4.7) 得证。□
 
@@ -334,7 +334,7 @@ $ U intersection i n t(◊) = U intersection_i i n t H(x_0, gamma_i^(-1) x_0) $�
 设 $x_0 in X$，并假设 $Stab_Gamma(x_0) = {1}$。则 $◊(Gamma; x_0)$ 是 $Gamma$ 的一个局部有限基本集，它关于 $x_0$ 呈星形，且其边界由超平面平分面组成。
 
 具体地，对于一个有界集 $A$，由引理 37.4.13，
-$ A intersection b d ◊(Gamma; x_0) subset.eq union_i L(x_0, gamma_i x_0) $，
+$ A intersection b d ◊(Gamma; x_0) subset.eq union_i L(x_0, gamma_i x_0) ，$
 其中 $gamma_i in Gamma - {1}$ 只有有限多个。
 ]
 
@@ -350,9 +350,9 @@ $ A intersection b d ◊(Gamma; x_0) subset.eq union_i L(x_0, gamma_i x_0) $，
 矛盾。
 
 最后证明 $X$ 是局部有限的。只需对以 $x_0$ 为中心、半径为 $r in bb(R)_(ge 0)$ 的闭圆盘 $K subset.eq X$ 检验即可。假设 $gamma K$ 与 $◊$ 相交，其中 $gamma in Gamma$；则按定义，存在 $x in ◊$ 使得 $rho(x_0, gamma^(-1)x) le r$。于是
-$ rho(x_0, gamma^(-1)x_0) le rho(x_0, gamma^(-1)x) + rho(gamma^(-1)x, gamma^(-1)x_0) le r + rho(x, x_0) $。
+$ rho(x_0, gamma^(-1)x_0) le rho(x_0, gamma^(-1)x) + rho(gamma^(-1)x, gamma^(-1)x_0) le r + rho(x, x_0) 。$
 由于 $x in ◊$，我们有 $rho(x, x_0) le rho(gamma^(-1)x, x_0) le r$，所以
-$ rho(x_0, gamma^(-1)x_0) le r + r = 2r $。
+$ rho(x_0, gamma^(-1)x_0) le r + r = 2r 。$
 
 如图 37.4.21 所示。
 
@@ -385,14 +385,14 @@ $ ◊(Gamma; z_0) intersection ◊(Gamma_0; u_0) $
 ]
 
 *证明.* 记
-$ ◊ = ◊(Gamma; z_0) intersection ◊(Gamma_0; u_0) $。
+$ ◊ = ◊(Gamma; z_0) intersection ◊(Gamma_0; u_0) 。$
 
 首先证明 $z_0 in ◊$：我们有 $z_0 in ◊(Gamma; z_0)$，并且由定理 37.4.18，$◊(Gamma_0; u_0)$ 是 $Gamma_0$ 的基本集，因此存在 $gamma_0 in Gamma_0$ 使得
-$ gamma_0 u_0 = u_0 in ◊(Gamma_0; u_0) $。
+$ gamma_0 u_0 = u_0 in ◊(Gamma_0; u_0) 。$
 
 现在证明 $◊$ 是 $Gamma$ 的基本集。首先证明 $H = union_(gamma in Gamma) gamma ◊$。设 $z in H$，并取 $gamma in Gamma$，使得 $rho(gamma z, z_0)$ 如式 (37.4.19) 一样取得最小值。取 $gamma_0 in Gamma_0$，使得
-$ gamma_0(gamma z) in ◊(Gamma_0; u_0) $。于是
-$ rho(gamma_0(gamma z), z_0) = rho(gamma z, z_0) $，
+$ gamma_0(gamma z) in ◊(Gamma_0; u_0) 。$于是
+$ rho(gamma_0(gamma z), z_0) = rho(gamma z, z_0) ，$
 所以 $gamma_0 gamma z in ◊$。
 
 对于所有 $gamma in Gamma - {1}$，都有 $i n t(◊) intersection i n t(gamma ◊) = emptyset$，因为若 $z, gamma z in i n t(◊)$ 且 $gamma ne 1$，那么或者 $gamma n o t i n Gamma_0$，此时得到与式 (37.4.20) 中相同的矛盾；或者 $gamma in Gamma_0 - {1}$，此时则由 $◊(Gamma_0; u_0)$ 是基本集这一事实得到矛盾。
@@ -406,7 +406,7 @@ $ b d ◊ subset.eq union_(gamma in Gamma - {1}) L(z_0, gamma^(-1) z_0) $
 沿用上一节的记号，现在转向定理 37.5.3 关于 $H$ 的一个部分逆命题；我们需要一个附加条件。设 $◊$ 是一个配备了边配对的凸的（有限边）双曲多面体。
 
 *37.6.1.* 首先假设 $◊ subset.eq H^2$。对于 $◊$ 的一个顶点 $v$，令 $vartheta(◊, v)$ 表示 $◊$ 在 $v$ 处的内角。我们称 $◊$ 满足循环条件，如果对于 $◊$ 的每个顶点 $v$，都存在 $e in bb(Z)_(>0)$ 使得
-$ sum_(v_i in Gamma v intersection ◊) vartheta(◊, v_i) = frac(2 pi, e) $。
+$ sum_(v_i in Gamma v intersection ◊) vartheta(◊, v_i) = frac(2 pi, e) 。$
 
 换句话说，当标准图形中的一个顶点的 $Gamma$-轨道所对应的内角之和是 $2 pi$ 的整数分之一时，$cal(D)$ 满足循环条件。
 

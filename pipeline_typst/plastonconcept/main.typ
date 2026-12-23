@@ -34,8 +34,9 @@
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt, lang: "zh", region: "cn")
 #set par(justify: true, leading: 0.86em, spacing: 0.82em, first-line-indent: (amount: 2em, all: true))
 #show heading: set text(font: ("Arial", "Noto Sans SC"), weight: "bold")
+#show heading: set block(sticky: true)
 #show heading.where(level: 1): it => block(above: 1.0em, below: 1.15em)[
-  #set par(first-line-indent: 0em, justify: false)
+  #set par(first-line-indent: 0em, justify: false, linebreaks: "optimized")
   #align(center)[
     #text(size: 18pt, weight: "bold", fill: rgb("#16324f"), it.body)
   ]
@@ -58,7 +59,6 @@
 #include "frontmatter.typ"
 
 // 正文页码从 1 开始
-#page(numbering: none)[#pagebreak()]
 #counter(page).update(1)
 
 // ---------- 第一部分 ----------

@@ -59,7 +59,7 @@
 
 我们现在引入一个推广最后三个模型的模型。此前的模型本质上假设点击的概率分解为吸引力概率和检查概率。我们通过对这一常规的偏离而……
 
-#fig("32.2", [图 32.2 假设 32.1 的 (c) 条件指出，左侧列表第二个位置的点击概率比右侧列表第二个位置的点击概率大一个因子 $alpha(i)/alpha(j)$。对第四个位置，右侧列表的概率比左侧大同样的因子。], [#figph("32.2")])
+#fig("32.2", [假设 32.1 的 (c) 条件指出，左侧列表第二个位置的点击概率比右侧列表第二个位置的点击概率大一个因子 $alpha(i)/alpha(j)$。对第四个位置，右侧列表的概率比左侧大同样的因子。], [#figph("32.2")])
 
 这些假设直接作用于函数 $v$。给定 $alpha : [n] -> [0, 1]$，若动作 $a$ 的候选列表中的项目是按吸引力排序的 $m$ 个最具吸引力的项目：$alpha(a(k)) = max_(k_0 >= k) alpha(a(k_0))$ 对所有 $k in [m]$ 成立，则称 $a$ 为 $alpha$-最优。
 
@@ -85,11 +85,11 @@ $v(a, a^(-1)(i)) >= alpha(i)/alpha(j) v(sigma ◦ a, a^(-1)(i))$，
 
 现在，我们解释在 $v$ 未知、但满足假设 32.1 的情形下学习排序的策略。在这段描述之后给出一个可能有帮助的说明。
 
-\*步骤 0：初始化\*
+*步骤 0：初始化*
 
 该策略以置信参数 $delta in (0, 1)$、$n$ 和 $m$ 作为输入。该策略维护一个二元关系 $G_t subset.eq [n] times [n]$。在第一轮 $t = 1$ 时，该关系为空：$G_1 = emptyset$。你可以把 $G_t$ 想象成维护一对 $(i, j)$，对于该对，策略已经以高概率证明 $alpha(i) < alpha(j)$。理想情况下，$G_t subset.eq \{(i, j) in [n] times [n] : alpha(i) < alpha(j)\}$。
 
-\*步骤 1：定义划分\*
+*步骤 1：定义划分*
 
 在每一轮 $t$ 中，学习者根据关系 $G_t$ 按拓扑排序对动作进行划分。给定 $A subset.eq [n]$，定义 $min_(G_t)(A)$ 为 $A$ 中相对于关系 $G_t$ 的最小元的集合：
 
@@ -101,7 +101,7 @@ $v(a, a^(-1)(i)) >= alpha(i)/alpha(j) v(sigma ◦ a, a^(-1)(i))$，
 
 最后，令 $M_t = max \{ d : P_(t d) != emptyset \}$。读者应当验证，如果 $G_t$ 不含环，则 $M_t$ 是良定义且有限的，并且 $P_(t 1), dots, P_(t M_t)$ 确实是 $[n]$ 的一个划分（习题 32.5）。$G_t$ 含有环的事件是失败事件。为了使该策略良定义，我们假设在这种情况下它选择某个任意固定的动作。
 
-\*步骤 2：选择动作\*
+*步骤 2：选择动作*
 
 令 $I_(t 1), dots, I_(t M_t)$ 为 $[n]$ 的一个按归纳法定义的划分：
 
@@ -109,7 +109,7 @@ $v(a, a^(-1)(i)) >= alpha(i)/alpha(j) v(sigma ◦ a, a^(-1)(i))$，
 
 接下来令 $Σ_t ⊆ A$ 为满足 $σ(I_(t d)) = P_(t d)$ 对所有 $d ∈ [M_t]$ 的动作 $σ$ 的集合。算法从 $Σ_t$ 中均匀随机选择 $A_t$。直观地说，策略先将 $P_(t_1)$ 中的项目打乱，并将它们用作排名的前 $|P_(t_1)|$ 个条目；然后将 $P_(t_2)$ 打乱，并将这些项目追加到排名中。这个过程重复进行，直到排名完整。对于项目 $i ∈ [n]$，我们用 $D_(t i)$ 表示满足 $i ∈ P_(t d)$ 的唯一索引 $d$。
 
-\*第 3 步：更新三元关系\*
+*第 3 步：更新三元关系*
 
 对于任意一对项目 $i, j ∈ [n]$，定义 $S_(i j)^t = sum_(s=1)^t U_((s i j))$ 和 $N_(i j)^t = sum_(s=1)^t |U_((s i j))|$，其中 $U_((s i j)) = 1\{D_(s i) = D_(s j)\} (C_(s i) - C_(s j))$。
 
@@ -153,13 +153,23 @@ $ R_n = O( sqrt(m^3 ℓ n log(n)) ) $.
 #proof[证明的其余部分，我们关注事件 $i, j in P_(s d)$ 且 $d in [M_s]$ 且 $U_((s i j)) != 0$。我们还丢弃该事件中测度为零的子集，其中]
 
 $P^(s-1)(U_((s i j))=0) = 0$。从现在起，我们省略条件期望的“几乎必然”限定语。在这些条件下，条件期望的定义表明
-#eqn("(32.2)", $ E^(s-1)[U_((s i j)) | U_((s i j)) != 0]) = frac(P^(s-1)(C_(s i)=1, C_(s j)=0) - P^(s-1)(C_(s i)=0, C_(s j)=1), P^(s-1)(C_(s i) != C_(s j))) = frac(P^(s-1)(C_(s i)=1) - P^(s-1)(C_(s j)=1), P^(s-1)(C_(s i) != C_(s j))) >= frac(P^(s-1)(C_(s i)=1) - P^(s-1)(C_(s j)=1), P^(s-1)(C_(s i)=1) + P^(s-1)(C_(s j)=1)) = frac(E^(s-1)[v(A_s, A_(s-1)(i)) - v(A_s, A_(s-1)(j))], E^(s-1)[v(A_s, A_s(i)) + v(A_s, A_s(j))]) $)
+#eqn("(32.2)", $ E^(s-1)[U_((s i j)) | U_((s i j)) != 0]) &= frac(P^(s-1)(C_(s i)=1, C_(s j)=0) - P^(s-1)(C_(s i)=0, C_(s j)=1), P^(s-1)(C_(s i) != C_(s j))) \
+  &= frac(P^(s-1)(C_(s i)=1) - P^(s-1)(C_(s j)=1), P^(s-1)(C_(s i) != C_(s j))) \
+  &>= frac(P^(s-1)(C_(s i)=1) - P^(s-1)(C_(s j)=1), P^(s-1)(C_(s i)=1) + P^(s-1)(C_(s j)=1)) \
+  &= frac(E^(s-1)[v(A_s, A_(s-1)(i)) - v(A_s, A_(s-1)(j))], E^(s-1)[v(A_s, A_s(i)) + v(A_s, A_s(j))]) $)
 其中在第二个等号中我们加上并减去了 $P^(s-1)(C_(s i)=1, C_(s j)=1)$。
 
 根据 TopRank 的设计，$P_d^t$ 中的元素被均匀随机地放入槽位 $I_d^t$ 中。令 $sigma$ 为交换项 $i$ 与 $j$ 位置的置换。那么利用 Assumption 32.1 的 (c) 部分，
-#ceq($ E^(s-1)[v(A_s, A_(s-1)(i))]) = sum_(a in A) P^(s-1)(A_s = a) v(a, a^(-1)(i)) >= frac(alpha(i), alpha(j)) sum_(a in A) P^(s-1)(A_s = a) v(sigma ∘ a, a^(-1)(i)) = frac(alpha(i), alpha(j)) sum_(a in A) P^(s-1)(A_s = sigma ∘ a) v(sigma ∘ a, (sigma ∘ a)^(-1)(j)) = frac(alpha(i), alpha(j)) E^(s-1)[v(A_s, A_(s-1)(j))], $)
+#ceq($ E^(s-1)[v(A_s, A_(s-1)(i))]) &= sum_(a in A) P^(s-1)(A_s = a) v(a, a^(-1)(i)) \
+  &>= frac(alpha(i), alpha(j)) sum_(a in A) P^(s-1)(A_s = a) v(sigma ∘ a, a^(-1)(i)) \
+  &= frac(alpha(i), alpha(j)) sum_(a in A) P^(s-1)(A_s = sigma ∘ a) v(sigma ∘ a, (sigma ∘ a)^(-1)(j)) \
+  &= frac(alpha(i), alpha(j)) E^(s-1)[v(A_s, A_(s-1)(j))], $)
 其中第二个等号由事实 $a^(-1)(i) = (sigma ∘ a)^(-1)(j)$ 以及保证 $P^(s-1)(A_s = a) = P^(s-1)(A_s = sigma ∘ a)$ 的算法定义所得。最后一个等号由 $sigma$ 是双射这一事实所得。利用这一结果并继续计算式 (32.2)，可得
-#ceq($ frac(E^(s-1) v(A_s, A_(s-1)(i)) - v(A_s, A_s(j)), E^(s-1) v(A_s, A_(s-1)(i)) + v(A_s, A_s(j))) = 1 - frac(2, 1 + E^(s-1) v(A_s, A_s(i)) / E^(s-1) v(A_s, A_(s-1)(j))) >= 1 - frac(2, 1 + alpha(i)/alpha(j)) = frac(alpha(i) - alpha(j), alpha(i) + alpha(j)) = frac(Delta_(i j), alpha(i) + alpha(j)). $)
+#ceq($ frac(E^(s-1) v(A_s, A_(s-1)(i)) - v(A_s, A_s(j)), E^(s-1) v(A_s, A_(s-1)(i)) + v(A_s, A_s(j))) \
+  &= 1 - frac(2, 1 + E^(s-1) v(A_s, A_s(i)) / E^(s-1) v(A_s, A_(s-1)(j))) \
+  &>= 1 - frac(2, 1 + alpha(i)/alpha(j)) \
+  &= frac(alpha(i) - alpha(j), alpha(i) + alpha(j)) \
+  &= frac(Delta_(i j), alpha(i) + alpha(j)). $)
 第二部分由第一部分得出，因为 $U_((s j i)) = -U_((s i j))$。
 
 下一个引理表明，失败事件以低概率发生。
@@ -200,7 +210,9 @@ $ S_((n i j)) >= frac(Delta_(i j) N_((n i j)), alpha(i) + alpha(j)) - 2 N_((n i 
 
 定理 32.2 的证明：证明的第一步是对最优列表 $a^*$ 中期望点击次数的上界。固定时刻 $t$、块 $P_t^d$，并回顾 $I_t^(d*) = min P_t^d$ 是 $P_t^d$ 中最受欢迎的项目。令 $k = A_t^(−1)(I_t^d)$ 为项目 $I_t^(d*)$ 的位置，$σ$ 为交换项目 $k$ 与 $I_t^(d*)$ 的置换。由引理 32.6，在事件 $F_t$ 上，$I_t^(d) ≤ k$。由假设 32.1 的 (c) 部分和 (d) 部分，有 $v(A_t, k) ≥ v(σ ◦ A_t, k) ≥ v(a^*, k)$。因此，在事件 $F_t^c$ 上，对 $I_t^(d*)$ 的期望点击数不少于对 $a^*$ 中的项目的期望点击数：
 
-#ceq($ E_(t−1) [C_(I_t^(d*))]) = sum_(k ∈ I_t^(d*)) P_(t−1) (A_t^(−1)(I_t^(d*)) = k)  dot  E_(t−1) [v(A_t, k) | A_t^(−1)(I_t^(d*)) = k] = 1/|I_t^(d*)|  dot  sum_(k ∈ I_t^(d*)) E_(t−1) [v(A_t, k) | A_t^(−1)(I_t^(d*)) = k] ≥ 1/|I_t^(d*)|  dot  sum_(k ∈ I_t^(d*)) v(a^*, k) $)
+#ceq($ E_(t−1) [C_(I_t^(d*))]) &= sum_(k ∈ I_t^(d*)) P_(t−1) (A_t^(−1)(I_t^(d*)) = k) dot E_(t−1) [v(A_t, k) | A_t^(−1)(I_t^(d*)) = k] \
+  &= 1/|I_t^(d*)| dot sum_(k ∈ I_t^(d*)) E_(t−1) [v(A_t, k) | A_t^(−1)(I_t^(d*)) = k] \
+  &>= 1/|I_t^(d*)| dot sum_(k ∈ I_t^(d*)) v(a^*, k) $)
 
 其中我们还使用了事实：由于 TopRank 在每个块内部随机化，$P_(t−1) (A_t^(−1)(I_t^(d*)) = k) = 1/|I_t^(d*)|$，对任意 $k ∈ I_t^(d*)$ 成立。利用上式及 TopRank 的设计，
 
@@ -208,7 +220,10 @@ $ S_((n i j)) >= frac(Delta_(i j) N_((n i j)), alpha(i) + alpha(j)) - 2 N_((n i 
 
 因此，在事件 $F_t^c$ 下，第 $t$ 轮的条件期望后悔上界为
 
-#eqn("(32.4)", $ sum_(k=1)^m v(a^*, k) - E_(t-1)[underline(X)_(j=1) C_(t j)]) &= E_(t-1)[sum_(d=1)^(M_t) underline(X)_(j) |P_(t d)| C_(t I_(t d)^*) - underline(X)_(j=1) C_(t j)]  &= E_(t-1)[sum_(d=1)^(M_t) sum_(j in P_(t d)) (C_(t I_(t d)^*) - C_(t j))]  &= sum_(d=1)^(M_t) sum_(j in P_(t d)) E_(t-1)[U_(I_(t d)^*, j)]  &<= underline(X)_(j=1) sum_(i=1)^(min(m, j-1)) E_(t-1)[U_(i j)] $)
+#eqn("(32.4)", $ sum_(k=1)^m v(a^*, k) - E_(t-1)[underline(X)_(j=1) C_(t j)]) &= E_(t-1)[sum_(d=1)^(M_t) underline(X)_(j) |P_(t d)| C_(t I_(t d)^*) - underline(X)_(j=1) C_(t j)] \
+  &= E_(t-1)[sum_(d=1)^(M_t) sum_(j in P_(t d)) (C_(t I_(t d)^*) - C_(t j))] \
+  &= sum_(d=1)^(M_t) sum_(j in P_(t d)) E_(t-1)[U_(I_(t d)^*, j)] \
+  &<= underline(X)_(j=1) sum_(i=1)^(min(m, j-1)) E_(t-1)[U_(i j)] $)
 
 最后一条不等式由下述事实得出：由引理 32.3 的 (a) 部分可知，当 $i<j$ 时 $E_(t-1)[U_(i j)] >= 0$；并由引理 32.6 可知，当 $I_(t d)^*>m$ 时，在第 $t$ 轮中，$I_(t d)^*$ 与 $j$ 都不向用户展示，因此 $U_(I_(t d)^*)^j=0$。将式 (32.4) 中的界代入遗憾，得到
 

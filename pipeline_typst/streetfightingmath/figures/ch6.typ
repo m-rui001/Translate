@@ -443,7 +443,7 @@
 // ---------- 6.4.3 sin x - x cos x 的根 ----------
 #let sin-minus-xcos() = canvas(length: 1cm, {
   let xs = 0.27
-  let ys = 0.26
+  let ys = 0.19
   // 坐标轴
   set-style(stroke: (paint: ink, thickness: 0.7pt))
   line((0, 0), (3.65, 0), mark: (end: ">"))
@@ -453,18 +453,20 @@
   let pts = range(0, 151).map(i => {
     let x = 12.6 * i / 150
     let y = calc.sin(x) - x * calc.cos(x)
-    let yd = y * ys
-    if yd > 2.35 { yd = 2.35 } else if yd < -2.35 { yd = -2.35 }
-    (x * xs, yd)
+    (x * xs, y * ys)
   })
   line(..pts)
-  // 根标记
-  for (x, lab) in ((0.0, [$0$]), (4.4934, [$x_1$]), (7.7253, [$x_2$]), (10.9041, [$x_3$])) {
+  // 根标记：标签向曲线不经过的一侧错开，避免被曲线穿过
+  for (x, lab, side) in ((0.0, [$0$], "left"), (4.4934, [$x_1$], "left"), (7.7253, [$x_2$], "right"), (10.9041, [$x_3$], "left")) {
     let px = x * xs
     set-style(stroke: (paint: soft, thickness: 0.5pt, dash: ("dot", 1.8pt)))
     line((px, 0), (px, -0.14))
     set-style(stroke: none)
-    content((px, -0.32), lab)
+    if side == "left" {
+      content((px - 0.06, -0.32), lab, anchor: "east")
+    } else {
+      content((px + 0.06, -0.32), lab, anchor: "west")
+    }
   }
   content((0.12, 2.3), [$sin x - x cos x$], anchor: "west")
 })

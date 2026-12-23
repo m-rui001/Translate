@@ -23,6 +23,7 @@
     else { n.map(str).join(".") }
   })
   show heading: set text(font: ("Arial", "Noto Sans SC"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     counter(math.equation).update(0)

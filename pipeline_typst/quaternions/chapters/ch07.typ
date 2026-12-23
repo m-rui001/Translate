@@ -572,7 +572,7 @@ $gamma alpha = phi(alpha) = alpha phi(1) = alpha gamma$。
 这表明，乘以 $gamma$ 的运算是 $A tensor 1$-线性的，当且仅当 $gamma in C_B(A)$，从而证明了式 (7.7.9)。
 
 由命题 7.5.3，代数 $A tensor B^op$ 是单的。由韦德伯恩–阿廷定理，$A tensor B^op tilde.eq M_n(D)$，其中 $n ge 1$，且 $D$ 是除 $F$-代数。由于 $M_n(D)$ 是单的，它唯一的单左 $D$-模是 $V = D^n$，并且
-$ End_(M_n(D))(V) tilde.eq D^op $。
+$ End_(M_n(D))(V) tilde.eq D^op 。$
 特别地，作为 $A tensor B^op$-模，有 $B tilde.eq V^r$，其中 $r ge 1$。因此
 $
 C_B(A) = End_(A tensor B^op)(B)
@@ -612,10 +612,10 @@ $
 我们注意到命题 7.7.8 的下述推论在结构上至关重要。
 
 #cor("7.7.11")[设 $B$ 是中心单 $F$-代数，且 $K$ 是一个极大子域。则
-$ [B : F] = [K : F]^2 $。]
+$ [B : F] = [K : F]^2 。$]
 
 *证明.* 若 $K$ 是极大的，则 $C_B(K) = K$，因而
-$ [B : F] = [K : F]^2 $。□
+$ [B : F] = [K : F]^2 。$□
 
 推论 7.7.11 推广了四元数代数中相对容易得出的结论：四元数代数的极大子域都是二次的。现在回到四元数代数，我们以关于二次域嵌入四元数代数的上述结果的一个漂亮的推论集合结束本节。
 
@@ -673,7 +673,7 @@ sigma(f)(alpha; T)
 = T^n + sigma(a_(n-1)) T^(n-1) + dots + sigma(a_0).
 $
 由于对所有 $sigma in Gal_F$ 都有
-$ f(alpha; T) = sigma(f)(alpha; T) $，
+$ f(alpha; T) = sigma(f)(alpha; T) ，$
 由伽罗瓦理论基本定理，$f(alpha; T) in F[T]$。因此，约化范数与约化迹也属于 $F$。
 
 另一种论证如下。$B$ 上左乘 $alpha$ 的特征多项式，与 $M_n(F_"sep")$ 上左乘 $(phi iota)(alpha)$ 的特征多项式相同（通过基的扩张）。由习题 3.13，后者是约化特征多项式的 $n$ 次幂。最后，若 $f(T) in F_"sep"[T]$ 且 $f(T)^n in F[T]$，那么实际上 $f(T) in F[T]$：见习题 7.25。
@@ -702,7 +702,7 @@ $
 下面的例子应当能够说明这一概念所起的作用。
 
 #ex("7.8.3")[设 $char F ne 2$，且
-$ B = (a,b)_F $。
+$ B = (a,b)_F 。$
 在基 $1, i, j, i j$ 下，有
 $
 xi = t + x i + y j + z i j
@@ -887,7 +887,7 @@ $ f(alpha; T) = T^n - c_1 T^(n-1) + dots + (-1)^n c_n in F[T] $
 (i) $B$ 可分；
 
 (ii) 存在有限可分域扩张 $K$，使得对某些整数 $n_1, dots, n_r ge 1$，有
-$ B tensor_F K tilde.eq M_(n_1)(K) times dots times M_(n_r)(K) $；
+$ B tensor_F K tilde.eq M_(n_1)(K) times dots times M_(n_r)(K) ；$
 
 (iii) 对任意域扩张 $K supset.eq F$，$K$-代数 $B tensor_F K$ 都是半单的；
 
@@ -902,23 +902,23 @@ $ B times B arrow.r F, quad (alpha, beta) mapsto op("trd")(alpha beta) $
 鉴于定理 7.9.4(iii)，可分 $F$-代数有时也称为绝对半单代数。
 
 *证明.* 首先证明 (i) 推出 (ii)。设 $B_i$ 是 $B$ 的一个简单分量；那么 $Z(B_i)$ 可分于 $F$。取一个包含 $Z(B_i)$ 且能分裂 $B_i$ 的可分域扩张 $K_i supset.eq F$，使得
-$ B_i tensor_(Z(B_i)) K_i tilde.eq M_(n_i)(K_i) $。
+$ B_i tensor_(Z(B_i)) K_i tilde.eq M_(n_i)(K_i) 。$
 令 $K$ 为各域 $K_i$ 的合成域。那么 $K$ 可分，并且
-$ B_i tensor_F K tilde.eq M_(n_i)(Z(B_i) tensor_F K) tilde.eq M_(n_i)(K) times dots times M_(n_i)(K) $，
+$ B_i tensor_F K tilde.eq M_(n_i)(Z(B_i) tensor_F K) tilde.eq M_(n_i)(K) times dots times M_(n_i)(K) ，$
 其中 $M_(n_i)(K)$ 的副本数为 $[Z(B_i) : F]$。
 
 接着证明 (ii) 推出 (iii)。设 $B tensor_F K tilde.eq sum_i M_(n_i)(K)$，并令 $L supset.eq F$ 为域扩张。令 $M = K L$。一方面，
-$ B tensor_F M tilde.eq (B tensor_F K) tensor_K M tilde.eq sum_i M_(n_i)(M) $，
+$ B tensor_F M tilde.eq (B tensor_F K) tensor_K M tilde.eq sum_i M_(n_i)(M) ，$
 所以 $rad(B tensor_F M) = {0}$；另一方面，
-$ B tensor_F M tilde.eq (B tensor_F L) tensor_L M $，
+$ B tensor_F M tilde.eq (B tensor_F L) tensor_L M ，$
 并且
-$ rad(B tensor_F L) subset.eq rad(B tensor_F L) tensor_L M = {0} $，
+$ rad(B tensor_F L) subset.eq rad(B tensor_F L) tensor_L M = {0} ，$
 故 $B tensor_F L$ 是半单的。
 
 对于 (iii) 推出 (i)，假设 $B$ 不可分，并证明存在 $K supset.eq F$ 使得 $B tensor_F K$ 不是半单的。如果 $B$ 在 $F$ 上不是半单的，取 $F = K$ 即可。否则，$Z(B)$ 作为 $F$-代数不可分，因此 $Z(B)$ 有一个分量是不可分域扩张 $K$。于是 $B tensor_F K$ 的中心中含有一个非零幂零元，该元素生成一个非零幂零理想，所以 $rad(B tensor_F K) ne {0}$，从而 $B tensor_F K$ 不是半单的。
 
 (iii) 推出 (iv) 的理由如下。我们有
-$ B tensor_F F_"al" tilde.eq M_(n_1)(F_"al") times dots times M_(n_r)(F_"al") $，
+$ B tensor_F F_"al" tilde.eq M_(n_1)(F_"al") times dots times M_(n_r)(F_"al") ，$
 并且每个矩阵环因子上的约化迹配对都非退化，因此整个配对也非退化。由线性代数可知，$B$ 上的双线性形式非退化。
 
 (iv) 推出 (i) 对任意 $char F$ 都成立：若 $epsilon in rad B$，则 $alpha epsilon in rad B$ 是幂零的，并且对所有 $alpha in B$，都有 $op("trd")(alpha epsilon) = 0$。由非退化性可得 $epsilon = 0$。
@@ -940,11 +940,11 @@ $ B tensor_F F_"al" tilde.eq M_(n_1)(F_"al") times dots times M_(n_r)(F_"al") $�
 #exer("7.2")[设 $B$ 是 $F$ 上的四元数代数，且 $K subset.eq B$ 是一个交换的 $F$-子代数。证明 $dim_F K le 2$。]
 
 #exer("7.3")[设 $B$ 是一个四元数代数。给出一个显式同构
-$ B tensor_F B tilde.eq M_4(F) $。
+$ B tensor_F B tilde.eq M_4(F) 。$
 [提示：见习题 2.11。]]
 
 ▷ #exer("7.4")[设
-$ B = {mat(a, b; 0, c) : a, b, c in F} subset.eq M_2(F) $，
+$ B = {mat(a, b; 0, c) : a, b, c in F} subset.eq M_2(F) ，$
 且 $V = F^2$ 是由列向量组成的左 $B$-模。证明 $V$ 作为左 $B$-模是不可分解的，但不是简单模（参见例 7.2.5）。]
 
 ▷ #exer("7.5")[本题利用矩阵单位证明矩阵代数中关于双边理想的基本而重要的事实。
@@ -968,7 +968,7 @@ $ B = {mat(a, b; 0, c) : a, b, c in F} subset.eq M_2(F) $，
 ▷ #exer("7.10")[将推论 7.1.5 推广到 $K = F times F$ 的情形如下：证明若 $K_1, K_2 subset.eq B$ 是 $F$-子代数，且 $K_1 tilde.eq F times F$，并且 $phi: K_1 tilde.eq K_2$ 是 $F$-代数同构，那么 $phi$ 可提升为 $B$ 的一个内自同构。]
 
 #exer("7.11")[设 $n in bb(Z)_(ge 2)$，$F$ 是满足 $char F nmid n$ 的域。设 $zeta in F$ 是 $n$ 次本原单位根。令 $a, b in F^times$，并令 $A = (a, b)_(F,zeta)$ 为由元素 $i, j$ 生成的 $F$-代数，满足关系
-$ i^n = a, quad j^n = b, quad j i = zeta i j $。
+$ i^n = a, quad j^n = b, quad j i = zeta i j 。$
 
 (a) 证明 $dim_F A = n^2$。
 
@@ -977,7 +977,7 @@ $ i^n = a, quad j^n = b, quad j i = zeta i j $。
 (c) 令 $K = F[i] tilde.eq F[x]/(x^n - a)$。证明若 $b in Nm_(K|F)(K^times)$，则 $A tilde.eq M_n(F)$。[这类代数称为循环代数，有时也称为幂范数剩余代数。]]
 
 #exer("7.12")[将命题 7.5.3(a) 推广如下。设 $A, B$ 为 $F$-代数，且 $A' subset.eq A$、$B' subset.eq B$ 为 $F$-子代数。证明
-$ C_(A tensor B)(A' tensor B') = C_A(A') tensor C_B(B') $。]
+$ C_(A tensor B)(A' tensor B') = C_A(A') tensor C_B(B') 。$]
 
 #exer("7.13")[设 $B$ 为有限维 $F$-代数。证明以下条件等价：
 

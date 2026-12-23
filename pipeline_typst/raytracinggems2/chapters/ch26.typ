@@ -23,7 +23,7 @@ DirectX Raytracing（DXR）API \[7\] 引发了用高质量效果取代光栅化�
 26.2　问题陈述
 
 #fig([图 26-2], [含由几何光栅化像素的 G-buffer 3×3 区域。], image("../figures/ch26_fig02.png", width: 11.98cm))
-#fig([图 26-3], [含 LOD0 与 LOD1 像素的 G-buffer 3×3 区域及底层……], image("../figures/ch26_fig03.png", width: 11.98cm))
+#fig([图 26-3], [含 LOD0 与 LOD1 像素的 G-buffer 3×3 区域及底层……], image("../figures/zh_ch26_fig03.png", width: 11.98cm))
 中心 G-buffer 像素(图 26-2)属于 LOD0,却可能命中 LOD1 几何。
 
 #heading(level: 2)[26.3　解决方案]

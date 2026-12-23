@@ -107,6 +107,7 @@
 // ---------- 目录 ----------
 #page(numbering: "i")[
   #show heading: set text(size: 20pt, weight: "bold")
+  #show heading: set block(sticky: true)
   #outline(title: [目录], depth: 2, indent: 1.2em)
 ]
 #set page(numbering: "1")

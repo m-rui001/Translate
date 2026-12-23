@@ -520,7 +520,7 @@ DSE）。一个粗略的经验法则是，此类动物每天会采食1 kg牧草�
 
 图6.19所示为澳大利亚肉类与畜牧业公司（MLA）用于估算可供采食量的牧草尺。
 
-#imgfig("图 6.19", [MLA牧草尺，根据茂密、生长中的多年生牧草的牧草高度估算可供采食量。注意：当地表覆盖率\<100%时，必须根据牧草密度进行校正。经MLA许可转载（http://mbfp.mla.com.au/Pasture-­ utilisation/Tool-­31-­Pasture-­ rulers-­ sticks-­and-­meters）。], "/figures/p146_0.jpg", width: 68%)
+#imgfig("图 6.19", [MLA牧草尺，根据茂密、生长中的多年生牧草的牧草高度估算可供采食量。注意：当地表覆盖率\<100%时，必须根据牧草密度进行校正。经MLA许可转载（http://mbfp.mla.com.au/Pasture-utilisation/Tool-31-Pasture-rulers-sticks-and-meters）。], "/figures/p146_0.jpg", width: 30%)
 
 3. 上升板式测量仪
 
@@ -710,10 +710,10 @@ CP含量（kg/kg DM） c/MJ ME c/kg CP
 
 16 Kenney PA 和 Black JL（1984）影响绵羊采食选择的因素1. 潜在采食速率与饲料可接受性。Aust J Agric Res 35 551-­63. https://doi.org/10.1071/AR9840551. 17 Coleman SW 和 Barth KM（1973）放牧动物所选食物的品质及其与可利用牧草品质和牧场物种组成的关系。J Anim Sci 36 754-­61. https:// doi.org/10.2527/jas1973.364754x. 18 NSW Department of Primary Industries（2017）Prograze：盈利、可持续的放牧。第9版。可从以下网址获取：http://www.dpi.nsw.gov.au/\_\_data/assets/pdf\_file/0005/700457/Prograze-­ninth-­ edition.pdf。访问日期：2017年8月17日。19 Freer（2014）放牧绵羊的营养管理。载于：绵羊营养，M Freer 和 H Dove 编。CSIRO Publishing 和 CABI Publishing：澳大利亚，第357-­75页。20 Earl J（2014）澳大利亚的放牧及牧场管理与利用。载于：肉牛生产与贸易，D Cottle 和 L Kahn 编。CSIRO Publishing：澳大利亚维多利亚州，第339-­79页。21 Tothill JC 和 Gillies C（1992）澳大利亚北部牧场：状况、生产力与可持续性。不定期出版物第5号。Tropical Grassland Society of Australia：布里斯班。22 NSW Department of Primary Industries（2017）Prograze：盈利、可持续的放牧。第9版。可从以下网址获取：http://www.dpi.nsw.gov.au/\_\_data/assets/pdf\_file/0005/700457/Prograze-­ninth-­ edition.pdf。访问日期：2017年8月17日。23 Allworth B（1993）牧场的盈利性利用——绵羊。载于：草地学会第8届年会论文集。7月7-­8日，新南威尔士州奥兰治，第67-­71页。24 Hynd PI 和 Masters DG（2002）营养与羊毛生长。载于：绵羊营养，M Freer 和 H Dove 编。CSIRO Publishing 和 CABI Publishing：澳大利亚，第165-­187页。https://doi. org/10.1079/9780851995953.0165. 25 Radcliff JC 和 Cochrane MJ（1970）10种牧草成熟过程中的消化率和粗蛋白变化。Proc Aust Soc Anim Prod 8 531-­6. 26 Dixon RM 和 Stockdale CR（1999）牧草与谷物之间的组合效应：对饲料利用的影响。Aust J Agric Res 50 757-­73. https://doi.org/10.1071/AR98165. 27 Cheeke PR（2014）牧草中的内源性毒素和真菌毒素及其对家畜的影响。J Anim Sci 73 909-­18. https://doi.org/10.2527/1995.733909x. 28 Donnelly JR、Moore AD 和 Freer M（1997）澳大利亚放牧企业决策支持系统——I. GRAZPLAN 项目概述及 MetAccess 和 LambAlive 的描述。DSS Agric Sys 54 57-­76. 29 ARC（1980）反刍家畜的营养需要。Agricultural Research Council 工作组技术评述。Commonwealth Agricultural Bureaux：英格兰斯劳。30 Corbett JL、Freer M、Hennessy DW 等（1990）澳大利亚家畜饲养标准：反刍动物（反刍动物小组委员会提交给农业常设委员会的报告）。SCA 和 CSIRO Publ：澳大利亚东墨尔本。
 
-#imgfig("", [原书附图], "/figures/p130_1.jpg", width: 62%)
+#imgfig("图 6.9B", [日粮仅提供 6 MJ/天代谢能时，不同羊毛生长效率（10%、15%、20%）的绵羊净毛生长速率随离开胃的可消化蛋白质量（g/d）变化的响应；本图为图 6.9 的 B 部分。改编自 NRC（2007）。来源：P Hynd。], "/figures/p130_1.jpg", width: 62%)
 
-#imgfig("", [原书附图], "/figures/p139_1.jpg", width: 62%)
+#imgfig("图 6.15B", [带单羔泌乳的 50 kg 母羊的代谢能采食量随牧场消化率（%）和可利用牧草量（kg DM/ha）的变化；蓝、橙、灰线分别对应 500、1000、1500 kg DM/ha，红线为母羊每天所需代谢能。本图为图 6.15 的第二部分（带单羔泌乳）。改编自新南威尔士州第一产业部（2017）《ProGraze® 手册》。], "/figures/p139_2.jpg", width: 62%)
 
-#imgfig("", [原书附图], "/figures/p139_2.jpg", width: 62%)
+#imgfig("图 6.15C", [带双羔泌乳的 50 kg 母羊的代谢能采食量随牧场消化率（%）和可利用牧草量（kg DM/ha）的变化；蓝、橙、灰线分别对应 500、1000、1500 kg DM/ha，红线为母羊每天所需代谢能。本图为图 6.15 的第三部分（带双羔泌乳）。改编自新南威尔士州第一产业部（2017）《ProGraze® 手册》。], "/figures/p139_1.jpg", width: 62%)
 
-#imgfig("", [原书附图], "/figures/p146_1.jpg", width: 62%)
+#imgfig("表 6.12", [达到目标生产水平所需的最低牧草量估算（绿色干物质 kg/ha），按家畜类别与牧场能量密度（MJ ME/kg DM，括号内为干物质消化率）分列。], "/figures/p146_1.jpg", width: 30%)

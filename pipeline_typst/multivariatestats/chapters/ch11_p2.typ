@@ -28,7 +28,11 @@
 其中 $Lambda_j$ 是 $Lambda$ 的第 $j$ 列，$delta_j$ 在 (11.4.10) 中指定。因此
 #eqn("11.4.12", $ ln |Sigma| = sum_(j=1)^p ln psi_(j j) + sum_(j=1)^r ln(1 + delta_j' delta_j), $)
 且应用定理 11.4.1，
-#eqn("11.4.13", $ "tr"(Sigma^(-1) S) = "tr"[(Lambda Lambda' + Psi)^(-1) S] = "tr"[(Psi^(-1) S)] - "tr"[Psi^(-1) Lambda (Delta + I)^(-1) Lambda' Psi^(-1) S] = "tr"(Psi^(-1) S) - sum_(j=1)^r 1/(1 + delta_j' delta_j) "tr"(Lambda_j Lambda_j' (Psi^(-1) S Psi^(-1))) = "tr"(Psi^(-1) S) - sum_(j=1)^r 1/(1 + delta_j' delta_j) "tr"(Lambda_j' (Psi^(-1) S Psi^(-1)) Lambda_j) = "tr"(Psi^(-1) S) - sum_(j=1)^r (Lambda_j' (Psi^(-1) S Psi^(-1)) Lambda_j)/(1 + delta_j' delta_j), $)
+#eqn("11.4.13", $ "tr"(Sigma^(-1) S) &= "tr"[(Lambda Lambda' + Psi)^(-1) S] \
+    &= "tr"[(Psi^(-1) S)] - "tr"[Psi^(-1) Lambda (Delta + I)^(-1) Lambda' Psi^(-1) S] \
+    &= "tr"(Psi^(-1) S) - sum_(j=1)^r 1/(1 + delta_j' delta_j) "tr"(Lambda_j Lambda_j' (Psi^(-1) S Psi^(-1))) \
+    &= "tr"(Psi^(-1) S) - sum_(j=1)^r 1/(1 + delta_j' delta_j) "tr"(Lambda_j' (Psi^(-1) S Psi^(-1)) Lambda_j) \
+    &= "tr"(Psi^(-1) S) - sum_(j=1)^r (Lambda_j' (Psi^(-1) S Psi^(-1)) Lambda_j)/(1 + delta_j' delta_j), $)
 其中 $Lambda_j$ 为 $Lambda$ 的第 $j$ 列；此式由利用性质 $"tr"(A B) = "tr"(B A)$ 并注意 $Lambda_j' (Psi^(-1) S Psi^(-1)) Lambda_j$ 是二次型而得。
 
 #heading(level: 3, outlined: true, bookmarked: true)[11.4.3　特殊情形 $Psi = sigma^2 I_p$]
@@ -36,7 +40,9 @@
 令 $Psi = sigma^2 I$，其中 $sigma^2$ 为实标量，则 $Psi^(-1) = sigma^(-2) I_p = theta I_p$，其中 $theta = sigma^(-2)$，对数似然函数可简化为
 #ceq($ ln L = -(n p)/2 ln(2 pi) + (n p)/2 ln theta - n/2 sum_(j=1)^r ln(1 + delta_j' delta_j) - theta/2 "tr"(S) + theta^2/2 sum_(j=1)^r (Lambda_j' S Lambda_j)/(1 + delta_j' delta_j), $)
 其中 $1 + delta_j' delta_j = 1 + theta Lambda_j' Lambda_j$，$Lambda_j$ 为 $Lambda$ 的第 $j$ 列。考虑方程
-#eqn("11.4.14", $ (partial)/(partial theta) ln L = 0 => (n p)/theta - n sum_(j=1)^r (Lambda_j' Lambda_j)/(1 + theta Lambda_j' Lambda_j) - "tr"(S) + 2 theta sum_(j=1)^r (Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j) - theta^2 sum_(j=1)^r (Lambda_j' Lambda_j)(Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j)^2 = 0. $)
+#eqn("11.4.14", $ (partial)/(partial theta) ln L &= 0 \
+    &=> (n p)/theta - n sum_(j=1)^r (Lambda_j' Lambda_j)/(1 + theta Lambda_j' Lambda_j) - "tr"(S) + 2 theta sum_(j=1)^r (Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j) - theta^2 sum_(j=1)^r (Lambda_j' Lambda_j)(Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j)^2 \
+    &= 0. $)
 对特定 $j$，有
 #eqn("11.4.15", $ (partial)/(partial Lambda_j) ln L = O => - n/2 (2 theta Lambda_j)/(1 + theta Lambda_j' Lambda_j) + (theta^2)/2 (2 S Lambda_j)/(1 + theta Lambda_j' Lambda_j) - (theta^2)/2 (Lambda_j' S Lambda_j)/([1 + theta Lambda_j' Lambda_j]^2) (2 theta) Lambda_j = O. $)
 用 $Lambda_j'$ 左乘 (11.4.15) 得
@@ -46,7 +52,9 @@
 将 (11.4.15) 左端乘以 $[1 + theta Lambda_j' Lambda_j]^2 / theta$，得
 #eqn("11.4.18", $ -n(1 + theta Lambda_j' Lambda_j) Lambda_j + theta(1 + theta Lambda_j' Lambda_j) S Lambda_j - theta^2 (Lambda_j' S Lambda_j) Lambda_j = O. $)
 于是用 $Lambda_j'$ 左乘 (11.4.18)，得
-#ceq($ -n(1 + theta Lambda_j' Lambda_j) Lambda_j' Lambda_j + theta(1 + theta Lambda_j' Lambda_j) Lambda_j' S Lambda_j - theta^2 (Lambda_j' S Lambda_j)(Lambda_j' Lambda_j) = 0 => theta (Lambda_j' S Lambda_j) = n(1 + theta Lambda_j' Lambda_j)(Lambda_j' Lambda_j), $)
+#ceq($ -n(1 + theta Lambda_j' Lambda_j) Lambda_j' Lambda_j + theta(1 + theta Lambda_j' Lambda_j) Lambda_j' S Lambda_j - theta^2 (Lambda_j' S Lambda_j)(Lambda_j' Lambda_j) &= 0 \
+    &=> theta (Lambda_j' S Lambda_j) \
+    &= n(1 + theta Lambda_j' Lambda_j)(Lambda_j' Lambda_j), $)
 这给出 $theta$ 的如下表示：
 #ceq($ theta = (n Lambda_j' Lambda_j)/(Lambda_j' S Lambda_j - n (Lambda_j' Lambda_j)^2) quad "for" Lambda_j' S Lambda_j - n (Lambda_j' Lambda_j)^2 > 0 quad "(i)" $)
 因为 $theta$ 必须为正。再将 (11.4.19) 中 $theta Lambda_j' S Lambda_j = n(1 + theta Lambda_j' Lambda_j)(Lambda_j' Lambda_j)$ 代入 (11.4.18)，得
@@ -80,7 +88,10 @@
 (11.4.22) 与 (11.4.23) 中给出的 $theta$ 表示是否满足似然方程 (11.4.14)？由于 $theta$ 对每个 $j = 1, dots, p$ 通过 $Lambda_j$ 估计，我们可将 (11.4.14) 中的 $theta$ 替换为 $theta_j$ 并插入求和号。于是方程 (11.4.14) 成为
 #eqn("11.4.25", $ n sum_j 1/theta_j - n sum_j (Lambda_j' Lambda_j)/(1 + theta_j Lambda_j' Lambda_j) - "tr"(S) + 2 sum_j theta_j (Lambda_j' S Lambda_j)/(1 + theta_j Lambda_j' Lambda_j) - sum_j theta_j^2 (Lambda_j' Lambda_j)(Lambda_j' S Lambda_j)/(1 + theta_j Lambda_j' Lambda_j)^2 = 0. $)
 现将 (11.4.23) 指定的 $theta_j$ 值代入 (11.4.14)，(11.4.14) 的左端化为
-#ceq($ n sum_j ([Lambda_j' S Lambda_j - n (Lambda_j' Lambda_j)^2])/(n Lambda_j' Lambda_j) - n sum_j (Lambda_j' Lambda_j)/(Lambda_j' S Lambda_j) [Lambda_j' S Lambda_j - n (Lambda_j' Lambda_j)^2] - "tr"(S) + 2 sum_j [n Lambda_j' Lambda_j - (Lambda_j' Lambda_j)/(Lambda_j' S Lambda_j) (n Lambda_j' Lambda_j)^2] = sum_j (Lambda_j' S Lambda_j)/(Lambda_j' Lambda_j) - "tr"(S) = 0, $)
+#ceq($ &n sum_j ([Lambda_j' S Lambda_j - n (Lambda_j' Lambda_j)^2])/(n Lambda_j' Lambda_j) - n sum_j (Lambda_j' Lambda_j)/(Lambda_j' S Lambda_j) [Lambda_j' S Lambda_j - n (Lambda_j' Lambda_j)^2] - "tr"(S) \
+    &quad + 2 sum_j [n Lambda_j' Lambda_j - (Lambda_j' Lambda_j)/(Lambda_j' S Lambda_j) (n Lambda_j' Lambda_j)^2] \
+    &= sum_j (Lambda_j' S Lambda_j)/(Lambda_j' Lambda_j) - "tr"(S) \
+    &= 0, $)
 最后一个等式由定理 11.4.2 得出。因此对 (11.4.23) 给出的 $theta$ 值及 (11.4.20) 指定的 $Lambda_j$ 值，(11.4.14) 成立。
 
 由于 $hat(theta)$ 的基本估计方程由 (11.4.23) 给出为
@@ -90,7 +101,10 @@
 #heading(level: 3, outlined: true, bookmarked: true)[11.4.4　指数的最大值]
 
 对每个 $j$，我们在 $Lambda_j$ 的估计值 $hat(Lambda)_j$ 处有 (11.4.23) 给出的 $theta$ 的估计 $hat(theta)$，其中 $hat(Lambda)_j$ 是由 (11.4.20) 得到的 $S$ 的特征向量。似然函数的指数为 $-1/2 "tr"(Sigma^(-1) S)$，在当前背景下 $Sigma = Lambda Phi Lambda' + Psi$，识别条件为 $Phi = I_p$ 且 $Lambda' Psi^(-1) Lambda$ 为对角元为正的对角矩阵。在这些条件下，并对特殊情形 $Psi = sigma^2 I_p$（$sigma^(-2) = theta$），我们已证明对数似然函数中的指数化为 $-1/2 theta "tr"(S) + 1/2 theta^2 sum_(j=1)^r (Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j)$。现考虑 $theta "tr"(S) - sum_(j=1)^r theta^2 (Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j) equiv delta$，则
-#ceq($ delta = theta "tr"(S) - sum_(j=1)^r theta (theta Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j) = theta "tr"(S) - sum_(j=1)^p theta (Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j) = theta "tr"(S) - sum_(j=1)^p n Lambda_j' Lambda_j quad "由" (11.4.19) = n p quad "由" (11.4.22). $)
+#ceq($ delta &= theta "tr"(S) - sum_(j=1)^r theta (theta Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j) \
+    &= theta "tr"(S) - sum_(j=1)^p theta (Lambda_j' S Lambda_j)/(1 + theta Lambda_j' Lambda_j) \
+    &= theta "tr"(S) - sum_(j=1)^p n Lambda_j' Lambda_j quad "由" (11.4.19) \
+    &= n p quad "由" (11.4.22). $)
 由此得结果。
 
 #exmp("11.4.1")[对 $x_1$：言语—语言技能，$x_2$：空间想象能力，$x_3$：数学能力进行测验，已获得 $x_1, x_2, x_3$ 的测验分数。已知这些能力受两个智力官能支配，将其识别为 $f_1$ 与 $f_2$，且 $f_1, f_2$ 的线性函数对 $x_1, x_2, x_3$ 有贡献。这些线性函数中的系数（称为因子载荷）未知。令 $Lambda = (lambda_(i j))$ 为因子载荷矩阵，则有模型

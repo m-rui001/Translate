@@ -303,9 +303,9 @@ let val_binop o v0 v1 =
 #codeblock[
 ```text
 (a) Static analysis of expressions
-[[c]]^\# = lambda M^\#. ...
-[[x]]^\# = lambda M^\#. M^\#(x)
-[[e0 (+) e1]]^\# = lambda M^\#. [[e0]]^\#(M^\#) (+) [[e1]]^\#(M^\#)
+[[c]]^♯ = lambda M^♯. ...
+[[x]]^♯ = lambda M^♯. M^♯(x)
+[[e0 (+) e1]]^♯ = lambda M^♯. [[e0]]^♯(M^♯) (+) [[e1]]^♯(M^♯)
 ```
 #v(0.25em)
 ```ocaml
@@ -352,14 +352,14 @@ let cneg (o, x, n) = (* negate comparison *)
 #codeblock[
 ```text
 (a) Abstract semantics of commands
-[[skip]]^\#(M^\#) = M^\#
-[[c0; c1]]^\#(M^\#) = [[c1]]^\#([[c0]]^\#(M^\#))
-[[x := e]]^\#(M^\#) = M^\#[x |-> [[e]]^\#(M^\#)]
-[[x := input]]^\#(M^\#) = M^\#[x |-> top]
-[[if b then c0 else c1]]^\#(M^\#) =
-    [[c0]]^\#(F_b^\#(M^\#)) join^\# [[c1]]^\#(F_{not b}^\#(M^\#))
-[[while b do c]]^\#(M^\#) =
-    F_{not b}^\#(lfp([[c]]^\# o F_b^\#, M^\#))
+[[skip]]^♯(M^♯) = M^♯
+[[c0; c1]]^♯(M^♯) = [[c1]]^♯([[c0]]^♯(M^♯))
+[[x := e]]^♯(M^♯) = M^♯[x |-> [[e]]^♯(M^♯)]
+[[x := input]]^♯(M^♯) = M^♯[x |-> top]
+[[if b then c0 else c1]]^♯(M^♯) =
+    [[c0]]^♯(F_b^♯(M^♯)) join^♯ [[c1]]^♯(F_(not b)^♯(M^♯))
+[[while b do c]]^♯(M^♯) =
+    F_(not b)^♯(lfp([[c]]^♯ o F_b^♯, M^♯))
 ```
 #v(0.25em)
 ```ocaml

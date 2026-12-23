@@ -750,8 +750,8 @@ $
 
 - _第 1 步_：发送方首先执行：
   $
-$ "k" arrow.l.double^R upright("Kprf") $
-  "for" i = 1, dots.h, n: quad k_i  arrow.l  F(k, i), quad c_i arrow.l.double^R E_s(k_i, m_i) quad ("加密所有消息") \
+  "k" arrow.l.double^R upright("Kprf") \
+  "for" i = 1, dots.h, n: quad k_i arrow.l F(k, i), quad c_i arrow.l.double^R E_s(k_i, m_i) quad ("加密所有消息") \
   "将" C := (c_1, dots.h, c_n) "发送给接收方" quad ("把所有密文发送给接收方")
 $
 
@@ -770,8 +770,6 @@ $
 在本节结束之际，我们指出：对于不诚实参与方， oblivious transfer 的安全性存在一些固有的局限。再次考虑我们的报纸例子。假设一份不诚实的报纸想知道 Bob 是否在阅读其财经版块的文章。报纸可以将其输入到 OT 协议中的文章 $m_1, dots.h, m_n$ 设为：财经版块中的所有文章都是空白的，而其他版块的文章则是正常的报纸文章。于是，当 Bob 想阅读财经版块的一篇文章时，他会与报纸执行一次 OT，最终得到一篇空白文章——尽管他已为此文章向报纸付了费。Bob 无疑会抱怨 oblivious transfer 失败了，此时报纸便得知 Bob 请求了财经版块的一篇文章。这就破坏了 OT 的隐私性。当然，Bob 可以通过不抱怨来保护自己的隐私，但这在现实中很难做到。
 
 == 注记
-
-文献引用待补充。
 
 == 习题
 
@@ -827,7 +825,7 @@ $
 
 - 给定秘密密钥 $"sk" = alpha in ZZ_q$ 和密文 $(v, e) in G^2$：
   $
-$ D("sk", (v, e)) := e / v^alpha $
+  D("sk", (v, e)) := e / v^alpha
 $
 
 (a) 证明：假设 $G$ 中 DDH 假设成立，则 $E_"MEG"$ 是语义安全的。特别地，你应当证明：任何敌手 $cal A$ 攻破 $E_"MEG"$ 语义安全的优势以 $2epsilon$ 为界，其中 $epsilon$ 是敌手 $cal B$（$cal A$ 的一个初等包装）在 DDH 攻击游戏中的优势。
@@ -845,10 +843,10 @@ _11.6（对乘法 ElGamal 的攻击）._ 设 $p$ 与 $q$ 是大素数，且 $q$ 
 _11.7（扩展消息空间）._ 假设我们有一个消息空间为 $M$ 的公钥加密方案 $E = (G, E, D)$。我们希望由此构造一个消息空间为 $M^2$ 的加密方案。为此，考虑如下加密方案 $E^2 = (G^2, E^2, D^2)$，其中：
 
 $
-$ G^2() &:= { ("pk"_0, "sk"_0) arrow.l.double^R G(), quad ("pk"_1, "sk"_1) arrow.l.double^R G(),  $
+G^2() &:= { ("pk"_0, "sk"_0) arrow.l.double^R G(), quad ("pk"_1, "sk"_1) arrow.l.double^R G(), \
 &quad "输出" "pk" := (("pk")_0, ("pk")_1) "和" "sk" := (("sk")_0, ("sk")_1) } \
-$ E^2("pk", (m_0, m_1)) &:= (E("pk"_0, m_0), E("pk"_1, m_1))  $
-$ D^2("sk", (c_0, c_1)) &:= (D("sk"_0, c_0), D("sk"_1, c_1)) $
+E^2("pk", (m_0, m_1)) &:= (E("pk"_0, m_0), E("pk"_1, m_1)) \
+D^2("sk", (c_0, c_1)) &:= (D("sk"_0, c_0), D("sk"_1, c_1))
 $
 
 证明：假设 $E$ 本身是语义安全的，则 $E^2$ 是语义安全的。
@@ -859,21 +857,18 @@ _11.8（用乘法 ElGamal 加密多条消息）._ 再次考虑习题 11.5 中的
 
 - 密钥生成算法运作如下：
   $
-$ G() := { alpha_i arrow.l.double^R ZZ_q, quad u_i  arrow.l  g^(alpha_i) quad (i = 1, dots, n)  $
- $ "pk"  arrow.l  (u_1, dots, u_n), quad "sk"  arrow.l  (alpha_1, dots, alpha_n)  $
- "输出" ("pk", "sk") }
+  G() := { alpha_i arrow.l.double^R ZZ_q, quad u_i arrow.l g^(alpha_i) quad (i = 1, dots, n), \
+  "pk" arrow.l (u_1, dots, u_n), quad "sk" arrow.l (alpha_1, dots, alpha_n) "输出" ("pk", "sk") }
 $
 
 - 给定公钥 $"pk" = (u_1, dots.h, u_n) in G^n$ 和消息 $m = (m_1, dots.h, m_n) in G^n$：
   $
-$ E("pk", m) := { beta arrow.l.double^R ZZ_q, quad v  arrow.l  g^beta  $
- $ e_i  arrow.l  u_i^beta dot m_i quad (i = 1, dots, n)  $
- "输出" (v, e_1, dots.h, e_n) }
+  E("pk", m) := { beta arrow.l.double^R ZZ_q, quad v arrow.l g^beta, quad e_i arrow.l u_i^beta dot m_i quad (i = 1, dots, n), quad "输出" (v, e_1, dots.h, e_n) }
 $
 
 - 给定秘密密钥 $"sk" = (alpha_1, dots.h, alpha_n) in ZZ_q^n$ 和密文 $c = (v, e_1, dots.h, e_n) in G^(n+1)$：
   $
-$ D("sk", c) := (e_1 / v^(alpha_1), dots, e_n / v^(alpha_n)) $
+  D("sk", c) := (e_1 / v^(alpha_1), dots, e_n / v^(alpha_n))
 $
 
 (a) 证明：假设 $G$ 中 DDH 假设成立，则 $E_"MMEG"$ 是语义安全的。特别地，你应当证明：任何敌手 $cal A$ 攻破 $E_"MMEG"$ 语义安全的优势以 $2(epsilon + 1/q)$ 为界，其中 $epsilon$ 是敌手 $cal B$（$cal A$ 的一个初等包装）在 DDH 攻击游戏中的优势。

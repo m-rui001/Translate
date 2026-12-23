@@ -296,7 +296,7 @@ $B tilde.eq (e, pi)_F$，
 其中 $e in R^times$ 在 $k^times/k^(times 2)$ 中代表非平凡类。]
 
 若 $op("char") F = op("char") k = 2$，则 $B$ 是除代数，当且仅当
-$ B tilde.eq ((t, pi))_F $，其中 $t in R$ 在 $k/w p(k)$ 中非平凡。
+$ B tilde.eq ((t, pi))_F ，$其中 $t in R$ 在 $k/w p(k)$ 中非平凡。
 
 在定理 13.3.11 中，我们将用 $F$ 的非分歧二次扩张来重新表述这一推论。
 
@@ -327,13 +327,13 @@ $ a x^2 + b y^2 = 1 $
 #lem("12.4.3")[设 $a,b in F^times$。则下列陈述成立：
 
 (a) 对所有 $c,d in F^times$，有
-$ (a c^2, b d^2)_F = (a,b)_F $。
+$ (a c^2, b d^2)_F = (a,b)_F 。$
 
 (b) 有
-$ (b,a)_F = (a,b)_F $。
+$ (b,a)_F = (a,b)_F 。$
 
 (c) 有
-$ (a,b)_F = (a,-a b)_F = (b,-a b)_F $。
+$ (a,b)_F = (a,-a b)_F = (b,-a b)_F 。$
 
 (d) 有
 $ (1,a)_F = (a,-a)_F = 1$。
@@ -341,12 +341,12 @@ $ (1,a)_F = (a,-a)_F = 1$。
 (e) 若 $a ne 1$，则 $(a,1-a)_F=1$。
 
 (f) 若 $sigma in Aut(F)$，则
-$ (a,b)_F = (sigma(a), sigma(b))_F $。]
+$ (a,b)_F = (sigma(a), sigma(b))_F 。$]
 
 *证明.* (a)–(c) 由习题 2.4 得出。对于 (d)，希尔伯特方程
 $ x^2 + a y^2 = 1 $
 有显然的解 $(x,y)=(1,0)$。而 $chevron.l a, -a chevron.r$ 是迷向的（取 $(x,y)=(1,1)$），所以它是一个双曲平面，并且如主定理 5.4.4 的证明中那样表示 $1$；或者，我们可以利用习题 2.4 论证
-$ (a,-a)_F = (a,a^2)_F = (a,1)_F = (1,a)_F = 1 $。
+$ (a,-a)_F = (a,a^2)_F = (a,1)_F = (1,a)_F = 1 。$
 对于 (e)，由希尔伯特判别法，$(a,1-a)_F=1$，因为二次方程
 $ a x^2 + (1-a)y^2 = 1 $
 有解 $(x,y)=(1,1)$。最后，对于 (f)：希尔伯特方程
@@ -356,7 +356,7 @@ $ sigma(a)x^2 + sigma(b)y^2 = 1 $
 有这样的解。□
 
 *注 12.4.4.* 仔细观察引理 12.4.3 中的性质并试图将其公理化，对希尔伯特符号这类符号的研究自然会导向 $K_2(F)$ 的定义。代数 $K$-理论（$K$ 源自德语 “Klasse”，沿用格罗滕迪克的用法）有各种不同的表述，它试图以普适的方式理解从环到阿贝尔群的某些类型的函子，这些函子编码在群 $K_n(R)$ 中，其中 $n in ZZ_(ge 0)$，而 $R$ 是交换环；例如参见 Karoubi [Kar2010]。对于域 $F$，我们有 $K_0(F)=ZZ$ 且 $K_1(F)=F^times$。根据 Matsumoto [Mat69] 的定理（也见 Milnor [Milno71]），群 $K_2(F)$ 是 $F$ 上符号的普适定义域：
-$ K_2(F) := (F^times tensor_Z F^times) / chevron.l a tensor (1-a) : a ne 0,1 chevron.r $。
+$ K_2(F) := (F^times tensor_Z F^times) / chevron.l a tensor (1-a) : a ne 0,1 chevron.r 。$
 （在 $ZZ$ 上的张量积把 $F^times$ 视为阿贝尔群，因而视为一个 $ZZ$-模。）
 
 映射 $a tensor b mapsto (a,b)_F$ 延拓为映射 $K_2(F) arrow.r { -1,1 }$，即一个 Steinberg 符号，也就是从 $K_2(F)$ 到乘法阿贝尔群的同态。更高阶的 $K$-群与交换环更深层的算术有关。关于入门介绍，参见 Weibel [Weib2013] 以及 Curtis–Reiner [CR87, Chapter 5]。
@@ -369,7 +369,7 @@ cases(
 )$]
 
 #lem("12.4.6")[希尔伯特符号定义了一个非退化的对称双重乘法配对
-$ (,)_F : F^times/F^(times 2) times F^times/F^(times 2) arrow.r { -1,1 } $。]
+$ (,)_F : F^times/F^(times 2) times F^times/F^(times 2) arrow.r { -1,1 } 。$]
 
 所谓双重乘法性，是指
 #eqn("12.4.7")[$(a,b c)_F = (a,b)_F (a,c)_F quad "且" quad (a b,c)_F = (a,c)_F (b,c)_F$]
@@ -380,7 +380,7 @@ $ (,)_F : F^times/F^(times 2) times F^times/F^(times 2) arrow.r { -1,1 } $。]
 *证明（$op("char") k ne 2$）.* 这个引理可以从下面式 (12.4.9) 的直接计算中读出；该式记录了定理 12.3.4 的证明过程中所作的计算。□
 
 *12.4.8.* 由于希尔伯特符号在平方意义下是良定义的，符号 $(a,b)_F$ 由 $a,b in {1,e,pi,e pi}$ 时的取值确定，其中 $e$ 是 $k^times$ 中的非平方元。令
-$ s = (-1)^((\#k-1)/2) $，于是当且仅当 $-1$ 是 $k$ 中的平方时，$s=1$，否则 $s=-1$。那么：
+$ s = (-1)^((\#k-1)/2) ，$于是当且仅当 $-1$ 是 $k$ 中的平方时，$s=1$，否则 $s=-1$。那么：
 #eqn("12.4.9")[
 table(
   columns: 5,

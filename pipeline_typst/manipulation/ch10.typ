@@ -91,15 +91,13 @@ Transporter nets [153]。
 #todo-note[https:\/\/proceedings.mlr.press/v205/seita23a/seita23a.pdf 和 Held
 的其他工作应该能让我入门。]
 
-== 10.6 任务层状态
-
-== 10.7 其他感知任务/表示
+== 10.6 其他感知任务/表示
 
 上面的覆盖必然不完整，而且这个领域发展很快。这里快速提几个其他非常相关的想法。
 
 更多内容即将推出……
 
-== 10.8 习题
+== 10.7 习题
 
 #exercise-box(title: "Deep Object Net 与对比损失")[
 
@@ -107,7 +105,5 @@ Transporter nets [153]。
 Nets）。稠密物体网络能够快速学习一致的像素级表示，用于视觉理解与操作。它们之所以强大，是因为预测的表示既适用于刚性物体，也适用于非刚性物体；它们还能泛化到同一类别的新物体，并可用自监督学习训练。本问题中你将在
 #link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/deep_perception/exercises/contrastive.ipynb")[Colab：本笔记本]
 中先实现训练稠密物体网络所用的损失函数，然后使用训练好的网络预测图像之间的对应。
-
-（原书题目后半部分待补。）
 
 ]

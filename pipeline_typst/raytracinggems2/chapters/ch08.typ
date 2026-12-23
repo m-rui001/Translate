@@ -33,7 +33,7 @@
        float eta = n1/n2; /* relative index of refraction */
        float c1 = -VecDot(I, N); /* cos(theta1) */
        float w = eta*c1;
-       float c2m = (w-eta)*(w+eta); /* cos^2(theta2) - 1 */
+       $"float" "c2m" = (w-"eta")*(w+"eta"); /* cos^2("theta2") - 1 */$
        if (c2m < -1.0f)
           return false; /* total internal reflection */
        T = eta*I + (w-sqrt(1.0f+c2m))*N;

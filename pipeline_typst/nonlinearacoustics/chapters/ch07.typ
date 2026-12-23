@@ -206,7 +206,11 @@ Starritt 等（1989, 1991）表明，当传播波发生非线性畸变时，声�
 
 #eqn("7.32a")[$ F_(2 x) = F_(2 x a) + F_(2 x b) $]
 
-#eqn("7.32b")[$ F_(2 x a) = alpha rho_0 u_(a 0)^2 e^(-2 alpha x), quad F_(2 x b) = 1/2 F_(2 x a) k/alpha (f_1(n) + f_2(n)), quad f_1(n) = C + S - e^(-2 n), quad f_2(n) = e^(-2 n) - 3 C + S, quad C = e^(-n) cos n, quad S = e^(-n) sin n, quad n = kappa z $]
+#eqn("7.32b")[$
+  F_(2 x a) &= alpha rho_0 u_(a 0)^2 e^(-2 alpha x), quad F_(2 x b) = 1/2 F_(2 x a) k/alpha (f_1(n) + f_2(n)), \
+  f_1(n) &= C + S - e^(-2 n), quad f_2(n) = e^(-2 n) - 3 C + S, \
+  C &= e^(-n) cos n, quad S = e^(-n) sin n, quad n = kappa z
+$]
 
 力密度场 $F_(2 x a)$ 与无界平面行波相同（式（7.19）），与 $z$ 无关，且在 $2 alpha x$ 较小时与 $x$ 关系不大。相反，$F_(2 x b)$ 强烈依赖 $z$（图 7.3），集中在 $z = 0$ 附近区域，$n$ 大于约 5 时可忽略。当 $k >> alpha$（通常如此）时，$F_(2 x b)$ 中 $f_2(n)$ 可略去；因 $f_1(n)$ 最大值为 0.46，$F_(2 x b)$ 最大值与 $F_(2 x a)$ 之比为 $0.23 k/alpha$。对 20 °C 水、1 MHz，$k/alpha = 1.66 times 10^5$，可见边界层内 $F_(2 x)$ 几乎完全来自 $F_(2 x b)$。
 

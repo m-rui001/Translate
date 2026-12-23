@@ -14,7 +14,7 @@
 
 波–粒相互作用既可以作为辐射带粒子的源，也可以作为汇。例如，较低能量电子的加速可以视为较高能量电子的源。通过波–粒相互作用的损失是由于把粒子的投掷角降低到足够小，使其沉降到大气中。
 
-在第 5 章中我们已经讨论了波与粒子在 Landau 共振和回旋共振 $omega - k_parallel v_parallel = n omega_(c alpha)\/gamma$ 中的增长和衰减。Landau 共振（$n = 0$）根据共振速度 $v_(parallel,"res") = omega\/k_parallel$ 附近粒子分布函数的形状，增加或减少粒子的平行能量，导致相空间密度的能量和投掷角扩散。在 Landau 共振中垂直动量不变，因此第一绝热不变量 $mu = p_perp^2\/(2 m B)$ 守恒，但第二不变量 $J = integral p_parallel "d"s$ 不守恒。
+在第 5 章中我们已经讨论了波与粒子在 Landau 共振和回旋共振 $omega - k_parallel v_parallel = n omega_(c alpha)\/gamma$ 中的增长和衰减。Landau 共振（$n = 0$）根据共振速度 $v_(parallel,"res") = omega\/k_parallel$ 附近粒子分布函数的形状，增加或减少粒子的平行能量，导致相空间密度的能量和投掷角扩散。在 Landau 共振中垂直动量不变，因此第一绝热不变量 $mu = p_perp^2\/(2 m B)$ 守恒，但第二不变量 $J = integral p_parallel dif s$ 不守恒。
 
 回旋共振（$n != 0$）破坏 $mu$ 的不变性，从而也破坏 $J$ 和 $Phi$ 的不变性，并再次导致投掷角和能量扩散。由于回旋共振发生在比方位漂移小得多的时空尺度上，它对粒子 $Phi$（或 $L^*$）的影响实际上可以忽略，因此在投掷角扩散计算中不需要考虑。
 
@@ -107,7 +107,7 @@ $D_(bold(v) bold(v))$ 的 SI 单位是 $"m"^2 "s"^(-3)$，因为扩散发生在�
 现在 Vlasov 方程为
 #eqn("6.10")[$ (partial f_0)/(partial t) + (partial f_1)/(partial t) + bold(v) dot (partial f_1)/(partial bold(r)) - e/m bold(E) dot (partial f_0)/(partial bold(v)) - e/m bold(E) dot (partial f_1)/(partial bold(v)) = 0 , $]
 其中电荷密度涨落通过麦克斯韦方程与涨落电场相联系：
-#eqn("6.11")[$ nabla dot bold(E) = -e/epsilon_0 integral f_1 "d"^3 bold(v) . $]
+#eqn("6.11")[$ nabla dot bold(E) = -e/epsilon_0 integral f_1 dif^3 bold(v) . $]
 假设 $f_1$ 和 $bold(E)$ 中的涨落是近乎正弦的波，则对 $f_1$、$bold(E)$ 线性函数的涨落周期平均为零。（6.10）的平均（记为 $chevron.l dots.c chevron.r$）为
 #eqn("6.12")[$ (partial f_0)/(partial t) = e/m chevron.l bold(E) dot (partial f_1)/(partial bold(v)) chevron.r . $]
 这个方程描述 $f_0$ 的时间演化。
@@ -121,13 +121,13 @@ $D_(bold(v) bold(v))$ 的 SI 单位是 $"m"^2 "s"^(-3)$，因为扩散发生在�
 从这里开始，我们按推导 Landau 解的同样方式进行。为简单起见，假设复拉普拉斯变换时间域中只有一个极点，对应于复频率 $omega_0$，我们得到分布函数在波数空间中的涨落部分：
 #eqn("6.15")[$ f_1 (bold(k), bold(v), t) = (i e bold(E)(bold(k), t))/(m (omega_0 - bold(k) dot bold(v))) dot (partial f_0)/(partial bold(v)) , $]
 其中
-#eqn("6.16")[$ bold(E)(bold(k), t) = (i e bold(k) exp(-i omega_0 t))/(epsilon_0 k^2 (partial K(bold(k), omega)\/partial omega)|_(omega_0)) integral (f_1 (bold(k), bold(v), 0))/(omega_0 - bold(k) dot bold(v)) "d"^3 bold(v) . $]
+#eqn("6.16")[$ bold(E)(bold(k), t) = (i e bold(k) exp(-i omega_0 t))/(epsilon_0 k^2 (partial K(bold(k), omega)\/partial omega)|_(omega_0)) integral (f_1 (bold(k), bold(v), 0))/(omega_0 - bold(k) dot bold(v)) dif^3 bold(v) . $]
 在这个表达式中，$K(bold(k), omega)$ 是 Vlasov 理论的介电函数（4.4）。
 
 最后，把（6.15）和（6.16）代入（6.12）并作反傅里叶变换回到 $bold(r)$ 空间，发现 $f_0$ 的时间演化由扩散方程给出：
 #eqn("6.17")[$ (partial f_0)/(partial t) = partial/(partial v_i) (D_(i j) (partial f_0)/(partial v_j)) , $]
 其中下标 ${i, j}$ 指速度矢量的笛卡尔分量和扩散张量 $D$ 的元素。这里假设对重复指标求和。张量元素 $D_(i j)$ 是扩散系数：
-#eqn("6.18")[$ D_(i j) = lim_(V -> infinity) (i e^2)/(m^2 V) integral (chevron.l E_i (-bold(k), t) E_j (bold(k), t) chevron.r)/(omega_0 - bold(k) dot bold(v)) "d"^3 bold(k) , $]
+#eqn("6.18")[$ D_(i j) = lim_(V -> infinity) (i e^2)/(m^2 V) integral (chevron.l E_i (-bold(k), t) E_j (bold(k), t) chevron.r)/(omega_0 - bold(k) dot bold(v)) dif^3 bold(k) , $]
 其中 $chevron.l E_i (-bold(k), t) E_j (bold(k), t) chevron.r \/ V$ 是静电场的谱能量密度，$V$ 表示等离子体体积。
 
 注意（6.18）中的电场分量是在经过傅里叶变换的位形空间中给出的。下面我们经常把相空间密度表示在笛卡尔速度坐标之外的其他坐标中，例如 $f(bold(p), alpha)$ 或 $f(mu, K, L^*)$。实践中，扩散系数必须从 $bold(r)$ 空间中观测或建模的电场振幅和偏振计算，然后把扩散方程变换到适当的坐标系中。
@@ -141,7 +141,7 @@ $D_(bold(v) bold(v))$ 的 SI 单位是 $"m"^2 "s"^(-3)$，因为扩散发生在�
 Kennel 和 Engelmann（1966）把电磁波引起的 $f_0$ 扩散方程推导为
 #eqn("6.19")[$ (partial f_0)/(partial t) = partial/(partial bold(v)) dot (bold(D) dot (partial f_0)/(partial bold(v))) , $]
 其中扩散张量 $bold(D)$ 定义为
-#eqn("6.20")[$ bold(D) = lim_(V -> infinity) 1/((2 pi)^3 V) sum_(n = -infinity)^infinity q^2/m^2 integral "d"^3 bold(k) i/(omega_bold(k) - k_parallel v_parallel - n omega_c) (bold(a)_(n, bold(k)))^* (bold(a)_(n, bold(k))) . $]
+#eqn("6.20")[$ bold(D) = lim_(V -> infinity) 1/((2 pi)^3 V) sum_(n = -infinity)^infinity q^2/m^2 integral dif^3 bold(k) i/(omega_bold(k) - k_parallel v_parallel - n omega_c) (bold(a)_(n, bold(k)))^* (bold(a)_(n, bold(k))) . $]
 这里 $V$ 是等离子体体积，求和遍及所有谐波数，矢量 $bold(a)_(n, bold(k))$ 包含波电场振幅和偏振的信息，星号表示复共轭，$omega_bold(k)$ 是对应于波矢 $bold(k)$ 的复频率，$parallel$ 指背景磁场方向。显然，准确经验确定振幅和偏振对于成功数值计算扩散张量分量至关重要。
 
 Kennel 和 Engelmann（1966）进一步证明，扩散使等离子体对所有波模达到边际稳定状态。在证明中没有对小增长率作假设。因此结论既适用于非共振绝热扩散（例如磁层磁场的大尺度涨落），也适用于频率虚部 $omega_(k i) -> 0$ 极限下的共振扩散。
@@ -323,7 +323,7 @@ $ bold(E)(r, phi, t) = bold(E)_0 (r, phi) + sum_(m=0)^infinity delta E_(r m) sin
 
 #fig("6.3", "figures/fig6_3.png", [电子与 $m = 2$ 环向（左）和极向（右）模波电场的漂移共振示意。正午在右侧], width: 86%)
 
-让我们首先考虑电子与环向模的相互作用（图 6.3，左）。从黄昏扇区中电子速度径向分量 $v_r$ 向内达到最大值的点开始。这里电子遇到向外的电场 $delta E_r$。因此 $"d"W\/"d"t = q delta E_r v_r > 0$，电子被加速。半个漂移周期后，电子位于黎明扇区，那里它有最大的向外速度分量并遇到向内的电场，再次被加速。在这种情况下黎明和黄昏扇区是最大能量增益区域。电子实际上在绕地球的整个轨道上都获得能量，除了在正午和午夜 $v_r = 0$。磁场的不对称压缩是该过程的重要因素。畸变增加会增大黎明和黄昏扇区的 $v_r$，从而增加能量增益。
+让我们首先考虑电子与环向模的相互作用（图 6.3，左）。从黄昏扇区中电子速度径向分量 $v_r$ 向内达到最大值的点开始。这里电子遇到向外的电场 $delta E_r$。因此 $dif W\/dif t = q delta E_r v_r > 0$，电子被加速。半个漂移周期后，电子位于黎明扇区，那里它有最大的向外速度分量并遇到向内的电场，再次被加速。在这种情况下黎明和黄昏扇区是最大能量增益区域。电子实际上在绕地球的整个轨道上都获得能量，除了在正午和午夜 $v_r = 0$。磁场的不对称压缩是该过程的重要因素。畸变增加会增大黎明和黄昏扇区的 $v_r$，从而增加能量增益。
 
 有效的漂移加速也可以来自与极向模 $delta E_phi$ 的共振，其中电场扰动 $delta E_phi$ 在方位方向（图 6.3，右）。夜侧电子遇到与速度方向相反的电场而被加速。另一方面，如果电子与波处于漂移共振，它在昼侧遇到的电场沿漂移运动方向，从而损失能量。然而在压缩偶极位形中，昼侧的 $|delta E_phi v_phi|$ 小于夜侧。因此电子在绕地球的漂移周期内获得净能量。加入静态对流电场 $E_0$ 会削弱这个特定电子由极向模产生的净加速，因为当电子在夜侧和夜侧–昼侧运动时，$E_0$ 与 $delta E_phi$ 方向相同。
 
@@ -368,13 +368,13 @@ $ bold(E)(r, phi, t) = bold(E)_0 (r, phi) + sum_(m=0)^infinity delta E_(r m) sin
 
 实际计算中，（6.47）方便地变换为关于平行（$p_parallel$）和垂直（$p_perp$）于 $bold(B)_0$ 的动量以及电子垂直速度 $bold(v)_perp$ 与波磁场垂直分量 $bold(B)_(w perp)$ 之间相位角 $eta$ 的耦合微分方程。经过回旋平均、忽略二阶项并假设平行传播（$bold(k) = k_parallel$）波后，相对论方程为（Albert and Bortnik 2009）：
 #eqn("6.48")[$ (dif p_parallel)/(dif t) &= e B_w/(gamma m_e) [p_perp sin eta - (p_perp^2)/(2 gamma m_e B_0) (partial B_0)/(partial s)] \ (dif p_perp)/(dif t) &= -e B_w/(gamma m_e) [(p_parallel - (gamma m_e omega)/k_parallel) sin eta + (p_perp p_parallel)/(2 gamma m_e B_0) (partial B_0)/(partial s)] \ (dif eta)/(dif t) &= (k_parallel p_parallel)/(gamma m_e) - omega + (n omega_(c e))/gamma - e B_w/(gamma m_e) ((p_parallel - (gamma m_e omega)/k_parallel) cos eta)/p_perp . $]
-这里 $s$ 是沿磁场的坐标，梯度 $(partial B_0\/partial s)$ 表示镜力，$omega_(c e)$ 是背景场 $B_0$ 中的电子回旋频率，$n$ 是谐波数。沿磁场的速度由 $"d"s\/"d"t = p_parallel\/(gamma m_e)$ 给出（对应的非相对论方程见 Dysthe 1971；Bell 1984）。该表述适用于哨声模波（$n >= 1$）（例如 Bortnik et al. 2008a）和 EMIC 波；在后一种情况下只需考虑一阶共振（$n = -1$）（例如 Albert and Bortnik 2009）。
+这里 $s$ 是沿磁场的坐标，梯度 $(partial B_0\/partial s)$ 表示镜力，$omega_(c e)$ 是背景场 $B_0$ 中的电子回旋频率，$n$ 是谐波数。沿磁场的速度由 $dif s\/dif t = p_parallel\/(gamma m_e)$ 给出（对应的非相对论方程见 Dysthe 1971；Bell 1984）。该表述适用于哨声模波（$n >= 1$）（例如 Bortnik et al. 2008a）和 EMIC 波；在后一种情况下只需考虑一阶共振（$n = -1$）（例如 Albert and Bortnik 2009）。
 
 由于电子回旋频率高于波频率（对于 EMIC 波则高得多），与小振幅波相互作用几个回旋周期后，相对于 $sin eta$ 和 $cos eta$ 的项平均为零，$dif eta\/dif t$ 可近似为
 #eqn("6.49")[$ (dif eta)/(dif t) = (k_parallel p_parallel)/(gamma m_e) - omega + (n omega_(c e))/gamma . $]
 在共振相互作用中，$eta$ 在短时间 $Delta t$ 内实际上恒定，（6.49）简化为熟悉的共振条件。只要 $Delta v_parallel$ 相对于绝热运动保持很小，相互作用可以用共振椭圆描述（第 5.1.3 节）。
 
-然而，如果 $B_w$ 增长得足够大，非线性项（$prop sin eta$）就不再可忽略，散射可能大不相同。为理解大幅波场情况下的非线性共振相互作用，取（6.48）最后一个方程的二阶时间导数并代入第一个方程中的 $"d"v_parallel\/"d"t$。这给出非线性驱动振子的方程（这里为简单起见假设非相对论运动 $gamma = 1$）：
+然而，如果 $B_w$ 增长得足够大，非线性项（$prop sin eta$）就不再可忽略，散射可能大不相同。为理解大幅波场情况下的非线性共振相互作用，取（6.48）最后一个方程的二阶时间导数并代入第一个方程中的 $dif v_parallel\/dif t$。这给出非线性驱动振子的方程（这里为简单起见假设非相对论运动 $gamma = 1$）：
 #eqn("6.50")[$ (dif^2 eta)/(dif t^2) + k (e B_w)/m_e v_perp sin eta = (3/2 + (omega_(c e) - omega)/(2 omega_(c e)) tan^2 alpha) v_parallel (partial omega_(c e))/(partial s) , $]
 其中较小量级的项已忽略（Bortnik et al. 2016）。
 

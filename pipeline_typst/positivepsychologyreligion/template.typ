@@ -289,8 +289,9 @@
     #set par(first-line-indent: 0pt, justify: false)
     #align(center)[#text(size: 19pt, weight: "bold", fill: c-main-d, font: ("Noto Sans SC", "Times New Roman"))[目　录]]
     #v(0.85em)
-    #show outline.entry: set text(size: 9.6pt)
-    #show outline.entry.where(level: 1): set text(size: 10.2pt, weight: "bold")
+    #show outline.entry: set block(above: 0.42em, below: 0.42em)
+    #show outline.entry: set text(size: 9.4pt)
+    #show outline.entry.where(level: 1): set text(size: 10.0pt, weight: "bold")
     #outline(title: none, depth: 2, indent: auto)
   ]
 }

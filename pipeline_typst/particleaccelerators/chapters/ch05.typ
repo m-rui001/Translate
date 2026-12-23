@@ -83,8 +83,10 @@ $)
 它们与电子感应加速器中的旋转周期相当，$nu_R approx nu_y approx 0.5$。以$R = 1$ m 为例，然后是$upright(T)_(upright("rev")) = 2 pi R / c = 21$ ns。另一方面，假设循环频率为 60 Hz，这意味着磁场和动量斜坡有几毫秒。这验证了绝热性假设，横向运动方程中与$arrow(B)$和$arrow(p)$相关的时变校正项可以忽略不计。在这个假设中，运动微分方程（参见“贝塔振荡运动”部分，式（8.10））需要求解简谐振动（参见“贝塔振荡运动”部分，式（8.21））
 
 #eqn("5.6", $
-{u ( s ) approx sqrt(beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi) thin cos (nu_(upright("u")) s / R + phi.alt)\
-u' ( s ) approx - sqrt(frac(epsilon_(upright("u")) / pi, beta_(upright("u")) ( s ))) thin sin (nu_(upright("u")) s / R + phi.alt) + alpha_(upright("u")) ( s ) thin cos (nu_(upright("u")) s / R + phi.alt)
+cases(delim: "{",
+  u ( s ) & approx sqrt(beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi) thin cos (nu_(upright("u")) s / R + phi.alt),
+  u' ( s ) & approx - sqrt(frac(epsilon_(upright("u")) / pi, beta_(upright("u")) ( s ))) thin sin (nu_(upright("u")) s / R + phi.alt) + alpha_(upright("u")) ( s ) thin cos (nu_(upright("u")) s / R + phi.alt)
+)
 $)
 
 ，其中 u(s) 代表 $x ( s ) = delta R ( s )$（到移动坐标系中参考半径 R 的距离），或代表 y(s)，以及“贝塔振荡运动”部分中定义的其他符号。

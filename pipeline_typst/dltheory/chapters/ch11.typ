@@ -72,16 +72,16 @@ $ hat(H)_(i_1 i_2 \; delta_1 delta_2)^(\( ell \)) equiv sum_(ell_1 = 1)^ell sum_
 
 相反，第二个括号中的对象是新的。#footnote[这个对象最早未命名地出现在 \[66\] 和 \[67\] 中，时间大致相同。这里我们将计算其递归，确定其随深度的标度，并通过强调它与表征学习的联系来强调其物理重要性。] 我们称这个对象为随机#strong[第 $ell$ 层神经正切核微分]（dNTK），记作
 
-$ accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) equiv sum_(ell_1 \, ell_2 = 1)^ell thin thin sum_(mu_1 \, nu_1 \,\
+$ accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) equiv sum_(ell_1 \, ell_2 = 1)^ell thin thin sum_(mu_1 \, nu_1 \,\
 mu_2 \, nu_2) lambda_(mu_1 nu_1)^(\( ell_1 \)) lambda_(mu_2 nu_2)^(\( ell_2 \)) frac(d^2 #h(-0.17em) z_(i_0 \; delta_0)^(\( ell \)), d theta_(mu_1)^(\( ell_1 \)) d theta_(mu_2)^(\( ell_2 \))) frac(d z_(i_1 \; delta_1)^(\( ell \)), d theta_(nu_1)^(\( ell_1 \))) frac(d z_(i_2 \; delta_2)^(\( ell \)), d theta_(nu_2)^(\( ell_2 \))) thin . $<eq:dNTK-definition>
 
 这里，NTK 和 dNTK 上的帽子提醒我们这些对象是随机的，依赖初始化时模型参数的特定实现。此外，由定义注意 dNTK 在其第二和第三对配对指标 $\( i_1 \, delta_1 \) arrow.l.r \( i_2 \, delta_2 \)$ 上对称，而第一神经-样本指标 $\( i_0 \, delta_0 \)$ 与另两个区分。
 
 使用两个定义 @eq:ell-layer-ntk-def-with-layer-indices 和 @eq:dNTK-definition，我们的二阶展开 @eq:preactivation-change-second-order-in-model-parameter-II 可以更紧凑地写为
 
-$ macron(d) z_(i \; delta)^(\( ell \)) = - eta sum_(j \, tilde(alpha)) hat(H)_(i j \; delta tilde(alpha))^(\( ell \)) epsilon.alt_(j \; tilde(alpha))^(\( ell \)) + eta^2 / 2 sum_(j_1 \, j_2 \, tilde(alpha)_1 \, tilde(alpha)_2) accent(upright("d") H, ̂)_(i j_1 j_2 \; delta tilde(alpha)_1 tilde(alpha)_2)^(\( ell \)) epsilon.alt_(j_1 \; tilde(alpha)_1)^(\( ell \)) epsilon.alt_(j_2 \; tilde(alpha)_2)^(\( ell \)) + dots.h thin . $<eq:preactivation-updated-finite-width>
+$ macron(d) z_(i \; delta)^(\( ell \)) = - eta sum_(j \, tilde(alpha)) hat(H)_(i j \; delta tilde(alpha))^(\( ell \)) epsilon.alt_(j \; tilde(alpha))^(\( ell \)) + eta^2 / 2 sum_(j_1 \, j_2 \, tilde(alpha)_1 \, tilde(alpha)_2) accent(dif H, ̂)_(i j_1 j_2 \; delta tilde(alpha)_1 tilde(alpha)_2)^(\( ell \)) epsilon.alt_(j_1 \; tilde(alpha)_1)^(\( ell \)) epsilon.alt_(j_2 \; tilde(alpha)_2)^(\( ell \)) + dots.h thin . $<eq:preactivation-updated-finite-width>
 
-换句话说，我们又得到一个按误差因子的幂级数。为了最终理解预激活在 $1 \/ n$ 领头阶下梯度下降如何演化，我们实际上需要把这个展开扩展到 $eta^3$ 阶，这又需要我们引入若干额外张量。与其现在操心，我们把它推迟到 @ch:eot。不管那些额外高阶项，由 @eq:preactivation-updated-finite-width 我们已经看到，需要知道预激活（编码误差因子 $epsilon.alt_(j \; tilde(alpha))^(\( ell \))$）、NTK $hat(H)_(i j \; delta tilde(alpha))^(\( ell \))$ 和 dNTK $accent(upright("d") H, ̂)_(i j_1 j_2 \; delta tilde(alpha)_1 tilde(alpha)_2)^(\( ell \))$ 的联合统计。
+换句话说，我们又得到一个按误差因子的幂级数。为了最终理解预激活在 $1 \/ n$ 领头阶下梯度下降如何演化，我们实际上需要把这个展开扩展到 $eta^3$ 阶，这又需要我们引入若干额外张量。与其现在操心，我们把它推迟到 @ch:eot。不管那些额外高阶项，由 @eq:preactivation-updated-finite-width 我们已经看到，需要知道预激活（编码误差因子 $epsilon.alt_(j \; tilde(alpha))^(\( ell \))$）、NTK $hat(H)_(i j \; delta tilde(alpha))^(\( ell \))$ 和 dNTK $accent(dif H, ̂)_(i j_1 j_2 \; delta tilde(alpha)_1 tilde(alpha)_2)^(\( ell \))$ 的联合统计。
 
 最后，解释我们为 dNTK 选择名称和符号的理由：考虑一步梯度下降后第 $ell$ 层 NTK 的领头阶更新：
 
@@ -92,17 +92,17 @@ $ macron(d) H_(i_1 i_2 \; delta_1 delta_2)^(\( ell \)) equiv & H_(i_1 i_2 \; del
 mu_2 \, nu_2) lambda_(mu_1 nu_1)^(\( ell_1 \)) lambda_(mu_2 nu_2)^(\( ell_2 \)) frac(d^2 #h(-0.17em) z_(i_1 \; delta_1)^(\( ell \)), d theta_(mu_1)^(\( ell_1 \)) d theta_(mu_2)^(\( ell_2 \))) frac(d z_(i_2 \; delta_2)^(\( ell \)), d theta_(nu_2)^(\( ell_2 \))) frac(d z_(j \; tilde(alpha))^(\( ell \)), d theta_(nu_1)^(\( ell_1 \)))] epsilon.alt_(j \; tilde(alpha))^(\( ell \)) thin\
  & - eta sum_(j \, tilde(alpha)) [sum_(ell_1 \, ell_2 = 1)^ell thin thin sum_(mu_1 \, nu_1 \,\
 mu_2 \, nu_2) lambda_(mu_1 nu_1)^(\( ell_1 \)) lambda_(mu_2 nu_2)^(\( ell_2 \)) frac(d z_(i_1 \; delta_1)^(\( ell \)), d theta_(mu_2)^(\( ell_2 \))) frac(d^2 #h(-0.17em) z_(i_2 \; delta_2)^(\( ell \)), d theta_(mu_1)^(\( ell_1 \)) d theta_(nu_2)^(\( ell_2 \))) frac(d z_(j \; tilde(alpha))^(\( ell \)), d theta_(nu_1)^(\( ell_1 \)))] epsilon.alt_(j \; tilde(alpha))^(\( ell \)) + dots.h thin\
-= & - eta sum_(j \, tilde(alpha)) (accent(upright("d") H, ̂)_(i_1 i_2 j \; delta_1 delta_2 tilde(alpha))^(\( ell \)) + accent(upright("d") H, ̂)_(i_2 i_1 j \; delta_2 delta_1 tilde(alpha))^(\( ell \))) epsilon.alt_(j \; tilde(alpha))^(\( ell \)) + dots.h thin . $<eq:dNTK-naming>
+= & - eta sum_(j \, tilde(alpha)) (accent(dif H, ̂)_(i_1 i_2 j \; delta_1 delta_2 tilde(alpha))^(\( ell \)) + accent(dif H, ̂)_(i_2 i_1 j \; delta_2 delta_1 tilde(alpha))^(\( ell \))) epsilon.alt_(j \; tilde(alpha))^(\( ell \)) + dots.h thin . $<eq:dNTK-naming>
 
-这里第三行我们插入 NTK 定义 @eq:ell-layer-ntk-def-with-layer-indices 和 $ell_1 lt.eq ell$ 的参数更新 @eq:parameter-update-rewritten-error-factor，最后一行用了 dNTK 定义 @eq:dNTK-definition。于是我们看到，dNTK 乘以全局学习率并与第 $ell$ 层误差因子收缩，给出一步梯度下降后第 $ell$ 层 NTK 的更新。#footnote[请不要把表示 NTK 首次更新的斜体、带横线、无帽记号 $macron(d) H_(i_1 i_2 \; delta_1 delta_2)^(\( ell \))$ 与表示 dNTK 的非斜体、无横线、带帽记号 $accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \))$ 混淆。本章我们聚焦 dNTK 的统计，下一章评价 NTK 动力学时不使用这个记号。]
+这里第三行我们插入 NTK 定义 @eq:ell-layer-ntk-def-with-layer-indices 和 $ell_1 lt.eq ell$ 的参数更新 @eq:parameter-update-rewritten-error-factor，最后一行用了 dNTK 定义 @eq:dNTK-definition。于是我们看到，dNTK 乘以全局学习率并与第 $ell$ 层误差因子收缩，给出一步梯度下降后第 $ell$ 层 NTK 的更新。#footnote[请不要把表示 NTK 首次更新的斜体、带横线、无帽记号 $macron(d) H_(i_1 i_2 \; delta_1 delta_2)^(\( ell \))$ 与表示 dNTK 的非斜体、无横线、带帽记号 $accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \))$ 混淆。本章我们聚焦 dNTK 的统计，下一章评价 NTK 动力学时不使用这个记号。]
 
-既然我们知道无限宽 NTK 是#emph[冻结的] $hat(H)^(\( ell \)) arrow.r upright(Theta)^(\( ell \))$，NTK 更新与 dNTK 之间的关系意味着 dNTK 必须是有限宽效应，在严格无限宽极限 $accent(upright("d") H, ̂)^(\( ell \)) arrow.r 0$ 下消失。类似地，在无限宽下我们把预激活更新 @eq:preactivation-updated-finite-width 截断为关于全局学习率 $eta$ 线性，参见 @eq:GD-preactivation-at-infty。下一节我们将递归计算 dNTK 并显式证明 $accent(upright("d") H, ̂)^(\( ell \)) = O #h(-0.17em) (1 \/ n)$，从而验证这一切。
+既然我们知道无限宽 NTK 是#emph[冻结的] $hat(H)^(\( ell \)) arrow.r upright(Theta)^(\( ell \))$，NTK 更新与 dNTK 之间的关系意味着 dNTK 必须是有限宽效应，在严格无限宽极限 $accent(dif H, ̂)^(\( ell \)) arrow.r 0$ 下消失。类似地，在无限宽下我们把预激活更新 @eq:preactivation-updated-finite-width 截断为关于全局学习率 $eta$ 线性，参见 @eq:GD-preactivation-at-infty。下一节我们将递归计算 dNTK 并显式证明 $accent(dif H, ̂)^(\( ell \)) = O #h(-0.17em) (1 \/ n)$，从而验证这一切。
 
 == dNTK 的 RG 流
 <sec:dNTK-RG>
 正如标题所示，本节结构平行于 @ch:ngp——我们在那里算出预激活分布 $p #h(-0.17em) (z^(\( ell \)) #scale(x: 180%, y: 180%)[\|] cal(D))$ 的逐层表征群（RG）流——以及 @ch:NTKa——我们在那里算出 NTK-预激活联合分布 $p #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) #scale(x: 180%, y: 180%)[\|] cal(D))$ 的逐层 RG 流。具体地，我们现在将算出预激活、NTK 和 dNTK 的有效第 $ell$ 层联合分布：
 
-$ p #scale(x: 180%, y: 180%)[\(] z^(\( ell \)) \, thin hat(H)^(\( ell \)) \, thin accent(upright("d") H, ̂)^(\( ell \)) #scale(x: 180%, y: 180%)[\|] cal(D) #scale(x: 180%, y: 180%)[\)] thin . $
+$ p #scale(x: 180%, y: 180%)[\(] z^(\( ell \)) \, thin hat(H)^(\( ell \)) \, thin accent(dif H, ̂)^(\( ell \)) #scale(x: 180%, y: 180%)[\|] cal(D) #scale(x: 180%, y: 180%)[\)] thin . $
 
 这个分析重要有两个原因：#emph[（i）] 首先，理解这个第 $ell$ 层联合分布在 $1 \/ n$ 阶的统计，是理解用基于梯度学习训练的深度神经网络领头非平凡有限宽修正的必要前提；#emph[（ii）] 其次，在 @sec:nonlinear-model 中我们将看到非零 dNTK 是网络展现表征学习的充分条件，因此通过展示 dNTK 是 $1 \/ n$ 阶，我们将牢固确立领头阶有限宽有效理论能描述深度学习这一本质性质。
 
@@ -114,7 +114,7 @@ $ p #scale(x: 180%, y: 180%)[\(] z^(\( ell \)) \, thin hat(H)^(\( ell \)) \, thi
 
 让我们先写出第 $\( ell + 1 \)$ 层 dNTK 定义 @eq:dNTK-definition：
 
-$ accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \)) equiv sum_(ell_1 \, ell_2 = 1)^(ell + 1) [sum_(mu_1 \, nu_1 \,\
+$ accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \)) equiv sum_(ell_1 \, ell_2 = 1)^(ell + 1) [sum_(mu_1 \, nu_1 \,\
 mu_2 \, nu_2) lambda_(mu_1 nu_1)^(\( ell_1 \)) lambda_(mu_2 nu_2)^(\( ell_2 \)) frac(d^2 #h(-0.17em) z_(i_0 \; delta_0)^(\( ell + 1 \)), d theta_(mu_1)^(\( ell_1 \)) d theta_(mu_2)^(\( ell_2 \))) frac(d z_(i_1 \; delta_1)^(\( ell + 1 \)), d theta_(nu_1)^(\( ell_1 \))) frac(d z_(i_2 \; delta_2)^(\( ell + 1 \)), d theta_(nu_2)^(\( ell_2 \)))] thin . $<eq:dNTK-definition-again>
 
 为确定其前向方程，我们需要显式计算关于第 $\( ell + 1 \)$ 层参数的导数，并用链式法则把所有第 $\( ell + 1 \)$ 层量用第 $ell$ 层量改写。根据 $ell_1$ 与 $ell_2$ 的值，对层双重求和有三种情形需要考虑。
@@ -167,13 +167,13 @@ $ sum_(k_0 \, k_1 \, k_2) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)
 
 其中我们两次用了 NTK 定义 @eq:ell-layer-ntk-def-with-layer-indices；而 @eq:second-derivative-all-previous 的第二项给出贡献
 
-$ sum_(k_0 \, k_1 \, k_2) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) accent(upright("d") H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \)) thin \, $<eq:dNTK-mid-no-final-layer-term-2>
+$ sum_(k_0 \, k_1 \, k_2) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) accent(dif H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \)) thin \, $<eq:dNTK-mid-no-final-layer-term-2>
 
 其中我们用了一次 dNTK 定义 @eq:dNTK-definition。
 
 合并三类贡献 @eq:dNTK-mid-one-final-layer-term、@eq:dNTK-mid-no-final-layer-term-1 和 @eq:dNTK-mid-no-final-layer-term-2，我们得到一个相当复杂的随机迭代方程：
 
-$ accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \)) = & sum_(k_0 \, k_1 \, k_2) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) accent(upright("d") H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \)) thin\
+$ accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \)) = & sum_(k_0 \, k_1 \, k_2) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) accent(dif H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \)) thin\
  & + sum_(k_0 \, k_1 \, k_2) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^('' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) hat(H)_(k_0 k_1 \; delta_0 delta_1)^(\( ell \)) hat(H)_(k_0 k_2 \; delta_0 delta_2)^(\( ell \)) thin\
  & + lambda_W^(\( ell + 1 \)) / n_ell delta_(i_0 i_1) sum_(k_0 \, k_2) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_0 \; delta_1)^(\( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) hat(H)_(k_0 k_2 \; delta_0 delta_2)^(\( ell \)) thin\
  & + lambda_W^(\( ell + 1 \)) / n_ell delta_(i_0 i_2) sum_(k_0 \, k_1) W_(i_1 k_1)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_0 \; delta_2)^(\( ell \)) hat(H)_(k_0 k_1 \; delta_0 delta_1)^(\( ell \)) thin . $<eq:forward-eq-for-dNTK>
@@ -190,7 +190,7 @@ $ z_(i \; delta)^(\( 1 \)) equiv b_i^(\( 1 \)) + sum_(k = 1)^(n_0) W_(i k)^(\( 1
 
 正如刚才讨论的，由于预激活关于模型参数线性，它们的二阶导数必为零。因此 dNTK 在第一层平凡地为零：
 
-$ accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 1 \)) equiv sum_(mu_1 \, nu_1 \,\
+$ accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 1 \)) equiv sum_(mu_1 \, nu_1 \,\
 mu_2 \, nu_2) lambda_(mu_1 nu_1)^(\( 1 \)) lambda_(mu_2 nu_2)^(\( 1 \)) frac(d^2 #h(-0.17em) z_(i_0 \; delta_0)^(\( 1 \)), d theta_(mu_1)^(\( 1 \)) d theta_(mu_2)^(\( 1 \))) frac(d z_(i_1 \; delta_1)^(\( 1 \)), d theta_(nu_1)^(\( 1 \))) frac(d z_(i_2 \; delta_2)^(\( 1 \)), d theta_(nu_2)^(\( 1 \))) = 0 thin . $<eq:dNTK-initial>
 
 这给出我们递归的初始条件。
@@ -199,9 +199,9 @@ mu_2 \, nu_2) lambda_(mu_1 nu_1)^(\( 1 \)) lambda_(mu_2 nu_2)^(\( 1 \)) frac(d^2
 
 === 第二层：非零 dNTK
 <subsec:second-layer-nonzero-dNTK>
-现在分析第二层中的 dNTK @eq:forward-eq-for-dNTK。再次记住第一层 NTK @eq:NTHinitial 是确定的且在其神经元指标上对角，即 $hat(H)_(i_1 i_2 \; delta_1 delta_2)^(\( 1 \)) = delta_(i_1 i_2) H_(delta_1 delta_2)^(\( 1 \))$；并第一次记住 dNTK 在第一层为零 $accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 1 \)) = 0$（由 @eq:dNTK-initial），前向方程 @eq:forward-eq-for-dNTK 在第二层简化为
+现在分析第二层中的 dNTK @eq:forward-eq-for-dNTK。再次记住第一层 NTK @eq:NTHinitial 是确定的且在其神经元指标上对角，即 $hat(H)_(i_1 i_2 \; delta_1 delta_2)^(\( 1 \)) = delta_(i_1 i_2) H_(delta_1 delta_2)^(\( 1 \))$；并第一次记住 dNTK 在第一层为零 $accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 1 \)) = 0$（由 @eq:dNTK-initial），前向方程 @eq:forward-eq-for-dNTK 在第二层简化为
 
-$ accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 2 \)) = & H_(delta_0 delta_1)^(\( 1 \)) H_(delta_0 delta_2)^(\( 1 \)) sum_(k = 1)^(n_1) W_(i_0 k)^(\( 2 \)) W_(i_1 k)^(\( 2 \)) W_(i_2 k)^(\( 2 \)) sigma_(k \; delta_0)^('' thin \( 1 \)) sigma_(k \; delta_1)^(' thin \( 1 \)) sigma_(k \; delta_2)^(' thin \( 1 \)) thin\
+$ accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 2 \)) = & H_(delta_0 delta_1)^(\( 1 \)) H_(delta_0 delta_2)^(\( 1 \)) sum_(k = 1)^(n_1) W_(i_0 k)^(\( 2 \)) W_(i_1 k)^(\( 2 \)) W_(i_2 k)^(\( 2 \)) sigma_(k \; delta_0)^('' thin \( 1 \)) sigma_(k \; delta_1)^(' thin \( 1 \)) sigma_(k \; delta_2)^(' thin \( 1 \)) thin\
  & + delta_(i_0 i_1) lambda_W^(\( 2 \)) / n_1 H_(delta_0 delta_2)^(\( 1 \)) sum_(k = 1)^(n_1) W_(i_2 k)^(\( 2 \)) sigma_(k \; delta_0)^(' thin \( 1 \)) sigma_(k \; delta_1)^(\( 1 \)) sigma_(k \; delta_2)^(' thin \( 1 \)) thin\
  & + delta_(i_0 i_2) lambda_W^(\( 2 \)) / n_1 H_(delta_0 delta_1)^(\( 1 \)) sum_(k = 1)^(n_1) W_(i_1 k)^(\( 2 \)) sigma_(k \; delta_0)^(' thin \( 1 \)) sigma_(k \; delta_1)^(' thin \( 1 \)) sigma_(k \; delta_2)^(\( 1 \)) thin . $<eq:forward-eq-for-dNTK-second-layer>
 
@@ -213,7 +213,7 @@ $ z_(i \; delta)^(\( 2 \)) = b_i^(\( 2 \)) + sum_(k = 1)^(n_1) W_(i k)^(\( 2 \))
 
 的乘积并取期望，我们得到
 
-$  & bb(E) [accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 2 \)) z_(i_3 \; delta_3)^(\( 2 \))]\
+$  & bb(E) [accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 2 \)) z_(i_3 \; delta_3)^(\( 2 \))]\
 = & H_(delta_0 delta_1)^(\( 1 \)) H_(delta_0 delta_2)^(\( 1 \)) (C_W^(\( 2 \)) / n_1)^2 (delta_(i_0 i_3) delta_(i_1 i_2) + delta_(i_0 i_1) delta_(i_2 i_3) + delta_(i_0 i_2) delta_(i_1 i_3)) sum_(k = 1)^(n_1) bb(E) [sigma_(k \; delta_0)^('' thin \( 1 \)) sigma_(k \; delta_1)^(' thin \( 1 \)) sigma_(k \; delta_2)^(' thin \( 1 \)) sigma_(k \; delta_3)^(\( 1 \))] thin\
  & + lambda_W^(\( 2 \)) / n_1 H_(delta_0 delta_2)^(\( 1 \)) delta_(i_0 i_1) delta_(i_2 i_3) C_W^(\( 2 \)) / n_1 sum_(k = 1)^(n_1) bb(E) [sigma_(k \; delta_0)^(' thin \( 1 \)) sigma_(k \; delta_1)^(\( 1 \)) sigma_(k \; delta_2)^(' thin \( 1 \)) sigma_(k \; delta_3)^(\( 1 \))] thin\
  & + lambda_W^(\( 2 \)) / n_1 H_(delta_0 delta_1)^(\( 1 \)) delta_(i_0 i_2) delta_(i_1 i_3) C_W^(\( 2 \)) / n_1 sum_(k = 1)^(n_1) bb(E) [sigma_(k \; delta_0)^(' thin \( 1 \)) sigma_(k \; delta_1)^(' thin \( 1 \)) sigma_(k \; delta_2)^(\( 1 \)) sigma_(k \; delta_3)^(\( 1 \))] thin\
@@ -225,7 +225,7 @@ $  & bb(E) [accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^
 
 正如我们先前对 NTK 方差 @eq:NTH-variance-decomposition-second 和 NTK-预激活互关联 @eq:F-and-D-decomposition 所做，把这个 dNTK-预激活互关联 @eq:second-layer-dNTK-mid 分解为两个只含样本指标的张量会很方便：
 
-$ bb(E) [accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 2 \)) z_(i_3 \; delta_3)^(\( 2 \))] equiv & 1 / n_1 [delta_(i_0 i_3) delta_(i_1 i_2) P_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \)) + delta_(i_0 i_1) delta_(i_2 i_3) Q_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \)) + delta_(i_0 i_2) delta_(i_1 i_3) Q_(delta_0 delta_2 delta_1 delta_3)^(\( 2 \))] thin . $<eq:dntk-second-layer-decomposition>
+$ bb(E) [accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 2 \)) z_(i_3 \; delta_3)^(\( 2 \))] equiv & 1 / n_1 [delta_(i_0 i_3) delta_(i_1 i_2) P_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \)) + delta_(i_0 i_1) delta_(i_2 i_3) Q_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \)) + delta_(i_0 i_2) delta_(i_1 i_3) Q_(delta_0 delta_2 delta_1 delta_3)^(\( 2 \))] thin . $<eq:dntk-second-layer-decomposition>
 
 与第二层互关联的显式公式 @eq:second-layer-dNTK-mid 比较，我们看到这些张量有如下定义
 
@@ -235,7 +235,7 @@ $ Q_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \)) equiv (C_W^(\( 2 \)))^2 H_(delta
 
 并且它们显明是一阶的。#footnote[互关联张量 $P_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \))$（@eq:dNTKP-second-layer）——更一般地，更深层的 $P_(delta_0 delta_1 delta_2 delta_3)^(\( ell \))$——只在其中间样本指标 $delta_1 arrow.l.r delta_2$ 的交换下对称。同时，由 @eq:dNTKQ-second-layer 显明可见另一互关联张量 $Q_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \))$ 完全没有对称性。] 总体而言，dNTK-预激活互关联 @eq:dntk-second-layer-decomposition 是 $1 \/ n_1$ 阶，在严格无限宽极限 $n_1 arrow.r oo$ 下消失。
 
-这些张量 @eq:dNTKP-second-layer 和 @eq:dNTKQ-second-layer——以及它们的更深层兄弟——控制预激活与 dNTK 之间所有领头有限宽关联，实际上封装了 $1 \/ n$ 阶 dNTK 的全部效应。正如接下来展示的，任何其他 dNTK-预激活互关联，例如 $bb(E) [accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) z_(j_3 \; delta_3)^(\( ell \)) z_(j_4 \; delta_4)^(\( ell \)) z_(j_5 \; delta_5)^(\( ell \))]$，在此阶总可以表达为 $P_()^(\( ell \))$ 与 $Q_()^(\( ell \))$ 组合的形式。
+这些张量 @eq:dNTKP-second-layer 和 @eq:dNTKQ-second-layer——以及它们的更深层兄弟——控制预激活与 dNTK 之间所有领头有限宽关联，实际上封装了 $1 \/ n$ 阶 dNTK 的全部效应。正如接下来展示的，任何其他 dNTK-预激活互关联，例如 $bb(E) [accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) z_(j_3 \; delta_3)^(\( ell \)) z_(j_4 \; delta_4)^(\( ell \)) z_(j_5 \; delta_5)^(\( ell \))]$，在此阶总可以表达为 $P_()^(\( ell \))$ 与 $Q_()^(\( ell \))$ 组合的形式。
 
 === 更深层：增长的 dNTK
 <subsec:deeper-layer-growing-dNTK>
@@ -249,37 +249,37 @@ $ Q_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \)) equiv (C_W^(\( 2 \)))^2 H_(delta
 
 先回忆层间关联生成函数 @eq:master-weight-insertion：
 
-$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) e^(sum_(i \, j) cal(J)_(i j) W_(i j)^(\( ell + 1 \))) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin\
-= & exp #h(-0.17em) (frac(C_W^(\( ell + 1 \)), 2 n_ell) sum_(i \, j) cal(J)_(i j)^2) #h(-0.17em) bb(E) [#h(-0.17em) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨cal(O) #scale(x: 180%, y: 180%)[\(] z_(i \; delta)^(\( ell + 1 \)) + C_W^(\( ell + 1 \)) / n_ell sum_(j = 1)^(n_ell) cal(J)_(i j) sigma_(j \; delta)^(\( ell \)) #scale(x: 180%, y: 180%)[\)]⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin . $<eq:master-weight-insertion-reprint>
+$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) e^(sum_(i \, j) cal(J)_(i j) W_(i j)^(\( ell + 1 \))) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin\
+= & exp #h(-0.17em) (frac(C_W^(\( ell + 1 \)), 2 n_ell) sum_(i \, j) cal(J)_(i j)^2) #h(-0.17em) bb(E) [#h(-0.17em) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨cal(O) #scale(x: 180%, y: 180%)[\(] z_(i \; delta)^(\( ell + 1 \)) + C_W^(\( ell + 1 \)) / n_ell sum_(j = 1)^(n_ell) cal(J)_(i j) sigma_(j \; delta)^(\( ell \)) #scale(x: 180%, y: 180%)[\)]⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin . $<eq:master-weight-insertion-reprint>
 
 这个公式中，$cal(O)$ 只是第 $\( ell + 1 \)$ 层预激活的一般函数，而 $cal(Q)$ 是我们任意第 $ell$ 层对象的函数；特别地，由于该公式的原始推导不依赖 $cal(Q)$ 的具体细节，我们也把第 $ell$ 层 dNTK 纳入了其宗量。
 
 考虑到这一点，我们在分析无限宽极限下（缺乏）表征学习时已经写下一个权重插入的层间公式 @eq:one-weight-insertion。为省得你翻回去刷新记忆，稍作记号调整后重印于此：
 
-$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i j)^(\( ell + 1 \)) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin\
-= & C_W^(\( ell + 1 \)) / n_ell sum_(delta in cal(D)) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i \; delta)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) sigma_(j \; delta)^(\( ell \)) thin thin cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin . $<eq:one-weight-insertion-reprint-ish>
+$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i j)^(\( ell + 1 \)) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin\
+= & C_W^(\( ell + 1 \)) / n_ell sum_(delta in cal(D)) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i \; delta)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) sigma_(j \; delta)^(\( ell \)) thin thin cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin . $<eq:one-weight-insertion-reprint-ish>
 
 这可以通过对生成函数 @eq:master-weight-insertion-reprint 关于源求导一次 $frac(d, d cal(J)_(i j))$ 然后把源设为零而容易地重新导出。
 
 相反，三权重插入公式将是新的。对生成函数 @eq:master-weight-insertion-reprint 关于源求导三次 $frac(d, d cal(J)_(i_0 j_0)) frac(d, d cal(J)_(i_1 j_1)) frac(d, d cal(J)_(i_2 j_2))$ 然后把源设为零 $cal(J)_() = 0$，我们得到
 
-$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_0 j_0)^(\( ell + 1 \)) W_(i_1 j_1)^(\( ell + 1 \)) W_(i_2 j_2)^(\( ell + 1 \)) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin\
-= & (C_W^(\( ell + 1 \)) / n_ell)^2 delta_(i_0 i_1) delta_(j_0 j_1) sum_(delta in cal(D)) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_2 \; delta)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) sigma_(j_2 \; delta)^(\( ell \)) thin cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin\
- & + (C_W^(\( ell + 1 \)) / n_ell)^2 delta_(i_0 i_2) delta_(j_0 j_2) sum_(delta in cal(D)) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_1 \; delta)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) sigma_(j_1 \; delta)^(\( ell \)) thin cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin\
- & + (C_W^(\( ell + 1 \)) / n_ell)^2 delta_(i_1 i_2) delta_(j_1 j_2) sum_(delta in cal(D)) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_0 \; delta)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) sigma_(j_0 \; delta)^(\( ell \)) thin cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin\
- & + (C_W^(\( ell + 1 \)) / n_ell)^3 #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) sum_(delta_0 \, delta_1 \, delta_2 in cal(D)) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial^3 cal(O), partial z_(i_0 \; delta_0)^(\( ell + 1 \)) partial z_(i_1 \; delta_1)^(\( ell + 1 \)) partial z_(i_2 \; delta_2)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) sigma_(j_0 \; delta_0)^(\( ell \)) sigma_(j_1 \; delta_1)^(\( ell \)) sigma_(j_2 \; delta_2)^(\( ell \)) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(upright("d") H, ̂)^(\( ell \)))] thin . $<eq:three-weight-insertions>
+$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_0 j_0)^(\( ell + 1 \)) W_(i_1 j_1)^(\( ell + 1 \)) W_(i_2 j_2)^(\( ell + 1 \)) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin\
+= & (C_W^(\( ell + 1 \)) / n_ell)^2 delta_(i_0 i_1) delta_(j_0 j_1) sum_(delta in cal(D)) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_2 \; delta)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) sigma_(j_2 \; delta)^(\( ell \)) thin cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin\
+ & + (C_W^(\( ell + 1 \)) / n_ell)^2 delta_(i_0 i_2) delta_(j_0 j_2) sum_(delta in cal(D)) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_1 \; delta)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) sigma_(j_1 \; delta)^(\( ell \)) thin cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin\
+ & + (C_W^(\( ell + 1 \)) / n_ell)^2 delta_(i_1 i_2) delta_(j_1 j_2) sum_(delta in cal(D)) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_0 \; delta)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) sigma_(j_0 \; delta)^(\( ell \)) thin cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin\
+ & + (C_W^(\( ell + 1 \)) / n_ell)^3 #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) sum_(delta_0 \, delta_1 \, delta_2 in cal(D)) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) bb(E) [⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial^3 cal(O), partial z_(i_0 \; delta_0)^(\( ell + 1 \)) partial z_(i_1 \; delta_1)^(\( ell + 1 \)) partial z_(i_2 \; delta_2)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) hat(G)^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) sigma_(j_0 \; delta_0)^(\( ell \)) sigma_(j_1 \; delta_1)^(\( ell \)) sigma_(j_2 \; delta_2)^(\( ell \)) cal(Q) #h(-0.17em) (z^(\( ell \)) \, hat(H)^(\( ell \)) \, accent(dif H, ̂)^(\( ell \)))] thin . $<eq:three-weight-insertions>
 
 直观上，我们可以这样理解这个公式：前三项每一项来自与两个权重插入形成一个威克收缩，然后在剩余权重与隐藏在 $cal(O)$ 中 $z^(\( ell + 1 \))$ 里的权重之间形成另一个收缩；而最后一项来自三个权重插入各自与可观测量 $cal(O)$ 内部的其他权重形成收缩。
 
 ==== dNTK-预激活互关联
 <dntk-preactivation-cross-correlations>
-让我们先用上面导出的层间公式证明：dNTK 对联合分布 $p #scale(x: 180%, y: 180%)[\(] z^(\( ell \)) \, thin hat(H)^(\( ell \)) \, thin accent(upright("d") H, ̂)^(\( ell \)) #scale(x: 180%, y: 180%)[\|] cal(D) #scale(x: 180%, y: 180%)[\)]$ 在 $1 \/ n$ 阶统计的所有贡献，都由 dNTK 与单个预激活的互关联 $bb(E) [accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) thin z_(i_3 \; delta_3)^(\( ell + 1 \))]$ 捕捉。为此，我们考察非常一般形式的 dNTK-预激活互关联：
+让我们先用上面导出的层间公式证明：dNTK 对联合分布 $p #scale(x: 180%, y: 180%)[\(] z^(\( ell \)) \, thin hat(H)^(\( ell \)) \, thin accent(dif H, ̂)^(\( ell \)) #scale(x: 180%, y: 180%)[\|] cal(D) #scale(x: 180%, y: 180%)[\)]$ 在 $1 \/ n$ 阶统计的所有贡献，都由 dNTK 与单个预激活的互关联 $bb(E) [accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) thin z_(i_3 \; delta_3)^(\( ell + 1 \))]$ 捕捉。为此，我们考察非常一般形式的 dNTK-预激活互关联：
 
-$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) thin accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \))] thin\
+$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) thin accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \))] thin\
 = & delta_(i_0 i_1) lambda_W^(\( ell + 1 \)) / n_ell sum_(k_0 \, k_2) bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_0 \; delta_1)^(\( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) hat(H)_(k_0 k_2 \; delta_0 delta_2)^(\( ell \))] thin\
  & + delta_(i_0 i_2) lambda_W^(\( ell + 1 \)) / n_ell sum_(k_0 \, k_1) bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_1 k_1)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_0 \; delta_2)^(\( ell \)) hat(H)_(k_0 k_1 \; delta_0 delta_1)^(\( ell \))] thin\
  & + sum_(k_0 \, k_1 \, k_2) bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^('' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) hat(H)_(k_0 k_1 \; delta_0 delta_1)^(\( ell \)) hat(H)_(k_0 k_2 \; delta_0 delta_2)^(\( ell \))] thin\
- & + sum_(k_0 \, k_1 \, k_2) bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) accent(upright("d") H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \))] thin . $<eq:cross-dNTK-general>
+ & + sum_(k_0 \, k_1 \, k_2) bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) accent(dif H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \))] thin . $<eq:cross-dNTK-general>
 
 这里，我们对 dNTK 前向方程 @eq:forward-eq-for-dNTK 乘以第 $\( ell + 1 \)$ 层预激活的一般可观测量 $cal(O) #h(-0.17em) (z^(\( ell + 1 \)))$ 后取期望。我们也按随后计算它们的顺序排列了四项。
 
@@ -311,22 +311,22 @@ $  & (C_W^(\( ell + 1 \)))^3 sum_(delta_() \, delta_4 \, delta_5 in cal(D)) ⟨#
 
 最后处理一般互关联 @eq:cross-dNTK-general 的第四也是最后一项。再次应用三权重插入层间公式 @eq:three-weight-insertions 并只取领头部分，我们得到
 
-$  & sum_(k_0 \, k_1 \, k_2) bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) accent(upright("d") H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \))] thin\
-= & (C_W^(\( ell + 1 \)))^2 / n_ell sum_(delta_() in cal(D)) delta_(i_0 i_1) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_2 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) {1 / n_ell sum_(k \, m) bb(E) [sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(m \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_())^(\( ell \)) accent(upright("d") H, ̂)_(k k m \; delta_0 delta_1 delta_2)^(\( ell \))]} thin\
- & + (C_W^(\( ell + 1 \)))^2 / n_ell sum_(delta_() in cal(D)) delta_(i_0 i_2) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_1 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) {1 / n_ell sum_(k \, m) bb(E) [sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(m \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_())^(\( ell \)) accent(upright("d") H, ̂)_(k m k \; delta_0 delta_1 delta_2)^(\( ell \))]} thin\
- & + (C_W^(\( ell + 1 \)))^2 / n_ell sum_(delta_() in cal(D)) delta_(i_1 i_2) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_0 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) {1 / n_ell sum_(k \, m) bb(E) [sigma_(m \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_())^(\( ell \)) accent(upright("d") H, ̂)_(m k k \; delta_0 delta_1 delta_2)^(\( ell \))]} thin\
+$  & sum_(k_0 \, k_1 \, k_2) bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) W_(i_0 k_0)^(\( ell + 1 \)) W_(i_1 k_1)^(\( ell + 1 \)) W_(i_2 k_2)^(\( ell + 1 \)) sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_2 \; delta_2)^(' thin \( ell \)) accent(dif H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \))] thin\
+= & (C_W^(\( ell + 1 \)))^2 / n_ell sum_(delta_() in cal(D)) delta_(i_0 i_1) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_2 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) {1 / n_ell sum_(k \, m) bb(E) [sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(m \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_())^(\( ell \)) accent(dif H, ̂)_(k k m \; delta_0 delta_1 delta_2)^(\( ell \))]} thin\
+ & + (C_W^(\( ell + 1 \)))^2 / n_ell sum_(delta_() in cal(D)) delta_(i_0 i_2) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_1 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) {1 / n_ell sum_(k \, m) bb(E) [sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(m \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_())^(\( ell \)) accent(dif H, ̂)_(k m k \; delta_0 delta_1 delta_2)^(\( ell \))]} thin\
+ & + (C_W^(\( ell + 1 \)))^2 / n_ell sum_(delta_() in cal(D)) delta_(i_1 i_2) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_0 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) {1 / n_ell sum_(k \, m) bb(E) [sigma_(m \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_())^(\( ell \)) accent(dif H, ̂)_(m k k \; delta_0 delta_1 delta_2)^(\( ell \))]} thin\
  & + O #h(-0.17em) (1 / n^2) thin . $<eq:dNTK-cross-correlation-contribution-3>
 
 注意花括号中的因子实际上是一阶的，因为——正如我们在第二层所见并将为一般层 $ell$ 递归证明——领头 dNTK-预激活互关联是 $1 \/ n$ 阶。同时，最后那个正比于 $partial^3 cal(O)$ 的候选末项也是次领头的：
 
 $  & (C_W^(\( ell + 1 \)))^3 sum_(delta_3 \, delta_4 \, delta_5 in cal(D)) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial^3 cal(O), partial z_(i_0 \; delta_3)^(\( ell + 1 \)) partial z_(i_1 \; delta_4)^(\( ell + 1 \)) partial z_(i_2 \; delta_5)^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) K^(\( ell + 1 \))) thin\
- & quad quad times 1 / n_ell^3 sum_(k_0 \, k_1 \, k_2) bb(E) [(sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_0 \; delta_3)^(\( ell \))) (sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_1 \; delta_4)^(\( ell \))) (sigma_(k_2 \; delta_2)^(' thin \( ell \)) sigma_(k_2 \; delta_5)^(\( ell \))) accent(upright("d") H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \))] = O #h(-0.17em) (1 / n^2) thin . $
+ & quad quad times 1 / n_ell^3 sum_(k_0 \, k_1 \, k_2) bb(E) [(sigma_(k_0 \; delta_0)^(' thin \( ell \)) sigma_(k_0 \; delta_3)^(\( ell \))) (sigma_(k_1 \; delta_1)^(' thin \( ell \)) sigma_(k_1 \; delta_4)^(\( ell \))) (sigma_(k_2 \; delta_2)^(' thin \( ell \)) sigma_(k_2 \; delta_5)^(\( ell \))) accent(dif H, ̂)_(k_0 k_1 k_2 \; delta_0 delta_1 delta_2)^(\( ell \))] = O #h(-0.17em) (1 / n^2) thin . $
 
 为看出原因，注意该期望是另一个 dNTK-预激活互关联，因而至多是 $1 \/ n$ 阶。进一步，只有当三个神经指标 $k_0 \, k_1 \, k_2$ 中有两个重合时我们才得到这种 $1 \/ n$ 阶贡献：这从我们用 $P$-$Q$ 分解计算这类 dNTK-预激活互关联时出现的克罗内克 δ 模式应清楚；参见第二层的 @eq:dntk-second-layer-decomposition，或往下一段看更深层的 @eq:cross-dNTK-general-leading。这意味着对所有三个神经指标的求和将限制为只有两个独立求和；再考虑 $1 \/ n^3$ 预因子，这一项的总贡献因而按 $tilde.op \( 1 \/ n^3 \) \( n^2 \) \( 1 \/ n \) tilde.op 1 \/ n^2$ 标度。
 
 把所有求得的贡献 @eq:dNTK-cross-correlation-contribution-1（两次）、@eq:dNTK-cross-correlation-contribution-2 和 @eq:dNTK-cross-correlation-contribution-3 代入一般 dNTK-预激活互关联表达式 @eq:cross-dNTK-general，我们得到
 
-$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) thin accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \))] thin\
+$  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) thin accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \))] thin\
 = & 1 / n_ell sum_(delta_() in cal(D)) #scale(x: 300%, y: 300%)[\[] delta_(i_1 i_2) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_0 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) P_(delta_0 delta_1 delta_2 delta_())^(\( ell + 1 \)) thin\
  & quad quad quad quad + delta_(i_0 i_1) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_2 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) Q_(delta_0 delta_1 delta_2 delta_())^(\( ell + 1 \)) + delta_(i_0 i_2) ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial cal(O), partial z_(i_1 \; delta_())^(\( ell + 1 \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(#h(-0.17em) #h(-0.17em) #h(-0.17em) G^(\( ell + 1 \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) Q_(delta_0 delta_2 delta_1 delta_())^(\( ell + 1 \)) #scale(x: 300%, y: 300%)[\]] + O #h(-0.17em) (1 / n^2) \, $<eq:cross-dNTK-general-leading>
 
@@ -334,23 +334,23 @@ $  & bb(E) [cal(O) #h(-0.17em) (z^(\( ell + 1 \))) thin accent(upright("d") H, �
 
 $ P_(delta_0 delta_1 delta_2 delta_3)^(\( ell + 1 \)) equiv (C_W^(\( ell + 1 \)))^2 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(m \; delta_0)^('' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) hat(H)_(m k \; delta_0 delta_1)^(\( ell \)) hat(H)_(m k \; delta_0 delta_2)^(\( ell \))] thin $<eq:dNTKP-recursion-implicit>
 
-$ + (C_W^(\( ell + 1 \)))^2 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(m \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) accent(upright("d") H, ̂)_(m k k \; delta_0 delta_1 delta_2)^(\( ell \))] + O #h(-0.17em) (1 / n) thin \, $
+$ + (C_W^(\( ell + 1 \)))^2 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(m \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) accent(dif H, ̂)_(m k k \; delta_0 delta_1 delta_2)^(\( ell \))] + O #h(-0.17em) (1 / n) thin \, $
 
 $ Q_(delta_0 delta_1 delta_2 delta_3)^(\( ell + 1 \)) equiv (C_W^(\( ell + 1 \)))^2 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(k \; delta_0)^('' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(m \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) hat(H)_(k k \; delta_0 delta_1)^(\( ell \)) hat(H)_(k m \; delta_0 delta_2)^(\( ell \))] + lambda_W^(\( ell + 1 \)) / C_W^(\( ell + 1 \)) F_(delta_1 delta_0 delta_3 delta_2)^(\( ell + 1 \)) thin $
 
-$ + (C_W^(\( ell + 1 \)))^2 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(m \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) accent(upright("d") H, ̂)_(k k m \; delta_0 delta_1 delta_2)^(\( ell \))] + O #h(-0.17em) (1 / n) thin . $<eq:dNTKQ-recursion-implicit>
+$ + (C_W^(\( ell + 1 \)))^2 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(m \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) accent(dif H, ̂)_(k k m \; delta_0 delta_1 delta_2)^(\( ell \))] + O #h(-0.17em) (1 / n) thin . $<eq:dNTKQ-recursion-implicit>
 
-为看出这些一般表达式如何约化到第二层中我们得到的 $P_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \))$ 和 $Q_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \))$（@eq:dNTKP-second-layer 和 @eq:dNTKQ-second-layer），回忆第一层 NTK 是确定的且在神经元指标上对角 $hat(H)_(i_1 i_2 \; delta_1 delta_2)^(\( 1 \)) = delta_(i_1 i_2) H_(delta_1 delta_2)^(\( 1 \))$，第一层 dNTK 为零 $accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 1 \)) = 0$，以及第二层中我们得到 NTK-预激活互关联张量 $F_(delta_1 delta_0 delta_3 delta_2)^(\( 2 \)) = (C_W^(\( 2 \)))^2 H_(delta_0 delta_2)^(\( 1 \)) ⟨sigma_(delta_1) sigma_(delta_3) sigma'_(delta_0) sigma'_(delta_2)⟩_(G^(\( 1 \)))$（@eq:F-recursion-second）。
+为看出这些一般表达式如何约化到第二层中我们得到的 $P_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \))$ 和 $Q_(delta_0 delta_1 delta_2 delta_3)^(\( 2 \))$（@eq:dNTKP-second-layer 和 @eq:dNTKQ-second-layer），回忆第一层 NTK 是确定的且在神经元指标上对角 $hat(H)_(i_1 i_2 \; delta_1 delta_2)^(\( 1 \)) = delta_(i_1 i_2) H_(delta_1 delta_2)^(\( 1 \))$，第一层 dNTK 为零 $accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( 1 \)) = 0$，以及第二层中我们得到 NTK-预激活互关联张量 $F_(delta_1 delta_0 delta_3 delta_2)^(\( 2 \)) = (C_W^(\( 2 \)))^2 H_(delta_0 delta_2)^(\( 1 \)) ⟨sigma_(delta_1) sigma_(delta_3) sigma'_(delta_0) sigma'_(delta_2)⟩_(G^(\( 1 \)))$（@eq:F-recursion-second）。
 
 最后注意通过把可观测量设为 $cal(O) = z_(i_3 \; delta_3)^(\( ell + 1 \))$，我们得到
 
-$ bb(E) [accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \)) z_(i_3 \; delta_3)^(\( ell + 1 \))] = & 1 / n_ell [delta_(i_0 i_3) delta_(i_1 i_2) P_(delta_0 delta_1 delta_2 delta_3)^(\( ell + 1 \)) + delta_(i_0 i_1) delta_(i_2 i_3) Q_(delta_0 delta_1 delta_2 delta_3)^(\( ell + 1 \)) + delta_(i_0 i_2) delta_(i_1 i_3) Q_(delta_0 delta_2 delta_1 delta_3)^(\( ell + 1 \))] thin . $<eq:dntk-ell-layer-decomposition>
+$ bb(E) [accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell + 1 \)) z_(i_3 \; delta_3)^(\( ell + 1 \))] = & 1 / n_ell [delta_(i_0 i_3) delta_(i_1 i_2) P_(delta_0 delta_1 delta_2 delta_3)^(\( ell + 1 \)) + delta_(i_0 i_1) delta_(i_2 i_3) Q_(delta_0 delta_1 delta_2 delta_3)^(\( ell + 1 \)) + delta_(i_0 i_2) delta_(i_1 i_3) Q_(delta_0 delta_2 delta_1 delta_3)^(\( ell + 1 \))] thin . $<eq:dntk-ell-layer-decomposition>
 
 重要的是，这意味着在 $1 \/ n$ 的领头非零阶，我们这个与单个预激活的基本 dNTK-预激活互关联分解 @eq:dntk-ell-layer-decomposition 中的张量，完全决定更复杂可观测量的般 dNTK-预激活互关联 @eq:cross-dNTK-general-leading。#footnote[换句话说，在我们这个 $1 \/ n$ 阶，我们总可以把任意期望中的第 $ell$ 层 dNTK 替换为如下微分算子
 
-$ accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) arrow.r 1 / n_(ell - 1) sum_(delta_() in cal(D)) #scale(x: 300%, y: 300%)[\[] delta_(i_1 i_2) P_(delta_0 delta_1 delta_2 delta_())^(\( ell \)) frac(partial, partial z_(i_0 \; delta_())^(\( ell \))) + delta_(i_0 i_1) Q_(delta_0 delta_1 delta_2 delta_())^(\( ell \)) frac(partial, partial z_(i_2 \; delta_())^(\( ell \))) + delta_(i_0 i_2) Q_(delta_0 delta_2 delta_1 delta_())^(\( ell \)) frac(partial, partial z_(i_1 \; delta_())^(\( ell \))) #scale(x: 300%, y: 300%)[\]] thin \, $<eq:cross-dNTK-general-leading-operator>
+$ accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) arrow.r 1 / n_(ell - 1) sum_(delta_() in cal(D)) #scale(x: 300%, y: 300%)[\[] delta_(i_1 i_2) P_(delta_0 delta_1 delta_2 delta_())^(\( ell \)) frac(partial, partial z_(i_0 \; delta_())^(\( ell \))) + delta_(i_0 i_1) Q_(delta_0 delta_1 delta_2 delta_())^(\( ell \)) frac(partial, partial z_(i_2 \; delta_())^(\( ell \))) + delta_(i_0 i_2) Q_(delta_0 delta_2 delta_1 delta_())^(\( ell \)) frac(partial, partial z_(i_1 \; delta_())^(\( ell \))) #scale(x: 300%, y: 300%)[\]] thin \, $<eq:cross-dNTK-general-leading-operator>
 
-其中系数 $P^(\( ell \))$ 和 $Q^(\( ell \))$ 非涨落。使用这个替换时，我们必须记住导数作用在乘以 dNTK 的所有第 $ell$ 层预激活上；即在作此替换前把 dNTK 移到期望的最左边。] 因此，为了在分析中完全纳入 dNTK 的领头效应，我们只需计算 $P^(\( ell \))$ 和 $Q^(\( ell \))$ 的递归。#footnote[任何预激活-NTK-dNTK 互关联如 $bb(E) [accent(Delta H, ̂)_(i_1 i_2 \; delta_1 delta_2)^(\( ell \)) accent(upright("d") H, ̂)_(i_3 i_4 i_5 \; delta_3 delta_4 delta_5)^(\( ell \)) z_(i_6 \; delta_6)^(\( ell \))]$，以及任何更高阶 dNTK 关联如 $bb(E) [accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) accent(upright("d") H, ̂)_(i_3 i_4 i_5 \; delta_3 delta_4 delta_5)^(\( ell \))]$ 都是次领头的。我们不会显式展示这一点，不过自己算出来可能带来额外安宁；两个例子对第二层（$L = 2$）都相对简单。]
+其中系数 $P^(\( ell \))$ 和 $Q^(\( ell \))$ 非涨落。使用这个替换时，我们必须记住导数作用在乘以 dNTK 的所有第 $ell$ 层预激活上；即在作此替换前把 dNTK 移到期望的最左边。] 因此，为了在分析中完全纳入 dNTK 的领头效应，我们只需计算 $P^(\( ell \))$ 和 $Q^(\( ell \))$ 的递归。#footnote[任何预激活-NTK-dNTK 互关联如 $bb(E) [accent(Delta H, ̂)_(i_1 i_2 \; delta_1 delta_2)^(\( ell \)) accent(dif H, ̂)_(i_3 i_4 i_5 \; delta_3 delta_4 delta_5)^(\( ell \)) z_(i_6 \; delta_6)^(\( ell \))]$，以及任何更高阶 dNTK 关联如 $bb(E) [accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( ell \)) accent(dif H, ̂)_(i_3 i_4 i_5 \; delta_3 delta_4 delta_5)^(\( ell \))]$ 都是次领头的。我们不会显式展示这一点，不过自己算出来可能带来额外安宁；两个例子对第二层（$L = 2$）都相对简单。]
 
 ==== $P$ 递归
 <p-recursion>
@@ -365,7 +365,7 @@ $  & 1 / n_ell^2 sum_(k \, m) bb(E) [sigma_(m \; delta_0)^('' thin \( ell \)) si
 
 对 @eq:dNTKP-recursion-implicit 的第二个期望，我们只需对第 $ell$ 层应用一般互关联公式 @eq:cross-dNTK-general-leading，从而把它简化为
 
-$  & 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(m \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) accent(upright("d") H, ̂)_(m k k \; delta_0 delta_1 delta_2)^(\( ell \))] thin\
+$  & 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(m \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) accent(dif H, ̂)_(m k k \; delta_0 delta_1 delta_2)^(\( ell \))] thin\
 = & frac(1, n_ell n_(ell - 1)) #h(-0.17em) sum_(k \, m = 1)^(n_ell) sum_(delta_4 in cal(D)) #scale(x: 300%, y: 300%)[\[] ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial, partial z_(m \; delta_4)^(\( ell \))) (sigma_(m \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(k \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(G^(\( ell \))) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) #h(-0.17em) P_(delta_0 delta_1 delta_2 delta_4)^(\( ell \)) + delta_(m k) times O #h(-0.17em) (1) #h(-0.17em) #scale(x: 300%, y: 300%)[\]] + O #h(-0.17em) (1 / n) thin\
 = & (n_ell / n_(ell - 1)) [⟨sigma_(delta_0)^('') sigma_(delta_3)⟩_(G^(\( ell \))) ⟨sigma'_(delta_1) sigma'_(delta_2)⟩_(G^(\( ell \))) P_(delta_0 delta_1 delta_2 delta_0)^(\( ell \)) + ⟨sigma'_(delta_0) sigma'_(delta_3)⟩_(K^(\( ell \))) ⟨sigma'_(delta_1) sigma'_(delta_2)⟩_(K^(\( ell \))) P_(delta_0 delta_1 delta_2 delta_3)^(\( ell \))] + O #h(-0.17em) (1 / n) thin . $
 
@@ -396,7 +396,7 @@ $  & 1 / n_ell^2 sum_(k \, m) bb(E) [sigma_(k \; delta_0)^('' thin \( ell \)) si
 
 为简化 @eq:dNTKQ-recursion-implicit 的第二个期望，我们可以再次对第 $ell$ 层应用一般互关联公式 @eq:cross-dNTK-general-leading：
 
-$  & 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(m \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) accent(upright("d") H, ̂)_(k k m \; delta_0 delta_1 delta_2)^(\( ell \))] thin\
+$  & 1 / n_ell sum_(k \, m = 1)^(n_ell) bb(E) [sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(m \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)) accent(dif H, ̂)_(k k m \; delta_0 delta_1 delta_2)^(\( ell \))] thin\
 = & frac(1, n_ell n_(ell - 1)) sum_(k \, m = 1)^(n_ell) sum_(delta_4 in cal(D)) #scale(x: 300%, y: 300%)[\[] ⟨#h(-0.17em) #h(-0.17em) #h(-0.17em) ⟨frac(partial, partial z_(m \; delta_4)^(\( ell \))) (sigma_(k \; delta_0)^(' thin \( ell \)) sigma_(k \; delta_1)^(' thin \( ell \)) sigma_(m \; delta_2)^(' thin \( ell \)) sigma_(m \; delta_3)^(\( ell \)))⟩ #h(-0.17em) #h(-0.17em) #h(-0.17em)⟩_(G^(\( ell \))) Q_(delta_0 delta_1 delta_2 delta_4)^(\( ell \)) #scale(x: 300%, y: 300%)[\]] + O #h(-0.17em) (1 / n) thin\
 = & (n_ell / n_(ell - 1)) [⟨sigma_(delta_2)^('') sigma_(delta_3)⟩_(K^(\( ell \))) ⟨sigma'_(delta_0) sigma'_(delta_1)⟩_(G^(\( ell \))) Q_(delta_0 delta_1 delta_2 delta_2)^(\( ell \)) + ⟨sigma'_(delta_2) sigma'_(delta_3)⟩_(G^(\( ell \))) ⟨sigma'_(delta_1) sigma'_(delta_2)⟩_(G^(\( ell \))) Q_(delta_0 delta_1 delta_2 delta_3)^(\( ell \))] + O #h(-0.17em) (1 / n) thin . $
 
@@ -465,11 +465,11 @@ $ frac(P_()^(\( ell \)), n (upright(Theta)_()^(\( ell \)))^2) tilde.op 1 / n (1 
 
 为看出为什么这些是应考虑的适当量，回忆我们在 @sec:perturbation 脚注 @foot:dimensional-analysis 中对#emph[量纲分析]的讨论，以及记号 $\[ z \]$ 意为“$z$ 以 $\[ z \]$ 为单位计量”。看 @eq:preactivation-updated-finite-width 中预激活的二阶更新，并记住我们只能相加具有相同量纲的项，必须有
 
-$ \[ z \] = \[ eta \] thin \[ epsilon.alt \] thin \[ hat(H) \] = \[ eta \]^2 thin \[ epsilon.alt \]^2 thin \[ accent(upright("d") H, ̂) \] thin \, $<eq:dNTK-dimensional-analysis>
+$ \[ z \] = \[ eta \] thin \[ epsilon.alt \] thin \[ hat(H) \] = \[ eta \]^2 thin \[ epsilon.alt \]^2 thin \[ accent(dif H, ̂) \] thin \, $<eq:dNTK-dimensional-analysis>
 
 由此清楚 $\[ eta \] thin \[ epsilon.alt \] = \[ z \] thin \[ hat(H) \]^(- 1)$，随后我们看到 $P$ 和 $Q$ 具有 NTK 平方的量纲：
 
-$ \[ P \] = \[ Q \] equiv \[ z \] thin \[ accent(upright("d") H, ̂) \] = \[ hat(H) \]^2 thin . $<eq:dimensions-of-P-Q>
+$ \[ P \] = \[ Q \] equiv \[ z \] thin \[ accent(dif H, ̂) \] = \[ hat(H) \]^2 thin . $<eq:dimensions-of-P-Q>
 
 如果这仍显得有点反直觉，考虑这些特定比值 @eq:scaling-relations-dNTK 的效用在我们于 @subsec:prediction-at-finite-width 中分析完全训练后有限宽网络的随机预测时会更加明显。
 
@@ -815,7 +815,7 @@ $  & sum_(tilde(alpha)_1 \, tilde(alpha)_2 in cal(A)) [sum_(j_1 \, j_2 \, j_3 \,
 
 $ mu_(delta_0 delta_1 delta_2) equiv sum_(j_1 \, j_2 = 0)^(n_f) epsilon.alt thin psi_(j_1 j_2) \( x_(delta_0) \) phi.alt_(j_1) \( x_(delta_1) \) phi.alt_(j_2) \( x_(delta_2) \) thin \, $<eq:meta-kernel-definition>
 
-我们称之为#strong[元核]。#footnote[这个对象的另一个名字是#emph[核的微分]，我们可能把它记作 $mu_(delta_0 delta_1 delta_2) arrow.r upright("d") k_(delta_0 delta_1 delta_2)$。这个名-符对突出了我们即将与有限宽网络建立的联系，但在构造更广泛表征学习模型的语境下也许不够一般。] 类似于核方法的核 @eq:kernel-with-features-reprint，元核是参数无关张量，在其最后两个样本指标 $delta_1 arrow.l.r delta_2$ 的交换下对称，并完全由定义模型的固定特征与元特征函数给出。思考 @eq:meta-kernel-definition 的一种方式是：对固定特定输入 $x_(delta_0)$，元核计算另外两个输入 $x_(delta_1)$ 和 $x_(delta_2)$ 之间不同的特征空间内积。另注意由于在元核定义 @eq:meta-kernel-definition 中纳入了小参数 $epsilon.alt$，我们应把 $mu_(delta_0 delta_1 delta_2)$ 也看作参数上小的。
+我们称之为#strong[元核]。#footnote[这个对象的另一个名字是#emph[核的微分]，我们可能把它记作 $mu_(delta_0 delta_1 delta_2) arrow.r dif k_(delta_0 delta_1 delta_2)$。这个名-符对突出了我们即将与有限宽网络建立的联系，但在构造更广泛表征学习模型的语境下也许不够一般。] 类似于核方法的核 @eq:kernel-with-features-reprint，元核是参数无关张量，在其最后两个样本指标 $delta_1 arrow.l.r delta_2$ 的交换下对称，并完全由定义模型的固定特征与元特征函数给出。思考 @eq:meta-kernel-definition 的一种方式是：对固定特定输入 $x_(delta_0)$，元核计算另外两个输入 $x_(delta_1)$ 和 $x_(delta_2)$ 之间不同的特征空间内积。另注意由于在元核定义 @eq:meta-kernel-definition 中纳入了小参数 $epsilon.alt$，我们应把 $mu_(delta_0 delta_1 delta_2)$ 也看作参数上小的。
 
 有了这个定义，关系 @eq:nearly-kernel-trick 现在可以简洁地总结为
 
@@ -886,7 +886,7 @@ $ z_i \( x_(dot(beta)) \; theta^star.op \) = sum_(tilde(alpha)_1 \, tilde(alpha)
 
 === 作为非线性模型的有限宽网络
 <subsec:nonlinear-at-finite>
-虽然本节迄今讨论与深度学习框架有些脱节，其中许多内容对你来说仍应相当熟悉。例如，训练结束时有效核公式 @eq:evolving-kernel-methods-kernel 似乎与 NTK 更新 @eq:dNTK-naming 相关，如果我们把元核 $mu_(delta_0 delta_1 delta_2)$ 认同为 dNTK $accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)$，并作出我们在 @subsec:linear-at-infinity 中对核方法核与 NTK 的先前认同。现在让我们使有限宽网络与非线性模型之间的联系更精确。
+虽然本节迄今讨论与深度学习框架有些脱节，其中许多内容对你来说仍应相当熟悉。例如，训练结束时有效核公式 @eq:evolving-kernel-methods-kernel 似乎与 NTK 更新 @eq:dNTK-naming 相关，如果我们把元核 $mu_(delta_0 delta_1 delta_2)$ 认同为 dNTK $accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)$，并作出我们在 @subsec:linear-at-infinity 中对核方法核与 NTK 的先前认同。现在让我们使有限宽网络与非线性模型之间的联系更精确。
 
 首先，对神经网络，让我们通过
 
@@ -929,7 +929,7 @@ $ hat(k)_(i_1 i_2 \; delta_1 delta_2) equiv k_(i_1 i_2 \; delta_1 delta_2)^(upri
 $ hat(mu)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2) & equiv sum_(mu_1 \, nu_1 \,\
 mu_2 \, nu_2) med epsilon.alt lambda_(mu_1 nu_1) lambda_(mu_2 nu_2) hat(psi)_(i_0 \, mu_1 mu_2) \( x_(delta_0) \) thin hat(phi.alt)_(i_1 \, nu_1) \( x_(delta_1) \) thin hat(phi.alt)_(i_2 \, nu_2) \( x_(delta_2) \)\
  & = sum_(mu_1 \, nu_1 \,\
-mu_2 \, nu_2) lambda_(mu_1 nu_1) lambda_(mu_2 nu_2) (frac(d^2 #h(-0.17em) z_(i_0 \; delta_0)^(\( L \)), d theta_(mu_1) d theta_(mu_2)) frac(d z_(i_1 \; delta_1)^(\( L \)), d theta_(nu_1)) frac(d z_(i_2 \; delta_2)^(\( L \)), d theta_(nu_2))) #scale(x: 300%, y: 300%)[\|]_(theta = theta \( t = 0 \)) equiv accent(upright("d") H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( L \)) thin \, $<eq:stochastic-meta-kernel-definition>
+mu_2 \, nu_2) lambda_(mu_1 nu_1) lambda_(mu_2 nu_2) (frac(d^2 #h(-0.17em) z_(i_0 \; delta_0)^(\( L \)), d theta_(mu_1) d theta_(mu_2)) frac(d z_(i_1 \; delta_1)^(\( L \)), d theta_(nu_1)) frac(d z_(i_2 \; delta_2)^(\( L \)), d theta_(nu_2))) #scale(x: 300%, y: 300%)[\|]_(theta = theta \( t = 0 \)) equiv accent(dif H, ̂)_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)^(\( L \)) thin \, $<eq:stochastic-meta-kernel-definition>
 
 其中我们稍推广了先前元核定义 @eq:meta-kernel-definition，纳入学习率张量。#footnote[这里稍更一般的元核定义应被理解为类似稍更一般的核定义 @eq:kernel-with-features-weighted。] 这样，我们现在已把随机元核 @eq:stochastic-meta-kernel-definition 认同为第 $L$ 层随机 dNTK @eq:dNTK-definition。
 
@@ -961,6 +961,6 @@ $ bb(E) [hat(phi.alt)^2] = O #h(-0.17em) (1) thin \, #h(2em) bb(E) [hat(psi) thi
 <deep-learning-a-non-minimal-model-of-representation-learning>
 表征学习是使深度学习激动人心的重要部分。我们的表征学习最小模型向我们表明，我们实际上可以把#emph[学习]分析与#emph[深]分析解耦：简单二次模型 @eq:nonlinear-model-def 对一般特征函数 $phi.alt_j \( x \)$ 与元特征函数 $psi_(j k) \( x \)$ 选择，或对偶地，对核 $k_(delta_1 delta_2)$ 与元核 $mu_(delta_0 delta_1 delta_2)$ 选择，展现非平凡表征学习。特别地，元核使从训练数据学习特征成为可能；我们希望这个更广泛的表征学习模型类本身具有理论和实践意义。
 
-当然，#emph[深]度学习是表征学习的非最小模型，这些核与元核的结构#emph[确实]重要。具体地，对深度神经网络，编码在预激活-NTK-dNTK 联合分布 $p #scale(x: 180%, y: 180%)[\(] z^(\( L \)) \, thin hat(H)^(\( L \)) \, thin accent(upright("d") H, ̂)^(\( L \)) #scale(x: 180%, y: 180%)[\|] cal(D) #scale(x: 180%, y: 180%)[\)]$ 中的这些函数统计由表征群流递归控制——参见 @ch:ngp、@ch:NTKa 和 @sec:dNTK-RG——其细节由底层架构和超参数隐含决定。特别地，我们可以通过记住在把函数逼近应用于特定领域或数据集时，选择 MLP 之外的其他架构可以带来巨大改进，来理解这种 RG 流的重要性：RG 流#emph[就是]深度学习架构的归纳偏置。#footnote[注意我们在本节概述的非线性模型与近核方法形式体系也应描述这些其他深度学习架构，只要它们容许围绕无限宽（或无限通道、无限头）极限展开。特别地，我们这里学到的关于表征学习与训练动力学的一切都可沿用；唯一区别是我们会有不同函数 $phi.alt_(i \, mu) \( x \)$ 和 $psi_(i \, mu nu) \( x \)$，导致不同核与元核 $k_(i_1 i_2 \; delta_1 delta_2)$ 和 $mu_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)$，它们可以从与本书研究不同的递归集构建。] 因此，即使在展现非平凡表征学习的模型集合中，这些选择——初始特征、元特征等等——仍然非常重要。#footnote[在附录 @app:residual 中，我们将通过研究#emph[残差网络]直接探索这个问题的一个方面：这类网络让我们引入一个参数，在单个网络中可解释为以更多层表征群流换取系综中更多有效实现的权衡。]
+当然，#emph[深]度学习是表征学习的非最小模型，这些核与元核的结构#emph[确实]重要。具体地，对深度神经网络，编码在预激活-NTK-dNTK 联合分布 $p #scale(x: 180%, y: 180%)[\(] z^(\( L \)) \, thin hat(H)^(\( L \)) \, thin accent(dif H, ̂)^(\( L \)) #scale(x: 180%, y: 180%)[\|] cal(D) #scale(x: 180%, y: 180%)[\)]$ 中的这些函数统计由表征群流递归控制——参见 @ch:ngp、@ch:NTKa 和 @sec:dNTK-RG——其细节由底层架构和超参数隐含决定。特别地，我们可以通过记住在把函数逼近应用于特定领域或数据集时，选择 MLP 之外的其他架构可以带来巨大改进，来理解这种 RG 流的重要性：RG 流#emph[就是]深度学习架构的归纳偏置。#footnote[注意我们在本节概述的非线性模型与近核方法形式体系也应描述这些其他深度学习架构，只要它们容许围绕无限宽（或无限通道、无限头）极限展开。特别地，我们这里学到的关于表征学习与训练动力学的一切都可沿用；唯一区别是我们会有不同函数 $phi.alt_(i \, mu) \( x \)$ 和 $psi_(i \, mu nu) \( x \)$，导致不同核与元核 $k_(i_1 i_2 \; delta_1 delta_2)$ 和 $mu_(i_0 i_1 i_2 \; delta_0 delta_1 delta_2)$，它们可以从与本书研究不同的递归集构建。] 因此，即使在展现非平凡表征学习的模型集合中，这些选择——初始特征、元特征等等——仍然非常重要。#footnote[在附录 @app:residual 中，我们将通过研究#emph[残差网络]直接探索这个问题的一个方面：这类网络让我们引入一个参数，在单个网络中可解释为以更多层表征群流换取系综中更多有效实现的权衡。]
 
 深度学习的全部力量很可能来自深——即由许多迭代层的深度模型中神经元之间相互作用诱导的#emph[表征群流]——与学习——即有限宽下存在的非线性动力学相互作用诱导的#emph[表征学习]——共同作用。本书呈现的深度学习理论原理，正是让你能完全一般地分析这两个不可约基本要素的原理。

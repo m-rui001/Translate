@@ -1,3 +1,5 @@
+#import "@preview/chemformula:0.1.3": ch as chem
+
 // CeTZ 重绘的关键示意图（中文标注，对照原书图）
 // 原书：J.W. Haverkort, Electrolysers, Fuel Cells and Batteries: Analytical modelling
 #import "@preview/cetz:0.5.3": canvas, draw
@@ -98,11 +100,11 @@
   content((9.55, 3.25), text(size: 10.5pt, weight: "bold", fill: rgb("#173f66"))[阴极], anchor: "center")
   // 质子电渗拖曳
   _arrow((3.15, 2.08), (5.55, 2.08), thickness: 1.3pt)
-  content((3.35, 2.40), text(size: 10pt)[$"H"^+$], anchor: "center")
+  content((3.35, 2.40), text(size: 10pt)[$chem("H+")$], anchor: "center")
   content((4.35, 1.63), text(size: 9pt)[电渗拖曳], anchor: "center")
   // 水的反扩散
   _arrow((8.05, 1.22), (5.65, 1.22), thickness: 1.3pt)
-  content((7.85, 1.52), text(size: 10pt)[$"H"_2 "O"$], anchor: "center")
+  content((7.85, 1.52), text(size: 10pt)[$chem("H2O")$], anchor: "center")
   content((6.85, 0.86), text(size: 9pt)[扩散], anchor: "center")
   // 膜区标注
   content((5.60, 3.83), text(size: 8.6pt, fill: c-grey-d)[灰色区域为质子交换膜], anchor: "center")
@@ -166,7 +168,7 @@
   _darrow((0.75, 3.22), (2.35, 3.22), thickness: 1.4pt)
   content((1.55, 3.70), text(size: 10pt, weight: "bold")[输运方向], anchor: "center")
   // 8 µm 尺寸标注（顶部第一块）
-  let x_top = x0 + (sq + gap) + 0.22
+  let x_top = x0 + (sq + gap)
   _darrow((x_top, y0 + 2 * (sq + gap) + sq + 0.55),
           (x_top + sq, y0 + 2 * (sq + gap) + sq + 0.55),
           thickness: 0.6pt)

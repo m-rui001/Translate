@@ -107,7 +107,12 @@
 
 利用上述关系，可以将优化问题表述为：
 
-#eqn("1.69", $ min_(x_(i j), forall (i,j) in E) quad sum_((i,j) in E) w_(i j) x_(i j) : quad sum_((1,j) in E) x_(1 j) - sum_((j,1) in E) x_(j 1) = 1, quad sum_((6,j) in E) x_(6 j) - sum_((j,6) in E) x_(j 6) = -1, quad sum_((u,j) in E) x_(u j) - sum_((j,u) in E) x_(j u) = 0 quad forall u in \{2, 3, 4, 5\}, quad x_(i j) in \{0, 1\} quad forall (i, j) in E. $)
+#eqn("1.69")[$
+  min_(x_(i j), forall (i,j) in E) quad sum_((i,j) in E) w_(i j) x_(i j) : \
+  quad sum_((1,j) in E) x_(1 j) - sum_((j,1) in E) x_(j 1) = 1, quad sum_((6,j) in E) x_(6 j) - sum_((j,6) in E) x_(j 6) = -1, \
+  quad sum_((u,j) in E) x_(u j) - sum_((j,u) in E) x_(j u) = 0 quad forall u in \{2, 3, 4, 5\}, \
+  quad x_(i j) in \{0, 1\} quad forall (i, j) in E.
+$]
 
 可以看出，这是一个布尔问题 (1.64)。
 

@@ -160,9 +160,10 @@ NG 玻色子可以是作用量中某个场的基本激发。带中间单粒子 N
 
 为看出曲率张量如何进入振幅，让我明确写出最简单的四粒子与五粒子振幅情形：
 
-#eqn("10.25")[$ cal(A)_(a_1 a_2 a_3 a_4)(p_1, p_2, p_3, p_4) = -s_(24) R_(a_1 a_2 a_3 a_4) - s_(34) R_(a_1 a_3 a_2 a_4) , \
-  quad cal(A)_(a_1 a_2 a_3 a_4 a_5)(p_1, p_2, p_3, p_4, p_5) = -s_(45) hat(nabla)_(a_3) R_(a_1 a_4 a_2 a_5) - s_(25) hat(nabla)_(a_4) R_(a_1 a_2 a_3 a_5) \
-  quad - s_(35) hat(nabla)_(a_4) R_(a_1 a_3 a_2 a_5) - s_(34) hat(nabla)_(a_5) R_(a_1 a_3 a_2 a_4) - (s_(24) + s_(45)) hat(nabla)_(a_5) R_(a_1 a_2 a_3 a_4) . $]
+#eqn("10.25")[$ & cal(A)_(a_1 a_2 a_3 a_4)(p_1, p_2, p_3, p_4) = -s_(24) R_(a_1 a_2 a_3 a_4) - s_(34) R_(a_1 a_3 a_2 a_4) , \
+  & cal(A)_(a_1 a_2 a_3 a_4 a_5)(p_1, p_2, p_3, p_4, p_5) = -s_(45) hat(nabla)_(a_3) R_(a_1 a_4 a_2 a_5) \
+  & quad - s_(25) hat(nabla)_(a_4) R_(a_1 a_2 a_3 a_5) - s_(35) hat(nabla)_(a_4) R_(a_1 a_3 a_2 a_5) \
+  & quad - s_(34) hat(nabla)_(a_5) R_(a_1 a_3 a_2 a_4) - (s_(24) + s_(45)) hat(nabla)_(a_5) R_(a_1 a_2 a_3 a_4) . $]
 
 这里我为能量–动量为 $p_i^mu$、味为 $a_i$ 的粒子散射振幅引入了紧凑记号。所有能量–动量（现在及以后）都取向内。变量 $s_(i j) equiv (p_i + p_j)^2$ 把标准曼德尔施塔姆变量推广到任意粒子数过程。最后为记号简洁省略了曲率张量的自变量 $(0)$。
 
@@ -172,8 +173,8 @@ NG 玻色子可以是作用量中某个场的基本激发。带中间单粒子 N
 
 有了上述评论，让我们看结果。第一，四粒子振幅在任一个能量–动量 $p_i^mu$ 取零的极限下消失。这归结为相对论性四粒子散射过程的非常特殊运动学。五粒子振幅更有趣。我们的表达式被设计得使最后一个粒子的软极限透明#footnote[振幅当然在能量–动量与味标签的任何同时置换下不变。这种置换不变性只是隐藏在紧凑表达式（10.25）中。]：
 
-#eqn("10.26")[$ lim_(p_5 -> 0) cal(A)_(a_1 a_2 a_3 a_4 a_5)(p_1, p_2, p_3, p_4, p_5) = -s_(24) hat(nabla)_(a_5) R_(a_1 a_2 a_3 a_4) - s_(34) hat(nabla)_(a_5) R_(a_1 a_3 a_2 a_4) \
-  quad = hat(nabla)_(a_5) cal(A)_(a_1 a_2 a_3 a_4)(p_1, p_2, p_3, p_4) . $]
+#eqn("10.26")[$ & lim_(p_5 -> 0) cal(A)_(a_1 a_2 a_3 a_4 a_5)(p_1, p_2, p_3, p_4, p_5) = -s_(24) hat(nabla)_(a_5) R_(a_1 a_2 a_3 a_4) \
+  & quad - s_(34) hat(nabla)_(a_5) R_(a_1 a_3 a_2 a_4) = hat(nabla)_(a_5) cal(A)_(a_1 a_2 a_3 a_4)(p_1, p_2, p_3, p_4) . $]
 
 这是几何软定理的特例：
 
@@ -350,14 +351,22 @@ DBI 拉格朗日量（10.49）不含任何无导数字段这一事实自动保�
 
 其中 $Lambda_(D+2)$ 是质量量纲为 $D + 2$ 的（非零）常数，$epsilon_(mu nu)$ 是无迹对称参数张量。这是广义局域变换的另一个非平凡例子。为检查（10.56）是否使拉格朗日量（10.55）准不变，只需考察相应作用量平移的变分 $delta_epsilon S_("Gal")$ 关于 $pi$。直接计算给出
 
-#eqn("10.57")[$ (delta(delta_epsilon S_("Gal")))/(delta pi) = 2 sum_(n=0)^D c_n [n(n + 1) X_n + 1/Lambda_(D+2) (D - n)(D - n - 1) X_(n+2)] , \
-  quad X_n equiv epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) epsilon_(mu_n nu_n) product_(i=1)^(n-1) (partial_(mu_i) partial_(nu_i) pi) ; $]
+#eqn("10.57")[$ & (delta(delta_epsilon S_("Gal")))/(delta pi) = 2 sum_(n=0)^D c_n [n(n + 1) X_n \
+  & quad + 1/Lambda_(D+2) (D - n)(D - n - 1) X_(n+2)] , \
+  & X_n equiv epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) \
+  & quad times epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) epsilon_(mu_n nu_n) \
+  & quad times product_(i=1)^(n-1) (partial_(mu_i) partial_(nu_i) pi) ; $]
 
 希望验证的读者可能想利用辅助恒等式
 
-#eqn("10.58")[$ epsilon^(mu_1 ... mu_(n+2) lambda_(n+3) ... lambda_D) epsilon^(nu_1 ... nu_(n+2) lambda_(n+3) ... lambda_D) epsilon_(mu_(n+2) nu_(n+2)) product_(i=1)^(n+1) (partial_(mu_i) partial_(nu_i) pi) \
-  quad = 1/((D - n)(D - n - 1)) epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) \
-  quad times [epsilon_(alpha beta) n (partial_alpha partial_(mu_n) pi)(partial_beta partial_(nu_n) pi) product_(i=1)^(n-1) (partial_(mu_i) partial_(nu_i) pi) - (partial_alpha partial_beta pi) product_(i=1)^n (partial_(mu_i) partial_(nu_i) pi)] . $]
+#eqn("10.58")[$ & epsilon^(mu_1 ... mu_(n+2) lambda_(n+3) ... lambda_D) \
+  & quad times epsilon^(nu_1 ... nu_(n+2) lambda_(n+3) ... lambda_D) epsilon_(mu_(n+2) nu_(n+2)) \
+  & quad times product_(i=1)^(n+1) (partial_(mu_i) partial_(nu_i) pi) \
+  & = 1/((D - n)(D - n - 1)) epsilon^(mu_1 ... mu_n lambda_(n+1) ... lambda_D) \
+  & quad times epsilon^(nu_1 ... nu_n lambda_(n+1) ... lambda_D) \
+  & quad times [epsilon_(alpha beta n) (partial_alpha partial_(mu_n) pi)(partial_beta partial_(nu_n) pi) \
+  & quad quad times product_(i=1)^(n-1) (partial_(mu_i) partial_(nu_i) pi) \
+  & quad quad - (partial_alpha partial_beta pi) product_(i=1)^n (partial_(mu_i) partial_(nu_i) pi)] . $]
 
 拉格朗日量（10.55）的准不变性现在等价于（10.57）消失，导致耦合 $c_n$ 的递推关系，其解为
 

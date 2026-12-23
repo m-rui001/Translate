@@ -428,7 +428,7 @@ $(i i)$ $alpha n o t i n F$ 且 $alpha^2 in F$。
 #exer("2.15")[证明每个旋转 $A in op("SO")(3)$ 都固定一条轴。［提示：考虑 $A$ 的特征值。］]
 
 #exer("2.16")[对于 $v in H_0$ 以及 $beta in H_0 setminus {0}$，考虑映射
-$ v mapsto - beta^(-1) v beta in H_0 $。
+$ v mapsto - beta^(-1) v beta in H_0 。$
 证明此映射是关于平面 ${w in H_0 : beta w = 0}$ 的反射。（例如，取 $beta = i$ 时，该映射为
 $xi + y j + z k mapsto -xi + y j + z k$。）]
 
@@ -437,25 +437,25 @@ $xi + y j + z k mapsto -xi + y j + z k$。）]
 (a) 证明映射
 $ (H_1 times H_1) d a s h v H arrow.r H,quad x mapsto alpha x beta^(-1) $
 定义了 $H_1 times H_1$ 在 $H tilde.eq bb(R)^4$ 上的一个（左）作用，从而给出群同态
-$ phi: H_1 times H_1 arrow.r op("O")(4) $。
+$ phi: H_1 times H_1 arrow.r op("O")(4) 。$
 
 (b) 证明 $phi$ 满射到 $op("SO")(4) subset op("O")(4)$ 上。［提示：如果 $A in op("SO")(4)$ 固定 $1 in H$，那么 $A$ 限制在 $H_0$ 上是一个旋转，因而由共轭给出。更一般地，若 $A 1 = alpha$，考虑 $x mapsto alpha^(-1) A x$。］
 
 (c) 证明 $phi$ 的核是对角嵌入的 ${plus.minus 1}$，从而有正合序列
-$ 1 arrow.r {plus.minus 1} arrow.r SU(2) times SU(2) arrow.r SO(4) arrow.r 1 $。
+$ 1 arrow.r {plus.minus 1} arrow.r SU(2) times SU(2) arrow.r SO(4) arrow.r 1 。$
 
 ［更一般地，对于 $n ge 3$，$op("SO")(n)$ 的万有覆盖是一个称为自旋群 $Spin(n)$ 的二重覆盖。因此，推论 2.4.21 表明 $Spin(3) tilde.eq SU(2)$，而本习题表明 $Spin(4) tilde.eq SU(2) times SU(2)$。进一步阅读参见 Fulton–Harris [FH91, Lecture 20]。］]
 
 #exer("2.18")[令 $rho_(u,theta): bb(R)^3 arrow.r bb(R)^3$ 表示绕轴 $u in bb(R)^3 tilde.eq H_0$ 逆时针旋转角度 $theta$，其中 $norm(u) = 1$。证明 Rodrigues 旋转公式：对于所有 $v in bb(R)^3$，
-$ rho_(u,theta)(v) = (cos theta)v + (sin theta)(u times v) + (1 - cos theta)(u dot v)u $，
+$ rho_(u,theta)(v) = (cos theta)v + (sin theta)(u times v) + (1 - cos theta)(u dot v)u ，$
 其中 $u times v$ 和 $u dot v$ 分别为叉积和点积。]
 
 #exer("2.19")[验证映射 (2.4.24) 是 $H$ 上的一个三线性交错形式，即证明当三个自变量中的任意两个固定时，该形式关于第三个变量是线性的，并且当两个自变量相等时取值为零。]
 
 #exer("2.20")[令 $B$ 为 $F$ 上的一个四元数代数，并令 $M_2(B)$ 为 $B$ 上的 $2 times 2$ 矩阵环。（在定义矩阵乘法时务必小心：$B$ 是非交换的！）考虑 Cayley 行列式：
-$ C d e t: M_2(B) arrow.r B $，
+$ C d e t: M_2(B) arrow.r B ，$
 并且
-$ C d e t(mat(alpha, beta; gamma, delta)) = alpha delta - gamma beta $。
+$ C d e t(mat(alpha, beta; gamma, delta)) = alpha delta - gamma beta 。$
 
 (a) 证明 $C d e t$ 关于矩阵的行和列分别是 $F$-多线性的。
 

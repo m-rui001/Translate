@@ -62,7 +62,7 @@
   // 二级标题：章
   show heading.where(level: 2): it => {
     block(above: 1.1em, below: 1.0em, width: 100%)[
-      #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
+      #set par(first-line-indent: 0pt, justify: false, leading: 0.62em, linebreaks: "optimized")
       #line(length: 100%, stroke: 1.5pt + c-main)
       #v(0.75em)
       #text(size: 16.8pt, weight: "bold", fill: c-main-d, it.body)
@@ -143,6 +143,7 @@
 // 图注：88% 宽、两端对齐、行距 0.72em
 #let figcap(num, cap) = align(center)[
   #block(width: 88%)[
+    #set align(left)
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 9.1pt)[#text(weight: "bold", fill: c-main-d)[图 #num]　#cap]
   ]
@@ -179,6 +180,7 @@
   #set par(first-line-indent: 0pt, justify: false)
   #align(center)[
     #block(width: 88%)[
+      #set align(left)
       #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
       #text(size: 9.1pt)[#text(weight: "bold", fill: c-main-d)[表 #num]　#cap]
     ]

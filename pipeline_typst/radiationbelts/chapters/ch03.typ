@@ -64,8 +64,8 @@
 
 === 3.2.1　Vlasov 方程与 Boltzmann 方程
 
-我们通过引入粒子种类 $alpha$ 的分布函数 $f_alpha (bold(r), bold(p), t)$ 的 Vlasov 方程来开始统计等离子体物理的讨论。由于磁层中的背景等离子体是非相对论性的，我们令洛伦兹因子 $gamma = 1$。非相对论分布函数 $f_alpha (bold(r), bold(v), t)$ 表示在时刻 $t$ 六维相空间 $(bold(r), bold(v))*$ 的体积元 $"d"x "d"y "d"z "d"v_x "d"v_y "d"v_z$ 中的粒子数密度。下面我们使用归一化
-#eqn("3.13")[$ integral_("Vps") f_alpha (bold(r), bold(v), t) "d"^3 bold(r) "d"^3 bold(v) = N , $]
+我们通过引入粒子种类 $alpha$ 的分布函数 $f_alpha (bold(r), bold(p), t)$ 的 Vlasov 方程来开始统计等离子体物理的讨论。由于磁层中的背景等离子体是非相对论性的，我们令洛伦兹因子 $gamma = 1$。非相对论分布函数 $f_alpha (bold(r), bold(v), t)$ 表示在时刻 $t$ 六维相空间 $(bold(r), bold(v))*$ 的体积元 $dif x dif y dif z dif v_x dif v_y dif v_z$ 中的粒子数密度。下面我们使用归一化
+#eqn("3.13")[$ integral_("Vps") f_alpha (bold(r), bold(v), t) dif^3 bold(r) dif^3 bold(v) = N , $]
 其中积分遍及相空间体积 $V_"ps"$，$N$ 是该体积中所有粒子的数目#footnote[在等离子体理论中，分布函数常归一化为 1，此时它描述在给定时刻在相空间给定位置找到一个粒子的概率。当假设等离子体均匀且平均密度可以移到速度积分之外时，这很方便。我们将在第 4、5 章推导动理学色散方程时采用归一化为 1 的做法。]。在 $(bold(r), bold(v))$ 空间中，$f$ 的 SI 单位是 $"m"^(-6) "s"^3$。如果分布函数以 $(bold(r), bold(p))$ 空间给出（情况常常如此），其 SI 单位是 $"m"^(-6) "kg"^(-3) "s"^3$。
 
 假设作用在等离子体粒子上的唯一力是洛伦兹力，分布函数的时间演化 $partial f_alpha\/partial t$ 由 Vlasov 方程给出：
@@ -85,9 +85,9 @@ Vlasov 方程是相空间中 $f_alpha$ 的守恒律。它在形式上类似于�
 其中碰撞项 $(d f_alpha\/d t)_c$ 通常是速度的复杂函数，取决于粒子相互作用的类型。在无碰撞等离子体中，有时把电磁涨落与背景场分开并形式上把它们描述为碰撞项是方便的，正如我们将在准线性理论的语境中看到的（第 6 章）。
 
 除了守恒粒子数 $N$ 之外，Vlasov 方程还有其他几个重要性质。例如，它守恒由下式定义的熵：
-#eqn("3.18")[$ S = -sum_alpha integral f_alpha ln f_alpha "d"^3 bold(r) "d"^3 bold(v) , $]
+#eqn("3.18")[$ S = -sum_alpha integral f_alpha ln f_alpha dif^3 bold(r) dif^3 bold(v) , $]
 通过计算
-#eqn("3.19")[$ (d S)/(d t) = -sum_alpha integral ((d f_alpha)/(d t) ln f_alpha + (d f_alpha)/(d t)) "d"^3 bold(r) "d"^3 bold(v) = 0 $]
+#eqn("3.19")[$ (d S)/(d t) = -sum_alpha integral ((d f_alpha)/(d t) ln f_alpha + (d f_alpha)/(d t)) dif^3 bold(r) dif^3 bold(v) = 0 $]
 即可看出这一点。这在我们于第 4.2 节讨论重要的朗道阻尼机制时很重要。
 
 空间等离子体物理中特别重要的一点是，Vlasov 方程有许多平衡解。在碰撞气体的统计物理中，Boltzmann 的 H 定理指出，在碰撞时间尺度上存在唯一的平衡，即麦克斯韦分布。辐射带物理中的相关时间尺度远短于平均碰撞时间，我们可以令 $partial f\/partial t|_c -> 0$。因此非麦克斯韦分布可以比我们所研究的物理过程存在得更久。
@@ -95,23 +95,23 @@ Vlasov 方程是相空间中 $f_alpha$ 的守恒律。它在形式上类似于�
 === 3.2.2　宏观变量与方程
 
 我们把宏观等离子体量定义为分布函数的速度矩：
-$ integral f "d"^3 bold(v) ; quad integral bold(v) f "d"^3 bold(v) ; quad integral bold(v) bold(v) f "d"^3 bold(v) . $
+$ integral f dif^3 bold(v) ; quad integral bold(v) f dif^3 bold(v) ; quad integral bold(v) bold(v) f dif^3 bold(v) . $
 空间体积 $V$ 中的平均密度为 $chevron.l n chevron.r = N\/V$。粒子密度 $n$ 则是空间和时间的函数。它可以表示为分布函数的零阶速度矩：
-#eqn("3.20")[$ n(bold(r), t) = integral f(bold(r), bold(v), t) "d"^3 bold(v) . $]
+#eqn("3.20")[$ n(bold(r), t) = integral f(bold(r), bold(v), t) dif^3 bold(v) . $]
 在等离子体中，不同的粒子群（以 $alpha$ 标记）可能有不同的分布，因而有不同的速度矩（$n_alpha (bold(r), t)$ 等）。如果给定种类的粒子电荷为 $q_alpha$，该种类的电荷密度为
 #eqn("3.21")[$ rho_alpha = q_alpha n_alpha . $]
 一阶矩给出粒子通量
-#eqn("3.22")[$ bold(Gamma)_alpha (bold(r), t) = integral bold(v) f_alpha (bold(r), bold(v), t) "d"^3 bold(v) . $]
+#eqn("3.22")[$ bold(Gamma)_alpha (bold(r), t) = integral bold(v) f_alpha (bold(r), bold(v), t) dif^3 bold(v) . $]
 用粒子密度除之，得到宏观速度
-#eqn("3.23")[$ bold(V)_alpha (bold(r), t) = (integral bold(v) f_alpha (bold(r), bold(v), t) "d"^3 bold(v))/(integral f_alpha (bold(r), bold(v), t) "d"^3 bold(v)) . $]
+#eqn("3.23")[$ bold(V)_alpha (bold(r), t) = (integral bold(v) f_alpha (bold(r), bold(v), t) dif^3 bold(v))/(integral f_alpha (bold(r), bold(v), t) dif^3 bold(v)) . $]
 有了这些，我们可以把电流密度写成
 #eqn("3.24")[$ bold(J)_alpha (bold(r), t) = q_alpha bold(Gamma)_alpha = q_alpha n_alpha bold(V)_alpha . $]
 二阶矩定义压力张量
-#eqn("3.25")[$ bold(P)_alpha (bold(r), t) = m_alpha integral (bold(v) - bold(V)_alpha)(bold(v) - bold(V)_alpha) f_alpha (bold(r), bold(v), t) "d"^3 bold(v) , $]
+#eqn("3.25")[$ bold(P)_alpha (bold(r), t) = m_alpha integral (bold(v) - bold(V)_alpha)(bold(v) - bold(V)_alpha) f_alpha (bold(r), bold(v), t) dif^3 bold(v) , $]
 在球对称情况下它简化为标量压力
-#eqn("3.26")[$ P_alpha (bold(r), t) = (m_alpha)/3 integral (bold(v) - bold(V)_alpha)^2 f_alpha (bold(r), bold(v), t) "d"^3 bold(v) = n_alpha k_B T_alpha . $]
+#eqn("3.26")[$ P_alpha (bold(r), t) = (m_alpha)/3 integral (bold(v) - bold(V)_alpha)^2 f_alpha (bold(r), bold(v), t) dif^3 bold(v) = n_alpha k_B T_alpha . $]
 这里我们引入了玻尔兹曼常数 $k_B$ 和温度 $T_alpha$。在随速度 $bold(V)_alpha$ 运动的参考系中，温度由下式给出：
-#eqn("3.27")[$ 3/2 k_B T_alpha (bold(r), t) = (m_alpha)/2 (integral v^2 f_alpha (bold(r), bold(v), t) "d"^3 bold(v))/(integral f_alpha (bold(r), bold(v), t) "d"^3 bold(v)) . $]
+#eqn("3.27")[$ 3/2 k_B T_alpha (bold(r), t) = (m_alpha)/2 (integral v^2 f_alpha (bold(r), bold(v), t) dif^3 bold(v))/(integral f_alpha (bold(r), bold(v), t) dif^3 bold(v)) . $]
 对麦克斯韦分布，$T_alpha$ 就是经典热力学的温度。在热平衡中，德拜球内含有大量粒子的等离子体可以视为理想气体，其状态方程由（3.26）给出。然而在无碰撞等离子体中，平衡分布可能远离麦克斯韦分布，使温度在等离子体物理中成为一个不平凡的概念。
 
 粒子压力与磁压（磁能密度，$B^2\/(2 mu_0)$）之比是等离子体 beta：
@@ -163,8 +163,8 @@ $ integral f "d"^3 bold(v) ; quad integral bold(v) f "d"^3 bold(v) ; quad integr
 
 函数 $f(bold(r), bold(p), t)$ 可以看作等离子体理论家的分布函数，它的一阶速度矩是粒子通量。然而分布函数不能直接测量。观测到的是到达探测器的粒子通量。经验方法是从观测确定通量，然后建立通量与分布函数的关系。
 
-我们首先定义微分单向通量 $j$ 为：在单位时间 $"d"t$、单位立体角 $"d"Omega$ 和单位动能 $"d"W$ 内，来自给定入射方向（单位矢量 $bold(i)$）撞击垂直于入射方向、面积为 $"d"A$ 的表面的粒子数 $"d"N$。因此我们写
-#eqn("3.42")[$ "d"N = j "d"A "d"t "d"Omega "d"W . $]
+我们首先定义微分单向通量 $j$ 为：在单位时间 $dif t$、单位立体角 $dif Omega$ 和单位动能 $dif W$ 内，来自给定入射方向（单位矢量 $bold(i)$）撞击垂直于入射方向、面积为 $dif A$ 的表面的粒子数 $dif N$。因此我们写
+#eqn("3.42")[$ dif N = j dif A dif t dif Omega dif W . $]
 在理想世界中，微分单向通量
 #eqn("3.43")[$ j = j(bold(r), bold(i), W, t) $]
 包含粒子在给定时刻的空间（$bold(r)$）、角度（$bold(i)$）和能量（$W$）分布的全部信息。通量 $j$ 是理想方向性仪器测量的量。它通常以 $"cm"^(-2) "s"^(-1) "ster"^(-1) "keV"^(-1)$ 为单位给出，也有文献使用 SI 单位。根据观测粒子的能量范围，能量标度可能按 keV、MeV 或 GeV 排列。因此，注意数据呈现中的 10 的幂很重要。
@@ -172,23 +172,23 @@ $ integral f "d"^3 bold(v) ; quad integral bold(v) f "d"^3 bold(v) ; quad integr
 真实粒子探测器不是平面。它们可能由复杂的飞行时间测量装置、电偏转器和磁偏转器、探测板叠层等组成。此外，真实探测器不采样无限小的立体角或能量间隔。因此从探测器计数率到通量的转换需要考虑仪器的灵敏度、分辨率和位形，当然还需要仔细的刻度。
 
 真实探测器有低能截止。如果没有什么限制更高能量的粒子到达探测器，通量方便地表示为积分单向通量#footnote[这里假设能量高到穿过探测器而不留痕迹的粒子通量可以忽略，积分上限可以设为无穷大。]：
-#eqn("3.44")[$ j_(>E) = integral_E^infinity j "d"W . $]
+#eqn("3.44")[$ j_(>E) = integral_E^infinity j dif W . $]
 其他重要概念是全向微分通量 $J$，定义为
-#eqn("3.45")[$ J = integral_(4 pi) j "d"Omega $]
+#eqn("3.45")[$ J = integral_(4 pi) j dif Omega $]
 以及相应的全向积分通量
-#eqn("3.46")[$ J_(>E) = integral_E^infinity J "d"W . $]
-在辐射带中，粒子在地磁场中运动。假设粒子分布函数在局地均匀磁场 $bold(B)$ 中是光滑的。磁场方向为参考系提供了一个天然轴。入射方向 $bold(i)$ 由粒子的投掷角 $alpha$（2.6）以及绕 $bold(B)$ 的方位角 $phi$ 给出。如果粒子在回旋相位上均匀分布，即分布是回旋对称的，则入射角和 $j$ 在方向上只依赖于 $alpha$。考虑投掷角位于区间 $(alpha, alpha + "d"alpha)$ 内、来自所有方位方向的粒子，立体角元为 $"d"Omega = 2 pi sin alpha "d"alpha$。现在，单位时间、单位垂直面积和单位能量穿过给定点的粒子数可以表示为
-#eqn("3.47")[$ ("d"N)/("d"A "d"W "d"t) = 2 pi j sin alpha "d"alpha = -2 pi j "d"(cos alpha) . $]
+#eqn("3.46")[$ J_(>E) = integral_E^infinity J dif W . $]
+在辐射带中，粒子在地磁场中运动。假设粒子分布函数在局地均匀磁场 $bold(B)$ 中是光滑的。磁场方向为参考系提供了一个天然轴。入射方向 $bold(i)$ 由粒子的投掷角 $alpha$（2.6）以及绕 $bold(B)$ 的方位角 $phi$ 给出。如果粒子在回旋相位上均匀分布，即分布是回旋对称的，则入射角和 $j$ 在方向上只依赖于 $alpha$。考虑投掷角位于区间 $(alpha, alpha + dif alpha)$ 内、来自所有方位方向的粒子，立体角元为 $dif Omega = 2 pi sin alpha dif alpha$。现在，单位时间、单位垂直面积和单位能量穿过给定点的粒子数可以表示为
+#eqn("3.47")[$ (dif N)/(dif A dif W dif t) = 2 pi j sin alpha dif alpha = -2 pi j dif (cos alpha) . $]
 如果入射粒子数只取决于接收立体角的大小而与入射方向无关，即 $j$ 相对于 $alpha$ 为常数，则通量称为各向同性的：
-#eqn("3.48")[$ ("d"N)/("d"(cos alpha)) = "const" . $]
-因此，在各向同性分布中，从相等的投掷角余弦区间到达探测器的粒子数相等#footnote[文献中常使用记号 $mu = cos alpha$。由于我们把 $mu$ 保留给磁矩，这里更愿意写 $"d"(cos alpha)$。]：
-#eqn("3.49")[$ j = j(bold(r), "d"(cos alpha), W, t) , $]
+#eqn("3.48")[$ (dif N)/(dif (cos alpha)) = "const" . $]
+因此，在各向同性分布中，从相等的投掷角余弦区间到达探测器的粒子数相等#footnote[文献中常使用记号 $mu = cos alpha$。由于我们把 $mu$ 保留给磁矩，这里更愿意写 $dif (cos alpha)$。]：
+#eqn("3.49")[$ j = j(bold(r), dif (cos alpha), W, t) , $]
 全向通量为
-#eqn("3.50")[$ J = 4 pi integral_0^1 j "d"(cos alpha) = 4 pi j . $]
+#eqn("3.50")[$ J = 4 pi integral_0^1 j dif (cos alpha) = 4 pi j . $]
 在没有源和汇的情况下，统计物理的刘维尔定理指出相空间密度 $f_p (bold(r), bold(p), t)$ 沿相空间中任意动力学轨迹为常数：
-#eqn("3.51")[$ f_p = ("d"N)/(dif x dif y dif z dif p_x dif p_y dif p_z) = "const" . $]
+#eqn("3.51")[$ f_p = (dif N)/(dif x dif y dif z dif p_x dif p_y dif p_z) = "const" . $]
 令 $z$ 轴沿速度矢量。则 $dif x dif y = dif A$，$dif z = v dif t$，且 $dif p_x dif p_y dif p_z = p^2 dif p sin alpha dif alpha dif phi = p^2 dif p dif Omega$。此外 $v dif p = dif W$，利用（3.47），微分单向通量与相空间密度的关系为
-#eqn("3.52")[$ f_p = ("d"N)/(p^2 dif A dif t dif Omega dif W) = j/p^2 . $]
+#eqn("3.52")[$ f_p = (dif N)/(p^2 dif A dif t dif Omega dif W) = j/p^2 . $]
 对非相对论粒子 $f_p approx j \/ (2 m W)$。我们通过写 $f = m^3 f_p$ 保留前几节的速度空间分布函数，其中 $m$ 是粒子质量。因此在速度空间中我们可以写
 #eqn("3.53")[$ j = v^2/m f(v) . $]
 
@@ -249,7 +249,7 @@ $ integral f "d"^3 bold(v) ; quad integral bold(v) f "d"^3 bold(v) ; quad integr
 == 3.5　作用积分与相空间密度
 
 在辐射带研究中，通常把相空间密度表示为第 2 章讨论的作用积分的函数：
-$ J_i = 1/(2 pi) integral (bold(p)_i + q bold(A)) dot "d"bold(s)_i $
+$ J_i = 1/(2 pi) integral (bold(p)_i + q bold(A)) dot dif bold(s)_i $
 并带有相伴的相位角 $phi_i$。对于与磁矩、反弹运动以及粒子漂移路径所包围磁通量相关的积分集合 ${mu, J, Phi}$，相位角分别是回旋相位、反弹相位和漂移相位。
 
 如果所有作用积分 $mu$、$J$ 和 $Phi$ 都是绝热不变量，相空间密度可以对相位角平均，六维相空间简化为坐标为 ${mu, J, Phi}$ 的三维空间。让我们暂时把相位角平均的相空间密度记为
@@ -257,7 +257,7 @@ $ J_i = 1/(2 pi) integral (bold(p)_i + q bold(A)) dot "d"bold(s)_i $
 函数 $f$ 一般并不满足刘维尔定理，即它沿粒子轨迹不是常数，因为它表示对沿不同动力学轨迹到达观测点的粒子所作的相位平均。
 
 虽然三元组 ${mu, J, Phi}$ 似乎是内磁层近偶极磁场中最自然的坐标集，但它并不总是最实用的。如第 2.4.2 节所讨论，$mu$ 和 $J$ 都依赖于粒子动量。习惯上用纯磁场几何量 $K$（式（2.57））代替 $J$：
-$ K = J/sqrt(8 m mu) = integral_(s_m)^(s'_m) [B_m - B(s)]^(1\/2) "d"s . $
+$ K = J/sqrt(8 m mu) = integral_(s_m)^(s'_m) [B_m - B(s)]^(1\/2) dif s . $
 此外，在辐射带研究中 $Phi$ 常被 $L$ 或 $L^*$ 代替（式（2.85））。然而注意，$L^*$ 依赖于偶极矩，因此由于地磁场的缓慢长期变化而在很长时间尺度上演化。这可以从长寿命卫星（例如 SAMPEX，它在 1992–2012 年返回了几乎两个完整太阳活动周的数据）的辐射带数据中看到。因此，坐标 ${mu, K, Phi}$ 可能更值得推荐用于辐射带模型（见例如 Schulz 1996）。在个别事件的研究中，三元组 ${mu, K, L^*}$ 完全合适。
 
 相空间密度（PSD）$f(mu, K, L^*)$ 是研究粒子加速和输运过程、评估磁场模型以及交叉刻度仪器时强大而广泛使用的工具。然而，从粒子观测准确确定它绝非易事（见例如 Green and Kivelson 2004；Morley et al. 2013）。观测通量的不完全、观测的时空限制以及磁场模型的不准确性都会造成误差棒，并要求在解释计算出的 PSD 时保持谨慎。在不变量坐标中，只有 $mu$ 可以直接从原位数据确定，而 $K$ 和 $L^*$ 的计算需要使用磁场模型。

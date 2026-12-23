@@ -85,7 +85,8 @@
 
 现在，我们来求解一个存在历史创伤且需要缓解疼痛的原住民社群中的纳什均衡。个人 $i$ 只能控制自己的决策，因此在纳什推测下，会在时间约束 $t_i + g_i + ell_i + p_i = e(tau)$ 下，通过选择 $t_i$、$g_i$、$ell_i$ 和 $p_i$ 来最大化式 (6.5)。#footnote[与之前一样，纳什（非合作）行为低估了“归属感”对均衡福祉的影响。] 该约束可用于消去 $ell_i$，并对 $t_i$、$g_i$ 和 $p_i$ 进行无约束优化。对式 (6.5) 关于这三个变量求导，在利用对称性并去掉下标后化简相应表达式，解三个一阶条件，再利用时间约束，便得到“归属均衡”的解——记作四元组 $(tilde(t)^*, tilde(g)^*, tilde(ell)^*, tilde(p)^*)$，细节见本章附录——如下：
 
-#eqn("6.6", $ tilde(t)^* = (alpha mu rho)/((alpha mu + beta)rho + n(gamma + tau)) e(tau), quad tilde(g)^* = (beta rho)/((alpha mu + beta)rho + n(gamma + tau)) e(tau), quad tilde(ell)^* = (n gamma)/((alpha mu + beta)rho + n(gamma + tau)) e(tau), quad tilde(p)^* = (n tau)/((alpha mu + beta)rho + n(gamma + tau)) e(tau), $)
+#eqn("6.6", $ tilde(t)^* = (alpha mu rho)/((alpha mu + beta)rho + n(gamma + tau)) e(tau), quad tilde(g)^* = (beta rho)/((alpha mu + beta)rho + n(gamma + tau)) e(tau), \
+  tilde(ell)^* = (n gamma)/((alpha mu + beta)rho + n(gamma + tau)) e(tau), quad tilde(p)^* = (n tau)/((alpha mu + beta)rho + n(gamma + tau)) e(tau), $)
 
 其中 $rho equiv 1 + (n - 1) sigma$，且当 $sigma = 0$ 时 $rho$ 为 1，当 $sigma = 1$ 时为 $n$。参数 $rho$ 在 $sigma > 0$ 时起作用。群体规模 $n$ 的增加，会通过 $rho$ 激励个人对集体投入更多努力，因为当 $n$ 增加时，他涉偏好会把更多成员的福祉纳入个人计算。当归属感 $sigma$ 增加时，$rho$ 的相应增加是其 $(n - 1)$ 倍。式 (6.6) 中其他地方的 $n$ 出现，则捕捉了在食物和文化物品生产中搭便车的标准激励——当 $n$ 增加时，这种激励会被放大。这是因为在更大的团队（更高的 $n$）中，食物方面搭便车给自身带来的成本更小，从而鼓励更多搭便车。（对文化物品贡献中也存在搭便车，但偷懒者承担偷懒的全部成本，而不是文化物品下降的 $1 \/ n$。）相比之下，当 $sigma > 0$ 时，更高 $n$ 通过 $rho$ 产生的效应方向相反：随着 $n$ 增加，因为需要关心的人更多，个人会投入更多努力。然而，当 $sigma < 1$ 时，较大群体规模的标准搭便车问题压过归属感效应。当 $sigma = 1$ 时，搭便车被 $rho$ 完全抵消，即便在纳什均衡中，社群的边沁式福利也对所有 $n$ 达到最大。这正如所料，因为社群每个成员在决策中把每个其他成员的福祉都置于与自己同等的地位。
 

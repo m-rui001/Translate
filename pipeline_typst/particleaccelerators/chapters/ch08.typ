@@ -158,9 +158,13 @@ $)
 Floquet 建立\[23\]，带周期系数的 Hill 二阶微分方程的两个独立解具有形式\[24\]
 
 #eqn("8.12", $
-{u_1 ( s ) = sqrt(beta_(upright("u")) ( s )) thin e^(i integral_0^s frac(d s, beta_(upright("u")) ( s )))\
-d u_1 ( s ) / d s = frac(i - alpha_(upright("u")) ( s ), beta_(upright("u")) ( s )) thin u_1 ( s ) quad upright("and") quad {u_2 ( s ) = u_1^(*) ( s )\
-d u_2 ( s ) / d s = d u_1^(*) ( s ) / d s
+cases(delim: "{",
+  u_1 ( s ) & = sqrt(beta_(upright("u")) ( s )) thin e^(i integral_0^s frac(d s, beta_(upright("u")) ( s ))),
+  d u_1 ( s ) / d s & = frac(i - alpha_(upright("u")) ( s ), beta_(upright("u")) ( s )) thin u_1 ( s )
+) quad upright("and") quad cases(delim: "{",
+  u_2 ( s ) & = u_1^(*) ( s ),
+  d u_2 ( s ) / d s & = d u_1^(*) ( s ) / d s
+)
 $)
 
 其中 $beta_(upright("u")) ( s )$ 和 $alpha_(upright("u")) ( s ) = - beta'_(upright("u")) ( s ) / 2$ 是周期函数，由此得出
@@ -174,8 +178,10 @@ $)
 ，其中$integral_(upright(s_0))^s frac(d s, beta_(upright("u")) ( s ))$是电子感应加速器相位超前，从原点$s_0$开始。希尔方程的实数解是线性组合$A thin u_1 ( s ) + A^(*) thin u_2^(*) ( s )$。将$A = 1 / 2 sqrt(epsilon_(upright("u")) / pi) e^(i phi.alt)$按照常规记法，$phi.alt$原点$s = s_0$的运动相位，式（8.11）的通解为
 
 #eqn("8.14", $
-{u ( s ) = sqrt(beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi) thin cos (integral_(upright(s_0))^s frac(d s, beta_(upright("u"))) + phi.alt)\
-u' ( s ) = - sqrt(frac(epsilon_(upright("u")) / pi, beta_(upright("u")) ( s ))) thin sin (integral_(upright(s_0))^s frac(d s, beta_(upright("u"))) + phi.alt) + alpha_(upright("u")) ( s ) thin cos (integral_(upright(s_0))^s frac(d s, beta_(upright("u"))) + phi.alt)
+cases(delim: "{",
+  u ( s ) & = sqrt(beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi) thin cos (integral_(upright(s_0))^s frac(d s, beta_(upright("u"))) + phi.alt),
+  u' ( s ) & = - sqrt(frac(epsilon_(upright("u")) / pi, beta_(upright("u")) ( s ))) thin sin (integral_(upright(s_0))^s frac(d s, beta_(upright("u"))) + phi.alt) + alpha_(upright("u")) ( s ) thin cos (integral_(upright(s_0))^s frac(d s, beta_(upright("u"))) + phi.alt)
+)
 $)
 
 运动的 Courant-Snyder 不变量为
@@ -223,8 +229,10 @@ $)
 代入$nu_(upright("u")) s / R$到$integral frac(d s, beta_(upright("u")) ( s ))$，得到近似解
 
 #eqn("8.21", $
-{u ( s ) approx sqrt(beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi) thin cos (nu_(upright("u")) s / R + phi.alt)\
-u' ( s ) approx - sqrt(frac(epsilon_(upright("u")) / pi, beta_(upright("u")) ( s ))) thin sin (nu_(upright("u")) s / R + phi.alt) + alpha_(upright("u")) ( s ) thin cos (nu_(upright("u")) s / R + phi.alt)
+cases(delim: "{",
+  u ( s ) & approx sqrt(beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi) thin cos (nu_(upright("u")) s / R + phi.alt),
+  u' ( s ) & approx - sqrt(frac(epsilon_(upright("u")) / pi, beta_(upright("u")) ( s ))) thin sin (nu_(upright("u")) s / R + phi.alt) + alpha_(upright("u")) ( s ) thin cos (nu_(upright("u")) s / R + phi.alt)
+)
 $)
 
 束流包络
@@ -318,8 +326,10 @@ $)
 通常，对于$cal(C) = 2 pi R approx 70$ m 圆周环，#footnote[SATURNE 1 弱聚焦同步加速器案例（图 8.1），参见。 练习 8.1，表 8.1]; 从注入（3.6 MeV 质子）时的$beta = v / c approx 0.09$ 加速到最高能量（3 GeV）时的$beta approx 1$，即公转周期$T_(upright("rev")) = cal(C) / beta c$ 和频率 $omega_(upright("rev")) / 2 pi = 1 / T_(upright("rev"))$ 跨度
 
 #eqblock($
-{T_(upright("rev")) : 2.6 thin mu upright("s") arrow.r 0.24 thin mu upright("s")\
-f_(upright("rev")) : 380 thin upright("kHz") arrow.r 4.2 thin upright("MHz")
+cases(delim: "{",
+  T_(upright("rev")) & : 2.6 thin mu upright("s") arrow.r 0.24 thin mu upright("s"),
+  f_(upright("rev")) & : 380 thin upright("kHz") arrow.r 4.2 thin upright("MHz")
+)
 $)
 
 能量增益
@@ -387,8 +397,10 @@ $)
 型腔处
 
 #eqblock($
-{u_2 = u\
-u'_2 approx p_(upright("u")) / p_(upright("s")) ( 1 - frac(d p, p) ) = u' ( 1 - frac(d p, p) )
+cases(delim: "{",
+  u_2 & = u,
+  u'_2 & approx p_(upright("u")) / p_(upright("s")) ( 1 - frac(d p, p) ) = u' ( 1 - frac(d p, p) )
+)
 $)
 
 以矩阵形式，

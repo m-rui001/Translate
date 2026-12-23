@@ -49,6 +49,9 @@
 // 目录
 #page(numbering: none)[
   #set par(first-line-indent: 0pt)
+  #show heading.where(level: 1): it => block(above: 0pt, below: 1.4em, width: 100%)[
+    #align(center)[#text(size: 20pt, weight: "bold", fill: rgb("#1a3c6e"))[#it.body]]
+  ]
   #show outline.entry.where(level: 1): it => {
     v(0.55em)
     strong(it)

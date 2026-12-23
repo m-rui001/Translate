@@ -45,6 +45,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.8em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
 
   // 一级标题：章 / 部分 / 序言 / 参考文献 / 索引
   show heading.where(level: 1): it => {

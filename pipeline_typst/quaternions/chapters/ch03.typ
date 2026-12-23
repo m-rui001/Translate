@@ -333,7 +333,7 @@ $F$ 上存在维数任意（有限或无限）的次数为 $2$ 的代数：见�
 #exer("3.2")[▷ 设 $K=F[alpha]$ 为一个二次 $F$-代数，满足 $alpha^2=t alpha-n$，其中 $t,n in F$ 唯一确定。证明：线性延拓后，存在唯一的标准对合 $overline((cdot)):K arrow.r K$ 满足 $overline(alpha)=t-alpha$，并证明对所有 $x+y alpha in F[alpha]$，有
 $ trd(x+y alpha)=2x+t y $
 以及
-$ nrd(x+y alpha)=x^2+t x y+n y^2 $。]
+$ nrd(x+y alpha)=x^2+t x y+n y^2 。$]
 
 #exer("3.3")[▷ 验证例 3.2.9 中的映射是一个标准对合。]
 

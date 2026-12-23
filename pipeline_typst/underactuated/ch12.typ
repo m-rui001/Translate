@@ -84,11 +84,11 @@ PRM 是一个简单的想法，但在实践中却出奇地有效，至少可以�
 
 生成可行点树的想法具有明显的优势，但我们似乎失去了把某片空间区域标记为“已被充分探索”的能力。看来，要让随机化算法真正有效，我们至少需要某种启发式方法来促使节点散开并探索空间。
 
-#ufig-box([#image("figures/rrt.svg", width: 70%)], caption: none)
+#ufig-box([#image("figures/rrt.svg", width: 70%)], caption: [RRT 扩展过程示意：从初始树出发，选择最近节点并向随机采样点扩展。])
 
-#ufig-box([#image("figures/rrt_basic.svg", width: 90%)], caption: none)
+#ufig-box([#image("figures/rrt_basic.svg", width: 90%)], caption: [RRT 在构型空间中生长出稠密搜索树的示例。])
 
-#ufig-box([#image("figures/rrt_voronoi.svg", width: 90%)], caption: none)
+#ufig-box([#image("figures/rrt_voronoi.svg", width: 90%)], caption: [搜索树的 Voronoi 区域划分。])
 
 === 12.3.1 含动力学的机器人的 RRT
 

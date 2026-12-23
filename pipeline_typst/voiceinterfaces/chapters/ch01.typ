@@ -261,7 +261,7 @@
 
 若把名词形式也考虑进来，问题会加剧：pakid“职员”、mifkada“总部”、pikadon“存款”。因此，除了被动模板之外，模板并不向我们提供从音系形式（模板）到语义（词根解读）的确定性映射。
 
-所以问题在于，(15) 中的动词是否确实共享同一个词根。例如，可以论证 (15a,b,c,e) 以及名词“总部”共享一个与军事概念有关的词根，而 (15d) 以及名词“职员”和“存款”则来自一个与金融概念有关的同音词根。有若干理由可以反驳这一主张。第一，不存在“成对词”：如果我们面对的是两个词根，不妨称为 √pk̯d\_1 和 √pk̯d\_2，那么每一个都应当能够实例化任何模板。但 hefkid 只能表示“存放”，绝不能表示“安插进指挥系统”之类。该词根在该模板中的动词选择早已确定。第二，实验研究发现词根在其不同意义之间表现一致（Deutsch 2016; Deutsch et al. 2016; Deutsch & Kuperman 2018; Kastner et al. 2018），尽管这尚未成为共识（Moscoso del Prado Martín et al. 2005; Heller & Ben David 2015）。
+所以问题在于，(15) 中的动词是否确实共享同一个词根。例如，可以论证 (15a,b,c,e) 以及名词“总部”共享一个与军事概念有关的词根，而 (15d) 以及名词“职员”和“存款”则来自一个与金融概念有关的同音词根。有若干理由可以反驳这一主张。第一，不存在“成对词”：如果我们面对的是两个词根，不妨称为 √pk̯d#sub[1]​ 和 √pk̯d#sub[2]​，那么每一个都应当能够实例化任何模板。但 hefkid 只能表示“存放”，绝不能表示“安插进指挥系统”之类。该词根在该模板中的动词选择早已确定。第二，实验研究发现词根在其不同意义之间表现一致（Deutsch 2016; Deutsch et al. 2016; Deutsch & Kuperman 2018; Kastner et al. 2018），尽管这尚未成为共识（Moscoso del Prado Martín et al. 2005; Heller & Ben David 2015）。
 
 #subsubsec("1.3.2.2", [语境异形])
 
@@ -429,7 +429,7 @@ Kratzer (1996) 提出 Voice 为事件性引入 Agent 角色 (24)，而 Holder �
 
 我进一步假设功能中心语 p 引入介词的外部论元，也称为其图形（Figure）（Svenonius 2003; Svenonius 2007; Wood 2014）。Voice 和 p 中心语在其指示语中引入 DP。在常规的、无标记的主动小句中，默认（无声）Voice 引入外部论元。中心语 p 由 Svenonius (2003)、Svenonius (2007) 提出，作用类似于 Voice 或 Chomsky 的小 v：它在 PP 之上合并，引入介词的图形（主语）。我不打算为这一结构提供动机，而只是假设它；它意在捕捉两个 DP 之间的述谓关系，类似于 Bowers (1993)、Bowers (2001) 的 PredP 和 McCloskey (2014) 的 ann-XP。在 (37) 中，图形是 DP the book，背景（Ground，即介词的宾语）是 the table。虚线箭头表示语义角色的指派；见第 3.4 节。
 
-#exitem("37", [#sublist[#subitem("a", [#treebox[#stree(([#emph[p]P], [DP#linebreak() #emph[the book]#linebreak() \tikz\node (Fig) #strong[#smallcaps[figure]];], ([#h(0.6em) ], [#emph[p]], ([PP], [P#linebreak() #emph[on]], [DP#linebreak() #emph[the table]#linebreak() \tikz\node (Ground) #strong[#smallcaps[ground]];]))))]])#subitem("b", [⟦p⟧ = λxλs.Figure(x,s)])]])
+#exitem("37", [#sublist[#subitem("a", [#treebox[#stree(([#emph[p]P], [DP#linebreak() #emph[the book]#linebreak() #strong[#smallcaps[figure]]], ([#h(0.6em) ], [#emph[p]], ([PP], [P#linebreak() #emph[on]], [DP#linebreak() #emph[the table]#linebreak() #strong[#smallcaps[ground]]]))))]])#subitem("b", [⟦p⟧ = λxλs.Figure(x,s)])]])
 
 我在这些中心语之外加上两个非主动对应项：Voice−D 和 p−D。这两个中心语规定其指示语中不得合并任何成分。Voice−D 阻止引入外部论元，p−D 阻止 DP 在 pP 指示语中合并。不同种类的 Voice/p 只操纵句法：它们规定 DP 是否可以在其指示语中合并。Voice−D 和 p−D 都由 #emph[niXYaZ] 的形态音系拼出，后者添加一个前缀并触发某些元音的插入。Voice 还有一个强主动对应项 Voice+D。用最简单的定义说，这个中心语要求在其指示语中合并一个 DP，行为与 Voice−D 相反。为完整起见，我们也可以假设某些双及物动词中有一个隐性的 p+D，就像显性的 p 一样，尽管至少在希伯来语中没有经验动机去区分 p 与 p+D。
 

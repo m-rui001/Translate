@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "../figures/figures.typ": *
 
-#chapter-head-cn("9", "治理武装冲突：层级与网络之间的红十字国际委员会", "Governing Armed Conflicts: The ICRC between Hierarchy and Networks", "文森特·贝尔纳　安妮·坎坦（Vincent Bernard and Anne Quintin）")
+#chapter-head-cn("9", [治理武装冲突：层级与网络之间的#std.box[红十字国际委员会]], "Governing Armed Conflicts: The ICRC between Hierarchy and Networks", "文森特·贝尔纳　安妮·坎坦（Vincent Bernard and Anne Quintin）")
 #counter(footnote).update(0)
 
 本章考察武装冲突规制的治理以及国际人道法（IHL）和红十字国际委员会（ICRC）发挥的中心作用。历史上，国家和非国家行为体尝试通过各种手段规制武装冲突，但随着 1864 年第一部《日内瓦公约》通过，法律成为关键要素。简言之，IHL 是“一套旨在限制武装冲突影响、保护未参加或不再参加敌对行动者并限制作战手段和方法的规则”。#footnote[ICRC 2018b.] 现代武装冲突规制治理始于 1863 年建立后来成为红十字国际委员会（ICRC）的组织，这是亨利·杜南领导的瑞士私人倡议；他动员各国次年通过第一部《日内瓦公约》。国家认可杜南关于建立一个具约束力国际法律框架伴随中立、公正、独立行为体网络（最初是各国红十字会）在战场救助伤者的愿景。这产生一种模式：国家是 IHL 的立法者和义务承担者，ICRC 是 IHL 的守护者和推动者，国家红会网络任务是支持其国家实施和促进 IHL。因此最初治理模式是层级与网络的结合，多个行为体包括 ICRC 和国家红会在适用和促进现有规则中相互支持。这一安排此后大体沿用至今。

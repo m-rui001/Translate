@@ -161,9 +161,9 @@ CO#sub[2]; 的碳同位素组成是使用 Ohmoto 和 Rye (1979) 的方解石-CO#
 
 #fig("15", [共存脉矿物的 δ#super[18];O#sub[silicates]; 与 δ#super[18];O#sub[quartz]; 以及指示年龄和围岩类型的符号。使用 Vho 等人的氧同位素分馏方程绘制等温线。 (2019) 对于 a、b、c、d、e、g 和 h，来自 Clayton 等人。 (1972) 以及 Wesolowski 和 Ohmoto (1986) 对于 f], "ch10_fig15.jpg", width: 13.91cm)
 
-#fig("16", [共存脉矿物的 δ#super[18];O#sub[carbonate]; 与 δ#super[18];#sub[Oquartz]; 以及指示围岩年龄和类型的符号。使用 Vho 等人的 O 同位素分馏方程绘制等温线。 (2019) 对于 a 和 c，来自 Clayton 等人。 (1972) 以及 Wesolowski 和 Ohmoto (1986) 对于 b], "ch10_fig16.jpg", width: 15.40cm)
+#fig("16", [共存脉矿物的 δ#super[18];O#sub[carbonate]; 与 δ#super[18];#sub[Oquartz]; 以及指示围岩年龄和类型的符号。使用 Vho 等人的 O 同位素分馏方程绘制等温线。 (2019) 对于 a 和 c，来自 Clayton 等人。 (1972) 以及 Wesolowski 和 Ohmoto (1986) 对于 b。], "ch10_fig16.jpg", width: 15.40cm)
 
-#fig("17", [共存脉状硫化物矿物的 δ#super[34];S#sub[Sulfide]; 与 δ#super[34];S#sub[Sulfide]; 以及指示围岩年龄和类型的符号。使用 Kajiwara 和 Krouse (1971) 的 S 同位素分馏方程绘制 a、b、d 和 f，使用 Li 和 Liu (2006) 的 c 和 e，以及 Liu 等人绘制的等温线。 (2015) 为 g], "ch10_fig17.jpg", width: 15.40cm)
+#fig("17", [共存脉状硫化物矿物的 δ#super[34];S#sub[Sulfide]; 与 δ#super[34];S#sub[Sulfide]; 以及指示围岩年龄和类型的符号。使用 Kajiwara 和 Krouse (1971) 的 S 同位素分馏方程绘制 a、b、d 和 f，使用 Li 和 Liu (2006) 的 c 和 e，以及 Liu 等人绘制的等温线。 (2015) 为 g。], "ch10_fig17.jpg", width: 15.40cm)
 
 石英-铁白云石矿物对形成平行于等温线的宽阵列（图 16a），但大部分样品的分馏太小或太大，无法在地质合理温度（250-550 °C；（Goldfarb 等人，2005）记录同位素平衡）。石英-方解石（图 16b）和石英-白云石（图 16c）也沿着等温线形成宽阵列，但数据分布还显示方解石和白云石具有高 δ#super[18];O 值 (\< 25‰) 的趋势，这表明这些样品中存在与共存石英的同位素不平衡。
 

@@ -172,7 +172,7 @@ SEC2 标准中的第二条曲线称为 secp256k1。该曲线被选用于比特�
 $ phi : F_p^2 -> F_p^2 $
 其定义为
 #eqn("15.5")[$
-$ phi(x, y) := (omega x, y). $
+phi(x, y) := (omega x, y).
 $]
 容易验证，如果 $(x, y) in F_p^2$ 是 $E(F_p)$ 中的点，则 $phi(x, y) = (omega x, y)$ 也在 $E(F_p)$ 中。确实，如果 $(x, y)$ 在 $F_p$ 中满足 $y^2 = x^3 + 7$，则 $(omega x, y)$ 也满足，因为 $omega^3 = 1$。我们还定义 $phi(O) := O$，于是 $phi$ 是从 $E(F_p)$ 到 $E(F_p)$ 的映射。
 
@@ -188,7 +188,7 @@ $ O = P + phi(P) + phi^2(P) = (1 + lambda + lambda^2) dot P. $
 $ alpha = tau_0 + tau_1 lambda + tau_2 lambda^2 "且" |tau_i| <= 2 q^(1/3) "（" i = 0, 1, 2 "）"。 $
 于是要计算 $alpha P$，只需计算
 #eqn("15.6")[$
-$ alpha P = tau_0 dot P + tau_1 dot phi(P) + tau_2 dot phi^2(P). $
+alpha P = tau_0 dot P + tau_1 dot phi(P) + tau_2 dot phi^2(P).
 $]
 该等式将一次乘以 $alpha$ 转化为三次乘法，其中乘数 $tau_0, tau_1, tau_2$ 远小于 $alpha$。(15.6) 右边的表达式计算起来比直接计算 $alpha P$ 快约二至三倍。这可利用附录 A 讨论的快速多重指数算法来实现。最终结果是映射 $phi$ 可用于加速 secp256k1 上的乘法。
 
@@ -246,7 +246,7 @@ Definition 15.2  设 $G_0, G_1, G_T$ 是三个阶为素数 $q$ 的循环群，�
 
 双线性蕴含配对的以下核心性质，它将用于我们所有的构造：对所有 $alpha, beta in_Z q$ 有
 #eqn("15.7")[$
-$ e(g_0^alpha, g_1^beta) = e(g_0, g_1)^(alpha dot beta) = e(g_0^beta, g_1^alpha). $
+e(g_0^alpha, g_1^beta) = e(g_0, g_1)^(alpha dot beta) = e(g_0^beta, g_1^alpha).
 $]
 这个等式由有用等式 $e(g_0^alpha, g_1^beta) = e(g_0, g_1^beta)^alpha = e(g_0^alpha, g_1)^beta$ 得出，而后者本身是双线性的直接推论。我们注意到，在诸如 $G_0$ 和 $G_1$ 的循环群中，关系 (15.7) 与 Definition 15.2 中陈述的双线性性质等价。
 
@@ -256,7 +256,7 @@ Definition 15.2 中的非退化要求确保配对 $e$ 不会对所有输入都�
 
 配对 $e : G_0 times G_1 -> G_T$ 对群 $G_0$ 和 $G_1$ 有若干推论。首先，当 $G_0 = G_1$ 时，$G_0$ 中的判定性 Diffie-Hellman（DDH）问题是容易的。为说明原因，注意给定三元组 $(u, v, w) = (g_0^alpha, g_0^beta, g_0^gamma) in G^3$，我们可以通过检验
 #eqn("15.8")[$
-$ e(u, v) = e(g_0, w) $
+e(u, v) = e(g_0, w)
 $]
 来判断在 $Z_q$ 中是否 $gamma = alpha dot beta$。由 (15.7)，该等式成立当且仅当 $e(g_0, g_0)^(alpha beta) = e(g_0, g_0)^gamma$，而这成立当且仅当 $gamma = alpha dot beta$。这恰好是 $(u, v, w)$ 为 DH 三元组的情形。因此 DDH 是容易的。
 
@@ -326,7 +326,7 @@ $]
 BLS 签名方案记作 $cal(S)_("BLS") = (cal(G), cal(S), cal(V))$，其消息空间为 $cal(M)$，工作方式如下：
 
 - $cal(G())$：密钥生成算法运行如下
-$ alpha arrow.l.l arrow.r thin Z_q, quad u arrow.l g_1^alpha in G_1. $
+$ alpha arrow.l.double^R Z_q, quad u arrow.l g_1^alpha in G_1. $
 公钥为 $"pk" := u$，私钥为 $"sk" := alpha$。
 
 - $cal(S)("sk", m)$：使用私钥 $"sk" = alpha in Z_q$ 对消息 $m in cal(M)$ 签名时，执行：
@@ -350,11 +350,7 @@ $ e(H(m), u) = e(H(m), g_1^alpha) = e(H(m)^alpha, g_1) = e(sigma, g_1). $
 
 - 挑战者计算
 $
-$ alpha, beta arrow.l.l arrow.r thin Z_q, quad $
-$ u_0 arrow.l g_0^alpha, quad $
-$ u_1 arrow.l g_1^alpha, quad $
-$ v_0 arrow.l g_0^beta, quad $
-$ z_0 arrow.l g_0^(alpha beta) $
+alpha, beta arrow.l.double^R Z_q, quad u_0 arrow.l g_0^alpha, quad u_1 arrow.l g_1^alpha, quad v_0 arrow.l g_0^beta, quad z_0 arrow.l g_0^(alpha beta)
 $
 并把元组 $(u_0, u_1, v_0)$ 交给对手。注意 $alpha$ 被使用了两次，一次在 $G_0$ 中，一次在 $G_1$ 中。
 - 对手输出某个 $hat(z)_0 in G_0$。
@@ -380,9 +376,9 @@ $upright("SIGroadv")[cal(A), cal(S)_("BLS")] lt.eq 2.72 dot (Q_s + 1) dot uprigh
 ]
 
 #proof[
-证明思路。该证明模仿 RSA-FDH 签名方案的安全性证明（定理 13.4）。对手 $cal(B)$ 得到一个元组 $(u_0 = g_0^alpha, u_1 = g_1^alpha, v_0 = g_0^beta)$，其中 $alpha, beta arrow.l.l arrow.r thin Z_q$，与 co-CDH 攻击游戏中一样。它需要计算 $z_0 := g_0^(alpha beta) = v_0^alpha$。对手首先把 BLS 公钥 $"pk" := u_1$ 发送给签名伪造者 $cal(A)$。
+证明思路。该证明模仿 RSA-FDH 签名方案的安全性证明（定理 13.4）。对手 $cal(B)$ 得到一个元组 $(u_0 = g_0^alpha, u_1 = g_1^alpha, v_0 = g_0^beta)$，其中 $alpha, beta arrow.l.double^R Z_q$，与 co-CDH 攻击游戏中一样。它需要计算 $z_0 := g_0^(alpha beta) = v_0^alpha$。对手首先把 BLS 公钥 $"pk" := u_1$ 发送给签名伪造者 $cal(A)$。
 
-接下来，伪造者发起 $Q_s$ 次签名询问和 $Q_"ro"$ 次对 $H$ 的询问。对 $j = 1, 2, dots.h$，我们的对手 $cal(B)$ 通过选取 $rho_j arrow.l.l arrow.r thin Z_q$ 并置 $H(m_j) := g_0^(rho_j)$ 来回答第 $j$ 个哈希询问 $H(m_j)$。这使得 $cal(B)$ 能够回答 $cal(A)$ 的所有签名询问。$m_j$ 上的签名就是 $sigma_j = u_0^(rho_j)$，因为 $sigma_j := H(m_j)^alpha = g_0^(rho_j alpha) = u_0^(rho_j)$。我们的 $cal(B)$ 可以利用 co-CDH 挑战中给定的 $u_0$ 计算这个 $sigma_j$。这正是我们在挑战中包含 $u_0$ 的原因。
+接下来，伪造者发起 $Q_s$ 次签名询问和 $Q_"ro"$ 次对 $H$ 的询问。对 $j = 1, 2, dots.h$，我们的对手 $cal(B)$ 通过选取 $rho_j arrow.l.double^R Z_q$ 并置 $H(m_j) := g_0^(rho_j)$ 来回答第 $j$ 个哈希询问 $H(m_j)$。这使得 $cal(B)$ 能够回答 $cal(A)$ 的所有签名询问。$m_j$ 上的签名就是 $sigma_j = u_0^(rho_j)$，因为 $sigma_j := H(m_j)^alpha = g_0^(rho_j alpha) = u_0^(rho_j)$。我们的 $cal(B)$ 可以利用 co-CDH 挑战中给定的 $u_0$ 计算这个 $sigma_j$。这正是我们在挑战中包含 $u_0$ 的原因。
 
 最终，$cal(A)$ 输出一个有效的签名伪造 $(m, sigma)$，其中 $sigma = H(m)^alpha$。我们知道，$H(m)$ 要么是在 $cal(A)$ 显式询问 $H(m)$ 时定义的，要么是在 $cal(A)$ 输出最终伪造时定义的（注意 $m$ 不可能出现在 $cal(A)$ 的签名询问中）。因此，$H(m)$ 是在对 $H$ 的 $(Q_"ro" + 1)$ 次询问中的某一次定义的。假设 $cal(A)$ 在第 $nu$ 次哈希询问中询问了 $H(m)$，其中 $1 lt.eq nu lt.eq Q_"ro" + 1$。一种证明策略是让 $cal(B)$ 在游戏开始时尝试猜测 $nu$。$cal(B)$ 在游戏开始时从 ${1, dots.h, Q_"ro" + 1}$ 中随机选取 $omega$，并用 $H(m_omega) := v_0$ 回答第 $omega$ 次哈希询问。如果 $cal(B)$ 运气好猜对了 $omega$，即 $omega = nu$，那么 $cal(A)$ 输出的 $m = m_omega$ 上的签名 $sigma$ 满足 $sigma = H(m)^alpha = H(m_omega)^alpha = v_0^alpha = z_0$，这正是 $cal(B)$ 赢得 co-CDH 游戏所需的值。
 
@@ -447,7 +443,7 @@ $]
 
 ==== 恶意公钥攻击
 
-虽然 BLS 聚合方案 $cal(S)_("ABLS")$ 工作正确，但它本身是完全不安全的。为解释这一攻击，考虑一个用户 Bob，其公钥为 $("pk")_B := u_B in G_1$。对手想让 Bob 看起来签了某条消息 $m in cal(M)$，而 Bob 实际上并没有签。为此，对手通过选取随机 $alpha arrow.l.l arrow.r thin Z_q$ 并计算
+虽然 BLS 聚合方案 $cal(S)_("ABLS")$ 工作正确，但它本身是完全不安全的。为解释这一攻击，考虑一个用户 Bob，其公钥为 $("pk")_B := u_B in G_1$。对手想让 Bob 看起来签了某条消息 $m in cal(M)$，而 Bob 实际上并没有签。为此，对手通过选取随机 $alpha arrow.l.double^R Z_q$ 并计算
 #eqn("15.12")[
 $ u arrow.l g_1^alpha, quad ("pk")_("adv") arrow.l u / u_B in G_1 $
 ]
@@ -464,8 +460,8 @@ $ e(sigma_"ag", g_1) = e(H(m)^alpha, g_1) = e(H(m), g_1^alpha) = e(H(m), u) = e(
 #game("15.2", title: "聚合签名安全性" )[
 对于给定的消息空间为 $cal(M)$ 的聚合签名方案 $cal(S)_cal(A) = (cal(G), cal(S), cal(V), cal(A), cal(V)_cal(A))$ 和给定的对手 $cal(A)$，攻击游戏运行如下：
 
-- 挑战者运行 $("pk", "sk") arrow.l.l arrow.r cal(G())$ 并把 $"pk"$ 发送给 $cal(A)$。
-- $cal(A)$ 向挑战者发起询问。对 $i = 1, 2, dots.h$，第 $i$ 次签名询问是一条消息 $m^((i)) in cal(M)$。挑战者计算 $sigma_i arrow.l.l arrow.r cal(S)("sk", m^((i)))$，然后把 $sigma_i$ 交给 $cal(A)$。
+- 挑战者运行 $("pk", "sk") arrow.l.double^R cal(G())$ 并把 $"pk"$ 发送给 $cal(A)$。
+- $cal(A)$ 向挑战者发起询问。对 $i = 1, 2, dots.h$，第 $i$ 次签名询问是一条消息 $m^((i)) in cal(M)$。挑战者计算 $sigma_i arrow.l.double^R cal(S)("sk", m^((i)))$，然后把 $sigma_i$ 交给 $cal(A)$。
 - 最终 $cal(A)$ 输出一个候选聚合伪造 $("pk", m, sigma_"ag")$，其中 $"pk" = (("pk")_1, dots.h, ("pk")_n)$ 且 $m = (m_1, dots.h, m_n) in cal(M)^n$。
 
 如果以下条件成立，我们就说对手赢得了游戏：
@@ -518,7 +514,8 @@ cal(S)("sk", m) := H("pk", m)^alpha quad "其中" quad "sk" = alpha in Z_q "且"
 $
 实际上，被签名的消息是对 $("pk", m) in G_1 times cal(M)$。验证算法和聚合验证算法同样被修改为对对 $("pk", m)$ 求哈希。具体地，聚合验证如下工作：
 $
-cal(V)_cal(A)("pk" in G_1^n, m in cal(M)^n, sigma_"ag") : "若" e(sigma_"ag", g_1) = e(H(("pk")_1, m_1), ("pk")_1) dots.c e(H(("pk")_n, m_n), ("pk")_n) "且" ("pk")_i eq.not 1 "对所有" i = 1, dots.h, n "则" "accept"
+cal(V)_cal(A)("pk" in G_1^n, m in cal(M)^n, sigma_"ag") : quad & "若" e(sigma_"ag", g_1) = e(H(("pk")_1, m_1), ("pk")_1) dots.c e(H(("pk")_n, m_n), ("pk")_n) \
+& "且" ("pk")_i eq.not 1 "对所有" i = 1, dots.h, n "则" "accept"
 $
 我们将在下面的 15.5.3.3 节证明该方法对伪造攻击是安全的。练习 15.10 表明该方法也是强绑定的（定义 15.6）。算法 $cal(V)_cal(A)$ 中的最后一行是确保强绑定所必需的。
 
@@ -530,7 +527,7 @@ $
 
 修改后的聚合方案记作 $cal(S)_("BLS")^((2))$，它与 (15.10) 中定义的 $cal(S)_("ABLS")$ 相同，只是密钥生成算法还会生成一个证明 $pi$，以表明签名者持有私钥。我们把该证明 $pi$ 附在公钥上，并在聚合验证时进行检查。特别地，密钥生成算法和聚合验证算法使用一个辅助哈希函数 $H : G_1 arrow.r G_0$，并如下运行：
 
-- $cal(G()) := {alpha arrow.l.l arrow.r thin Z_q, u arrow.l g_1^alpha in G_1, pi arrow.l H(u)^alpha in G_0; "输出" "pk" := (u, pi) in G_1 times G_0 "和" "sk" := alpha in Z_q}$。
+- $cal(G()) := {alpha arrow.l.double^R Z_q, quad u arrow.l g_1^alpha in G_1, quad pi arrow.l H(u)^alpha in G_0; "输出" "pk" := (u, pi) in G_1 times G_0 "和" "sk" := alpha in Z_q}$。
 - $cal(V)_cal(A)("pk", m in cal(M)^n, sigma_"ag")$：设 $"pk" = (("pk")_1, dots.h, ("pk")_n) = ((u_1, pi_1), dots.h, (u_n, pi_n))$ 为 $n$ 个公钥，$m = (m_1, dots.h, m_n)$。若以下条件成立则 accept：
   - 证明有效：$e(pi_i, g_1) = e(H(u_i), u_i)$ 对所有 $i = 1, dots.h, n$ 成立，且
   - 聚合有效：$e(sigma_"ag", g_1) = e(H(m_1), u_1) dots.c e(H(m_n), u_n)$。
@@ -732,7 +729,7 @@ $ e(w_0, u_1 g_1^(-m)) = e(g_0^((beta - r)/(alpha - m)), g_1^(alpha - m)) = e(g_
 
 为了证明安全性，我们需要一个称为 $d$-CDH 或幂 CDH（power CDH）的假设，它比基本的 CDH 强得多。下面我们定义这个假设。
 
-#game("15.4", title: "$d$-CDH" )[
+#game("15.4", title: [$d$-CDH])[
 对于给定的对手 $A$ 和正整数 $d$，攻击游戏如下运行。
 
 - 挑战者选取 $alpha arrow.l.double^R ZZ_q$ 和 $h_1 arrow.l.double^R G_1$，并把元组
@@ -748,7 +745,7 @@ $ e(w_0, u_1 g_1^(-m)) = e(g_0^((beta - r)/(alpha - m)), g_1^(alpha - m)) = e(g_
 我们把 $A$ 在求解 $e$ 的 $d$-CDH 问题中的优势，记作 $upright("adv")["PCDH"][A, e, d]$，定义为 $hat(z) = z$ 的概率。
 ]
 
-#defn("15.7", title: "$d$-CDH 假设" )[
+#defn("15.7", title: [$d$-CDH 假设])[
 设 $d$ 为正整数。若对所有有效对手 $A$，量 $upright("adv")["PCDH"][A, e, d]$ 都可忽略不计，则称 $d$-CDH 假设对 $e$ 成立。
 ]
 
@@ -1087,121 +1084,126 @@ $B_e$ 可以利用给定的 $u_0$ 自行计算它。这就是我们在判定性 
 
 在某一点上，$A$ 就 $(i d_0, m_0)$ 和 $(i d_1, m_1)$ 这一对发起其唯一一次加密询问，如同隐私 IBE 安全博弈中那样。$B_e$ 选择一个随机的 $b arrow.l.r.double {0, 1}$，并就 $H_0(i d_b)$ 发起一次内部询问。如果 $B_e$ 正确猜出了 $omega$，则 $i d_b = i d^((omega))$，从而 $H_0(i d_b) = v_0$。然后 $B_e$ 进行响应：
 
-计算 k ←$H_1$($w_1$, z) 与 c $arrow.l.double^R$ $E_s$(k, $m_b$)，并将挑战密文 ($w_1$, c) 发送给 $cal(A)$。关键在于，若 z = e($g_0$, $g_1$)^(alpha beta tau)，则
+计算 $k arrow.l H_1(w_1, z)$ 与 $c arrow.l.double^R E_s(k, m_b)$，并将挑战密文 $(w_1, c)$ 发送给 $cal(A)$。关键在于，若 $z = e(g_0, g_1)^(alpha beta tau)$，则
 
   $ z = e(v_0, g_1^(alpha beta)) = e(H_0(("id")_b), u_1^beta), $
 
-这恰是在使用随机数 beta in $ZZ_q$ 对 $m_b$ 加密时得到的正确的 z 值。然而，若 z 在 $G_T$ 中均匀分布，则 k := $H_1$($w_1$, z) 在 K 中均匀分布，且与敌手的视图无关。得益于 $E_s$ 的语义安全性，此时 $cal(A)$ 无法判断它得到的是 $m_0$ 还是 $m_1$ 的加密。当 $cal(A)$ 最终输出一个比特 $hat(b)$ in {0, 1} 时，我们的 $cal(B)_e$ 在 b = $hat(b)$ 时输出 1，否则输出 0。
+这恰是在使用随机数 $beta in ZZ_q$ 对 $m_b$ 加密时得到的正确的 $z$ 值。然而，若 $z$ 在 $G_T$ 中均匀分布，则 $k := H_1(w_1, z)$ 在 $K$ 中均匀分布，且与敌手的视图无关。得益于 $E_s$ 的语义安全性，此时 $cal(A)$ 无法判断它得到的是 $m_0$ 还是 $m_1$ 的加密。当 $cal(A)$ 最终输出一个比特 $hat(b) in {0, 1}$ 时，我们的 $cal(B)_e$ 在 $b = hat(b)$ 时输出 1，否则输出 0。
 
-于是，由 (2.10) 的论证可知，$cal(B)_e$ 在判定性 BDH 上的优势是 $cal(A)$ 在区分 E("mpk", $"id"_0$, $m_0$) 与 E("mpk", $"id"_1$, $m_1$) 时优势的一半。这一证明策略可行，但由于 $cal(B)_e$ 需要正确猜测 omega，其成功概率相比 $cal(A)$ 损失了一个因子 ($Q_"ro"$ + 1)。如 (15.29) 所断言，利用习题 15.5 可将这一损失降为 2.72 dot ($Q_s$ + 1)。square
+于是，由 (2.10) 的论证可知，$cal(B)_e$ 在判定性 BDH 上的优势是 $cal(A)$ 在区分 $E("mpk", "id"_0, m_0)$ 与 $E("mpk", "id"_1, m_1)$ 时优势的一半。这一证明策略可行，但由于 $cal(B)_e$ 需要正确猜测 $omega$，其成功概率相比 $cal(A)$ 损失了一个因子 $(Q_"ro" + 1)$。如 (15.29) 所断言，利用习题 15.5 可将这一损失降为 $2.72 dot (Q_s + 1)$。$square$
 
 ===== 15.6.3.4 构造 2
 
 接下来我们给出第二个 IBE 方案，其安全性证明采用一种称为_穿孔主密钥_（punctured master key）的技术，与之前截然不同。该方案避免将身份哈希到双线性群上，从而相比构造 1 可能带来效率提升。我们在不依赖随机预言机模型的前提下，从判定性 BDH 证明其选择性 IBE 安全性。
 
-该构造使用一个配对 e，以及一个定义在 (K, M, C) 上的对称密码 $E_s$ = ($E_s$, $D_s$)，与构造 1 相同。它还使用一个哈希函数 H : $G_1^2$ times $G_T$ -> K。
+该构造使用一个配对 $e$，以及一个定义在 $(K, M, C)$ 上的对称密码 $E_s = (E_s, D_s)$，与构造 1 相同。它还使用一个哈希函数 $H : G_1^2 times G_T -> K$。
 
-设 $E_"BB"$ = (S, G, E, D) 为如下 IBE 方案，其身份空间 "ID" := $ZZ_q$，消息空间 M：
+设 $E_"BB" = (S, G, E, D)$ 为如下 IBE 方案，其身份空间 $"ID" := ZZ_q$，消息空间 $M$：
 
-- S()：系统建立算法运行如下：
+- $S()$：系统建立算法运行如下：
 
-  $ alpha, beta arrow.l.double^R ZZ_q,"quad" $
-  $ u_0 ← g_0^alpha,"quad" u_1 ← g_1^alpha,"quad" $
-  $ v_0 ← g_0^beta,"quad" v_1 ← g_1^beta,"quad" $
-  $ w_0 arrow.l.double^R G_0,"quad" w ← e(w_0, g_1) in G_T, $
+  $
+  alpha, beta arrow.l.double^R ZZ_q, quad u_0 arrow.l.r g_0^alpha, quad u_1 arrow.l.r g_1^alpha, quad v_0 arrow.l.r g_0^beta, quad v_1 arrow.l.r g_1^beta, \
+  w_0 arrow.l.double^R G_0, quad w arrow.l.r e(w_0, g_1) in G_T, quad "mpk" := (u_1, v_1, w), quad "msk" := (u_0, v_0, w_0).
+  $
 
-  $ "mpk" ← (u_1, v_1, w),"quad" "msk" ← (u_0, v_0, w_0), $
+  输出 $("mpk", "msk")$。
 
-  输出 ("mpk", "msk")。
+- $G("msk", "id")$：使用 $"msk" = (u_0, v_0, w_0)$ 为 $"id" in ZZ_q$ 生成密钥，运行如下：
 
-- G("msk", "id")：使用 "msk" = ($u_0$, $v_0$, $w_0$) 为 "id" in $ZZ_q$ 生成密钥，运行如下：
-
-  $ gamma arrow.l.double^R ZZ_q,"quad" $
-  $ a_0 ← w_0 dot (u_0^"id" dot v_0)^gamma,"quad" $
-  $ b_0 ← g_0^gamma,"quad" $
-  $ ("sk")_("id") ← (a_0, b_0) in G_0^2, $
+  $
+  gamma arrow.l.double^R ZZ_q, quad a_0 arrow.l.r w_0 dot (u_0^"id" dot v_0)^gamma, quad b_0 arrow.l.r g_0^gamma, quad ("sk")_("id") := (a_0, b_0) in G_0^2.
+  $
 
   输出 $("sk")_("id")$。
 
-  注意 $("sk")_("id")$ = ($a_0$, $b_0$) 是使用公钥 ($u_0^"id"$ dot $v_0$) in $G_0$ 对主密钥值 $w_0$ in $G_0$ 做乘法 ElGamal 加密的结果。
+  注意 $("sk")_("id") = (a_0, b_0)$ 是使用公钥 $(u_0^"id" dot v_0) in G_0$ 对主密钥值 $w_0 in G_0$ 做乘法 ElGamal 加密的结果。
 
-- E("mpk", "id", m)：使用公共参数 "mpk" = ($u_1$, $v_1$, w) 加密，运行如下：
+- $E("mpk", "id", m)$：使用公共参数 $"mpk" = (u_1, v_1, w)$ 加密，运行如下：
 
-  $ rho arrow.l.double^R ZZ_q,"quad" $
-  $ x_1 ← g_1^rho,"quad" y_1 ← (u_1^"id" dot v_1)^rho,"quad" z ← w^rho, $
+  $
+  rho arrow.l.double^R ZZ_q, quad x_1 arrow.l.r g_1^rho, quad y_1 arrow.l.r (u_1^"id" dot v_1)^rho, quad z arrow.l.r w^rho, quad k arrow.l.r H(x_1, y_1, z), quad c arrow.l.double^R E_s(k, m).
+  $
 
-  $ k ← H(x_1, y_1, z),"quad" c arrow.l.double^R E_s(k, m), $
+  输出 $(x_1, y_1, c)$。
 
-  输出 ($x_1$, $y_1$, c)。
+- $D(("sk")_("id"), (x_1, y_1, c))$：使用私钥 $("sk")_("id") = (a_0, b_0)$ 解密 $(x_1, y_1, c)$：
 
-- D($("sk")_("id")$, ($x_1$, $y_1$, c))：使用私钥 $("sk")_("id")$ = ($a_0$, $b_0$) 解密 ($x_1$, $y_1$, c)：
+  $
+  z arrow.l.r e(a_0, x_1) / e(b_0, y_1), quad k arrow.l.r H(x_1, y_1, z), quad m arrow.l.r D_s(k, c).
+  $
 
-  $ z ← e(a_0, x_1) / e(b_0, y_1), $
-  $ k ← H(x_1, y_1, z), $
-  $ m ← D_s(k, c), $
-  输出 m。
+  输出 $m$。
 
-为验证方案的正确性，只需说明加密时计算的 k 与解密时得到的 k 相同。由于 k = H($x_1$, $y_1$, z)，只需证明解密通过计算 z ← e($a_0$, $x_1$) / e($b_0$, $y_1$) 能恢复正确的 z。这由下式得出：
+为验证方案的正确性，只需说明加密时计算的 $k$ 与解密时得到的 $k$ 相同。由于 $k = H(x_1, y_1, z)$，只需证明解密通过计算 $z arrow.l.r e(a_0, x_1) / e(b_0, y_1)$ 能恢复正确的 $z$。这由下式得出：
 
-  $ frac(e(a_0, x_1), e(b_0, y_1)) = frac(e(w_0 dot (u_0^"id" v_0)^gamma, g_1^rho), e(g_0^gamma, (u_1^"id" v_1)^rho)) = $
-  $ frac(e(w_0, g_1)^rho dot e((u_0^"id" v_0)^gamma, g_1^rho), e(g_0^gamma, (u_1^"id" v_1)^rho)) = e(w_0, g_1)^rho = w^rho, $
+$
+frac(e(a_0, x_1), e(b_0, y_1)) &= frac(e(w_0 dot (u_0^"id" v_0)^gamma, g_1^rho), e(g_0^gamma, (u_1^"id" v_1)^rho)) \
+&= frac(e(w_0, g_1)^rho dot e((u_0^"id" v_0)^gamma, g_1^rho), e(g_0^gamma, (u_1^"id" v_1)^rho)) = e(w_0, g_1)^rho = w^rho,
+$
 
-这正是加密时所用的 z 值。
+这正是加密时所用的 $z$ 值。
 
-_隐私性。_ 方案 $E_"BB"$ 是隐私 IBE 吗？当使用对称配对（即 $G_0$ = $G_1$）时，与构造 1 不同，该方案不满足隐私性。原因如下：假设窃听者截获了一个面向 $"id"_0$ 或 $"id"_1$ 的密文 ($x_1$, $y_1$, c)。若 "id" 为目标身份，则
+_隐私性。_ 方案 $E_"BB"$ 是隐私 IBE 吗？当使用对称配对（即 $G_0 = G_1$）时，与构造 1 不同，该方案不满足隐私性。原因如下：假设窃听者截获了一个面向 $"id"_0$ 或 $"id"_1$ 的密文 $(x_1, y_1, c)$。若 $"id"$ 为目标身份，则
 
-  $ e(g_0, y_1) = e(u_0^"id" v_0, x_1)。 $
+$
+e(g_0, y_1) = e(u_0^"id" v_0, x_1).
+$
 
-这使窃听者能够区分面向 $"id"_0$ 与面向 $"id"_1$ 的密文。一个复杂之处在于，做该检验所需的 $u_0$, $v_0$ 属于主密钥 "msk"，敌手未必能获得。但在对称配对下这不是问题，因为 $u_0$ = $u_1$ 且 $v_0$ = $v_1$，而 $u_1$ 与 $v_1$ 都作为 "mpk" 的一部分公开。此时方案显然不满足隐私性。然而，当使用非对称配对（$G_0$ != $G_1$）且不存在从 $G_1$ 到 $G_0$ 的高效可计算同态时，$u_0$ 与 $v_0$ 是保密的。此时尚无已知的针对该方案隐私性的攻击。
+这使窃听者能够区分面向 $"id"_0$ 与面向 $"id"_1$ 的密文。一个复杂之处在于，做该检验所需的 $u_0, v_0$ 属于主密钥 $"msk"$，敌手未必能获得。但在对称配对下这不是问题，因为 $u_0 = u_1$ 且 $v_0 = v_1$，而 $u_1$ 与 $v_1$ 都作为 $"mpk"$ 的一部分公开。此时方案显然不满足隐私性。然而，当使用非对称配对（$G_0 != G_1$）且不存在从 $G_1$ 到 $G_0$ 的高效可计算同态时，$u_0$ 与 $v_0$ 是保密的。此时尚无已知的针对该方案隐私性的攻击。
 
 _安全性。_ 我们使用与构造 1 相同的判定性 BDH 假设来证明方案 $E_"BB"$ 的安全性。下面的定理证明该方案是选择性安全的 IBE（如定义 15.11 所述），且不依赖随机预言机。利用定理 15.5，通过随机预言机对所有身份进行哈希，该方案可达到适应性安全。
 
-[theorem] 定理 15.7. 若判定性 BDH 对 e 成立，H 是安全的 KDF，且 $E_s$ 是语义安全的密码，则 $E_"BB"$ 是选择性安全的 IBE。
+#strong[定理 15.7.] 若判定性 BDH 对 $e$ 成立，$H$ 是安全的 KDF，且 $E_s$ 是语义安全的密码，则 $E_"BB"$ 是选择性安全的 IBE。
 
-特别地，对每个按攻击博弈 15.7 攻击 $E_"BB"$ 的选择性 IBE 敌手 $cal(A)$，存在判定性 BDH 敌手 $cal(B)_e$、就 H 而言进行攻击博弈 11.3 的 KDF 敌手 $cal(B)$_"kdf"，以及就 $E_s$ 而言进行攻击博弈 2.1 的 SS 敌手 $cal(B)_s$，其中 $cal(B)_e$、$cal(B)$_"kdf" 与 $cal(B)_s$ 均为 $cal(A)$ 的初等包装，满足
+特别地，对每个按攻击博弈 15.7 攻击 $E_"BB"$ 的选择性 IBE 敌手 $cal(A)$，存在判定性 BDH 敌手 $cal(B)_e$、就 $H$ 而言进行攻击博弈 11.3 的 KDF 敌手 $cal(B)_"kdf"$，以及就 $E_s$ 而言进行攻击博弈 2.1 的 SS 敌手 $cal(B)_s$，其中 $cal(B)_e$、$cal(B)_"kdf"$ 与 $cal(B)_s$ 均为 $cal(A)$ 的初等包装，满足
 
   $ upright("SelSSadv")[cal(A), E_"BB"] <= 2 dot upright("DBDHadv")[cal(B)_e, e] + 2 dot upright("KDFadv")[cal(B)_"kdf", H] + upright("SSadv")[cal(B)_s, E_s]. $
 
-_证明思路。_ 证明的核心在于：高效敌手无法获知挑战密文中所用量 z in $G_T$ 的任何信息。更精确地说，假设选择性 IBE 敌手 $cal(A)$ 能够区分使用正确的 z（即 z = $w^rho$）生成的挑战密文 ($x_1$, $y_1$, c) 与使用随机 z（即 z $arrow.l.double^R$ $G_T$）生成的密文。我们利用 $cal(A)$ 构造攻击判定性 BDH 的 $cal(B)_e$。
+_证明思路。_ 证明的核心在于：高效敌手无法获知挑战密文中所用量 $z in G_T$ 的任何信息。更精确地说，假设选择性 IBE 敌手 $cal(A)$ 能够区分使用正确的 $z$（即 $z = w^rho$）生成的挑战密文 $(x_1, y_1, c)$ 与使用随机 $z$（即 $z arrow.l.double^R G_T$）生成的密文。我们利用 $cal(A)$ 构造攻击判定性 BDH 的 $cal(B)_e$。
 
-我们构造的 $cal(B)_e$ 采用一种称为_穿孔私钥_（punctured secret key）的技术。其运作方式如下。首先，$cal(B)_e$ 收到一个判定性 BDH 挑战作为输入。接着，它运行 $cal(A)$ 并从 $cal(A)$ 处获得其打算攻击的挑战身份 "id" in "ID"。然后 $cal(B)_e$ 准备一对主密钥 ("mpk", $"msk"_p$) 并将 "mpk" 交给 $cal(A)$。主私钥 $"msk"_p$ 以特殊方式构造，使得 $cal(B)_e$ 知道除 "id" 之外所有身份 "id"' in "ID" 的私钥 $"sk"_("id"')$。我们称 $"msk"_p$ 为_穿孔密钥_。它对所有身份都能正确工作，唯独在被穿孔的身份 "id" 上不行。注意，被穿孔的身份 "id" 必须在 $cal(B)_e$ 生成主密钥对 ("mpk", $"msk"_p$) 之前已知。这正是我们只证明选择性安全的原因。
+我们构造的 $cal(B)_e$ 采用一种称为_穿孔私钥_（punctured secret key）的技术。其运作方式如下。首先，$cal(B)_e$ 收到一个判定性 BDH 挑战作为输入。接着，它运行 $cal(A)$ 并从 $cal(A)$ 处获得其打算攻击的挑战身份 $"id" in "ID"$。然后 $cal(B)_e$ 准备一对主密钥 $("mpk", "msk"_p)$ 并将 $"mpk"$ 交给 $cal(A)$。主私钥 $"msk"_p$ 以特殊方式构造，使得 $cal(B)_e$ 知道除 $"id"$ 之外所有身份 $"id"' in "ID"$ 的私钥 $"sk"_("id"')$。我们称 $"msk"_p$ 为_穿孔密钥_。它对所有身份都能正确工作，唯独在被穿孔的身份 $"id"$ 上不行。注意，被穿孔的身份 $"id"$ 必须在 $cal(B)_e$ 生成主密钥对 $("mpk", "msk"_p)$ 之前已知。这正是我们只证明选择性安全的原因。
 
-敌手 $cal(B)_e$ 使用 $"msk"_p$ 回答 $cal(A)$ 的所有密钥查询。这之所以可行，是因为 $cal(A)$ 不能请求被穿孔身份 "id" 的密钥。然后 $cal(B)_e$ 利用给定的判定性 BDH 实例为身份 "id" 生成挑战密文。若敌手能正确区分随机 z 与正确的 z，则 $cal(B)_e$ 便能回答其判定性 BDH 挑战。square
+敌手 $cal(B)_e$ 使用 $"msk"_p$ 回答 $cal(A)$ 的所有密钥查询。这之所以可行，是因为 $cal(A)$ 不能请求被穿孔身份 $"id"$ 的密钥。然后 $cal(B)_e$ 利用给定的判定性 BDH 实例为身份 $"id"$ 生成挑战密文。若敌手能正确区分随机 $z$ 与正确的 $z$，则 $cal(B)_e$ 便能回答其判定性 BDH 挑战。$square$
 
 _证明梗概。_ 我们来看 $cal(B)_e$ 如何工作。它收到一个判定性 BDH 实例
 
   $ (hat(u)_0 = g_0^alpha, hat(u)_1 = g_1^alpha, hat(v)_0 = g_0^beta, hat(x)_1 = g_1^rho, z), $
   #box(stroke: none, inset: (left: 4em))[(15.30)]
 
-其中 alpha, beta, rho $arrow.l.double^R$ $ZZ_q$，且 z = e($g_0$, $g_1$)^(alpha beta rho) 或 z $arrow.l.double^R$ $G_T$。我们的 $cal(B)_e$ 需要判断给定的 z 属于哪种类型。为此，$cal(B)_e$ 运行 $cal(A)$ 并从其处获得挑战身份 "id" in "ID"。它按下述方式构造主公钥 "mpk" 与穿孔主私钥 $"msk"_p$：
+其中 $alpha, beta, rho arrow.l.double^R ZZ_q$，且 $z = e(g_0, g_1)^(alpha beta rho)$ 或 $z arrow.l.double^R G_T$。我们的 $cal(B)_e$ 需要判断给定的 $z$ 属于哪种类型。为此，$cal(B)_e$ 运行 $cal(A)$ 并从其处获得挑战身份 $"id" in "ID"$。它按下述方式构造主公钥 $"mpk"$ 与穿孔主私钥 $"msk"_p$：
 
-  $ kappa arrow.l.double^R ZZ_q,"quad" $
-  $ u_0 ← hat(u)_0,"quad" u_1 ← hat(u)_1,"quad" $
-  $ v_0 ← u_0^(-"id") dot g_0^kappa,"quad" v_1 ← u_1^(-"id") dot g_1^kappa,"quad" $
-  $ w ← e(hat(v)_0, hat(u)_1) = e(g_0, g_1)^(alpha beta), $
-  $ "mpk" ← (u_1, v_1, w),"quad" ("msk")_p ← (kappa, u_0, v_0, hat(v)_0). $
+$
+kappa arrow.l.double^R ZZ_q, quad u_0 arrow.l.r hat(u)_0, quad u_1 arrow.l.r hat(u)_1, quad v_0 arrow.l.r u_0^(-"id") dot g_0^kappa, quad v_1 arrow.l.r u_1^(-"id") dot g_1^kappa,
+$
+$
+w arrow.l.r e(hat(v)_0, hat(u)_1) = e(g_0, g_1)^(alpha beta), quad "mpk" := (u_1, v_1, w), quad ("msk")_p := (kappa, u_0, v_0, hat(v)_0).
+$
 
-$cal(B)_e$ 将 "mpk" 发给 $cal(A)$，并保留穿孔的 $"msk"_p$。我们将在下一段说明为何这个 $"msk"_p$ 是穿孔私钥。注意，与 "mpk" 对应的完整（未穿孔）主私钥为 "msk" := ($u_0$, $v_0$, $w_0$)，其中 $w_0$ := $g_0^(alpha beta)$。这是因为 "mpk" 中的 w 为 w = e($g_0^(alpha beta)$, $g_1$)。然而，$cal(B)_e$ 并不知道 "msk"，因为它无法计算 $w_0$ = $g_0^(alpha beta)$。
+$cal(B)_e$ 将 $"mpk"$ 发给 $cal(A)$，并保留穿孔的 $"msk"_p$。我们将在下一段说明为何这个 $"msk"_p$ 是穿孔私钥。注意，与 $"mpk"$ 对应的完整（未穿孔）主私钥为 $"msk" := (u_0, v_0, w_0)$，其中 $w_0 := g_0^(alpha beta)$。这是因为 $"mpk"$ 中的 $w$ 为 $w = e(g_0^(alpha beta), g_1)$。然而，$cal(B)_e$ 并不知道 $"msk"$，因为它无法计算 $w_0 = g_0^(alpha beta)$。
 
-接下来，$cal(A)$ 发出一系列密钥查询。设第 j 次查询针对身份 $"id"_j$ != "id"。我们的 $cal(B)_e$ 选择 gamma $arrow.l.double^R$ $ZZ_q$ 并计算：
+接下来，$cal(A)$ 发出一系列密钥查询。设第 $j$ 次查询针对身份 $"id"_j != "id"$。我们的 $cal(B)_e$ 选择 $gamma arrow.l.double^R ZZ_q$ 并计算：
 
-  $ a_j ← hat(v)_0^(-kappa/(("id")_j - "id")) dot (u_0^(("id")_j) dot v_0)^gamma,"quad" $
-  $ b_j ← hat(v)_0^(-1/(("id")_j - "id")) dot g_0^gamma,"quad" $
-  $ ("sk")_j ← (a_j, b_j) in G_0^2. $
-  #box(stroke: none, inset: (left: 4em))[(15.31)]
+$
+a_j arrow.l.r hat(v)_0^(-kappa/(("id")_j - "id")) dot (u_0^(("id")_j) dot v_0)^gamma, quad b_j arrow.l.r hat(v)_0^(-1/(("id")_j - "id")) dot g_0^gamma, quad ("sk")_j := (a_j, b_j) in G_0^2.
+$
+#box(stroke: none, inset: (left: 4em))[(15.31)]
 
-$cal(B)_e$ 将 $"sk"_j$ 发给 $cal(A)$。为说明 $"sk"_j$ 是 $"id"_j$ 的有效私钥，令 gamma := gamma - beta/($"id"_j$ - "id") in $ZZ_q$。则简单计算可得
+$cal(B)_e$ 将 $"sk"_j$ 发给 $cal(A)$。为说明 $"sk"_j$ 是 $"id"_j$ 的有效私钥，令 $gamma := gamma - beta/("id"_j - "id") in ZZ_q$。则简单计算可得
 
-  $a_j$ = $g_0^(alpha beta)$ dot ($u_0^("id"_j)$ dot $v_0$)^("gamma") #h(2em) 并且 #h(2em) $b_j$ = $g_0^("gamma")$.
+$
+a_j = g_0^(alpha beta) dot (u_0^("id"_j) dot v_0)^("gamma") quad "并且" quad b_j = g_0^("gamma")。
+$
 
-因此 ($a_j$, $b_j$) 与真实方案一样是为 $"id"_j$ 计算的私钥，只是以 gamma in $ZZ_q$ 作为随机数。这表明 $"msk"_p$ 可为除 "id" 之外的每个身份生成私钥；而在 "id" 上，(15.31) 因指数中出现除以零而失效。
+因此 $(a_j, b_j)$ 与真实方案一样是为 $"id"_j$ 计算的私钥，只是以 $gamma in ZZ_q$ 作为随机数。这表明 $"msk"_p$ 可为除 $"id"$ 之外的每个身份生成私钥；而在 $"id"$ 上，(15.31) 因指数中出现除以零而失效。
 
-在某一时刻，$cal(A)$ 针对挑战身份 "id" 就消息 $m_0$, $m_1$ in M 发出其唯一一次加密查询。注意 $u_1^"id"$ dot $v_1$ = $g_1$。敌手 $cal(B)_e$ 选择 b $arrow.l.double^R$ {0, 1} 并计算：
+在某一时刻，$cal(A)$ 针对挑战身份 $"id"$ 就消息 $m_0, m_1 in M$ 发出其唯一一次加密查询。注意 $u_1^"id" dot v_1 = g_1$。敌手 $cal(B)_e$ 选择 $b arrow.l.double^R {0, 1}$ 并计算：
 
-  $ x_1 ← hat(x)_1 = g_1^rho,"quad" y_1 ← (hat(x)_1)^kappa = (u_1^"id" dot v_1)^rho, $
-  $ k ← H(x_1, y_1, z),"quad" c arrow.l.double^R E(k, m_b). $
+$
+x_1 arrow.l.r hat(x)_1 = g_1^rho, quad y_1 arrow.l.r (hat(x)_1)^kappa = (u_1^"id" dot v_1)^rho, quad k arrow.l.r H(x_1, y_1, z), quad c arrow.l.double^R E(k, m_b).
+$
 
-它将 ($x_1$, $y_1$, c) 发给 $cal(A)$。若 z = e($g_0$, $g_1$)^(alpha beta rho) = $w^rho$，则这是 $m_b$ 的有效加密。若 z $arrow.l.double^R$ $G_T$，则在敌手视图中 k 在 K 中均匀分布，因此得益于 $E_s$ 的语义安全性，敌手无法判断它得到的是 $m_0$ 还是 $m_1$ 的加密。当 $cal(A)$ 最终输出比特 $hat(b)$ in {0, 1} 时，我们的 $cal(B)_e$ 在 b = $hat(b)$ 时输出 1，否则输出 0。于是由 (2.10) 的标准论证，$cal(B)_e$ 在判定性 BDH 上的优势是 $cal(A)$ 在区分正确的 z 与随机 z 时优势的一半。square
+它将 $(x_1, y_1, c)$ 发给 $cal(A)$。若 $z = e(g_0, g_1)^(alpha beta rho) = w^rho$，则这是 $m_b$ 的有效加密。若 $z arrow.l.double^R G_T$，则在敌手视图中 $k$ 在 $K$ 中均匀分布，因此得益于 $E_s$ 的语义安全性，敌手无法判断它得到的是 $m_0$ 还是 $m_1$ 的加密。当 $cal(A)$ 最终输出比特 $hat(b) in {0, 1}$ 时，我们的 $cal(B)_e$ 在 $b = hat(b)$ 时输出 1，否则输出 0。于是由 (2.10) 的标准论证，$cal(B)_e$ 在判定性 BDH 上的优势是 $cal(A)$ 在区分正确的 $z$ 与随机 $z$ 时优势的一半。$square$
 
 ===== 15.6.4 应用
 
@@ -1234,7 +1236,7 @@ IBE 可作为密码学原语来构造其他密码系统。我们给出三个例�
 
 下面的定理表明，选择性安全的 IBE 足以保证 E 是 CCA 安全的。注意该方案中每个签名密钥 $"sk"_s$ 仅用于对一条消息签名，因此一次性安全的签名方案足以保证安全性。
 
-[theorem] 定理 15.8. 设 $E_"id"$ 为如定义 15.11 所述的选择性安全 IBE 方案。设 S 为强安全的一次性签名方案。则 E 是选择密文安全的公钥加密方案。
+#strong[定理 15.8.] 设 $E_"id"$ 为如定义 15.11 所述的选择性安全 IBE 方案。设 $S$ 为强安全的一次性签名方案。则 $E$ 是选择密文安全的公钥加密方案。
 
 特别地，对每个攻击 E 且发出至多 $Q_e$ 次加密查询的 CCA 敌手 $cal(A)$，存在攻击 $E_"id"$ 的选择性 IBE 敌手 $cal(B)_1$ 与攻击 S 的强一次性签名敌手 $cal(B)_2$，其中 $cal(B)_1$ 与 $cal(B)_2$ 均为 $cal(A)$ 的初等包装，满足
 
@@ -1242,37 +1244,37 @@ IBE 可作为密码学原语来构造其他密码系统。我们给出三个例�
 
 _证明思路。_ 设 $cal(A)$ 为按攻击博弈 12.1 攻击 E 的 CCA 敌手。由定理 12.1，可假设 $cal(A)$ 向其挑战者只发出一次加密查询。
 
-设 (c, $"pk"_s$, sigma) 为 CCA 博弈中交给 $cal(A)$ 的挑战密文。若 $cal(A)$ 曾对某个密文 (c, $"pk"_s$, sigma) 发出解密查询，其中 (c, sigma) != (c, sigma) 且响应不是 reject，则我们立即得到攻击一次性签名方案 S 的敌手 $cal(B)_2$。因此，我们可以修改 CCA 挑战者，使其对所有形如 (dot, $"pk"_s$, dot) 的密文的解密查询一律回答 reject。这对 $cal(A)$ 的优势的影响可忽略。
+设 $(c, upright("pk")_s, sigma)$ 为 CCA 博弈中交给 $cal(A)$ 的挑战密文。若 $cal(A)$ 曾对某个密文 $(c, upright("pk")_s, sigma)$ 发出解密查询，其中 $(c, sigma) != (c, sigma)$ 且响应不是 reject，则我们立即得到攻击一次性签名方案 $S$ 的敌手 $cal(B)_2$。因此，我们可以修改 CCA 挑战者，使其对所有形如 $(dot.op, "pk"_s, dot.op)$ 的密文的解密查询一律回答 reject。这对 $cal(A)$ 的优势的影响可忽略。
 
 现在我们可以利用 $cal(A)$ 构造按攻击博弈 15.7 攻击选择性安全 IBE 方案 $E_"id"$ 的敌手 $cal(B)_1$。$cal(B)_1$ 对 $cal(A)$ 扮演 CCA 挑战者的角色。在 IBE 博弈开始时，$cal(B)_1$ 运行 ($"pk"_s$, $"sk"_s$) $arrow.l.double^R$ $G_s$()，并将 $"pk"_s$ 作为其打算攻击的选定身份发给其选择性 IBE 挑战者。接着它从 IBE 挑战者处收到 "mpk"，并将 "mpk" 转发给 $cal(A)$ 作为被攻击的公钥。
 
-当 $cal(A)$ 就 $m_0$, $m_1$ 发出其（唯一一次）加密查询时，我们的 $cal(B)_1$ 以 $m_0$, $m_1$ 向自己的挑战者发出加密查询，得到 IBE 挑战密文 c $arrow.l.double^R$ E("mpk", $"pk"_s$, $m_b$)。然后它计算 sigma $arrow.l.double^R$ $S_s$($"sk"_s$, c) 造出 PKE 挑战密文 (c, $"pk"_s$, sigma)，并将该密文发给 $cal(A)$。
+当 $cal(A)$ 就 $m_0, m_1$ 发出其（唯一一次）加密查询时，我们的 $cal(B)_1$ 以 $m_0, m_1$ 向自己的挑战者发出加密查询，得到 IBE 挑战密文 $c arrow.l.double^R E("mpk", upright("pk")_s, m_b)$。然后它计算 $sigma arrow.l.double^R S_s(upright("sk")_s, c)$，造出 PKE 挑战密文 $(c, upright("pk")_s, sigma)$，并将该密文发给 $cal(A)$。
 
-接下来，$cal(B)_1$ 通过向 IBE 挑战者请求相应私钥来回应 $cal(A)$ 的所有解密查询。注意，由于 $cal(A)$ 的形如 (dot, $"pk"_s$, dot) 的解密查询都被自动回答为 reject，我们的 $cal(B)_1$ 永远不会向其 IBE 挑战者请求身份 $"pk"_s$ 的私钥，这符合选择性 IBE 博弈的要求。
+接下来，$cal(B)_1$ 通过向 IBE 挑战者请求相应私钥来回应 $cal(A)$ 的所有解密查询。注意，由于 $cal(A)$ 的形如 $(dot.op, "pk"_s, dot.op)$ 的解密查询都被自动回答为 reject，我们的 $cal(B)_1$ 永远不会向其 IBE 挑战者请求身份 $"pk"_s$ 的私钥，这符合选择性 IBE 博弈的要求。
 
-最终 $cal(A)$ 输出一个比特 b，表明 c 是 $m_0$ 还是 $m_1$ 的加密。我们的 $cal(B)_1$ 输出该比特并停止。容易看出，$cal(B)_1$ 赢得 IBE 博弈的优势与 $cal(A)$ 攻击 E 赢得 CCA 博弈的优势相同。square
+最终 $cal(A)$ 输出一个比特 $b$，表明 $c$ 是 $m_0$ 还是 $m_1$ 的加密。我们的 $cal(B)_1$ 输出该比特并停止。容易看出，$cal(B)_1$ 赢得 IBE 博弈的优势与 $cal(A)$ 攻击 $E$ 赢得 CCA 博弈的优势相同。$square$
 
 _本构造的性质。_ 该 CCA 构造有若干有趣的性质。第一，将其与上述构造 2 以及习题 14.12 的一次性签名结合，所得结果是一个不依赖随机预言机的 CCA 安全公钥加密方案。我们此前看到的唯一同类系统在 12.5 节中介绍，而当前构造提供了一种完全不同的方法。
 
-第二，观察者可验证给定密文 (c, $"pk"_s$, sigma) 中的签名 sigma。若签名验证通过，则观察者确信该密文格式良好，解密不会输出 reject。这一性质使得构造支持门限解密且具有 CCA 安全性的简单高效 PKE 成为可能，如第 22 章所述。在这种方案中，解密密钥由多方共享，需要达到门限数量的参与方才能解密给定密文。本节的技术使每个参与方在输出其部分解密之前能够确保密文格式良好。细节见 [30]，另见习题 22.14。
+第二，观察者可验证给定密文 $(c, upright("pk")_s, sigma)$ 中的签名 $sigma$。若签名验证通过，则观察者确信该密文格式良好，解密不会输出 reject。这一性质使得构造支持门限解密且具有 CCA 安全性的简单高效 PKE 成为可能，如第 22 章所述。在这种方案中，解密密钥由多方共享，需要达到门限数量的参与方才能解密给定密文。本节的技术使每个参与方在输出其部分解密之前能够确保密文格式良好。细节见 [30]，另见习题 22.14。
 
 ===== 15.6.4.2 由 IBE 得到签名
 
-一个安全的 IBE 方案直接给出一个安全的签名方案。设 $E_"id"$ = (S, G, E, D) 为语义安全的 IBE 方案，身份空间为 "ID"，明文空间 $("M")_("IBE")$ := {0, 1}^n（某个 n）。我们对消息 m in "ID" 构造签名方案：m 上的签名是与身份 m 关联的 IBE 私钥 $"sk"_m$。验证签名时，检验 $"sk"_m$ 是否能正确解密以身份 m 加密的密文。
+一个安全的 IBE 方案直接给出一个安全的签名方案。设 $E_"id" = (S, G, E, D)$ 为语义安全的 IBE 方案，身份空间为 $"ID"$，明文空间 $("M")_("IBE") := {0, 1}^n$（某个 $n$）。我们对消息 $m in "ID"$ 构造签名方案：$m$ 上的签名是与身份 $m$ 关联的 IBE 私钥 $"sk"_m$。验证签名时，检验 $"sk"_m$ 是否能正确解密以身份 $m$ 加密的密文。
 
-具体地，由 $E_"id"$ 导出的签名方案 S = (G, S, V) 的消息空间为 "ID"，工作如下：
+具体地，由 $E_"id"$ 导出的签名方案 $S = (G, S, V)$ 的消息空间为 $"ID"$，工作如下：
 
-- G()：运行 ("mpk", "msk") $arrow.l.double^R$ G()，输出 ("mpk", "msk") 作为签名密钥对。
+- $G()$：运行 $(upright("mpk"), upright("msk")) arrow.l.double^R G()$，输出 $(upright("mpk"), upright("msk"))$ 作为签名密钥对。
 
-- S("msk", m)：对 m in "ID"，输出 sigma $arrow.l.double^R$ G("msk", m)。
+- $S("msk", m)$：对 $m in "ID"$，输出 $sigma arrow.l.double^R G("msk", m)$。
 
-- V("mpk", m, sigma)：选择 t $arrow.l.double^R$ $("M")_("IBE")$，计算 c $arrow.l.double^R$ E("mpk", m, t)，若 D(sigma, c) = t 则接受。
+- $V("mpk", m, sigma)$：选择 $t arrow.l.double^R ("M")_("IBE")$，计算 $c arrow.l.double^R E("mpk", m, t)$，若 $D(sigma, c) = t$ 则接受。
 
-验证者计算以身份 m 对随机消息 t in $("M")_("IBE")$ 的加密，若签名 sigma 能正确解密该密文则接受。我们通常要求验证算法 V 是确定性的，但这里 V 是随机化的。可以通过对 (m, sigma) 应用随机预言机来导出所需随机性，从而将其去随机化，但此处我们不展开。
+验证者计算以身份 $m$ 对随机消息 $t in ("M")_("IBE")$ 的加密，若签名 $sigma$ 能正确解密该密文则接受。我们通常要求验证算法 $V$ 是确定性的，但这里 $V$ 是随机化的。可以通过对 $(m, sigma)$ 应用随机预言机来导出所需随机性，从而将其去随机化，但此处我们不展开。
 
 下面的定理证明该方案的安全性。
 
-[theorem] 定理 15.9. 设 $E_"id"$ 为如定义 15.9 所述的语义安全 IBE 方案，其消息空间 |$("M")_("IBE")$| = {0, 1}^n 为超多项式大小。则导出的签名方案 S 是安全的。
+#strong[定理 15.9.] 设 $E_"id"$ 为如定义 15.9 所述的语义安全 IBE 方案，其消息空间 $|("M")_("IBE")| = {0, 1}^n$ 为超多项式大小。则导出的签名方案 $S$ 是安全的。
 
 特别地，对每个攻击 S 的签名敌手 $cal(A)$，存在攻击 $E_"id"$ 的 IBE 敌手 $cal(B)$，其中 $cal(B)$ 为 $cal(A)$ 的初等包装，满足
 
@@ -1283,11 +1285,11 @@ _证明梗概。_ 敌手 $cal(B)$ 与 $E_"id"$ 的 IBE 挑战者交互，并就 
 
 最终 $cal(A)$ 输出签名伪造 (m, sigma)，其中 $cal(A)$ 此前未对 m 发出过签名查询。现在 $cal(B)$ 选择两个随机消息 $t_0$, $t_1$ $arrow.l.double^R$ $("M")_("IBE")$ = {0, 1}^n，并就身份 m 与消息 $t_0$, $t_1$ 向其 IBE 挑战者发出加密查询，得到挑战 IBE 密文 c $arrow.l.double^R$ E("mpk", m, $t_b$)，其中 b in {0, 1}。然后 $cal(B)$ 计算 $hat(t)$ ← D(sigma, c)。若 $hat(t)$ = $t_1$ 则输出 $hat(b)$ := 1；否则输出 $hat(b)$ := 0。注意：
 
-- 当 b = 1 时，c $arrow.l.double^R$ E("mpk", m, $t_1$)，$cal(B)$ 以概率 upright("SIGadv")[$cal(A)$, S] 输出 1；
+- 当 $b = 1$ 时，$c arrow.l.double^R E("mpk", m, t_1)$，$cal(B)$ 以概率 $upright("SIGadv")[cal(A), S]$ 输出 1；
 
 - 当 b = 0 时，c $arrow.l.double^R$ E("mpk", m, $t_0$)，$cal(B)$ 以概率 1/|$("M")_("IBE")$| 输出 1。
 
-于是 upright("SSadv")[$cal(B)$, $E_"id"$] = abs(upright("SIGadv")[$cal(A)$, S] - 1/|$("M")_("IBE")$|)，由此得 (15.32)。square
+于是 $upright("SSadv")[cal(B), E_"id"] = abs(upright("SIGadv")[cal(A), S] - 1/|("M")_("IBE")|)$，由此得 (15.32)。$square$
 
 作为本节小结，我们指出 BLS 签名方案与将定理 15.9 应用于 IBE 方案 $E_"BF"$（构造 1）所得的签名方案密切相关。
 
@@ -1299,21 +1301,21 @@ _证明梗概。_ 敌手 $cal(B)$ 与 $E_"id"$ 的 IBE 挑战者交互，并就 
 
 现在，假设 Alice 通过发布一个可供发送者加密的公钥 "pk" 启用加密邮件，而将秘密解密密钥留给自己。问题在于：此时邮件服务器无法再履行其职责，除非它持有 Alice 的秘密解密密钥。没有 Alice 的密钥，服务器无法判断主题行是否包含触发词之一，而 Alice 不愿将解密密钥交给邮件服务器。
 
-这引出一个自然的问题：Alice 能否给邮件服务器一个“弱”密钥，使其能检验主题行是否包含 W 中的触发词，却不了解邮件的其他任何信息？IBE 为该问题提供了解决方案。设 $E_"id"$ = (S, G, E, D) 为消息空间 $("M")_("IBE")$、身份空间 "ID" 包含所有英文单词的 IBE 方案。Alice 生成 IBE 参数 ("mpk", "msk") $arrow.l.double^R$ S()，并公布 "mpk" 及其公钥 "pk"。她向邮件服务器发送一列秘密 IBE 密钥 $"sk"_w$ $arrow.l.double^R$ G("msk", w)，对每个 w in W 各一把。服务器总共收到 |W| 把密钥。
+这引出一个自然的问题：Alice 能否给邮件服务器一个“弱”密钥，使其能检验主题行是否包含 $W$ 中的触发词，却不了解邮件的其他任何信息？IBE 为该问题提供了解决方案。设 $E_"id" = (S, G, E, D)$ 为消息空间 $("M")_("IBE")$、身份空间 $"ID"$ 包含所有英文单词的 IBE 方案。Alice 生成 IBE 参数 $(upright("mpk"), upright("msk")) arrow.l.double^R S()$，并公布 $"mpk"$ 及其公钥 $"pk"$。她向邮件服务器发送一列秘密 IBE 密钥 $upright("sk")_w arrow.l.double^R G("msk", w)$，对每个 $w in W$ 各一把。服务器总共收到 $|W|$ 把密钥。
 
 当 Bob 给 Alice 发邮件时，他做以下事情：
 
 - 第一，用 Alice 的常规公钥 "pk" 加密邮件，得到密文 "ct"。
 
-- 第二，设 $w_1$, $w_2$, ..., $w_n$ in "ID" 为邮件主题行中的单词。Bob 将主题行中的每个单词视为一个 IBE 身份，并用该身份加密一个随机明文 t。即 Bob 选择 t $arrow.l.double^R$ $("M")_("IBE")$ 并计算
+- 第二，设 $w_1, w_2, dots.h, w_n in "ID"$ 为邮件主题行中的单词。Bob 将主题行中的每个单词视为一个 IBE 身份，并用该身份加密一个随机明文 $t$。即 Bob 选择 $t arrow.l.double^R ("M")_("IBE")$ 并计算
 
-  $c_i$ ← E("mpk", $w_i$, t)，#h(1em) 其中 i = 1, ..., n。
+  $c_i arrow.l E("mpk", w_i, t), quad #h(1em) "其中" i = 1, dots.h, n$。
 
-- 第三，Bob 将邮件 (t, $c_1$, ..., $c_n$, "ct") 发给 Alice。
+- 第三，Bob 将邮件 $(t, c_1, dots.h, c_n, "ct")$ 发给 Alice。
 
-当服务器收到一封加密邮件 (t, $c_1$, ..., $c_n$, "ct") 时，它尝试用手头的密钥列表逐个解密 $c_1$, ..., $c_n$。这共需 n times |W| 次解密尝试。若对某个 w in W 及某个 i = 1, ..., n，它得到 D($"sk"_w$, $c_i$) = t，则它得知邮件主题包含触发词 w in W，并可将该（加密）邮件转发到 Alice 的手机。
+当服务器收到一封加密邮件 $(t, c_1, dots.h, c_n, "ct")$ 时，它尝试用手头的密钥列表逐个解密 $c_1, dots.h, c_n$。这共需 $n times |W|$ 次解密尝试。若对某个 $w in W$ 及某个 $i = 1, dots.h, n$，它得到 $D(upright("sk")_w, c_i) = t$，则它得知邮件主题包含触发词 $w in W$，并可将该（加密）邮件转发到 Alice 的手机。
 
-发送者对随机明文 t in $("M")_("IBE")$ 加密的原因在于：当 $c_i$ 不是以身份 w 加密时，确保 D($"sk"_w$, $c_i$) != t。这里假设消息空间 $("M")_("IBE")$ 是超多项式大小。这样，服务器得知主题行中出现了哪些触发词以及每个词出现的次数；除主题行长度外，它对主题行的其他内容一无所知。
+发送者对随机明文 $t in ("M")_("IBE")$ 加密的原因在于：当 $c_i$ 不是以身份 $w$ 加密时，确保 $D(upright("sk")_w, c_i) != t$。这里假设消息空间 $("M")_("IBE")$ 是超多项式大小。这样，服务器得知主题行中出现了哪些触发词以及每个词出现的次数；除主题行长度外，它对主题行的其他内容一无所知。
 
 为使该方案对窃听者恰当地隐藏主题行，IBE 方案 $E_"id"$ 必须是 15.6.2.1 节定义的隐私 IBE。否则，密文 $c_1$, ..., $c_n$ 可能暴露其加密所用的身份（单词）。因此，构造 1 可在此使用，而构造 2 的适用性较为受限。
 
@@ -1337,14 +1339,14 @@ _函数加密。_ 让我们将这一思想推广，以更抽象地定义函数�
 
   F : FF times M -> YY，
 
-其中 FF、M 与 YY 为有限集合，且 YY 包含特殊符号 bot in YY。这个 F 称为一个_函数体_（functionality）。对每个 f in FF，我们得到作用在 M 中消息上的导出函数 F(f, dot) : M -> YY。我们称 f 为_函数标识符_，有时也用 f 表示函数 F(f, dot)。每个私钥 $"sk"_f$ 都关联于某个 f in FF 及相应函数 F(f, dot)。若 c 是消息 m in M 的加密，则只要 F(f, m) != bot，用私钥 $"sk"_f$ 解密 c 便输出 f(m) := F(f, m)。这样的密钥 $"sk"_f$ 称为_函数密钥_，因为它输出明文 m 的某个函数。当 F(f, m) = bot 时，解密算法可自由输出任意值。
+其中 $FF$、$M$ 与 $YY$ 为有限集合，且 $YY$ 包含特殊符号 $bot in YY$。这个 $F$ 称为一个_函数体_（functionality）。对每个 $f in FF$，我们得到作用在 $M$ 中消息上的导出函数 $F(f, dot.op) : M -> YY$。我们称 $f$ 为_函数标识符_，有时也用 $f$ 表示函数 $F(f, dot.op)$。每个私钥 $"sk"_f$ 都关联于某个 $f in FF$ 及相应函数 $F(f, dot.op)$。若 $c$ 是消息 $m in M$ 的加密，则只要 $F(f, m) != bot$，用私钥 $"sk"_f$ 解密 $c$ 便输出 $f(m) := F(f, m)$。这样的密钥 $"sk"_f$ 称为_函数密钥_，因为它输出明文 $m$ 的某个函数。当 $F(f, m) = bot$ 时，解密算法可自由输出任意值。
 
 更详细地，函数加密方案的运作如下。与 IBE 一样，一方运行建立算法 S 生成主公钥 "mpk" 与主私钥 "msk"。任何人都可以用 "mpk" 加密消息 m in M，即调用加密算法 c $arrow.l.double^R$ E("mpk", m)。主私钥 "msk" 用于导出函数密钥：对 f in FF，存在密钥生成算法 G，调用 G("msk", f) 输出函数密钥 $"sk"_f$。运行解密算法 D($"sk"_f$, c)，只要 F(f, m) != bot 便输出 F(f, m)。解密算法也可输出 reject 以表明 c 是无效密文。以下定义刻画了这一语法。
 
-[definition] 定义 15.13. 一个针对函数体 F : FF times M -> YY（其中 bot in YY）的函数加密方案 FE = (S, G, E, D) 是由四个高效算法组成的元组：建立算法 S、密钥生成算法 G、加密算法 E 与解密算法 D。
+#strong[定义 15.13.] 一个针对函数体 $F : FF times M -> YY$（其中 $bot in YY$）的函数加密方案 $upright("FE") = (S, G, E, D)$ 是由四个高效算法组成的元组：建立算法 $S$、密钥生成算法 $G$、加密算法 E 与解密算法 D。
 
 - $S$ 是一个概率算法，调用方式为 $(upright("mpk"), upright("msk")) arrow.l.r arrow.r S()$，其中 $upright("mpk")$ 称为主公钥（master public key），$upright("msk")$ 称为主私钥（master secret key）。
-- $G$ 是一个概率算法，调用方式为 $upright("sk")_f arrow.l.r arrow.r G(upright("msk"), f)$，其中 $upright("msk")$ 是主私钥（由 $S$ 输出），$f in F$ 表示函数 $F(f, dot) : M arrow.r Y$，而 $upright("sk")_f$ 是该函数的密钥。
+- $G$ 是一个概率算法，调用方式为 $upright("sk")_f arrow.l.r arrow.r G(upright("msk"), f)$，其中 $upright("msk")$ 是主私钥（由 $S$ 输出），$f in F$ 表示函数 $F(f, dot.op) : M arrow.r Y$，而 $upright("sk")_f$ 是该函数的密钥。
 - $E$ 是一个概率算法，调用方式为 $c arrow.l.r arrow.r E(upright("mpk"), m)$。
 - $D$ 是一个确定性算法，调用方式为 $u arrow.l D(upright("sk")_f, c)$。这里 $u$ 要么是 $Y$ 中的某个量，要么是一个不在 $Y$ 中的特殊拒绝值。
 - 我们要求该方案是正确的，即对于 $S$ 的所有可能输出 $(upright("mpk"), upright("msk"))$、所有消息 $m in M$ 以及所有函数标识符 $f in F$，若 $F(f, m) eq.not upright(bot)$，则
@@ -1653,14 +1655,21 @@ Alice 和 Bob 签署合同 $m in cal(M)$。设 $sigma_a := H(m)^alpha in G_0$ �
 
 - Alice：对 $sigma_a$ 构造一个乘法 ElGamal 加密：选择 $rho arrow.l.double^R ZZ_q$，设 $v_0  arrow.l  g_0^rho$，$w_0  arrow.l  u_0^rho dot sigma_a$，并将 $c_a := (v_0, w_0) in G_0^2$ 发送给 Bob；
 - Bob：通过验证
-  $ e(w_0, g_1) = e(v_0, u_1) dot e(H(m), upright("pk")_a), ∎(15.36) $
+  $ e(w_0, g_1) = e(v_0, u_1) dot e(H(m), upright("pk")_a), quad (15.36) $
   来检查 $c_a = (v_0, w_0)$ 的有效性，若是，则将 $sigma_b$ 发给 Alice；
 - Alice：检查 $sigma_b$ 是否为 Bob 对 $m$ 的有效签名，若是，则将 $sigma_a$ 发给 Bob。
 
 如果一切顺利，则双方都获得两个签名，无需联系可信方 Tracy。然而，如果 Alice 在最后一轮没有把 $sigma_a$ 发给 Bob，那么 Bob 就把 $[c_a = (v_0, w_0), m, sigma_b]$ 发给 Tracy。Tracy 验证 (i) $sigma_b$ 是 Bob 对 $m$ 的有效 BLS 签名，并且 (ii) $sigma := w_0 / v_0^tau$ 是 Alice 对 $m$ 的有效 BLS 签名。若是，她将 $sigma$ 发给 Bob，并将 $sigma_b$ 发给 Alice。
 
 我们断言，即使 Alice 是恶意的并在其第一条消息中发送了畸形对 $(v_0, w_0)$，该协议也无条件地保证：如果 Alice 得到 $sigma_b$，那么 Bob 就得到 $sigma_a$。具体地，让我们论证 Bob 从 Tracy 收到的 BLS 签名 $sigma$ 必定是 Alice 对 $m$ 的有效签名。利用 (15.36)，我们得到
-$ e(sigma, g_1) = e(w_0/v_0^tau, g_1) = frac(e(w_0, g_1), e(v_0^tau, g_1)) = frac(e(v_0, u_1) dot e(H(m), upright("pk")_a), e(v_0^tau, g_1)) = frac(e(v_0, u_1) dot e(H(m), upright("pk")_a), e(v_0, g_1^tau)) = frac(e(v_0, u_1) dot e(H(m), upright("pk")_a), e(v_0, u_1)) = e(H(m), upright("pk")_a). $
+$
+e(sigma, g_1) &= e(w_0/v_0^tau, g_1) \
+&= frac(e(w_0, g_1), e(v_0^tau, g_1)) \
+&= frac(e(v_0, u_1) dot e(H(m), upright("pk")_a), e(v_0^tau, g_1)) \
+&= frac(e(v_0, u_1) dot e(H(m), upright("pk")_a), e(v_0, g_1^tau)) \
+&= frac(e(v_0, u_1) dot e(H(m), upright("pk")_a), e(v_0, u_1)) \
+&= e(H(m), upright("pk")_a).
+$
 
 因此，$sigma = w_0/v_0^tau$ 是 Alice 关于 $upright("pk")_a$ 对 $m$ 的 BLS 签名，正如所要求的那样。
 
@@ -1679,8 +1688,6 @@ $ e(sigma, g_1) = e(w_0/v_0^tau, g_1) = frac(e(w_0, g_1), e(v_0^tau, g_1)) = fra
 对于协议 15.1，通用的解决方案是使用支持关联数据（associated data）的 CCA 安全加密方案，如第 12.7 节所述。这里，加密算法 $c arrow.l.double^R E(upright("pk"), m, d)$ 接受第三个参数，即关联数据。类似地，解密算法 $D(upright("sk"), c, d)$ 接受第三个参数，当 $d eq.not d$ 时解密失败。当 Alice 与 Bob 运行协议 15.1 时，她会将签名加密为 $c_a arrow.l.double^R E(upright("pk")_t, sigma_a, d)$，其中关联数据为 $d := (m, upright("id")_a, upright("id")_b)$，$upright("id")_a$ 是 Alice 的姓名、地址和公钥，$upright("id")_b$ 是 Bob 的相应信息。如果 Carol 请求 Tracy 解密 $c_a$，Tracy 将尝试运行 $D(upright("sk")_t, c_a, d)$，其中 $d := (m, upright("id")_a, upright("id")_c)$，解密将会失败。
 
 == 注记
-
-文献引用待补充。
 
 == 习题
 
@@ -1702,10 +1709,10 @@ $ e(sigma, g_1) = e(w_0/v_0^tau, g_1) = frac(e(w_0, g_1), e(v_0^tau, g_1)) = fra
 
 #enum[对整数 $alpha > 0$，令 $x_alpha := x(alpha P)$。若 $alpha P = O$ 则 $x_alpha$ 无定义。用加法法则证明，下列公式可由 $x_alpha$、$x_(alpha+1)$、$x_1$ 计算 $x_(2alpha)$ 与 $x_(2alpha+1)$：
   若 $(2alpha)P eq.not O$：
-  $ x_(2alpha) = ((x_alpha^2 - a)^2 - 8 b x_alpha) / (4(x_alpha^3 + a x_alpha + b)) ∎(15.37) $
+  $ x_(2alpha) = ((x_alpha^2 - a)^2 - 8 b x_alpha) / (4(x_alpha^3 + a x_alpha + b)) quad (15.37) $
   若 $(2alpha+1)P eq.not O$ 且 $x_1 eq.not 0$：
-  $ x_(2alpha+1) = ((a - x_alpha x_(alpha+1))^2 - 4 b (x_alpha + x_(alpha+1))) / (x_1 (x_alpha - x_(alpha+1))^2) ∎(15.38) $
-  注意 $(2alpha)P eq.not O$ 蕴含 $alpha P$ 的 $y$-坐标非零，因此 (15.37) 的分母非零。类似地，$(2alpha+1)P eq.not O$ 蕴含 plus.minus $alpha P eq.not (alpha+1)P$，因此 $x_alpha eq.not x_(alpha+1)$，故 (15.38) 的分母非零。]#enum[利用 给出一个类似于反复平方的算法，在 $x_1 eq.not 0$ 时由 $x_1$ 计算 $x_alpha$。你的算法应耗时 $ceil(log_2 alpha)$ 步，每一步构造一对 $x_gamma, x_(gamma+1)$，其中 $gamma in cal(Z)$ 适当选取。]
+  $ x_(2alpha+1) = ((a - x_alpha x_(alpha+1))^2 - 4 b (x_alpha + x_(alpha+1))) / (x_1 (x_alpha - x_(alpha+1))^2) quad (15.38) $
+  注意 $(2alpha)P eq.not O$ 蕴含 $alpha P$ 的 $y$-坐标非零，因此 (15.37) 的分母非零。类似地，$(2alpha+1)P eq.not O$ 蕴含 $alpha P eq.not (alpha+1)P$，因此 $x_alpha eq.not x_(alpha+1)$，故 (15.38) 的分母非零。]#enum[利用 (a) 给出一个类似于反复平方的算法，在 $x_1 eq.not 0$ 时由 $x_1$ 计算 $x_alpha$。你的算法应耗时 $ceil(log_2 alpha)$ 步，每一步构造一对 $x_gamma, x_(gamma+1)$，其中 $gamma in cal(Z)$ 适当选取。]
 
 #box(stroke: 0.5pt + gray, inset: 8pt)[_讨论：_ 的算法称为_蒙哥马利梯_（Montgomery ladder）。其运行时间取决于 $alpha$ 的比特数，而非 $alpha$ 的值。这有助于抵御时序攻击。]
 
@@ -1735,7 +1742,7 @@ $ X_(2alpha+1) := 4 Z_1 (X_alpha X_(alpha+1) - Z_alpha Z_(alpha+1))^2, quad Z_(2
 若索引 $nu$ 不在 $A$ 的 reveal 查询之中且 $x = y_nu^alpha$，则称 $A$ 赢得该游戏。我们将 $A$ 的优势记为 $("rCDH")_("adv")[A, e, t]$，定义为其赢得游戏的概率。
 
 证明：对每个至多发起 $Q$ 次 reveal 查询的 $t$-重复 CDH 敌手 $A$，存在 co-CDH 敌手 $B$（$B$ 是 $A$ 的一个初等包装），使得
-$ ("rCDH")_("adv")[A, e, t] <= 2.72 dot (Q+1) dot ("coCDH")_("adv")[B, e]. ∎(15.39) $
+$ ("rCDH")_("adv")[A, e, t] <= 2.72 dot (Q+1) dot ("coCDH")_("adv")[B, e]. quad (15.39) $
 
 _提示：_ 该证明本质上与引理 13.6 的证明相同。
 

@@ -429,7 +429,7 @@ $, text(size: 9pt)[(4.5)])]
 
 
 #align(center)[#grid(columns: (1fr, auto), align: horizon, column-gutter: 6pt, $
-L_(upright("marg")) ( theta \; x ) = integral_U p ( x \, u thin \| thin theta ) thin upright("d") U .
+L_(upright("marg")) ( theta \; x ) = integral_U p ( x \, u thin \| thin theta ) thin dif U .
 $, text(size: 9pt)[(4.6)])]
 
 
@@ -450,7 +450,7 @@ $, text(size: 9pt)[(4.7)])]
 
 
 #align(center)[#grid(columns: (1fr, auto), align: horizon, column-gutter: 6pt, $
-Q ( theta \, theta_t ) = integral_U log p ( x \, u thin \| thin theta ) thin p ( u thin \| thin x \, theta_t ) thin upright("d") U .
+Q ( theta \, theta_t ) = integral_U log p ( x \, u thin \| thin theta ) thin p ( u thin \| thin x \, theta_t ) thin dif U .
 $, text(size: 9pt)[(4.8)])]
 
 
@@ -715,7 +715,7 @@ $, text(size: 9pt)[(4.12)])]
 ]
 
 
-样本的统计量，比如均值、最小值或中位数，现在都可以写成 ECDF 的函数，例如 $macron(x) = integral delta_(x_i) ( x ) thin upright("d") x$。再举一例，若 $n$ 是奇数，则中位数为 $x_(( frac(n + 1, 2) ))$，即排好序的列表正中间的那个值。
+样本的统计量，比如均值、最小值或中位数，现在都可以写成 ECDF 的函数，例如 $macron(x) = integral delta_(x_i) ( x ) thin dif x$。再举一例，若 $n$ 是奇数，则中位数为 $x_(( frac(n + 1, 2) ))$，即排好序的列表正中间的那个值。
 
 
 统计量 $hat(tau)$ 的真实#strong[抽样分布];往往难以得知，因为它需要许多不同的数据样本来计算该统计量；如图 4.12 所示。
@@ -1089,7 +1089,7 @@ $, text(size: 9pt)[(4.16)])]
 
 
 
-其中 $Gamma$ 是所谓的 $Gamma$ 函数，$Gamma ( a ) = integral_0^oo x^(a - 1) thin e^(- x) thin upright("d") x$（尽管存在这种偶然的联系，但不要把它与 gamma 分布混淆）。
+其中 $Gamma$ 是所谓的 $Gamma$ 函数，$Gamma ( a ) = integral_0^oo x^(a - 1) thin e^(- x) thin dif x$（尽管存在这种偶然的联系，但不要把它与 gamma 分布混淆）。
 
 
 + 从速率为 $k$ 的泊松分布中生成一个数 $x$ 。其概率分布为

@@ -2,7 +2,7 @@
 #import "@preview/cetz:0.5.3": canvas, draw
 
 #let fig-map-ref = (
-  "fig:6-3-a": align(center, canvas({
+  "fig:6-3-a": align(center, scale(x: 64%, reflow: true, canvas({
   import draw: *
   line((0.265, -2.381), (1.588, -2.381), (1.588, -3.704), (0.265, -3.704), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
   line((0.000, -0.000), (1.852, -0.000), (1.852, -0.529), (0.000, -0.529), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
@@ -38,8 +38,8 @@
   content((6.218, -0.265), anchor: "center", text(size: 9pt)[$a_3$])
   content((9.657, -0.265), anchor: "center", text(size: 9pt)[$a_ell$])
   content((11.642, -2.953), anchor: "south", text(size: 9pt)[$italic(t a g)$])
-})),
-  "fig:6-3-b": align(center, canvas({
+}))),
+  "fig:6-3-b": align(center, scale(x: 64%, reflow: true, canvas({
   import draw: *
   line((1.323, -1.323), (2.646, -1.323), (2.646, -2.646), (1.323, -2.646), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
   line((1.058, -0.000), (2.910, -0.000), (2.910, -0.529), (1.058, -0.529), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
@@ -75,8 +75,8 @@
   content((10.716, -0.265), anchor: "center", text(size: 9pt)[$a_ell$])
   content((12.700, -1.894), anchor: "south", text(size: 9pt)[$italic(t a g)$])
   content((0.053, -1.894), anchor: "south-west", text(size: 9pt)[$k$])
-})),
-  "fig:6-5-a": align(center, canvas({
+}))),
+  "fig:6-5-a": align(center, scale(x: 57%, reflow: true, canvas({
   import draw: *
   line((0.265, -2.381), (1.588, -2.381), (1.588, -3.704), (0.265, -3.704), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
   line((0.000, -0.000), (1.852, -0.000), (1.852, -0.529), (0.000, -0.529), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
@@ -105,10 +105,10 @@
   line((4.630, -4.101), (5.953, -4.101), (5.953, -4.630), (4.630, -4.630), close: true, stroke: (paint: black, thickness: 0.7pt, ))
   line((0.000, -0.118), (0.000, 0.118), stroke: (paint: black, thickness: 0.7pt, ))
   line((0.000, -0.118), (0.000, 0.118), stroke: (paint: black, thickness: 0.7pt, ))
-  content((0.926, -3.043), anchor: "center", text(size: 9pt)[$F ( k_1 , dot.op )$])
-  content((3.572, -3.043), anchor: "center", text(size: 9pt)[$F ( k_1 , dot.op )$])
-  content((6.218, -3.043), anchor: "center", text(size: 9pt)[$F ( k_1 , dot.op )$])
-  content((9.657, -3.043), anchor: "center", text(size: 9pt)[$F ( k_1 , dot.op )$])
+  content((0.926, -3.043), anchor: "center", text(size: 9pt, fill: white)[$F ( k_1 , dot.op )$])
+  content((3.572, -3.043), anchor: "center", text(size: 9pt, fill: white)[$F ( k_1 , dot.op )$])
+  content((6.218, -3.043), anchor: "center", text(size: 9pt, fill: white)[$F ( k_1 , dot.op )$])
+  content((9.657, -3.043), anchor: "center", text(size: 9pt, fill: white)[$F ( k_1 , dot.op )$])
   content((3.572, -1.455), anchor: "center", text(size: 10pt)[$xor$])
   content((6.218, -1.455), anchor: "center", text(size: 10pt)[$xor$])
   content((9.657, -1.455), anchor: "center", text(size: 10pt)[$xor$])
@@ -118,10 +118,10 @@
   content((6.218, -0.265), anchor: "center", text(size: 9pt)[$a_3$])
   content((9.657, -0.265), anchor: "center", text(size: 9pt)[$a_ell$])
   content((14.288, -2.953), anchor: "south", text(size: 9pt)[$t a g$])
-  content((12.303, -3.043), anchor: "center", text(size: 9pt)[$F ( k_2 , dot.op )$])
+  content((12.303, -3.043), anchor: "center", text(size: 9pt, fill: white)[$F ( k_2 , dot.op )$])
   content((5.292, -4.366), anchor: "center", text(size: 9pt)[CBC])
-})),
-  "fig:6-5-b": align(center, canvas({
+}))),
+  "fig:6-5-b": align(center, scale(x: 57%, reflow: true, canvas({
   import draw: *
   line((1.323, -1.323), (2.646, -1.323), (2.646, -2.646), (1.323, -2.646), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
   line((1.058, -0.000), (2.910, -0.000), (2.910, -0.529), (1.058, -0.529), close: true, stroke: (paint: black, thickness: 0.7pt, ), fill: black)
@@ -151,9 +151,9 @@
   line((0.000, -0.118), (0.000, 0.118), stroke: (paint: black, thickness: 0.7pt, ))
   line((0.000, -0.118), (0.000, 0.118), stroke: (paint: black, thickness: 0.7pt, ))
   line((4.233, -3.043), (5.821, -3.043), (5.821, -3.572), (4.233, -3.572), close: true, stroke: (paint: black, thickness: 0.7pt, ))
-  content((1.984, -1.984), anchor: "center", text(size: 9pt)[$F$])
-  content((4.630, -1.984), anchor: "center", text(size: 9pt)[$F$])
-  content((8.070, -1.984), anchor: "center", text(size: 9pt)[$F$])
+  content((1.984, -1.984), anchor: "center", text(size: 9pt, fill: white)[$F$])
+  content((4.630, -1.984), anchor: "center", text(size: 9pt, fill: white)[$F$])
+  content((8.070, -1.984), anchor: "center", text(size: 9pt, fill: white)[$F$])
   content((6.350, -0.265), anchor: "center", text(size: 9pt)[$dots.h.c$])
   content((1.984, -0.265), anchor: "center", text(size: 9pt)[$a_1$])
   content((4.630, -0.265), anchor: "center", text(size: 9pt)[$a_2$])
@@ -161,11 +161,11 @@
   content((13.494, -3.614), anchor: "south", text(size: 9pt)[$t a g$])
   content((0.053, -1.894), anchor: "south-west", text(size: 9pt)[$k_1$])
   content((11.509, -1.984), anchor: "center", text(size: 9pt)[$t #h(0em) parallel #h(0em) sans(f p a d)$])
-  content((11.509, -3.704), anchor: "center", text(size: 9pt)[$F$])
+  content((11.509, -3.704), anchor: "center", text(size: 9pt, fill: white)[$F$])
   content((9.657, -1.894), anchor: "south", text(size: 9pt)[$t in cal(K)$])
   content((10.001, -3.704), anchor: "east", text(size: 9pt)[$k_2$])
-  content((5.027, -3.307), anchor: "center", text(size: 9pt)[级联])
-})),
+  content((5.027, -3.307), anchor: "center", frame: "rect", fill: white, stroke: none, padding: 1.2pt, text(size: 9pt)[级联])
+}))),
   "fig:3-15": align(center, canvas({
   import draw: *
   line((1.852, -3.704), (9.790, -3.704), stroke: (paint: black, thickness: 0.7pt, ))

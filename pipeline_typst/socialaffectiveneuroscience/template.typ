@@ -47,7 +47,7 @@
   // 一级标题：章
   show heading.where(level: 1): it => {
     block(above: 1.85cm, below: 1.15em, width: 100%)[
-      #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
+      #set par(first-line-indent: 0pt, justify: false, leading: 0.62em, linebreaks: "optimized")
       #line(length: 100%, stroke: 2pt + c-main)
       #v(0.55em)
       #text(size: 20.5pt, fill: c-main-d, it.body)
@@ -78,6 +78,7 @@
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.66em)
   show figure.caption: it => align(center)[
     #block(width: 88%)[
+      #set align(left)
       #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
       #set text(size: 9.1pt, font: ("Times New Roman", "Noto Serif SC"))
       #it.body
@@ -89,6 +90,7 @@
 // ---------------- 图注 / 图块 ----------------
 #let figcap(num, cap) = align(center)[
   #block(width: 88%)[
+    #set align(left)
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 9.1pt)[#text(weight: "bold", fill: c-main-d)[图 #num]　#cap]
   ]

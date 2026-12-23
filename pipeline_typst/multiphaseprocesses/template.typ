@@ -1,3 +1,5 @@
+#import "@preview/chemformula:0.1.3": ch as chem
+
 #import "figures.typ": figmeta
 #import "@preview/cetz:0.5.0": canvas, draw
 
@@ -72,14 +74,21 @@
 #let subsec(t) = heading(level: 3, t)
 #let subsubsec(t) = heading(level: 4, t)
 
+#let fitimg(src, width: 80%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 // ===== 插图（位图，紧边界裁切） =====
 #let figimg(id, caption, width: none) = {
   let m = figmeta.at(id)
   let ar = m.h / m.w
   let w = if width != none { width } else if ar > 1.5 { 44% } else if ar > 1.1 { 52% } else if ar > 0.85 { 62% } else if ar > 0.6 { 72% } else { 84% }
   figure(
-    image(m.path, width: w),
-    caption: caption,
+    fitimg(m.path, width: w),
+    caption: [图 #id：#caption],
     numbering: none,
     supplement: none,
     gap: 0.45em,
@@ -90,7 +99,7 @@
 #let figc(id, body, caption, width: 88%) = {
   figure(
     block(width: width, align(center, body)),
-    caption: caption,
+    caption: [图 #id：#caption],
     numbering: none,
     supplement: none,
     gap: 0.45em,

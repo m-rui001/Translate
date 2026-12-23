@@ -15,6 +15,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.8em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"))
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false, leading: 0.8em)
   show list: set par(first-line-indent: 0pt)
   show enum: set par(first-line-indent: 0pt)
@@ -25,7 +26,7 @@
 }
 
 // 图注/表注：88% 宽块内两端对齐，行距 0.72em
-#let caption-block(kind, num, cap) = align(center, block(width: 88%)[
+#let caption-block(kind, num, cap, width: 88%) = align(center, block(width: width)[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.72em, spacing: 0.4em)
   #set text(size: 9.2pt)
   #text(weight: "bold", fill: c-accent, kind + " " + num)　#cap
@@ -38,11 +39,11 @@
 ]
 
 // 位图插图（数据图、照片、地图）：紧边界裁切后的原图 + 中文图注
-#let fig(num, cap, path, width: 82%) = block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
+#let fig(num, cap, path, width: 82%, capw: 88%) = block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, image(path, width: width))
   #v(0.28em)
-  #caption-block("图", num, cap)
+  #caption-block("图", num, cap, width: capw)
 ]
 
 // CeTZ 重绘示意图 + 中文图注

@@ -49,10 +49,10 @@ $ bold(m)_E &= 8 times 10^(22) "A m"^2 \ k_0 &= 8 times 10^(15) "Wb m" quad ("SI
 磁力线方程为
 #eqn("1.5")[$ r = r_0 cos^2 lambda , $]
 其中 $r_0$ 是磁力线穿过赤道处的距离。磁力线的长度元为
-#eqn("1.6")[$ "d"s = ("d"r^2 + r^2 "d"lambda^2)^(1\/2) = r_0 cos lambda (1 + 3 sin^2 lambda)^(1\/2) "d"lambda . $]
+#eqn("1.6")[$ dif s = (dif r^2 + r^2 dif lambda^2)^(1\/2) = r_0 cos lambda (1 + 3 sin^2 lambda)^(1\/2) dif lambda . $]
 它可以闭式积分，得到偶极磁力线长度 $S_d$ 作为 $r_0$ 的函数：
 #eqn("1.7")[$ S_d approx 2.7603 r_0 . $]
-磁场的曲率半径 $R_C = abs(("d"^2 bold(r)) \/ ("d"s^2))^(-1)$ 是带电粒子运动的一个重要参数。对偶极场，曲率半径为
+磁场的曲率半径 $R_C = abs((dif^2 bold(r)) \/ (dif s^2))^(-1)$ 是带电粒子运动的一个重要参数。对偶极场，曲率半径为
 #eqn("1.8")[$ R_C (lambda) = r_0 (3 cos lambda (1 + 3 sin^2 lambda)^(3\/2))/(2 - cos^2 lambda) . $]
 任意一条偶极磁力线由它的（恒定）经度 $phi_0$ 以及它穿过偶极赤道处的距离决定。这个距离通常用 $L$ 参数给出：
 #eqn("1.9")[$ L = r_0 \/ R_E . $]

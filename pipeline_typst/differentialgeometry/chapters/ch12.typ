@@ -52,7 +52,10 @@
 
 #proofbox[
   记 $G := "grad" g$。借助定理 6.24 与 12.3，对 $X, Y in Gamma(T M)$ 有
-  $ "div"(g Z) "det"(X, Y) = "det"(nabla_X(g Z), Y) - "det"(nabla_Y(g Z), X) = "det"(chevron.l X, G chevron.r Z + g nabla_X Z, Y) - "det"(chevron.l Y, G chevron.r Z + g nabla_Y Z, X) = -"det"(chevron.l Y, G chevron.r X - chevron.l X, G chevron.r Y, Z) + g "div"(Z) "det"(X, Y) = ("det"(-J G, Z) + g "div"(Z)) "det"(X, Y) = (chevron.l G, Z chevron.r + g "div"(Z)) "det"(X, Y). $
+  $ "div"(g Z) "det"(X, Y) &= "det"(nabla_X(g Z), Y) - "det"(nabla_Y(g Z), X) \
+    &= "det"(chevron.l X, G chevron.r Z + g nabla_X Z, Y) - "det"(chevron.l Y, G chevron.r Z + g nabla_Y Z, X) \
+    &= -"det"(chevron.l Y, G chevron.r X - chevron.l X, G chevron.r Y, Z) + g "div"(Z) "det"(X, Y) \
+    &= ("det"(-J G, Z) + g "div"(Z)) "det"(X, Y) = (chevron.l G, Z chevron.r + g "div"(Z)) "det"(X, Y). $
   #h(1fr) □
 ]
 
@@ -71,7 +74,9 @@
 
 #proofbox[
   仍记 $G := "grad" g$。由定理 9.6 与 12.3，得到
-  $ "div"(J "grad" g) "det"(U, V) = "det"(nabla_U(J G), V) - "det"(nabla_V(J G), U) = chevron.l nabla_V G, U chevron.r - chevron.l nabla_U G, V chevron.r = dif_V chevron.l G, U chevron.r - dif_U chevron.l G, V chevron.r = dif_V dif_U g - dif_U dif_V g = 0. $
+  $ "div"(J "grad" g) "det"(U, V) &= "det"(nabla_U(J G), V) - "det"(nabla_V(J G), U) \
+    &= chevron.l nabla_V G, U chevron.r - chevron.l nabla_U G, V chevron.r \
+    &= dif_V chevron.l G, U chevron.r - dif_U chevron.l G, V chevron.r = dif_V dif_U g - dif_U dif_V g = 0. $
   #h(1fr) □
 ]
 
@@ -88,9 +93,12 @@ $ integral_(partial M) g d s $
   定义 1-形式 $omega in Omega^1(M)$：对 $X in T_p M$ 令
   $ omega(X) = chevron.l J Y(p), X chevron.r. $
   则由定理 9.2、9.4、9.6 与引理 12.3，
-  $ d omega(U, V) = dif_U omega(V) - dif_V omega(U) = chevron.l J nabla_U Y, V chevron.r + chevron.l J Y, nabla_U V chevron.r - chevron.l J nabla_V Y, U chevron.r - chevron.l J Y, nabla_V U chevron.r = "det"(nabla_U Y, V) - "det"(nabla_V Y, U) = "tr"(nabla Y) "det"(U, V). $
+  $ d omega(U, V) &= dif_U omega(V) - dif_V omega(U) \
+    &= chevron.l J nabla_U Y, V chevron.r + chevron.l J Y, nabla_U V chevron.r - chevron.l J nabla_V Y, U chevron.r - chevron.l J Y, nabla_V U chevron.r \
+    &= "det"(nabla_U Y, V) - "det"(nabla_V Y, U) = "tr"(nabla Y) "det"(U, V). $
   因此 $d omega = "div" Y "det"$。再使用定理 10.6 证明中的记号并应用 Stokes 定理 7.15，得到
-  $ integral_M "div" Y "det" = integral_M d omega = integral_(partial M) omega = integral_(partial M) chevron.l J Y, T chevron.r d s = integral_(partial M) chevron.l Y, B chevron.r d s. $
+  $ integral_M "div" Y "det" &= integral_M d omega = integral_(partial M) omega \
+    &= integral_(partial M) chevron.l J Y, T chevron.r d s = integral_(partial M) chevron.l Y, B chevron.r d s. $
   #h(1fr) □
 ]
 
@@ -182,7 +190,8 @@ $ dot(g)_t(p) := (d)/(d tau)|_(tau=t) g_tau(p). $
   设 $M subset RR^2$ 是具有光滑边界的紧区域，$cal(E), tilde(cal(E))$ 是所有曲面 $f : M -> RR^n$ 所成空间上的两个光滑泛函。假设对每个曲面 $f : M -> RR^n$ 都能关联光滑映射
   $ G_f, tilde(G)_f : M -> RR^n, $
   使得对 $f$ 的所有在 $M$ 内部具有支集的变分 $t |-> f_t$ 都有
-  $ (d)/(d t)|_(t=0) cal(E) = integral_M chevron.l dot(f), G_f chevron.r "det", quad (d)/(d t)|_(t=0) tilde(cal(E)) = integral_M chevron.l dot(f), tilde(G)_f chevron.r "det". $
+  $ (d)/(d t)|_(t=0) cal(E) &= integral_M chevron.l dot(f), G_f chevron.r "det", \
+    (d)/(d t)|_(t=0) tilde(cal(E)) &= integral_M chevron.l dot(f), tilde(G)_f chevron.r "det". $
   则 $f$ 是 $cal(E)$ 在固定 $tilde(cal(E))$ 约束下的临界点，当且仅当存在常数 $lambda in RR$ 使得
   $ G_f = lambda tilde(G)_f. $
   出于第 2.4 节已解释的理由，称 $lambda$ 为固定 $tilde(cal(E))$ 约束的*拉格朗日乘子*。
@@ -208,15 +217,24 @@ $ dot(A) = dot(A)_0. $
 
 #proofbox[
   第一个等式的证明直截了当：
-  $ d dot(f)(X) = d phi(X) N + phi d f(A X) - chevron.l A X, Z chevron.r N + d f(nabla_X Z) = chevron.l G - A Z, X chevron.r N + d f(phi A X + nabla_X Z). $
+  $ d dot(f)(X) &= d phi(X) N + phi d f(A X) - chevron.l A X, Z chevron.r N + d f(nabla_X Z) \
+    &= chevron.l G - A Z, X chevron.r N + d f(phi A X + nabla_X Z). $
   对 $chevron.l N, d f(X) chevron.r = 0$ 关于时间求导，得到
-  $ chevron.l dot(N), d f(X) chevron.r = -chevron.l N, d dot(f)(X) chevron.r = chevron.l W, X chevron.r = chevron.l d f(W), d f(X) chevron.r. $
+  $ chevron.l dot(N), d f(X) chevron.r &= -chevron.l N, d dot(f)(X) chevron.r = chevron.l W, X chevron.r \
+    &= chevron.l d f(W), d f(X) chevron.r. $
   这对所有 $X in T M$ 成立，从而推出第二个等式。对 $X, Y in T_p M$，我们知道 $dot(N)$（它正交于 $N$）、$d f(X)$ 与 $d f(Y)$ 线性相关。利用这一点及定理 12.3，得到
-  $ dot("det")(X, Y) = "det"(N, d f(X), d f(Y))dot = "det"(dot(N), d f(X), d f(Y)) + "det"(N, d f(phi A X + nabla_X Z), d f(Y)) + "det"(N, d f(X), d f(phi A Y + nabla_Y Z)) = "det"(phi A X + nabla_X Z, Y) + "det"(X, phi A Y + nabla_Y Z) = "tr"(phi A + nabla Z) "det"(X, Y) = (2 phi H + "div" Z) "det"(X, Y). $
+  $ dot("det")(X, Y) &= "det"(N, d f(X), d f(Y))dot = "det"(dot(N), d f(X), d f(Y)) \
+    &quad + "det"(N, d f(phi A X + nabla_X Z), d f(Y)) + "det"(N, d f(X), d f(phi A Y + nabla_Y Z)) \
+    &= "det"(phi A X + nabla_X Z, Y) + "det"(X, phi A Y + nabla_Y Z) \
+    &= "tr"(phi A + nabla Z) "det"(X, Y) = (2 phi H + "div" Z) "det"(X, Y). $
   这就证明了第三个等式。对于第四个等式，考虑第二个等式沿 $X$ 方向的方向导数，并利用第一个等式：
-  $ -chevron.l A X, W chevron.r N + d f(nabla_X W) = d dot(N)(X) = (d N(X))dot = (d f(A X))dot = d dot(f)(A X) + d f(dot(A) X) = -chevron.l W, A X chevron.r N + d f(phi A^2 X + nabla_(A X) Z) + d f(dot(A) X). $
+  $ -chevron.l A X, W chevron.r N + d f(nabla_X W) &= d dot(N)(X) = (d N(X))dot = (d f(A X))dot \
+    &= d dot(f)(A X) + d f(dot(A) X) \
+    &= -chevron.l W, A X chevron.r N + d f(phi A^2 X + nabla_(A X) Z) + d f(dot(A) X). $
   该等式的法向部分自动满足。切向部分连同 Codazzi 方程（定理 9.7）给出
-  $ dot(A) X = nabla_X W - phi A^2 X - nabla_(A X) Z = nabla_X(A Z) - nabla_X G - phi A^2 X - nabla_(A X) Z = (nabla_X A) Z + A nabla_X Z - nabla_X G - phi A^2 X - nabla_(A X) Z = (nabla_Z A) X + A(nabla Z)(X) - (nabla G)(X) - phi A^2 X - (nabla Z)(A X). $
+  $ dot(A) X &= nabla_X W - phi A^2 X - nabla_(A X) Z = nabla_X(A Z) - nabla_X G - phi A^2 X - nabla_(A X) Z \
+    &= (nabla_X A) Z + A nabla_X Z - nabla_X G - phi A^2 X - nabla_(A X) Z \
+    &= (nabla_Z A) X + A(nabla Z)(X) - (nabla G)(X) - phi A^2 X - (nabla Z)(A X). $
   这就证明了第四个等式。对于第五个等式，取第四个等式的迹并乘以 $1/2$。第四式中的最后两项没有贡献，因为这里出现的是两个自同态 $A$ 与 $nabla Z$ 的交换子，其迹总为零。对于第一项，可以验证（例如对定理 12.3 中的等式沿 $Z$ 方向求方向导数）对任意自同态场 $tilde(A)$ 确实有
   $ "tr"(nabla_Z tilde(A)) = dif_Z("tr" tilde(A)). $
   最后，通过把 $A$ 对角化，容易验证等式
@@ -322,7 +340,11 @@ $ omega = 1/3 "det"(f, dot(f), d f) in Omega^1(M). $
 
 #proofbox[
   我们有
-  $ (d)/(d t)|_(t=0) cal(V)(f_t) = 1/3 integral_M ("det"(dot(f), f_u, f_v) + "det"(f, dot(f)_u, f_v) + "det"(f, f_u, dot(f)_v)) = 1/3 integral_M ("det"(dot(f), f_u, f_v) + "det"(f, dot(f), f_v)_u - "det"(f_u, dot(f), f_v) - "det"(f, dot(f), f_(v u)) + "det"(f, f_u, dot(f))_v - "det"(f_v, f_u, dot(f)) - "det"(f, f_(u v), dot(f))) = integral_M chevron.l dot(f), "det"(U, V) N chevron.r + integral_M d omega = integral_M chevron.l dot(f), N chevron.r "det" + integral_(partial M) omega. $
+  $ (d)/(d t)|_(t=0) cal(V)(f_t) &= 1/3 integral_M ("det"(dot(f), f_u, f_v) + "det"(f, dot(f)_u, f_v) + "det"(f, f_u, dot(f)_v)) \
+    &= 1/3 integral_M ("det"(dot(f), f_u, f_v) + "det"(f, dot(f), f_v)_u - "det"(f_u, dot(f), f_v) - "det"(f, dot(f), f_(v u)) \
+    &quad + "det"(f, f_u, dot(f))_v - "det"(f_v, f_u, dot(f)) - "det"(f, f_(u v), dot(f))) \
+    &= integral_M chevron.l dot(f), "det"(U, V) N chevron.r + integral_M d omega \
+    &= integral_M chevron.l dot(f), N chevron.r "det" + integral_(partial M) omega. $
   #h(1fr) □
 ]
 

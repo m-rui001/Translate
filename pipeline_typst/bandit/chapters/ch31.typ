@@ -126,7 +126,8 @@ Exp4 所面临的计算问题最容易通过第 28 章中发展起来的在线�
 
 另定义一个非平稳赌博机，其 $mu_0 (t) = mu$，仅在 $t in S_j$ 时取 $mu_2 (t) = mu_2 + epsilon$，其中 $epsilon = 2L/E[T_2 (n)]$，而 $mu_1 (t) = mu_1$。那么，由定理 14.2 与引理 15.1，
 
-#ceq($ P( sum_(t in S_j) I\{A_t = 2\} >= |S_j|/2 ) + P_0( sum_(t in S_j) I\{A_t = 2\} < |S_j|/2 ) >= exp( - D(P, P_0) ) >= exp( - 1/2 (E[T_2 (n)]) epsilon^2)/(2L) ) = 1/(2e) $)
+#ceq($ P( sum_(t in S_j) I\{A_t = 2\} >= |S_j|/2 ) + P_0( sum_(t in S_j) I\{A_t = 2\} < |S_j|/2 ) &>= exp( - D(P, P_0) ) \
+  &>= exp( - 1/2 (E[T_2 (n)]) epsilon^2)/(2L) ) = 1/(2e) $)
 
 由马尔可夫不等式与式 (31.5)，
 

@@ -79,7 +79,8 @@ $u_4$ 的任意矩可按 6.6 节的方法导出。$h$ 阶零矩，即在原假�
 其中 $Y_r > O$ 为 $p_r times p_r$ 实正定矩阵；将每个 $|S_(r r)|^(-h)$ 替换为 (iii) 中给出的积分表示后，(i) 中 $e$ 的指数变为
 #ceq($ -1/2 ["tr"(Sigma_o^(-1) S) + 2 "tr"(Y S)], quad Y = mat(Y_1, O, dots.c, O; O, Y_2, dots.c, O; dots.v, dots.v, dots.down, dots.v; O, O, dots.c, Y_k), quad "tr"(Y S) = "tr"(Y_1 S_11) + dots.c + "tr"(Y_k S_(k k)). $)
 于是方程 (i) 的右端成为
-#ceq($ EE[u_4^h | H_o] = (Gamma_p (m/2 + h))/(Gamma_p (m/2) |Sigma_o|^(m p h/2)) {product_(r = 1)^k 1/(Gamma_(p_r) (h)) integral_(Y_r > O) |Y_r|^(h - (p_r + 1)/2)} times |Sigma_o^(-1) + 2 Y|^(-(m/2 + h)) d Y_1 and dots.c and d Y_k, quad "Re"(h) > -m/2 + (p - 1)/2. quad "(iv)" $)
+#ceq($ EE[u_4^h | H_o] &= (Gamma_p (m/2 + h))/(Gamma_p (m/2) |Sigma_o|^(m p h/2)) {product_(r = 1)^k 1/(Gamma_(p_r) (h)) integral_(Y_r > O) |Y_r|^(h - (p_r + 1)/2)} times |Sigma_o^(-1) + 2 Y|^(-(m/2 + h)) d Y_1 and dots.c and d Y_k, \
+    &quad "Re"(h) > -m/2 + (p - 1)/2. quad "(iv)" $)
 需要指出，$u_4$ 的非零矩可在 (iv) 中以一般 $Sigma$ 代替 $Sigma_o$ 得到。注意若以 $Y$ 替换 $2 Y$，则含 $2$ 的因子 $2^(p h)$ 会消失。进一步，在 $H_o$ 下，
 #ceq($ |Sigma_o^(-1) + 2 Y|^(-(m/2 + h)) = {product_(r = 1)^k |Sigma_(r r)|^(m/2 + h)} {product_(r = 1)^k |I + 2 Sigma_(r r) Y_r|^(-(m/2 + h))}. quad "(v)" $)
 于是每个 $Y_r$ 积分可按如下方式计算：

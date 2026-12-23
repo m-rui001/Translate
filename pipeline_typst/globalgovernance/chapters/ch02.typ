@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "../figures/figures.typ": *
 
-#chapter-head-cn("2", "布雷顿森林时刻：漫长二十世纪中的层级、网络与市场", "The Bretton Woods Moment: Hierarchies, Networks, and Markets in the Long Twentieth Century", "迈尔斯·卡勒（Miles Kahler）")
+#chapter-head-cn("2", [布雷顿森林时刻：漫长二十世纪中的层级、#std.box[网络与市场]], "The Bretton Woods Moment: Hierarchies, Networks, and Markets in the Long Twentieth Century", "迈尔斯·卡勒（Miles Kahler）")
 #counter(footnote).update(0)
 
 偏离正式多边机构的全球治理形式迅速增长，被誉为史无前例。名称各不相同——非正式国际立法、私人跨国监管组织、私人权威、新相互依赖路径——但结论相同：传统政府间组织（IGOs）的时代及其代表的治理模式，充其量已经到达平台期，最坏情况下则面临侵蚀和衰落。#footnote[这些标签分别由 Pauwelyn et al. 2012; Abbott et al. 2016; Green 2013; Farrell and Newman 2014 使用。] 这些观察颇具悖论意味地出现在一个全球化时代：跨境经济流动扩张、一体化加深，而推动它们的正是如今被视为在全球治理中不那么核心的政府间组织本身。

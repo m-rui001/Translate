@@ -63,6 +63,7 @@
     first-line-indent: (amount: 2em, all: true),
   )
   show heading: set text(font: ("Times New Roman", "Noto Sans SC"), lang: "zh")
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false)
   // 一级标题：另起一页
   show heading.where(level: 1): it => {

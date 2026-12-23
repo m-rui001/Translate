@@ -198,10 +198,10 @@
     content((x + w / 2, y + h + roofh * 0.36), size: fs + 0.2pt, weight: "bold", title)
     content((x + w / 2, y + h / 2), block(width: (w - 0.36) * 1cm, align(center, lines)), size: fs)
   }
-  house(0.4, 5.8, 5.4, 2.35, [第 1 组], [✓ 健走领队　✓ 动机训练\ *N* = 3 个社区\ *N* = 48 名步行者])
-  house(7.0, 5.8, 5.4, 2.35, [第 2 组], [✓ 健走领队　× 动机训练\ *N* = 3 个社区\ *N* = 21 名步行者])
-  house(0.4, 0.6, 5.4, 2.35, [第 3 组], [× 健走领队　✓ 动机训练\ *N* = 3 个社区\ *N* = 26 名步行者])
-  house(7.0, 0.6, 5.4, 2.35, [第 4 组], [× 健走领队　× 动机训练\ *N* = 5 个社区\ *N* = 21 名步行者])
+  house(0.4, 5.8, 5.4, 2.35, [第 1 组], [✓ 健走领队　✓ 动机训练#linebreak()*N* = 3 个社区#linebreak()*N* = 48 名步行者])
+  house(7.0, 5.8, 5.4, 2.35, [第 2 组], [✓ 健走领队　× 动机训练#linebreak()*N* = 3 个社区#linebreak()*N* = 21 名步行者])
+  house(0.4, 0.6, 5.4, 2.35, [第 3 组], [× 健走领队　✓ 动机训练#linebreak()*N* = 3 个社区#linebreak()*N* = 26 名步行者])
+  house(7.0, 0.6, 5.4, 2.35, [第 4 组], [× 健走领队　× 动机训练#linebreak()*N* = 5 个社区#linebreak()*N* = 21 名步行者])
   // 中央标签（位于两排房屋之间的空隙）
   rect((4.35, 3.95), (8.45, 5.25), fill: white, stroke: 1.0pt + black)
   content((6.4, 4.6), size: 11pt, weight: "bold", align(center)[试验分组\ 构成])

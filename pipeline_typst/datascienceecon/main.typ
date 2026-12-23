@@ -60,7 +60,7 @@
       Methodologies and Applications*\
       Springer Nature Switzerland AG, 2021\
       ISBN 978-3-030-66890-7　ISBN 978-3-030-66891-4（eBook）\
-      DOI: \#link("https://doi.org/10.1007/978-3-030-66891-4")[https://doi.org/10.1007/978-3-030-66891-4] \
+      DOI: #link("https://doi.org/10.1007/978-3-030-66891-4")[https://doi.org/10.1007/978-3-030-66891-4] \
       原文采用知识共享署名 4.0 国际许可协议（CC BY 4.0）。\
       中译本由坟头草翻译，仅供学习交流；原文版权归编者及作者所有。
     ]

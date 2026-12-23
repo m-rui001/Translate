@@ -116,4 +116,4 @@
 
 = 附录二　元素周期表
 
-#fig("A.2", image("../figures/figA2.jpg"), [元素周期表（据原书附录 II；来源：sciencenotes.org，2021 年 12 月 18 日访问）], maxh: 16.8cm)
+#fig("A.2", "figures/figA2.jpg", [元素周期表（据原书附录 II；来源：sciencenotes.org，2021 年 12 月 18 日访问）], maxh: 16.8cm)

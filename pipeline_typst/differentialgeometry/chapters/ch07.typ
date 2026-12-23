@@ -182,7 +182,10 @@ $ integral_(partial M) omega = sum_(j=1)^n integral_(gamma_j) omega. $
   的唯一 2-形式。现在把向量微积分中的格林定理应用于映射
   $ Y : M -> RR^2, quad Y = vec(omega(U), omega(V)), $
   得到
-  $ integral_M sigma = integral_M sigma(U, V) = integral_M (omega(V)_u - omega(U)_v) = sum_(j=1)^n integral_(a_j)^(b_j) (alpha_j omega(U) compose gamma_j + beta_j omega(V) compose gamma_j) = sum_(j=1)^n integral_(a_j)^(b_j) omega(d gamma_j(X)) = sum_(j=1)^n integral_(a_j)^(b_j) gamma_j^* omega = integral_(partial M) omega. $
+  $ integral_M sigma &= integral_M sigma(U, V) = integral_M (omega(V)_u - omega(U)_v) \
+    &= sum_(j=1)^n integral_(a_j)^(b_j) (alpha_j omega(U) compose gamma_j + beta_j omega(V) compose gamma_j) \
+    &= sum_(j=1)^n integral_(a_j)^(b_j) omega(d gamma_j(X)) = sum_(j=1)^n integral_(a_j)^(b_j) gamma_j^* omega \
+    &= integral_(partial M) omega. $
   同样的论证可以应用于任意子区域 $tilde(M) subset M$，这就证明了存在性部分。 #h(1fr) □
 ]
 

@@ -18,7 +18,7 @@
     row-gutter: 0.62em,
     [原书编者：], [Christopher Mutschler、Christian Münzenmayer、Norman Uhlmann、Alexander Martin],
     [出版信息：], [Springer Nature，2024 年，XVI + 380 页],
-    [原书 ISBN：], [978-3-031-64831-1（印刷版）\\ 978-3-031-64832-8（电子版）],
+    [原书 ISBN：], [978-3-031-64831-1（印刷版）；978-3-031-64832-8（电子版）],
     [原书 DOI：], [10.1007/978-3-031-64832-8],
     [中文翻译：], [坟头草],
   )

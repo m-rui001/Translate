@@ -24,7 +24,7 @@ Van der Pol 振荡器由一个单变量的二阶微分方程描述：
 
 可以把这个系统看作几乎是一个简单的弹簧-质量-阻尼器系统，只是它具有非线性阻尼。特别地，当 $\| q \| > 1$ 时，速度项耗散能量；当 $\| q \| < 1$ 时，它增加能量。因此，从几乎任意初始条件看到系统进入稳定振荡并不太令人惊讶（例外是状态 $q = 0 \, dot(q) = 0$）。这可以在下面的相图中清楚看到。
 
-#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("figures/vanderPol_phase.svg", width: 100%)], [#image("figures/vanderPol_time.svg", width: 100%)])], caption: none)
+#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("figures/vanderPol_phase.svg", width: 100%)], [#image("figures/vanderPol_time.svg", width: 100%)])], caption: [范德波尔振荡器在 $mu = 0.2$ 时的系统轨迹。(左) 相图；(右) 时域轨迹。])
 
 然而，如果我们考察时域中的系统轨迹（见上图右面板），那么我们传统的轨迹稳定性概念 $lim_(t arrow.r oo) \| upright(bold(x)) \( t \) - upright(bold(x))^(*) \( t \) \| = 0$ 在这里对任何 $upright(bold(x))^(*) \( t \)$ 都不成立。尽管相图清楚显示所有轨迹都收敛到同一轨道，但时域图显示这些轨迹并不一定在时间上同步。
 ]
@@ -54,7 +54,7 @@ Van der Pol 振荡器由一个单变量的二阶微分方程描述：
 
 一维映射与一维流一样，都适合用图像方法进行分析。
 
-#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("figures/vanderPol_section.svg", width: 100%)], [#image("figures/vanderPol_retmap.svg", width: 100%)])], caption: none)
+#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("figures/vanderPol_section.svg", width: 100%)], [#image("figures/vanderPol_retmap.svg", width: 100%)])], caption: [(左) 标出截面 $S$ 的相图（黑色虚线）。(右) 由此得到的庞加莱首次回归映射（蓝色）及斜率为 1 的直线（红色）。])
 ]
 
 如果我们能证明 $upright(bold(P)) \( upright(bold(x))_p \)$ 对所有 $upright(bold(x))_p in S$ 都存在（所有离开 $S$ 的轨迹最终都会回到 $S$），就会出现一个引人注目的结果：我们可以把原坐标下极限环的稳定性分析，转化为离散映射上不动点的稳定性分析。如果 $upright(bold(x))_p^(*)$ 是映射 $upright(bold(P))$ 的稳定（或不稳定）不动点，那么就存在一条经过 $upright(bold(x))_p^(*)$ 的唯一周期轨道 $upright(bold(x))^(*) \( t \)$，它是一个稳定（或不稳定）的极限环。如果我们还能估计离开 $S$ 的轨迹返回所需时间的上界，那么还可以推断渐近轨道稳定性，甚至指数轨道稳定性。
@@ -67,7 +67,7 @@ Van der Pol 振荡器由一个单变量的二阶微分方程描述：
 
 理解一维迭代映射动力学的一种特别直观的方法是”阶梯法”（staircase method）：画出 Poincaré 映射------即 $x_p \[ n \]$ 关于 $x_p \[ n + 1 \]$ 的图------同时画出斜率为一的直线。为了对映射进行”迭代”，在图上取一个初始条件作为点 $\( x_p \[ k \] \, x_p \[ k \] \)$，然后在图上竖直移动到点 $\( x_p \[ k \] \, x_p \[ k + 1 \] = f \( x_p \[ k \] \) \)$。接着水平移动到下一个点 $\( x_p \[ k + 1 \] \, x_p \[ k + 1 \] \)$，再重复这一过程。
 
-#ufig-box([#image("figures/vanderpol_staircase.svg", width: 70%)], caption: none)
+#ufig-box([#image("figures/vanderpol_staircase.svg", width: 70%)], caption: [范德波尔振荡器回归映射上的“阶梯”，取 $mu = 0.2$，从两个初始条件（$dot(q)_p$ 的初值分别为 0.5 和 3.5）出发。])
 
 我们可以很快辨认出不动点，也就是回归映射与该直线相交的那些点。如果回归映射在不动点处斜率的绝对值小于 1（$\| lambda \| < 1$），我们就可以推断出局部指数稳定性。上图展示了范德波尔极限环的稳定性；它也展示了原点处不动点的（单侧）不稳定性。不过，要在迭代映射（或任何离散时间系统）上以图形方式理解不动点的吸引域，比我们之前考察的连续时间流需要多几分小心。离散映射在每一步都可能跳跃一段有限的距离，因此当 $lambda < 0 .$ 时，它实际上会在不动点的两侧来回振荡。
 
@@ -75,7 +75,7 @@ Van der Pol 振荡器由一个单变量的二阶微分方程描述：
 
 腿式机器人动力学中的许多基础性工作，最初都是在研究#emph[被动动态行走器]（passive-dynamic walker，常简称”被动行走器”）的背景下完成的。我们在第一章已经见过我最喜欢的一个被动行走器例子，这里再放一次：
 
-#ufig-box([#image("data/yt_rFYOZtp3n_4.jpg", width: 68%)], caption: none)
+#ufig-box([#image("data/yt_rFYOZtp3n_4.jpg", width: 68%)], caption: [由 Steve Collins、Martijn Wisse 与 Andy Ruina 研制的三维被动动力学行走器。])
 
 这个令人惊叹的机器人没有电机，也没有控制器……它沿着一条小斜坡走下去，完全由重力提供动力。我们可以分步骤逐步理解这个机器人。正如我们将看到的，值得注意的是，尽管这个系统是被动的，但你在视频中看到的周期性步态实际上是一个稳定的极限环！
 
@@ -83,7 +83,7 @@ Van der Pol 振荡器由一个单变量的二阶微分方程描述：
 
 === 4.2.1 无轮缘轮（Rimless Wheel）
 
-#ufig-box([#image("figures/rimlessWheel.svg", width: 40%)], caption: none)
+#ufig-box([#image("figures/rimlessWheel.svg", width: 40%)], caption: [无轮缘轮。支撑腿的朝向角 $theta$ 以竖直轴为基准顺时针度量。])
 
 腿式机器人可能采用的最简单模型是无轮缘轮（Rimless Wheel），由 McGeer\[37\] 提出，作为被动动态行走的概念框架。如上图所示，该系统具有刚性腿，髋部仅有一个质点。为进一步简化分析，我们作出以下建模假设：
 
@@ -118,7 +118,7 @@ $t^(-)$ 表示碰撞发生前那一刻的时间。
 
 ==== 4.2.1.2 脚的碰撞
 
-#ufig-box([#image("figures/rimlessWheel_collision.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/rimlessWheel_collision.svg", width: 50%)], caption: [碰撞点周围的角动量守恒。])
 
 在下一只脚与地面碰撞之前的时刻 $t$，绕碰撞点的角动量为
 
@@ -143,7 +143,7 @@ $t^(-)$ 表示碰撞发生前那一刻的时间。
 
 #link("https://github.com/RobotLocomotion/drake/blob/e08fc2bb0d289deddb5d76d0235f3a75ef3795d3/examples/rimless_wheel/rimless_wheel.h")[无轮缘轮模型] 实际上用到了 Drake 的许多更精细的功能，以便准确模拟这个混合系统（本章许多示例也是如此）。它实际上会注册系统的碰撞事件------模拟器使用过零检测来确保准确获得碰撞发生的时间和状态，然后应用重置映射。
 
-#ufig-box([#image("figures/rimless_wheel_phase.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/rimless_wheel_phase.svg", width: 80%)], caption: [无轮缘轮的相图（$m = 1$，$l = 1$，$g = 9.8$，$alpha = pi/8$，$gamma = 0.08$）。])
 
 无轮缘轮模型的一个奇妙之处在于，它的动力学恰好就是我们已深入讨论过的无阻尼单摆。因此，你会认出该系统的相图------它们围绕单摆的不稳定不动点展开。
 ]
@@ -188,7 +188,7 @@ $t^(-)$ 表示碰撞发生前那一刻的时间。
 
 上面绘制的极限环展示了滚动不动点附近的一条状态空间轨迹。当 $gamma < alpha$ 时，$omega_(s t a n d)^(*)$ 是一个不动点。当 $omega_(r o l l)^(*) > omega_1$ 时，$omega_(r o l l)^(*)$ 是一个不动点。从 $gamma$ 的角度来考察这些分岔很有意思。当 $gamma$ 较小时，$omega_(s t a n d)$ 是唯一的不动点，因为与地面碰撞损失的能量无法由重力补偿。随着我们增大 $gamma$，会得到一个稳定的滚动解，其中与地面的碰撞恰好平衡了重力势能向动能的转化。当我们进一步将 $gamma$ 增大到 $gamma > alpha$ 时，轮子的质心不可能再位于支撑多边形内部，这使得站立成为一种不稳定的构型。
 
-#ufig-box([#image("figures/rw_retmap.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/rw_retmap.svg", width: 100%)], caption: [无轮缘轮的极限环轨迹（$m = 1$，$l = 1$，$g = 9.8$，$alpha = pi/8$，$gamma = 0.15$）。所有阴影区域都收敛到滚动不动点 $omega_("roll")^*$；白色区域收敛到零速度（$omega_("stand")^*$）。])
 
 ==== 4.2.1.6 静止站立的稳定性
 
@@ -200,7 +200,7 @@ $t^(-)$ 表示碰撞发生前那一刻的时间。
 
 无轮缘轮模型只描述了支撑腿的动力学，并简单地假设在碰撞发生时总会有一条摆动腿处于适当位置。为了消除这一假设，我们去掉除两根之外的所有辐条，并在髋部设置一个销关节。为了对摆动进行建模，我们在每条腿上添加质点。我在假设髋部装有扭矩执行器的情况下推导了该系统的运动方程，得到的摆动动力学等价于一个体操机器人（Acrobot）（尽管所处的坐标系不同）------不过，让我们首先考察该系统的被动动力学（$upright(bold(u)) = 0$）。
 
-#ufig-box([#image("figures/compass_gait.svg", width: 45%)], caption: none)
+#ufig-box([#image("figures/compass_gait.svg", width: 45%)], caption: [罗盘步态（compass gait）模型。])
 
 除了无轮缘轮所用的建模假设之外，我们还假设摆动腿会收缩，以便在不扰动该腿质量位置的情况下越过地面。这一模型称为罗盘步态（compass gait），文献中已用数值方法对其进行了充分研究 \[39, 40, 41\]，但对其解析性质了解相对较少。
 
@@ -237,7 +237,7 @@ upright(bold(B)) = mat(delim: "[", - 1; 1) $)
 
 对这些方程进行数值积分，可以发现一个稳定的极限环，如下图所示。注意，当左腿处于支撑相时（图中顶部），轨迹与无轮缘轮熟悉的摆动力学颇为相似。但这一次，腿发生碰撞后，摆动腿会沿一条长弧摆动，然后重新回到支撑相。碰撞也清晰可见，表现为速度的不连续变化（减小）。\[39\]对这一极限环对系统参数的依赖关系进行了广泛研究。
 
-#ufig-box([#image("figures/compass_gait_limit_cycle.svg", width: 90%)], caption: none)
+#ufig-box([#image("figures/compass_gait_limit_cycle.svg", width: 90%)], caption: [罗盘步态的被动极限环轨迹（$m = 5"kg"$，$m_h = 10"kg"$，$a = b = 0.5"m"$，$phi = 0.0525"rad"$，$bold(x)(0) = [0, 0, 0.4, -2.0]^T$）。图中画出由 $theta_("st")$ 与 $theta_("sw")$ 恢复的左腿角度相图，并作了一些简单的记录处理。])
 
 稳定极限环的吸引域是围绕稳态轨迹的一条狭窄状态带。尽管这一模型的简单性使其适合用于概念探索，但这种稳定性不足使得它难以在物理装置上实现。
 
@@ -245,17 +245,17 @@ upright(bold(B)) = mat(delim: "[", - 1; 1) $)
 
 为了实现更接近人类的步态，并获得更好的足部离地间隙和在不平地形上行走的能力，我们希望建立一个包含膝关节\[42\]的行走机器人模型。如果支撑腿只用单连杆，数学建模会更简单，但我们仍将为每条腿使用两个连杆（每个连杆带一个质点），因为这个机器人确实可以实际制造出来！
 
-#ufig-box([#image("figures/kneedwalker.svg", width: 60%)], caption: none)
+#ufig-box([#image("figures/kneedwalker.svg", width: 60%)], caption: [有膝步行器（Kneed Walker）模型。])
 
 在每一步开始时，系统被建模为三连杆摆，类似于弹道行走机器人\[36, 43, 41\]。支撑腿位于前方，是摆的第一连杆，带有两个质点。摆动腿有两个连杆，它们之间的关节在膝盖碰撞前不受约束。在适当的质量分布和初始条件下，摆动腿弯曲膝盖并向前摆动。当摆动腿伸直时（下连杆与上连杆对齐），发生膝盖碰撞。膝盖碰撞被建模为离散的非弹性碰撞，保持角动量守恒，并使速度瞬时改变。
 
 这次碰撞后，膝关节被锁定，我们切换到质量分布不同的罗盘步态模型。换句话说，系统变成了一个双连杆摆。同样，脚跟着地也被建模为非弹性碰撞。碰撞后，双腿瞬时切换。随后，在脚跟着地后，我们又切换回弹道步行器的三连杆摆动力学。这描述了有膝步行器的一个完整步态周期，如上所示。
 
-#ufig-box([#image("figures/kwcycle1.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/kwcycle1.svg", width: 100%)], caption: [有膝步行器的极限环轨迹。])
 
 通过在连续三连杆摆和双连杆摆的动力学之间切换，并引入两个离散碰撞事件，我们刻画了无动力点足有膝步行器的完整行走周期。在求得合适的质量与连杆长度参数后，我们找到了一种稳定的步态。与罗盘步态的极限环一样，其中包含摆动相（上方）和支撑相（下方）。除了两次脚跟着地外，还有两次由膝关节触地引起的瞬时速度变化，如图中所标注。该极限环沿顺时针方向遍历。
 
-#ufig-box([#image("figures/kwLimitCycle.svg", width: 90%)], caption: none)
+#ufig-box([#image("figures/kwLimitCycle.svg", width: 90%)], caption: [有膝步行器的极限环（相图）。])
 
 #utodo[在 drake 中复现这个模型。]
 
@@ -265,7 +265,7 @@ upright(bold(B)) = mat(delim: "[", - 1; 1) $)
 
 #utodo[还有膝关节“减震器”（吸盘）。仿真模型？]
 
-#ufig-box([#image("data/yt_WOPED7I5Lac.jpg", width: 68%)], caption: none)
+#ufig-box([#image("data/yt_WOPED7I5Lac.jpg", width: 68%)], caption: [康奈尔双足机器人（Cornell biped）的视频截图。])
 
 在 \[1\] 中，我们研究了向这些被动动力学步行器注入少量能量的好处，这使它们能够在平地上行走------有时效率还非常高！你可以在#link("https://www.youtube.com/watch?v=v2qILGYl-BM")[这里]找到康奈尔双足机器人的视频，在#link("https://youtu.be/3z1D4eV0O4M")[这里]找到代尔夫特理工大学双足机器人的视频，并在#link("https://youtu.be/V_niOay6v-w%22")[这里]找到麻省理工学院学习型双足机器人（又称“Toddler”）的视频。Toddler 有时仍能在#link("http://www.cs.cmu.edu/~cga/RobotMuseum/mit-museum/")[麻省理工学院博物馆]中找到。
 
@@ -275,7 +275,7 @@ upright(bold(B)) = mat(delim: "[", - 1; 1) $)
 
 这些结果非常真实。Robin Deits 是一位格外出色的学生，曾在一个漫长的周末受到特别启发，在 Drake 中复现了 Theo 最早的创作之一。
 
-#ufig-box([#image("data/yt_H6fL-8ScUnU.jpg", width: 68%)], caption: none)
+#ufig-box([#image("data/yt_H6fL-8ScUnU.jpg", width: 68%)], caption: [在 Drake 中仿真的 Theo Jansen Strandbeest 步行机构。])
 
 == 4.3 跑步的简单模型
 
@@ -289,7 +289,7 @@ Marc Raibert 制造出他的机器后不久，Dan Koditschek 和 Martin Buehler 
 
 该模型是一个质点 $m$，位于一根无质量、带弹簧的腿的顶端，腿的静止长度为 $l_0$，弹簧刚度为 $k$。系统的构型由质心的 $x \, z$ 位置以及腿的长度 $l$ 和角度 $theta$ 给出。动力学采用分段建模：一套动力学描述飞行阶段，另一套动力学描述支撑阶段。
 
-#ufig-box([#image("data/slip.svg", width: 40%)], caption: none)
+#ufig-box([#image("data/slip.svg", width: 40%)], caption: [弹簧负载倒立摆（SLIP）模型。])
 
 在 SLIP 模型中，我们实际上为动力学的每个阶段使用不同的状态变量。在飞行阶段，我们使用状态变量：$upright(bold(x)) = \[ x \, z \, dot(x) \, dot(z) \]^T .$ 飞行动力学 simply 为
 
@@ -341,7 +341,7 @@ m r^2 dot.double(theta) + 2 m r dot(r) dot(theta) - m g r sin theta = 0 . $)
 #ubox("例", [SLIP 的数值最高点间映射])[
 通过数值积分从最高点到最高点的运动方程，并利用过零事件检测，可以得到最高点之间的映射。
 
-#ufig-box([#image("data/slip_apex_map.svg", width: 80%)], caption: none)
+#ufig-box([#image("data/slip_apex_map.svg", width: 80%)], caption: [SLIP 模型的顶点到顶点回归映射，取 $tilde(k) = 10.7$、$tilde(E) = 1.61$，落足角固定为 30°（参数取自 \[Geyer05\]）。])
 
 利用我们的图形阶梯分析法（适用于离散时间系统），可以看到该映射有两个不动点：一个位于约 0.87 米处的“稳定”不动点，以及一个位于约 0.92 米处的不稳定不动点。
 
@@ -366,7 +366,7 @@ m r^2 dot.double(theta) + 2 m r dot(r) dot(theta) - m g r sin theta = 0 . $)
 
 我们的弹簧负载倒立摆（SLIP）分析之所以能大幅简化，关键在于假设腿是无质量的，并且可以在腾空阶段瞬时移动到期望的落足位置。这听起来可能像是一种过度的简化，但事实上，如今腿足机器人领域的一个明显趋势，正是制造出能够使这类抽象（近似）成立的物理装置。尤其是对四足机器人而言，只要能把脚瞬时移到身体倾倒的方向，就很难摔倒。
 
-#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("data/ext_8e224272.jpg", width: 100%)], [#image("data/ext_fe79b80a.jpg", width: 100%)])], caption: none)
+#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("data/ext_8e224272.jpg", width: 100%)], [#image("data/ext_fe79b80a.jpg", width: 100%)])], caption: [(左) Boston Dynamics 的 Spot-mini；(右) 麻省理工学院的 Mini-Cheetah。这两款都是四足机器人。])
 
 假设腿无质量还带来一个很好的概念上的优势------我们可以很自然地认为，控制器设计就是#emph[每一步]做一次控制决策。这与我们的庞加莱分析很契合------我们可以把 SLIP 模型的顶点到顶点映射看作由（标量）控制决策 $u \[ n \]$ 参数化，该决策设定第 $n$ 次跳跃的落足角：
 
@@ -394,7 +394,7 @@ m r^2 dot.double(theta) + 2 m r dot(r) dot(theta) - m g r sin theta = 0 . $)
 
 === 4.3.2 MIT 腿实验室的跳跃机器人
 
-#ufig-box([#image("data/yt_Bd5iEke6UlE.jpg", width: 68%)], caption: none)
+#ufig-box([#image("data/yt_Bd5iEke6UlE.jpg", width: 68%)], caption: [麻省理工学院腿部实验室（MIT Leg Laboratory）的跳跃机器人实验场景。])
 
 ==== 4.3.2.1 二维跳跃机器人
 
@@ -414,7 +414,7 @@ m r^2 dot.double(theta) + 2 m r dot(r) dot(theta) - m g r sin theta = 0 . $)
 
 尽管严格来说它们并不是腿式机器人，但还有一类优美的模型系统，它们与这里介绍的一些结果同时发展而来，使用了相同的工具和分析方法。当然，一般而言，杂耍是一项高度动态、需要高度灵巧性和高超技巧的任务。但聪明的机器人学家找到了一种方法，将其精髓提炼出来 \[52, 53, 54\]。让我们从绝对最简单的模型开始，因为它能带来最清晰的洞见，然后再逐步回到更实际一些的模型。
 
-#ufig-box([#image("figures/juggler.svg", width: 30%)], caption: none)
+#ufig-box([#image("figures/juggler.svg", width: 30%)], caption: [直线杂耍机器人（line juggler）模型 \[Buehler90\]。])
 
 最简单的模型称为“直线杂耍机器人”，因为机器人（这里只是一块简单的球拍）和唯一的球都只能沿一条直线运动------可以想象球被限制在竖直轨道内。我们将机器人的构型记为 $r$，即相对于地平线的竖直距离；球的构型记为 $b$，即相对于同一地平线的竖直距离。假设我们能够对机器人进行速度控制，因此可以直接指令 $dot(r)$。当球在空中时，其动力学就是 $dot.double(b) = - m g$。我们将球拍与球之间的接触建模为具有恢复系数的瞬时弹性碰撞，恢复系数为 $0 lt.eq e lt.eq 1$。
 

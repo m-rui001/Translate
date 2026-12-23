@@ -1,3 +1,5 @@
+#import "@preview/chemformula:0.1.3": ch as chem
+
 // 《物理与化学中的分子束：从奥托·斯特恩的开创性探索到当代成就》版式与公共组件
 // 原书：Molecular Beams in Physics and Chemistry: From Otto Stern's Pioneering Exploits to Present-Day Feats
 // 编者：Bretislav Friedrich, Horst Schmidt-Böcking（Springer Cham, 2021, CC BY 4.0）
@@ -102,6 +104,7 @@
   set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.4pt, lang: "zh", region: "cn", hyphenate: false)
   set par(justify: true, leading: 0.85em, spacing: 0.8em, first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Times New Roman", "Noto Sans SC"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     block(width: 100%, above: 0.4em, below: 0.9em)[

@@ -1306,17 +1306,25 @@
   sbox(d, [*块 D*#linebreak()x=a*2#linebreak()print x#linebreak()print a], width: 2.6cm, ts: 6.8pt, bg: boxfill)
   arrow((1.6, 2.95), (1.6, 2.45)); content((2.05, 2.7), text(size: 6.5pt)[T])
   arrow((1.6, 1.65), (1.6, 1.35)); content((2.05, 1.5), text(size: 6.5pt)[T])
-  arrow((1.2, 0.5), (1.2, 1.95)); content((0.55, 1.2), text(size: 6.5pt)[循环])
-  arrow((2.0, 1.65), (2.0, 0.05)); content((2.5, 1.0), text(size: 6.5pt)[F])
+  // 循环回边：从块 C 左侧绕行回到块 B，避免穿过基本块
+  line((0.10, 0.9), (-0.35, 0.9), (-0.35, 2.1), (0.08, 2.1), stroke: 0.7pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.45)))
+  content((-0.78, 1.5), text(size: 6.5pt)[循环])
+  // F 分支：从块 B 右侧绕行到块 D
+  line((3.10, 2.1), (3.55, 2.1), (3.55, -0.4), (3.11, -0.4), stroke: 0.7pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.45)))
+  content((3.78, 0.85), text(size: 6.5pt)[F])
 })
 
 #let fig12_6conflict() = canvas(length: 0.85cm, {
   import draw: *
-  let x = (1.0, 1.3); let y = (2.8, 2.2); let a = (4.8, 2.0); let b = (4.6, 0.4); let z = (2.6, 0.1)
-  content((2.2, 3.2), text(size: 7.5pt)[冲突图])
+  let x = (0.9, 1.5); let y = (2.6, 2.6); let a = (4.9, 2.1); let b = (4.9, 0.1); let z = (2.6, 0.2)
+  content((2.2, 3.3), text(size: 7.5pt)[冲突图])
   line(x, z, stroke: 0.65pt + ink); line(y, z, stroke: 0.65pt + ink); line(a, b, stroke: 0.65pt + ink)
   line(x, a, stroke: 0.65pt + ink); line(x, y, stroke: 0.65pt + ink); line(y, b, stroke: 0.65pt + ink); line(a, y, stroke: 0.65pt + ink)
-  gnode(x, [a `{ABC}`], bg: boxfill); gnode(y, [i `{ABC}`]); gnode(a, [x `{ABCD}`]); gnode(b, [z `{D}`]); gnode(z, [y `{ABCD}`])
+  let enode(pos, label, bg: white) = {
+    circle(pos, radius: (0.95, 0.32), fill: bg, stroke: 0.7pt + ink)
+    content(pos, text(size: 7.2pt, font: ("Times New Roman", "Noto Sans SC"), label))
+  }
+  enode(x, [a `{ABC}`], bg: boxfill); enode(y, [i `{ABC}`]); enode(a, [x `{ABCD}`]); enode(b, [z `{D}`]); enode(z, [y `{ABCD}`])
 })
 
 // 死代码检测用的 CFG

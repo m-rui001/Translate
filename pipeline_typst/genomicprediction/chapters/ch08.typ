@@ -567,9 +567,9 @@ table(columns: (0.55fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr, 
 
 参数 $eta_0$ 和 $bold(beta)$ 的估计需要迭代过程,使用梯度下降方法进行估计,如第 3 章和第 7 章对 logistic 回归所解释的那样。这里,在示例中我们使用 glmnet 包。
 
-在表 8.2 中,我们可以观察使用九种核(线性、多项式、sigmoid、高斯、指数、AK1、AK2、AK3 和 AK4)对 Data\_Toy\_EYT.R 的二元性状 Height 的预测性能。Data\_Toy\_EYT 数据集包含 160 个观测,四个环境中各有 40 个。表型信息包括一列品系、一列环境和四列对应性状,其中两个在分类尺度上测量,一个连续,最后一个二元。该数据集还包含在四个环境中评估的 40 个品系的基因组关系矩阵。实施十折交叉验证,就正确分类病例比例(PCCC)而言,最差性能在 sigmoid 核下获得,最佳在多项式和 AK4 核下获得。重现表 8.2 结果的 R 代码见附录 2。
+在表 8.2 中,我们可以观察使用九种核(线性、多项式、sigmoid、高斯、指数、AK1、AK2、AK3 和 AK4)对 #raw("Data_Toy_EYT.R") 的二元性状 Height 的预测性能。#raw("Data_Toy_EYT") 数据集包含 160 个观测,四个环境中各有 40 个。表型信息包括一列品系、一列环境和四列对应性状,其中两个在分类尺度上测量,一个连续,最后一个二元。该数据集还包含在四个环境中评估的 40 个品系的基因组关系矩阵。实施十折交叉验证,就正确分类病例比例(PCCC)而言,最差性能在 sigmoid 核下获得,最佳在多项式和 AK4 核下获得。重现表 8.2 结果的 R 代码见附录 2。
 
-#tabx("8.2", [使用九种核对 Data\_Toy\_EYT.R 数据集二元性状 Height 进行十折交叉验证,以正确分类病例比例(PCCC)衡量的预测性能], {
+#tabx("8.2", [使用九种核对 #raw("Data_Toy_EYT.R") 数据集二元性状 Height 进行十折交叉验证,以正确分类病例比例(PCCC)衡量的预测性能], {
 table(columns: (0.95fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr, 0.74fr, 0.74fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,
@@ -707,9 +707,9 @@ table(columns: (0.95fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr, 
 
 估计过程没有解析解,使用梯度下降方法估计所需参数。优化过程使用第 3 章和第 7 章对分类响应变量描述的相同方法完成。以下说明性示例使用 glmnet 库实现。
 
-现在使用 Data\_Toy\_EYT.R 数据集,该数据集也用于说明二元响应变量的核。实现了九种核,但响应变量为分类变量抽穗期(DTHD)。同样,最差预测出现在 sigmoid 核下,但现在最佳预测由 AK2 核取得(表 8.3)。附录 2 中给出的代码可以通过两个小修改重现这些结果:(a) 将响应变量 `y2=Pheno$Height` 替换为 `y2=Pheno$DTHD`;(b) 在 glmnet 的模型设定中,将 `family='binomial'` 替换为 `family='multinomial'`。
+现在使用 #raw("Data_Toy_EYT.R") 数据集,该数据集也用于说明二元响应变量的核。实现了九种核,但响应变量为分类变量抽穗期(DTHD)。同样,最差预测出现在 sigmoid 核下,但现在最佳预测由 AK2 核取得(表 8.3)。附录 2 中给出的代码可以通过两个小修改重现这些结果:(a) 将响应变量 `y2=Pheno$Height` 替换为 `y2=Pheno$DTHD`;(b) 在 glmnet 的模型设定中,将 `family='binomial'` 替换为 `family='multinomial'`。
 
-#tabx("8.3", [使用九种核对 Data\_Toy\_EYT.R 数据集分类性状抽穗期(DTHD)进行十折交叉验证,以正确分类病例比例(PCCC)衡量的预测性能], {
+#tabx("8.3", [使用九种核对 #raw("Data_Toy_EYT.R") 数据集分类性状抽穗期(DTHD)进行十折交叉验证,以正确分类病例比例(PCCC)衡量的预测性能], {
 table(columns: (0.95fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr, 0.74fr, 0.74fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,
@@ -1320,9 +1320,9 @@ table(columns: (1.16fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr, 
  A = BGLR(y=y_NA,ETA=ETA_K,nIter = 1e4,burnIn = 1e3,verbose = FALSE, nIter = 1e4, burnIn = 1e3, S0 = S, df0 = v, R2 = R2)
 ```
 
-现在,为了说明式(8.10)所述扩展预测项的贝叶斯核 BLUP,我们使用一个包含四个环境中 30 个品系的数据集,基因型信息由每个品系的 500 个标记组成。我们将此数据集称为 dat\_ls\_E2。现在只实现以下核:线性、多项式、sigmoid、高斯、指数、AK1 和 AK4。重现表 8.7 结果的 R 代码见附录 7。我们可以观察到,在预测项中考虑基因型 × 环境互作后,最佳预测性能由高斯核获得,最差由 sigmoid 核获得。
+现在,为了说明式(8.10)所述扩展预测项的贝叶斯核 BLUP,我们使用一个包含四个环境中 30 个品系的数据集,基因型信息由每个品系的 500 个标记组成。我们将此数据集称为 #raw("dat_ls_E2")。现在只实现以下核:线性、多项式、sigmoid、高斯、指数、AK1 和 AK4。重现表 8.7 结果的 R 代码见附录 7。我们可以观察到,在预测项中考虑基因型 × 环境互作后,最佳预测性能由高斯核获得,最差由 sigmoid 核获得。
 
-#tabx("8.7", [在 10 次随机划分(80% 用于训练,其余用于测试)下,七种核方法在预测项包含环境 + 基因型 + 基因型 × 环境互作项效应时的预测均方误差(MSE)。这里使用 dat\_ls\_E2 数据集], {
+#tabx("8.7", [在 10 次随机划分(80% 用于训练,其余用于测试)下,七种核方法在预测项包含环境 + 基因型 + 基因型 × 环境互作项效应时的预测均方误差(MSE)。这里使用 #raw("dat_ls_E2") 数据集], {
 table(columns: (1.16fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,
@@ -1454,7 +1454,7 @@ ETA_K=list(list(model='FIXED',X=XE),list(model='RKHS',K=K_L),
 
 表 8.8 给出了使用 EYT Toy 数据集性状 Height,在二元响应变量下用七种核实现贝叶斯核 BLUP 方法的结果。使用 EYT Toy 数据集的最佳预测由核 AK4 获得,最差在 sigmoid 核下获得。我们再次看到,一般而言,大多数核方法都优于线性核。重现表 8.8 结果的 R 代码见附录 8。
 
-#tabx("8.8", [使用 Data\_Toy\_EYT 的性状 Height,七种核方法在预测项包含环境 + 基因型 + 基因型 × 环境互作项效应时,在 10 次随机划分(80% 用于训练,其余用于测试)下正确分类病例比例(PCCC)], {
+#tabx("8.8", [使用 #raw("Data_Toy_EYT") 的性状 Height,七种核方法在预测项包含环境 + 基因型 + 基因型 × 环境互作项效应时,在 10 次随机划分(80% 用于训练,其余用于测试)下正确分类病例比例(PCCC)], {
 table(columns: (1.16fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,
@@ -1564,7 +1564,7 @@ table(columns: (1.16fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr),
 
 在 BGLR 中分类响应变量的拟合过程与上面解释的二元响应变量完全相同。因此,表 8.9 中分类响应变量的结果是用附录 8 中给出的相同 R 代码获得的,只是做了以下两处修改:(a) 用 `y=dat_F$DTMT` 代替 `y=dat_F$Height`;(b) 用 `yp_ts=apply(Probs,1,which.max)` 代替 `yp_ts=apply(Probs,1,which.max)-1`,因为现在响应变量有水平 1、2 和 3。
 
-#tabx("8.9", [使用 Data\_Toy\_EYT 的有序性状 DTMT,七种核方法在预测项包含环境 + 基因型 + 基因型 × 环境互作项效应时,在 10 次随机划分(80% 用于训练,其余用于测试)下正确分类病例比例(PCCC)], {
+#tabx("8.9", [使用 #raw("Data_Toy_EYT") 的有序性状 DTMT,七种核方法在预测项包含环境 + 基因型 + 基因型 × 环境互作项效应时,在 10 次随机划分(80% 用于训练,其余用于测试)下正确分类病例比例(PCCC)], {
 table(columns: (0.95fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,
@@ -1686,7 +1686,7 @@ table(columns: (0.95fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr),
 
 为了说明多性状贝叶斯核 BLUP 方法的拟合过程,我们使用 EYT Toy 数据集(`Data_Toy_EYT.RData`),但同时使用全部四个响应变量(即使只有 GY 是高斯变量,我们仍假定四个响应变量满足该假设)。其实现的 R 代码见附录 9。表 8.10 给出了跨 10 次随机划分以均方误差衡量的预测性能结果,其中最佳预测核在环境—性状组合之间有所不同。多项式核和线性核在 16 个环境—性状组合中有 4 个最佳。
 
-#tabx("8.10", [使用七种核方法并在预测项中包含环境 + 基因型 + 基因型 × 环境互作项效应,对 Data\_Toy\_EYT 假定多性状响应为高斯时,在 10 次随机划分(80% 用于训练,其余用于测试)下的预测均方误差(MSE)], {
+#tabx("8.10", [使用七种核方法并在预测项中包含环境 + 基因型 + 基因型 × 环境互作项效应,对 #raw("Data_Toy_EYT") 假定多性状响应为高斯时,在 10 次随机划分(80% 用于训练,其余用于测试)下的预测均方误差(MSE)], {
 table(columns: (0.95fr, 0.84fr, 0.84fr, 1.26fr, 0.95fr, 1.05fr, 1.37fr, 0.74fr, 0.74fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,
@@ -2216,7 +2216,7 @@ table(columns: (0.55fr, 0.74fr, 0.74fr, 0.95fr, 0.74fr, 0.74fr, 0.84fr, 0.74fr, 
 
 需要指出的是,扩展预测项的近似核方法要求一些品系在某些环境中被研究,但并非在所有环境中都如此。当环境数较少且品系数较大时,这种扩展近似核方法预计是高效的。
 
-为了说明扩展近似核方法,我们使用 Data\_Toy\_EYT,它包含四个环境、四个性状,每个环境有 40 个观测。这里只使用连续性状(GY)作为响应变量。近似核只使用 40 个品系构建,其中训练集由 $m = 4, 8, 12, 16, 20$ 和 40 个品系组成。现在不是只使用一个核,而是实现五个核(线性、多项式、sigmoid、高斯和指数)。重现表 8.13 结果的 R 代码见附录 11。
+为了说明扩展近似核方法,我们使用 #raw("Data_Toy_EYT"),它包含四个环境、四个性状,每个环境有 40 个观测。这里只使用连续性状(GY)作为响应变量。近似核只使用 40 个品系构建,其中训练集由 $m = 4, 8, 12, 16, 20$ 和 40 个品系组成。现在不是只使用一个核,而是实现五个核(线性、多项式、sigmoid、高斯和指数)。重现表 8.13 结果的 R 代码见附录 11。
 
 #tabx("8.13", [在 Cuevas 等(2020)提出的方法下,五种近似高斯核方法(原文题名如此)以均方误差(MSE)和平均 Pearson 相关(PC)衡量的预测性能], {
 table(columns: (0.95fr, 1.37fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr),
@@ -2475,7 +2475,8 @@ X.AK3=t(chol(AK3))
 AK4<-K.AC.L(GC=AK1,nl=4)
 .AK4=t(chol(AK4))
 ###########Cholesky of each kernel#######
-X_ker=list(X.lin=X.lin, X.poly=X.poly,X.sig=X.sig,X.rad=X.rad,X.exp=X.exp,X.AK1=X.AK1, X.AK2=X.AK2,X.AK3=X.AK3,X.AK4=X.AK4)
+X_ker=list(X.lin=X.lin, X.poly=X.poly,X.sig=X.sig,X.rad=X.rad,X.exp=X.exp,X.AK1=X.AK1,
+  X.AK2=X.AK2,X.AK3=X.AK3,X.AK4=X.AK4)
 kernel.name=c("Linear","Polynomial","Sigmoid","Gaussian","Exponential", "AK1", "AK2","AK3","AK4")
 #####K-fold cross-validation
 n=nrow(XF)
@@ -2620,7 +2621,10 @@ ZE=model.matrix(~0+as.factor(Pheno$Env))
 ZL=model.matrix(~0+as.factor(Pheno$GID))
 cbind(colnames(ZL), colnames(G_Toy_EYT))
 ###########Cholesky of each kernel#######
-X_ker=list(X.lin=cbind(ZE,ZL%*%X.lin), X.poly=cbind(ZE,ZL%*%X.poly),X.sig=cbind(ZE,ZL%*%X.sig),X.rad=cbind(ZE,ZL%*%X.rad),X.exp=cbind(ZE,ZL%*%X.exp),X.AK1=cbind(ZE,ZL%*%X.AK1), X.AK2=cbind(ZE,ZL%*%X.AK2),X.AK3=cbind(ZE,ZL%*%X.AK3),X.AK4=cbind(ZE,ZL%*%X.AK4))
+X_ker=list(X.lin=cbind(ZE,ZL%*%X.lin), X.poly=cbind(ZE,ZL%*%X.poly),X.sig=cbind(ZE,
+  ZL%*%X.sig),X.rad=cbind(ZE,ZL%*%X.rad),X.exp=cbind(ZE,ZL%*%X.exp),X.AK1=cbind(ZE,
+  ZL%*%X.AK1), X.AK2=cbind(ZE,ZL%*%X.AK2),X.AK3=cbind(ZE,ZL%*%X.AK3),X.AK4=cbind(ZE,
+  ZL%*%X.AK4))
 kernel.name=c("Linear","Polynomial","Sigmoid","Gaussian","Exponential", "AK1", "AK2","AK3","AK4")
 #####K-fold cross-validation
 n=nrow(Pheno)
@@ -3681,10 +3685,14 @@ for(k in 1:K) {
  nIter =10000, burnIn = 1000)
  Me_AK4= PC_MM_f(y[Pos_tst,],A7$ETAHat[Pos_tst,],Env=dat_F$Env[Pos_tst])
  Me_AK4
- Tab1_Metrics=rbind(Tab1_Metrics, data.frame(Fold=k,Trait=Me_linear[,1],Env=Me_linear[,2],MSE_linear=Me_linear[,4],MSE_poly=Me_poly[,4],MSE_sig=Me_sig[,4],MSE_Gauss=Me_Gauss[,4],MSE_Exp=Me_Exp[,4],MSE_AK1=Me_AK1[,4],MSE_AK4=Me_AK4[,4]))
+ Tab1_Metrics=rbind(Tab1_Metrics, data.frame(Fold=k,Trait=Me_linear[,1],
+  Env=Me_linear[,2],MSE_linear=Me_linear[,4],MSE_poly=Me_poly[,4],MSE_sig=Me_sig[,4],
+  MSE_Gauss=Me_Gauss[,4],MSE_Exp=Me_Exp[,4],MSE_AK1=Me_AK1[,4],MSE_AK4=Me_AK4[,4]))
  }
 Tab1_Metrics
-Tab_R = Tab1_Metrics%>%group_by(Env,Trait)%>%select(MSE_linear,MSE_poly,MSE_sig,MSE_Gauss,MSE_Exp,MSE_AK1,MSE_AK4)%>%summarise(Linear= mean(MSE_linear),
+Tab_R = Tab1_Metrics %>% group_by(Env,Trait) %>%
+  select(MSE_linear,MSE_poly,MSE_sig,MSE_Gauss,MSE_Exp,MSE_AK1,MSE_AK4) %>%
+  summarise(Linear= mean(MSE_linear),
  Polynomial= mean(MSE_poly),Sigmoid= mean(MSE_sig),Gaussian= mean(MSE_Gauss),Exponential= mean(MSE_Exp),AK1= mean(MSE_AK4),AK4= mean(MSE_AK4))
 Tab_R = as.data.frame(Tab_R)
 Tab_R
@@ -3778,7 +3786,7 @@ write.csv(results_all_traits,file="Table8.11_Final.csv")
 
 === 附录 11
 
-用于使用 Data\_Toy\_EYT 数据集实施含五个核的近似核方法的 R 代码(表 8.13)。
+用于使用 #raw("Data_Toy_EYT") 数据集实施含五个核的近似核方法的 R 代码(表 8.13)。
 
 ```
 rm(list=ls())

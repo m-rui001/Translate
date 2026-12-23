@@ -169,12 +169,12 @@ CCA 安全性意味着该服务的理想实现在实际效果上与真实实现�
 $ E(upright("pk"), m) := quad "取" x arrow.l.double R X, "取" y = F(upright("pk"), x), "取" k = H(x), "取" c arrow.l.double R upright("Es")(k, m) quad "输出" (y, c); $
 $ D(upright("sk"), (y, c)) := quad "取" x = I(upright("sk"), y), "取" k = H(x), "取" m = upright("Ds")(k, c) quad "输出" m. $
 
-如果 `X ≠ Y`，也就是说，如果 `T` 不是陷门置换方案，我们必须对该方案稍加修改才能得到一个 CCA 安全的方案。基本上，我们修改解密算法，显式检查给定的值 `y in Y` 是否确实位于 `F(pk, dot)` 的像中。因此，我们将分析的方案是 `ETDF = (G, E, D)`，其中
+如果 $X != Y$，也就是说，如果 $T$ 不是陷门置换方案，我们必须对该方案稍加修改才能得到一个 CCA 安全的方案。基本上，我们修改解密算法，显式检查给定的值 $y in Y$ 是否确实位于 $F("pk", dot.op)$ 的像中。因此，我们将分析的方案是 $"ETDF" = (G, E, D)$，其中
 
 $ D(upright("sk"), (y, c)) := quad "取" x = I(upright("sk"), y) $
 $ quad "若" F(upright("pk"), x) = y quad "则" "取" k = H(x), "取" m = upright("Ds")(k, c) quad "否则" "取" m = upright("reject") quad "输出" m. $
 
-我们将证明：在把 $H$ 建模为随机预言机、并满足适当假设的条件下，$E^ prime\_("TDF")$ 是 CCA 安全的。我们要做的第一个假设是 $E_s$ 是 1CCA 安全的（见第 9.6 节）。我们还必须假设 $T$ 是单向的。然而，当 $X != Y$ 时，我们需要一个稍强的假设：即使可以访问“像预言机”（image oracle），$T$ 仍是单向的。本质上，这意味着给定 $upright("pk")$ 和 $y = F(upright("pk"), x)$（其中 $x in X$ 是随机选取的），即使可以访问一个能回答形如“给定的 $hat(y) in Y$ 是否属于 $F(upright("pk"), dot)$ 的像？”这类任意问题的预言机，计算 $x$ 仍然是困难的。我们通过给出一个类似于攻击游戏 10.2、但对手可以访问像预言机的攻击游戏来形式化这一概念。
+我们将证明：在把 $H$ 建模为随机预言机、并满足适当假设的条件下，$E'_(upright("TDF"))$ 是 CCA 安全的。我们要做的第一个假设是 $E_s$ 是 1CCA 安全的（见第 9.6 节）。我们还必须假设 $T$ 是单向的。然而，当 $X != Y$ 时，我们需要一个稍强的假设：即使可以访问“像预言机”（image oracle），$T$ 仍是单向的。本质上，这意味着给定 $upright("pk")$ 和 $y = F(upright("pk"), x)$（其中 $x in X$ 是随机选取的），即使可以访问一个能回答形如“给定的 $hat(y) in Y$ 是否属于 $F(upright("pk"), dot)$ 的像？”这类任意问题的预言机，计算 $x$ 仍然是困难的。我们通过给出一个类似于攻击游戏 10.2、但对手可以访问像预言机的攻击游戏来形式化这一概念。
 
 #game("12.2", title: "即使有像预言机也单向的陷门函数方案" )[对于定义在 $(X, Y)$ 上、给定的陷门函数方案 $T = (G, F, I)$ 以及给定的对手 $A$，攻击游戏运行如下：
 
@@ -190,16 +190,16 @@ $ quad "若" F(upright("pk"), x) = y quad "则" "取" k = H(x), "取" m = uprigh
 
 在练习 12.15 中，我们将证明（在随机预言机模型下）每个单向陷门函数方案都可以容易地转换成一个在像预言机下单向的方案。
 
-下面的定理证明 $E^ prime\_("TDF")$ 的 CCA 安全性，其假设是：$T$ 在像预言机下单向，$E_s$ 是 1CCA 安全的（见定义 9.6），并且 $H$ 被建模为随机预言机。在练习 12.14 中，我们将在不同假设下对该方案给出另一种分析。
+下面的定理证明 $E'_(upright("TDF"))$ 的 CCA 安全性，其假设是：$T$ 在像预言机下单向，$E_s$ 是 1CCA 安全的（见定义 9.6），并且 $H$ 被建模为随机预言机。在练习 12.14 中，我们将在不同假设下对该方案给出另一种分析。
 
-在证明该定理时，我们只证明 $E^ prime\_("TDF")$ 是 1CCA 安全的（见定义 12.2）。根据定理 12.1，这就足够了。回顾一下，在随机预言机模型中（见第 8.10 节），函数 $H$ 被建模为从所有函数集合 $"Funs"[X, K]$ 中随机选取的一个随机函数 $O$。这意味着在 1CCA 攻击游戏的随机预言机版本中，挑战者随机选取 $O$。在挑战者通常需要计算 $H$ 的任何计算中，它改为计算 $O$。此外，允许对手向挑战者询问函数 $O$ 在其选择的任意点上的取值。对手可以在其选择的任意时刻发起任意多次这样的“随机预言机查询”，并与通常的加密和解密查询任意交错进行。
+在证明该定理时，我们只证明 $E'_(upright("TDF"))$ 是 1CCA 安全的（见定义 12.2）。根据定理 12.1，这就足够了。回顾一下，在随机预言机模型中（见第 8.10 节），函数 $H$ 被建模为从所有函数集合 $"Funs"[X, K]$ 中随机选取的一个随机函数 $O$。这意味着在 1CCA 攻击游戏的随机预言机版本中，挑战者随机选取 $O$。在挑战者通常需要计算 $H$ 的任何计算中，它改为计算 $O$。此外，允许对手向挑战者询问函数 $O$ 在其选择的任意点上的取值。对手可以在其选择的任意时刻发起任意多次这样的“随机预言机查询”，并与通常的加密和解密查询任意交错进行。
 
-我们用 $upright("1CCAadv")[A, E^ prime\_("TDF")]$ 表示 $A$ 在 1CCA 攻击游戏的随机预言机版本中对 $E^ prime\_("TDF")$ 的优势。
+我们用 $upright("1CCAadv")[A, E'_(upright("TDF"))]$ 表示 $A$ 在 1CCA 攻击游戏的随机预言机版本中对 $E'_(upright("TDF"))$ 的优势。
 
-#thm("12.2")[假设 $H : X arrow.r K$ 被建模为随机预言机。如果 $T$ 在像预言机下单向，且 $E_s$ 是 1CCA 安全的，那么 $E^ prime\_("TDF")$ 是 CCA 安全的。
+#thm("12.2")[假设 $H : X arrow.r K$ 被建模为随机预言机。如果 $T$ 在像预言机下单向，且 $E_s$ 是 1CCA 安全的，那么 $E'_(upright("TDF"))$ 是 CCA 安全的。
 
-特别地，对于每个按定义 12.2 的随机预言机版本攻击 $E^ prime\_("TDF")$ 的 1CCA 对手 $A$，存在一个按攻击游戏 12.2 破坏 $T$ 单向性假设的求逆对手 $B$，以及一个按定义 9.6 攻击 $E_s$ 的 1CCA 对手 $B_s$，其中 $B$ 和 $B_s$ 是围绕 $A$ 的初等包装器，使得
-#eqn("12.3")[$ upright("1CCAadv")[A, E^ prime\_("TDF")] lt.eq 2 dot "IOW"upright("adv")[B, T] + upright("1CCAadv")[B_s, E_s]. $]]
+特别地，对于每个按定义 12.2 的随机预言机版本攻击 $E'_(upright("TDF"))$ 的 1CCA 对手 $A$，存在一个按攻击游戏 12.2 破坏 $T$ 单向性假设的求逆对手 $B$，以及一个按定义 9.6 攻击 $E_s$ 的 1CCA 对手 $B_s$，其中 $B$ 和 $B_s$ 是围绕 $A$ 的初等包装器，使得
+#eqn("12.3")[$ upright("1CCAadv")[A, E'_(upright("TDF"))] lt.eq 2 dot "IOW"upright("adv")[B, T] + upright("1CCAadv")[B_s, E_s]. $]]
 
 对于本定理在后文中的应用，我们在此记录对手 $B$ 满足的一些进一步的技术性质。
 
@@ -210,15 +210,15 @@ $ quad "若" F(upright("pk"), x) = y quad "则" "取" k = H(x), "取" m = uprigh
 - 如果对手此前已在 $hat(x)$ 处查询过随机预言机，且 $hat(k)$ 是随机预言机在 $hat(x)$ 处的输出，那么挑战者直接用 $hat(k)$ 解密 $hat(c)$。
 - 否则，如果对手没有发起过这样的随机预言机查询，那么挑战者并不知道正确的对称密钥——但对手也不知道。此时挑战者可以随意随机选取一个密钥 $hat(k)$，并用它解密 $hat(c)$；不过，挑战者必须做一些额外的簿记以保证一致性：如果对手将来在点 $hat(x)$ 处查询随机预言机，那么挑战者将“回填”（back-patch）随机预言机，使其在 $hat(x)$ 处的输出被置为 $hat(k)$。
 
-我们还必须处理形如 $(y, hat(c))$（其中 $hat(c) != c$）的解密查询。直观上，在 $T$ 的单向性假设下，对手永远不会在 $x$ 处查询随机预言机，因此从对手的角度看，加密查询中使用的对称密钥 $k$，以及形如 $(y, hat(c))$ 的解密查询中使用的对称密钥，与随机密钥无异，于是 $E^ prime\_("TDF")$ 的 CCA 安全性可由 $E_s$ 的 1CCA 安全性立即得到。
+我们还必须处理形如 $(y, hat(c))$（其中 $hat(c) != c$）的解密查询。直观上，在 $T$ 的单向性假设下，对手永远不会在 $x$ 处查询随机预言机，因此从对手的角度看，加密查询中使用的对称密钥 $k$，以及形如 $(y, hat(c))$ 的解密查询中使用的对称密钥，与随机密钥无异，于是 $E'_(upright("TDF"))$ 的 CCA 安全性可由 $E_s$ 的 1CCA 安全性立即得到。
 
 在上面，我们忽略了形如 $(hat(y), hat(c))$、其中 $hat(y)$ 在 $F(upright("pk"), dot)$ 下没有原像的密文查询。真实的解密算法会拒绝这样的查询。这正是我们需要假设 $T$ 在像预言机下单向的原因——在归约中，我们需要这个像预言机来拒绝这种形式的密文。]
 
 #proof[使用 1CCA 攻击游戏的比特猜测版本来证明该定理会比较方便。我们证明：
-#eqn("12.4")[$ upright("1CCAadv")^ast[A, E^ prime\_("TDF")] lt.eq "IOW"upright("adv")[B, T] + upright("1CCAadv")^ast[B_s, E_s]. $]
+#eqn("12.4")[$ upright("1CCAadv")^ast[A, E'_(upright("TDF"))] lt.eq "IOW"upright("adv")[B, T] + upright("1CCAadv")^ast[B_s, E_s]. $]
 然后由 (12.2) 和 (9.2) 即得 (12.3)。
 
-照例，我们把博弈 0 定义为 $A$ 与挑战者在 $E^ prime\_("TDF")$ 的 1CCA 攻击游戏比特猜测版本中所进行的博弈。然后我们修改挑战者得到博弈 1。在每个博弈中，$b$ 表示挑战者选取的随机比特，而 $hat(b)$ 表示 $A$ 输出的比特。此外，对 $j = 0, 1$，我们定义 $W_j$ 为博弈 $j$ 中 $hat(b) = b$ 的事件。
+照例，我们把博弈 0 定义为 $A$ 与挑战者在 $E'_(upright("TDF"))$ 的 1CCA 攻击游戏比特猜测版本中所进行的博弈。然后我们修改挑战者得到博弈 1。在每个博弈中，$b$ 表示挑战者选取的随机比特，而 $hat(b)$ 表示 $A$ 输出的比特。此外，对 $j = 0, 1$，我们定义 $W_j$ 为博弈 $j$ 中 $hat(b) = b$ 的事件。
 
 博弈 0。挑战者的逻辑如图 12.1 所示。除了加密和解密查询之外，挑战者还必须响应随机预言机查询。对手可以发起任意多次随机预言机查询和任意多次解密查询，但至多一次加密查询。回顾一下，除了通过显式的随机预言机查询直接访问随机预言机之外，对手还通过加密和解密查询间接访问随机预言机，此时挑战者也会使用随机预言机。在初始化步骤中，挑战者计算 $(upright("pk"), upright("sk")) arrow.l.double G()$；我们还让挑战者完成与加密查询相关的、那些在尚不知道挑战明文的情况下就能完成的计算。
 
@@ -334,7 +334,7 @@ columns: (auto, auto),
 
 #rem("12.1", title: "群成员资格验证" )[为了证明 $E_"EG"$ 的 CCA 安全性，我们必须坚持：给定密文 $(v, c)$，解密算法要验证 $v in G$。例如，若 $G$ 是 $ZZ_p^*$ 的阶为 $q$ 的子群，其中 $p$ 是大素数，那么解密算法不仅应检查 $v in ZZ_p^*$（即作为整数它位于区间 $[1, p)$ 内），还应检查 $v^q = 1$（这需要再进行一次模幂运算）。若缺少这一检查，方案可能容易受到 CCA 攻击（见练习 12.3）。稍后在第 15 章中，我们将看到其他在密码学上有用的群（椭圆曲线），其中群成员资格验证的代价可以低得多。]
 
-#rem("12.2", title: "对 $(v, w)$ 做哈希与仅对 $w$ 做哈希" )[与注记 11.1 类似，仅对 $w$ 而非 $(v, w)$ 做哈希的变体 $E_("EG")$ 在相同假设下也是 CCA 安全的；然而，$E_"EG"$ 的安全性归约更简单、更高效。]
+#rem("12.2", title: [对 $(v, w)$ 做哈希与仅对 $w$ 做哈希])[与注记 11.1 类似，仅对 $w$ 而非 $(v, w)$ 做哈希的变体 $E_("EG")$ 在相同假设下也是 CCA 安全的；然而，$E_"EG"$ 的安全性归约更简单、更高效。]
 
 #thm("12.4")[假设 $H : G^2 arrow.r K$ 被建模为随机预言机。如果 ICDH 假设对 $G$ 成立，且 $E_s$ 是 1CCA 安全的，那么 $E_"EG"$ 是 CCA 安全的。]
 
@@ -518,22 +518,20 @@ $]
 
 #lem("12.7")[假设 $sigma_1, tau_1, sigma_2, tau_2$ 在 $ZZ_q$ 上均匀且独立地分布。那么对所有 $u, v, w, hat(v), hat(w), h_1, h_2, z, hat(z) in G$ 和所有 $rho, hat(rho) in ZZ_q$，如果 $(u, v, w)$ 和 $(u, hat(v), hat(w))$ 都不是 DH 三元组，且 $rho != hat(rho)$，则
 $
-$ Pr[g^(sigma_1) u^(tau_1) = h_1 and g^(sigma_2) u^(tau_2) = h_2 and v^(sigma_1 + rho_1 sigma_2) w^(tau_1 + rho_1 tau_2) = z and hat(v)^(sigma_1 + rho_2 sigma_2) hat(w)^(tau_1 + rho_2 tau_2) = hat(z)] = 1 / q^4. $
+Pr[g^(sigma_1) u^(tau_1) = h_1 and g^(sigma_2) u^(tau_2) = h_2 and v^(sigma_1 + rho_1 sigma_2) w^(tau_1 + rho_1 tau_2) = z and hat(v)^(sigma_1 + rho_2 sigma_2) hat(w)^(tau_1 + rho_2 tau_2) = hat(z)] = 1 / q^4.
 $]
 
 #proof[证明思路。基本思想与引理 12.5 的证明相同。此时相关的矩阵方程为：
 #eqn("12.18")[$
-$ mat(upright("dlog")_g(h_1); upright("dlog")_g(h_2); upright("dlog")_g(z); upright("dlog")_g(hat(z))) = $
-underbrace(mat(1, alpha, 0, 0; 0, 0, 1, alpha; beta, gamma, rho beta, rho gamma; hat(beta), hat(gamma), hat(rho) hat(beta), hat(rho) hat(gamma)), :M)
-$ mat(sigma_1; tau_1; sigma_2; tau_2). $
+mat(upright("dlog")_g(h_1); upright("dlog")_g(h_2); upright("dlog")_g(z); upright("dlog")_g(hat(z))) = underbrace(mat(1, alpha, 0, 0; 0, 0, 1, alpha; beta, gamma, rho beta, rho gamma; hat(beta), hat(gamma), hat(rho) hat(beta), hat(rho) hat(gamma)), :M) mat(sigma_1; tau_1; sigma_2; tau_2).
 $]
 这里 $u = g^alpha$，$v = g^beta$，$w = g^gamma$，$hat(v) = g^hat(beta)$，$hat(w) = g^hat(gamma)$。关键事实是矩阵 $M$ 非奇异。事实上，我们同样可以直接计算行列式
 $ det(M) = (rho - hat(rho))(gamma - alpha beta)(hat(gamma) - alpha hat(beta)), $
 它在我们的假设下非零。]
 
-下面我们说明在加密方案 upright("ECS") 的分析中如何使用上述性质，这由如下攻击游戏刻画：
+下面我们说明在加密方案 $upright("ECS")$ 的分析中如何使用上述性质，这由如下攻击游戏刻画：
 
-#game("12.5", title: "通用#sub[2]猜测游戏" )[给定对手 $A$，游戏运行如下。
+#game("12.5", title: [通用#sub[2]猜测游戏])[给定对手 $A$，游戏运行如下。
 
 - $A$ 选取 $u in G$，$(v, w) in G^2 \\ L_u$，以及 $rho in ZZ_q$，并把 $(u, v, w, rho)$ 发送给挑战者。
 - 挑战者随机选取 $sigma_1, tau_1, sigma_2, tau_2 in ZZ_q$，从而按 (12.16) 定义 $f := f_(sigma_1, tau_1, sigma_2, tau_2)$。此外，挑战者按 (12.17) 计算定义 $f$ 在 $L_u times ZZ_q$ 上的辅助信息 $(h_1, h_2)$。然后挑战者计算
@@ -554,47 +552,44 @@ $
 
 关于攻击游戏 12.5 的一个更强版本的分析，见练习 12.26。
 
-=== upright("ECS") 方案
+=== $upright("ECS")$ 方案
 
-废话不多说，我们给出方案 upright("ECS")。它使用：
+废话不多说，我们给出方案 $upright("ECS")$。它使用：
 
 - 一个素数阶 $q$ 的循环群 $G$，生成元为 $g in G$；
 - 一个定义在 $(cal(K), cal(M), cal(C))$ 上的对称密码 $E_s = (E_s, D_s)$；
 - 一个哈希函数 $H : G^2 arrow.r cal(K)$；
 - 一个哈希函数 $H : G^2 arrow.r ZZ_q$。
 
-upright("ECS") 的消息空间为 $cal(M)$，密文空间为 $G^3 times cal(C)$。下面我们描述 upright("ECS") 的密钥生成、加密和解密算法。
+$upright("ECS")$ 的消息空间为 $cal(M)$，密文空间为 $G^3 times cal(C)$。下面我们描述 $upright("ECS")$ 的密钥生成、加密和解密算法。
 
 #boxed[
 - 密钥生成算法运行如下：
-$
-$ G() := $
-upright("tab")(
-$ alpha arrow.l^R ZZ_q, u arrow.l g^alpha; $
-$ sigma, tau arrow.l^R ZZ_q, h arrow.l g^sigma u^tau; $
-$ sigma_1, tau_1, sigma_2, tau_2 arrow.l^R ZZ_q, h_1 arrow.l g^(sigma_1) u^(tau_1), h_2 arrow.l g^(sigma_2) u^(tau_2); $
-$ pk arrow.l (u, h, h_1, h_2), sk arrow.l (sigma, tau, sigma_1, tau_1, sigma_2, tau_2); $
-"output" (upright("pk"), upright("sk")))
-$
+$ G() := cases(
+  alpha arrow.l^R ZZ_q \, quad u arrow.l g^alpha,
+  sigma \, tau arrow.l^R ZZ_q \, quad h arrow.l g^sigma u^tau,
+  sigma_1 \, tau_1 \, sigma_2 \, tau_2 arrow.l^R ZZ_q \, quad h_1 arrow.l g^(sigma_1) u^(tau_1) \, quad h_2 arrow.l g^(sigma_2) u^(tau_2),
+  upright("pk") arrow.l (u \, h \, h_1 \, h_2) \, quad upright("sk") arrow.l (sigma \, tau \, sigma_1 \, tau_1 \, sigma_2 \, tau_2),
+  "output" (upright("pk") \, upright("sk"))
+) $
+]
 - 给定公钥 $upright("pk") = (u, h, h_1, h_2) in G^4$ 和消息 $m in cal(M)$，加密算法运行如下：
-$
-$ E(pk, m) := $
-upright("tab")(
-$ beta arrow.l^R ZZ_q, v arrow.l g^beta, w arrow.l u^beta, rho arrow.l H(v, w); $
-$ z arrow.l h^beta, z arrow.l (h_1 h_2^rho)^beta; $
-$ k arrow.l H(v, z), c arrow.l^R E_s(k, m); $
-"output" (v, w, z, c))
-$
+#boxed[
+$ E(upright("pk") \, m) := cases(
+  beta arrow.l^R ZZ_q \, quad v arrow.l g^beta \, quad w arrow.l u^beta \, quad rho arrow.l H(v \, w),
+  z arrow.l h^beta \, quad z arrow.l (h_1 h_2^rho)^beta,
+  k arrow.l H(v \, z) \, quad c arrow.l^R E_s(k \, m),
+  "output" (v \, w \, z \, c)
+) $
+]
 - 给定私钥 $upright("sk") = (sigma, tau, sigma_1, tau_1, sigma_2, tau_2) in ZZ_q^6$ 和密文 $(v, w, z, c) in G^3 times cal(C)$，解密算法运行如下：
-$
-$ D(sk, (v, w, z, c)) := $
-upright("tab")(
-$ rho arrow.l H(v, w); $
-$ "if" v^(sigma_1 + rho sigma_2) w^(tau_1 + rho tau_2) = z $
-$ "then" z arrow.l v^sigma w^tau, k arrow.l H(v, z), m arrow.l D_s(k, c) $
-$ "else" m arrow.l "reject"; $
-"output" m)
-$
+#boxed[
+$ D(upright("sk") \, (v \, w \, z \, c)) := cases(
+  rho arrow.l H(v \, w),
+  "if" v^(sigma_1 + rho sigma_2) w^(tau_1 + rho tau_2) = z "then" z arrow.l v^sigma w^tau \, quad k arrow.l H(v \, z) \, quad m arrow.l D_s(k \, c),
+  "else" m arrow.l "reject",
+  "output" m
+) $
 ]
 
 要理解这个构造在做什么，最好从 12.5.1 节和 12.5.2 节定义的投影哈希函数的角度来看待它。
@@ -603,25 +598,25 @@ $
 - 加密算法随机选取 $(v, w) in L_u$，并计算 $z = f(v, w)$ 和 $z = f(v, w, rho)$，其中 $rho = H(v, w)$。这些计算利用公钥中的辅助信息完成。然后由 $(v, z)$ 用 $H$ 导出一个对称密钥，并用 $E_s$ 以该密钥加密 $m$。
 - 解密算法首先检查 $z = f(v, w, rho)$ 是否成立，其中 $rho = H(v, w)$。如果检查通过，算法接着计算 $z = f(v, w)$，由 $(v, z)$ 用 $H$ 导出对称密钥，并用 $D_s$ 以该密钥解密 $c$。
 
-这些观察立即表明解密可以撤销加密，因此基本正确性要求得到满足。结合引理 12.6 和 12.8，这些观察还将使我们能够证明：在 DDH 假设下，upright("ECS") 是 CCA 安全的。
+这些观察立即表明解密可以撤销加密，因此基本正确性要求得到满足。结合引理 12.6 和 12.8，这些观察还将使我们能够证明：在 DDH 假设下，$upright("ECS")$ 是 CCA 安全的。
 
-#thm("12.9")[如果 DDH 假设在 $G$ 中成立，$E_s$ 是 1CCA 安全的，$H$ 是安全 KDF，且 $H$ 是抗碰撞的，那么 upright("ECS") 是 CCA 安全的。]
+#thm("12.9")[如果 DDH 假设在 $G$ 中成立，$E_s$ 是 1CCA 安全的，$H$ 是安全 KDF，且 $H$ 是抗碰撞的，那么 $upright("ECS")$ 是 CCA 安全的。]
 
-特别地，对每个按定义 12.2 攻击 upright("ECS")、且发起至多 $Q_d$ 次解密询问的 1CCA 对手 $A$，存在一个按攻击游戏 10.6 攻击 $G$ 的 DDH 对手 $B$、一个按定义 9.6 攻击 $E_s$ 的 1CCA 对手 $B_s$、一个按攻击游戏 11.3 攻击 $H$ 的 KDF 对手 $B$，以及一个按攻击游戏 8.1 攻击 $H$ 的找碰撞对手 $B$，其中 $B$、$B_s$、$B$、$B$ 都是围绕 $A$ 的初等包装器，使得
+特别地，对每个按定义 12.2 攻击 $upright("ECS")$、且发起至多 $Q_d$ 次解密询问的 1CCA 对手 $A$，存在一个按攻击游戏 10.6 攻击 $G$ 的 DDH 对手 $B$、一个按定义 9.6 攻击 $E_s$ 的 1CCA 对手 $B_s$、一个按攻击游戏 11.3 攻击 $H$ 的 KDF 对手 $B$，以及一个按攻击游戏 8.1 攻击 $H$ 的找碰撞对手 $B$，其中 $B$、$B_s$、$B$、$B$ 都是围绕 $A$ 的初等包装器，使得
 
 #eqn("12.19")[$
-$ upright("1CCAadv")[A, upright("upright("ECS")")] <= 2 ( upright("DDHadv")[B, G] + upright("KDFadv")[B, H] + upright("CRadv")[B, H] + (Q + 1) / q ) + upright("1CCAadv")[B_s, E_s]. $
+upright("1CCAadv")[A, upright("ECS")] <= 2 ( upright("DDHadv")[B, G] + upright("KDFadv")[B, H] + upright("CRadv")[B, H] + (Q_d + 1) / q ) + upright("1CCAadv")[B_s, E_s].
 $]
 
 #proof[和通常一样，使用 1CCA 攻击游戏的猜比特版本会更方便。我们证明
 
 #eqn("12.20")[$
-$ upright("1CCAadv")^*[A, upright("ECS")] <= upright("DDHadv")[B, G] + upright("KDFadv")[B, H] + upright("CRadv")[B, H] + (Q_d + 1) / q + upright("1CCAadv")^*[B_s, E_s]. $
+upright("1CCAadv")^*[A, upright("ECS")] <= upright("DDHadv")[B, G] + upright("KDFadv")[B, H] + upright("CRadv")[B, H] + (Q_d + 1) / q + upright("1CCAadv")^*[B_s, E_s].
 $]
 
 然后由 (12.2) 和 (9.2) 即得 (12.19)。
 
-我们定义一系列游戏，对 $j = 0, dots.h, 7$ 记为 Game $j$。Game 0 是 $A$ 针对 upright("ECS") 进行的攻击游戏 12.1 的猜比特版本。在每个游戏中，$b$ 表示挑战者选择的随机比特，$hat(b)$ 表示 $A$ 输出的比特。对 $j = 0, dots.h, 7$，我们定义 $W_j$ 为在 Game $j$ 中事件 $hat(b) = b$ 发生。
+我们定义一系列游戏，对 $j = 0, dots.h, 7$ 记为 Game $j$。Game 0 是 $A$ 针对 $upright("ECS")$ 进行的攻击游戏 12.1 的猜比特版本。在每个游戏中，$b$ 表示挑战者选择的随机比特，$hat(b)$ 表示 $A$ 输出的比特。对 $j = 0, dots.h, 7$，我们定义 $W_j$ 为在 Game $j$ 中事件 $hat(b) = b$ 发生。
 
 Game 0。挑战者的逻辑如图 12.3 所示。对手可以发起任意多次解密询问，但至多一次加密询问。注意，在初始化步骤中，挑战者预先完成了与加密询问相关的、在尚不知道挑战明文的情况下就能完成的那些计算。还要注意，在初始化步骤中，挑战者置 $c arrow.l bot$，而在处理加密询问时，用 $cal(C)$ 中的一个密文覆盖 $c$。因此，在 $c = bot$ 时处理的解密询问是第 1 阶段询问，而在 $c != bot$ 时处理的解密询问是第 2 阶段询问。该游戏使用上文讨论的投影哈希函数的术语来描述。
 
@@ -631,14 +626,14 @@ $ (3) quad z arrow.l f(v, w, rho) $
 这里，我们不再使用使我们能在 $L_u$ 上计算 $f$、在 $L_u times ZZ_q$ 上计算 $f$ 的辅助信息，而是直接用私钥 $upright("sk")$ 计算它们。这不会以任何方式改变计算结果。因此，
 
 #eqn("12.21")[$
-$ Pr[W_1] = Pr[W_0]. $
+Pr[W_1] = Pr[W_0].
 $]
 
 做出这一改动的动机是：现在，我们使用指数 $alpha$、$beta$ 和 $gamma$ 的唯一地方是群元素 $u$、$v$ 和 $w$ 的定义，这使得我们能够在证明的下一步打出“DDH 这张牌”。
 
 Game 2。我们把图 12.3 中标记为 (1) 的行替换为
 $
-$ (1) quad gamma arrow.l^R ZZ_q $
+(1) quad gamma arrow.l^R ZZ_q
 $]
 
 初始化：
@@ -680,9 +675,7 @@ $ hat(z) ← f(hat(v), hat(w))，hat(k) ← H(hat(v), hat(z))，hat(m) ← D_s(h
 
 容易看出
 
-#eqn("12.22")[|
-abs(Pr[$W_1$] - Pr[$W_2$]) <= $("DDH")_("adv")$[$cal(B)_"ddh"$, G]
-|]
+#eqn("12.22")[$ |Pr[W_1] - Pr[W_2]| <= ("DDH")_("adv")[cal(B)_"ddh", G] $]
 
 其中某个有效 DDH 对手 $cal(B)_"ddh"$ 的工作方式如下。在从其自身的挑战者处获得 DDH 问题实例 $(u, v, w)$ 之后，对手 $cal(B)_"ddh"$ 在 Game 1 中扮演 $A$ 的挑战者，但使用给定的值 $u, v, w$。如果 $(u, v, w)$ 是随机 DH 三元组，那么这等价于 Game 1；如果 $(u, v, w)$ 是随机三元组，那么这等价于 Game 2。在游戏结束时，若 $hat(b) = b$，则 $cal(B)_"ddh"$ 输出 1，否则输出 0。
 
@@ -695,7 +688,7 @@ R Zq \\ {αβ}
 由于所有三元组上的均匀分布与所有非 DH 三元组上的均匀分布之间的统计距离为 $1/q$（见练习 10.7），因此可得：
 
 #eqn("12.23")[|
-$ abs(Pr[W_2] - Pr[W_3]) <= 1/q . $
+$ |Pr[W_2] - Pr[W_3]| <= 1/q . $
 |]
 
 Game 4。现在我们打出“CR 牌”。定义 $upright("Coll")_(u,v)(hat(v), hat(w))$ 在 $(hat(v), hat(w)) ≠ (v, w)$ 且 $H′(hat(v), hat(w)) = H′(v, w)$ 时为真，否则为假。在这个游戏中，我们“放宽”第 (5) 行的拒绝规则，将其替换为
@@ -706,13 +699,13 @@ Game 4。现在我们打出“CR 牌”。定义 $upright("Coll")_(u,v)(hat(v), 
 设 $Z_4$ 是 Game 4 中某个解密询问触发了 Game 4 中更宽的拒绝规则、而在 Game 3 中本不会触发拒绝规则的事件。显然，除非事件 $Z_4$ 发生，Game 3 和 Game 4 的执行完全相同。由差分引理，我们有
 
 #eqn("12.24")[|
-$ abs(Pr[W_3] - Pr[W_4]) <= Pr[Z_4]. $
+$ |Pr[W_3] - Pr[W_4]| <= Pr[Z_4]. $
 |]
 
 应该清楚的是
 
 #eqn("12.25")[|
-Pr[$Z_4$] <= $("CR")_("adv")$[$cal(B)_"cr"$, H′].
+$ Pr[Z_4] <= ("CR")_("adv")[cal(B)_"cr", H'] . $
 |]
 
 其中 $cal(B)_"cr"$ 是某个有效的碰撞查找对手。事实上，对手 $cal(B)_"cr"$ 只需运行 Game 4 并等待事件 $Z_4$ 发生。
@@ -727,7 +720,7 @@ Game 5。我们再次放宽第 (5) 行的拒绝规则，将其替换为：
 设 $Z_5$ 是 Game 5 中某个解密询问触发了 Game 5 中更宽的拒绝规则、而在 Game 4 中本不会触发拒绝规则的事件。显然，除非事件 $Z_5$ 发生，Game 4 和 Game 5 的执行完全相同。由差分引理，我们有
 
 #eqn("12.26")[|
-$ abs(Pr[W_4] - Pr[W_5]) <= Pr[Z_5]. $
+$ |Pr[W_4] - Pr[W_5]| <= Pr[Z_5]. $
 |]
 
 我们将论证
@@ -765,13 +758,13 @@ R K
 应该清楚的是
 
 #eqn("12.29")[|
-abs(Pr[$W_6$] - Pr[$W_7$]) <= $("KDF")_("adv")$[$cal(B)_"kdf"$, H]
+$ |Pr[W_6] - Pr[W_7]| <= ("KDF")_("adv")[cal(B)_"kdf", H] $
 |]
 
 以及
 
 #eqn("12.30")[|
-$abs("Pr"[W_7] - 1/2) = ("1CCA")_"adv"^*[cal(B)_s, E_s],$
+$|Pr[W_7] - 1/2| = ("1CCA")_"adv"^*[cal(B)_s, E_s],$
 |]
 
 其中 $cal(B)_"kdf"$ 是攻击作为 KDF 的 $H$ 的有效对手，$cal(B)_s$ 是攻击 $E_s$ 的 1CCA 对手。
@@ -779,7 +772,7 @@ $abs("Pr"[W_7] - 1/2) = ("1CCA")_"adv"^*[cal(B)_s, E_s],$
 界 (12.20) 现在直接由 (12.21)–(12.30) 得出。$square$
 
 #rem("12.3", title: "群成员资格验证" )[
-出于与注记 12.1 中所讨论的类似原因，给定密文 $(v, w, z′, c)$ 时，upright("ECS") 的解密算法必须验证 $v$ 和 $w$ 属于 $G$。无需显式检查 $z′$ 是否属于 $G$，因为检验 $v^(sigma_1 + rho sigma_2) w^(tau_1 + rho tau_2) = z′$ 已蕴含 $z′ in G$。$square$
+出于与注记 12.1 中所讨论的类似原因，给定密文 $(v, w, z′, c)$ 时，$upright("ECS")$ 的解密算法必须验证 $v$ 和 $w$ 属于 $G$。无需显式检查 $z′$ 是否属于 $G$，因为检验 $v^(sigma_1 + rho sigma_2) w^(tau_1 + rho tau_2) = z′$ 已蕴含 $z′ in G$。$square$
 ]
 
 == 通过通用变换实现 CCA 安全
@@ -1181,8 +1174,7 @@ OAEP 填充方案 $(P, U)$ 定义在 $(M, R, X)$ 上，其中 $R := {0,1}^h$，$
 该方案还使用两个哈希函数 $H$ 和 $W$，其中
 
 #eqn("12.42")[$
-$ H : {0,1}^(t-h-8) arrow.r R , quad $
-$ W : R arrow.r {0,1}^(t-h-8). $
+H : {0,1}^(t-h-8) arrow.r R, quad W : R arrow.r {0,1}^(t-h-8).
 $]
 
 集合 $R$ 应当足够大，以作为抗碰撞哈希的值域。通常使用 SHA256 作为函数 $H$，并取 $h := 256$。函数 $W$ 由 SHA256 导出（推荐的导出技术见 8.10.3 节）。
@@ -1198,7 +1190,7 @@ $d := "E3B0C442 98FC1C14 9AFBF4C8 996FB924 27AE41E4 649B934C A495991B 7852B855".
 将 $x$ 解析为 $(00 thin || r thin || z)$，其中 $r in R$，$z in {0,1}^(t-h-8)$
 (1) 如果 $x$ 无法按此方式解析，则置 $m arrow.r "reject"$
 否则
-quad $r arrow.r H(z) dot r$，$z arrow.r W(r) dot z$
+#h(1em) $r arrow.r H(z) dot r$，$z arrow.r W(r) dot z$
 将 $z$ 解析为 $(d thin || 00 dots.h.c 00 01 thin || m)$，其中 $d in R$，$m in M$
 如果 $z$ 无法按此方式解析，则置 $m arrow.r "reject"$
 输出 $m$
@@ -1216,9 +1208,7 @@ quad $r arrow.r H(z) dot r$，$z arrow.r W(r) dot z$
 
 - 挑战者计算
 $
-$ (pk, sk) arrow.r_R G(), quad $
-$ x arrow.r X, quad $
-$ y arrow.r F(pk, x) $
+(pk, sk) arrow.r_R G(), quad x arrow.r X, quad y arrow.r F(pk, x)
 $
 并将 $(upright("pk"), y)$ 发送给对手。
 - 对手输出 $hat(z) in Z$。
@@ -1279,11 +1269,9 @@ Alice 和 Bob 都生病了：他们都得了流感。Alice 有一份她最近接
 
 == 注记
 
-文献引用待补充。
-
 == 练习
 
-#exer("12.1", title: "乘法 ElGamal 的不安全性" )[证明练习 11.5 中的乘法 ElGamal 不是 upright("CCA") 安全的。你的对手在 $upright("1CCA")$ 攻击游戏中的优势应为 1。]
+#exer("12.1", title: "乘法 ElGamal 的不安全性" )[证明练习 11.5 中的乘法 ElGamal 不是 $upright("CCA")$ 安全的。你的对手在 $upright("1CCA")$ 攻击游戏中的优势应为 1。]
 
 #exer("12.2", title: "马虎的 CCA" )[设 $E = (G, E, D)$ 是定义在 $(M, C)$ 上的 CCA 安全公钥加密方案，其中 $C := {0, 1}^ell$。考虑定义在 $(M, C)$ 上的加密方案 $E = (G, E, D)$，其中 $C := {0, 1}^(ell+1)$，定义如下：
 $ E(upright("pk"), m) := E(upright("pk"), m) thin op 0 $
@@ -1357,7 +1345,7 @@ $ ("IOW")_("ro")upright("adv")[A, T_"FO"] <= Q_"io" dot epsilon + "SS"upright("a
 + 假设在攻击游戏 12.2 中，值 $x in X$ 按照 $P$ 采样。证明定理 12.2 仍然成立。
 + 假设在攻击游戏 12.6 中，值 $x in X$ 按照 $P$ 采样。证明定理 12.10 仍然成立。]
 
-#exer("12.13", title: "$E^(\"EG\")_(\"FO\")$ 的子群成员性检查" )[本练习为注记 12.4 中的论断提供依据。考虑使用由 $g in G$ 生成的素数阶 $q$ 群 $G$ 上的乘法 ElGamal 加密方案对 Fujisaki-Okamoto 变换的具体实例化 $E^("EG")_("FO")$。设 $G$ 是某个更大群 $G$ 的子群。例如，可能有 $G = upright("bb")(Z)_p^*$。关键在于，检查 $G$ 中的成员性可能比检查 $G$ 中的成员性便宜得多。现在考虑乘法 ElGamal 加密方案的一个变体，其明文空间为 $G$，密文空间为 $G times G$。
+#exer("12.13", title: [$E^("EG")_("FO")$ 的子群成员性检查])[本练习为注记 12.4 中的论断提供依据。考虑使用由 $g in G$ 生成的素数阶 $q$ 群 $G$ 上的乘法 ElGamal 加密方案对 Fujisaki-Okamoto 变换的具体实例化 $E^("EG")_("FO")$。设 $G$ 是某个更大群 $G$ 的子群。例如，可能有 $G = upright("bb")(Z)_p^*$。关键在于，检查 $G$ 中的成员性可能比检查 $G$ 中的成员性便宜得多。现在考虑乘法 ElGamal 加密方案的一个变体，其明文空间为 $G$，密文空间为 $G times G$。
 
 + 证明：若明文 $x$ 在 $G$ 上均匀采样，则该 ElGamal 变体在 CDH 假设下是单向的，这里使用前一练习 (b) 部分讨论的广义单向性概念（使用 $G$ 上的均匀分布，而不是整个明文空间 $G$ 上的均匀分布）。
 + 证明该 ElGamal 变体仍然是 $1/q$-不可预测的。
@@ -1365,7 +1353,7 @@ $ ("IOW")_("ro")upright("adv")[A, T_"FO"] <= Q_"io" dot epsilon + "SS"upright("a
 
 讨论：本练习表明，$E^("EG")_("FO")$ 的解密应当检查 $v$ 和 $y$ 是否属于 $G$，但无需显式检查它们是否属于 $G subset.eq G$。如练习 15.1 所讨论的，检查 $v$ 和 $y$ 是否属于 $G$ 至关重要，否则 CCA 攻击可能导致密钥泄露。]
 
-#exer("12.14", title: "无像预言机的 $E_\"TDF\"$ 分析" )[定理 12.2 表明，假设陷门函数方案 $T$ 在可访问像预言机的条件下是单向的，且 $E_s$ 是 1CCA 安全的，则 $E_"TDF"$ 是 CCA 安全的。实际上，可以仅假设 $T$ 是单向的（即不假设它在可访问像预言机的条件下是单向的）来证明 $E_"TDF"$ 的安全性，前提是 $E_s$ 是 1AE 安全的（见 9.1.1 节）。注意，我们对 $E_s$ 作了略强的假设（1AE 而非 1CCA），但对 $T$ 的假设更弱。证明如下命题：若 $H : X arrow.r K$ 被建模为随机预言机，$T$ 是单向的，且 $E_s$ 是 1AE 安全的，则 $E_"TDF"$ 是 CCA 安全的。
+#exer("12.14", title: [无像预言机的 $E_"TDF"$ 分析])[定理 12.2 表明，假设陷门函数方案 $T$ 在可访问像预言机的条件下是单向的，且 $E_s$ 是 1CCA 安全的，则 $E_"TDF"$ 是 CCA 安全的。实际上，可以仅假设 $T$ 是单向的（即不假设它在可访问像预言机的条件下是单向的）来证明 $E_"TDF"$ 的安全性，前提是 $E_s$ 是 1AE 安全的（见 9.1.1 节）。注意，我们对 $E_s$ 作了略强的假设（1AE 而非 1CCA），但对 $T$ 的假设更弱。证明如下命题：若 $H : X arrow.r K$ 被建模为随机预言机，$T$ 是单向的，且 $E_s$ 是 1AE 安全的，则 $E_"TDF"$ 是 CCA 安全的。
 
 提示：证明类似于定理 12.2 的证明。设 $(hat(y), hat(c))$ 是对手的一个解密询问，其中 $hat(y) eq.not y$。若 $E_s$ 提供密文完整性，则在检验 $hat(y)$ 是否属于 $F(upright("pk"), dot)$ 的像时，我们可以改为检验对手是否曾在 $hat(y)$ 的某个原像 $hat(x)$ 处询问过随机预言机。若没有，我们就可以安全地拒绝该密文——密文完整性意味着，原始解密算法本来也会以压倒性的概率拒绝该密文。
 
@@ -1515,7 +1503,7 @@ $ D(upright("sk"), (v, w, z, c)) := cases(
 
 证明：对于每个至多进行 $Q_d$ 次解密询问的对手 $A$，有
 
-$ abs(1"CCA"upright("adv")[A, E^"CS"] - 1"CCA"upright("adv")[A, E^"SCS"]) <= 2Q_d/q. $
+$ |(1"CCA")^"adv"[A, E^"CS"] - (1"CCA")^"adv"[A, E^"SCS"]| <= 2 Q_d/q. $
 
 由此得出结论：在与定理 12.9 相同的假设下，$E^"SCS"$ 是 CCA 安全的。]
 
@@ -1598,78 +1586,78 @@ $ D(upright("sk"), (v, w, z, e)) := cases(
 
 考虑习题 12.27 中的加密方案 $upright("EMCS")$。设公钥 $upright("pk") = (u, h, h_1, h_2)$、消息 $m$ 与关联数据 $d$ 均已固定。定义 $L subset.eq G^4$ 为加密算法在这些输入下所有可能的输出构成的集合：
 
-$L := { (v, w, e, z) : v = g^beta, w = u^beta, e = h^beta dot m, z = (h_1 h_2^rho)^beta, rho = H(v, w, e, d)，"其中" $beta in $Z_q$$ }。
+$L := { (v, w, e, z) : v = g^beta, w = u^beta, e = h^beta dot m, z = (h_1 h_2^rho)^beta, rho = H(v, w, e, d), "其中" beta in Z_q }$。
 
-"为" $L$ "设计一个输出在" $G$ "中的通用投影哈希函数"。"在" $L$ "中的" $(v, w, e, z)$ "上求值该函数的算法以相应的" $beta$ "值以及为便于在" $L$ "上计算该函数而提供的任何辅助信息作为输入"。"对于不在" $L$ "中的输入"，"函数的输出应在" $G$ "上均匀分布"，"且独立于辅助信息"。
+为 $L$ 设计一个输出在 $G$ 中的通用投影哈希函数。在 $L$ 中的 $(v, w, e, z)$ 上求值该函数的算法以相应的 $beta$ 值以及为便于在 $L$ 上计算该函数而提供的任何辅助信息作为输入。对于不在 $L$ 中的输入，函数的输出应在 $G$ 上均匀分布，且独立于辅助信息。
 
-"提示"："利用上一习题的结果"。
+提示：利用上一习题的结果。
 
-=== "习题" 12.31（"交互式哈希" upright("Diffie")–upright("Hellman")）
+=== 习题 12.31（交互式哈希 Diffie–Hellman）
 
-"设" $G$ "是由" $g in G$ "生成的阶为素数" $q$ "的循环群"。"设" $H : $G^2$ -> K$ "为哈希函数"。"如果高效敌手无法区分以下两个实验"，"则称交互式哈希" upright("Diffie")–upright("Hellman")（upright("IHDH")）"假设对" $(G, H)$ "成立"。"在实验" 0 "中"，"挑战者计算"
+设 $G$ 是由 $g in G$ 生成的阶为素数 $q$ 的循环群。设 $H : G^2 -> K$ 为哈希函数。如果高效敌手无法区分以下两个实验，则称交互式哈希 Diffie–Hellman（IHDH）假设对 $(G, H)$ 成立。在实验 0 中，挑战者计算
 
-$ alpha, beta  arrow.l ^R Z_q, quad u  arrow.l  g^alpha, quad v  arrow.l  g^beta, quad w  arrow.l  g^(alpha beta), quad k  arrow.l  H(v, w) $
+$ alpha, beta arrow.l^R Z_q, quad u arrow.l g^alpha, quad v arrow.l g^beta, quad w arrow.l g^(alpha beta), quad k arrow.l H(v, w) $
 
-"并将" $(u, v, k)$ "发送给敌手"。"此后"，"敌手可以进行一系列询问"。"每个询问形如" $tilde(v) in $G^2$$。"收到这样的询问后"，"挑战者计算"
+并将 $(u, v, k)$ 发送给敌手。此后，敌手可以进行一系列询问。每个询问形如 $tilde(v) in G^2$。收到这样的询问后，挑战者计算
 
-$ tilde(w)  arrow.l  tilde(v)^beta, quad tilde(k)  arrow.l  H(tilde(v), tilde(w)) $
+$ tilde(w) arrow.l tilde(v)^beta, quad tilde(k) arrow.l H(tilde(v), tilde(w)) $
 
-"并将" $tilde(k)$ "发送给敌手"。"实验" 1 "与实验" 0 "完全相同"，"只是挑战者计算" $k  arrow.l ^R K$。
+并将 $tilde(k)$ 发送给敌手。实验 1 与实验 0 完全相同，只是挑战者计算 $k arrow.l^R K$。
 
-+ "证明"："若" $H$ "被建模为随机预言机"，"且" upright("ICDH") "假设对" $G$ "成立"，"则" upright("IHDH") "假设对" $(G, H)$ "成立"。
++ 证明：若 $H$ 被建模为随机预言机，且 ICDH 假设对 $G$ 成立，则 IHDH 假设对 $(G, H)$ 成立。
 
-+ "证明"："若" upright("IHDH") "假设对" $(G, H)$ "成立且" $$E_s$$ "是" upright("1CCA") "安全的"，"则" upright("ElGamal") "公钥加密方案" $$E_"EG"$$ "是" upright("CCA") "安全的"。
++ 证明：若 IHDH 假设对 $(G, H)$ 成立且 $E_s$ 是 1CCA 安全的，则 ElGamal 公钥加密方案 $E_"EG"$ 是 CCA 安全的。
 
-=== "习题" 12.32（"双生" upright("CDH") "问题"）
+=== 习题 12.32（双生 CDH 问题）
 
-"在" 12.4 "节中我们看到"，"基本的" upright("ElGamal") "加密方案无法在普通" upright("CDH") "假设下证明其安全性"，"即使在随机预言机模型中也是如此"。"为了分析该方案"，"我们不得不引入一个新的"、"更强的假设"，"称为交互式" upright("CDH")（upright("ICDH")）"假设"（"见定义" 12.4）。"在本习题及下一习题中"，"我们将展示如何仅通过稍微复杂一点的加密方案来避免这一更强的假设"。
+在 12.4 节中我们看到，基本的 ElGamal 加密方案无法在普通 CDH 假设下证明其安全性，即使在随机预言机模型中也是如此。为了分析该方案，我们不得不引入一个新的、更强的假设，称为交互式 CDH（ICDH）假设（见定义 12.4）。在本习题及下一习题中，我们将展示如何仅通过稍微复杂一点的加密方案来避免这一更强的假设。
 
-"设" $G$ "是由" $g in G$ "生成的阶为素数" $q$ "的循环群"。"双生" upright("CDH")（upright("2CDH")）"问题是"："给定"
+设 $G$ 是由 $g in G$ 生成的阶为素数 $q$ 的循环群。双生 CDH（2CDH）问题是：给定
 
 $ g^(alpha_1), g^(alpha_2), g^beta $
 
-"计算数对"
+计算数对
 
-$ ($g^(alpha_1 beta)$, $g^(alpha_2 beta)$) $。
+$ ( g^(alpha_1 beta), g^(alpha_2 beta) ) $。
 
-"形如"
+形如
 
 $ (g^(alpha_1), g^(alpha_2), g^beta, g^(alpha_1 beta), g^(alpha_2 beta)) $
 
-"的元组称为双生" upright("DH")（upright("2DH")）"元组"。"交互式双生" upright("CDH")（upright("I2CDH")）"假设是"："在可以访问一个能识别形如" $($g^(alpha_1)$, $g^(alpha_2)$, dot, dot, dot)$ "的" upright("2DH") "元组的预言机的情况下"，"求解" upright("2DH") "问题的随机实例" $($g^(alpha_1)$, $g^(alpha_2)$, $g^beta$)$ "是困难的"。
+的元组称为双生 DH（2DH）元组。交互式双生 CDH（I2CDH）假设是：在可以访问一个能识别形如 $(g^(alpha_1), g^(alpha_2), dot, dot, dot)$ 的 2DH 元组的预言机的情况下，求解 2DH 问题的随机实例 $(g^(alpha_1), g^(alpha_2), g^beta)$ 是困难的。
 
-+ "通过给出一个与攻击游戏" 12.3 "类似的攻击游戏"，"充实" upright("I2CDH") "假设的细节"。"特别地"，"你应定义在此攻击游戏中敌手" $A$ "的类似优势" $I2CDHadv[A, G]$。
++ 通过给出一个与攻击游戏 12.3 类似的攻击游戏，充实 I2CDH 假设的细节。特别地，你应定义在此攻击游戏中敌手 $A$ 的类似优势 $"I2CDHadv"[A, G]$。
 
-+ "利用习题" 10.15 "中的陷门测试"，"证明" upright("CDH") "假设蕴含" upright("I2CDH") "假设"。"特别地"，"证明对每个" upright("I2CDH") "敌手" $A$，"存在一个" upright("CDH") "敌手" $B$（"其中" $B$ "是围绕" $A$ "的初等包装器"），"使得"
++ 利用习题 10.15 中的陷门测试，证明 CDH 假设蕴含 I2CDH 假设。特别地，证明对每个 I2CDH 敌手 $A$，存在一个 CDH 敌手 $B$（其中 $B$ 是围绕 $A$ 的初等包装器），使得
 
-$ I2CDHadv[A, G] <= CDHadv[B, G] + $Q_"ro"$ / q $，
+$ "I2CDHadv"[A, G] <= "CDHadv"[B, G] + Q_"ro" / q , $
 
-"其中" $$Q_"ro"$$ "是" $A$ "所做预言机询问次数的上界"。
+其中 $Q_"ro"$ 是 $A$ 所做预言机询问次数的上界。
 
-=== "习题" 12.33（"双生" upright("CDH") "加密"）
+=== 习题 12.33（双生 CDH 加密）
 
-"双生" upright("CDH") "加密方案" $$E_"2cdh"$ = (G, E, D)$ "是一个公钥加密方案"，"其" upright("CCA") "安全性"（"在随机预言机模型中"）"基于" upright("I2CDH") "假设"（"见上一习题"）。"设" $G$ "是由" $g in G$ "生成的阶为素数" $q$ "的循环群"。"我们还需要定义在" $(K, M, C)$ "上的对称密码" $$E_s$ = ($E_s$, $D_s$)$，"以及哈希函数" $H : $G^3$ -> K$。"算法" $G$、$E$ "与" $D$ "定义如下"：
+双生 CDH 加密方案 $E_"2cdh" = (G, E, D)$ 是一个公钥加密方案，其 CCA 安全性（在随机预言机模型中）基于 I2CDH 假设（见上一习题）。设 $G$ 是由 $g in G$ 生成的阶为素数 $q$ 的循环群。我们还需要定义在 $(K, M, C)$ 上的对称密码 $E_s = (E_s, D_s)$，以及哈希函数 $H : G^3 -> K$。算法 $G$、$E$ 与 $D$ 定义如下：
 
-$ G() : quad & $alpha_1$  arrow.l ^R $Z_q$, $alpha_2$  arrow.l ^R $Z_q$, $u_1$  arrow.l  $g^(alpha_1)$, $u_2$  arrow.l  $g^(alpha_2)$ \
-$ & upright("pk")  arrow.l  (u_1, u_2), upright("sk")  arrow.l  (alpha_1, alpha_2)  $
-& "output" (pk, sk)
+$ G() : quad & alpha_1 arrow.l^R Z_q, quad alpha_2 arrow.l^R Z_q, quad u_1 arrow.l g^(alpha_1), quad u_2 arrow.l g^(alpha_2) \
+& "pk" arrow.l (u_1, u_2), quad "sk" arrow.l (alpha_1, alpha_2) \
+& "output" ("pk", "sk") $
 
-$ E(upright("pk"), m) : quad & beta  arrow.l ^R Z_q, v  arrow.l  g^beta, w_1  arrow.l  u_1^beta, w_2  arrow.l  u_2^beta \
-$ & k  arrow.l  H(v, w_1, w_2), c  arrow.l ^R E_s(k, m)  $
-& "output" (v, c)
+$ E("pk", m) : quad & beta arrow.l^R Z_q, quad v arrow.l g^beta, quad w_1 arrow.l u_1^beta, quad w_2 arrow.l u_2^beta \
+& k arrow.l H(v, w_1, w_2), quad c arrow.l^R E_s(k, m) \
+& "output" (v, c) $
 
-$ D(sk, (v, c)) : quad & $w_1$  arrow.l  $v^(alpha_1)$, $w_2$  arrow.l  $v^(alpha_2)$, k  arrow.l  H(v, $w_1$, $w_2$), m  arrow.l  $D_s$(k, c) \
-& "output" m
+$ D("sk", (v, c)) : quad & w_1 arrow.l v^(alpha_1), quad w_2 arrow.l v^(alpha_2), quad k arrow.l H(v, w_1, w_2), quad m arrow.l D_s(k, c) \
+& "output" m $
 
 消息空间为 $M$，密文空间为 $G times C$。
 
 + 假设我们将哈希函数 $H$ 建模为随机预言机。证明：在 I2CDH 假设下（同时假设 $E_s$ 是 1CCA 安全的），$E_"2cdh"$ 是 CCA 安全的。特别地，证明对每个攻击 $E_"2cdh"$ 的 1CCA 敌手 $A$，存在 I2CDH 敌手 $B_"i2cdh"$ 与 1CCA 敌手 $B_s$（其中 $B_"i2cdh"$ 与 $B_s$ 都是围绕 $A$ 的初等包装器），使得
 
-$ upright("1CCA")^"ro"upright("adv")[A, E_"2cdh"] <= 2 dot upright(upright("I2CDHadv"))[B_"i2cdh", G] + upright("1CCAadv")[B_s, E_s] $。
+$ upright("1CCA")^"ro"upright("adv")[A, E_"2cdh"] <= 2 dot upright(upright("I2CDHadv"))[B_"i2cdh", G] + upright("1CCAadv")[B_s, E_s] . $
 
 + 现在利用上一习题第 (b) 部分的结果，证明：在随机预言机模型中，$E_"2cdh"$ 在 $G$ 的普通 CDH 假设下（连同 $E_s$ 是 1CCA 安全的假设）是安全的。特别地，证明对每个攻击 $E_"2cdh"$ 的 1CCA 敌手 $A$，存在 CDH 敌手 $B$ 与 1CCA 敌手 $B_s$（其中 $B$ 与 $B_s$ 都是围绕 $A$ 的初等包装器），使得
 
-$ upright("1CCA")^"ro"upright("adv")[A, E_"2cdh"] <= 2 dot upright(upright("CDHadv"))[B, G] + (2 Q_"ro") / q + upright("1CCAadv")[B_s, E_s] $，
+$ upright("1CCA")^"ro"upright("adv")[A, E_"2cdh"] <= 2 dot upright(upright("CDHadv"))[B, G] + (2 Q_"ro") / q + upright("1CCAadv")[B_s, E_s] , $
 
 其中 $Q_"ro"$ 是 $A$ 所做随机预言机询问次数的一个界。
 

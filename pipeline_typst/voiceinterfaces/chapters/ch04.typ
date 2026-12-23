@@ -218,7 +218,7 @@ Voice+D 的句法如 (12)，这个中心语强制引入外部论元。在该 DP 
 
 结构如 (15)，涵盖非作格和非宾格。
 
-#exitem("15", [#treebox[#stree(([VoiceP], [DP#sub[i] ], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]#linebreak() #emph[he-]], ([vP], ([v], [v], ([a/n], [√#smallcaps[ROOT]], [a/n])), [(DP)#sub[i] ]))))]])
+#exitem("15", [#treebox[#stree(([VoiceP], [DP#sub[i]​ ], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]#linebreak() #emph[he-]], ([vP], ([v], [v], ([a/n], [√#smallcaps[ROOT]], [a/n])), [(DP)#sub[i]​ ]))))]])
 
 诚然，这一假设在某些情况下在形态音系上有点牵强。#footnote[感谢 Kastner (2019) 的 TLR 审稿人强调这一点。自该文发表以来我在此问题上没有进展。] 例如，动词 heits“加速”可以说并非从名词 teutsa“加速”派生，其词首 /t/ 并未保留。这表明也许应弱化该主张，使某些起始从形容词/名词派生而另一些从词根派生。不过跨范畴派生的强假设带来一些好处：它使我们能用显式统一的结构谈论不同构式；它还允许程度语义……
 
@@ -248,7 +248,7 @@ Borer (1991) 提供更多从形容词派生起始的论证，我在第 4.5.5 节
 #exitem("19", [#gloss((([ha-xatul], [#emph[heʃmin].]), ([the-cat], [fattened.#smallcaps[CAUS]])), trans: [“猫变胖了。”])])
 
 #figurebox("4.1", [(19) 中的一致关系], [
-#stree(([VoiceP], [#h(0.6em) ], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]], ([vP], ([v], [v], ([a], [a], [√ʃmn])), [#emph[ha-xatul]]))), grow: 1.55, spread: 0.62, size: 8.2pt)
+#stree(([VoiceP], [①], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]], ([vP], ([v], [v], ([a], [a], [√ʃmn])), [#emph[ha-xatul]#h(0.15em)②]))), grow: 1.55, spread: 0.62, size: 8.2pt, pad: 0.05)
 ])
 
 因此像 (20) 这样的不合语法情况现在必须被排除。
@@ -339,7 +339,7 @@ Borer (1991) 提供更多从形容词派生起始的论证，我在第 4.5.5 节
 #exitem("30", [\* #gloss((([ha-talmidim], [#emph[katv-u]], [etmol], [et], [ha-nosim], [maxar]), ([the-students], [wrote-#smallcaps[3PL]], [yesterday], [#smallcaps[ACC]], [the-topics], [tomorrow])), trans: [（字面义：“学生们昨天写了东西，以便明天得到题目清单”）])])
 
 #exitem("31", [学生们又写下了题目清单。
-#sublist[#subitem("a", [可表示：学生们写下了一份已经存在的清单。])#subitem("b", [可表示：学生们在之前已写过一次之后又写下了清单。])#subitem("c", [不能表示：某人\_ i 已经写下了题目清单，现在学生们让某人\_i/j 再写一次清单。])]])
+#sublist[#subitem("a", [可表示：学生们写下了一份已经存在的清单。])#subitem("b", [可表示：学生们在之前已写过一次之后又写下了清单。])#subitem("c", [不能表示：某人#sub[i]​ 已经写下了题目清单，现在学生们让某人#sub[i/j]​ 再写一次清单。])]])
 
 有标记使役表现相同：单事件解读、无冲突时间状语、同样的“again”解读。
 
@@ -349,7 +349,7 @@ Borer (1991) 提供更多从形容词派生起始的论证，我在第 4.5.5 节
 #exitem("33", [\* #gloss((([ha-more], [#emph[hextiv]], [etmol], [et], [ha-nosim], [(la-talmidim)], [maxar]), ([the-teacher], [dictated], [yesteday], [#smallcaps[ACC]], [the-topics], [to.the-students], [tomorrow])), trans: [（字面义：“老师昨天念出清单，好让学生们明天写下来”）])])
 
 #exitem("34", [老师（向学生们）又口述了题目清单。
-#sublist[#subitem("a", [可表示：老师口述/写了一份（别人）已经口述/写过的清单。])#subitem("b", [可表示：老师在之前已口述/写过一次后又口述/写了清单。])#subitem("c", [不能表示：某人\_i 已经口述/写过清单，现在老师让某人\_i/j 再写/口述一次。])]])
+#sublist[#subitem("a", [可表示：老师口述/写了一份（别人）已经口述/写过的清单。])#subitem("b", [可表示：老师在之前已口述/写过一次后又口述/写了清单。])#subitem("c", [不能表示：某人#sub[i]​ 已经口述/写过清单，现在老师让某人#sub[i/j]​ 再写/口述一次。])]])
 
 因此这些结构几乎相同，唯一差别是 Voice 上的特征（除了外部论元的身份）。
 
@@ -423,7 +423,7 @@ Borer (1991) 提供更多从形容词派生起始的论证，我在第 4.5.5 节
 
 对 (37b)，我需要假设用不同 Voice 中心语派生的结构会有不同意义，也许通过某种经济原则。于是各种外部论元可以与不同使因事件相配：
 
-#exitem("41", [#treebox[#stree(([VoiceP], [DP\_1], ([#h(0.6em) ], [Voice], ([vP], [v], [DP])))) #stree(([VoiceP], [DP\_2], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]], ([vP], [v], [DP]))))]])
+#exitem("41", [#treebox[#stree(([VoiceP], [DP#sub[1]​], ([#h(0.6em) ], [Voice], ([vP], [v], [DP])))) #stree(([VoiceP], [DP#sub[2]​], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]], ([vP], [v], [DP]))))]])
 
 如果 Voice+D 是有标记的中心语，只有在一种语言已有未指定 Voice 后才出现在该语言清单中（另见第 6 章），这个结果就说得通。换言之，两个中心语处于蕴含关系，我们不期待发现一种有 Voice+D（和 Voice−D）却没有 Voice 的语言。
 
@@ -493,7 +493,7 @@ Voice+D 的主要特征被假定为保证外部论元的可用性；换言之，
 
 #exitem("47", [#treebox[#stree(([VoiceP], [Voice], ([vP], [v], ([PredP], [DP], ([#h(0.6em) ], [Pred#text(size: 0.72em, baseline: -0.25em)[+D]], [#emph[aP]#linebreak() red])))))]])
 
-如果假设这一分析，我们就可以把 Pred+D 换成广义的 i\*\_\[+D\]，其拼出应与 Voice+D 相同；同样见第 7.2 节。
+如果假设这一分析，我们就可以把 Pred+D 换成广义的 i\*#sub[\[+D\]]，其拼出应与 Voice+D 相同；同样见第 7.2 节。
 
 有强烈理由采纳或拒绝这一提议吗？一方面，我们现在解释了为什么嵌入的 n 和嵌入的 a 都使 #emph[heXYiZ] 具有非主动语义；(11) 和 (18) 的表述使这看起来像偶然。Pred 分析还意味着 Voice+D 不再需要同时看见 v 和 (15) 中嵌入的 a/n，这在局部性约束方面是个成问题的状况。
 

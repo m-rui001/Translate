@@ -514,7 +514,7 @@ STIRAP 的深层根基可以追溯到 50 多年前。我的学位论文（Diplom
 
 文献中确实出现过若干提案，讨论把 STIRAP 应用于多原子分子的前景。然而，它们几乎全都基于模型系统，而这些模型未能充分包含相关性质，例如以现实方式建模的（有害的）高能级密度。在涉及 HCN 分子的一项广泛模拟研究 [61] 中，仔细分析了把这些性质纳入之后的后果。据我所知，SO₂ 至今仍是实验中成功应用过 STIRAP 的最大、或者说最复杂的分子 [62]。
 
-如第 3 节所述，STIRAP 概念是带着涉及振激发分子的反应动力学实验这一目标发展起来的。凯撒斯劳滕已完成过一项此类早期实验（Na₂($v''$) + Cl → NaCl + $"Na"^(ast)$ [63]）。在最近对超冷温度下双分子反应的观测中，使用 STIRAP 也至关重要 [64]。然而，最初的动机针对的是与大气化学相关的反应。这样的应用仍在等待实现。由于近来用于 $lambda < 200$ nm 波段的相干辐射源取得进展，这一局面可能很快改变。关于 H₂、N₂、O₂ 和 OH 分子的相关要求，在文献 [5] 的附录中有所讨论。
+如第 3 节所述，STIRAP 概念是带着涉及振激发分子的反应动力学实验这一目标发展起来的。凯撒斯劳滕已完成过一项此类早期实验（Na₂($v''$) + Cl → NaCl + $chem("Na")^(ast)$ [63]）。在最近对超冷温度下双分子反应的观测中，使用 STIRAP 也至关重要 [64]。然而，最初的动机针对的是与大气化学相关的反应。这样的应用仍在等待实现。由于近来用于 $lambda < 200$ nm 波段的相干辐射源取得进展，这一局面可能很快改变。关于 H₂、N₂、O₂ 和 OH 分子的相关要求，在文献 [5] 的附录中有所讨论。
 
 == 参考文献
 
@@ -581,6 +581,6 @@ STIRAP 的深层根基可以追溯到 50 多年前。我的学位论文（Diplom
 #ref(60, [L.S. Goldner, C. Gerz, R.J. Spreeuw, S.L. Rolston, C.I. Westbrook, W.D. Phillips, P. Marte, P. Zoller, Momentum transfer in laser-cooled cesium by adiabatic passage in a light field. Phys. Rev. Lett. 72, 997–1000 (1994)])
 #ref(61, [W. Jakubetz, Limitations of STIRAP-like population transfer in extended systems: The three-level system embedded in a web of background states. J. Chem. Phys. 137, 224312 (1–16) (2012)])
 #ref(62, [T. Halfmann, K. Bergmann, Coherent population transfer and dark resonances in SO2. J. Chem. Phys. 104, 7068–7072 (1996)])
-#ref(63, [P. Dittmann, F.P. Pesl, J. Martin, G. Coulston, G.Z. He, K. Bergmann, The effect of vibrational excitation (3 ≤ v” ≤ 19) on the chemiluminescent channel of the reaction Na2(v”) + Cl → NaCl + $"Na"^(ast)$(3p). J. Chem. Phys. 97, 9472–9475 (1992)])
+#ref(63, [P. Dittmann, F.P. Pesl, J. Martin, G. Coulston, G.Z. He, K. Bergmann, The effect of vibrational excitation (3 ≤ v” ≤ 19) on the chemiluminescent channel of the reaction Na2(v”) + Cl → NaCl + $chem("Na")^(ast)$(3p). J. Chem. Phys. 97, 9472–9475 (1992)])
 #ref(64, [M.G. Hu, Y. Liu, D.D. Grimes, Y.-W. Lin, A.H. George, R. Vexlau, N. Bouloufa-Maafa, O. Dulieu, T. Rosenband, K.-K. Ni, Direct observation of bimolecular reactions of ultracold KRb molecules. Science 366, 1111–1115 (2019)])
 ]

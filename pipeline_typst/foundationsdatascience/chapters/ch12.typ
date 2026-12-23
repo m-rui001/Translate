@@ -335,16 +335,13 @@ $sum_(i =1)^n a_i^rho .$ 引理12.1 对于任意非负实数$a_1 , a_2 , . . . ,
 二项式系数的斯特林近似
 
 #eqrows((
-  $ (n) ()^k $,
-  $ <= frac(e n, k) $,
-  $ k $
+  $ binom(n, k) <= (frac(e n, k))^k . $
 ))
 
 对 $k$! 使用斯特林近似，
 
 #eqrows((
-  $ binom(n, k) = frac(n!, (n - k)! k!) <= frac(n^k, k!) tilde.op = (frac(e n, k))^k . $,
-  $ k $
+  $ binom(n, k) = frac(n!, (n - k)! k!) <= frac(n^k, k!) tilde.op = (frac(e n, k))^k . $
 ))
 
 伽马函数
@@ -1655,7 +1652,7 @@ $x^5$ 的系数是 3，因此我们可以用三种方式选取五个对象：ABB
 
 因此，$f(x) = frac(x, 1 - x - x^2)$ 是斐波那契数列的生成函数。
 
-注意，生成函数是形式运算，不一定能在某个收敛区域之外收敛 $infinity$。考虑 $infinity f_i x^i,$ 斐波那契数列的生成函数 $f(x)$ = $sum_(i=0) f_i x^i$ = $frac(x, 1 - x - x^2)$。利用 $i sum =0$
+注意，生成函数是形式运算，不一定能在某个收敛区域之外收敛。考虑斐波那契数列的生成函数 $f(x) = sum_(i=0)^infinity f_i x^i = frac(x, 1 - x - x^2)$。利用该级数，
 
 #eqn($ f(1) = f_0 + f_1 + f_2 + dots.c = infinity $)
 
@@ -1663,16 +1660,13 @@ $x^5$ 的系数是 3，因此我们可以用三种方式选取五个对象：ABB
 
 #eqn($ f(1) = frac(1, 1 - 1 - 1) = -1 . $)
 
-渐近行为
+#heading(level: 3)[渐近行为]
 
-为确定 $sqrt(5) - sqrt(5)$ 斐波那契数列的渐近行为 $x$，写出
+为确定斐波那契数列的渐近行为，写出
 
-#eqrows((
-  $ f(x) = = frac(5, 1 - phi_1 x) + frac(5, 1 - phi_2 x) $,
-  $ 1 - x - x^2 $
-))
+#eqn($ f(x) = frac(x, 1 - x - x^2) = frac(sqrt(5)/5, 1 - phi_1 x) + frac(-sqrt(5)/5, 1 - phi_2 x) $)
 
-其中 $1 - x - phi x^1_2 = = 0.^(frac(1 + sqrt(5), 2))$ 和 $phi_2$ = $frac(1 - sqrt(5), 2)$ 是二次方程
+其中 $phi_1 = frac(1 + sqrt(5), 2)$ 和 $phi_2 = frac(1 - sqrt(5), 2)$ 是二次方程 $1 - x - x^2 = 0$ 的两个根的倒数。
 
 于是
 
@@ -1682,33 +1676,32 @@ $x^5$ 的系数是 3，因此我们可以用三种方式选取五个对象：ABB
 
 #eqn($ f_n = frac(sqrt(5), 5) (phi_1^n - phi_2^n) . $)
 
-由于 $phi_2 <$ 1 且 $phi_1 >$ 1，对于较大的 $n, f_n tilde.op_(sqrt(frac(5, 5))) = phi_1^n.$ 事实上，$sqrt(5)$ 因为 $floor.r . f_n$ 因此=$f_(sqrt(frac(5, 5)) n) (phi^n = 1 floor.l - (frac(phi_2, sqrt(frac(5, 5))))^n phi)_n_1 floor.r$ 是……对整数而言且 $phi_2 <$ 1，必然有 $f_n$ =$floor.l f_n + 2 phi_2^n$ 对所有 $n.$ 序列的均值与标准差
+由于 $phi_2 < 1$ 且 $phi_1 > 1$，对于较大的 $n$，$f_n tilde.op frac(sqrt(5), 5) phi_1^n$。事实上，由于 $f_n = frac(sqrt(5), 5) (phi_1^n - phi_2^n)$ 是整数且 $|phi_2| < 1$，$f_n$ 就是最接近 $frac(sqrt(5), 5) phi_1^n$ 的整数。
 
-生成函数可用于计算序列的均值和标准差。设 $z$ 为取整数值的随机变量 $infinity$，其中 $p_i$ 是概率 $infinity$，即 $z$ 等于 $i .$。$z$ 的期望值由 $m$ =$sum_(i=0)^infinity i p_i .$ 给出。设 $p(x)$ =$sum_(i=0)^infinity p_i x^i$ 为序列 $p_1, p_2, dots.c$ 的生成函数。$$ 的生成 $$ 函数，即序列 $p_1, 2 p_2, 3 p_3, dots.c$ 的生成函数是
+#heading(level: 3)[序列的均值与标准差]
+
+生成函数可用于计算序列的均值和标准差。设 $z$ 为取整数值的随机变量，其中 $p_i$ 是 $z$ 等于 $i$ 的概率。$z$ 的期望值由 $m = sum_(i=0)^infinity i p_i$ 给出。设 $p(x) = sum_(i=0)^infinity p_i x^i$ 为序列 $p_1, p_2, dots.c$ 的生成函数。序列 $p_1, 2 p_2, 3 p_3, dots.c$ 的生成函数是
 
 #eqn($ x frac(d, d x) p(x) = sum_(i=0)^infinity i p_i x^i . $)
 
-因此，随机变量 $z$ 的期望值为 $m = x p'(x)|_(x=1) = p'(1) .$。若 $p$ 不是概率函数，则其平均值将为 $frac(p'(1), p(1))$，因为需要将 $p$ 下的面积归一化为 1。
+因此，随机变量 $z$ 的期望值为 $m = x p'(x)|_(x=1) = p'(1)$。若 $p$ 不是概率函数，则其平均值将为 $frac(p'(1), p(1))$，因为需要将 $p$ 下的面积归一化为 1。
 
 $z$ 的方差为 $E(z^2) - E^2(z)$，可按如下方式求得。
 
 #eqrows((
-  $ x^2 frac(d, d x) p(x)|_(x=1) = sum_(i=0)^infinity i(i - 1) x^i p(x)|_(x=1) $,
-  $ = sum_(i=0)^(infinity) i^2 x^i p(x) - sum_(i=0)^infinity i x^i p(x) $,
-  $ = E(z^2)|_(x=1) - E(z)|_(x=1) . $
+  $ x^2 frac(d^2, d x^2) p(x)|_(x=1) = sum_(i=0)^infinity i(i - 1) x^i p_i|_(x=1) $,
+  $ = sum_(i=0)^(infinity) i^2 x^i p_i|_(x=1) - sum_(i=0)^infinity i x^i p_i|_(x=1) $,
+  $ = E(z^2) - E(z) . $
 ))
 
 因此，$sigma^2 = E ( z^2 ) - E^2 ( z ) = E ( z^2 ) - E ( z ) + E ( z ) - E^2 ( z ) = p^(prime prime) (1) + p^prime (1) - ( p^prime (1) )^2 .$
 
 
-#heading(level: 3)[12.8.2　]
+#heading(level: 3)[12.8.2　指数生成函数与矩母函数]
 
-#eqn($ "指数生成函数与矩母函数" $)
+除普通生成函数外，还有多种其他类型的生成函数。其中之一是指数生成函数。给定序列 $a_0, a_1, dots.c$，相关的指数生成函数为 $g(x) = sum_(i=0)^infinity a_i frac(x^i, i!)$。
 
-除普通生成函数外，还有多种其他类型的生成函数。其中之一是指数生成函数。$infinity$ 给定 $frac(x^i, i !) .$ 序列 $a_0 , a_1 , . . .$ ，相关的指数生成函数为 $g ( x ) = sum_(i =0) a_i$
-
-矩生成函数
-
+#heading(level: 4)[矩生成函数]
 随机变量 $x$ 关于点 $b$ 的 $k^"th"$ 阶矩由 $E (( x - b )^k ).$ 给出。通常“矩”一词用于表示关于值0或关于均值的矩。在下文中，我们用“矩”表示关于原点的矩。
 
 随机变量 $x$ 的矩生成函数定义为
@@ -1719,47 +1712,45 @@ $z$ 的方差为 $E(z^2) - E^2(z)$，可按如下方式求得。
 
 #eqn($ Psi(t) = integral_(-infinity)^infinity (1 + "tx" + frac(("tx")^2, 2!) + dots.c) p(x) d x $)
 
-因此，$x$关于原点的$k^"th"$矩等于矩生成函数幂级数展开中$t^k$系数的$k$倍。由此可知，矩生成函数是关于原点的矩序列的指数生成函数。
+因此，$x$ 关于原点的 $k^"th"$ 阶矩等于矩生成函数幂级数展开中 $t^k$ 系数的 $k$ 倍。由此可知，矩生成函数是关于原点的矩序列的指数生成函数。
 
-矩生成函数将概率分布$p ( x )$变换为$t .$的函数Ψ（$t$）。注意Ψ(0) = 1，并且它是$p ( x ).$的面积或积分。矩生成函数与特征函数密切相关，后者通过在上述积分中将$e^"tx"$替换为$e^"itx"$得到，其中$i$ = $sqrt(- 1)$；它还与傅里叶变换相关，傅里叶变换通过将$e^"tx"$替换为$e^(- "itx") .$得到。
+矩生成函数将概率分布 $p(x)$ 变换为 $t$ 的函数 $Psi(t)$。注意 $Psi(0) = 1$，并且它是 $p(x)$ 的面积或积分。矩生成函数与特征函数密切相关，后者通过在上述积分中将 $e^(t x)$ 替换为 $e^(i t x)$ 得到，其中 $i = sqrt(-1)$；它还与傅里叶变换相关，傅里叶变换通过将 $e^(t x)$ 替换为 $e^(-i t x)$ 得到。
 
-Ψ($t$ 与傅里叶变换密切相关，其性质本质上是相同的。特别是，$p ( x )$ 可以通过逆 $infinity$ 变换从 Ψ($t .$ 中唯一地恢复。更具体地说，如果所有矩 $m_i$ 都是有限的，并且和 $sum frac(m, i !)^i t^i$ 在原点附近的一个区域内绝对收敛，那么 $p ( x )$ 就是唯一确定的。$i =0$
+$Psi(t)$ 与傅里叶变换密切相关，其性质本质上是相同的。特别是，$p(x)$ 可以通过逆变换从 $Psi(t)$ 中唯一地恢复。更具体地说，如果所有矩 $m_i$ 都是有限的，并且和 $sum_(i=0)^infinity frac(m_i, i!) t^i$ 在原点附近的一个区域内绝对收敛，那么 $p(x)$ 就是唯一确定的。
 
-均值为零、方差为 1 的高斯概率分布由 $p ( x ) = frac(1, sqrt(2 pi)) e^(- frac(x^2, 2)) .$ 给出。其矩由下式给出
+均值为零、方差为 1 的高斯概率分布由 $p(x) = frac(1, sqrt(2 pi)) e^(-x^2/2)$ 给出。其矩由下式给出
 
-#eqrows((
-  $ u_n = frac(1, sqrt(2 pi)) integral_n^infinity x e^(-frac(x^2, 2)) d x $,
-  $ frac((-1)^frac(n, 2), 2^(n/2) (frac(n, 2))!) n "偶" $,
-  $ = (frac((-1)^frac(n, 2), x)) $,
-  $ n "奇" $
-))
+#eqn($ u_n = frac(1, sqrt(2 pi)) integral_(-infinity)^infinity x^n e^(-x^2/2) d x = cases(
+  frac(n!, 2^(n/2) (n/2)!) quad & n "为偶数",
+  0 quad & n "为奇数"
+) $)
 
-为推导上述结果，使用分部积分得到 $u_n$ =$( n - 1) u_(n - 2)$，并将其与 $u_0$ = 1 和 $u_1$ = 0 结合。步骤如下。令 $u = e^(- frac(x^2, 2))$ 和 $v = x^(n - 1) .$，则 $u^prime = - "xe"^(- frac(x^2, 2))$ 和 $v^prime = ( n - 1) x^(n - 2) .$。现在 $"uv"$ =$integral^prime u v + integral^prime "uv"$，或
+为推导上述结果，使用分部积分得到 $u_n = (n - 1) u_(n - 2)$，并将其与 $u_0 = 1$ 和 $u_1 = 0$ 结合。步骤如下。令 $u = e^(-x^2/2)$ 和 $v = x^(n - 1)$，则 $u' = -x e^(-x^2/2)$ 和 $v' = (n - 1) x^(n - 2)$。现在 $u v = integral u' v + integral u v'$，即
 
-#eqn($ e^(-frac(x^2, 2)) x = integral_(n-1)^n x e^(-frac(x^2, 2)) d x + integral (n-1) x^(n-2) e^(-frac(x^2, 2)) d x. $)
+#eqn($ e^(-x^2/2) x^(n - 1) = - integral x^n e^(-x^2/2) d x + integral (n - 1) x^(n - 2) e^(-x^2/2) d x. $)
 
 由此可得
 
 #eqrows((
-  $ integral_infinity^(n-) x e_(frac(x^2, - 2_x)) = (n-1) integral_infinity^(n-2) x e_(frac(x^2, e^(2_(-))))^(-) - e^(-frac(x^2, 2)) x^(n-1) $,
-  $ integral_(-infinity)^n x e^(frac(d x_x^2, 2)) d x = (n-1) integral_(-infinity)^(n-2) x^(frac(d x_x^2, 2)) d x $
+  $ integral x^n e^(-x^2/2) d x = (n - 1) integral x^(n - 2) e^(-x^2/2) d x - e^(-x^2/2) x^(n - 1) $,
+  $ integral_(-infinity)^infinity x^n e^(-x^2/2) d x = (n - 1) integral_(-infinity)^infinity x^(n - 2) e^(-x^2/2) d x $
 ))
 
-因此，$u_n = ( n - 1) u_(n - 2) .$
+因此，$u_n = (n - 1) u_(n - 2)$。
 
 矩母函数为
 
-#eqn($ g(s) = sum_(n=0)^infinity frac(u_n s^n, n!) = sum_(n "偶")^infinity frac(n!, 2^(frac(n, 2)) frac(n, 2)!) frac(s^n, n!) = sum_(i=0)^infinity frac(s^(2 i), 2^i i!) = sum_(i=0)^infinity frac(1, i!) (frac(s^2, 2))^i = e^(frac(s^2, 2)). $)
+#eqn($ g(s) = sum_(n=0)^infinity frac(u_n s^n, n!) = sum_(n "为偶数") frac(n! s^n, 2^(n/2) (n/2)! n!) = sum_(i=0)^infinity frac(s^(2i), 2^i i!) = sum_(i=0)^infinity frac(1, i!) (s^2/2)^i = e^(s^2/2). $)
 
 对于一般高斯分布，矩母函数为
 
-#eqn($ g(s) = e^(s u+) (frac(sigma^2, 2))^s^2 $)
+#eqn($ g(s) = e^(s u + (sigma^2/2) s^2) $)
 
-因此，给定两个独立的高斯分布，其均值分别为 $u_1$ 和 $u_2$，方差分别为 $sigma_1^2$ 和 $sigma_2^2 ,$，它们的矩母函数之积为
+因此，给定两个独立的高斯分布，其均值分别为 $u_1$ 和 $u_2$，方差分别为 $sigma_1^2$ 和 $sigma_2^2$，它们的矩母函数之积为
 
-#eqn($ e s (u_1^(+ u) 2^()+) ( (1 2)^(sigma^2 + sigma^2))^s^2, $)
+#eqn($ e^(s(u_1 + u_2) + ((sigma_1^2 + sigma_2^2)/2) s^2), $)
 
-均值为 $u_1 + u_2$、方差为 $sigma_1^2 + sigma_2^2 .$ 的高斯分布的矩母函数。因此，两个高斯分布的卷积仍是高斯分布，且两个均为高斯分布的随机变量之和也是高斯随机变量。
+即均值为 $u_1 + u_2$、方差为 $sigma_1^2 + sigma_2^2$ 的高斯分布的矩母函数。因此，两个高斯分布的卷积仍是高斯分布，且两个均为高斯分布的随机变量之和也是高斯随机变量。
 
 
 #heading(level: 2)[12.9　杂项]
@@ -1767,22 +1758,20 @@ $z$ 的方差为 $E(z^2) - E^2(z)$，可按如下方式求得。
 
 #heading(level: 3)[12.9.1　拉格朗日乘子]
 
-#eqn($ "拉格朗日乘子" $)
+拉格朗日乘子用于将约束优化问题转化为无约束优化问题。假设我们希望最大化函数 $f(x)$，受约束条件 $g(x) = c$。沿着约束条件 $g(x) = c$，$f(x)$ 的值可能先增加一段时间，然后开始减少。在 $f(x)$ 停止增加并开始减少的点处，$f(x)$ 的等值线与约束条件 $g(x) = c$ 的曲线相切。换一种说法，$f(x)$ 的梯度与 $g(x)$ 的梯度平行。
 
-拉格朗日乘子用于将约束优化问题转化为无约束优化问题。假设我们希望最大化函数 $f(x)$，受约束条件 $g(x)$ =$c$。沿着约束条件 $g(x)$ =$c$，$f(x)$ 的值可能先增加一段时间，然后开始减少。在 $f(x)$ 停止增加并开始减少的点处，$f(x)$ 的等值线与约束条件 $g(x)$ =$c$ 的曲线相切。换一种说法，$f(x)$ 的梯度与 $g(x)$ 的梯度平行。
+通过引入一个新变量 $lambda$，我们可以用 $nabla_x f = lambda nabla_x g$ 和 $g = c$ 来表达该条件。这两个条件成立当且仅当
 
-通过引入一个新变量 $lambda$，我们可以用 $nabla$ x $f$ =$lambda nabla$ x $g$ 和 $g = c$ 来表达该条件。这两个条件成立当且仅当
+#eqn($ nabla_(x, lambda) [f(x) + lambda (g(x) - c)] = 0 $)
 
-#eqn($ nabla_(x lambda) (f(x) + lambda (g(x) - c)) = 0 $)
+关于 $lambda$ 的偏导数确立了 $g(x) = c$。我们将 $x$ 中的约束优化问题转化为以 $x$ 和 $lambda$ 为变量的无约束问题。
 
-关于$lambda$的偏导数确立了$g(x) = c.$。我们将$x$中的约束优化问题转化为以$x$和$lambda.$为变量的无约束问题
 
+#figimg("12.3", [在椭圆内寻找 $f(x, y)$ 的最小值时，该路径先朝向 $f(x, y)$ 的最小值前进，直到碰到椭圆边界，然后沿椭圆边界行进，直到边界的切线与 $f(x, y)$ 的等高线方向相同。], "/figures/ch12_fig12_3.png", width: 62%)
 
 #heading(level: 3)[12.9.2　有限域]
 
-#eqn($ "有限域" $)
-
-对于素数$p$和整数$n$，存在唯一的含$p^n$个元素的有限域。在第8.6节中，我们使用了域GF(2$n,$，它由次数小于$n$、系数位于域GF(2)上的多项式组成。在GF(2$8$中
+对于素数 $p$ 和整数 $n$，存在唯一的含 $p^n$ 个元素的有限域。在第8.6节中，我们使用了域 $"GF"(2^n)$，它由次数小于 $n$、系数位于域 $"GF"(2)$ 上的多项式组成。在 $"GF"(2^8)$ 中
 
 #eqn($ (x^7 + x^5 + x) + (x^6 + x^5 + x^4) = x^7 + x^6 + x^4 + x $)
 
@@ -1791,17 +1780,39 @@ $z$ 的方差为 $E(z^2) - E^2(z)$，可按如下方式求得。
 #eqrows((
   $ (x^7 + x^5 + x)(x^6 + x^5 + x^4) = x^13 + x^12 + x^11 + x^11 + x^10 + x^9 + x^7 + x^6 + x^5 $,
   $ = x^13 + x^12 + x^10 + x^9 + x^7 + x^6 + x^5 $,
-  $ = x^6 + x^4 + x^3 + x^2 "模" x^8 + x^4 + x^3 + x + 1 $
+  $ = x^6 + x^4 + x^3 + x^2 quad "模" quad x^8 + x^4 + x^3 + x + 1 $
 ))
 
-$x^13 + x^12 + x^10 + x^9 + x^7 + x^6 + x^5$除以$x^8 + x^4 + x^3 + x + 1$的运算如下所示。
+$x^13 + x^12 + x^10 + x^9 + x^7 + x^6 + x^5$ 除以 $x^8 + x^4 + x^3 + x + 1$ 的运算如下所示。
 
-#eqn($ x^13 + x^12 + x^10 + x^9 + x^7 + x^6 + x^5 = frac(- x^5 (x^8 + x^4 + x^3 + x + 1) = x^13 + x^9 + x^8 + x^6 + x^5, - x^4 (x^8 + x^4 + x^3 + x + 1) = x^12 + x^8 + x^7 + x^5 + x^4) + frac(- x^2 (x^8 + x^4 + x^3 + x + 1) = x^10 + x^6 + x^5 + x^3 + x^2, x^6 + x^4 + x^3 + x^2) $)
+#block(width: 100%, breakable: false, above: 0.5em, below: 0.5em)[
+  #set text(size: 7.1pt)
+  #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
+  #align(center)[
+    #table(
+      columns: (auto,) + (1fr,) * 11,
+      align: (left + horizon,) + (center + horizon,) * 11,
+      stroke: none,
+      inset: (x: 1.4pt, y: 3pt),
+      [],
+      $x^13$, $x^12$, $x^10$, $x^9$, $x^8$, $x^7$, $x^6$, $x^5$, $x^4$, $x^3$, $x^2$,
+      [],
+      $x^13$, $x^12$, $x^10$, $x^9$, [], $x^7$, $x^6$, $x^5$, [], [], [],
+      $-x^5(x^8 + x^4 + x^3 + x + 1) =$, $x^13$, [], [], $x^9$, $x^8$, [], $x^6$, $x^5$, [], [], [],
+      table.hline(stroke: 0.5pt),
+      [], [], $x^12$, $x^10$, [], $x^8$, $x^7$, [], [], [], [], [],
+      $-x^4(x^8 + x^4 + x^3 + x + 1) =$, [], $x^12$, [], [], $x^8$, $x^7$, [], $x^5$, $x^4$, [], [],
+      table.hline(stroke: 0.5pt),
+      [], [], [], $x^10$, [], [], [], [], $x^5$, $x^4$, [], [],
+      $-x^2(x^8 + x^4 + x^3 + x + 1) =$, [], [], $x^10$, [], [], [], $x^6$, $x^5$, [], $x^3$, $x^2$,
+      table.hline(stroke: 0.5pt),
+      [], [], [], [], [], [], [], $x^6$, [], $x^4$, $x^3$, $x^2$,
+    )
+  ]
+]
 
 
 #heading(level: 3)[12.9.3　中值定理的应用]
-
-#eqn($ "中值定理的应用" $)
 
 中值定理表明，若 $f(x)$ 在区间 $[a, b]$ 上连续且可微，则存在 $c, a <= c <= b$ 使得 $f^prime(c)$ = $frac(f(b) - f(a), b - a)$。也就是说，在 $a$ 与 $b$ 之间的某一点，$f$ 的导数等于从 $f(a)$ 到 $f(b)$ 的直线的斜率。见图12.4。
 
@@ -1836,8 +1847,6 @@ $x^13 + x^12 + x^10 + x^9 + x^7 + x^6 + x^5$除以$x^8 + x^4 + x^3 + x + 1$的�
 #eqn($ f(x) = f(0) + f^prime(0) x + frac(1, 2) x^2 f prime prime(d). $)
 
 #figimg("12.2", [对于凸函数 $f , f$], "/figures/ch12_fig12_2.png", width: 86%)
-
-#figimg("12.3", [在椭圆内寻找$f ( x, y)$)的最小值时，该路径先朝向$f ( x, y )$的最小值前进，直到碰到椭圆边界，然后沿椭圆边界行进，直到边界的切线与$f ( x, y ).$的等高线方向相同], "/figures/ch12_fig12_3.png", width: 86%)
 
 
 #heading(level: 2)[12.10　习题]

@@ -20,30 +20,25 @@
 
 让我们考虑以下具有参数向量 $zeta in bb(R)^m$ 的时变一阶非仿射严格反馈非线性系统：
 
-#eqn("8.1", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \)\
-dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \)\
-quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v\
-dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + g ""_(n - 1) \( x_(1 tilde.op n) \, zeta \, t \)\
-dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) \, $)
+#eqn("8.1", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \), dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \), quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v, dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + g ""_(n - 1) \( x_(1 tilde.op n) \, zeta \, t \), dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \)) $)
 
-其中 $x_i in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n \,$ 是状态向量，$u in bb(R)^r$ 是控制输入，$f_i \( x_(1 tilde.op i) \, zeta \, t \)$, $i = 1 \, 2 \, dots.h \, n \,$$g ""_i \( x_(1 tilde.op i + 1) \, zeta \, t \)$, $i = 1 \, 2 \, dots.h \, n - 1 \,$ 和 $g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \)$ 是充分光滑的 $r$ 维向量函数。
+其中 $x_i in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n $ 是状态向量，$u in bb(R)^r$ 是控制输入，$f_i \( x_(1 tilde.op i) \, zeta \, t \)$, $i = 1 \, 2 \, dots.h \, n \,$$g ""_i \( x_(1 tilde.op i + 1) \, zeta \, t \)$, $i = 1 \, 2 \, dots.h \, n - 1 $ 和 $g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \)$ 是充分光滑的 $r$ 维向量函数。
 
 若满足以下假设，则上述系统 (8.1) 称为非仿射SFS：
 
-*假设 8.1* 对于任意 $x_i in bb(R)^r \, #h(0em) i = 1 \, 2 \, dots.h \, n$, $zeta in bb(R)^m$, 和 $t gt.eq 0$，成立
+*假设 8.1* 对于任意 $x_i in bb(R)^r \, #h(0em) i = 1 \, 2 \, dots.h \, n$，$zeta in bb(R)^m$ 和 $t gt.eq 0$，成立
 
-#eqn("8.2", $ {det frac(partial, partial x_(i + 1)) g_i \( x_(1 tilde.op i + 1) \, zeta \, t \) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n - 1\
-det frac(partial, partial u) g_n \( x_(1 tilde.op n) \, u \, zeta \, t \) eq.not 0 . $)
+#eqn("8.2", $ cases(det frac(partial, partial x_(i + 1)) g_i \( x_(1 tilde.op i + 1) \, zeta \, t \) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n - 1, det frac(partial, partial u) g_n \( x_(1 tilde.op n) \, u \, zeta \, t \) eq.not 0 .) $)
 
 上述假设的含义在于以下事实：
 
-#li([•], [#set par(first-line-indent: 0pt); 对每个 $i = 1 \, 2 \, dots.h \, n - 1 \,$，$g ""_i \( x_(1 tilde.op i + 1) \, zeta \, t \)$ 关于 $x_(i + 1)$ 的反函数对所有 $x_(1 tilde.op i) in bb(R)^(i r) \,$$zeta in bb(R)^m$ 和 $t gt.eq 0$ 存在；])
+#li([•], [#set par(first-line-indent: 0pt); 对每个 $i = 1 \, 2 \, dots.h \, n - 1 $，$g ""_i \( x_(1 tilde.op i + 1) \, zeta \, t \)$ 关于 $x_(i + 1)$ 的反函数对所有 $x_(1 tilde.op i) in bb(R)^(i r) \,$$zeta in bb(R)^m$ 和 $t gt.eq 0$ 存在；])
 #v(0.2em)
 #li([•], [#set par(first-line-indent: 0pt); $g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \)$ 关于 $u$ 的反函数对所有 $x_(1 tilde.op n) in bb(R)^(n r) \,$$zeta in bb(R)^m$ 和 $t gt.eq 0$ 存在；])
 #v(0.2em)
-#li([•], [#set par(first-line-indent: 0pt); 对于任意 $y_i in bb(R)^r \,$$i = 1 \, 2 \, dots.h \, n - 1 \,$，下列方程 #parbreak #eqn("8.3", $ g ""_i \( x_(1 tilde.op i + 1) \, zeta \, t \) = y_i \, upright(" ") i = 1 \, 2 \, dots.h \, n - 1 \, t gt.eq 0 \, $) #parbreak 关于 $x_(i + 1) in bb(R)^r \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 \,$ 有解，这些解也可以表示为 #parbreak #eqn("8.4", $ x_(i + 1) = g_i^(- 1) \( x_(1 tilde.op i) \, y_i \, zeta \, t \) \, upright(" ") i = 1 \, 2 \, dots.h \, n - 1 \; $)])
+#li([•], [#set par(first-line-indent: 0pt); 对于任意 $y_i in bb(R)^r \,$$i = 1 \, 2 \, dots.h \, n - 1 $，下列方程 #parbreak #eqn("8.3", $ g ""_i \( x_(1 tilde.op i + 1) \, zeta \, t \) = y_i \, upright(" ") i = 1 \, 2 \, dots.h \, n - 1 \, t gt.eq 0 \, $) #parbreak 关于 $x_(i + 1) in bb(R)^r \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 $ 有解，这些解也可以表示为 #parbreak #eqn("8.4", $ x_(i + 1) = g_i^(- 1) \( x_(1 tilde.op i) \, y_i \, zeta \, t \) \, upright(" ") i = 1 \, 2 \, dots.h \, n - 1 \; $)])
 #v(0.2em)
-#li([•], [#set par(first-line-indent: 0pt); 对于任意 $y_n in bb(R)^r \,$，下列方程 #parbreak #eqn("8.5", $ g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) = y_n \, upright("  ") forall t gt.eq 0 \, $) #parbreak 关于 $u in bb(R)^r \,$ 有解，该解也可以表示为 #parbreak #eqn("8.6", $ u = g_n^(- 1) \( x_(1 tilde.op n) \, y_n \, zeta \, t \) . $)])
+#li([•], [#set par(first-line-indent: 0pt); 对于任意 $y_n in bb(R)^r $，下列方程 #parbreak #eqn("8.5", $ g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) = y_n \, upright("  ") forall t gt.eq 0 \, $) #parbreak 关于 $u in bb(R)^r $ 有解，该解也可以表示为 #parbreak #eqn("8.6", $ u = g_n^(- 1) \( x_(1 tilde.op n) \, y_n \, zeta \, t \) . $)])
 #v(0.2em)
 
 在本节中，我们假设反函数可以显式获得。在某些高维情形下，上述假设 8.1 可能难以验证。建议在此类情形下考虑符号计算技术以提供帮助。
@@ -56,10 +51,7 @@ det frac(partial, partial u) g_n \( x_(1 tilde.op n) \, u \, zeta \, t \) eq.not
 
 *定理 8.1* 设假设 8.1 满足，则在如下变换下：
 
-#eqn("8.7", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \)\
-x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op k - 1 \)) \, y_k \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \) \, y_k = z^(\( k \)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta ""^(\( 0 tilde.op k - 1 \)) \, t \) \,\
-quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.7", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, y_1 = dot(z) - f_1 \( z \, zeta \, t \), x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op k - 1 \)) \, y_k \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \) \, y_k = z^(\( k \)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta ""^(\( 0 tilde.op k - 1 \)) \, t \), quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 广义严格反馈非线性系统 (8.1) 可以变换为如下全驱系统：
 
@@ -67,26 +59,17 @@ quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
 
 其中向量函数 $h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta^(\( 0 tilde.op n - 1 \)) \, t \)$ 和 $l_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta ""^(\( 0 tilde.op n - 2 \)) \, t \)$ 由下式递推给出
 
-#eqn("8.9", $ {h_2 \( z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t \) = dot(h)_1 \( z \, zeta \, t \) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial z) dot(z) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial zeta) dot(zeta)\
-quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial t) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial x_2) f_2 \( x_(1 tilde.op 2) \, zeta \, t \)\
-h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta^(\( 0 tilde.op k - 1 \)) \, t \) = dot(h)_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \)\
-quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial z^(\( 0 tilde.op k - 2 \))) dot(z)^(\( 0 tilde.op k - 2 \))\
-quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial zeta^(\( 0 tilde.op k - 3 \))) dot(zeta)^(\( 0 tilde.op k - 3 \)) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial t)\
-quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial x_k) f_k \( x_(1 tilde.op k) \, zeta \, t \) \,\
-quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) med med med med med med med med med k = 3 \, 4 \, dots.h \, n \, $)
+#eqn("8.9", $ cases(h_2 \( z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t \) = dot(h)_1 \( z \, zeta \, t \) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial z) dot(z) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial zeta) dot(zeta), quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial t) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial x_2) f_2 \( x_(1 tilde.op 2) \, zeta \, t \), h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta^(\( 0 tilde.op k - 1 \)) \, t \) = dot(h)_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \), quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial z^(\( 0 tilde.op k - 2 \))) dot(z)^(\( 0 tilde.op k - 2 \)), quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial zeta^(\( 0 tilde.op k - 3 \))) dot(zeta)^(\( 0 tilde.op k - 3 \)) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial t), quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial x_k) f_k \( x_(1 tilde.op k) \, zeta \, t \), quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) med med med med med med med med med k = 3 \, 4 \, dots.h \, n) $)
 
 以及
 
-#eqn("8.10", $ {l ""_2 \( z^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \) = frac(partial l_1 \( z \, x_2 \, zeta \, t \), partial x_2) g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \)\
-l ""_k \( z^(\( 0 tilde.op k - 1 \)) \, x_(k + 1) \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \) = frac(partial l_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial x_k) g ""_k \( x_(1 tilde.op k + 1) \, zeta \, t \) \,\
-quad quad quad quad quad quad quad quad quad quad quad med med med med med med k = 3 \, 4 \, dots.h \, n - 1\
-l ""_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta ""^(\( 0 tilde.op n - 2 \)) \, t \) = frac(partial l_(n - 1) \( z^(\( 0 tilde.op n - 2 \)) \, x_n \, zeta ""^(\( 0 tilde.op n - 3 \)) \, t \), partial x_n) g ""_n \( x_(1 tilde.op n) \, u \, t \) \, #h(0em) $)
+#eqn("8.10", $ cases(l ""_2 \( z^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \) = frac(partial l_1 \( z \, x_2 \, zeta \, t \), partial x_2) g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \), l ""_k \( z^(\( 0 tilde.op k - 1 \)) \, x_(k + 1) \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \) = frac(partial l_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial x_k) g ""_k \( x_(1 tilde.op k + 1) \, zeta \, t \), quad quad quad quad quad quad quad quad quad quad quad med med med med med med k = 3 \, 4 \, dots.h \, n - 1, l ""_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta ""^(\( 0 tilde.op n - 2 \)) \, t \) = frac(partial l_(n - 1) \( z^(\( 0 tilde.op n - 2 \)) \, x_n \, zeta ""^(\( 0 tilde.op n - 3 \)) \, t \), partial x_n) g ""_n \( x_(1 tilde.op n) \, u \, t \)) $)
 
 且初始值为
 
 #eqn("8.11", $ h_1 \( z \, zeta \, t \) = f_1 \( x_1 \, zeta \, t \) \, thin l_1 \( z \, x_2 \, zeta \, t \) = g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \) \, $)
 
-并且在式 (8.9)–(8.10) 中，$x_i \, #h(0em) i = 1 \, 2 \, dots.h \, n \,$ 均由变换 (8.7) 给出或确定。
+并且在式 (8.9)–(8.10) 中，$x_i \, #h(0em) i = 1 \, 2 \, dots.h \, n $ 均由变换 (8.7) 给出或确定。
 
 上述定理的证明请参见附录 B。
 
@@ -94,8 +77,7 @@ l ""_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta ""^(\( 0 tilde.op n - 2 \)) \,
 
 *注 8.2* 一旦获得全驱系统模型 (8.8)，系统的控制器便可简单地设计为 (Duan, 2020a, 2021a)
 
-#eqn("8.12", $ {u = - l ""_n^(- 1) (z^(\( 0 tilde.op n - 1 \)) \, u^(*) \, zeta^(\( 0 tilde.op n - 2 \)) \, t)\
-u^(*) = h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) + A_(0 tilde.op n - 1) z^(\( 0 tilde.op n - 1 \)) - v \, $)
+#eqn("8.12", $ cases(u = - l ""_n^(- 1) (z^(\( 0 tilde.op n - 1 \)) \, u^(*) \, zeta^(\( 0 tilde.op n - 2 \)) \, t), u^(*) = h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) + A_(0 tilde.op n - 1) z^(\( 0 tilde.op n - 1 \)) - v) $)
 
 这给出如下线性时不变闭环系统：
 
@@ -111,27 +93,21 @@ u^(*) = h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) + A_(0 tilde.op n - 1)
 
 === 8.1.3 特殊情况
 
-==== $g ""_i (dot.op)$ 与 $x_(1 tilde.op i) \,$、$i = 1 \, 2 \, dots.h \, n$ 以及 $zeta$ 无关的情形
+==== $g ""_i (dot.op)$ 与 $x_(1 tilde.op i) $、$i = 1 \, 2 \, dots.h \, n$ 以及 $zeta$ 无关的情形
 
 在本小节中，让我们考虑如下特殊情形：
 
-#eqn("8.14", $ {g ""_i \( x_(1 tilde.op i + 1) \, zeta \, t \) = g_i (x_(i + 1) \, t) in bb(R)^r \, i = 1 \, 2 \, dots.h \, n - 1\
-g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) = g_n (u \, t) . $)
+#eqn("8.14", $ cases(g ""_i \( x_(1 tilde.op i + 1) \, zeta \, t \) = g_i (x_(i + 1) \, t) in bb(R)^r \, i = 1 \, 2 \, dots.h \, n - 1, g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) = g_n (u \, t) .) $)
 
 在这种情况下，非仿射严格反馈系统 (8.1) 变为
 
-#eqn("8.15", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + g ""_1 \( x_2 \, t \)\
-dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_3 \, t \)\
-quad #h(0em) quad #h(0em) dots.v\
-dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + g ""_(n - 1) \( x_n \, t \)\
-dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + g ""_n \( u \, t \) . $)
+#eqn("8.15", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + g ""_1 \( x_2 \, t \), dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_3 \, t \), quad #h(0em) quad #h(0em) dots.v, dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + g ""_(n - 1) \( x_n \, t \), dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + g ""_n \( u \, t \) .) $)
 
 *假设 8.1* 变为
 
 *假设 8.2* 对任意 $x_i in bb(R)^r \, #h(0em) i = 1 \, 2 \, dots.h \, n$、$zeta in bb(R)^m$ 和 $t gt.eq 0$，有
 
-#eqn("8.16", $ {det frac(partial, partial x_(i + 1)) g_i \( x_(i + 1) \, t \) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n - 1\
-det frac(partial, partial u) g_n \( u \, t \) eq.not 0 . $)
+#eqn("8.16", $ cases(det frac(partial, partial x_(i + 1)) g_i \( x_(i + 1) \, t \) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n - 1, det frac(partial, partial u) g_n \( u \, t \) eq.not 0 .) $)
 
 由 (8.14)，我们有
 
@@ -151,10 +127,7 @@ frac(partial g_i \( x_(1 tilde.op i + 1) \, zeta \, t \), partial t) & = frac(pa
 
 *推论 8.1* 设假设 8.2 满足，则在以下变换下：
 
-#eqn("8.17", $ {x_1 = z\
-x_2 = g_1^(- 1) (y_1 \, t) \, upright(" ") y_1 = dot(x)_1 - f_1 \( x_1 \, zeta \, t \)\
-x_(k + 1) = l_k^(- 1) (z^(\( 0 tilde.op k - 1 \)) \, y_k \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t) \, upright(" ") y_k = z^((k)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta ""^(\( 0 tilde.op k - 1 \)) \, t \) \,\
-quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.17", $ cases(x_1 = z, x_2 = g_1^(- 1) (y_1 \, t) \, upright(" ") y_1 = dot(x)_1 - f_1 \( x_1 \, zeta \, t \), x_(k + 1) = l_k^(- 1) (z^(\( 0 tilde.op k - 1 \)) \, y_k \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t) \, upright(" ") y_k = z^((k)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta ""^(\( 0 tilde.op k - 1 \)) \, t \), quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 广义严格反馈非线性系统 (8.15) 可以等价变换为以下 FAS 模型：
 
@@ -162,40 +135,25 @@ quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
 
 其中向量函数 $h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta ""^(\( 0 tilde.op n - 1 \)) \, t \)$ 和 $l ""_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta ""^(\( 0 tilde.op n - 2 \)) \, t \)$ 由以下递推给出
 
-#eqn("8.19", $ {h_2 \( z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t \) = dot(h)_1 \( z \, zeta \, t \) + frac(partial l ""_1 \( z \, x_2 \, t \), partial z) dot(z) + frac(partial l ""_1 \( z \, x_2 \, t \), partial t)\
-quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_1 \( z \, x_2 \, t \), partial x_2) f_2 \( x_(1 tilde.op 2) \, zeta \, t \)\
-h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta^(\( 0 tilde.op k - 1 \)) \, t \) = dot(h)_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, zeta^(\( 0 tilde.op k - 2 \)) \, t \)\
-quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial z^(\( 0 tilde.op k - 2 \))) dot(z)^(\( 0 tilde.op k - 2 \))\
-quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial zeta^(\( 0 tilde.op k - 2 \))) dot(zeta)^(\( 0 tilde.op k - 2 \))\
-quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial t)\
-quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial x_k) f_k \( x_(1 tilde.op k) \, zeta \, t \) \,\
-quad quad quad quad quad quad quad med med med med med med med quad quad quad quad k = 3 \, 4 \, dots.h \, n \, $)
+#eqn("8.19", $ cases(h_2 \( z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t \) = dot(h)_1 \( z \, zeta \, t \) + frac(partial l ""_1 \( z \, x_2 \, t \), partial z) dot(z) + frac(partial l ""_1 \( z \, x_2 \, t \), partial t), quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_1 \( z \, x_2 \, t \), partial x_2) f_2 \( x_(1 tilde.op 2) \, zeta \, t \), h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta^(\( 0 tilde.op k - 1 \)) \, t \) = dot(h)_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, zeta^(\( 0 tilde.op k - 2 \)) \, t \), quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial z^(\( 0 tilde.op k - 2 \))) dot(z)^(\( 0 tilde.op k - 2 \)), quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial zeta^(\( 0 tilde.op k - 2 \))) dot(zeta)^(\( 0 tilde.op k - 2 \)), quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial t), quad quad quad quad quad quad quad quad quad quad quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta^(\( 0 tilde.op k - 3 \)) \, t \), partial x_k) f_k \( x_(1 tilde.op k) \, zeta \, t \), quad quad quad quad quad quad quad med med med med med med med quad quad quad quad k = 3 \, 4 \, dots.h \, n) $)
 
 以及
 
-#eqn("8.20", $ {l ""_k (z^(\( 0 tilde.op k - 1 \)) \, x_(k + 1) \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t) = frac(partial g ""_1 \( x_2 \, t \), partial x_2) frac(partial g ""_2 \( x_3 \, t \), partial x_3) dots.h.c frac(partial g ""_(k - 1) \( x_k \, t \), partial x_k) g_k (x_(k + 1) \, t) \,\
-upright("                                     ") k = 2 \, 3 \, dots.h \, n - 1\
-l ""_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta ""^(\( 0 tilde.op n - 2 \)) \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op n - 2 \)) \, x_n \, zeta ""^(\( 0 tilde.op n - 3 \)) \, t \), partial x_n) g ""_n \( u \, t \) \, $)
+#eqn("8.20", $ cases(l ""_k (z^(\( 0 tilde.op k - 1 \)) \, x_(k + 1) \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t) = frac(partial g ""_1 \( x_2 \, t \), partial x_2) frac(partial g ""_2 \( x_3 \, t \), partial x_3) dots.h.c frac(partial g ""_(k - 1) \( x_k \, t \), partial x_k) g_k (x_(k + 1) \, t), upright("                                     ") k = 2 \, 3 \, dots.h \, n - 1, l ""_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta ""^(\( 0 tilde.op n - 2 \)) \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op n - 2 \)) \, x_n \, zeta ""^(\( 0 tilde.op n - 3 \)) \, t \), partial x_n) g ""_n \( u \, t \)) $)
 
 其中
 
 #eq0($ h_1 \( z \, zeta \, t \) = f_1 \( x_1 \, zeta \, t \) \, thin l_1 \( z \, x_2 \, t \) = g ""_1 \( x_2 \, t \) \, $)
 
-并且在 (8.19)–(8.20) 中，状态向量 $x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n \,$ 均由变换 (8.17) 给出或确定。
+并且在 (8.19)–(8.20) 中，状态向量 $x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n $ 均由变换 (8.17) 给出或确定。
 
 *注 8.3* 处理特殊非仿射 SFS (8.15) 的另一种方式是将其转换为仿射 SFS。事实上，应用以下变换
 
-#eqn("8.21", $ {hat(x)_1 = x_1\
-hat(x)_(i + 1) = g ""_i \( x_(i + 1) \, t \) \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1\
-hat(u) = g ""_n \( u \, t \) \, #h(0em) $)
+#eqn("8.21", $ cases(hat(x)_1 = x_1, hat(x)_(i + 1) = g ""_i \( x_(i + 1) \, t \) \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1, hat(u) = g ""_n \( u \, t \)) $)
 
 用于 SFS (8.15) 会立即将其转换为以下 SFS：
 
-#eqn("8.22", $ {dot(hat(x)) ""_1 = f_1 \( hat(x)_1 \, zeta \, t \) + hat(x)_2\
-dot(hat(x)) ""_2 = frac(partial g ""_1 \( x_2 \, t \), partial x_2) f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + frac(partial g ""_1 \( x_2 \, t \), partial t) + G_2 (x_2 \, t) hat(x)_3\
-quad #h(0em) quad #h(0em) dots.v\
-dot(hat(x)) ""_(n - 1) = frac(partial g ""_(n - 2) \( x_(n - 1) \, t \), partial x_(n - 1)) f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + frac(partial g ""_(n - 2) \( x_(n - 1) \, t \), partial t) + G_(n - 1) (x_(n - 1) \, t) hat(x)_n\
-dot(hat(x)) ""_n = frac(partial g ""_(n - 1) \( x_n \, t \), partial x_n) f_n \( x_(1 tilde.op n) \, zeta \, t \) + frac(partial g ""_(n - 1) \( x_n \, t \), partial t) + G_n (x_n \, t) hat(u) \, $)
+#eqn("8.22", $ cases(dot(hat(x)) ""_1 = f_1 \( hat(x)_1 \, zeta \, t \) + hat(x)_2, dot(hat(x)) ""_2 = frac(partial g ""_1 \( x_2 \, t \), partial x_2) f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + frac(partial g ""_1 \( x_2 \, t \), partial t) + G_2 (x_2 \, t) hat(x)_3, quad #h(0em) quad #h(0em) dots.v, dot(hat(x)) ""_(n - 1) = frac(partial g ""_(n - 2) \( x_(n - 1) \, t \), partial x_(n - 1)) f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + frac(partial g ""_(n - 2) \( x_(n - 1) \, t \), partial t) + G_(n - 1) (x_(n - 1) \, t) hat(x)_n, dot(hat(x)) ""_n = frac(partial g ""_(n - 1) \( x_n \, t \), partial x_n) f_n \( x_(1 tilde.op n) \, zeta \, t \) + frac(partial g ""_(n - 1) \( x_n \, t \), partial t) + G_n (x_n \, t) hat(u)) $)
 
 其中
 
@@ -207,11 +165,7 @@ dot(hat(x)) ""_n = frac(partial g ""_(n - 1) \( x_n \, t \), partial x_n) f_n \(
 
 在这种情况下，非仿射 SFS (8.1) 变为以下新型非仿射 SFS：
 
-#eqn("8.23", $ {dot(x)_1 = g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \)\
-dot(x)_2 = g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \)\
-quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v\
-dot(x)_(n - 1) = g ""_(n - 1) \( x_(1 tilde.op n) \, zeta \, t \)\
-dot(x)_n = g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) . $)
+#eqn("8.23", $ cases(dot(x)_1 = g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \), dot(x)_2 = g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \), quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v, dot(x)_(n - 1) = g ""_(n - 1) \( x_(1 tilde.op n) \, zeta \, t \), dot(x)_n = g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) .) $)
 
 上述系统类似于文献中已有的伪纯反馈系统（参见，例如，Zhang et al., 2025a）。
 
@@ -223,10 +177,7 @@ dot(x)_n = g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) . $)
 
 *推论 8.2* 设假设 8.1 满足，则在下述变换下
 
-#eqn("8.24", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, upright(" ") y_1 = dot(z)\
-x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op k - 1 \)) \, y_k \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \) \, upright(" ") y_k = z^(\( k \)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta ""^(\( 0 tilde.op k - 1 \)) \, t \) \,\
-quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.24", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z \, y_1 \, zeta \, t \) \, upright(" ") y_1 = dot(z), x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op k - 1 \)) \, y_k \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \) \, upright(" ") y_k = z^(\( k \)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta ""^(\( 0 tilde.op k - 1 \)) \, t \), quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 广义严格反馈系统 (8.23) 可变换为如下全驱系统：
 
@@ -234,25 +185,17 @@ quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
 
 其中向量函数 $h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta^(\( 0 tilde.op n - 1 \)) \, t \)$ 和 $l_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta^(\( 0 tilde.op n - 2 \)) \, t \)$ 由下式递推给出
 
-#eqn("8.26", $ {h_2 \( z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t \) = dot(h)_1 \( z \, zeta \, t \) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial z) dot(z) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial zeta) dot(zeta)\
-quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial t)\
-h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta^(\( 0 tilde.op k - 1 \)) \, t \) = dot(h)_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \)\
-quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial z^(\( 0 tilde.op k - 2 \))) dot(z)^(\( 0 tilde.op k - 2 \))\
-quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial zeta^(\( 0 tilde.op k - 3 \))) dot(zeta)^(\( 0 tilde.op k - 3 \)) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial t) \,\
-quad quad quad quad quad quad quad med med med med med med med quad quad quad quad quad quad quad quad #h(2em) #h(2em) k = 3 \, 4 \, dots.h \, n \, $)
+#eqn("8.26", $ cases(h_2 \( z^(\( 0 tilde.op 1 \)) \, zeta^(\( 0 tilde.op 1 \)) \, t \) = dot(h)_1 \( z \, zeta \, t \) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial z) dot(z) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial zeta) dot(zeta), quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_1 \( z \, x_2 \, zeta \, t \), partial t), h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta^(\( 0 tilde.op k - 1 \)) \, t \) = dot(h)_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, zeta ""^(\( 0 tilde.op k - 2 \)) \, t \), quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial z^(\( 0 tilde.op k - 2 \))) dot(z)^(\( 0 tilde.op k - 2 \)), quad quad quad quad quad quad quad quad quad quad quad #h(2em) #h(2em) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial zeta^(\( 0 tilde.op k - 3 \))) dot(zeta)^(\( 0 tilde.op k - 3 \)) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial t), quad quad quad quad quad quad quad med med med med med med med quad quad quad quad quad quad quad quad #h(2em) #h(2em) k = 3 \, 4 \, dots.h \, n) $)
 
 以及
 
-#eqn("8.27", $ {l ""_2 \( z^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \) = frac(partial l_1 \( z \, x_2 \, zeta \, t \), partial x_2) g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \)\
-l ""_k \( z^(\( 0 tilde.op k - 1 \)) \, x_(k + 1) \, zeta \, t \) = frac(partial l_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial x_k) g ""_k \( x_(1 tilde.op k + 1) \, zeta \, t \) \,\
-med med med med med med med med med med med med med med med med med med med med med med med med med med k = 3 \, 4 \, dots.h \, n - 1\
-l ""_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta \, t \) = frac(partial l_(n - 1) \( z^(\( 0 tilde.op n - 2 \)) \, x_n \, zeta ""^(\( 0 tilde.op n - 3 \)) \, t \), partial x_n) g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) \, #h(0em) $)
+#eqn("8.27", $ cases(l ""_2 \( z^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \) = frac(partial l_1 \( z \, x_2 \, zeta \, t \), partial x_2) g ""_2 \( x_(1 tilde.op 3) \, zeta \, t \), l ""_k \( z^(\( 0 tilde.op k - 1 \)) \, x_(k + 1) \, zeta \, t \) = frac(partial l_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, x_k \, zeta ""^(\( 0 tilde.op k - 3 \)) \, t \), partial x_k) g ""_k \( x_(1 tilde.op k + 1) \, zeta \, t \), med med med med med med med med med med med med med med med med med med med med med med med med med med k = 3 \, 4 \, dots.h \, n - 1, l ""_n \( z^(\( 0 tilde.op n - 1 \)) \, u \, zeta \, t \) = frac(partial l_(n - 1) \( z^(\( 0 tilde.op n - 2 \)) \, x_n \, zeta ""^(\( 0 tilde.op n - 3 \)) \, t \), partial x_n) g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \)) $)
 
 且初始值为
 
 #eqn("8.28", $ h_1 \( z \, zeta \, t \) = 0 \, thin l_1 \( z \, x_2 \, zeta \, t \) = g ""_1 \( x_(1 tilde.op 2) \, zeta \, t \) \, $)
 
-其中在 (8.26)–(8.27) 中，$x_i \, #h(0em) i = 2 \, 3 \, dots.h \, n \,$ 均由变换 (8.24) 给出或确定。
+其中在 (8.26)–(8.27) 中，$x_i \, #h(0em) i = 2 \, 3 \, dots.h \, n $ 均由变换 (8.24) 给出或确定。
 
 显然，这是 Zhang et al. (2025a) 中结果的略微推广。
 
@@ -272,20 +215,15 @@ Sussmann (1988)。该方法已成为非线性控制理论中应用最广泛的�
 
 考虑如下具有参数向量 $zeta in bb(R)^m$ 的时变二阶非仿射严格反馈系统（SFS）：
 
-#eqn("8.29", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \)\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \)\
-quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v\
-dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, x_n \, zeta \, t \)\
-dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) \, $)
+#eqn("8.29", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \), dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \), quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v, dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, x_n \, zeta \, t \), dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \)) $)
 
-其中 $x_i in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n \,$ 是状态向量，$u in bb(R)^r$ 是控制输入，$f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \)$, $i = 1 \, 2 \, dots.h \, n \,$$g ""_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, x_(i + 1) \, zeta \, t \)$, $i = 1 \, 2 \, dots.h \, n - 1 \,$ 以及 $g ""_n \( med x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \)$ 是充分光滑的 $r$ 维向量函数。
+其中 $x_i in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n $ 是状态向量，$u in bb(R)^r$ 是控制输入，$f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \)$, $i = 1 \, 2 \, dots.h \, n \,$$g ""_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, x_(i + 1) \, zeta \, t \)$, $i = 1 \, 2 \, dots.h \, n - 1 $ 以及 $g ""_n \( med x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \)$ 是充分光滑的 $r$ 维向量函数。
 
 如果满足以下假设，则上述系统 (8.29) 称为非仿射 SFS：
 
 *假设 8.3* 对任意 $x_i in bb(R)^r \, #h(0em) i = 1 \, 2 \, dots.h \, n$，$zeta in bb(R)^m$ 以及 $forall t gt.eq 0$，有
 
-#eqn("8.30", $ {det frac(partial, partial x_(i + 1)) g_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, x_(i + 1) \, zeta \, t \) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n - 1\
-det frac(partial, partial u) g_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) eq.not 0 . $)
+#eqn("8.30", $ cases(det frac(partial, partial x_(i + 1)) g_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, x_(i + 1) \, zeta \, t \) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n - 1, det frac(partial, partial u) g_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) eq.not 0 .) $)
 
 上述假设的含义体现在以下事实中：
 
@@ -293,9 +231,9 @@ det frac(partial, partial u) g_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \
 #v(0.2em)
 #li([•], [#set par(first-line-indent: 0pt); $g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \)$ 关于 $u$ 的反函数对所有 $x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) in bb(R)^(2 n r) \,$$zeta in bb(R)^m$ 以及 $t gt.eq 0$ 存在；])
 #v(0.2em)
-#li([•], [#set par(first-line-indent: 0pt); 对任意 $y_i in bb(R)^r \,$$i = 1 \, 2 \, dots.h \, n - 1 \,$，以下方程 #parbreak #eqn("8.31", $ g ""_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, x_(i + 1) \, zeta \, t \) = y_i \, upright(" ") t gt.eq 0 \, $) #parbreak 关于 $x_(i + 1) in bb(R)^r \,$ 有解，且该解也可表示为 #parbreak #eqn("8.32", $ x_(i + 1) = g_i^(- 1) \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, y_i \, zeta \, t \) \; $)])
+#li([•], [#set par(first-line-indent: 0pt); 对任意 $y_i in bb(R)^r \,$$i = 1 \, 2 \, dots.h \, n - 1 $，以下方程 #parbreak #eqn("8.31", $ g ""_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, x_(i + 1) \, zeta \, t \) = y_i \, upright(" ") t gt.eq 0 \, $) #parbreak 关于 $x_(i + 1) in bb(R)^r $ 有解，且该解也可表示为 #parbreak #eqn("8.32", $ x_(i + 1) = g_i^(- 1) \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, y_i \, zeta \, t \) \; $)])
 #v(0.2em)
-#li([•], [#set par(first-line-indent: 0pt); 对任意 $y_n in bb(R)^r \,$，以下方程 #parbreak #eqn("8.33", $ g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) = y_n \, upright("  ") forall t gt.eq 0 \, $) #parbreak 关于 $u in bb(R)^r \,$ 有解，且该解也可表示为 #parbreak #eqn("8.34", $ u = g_n^(- 1) \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, y_n \, zeta \, t \) . $)])
+#li([•], [#set par(first-line-indent: 0pt); 对任意 $y_n in bb(R)^r $，以下方程 #parbreak #eqn("8.33", $ g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) = y_n \, upright("  ") forall t gt.eq 0 \, $) #parbreak 关于 $u in bb(R)^r $ 有解，且该解也可表示为 #parbreak #eqn("8.34", $ u = g_n^(- 1) \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, y_n \, zeta \, t \) . $)])
 #v(0.2em)
 
 在某些高维情形下，上述假设 8.3 可能难以验证。建议在此类情形下考虑采用符号计算技术予以辅助。
@@ -308,16 +246,11 @@ det frac(partial, partial u) g_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \
 
 *定理 8.2* 设假设 8.3 满足，则在如下变换下
 
-#eqn("8.35", $ {x_1 = z\
-x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, upright(" ") y_1 = dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \)\
-x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) \, upright(" ") y_k = z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \) \,\
-quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.35", $ cases(x_1 = z, x_2 = g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \) \, upright(" ") y_1 = dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \), x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) \, upright(" ") y_k = z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \), quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 以及
 
-#eqn("8.36", $ {dot(x)_1 = dot(z)\
-dot(x)_2 = frac(upright(d) g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \), upright(d) t)\
-dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \), upright(d) t) \, upright(" ") k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.36", $ cases(dot(x)_1 = dot(z), dot(x)_2 = frac(upright(d) g_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, y_1 \, zeta \, t \), upright(d) t), dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \), upright(d) t) \, upright(" ") k = 2 \, 3 \, dots.h \, n - 1) $)
 
 广义非仿射严格反馈非线性系统 (8.29) 可以转换为如下全驱系统：
 
@@ -325,16 +258,18 @@ dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_
 
 其中向量函数 $h_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, zeta^(\( 0 tilde.op 2 n - 2 \)) \, t \)$ 和 $l_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, u \, zeta^(\( 0 tilde.op 2 n - 4 \)) \, t \)$ 由下式递推给出
 
-#eqn("8.38", $ &  & h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \)\
- & = dot(tilde(f))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \) + dot(tilde(g))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) dot(x)_k\
- &  & + tilde(g) ""_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
- &  & l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
+#eqn("8.38", $ & h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \)\
+ & = dot(tilde(f))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \)\
+ & quad + dot(tilde(g))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) dot(x)_k\
+ & quad + tilde(g) ""_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
+ & l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
  & = tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) g ""_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1) \, zeta \, t \) \, $)
 
-#eqn("8.39", $ &  & h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \)\
- & = dot(tilde(f))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \) + dot(tilde(g))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) dot(x)_k\
- &  & + tilde(g) ""_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
- &  & l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
+#eqn("8.39", $ & h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \)\
+ & = dot(tilde(f))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \)\
+ & quad + dot(tilde(g))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) dot(x)_k\
+ & quad + tilde(g) ""_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
+ & l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
  & = tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) g ""_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1) \, zeta \, t \) \, $)
 
 对 $k = 2 \, 3 \, dots.h \, n$，其中 $x_(n + 1) = u$，且
@@ -347,41 +282,38 @@ dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_
 
 以及
 
-#eqn("8.42", $ tilde(f)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \) & = dot(h)_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
- &  & + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial t)\
- &  & + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial z^(\( 0 tilde.op 2 k - 3 \))) dot(z)^(\( 0 tilde.op 2 k - 3 \))\
- &  & + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial zeta^(\( 0 tilde.op 2 k - 6 \))) dot(zeta)^(\( 0 tilde.op 2 k - 6 \)) \,\
-tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) & = frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial x_k) \, $)
+#eqn("8.42", $ tilde(f)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \) \
+ & = dot(h)_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
+ & quad + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial t)\
+ & quad + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial z^(\( 0 tilde.op 2 k - 3 \))) dot(z)^(\( 0 tilde.op 2 k - 3 \))\
+ & quad + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial zeta^(\( 0 tilde.op 2 k - 6 \))) dot(zeta)^(\( 0 tilde.op 2 k - 6 \)) \,\
+tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) \
+ & = frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial x_k) \, $)
 
-#eqn("8.43", $ tilde(f)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \) & = dot(h)_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
- &  & + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial t)\
- &  & + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial z^(\( 0 tilde.op 2 k - 3 \))) dot(z)^(\( 0 tilde.op 2 k - 3 \))\
- &  & + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial zeta^(\( 0 tilde.op 2 k - 6 \))) dot(zeta)^(\( 0 tilde.op 2 k - 6 \)) \,\
-tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) & = frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial x_k) \, $)
+#eqn("8.43", $ tilde(f)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \) \
+ & = dot(h)_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
+ & quad + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial t)\
+ & quad + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial z^(\( 0 tilde.op 2 k - 3 \))) dot(z)^(\( 0 tilde.op 2 k - 3 \))\
+ & quad + frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial zeta^(\( 0 tilde.op 2 k - 6 \))) dot(zeta)^(\( 0 tilde.op 2 k - 6 \)) \,\
+tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) &= frac(partial l_(k - 1) \( z^(\( 0 tilde.op 2 k - 3 \)) \, x_k \, zeta^(\( 0 tilde.op 2 k - 6 \)) \, t \), partial x_k) \, $)
 
 对 $k = 3 \, 4 \, dots.h \, n$，初始值为
 
-#eqn("8.44", $ {h_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \)\
-l_1 \( z^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \) = g_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \) \, $)
+#eqn("8.44", $ cases(h_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \), l_1 \( z^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \) = g_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \)) $)
 
-而在 (8.38)–(8.39) 中，状态 $x_i^(\( 0 tilde.op 1 \)) \, #h(0em) i = 1 \, 2 \, dots.h \, n \,$ 均由变换 (8.35) 和 (8.36) 给出。
+而在 (8.38)–(8.39) 中，状态 $x_i^(\( 0 tilde.op 1 \)) \, #h(0em) i = 1 \, 2 \, dots.h \, n $ 均由变换 (8.35) 和 (8.36) 给出。
 
 关于上述结果的证明，请参见附录 B。
 
 严格反馈系统 (8.29) 显然具有如下伴随形式：
 
-#eqn("8.45", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( med x_1^(\( 0 tilde.op 1 \)) \, dot(x)_2 \, zeta \, t \)\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( med x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, dot(x)_3 \, zeta \, t \)\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, dot(x)_n \, zeta \, t \)\
-dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) . $)
+#eqn("8.45", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( med x_1^(\( 0 tilde.op 1 \)) \, dot(x)_2 \, zeta \, t \), dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( med x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, dot(x)_3 \, zeta \, t \), quad #h(0em) quad #h(0em) quad #h(0em) dots.v, dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, dot(x)_n \, zeta \, t \), dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) .) $)
 
 按照同样的步骤，上述严格反馈系统 (8.45) 也可以转换为全驱系统模型。我们指出，推导过程甚至更为简单，因为对于该伴随形式，每次更新仅需各子系统的一阶微分。此外，该伴随形式 (8.45) 表明，虽然 $dot(x)_(i + 1)$ 可以确定，但位置信号仍然不可获取。因此，对于伴随形式 (8.45)，整个系统仅在位置信号有界时才是稳定的。
 
 *注 8.4* 一旦获得全驱系统模型 (8.37)，系统的控制器便可简单地设计为
 
-#eqn("8.46", $ {u = - l ""_n^(- 1) (A_(0 tilde.op 2 n - 1) z^(\( 0 tilde.op 2 n - 1 \)) + u^(*))\
-u^(*) = h_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, zeta^(\( 0 tilde.op 2 n - 2 \)) \, t \) - v \, $)
+#eqn("8.46", $ cases(u = - l ""_n^(- 1) (A_(0 tilde.op 2 n - 1) z^(\( 0 tilde.op 2 n - 1 \)) + u^(*)), u^(*) = h_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, zeta^(\( 0 tilde.op 2 n - 2 \)) \, t \) - v) $)
 
 从而得到以下 LTI 闭环系统：
 
@@ -399,27 +331,21 @@ u^(*) = h_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, zeta^(\( 0 tilde.op 2 n - 2 \)) \
 
 === 8.2.3 特殊情形
 
-==== $g ""_i (dot.op)$ 不依赖于 $x_(1 tilde.op i) \,$、$i = 1 \, 2 \, dots.h \, n \,$ 以及 $zeta$ 的情形
+==== $g ""_i (dot.op)$ 不依赖于 $x_(1 tilde.op i) $、$i = 1 \, 2 \, dots.h \, n $ 以及 $zeta$ 的情形
 
 在本小节中，让我们考虑如下特殊情形：
 
-#eqn("8.48", $ {g ""_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, x_(i + 1) \, zeta \, t \) = g_i (x_(i + 1) \, t) in bb(R)^r \, upright(" ") i = 1 \, 2 \, dots.h \, n - 1\
-g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) = g_n (u \, t) . $)
+#eqn("8.48", $ cases(g ""_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, x_(i + 1) \, zeta \, t \) = g_i (x_(i + 1) \, t) in bb(R)^r \, upright(" ") i = 1 \, 2 \, dots.h \, n - 1, g ""_n \( x_(1 tilde.op n) \, u \, zeta \, t \) = g_n (u \, t) .) $)
 
 在这种情况下，非仿射 SFS (8.29) 变为
 
-#eqn("8.49", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_2 \, t \)\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_3 \, t \)\
-quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v\
-dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_(n - 1) \( x_n \, t \)\
-dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_n \( u \, t \) \, $)
+#eqn("8.49", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_1 \( x_2 \, t \), dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_2 \( x_3 \, t \), quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v, dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_(n - 1) \( x_n \, t \), dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + g ""_n \( u \, t \)) $)
 
 并且假设 8.3 变为
 
 *假设 8.4* 对于任意 $x_i in bb(R)^r \, #h(0em) i = 1 \, 2 \, dots.h \, n$，以及 $forall t gt.eq 0$，有
 
-#eqn("8.50", $ {det frac(partial, partial x_(i + 1)) g_i \( x_(i + 1) \, t \) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n - 1\
-det frac(partial, partial u) g_n \( u \, t \) eq.not 0 . $)
+#eqn("8.50", $ cases(det frac(partial, partial x_(i + 1)) g_i \( x_(i + 1) \, t \) eq.not 0 \, quad i = 1 \, 2 \, dots.h \, n - 1, det frac(partial, partial u) g_n \( u \, t \) eq.not 0 .) $)
 
 由于 (8.48)，我们有
 
@@ -440,16 +366,11 @@ det frac(partial, partial u) g_n \( u \, t \) eq.not 0 . $)
 
 *推论 8.3* 设条件 (8.48) 和假设 8.4 满足，则在以下变换下
 
-#eqn("8.51", $ {x_1 = z\
-x_2 = g_1^(- 1) (y_1 \, t) \, upright(" ") y_1 = dot.double(z) - f_1 \( med z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
-x_(k + 1) = l_k^(- 1) (z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t) \, upright(" ") y_k = z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \) \, #h(0em)\
-quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.51", $ cases(x_1 = z, x_2 = g_1^(- 1) (y_1 \, t) \, upright(" ") y_1 = dot.double(z) - f_1 \( med z^(\( 0 tilde.op 1 \)) \, zeta \, t \), x_(k + 1) = l_k^(- 1) (z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t) \, upright(" ") y_k = z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \), quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 以及
 
-#eqn("8.52", $ {dot(x)_1 = dot(z)\
-dot(x)_2 = frac(upright(d) g_1^(- 1) \( y_1 \, t \), upright(d) t)\
-dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \), upright(d) t) \, upright(" ") k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.52", $ cases(dot(x)_1 = dot(z), dot(x)_2 = frac(upright(d) g_1^(- 1) \( y_1 \, t \), upright(d) t), dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \), upright(d) t) \, upright(" ") k = 2 \, 3 \, dots.h \, n - 1) $)
 
 广义严格反馈非线性系统 (8.29) 可以等价地变换为以下 FAS 模型：
 
@@ -457,8 +378,7 @@ dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_
 
 其中对于 $k = 2 \, 3 \, dots.h \, n - 1$，
 
-#eqn("8.54", $ {l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) = frac(partial g ""_1 \( x_2 \, t \), partial x_2) frac(partial g ""_2 \( x_3 \, t \), partial x_3) dots.h.c frac(partial g ""_(k - 1) \( x_k \, t \), partial x_k) g_k \( x_(k + 1) \, t \)\
-l ""_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, u \, zeta^(\( 0 tilde.op 2 n - 4 \)) \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op 2 n - 3 \)) \, x_n \, zeta^(\( 0 tilde.op 2 n - 6 \)) \, t \), partial x_n) g ""_n \( u \, t \) \, $)
+#eqn("8.54", $ cases(l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) = frac(partial g ""_1 \( x_2 \, t \), partial x_2) frac(partial g ""_2 \( x_3 \, t \), partial x_3) dots.h.c frac(partial g ""_(k - 1) \( x_k \, t \), partial x_k) g_k \( x_(k + 1) \, t \), l ""_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, u \, zeta^(\( 0 tilde.op 2 n - 4 \)) \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op 2 n - 3 \)) \, x_n \, zeta^(\( 0 tilde.op 2 n - 6 \)) \, t \), partial x_n) g ""_n \( u \, t \)) $)
 
 并且对于 $k = 2 \, 3 \, dots.h \, n$，
 
@@ -483,13 +403,11 @@ tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 
 
 #eqn("8.56", $ h_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) \, #h(0em) l_1 \( z^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \) = g_1 \( x_2 \, t \) \, $)
 
-并且在 (8.54)–(8.55) 中，状态向量 $x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n \,$ 及其导数均由变换 (8.51) 和 (8.52) 给出。
+并且在 (8.54)–(8.55) 中，状态向量 $x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n $ 及其导数均由变换 (8.51) 和 (8.52) 给出。
 
 *注 8.5* 处理特殊 SFS (8.49) 的另一种方式是将其转换为仿射 SFS。事实上，通过应用以下变换
 
-#eqn("8.57", $ {hat(x)_1 = x_1\
-hat(x)_(k + 1) = g ""_k \( x_(k + 1) \, t \) \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1\
-hat(u) = g ""_n \( u \, t \) \, #h(0em) $)
+#eqn("8.57", $ cases(hat(x)_1 = x_1, hat(x)_(k + 1) = g ""_k \( x_(k + 1) \, t \) \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1, hat(u) = g ""_n \( u \, t \)) $)
 
 作用于 SFS (8.49)，可以容易地推导出以下方程：
 
@@ -508,12 +426,7 @@ l_k \( hat(x)_k \, t \) & = frac(partial g_(k - 1) \( x_k \, t \), partial x_k) 
 
 令 $h_1 \( hat(x)_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \)$。那么，在变换 (8.57) 下，系统 (8.49) 可以立即转换为以下 SFS：
 
-#eqn("8.59", $ {dot.double(hat(x))_1 = h_1 \( hat(x)_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + hat(x)_2\
-dot.double(hat(x))_2 = h_2 \( hat(x)_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + l_2 \( hat(x)_2 \, t \) hat(x)_3\
-dot.double(hat(x))_3 = h_3 \( hat(x)_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + l_3 \( hat(x)_3 \, t \) hat(x)_4\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-dot.double(hat(x))_(n - 1) = h_(n - 1) \( hat(x)_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + l ""_(n - 1) \( hat(x)_(n - 1) \, t \) hat(x)_n\
-dot.double(hat(x))_n = h_n \( hat(x)_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + l ""_n \( hat(x)_n \, t \) hat(u) \, $)
+#eqn("8.59", $ cases(dot.double(hat(x))_1 = h_1 \( hat(x)_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + hat(x)_2, dot.double(hat(x))_2 = h_2 \( hat(x)_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + l_2 \( hat(x)_2 \, t \) hat(x)_3, dot.double(hat(x))_3 = h_3 \( hat(x)_(1 tilde.op 3)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + l_3 \( hat(x)_3 \, t \) hat(x)_4, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, dot.double(hat(x))_(n - 1) = h_(n - 1) \( hat(x)_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + l ""_(n - 1) \( hat(x)_(n - 1) \, t \) hat(x)_n, dot.double(hat(x))_n = h_n \( hat(x)_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + l ""_n \( hat(x)_n \, t \) hat(u)) $)
 
 这已在 Duan (2021b) 中处理过。
 
@@ -521,11 +434,7 @@ dot.double(hat(x))_n = h_n \( hat(x)_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta
 
 在这种情况下，SFS (8.29) 变为以下非仿射 SFS：
 
-#eqn("8.60", $ {dot.double(x)_1 = g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \)\
-dot.double(x)_2 = g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \)\
-quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v\
-dot.double(x)_(n - 1) = g ""_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, x_n \, zeta \, t \)\
-dot.double(x)_n = g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) . $)
+#eqn("8.60", $ cases(dot.double(x)_1 = g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \), dot.double(x)_2 = g ""_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, x_3 \, zeta \, t \), quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v, dot.double(x)_(n - 1) = g ""_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, x_n \, zeta \, t \), dot.double(x)_n = g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \, t \) .) $)
 
 上述系统在文献中也称为二阶伪 SFS (Zhang et al., 2025a)。
 
@@ -537,16 +446,11 @@ dot.double(x)_n = g ""_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, u \, zeta \
 
 *推论 8.4* 设假设 8.4 和条件 $f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \) = 0 \, #h(0em) i = 1 \, 2 \, dots.h \, n$，满足，则在以下变换下：
 
-#eqn("8.61", $ {x_1 = z\
-x_2 = g_1^(- 1) (y_1 \, t) \, #h(0em) y_1 = dot.double(z) \,\
-x_(k + 1) = l_k^(- 1) (z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t) \, #h(0em) y_k = z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \) \, #h(0em)\
-quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.61", $ cases(x_1 = z, x_2 = g_1^(- 1) (y_1 \, t) \, #h(0em) y_1 = dot.double(z), x_(k + 1) = l_k^(- 1) (z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t) \, #h(0em) y_k = z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \), quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 并且
 
-#eqn("8.62", $ {dot(x)_1 = dot(z)\
-dot(x)_2 = frac(upright(d) g_1^(- 1) \( y_1 \, t \), upright(d) t)\
-dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \), upright(d) t) \, k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.62", $ cases(dot(x)_1 = dot(z), dot(x)_2 = frac(upright(d) g_1^(- 1) \( y_1 \, t \), upright(d) t), dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_k \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \), upright(d) t) \, k = 2 \, 3 \, dots.h \, n - 1) $)
 
 广义严格反馈非线性系统 (8.29) 可以等价转化为以下全驱系统模型：
 
@@ -554,16 +458,18 @@ dot(x)_(k + 1) = frac(upright(d) l_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, y_
 
 其中向量函数 $h_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, zeta^(\( 0 tilde.op 2 n - 2 \)) \, t \)$ 和 $l_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, u \, zeta^(\( 0 tilde.op 2 n - 4 \)) \, t \)$ 由下式递归给出：
 
-#eqn("8.64", $ &  & h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \)\
- & = dot(tilde(f))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \) + dot(tilde(g))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) dot(x)_k\
- &  & + tilde(g) ""_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
- &  & l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
+#eqn("8.64", $ & h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \)\
+ & = dot(tilde(f))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \)\
+ & quad + dot(tilde(g))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) dot(x)_k\
+ & quad + tilde(g) ""_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
+ & l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
  & = tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) g ""_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1) \, zeta \, t \) \, $)
 
-#eqn("8.65", $ &  & h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \)\
- & = dot(tilde(f))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \) + dot(tilde(g))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) dot(x)_k\
- &  & + tilde(g) ""_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
- &  & l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
+#eqn("8.65", $ & h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta^(\( 0 tilde.op 2 k - 2 \)) \, t \)\
+ & = dot(tilde(f))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 3 \)) \, t \)\
+ & quad + dot(tilde(g))_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) dot(x)_k\
+ & quad + tilde(g) ""_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) f_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
+ & l ""_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, x_(k + 1) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \)\
  & = tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 \)) \, t \) g ""_k \( x_(1 tilde.op k)^(\( 0 tilde.op 1 \)) \, x_(k + 1) \, zeta \, t \) \, $)
 
 对于 $k = 2 \, 3 \, dots.h \, n$，且 $x_(n + 1) = u$，以及
@@ -588,7 +494,8 @@ tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 
 
 且初始值为
 
-#eqn("8.68", $ h_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) = 0 \, quad l ""_1 \( z^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \) = g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \) . $)
+#eqn("8.68", $ h_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) = 0 \, quad \
+ l ""_1 \( z^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \) = g ""_1 \( x_1^(\( 0 tilde.op 1 \)) \, x_2 \, zeta \, t \) . $)
 
 显然，这是 Zhang et al. (2025a) 中结果的略微推广。
 
@@ -610,23 +517,17 @@ tilde(g)_(k - 1) \( z^(\( 0 tilde.op 2 k - 2 \)) \, zeta^(\( 0 tilde.op 2 k - 4 
 
 本节考虑如下高阶（混合阶）严格反馈系统：
 
-#eqn("8.69", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \)\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3 \, zeta \, t \)\
-quad #h(0em) quad #h(0em) dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \) + g ""_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, x_n \, zeta \, t \)\
-x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \) \, $)
+#eqn("8.69", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \), x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3 \, zeta \, t \), quad #h(0em) quad #h(0em) dots.v, x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \) + g ""_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, x_n \, zeta \, t \), x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \)) $)
 
-其中 $x_i in bb(R)^r \,$$i = 1 \, 2 \, dots.h \, n \,$ 是状态向量，$u in bb(R)^r$ 是控制输入向量，$zeta in bb(R)^m$ 是参数向量，$m_k \, k = 1 \, 2 \, dots.h \, n \,$ 是一组正整数，在实际应用中通常取值 1 和 2，$f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) \,$$k = 1 \, 2 \, dots.h \, n$，$g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) \,$$k = 1 \, 2 \, dots.h \, n - 1 \,$ 以及 $g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, u \, zeta \, t \)$ 是一组充分光滑的 $r$ 维向量函数。为方便起见，我们将 $zeta$ 设为常参数向量，并进一步引入以下记号：
+其中 $x_i in bb(R)^r \,$$i = 1 \, 2 \, dots.h \, n $ 是状态向量，$u in bb(R)^r$ 是控制输入向量，$zeta in bb(R)^m$ 是参数向量，$m_k \, k = 1 \, 2 \, dots.h \, n $ 是一组正整数，在实际应用中通常取值 1 和 2，$f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) \,$$k = 1 \, 2 \, dots.h \, n$，$g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) \,$$k = 1 \, 2 \, dots.h \, n - 1 $ 以及 $g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, u \, zeta \, t \)$ 是一组充分光滑的 $r$ 维向量函数。为方便起见，我们将 $zeta$ 设为常参数向量，并进一步引入以下记号：
 
-#eqn("8.70", $ {p_k = m_1 + m_2 + dots.h.c + m_k \, #h(0em) k = 1 \, 2 \, dots.h \, n \,\
-p = p_n . $)
+#eqn("8.70", $ cases(p_k = m_1 + m_2 + dots.h.c + m_k \, #h(0em) k = 1 \, 2 \, dots.h \, n, p = p_n .) $)
 
 如果满足以下假设，则上述系统 (8.69) 称为混合阶非仿射严格反馈系统：
 
 *假设 8.5* 对任意 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1$、$zeta in bb(R)^m$ 以及 $forall t gt.eq 0$，有
 
-#eqn("8.71", $ {det frac(partial, partial x_(k + 1)) g_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) eq.not 0 \, quad k = 1 \, 2 \, dots.h \, n - 1\
-det frac(partial, partial u) g_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, u \, zeta \, t \) eq.not 0 . $)
+#eqn("8.71", $ cases(det frac(partial, partial x_(k + 1)) g_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) eq.not 0 \, quad k = 1 \, 2 \, dots.h \, n - 1, det frac(partial, partial u) g_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, u \, zeta \, t \) eq.not 0 .) $)
 
 并且 $g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \)$ 关于 $x_(k + 1)$ 的反函数以及 $g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \)$ 关于 $u$ 的反函数可以显式求解。
 
@@ -636,9 +537,9 @@ det frac(partial, partial u) g_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tild
 #v(0.2em)
 #li([•], [#set par(first-line-indent: 0pt); $g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \)$ 关于 $u$ 的反函数对所有 $x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) in bb(R)^(r p) \,$$zeta in bb(R)^m$ 以及 $t gt.eq 0$ 存在；])
 #v(0.2em)
-#li([•], [#set par(first-line-indent: 0pt); 对任意 $y_k in bb(R)^r \,$$k = 1 \, 2 \, dots.h \, n - 1 \,$，下列方程 #parbreak #eqn("8.72", $ g ""_k \( x_i^(\( 0 tilde.op m_k - 1 \)) upright(|)_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) = y_k \, upright(" ") k = 1 \, 2 \, dots.h \, n - 1 \, upright("  ") forall t gt.eq 0 \, $) #parbreak 关于 $x_(k + 1) in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1 \,$ 有解，且该解也可表示为 #parbreak #eqn("8.73", $ x_(k + 1) = g_k^(- 1) \( x_i^(\( 0 tilde.op m_k - 1 \)) upright(|)_(i = 1 tilde.op k) \, y_k \, zeta \, t \) \, upright(" ") k = 1 \, 2 \, dots.h \, n - 1 \; $)])
+#li([•], [#set par(first-line-indent: 0pt); 对任意 $y_k in bb(R)^r \,$$k = 1 \, 2 \, dots.h \, n - 1 $，下列方程 #parbreak #eqn("8.72", $ g ""_k \( x_i^(\( 0 tilde.op m_k - 1 \)) upright(|)_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) = y_k \, upright(" ") k = 1 \, 2 \, dots.h \, n - 1 \, upright("  ") forall t gt.eq 0 \, $) #parbreak 关于 $x_(k + 1) in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1 $ 有解，且该解也可表示为 #parbreak #eqn("8.73", $ x_(k + 1) = g_k^(- 1) \( x_i^(\( 0 tilde.op m_k - 1 \)) upright(|)_(i = 1 tilde.op k) \, y_k \, zeta \, t \) \, upright(" ") k = 1 \, 2 \, dots.h \, n - 1 \; $)])
 #v(0.2em)
-#li([•], [#set par(first-line-indent: 0pt); 对任意 $y_n in bb(R)^r \,$，下列方程 #parbreak #eqn("8.74", $ g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \) = y_n \, upright("  ") forall t gt.eq 0 \, $) #parbreak 关于 $u in bb(R)^r \,$ 有解，且该解也可表示为 #parbreak #eqn("8.75", $ u = g_n^(- 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, y_n \, zeta \, t \) . $)])
+#li([•], [#set par(first-line-indent: 0pt); 对任意 $y_n in bb(R)^r $，下列方程 #parbreak #eqn("8.74", $ g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \) = y_n \, upright("  ") forall t gt.eq 0 \, $) #parbreak 关于 $u in bb(R)^r $ 有解，且该解也可表示为 #parbreak #eqn("8.75", $ u = g_n^(- 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, y_n \, zeta \, t \) . $)])
 #v(0.2em)
 
 在某些高维情形下，上述假设 8.5 可能难以验证。建议在此类情形下考虑采用符号计算技术予以辅助。
@@ -651,16 +552,11 @@ det frac(partial, partial u) g_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tild
 
 *定理 8.3* 设假设 8.5 成立，则在变换
 
-#eqn("8.76", $ {x_1 = z \,\
-x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \,\
-x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, upright(" ") y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) \, #h(0em)\
-quad quad quad quad quad quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.76", $ cases(x_1 = z, x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \), x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, upright(" ") y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \), quad quad quad quad quad quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 并且
 
-#eqn("8.77", $ {x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1\
-x_(k + 1)^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, quad y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) \,\
-quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1 \, $)
+#eqn("8.77", $ cases(x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1, x_(k + 1)^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, quad y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \), quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1) $)
 
 广义严格反馈系统 (8.69) 可以等价地转化为如下全驱系统：
 
@@ -675,9 +571,7 @@ quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k = 1 \, 2 
 
 并且
 
-#eqn("8.80", $ {l ""_k \( z^(\( 0 tilde.op p_k - 1 \)) \, x_(k + 1) \, zeta \, t \) = frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_k \, zeta \, t \), partial x_k) g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) \,\
-quad quad quad quad quad quad quad quad quad med quad med med med med med med med med med med med med med med med med med med med med upright("  ") k = 2 \, 3 \, dots.h \, n - 1\
-l ""_n \( z^(\( 0 tilde.op p - 1 \)) \, u \, zeta \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_n \, zeta \, t \), partial x_n) g ""_n \( u \, zeta \, t \) \, $)
+#eqn("8.80", $ cases(l ""_k \( z^(\( 0 tilde.op p_k - 1 \)) \, x_(k + 1) \, zeta \, t \) = frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_k \, zeta \, t \), partial x_k) g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \), quad quad quad quad quad quad quad quad quad med quad med med med med med med med med med med med med med med med med med med med med upright("  ") k = 2 \, 3 \, dots.h \, n - 1, l ""_n \( z^(\( 0 tilde.op p - 1 \)) \, u \, zeta \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_n \, zeta \, t \), partial x_n) g ""_n \( u \, zeta \, t \)) $)
 
 其中
 
@@ -688,23 +582,17 @@ k & = 2 \, 3 \, dots.h \, n \, $)
 
 以及初始值
 
-#eqn("8.82", $ {h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \)\
-l ""_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) = g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) \, thin $)
+#eqn("8.82", $ cases(h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \), l ""_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) = g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) \, thin) $)
 
-并且在 (8.79)–(8.82) 中，状态 $x_k^((0 tilde.op m_k - 1)) \, #h(0em) k = 1 \, 2 \, dots.h \, n \,$ 由变换 (8.76) 和 (8.77) 给出。
+并且在 (8.79)–(8.82) 中，状态 $x_k^((0 tilde.op m_k - 1)) \, #h(0em) k = 1 \, 2 \, dots.h \, n $ 由变换 (8.76) 和 (8.77) 给出。
 
 上述结果的证明可在附录 B 中找到。
 
 与二阶严格反馈系统类似，混合阶严格反馈系统 (8.69) 也具有如下广义形式：
 
-#eqn("8.83", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( m_1^compose \)) \, zeta \, t \)\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3^(\( m_2^compose \)) \, zeta \, t \)\
-#h(0em) quad #h(0em) quad #h(0em) dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \)\
-quad quad quad quad + g ""_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, x_n^(\( m_(n - 1)^compose \)) \, zeta \, t \)\
-x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \) \, $)
+#eqn("8.83", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( m_1^compose \)) \, zeta \, t \), x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3^(\( m_2^compose \)) \, zeta \, t \), #h(0em) quad #h(0em) quad #h(0em) dots.v, x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \), quad quad quad quad + g ""_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, x_n^(\( m_(n - 1)^compose \)) \, zeta \, t \), x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \)) $)
 
-其中 $m_i^compose < m_i \,$$i = 1 \, 2$$\, dots.h \,$$n - 1 \,$ 是另一组整数。按照定理 8.3 的证明中所示的相同步骤，上述混合阶严格反馈系统也可以转化为全驱系统模型。
+其中 $m_i^compose < m_i \,$$i = 1 \, 2$$\, dots.h \,$$n - 1 $ 是另一组整数。按照定理 8.3 的证明中所示的相同步骤，上述混合阶严格反馈系统也可以转化为全驱系统模型。
 
 *注 8.6* 所提出的全驱系统方法通常比反步法更有效，原因有以下两点：
 
@@ -717,8 +605,7 @@ x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.
 
 *注 8.8* 一旦得到全驱系统模型 (8.78)，该系统的控制器便可简单地设计为
 
-#eqn("8.84", $ {u = - l_n^(- 1) (z^(\( 0 tilde.op p - 1 \)) \, u^(*) \, zeta \, t)\
-u^(*) = h_n \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) - v \, $)
+#eqn("8.84", $ cases(u = - l_n^(- 1) (z^(\( 0 tilde.op p - 1 \)) \, u^(*) \, zeta \, t), u^(*) = h_n \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) - v) $)
 
 由此得到如下线性时不变闭环系统：
 
@@ -734,27 +621,21 @@ u^(*) = h_n \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) - v \, $)
 
 === 8.3.3 特殊情形
 
-==== $g_k (dot.op)$ 与 $x_(1 tilde.op k) \,$ 无关的情形，$k = 1 \, 2 \, dots.h \, n$
+==== $g_k (dot.op)$ 与 $x_(1 tilde.op k) $ 无关的情形，$k = 1 \, 2 \, dots.h \, n$
 
 在本小节中，我们考虑如下特殊情形：
 
-#eqn("8.86", $ {g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) = g ""_k \( x_(k + 1) \, zeta \, t \) in bb(R)^r \, quad k = 1 \, 2 \, dots.h \, n - 1\
-g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, u \, zeta \, t \) = g ""_n \( u \, zeta \, t \) in bb(R)^r . $)
+#eqn("8.86", $ cases(g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) = g ""_k \( x_(k + 1) \, zeta \, t \) in bb(R)^r \, quad k = 1 \, 2 \, dots.h \, n - 1, g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, u \, zeta \, t \) = g ""_n \( u \, zeta \, t \) in bb(R)^r .) $)
 
 在这种情况下，非仿射 SFS (8.69) 变为
 
-#eqn("8.87", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g ""_1 \( x_2 \, zeta \, t \)\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_3 \, zeta \, t \)\
-#h(0em) quad #h(0em) quad #h(0em) dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \) + g ""_(n - 1) \( x_n \, zeta \, t \)\
-x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + g ""_n \( u \, zeta \, t \) . $)
+#eqn("8.87", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + g ""_1 \( x_2 \, zeta \, t \), x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + g ""_2 \( x_3 \, zeta \, t \), #h(0em) quad #h(0em) quad #h(0em) dots.v, x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \) + g ""_(n - 1) \( x_n \, zeta \, t \), x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + g ""_n \( u \, zeta \, t \) .) $)
 
 *假设 8.5* 变为
 
-*假设 8.6* 对于任意 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n$，$zeta in bb(R)^m \,$ 和 $t gt.eq 0$，有
+*假设 8.6* 对于任意 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n$，$zeta in bb(R)^m $ 和 $t gt.eq 0$，有
 
-#eqn("8.88", $ {det frac(partial, partial x_(k + 1)) g_k \( x_(k + 1) \, zeta \, t \) eq.not 0 \, quad k = 1 \, 2 \, dots.h \, n - 1\
-det frac(partial, partial u) g_n \( u \, zeta \, t \) eq.not 0 . $)
+#eqn("8.88", $ cases(det frac(partial, partial x_(k + 1)) g_k \( x_(k + 1) \, zeta \, t \) eq.not 0 \, quad k = 1 \, 2 \, dots.h \, n - 1, det frac(partial, partial u) g_n \( u \, zeta \, t \) eq.not 0 .) $)
 
 由 (8.86)，我们有
 
@@ -768,23 +649,17 @@ k & = 1 \, 2 \, dots.h \, n - 1 . $)
 
 以及
 
-#eq0($ {frac(partial g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \), partial x_(k + 1)) = frac(partial g_k \( x_(k + 1) \, zeta \, t \), partial x_(k + 1))\
-frac(partial g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \), partial t) = frac(partial g_k \( x_(k + 1) \, zeta \, t \), partial t) \, $)
+#eq0( $ cases(frac(partial g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \), partial x_(k + 1)) = frac(partial g_k \( x_(k + 1) \, zeta \, t \), partial x_(k + 1)), frac(partial g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \), partial t) = frac(partial g_k \( x_(k + 1) \, zeta \, t \), partial t)) $)
 
 在定理 8.3 中立即给出以下推论。
 
 *推论 8.5* 假设 8.6 满足，则在以下变换下
 
-#eqn("8.89", $ {x_1 = z\
-x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, upright(" ") y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \)\
-x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, upright(" ") y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) \,\
-quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.89", $ cases(x_1 = z, x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, upright(" ") y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \), x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, upright(" ") y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \), quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 以及
 
-#eqn("8.90", $ {x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1\
-x_(k + 1)^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, quad y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) \,\
-quad quad quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1 \, $)
+#eqn("8.90", $ cases(x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1, x_(k + 1)^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, quad y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \), quad quad quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1) $)
 
 广义非线性 SFS (8.87) 可等价变换为以下 FAS 模型：
 
@@ -800,9 +675,7 @@ quad quad quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k
 
 以及
 
-#eqn("8.93", $ {l ""_k (z^(\( 0 tilde.op p_k - 1 \)) \, x_k \, zeta \, t) = frac(partial g ""_1 \( x_2 \, zeta \, t \), partial x_2) frac(partial g ""_2 \( x_3 \, zeta \, t \), partial x_3) dots.h.c frac(partial g ""_(k - 1) \( x_k \, zeta \, t \), partial x_k)\
-quad quad quad quad quad med med med med med med med med quad quad quad times g_k (x_(k + 1) \, zeta \, t) \, quad k = 2 \, dots.h \, n - 1\
-l ""_n \( z^(\( 0 tilde.op p_n - 1 \)) \, u \, zeta \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op p_n - 1 \)) \, x_n \, zeta \, t \), partial x_n) g ""_n \( u \, zeta \, t \) \, $)
+#eqn("8.93", $ cases(l ""_k (z^(\( 0 tilde.op p_k - 1 \)) \, x_k \, zeta \, t) = frac(partial g ""_1 \( x_2 \, zeta \, t \), partial x_2) frac(partial g ""_2 \( x_3 \, zeta \, t \), partial x_3) dots.h.c frac(partial g ""_(k - 1) \( x_k \, zeta \, t \), partial x_k), quad quad quad quad quad med med med med med med med med quad quad quad times g_k (x_(k + 1) \, zeta \, t) \, quad k = 2 \, dots.h \, n - 1, l ""_n \( z^(\( 0 tilde.op p_n - 1 \)) \, u \, zeta \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op p_n - 1 \)) \, x_n \, zeta \, t \), partial x_n) g ""_n \( u \, zeta \, t \)) $)
 
 其中
 
@@ -815,21 +688,15 @@ l ""_n \( z^(\( 0 tilde.op p_n - 1 \)) \, u \, zeta \, t \) = frac(partial l ""_
 #eq0($ h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) & = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \,\
 l_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) & = g ""_1 \( x_2 \, zeta \, t \) \, $)
 
-并且在(8.92)–(8.94)中，状态 $x_k^((0 tilde.op m_k - 1)) \, #h(0em) k = 1 \, 2 \, dots.h \, n \,$ 均由变换(8.89)–(8.90)给出。
+并且在(8.92)–(8.94)中，状态 $x_k^((0 tilde.op m_k - 1)) \, #h(0em) k = 1 \, 2 \, dots.h \, n $ 均由变换(8.89)–(8.90)给出。
 
 *注 8.10* 处理特殊SFS (8.87)的另一种方法是将其转换为仿射SFS。事实上，应用变换
 
-#eqn("8.95", $ {hat(x)_1 = x_1\
-hat(x)_(k + 1) = g ""_k \( x_(k + 1) \, zeta \, t \) \, med med k = 1 \, 2 \, dots.h \, n - 1\
-hat(u) = g ""_n \( u \, zeta \, t \) \, #h(0em) $)
+#eqn("8.95", $ cases(hat(x)_1 = x_1, hat(x)_(k + 1) = g ""_k \( x_(k + 1) \, zeta \, t \) \, med med k = 1 \, 2 \, dots.h \, n - 1, hat(u) = g ""_n \( u \, zeta \, t \)) $)
 
 到SFS (8.87)立即将其转换为以下SFS：
 
-#eqn("8.96", $ {hat(x)_1^(\( m_1 \)) = hat(f)_1 \( hat(x)_1^(\( 0 tilde.op p_1 - 1 \)) \, zeta \, t \) + hat(x)_2\
-hat(x)_2^(\( m_2 \)) = hat(f)_2 \( hat(x)_1^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, t \) + G_2 \( hat(x)_2 \, zeta \, t \) hat(x)_3\
-#h(0em) quad #h(0em) quad #h(0em) dots.v\
-hat(x)_(n - 1)^(\( m_(n - 1) \)) = hat(f)_(n - 1) \( hat(x)_1^(\( 0 tilde.op p_(k - 1) - 1 \)) \, zeta \, t \) + G_(n - 1) \( hat(x)_(n - 1) \, zeta \, t \) hat(x)_n\
-hat(x)_n^(\( m_n \)) = hat(f)_n \( hat(x)_1^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) + G_n \( hat(x)_n \, zeta \, t \) hat(u) \, $)
+#eqn("8.96", $ cases(hat(x)_1^(\( m_1 \)) = hat(f)_1 \( hat(x)_1^(\( 0 tilde.op p_1 - 1 \)) \, zeta \, t \) + hat(x)_2, hat(x)_2^(\( m_2 \)) = hat(f)_2 \( hat(x)_1^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, t \) + G_2 \( hat(x)_2 \, zeta \, t \) hat(x)_3, #h(0em) quad #h(0em) quad #h(0em) dots.v, hat(x)_(n - 1)^(\( m_(n - 1) \)) = hat(f)_(n - 1) \( hat(x)_1^(\( 0 tilde.op p_(k - 1) - 1 \)) \, zeta \, t \) + G_(n - 1) \( hat(x)_(n - 1) \, zeta \, t \) hat(x)_n, hat(x)_n^(\( m_n \)) = hat(f)_n \( hat(x)_1^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) + G_n \( hat(x)_n \, zeta \, t \) hat(u)) $)
 
 其中
 
@@ -850,11 +717,7 @@ $f_k \( dot.op \) = 0 \,$$k = 1 \, 2 \, dots.h \, n$ 的情形
 
 在本小节中，让我们考虑如下特殊情形：
 
-#eqn("8.97", $ {x_1^(\( m_1 \)) = g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \)\
-x_2^(\( m_2 \)) = g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3 \, zeta \, t \)\
-#h(0em) quad #h(0em) quad #h(0em) dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = g ""_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, x_n \, zeta \, t \)\
-x_n^(\( m_n \)) = g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \) . $)
+#eqn("8.97", $ cases(x_1^(\( m_1 \)) = g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \), x_2^(\( m_2 \)) = g ""_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, x_3 \, zeta \, t \), #h(0em) quad #h(0em) quad #h(0em) dots.v, x_(n - 1)^(\( m_(n - 1) \)) = g ""_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, x_n \, zeta \, t \), x_n^(\( m_n \)) = g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, u \, zeta \, t \) .) $)
 
 #eq0($ f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) = 0 \, med k = 1 \, 2 \, dots.h \, n \, $)
 
@@ -862,16 +725,11 @@ x_n^(\( m_n \)) = g ""_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 til
 
 *推论 8.6* 设假设 8.5 满足，则在以下变换下：
 
-#eqn("8.98", $ {x_1 = z\
-x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, upright(" ") y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \)\
-x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, upright(" ") y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) \,\
-quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("8.98", $ cases(x_1 = z, x_2 = l_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, y_1 \, zeta \, t \) \, upright(" ") y_1 = z^(\( m_1 \)) - h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \), x_(k + 1) = l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, upright(" ") y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \), quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 以及
 
-#eqn("8.99", $ {x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1\
-x_(k + 1)^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, quad y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) \,\
-quad quad quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1 \, $)
+#eqn("8.99", $ cases(x_1^(\( i \)) = z^(\( i \)) \, quad i = 1 \, 2 \, dots.h \, m_1 - 1, x_(k + 1)^(\( i \)) = frac(upright(d)^i, upright(d) t^i) l_k^(- 1) \( z^(\( 0 tilde.op p_k - 1 \)) \, y_k \, zeta \, t \) \, quad y_k = z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \), quad quad quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k = 1 \, 2 \, dots.h \, n - 1) $)
 
 广义非线性SFS (8.97)可以等价地变换为以下FAS模型：
 
@@ -886,22 +744,21 @@ quad quad quad quad quad quad i = 1 \, 2 \, dots.h \, m_(k + 1) - 1 \, #h(0em) k
 
 以及
 
-#eqn("8.102", $ {l ""_k \( z^(\( 0 tilde.op p_k - 1 \)) \, x_(k + 1) \, zeta \, t \) = frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_k \, zeta \, t \), partial x_k)\
-quad quad quad quad quad quad quad quad med quad med quad times g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) \, med k = 2 \, dots.h \, n - 1\
-l ""_n \( z^(\( 0 tilde.op p - 1 \)) \, u \, zeta \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_n \, zeta \, t \), partial x_n) g ""_n \( u \, zeta \, t \) \, $)
+#eqn("8.102", $ cases(l ""_k \( z^(\( 0 tilde.op p_k - 1 \)) \, x_(k + 1) \, zeta \, t \) = frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_k \, zeta \, t \), partial x_k), quad quad quad quad quad quad quad quad med quad med quad times g ""_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, x_(k + 1) \, zeta \, t \) \, med k = 2 \, dots.h \, n - 1, l ""_n \( z^(\( 0 tilde.op p - 1 \)) \, u \, zeta \, t \) = frac(partial l ""_(n - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_n \, zeta \, t \), partial x_n) g ""_n \( u \, zeta \, t \)) $)
 
 其中
 
-#eqn("8.103", $ F_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) \)) \, zeta \, t \) & = dot(h)_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, zeta \, t \) + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_k \, t \), partial t)\
- &  & + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_k \, t \), partial z^(\( 0 tilde.op p_(k - 1) - 1 \))) z^(\( 1 tilde.op p_(k - 1) \)) \,\
- &  & upright("           ") k = 2 \, 3 \, dots.h \, n \, $)
+#eqn("8.103", $ F_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) \)) \, zeta \, t \) &= dot(h)_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, zeta \, t \) \
+ & quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_k \, t \), partial t)\
+ & quad + frac(partial l ""_(k - 1) \( z^(\( 0 tilde.op p_(k - 1) - 1 \)) \, x_k \, t \), partial z^(\( 0 tilde.op p_(k - 1) - 1 \))) z^(\( 1 tilde.op p_(k - 1) \)) \,\
+ & quad upright("           ") k = 2 \, 3 \, dots.h \, n \, $)
 
 以及初始值
 
 #eq0($ h_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) & = 0 \, #h(0em)\
 l ""_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) & = g ""_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) \, $)
 
-并且在(8.101)–(8.103)中，$x_k^((0 tilde.op m_k - 1)) \, #h(0em) k = 1 \, 2 \, dots.h \, n \,$ 均由变换(8.98)和(8.99)给出。
+并且在(8.101)–(8.103)中，$x_k^((0 tilde.op m_k - 1)) \, #h(0em) k = 1 \, 2 \, dots.h \, n $ 均由变换(8.98)和(8.99)给出。
 
 *注 8.11* 显然，非仿射严格反馈非线性系统(8.97)是 Zhang et al. (2025a) 中处理的混合阶伪纯反馈非线性系统的一种更一般形式。因此，推论 8.6 中的结果是 Zhang et al. (2025a) 中结果的更一般结果。
 
@@ -911,15 +768,11 @@ l ""_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, x_2 \, zeta \, t \) & = g ""_1 \( x_1^
 
 考虑如下非仿射 SFS，该 SFS 先前已在 Zhang and Ge (2008) 中考虑：
 
-#eqn("8.104", $ {dot(x)_1 = x_1 + x_2 + x_2^3 / 5\
-dot(x)_2 = x_3 + x_3^3 / 2\
-dot(x)_3 = x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u + u^3 / 7 . $)
+#eqn("8.104", $ cases(dot(x)_1 = x_1 + x_2 + x_2^3 / 5, dot(x)_2 = x_3 + x_3^3 / 2, dot(x)_3 = x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u + u^3 / 7 .) $)
 
 利用定理 8.1，(8.104) 的第一个方程的变换给出为
 
-#eqn("8.105", $ {z = x_1\
-y_1 = dot(x)_1 - x_1\
-g_1 = x_2 + x_2^3 / 5 . $)
+#eqn("8.105", $ cases(z = x_1, y_1 = dot(x)_1 - x_1, g_1 = x_2 + x_2^3 / 5 .) $)
 
 基于 (8.105) 的第三个方程，可得到 $x_2$：
 
@@ -947,8 +800,7 @@ l_2 (z^((0 tilde.op 1)) \, x_3 \, t) & = (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(
 
 借助 (8.108)，系统 (8.104) 可改写为
 
-#eqn("8.109", $ {dot.double(z) = h_2 (z^((0 tilde.op 1)) \, t) + l_2 (z^((0 tilde.op 1)) \, x_3 \, t)\
-dot(x)_3 = x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u + u^3 / 7 . $)
+#eqn("8.109", $ cases(dot.double(z) = h_2 (z^((0 tilde.op 1)) \, t) + l_2 (z^((0 tilde.op 1)) \, x_3 \, t), dot(x)_3 = x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u + u^3 / 7 .) $)
 
 通过引入函数 $y_2$ 并将其代入 (8.109) 第一个方程中的函数 $l_2$，可得
 
@@ -966,13 +818,16 @@ dot(x)_3 = x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u + u^3 / 7 . $)
 
 然后，对 (8.109) 的第一个子方程求导，得到
 
-#eqn("8.111", $ accent(z, ⃛) & = dot(h)_2 (z^((0 tilde.op 1)) \, t) + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial z^((0 tilde.op 1))) dot(z)^((0 tilde.op 1))\
- &  & + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial x_3) dot(x)_3 + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial t)\
- & = dot(h)_2 (z^((0 tilde.op 1)) \, t) + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial z^((0 tilde.op 1))) dot(z)^((0 tilde.op 1))\
- &  & + (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)^(- 1 / 3))^2) (1 + frac(3 x_3^2, 2)) dot(x)_3\
- & = dot(h)_2 (z^((0 tilde.op 1)) \, t) + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial z^((0 tilde.op 1))) dot(z)^((0 tilde.op 1))\
- &  & + (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)^(- 1 / 3))^2) (1 + frac(3 x_3^2, 2))\
- &  & times (x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u + u^3 / 7) . $)
+#eqn("8.111", $ accent(z, ⃛) &= dot(h)_2 (z^((0 tilde.op 1)) \, t) \
+ & quad + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial z^((0 tilde.op 1))) dot(z)^((0 tilde.op 1))\
+ & quad + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial x_3) dot(x)_3 + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial t)\
+ &= dot(h)_2 (z^((0 tilde.op 1)) \, t) \
+ & quad + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial z^((0 tilde.op 1))) dot(z)^((0 tilde.op 1))\
+ & quad + (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)^(- 1 / 3))^2) (1 + frac(3 x_3^2, 2)) dot(x)_3\
+ &= dot(h)_2 (z^((0 tilde.op 1)) \, t) \
+ & quad + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial z^((0 tilde.op 1))) dot(z)^((0 tilde.op 1))\
+ & quad + (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)^(- 1 / 3))^2) (1 + frac(3 x_3^2, 2))\
+ & quad quad times (x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u + u^3 / 7) . $)
 
 为使以下表述清晰，我们定义
 
@@ -985,9 +840,12 @@ dot(x)_3 = x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u + u^3 / 7 . $)
 
 其中
 
-#eq0($ h_3 (z^((0 tilde.op 2)) \, t) & = dot(h)_2 (z^((0 tilde.op 1)) \, t) + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial z^((0 tilde.op 1))) dot(z)^((0 tilde.op 1))\
- &  & + (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)^(- 1 / 3))^2) (1 + frac(3 x_3^2, 2)) z_x \,\
-l_3 (z^((0 tilde.op 2)) \, u \, t) & = (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)^(- 1 / 3))^2) (1 + 3 / 2 (tilde(y)^(1 / 3) - 2 / 3 tilde(y)^(- 1 / 3))^2) hat(u) \, $)
+#eq0($ h_3 (z^((0 tilde.op 2)) \, t) & = dot(h)_2 (z^((0 tilde.op 1)) \, t) \
+ & quad + frac(partial l_2 (z^((0 tilde.op 1)) \, x_3 \, t), partial z^((0 tilde.op 1))) dot(z)^((0 tilde.op 1))\
+ & quad + (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)^(- 1 / 3))^2) \
+ & quad quad times (1 + frac(3 x_3^2, 2)) z_x \,\
+l_3 (z^((0 tilde.op 2)) \, u \, t) & = (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)^(- 1 / 3))^2) \
+ & quad times (1 + 3 / 2 (tilde(y)^(1 / 3) - 2 / 3 tilde(y)^(- 1 / 3))^2) hat(u) \, $)
 
 带有
 
@@ -1022,9 +880,7 @@ l_3 (z^((0 tilde.op 2)) \, u \, t) & = (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)
 
 考虑如下二阶非仿射严格反馈系统：
 
-#eqn("8.113", $ {dot.double(x)_1 = - 1 / 3 dot(x)_1 - x_1^2 + sinh \( x_2 \)\
-dot.double(x)_2 = dot(x)_2 + x_1 x_2 + \( 1 + x_1^2 \) x_3\
-dot.double(x)_3 = x_1^2 + dot(x)_2 x_3 + u + u^3 \, $)
+#eqn("8.113", $ cases(dot.double(x)_1 = - 1 / 3 dot(x)_1 - x_1^2 + sinh \( x_2 \), dot.double(x)_2 = dot(x)_2 + x_1 x_2 + \( 1 + x_1^2 \) x_3, dot.double(x)_3 = x_1^2 + dot(x)_2 x_3 + u + u^3) $)
 
 其中 $x_i$，$i = 1 \, 2 \, 3$，为系统状态，$u$ 表示系统输入变量。令
 
@@ -1064,9 +920,10 @@ g_3 \( u \) = & u + u^3 \, $)
 
 进一步，应用 $sinh \( x_2 \) = y_1$，并将上述公式 (8.116) 和 (8.117) 代入 (8.114)，得到如下四阶全驱系统：
 
-#eqn("8.118", $ z^(\( 4 \)) & = dot.double(f)_1 \( z^(\( 0 tilde.op 1 \)) \) + frac(y_1 dot(y)_1^2, 1 + y_1^2)\
- &  & + cosh (g_1^(- 1) \( z^(\( 0 tilde.op 2 \)) \, y_1 \)) (dot(y)_1 / sqrt(1 + y_1^2) + z ln (y_1 + sqrt(y_1^2 + 1)) + \( 1 + z^2 \) x_3)\
- & = h_2 \( z^(\( 0 tilde.op 3 \)) \) + l_2 \( z^(\( 0 tilde.op 3 \)) \) x_3 \, $)
+#eqn("8.118", $ z^(\( 4 \)) &= dot.double(f)_1 \( z^(\( 0 tilde.op 1 \)) \) + frac(y_1 dot(y)_1^2, 1 + y_1^2)\
+ & quad + cosh (g_1^(- 1) \( z^(\( 0 tilde.op 2 \)) \, y_1 \)) \
+ & quad quad times (dot(y)_1 / sqrt(1 + y_1^2) + z ln (y_1 + sqrt(y_1^2 + 1)) + \( 1 + z^2 \) x_3)\
+ &= h_2 \( z^(\( 0 tilde.op 3 \)) \) + l_2 \( z^(\( 0 tilde.op 3 \)) \) x_3 \, $)
 
 其中
 
@@ -1076,8 +933,7 @@ l_2 \( z^(\( 0 tilde.op 3 \)) \) & = cosh (g_1^(- 1) \( z^(\( 0 tilde.op 2 \)) \
 
 因此，根据上述变换过程，系统 (8.113) 可以表示为
 
-#eqn("8.119", $ {z^(\( 4 \)) = h_2 \( z^(\( 0 tilde.op 3 \)) \) + l_2 \( z^(\( 0 tilde.op 3 \)) \) x_3\
-dot.double(x)_3 = z^2 + dot(x)_2 x_3 + u + u^3 . $)
+#eqn("8.119", $ cases(z^(\( 4 \)) = h_2 \( z^(\( 0 tilde.op 3 \)) \) + l_2 \( z^(\( 0 tilde.op 3 \)) \) x_3, dot.double(x)_3 = z^2 + dot(x)_2 x_3 + u + u^3 .) $)
 
 接下来，由 (8.119) 中的第一个方程可知，状态 $x_3$ 可通过下式求解：
 
@@ -1144,22 +1000,17 @@ dot.double(x)_3 = z^2 + dot(x)_2 x_3 + u + u^3 . $)
 
 考虑如下混合阶非仿射非线性严格反馈系统：
 
-#eqn("8.128", $ {accent(x, ⃛)_1 = - 1 / 3 dot.double(x)_1 + dot(x)_1 + (1 + zeta x_1^2) x_2\
-dot.double(x)_2 = sin (x_1) + x_2^2 + sinh (x_3) + upright(e)^(- t)\
-dot(x)_3 = x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u \, $)
+#eqn("8.128", $ cases(accent(x, ⃛)_1 = - 1 / 3 dot.double(x)_1 + dot(x)_1 + (1 + zeta x_1^2) x_2, dot.double(x)_2 = sin (x_1) + x_2^2 + sinh (x_3) + upright(e)^(- t), dot(x)_3 = x_1 x_2 x_3 + (1 + 0.1 sin (0.5 x_1 x_2 x_3)) u) $)
 
-其中 $x_i in bb(R) \,$$i = 1 \, 2 \, 3 \,$ 为系统状态，$u in bb(R)$ 为控制输入，$zeta$ 为正参数。
+其中 $x_i in bb(R) \,$$i = 1 \, 2 \, 3 $ 为系统状态，$u in bb(R)$ 为控制输入，$zeta$ 为正参数。
 
 为获得系统 (8.128) 的高阶全驱系统，我们采用如下状态变换：
 
-#eqn("8.129", $ {x_1 = z \,\
-x_2 = frac(y_1, 1 + zeta z^2) \, upright(" ") y_1 = accent(z, ⃛) + 1 / 3 dot.double(z) - dot(z) \,\
-x_3 = ln (y_2 + sqrt(y_2^2 + 1)) \, y_2 = dot.double(x)_2 (z) - sin (z) - x_2^2 (z) - upright(e)^(- t) . $)
+#eqn("8.129", $ cases(x_1 = z, x_2 = frac(y_1, 1 + zeta z^2) \, upright(" ") y_1 = accent(z, ⃛) + 1 / 3 dot.double(z) - dot(z), x_3 = ln (y_2 + sqrt(y_2^2 + 1)) \, y_2 = dot.double(x)_2 (z) - sin (z) - x_2^2 (z) - upright(e)^(- t) .) $)
 
 对 (8.128) 中第一个方程取一阶和二阶导数，可得
 
-#eqn("8.130", $ {x_1^((4)) = - 1 / 3 accent(x, ⃛)_1 + dot.double(x)_1 + 2 zeta x_1 dot(x)_1 x_2 + (1 + zeta x_1^2) dot(x)_2\
-x_1^((5)) = - 1 / 3 x_1^((4)) + accent(x, ⃛)_1 + 2 zeta (dot(x)_1^2 + x_1 dot.double(x)_1) x_2 + 4 zeta x_1 dot(x)_1 dot(x)_2 + (1 + zeta x_1^2) dot.double(x)_2 . $)
+#eqn("8.130", $ cases(x_1^((4)) = - 1 / 3 accent(x, ⃛)_1 + dot.double(x)_1 + 2 zeta x_1 dot(x)_1 x_2 + (1 + zeta x_1^2) dot(x)_2, x_1^((5)) = - 1 / 3 x_1^((4)) + accent(x, ⃛)_1 + 2 zeta (dot(x)_1^2 + x_1 dot.double(x)_1) x_2 + 4 zeta x_1 dot(x)_1 dot(x)_2 + (1 + zeta x_1^2) dot.double(x)_2 .) $)
 
 将 (8.128) 的第二个方程代入结果，并利用 $x_1 = z$，得到
 
@@ -1205,12 +1056,7 @@ L_3 (z^((0 tilde.op 5)) \, zeta) & = (1 + zeta z^2) cosh (x_3) \, $)
 
 其中 $v$ 为某个外部信号，而 $A_(0 tilde.op 5)$ 是使 $Phi \( A_(0 tilde.op 5) \)$ 稳定的任意参数向量，$z^(\( i \)) \,$$i = 0 tilde.op 5$，可由变换 (8.129) 得到为
 
-#eqn("8.138", $ {z = x_1\
-dot(z) = dot(x)_1\
-dot.double(z) = dot.double(x)_1\
-accent(z, ⃛) = - 1 / 3 dot.double(x)_1 + dot(x)_1 + (1 + zeta x_1^2) x_2\
-z^(\( 4 \)) = - 1 / 3 accent(x, ⃛)_1 + dot.double(x)_1 + 2 zeta x_1 dot(x)_1 x_2 + (1 + zeta x_1^2) dot(x)_2\
-z^(\( 5 \)) = H_2 (x_1^((0 tilde.op 4)) \, x_2^((0 tilde.op 1)) \, zeta \, t) + L_2 (x_1 \, zeta) sinh (x_3) \, $)
+#eqn("8.138", $ cases(z = x_1, dot(z) = dot(x)_1, dot.double(z) = dot.double(x)_1, accent(z, ⃛) = - 1 / 3 dot.double(x)_1 + dot(x)_1 + (1 + zeta x_1^2) x_2, z^(\( 4 \)) = - 1 / 3 accent(x, ⃛)_1 + dot.double(x)_1 + 2 zeta x_1 dot(x)_1 x_2 + (1 + zeta x_1^2) dot(x)_2, z^(\( 5 \)) = H_2 (x_1^((0 tilde.op 4)) \, x_2^((0 tilde.op 1)) \, zeta \, t) + L_2 (x_1 \, zeta) sinh (x_3)) $)
 
 其中 $H_2 (x_1^((0 tilde.op 4)) \, x_2^((0 tilde.op 1)) \, zeta \, t)$ 和 $L_2 (x_1 \, zeta)$ 分别由 (8.132) 和 (8.133) 给出。
 
@@ -1228,7 +1074,7 @@ z^(\( 5 \)) = H_2 (x_1^((0 tilde.op 4)) \, x_2^((0 tilde.op 1)) \, zeta \, t) + 
 
 #eq0($ \[ x_1 \( 0 \) #h(0em) #h(0em) dot(x)_1 \( 0 \) #h(0em) #h(0em) dot.double(x)_1 \( 0 \) #h(0em) #h(0em) x_2 \( 0 \) #h(0em) #h(0em) dot(x)_2 \( 0 \) #h(0em) #h(0em) x_3 \( 0 \) \] = \[ 1.0 #h(0em) #h(0em) 0 #h(0em) #h(0em) 0 #h(0em) #h(0em) 0.5 #h(0em) #h(0em) 0 #h(0em) #h(0em) 0.8 \] \, $)
 
-在 (8.136) 中的显式控制律下的状态响应和控制输入如图8.3所示。结果表明，所有系统状态 $x_i \,$$i = 1 \, 2 \, 3 \,$$z^((i)) \,$$i = 0 tilde.op 5 \,$ 以及控制输入 $u$ 均收敛到零，这证明了所提方法的有效性。
+在 (8.136) 中的显式控制律下的状态响应和控制输入如图8.3所示。结果表明，所有系统状态 $x_i \,$$i = 1 \, 2 \, 3 \,$$z^((i)) \,$$i = 0 tilde.op 5 $ 以及控制输入 $u$ 均收敛到零，这证明了所提方法的有效性。
 
 == 8.5 注记与参考文献
 

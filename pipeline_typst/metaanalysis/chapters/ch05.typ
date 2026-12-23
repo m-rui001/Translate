@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(5)
+#counter(math.equation).update(0)
 = 第 5 章　研究间异质性 <heterogeneity>
 
 #fig-block((image("../figures/ch05_ch05-0002_heterogeneity.jpg", width: 100%),), none)
@@ -96,7 +98,7 @@ $Q$ 的一个重要属性是假设它（大约）遵循 $χ^2$ 分布。 $χ^2$ 
 
 这是一个有点冗长的解释，但它可能帮助我们更好地理解如何利用 $Q$ 的统计特性。 Cochran 的 $Q$ 可用于#strong[测试]荟萃分析中的变异是否显着超过我们在无异质性零假设下预期的量。
 
-这种#strong[异质性测试]常用于荟萃分析，如果你回到第 4 章，你会发现#strong[{meta}]也默认为我​​们提供了它。它通常被称为 #strong[Cochran's] $Q$ #strong[测试]，但这实际上是用词不当。 Cochran 本人从未打算以这种方式使用$Q$@hoaglin2016misunderstandings#h(0pt)。
+这种#strong[异质性测试]常用于荟萃分析，如果你回到第 4 章，你会发现#strong[meta]也默认为我​​们提供了它。它通常被称为 #strong[Cochran's] $Q$ #strong[测试]，但这实际上是用词不当。 Cochran 本人从未打算以这种方式使用$Q$@hoaglin2016misunderstandings#h(0pt)。
 
 Cochran 的 $Q$ 是一个非常重要的统计量，主要是因为量化异质性的其他常见方法，例如 Higgins 和 Thompson 的 $I^2$ 统计量和 $H^2$ 都是基于它的。我们将在下一节中讨论这些措施。 Cochran 的 $Q$ 也被一些异质性方差估计器用来计算 $τ^2$，最著名的是 DerSimonian-Laird 估计器#footnote[DerSimonian-Laird 方法使用 $hat(τ)^2 = frac(Q-(K-1), sum_(k=1)^(K)w_k-frac(sum_(k=1)^K w^2_k, sum_(k=1)^K w_k))$ 估计异质性方差，当 $Q<(K-1)$ 时使用 $hat(τ)^2 := 0$；另请参见第 4.1.2 节和Estimators of the Between-Study Heterogeneity。]。
 
@@ -121,7 +123,7 @@ $I^2$的公式如下：
 
 $ I^2 = frac(Q-(K-1), Q) $ <eq-het3>
 
-其中 $K$ 是研究总数。 $I^2$的值不能低于0%，所以如果$Q$恰好小于$K-1$，我们只需使用$0$代替负值#footnote[请注意，虽然$I^2$通常使用上面的公式计算，但#strong[并非所有软件]都遵循这个定义。例如，在 #strong[{metafor}] 中，其值是使用估计的研究间异质性 $τ^2$ 得出的（参见#link("https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate")[此处]），因此： $I^2 = frac(hat(τ)^2, hat(τ)^2 + tilde(v));$ 其中： $tilde(v) = frac((K-1) sum w_k, (sum w_k)^2 - sum w_k^2)$ 是根据所有研究 $k$ 的权重 $w_k$ 计算得出的“平均”或“典型”抽样方差我们的样本（参见第 4.1.1 节）。与之前所示的公式相比，这种计算$I^2$的方法可以更容易地看出#strong[$I^2$是异质性的\_相对\_度量]。它取决于“典型”研究内方差 $tilde(v)$，它可以因荟萃分析而异。我们在第 5.2 节中详细阐述了这一点。另请注意，这些不同的公式有时可以解释为什么元分析工具可以返回$I^2$的#strong[不同值]，即使汇集了相同的数据。]。
+其中 $K$ 是研究总数。 $I^2$的值不能低于0%，所以如果$Q$恰好小于$K-1$，我们只需使用$0$代替负值#footnote[请注意，虽然$I^2$通常使用上面的公式计算，但#strong[并非所有软件]都遵循这个定义。例如，在 #strong[metafor] 中，其值是使用估计的研究间异质性 $τ^2$ 得出的（参见#link("https://www.metafor-project.org/doku.php/tips:i2_multilevel_multivariate")[此处]），因此： $I^2 = frac(hat(τ)^2, hat(τ)^2 + tilde(v));$ 其中： $tilde(v) = frac((K-1) sum w_k, (sum w_k)^2 - sum w_k^2)$ 是根据所有研究 $k$ 的权重 $w_k$ 计算得出的“平均”或“典型”抽样方差我们的样本（参见第 4.1.1 节）。与之前所示的公式相比，这种计算$I^2$的方法可以更容易地看出#strong[$I^2$是异质性的_相对_度量]。它取决于“典型”研究内方差 $tilde(v)$，它可以因荟萃分析而异。我们在第 5.2 节中详细阐述了这一点。另请注意，这些不同的公式有时可以解释为什么元分析工具可以返回$I^2$的#strong[不同值]，即使汇集了相同的数据。]。
 
 我们可以用之前的$Q$模拟值来说明$I^2$是如何计算的。首先，让我们随机选取 `Q_fixed` 中的第十个模拟值，我们假设没有异质性。然后，我们使用上面的公式来计算$I^2$。
 
@@ -135,7 +137,7 @@ $ I^2 = frac(Q-(K-1), Q) $ <eq-het3>
 
 我们看到该模拟的 $I^2$ 值约为 50%，这意味着大约一半的变异是由于研究间异质性造成的。这也符合我们的预期，因为此示例中的变化同样基于模拟抽样误差和研究间异质性。
 
-在荟萃分析中，通常使用 $I^2$ 统计量来报告研究间异质性，并且 $I^2$ 默认包含在我们从 #strong[{meta}] 获得的输出中。该统计数据的流行可能与我们如何解释它有一个“经验法则”有关@higgins2002quantifying#h(0pt)：
+在荟萃分析中，通常使用 $I^2$ 统计量来报告研究间异质性，并且 $I^2$ 默认包含在我们从 #strong[meta] 获得的输出中。该统计数据的流行可能与我们如何解释它有一个“经验法则”有关@higgins2002quantifying#h(0pt)：
 
 - $I^2$ = 25％：低异质性
 - $I^2$ = 50%：中等异质性
@@ -150,7 +152,7 @@ $ H^2 = frac(Q, K-1) $ <eq-het4>
 
 $H^2$的计算比$I^2$的计算要优雅一点，因为当$Q$小于$K-1$时，我们不必人为地修正它的值。当研究间不存在异质性时，$H^2$等于1（或更小）。大于 1 的值表明存在研究间异质性。
 
-与 $I^2$ 相比，在已发表的荟萃分析中发现此统计数据的情况要少得多。但是，默认情况下，$H^2$ 也包含在 #strong[{meta}] 元分析函数的输出中。
+与 $I^2$ 相比，在已发表的荟萃分析中发现此统计数据的情况要少得多。但是，默认情况下，$H^2$ 也包含在 #strong[meta] 元分析函数的输出中。
 
 
 === 5.1.4　异质性方差 $τ^2$ 和标准差 $τ$ <tau>
@@ -174,7 +176,7 @@ $τ$ 的一大优点是它的表达方式与效果大小指标相同。这意味
 
 #v(4.0mm)
 
-#strong[{meta}] 包遵循 Veronikki @veroniki2016methods#h(0pt) 的建议，并为大多数估算器使用 $Q$#strong[-Profile] 方法 @viechtbauer2007confidence#h(0pt)。
+#strong[meta] 包遵循 Veronikki @veroniki2016methods#h(0pt) 的建议，并为大多数估算器使用 $Q$#strong[-Profile] 方法 @viechtbauer2007confidence#h(0pt)。
 
 #v(4.0mm)
 
@@ -198,9 +200,9 @@ $Q$-Profile 方法利用这种关系，使用迭代过程（所谓的“分析�
 
 #v(4.0mm)
 
-$Q$-Profile 方法可以通过参数 `method.tau.ci = "QP"` 在 #strong[{meta}] 函数中指定。这是默认设置，这意味着我们不必手动添加此参数。唯一的例外是当我们使用 DerSimonian-Laird 估计器 (`method.tau = "DL"`) 时。在这种情况下，会自动使用一种不同的方法，即 Jackson @jackson2013confidence#h(0pt) 的方法（我们可以通过指定 `method.tau.ci = "J"` 手动执行此操作）。
+$Q$-Profile 方法可以通过参数 `method.tau.ci = "QP"` 在 #strong[meta] 函数中指定。这是默认设置，这意味着我们不必手动添加此参数。唯一的例外是当我们使用 DerSimonian-Laird 估计器 (`method.tau = "DL"`) 时。在这种情况下，会自动使用一种不同的方法，即 Jackson @jackson2013confidence#h(0pt) 的方法（我们可以通过指定 `method.tau.ci = "J"` 手动执行此操作）。
 
-通常，没有必要偏离 #strong[{meta}] 的默认行为，但对其他人报告在元分析中使用哪种方法来计算 $τ^2$ 周围的置信区间可能会有所帮助。
+通常，没有必要偏离 #strong[meta] 的默认行为，但对其他人报告在元分析中使用哪种方法来计算 $τ^2$ 周围的置信区间可能会有所帮助。
 ]
 
 
@@ -228,7 +230,7 @@ $τ^2$ 和$τ$ 的值对研究数量、及其精度不敏感。它不会随着�
 
 $ hat(μ) &± t_(K-1, 0.975)sqrt("SE"_(hat(μ))^2+hat(τ)^2) \ hat(μ) &± t_(K-1, 0.975)"SD"_("PI") $ <eq-het7>
 
-所有 #strong[{meta}] 的函数都可以为我们提供围绕池效应的预测区间，但默认情况下它们不会这样做。运行荟萃分析时，我们必须添加参数`prediction = TRUE`，以便预测区间出现在输出中。
+所有 #strong[meta] 的函数都可以为我们提供围绕池效应的预测区间，但默认情况下它们不会这样做。运行荟萃分析时，我们必须添加参数`prediction = TRUE`，以便预测区间出现在输出中。
 
 总之，在表征荟萃分析的异质性时，建议不要仅采用一种方法。建议至少始终报告 $I^2$ （带有置信区间）以及预测区间，并相应地解释结果。
 
@@ -307,21 +309,21 @@ $ hat(μ) &± t_(K-1, 0.975)sqrt("SE"_(hat(μ))^2+hat(τ)^2) \ hat(μ) &± t_(K-
 
 然而，如果一项研究的标准误差#strong[低]并且#strong[仍然]（意外地）显着偏离汇总效应，则置信区间很可能不会重叠，并且该研究被归类为异常值。
 
-#strong[{dmetar}] 包包含一个名为 `find.outliers` 的函数，它实现了这个简单的异常值去除算法。它在 #strong[{meta}] 对象中搜索外围研究，将其删除，然后重新计算结果。
+#strong[dmetar] 包包含一个名为 `find.outliers` 的函数，它实现了这个简单的异常值去除算法。它在 #strong[meta] 对象中搜索外围研究，将其删除，然后重新计算结果。
 
 #callout("boxdmetar", [#strong[“查找异常值”函数]])[
 #v(4.0mm)
 
-`find.outliers` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`find.outliers` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 #v(2.0mm)
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/find.outliers.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{meta}] 和 #strong[{metafor}] 软件包已安装并加载。
++ 确保 #strong[meta] 和 #strong[metafor] 软件包已安装并加载。
 ]
 
-`find.outliers` 函数仅需要 #strong[{meta}] 元分析函数创建的对象作为输入。让我们看看我们的 `m.gen` 对象得到了什么结果。
+`find.outliers` 函数仅需要 #strong[meta] 元分析函数创建的对象作为输入。让我们看看我们的 `m.gen` 对象得到了什么结果。
 
 #r-code("find.outliers(m.gen)")
 
@@ -346,18 +348,18 @@ $ hat(μ) &± t_(K-1, 0.975)sqrt("SE"_(hat(μ))^2+hat(τ)^2) \ hat(μ) &± t_(K-
 
 根据这些数据，我们可以计算出不同的#strong[影响诊断]。影响诊断使我们能够检测对荟萃分析的总体估计影响最大的研究，并让我们评估这种巨大的影响是否扭曲了我们的汇总效应@viechtbauer2010outlier#h(0pt)。
 
-#strong[{dmetar}] 包包含一个名为 `InfluenceAnalysis` 的函数，它允许我们使用一个函数来计算这些不同的影响诊断。该函数可用于由 #strong[{meta}] 函数创建的任何类型的元分析对象。
+#strong[dmetar] 包包含一个名为 `InfluenceAnalysis` 的函数，它允许我们使用一个函数来计算这些不同的影响诊断。该函数可用于由 #strong[meta] 函数创建的任何类型的元分析对象。
 
 #callout("boxdmetar", [#strong[“影响分析”函数]])[
 #v(4.0mm)
 
-`InfluenceAnalysis` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`InfluenceAnalysis` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 #v(2.0mm)
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/influence.analysis.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{meta}]、#strong[{metafor}]、#strong[{ggplot2}] 和 #strong[{gridExtra}] 软件包已安装并加载。
++ 确保 #strong[meta]、#strong[metafor]、#strong[ggplot2] 和 #strong[gridExtra] 软件包已安装并加载。
 ]
 
 使用`InfluenceAnalysis` 功能相对简单。我们只需指定要进行影响分析的荟萃分析对象的名称。在这里，我们再次使用`m.gen`对象。
@@ -454,7 +456,7 @@ $"CovRatio"_k$ 值低于 1 表示删除研究 $k$ 可以更精确地估计汇总
 
 所有这些指标都为我们提供了一个值，如果极端，则表明该研究是一个有影响力的案例，并且可能会对我们汇总结果的稳健性产生负面影响。然而，目前尚不清楚何时达到这一点。没有严格规定$"DFFITS"$、库克距离或标准化残值#strong[太]高。始终有必要在研究问题的背景下评估影响分析的结果，以确定是否需要删除某项研究。
 
-然而，有一些有用的“经验法则”可以指导我们的决定。如果满足其中一个条件，`InfluenceAnalysis`函数将一项研究视为有影响力的案例#footnote[这些条件源自#strong[{metafor}]中的#link("https://www.rdocumentation.org/packages/metafor/versions/2.4-0/topics/influence.rma.uni")[`influence.rma.uni`]函数使用的“经验法则”。 `InfluenceAnalysis`“在幕后”应用此函数。]：
+然而，有一些有用的“经验法则”可以指导我们的决定。如果满足其中一个条件，`InfluenceAnalysis`函数将一项研究视为有影响力的案例#footnote[这些条件源自#strong[metafor]中的#link("https://www.rdocumentation.org/packages/metafor/versions/2.4-0/topics/influence.rma.uni")[`influence.rma.uni`]函数使用的“经验法则”。 `InfluenceAnalysis`“在幕后”应用此函数。]：
 
 $ "DFFITS"_k > 3 sqrt(frac(1, k-1)) $ <eq-het11>
 
@@ -502,19 +504,19 @@ $ "hat_k" > 3 frac(1, k). $ <eq-het13>
 
 具有多个不同聚类的 GOSH 图表明，我们的数据中可能存在多个效应大小“群体”，需要进行亚组分析。另一方面，如果我们样本中的效应大小是均匀的，则 GOSH 图显示大致对称的均匀分布。
 
-要生成 GOSH 图，我们可以使用 #strong[{metafor}] 包中的 `gosh` 函数。如果您尚未安装该软件包，请立即安装，然后从库中加载它。
+要生成 GOSH 图，我们可以使用 #strong[metafor] 包中的 `gosh` 函数。如果您尚未安装该软件包，请立即安装，然后从库中加载它。
 
 #r-code("library(metafor)")
 
-让我们为 `m.gen` 荟萃分析对象生成 GOSH 图。为此，我们必须首先将 #strong[{meta}] 包创建的对象“转换”为 #strong[{metafor}] 元分析对象，因为只有这些对象才能被 `gosh` 函数使用。
+让我们为 `m.gen` 荟萃分析对象生成 GOSH 图。为此，我们必须首先将 #strong[meta] 包创建的对象“转换”为 #strong[metafor] 元分析对象，因为只有这些对象才能被 `gosh` 函数使用。
 
-用于在 #strong[{metafor}] 中执行元分析的函数称为 `rma`。将 #strong[{meta}] 对象转换为 `rma` 元分析并不是很复杂。我们只需向函数提供效应大小 (`TE`)、标准误差 (`seTE`) 和存储在`m.gen` 中的研究间异质性估计量 (`method.tau`)。我们可以通过指定参数`test = "knha"`来指定应使用 Knapp-Hartung 调整。
+用于在 #strong[metafor] 中执行元分析的函数称为 `rma`。将 #strong[meta] 对象转换为 `rma` 元分析并不是很复杂。我们只需向函数提供效应大小 (`TE`)、标准误差 (`seTE`) 和存储在`m.gen` 中的研究间异质性估计量 (`method.tau`)。我们可以通过指定参数`test = "knha"`来指定应使用 Knapp-Hartung 调整。
 
-我们将新生成的基于 #strong[{metafor}] 的荟萃分析保存在名称 `m.rma` 下。
+我们将新生成的基于 #strong[metafor] 的荟萃分析保存在名称 `m.rma` 下。
 
 #r-code("m.rma <- rma(yi = m.gen$TE,\n             sei = m.gen$seTE,\n             method = m.gen$method.tau,\n             test = \"knha\")")
 
-请注意，如果您在 #strong[{meta}] 中使用固定效应模型，则无法简单地将 `method.tau` 复制到 `rma` 调用。相反，这需要将 `method` 参数设置为 `rma` 中的 `"FE"`。
+请注意，如果您在 #strong[meta] 中使用固定效应模型，则无法简单地将 `method.tau` 复制到 `rma` 调用。相反，这需要将 `method` 参数设置为 `rma` 中的 `"FE"`。
 
 然后我们可以使用 `m.rma` 对象来生成 GOSH 图。根据分析中的研究数量，这可能需要一些时间，甚至长达几个小时。我们将结果保存为`res.gosh`。
 
@@ -535,13 +537,13 @@ $ "hat_k" > 3 frac(1, k). $ <eq-het13>
 #callout("boxdmetar", [#strong[“gosh.diagnostics”函数]])[
 #v(4.0mm)
 
-`gosh.diagnostics` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`gosh.diagnostics` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 #v(2.0mm)
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/gosh.diagnostics.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保安装并加载 #strong[{gridExtra}]、#strong[{ggplot2}]、#strong[{fpc}] 和 #strong[{mclust}] 软件包。
++ 确保安装并加载 #strong[gridExtra]、#strong[ggplot2]、#strong[fpc] 和 #strong[mclust] 软件包。
 ]
 
 `gosh.diagnostics` 函数使用三种聚类算法来检测数据中的模式：$k$均值算法@hartigan1979algorithm#h(0pt)、#strong[密度可达性和连通性聚类]或 DBSCAN @schubert2017dbscan#h(0pt) 和 #strong[高斯混合模型] @fraley2002model#h(0pt)。

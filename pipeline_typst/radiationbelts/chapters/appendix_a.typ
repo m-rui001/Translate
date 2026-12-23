@@ -16,7 +16,7 @@
 其中电荷密度（$rho$）和电流密度（$bold(J)$）由粒子分布函数确定（第 3 章）。它们的 SI 单位是 $[rho] = "A s m"^(-3) = "C m"^(-3)$，$[J] = "A m"^(-2)$。
 
 电场的 SI 单位是 $[E] = "V m"^(-1)$，磁场的 SI 单位是 $[B] = "V s m"^(-2) equiv "T"$。$B$ 可以描述为通过面积 $S$ 的磁通量密度：
-#eqn("A.6")[$ Phi = integral_S bold(B) dot "d"bold(S) . $]
+#eqn("A.6")[$ Phi = integral_S bold(B) dot dif bold(S) . $]
 麦克斯韦方程组中的自然常数在 SI 单位下为
 $ epsilon_0 &approx 8.854 times 10^(-12) "A s V"^(-1) "m"^(-1) , quad "vacuum permittivity" \ mu_0 &= 4 pi times 10^(-7) "V s A"^(-1) "m"^(-1) , quad "vacuum permeability" \ c &= 1/sqrt(epsilon_0 mu_0) = 299 792 458 "m s"^(-1) , quad "definition of the speed of light" . $
 电场和磁场常方便地用标量势（$phi$）和矢势（$bold(A)$）表示为
@@ -101,7 +101,7 @@ $ epsilon_0 &approx 8.854 times 10^(-12) "A s V"^(-1) "m"^(-1) , quad "vacuum pe
 
 由完整麦克斯韦方程组（A.22）和欧姆定律，可以推导冷等离子体近似中等离子体波的色散方程。当波的相速度远大于等离子体中的热速度 $sqrt(2 k_B T\/m)$ 时可以使用该近似（$k_B = 1.38065 times 10^(-23) "m"^2 "kg s"^(-2) "K"^(-1)$ 是玻尔兹曼常数）。
 
-考虑电子在平面波电场中的运动。由于平面波电场的时间依赖是谐和的，我们可以假设电子速度也如此，并用 $-i omega$ 代替 $"d"\/"d"t$。于是运动方程变为
+考虑电子在平面波电场中的运动。由于平面波电场的时间依赖是谐和的，我们可以假设电子速度也如此，并用 $-i omega$ 代替 $dif \/dif t$。于是运动方程变为
 #eqn("A.29")[$ m_e (dif bold(v))/(dif t) = -i omega m_e bold(v) = -e bold(E) . $]
 速度与电流的关系为
 #eqn("A.30")[$ bold(J) = -n_e e bold(v) = (omega_(p e)^2)/(omega^2) i omega epsilon_0 bold(E) , $]

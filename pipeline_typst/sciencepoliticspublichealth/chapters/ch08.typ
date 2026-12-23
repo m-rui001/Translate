@@ -88,12 +88,11 @@ De Leeuw 等人（2020）表明，“健康城市”是第一个追求共同目�
 特别是在存在强大而法典化的健康城市网络的地方，它们应用于自身活动的方式与范式之间存在连贯性（de Leeuw, 2015）。从 1986 年开始，WHO/EURO 网络内指定的城市必须正式承诺一套明确定义的价值观，包括上述十一项品质。对于每个（大约）五年的“阶段”，欧洲城市必须承诺一组与 WHO 全球及区域（此处为欧洲）工作计划相关联的政策优先事项。对于欧洲指定健康城市网络的当前第七阶段，这些优先事项被概括为“六个 P”（图 1）。
 
 #fig("1", [当前 WHO/EURO 健康城市优先事项（参见 http://www.euro.who.int/en/health-topics/environment-and-health/urban-health/who-european-healthy-cities-network/healthy-cities-vision）])[
-  #canvas({
+  #canvas(length: 1.35cm, {
     import draw: *
     // 六个扇区：以环形分段表示“六个 P”
     let cols = (rgb("#2f6fa8"), rgb("#3d8c40"), rgb("#d99a1e"), rgb("#c0392b"), rgb("#7b2d5e"), rgb("#3b5f8a"))
     let names = ("和平", "地球", "场所", "人民", "参与", "繁荣")
-    let ens = ("PEACE", "PLANET", "PLACE", "PEOPLE", "PARTICIPATION", "PROSPERITY")
     let descs = (
       "包容性社会，关注场所、参与、繁荣与地球，同时把人民置于所有政策与行动的中心",
       "人民与地球的健康处于所有城市政策的核心",
@@ -125,8 +124,8 @@ De Leeuw 等人（2020）表明，“健康城市”是第一个追求共同目�
       let y = cy + (r1 + r2) / 2 * calc.sin(mid)
       draw.content((x, y), [
         #set par(first-line-indent: 0pt, leading: 0.65em, justify: false)
-        #set text(size: 9.0pt, fill: white, font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
-        #align(center)[#names.at(i) \ #text(size: 5.9pt, weight: "regular")[#ens.at(i)]]
+        #set text(size: 10.5pt, fill: white, font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+        #align(center)[#names.at(i)]
       ], anchor: "center")
     }
     // 中心标题（中文注释）

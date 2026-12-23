@@ -60,7 +60,8 @@
 这证明了行列式方程 (i) 的根 $mu_j$ 与 $tilde(V)^* tilde(V)$ 的特征值一致；由于 $tilde(V)^* tilde(V) > O$，特征值为实正数。设特征值互不相同，故 $mu_1 > dots.c > mu_r > 0$。则与实情形类似的步骤将给出如下结果：]
 
 #thm("8.3a.6")[设 $mu_1, dots, mu_r$ 为方程 $det(tilde(W)_1 - mu (tilde(W)_1 + tilde(W)_2)) = 0$ 的非零根，其中 $tilde(W)_1, tilde(W)_2$ 如前所定义。令 $mu_1 > dots.c > mu_r > 0$，$r < p$，$D = "diag"(mu_1, dots, mu_r)$。则特征值 $mu_1, dots, mu_r$ 的联合密度（记作 $tilde(f)_mu (mu_1, dots, mu_r)$，可由 (8.3a.12) 与 $d tilde(S)$、$d D$ 之间的关系得到）为
-#eqn("8.3a.13", $ tilde(f)_mu (mu_1, dots, mu_r) d D = (pi^(r(r - 1))/(tilde(Gamma)_r (r))) (tilde(Gamma)_r (n + r))/(tilde(Gamma)_r (p) tilde(Gamma)_r (n - p + r)) times { product_(j=1)^r mu_j^(p - r) } { product_(j=1)^r (1 - mu_j)^(n - p) } { product_(i < j) (mu_i - mu_j)^2 } d D. $)]
+#eqn("8.3a.13", $ &tilde(f)_mu (mu_1, dots, mu_r) d D \
+    &= (pi^(r(r - 1))/(tilde(Gamma)_r (r))) (tilde(Gamma)_r (n + r))/(tilde(Gamma)_r (p) tilde(Gamma)_r (n - p + r)) times { product_(j=1)^r mu_j^(p - r) } { product_(j=1)^r (1 - mu_j)^(n - p) } { product_(i < j) (mu_i - mu_j)^2 } d D. $)]
 
 #heading(level: 3, outlined: true, bookmarked: true)[8.3a.2　复情形中的直接计算方法]
 
@@ -75,7 +76,8 @@
 它是参数为 $(p, n - p + r)$ 的复矩阵变量 2 型 beta 分布。此外，半正定矩阵 $tilde(S)_2 = tilde(W)_2^(-1/2) tilde(X) tilde(X)^* tilde(W)_2^(-1/2)$ 几乎必然与 $tilde(S)_1$ 同分布，它服从参数为 $(p, n - p + r)$ 的非奇异复矩阵变量 2 型 beta 分布。]
 
 #thm("8.3a.8")[设 $tilde(W)_2$ 与 $tilde(X)$ 如定理 8.3a.7 所定义。则 $tilde(S)_2 = tilde(W)_2^(-1/2) tilde(X) tilde(X)^* tilde(W)_2^(-1/2)$ 的非零特征值 $lambda_1, dots, lambda_r$（假定互不相同且 $lambda_1 > dots.c > lambda_r > 0$）的联合密度为
-#eqn("8.3a.17", $ tilde(f)_13 (lambda_1, dots, lambda_r) d D = (tilde(Gamma)_r (n + r))/(tilde(Gamma)_r (p) tilde(Gamma)_r (n - p + r)) (pi^(r(r - 1))/(tilde(Gamma)_r (r))) times { product_(j=1)^r lambda_j^(p - r) } { product_(j=1)^r (1 + lambda_j)^(-(n + r)) } { product_(i < j) (lambda_i - lambda_j)^2 } d D, $)
+#eqn("8.3a.17", $ &tilde(f)_13 (lambda_1, dots, lambda_r) d D \
+    &= (tilde(Gamma)_r (n + r))/(tilde(Gamma)_r (p) tilde(Gamma)_r (n - p + r)) (pi^(r(r - 1))/(tilde(Gamma)_r (r))) times { product_(j=1)^r lambda_j^(p - r) } { product_(j=1)^r (1 + lambda_j)^(-(n + r)) } { product_(i < j) (lambda_i - lambda_j)^2 } d D, $)
 其中 $D = "diag"(lambda_1, dots, lambda_r)$。]
 
 #thm("8.3a.9")[当 $mu_j = lambda_j/(1 + lambda_j)$ 或 $lambda_j = mu_j/(1 - mu_j)$ 时，(8.3a.13) 与 (8.3a.17) 分别定义的 $mu_j$ 与 $lambda_j$ 的分布一致。]

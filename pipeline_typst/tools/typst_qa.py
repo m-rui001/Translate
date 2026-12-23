@@ -80,6 +80,60 @@ def scan_pdfs() -> list[str]:
     return rows
 
 
+def scan_overflow() -> list[str]:
+    """批量扫描 PDF 页面裁切与异常越界（公式超出页边/正文边界）。
+
+    判定分两类：
+    - clip: 文字框越出物理页面（必然被裁切或压到页外）；
+    - margin: 文字越出本书常规正文边界 12pt 以上（公式、长表格或代码块过宽）。
+    常规边界取每页文字左右极值的逐书中位数，避免把不同书的页边距差异误报。
+    """
+    import statistics
+
+    import pymupdf
+
+    rows: list[str] = []
+    for pdf in sorted(OUT.glob("*.pdf")):
+        try:
+            doc = pymupdf.open(pdf)
+        except Exception as exc:  # noqa: BLE001
+            rows.append(f"[OVF] {pdf.name}: open-failed {exc}")
+            continue
+        pages = []
+        for page in doc:
+            words = page.get_text("words")
+            pages.append((page.rect.width, page.rect.height, words))
+        spans = [(min(w[0] for w in words), max(w[2] for w in words))
+                 for _, _, words in pages if len(words) >= 30]
+        if not spans:
+            doc.close()
+            continue
+        left_ref = statistics.median(x[0] for x in spans)
+        right_ref = statistics.median(x[1] for x in spans)
+        clip: dict[int, list[str]] = {}
+        margin: dict[int, list[str]] = {}
+        for idx, (width, height, words) in enumerate(pages, 1):
+            for x0, y0, x1, y1, word, *_ in words:
+                text = word[:36]
+                if x0 < -0.5 or x1 > width + 0.5 or y0 < -0.5 or y1 > height + 0.5:
+                    clip.setdefault(idx, []).append(text)
+                elif x0 < left_ref - 12 or x1 > right_ref + 12:
+                    margin.setdefault(idx, []).append(text)
+        doc.close()
+        if clip or margin:
+            detail = []
+            if clip:
+                detail.append("clip=" + ", ".join(
+                    f"p{p}({len(v)}):{v[0]}" for p, v in sorted(clip.items())[:8]
+                ))
+            if margin:
+                detail.append("margin=" + ", ".join(
+                    f"p{p}({len(v)}):{v[0]}" for p, v in sorted(margin.items())[:8]
+                ))
+            rows.append(f"[OVF] {pdf.name}: " + "; ".join(detail))
+    return rows
+
+
 def render_samples(book: str, pdf: Path) -> list[Path]:
     import pymupdf
 
@@ -100,11 +154,14 @@ def render_samples(book: str, pdf: Path) -> list[Path]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--render", action="store_true", help="渲染每本书抽样页到 work/typst/_qa/")
+    ap.add_argument("--overflow", action="store_true", help="批量扫描 PDF 页边裁切/越界")
     args = ap.parse_args()
 
     lines = [*scan_sources(), *scan_pdfs()]
     qa_dir = ROOT / "work" / "typst" / "_qa"
     qa_dir.mkdir(parents=True, exist_ok=True)
+    if args.overflow:
+        lines += scan_overflow()
     (qa_dir / "report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

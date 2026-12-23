@@ -454,9 +454,12 @@ Leutwyler [7] 证明，$W\{A\}$ 的规范不变性足以确保有效作用量 $S
 
 有了这些准备，由最低阶有效拉格朗日量（8.33）得到的 EoM 可以写成
 
-#eqn("8.74")[$ sigma_(a b) omega_0^b - (overline(kappa)_(a b) D_0 omega_0^b - f_(a b)^d overline(kappa)_(c d) omega_0^b omega_0^c) \
-  quad + (kappa_(a b) delta^(r s) D_r omega_s^b - f_(a b)^d kappa_(c d) delta^(r s) omega_r^b omega_s^c) \
-  quad + 1/2 (f_(a b)^d lambda_(c d) + f_(b c)^d lambda_(a d) + f_(c a)^d lambda_(b d)) epsilon_(r s) omega_r^b omega_s^c + m_rho R(U(pi))^rho_sigma R(i Q_a)^sigma_tau eta_tau = 0 . $]
+#eqn("8.74")[$ & sigma_(a b) omega_0^b - (overline(kappa)_(a b) D_0 omega_0^b \
+  & quad - f_(a b)^d overline(kappa)_(c d) omega_0^b omega_0^c) \
+  & quad + (kappa_(a b) delta^(r s) D_r omega_s^b \
+  & quad quad - f_(a b)^d kappa_(c d) delta^(r s) omega_r^b omega_s^c) \
+  & quad + 1/2 (f_(a b)^d lambda_(c d) + f_(b c)^d lambda_(a d) + f_(c a)^d lambda_(b d)) epsilon_(r s) omega_r^b omega_s^c \
+  & quad + m_rho R(U(pi))^rho_sigma R(i Q_a)^sigma_tau eta_tau = 0 . $]
 
 这看起来并不特别优雅，但还不算太糟。具体应用中常常缺少（8.74）中的一项或多项。最后一项在严格对称极限下显然消失。正比于 $epsilon_(r s)$ 的项在 $d != 2$ 空间维不存在。此外，所有含三个破缺指标结构常数 $f_(a b)^c$ 之类的项对对称陪集空间消失（见 7.3.2 节）。最后一个使（8.74）形式大幅简化的特殊情形值得明确写出。
 
@@ -475,9 +478,13 @@ Leutwyler [7] 证明，$W\{A\}$ 的规范不变性足以确保有效作用量 $S
 #notebox[
   若想知道 EoM 如何依赖外部规范场 $A_mu^A$ 呢？看起来可以通过把（8.74）中处处把 $omega_mu^a$ 与 $omega_mu^alpha$ 替换为规范化对应物 $Omega_mu^a, Omega_mu^alpha$ 来得到规范不变 EoM。然而这一天真猜测隐藏着微妙之处。第一，我们从 8.1 与 8.2 节知道存在允许的 $sigma_(a b)$ 值，使 $G$ 对称性不能规范化。问题在于并非（8.74）的每个修改都使它成为良定义变分方程。也就是说，可能无法自下而上从规范化 EoM 构造拉格朗日量。不难证明，规范化 EoM 的一致性与相应作用量的背景规范不变性要求 $sigma_(a b)$ 满足约束（8.28）。\
   第二，即使 $G$ 对称性可规范化，也不明显的是把 $omega_mu^a$ 与 $omega_mu^alpha$ 最小替换为 $Omega_mu^a$ 与 $Omega_mu^alpha$ 是否给出正确规范化 EoM。重复 EoM 推导但这次从规范化拉格朗日量（8.60）出发，得到的是（8.74）的如下代替：
-  #eqn("8.77")[$ -f_(a b)^C sigma_C Omega_0^b - (overline(kappa)_(a b) D_0 Omega_0^b - f_(a b)^d overline(kappa)_(c d) Omega_0^b Omega_0^c) \
-  quad + (kappa_(a b) delta^(r s) D_r Omega_s^b - f_(a b)^d kappa_(c d) delta^(r s) Omega_r^b Omega_s^c) \
-  quad + 1/2 (f_(a b)^d lambda_(c d) + f_(b c)^d lambda_(a d) + f_(c a)^d lambda_(b d)) epsilon_(r s) Omega_r^b Omega_s^c - 1/2 lambda_(a b) epsilon_(r s) U(pi)^(-1) F_(r s) U(pi) + m_rho R(U(pi))^rho_sigma R(i Q_a)^sigma_tau eta_tau = 0 . $]
+  #eqn("8.77")[$ & -f_(a b)^C sigma_C Omega_0^b - (overline(kappa)_(a b) D_0 Omega_0^b \
+  & quad - f_(a b)^d overline(kappa)_(c d) Omega_0^b Omega_0^c) \
+  & quad + (kappa_(a b) delta^(r s) D_r Omega_s^b \
+  & quad quad - f_(a b)^d kappa_(c d) delta^(r s) Omega_r^b Omega_s^c) \
+  & quad + 1/2 (f_(a b)^d lambda_(c d) + f_(b c)^d lambda_(a d) + f_(c a)^d lambda_(b d)) epsilon_(r s) Omega_r^b Omega_s^c \
+  & quad - 1/2 lambda_(a b) epsilon_(r s) U(pi)^(-1) F_(r s) U(pi) \
+  & quad + m_rho R(U(pi))^rho_sigma R(i Q_a)^sigma_tau eta_tau = 0 . $]
   这里 $F_(mu nu) equiv partial_mu A_nu - partial_nu A_mu - i[A_mu, A_nu]$ 是 $A_mu$ 的场强张量。第一项的轻微修改与 $G$ 对称性只有在 $sigma_(a b) = -f_(a b)^C sigma_C$ 时才能规范化的事实一致。然而最重要的是存在一个无法通过对（8.74）天真规范化猜到的额外项。这有有趣后果。即使 2-形式 $(1\/2) lambda_(a b) omega^a(pi) and omega^b(pi)$ 闭，从而只贡献表面项，规范化它也会导致拉格朗日量以及 EoM 的非平凡修改。
 ]
 

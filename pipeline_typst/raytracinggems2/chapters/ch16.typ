@@ -14,7 +14,7 @@ Matthew Rusch、Neil Bickford、Nuno Subtil NVIDIA
 #heading(level: 2)[16.1　引言]
 读过第一本《光线追踪精粹》的读者或许记得其中有一章标题相似:"DirectX 光线追踪入门"\[15\]。本章在精神与结构上与之非常相似。
 
-这是一份在 Vulkan API 语境下的光线追踪简要介绍。消费级光线追踪加速硬件于 2018 年问世,随后公布了多种可编程访问硬件的方式,其中之一是通过 Vulkan API 扩展。2020 年末,官方跨平台 Vulkan Ray Tracing(VKR)扩展定稿并发布。本章假设读者熟悉 Vulkan 核心 API,或至少具备 Direct3D 12、主机图形 API 等现代低层图形 API 的经验,并掌握光线追踪基础。本章聚焦光线追踪管线与加速结构;VKR 扩展还包含用于光线查询的 #h(0pt, weak: true);VK\_KHR\_ray\_query#h(0pt, weak: true);,允许在片元、计算等非光线追踪着色器阶段进行光线追踪,类似 DXR Tier 1.1 的内联光线追踪;本章不讨论光线查询,相关资料见章末补充材料。
+这是一份在 Vulkan API 语境下的光线追踪简要介绍。消费级光线追踪加速硬件于 2018 年问世,随后公布了多种可编程访问硬件的方式,其中之一是通过 Vulkan API 扩展。2020 年末,官方跨平台 Vulkan Ray Tracing(VKR)扩展定稿并发布。本章假设读者熟悉 Vulkan 核心 API,或至少具备 Direct3D 12、主机图形 API 等现代低层图形 API 的经验,并掌握光线追踪基础。本章聚焦光线追踪管线与加速结构;VKR 扩展还包含用于光线查询的 `VK_KHR_ray_query`,允许在片元、计算等非光线追踪着色器阶段进行光线追踪,类似 DXR Tier 1.1 的内联光线追踪;本章不讨论光线查询,相关资料见章末补充材料。
 
 #heading(level: 2)[16.2　概述]
 现代利用 GPU 的图形编程长期是一门跨学科工作:需要线性代数与笛卡尔几何等数学基础,需要 CPU 侧 API 构造来协调渲染任务,还需熟悉着色器与固定功能操作等 GPU 侧操作。本章将介绍这些必要部分,并结合本书代码所附的示例光线追踪应用展示其实际应用。现代图形 API 语境下的实时光线追踪可分解为三个高层概念:其一是光线追踪管线,包含执行与状态信息,管线包含光线分发期间执行的着色器,也描述了它们如何交换数据;其二是加速结构(AS),这是组织并抽象场景几何的空间数据结构,
@@ -28,7 +28,7 @@ Matthew Rusch、Neil Bickford、Nuno Subtil NVIDIA
 GPU 光线追踪管线(图 16-2)与传统光栅化图形管线很不一样。
 
 #fig([图 16-2], [Vulkan 光线追踪管线图,示出着色器阶段之间的交互。], image("../figures/ch16_fig02.png", width: 11.98cm))
-相似之处在于它也有多个独立、可编程、供开发者控制渲染的阶段。但光线追踪管线使用一组不同的着色器,它们之间以不同方式交互,并引入射线与射线载荷等新的基础概念,对着色器运行起关键作用,也促成阶段间通信。#h(0pt, weak: true);VK\_KHR\_ray\_tracing\_pipeline#h(0pt, weak: true); 扩展提供光线追踪管线与着色器阶段功能。光线追踪着色器阶段如下:
+相似之处在于它也有多个独立、可编程、供开发者控制渲染的阶段。但光线追踪管线使用一组不同的着色器,它们之间以不同方式交互,并引入射线与射线载荷等新的基础概念,对着色器运行起关键作用,也促成阶段间通信。`VK_KHR_ray_tracing_pipeline` 扩展提供光线追踪管线与着色器阶段功能。光线追踪着色器阶段如下:
 
 光线生成着色器是光线追踪管线的起点,类似计算着色器,但额外能通过 HLSL 的 TraceRay()(GLSL 中 traceRayEXT())指定并发射光线;它们通常以最多三维的规则索引网格启动。TraceRay() 向场景投射单条光线测试相交,过程中可能触发其他着色器,这些着色器进一步处理并将结果返回光线生成着色器。未命中着色器在光线不与任何几何相交时执行,可从环境贴图采样或只返回颜色;它与最近命中着色器都能通过调用 TraceRay() 递归发射光线。最近命中着色器是命中组中三类着色器之一,在光线上最近的命中点调用;Vulkan 光线追踪管线可使用多个最近命中着色器,具体使用哪个由管线的着色器绑定表与所追踪的加速结构决定。着色器在此进行光照计算、材质求值等,可说是管线中最接近片元着色器的角色。最后两种着色器是可选的:相交着色器用于求射线与用户自定义几何的交,射线\/三角形相交有内置支持因而无需相交着色器;光线穿过场景可能与多个图元相交,任意命中着色器在每个相交处执行,可丢弃相交(例如通过纹理查找做 alpha 测试,若取出的值不满足条件则忽略该相交);默认任意命中着色器是直通,将相交信息返回遍历引擎以确定最近相交。上述编程模型从程序员视角每次只考虑一条光线,光线彼此隔离、互不交互,但求值一条光线轨迹时执行的各着色器阶段可通过射线载荷通信。射线载荷是用户定义的任意结构,在 HLSL 中作为 inout
 
@@ -38,29 +38,29 @@ GPU 光线追踪管线(图 16-2)与传统光栅化图形管线很不一样。
 Vulkan 光线追踪需要对 GLSL 与 HLSL 的一些扩展以暴露新功能,这些功能在编译到 SPIR-V 时向着色器开放。
 
 #heading(level: 3)[16.5.1　GLSL]
-GLSL 着色器启用 #h(0pt, weak: true);GLSL\_EXT\_ray\_tracing#h(0pt, weak: true); 扩展 \[3\] 即可访问光线追踪功能。新增若干存储限定符:rayPayloadEXT 声明带存储的射线载荷变量,通常是保存命中着色器所需射线属性的小结构体,也用于把命中信息返回给追踪光线的着色器,可用于任何能调用 TraceRay() 的阶段;rayPayloadInEXT 声明输入射线载荷变量,不带存储(存储预期由另一阶段用 rayPayloadEXT 分配),可用于 TraceRay() 执行期间能调用的任何阶段,调用者与被调用者的变量类型必须匹配;hitAttributeEXT 声明保存射线\/图元相交数据的变量,仅当管线包含自定义相交着色器时才需显式声明,默认三角形相交使用隐式的 hitAttributeEXT 变量布局,即包含交点重心坐标的 vec2;命中属性对任意命中与最近命中着色器只读,仅在相交着色器中可读写,相交着色器中使用该限定符时隐式分配存储。该扩展还定义了许多内建变量与函数,最常用的如下:
+GLSL 着色器启用 `GLSL_EXT_ray_tracing` 扩展 \[3\] 即可访问光线追踪功能。新增若干存储限定符:rayPayloadEXT 声明带存储的射线载荷变量,通常是保存命中着色器所需射线属性的小结构体,也用于把命中信息返回给追踪光线的着色器,可用于任何能调用 TraceRay() 的阶段;rayPayloadInEXT 声明输入射线载荷变量,不带存储(存储预期由另一阶段用 rayPayloadEXT 分配),可用于 TraceRay() 执行期间能调用的任何阶段,调用者与被调用者的变量类型必须匹配;hitAttributeEXT 声明保存射线\/图元相交数据的变量,仅当管线包含自定义相交着色器时才需显式声明,默认三角形相交使用隐式的 hitAttributeEXT 变量布局,即包含交点重心坐标的 vec2;命中属性对任意命中与最近命中着色器只读,仅在相交着色器中可读写,相交着色器中使用该限定符时隐式分配存储。该扩展还定义了许多内建变量与函数,最常用的如下:
 
-gl\_LaunchIDEXT 与 #h(0pt, weak: true);gl\_LaunchSizeEXT#h(0pt, weak: true); 标识光线生成着色器启动网格中的线程;#h(0pt, weak: true);gl\_PrimitiveIDEXT#h(0pt, weak: true); 与 #h(0pt, weak: true);gl\_InstanceIDEXT#h(0pt, weak: true); 在最近命中、任意命中或相交着色器处理相交时标识图元;gl\_HitTEXT 包含沿光线的相交 t 值(最近命中与任意命中着色器中可访问)。此外还定义了若干内建函数,最常用的是发起光线遍历的 traceRayEXT(),可从光线生成、最近命中与未命中着色器调用。完整规范见 Khronos \[3\]。
+`gl_LaunchIDEXT` 与 `gl_LaunchSizeEXT` 标识光线生成着色器启动网格中的线程;`gl_PrimitiveIDEXT` 与 `gl_InstanceIDEXT` 在最近命中、任意命中或相交着色器处理相交时标识图元;`gl_HitTEXT` 包含沿光线的相交 t 值(最近命中与任意命中着色器中可访问)。此外还定义了若干内建函数,最常用的是发起光线遍历的 traceRayEXT(),可从光线生成、最近命中与未命中着色器调用。完整规范见 Khronos \[3\]。
 
 #heading(level: 3)[16.5.2　HLSL]
-微软 DirectX Shader Compiler(DXC)支持从 HLSL 源着色器生成 SPIR-V 字节码,并通过对等效 DXR 语言原语的映射扩展支持 #h(0pt, weak: true);KHR\_ray\_tracing#h(0pt, weak: true);,从而让 DXR 着色器可在 Vulkan 上运行。
+微软 DirectX Shader Compiler(DXC)支持从 HLSL 源着色器生成 SPIR-V 字节码,并通过对等效 DXR 语言原语的映射扩展支持 `KHR_ray_tracing`,从而让 DXR 着色器可在 Vulkan 上运行。
 
 #heading(level: 2)[着色器阶段]
-与像素、顶点着色器阶段不同,光线追踪着色器阶段没有显式的新 profile 名称,所有光线追踪阶段都用 lib\_6\_3 或 lib\_6\_4 目标 profile 编译。阶段由入口点上的注解标识:\[shader("raygeneration")\] 声明光线生成着色器入口,类似地有相交着色器 \[shader("intersection")\]、命中着色器 \[shader("closesthit")\] 或 \[shader("anyhit")\]、未命中着色器 \[shader("miss")\]。
+与像素、顶点着色器阶段不同,光线追踪着色器阶段没有显式的新 profile 名称,所有光线追踪阶段都用 `lib_6_3` 或 `lib_6_4` 目标 profile 编译。阶段由入口点上的注解标识:\[shader("raygeneration")\] 声明光线生成着色器入口,类似地有相交着色器 \[shader("intersection")\]、命中着色器 \[shader("closesthit")\] 或 \[shader("anyhit")\]、未命中着色器 \[shader("miss")\]。
 
 #heading(level: 2)[内建变量与函数]
 DXR 与 GLSL 为光线追踪着色器声明了非常相似的内建变量集合,语义相近。GitHub 上的 DXC 仓库 \[9\] 包含 HLSL 与 SPIR-V 映射的详尽文档。
 
 #heading(level: 2)[着色器记录缓冲与局部根签名]
-DXR 与 #h(0pt, weak: true);VK\_KHR\_ray\_tracing\_pipeline#h(0pt, weak: true); 的一个重要差异是逐对象资源绑定。两者都定义着色器记录表,可存储特定几何实例与着色器阶段组合专属的数据。DXR 中记录表可包含常量值与资源绑定信息(局部根签名),而 Vulkan 只允许常量值,没有与局部根签名对等的图元。因此移植到 Vulkan 时,利用局部根签名做逐记录资源绑定的 DXR 着色器需改为仅在着色器记录中使用常量值。记录中的常量通过注解 \[\[vk::#h(0pt, weak: true);shader\_record\_nv#h(0pt, weak: true);\]\] 暴露给 HLSL,该注解只能用于常量缓冲声明;它及所有 \[\[vk::\*\]\] 命名约定的注解都是 Vulkan 专属,但编译到 DXIL 时会被忽略,因此同一份着色器代码可同时用于 Vulkan 与 DXR。
+DXR 与 `VK_KHR_ray_tracing_pipeline` 的一个重要差异是逐对象资源绑定。两者都定义着色器记录表,可存储特定几何实例与着色器阶段组合专属的数据。DXR 中记录表可包含常量值与资源绑定信息(局部根签名),而 Vulkan 只允许常量值,没有与局部根签名对等的图元。因此移植到 Vulkan 时,利用局部根签名做逐记录资源绑定的 DXR 着色器需改为仅在着色器记录中使用常量值。记录中的常量通过注解 \[\[vk::`shader_record_nv`\]\] 暴露给 HLSL,该注解只能用于常量缓冲声明;它及所有 \[\[vk::\*\]\] 命名约定的注解都是 Vulkan 专属,但编译到 DXIL 时会被忽略,因此同一份着色器代码可同时用于 Vulkan 与 DXR。
 
 #heading(level: 2)[16.6　光线追踪着色器示例]
-下面以用光线追踪计算环境光遮蔽(AO)的 GLSL 代码为例,结果见图 16-3。系统使用一个光线生成着色器与一个未命中着色器,没有其他类型的光线追踪着色器。光线生成着色器每像素调用一次,每次先查找像素对应的世界空间位置与法线,再初始化射线载荷并追踪一条光线;利用"未命中着色器仅在光线报告无相交时调用"这一点,未命中着色器在载荷中置位表示该方向未被遮挡,光线生成着色器随后读载荷判断是否被遮挡。射线载荷结构定义在 ao\_shared.h 中,供光线生成与未命中着色器共同包含(清单 16-1)。
+下面以用光线追踪计算环境光遮蔽(AO)的 GLSL 代码为例,结果见图 16-3。系统使用一个光线生成着色器与一个未命中着色器,没有其他类型的光线追踪着色器。光线生成着色器每像素调用一次,每次先查找像素对应的世界空间位置与法线,再初始化射线载荷并追踪一条光线;利用"未命中着色器仅在光线报告无相交时调用"这一点,未命中着色器在载荷中置位表示该方向未被遮挡,光线生成着色器随后读载荷判断是否被遮挡。射线载荷结构定义在 `ao_shared.h` 中,供光线生成与未命中着色器共同包含(清单 16-1)。
 
 #fig([图 16-3], [用本章示例代码生成的光线追踪环境光遮蔽。], image("../figures/ch16_fig03.png", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 16-1　ao\_shared.h。]
+清单 16-1　`ao_shared.h`。]
 ```
     struct RayPayload // Define a ray payload.
     {
@@ -212,7 +212,7 @@ vkEnumerateDeviceExtensionProperties().
 In Listing 16-5, NVVK_CHECK() prints a message and throws an error if it was
 given a VkResult other than VK_SUCCESS, and AreExtensionsIncluded()
 ```
-NVVK\_CHECK() 在收到除 VK\_SUCCESS 外的 VkResult 时打印信息并抛错;#h(0pt, weak: true);AreExtensionsIncluded#h(0pt, weak: true);() 返回其第一参数中的所有字符串是否包含在第二参数的 #h(0pt, weak: true);VkExtensionProperties#h(0pt, weak: true); 向量中。接着,清单 16-6 将扩展了 #h(0pt, weak: true);VkPhysicalDeviceRayTracingPipelinePropertiesKHR#h(0pt, weak: true); 的 #h(0pt, weak: true);VkPhysicalDeviceProperties2#h(0pt, weak: true); 传给 #h(0pt, weak: true);vkGetPhysicalDeviceProperties2#h(0pt, weak: true);(),得到光线追踪管线属性(含 16.10 节所用的 SBT 属性)。然后构造包含 #h(0pt, weak: true);VkPhysicalDeviceFeatures2#h(0pt, weak: true);、#h(0pt, weak: true);VkPhysicalDeviceAccelerationStructureFeaturesKHR#h(0pt, weak: true); 与 #h(0pt, weak: true);VkPhysicalDeviceRayTracingPipelineFeaturesKHR#h(0pt, weak: true); 的结构链,查询
+$"NVVK"_("CHECK")()$ 在收到除 `VK_SUCCESS` 外的 VkResult 时打印信息并抛错;AreExtensionsIncluded() 返回其第一参数中的所有字符串是否包含在第二参数的 VkExtensionProperties 向量中。接着,清单 16-6 将扩展了 VkPhysicalDeviceRayTracingPipelinePropertiesKHR 的 VkPhysicalDeviceProperties2 传给 vkGetPhysicalDeviceProperties2(),得到光线追踪管线属性(含 16.10 节所用的 SBT 属性)。然后构造包含 VkPhysicalDeviceFeatures2、VkPhysicalDeviceAccelerationStructureFeaturesKHR 与 VkPhysicalDeviceRayTracingPipelineFeaturesKHR 的结构链,查询
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -267,7 +267,7 @@ NVVK\_CHECK() 在收到除 VK\_SUCCESS 外的 VkResult 时打印信息并抛错;
 ```
 支持哪些特性。用扩展列表与该结构链作为要启用的特性列表创建 VkDevice,如所示。
 
-最后获取各扩展函数的地址。例如本章示例用 #h(0pt, weak: true);vkGetDeviceProcAddr#h(0pt, weak: true);() 加载 #h(0pt, weak: true);vkCmdTraceRaysKHR#h(0pt, weak: true);(),并定义调用该函数指针的包装(清单 16-8)。完整函数列表从略,见 \[12, nvvk\/extensions\_vk.cpp, 第 815 行\]。
+最后获取各扩展函数的地址。例如本章示例用 vkGetDeviceProcAddr() 加载 vkCmdTraceRaysKHR(),并定义调用该函数指针的包装(清单 16-8)。完整函数列表从略,见 \[12, nvvk\/`extensions_vk.cpp`, 第 815 行\]。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -303,14 +303,14 @@ NVVK\_CHECK() 在收到除 VK\_SUCCESS 外的 VkResult 时打印信息并抛错;
 初始化 VkDevice 后,下一步是指定场景几何并据此构建光线追踪加速结构。光线追踪依赖求射线\/场景交。设想一个含 n 个三角形的网格,朴素算法逐三角形测试需 O(n),对大场景过于昂贵;加速结构如包围体层次(BVH)按三角形在网格中的位置将其分组为包围盒树(图 16-4),利用树结构可把给定射线的潜在相交数大减,例如从 O(n) 到 O(log n)。由于三维场景通常含多个对象,Vulkan 用两级加速结构格式,可表示具有不同变换与材质属性的对象实例:顶层加速结构(TLAS)是实例的加速结构,每个实例指向一个底层加速结构(BLAS),并含该实例化 BLAS 的仿射变换矩阵、24 位
 
 #fig([图 16-4], [左:七个三角形图元使用包围体层次的一种可能底层加速结构;右:该 BLAS 的树表示。], image("../figures/ch16_fig04.png", width: 11.98cm))
-#fig([图 16-5], [三个实例指向两个底层结构之一的顶层加速结构。BLAS 0 含三角形几何,BLAS 1 含包围自定义球体图元的 AABB(使用相交着色器)。TLAS 含两个实例。], image("../figures/ch16_fig05.png", width: 12.49cm))
+#fig([图 16-5], [三个实例指向两个底层结构之一的顶层加速结构。BLAS 0 含三角形几何,BLAS 1 含包围自定义球体图元的 AABB(使用相交着色器)。TLAS 含两个实例。], image("../figures/zh_ch16_fig05.png", width: 12.49cm))
 实例 ID 与 32 位着色器偏移索引。多个实例可指向同一 BLAS。BLAS 可以是三角形加速结构或轴对齐包围盒(AABB)加速结构:前者适合网格;后者的每个 AABB 表示一个程序化对象,由对应相交着色器定义而非网格。每当射线与 AABB 相交,设备就调用对应相交着色器确定射线是否以及在哪与程序化对象相交。
 
 #note([BLAS 0 的一个实例与 BLAS 1 的一个实例。])
-这种两级方法在构建灵活性与遍历性能间取得良好平衡:可只重建变形网格的个别 BLAS 而不重建整个场景,动画实例变换只需重建 TLAS。构建 BLAS 或 TLAS 时,先描述对象(三角形、AABB 或实例),再调用 #h(0pt, weak: true);vkCmdBuildAccelerationStructuresKHR#h(0pt, weak: true);() 在 GPU 上生成加速结构。由于描述与表示几何的方式众多,描述场景是构建加速结构的首要挑战。几何会随时间变化,因此加速结构常需修改:对象变化时可在重建与重新拟合间选择。拓扑或图元数量变化时必须重建;仅移动图元而不增删时可选重新拟合,它保留树结构且更快,但追踪可能不如重建高效。下面介绍如何构建加速结构,并概述重新拟合与压缩。
+这种两级方法在构建灵活性与遍历性能间取得良好平衡:可只重建变形网格的个别 BLAS 而不重建整个场景,动画实例变换只需重建 TLAS。构建 BLAS 或 TLAS 时,先描述对象(三角形、AABB 或实例),再调用 vkCmdBuildAccelerationStructuresKHR() 在 GPU 上生成加速结构。由于描述与表示几何的方式众多,描述场景是构建加速结构的首要挑战。几何会随时间变化,因此加速结构常需修改:对象变化时可在重建与重新拟合间选择。拓扑或图元数量变化时必须重建;仅移动图元而不增删时可选重新拟合,它保留树结构且更快,但追踪可能不如重建高效。下面介绍如何构建加速结构,并概述重新拟合与压缩。
 
 #heading(level: 2)[底层加速结构构建]
-BLAS 与 TLAS 构建都含六步:1. 获取几何缓冲的主机或设备地址。2. 用一个或多个 #h(0pt, weak: true);VkAccelerationStructureGeometryKHR#h(0pt, weak: true); 描述实例几何(指向三角形、AABB 或实例图元),并用 #h(0pt, weak: true);VkAccelerationStructureBuildRangeInfoKHR#h(0pt, weak: true); 给出图元数与偏移。3. 确定 AS 及构建所需暂存空间的最坏情况内存需求。4. 创建空的加速结构及其底层 VkBuffer。5. 分配暂存空间。
+BLAS 与 TLAS 构建都含六步:1. 获取几何缓冲的主机或设备地址。2. 用一个或多个 VkAccelerationStructureGeometryKHR 描述实例几何(指向三角形、AABB 或实例图元),并用 VkAccelerationStructureBuildRangeInfoKHR 给出图元数与偏移。3. 确定 AS 及构建所需暂存空间的最坏情况内存需求。4. 创建空的加速结构及其底层 VkBuffer。5. 分配暂存空间。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -332,7 +332,7 @@ VkAccelerationStructureGeometryTrianglesDataKHR.
   triangles.maxVertex = uint32_t(objVertices.size() - 1);
   triangles.transformData = {0}; // No transform
 ```
-6. 用填好的 #h(0pt, weak: true);VkAccelerationStructureBuildSizesInfoKHR#h(0pt, weak: true); 与范围信息调用 #h(0pt, weak: true);vkCmdBuildAccelerationStructuresKHR#h(0pt, weak: true);() 将几何构建进加速结构。这些函数也可一次构建多个加速结构或在主机而非设备上构建;主机构建有助于跨系统进一步并行,但并非所有实现都支持。清单 16-9 至 16-15 演示把网格顶点与索引缓冲上传到设备并用 #h(0pt, weak: true);vkGetBufferDeviceAddress#h(0pt, weak: true);() 获取设备地址后,在设备上构建单个 BLAS 与 TLAS。先创建 #h(0pt, weak: true);VkAccelerationStructureGeometryTrianglesDataKHR#h(0pt, weak: true);(清单 16-9),指定顶点与可选索引的位置、格式和长度;transformData 可指向主机或设备上的 #h(0pt, weak: true);VkTransformMatrixKHR#h(0pt, weak: true);(3×4 仿射变换矩阵),在构建 BLAS 前变换顶点,也可零初始化为单位变换。
+6. 用填好的 VkAccelerationStructureBuildSizesInfoKHR 与范围信息调用 vkCmdBuildAccelerationStructuresKHR() 将几何构建进加速结构。这些函数也可一次构建多个加速结构或在主机而非设备上构建;主机构建有助于跨系统进一步并行,但并非所有实现都支持。清单 16-9 至 16-15 演示把网格顶点与索引缓冲上传到设备并用 vkGetBufferDeviceAddress() 获取设备地址后,在设备上构建单个 BLAS 与 TLAS。先创建 VkAccelerationStructureGeometryTrianglesDataKHR(清单 16-9),指定顶点与可选索引的位置、格式和长度;transformData 可指向主机或设备上的 VkTransformMatrixKHR(3×4 仿射变换矩阵),在构建 BLAS 前变换顶点,也可零初始化为单位变换。
 
 另外,把每个顶点的 X 分量设为浮点 NaN 可把三角形标记为非活动(与活动相对);类似地,把 AABB 最小顶点的 X 分量设为 NaN 可标记其为非活动。非活动对象对所有射线视为不可见,不应出现在加速
 
@@ -358,11 +358,11 @@ Next, create a VkAccelerationStructureBuildRangeInfoKHR object that
     rangeInfo.primitiveOffset = 0;
     rangeInfo.transformOffset = 0;
 ```
-结构中。但创建加速结构后再在活动与非活动间切换对象需要重建而非重新拟合(见 16.8.2 节)。用 #h(0pt, weak: true);VkAccelerationStructureGeometryKHR#h(0pt, weak: true);(在 C 中实现多态,表示三角形、AABB 或实例数据)指向上述 #h(0pt, weak: true);VkAccelerationStructureGeometryTrianglesDataKHR#h(0pt, weak: true);;并加标志禁用该几何上的任意命中着色器以提升追踪性能(清单 16-10)。
+结构中。但创建加速结构后再在活动与非活动间切换对象需要重建而非重新拟合(见 16.8.2 节)。用 VkAccelerationStructureGeometryKHR(在 C 中实现多态,表示三角形、AABB 或实例数据)指向上述 VkAccelerationStructureGeometryTrianglesDataKHR;并加标志禁用该几何上的任意命中着色器以提升追踪性能(清单 16-10)。
 
 指定从哪个顶点开始构建、AS 中的图元数(三角形、AABB 或实例)以及顶点、索引与变换矩阵缓冲的字节偏移(清单 16-11)。
 
-要查询最坏情况内存需求与暂存空间,先部分填写 #h(0pt, weak: true);VkAccelerationStructureBuildGeometryInfoKHR#h(0pt, weak: true);,再调用 #h(0pt, weak: true);vkGetAccelerationStructureBuildSizesKHR#h(0pt, weak: true);()(清单 16-12)。#h(0pt, weak: true);VkAccelerationStructureBuildGeometryInfoKHR#h(0pt, weak: true); 指向要构建进 BLAS 的几何数组及构建设置:此处设置为 BLAS(而非 TLAS)、构建(而非重新拟合)、偏好快速追踪(而非快速构建)。接着创建用作加速结构底层内存的缓冲,使用 #h(0pt, weak: true);ACCELERATION\_STRUCTURE\_STORAGE#h(0pt, weak: true);、#h(0pt, weak: true);SHADER\_DEVICE\_ADDRESS#h(0pt, weak: true); 与 STORAGE\_BUFFER 用途位。此例中,
+要查询最坏情况内存需求与暂存空间,先部分填写 VkAccelerationStructureBuildGeometryInfoKHR,再调用 vkGetAccelerationStructureBuildSizesKHR()(清单 16-12)。VkAccelerationStructureBuildGeometryInfoKHR 指向要构建进 BLAS 的几何数组及构建设置:此处设置为 BLAS(而非 TLAS)、构建(而非重新拟合)、偏好快速追踪(而非快速构建)。接着创建用作加速结构底层内存的缓冲,使用 `ACCELERATION_STRUCTURE_STORAGE`、`SHADER_DEVICE_ADDRESS` 与 `STORAGE_BUFFER` 用途位。此例中,
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -420,7 +420,7 @@ Next, create a VkAccelerationStructureBuildRangeInfoKHR object that
     // Output pointer to store sizes
     &sizeInfo);
 ```
-allocator 是内存分配器,即 NVIDIA DesignWorks 示例 \[11\] 中 nvvk::AllocatorDma 内存子分配类的实例。然后创建使用该缓冲的加速结构 #h(0pt, weak: true);vkCreateAccelerationStructureKHR#h(0pt, weak: true);(),并把它加入 buildInfo(清单 16-13)。
+allocator 是内存分配器,即 NVIDIA DesignWorks 示例 \[11\] 中 nvvk::AllocatorDma 内存子分配类的实例。然后创建使用该缓冲的加速结构 vkCreateAccelerationStructureKHR(),并把它加入 buildInfo(清单 16-13)。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -447,9 +447,9 @@ Finally, call vkCmdBuildAccelerationStructuresKHR() with an infoCount of
 ```
 然后分配暂存数据缓冲,并在 buildInfo 中使用其设备地址(清单 16-14)。
 
-以 infoCount 为 1 记录构建加速结构的命令。由于该函数接收 #h(0pt, weak: true);VkAccelerationStructureBuildRangeInfoKHR#h(0pt, weak: true); 指针数组,需事先取得指向 rangeInfo 的指针(清单 16-15)。
+以 infoCount 为 1 记录构建加速结构的命令。由于该函数接收 VkAccelerationStructureBuildRangeInfoKHR 指针数组,需事先取得指向 rangeInfo 的指针(清单 16-15)。
 
-命令缓冲完成后加速结构即构建完毕。可提交并并行运行多个加速结构构建,但两个构建不能同时使用同一暂存空间或目标加速结构。因此多 acceleration structure 构建有两种选择:分配任一单个结构所需的最大暂存空间,并用管线屏障串行化构建;或为所有结构一次性构建分配足够暂存空间并去掉屏障。若设备支持间接构建,还可用 #h(0pt, weak: true);vkCmdBuildAccelerationStructuresIndirectKHR#h(0pt, weak: true);() 由设备指定构建信息。
+命令缓冲完成后加速结构即构建完毕。可提交并并行运行多个加速结构构建,但两个构建不能同时使用同一暂存空间或目标加速结构。因此多 acceleration structure 构建有两种选择:分配任一单个结构所需的最大暂存空间,并用管线屏障串行化构建;或为所有结构一次性构建分配足够暂存空间并去掉屏障。若设备支持间接构建,还可用 vkCmdBuildAccelerationStructuresIndirectKHR() 由设备指定构建信息。
 
 #heading(level: 2)[顶层加速结构构建]
 TLAS 由实例构建,每个实例含一个 BLAS 的地址,因此先获取一个或多个 BLAS 的设备地址。清单 16-16 中 TLAS 只含单个实例。
@@ -485,7 +485,7 @@ TLAS 由实例构建,每个实例含一个 BLAS 的地址,因此先获取一个�
   instance.flags = VK_GEOMETRY_INSTANCE_TRIANGLE_FACING_CULL_DISABLE_BIT_KHR;
   instance.accelerationStructureReference = blasAddress;
 ```
-清单 16-17 展示用 #h(0pt, weak: true);VkAccelerationStructureInstanceKHR#h(0pt, weak: true); 指定实例。其 transform 字段是 3×4 仿射变换矩阵,可用于以不同变换实例化 BLAS;效果相当于每个顶点 (x,y,z) 被式 (16.1) 替换:
+清单 16-17 展示用 VkAccelerationStructureInstanceKHR 指定实例。其 transform 字段是 3×4 仿射变换矩阵,可用于以不同变换实例化 BLAS;效果相当于每个顶点 (x,y,z) 被式 (16.1) 替换:
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -507,9 +507,9 @@ TLAS 由实例构建,每个实例含一个 BLAS 的地址,因此先获取一个�
 
 ```
 ```
-并创建前述的 #h(0pt, weak: true);VkAccelerationStructureBuildRangeInfoKHR#h(0pt, weak: true);(清单 16-19)。
+并创建前述的 VkAccelerationStructureBuildRangeInfoKHR(清单 16-19)。
 
-接着,与构建 BLAS 时用封装在 #h(0pt, weak: true);VkAccelerationStructureGeometryKHR#h(0pt, weak: true); 中的 #h(0pt, weak: true);VkAccelerationStructureGeometryTrianglesDataKHR#h(0pt, weak: true); 指向三角形数据类似,用 #h(0pt, weak: true);VkAccelerationStructureGeometryInstancesDataKHR#h(0pt, weak: true); 指向实例缓冲并封装在 #h(0pt, weak: true);VkAccelerationStructureGeometryKHR#h(0pt, weak: true); 中。此处 #h(0pt, weak: true);GetBufferDeviceAddress#h(0pt, weak: true);() 用 #h(0pt, weak: true);vkGetBufferDeviceAddress#h(0pt, weak: true);() 返回缓冲设备地址(清单 16-20)。
+接着,与构建 BLAS 时用封装在 VkAccelerationStructureGeometryKHR 中的 VkAccelerationStructureGeometryTrianglesDataKHR 指向三角形数据类似,用 VkAccelerationStructureGeometryInstancesDataKHR 指向实例缓冲并封装在 VkAccelerationStructureGeometryKHR 中。此处 GetBufferDeviceAddress() 用 vkGetBufferDeviceAddress() 返回缓冲设备地址(清单 16-20)。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -568,7 +568,7 @@ and VkAccelerationStructureBuildRangeInfoKHR structures in the same
   VkAccelerationStructureCreateInfoKHR createInfo {
       VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_CREATE_INFO_KHR};
 ```
-再以与构建 BLAS 相同的方式从 #h(0pt, weak: true);VkAccelerationStructureGeometryKHR#h(0pt, weak: true); 与 #h(0pt, weak: true);VkAccelerationStructureBuildRangeInfoKHR#h(0pt, weak: true); 创建 TLAS,只是把 type 设为 #h(0pt, weak: true);VK\_ACCELERATION\_STRUCTURE\_TYPE\_TOP\_LEVEL\_KHR#h(0pt, weak: true);(清单 16-21)。
+再以与构建 BLAS 相同的方式从 VkAccelerationStructureGeometryKHR 与 VkAccelerationStructureBuildRangeInfoKHR 创建 TLAS,只是把 type 设为 $"VK"_("ACCELERATION", "STRUCTURE", "TYPE", "TOP", "LEVEL", "KHR")($清单 16-21)。
 
 ```
 ```
@@ -596,15 +596,15 @@ and VkAccelerationStructureBuildRangeInfoKHR structures in the same
   )
 ]
 #heading(level: 2)[克隆加速结构]
-如清单 16-22,创建 #h(0pt, weak: true);VkCopyAccelerationStructureInfoKHR#h(0pt, weak: true);。src 为源、dst 为目标,mode 为 #h(0pt, weak: true);VK\_COPY\_ACCELERATION\_STRUCTURE\_MODE\_CLONE\_KHR#h(0pt, weak: true);。随后用命令缓冲调用 #h(0pt, weak: true);vkCmdCopyAccelerationStructureKHR#h(0pt, weak: true);()。目标结构必须以与源相同的参数创建。
+如清单 16-22,创建 VkCopyAccelerationStructureInfoKHR。src 为源、dst 为目标,mode 为 `VK_COPY_ACCELERATION_STRUCTURE_MODE_CLONE_KHR`。随后用命令缓冲调用 vkCmdCopyAccelerationStructureKHR()。目标结构必须以与源相同的参数创建。
 
 #heading(level: 2)[重新拟合加速结构]
-若几何变化,只要满足以下条件即可重新拟合:；创建时带 #h(0pt, weak: true);VK\_BUILD\_ACCELERATION\_STRUCTURE\_ALLOW\_UPDATE\_BIT\_KHR#h(0pt, weak: true);;；几何数量未变;；更新 BLAS 时只发生变形;
+若几何变化,只要满足以下条件即可重新拟合:；创建时带 `VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_UPDATE_BIT_KHR`;；几何数量未变;；更新 BLAS 时只发生变形;
 
 #block(width: 100%, above: 0.4em, below: 0.5em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.35em, justify: true)
   #grid(columns: (1.1em, 1fr), column-gutter: 0.15em, row-gutter: 0.35em, align: (left + top, left + top),
-    [#text(fill: accent)[•]], [更新 BLAS 时 geometry.triangles.transformData 未从 NULL 变为非 NULL;；所有 flag、format、range、type 成员与上次构建时相同 \[5\]。例如顶点与 AABB 数量不得变、每次调用的索引缓冲内容(若有)必须一致、图元不得在活动与非活动间切换。对使用 BVH 的实现,这相当于重新拟合 BVH 节点以适应新几何,而不改树结构或内存量;通常比重建 BVH 快,但追踪效率可能较低,且变形越大效率下降越明显。因此有若干策略决定何时重建或重新拟合。Sjoholm \[13\] 建议重建 TLAS、把 BLAS 重建分摊到多帧、大而不规则变形后重建可见 BLAS,否则重新拟合或在可避免视觉错误时跳过更新。更新时调用 vkCmdBuildAccelerationStructuresKHR(),但把 srcAccelerationStructure 与 dstAccelerationStructure 都设为待更新结构,mode 设为 VK\_BUILD\_ACCELERATION\_STRUCTURE\_MODE\_UPDATE\_KHR。],
+    [#text(fill: accent)[•]], [更新 BLAS 时 geometry.triangles.transformData 未从 NULL 变为非 NULL;；所有 flag、format、range、type 成员与上次构建时相同 \[5\]。例如顶点与 AABB 数量不得变、每次调用的索引缓冲内容(若有)必须一致、图元不得在活动与非活动间切换。对使用 BVH 的实现,这相当于重新拟合 BVH 节点以适应新几何,而不改树结构或内存量;通常比重建 BVH 快,但追踪效率可能较低,且变形越大效率下降越明显。因此有若干策略决定何时重建或重新拟合。Sjoholm \[13\] 建议重建 TLAS、把 BLAS 重建分摊到多帧、大而不规则变形后重建可见 BLAS,否则重新拟合或在可避免视觉错误时跳过更新。更新时调用 vkCmdBuildAccelerationStructuresKHR(),但把 srcAccelerationStructure 与 dstAccelerationStructure 都设为待更新结构,mode 设为 `VK_BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR`。],
   )
 ]
 #heading(level: 2)[压缩加速结构]
@@ -648,7 +648,7 @@ and VkAccelerationStructureBuildRangeInfoKHR structures in the same
 
   (end, submit, and wait for the command buffer...)
 ```
-第一阶段的结构创建时必须设置 #h(0pt, weak: true);VK\_BUILD\_ACCELERATION\_STRUCTURE\_ALLOW\_COMPACTION\_BIT\_KHR#h(0pt, weak: true);。记录构建命令后,记录管线屏障等待完成,再用指向 #h(0pt, weak: true);VK\_QUERY\_TYPE\_ACCELERATION\_STRUCTURE\_COMPACTED\_SIZE\_KHR#h(0pt, weak: true); 查询池的 #h(0pt, weak: true);vkCmdWriteAccelerationStructuresPropertiesKHR#h(0pt, weak: true);() 查询压缩后大小;该函数也可一次查询多个结构的压缩大小并写入查询池连续元素。
+第一阶段的结构创建时必须设置 `VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_COMPACTION_BIT_KHR`。记录构建命令后,记录管线屏障等待完成,再用指向 `VK_QUERY_TYPE_ACCELERATION_STRUCTURE_COMPACTED_SIZE_KHR` 查询池的 vkCmdWriteAccelerationStructuresPropertiesKHR() 查询压缩后大小;该函数也可一次查询多个结构的压缩大小并写入查询池连续元素。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -663,10 +663,10 @@ and VkAccelerationStructureBuildRangeInfoKHR structures in the same
 ```
 ```
 ```
-重要是检查 compactedSize 是否小于原始大小;若相同则无需压缩复制。接着创建缓冲至少 compactedSize 字节的目标结构,再用 #h(0pt, weak: true);vkCmdCopyAccelerationStructureKHR#h(0pt, weak: true);(),src 为未压缩结构、dst 为新结构、mode 为 #h(0pt, weak: true);VK\_COPY\_ACCELERATION\_STRUCTURE\_MODE\_COMPACT\_KHR#h(0pt, weak: true);(清单 16-24)。
+重要是检查 compactedSize 是否小于原始大小;若相同则无需压缩复制。接着创建缓冲至少 compactedSize 字节的目标结构,再用 vkCmdCopyAccelerationStructureKHR(),src 为未压缩结构、dst 为新结构、mode 为 $"VK"_("COPY", "ACCELERATION", "STRUCTURE", "MODE", "COMPACT", "KHR")($清单 16-24)。
 
 #heading(level: 2)[序列化与反序列化加速结构]
-序列化时先获取序列化数据大小:创建 #h(0pt, weak: true);VK\_QUERY\_TYPE\_ACCELERATION\_STRUCTURE\_SERIALIZATION\_SIZE\_KHR#h(0pt, weak: true); 类型的查询池,用该结构、查询池与上述 queryType 调用 #h(0pt, weak: true);vkCmdWriteAccelerationStructuresPropertiesKHR#h(0pt, weak: true);(),再从查询池读取大小。分配至少所需大小的内存后,调用 #h(0pt, weak: true);vkCmdCopyAccelerationStructureToMemoryKHR#h(0pt, weak: true);(),其 #h(0pt, weak: true);VkCopyAccelerationStructureToMemoryInfoKHR#h(0pt, weak: true); 的 src 设为加速结构、dst.deviceAddress 设为内存设备地址、mode 为 #h(0pt, weak: true);VK\_COPY\_ACCELERATION\_STRUCTURE\_MODE\_SERIALIZE\_KHR#h(0pt, weak: true);。随后可从设备内存取回序列化数据并在他处使用。在另一设备反序列化前先确认格式兼容:用设备、序列化数据指针与接收结果的 #h(0pt, weak: true);VkAccelerationStructureCompatibilityKHR#h(0pt, weak: true); 变量调用 #h(0pt, weak: true);vkGetDeviceAccelerationStructureCompatibilityKHR#h(0pt, weak: true);()(清单 16-25)。
+序列化时先获取序列化数据大小:创建 `VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR` 类型的查询池,用该结构、查询池与上述 queryType 调用 vkCmdWriteAccelerationStructuresPropertiesKHR(),再从查询池读取大小。分配至少所需大小的内存后,调用 vkCmdCopyAccelerationStructureToMemoryKHR(),其 VkCopyAccelerationStructureToMemoryInfoKHR 的 src 设为加速结构、dst.deviceAddress 设为内存设备地址、mode 为 `VK_COPY_ACCELERATION_STRUCTURE_MODE_SERIALIZE_KHR`。随后可从设备内存取回序列化数据并在他处使用。在另一设备反序列化前先确认格式兼容:用设备、序列化数据指针与接收结果的 VkAccelerationStructureCompatibilityKHR 变量调用 vkGetDeviceAccelerationStructureCompatibilityKHR()(清单 16-25)。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -681,13 +681,13 @@ and VkAccelerationStructureBuildRangeInfoKHR structures in the same
     device, &versionInfo , &isCompatible);
 ```
 
-若兼容性变量等于 #h(0pt, weak: true);VK\_ACCELERATION\_STRUCTURE\_COMPATIBILITY\_COMPATIBLE\_KHR#h(0pt, weak: true); 即兼容。反序列化时分配空间并上传数据,再分配至少原结构大小的结构,调用 #h(0pt, weak: true);vkCmdCopyMemoryToAccelerationStructureKHR#h(0pt, weak: true);();其 src.deviceAddress 指向设备上的序列化数据、dst 为目标结构、mode 为 #h(0pt, weak: true);VK\_COPY\_ACCELERATION\_STRUCTURE\_MODE\_DESERIALIZE\_KHR#h(0pt, weak: true);。
+若兼容性变量等于 `VK_ACCELERATION_STRUCTURE_COMPATIBILITY_COMPATIBLE_KHR` 即兼容。反序列化时分配空间并上传数据,再分配至少原结构大小的结构,调用 vkCmdCopyMemoryToAccelerationStructureKHR();其 src.deviceAddress 指向设备上的序列化数据、dst 为目标结构、mode 为 `VK_COPY_ACCELERATION_STRUCTURE_MODE_DESERIALIZE_KHR`。
 
 #heading(level: 2)[描述符集布局与管线布局]
 回忆 Vulkan 中着色器通过描述符访问资源,描述符包含在从描述符池分配的描述符集中。描述符集布局类似函数签名,说明管线可通过描述符绑定访问哪些类型的描述符;管线使用管线布局,其中包含描述符集布局与推送常量范围。
 
 #fig([图 16-6], [《雷神之锤 II RTX》中展示的 Vulkan 光线追踪。], image("../figures/ch16_fig06.png", width: 11.98cm))
-Vulkan 光线追踪引入若干新着色器阶段,例如在让描述符绑定与推送常量对这些阶段可见时使用。新阶段标志有:#h(0pt, weak: true);VK\_SHADER\_STAGE\_RAYGEN\_BIT\_KHR#h(0pt, weak: true);(光线生成)、#h(0pt, weak: true);VK\_SHADER\_STAGE\_ANY\_HIT\_BIT\_KHR#h(0pt, weak: true);(任意命中)、#h(0pt, weak: true);VK\_SHADER\_STAGE\_CLOSEST\_HIT\_BIT\_KHR#h(0pt, weak: true);(最近命中)、#h(0pt, weak: true);VK\_SHADER\_STAGE\_MISS\_BIT\_KHR#h(0pt, weak: true);(未命中)、#h(0pt, weak: true);VK\_SHADER\_STAGE\_INTERSECTION\_BIT\_KHR#h(0pt, weak: true);(相交)、#h(0pt, weak: true);VK\_SHADER\_STAGE\_CALLABLE\_BIT\_KHR#h(0pt, weak: true);(可调用)。此外还引入顶层加速结构的新描述符类型 #h(0pt, weak: true);VK\_DESCRIPTOR\_TYPE\_ACCELERATION\_STRUCTURE\_KHR#h(0pt, weak: true);。清单 16-26 创建含三个存储缓冲与一个 TLAS 的描述符集布局,及容纳一个该布局描述符集的描述符池;生成管线布局与分配描述符集与无光线追踪的 Vulkan 相同。
+Vulkan 光线追踪引入若干新着色器阶段,例如在让描述符绑定与推送常量对这些阶段可见时使用。新阶段标志有$:"VK"_("SHADER", "STAGE", "RAYGEN", "BIT", "KHR")($光线生成)、$"VK"_("SHADER", "STAGE", "ANY", "HIT", "BIT", "KHR")($任意命中)、$"VK"_("SHADER", "STAGE", "CLOSEST", "HIT", "BIT", "KHR")($最近命中)、$"VK"_("SHADER", "STAGE", "MISS", "BIT", "KHR")($未命中)、$"VK"_("SHADER", "STAGE", "INTERSECTION", "BIT", "KHR")($相交)、$"VK"_("SHADER", "STAGE", "CALLABLE", "BIT", "KHR")($可调用)。此外还引入顶层加速结构的新描述符类型 `VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR`。清单 16-26 创建含三个存储缓冲与一个 TLAS 的描述符集布局,及容纳一个该布局描述符集的描述符池;生成管线布局与分配描述符集与无光线追踪的 Vulkan 相同。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -716,12 +716,12 @@ Vulkan 中着色器包含在 SPIR-V 着色器模块中,一个模块可能含多�
     NVVK_CHECK(vkCreateShaderModule(
      device, &createInfo, nullptr, &aoRgen));
 ```
-中间表示格式,可由多种方式生成:GLSL 代码经 #h(0pt, weak: true);glslangValidator#h(0pt, weak: true); 独立进程或 shaderc 库;HLSL 代码经微软 DirectX Shader Compiler(DXC);C++ 代码经 Circle C++;Rust 代码经 rust-gpu。例如将含 GLSL 光线生成着色器的 ao.rgen 转为 ao.rgen.spv,可调用:
+中间表示格式,可由多种方式生成:GLSL 代码经 glslangValidator 独立进程或 shaderc 库;HLSL 代码经微软 DirectX Shader Compiler(DXC);C++ 代码经 Circle C++;Rust 代码经 rust-gpu。例如将含 GLSL 光线生成着色器的 ao.rgen 转为 ao.rgen.spv,可调用:
 
 ```
     glslangValidator --target-env vulkan1.2 -o ao.rgen.spv ao.rgen
 ```
-此处 #h(0pt, weak: true);glslangValidator#h(0pt, weak: true); 由 .rgen 扩展名判定其为光线生成着色器,也可用 -S 标志指定。GLSL 文件只能有一个名为 main 的入口点,而 SPIR-V 模块入口点可重命名、可链接、其他语言也无此限制。光线追踪着色器阶段用与其他阶段相同的接口指定。SPIR-V 二进制块可按清单 16-27 创建 VkShaderModule。
+此处 glslangValidator 由 .rgen 扩展名判定其为光线生成着色器,也可用 -S 标志指定。GLSL 文件只能有一个名为 main 的入口点,而 SPIR-V 模块入口点可重命名、可链接、其他语言也无此限制。光线追踪着色器阶段用与其他阶段相同的接口指定。SPIR-V 二进制块可按清单 16-27 创建 VkShaderModule。
 
 #heading(level: 2)[16.9　创建 Vulkan 光线追踪管线]
 前面介绍了 Vulkan 光线追踪管线的着色阶段,但它们只是管线的一部分。光线追踪管线
@@ -751,7 +751,7 @@ entry point of the second shader module, and the CHS() entry point of the third 
   pssci[ClosestHitIndex].module = closestHitShader;
   pssci[ClosestHitIndex].pName = "CHS";
 ```
-还包括固定功能遍历阶段与管线布局。本节展示如何配置着色器与管线其余部分以创建 Vulkan 光线追踪管线对象。光线追踪管线对象是光线生成、相交、最近命中、任意命中与未命中着色器的可能很大的集合,加上一整套光线追踪专用参数;它们是图形与计算管线对象在光线追踪中的对应物,向运行时提供执行管线所需的全部着色器与配置。创建步骤:1. 加载并编译着色器为 VkShaderModule;2. 把着色器入口聚合为 #h(0pt, weak: true);VkPipelineStageCreateInfo#h(0pt, weak: true); 数组;3. 创建 #h(0pt, weak: true);VkRayTracingShaderGroupCreateInfoKHR#h(0pt, weak: true); 数组,最终用于填充着色器绑定表;4. 用这两个数组与管线布局通过 #h(0pt, weak: true);vkCreateRayTracingPipelinesKHR#h(0pt, weak: true);() 创建光线追踪管线。着色器编译代码见上节,清单 16-28 展示入口聚合。
+还包括固定功能遍历阶段与管线布局。本节展示如何配置着色器与管线其余部分以创建 Vulkan 光线追踪管线对象。光线追踪管线对象是光线生成、相交、最近命中、任意命中与未命中着色器的可能很大的集合,加上一整套光线追踪专用参数;它们是图形与计算管线对象在光线追踪中的对应物,向运行时提供执行管线所需的全部着色器与配置。创建步骤:1. 加载并编译着色器为 VkShaderModule;2. 把着色器入口聚合为 VkPipelineStageCreateInfo 数组;3. 创建 VkRayTracingShaderGroupCreateInfoKHR 数组,最终用于填充着色器绑定表;4. 用这两个数组与管线布局通过 vkCreateRayTracingPipelinesKHR() 创建光线追踪管线。着色器编译代码见上节,清单 16-28 展示入口聚合。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -762,7 +762,7 @@ entry point of the second shader module, and the CHS() entry point of the third 
 #note([一个光线生成组、一个未命中组、一个命中组;生成组列出光线生成阶段索引;未命中组列出未命中阶段索引;命中组列出最近命中阶段索引,不使用任意命中或相交着色器。])
 ```
 ```
-该数组描述着色阶段,后面用于填充 #h(0pt, weak: true);VkRayTracingPipelineCreateInfoKHR#h(0pt, weak: true);。接着填充 #h(0pt, weak: true);VkRayTracingShaderGroupCreateInfoKHR#h(0pt, weak: true); 数组(清单 16-29)描述着色器组。最后把两个数组及附加参数(若做递归光线追踪,注意 #h(0pt, weak: true);maxRecursionDepth#h(0pt, weak: true);)填入 #h(0pt, weak: true);VkRayTracingPipelineCreateInfoKHR#h(0pt, weak: true);,调用 #h(0pt, weak: true);vkCreateRayTracingPipelinesKHR#h(0pt, weak: true);() 创建管线(清单 16-30)。创建后可绑定管线对象并开始分发射线,但还需先了解着色器绑定表。
+该数组描述着色阶段,后面用于填充 VkRayTracingPipelineCreateInfoKHR。接着填充 VkRayTracingShaderGroupCreateInfoKHR 数组(清单 16-29)描述着色器组。最后把两个数组及附加参数(若做递归光线追踪,注意 maxRecursionDepth)填入 VkRayTracingPipelineCreateInfoKHR,调用 vkCreateRayTracingPipelinesKHR() 创建管线(清单 16-30)。创建后可绑定管线对象并开始分发射线,但还需先了解着色器绑定表。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -849,7 +849,7 @@ API 用下列公式基于函数参数与加速结构数据计算 SBT 中命中�
 ```
 下一步获取管线中各着色器组的句柄,为 SBT 分配设备内存并把句柄复制进去(清单 16-32)。
 
-关于 SBT 创建有几点注意:第一,SBT 中着色器类型没有顺序要求,光线生成、命中与未命中组可任意排列;其次,注意对齐:组句柄大小不保证等于着色器组对齐大小。使用 #h(0pt, weak: true);VkPhysicalDeviceRayTracingPipelinePropertiesKHR#h(0pt, weak: true); 中字段,SBT 对齐完整要求如下:
+关于 SBT 创建有几点注意:第一,SBT 中着色器类型没有顺序要求,光线生成、命中与未命中组可任意排列;其次,注意对齐:组句柄大小不保证等于着色器组对齐大小。使用 VkPhysicalDeviceRayTracingPipelinePropertiesKHR 中字段,SBT 对齐完整要求如下:
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -878,7 +878,7 @@ The Vulkan command to dispatch rays, vkCmdTraceRaysKHR(), requires a
 #heading(level: 2)[16.11　光线分发]
 加速结构构建、着色器加载、光线追踪管线与着色器绑定表就绪后,应用即可分发射线:先绑定管线及所需描述符集与推送常量(清单 16-33,与前面示例略有不同)。
 
-#h(0pt, weak: true);vkCmdTraceRaysKHR#h(0pt, weak: true);() 需要命令缓冲句柄、各着色器阶段类型对应的 SBT 区域与三维网格分发维度。每个区域通过填写 #h(0pt, weak: true);VkStridedBufferRegionKHR#h(0pt, weak: true); 并传指针指定(清单 16-34)。若支持间接分发,还可用 #h(0pt, weak: true);vkCmdTraceRaysIndirectKHR#h(0pt, weak: true);() 由设备指定分发大小。记得包含必要的同步(如管线屏障),示例见清单 16-35。
+vkCmdTraceRaysKHR() 需要命令缓冲句柄、各着色器阶段类型对应的 SBT 区域与三维网格分发维度。每个区域通过填写 VkStridedBufferRegionKHR 并传指针指定(清单 16-34)。若支持间接分发,还可用 vkCmdTraceRaysIndirectKHR() 由设备指定分发大小。记得包含必要的同步(如管线屏障),示例见清单 16-35。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")

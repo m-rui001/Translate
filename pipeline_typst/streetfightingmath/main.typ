@@ -6,6 +6,7 @@
 
 #import "@preview/cetz:0.5.3": canvas, draw
 #import "theme.typ": *
+#show heading: set block(sticky: true)
 
 // ---------- 版式与字体 ----------
 #set document(

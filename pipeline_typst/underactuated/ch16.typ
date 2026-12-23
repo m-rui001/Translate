@@ -66,7 +66,7 @@ upright("subject to") quad & dot(upright(bold(x))) \( t_(c \, n) \) = f \( uprig
 
 相反，我们将把注意力集中在利用连续动力学、在整个状态空间中构造李雅普诺夫函数上。特别地，我们希望考虑如下面示意图所示形式的李雅普诺夫函数：它们沿极限环处处取值为零，而在远离极限环的地方严格为正。
 
-#ufig-box([#image("figures/limitCycleLyapunovCartoon.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/limitCycleLyapunovCartoon.svg", width: 80%)], caption: [在极限环上为零、在其他各处严格为正的李雅普诺夫函数示意。（为便于可视化，弧上删去了一小段。）])
 
 === 16.2.1 横向坐标
 
@@ -79,7 +79,7 @@ upright("subject to") quad & dot(upright(bold(x))) \( t_(c \, n) \) = f \( uprig
 
 给定原始坐标系中的状态 $upright(bold(x))$，我们必须定义一个到该新坐标系的光滑映射 $upright(bold(x)) arrow.r \( tau \, upright(bold(x))_perp \)$。例如，对于一个简单的环形振荡器，我们可能有：
 
-#ufig-box([#image("figures/transverseCoordinates.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/transverseCoordinates.svg", width: 80%)], caption: [沿环形振荡器极限环移动的坐标系。])
 
 一般地，对于 $n$ 维状态空间，$tau$ 总是一个标量，而 $upright(bold(x))_perp$ 是一个 $\( n - 1 \)$ 维向量，定义相对于 $upright(bold(x))^(*) \( tau \)$ 的其余坐标。事实上，尽管我们使用记号 $upright(bold(x))_perp$，该坐标系并不需要严格正交于轨道，只需是#emph[横向的]（即不平行）即可。定义了光滑映射 $upright(bold(x)) arrow.r \( tau \, upright(bold(x))_perp \)$ 之后，我们总可以在新坐标系中重写动力学：
 
@@ -114,7 +114,7 @@ dot(x)_2 = & - x_1 - alpha x_2 \( 1 - 1 / sqrt(x_1^2 + x_2^2) \) \, $)
 
 其中 $alpha$ 是一个正的标量增益。
 
-#ufig-box([#image("figures/ringOscillator.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/ringOscillator.svg", width: 80%)], caption: [环形振荡器的向量场。])
 
 如果我们取横向坐标为极坐标，并加以平移使得 $x_perp$ 在单位圆上为零，
 
@@ -139,7 +139,7 @@ dot(x)_perp = & - alpha x_perp . $)
 
 在围绕不动点进行李雅普诺夫分析的情形中，有一个重要的特例：对于稳定的线性系统，我们实际上有一套构造李雅普诺夫函数的现成方法。因此，对于非线性系统，我们常常发现，先在不动点附近线性化，并把线性系统的李雅普诺夫候选函数作为初始猜测来开始搜索是很方便的做法。同样的思路也可以推广到极限环分析。
 
-#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("figures/transversal_surfaces_1c.svg", width: 100%)], [#image("figures/transversal_surfaces_2c.svg", width: 100%)])], caption: none)
+#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("figures/transversal_surfaces_1c.svg", width: 100%)], [#image("figures/transversal_surfaces_2c.svg", width: 100%)])], caption: [横向曲面以及在横向坐标中定义的李雅普诺夫函数（引自 \[Manchester10b\]）。])
 
 特别地，让我们对横向动力学做一个线性近似：
 

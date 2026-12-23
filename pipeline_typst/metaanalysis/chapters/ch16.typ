@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(16)
+#counter(math.equation).update(0)
 = 第 16 章　报告和再现性 <reporting-reproducibility>
 
 #fig-block((image("../figures/ch16_ch16-0002_reporting.jpg", width: 100%),), none)
@@ -36,7 +38,7 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 #fig-block((image("../figures/ch16_ch16-0019_0_rproj4_col.png", width: 45%),), [图 16.4　R 项目加载完成界面])
 
-点击#strong[创建项目]后，#emph[R\_项目就设置好了。 \_R] 项目的一大特点是我们不必对要引用的文件使用#strong[绝对路径]。我们仅使用文件名，或者，如果文件位于（子）文件夹中，则使用文件夹和文件名。假设我们将数据集 #strong[data.xlsx] 存储在子文件夹“data”中。使用 #strong[{openxlsx}] 包（第 2.4 节），我们可以使用相对路径导入数据集。
+点击#strong[创建项目]后，#emph[R 项目就设置好了。 R] 项目的一大特点是我们不必对要引用的文件使用#strong[绝对路径]。我们仅使用文件名，或者，如果文件位于（子）文件夹中，则使用文件夹和文件名。假设我们将数据集 #strong[data.xlsx] 存储在子文件夹“data”中。使用 #strong[openxlsx] 包（第 2.4 节），我们可以使用相对路径导入数据集。
 
 #r-code("read_excel(\"data/data.xlsx\")")
 
@@ -111,16 +113,16 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 #fig-block((image("../figures/ch16_ch16-0052_0_osf2_col.png", width: 60%),), [图 16.10　OSF 项目设置界面])
 
 
-=== 16.3.2　#strong[{osfr}] 包和身份验证
+=== 16.3.2　#strong[osfr] 包和身份验证
 
-要通过 #emph[R] 直接访问我们的 OSF 存储库，我们可以使用 #strong[{osfr}] 包 @osfr#h(0pt)。在使用此包的功能之前，我们首先必须使用访问令牌进行身份验证。为此，我们使用 `osf_auth` 函数，为其提供我们刚刚收到的访问令牌（下面显示的令牌是虚构的）：
+要通过 #emph[R] 直接访问我们的 OSF 存储库，我们可以使用 #strong[osfr] 包 @osfr#h(0pt)。在使用此包的功能之前，我们首先必须使用访问令牌进行身份验证。为此，我们使用 `osf_auth` 函数，为其提供我们刚刚收到的访问令牌（下面显示的令牌是虚构的）：
 
 #r-code("library(osfr)\nosf_auth(\"AtmuMZ3pSuS7tceSMz2NNSAmVDNTzpm2Ud87\")")
 
 
 === 16.3.3　存储库设置
 
-使用 #strong[{osfr}]，我们现在可以使用 #emph[R] 初始化 OSF 存储库。想象一下，我们正在开发一个新的元分析项目，并且希望将数据以及 R Markdown 脚本上传到 OSF 存储库。存储库的名称应该是“元分析项目”。
+使用 #strong[osfr]，我们现在可以使用 #emph[R] 初始化 OSF 存储库。想象一下，我们正在开发一个新的元分析项目，并且希望将数据以及 R Markdown 脚本上传到 OSF 存储库。存储库的名称应该是“元分析项目”。
 
 要创建新存储库，可以使用`osf_create_project` 函数。我们将新的 OSF 存储库保存在 #emph[R] 中，名称为 `meta_analysis_project`。
 

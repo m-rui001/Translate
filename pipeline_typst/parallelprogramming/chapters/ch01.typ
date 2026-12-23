@@ -45,7 +45,7 @@ MPI 也很容易安装：有免费的实现可供下载，能安装在任意类 
 
 某些 MPI 安装或特定网络还可能带有专有的选项和环境变量。
 
-- mpich 及其衍生物（例如 Intel MPI 或 Cray MPI）提供了 `mpiexec` 选项，详见 \#link("https://www.mpich.org/static/docs/v3.1/www1/mpiexec.html")[https://www.mpich.org/static/docs/v3.1/www1/mpiexec.html]。
+- mpich 及其衍生物（例如 Intel MPI 或 Cray MPI）提供了 `mpiexec` 选项，详见 #link("https://www.mpich.org/static/docs/v3.1/www1/mpiexec.html")[https://www.mpich.org/static/docs/v3.1/www1/mpiexec.html]。
 
 #sec("1.4", "编译与运行 MPI 程序")
 
@@ -109,7 +109,7 @@ MPI 库本身是用 C 写的。不过，标准非常谨慎地区分 MPI 例程�
 
 然后调用 C API。
 
-boost 库有自己的 MPI 版本，但似乎已不再继续开发。最近一个致力于地道 C++ 风格支持的项目是 MPL（Message Passing Library），见 \#link("https://github.com/rabauke/mpl")[https://github.com/rabauke/mpl]。本书第 57.4 节给出了 MPL 注释与命令的索引。
+boost 库有自己的 MPI 版本，但似乎已不再继续开发。最近一个致力于地道 C++ 风格支持的项目是 MPL（Message Passing Library），见 #link("https://github.com/rabauke/mpl")[https://github.com/rabauke/mpl]。本书第 57.4 节给出了 MPL 注释与命令的索引。
 
 #notebox("MPL", [注释格式], [MPL 是一个仅含头文件的 C++ 库。本书中关于 MPL 用法的注释将以此形式标出。])
 
@@ -129,7 +129,7 @@ boost 库有自己的 MPI 版本，但似乎已不再继续开发。最近一个
 There is no matching specific subroutine for this generic subroutine call [MPI_Send]
 ```
 
-详情见 \#link("http://mpi-forum.org/docs/mpi-3.1/mpi31-report/node409.htm")[http://mpi-forum.org/docs/mpi-3.1/mpi31-report/node409.htm]。
+详情见 #link("http://mpi-forum.org/docs/mpi-3.1/mpi31-report/node409.htm")[http://mpi-forum.org/docs/mpi-3.1/mpi31-report/node409.htm]。
 
 #subsec("1.5.4", "Python")
 

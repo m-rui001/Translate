@@ -26,7 +26,7 @@ $ hat(theta) = V^(-1) sum_(t=1)^n a_t X_t quad "其中" quad V = sum_(t=1)^n a_t
 
 #eqn("(21.3)", $ n_a = (2 π(a) g(π) / ε²) log(1/δ) $)
 
-然后，恰好选择每个动作 a ∈ Supp(π) 的 n\_a 次，可确保
+然后，恰好选择每个动作 a ∈ Supp(π) 的 n#sub[a] 次，可确保
 
 #ceq($ V = sum_(a ∈ "Supp"(π)) n_a a a^T ⪰ (2 g(π) / ε²) log(1/δ) V(π) $)
 
@@ -40,7 +40,7 @@ $ hat(theta) = V^(-1) sum_(t=1)^n a_t X_t quad "其中" quad V = sum_(t=1)^n a_t
 
 集合 Supp(π) 有时被称为核心集（core set）。下面的定理刻画了核心集的大小和 g 的最小值。
 
-#thm("21.1", title: [基弗–沃尔福威茨])[设 A ⊂ R\^d 紧致且 span(A) = R\^d。以下三条等价：
+#thm("21.1", title: [基弗–沃尔福威茨])[设 A ⊂ R#super[d] 紧致且 span(A) = R#super[d]。以下三条等价：
 
 (a) π∗ 是 g 的极小元（minimiser）。
 (b) π∗ 是 f(π) = log det V(π) 的极大元（maximiser）。
@@ -50,7 +50,7 @@ $ hat(theta) = V^(-1) sum_(t=1)^n a_t X_t quad "其中" quad V = sum_(t=1)^n a_t
 
 #remark[使 f 最大化的设计称为 D-最优设计，因此该定理建立了 G-最优设计与 D-最优设计的等价性。]
 
-#proof[我们对有限的 A 给出证明；一般情形可通过取极限得到（习题 21.3）。当方便时，将分布 π 视为 R\^|A| 中的向量。你将在习题 21.1 和习题 21.2 中证明 f 是凹的，且
+#proof[我们对有限的 A 给出证明；一般情形可通过取极限得到（习题 21.3）。当方便时，将分布 π 视为 R#super[|A|] 中的向量。你将在习题 21.1 和习题 21.2 中证明 f 是凹的，且
 
 #eqn("(21.4)", $ (∇f (π))_a = ||a||²_(V(π)^(−1)) $)]
 

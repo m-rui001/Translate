@@ -483,12 +483,12 @@
 #mpiidx("MPI_Win_wait", "236") \
 #mpiidx("MPI_Wtick", "314") \
 #mpiidx("MPI_Wtime", "314") \
-#mpiidx("PMPI_", "??") \
-#mpiidx("PMPI_Aint_add", "??") \
-#mpiidx("PMPI_Aint_diff", "??") \
-#mpiidx("PMPI_Isend", "??") \
-#mpiidx("PMPI_Wtick", "??") \
-#mpiidx("PMPI_Wtime", "??") \
+#mpiidx("PMPI_", "—") \
+#mpiidx("PMPI_Aint_add", "—") \
+#mpiidx("PMPI_Aint_diff", "—") \
+#mpiidx("PMPI_Isend", "—") \
+#mpiidx("PMPI_Wtick", "—") \
+#mpiidx("PMPI_Wtime", "—") \
 ]
 
 == 58.1.2　所有数据类型（dtypes）（List of all dtypes）
@@ -499,56 +499,56 @@
 #set par(first-line-indent: 0pt, justify: false, leading: 0.60em, spacing: 0.32em)
 #set text(size: 7.7pt)
 #mpiidx("MPI_Offset", "265") \
-#mpiidx("_Bool", "??") \
-#mpiidx("bool", "??") \
-#mpiidx("char", "??") \
-#mpiidx("double", "??") \
-#mpiidx("enum", "??") \
-#mpiidx("float", "??") \
-#mpiidx("int", "??") \
-#mpiidx("long", "??") \
-#mpiidx("short", "??") \
-#mpiidx("wchar_t", "??") \
+#mpiidx("_Bool", "—") \
+#mpiidx("bool", "—") \
+#mpiidx("char", "—") \
+#mpiidx("double", "—") \
+#mpiidx("enum", "—") \
+#mpiidx("float", "—") \
+#mpiidx("int", "—") \
+#mpiidx("long", "—") \
+#mpiidx("short", "—") \
+#mpiidx("wchar_t", "—") \
 ]
 
 == 58.1.4　所有 Fortran 类型（ftypes）（List of all ftypes）
 #columns(3, gutter: 1.0em)[
 #set par(first-line-indent: 0pt, justify: false, leading: 0.60em, spacing: 0.32em)
 #set text(size: 7.7pt)
-#mpiidx("ALLOCATABLE", "??") \
-#mpiidx("ASYNCHRONOUS", "??") \
-#mpiidx("BLOCK", "??") \
-#mpiidx("CHARACTER", "??") \
-#mpiidx("COMMON", "??") \
-#mpiidx("COMPLEX", "??") \
-#mpiidx("CONTAINS", "??") \
-#mpiidx("CONTIGUOUS", "??") \
-#mpiidx("C_F_POINTER", "??") \
-#mpiidx("C_PTR", "??") \
-#mpiidx("EXTERNAL", "??") \
-#mpiidx("FUNCTION", "??") \
-#mpiidx("IN", "??") \
-#mpiidx("INCLUDE", "??") \
-#mpiidx("INOUT", "??") \
-#mpiidx("INTEGER", "??") \
-#mpiidx("INTENT", "??") \
-#mpiidx("INTERFACE", "??") \
-#mpiidx("ISO_C_BINDING", "??") \
-#mpiidx("ISO_FORTRAN_ENV", "??") \
-#mpiidx("KIND", "??") \
-#mpiidx("LOGICAL", "??") \
-#mpiidx("MODULE", "??") \
+#mpiidx("ALLOCATABLE", "—") \
+#mpiidx("ASYNCHRONOUS", "—") \
+#mpiidx("BLOCK", "—") \
+#mpiidx("CHARACTER", "—") \
+#mpiidx("COMMON", "—") \
+#mpiidx("COMPLEX", "—") \
+#mpiidx("CONTAINS", "—") \
+#mpiidx("CONTIGUOUS", "—") \
+#mpiidx("C_F_POINTER", "—") \
+#mpiidx("C_PTR", "—") \
+#mpiidx("EXTERNAL", "—") \
+#mpiidx("FUNCTION", "—") \
+#mpiidx("IN", "—") \
+#mpiidx("INCLUDE", "—") \
+#mpiidx("INOUT", "—") \
+#mpiidx("INTEGER", "—") \
+#mpiidx("INTENT", "—") \
+#mpiidx("INTERFACE", "—") \
+#mpiidx("ISO_C_BINDING", "—") \
+#mpiidx("ISO_FORTRAN_ENV", "—") \
+#mpiidx("KIND", "—") \
+#mpiidx("LOGICAL", "—") \
+#mpiidx("MODULE", "—") \
 #mpiidx("MPI_User_function", "653") \
-#mpiidx("OPTIONAL", "??") \
-#mpiidx("OUT", "??") \
-#mpiidx("POINTER", "??") \
-#mpiidx("PROCEDURE", "??") \
-#mpiidx("REAL", "??") \
-#mpiidx("SEQUENCE", "??") \
-#mpiidx("TARGET", "??") \
-#mpiidx("TYPE", "??") \
-#mpiidx("USER_FUNCTION", "??") \
-#mpiidx("VOLATILE", "??") \
+#mpiidx("OPTIONAL", "—") \
+#mpiidx("OUT", "—") \
+#mpiidx("POINTER", "—") \
+#mpiidx("PROCEDURE", "—") \
+#mpiidx("REAL", "—") \
+#mpiidx("SEQUENCE", "—") \
+#mpiidx("TARGET", "—") \
+#mpiidx("TYPE", "—") \
+#mpiidx("USER_FUNCTION", "—") \
+#mpiidx("VOLATILE", "—") \
 ]
 
 == 58.1.5　所有常量（List of all constants）
@@ -771,10 +771,10 @@
 #columns(3, gutter: 1.0em)[
 #set par(first-line-indent: 0pt, justify: false, leading: 0.60em, spacing: 0.32em)
 #set text(size: 7.7pt)
-#mpiidx("COMM_COPY_ATTR_FUNCTION", "??") \
-#mpiidx("COMM_DELETE_ATTR_FUNCTION", "??") \
-#mpiidx("COPY_FUNCTION", "??") \
-#mpiidx("DELETE_FUNCTION", "??") \
+#mpiidx("COMM_COPY_ATTR_FUNCTION", "—") \
+#mpiidx("COMM_DELETE_ATTR_FUNCTION", "—") \
+#mpiidx("COPY_FUNCTION", "—") \
+#mpiidx("DELETE_FUNCTION", "—") \
 #mpiidx("MPI_Comm_copy_attr_function", "653") \
 #mpiidx("MPI_Comm_delete_attr_function", "653") \
 #mpiidx("MPI_Comm_errhandler_function", "653") \

@@ -31,6 +31,7 @@ set heading(numbering: (..nums) => {
   else { n.map(str).join(".") }
 })
 show heading: set text(font: ("Noto Sans SC", "Microsoft YaHei", "SimHei"), weight: "bold")
+show heading: set block(sticky: true)
 show heading.where(level: 1): it => block(
   width: 100%, above: 1.1em, below: 0.9em, breakable: false,
 )[

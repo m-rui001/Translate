@@ -278,7 +278,8 @@
 
 其中积分从最内稳定圆轨道（ISCO）开始。在此表达式中，$dot(M)_0$ 表示吸积率，$g^((3))$ 是赤道面诱导度规的行列式，$E$、$L$ 与 $Ω$ 是圆轨道上的比能量、角动量与角速度。考虑一般定常轴对称度规，我们可以用度规函数表示圆轨道上的运动学量：
 
-#eqn("40", $ E = -frac(g_(t t) + g_(t phi.alt) Ω, sqrt(-g_(t t) - 2 g_(t phi.alt) Ω - g_(phi.alt phi.alt) Ω^2)) , quad L = frac(g_(t phi.alt) + g_(phi.alt phi.alt) Ω, sqrt(-g_(t t) - 2 g_(t phi.alt) Ω - g_(phi.alt phi.alt) Ω^2)) , quad Ω = frac(d phi.alt, d t) = frac(-g_(t phi.alt, r) + sqrt(g_(t phi.alt, r)^2 - g_(t t, r) g_(phi.alt phi.alt, r)), g_(phi.alt phi.alt, r)) , $)
+#eqn("40", $ &E = -frac(g_(t t) + g_(t phi.alt) Ω, sqrt(-g_(t t) - 2 g_(t phi.alt) Ω - g_(phi.alt phi.alt) Ω^2)) , quad L = frac(g_(t phi.alt) + g_(phi.alt phi.alt) Ω, sqrt(-g_(t t) - 2 g_(t phi.alt) Ω - g_(phi.alt phi.alt) Ω^2)) , \
+  &quad Ω = frac(d phi.alt, d t) = frac(-g_(t phi.alt, r) + sqrt(g_(t phi.alt, r)^2 - g_(t t, r) g_(phi.alt phi.alt, r)), g_(phi.alt phi.alt, r)) , $)
 
 其中 $(...)_(, r)$ 表示对径向坐标求导。
 

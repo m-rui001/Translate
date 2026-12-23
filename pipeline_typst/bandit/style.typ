@@ -56,7 +56,7 @@
 #let partpage(roman, title, body) = {
   pagebreak(weak: true)
   counter(heading).update(0)
-  page(numbering: none)[
+  page(numbering: none, header: none)[
     #block(height: 38%, above: 4.2cm, {
       align(center, text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 12pt, fill: luma(110), tracking: 0.18em)[第 #roman 部分])
       v(0.7em)
@@ -298,8 +298,8 @@
   "2.2": ("img", "figures/fig-2-2.png", 0.49),
   "20.1": ("img", "figures/fig-20-1.png", 0.79),
   "21.1": ("img", "figures/fig-21-1.png", 0.37),
-  "26.1": ("img", "figures/fig-26-1.png", 0.65),
-  "26.2": ("img", "figures/fig-26-2.png", 0.36),
+  "26.1": ("img", "figures/fig-26-1-fixed.png", 0.65),
+  "26.2": ("img", "figures/fig-26-2-fixed.png", 0.36),
   "26.3": ("img", "figures/fig-26-3.png", 0.36),
   "26.4": ("img", "figures/fig-26-4.png", 0.36),
   "27.1": ("img", "figures/fig-27-1.png", 0.36),

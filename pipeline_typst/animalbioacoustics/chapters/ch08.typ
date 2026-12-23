@@ -61,7 +61,9 @@
 
 阈值通常按以下方式计算：
 
-Eth = E + γσE其中E表示所选量（例如能量），E是在长时间窗（例如整个文件）上计算的其均值，σE是标准差，γ是乘数（整数或实数）。设置高阈值将导致仅检测到最强信号而遗漏较弱信号。设置低阈值将导致许多虚警，即并非信号的检测。通过改变γ，可以找到理想阈值并评估检测器的性能（见第8.3.6节）。
+#eqc($ E_"th" = overline(E) + gamma sigma_E $)
+
+其中 $E$ 表示所选量（例如能量），$overline(E)$ 是在长时间窗（例如整个文件）上计算的其均值，$sigma_E$ 是标准差，$gamma$ 是乘数（整数或实数）。设置高阈值将导致仅检测到最强信号而遗漏较弱信号。设置低阈值将导致许多虚警，即并非信号的检测。通过改变γ，可以找到理想阈值并评估检测器的性能（见第8.3.6节）。
 
 #h2[8.3.1 能量阈值检测器]
 从录音中检测动物声音最常用的方法之一是测量
@@ -107,9 +109,13 @@ Teager–Kaiser能量算子（TKEO）是一种非线性算子，用于跟踪数�
 
 精确率是准确性的度量，是自动检测中真实检测所占的比例。
 
-精确率 = TP TP + FP召回率是完整性的度量，是被检测到的真实事件所占的比例。这与ROC框架中定义的真正例率相同。
+#eqc($ "精确率" = frac("TP", "TP" + "FP") $)
 
-召回率 = TP TP + FN检测器可以通过绘制精确率对召回率的图来评估（图8.12）。理想检测器的两项得分都接近1。换言之，曲线将接近图的右上角（Davis and Goadrich 2006）。精确率和召回率也可以
+召回率是完整性的度量，是被检测到的真实事件所占的比例。这与ROC框架中定义的真正例率相同。
+
+#eqc($ "召回率" = frac("TP", "TP" + "FN") $)
+
+检测器可以通过绘制精确率对召回率的图来评估（图8.12）。理想检测器的两项得分都接近1。换言之，曲线将接近图的右上角（Davis and Goadrich 2006）。精确率和召回率也可以
 
 #imgfig("8.12", [三种检测器的精确率-召回率曲线：(1) 声谱图互相关，(2) 斑点检测，(3) 大村鲸呼叫的谱熵（Madhusudhana et al. 2020）], "assets/figs/fig_8_12_zh.png")
 用F分数表示，F分数是这些值的几何平均值。在优化检测器性能时，可以对F分数进行加权以强调精确率或召回率（Jacobson et al. 2013）。
@@ -164,7 +170,7 @@ Zar 2009）。违反这些假设可能会对某些数据集造成问题。DFA用
 
 基于树的分析相比其他一些分类技术具有若干优势。它是一种非参数技术；因此，数据不需要像DFA等其他方法所要求的那样呈正态分布。此外，基于树的分析对人类来说是一种简单且自然直观的声音分类方式。它本质上是一系列真/假问题，使分类过程透明化。这使得易于检查哪些变量在分类过程中最重要。基于树的分析还
 
-#imgfig("8.18", [使用Splus计算机软件（S-PLUS 6.2 2003版，TIBCO Software Inc.，美国加利福尼亚州帕洛阿尔托）从1369个蝙蝠叫声中生成的分类树。修剪后的树使用了从每个蝙蝠叫声中测量的变量：持续时间（DUR）、最小频率（Fmin）、特征频率（Fc；即叫声最平坦部分的频率）、叫声“膝部”频率（Fk）、Fc的时间、在], "assets/figs/fig_8_18.png")
+#imgfig("8.18", [使用Splus计算机软件（S-PLUS 6.2 2003版，TIBCO Software Inc.，美国加利福尼亚州帕洛阿尔托）从1369个蝙蝠叫声中生成的分类树。修剪后的树使用了从每个蝙蝠叫声中测量的变量：持续时间（DUR）、最小频率（Fmin）、特征频率（Fc；即叫声最平坦部分的频率）、叫声“膝部”频率（Fk）、Fc 的时间、Fk 处的时间以及斜率（S1）。框之间的切线旁数值为用于分裂节点的变量值（例如 Fmin 即最低频率）。每个框下方的分数为错误分类率（例如 1/5 = 20% 错误分类率）。该树有 12 个终端节点，定义各分支，从而给出每个物种的分类归属（Gannon 等 2004）。], "assets/figs/fig_8_18.png")
 能够适应类别内的高度多样性。例如，如果一个物种产生两种或更多种不同的声音类型，基于树的分析可以创建两个不同的节点。在其他分类技术中，物种内不同的声音类型只会增加变异性并使分类更加困难。最后，每个节点提供替代分割变量（Oswald et al. 2003）。替代分割变量 closely 遵循主要分割规则，可在主要分割变量缺失的情况下使用。因此，即使由于噪声或其他因素导致某些变量的数据缺失，声音仍可被分类。
 
 为了解决关于近缘鼠耳蝠物种是否可以通过其声音进行区分的某些争议，Gannon et al.
@@ -183,7 +189,7 @@ Fk 和斜率（S1）。方框之间的连线上标注了用于分割节点的变
 
 t-SNE的一些缺点在一種名为均匀流形逼近与投影（UMAP；McInnes et al. 2018）的较新方法中得到了解决。UMAP有强大的理论框架作为支撑。虽然UMAP像t-SNE一样能有效捕捉局部结构，但UMAP
 
-#imgfig("8.19", [使用UMAP对螽斯声音进行聚类的演示。所考虑五个物种的叫声声谱图的随机选取样本显示在], "assets/figs/fig_8_19.png")
+#imgfig("8.19", [使用UMAP对螽斯声音进行聚类的演示。所考虑五个物种的叫声声谱图的随机选取样本显示在左侧，聚类结果显示在右侧。该聚类活动成功捕捉到了种间和种内变异。], "assets/figs/fig_8_19.png")
 在保持全局结构（簇间关系）方面也展现出更好的前景。UMAP处理数据更快，并且能够处理维度极高的数据。图8.19展示了使用UMAP对来自巴拿马雨林录音中五种螽斯（Tettigoniidae）声音进行聚类的示例（Madhusudhana et al. 2019）。UMAP聚类的输入由声谱图（维度为216h x 469w）组成，这些声谱图由包含螽斯鸣叫的1秒片段计算得到。输入中经常包含混淆声音和变化的噪声水平。然而，聚类结果证明了UMAP作为快速有效聚类手段的实用性。UMAP还与预训练的神经网络结合使用，用于评估不同生态系统中声景录音的栖息地质量和生物多样性变化（Sethi et al. 2020）。
 
 我们在此介绍了目前在该研究领域中流行的两种方法。然而，还有其他可用的替代方法，包括较早的方法如等距映射（Tenenbaum et al. 2000）和扩散映射（Coifman et al. 2005），t-SNE的较新变体（如Maaten 2014；Linderman et al. 2017），以及变分自编码器的一些现代变体（Kingma and Welling 2013）。
@@ -278,7 +284,7 @@ Reby et al.（2006）使用HMM来检验马鹿在发情季节发出的普通吼�
 #h2[8.5.4 地理变异]
 地理变异，即同一物种不同种群所产生声音的差异蝙蝠追逐昆虫猎物以进行捕获。注意蝙蝠在 25–40 kHz 发出“搜索”叫声，在追逐或试图在复杂空间中导航飞行时于 30–70 kHz 发出接近叫声，最后在 30–55 kHz 发出终末叫声生活在不同地区的声音差异已在许多陆生和水生动物中得到记录，包括夏威夷蟋蟀（Mendelson and Shaw 2003）、Túngara 蛙（Engystomops pustulosus，Prӧhl et al. 2006）、蝙蝠（Law et al. 2002; Aspetsberger et al. 2003; Russo et al. 2007; Yoshino et al. 2008）、鼠兔（Borisova et al. 2008）、松鼠科啮齿动物（Gannon and Lawlor 1989; Slobodchikoff et al. 1998; Yamamoto et al. 2001; Eiler and Banack 2004）、歌唱鼠（Scotinomys spp.，Campbell et al. 2010）、灵长类（Mitani et al. 1992; Delgado 2007; Wich et al. 2008）、鲸类（Helweg et al. 1998; McDonald et al. 2006; Delarue et al. 2009; Papale et al. 2013, 2014）以及象海豹（Mirounga spp.，Le Boeuf and Peterson
 
-#imgfig("8.24", [在三个不同距离记录的海洋地震气枪信号声谱图：1.5 km（上）、软海底上80 km（中）和硬海底上40 km（下）。上和下声谱图来自同一地震勘探。脉冲在靠近声源处短暂且宽带，但由于色散在远处变为调频和窄带（Erbe et al. 2016）。\# Erbe et al.; https://ars.els-cdn.com/content/image/1-s2.0-S0025326X15302125-gr9\_lrg.jpg。依据CC BY 4.0许可；https://creativecommons.org/licenses/by/4.0/], "assets/figs/fig_8_24_zh.png")
+#imgfig("8.24", [在三个不同距离记录的海洋地震气枪信号声谱图：1.5 km（上）、软海底上80 km（中）和硬海底上40 km（下）。上和下声谱图来自同一地震勘探。脉冲在靠近声源处短暂且宽带，但由于色散在远处变为调频和窄带（Erbe et al. 2016）。来源：Erbe et al.; https://ars.els-cdn.com/content/image/1-s2.0-S0025326X15302125-gr9\_lrg.jpg。依据 CC BY 4.0 许可；https://creativecommons.org/licenses/by/4.0/], "assets/figs/fig_8_24_zh.png")
 1969）。在开发分类器时，了解声音库中地理变异的程度及其发生范围非常重要。如果存在地理变异，那么使用在一个地点采集的数据训练的分类器在应用于另一地点采集的数据时可能效果不佳。
 
 地理变异的潜在原因之一可能是种群的生殖隔离。Keighley et al. (2017) 使用带逐步变量选择的 DFA 来确定澳大利亚六个主要棕榈凤头鹦鹉（Probosciger aterrimus）种群声音的地理变异。来自东海岸（Iron Range National Park）的棕榈凤头鹦鹉具有独特的接触声，且产生的声音类型少于其他地点。作者推测这一巨大差异是由于该地点长期隔离所致，并指出记录声音的地理变异为确定这六个种群的连通性提供了重要的保护信息。
@@ -604,9 +610,9 @@ hawaii.edu/ore/dclde/ • 鸟声识别挑战赛：http://dcase.community/ (DCASE
   #set text(size: 8.6pt, fill: luma(75))
   Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license and indicate if changes were made.
 ]
-#imgfig("8.3", [小须鲸“boing”声（a fs = 16 kHz，NFFT = 1024，50%重叠，Hann窗）、南极小须鲸“bioduck”声（b fs = 96 kHz，NFFT = 8192，50%重叠，Hann窗）的声谱图，以及], "assets/figs/fig_8_3.png")
+#imgfig("8.3", [小须鲸“boing”声（a fs = 16 kHz，NFFT = 1024，50%重叠，Hann窗）、南极小须鲸“bioduck”声（b fs = 96 kHz，NFFT = 8192，50%重叠，Hann窗）的声谱图，以及小须鲸“星战”声（c fs = 44 kHz，NFFT = 4096，50%重叠，Hann窗）的声谱图。录音 a 和 b 来自 Erbe 等（2017），c 来自 Gedamke 等（2001）。], "assets/figs/fig_8_3.png")
 #imgfig("8.4", [鸟鸣的地理变异。这些声谱图展示了在哥斯达黎加四个地点（CBV = Cerro Buena Vista，CV = Cerro Vueltas，CCH = Cerro Chirripó，IV = Irazú火山）记录的林线鹪鹩（Thryorchilus browni）鸣唱的一部分（Camacho-Alpizar et al. 2018）。\# Camacho-Alpizar et al.; https://doi.org/10.1371/journal.pone.0209508。依据CC BY 4.0许可；https://creativecommons.org/licenses/by/4.0/], "assets/figs/fig_8_4.png")
-#imgfig("8.5", [座头鲸鸣唱结构的声谱图，声音按主题、短语和单元组织（Garland et al. 2017）。\# 美国声学学会，], "assets/figs/fig_8_5.png")
+#imgfig("8.5", [座头鲸鸣唱结构的声谱图，声音按主题、短语和单元组织（Garland et al. 2017）。\# 美国声学学会，2017。版权所有。], "assets/figs/fig_8_5.png")
 #imgfig("8.25", [宽吻海豚回声定位咔嗒声在水平（a）和垂直（b）平面上的波形和频谱（Au et al. 2012）。\# 美国声学学会，2012。版权所有], "assets/figs/fig_8_25.png")
 #v(0.4em)
 #fnblock[作者 2022 C. Erbe, J. A. Thomas (编), 通过声音探索动物行为：第1卷, https://doi.org/10.1007/978-3-030-97540-1\_8]

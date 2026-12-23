@@ -98,7 +98,9 @@ Pearson $chi^2$ 统计量用于检验两个分类特征间无关联的假设或�
 #heading(level: 3, outlined: true, bookmarked: true)[15.5.1　检验双向列联表中无关联的假设]
 
 Pearson $chi^2$ 统计量的观测值由表 15.4.5 计算为
-#ceq($ chi^2 = [((-6)^2)/12 + ((4)^2)/10 + ((4)^2)/12 + ((-2)^2)/6] + [((5)^2)/12 + ((-5)^2)/10 + ((-4)^2)/12 + ((4)^2)/6] + [((1)^2)/6 + ((1)^2)/5 + ((0)^2)/6 + ((-2)^2)/3] = 16.88. $)
+#ceq($ chi^2 &= [((-6)^2)/12 + ((4)^2)/10 + ((4)^2)/12 + ((-2)^2)/6] + [((5)^2)/12 + ((-5)^2)/10 + ((-4)^2)/12 + ((4)^2)/6] \
+    &quad + [((1)^2)/6 + ((1)^2)/5 + ((0)^2)/6 + ((-2)^2)/3] \
+    &= 16.88. $)
 给定数据，(r - 1)(s - 1) = 2 times 3 = 6，表列临界值在 5% 显著性水平为 $chi_(6, 0.05)^2 = 12.59$。由于 $12.59 < 16.88$，按数据提供的证据拒绝分类属性间无关联的假设。此 $chi^2$ 近似可能可疑，因为有一个期望格频数小于 5；为恰当应用近似，格频数应至少为 5。
 
 #heading(level: 2, outlined: true, bookmarked: true)[15.6　行轮廓与列轮廓的图]
@@ -111,7 +113,11 @@ $(P - R C') D_c^(-1)$ 表示把 $(P - R C')$ 的各列分别乘以 $1/p_(dot.c 1
 得到。由 $hat(P) - hat(R) hat(C)'$ 表示，已得矩阵 $(n_(i j) - n_(i dot.c) n_(dot.c j)/n)/sqrt(n_(i dot.c) n_(dot.c j)/n)$，从而
 #eqn("15.6.4", $ n Y Y' = mat(5, -43/6, sqrt(2); -43/6, -17 sqrt(2); sqrt(2), -17 sqrt(2), dots.c) $)
 （原书给出具体数值；其对角元之和给出 $chi^2$）。(15.6.1) 表示的优点是
-#eqn("15.6.5", $ "tr"[D_r^(-1/2) (P - R C') D_c^(-1) (P - R C')' D_r^(-1/2)] = "tr"[Y Y'], quad Y = D_r^(-1/2) (P - R C') D_c^(-1/2) = (y_(i j)), quad sum_(i j) n hat(y)_(i j)^2 = chi^2 = n "tr"(hat(Y) hat(Y)'). $)
+#eqn("15.6.5", $ "tr"[D_r^(-1/2) (P - R C') D_c^(-1) (P - R C')' D_r^(-1/2)] &= "tr"[Y Y'], quad Y \
+    &= D_r^(-1/2) (P - R C') D_c^(-1/2) \
+    &= (y_(i j)), quad sum_(i j) n hat(y)_(i j)^2 \
+    &= chi^2 \
+    &= n "tr"(hat(Y) hat(Y)'). $)
 注意 $Y$ 为 $r times s$，$Y$ 的秩等于 $P - R C'$ 的秩 $k$（见 (15.6.3)）。因此 $r times r$ 矩阵 $Y Y'$ 与 $s times s$ 矩阵 $Y' Y$ 都有 $k$ 个非零特征值 $lambda_1^2, dots, lambda_k^2$。由于 $"tr"(Y Y') = lambda_1^2 + dots.c + lambda_k^2$，把 $p_(i j), p_(i dot.c), p_(dot.c j)$ 等的估计代入，可把 Pearson $chi^2$ 表为
 #eqn("15.6.6", $ chi^2/n = "tr"(Y Y') = lambda_1^2 + dots.c + lambda_k^2 = sum_(i=1)^k hat(p)_(i dot.c) (hat(R)_i - hat(C))' hat(D)_c^(-1) (hat(R)_i - hat(C)) $)
 #eqn("15.6.7", $ = sum_(j=1)^s hat(p)_(dot.c j) (hat(C)_j - hat(R))' hat(D)_r^(-1) (hat(C)_j - hat(R)). $)

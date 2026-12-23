@@ -98,13 +98,14 @@
     seg(8, 88, 94, 88, c, th: 0.9pt)
     seg(8, 88, 8, 8, c, th: 0.9pt)
     for k in range(4) {
-      let pts = range(42).map(i => {
-        let x = 10 + i * 2
+      let n = 240
+      let pts = range(n + 1).map(i => {
+        let x = 10 + i * 82.0 / n
         let y = 56 + 17 * calc.sin((x + k * 9) * 1deg * 4.2) - 11 * calc.cos((x + k * 5) * 1deg * 2.6) + k * 5
         let yc = calc.max(10, calc.min(84, y))
         (x, yc)
       })
-      for i in range(41) {
+      for i in range(n) {
         seg(pts.at(i).at(0), pts.at(i).at(1), pts.at(i + 1).at(0), pts.at(i + 1).at(1), if k == 1 { a } else { c }, th: if k == 1 { 2.0pt } else { 1.0pt })
       }
     }
@@ -125,12 +126,13 @@
     for k in range(6) {
       let amp = 9 - k * 0.8
       let y0 = 22 + k * 11
-      let pts = range(48).map(i => {
-        let x = 6 + i * 1.85
+      let n = 240
+      let pts = range(n + 1).map(i => {
+        let x = 6 + i * 86.95 / n
         let y = y0 + amp * calc.sin((x + k * 12) * 1deg * 6.4) * (0.4 + 0.6 * (k + 1) / 6)
         (x, y)
       })
-      for i in range(47) {
+      for i in range(n) {
         seg(pts.at(i).at(0), pts.at(i).at(1), pts.at(i + 1).at(0), pts.at(i + 1).at(1), if k == 2 { a } else { c }, th: if k == 2 { 2.0pt } else { 0.9pt })
       }
     }
@@ -276,8 +278,8 @@
     seg(82, 88, 82, 26, c, th: 1.2pt)
     for rr in (14, 23, 32, 41) {
       let prev = (50 + rr, 88)
-      for i in range(1, 25) {
-        let ang = (180 + i * 7.5) * 1deg
+      for i in range(1, 121) {
+        let ang = (180 + i * 1.5) * 1deg
         let nx = 50 + rr * calc.cos(ang)
         let ny = 88 + rr * calc.sin(ang)
         seg(prev.at(0), prev.at(1), nx, ny, if rr == 32 { a } else { c }, th: if rr == 32 { 2.0pt } else { 1.0pt })
@@ -341,12 +343,14 @@
       }
     }
     // creep-like curve rising through lattice
-    let pts = range(26).map(i => {
-      let x = 10 + i * 3.2
-      let y = 82 - 24 * calc.pow(i / 25, 0.55) - 8 * calc.sin(i * 0.55)
+    let n = 160
+    let pts = range(n + 1).map(i => {
+      let s = i * 25.0 / n
+      let x = 10 + s * 3.2
+      let y = 82 - 24 * calc.pow(s / 25, 0.55) - 8 * calc.sin(s * 0.55)
       (x, y)
     })
-    for i in range(25) {
+    for i in range(n) {
       seg(pts.at(i).at(0), pts.at(i).at(1), pts.at(i + 1).at(0), pts.at(i + 1).at(1), a, th: 1.8pt)
     }
   } else if kind == "database" {
@@ -416,12 +420,14 @@
     seg(8, 88, 94, 88, c, th: 0.9pt)
     seg(8, 88, 8, 8, c, th: 0.9pt)
     for k in range(5) {
-      let pts = range(33).map(i => {
-        let x = 10 + i * 2.6
-        let y = 80 - k * 3 + 9 * calc.sin(i * 0.7 + k * 1.7) + 5 * calc.cos(i * 1.9 + k * 2.3) - i * 0.8
+      let n = 160
+      let pts = range(n + 1).map(i => {
+        let s = i * 32.0 / n
+        let x = 10 + s * 2.6
+        let y = 80 - k * 3 + 9 * calc.sin(s * 0.7 + k * 1.7) + 5 * calc.cos(s * 1.9 + k * 2.3) - s * 0.8
         (x, calc.max(8, calc.min(86, y)))
       })
-      for i in range(32) {
+      for i in range(n) {
         seg(pts.at(i).at(0), pts.at(i).at(1), pts.at(i + 1).at(0), pts.at(i + 1).at(1), if k == 2 { a } else { c }, th: if k == 2 { 2.0pt } else { 0.95pt })
       }
     }
@@ -560,7 +566,7 @@
       ])
 
       // ---------- authors / translator ----------
-      place(top + left, dx: tx * 1mm, dy: (if layout == "split" { 198 } else if is-light { 200 } else { 216 }) * 1mm, block(width: (if is-light { 80 } else if layout == "split" { 94 } else { 88 }) * 1mm)[
+      place(top + left, dx: tx * 1mm, dy: (if layout == "split" { 198 } else if is-light { 200 } else { 216 }) * 1mm, block(width: (if is-light { 80 } else if layout == "split" { 94 } else { 140 }) * 1mm)[
         #set par(leading: 0.5em, spacing: 0.55em)
         #text(size: auth-size, weight: "bold", fill: body-col)[#authors]
         #if authors-en != "" [

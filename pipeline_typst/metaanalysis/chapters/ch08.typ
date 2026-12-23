@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(8)
+#counter(math.equation).update(0)
 = 第 8 章　元回归 <metareg>
 
 #fig-block((image("../figures/ch08_ch08-0002_airplanes.jpg", width: 100%),), none)
@@ -126,7 +128,7 @@ $ z = frac(hat(β), "SE"_(hat(β))) $ <eq-mr8>
 
 == 8.2　#emph[R] 中的元回归 <metareg-R>
 
-#strong[{meta}] 包包含一个名为 `metareg` 的函数，它允许我们进行元回归。 `metareg` 函数仅需要 #strong[{meta}] 元分析对象和协变量的名称作为输入。
+#strong[meta] 包包含一个名为 `metareg` 的函数，它允许我们进行元回归。 `metareg` 函数仅需要 #strong[meta] 元分析对象和协变量的名称作为输入。
 
 在这个例子中，我们将再次使用`m.gen`元分析对象，它基于`ThirdWave`数据集（参见第 4.2.1 节）。使用元回归，我们想要检查一项研究的#strong[发表年份]是否可以用来预测其效应大小。默认情况下，`ThirdWave`数据集不包含存储出版年份的变量，因此我们必须创建一个新的`numeric`变量来包含此信息。我们只是将所有研究的发表年份按照它们在 `ThirdWave` 数据集中出现的顺序连接起来。我们将此变量保存在名称`year`#footnote[本例中使用的出版年份是虚构的，仅用于说明目的。]。
 
@@ -158,7 +160,7 @@ $ z = frac(hat(β), "SE"_(hat(β))) $ <eq-mr8>
 
 重要的是，我们还为每个回归系数 (`tval`) 提供了相应的 $t$ 统计量。这告诉我们使用 Knapp-Hartung 方法来计算置信区间和 $p$ 值。由于我们在最初的荟萃分析模型中也使用了这种调整，因此`metareg`在这里自动再次使用它。否则，将提供 $z$ 值和 Wald 型置信区间。
 
-#strong[{meta}] 包允许我们使用 `bubble` 函数可视化元回归。这将创建一个#strong[气泡图]，显示估计的回归斜率以及每项研究的效应大小。为了表示研究的权重，气泡具有不同的大小，尺寸越大代表权重越高。
+#strong[meta] 包允许我们使用 `bubble` 函数可视化元回归。这将创建一个#strong[气泡图]，显示估计的回归斜率以及每项研究的效应大小。为了表示研究的权重，气泡具有不同的大小，尺寸越大代表权重越高。
 
 要生成气泡图，我们只需将元回归对象插入到 `bubble` 函数中。因为我们还希望显示研究标签，所以我们将 `studlab` 设置为 `TRUE`。
 
@@ -272,7 +274,7 @@ $ hat(θ)_k = θ + β_1x_(1k) + β_2x_(2k) + β_3x_(1k)x_(2k)+ ε_k + ζ_k $ <eq
 
 === 8.3.3　#emph[R] 中的多重元回归 <multiple-metareg-R>
 
-在完成所有这些输入之后，我们是时候开始使用 #emph[R] 拟合我们的第一个多重元回归了。以下示例将是我们将不使用 #strong[{meta}] 包的第一个示例。相反，我们将看看 #strong[{metafor}] @urviecht#h(0pt)。该软件包提供了大量用于元分析的高级功能，以及出色的文档#footnote[事实上，为了进行元回归，#strong[{meta}]函数也在内部使用#strong[{metafor}]软件包。]。因此，首先，请确保您已安装 #strong[{metafor}] 并从库中加载。
+在完成所有这些输入之后，我们是时候开始使用 #emph[R] 拟合我们的第一个多重元回归了。以下示例将是我们将不使用 #strong[meta] 包的第一个示例。相反，我们将看看 #strong[metafor] @urviecht#h(0pt)。该软件包提供了大量用于元分析的高级功能，以及出色的文档#footnote[事实上，为了进行元回归，#strong[meta]函数也在内部使用#strong[metafor]软件包。]。因此，首先，请确保您已安装 #strong[metafor] 并从库中加载。
 
 #r-code("library(metafor)")
 
@@ -281,14 +283,14 @@ $ hat(θ)_k = θ + β_1x_(1k) + β_2x_(2k) + β_3x_(1k)x_(2k)+ ε_k + ζ_k $ <eq
 #callout("boxdmetar", [#strong[“MVRegressionData”数据集]])[
 #v(2.0mm)
 
-`MVRegressionData` 数据集直接包含在 #strong[{dmetar}] 包中。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(MVRegressionData)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/MVRegressionData.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+`MVRegressionData` 数据集直接包含在 #strong[dmetar] 包中。如果您已安装 #strong[dmetar] 并从库中加载它，则运行 `data(MVRegressionData)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[dmetar]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/MVRegressionData.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 首先，让我们看一下数据框的结构：
 
 #r-code("library(tidyverse)\nlibrary(dmetar)\ndata(MVRegressionData)\n\nglimpse(MVRegressionData)")
 
-我们看到数据集中有六个变量。 `yi` 和 `sei` 列存储特定研究的效应大小和标准误差。这些列与我们之前使用的`TE`和`seTE`列相对应。我们以这种方式命名变量，因为这是 #strong[{metafor}] 使用的标准符号：`yi` 代表我们想要在（元）回归中预测的观察到的效应大小 $y_i$，而 `sei` 代表 $"SE"_i$，即研究的标准误差 $i$。
+我们看到数据集中有六个变量。 `yi` 和 `sei` 列存储特定研究的效应大小和标准误差。这些列与我们之前使用的`TE`和`seTE`列相对应。我们以这种方式命名变量，因为这是 #strong[metafor] 使用的标准符号：`yi` 代表我们想要在（元）回归中预测的观察到的效应大小 $y_i$，而 `sei` 代表 $"SE"_i$，即研究的标准误差 $i$。
 
 其他四个变量是元回归中使用的预测变量。首先，我们有`reputation`，它是发表研究的期刊的（以均值为中心的）#strong[影响因子]。影响因子量化了期刊中文章被引用的频率，我们用它来代表期刊的声望。
 
@@ -301,7 +303,7 @@ $ hat(θ)_k = θ + β_1x_(1k) + β_2x_(2k) + β_3x_(1k)x_(2k)+ ε_k + ζ_k $ <eq
 
 #r-code("MVRegressionData[,c(\"reputation\", \"quality\", \"pubyear\")] %>% cor()")
 
-#strong[{PerformanceAnalytics}] 包 @perfanalytics#h(0pt) 包含一个名为 `chart.Correlation` 的函数，我们可以用它来可视化相关矩阵。我们必须首先安装 `PerformanceAnalytics` 软件包，然后使用以下代码：
+#strong[PerformanceAnalytics] 包 @perfanalytics#h(0pt) 包含一个名为 `chart.Correlation` 的函数，我们可以用它来可视化相关矩阵。我们必须首先安装 `PerformanceAnalytics` 软件包，然后使用以下代码：
 
 #r-code("library(PerformanceAnalytics)\n\nMVRegressionData[,c(\"reputation\", \"quality\", \"pubyear\")] %>% \n  chart.Correlation()")
 
@@ -312,16 +314,16 @@ $ hat(θ)_k = θ + β_1x_(1k) + β_2x_(2k) + β_3x_(1k)x_(2k)+ ε_k + ζ_k $ <eq
 
 ==== 拟合多重元回归模型
 
-现在，我们可以使用 #strong[{metafor}] 拟合我们的第一个元回归模型。此前，我们想探讨期刊声誉高是否预示着更高的效应量，或者这是否只是由于著名期刊的研究质量更高而造成的假象。
+现在，我们可以使用 #strong[metafor] 拟合我们的第一个元回归模型。此前，我们想探讨期刊声誉高是否预示着更高的效应量，或者这是否只是由于著名期刊的研究质量更高而造成的假象。
 
 让我们假设我们已经非常清楚（例如从之前的研究中），研究的质量可以预测其效果大小。如果是这种情况，执行分层回归是有意义的：我们首先包含已知的预测变量`quality`，然后检查`reputation`是否解释了除此之外的异质性。如果这是真的，我们可以说期刊声誉确实与更高的效果相关，即使我们#strong[控制]著名期刊中的研究也往往具有更高的质量这一事实。
 
-为此，我们使用 #strong[{metafor}] 中的 `rma` 函数。该函数运行随机效应元分析，当添加调节器时，该分析将扩展到混合效应元回归模型。 `rma` 函数可以接受无数参数，我们可以通过在 #emph[R] 控制台中运行 `?rma` 来检查这些参数。然而，通常我们只需要指定其中的几个：
+为此，我们使用 #strong[metafor] 中的 `rma` 函数。该函数运行随机效应元分析，当添加调节器时，该分析将扩展到混合效应元回归模型。 `rma` 函数可以接受无数参数，我们可以通过在 #emph[R] 控制台中运行 `?rma` 来检查这些参数。然而，通常我们只需要指定其中的几个：
 
 - #strong[`yi`]。我们的数据框中存储每项研究的效果大小的列。
 - #strong[`sei`]。我们的数据框中存储每项研究效果大小的标准误差的列。
 - #strong[`data`]。包含我们所有荟萃分析数据的数据框的名称。
-- #strong[`method`]。我们要使用的 $τ^2$ 估计器。我们可以用于此参数的代码与 #strong[{meta}] 中的代码相同（例如，`"REML"` 表示受限最大似然）。建议使用`"ML"`，因为这允许稍后比较不同的元回归模型。
+- #strong[`method`]。我们要使用的 $τ^2$ 估计器。我们可以用于此参数的代码与 #strong[meta] 中的代码相同（例如，`"REML"` 表示受限最大似然）。建议使用`"ML"`，因为这允许稍后比较不同的元回归模型。
 - #strong[`mods`]。该参数定义了我们的元回归模型。首先，我们用 `~`（波浪号）指定我们的模型。然后，我们添加想要包含的预测变量，并用 `+` 分隔它们（例如 `variable1 + variable2`）。两个变量之间的相互作用用星号表示（例如`variable1 * variable2`）。
 - #strong[`test`]。我们要对回归系数应用的测试。我们可以从`"z"`（默认）和`"knha"`（Knapp-Hartung 方法）中进行选择。
 
@@ -368,7 +370,7 @@ $ hat(θ)_k = θ + β_1x_(1k) + β_2x_(2k) + β_3x_(1k)x_(2k)+ ε_k + ζ_k $ <eq
 
 #r-output("## Mixed-Effects Model (k = 36; tau^2 estimator: REML)\n## \n## tau^2 (estimated amount of residual heterogeneity):     0 (SE = 0.01)\n## tau (square root of estimated tau^2 value):             0\n## I^2 (residual heterogeneity / unaccounted variability): 0.00%\n## H^2 (unaccounted variability / sampling variability):   1.00\n## R^2 (amount of heterogeneity accounted for):            100.00%\n## \n## Test for Residual Heterogeneity:\n## QE(df = 32) = 24.8408, p-val = 0.8124\n## \n## Test of Moderators (coefficients 2:4):\n## F(df1 = 3, df2 = 32) = 28.7778, p-val < .0001\n## \n## Model Results:\n## \n##                       estimate    se  tval    pval  ci.lb ci.ub \n## intrcpt                    0.38  0.04  9.24  <.0001   0.30  0.47  *** \n## pubyear                    0.16  0.08  2.01  0.0520  -0.00  0.33    . \n## continentNorth America     0.39  0.06  6.05  <.0001   0.26  0.53  *** \n## pubyear:continent          0.63  0.12  4.97  <.0001   0.37  0.89  *** \n##    North America\n## [...]")
 
-最后一行 `pubyear:continentNorth America` 包含交互项的系数。请注意，#strong[{metafor}] 不仅自动包含交互项，还自动包含 `pubyear` 和 `continent` 作为“正常”低阶预测变量（正如人们应该做的那样）。
+最后一行 `pubyear:continentNorth America` 包含交互项的系数。请注意，#strong[metafor] 不仅自动包含交互项，还自动包含 `pubyear` 和 `continent` 作为“正常”低阶预测变量（正如人们应该做的那样）。
 
 另请注意，由于 `continent` 是一个因子，`rma` 检测到这是一个虚拟编码的预测变量，并使用我们的类别“欧洲”作为 $D_g$ = 0 基线与北美类别进行比较。我们看到交互项具有正系数 (0.63)，并且非常显着 ($p<$ 0.001)。
 
@@ -391,7 +393,7 @@ $ hat(θ)_k = θ + β_1x_(1k) + β_2x_(2k) + β_3x_(1k)x_(2k)+ ε_k + ζ_k $ <eq
 
 这里的关键指标是我们从排列数据中获得的检验统计量#strong[等于或大于]原始检验统计量的频率。例如，如果我们的检验统计量大于或等于 1000 个排列数据集中的 50 个中的原始统计量，我们将得到 $p$ 值 $p$ = 0.05。
 
-要对我们的元回归模型执行排列测试，我们可以使用 #strong[{metafor}] 的内置 `permutest` 函数。作为例子，我们重新计算之前拟合的`m.qual.rep`模型的结果。我们只需为 `permutest` 函数提供 `rma` 对象即可。请注意，排列测试的计算成本很高，尤其是对于大型数据集。这意味着该函数可能需要一些时间才能运行。
+要对我们的元回归模型执行排列测试，我们可以使用 #strong[metafor] 的内置 `permutest` 函数。作为例子，我们重新计算之前拟合的`m.qual.rep`模型的结果。我们只需为 `permutest` 函数提供 `rma` 对象即可。请注意，排列测试的计算成本很高，尤其是对于大型数据集。这意味着该函数可能需要一些时间才能运行。
 
 #r-code("permutest(m.qual.rep)")
 
@@ -412,18 +414,18 @@ $ hat(θ)_k = θ + β_1x_(1k) + β_2x_(2k) + β_3x_(1k)x_(2k)+ ε_k + ζ_k $ <eq
 
 ==== 多模型推理 <multimodel-inference>
 
-我们已经提到，人们还可以尝试在称为#strong[多模型推理]的过程中对所有可能的预测变量组合进行建模。这样可以检查哪种可能的预测变量组合提供了最佳拟合，以及哪些预测变量总体上是最重要的。要执行多模型推理，我们可以使用 `multimodel.inference` 函数#footnote[有关此主题的更多信息，您还可以查阅由 Wolfgang Viechtbauer 编写的内容丰富的 #link("https://www.metafor-project.org/doku.php/tips:model_selection_with_glmulti_and_mumin")[vignette]，作为 #strong[{metafor}] 文档的一部分。]。
+我们已经提到，人们还可以尝试在称为#strong[多模型推理]的过程中对所有可能的预测变量组合进行建模。这样可以检查哪种可能的预测变量组合提供了最佳拟合，以及哪些预测变量总体上是最重要的。要执行多模型推理，我们可以使用 `multimodel.inference` 函数#footnote[有关此主题的更多信息，您还可以查阅由 Wolfgang Viechtbauer 编写的内容丰富的 #link("https://www.metafor-project.org/doku.php/tips:model_selection_with_glmulti_and_mumin")[vignette]，作为 #strong[metafor] 文档的一部分。]。
 
 #callout("boxdmetar", [#strong[“多模型推理”功能]])[
 #v(4.0mm)
 
-`multimodel.inference` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`multimodel.inference` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 #v(2.0mm)
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/mreg.multimodel.inference.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{metafor}]、#strong[{ggplot2}] 和 #strong[{MuMIn}] 软件包已安装并加载。
++ 确保 #strong[metafor]、#strong[ggplot2] 和 #strong[MuMIn] 软件包已安装并加载。
 ]
 
 函数中需要指定以下参数：

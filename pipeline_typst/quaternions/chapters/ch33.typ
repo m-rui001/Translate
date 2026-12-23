@@ -79,7 +79,7 @@ $H^2$ 上的双曲度量与欧几里得度量等价，诱导出相同的拓扑�
 $ g z = (a z+b)/(c z+d), quad "其中" g=mat(a,b;c,d) in SL_2(bb(R)) "且" z in bb(C); $
 
 由于
-$ g z = (a z + b)/(c z + d) = (a c abs(z)^2 + a d z + b c overline(z) + b d) / abs(c z + d)^2 $，#eqn("33.3.8")[$g z = frac((a z + b)(c overline(z) + d), abs(c z + d)^2) = frac(a c abs(z)^2 + a d z + b c overline(z) + b d, abs(c z + d)^2)$]
+$ g z = (a z + b)/(c z + d) = (a c abs(z)^2 + a d z + b c overline(z) + b d) / abs(c z + d)^2 ，$#eqn("33.3.8")[$g z = frac((a z + b)(c overline(z) + d), abs(c z + d)^2) = frac(a c abs(z)^2 + a d z + b c overline(z) + b d, abs(c z + d)^2)$]
 我们有
 #eqn("33.3.9")[$"Im"(g z) = frac(det(g), abs(c z + d)^2) "Im"(z).$]
 因此，如果 $"Im"(z) > 0$，那么 $"Im"(g z) > 0$ 当且仅当 $det(g) > 0$。所以子群
@@ -151,7 +151,7 @@ $H^(2 *) := H^2 union b d H^2$。
 $H^(2 *)$ 上的拓扑与 $H^2$ 上的欧氏拓扑相同；我们取点 $infinity$ 的邻域基本系为如下形式的集合：
 $ {z in H^2 : "Im"(z) > M} union {infinity} $
 其中 $M > 0$；对于点 $z_0$ 的邻域基本系，则取
-$ {z_0} union {z : abs(z - ("Re"(z_0) + m i)) < m} $，
+$ {z_0} union {z : abs(z - ("Re"(z_0) + m i)) < m} ，$
 也就是与实轴在 $z_0$ 处相切的开圆盘，再加上点 $z_0$。
 
 #rem("33.3.18")[虽然双曲平面不能嵌入 $bb(R)^3$，但它可以局部嵌入。局部地直观地描绘平面双曲几何的一种方式是使用伪球面：它是由曳物线生成的旋转面，具有恒定的负曲率，因而在局部上给出双曲平面的模型（图 33.3.19）。]

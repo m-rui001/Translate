@@ -3,7 +3,7 @@
 
 #part-page("二", [政治、证据与政策制定：一种公共卫生政治学进路], sub: [Politics, Evidence, and Policymaking: A Public Health Political Science Approach])
 
-#h1([第 5 章　政策胃口如何塑造证据的生产与使用，又如何被其塑造])
+#h1([第 5 章　政策胃口如何塑造证据的生产与使用，#linebreak()又如何被其塑造])
 
 #align(center)[
   #set par(first-line-indent: 0pt)

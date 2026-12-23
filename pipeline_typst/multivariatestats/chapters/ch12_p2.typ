@@ -18,14 +18,24 @@
 #ceq($ u = (mu^((1)) - mu^((2)))' Sigma^(-1) X - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) = 2 x_1 - 2 x_2 - 4; $)
 #ceq($ u | pi_1 ~ N_1 (1/2 Delta^2, Delta^2), quad u | pi_2 ~ N_1 (-1/2 Delta^2, Delta^2); quad A_1: u >= 0, quad A_2: u < 0. $)
 在 (1) 中，观测 $X_0 = mat(4; 1)$，所得 $u = 2 x_1 - 2 x_2 - 4 = 8 - 2 - 4 = 2 > 0$，故把 $X_0$ 分给 $pi_1: N_1 (1/2 Delta^2, Delta^2)$，准则为 $A_1: u >= 0$、$A_2: u < 0$。于是
-#ceq($ P(1 | 1, A) = "作出正确分类决策的概率" = P r {u >= 0 | pi_1} = integral_0^infinity (e^(-1/(2 Delta^2)(u - 1/2 Delta^2)^2))/(Delta sqrt(2 pi)) d u = integral_(-Delta/2)^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v = integral_(-1)^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v = 0.5 + integral_0^1 (e^(-1/2 v^2))/sqrt(2 pi) d v approx 0.841; $)
+#ceq($ P(1 | 1, A) &= "作出正确分类决策的概率" \
+    &= P r {u >= 0 | pi_1} \
+    &= integral_0^infinity (e^(-1/(2 Delta^2)(u - 1/2 Delta^2)^2))/(Delta sqrt(2 pi)) d u \
+    &= integral_(-Delta/2)^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v \
+    &= integral_(-1)^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v \
+    &= 0.5 + integral_0^1 (e^(-1/2 v^2))/sqrt(2 pi) d v approx 0.841; $)
 #ceq($ P(1 | 2, A) = "误分类概率" = integral_0^infinity (e^(-1/(2 Delta^2)(u + 1/2 Delta^2)^2))/(Delta sqrt(2 pi)) d u = integral_1^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v approx 0.159. $)
 解 (2) 时需对整体样本分类。按 (1) 中准则 $u$ 的推导，此问题中 $X_0$ 由 $overline(X)$（样本向量平均或样本均值向量）替代，于是 $u$ 变为 $u_1 = 2 overline(x)_1 - 2 overline(x)_2 - 4$，其中 $overline(X)' = [overline(x)_1, overline(x)_2]$。所需样本平均为
 #ceq($ 1/3 (mat(4; 2) + mat(3; 1) + mat(5; 1)) = mat(4; 4/3) => "观测样本均值" = 1/3 mat(4; 4/3). $)
 因此 $overline(x)_1 = 4$，$overline(x)_2 = 4/3$，观测 $u_1 = 2 overline(x)_1 - 2 overline(x)_2 - 4 = 8 - 8/3 - 4 > 0$。故把整个样本分给 $pi_1$，准则为 $A_1: u_1 >= 0$、$A_2: u_1 < 0$。由于 $overline(X)$ 正态分布，$EE[overline(X)] = mu^((i))$，$"Cov"(overline(X)) = 1/n Sigma$，$i = 1, 2$，其中 $n$ 为样本量，故 $u_1$ 在 $pi_1$ 与 $pi_2$ 下的密度如下：
 #ceq($ u_1 | pi_1 ~ N_1 (1/2 Delta^2, 1/3 Delta^2), quad n = 3; quad u_1 | pi_2 ~ N_1 (-1/2 Delta^2, 1/3 Delta^2). $)
 此外，
-#ceq($ P(1 | 1, A) = "作出正确分类决策的概率" = P r {u_1 >= 0 | pi_1} = integral_0^infinity (sqrt(3))/(Delta sqrt(2 pi)) e^(-3/(2 Delta^2)(u_1 - 1/2 Delta^2)^2) d u_1 = integral_(-sqrt(3) Delta/2)^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v = integral_(-sqrt(3))^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v = 0.5 + integral_0^(sqrt(3)) (e^(-1/2 v^2))/sqrt(2 pi) d v approx 0.958 $)
+#ceq($ P(1 | 1, A) &= "作出正确分类决策的概率" \
+    &= P r {u_1 >= 0 | pi_1} \
+    &= integral_0^infinity (sqrt(3))/(Delta sqrt(2 pi)) e^(-3/(2 Delta^2)(u_1 - 1/2 Delta^2)^2) d u_1 \
+    &= integral_(-sqrt(3) Delta/2)^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v \
+    &= integral_(-sqrt(3))^infinity (e^(-1/2 v^2))/sqrt(2 pi) d v \
+    &= 0.5 + integral_0^(sqrt(3)) (e^(-1/2 v^2))/sqrt(2 pi) d v approx 0.958 $)
 且
 #ceq($ P(1 | 2, A) = "误分类概率" = P r {u_1 >= 0 | pi_2} = integral_0^infinity (sqrt(3))/(Delta sqrt(2 pi)) e^(-3/(2 Delta^2)(u_1 + 1/2 Delta^2)^2) d u_1 = integral_(sqrt(3))^infinity (e^(-1/2 v^2))/sqrt(2 pi) approx 0.042. $)]
 
@@ -42,7 +52,11 @@
 其中 $c$ 为实标量。注意若把 $B$ 乘以任意标量，(12.4.1) 所给 $delta$ 保持不变。因此可在 (ii) 中取 $c = 1$ 而不失一般性。线性判别函数于是变为
 #eqn("12.4.2", $ B' X = (mu^((1)) - mu^((2)))' Sigma^(-1) X, $)
 且当 $B' X$ 如 (12.4.2) 所给时，(12.4.1) 所定义的 $delta$ 可表示为
-#eqn("12.4.3", $ delta = ((mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))))/((mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2)))) = (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) = Delta^2 equiv "Mahalanobis 距离" = "Var"(w) = "判别函数的方差". $)
+#eqn("12.4.3", $ delta &= ((mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))))/((mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2)))) \
+    &= (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) \
+    &= Delta^2 equiv "Mahalanobis 距离" \
+    &= "Var"(w) \
+    &= "判别函数的方差". $)
 此 $delta$ 也是向量 $mu^((1))$ 与 $mu^((2))$ 之间的广义平方距离，或向量 $Sigma^(-1/2) mu^((1))$ 与 $Sigma^(-1/2) mu^((2))$ 之间数学意义（Euclidean 距离）下的平方距离。因此，具有不同均值向量与相同协方差矩阵的两个 $p$ 元总体之间的 Mahalanobis 距离是两个总体之间判别或分离的度量，线性判别函数由 (12.4.2) 给出。于是对观测值 $X$，若 $mu^((1))$、$mu^((2))$ 与 $Sigma$ 已知且 $u = (mu^((1)) - mu^((2)))' Sigma^(-1) X > 0$，则选择均值 $mu^((1))$ 的总体 $pi_1$；若 $u < 0$，则选择均值 $mu^((2))$ 的总体 $pi_2$；当 $u = 0$ 时，$pi_1$ 与 $pi_2$ 受偏好相同。
 
 #exmp("12.4.1")[某小镇只有一家杂货店。小镇沿唯一的主路分为东侧与西侧。我们把村民称为东边人与西边人。这些镇民每周只采购一次杂货。杂货店老板发现东边人与西边人的购买习惯有所不同。考虑如下项目：$x_1$ = 谷物类（千克），$x_2$ = 蔬菜类（千克），$x_3$ = 乳制品类（千克），并令 $[x_1, x_2, x_3] = X'$，其中 $X$ 为每周购买量向量。则东边人与西边人的期望购买量分别为 $EE(X) = mu^((1))$ 与 $EE(X) = mu^((2))$，并具有共同协方差矩阵 $Sigma > O$。根据以往记录，杂货店老板确定
@@ -67,14 +81,20 @@
 #eqn("12.5.2", $ X^((1)) = [X_1^((1)), dots, X_(n_1)^((1))] = mat(x_(11)^((1)), dots.c, x_(1 n_1)^((1)); dots.v, , dots.v; x_(p 1)^((1)), dots.c, x_(p n_1)^((1))), quad overline(X)^((1)) = [overline(X)^((1)), dots, overline(X)^((1))] = mat(overline(x)_1^((1)), dots.c, overline(x)_1^((1)); dots.v, , dots.v; overline(x)_p^((1)), dots.c, overline(x)_p^((1))), $)
 #ceq($ X^((2)) = [X_1^((2)), dots, X_(n_2)^((2))] = mat(x_(11)^((2)), dots.c, x_(1 n_2)^((2)); dots.v, , dots.v; x_(p 1)^((2)), dots.c, x_(p n_2)^((2))), quad overline(X)^((2)) = [overline(X)^((2)), dots, overline(X)^((2))] = mat(overline(x)_1^((2)), dots.c, overline(x)_1^((2)); dots.v, , dots.v; overline(x)_p^((2)), dots.c, overline(x)_p^((2))). $)
 则样本乘积和矩阵为
-#eqn("12.5.3", $ S_i = (X^((i)) - overline(X)^((i)))(X^((i)) - overline(X)^((i)))', quad i = 1, 2; quad S_m = (s_(i j)^((m))), quad s_(i j)^((m)) = sum_(k=1)^(n_m) (x_(i k)^((m)) - overline(x)_i^((m)))(x_(j k)^((m)) - overline(x)_j^((m))), quad m = 1, 2, quad S = S_1 + S_2. $)
+#eqn("12.5.3", $ S_i &= (X^((i)) - overline(X)^((i)))(X^((i)) - overline(X)^((i)))', quad i \
+    &= 1, 2; quad S_m \
+    &= (s_(i j)^((m))), quad s_(i j)^((m)) \
+    &= sum_(k=1)^(n_m) (x_(i k)^((m)) - overline(x)_i^((m)))(x_(j k)^((m)) - overline(x)_j^((m))), quad m \
+    &= 1, 2, quad S \
+    &= S_1 + S_2. $)
 $mu^((1))$、$mu^((2))$ 与 $Sigma$ 的无偏估计分别为 $overline(X)^((1))$、$overline(X)^((2))$ 与 $S/n^((2)) = (S_1 + S_2)/n^((2))$，$n^((2)) = n_1 + n_2 - 2$。分类准则、区域、统计量等可由例 12.3.3 得到。即
 #ceq($ A_1: u >= k, quad A_2: u < k, quad k = ln (C(1 | 2) q_2)/(C(2 | 1) q_1), $)
 其中
 #ceq($ u = X' Sigma^(-1) (mu^((1)) - mu^((2))) - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))). $)
 注意 $q_1$ 与 $q_2$ 为选取总体 $pi_1$ 与 $pi_2$ 的先验概率，$C(1 | 2)$ 与 $C(2 | 1)$ 为与误分类相关的代价或损失。将假定 $q_1, q_2, C(1 | 2)$ 与 $C(2 | 1)$ 均已知，而参数 $mu^((1))$、$mu^((2))$ 与 $Sigma$ 用其无偏估计代替。把 $u$ 的估计记作 $v$，假设有一个 $p$ 向量 $X$ 待分给 $pi_1$ 或 $pi_2$，得到如下准则：
 #eqn("12.5.4", $ A_1: v >= k, quad A_2: v < k, quad k = ln (q_2 C(1 | 2))/(q_1 C(2 | 1)), $)
-#ceq($ v = n^((2)) X' S^(-1) (overline(X)^((1)) - overline(X)^((2))) - n^((2)) 1/2 (overline(X)^((1)) - overline(X)^((2)))' S^(-1) (overline(X)^((1)) + overline(X)^((2))) = n^((2)) [X - 1/2 (overline(X)^((1)) + overline(X)^((2)))]' S^(-1) (overline(X)^((1)) - overline(X)^((2))). $)
+#ceq($ v &= n^((2)) X' S^(-1) (overline(X)^((1)) - overline(X)^((2))) - n^((2)) 1/2 (overline(X)^((1)) - overline(X)^((2)))' S^(-1) (overline(X)^((1)) + overline(X)^((2))) \
+    &= n^((2)) [X - 1/2 (overline(X)^((1)) + overline(X)^((2)))]' S^(-1) (overline(X)^((1)) - overline(X)^((2))). $)
 结果显示，当 $X$ 是来自 $pi_1$ 或 $pi_2$ 的单个 $p$ 向量时，求 (12.5.4) 所给 $v$ 的精确分布已相当困难。
 
 #heading(level: 3, outlined: true, bookmarked: true)[12.5.1　若干渐近结果]
@@ -87,10 +107,23 @@ $mu^((1))$、$mu^((2))$ 与 $Sigma$ 的无偏估计分别为 $overline(X)^((1))$
 考虑 $Sigma^(-1/2) S Sigma^(-1/2)$。令 $U_j = Sigma^(-1/2) Y_j$，$j = 1, dots, n$，其中 $Y_j$ 为 $Y$ 的第 $j$ 列，并假定 $mu = O$。注意 $EE[U_j] = O$，$"Cov"(U_j) = I_p$，$j = 1, dots, n$，且 $U_j$ 不相关。令 $U = [U_1, dots, U_n]$，由 (ii) 得
 #ceq($ Sigma^(-1/2) S Sigma^(-1/2) = U Q D D Q' U'. quad "(iii)" $)
 用 $U^((j))$ 表示 $U$ 的第 $j$ 行，则 $U^((j))$ 的元素为 iid 不相关实标量随机变量，均值为零、方差为 1。考虑变换 $V^((j)) = U^((j)) Q$；则 $EE[V^((j))] = O$，$"Cov"[V^((j))] = I_n$，$j = 1, dots, p$，$V^((j))$ 互不相关。令 $V$ 为行是 $V^((j))$（$j = 1, dots, p$）的 $p times n$ 矩阵，$V$ 的列记作 $V_j$（$j = 1, dots, n$），即 $V = [V_1, dots, V_n]$。则 (iii) 给出
-#ceq($ Sigma^(-1/2) S Sigma^(-1/2) = V D D' V' = {[V_1, dots, V_n] D}{[V_1, dots, V_n] D}' = [V_1, dots, V_(n - 1), O][V_1, dots, V_(n - 1), O]' = V_1 V'_1 + dots.c + V_(n - 1) V'_(n - 1) => $)
-#ceq($ EE[Sigma^(-1/2) S Sigma^(-1/2)] = EE[V_1 V'_1] + dots.c + EE[V_(n - 1) V'_(n - 1)] = I_p + dots.c + I_p = (n - 1) I_p => EE[S] = (n - 1) Sigma quad "或" quad EE[S/(n - 1)] = Sigma. quad "(iv)" $)
+#ceq($ Sigma^(-1/2) S Sigma^(-1/2) &= V D D' V' \
+    &= {[V_1, dots, V_n] D}{[V_1, dots, V_n] D}' \
+    &= [V_1, dots, V_(n - 1), O][V_1, dots, V_(n - 1), O]' \
+    &= V_1 V'_1 + dots.c + V_(n - 1) V'_(n - 1) \
+    &=> $)
+#ceq($ EE[Sigma^(-1/2) S Sigma^(-1/2)] &= EE[V_1 V'_1] + dots.c + EE[V_(n - 1) V'_(n - 1)] \
+    &= I_p + dots.c + I_p \
+    &= (n - 1) I_p \
+    &=> EE[S] \
+    &= (n - 1) Sigma quad "或" quad EE[S/(n - 1)] \
+    &= Sigma. quad "(iv)" $)
 此外，
-#ceq($ "Cov"(overline(Y)) = 1/n^2 "Cov"[Y_1 + dots.c + Y_n] = 1/n^2 ["Cov"(Y_1) + dots.c + "Cov"(Y_n)] = 1/n^2 [Sigma + dots.c + Sigma] = n/n^2 Sigma = Sigma/n -> O quad "(n -> infinity)" quad "(v)" $)
+#ceq($ "Cov"(overline(Y)) &= 1/n^2 "Cov"[Y_1 + dots.c + Y_n] \
+    &= 1/n^2 ["Cov"(Y_1) + dots.c + "Cov"(Y_n)] \
+    &= 1/n^2 [Sigma + dots.c + Sigma] \
+    &= n/n^2 Sigma \
+    &= Sigma/n - > O quad "(n -> infinity)" quad "(v)" $)
 其中 $Sigma$ 对任意范数有限，即 $norm(Sigma) < infinity$。借助推广的 Chebyshev 不等式，这表明 $mu$ 的无偏估计 $overline(Y)$ 依概率收敛到 $mu$，即
 #ceq($ P r (overline(Y) -> mu) -> 1 quad "(n -> infinity)" quad "或" quad lim_(n -> infinity) P r (overline(Y) -> mu) = 1. quad "(vi)" $)
 $Sigma$ 的无偏估计为 $hat(Sigma) = S/(n - 1)$，$EE[hat(Sigma)] = Sigma$。当 $n -> infinity$ 时 $hat(Sigma)$ 是否也依概率收敛到 $Sigma$？为建立这一点，需要 $S$ 中元素的协方差结构。对一般总体，验证此结果有些困难；但对正态总体则相当直接。下面考察这一方面。
@@ -115,7 +148,8 @@ $T T'$ 的各对角元素（即 $S^(*)$ 的对角元素）的期望值均为 $m 
 #eqn("12.5.6", $ P r (hat(Sigma) = S/m -> Sigma) -> 1 quad "when" m -> infinity quad "or as" n -> infinity quad "(since" m = n - 1 ")." $)]
 
 现在考察 (12.5.4) 中的准则。此情形当 $n^((2))$ 较大，即 $n_1 -> infinity$ 且 $n_2 -> infinity$ 时，或在 $n^((2)) -> infinity$ 意义下，可得准则 $v$ 的渐近分布。当 $n^((2)) -> infinity$ 时，有 $overline(X)^((1)) -> mu^((1))$、$overline(X)^((2)) -> mu^((2))$ 以及 $S/n^((2)) -> Sigma$，故 (12.5.4) 中的准则 $v$ 变为
-#eqn("12.5.7", $ u = (mu^((1)) - mu^((2)))' Sigma^(-1) X - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) = [X - 1/2 (mu^((2)) - mu^((1)))]' Sigma^(-1) (mu^((1)) - mu^((2))), $)
+#eqn("12.5.7", $ u &= (mu^((1)) - mu^((2)))' Sigma^(-1) X - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) \
+    &= [X - 1/2 (mu^((2)) - mu^((1)))]' Sigma^(-1) (mu^((1)) - mu^((2))), $)
 这恰是 (12.3.7) 所指定的 $u$，其在 $pi_1$ 中具有密度 $N_1 (1/2 Delta^2, Delta^2)$，在 $pi_2$ 中具有 $N_1 (-1/2 Delta^2, Delta^2)$。因此有如下结果：
 
 #thm("12.5.2")[当 $n_1 -> infinity$ 且 $n_2 -> infinity$ 时，(12.5.4) 所给准则 $v$ 变为 (12.5.7) 所指定的 $u$，其在 $pi_1$ 中具有单变量正态密度 $N_1 (1/2 Delta^2, Delta^2)$，在 $pi_2$ 中具有 $N_1 (-1/2 Delta^2, Delta^2)$，其中 $Delta^2$ 为 (12.3.8) 所给 Mahalanobis 距离。当 $X in A_1$ 时把当前观测向量 $X$ 分给 $pi_1$，当 $X in A_2$ 时分给 $pi_2$，其中 $A_1: u >= k$、$A_2: u < k$，$k = ln (C(1 | 2) q_2)/(C(2 | 1) q_1)$，$q_1$ 与 $q_2$ 分别为选取总体 $pi_1$ 与 $pi_2$ 的先验概率，$C(2 | 1)$ 与 $C(1 | 2)$ 表示与误分类相关的代价或损失。]

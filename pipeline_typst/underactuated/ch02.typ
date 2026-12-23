@@ -11,7 +11,7 @@
 
 为什么要研究摆？部分原因在于，我们大多数多连杆机械臂的动力学，本质上就是大量耦合摆的动力学。此外，单摆的动力学足够丰富，可以引出本书中将要用到的非线性动力学的大部分概念，同时又足够易于处理，使我们（基本上）能在接下来几页中理解它。
 
-#ufig-box([#image("figures/simple_pend.svg", width: 30%)], caption: none)
+#ufig-box([#image("figures/simple_pend.svg", width: 30%)], caption: [单摆的几何构型与参数。])
 
 通过拉格朗日方法推导单摆的运动方程（如附录所述），可得：
 
@@ -57,7 +57,7 @@
 
 我们的目标是理解该系统的长期行为：给定 $x \( 0 \)$，求 $x \( oo \)$。我们先针对 $u_0 = 0$ 的情形绘制 $dot(x)$ 对 $x$ 的图：
 
-#ufig-box([#image("figures/pend_sinx.svg", width: 70%)], caption: none)
+#ufig-box([#image("figures/pend_sinx.svg", width: 70%)], caption: [$dot(x)$ 随 $x$ 变化的图像（$u_0 = 0$）。])
 
 首先要注意的是，系统有许多#emph[不动点]或#emph[稳态]，它们出现在 $dot(x) = 0$ 时。在这个简单例子中，零点为 $x^(*) = { . . . \, - pi \, 0 \, pi \, 2 pi \, . . . }$。当系统处于这些状态之一时，它将永远不会离开该状态。如果初始条件位于一个不动点，我们知道 $x \( oo \)$ 将位于同一个不动点。
 
@@ -77,7 +77,7 @@
 
 接下来，我们需要考虑那些起始位置离不动点较远的初始条件会发生什么。如果把系统的动力学看作 $x$ 轴上的流，那么我们知道，只要 $dot(x) > 0$，流就向右移动；而 $dot(x) < 0$ 时，流向左移动。如果我们进一步在图上用箭头标出流动的方向，那么整个（长期）系统行为就变得清晰了：
 
-#ufig-box([#image("figures/pend_sinx_annotated.svg", width: 70%)], caption: none)
+#ufig-box([#image("figures/pend_sinx_annotated.svg", width: 70%)], caption: [在图上用箭头标出流动方向后的 $dot(x)$ 随 $x$ 变化图。])
 
 例如，我们可以看到，任何初始条件 $x \( 0 \) in \( - pi \, pi \)$ 都会导致 $lim_(t arrow.r oo) x \( t \) = 0$。这个区域被称为 $x^(*) = 0$ 处不动点的#emph[吸引域]（或#emph[吸引盆]）。两个不动点的吸引域不能重叠，分隔两个吸引域的流形称为#emph[分界线]。在这里，位于 $x^(*) = { . . \, - pi \, pi \, 3 pi \, . . . }$ 的不稳定不动点构成了稳定不动点吸引域之间的分界线。一般来说，吸引域总是开的、连通的、不变的集合，其边界由轨迹构成。
 
@@ -90,7 +90,7 @@
 
 下图给出了 $w$ 取两个值时的曲线。方便地注意到，对于较小的 $z$，有 $tanh \( z \) approx z$。当 $w lt.eq 1$ 时，系统只有一个不动点。当 $w > 1$ 时，系统有三个不动点：两个稳定，一个不稳定。
 
-#ufig-box([#image("figures/pend_autapse.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/pend_autapse.svg", width: 80%)], caption: [自突触模型在 $w = 3/4$ 与 $w = 3$ 时的曲线。])
 
 这些方程并非任意设定------它们实际上是最简单神经网络之一的模型，也是最简单的持久记忆模型之一\[15\]。在方程$x$中，模型描述了单个神经元的放电率，该神经元具有反馈连接到自身。$tanh$是神经元的激活（S形）函数，$w$是突触反馈的权重。
 
@@ -107,7 +107,7 @@
 
 最后一个术语。在神经元例子以及许多动力系统中，动力学是参数化的；在这种情况下，由单个参数 $w$ 参数化。随着我们改变 $w$，系统的不动点会移动。事实上，如果我们将 $w$ 增加到 $w = 1$，会发生戏剧性的事情------系统从一个不动点变为三个不动点。这称为#emph[分岔]。这种特定的分岔称为叉式分岔（pitchfork bifurcation）。我们经常绘制分岔图，将系统的不动点作为参数的函数绘制出来，实线表示稳定不动点，虚线表示不稳定不动点，如图所示：
 
-#ufig-box([#image("figures/pend_autapse_bifurcation.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/pend_autapse_bifurcation.svg", width: 80%)], caption: [非线性自突触模型的分岔图。])
 
 我们的摆方程在改变恒定转矩输入 $u_0$ 时也有一个（鞍结）分岔。最后，让我们回到原始方程 $theta$，而不是 $x$。只需说明一点：由于环绕（wrap-around），该系统#emph[看起来]会振荡。事实上，图形分析表明，只要 $\| u_0 \| > m g l$，摆将永远转动，但现在你明白这并不是振荡，而是带有 $theta arrow.r plus.minus oo$ 的不稳定性。
 
@@ -132,7 +132,7 @@ dot(x)_2 = & f \( x_1 \, x_2 \) \, $)
 
 在本节中，我们只讨论 $u_0 = 0$ 这一最简单的情形。让我们来绘制相图。首先沿 $theta$ 轴绘制。此处向量场的 $x$ 分量为零，$y$ 分量为 $- g / l sin theta .$。正如预期，我们在 $plus.minus pi \, . . .$ 处有不动点。现在绘制向量场的其余部分。你能说出哪些不动点是稳定的吗？其中一些在 i.s.L. 意义下是稳定的，但没有一个是渐近稳定的。
 
-#ufig-box([#image("figures/pend_undamped_phase.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/pend_undamped_phase.svg", width: 80%)], caption: [无阻尼单摆的相图。])
 
 ==== 2.2.2.1 轨道计算
 
@@ -170,7 +170,7 @@ dot(theta) & = sin^2 \( theta / 2 \) . $)
 
 虽然方程在极坐标下更简单，但在笛卡尔坐标中绘制向量场也很有用：
 
-#ufig-box([#image("figures/exercises/attractivity_vs_stability.svg", width: 60%)], caption: none)
+#ufig-box([#image("figures/exercises/attractivity_vs_stability.svg", width: 60%)], caption: [二维系统的相图：吸引性与稳定性的比较。])
 ]
 
 花一分钟仔细查看这个向量场，确保你理解。这个例子可能看起来有些刻意，但在下一章我们介绍摆的能量整形摆动上升控制器时，我们很快就会在实践中看到同样的现象。
@@ -179,7 +179,7 @@ dot(theta) & = sin^2 \( theta / 2 \) . $)
 
 现在让我们把阻尼加回来。你仍然可以添加力矩来移动不动点（以同样的方式）。
 
-#ufig-box([#image("figures/pend_damped_phase.svg", width: 90%)], caption: none)
+#ufig-box([#image("figures/pend_damped_phase.svg", width: 90%)], caption: [阻尼单摆的相图。])
 
 加入阻尼后，摆的向下不动点现在渐近稳定（除了 i.s.L. 稳定之外）。它也是指数稳定的吗？我们如何判断？一种技术是在不动点处对系统进行线性化。一个光滑、时不变、非线性且局部指数稳定的系统，其线性化#emph[必须]稳定；我们将在下一章更详细地讨论线性化。
 
@@ -246,7 +246,7 @@ dot(theta) & = sin^2 \( theta / 2 \) . $)
 == 2.4 习题
 
 #ubox("习题 1", [图像分析])[
-#ufig-box([#image("figures/exercises/graphical_analysis.svg", width: 60%)], caption: none)
+#ufig-box([#image("figures/exercises/graphical_analysis.svg", width: 60%)], caption: [具有多个平衡点的一阶系统 $f(x)$ 的图像。])
 
 考虑一阶系统
 

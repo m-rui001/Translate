@@ -32,7 +32,8 @@
   设 $t |-> gamma_t$ 是曲线 $gamma : [a,b] -> RR^3$ 的变分，变分向量场为 $dot(gamma) = Y$。再设 $t |-> W_a(t) in T_t(a)^perp$ 与 $t |-> W_b(t) in T_t(b)^perp$ 是两个光滑单位向量族。则 $gamma_t$ 关于
   $ W(t) = (W_a(t), W_b(t)) $
   的总挠率 $cal(T)_W(t)$ 满足
-  $ (d)/(d t)|_(t=0) cal(T)_W(t) = chevron.l dot(W)_a, T(a) times W_a chevron.r - chevron.l dot(W)_b, T(b) times W_b chevron.r - integral_a^b "det"(T, T', dot(T)) d s. $
+  $ (d)/(d t)|_(t=0) cal(T)_W(t) &= chevron.l dot(W)_a, T(a) times W_a chevron.r - chevron.l dot(W)_b, T(b) times W_b chevron.r \
+    &quad - integral_a^b "det"(T, T', dot(T)) d s. $
   用 $Y$ 表示，上述积分可写为
   $ integral_a^b "det"(T, T', dot(T)) d s = chevron.l Y, T times (d T)/(d s) chevron.r |_a^b - integral_a^b chevron.l Y, T times ((d T)/(d s))' chevron.r d s. $
 ]
@@ -45,7 +46,8 @@
   在 $t = 0$ 处关于时间求导，得到
   $ chevron.l dot(Z)(b), T(b) times Z(b) chevron.r = dot(cal(T))_W + chevron.l dot(W)_b, T(b) times Z(b) chevron.r. $
   由定理 5.4，
-  $ integral_a^b "det"(T, T', dot(T)) d s = -integral_a^b chevron.l dot(Z), T times Z chevron.r' d s = -chevron.l dot(Z)(b), T(b) times Z(b) chevron.r + chevron.l dot(Z)(a), T(a) times Z(a) chevron.r. $
+  $ integral_a^b "det"(T, T', dot(T)) d s &= -integral_a^b chevron.l dot(Z), T times Z chevron.r' d s \
+    &= -chevron.l dot(Z)(b), T(b) times Z(b) chevron.r + chevron.l dot(Z)(a), T(a) times Z(a) chevron.r. $
   又因为 $Z_t(a) = W_a(t)$，所以 $dot(Z)(a) = dot(W)_a$，$Z(a) = W_a$，$Z(b) = cos cal(T)_W W_b + sin cal(T)_W T(b) times W_b$。把这些代入即得第一个等式。
 
   第二个结论来自
@@ -81,7 +83,8 @@ $ Y = N y = y_1 Z + y_2 T times Z. $
 
 #proofbox[
   考虑到 $T, Z, T times Z$ 标准正交的方程对时间的导数，我们得到
-  $ (N y)dot = N dot(y) + y_1(chevron.l dot(Z), T chevron.r T + chevron.l dot(Z), T times Z chevron.r T times Z) + y_2(chevron.l (T times Z)dot, T chevron.r T + chevron.l (T times Z)dot, T times Z chevron.r T times Z). $
+  $ (N y)dot &= N dot(y) + y_1(chevron.l dot(Z), T chevron.r T + chevron.l dot(Z), T times Z chevron.r T times Z) \
+    &quad + y_2(chevron.l (T times Z)dot, T chevron.r T + chevron.l (T times Z)dot, T times Z chevron.r T times Z). $
   利用 $chevron.l dot(Z), T chevron.r = -chevron.l Z, dot(T) chevron.r$ 与 $chevron.l (T times Z)dot, T chevron.r = -chevron.l T times Z, dot(T) chevron.r$，整理即得所需公式。 #h(1fr) □
 ]
 
@@ -118,9 +121,12 @@ $ Y = N y = y_1 Z + y_2 T times Z. $
   定理 2.21 的表述方式使它能够处理多个约束，因此定理 2.20 也可以推广到不止一个约束。所以在定理 2.23 中也可以有除长度以外的更多约束。因此，(i) 与 (ii) 的等价性可以按照得到定理 2.23 的同样论证来证明。这里，对等式 $chevron.l T, T chevron.r = 1$ 求导得到
   $ chevron.l T''', T chevron.r = -3 chevron.l T, T'' chevron.r. $
   (ii) 与 (iii) 的等价性来自等式
-  $ (T'' + 3/2 chevron.l T', T' chevron.r T - mu T times T' - lambda T)' = T''' - chevron.l T''', T chevron.r T + 3/2 chevron.l T', T' chevron.r T' - mu T times T'' - lambda T', $
+  $ (T'' + 3/2 chevron.l T', T' chevron.r T - mu T times T' - lambda T)' &= T''' - chevron.l T''', T chevron.r T \
+    &quad + 3/2 chevron.l T', T' chevron.r T' - mu T times T'' - lambda T', $
   这同样可以通过对 $chevron.l T, T chevron.r = 1$ 求导来验证。(iv) 只是 (iii) 中正交于 $T$ 的分量，所以它由 (iii) 推出。为证明 (iv) 蕴涵 (iii)，需要证明 (iv) 蕴涵存在常数 $lambda$，使得在 (iv) 成立时，(iii) 中平行于 $T$ 的分量方程也成立；事实确实如此：
-  $ (chevron.l T'', T chevron.r + 3/2 chevron.l T', T' chevron.r + chevron.l bold(a), T chevron.r)' = (1/2 chevron.l T', T' chevron.r + chevron.l bold(a), T chevron.r)' = chevron.l T'' + bold(a), T' chevron.r = chevron.l mu T times T', T' chevron.r = 0. $
+  $ &(chevron.l T'', T chevron.r + 3/2 chevron.l T', T' chevron.r + chevron.l bold(a), T chevron.r)' \
+    &= (1/2 chevron.l T', T' chevron.r + chevron.l bold(a), T chevron.r)' \
+    &= chevron.l T'' + bold(a), T' chevron.r = chevron.l mu T times T', T' chevron.r = 0. $
   为证明 (iv) 与 (v) 等价，首先注意 (iv) 的左端正交于 $T$，所以 (v) 等价于把 (iv) 与 $T$ 作叉积所得的方程
   $ T times T'' + T times bold(a) + mu T' = 0, $
   即
@@ -141,7 +147,9 @@ $ g : [a,b] -> RR, quad g = chevron.l bold(e)_3, gamma chevron.r $
 满足线性二阶方程
 $ g'' = chevron.l gamma', bold(a) chevron.r g, $
 附带初始条件 $g(a) = g'(a) = 0$。由此推出 $g$ 恒为零，且 $gamma$ 的像包含在平面 $RR^2 subset RR^3$ 中，该平面由 $E = {(x,y,z) in RR^3 | z = 0}$ 给出。假设 $gamma$ 具有单位速度，$T$ 是 $gamma$ 的单位切向量，$kappa$ 是其曲率，则可以把 (vi) 中的方程进一步改写为
-$ kappa J T = chevron.l T, bold(a) chevron.r gamma - chevron.l T, gamma chevron.r bold(a) = (chevron.l gamma, J bold(a) chevron.r)/(chevron.l bold(a), bold(a) chevron.r) (chevron.l T, bold(a) chevron.r J bold(a) - chevron.l T, J bold(a) chevron.r bold(a)) = chevron.l gamma, J bold(a) chevron.r J T. $
+$ kappa J T &= chevron.l T, bold(a) chevron.r gamma - chevron.l T, gamma chevron.r bold(a) \
+  &= (chevron.l gamma, J bold(a) chevron.r)/(chevron.l bold(a), bold(a) chevron.r) (chevron.l T, bold(a) chevron.r J bold(a) - chevron.l T, J bold(a) chevron.r bold(a)) \
+  &= chevron.l gamma, J bold(a) chevron.r J T. $
 上面第二个等式可以通过把 $gamma$ 展开为
 $ gamma = chevron.l gamma, bold(a)/(|bold(a)|) chevron.r bold(a)/(|bold(a)|) + chevron.l gamma, J bold(a)/(|bold(a)|) chevron.r J bold(a)/(|bold(a)|) $
 来验证；第三个等式则来自对 $T$ 的类似展开。这意味着 $kappa(x)$ 与 $gamma(x)$ 到 $RR^2$ 中过原点、方向为 $bold(a)/(|bold(a)|)$ 的直线的距离成正比：
@@ -169,7 +177,9 @@ $ dot(gamma)_t = (d gamma_t)/(d s) times (d^2 gamma_t)/(d s^2). $
   任取单位向量 $hat(W) in T_(t_1)(a)^perp$，并对 $t in [t_1,t_2]$ 定义单位向量族 $W_t in T_t(a)^perp$ 为线性初值问题
   $ W_(t_1) = hat(W), quad dot(W)_t = -chevron.l W_t, dot(T)_t(a) chevron.r T_t(a) - 1/2 chevron.l T_t'(a), T_t'(a) chevron.r T_t(a) times W_t $
   的解。设 $Z_t$ 是沿 $gamma_t$ 满足 $Z_t(a) = W_t$ 的平行法向量场。由定理 5.4，
-  $ (chevron.l dot(Z)_t, T_t times Z_t chevron.r + 1/2 chevron.l T_t', T_t' chevron.r)' = chevron.l T_t, dot(T)_t times T_t' chevron.r + chevron.l T_t', T_t'' chevron.r = chevron.l T_t, (T_t times T_t'') times T_t' chevron.r + chevron.l T_t', T_t'' chevron.r = 0, $
+  $ &(chevron.l dot(Z)_t, T_t times Z_t chevron.r + 1/2 chevron.l T_t', T_t' chevron.r)' \
+    &= chevron.l T_t, dot(T)_t times T_t' chevron.r + chevron.l T_t', T_t'' chevron.r \
+    &= chevron.l T_t, (T_t times T_t'') times T_t' chevron.r + chevron.l T_t', T_t'' chevron.r = 0, $
   其中我们使用了假设：$gamma_t$ 对所有 $t$ 满足达·里奥斯方程，这蕴涵
   $ dot(T) = T times T''. $
   由构造，$W_t = Z_t(a)$，因此
@@ -177,7 +187,10 @@ $ dot(gamma)_t = (d gamma_t)/(d s) times (d^2 gamma_t)/(d s^2). $
   从而
   $ chevron.l dot(Z)_t, T_t times Z_t chevron.r = -1/2 chevron.l T_t', T_t' chevron.r. $
   利用第 4.3 节中 $T''$ 与 $T'''$ 的公式以及定理 5.5，便可推出
-  $ N(dot(kappa)_t - (|kappa_t|^2)/2 J kappa_t) equiv (N kappa_t)dot = -(T')dot = -(gamma_t'')dot = -dot(gamma)_t'' = -T' times T'' - T times T''' equiv |kappa_t|^2 T' times T - T times N(|kappa_t|^2 kappa_t - kappa_t'') = T times (N kappa_t'') = N(J kappa_t'') mod T, $
+  $ N(dot(kappa)_t - (|kappa_t|^2)/2 J kappa_t) equiv (N kappa_t)dot &= -(T')dot = -(gamma_t'')dot = -dot(gamma)_t'' \
+    &= -T' times T'' - T times T''' \
+    &= |kappa_t|^2 T' times T - T times N(|kappa_t|^2 kappa_t - kappa_t'') \
+    &= T times (N kappa_t'') = N(J kappa_t'') mod T, $
   其中 $N$ 仍用于定义 $kappa$ 的平行法向量场矩阵。这说明 $t |-> kappa_t$ 满足非线性薛定谔方程。 #h(1fr) □
 ]
 
@@ -241,13 +254,17 @@ $ N(a) = cos alpha W_a + sin alpha T(a) times W_a, quad N(b) = cos beta W_b + si
   设 $Z$ 是沿 $gamma$ 满足 $Z(a) = W_a$ 的平行法向量场。则存在唯一函数 $eta : [a,b] -> RR$，满足 $eta(a) = alpha$ 且
   $ N = cos eta Z + sin eta T times Z. $
   我们有
-  $ tau = chevron.l (d N)/(d s), T times N chevron.r = chevron.l -(d eta)/(d s) sin eta Z + (d eta)/(d s) cos eta T times Z, -sin eta Z + cos eta T times Z chevron.r = (d eta)/(d s). $
+  $ tau = chevron.l (d N)/(d s), T times N chevron.r &= chevron.l -(d eta)/(d s) sin eta Z + (d eta)/(d s) cos eta T times Z, -sin eta Z + cos eta T times Z chevron.r \
+    &= (d eta)/(d s). $
   此外，
   $ Z(b) = cos cal(T)_W(gamma) W_b + sin cal(T)_W(gamma) T(b) times W_b, $
   因此
-  $ cos beta W_b + sin beta T(b) times W_b = N(b) = cos eta(b) Z(b) + sin eta(b) T(b) times Z(b) = cos(cal(T)_W(gamma) + eta(b)) W_b + sin(cal(T)_W(gamma) + eta(b)) T(b) times W_b. $
+  $ cos beta W_b + sin beta T(b) times W_b &= N(b) = cos eta(b) Z(b) + sin eta(b) T(b) times Z(b) \
+    &= cos(cal(T)_W(gamma) + eta(b)) W_b + sin(cal(T)_W(gamma) + eta(b)) T(b) times W_b. $
   这意味着
-  $ cal(T)_W(gamma, N) + alpha equiv beta equiv cal(T)_W(gamma) + eta(b) equiv cal(T)_W(gamma) + eta(a) + integral_a^b (d eta)/(d s) equiv cal(T)_W(gamma) + alpha + integral_a^b tau. $
+  $ cal(T)_W(gamma, N) + alpha &equiv beta equiv cal(T)_W(gamma) + eta(b) \
+    &equiv cal(T)_W(gamma) + eta(a) + integral_a^b (d eta)/(d s) \
+    &equiv cal(T)_W(gamma) + alpha + integral_a^b tau. $
   #h(1fr) □
 ]
 
@@ -304,9 +321,13 @@ $RR^3$ 中的哪些曲线 $gamma$ 能够补充一个单位法向量场 $N$，使
   考虑的法向量场形如
   $ N_t = cos(t alpha) N + sin(t alpha) T times N, $
   其中 $alpha : [a,b] -> RR$ 是在 $[a,b]$ 内部具有支集的函数。于是 $dot(N) = alpha T times N$、$dot(T) = 0$、$dot(d s) = 0$，并且
-  $ dot(tau) = chevron.l (d N)/(d s), T times N chevron.r' = chevron.l (d dot(N))/(d s), T times N chevron.r + chevron.l (d N)/(d s), T times dot(N) chevron.r = (d alpha)/(d s) chevron.l T times N, T times N chevron.r + alpha chevron.l (d N)/(d s), T times (T times N) chevron.r = (d alpha)/(d s). $
+  $ dot(tau) &= chevron.l (d N)/(d s), T times N chevron.r' = chevron.l (d dot(N))/(d s), T times N chevron.r + chevron.l (d N)/(d s), T times dot(N) chevron.r \
+    &= (d alpha)/(d s) chevron.l T times N, T times N chevron.r + alpha chevron.l (d N)/(d s), T times (T times N) chevron.r \
+    &= (d alpha)/(d s). $
   因此，对所有这样的函数 $alpha$，有
-  $ 0 = (d)/(d t)|_(t=0) (cal(B)(gamma_t) + c cal(S)(gamma_t, N_t)) = c (d)/(d t)|_(t=0) integral_a^b tau^2/2 d s = c integral_a^b tau dot(tau) d s = c integral_a^b tau (d alpha)/(d s) d s = c integral_a^b tau alpha' = -c integral_a^b tau' alpha, $
+  $ 0 &= (d)/(d t)|_(t=0) (cal(B)(gamma_t) + c cal(S)(gamma_t, N_t)) = c (d)/(d t)|_(t=0) integral_a^b tau^2/2 d s \
+    &= c integral_a^b tau dot(tau) d s = c integral_a^b tau (d alpha)/(d s) d s \
+    &= c integral_a^b tau alpha' = -c integral_a^b tau' alpha, $
   从而必有 $tau' = 0$。
 
   现在设 $t |-> gamma_t$ 是 $gamma$ 的、在 $[a,b]$ 内部具有支集且满足
@@ -314,7 +335,9 @@ $RR^3$ 中的哪些曲线 $gamma$ 能够补充一个单位法向量场 $N$，使
   的任意变分。对小 $t$，我们可以通过把 $N(x)$ 投影到 $T_t(x)^perp$（其中 $T_t$ 是 $gamma_t$ 的单位切向量场）来定义沿 $gamma_t$ 的单位法向量场 $N_t$（在区间 $[a,b]$ 端点附近等于 $N$）：
   $ N_t := (N - chevron.l N, T_t chevron.r T_t)/(|N - chevron.l N, T_t chevron.r T_t|). $
   于是由定理 5.13 及 $(d)/(d t)|_(t=0) cal(L)(gamma_t) = 0$，有
-  $ (d)/(d t)|_(t=0) (cal(B) + c tau cal(T))(gamma_t, N_t) = (d)/(d t)|_(t=0) cal(B)(gamma_t) + c tau integral_a^b dot(tau) d s = (d)/(d t)|_(t=0) cal(B)(gamma_t) + c integral_a^b tau dot(tau) d s + c tau^2/2 dot(cal(L)) = (d)/(d t)|_(t=0) (cal(B)(gamma_t) + c cal(S)(gamma_t, N_t)) = 0. $
+  $ (d)/(d t)|_(t=0) (cal(B) + c tau cal(T))(gamma_t, N_t) &= (d)/(d t)|_(t=0) cal(B)(gamma_t) + c tau integral_a^b dot(tau) d s \
+    &= (d)/(d t)|_(t=0) cal(B)(gamma_t) + c integral_a^b tau dot(tau) d s + c tau^2/2 dot(cal(L)) \
+    &= (d)/(d t)|_(t=0) (cal(B)(gamma_t) + c cal(S)(gamma_t, N_t)) = 0. $
   这就证明了命题的“仅当”方向。“当”方向留给读者。 #h(1fr) □
 ]
 

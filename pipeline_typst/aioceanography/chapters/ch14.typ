@@ -62,12 +62,12 @@
 #tabcap[表 1　十幅测试 Sentinel-1 SAR 图像详情]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 5fr),
     align: (center, center, center, center, center),
     stroke: none,
     inset: 2.6pt,
-    text(size: 8pt)[
+    
       table.header([*图像 ID*], [*卫星*], [*成像时间（MM/DD HH:mm，GMT）*], [*潮位（m）*], [*精确率*], [*召回率*]),
       table.hline(stroke: 0.5pt),
       [1], [Sentinel-1A], [02/17 09:55], [−3.32], [0.96], [0.76],
@@ -83,8 +83,8 @@
       table.hline(stroke: 0.4pt),
       [平均], [], [], [], [0.92], [0.77],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 

@@ -8,7 +8,10 @@
 对 $tilde(U)_2 = tilde(U)_2^* > O$，$Re (alpha_j) > p - 1$（$j = 1, 2$），且在别处为零。注意 $tilde(U)_2$ 的分布不含尺度参数矩阵 $tilde(B) > O$，且 $tilde(W)_1, tilde(W)_2$ 为 Hermitian 正定矩阵，故其特征值 $lambda_1 > dots.c > lambda_p > 0$（假定互不相同）为实正数。用特征值表示 $tilde(U)_2$ 并利用 (8.2a.1)，可得如下结果：
 
 #thm("8.2a.2")[设 $tilde(U)_2 = tilde(W)_2^(-1/2) tilde(W)_1 tilde(W)_2^(-1/2)$ 及其不同特征值 $lambda_1 > dots.c > lambda_p > 0$ 如行列式方程 (8.2a.3) 所定义。则对唯一酉矩阵 $tilde(Q)$（$tilde(Q) tilde(Q)^* = I$，$tilde(Q)^* tilde(Q) = I$，使 $tilde(U)_2 = tilde(Q) D tilde(Q)^*$，$D = "diag"(lambda_1, dots, lambda_p)$）的微分元素积分后，$lambda_1, dots, lambda_p$ 的联合密度（记作 $tilde(g)_1 (tilde(D))$）为
-#eqn("8.2a.5", $ tilde(g)_1 (D) d D = (tilde(Gamma)_p (alpha_1 + alpha_2))/(tilde(Gamma)_p (alpha_1) tilde(Gamma)_p (alpha_2)) { product_(j=1)^p lambda_j^(alpha_1 - p) } { product_(j=1)^p (1 + lambda_j)^(-(alpha_1 + alpha_2)) } times { product_(i < j) |lambda_i - lambda_j|^2 } pi^(p(p - 1))/(tilde(Gamma)_p (p)) d D, quad d D = d lambda_1 ∧ dots.c ∧ d lambda_p, $)
+#eqn("8.2a.5", $ &tilde(g)_1 (D) d D \
+    &= (tilde(Gamma)_p (alpha_1 + alpha_2))/(tilde(Gamma)_p (alpha_1) tilde(Gamma)_p (alpha_2)) { product_(j=1)^p lambda_j^(alpha_1 - p) } { product_(j=1)^p (1 + lambda_j)^(-(alpha_1 + alpha_2)) } times { product_(i < j) |lambda_i - lambda_j|^2 } pi^(p(p - 1))/(tilde(Gamma)_p (p)) d D, \
+    &quad d D \
+    &= d lambda_1 ∧ dots.c ∧ d lambda_p, $)
 其中
 #eqn("8.2a.6", $ tilde(Gamma)_p (alpha) = pi^(p(p - 1)/2) Gamma (alpha) Gamma (alpha - 1) dots.c Gamma (alpha - p + 1), quad Re (alpha) > p - 1. $)]
 
@@ -27,8 +30,10 @@
 #ceq($ integral_(lambda_2 = 0)^(lambda_1) lambda_2/(1 + lambda_2)^4 d lambda_2 = 1/3 [-lambda_1/(1 + lambda_1)^3 + 1/2 - 1/2 1/(1 + lambda_1)^2]. quad "(v)" $)
 再对 $lambda_1$ 积分得
 #ceq($ integral_0^infinity lambda_1^2/(1 + lambda_1)^4 1/3 [1 - 1/(1 + lambda_1)^3] d lambda_1 = 1/3 { (Gamma (3) Gamma (1))/(Gamma (4)) - (Gamma (3) Gamma (4))/(Gamma (7)) }, quad "(vi)" $)
-#ceq($ integral_0^infinity 1/(1 + lambda_1)^4 1/3 [-lambda_1^2/(1 + lambda_1)^3 - lambda_1/(1 + lambda_1)^2 + 1 - 1/(1 + lambda_1)] d lambda_1 = -1/3 { (Gamma (3) Gamma (4))/(Gamma (7)) } + (Gamma (2) Gamma (4))/(Gamma (6)) - (Gamma (1) Gamma (3))/(Gamma (4)) + (Gamma (1) Gamma (4))/(Gamma (5)), quad "(vii)" $)
-#ceq($ -2 integral_0^infinity lambda_1/(1 + lambda_1)^4 1/3 [-lambda_1/(1 + lambda_1)^3 + 1/2 - 1/2 1/(1 + lambda_1)^2] d lambda_1 = 1/3 { (2 Gamma (3) Gamma (4))/(Gamma (7)) - (Gamma (2) Gamma (2))/(Gamma (4)) + (Gamma (2) Gamma (4))/(Gamma (6)) }. quad "(viii)" $)
+#ceq($ integral_0^infinity 1/(1 + lambda_1)^4 1/3 [-lambda_1^2/(1 + lambda_1)^3 - lambda_1/(1 + lambda_1)^2 + 1 - 1/(1 + lambda_1)] d lambda_1 &= -1/3 { (Gamma (3) Gamma (4))/(Gamma (7)) } + (Gamma (2) Gamma (4))/(Gamma (6)) \
+    &quad - (Gamma (1) Gamma (3))/(Gamma (4)) + (Gamma (1) Gamma (4))/(Gamma (5)), quad "(vii)" $)
+#ceq($ &-2 integral_0^infinity lambda_1/(1 + lambda_1)^4 1/3 [-lambda_1/(1 + lambda_1)^3 + 1/2 - 1/2 1/(1 + lambda_1)^2] d lambda_1 \
+    &= 1/3 { (2 Gamma (3) Gamma (4))/(Gamma (7)) - (Gamma (2) Gamma (2))/(Gamma (4)) + (Gamma (2) Gamma (4))/(Gamma (6)) }. quad "(viii)" $)
 把 (vi)、(vii)、(viii) 相加，得
 #ceq($ 1/3 { (2 Gamma (3) Gamma (1))/(Gamma (4)) - (Gamma (1) Gamma (4))/(Gamma (5)) - (Gamma (2) Gamma (2))/(Gamma (4)) } = 1/3 { 3! - 1/4 - 1/3! } = 1/12. quad "(ix)" $)
 (ix) 与 (i) 之积为 1，结果得证。注意由于 $2 p$ 为正整数，当 2 型 beta 密度的第一参数 $alpha$ 等于 $p$ 时，分部积分法对一般 $p$ 也适用；然而 $product_(i < j) (lambda_i - lambda_j)$ 对一般 $p$ 较难处理。]
@@ -36,7 +41,9 @@
 #exmp("8.2a.4")[对 $p = 3$，$alpha_1 = 4$，$alpha_2 = 3$，给出 (8.2a.5) 的显式表示。]
 
 #sol[对 $p = 3$，$alpha_1 - p = 4 - 3 = 1$，$alpha_1 + alpha_2 = 4 + 3 = 7$，$p(p - 1) = 6$。常数部分为
-#ceq($ (tilde(Gamma)_p (alpha_1 + alpha_2))/(tilde(Gamma)_p (alpha_1) tilde(Gamma)_p (alpha_2)) pi^(p(p - 1))/(tilde(Gamma)_p (p)) = (tilde(Gamma)_3 (7))/(tilde(Gamma)_3 (4) tilde(Gamma)_3 (3)) pi^6/(tilde(Gamma)_3 (3)) = (Gamma (7) Gamma (6) Gamma (5))/(pi^3 [Gamma (4) Gamma (3) Gamma (2)][Gamma (3) Gamma (2) Gamma (1)]) times pi^6/(pi^3 Gamma (3) Gamma (2) Gamma (1)) = 43200, quad "(i)" $)
+#ceq($ (tilde(Gamma)_p (alpha_1 + alpha_2))/(tilde(Gamma)_p (alpha_1) tilde(Gamma)_p (alpha_2)) pi^(p(p - 1))/(tilde(Gamma)_p (p)) &= (tilde(Gamma)_3 (7))/(tilde(Gamma)_3 (4) tilde(Gamma)_3 (3)) pi^6/(tilde(Gamma)_3 (3)) \
+    &= (Gamma (7) Gamma (6) Gamma (5))/(pi^3 [Gamma (4) Gamma (3) Gamma (2)][Gamma (3) Gamma (2) Gamma (1)]) times pi^6/(pi^3 Gamma (3) Gamma (2) Gamma (1)) \
+    &= 43200, quad "(i)" $)
 函数部分为
 #ceq($ { product_(j=1)^p lambda_j^(alpha_1 - p) } { product_(j=1)^p (1 + lambda_j)^(-(alpha_1 + alpha_2)) } = (lambda_1 lambda_2 lambda_3) [(1 + lambda_1)(1 + lambda_2)(1 + lambda_3)]^(-7) quad "(ii)" $)
 与
@@ -46,7 +53,13 @@
 #heading(level: 3, outlined: true, bookmarked: true)[8.2.2　实情形中的另一种方法]
 
 本节介绍 Anderson (2003) 给出的另一种方法。先讨论实情形。设 $W_1$ 与 $W_2$ 为独立分布的 $p times p$ 实矩阵变量 gamma 随机变量，参数为 $(alpha_1, B)$、$(alpha_2, B)$，$B > O$，$Re (alpha_j) > (p - 1)/2$，$j = 1, 2$。考虑行列式方程
-#eqn("8.2.8", $ |W_1 - lambda W_2| = 0 => |W_1 - mu (W_1 + W_2)| = 0 => |W_1 - mu/(1 - mu) W_2| = 0 => |(W_1 + W_2)^(-1/2) W_1 (W_1 + W_2)^(-1/2) - mu I| = 0, $)
+#eqn("8.2.8", $ |W_1 - lambda W_2| &= 0 \
+    &=> |W_1 - mu (W_1 + W_2)| \
+    &= 0 \
+    &=> |W_1 - mu/(1 - mu) W_2| \
+    &= 0 \
+    &=> |(W_1 + W_2)^(-1/2) W_1 (W_1 + W_2)^(-1/2) - mu I| \
+    &= 0, $)
 其中 $lambda = mu/(1 - mu)$。因此 $mu$ 是 $U_1 = (W_1 + W_2)^(-1/2) W_1 (W_1 + W_2)^(-1/2)$ 的特征值。由定理 8.1.1，$W_1$ 与 $W_2$ 的联合密度（记作 $f (W_1, W_2)$）可写作
 #eqn("8.2.9", $ f (W_1, W_2) = g (U_1) g_1 (U_3) $)
 其中 $U_1 = (W_1 + W_2)^(-1/2) W_1 (W_1 + W_2)^(-1/2)$ 与 $U_3 = W_1 + W_2$ 相互独立。此外，
@@ -75,7 +88,14 @@
 #heading(level: 3, outlined: true, bookmarked: true)[8.2.3　实情形中特征向量的联合密度]
 
 为建立特征向量的联合密度，我们按如下步骤进行，起始方程为 $|W_1 - lambda W_2| = 0$。设 $lambda_j$ 为此方程的根，$Y_j$ 为相应向量。则
-#eqn("8.2.13", $ W_1 Y_j = lambda_j W_2 Y_j => (W_1 + lambda_j W_1) Y_j = lambda_j (W_1 + W_2) Y_j => W_1 Y_j = lambda_j/(1 + lambda_j) (W_1 + W_2) Y_j = mu_j (W_1 + W_2) Y_j quad "(i)" => (W_1 + W_2)^(-1) W_1 Y_j = mu_j Y_j. quad "(ii)" $)
+#eqn("8.2.13", $ W_1 Y_j &= lambda_j W_2 Y_j \
+    &=> (W_1 + lambda_j W_1) Y_j \
+    &= lambda_j (W_1 + W_2) Y_j \
+    &=> W_1 Y_j \
+    &= lambda_j/(1 + lambda_j) (W_1 + W_2) Y_j \
+    &= mu_j (W_1 + W_2) Y_j quad "(i)" \
+    &=> (W_1 + W_2)^(-1) W_1 Y_j \
+    &= mu_j Y_j. quad "(ii)" $)
 这表明 $Y_j$ 是对应于 $(W_1 + W_2)^(-1) W_1$（或等价地，$(W_1 + W_2)^(-1/2) W_1 (W_1 + W_2)^(-1/2) = U_1$，它是实矩阵变量 1 型 beta 随机变量）的特征值 $mu_j$ 的特征向量。由于各 $mu_j$ 互不相同且 $mu_1 > dots.c > mu_p > 0$，矩阵对称，特征向量 $Y_1, dots, Y_p$ 相互正交。考虑方程
 #ceq($ W_1 Y_j = mu_j (W_1 + W_2) Y_j. quad "(iii)" $)
 对 $i != j$，也有
@@ -91,13 +111,15 @@
 其中 $Y$ 为归一化特征向量构成的 $p times p$ 矩阵。因此
 #ceq($ W_1 + W_2 = (Y')^(-1) Y^(-1) = Z' Z, quad Z = Y^(-1) => d Y = |Z|^(-2 p) d Z quad "or" quad d Z = |Y|^(-2 p) d Y, $)
 这可由定理 1.6.6 得出。我们要求 $Y_1, dots, Y_p$ 的联合密度或 $Y$ 的密度。$W_1 + W_2 = U_3$ 的密度（记作 $g_1 (U_3)$）由 (8.2.11) 给出为
-#eqn("8.2.14", $ g_1 (U_3) d U_3 = |B|^(alpha_1 + alpha_2)/(Gamma_p (alpha_1 + alpha_2)) |U_3|^(alpha_1 + alpha_2 - (p + 1)/2) e^(-"tr"(B U_3)) d U_3 = |B|^(alpha_1 + alpha_2)/(Gamma_p (alpha_1 + alpha_2)) |Z' Z|^(alpha_1 + alpha_2 - (p + 1)/2) e^(-"tr"(B Z Z')) d (Z' Z). $)
+#eqn("8.2.14", $ g_1 (U_3) d U_3 &= |B|^(alpha_1 + alpha_2)/(Gamma_p (alpha_1 + alpha_2)) |U_3|^(alpha_1 + alpha_2 - (p + 1)/2) e^(-"tr"(B U_3)) d U_3 \
+    &= |B|^(alpha_1 + alpha_2)/(Gamma_p (alpha_1 + alpha_2)) |Z' Z|^(alpha_1 + alpha_2 - (p + 1)/2) e^(-"tr"(B Z Z')) d (Z' Z). $)
 令 $U_3 = Z' Z$，由 $q = p$ 情形的定理 4.2.3 确定 $d Z$ 与 $d U_3$ 之间的联系。则
 #ceq($ d Z = pi^(p^2/2)/(Gamma_p (p/2)) |U_3|^(p/2 - (p + 1)/2) d U_3 => d U_3 = (Gamma_p (p/2))/pi^(p^2/2) |Z' Z|^(1/2) d Z. $)
 因此 $Z$ 的密度（记作 $g_z (Z)$）为
 #ceq($ g_z (Z) d Z = |B|^(alpha_1 + alpha_2)/(Gamma_p (alpha_1 + alpha_2)) (Gamma_p (p/2))/pi^(p^2/2) |Z' Z|^(alpha_1 + alpha_2 - p/2) e^(-"tr"(B Z' Z)) d Z, $)
 从而 $Y = Z^(-1)$ 的密度（记作 $g_5 (Y)$）为
-#eqn("8.2.15", $ g_5 (Y) d Y = |B|^(alpha_1 + alpha_2)/(Gamma_p (alpha_1 + alpha_2)) |Y|^(-2 p) |Y Y'|^(-(alpha_1 + alpha_2) + p/2) e^(-"tr"(B (Y Y')^(-1))) d Y = (|B|^(alpha_1 + alpha_2))/(Gamma_p (alpha_1 + alpha_2)) |Y Y'|^(-(alpha_1 + alpha_2 + p/2)) e^(-"tr"(B (Y Y')^(-1))) d Y $)
+#eqn("8.2.15", $ g_5 (Y) d Y &= |B|^(alpha_1 + alpha_2)/(Gamma_p (alpha_1 + alpha_2)) |Y|^(-2 p) |Y Y'|^(-(alpha_1 + alpha_2) + p/2) e^(-"tr"(B (Y Y')^(-1))) d Y \
+    &= (|B|^(alpha_1 + alpha_2))/(Gamma_p (alpha_1 + alpha_2)) |Y Y'|^(-(alpha_1 + alpha_2 + p/2)) e^(-"tr"(B (Y Y')^(-1))) d Y $)
 在别处为零。
 于是有如下结果：
 
@@ -165,17 +187,29 @@ $T$ 的特征值是方程 $(20 - delta)^2 - 4^2 = 0 => delta_1 = 24$、$delta_2 
 #ceq($ tilde(W)_2 = 1/2 mat(1/sqrt(2)(1 + i), -1/sqrt(2)(1 + i); 1, 1) mat(5, 0; 0, 1) mat(1/sqrt(2)(1 - i), 1; -1/sqrt(2)(1 - i), 1), $)
 注意到上述格式为 $tilde(W)_2 = tilde(Y) D tilde(Y)^*$，其中 $tilde(Y) = [tilde(Y)_1, tilde(Y)_2]$，$D = "diag"(5, 1)$ 是 $tilde(W)_2$ 特征值的对角矩阵。由于 $tilde(W)_2$、$tilde(W)_2^(1/2)$、$tilde(W)_2^(-1)$ 与 $tilde(W)_2^(-1/2)$ 共享相同特征向量，有
 #ceq($ tilde(W)_2^(1/2) = 1/2 mat(1/sqrt(2)(1 + i), -1/sqrt(2)(1 + i); 1, 1) mat(sqrt(5), 0; 0, 1) mat(1/sqrt(2)(1 - i), 1; -1/sqrt(2)(1 - i), 1) => $)
-#ceq($ tilde(W)_2^(-1/2) = 1/2 mat(1/sqrt(2)(1 + i), -1/sqrt(2)(1 + i); 1, 1) mat(1/sqrt(5), 0; 0, 1) mat(1/sqrt(2)(1 - i), 1; -1/sqrt(2)(1 - i), 1) = 1/2 mat(1/sqrt(5) + 1, (1/sqrt(5) - 1) 1/sqrt(2)(1 + i); (1/sqrt(5) - 1) 1/sqrt(2)(1 - i), 1/sqrt(5) + 1). quad "(i)" $)
+#ceq($ tilde(W)_2^(-1/2) &= 1/2 mat(1/sqrt(2)(1 + i), -1/sqrt(2)(1 + i); 1, 1) mat(1/sqrt(5), 0; 0, 1) mat(1/sqrt(2)(1 - i), 1; -1/sqrt(2)(1 - i), 1) \
+    &= 1/2 mat(1/sqrt(5) + 1, (1/sqrt(5) - 1) 1/sqrt(2)(1 + i); (1/sqrt(5) - 1) 1/sqrt(2)(1 - i), 1/sqrt(5) + 1). quad "(i)" $)
 容易验证
 #ceq($ tilde(W)_2^(-1/2) tilde(W)_2^(-1/2) = 1/4 mat(1/sqrt(5) + 1, (1/sqrt(5) - 1) 1/sqrt(2)(1 + i); (1/sqrt(5) - 1) 1/sqrt(2)(1 - i), 1/sqrt(5) + 1)^2 = 1/5 mat(3, -sqrt(2)(1 + i); -sqrt(2)(1 - i), 3) = tilde(W)_2^(-1). $)
 令 $Q = tilde(W)_2^(-1/2) tilde(W)_1 tilde(W)_2^(-1/2)$，则
-#ceq($ Q = 1/4 mat(1/sqrt(5) + 1, (1/sqrt(5) - 1) 1/sqrt(2)(1 + i); (1/sqrt(5) - 1) 1/sqrt(2)(1 - i), 1/sqrt(5) + 1) mat(3, 1 - i; 1 + i, 3) times mat(1/sqrt(5) + 1, (1/sqrt(5) - 1) 1/sqrt(2)(1 + i); (1/sqrt(5) - 1) 1/sqrt(2)(1 - i), 1/sqrt(5) + 1) = 1/4 mat(62/5, -12/5 sqrt(2)(1 + i) + 4/sqrt(5)(1 - i); -12/5 sqrt(2)(1 - i) + 4/sqrt(5)(1 + i), 62/5). quad "(ii)" $)
+#ceq($ &Q \
+    &= 1/4 mat(1/sqrt(5) + 1, (1/sqrt(5) - 1) 1/sqrt(2)(1 + i); (1/sqrt(5) - 1) 1/sqrt(2)(1 - i), 1/sqrt(5) + 1) mat(3, 1 - i; 1 + i, 3) \
+    &quad times mat(1/sqrt(5) + 1, (1/sqrt(5) - 1) 1/sqrt(2)(1 + i); (1/sqrt(5) - 1) 1/sqrt(2)(1 - i), 1/sqrt(5) + 1) \
+    &= 1/4 mat(62/5, -12/5 sqrt(2)(1 + i) + 4/sqrt(5)(1 - i); -12/5 sqrt(2)(1 - i) + 4/sqrt(5)(1 + i), 62/5). quad "(ii)" $)
 $4 Q$ 的特征值可由如下方程确定：
-#ceq($ abs(mat(62/5 - nu, -12/5 sqrt(2)(1 + i) + 4/sqrt(5)(1 - i); -12/5 sqrt(2)(1 + i) + 4/sqrt(5)(1 - i), 62/5 - nu)) = 0 => (62/5 - nu)^2 - 4^2/(5^2)(46) = 0 => nu = 4/5 (9 plus.minus sqrt(46)). quad "(iii)" $)
+#ceq($ abs(mat(62/5 - nu, -12/5 sqrt(2)(1 + i) + 4/sqrt(5)(1 - i); -12/5 sqrt(2)(1 + i) + 4/sqrt(5)(1 - i), 62/5 - nu)) &= 0 \
+    &=> (62/5 - nu)^2 - 4^2/(5^2)(46) \
+    &= 0 \
+    &=> nu \
+    &= 4/5 (9 plus.minus sqrt(46)). quad "(iii)" $)
 因此 $Q$ 的特征值（记作 $delta$）为
 #ceq($ delta = 1/5 (9 plus.minus sqrt(46)). quad "(iv)" $)
 现在考虑行列式方程 $det(tilde(W)_1 - lambda tilde(W)_2) = 0$，即
 #ceq($ abs(mat(3(1 - lambda), (1 - i) - lambda sqrt(2)(1 + i); (1 + i) - lambda sqrt(2)(1 - i), 3(1 - lambda))) = 0, $)
 它给出
-#ceq($ 3^2 (1 - lambda)^2 - [(1 + i) - lambda sqrt(2)(1 - i)][(1 - i) - lambda sqrt(2)(1 + i)] = 0 => 3^2 (1 - lambda)^2 - [(1 - sqrt(2) lambda)^2 + (1 + sqrt(2) lambda)^2] = 0 => lambda = 1/5 (9 plus.minus sqrt(46)). quad "(v)" $)
+#ceq($ 3^2 (1 - lambda)^2 - [(1 + i) - lambda sqrt(2)(1 - i)][(1 - i) - lambda sqrt(2)(1 + i)] &= 0 \
+    &=> 3^2 (1 - lambda)^2 - [(1 - sqrt(2) lambda)^2 + (1 + sqrt(2) lambda)^2] \
+    &= 0 \
+    &=> lambda \
+    &= 1/5 (9 plus.minus sqrt(46)). quad "(v)" $)
 (iv) 与 (v) 所得特征值相同，结果得证。]

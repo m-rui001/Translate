@@ -584,13 +584,13 @@ Fully Actuated System Approach，作者 Guang-Ren Duan，哈尔滨工业大学
 
 符号
 
-对于 $x \, x_i in bb(R)^m \,$ 和 $A_i in bb(R)^(m times m) \,$$i = 0 \, 1 \, dots.h \, n - 1 \,$，本书中使用以下典型符号[另见 Duan (2021a, 2021b, 2021c, 2021d, 2021e, 2021f, 2021g, 2022e, 2022d)]：
+对于 $x \, x_i in bb(R)^m $ 和 $A_i in bb(R)^(m times m) \,$$i = 0 \, 1 \, dots.h \, n - 1 $，本书中使用以下典型符号[另见 Duan (2021a, 2021b, 2021c, 2021d, 2021e, 2021f, 2021g, 2022e, 2022d)]：
 
 #eq0($ x^(\( 0 tilde.op n \)) = mat(delim: "[", x; dot(x); dots.v; x^(\( n \))) \, upright(" ") x_(i tilde.op j) = mat(delim: "[", x_i; x_(i + 1); dots.v; x_j) \, upright(" ") i lt.eq j \, $)
 
 #eq0($ x_k^(\( n_k \)) |_(k = i tilde.op j) = mat(delim: "[", x_i^(\( n_i \)); x_(i + 1)^(\( n_(i + 1) \)); dots.v; x_j^(\( n_j \))) \, upright(" ") i lt.eq j \, $)
 
-#eq0($ x_(i tilde.op j)^(\( 0 tilde.op n \)) = mat(delim: "[", x_i^(\( 0 tilde.op n \)); x_(i + 1)^(\( 0 tilde.op n \)); dots.v; x_j^(\( 0 tilde.op n \))) upright(" or ") mat(delim: "[", x_(i tilde.op j)^(\( 0 \)); x_(i tilde.op j)^(\( 1 \)); dots.v; x_(i tilde.op j)^(\( n \))) \, upright(" ") i lt.eq j \, $)
+#eq0($ x_(i tilde.op j)^(\( 0 tilde.op n \)) = mat(delim: "[", x_i^(\( 0 tilde.op n \)); x_(i + 1)^(\( 0 tilde.op n \)); dots.v; x_j^(\( 0 tilde.op n \))) upright("或") mat(delim: "[", x_(i tilde.op j)^(\( 0 \)); x_(i tilde.op j)^(\( 1 \)); dots.v; x_(i tilde.op j)^(\( n \))) \, upright(" ") i lt.eq j \, $)
 
 #eq0($ x_k^(\( n_0 tilde.op n_k \)) |_(k = i tilde.op j) = mat(delim: "[", x_i^(\( n_0 tilde.op n_i \)); x_(i + 1)^(\( n_0 tilde.op n_(i + 1) \)); dots.v; x_j^(\( n_0 tilde.op n_j \))) \, upright(" ") i lt.eq j \, $)
 
@@ -646,7 +646,7 @@ Phi \( A_(0 tilde.op n - 1) \) & = mat(delim: "[", 0, I, , ; #none, , dots.down,
 #eqn("1.2", $ x_k^(\( mu_k \)) + sum_(j = 0)^(mu_k - 1) A_(k k j) x_k^(\( j \)) + sum_(i = 1\
 i eq.not k)^eta sum_(j = 0)^(mu_i - 1) A_(i k j) x_i^(\( j \)) = v_k \, upright(" ") k = 1 \, 2 \, dots.h \, eta \, $)
 
-其中 $1 lt.eq eta lt.eq r$ 为整数，$mu_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组整数（通常互不相同），$x_k \, v_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta$，其中 $r_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组互不相同的整数，满足
+其中 $1 lt.eq eta lt.eq r$ 为整数，$mu_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组整数（通常互不相同），$x_k \, v_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta$，其中 $r_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组互不相同的整数，满足
 
 #eqn("1.3", $ r_1 + r_2 + dots.h.c + r_eta = r . $)
 
@@ -741,16 +741,13 @@ k & = 1 \, 2 \, dots.h \, eta . $)
 
 则 $N (s)$ 和 $D (s)$ 可写成如下形式：
 
-#eqn("1.15", $ {N (s) = sum_(i = 0)^omega N_i s^i \, med N_i in bb(R)^(n times r)\
-D (s) = sum_(i = 0)^omega D_i s^i \, med D_i in bb(R)^(r times r) . $)
+#eqn("1.15", $ cases(N (s) = sum_(i = 0)^omega N_i s^i \, med N_i in bb(R)^(n times r), D (s) = sum_(i = 0)^omega D_i s^i \, med D_i in bb(R)^(r times r) .) $)
 
 如下引理给出了广义 ESA 问题的完整一般参数化解（Duan, 2015）。
 
 *定理 1.1* 设 $A in bb(R)^(n times n) \,$$B in bb(R)^(n times r)$ 为满足假设 1.1 和 1.2 的两个矩阵，且 $N (s)$ 和 $D (s)$ 为由 (1.15) 给出并满足 RCF (1.14) 的一对右互质多项式矩阵。则问题 1.1 的解一般由下式给出：
 
-#eqn("1.16", $ {K = W V^(- 1)\
-V = N_0 Z + N_1 Z F + dots.h.c + N_omega Z F^omega\
-W = D_0 Z + D_1 Z F + dots.h.c + D_omega Z F^omega \, $)
+#eqn("1.16", $ cases(K = W V^(- 1), V = N_0 Z + N_1 Z F + dots.h.c + N_omega Z F^omega, W = D_0 Z + D_1 Z F + dots.h.c + D_omega Z F^omega) $)
 
 其中 $Z in bb(R)^(r times n)$ 是满足如下约束的任意参数矩阵：
 
@@ -766,25 +763,23 @@ W = D_0 Z + D_1 Z F + dots.h.c + D_omega Z F^omega \, $)
 
 #eqn("1.18", $ F = upright("diag") (s_i \, i = 1 \, 2 \, dots.h \, n) \, $)
 
-其中 $s_i \, i = 1 \, 2 \, dots.h \, n \,$ 显然是需要配置的闭环特征值。
+其中 $s_i \, i = 1 \, 2 \, dots.h \, n $ 显然是需要配置的闭环特征值。
 
 本小节讨论允许闭环特征值待定、并随后根据某些系统要求来求取的情形。
 
 *定理 1.2* 设 $A in bb(R)^(n times n) \,$$B in bb(R)^(n times r)$ 为满足假设 1.1 和 1.2 的两个矩阵，且 $N (s)$ 和 $D (s)$ 为满足 RCF (1.14) 的一对右互素多项式矩阵。那么，对于形如 (1.18) 的对角矩阵 $F in bb(C)^(n times n)$，问题 1.1 的所有解由下式给出
 
-#eqn("1.19", $ {K = W V^(- 1)\
-V = mat(delim: "[", N (s_1) z_1, N (s_2) z_2, dots.h.c, N (s_n) z_n)\
-W = mat(delim: "[", D (s_1) z_1, D (s_2) z_2, dots.h.c, D (s_n) z_n) \, $)
+#eqn("1.19", $ cases(K = W V^(- 1), V = mat(delim: "[", N (s_1) z_1, N (s_2) z_2, dots.h.c, N (s_n) z_n), W = mat(delim: "[", D (s_1) z_1, D (s_2) z_2, dots.h.c, D (s_n) z_n)) $)
 
-其中 $z_i in bb(C)^r \,$$med i = 1 \, 2 \, dots.h \, n \,$ 是一组满足以下约束的参数向量：
+其中 $z_i in bb(C)^r \,$$med i = 1 \, 2 \, dots.h \, n $ 是一组满足以下约束的参数向量：
 
-约束 1.1 $det mat(delim: "[", N (s_1) z_1, N (s_2) z_2, dots.h.c, N (s_n) z_n) eq.not 0 \,$
+约束 1.1 $det mat(delim: "[", N (s_1) z_1, N (s_2) z_2, dots.h.c, N (s_n) z_n) eq.not 0 $
 
-约束 1.2 $z_i = macron(z)_l \,$ 若 $s_i = macron(s)_l med a n d$$upright("Im") (s_i) eq.not 0 \,$$i \, l = 1 \, 2 \, dots.h \, n .$
+约束 1.2 $z_i = macron(z)_l $ 若 $s_i = macron(s)_l med a n d$$upright("Im") (s_i) eq.not 0 \,$$i \, l = 1 \, 2 \, dots.h \, n .$
 
 上述在 $F$ 为对角矩阵情形下针对广义 ESA 问题、于 (1.19) 中给出的一般完全参数化解公式，结果极其简单。然而，这种情形也是应用中遇到最多的情形。此外，借助相似变换，该对角情形也可应用于 $F$ 为非亏损的情形，因为非亏损矩阵相似于对角矩阵。出于同样原因，由上述控制器 (1.19) 所得到的系统是非亏损的。
 
-*注 1.4* 该解 (1.19) 中存在的自由度由两个方面组成。一方面，向量集合 $z_i \,$$i = 1 \, 2 \, dots.h \, n$ 显然构成自由度的一部分，这些向量需要满足两个约束，即约束 1.1 和 1.2。另一方面，请注意，该解允许矩阵 $F$ 的特征值待定，但限制在复平面上的设计区域内。特别地，在 $(A \, B)$ 能控的情形下，闭环特征值 $s_i in bb(C) \,$$med i = 1 \, 2 \, dots.h \, n \,$ 可以任意选取，因而构成自由度的另一部分。这两个方面的自由度可为控制系统理论中的许多分析和设计问题带来极大的便利和优势。
+*注 1.4* 该解 (1.19) 中存在的自由度由两个方面组成。一方面，向量集合 $z_i \,$$i = 1 \, 2 \, dots.h \, n$ 显然构成自由度的一部分，这些向量需要满足两个约束，即约束 1.1 和 1.2。另一方面，请注意，该解允许矩阵 $F$ 的特征值待定，但限制在复平面上的设计区域内。特别地，在 $(A \, B)$ 能控的情形下，闭环特征值 $s_i in bb(C) \,$$med i = 1 \, 2 \, dots.h \, n $ 可以任意选取，因而构成自由度的另一部分。这两个方面的自由度可为控制系统理论中的许多分析和设计问题带来极大的便利和优势。
 
 非亏损 ESA——基于奇异值分解的解
 
@@ -800,7 +795,7 @@ W = mat(delim: "[", D (s_1) z_1, D (s_2) z_2, dots.h.c, D (s_n) z_n) \, $)
 
 #eqn("1.21", $ Q_i = mat(delim: "[", *, hat(N)_i; *, hat(D)_i) \, med hat(N)_i in bb(R)^(n times r) \, med med hat(D)_i in bb(R)^(r times r) . $)
 
-然后我们得到两系列矩阵 $hat(N)_i$ 和 $hat(D)_i \, #h(0em) i = 1 \, 2 \, dots.h \, n \,$ 满足
+然后我们得到两系列矩阵 $hat(N)_i$ 和 $hat(D)_i \, #h(0em) i = 1 \, 2 \, dots.h \, n $ 满足
 
 #eqn("1.22", $ \( s_i I - A \) hat(N)_i - B hat(D)_i = 0 \, #h(0em) i = 1 \, 2 \, dots.h \, n \, $)
 
@@ -810,17 +805,15 @@ W = mat(delim: "[", D (s_1) z_1, D (s_2) z_2, dots.h.c, D (s_n) z_n) \, $)
 
 基于上述准备，我们得到关于广义 ESA 问题特解的以下结果。
 
-*定理 1.3* 设 $A in bb(R)^(n times n) \,$$B in bb(R)^(n times r)$ 为满足假设 1.1 和 1.2 的两个矩阵，$F in bb(C)^(n times n)$ 为 (1.18) 形式的对角矩阵。进一步，设 $hat(N)_i in bb(R)^(n times r)$ 和 $hat(D)_i in bb(R)^(r times r) \, med i = 1 \, 2 \, dots.h \, n \,$ 由 (1.22)–(1.23) 给出。那么问题 1.1 的所有解由下式给出
+*定理 1.3* 设 $A in bb(R)^(n times n) \,$$B in bb(R)^(n times r)$ 为满足假设 1.1 和 1.2 的两个矩阵，$F in bb(C)^(n times n)$ 为 (1.18) 形式的对角矩阵。进一步，设 $hat(N)_i in bb(R)^(n times r)$ 和 $hat(D)_i in bb(R)^(r times r) \, med i = 1 \, 2 \, dots.h \, n $ 由 (1.22)–(1.23) 给出。那么问题 1.1 的所有解由下式给出
 
-#eqn("1.24", $ {K = W V^(- 1)\
-V = mat(delim: "[", hat(N)_1 z_1, hat(N)_2 z_2, dots.h.c, hat(N)_n z_n)\
-W = mat(delim: "[", hat(D)_1 z_1, hat(D)_2 z_2, dots.h.c, hat(D)_n z_n) \, $)
+#eqn("1.24", $ cases(K = W V^(- 1), V = mat(delim: "[", hat(N)_1 z_1, hat(N)_2 z_2, dots.h.c, hat(N)_n z_n), W = mat(delim: "[", hat(D)_1 z_1, hat(D)_2 z_2, dots.h.c, hat(D)_n z_n)) $)
 
-其中 $z_i in bb(C)^r \,$$med i = 1 \, 2 \, dots.h \, n \,$ 是一组满足约束 1.2 的参数向量，并且
+其中 $z_i in bb(C)^r \,$$med i = 1 \, 2 \, dots.h \, n $ 是一组满足约束 1.2 的参数向量，并且
 
 约束 1.3 $upright("det") mat(delim: "[", hat(N)_1 z_1, hat(N)_2 z_2, dots.h.c, hat(N)_n z_n) eq.not 0 .$
 
-显然，对于 $F$ 为已知对角矩阵的情形，上述一般完全参数化解 (1.24) 甚至更为简单。这当然是一个巨大优势。除简单性外，该解的另一个巨大优势是由奇异值分解广泛公认的数值稳定性所保证的数值可靠性。由于 $s_i \,$$i = 1 \, 2 \, dots.h \, n \,$ 被用于导出 $hat(N)_i \, hat(D)_i \,$$i = 1 \, 2 \, dots.h \, n \,$，它们现在不再是自由度。然而，该解仍然提供了由任意参数向量组 $F$$z_i in bb(C)^r \,$ 所表示的 $i = 1 \, 2 \, dots.h \, n$ 的特征值之外的完全自由度。
+显然，对于 $F$ 为已知对角矩阵的情形，上述一般完全参数化解 (1.24) 甚至更为简单。这当然是一个巨大优势。除简单性外，该解的另一个巨大优势是由奇异值分解广泛公认的数值稳定性所保证的数值可靠性。由于 $s_i \,$$i = 1 \, 2 \, dots.h \, n $ 被用于导出 $hat(N)_i \, hat(D)_i \,$$i = 1 \, 2 \, dots.h \, n $，它们现在不再是自由度。然而，该解仍然提供了由任意参数向量组 $F$$z_i in bb(C)^r $ 所表示的 $i = 1 \, 2 \, dots.h \, n$ 的特征值之外的完全自由度。
 
 === 1.6.4 一个特定的特征结构配置结果
 
@@ -830,7 +823,7 @@ W = mat(delim: "[", hat(D)_1 z_1, hat(D)_2 z_2, dots.h.c, hat(D)_n z_n) \, $)
 
 该问题实际上可以通过求解与矩阵对 $(Phi (0_(0 tilde.op m - 1)) \, B_c)$ 相关联的广义 ESA 问题来解决。因此，该问题的解可以通过应用定理 1.1 得到。结果可陈述如下，并且已在 FAS 方法中广泛使用 [见, Duan (2020a, 2020b, 2021a, 2021b, 2021c, 2021d, 2021f)]。
 
-*命题 1.1* 对于任意选定的 $F in bb(R)^(m n times m n) \,$，所有满足下式的矩阵 $A_(0 tilde.op m - 1)$ 和非奇异矩阵 $V in bb(R)^(m n times m n)$
+*命题 1.1* 对于任意选定的 $F in bb(R)^(m n times m n) $，所有满足下式的矩阵 $A_(0 tilde.op m - 1)$ 和非奇异矩阵 $V in bb(R)^(m n times m n)$
 
 #eq0($ Phi \( A_(0 tilde.op m - 1) \) = V F V^(- 1) $)
 
@@ -843,7 +836,7 @@ V & = V (Z \, F) = mat(delim: "[", Z; Z F; dots.v; Z F^(n - 1)) \, $)
 
 #eq0($ upright("det") V (Z \, F) eq.not 0 . $)
 
-*注 1.5* 由上述结果可见，只要矩阵 $F$ 被选为稳定的，闭环系统就是稳定的。显然，$F \,$ 的选择具有相当多的自由度，而另一方面我们还有参数矩阵 $Z \,$，它提供了 $m^2 n$ 个自由度。所有这些自由度都可以进一步用于实现系统的附加性能[例如参见 Duan (1992a, 1993a, 2002, 2024a, 2024b, 2025a)]。
+*注 1.5* 由上述结果可见，只要矩阵 $F$ 被选为稳定的，闭环系统就是稳定的。显然，$F $ 的选择具有相当多的自由度，而另一方面我们还有参数矩阵 $Z $，它提供了 $m^2 n$ 个自由度。所有这些自由度都可以进一步用于实现系统的附加性能[例如参见 Duan (1992a, 1993a, 2002, 2024a, 2024b, 2025a)]。
 
 *注 1.6* 在附录 A 中，给出了上述命题 1.1 的几个非常常用的特殊情形。这些结果在某种意义上为 FAS 方法的用户提供了一个数据库，用以针对所设计的控制器和闭环系统导出特定的参数 $A_(0 tilde.op m - 1)$。
 

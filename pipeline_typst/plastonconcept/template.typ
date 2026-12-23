@@ -17,6 +17,7 @@
   #v(0.25em)
   #align(center)[
     #block(width: 94%)[
+      #set align(left)
       #set par(first-line-indent: 0em, justify: false, leading: 0.62em)
       #text(size: 9pt)[#text(weight: "bold")[图 #num]：#cap]
     ]
@@ -30,6 +31,7 @@
   #v(0.25em)
   #align(center)[
     #block(width: 94%)[
+      #set align(left)
       #set par(first-line-indent: 0em, justify: false, leading: 0.62em)
       #text(size: 9pt)[#text(weight: "bold")[图 #num]：#cap]
     ]
@@ -40,9 +42,10 @@
 #let tabcap(num, cap) = block(width: 100%, above: 0.9em, below: 0.25em)[
   #set par(first-line-indent: 0em, justify: false)
   #align(center)[
-    #block(width: 94%)[
-      #set par(first-line-indent: 0em, justify: false, leading: 0.62em)
-      #text(size: 9pt)[#text(weight: "bold")[表 #num]：#cap]
+      #block(width: 94%)[
+        #set align(left)
+        #set par(first-line-indent: 0em, justify: false, leading: 0.62em)
+        #text(size: 9pt)[#text(weight: "bold")[表 #num]：#cap]
     ]
   ]
 ]

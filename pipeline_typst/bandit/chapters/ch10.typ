@@ -52,11 +52,14 @@
 
 证明 在这里我们再次使用 Cramér–Chernoff 方法。取常数 $lambda > 0$（稍后再选取）。于是，
 
-#ceq($ P (hat(mu) >= mu + epsilon) = P ( exp ( lambda sum_(t=1)^n (X_t - mu) ) >= exp ( lambda n epsilon ) ) <= E [ exp ( lambda sum_(t=1)^n (X_t - mu) ) ]) / exp ( lambda n epsilon ) = ( mu exp ( lambda (1 - mu - epsilon) ) + (1 - mu) exp ( - lambda (mu + epsilon) ) )^n $)
+#ceq($ P (hat(mu) >= mu + epsilon) &= P ( exp ( lambda sum_(t=1)^n (X_t - mu) ) >= exp ( lambda n epsilon ) ) \
+  &<= ( E [ exp ( lambda sum_(t=1)^n (X_t - mu) ) ] ) / exp ( lambda n epsilon ) \
+  &= ( mu exp ( lambda (1 - mu - epsilon) ) + (1 - mu) exp ( - lambda (mu + epsilon) ) )^n $)
 
 该式的最小值由 $lambda = log ( frac((mu+epsilon)(1-mu), mu(1-mu-epsilon)) )$ 取得。因此，
 
-#ceq($ P (hat(mu) >= mu + epsilon) <= ( mu ( frac((mu+epsilon)(1-mu), mu(1-mu-epsilon)) )^(1-mu-epsilon) + (1-mu) ( frac((mu+epsilon)(1-mu), mu(1-mu-epsilon)) )^(-mu-epsilon) )^n = exp ( -n d ( mu + epsilon, mu ) ) $)
+#ceq($ P (hat(mu) >= mu + epsilon) &<= ( mu ( frac((mu+epsilon)(1-mu), mu(1-mu-epsilon)) )^(1-mu-epsilon) + (1-mu) ( frac((mu+epsilon)(1-mu), mu(1-mu-epsilon)) )^(-mu-epsilon) )^n \
+  &= exp ( -n d ( mu + epsilon, mu ) ) $)
 
 左尾的界限可同样证明。使用 Pinsker 不等式，可得
 
@@ -158,14 +161,23 @@ KL-UCB 与 UCB 的区别在于使用切尔诺夫界（Chernoff’s bound）来�
 #ceq($ E[kappa] <= inf_(epsilon in (0, Delta)) (a/d(mu + epsilon, mu + Delta) + 1/(2 epsilon^2)) $)。]
 
 #proof[令 $ε ∈ (0, Δ)$ 且 $u = a/d(μ + ε, μ + Δ)$。于是，
-#ceq($ E[κ] &= sum_(s=1)^n PP( d(hat(mu)_s, mu + Δ) ≤ s/a )  &= sum_(s=1)^n PP( hat(mu)_s ≥ mu + ε "或" d(mu + ε, mu + Δ) ≤ s/a )  &= u + sum_(s ≥ a dot d(mu + ε, mu + Δ))^n PP( hat(mu)_s ≥ mu + ε ) " (d( dot , mu + Δ) 在 [0, mu + Δ] 上递减)"  &= u + sum_(s=1)^(∞) exp( −s d(mu + ε, mu) ) " (引理 10.3)"  &= a/d(mu + ε, mu + Δ) + 1/d(mu + ε, mu)  &= a/d(mu + ε, mu + Δ) + 1/(2ε) " (Pinsker 不等式/引理 10.2(b))" $)
+#ceq($ E[κ] &= sum_(s=1)^n PP( d(hat(mu)_s, mu + Δ) ≤ s/a ) \
+  &= sum_(s=1)^n PP( hat(mu)_s ≥ mu + ε "或" d(mu + ε, mu + Δ) ≤ s/a ) \
+  &= u + sum_(s ≥ a dot d(mu + ε, mu + Δ))^n PP( hat(mu)_s ≥ mu + ε ) quad "（d(·, mu + Δ) 在 [0, mu + Δ] 上递减）" \
+  &= u + sum_(s=1)^(∞) exp( −s d(mu + ε, mu) ) quad "（引理 10.3）" \
+  &= a/d(mu + ε, mu + Δ) + 1/d(mu + ε, mu) \
+  &= a/d(mu + ε, mu + Δ) + 1/(2ε) quad "（Pinsker 不等式/引理 10.2(b)）" $)
 如所需。]
 
 #proof[定理 10.6 的证明与其他证明类似，我们不失一般性地假设 $μ_1 = μ^*$，并对次优臂 $i$ 界定 $E[T_i(n)]$。为此，固定次优臂 $i$，并令 $ε_1 + ε_2 ∈ (0, Δ_i)$，且 $ε_1$ 与 $ε_2$ 均为正数。定义
 #ceq($ τ = min\{ t : max_(1 ≤ s ≤ n) ( d(hat(μ)_(1 s), μ_1 − ε_2) − (log f(t))/s ) ≤ 0 \} $)
 #ceq($ κ = sum_(s=1)^n I\{ d(hat(μ)_(i s), μ_i + Δ_i − ε_2) ≤ (log f(n))/s \} $)
 与定理 8.1 的证明类似，
-#ceq($ E[T_i(n)] &= E[ sum_(t=1)^n I\{ A_t = i \} ]  &≤ E[τ] + E[ sum_(t=τ + 1)^n I\{ A_t = i \} ]  &≤ E[τ] + E[ sum_(t=1)^n I\{ A_t = i "且" d(hat(μ)_(i, T_i(t − 1)), μ_1 − ε_2) ≤ (log f(t))/T_i(t − 1) \} ]  &≤ E[τ] + E[κ]  &≤ 2/ε_2^2 + f(n)/d(μ_i + ε_1, μ^* − ε_2) + 1/(2ε_1) $)
+#ceq($ E[T_i(n)] &= E[ sum_(t=1)^n I\{ A_t = i \} ] \
+  &≤ E[τ] + E[ sum_(t=τ + 1)^n I\{ A_t = i \} ] \
+  &≤ E[τ] + E[ sum_(t=1)^n I\{ A_t = i "且" d(hat(μ)_(i, T_i(t − 1)), μ_1 − ε_2) ≤ (log f(t))/T_i(t − 1) \} ] \
+  &≤ E[τ] + E[κ] \
+  &≤ 2/ε_2^2 + f(n)/d(μ_i + ε_1, μ^* − ε_2) + 1/(2ε_1) $)
 其中第二个不等式成立，因为由 $τ$ 的定义可知，若 $t > τ$，则最优臂的指标至少为 $μ_1 − ε_2$。第三个不等式由 $κ$ 的定义与定理 8.1 的证明得出。最终不等式]
 
 由引理 10.7 和引理 10.8 可得。定理的第一个断言是通过将上式代入标准遗憾分解

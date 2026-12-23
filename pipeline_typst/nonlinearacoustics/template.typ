@@ -92,6 +92,7 @@
 // ---------- 标题 ----------
 #set heading(numbering: none)
 #show heading: set text(font: ("Times New Roman", "Noto Sans SC"), weight: "bold", fill: c-accent)
+#show heading: set block(sticky: true)
 #show heading.where(level: 1): it => block(
   width: 100%, above: 0.1em, below: 1.2em, sticky: true,
   align(center)[

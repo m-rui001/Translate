@@ -185,7 +185,7 @@
 })
 
 // ===== 论文案例框 =====
-#let paperbox(title, body) = block(
+#let paperbox(title, body, breakable: true) = block(
   width: 100%,
   fill: rgb("#f5f2ea"),
   stroke: (left: 2.5pt + rgb("#8a6a35")),
@@ -193,6 +193,7 @@
   above: 0.9em,
   below: 0.9em,
   radius: 2pt,
+  breakable: breakable,
 )[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.8em, spacing: 0.45em)
   #block(below: 0.4em)[#text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", size: 10.2pt, fill: rgb("#6b4f1d"), title)]

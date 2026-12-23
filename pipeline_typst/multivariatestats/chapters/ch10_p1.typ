@@ -43,7 +43,12 @@
 #heading(level: 3, outlined: true, bookmarked: true)[10.1.1　一个不变性]
 
 现在指出典范相关的一个有趣性质。考虑 $X$ 与 $Y$ 的如下非奇异变换：令 $X_1 = A_1 X$，$Y_1 = B_1 Y$，其中 $A_1$ 为 $p times p$ 非奇异常矩阵，$B_1$ 为 $q times q$ 常非奇异矩阵，故 $|A_1| != 0$，$|B_1| != 0$。考虑线性函数 $alpha' X_1 = alpha' A_1 X$ 与 $beta' Y_1 = beta' B_1 Y$，其方差与协方差如下：
-#ceq($ "Var"(alpha' X_1) = "Var"(alpha' A_1 X) = alpha' A_1 Sigma_11 A'_1 alpha, quad "Var"(beta' Y_1) = "Var"(beta' B_1 Y) = beta' B_1 Sigma_22 B'_1 beta, quad "Cov"(alpha' X_1, beta' Y_1) = alpha' A_1 Sigma_12 B'_1 beta = beta' B_1 Sigma_21 A'_1 alpha. $)
+#ceq($ "Var"(alpha' X_1) &= "Var"(alpha' A_1 X) \
+    &= alpha' A_1 Sigma_11 A'_1 alpha, quad "Var"(beta' Y_1) \
+    &= "Var"(beta' B_1 Y) \
+    &= beta' B_1 Sigma_22 B'_1 beta, quad "Cov"(alpha' X_1, beta' Y_1) \
+    &= alpha' A_1 Sigma_12 B'_1 beta \
+    &= beta' B_1 Sigma_21 A'_1 alpha. $)
 施加条件 $"Var"(alpha' X_1) = 1$ 与 $"Var"(beta' Y_1) = 1$，并用前述程序最大化 $"Cov"(alpha' X_1, beta' Y_1)$，得到方程
 #ceq($ A_1 Sigma_12 B'_1 beta - rho_1 A_1 Sigma_11 A'_1 alpha = 0 quad "(iv)" $)
 #ceq($ -rho_2 B_1 Sigma_22 B'_1 beta + B_1 Sigma_21 A'_1 alpha = 0. quad "(v)" $)

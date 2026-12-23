@@ -252,7 +252,7 @@
   block(width: 100%, above: 0.75em, below: 0.75em, breakable: false)[
     #set par(first-line-indent: 0pt)
     #grid(columns: (1fr, auto), column-gutter: 0.9em, align: (center + horizon, right + horizon),
-      body, text(size: 9.6pt)[(#n)])
+      body, if n == "" { [] } else { text(size: 9.6pt)[(#n)] })
   ]
 }
 

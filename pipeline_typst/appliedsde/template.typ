@@ -60,6 +60,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
 
   // 一级标题：章 / 参考文献等
   show heading.where(level: 1): it => {

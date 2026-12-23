@@ -459,7 +459,7 @@ snoqualmie.classes$class[wet.days] <- snoq.k9$mu[day.classes]
 
 选择混合模型数目时，除了交叉验证之外，另一种方法是使用假设检验。$k-$ 簇高斯混合模型嵌套于 $k + 1""-$ 簇模型之中，因此后者在训练数据上的似然必然严格更高。如果数据确实来自 $k-$ 簇混合模型（原假设），那么这部分额外的似然增量将服从某个分布；但如果数据来自更大的模型（备择假设），其分布就会不同，并且随机地更大。
 
-基于一般的似然理论 （CROSS-REF），我们或许会期望，在大样本情形下，原假设下的分布为
+基于一般的似然理论，我们或许会期望，在大样本情形下，原假设下的分布为
 
 #deq("17.33")[$2("log" L -"log" L) ∼ chi^2 \ k+1 k "dim"(k+1)-"dim"(k)$]
 
@@ -569,33 +569,25 @@ snoq.boot <- boot.comp(snoq,max.comp=10,mix.type="normalmix",
 
 EM 算法非常有用且通用，被应用于许多含缺失数据或潜变量的问题，实际上已被多次重新发明。（例如，一些估计因子模型的旧方法基本上就是 EM 算法。）“EM 算法”这一名称来自 20 世纪 70 年代后期混合模型的统计学。
 
-时间序列分析和信号处理中的一个常见问题是“滤波”或“状态估计”：有一个我们想知道的未知信号 $S_t,""$，但我们所能观测到的只是某个带噪的、受污染的测量值 $X_t$ = $h(S_t) +eta_t.$（一个历史上重要的、要从带噪测量中估计的“状态”例子是“我们的火箭在哪里、正朝哪个方向飞？”——见 McGee and Schmidt, 1985）。这个问题用 EM 算法求解，把信号作为隐变量；Fraser (2008) 对这类模型以及它们如何使用 EM 给出了非常好的介绍。自 20 世纪 60 年代以来，EM 算法在这种语境下一直被称为“Baum-Welch”算法。（待办:
+时间序列分析和信号处理中的一个常见问题是“滤波”或“状态估计”：有一个我们想知道的未知信号 $S_t,""$，但我们所能观测到的只是某个带噪的、受污染的测量值 $X_t$ = $h(S_t) +eta_t.$（一个历史上重要的、要从带噪测量中估计的“状态”例子是“我们的火箭在哪里、正朝哪个方向飞？”——见 McGee and Schmidt, 1985）。这个问题用 EM 算法求解，把信号作为隐变量；Fraser (2008) 对这类模型以及它们如何使用 EM 给出了非常好的介绍。自 20 世纪 60 年代以来，EM 算法在这种语境下一直被称为“Baum-Welch”算法。
 
-除了仅仅做密度混合之外，还可以做 pre-Cross-ref
-
-totime dictive 模型，比如回归混合或分类器混合。这里的隐变量 $Z$ 控制使用哪个回归函数。这种 series
-
-chapter） 就是所谓的专家混合模型（mixture-of-experts model）（Jordan and Jacobs, 1994; Jacobs, 1997）——每个预测模型都是一个“专家”，并且可能有一组相当复杂的隐变量来决定何时使用哪个专家。
+除了仅仅做密度混合之外，还可以做预测模型（predictive model）的混合，比如回归混合或分类器混合。这里的隐变量 $Z$ 控制使用哪个回归函数。这种模型（见下一章）就是所谓的专家混合模型（mixture-of-experts model）（Jordan and Jacobs, 1994; Jacobs, 1997）——每个预测模型都是一个“专家”，并且可能有一组相当复杂的隐变量来决定何时使用哪个专家。
 
 == 习题
 
-17.1 编写一个函数，从高斯混合模型中进行模拟。通过以下方式检查它是否有效
+17.1 编写一个函数，从高斯混合模型中进行模拟。通过将根据其输出估计出的密度与理论密度进行比较，来检查该函数是否有效。
 
-将其输出上估计出的密度与理论密度进行比较。
+17.2 证明 $1/2 "Binom"(2, 0.75) + 1/2 "Binom"(2, 0.25)$ 的混合并不是对任何 $p$ 的 $"Binom"(2, p)$。
 
-17.2 证明 Binom(2$"", 0.75""$ 与 Binom(2$"", 0.25""$ 的混合并不是 Binom(2$"",p""$，对于
+17.3 依照 §17.2，假设我们想通过极大化似然来估计 $lambda_j$。
 
-#deq(none)[$"any" p$]
+1. 证明
 
-17.3 依照 $§17.2,""$，假设我们想通过极大化似然来估计 $lambda_j$。
+#deq(none)[$frac(partial ell, partial lambda_j) = 1/lambda_j sum_(i=1)^n w_(i j).$]
 
-#deq("17.34")[$1. "Show" "that" \ frac(∂ℓ, ∂lambda j) = sum^(n) w_(i j) \ 2. "Explain" "why" w e "need" t o "add" a "Lagrange" "multiplier" t o "enforce" "the" "constraint" product^K lambda= \ j=1 j$]
+2. 解释为什么需要加一个拉格朗日乘子来施加约束 $sum_(j=1)^K lambda_j = 1$，以及为什么在式 17.10 中可以忽略它。
 
-1，以及为什么在式 17.10 中可以忽略这一点。
-
-#deq(none)[$3. "Show" "that","including" "the" "Lagrange" "multiplier","the" "optimal" "value" o f lambda i s product^n w/n. \ j_(i=1)i j$]
-
-你能为拉格朗日乘子找到一个简单的表达式吗？
+3. 证明包括拉格朗日乘子在内，$lambda_j$ 的最优值为 $(1/n) sum_(i=1)^n w_(i j)$。你能为拉格朗日乘子找到一个简单的表达式吗？
 
 17.4 对两个泊松分布的混合模型，推导其 E 步和 M 步。
 
@@ -607,15 +599,7 @@ chapter） 就是所谓的专家混合模型（mixture-of-experts model）（Jor
 
 17.6 证明式 17.18。
 
-17.7 编写一个函数，求用于检验假设的对数似然比的分布。
-
-#deq(none)[$"esis" "that" "the" "mixture" "has" k "Gaussian" "clusters" "against" "the" "alternative" "that" i t "has" k + 1,b y$]
-
-#deq(none)[$"simulating" "from" "the" k-"cluster" "model". "Compare" "the" "output" t o "the" "boot". "comp" "function" ∈$]
-
-```r
-mixtools.
-```
+17.7 编写一个函数，求用于检验假设（混合模型有 $k$ 个高斯簇，备择假设为有 $k + 1$ 个）的对数似然比的分布，方法是从 $k$ 簇模型模拟。将输出与 `mixtools` 包中的 `boot.comp` 函数进行比较。
 
 17.8 编写一个函数，用 EM 算法拟合指数分布的混合模型。
 
@@ -625,11 +609,13 @@ mixtools.
 
 图 17.4 中的各行。
 
-17.10 抽象与具体 $§17.2.1$ 中的抽象 EM 算法非常一般化，远比前几页给出的具体算法更一般。
+17.10 抽象与具体 §17.2.1 中的抽象 EM 算法非常一般化，远比前几页给出的具体算法更一般。尽管如此，当隐变量 $Z$ 服从多项分布时，前者化为后者。
 
-尽管如此，前者
+1. 证明抽象 EM 算法的 M 步等价于求解
 
-#deq("17.35")[$"reduces" t o "the" "latter" "when" "the" "latent" "variable" Z "follows" a "multinomial" "distribution". \ 1. "Show" "that" "the" M "step" o f "the" "abstract" "EM" "algorithm" i s ≡"alent" t o "solving" \ sum_(i=1)^(n) w i j frac(∂ "log" f(x_i;theta_j), ∂theta_j) = 0 \ "for" "the" "new" theta. \ 2. "Show" "that" "the" "maximization" ∈ "the" E "step" o f "the" "abstract" "EM" "algorithm" "yields" E q.$]
+#deq(none)[$sum_(i=1)^n w_(i j) frac(partial "log" f(x_i; theta_j), partial theta_j) = 0$]
 
-17.13.
+以得到新的 $theta$。
+
+2. 证明抽象 EM 算法 E 步中的最大化产生式 17.13。
 

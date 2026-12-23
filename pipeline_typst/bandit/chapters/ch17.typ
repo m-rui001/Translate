@@ -34,7 +34,8 @@ $overline(R)_n = sum_(i=1)^(k) T_i(n)\ Delta_i,$
 #thm("17.1")[设 $n >= 1$、$k >= 2$、$B > 0$，且 $pi$ 为一策略，使得对任意 $nu in cal(E)^k$，
 #eqn("(17.4)", $R_n(pi, nu) <= B sqrt((k-1)n)$)
 令 $delta in (0,1)$。则存在 $cal(E)^k$ 中的赌博机 $nu$，使得
-$bb(P)(overline(R)_n(pi, nu) >= min{frac(n, 4), frac(1, B) sqrt((k-1)n log frac(1, 4 delta))}) >= delta.$
+#ceq($ bb(P)(overline(R)_n(pi, nu) >= min{frac(n, 4), frac(1, B) sqrt((k-1)n log frac(1, 4 delta))}) \
+  &>= delta. $)
 ]
 
 #proof[
@@ -45,8 +46,8 @@ $bb(P)(overline(R)_n(pi, nu) >= min{frac(n, 4), frac(1, B) sqrt((k-1)n log frac(
 
 Bretagnolle–Huber 不等式（定理 14.2）与散度分解（引理 15.1）给出
 
-#ceq($ P(bar(R)_n >= Δ_n/2) >= P{ T_i(n) >= n/2 } + P_0{ T_i(n) < n/2 } 
-  >= 1/2 exp(-D(P, P_0)) >= exp(-2B Δ_n^(n/(k-1))) >= 2δ $)
+#ceq($ P(bar(R)_n >= Δ_n/2) &>= P{ T_i(n) >= n/2 } + P_0{ T_i(n) < n/2 } \
+  &>= 1/2 exp(-D(P, P_0)) >= exp(-2B Δ_n^(n/(k-1))) >= 2δ $)
 
 最后一行成立是通过选择
 
@@ -58,17 +59,18 @@ Bretagnolle–Huber 不等式（定理 14.2）与散度分解（引理 15.1）�
 
 #ceq($ n δ <= n(k-1) log(1/(4δ))/2,                    (17.6) $)
 
-就存在某个赌博机问题 ν ∈ E\^k，使得
+就存在某个赌博机问题 ν ∈ E#super[k]，使得
 
-#eqn("(17.7)", $ P( bar(R)_n (π, ν) >= min(n, (n(k-1)/2) log(1/(4δ))) >= δ ) $)
+#eqn("(17.7)", $ P( bar(R)_n (π, ν) >= min(n, (n(k-1)/2) log(1/(4δ))) ) \
+  &>= δ $)
 
 #proof[
-我们用反证法证明该结果。假设结论不成立于 π，并令 δ ∈ (0, 1) 满足 (17.6)。那么对任意赌博机问题 ν ∈ E\^k，π 的期望遗憾被下式约束
+我们用反证法证明该结果。假设结论不成立于 π，并令 δ ∈ (0, 1) 满足 (17.6)。那么对任意赌博机问题 ν ∈ E#super[k]，π 的期望遗憾被下式约束
 #ceq($ R_n(π, ν) <= n δ + (n(k-1)/2) log(1/(4δ)) <= 2n(k-1) log(1/(4δ)). $)
-因此 π 满足定理 17.1 的条件，其中 B = sqrt(2 log(1/(4δ)))，这意味着存在某个赌博机问题 ν ∈ E\^k，使得 (17.7) 成立，与我们的假设矛盾。
+因此 π 满足定理 17.1 的条件，其中 $B = sqrt(2 log(1/(4 delta)))$，这意味着存在某个赌博机问题 ν ∈ E#super[k]，使得 (17.7) 成立，与我们的假设矛盾。
 ]]
 
-#cor("17.3", title: [])[设 k ≥ 2，p ∈ (0, 1) 且 B > 0。则不存在这样的策略 π，使得对所有 n ≥ 1、δ ∈ (0, 1) 和 ν ∈ E\^k，都有
+#cor("17.3", title: [])[设 k ≥ 2，p ∈ (0, 1) 且 B > 0。则不存在这样的策略 π，使得对所有 n ≥ 1、δ ∈ (0, 1) 和 ν ∈ E#super[k]，都有
 #ceq($ P( bar(R)_n (π, ν) >= B (k-1) n log^p(1/δ) ) < δ. $)
 
 #proof[
@@ -80,7 +82,9 @@ Bretagnolle–Huber 不等式（定理 14.2）与散度分解（引理 15.1）�
 #ceq($ R_n (pi, nu) <= integral_0^infinity PP(R hat(n) (pi, nu) >= x) d x <= B sqrt(n(k-1)) integral_0^infinity exp(-x^(1/p)) d x <= B sqrt(n(k-1)) $)
 
 因此，由定理 17.1，存在赌博机 $nu in E^k$，使得
-#ceq($ PP(R hat(n) (pi, nu) >= B sqrt(n(k-1) log(1/delta))) >= PP(R hat(n) (pi, nu) >= min(n, (1/4) sqrt(n(k-1)/B * log(1/(4delta))))) >= delta, $)
+#ceq($ PP(R hat(n) (pi, nu) >= B sqrt(n(k-1) log(1/delta))) \
+  &>= PP(R hat(n) (pi, nu) >= min(n, (1/4) sqrt(n(k-1)/B * log(1/(4delta))))) \
+  &>= delta, $)
 这与我们的假设矛盾，从而完成了证明。
 
 我们怀疑存在一个策略 $pi$ 和一个通用常数 $B > 0$，使得对所有 $nu in E^k$，

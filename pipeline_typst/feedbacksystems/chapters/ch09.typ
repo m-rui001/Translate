@@ -135,7 +135,7 @@ $ omega_b = a frac((k + 1)R_1 + R_2, R_1 + R_2) approx a frac(k R_1, R_2) quad "
 
 考虑由受控微分方程描述的线性系统
 
-$a_n frac("d"^n y, "d"t^n) + a_(n-1) frac("d"^(n-1) y, "d"t^(n-1)) + dots + a_1 frac("d" y, "d"t) + a_0 y = b_0 frac("d"^m u, "d"t^m) + b_1 frac("d"^(m-1) u, "d"t^(m-1)) + dots + b_m u,$
+$a_n frac(dif^n y, dif t^n) + a_(n-1) frac(dif^(n-1) y, dif t^(n-1)) + dots + a_1 frac(dif y, dif t) + a_0 y = b_0 frac(dif^m u, dif t^m) + b_1 frac(dif^(m-1) u, dif t^(m-1)) + dots + b_m u,$
 
 #eqn("9.13")[$ ... $]
 
@@ -167,11 +167,11 @@ $G(s) = frac(b(s), a(s)) = frac(b_0 s^m + b_1 s^(m-1) + dots + b_m, s^n + a_1 s^
 
 电路建模是传递函数的常见应用。例如，考虑一个由欧姆定律 $V = I R$ 描述的电阻，其中 $V$ 是电阻两端的电压，$I$ 是流过电阻的电流，$R$ 是电阻值。若以电流为输入、电压为输出，则该电阻的传递函数为 $Z(s) = R$，也称为该电路元件的广义阻抗。接下来考虑电感，其输入/输出特性为
 
-$L frac("d"I, "d"t) = V.$
+$L frac(dif I, dif t) = V.$
 
 令电流为 $I(t) = e^(s t)$，可求得电压为 $V(t) = L s e^(s t)$，因此电感的传递函数为 $Z(s) = L s$。电容的特性为
 
-$C frac("d"V, "d"t) = I,$
+$C frac(dif V, dif t) = I,$
 
 类似的分析给出从电流到电压的传递函数为 $Z(s) = 1/(C s)$。利用传递函数，复杂电路可以通过使用广义阻抗 $Z(s)$ 以代数方式进行分析，正如在电阻网络中使用电阻值一样。$nabla$
 
@@ -264,7 +264,7 @@ $ theta (0, t) = u(t).$
 
 为确定传递函数，选取输入为 $u(t) = e^(s t)$。假设偏微分方程存在形如 $ theta (x, t) = psi (x) e^(s t)$ 的解，将其代入方程（9.19）得到
 
-$frac("d"^2 psi, "d"x^2) = s psi (x),$
+$frac(dif^2 psi, dif x^2) = s psi (x),$
 
 边界条件为 $ psi (0) = 1$。该常微分方程（自变量为 $x$）的解为
 
@@ -289,7 +289,10 @@ $ y = C x + D u = C T^(-1)z + D u =: tilde(C)z + D u. $
 #eqn("9.20")[$  tilde(A) = T A T^(-1), quad tilde(B) = T B, quad tilde(C) = C T^(-1).  $]
 计算变换后模型的传递函数，得
 
-$ tilde(G)(s) = tilde(C)(s I - tilde(A))^(-1)tilde(B) + D = C T^(-1)(s I - T A T^(-1))^(-1)T B + D = C T^(-1)(s I - T A T^(-1))T B + D = C(s I - A)^(-1)B + D = G(s), $
+$ tilde(G)(s) &= tilde(C)(s I - tilde(A))^(-1)tilde(B) + D \
+  &= C T^(-1)(s I - T A T^(-1))^(-1)T B + D \
+  &= C T^(-1)(s I - T A T^(-1))T B + D \
+  &= C(s I - A)^(-1)B + D = G(s), $
 
 这与由系统描述（9.2）计算得到的传递函数（9.4）完全相同。因此，传递函数对状态空间中的坐标变换是不变的。坐标不变性的一个推论是：对于给定的传递函数，不可能存在唯一的状态空间实现。给定任意一个实现，只需使用任意可逆矩阵 $T$ 进行坐标变换，即可得到另一个实现。然而，应注意状态空间实现的维数不会因该变换而改变。因此，讨论最小实现是有意义的——在最小实现中，状态数尽可能少。对于分母 $a(s)$ 次数为 $n$ 的传递函数 $G(s) = b(s)/a(s)$，可以证明总存在一个具有 $n$ 个状态的实现，即由可达标准形（7.6）的状态空间系统给出的实现。一般而言，最小实现至多具有 $n$ 个状态。然而，如果存在极点/零点相消，次数可能更低，如下例所示。
 

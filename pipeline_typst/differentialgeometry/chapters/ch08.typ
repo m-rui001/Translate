@@ -52,7 +52,11 @@ $ d N(X) = d f(A X). $
   由于在每个点 $p in M$，两个向量 $U(p), V(p)$ 构成 $T_p M$ 的基，只需证明 $X = U, Y = V$ 的特殊情形。利用
   $ chevron.l N, d f(U) chevron.r = chevron.l N, d f(V) chevron.r = 0, $
   得到
-  $ chevron.l A U, V chevron.r = chevron.l d f(A U), d f(V) chevron.r = chevron.l d N(U), d f(V) chevron.r = dif_U chevron.l N, d f(V) chevron.r - chevron.l N, dif_U d f(V) chevron.r = -chevron.l N, f_(v u) chevron.r = -chevron.l N, f_(u v) chevron.r = dif_V chevron.l N, d f(U) chevron.r - chevron.l N, dif_V d f(U) chevron.r = chevron.l d N(V), d f(U) chevron.r = chevron.l d f(A V), d f(U) chevron.r = chevron.l A V, U chevron.r, $
+  $ chevron.l A U, V chevron.r &= chevron.l d f(A U), d f(V) chevron.r = chevron.l d N(U), d f(V) chevron.r \
+    &= dif_U chevron.l N, d f(V) chevron.r - chevron.l N, dif_U d f(V) chevron.r \
+    &= -chevron.l N, f_(v u) chevron.r = -chevron.l N, f_(u v) chevron.r \
+    &= dif_V chevron.l N, d f(U) chevron.r - chevron.l N, dif_V d f(U) chevron.r \
+    &= chevron.l d N(V), d f(U) chevron.r = chevron.l d f(A V), d f(U) chevron.r = chevron.l A V, U chevron.r, $
   其中我们使用了偏导数可交换，即 $f_(u v) = f_(v u)$。 #h(1fr) □
 ]
 
@@ -99,7 +103,9 @@ $ A X_1 = kappa_1(p) X_1, quad A X_2 = kappa_2(p) X_2. $
 ]
 
 若按上面基于主方向 $X_1, X_2$ 的方式在 $p$ 处参数化方向 $X(theta)$，则得到
-$ kappa(theta) = chevron.l A(cos theta X_1 + sin theta X_2), cos theta X_1 + sin theta X_2 chevron.r = kappa_1(p) cos^2 theta + kappa_2(p) sin^2 theta = (kappa_1(p) + kappa_2(p))/2 + (kappa_1(p) - kappa_2(p))/2 cos(2 theta). $
+$ kappa(theta) &= chevron.l A(cos theta X_1 + sin theta X_2), cos theta X_1 + sin theta X_2 chevron.r \
+  &= kappa_1(p) cos^2 theta + kappa_2(p) sin^2 theta \
+  &= (kappa_1(p) + kappa_2(p))/2 + (kappa_1(p) - kappa_2(p))/2 cos(2 theta). $
 
 #defn("8.8")[
   平均值
@@ -222,11 +228,14 @@ $ gamma(x) = g(vec(cos x, sin x)). $
   定义 1-形式 $omega in Omega^1(M)$：对 $X in T_p M$ 令
   $ omega(X) = 1/2 "det"(g(p), d g(X)). $
   则
-  $ 2 d omega(U, V) = dif_U "det"(g, d g(V)) - dif_V "det"(g, d g(U)) = "det"(dif_U g, dif_V g) + "det"(g, dif_U dif_V g) - "det"(dif_V g, dif_U g) - "det"(g, dif_V dif_U g) = 2 sigma_g(U, V). $
+  $ 2 d omega(U, V) &= dif_U "det"(g, d g(V)) - dif_V "det"(g, d g(U)) \
+    &= "det"(dif_U g, dif_V g) + "det"(g, dif_U dif_V g) - "det"(dif_V g, dif_U g) - "det"(g, dif_V dif_U g) \
+    &= 2 sigma_g(U, V). $
   我们的结论现在由 Stokes 定理推出。令
   $ tilde(gamma)(t) := vec(cos t, sin t), $
   得到
-  $ 1/2 integral_0^(2 pi) "det"(gamma, gamma') = 1/2 integral_0^(2 pi) "det"(g compose tilde(gamma), (g' compose tilde(gamma)) tilde(gamma)') = integral_([0, 2 pi]) tilde(gamma)^* omega = integral_(partial M) omega = integral_M d omega = integral_M sigma_g. $
+  $ 1/2 integral_0^(2 pi) "det"(gamma, gamma') &= 1/2 integral_0^(2 pi) "det"(g compose tilde(gamma), (g' compose tilde(gamma)) tilde(gamma)') \
+    &= integral_([0, 2 pi]) tilde(gamma)^* omega = integral_(partial M) omega = integral_M d omega = integral_M sigma_g. $
   #h(1fr) □
 ]
 
@@ -241,6 +250,7 @@ $ gamma(x) = g(vec(cos x, sin x)). $
 
 #proofbox[
   对向量场 $X, Y in Gamma(T M)$，有
-  $ sigma_N(X, Y) = "det"(N, d N(X), d N(Y)) = "det"(N, d f(A X), d f(A Y)) = "det"_f(A X, A Y) = "det" A "det"_f(X, Y) = K "det"_f(X, Y). $
+  $ sigma_N(X, Y) &= "det"(N, d N(X), d N(Y)) = "det"(N, d f(A X), d f(A Y)) \
+    &= "det"_f(A X, A Y) = "det" A "det"_f(X, Y) = K "det"_f(X, Y). $
   #h(1fr) □
 ]

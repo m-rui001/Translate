@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "refs_ch17.typ": refs-ch17
 
-= 第 17 章　面部 EMG——研究面部肌肉与情绪相互作用
+= 第 17 章　面部 EMG——#box[研究面部肌肉与情绪相互作用]
 
 #authorline[Tanja S. H. Wingenbach]
 

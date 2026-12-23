@@ -96,6 +96,7 @@
 ]
 
 // ---------- 目录 ----------
+#counter(page).update(1)
 #page(header: none, numbering: "i")[
   #outline(title: [目　录], depth: 2, indent: 1.2em)
 ]

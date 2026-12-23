@@ -59,83 +59,65 @@
 
 #heading(level: 2)[11.2　Haar 小波]
 
-设$phi(x)$)为膨胀方程$f(x) = f(2x) + f(2x - 1).$的解。函数$phi$称为尺度函数或尺度向量，用于生成二维函数族$phi_(j k) (x) = phi (2^j x - k),$，其中$j$和$k$为非负整数。其他作者将$phi_(j k) = phi (2^j x - k)$按$2^(frac(j, 2))$进行缩放，使2-范数$integral_(-infinity "jk")^(infinity 2) phi (t) d t,$为1。然而，出于教学目的，更倾向于简化记号以便于理解。
+设 $phi(x)$ 为伸缩方程 $f(x) = f(2x) + f(2x - 1)$ 的解。函数 $phi$ 称为尺度函数或尺度向量，用于生成二维函数族 $phi_(j k)(x) = phi(2^j x - k)$，其中 $j$ 和 $k$ 为非负整数。其他作者将 $phi_(j k) = phi(2^j x - k)$ 按 $2^(j/2)$ 进行缩放，使 2-范数 $integral_(-infinity)^infinity phi_(j k)^2 (t) d t$ 为 1。然而，出于教学目的，更倾向于简化记号以便于理解。
 
-对于给定的$j,$值，平移版本${ phi_(j k) | k >= 0 } ,$张成一个空间$V_j .$。空间$V_0 , V_1 , V_2 , . . .$越来越大，能够对函数给出越来越好的逼近。$phi ( x )$是伸缩方程的解这一事实意味着，对任意固定的$j , phi_(j k)$，它都是${ phi_(j +1 ,k) prime | k^prime >= 0 }$的线性组合，这保证了$V_j subset.eq V_(j +1) .$。正因如此，在设计小波系统时，希望尺度函数满足一个伸缩方程。对于给定的$j,$值，平移后的$phi_(j k)$在$integral_x phi_(j k) ( x ) phi_(j l) ( x ) d x = 0$对$k != l.$的意义下是正交的。
+对于给定的 $j$ 值，平移版本 ${phi_(j k) | k >= 0}$ 张成一个空间 $V_j$。空间 $V_0, V_1, V_2, dots.c$ 越来越大，能够对函数给出越来越好的逼近。$phi(x)$ 是伸缩方程的解这一事实意味着，对任意固定的 $j$，$phi_(j k)$ 都是 ${phi_(j+1, k') | k' >= 0}$ 的线性组合，这保证了 $V_j subset.eq V_(j+1)$。正因如此，在设计小波系统时，希望尺度函数满足一个伸缩方程。对于给定的 $j$ 值，平移后的 $phi_(j k)$ 在 $integral phi_(j k)(x) phi_(j l)(x) d x = 0$ 对 $k != l$ 的意义下是正交的。
 
-注意，对于每个 $j,$，函数集合 $phi_(j k) , k = 0 , 1 , 2 . . . ,$ 构成向量空间 $V_j$ 的一组基，并且彼此正交。对所有 $j$ 和 $k,$ 的基向量集合 $phi_(j k) ,$ 构成一个超完备基，并且对于不同的 $j$ 取值并不正交。由于 $phi_(j k) , phi_(j +1 , 2 k) ,$ 和 $phi_(j +1 , 2 k +1)$ 线性相关，对于每个 $j$ 取值，删除 $k$ 为奇数时的 $phi_(j +1 ,k)$，从而得到一组线性无关的基向量。为得到一组正交基向量，定义
+注意，对于每个 $j$，函数集合 $phi_(j k), k = 0, 1, 2, dots.c$ 构成向量空间 $V_j$ 的一组基，并且彼此正交。对所有 $j$ 和 $k$ 的基向量集合 $phi_(j k)$ 构成一个超完备基，并且对于不同的 $j$ 取值并不正交。由于 $phi_(j k)$、$phi_(j+1, 2k)$ 和 $phi_(j+1, 2k+1)$ 线性相关，对于每个 $j$ 取值，删除 $k$ 为奇数时的 $phi_(j+1, k)$，从而得到一组线性无关的基向量。为得到一组正交基向量，定义
 
-#eqrows((
-  $ (cases(1, frac(2k, k 2^j + 1) <= x < frac(2k + 1, 2^(j+1) k + 2))) $,
-  $ psi_(j k) (x) = (cases(-1, frac(2k + 1, 2^j) <= x < frac(2k + 2, 2^j))) $,
-  $ (cases(0, "否则")) $
-))
+#eqn($ psi_(j k)(x) = cases(
+  1 quad & (2k)/2^j <= x < (2k+1)/2^j,
+  -1 quad & (2k+1)/2^j <= x < (2k+2)/2^j,
+  0 quad & "其他"
+) $)
 
-并将 $phi_(j, 2 k)$ 替换为 $psi_(j +1 , 2 k) .$。基本上，就是将这三个函数
+并将 $phi_(j, 2k)$ 替换为 $psi_(j+1, 2k)$。基本上，就是将三个函数 $phi(x)$、$phi(2x)$、$phi(2x - 1)$ 替换为两个函数 $phi(x)$ 和 $psi(x)$。
 
-#eqrows((
-  $ 1 1 1 $,
-  $ 1_(frac(1, 2^2)) 1_(frac(1, 2)) 1 $,
-  $ phi(x) phi(x) phi(2x-1) $
-))
+#heading(level: 3)[哈尔小波]
 
-替换为这两个函数
+#eqn($ phi(x) = cases(1 quad & 0 <= x < 1, 0 quad & "其他") $)
 
-#eqrows((
-  $ 1 1 $,
-  $ 1 frac(1, psi(x)) $,
-  $ phi(x) $
-))
+#eqn($ psi(x) = cases(
+  1 quad & 0 <= x < 1/2,
+  -1 quad & 1/2 <= x < 1,
+  0 quad & "其他"
+) $)
 
 基集变为
 
 #eqrows((
-  $ phi_00 psi_10 $,
-  $ psi_20 psi_22 $,
-  $ psi_30 psi_32 psi_34 psi_36 $,
-  $ psi_40 psi_42 psi_44 psi_46 psi_48 psi_(4,10) psi_(4,12) psi_(4,14) $
+  $ phi_(00), quad psi_(10) $,
+  $ psi_(20), quad psi_(22) $,
+  $ psi_(30), quad psi_(32), quad psi_(34), quad psi_(36) $,
+  $ psi_(40), quad psi_(42), quad psi_(44), quad psi_(46), quad psi_(48), quad psi_(4,10), quad psi_(4,12), quad psi_(4,14) $
 ))
 
-要逼近一个只有有限支撑的函数，请选择尺度向量$phi ( x )$，使其尺度等于待表示函数的支撑尺度。接着，对某个固定的$j.$值，用一组尺度函数$phi (2^j x - k ) , k = 0 , 1 , . . . ,$来逼近该函数。$j$的值由所需逼近精度决定。基本上，$x$轴已被划分成大小为$2^(- j)$的区间，并且在每个区间内该函数由一个固定值逼近。正是函数上的这一逼近被表达为基函数的线性组合。
+#figimg("11.1", [与Haar小波相关联的尺度函数集合。], "/figures/ch11_fig11_1.png", width: 86%)
 
-一旦选定 $j$ 的值，就在 $2^j$ 个点上对该函数采样，每个宽度为 $2^(-j).$ 的区间内取一个点。设采样值为 $s_0, s_1, dots.c$。该函数的近似为 $sum_(k=0)^(2^j-1) s_k phi(2^j x-k)$，并由向量 $(s_0, s_1, dots.c, s_(2^j-1)).$ 表示。现在的问题是用基向量而非非正交的尺度函数集合 $phi_(j k)(x).$ 来表示该函数的近似。下面的例子说明了这一点。
+要逼近一个只有有限支撑的函数，请选择尺度向量 $phi(x)$，使其尺度等于待表示函数的支撑尺度。接着，对某个固定的 $j$ 值，用一组尺度函数 $phi(2^j x - k), k = 0, 1, dots.c$ 来逼近该函数。$j$ 的值由所需逼近精度决定。基本上，$x$ 轴已被划分成大小为 $2^(-j)$ 的区间，并且在每个区间内该函数由一个固定值逼近。正是函数上的这一逼近被表达为基函数的线性组合。
 
-要表示对应于诸如 ( 3
+一旦选定 $j$ 的值，就在 $2^j$ 个点上对该函数采样，每个宽度为 $2^(-j)$ 的区间内取一个点。设采样值为 $s_0, s_1, dots.c$。该函数的近似为 $sum_(k=0)^(2^j-1) s_k phi(2^j x - k)$，并由向量 $(s_0, s_1, dots.c, s_(2^j-1))$ 表示。现在的问题是用基向量而非非正交的尺度函数集合 $phi_(j k)(x)$ 来表示该函数的近似。下面的例子说明了这一点。
 
-#eqn($ 1 4 8 3 5 7 9, $)
+要表示对应于诸如 $(3, 1, 4, 8, 3, 5, 7, 9)$ 的向量，需要找到满足下式的 $c_i$：
 
-需要找到满足下式的 $c_i$：
+#eqn($ mat(delim: "[", 3; 1; 4; 8; 3; 5; 7; 9) = mat(delim: "[",
+  1, 1, 1, 0, 1, 0, 0, 0;
+  1, 1, 1, 0, -1, 0, 0, 0;
+  1, 1, -1, 0, 0, 1, 0, 0;
+  1, 1, -1, 0, 0, -1, 0, 0;
+  1, -1, 0, 1, 0, 0, 1, 0;
+  1, -1, 0, 1, 0, 0, -1, 0;
+  1, -1, 0, -1, 0, 0, 0, 1;
+  1, -1, 0, -1, 0, 0, 0, -1
+) mat(delim: "[", c_1; c_2; c_3; c_4; c_5; c_6; c_7; c_8). $)
 
-#eqrows((
-  $ mat(delim: "[", 3, 1, 1, 1, 0, 1, 0, 0, 0  c_1) $,
-  $ mat(1, 1, 1, 1, 0, -1, 0, 0, 0  c_2) $,
-  $ mat(4, 1, 1, -1, 0, 0, 1, 0, 0  c_3) $,
-  $ mat(8, =, 1, 1, -1, 0, 0, -1, 0, 0  c_4) . $,
-  $ mat(3, 1, -1, 0, 1, 0, 0, 1, 0  c_5) $,
-  $ mat(5, 1, -1, 0, 1, 0, 0, -1, 0  c_6) $,
-  $ mat(delim: "[", 7, 1, -1, 0, -1, 0, 0, 0, 1  c_7) $,
-  $ mat(9, 1, -1, 0, -1, 0, 0, 0, -1  c_8) $
-))
+第一列表示尺度函数 $phi(x)$，后续各列表示 $psi$。图 11.2 中的树展示了一种高效的方法，用于求出在上述基中表示向量 $(3, 1, 4, 8, 3, 5, 7, 9)$ 的系数。树中的每个顶点包含其两个子节点所代表量的平均值。根节点给出向量中元素的平均值，本例中为 5。这个平均值就是上述矩阵第一列中基向量的系数。第二个基向量将八个元素的平均值转换为前四个元素的平均值 4 和后四个元素的平均值 6，其系数为 -1。沿着树向上计算即可确定各基向量的系数。
 
-哈尔小波
+#eqn($ mat(delim: "[", 3; 1; 4; 8; 3; 5; 7; 9) &= 5 mat(delim: "[", 1; 1; 1; 1; 1; 1; 1; 1) - mat(delim: "[", 1; 1; 1; 1; -1; -1; -1; -1) \
+&quad - 2 mat(delim: "[", 1; 1; -1; -1; 0; 0; 0; 0) - 2 mat(delim: "[", 0; 0; 0; 0; 1; 1; -1; -1) + mat(delim: "[", 1; -1; 0; 0; 0; 0; 0; 0) \
+&quad - 2 mat(delim: "[", 0; 0; 1; -1; 0; 0; 0; 0) - mat(delim: "[", 0; 0; 0; 0; 1; -1; 0; 0) - mat(delim: "[", 0; 0; 0; 0; 0; 0; 1; -1). $)
 
-#eqrows((
-  $ phi(x) $,
-  $ (1 0 <= x < 1 1) $,
-  $ phi(x) = $,
-  $ (0 "否则" 1 x) $,
-  $ 1 psi(x) $,
-  $ (((1 0 <= x < frac(1, 2)))) $,
-  $ psi(x) = ((-1 frac(1, 2) <= x < 1 1 x)) $,
-  $ (((((0 "否则" -1))))) $
-))
-
-第一列表示尺度函数$phi ( x )$，后续各列表示$psi$。图11.2中的树展示了一种高效的方法，用于求出在上述基中表示向量( 3 1 4 8 3 5 7 9 )的系数。树中的每个顶点包含其两个子节点所代表量的平均值。根节点给出向量中元素的平均值，本例中为5。这个平均值就是上述矩阵第一列中基向量的系数。第二个基向量将八个元素的平均值转换为前四个元素的平均值4和后四个元素的平均值6，其系数为-1。沿着树向上计算即可确定
-
-#figimg("11.2", [函数平均树], "/figures/ch11_fig11_2.png", width: 86%)
-
-#eqn($ [ 3_(1_4_8_3_5_7_9 ] = 5_[) ] [ 1_(1_1_1_1_1_1_1 ] - 1_[) ] [ 1_(- (- (- (- 1) 1) 1) 1^1_1_1 ] - 2_[) ] [ 1_(- (- 1_0_0_0_0) 1^1 ] - 2_[) ] [ 0_(- (- 1) 1^0_0_0_1_1 ] +1_[) ] [ 1_(- 1_0_0_0_0_0_0 ] - 2_[) ] [ 0_(- 1_0_0_0_0^0_1 ] - 1_[) ] [ 0_(- 1_0_0^0_0_0_1 ] - 1_[) ] [ 0_(- 1^0_0_0_0_0_1) ]_] $)
-
+#figimg("11.2", [函数平均树], "/figures/ch11_fig11_2.png", width: 46%)
 
 #heading(level: 2)[11.3　小波系统]
 
@@ -154,100 +136,117 @@
 
 考虑求解伸缩方程
 
-#eqn($ phi (x) = sum_(k = 0)^(d - 1) c_k phi (2 x - k) $)
+#eqn($ phi(x) = sum_(k=0)^(d-1) c_k phi(2x - k) $)
 
-以得到一个小波系统的尺度函数。也许最简单的方法是先假设一个解，然后通过逐次逼近计算尺度函数，如下列用于Daubechies尺度函数的程序所示：
+以得到一个小波系统的尺度函数。也许最简单的方法是先假设一个解，然后通过逐次逼近计算尺度函数，如下列用于 Daubechies 尺度函数的程序所示：
 
-#eqn($ phi (x) = frac(1 + sqrt(3), 4) phi (2 x) + frac(3 + sqrt(3), 4) phi (2 x - 1) + frac(3 - sqrt(3), 4) phi (2 x - 2) + frac(1 - sqrt(3), 4) phi (2 x - 3) , $)
+#eqn($ phi(x) = frac(1 + sqrt(3), 4) phi(2x) + frac(3 + sqrt(3), 4) phi(2x - 1) + frac(3 - sqrt(3), 4) phi(2x - 2) + frac(1 - sqrt(3), 4) phi(2x - 3). $)
 
-所得的解实际上是$phi ( x )$在某个所需分辨率下的采样值。
+所得的解实际上是 $phi(x)$ 在某个所需分辨率下的采样值。
 
 程序 Compute-Daubechies：
 
-输入伸缩方程的系数。
+通过生成一个向量来设置 $phi(x)$ 的初始近似，该向量的分量近似于 $phi(x)$ 在等距 $x$ 值处的采样值。
 
-#eqn($ c_1 = frac(1 + sqrt(3), 4) c_2 = frac(3 + sqrt(3), 4) c_3 = frac(3 - sqrt(3), 4) c_4 = frac(1 - sqrt(3), 4) $)
+从伸缩方程的系数开始。
+
+#eqn($ c_1 = frac(1 + sqrt(3), 4), quad c_2 = frac(3 + sqrt(3), 4), quad c_3 = frac(3 - sqrt(3), 4), quad c_4 = frac(1 - sqrt(3), 4) $)
+
+执行以下循环，直到 $phi(x)$ 的值收敛。
+
+#block(width: 100%, inset: (left: 1.4em), stroke: (left: 0.6pt + luma(150)))[
+  #set par(first-line-indent: 0pt, justify: true, leading: 0.78em)
+  *begin*\
+
+  通过对 $phi(x)$ 的相邻值取平均来计算 $phi(2x)$，并用零填充表示 $phi(2x)$ 的向量的剩余一半。\
+
+  通过将 $phi(2x)$ 的内容平移适当距离来计算 $phi(2x - 1)$、$phi(2x - 2)$ 和 $phi(2x - 3)$，丢弃从右端移出的零并在左端补零。\
+
+  使用上述 $phi(2x - 1)$、$phi(2x - 2)$ 和 $phi(2x - 3)$ 的值，在 $phi(2x)$ 的伸缩方程中计算 $phi(x)$ 的新近似。\
+
+  *end*
+]
 
 若某个矩阵的特征向量为单位向量，则该迭代计算过程的收敛速度很快。
 
+#figimg("11.3", [Daubechies 尺度函数及相应小波], "/figures/ch11_fig11_3.png", width: 76%)
+
 求解伸缩方程的另一种方法
 
-考虑伸缩方程$phi ( x ) = frac(1, 2) f (2 x ) + f (2 x -)$ 1) +$frac(1, 2) f (2 x -)$ 2)，并考虑支集在$0 <= x < 2 .$中的连续解
+考虑伸缩方程 $phi(x) = frac(1, 2) phi(2x) + phi(2x - 1) + frac(1, 2) phi(2x - 2)$，并考虑支集在 $0 <= x < 2$ 中的连续解。
 
 #eqrows((
-  $ phi(0) = frac(1, frac(2_1, 2_1)) phi(0) + phi(-1) + phi(-frac(1,2)) phi(0) + 0 + 0 phi(0) = 0 $,
-  $ phi(2) = 2^(frac(1, frac(2_1, 2_1))) phi(4) + phi(3) + phi(2) = frac(1,2) 2 = phi(2) + 0 + 0 phi(2) = 0 $,
-  $ phi(1) = (frac(1, frac(2_1, 2))) phi(2) + phi(1) + phi(0) = 0 + phi(1) + 0 phi(1) "任意" $
+  $ phi(0) = frac(1, 2) phi(0) + phi(-1) + phi(-2) = frac(1, 2) phi(0) + 0 + 0, quad phi(0) = 0 $,
+  $ phi(2) = frac(1, 2) phi(4) + phi(3) + phi(2) = frac(1, 2) phi(2) + 0 + 0, quad phi(2) = 0 $,
+  $ phi(1) = frac(1, 2) phi(2) + phi(1) + phi(0) = 0 + phi(1) + 0, quad phi(1) "任意" $
 ))
 
-设$phi (1) = 1 .$，则
+设 $phi(1) = 1$，则
 
 #eqrows((
-  $ phi(frac(1, 2_3)) = frac(1, 2_1) phi(1) + phi(0) + frac(1, 2_1) phi(-1) = frac(1,2) $,
-  $ phi( (frac(3, 1^2))) = frac(1, 2_1) phi(3) + phi(2) + frac(1,2) phi(1) = frac(1,2) . $,
-  $ phi(frac(1,4)) = frac(1,2) phi(frac(1,2)) + phi(-frac(1,2)) + frac(1,2) phi(-frac(3,2)) = frac(1,4) $
+  $ phi(1/2) = frac(1, 2) phi(1) + phi(0) + frac(1, 2) phi(-1) = 1/2 $,
+  $ phi(3/2) = frac(1, 2) phi(3) + phi(2) + frac(1, 2) phi(1) = 1/2 $,
+  $ phi(1/4) = frac(1, 2) phi(1/2) + phi(-1/2) + frac(1, 2) phi(-3/2) = 1/4 . $
 ))
 
-人们可以继续这一过程，计算更大的 $j$ 值下的 $phi ( frac(i, 2^j) )$，直到 $phi ( x )$ 近似到所需精度。如果 $phi ( x )$ 像本例中一样是一个简单的方程，就可以猜测它的形式，并验证该形式满足膨胀方程。
+人们可以继续这一过程，计算更大的 $j$ 值下的 $phi(i/2^j)$，直到 $phi(x)$ 近似到所需精度。如果 $phi(x)$ 像本例中一样是一个简单的方程，就可以猜测它的形式，并验证该形式满足伸缩方程。
 
 
 #heading(level: 2)[11.5　伸缩方程的条件]
 
-我们希望得到一个函数向量空间的基，其中每个基向量都具有有限支撑，并且基向量彼此正交。这通过一个小波系统实现，该系统由一个满足伸缩方程的尺度函数的移位版本，以及一组不同尺度和移位的小波组成。为了使尺度函数具有非零积分，引理11.1要求伸缩方程的系数之和为2。尽管Haar系统的尺度函数$phi(x)$具有$phi(x)$与$phi(x-k), k>0,$正交的性质，但对于伸缩方程$phi(x)=frac(1,2)phi(2x)+phi(2x-1)+frac(1,2)phi(2x-2).$的尺度函数而言，这一性质并不成立。尺度函数的整数移位正交以及尺度函数具有有限支撑这两个条件，对伸缩方程的系数施加了额外条件。这些条件将在接下来的两个引理中展开。
+我们希望得到一个函数向量空间的基，其中每个基向量都具有有限支撑，并且基向量彼此正交。这通过一个小波系统实现，该系统由一个满足伸缩方程的尺度函数的移位版本，以及一组不同尺度和移位的小波组成。为了使尺度函数具有非零积分，引理11.1要求伸缩方程的系数之和为 2。尽管 Haar 系统的尺度函数 $phi(x)$ 具有 $phi(x)$ 与 $phi(x-k)$（$k > 0$）正交的性质，但对于伸缩方程 $phi(x) = frac(1, 2) phi(2x) + phi(2x - 1) + frac(1, 2) phi(2x - 2)$ 的尺度函数而言，这一性质并不成立。尺度函数的整数移位正交以及尺度函数具有有限支撑这两个条件，对伸缩方程的系数施加了额外条件。这些条件将在接下来的两个引理中展开。
 
 引理11.2 设
 
-#eqn($ phi(x) = sum_(k=0)^(d-1) c_k phi(2x-k) . $)
+#eqn($ phi(x) = sum_(k=0)^(d-1) c_k phi(2x - k). $)
 
-若对 $k != 0$，$phi(x)$ 与 $phi(x-k)$ 正交，且 $phi(x)$ 已归一化，使得 $integral_(-infinity)^infinity phi(x) phi(x-k) d x = delta(k),$，则 $sum_(i=0)^(d-1) c_i c_(i-2k) = 2 delta(k).$
+若对 $k != 0$，$phi(x)$ 与 $phi(x-k)$ 正交，且 $phi(x)$ 已归一化，使得 $integral_(-infinity)^infinity phi(x) phi(x-k) d x = delta(k)$，则 $sum_(i=0)^(d-1) c_i c_(i-2k) = 2 delta(k)$。
 
-证明：假设 $phi(x)$ 已归一化，使得 $integral_(-infinity)^infinity phi(x) phi(x-k) d x = delta(k).$，则
-
-#eqrows((
-  $ integral_(x = -infinity)^infinity phi.alt(x) phi.alt(x - k) d x = integral_(x = -infinity)^infinity sum_(i=0)^(d-1) c_i phi.alt(2 x - i) sum_(j=0)^(d-1) c_j phi.alt(2 x - 2 k - j) d x $,
-  $ = sum_(i=0)^(d-1) sum_(j=0)^(d-1) c_i c_j integral_(x = -infinity)^infinity phi.alt(2 x - i) phi.alt(2 x - 2 k - j) d x $
-))
-
-尺度系数与小波系数的方程
+证明：假设 $phi(x)$ 已归一化，使得 $integral_(-infinity)^infinity phi(x) phi(x-k) d x = delta(k)$，则
 
 #eqrows((
-  $ phi ( x ) = sum_(k =0)^(d - 1) c_k phi (2 x - k ) psi ( x ) = sum_(k =0)^(d - 1) b_k phi ( x - k ) $,
-  $ integral_(-infinity)^infinity phi ( x ) phi ( x - k ) d x = delta ( k ) integral_(x = -infinity)^infinity phi ( x ) psi ( x - k ) = 0 $,
-  $ sum_(j =0)^(d - 1) c_j = 2 integral_(x = -infinity)^infinity psi ( x ) d x = 0 $,
-  $ sum_(j =0)^(d - 1) c_j c_(j - 2 k) = 2 delta ( k ) integral_(x = -infinity)^infinity psi ( x ) psi ( x - k ) d x = delta ( k ) $,
-  $ sum^(d - 1) ( - 1)^k b_i b_(i - 2 k) = 2 delta ( k ) $
+  $ integral_(-infinity)^infinity phi(x) phi(x - k) d x = integral_(-infinity)^infinity sum_(i=0)^(d-1) c_i phi(2x - i) sum_(j=0)^(d-1) c_j phi(2x - 2k - j) d x $,
+  $ = sum_(i=0)^(d-1) sum_(j=0)^(d-1) c_i c_j integral_(-infinity)^infinity phi(2x - i) phi(2x - 2k - j) d x $
 ))
 
-除非 $0 <= k <= d -$ 1，否则 $c_k$ = 0
+尺度系数与小波系数的方程如下。
 
-#eqn($ d - (i =0) 1 $)
-
-$d$ 为偶数
-
-#eqrows((
-  $ d - 1_(d - 1) sum_(j =0) c_j b_(j - 2 k) = 0 $,
-  $ sum_(j =0) c^(2 j) = sum_(j =0) c^(2 j +1) sum_(j =0)^(d - 1) b_j = 0 $,
-  $ b_k = ( - 1)^k c_(d - 1 - k) $
-))
+#block(width: 100%, breakable: false, above: 0.5em, below: 0.5em)[
+  #set par(first-line-indent: 0pt, justify: false, leading: 0.7em)
+  #set text(size: 9.2pt)
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.2em,
+    row-gutter: 0.85em,
+    align: center + horizon,
+    $phi(x) = sum_(k=0)^(d-1) c_k phi(2x - k)$, $integral_(-infinity)^infinity phi(x) phi(x - k) d x = delta(k)$,
+    $sum_(j=0)^(d-1) c_j = 2$, $sum_(j=0)^(d-1) c_j c_(j-2k) = 2 delta(k)$,
+    $c_k = 0 quad "除非" quad 0 <= k <= d-1$, $d "为偶数"$,
+    $sum_(j=0)^(d-1) c_(2j) = sum_(j=0)^(d-1) c_(2j+1)$, $psi(x) = sum_(k=0)^(d-1) b_k phi(x - k)$,
+    $integral_(-infinity)^infinity phi(x) psi(x - k) d x = 0$, $integral_(-infinity)^infinity psi(x) d x = 0$,
+    $integral_(-infinity)^infinity psi(x) psi(x - k) d x = delta(k)$, $sum_(i=0)^(d-1) (-1)^k b_i b_(i-2k) = 2 delta(k)$,
+    $sum_(j=0)^(d-1) c_j b_(j-2k) = 0$, $sum_(j=0)^(d-1) b_j = 0$,
+    $b_k = (-1)^k c_(d-1-k)$, [],
+  )
+]
 
 人们据此设计小波系统，使上述条件得到满足。
 
 由于
 
 #eqrows((
-  $ integral_(x = -infinity)^infinity phi(2 x - i) phi(2 x - 2 k - j) d x = frac(1, 2^1) integral_(x = -infinity)^infinity phi(y - i) phi(y - 2 k - j) d y $,
-  $ = frac(1, 2^1) integral_(x = -infinity)^infinity phi(y) phi(y + i - 2 k - j) d y $,
-  $ = frac(1, 2) delta(2 k + j - i), $,
-  $ integral^infinity phi(x) phi(x - k) d x = sum^(d - 1) sum^(d - 1) c_i c_j frac(1, 2) delta(2 k + j - i) = frac(1, 2) sum^(d - 1) c_i c_(i - 2 k). "由于" phi(x) "是" "否" r- $
+  $ integral_(-infinity)^infinity phi(2x - i) phi(2x - 2k - j) d x = frac(1, 2) integral_(-infinity)^infinity phi(y - i) phi(y - 2k - j) d y $,
+  $ = frac(1, 2) integral_(-infinity)^infinity phi(y) phi(y + i - 2k - j) d y $,
+  $ = frac(1, 2) delta(2k + j - i), $
 ))
 
-将 $x = -infinity$ 归一化，使得
+因此
 
-#eqn($ i = 0 j = 0 i = 0 $)
+#eqn($ integral_(-infinity)^infinity phi(x) phi(x - k) d x = sum_(i=0)^(d-1) sum_(j=0)^(d-1) c_i c_j frac(1, 2) delta(2k + j - i) = frac(1, 2) sum_(i=0)^(d-1) c_i c_(i-2k). $)
 
-$integral^infinity phi(x) phi(x-k) d x = delta(k),$，由此可得 $sum^(d-1) c_i c_(i-2k) = 2 delta(k).$
+由于 $phi(x)$ 已归一化，使得 $integral_(-infinity)^infinity phi(x) phi(x-k) d x = delta(k)$，由此可得
 
-#eqn($ -infinity_(i = 0) $)
+#eqn($ sum_(i=0)^(d-1) c_i c_(i-2k) = 2 delta(k). $)
 
 引理11.2给出了伸缩方程系数的一个必要但不充分条件，即尺度函数的平移之间要正交。应当注意，引理11.2的条件对以下三角形的或分段二次解并不成立：
 
@@ -284,7 +283,7 @@ $integral^infinity phi(x) phi(x-k) d x = delta(k),$，由此可得 $sum^(d-1) c_
 
 #heading(level: 2)[11.6　由尺度函数导出小波]
 
-在小波系统中，母小波由尺度函数$phi(x)$的缩放版本的整数平移的线性组合构造而成。设母小波$psi(x)$由$psi(x)$=$sum^(d-1) b_k phi(2x-k).$给出。要求母小波$psi(x-k)$的整数平移相互正交$k=0$，并且母小波的整数平移与尺度函数$phi(x).$正交。这些条件对系数$b_k$施加了限制，这正是接下来两个引理的主题。
+在小波系统中，母小波由尺度函数 $phi(x)$ 的缩放版本的整数平移的线性组合构造而成。设母小波 $psi(x)$ 由 $psi(x) = sum_(k=0)^(d-1) b_k phi(2x - k)$ 给出。要求母小波 $psi(x - k)$ 的整数平移相互正交，并且母小波的整数平移与尺度函数 $phi(x)$ 正交。这些条件对系数 $b_k$ 施加了限制，这正是接下来两个引理的主题。
 
 引理11.4（$psi(x)$与$psi(x - k)$的正交性）设$psi(x)$=$sum_(k=0)^(d - 1) b_k phi(2x - k).$。若$psi(x)$与$psi(x - k)$在 $k != 0$ 时正交，且$psi(x)$已经规范化$k = 0$，使得$integral_(-infinity)^infinity psi(x) psi(x - k) d x = delta(k),$，则
 
@@ -292,19 +291,15 @@ $integral^infinity phi(x) phi(x-k) d x = delta(k),$，由此可得 $sum^(d-1) c_
 
 证明：类似于引理11.2。
 
-引理11.5（$phi(x)$与$psi(x - k)$的正交性）设$phi(x)$=$sum_(k=0)^(d - 1) c_k phi(2x - k)$且
+引理11.5（$phi(x)$ 与 $psi(x - k)$ 的正交性）设 $phi(x) = sum_(k=0)^(d-1) c_k phi(2x - k)$ 且 $psi(x) = sum_(k=0)^(d-1) b_k phi(2x - k)$。若
 
-#eqn($ (d-1) integral^infinity phi(x) phi(x-k) d x = delta(k) "且" integral^infinity phi(x) psi(x-k) d x = 0 "对" $)
+#eqn($ integral_(-infinity)^infinity phi(x) phi(x - k) d x = delta(k) quad "且" quad integral_(-infinity)^infinity phi(x) psi(x - k) d x = 0 $)
 
-$psi(x) = sum b_k phi(2x - k).$。若
-
-#eqn($ k=0 quad x=-infinity quad x=-infinity $)
-
-对所有$k,$，则对所有$k.$有$sum_(i=0)^(d - 1) c_i b_(i - 2k)$=0
+对所有 $k$ 成立，则 $sum_(i=0)^(d-1) c_i b_(i-2k) = 0$ 对所有 $k$ 成立。
 
 证明：
 
-#eqn($ integral_(x=-infinity)^infinity phi(x) psi(x-k) d x = integral_(x=-infinity)^infinity sum_(i=0)^(d-1) c_i phi(2x-i) sum_(j=1)^(d-1) b_j phi(2x-2k-j) d x = 0 . $)
+#eqn($ integral_(x=-infinity)^infinity phi(x) psi(x-k) d x = integral_(x=-infinity)^infinity sum_(i=0)^(d-1) c_i phi(2x-i) sum_(j=0)^(d-1) b_j phi(2x-2k-j) d x = 0 . $)
 
 交换积分与求和的次序
 
@@ -346,7 +341,7 @@ $psi(x) = sum b_k phi(2x - k).$。若
   $ c_4 b_0 + dots.c + c_5 b_1 + dots.c = 0 quad k = 2 $
 ))
 
-由引理11.2和引理11.4，$sum^(d - 1) c_j c_(j - 2 k)$ =$2 delta(k)$ 且 $sum_(j =0)^(d - 1) b_j b_(j - 2 k)$ =$2 delta(k)$，并且对所有 $k.$，将奇数项与偶数项分开，得$j =0$
+由引理11.2和引理11.4，$sum_(j=0)^(d-1) c_j c_(j - 2k) = 2 delta(k)$ 且 $sum_(j=0)^(d-1) b_j b_(j - 2k) = 2 delta(k)$ 对所有 $k$ 成立。将奇数项与偶数项分开，得
 
 #eq("(11.2)", $ sum_(j = 0)^(frac(d, 2) - 1) c_(2 j) c_(2 j - 2 k) + sum_(j = 0)^(frac(d, 2) - 1) c_(2 j + 1) c_(2 j + 1 - 2 k) = 2 delta(k) $)
 
@@ -560,10 +555,6 @@ $psi(x) = sum b_k phi(2x - k).$。若
 #heading(level: 2)[11.11　文献注记]
 
 1909年，阿尔弗雷德·哈尔（Alfred Haar）提出了具有有限支撑的函数的规范正交基。在其基础上，Daubechies \[Dau90\] 推广了哈尔的工作并开创了小波领域。关于小波的参考文献很多。一些可能有用的包括 Strang 和 Nguyen 的《小波与滤波器组》\[SN97\]，以及 Burrus、Gopinath、Guo 的《小波与小波变换入门》\[BGG97\]。
-
-#figimg("11.1", [与Haar小波相关联的尺度函数集合。], "/figures/ch11_fig11_1.png", width: 86%)
-
-#figimg("11.3", [Daubechies尺度函数及相应小波], "/figures/ch11_fig11_3.png", width: 86%)
 
 
 #heading(level: 2)[11.12　习题]

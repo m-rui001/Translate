@@ -429,7 +429,7 @@ $ Q_"net" = A_1 F_(1-2) sigma (T_1^4 - T_2^4) $
 
 其中最后一步假设 $(Delta T)^2 \/ 2 << 2 T_m^2$ 或 $(Delta T \/ T_m)^2 \/ 4 << 1$。于是我们确定了辐射传热系数：
 
-#eqn("2.29", $ { Q_"net" = A_1 h_"rad" Delta T; h_"rad" = 4 sigma T_m^3 F_(1-2) } quad "对" quad (Delta T \/ T_m)^2 \/ 4 << 1 $)
+#eqn("2.29", $ cases(delim: "{", Q_"net" &= A_1 h_"rad" Delta T, h_"rad" &= 4 sigma T_m^3 F_(1-2)) quad "对" quad (Delta T \/ T_m)^2 \/ 4 << 1 $)
 
 这直接引出与对流热阻 $R_"t conv"$ 类似的辐射热阻 $R_"t rad"$：
 

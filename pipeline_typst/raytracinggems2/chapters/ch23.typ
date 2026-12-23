@@ -20,7 +20,7 @@
 
 #fig([图 23-2], [在点 p 取选定数量光源样本的重要性采样循环。], image("../figures/ch23_fig02.png", width: 11.98cm))
 #align(center, image("../figures/ch23_eq03.png", width: 11.23cm))
-#note([从光源池随机选择并设 pdfLight=1\/LIGHTS\_COUNT。])
+#note([从光源池随机选择并设 $"pdfLight"=1/"LIGHTS"_("COUNT")$。])
 
 #heading(level: 3)[23.2.1　重采样重要性采样]
 为降低该成本，我们使用重采样重要性采样（RIS）\[5\]——一种对难以解析采样的分布进行数值采样的强大技术。RIS 分两步：先用易求值的源概率密度函数（PDF）（如均匀分布）从全部 N 个样本池中选 M 个候选；再按更昂贵的目标 PDF 从该 M 元子集重采样。目标 PDF 可以是前述理想分布，也可混合 BRDF、可见性、几何与光源贡献。注意目标 PDF 只对 M 个样本求值，远少于 N。重采样可用第 22 章的加权蓄水池采样（WRS）高效实现，图 23-3 作了概括。重采样是近期 ReSTIR（蓄水池时空重要性重采样）算法 \[3\] 的关键构件，后者无需维护复杂数据结构即可渲染多光源场景。ReSTIR 为每像素维护一个光源样本子集（称蓄水池）：先以低成本方式采样光源，再用重采样在空间与时间上复用邻近样本；还通过把已有蓄水池合并为新蓄水池来持续改善每像素的蓄水池。
@@ -77,9 +77,9 @@ Bitterli 等人 \[3\] 定义的蓄水池是一种数据结构，保存从更大�
     // Select a light to be stored in evaluated light slot.
     Reservoir lightSlotReservoir = sampleLightRIS(gridCellCenter);
 ```
-默认初始 RIS 候选数 M 为 8；增加它会很快遇到收益递减。如 23.3.1 节所述，#h(0pt, weak: true);sampleLightUsingRIS#h(0pt, weak: true); 中的目标 PDF 只依赖光源在网格中心处的强度，并注意钳制以保证单元内光源概率相同：
+默认初始 RIS 候选数 M 为 8；增加它会很快遇到收益递减。如 23.3.1 节所述，sampleLightUsingRIS 中的目标 PDF 只依赖光源在网格中心处的强度，并注意钳制以保证单元内光源概率相同：
 
-如 23.3.1 节,#h(0pt, weak: true);sampleLightUsingRIS#h(0pt, weak: true); 中的目标 PDF 只依赖光源强度……
+如 23.3.1 节,sampleLightUsingRIS 中的目标 PDF 只依赖光源强度……
 
 ```
   float3 lightVector = candidate.position - gridCellCenter;
@@ -123,7 +123,7 @@ Bitterli 等人 \[3\] 定义的蓄水池是一种数据结构，保存从更大�
   uint gridCellIndex = coords3DToLinear(gridCellCoords);
   uint gridCellStartIndex = gridCellIndex * gGridLightsPerCell;
 ```
-这得到 #h(0pt, weak: true);gridCellStartIndex#h(0pt, weak: true);，即网格单元样本池在网格缓冲中的起始位置。接着如 23.3.2 节所述，再次应用 RIS 把池中蓄水池合并为最终着色光源样本，并按目标 PDF（基于着色点 BRDF）重采样。这里 RIS 直接从所选网格单元的蓄水池抽取源样本：
+这得到 gridCellStartIndex，即网格单元样本池在网格缓冲中的起始位置。接着如 23.3.2 节所述，再次应用 RIS 把池中蓄水池合并为最终着色光源样本，并按目标 PDF（基于着色点 BRDF）重采样。这里 RIS 直接从所选网格单元的蓄水池抽取源样本：
 
 ```
   float sourcePdf = candidate.sampleTargetPdf / reservoirAverageWeight;

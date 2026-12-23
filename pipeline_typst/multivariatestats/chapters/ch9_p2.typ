@@ -21,13 +21,20 @@
 $Sigma$ 的估计为 $hat(Sigma) = 1/n S = 1/5 S$。不过由于 $hat(Sigma)$ 的特征值为 $S$ 的特征值乘以 $1/5$，$hat(Sigma)$ 与 $S$ 的归一化特征向量相同，因此使用 $S$ 计算。$S$ 的特征值由方程 $|S - lambda I| = 0$ 得到，即 $(4 - lambda)[(4 - lambda)(6 - lambda) - 4] = 0 => (4 - lambda)[lambda^2 - 10 lambda + 20] = 0 => lambda_1 = 5 + sqrt(5)$，$lambda_2 = 4$，$lambda_3 = 5 - sqrt(5)$。对应于 $lambda_1 = 5 + sqrt(5)$ 的特征向量可由方程组 $(S - lambda_1 I) X = O$ 确定，其中第一个方程给出 $x_1 = 0$，第三个方程给出 $2 x_2 + (1 - sqrt(5)) x_3 = 0$。取 $x_3 = 2$，$x_2 = -(1 - sqrt(5))$，容易验证这些值也满足第二个方程。因此一个特征向量（记作 $Y_1$）为
 #ceq($ Y_1 = mat(0; sqrt(5) - 1; 2), quad "normalized form" A_1 = 1/sqrt(10 - 2 sqrt(5)) mat(0; sqrt(5) - 1; 2), $)
 故第一主成分为 $u_1 = 1/sqrt(10 - 2 sqrt(5)) [(sqrt(5) - 1) x_2 + 2 x_3]$。验证 $u_1$ 的方差等于 $lambda_1$：
-#ceq($ "Var"(u_1) = 1/(10 - 2 sqrt(5)) [(sqrt(5) - 1)^2 "Var"(x_2) + 4 "Var"(x_3) + 2(sqrt(5) - 1) "Cov"(x_2, x_3)] = 1/(10 - 2 sqrt(5)) [(6 - 2 sqrt(5))(4) + 4(6) + 2(sqrt(5) - 1)(4)] = 40/(10 - 2 sqrt(5)) = 5 + sqrt(5) = lambda_1. $)
+#ceq($ "Var"(u_1) &= 1/(10 - 2 sqrt(5)) [(sqrt(5) - 1)^2 "Var"(x_2) + 4 "Var"(x_3) + 2(sqrt(5) - 1) "Cov"(x_2, x_3)] \
+    &= 1/(10 - 2 sqrt(5)) [(6 - 2 sqrt(5))(4) + 4(6) + 2(sqrt(5) - 1)(4)] \
+    &= 40/(10 - 2 sqrt(5)) \
+    &= 5 + sqrt(5) \
+    &= lambda_1. $)
 对应于 $lambda_2 = 4$ 的特征向量由 $(S - lambda_2 I) X = O$ 得到。第一个方程表明各变量任意；第二、第三个方程给出 $x_3 = 0$ 与 $x_2 = 0$。取 $x_1 = 1$，对应于 $lambda_2 = 4$ 的特征向量（记作 $Y_2$）为
 #ceq($ Y_2 = mat(1; 0; 0), quad "already normalized, so" quad A_2 = mat(1; 0; 0). $)
 因此第二主成分为 $u_2 = x_1$，其方差为 $"Var"(x_1) = 4$。对应于 $lambda_3 = 5 - sqrt(5)$ 的特征向量可由线性方程组 $(S - lambda_3 I) X = O$ 确定，其第一个方程给出 $x_1 = 0$，第三个方程给出 $2 x_2 + (1 + sqrt(5)) x_3 = 0$。取 $x_3 = 2$，$x_2 = -(1 + sqrt(5))$，容易验证这些值也满足第二个方程。于是特征向量（记作 $Y_3$）为
 #ceq($ Y_3 = mat(0; -(sqrt(5) + 1); 2), quad "its normalized form" A_3 = 1/sqrt(10 + 2 sqrt(5)) mat(0; -(sqrt(5) + 1); 2). $)
 为使矩阵 $[A_1, A_2, A_3]$ 唯一，可将 $A_3$ 乘以 $-1$，使第一个非零元素为正。因此第三主成分为 $u_3 = 1/sqrt(10 + 2 sqrt(5)) [(1 + sqrt(5)) x_2 - 2 x_3]$，如下计算所证实，其方差确等于 $lambda_3$：
-#ceq($ "Var"(u_3) = 1/(10 + 2 sqrt(5)) [(1 + sqrt(5))^2 "Var"(x_2) + 4 "Var"(x_3) - 4(1 + sqrt(5)) "Cov"(x_2, x_3)] = 1/(2(5 + sqrt(5))) [4(6 + 2 sqrt(5)) + 4(6) - 4(1 + sqrt(5))(2)] = 5 - sqrt(5) = lambda_3. $)
+#ceq($ "Var"(u_3) &= 1/(10 + 2 sqrt(5)) [(1 + sqrt(5))^2 "Var"(x_2) + 4 "Var"(x_3) - 4(1 + sqrt(5)) "Cov"(x_2, x_3)] \
+    &= 1/(2(5 + sqrt(5))) [4(6 + 2 sqrt(5)) + 4(6) - 4(1 + sqrt(5))(2)] \
+    &= 5 - sqrt(5) \
+    &= lambda_3. $)
 此外，
 #ceq($ lambda_1/(lambda_1 + lambda_2 + lambda_3) = (5 + sqrt(5))/13 approx 0.52, $)
 即总方差的约 52% 来自 $u_1$，或数据总变异的近 52% 由第一主成分解释。还注意到 $S [A_1, A_2, A_3] = [A_1, A_2, A_3] D$，$D = "diag"(5 + sqrt(5), 4, 5 - sqrt(5))$，或
@@ -65,7 +72,12 @@ $Sigma$ 的估计为 $hat(Sigma) = 1/n S = 1/5 S$。不过由于 $hat(Sigma)$ �
 验证 $"Var"(u_1) = lambda_1$，$"Var"(u_2) = lambda_2$。注意到由特征方程 (i)，
 #ceq($ norm(C)^2 = 1 + (1 - lambda_1)^2 = lambda_1^2 - 2 lambda_1 + 2 = (lambda_1^2 - 3 lambda_1 + 1) + lambda_1 + 1 = lambda_1 + 1. quad "(iii)" $)
 然而由特征（起始）方程 (i)，
-#ceq($ "Var"(C' X) = "Var"((1 - lambda_1) x_1 + x_2) = (1 - lambda_1)^2 "Var"(x_1) + "Var"(x_2) + 2(1 - lambda_1) "Cov"(x_1, x_2) = 2(1 - lambda_1)^2 + 1 - 2(1 - lambda_1) = 2 lambda_1^2 - 2 lambda_1 + 1 = 2(lambda_1^2 - 3 lambda_1 + 1) + 4 lambda_1 - 1 = 4 lambda_1 - 1. quad "(iv)" $)
+#ceq($ "Var"(C' X) &= "Var"((1 - lambda_1) x_1 + x_2) \
+    &= (1 - lambda_1)^2 "Var"(x_1) + "Var"(x_2) + 2(1 - lambda_1) "Cov"(x_1, x_2) \
+    &= 2(1 - lambda_1)^2 + 1 - 2(1 - lambda_1) \
+    &= 2 lambda_1^2 - 2 lambda_1 + 1 \
+    &= 2(lambda_1^2 - 3 lambda_1 + 1) + 4 lambda_1 - 1 \
+    &= 4 lambda_1 - 1. quad "(iv)" $)
 现在由 (iv) 有 $"Var"(C' X) = "Var"((1 - lambda_1) x_1 + x_2) = 4 lambda_1 - 1$，由 (iii) 有 $norm(C)^2 = lambda_1 + 1$。因此必须有 $"Var"(C' X) = norm(C)^2 lambda_1 = [1 + (1 - lambda_1)^2] lambda_1 = (lambda_1 + 1) lambda_1$（由 (iii)）。由于
 #ceq($ lambda_1 (lambda_1 + 1) = lambda_1^2 + lambda_1 = (lambda_1^2 - 3 lambda_1 + 1) + 4 lambda_1 - 1 = 4 lambda_1 - 1 $)
 与 (iv) 一致，故对 $u_1$ 验证了结果。此外，把 $lambda_1$ 替换为 $lambda_2$，有 $"Var"(u_2) = lambda_2$。]
@@ -116,8 +128,10 @@ $Sigma$ 的估计为 $hat(Sigma) = 1/n S = 1/5 S$。不过由于 $hat(Sigma)$ �
 #sol[有 $(p + 1)/2 = 3/2$，$m/2 - 3/2 = 1$。由于 $g_1 (D)$ 显然非负，只需证明总积分等于 1。当 $p = 2$、$n = 6$ 时，(9.6.3) 的常数部分为
 #ceq($ n^(m p/2)/(2^(m p/2) Gamma_p (m/2)) pi^(p^2/2)/(Gamma_p (p/2)) = 2^5/(Gamma_p (5/2)) pi^2/(Gamma_2 (1)) = 2^5/((sqrt(pi) Gamma (5/2) Gamma (2/2))/(pi^2)) pi^2/(sqrt(pi) Gamma (1) sqrt(pi)) = 2^5/(sqrt(pi) (3/2)(1/2) sqrt(pi)) pi^2/(pi) = 4 dot 3^4. quad "(i)" $)
 注：此处 $2^5$ 来自 $n^(m p/2)/2^(m p/2) = (6/2)^5 = 3^5$，经整理常数部分为 $4 dot 3^4$。关于积分部分，有
-#ceq($ integral_(k_1 = 0)^infinity integral_(k_2 = 0)^(k_1) k_1 k_2 (k_1 - k_2) e^(-3(k_1 + k_2)) d k_1 ∧ d k_2 = integral_0^infinity k_1^2 e^(-3 k_1) (integral_0^(k_1) k_2 e^(-3 k_2) d k_2) d k_1 - integral_0^infinity k_1 e^(-3 k_1) (integral_0^(k_1) k_2^2 e^(-3 k_2) d k_2) d k_1 $)
-#ceq($ = integral_0^infinity [k_1^2 e^(-3 k_1) (-k_1/3 e^(-3 k_1) + 1/3^2 (1 - e^(-3 k_1))) - k_1 e^(-3 k_1) (-k_1^2/3 e^(-3 k_1) - 2 k_1/3^2 e^(-3 k_1) + 2/3^3 (1 - e^(-3 k_1)))] d k_1 quad "(ii)" $)
+#ceq($ integral_(k_1 = 0)^infinity integral_(k_2 = 0)^(k_1) k_1 k_2 (k_1 - k_2) e^(-3(k_1 + k_2)) d k_1 ∧ d k_2 &= integral_0^infinity k_1^2 e^(-3 k_1) (integral_0^(k_1) k_2 e^(-3 k_2) d k_2) d k_1 \
+    &quad - integral_0^infinity k_1 e^(-3 k_1) (integral_0^(k_1) k_2^2 e^(-3 k_2) d k_2) d k_1 $)
+#ceq($ = integral_0^infinity [k_1^2 e^(-3 k_1) (-k_1/3 e^(-3 k_1) + 1/3^2 (1 - e^(-3 k_1))) \
+  quad - k_1 e^(-3 k_1) (-k_1^2/3 e^(-3 k_1) - 2 k_1/3^2 e^(-3 k_1) + 2/3^3 (1 - e^(-3 k_1)))] d k_1 quad "(ii)" $)
 #ceq($ = -1/3 [Gamma (4) 6^(-4)] + 1/9 [Gamma (3) 3^(-3)] - 1/3^2 [Gamma (3) 6^(-3)] + 1/3 [Gamma (4) 6^(-4)] + 2/3^2 [Gamma (3) 6^(-3)] - 2/3^3 [Gamma (2) 3^(-2)] + 2/3^2 [Gamma (2) 6^(-2)] $)
 #ceq($ = 1/3^2 [Gamma (3) 6^(-3)] + 2/3^3 [Gamma (2) 6^(-2)] + 1/3^2 [Gamma (3) 3^(-3)] - 2/3^3 [Gamma (2) 3^(-2)] = (4 + 2 + 2 - 2)/3^5 = 1/(4 dot 3^4). quad "(iii)" $)
 (i) 与 (iii) 之积等于 1，这证明了 $p = 2$、$n = 6$ 时 $g_1 (D)$ 确为密度函数。对 $k_2$ 积分后，(ii) 中出现的被积函数给出 $k_1$ 的边缘密度。记 $k_1$ 的边缘密度为 $g_(11) (k_1)$，经若干化简，有

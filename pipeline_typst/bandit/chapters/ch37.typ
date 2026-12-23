@@ -70,7 +70,8 @@
 
 #exmp("37.6")[动态定价。一名慈善工作者挨家挨户销售日历。日历的边际成本接近于零，但敲门人的工资代表每占用一户房子的固定成本 $c > 0$。问题是如何定价日历。每一轮对应一次售出日历的尝试，动作是卖家从 $d$ 个选择中给出的报价。如果报价足够低，潜在买家就会购买日历。下面给出的是候选报价与买家私人估值的可能取值均为 {1, 2, 3, 4}（美元）这一情形下的对应矩阵：
 
-#ceq($ L = mat((c - 1, c - 1, c - 1, c - 1), (c, c - 2, c - 2, c - 2), (c, c, c - 3, c - 3), (c, c, c, c - 4)), quad Phi = mat(("Y", "Y", "Y", "Y"), ("N", "Y", "Y", "Y"), ("N", "N", "Y", "Y"), ("N", "N", "N", "Y")) $)
+#ceq($ L = mat((c - 1, c - 1, c - 1, c - 1), (c, c - 2, c - 2, c - 2), (c, c, c - 3, c - 3), (c, c, c, c - 4)), $)
+#ceq($ Phi = mat(("Y", "Y", "Y", "Y"), ("N", "Y", "Y", "Y"), ("N", "N", "Y", "Y"), ("N", "N", "N", "Y")) $)
 
 注意，观察反馈就足以推断损失，因此这个问题可以用多臂算法来处理。但在这里，损失还具有额外结构，因为学习者知道，如果日历没有以 3 美元卖出，那么它也不会以 4 美元卖出。]
 
@@ -219,7 +220,7 @@ $a - b = S^(>) w$。
 
 我们注意到，若 $Δ$ 充分小，则 $u_a in C_a$ 且 $u_b in C_b$，因为 $a$ 与 $b$ 是 Pareto 最优的。
 
-\*\*第 2 步：计算相对熵\*\*
+*第 2 步：计算相对熵*
 
 给定动作 $c$ 与 $r in P_(d-1)$，设 $P_(c r)$ 为学习者在由 $r$ 确定的随机部分监控环境中执行动作 $c$ 时所观察到反馈的分布。即 $P_(c r)(σ) = (S^c r)_σ$。进一步，令 $P_r$ 为学习者策略与由 $r$ 确定的随机环境的交互所产生的历史 $H_n = (A_1, Φ_1, ..., A_n, Φ_n)$ 的分布。关于 $P_r$ 的期望记作 $E_r$。对引理 15.1 的修改表明
 
@@ -233,7 +234,7 @@ $a - b = S^(>) w$。
 
 #eqn("(37.9)", $D(P_(u_a), P_(u_b)) <= tilde(C)_u sum_(c in.not N_(a b)) E[T_c(n)]) Δ^2$)
 
-\*\*第 3 步：比较遗憾\*\*
+*第 3 步：比较遗憾*
 
 由式 (37.5) 与 Hölder 不等式，对 $c in.not N_(a b)$，有 $⟨c - a, u_a⟩ >= ε - ⟨c - a, Δ q⟩ >= ε - Δ‖q‖_1$，且 $⟨c - b, u_b⟩ >= ε - Δ‖q‖_1$，其中，为简化起见
 
@@ -247,7 +248,10 @@ $a - b = S^(>) w$。
 #ceq($ bar(T)(n) = sum_(c in N_("ab")) I(⟨tilde(c) - tilde(a), u_(a_i)⟩ >= Delta/2) T_c(n) $)
 
 由式 (37.10) 还可知，若 $c in N_(a b)$ 且 $⟨tilde(c) - tilde(a), u_(a_i)⟩ < Delta/2$，则 $⟨tilde(c) - tilde(b), u_(b_i)⟩ >= Delta/2$。因此，在 $u_b$ 下，随机伪遗憾 $sum_c T_c(n) ⟨tilde(c) - tilde(b), u_(b_i)⟩$ 至少为 $(n - overline(T)(n))Delta/2$。设 $Delta$ 充分小，使得 $Delta k norm(q, 1) <= epsilon/2$。由上述，
-#ceq($ R_n(pi, u_a) + R_n(pi, u_b) = EE_(u_a) [ sum_(c in [k]) T_c(n) ⟨tilde(c) - tilde(a), u_(a_i)⟩ ]) + EE_(u_b) [ sum_(c in [k]) T_c(n) ⟨tilde(c) - tilde(b), u_(b_i)⟩ ]  &= epsilon/2 EE_(u_a) [ tilde(T)(n) + n Delta/4 PP_(u_a)(bar(T)(n) >= n/2) + PP_(u_b)(bar(T)(n) < n/2) ]  &= epsilon/2 EE_(u_a) tilde(T)(n) + n Delta/8 exp(- D(PP_(u_a), PP_(u_b)))  &= epsilon/2 EE_(u_a) tilde(T)(n) + n Delta/8 exp(- tilde(C)_u Delta^2 EE_(u_a) tilde(T)(n)) $)
+#ceq($ R_n(pi, u_a) + R_n(pi, u_b) &= EE_(u_a) [ sum_(c in [k]) T_c(n) ⟨tilde(c) - tilde(a), u_(a_i)⟩ ] + EE_(u_b) [ sum_(c in [k]) T_c(n) ⟨tilde(c) - tilde(b), u_(b_i)⟩ ] \
+  &= epsilon/2 EE_(u_a) [ tilde(T)(n) + n Delta/4 PP_(u_a)(bar(T)(n) >= n/2) + PP_(u_b)(bar(T)(n) < n/2) ] \
+  &= epsilon/2 EE_(u_a) tilde(T)(n) + n Delta/8 exp(- D(PP_(u_a), PP_(u_b))) \
+  &= epsilon/2 EE_(u_a) tilde(T)(n) + n Delta/8 exp(- tilde(C)_u Delta^2 EE_(u_a) tilde(T)(n)) $)
 
 其中第二个不等式由 Bretagnolle–Huber 不等式（定理 14.2）得出，第三个不等式由式 (37.8) 与式 (37.9) 得出。通过选择
 #ceq($ Delta = min( min_(i : q_i != 0) u_i/(2 |q_i|), epsilon/(2 k norm(q, 1) n^(1/3)) ) $)
@@ -346,13 +350,17 @@ $R_n$ 为
 
 #ceq($ R_n &= E[sum_(t=1)^n (L_(A_t, i_t) − L_(a_i^*, i_t))]) \
 &= E[sum_(t=1)^n sum_(a=1)^k P_t^a (L_(a, i_t) − L_(a_i^*, i_t))] \
-&= E[sum_(t=1)^n sum_(a=1)^k Q_t^a (L_(a, i_t) − L_(a_i^*, i_t))] + E[sum_(t=1)^n sum_(a=1)^k (P_t^a − Q_t^a) L_(a, i_t)] \
-&= E[sum_(t=1)^n sum_(a=1)^k Q_t^a (hat(y)_t^a − hat(y)_t^(a^*))] + E[sum_(t=1)^n sum_(a=1)^k (P_t^a − Q_t^a) L_(a, i_t)] $)
+&= E[sum_(t=1)^n sum_(a=1)^k Q_t^a (L_(a, i_t) − L_(a_i^*, i_t))] \
+&quad + E[sum_(t=1)^n sum_(a=1)^k (P_t^a − Q_t^a) L_(a, i_t)] \
+&= E[sum_(t=1)^n sum_(a=1)^k Q_t^a (hat(y)_t^a − hat(y)_t^(a^*))] \
+&quad + E[sum_(t=1)^n sum_(a=1)^k (P_t^a − Q_t^a) L_(a, i_t)] $)
 
 第一个期望由 $Q_t$ 的定义及式 (37.11) 通过
 
-#ceq($ E[sum_(t=1)^n sum_(a=1)^k Q_t^a (hat(y)_t^a − hat(y)_t^(a^*))]) <= log(k)/η + 1/η E[sum_(t=1)^n Ψ_(Q_t) (η hat(y)_t)] \
-&= log(k)/η + 1/η E[sum_(t=1)^n sum_(a=1)^k P_t^a Ψ_(Q_t) (η f_t (a, Φ^(a i t))/(P_t^a))] $)
+#ceq($ E[sum_(t=1)^n sum_(a=1)^k Q_t^a (hat(y)_t^a − hat(y)_t^(a^*))] \
+&<= log(k)/η + frac(1, η) E[sum_(t=1)^n Ψ_(Q_t) (η hat(y)_t)] \
+&= log(k)/η \
+&quad + frac(1, η) E[sum_(t=1)^n sum_(a=1)^k P_t^a Ψ_(Q_t) (η f_t (a, Φ^(a i t))/(P_t^a))] $)
 
 结合这两处显示，利用 $P_t$、$f_t$ 和 $ε_t$ 的定义，并代入 $"opt"_(Q_t)(η) ≤ "opt"^(*)(η)$ 的定义，即可完成证明。
 
@@ -415,7 +423,8 @@ $R_n$ 为
 
 这正是我们在第 11 章中早已使用过的不等式。利用这一点，
 
-#ceq($1/eta^2 sum_(a=1)^k p_a Psi_q(eta f(a, Phi_(a i)) / p_a) <= sum_(a=1)^k sum_(b in Pi) q_b / p_a f(a, Phi_(a i))_b^2 <= k^4 v^2 / gamma = k^2 v / sqrt(eta),$)
+#ceq($ frac(1, eta^2) sum_(a=1)^k p_a Psi_q(eta f(a, Phi_(a i)) / p_a) &<= sum_(a=1)^k sum_(b in Pi) frac(q_b, p_a) f(a, Phi_(a i))_b^2 \
+  &<= k^4 v^2 / gamma = k^2 v / sqrt(eta), $)
 
 其中我们使用了 $||f(a, sigma)||_infinity <= k v$、$p >= gamma / k$ 以及 $q in "ri"(P_(k-1))$ 这些事实。对于
 
@@ -448,17 +457,16 @@ $ f(a, σ) = cases( (0, 1, 1/4), "若" a = 3 and σ = 1, (1, 0, 1/4), "若" a = 
 这处理了目标中的第一个项。不失一般性地假设 $p_1 = max(p_1, p_2, p_3)$，并令
 #ceq($ f(a, sigma) = cases((0, 1, 1/4) & "if" a = 3 and sigma = 1, (0, -1, -3/4) & "if" a = 3 and sigma = 2, 0 & "otherwise") $)
 再次使用泰勒近似，说明目标中的第二项现在表现得良好：
-#ceq($)
-frac(1, eta^2) sum_(a=1)^3 frac(p_a, 2 q_a) Psi_(q_i) ( frac(eta f(a, Phi_(a i)), p_a) )
-~~ approx ~ frac(1, 2) sum_(b=1)^2 frac(q_b, p_3) f(3, Phi_(3 i))^2 b
-~~ <= ~ frac(1, 2) ( frac(q_2, p_3) + frac(q_3, p_3) )
-~~ <= ~ frac(1, 2) ( 1/2 + 1 )
-$)
+#ceq($ frac(1, eta^2) sum_(a=1)^3 frac(p_a, 2 q_a) Psi_(q_i) ( frac(eta f(a, Phi_(a i)), p_a) ) \
+  &approx frac(1, 2) sum_(b=1)^2 frac(q_b, p_3) f(3, Phi_(3 i))^2 b \
+  &<= frac(1, 2) ( frac(q_2, p_3) + frac(q_3, p_3) ) \
+  &<= frac(1, 2) ( 1/2 + 1 ) $)
 事情现在看起来越来越有希望。通过将 $q$ 中的质量转移到揭示动作，并将损失估计量在被最频繁播放的动作上置为零，我们已控制住了稳定性项，同时降低了相对 $q$ 的 $p$ 的期望损失。
 
 #heading(level: 3)[对偶性与水转移算子]
 水转移算子——我们将很快介绍它——是刚才给出的具体论证的推广。第一步是将 Sion 最小极大定理（定理 28.12）应用于式 (37.12)，这表明
-#eqn("(37.16)", $ "opt"_q(eta) = op("max")_(lambda in P_(d-1)) inf_(p in P_(k-1), f in E) vec( frac((p - q)^T L_lambda, eta) + frac(1, 2 eta) sum_(i=1)^k sum_(a=1)^3 d lambda_i p_a Psi_(q_i)( frac(eta f(a, Phi_(a i)), p_a) ) ) $)
+#eqn("(37.16)", $ "opt"_q(eta) &= op("max")_(lambda in P_(d-1)) inf_(p in P_(k-1), f in E) \
+  &quad vec( frac((p - q)^T L_lambda, eta) + frac(1, 2 eta) sum_(i=1)^k sum_(a=1)^3 d lambda_i p_a Psi_(q_i)( frac(eta f(a, Phi_(a i)), p_a) ) ) $)
 通过交换 max 与 inf，我们摆脱了找到一个分布 $p$ 和估计函数 $f$ 使目标对所有对手选择都被控制的负担。现在，我们只需为每个关于结果 $lambda in P_(d-1)$ 的分布找到一个 $p$ 和 $f$。
 现在固定一个任意分布 $lambda in P_(d-1)$。设 $S$ 为一个任意的 Pareto 最优动作子集，它不含重复元素且满足 $union_(a in S) C_a = P_(d-1)$，并设 $T$ 为关于 $S$ 的一个内树子集 $T subset.eq E$。给定一条边 $e = (a, b) in E$，令 $alpha_e : N_e -> [0, 1]$ 为映射，使得 $ell_c = (1 - alpha_e(c)) ell_a + alpha_e(c) ell_b$ 对……
 
@@ -514,7 +522,11 @@ $r_a = sum_(b in "des" c_T (a)) q_b/|"anc"_T (b)|$
 
 固定 $i ∈ [k]$。稳定性项由 $p$ 和 $f$ 的性质如下界：
 
-#ceq($ frac(1, η^2) sum_(a=1)^k frac(η f(a, Φ_(a i)), p_a) sum_(b ∈ Π) p_a Ψ_q & ≤ sum_(a=1)^k sum_(b ∈ Π) frac(q_b, p_a) (sum_(e ∈ "path"_T(b)) f_e(a, Φ_(a i)))^2  & ≤ 2 v^2 sum_(a=1)^k sum_(b ∈ Π) frac(q_b, r_a) sum_(e ∈ "path"_T(b)) I\{a ∈ N_e\}  & ≤ 8 v^2 sum_(a=1)^k sum_(b ∈ Π) frac(q_b, r_a) I\{a ∈ ∪_(e ∈ "path"_T(b)) N_e\}  & ≤ 8 v^2 sum_(a=1)^k sum_(b ∈ Π) frac(q_b, r_b)  & ≤ 8 k v^2 $)
+#ceq($ frac(1, η^2) sum_(a=1)^k frac(η f(a, Φ_(a i)), p_a) sum_(b ∈ Π) p_a Ψ_q & ≤ sum_(a=1)^k sum_(b ∈ Π) frac(q_b, p_a) (sum_(e ∈ "path"_T(b)) f_e(a, Φ_(a i)))^2 \
+  & ≤ 2 v^2 sum_(a=1)^k sum_(b ∈ Π) frac(q_b, r_a) sum_(e ∈ "path"_T(b)) I\{a ∈ N_e\} \
+  & ≤ 8 v^2 sum_(a=1)^k sum_(b ∈ Π) frac(q_b, r_a) I\{a ∈ ∪_(e ∈ "path"_T(b)) N_e\} \
+  & ≤ 8 v^2 sum_(a=1)^k sum_(b ∈ Π) frac(q_b, r_b) \
+  & ≤ 8 k v^2 $)
 
 这里，在第一个不等式中我们使用了式 (37.15) 和式 (37.17)。第二个不等式由定义 $v = v_("loc")$ 以及 $f_e ∈ cal(E)_(e,"loc")$ 的选择所推出，并且因为在定理陈述中的 $η$ 条件保证 $p_a ≥ r_a / 2$。第三个不等式成立，因为任意动作 $a$ 至多属于 $e ∈ "path"_T(b)$ 中两个边的 $N_e$（因为 $V(T) ⊆ Π$ 且它没有重复元）。第四个不等式成立，因为 $r$ 关于 $T$ 递增；第五个不等式成立，因为 $r ≥ q / k$。最后，由引理 37.20 的第 (c) 部分
 

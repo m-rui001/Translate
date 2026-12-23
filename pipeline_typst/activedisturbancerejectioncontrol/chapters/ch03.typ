@@ -80,9 +80,13 @@
 由式（3.8）中的 $bold(c)^T$ 可知第一个状态变量是 $x_1(t) = y(t)$。再看 $bold(A)$ 可见对 $i = 1, dots, N-1$ 有 $dot(x)_i(t) = x_(i+1)(t)$，即 $x_(i+1)(t)$ 是 $y(t)$ 的第 $i$ 阶导数。倒数第二个状态方程是 $dot(x)_N(t) = x_(N+1)(t) + b_0 dot u(t)$，对应 $y^((N))(t) = f(t) + b_0 dot u(t)$。这意味着 $f(t)$ 是状态变量向量的最后一个元素，$x_(N+1)(t) = f(t)$，因而最后一行正确地给出 $dot(x)_(N+1)(t) = dot(f)(t)$。
 
 在式（3.9）中建立龙伯格观测器以获取状态估计 $hat(bold(x))^T(t) = mat(hat(x)_1(t), dots, hat(x)_(N+1)(t))$ 时，只有 $u(t)$ 与 $y(t)$ 的测量值可用。省略“虚拟输入” $f(t)$ 意味着 $hat(x)_(N+1)(t)$ 被当作对象模型输入端的常值总扰动处理。这样，$hat(x)_(N+1)(t)$ 便充当 ADRC 的积分器状态，用以对常值参考与常值扰动实现零稳态误差。当然，正如经典 PI 或 PID 控制器，只要观测器与控制器足够快，ADRC 也能处理时变参考信号与扰动。ADRC 的观测器闭环方程为
-#eqn("3.9", $ underbrace(mat(dot(hat(x))_1(t); dots.v; dot(hat(x))_(N+1)(t)), dot(hat(bold(x)))(t)) = underbrace(mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)), bold(A)) dot underbrace(mat(hat(x)_1(t); dots.v; hat(x)_(N+1)(t)), hat(bold(x))(t)) + underbrace(mat(0_((N-1) times 1); b_0; 0), bold(b)) dot u(t) + underbrace(mat(l_1; dots.v; l_(N+1)), bold(l)) dot (y(t) - hat(y)(t)), quad hat(y)(t) = mat(1, 0_(1 times N)) dot mat(hat(x)_1(t); dots.v; hat(x)_(N+1)(t)). $)
+#eqn("3.9", $ dot(hat(bold(x)))(t) &= underbrace(mat(dot(hat(x))_1(t); dots.v; dot(hat(x))_(N+1)(t)), dot(hat(bold(x)))(t)) \
+  & = underbrace(mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)), bold(A)) dot underbrace(mat(hat(x)_1(t); dots.v; hat(x)_(N+1)(t)), hat(bold(x))(t)) \
+  & quad + underbrace(mat(0_((N-1) times 1); b_0; 0), bold(b)) dot u(t) + underbrace(mat(l_1; dots.v; l_(N+1)), bold(l)) dot (y(t) - hat(y)(t)), \
+  hat(y)(t) &= mat(1, 0_(1 times N)) dot mat(hat(x)_1(t); dots.v; hat(x)_(N+1)(t)). $)
 考察估计误差 $bold(e)_x = bold(x) - hat(bold(x))$ 的动态及其导数（同样忽略不可用的“虚拟输入”），得到如下方程：
-#eqn("3.10", $ dot(bold(e))_x = dif/(dif t)(bold(x)(t) - hat(bold(x))(t)) = dot(bold(x))(t) - dot(hat(bold(x)))(t) = (bold(A) - bold(l) bold(c)^T) dot (bold(x)(t) - hat(bold(x))(t)). $)
+#eqn("3.10", $ dot(bold(e))_x &= dif/(dif t)(bold(x)(t) - hat(bold(x))(t)) = dot(bold(x))(t) - dot(hat(bold(x)))(t) \
+  & = (bold(A) - bold(l) bold(c)^T) dot (bold(x)(t) - hat(bold(x))(t)). $)
 这意味着龙伯格观测器增益 $bold(l)^T = mat(l_1, dots, l_(N+1))$ 作为 ADRC 设计过程的一部分，必须选得使估计误差稳定地收敛到零——并且足够快，以便为式（3.3）中的有效扰动抑制提供总扰动估计，同时提供计算状态反馈控制信号 $u_0(t)$ 所需的 $y(t)$ 及其导数估计。我们将在 3.2.2 节通过配置 $bold(A) - bold(l) bold(c)^T$ 的特征值来处理观测器整定。
 
 若总结观测器所估计的信号，

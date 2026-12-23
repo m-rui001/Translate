@@ -11,7 +11,7 @@
 
 体操机器人是竖直平面内的平面双连杆机械臂（需要克服重力），其肘部装有执行器，但肩部没有执行器。该模型最早在 \[16\] 中得到了详细描述。其配套系统在肩部装有执行器、肘部没有执行器，称为双倒立摆（Pendubot）\[17\]。体操机器人之所以得名，是因为它类似于双杠上的体操运动员，后者主要通过腰部发力（而不是手腕发力）来控制自身运动。针对体操机器人研究最多的控制任务是摆动起立任务：系统必须利用肘部（或腰部）力矩使系统运动到竖直构型，然后保持平衡。
 
-#ufig-box([#image("figures/acrobot.svg", width: 40%)], caption: none)
+#ufig-box([#image("figures/acrobot.svg", width: 40%)], caption: [体操机器人（Acrobot）模型。])
 
 体操机器人代表了欠驱动机器人所面临的主要挑战。为了使整个系统摆动起立并保持平衡，控制器必须分析并利用受驱动自由度与未驱动自由度之间依赖于状态的耦合关系。它也是一个重要系统，因为正如我们将看到的，它与最简单的行走机器人模型之一非常相似。
 
@@ -61,7 +61,7 @@
 
 我们将在这里研究的另一个模型系统是小车-摆系统，其任务是仅通过对小车施加水平力，使一个单摆围绕其不稳定平衡点保持平衡。小车-摆的平衡控制被用于许多控制学入门课程，包括麻省理工学院的 6.003 课程，因为利用简单的线性控制技术（例如极点配置）即可实现。在本章中，我们将考虑完整的起摆与平衡控制问题，这需要采用完整的非线性控制处理方法。
 
-#ufig-box([#image("figures/cartpole.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/cartpole.svg", width: 50%)], caption: [小车-摆（Cart-Pole）系统。])
 
 图中给出了我们对系统的参数化方式。$x$ 是小车的水平位置，$theta$ 是摆逆时针方向的角度（零角度对应竖直向下悬挂）。我们将使用 $upright(bold(q)) = \[ x \, theta \]^T$ 和 $upright(bold(x)) = \[ upright(bold(q)) \, dot(upright(bold(q))) \]^T$。任务是在 $upright(bold(x)) = \[ 0 \, pi \, 0 \, 0 \]^T .$ 处稳定这个不稳定不动点。
 
@@ -126,7 +126,7 @@ bold(tau)_g \( upright(bold(q)) \) = mat(delim: "[", 0; - m_p g l sin theta) \, 
 
 #ueqno($ I dot.double(theta) = r \( u_1 - u_2 \) $, "(3.22)")
 
-#ufig-box([#image("figures/quadrotor2d.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/quadrotor2d.svg", width: 50%)], caption: [平面四旋翼系统（代码中称 Quadrotor2D）。模型参数包括质量 $m$、转动惯量 $I$，以及质心到螺旋桨基座的距离 $r$。])
 
 === 3.3.2 完整的三维四旋翼飞行器
 
@@ -423,7 +423,7 @@ dot.double(x) = & - 1 / c dot.double(theta)^d - tan theta . $)
 
 ==== 3.5.2.3 任务空间部分反馈线性化
 
-一般而言，我们可以定义一些希望控制的主动关节与被动关节的组合。这种组合有时称为“任务空间”。（待补：在此处引用一些任务空间参考文献？）考虑如下形式的输出函数：
+一般而言，我们可以定义一些希望控制的主动关节与被动关节的组合。这种组合有时称为“任务空间”。考虑如下形式的输出函数：
 
 #ueq($ upright(bold(y)) = upright(bold(h)) \( upright(bold(q)) \) \, $)
 
@@ -559,7 +559,7 @@ dot(y) = l dot(theta) sin theta $)
 
 \[32\] 针对一组标称参数证明了该控制器的收敛性。\[25\] 则直接从李雅普诺夫论证出发，给出了一种略有不同的控制器。
 
-#ufig-box([#image("figures/cartpole_swingup_phase.svg", width: 70%)], caption: none)
+#ufig-box([#image("figures/cartpole_swingup_phase.svg", width: 70%)], caption: [小车-摆起摆：采用能量整形控制时摆子系统的相轨迹示例。控制器先将系统驱动到同宿轨道，再在接近顶部时切换到 LQR 平衡控制器。])
 
 === 3.6.3 体操机器人（Acrobot）
 

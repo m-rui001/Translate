@@ -62,7 +62,7 @@
       Notes, Problems, and Solutions in Microeconomics*\
       Open Book Publishers in collaboration with the Santa Fe Institute\
       2025\
-      DOI: \#link("https://doi.org/10.11647/OBP.0466")[https://doi.org/10.11647/OBP.0466] \
+      DOI: #link("https://doi.org/10.11647/OBP.0466")[https://doi.org/10.11647/OBP.0466] \
       原文采用知识共享署名—非商业性使用 4.0 国际许可协议（CC BY-NC 4.0）。\
       中译本由坟头草翻译，仅供学习交流；原文版权归作者所有。
     ]
@@ -87,7 +87,7 @@
 
   Weikai Chen 感谢中国人民大学经济学院的支持，也感谢人大同事和师长的建议与鼓励，这些对他的学术工作至关重要。他还感谢在思想旅程的不同阶段给予指引的老师们，包括 Zhang Junshan、Liu Fengyi、Chen Shu-Heng、Juang Wei-Torng、David Kotz、Peter Skott、Deepankar Basu、Naoki Yoshihara、Itai Sher 等。特别感谢 Qi Hao、Huang Biao、Liang Junshang 和 Zhao Junfu 一直以来的支持。最后，他深深感谢 Sam Bowles——不仅因为本书的合作，更因为从 Sam 的教学、宽厚以及对世界作为学者和教师的投入方式中获得的启发。
 
-  欢迎读者协助完善本书。任何错误或不一致之处，可通过勘误与反馈表（\#link("https://tinyurl.com/3p27ye53")[https://tinyurl.com/3p27ye53]）报告，该表将用于指导临时更新与未来版本。
+  欢迎读者协助完善本书。任何错误或不一致之处，可通过勘误与反馈表（#link("https://tinyurl.com/3p27ye53")[https://tinyurl.com/3p27ye53]）报告，该表将用于指导临时更新与未来版本。
 
   #v(0.8em)
   #align(right)[

@@ -102,8 +102,8 @@
   for sx in (-1.3, 1.3) {
     rect((sx - 0.045, 2.6), (sx + 0.045, 4.22), fill: gray, stroke: 0.6pt + black)
   }
-  content((0.34, 4.39), anchor: "center", text(size: 6.2pt)[S#sub[1]])
-  content((0.72, 4.39), anchor: "center", text(size: 6.2pt)[S#sub[2]])
+  content((0.34, 4.39), anchor: "center", text(size: 6.2pt)[#chem("S1")])
+  content((0.72, 4.39), anchor: "center", text(size: 6.2pt)[#chem("S2")])
   content((1.3, 4.39), anchor: "center", text(size: 7pt)[P])
   // F（引线/电源接头）
   line((0.18, 2.5), (0.42, 2.38), (0.55, 2.5), stroke: 1.1pt + black)
@@ -112,8 +112,8 @@
   rect((-0.2, -0.95), (0.2, 0.72), fill: luma(238), stroke: 0.6pt + luma(110))
   line((0, 2.32), (0, -1.9), stroke: 1.5pt + luma(90))
   content((0.25, 2.18), anchor: "west", text(size: 8.5pt, style: "italic")[A])
-  content((0.45, -0.62), anchor: "west", text(size: 8pt, style: "italic")[M#sub[1]])
-  content((0.45, 0.22), anchor: "west", text(size: 8pt, style: "italic")[M#sub[2]])
+  content((0.45, -0.62), anchor: "west", text(size: 8pt, style: "italic")[#chem("M1")])
+  content((0.45, 0.22), anchor: "west", text(size: 8pt, style: "italic")[#chem("M2")])
   content((-0.42, -0.42), anchor: "east", text(size: 8pt, style: "italic")[r])
   content((-0.42, -0.95), anchor: "east", text(size: 8pt, style: "italic")[d])
   // 密封 St
@@ -140,11 +140,11 @@
   }
   for sx in (-2.25, 2.25) {
     rect((sx - 0.035, yb - 0.42), (sx + 0.035, yb + 0.42), fill: gray, stroke: 0.7pt + black)
-    content((sx, yb - 0.68), anchor: "center", text(size: 8pt)[S#sub[2]])
+    content((sx, yb - 0.68), anchor: "center", text(size: 8pt)[#chem("S2")])
   }
   for sx in (-0.78, 0.78) {
     rect((sx - 0.035, yb - 0.42), (sx + 0.035, yb + 0.42), fill: gray, stroke: 0.7pt + black)
-    content((sx, yb - 0.68), anchor: "center", text(size: 8pt)[S#sub[1]])
+    content((sx, yb - 0.68), anchor: "center", text(size: 8pt)[#chem("S1")])
   }
   line((0, yb - 0.32), (0, yb + 0.32), stroke: 1.8pt + black)
   content((0, yb - 0.68), anchor: "center", text(size: 8.5pt, style: "italic")[L])
@@ -268,7 +268,7 @@
     content((xcm(0) - 0.14, ycm(0.00055)), anchor: "east", text(size: 6.5pt, style: "italic")[Y′])
     content((xcm(0.062), ycm(0) - 0.4), anchor: "center", text(size: 6.8pt, style: "italic")[X′])
     // 狭缝 S1、S2 与探测板 P
-    for (sx, name) in ((0.008, [S#sub[1]]), (0.031, [S#sub[2]])) {
+    for (sx, name) in ((0.008, [#chem("S1")]), (0.031, [#chem("S2")])) {
       line((xcm(sx), ycm(-0.00018)), (xcm(sx), ycm(0.00024)), stroke: 1.0pt + red, mark: (start: "stealth", end: "stealth", fill: red, scale: 0.55))
       content((xcm(sx), ycm(0.00024) + 0.2), anchor: "center", text(size: 7pt)[#name])
     }
@@ -365,7 +365,7 @@
 
 爱因斯坦的担忧被证明是正确的。1920 年 10 月 20 日，斯特恩向《物理学杂志》（Z. Physik）提交了一份补遗，根据爱因斯坦的论点对其数据作了重新分析 [13]：
 
-#notebox[在最近发表的通讯 [6] 中，我报告了测量从熔融银表面蒸发到真空中的银原子速度的实验，结果为 600 m/s。这个值在误差范围内与根据气体动理论在熔点温度下计算出的平均值一致。这一结果似乎证实了如下假设：从表面逸出的银原子具有与熔融银原子相同的速度。但现在已有若干人对这一假设提出批评，其中爱因斯坦先生的反对是有道理的。问题如下：1. 我们有一个装有给定温度下处于平衡态气体的容器。现在考虑通过小孔逸入真空的原子。与黑体辐射的类似情形不同，这些原子并不具有容器内平衡态的麦克斯韦速度分布。快原子逸出的概率更大。根据已知的气体理论考虑，单位时间内通过小孔逸出的速度为 $c$ 的分子数 $"d"n'_c$ 等于单位体积内原子数 $"d"n_c$ 乘以长度为 $c$ 的圆柱体积。因此 $"d"n'_c$ 并不正比于 $"d"n_c$，而是正比于 $c "d"n_c$。]
+#notebox[在最近发表的通讯 [6] 中，我报告了测量从熔融银表面蒸发到真空中的银原子速度的实验，结果为 600 m/s。这个值在误差范围内与根据气体动理论在熔点温度下计算出的平均值一致。这一结果似乎证实了如下假设：从表面逸出的银原子具有与熔融银原子相同的速度。但现在已有若干人对这一假设提出批评，其中爱因斯坦先生的反对是有道理的。问题如下：1. 我们有一个装有给定温度下处于平衡态气体的容器。现在考虑通过小孔逸入真空的原子。与黑体辐射的类似情形不同，这些原子并不具有容器内平衡态的麦克斯韦速度分布。快原子逸出的概率更大。根据已知的气体理论考虑，单位时间内通过小孔逸出的速度为 $c$ 的分子数 $dif n'_c$ 等于单位体积内原子数 $dif n_c$ 乘以长度为 $c$ 的圆柱体积。因此 $dif n'_c$ 并不正比于 $dif n_c$，而是正比于 $c dif n_c$。]
 
 通过这个实验，奥托·斯特恩首次证实了关于温度 $T$ 下气体速度分布的麦克斯韦-玻尔兹曼理论与实验结果高度一致。通过测量蒸发气体的温度 $T$，斯特恩借助麦克斯韦理论就能推知运动原子或分子的速度，进而推知其动量。这个实验是斯特恩分子束方法（MBM）的基础，使其能够进行高分辨率的动量测量。在接下来的几十年里，直至今日，基于这一方法完成了众多量子力学的里程碑式实验。
 
@@ -411,7 +411,7 @@
 
 为了了解这条抛物线的参数，学生们编写了一份 EXCEL 工作表，把匀速直线运动原子的坐标变换到旋转的光阑系统中，从而深入研究了斯特恩实验的精妙之处。在图 12 的上半部分，可以看到位于旋转坐标系 $X′ \/ Y′$ 原点处的铂丝 L，以及狭缝光阑 $S_1$、$S_2$ 和收集板 P。
 
-#figcetz("12", [旋转情况下银原子的轨迹（$f = 25 "Hz"$）。上图：原子从穿过光阑 $S_1$ 和 $S_2$ 的直线上的 L 出发。由于轨迹呈抛物线形，没有银原子能到达收集板 P。下图：银原子必须从旋转中心沿 $Y′$ 方向偏移 $"d"y′$ 的点 L 出发，才能穿过两个光阑到达收集板 P], fig12)
+#figcetz("12", [旋转情况下银原子的轨迹（$f = 25 "Hz"$）。上图：原子从穿过光阑 $S_1$ 和 $S_2$ 的直线上的 L 出发。由于轨迹呈抛物线形，没有银原子能到达收集板 P。下图：银原子必须从旋转中心沿 $Y′$ 方向偏移 $dif y′$ 的点 L 出发，才能穿过两个光阑到达收集板 P], fig12)
 
 从 L 出发、速度为 500 m/s 的银原子必须以相对于 $X′$ 轴 $α = -0.55°$ 的角度发射，才能穿过狭缝光阑 $S_2$。显然，在这种情况下束的轨迹不经过 $S_1$，结果是银原子不会打在探测板 P 上。要使轨迹同时穿过 $S_1$ 和 $S_2$，发射点的位置必须沿 $Y′$ 方向移动（图 12 下半部分）。
 

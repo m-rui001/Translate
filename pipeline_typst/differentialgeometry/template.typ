@@ -66,8 +66,11 @@
 // 正文页眉（由 main.typ 在目录之后启用）
 #let body-header = context {
   let p = counter(page).get().first()
-  let hs = query(heading.where(level: 1).before(here()))
-  let name = if hs.len() > 0 { hs.last().body } else { [微分几何] }
+  let hs = query(heading.where(level: 1))
+  let name = [微分几何]
+  for h in hs {
+    if h.location().page() <= here().page() { name = h.body }
+  }
   // 取标题纯文本，避免页眉过长
   let t = if name.func() == text { name.text } else { name }
   set text(font: ("Times New Roman", "Noto Serif SC"), size: 7.8pt, fill: ink-soft)

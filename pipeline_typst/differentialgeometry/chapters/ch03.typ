@@ -90,9 +90,13 @@ $ cal(A)_bold(v)(gamma) := cal(A)(gamma + bold(v)). $
 
 #proofbox[
   因为 $gamma$ 是闭曲线，我们有
-  $ cal(A)_bold(v)(gamma) - cal(A)(gamma) = 1/2 integral_a^b "det"(gamma + bold(v), gamma') - 1/2 integral_a^b "det"(gamma, gamma') = 1/2 integral_a^b "det"(bold(v), gamma') = 1/2 integral_a^b "det"(bold(v), gamma)' = 1/2 "det"(bold(v), gamma)|_a^b = 0. $
+  $ cal(A)_bold(v)(gamma) - cal(A)(gamma) &= 1/2 integral_a^b "det"(gamma + bold(v), gamma') - 1/2 integral_a^b "det"(gamma, gamma') \
+    &= 1/2 integral_a^b "det"(bold(v), gamma') = 1/2 integral_a^b "det"(bold(v), gamma)' \
+    &= 1/2 "det"(bold(v), gamma)|_a^b = 0. $
   由相同的论证可得
-  $ (cal(A)_bold(v)(gamma_2) - cal(A)_bold(v)(gamma_1)) - (cal(A)(gamma_2) - cal(A)(gamma_1)) = 1/2 integral_a^b "det"(bold(v), gamma_2)' - 1/2 integral_a^b "det"(bold(v), gamma_1)' = "det"(bold(v), gamma_2 - gamma_1)|_a^b = 0. $
+  $ &(cal(A)_bold(v)(gamma_2) - cal(A)_bold(v)(gamma_1)) - (cal(A)(gamma_2) - cal(A)(gamma_1)) \
+    &= 1/2 integral_a^b "det"(bold(v), gamma_2)' - 1/2 integral_a^b "det"(bold(v), gamma_1)' \
+    &= "det"(bold(v), gamma_2 - gamma_1)|_a^b = 0. $
   #h(1fr) □
 ]
 
@@ -105,7 +109,10 @@ $ cal(A)_bold(v)(gamma) := cal(A)(gamma + bold(v)). $
 
 #proofbox[
   因为 $Y$ 在端点处为零，我们有
-  $ (d)/(d t)|_(t=0) cal(A)(gamma_t) = 1/2 integral_a^b "det"(Y, gamma') + 1/2 integral_a^b "det"(gamma, dot((gamma')')) = 1/2 integral_a^b "det"(Y, gamma') + 1/2 integral_a^b "det"(gamma, Y') = 1/2 integral_a^b "det"(Y, gamma') - 1/2 integral_a^b "det"(gamma', Y) = integral_a^b "det"(Y, gamma') = -integral_a^b chevron.l Y, J gamma' chevron.r. $
+  $ (d)/(d t)|_(t=0) cal(A)(gamma_t) &= 1/2 integral_a^b "det"(Y, gamma') + 1/2 integral_a^b "det"(gamma, dot((gamma')')) \
+    &= 1/2 integral_a^b "det"(Y, gamma') + 1/2 integral_a^b "det"(gamma, Y') \
+    &= 1/2 integral_a^b "det"(Y, gamma') - 1/2 integral_a^b "det"(gamma', Y) \
+    &= integral_a^b "det"(Y, gamma') = -integral_a^b chevron.l Y, J gamma' chevron.r. $
   #h(1fr) □
 ]
 

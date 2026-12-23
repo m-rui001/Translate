@@ -317,8 +317,8 @@ $)
 运动方程这样写
 
 #eqn("9.23", $
-frac(d^2 u, d t^2) + omega^2 u = sum_(p = 0)^oo a_p cos ( p omega' t + phi_p ) thin sin Omega t =\
-sum_(p = 0)^oo a_p / 2 #scale(x: 180%, y: 180%)[[] sin [ ( Omega - p omega' ) t + phi_p ] + sin [ ( Omega + p omega' ) t + phi_p ] #scale(x: 180%, y: 180%)[]]
+frac(d^2 u, d t^2) + omega^2 u = sum_(p = 0)^oo a_p cos ( p omega' t + phi_p ) thin sin Omega t = \
+sum_(p = 0)^oo a_p / 2 [ sin ( ( Omega - p omega' ) t + phi_p ) + sin ( ( Omega + p omega' ) t + phi_p ) ]
 $)
 
 发电机频率$Omega = omega plus.minus p omega'$ 可能会发生共振，其强度取决于励磁谐波的幅度$a_p$。晶格中某个点的发生器会激发具有相等幅度的所有谐波$a_p$。在扩展激励源的情况下，低谐波才重要。

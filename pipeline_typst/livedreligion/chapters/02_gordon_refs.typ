@@ -13,13 +13,13 @@ Fayant, Marie-Christine 2014. Les Hymnes orphiques \[Budé\]. Paris.
 
 Furley, William D.; Bremer, Jan Maarten (eds., comm.) 2001. Greek Hymns. 2 vols. STAC. Tübingen. 9–10.
 
-Heitsch, Ernst (ed.) 1963. Die griechischen Dichterfragmente der römischen Kaiserzeit\#super\[2\], vol. 1. Göttingen.
+Heitsch, Ernst (ed.) 1963. Die griechischen Dichterfragmente der römischen Kaiserzeit#super[2], vol. 1. Göttingen.
 
 Kenyon, F.G. 1893. Greek Papyri in the British Museum. Catalogue with Texts, 1. London.
 
 Lacarrière, Jacques (tr.) 1995. Orphée: Hymnes & Discours sacrés. Paris.
 
-Plassmann, Joseph O. 1992. Orpheus: Altgriechische Mysterien\#super\[2\], with an Afterword by Fritz Graf. Munich. First publ. 1928, repr. of ed. 1. 1982.
+Plassmann, Joseph O. 1992. Orpheus: Altgriechische Mysterien#super[2], with an Afterword by Fritz Graf. Munich. First publ. 1928, repr. of ed. 1. 1982.
 
 #subsec([研究文献])
 
@@ -31,7 +31,7 @@ Ricciardelli, Gabriella (ed., tr., comm.). 2000a. Inni orfici. Rome. (repr. Mila
 
 Russell, Donald A. et al. (eds.) 2016. In Praise of Asclepius: Aelius Aristides, Selected Prose Hymns. SAPERE 29. Tübingen.
 
-Quandt, Wilhelm. 1955. Orphei hymni.\#super\[2\] Berlin. Ed. 1, 1941; ed. 2 reprinted unchanged 1962, 1973 and 2005.
+Quandt, Wilhelm. 1955. Orphei hymni.#super[2] Berlin. Ed. 1, 1941; ed. 2 reprinted unchanged 1962, 1973 and 2005.
 
 Totti, Maria (ed.) 1985. Ausgewählte Texte der Isis- und Sarapis-Religion. Subsidia Epigraphica 12. Hildesheim.
 
@@ -45,7 +45,7 @@ Bernabé Pajares, Alberto; Casadesús Bordoy, Francesco (eds) 2008. Orfeo y la t
 
 Brashear, William M. 1995. ‘The Greek Magical Papyri: An Introduction and Survey; Annotated Bibliography (1928–1994)ʼ, ANRW II.18.5. 3380–3684.
 
-Bremer, Jan Maarten 1998. ‘The Greek Cultic Poetry: Some Ideas Behind a Forthcoming Edition’, Mnemosyne\#super\[4\] 51.5. 513–524.
+Bremer, Jan Maarten 1998. ‘The Greek Cultic Poetry: Some Ideas Behind a Forthcoming Edition’, Mnemosyne#super[4] 51.5. 513–524.
 
 Bricault, Laurent 1996. Myrionymi: Les épiclèses grecques et latines d’Isis, de Sarapis et d’Anubis. Stuttgart.
 
@@ -123,7 +123,7 @@ Morand, Anne-France 2015. ‘The Narrative Techniques of the Orphic Hymns.’ In
 
 Murphy, Tim 2010. The Politics of Spirit: Phenomenology, Genealogy, Religion. Albany, NY.
 
-Parker, Robert C.T. 2012. s.v. ‘Hymns (Greek).’ In Oxford Classical Dictionary\#super\[4\], ed. Simon Hornblower, Antony Spawforth. Oxford. 715–716.
+Parker, Robert C.T. 2012. s.v. ‘Hymns (Greek).’ In Oxford Classical Dictionary#super[4], ed. Simon Hornblower, Antony Spawforth. Oxford. 715–716.
 
 Parker, Robert C.T. 2016. ‘Religion in the Prose Hymns.’ In Russell et al. 2016. 67–88.
 

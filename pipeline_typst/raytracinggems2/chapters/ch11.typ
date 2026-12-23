@@ -34,7 +34,7 @@
 #note([不透明对象时程序检查几何与材质属性并尝试取 G-buffer 辐射度;图中"过曝"线条不是瑕疵,而是玻璃切片内底面。])
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 11-1　Listing 11-1. 递归路径追踪式半透明路径的伪代码。]
+清单 11-1　递归路径追踪式半透明路径的伪代码。]
 ```
     void TraceTranslucency(RayDesc ray, inout float3 throughput , inout float3
        radiance, int depth)
@@ -68,7 +68,7 @@
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 11-2　Listing 11-2. 必要的管线设置。]
+清单 11-2　必要的管线设置。]
 ```
   // Setup on the CPU side
 
@@ -92,7 +92,7 @@
 
   TraceRay(sceneAcc, flags, rayMasks, /*other arguments*/);
 ```
-渲染器需要能调用只追踪渲染管线中部分几何体的 TraceRay()，才能实现 11.3 节的通道。这需要两步：首先渲染器要能对材质分类，并判断对象实例具有何种材质；其次着色器要能访问该信息并过滤掉不需要的几何体。见清单 11-2。#h(0pt, weak: true);D3D12\_RAYTRACING\_INSTANCE\_DESC#h(0pt, weak: true); 中的 InstanceMask 字段可用于第一项任务：它是构建加速结构几何体实例时声明的 8 位掩码，用户可用这些位对几何体分类。TraceRay() 的参数之一是 #h(0pt, weak: true);InstanceInclusionMask#h(0pt, weak: true);，驱动会检查 !((#h(0pt, weak: true);InstanceInclusionMask#h(0pt, weak: true); & InstanceMask) & 0xff) 以跳过某些实例。渲染器可利用此特性决定接受哪些类别，其余在遍历时忽略。这是过滤几何体最快的方式，并提供逐光线级别的细粒度控制。唯一缺点是只有 8 位可用，在生产渲染器中可能很快耗尽。渲染器还可把逐几何体数据绑定为每个命中着色器的局部根签名的一部分。另一种存储类别信息的方式是把它作为几何体数据的一部分：运行时用户可把类别作为载荷传入，或将其配置为绑定到通道的全局常量数据。通过在 any-hit 着色器中有条件地调用 IgnoreHit()，渲染器可过滤几何体，但会有 any-hit 调用的开销。这种方式系统灵活性最大，代价是开销增加。虽然可通过强制执行 #h(0pt, weak: true);RAY\_FLAG\_FORCE\_OPAQUE#h(0pt, weak: true); 光线标志减少部分开销，但若实例调用许多不同的 closest-hit 着色器，频繁的指令缓存未命中仍会造成较大性能损失；此外还放弃了通过 any-hit 着色器处理额外逻辑的机会。
+渲染器需要能调用只追踪渲染管线中部分几何体的 TraceRay()，才能实现 11.3 节的通道。这需要两步：首先渲染器要能对材质分类，并判断对象实例具有何种材质；其次着色器要能访问该信息并过滤掉不需要的几何体。见清单 11-2。`D3D12_RAYTRACING_INSTANCE_DESC` 中的 InstanceMask 字段可用于第一项任务：它是构建加速结构几何体实例时声明的 8 位掩码，用户可用这些位对几何体分类。TraceRay() 的参数之一是 InstanceInclusionMask，驱动会检查 !((InstanceInclusionMask & InstanceMask) & 0xff) 以跳过某些实例。渲染器可利用此特性决定接受哪些类别，其余在遍历时忽略。这是过滤几何体最快的方式，并提供逐光线级别的细粒度控制。唯一缺点是只有 8 位可用，在生产渲染器中可能很快耗尽。渲染器还可把逐几何体数据绑定为每个命中着色器的局部根签名的一部分。另一种存储类别信息的方式是把它作为几何体数据的一部分：运行时用户可把类别作为载荷传入，或将其配置为绑定到通道的全局常量数据。通过在 any-hit 着色器中有条件地调用 IgnoreHit()，渲染器可过滤几何体，但会有 any-hit 调用的开销。这种方式系统灵活性最大，代价是开销增加。虽然可通过强制执行 `RAY_FLAG_FORCE_OPAQUE` 光线标志减少部分开销，但若实例调用许多不同的 closest-hit 着色器，频繁的指令缓存未命中仍会造成较大性能损失；此外还放弃了通过 any-hit 着色器处理额外逻辑的机会。
 
 #heading(level: 2)[11.5　半透明材料的可见性]
 我们将介绍允许物体部分遮挡光线的透明阴影（如图 11-6），区别于物体要么完全遮光、要么完全透光的传统阴影。因此可见性项不再是二值 0 或 1，而是 0 到 1 之间的连续……
@@ -105,7 +105,7 @@
 #fig([图 11-7], [透明阴影的颜色取决于光源还剩多少能量，结果与顺序无关。为演示，示例中的光线上画了三条色光束，分别代表 R、G、B 通道……], image("../figures/ch11_fig07.png", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 11-3　Listing 11-3. 可见性光线设置：载荷与 raygen 着色器。]
+清单 11-3　可见性光线设置：载荷与 raygen 着色器。]
 ```
   struct Payload
   {
@@ -126,11 +126,11 @@
   }
 ```
 #note([表面,能量按表面不透明度衰减。])
-……1。值得一提的是，#h(0pt, weak: true);RAY\_FLAG\_ACCEPT\_FIRST\_HIT\_AND\_END\_SEARCH#h(0pt, weak: true); 在此设置下仍有效：一旦可见性降为 0 或光线击中任何不透明物体，遍历立即终止。若没有该标志，即使光线已击中不透明物体后的透明物体，仍会继续测试。另一种提高性能的替代方案是限制半透明命中的最大次数，代价是产生一些伪影。我们计算材质属性得到不透明度 αi，并令 v = v \* (1 – αi)。只要新的 v 大于 0，就调用 IgnoreHit()，但仍更新命中信息，确保通过载荷仍获得正确的最近命中信息（清单 11-4）。这种设置可能带来两种结果……
+……1。值得一提的是，`RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH` 在此设置下仍有效：一旦可见性降为 0 或光线击中任何不透明物体，遍历立即终止。若没有该标志，即使光线已击中不透明物体后的透明物体，仍会继续测试。另一种提高性能的替代方案是限制半透明命中的最大次数，代价是产生一些伪影。我们计算材质属性得到不透明度 αi，并令 v = v \* (1 – αi)。只要新的 v 大于 0，就调用 IgnoreHit()，但仍更新命中信息，确保通过载荷仍获得正确的最近命中信息（清单 11-4）。这种设置可能带来两种结果……
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 11-4　Listing 11-4. 可见性光线设置：any-hit 着色器。]
+清单 11-4　可见性光线设置：any-hit 着色器。]
 ```
     [shader("anyhit")]
     void ahs(Payload payload)
@@ -151,11 +151,11 @@
        }
     }
 ```
-……情况：若光线上没有任何物体，或所有命中都在 any-hit 着色器中被忽略（想象只击中半透明物体），将调用 miss 着色器；若某条光线在 any-hit 着色器中被接受，或击中任何不透明几何体，则调用 closest-hit 着色器，此时 v 不会被更新——开发者需在这些情况下把 v 设为 0。若更希望覆盖命中信息，也可选择覆盖（清单 11-5）。遍历过程中，对非不透明几何体的所有潜在命中会依次调用 any-hit 着色器，尽管规范并不保证光线原点与最大距离之间的潜在命中只调用一次，这提供了优化遍历的机会；因此该设置在若干边缘情形下可能失败。虽然可用 #h(0pt, weak: true);D3D12\_RAYTRACING\_GEOMETRY\_FLAG\_NO\_DUPLICATE\_ANYHIT\_INVOCATION#h(0pt, weak: true); 获得正确结果，我们为总体保持更好的遍历性能而选择不用。失败时结果会偏暗，但迄今未观察到这种情况。扩展该设置还可实现随机不透明度。为保持本节简洁，跳过随机不透明度算法 \[2\] 的说明，假定读者理解其实现。该管线用一条光线渲染可见性缓冲区，大约每个表面调用一次 any-hit 着色器；要渲染 16 样本可见性缓冲区，先投射一条带 16 个 hitT 的光线。
+……情况：若光线上没有任何物体，或所有命中都在 any-hit 着色器中被忽略（想象只击中半透明物体），将调用 miss 着色器；若某条光线在 any-hit 着色器中被接受，或击中任何不透明几何体，则调用 closest-hit 着色器，此时 v 不会被更新——开发者需在这些情况下把 v 设为 0。若更希望覆盖命中信息，也可选择覆盖（清单 11-5）。遍历过程中，对非不透明几何体的所有潜在命中会依次调用 any-hit 着色器，尽管规范并不保证光线原点与最大距离之间的潜在命中只调用一次，这提供了优化遍历的机会；因此该设置在若干边缘情形下可能失败。虽然可用 `D3D12_RAYTRACING_GEOMETRY_FLAG_NO_DUPLICATE_ANYHIT_INVOCATION` 获得正确结果，我们为总体保持更好的遍历性能而选择不用。失败时结果会偏暗，但迄今未观察到这种情况。扩展该设置还可实现随机不透明度。为保持本节简洁，跳过随机不透明度算法 \[2\] 的说明，假定读者理解其实现。该管线用一条光线渲染可见性缓冲区，大约每个表面调用一次 any-hit 着色器；要渲染 16 样本可见性缓冲区，先投射一条带 16 个 hitT 的光线。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 11-5　Listing 11-5. 可见性光线设置：closest-hit 着色器与 miss 着色器。]
+清单 11-5　可见性光线设置：closest-hit 着色器与 miss 着色器。]
 ```
   [shader("closesthit")]
   void chs(Payload payload)
@@ -175,7 +175,7 @@
 ```
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 11-6　Listing 11-6. 16 样本随机不透明度光线设置。]
+清单 11-6　16 样本随机不透明度光线设置。]
 ```
   struct VisPayload
   {
@@ -205,7 +205,7 @@ any-hit 着色器将随机数与不透明度比较 16 次，为每个条目决�
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 11-7　Listing 11-7. 16 样本随机不透明度着色通道。]
+清单 11-7　16 样本随机不透明度着色通道。]
 ```
     struct ShadePayload
     {

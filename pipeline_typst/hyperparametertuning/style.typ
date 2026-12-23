@@ -36,6 +36,7 @@
     first-line-indent: (amount: 2em, all: true),
   )
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"))
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false)
   show heading.where(level: 1): it => {
     block(above: 0.4em, below: 1.25em, {

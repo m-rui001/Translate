@@ -1,3 +1,5 @@
+#import "@preview/chemformula:0.1.3": ch as chem
+
 // 《电解槽、燃料电池与电池：分析建模》版式与公共组件
 // 原书：J.W. Haverkort, Electrolysers, Fuel Cells and Batteries: Analytical modelling
 // TU Delft OPEN Publishing, 2025, v1.2, CC BY 4.0
@@ -16,6 +18,7 @@
           first-line-indent: (amount: 2em, all: true))
   set heading(outlined: true, bookmarked: true)
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     block(above: 0.4em, below: 1.1em)[

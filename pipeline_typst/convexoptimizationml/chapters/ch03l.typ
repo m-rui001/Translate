@@ -84,7 +84,12 @@
 
 #pit([], [这直接来自定义 (3.211)。将上述两式相加，得到：])
 
-#eqn("3.217", $ mat(delim: "(", forall z, hat(z) in overline(cal(Y)), quad psi(z) - psi(hat(z)) &= max_(t in overline(cal(Y))) \{nu(t) - norm(t - z)\} + min_(t' in overline(cal(Y))) \{-nu(t') + norm(t' - hat(z))\}; &<= max_(t in overline(cal(Y))) \{nu(t) - norm(t - z) - nu(t) + norm(t - hat(z))\}; &<= norm(z - hat(z)) ) $)
+#eqn("3.217")[$
+  forall z, hat(z) in overline(cal(Y)), quad &psi(z) - psi(hat(z)) = max_(t in overline(cal(Y))) \{nu(t) - norm(t - z)\} \
+  &quad + min_(t' in overline(cal(Y))) \{-nu(t') + norm(t' - hat(z))\}; \
+  &<= max_(t in overline(cal(Y))) \{nu(t) - norm(t - z) - nu(t) + norm(t - hat(z))\}; \
+  &<= norm(z - hat(z)).
+$]
 
 #pit([], [其中不等号 (a) 来自在极小化部分选择 $t' = t$；(b) 来自三角不等式：])
 

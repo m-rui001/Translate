@@ -40,7 +40,7 @@
 
 #eq0($ x^(\( m \)) = f \( x \, dot(x) \, dots.h.c \, x^(\( m - 1 \)) \) + G \( x \, dot(x) \, dots.h.c \, x^(\( m - 1 \)) \) u \, $)
 
-其中 $m gt.eq 1$ 为某个整数，$x in bb(R)^n$ 和 $u in bb(R)^r$ 分别为状态向量和控制向量。研究表明，当 $n$ 是 $r \,$ 的倍数时，该系统在特定条件下也可以转化为一个类似的 $m$ 阶严格反馈形式（Duan, 2021a），并在 $m = 1$ 的情形下退化为通常的全驱系统形式。这些事实从理论层面表明，全驱系统是一类非常常见的非线性系统。
+其中 $m gt.eq 1$ 为某个整数，$x in bb(R)^n$ 和 $u in bb(R)^r$ 分别为状态向量和控制向量。研究表明，当 $n$ 是 $r $ 的倍数时，该系统在特定条件下也可以转化为一个类似的 $m$ 阶严格反馈形式（Duan, 2021a），并在 $m = 1$ 的情形下退化为通常的全驱系统形式。这些事实从理论层面表明，全驱系统是一类非常常见的非线性系统。
 
 其次，严格反馈系统描述了许多实际非线性系统。这一事实已被大量应用所验证，包括但不限于电路系统（Khalil, 2002a）、摆系统（Khalil, 2002a; Jiang & Nijmeijer, 1997; Yang et al., 2004）、机器人系统（Khalil, 2002a; Marino & Tomei, 1995; Dawson et al., 1994; Ferrara & Giacomini, 2000; Yang et al., 2004）、导弹与卫星控制系统（Farrell et al., 2005; Kim et al., 2004; Sun et al., 2017）以及船舶鳍横摇稳定系统（Yang et al., 2004）。
 
@@ -50,13 +50,9 @@
 
 让我们考虑以下具有统一维数和参数向量 $zeta in bb(R)^m$ 的时变严格反馈系统：
 
-#eqn("6.1", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + G_1 \( x_1 \, zeta \, t \) x_2\
-dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + G_2 \( x_(1 tilde.op 2) \, zeta \, t \) x_3\
-quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v\
-dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + G_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) x_n\
-dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + G_n \( x_(1 tilde.op n) \, zeta \, t \) u \, $)
+#eqn("6.1", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + G_1 \( x_1 \, zeta \, t \) x_2, dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + G_2 \( x_(1 tilde.op 2) \, zeta \, t \) x_3, quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v, dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + G_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) x_n, dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + G_n \( x_(1 tilde.op n) \, zeta \, t \) u) $)
 
-其中 $x_i in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n \,$ 为状态向量，$u in bb(R)^r$ 为控制输入，$f_i \( x_(1 tilde.op i) \, zeta \, t \) in bb(R)^r$ 和 $G_i \( x_(1 tilde.op i) \, zeta \, t \) in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n \,$ 分别为充分光滑的向量函数和矩阵函数。
+其中 $x_i in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n $ 为状态向量，$u in bb(R)^r$ 为控制输入，$f_i \( x_(1 tilde.op i) \, zeta \, t \) in bb(R)^r$ 和 $G_i \( x_(1 tilde.op i) \, zeta \, t \) in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n $ 分别为充分光滑的向量函数和矩阵函数。
 
 作为对严格反馈系统的通常要求，我们作如下假设：
 
@@ -76,10 +72,7 @@ dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + G_n \( x_(1 tilde.op n) \, 
 
 *定理 6.1* 设假设 6.1 满足，则在如下变换下
 
-#eqn("6.3", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z \, zeta \, t \) \[ dot(z) - f_1 \( z \, zeta \, t \) \]\
-x_(k + 1) = L_k^(- 1) \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) \[ z^(\( k \)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) \] \,\
-quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("6.3", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z \, zeta \, t \) \[ dot(z) - f_1 \( z \, zeta \, t \) \], x_(k + 1) = L_k^(- 1) \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) \[ z^(\( k \)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 广义 SFS (6.1) 可以转换为如下 FAS：
 
@@ -99,7 +92,7 @@ quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
 
 #eqn("6.7", $ L_0 \( zeta \, t \) = I_r \, thin h_0 \( zeta \, t \) = 0 \, $)
 
-其中在 (6.5)–(6.6) 中，$x_i \, #h(0em) i = 2 \, 3 \, dots.h \, n \,$ 及其导数均由变换 (6.3) 给出或确定。
+其中在 (6.5)–(6.6) 中，$x_i \, #h(0em) i = 2 \, 3 \, dots.h \, n $ 及其导数均由变换 (6.3) 给出或确定。
 
 关于该定理的证明，请参见附录 B。请注意，上述迭代 (6.5)–(6.7) 给出
 
@@ -109,8 +102,7 @@ quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
 
 *注 6.3* 一旦获得 FAS 模型 (6.4)，系统的控制器便可简单地设计为 (Duan, 2020a, 2021a)
 
-#eqn("6.8", $ {u = - L_n^(- 1) (A_(0 tilde.op n - 1) z^(\( 0 tilde.op n - 1 \)) + u^(*))\
-u^(*) = h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) - v \, $)
+#eqn("6.8", $ cases(u = - L_n^(- 1) (A_(0 tilde.op n - 1) z^(\( 0 tilde.op n - 1 \)) + u^(*)), u^(*) = h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) - v) $)
 
 这给出如下 LTI 闭环系统：
 
@@ -139,7 +131,7 @@ B_(upright(e)) \( x_(1 tilde.op n - 1) \, zeta \, t \) & = upright("diag") (I_r 
 
 让我们再次考虑广义 SFS (6.1)，但施加如下条件：
 
-条件 6.1 系数矩阵 $G_i \( x_(1 tilde.op i) \, zeta \, t \) = G_i in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n - 1 \,$ 被限制为常值非奇异矩阵，且
+条件 6.1 系数矩阵 $G_i \( x_(1 tilde.op i) \, zeta \, t \) = G_i in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n - 1 $ 被限制为常值非奇异矩阵，且
 
 #eqn("6.10", $ det G_n \( x_(1 tilde.op n) \, zeta \, t \) eq.not 0 \, thin forall t gt.eq 0 $)
 
@@ -149,10 +141,7 @@ B_(upright(e)) \( x_(1 tilde.op n - 1) \, zeta \, t \) & = upright("diag") (I_r 
 
 *定理 6.2* 设条件 6.1 满足，则在如下变换下
 
-#eqn("6.11", $ {x_1 = z\
-x_2 = G_1^(- 1) \[ dot(z) - f_1 \( z \, zeta \, t \) \]\
-x_(k + 1) = L_k^(- 1) \[ z^(\( k \)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) \] \,\
-quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("6.11", $ cases(x_1 = z, x_2 = G_1^(- 1) \[ dot(z) - f_1 \( z \, zeta \, t \) \], x_(k + 1) = L_k^(- 1) \[ z^(\( k \)) - h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) \], quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 广义 SFS (6.1) 可以等价地变换为以下 FAS：
 
@@ -160,14 +149,13 @@ quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
 
 其中
 
-#eqn("6.13", $ {L_k = G_1 G_2 dots.h.c G_k \, thin k = 1 \, 2 \, dots.h \, n - 1\
-L_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) = L_(n - 1) G_n \( x_(1 tilde.op n) \, zeta \, t \) \, $)
+#eqn("6.13", $ cases(L_k = G_1 G_2 dots.h.c G_k \, thin k = 1 \, 2 \, dots.h \, n - 1, L_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) = L_(n - 1) G_n \( x_(1 tilde.op n) \, zeta \, t \)) $)
 
 且
 
 #eqn("6.14", $ h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) = L_(0 tilde.op n - 1) mat(delim: "[", f_1^(\( n - 1 \)) \( z \, zeta \, t \); f_2^(\( n - 2 \)) \( z \, x_2 \, zeta \, t \); dots.v; dot(f)_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \); f_n \( x_(1 tilde.op n) \, zeta \, t \)) \, $)
 
-其中 $L_0 = I_r \,$，并且在 (6.13)–(6.14) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n \,$ 及其导数均由变换 (6.11) 给出或确定。
+其中 $L_0 = I_r $，并且在 (6.13)–(6.14) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n $ 及其导数均由变换 (6.11) 给出或确定。
 
 *证明* 根据 (6.5)，我们有
 
@@ -184,7 +172,7 @@ L_k & = L_(k - 1) G_k = G_1 G_2 dots.h.c G_k . $)
 
 初始值为 $L_0 = I_r$。这显然等价于 (6.13)。
 
-同时，利用 (6.6)，并考虑 $dot(L)_k = 0 \, k = 1 \, 2$$\, dots.h \,$$n - 1 \,$，我们可以写出 $h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \)$ 的递推公式为
+同时，利用 (6.6)，并考虑 $dot(L)_k = 0 \, k = 1 \, 2$$\, dots.h \,$$n - 1 $，我们可以写出 $h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \)$ 的递推公式为
 
 #eqn("6.16", $ h_k \( z^(\( 0 tilde.op k - 1 \)) \, zeta \, t \) & = dot(h)_(k - 1) \( z^(\( 0 tilde.op k - 2 \)) \, zeta \, t \) + L_(k - 1) f_k \( x_(1 tilde.op k) \, zeta \, t \) \,\
  &  & #h(0em) med med med med #h(0em) #h(0em) k = 1 \, 2 \, dots.h \, n \, $)
@@ -207,13 +195,9 @@ L_k & = L_(k - 1) G_k = G_1 G_2 dots.h.c G_k . $)
 
 拉格朗日方程和动量定理（矩）常用于物理系统的建模。因此，在此类应用中，所得到的子系统的模型是二阶的。为此，我们引入以下二阶严格反馈系统：
 
-#eqn("6.18", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_2\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_3\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_n\
-dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) u \, $)
+#eqn("6.18", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_2, dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_3, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) x_n, dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) u) $)
 
-其中 $x_i in bb(R)^r$，$i = 1 \, 2 \, dots.h \, n \,$ 是状态向量，$u in bb(R)^r$ 是控制输入向量，$zeta in bb(R)^m$ 是参数向量；$f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \) in bb(R)^r$，$i = 1 \, 2 \, dots.h \, n \,$ 是一组充分光滑的向量函数，$G_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \) in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n \,$ 是一组充分光滑的矩阵函数，并且满足以下假设：
+其中 $x_i in bb(R)^r$，$i = 1 \, 2 \, dots.h \, n $ 是状态向量，$u in bb(R)^r$ 是控制输入向量，$zeta in bb(R)^m$ 是参数向量；$f_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \) in bb(R)^r$，$i = 1 \, 2 \, dots.h \, n $ 是一组充分光滑的向量函数，$G_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \) in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n $ 是一组充分光滑的矩阵函数，并且满足以下假设：
 
 *假设 6.2* 对于任意 $x_i in bb(R)^r \, #h(0em) i = 1 \, 2 \, dots.h \, n$ 和 $zeta in bb(R)^m$，有
 
@@ -225,10 +209,7 @@ dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) +
 
 *定理 6.3* 设假设 6.2 成立，则在以下变换下
 
-#eqn("6.19", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \]\
-x_(k + 1) = L_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) \[ z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) \] \,\
-quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("6.19", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \], x_(k + 1) = L_k^(- 1) \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) \[ z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 严格反馈系统 (6.18) 可以等价地转换为以下全驱系统：
 
@@ -252,7 +233,7 @@ h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) & = dot.double(h)_(k - 1) \(
 
 #eqn("6.23", $ L_0 \( zeta \, t \) = I_r \, thin h_0 \( zeta \, t \) = 0 \, $)
 
-其中在 (6.21)–(6.22) 中，$x_i \, i = 2 \, 3 \, dots.h \, n \,$ 及其导数由变换 (6.19) 给出或确定。
+其中在 (6.21)–(6.22) 中，$x_i \, i = 2 \, 3 \, dots.h \, n $ 及其导数由变换 (6.19) 给出或确定。
 
 该定理的证明请参见附录 B。
 
@@ -260,11 +241,7 @@ h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) & = dot.double(h)_(k - 1) \(
 
 严格反馈系统 (6.18) 显然具有以下伴随形式：
 
-#eqn("6.24", $ {dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) dot(x)_2\
-dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) dot(x)_3\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) dot(x)_n\
-dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) u . $)
+#eqn("6.24", $ cases(dot.double(x)_1 = f_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op 1 \)) \, zeta \, t \) dot(x)_2, dot.double(x)_2 = f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) dot(x)_3, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, dot.double(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \) dot(x)_n, dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) + G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) u .) $)
 
 按照相同步骤，上述 SFS (6.24) 也可以转换为 FAS 模型。我们指出，由于对于该伴随形式，每次更新仅需要每个子系统的一阶微分，因此推导过程甚至更简单。
 
@@ -272,7 +249,7 @@ dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) +
 
 让我们再次考虑广义 SFS (6.18)，但施加以下条件：
 
-条件 6.2 系数矩阵 $G_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \) = G_i in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n - 1 \,$ 被限制为常数非奇异矩阵，且
+条件 6.2 系数矩阵 $G_i \( x_(1 tilde.op i)^(\( 0 tilde.op 1 \)) \, zeta \, t \) = G_i in bb(R)^(r times r)$，$i = 1 \, 2 \, dots.h \, n - 1 $ 被限制为常数非奇异矩阵，且
 
 #eqn("6.25", $ det G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) eq.not 0 \, t gt.eq 0 $)
 
@@ -282,10 +259,7 @@ dot.double(x)_n = f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) +
 
 *定理 6.4* 设条件 6.2 满足，则在以下变换下
 
-#eqn("6.26", $ {x_1 = z\
-x_2 = G_1^(- 1) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \]\
-x_(k + 1) = L_k^(- 1) \[ z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) \] \,\
-quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("6.26", $ cases(x_1 = z, x_2 = G_1^(- 1) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \], x_(k + 1) = L_k^(- 1) \[ z^(\( 2 k \)) - h_k \( z^(\( 0 tilde.op 2 k - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 SFS (6.18) 可以等价变换为以下 FAS：
 
@@ -293,18 +267,17 @@ SFS (6.18) 可以等价变换为以下 FAS：
 
 其中
 
-#eqn("6.28", $ {L_k = G_1 G_2 dots.h.c G_k \, thin k = 1 \, 2 \, dots.h \, n - 1\
-L_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, zeta \, t \) = L_(n - 1) G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \, $)
+#eqn("6.28", $ cases(L_k = G_1 G_2 dots.h.c G_k \, thin k = 1 \, 2 \, dots.h \, n - 1, L_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, zeta \, t \) = L_(n - 1) G_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \)) $)
 
 以及
 
 #eqn("6.29", $ h_n \( z^(\( 0 tilde.op 2 n - 1 \)) \, zeta \, t \) = L_(0 tilde.op n - 1) mat(delim: "[", f_1^(\( 2 (n - 1) \)) \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \); f_2^(\( 2 \( n - 2 \) \)) \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \); dots.v; dot.double(f)_(n - 1) \( x_(1 tilde.op n - 1)^(\( 0 tilde.op 1 \)) \, zeta \, t \); f_n \( x_(1 tilde.op n)^(\( 0 tilde.op 1 \)) \, zeta \, t \)) \, $)
 
-其中 $L_0 = I_r \,$，且在 (6.28)–(6.29) 中，$x_k \,$$k = 2 \, 3 \, dots.h \, n \,$ 及其导数由变换 (6.26) 给出或确定。
+其中 $L_0 = I_r $，且在 (6.28)–(6.29) 中，$x_k \,$$k = 2 \, 3 \, dots.h \, n $ 及其导数由变换 (6.26) 给出或确定。
 
-对于最常遇到的 $n = 2 \,$ 情形，上述结果变为以下形式。
+对于最常遇到的 $n = 2 $ 情形，上述结果变为以下形式。
 
-*推论 6.1* 若 $det G_1 eq.not 0 \,$，且对于 $x_1 \, x_2 in bb(R)^r$ 和 $zeta in bb(R)^m \,$，有
+*推论 6.1* 若 $det G_1 eq.not 0 $，且对于 $x_1 \, x_2 in bb(R)^r$ 和 $zeta in bb(R)^m $，有
 
 #eq0($ det G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) eq.not 0 \, $)
 
@@ -320,7 +293,7 @@ h \( z^(\( 0 tilde.op 3 \)) \, zeta \, t \) & = [I_r thin thin thin G_1] mat(del
 #eqn("6.32", $ L \( z^(\( 0 tilde.op 3 \)) \, zeta \, t \) & = G_1 G_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \) \,\
 h \( z^(\( 0 tilde.op 3 \)) \, zeta \, t \) & = [I_r thin thin thin G_1] mat(delim: "[", dot.double(f)_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \); f_2 \( x_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) \, zeta \, t \)) \, $)
 
-其中 $L_0 = I_r \,$，且在 (6.31)–(6.32) 中，$x_2$ 及其导数由下式给出并确定
+其中 $L_0 = I_r $，且在 (6.31)–(6.32) 中，$x_2$ 及其导数由下式给出并确定
 
 #eq0($ x_2 = G_1^(- 1) \[ dot.double(z) - f_1 \( z^(\( 0 tilde.op 1 \)) \, zeta \, t \) \] . $)
 
@@ -334,30 +307,23 @@ h \( z^(\( 0 tilde.op 3 \)) \, zeta \, t \) & = [I_r thin thin thin G_1] mat(del
 
 Duan (2021b) 中引入的高阶（混合阶）SFS 具有以下形式：
 
-#eqn("6.33", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) x_2\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) x_3\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) u \, $)
+#eqn("6.33", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) x_2, x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) x_3, quad #h(0em) quad #h(0em) quad #h(0em) dots.v, x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) u) $)
 
-其中 $x_k in bb(R)^r$，$k = 1 \, 2 \, dots.h \, n \,$ 是状态向量，$u in bb(R)^r$ 是控制输入向量，$zeta in bb(R)^m$ 是参数向量；$m_k \,$$k = 1 \, 2 \, dots.h \, n \,$ 是一组正整数，在实际应用中通常取值为 1 和 2，且 $f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) in bb(R)^r$，$k = 1 \, 2 \, dots.h \, n \,$ 是一组充分光滑的向量函数；$G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) in bb(R)^(r times r) \,$$k = 1 \, 2 \, dots.h \, n \,$ 是一组满足以下假设的充分光滑的矩阵函数：
+其中 $x_k in bb(R)^r$，$k = 1 \, 2 \, dots.h \, n $ 是状态向量，$u in bb(R)^r$ 是控制输入向量，$zeta in bb(R)^m$ 是参数向量；$m_k \,$$k = 1 \, 2 \, dots.h \, n $ 是一组正整数，在实际应用中通常取值为 1 和 2，且 $f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) in bb(R)^r$，$k = 1 \, 2 \, dots.h \, n $ 是一组充分光滑的向量函数；$G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) in bb(R)^(r times r) \,$$k = 1 \, 2 \, dots.h \, n $ 是一组满足以下假设的充分光滑的矩阵函数：
 
-*假设 6.3* 对所有 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n \,$ 和 $zeta in bb(R)^m$，有
+*假设 6.3* 对所有 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n $ 和 $zeta in bb(R)^m$，有
 
 #eq0($ det G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) eq.not 0 \, #h(0em) forall t gt.eq 0 . $)
 
 为方便起见，我们进一步引入以下记号：
 
-#eqn("6.34", $ {p_i = m_1 + m_2 + dots.h.c + m_i \, #h(0em) i = 1 \, 2 \, dots.h \, n\
-p = p_n . $)
+#eqn("6.34", $ cases(p_i = m_1 + m_2 + dots.h.c + m_i \, #h(0em) i = 1 \, 2 \, dots.h \, n, p = p_n .) $)
 
 然后，与一阶和二阶情形类似，我们有以下结论。
 
 *定理 6.5* 假设 6.3 成立，则在以下变换下
 
-#eqn("6.35", $ {x_1 = z\
-x_2 = G_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \]\
-x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \[ z^(\( p_i \)) - h_i \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \] \, #h(0em)\
-quad quad quad quad quad quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("6.35", $ cases(x_1 = z, x_2 = G_1^(- 1) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \], x_(i + 1) = L_i^(- 1) \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \[ z^(\( p_i \)) - h_i \( z^(\( 0 tilde.op p_i - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad quad quad quad quad quad quad quad i = 2 \, 3 \, dots.h \, n - 1) $)
 
 SFS (6.33) 可以等价地转化为以下 FAS：
 
@@ -385,19 +351,15 @@ SFS (6.33) 可以等价地转化为以下 FAS：
 
 #eqn("6.39", $ L_0 \( zeta \, t \) = I_r \, thin h_0 \( zeta \, t \) = 0 \, $)
 
-其中在 (6.37)–(6.38) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n \,$ 及其导数由变换 (6.35) 给出或确定。
+其中在 (6.37)–(6.38) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n $ 及其导数由变换 (6.35) 给出或确定。
 
 上述结果的证明请参见附录 B。
 
 与二阶 SFS (6.24) 类似，混合阶 SFS (6.33) 也具有以下广义形式：
 
-#eqn("6.40", $ {x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) x_2^(\( m_1^compose \))\
-x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) x_3^(\( m_2^compose \))\
-quad #h(0em) quad #h(0em) quad #h(0em) dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \) + G_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \) x_n^(\( m_(n - 1)^compose \))\
-x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, zeta \, t \) u \, $)
+#eqn("6.40", $ cases(x_1^(\( m_1 \)) = f_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) + G_1 \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) x_2^(\( m_1^compose \)), x_2^(\( m_2 \)) = f_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) + G_2 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 2) \, zeta \, t \) x_3^(\( m_2^compose \)), quad #h(0em) quad #h(0em) quad #h(0em) dots.v, x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \) + G_(n - 1) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \) x_n^(\( m_(n - 1)^compose \)), x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) + G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, zeta \, t \) u) $)
 
-其中 $m_i^compose < m_i \,$$i = 1 \, 2$$\, dots.h \,$$n - 1 \,$ 是另一组整数。按照定理 6.5 证明中所示的相同步骤，上述混合阶 SFS 也可以转换为 FAS 模型。
+其中 $m_i^compose < m_i \,$$i = 1 \, 2$$\, dots.h \,$$n - 1 $ 是另一组整数。按照定理 6.5 证明中所示的相同步骤，上述混合阶 SFS 也可以转换为 FAS 模型。
 
 *注 6.4* 所提出的 FAS 方法通常比反步法更有效，原因有以下两点：
 
@@ -412,18 +374,18 @@ x_n^(\( m_n \)) = f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.
 
 对于高阶SFS (6.33)，我们还施加以下条件：
 
-条件 6.3 系数矩阵 $G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) = G_k in bb(R)^(r times r)$, $k = 1 \, 2 \, dots.h \, n - 1 \,$ 被限制为常数非奇异矩阵，且
+条件 6.3 系数矩阵 $G_k \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op k) \, zeta \, t \) = G_k in bb(R)^(r times r)$, $k = 1 \, 2 \, dots.h \, n - 1 $ 被限制为常数非奇异矩阵，且
 
 #eqn("6.41", $ det G_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \) eq.not 0 \, #h(0em) forall t gt.eq 0 $)
 
-对所有 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n \,$ 和 $zeta in bb(R)^m .$ 成立
+对所有 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, dots.h \, n $ 和 $zeta in bb(R)^m .$ 成立
 
 为方便起见，我们还引入以下记号：
 
 #eqn("6.42", $ p_(i tilde.op j) & = m_i + m_(i + 1) + dots.h.c + m_j \,\
 i \, j & = 1 \, 2 \, dots.h \, n \, quad j > i . $)
 
-显然，对于 $i = 1 \, 2 \, dots.h \, n \,$ 我们有
+显然，对于 $i = 1 \, 2 \, dots.h \, n $ 我们有
 
 #eqn("6.43", $ p_i = p_(1 tilde.op i) = m_1 + m_2 + dots.h.c + m_i \, #h(0em) $)
 
@@ -433,10 +395,7 @@ i \, j & = 1 \, 2 \, dots.h \, n \, quad j > i . $)
 
 *定理 6.6* 设条件 6.3 满足，则在以下变换下
 
-#eqn("6.45", $ {x_1 = z\
-x_2 = G_1^(- 1) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \]\
-x_(k + 1) = L_k^(- 1) \[ z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) \] \, #h(0em)\
-quad quad quad quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1 \, $)
+#eqn("6.45", $ cases(x_1 = z, x_2 = G_1^(- 1) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \], x_(k + 1) = L_k^(- 1) \[ z^(\( p_k \)) - h_k \( z^(\( 0 tilde.op p_k - 1 \)) \, zeta \, t \) \], quad quad quad quad quad quad quad quad quad quad quad k = 2 \, 3 \, dots.h \, n - 1) $)
 
 SFS (6.33) 可以等价地转化为以下FAS：
 
@@ -444,38 +403,36 @@ SFS (6.33) 可以等价地转化为以下FAS：
 
 其中
 
-#eqn("6.47", $ {L_k = G_1 G_2 dots.h.c G_k \, thin k = 1 \, 2 \, dots.h \, n - 1\
-L_n \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) = L_(n - 1) G_n \( x_i^(\( 0 tilde.op m_i \)) upright(|)_(i = 1 tilde.op n - 1) \, x_n^(\( 0 tilde.op m_n - 1 \)) \, zeta \, t \) \, $)
+#eqn("6.47", $ cases(L_k = G_1 G_2 dots.h.c G_k \, thin k = 1 \, 2 \, dots.h \, n - 1, L_n \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) = L_(n - 1) G_n \( x_i^(\( 0 tilde.op m_i \)) upright(|)_(i = 1 tilde.op n - 1) \, x_n^(\( 0 tilde.op m_n - 1 \)) \, zeta \, t \)) $)
 
 以及
 
 #eqn("6.48", $ h_n \( z^(\( 0 tilde.op p_n - 1 \)) \, zeta \, t \) = L_(0 tilde.op n - 1) mat(delim: "[", f_1^(\( p_(2 tilde.op n) \)) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \); f_2^(\( p_(3 tilde.op n) \)) \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \)) \, zeta \, t \); dots.v; f_(n - 1)^(\( m_n \)) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n - 1) \, zeta \, t \); f_n \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op n) \, zeta \, t \)) \, $)
 
-其中 $L_0 = I_r \,$ 且在 (6.47)–(6.48) 中 $x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n \,$ 及其导数由变换 (6.45) 给出或确定。
+其中 $L_0 = I_r $ 且在 (6.47)–(6.48) 中 $x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n $ 及其导数由变换 (6.45) 给出或确定。
 
 对于经常遇到的 $n = 3$ 情形，上述结果退化为以下内容。
 
-*推论 6.2* 若 $det G_1 G_2 eq.not 0 \,$ 且对所有 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, 3 \,$ 和 $zeta in bb(R)^m \,$ 有
+*推论 6.2* 若 $det G_1 G_2 eq.not 0 $ 且对所有 $x_k in bb(R)^r \, #h(0em) k = 1 \, 2 \, 3 $ 和 $zeta in bb(R)^m $ 有
 
 #eq0($ det G_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, zeta \, t \) eq.not 0 \, #h(0em) forall t gt.eq 0 \, $)
 
-则对于 $n = 3 \,$ 的情形，SFS (6.33) 可以等价地转化为以下FAS：
+则对于 $n = 3 $ 的情形，SFS (6.33) 可以等价地转化为以下FAS：
 
 #eqn("6.49", $ z^(\( p \)) = h \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) + L \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) u \, $)
 
-其中 $p = m_1 + m_2 + m_3 \,$ 且
+其中 $p = m_1 + m_2 + m_3 $ 且
 
 #eqn("6.50", $ L \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) = G_1 G_2 G_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, zeta \, t \) \, $)
 
 并且
 
-#eqn("6.51", $ &  & h \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \)\
+#eqn("6.51", $ & h \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \)\
  & = mat(delim: "[", I_r, quad G_1, quad G_1 G_2) mat(delim: "[", f_1^(\( m_2 + m_3 \)) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \); f_2^(\( m_3 \)) \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \)) \, zeta \, t \); f_3 \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op 3) \, zeta \, t \)) \, $)
 
 其中在 (6.50)–(6.51) 中，$x_2 \, x_3$ 及其导数由下式给出并确定：
 
-#eqn("6.52", $ {x_2 = G_1^(- 1) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \]\
-x_3 = G_2^(- 1) G_1^(- 1) \[ z^(\( p_2 \)) - h_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, t \) \] \, #h(0em) $)
+#eqn("6.52", $ cases(x_2 = G_1^(- 1) \[ z^(\( m_1 \)) - f_1 \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \) \], x_3 = G_2^(- 1) G_1^(- 1) \[ z^(\( p_2 \)) - h_2 \( z^(\( 0 tilde.op p_2 - 1 \)) \, zeta \, t \) \]) $)
 
 其中
 
@@ -489,7 +446,7 @@ x_3 = G_2^(- 1) G_1^(- 1) \[ z^(\( p_2 \)) - h_2 \( z^(\( 0 tilde.op p_2 - 1 \))
 
 #eqn("6.54", $ dot.double(x) = f (x \, dot(x)) + G_1 tau + d \, $)
 
-其中 $x \, tau \, d in bb(R)^r$ 分别为状态向量、控制向量和常值干扰向量；$G_1 in bb(R)^(r times r)$ 是非奇异常值矩阵，$f (dot.op \, dot.op)$ 是关于 $x$ 和 $dot(x)$ 具有二阶导数的向量函数。
+其中 $x \, tau \, d in bb(R)^r$ 分别为状态向量、控制向量和常值干扰向量；$G_1 in bb(R)^(r times r)$ 是非奇异常数矩阵，#box($f(dot.op, dot.op)$) 是关于 $x$ 和 $dot(x)$ 具有二阶导数的向量函数。
 
 假设第二个子系统是纯刚性的，则其模型仅包含导数项，即
 
@@ -497,10 +454,9 @@ x_3 = G_2^(- 1) G_1^(- 1) \[ z^(\( p_2 \)) - h_2 \( z^(\( 0 tilde.op p_2 - 1 \))
 
 其中 $u in bb(R)^r$ 是第二个子系统的控制向量，$Phi \( dot.op \) in bb(R)^r$ 是连续向量函数，且 $G_2 in bb(R)^(r times r)$ 是非奇异的。
 
-记 $x_1 = x \,$ 和 $x_2 = tau \,$，则该示例系统可以写成以下二阶 SFS 形式：
+记 $x_1 = x$ 和 $x_2 = tau$，则该示例系统可以写成以下二阶 SFS 形式：
 
-#eqn("6.56", $ {dot.double(x)_1 = f (x_1 \, dot(x)_1) + G_1 x_2 + d\
-dot.double(x)_2 = Phi (dot(x)_2) + G_2 u . $)
+#eqn("6.56", $ cases(dot.double(x)_1 = f (x_1 \, dot(x)_1) + G_1 x_2 + d, dot.double(x)_2 = Phi (dot(x)_2) + G_2 u .) $)
 
 根据我们对二阶 SFS (6.18) 的记号，有
 
@@ -512,8 +468,7 @@ dot.double(x)_2 = Phi (dot(x)_2) + G_2 u . $)
 
 回顾 (6.26)，我们有变换
 
-#eqn("6.57", $ {x_1 = z\
-x_2 = G_1^(- 1) \[ dot.double(z) - f \( z \, dot(z) \) - d \] \, $)
+#eqn("6.57", $ cases(x_1 = z, x_2 = G_1^(- 1) \[ dot.double(z) - f \( z \, dot(z) \) - d \]) $)
 
 由此可得
 
@@ -545,49 +500,36 @@ x_2 = G_1^(- 1) \[ dot.double(z) - f \( z \, dot(z) \) - d \] \, $)
 
 考虑如图 6.2 所示的弹性关节机器人系统。其动力学模型为
 
-#eqn("6.60", $ {J_1 dot.double(q)_1 + D_1 \( dot(q)_1 \) dot(q)_1 + k q_1 - k q_2 = d_1\
-J_2 dot.double(q)_2 + D_2 dot(q)_2 + k q_2 - k q_1 = tau + d_2\
-dot(tau) = phi \( tau \) + u + d_3 \, $)
+#eqn("6.60", $ cases(J_1 dot.double(q)_1 + D_1 \( dot(q)_1 \) dot(q)_1 + k q_1 - k q_2 = d_1, J_2 dot.double(q)_2 + D_2 dot(q)_2 + k q_2 - k q_1 = tau + d_2, dot(tau) = phi \( tau \) + u + d_3) $)
 
 其中各变量的定义如下：
 
-#eq0($ q_i \, #h(0em) i = 1 \, 2 & upright("angles of two joints;")\
-J_i \, #h(0em) i = 1 \, 2 & upright("moments of inertia of joints;")\
-D_i \, #h(0em) i = 1 \, 2 & upright("generalized joint damping;")\
-k & upright("spring stiffness;")\
-tau & upright("output torque of the motor;")\
-u & upright("voltage input of the motor;")\
-d_i \, #h(0em) i = 1 \, 2 \, 3 & upright("disturbance signals; and")\
-phi (tau) & upright("piecewise") upright(" continuous function.") $)
-
-#eq0($ q_i \, #h(0em) i = 1 \, 2 & upright("angles of two joints;")\
-J_i \, #h(0em) i = 1 \, 2 & upright("moments of inertia of joints;")\
-D_i \, #h(0em) i = 1 \, 2 & upright("generalized joint damping;")\
-k & upright("spring stiffness;")\
-tau & upright("output torque of the motor;")\
-u & upright("voltage input of the motor;")\
-d_i \, #h(0em) i = 1 \, 2 \, 3 & upright("disturbance signals; and")\
-phi (tau) & upright("piecewise") upright(" continuous function.") $)
+#eq0($ q_i \, #h(0em) i = 1 \, 2 & upright("两个关节的角度；")\
+J_i \, #h(0em) i = 1 \, 2 & upright("关节的转动惯量；")\
+D_i \, #h(0em) i = 1 \, 2 & upright("广义关节阻尼；")\
+k & upright("弹簧刚度；")\
+tau & upright("电机输出转矩；")\
+u & upright("电机输入电压；")\
+d_i \, #h(0em) i = 1 \, 2 \, 3 & upright("干扰信号；以及")\
+phi (tau) & upright("分段连续函数。") $)
 
 记
 
 #eqn("6.61", $ mat(delim: "[", x_1; x_2; x_3) = mat(delim: "[", q_1; q_2; tau) \, $)
 
-#eq0($ {f_1 = - 1 / J_1 \[ D_1 \( dot(x)_1 \) dot(x)_1 + k x_1 \] + 1 / J_1 d_1\
-f_2 = - 1 / J_2 \[ D_2 \( dot(x)_2 \) dot(x)_2 + k x_2 - k x_1 \] + 1 / J_2 d_2\
-f_3 = phi \( x_3 \) + d_3 \, $)
+#eq0( $ cases(f_1 = - 1 / J_1 \[ D_1 \( dot(x)_1 \) dot(x)_1 + k x_1 \] + 1 / J_1 d_1, f_2 = - 1 / J_2 \[ D_2 \( dot(x)_2 \) dot(x)_2 + k x_2 - k x_1 \] + 1 / J_2 d_2, f_3 = phi \( x_3 \) + d_3) $)
 
 以及
 
-#eq0($ G_1 = k / J_1 \, #h(0em) G_2 = 1 / J_2 \, #h(0em) G_3 = 1 . $)
+#eq0($ G_1 = k / J_1 \, quad G_2 = 1 / J_2 \, quad G_3 = 1 . $)
 
 则系统 (6.60) 可以很容易地整理成形如 (6.33) 的混合阶严格反馈系统，其对应于
 
-#eq0($ n = 3 \, #h(0em) upright("and ") m_1 = m_2 = 2 \, #h(0em) m_3 = 1 . $)
+#eq0($ n = 3 \, quad m_1 = m_2 = 2 \, quad m_3 = 1 . $)
 
 因此我们有
 
-#eq0($ p_1 = 2 \, #h(0em) p_2 = 4 \, #h(0em) upright("and ") p = p_3 = 5 . $)
+#eq0($ p_1 = 2 \, quad p_2 = 4 \, quad p = p_3 = 5 . $)
 
 因此，定理 6.5 或 6.6 可以直接用于解决该问题。然而，为了支持许多系统确实可以在物理上建模为全驱系统模型而非状态空间模型这一观点，下面我们基于定理 6.5 证明中所展示的思想直接对系统 (6.60) 进行操作，而不是直接应用公式。
 
@@ -622,9 +564,7 @@ f_3 = phi \( x_3 \) + d_3 \, $)
 
 其中
 
-#eqn("6.68", $ {c_1 (q_1^(\( 1 tilde.op 3 \))) = J_2 dot.double(D)_1 \( dot(q)_1 \) + D_2 (dot(D)_1 \( dot(q)_1 \) + k) + k D_1 \( dot(q)_1 \)\
-c_2 (q_1^(\( 1 tilde.op 3 \))) = 2 J_2 dot(D)_1 \( dot(q)_1 \) + D_2 D_1 \( dot(q)_1 \) + \( J_1 + J_2 \) k\
-c_3 (dot(q)_1) = J_2 D_1 \( dot(q)_1 \) + J_1 D_2 \, $)
+#eqn("6.68", $ cases(c_1 (q_1^(\( 1 tilde.op 3 \))) = J_2 dot.double(D)_1 \( dot(q)_1 \) + D_2 (dot(D)_1 \( dot(q)_1 \) + k) + k D_1 \( dot(q)_1 \), c_2 (q_1^(\( 1 tilde.op 3 \))) = 2 J_2 dot(D)_1 \( dot(q)_1 \) + D_2 D_1 \( dot(q)_1 \) + \( J_1 + J_2 \) k, c_3 (dot(q)_1) = J_2 D_1 \( dot(q)_1 \) + J_1 D_2) $)
 
 以及
 
@@ -636,31 +576,27 @@ c_3 (dot(q)_1) = J_2 D_1 \( dot(q)_1 \) + J_1 D_2 \, $)
 
 其中
 
-#eqn("6.71", $ {a_0 = 0\
-a_1 (q_1^(\( 1 tilde.op 4 \))) = dot(c)_1 (q_1^(\( 1 tilde.op 3 \)))\
-a_2 (q_1^(\( 1 tilde.op 4 \))) = dot(c)_2 (q_1^(\( 1 tilde.op 3 \))) + c_1 (q_1^(\( 1 tilde.op 3 \)))\
-a_3 (q_1^(\( 1 tilde.op 4 \))) = dot(c)_3 (dot(q)_1) + c_2 (q_1^(\( 1 tilde.op 3 \)))\
-a_4 (dot(q)_1) = c_3 (dot(q)_1) \, $)
+#eqn("6.71", $ cases(a_0 = 0, a_1 (q_1^(\( 1 tilde.op 4 \))) = dot(c)_1 (q_1^(\( 1 tilde.op 3 \))), a_2 (q_1^(\( 1 tilde.op 4 \))) = dot(c)_2 (q_1^(\( 1 tilde.op 3 \))) + c_1 (q_1^(\( 1 tilde.op 3 \))), a_3 (q_1^(\( 1 tilde.op 4 \))) = dot(c)_3 (dot(q)_1) + c_2 (q_1^(\( 1 tilde.op 3 \))), a_4 (dot(q)_1) = c_3 (dot(q)_1)) $)
 
 以及
 
 #eqn("6.72", $ d = k \( dot(d)_1 + dot(d)_2 + d_3 \) + D_2 dot.double(d)_1 + J_2 accent(d, ⃛)_1 \, $)
 
-其中 $c_i (q_1^(\( 1 tilde.op 3 \))) \, #h(0em) i = 1 \, 2 \, 3 \,$ 由 (6.68) 给出。
+其中 $c_i (q_1^(\( 1 tilde.op 3 \))) \, #h(0em) i = 1 \, 2 \, 3 $ 由 (6.68) 给出。
 
 #figcetz(fig62(), [图 6.2　带弹性关节的机器人])
 
-当原系统 (6.60) 的所有子系统的状态变量 $q_1 \, q_2 \, dot(q)_1 \, dot(q)_2 \,$ 和 $tau$ 均可测量时，容易得到系统 (6.70) 的状态 $q_1^((0 tilde.op 4))$。因此，我们可以为系统 (6.70) 设计如下状态反馈控制律：
+当原系统 (6.60) 的所有子系统的状态变量 $q_1 \, q_2 \, dot(q)_1 \, dot(q)_2 $ 和 $tau$ 均可测量时，容易得到系统 (6.70) 的状态 $q_1^((0 tilde.op 4))$。因此，我们可以为系统 (6.70) 设计如下状态反馈控制律：
 
 #eqn("6.73", $ u = 1 / k sum_(i = 0)^4 [a_i (q_1^(\( 1 tilde.op 4 \))) - J_1 J_2 alpha_i] q_1^(\( i \)) + 1 / k J_1 J_2 v - phi (tau) \, $)
 
-其中 $alpha_i \, #h(0em) i = 0 tilde.op 4 \,$ 是一组参数，$v$ 是参考输入。在上述控制律下，可以得到如下线性闭环系统：
+其中 $alpha_i \, #h(0em) i = 0 tilde.op 4 $ 是一组参数，$v$ 是参考输入。在上述控制律下，可以得到如下线性闭环系统：
 
 #eqn("6.74", $ q_1^(\( 5 \)) + sum_(i = 0)^4 alpha_i q_1^(\( i \)) = v + frac(k, J_1 J_2) d . $)
 
-由于上述系统是单变量系统，设计参数 $alpha_i \, #h(0em) i = 0 tilde.op 4 \,$ 由系统的闭环极点唯一确定。因此，可以通过适当选择闭环极点来设计设计参数 $alpha_i \, #h(0em) i = 0 tilde.op 4 \,$。
+由于上述系统是单变量系统，设计参数 $alpha_i \, #h(0em) i = 0 tilde.op 4 $ 由系统的闭环极点唯一确定。因此，可以通过适当选择闭环极点来设计设计参数 $alpha_i \, #h(0em) i = 0 tilde.op 4 $。
 
-当扰动信号 $d_i \, #h(0em) i = 1 \, 2 \,$ 为常值信号时，由 (6.72) 可知，通过 FAS 模型 (6.74) 进行的上述设计同时实现了扰动信号 $d_1$ 和 $d_2$ 的解耦。当扰动 $d_1$ 为斜坡信号时，只有其斜率对 FAS (6.74) 有影响。即使扰动均为一般信号的情形，问题仍然得到简化，因为在高阶系统中所有各个扰动信号被组合成一个综合信号，于是问题转化为线性时不变系统 (6.74) 中的干扰抑制问题。
+当扰动信号 $d_i \, #h(0em) i = 1 \, 2 $ 为常值信号时，由 (6.72) 可知，通过 FAS 模型 (6.74) 进行的上述设计同时实现了扰动信号 $d_1$ 和 $d_2$ 的解耦。当扰动 $d_1$ 为斜坡信号时，只有其斜率对 FAS (6.74) 有影响。即使扰动均为一般信号的情形，问题仍然得到简化，因为在高阶系统中所有各个扰动信号被组合成一个综合信号，于是问题转化为线性时不变系统 (6.74) 中的干扰抑制问题。
 
 *注 6.6* 从上述两个例子可以清楚地看出，FAS 方法的求解过程非常简单。如果将第一个示例系统转换为具有 4 个多变量子系统的一阶系统，并将第二个示例系统转换为具有 5 个子系统的一阶系统，经验告诉我们，将反步法应用于转换后的一阶系统应当会复杂得多。
 
@@ -668,13 +604,9 @@ a_4 (dot(q)_1) = c_3 (dot(q)_1) \, $)
 
 情形 A 考虑图 6.3 中的系统 (a)。利用众所周知的牛顿定律，可以建立该系统的基本方程组如下：
 
-#eqn("6.75", $ {m_1 dot.double(x)_1 + c_1 (dot(x)_1) + k_1 x_1 = k_2 (x_2 - x_1)\
-m_2 dot.double(x)_2 + c_2 (dot(x)_2) + k_2 (x_2 - x_1) = k_3 (x_3 - x_2)\
-med med med med med med dots.v\
-m_(r - 1) dot.double(x)_(r - 1) + c_(r - 1) (dot(x)_(r - 1)) + k_(r - 1) (x_(r - 1) - x_(r - 2)) = k_r (x_r - x_(r - 1))\
-m_r dot.double(x)_r + c_r (dot(x)_r) + k_r (x_r - x_(r - 1)) = u \, $)
+#eqn("6.75", $ cases(m_1 dot.double(x)_1 + c_1 (dot(x)_1) + k_1 x_1 = k_2 (x_2 - x_1), m_2 dot.double(x)_2 + c_2 (dot(x)_2) + k_2 (x_2 - x_1) = k_3 (x_3 - x_2), med med med med med med dots.v, m_(r - 1) dot.double(x)_(r - 1) + c_(r - 1) (dot(x)_(r - 1)) + k_(r - 1) (x_(r - 1) - x_(r - 2)) = k_r (x_r - x_(r - 1)), m_r dot.double(x)_r + c_r (dot(x)_r) + k_r (x_r - x_(r - 1)) = u) $)
 
-其中 $m_i > 0$ 和 $x_i$ 分别是第 $i$ 个运动物体的质量和位置，$med i = 1 \, 2 \, dots.h \, r \;$$c_i (dot(x)_i) \,$$i = 1 \, 2 \, dots.h \, r \,$ 是一组表示摩擦力的可微函数，而 $k_i > 0 \,$$i = 1 \, 2 \, dots.h \, r \,$ 是弹簧系数。
+其中 $m_i > 0$ 和 $x_i$ 分别是第 $i$ 个运动物体的质量和位置，$med i = 1 \, 2 \, dots.h \, r \;$$c_i (dot(x)_i) \,$$i = 1 \, 2 \, dots.h \, r $ 是一组表示摩擦力的可微函数，而 $k_i > 0 \,$$i = 1 \, 2 \, dots.h \, r $ 是弹簧系数。
 
 显然，(6.75) 中的基本方程组构成了 Duan (2021b) 提出的一类典型二阶 SFS。根据 Duan (2021b) 中的定理 3.2，上述系统 (6.75) 可以等价地转换为如下形式的 FAS：
 
@@ -688,10 +620,7 @@ m_r dot.double(x)_r + c_r (dot(x)_r) + k_r (x_r - x_(r - 1)) = u \, $)
 
 情形 B 基于上述事实，图 6.3 中的弹簧-质量系统 (b)，在个子系统的所有质量和弹簧系数均大于零的条件下，可以等价地转换为如下形式的 FAS 模型：
 
-#eqn("6.77", $ {x_11^((2 r_1)) = alpha_1 (x_11^((0 tilde.op 2 r_1 - 1)) \, x_21) + beta_1 u_1\
-x_21^((2 r_2)) = alpha_2 (x_11^((0 tilde.op 2 r_1 - 1)) \, x_21^((0 tilde.op 2 r_2 - 1)) \, x_31) + beta_2 u_2\
-med med med med med med dots.v\
-x_(eta 1)^((2 r_eta)) = alpha_eta (x_(k \, 1)^((0 tilde.op 2 r_k - 1))|_(k = 1 tilde.op eta)) + beta_eta u_eta \, $)
+#eqn("6.77", $ cases(x_11^((2 r_1)) = alpha_1 (x_11^((0 tilde.op 2 r_1 - 1)) \, x_21) + beta_1 u_1, x_21^((2 r_2)) = alpha_2 (x_11^((0 tilde.op 2 r_1 - 1)) \, x_21^((0 tilde.op 2 r_2 - 1)) \, x_31) + beta_2 u_2, med med med med med med dots.v, x_(eta 1)^((2 r_eta)) = alpha_eta (x_(k \, 1)^((0 tilde.op 2 r_k - 1))|_(k = 1 tilde.op eta)) + beta_eta u_eta) $)
 
 其中 $alpha_i (dot.op)$ 和 $beta_i$ 分别是一个非线性连续函数和一个非零标量，$i = 1 \, 2 \, dots.h \, eta .$
 
@@ -699,27 +628,17 @@ x_(eta 1)^((2 r_eta)) = alpha_eta (x_(k \, 1)^((0 tilde.op 2 r_k - 1))|_(k = 1 t
 
 情形 C 现在，让我们进一步考虑图 6.3 中的系统 (c)。同样，利用牛顿定律可以容易地建立基本方程为
 
-#eqn("6.78", $ {m_11 dot.double(x)_11 + c_11 (dot(x)_11) + k_11 x_11 = k_12 (x_12 - x_11)\
-m_12 dot.double(x)_12 + c_12 (dot(x)_12) + k_12 (x_12 - x_11) = k_13 (x_13 - x_12)\
-med med med med med med med med med med med med dots.v\
-m_(1 r_1) dot.double(x)_(1 r_1) + c_(1 r_1) (dot(x)_(1 r_1)) + k_(1 r_1) (x_(1 r_1) - x_(1 \, r_1 - 1)) = k_21 (x_21 - x_(1 r_1)) \, $)
+#eqn("6.78", $ cases(m_11 dot.double(x)_11 + c_11 (dot(x)_11) + k_11 x_11 = k_12 (x_12 - x_11), m_12 dot.double(x)_12 + c_12 (dot(x)_12) + k_12 (x_12 - x_11) = k_13 (x_13 - x_12), med med med med med med med med med med med med dots.v, m_(1 r_1) dot.double(x)_(1 r_1) + c_(1 r_1) (dot(x)_(1 r_1)) + k_(1 r_1) (x_(1 r_1) - x_(1 \, r_1 - 1)) = k_21 (x_21 - x_(1 r_1))) $)
 
 以及
 
-#eqn("6.79", $ {m_21 dot.double(x)_21 + c_21 (dot(x)_21) + k_21 (x_21 - x_(1 r_1)) = k_22 (x_22 - x_21) + u\
-m_22 dot.double(x)_22 + c_22 (dot(x)_22) + k_22 (x_22 - x_21) = k_23 (x_23 - x_22)\
-med med med med med med med med med med med med dots.v\
-m_(2 r_2) dot.double(x)_(2 r_2) + c_(2 r_2) (dot(x)_(2 r_2)) + k_(2 r_2) (x_(2 r_2) - x_(2 \, r_2 - 1)) = 0 \, $)
+#eqn("6.79", $ cases(m_21 dot.double(x)_21 + c_21 (dot(x)_21) + k_21 (x_21 - x_(1 r_1)) = k_22 (x_22 - x_21) + u, m_22 dot.double(x)_22 + c_22 (dot(x)_22) + k_22 (x_22 - x_21) = k_23 (x_23 - x_22), med med med med med med med med med med med med dots.v, m_(2 r_2) dot.double(x)_(2 r_2) + c_(2 r_2) (dot(x)_(2 r_2)) + k_(2 r_2) (x_(2 r_2) - x_(2 \, r_2 - 1)) = 0) $)
 
-其中 $m_(i j) > 0$ 和 $x_(i j)$ 分别是第 $(i \, j)$ 个物体的质量和位置，$med j = 1 \, 2 \, dots.h \, r_i \,$$i = 1 \, 2 \;$$c_(i j) (dot(x)_(i j)) \,$$j = 1 \, 2 \, dots.h \, r_i \,$$i = 1 \, 2 \,$ 是一组表示摩擦力的微分函数，而 $k_(i j) > 0 \,$$j = 1 \, 2 \, dots.h \, r_i \,$$i = 1 \, 2$ 是弹簧系数。
+其中 $m_(i j) > 0$ 和 $x_(i j)$ 分别是第 $(i \, j)$ 个物体的质量和位置，$med j = 1 \, 2 \, dots.h \, r_i \,$$i = 1 \, 2 \;$$c_(i j) (dot(x)_(i j)) \,$$j = 1 \, 2 \, dots.h \, r_i \,$$i = 1 \, 2 $ 是一组表示摩擦力的微分函数，而 $k_(i j) > 0 \,$$j = 1 \, 2 \, dots.h \, r_i \,$$i = 1 \, 2$ 是弹簧系数。
 
 通过颠倒方程的顺序重写 (6.79) 中的方程，我们得到
 
-#eqn("6.80", $ {m_(2 r_2) dot.double(x)_(2 r_2) + c_(2 r_2) (dot(x)_(2 r_2)) + k_(2 r_2) x_(2 r_2) = k_(2 r_2) x_(2 \, r_2 - 1)\
-m_(2 \, r_2 - 1) dot.double(x)_(2 \, r_2 - 1) + c_(2 \, r_2 - 1) (dot(x)_(2 \, r_2 - 1))\
-med med med med med med med + k_(2 \, r_2 - 1) (x_(2 \, r_2 - 1) - x_(2 \, r_2 - 2)) = k_(2 r_2) (x_(2 r_2) - x_(2 \, r_2 - 1))\
-med med med med med med med med med med med med dots.v\
-m_21 dot.double(x)_21 + c_21 (dot(x)_21) + k_21 (x_21 - x_(1 r_1)) = k_22 (x_22 - x_21) + u \, $)
+#eqn("6.80", $ cases(m_(2 r_2) dot.double(x)_(2 r_2) + c_(2 r_2) (dot(x)_(2 r_2)) + k_(2 r_2) x_(2 r_2) = k_(2 r_2) x_(2 \, r_2 - 1), m_(2 \, r_2 - 1) dot.double(x)_(2 \, r_2 - 1) + c_(2 \, r_2 - 1) (dot(x)_(2 \, r_2 - 1)), med med med med med med med + k_(2 \, r_2 - 1) (x_(2 \, r_2 - 1) - x_(2 \, r_2 - 2)) = k_(2 r_2) (x_(2 r_2) - x_(2 \, r_2 - 1)), med med med med med med med med med med med med dots.v, m_21 dot.double(x)_21 + c_21 (dot(x)_21) + k_21 (x_21 - x_(1 r_1)) = k_22 (x_22 - x_21) + u) $)
 
 这也构成了 Duan (2021b) 提出的一类典型二阶 SFS。再次根据 Duan (2021b) 中的定理 3.2，上述系统 (6.80) 可以等价地转换为如下形式的 FAS：
 
@@ -727,11 +646,7 @@ m_21 dot.double(x)_21 + c_21 (dot(x)_21) + k_21 (x_21 - x_(1 r_1)) = k_22 (x_22 
 
 其中 $alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1)))$ 是连续函数，而 $beta_0$ 是非零标量。现在，将 (6.78) 与上述 (6.81) 结合，得到以下描述图 6.3 中系统 (c) 的方程组：
 
-#eqn("6.82", $ {m_11 dot.double(x)_11 + c_11 (dot(x)_11) + k_11 x_11 = k_12 (x_12 - x_11)\
-m_12 dot.double(x)_12 + c_12 (dot(x)_12) + k_12 (x_12 - x_11) = k_13 (x_13 - x_12)\
-med med med med med med dots.v\
-m_(1 r_1) dot.double(x)_(1 r_1) + c_(1 r_1) (dot(x)_(1 r_1)) + k_(1 r_1) (x_(1 r_1) - x_(1 \, r_1 - 1)) = k_21 (x_21 - x_(1 r_1))\
-x_(2 \, r_2)^((2 r_2)) = alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1))) + beta_0 (u + k_21 x_(1 \, r_1)) . $)
+#eqn("6.82", $ cases(m_11 dot.double(x)_11 + c_11 (dot(x)_11) + k_11 x_11 = k_12 (x_12 - x_11), m_12 dot.double(x)_12 + c_12 (dot(x)_12) + k_12 (x_12 - x_11) = k_13 (x_13 - x_12), med med med med med med dots.v, m_(1 r_1) dot.double(x)_(1 r_1) + c_(1 r_1) (dot(x)_(1 r_1)) + k_(1 r_1) (x_(1 r_1) - x_(1 \, r_1 - 1)) = k_21 (x_21 - x_(1 r_1)), x_(2 \, r_2)^((2 r_2)) = alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1))) + beta_0 (u + k_21 x_(1 \, r_1)) .) $)
 
 容易看出，上述系统 (6.82) 是 Duan (2021b) 提出的混合阶严格反馈系统。根据 Duan (2021b) 中的定理 3.3，上述系统 (6.82) 可以等价地转化为如下形式的全驱系统：
 
@@ -739,7 +654,7 @@ x_(2 \, r_2)^((2 r_2)) = alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1))) + beta_
 
 其中 $alpha_b (x_11^((0 tilde.op 2 (r_1 + r_2) - 1)))$ 是连续函数，且 $beta_b$ 是非零标量。因此，图 6.3 中的系统 (c) 也可以转化为一阶全局全驱系统。
 
-基于上述结论，我们可以进一步推出以下结论：图 6.3 中的系统 (b)，在每个子系统的质量和弹簧系数均大于零的情况下，可以转化为全局全驱系统，当且仅当力 $u_i \,$$i = 1 \, 2 \, dots.h \, eta \,$ 中至少有一个不恒为零。
+基于上述结论，我们可以进一步推出以下结论：图 6.3 中的系统 (b)，在每个子系统的质量和弹簧系数均大于零的情况下，可以转化为全局全驱系统，当且仅当力 $u_i \,$$i = 1 \, 2 \, dots.h \, eta $ 中至少有一个不恒为零。
 
 == 6.6 附加原理
 
@@ -750,7 +665,7 @@ x_(2 \, r_2)^((2 r_2)) = alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1))) + beta_
 #eqn("6.83", $ f_k \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) & = sum_(l = 1)^omega f_(k l) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) \,\
  &  & #h(2em) #h(2em) #h(2em) k = 1 \, 2 \, dots.h \, n \, $)
 
-其中 $omega gt.eq 1$ 是整数，$f_(k l) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) in bb(R)^r \, med k = 1 \, 2$$\, dots.h \,$$n \, med l = 1 \, 2$$\, dots.h \,$$omega \,$ 是一组充分光滑的向量函数。
+其中 $omega gt.eq 1$ 是整数，$f_(k l) \( x_i^(\( 0 tilde.op m_i - 1 \)) upright(|)_(i = 1 tilde.op k) \, zeta \, t \) in bb(R)^r \, med k = 1 \, 2$$\, dots.h \,$$n \, med l = 1 \, 2$$\, dots.h \,$$omega $ 是一组充分光滑的向量函数。
 
 由上述定理 6.6，我们可以容易地得到以下结果。
 
@@ -758,7 +673,7 @@ x_(2 \, r_2)^((2 r_2)) = alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1))) + beta_
 
 #eqn("6.84", $ x_(1 tilde.op n) = T \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) \, $)
 
-使得混合阶严格反馈系统 (6.33)，其中 $f_k$,$k = 1 \, 2 \, dots.h \, n \,$ 由 (6.83) 给出，可以等价变换为以下全驱系统：
+使得混合阶严格反馈系统 (6.33)，其中 $f_k$,$k = 1 \, 2 \, dots.h \, n $ 由 (6.83) 给出，可以等价变换为以下全驱系统：
 
 #eqn("6.85", $ z^(\( p \)) = sum_(l = 1)^omega h_l \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) + L \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) u \, $)
 
@@ -770,11 +685,11 @@ x_(2 \, r_2)^((2 r_2)) = alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1))) + beta_
 
 #eqn("6.87", $ h_l \( z^(\( 0 tilde.op p - 1 \)) \, zeta \, t \) = L_(0 tilde.op n - 1) mat(delim: "[", f_(1 l)^(\( p_(2 tilde.op n) \)) \( z^(\( 0 tilde.op m_1 - 1 \)) \, zeta \, t \); f_(2 l)^(\( p_(3 tilde.op n) \)) \( x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \)) \, zeta \, t \); dots.v; f_(n - 1 \, l)^(\( m_n \)) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n - 1) \, zeta \, t \); f_(n \, l) \( x_i^(\( 0 tilde.op m_i - 1 \)) |_(i = 1 tilde.op n) \, zeta \, t \)) \, $)
 
-其中 $L_0 = I \,$，且
+其中 $L_0 = I $，且
 
 #eqn("6.88", $ L_k = G_1 G_2 dots.h.c G_k \, thin k = 1 \, 2 \, dots.h \, n - 1 \, $)
 
-并且在 (6.86)–(6.87) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n \,$ 及其导数由变换 (6.84) 给出。
+并且在 (6.86)–(6.87) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n $ 及其导数由变换 (6.84) 给出。
 
 *证明* 通过应用定理 6.5，该结果容易得证。利用关系 (6.83)，公式 (6.48) 变为
 
@@ -795,13 +710,13 @@ x_(2 \, r_2)^((2 r_2)) = alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1))) + beta_
 
 #eqn("6.89", $ f_k (x_(1 tilde.op k) \, zeta \, t) = sum_(l = 1)^omega f_(k l) (x_(1 tilde.op k) \, zeta \, t) \, thin k = 1 \, 2 \, dots.h \, n \, $)
 
-其中 $omega gt.eq 1$ 是整数，$f_(k l) (x_(1 tilde.op i) \, zeta \, t) in bb(R)^r \, med i = 1 \, 2$$\, dots.h \,$$n \, med l = 1 \, 2$$\, dots.h \,$$omega \,$ 是一组充分光滑的向量函数。应用定理 6.7，立即得到以下推论。
+其中 $omega gt.eq 1$ 是整数，$f_(k l) (x_(1 tilde.op i) \, zeta \, t) in bb(R)^r \, med i = 1 \, 2$$\, dots.h \,$$n \, med l = 1 \, 2$$\, dots.h \,$$omega $ 是一组充分光滑的向量函数。应用定理 6.7，立即得到以下推论。
 
 *推论 6.3* 设条件 6.1 满足，则存在一个可逆变换
 
 #eqn("6.90", $ x_(1 tilde.op n) = T \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) \, $)
 
-使得一阶严格反馈系统 (6.1)，其中 $f_k$,$k = 1 \, 2 \, dots.h \, n \,$ 由 (6.89) 给出，可以等价地变换为以下全驱系统：
+使得一阶严格反馈系统 (6.1)，其中 $f_k$,$k = 1 \, 2 \, dots.h \, n $ 由 (6.89) 给出，可以等价地变换为以下全驱系统：
 
 #eqn("6.91", $ z^(\( n \)) = sum_(l = 1)^omega h_l \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) + L \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) u \, $)
 
@@ -813,19 +728,15 @@ x_(2 \, r_2)^((2 r_2)) = alpha_0 (x_(2 \, r_2)^((0 tilde.op 2 r_2 - 1))) + beta_
 
 #eqn("6.93", $ h_l \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) = L_(0 tilde.op n - 1) mat(delim: "[", f_(1 l)^(\( n - 1 \)) \( z \, zeta \, t \); f_(2 l)^(\( n - 2 \)) \( z \, x_2 \, zeta \, t \); dots.v; dot(f)_(n - 1 \, l) \( x_(1 tilde.op n - 1) \, zeta \, t \); f_(n l) \( x_(1 tilde.op n) \, zeta \, t \)) \, thin $)
 
-其中 $L_0 = I \,$ 和 $L_k \,$$k = 1 \, 2 \, dots.h \, n - 1 \,$ 由 (6.88) 给出，并且在 (6.92)–(6.93) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n \,$ 及其导数由变换 (6.90) 给出。
+其中 $L_0 = I $ 和 $L_k \,$$k = 1 \, 2 \, dots.h \, n - 1 $ 由 (6.88) 给出，并且在 (6.92)–(6.93) 中，$x_k \, #h(0em) k = 2 \, 3 \, dots.h \, n $ 及其导数由变换 (6.90) 给出。
 
 现在让我们考虑以下带有不确定性的严格反馈系统：
 
-#eqn("6.94", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + Delta f_1 \( x_1 \, zeta \, t \) + G_1 x_2\
-dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + Delta f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + G_2 x_3\
-quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v\
-dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + Delta f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + G_(n - 1) x_n\
-dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + Delta f_n \( x_(1 tilde.op n) \, zeta \, t \) + G_n \( x_(1 tilde.op n) \, zeta \, t \) u \, $)
+#eqn("6.94", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + Delta f_1 \( x_1 \, zeta \, t \) + G_1 x_2, dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + Delta f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + G_2 x_3, quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v, dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + Delta f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + G_(n - 1) x_n, dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + Delta f_n \( x_(1 tilde.op n) \, zeta \, t \) + G_n \( x_(1 tilde.op n) \, zeta \, t \) u) $)
 
-其中 $Delta f_i \( x_(1 tilde.op i) \, zeta \, t \) in bb(R)^r \,$$i = 1 \, 2 \, dots.h \, n \,$ 表示不确定性，其他变量如前所述。
+其中 $Delta f_i \( x_(1 tilde.op i) \, zeta \, t \) in bb(R)^r \,$$i = 1 \, 2 \, dots.h \, n $ 表示不确定性，其他变量如前所述。
 
-现在，让我们取 $omega = 2 \,$ 和
+现在，让我们取 $omega = 2 $ 和
 
 #eq0($ f_(k 1) \( x_(1 tilde.op k) \, zeta \, t \) & = f_k \( x_(1 tilde.op k) \, zeta \, t \) \,\
 f_(k 2) \( x_(1 tilde.op k) \, zeta \, t \) & = Delta f_k \( x_(1 tilde.op k) \, zeta \, t \) \, thin k = 1 \, 2 \, dots.h \, n - 1 . $)
@@ -848,7 +759,7 @@ Delta h \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) & = L_(0 tilde.op n - 1) m
 #eqn("6.98", $ h \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) & = L_(0 tilde.op n - 1) mat(delim: "[", f_1^(\( n - 1 \)) \( z \, zeta \, t \); f_2^(\( n - 2 \)) \( z \, x_2 \, zeta \, t \); dots.v; dot(f)_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \); f_n \( x_(1 tilde.op n) \, zeta \, t \)) \,\
 Delta h \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) & = L_(0 tilde.op n - 1) mat(delim: "[", Delta f_1^(\( n - 1 \)) \( z \, zeta \, t \); Delta f_2^(\( n - 2 \)) \( z \, x_2 \, zeta \, t \); dots.v; Delta dot(f)_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \); Delta f_n \( x_(1 tilde.op n) \, zeta \, t \)) \, $)
 
-其中 $L_0 = I \,$ 和 $L_k \,$$k = 1 \, 2 \, dots.h \, n - 1 \,$ 由 (6.88) 给出。
+其中 $L_0 = I $ 和 $L_k \,$$k = 1 \, 2 \, dots.h \, n - 1 $ 由 (6.88) 给出。
 
 上述命题为进一步研究基于全驱系统方法的不确定严格反馈系统的鲁棒控制提供了基础结果。
 
@@ -856,19 +767,15 @@ Delta h \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) & = L_(0 tilde.op n - 1) m
 
 为方便起见，让我们考虑以下具有多项式扰动的一阶 SFS：
 
-#eqn("6.99", $ {dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + G_1 x_2 + p^(n - 2) (t)\
-dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + G_2 x_3 + p^(n - 3) (t)\
-quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v\
-dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + G_(n - 1) x_n + p^0 (t)\
-dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + G_n \( x_(1 tilde.op n) \, zeta \, t \) u \, $)
+#eqn("6.99", $ cases(dot(x)_1 = f_1 \( x_1 \, zeta \, t \) + G_1 x_2 + p^(n - 2) (t), dot(x)_2 = f_2 \( x_(1 tilde.op 2) \, zeta \, t \) + G_2 x_3 + p^(n - 3) (t), quad #h(0em) #h(0em) #h(0em) #h(0em) #h(0em) dots.v, dot(x)_(n - 1) = f_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \) + G_(n - 1) x_n + p^0 (t), dot(x)_n = f_n \( x_(1 tilde.op n) \, zeta \, t \) + G_n \( x_(1 tilde.op n) \, zeta \, t \) u) $)
 
-其中 $x_i in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n \,$ 是状态向量，$u in bb(R)^r$ 是控制输入，$G_i in bb(R)^(r times r)$, $i = 1 \, 2 \, dots.h \, n - 1 \,$ 是常数非奇异矩阵，$f_i \( x_(1 tilde.op i) \, zeta \, t \) in bb(R)^r$ 和 $G_n \( x_(1 tilde.op n) \, zeta \, t \) in bb(R)^(r times r)$ 是充分光滑函数，且
+其中 $x_i in bb(R)^r$, $i = 1 \, 2 \, dots.h \, n $ 是状态向量，$u in bb(R)^r$ 是控制输入，$G_i in bb(R)^(r times r)$, $i = 1 \, 2 \, dots.h \, n - 1 $ 是常数非奇异矩阵，$f_i \( x_(1 tilde.op i) \, zeta \, t \) in bb(R)^r$ 和 $G_n \( x_(1 tilde.op n) \, zeta \, t \) in bb(R)^(r times r)$ 是充分光滑函数，且
 
 #eq0($ p^k (t) = d_(k 0) + d_(k 1) t + dots.h.c + d_(k k) t^k \, thin k = 0 \, 1 \, dots.h \, n - 2 \, $)
 
 其系数未知，是一系列表示系统中扰动的未知多项式。
 
-现在，让我们取 $omega = 2 \,$ 并
+现在，让我们取 $omega = 2 $ 并
 
 #eq0($ f_(k 1) \( x_(1 tilde.op k) \, zeta \, t \) & = f_k \( x_(1 tilde.op k) \, zeta \, t \) \,\
 f_(k 2) \( x_(1 tilde.op k) \, zeta \, t \) & = p^(n - k - 1) (t) \, thin k = 1 \, 2 \, dots.h \, n - 1 . $)
@@ -901,7 +808,7 @@ f_(k 2) \( x_(1 tilde.op k) \, zeta \, t \) & = p^(n - k - 1) (t) \, thin k = 1 
 
 #eqn("6.105", $ h_n \( z^(\( 0 tilde.op n - 1 \)) \, zeta \, t \) = L_(0 tilde.op n - 1) mat(delim: "[", f_1^(\( n - 1 \)) \( z \, zeta \, t \); f_2^(\( n - 2 \)) \( z \, x_2 \, zeta \, t \); dots.v; dot(f)_(n - 1) \( x_(1 tilde.op n - 1) \, zeta \, t \); f_n \( x_(1 tilde.op n) \, zeta \, t \)) \, thin $)
 
-其中 $L_0 = I \,$ 和 $L_k \,$$k = 1 \, 2 \, dots.h \, n - 1 \,$ 由 (6.88) 给出。
+其中 $L_0 = I $ 和 $L_k \,$$k = 1 \, 2 \, dots.h \, n - 1 $ 由 (6.88) 给出。
 
 上述结果蕴含一个非常重要的事实，即，尽管状态空间模型 (6.99) 受到多项式扰动的影响，所导出的 FAS 不含扰动。当我们只对 $z = x_1$ 感兴趣时，这一点变得至关重要。在工程中，常遇到常值扰动，它对应于某些值的“漂移”，有时称为阶跃扰动。一阶扰动 $d (t) = d_1 t + d_0$ 也很常见，称为斜率扰动或斜坡扰动。根据泰勒级数展开理论，任何函数都可以用多项式逼近，因此一般扰动也可以用多项式 $p^k (t)$ 逼近。由于这些事实，上述 FAS 方法的抗扰动特性确实至关重要。
 

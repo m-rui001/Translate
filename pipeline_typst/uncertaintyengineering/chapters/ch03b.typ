@@ -186,7 +186,7 @@ MAFDS 实验测试所用的试验台见图 3.22b。它由一个固定在振动�
 
 #eqn("3.24", $ (dif F)/F = (dif p)/(p - p_e) + (dif A)/A. $)
 
-把微分记号 $"d"$ 替换为设计点处的差分 $Delta$，得到
+把微分记号 $dif$ 替换为设计点处的差分 $Delta$，得到
 
 #eqn("3.25", $ (Delta F)/F_0 approx (Delta p)/(p_0 - p_e) + (Delta A)/A_0. $)
 

@@ -79,7 +79,7 @@ Marler（1961）确认了信号的四种功能：标识符、指示符、规定�
 用于三角定位或更好的耦合）。如果专注于声学信号，大象会张开耳朵并沿声音的大致方向前后扫动头部。经 Springer Nature 许可转载。Biotremology: Studying vibrational behavior, edited by P. S. M Hill, R. Lakes-Harlan, V. Mazzoni. P. M. Narins, M. Virant-Doberlet and A. Wessel, pp. 259–276, Vibrational communication in Elephants: A case for bone conduction, C. O’Connell-Rodwell, X. Guan and S. Puria; https://link.springer.com/chapter/10.1007/978-3-030- 22293-2\_13. \# Springer Nature, 2019. 版权所有
 
 #imgfig("11.7", [大象振动探测姿势。(a) 为探测信号，大象似乎完全集中于通过象鼻中的感受器进行躯体感觉探测。其耳朵放松，表明未进行空气传播信号的评估。(b) 大象振动探测姿势，其中它似乎正在利用趾甲和象鼻来评估地面传播的信号。同样，其耳朵未完全伸展。这表明它同时利用通过趾甲的骨传导和通过象鼻中帕西尼小体的躯体感觉通路进行信号探测。大象也可能前倾伏于前腿上，耳朵平贴，有时将一只前足抬离地面（可能], "assets/figs/fig_11_7.png")
-#imgfig("11.9", [振动信号发送者的通信行为类型。发送信号的狼蛛科狼蛛与同种接收者建立振动通信，即使接收者与发送者不在同一基底上也是如此。同样，进行振动通信的猎物（例如飞虱）和声学定向的寄生者（例如，], "assets/figs/fig_11_9.png")
+#imgfig("11.9", [振动信号发送者的通信行为类型。发送信号的狼蛛科狼蛛与同种接收者建立振动通信，即使接收者与发送者不在同一基底上也是如此。同样，进行振动通信的猎物（例如飞虱）和声学定向的寄生者（例如，茧蜂）正在窃听蜘蛛，从而建立复杂的通信网络。经 Elsevier 许可转载。Hill P SM, Wessel A (2016). Biotremology. Current Biology 26, R181–R191; https://doi.org/10.1016/j.cub.2016.01.054。© Elsevier, 2016。版权所有。], "assets/figs/fig_11_9.png")
 Mazzoni et al. 2014; Gordon et al. 2019）。在生态系统层面上，我们已经开始思考并研究一个完整的复杂多层级振动景观（Šturm et al. 2021）。
 
 尽管接收机制对振动交流的研究十分重要，但目前它们是生物振动学中了解最少的方面。节肢动物的体制中——在每个体节和腿的每个关节处——都有机械敏感性牵张器官（弦音器官），负责身体和运动控制，但也可能拾取环境振动。在某些类群中，如蝗虫、蟋蟀和蝉，弦音器官已演化为耳朵，其鼓膜附着在牵张器官的一端。据推测，在每一个此类案例中，这些听觉器官都通过振动感受器这一演化中间阶段转变而来，即振动接收在演化上比听觉更为古老。

@@ -1148,7 +1148,7 @@ $0 lt.eq epsilon.alt lt.eq 1$。一个#strong[随机性 $epsilon.alt$-无前缀
 (randomized $epsilon.alt$-prefix-free)] 编码是一个函数
 $r p f : cal(K) times cal(M) arrow.r cal(X)_(""_(> 0))^(lt.eq ell)$，使得对于任意
 $m_0 \, m_1 in cal(M)$，$m_0 eq.not m_1$，我们都有：
-$ Pr #scale(x: 120%, y: 120%)[[] r p f ( k \, m_0 ) tilde.op r p f ( k \, m_1 ) #scale(x: 120%, y: 120%)[]] lt.eq epsilon.alt $
+$ Pr [ r p f ( k \, m_0 ) tilde.op r p f ( k \, m_1 ) ] lt.eq epsilon.alt $
 这里的概率取决于从 $cal(K)$ 中随机选取的 $k$。
 
 ]
@@ -1643,11 +1643,7 @@ $upright("PMAC")_0$ 是增量的。
 ]
 == 一个有趣的应用：在加密数据上进行搜索
 
-待写。
-
 == 笔记
-
-对文献的引用有待补充。
 
 == 练习
 

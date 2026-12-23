@@ -99,17 +99,24 @@
     columns: (1fr, auto),
     column-gutter: 10pt,
     align(center + horizon, body),
-    align(right + horizon, text(size: 9.0pt, fill: ink-soft)[（#num）]),
+    align(right + horizon, text(size: 9.0pt, fill: ink-soft)[#if num != "" [（#num）]]),
   )
 ]
 
 // ---------- 图块 ----------
+#let fitimg(src, width: 80%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 #let fig(num, cap) = {
   let entry = fig-map.at(num, default: none)
   block(width: 100%, breakable: false, above: 0.95em, below: 0.95em)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.72em)
     #if entry != none {
-      align(center, image(entry.at(0), width: entry.at(1) * 100%))
+      align(center, fitimg(entry.at(0), width: entry.at(1) * 100%))
     } else {
       align(center)[#text(fill: red)[［缺图 #num］]]
     }

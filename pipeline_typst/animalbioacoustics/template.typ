@@ -119,6 +119,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.8em, first-line-indent: (amount: 2em, all: true))
   set heading(numbering: none)
   show heading: set text(font: sans, weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     block(above: 0.1em, below: 1.05em, width: 100%)[

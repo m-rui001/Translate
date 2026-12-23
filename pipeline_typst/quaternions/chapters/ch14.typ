@@ -84,9 +84,9 @@ $ (p,q)_2 = (-1)^(((p-1)(q-1))/4). $
 最后一个等式由二次互反律得出。□
 
 希尔伯特互反律相较于二次互反律有若干美学上的优点。首先，它写起来更简单！此外，希尔伯特认为他的互反律可视为柯西积分定理的一种类比，表达了将积分写成留数之和的关系（注 14.6.4）。对所有位取标准化乘积为 $1$ 的现象也十分自然：若对 $x in bb(Q)^times$ 和素数 $p$ 定义标准化绝对值
-$ abs(x)_p := p^(-v_p(x)) $，
+$ abs(x)_p := p^(-v_p(x)) ，$
 并令 $abs(x)_infinity$ 为通常的阿基米德绝对值，则由 $bb(Z)$ 中的唯一分解可得
-$ product_(v) abs(x)_v = 1 $。
+$ product_(v) abs(x)_v = 1 。$
 显然，这称为 $bb(Q)$ 的乘积公式。
 
 由四元数代数与三元二次型之间的密切联系，我们得到以下推论。
@@ -126,10 +126,10 @@ $ B = (q^diamond, D^diamond mid bb(Q)) $
 由定理 14.2.9，存在满足条件 (14.2.11)–(14.2.12) 的素数，因为成为二次非剩余是关于 $q^diamond$ 的同余条件，因而也是关于 $q$ 模 $p$ 的同余条件。
 
 现在验证 $op("Ram") B = Sigma$。由符号的选取，$(q^diamond, D^diamond)_infinity = u$，并且对所有 $p nmid 2D q$，有 $(q^diamond, D^diamond)_p = 1$。由 (14.2.11)，对所有奇素数 $p mid D$，有
-$ (q^diamond, D^diamond)_p = frac(q^diamond, p) = -1 $。
+$ (q^diamond, D^diamond)_p = frac(q^diamond, p) = -1 。$
 
 当 $p = 2$ 时，根据偶数希尔伯特符号的计算 (12.4.13)，若 $2 mid D$，则 $(q^diamond, D^diamond)_2 = -1$；否则 $(q^diamond, D^diamond)_2 = 1$。这说明
-$ Sigma subset.eq op("Ram") B subset.eq Sigma c u p \{q\} $。
+$ Sigma subset.eq op("Ram") B subset.eq Sigma c u p \{q\} 。$
 
 最后一个符号 $(q^diamond, D^diamond)_q$ 由希尔伯特互反律（命题 14.2.1）确定：因为 $|Sigma|$ 已经是偶数，所以必须有 $(q^diamond, D^diamond)_q = 1$。因此，四元数代数
 $ B := (q^diamond, D^diamond mid bb(Q)) $
@@ -144,7 +144,7 @@ $ B := (q^diamond, D^diamond mid bb(Q)) $
 (iii) 若 $D = p equiv 1 "mod" 4$，取 $b = -p$ 且 $a = -q$，其中 $q equiv 3 "mod" 4$ 是满足 $frac(q,p) = -1$ 的素数。
 
 在情形 (iii) 中，由二次互反律，
-$ frac(-p, q) = -frac(q, p) = 1 $，
+$ frac(-p, q) = -frac(q, p) = 1 ，$
 因此 $B$ 在 $p$ 处确实不分歧。在上面定理 14.2.7 的证明中，我们需要更严格的条件 $q equiv 3 "mod" 8$；但重新查看偶数希尔伯特符号表 (12.4.16)，由于 $b = -p equiv -1, 3 "mod" 8$，我们可以自由取 $a = -q equiv 1, -3 "mod" 8$，所以只需 $q equiv 3 "mod" 4$。
 
 类似地，对于由两个不同素数之积构成的判别式 $D$：
@@ -190,7 +190,7 @@ $ a x^2 + b y^2 + c z^2 = 0 $
 存在非平凡解 $x, y, z in bb(Q)$，当且仅当 $a, b, c$ 不全同号，并且 $-a b, -b c, -a c$ 分别是模 $|c|, |a|, |b|$ 的二次剩余。]
 
 *证明.* 首先，解的存在条件是必要的。符号条件是实数域上存在解的必要条件。若 $a x^2 + b y^2 + c z^2 = 0$ 且 $x, y, z in bb(Q)$ 不全为零，则经缩放可设 $x, y, z in bb(Z)$ 且 $gcd(x, y, z) = 1$；若 $p mid c$，则 $p nmid y$（否则 $p mid x$ 且 $p mid z$，与互素条件矛盾），所以
-$ (x/y)^2 equiv (-b/a) "mod" |c| $，
+$ (x/y)^2 equiv (-b/a) "mod" |c| ，$
 且 $-b a$ 是模 $|c|$ 的二次剩余。其余条件由对称性得到。
 
 那么假设这些条件成立。两边同乘并按平方数缩放（习题 14.8），可设 $a, b$ 无平方因子（但不一定互素），且 $c = -1$；我们要寻找方程 $a x^2 + b y^2 = z^2$ 的一个非平凡解。若 $a in bb(Q)^(times 2)$，则结论成立。否则，我们需要解
@@ -202,7 +202,7 @@ $ frac(z^2 - a x^2, y^2) = b = op("Nm")_(bb(Q)(sqrt(a))/bb(Q))(frac(z + x s q r 
 我们还可设 $|a| le |b|$。
 
 对 $m = |a| + |b|$ 作完全归纳。若 $m = 2$，则需考虑方程 $pm x^2 pm y^2 = z^2$，其中两个负号同时出现的情形已排除；其余每种情形都有解。现在设 $m > 2$，于是 $|b| ge 2$；取素数 $p mid b$。由假设，存在整数 $t, b'$ 使得 $t^2 = a + bb'$；选取一个较小的剩余后，可设 $|t| < |b|/2$。因此
-$ bb' = t^2 - a = op("Nm")_(F/bb(Q))(t + sqrt(a)) $，
+$ bb' = t^2 - a = op("Nm")_(F/bb(Q))(t + sqrt(a)) ，$
 故 $bb'$ 是 $F$ 中的范数。因此 $b$ 是范数，当且仅当 $b'$ 是范数。但是
 $ |b'| = frac(|t^2 - a|, |b|) le frac(|b|, 4) + 1 < |b| $
 因为 $|b| ge 2$。

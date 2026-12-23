@@ -139,11 +139,11 @@
 
 #sec("16.8")[零工工作将如何影响整个经济]
 
-零工经济——通过 Uber、Lyft、TaskRabbit、DoorDash、Handy、Upwork 和 MTurk 等平台工作——由独立生产者组成，他们出售完成的任务，而非向雇主出租劳动时间。调整前几章模型，表示平台所有者与零工工作者之间的关系，以及由资本主义部门和零工部门组成的“整个经济”（见第 13 章导言所述模型）。对后者，你可能想用 \#link("https://bowles-halliday.github.io/bh-textbook/graphs/fig15-15.html")[https://bowles-halliday.github.io/bh-textbook/graphs/fig15-15.html] 的工具说明模型。
+零工经济——通过 Uber、Lyft、TaskRabbit、DoorDash、Handy、Upwork 和 MTurk 等平台工作——由独立生产者组成，他们出售完成的任务，而非向雇主出租劳动时间。调整前几章模型，表示平台所有者与零工工作者之间的关系，以及由资本主义部门和零工部门组成的“整个经济”（见第 13 章导言所述模型）。对后者，你可能想用 #link("https://bowles-halliday.github.io/bh-textbook/graphs/fig15-15.html")[https://bowles-halliday.github.io/bh-textbook/graphs/fig15-15.html] 的工具说明模型。
 
 #sec("16.9")[人工智能与机器人的整个经济效应]
 
-调整整个经济模型（第 13 章导言所述）以研究人工智能和机器人对工资、就业和不平等水平的可能影响。这应包括解释模型哪些参数可能受影响，以及这些变化如何改变模型长期均衡。你可能想用 \#link("https://bowles-halliday.github.io/bh-textbook/graphs/fig15-15.html")[https://bowles-halliday.github.io/bh-textbook/graphs/fig15-15.html] 的工具说明模型。注意模型中只有一种劳动，因此不要求你考虑 AI 或机器人可能是一种劳动的互补品和另一种劳动的替代品这一事实。
+调整整个经济模型（第 13 章导言所述）以研究人工智能和机器人对工资、就业和不平等水平的可能影响。这应包括解释模型哪些参数可能受影响，以及这些变化如何改变模型长期均衡。你可能想用 #link("https://bowles-halliday.github.io/bh-textbook/graphs/fig15-15.html")[https://bowles-halliday.github.io/bh-textbook/graphs/fig15-15.html] 的工具说明模型。注意模型中只有一种劳动，因此不要求你考虑 AI 或机器人可能是一种劳动的互补品和另一种劳动的替代品这一事实。
 
 #fig("16.1")[比阿特丽斯·韦布（1858—1943）是一位英国经济学家，创造了“集体谈判”一词。][#picimg("figures/fig16_1.png", 2.5cm)]
 

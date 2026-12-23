@@ -43,6 +43,7 @@
   set par(justify: true, leading: 0.86em, spacing: 0.78em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
 
   show heading.where(level: 1): it => block(above: 0.55cm, below: 0.9em, width: 100%, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)

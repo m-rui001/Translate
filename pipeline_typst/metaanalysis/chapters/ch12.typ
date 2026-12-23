@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(12)
+#counter(math.equation).update(0)
 = 第 12 章　网络荟萃分析 <netwma>
 
 #fig-block((image("../figures/ch12_ch12-0002_network.jpg", width: 100%),), none)
@@ -72,7 +74,7 @@ $ "Var" (hat(θ)_("A,C")^("indirect") ) = "Var" (hat(θ)_("B,A")^("direct") ) + 
 
 关键问题是，虽然（随机）试验的参与者#strong[偶然]被分配到一种治疗条件（例如 A 和 B），但试验条件本身并不是在我们的网络中随机选择的。这当然是合乎逻辑的。将参与者随机分配到试验的几种条件之一通常没有问题。然而，很难想象研究人员在开展研究之前通过掷骰子等方式确定试验中使用的治疗条件。在网络荟萃分析中，所选试验条件的组成几乎不会遵循随机模式。
 
-对于网络元分析模型\_本身\_@dias2018network[第 1 章]#h(0pt)来说，这并不构成问题。只有当试验中特定比较的选择或不选择取决于该比较的真实效果@dias2013evidence#h(0pt)时，我们的网络荟萃分析模型才会出现偏差。这个说法相当抽象，所以让我们详细说明一下。
+对于网络元分析模型_本身_@dias2018network[第 1 章]#h(0pt)来说，这并不构成问题。只有当试验中特定比较的选择或不选择取决于该比较的真实效果@dias2013evidence#h(0pt)时，我们的网络荟萃分析模型才会出现偏差。这个说法相当抽象，所以让我们详细说明一下。
 
 我们刚才提到的要求源自网络元分析的#strong[传递性]假设。关于这是否是网络荟萃分析特有的假设，或者仅仅是传统成对荟萃分析中假设的延伸，文献中存在分歧。分歧也可能部分是由于文献@dias2018network#h(0pt)；@efthimiou2016getreal#h(0pt)；@song2009methodological#h(0pt)；@lu2009modeling#h(0pt)中术语的使用不一致造成的。
 
@@ -130,7 +132,7 @@ $ θ_("A,B")^("indirect") = θ_("A,B")^("direct") $ <eq-nw3>
 
 == 12.2　Frequentist 网络元分析 <frequentist-ma>
 
-下面，我们将描述如何使用 #strong[{netmeta}] 包@nemeta#h(0pt) 执行网络元分析。该软件包允许在#strong[频率论]框架内估计网络元分析模型。 #strong[{netmeta}] 使用的方法源自图论技术，该技术最初是为电力网络@rucker2012network#h(0pt)开发的。
+下面，我们将描述如何使用 #strong[netmeta] 包@nemeta#h(0pt) 执行网络元分析。该软件包允许在#strong[频率论]框架内估计网络元分析模型。 #strong[netmeta] 使用的方法源自图论技术，该技术最初是为电力网络@rucker2012network#h(0pt)开发的。
 
 #callout("boxinfo", [#strong[概率论的频率解释]])[
 #v(2.0mm)
@@ -143,9 +145,9 @@ $ θ_("A,B")^("indirect") = θ_("A,B")^("direct") $ <eq-nw3>
 
 === 12.2.1　图论模型
 
-现在让我们描述如何制定在 #strong[{netmeta}] 包中实现的网络元分析模型。想象一下，我们已经从多项试验中收集了效应量数据。然后，我们遍历所有$K$试验并计算研究中包含的治疗比较的总数。成对比较的次数用 $M$ 表示。
+现在让我们描述如何制定在 #strong[netmeta] 包中实现的网络元分析模型。想象一下，我们已经从多项试验中收集了效应量数据。然后，我们遍历所有$K$试验并计算研究中包含的治疗比较的总数。成对比较的次数用 $M$ 表示。
 
-然后，我们计算每个比较 $m$ 的效应大小 $hat(θ)_m$，并将所有效应大小收集到向量 $bold(hat(θ)) = (hat(θ)_1, hat(θ)_2, …, hat(θ)_M)$ 中。为了运行网络荟萃分析，我们现在需要一个模型来描述如何生成观察到的效应大小向量$bold(hat(θ))$。在#strong[{netmeta}]中，使用以下模型@schwarzer2015meta[第 8 章]#h(0pt)：
+然后，我们计算每个比较 $m$ 的效应大小 $hat(θ)_m$，并将所有效应大小收集到向量 $bold(hat(θ)) = (hat(θ)_1, hat(θ)_2, …, hat(θ)_M)$ 中。为了运行网络荟萃分析，我们现在需要一个模型来描述如何生成观察到的效应大小向量$bold(hat(θ))$。在#strong[netmeta]中，使用以下模型@schwarzer2015meta[第 8 章]#h(0pt)：
 
 $ bold(hat(θ)) =bold(X) bold(θ)_("treat") + bold(ε) $ <eq-nw4>
 
@@ -172,11 +174,11 @@ $ bold(hat(θ)) &= bold(X) bold(θ)_("treat") + bold(ε) \ mat(delim: "[", hat(�
 
 总体而言，最多会有 $n-1$ 独立治疗比较，但我们的模型始终必须估计 $n$ 治疗在 $bold(θ)_("treat")$ 中的真实效果。因此，该矩阵没有满秩。 $bold(X)$ 没有满秩意味着它不是#strong[可逆的]；因此，无法使用（加权）最小二乘法直接估计$bold(θ)_("treat")$。
 
-这就是 #strong[{netmeta}] 中实现的 #strong[图论] 方法提供的解决方案。我们将为您省去这种方法背后繁琐的数学细节，特别是因为 #strong[{netmeta}] 包无论如何都会为我们完成繁重的工作。我们只提一下，这种方法涉及构建所谓的 #strong[Moore-Penrose 伪逆矩阵]，然后允许使用加权最小二乘法计算我们的网络模型的拟合值。
+这就是 #strong[netmeta] 中实现的 #strong[图论] 方法提供的解决方案。我们将为您省去这种方法背后繁琐的数学细节，特别是因为 #strong[netmeta] 包无论如何都会为我们完成繁重的工作。我们只提一下，这种方法涉及构建所谓的 #strong[Moore-Penrose 伪逆矩阵]，然后允许使用加权最小二乘法计算我们的网络模型的拟合值。
 
 该程序还负责#strong[多臂]研究，这些研究有助于进行不止一项配对比较（即比较两种以上条件的研究）。多臂比较是#strong[相关的]，因为至少一个条件被比较多次（第 3.5.2 节）。这意味着多臂研究比较的精度被人为地提高——除非我们的模型考虑到了这一点。
 
-该模型还允许我们纳入研究间异质性的估计。与“传统”随机效应模型 (第 4.1.2 节) 一样，这是通过将估计的异质性方差 $hat(τ)^2$ 添加到比较方差 $m$: $s^2_m + hat(τ)^2$ 来实现的。在 #strong[{netmeta}] 包中，使用 DerSimonian-Laird 估计器 @jackson2013matrix[see also Estimators of the Between-Study Heterogeneity]#h(0pt) 的改编版本来估计 $τ^2$ 值。
+该模型还允许我们纳入研究间异质性的估计。与“传统”随机效应模型 (第 4.1.2 节) 一样，这是通过将估计的异质性方差 $hat(τ)^2$ 添加到比较方差 $m$: $s^2_m + hat(τ)^2$ 来实现的。在 #strong[netmeta] 包中，使用 DerSimonian-Laird 估计器 @jackson2013matrix[see also Estimators of the Between-Study Heterogeneity]#h(0pt) 的改编版本来估计 $τ^2$ 值。
 
 还可以计算出$I^2$的等价物，它现在代表我们网络中#strong[不一致性]的数量。就像希金斯和汤普森的公式一样（参见第 5.1.2 节），这个$I^2$版本源自$Q$。然而，在网络荟萃分析中，$Q$转化为#strong[网络]中的总异质性（也用$Q_("total")$表示）。因此，使用以下公式：
 
@@ -191,7 +193,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 === 12.2.2　#emph[R] 中的频率论网络元分析
 
-在完成所有这些输入之后，是时候进行实践示例了。下面，我们将使用#strong[{netmeta}]来进行我们自己的网络元分析。与往常一样，我们首先安装包，然后从库中加载它。
+在完成所有这些输入之后，是时候进行实践示例了。下面，我们将使用#strong[netmeta]来进行我们自己的网络元分析。与往常一样，我们首先安装包，然后从库中加载它。
 
 #r-code("library(netmeta)")
 
@@ -203,18 +205,18 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 #callout("boxdmetar", [#strong[“TherapyFormats”数据集]])[
 #v(2.0mm)
 
-`TherapyFormats` 数据集是 #strong[{dmetar}] 包的一部分。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(TherapyFormats)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。
+`TherapyFormats` 数据集是 #strong[dmetar] 包的一部分。如果您已安装 #strong[dmetar] 并从库中加载它，则运行 `data(TherapyFormats)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。
 
 #v(2.0mm)
 
-如果您还没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/TherapyFormats.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+如果您还没有安装#strong[dmetar]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/TherapyFormats.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 让我们看一下数据。
 
 #r-code("library(dmetar)\ndata(TherapyFormats)\n\nhead(TherapyFormats[1:5])")
 
-- 第二列`TE`包含所有比较的效果大小，以及`seTE`相应的标准误差。要使用 #strong[{netmeta}]，我们数据集中的所有效应大小都必须预先计算。在第 3 章中，我们已经介绍了如何计算最常见的效应大小，并且可以在第 17 章中找到其他工具。
+- 第二列`TE`包含所有比较的效果大小，以及`seTE`相应的标准误差。要使用 #strong[netmeta]，我们数据集中的所有效应大小都必须预先计算。在第 3 章中，我们已经介绍了如何计算最常见的效应大小，并且可以在第 17 章中找到其他工具。
 - `treat1` 和 `treat2` 代表正在比较的两个条件。我们的数据集还包含两个附加列，此处未显示：`treat1.long`和`treat2.long`。这些列仅包含条件的完整名称。
 - `studlab` 列包含独特的研究标签，表示从哪个研究中提取了特定的治疗比较。此栏有助于检查多臂研究（即具有多个比较的研究）。我们可以使用 `table` 和 `as.matrix` 函数来做到这一点：
 
@@ -295,23 +297,23 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 此外，我们可以看到图中的边缘具有不同的#strong[厚度]。厚度代表我们在网络中找到特定比较的频率。例如，我们看到在许多试验中将引导式自助格式与等候名单进行了比较。我们还在网络中看到多臂试验，它由阴影三角形表示。这是布雷曼的研究，比较了指导自助、个体治疗和等待名单。
 
-`netgraph` 函数还允许绘制 #strong[3D 图形]，这有助于更好地掌握复杂的网络结构。该功能需要安装并加载 #strong[{rgl}] 包。要生成 3D 图形，我们只需将 `dim` 参数设置为 `"3d"`。
+`netgraph` 函数还允许绘制 #strong[3D 图形]，这有助于更好地掌握复杂的网络结构。该功能需要安装并加载 #strong[rgl] 包。要生成 3D 图形，我们只需将 `dim` 参数设置为 `"3d"`。
 
 #r-code("library(rgl)\nnetgraph(m.netmeta, dim = \"3d\")")
 
 
 ==== 可视化直接和间接证据
 
-在下一步中，让我们看看用于估计每次比较的 #strong[直接] 和 #strong[间接] 证据的比例。 #strong[{dmetar}] 中的 `direct.evidence.plot` 函数就是为此目的而开发的。
+在下一步中，让我们看看用于估计每次比较的 #strong[直接] 和 #strong[间接] 证据的比例。 #strong[dmetar] 中的 `direct.evidence.plot` 函数就是为此目的而开发的。
 
 #callout("boxdmetar", [#strong[The "direct.evidence.plot" Function]])[
 #v(4.0mm)
 
-`direct.evidence.plot` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`direct.evidence.plot` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/direct.evidence.plot.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{ggplot2}] 和 #strong[{gridExtra}] 软件包已安装并加载。
++ 确保 #strong[ggplot2] 和 #strong[gridExtra] 软件包已安装并加载。
 ]
 
 该函数为我们提供了一个图表，显示用于每个估计比较的直接和间接证据的百分比。 `direct.evidence.plot` 函数唯一需要的输入是我们的拟合网络元分析模型 `m.netmeta`。
@@ -352,7 +354,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 ==== 治疗排名
 
-我们在网络荟萃分析中可以回答的最有趣的问题是哪种治疗效果最高。 #strong[{netmeta}] 中实现的 `netrank` 函数在这方面很有帮助。它使我们能够生成治疗的#strong[排名]，表明哪种治疗或多或少可能产生最大的益处。
+我们在网络荟萃分析中可以回答的最有趣的问题是哪种治疗效果最高。 #strong[netmeta] 中实现的 `netrank` 函数在这方面很有帮助。它使我们能够生成治疗的#strong[排名]，表明哪种治疗或多或少可能产生最大的益处。
 
 `netrank` 函数与 `netmeta` 本身使用的模型一样，基于频率论方法。这种频率论方法使用 #strong[P 分数] 对治疗进行排名，衡量一种治疗优于另一种治疗的确定性，对所有竞争治疗进行平均。 P 分数已被证明相当于 #strong[SUCRA] 分数 @rucker2015ranking#h(0pt)，我们将在贝叶斯网络荟萃分析章节中对其进行描述。
 
@@ -364,7 +366,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 尽管如此，人们永远不应该仅仅因为一种治疗方法在排名中得分最高@mbuagbaw2017approaches#h(0pt)就自动得出结论，认为一种治疗方法是“最好的”。更好地可视化网络中的#strong[不确定性]的一种方法是生成森林图，其中将一个条件用作对照组。
 
-在 #strong[{netmeta}] 中，这可以使用 `forest` 函数来实现。 #strong[{netmeta}] 中的 `forest` 函数的工作方式与我们已经在 第 6 章 中描述的 #strong[{meta}] 包的函数非常相似。主要区别在于我们需要使用 `reference.group` 参数指定森林图中的参考组。我们再次像往常一样小心（`"cau"`）。
+在 #strong[netmeta] 中，这可以使用 `forest` 函数来实现。 #strong[netmeta] 中的 `forest` 函数的工作方式与我们已经在 第 6 章 中描述的 #strong[meta] 包的函数非常相似。主要区别在于我们需要使用 `reference.group` 参数指定森林图中的参考组。我们再次像往常一样小心（`"cau"`）。
 
 #v(4.0mm)
 
@@ -382,7 +384,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 ==== 净热图 <net-heat-plot>
 
-#strong[{netmeta}] 包有一个内置函数 `netheat`，它允许我们生成 #strong[净热图]。网络热图对于评估我们的网络模型中的不一致性以及哪些设计对其造成影响非常有帮助。
+#strong[netmeta] 包有一个内置函数 `netheat`，它允许我们生成 #strong[净热图]。网络热图对于评估我们的网络模型中的不一致性以及哪些设计对其造成影响非常有帮助。
 
 `netheat` 函数只需要一个拟合的网络元分析对象即可生成绘图。
 
@@ -435,14 +437,14 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 当然，只有当我们图中的效应大小以某种方式编码时，这种模式才会出现。例如，为了检验我们的“新与旧”假设，我们必须确保图中使用的每个效应大小可以具有相同的解释。我们必须确保（例如）正效应大小始终表明“新”治疗更优越，而负号则意味着相反。我们可以通过定义从旧到新的治疗“排名”，并使用该排名来定义每种效果的标志来做到这一点。
 
-#strong[{netmeta}] 中的 `funnel` 函数可用于生成此类经过比较调整的漏斗图。以下是最重要的论点：
+#strong[netmeta] 中的 `funnel` 函数可用于生成此类经过比较调整的漏斗图。以下是最重要的论点：
 
 - #strong[`order`]。这个论点指定了假设的发表偏倚机制的顺序。我们只需提供网络中所有治疗方法的名称，并根据我们的假设对它们进行排序。例如，如果我们想测试发表偏倚是否有利于“新”治疗，我们插入所有治疗的名称，从最旧的治疗开始，以最新颖的干预类型结束。
 - #strong[`pch`]。这让我们可以指定用于漏斗图中研究的符号。例如，将其设置为 `19` 会给出简单的点。
 - #strong[`col`]。使用这个参数，我们可以指定用于区分不同比较的颜色。我们在此处指定的颜色数量必须与漏斗图中#strong[唯一]比较的数量相同。实际上，这可能意味着需要许多不同的颜色。 #emph[R] 可用于绘图的完整颜色列表可以在#link("http://www.stat.columbia.edu/~tzheng/files/Rcolor.pdf")[在线] 找到。
 - #strong[`linreg`]。当设置为`TRUE`时，进行Egger漏斗图不对称性检验（Egger's Regression Test），并且其$p$值显示在图中。
 
-还可以另外使用 #strong[{meta}] 中为 `funnel` 函数定义的参数。
+还可以另外使用 #strong[meta] 中为 `funnel` 函数定义的参数。
 
 #r-code("funnel(m.netmeta, \n      order = c(\"wlc\", \"cau\", \"ind\", \"grp\", # from old to new\n                \"tel\", \"ush\", \"gsh\"), \n      pch = c(1:4, 5, 6, 8, 15:19, 21:24), \n      col = c(\"blue\", \"red\", \"purple\", \"forestgreen\", \"grey\", \n              \"green\", \"black\", \"brown\", \"orange\", \"pink\", \n              \"khaki\", \"plum\", \"aquamarine\", \"sandybrown\", \n              \"coral\", \"gold4\"), \n      linreg = TRUE)")
 
@@ -455,7 +457,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 #callout("boxinfo", [#strong[使用 {netmeta} 进行网络元分析：结束语]])[
 #v(2.0mm)
 
-这是一章很长的章节，我们讨论了许多新主题。我们展示了 #strong[{netmeta}] 使用的统计模型背后的核心思想，描述了如何使用这种方法拟合网络元分析模型，如何可视化和解释结果，以及如何评估研究结果的有效性。网络荟萃分析中的（临床）决策不应基于单一测试或指标，这一点无论如何强调都不为过。
+这是一章很长的章节，我们讨论了许多新主题。我们展示了 #strong[netmeta] 使用的统计模型背后的核心思想，描述了如何使用这种方法拟合网络元分析模型，如何可视化和解释结果，以及如何评估研究结果的有效性。网络荟萃分析中的（临床）决策不应基于单一测试或指标，这一点无论如何强调都不为过。
 
 相反，我们必须睁大眼睛探索我们的模型及其结果，检查我们发现的模式的一致性，并考虑到通常与某些估计相关的巨大不确定性。
 
@@ -467,7 +469,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 == 12.3　贝叶斯网络元分析 <bayesian-net-ma>
 
-下面，我们将描述如何基于贝叶斯分层框架进行网络元分析。我们将用来执行此操作的 #emph[R] 包称为 #strong[{gemtc}] @van2012automating#h(0pt)。但首先，让我们考虑一下贝叶斯推理背后的一般思想，以及我们可以用于网络元分析的贝叶斯模型的类型。
+下面，我们将描述如何基于贝叶斯分层框架进行网络元分析。我们将用来执行此操作的 #emph[R] 包称为 #strong[gemtc] @van2012automating#h(0pt)。但首先，让我们考虑一下贝叶斯推理背后的一般思想，以及我们可以用于网络元分析的贝叶斯模型的类型。
 
 
 === 12.3.1　贝叶斯推理 <bayesian-inference>
@@ -493,7 +495,7 @@ $ P("A"|"B") ∝ P("B"|"A")× P("A") $ <eq-nw9>
 
 $ P(bold(θ) | bold(Y) ) ∝ P( bold(Y) | bold(θ) )× P( bold(θ)) $ <eq-bayes>
 
-新方程包含 $P(bold(θ))$，即 $bold(θ)$ 的假设先验分布。这个先验分布可以由我们\_先验\_定义，要么基于我们之前的知识，要么甚至只是关于 $bold(θ)$ 可能是什么样子的直觉。与似然分布$P(bold(Y)|bold(θ))$（给定参数$bold(θ)$）我们收集的数据的概率一起，我们可以估计后验分布$P(bold(θ)|bold(Y))$。如果我们同时考虑观察到的数据和先验知识，这个后验分布代表了我们对 $bold(θ)$ 的估计。
+新方程包含 $P(bold(θ))$，即 $bold(θ)$ 的假设先验分布。这个先验分布可以由我们_先验_定义，要么基于我们之前的知识，要么甚至只是关于 $bold(θ)$ 可能是什么样子的直觉。与似然分布$P(bold(Y)|bold(θ))$（给定参数$bold(θ)$）我们收集的数据的概率一起，我们可以估计后验分布$P(bold(θ)|bold(Y))$。如果我们同时考虑观察到的数据和先验知识，这个后验分布代表了我们对 $bold(θ)$ 的估计。
 
 重要的是，后验仍然是一个#strong[分布]，而不是一个估计的“真实”值。这意味着即使是贝叶斯推理的结果仍然是#strong[概率性的]。它们也是#strong[主观的]，因为它们代表了我们对实际参数值的#strong[信念]。因此，在贝叶斯统计中，我们不计算估计值周围的置信区间，而是计算#strong[可信区间] (CrI)。
 
@@ -501,7 +503,7 @@ $ P(bold(θ) | bold(Y) ) ∝ P( bold(Y) | bold(θ) )× P( bold(θ)) $ <eq-bayes>
 
 #fig-block((image("../figures/ch12_ch12-0247_0_prior_col_sep.png", width: 93%),), [图 12.13　网络元分析参数的先验分布图])
 
-贝叶斯方法的另一个优点是参数不必遵循钟形曲线分布，就像我们可视化中的分布一样。还可以对其他类型（更复杂）的分布进行建模。然而，贝叶斯推理的缺点是，从我们收集的数据生成（联合）分布的计算成本可能非常高。特殊的#strong[马尔可夫链蒙特卡罗]模拟程序，例如#strong[吉布斯采样算法]，已被开发用于生成后验分布。马尔可夫链蒙特卡罗也用在#strong[{gemtc}]包中来运行我们的贝叶斯网络元分析模型@van2012automating#h(0pt)。
+贝叶斯方法的另一个优点是参数不必遵循钟形曲线分布，就像我们可视化中的分布一样。还可以对其他类型（更复杂）的分布进行建模。然而，贝叶斯推理的缺点是，从我们收集的数据生成（联合）分布的计算成本可能非常高。特殊的#strong[马尔可夫链蒙特卡罗]模拟程序，例如#strong[吉布斯采样算法]，已被开发用于生成后验分布。马尔可夫链蒙特卡罗也用在#strong[gemtc]包中来运行我们的贝叶斯网络元分析模型@van2012automating#h(0pt)。
 
 
 === 12.3.2　贝叶斯网络元分析模型 <bayesian-net-ma-model>
@@ -509,7 +511,7 @@ $ P(bold(θ) | bold(Y) ) ∝ P( bold(Y) | bold(θ) )× P( bold(θ)) $ <eq-bayes>
 
 ==== 成对元分析
 
-我们现在将制定 #strong[{gemtc}] 用于网络元分析的贝叶斯分层模型。让我们首先定义传统的成对荟萃分析模型。
+我们现在将制定 #strong[gemtc] 用于网络元分析的贝叶斯分层模型。让我们首先定义传统的成对荟萃分析模型。
 
 这个定义相当于第 4.1.2 节中提供的定义，我们在其中讨论“标准”随机效应模型。我们下面描述的只是概念化元分析的“贝叶斯方法”。另一方面，成对荟萃分析的贝叶斯定义已经非常丰富，因为它直接适用于网络荟萃分析，无需任何进一步的扩展@dias2013evidence#h(0pt)。
 
@@ -523,7 +525,7 @@ $ hat(θ)_k ∼ cal(N)(θ,σ_k^2) $ <eq-nw11>
 
 贝叶斯模型的一个有趣的方面是，虽然$θ$ 的真实效果未知，但我们仍然可以为其定义先验分布。这个先验分布近似于我们认为的 $θ$ #strong[可能] 的样子。例如，我们可以假设先验基于均值为零的正态分布$θ ∼ cal(N)(0, σ^2)$，其中我们指定$σ^2$。
 
-默认情况下，#strong[{gemtc}] 包使用所谓的#strong[无信息先验]，这是具有非常大方差的先验分布。这样做是为了让我们先前的“信念”不会对后验结果产生太大影响，我们主要让实际观察到的数据“说话”。我们可以轻松地将公式扩展到随机效应模型：
+默认情况下，#strong[gemtc] 包使用所谓的#strong[无信息先验]，这是具有非常大方差的先验分布。这样做是为了让我们先前的“信念”不会对后验结果产生太大影响，我们主要让实际观察到的数据“说话”。我们可以轻松地将公式扩展到随机效应模型：
 
 $ hat(θ)_k ∼ cal(N)(θ_k,σ_k^2) $ <eq-nw12>
 
@@ -557,11 +559,11 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 === 12.3.3　#emph[R]
 
-中的贝叶斯网络元分析 现在，让我们使用 #strong[{gemtc}] 包来执行我们的第一个贝叶斯网络元分析。与往常一样，我们必须首先安装该软件包，然后从我们的库中加载它。
+中的贝叶斯网络元分析 现在，让我们使用 #strong[gemtc] 包来执行我们的第一个贝叶斯网络元分析。与往常一样，我们必须首先安装该软件包，然后从我们的库中加载它。
 
 #r-code("library(gemtc)")
 
-#strong[{gemtc}] 包依赖于 #strong[{rjags}] @rjags#h(0pt)，它用于我们之前描述的吉布斯采样过程 (第 12.3.1 节)。但是，在安装和加载此软件包之前，我们首先必须安装另一个名为 #strong[JAGS]（“Just Another Gibbs Sampler”的缩写）的软件。该软件适用于Windows和Mac，您可以从#link("https://sourceforge.net/projects/mcmc-jags/files/")[Internet]免费下载。完成之后，我们就可以安装并加载#strong[{rjags}]包了#footnote[从技术上来说，#strong[JAGS]不仅仅是一个计算机程序，也是#strong[{gemtc}]在后台使用的贝叶斯建模的编程语言（你可以在#link("https://people.stat.sc.edu/hansont/stat740/jags_user_manual.pdf")[这里]找到手册）。 JAGS 本身严重依赖 #strong[BUGS]（“使用吉布斯采样的贝叶斯推理”的缩写）语言，该语言自 20 世纪 80 年代末以来就存在@lunn2012bugs[第 2.2.1 章]#h(0pt)。]。
+#strong[gemtc] 包依赖于 #strong[rjags] @rjags#h(0pt)，它用于我们之前描述的吉布斯采样过程 (第 12.3.1 节)。但是，在安装和加载此软件包之前，我们首先必须安装另一个名为 #strong[JAGS]（“Just Another Gibbs Sampler”的缩写）的软件。该软件适用于Windows和Mac，您可以从#link("https://sourceforge.net/projects/mcmc-jags/files/")[Internet]免费下载。完成之后，我们就可以安装并加载#strong[rjags]包了#footnote[从技术上来说，#strong[JAGS]不仅仅是一个计算机程序，也是#strong[gemtc]在后台使用的贝叶斯建模的编程语言（你可以在#link("https://people.stat.sc.edu/hansont/stat740/jags_user_manual.pdf")[这里]找到手册）。 JAGS 本身严重依赖 #strong[BUGS]（“使用吉布斯采样的贝叶斯推理”的缩写）语言，该语言自 20 世纪 80 年代末以来就存在@lunn2012bugs[第 2.2.1 章]#h(0pt)。]。
 
 #v(2.0mm)
 
@@ -570,35 +572,35 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 ==== 数据准备
 
-在我们的示例中，我们将再次使用`TherapyFormats` 数据集，我们已经使用该数据集来拟合频率论网络元分析。但是，有必要进行调整稍微调整一下我们的数据结构，以便可以在 #strong[{gemtc}] 中使用。
+在我们的示例中，我们将再次使用`TherapyFormats` 数据集，我们已经使用该数据集来拟合频率论网络元分析。但是，有必要进行调整稍微调整一下我们的数据结构，以便可以在 #strong[gemtc] 中使用。
 
-原始 `TherapyFormats` 数据集包括列 `TE` 和 `seTE`，其中包含标准化平均差和标准误差，如果我们想在 #strong[{gemtc}] 中使用此类相对效应数据，我们必须重新调整数据框，使每一行代表一个单一的结果。此外，我们必须通过在效果大小列中填写`NA`来指定在比较中使用哪个治疗组。我们已将数据集的重塑版本保存为名称`TherapyFormatsGeMTC`#footnote[我们还准备了一个#emph("R")小插图，描述如何将“更宽”#strong[{netmeta}]格式的网络荟萃分析数据转换为相对效果大小数据所需的“更长”格式。 #strong[{gemtc}] 该插图可以在线找到：https://www.protectlab.org/vignettes/reshape-gemtc/]。
+原始 `TherapyFormats` 数据集包括列 `TE` 和 `seTE`，其中包含标准化平均差和标准误差，如果我们想在 #strong[gemtc] 中使用此类相对效应数据，我们必须重新调整数据框，使每一行代表一个单一的结果。此外，我们必须通过在效果大小列中填写`NA`来指定在比较中使用哪个治疗组。我们已将数据集的重塑版本保存为名称`TherapyFormatsGeMTC`#footnote[我们还准备了一个#emph("R")小插图，描述如何将“更宽”#strong[netmeta]格式的网络荟萃分析数据转换为相对效果大小数据所需的“更长”格式。 #strong[gemtc] 该插图可以在线找到：https://www.protectlab.org/vignettes/reshape-gemtc/]。
 
 #callout("boxinfo", [#strong[“TherapyFormatsGeMTC”数据集]])[
 #v(2.0mm)
 
-`TherapyFormatsGeMTC` 数据集是 #strong[{dmetar}] 包的一部分。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(TherapyFormatsGeMTC)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/TherapyFormatsGeMTC.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+`TherapyFormatsGeMTC` 数据集是 #strong[dmetar] 包的一部分。如果您已安装 #strong[dmetar] 并从库中加载它，则运行 `data(TherapyFormatsGeMTC)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。如果您没有安装#strong[dmetar]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/TherapyFormatsGeMTC.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 `TherapyFormatsGeMTC`数据集实际上是一个包含两个元素的列表，其中一个元素称为`data`。该元素是我们拟合模型所需的数据框。让我们来看看吧。
 
 #r-code("library(dmetar)\ndata(TherapyFormatsGeMTC)\n\nhead(TherapyFormatsGeMTC$data)")
 
-#strong[{gemtc}] 包还要求我们的数据框的列被正确标记。如果我们使用基于连续结果的效应量（例如平均差或标准化平均差），我们的数据集必须包含这些列：
+#strong[gemtc] 包还要求我们的数据框的列被正确标记。如果我们使用基于连续结果的效应量（例如平均差或标准化平均差），我们的数据集必须包含这些列：
 
-- #strong[`study`]。此列包含我们网络中包含的每项研究的（唯一）标签，相当于 #strong[{netmeta}] 中使用的 `studlab` 列。
+- #strong[`study`]。此列包含我们网络中包含的每项研究的（唯一）标签，相当于 #strong[netmeta] 中使用的 `studlab` 列。
 - #strong[`treatment`]。此列包含治疗的标签或缩写代码。
 - #strong[`diff`]。此列包含为比较而计算的效应大小（例如标准化平均差）。重要的是，`diff` 列包含 `NA`，在比较中使用的参考处理行中缺失。然后，与参考治疗进行比较的治疗行保存为该比较计算的实际效果大小。另请记住，参考类别是按#strong[研究方式]定义的，而不是#strong[按比较方式]定义的。这意味着在多臂研究中，我们仍然只有一种参考治疗方法，可以与所有其他治疗方法进行比较。例如，对于三组研究，我们需要包括两个效应大小：一个用于与参考组相比的第一个治疗，另一个用于与参考组相比的其他治疗。
 - #strong[`std.err`]。此列包含效应大小的标准误差。它在参考组中也设置为`NA`，并且仅在与参考组进行比较的治疗行中定义。
 
-请注意，其他数据输入格式也是可能的，例如二进制结果数据。 #strong[{gemtc}] 文档详细介绍了针对不同类型的效果大小数据构建数据集的方式。您可以通过在控制台中运行 `?mtc.model` 来访问它，然后滚动到“详细信息”部分。
+请注意，其他数据输入格式也是可能的，例如二进制结果数据。 #strong[gemtc] 文档详细介绍了针对不同类型的效果大小数据构建数据集的方式。您可以通过在控制台中运行 `?mtc.model` 来访问它，然后滚动到“详细信息”部分。
 
 
 ==== 网络图
 
 现在我们已经准备好了数据，我们将其输入到 `mtc.network` 函数。这会生成一个 `mtc.network` 类的对象，我们可以将其用于后续建模步骤。因为我们使用预先计算的效果大小数据，所以我们必须使用 `mtc.network` 中的 `data.re` 参数指定我们的数据集。对于原始效应量数据（例如平均值、标准差和样本量），我们将使用 `data.ab` 参数。
 
-可选的 `treatments` 参数可用于为 #strong[{gemtc}] 提供网络中包含的所有处理的实际名称。此信息应在具有 `id` 和 `description` 列的数据框中准备。我们创建了这样一个数据框，并将其保存为`TherapyFormatsGeMTC`中的`treat.codes`：
+可选的 `treatments` 参数可用于为 #strong[gemtc] 提供网络中包含的所有处理的实际名称。此信息应在具有 `id` 和 `description` 列的数据框中准备。我们创建了这样一个数据框，并将其保存为`TherapyFormatsGeMTC`中的`treat.codes`：
 
 #r-code("TherapyFormatsGeMTC$treat.codes")
 
@@ -612,7 +614,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #r-output("## $Description\n## [1] \"MTC dataset: Network\"\n## \n## $`Studies per treatment`\n## ind grp gsh tel wlc cau ush \n##  62  52  57  11  83  74  26  \n## \n## $`Number of n-arm studies`\n## 2-arm 3-arm \n##   181     1 \n## \n## $`Studies per treatment comparison`\n##     t1  t2 nr\n## 1  ind tel  4\n## 2  ind wlc 18\n## 3  grp ind  7\n## [...]")
 
-我们还可以使用 `plot` 函数来生成网络图。与 #strong[{netmeta}] 包生成的网络一样，边缘厚度与我们用于比较的研究数量相对应。
+我们还可以使用 `plot` 函数来生成网络图。与 #strong[netmeta] 包生成的网络一样，边缘厚度与我们用于比较的研究数量相对应。
 
 #v(2.0mm)
 
@@ -624,7 +626,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 作为替代方案，我们还可以检查是否可以使用 #strong[Fruchterman-Reingold 算法] 创建更好的网络可视化。该算法具有一些固有的随机性，这意味着我们必须设置种子以使结果可重现。
 
-网络图是使用 #strong[{igraph}] 包 @igraph#h(0pt) 创建的。安装并加载此包后，我们还可以使用其他参数来更改绘图的外观。不同样式选项的详细说明可以在在线 #strong[{igraph}] #link("https://igraph.org/r/doc/plot.common.html")[手册] 中找到。
+网络图是使用 #strong[igraph] 包 @igraph#h(0pt) 创建的。安装并加载此包后，我们还可以使用其他参数来更改绘图的外观。不同样式选项的详细说明可以在在线 #strong[igraph] #link("https://igraph.org/r/doc/plot.common.html")[手册] 中找到。
 
 #v(2.0mm)
 
@@ -635,11 +637,11 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 ==== 模型编译
 
-使用我们的`mtc.network`对象，我们现在可以开始指定和编译我们的模型。 #strong[{gemtc}] 包的伟大之处在于它可以自动执行贝叶斯推理过程的大部分部分，例如通过为模型中的所有参数选择适当的先验分布。
+使用我们的`mtc.network`对象，我们现在可以开始指定和编译我们的模型。 #strong[gemtc] 包的伟大之处在于它可以自动执行贝叶斯推理过程的大部分部分，例如通过为模型中的所有参数选择适当的先验分布。
 
 因此，在使用 `mtc.model` 函数编译模型时，我们只需指定几个参数。首先，我们必须指定之前创建的`mtc.network`对象。此外，我们必须通过 `linearModel` 参数来决定是使用随机效应模型还是固定效应模型。鉴于我们之前的频率分析表明存在很大的异质性和不一致（参见The Net Heat Plot），我们将使用`linearModel = "random"`。我们还必须指定要使用的 #strong[马尔可夫链] 的数量。这里 3 到 4 之间的值是合理的，我们采用 `n.chain = 4`。
 
-还有两个附加的可选参数，称为 `likelihood` 和 `link`。这两个参数根据我们使用的效果大小数据的类型而变化，并且除非明确指定，否则由 #strong[{gemtc}] 自动推断。由于我们处理基于连续结果数据（即 SMD）的效应大小，因此我们假设 `"normal"` 可能性以及 `"identity"` 链接。
+还有两个附加的可选参数，称为 `likelihood` 和 `link`。这两个参数根据我们使用的效果大小数据的类型而变化，并且除非明确指定，否则由 #strong[gemtc] 自动推断。由于我们处理基于连续结果数据（即 SMD）的效应大小，因此我们假设 `"normal"` 可能性以及 `"identity"` 链接。
 
 如果我们使用二元结果度量（例如对数比值比），则适当的可能性和链接将分别为`"binom"`（二项式）和`"logit"`。有关这方面的更多详细信息可以在`mtc.model`的文档中找到。然而，当上一步正确准备数据时，`mtc.model`通常会自动选择正确的设置。
 
@@ -707,7 +709,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 ==== 评估不一致：Nodesplit 方法
 
-与 #strong[{netmeta}] 包一样，#strong[{gemtc}] 包也为我们提供了一种评估网络模型一致性的方法：#emph[nodesplit] 方法（​​Dias 等人，2010）。此过程背后的想法类似于我们之前描述的网络分割方法（Net Splitting）。为了执行#emph("nodesplit")分析，我们使用`mtc.nodesplit`函数，使用与`mcmc2`中相同的设置。我们将结果保存为`nodesplit`。
+与 #strong[netmeta] 包一样，#strong[gemtc] 包也为我们提供了一种评估网络模型一致性的方法：#emph[nodesplit] 方法（​​Dias 等人，2010）。此过程背后的想法类似于我们之前描述的网络分割方法（Net Splitting）。为了执行#emph("nodesplit")分析，我们使用`mtc.nodesplit`函数，使用与`mcmc2`中相同的设置。我们将结果保存为`nodesplit`。
 
 请注意，节点分割模型计算可能需要很长时间，甚至长达几个小时，具体取决于网络的复杂程度。
 
@@ -761,13 +763,13 @@ $ "SUCRA"_j = frac(sum_(b=1)^(a-1)"cum"_(j b), a-1) $ <eq-nw16>
 #callout("boxdmetar", [#strong[“sucra”函数]])[
 #v(4.0mm)
 
-`sucra` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`sucra` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 #v(2.0mm)
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/sucra.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{ggplot2}] 包已安装并加载。
++ 确保 #strong[ggplot2] 包已安装并加载。
 ]
 
 `sucra` 函数只需要一个 `rank.probability` 对象作为输入，并且我们需要指定较低的值是否表示更好的结果。这可以使用 `lower.is.better` 参数来完成。让我们看看我们得到了什么结果。
@@ -791,11 +793,11 @@ $ "SUCRA"_j = frac(sum_(b=1)^(a-1)"cum"_(j b), a-1) $ <eq-nw16>
 
 === 12.3.4　网络元回归
 
-#strong[{gemtc}] 包的一大资产是它允许我们进行#strong[网络元回归]。与传统的元回归（第 8 章）非常相似，我们可以使用此功能来确定特定的研究特征是否影响我们网络中发现的效应大小的大小。它还可以成为检查可能解释不一致的变量的有用工具。
+#strong[gemtc] 包的一大资产是它允许我们进行#strong[网络元回归]。与传统的元回归（第 8 章）非常相似，我们可以使用此功能来确定特定的研究特征是否影响我们网络中发现的效应大小的大小。它还可以成为检查可能解释不一致的变量的有用工具。
 
 想象一下，我们想要评估一项研究的偏倚风险是否会影响我们的网络荟萃分析的效果。例如，与对照组或替代疗法相比，具有高偏倚风险的研究通常报告的效果可能更高。通过将偏倚风险作为模型的预测因子，我们可以控制这种关联，并评估其对我们结果的影响。
 
-要在 #strong[{gemtc}] 中运行网络元回归，我们必须遵循与之前相似的步骤，当时我们安装了没有协变量的贝叶斯网络元分析模型。首先，我们需要使用 `mtc.network` 设置网络。然而，这一次，我们指定了一个名为 `studies` 的附加参数。该论点需要一个数据框，其中存储每个研究的预测变量信息。 `TherapyFormatsGeMTC`数据集包含一个元素`study.info`，其中包含每项研究的偏倚风险。
+要在 #strong[gemtc] 中运行网络元回归，我们必须遵循与之前相似的步骤，当时我们安装了没有协变量的贝叶斯网络元分析模型。首先，我们需要使用 `mtc.network` 设置网络。然而，这一次，我们指定了一个名为 `studies` 的附加参数。该论点需要一个数据框，其中存储每个研究的预测变量信息。 `TherapyFormatsGeMTC`数据集包含一个元素`study.info`，其中包含每项研究的偏倚风险。
 
 让我们快速看一下数据。
 

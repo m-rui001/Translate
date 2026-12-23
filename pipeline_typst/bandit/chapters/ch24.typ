@@ -30,7 +30,10 @@ $p_(theta i) = PP_theta ( sum_(t=1)^n 1\{sign(A_(t i)) != sign(theta_i)\} >= n/2
 对所有满足 $|Theta| = 2^d$ 的 $theta in Theta$ 施加“平均锤”，得
 #ceq($ 1/|Theta| sum_(theta in Theta) sum_(i=1)^d p_(theta i) = sum_(i=1)^d 1/|Theta| sum_(theta in Theta) p_(theta i) >= d/4 exp(-2) . $)
 这表明存在 $theta in Theta$，使得 $sum_(i=1)^d p_(theta i) >= d 1/4 exp(-2)$。由 $p_(theta i)$ 的定义，此时的遗憾至少为
-#ceq($ R_n(A, theta) = EE_theta sum_(t=1)^n sum_(i=1)^d (sign(theta_i) - A_(t i)) theta_i  >= 1/sqrt(n) sum_(i=1)^d sum_(t=1)^n EE_theta 1\{sign(A_(t i)) != sign(theta_i)\}  >= sqrt(n)/2 sum_(i=1)^d PP_theta ( sum_(t=1)^n 1\{sign(A_(t i)) != sign(theta_i)\} >= n/2 )  = sqrt(n)/2 sum_(i=1)^d p_(theta i) >= exp(-2) sqrt(d n)/8 . $)
+#ceq($ R_n(A, theta) &= EE_theta sum_(t=1)^n sum_(i=1)^d (sign(theta_i) - A_(t i)) theta_i \
+  &>= 1/sqrt(n) sum_(i=1)^d sum_(t=1)^n EE_theta 1\{sign(A_(t i)) != sign(theta_i)\} \
+  &>= sqrt(n)/2 sum_(i=1)^d PP_theta ( sum_(t=1)^n 1\{sign(A_(t i)) != sign(theta_i)\} >= n/2 ) \
+  &= sqrt(n)/2 sum_(i=1)^d p_(theta i) >= exp(-2) sqrt(d n)/8 . $)
 ]
 
 其中第一行由最优动作满足 $a_i^* = sign(θ_i)$（对 $i ∈ [d]$ 均成立）得到，第一处不等式由一个简单的基于情形分析的论证得到，即证明了 $(sign(θ_i) − A_(t i)) θ_i ≥ |θ_i| I\{sign(A_(t i)) ≠ sign(θ_i)\}$，第二处不等式是马尔可夫不等式（见引理 5.1），最后一个不等式由 $θ$ 的选择得到。
@@ -45,14 +48,15 @@ $p_(theta i) = PP_theta ( sum_(t=1)^n 1\{sign(A_(t i)) != sign(theta_i)\} >= n/2
   $R_n(cal(A), θ) ≥ sqrt(d n/(16 sqrt(3)))$。]
 
 #proof[令 $Δ = 1/(4 sqrt(3)) sqrt(d/n)$ 且 $θ ∈ \{±Δ\}^d$，并对 $i ∈ [d]$ 定义 $tau_i = n ∧ min\{t : sum_(s=1)^t A_(s i)^2 ≥ n/d\}$。则
-  $R_n(cal(A), θ) = Δ EE_θ [ sum_(t=1)^n sum_(i=1)^d (1/sqrt(d) - A_(t i) sign(θ_i)) ]$
-  $≥ (Δ d/2) EE_θ [ sum_(t=1)^n sum_(i=1)^d (1/sqrt(d) - A_(t i) sign(θ_i))^2 ]$
-  $≥ (Δ d/2) sum_(i=1)^d EE_θ [ sum_(t=1)^(tau_i) (1/sqrt(d) - A_(t i) sign(θ_i))^2 ]$。
+#ceq($ R_n(cal(A), θ) = Δ EE_θ [ sum_(t=1)^n sum_(i=1)^d (1/sqrt(d) - A_(t i) sign(θ_i)) ] $)
+#ceq($ ≥ (Δ d/2) EE_θ [ sum_(t=1)^n sum_(i=1)^d (1/sqrt(d) - A_(t i) sign(θ_i))^2 ] $)
+#ceq($ ≥ (Δ d/2) sum_(i=1)^d EE_θ [ sum_(t=1)^(tau_i) (1/sqrt(d) - A_(t i) sign(θ_i))^2 ] $)。
 
 其中第一处不等式使用了 $norm(A_t, 2) ≤ 1$。固定 $i ∈ [d]$。对 $x ∈ \{±1\}$，定义 $U_i(x) = sum_(t=1)^(tau_i) (1/sqrt(d) - A_(t i) x)^2$，并令 $θ_0 ∈ \{±Δ\}^d$ 为另一个参数向量，满足当 $j ≠ i$ 时 $θ_j = θ_(j_0)$，且 $θ_(i_0) = -θ_i$。不妨设 $θ_i > 0$。记 $P$ 与 $P_0$ 为 $U_i(1)$ 关于赌博机/学习者的分布……]
 
 由 θ 与 θ0 分别诱导的相互作用测度。然后，
-#eqn("(24.3)", $ E_θ [U_i (1)]) ≥ E_(θ_0) [U_i (1)] − sqrt((4n)/d) + 2 D(P,P_0) ≥ E_(θ_0) [U_i (1)] − (∆/2 + (4n/d) E_(θ_0)[sum_(t=1)^(τ_i) 2 A_(t i)]) $)
+#eqn("(24.3)", $ E_θ [U_i (1)]) &≥ E_(θ_0) [U_i (1)] − sqrt((4n)/d) + 2 D(P,P_0) \
+  &≥ E_(θ_0) [U_i (1)] − (∆/2 + (4n/d) E_(θ_0)[sum_(t=1)^(τ_i) 2 A_(t i)]) $)
 #eqn("(24.4)", $ E_θ [U_i (1)]) ≥ E_(θ_0) [U_i (1)] − (∆/2 + (4n/d)(n/d + 1)) $)
 #eqn("(24.5)", $ E_(θ_0) [U_i (1)]) ≥ E_(θ_0) [U_i (1)] − sqrt((4  dot  3∆ n n)/(d d)) $)
 在第一项不等式中，我们使用了 Pinsker 不等式（式 (14.12)），习题 14.4 的结果，以及界
@@ -87,7 +91,12 @@ $ U_i (1) = sqrt(sum_(t=1)^(τ_i) (1/d − A_(t i))) ≤ 2(sum_(t=1)^(τ_i) 1/d 
 ]
 
 对于 $i in [p]$，我们将 $θ(-i) = (θ(1), ..., θ(i-1), θ(i+1), ..., θ(p))$ 简记为 $θ^((-i))$。于是，
-#eqn("(24.6)", $ 1/|Θ|^p sum_(θ in Θ) R^n(θ) &= 1/|Θ|^p sum_(i=1)^p sum_(θ in Θ) R_(n i)(θ)  &= sum_(i=1)^p 1/|Θ|^(p-1) sum_(θ^(-i) in Θ^(p-1)) 1/|Θ| sum_(θ^(i) in Θ) R_(n i)(θ)  &>= 1/8 sum_(i=1)^p 1/|Θ|^(p-1) sum_(θ^(-i) in Θ^(p-1)) sqrt(k n)  &= 1/8 p sqrt(k n) = 1/8 sqrt(p d n) $)
+#eqn("(24.6)", $ 1/|Θ|^p sum_(θ in Θ) R^n(θ) &= 1/|Θ|^p sum_(i=1)^p sum_(θ in Θ) R_(n i)(θ) \
+  &= sum_(i=1)^p 1/|Θ|^(p-1) sum_(θ^(-i) in Θ^(p-1)) 1/|Θ| \
+  &quad sum_(θ^(i) in Θ) R_(n i)(θ) \
+  &>= 1/8 sum_(i=1)^p 1/|Θ|^(p-1) \
+  &quad sum_(θ^(-i) in Θ^(p-1)) sqrt(k n) \
+  &= 1/8 p sqrt(k n) = 1/8 sqrt(p d n) $)
 在第二个等号中，我们采用约定：$θ$ 表示由在第 $i$ 个‘块’中将 $θ^((i))$ ‘插入’ $θ^((-i))$ 得到的向量。除此之外，唯一棘手的一步是不等式，它由选择 $Δ ≈ k/n$ 并重复习题 15.2 中概述的论证得到。细节留给读者检查（习题 24.1）。
 
 #heading(level: 2)[错误设定模型]

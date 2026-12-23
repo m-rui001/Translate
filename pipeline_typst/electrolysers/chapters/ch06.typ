@@ -38,7 +38,7 @@
 #eqn("6.3")[$ w_("s") equiv w_("g") - w_("l") . $]
 我们沿用流体力学记号，用 $w$ 表示竖直 $z$ 方向的速度分量，即速度矢量 $bold(u) = u hat(x) + v hat(y) + w hat(z)$。表观速度如前用大写表示，因此竖直表观气体速度 $W_("g") = w_("g") epsilon$，液体表观速度 $W_("l") = (1 - epsilon) w_("l")$。
 
-对足够小的气泡，雷诺数 $"Re" equiv rho w_("s") (2 R) \/ mu ≲ 1$，可使用式 (2.C.71) 的 Stokes 阻力表达式#footnote[这将气泡近似为刚性颗粒，忽略潜在内部流体循环。在表面活性剂存在时，这通常是良好近似。]：
+对足够小的气泡，雷诺数 $chem("Re") equiv rho w_("s") (2 R) \/ mu ≲ 1$，可使用式 (2.C.71) 的 Stokes 阻力表达式#footnote[这将气泡近似为刚性颗粒，忽略潜在内部流体循环。在表面活性剂存在时，这通常是良好近似。]：
 #eqn("6.4")[$ F_("D") = 6 pi mu R w_("s") $]
 作为阻力大小，其中 $mu$ 为液体动力黏度。浮力 $(4 pi R^3 \/ 3) rho g$ 正比于液体密度 $rho$。忽略气泡重力，令这些力相等，得 Stokes 上升速度
 #eqn("6.5")[$ w_("S") = (2 g R^2) / (9 nu) , $]
@@ -55,7 +55,7 @@
 #figimg("6.4", [本节分析所用的配置、尺寸和速度。气体分数在水平方向平均。虚线框给出式 (6.8) 所用的控制体。], "/figures/fig6.4.png", width: 36%)
 
 将式 (6.6) 在图 6.4 虚线框上从电极 $x = 0$ 积分到隔膜 $x = l$ 并除以 $l$，得到 $x$ 平均方程#footnote[若电极后方存在厚度 $l_("b")$ 的额外空间（例如零间隙或近零间隙配置），此处可将 $l$ 替换为 $l + l_("b")$。若气泡在水平方向均匀分布，分析其余不变。]：
-#eqn("6.7")[$ ("d" W_("g")) / ("d" z) = (j V_("m")) / (n F l) . $]
+#eqn("6.7")[$ (dif W_("g")) / (dif z) = (j V_("m")) / (n F l) . $]
 这里再次用符号 $W_("g")(z) = 1\/l integral_(-l)^0 W_("g")(x, z) d x$ 表示 $x$ 平均表观竖直气体速度，希望不会引起混淆。右端给出气体进入域的体积气体流量 $U_("g")$ 除以 $l$。这里 $V_("m")$ 为气体摩尔体积。对理想气体，$V_("m") = R T \/ p$，在 85 °C、1 bar 下等于 30 l/mol。
 
 假定 $w_("s") equiv w_("g") - w_("l") = w_("S") \/ (1 - epsilon)$#footnote[较低的有效混合物密度以及气泡间的“阻碍”降低了较高气体分数下的单气泡上升速度。不过对上升气泡的测量表明，随气体分数增加，它们大多因团聚效应而加速。我们通过将 Stokes 上升速度除以 $1 - epsilon$ 来非常粗略地模拟这一点。]，有
@@ -67,17 +67,17 @@
 式 (6.9) 可对 $W_("g")$ 求解，得
 #eqn("6.10")[$ W_("g") = (epsilon) / (1 - epsilon \/ epsilon_max) (W_("l") + w_("S")) . $]
 对 $z$ 求导，忽略 $w_("S")$ 对 $z$ 的依赖#footnote[由液体体积守恒，表观液体速度 $W_("l")$ 不依赖 $z$。]，并利用式 (6.7)，得
-#eqn("6.11")[$ "d" / ("d" z) ( (epsilon) / (1 - epsilon \/ epsilon_max) ) = ("d" W_("g") \/ "d" z) / (W_("l") + w_("S")) . $]
+#eqn("6.11")[$ dif / (dif z) ( (epsilon) / (1 - epsilon \/ epsilon_max) ) = (dif W_("g") \/ dif z) / (W_("l") + w_("S")) . $]
 若已知电流分布 $j$ 作为高度或气体分数的函数，可对气体分数求解此方程。这将是下一节的目标。
 
 == 6.4 竖直气体分数与电流分布
 
 === 6.4.1 恒定电流密度
 
-取电极底部为 $z = 0$，并假定电极以下没有气体。若电流密度恒定并使用 $W_("g")(z = 0) = 0$，式 (6.7) 给出 $W_("g") = ("d" W_("g") \/ "d" z) z$，其中 $"d" W_("g") \/ "d" z$ 由式 (6.7) 给出。代入式 (6.9) 得
+取电极底部为 $z = 0$，并假定电极以下没有气体。若电流密度恒定并使用 $W_("g")(z = 0) = 0$，式 (6.7) 给出 $W_("g") = (dif W_("g") \/ dif z) z$，其中 $dif W_("g") \/ dif z$ 由式 (6.7) 给出。代入式 (6.9) 得
 #eqn("6.12")[$ (epsilon) / (epsilon_max) = z / (z_("c") + z) , $]
 其中，取 $j_0 equiv j(z = 0)$：
-#eqn("6.13")[$ z_("c") = epsilon_max (w_("S") + W_("l")) / (("d" W_("g") \/ "d" z)|_(z=0)) = epsilon_max l (w_("S") + W_("l")) / (j_0 V_("m") \/ n F) . $]
+#eqn("6.13")[$ z_("c") = epsilon_max (w_("S") + W_("l")) / ((dif W_("g") \/ dif z)|_(z=0)) = epsilon_max l (w_("S") + W_("l")) / (j_0 V_("m") \/ n F) . $]
 为推导式 (6.12)，我们考虑了恒定电流密度。但为预期下一节的可变电流密度，我们以更一般的方式定义 $z_("c")$。对 $z << z_("c")$，式 (6.12) 给出 $epsilon \/ epsilon_max approx z \/ z_("c")$，可见 $z_("c")$ 是与气体分数随高度初始增加相关的特征长度尺度。在恒定电流密度情形，式 (6.12) 表明 $z_("c")$ 是气体分数增至其最大值一半时的高度。较高电流密度或较小间隙宽度 $l$ 增大体积气体通量，从而减小 $z_("c")$。表观液体速度 $W_("l")$ 或气泡滑移速度 $w_("s")$ 越高，可带走的气体越多，气体分数越低，$z_("c")$ 越大。当 $z \/ z_("c")$ 不再小时，气体分数亚线性增加，并渐近接近其最大值，见图 6.5。
 
 #figimg("6.5", [式 (6.12) 给出的气体分数 $epsilon \/ epsilon_max = z \/ (z_("c") + z)$ 作为无量纲高度 $z \/ z_("c")$ 的函数（蓝色实线），及其滑动平均 $chevron.l epsilon chevron.r = 1\/z integral epsilon d z$（黑色实线）和式 (6.14) 的近似。], "/figures/fig6.5.png", width: 69%)
@@ -95,7 +95,7 @@
 由式 (6.1) 得电流密度为
 #eqn("6.15")[$ j(z) = (V_("eq") - V_("cell") - eta) / (l \/ kappa(z) + l_("eff") \/ kappa_("m")) . $]
 气泡的存在降低间隙电导率 $kappa$，从而降低电流密度。将式 (6.15) 代入式 (6.11)，利用式 (6.7)，得
-#eqn("6.16")[$ "d" / ("d"(z \/ z_("c"))) ( (epsilon \/ epsilon_max) / (1 - epsilon \/ epsilon_max) ) = (j(z)) / (j_0) . $]
+#eqn("6.16")[$ dif / (dif (z \/ z_("c"))) ( (epsilon \/ epsilon_max) / (1 - epsilon \/ epsilon_max) ) = (j(z)) / (j_0) . $]
 预期这一无量纲电流分布随高度 $z$ 降低，因为气泡电阻减小电流。式 (6.15) 给出 $j \/ j_0 = (1 + l\/l_("eff")) \/ (1 + (l kappa_("m")) \/ (l_("eff") kappa))$。代入 Maxwell 关系式 (6.2)，可对 $epsilon$ 解出
 #eqn("6.17")[$ (epsilon) / (1 - epsilon) = 2 / 3 (j_0 - j) / j (1 + (l_("eff")) / l) . $]
 对 $epsilon_max = 1$，可将其代入式 (6.16)，得到关于 $j(z)$ 的独立一阶常微分方程。以固定 $j_0$ 为边界条件求解，得
@@ -124,7 +124,7 @@
 
 最大液体速度 $W_("l,max")$ 出现在上升段平均气体分数等于最大值 $chevron.l epsilon chevron.r = epsilon_max$ 时。此时式 (6.19) 和 (6.21) 结合给出
 #eqn("6.22")[$ W_("l,max") = sqrt( (2 g h epsilon_max) / K ) . $]
-注意 $sqrt(2 g h)$ 是自由落体物体#footnote[这称为 Toricelli 定律。式 (6.22) 让人想起存在阻力时物体的终端速度，其中 $K$ 取代阻力系数。比值 $"Fr" equiv W_("l") \/ sqrt(2 g h)$ 称为 Froude 数，根据式 (6.22) 它将满足 $"Fr" <= sqrt(epsilon_max \/ K)$。]从高度 $h$ 落下时达到的最大速度。
+注意 $sqrt(2 g h)$ 是自由落体物体#footnote[这称为 Toricelli 定律。式 (6.22) 让人想起存在阻力时物体的终端速度，其中 $K$ 取代阻力系数。比值 $chem("Fr") equiv W_("l") \/ sqrt(2 g h)$ 称为 Froude 数，根据式 (6.22) 它将满足 $chem("Fr") <= sqrt(epsilon_max \/ K)$。]从高度 $h$ 落下时达到的最大速度。
 
 为取得进一步解析进展，假定电流密度恒定并使用式 (6.14) 的近似。结合式 (6.13)，它写作
 #eqn("6.23")[$ (chevron.l epsilon chevron.r) / (epsilon_max) approx (W_("g") \/ (2 epsilon_max)) / (w_("S") + W_("l") + W_("g") \/ (2 epsilon_max)) $]
@@ -204,7 +204,7 @@ d. 给出可归因于气泡存在的过电位公式。
 引入无量纲电流密度分布 $overline(j) = j \/ j_0$，其中 $j_0 = (V_("eq") - V_("cell") - eta) \/ (l \/ kappa + l_("eff") \/ kappa_("m"))$。在无量纲记号下，式 (6.15) 可写为
 #eqn("6.B.30")[$ overline(j) = (1 + overline(R)) / (1 \/ overline(kappa) + overline(R)) , $]
 其中 $overline(R) = l_("eff") \/ l$ 是隔膜电阻相对于无气泡间隙电阻的比值。将式 (6.B.30) 代入式 (6.11)，假定 $epsilon_max = 1$，得
-#eqn("6.B.31")[$ "d" / ("d" overline(z)) ( epsilon / (1 - epsilon) ) = (1 + overline(R)) / (1 \/ overline(kappa)(epsilon) + overline(R)) . $]
+#eqn("6.B.31")[$ dif / (dif overline(z)) ( epsilon / (1 - epsilon) ) = (1 + overline(R)) / (1 \/ overline(kappa)(epsilon) + overline(R)) . $]
 其中 $overline(z) equiv z \/ z_("c")$。利用 Maxwell 关系式 (6.2) 可解式 (6.B.31)#footnote[所得微分方程 $1\/(1 + overline(R)) ( (1 + epsilon\/2)\/(1 - epsilon) + overline(R)) (d) \/ (d overline(z)) (epsilon \/ (1 - epsilon)) = 1$，代入 $tilde(epsilon) = epsilon \/ (1 - epsilon)$ 和 $1 \/ overline(kappa) = (1 + epsilon\/2)\/(1 - epsilon) = 1 + 3\/2 tilde(epsilon)$，变为 $(1 + 3 tilde(epsilon)\/2 + overline(R)) \/ (1 + overline(R)) (d tilde(epsilon)) \/ (d overline(z)) = 1$，因此在边界条件 $epsilon(0) = 0$ 下得 $integral_0^(tilde(epsilon)) (1 + 3 tilde(epsilon)\/(2(1 + overline(R)))) d tilde(epsilon) = tilde(epsilon) + (3 tilde(epsilon)^2)\/(4(1 + overline(R))) = overline(z)$。该二次方程的解为 $tilde(epsilon) = (2(1 + overline(R)) \/ 3) (sqrt(1 + (3 overline(z)) \/ (1 + overline(R))) - 1)$，或 $epsilon = tilde(epsilon) \/ (1 + tilde(epsilon))$，即式 (6.B.32)。]，给出
 #eqn("6.B.32")[$ epsilon(overline(z)) = 1 / (1 + (3) / (2 (1 + overline(R))) (sqrt(1 + (3 overline(z)) \/ (1 + overline(R))) - 1)) approx cases( (sqrt(1 + 3 overline(z)) - 1) \/ (sqrt(1 + 3 overline(z)) + 1) & quad overline(R) = 0 , overline(z) \/ (1 + overline(z)) & quad overline(R) arrow.r infinity . ) $]
 对 $overline(z) << 1$，解近似为 $epsilon approx overline(z) << 1$，与 $overline(R)$ 无关，等于恒定电流密度先前结果式 (6.12)。在有量纲记号下，式 (6.B.32) 为

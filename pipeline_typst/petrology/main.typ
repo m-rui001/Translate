@@ -29,7 +29,6 @@
 #include "chapters/front.typ"
 
 // ===== 目录 =====
-#pagebreak()
 #set par(first-line-indent: 0pt)
 #show outline.entry: set par(first-line-indent: 0pt, justify: false, leading: 0.65em)
 #outline(title: [目　录], depth: 2, indent: auto)

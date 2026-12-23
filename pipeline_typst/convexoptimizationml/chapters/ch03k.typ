@@ -67,7 +67,11 @@
 
 #lead2([如何求解基于 Wasserstein 距离的优化？])[在 (3.187) 中用 Wasserstein 距离替换 $D(dot, dot)$，可以把优化问题 (3.188) 改写为：]
 
-#eqn("3.190", $ min_(G(dot)) min_(Q_(Y, hat(Y))) sum_(i=1)^m sum_(j=1)^m Q_(Y, hat(Y))(y^((i)), hat(y)^((j))) norm(y^((i)) - hat(y)^((j))) : quad sum_(j=1)^m Q_(Y, hat(Y))(y^((i)), hat(y)^((j))) = Q_Y(y^((i))), quad i in \{1, ..., m\}; quad sum_(i=1)^m Q_(Y, hat(Y))(y^((i)), hat(y)^((j))) = Q_(hat(Y))(hat(y)^((j))), quad j in \{1, ..., m\}. $)
+#eqn("3.190")[$
+  min_(G(dot)) min_(Q_(Y, hat(Y))) &sum_(i=1)^m sum_(j=1)^m Q_(Y, hat(Y))(y^((i)), hat(y)^((j))) norm(y^((i)) - hat(y)^((j))) : \
+  &sum_(j=1)^m Q_(Y, hat(Y))(y^((i)), hat(y)^((j))) = Q_Y(y^((i))), quad i in \{1, ..., m\}; \
+  &sum_(i=1)^m Q_(Y, hat(Y))(y^((i)), hat(y)^((j))) = Q_(hat(Y))(hat(y)^((j))), quad j in \{1, ..., m\}.
+$]
 
 考虑 (3.190) 中的内层优化问题。这是我们熟悉的问题：LP。我们知道如何用单纯形算法求解 LP。那么没问题？不幸的是并非如此。求解上述问题存在一些问题，我们遇到两个主要问题。
 
@@ -77,7 +81,11 @@ Bottou 认识到这些问题。更重要的是，他知道如何解决它们。�
 
 #lead2([记号简化])[考虑 (3.190) 中的内层优化问题。为记号简洁，采用我们此前引入的哑变量 $z$：$z in cal(Y) union hat(cal(Y))$。用 $z$ 和 $hat(z)$ 分别表示 $y^((i))$ 和 $hat(y)^((j))$。利用该记号，可以把内层优化问题改写为：]
 
-#eqn("3.191", $ min_(Q_(Y, hat(Y))) sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) Q_(Y, hat(Y))(z, hat(z)) norm(z - hat(z)) : quad sum_(hat(z) in cal(Y) union hat(cal(Y))) Q_(Y, hat(Y))(z, hat(z)) = Q_Y(z) quad forall z in cal(Y) union hat(cal(Y)); quad sum_(z in cal(Y) union hat(cal(Y))) Q_(Y, hat(Y))(z, hat(z)) = Q_(hat(Y))(hat(z)) quad forall hat(z) in cal(Y) union hat(cal(Y)). $)
+#eqn("3.191")[$
+  min_(Q_(Y, hat(Y))) &sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) Q_(Y, hat(Y))(z, hat(z)) norm(z - hat(z)) : \
+  &sum_(hat(z) in cal(Y) union hat(cal(Y))) Q_(Y, hat(Y))(z, hat(z)) = Q_Y(z) quad forall z in cal(Y) union hat(cal(Y)); \
+  &sum_(z in cal(Y) union hat(cal(Y))) Q_(Y, hat(Y))(z, hat(z)) = Q_(hat(Y))(hat(z)) quad forall hat(z) in cal(Y) union hat(cal(Y)).
+$]
 
 为进一步简化记号，令
 
@@ -85,7 +93,12 @@ Bottou 认识到这些问题。更重要的是，他知道如何解决它们。�
 
 #pit([], [那么问题可以改写为：])
 
-#eqn("3.193", $ min_(x(z, hat(z))) sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) norm(z - hat(z)) x(z, hat(z)) : quad -x(z, hat(z)) <= 0, quad forall z, hat(z) in cal(Y) union hat(cal(Y)); quad sum_(hat(z) in cal(Y) union hat(cal(Y))) x(z, hat(z)) = Q_Y(z) quad forall z in cal(Y) union hat(cal(Y)); quad sum_(z in cal(Y) union hat(cal(Y))) x(z, hat(z)) = Q_(hat(Y))(hat(z)) quad forall hat(z) in cal(Y) union hat(cal(Y)). $)
+#eqn("3.193")[$
+  min_(x(z, hat(z))) &sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) norm(z - hat(z)) x(z, hat(z)) : \
+  &-x(z, hat(z)) <= 0, quad forall z, hat(z) in cal(Y) union hat(cal(Y)); \
+  &sum_(hat(z) in cal(Y) union hat(cal(Y))) x(z, hat(z)) = Q_Y(z) quad forall z in cal(Y) union hat(cal(Y)); \
+  &sum_(z in cal(Y) union hat(cal(Y))) x(z, hat(z)) = Q_(hat(Y))(hat(z)) quad forall hat(z) in cal(Y) union hat(cal(Y)).
+$]
 
 #lead2([拉格朗日函数、对偶函数与对偶问题])[为推导对偶问题，首先考虑拉格朗日函数：]
 

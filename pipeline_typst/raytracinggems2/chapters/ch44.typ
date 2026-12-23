@@ -18,17 +18,17 @@ Aaron Knoll、Gregory P. Johnson、Johannes Meng　Intel Corporation
 
 #heading(level: 2)[44.2　概述]
 #heading(level: 3)[44.2.1　RBF 与 SPH 场]
-径向基函数是粒子中心距离的连续实值函数 ϕ。RBF 标量场 Φ 通过求和对空间点 x 有贡献的所有粒子的核定义：d\_i(x) = ‖x – x\_i‖，Φ(x) = Σ ϕ\_i(d\_i(x))。　(44.1)
+径向基函数是粒子中心距离的连续实值函数 ϕ。RBF 标量场 Φ 通过求和对空间点 x 有贡献的所有粒子的核定义：$d_(i)(x) = ‖ x – x_(i)‖$，$Φ(x) = Σ ϕ_i(d_(i)(x))$。　(44.1)
 
-光滑粒子流体动力学是 RBF 的扩展，施加单位分解规则。选择 ϕ 时可选无限支撑核或紧支撑核（如多项式）。我们实现使用高斯核：ϕ\_i(x) = w\_i e^(–(1\/2)(d\_i(x)\/r\_i)²)，　(44.2)　其中 w\_i 为权重，r\_i 为高斯半径。实践中在支撑半径 σ r\_i 处截断（默认 σ = 3），可依所选传递函数与用户性能需求改变。
+光滑粒子流体动力学是 RBF 的扩展，施加单位分解规则。选择 ϕ 时可选无限支撑核或紧支撑核（如多项式）。我们实现使用高斯核：$ϕ_i(x) = w_(i) e^(–(1/2)(d_(i)(x)/r_(i))²)$，　(44.2)　其中 $w_(i)$ 为权重，$r_(i)$ 为高斯半径。实践中在支撑半径 σ $r_i$ 处截断（默认 σ = 3），可依所选传递函数与用户性能需求改变。
 
 #heading(level: 3)[44.2.2　体渲染与 delta tracking]
 辐射传输方程（RTE）\[1, 9\] 描述参与介质内沿光线 x(t) = o – t·ω 的发射、消光与内散射如何改变辐射亮度，依靠三个系数建模：散射系数 σs(t)、吸收系数 σa(t) 与发射系数 σe(t)。由于消光可来自吸收与外散射，常使用组合消光系数 σt(t) = σa(t) + σs(t)。相位函数是……
 
-……概率密度函数 φ(ωi → ω)，建模来自方向 ωi 的入射辐射亮度中被散射进光线的部分。透射率 T(0, t) = exp(–∫\_0^t σt(s) ds)，RTE 的解可写成递归形式：L(0, ω) = ∫\_0^∞ T(0, t) · \\[σe(t) Le(t, ω) + σs ∫\_{4π} φ(ωi → ω) L(t, ωi) dωi\] dt。　(44.3)
+……概率密度函数 φ(ωi → ω)，建模来自方向 ωi 的入射辐射亮度中被散射进光线的部分。透射率 $T(0, t) = exp(–∫_0^t σ_t(s) "ds")$，RTE 的解可写成递归形式：$L(0, ω) = ∫_0^∞ T(0, t)  ·  \[σ_e(t) "Le"(t, ω) + σ_s ∫_(4π) φ(ω_i → ω) L(t, ω_i) d ω_i] "dt"$。　(44.3)
 
 #align(center, image("../figures/ch44_eq02.png", width: 5.11cm))
-科学可视化中常假设介质不散射（σs = 0）以简化 RTE，只依赖发射与吸收：L(0, ω) = ∫\_0^∞ T(0, t) · σe(t) Le(t, ω) dt。　(44.4)
+科学可视化中常假设介质不散射（σs = 0）以简化 RTE，只依赖发射与吸收：$L(0, ω) = ∫_0^∞ T(0, t)  ·  σ_e(t) "Le"(t, ω) "dt"$。　(44.4)
 
 此外常使用传递函数依据底层标量场 Φ、颜色图 C 与不透明度图 α 修改 Le 与 T：Le(t, –ω) = Le(C(Φ(t)), –ω)，T(t, –ω) = T(α(Φ(t)), –ω)。　(44.5)　式 44.3 的数值积分需选择在何处、以何频率采样介质。最直接的方法在样本间取固定距离并用求积近似积分，适用于确定性体渲染（即光线步进），但可能导致欠采样伪影。在蒙特卡洛渲染（路径追踪）中，均匀采样必然引入偏倚；应随机生成到体积事件的距离，通常通过采样透射率函数实现。对均匀参与介质可解析完成；空间变化介质中流行方法是 Woodcock 等人 \[19\]：核心思想是用“虚拟”粒子填充介质使其基本均匀，再用新的有效消光系数 σt,max 应用通常解析采样：t = –ln(1 – ξ)\/σt,max，　(44.6)　其中 ξ∈\[0,1) 为均匀随机数。采样到事件后，须以概率 σt\/P\[virtual\] = 1 – σt\/σt,max 拒绝与虚拟粒子的交互。　(44.7)　由此得到既自适应又无偏的路径追踪算法。更全面的 delta tracking 比较见 \[15\]。
 
@@ -38,7 +38,7 @@ Aaron Knoll、Gregory P. Johnson、Johannes Meng　Intel Corporation
 ```
 
 ```
-概率 σ\_t P\[virtual\]=1−σ\_t\/σ\_t,max (44.7);由此得到既……又……的路径追踪算法。
+概率 $σ_(t) P["virtual"]=1−σ_(t)/σ_(t),max (44.7);$由此得到既……又……的路径追踪算法。
 
 #heading(level: 2)[44.3　实现]
 在 Intel OSPRay \[8\] 与 Open Volume Kernel Library（VKL）\[7\] 中的实现可用于广泛渲染应用：光线投射、带环境光遮蔽光线的光线追踪、隐式等值面渲染、基于 MPI 的分布式渲染与路径追踪。内核语言使用 ISPC \[6\]，语义类似 CUDA 或 HLSL，只是 uniform 变量假定在 SIMD 通道或计算线程间恒定。全部代码以 Apache 2.0 许可开源，维护于 OSPRay 与 Open VKL。
@@ -48,7 +48,7 @@ Aaron Knoll、Gregory P. Johnson、Johannes Meng　Intel Corporation
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 44-1　Listing 44-1. 求交与采样。]
+清单 44-1　求交与采样。]
 ```
   bool intersectAndSampleParticle(VKLParticleVolume *uniform self,
         uniform uint64 id, float &result, vec3f samplePos)
@@ -87,12 +87,12 @@ Aaron Knoll、Gregory P. Johnson、Johannes Meng　Intel Corporation
     return sampleResult;
   }
 ```
-值估计最坏复杂度为 O(N³)，可能较昂贵。它适合行为不可预测的小数据集，如不同权重粒子显著重叠，或用户无法准确猜测累积最大值时；很多其他情形（如大型宇宙学数据集）用户手动指定 #h(0pt, weak: true);clampMaxCumulativeValue#h(0pt, weak: true); 并跳过该预处理即可。
+值估计最坏复杂度为 O(N³)，可能较昂贵。它适合行为不可预测的小数据集，如不同权重粒子显著重叠，或用户无法准确猜测累积最大值时；很多其他情形（如大型宇宙学数据集）用户手动指定 clampMaxCumulativeValue 并跳过该预处理即可。
 
 #heading(level: 3)[44.3.2　Open VKL 中的 RBF 体积采样]
 Open VKL 实现的核心是遍历围绕粒子数据构建的 BVH，并用自定义求交例程在采样位置 samplePos 求值 RBF、累加结果值。
 
-为此调用 traverseBVH()（等价于 OptiX 中的 rtTrace()）。目前 Open VKL 用软件实现 BVH 遍历，原则上同样可利用硬件遍历。伪代码见清单 44-1。有两个值得注意的优化：内核用 #h(0pt, weak: true);radiusSupportFactor#h(0pt, weak: true); 显式把所选支撑半径之外的值钳制为零——较小支撑半径性能更好，但可能引入伪影；参数 #h(0pt, weak: true);clampMaxCumulativeValue#h(0pt, weak: true); 允许在累积结果已超过该值时提前结束 RBF 场求值，这在显著重叠区域特别有用，因为用户更关心体积数据的等值轮廓而非动态范围。高斯径向基函数的最后一个优点是其导数可解析计算并用于着色（如 Lambert 模型），已在 Open VKL API 中实现并暴露，感兴趣的读者可直接参考其源代码 \[7\]。
+为此调用 traverseBVH()（等价于 OptiX 中的 rtTrace()）。目前 Open VKL 用软件实现 BVH 遍历，原则上同样可利用硬件遍历。伪代码见清单 44-1。有两个值得注意的优化：内核用 radiusSupportFactor 显式把所选支撑半径之外的值钳制为零——较小支撑半径性能更好，但可能引入伪影；参数 clampMaxCumulativeValue 允许在累积结果已超过该值时提前结束 RBF 场求值，这在显著重叠区域特别有用，因为用户更关心体积数据的等值轮廓而非动态范围。高斯径向基函数的最后一个优点是其导数可解析计算并用于着色（如 Lambert 模型），已在 Open VKL API 中实现并暴露，感兴趣的读者可直接参考其源代码 \[7\]。
 
 #heading(level: 3)[44.3.3　OSPRay 中的渲染]
 有了该 RBF 体积采样机制，可与任何体渲染技术结合。我们使用抽象为任意 VKL 体积类型的体渲染代码，实现于 OSPRay \[8\]，同样用 ISPC 编写。清单 44-2 的伪代码展示用于步进体积的 delta tracking。区间迭代器是 Open VKL 的标准特性，也是一项重要优化：BVH 每个节点包含可在遍历时查询的值范围；若数据范围落在传递函数指定的兴趣范围之外，则该区间内完全无需计算样本。Open VKL 中空间跳跃的有效性取决于粒子数据的稀疏性与 44.3.1 节所述最大值估计的准确性。体积光线投射与隐式等值面渲染器的源码见 OSPRay \[8\]。
@@ -102,7 +102,7 @@ Open VKL 实现的核心是遍历围绕粒子数据构建的 BVH，并用自定�
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 44-2　Listing 44-2. Delta tracking。]
+清单 44-2　Delta tracking。]
 ```
   float delta_tracking(VolumetricModel *uniform vModel,
                   range1f rInterval,

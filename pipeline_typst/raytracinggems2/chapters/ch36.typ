@@ -34,15 +34,15 @@
 
 其中 n 为折射率场,x 为光子位置,ds 为沿射线微分路径长。
 
-其中 c 为曲线路径,d\_in 与 d\_out 为进出介质方向。
+其中 c 为曲线路径$,d_("in")$ 与 $d_("out")$ 为进出介质方向。
 
 
 #fig([图 36-4], [梯度场断层成像:重建。], image("../figures/ch36_fig05.png", width: 11.98cm))
-通常迭代至终止条件;最后积分梯度场 ∇n 得折射率场 n,类比由法线计算曲面,用离散拉普拉斯:∆n=∇·∇n (36.8),左端离散,右端由恢复的 ∇n 算,解泊松方程得 n。流程见图 36-4;高性能内存高效弯曲射线遍历(步骤 3)是关键。我们用 Eigen \[7, 12\] 做 PowerFlow3D 数值处理(线性系统求解、泊松积分);Eigen 是 C++ 模板线性代数\/矩阵\/向量\/数值求解库,用 SIMD、避免动态分配、展开循环、缓存友好。重建可行性依赖 S 稀疏:矩阵元素是沿基函数的线积分(36.9),N\_m 为所有视图同时偏转测量数,N\_b 为基函数数;N\_m=width×height×N\_v,N\_b=N\_x×N\_y×N\_z;稠密 64 位双精度下 S 需数 PB 内存。沿用 Atcheson 等 \[1\] 用有限支撑基函数施加稀疏:径向对称线性基 Φ\_i=max(0,1−r),保持稀疏并允许三维解空间插值;基函数对齐规则网格,排除支撑完全在保守视觉外壳外的;这种视觉外壳受限断层成像为火焰重建引入 \[10\],对稀疏输入视图以合理资源重建梯度必要。构造并高效求解稀疏线性系统(步骤 4–5)用 Eigen 稀疏最小二乘共轭梯度(LSCG);Eigen 单次求解只用 SIMD,我们在步骤 5 多线程同时跑三个求解实例(每梯度分量一个)。同样用 Eigen 超节点 LU 分解解泊松方程(步骤 6)。当前原型运行时间受步骤 5 限制,而非步骤 3\/4\/6;详见 Gribble 等 \[6\]。
+通常迭代至终止条件;最后积分梯度场 ∇n 得折射率场 n,类比由法线计算曲面,用离散拉普拉斯:∆n=∇·∇n (36.8),左端离散,右端由恢复的 ∇n 算,解泊松方程得 n。流程见图 36-4;高性能内存高效弯曲射线遍历(步骤 3)是关键。我们用 Eigen \[7, 12\] 做 PowerFlow3D 数值处理(线性系统求解、泊松积分);Eigen 是 C++ 模板线性代数\/矩阵\/向量\/数值求解库,用 SIMD、避免动态分配、展开循环、缓存友好。重建可行性依赖 S 稀疏:矩阵元素是沿基函数的线积分$(36.9),N_(m)$ 为所有视图同时偏转测量数$,N_(b)$ 为基函数数$;N_(m)="width" × "height" × N_(v),N_(b)=N_(x) × N_(y) × N_(z);$稠密 64 位双精度下 S 需数 PB 内存。沿用 Atcheson 等 \[1\] 用有限支撑基函数施加稀疏:径向对称线性基 $Φ_(i)=max(0,1− r),$保持稀疏并允许三维解空间插值;基函数对齐规则网格,排除支撑完全在保守视觉外壳外的;这种视觉外壳受限断层成像为火焰重建引入 \[10\],对稀疏输入视图以合理资源重建梯度必要。构造并高效求解稀疏线性系统(步骤 4–5)用 Eigen 稀疏最小二乘共轭梯度(LSCG);Eigen 单次求解只用 SIMD,我们在步骤 5 多线程同时跑三个求解实例(每梯度分量一个)。同样用 Eigen 超节点 LU 分解解泊松方程(步骤 6)。当前原型运行时间受步骤 5 限制,而非步骤 3\/4\/6;详见 Gribble 等 \[6\]。
 
 这里左端离散,右端由恢复的 ∇n 计算,解泊松方程得 n。
 
-基函数 Φ\_i 上的线积分构成矩阵 S 的元素。
+基函数 $Φ_(i)$ 上的线积分构成矩阵 S 的元素。
 
 #fig([图 36-5], [三维折射率梯度场直接可视化。除重建外,还用弯曲射线遍历交互可视化与高保真模拟数据捕获;(a) 直接可视化揭示……], image("../figures/ch36_fig06.png", width: 11.98cm))
 利用显式多线程;不过当前 PowerFlow3D 总体运行时间受步骤 5 限制。
@@ -164,16 +164,16 @@ are stored, where MaxSampleCount is the user-controlled maximum per-ray
 
 3D 样本位置及当前实现中遍历体积时遇到的折射率梯度元素计数(用于直接可视化);数据结构简单但可扩展存额外逐样本数据,如初始调试时只改局部代码即可收集样本状态。
 
-每通道样本数;宽×高帧中样本缓冲含 width×height×MaxSampleCount 项以防动态分配;仍可能过量配置(MaxSampleCount 超出实际需求),但用户可完全控制 MaxSampleCount 从而控制内存需求,并可在处理时间与内存间权衡。任何需 N\_s\>MaxSampleCount 的路径在缓冲满时被推迟并引发额外通道(36.3.3)。
+每通道样本数;宽×高帧中样本缓冲含 width×height×MaxSampleCount 项以防动态分配;仍可能过量配置(MaxSampleCount 超出实际需求),但用户可完全控制 MaxSampleCount 从而控制内存需求,并可在处理时间与内存间权衡。任何需 $N_(s)>"MaxSampleCount"$ 的路径在缓冲满时被推迟并引发额外通道(36.3.3)。
 
 
 #heading(level: 2)[其他元素]
-样本缓冲把设备结果传给主机后续处理(如采样重建中每通道样本填充主机数据结构传下游);当前实现存完整路径(体积内样本点及初始原点与路径上所有射线\/图元交点),主机处理丢弃非体积样本。done 缓冲关键:向主机传达遍历进度,存 int 每元素为标志表示路径 c 是否完成;更紧凑表示(每位)可用但选 int 简单。每路径标志 done\_c 初始化\/加载为完成(done\_c←1),仅当路径中途被推迟置未完成(0);对 done 求和归约得完成路径数,作为多通道终止条件;归约当前主机侧用 OpenMP \[4,18\],设备侧也可(CUDA\/Thrust)。
+样本缓冲把设备结果传给主机后续处理(如采样重建中每通道样本填充主机数据结构传下游);当前实现存完整路径(体积内样本点及初始原点与路径上所有射线\/图元交点),主机处理丢弃非体积样本。done 缓冲关键:向主机传达遍历进度,存 int 每元素为标志表示路径 c 是否完成;更紧凑表示(每位)可用但选 int 简单。每路径标志 $"done"_(c)$ 初始化\/加载为完成$("done"_(c)←1),$仅当路径中途被推迟置未完成(0);对 done 求和归约得完成路径数,作为多通道终止条件;归约当前主机侧用 OpenMP \[4,18\],设备侧也可(CUDA\/Thrust)。
 
 示例应用还用过可视化与结果验证结构及常规光追组件(帧缓冲、累积缓冲、窗口等),从略;见一般光追资料 \[21,9,19\]、OWL\/OptiX 7 资料 \[24,14,15\] 与源码。
 
 #heading(level: 3)[36.3.3　光线追踪程序]
-OptiX 7 让应用完全控制旧版由库管理的操作;OWL 隐藏部分低层操作,提供类经典 OptiX 高层接口。OptiX 设备代码组织为若干光追程序,连同内部调度与 BVH 遍历构成完整内核;本节突出程序与关键辅助函数,假设读者了解 OptiX 7 编程模型(综述见 Morley \[14\])。多通道算法实现在支持渐进渲染的暴力路径追踪内核中;路径追踪器当前支持 Lambert 表面与 Beer 定律衰减的空间变化折射体积,易扩展更多材质。缓冲与参数通过 LaunchParams #h(0pt, weak: true);optixLaunchParams#h(0pt, weak: true); 传递,含帧缓冲、累积缓冲、samples\/done\/TraversalData 缓冲、渲染模式与通道。
+OptiX 7 让应用完全控制旧版由库管理的操作;OWL 隐藏部分低层操作,提供类经典 OptiX 高层接口。OptiX 设备代码组织为若干光追程序,连同内部调度与 BVH 遍历构成完整内核;本节突出程序与关键辅助函数,假设读者了解 OptiX 7 编程模型(综述见 Morley \[14\])。多通道算法实现在支持渐进渲染的暴力路径追踪内核中;路径追踪器当前支持 Lambert 表面与 Beer 定律衰减的空间变化折射体积,易扩展更多材质。缓冲与参数通过 LaunchParams optixLaunchParams 传递,含帧缓冲、累积缓冲、samples\/done\/TraversalData 缓冲、渲染模式与通道。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -325,7 +325,7 @@ tracePath 依输出决定下一步:
 #block(width: 100%, above: 0.4em, below: 0.5em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.35em, justify: true)
   #grid(columns: (1.1em, 1fr), column-gutter: 0.15em, row-gutter: 0.35em, align: (left + top, left + top),
-    [#text(fill: accent)[•]], [Path::Status::Cancelled:路径取消;当前实现仅非主射线与体积几何交互时取消,模拟体积代理完全不透明遮蔽;扩展材质后可因 BRDF 采样取消。；Path::Status::Postponed:需 N\_s\>MaxSampleCount 样本,存第 MaxSampleCount+1 个失败,路径推迟引发额外通道。；Path::Status::Missed:路径逃逸到环境,更新并返回衰减。；Path::Status::Bounced:射线命中有效场景几何应继续;最近命中已记录交互事件(对体积几何完成弯曲遍历),更新衰减并继续下一段。循环直至取消\/推迟\/未命中或达 MAX\_DEPTH,后者终止并返回吞吐。],
+    [#text(fill: accent)[•]], [Path::Status::Cancelled:路径取消;当前实现仅非主射线与体积几何交互时取消,模拟体积代理完全不透明遮蔽;扩展材质后可因 BRDF 采样取消。；Path::Status::Postponed:需 $N_(s)>"MaxSampleCount"$ 样本,存第 MaxSampleCount+1 个失败,路径推迟引发额外通道。；Path::Status::Missed:路径逃逸到环境,更新并返回衰减。；Path::Status::Bounced:射线命中有效场景几何应继续;最近命中已记录交互事件(对体积几何完成弯曲遍历),更新衰减并继续下一段。循环直至取消\/推迟\/未命中或达 `MAX_DEPTH`,后者终止并返回吞吐。],
   )
 ]
 #heading(level: 2)[RESUMEPATH 辅助函数]
@@ -526,7 +526,7 @@ samples are stored, where MaxSampleCount is the user-controlled maximum
 #heading(level: 2)[STORESAMPLE 辅助函数]
 如 36.3.1 节,中途推迟能力对多通道算法关键;清单 36-11 的 storeSample 实现。
 
-有缓冲空位的路径存样本、递增计数并返回 true;对当前通道需 N\_s\>MaxSampleCount 的路径必须推迟:遍历状态置 postponed、done 标志置未完成并返回 false。
+有缓冲空位的路径存样本、递增计数并返回 true;对当前通道需 $N_(s)>"MaxSampleCount"$ 的路径必须推迟:遍历状态置 postponed、done 标志置未完成并返回 false。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")

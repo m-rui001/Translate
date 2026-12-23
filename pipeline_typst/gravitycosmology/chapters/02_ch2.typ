@@ -191,7 +191,9 @@
 
 其中 $α_i$、$β_i$ 与 $λ_i$ 是出现在二阶的系数。下面描述利用二阶梯度获得式 (34)–(36) 的方法。可能的二阶梯度项为
 
-#eqn("37", $ (nabla dot.o u)^2 , quad (D_⊥^μ ln T)(D_⊥^ν ln T) , quad (D_⊥^ν u_α)(D_⊥^μ ln T) , quad (D_⊥^μ u_α)(D_⊥^(ν β) u) , quad R_(λ μ α β) , quad D_⊥^ν D_⊥^α u^μ , quad D_⊥^ν D_⊥^μ ln T , quad D_⊥^α μ D_⊥^β μ , quad D_⊥^α D_⊥^μ , $)
+#eqn("37", $ &(nabla dot.o u)^2 , quad (D_⊥^μ ln T)(D_⊥^ν ln T) , quad (D_⊥^ν u_α)(D_⊥^μ ln T) , \
+  &quad (D_⊥^μ u_α)(D_⊥^(ν β) u) , quad R_(λ μ α β) , quad D_⊥^ν D_⊥^α u^μ , \
+  &quad D_⊥^ν D_⊥^μ ln T , quad D_⊥^α μ D_⊥^β μ , quad D_⊥^α D_⊥^μ , $)
 
 它们用于构造可能的标量、矢量与张量，以构造二阶耗散通量。注意张量的无迹对称部分为 $A^chevron.l μ ν chevron.r = 1/2 Δ^(μ α) Δ^(ν β) (A_(α β) + A_(β α)) - 1/3 Δ^(μ ν) Δ_(α β) A^(α β)$。此外，每个标量记为 $M_i$，每个矢量记为 $N_i$，每个张量记为 $O_i$，其中 $i$ 标记特定项。对应标量 $M_I$、矢量 $N_i$ 与张量 $O_i^(μ ν)$ 的可能项为
 
@@ -205,7 +207,11 @@
 
 值得注意的是，式 (34)–(36) 是代数形式，会导致因果性破坏并产生不稳定的方程。为了像 MIS 形式体系那样得到因果且稳定的理论，耗散通量量的动力学方程必不可少。实现这一点的一个可行办法是为 $Π$、$q^μ$ 与 $π^(μ ν)$ 引入弛豫时间系数。基于所有考虑与要求，直到梯度二阶的剪切黏滞张量一般形式如下：
 
-#eqn("41", $ π^(μ ν) = -2 η σ^(μ ν) - τ_π chevron.l D(-2 η) σ^(μ ν) chevron.r - 2 η τ_2 (frac(D η, η) - frac(nabla dot.o u, 4) + frac(D ln T, 4)) σ^(μ ν) + ξ_2 D_⊥^(chevron.l μ) D_⊥^(ν chevron.r) ln T + ξ_3 (D_⊥^chevron.l μ μ)(D_⊥^(ν chevron.r) μ) + ξ_4 D_⊥^chevron.l μ D_⊥^(ν chevron.r) μ + ξ_5 D_⊥^chevron.l μ ln T D_⊥^(ν chevron.r) μ + ξ_6 σ_γ^chevron.l μ Ω^(ν chevron.r) gamma + ξ_7 σ_γ^chevron.l μ σ^(ν chevron.r) gamma + ξ_8 Ω_γ^chevron.l μ Ω^(ν chevron.r) gamma + κ_1 R^chevron.l μ ν chevron.r + κ_2 u^α u^β R_α^chevron.l μ ν chevron.r β . $)
+#eqn("41", $ π^(μ ν) &= -2 η σ^(μ ν) - τ_π chevron.l D(-2 η) σ^(μ ν) chevron.r \
+  &quad - 2 η τ_2 (frac(D η, η) - frac(nabla dot.o u, 4) + frac(D ln T, 4)) σ^(μ ν) \
+  &quad + ξ_2 D_⊥^(chevron.l μ) D_⊥^(ν chevron.r) ln T + ξ_3 (D_⊥^chevron.l μ μ)(D_⊥^(ν chevron.r) μ) + ξ_4 D_⊥^chevron.l μ D_⊥^(ν chevron.r) μ \
+  &quad + ξ_5 D_⊥^chevron.l μ ln T D_⊥^(ν chevron.r) μ + ξ_6 σ_γ^chevron.l μ Ω^(ν chevron.r) gamma + ξ_7 σ_γ^chevron.l μ σ^(ν chevron.r) gamma \
+  &quad + ξ_8 Ω_γ^chevron.l μ Ω^(ν chevron.r) gamma + κ_1 R^chevron.l μ ν chevron.r + κ_2 u^α u^β R_α^chevron.l μ ν chevron.r β . $)
 
 事实上，用梯度展开方案构造的式 (41) 可约化为 MIS 形式体系中首次引入的弛豫型理论，以克服一阶理论的非因果性。因此有必要把式 (41) 表示为一种既能给出 $π^(μ ν)$ 动力学方程又能保持 MIS 理论精髓的形式。这里采用与 [10,32] 类似的过程。为了构造 $π^(μ ν)$ 的动力学方程以正确再现弛豫型方程，选择一个新基 $λ$（现在系数为 $c_i$），并将组合项 $chevron.l D σ^(μ ν) chevron.r + T nabla_λ (frac(u^λ, 4 T) σ^(μ ν))$ 用新基 $O_i^(μ ν)$ 表示为
 
@@ -221,15 +227,23 @@
 
 为了真正再现弛豫型方程，最后把一阶解（即 $σ^(μ ν) = -1/(2η) π^(μ ν)$）代入式 (44) 的所有二阶项，得到
 
-#eqn("45", $ τ_π chevron.l D π^(μ ν) chevron.r + π^(μ ν) = -2 η σ^(μ ν) + τ_π (frac(D η, η) - frac(nabla dot.o u, 4) + frac(D ln T, 4)) π^(μ ν) + ξ_2 D_⊥^(chevron.l μ) D_⊥^(ν chevron.r) ln T + ξ_3 (D_⊥^chevron.l μ μ)(D_⊥^(ν chevron.r) μ) + ξ_4 D_⊥^chevron.l μ D_⊥^(ν chevron.r) μ + ξ_5 D_⊥^chevron.l μ ln T D_⊥^(ν chevron.r) μ - frac(ξ_6, 2 η) π_γ^chevron.l μ Ω^(ν chevron.r) gamma + frac(ξ_7, 4 η^2) π_γ^chevron.l μ π^(ν chevron.r) gamma + ξ_8 Ω_γ^chevron.l μ Ω^(ν chevron.r) gamma + κ_1 R^chevron.l μ ν chevron.r + κ_2 u^α u^β R_α^chevron.l μ ν chevron.r β $)
+#eqn("45", $ τ_π chevron.l D π^(μ ν) chevron.r + π^(μ ν) &= -2 η σ^(μ ν) + τ_π (frac(D η, η) - frac(nabla dot.o u, 4) + frac(D ln T, 4)) π^(μ ν) \
+  &quad + ξ_2 D_⊥^(chevron.l μ) D_⊥^(ν chevron.r) ln T + ξ_3 (D_⊥^chevron.l μ μ)(D_⊥^(ν chevron.r) μ) + ξ_4 D_⊥^chevron.l μ D_⊥^(ν chevron.r) μ \
+  &quad + ξ_5 D_⊥^chevron.l μ ln T D_⊥^(ν chevron.r) μ - frac(ξ_6, 2 η) π_γ^chevron.l μ Ω^(ν chevron.r) gamma + frac(ξ_7, 4 η^2) π_γ^chevron.l μ π^(ν chevron.r) gamma \
+  &quad + ξ_8 Ω_γ^chevron.l μ Ω^(ν chevron.r) gamma + κ_1 R^chevron.l μ ν chevron.r + κ_2 u^α u^β R_α^chevron.l μ ν chevron.r β $)
 
 其中 $τ_π = λ_1/(2 c_1 η)$ 是输运系数，也称为 $π^(μ ν)$ 的弛豫时间系数。在无体黏滞、热流与电荷扩散时，它保持 Navier-Stokes 方程的因果性。通过类似过程，直到二阶并带有弛豫时间系数 $τ_Π$ 的体黏滞结构变为
 
-#eqn("46", $ Π = -ζ (nabla dot.o u) - τ_Π D(-ζ nabla dot.o u) + ζ_2 (D_⊥^α ln T) D_α^⊥ ln T + ζ_3 (nabla dot.o u)^2 + ζ_4 R + ζ_5 u^α u^β R_(α β) + ζ_6 σ^(α β) σ_(α β) + ζ_7 Ω^(α β) Ω_(α β) + ζ_8 (D_⊥^α μ) D_α^⊥ μ + ζ_9 D_α^⊥ D_⊥^α μ + ζ_10 (D_⊥^α μ) D_α^⊥ ln T $)
+#eqn("46", $ Π &= -ζ (nabla dot.o u) - τ_Π D(-ζ nabla dot.o u) + ζ_2 (D_⊥^α ln T) D_α^⊥ ln T + ζ_3 (nabla dot.o u)^2 \
+  &quad + ζ_4 R + ζ_5 u^α u^β R_(α β) + ζ_6 σ^(α β) σ_(α β) + ζ_7 Ω^(α β) Ω_(α β) \
+  &quad + ζ_8 (D_⊥^α μ) D_α^⊥ μ + ζ_9 D_α^⊥ D_⊥^α μ + ζ_10 (D_⊥^α μ) D_α^⊥ ln T $)
 
 类似地，热流矢量可写为
 
-#eqn("47", $ q^μ = -κ (D_⊥^μ T + T D u^μ) + τ_q D(D_⊥^μ T + T D u^μ) + χ_2 (D_α^⊥ ln T) σ^(α ν) + χ_3 (D_α^⊥ ln T) Ω^(α ν) + χ_4 (D_α^⊥ μ) frac((nabla dot.o u) Δ^(α ν), 3) + χ_5 (D_⊥^ν μ)(nabla dot.o u) + χ_6 (D_α^⊥ μ) σ^(α ν) + χ_7 Δ^(α ν) u^γ R_(α γ) + χ_8 D_α^⊥ σ^(α ν) + χ_9 D_α^⊥ Ω^(α ν) + χ_10 (D_α^⊥ μ) Ω^(α ν) + χ_11 (D_α^⊥ μ) R^(α ν) $)
+#eqn("47", $ q^μ &= -κ (D_⊥^μ T + T D u^μ) + τ_q D(D_⊥^μ T + T D u^μ) \
+  &quad + χ_2 (D_α^⊥ ln T) σ^(α ν) + χ_3 (D_α^⊥ ln T) Ω^(α ν) + χ_4 (D_α^⊥ μ) frac((nabla dot.o u) Δ^(α ν), 3) \
+  &quad + χ_5 (D_⊥^ν μ)(nabla dot.o u) + χ_6 (D_α^⊥ μ) σ^(α ν) + χ_7 Δ^(α ν) u^γ R_(α γ) \
+  &quad + χ_8 D_α^⊥ σ^(α ν) + χ_9 D_α^⊥ Ω^(α ν) + χ_10 (D_α^⊥ μ) Ω^(α ν) + χ_11 (D_α^⊥ μ) R^(α ν) $)
 
 其中 $τ_q$ 是热流对应的弛豫时间系数。值得注意的是，这些系数每一个都衡量在没有耗散量时流体力学流体回到平衡态所需的时间。这里式 (41)、(46) 与 (47) 分别是 Eckart 参考系中剪切黏滞张量、体黏滞与热流矢量直到梯度二阶的一般形式。总共有九个对应于剪切黏滞的二阶输运系数。加上 $τ_Π$，对应于体黏滞有十个二阶输运系数，而热流对应于总共十一个二阶输运系数。
 
@@ -311,9 +325,16 @@
 
 设黑洞质量 $M = 1$，$K = 1$，则式 (51) 的径向分量与极角分量如下：
 
-#eqn("61", $ frac((τ_2 m_1) l_0^2 (r - 3), 2 r^2 sqrt(r^3 sin^2 θ + l_0^2 (2 - r))) [frac(3, r^3) cos 4 θ (10 r - 21) + cos 2 θ (4 r^3 (2 r^2 - 14 r + 21) - 8 l_0^2 (r - 3)(r - 2)) - r^3 (2 r - 7)(4 r - 9) - 8 l_0^2 (r - 2)(r^2 - 3 r + 3)] + m_2 [3 r^6 + r^6 cos 4 θ + 2 r^3 cos 2 θ l_0^2 (r - 2)(5 r - 14) - 2 r^3 - 2 r^3 l_0^2 (r - 2)(5 r - 14) - 4 l_0^4 (r - 2)^3] times [4 r^5 (r^3 sin^2 θ + l_0^2 (2 - r))]^(-1) times [frac(r^3 sin^3 θ - l_0^2 (2 - r)^2, γ K (r^3 sin^2 θ + l_0^2 (2 - r))) γ K + e^((0))^(1 - γ) (r - 2) (partial p^((1)), partial r)] - frac((r - 2) partial p^((1)), r partial r) + p^((1)) = 0 $)
+#eqn("61", $ &frac((τ_2 m_1) l_0^2 (r - 3), 2 r^2 sqrt(r^3 sin^2 θ + l_0^2 (2 - r))) [frac(3, r^3) cos 4 θ (10 r - 21) \
+  &quad + cos 2 θ (4 r^3 (2 r^2 - 14 r + 21) - 8 l_0^2 (r - 3)(r - 2)) - r^3 (2 r - 7)(4 r - 9) - 8 l_0^2 (r - 2)(r^2 - 3 r + 3)] \
+  &quad + m_2 [3 r^6 + r^6 cos 4 θ + 2 r^3 cos 2 θ l_0^2 (r - 2)(5 r - 14) \
+  &quad - 2 r^3 - 2 r^3 l_0^2 (r - 2)(5 r - 14) - 4 l_0^4 (r - 2)^3] times [4 r^5 (r^3 sin^2 θ + l_0^2 (2 - r))]^(-1) \
+  &quad times [frac(r^3 sin^3 θ - l_0^2 (2 - r)^2, γ K (r^3 sin^2 θ + l_0^2 (2 - r))) γ K \
+  &quad + e^((0))^(1 - γ) (r - 2) (partial p^((1)), partial r)] - frac((r - 2) partial p^((1)), r partial r) + p^((1)) = 0 $)
 
-#eqn("62", $ τ_2 m_1 frac(4 l_0^2 cot θ [r^3 (4 r - 9) sin^2 θ + (r - 2)(2 l_0^2 (4 r - 9) - r l_0^2 (r - 2) csc^2 θ - 2 r^4)], r^2 (r^3 sin^2 θ + l_0^2 (2 - r))^3) + m_2 frac(2 l_0^2 (r - 2) cot θ (2 r^3 sin^2 θ + l_0^2 (r - 2)), r^3 (r^3 sin^2 θ + l_0^2 (2 - r))^2) - frac((r - 2) l_0^2 cot θ (γ K + e^((0))^(1 - γ)), γ K (r^3 sin^2 θ + l_0^2 (2 - r))) p^((1)) + frac(partial p^((1)), partial θ) = 0 $)
+#eqn("62", $ &τ_2 m_1 frac(4 l_0^2 cot θ [r^3 (4 r - 9) sin^2 θ + (r - 2)(2 l_0^2 (4 r - 9) - r l_0^2 (r - 2) csc^2 θ - 2 r^4)], r^2 (r^3 sin^2 θ + l_0^2 (2 - r))^3) \
+  &quad + m_2 frac(2 l_0^2 (r - 2) cot θ (2 r^3 sin^2 θ + l_0^2 (r - 2)), r^3 (r^3 sin^2 θ + l_0^2 (2 - r))^2) \
+  &quad - frac((r - 2) l_0^2 cot θ (γ K + e^((0))^(1 - γ)), γ K (r^3 sin^2 θ + l_0^2 (2 - r))) p^((1)) + frac(partial p^((1)), partial θ) = 0 $)
 
 理想环面中的能量密度与流体压强可用总势 $W(r, θ)$ 表示为（Font & Daigne, 2002）
 
@@ -322,7 +343,16 @@
 
 其中边界条件定义为当 $r arrow.r oo$ 时 $W_"in" arrow.r 0$。然后由式 (62) 消去 $p^((1))$ 并代回式 (61)，得到关于 $p^((1))$ 的一阶偏微分方程，其中涉及系数 $τ_2$、$m_1$ 与 $m_2$：
 
-#eqn("65", $ 2 (τ_2 m_1) cot θ [r^6 (4 r - 9) cos 6 θ + 2 r^6 (4 r (3 r - 11) + 45) + 32 l_0^4 (r - 2)^2 (r - 3)(2 r - 3) - cos 2 θ (r^6 (4 r (8 r - 31) + 135) - 16 r^3 l_0^2 (r - 2)(7 r^2 - 28 r + 27) + 32 l_0^4 (r - 2)^2 (3 r^2 - 11 r + 9)) + 2 r^3 cos 4 θ (r^3 (4 r^2 - 20 r + 27) - 2 l_0^2 (r - 2)(6 r^2 - 26 r + 27)) - 4 r^3 l_0^2 (r - 2)(22 r^2 - 86 r + 81) + r^3 cos 2 θ (-r^3 + 2(r - 2) l_0^2)] frac(partial p^((1)), partial r) - frac(r^3 cos 2 θ - r^3 + 2 l_0^2 (r - 2)^2, l_0^2) frac(partial p^((1)), partial θ) + 3 m_2 (r - 2) cot θ [r^6 cos 6 θ - 6 r^3 cos 4 θ (r^3 - l_0^2 (r - 2)^2) + cos 2 θ (15 r^6 - 24 r^3 l_0^2 (r - 2)^2 + 16 l_0^4 (r - 3)(r - 2)^2) + 2 (9 r^3 l_0^2 (r - 2)^2 - 8 l_0^4 (r - 3)(r - 2)^2) - 8 r l_0^6 (1 - 2/r)^4 - 5 r^6] = 0 $)
+#eqn("65", $ &2 (τ_2 m_1) cot θ [r^6 (4 r - 9) cos 6 θ + 2 r^6 (4 r (3 r - 11) + 45) \
+  &quad + 32 l_0^4 (r - 2)^2 (r - 3)(2 r - 3) \
+  &quad - cos 2 θ (r^6 (4 r (8 r - 31) + 135) - 16 r^3 l_0^2 (r - 2)(7 r^2 - 28 r + 27) \
+  &quad quad + 32 l_0^4 (r - 2)^2 (3 r^2 - 11 r + 9)) \
+  &quad + 2 r^3 cos 4 θ (r^3 (4 r^2 - 20 r + 27) - 2 l_0^2 (r - 2)(6 r^2 - 26 r + 27)) \
+  &quad - 4 r^3 l_0^2 (r - 2)(22 r^2 - 86 r + 81) + r^3 cos 2 θ (-r^3 + 2(r - 2) l_0^2)] frac(partial p^((1)), partial r) \
+  &quad - frac(r^3 cos 2 θ - r^3 + 2 l_0^2 (r - 2)^2, l_0^2) frac(partial p^((1)), partial θ) \
+  &quad + 3 m_2 (r - 2) cot θ [r^6 cos 6 θ - 6 r^3 cos 4 θ (r^3 - l_0^2 (r - 2)^2) \
+  &quad quad + cos 2 θ (15 r^6 - 24 r^3 l_0^2 (r - 2)^2 + 16 l_0^4 (r - 3)(r - 2)^2) \
+  &quad quad + 2 (9 r^3 l_0^2 (r - 2)^2 - 8 l_0^4 (r - 3)(r - 2)^2) - 8 r l_0^6 (1 - 2/r)^4 - 5 r^6] = 0 $)
 
 由于 $τ_2$ 是与 MIS 形式体系同样精神的弛豫时间系数，它保持相对论 Navier-Stokes 方程的因果性。它不像 $η$、$κ_2$ 那样被视为扰动。取常数系数 $η$、$κ_2$、$τ_2$ 以及常 $l$，用数值方法求解式 (65) 以确定 $p^((1))$，其中取 $γ = 5/3$、$K = 1$、$τ_2 = 0.2$。此外，当势隙满足 $W_"in" > 0$ 时得到解。
 
@@ -417,21 +447,32 @@
 
 与纯流体力学情形类似，其余分析中设 $M = 1$。时间分量与方位角分量给出与无剪切黏滞环面解所得完全相同的条件。对于 $η = 0$，在赤道面上得到关系 $r^3 - l_0^2 (r - 2)^2 = 0$，其中 $l_0$ 是存在磁场时环面的恒定角动量。相应地，径向与角向分量为
 
-#eqn("89", $ frac((τ_2 m_1) l_0^2 (r - 3), 2 r^2 sin^6 θ (r^3 + l_0^2 (2 - r) csc^2 θ)) [frac(3, r^3) cos 4 θ (10 r - 21) + cos 2 θ (4 r^3 (2 r^2 - 14 r + 21) - 8 l_0^2 (r - 3)(r - 2)) - r^3 (2 r - 7)(4 r - 9) - 8 l_0^2 (r - 2)(r^2 - 3 r + 3)] + m_2 times [3 r^6 + r^6 cos 4 θ + 2 r^3 cos 2 θ l_0^2 (r - 2)(5 r - 14) - 2 r^3 - 2 r^3 l_0^2 (r - 2)(5 r - 14) - 4 l_0^4 (r - 2)^3] times [4 r^5 sin^4 θ (r^3 + l_0^2 (2 - r) csc^2 θ)^2]^(-1) + (1 + 1/β_m) frac((r - 2), r) frac(partial p^((1)), partial r) + [frac(2(r - 1), r^2 β_m) + frac(r^3 - l_0^2 (2 - r)^2 csc^2 θ, γ K r^2 (r^3 + l_0^2 (2 - r) csc^2 θ)) γ K + e^((0))^(1 - γ)] p^((1)) = 0 $)
+#eqn("89", $ &frac((τ_2 m_1) l_0^2 (r - 3), 2 r^2 sin^6 θ (r^3 + l_0^2 (2 - r) csc^2 θ)) [frac(3, r^3) cos 4 θ (10 r - 21) \
+  &quad + cos 2 θ (4 r^3 (2 r^2 - 14 r + 21) - 8 l_0^2 (r - 3)(r - 2)) - r^3 (2 r - 7)(4 r - 9) - 8 l_0^2 (r - 2)(r^2 - 3 r + 3)] \
+  &quad + m_2 times [3 r^6 + r^6 cos 4 θ + 2 r^3 cos 2 θ l_0^2 (r - 2)(5 r - 14) \
+  &quad - 2 r^3 - 2 r^3 l_0^2 (r - 2)(5 r - 14) - 4 l_0^4 (r - 2)^3] times [4 r^5 sin^4 θ (r^3 + l_0^2 (2 - r) csc^2 θ)^2]^(-1) \
+  &quad + (1 + 1/β_m) frac((r - 2), r) frac(partial p^((1)), partial r) \
+  &quad + [frac(2(r - 1), r^2 β_m) + frac(r^3 - l_0^2 (2 - r)^2 csc^2 θ, γ K r^2 (r^3 + l_0^2 (2 - r) csc^2 θ)) γ K + e^((0))^(1 - γ)] p^((1)) = 0 $)
 
-#eqn("90", $ τ_2 m_1 frac(4 l_0^2 cot θ [r^3 (4 r - 9) sin^2 θ + (r - 2)(2 l_0^2 (4 r - 9) - r l_0^2 (r - 2) csc^2 θ - 2 r^4)], r^2 sin^4 θ (r^3 + l_0^2 (2 - r) csc^2 θ)^3) + m_2 frac(2 l_0^2 (r - 2) cot θ (2 r^3 sin^2 θ + l_0^2 (r - 2)), r^3 sin^4 θ (r^3 + l_0^2 (2 - r) csc^2 θ)^2) + (1 + 1/β_m) frac(partial p^((1)), partial θ) + [frac(2 cot θ, β_m) - frac((r - 2) l_0^2 cot θ (γ K + e^((0))^(1 - γ)), γ K sin^2 θ (r^3 + l_0^2 (2 - r) csc^2 θ))] p^((1)) = 0 $)
+#eqn("90", $ &τ_2 m_1 frac(4 l_0^2 cot θ [r^3 (4 r - 9) sin^2 θ + (r - 2)(2 l_0^2 (4 r - 9) - r l_0^2 (r - 2) csc^2 θ - 2 r^4)], r^2 sin^4 θ (r^3 + l_0^2 (2 - r) csc^2 θ)^3) \
+  &quad + m_2 frac(2 l_0^2 (r - 2) cot θ (2 r^3 sin^2 θ + l_0^2 (r - 2)), r^3 sin^4 θ (r^3 + l_0^2 (2 - r) csc^2 θ)^2) \
+  &quad + (1 + 1/β_m) frac(partial p^((1)), partial θ) + [frac(2 cot θ, β_m) - frac((r - 2) l_0^2 cot θ (γ K + e^((0))^(1 - γ)), γ K sin^2 θ (r^3 + l_0^2 (2 - r) csc^2 θ))] p^((1)) = 0 $)
 
 在极限 $β_m arrow.r oo$ 下，式 (89)、(90) 约化为上一节无磁场的纯流体力学黏滞厚盘所得的对应方程。最后，利用式 (90) 与 (89)，得到 $p^((1))$ 的微分方程：
 
-#eqn("91", $ 2 l_0^2 cot θ [tilde(A) + (tilde(B) k_1, C) (τ_2 m_1) + 1/2 (tilde(f)_1 - (tilde(f)_2 k_1, C) cot θ) m_2] + sin^6 θ (r^3 + l_0^2 (2 - r) csc^2 θ)^3 frac(1 + β_m, β_m) (r (r - 2) cot θ frac(partial p^((1)), partial r) - frac(4 k_1, C) frac(partial p^((1)), partial θ)) = 0 $)
+#eqn("91", $ &2 l_0^2 cot θ [tilde(A) + (tilde(B) k_1, C) (τ_2 m_1) + 1/2 (tilde(f)_1 - (tilde(f)_2 k_1, C) cot θ) m_2] \
+  &quad + sin^6 θ (r^3 + l_0^2 (2 - r) csc^2 θ)^3 frac(1 + β_m, β_m) (r (r - 2) cot θ frac(partial p^((1)), partial r) - frac(4 k_1, C) frac(partial p^((1)), partial θ)) = 0 $)
 
 其定义如下：
 
-#eqn("92", $ tilde(A) = -2(r - 3) [r^3 (10 r - 21) cos 4 θ + cos 2 θ (4 r^3 (2 r^2 - 14 r + 21) - 8 l_0^2 (r - 3)(r - 2)) - r^3 (2 r - 7)(4 r - 9) - 8 l_0^2 (r - 2)(r^2 - 3 r + 3)] , $)
+#eqn("92", $ tilde(A) &= -2(r - 3) [r^3 (10 r - 21) cos 4 θ + cos 2 θ (4 r^3 (2 r^2 - 14 r + 21) - 8 l_0^2 (r - 3)(r - 2)) \
+  &quad - r^3 (2 r - 7)(4 r - 9) - 8 l_0^2 (r - 2)(r^2 - 3 r + 3)] , $)
 #eqn("93", $ tilde(B) = 4 [2 r l_0^2 (r - 2)^2 - sin^2 θ (r^3 (2 r - 3) + 4 l_0^2 (4 r - 9)(r - 2)) - r^3 cos 2 θ (4 r - 9)] , $)
-#eqn("94", $ k_1 = -2 β_m sin^2 θ (r^3 + l_0^2 (2 - r) csc^2 θ) (e^((0))^γ + K) + γ e^((0)) [8 l_0^2 (1 + β_m) + 2 r^2 l_0^2 (β_m + 2) - 2 r^4 - r^3 (β_m - 2) - 4 l_0^2 r (3 + β_m) + r^3 cos 2 θ (2 r + β_m - 2)] , $)
+#eqn("94", $ k_1 &= -2 β_m sin^2 θ (r^3 + l_0^2 (2 - r) csc^2 θ) (e^((0))^γ + K) + γ e^((0)) [8 l_0^2 (1 + β_m) + 2 r^2 l_0^2 (β_m + 2) \
+  &quad - 2 r^4 - r^3 (β_m - 2) - 4 l_0^2 r (3 + β_m) + r^3 cos 2 θ (2 r + β_m - 2)] , $)
 #eqn("95", $ C = (r - 2) l_0^2 β_m e^((0))^γ + K γ e^((0)) [l_0^3 (r - 2)(2 + β_m) - 2 r^3 sin^2 θ] , $)
-#eqn("96", $ tilde(f)_1 = 10 r^6 - 6 r^3 l_0^2 (5 r - 12)(r - 2) + 32 l_0^4 (r - 3)(r - 2)^2 + 16 r l_0^6 (1 - 2/r)^4 + cos 2 θ (8(5 r - 12) r^3 l_0^2 - 15 r^6 - 32 l_0^4 (r - 3)(r - 2)^2) , $)
+#eqn("96", $ tilde(f)_1 &= 10 r^6 - 6 r^3 l_0^2 (5 r - 12)(r - 2) + 32 l_0^4 (r - 3)(r - 2)^2 + 16 r l_0^6 (1 - 2/r)^4 \
+  &quad + cos 2 θ (8(5 r - 12) r^3 l_0^2 - 15 r^6 - 32 l_0^4 (r - 3)(r - 2)^2) , $)
 #eqn("97", $ tilde(f)_2 = 4 r^3 (1 - 2/r)^2 (3 r - 2) r^3 l_0^2 (r - 2) + 4 l_0^4 (r - 2)^2 + 2 r^3 cos 2 θ (2 r^3 - (r - 2) l_0^2) + r^6 cos 4 θ . $)
 
 一旦选定参数 $m_1$、$τ_2$、$l_0$ 与 $β_m$ 的大小，式 (91) 便可利用适当边界条件求解。

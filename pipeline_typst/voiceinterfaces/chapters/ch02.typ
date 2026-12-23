@@ -126,9 +126,9 @@ Borer (1998) 注意到以下对立。在情节语境中——不同于 (11) 的�
 #figurebox("2.1", [动词短语的分层], [
 #stree(([v#linebreak() λxλe.devour(e) & Theme(x,e)], [√trf], [v]), grow: 1.55, spread: 0.62, size: 8.2pt)
 $⇒$
-#stree(([vP#linebreak() λe.devour(e) & Theme(DP\_1,e)], ([v#linebreak() λxλe.devour(e) & Theme(x,e)], [√trf], [v]), [DP\_1]), grow: 1.55, spread: 0.62, size: 8.2pt)
+#stree(([vP#linebreak() λe.devour(e) & Theme(DP#sub[1]​,e)], ([v#linebreak() λxλe.devour(e) & Theme(x,e)], [√trf], [v]), [DP#sub[1]​]), grow: 1.55, spread: 0.62, size: 8.2pt)
 $⇒$
-#stree(([VoiceP#linebreak() λe.devour(e) & Theme(DP\_1,e) & Agent(DP\_2,e)], [DP\_2], ([#h(0.6em) ], [Voice#linebreak() λxλe.Agent(x,e)], ([vP#linebreak() λe.devour(e) & Theme(DP\_1,e)], ([v#linebreak() λxλe.devour(e) & Theme(x,e)], [√trf], [v]), [DP\_1]))), grow: 1.55, spread: 0.62, size: 8.2pt)
+#stree(([VoiceP#linebreak() λe.devour(e) & Theme(DP#sub[1]​,e) & Agent(DP#sub[2]​,e)], [DP#sub[2]​], ([#h(0.6em) ], [Voice#linebreak() λxλe.Agent(x,e)], ([vP#linebreak() λe.devour(e) & Theme(DP#sub[1]​,e)], ([v#linebreak() λxλe.devour(e) & Theme(x,e)], [√trf], [v]), [DP#sub[1]​]))), grow: 1.55, spread: 0.62, size: 8.2pt)
 ])
 
 在三价系统中，Voice 上没有特征意味着该中心语没有任何限制 Spec,VoiceP 的句法特征。就 Voice 中心语而言，该位置可以被填充，也可以不被投射。在这种情况下，预期动词之间的差异将源于各个词根的要求，而不是结构中的任何东西。换言之，有些词根会产生及物动词，另一些会产生非宾格动词，如此等等。
@@ -358,7 +358,7 @@ Alexiadou et al. (2013) 和 Alexiadou et al. (2013) 在 Sichel 的提议基础�
 #exitem("51", [希腊语（Alexiadou 2014: 63–64）
 #sublist[#subitem("a", [#gloss((([O], [Janis], [katigori-#emph[te].]), ([the], [John], [accuses-#smallcaps[NACT]])), trans: [“John 被控告。”])])#subitem("b", [#gloss((([O], [janis], [katigori], [#emph[ton]], [#emph[eafto]], [#emph[tu].]), ([the], [John], [accuses], [the], [self], [his])), trans: [“John 控告自己。”])])#subitem("c", [#gloss((([O], [janis], [#emph[afto]-katigori-#emph[te].]), ([the], [John], [self-accuse-#smallcaps[NACT]])), trans: [“John 控告自己。”])])]])
 
-#exitem("52", [⟦afto\_"anti-assistive"⟧ = λfλyλe.f(y,e) & $∀$e’$∀$x.(e’$≤$e & Agent(x,e’)) $→$ x=y（Spathas et al. 2015: 1335）])
+#exitem("52", [⟦afto#sub[anti-assistive]​⟧ = λfλyλe.f(y,e) & $∀$e’$∀$x.(e’$≤$e & Agent(x,e’)) $→$ x=y（Spathas et al. 2015: 1335）])
 
 关于这些复杂构式的更多细节见这些作品及其引用的先前工作。技术性结论是：afto- 是一个附着于 Voice 的附加语，触发施事意义。
 
@@ -511,7 +511,7 @@ Alexiadou et al. (2013) 和 Alexiadou et al. (2013) 在 Sichel 的提议基础�
 
 不擦音化可以分析为一个浮动特征停靠到词根中间辅音上，阻止它获得 \[continuant\] 特征。两个基本词汇项在 (66) 中给出，其中浮动特征仍需要一个约束来使它停靠到正确的音段上；完整实现见 Kastner (2019)。
 
-#exitem("66", [#sublist[#subitem("a", [Voice ↔ i,e / T\[Past\] — √ACTION])#subitem("b", [√ACTION ↔ \[−cont\]\_ACT / — { √XYZ $|$ Y $∈$ p, b, k }])]])
+#exitem("66", [#sublist[#subitem("a", [Voice ↔ i,e / T\[Past\] — √ACTION])#subitem("b", [√ACTION ↔ \[−cont\]#sub[ACT]​ / — { √XYZ $|$ Y $∈$ p, b, k }])]])
 
 #sec("2.6", [小结与展望])
 

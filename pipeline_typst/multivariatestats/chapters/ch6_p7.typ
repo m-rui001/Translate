@@ -25,13 +25,16 @@
 其中 $S = S_1 + dots.c + S_k$，$hat(mu) = 1/N (n_1 overline(X)_1 + dots.c + n_k overline(X)_k)$，$N = n_1 + dots.c + n_k$。注意 $S_i$ 独立分布为自由度为 $n_i - 1$ 的 Wishart 矩阵，即 $S_i ~ W_p (n_i - 1, Sigma)$（$i = 1, dots, k$），因此 $S ~ W_p (N - k, Sigma)$。令
 #ceq($ Q = sum_(i = 1)^k n_i (overline(X)_i - hat(mu))(overline(X)_i - hat(mu))'. $)
 由于 $Q$ 只含样本平均，而样本平均与样本乘积和矩阵独立分布，故 $Q$ 与 $S$ 独立分布。此外，由于可将 $overline(X)_i - hat(mu)$ 写为 $(overline(X)_i - mu) - (hat(mu) - mu)$，其中 $mu$ 为公共真实均值向量，不失一般性可认为 $overline(X)_i$ 独立分布为 $N_p (O, 1/n_i Sigma)$，$i = 1, dots, k$，并令 $Y_i = sqrt(n_i) overline(X)_i$，则在假设 $H_(o 1)$ 下 $Y_i ~ N_p (O, Sigma)$（iid）。现在注意到
-#ceq($ overline(X)_i - hat(mu) = overline(X)_i - 1/N (n_1 overline(X)_1 + dots.c + n_k overline(X)_k) = - (n_1)/N overline(X)_1 - dots.c - (n_(i - 1))/N overline(X)_(i - 1) + (1 - n_i/N) overline(X)_i - (n_(i + 1))/N overline(X)_(i + 1) - dots.c - (n_k)/N overline(X)_k, quad "(i)" $)
+#ceq($ overline(X)_i - hat(mu) &= overline(X)_i - 1/N (n_1 overline(X)_1 + dots.c + n_k overline(X)_k) \
+    &= - (n_1)/N overline(X)_1 - dots.c - (n_(i - 1))/N overline(X)_(i - 1) + (1 - n_i/N) overline(X)_i - (n_(i + 1))/N overline(X)_(i + 1) - dots.c - (n_k)/N overline(X)_k, quad "(i)" $)
 #ceq($ Q = sum_(i = 1)^k n_i (overline(X)_i - hat(mu))(overline(X)_i - hat(mu))' = sum_(i = 1)^k n_i overline(X)_i overline(X)_i' - N hat(mu) hat(mu)' quad "(ii)" $)
 #ceq($ = sum_(i = 1)^k Y_i Y_i' - 1/N (sqrt(n_1) Y_1 + dots.c + sqrt(n_k) Y_k)(sqrt(n_1) Y_1 + dots.c + sqrt(n_k) Y_k)', $)
 其中 $sqrt(n_1) Y_1 + dots.c + sqrt(n_k) Y_k = (Y_1, dots, Y_k) D J$，$J$ 为 $k times 1$ 全 1 向量，$J' = (1, dots, 1)$，$D = "diag"(sqrt(n_1), dots, sqrt(n_k))$。因此可将 $Q$ 表达如下：
 #ceq($ Q = (Y_1, dots, Y_k) [I - (D J J' D)/N] (Y_1, dots, Y_k)'. quad "(iii)" $)
 令 $B = 1/N D J J' D$，$A = I - B$。则注意到 $J' D^2 J = N$，$B$ 与 $A$ 都是幂等矩阵，其中 $B$ 的秩为 1，因为 $B$ 的迹或等价地 $1/N J' D^2 J$ 的迹等于 1，因此 $A$ 的迹（也等于其秩）为 $k - 1$。则存在正交矩阵 $P$，$P P' = I_k$，$P' P = I_k$，使得 $A = P' "diag"(I_(k - 1), 0) P$，其中 $O$ 为 $(k - 1) times 1$ 零向量，$O'$ 为其转置。令 $(U_1, dots, U_k) = (Y_1, dots, Y_k) P'$，则在 $H_(o 1)$ 下 $U_i$ 仍独立分布为 $N_p (O, Sigma)$，从而
-#ceq($ Q = (U_1, dots, U_k) mat(I_(k - 1), O; O, 0) (U_1, dots, U_k)' = (U_1, dots, U_(k - 1), O)(U_1, dots, U_(k - 1), O)' = sum_(i = 1)^(k - 1) U_i U_i' ~ W_p (k - 1, Sigma). quad "(iv)" $)
+#ceq($ Q &= (U_1, dots, U_k) mat(I_(k - 1), O; O, 0) (U_1, dots, U_k)' \
+    &= (U_1, dots, U_(k - 1), O)(U_1, dots, U_(k - 1), O)' \
+    &= sum_(i = 1)^(k - 1) U_i U_i' ~ W_p (k - 1, Sigma). quad "(iv)" $)
 因此 $S + sum_(i = 1)^k n_i (overline(X)_i - hat(mu))(overline(X)_i - hat(mu))' ~ W_p (N - 1, Sigma)$，但由 (6.13.2) 中的比可见它显然与 $S$ 不独立分布。
 
 #heading(level: 3, outlined: true, bookmarked: true)[6.13.2　$lambda_1$ 的任意矩]

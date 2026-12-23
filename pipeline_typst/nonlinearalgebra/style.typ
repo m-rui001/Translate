@@ -17,6 +17,7 @@
           first-line-indent: (amount: 2em, all: true))
   set heading(numbering: "1.1")
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"))
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false, leading: 0.8em)
   show heading: set block(above: 1.1em, below: 0.6em)
 

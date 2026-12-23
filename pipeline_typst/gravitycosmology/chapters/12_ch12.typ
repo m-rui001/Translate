@@ -145,7 +145,8 @@ Israel 方程把跨壁外曲率跳变与壁能量联系。壁位于 $r_0 = ℓ s
 
 然后可把该解代入完整 Euclidean 作用量
 
-#eqn("24", $ B = frac(1, 16 π G) ∫_"cap" sqrt(g) (R - 2 Λ) d^4 x + ∫_"wall" ((K^+ - K^-)/(8 π G)) sqrt(h) d^3 x + σ ∫ sqrt(h) d^3 x = E_"cap"(R) + E_"wall"(R) + E_"grav"(R) $)
+#eqn("24", $ B &= frac(1, 16 π G) ∫_"cap" sqrt(g) (R - 2 Λ) d^4 x + ∫_"wall" ((K^+ - K^-)/(8 π G)) sqrt(h) d^3 x \
+  &quad + σ ∫ sqrt(h) d^3 x = E_"cap"(R) + E_"wall"(R) + E_"grav"(R) $)
 
 其中写出一般 $R$ 的积分以联系金发姑娘论证，并把壁曲率引力势能识别为
 
@@ -221,7 +222,8 @@ Israel 方程把跨壁外曲率跳变与壁能量联系。壁位于 $r_0 = ℓ s
 
 找到壁轨迹后，需计算薄壁瞬子的 Euclidean 作用量：
 
-#eqn("36", $ I_E = -frac(1, 16 π G) ∫_(M_+) sqrt(g) (R - 2 Λ_+) - frac(1, 16 π G) ∫_(M_-) sqrt(g) (R - 2 Λ_-) + frac(1, 8 π G) ∫_(partial M_+) sqrt(h) K_+ - frac(1, 8 π G) ∫_(partial M_-) sqrt(h) K_- + ∫_W σ sqrt(h) $)
+#eqn("36", $ I_E &= -frac(1, 16 π G) ∫_(M_+) sqrt(g) (R - 2 Λ_+) - frac(1, 16 π G) ∫_(M_-) sqrt(g) (R - 2 Λ_-) \
+  &quad + frac(1, 8 π G) ∫_(partial M_+) sqrt(h) K_+ - frac(1, 8 π G) ∫_(partial M_-) sqrt(h) K_- + ∫_W σ sqrt(h) $)
 
 并减去背景作用量
 
@@ -233,7 +235,9 @@ Israel 方程把跨壁外曲率跳变与壁能量联系。壁位于 $r_0 = ℓ s
 
 注意这些表达式后，一个非常重要的观察是：为执行假真空几何的背景减除，我们必须在大 $r$（或壁外）具有相同几何。这意味着 $M_+$ 必须与 $M$ 位于壁外的部分相同。因此可写
 
-#eqn("38", $ B = frac(1, 16 π G) ∫_(M, r < R) sqrt(g) (R - 2 Λ_+) - frac(1, 16 π G) ∫_(M_-) sqrt(g) (R - 2 Λ_-) + frac(1, 8 π G) ∫_(partial M_+) sqrt(h) K_+ - frac(1, 8 π G) ∫_(partial M_-) sqrt(h) K_- + ∫_W σ sqrt(h) $)
+#eqn("38", $ B &= frac(1, 16 π G) ∫_(M, r < R) sqrt(g) (R - 2 Λ_+) - frac(1, 16 π G) ∫_(M_-) sqrt(g) (R - 2 Λ_-) \
+  &quad + frac(1, 8 π G) ∫_(partial M_+) sqrt(h) K_+ - frac(1, 8 π G) ∫_(partial M_-) sqrt(h) K_- \
+  &quad + ∫_W σ sqrt(h) $)
 
 其中记号望自明。
 
@@ -251,7 +255,9 @@ Israel 方程把跨壁外曲率跳变与壁能量联系。壁位于 $r_0 = ℓ s
 
 回到一般表达式 (38)，第一行体贡献可计算为
 
-#eqn("42", $ B_"bulk" = frac(β, 6 G) ∫_0^(2 π) d τ_+ (R^3 - r_(h,+)^3) - frac(β, 6 G) ∫_0^(2 π) d τ_- (R^3 - r_(h,-)^3) + frac((β_+ - β) A_+, β_+ 4 G) - frac((β_- - β) A_-, β_- 4 G) = frac(A_+ - A_-, 4 G) - frac(1, 4 G) ∫ d λ R^2 (f^+ dot(τ)_+ - f^- dot(τ)_-) - frac(β A_+, 4 G β_+) - frac(A_-, 4 G β_-) - 2 G (M_+ - M_-) + frac(Λ_+ , 3) r_(h,+)^3 - frac(Λ_-, 3) r_(h,-)^3 $)
+#eqn("42", $ B_"bulk" &= frac(β, 6 G) ∫_0^(2 π) d τ_+ (R^3 - r_(h,+)^3) - frac(β, 6 G) ∫_0^(2 π) d τ_- (R^3 - r_(h,-)^3) + frac((β_+ - β) A_+, β_+ 4 G) - frac((β_- - β) A_-, β_- 4 G) \
+  &quad = frac(A_+ - A_-, 4 G) - frac(1, 4 G) ∫ d λ R^2 (f^+ dot(τ)_+ - f^- dot(τ)_-) \
+  &quad - frac(β A_+, 4 G β_+) - frac(A_-, 4 G β_-) - 2 G (M_+ - M_-) + frac(Λ_+ , 3) r_(h,+)^3 - frac(Λ_-, 3) r_(h,-)^3 $)
 
 但注意 $β_plus.minus = 4 π \/ sqrt(f_plus.minus'(r_(h,plus.minus)))$，并利用视界关系 $f_plus.minus(r_(h,plus.minus)) = 0$，末行方括号项消去。
 

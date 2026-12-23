@@ -36,7 +36,7 @@ $g(x H)=g x H$，其中 $g in G$ 且 $x H in G/H$。]
 
 #defn("34.1.6")[设 $X'$、$X$ 是带有 $G$ 作用的集合。映射 $f:X' arrow.r X$ 称为 $G$-等变的，若对所有 $x' in X'$ 及 $g in G$，都有 $f(g x')=g(f(x'))$，也就是说，下图交换：
 
-$ f(g x') = g f(x') $。
+$ f(g x') = g f(x') 。$
 
 若 $f:X' arrow.r X$ 是 $G$-等变的，则 $f$ 诱导映射
 $G slash X' arrow.r G slash X$，$G x' arrow.r G f(x')$。
@@ -413,7 +413,7 @@ $gamma = mat(a, b; overline(b), overline(a)) in Gamma setminus {1}$，
 $abs(gamma(0)) = abs(frac(b,a)) > epsilon$。
 
 事实上，若 $abs(b) > epsilon$，则由于总有 $abs(a) < 1$，立即得到 $abs(b/a) > epsilon$；若 $abs(a - 1) > epsilon$，则 $abs(a) < 1 - epsilon$，于是 $abs(a)^2 < 1 - epsilon^2$，从而 $1/abs(a)^2 > 1 + epsilon^2$，因此
-$ abs(b/a)^2 = frac(1 - abs(a)^2, abs(a)^2) > (1 + epsilon^2) - 1 = epsilon^2 $。
+$ abs(b/a)^2 = frac(1 - abs(a)^2, abs(a)^2) > (1 + epsilon^2) - 1 = epsilon^2 。$
 
 对于（$R i g h t a r r o w$），假设 $Gamma$ 不是离散的；则存在一个由 $Gamma setminus {1}$ 中元素组成的序列 $gamma_n$，使得 $gamma_n arrow.r 1$。因此，对所有 $z in H^2$，都有 $gamma_n z arrow.r z$，并且仅有有限多个 $n$ 满足 $gamma_n z = z$，所以 $z$ 的每个邻域都包含无穷多个互不相同的点 $gamma_n z$。$quad$□
 
@@ -524,10 +524,10 @@ $ G slash X $
 
 #exer("34.4")[设 $X$ 是一个度量空间。于是 $I s o m(X)$ 自然带有逐点收敛拓扑，具体如下。有一个嵌入
 $ I s o m(X) arrow.r X^X = product_(x in X) X $
-$ g arrow.r (g(x))_(x in X) $。
+$ g arrow.r (g(x))_(x in X) 。$
 
 乘积 $X^X$ 带有乘积拓扑，因此 $I s o m(X)$（以及从 $X$ 到 $X$ 的所有映射空间）带有诱导的子空间拓扑。在此拓扑下，$I s o m(X)$ 的开集基由有限个开球的交组成：
-$ V(g; x, epsilon) = \{ h in I s o m(X) : rho(g(x), h(x)) < epsilon \} $。
+$ V(g; x, epsilon) = \{ h in I s o m(X) : rho(g(x), h(x)) < epsilon \} 。$
 
 赋予群 $G = I s o m(X)$ 逐点收敛拓扑。
 
@@ -556,7 +556,7 @@ $K = c l(V) subset.eq U$
 
 #exer("34.9")[▷ 设 $X,Y$ 是（豪斯多夫）拓扑空间，令 $f: X arrow.r Y$ 是连续映射，并令 $f$ 的图为
 $g r(f): X arrow.r X times Y$
-$ x arrow.r (x, f(x)) $。
+$ x arrow.r (x, f(x)) 。$
 证明 $f$ 是闭映射。]
 
 #exer("34.10")[本章中关于 $X$ 是豪斯多夫空间的通常假设，可以减弱为只假设 $X$ 是局部豪斯多夫的：每个 $x in X$ 都有一个开邻域 $U n i x$，使得 $U$ 是豪斯多夫空间。

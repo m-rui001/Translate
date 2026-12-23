@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "refs_ch11.typ": refs-ch11
 
-= 第 11 章　当临床神经科学遇上第二人称神经精神病学
+= 第 11 章　当临床神经科学遇上#box[第二人称神经精神病学]
 
 #authorline[Leonhard Schilbach、Juha M. Lahnakoski]
 

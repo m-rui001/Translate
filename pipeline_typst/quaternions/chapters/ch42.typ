@@ -55,7 +55,7 @@ $ E: y^2 + a_1 x y + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6, $
 *证明.* 令 $O = End E subset.eq B = End(E)_Q$。设 $n > 0$ 且与 $p$ 互素。则有同构 [Sil2009, Corollary III.6.4(b)]
 $ E[n] = E[n](F^"al") tilde.eq Z/n Z oplus Z/n Z $
 （作为阿贝尔群），并且这个阿贝尔群的自同态环为
-$ End E[n] tilde.eq M_2(Z/n Z) $。
+$ End E[n] tilde.eq M_2(Z/n Z) 。$
 
 我们断言，结构映射 $O/n O arrow.r End E[n]$ 是单射；换言之，$E[n]$ 是一个忠实的 $O/n O$-模。事实上，设 $phi in O$ 湮灭 $E[n]$；由于 $n$ 的乘法映射是可分的，根据椭圆曲线的同态定理 [Sil2009, Corollary III.4.11]，存在 $psi in O$ 使得 $phi = n psi$，故 $phi equiv 0 in O/n O$，从而证明了单射性。然而，由于
 $ \#O/n O = \# End E[n] = n^4, $
@@ -172,7 +172,7 @@ $ mat("Hom"(E_I,E), I; "Hom"(E_I,E), I) $
 #lem("42.2.13")[若 $J = I beta subset.eq cal(O)$，其中 $beta in B^times$，则 $E_I tilde.eq E_J$。]
 
 *证明.* 首先设 $beta in cal(O)$。则
-$ E[I beta] = {P in E(bb(F)) : alpha beta(P) = 0 " 对所有 " alpha in I} $。
+$ E[I beta] = {P in E(bb(F)) : alpha beta(P) = 0 " 对所有 " alpha in I} 。$
 
 我们断言 $beta E[I beta] = E[I]$。包含关系 $(subset.eq)$ 是显然的。对于反向包含，取 $Q in E[I]$。由于 $beta$ 是满射（它不是常值映射），存在 $P in E(bb(F))$ 使得 $beta(P) = Q$。于是对所有 $alpha in I$，都有 $(alpha beta)(P) = alpha(Q) = 0$，所以 $P in E[I beta]$。由此断言可得 $phi_(I beta) = phi_I beta$，因此 $E_(I beta) tilde.eq E_I$。
 
@@ -313,7 +313,7 @@ $I=op("Hom")(E_(0,I),E_0)phi_(0,I)$。
 其中左边的求和遍历定义在 $F=F^"al p"$ 上的超奇异椭圆曲线的同构类。
 
 类似地，由艾希勒类数公式（定理 30.1.5），定义在 $F$ 上的超奇异椭圆曲线的同构类数等于
-$ (p-1)/12 + epsilon_2/4 (1-frac(-4,p)) + epsilon_3/3 (1-frac(-3,p)) $。
+$ (p-1)/12 + epsilon_2/4 (1-frac(-4,p)) + epsilon_3/3 (1-frac(-3,p)) 。$
 
 == 42.4　超奇异自同态环
 

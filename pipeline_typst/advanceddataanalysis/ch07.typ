@@ -347,55 +347,33 @@ $L(m,lambda) =sum(y_i -m(x_i,z_i))^2$ +$lambda$2+ 2+2$"dxdz"$
 
 一个通过五折交叉验证来选择自由度数目的函数。
 
-7.2当我们无法完美地测量预测变量时，一个看似不错的想法是尝试
+7.2 当我们无法完美地测量预测变量时，一个看似不错的想法是尝试为每个预测变量纳入多次测量。例如，如果我们试图用高中成绩预测大学成绩，我们可以把学生每年的成绩分别纳入，而不是简单地取平均。同一变量的多次测量之间往往高度相关，这意味着线性回归将近乎多重共线性。这进而意味着它往往会出现多个相互抵消的大系数。这使得回归难以解释，也难以认真对待其预测。（参见 §2.1.1。）
 
-为每个预测变量纳入多次测量。例如，如果我们试图
-
-用高中成绩预测大学成绩，我们可以把学生每年的成绩
-
-分别纳入，而不是简单地取平均。同一变量的多次测量
-
-之间往往会高度相关，这意味着
-
-线性回归将近乎多重共线性。这进而意味着它往往会
-
-出现多个相互抵消的大系数。这使得难以解释
-
-#deq(none)[$"regression" "and" "hard" t o "treat" "the" "predictions" "seriously".("See"§2.1.1.)$]
-
-应对这种情况的一种策略是仔细挑选回归中所用的变量。然而，另一种策略是对大的系数值施加惩罚。由于历史原因，
-
-后一种策略被称为岭回归（ridge regression），或 Tikhonov 正则化。
+应对这种情况的一种策略是仔细挑选回归中所用的变量。然而，另一种策略是对大的系数值施加惩罚。由于历史原因，后一种策略被称为岭回归（ridge regression），或 Tikhonov 正则化。
 
 具体而言，OLS 估计量为
 
+#deq("7.33")[$hat(beta)_("OLS") = "argmin"_beta 1/n sum_(i=1)^n (y_i - x_i · beta)^2,$]
+
 而正则化（惩罚）估计量为
 
-#deq("7.33")[$beta= "argmin" frac(1, n) sum_(i=1) (y -x · beta)^2, \ hat("OLS")i i \ beta$]
+#deq("7.34")[$hat(beta)_("R") = "argmin"_beta 1/n sum_(i=1)^n (y_i - x_i · beta)^2 + lambda sum_(j=1)^p beta_j^2.$]
 
 1. 证明岭回归目标函数的矩阵形式为
 
-#deq("7.34")[$""|| \ beta= "argmin" frac(1, n) sum^(n) (y_(-)x_(·)beta)^2+lambda sum^(p) beta^2 \ hat(bb(R))i i j \ beta$]
+#deq("7.35")[$1/n (y - X beta)^T (y - X beta) + lambda beta^T beta.$]
 
 2. 证明最优解为
 
-#deq("7.35")[$n^(-1)(y -x beta)^T(y -x beta) +"lambdabeta"^T beta$]
+#deq("7.36")[$hat(beta)_("R") = (X^T X + n lambda I)^(-1) X^T y.$]
 
-位于该矩阵的对角线上。）
+（这就是岭回归这一名称的由来：我们取 $X^T X$，并在其对角线上加一条“岭” $n lambda I$。）这样的估计量称为收缩估计量（shrinkage estimator）。
 
-#deq("7.36")[$beta= (x^T x +"nlambda" I)^(-1)x^T y \ hat(bb(R)) \ ("This" i s "where" "the" "name" "ridge" "regression" "comes" "from": w e "take" x^T x "and" "add" a "ridge")$]
+3. 当 $lambda -> 0$ 时会发生什么？当 $lambda -> infinity$ 时呢？（对后一种情形，先考虑 $X$ 是一维的情形可能会有帮助。）
 
-称为收缩估计量（shrinkage estimator）。
+4. 设 $Y = Z + epsilon$，其中 $Z ∼ U(-1, 1)$，$epsilon ∼ N(0, 0.05)$。从 $Z$ 和 $Y$ 中生成 2000 个抽样。现在令 $X_i = 0.9 Z + eta$，其中 $eta ∼ N(0, 0.05)$，$i ∈ 1:50$，并生成对应的 $X_i$ 值。只用数据的前 1000 行，对 $Y$ 关于各 $X_i$（而不是关于 $Z$）做岭回归，把 50 个系数作为 $lambda$ 的函数画出来。解释为什么岭回归在这里可能优于 OLS。
 
-#deq(none)[$3. "What" "happens" a s lambda->0?A s lambda->∞?("For" "the" "latter",i t "may" "help" t o "think" "about" "the" \ "case" o f a "one"-"dimensional" X "first".) \ 4. "Let" Y=Z+epsilon, "with" Z ∼U(-1, 1) "and" epsilon ∼N(0, 0.05). "Generate" 2000 "draws" "from" Z "and" \ Y . "Now" "let" X i= 0.9 Z +eta,"with" eta ∼N(0, 0.05),"for" i ∈ 1 : 50. "Generate" "corresponding" \ X_i "values". "Using" "the" "first" 1000 "rows" o f "the" "data" "only", d o "ridge" "regression" o f Y o n "the" X_i \ ("not" o n Z),"plotting" "the" 50 "coefficients" a s "functions" o f lambda. "Explain" "why" "ridge" "regression"$]
-
-使用这一惩罚所得到的样本外表现与 OLS 的样本外表现
-
-#deq(none)[$5. "Use" "cross"-"validation" "with" "the" "first" 1000 "rows" t o "pick" "the" "optimal" "value" o f lambda. "Compare" "the"$]
-
-进行比较。
+5. 用前 1000 行做交叉验证来挑选 $lambda$ 的最优值。把使用这一惩罚所得到的样本外表现与 OLS 的样本外表现进行比较。
 
 关于岭回归的更多内容，参见附录 D.3.5。
-
-可加模型
 

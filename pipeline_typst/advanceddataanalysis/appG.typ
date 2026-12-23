@@ -4,7 +4,7 @@
 
 = 附录 G　非线性降维
 
-主成分分析（第 15 章）和因子模型（第 16 章）都是线性降维的例子；当数据中存在低维结构、且该结构是一个平面或其他线性子空间时，它们表现良好。非线性降维是一个显而易见的推广，但由于“非线性”的方式有很多种，它远不如线性这一特例那样已成定论。在给出一个线性方法可能失效的鲜明例子之后（$§$G.1），本附录将较为详细地介绍一种特定的非线性降维方法的实现，该方法称为“局部线性嵌入”（locally linear embedding），它直接建立在我们用主成分分析所做的工作之上（$§§$G.3–？）。延伸阅读部分（$§$G.5）指出了其他一些方法，并简要说明它们的优点与缺点。
+主成分分析（第 15 章）和因子模型（第 16 章）都是线性降维的例子；当数据中存在低维结构、且该结构是一个平面或其他线性子空间时，它们表现良好。非线性降维是一个显而易见的推广，但由于“非线性”的方式有很多种，它远不如线性这一特例那样已成定论。在给出一个线性方法可能失效的鲜明例子之后（§G.1），本附录将较为详细地介绍一种特定的非线性降维方法的实现，该方法称为“局部线性嵌入”（locally linear embedding），它直接建立在我们用主成分分析所做的工作之上。延伸阅读部分（§G.5）指出了其他一些方法，并简要说明它们的优点与缺点。
 
 == G.1 为什么我们需要非线性降维
 
@@ -37,13 +37,7 @@ points(approx.all, pch = 4)
 
 #fig("G.2", [螺旋形数据（圆圈）及其一维 PCA 近似（叉号）的重绘图。], image("figures/fig_G_2.png", width: 86%))
 
-我们可以对它们使用 PCA 之类的方法，只要我们记住所看到的只是一个近似，就不会错得太离谱。但从根本上说，这是很弱的。(2) 是希望我们能以某种方式从这个弱方法中构建出一个强方法；碰巧我们确实可以，它叫作局部线性嵌入（及其变体）。最后一个是扩散映射。待办:
-
-包括
-
-材料或
-
-重写
+我们可以对它们使用 PCA 之类的方法，只要我们记住所看到的只是一个近似，就不会错得太离谱。但从根本上说，这是很弱的。(2) 是希望我们能以某种方式从这个弱方法中构建出一个强方法；碰巧我们确实可以，它叫作局部线性嵌入（及其变体）。最后一个是扩散映射。
 
 ```r
 plot(fit.all$x[, 1], ylab = "Score on first principal component")
@@ -613,13 +607,7 @@ plot(coords.from.weights(wts, 1), ylab = "Coordinate on manifold")
 
 == G.5 延伸阅读
 
-（SNE）
-
-（特征映射：Belkin and Niyogi (2003)）\]
-
-（扩散映射：为数据构建相似性图，然后使用图拉普拉斯算子特征向量上的投影作为坐标 Lee and Wasserman
-
-#margin-note[（待办：撰写，插入参考文献。）]
+非线性降维还有许多其他方法。随机近邻嵌入（SNE）直接为数据点学习低维嵌入；拉普拉斯特征映射（Belkin and Niyogi, 2003）则求图拉普拉斯算子的特征向量作为坐标。扩散映射（Lee and Wasserman, 2010）先为数据构建相似性图，再使用图拉普拉斯算子特征向量上的投影作为坐标；与 LLE#footnote[事实上，在某些情形下可以证明（Belkin and Niyogi, 2003，§5），LLE 最小化问题中的矩阵与拉普拉斯算子相关，因为 $(I - w)^T (I - w) ≈ 1/2 L^2$。由于 $L$ 的幂与 $L$ 具有相同的特征向量，因此当该关系成立时，我们从扩散映射得到的坐标与 LLE 坐标近似相同。] 不同，扩散映射通常具有概率解释。关于扩散映射的更多资料，另见 `http://www.stat.cmu.edu/~cshalizi/350/lectures/15/lecture-15.pdf`。流形学习这一更广阔的领域中，还包括对 LLE 的一种评论：与 PCA 一样，LLE 并不是真正在拟合概率模型（因此它是纯粹的数据分析，而非统计推断）；若需要更类似因子模型、带有推断或概率成分的思想，可参阅相关文献。
 
 ```r
 plot(x, col = rainbow(300, end = 5/6)[cut(spiral.lle, 300, labels = FALSE)])
@@ -627,49 +615,35 @@ plot(x, col = rainbow(300, end = 5/6)[cut(spiral.lle, 300, labels = FALSE)])
 
 #fig("G.6", [原始螺旋数据，但颜色根据 LLE 找到的内在坐标沿光谱平滑推进。], image("figures/fig_G_6.png", width: 86%))
 
-(2010)；与 LLE#footnote[事实上，在某些情形下可以证明（Belkin and Niyogi, 2003，$§5""$），LLE 最小化问题中的矩阵与拉普拉斯算子相关，因为 (I$-w""^T$ (I$-w"" ≈$21 L2。由于 L 的幂与 L 具有相同的特征向量，因此当该关系成立时，我们从扩散映射得到的坐标与 LLE 坐标近似相同。] 不同） （扩散映射：另见 `http://www.stat.cmu.`
-
-```r
-edu/~cshalizi/350/lectures/15/lecture-15.pdf]]
-```
-
-（流形学习）
-
-（LLE：注意，与 PCA 一样，它并不是真正在拟合概率模型（因此是纯粹的数据分析，而非统计推断）——关于更类似因子模型、带有推断\/概率成分的思想的参考文献）
-
 == 习题
 
-G.1 设 $n × n "matrix". "Show" "that" "if" arrow(v) i s a n "eigenvector" o f b, "then" i t i s "also" a n "eigenvector"$
+G.1 设 $bold(b)$ 是 $n × n$ 矩阵。证明：若 $arrow(v)$ 是 $bold(b)$ 的特征向量，则它也是 $bold(b)$ 的任意正整数次幂的特征向量。由此得出结论：$bold(b)$ 与 $bold(b)^2$ 具有相同的特征向量。（提示：每个矩阵有多少个特征向量？）特征值会发生什么变化？
 
-的特征向量，也是 b 的任意次幂的特征向量。由此得出结论：b 与 b² 具有相同的特征向量。（提示：
+G.2 求出矩阵 $bold(A)$，使均值为零的约束可以表示为 $bold(A) Y = 0$ 的形式。
 
-每个矩阵有多少个特征向量？）特征值会发生什么变化？
+G.3 在局部线性嵌入中，我们得到一个 $n × n$ 矩阵 $bold(w)$，其中 $w_(i j)$ 是用于从 $arrow(x)_j$ 重构 $arrow(x)_i$ 的权重。$bold(w)$ 的每一行之和都为 1。接下来我们要求出坐标 $y_1, y_2, ..., y_n$，使
 
-G.2 求出矩阵 A，使均值为零的约束可以表示为 AY = 0 的形式。
+#deq("G.42")[$Phi(Y) = sum_(i=1)^n (y_i - sum_(j=1)^n w_(i j) y_j)^2$]
 
-G.3 在局部线性嵌入中，我们得到一个 $n × n$ 矩阵 w，其中 $w_(i j)$ 是$arrow(x)_j$上的权重
-
-#deq("G.42")[$w e "use" t o "reconstruct" arrow(x)_i. "Each" "row" o f w "sums" t o "one". W e "then" "try" t o "find" "coordinates" \ y 1,y 2,... y n "which" "minimize" \ ""_2 \ Φ(Y) = sum_(i=1)^(n)^y i - sum_(j=1)^(n) w i j y j \ "where" Y i s "the" n × 1 "matrix" o f y i "values"("this" i s "the" q= 1 "case","for" "simplicity"). "Above",∈$]
+最小，其中 $Y$ 是由 $y_i$ 组成的 $n × 1$ 矩阵（这里为简单起见，取 $q = 1$ 的情形）。
 
 在式 G.34 中，我们证明了这等价于最小化
 
-#deq("G.44")[$Φ(Y) = Y^T M Y \ "where" \ M = ((I -w)^T(I -w))$]
+#deq("G.44")[$Phi(Y) = Y^T M Y, quad "其中" quad M = (I - bold(w))^T (I - bold(w)).$]
 
-1. 证明 M 是对称矩阵。
+1. 证明 $M$ 是对称矩阵。
 
-2. 证明 1 是 M 的特征向量，且其特征值为零。
+2. 证明 $bold(1)$ 是 $M$ 的特征向量，且其特征值为零。
 
-#deq(none)[$3. "Show" "that" Φ(Y) = Φ(Y +c 1), "where" c i s "any" "constant" "and" 1 i s "the" n × 1 "matrix" "whose"$]
+3. 证明 $Phi(Y) = Phi(Y + c bold(1))$，其中 $c$ 是任意常数，$bold(1)$ 是元素全为 1 的 $n × 1$ 矩阵。（提示：一种方法是利用前两小问。）
 
-的元素全为 1。（提示：一种方法是利用前两小问。）
+4. 证明 $Phi(Y)$ 在 $Y = 0$ 时取得最小值。
 
-4. 证明 Φ(Y) 在 Y = 0 时取得最小值。
+5. 为了避免把所有 $y_i$ 都置零这一平凡解，我们施加约束
 
-#deq(none)[$5. T o "the" "trivial" "solution" o f "setting" "all" "the" y_i t o "zero",w e "impose" "the" "constraint" "that" \_n-1 product^("avoid")^n y^2= 1. W e "use" a "Lagrange" "multiplier" t o "enforce" "this" "constraint";"write" "down" \ i=1 i$]
+#deq(none)[$1/n sum_(i=1)^n y_i^2 = 1.$]
 
-该约束最小化问题的拉格朗日函数。
+我们使用拉格朗日乘子来施加这一约束；写出该约束最小化问题的拉格朗日函数。
 
-6. 证明该约束最小化问题的解 Y 必定是 M 的特征向
-
-量。
+6. 证明该约束最小化问题的解 $Y$ 必定是 $M$ 的特征向量。
 

@@ -1,4 +1,6 @@
 // ============================================================
+#import "@preview/chemformula:0.1.3": ch as chem
+
 //  《大气模拟舱实用指南》（A Practical Guide to Atmospheric Simulation Chambers）中文译本版式
 //  Jean-François Doussin 等编，Springer Cham 2023，CC BY 4.0
 // ============================================================

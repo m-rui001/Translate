@@ -259,7 +259,7 @@
 
 \[127\]　S. Baltes and S. Diehl. Usage and attribution of Stack Overflow code snippets in GitHub projects. In eprint arXiv:cs.SE/1802.02938, Feb. 2018. 82
 
-\[128\]　S. Baltes and P. Ralph. Sampling in software engineering research: A critical review and guidelines. ACM Transactions on Software Engineering and Methodology, ???(???):???, Apr. 2020. 9
+\[128\]　S. Baltes and P. Ralph. Sampling in software engineering research: A critical review and guidelines. ACM Transactions on Software Engineering and Methodology, Apr. 2020. 9
 
 \[129\]　N. Banerjee, A. Rahmati, M. D. Corner, S. Rollins, and L. Zhong. Users and batteries: Interactions and adaptive energy management in mobile systems. In International Conference on Ubiquitous Computing, Ubi- Comp 2007, pages 217–237, Sept. 2007. 95
 
@@ -513,7 +513,7 @@
 
 \[254\]　E. Brewer, L. Ying, L. Greenfield, R. Cypher, and T. Ts’o. Disks for data centers. Technical report, Google, Inc, Feb. 2016. 370
 
-\[255\]　Brigham Young trace repository. No longer available: website, 201? Copy kindly supplied by Dror G. Feitelson. 156
+\[255\]　Brigham Young trace repository. No longer available: website. Copy kindly supplied by Dror G. Feitelson. 156
 
 \[256\]　P. Brinch Hansen and R. House. The COBOL compiler for the Siemens 3003. BIT, 6(1):1–23, Mar. 1966. 113
 
@@ -727,7 +727,7 @@
 
 \[361\]　R. A. Chubon and M. R. Hester. An enhanced standard computer keyboard system for single-finger and typing-stick typing. Journal of Rehabilitation Research and Development, 25(4):17–24, Oct.-Dec. 1988. 96
 
-\[362\]　A. CIA. Analytic thinking and presentation for intelligence producers: Analysis training handbook. Technical report, Office of Training and Education, Central Intelligence Agency, Aug. 199? 224
+\[362\]　A. CIA. Analytic thinking and presentation for intelligence producers: Analysis training handbook. Technical report, Office of Training and Education, Central Intelligence Agency, Aug. 1990s. 224
 
 \[363\]　Z. J. Ciechanowicz and A. C. De Weever. The ’completeness’ of the Pascal test suite. Software–Practice and Experience, 14(5):463–471, 1984. 162
 
@@ -935,7 +935,7 @@
 
 \[465\]　Debsources developers, The. Statistics | Debian sources. organization website, June 2019. https:/\/sources.debian.org/stats. 113
 
-\[466\]　A. Decan and T. Mens. What do package dependencies tell us about semantic versioning? IEEE Transactions on Software Engineering, ???(???):???, Nov. 2019. 117
+\[466\]　A. Decan and T. Mens. What do package dependencies tell us about semantic versioning? IEEE Transactions on Software Engineering, Nov. 2019. 117
 
 \[467\]　A. Decan, T. Mens, and M. Claes. An empirical comparison of dependency issues in OSS packaging ecosystems. In IEEE 24th International Conference on Software Analysis, Evolution and Reengineering, SANER 2017, pages 2–12, Feb. 2017. 117
 
@@ -1503,7 +1503,7 @@
 
 \[749\]　A. Grübler and N. Naki´cenovi´c. Long waves, technology diffusion, and substitution. Technical Report RP-91-17, International Institute for Applied Systems Analysis Laxenburg, Austria, Oct. 1991. 2
 
-\[750\]　W. Gruhl. Lessons learned cost/schedule assessment guide. Slides of talk, July 199? 218
+\[750\]　W. Gruhl. Lessons learned cost/schedule assessment guide. Slides of talk, July 1990s. 218
 
 \[751\]　M. Gubler. Protean and boundaryless career orientations - an empirical study of IT professionals in Europe. PhD thesis, Loughborough University, July 2011. 71
 
@@ -1857,7 +1857,7 @@
 
 \[926\]　D. M. Jones. Who guards the guardians? www.knosof.co.uk/ whoguard.html, 1992. 162
 
-\[927\]　D. M. Jones. The Open Systems Portability Checker Reference Manual. Knowledge Software Ltd, ??? edition, May 1999. 162
+\[927\]　D. M. Jones. The Open Systems Portability Checker Reference Manual. Knowledge Software Ltd, May 1999. 162
 
 \[928\]　D. M. Jones. The 7±2 urban legend. MISRA C 2002 conference http:/\/www.knosof.co.uk/cbook/misart.pdf, Oct. 2002. 30, 362
 
@@ -2137,7 +2137,7 @@
 
 \[1066\]　W. Labov. Principles of Linguistic Change, volume 3: Cognitive and Cultural Factors. Wiley-Blackwell, 2010. 195
 
-\[1067\]　E. Labro and L. Stice-Lawrence. Updating accounting systems: Longitudinal evidence from the health care sector. Management Science, ???(???):???, Apr. 2019. 92
+\[1067\]　E. Labro and L. Stice-Lawrence. Updating accounting systems: Longitudinal evidence from the health care sector. Management Science, Apr. 2019. 92
 
 \[1068\]　J. C. Lagarias. The Kepler Conjecture: The Hales-Ferguson Proof by Thomas C. Hales Samuel P. Ferguson. Springer, 2010. 148
 
@@ -2863,7 +2863,7 @@
 
 \[1429\]　G. L. Ourada. Software cost estimating models: A calibration, validation, and comparison. Thesis (m.s.), Air Force Institute of Technology, USA, Dec. 1991. 8, 128
 
-\[1430\]　C. Overney, J. Meinicke, C. Kästner, and B. Vasilescu. How to not get rich: An empirical study of donations in OpCn \$our¢e. In 42nd International Conference on Software Maintenance, ICSE’20, page ???, July 2020. 93
+\[1430\]　C. Overney, J. Meinicke, C. Kästner, and B. Vasilescu. How to not get rich: An empirical study of donations in open source. In 42nd International Conference on Software Maintenance, ICSE’20, July 2020. 93
 
 \[1431\]　S. Owsowitz and A. Sweetland. Factors affecting coding errors. Research Memorandum RM-4346-PR, The RAND Corporation, Apr. 1965. 23
 
@@ -2961,7 +2961,7 @@
 
 \[1478\]　P. M. Pexman and M. J. Yap. Individual differences in semantic processing: Insights from the Calgary semantic decision project. Journal of Experimental Psychology: Learning, Memory, & Cognition, 44(7):1091–1112, Feb. 2018. 195
 
-\[1479\]　R.-H. Pfeiffer. What constitutes software? An empirical, descriptive study of artifacts. In Proceedings of the 17th International Conference on Mining Software Repositories, MSR’20, page ???, June 2020. 178
+\[1479\]　R.-H. Pfeiffer. What constitutes software? An empirical, descriptive study of artifacts. In Proceedings of the 17th International Conference on Mining Software Repositories, MSR’20, June 2020. 178
 
 \[1480\]　S. A. Phatak, A. Lovitt, and J. B. Allen. Consonant confusions in white noise. Journal of the Acoustic Society of America, 124(2):1220–1233, Aug. 2008. 196
 
@@ -3431,7 +3431,7 @@
 
 \[1713\]　I. C. Simpson, P. Mousikou, J. M. Montoya, and S. Defior. A letter visual-similarity matrix for Latin-based alphabets. Behavior and Research Methods, 45(2):431–439, June 2013. 23
 
-\[1714\]　J. Singer, M. Luján, and I. Watson. Meaningful type names as a basis for object lifetime prediction. In Proceedings of the 2008 ACM SIG- PLAN International Conference on Object Oriented Programming Systems Languages & Applications, OOPSLA’08, page ???, Apr. 2008. 203
+\[1714\]　J. Singer, M. Luján, and I. Watson. Meaningful type names as a basis for object lifetime prediction. In Proceedings of the 2008 ACM SIG- PLAN International Conference on Object Oriented Programming Systems Languages & Applications, OOPSLA’08, Apr. 2008. 203
 
 \[1715\]　P. V. Singh and C. Phelps. Networks, social influence, and the choice among competing innovations: Insights from open source software licenses. Information Systems Research, 24(3):539–560, Nov. 2013. 69
 

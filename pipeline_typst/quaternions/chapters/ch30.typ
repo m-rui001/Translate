@@ -14,13 +14,13 @@
 在上述每种情形中，我们还可以询问这类表示的个数。对 $k in bb(Z)_(ge 1)$ 和 $n in bb(Z)_(ge 0)$，令
 #eqn("30.1.1")[$r_k(n) := \#{(x_1, x_2, dots, x_k) in bb(Z)^k : x_1^2 + x_2^2 + dots + x_k^2 = n}$]
 表示将 $n$ 写成 $k$ 个平方数之和的方法数；等价地，这是 $bb(R)^k$ 中半径为 $sqrt(n)$ 的球面上的格点数。$r_4(n)$ 可以用 $n$ 在赫尔维茨序（或利普希茨序）中的分解来计算，并且有一个简单的答案：我们在习题 11.3 中看到，对于奇素数 $p$，
-$ r_4(p) = 8(p+1) $，
+$ r_4(p) = 8(p+1) ，$
 并且在习题 26.7 中将其推广为 $r_4(n)$ 关于 $n$ 的（奇）因子之和的一个一般公式。
 
 我们同样可以询问 $r_3$ 的公式，但无论是陈述还是证明都更加困难。定义
 #eqn("30.1.2")[$r_3^"prim"(n) := \#{(x, y, z) in bb(Z)^3 : x^2 + y^2 + z^2 = n and gcd(x, y, z) = 1}$]
 为 $n$ 表示成三个平方数之和的本原表示数。于是，当 $n$ 无平方因子时，$r_3^"prim"(n) = r_3(n)$，更一般地，
-$ r_3(n) = sum_(d^2 | n) r_3^"prim"(n/d^2) $。
+$ r_3(n) = sum_(d^2 | n) r_3^"prim"(n/d^2) 。$
 令 $h(d) = \# Pic(S_d)$ 为判别式 $d < 0$ 的二次序的类数；等价地，$h(d)$ 是判别式为 $d$ 的约化本原整正定二元二次型的个数。
 
 高斯 [Gau86, Section 291] 证明了 $r_3^"prim"(n)$ 是 $h(-4n)$ 的一个常数倍，具体如下。
@@ -104,8 +104,8 @@ $K tensor_(bb(Q)) bb(Q)_2 = bb(Q)_2(sqrt(-n))$
 令 $B = (-1,-1 | bb(Q))$ 为有理哈密顿四元数，并令 $O subset B$ 为赫尔维茨序。我们考虑集合
 #eqn("30.2.1")[$W = {alpha = x i + y j + z k in O : alpha " 是本原的且 " op("nrd")(alpha) = n};$]
 于是 $ \#W = r_3^"prim"(n)$。由三平方定理，$W ne emptyset$，因此取 $alpha in W$。我们嵌入
-$ K arrow.r B $，
-$ sqrt(-n) mapsto alpha $，
+$ K arrow.r B ，$
+$ sqrt(-n) mapsto alpha ，$
 并为方便起见将 $K$ 与其像等同。由斯科伦–诺特定理（推论 7.1.5），$W$ 中的每个其他元素 $alpha' in W$ 都具有形式
 $alpha' = beta^(-1) alpha beta$，其中 $beta in B^times$（但反过来未必成立！）。令
 #eqn("30.2.2")[$E := {beta in B^times : beta^(-1) alpha beta in W}.$]
@@ -142,7 +142,7 @@ $nu in N_(B^times)(O)$，使得
 $nu$ 的存在性可以局部地建立。我们将在命题 30.5.3 中证明这一点：当 $p ne 2$ 时，这归结为证明 $M_2(bb(Z)_p)$ 中两个平方为 $-n$ 的元素在 $GL_2(bb(Z)_p)$ 下共轭；当 $p=2$ 时，则由赋值环的描述得到。这正是在此处使用 $S$ 在 $2$ 处极大的事实，但这只是一个技术问题。（读者可以接受 (30.2.4) 并继续阅读，或者在此停下，在习题 30.3 中完成这一论证。）
 
 由 (30.2.4)，我们看到 $beta nu^(-1)$ 在 $B^times$ 中中心化 $alpha$，因此属于 $K^times$，从而
-$ beta in K^times N_(B^times)(O) $。
+$ beta in K^times N_(B^times)(O) 。$
 
 最后，由于 $2$ 在 $K$ 中分歧——再次使用 $n = 1, 2 (mod 4)$——并且 $N_(B^times)(O)/O^times tilde.eq Z/2Z$ 中的非平凡类由约化范数为 $2$ 的元素表示，我们有
 $
@@ -534,7 +534,7 @@ $psi: S arrow.r M_2(R)$
 16.13，因此是主理想，由 $x in M$ 生成，从而 $M = S x = R x + R gamma x$。在 $R$-基 $x, gamma x$ 下，左正则表示具有形式 (30.5.4)，证明完毕。
 
 下面给出第二种简洁的矩阵证明（显式找出循环基）。设 $gamma mapsto mat(a,b;c,d) in M_2(R)$ 是一个最优嵌入；于是 $b, c, d-a$ 中至少有一个属于 $R^times$。因此存在 $x_1, x_2 in R$，使得
-$ q(x_1,x_2) = c x_1^2 + (d-a)x_1 x_2 - b x_2^2 in R^times $。
+$ q(x_1,x_2) = c x_1^2 + (d-a)x_1 x_2 - b x_2^2 in R^times 。$
 令 $x = (x_1,x_2)^t$；则 $gamma x = (a x_1+b x_2, c x_1+d x_2)^t$。令 $alpha in M_2(R)$ 为以 $x, gamma x$ 为列的矩阵。那么 $det alpha = q(x_1,x_2) in R^times$，故实际上 $alpha in GL_2(R)$。于是计算得
 $ mat(a,b;c,d) = alpha mat(0,-(a d-b c);1,a+d) alpha^(-1) $
 如所述。（下一节讨论艾希勒序时，将推广这种矩阵证明。）
@@ -550,7 +550,7 @@ $ E m b(S,O;Gamma) arrow.r E m b(S,O;N_(B^times)(O)) $
 是有限到一的；重复应用这一论证，可将问题归结为 $Gamma = O^times$ 的情形。
 
 令 $O' supset.eq O$ 为一个极大 $R$-序。则 $O^times subset.eq O'^times$。此外，每个 $phi in E m b(S,O)$ 通过与 $O arrow.r O'$ 复合，给出一个嵌入 $phi: S arrow.r O'$，它对某个上序 $S' supset.eq S$ 是最优的。因此
-$ m(S,O;O^times) le sum_(S' supset.eq S) [O'^times:O^times] m(S',O';O'^times) $。
+$ m(S,O;O^times) le sum_(S' supset.eq S) [O'^times:O^times] m(S',O';O'^times) 。$
 该和中只有有限多个上序 $S'$，因为整闭包 $R_K$ 包含所有 $S'$，所以 $[R_K:S']_R$ 整除 $[R_K:S]_R$；或者也可以比较判别式。应用命题 30.5.3，得 $m(S,O;O^times) < infinity$。□
 
 == 30.6 ∗局部嵌入数：艾希勒序
@@ -560,14 +560,14 @@ $ m(S,O;O^times) le sum_(S' supset.eq S) [O'^times:O^times] m(S',O';O'^times) $�
 本节仍假设 $R$ 是局部环，并沿用 30.5.1 中的记号。此外，假设 $O$ 是层数为 $p^e$ 的艾希勒序，其中 $e ge 0$。
 
 *30.6.1.* 令
-$ v a r p i = mat(0,1;pi^e,0) in O $；
+$ v a r p i = mat(0,1;pi^e,0) in O ；$
 
 则
 #eqn("30.6.2")[$N_(B^times)(O)/(F^times O^times) = l a n g l e v a r p i r a n g l e$]
 若 $e = 0$，则 $v a r p i in O^times$ 且 $N_(B^times)(O) = F^times O^times$；若 $e ge 1$，则 $l a n g l e v a r p i r a n g l e cong Z/2Z$。
 
 对 $phi in E m b(S,O)$，定义 $phi^v a r p i$ 为
-$ phi^v a r p i: S arrow.r O, quad phi^v a r p i(alpha) = v a r p i^(-1) phi(alpha) v a r p i $。
+$ phi^v a r p i: S arrow.r O, quad phi^v a r p i(alpha) = v a r p i^(-1) phi(alpha) v a r p i 。$
 由 (30.6.2)，$phi, phi' in E m b(S,O)$ 在 $E m b(S,O;N_(B^times)(O))$ 中等价，当且仅当 $phi'$ 在 $E m b(S,O;O^times)$ 中与 $phi$ 或 $phi^v a r p i$ 等价。
 
 #lem("30.6.3")[设 $phi in E m b(S,O)$。则存在 $x in R$ 和 $nu in N_(B^times)(O)$，使得
@@ -610,9 +610,9 @@ $ phi(gamma) = mat(x,1;-f_gamma(x),t_gamma-x) $
 (c) 若 $d_gamma n o t i n R^times$ 且 $e ge 1$，则 $phi^v a r p i$ 在 $E m b(S,O;O^times)$ 中与 $phi'$ 等价，当且仅当 $x' equiv t_gamma-x (mod p^e)$ 且 $f_gamma(x) not equiv 0 (mod p^(e+1))$。]
 
 *证明.* 先证 (a)。若 $phi, phi'$ 被某个 $mu in O^times$ 共轭，则将其模 $p^e M_2(R)$ 化简，得到上三角矩阵环，由此可见 $phi(gamma), phi'(gamma)$ 的对角元模 $p^e$ 同余，尤其是 $x equiv x' (mod p^e)$。反过来，若 $x equiv x' (mod p^e)$，令
-$ mu = mat(1,0;x'-x,1) $；
+$ mu = mat(1,0;x'-x,1) ；$
 直接验证可得
-$ mu^(-1) phi(gamma) mu = mat(x',1;-f_gamma(x'),t_gamma-x') = phi'(gamma) $。
+$ mu^(-1) phi(gamma) mu = mat(x',1;-f_gamma(x'),t_gamma-x') = phi'(gamma) 。$
 
 为证明 (b) 和 (c)，注意到
 #eqn("30.6.10")[$phi^v a r p i(gamma) = mat(t_gamma-x,-f_gamma(x)/pi^e;pi^e,x)$]
@@ -630,16 +630,16 @@ $ d_gamma equiv (x-(t_gamma-x))^2 = (t_gamma-2x)^2 (mod p^e) $
 以上结论给出了一种通过 $R$ 的算术来计算局部嵌入数的方法。
 
 #prop("30.6.12")[对 $s in Z_(ge 1)$，令
-$ M(s) := {x in R/p^s : f_gamma(x) equiv 0 (mod p^s)} $。
+$ M(s) := {x in R/p^s : f_gamma(x) equiv 0 (mod p^s)} 。$
 则当 $e ge 1$ 时，
-$ m(S,O;O^times) = cases(\#M(e) & d_gamma in R^times, \#M(e) + \#img(M(e+1) arrow.r R/p^e) & "否则") $。]
+$ m(S,O;O^times) = cases(\#M(e) & d_gamma in R^times, \#M(e) + \#img(M(e+1) arrow.r R/p^e) & "否则") 。$]
 
 *证明.* 由引理 30.6.3，集合 $E m b(S,O;O^times)$ 可由标准化嵌入及其在 $v a r p i$ 下的共轭代表。由引理 30.6.9(a)，对应于 $x in M(s)$ 的标准化嵌入彼此不同；由 (b)–(c)，其余共轭嵌入在提升到 $M(e+1)$ 时给出新的嵌入。□
 
 #ex("30.6.14")[令 $R=Z_2$ 且 $S=Z_2[sqrt(-1)]$，于是 $gamma=sqrt(-1)$ 且 $f_gamma(x)=x^2+1$。我们有
-$ M(s) = cases({1 mod 2} & s=1, emptyset & s ge 2) $。
+$ M(s) = cases({1 mod 2} & s=1, emptyset & s ge 2) 。$
 因此由命题 30.6.12，若 $O$ 是 $Z_2$ 上层数为 $2^e$ 的艾希勒序，则
-$ m(Z_2[sqrt(-1)],O;O^times) = cases(1 & e le 1, 0 & e ge 2) $。]
+$ m(Z_2[sqrt(-1)],O;O^times) = cases(1 & e le 1, 0 & e ge 2) 。$]
 
 我们记录一个重要的特殊情形。
 

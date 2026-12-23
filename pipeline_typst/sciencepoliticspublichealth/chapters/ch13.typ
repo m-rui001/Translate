@@ -193,14 +193,14 @@
       draw.line(..((-0.9, y), (-0.5, y)), stroke: 1.1pt + col, mark: (end: "stealth"))
       // 第三列：具体目标
       draw.content((1.0, y), block(width: 2.7cm)[
-        #set par(first-line-indent: 0pt, leading: 0.58em, justify: false)
-        #set text(size: 6.6pt, fill: col.darken(20%))
+        #set par(first-line-indent: 0pt, leading: 0.42em, justify: false)
+        #set text(size: 6.2pt, fill: col.darken(20%))
         #goal1 \ #goal2
       ], anchor: "center")
       // 第四列：合适选项
       draw.content((4.0, y), block(width: 2.85cm)[
-        #set par(first-line-indent: 0pt, leading: 0.58em, justify: false)
-        #set text(size: 6.6pt, fill: luma(40))
+        #set par(first-line-indent: 0pt, leading: 0.42em, justify: false)
+        #set text(size: 6.2pt, fill: luma(40))
         #opt1 \ #opt2
       ], anchor: "center")
     }

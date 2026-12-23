@@ -70,14 +70,13 @@
   }
   lgroup(3.45, 5.15, 2.15, 1.55, [*行为影响*], [吸烟\ 饮食\ 体力活动\ 压力])
   cinfl((4.55, 5.15), (6.40, 5.15))
-  cinfl((4.55, 5.15), (5.42, 5.15))
 
   lgroup(3.45, 2.40, 2.15, 1.55, [*表观遗传学*], [成人疾病发育起源\ （DoAD）])
   cinfl((4.55, 2.40), (6.42, 2.40))
 
   // 右侧括号组
   let rgroup(x, y, h, title, sub) = {
-    draw.line((x, y - h / 2), (x + 0.16, y - h / 2), (x + 0.16, y + h / 2), (x, y + h / 2), stroke: 0.9pt + luma(115))
+    draw.line((x + 0.16, y - h / 2), (x, y - h / 2), (x, y + h / 2), (x + 0.16, y + h / 2), stroke: 0.9pt + luma(115))
     draw.content((x + 1.55, y), text(size: 8pt, fill: ink, align(center)[#title\ #v(-0.25em) #sub]), anchor: "center")
   }
   rgroup(8.30, 5.65, 0.95, [社会流行病学], [流行病学])
@@ -93,9 +92,9 @@
   draw.content((9.35, 2.35), text(size: 8pt, fill: ink, align(left)[神经发育\ 生命历程慢性病\ 流行病学]), anchor: "center")
   cinfl((8.35, 2.45), (7.35, 2.65))
   cinfl((8.35, 2.20), (7.35, 2.15))
-  draw.line((10.55, 2.98), (10.78, 2.98), (10.78, 1.45), (10.55, 1.45), stroke: 0.9pt + luma(115))
+  draw.line((10.78, 2.98), (10.55, 2.98), (10.55, 1.45), (10.78, 1.45), stroke: 0.9pt + luma(115))
   draw.content((11.95, 2.20), text(size: 8pt, fill: ink, align(center)[全国出生队列\ 研究]), anchor: "center")
-  cinfl((11.05, 2.20), (10.10, 2.20))
+  cinfl((10.45, 2.20), (10.10, 2.20))
 
   // 图例
   draw.rect((10.55, -0.05), (13.15, 0.85), stroke: 0.7pt + luma(150), fill: white)

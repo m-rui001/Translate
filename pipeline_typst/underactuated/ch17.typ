@@ -12,7 +12,7 @@
 让我们从一个热身练习开始：无轮缘轮的轨迹优化。我们基本上已经具备了所需的全部工具，而这个问题也将成为本章中推广我们方法的良好基础。
 
 #ubox("例", [无轮缘轮的轨迹优化])[
-#ufig-box([#image("figures/rimlessWheel.svg", width: 40%)], caption: none)
+#ufig-box([#image("figures/rimlessWheel.svg", width: 40%)], caption: [无轮缘轮。支撑腿的朝向角 $theta$ 以竖直轴为基准顺时针度量。])
 
 #link("simple_legs.html#rimless_wheel")[无轮缘轮]是我们最简单的被动动力学行走器例子；它没有控制输入，却表现出一个被动稳定的滚动不动点。我们还#link("limit_cycles.html")[已经看到]，轨迹优化可以用来寻找光滑被动系统的极限环，例如通过构造一个直接配点问题：
 
@@ -49,11 +49,11 @@
 
 对于混合系统，我喜欢在脑海中保持的图像如下所示，这是一个简单的例子：机器人的脚跟着地。混合系统的解轨迹在每个模式内部是一条连续轨迹，当轨迹触及守卫的零水平集时（此处为脚跟与地面之间的距离变为零），就会被离散更新所打断，而重置映射则描述了状态变量的离散变化。
 
-#ufig-box([#image("figures/hybrid.svg", width: 90%)], caption: none)
+#ufig-box([#image("figures/hybrid.svg", width: 90%)], caption: [将接触建模为混合系统。])
 
 对于这只机器人脚，我们可以把动力学分解为不同的模式：(1) 脚在空中，(2) 仅脚跟着地，(3) 脚跟和脚尖都在地上，(4) 仅脚尖着地（蹬地）。更一般地，我们把模式 $i$ 的动力学写作 $upright(bold(f))_i$，把标志着从模式 $i$ 转换到模式 $j$ 的守卫写作 $upright(bold(phi.alt))_(i \, j)$（其中在模式 $i$ 内部 $phi.alt_(i \, j) \( upright(bold(x))_i \) > 0$），并把从 $i$ 到 $j$ 的重置映射写作 $upright(bold(Delta))_(i \, j)$，如下图所示：
 
-#ufig-box([#image("figures/hybrid_guard_reset.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/hybrid_guard_reset.svg", width: 100%)], caption: [混合系统的语言：模式、守卫与重置映射。])
 
 === 17.1.1 混合轨迹优化
 
@@ -91,13 +91,13 @@ forall k \, n_k \, m in G quad & phi.alt_(m_k \, m) \( upright(bold(x))_k \[ n_k
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/contact/basketball.ipynb")[在 Colab 中打开笔记本]
 
-#ufig-box([#image("figures/bounce_pass.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/bounce_pass.svg", width: 100%)], caption: [寻找“反弹传球”解轨迹的轨迹优化。图中画出了 2 次、3 次和 4 次反弹时找到的所有解……不过如果你要在球场上用这招，我觉得还是只反弹一次比较好。])
 
 现在来试试我们的花式投篮。我把目标移到 $x_f = - 1 m \, z_f = 3 m \,$，在 $x = 0$ 处引入一面竖直的墙，并把初始条件移回 $x_0 = - .25 m .$ 现在的碰撞动力学必须考虑球的旋转，相关内容见#link("multibody.html#spinning_ball_bouncing")[附录]。第一次弹跳是撞墙，第二次是撞地面。我还会约束最终速度方向向下（必须从上方接近篮筐）。试试看吧。
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/contact/basketball.ipynb")[在 Colab 中打开笔记本]
 
-#ufig-box([#image("figures/trick_shot.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/trick_shot.svg", width: 100%)], caption: [“花式投篮”的轨迹优化。只擦到篮网底部！观众都沸腾了！])
 
 在这个例子中，我们可以对每一段的动力学进行解析积分。这是例外，而不是常态。但只要多写一点代码，你就可以采取同样的步骤，例如在每一段中使用带多个断点的直接转录或配点法。
 ]

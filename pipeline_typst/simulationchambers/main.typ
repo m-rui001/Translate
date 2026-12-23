@@ -6,7 +6,8 @@
     #text(font: sans, size: 20pt, weight: "bold", fill: accent)[目　录]
   ]
   #v(0.7em)
-  #show outline.entry: set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.45em)
+  #show outline.entry: set par(first-line-indent: 0pt, leading: 0.70em, spacing: 0.28em)
+  #show outline.entry: set text(size: 10.0pt)
   #show outline.entry.where(level: 1): set text(size: 10.4pt, weight: "bold")
   #outline(title: none, depth: 2, indent: auto)
 ]

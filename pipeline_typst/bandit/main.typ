@@ -209,7 +209,7 @@
 
 // ---------- 参考文献 ----------
 #page(numbering: "1")[
-  counter(heading).update(0)
+  #{ counter(heading).update(0) }
   #heading(level: 1, numbering: none)[参考文献]
   #set par(first-line-indent: 0pt)
   #include "chapters/bib.typ"

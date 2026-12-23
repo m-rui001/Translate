@@ -57,7 +57,7 @@ Fürst, Alfons 2011:2. ʻKürbis oder Efeu? Zur Übersetzung von Jona 4,6 in der
 
 Fürst, Alfons 2011:3. ʻJüdisch-christliche Gemeinsamkeiten im Kontext der Antike: Zur Hermeneutik der patristischen Theologie.ʼ In Von Origenes und Hieronymus zu Augustinus: Studien zur antiken Theologiegeschichte, ed. Alfons Fürst. Arbeiten zur Kirchengeschichte 115. Berlin. 293–314.
 
-Golka, Friedemann W. 2001. ʻJona/Jonabuchʼ, Religion in Geschichte und Gegenwart\#super\[4\] 4. 567–569.
+Golka, Friedemann W. 2001. ʻJona/Jonabuchʼ, Religion in Geschichte und Gegenwart#super[4] 4. 567–569.
 
 Goppelt, Leonhard 1939. Typos: Die typologische Deutung des Alten Testaments im Neuen. Beiträge zur Förderung christlicher Theologie. 2. Reihe Sammlung wissenschaftlicher Monographien 43. Gütersloh.
 
@@ -77,7 +77,7 @@ Köckert, Charlotte 2011. ʻDer Jona-Kommentar des Theodor von Mopsuestia. Eine 
 
 Kondoleon, Christine 2000. ʻThe City of Antioch: An Introduction.ʼ In Antioch. The Lost Ancient City, ed. Christine Kondoleon. Princeton, NJ. 3–12.
 
-Lindemann, Andreas 2001. ʻArt. Judentum und Christentum III. Neues Testament und ältestes Christentum. IV. Alte Kircheʼ, Religion in Geschichte und Gegenwart\#super\[4\] 4. 630–633.
+Lindemann, Andreas 2001. ʻArt. Judentum und Christentum III. Neues Testament und ältestes Christentum. IV. Alte Kircheʼ, Religion in Geschichte und Gegenwart#super[4] 4. 630–633.
 
 Ostmeyer, Karl-Heinrich 2000. ʻTypologie und Typos: Analyse eines schwierigen Verhältnissesʼ, New Testament Studies 46. 112–131.
 

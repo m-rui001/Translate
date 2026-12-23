@@ -34,7 +34,7 @@
 
 #ueq($ dot(x) = x - x^3 . $)
 
-（待补：添加绘图）这个确定性系统在 $x^(*) = { - 1 \, 1 }$ 处有稳定不动点，在 $x^(*) = 0$ 处有一个不稳定不动点。
+这个确定性系统在 $x^(*) = { - 1 \, 1 }$ 处有稳定不动点，在 $x^(*) = 0$ 处有一个不稳定不动点。
 
 现在加入加性噪声，这些动力学的一个合理离散时间近似为
 
@@ -49,11 +49,11 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 当 $sigma$ 较小时对该系统进行仿真，你会看到轨迹大致趋向两个不动点之一（确定性系统的不动点），但每一步都会受到噪声的扰动。事实上，即使轨迹恰好到达曾经的不动点，几乎可以肯定，它在下一步就会再次移动。事实上，如果我们将从不同初始条件出发的多次仿真结果绘制在同一张图上，就会看到类似于下图的结果。
 
-#ufig-box([#image("figures/cubic_bistable_particles_time.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/cubic_bistable_particles_time.svg", width: 80%)], caption: [在噪声（$h = 0.1$，$sigma = 0.3$）作用下，从多个初始条件出发对双稳态系统进行的仿真。])
 
 在每一次单独的仿真中，状态始终随机地跳动，甚至可能从一个不动点附近转移到另一个不动点。另一种可视化这些结果的方法是，将粒子状态的直方图制作成动画。
 
-#ufig-box([#image("data/shot_cubic_bistable.png", width: 78%)], caption: none)
+#ufig-box([#image("data/shot_cubic_bistable.png", width: 78%)], caption: [含噪双稳态系统（$sigma = 1$）从随机初始条件仿真至 $t = 20$ 后的状态直方图。])
 
 你可以亲自运行这个演示：
 
@@ -83,11 +83,11 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 我们将在（不变）区间 $x in \[ 0 \, 1 \]$ 上研究它。
 
-#ufig-box([#image("figures/logistic_map.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/logistic_map.svg", width: 80%)], caption: [“逻辑斯蒂映射”的离散时间动力学（同时画出直线 $x[n+1] = x[n]$）。])
 
 只需用手指沿着图上的曲线，用“#link("simple_legs.html#staircase")[阶梯法]”描摹片刻，就能看出这个系统为何如此有趣------从单一初始条件出发的演化最终会在整个区间 $\( 0 \, 1 \)$ 上四处跳荡，而相邻的初始条件最终会走向截然不同的轨迹（这就是“混沌”系统的标志）。
 
-#ufig-box([#image("figures/logistic_map_rollouts.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/logistic_map_rollouts.svg", width: 80%)], caption: [逻辑斯蒂映射在两个不同初始条件下的两次仿真。注意这里不存在随机性——动力学完全是确定性的！])
 
 这里真正令人着迷的是------尽管该系统在任一单个初始条件下的动力学极其复杂，但如果我们研究状态分布通过该系统的动力学，它们却出人意料地简单且表现良好。这个系统是少数几个能够写出主方程闭式表达式的特例之一\[65\]：
 
@@ -97,7 +97,7 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 #ueq($ p_x \( x \; oo \) = frac(1, pi sqrt(x \( 1 - x \))) \, #h(2em) x in \[ 0 \, 1 \] . $)
 
-#ufig-box([#image("figures/logistic_map_master.svg", width: 116%)], caption: none)
+#ufig-box([#image("figures/logistic_map_master.svg", width: 116%)], caption: [逻辑斯蒂映射主方程的（闭式）演化。取初值 $p_0(x) = 1$（$x in [0, 1]$），可见其演化出人意料地简单，并快速收敛到平稳分布（橙色虚线）。])
 
 对于这个系统（以及许多混沌系统），单个初始条件的动力学十分复杂，但#emph[初始条件分布]的动力学却优美而简洁！
 
@@ -170,9 +170,9 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 当 $w \[ n \] = 0$ 时，该系统只有一个稳定不动点（位于原点），其确定性吸引域由 $x in \( - 1 \, 1 \)$ 给出。如果我们再次从一组随机初始条件出发模拟该系统，并绘制直方图，就会看到类似下图的结果。
 
-#ufig-box([#image("figures/cubic_histogram.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/cubic_histogram.svg", width: 80%)], caption: [含噪双稳态系统（$h = 0.1$，$sigma = 1.5$）从随机初始条件仿真至 $t = 1$ 后的状态直方图。])
 
-#ufig-box([#image("data/shot_cubic_histogram.png", width: 78%)], caption: none)
+#ufig-box([#image("data/shot_cubic_histogram.png", width: 78%)], caption: [含噪双稳态系统（$sigma = 1.5$）的状态直方图。])
 
 务必观看动画。或者更好的是，自己运行模拟：改变双稳态示例中导数的符号，然后重新运行：
 
@@ -190,7 +190,7 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 问题是：如果我们从以极限环上某一点为中心的一小部分初始条件出发，这个分布的长期行为会是什么？
 
-#ufig-box([#image("figures/vanderpol_particles.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/vanderpol_particles.svg", width: 80%)], caption: [随机采样的初始条件，与范德波尔振荡器的稳定极限环一同显示。])
 
 由于确定性系统的长期行为是周期性的，很自然地会认为这个随机系统的状态分布也会收敛到一个稳定的周期解。但请再仔细思考一下，然后观看动画（或自己运行仿真）。
 
@@ -198,11 +198,11 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 #utodo[改进可视化效果]
 
-#ufig-box([#image("data/shot_vdp_particles.png", width: 78%)], caption: none)
+#ufig-box([#image("data/shot_vdp_particles.png", width: 78%)], caption: [随机范德波尔振荡器的多条仿真轨迹。])
 
 解释很简单：系统的周期解只是#emph[轨道稳定]的；沿极限环方向并不存在稳定性。因此，任何将粒子沿极限环推动的扰动都不会受到抑制。最终，分布会沿整个环“混合”。也许令人意外的是，这个在 $w = 0$ 时具有极限环稳定性的系统，最终会在主方程中达到一个平稳分布（不动点）。
 
-#ufig-box([#image("data/vdp_particles.svg", width: 84%)], caption: none)
+#ufig-box([#image("data/vdp_particles.svg", width: 84%)], caption: [随机范德波尔振荡器平稳分布的采样近似。])
 ]
 
 == 6.3 有限马尔可夫决策过程
@@ -253,7 +253,7 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 在欠驱动模型中，一个有意义的随机性来源是我最喜欢的例子之一：#link("simple_legs.html#rimless_wheel")[无轮缘轮]在随机“粗糙”地形上滚下坡\[64\]。一般来说，为地形建立有意义且切合实际的概率模型可能相当复杂，但无轮缘轮让这件事变得简单------由于机器人仅通过点足与地面接触，我们只需将斜坡角度 $gamma$ 视为随机变量，就能模拟几乎任意粗糙的地形。如果将分析限制为仅沿一个方向滚动（例如只向下坡滚动），我们甚至可以认为该斜坡角度是独立同分布的；每走完一步后，我们将独立抽取一个新的斜坡角度 $gamma \[ n \]$，用于下一步。
 
-#ufig-box([#image("figures/rimlessWheel.svg", width: 40%)], caption: none)
+#ufig-box([#image("figures/rimlessWheel.svg", width: 40%)], caption: [无轮缘轮。支撑腿的朝向角 $theta$ 以竖直轴为基准顺时针度量。])
 
 在对无轮缘轮的原始分析中，我们推导了“碰撞后”回归映射------将支撑阶段开始时的角速度映射到下一支撑阶段（碰撞后）的角速度。但现在地面相对位置在每一步都会变化，因此我们改为写出“顶点到顶点”的回归映射，它将一个顶点（腿处于竖直位置的那一刻）的角速度映射到下一个顶点的角速度，其表达式为：
 
@@ -282,7 +282,7 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 这为我们提供了一个自然的模型，可在遵守非穿透条件的同时加入噪声。在每个时间步，我们将施加一个高斯扰动（例如布朗运动）$w \[ n \]$，并应用动力学 $q \[ n + 1 \] = f \( q \[ n \] + w \[ n \] \) .$。在该模型中，若系统从已知的初始条件 $p_0 \( q \) = delta \( q - q_0 \) \,$ 出发，则一步之后我们得到左下角所示的分布：
 
-#ufig-box([#image("figures/stochastic_force_field_pang22.png", width: 90%)], caption: none)
+#ufig-box([#image("figures/stochastic_force_field_pang22.png", width: 90%)], caption: [(a) 靠近墙面的物块。(b) 分布 $q + w$（绿色）与 $f(q + w)$（粉色）。(c) 单步随机动力学的期望值看起来像是确定性动力学的“平滑”版本。(d) 这对基于梯度的优化具有重要意义 \[Suh22b\]。])
 
 在某些随机最优控制框架中（以及几乎所有强化学习算法中），目标函数是用代价/奖励的期望值来表述的。因此，思考随机性对仿真 rollout 期望值的影响非常有意思。这里我们看到，即使只经过一步，随机性也会产生“平滑”硬接触动力学的效果，并赋予系统一种“远距离接触力”的形式。\[69\] 研究了这种现象可能对优化景观产生的影响。
 

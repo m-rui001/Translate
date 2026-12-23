@@ -11,11 +11,11 @@
 
 设 $X = (x_(i j))$ 为 $p times q$ 矩阵，$x_(i j)$ 为不同实变量。对任何实矩阵 $X$（方阵或矩形），$"tr"(X X') = "tr"(X' X) = sum_(i=1)^p sum_(j=1)^q x_(i j)^2$，即 $X$ 全部元素的平方和；注意 $X X'$ 不必等于 $X' X$。复情形中 $"tr"(tilde(X) tilde(X)^*) = sum_(i=1)^p sum_(j=1)^q |tilde(x)_(i j)|^2$，其中若 $tilde(x)_(r s) = x_(r s 1) + i x_(r s 2)$，则 $|tilde(x)_(r s)|^2 = x_(r s 1)^2 + x_(r s 2)^2$。考虑实矩形 $p times q$ 矩阵 $X$ 上的积分：
 #ceq($ I_1 = integral_X e^(-"tr"(X X')) d X = integral_X e^(-sum_(i=1)^p sum_(j=1)^q x_(i j)^2) d X = product_(i, j) integral_(-infinity)^infinity e^(-x_(i j)^2) d x_(i j) = (sqrt(pi))^(p q) = pi^(p q/2), quad "(i)" $)
-#eqn("", $ I_2 = integral_X e^(-1/2 "tr"(X X')) d X = (2 pi)^(p q/2). quad "(ii)" $)
+#ceq($ I_2 = integral_X e^(-1/2 "tr"(X X')) d X = (2 pi)^(p q/2). quad "(ii)" $)
 设 $A > O$ 为 $p times p$、$B > O$ 为 $q times q$ 常正定矩阵，可定义唯一正定平方根 $A^(1/2)$、$B^(1/2)$；下面只需表示 $A = A_1 A_1'$、$B = B_1 B_1'$，其中 $A_1, B_1$ 非奇异。对 $m times n$ 实矩阵 $X$，考虑
 #ceq($ "tr"(A X B X') = "tr"(A^(1/2) A^(1/2) X B^(1/2) B^(1/2) X') = "tr"(A^(1/2) X B^(1/2) B^(1/2) X' A^(1/2)) = "tr"(Y Y'), quad Y = A^(1/2) X B^(1/2). quad "(iii)" $)
 这里用了性质：只要 $P Q$ 与 $Q P$ 有定义，就有 $"tr"(P Q) = "tr"(Q P)$。又若 $Y = (y_(i j))$，则 $"tr"(Y Y') = sum_(i=1)^p sum_(j=1)^q y_(i j)^2$。当 $Y$ 为 $p times q$（$p <= q$）满秩 $p$ 时 $Y Y'$ 实正定。由结果 1.6.4，
-#eqn("", $ Y = A^(1/2) X B^(1/2) => d Y = |A|^(q/2) |B|^(p/2) d X => d X = |A|^(-q/2) |B|^(-p/2) d Y. quad "(iv)" $)
+#ceq($ Y = A^(1/2) X B^(1/2) => d Y = |A|^(q/2) |B|^(p/2) d X => d X = |A|^(-q/2) |B|^(-p/2) d Y. quad "(iv)" $)
 令
 #eqn("4.2.1", $ f_(p, q) (X) = (|A|^(q/2) |B|^(p/2))/((2 pi)^(p q/2)) e^(-1/2 "tr"(A X B X')), quad A > O, B > O, $)
 其中 $X = (x_(i j))$，$-infinity < x_(i j) < infinity$。由 "(i)"—"(iv)" 可见 $f_(p, q)(X)$ 是实矩形 $p times q$ 矩阵 $X$ 上的统计密度，称为实矩阵变量 Gaussian 密度。指数中的因子 $1/2$ 是为使常见特例与文献中的实 $p$ 元 Gaussian 分布一致而引入的；从数学观点它并非必要。复情形密度指数中不出现因子 $1/2$，与文献中复情形特例一致。

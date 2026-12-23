@@ -32,7 +32,12 @@
 #thm("8.3.2")[设 $X_j ~^"iid" N_p (mu, Sigma)$，$Sigma > O$，$j = 1, dots, n$。令 $X = [X_1, dots, X_n]$，$W = X X'$。则当 $mu = O$ 时，$p times p$ 正定矩阵 $W ~ W_p (n, Sigma)$，$Sigma > O$，$n >= p$。若 $mu != O$，则 $W = (X - overline(X))(X - overline(X))' ~ W_p (n - 1, Sigma)$，$Sigma > O$，$n - 1 >= p$，其中 $overline(X) = [overline(X), dots, overline(X)]$，$overline(X) = 1/n (X_1 + dots.c + X_n)$。]
 
 现在考虑 $n < p$ 情形。为避免与非奇异情形的 $n$ 混淆，把 $n$ 记作 $r < p$。令 $X$ 如前定义，$X$ 为 $p times r$ 实矩阵，$n = r < p$。令 $T_1 = X X'$，$T_2 = X' X$，其中 $X' X$ 为 $r times r$ 正定矩阵，因为 $X$ 与 $X'$ 都是秩 $r < p$ 的满秩矩阵。因此 $T_2 = X' X$ 的全部特征值为正；$T_1$ 的特征值或为正或等于零，因为 $T_1$ 为实半正定矩阵。设 $lambda$ 为 $T_2$ 的非零特征值，考虑如下行列式（记作 $delta$），利用 1.3 节给出的分块矩阵行列式性质以两种方式展开：
-#eqn("8.3.3", $ delta = abs(mat(sqrt(lambda) I_p, X; X', sqrt(lambda) I_r)) = |sqrt(lambda) I_p| |sqrt(lambda) I_r - X' (sqrt(lambda) I_p)^(-1) X| = (sqrt(lambda))^(p - r) |lambda I_r - X' X|; quad delta = 0 => |lambda I_r - X' X| = 0, $)
+#eqn("8.3.3", $ delta &= abs(mat(sqrt(lambda) I_p, X; X', sqrt(lambda) I_r)) \
+    &= |sqrt(lambda) I_p| |sqrt(lambda) I_r - X' (sqrt(lambda) I_p)^(-1) X| \
+    &= (sqrt(lambda))^(p - r) |lambda I_r - X' X|; quad delta \
+    &= 0 \
+    &=> |lambda I_r - X' X| \
+    &= 0, $)
 这表明 $lambda$ 是 $X' X$ 的特征值。现在如下展开 $delta$：
 #eqn("8.3.4", $ delta = |sqrt(lambda) I_r| |sqrt(lambda) I_p - X (sqrt(lambda) I_r)^(-1) X'| = (sqrt(lambda))^(-p + r) |lambda I_p - X X'|; quad delta = 0 => |lambda I_p - X X'| = 0, $)
 因此 $T_2 = X' X$ 的全部 $r$ 个非零特征值也是 $T_1 = X X'$ 的特征值，$T_1$ 的其余特征值为零。此外还有 $|I_r - X' X| = |I_p - X X'|$。这些结果现表述为定理。
@@ -79,7 +84,14 @@
 对 $n >= p$，$r < p$。(8.3.11) 与 (8.3.12) 中的归一化常数由 (i) 与 (ii) 得出。证毕。]
 
 此时考虑 (8.2.8) 中行列式方程的奇异版本。设 $W_1$ 与 $W_2$ 为独立分布的 $p times p$ 实矩阵，其中 $W_1 = X X'$，$X = [X_1, dots, X_r]$，$X_j ~^"iid" N_p (O, I)$，$j = 1, dots, r$，$r < p$；正定矩阵 $W_2 ~ W_p (n, I)$，$n >= p$。方程
-#ceq($ |W_1 - mu (W_1 + W_2)| = O => |X X' - mu (X X' + W_2)| = 0 => |U^(-1/2) X X' U^(-1/2) - mu I_p| = 0, quad U = X X' + W_2 > O => |V V' - mu I_p| = 0, $)
+#ceq($ |W_1 - mu (W_1 + W_2)| &= O \
+    &=> |X X' - mu (X X' + W_2)| \
+    &= 0 \
+    &=> |U^(-1/2) X X' U^(-1/2) - mu I_p| \
+    &= 0, quad U \
+    &= X X' + W_2 > O \
+    &=> |V V' - mu I_p| \
+    &= 0, $)
 进而表明 $mu$ 是 $V V' >= O$ 的特征值，所有特征值或为正或为零。然而由 (8.3.3) 与 (8.3.4) 有
 #ceq($ |V V' - mu I_p| = 0 => |V' V - mu I_r| = 0. $)
 因此有如下结果：
@@ -127,12 +139,19 @@
 #thm("8.3.8")[设 $W_1 = X X'$，$X = [X_1, dots, X_r]$，$X_j ~^"iid" N_p (O, I)$，$j = 1, dots, r$，$r < p$，$W_2 ~ W_p (n, I)$，$n >= p$，且 $W_1, W_2$ 独立分布。令 $V = W_2^(-1/2) X$，$V V' >= O$，$S_1 = V' V > O$。则 $|I_p + V V'| = |I_r + V' V| = |I_r + S_1|$。$V'$ 的密度由 (8.3.15) 给出，$S_1$ 的密度由 (8.3.16) 给出，它是参数为 $(p/2, (n + r - p)/2)$ 的实矩阵变量 2 型 beta 密度。此外，半正定矩阵 $S_2 = W_2^(-1/2) X X' W_2^(-1/2)$ 几乎必然与 $S_1$ 同分布，它服从参数为 $(p/2, (n + r - p)/2)$ 的非奇异实矩阵变量 2 型 beta 分布。]
 
 注意当 $X_j ~^"iid" N_p (O, Sigma)$、$Sigma > O$、$W_2 ~ W_p (n, Sigma)$、$Sigma > O$ 时此定理也成立，且 $S_2$ 的分布仍不含 $Sigma$。把 (8.3.16) 转换为 $S_1$ 的特征值（它们也是 (8.3.14) 中 $S_2 = W_2^(-1/2) X X' W_2^(-1/2)$ 的非零特征值）的表达式，假设特征值互不相同且 $lambda_1 > lambda_2 > dots.c > lambda_r > 0$，则有如下密度（记作 $f_12 (lambda_1, dots, lambda_r) d D$，$D = "diag"(lambda_1, dots, lambda_r)$）：
-#eqn("8.3.17", $ f_12 (lambda_1, dots, lambda_r) d D = (Gamma_r ((n + r)/2))/(Gamma_r (p/2) Gamma_r ((n + r - p)/2)) (pi^(r^2)/Gamma_r (r/2)) times { product_(j=1)^r lambda_j^(p/2 - (r + 1)/2) } { product_(j=1)^r (1 + lambda_j)^(-(n + r)/2) } { product_(i < j) (lambda_i - lambda_j) } d D. $)
+#eqn("8.3.17", $ &f_12 (lambda_1, dots, lambda_r) d D \
+    &= (Gamma_r ((n + r)/2))/(Gamma_r (p/2) Gamma_r ((n + r - p)/2)) (pi^(r^2)/Gamma_r (r/2)) times { product_(j=1)^r lambda_j^(p/2 - (r + 1)/2) } { product_(j=1)^r (1 + lambda_j)^(-(n + r)/2) } { product_(i < j) (lambda_i - lambda_j) } d D. $)
 
 #thm("8.3.9")[设 $W_2$ 与 $X$ 如 (8.3.14) 所定义。则 $S_2 = W_2^(-1/2) X X' W_2^(-1/2)$ 的非零特征值 $lambda_1, dots, lambda_r$（假定互不相同且 $lambda_1 > dots.c > lambda_r > 0$）的联合密度由 (8.3.17) 给出。]
 
 在 (8.3.13) 中已得到行列式方程
-#eqn("8.3.18", $ |X X' - mu (X X' + W_2)| = 0 => |X X' - lambda W_2| = 0, quad lambda = mu/(1 - mu), quad mu = lambda/(1 + lambda) => |W_2^(-1/2) X X' W_2^(-1/2) - lambda I| = 0 $)
+#eqn("8.3.18", $ |X X' - mu (X X' + W_2)| &= 0 \
+    &=> |X X' - lambda W_2| \
+    &= 0, quad lambda \
+    &= mu/(1 - mu), quad mu \
+    &= lambda/(1 + lambda) \
+    &=> |W_2^(-1/2) X X' W_2^(-1/2) - lambda I| \
+    &= 0 $)
 的非零根 $mu_1 > dots.c > mu_r$ 的联合密度。因此在 (8.3.13) 中作替换 $mu_j = lambda_j/(1 + lambda_j)$ 应得到 (8.3.17) 中出现的密度。这表述为如下定理。
 
 #thm("8.3.10")[当 $mu_j = lambda_j/(1 + lambda_j)$ 或 $lambda_j = mu_j/(1 - mu_j)$ 时，(8.3.13) 与 (8.3.17) 分别指定的 $mu_j$ 与 $lambda_j$ 的分布一致。]

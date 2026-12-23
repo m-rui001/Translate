@@ -30,7 +30,7 @@
 
 #eqn("11.5")[$ F_*^n = alpha F_(j-2)^n + (1 - alpha) F_(j-1)^n. $]
 
-这里 $alpha = "frac"(mu)$，$0 <= alpha < 1$，是库朗数的小数部分。利用库朗数的整数部分 $p equiv "int"(mu)$，即 $mu = p + alpha$，该关系可更一般地表示为
+这里 $alpha = mu - floor(mu)$，$0 <= alpha < 1$，是库朗数的小数部分。利用库朗数的整数部分 $p equiv "int"(mu)$，即 $mu = p + alpha$，该关系可更一般地表示为
 
 #eqn("11.6")[$ F_*^n = alpha F_(j-p-1)^n + (1 - alpha) F_(j-p)^n. $]
 

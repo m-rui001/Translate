@@ -259,9 +259,12 @@
 
 结果表明，完成任务的最小设置包括背景空间度规 $g_(r s)(bold(x))$ 与 $U(1)$ 对称性的规范场 $A_mu(bold(x))$ [3]。在无穷小局域平移 $bold(x)' = bold(x) + bold(epsilon)(bold(x), t)$ 与参数为 $alpha(bold(x), t)$ 的 $U(1)$ 变换组合下，背景场变化为
 
-#eqn("11.48")[$ delta g_(r s)(bold(x)) = -epsilon^u(bold(x)) partial_u g_(r s)(bold(x)) - g_(u s)(bold(x)) partial_r epsilon^u(bold(x)) - g_(r u)(bold(x)) partial_s epsilon^u(bold(x)) , \
-  quad delta A_0(bold(x)) = partial_0 alpha(bold(x)) - epsilon^u(bold(x)) partial_u A_0(bold(x)) - A_u(bold(x)) partial_0 epsilon^u(bold(x)) , \
-  quad delta A_r(bold(x)) = partial_r alpha(bold(x)) - epsilon^u(bold(x)) partial_u A_r(bold(x)) - A_u(bold(x)) partial_r epsilon^u(bold(x)) - m g_(r s)(bold(x)) partial_0 epsilon^s(bold(x)) . $]
+#eqn("11.48")[$ & delta g_(r s)(bold(x)) = -epsilon^u(bold(x)) partial_u g_(r s)(bold(x)) \
+  & quad - g_(u s)(bold(x)) partial_r epsilon^u(bold(x)) - g_(r u)(bold(x)) partial_s epsilon^u(bold(x)) , \
+  & delta A_0(bold(x)) = partial_0 alpha(bold(x)) - epsilon^u(bold(x)) partial_u A_0(bold(x)) \
+  & quad - A_u(bold(x)) partial_0 epsilon^u(bold(x)) , \
+  & delta A_r(bold(x)) = partial_r alpha(bold(x)) - epsilon^u(bold(x)) partial_u A_r(bold(x)) \
+  & quad - A_u(bold(x)) partial_r epsilon^u(bold(x)) - m g_(r s)(bold(x)) partial_0 epsilon^s(bold(x)) . $]
 
 前两行取预期形式。真正唯一非平凡成分是（11.48）第三行最后一项，它依赖质量参数 $m$。这反映空间平移与伽利略推动在薛定谔场上的实现是中心扩张的，$m$ 扮演中心电荷角色。相关非相对论时空几何称为牛顿–嘉当几何。关于牛顿–嘉当时空中非相对论场论的更多细节见 [4, 5]，关于非相对论几何更广泛背景见 [6]。
 
@@ -277,8 +280,10 @@
 
 接下来，伽利略推动的流 $B^(mu r)$ 可以通过使用（11.9）以及 $delta_psi tilde(S) = integral d^D x B_r^mu partial_mu v^r$ 识别。把（11.45）代入（11.48），发现一致性条件（11.10）由 $R_r^mu = 0$ 满足。这通过（11.11）导致
 
-#eqn("11.51")[$ B^(0 r)[psi, bold(x)](bold(x)) = -m x^r ((delta tilde(S)\{psi, g, A\})/(delta A_0(bold(x))))|_("vac") + m t ((delta tilde(S)\{psi, g, A\})/(delta A_r(bold(x))))|_("vac") , \
-  quad B^(r s)[psi, bold(x)](bold(x)) = -m x^s ((delta tilde(S)\{psi, g, A\})/(delta A_r(bold(x))))|_("vac") + 2 t ((delta tilde(S)\{psi, g, A\})/(delta g_(r s)(bold(x))))|_("vac") . $]
+#eqn("11.51")[$ & B^(0 r)[psi, bold(x)](bold(x)) = -m x^r ((delta tilde(S)\{psi, g, A\})/(delta A_0(bold(x))))|_("vac") \
+  & quad + m t ((delta tilde(S)\{psi, g, A\})/(delta A_r(bold(x))))|_("vac") , \
+  & B^(r s)[psi, bold(x)](bold(x)) = -m x^s ((delta tilde(S)\{psi, g, A\})/(delta A_r(bold(x))))|_("vac") \
+  & quad + 2 t ((delta tilde(S)\{psi, g, A\})/(delta g_(r s)(bold(x))))|_("vac") . $]
 
 利用（11.49）与（11.50）可把它们合并为 $B^(mu r) = m x^r J^mu + t T^(mu r)$，这正是（11.47）去掉 $N^(mu r)$ 项。这与上面结论一致：规范化作用量 $tilde(S)\{psi, g, A\}$ 在（11.48）下不变的假定导致 $N^(mu r) = 0$。
 

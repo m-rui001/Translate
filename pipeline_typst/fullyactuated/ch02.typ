@@ -45,7 +45,7 @@ B (x \, dot(x) \, t) & = M^(- 1) (x \, dot(x) \, t) . $)
 
 我们也将系统(2.2)–(2.4)称为FAS，因为 $B (dot.op)$ 满足如下全驱条件：
 
-#eq0($ det B (x \, y \, t) eq.not 0 upright(" or ") oo \, med forall x \, y in bb(R)^r \, med t gt.eq 0 . $)
+#eq0($ det B (x \, y \, t) eq.not 0 upright("或") oo \, med forall x \, y in bb(R)^r \, med t gt.eq 0 . $)
 
 FAS的一个巨大优势在于其控制。事实上，将如下控制器
 
@@ -63,11 +63,9 @@ FAS的一个巨大优势在于其控制。事实上，将如下控制器
 
 刚体航天器姿态系统的动力学方程由以下欧拉运动方程描述：
 
-#eqn("2.7", $ {J_1 dot(omega)_1 = (J_2 - J_3) omega_2 omega_3 + u_1\
-J_2 dot(omega)_2 = (J_3 - J_1) omega_3 omega_1 + u_2\
-J_3 dot(omega)_3 = (J_1 - J_2) omega_1 omega_2 + u_3 \, $)
+#eqn("2.7", $ cases(J_1 dot(omega)_1 = (J_2 - J_3) omega_2 omega_3 + u_1, J_2 dot(omega)_2 = (J_3 - J_1) omega_3 omega_1 + u_2, J_3 dot(omega)_3 = (J_1 - J_2) omega_1 omega_2 + u_3) $)
 
-其中 $J_i \,$$i = 1 \, 2 \, 3$ 为主转动惯量，$omega_i \,$$i = 1 \, 2 \, 3 \,$ 为角速度，$u_i \,$$i = 1 \, 2 \, 3$ 为作用在航天器上的力矩输入。记
+其中 $J_i \,$$i = 1 \, 2 \, 3$ 为主转动惯量，$omega_i \,$$i = 1 \, 2 \, 3 $ 为角速度，$u_i \,$$i = 1 \, 2 \, 3$ 为作用在航天器上的力矩输入。记
 
 #eqn("2.8", $ omega = mat(delim: "[", omega_1; omega_2; omega_3) \, thin u = mat(delim: "[", u_1; u_2; u_3) \, $)
 
@@ -150,8 +148,7 @@ B (theta_1 \, theta_2) & = T (theta_1 \, theta_2) J^(- 1) . $)
 
 *例 2.1* 考虑如下系统：
 
-#eqn("2.21", $ {dot.double(x) = upright("tg") theta \, quad lr(|theta|) < pi / 2\
-dot.double(theta) = u \, $)
+#eqn("2.21", $ cases(dot.double(x) = upright("tg") theta \, quad lr(|theta|) < pi / 2, dot.double(theta) = u) $)
 
 其中 $u$ 是标量输入。利用 (2.21) 中的第一个方程，我们得到
 
@@ -176,26 +173,23 @@ dot.double(theta) = u \, $)
 
 #eqn("2.26", $ u = - frac(1, 1 + dot.double(x)^2) (frac(2, 1 + dot.double(x)^2) dot.double(x) thin accent(x, ⃛)^2 + sum_(i = 0)^3 a_i x^((i)) - v) \, $)
 
-其中 $a_i \, i = 0 \, 1 \, 2 \, 3 \,$ 是某些实标量，且 $v$ 是外部标量输入。则闭环系统为
+其中 $a_i \, i = 0 \, 1 \, 2 \, 3 $ 是某些实标量，且 $v$ 是外部标量输入。则闭环系统为
 
 #eqn("2.27", $ x^((4)) + sum_(i = 0)^3 a_i x^((i)) = v \, $)
 
-其中 $a_i \, i = 0 \, 1 \, 2 \, 3 \,$ 可以适当选择，使得上述系统具有一组期望极点。因此，所有 $x^((i)) \, i = 0 \, 1 \, 2 \, 3 \,$ 可由上述系统确定，而 $theta \, dot(theta)$ 和 $dot.double(theta)$ 随后可由 (2.22)–(2.24) 确定，并受限于 $lr(|theta|) < pi / 2 . triangle.filled.small.l$
+其中 $a_i \, i = 0 \, 1 \, 2 \, 3 $ 可以适当选择，使得上述系统具有一组期望极点。因此，所有 $x^((i)) \, i = 0 \, 1 \, 2 \, 3 $ 可由上述系统确定，而 $theta \, dot(theta)$ 和 $dot.double(theta)$ 随后可由 (2.22)–(2.24) 确定，并受限于 $lr(|theta|) < pi / 2 . triangle.filled.small.l$
 
 *例 2.2* 考虑如下伪严格反馈系统（SFS）：
 
-#eqn("2.28", $ {dot(x)_1 = f_1 \( x_1 \, x_2 \)\
-dot(x)_2 = f_2 \( x_1 \, x_2 \) + x_3\
-dot(x)_3 = u \, $)
+#eqn("2.28", $ cases(dot(x)_1 = f_1 \( x_1 \, x_2 \), dot(x)_2 = f_2 \( x_1 \, x_2 \) + x_3, dot(x)_3 = u) $)
 
-其中 $x_i in bb(R) \, med i = 1 \, 2 \, 3 \,$ 和 $u in bb(R)$ 分别是状态变量和控制输入，$f_1 \( x_1 \, x_2 \)$ 和 $f_2 \( x_1 \, x_2 \)$ 是两个可微函数，且 $f_1 \( x_1 \, x_2 \)$ 满足条件
+其中 $x_i in bb(R) \, med i = 1 \, 2 \, 3 $ 和 $u in bb(R)$ 分别是状态变量和控制输入，$f_1 \( x_1 \, x_2 \)$ 和 $f_2 \( x_1 \, x_2 \)$ 是两个可微函数，且 $f_1 \( x_1 \, x_2 \)$ 满足条件
 
 #eqn("2.29", $ frac(partial f_1, partial x_2) eq.not 0 \, med forall x_1 \, x_2 in bb(R) . $)
 
 按照我们的处理，通过对 (2.28) 中的第二个方程取微分，并将第三个方程代入所得结果，我们得到等价系统
 
-#eqn("2.30", $ {dot(x)_1 = f_1 \( x_1 \, x_2 \)\
-dot.double(x)_2 = dot(f)_2 \( x_1 \, x_2 \) + u . $)
+#eqn("2.30", $ cases(dot(x)_1 = f_1 \( x_1 \, x_2 \), dot.double(x)_2 = dot(f)_2 \( x_1 \, x_2 \) + u .) $)
 
 对 (2.30) 中的第一个方程取微分，得到
 
@@ -222,8 +216,7 @@ dot.double(x)_2 = dot(f)_2 \( x_1 \, x_2 \) + u . $)
 
 借助上述关系(2.34)和(2.35)，我们可以将$g \( x_1^(\( 0 tilde.op 2 \)) \, x_2 \, dot(x)_2 \)$和$frac(partial f_1, partial x_2)$转化为仅关于$x_1^(\( 0 tilde.op 2 \))$的函数，即我们有
 
-#eq0($ {f \( x_1^(\( 0 tilde.op 2 \)) \) eq.delta g \( x_1^(\( 0 tilde.op 2 \)) \, x_2 \, dot(x)_2 \)\
-B \( x_1^(\( 0 tilde.op 1 \)) \) eq.delta frac(partial f_1 (x_1 \, x_2), partial x_2) . $)
+#eq0( $ cases(f \( x_1^(\( 0 tilde.op 2 \)) \) eq.delta g \( x_1^(\( 0 tilde.op 2 \)) \, x_2 \, dot(x)_2 \), B \( x_1^(\( 0 tilde.op 1 \)) \) eq.delta frac(partial f_1 (x_1 \, x_2), partial x_2) .) $)
 
 因此，由(2.32)可知，原系统(2.28)等价地变换为以下三阶模型：
 
@@ -231,7 +224,7 @@ B \( x_1^(\( 0 tilde.op 1 \)) \) eq.delta frac(partial f_1 (x_1 \, x_2), partial
 
 若存在非空集合$bb(F)$使得
 
-#eq0($ det B \( X \) eq.not 0 upright(" or ") oo \, thin forall X in bb(F) subset bb(R)^2 . $)
+#eq0($ det B \( X \) eq.not 0 upright("或") oo \, thin forall X in bb(F) subset bb(R)^2 . $)
 
 则这成为一个三阶子全驱系统[将在第二卷 Duan (2026b) 中考察]。特别地，若$bb(F) = bb(R)^2$，则它是一个三阶全局全驱系统，此时控制器可设计为
 
@@ -249,8 +242,7 @@ B \( x_1^(\( 0 tilde.op 1 \)) \) eq.delta frac(partial f_1 (x_1 \, x_2), partial
 
 最后指出，上述控制器是可实现的，因为所需变量可通过下式获得
 
-#eqn("2.38", $ {dot(x)_1 = f_1 \( x_1 \, x_2 \)\
-dot.double(x)_1 = frac(partial f_1, partial x_1) dot(x)_1 + frac(partial f_1, partial x_2) (f_2 \( x_1 \, x_2 \) + x_3) \, $)
+#eqn("2.38", $ cases(dot(x)_1 = f_1 \( x_1 \, x_2 \), dot.double(x)_1 = frac(partial f_1, partial x_1) dot(x)_1 + frac(partial f_1, partial x_2) (f_2 \( x_1 \, x_2 \) + x_3)) $)
 
 当原系统的状态可测时$triangle.filled.small.l$
 
@@ -327,7 +319,7 @@ dot.double(x)_1 = frac(partial f_1, partial x_1) dot(x)_1 + frac(partial f_1, pa
 
 #eqn("2.45", $ alpha_i (z^((0 tilde.op n_1)) \, u^((0 tilde.op n_2)) \, t) = 0 \, quad i = 1 \, 2 \, dots.h \, kappa \, $)
 
-其中 $alpha_i (dot.op)$，$i = 1 \, 2 \, dots.h \, kappa \,$ 是一组向量函数（通常是标量函数），$z$ 是系统中动力学变量的向量，而 $u$ 是控制变量的向量。我们特别指出，利用上述物理定律，所建立的 (2.45) 中的原始基本方程组大多数是二阶的，即 $n_1 = 2$，且 $n_2 lt.eq 2$[见 Duan (2020a)]。
+其中 $alpha_i (dot.op)$，$i = 1 \, 2 \, dots.h \, kappa $ 是一组向量函数（通常是标量函数），$z$ 是系统中动力学变量的向量，而 $u$ 是控制变量的向量。我们特别指出，利用上述物理定律，所建立的 (2.45) 中的原始基本方程组大多数是二阶的，即 $n_1 = 2$，且 $n_2 lt.eq 2$[见 Duan (2020a)]。
 
 当获得物理控制系统的一组基本方程后，我们可以通过重新整理该基本方程组进一步推导所需类型的模型。完成这一任务基本上有两种方法，即变量扩展法和变量消去法。前者产生控制系统的状态空间一阶模型，而后者给出高阶模型。
 
@@ -347,9 +339,7 @@ dot.double(x)_1 = frac(partial f_1, partial x_1) dot(x)_1 + frac(partial f_1, pa
 
 *例 2.3* 考虑以下动力系统：
 
-#eqn("2.46", $ {dot(x)_1 = x_2 - 0.1 x_1 + u_1\
-dot(x)_2 = x_3 - 0.01 x_2 - 0.5 x_2^3 - x_1 + u_2\
-dot(x)_3 = - 0.3 x_3 + 0.1 tanh (x_3) - x_2 \, $)
+#eqn("2.46", $ cases(dot(x)_1 = x_2 - 0.1 x_1 + u_1, dot(x)_2 = x_3 - 0.01 x_2 - 0.5 x_2^3 - x_1 + u_2, dot(x)_3 = - 0.3 x_3 + 0.1 tanh (x_3) - x_2) $)
 
 该系统是通过舍弃输出方程和外部项 $epsilon (t)$ 从 Tréangle et al. (2019) 研究的一个系统得到的。
 
@@ -396,8 +386,7 @@ dot(x)_3 = - 0.3 x_3 + 0.1 tanh (x_3) - x_2 \, $)
 
 应用于系统 (2.54)，得到线性闭环系统
 
-#eqn("2.56", $ {dot(x)_1 + a_1 x_1 = 0\
-dot.double(x)_3 + b_1 dot(x)_3 + b_0 x_3 = 0 \, $)
+#eqn("2.56", $ cases(dot(x)_1 + a_1 x_1 = 0, dot.double(x)_3 + b_1 dot(x)_3 + b_0 x_3 = 0) $)
 
 其中 $a_1$ 和 $b_0 \, b_1$ 均为正标量。一旦由 (2.56) 得到 $x_1$ 和 $x_3^((0 tilde.op 1))$，我们便可由 (2.47) 得到 $x_2$，由于 $x_1$ 和 $x_3^((0 tilde.op 1))$ 均收敛到零，$x_2$ 显然也收敛到零。$triangle.filled.small.l$
 
@@ -409,11 +398,11 @@ dot.double(x)_3 + b_1 dot(x)_3 + b_0 x_3 = 0 \, $)
 
 #eqn("2.57", $ mat(delim: "[", x_1^((mu_1)); x_2^((mu_2)); dots.v; x_eta^((mu_eta))) = mat(delim: "[", f_1 (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t); f_2 (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t); dots.v; f_eta (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t)) + B (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) u \, $)
 
-其中 $mu_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组整数，$x_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组适当维数的向量，$r_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组满足下式的互异整数
+其中 $mu_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组整数，$x_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组适当维数的向量，$r_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组满足下式的互异整数
 
 #eqn("2.58", $ r_1 + r_2 + dots.h.c + r_eta = r . $)
 
-进一步，$f_k (dot.op) in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组分段连续的非线性向量函数，$B (dot.op) in bb(R)^(r times r)$ 是一个分段连续的矩阵函数，二者均关于 $x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \,$ 和 $t gt.eq 0$。
+进一步，$f_k (dot.op) in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组分段连续的非线性向量函数，$B (dot.op) in bb(R)^(r times r)$ 是一个分段连续的矩阵函数，二者均关于 $x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) $ 和 $t gt.eq 0$。
 
 若我们引入
 
@@ -421,7 +410,7 @@ dot.double(x)_3 + b_1 dot(x)_3 + b_0 x_3 = 0 \, $)
 
 则当如下假设满足时，上述系统 (2.57) 称为全局多阶全驱系统：
 
-*假设 2.3* $upright("det") #h(0em) B (X \, t) eq.not 0$ 或 $oo$，对 $X in bb(R)^(𝜘_0) \,$ 和 $t gt.eq 0 .$。
+*假设 2.3* $upright("det") #h(0em) B (X \, t) eq.not 0$ 或 $oo$，对 $X in bb(R)^(𝜘_0) $ 和 $t gt.eq 0 .$。
 
 若我们记
 
@@ -501,7 +490,7 @@ dot.double(x)_3 + b_1 dot(x)_3 + b_0 x_3 = 0 \, $)
 
 #eqn("2.68", $ P = Q_c mat(delim: "[", alpha_1, dots.h.c, alpha_(n - 1), 1; dots.v, dots.down, dots.down, ; alpha_(n - 1), thin dots.down, , ; 1, , , ) \, $)
 
-则在坐标变换 $macron(x) = P^(- 1) x \,$ 下，系统(2.66)可转化为Luenberger能控标准型
+则在坐标变换 $macron(x) = P^(- 1) x $ 下，系统(2.66)可转化为Luenberger能控标准型
 
 #eqn("2.69", $ dot(macron(x)) = A_c macron(x) + b_c u \, $)
 
@@ -515,19 +504,15 @@ dot.double(x)_3 + b_1 dot(x)_3 + b_0 x_3 = 0 \, $)
 
 #eqn("2.71", $ z^((n)) + alpha_(n - 1) z^((n - 1)) + dots.h.c + alpha_1 dot(z) + alpha_0 z = u \, $)
 
-其中 $alpha_i \,$，$i = 0 \, 1 \, dots.h \, n - 1 \,$ 由(2.67)给出。
+其中 $alpha_i $，$i = 0 \, 1 \, dots.h \, n - 1 $ 由(2.67)给出。
 
-*证明* 首先，根据命题2.1，系统(2.66)能控，当且仅当坐标变换 $x = P macron(x) \,$ 可逆，其中 $P$ 由(2.68)给出，并且在该变换下系统(2.66)化为Luenberger能控标准型(2.69)–(2.70)。
+*证明* 首先，根据命题2.1，系统(2.66)能控，当且仅当坐标变换 $x = P macron(x) $ 可逆，其中 $P$ 由(2.68)给出，并且在该变换下系统(2.66)化为Luenberger能控标准型(2.69)–(2.70)。
 
 其次，将上述Luenberger能控标准型(2.69)–(2.70)改写为如下形式
 
-#eqn("2.72", $ {dot(macron(x))_1 = macron(x)_2\
-dot(macron(x))_2 = macron(x)_3\
-#h(2em) dots.v\
-dot(macron(x))_(n - 1) = macron(x)_n\
-dot(macron(x))_n = - alpha_0 macron(x)_1 - alpha_1 macron(x)_2 - dots.h.c - alpha_(n - 1) macron(x)_n + u . $)
+#eqn("2.72", $ cases(dot(macron(x))_1 = macron(x)_2, dot(macron(x))_2 = macron(x)_3, #h(2em) dots.v, dot(macron(x))_(n - 1) = macron(x)_n, dot(macron(x))_n = - alpha_0 macron(x)_1 - alpha_1 macron(x)_2 - dots.h.c - alpha_(n - 1) macron(x)_n + u .) $)
 
-若记 $z = macron(x)_1 \,$，则(2.72)的前 $n - 1$ 个方程给出
+若记 $z = macron(x)_1 $，则(2.72)的前 $n - 1$ 个方程给出
 
 #eqn("2.73", $ macron(x)_i = z^((i - 1)) \, thin i = 1 \, 2 \, dots.h \, n . $)
 
@@ -541,7 +526,7 @@ dot(macron(x))_n = - alpha_0 macron(x)_1 - alpha_1 macron(x)_2 - dots.h.c - alph
 
 #eqn("2.74", $ dot(x) = A x + B u \, $)
 
-其中 $x in bb(R)^n$ 和 $u in bb(R)^r$ 分别为状态向量和输入向量，且 $A in bb(R)^(n times n) \,$、$B in bb(R)^(n times r)$ 为系统矩阵。
+其中 $x in bb(R)^n$ 和 $u in bb(R)^r$ 分别为状态向量和输入向量，且 $A in bb(R)^(n times n) $、$B in bb(R)^(n times r)$ 为系统矩阵。
 
 与命题2.1类似，我们有以下结果。
 
@@ -563,8 +548,7 @@ hat(B)_i & = mat(delim: "[", 0, dots.h.c, 0, 0, 0, dots.h.c, 0; dots.v, , dots.v
 
 *算法 2.1* 设 $mu_i \,$$i = 1 \, 2 \, dots.h \, r$ 为系统 (2.74) 的能控性指数。
 
-#li([Step 1.], [#set par(first-line-indent: 0pt); 对能控性矩阵中的列重新排序 #parbreak #eqn("2.77", $ Q_c = mat(delim: "[", B, A B, dots.h.c, A^(n - 1) B) $) #parbreak 得到 #parbreak #eqn("2.78", $ {macron(Q)_c = mat(delim: "[", macron(Q)_(c 1), macron(Q)_(c 2), dots.h.c, macron(Q)_(c r))\
-macron(Q)_(c i) = mat(delim: "[", b_i, A b_i, dots.h.c, A^(mu_i - 1) b_i) \, thin i = 1 \, 2 \, dots.h \, r \, $) #parbreak 其中 $b_i$ 是输入矩阵 $i$ 的第 $B$ 列。])
+#li([Step 1.], [#set par(first-line-indent: 0pt); 对能控性矩阵中的列重新排序 #parbreak #eqn("2.77", $ Q_c = mat(delim: "[", B, A B, dots.h.c, A^(n - 1) B) $) #parbreak 得到 #parbreak #eqn("2.78", $ cases(macron(Q)_c = mat(delim: "[", macron(Q)_(c 1), macron(Q)_(c 2), dots.h.c, macron(Q)_(c r)), macron(Q)_(c i) = mat(delim: "[", b_i, A b_i, dots.h.c, A^(mu_i - 1) b_i) \, thin i = 1 \, 2 \, dots.h \, r) $) #parbreak 其中 $b_i$ 是输入矩阵 $i$ 的第 $B$ 列。])
 #v(0.2em)
 #li([Step 2.], [#set par(first-line-indent: 0pt); 因此，由 (2.78) 给出的 $macron(Q)_c$ 是非奇异的。求 #parbreak #eqn("2.79", $ macron(Q)_c^(- 1) = mat(delim: "[", macron(q)_10^(upright(T)); dots.v; macron(q)_(1 \, mu_1 - 1)^(upright(T)); dots.v; macron(q)_(r 0)^(upright(T)); dots.v; macron(q)_(r \, mu_r - 1)^(upright(T))) \, $) #parbreak 其中 $macron(q)_(i j) in bb(R)^n \,$$i = 1 \, 2 \, dots.h \, r \,$$j = 0 \, 1 \, dots.h \, mu_i - 1 .$])
 #v(0.2em)
@@ -577,7 +561,7 @@ macron(Q)_(c i) = mat(delim: "[", b_i, A b_i, dots.h.c, A^(mu_i - 1) b_i) \, thi
 
 #eqn("2.81", $ z_k^((mu_k))|_(k = 1 tilde.op r) = tilde(L) z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op r) + tilde(B) u \, $)
 
-其中 $mu_k \,$$k = 1 \, 2 \, dots.h \, r \,$ 是一组满足
+其中 $mu_k \,$$k = 1 \, 2 \, dots.h \, r $ 是一组满足
 
 #eq0($ mu_1 + mu_2 + dots.h.c + mu_r = n \, $)
 
@@ -604,25 +588,17 @@ tilde(B) & = mat(delim: "[", 1, b_12, b_13, dots.h.c, b_(1 r); #none, 1, b_23, d
 
 #eq0($ hat(x)_i = mat(delim: "[", hat(x)_(i 1), hat(x)_(i 2), dots.h.c, hat(x)_(i mu_i))^(upright(T)) in bb(R)^(mu_i) $)
 
-且 $mu_i$，$i = 1 \, 2 \, dots.h \, r \,$ 满足
+且 $mu_i$，$i = 1 \, 2 \, dots.h \, r $ 满足
 
 #eq0($ mu_1 + mu_2 + dots.h.c + mu_r = n . $)
 
 因此，我们可以将 (2.75)–(2.76) 改写为以下显式形式：
 
-#eqn("2.85", $ {dot(hat(x))_(k 1) = hat(x)_(k 2)\
-dot(hat(x))_(k 2) = hat(x)_(k 3)\
-#h(2em) dots.v\
-dot(hat(x))_(k \, mu_k - 1) = hat(x)_(k mu_k)\
-dot(hat(x))_(k mu_k) = - sum_(i = 1)^(mu_k) alpha_(k k)^(i - 1) hat(x)_(k i) - sum_(i = 1 \, i eq.not k)^r sum_(j = 1)^(mu_i) alpha_(k i)^(j - 1) hat(x)_(i j)\
-#h(2em) quad quad + u_k + sum_(l = k + 1)^r b_(k l) u_l \, thin k = 1 \, 2 \, dots.h \, r . $)
+#eqn("2.85", $ cases(dot(hat(x))_(k 1) = hat(x)_(k 2), dot(hat(x))_(k 2) = hat(x)_(k 3), #h(2em) dots.v, dot(hat(x))_(k \, mu_k - 1) = hat(x)_(k mu_k), dot(hat(x))_(k mu_k) = - sum_(i = 1)^(mu_k) alpha_(k k)^(i - 1) hat(x)_(k i) - sum_(i = 1 \, i eq.not k)^r sum_(j = 1)^(mu_i) alpha_(k i)^(j - 1) hat(x)_(i j), #h(2em) quad quad + u_k + sum_(l = k + 1)^r b_(k l) u_l \, thin k = 1 \, 2 \, dots.h \, r .) $)
 
 于是，由 (2.85) 的前 $mu_k - 1$ 个方程可得以下关系成立：
 
-#eqn("2.86", $ {hat(x)_(k 2) = dot(hat(x))_(k 1)\
-hat(x)_(k 3) = dot.double(hat(x))_(k 1)\
-#h(2em) dots.v\
-hat(x)_(k mu_k) = hat(x)_(k 1)^((mu_k - 1)) \, thin k = 1 \, 2 \, dots.h \, r \, $)
+#eqn("2.86", $ cases(hat(x)_(k 2) = dot(hat(x))_(k 1), hat(x)_(k 3) = dot.double(hat(x))_(k 1), #h(2em) dots.v, hat(x)_(k mu_k) = hat(x)_(k 1)^((mu_k - 1)) \, thin k = 1 \, 2 \, dots.h \, r) $)
 
 将上述结果代入 (2.85) 的最后一个方程，得到
 
@@ -639,7 +615,7 @@ hat(x)_(k mu_k) = hat(x)_(k 1)^((mu_k - 1)) \, thin k = 1 \, 2 \, dots.h \, r \,
 
 将这些代入式 (2.87) 即产生多阶全驱系统 (2.81)。注意上述过程是可逆的。证明至此完成。$quad square.stroked.tiny$
 
-假设在 $eta$$eta lt.eq r$ 中有 $mu_k \,$（$k = 1 \, 2 \, dots.h \, r \,$）个互不相同的整数，不失一般性，假设它们为 $mu_k \,$$k = 1 \, 2 \, dots.h \, eta .$ 通过将 (2.81) 中具有相同最高微分阶数的方程合并在一起，我们可以将线性 FAS (2.81) 写成以下多阶全局 FAS：
+假设在 $eta$$eta lt.eq r$ 中有 $mu_k \,$（$k = 1 \, 2 \, dots.h \, r $）个互不相同的整数，不失一般性，假设它们为 $mu_k \,$$k = 1 \, 2 \, dots.h \, eta .$ 通过将 (2.81) 中具有相同最高微分阶数的方程合并在一起，我们可以将线性 FAS (2.81) 写成以下多阶全局 FAS：
 
 #eqn("2.89", $ z_k^((mu_k))|_(k = 1 tilde.op eta) = hat(L) z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta) + hat(B) u \, $)
 
@@ -647,7 +623,7 @@ hat(x)_(k mu_k) = hat(x)_(k 1)^((mu_k - 1)) \, thin k = 1 \, 2 \, dots.h \, r \,
 
 #eqn("2.90", $ mat(delim: "[", z_1^(\( mu_1 \)); z_2^(\( mu_2 \)); dots.v; z_eta^(\( mu_eta \))) = mat(delim: "[", hat(L)_1 z_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta); hat(L)_2 z_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta); dots.v; hat(L)_eta z_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta)) + hat(B) u \, $)
 
-其中 $1 lt.eq eta lt.eq r$ 是整数，$mu_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组互不相同的整数，$z_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组状态向量，且 $r_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组满足以下条件的互不相同的整数：
+其中 $1 lt.eq eta lt.eq r$ 是整数，$mu_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组互不相同的整数，$z_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组状态向量，且 $r_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组满足以下条件的互不相同的整数：
 
 #eqn("2.91", $ r_1 + r_2 + dots.h.c + r_eta = r . $)
 
@@ -657,7 +633,7 @@ hat(x)_(k mu_k) = hat(x)_(k 1)^((mu_k - 1)) \, thin k = 1 \, 2 \, dots.h \, r \,
 
 上述结果表明，LTI FAS (2.81) 或 (2.89) 可视为多输入 LTI 系统 (2.74) 的能控标准型。
 
-上述结果首先在 Duan (2020b) 中基于系统 (2.65) 的能控性形式得到证明。Duan and Zhou (2022) 给出了该证明的频域版本。Duan and Zhou (2022) 揭示，整数 $mu_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 实际上是系统 (2.65) 的能控性指数。上述结果的离散时间版本可见于 Duan (2022f)。
+上述结果首先在 Duan (2020b) 中基于系统 (2.65) 的能控性形式得到证明。Duan and Zhou (2022) 给出了该证明的频域版本。Duan and Zhou (2022) 揭示，整数 $mu_k \,$$k = 1 \, 2 \, dots.h \, eta $ 实际上是系统 (2.65) 的能控性指数。上述结果的离散时间版本可见于 Duan (2022f)。
 
 上述结果是线性系统理论的一项基础性贡献。其重要性体现在以下两个方面：
 
@@ -672,20 +648,17 @@ hat(x)_(k mu_k) = hat(x)_(k 1)^((mu_k - 1)) \, thin k = 1 \, 2 \, dots.h \, r \,
 
 事实上，基于全驱系统模型 (2.89)，我们可以立即提出完全解耦控制器
 
-#eq0($ {u = hat(B)^(- 1) (mat(delim: "[", u_1^(*); u_2^(*); dots.v; u_eta^(*)) - hat(L) z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta))\
-u_k^(*) = - A_(k \, 0 tilde.op mu_k - 1) z_k^((0 tilde.op mu_k - 1)) \, thin k = 1 \, 2 \, dots.h \, eta \, $)
+#eq0( $ cases(u = hat(B)^(- 1) (mat(delim: "[", u_1^(*); u_2^(*); dots.v; u_eta^(*)) - hat(L) z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta)), u_k^(*) = - A_(k \, 0 tilde.op mu_k - 1) z_k^((0 tilde.op mu_k - 1)) \, thin k = 1 \, 2 \, dots.h \, eta) $)
 
 由此得到以下一组线性时不变闭环系统：
 
 #eqn("2.92", $ z_k^((mu_k)) + A_(k \, 0 tilde.op mu_k - 1) z_k^((0 tilde.op mu_k - 1)) = 0 \, thin k = 1 \, 2 \, dots.h \, eta \, $)
 
-其中 $A_(k \, 0 tilde.op mu_k - 1) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一系列适当维数的矩阵，它们使 (2.92) 中的系统稳定。
+其中 $A_(k \, 0 tilde.op mu_k - 1) \,$$k = 1 \, 2 \, dots.h \, eta $ 是一系列适当维数的矩阵，它们使 (2.92) 中的系统稳定。
 
-一旦通过求解 (2.92) 中的线性时不变系统组得到子向量 $z_k^((0 tilde.op mu_k - 1)) \,$$k = 1 \, 2 \, dots.h \, eta \,$，或者等价地得到整体状态向量 $z_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta)$，则系统 $x$ 的原始状态向量可通过状态变换 $hat(x) = P x$ 和 (2.88) 给出为
+一旦通过求解 (2.92) 中的线性时不变系统组得到子向量 $z_k^((0 tilde.op mu_k - 1)) \,$$k = 1 \, 2 \, dots.h \, eta $，或者等价地得到整体状态向量 $z_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta)$，则系统 $x$ 的原始状态向量可通过状态变换 $hat(x) = P x$ 和 (2.88) 给出为
 
-#eqn("2.93", $ {x = P^(- 1) mat(delim: "[", hat(x)_1; hat(x)_2; dots.v; hat(x)_r) \, thin hat(x)_i in bb(R)^(mu_i)\
-hat(x)_i = mat(delim: "[", hat(x)_(i 1), hat(x)_(i 2), dots.h.c, hat(x)_(i mu_i))^(upright(T))\
-hat(x)_(i \, 1 tilde.op mu_i) = z_i^((0 tilde.op mu_i - 1)) \, thin i = 1 \, 2 \, dots.h \, r . $)
+#eqn("2.93", $ cases(x = P^(- 1) mat(delim: "[", hat(x)_1; hat(x)_2; dots.v; hat(x)_r) \, thin hat(x)_i in bb(R)^(mu_i), hat(x)_i = mat(delim: "[", hat(x)_(i 1), hat(x)_(i 2), dots.h.c, hat(x)_(i mu_i))^(upright(T)), hat(x)_(i \, 1 tilde.op mu_i) = z_i^((0 tilde.op mu_i - 1)) \, thin i = 1 \, 2 \, dots.h \, r .) $)
 
 === 2.4.3 例
 
@@ -702,7 +675,7 @@ macron(Q)_c^(- 1) & = mat(delim: "[", 0, - 2, 1, - 1; - 2, 1, 0, 0; 1, 0, 0, 0; 
 
 #eqn("2.95", $ P = mat(delim: "[", macron(q)_12^(upright(T)); macron(q)_12^(upright(T)) A; macron(q)_12^(upright(T)) A^2; macron(q)_20^(upright(T))) = mat(delim: "[", 1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; - 1 / 2, 0, 0, 1 / 2) . $)
 
-因此，通过状态变换 $hat(x) = P x \,$，系统 (2.94) 可以等价地转换为以下能控标准型：
+因此，通过状态变换 $hat(x) = P x $，系统 (2.94) 可以等价地转换为以下能控标准型：
 
 #eq0($ dot(hat(x)) = mat(delim: "[", 0, 1, 0, 0; 0, 0, 1, 0; 0, 1, 2, 6; 1, 0, 0, 0) hat(x) + mat(delim: "[", 0, 0; 0, 0; 1, 2; 0, 1) u . $)
 
@@ -754,7 +727,7 @@ dot(z)_2 + b_0 z_2 & = 0 \, $)
 
 #eqn("2.98", $ P \( s \) Z \( s \) = Q_0 U \( s \) \, thin det Q_0 eq.not 0 . $)
 
-若对 PMD (2.97) 施加状态反馈，则闭环系统为 $(P \( s \) - Q \( s \) K \( s \)) Z \( s \) = 0 \,$，其特征方程由下式给出：
+若对 PMD (2.97) 施加状态反馈，则闭环系统为 $(P \( s \) - Q \( s \) K \( s \)) Z \( s \) = 0 $，其特征方程由下式给出：
 
 #eq0($ gamma_(upright(c)) \( s \) eq.delta det (P \( s \) - Q \( s \) K \( s \)) = 0 . $)
 
@@ -808,7 +781,7 @@ dot(z)_2 + b_0 z_2 & = 0 \, $)
 
 #eq0($ x = mat(delim: "[", x_mu^(upright(T)), x_(mu - 1)^(upright(T)), dots.h.c, x_1^(upright(T)))^(upright(T)) in bb(R)^n $)
 
-是状态向量，其中 $x_i in bb(R)^(n_i) \,$$i = 1 \, 2 \, dots.h \, mu \,$ 是一组向量。进一步，
+是状态向量，其中 $x_i in bb(R)^(n_i) \,$$i = 1 \, 2 \, dots.h \, mu $ 是一组向量。进一步，
 
 #eqn("2.105", $ H_A & = mat(delim: "[", H_(mu \, mu), H_(mu \, mu - 1), dots.h.c, H_(mu \, 2), H_(mu \, 1); H_(mu - 1), H_(mu - 1 \, mu - 1), dots.h.c, H_(mu - 1 \, 2), H_(mu - 1 \, 1); 0, H_(mu - 2), dots.h.c, H_(mu - 2 \, 2), H_(mu - 2 \, 1); dots.v, dots.down, dots.down, dots.v, dots.v; 0, dots.h.c, 0, H_1, H_(1 \, 1)) in bb(R)^(n times n) \,\
 H_B & = mat(delim: "[", H_mu^(upright(T)), 0, 0, dots.h.c, 0)^(upright(T)) in bb(R)^(n times r) \, $)
@@ -816,7 +789,7 @@ H_B & = mat(delim: "[", H_mu^(upright(T)), 0, 0, dots.h.c, 0)^(upright(T)) in bb
 #eqn("2.106", $ H_A & = mat(delim: "[", H_(mu \, mu), H_(mu \, mu - 1), dots.h.c, H_(mu \, 2), H_(mu \, 1); H_(mu - 1), H_(mu - 1 \, mu - 1), dots.h.c, H_(mu - 1 \, 2), H_(mu - 1 \, 1); 0, H_(mu - 2), dots.h.c, H_(mu - 2 \, 2), H_(mu - 2 \, 1); dots.v, dots.down, dots.down, dots.v, dots.v; 0, dots.h.c, 0, H_1, H_(1 \, 1)) in bb(R)^(n times n) \,\
 H_B & = mat(delim: "[", H_mu^(upright(T)), 0, 0, dots.h.c, 0)^(upright(T)) in bb(R)^(n times r) \, $)
 
-其中 $H_(i \, j) in bb(R)^(n_i times n_j) \,$$i \, j = 1 \, 2 \, dots.h \, mu \,$ 是一组矩阵，且 $n_i \,$$i = 1 \, 2 \, dots.h \, mu \,$ 是一组满足下式的整数
+其中 $H_(i \, j) in bb(R)^(n_i times n_j) \,$$i \, j = 1 \, 2 \, dots.h \, mu $ 是一组矩阵，且 $n_i \,$$i = 1 \, 2 \, dots.h \, mu $ 是一组满足下式的整数
 
 #eqn("2.107", $ &  & n_1 lt.eq n_2 lt.eq dots.h.c lt.eq n_mu = upright("rank") (H_B) = r \,\
  &  & n_1 + n_2 + dots.h.c + n_mu = n \, $)
@@ -824,7 +797,7 @@ H_B & = mat(delim: "[", H_mu^(upright(T)), 0, 0, dots.h.c, 0)^(upright(T)) in bb
 #eqn("2.108", $ &  & n_1 lt.eq n_2 lt.eq dots.h.c lt.eq n_mu = upright("rank") (H_B) = r \,\
  &  & n_1 + n_2 + dots.h.c + n_mu = n \, $)
 
-且 $H_i in bb(R)^(n_i times n_(i + 1)) \,$$i = 1 \, 2 \, dots.h \, mu - 1 \,$ 和 $H_mu in bb(R)^(n_mu times r)$ 是行满秩上三角矩阵。
+且 $H_i in bb(R)^(n_i times n_(i + 1)) \,$$i = 1 \, 2 \, dots.h \, mu - 1 $ 和 $H_mu in bb(R)^(n_mu times r)$ 是行满秩上三角矩阵。
 
 众所周知，任何能控的 LTI 系统 (2.65) 都可以通过某个正交相似变换转化为 Hessenberg 形式的系统。人们也公认这一变换过程在数值上是可靠的（Duan, 2001; Laub & Linnemann, 1986）。因此，为了推导出能控 LTI 系统 (2.65) 的数值稳定 FAS 实现，我们可以执行以下两个步骤：
 
@@ -851,10 +824,9 @@ H_B & = mat(delim: "[", H_mu^(upright(T)), 0, 0, dots.h.c, 0)^(upright(T)) in bb
 
 #eqn("2.110", $ dot(macron(x)) = macron(A) (t) macron(x) + macron(B) (t) u \, $)
 
-称其在所关注的时域 $t in \[ t_0 \, oo \)$ 内与系统 (2.109) 等价，如果存在变换 $macron(x) = P (t) x$，其中 $P (t) in bb(R)^(n times n)$ 非奇异且连续可微 $\,$，使得
+称其在所关注的时域 $t in \[ t_0 \, oo \)$ 内与系统 (2.109) 等价，如果存在变换 $macron(x) = P (t) x$，其中 $P (t) in bb(R)^(n times n)$ 非奇异且连续可微 $$，使得
 
-#eq0($ {macron(A) (t) = (P (t) A (t) + dot(P) (t)) P^(- 1) (t)\
-macron(B) (t) = P (t) B (t) \, $)
+#eq0( $ cases(macron(A) (t) = (P (t) A (t) + dot(P) (t)) P^(- 1) (t), macron(B) (t) = P (t) B (t)) $)
 
 且 $P (t) \,$$P^(- 1) (t)$ 与 $dot(P) (t)$ 在所关注的时域 $t in \[ t_0 \, oo \)$ 内为连续有界矩阵。
 
@@ -862,7 +834,7 @@ macron(B) (t) = P (t) B (t) \, $)
 
 对于 LTV 系统，能控性问题比 LTI 系统复杂得多。让我们首先引入以下用于检验系统 (2.109) 能控性的 Silverman 判据 [见 Silverman and Meadows (1967) 中的定理 3]。
 
-*引理 2.1* 设 $A (t) in bb(R)^(n times n)$ 和 $B (t) in bb(R)^(n times r)$ 在感兴趣的时间区间 $n$ 上至少 $J .$ 次连续可微。对于 $t_0 in J \,$，如果存在 $t_0 < t_1 in J$ 使得 $upright("rank") Q (t_1) = n$，其中能控性矩阵 $Q (t)$ 由下式定义
+*引理 2.1* 设 $A (t) in bb(R)^(n times n)$ 和 $B (t) in bb(R)^(n times r)$ 在感兴趣的时间区间 $n$ 上至少 $J .$ 次连续可微。对于 $t_0 in J $，如果存在 $t_0 < t_1 in J$ 使得 $upright("rank") Q (t_1) = n$，其中能控性矩阵 $Q (t)$ 由下式定义
 
 #eqn("2.111", $ Q (t) = mat(delim: "[", Q_1 (t), Q_2 (t), dots.h.c, Q_n (t)) \, $)
 
@@ -871,7 +843,7 @@ macron(B) (t) = P (t) B (t) \, $)
 #eq0($ Q_1 (t) & = B (t) \,\
 Q_(i + 1) (t) & = A (t) Q_i (t) - dot(Q)_i (t) \, thin i = 1 \, 2 \, dots.h \, n - 1 \, $)
 
-则系统 (2.109) 在区间 $J$ 上能控。此外，如果 $upright("rank") Q (t_1) = n$ 对任意 $t_1 in J \,$ 成立，则称系统 (2.109) 在区间 $J .$ 上一致能控。
+则系统 (2.109) 在区间 $J$ 上能控。此外，如果 $upright("rank") Q (t_1) = n$ 对任意 $t_1 in J $ 成立，则称系统 (2.109) 在区间 $J .$ 上一致能控。
 
 在下文中，我们仅考虑一致能控情形。与 LTI 情形类似，由 (2.111) 给出的能控性矩阵 $Q (t)$ 可以重新排序为
 
@@ -886,13 +858,13 @@ macron(Q)_i (t) & = mat(delim: "[", macron(q)_1^i, macron(q)_2^i, dots.h.c, macr
 #eq0($ macron(q)_1^i & = b_i \,\
 macron(q)_(j + 1)^i & = A (t) macron(q)_j^i - dot(macron(q))_j^i \, thin j = 1 \, 2 \, dots.h \, mu_i - 1 \, $)
 
-其中 $b_i$ 是输入矩阵 $i$ 的第 $B (t)$ 列，$mu_i$ 是对应于 $b_i$ 的能控性指数。注意，与 LTI 系统不同，能控性指数 $mu_i \,$$i = 1 \, 2 \, dots.h \, r \,$ 依赖于时间 $t$，即它们可能并非对所有 $t gt.eq t_0$ 固定。然而，在 $mu_(i max)$ 上必定存在一个最大有限数 $t in \[ t_0 \, oo \)$，即，
+其中 $b_i$ 是输入矩阵 $i$ 的第 $B (t)$ 列，$mu_i$ 是对应于 $b_i$ 的能控性指数。注意，与 LTI 系统不同，能控性指数 $mu_i \,$$i = 1 \, 2 \, dots.h \, r $ 依赖于时间 $t$，即它们可能并非对所有 $t gt.eq t_0$ 固定。然而，在 $mu_(i max)$ 上必定存在一个最大有限数 $t in \[ t_0 \, oo \)$，即，
 
 #eqn("2.114", $ mu_(i max) = max_(t gt.eq t_0) mu_i (t) . $)
 
 关于 LTV 系统 (2.109) 的能控性指数，我们有如下定义。
 
-*定义 2.3* (Nguyen, 1986) 如果系统 (2.109) 的能控性指数 $mu_i \,$$i = 1 \, 2 \, dots.h \, r \,$ 在时间区间 $\[ t_0 \, oo \)$ 上固定并满足
+*定义 2.3* (Nguyen, 1986) 如果系统 (2.109) 的能控性指数 $mu_i \,$$i = 1 \, 2 \, dots.h \, r $ 在时间区间 $\[ t_0 \, oo \)$ 上固定并满足
 
 #eq0($ sum_(i = 1)^r mu_i = n \, $)
 
@@ -902,9 +874,9 @@ macron(q)_(j + 1)^i & = A (t) macron(q)_j^i - dot(macron(q))_j^i \, thin j = 1 \
 
 *假设 2.5* LTV 系统 (2.109) 在 $t in \[ t_0 \, oo \)$ 上是字典序固定能控的。
 
-*假设 2.6* 对 $forall t gt.eq t_0 \,$，$A (t)$ 和 $B (t)$ 的所有元素至少 $n$ 次连续可微。
+*假设 2.6* 对 $forall t gt.eq t_0 $，$A (t)$ 和 $B (t)$ 的所有元素至少 $n$ 次连续可微。
 
-*问题 2.2* 寻找由 $z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta) = P (t) x \,$ 描述的状态变换，其中 $P (t)$ 对 $forall t gt.eq t_0 \,$ 非奇异，使得在假设 2.5 和 2.6 下的系统 (2.109) 转换为如下形式的全驱系统：
+*问题 2.2* 寻找由 $z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta) = P (t) x $ 描述的状态变换，其中 $P (t)$ 对 $forall t gt.eq t_0 $ 非奇异，使得在假设 2.5 和 2.6 下的系统 (2.109) 转换为如下形式的全驱系统：
 
 #eqn("2.115", $ z_k^((mu_k))|_(k = 1 tilde.op eta) = L (t) z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta) + B_z (t) u \, $)
 
@@ -920,7 +892,7 @@ macron(q)_(j + 1)^i & = A (t) macron(q)_j^i - dot(macron(q))_j^i \, thin j = 1 \
 
 #eqn("2.116", $ macron(Q)^(- 1) (t) = mat(delim: "[", macron(q)_10, dots.h.c, macron(q)_(1 \, mu_1 - 1), dots.h.c, macron(q)_(r 0), dots.h.c, macron(q)_(r \, mu_r - 1))^(upright(T)) \, $)
 
-其中 $macron(q)_(i j) in bb(R)^n \,$$i = 1 \, 2 \, dots.h \, r \,$$j = 0 \, 1 \, dots.h \, mu_i - 1 .$ 记 $sigma_k = sum_(i = 1)^k mu_k \,$，我们取 (2.116) 的第 $sigma_k$ 行并如下构造状态变换矩阵：
+其中 $macron(q)_(i j) in bb(R)^n \,$$i = 1 \, 2 \, dots.h \, r \,$$j = 0 \, 1 \, dots.h \, mu_i - 1 .$ 记 $sigma_k = sum_(i = 1)^k mu_k $，我们取 (2.116) 的第 $sigma_k$ 行并如下构造状态变换矩阵：
 
 #eqn("2.117", $ P (t) = mat(delim: "[", P_1; P_2; dots.v; P_r) \, thin P_i = mat(delim: "[", p_1^i, p_2^i, dots.h.c, p_(mu_i)^i)^(upright(T)) \, thin i = 1 \, 2 \, dots.h \, r \, $)
 
@@ -958,7 +930,7 @@ tilde(Q)_i (t) & = mat(delim: "[", tilde(q)_1^i, tilde(q)_2^i, dots.h.c, tilde(q
 #eq0($ tilde(q)_1^i & = b_i \, thin i = 1 \, 2 \, dots.h \, r \,\
 tilde(q)_(j + 1)^i & = A (t) tilde(q)_j^i - dot(tilde(q))_j^i \, thin j = 1 \, 2 \, dots.h \, mu_(i max) - 1 \, $)
 
-其中，$mu_(i max) \,$$i = 1 \, 2 \, dots.h \, r \,$ 由 (2.114) 给出。注意 $tilde(Q) (t)$ 显然不是方阵，这使得变换问题更加困难。然而，遵循 Valášek and Olgaç (1999)、Mutoh and Kimura (2011) 中的思想，我们可以构造一个辅助系统，使得增广系统是字典序固定能控的。
+其中，$mu_(i max) \,$$i = 1 \, 2 \, dots.h \, r $ 由 (2.114) 给出。注意 $tilde(Q) (t)$ 显然不是方阵，这使得变换问题更加困难。然而，遵循 Valášek and Olgaç (1999)、Mutoh and Kimura (2011) 中的思想，我们可以构造一个辅助系统，使得增广系统是字典序固定能控的。
 
 记
 
@@ -966,7 +938,7 @@ tilde(q)_(j + 1)^i & = A (t) tilde(q)_j^i - dot(tilde(q))_j^i \, thin j = 1 \, 2
 
 因此，我们用以下假设替换假设 2.5。
 
-*假设 2.7* LTV 系统 (2.109) 在 $t in \[ t_0 \, oo \)$ 上一致能控但不是字典序固定能控，且所有能控性指数的最大值 $mu_(i max) \,$$i = 1 \, 2 \, dots.h \, r \,$ 已知。
+*假设 2.7* LTV 系统 (2.109) 在 $t in \[ t_0 \, oo \)$ 上一致能控但不是字典序固定能控，且所有能控性指数的最大值 $mu_(i max) \,$$i = 1 \, 2 \, dots.h \, r $ 已知。
 
 考虑如下增广系统以代替 (2.109)
 
@@ -984,13 +956,13 @@ tilde(q)_(j + 1)^i & = A (t) tilde(q)_j^i - dot(tilde(q))_j^i \, thin j = 1 \, 2
 
 使得增广系统 (2.122) 在 $t in \[ t_0 \, oo \)$ 上按字典序固定能控。
 
-$A_(e 1) (t) \,$、$A_(e 2) (t) \,$ 和 $B_e (t)$ 的具体表达式可见 Valášek and Olgaç (1999)。应用引理 2.2 和定理 2.3，不难直接得到如下推论。
+$A_(e 1) (t) $、$A_(e 2) (t) $ 和 $B_e (t)$ 的具体表达式可见 Valášek and Olgaç (1999)。应用引理 2.2 和定理 2.3，不难直接得到如下推论。
 
 *推论 2.2* 对于满足假设 2.6 和 2.7 的 LTV 系统 (2.109)，仍存在如下形式的增广系统 (2.122) 的 FAS 模型
 
 #eqn("2.123", $ z_k^((mu_k))|_(k = 1 tilde.op eta) = L (t) z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta) + B_z (t) u \, $)
 
-其中 $L (t) in bb(R)^(r times (n + n_e))$ 和 $B_z (t) in bb(R)^(r times r)$ 是两个线性矩阵函数，且 $B_z (t)$ 对所有 $t gt.eq t_0 \,$ 非奇异，$mu_k \,$，$k = 1 \, 2 \, dots.h \, eta \,$ 是一组互异整数，且 $z_k in bb(R)^(r_k)$，其中 $r_k$ 满足
+其中 $L (t) in bb(R)^(r times (n + n_e))$ 和 $B_z (t) in bb(R)^(r times r)$ 是两个线性矩阵函数，且 $B_z (t)$ 对所有 $t gt.eq t_0 $ 非奇异，$mu_k $，$k = 1 \, 2 \, dots.h \, eta $ 是一组互异整数，且 $z_k in bb(R)^(r_k)$，其中 $r_k$ 满足
 
 #eq0($ r_1 + r_2 + dots.h.c + r_eta = r . $)
 
@@ -1004,11 +976,11 @@ $A_(e 1) (t) \,$、$A_(e 2) (t) \,$ 和 $B_e (t)$ 的具体表达式可见 Valá
 
 #eqn("2.125", $ z_k^((mu_k)) + [A_k]_(0 tilde.op mu_k - 1) z_k^((0 tilde.op mu_k - 1)) = 0 \, thin k = 1 \, 2 \, dots.h \, eta \, $)
 
-其中 $[A_k]_(0 tilde.op mu_k - 1) in bb(R)^(r_k times mu_k r_k) \,$，$k = 1 \, 2 \, dots.h \, eta \,$ 是一系列任意给定的矩阵。特别地，通过适当选择这些矩阵，可任意配置闭环特征值。FAS 的这种性质完全揭示了动态控制系统能控性的含义，即可以找到一个控制器，使得闭环系统为具有任意期望特征值的 LTI 系统。
+其中 $[A_k]_(0 tilde.op mu_k - 1) in bb(R)^(r_k times mu_k r_k) $，$k = 1 \, 2 \, dots.h \, eta $ 是一系列任意给定的矩阵。特别地，通过适当选择这些矩阵，可任意配置闭环特征值。FAS 的这种性质完全揭示了动态控制系统能控性的含义，即可以找到一个控制器，使得闭环系统为具有任意期望特征值的 LTI 系统。
 
 本节的主要结果如下。
 
-*定理 2.4* 设假设 2.5 和 2.6 满足，$[A_k]_(0 tilde.op mu_k - 1) \,$，$k = 1 \, 2 \, dots.h \, eta$ 是一系列给定矩阵，且状态变换
+*定理 2.4* 设假设 2.5 和 2.6 满足，$[A_k]_(0 tilde.op mu_k - 1) $，$k = 1 \, 2 \, dots.h \, eta$ 是一系列给定矩阵，且状态变换
 
 #eqn("2.126", $ z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta) = P (t) x $)
 
@@ -1075,17 +1047,20 @@ beta_2 & = frac(upright(e)^t, upright(e)^t + 1) (6 sin t - 5 upright(e)^t + 5 up
 l_11^1 & = 1 / epsilon (7 sin t + 6 upright(e)^t sin t + (1 + upright(e)^t) sin^2 t + 5) \,\
 l_10^1 & = - upright(e)^(- t) / epsilon^2 hat(l)_10^1 \,\
 hat(l)_10^1 & = (5 + 12 upright(e)^t) cos 2 t + 41 upright(e)^(2 t) - 2.5 upright(e)^(3 t) + 13 upright(e)^t\
- &  & + (0.25 + 0.5 upright(e)^t + 0.25 upright(e)^(2 t)) sin 3 t + 0.5 upright(e)^t cos 3 t\
- &  & - (25.75 + 71.5 upright(e)^t + 65.75 upright(e)^(2 t) + 30 upright(e)^(3 t)) sin t\
- &  & - (60.5 upright(e)^t + 121 upright(e)^(2 t) + 60.5 upright(e)^(3 t)) cos t\
- &  & - (10 upright(e)^t + 20 upright(e)^(2 t) + 10 upright(e)^(3 t)) sin 2 t + (9 upright(e)^(2 t) + 2.5 upright(e)^(3 t)) cos 2 t\
- &  & + (upright(e)^(2 t) + 0.5 upright(e)^(3 t)) cos 3 t - 5 \,\
+ & quad + (0.25 + 0.5 upright(e)^t + 0.25 upright(e)^(2 t)) sin 3 t + 0.5 upright(e)^t cos 3 t\
+ & quad - (25.75 + 71.5 upright(e)^t + 65.75 upright(e)^(2 t) + 30 upright(e)^(3 t)) sin t\
+ & quad - (60.5 upright(e)^t + 121 upright(e)^(2 t) + 60.5 upright(e)^(3 t)) cos t\
+ & quad - (10 upright(e)^t + 20 upright(e)^(2 t) + 10 upright(e)^(3 t)) sin 2 t \
+ & quad + (9 upright(e)^(2 t) + 2.5 upright(e)^(3 t)) cos 2 t \
+ & quad + (upright(e)^(2 t) + 0.5 upright(e)^(3 t)) cos 3 t - 5 \,\
 l_20^1 & = frac(1, 40 epsilon^2) hat(l)_20^1 \,\
 hat(l)_20^1 & = 797 upright(e)^(2 t) + 1257 upright(e)^t + (1636 + 2982 upright(e)^t + 516 upright(e)^(2 t)) sin t\
- &  & + (2610 upright(e)^t + 1380 upright(e)^(2 t)) cos t\
- &  & + (6 upright(e)^t + 28 upright(e)^(2 t) - 12) sin 3 t + (124 upright(e)^(2 t) - 260 - 336 upright(e)^t) cos 2 t\
- &  & + (20 upright(e)^(2 t) - 10 upright(e)^t) cos 3 t + upright(e)^(2 t) sin 4 t - (upright(e)^t + upright(e)^(2 t)) cos 4 t\
- &  & + (300 upright(e)^t - 22 upright(e)^(2 t)) sin 2 t + 1260 \,\
+ & quad + (2610 upright(e)^t + 1380 upright(e)^(2 t)) cos t\
+ & quad + (6 upright(e)^t + 28 upright(e)^(2 t) - 12) sin 3 t \
+ & quad + (124 upright(e)^(2 t) - 260 - 336 upright(e)^t) cos 2 t\
+ & quad + (20 upright(e)^(2 t) - 10 upright(e)^t) cos 3 t \
+ & quad + upright(e)^(2 t) sin 4 t - (upright(e)^t + upright(e)^(2 t)) cos 4 t\
+ & quad + (300 upright(e)^t - 22 upright(e)^(2 t)) sin 2 t + 1260 \,\
 l_20^2 & = frac(5 - cos t, sin t + 5) \,\
 X_12 & = upright(e)^t (31 cos t + 25 sin t + 10 sin t cos t - 5 cos^2 t - cos^3 t - 20) . $)
 
@@ -1121,7 +1096,7 @@ X_12 & = upright(e)^t (31 cos t + 25 sin t + 10 sin t cos t - 5 cos^2 t - cos^3 
 
 #eqn("2.133", $ u = alpha (x) + beta (x) v \, $)
 
-其中 $alpha (x) in bb(R)^r \,$ 和 $beta (x) in bb(R)^(r times r)$ 对所有 $x in bb(R)^n \,$ 均非奇异，利用该控制变换可将系统 (2.132) 转化为如下形式
+其中 $alpha (x) in bb(R)^r $ 和 $beta (x) in bb(R)^(r times r)$ 对所有 $x in bb(R)^n $ 均非奇异，利用该控制变换可将系统 (2.132) 转化为如下形式
 
 #eqn("2.134", $ dot(hat(x)) = A hat(x) + B v \, $)
 
@@ -1137,7 +1112,7 @@ X_12 & = upright(e)^t (31 cos t + 25 sin t + 10 sin t cos t - 5 cos^2 t - cos^3 
 
 #eqn("2.136", $ B_z (z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta)) = hat(B) beta^(- 1) [T (P^(- 1) z_k^((0 tilde.op mu_k - 1))|_(k = 1 tilde.op eta))] \, $)
 
-$mu_k \,$$k = 1 \, 2 \, dots.h \, eta$$(1 lt.eq eta lt.eq r) \,$ 是一组互不相同的整数，$z_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组状态向量，其中 $r_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组满足 (2.91) 的互不相同的整数，$f_z (dot.op) in bb(R)^r$ 是一个函数，$hat(B) in bb(R)^(r times r)$ 是一个非奇异矩阵。
+$mu_k \,$$k = 1 \, 2 \, dots.h \, eta$$(1 lt.eq eta lt.eq r) $ 是一组互不相同的整数，$z_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组状态向量，其中 $r_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组满足 (2.91) 的互不相同的整数，$f_z (dot.op) in bb(R)^r$ 是一个函数，$hat(B) in bb(R)^(r times r)$ 是一个非奇异矩阵。
 
 *证明* 假设在 $hat(x) = T^(- 1) (x)$ 和 (2.133) 下，系统 (2.132) 可以转化为 $(A \, B)$ 能控的 LTI 系统 (2.134)。那么，由定理 2.2，我们进一步知道存在如下形式的状态同胚变换：
 
@@ -1171,7 +1146,7 @@ $mu_k \,$$k = 1 \, 2 \, dots.h \, eta$$(1 lt.eq eta lt.eq r) \,$ 是一组互不
 
 且 $B_z (dot.op)$ 由 (2.136) 给出。
 
-最后，注意到 $T (dot.op)$ 和 $beta (dot.op) \,$ 的一一对应性质以及 $P \,$ 的非奇异性，我们可以立即得出结论：$B_z (x)$ 对所有 $x in bb(R)^n .$ 都是可逆的。因此 (2.135) 是一个全局 FAS。证明完成 $quad square.stroked.tiny$
+最后，注意到 $T (dot.op)$ 和 $beta (dot.op) $ 的一一对应性质以及 $P $ 的非奇异性，我们可以立即得出结论：$B_z (x)$ 对所有 $x in bb(R)^n .$ 都是可逆的。因此 (2.135) 是一个全局 FAS。证明完成 $quad square.stroked.tiny$
 
 === 2.6.2 非仿射系统
 

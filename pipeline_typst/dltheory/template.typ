@@ -68,6 +68,7 @@
   set heading(numbering: heading-numbering, supplement: none)
   show heading.where(level: 4): set heading(outlined: false)
   show heading: set text(font: ("Noto Sans SC", "Noto Serif SC"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0em, justify: false, leading: 0.6em)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)

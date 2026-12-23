@@ -15,7 +15,7 @@
 #fig([图 18-1], [用 WebRays 实现的单向路径追踪器渲染的航天站场景(追踪深度 4)。], image("../figures/ch18_fig01.png", width: 11.98cm))
 WebRays 填补此空白,力求对底层图形(或计算)API 做尽量薄的抽象。沿用现代光追引擎设计,WebRays 提供易用且显式的 API,以轻量加速结构支持 Web 应用的射线\/三角形求交;它不打算实现特定图像合成管线,而是提供光追支持框架,既可作实现多种渲染管线\/算法的核心 API,也可作为补充工具与光栅图形方案和谐共存并增强之(图 18-1)。这通过与独立求交过程及标准着色器内单次光追函数调用的双向访问实现。API 原型已成功用于 Rayground 平台 \[7\]:Rayground 是开放跨平台在线集成开发沙盒与教育资源,用于快速原型与交互演示光追算法,提供类似标准 GPU 光追管线的编程体验,可在浏览器中自定义基本光追阶段。
 
-#fig([图 18-2], [波前与巨核光线追踪概念模型。左:光线追踪由简单并行步骤组成;除求交外所有阶段均可在主机或设备侧执行。右:单一整体内核负责整个追踪过程。], image("../figures/ch18_fig02.png", width: 11.98cm))
+#fig([图 18-2], [波前与巨核光线追踪概念模型。左:光线追踪由简单并行步骤组成;除求交外所有阶段均可在主机或设备侧执行。右:单一整体内核负责整个追踪过程。], image("../figures/zh_ch18_fig02.png", width: 11.98cm))
 本章介绍系统架构与编程接口设计,并以代码片段给出代表性示例。
 
 #heading(level: 2)[18.2　框架架构]
@@ -133,7 +133,7 @@ WebRays 内部射线结构类似《光线追踪精粹》"什么是射线?"章 \[
   let intersections = tex2d_alloc(intersect_req);
   let occlusions = tex2d_alloc(occlusion_req);
 ```
-前面代码分配两个 vec4 缓冲存射线信息、两个整数缓冲存求交与遮挡结果。返回的需求结构含缓冲类型、格式与尺寸;引擎支持一维\/二维缓冲,取决于传入数组维度;二维缓冲天然适合图像合成,例如 WebGL 实现中常见缓冲由适当格式二维纹理支持,tex2d\_alloc 即应用辅助函数。
+前面代码分配两个 vec4 缓冲存射线信息、两个整数缓冲存求交与遮挡结果。返回的需求结构含缓冲类型、格式与尺寸;引擎支持一维\/二维缓冲,取决于传入数组维度;二维缓冲天然适合图像合成,例如 WebGL 实现中常见缓冲由适当格式二维纹理支持$,"tex2d"_("alloc")$ 即应用辅助函数。
 
 #heading(level: 3)[18.3.4　射线生成]
 射线缓冲可在主机 JS 代码或 GPU 着色器填充,依应用性能特性选择。最简单高效是用原生图形 API:WebGL 无计算着色器,故在匹配射线批大小的特定视口中用片元着色器绘制填充矩形的视口生成射线\/处理相交数据;虽可在主机用读像素操作填充并读回,但总在 GPU 做更好。例如 WebGL 中纹理支持的射线缓冲可作帧缓冲渲染目标,用片元着色器写射线属性:
@@ -156,7 +156,7 @@ WebRays 提供主机侧求交与遮挡查询:求交返回最近命中信息(编�
 API 期望的 ads 即加速结构创建时主机侧创建的句柄;origins 与 directions 为格式化并填充好的射线缓冲纹理,intersections 与 occlusions 为相应格式的求交缓冲纹理。
 
 #heading(level: 3)[18.3.6　设备侧求交]
-设备侧 API 支持着色器内求交查询及访问相交对象几何属性,提供 #h(0pt, weak: true);wr\_QueryIntersection#h(0pt, weak: true); 与 #h(0pt, weak: true);wr\_QueryOcclusion#h(0pt, weak: true); 两个变体,参数为已创建 ADS 的句柄;#h(0pt, weak: true);wr\_QueryOcclusion#h(0pt, weak: true); 返回可见性测试结果,#h(0pt, weak: true);wr\_QueryIntersection#h(0pt, weak: true); 返回编码于单个 ivec4 的最近交点,可传给其他访问函数取插值位置、法线、纹理参数、重心坐标等。以下实现基本光线投射渲染器的着色器演示用法:主射线命中可在着色器计算(第 8–10 行)或取自之前单独着色器调用(第 12 行);ads uniform 可视为单个 int,用适当 glUniform 传给着色器。
+设备侧 API 支持着色器内求交查询及访问相交对象几何属性,提供 `wr_QueryIntersection` 与 `wr_QueryOcclusion` 两个变体,参数为已创建 ADS 的句柄;`wr_QueryOcclusion` 返回可见性测试结果$,"wr"_("QueryIntersection")$ 返回编码于单个 ivec4 的最近交点,可传给其他访问函数取插值位置、法线、纹理参数、重心坐标等。以下实现基本光线投射渲染器的着色器演示用法:主射线命中可在着色器计算(第 8–10 行)或取自之前单独着色器调用(第 12 行);ads uniform 可视为单个 int,用适当 glUniform 传给着色器。
 
 
 ```
@@ -193,7 +193,7 @@ API 期望的 ads 即加速结构创建时主机侧创建的句柄;origins 与 d
 #fig([图 18-4], [多种桌面与笔记本 GPU 设备的预期性能。计时为各用例总帧时间(毫秒),含着色、求交与后处理;场景以原生 1024×768 渲染。], image("../figures/ch18_fig04.png", width: 11.98cm))
 #align(center, image("../figures/ch18_eq05.png", width: 8.88cm))
 #heading(level: 3)[18.4.1　环境光遮蔽]
-环境光遮蔽是非物理精确光照技术,因相对简单高效在游戏业很流行。用光追可在法线周围半球随机采样着色点的可见性来估计。以下片元着色器演示 WebRays 可见性查询:sample\_count 为重要性采样方向数,dmax 为近场范围;着色点位置与法线来自 18.3.6 节光线投射示例,也可通过前向光栅化等其他方式得到。Fireplace 场景近场 1.5 m 的结果见图 18-5 左。
+环境光遮蔽是非物理精确光照技术,因相对简单高效在游戏业很流行。用光追可在法线周围半球随机采样着色点的可见性来估计。以下片元着色器演示 WebRays 可见性查询:`sample_count` 为重要性采样方向数,dmax 为近场范围;着色点位置与法线来自 18.3.6 节光线投射示例,也可通过前向光栅化等其他方式得到。Fireplace 场景近场 1.5 m 的结果见图 18-5 左。
 
 ```
     ...
@@ -227,7 +227,7 @@ API 期望的 ads 即加速结构创建时主机侧创建的句柄;origins 与 d
     depth++; // Increase path length.
   }
 ```
-#h(0pt, weak: true);ResolveIntersections#h(0pt, weak: true); 负责填充下一条出射射线缓冲与阴影射线缓冲;启动单个二维内核即可高效完成,用多渲染目标填充射线纹理缓冲:最后两张纹理对应阴影射线与离交出射射线,第一张纹理存两射线共同的起点。
+ResolveIntersections 负责填充下一条出射射线缓冲与阴影射线缓冲;启动单个二维内核即可高效完成,用多渲染目标填充射线纹理缓冲:最后两张纹理对应阴影射线与离交出射射线,第一张纹理存两射线共同的起点。
 
 ```
   vec3 wo = -direction_IN.xyz;
@@ -246,7 +246,7 @@ API 期望的 ads 即加速结构创建时主机侧创建的句柄;origins 与 d
     origin += normal * RAY_EPSILON;
     origin_OUT = vec4(origin, RAY_EPSILON);
 ```
-执行后纹理分别传给 #h(0pt, weak: true);QueryIntersection#h(0pt, weak: true); 与 QueryOcclusion;#h(0pt, weak: true);ResolveDirectIllumination#h(0pt, weak: true); 依据遮挡结果与交点的 BxDF 计算直接光照。
+执行后纹理分别传给 QueryIntersection 与 QueryOcclusion;ResolveDirectIllumination 依据遮挡结果与交点的 BxDF 计算直接光照。
 
 ```
     vec3 origin = wr_GetInterpolatedPosition(ads, hit);
@@ -288,7 +288,7 @@ Web 渲染通常用基于光栅化的延迟或前向着色管线;WebRays 让桌�
 反射与透射产生的复杂光路径很难用光栅管线计算,光追能鲁棒处理;混合管线中从深度缓冲重建位置,向材质属性定义的反射\/透射瓣内随机方向发射射线并追踪,对每个命中点求值着色再发射新射线,递归至基于所需光路数的最大深度 depthmax。
 
 #fig([图 18-6], [WebRays 混合渲染。左中:Tree 与 Mosaic 场景的准确软阴影;右:Kitchen Table 场景捕获的反射与透射事件(追踪深度 6)。], image("../figures/ch18_fig07.png", width: 11.98cm))
-以下代码在单着色器内递归,用着色器内 #h(0pt, weak: true);wr\_QueryIntersection#h(0pt, weak: true); 追踪射线,每个命中点求值并发射新射线,未命中则终止。结果见图 18-6 右。
+以下代码在单着色器内递归,用着色器内 `wr_QueryIntersection` 追踪射线,每个命中点求值并发射新射线,未命中则终止。结果见图 18-6 右。
 
 ```
     // Geometry information computation

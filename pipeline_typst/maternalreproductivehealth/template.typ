@@ -45,6 +45,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.8em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
 
   // 一级标题：编扉页
   show heading.where(level: 1): it => {
@@ -250,7 +251,7 @@
 #let oa-note(body) = block(width: 96%, above: 0.7em, below: 0.7em)[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.68em)
   #set text(size: 8.0pt, fill: luma(88))
-  body
+  #body
 ]
 
 // 封面

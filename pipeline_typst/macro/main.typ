@@ -39,7 +39,7 @@
       *Advanced Macroeconomics: An Easy Guide*\
       LSE Press, London, 2021（2024 年修订重印）\
       ISBN 9781909890688（平装）/ 9781909890695（PDF）\
-      DOI: \#link("https://doi.org/10.31389/lsepress.ame")[https://doi.org/10.31389/lsepress.ame] \
+      DOI: #link("https://doi.org/10.31389/lsepress.ame")[https://doi.org/10.31389/lsepress.ame] \
       原文采用知识共享署名—非商业性使用 4.0 国际许可协议（CC BY-NC 4.0）。\
       中译本由坟头草翻译，仅供学习交流；原文版权归作者所有。
     ]
@@ -77,6 +77,7 @@
 // ---------- 目录 ----------
 #page(numbering: "i")[
   #show heading: set text(size: 20pt, weight: "bold")
+  #show heading: set block(sticky: true)
   #outline(title: [目录], depth: 3, indent: 1.2em)
 ]
 #set page(numbering: "1")

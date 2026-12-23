@@ -94,7 +94,8 @@ $Delta = (tilde(P) - P)/P = delta/(1 + delta), quad Delta_("fb") = (tilde(P) - P
 
 为了定义两个传递函数之间的度量，温尼科姆引入了如下有理传递函数 $P_1$ 和 $P_2$ 的集合 $cal(C)$：
 
-#eqn("13.7")[$ cal(C) = {(P_1, P_2) : 1 + P_1(i omega) P_2(-i omega) != 0 quad forall omega, quad n_(w, Gamma)(1 + P_1(s)P_2(-s)) + n_(p, "rhp")(P_1(s)) - n_(p, "rhp")(P_2(-s)) = 0} $]
+#eqn("13.7")[$ cal(C) &= {(P_1, P_2) : 1 + P_1(i omega) P_2(-i omega) != 0 quad forall omega, \
+  &quad n_(w, Gamma)(1 + P_1(s)P_2(-s)) + n_(p, "rhp")(P_1(s)) - n_(p, "rhp")(P_2(-s)) = 0} $]
 
 其中 $n_(w,Gamma)(f)$ 是函数 $f(s)$ 沿奈奎斯特轮廓 $Gamma$ 的卷绕数，$n_(p,"rhp")(f)$ 是 $f(s)$ 在开右半平面中的极点数。（与定理 10.3 中奈奎斯特判据的相应条件进行比较。）度量定义如下。
 
@@ -116,7 +117,7 @@ $Delta = (tilde(P) - P)/P = delta/(1 + delta), quad Delta_("fb") = (tilde(P) - P
 
 例 13.2 中系统的传递函数 $P_1$ 和 $P_2$ 由式（13.1）给出。我们有
 
-#eqn("")[$ f(s) = 1 + P_1(s)P_2(-s) = 1 + frac(k^2, (1 - s^2)(1 - s T)^2), quad k = 100 $]
+$ f(s) = 1 + P_1(s)P_2(-s) = 1 + frac(k^2, (1 - s^2)(1 - s T)^2), quad k = 100 $
 
 (a) 例 13.2 (b) (a) 在 $(0,0)$ 附近的展开 (c) 例 13.3
 

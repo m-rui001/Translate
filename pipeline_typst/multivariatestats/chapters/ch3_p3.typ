@@ -14,7 +14,11 @@ $L$ 在观测样本 $X_1, dots, X_n$ 处称为似然函数。把 $p times n$ 样
 其中
 #ceq($ s_(i j) = sum_(k=1)^n (x_(i k) - overline(x)_i)(x_(j k) - overline(x)_j). $)
 $S$ 称为样本乘积和矩阵或修正样本乘积和矩阵（修正在于从观测中减去平均值）。$1/n s_(i i)$ 称为任一分量 $x_i$ 的样本方差，$1/n s_(i j)$（$i != j$）称为分量 $x_i$ 与 $x_j$ 的样本协方差，$1/n S$ 称为样本协方差矩阵。利用以下性质可化简 $L$ 的指数：(1) 当 $u$ 为 $1 times 1$ 矩阵或标量时，$tr(u) = tr(u') = u = u'$；(2) 对矩阵 $A, B$，只要 $A B, B A$ 有定义就有 $tr(A B) = tr(B A)$。注意下式为实标量，故等于其迹：
-#ceq($ sum_(j=1)^n (X_j - mu)' Sigma^(-1)(X_j - mu) = tr[sum_(j=1)^n (X_j - mu)' Sigma^(-1)(X_j - mu)] = tr[Sigma^(-1) sum_(j=1)^n (X_j - mu)(X_j - mu)'] = tr[Sigma^(-1) sum_(j=1)^n (X_j - overline(X) + overline(X) - mu)(X_j - overline(X) + overline(X) - mu)'] = tr[Sigma^(-1)(X - overline(X))(X - overline(X))'] + n tr[Sigma^(-1)(overline(X) - mu)(overline(X) - mu)'] = tr(Sigma^(-1) S) + n (overline(X) - mu)' Sigma^(-1)(overline(X) - mu). $)
+#ceq($ sum_(j=1)^n (X_j - mu)' Sigma^(-1)(X_j - mu) &= tr[sum_(j=1)^n (X_j - mu)' Sigma^(-1)(X_j - mu)] \
+    &= tr[Sigma^(-1) sum_(j=1)^n (X_j - mu)(X_j - mu)'] \
+    &= tr[Sigma^(-1) sum_(j=1)^n (X_j - overline(X) + overline(X) - mu)(X_j - overline(X) + overline(X) - mu)'] \
+    &= tr[Sigma^(-1)(X - overline(X))(X - overline(X))'] + n tr[Sigma^(-1)(overline(X) - mu)(overline(X) - mu)'] \
+    &= tr(Sigma^(-1) S) + n (overline(X) - mu)' Sigma^(-1)(overline(X) - mu). $)
 因此
 #eqn("3.5.2", $ L = 1/((2 pi)^(n p/2) |Sigma|^(n/2)) e^(-1/2 tr(Sigma^(-1) S) - n/2 (overline(X) - mu)' Sigma^(-1)(overline(X) - mu)). $)
 若想由观测估计参数 $mu$ 与 $Sigma$，一种方法是在给定观测下对 $mu, Sigma$ 极大化 $L$。按微积分，对 $mu, Sigma$ 求偏导并令所得表达式分别等于零向量与零矩阵，解方程即得最大似然估计（MLE）。后面将探讨此方面。
@@ -145,7 +149,15 @@ $X A$ 与 $X B$ 为 $p times n$。为确定 mgf，取 $p times n$ 参数矩阵 $
 于是
 #ceq($ partial/(partial mu) ln L = O => 0 - n/2 partial/(partial mu) (overline(X) - mu)' Sigma^(-1)(overline(X) - mu) = O => n Sigma^(-1)(overline(X) - mu) = O => overline(X) - mu = O => mu = overline(X), $)
 极值（带帽）为 $hat(mu) = overline(X)$。对 $Sigma$ 求导时，为方便可取 $B = Sigma^(-1)$ 并对 $B$ 求导；且因 $Sigma$ 的临界点必须对应 $hat(mu) = overline(X)$，可把 $mu$ 换成 $overline(X)$。于是 $ln L(hat(mu), B) = -(n p)/2 ln(2 pi) + n/2 ln |B| - 1/2 tr(B S)$。注意 $B = B'$，
-#ceq($ partial/(partial B) ln L(hat(mu), B) = O => n/2 [2 B^(-1) - "diag"(B^(-1))] - 1/2 [2 S - "diag"(S)] = O => n [2 Sigma - "diag"(Sigma)] = 2 S - "diag"(S) => hat(sigma)_(j j) = 1/n s_(j j), quad hat(sigma)_(i j) = 1/n s_(i j) (i != j) => (hat(mu) = overline(X), hat(Sigma) = 1/n S). $)
+#ceq($ partial/(partial B) ln L(hat(mu), B) &= O \
+    &=> n/2 [2 B^(-1) - "diag"(B^(-1))] - 1/2 [2 S - "diag"(S)] \
+    &= O \
+    &=> n [2 Sigma - "diag"(Sigma)] \
+    &= 2 S - "diag"(S) \
+    &=> hat(sigma)_(j j) \
+    &= 1/n s_(j j), quad hat(sigma)_(i j) \
+    &= 1/n s_(i j) (i != j) \
+    &=> (hat(mu) = overline(X), hat(Sigma) = 1/n S). $)
 因此唯一临界点为 $(hat(mu), hat(Sigma)) = (overline(X), 1/n S)$。该临界点是局部极大、局部极小还是其他？对 $hat(mu) = overline(X)$，令 $lambda_1, dots, lambda_p$ 为 $B$ 的特征值（$lambda_j > 0$），则行列式为特征值之积、迹为特征值之和。考察 $ln L$ 在固定 $lambda_2, dots, lambda_p$ 时随 $lambda_1$ 从 0 到 $infinity$ 的行为：从 $-infinity$ 经有限值回到 $-infinity$。对每个 $lambda_j$ 行为相同，故唯一临界点对应局部极大。因此 $hat(mu) = overline(X)$、$hat(Sigma) = 1/n S$ 分别是 $mu$ 与 $Sigma$ 的 MLE。观测值的估计也用缩写 MLE。注意为得到 $Sigma$ 的估计必须 $n >= p$。对 $B = Sigma^(-1)$ 求导或对 $Sigma$ 求导，或对一对一可微函数 $phi(theta)$ 求导，均给出同一估计；且若 $hat(theta)$ 是 $theta$ 的 MLE，则 $g(hat(theta))$ 也是 $g(theta)$ 的 MLE（$g$ 一对一）。
 
 #heading(level: 3, outlined: true, bookmarked: true)[3.5a.3　复 $p$ 元 Gaussian 情形的 MLE]
@@ -196,7 +208,9 @@ $X A$ 与 $X B$ 为 $p times n$。为确定 mgf，取 $p times n$ 参数矩阵 $
 
 #proof[
   $EE[overline(X)] = 1/n {EE[X_1] + dots.c + EE[X_n]} = mu$；类似地 $EE[overline(tilde(X))] = tilde(mu)$。令 $M = (mu, mu, dots, mu)$ 为各列均为 $mu$ 的 $p times n$ 矩阵，$overline(X) = (overline(X), dots, overline(X))$。则 $EE[(X - M)(X - M)'] = sum_(j=1)^n EE[(X_j - mu)(X_j - mu)'] = n Sigma$。又
-  #ceq($ (X - M)(X - M)' = (X - overline(X) + overline(X) - M)(X - overline(X) + overline(X) - M)' = S + (X - overline(X))(overline(X) - M)' + (overline(X) - M)(X - overline(X))' + (overline(X) - M)(overline(X) - M)' = S + O + O + n(overline(X) - mu)(overline(X) - mu)', $)
+  #ceq($ (X - M)(X - M)' &= (X - overline(X) + overline(X) - M)(X - overline(X) + overline(X) - M)' \
+    &= S + (X - overline(X))(overline(X) - M)' + (overline(X) - M)(X - overline(X))' + (overline(X) - M)(overline(X) - M)' \
+    &= S + O + O + n(overline(X) - mu)(overline(X) - mu)', $)
   故 $n Sigma = EE[S] + n "Cov"(overline(X)) = EE[S] + n (Sigma/n) = EE[S] + Sigma => EE[S] = (n - 1) Sigma$，$EE[hat(Sigma)] = (n - 1)/n Sigma -> Sigma$。这里用了 $sum_(j=1)^n (X_j - overline(X)) = O$ 两次。复情形类似。证毕。
 ]
 
@@ -251,19 +265,33 @@ $X A$ 与 $X B$ 为 $p times n$。为确定 mgf，取 $p times n$ 参数矩阵 $
 设 $u$ 是 $g(theta)$ 的无偏估计量，$T$ 是 $theta$ 的充分统计量。记给定 $T$ 时 $u$ 的条件期望为 $h(T) = EE[u | T]$。对任意两个有联合密度/概率函数的实标量随机变量 $x, y$，
 #eqn("3.5.9", $ EE[y] = EE[EE(y | x)], quad (3.5.10) quad "Var"(y) = "Var"(EE[y | x]) + EE["Var"(y | x)] $)
 （只要期望存在）。由 (3.5.9)，$g(theta) = EE[u] = EE[EE(u | T)] = EE[h(T)] => EE[h(T)] = g(theta)$。于是
-#eqn("3.5.12", $ "Var"(u) = EE[u - g(theta)]^2 = "Var"(EE[u | T]) + EE["Var"(u | T)] = "Var"(h(T)) + delta, quad delta >= 0 => "Var"(u) >= "Var"(h(T)), $)
+#eqn("3.5.12", $ "Var"(u) &= EE[u - g(theta)]^2 \
+    &= "Var"(EE[u | T]) + EE["Var"(u | T)] \
+    &= "Var"(h(T)) + delta, quad delta >= 0 \
+    &=> "Var"(u) >= "Var"(h(T)), $)
 即若 $T$ 是 $theta$ 的充分统计量，则 $h(T) = EE[u | T]$（$u$ 为 $g(theta)$ 的任一候选无偏估计）的方差小于或等于 $g(theta)$ 的任一此类估计的方差。因此寻找最小方差估计时应限于 $h(T)$ 类。此不等式即 Rao–Blackwell 定理。
 
 由 (3.5.6)，$EE[partial/(partial theta) ln L] = integral_X (partial/(partial theta) ln L) L d X = 0$。再对 $theta$ 求导一次，得
 #ceq($ 0 = integral_X (partial^2)/(partial theta^2) ln L L d X + integral_X (partial/(partial theta) ln L)^2 L d X => integral_X (partial^2)/(partial theta^2) ln L L d X = -integral_X (partial/(partial theta) ln L)^2 L d X, $)
 故
-#eqn("3.5.13", $ EE[(partial/(partial theta) ln L)^2] = "Var"(partial/(partial theta) ln L) = -EE[(partial^2)/(partial theta^2) ln L] = n EE[(partial/(partial theta) ln f(x_j, theta))^2] = -n EE[(partial^2)/(partial theta^2) ln f(x_j, theta)]. $)
+#eqn("3.5.13", $ EE[(partial/(partial theta) ln L)^2] &= "Var"(partial/(partial theta) ln L) \
+    &= -EE[(partial^2)/(partial theta^2) ln L] \
+    &= n EE[(partial/(partial theta) ln f(x_j, theta))^2] \
+    &= -n EE[(partial^2)/(partial theta^2) ln f(x_j, theta)]. $)
 设 $T$ 是标量参数 $theta$ 的任一估计量。若 $T$ 无偏，$EE[T] = theta$；否则记 $EE[T] = theta + b(theta)$，$b(theta)$ 称为偏差。对 $integral_X T L d X = theta + b(theta)$ 两边关于 $theta$ 求导：$1 + b'(theta) = integral_X T (partial L)/(partial theta) d X = EE[T (partial/(partial theta) ln L)] = "Cov"(T, partial/(partial theta) ln L)$（因 $EE[partial/(partial theta) ln L] = 0$）。于是由 Cauchy–Schwarz 不等式
-#eqn("3.5.14", $ ["Cov"(T, partial/(partial theta) ln L)]^2 = [1 + b'(theta)]^2 <= "Var"(T) "Var"(partial/(partial theta) ln L) => "Var"(T) >= ([1 + b'(theta)]^2)/("Var"(partial/(partial theta) ln L)) = ([1 + b'(theta)]^2)/(n "Var"(partial/(partial theta) ln f(x_j, theta))) = ([1 + b'(theta)]^2)/(n EE[(partial/(partial theta) ln f(x_j, theta))^2]), $)
+#eqn("3.5.14", $ ["Cov"(T, partial/(partial theta) ln L)]^2 &= [1 + b'(theta)]^2 <= "Var"(T) "Var"(partial/(partial theta) ln L) \
+    &=> "Var"(T) >= ([1 + b'(theta)]^2)/("Var"(partial/(partial theta) ln L)) \
+    &= ([1 + b'(theta)]^2)/(n "Var"(partial/(partial theta) ln f(x_j, theta))) \
+    &= ([1 + b'(theta)]^2)/(n EE[(partial/(partial theta) ln f(x_j, theta))^2]), $)
 这是任一估计量方差的下界，即 Cramér–Rao 不等式。当 $T$ 无偏时 $b'(theta) = 0$，于是
 #eqn("3.5.15", $ "Var"(T) >= 1/(I_n (theta)) = 1/(n I_1 (theta)), $)
 其中
-#eqn("3.5.16", $ I_n (theta) = "Var"(partial/(partial theta) ln L) = EE[(partial/(partial theta) ln L)^2] = n EE[(partial/(partial theta) ln f(x_j, theta))^2] = -EE[(partial^2)/(partial theta^2) ln L] = -n EE[(partial^2)/(partial theta^2) ln f(x_j, theta)] = n I_1 (theta) $)
+#eqn("3.5.16", $ I_n (theta) &= "Var"(partial/(partial theta) ln L) \
+    &= EE[(partial/(partial theta) ln L)^2] \
+    &= n EE[(partial/(partial theta) ln f(x_j, theta))^2] \
+    &= -EE[(partial^2)/(partial theta^2) ln L] \
+    &= -n EE[(partial^2)/(partial theta^2) ln f(x_j, theta)] \
+    &= n I_1 (theta) $)
 称为关于 $theta$ 的 Fisher 信息（来自容量 $n$ 的样本），$I_1 (theta)$ 为单次观测（容量 1 样本）的 Fisher 信息。注意 Fisher 信息不同于信息论中的信息（信息论的若干方面见 Mathai 与 Rathie (1975)）。
 
 *MLE 的渐近效率与渐近正态性*　似然方程给出 $0 = partial/(partial theta) ln L(X, theta)|_(theta = hat(theta))$。在真参数值 $theta_o$ 邻域展开：
@@ -271,7 +299,9 @@ $X A$ 与 $X B$ 为 $p times n$。为确定 mgf，取 $p times n$ 参数矩阵 $
 其中 $|hat(theta) - theta_1| < |hat(theta) - theta_o|$。乘以 $sqrt(n)$ 并整理得
 #ceq($ sqrt(n)(hat(theta) - theta_o) = (-1/sqrt(n) partial/(partial theta) ln L(X, theta)|_(theta = theta_o))/(1/n (partial^2)/(partial theta^2) ln L(X, theta)|_(theta = theta_o) + 1/(2 n) (hat(theta) - theta_o) (partial^3)/(partial theta^3) ln L(X, theta)|_(theta = theta_1)). quad "(iii)" $)
 当 $n -> infinity$ 时 $hat(theta) -> theta_o$，"(iii)" 分母第二项趋于零（三阶导数有界），而第一项为
-#ceq($ 1/n (partial^2)/(partial theta^2) ln L(X, theta)|_(theta = theta_o) = 1/n sum_(j=1)^n (partial^2)/(partial theta^2) ln f(x_j, theta)|_(theta = theta_o) -> EE[(partial^2)/(partial theta^2) ln f(x_j, theta)] = -I_1 (theta)|_(theta_o) = -"Var"(partial/(partial theta) ln f(x_j, theta))|_(theta = theta_o), $)
+#ceq($ 1/n (partial^2)/(partial theta^2) ln L(X, theta)|_(theta = theta_o) &= 1/n sum_(j=1)^n (partial^2)/(partial theta^2) ln f(x_j, theta)|_(theta = theta_o) - > EE[(partial^2)/(partial theta^2) ln f(x_j, theta)] \
+    &= -I_1 (theta)|_(theta_o) \
+    &= -"Var"(partial/(partial theta) ln f(x_j, theta))|_(theta = theta_o), $)
 其中 $I_1 (theta)|_(theta = theta_o) = "Var"(partial/(partial theta) ln f(x_j, theta))|_(theta = theta_o)$ 是信息界。于是 $1/n (partial^2)/(partial theta^2) ln L(X, theta)|_(theta = theta_o) -> -I_1 (theta_o)$，且
 #ceq($ sqrt(I_1 (theta_o)) sqrt(n)(hat(theta) - theta_o) approx 1/sqrt(I_1 (theta_o)) 1/sqrt(n) sum_(j=1)^n partial/(partial theta) ln f(x_j, theta)|_(theta = theta_o), quad "(v)" $)
 其中 $partial/(partial theta) ln f(x_j, theta)$ 期望为 0、方差为 $I_1 (theta_o)$，且 $f(x_j, theta)$（$j = 1, dots, n$）iid。由 2.6 节中心极限定理，
@@ -333,13 +363,18 @@ $X A$ 与 $X B$ 为 $p times n$。为确定 mgf，取 $p times n$ 参数矩阵 $
 令 $Y = A^(1/2)(X - B)$。由定理 1.6.1，$d X = |A|^(-1/2) d Y$；由 (3.6.1)，
 #eqn("3.6.2", $ integral_Y g(Y' Y) d Y = 1, $)
 其中 $Y' Y = y_1^2 + y_2^2 + dots.c + y_p^2$，$Y' = (y_1, dots, y_p)$。可通过一般极坐标变换进一步化简 (3.6.2)：
-#eqn("3.6.3", $ y_1 = r sin theta_1, quad y_2 = r cos theta_1 sin theta_2, quad y_3 = r cos theta_1 cos theta_2 sin theta_3, quad dots.c, quad y_(p-2) = r cos theta_1 dots.c cos theta_(p-3) sin theta_(p-2), quad y_(p-1) = r cos theta_1 dots.c cos theta_(p-2) sin theta_(p-1), quad y_p = r cos theta_1 dots.c cos theta_(p-1), $)
+#eqn("3.6.3", $ y_1 &= r sin theta_1, quad y_2 \
+    &= r cos theta_1 sin theta_2, quad y_3 \
+    &= r cos theta_1 cos theta_2 sin theta_3, quad dots.c, quad y_(p-2) \
+    &= r cos theta_1 dots.c cos theta_(p-3) sin theta_(p-2), quad y_(p-1) \
+    &= r cos theta_1 dots.c cos theta_(p-2) sin theta_(p-1), quad y_p \
+    &= r cos theta_1 dots.c cos theta_(p-1), $)
 其中 $-pi/2 < theta_j <= pi/2$（$j = 1, dots, p - 2$），$-pi < theta_(p-1) <= pi$，$0 <= r < infinity$。于是
 #eqn("3.6.4", $ d y_1 ∧ dots.c ∧ d y_p = r^(p-1) (cos theta_1)^(p-1) dots.c (cos theta_(p-1)) d r ∧ d theta_1 ∧ dots.c ∧ d theta_(p-1). $)
 且 $y_1^2 + dots.c + y_p^2 = r^2$。由 (3.6.3)、(3.6.4) 可见 $r, theta_1, dots, theta_(p-1)$ 相互独立分布。把含 $theta_i$ 的因子从 (3.6.4) 中分离并规范化，得
-#eqn("", $ integral_(-pi/2)^(pi/2) (cos theta_i)^(p-i-1) d theta_i = 1 => 2 integral_0^(pi/2) (cos theta_i)^(p-i-1) d theta_i = 1. quad "(i)" $)
+#ceq($ integral_(-pi/2)^(pi/2) (cos theta_i)^(p-i-1) d theta_i = 1 => 2 integral_0^(pi/2) (cos theta_i)^(p-i-1) d theta_i = 1. quad "(i)" $)
 令 $u = sin theta_i$，则 $d u = cos theta_i d theta_i$，得 $2 integral_0^1 (1 - u^2)^((p-i)/2 - 1) d u = 1$；再令 $v = u^2$，得
-#eqn("", $ integral_0^1 v^(1/2 - 1)(1 - v)^((p-i)/2 - 1) d v = (Gamma(1/2) Gamma((p-i)/2))/(Gamma((p-i+1)/2)). quad "(ii)" $)
+#ceq($ integral_0^1 v^(1/2 - 1)(1 - v)^((p-i)/2 - 1) d v = (Gamma(1/2) Gamma((p-i)/2))/(Gamma((p-i+1)/2)). quad "(ii)" $)
 故 $theta_j$ 的密度为
 #eqn("3.6.5", $ f_j (theta_j) = (Gamma((p-j+1)/2))/(Gamma(1/2) Gamma((p-j)/2)) (cos theta_j)^(p-j-1), quad -pi/2 < theta_j <= pi/2, $)
 其他地方为零，$j = 1, dots, p - 2$，且
@@ -382,7 +417,9 @@ $X A$ 与 $X B$ 为 $p times n$。为确定 mgf，取 $p times n$ 参数矩阵 $
 考虑密度
 #eqn("3.6.13", $ f(X) = |A|^(1/2) g((X - mu)' A(X - mu)), quad A > O, quad -infinity < x_j < infinity, -infinity < mu_j < infinity, $)
 其中 $X' = (x_1, dots, x_p)$，$mu' = (mu_1, dots, mu_p)$，$A = (a_(i j)) > O$。分块 $X = mat(X_1; X_2)$，$mu = mat(mu^((1)); mu^((2)))$，$A = mat(A_11, A_12; A_21, A_22)$，其中 $X_1, mu^((1))$ 为 $p_1 times 1$，$X_2, mu^((2))$ 为 $p_2 times 1$，$A_11$ 为 $p_1 times p_1$，$A_22$ 为 $p_2 times p_2$，$p_1 + p_2 = p$。则
-#ceq($ (X - mu)' A(X - mu) = (X_1 - mu^((1)))' A_11 (X_1 - mu^((1))) + 2(X_2 - mu^((2)))' A_21 (X_1 - mu^((1))) + (X_2 - mu^((2)))' A_22 (X_2 - mu^((2))) = (X_1 - mu^((1)))' [A_11 - A_12 A_22^(-1) A_21](X_1 - mu^((1))) + (X_2 - mu^((2)) + C)' A_22 (X_2 - mu^((2)) + C), $)
+#ceq($ (X - mu)' A(X - mu) &= (X_1 - mu^((1)))' A_11 (X_1 - mu^((1))) + 2(X_2 - mu^((2)))' A_21 (X_1 - mu^((1))) \
+    &quad + (X_2 - mu^((2)))' A_22 (X_2 - mu^((2))) \
+    &= (X_1 - mu^((1)))' [A_11 - A_12 A_22^(-1) A_21](X_1 - mu^((1))) + (X_2 - mu^((2)) + C)' A_22 (X_2 - mu^((2)) + C), $)
 $C = A_22^(-1) A_21 (X_1 - mu^((1)))$。为得 $X_1$ 的边缘密度，从 $f(X)$ 中对 $X_2$ 积分。令 $A_22^(1/2)(X_2 - mu^((2)) + C) = Y_2$，则 $d Y_2 = |A_22|^(1/2) d X_2$，得
 #ceq($ g_1 (X_1) = |A|^(1/2) |A_22|^(-1/2) integral_(Y_2) g((X_1 - mu^((1)))'[A_11 - A_12 A_22^(-1) A_21](X_1 - mu^((1))) + Y_2' Y_2) d Y_2. $)
 由分块矩阵结果 $|A| = |A_22| |A_11 - A_12 A_22^(-1) A_21|$，故 $|A|^(1/2)|A_22|^(-1/2) = |A_11 - A_12 A_22^(-1) A_21|^(1/2)$。已知协方差矩阵 $Sigma$ 是 $A$ 的常数倍，且 $(Sigma^((11)))^(-1) = Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21$ 是 $A_11 - A_12 A_22^(-1) A_21$ 的常数倍。若 $Y_2' Y_2 = s_2$，则由定理 4.2.3，
@@ -390,7 +427,11 @@ $C = A_22^(-1) A_21 (X_1 - mu^((1)))$。为得 $X_1$ 的边缘密度，从 $f(X)
 其中 $u_1 = (X_1 - mu^((1)))'[A_11 - A_12 A_22^(-1) A_21](X_1 - mu^((1)))$。注意 (3.6.14) 是椭球等高的，即 $X_1$ 具有椭球等高分布。类似地 $X_2$ 具有椭球等高分布。令 $Y_11 = (A_11 - A_12 A_22^(-1) A_21)^(1/2)(X_1 - mu^((1)))$，则 $Y_11$ 球对称，密度为
 #eqn("3.6.15", $ g_1 (Y_11) = pi^(p_2/2)/(Gamma(p_2/2)) integral_(s_2 > 0) s_2^(p_2/2 - 1) g(s_2 + Y_11' Y_11) d s_2. $)
 类似论证得 $X_2$ 的边缘密度与 $Y_22$ 的密度：
-#eqn("3.6.16", $ g_2 (X_2) = |A_22 - A_21 A_11^(-1) A_12|^(1/2) pi^(p_1/2)/(Gamma(p_1/2)) integral_(s_1 > 0) s_1^(p_1/2 - 1) g(s_1 + (X_2 - mu^((2)))'[A_22 - A_21 A_11^(-1) A_12](X_2 - mu^((2)))) d s_1, quad g_22 (Y_22) = pi^(p_1/2)/(Gamma(p_1/2)) integral_(s_1 > 0) s_1^(p_1/2 - 1) g(s_1 + Y_22' Y_22) d s_1. $)
+#eqn("3.6.16", $ &g_2 (X_2) \
+    &= |A_22 \
+    &quad - A_21 A_11^(-1) A_12|^(1/2) pi^(p_1/2)/(Gamma(p_1/2)) integral_(s_1 > 0) s_1^(p_1/2 - 1) g(s_1 + (X_2 - mu^((2)))'[A_22 - A_21 A_11^(-1) A_12](X_2 - mu^((2)))) d s_1, \
+    &quad g_22 (Y_22) \
+    &= pi^(p_1/2)/(Gamma(p_1/2)) integral_(s_1 > 0) s_1^(p_1/2 - 1) g(s_1 + Y_22' Y_22) d s_1. $)
 （上式中指数应为 $(p_1)/2 - 1$。）
 
 #heading(level: 3, outlined: true, bookmarked: true)[3.6.5　椭球等高分布的特征函数]

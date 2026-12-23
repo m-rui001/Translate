@@ -55,6 +55,7 @@
     else { n.map(str).join(".") }
   })
   show heading: set text(font: ("Times New Roman", "Noto Sans SC", "Microsoft YaHei"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     block(above: 0.2em, below: 1.25em, width: 100%)[

@@ -494,17 +494,24 @@
           place(top + right, dx: 18mm, dy: -22mm, circle(radius: 42mm, fill: accent.transparentize(82%), stroke: none))
           place(top + right, dx: -8mm, dy: -10mm, circle(radius: 20mm, stroke: (paint: accent.transparentize(55%), thickness: 1pt), fill: none))
         }))
-        // 标题区
-        place(top + left, dx: mx, dy: H * 0.222, block(width: mw)[
+        // 标题区：按实际高度避让，防止标签被下方主视觉面板盖住
+        let title-y = H * 0.222
+        let title-content = block(width: mw)[
           #title-block(cfg, ink, accent, subink, size, tf)
-        ])
-        // 主视觉面板
-        let panel-y = H * (0.425 + 0.052 * (cfg.title.len() - 1))
-        let panel-h = H * 0.845 - panel-y
-        place(top + left, dy: panel-y, block(width: W, height: panel-h, fill: panel, clip: true, {
-          place(top + left, dx: 0mm, dy: 0mm, motif(motif-name, W, panel-h, m1, m2, m3, seed, panel))
-          place(top + left, rect(width: W, height: 0.6mm, fill: accent, stroke: none))
-        }))
+        ]
+        context {
+          place(top + left, dx: mx, dy: title-y, title-content)
+          // 主视觉面板
+          let panel-y = calc.max(
+            H * (0.425 + 0.052 * (cfg.title.len() - 1)),
+            title-y + measure(title-content).height + 7mm,
+          )
+          let panel-h = H * 0.845 - panel-y
+          place(top + left, dy: panel-y, block(width: W, height: panel-h, fill: panel, clip: true, {
+            place(top + left, dx: 0mm, dy: 0mm, motif(motif-name, W, panel-h, m1, m2, m3, seed, panel))
+            place(top + left, rect(width: W, height: 0.6mm, fill: accent, stroke: none))
+          }))
+        }
         // 底部信息带
         place(top + left, dy: H * 0.855, block(width: W, height: H * 0.145, fill: deep, clip: true, {
           place(top + left, rect(width: W, height: 2.6mm, fill: accent, stroke: none))

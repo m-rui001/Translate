@@ -86,9 +86,9 @@ $ f_±(z) := q + frac(-1 ± sqrt(5), 2) q^2 ± sqrt(5) q^3 + dots $
 勃兰特矩阵的一个主要应用，是将海克算子的迹用算术数据表示，如下所示。
 
 #thm("41.1.13")[设 $B$ 是判别式为 $D$ 的 $bb(Q)$ 上定定四元数代数，且 $O subset.eq B$ 是一个极大序。对于负的基本判别式 $d$，定义
-$ h_D(d) := frac(h(d), w_d) product_(p mid D) (1 - (d/p)) $，
+$ h_D(d) := frac(h(d), w_d) product_(p mid D) (1 - (d/p)) ，$
 其中 $h(d)$ 是虚二次域 $bb(Q)(sqrt(d))$ 的类数，$w_d$ 是其中单位根的数目，而 $(d/p)$ 是克罗内克符号。对于满足 $d' = d f^2$ 且 $d$ 为基本判别式的负判别式 $d'$，定义 $h_D(d') = h_D(d)$。则与 $O$ 关联的第 $n$ 个勃兰特矩阵的迹为
-$ tr T(n) = sum_(t in bb(Z), t^2 < 4n) h_D(t^2 - 4n) + cases( frac(varphi(D),12) & "若" n "是平方数", 0 & "否则") $，
+$ tr T(n) = sum_(t in bb(Z), t^2 < 4n) h_D(t^2 - 4n) + cases( frac(varphi(D),12) & "若" n "是平方数", 0 & "否则") ，$
 其中 $varphi$ 是欧拉函数。]
 
 定理 41.1.13 是主定理 41.5.2 的一个特例，见例 41.5.8。它以一种令人惊讶的方式揭示了海克算子迹与虚二次域的（修正的）类数之间的关系！
@@ -108,9 +108,9 @@ $ nrd(J) = n nrd(I_j) $
 的包含于 $I_j$ 中的右可逆 $O$-理想 $J$，并按照它们在 $Cls O$ 中的类来计数：
 #eqn("41.2.3")[$T(n)_(i j) := |{J subset.eq I_j : nrd(J) = n nrd(I_j) "且" [J] = [I_i]}| in bb(Z)_(ge 0).$]
 右 $O$-理想的包含关系 $J subset.eq I_j$ 给出相容的乘积
-$ J' = J I_j^(-1) $，
+$ J' = J I_j^(-1) ，$
 从而得到一个可逆右 $O_j$-理想，其约化范数为
-$ nrd(J') = nrd(J I_j^(-1)) = n $，
+$ nrd(J') = nrd(J I_j^(-1)) = n ，$
 反之亦然。因此，等价地，
 $ T(n)_(i j) = |{J' subset.eq O_j : nrd(J') = n "且" [J' I_j] = [I_i]}|. $
 
@@ -127,7 +127,7 @@ $ T(n): M_2(O) arrow.r M_2(O) $
 这里的求和仍遍历所有包含于 $I$ 中、并满足约化范数条件的可逆右 $O$-理想 $J$。显然，这一定义不依赖于右理想类中代表元 $I$ 的选取。在以 $I_i$ 的特征函数为基时，$T(n)$ 的矩阵正是 $n$-勃兰特矩阵。
 
 勃兰特矩阵也可以用元素而非理想来给出。令
-$ w_i = [O_i^times : R^times] $。
+$ w_i = [O_i^times : R^times] 。$
 由命题 32.3.7，由于 $B$ 是 $S$-定的，单位指标 $w_i < infinity$ 是有限的。
 
 #lem("41.2.7")[令
@@ -148,19 +148,19 @@ $ n_(i j) = n nrd(I_j) / nrd(I_i) $
 $ {J subset.eq I_j : nrd(J) = n nrd(I_j) "且" [J] = [I_i]} $
 #eqn("41.2.10")[$arrow.l.r$ \ $ {alpha in I_j I_i^(-1) : nrd(alpha) = n_(i j)} / O_i^times, $]
 其中右侧按 $O_i^times = O_R(I_i^(-1))^times$ 的右乘作用取轨道。事实上，包含关系 $J subset.eq I_j$ 以及可逆右 $O$-理想的条件 $[I_i] = [J]$，对应于满足 $alpha I_i = J$ 的 $alpha in B^times$；因此实际上
-$ alpha in (J : I_i)_L = J I_i^(-1) $，
+$ alpha in (J : I_i)_L = J I_i^(-1) ，$
 而
 $ nrd(J) = n nrd(I_j) $
 转化为
-$ nrd(alpha) nrd(I_i) = nrd(J) = n nrd(I_j) $，
+$ nrd(alpha) nrd(I_i) = nrd(J) = n nrd(I_j) ，$
 即 $nrd(alpha) R = n_(i j)$。写成
-$ J I_i^(-1) = alpha O_i $，
+$ J I_i^(-1) = alpha O_i ，$
 我们看到 $alpha$ 在右乘 $O_i^times$ 的意义下唯一。为完成 (a) 的证明，注意 $O_i^times$ 的右作用是自由的；而 (b) 由 (a) 立即得到，因为 $B$ 是 $S$-定的，所以 $nrd(B^times) subset.eq F^times_(>0)$。
 
 对于 (c)，我们只需整理生成元。由狄利克雷 $S$-单位定理，式 (41.2.9) 中的和是有限的。如果
-$ nrd(alpha) R = n_(i j) $，
+$ nrd(alpha) R = n_(i j) ，$
 则对某个 $u in R^times_(>0)$ 有
-$ nrd(alpha) = u n_(i j) $。乘以一个 $R^times_(>0)$ 中的元素后，不妨设
+$ nrd(alpha) = u n_(i j) 。$乘以一个 $R^times_(>0)$ 中的元素后，不妨设
 $ nrd(alpha) / n_(i j) = u $
 属于 $R^times_(>0)/R^(times 2)$ 的一组代表元。对于 $v in R^times$，有
 $ nrd(v alpha) = v^2 nrd(alpha) = nrd(alpha) $
@@ -169,9 +169,9 @@ $ nrd(v alpha) = v^2 nrd(alpha) = nrd(alpha) $
 *41.2.11.* 式 (41.2.9) 的优点在于，它可以简单地用二次型来表示。假设 $F$ 是数域且 $R = Z_F$，此时这一观察尤其简洁。由于 $B$ 是全定的，正如 17.7.10 中所述，空间
 $ B arrow.r B tensor_(bb(Q)) bb(R) approx bb(H)^n approx bb(R)^(4n) $
 带有正定二次型
-$ Q = Tr_(F/bb(Q)) nrd: B arrow.r bb(R) $，
+$ Q = Tr_(F/bb(Q)) nrd: B arrow.r bb(R) ，$
 并且如果 $J$ 是一个 $R$-格，那么 $J$ 作为欧氏格嵌入
-$ J arrow.r bb(R)^(4n) $，
+$ J arrow.r bb(R)^(4n) ，$
 其中使用的正是这个二次型。因此，
 $ {alpha in I_j I_i^(-1) : nrd(alpha) = u n_(i j)} subset.eq {alpha in I_j I_i^(-1) : Q(alpha) = Tr_(F/bb(Q))(u n_(i j))} $
 其中后一个集合是有限的且可以有效计算。
@@ -179,7 +179,7 @@ $ {alpha in I_j I_i^(-1) : nrd(alpha) = u n_(i j)} subset.eq {alpha in I_j I_i^(
 最后，勃兰特矩阵是邻接矩阵。
 
 #defn("41.2.12")[令 $I,J subset.eq O$ 为可逆右 $O$-理想。如果 $J subset.eq I$ 且
-$ nrd(J) = n nrd(I) $，
+$ nrd(J) = n nrd(I) ，$
 则称 $J$ 是 $I$ 的一个 $n$-邻居。
 
 $n$-勃兰特图是如下有向图：其顶点为 $Cls O$，并且对于每个满足 $J subset.eq I$ 的 $n$-邻居 $J$，从 $[I_i]$ 到 $[J]$ 有一条有向边。
@@ -203,7 +203,7 @@ $ Cls O arrow.l.r B^times backslash B^times / O^times $
 (a) 在 $T(n)$ 的每一列中，所有元素之和
 $ sum_i T(n)_(i j) $
 都是常数；如果 $n$ 与 $N$ 互素，则该常数等于
-$ sum_(d mid n) N(d) $，
+$ sum_(d mid n) N(d) ，$
 其中
 $ N(a) = |R/a| $
 是绝对范数。
@@ -212,15 +212,15 @@ $ N(a) = |R/a| $
 #eqn("41.3.2")[$ T(m n) = T(m) T(n) = T(n) T(m). $]]
 
 *证明.* 首先证明 (a)。各序 $O_j$ 在局部上同构，因此由格的局部—整体字典（定理 9.4.9），具有给定约化范数的可逆右 $O_j$-理想的数目与 $j$ 无关，这给出了第一个陈述。对于第二个陈述，在 $n$ 与 $N$ 互素的假设下，对所有 $p mid n$，我们有
-$ O_p tilde.eq M_2(R_p) $，
+$ O_p tilde.eq M_2(R_p) ，$
 而我们在研究 ζ 函数时已经计数过右理想：由命题 26.3.9，这些计数是可乘的；并且由引理 26.4.1(b)，约化范数为 $p^e$ 的理想数目是
-$ 1 + q + dots + q^e $，
+$ 1 + q + dots + q^e ，$
 其中 $q = N(p)$。
 
 陈述 (b) 遵循类似的逻辑，但使用右理想的“唯一分解”。如上所述，由引理 26.3.6，约化范数为 $m n$ 的可逆右 $O_j$-理想可以唯一分解为约化范数分别为 $m$ 和 $n$ 的可逆格的相容乘积：
 #eqn("41.3.3")[$T(m n)_(i j) = sum_(k=1)^h T(m)_(i k) T(n)_(k j).$]
 按类整理，这恰好说明
-$ T(m n) = T(m) T(n) $。
+$ T(m n) = T(m) T(n) 。$
 交换 $m$ 与 $n$ 的角色后重复这一论证，即得结论。$square$
 
 对与 $N$ 互素的素数幂，我们有一个关于 $m a t h f r a k p$-Brandt 矩阵的递推公式，不过它稍显复杂：当乘积是双边理想时，唯一分解会失效，因此必须计入这一额外项。为此，我们需要追踪 $R$ 的右理想在理想类集合上的乘法作用。

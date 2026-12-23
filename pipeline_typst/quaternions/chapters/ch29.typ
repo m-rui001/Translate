@@ -105,23 +105,23 @@ $ = 2/(s - 1)
 现在我们已经确信积分表示的效用，便寻求使有限位与无穷位处于同等地位。这样，傅里叶分析中包含关系 $bb(Z) subset.eq bb(R)$ 将被 $bb(Q) subset.eq bb(A_Q)$ 所替代。回忆
 $ζ(s) = product_p ζ_p(s)$，其中
 
-$ ζ_p(s) := sum_(e=0)^infinity p^(-e s) = (1 - p^(-s))^(-1) $。
+$ ζ_p(s) := sum_(e=0)^infinity p^(-e s) = (1 - p^(-s))^(-1) 。$
 
 我们将从一个积分中重新得到这些因子。首先需要一个用来积分的测度。我们有
 $bb(Z)_p = lim_(arrow.l) bb(Z)/p^n bb(Z)$，
 其中带有相容投影映射
 $π_n: bb(Z)_p arrow.r bb(Z)/p^n bb(Z)$。我们将 $bb(Z)_p$ 上的测度定义为各个 $bb(Z)/p^n bb(Z)$ 上总测度为 1 的计数测度的逆极限；也就是说，对集合 $E subset.eq bb(Z)_p$，当下列极限存在时，定义
 
-$ μ_p(E) := lim_(n arrow.r infinity) \#(π_n(E))/p^n $。
+$ μ_p(E) := lim_(n arrow.r infinity) \#(π_n(E))/p^n 。$
 
 这个测度可加性地延拓到
 $bb(Q)_p = bb(Z)_p[1/p]$，并且在加法平移下不变：
 
-$ μ_p(a + E) = μ_p(E) quad "对所有" a in bb(Z)_p $。
+$ μ_p(a + E) = μ_p(E) quad "对所有" a in bb(Z)_p 。$
 
 相应地，$μ_p$ 是 $bb(Q)_p$ 上的标准 Haar 测度（见 29.3）。我们将测度归一化为
 
-$ μ_p(bb(Z)_p) = integral_(bb(Z)_p) d i f μ_p(x) = 1 $。
+$ μ_p(bb(Z)_p) = integral_(bb(Z)_p) d i f μ_p(x) = 1 。$
 
 由于
 $bb(Z)_p^times = bb(Z)_p setminus p bb(Z)_p$，且
@@ -132,7 +132,7 @@ $bb(Z)_p = union_(a=0)^(p-1)(a + p bb(Z)_p)$，
 
 类似地，我们在 $bb(Q)_p^times$ 上定义标准 Haar 测度 $μ_p^times$：
 
-$ d i f μ_p^times(x) := (1 - 1/p)^(-1) d i f μ_p(x)/abs(x)_p $。
+$ d i f μ_p^times(x) := (1 - 1/p)^(-1) d i f μ_p(x)/abs(x)_p 。$
 
 该测度在 $x mapsto a x$（其中 $a in bb(Q)_p^times$）下不变，也在替换 $x mapsto x^(-1)$ 下不变；按照我们的归一化方式，有
 
@@ -667,7 +667,7 @@ $ zeta_B(s) := sum_(e=0)^infinity a_p^e / q^(n e s)
 以下陈述成立。
 
 (a) 我们有
-$ Z_B(s) = tau^times(O^times) zeta_B(s) $；
+$ Z_B(s) = tau^times(O^times) zeta_B(s) ；$
 特别地，$Z_B(s)$ 与 $zeta_B(s)$ 的收敛域相同。
 
 (b) 若 $B$ 是四元数代数，则当 $R e(s) > 1/2$ 时，$zeta_B(s)$ 收敛，并且

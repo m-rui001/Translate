@@ -54,7 +54,7 @@
   canvas({
     import draw: *
     // 背景面板
-    rect((-3.05, -3.6), (3.05, 3.05), fill: rgb("#eef1f5"), stroke: none, radius: 0.1)
+    rect((-3.25, -4.35), (3.25, 4.02), fill: rgb("#eef1f5"), stroke: none, radius: 0.1)
     // 坐标轴
     line((0, 0), (0, 4.05), mark: (end: "stealth", fill: luma(40)), stroke: 1.0pt + luma(40))
     line((0, 0), (0, -4.35), mark: (end: "stealth", fill: luma(40)), stroke: 1.0pt + luma(40))
@@ -241,7 +241,7 @@
     content((0.55, 2.45), anchor: "center", angle: -42deg, text(size: 7.4pt, weight: "bold", fill: c-main-d)[仍主要立足本国])
     content((0.35, 5.72), anchor: "center", angle: -48deg, text(size: 7.4pt, weight: "bold", fill: c-main-d)[强有力侨民])
     content((3.18, 7.95), anchor: "center", angle: -42deg, text(size: 7.4pt, weight: "bold", fill: c-main-d)[传统跨国型])
-    content((6.78, 8.95), anchor: "center", angle: -28deg, text(size: 7.4pt, weight: "bold", fill: c-main-d)[新跨国枢纽])
+    content((7.75, 9.55), anchor: "center", angle: -28deg, text(size: 7.4pt, weight: "bold", fill: c-main-d)[新跨国枢纽])
     content((8.32, 4.86), anchor: "center", angle: 36deg, text(size: 7.4pt, weight: "bold", fill: c-main-d)[劳动力输出型])
     // 圆内/圆外节点
     cnode(2.05, 1.55, "阿曼")

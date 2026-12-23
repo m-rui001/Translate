@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "../figures/figures.typ": *
 
-#chapter-head-cn("6", "非正式国际治理的供给：全球治理中的层级加网络", "The Supply of Informal International Governance: Hierarchy plus Networks in Global Governance", "迈克尔·W·马努拉克　邓肯·斯奈德尔（Michael W. Manulak and Duncan Snidal）")
+#chapter-head-cn("6", [非正式国际治理的供给：全球治理中的#std.box[层级加网络]], "The Supply of Informal International Governance: Hierarchy plus Networks in Global Governance", "迈克尔·W·马努拉克　邓肯·斯奈德尔（Michael W. Manulak and Duncan Snidal）")
 #counter(footnote).update(0)
 
 国家日益偏好非正式国际合作形式。国际行为体正在编织错综复杂的跨政府网络（TGNs），渗透并穿透更正式的国家互动，同时创建更高层级的非正式政府间组织（IIGOs）。自 1990 年以来，非正式政府间组织数量急剧增长（从 27 个到 140 多个），而正式政府间组织（FIGOs）数量仅略有增加（从 320 个到 340 个），随后在新千年趋于平稳。#footnote[参见导论。关于非正式政府间组织与正式政府间组织定义和增长的比较，见 Vabulas and Snidal 2020。] 非正式网络和制度不包含有法律约束力的协定或官僚结构，如秘书处或组织总部。非正式承诺通常是“软性”和政治性的，依赖自愿实施。但非正式治理仍创造共享且一致的做法，构建参与者之间持续的关系。这使它们与纯粹临时的政策协调非常不同。

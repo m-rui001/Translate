@@ -226,6 +226,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Noto Sans SC", "Microsoft YaHei"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => block(above: 0.2em, below: 1.05em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 19.5pt, fill: accent)

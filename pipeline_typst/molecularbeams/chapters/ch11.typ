@@ -325,7 +325,7 @@ DT 借以消除某些量子方面的基本机制相当直接，这解释了该�
 
 于是对粒子位置的测量由对角元给出：
 
-#eqn("19", $ rho_S (x, x) = |alpha|^2 |psi_1 (x)|^2 + |beta|^2 |psi_2 (x)|^2 + 2 op("Re") [alpha beta^* psi_1 (x) psi_2^* (x) chevron.l E_2 | E_1 chevron.r], $)
+#eqn("19", $ rho_S (x, x) = |alpha|^2 |psi_1 (x)|^2 + |beta|^2 |psi_2 (x)|^2 + 2 op(chem("Re")) [alpha beta^* psi_1 (x) psi_2^* (x) chevron.l E_2 | E_1 chevron.r], $)
 
 其中“最后一项代表干涉贡献”。DT 的假设是，一般而言环境态相互正交，因此干涉项消失。更重要的是，由式 (18) 可知非对角项消失，只剩下对角密度矩阵。由式 (19) 可知它有两个“经典”项，被解释为经典概率。
 

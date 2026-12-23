@@ -67,15 +67,15 @@ $ O ≃ mat(R, R; p, R) subset.eq M_2(F) ≃ B $]
 我们先证明 $(arrow.r.double)$。设 $O$ 是极值的，并令 $J = rad O$ 且 $O' = O_L(J)$。由推论 20.5.5，$J$ 作为 $O$-理想是拓扑幂零的，因此作为 $O'$-理想也具有同样性质，并且 $J subset.eq rad O'$，所以 $O'$ 根覆盖 $O$。由于 $O$ 是极值的，我们得到 $O' = O$。右侧的论证完全相同。
 
 接下来证明 $(le)$。令 $J = rad O$，设 $O = O_L(J)$；令 $O'$ 根覆盖 $O$，并令 $J' = rad O'$。作为格，我们有 $p^s O' subset.eq J$，其中 $s > 0$；由定理 20.5.1，对于某个 $r > 0$，有 $(J')^r subset.eq p O'$。将这些关系合在一起，得到对于某个 $t > 0$，
-$ (J')^t subset.eq J $。
+$ (J')^t subset.eq J 。$
 假设 $t > 1$。由于 $O'$ 根覆盖 $O$，有 $J subset.eq J'$；因而
 $ J(J')^(t-1) subset.eq (J')^t subset.eq J $
 并且
-$ (J')^(t-1) subset.eq O_R(J) = O $。
+$ (J')^(t-1) subset.eq O_R(J) = O 。$
 但是，由于
-$ ((J')^(t-1))^t subset.eq (J')^t subset.eq J $，
+$ ((J')^(t-1))^t subset.eq (J')^t subset.eq J ，$
 根据推论 20.5.5，有 $(J')^(t-1) subset.eq J$。如此继续下去，我们得到 $t = 1$ 且 $J' subset.eq J$。因此 $J = J'$，并且
-$ O = O_L(J) = O_L(J') = O' $，
+$ O = O_L(J) = O_L(J') = O' ，$
 故 $O$ 是极值的。□
 
 #lem("21.2.4")[设 $O$ 是一个 $R$-序，且 $O' subset.eq B$ 是包含 $O$ 的一个 $R$-序。令 $J' := rad O'$。则 $O + J'$ 是一个根覆盖 $O$ 的 $R$-序。如果进一步有 $J' subset.eq O$，则 $J' subset.eq J$。]
@@ -94,9 +94,9 @@ $ O = O_L(J) = O_L(J') = O' $，
 #lem("21.2.7")[设 $B$ 是 $F$ 上的除代数，且令 $O subset.eq B$ 为极值序。则 $O$ 是极大序。]
 
 *证明.* 回忆 13.3.7。包含 $O$ 的赋值环 $O' supset.eq O$ 具有唯一的极大双边理想
-$ J' = rad O' = O' backslash (O')^times $，
+$ J' = rad O' = O' backslash (O')^times ，$
 所以 $O'/J'$ 是一个域。由 (21.2.6)，有 $J' subset.eq J$，但于是
-$ J/J' = {0} subset.eq O'/J' $，
+$ J/J' = {0} subset.eq O'/J' ，$
 从而 $J = J'$。因此 $O'$ 根覆盖 $O$，而由于 $O$ 是极值的，故 $O = O'$。□
 
 #rem("21.2.8")[我们暂不在第 21.2 节中给出局部极值序的显式描述：我们只在 21.3.1 中对 $B ≃ M_n(F)$ 给出了一个构造。通过考虑自由左 $D$-模中的格，这些结果可以推广到 $B ≃ M_n(D)$，其中 $D$ 是 $F$ 上的除代数；参见 Reiner [Rei2003, Theorem 39.14]。]
@@ -108,28 +108,28 @@ $ J/J' = {0} subset.eq O'/J' $，
 *21.3.1.* 设 $V$ 是有限维 $F$-向量空间，且令 $B = End_F(V)$；于是 $V$ 是一个单 $B$-模。设 $M subset.eq V$ 是一个 $R$-格。由引理 10.5.4，$Lambda := End_R(M)$ 是一个极大 $R$-序；我们有 $rad Lambda = p Lambda$。
 
 选取 $M$ 的一组基，我们得到
-$ Lambda ≃ M_n(R) subset.eq M_n(F) ≃ B $，
+$ Lambda ≃ M_n(R) subset.eq M_n(F) ≃ B ，$
 并且 $rad Lambda = M_n(p)$。
 
 现在令 $Z := M tensor_R k = M/p M$。于是 $Z$ 是 $k$ 上的有限维向量空间。令
 $ E: {0} = Z_0 subset Z_1 subset dots.c Z_(s-1) subset Z_s = Z $
 为一个（部分）旗标，即一个严格递增的 $k$-向量空间序列。定义
-$ O_L(E) := { alpha in Lambda : alpha Z_i subset.eq Z_i : i = 0, dots, s } $。
+$ O_L(E) := { alpha in Lambda : alpha Z_i subset.eq Z_i : i = 0, dots, s } 。$
 
 等价地，令 $M_i$ 为投影 $M arrow.r Z$ 下 $Z_i$ 的原像；于是有一列
 #eqn("21.3.2")[$p M = M_0 subset M_1 subset dots.c M_(s-1) subset M_s = M$ \ $ p M = M_0 subset M_1 subset dots.c M_(s-1) subset M_s = M $]
 并且
-$ O_L(E) = { alpha in Lambda : alpha M_i subset.eq M_i : i = 0, dots, s } $。
+$ O_L(E) = { alpha in Lambda : alpha M_i subset.eq M_i : i = 0, dots, s } 。$
 
 #lem("21.3.3")[$O_L(E) subset.eq Lambda$ 是一个 $R$-序，并且
-$ rad O_L(E) = { alpha in Lambda : alpha Z_i subset.eq Z_(i-1) } = { alpha in Lambda : alpha M_i subset.eq M_(i-1) } $。]
+$ rad O_L(E) = { alpha in Lambda : alpha Z_i subset.eq Z_(i-1) } = { alpha in Lambda : alpha M_i subset.eq M_(i-1) } 。$]
 
 *证明.* $O_L(E)$ 是一个序这一点，与引理 10.2.7 的证明相同。
 
 对于根的陈述，令
-$ J = { alpha in Lambda : alpha Z_i subset.eq Z_(i-1) } $。
+$ J = { alpha in Lambda : alpha Z_i subset.eq Z_(i-1) } 。$
 则 $J subset.eq O_L(E)$ 是一个双边理想。沿着旗标逐步作用，有 $J^s subset.eq p Lambda$，所以由推论 20.5.5，$J subset.eq rad O_L(E)$。反过来，
-$ O_L(E)/J ≃ plus_(i=1)^s End_k(Z_i/Z_(i-1)) $，
+$ O_L(E)/J ≃ plus_(i=1)^s End_k(Z_i/Z_(i-1)) ，$
 其中每个因子都是单的，因此其直和是（雅各布森）半单的；所以 $J subset.eq rad O_L(E)$，从而等号成立。□
 
 === 21.3　极值序的显式描述

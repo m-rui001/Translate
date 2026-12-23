@@ -42,12 +42,12 @@
 #tabcap[表 1　用于生成研究数据集的图像对描述]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 4fr),
     align: (left, center),
     stroke: none,
     inset: 2.6pt,
-    text(size: 8pt)[
+    
       table.header([*编号*], [*事前时间（月-日，时:分 UTC）*], [*事后时间（月-日，时:分 UTC）*], [*覆盖范围（左上 lat/lon；右下 lat/lon）*], [*样本数*]),
       table.hline(stroke: 0.5pt),
       [IW01], [08-05, 00:26], [08-29, 00:26], [29.5°N, 96.75°W；28.75°N, 95.0°W], [1973],
@@ -57,8 +57,8 @@
       [IW05], [08-18, 12:22], [08-30, 12:22], [30.5°N, 97.0°W；29.25°N, 94.75°W], [2184],
       [SM01], [08-23, 12:30], [09-04, 12:30], [30.25°N, 96.25°W；29.0°N, 95.25°W], [993],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -116,12 +116,12 @@ SARCFMNet 模型有两项专为海岸洪水制图定制的修改：
 #tabcap[表 2　训练好的 SARCFMNet 模型在数据集上的性能]
 
 #figure(
-  table(
+  text(size: 7.7pt, table(
     columns: (auto, 5fr),
     align: (left, center, center, center, center),
     stroke: none,
     inset: 2.4pt,
-    text(size: 7.7pt)[
+    
       table.header([*子集*], [*VV+Diff（精度/召回/精度/F1）*], [*VH+Diff*], [*DUAL+Diff*], [*DUAL+Diff\_SD2D0.5*]),
       table.hline(stroke: 0.5pt),
       [IW01], [0.9677 / 0.8045 / 0.8922 / 0.8461], [0.9651 / 0.7226 / 0.9489 / 0.8204], [0.9754 / 0.8388 / 0.9313 / 0.8826], [0.9810 / 0.8849 / 0.9393 / 0.9113],
@@ -138,8 +138,8 @@ SARCFMNet 模型有两项专为海岸洪水制图定制的修改：
       table.hline(stroke: 0.4pt),
       [加权平均], [0.9681 / 0.8306 / 0.7363 / 0.7727], [0.9771 / 0.8219 / 0.8649 / 0.8313], [0.9800 / 0.9098 / 0.8230 / 0.8588], [0.9842 / 0.9118 / 0.8575 / 0.8815],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -182,20 +182,20 @@ SM01、IW01、IW04 和 IW05 的制图产品存在重叠区域，在该区域进�
 #tabcap[表 3　风影响的玩具实验结果]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 4fr),
     align: (left, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*测试子集*], [*IW01\_selected 训练（精度/召回/精度）*], [*IW03\_selected 训练（精度/召回/精度）*]),
       table.hline(stroke: 0.5pt),
       [IW01 测试], [0.9875 / 0.9405 / 0.9459], [0.9599 / 0.6722 / 0.9502],
       table.hline(stroke: 0.3pt),
       [IW03 测试], [0.9596 / 0.9252 / 0.7186], [0.9887 / 0.9441 / 0.9347],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -206,12 +206,12 @@ SM01、IW01、IW04 和 IW05 的制图产品存在重叠区域，在该区域进�
 #tabcap[表 4　成本敏感损失的玩具实验结果]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 4fr),
     align: (left, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*损失/设置*], [*IW01\_selected 训练，IW01 测试（精度/召回/精度）*], [*IW03\_selected 训练，IW03 测试（精度/召回/精度）*]),
       table.hline(stroke: 0.5pt),
       [BCE], [0.9875 / 0.9405 / 0.9459], [0.9887 / 0.9441 / 0.9347],
@@ -219,8 +219,8 @@ SM01、IW01、IW04 和 IW05 的制图产品存在重叠区域，在该区域进�
       [$F_beta$（$beta = 2$）], [0.9741 / 0.9724 / 0.8242], [0.9540 / 0.9808 / 0.6720],
       [$F_beta$（$beta = 0.5$）], [0.9835 / 0.8838 / 0.9635], [0.9798 / 0.8374 / 0.9372],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 

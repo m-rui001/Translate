@@ -21,7 +21,7 @@
 s 与 p 下标表示光的偏振：s 垂直于传播方向，p 平行。多数光线追踪器忽略光的偏振，简单地对两式取平均，得到最终反射强度 R = (Rs + Rp)\/2。
 
 #heading(level: 2)[9.3　Schlick 近似]
-Fresnel 方程精确但计算复杂。计算机图形学中常改用更简单的近似——Schlick 近似：R(θi) = R0 + (1 – R0)(1 – cos θi)^5，　(9.3)　其中 θi 仍为入射光线角度，R0 为材料在法向入射时的反射率（代入 θi = 0 即可验证）。Schlick 近似的代码如下：
+Fresnel 方程精确但计算复杂。计算机图形学中常改用更简单的近似——Schlick 近似：$R(θ_i) = R_0 + (1 – R_0)(1 – cos θ_i)^5$，　(9.3)　其中 θi 仍为入射光线角度，R0 为材料在法向入射时的反射率（代入 θi = 0 即可验证）。Schlick 近似的代码如下：
 
 ```
    /** Compute reflectance , given the cosine of the angle of incidence and the
@@ -47,7 +47,7 @@ Schlick 近似比完整 Fresnel 方程计算快得多。在优化实现中，它
 #fig([图 9-2], [铝在 450 nm 波长下，复 Fresnel 方程（品红）、Schlick 近似（绿）与重新参数化的 Schlick–Lazányi 近似（青）给出的反射率。], image("../figures/ch09_fig05.png", width: 11.98cm))
 #align(center, image("../figures/ch09_eq06.png", width: 11.46cm))
 #note([波长,a 为标量值。])
-……电介质。实践中最简单且效果良好的选择，是对 R0 使用 RGB 颜色值（而非式 9.3 中的标量值），以近似可见光谱上不同的反射行为；使用 RGB 颜色还允许用同一材质着色器同时评估金属与电介质的反射强度。即便使用 RGB 颜色，Schlick 近似对导体计算时仍可能误差显著，尤其在掠射角（Gulbrandsen \[1\] 给出了专门处理掠射角的参数化）。该误差可用 Lazányi–Schlick 近似 \[3\] 减小：它在 RGB Schlick 近似中增加一个误差项以考虑金属：R(θi) = R0 + (1 – R0)(1 – cos θi)^5 – a cos θi (1 – cos θi)^α，　(9.8)　其中 R0 为法向入射的 RGB 反射率，a 与 α 为可配置参数；可使用默认 α = 6。
+……电介质。实践中最简单且效果良好的选择，是对 R0 使用 RGB 颜色值（而非式 9.3 中的标量值），以近似可见光谱上不同的反射行为；使用 RGB 颜色还允许用同一材质着色器同时评估金属与电介质的反射强度。即便使用 RGB 颜色，Schlick 近似对导体计算时仍可能误差显著，尤其在掠射角（Gulbrandsen \[1\] 给出了专门处理掠射角的参数化）。该误差可用 Lazányi–Schlick 近似 \[3\] 减小：它在 RGB Schlick 近似中增加一个误差项以考虑金属：$R(θ_i) = R_0 + (1 – R_0)(1 – cos θ_i)^5 – a cos θ_i (1 – cos θ_i)^α$，　(9.8)　其中 R0 为法向入射的 RGB 反射率，a 与 α 为可配置参数；可使用默认 α = 6。
 
 #note([脚注 3:式 9.8 给出 RGB Schlick 近似的误差项(与 Hoffman \[2\] 一致),与 Lazányi 和 Szirmay-Kalos \[3\] 以 η、κ 参数化的原始论文略有不同。])
 参数 a 按材质基于 Lazányi 误差项最大处角度的 Fresnel 反射率计算。a 的精确方程及 alpha 默认值的推导见 Hoffman \[2\]。Lazányi–Schlick 近似代码如下：

@@ -18,8 +18,7 @@
 
 可以通过某种状态变换等价地变换为以下能控性分解形式：
 
-#eqn("12.2", $ {dot(x)_1 = A_1 x_1 + A_12 x_2 + B_1 u\
-dot(x)_2 = A_2 x_2 \, $)
+#eqn("12.2", $ cases(dot(x)_1 = A_1 x_1 + A_12 x_2 + B_1 u, dot(x)_2 = A_2 x_2) $)
 
 其中第一个子系统是可控子系统，$(A_1 \, B_1)$ 能控，第二个是不可控子系统。这种分解形式属于本章将要讨论的所谓 I 型系统的格式。
 
@@ -35,8 +34,7 @@ dot(x)_2 = A_2 x_2 \, $)
 
 *例 12.2* 考虑以下系统：
 
-#eqn("12.4", $ {dot.double(x) = dot(x) + sin (x - y) + u\
-dot.double(y) = dot(y) + u \, $)
+#eqn("12.4", $ cases(dot.double(x) = dot(x) + sin (x - y) + u, dot.double(y) = dot(y) + u) $)
 
 其中 $u$ 是标量控制输入。引入变量变换
 
@@ -44,8 +42,7 @@ dot.double(y) = dot(y) + u \, $)
 
 我们可以将系统 (12.4) 等价地转换为以下形式：
 
-#eqn("12.5", $ {dot.double(x) = dot(x) + sin z + u\
-dot.double(z) = dot(z) + sin z \, $)
+#eqn("12.5", $ cases(dot.double(x) = dot(x) + sin z + u, dot.double(z) = dot(z) + sin z) $)
 
 这也属于 I 型系统，因为 (12.5) 中的第二个子系统是自治的（不受控制）。由于 (12.5) 中的不可控子系统可以很容易地证明是不稳定的，因此原系统 (12.4) 不可镇定 $triangle.filled.small.l$
 
@@ -55,13 +52,13 @@ dot.double(z) = dot(z) + sin z \, $)
 
 #eqn("12.6", $ x_k^((mu_k)) |_(k = 1 tilde.op eta) = tilde(f) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) + tilde(B) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) u \, $)
 
-其中 $u in bb(R)^r$ 是控制向量，$mu_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组正整数，$x_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组向量，且 $r_k \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组正整数，满足
+其中 $u in bb(R)^r$ 是控制向量，$mu_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组正整数，$x_k in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组向量，且 $r_k \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组正整数，满足
 
 #eqn("12.7", $ r_1 + r_2 + dots.h.c + r_eta = r \, $)
 
-$tilde(f)_k (dot.op) in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一组非线性向量函数，且 $tilde(B) (dot.op) in bb(R)^(r times r)$ 是满足以下全驱假设的矩阵函数。
+$tilde(f)_k (dot.op) in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta $ 是一组非线性向量函数，且 $tilde(B) (dot.op) in bb(R)^(r times r)$ 是满足以下全驱假设的矩阵函数。
 
-*假设 12.1* $det tilde(B) (X \, t) eq.not 0 upright(" or ") oo \, upright(" for all ") X in bb(R)^(𝜘_0) \,$ 且 $t gt.eq 0$，其中
+*假设 12.1* $det tilde(B) (X \, t) eq.not 0 upright("或") oo \, upright("对所有") X in bb(R)^(𝜘_0) $ 且 $t gt.eq 0$，其中
 
 #eq0($ 𝜘_0 = sum_(i = 1)^eta mu_i r_i . $)
 
@@ -71,7 +68,7 @@ $tilde(f)_k (dot.op) in bb(R)^(r_k) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 是一�
 
 上述假设 12.1 变为
 
-*假设 12.2* $det B (X \, t) eq.not 0$$upright("or ") oo$,$upright("for all ") X in bb(R)^(n r)$，且 $t gt.eq 0$。
+*假设 12.2* $det B (X \, t) eq.not 0$$upright("或") oo$，$upright("对所有") X in bb(R)^(n r)$，且 $t gt.eq 0$。
 
 由线性系统理论可知，可镇定的线性系统可以分解为一个能控子系统和一个稳定的不可控子系统。类似的事实对非线性系统也成立。
 
@@ -85,7 +82,7 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) & = tilde(g) (z_k^((0 tilde.op gamma_k - 1
  &  & + tilde(B) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) u \,\
 z_k^((gamma_k)) |_(k = 1 tilde.op xi) & = tilde(g) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) \, $)
 
-其中 $gamma_k \,$$k = 1 \, 2 \, dots.h \, xi \,$ 是一组正整数，$z_k in bb(R)^(l_k) \,$$k = 1 \, 2 \, dots.h \, xi \,$ 是一组适当维数的向量，$med tilde(f) (dot.op)$ 和 $tilde(g) (dot.op)$ 是两个非线性向量函数，而其他变量如前所述。要求 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 与 $x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta)$ 相互独立。在此要求下，额外子系统 (12.10) 显然是一个孤立无强迫的子系统。
+其中 $gamma_k \,$$k = 1 \, 2 \, dots.h \, xi $ 是一组正整数，$z_k in bb(R)^(l_k) \,$$k = 1 \, 2 \, dots.h \, xi $ 是一组适当维数的向量，$med tilde(f) (dot.op)$ 和 $tilde(g) (dot.op)$ 是两个非线性向量函数，而其他变量如前所述。要求 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 与 $x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta)$ 相互独立。在此要求下，额外子系统 (12.10) 显然是一个孤立无强迫的子系统。
 
 子系统 (12.10) 在非线性时的稳定性是复杂的。注意形如 (12.10) 的系统总可以转化为状态空间形式。关于形如 (12.10) 的高阶系统的稳定性，我们作如下约定。
 
@@ -97,11 +94,11 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) & = tilde(g) (z_k^((0 tilde.op gamma_k - 1
 
 此外，还施加如下全驱假设。
 
-*假设 12.4* 对所有 $det tilde(B) (X \, z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) eq.not 0$$oo$ 和 $X in bb(R)^(𝜘_0) \,$，有 $t gt.eq 0 \,$ 或 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \,$，其中 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 是子系统 (12.10) 的解。
+*假设 12.4* 对所有 $det tilde(B) (X \, z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) eq.not 0$$oo$ 和 $X in bb(R)^(𝜘_0) $，有 $t gt.eq 0 $ 或 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) $，其中 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 是子系统 (12.10) 的解。
 
-根据 Duan (2021g, 2023b)，在假设 12.4 下，另外，如果整个 I 型系统 (12.9)–(12.10) 不能再进一步转换为另一个 I 型系统，且其中全驱子系统的阶数高于 FAS (12.9) 的阶数，那么 (12.9) 中的 FAS 表示能控子系统，而 (12.10) 表示不能控子系统，变量 $z_k (t) \,$$k = 1 \, 2 \, dots.h \, xi \,$ 称为不能控变量。此外，如果不能控子系统 (12.10) 在同一意义下稳定，则整个系统 (12.9)–(12.10) 称为在某种意义下可镇定。请注意，在某些情况下，I 型系统可能仍然是完全能控的，也就是说，它仍然可以被进一步转换为一个 FAS。
+根据 Duan (2021g, 2023b)，在假设 12.4 下，另外，如果整个 I 型系统 (12.9)–(12.10) 不能再进一步转换为另一个 I 型系统，且其中全驱子系统的阶数高于 FAS (12.9) 的阶数，那么 (12.9) 中的 FAS 表示能控子系统，而 (12.10) 表示不能控子系统，变量 $z_k (t) \,$$k = 1 \, 2 \, dots.h \, xi $ 称为不能控变量。此外，如果不能控子系统 (12.10) 在同一意义下稳定，则整个系统 (12.9)–(12.10) 称为在某种意义下可镇定。请注意，在某些情况下，I 型系统可能仍然是完全能控的，也就是说，它仍然可以被进一步转换为一个 FAS。
 
-当 $eta = 1 \,$ 时，上述系统 (12.9)–(12.10) 显然简化为如下形式：
+当 $eta = 1 $ 时，上述系统 (12.9)–(12.10) 显然简化为如下形式：
 
 #eqn("12.11", $ x^((n)) & = f (x^((0 tilde.op n - 1)) \, z^((0 tilde.op m - 1)) \, t) + B (x^((0 tilde.op n - 1)) \, z^((0 tilde.op m - 1)) \, t) u \,\
 z^((m)) & = g (z^((0 tilde.op m - 1)) \, t) . $)
@@ -115,18 +112,15 @@ z^((m)) & = g (z^((0 tilde.op m - 1)) \, t) . $)
 
 *假设 12.5* 子系统 (12.12) 在原点处是 GUA 稳定的。
 
-*假设 12.6* 对所有 $det B (X \, z^((0 tilde.op m - 1)) \, t) eq.not 0$$oo$ 和 $X in bb(R)^(n r) \,$，有 $t gt.eq 0 \,$ 或 $z^((0 tilde.op m - 1))$，其中 $z^((0 tilde.op m - 1))$ 是子系统 (12.12) 的解。
+*假设 12.6* 对所有 $det B (X \, z^((0 tilde.op m - 1)) \, t) eq.not 0$$oo$ 和 $X in bb(R)^(n r) $，有 $t gt.eq 0 $ 或 $z^((0 tilde.op m - 1))$，其中 $z^((0 tilde.op m - 1))$ 是子系统 (12.12) 的解。
 
 当假设 12.4 满足时，我们可以仅基于 FAS (12.9) 为 I 型系统 (12.9)–(12.10) 设计如下控制器 [见 Duan (2021g, 2023b)]：
 
-#eqn("12.13", $ {u = - tilde(B)^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) u'\
-u' = tilde(f) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) + u^(*)\
-u^(*) = mat(delim: "[", u_1^(*); u_2^(*); dots.v; u_eta^(*)) \, med u_k^(*) = [A_k]_(0 tilde.op mu_k - 1) x_k^((0 tilde.op mu_k - 1)) \, $)
+#eqn("12.13", $ cases(u = - tilde(B)^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) u', u' = tilde(f) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) + u^(*), u^(*) = mat(delim: "[", u_1^(*); u_2^(*); dots.v; u_eta^(*)) \, med u_k^(*) = [A_k]_(0 tilde.op mu_k - 1) x_k^((0 tilde.op mu_k - 1))) $)
 
 并得到如下闭环系统：
 
-#eqn("12.14", $ {x_k^((mu_k)) + \[ A_k \]_(0 tilde.op mu_k - 1) x_k^((0 tilde.op mu_k - 1)) = 0 \, quad k = 1 \, 2 \, dots.h \, eta\
-z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) \, $)
+#eqn("12.14", $ cases(x_k^((mu_k)) + \[ A_k \]_(0 tilde.op mu_k - 1) x_k^((0 tilde.op mu_k - 1)) = 0 \, quad k = 1 \, 2 \, dots.h \, eta, z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t)) $)
 
 如果系数矩阵 $\[ A_k \]_(0 tilde.op mu_k - 1) \, k = 1 \, 2 \, dots.h \, eta$ 被选择得使 (12.14) 中的线性系统渐近稳定，则其显然是 GUA 稳定的。然而，当 FAS (12.9) 受到不确定性影响时，该控制器 (12.13) 可能不起作用，因为在这种情况下，闭环系统 (12.14) 中所得到的第一子系统不再是一个独立的线性子系统，而可能受到 $z_k^((0 tilde.op gamma_k - 1))$ 的影响。这就引出了将在下一节中描述的鲁棒镇定问题。
 
@@ -136,10 +130,9 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1))
 
 项时，在状态空间表述中，相应问题是镇定以下系统：
 
-#eqn("12.15", $ {dot(x) = f (x \, z) + Delta f (x \, z) + B (x \, z) u\
-dot(z) = g (z) \, $)
+#eqn("12.15", $ cases(dot(x) = f (x \, z) + Delta f (x \, z) + B (x \, z) u, dot(z) = g (z)) $)
 
-其中 $x in bb(R)^(n_1)$ 和 $z in bb(R)^(n_2)$ 是系统状态向量，$u in bb(R)^r \,$$(r < n_1) \,$ 是系统输入向量。即使对于这样一个简化版本，我们也都知道，除非对函数 $f (x \, z) \,$$g (z)$ 和 $B (x \, z)$ 以及对扰动 $Delta f (x \, z)$ 施加一系列严格条件，否则该问题通常不可解。
+其中 $x in bb(R)^(n_1)$ 和 $z in bb(R)^(n_2)$ 是系统状态向量，$u in bb(R)^r \,$$(r < n_1) $ 是系统输入向量。即使对于这样一个简化版本，我们也都知道，除非对函数 $f (x \, z) \,$$g (z)$ 和 $B (x \, z)$ 以及对扰动 $Delta f (x \, z)$ 施加一系列严格条件，否则该问题通常不可解。
 
 在本章余下部分，进一步考虑利用全状态反馈对时变非线性不确定 I 型系统进行镇定。与 Duan (2021g) 中一样，所考虑的不确定 I 型系统也由一个能控子系统和一个不能控子系统组成，但能控子系统由具有不确定性的单阶或多阶时变非线性时滞 FAS 建模。不能控子系统，即无强迫子系统，被假设为 GUA 稳定。
 
@@ -175,8 +168,7 @@ dot(z) = g (z) \, $)
 
 考虑以下不确定 I 型系统的镇定：
 
-#eqn("12.16", $ {x_k^((mu_k)) |_(k = 1 tilde.op eta) = tilde(f) (dot.op) + Delta tilde(f) (dot.op) + tilde(B) (dot.op) u + tilde(h) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi))\
-z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) \, $)
+#eqn("12.16", $ cases(x_k^((mu_k)) |_(k = 1 tilde.op eta) = tilde(f) (dot.op) + Delta tilde(f) (dot.op) + tilde(B) (dot.op) u + tilde(h) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)), z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t)) $)
 
 其中
 
@@ -184,12 +176,12 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1))
 
 是系统中的非线性不确定性，并且满足以下假设：
 
-*假设 12.7* 存在两组非负函数 $tilde(rho)_i (dot.op)$ 和 $tilde(sigma)_i (dot.op) \,$$i = 1 \, 2 \, dots.h \, eta \,$，使得非线性不确定性 $Delta tilde(f)_i (dot.op) in bb(R)^(r_i)$ 满足
+*假设 12.7* 存在两组非负函数 $tilde(rho)_i (dot.op)$ 和 $tilde(sigma)_i (dot.op) \,$$i = 1 \, 2 \, dots.h \, eta $，使得非线性不确定性 $Delta tilde(f)_i (dot.op) in bb(R)^(r_i)$ 满足
 
 #eqn("12.18", $ ∥Delta tilde(f)_i (dot.op)∥ & lt.eq & tilde(rho)_i (dot.op) ∥x_i^((0 tilde.op mu_i - 1))∥ + tilde(sigma)_i (dot.op) kappa_i (∥z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)∥) \,\
  &  & med med med med med med i = 1 \, 2 \, dots.h \, eta \, $)
 
-其中 $kappa_i (dot.op) \,$$i = 1 \, 2 \, dots.h \, eta \,$ 是一组适当选择的 $cal(K)_oo$ 函数。
+其中 $kappa_i (dot.op) \,$$i = 1 \, 2 \, dots.h \, eta $ 是一组适当选择的 $cal(K)_oo$ 函数。
 
 非线性函数
 
@@ -197,7 +189,7 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1))
 
 在 (12.16) 中需要满足以下假设。
 
-*假设 12.8* $tilde(h)_i (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)) \,$$i = 1 \, 2 \, dots.h \, eta \,$ 是一系列 $cal(K)_oo$-有界函数。
+*假设 12.8* $tilde(h)_i (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)) \,$$i = 1 \, 2 \, dots.h \, eta $ 是一系列 $cal(K)_oo$-有界函数。
 
 基于上述描述，本章要解决的主要问题可以描述如下。
 
@@ -209,8 +201,7 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1))
 
 显然，不确定 I 型系统 (12.16) 的一个极其特殊的形式如下：
 
-#eqn("12.21", $ {x^((n)) = f (dot.op) + Delta f (dot.op) + B (dot.op) u + h (z^((0 tilde.op m - 1)))\
-z^((m)) = g (z^((0 tilde.op m - 1)) \, t) \, $)
+#eqn("12.21", $ cases(x^((n)) = f (dot.op) + Delta f (dot.op) + B (dot.op) u + h (z^((0 tilde.op m - 1))), z^((m)) = g (z^((0 tilde.op m - 1)) \, t)) $)
 
 此时控制器 (12.20) 变为
 
@@ -218,7 +209,7 @@ z^((m)) = g (z^((0 tilde.op m - 1)) \, t) \, $)
 
 此外，在这种情况下，假设 12.7 和 12.8 变为
 
-*假设 12.9* 存在两个非负函数 $rho (dot.op)$,$sigma (dot.op) \,$ 使得
+*假设 12.9* 存在两个非负函数 $rho (dot.op)$,$sigma (dot.op) $ 使得
 
 #eq0($ ∥Delta f (dot.op)∥ lt.eq rho (dot.op) ∥x^((0 tilde.op n - 1))∥ + sigma (dot.op) kappa (∥z^((0 tilde.op m - 1))∥) \, $)
 
@@ -256,7 +247,7 @@ z^((m)) = g (z^((0 tilde.op m - 1)) \, t) \, $)
 
 #eqn("12.27", $ frac(partial V, partial t) + frac(partial V, partial x) f (x \, u \, t) lt.eq - alpha_3 (∥x∥) + alpha_4 (∥u∥) \, $)
 
-对所有 $x in bb(R)^n$、$u in bb(R)^r$ 和 $t gt.eq 0 \,$ 成立，其中 $alpha_i \,$$i = 1 tilde.op 4 \,$ 为 $cal(K)_oo$ 类函数，则系统 (12.23) 是输入到状态稳定的。
+对所有 $x in bb(R)^n$、$u in bb(R)^r$ 和 $t gt.eq 0 $ 成立，其中 $alpha_i \,$$i = 1 tilde.op 4 $ 为 $cal(K)_oo$ 类函数，则系统 (12.23) 是输入到状态稳定的。
 
 输入到状态稳定性概念的一个有趣应用出现在级联系统
 
@@ -278,12 +269,11 @@ dot(z) & = f_2 (z \, t) \, $)
 
 当将控制器 (12.20) 应用于不确定 I 型系统 (12.16) 时，闭环系统为
 
-#eqn("12.30", $ {x_k^((mu_k)) |_(k = 1 tilde.op eta) = tilde(f) (dot.op) + Delta tilde(f) (dot.op) + tilde(B) (dot.op) tilde(alpha) (dot.op) + tilde(h) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi))\
-z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) . $)
+#eqn("12.30", $ cases(x_k^((mu_k)) |_(k = 1 tilde.op eta) = tilde(f) (dot.op) + Delta tilde(f) (dot.op) + tilde(B) (dot.op) tilde(alpha) (dot.op) + tilde(h) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)), z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \, t) .) $)
 
 然后，根据引理 12.2，并结合约定 I，我们立即得到关于不确定 I 型系统 (12.16) 的鲁棒可镇定性的以下结果。
 
-*命题 12.1* 设假设 12.3–12.8 满足。则存在形式为 (12.20) 的控制器使不确定 I 型系统 (12.16) GUA 镇定，当且仅当存在形式为 (12.20) 的控制器使 (12.16) 中的不确定多阶全驱系统关于外部输入 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) \,$ 鲁棒输入到状态镇定。
+*命题 12.1* 设假设 12.3–12.8 满足。则存在形式为 (12.20) 的控制器使不确定 I 型系统 (12.16) GUA 镇定，当且仅当存在形式为 (12.20) 的控制器使 (12.16) 中的不确定多阶全驱系统关于外部输入 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi) $ 鲁棒输入到状态镇定。
 
 上述命题清楚地蕴含了对应于不确定单阶全驱系统 (12.21) 的以下推论。
 
@@ -313,7 +303,7 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1))
 
 === 12.3.1 单阶 FAS 情形
 
-为了给出本小节的主要结果，我们首先回顾引理 11.2：对于任意 $mu > 0$，存在一组矩阵 $A_i in med bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 \,$ 满足
+为了给出本小节的主要结果，我们首先回顾引理 11.2：对于任意 $mu > 0$，存在一组矩阵 $A_i in med bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 $ 满足
 
 #eqn("12.33", $ upright("Re") lambda_i (Phi (A_(0 tilde.op n - 1))) < - mu / 2 \, thin i = 1 \, 2 \, dots.h \, n r . $)
 
@@ -357,7 +347,7 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1))
 
 上述引理的证明见附录。
 
-进一步，若 $rho (dot.op) = sigma (dot.op) equiv 0$，则 $Theta = 0 \,$ 且 $Delta f (dot.op)$ 消失。因此上述引理直接给出以下推论。
+进一步，若 $rho (dot.op) = sigma (dot.op) equiv 0$，则 $Theta = 0 $ 且 $Delta f (dot.op)$ 消失。因此上述引理直接给出以下推论。
 
 *推论 12.2* 令 $A_(0 tilde.op n - 1) in bb(R)^(r times n r)$ 为满足(12.33)的矩阵，且 $h (z^((0 tilde.op m - 1)))$ 是 $cal(K)_oo$-有界函数。则以下系统
 
@@ -371,7 +361,7 @@ z_k^((gamma_k)) |_(k = 1 tilde.op xi) = tilde(g) (z_k^((0 tilde.op gamma_k - 1))
 
 === 12.3.2 多阶全驱系统情形
 
-令 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta \,$ 为一组给定的矩阵，满足
+令 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta $ 为一组给定的矩阵，满足
 
 #eqn("12.41", $ upright("Re") lambda_j (Phi ([A_i]_(0 tilde.op mu_i - 1))) lt.eq & - mu / 2 \, thin\
 j = & 1 \, 2 \, dots.h \, mu_i r_i \, thin i = 1 \, 2 \, dots.h \, eta \, $)
@@ -391,8 +381,7 @@ j = & 1 \, 2 \, dots.h \, mu_i r_i \, thin i = 1 \, 2 \, dots.h \, eta \, $)
 
 基于所定义的矩阵 $P_(L i) \, thin i = 1 \, 2 \, dots.h \, eta$，可为 (12.16) 中的不确定多阶全驱系统设计以下控制器：
 
-#eqn("12.43", $ {u = - tilde(B)^(- 1) (dot.op) (tilde(f) (dot.op) + u^(*)) \
-u^(*) = mat(delim: "[", u_1^(*); u_2^(*); dots.v; u_eta^(*)) \, thin u_i^(*) = ([A_i]_(0 tilde.op mu_i - 1) + Theta_i) x_i^((0 tilde.op mu_i - 1)) \, $)
+#eqn("12.43", $ cases(u = - tilde(B)^(- 1) (dot.op) (tilde(f) (dot.op) + u^(*)), u^(*) = mat(delim: "[", u_1^(*); u_2^(*); dots.v; u_eta^(*)) \, thin u_i^(*) = ([A_i]_(0 tilde.op mu_i - 1) + Theta_i) x_i^((0 tilde.op mu_i - 1))) $)
 
 其中
 
@@ -414,19 +403,19 @@ i = 1 \, 2 \, dots.h \, eta \, $)
 #eqn("12.46", $ dot(x)_i^((0 tilde.op mu_i - 1)) & = Phi ([A_i]_(0 tilde.op mu_i - 1)) x_i^((0 tilde.op mu_i - 1)) + mat(delim: "[", 0_(\( mu_i - 1 \) r_i); phi.alt_i (dot.op) + tilde(h)_i (dot.op)) \,\
  &  & med med med med i = 1 \, 2 \, dots.h \, eta . $)
 
-由于 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta \,$ 满足条件 (12.41)，存在一组正定矩阵 $P_i \, thin i = 1 \, 2 \, dots.h \, eta \,$ 满足李雅普诺夫不等式 (12.42)。则可为 (12.45) 中的每个子系统选择以下李雅普诺夫函数：
+由于 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta $ 满足条件 (12.41)，存在一组正定矩阵 $P_i \, thin i = 1 \, 2 \, dots.h \, eta $ 满足李雅普诺夫不等式 (12.42)。则可为 (12.45) 中的每个子系统选择以下李雅普诺夫函数：
 
 #eq0($ V_i = 1 / 2 (x_i^((0 tilde.op mu_i - 1)))^(upright(T)) P_i x_i^((0 tilde.op mu_i - 1)) \, thin i = 1 \, 2 \, dots.h \, eta . $)
 
 按照引理 12.3 证明中的相同步骤（见附录 B），我们可以证明 (12.45) 中的每个子系统关于外部输入 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 是输入到状态稳定的。总结起来，对于具有外部输入 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 的 (12.16) 中不确定全驱系统的鲁棒输入到状态镇定，我们得到以下结果。
 
-*定理 12.2* 设 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta \,$ 是一组满足 (12.41) 的矩阵，且假设 12.4–12.8 成立。那么，将 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 视为
+*定理 12.2* 设 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta $ 是一组满足 (12.41) 的矩阵，且假设 12.4–12.8 成立。那么，将 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 视为
 
 被视为系统输入，由 (12.43)–(12.44) 给出，其中 $epsilon in (0 \, 1)$ 是任意给定的数。
 
 根据命题 12.1，由上述结果立即得到以下推论，它给出了问题 12.1 的解。
 
-*推论 12.4* 设 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta \,$ 是一组满足 (12.41) 的矩阵，且假设 12.3–12.8 得到满足。进一步，设 $epsilon in (0 \, 1)$ 为任意给定的数。则控制律 (12.43)–(12.44) 鲁棒地 GUA 镇定不确定 I 型系统 (12.16)。
+*推论 12.4* 设 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta $ 是一组满足 (12.41) 的矩阵，且假设 12.3–12.8 得到满足。进一步，设 $epsilon in (0 \, 1)$ 为任意给定的数。则控制律 (12.43)–(12.44) 鲁棒地 GUA 镇定不确定 I 型系统 (12.16)。
 
 *注 12.2* 上述设计称为解耦设计，因为在闭环系统 (12.45) 中得到了 $eta$ 个（关于内部变量的）解耦子系统。第 3 章 [另见 Duan (2021g)] 也给出了非线性 FAS 控制器的耦合设计。我们指出，上述方法也可推广到耦合设计情形，在该情形中可导出具有外部输入 $z_k^((0 tilde.op gamma_k - 1)) |_(k = 1 tilde.op xi)$ 的整体耦合闭环系统 [另见 Duan (2022e, 2023c)]。
 
@@ -440,8 +429,7 @@ i = 1 \, 2 \, dots.h \, eta \, $)
 
 让我们限制函数 $f (dot.op)$ 和矩阵 $B (dot.op)$ 与 $z^((0 tilde.op m - 1))$ 无关，于是系统 (12.21) 变为
 
-#eqn("12.47", $ {x^((n)) = f (x^((0 tilde.op n - 1)) \, t) + Delta f (dot.op) + B (x^((0 tilde.op n - 1)) \, t) u + h (z^((0 tilde.op m - 1)))\
-z^((m)) = g (z^((0 tilde.op m - 1)) \, t) \, $)
+#eqn("12.47", $ cases(x^((n)) = f (x^((0 tilde.op n - 1)) \, t) + Delta f (dot.op) + B (x^((0 tilde.op n - 1)) \, t) u + h (z^((0 tilde.op m - 1))), z^((m)) = g (z^((0 tilde.op m - 1)) \, t)) $)
 
 其中矩阵 $B (x^((0 tilde.op n - 1)) \, t)$ 满足全驱假设 12.2，函数 $g (z^((0 tilde.op m - 1)) \, t)$ 和 $h (z^((0 tilde.op m - 1)))$ 仍分别满足假设 12.5 和 12.10，而关于非线性不确定性 $Delta f (dot.op)$ 的假设 12.9 变为
 
@@ -455,13 +443,11 @@ z^((m)) = g (z^((0 tilde.op m - 1)) \, t) \, $)
 
 *定理 12.3* 设 $A_(0 tilde.op n - 1) in bb(R)^(r times n r)$ 是满足 (12.33) 的矩阵，且假设 12.2、12.10 和 12.11 成立。则一个鲁棒输入到状态镇定不确定 FAS（12.47）的控制器由下式给出，其中 $z^((0 tilde.op m - 1))$ 被视为系统外部输入：
 
-#eqn("12.49", $ {u = - B^(- 1) (x^((0 tilde.op n - 1)) \, t) (f (x^((0 tilde.op n - 1)) \, t) + u^(*))\
-u^(*) = [A_(0 tilde.op n - 1) + Theta] x^((0 tilde.op n - 1)) \, $)
+#eqn("12.49", $ cases(u = - B^(- 1) (x^((0 tilde.op n - 1)) \, t) (f (x^((0 tilde.op n - 1)) \, t) + u^(*)), u^(*) = [A_(0 tilde.op n - 1) + Theta] x^((0 tilde.op n - 1))) $)
 
 其中
 
-#eqn("12.50", $ {Theta = frac(1, epsilon sigma_min^2 (P_L)) theta.alt P_L^(upright(T)) \( A_(0 tilde.op n - 1) \)\
-theta.alt = sigma_max^2 (P_L) rho (x^((0 tilde.op n - 1)) \, t) + 1 / 2 sigma^2 (x^((0 tilde.op n - 1)) \, t) \, $)
+#eqn("12.50", $ cases(Theta = frac(1, epsilon sigma_min^2 (P_L)) theta.alt P_L^(upright(T)) \( A_(0 tilde.op n - 1) \), theta.alt = sigma_max^2 (P_L) rho (x^((0 tilde.op n - 1)) \, t) + 1 / 2 sigma^2 (x^((0 tilde.op n - 1)) \, t)) $)
 
 其中 $epsilon in (0 \, 1)$ 是任意给定的数。
 
@@ -485,9 +471,9 @@ theta.alt = sigma_max^2 (P_L) rho (x^((0 tilde.op n - 1)) \, t) + 1 / 2 sigma^2 
 
 #eqn("12.52", $ ∥Delta B (dot.op) B^(- 1) (dot.op)∥ lt.eq c < 1 \, $)
 
-对所有变量 $x^((0 tilde.op n - 1)) \,$$z^((0 tilde.op m - 1)) \,$ 和 $t gt.eq 0$ 成立。
+对所有变量 $x^((0 tilde.op n - 1)) \,$$z^((0 tilde.op m - 1)) $ 和 $t gt.eq 0$ 成立。
 
-*假设 12.13* 存在两个非负函数 $rho_b (dot.op)$ 和 $sigma_b (dot.op) \,$ 使得
+*假设 12.13* 存在两个非负函数 $rho_b (dot.op)$ 和 $sigma_b (dot.op) $ 使得
 
 #eq0($ ∥Delta B (dot.op)∥ lt.eq rho_b (dot.op) ∥x^((0 tilde.op n - 1))∥ + sigma_b (dot.op) kappa_b (∥z^((0 tilde.op m - 1))∥) \, $)
 
@@ -559,7 +545,7 @@ $hat(sigma) (dot.op)$ 被视为系统外部输入，则系统 (12.54) 是输入�
 
 *定理 12.5* 设 $A_(0 tilde.op n - 1) in bb(R)^(r times n r)$ 是满足 (12.33) 的矩阵，且假设 12.2 和 12.11 成立。则通过将 $sigma (x^((0 tilde.op n - 1)) \, t)$ 置为零，由 (12.49)–(12.50) 给出一个鲁棒全局镇定不确定全驱系统 (12.60) 的控制器。
 
-容易注意到，在 $rho (x^((0 tilde.op n - 1)) \, t) equiv 0 \,$ 的情形下，不确定性 $Delta f (dot.op)$ 不存在，且全驱系统 (12.60) 变为以下确定性系统：
+容易注意到，在 $rho (x^((0 tilde.op n - 1)) \, t) equiv 0 $ 的情形下，不确定性 $Delta f (dot.op)$ 不存在，且全驱系统 (12.60) 变为以下确定性系统：
 
 #eqn("12.61", $ x^((n)) = f (dot.op) + B (dot.op) u \, $)
 
@@ -569,13 +555,13 @@ $hat(sigma) (dot.op)$ 被视为系统外部输入，则系统 (12.54) 是输入�
 
 因此，控制器 (12.62) 可作为上述全驱系统 (12.61) 的控制器。这显然是 Duan (2021g) 中命题 3.1 的直接推广，也是对 Duan (2023b) 中结果的重述。同时，由推论 12.1 可知，控制律 (12.62) GUA 镇定 I 型系统 (12.11)–(12.12)。这一事实清楚地解释了 Duan (2021g) 第 4.1 节中提出的可镇定性概念。
 
-从以上各节可以看出，我们对所提出的鲁棒镇定问题的解决方案在很大程度上依赖于满足 (12.33) 的参数矩阵 $A_(0 tilde.op n - 1)$，或满足 (12.41) 的一系列参数矩阵 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta \,$。现在在本小节中，让我们陈述这些参数矩阵的一个现有参数化解。
+从以上各节可以看出，我们对所提出的鲁棒镇定问题的解决方案在很大程度上依赖于满足 (12.33) 的参数矩阵 $A_(0 tilde.op n - 1)$，或满足 (12.41) 的一系列参数矩阵 $[A_i]_(0 tilde.op mu_i - 1) in bb(R)^(r_i times r_i mu_i) \, thin i = 1 \, 2 \, dots.h \, eta $。现在在本小节中，让我们陈述这些参数矩阵的一个现有参数化解。
 
 从上述结果可以看出，为满足条件 (12.33)，只需选择一个满足下式的矩阵 $F$
 
 #eqn("12.63", $ upright("Re") lambda_i (F) lt.eq - mu / 2 \, thin i = 1 \, 2 \, dots.h \, n r . $)
 
-显然，在 $F \,$ 的选择中存在相当多的自由度（DOFs），而另一方面我们还有参数矩阵 $Z \,$，它提供 $r^2 n$ 个自由度。所有这些自由度都可以进一步用于实现系统的附加性能 [参见，例如，Duan (1992a, 1993a)]。
+显然，在 $F $ 的选择中存在相当多的自由度（DOFs），而另一方面我们还有参数矩阵 $Z $，它提供 $r^2 n$ 个自由度。所有这些自由度都可以进一步用于实现系统的附加性能 [参见，例如，Duan (1992a, 1993a)]。
 
 == 12.5 两个说明性例子
 
@@ -583,15 +569,13 @@ $hat(sigma) (dot.op)$ 被视为系统外部输入，则系统 (12.54) 是输入�
 
 考虑以下系统：
 
-#eqn("12.64", $ {dot.double(x) = upright("tg") theta\
-dot.double(theta) = h (z) + Delta (x \, dot(x) \, dot(theta) \, z \, dot(z)) + u\
-dot.double(z) = - 5 dot(z) - 6 z \, $)
+#eqn("12.64", $ cases(dot.double(x) = upright("tg") theta, dot.double(theta) = h (z) + Delta (x \, dot(x) \, dot(theta) \, z \, dot(z)) + u, dot.double(z) = - 5 dot(z) - 6 z) $)
 
-其中 $x$ 和 $theta$ 是标量变量，$theta$ 满足 $lr(|theta|) < pi / 2 \,$，$u$ 是标量输入。非线性函数 $Delta (x \, dot(x) \, z \, dot(z))$ 是一个不确定性，它实际上给定为
+其中 $x$ 和 $theta$ 是标量变量，$theta$ 满足 $lr(|theta|) < pi / 2 $，$u$ 是标量输入。非线性函数 $Delta (x \, dot(x) \, z \, dot(z))$ 是一个不确定性，它实际上给定为
 
 #eq0($ Delta (dot.op) = 10^(- 2) (delta_1 dot(theta) - (delta_2 - 2 delta_1) x^2 z + 3 delta_2 dot(x) dot(z)^2) \, $)
 
-其中 $0 lt.eq delta_1 lt.eq 2 \,$，$- 1 lt.eq delta_2 lt.eq 2 .$
+其中 $0 lt.eq delta_1 lt.eq 2 $，$- 1 lt.eq delta_2 lt.eq 2 .$
 
 按照 Duan (2021g) 中例 3.4 的处理步骤，我们可以从 (12.64) 的第一个方程得到
 
@@ -606,8 +590,7 @@ dot.double(theta) & = (frac(1, 1 + dot.double(x)^2))^(""') accent(x, ⃛) + frac
 
 因此，我们可以等价地将系统 (12.64) 转换为以下不确定 I 型系统：
 
-#eqn("12.65", $ {x^((4)) = f (dot.double(x) \, accent(x, ⃛) \, z) + Delta f (x \, z) + (1 + dot.double(x)^2) u\
-dot.double(z) = - 5 dot(z) - 6 z \, $)
+#eqn("12.65", $ cases(x^((4)) = f (dot.double(x) \, accent(x, ⃛) \, z) + Delta f (x \, z) + (1 + dot.double(x)^2) u, dot.double(z) = - 5 dot(z) - 6 z) $)
 
 其中
 
@@ -660,8 +643,7 @@ sigma (x \, dot.double(x)) & = 5 times 10^(- 2) (1 + dot.double(x)^2) x^2 . $)
 
 因此，假设 12.9 成立，控制器可设计为
 
-#eqn("12.69", $ {u = - frac(1, 1 + dot.double(x)^2) [f (dot.double(x) \, accent(x, ⃛) \, z) + (a_(0 tilde.op 3) + frac(1, epsilon sigma_min^2 (P_L)) theta.alt P_L^(upright(T)) \( a_(0 tilde.op 3) \)) x^((0 tilde.op 3))]\
-theta.alt = sigma_max^2 (P_L) rho (dot.double(x) \, dot(z)) + 1 / 2 sigma^2 (x \, dot.double(x)) . $)
+#eqn("12.69", $ cases(u = - frac(1, 1 + dot.double(x)^2) [f (dot.double(x) \, accent(x, ⃛) \, z) + (a_(0 tilde.op 3) + frac(1, epsilon sigma_min^2 (P_L)) theta.alt P_L^(upright(T)) \( a_(0 tilde.op 3) \)) x^((0 tilde.op 3))], theta.alt = sigma_max^2 (P_L) rho (dot.double(x) \, dot(z)) + 1 / 2 sigma^2 (x \, dot.double(x)) .) $)
 
 当 $epsilon = 0.96 \, med delta_1 = delta_2 = 1$，且 $h (z) = sin z$ 时，系统初始值选取为
 
@@ -681,11 +663,9 @@ theta.alt = sigma_max^2 (P_L) rho (dot.double(x) \, dot(z)) + 1 / 2 sigma^2 (x \
 
 考虑以下系统，其对 Tréangle et al. (2019) 稍作修改：
 
-#eqn("12.70", $ {dot(x)_1 = - 0.1 x_1 + x_3 + u_1 + u_2\
-dot(x)_2 = - x_3 - 0.3 x_2 + 0.1 tanh x_2\
-dot(x)_3 = - x_1 - 0.01 x_3 - 0.5 x_3^3 + x_2 + u_2 \, $)
+#eqn("12.70", $ cases(dot(x)_1 = - 0.1 x_1 + x_3 + u_1 + u_2, dot(x)_2 = - x_3 - 0.3 x_2 + 0.1 tanh x_2, dot(x)_3 = - x_1 - 0.01 x_3 - 0.5 x_3^3 + x_2 + u_2) $)
 
-其中 $x_i \,$$i = 1 \, 2 \, 3 \,$ 是状态变量，$u_i \,$$i = 1 \, 2 \,$ 是控制变量。
+其中 $x_i \,$$i = 1 \, 2 \, 3 $ 是状态变量，$u_i \,$$i = 1 \, 2 $ 是控制变量。
 
 为推导系统的 FAS 模型，让我们重复 Duan (2023b) 中的过程。对 (12.70) 的第二个方程求微分，并将 (12.70) 的第三个方程代入所得结果，得到
 
@@ -703,13 +683,15 @@ dot(x)_3 = - x_1 - 0.01 x_3 - 0.5 x_3^3 + x_2 + u_2 \, $)
 
 其中
 
-#eqn("12.73", $ f_1 (dot.op) & = - 0.1 x_1 - 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2 \,\
-f_2 (dot.op) & = - (0.2 + 0.1 tanh^2 x_2) dot(x)_2 + 0.01 (- 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2)\
- &  & + 0.5 (- 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2)^3 + x_1 - x_2 \, $)
+#eqn("12.73", $ f_1 (dot.op) &= - 0.1 x_1 - 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2 \,\
+f_2 (dot.op) &= - (0.2 + 0.1 tanh^2 x_2) dot(x)_2 \
+ &quad + 0.01 (- 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2)\
+ &quad + 0.5 (- 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2)^3 + x_1 - x_2 \, $)
 
-#eqn("12.74", $ f_1 (dot.op) & = - 0.1 x_1 - 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2 \,\
-f_2 (dot.op) & = - (0.2 + 0.1 tanh^2 x_2) dot(x)_2 + 0.01 (- 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2)\
- &  & + 0.5 (- 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2)^3 + x_1 - x_2 \, $)
+#eqn("12.74", $ f_1 (dot.op) &= - 0.1 x_1 - 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2 \,\
+f_2 (dot.op) &= - (0.2 + 0.1 tanh^2 x_2) dot(x)_2 \
+ &quad + 0.01 (- 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2)\
+ &quad + 0.5 (- 0.3 x_2 + 0.1 tanh x_2 - dot(x)_2)^3 + x_1 - x_2 \, $)
 
 以及
 
@@ -717,8 +699,7 @@ f_2 (dot.op) & = - (0.2 + 0.1 tanh^2 x_2) dot(x)_2 + 0.01 (- 0.3 x_2 + 0.1 tanh 
 
 在上述 FAS (12.72) 中加入一个不确定性项和一个外系统，得到如下不确定 I 型系统：
 
-#eqn("12.76", $ {mat(delim: "[", dot(x)_1; dot.double(x)_2) = f (dot.op) + Delta f (dot.op) + B u\
-dot(z) = - z \, $)
+#eqn("12.76", $ cases(mat(delim: "[", dot(x)_1; dot.double(x)_2) = f (dot.op) + Delta f (dot.op) + B u, dot(z) = - z) $)
 
 其中
 
@@ -730,15 +711,13 @@ dot(z) = - z \, $)
 
 将定理 12.2 应用于上述不确定 I 型系统 (12.76)，得到如下控制器
 
-#eqn("12.77", $ {u = - B^(- 1) (mat(delim: "[", f_1 (dot.op); f_2 (dot.op)) + mat(delim: "[", u_1^(*); u_2^(*)))\
-u_1^(*) = a x_1 + frac(1, 2 epsilon sigma_min^2 (P_(L 1))) sigma_1^2 P_(L 1)^(upright(T)) x_1\
-u_2^(*) = a_0 x_2 + a_1 dot(x)_2 + frac(1, 2 epsilon sigma_min^2 (P_(L 2))) sigma_2^2 P_(L 2)^(upright(T)) x_2^((0 tilde.op 1)) \, $)
+#eqn("12.77", $ cases(u = - B^(- 1) (mat(delim: "[", f_1 (dot.op); f_2 (dot.op)) + mat(delim: "[", u_1^(*); u_2^(*))), u_1^(*) = a x_1 + frac(1, 2 epsilon sigma_min^2 (P_(L 1))) sigma_1^2 P_(L 1)^(upright(T)) x_1, u_2^(*) = a_0 x_2 + a_1 dot(x)_2 + frac(1, 2 epsilon sigma_min^2 (P_(L 2))) sigma_2^2 P_(L 2)^(upright(T)) x_2^((0 tilde.op 1))) $)
 
 其中 $a_0 \,$$a_1$ 和 $a$ 为负标量。特别地，选择 $a = a_0 = a_1 = - 1$，我们可以容易地得到
 
 #eq0($ P_1 = P_(L 1) = 1 . thin $)
 
-进一步，取 $mu = 0.8 \,$ 我们得到
+进一步，取 $mu = 0.8 $ 我们得到
 
 #eq0($ P_2 = mat(delim: "[", 6.9737, 3.2895; 3.2895, 6.3158) \, thin P_(L 2) = mat(delim: "[", 3.2895; 6.3158) . $)
 

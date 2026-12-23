@@ -7,6 +7,7 @@
 #set par(justify: true, leading: 0.72em, spacing: 1.0em, first-line-indent: (amount: 2em, all: true))
 #set heading(numbering: none)
 #show heading: set text(font: "Noto Sans SC")
+#show heading: set block(sticky: true)
 #show heading.where(level: 1): it => {
   pagebreak(weak: true)
   set text(size: 19pt, weight: "bold")

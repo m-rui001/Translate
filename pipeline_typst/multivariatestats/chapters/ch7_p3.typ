@@ -44,7 +44,8 @@ $U = A^(1/2) X B X' A^(1/2)$ 的行列式的任意 $h$ 阶矩可由 (7.3.2) 中�
 对 $p = 1$，令正定 $1 times 1$ 矩阵 $A$ 为标量 $b > 0$，$X$ 为 $1 times q$ 且等于 $(x_1, dots, x_q)$。则
 #ceq($ A X B X' = b (x_1, dots, x_q) B mat(x_1; dots.v; x_q) $)
 是实二次型，其矩阵为 $B > O$。令 $Y = X B^(1/2)$，$d Y = |B|^(1/2) d X$，则 $Y$ 的密度（记作 $g_4 (Y)$）为
-#eqn("7.3.8", $ g_4 (Y) = b^(gamma + q/2) (Gamma (q/2))/pi^(q/2) (Gamma (gamma + q/2 + beta))/(Gamma (gamma + q/2) Gamma (beta)) |Y Y'|^gamma times |I - b Y Y'|^(beta - 1), quad Y Y' > O, quad I - b Y Y' > O, quad Re (gamma + q/2) > 0, quad Re (beta) > 0 $)
+#eqn("7.3.8", $ g_4 (Y) &= b^(gamma + q/2) (Gamma (q/2))/pi^(q/2) (Gamma (gamma + q/2 + beta))/(Gamma (gamma + q/2) Gamma (beta)) |Y Y'|^gamma times |I - b Y Y'|^(beta - 1), quad Y Y' > O, quad I \
+    &quad - b Y Y' > O, quad Re (gamma + q/2) > 0, quad Re (beta) > 0 $)
 #ceq($ = b^(gamma + q/2) (Gamma (q/2))/pi^(q/2) (Gamma (gamma + q/2 + beta))/(Gamma (gamma + q/2) Gamma (beta)) [y_1^2 + dots.c + y_q^2]^gamma [1 - b (y_1^2 + dots.c + y_q^2)]^(beta - 1), quad Y = (y_1, dots, y_q), $)
 对 $b > 0$，$Re (gamma + 1) > 0$，$Re (beta) > 0$，$1 - b (y_1^2 + dots.c + y_q^2) > 0$，且在别处 $g_4 = 0$。(7.3.8) 中密度的形式颇受关注，因为它出现在多个研究领域中。在可靠性研究中，元件寿命的一个流行模型对应 (7.3.8) 中标量情形与多元情形均取 $gamma = 0$ 的形式。在涉及某些几何概率问题时，若考虑独立同分布的等向随机点，随机点分布的一个流行模型是 1 型 beta 形式，即 $gamma = 0$ 时的 (7.3.8)。假设 $gamma = 0$ 所得到的早期结果，以及几何概率问题中 $gamma != 0$ 的新情形，在 Mathai (1999) 第 4 章中讨论。我们将 (7.3.8) 取作 $p = 1$ 时实矩形矩阵变量 1 型 beta 密度的标准形式（$X$ 为 $p times q$、$q >= p$ 的秩 $p$ 实矩阵）。为验证 (7.3.8) 中的归一化常数，可应用定理 4.2.3。令 $S = Y Y'$，$d Y = pi^(q/2)/(Gamma (q/2)) |S|^(q/2 - 1) d S$；将其代入 (7.3.8) 中的 $d Y$，借助实矩阵变量 1 型 beta 积分（此情形为实标量 1 型 beta 积分）对 $S$ 积分，总积分等于 1；因此 (7.3.8) 中的常数部分确为归一化常数。此情形下 $S = Y Y'$ 的密度为
 #eqn("7.3.9", $ g_5 (S) = b^(gamma + q/2) (Gamma (gamma + q/2 + beta))/(Gamma (gamma + q/2) Gamma (beta)) |S|^(gamma + q/2 - 1) |I - b S|^(beta - 1) $)
@@ -88,7 +89,8 @@ $U = A^(1/2) X B X' A^(1/2)$ 的行列式的任意 $h$ 阶矩可由 (7.3.2) 中�
 #sol[注意到 $B = B^*$，故 $B$ 为 Hermitian 矩阵。其顺序主子式为 $|(3)| = 3 > 0$ 且
 #ceq($ abs(mat(3, 1 + i; 1 - i, 1)) = (3)(1) - (1 + i)(1 - i) = 3 - 2 = 1 > 0, $)
 故 $B$ 也正定。令 $Q = tilde(X) B tilde(X)^*$，则
-#ceq($ Q = 3 (x_1 + i y_1)(x_1 - i y_1) + (1)(x_2 + i y_2)(x_2 - i y_2) + (1 + i)(x_1 + i y_1)(x_2 - i y_2) + (1 - i)(x_2 + i y_2)(x_1 - i y_1) $)
+#ceq($ Q &= 3 (x_1 + i y_1)(x_1 - i y_1) + (1)(x_2 + i y_2)(x_2 - i y_2) + (1 + i)(x_1 + i y_1)(x_2 - i y_2) \
+    &quad + (1 - i)(x_2 + i y_2)(x_1 - i y_1) $)
 #ceq($ = 3 (x_1^2 + y_1^2) + (x_2^2 + y_2^2) + (1 + i)[x_1 x_2 + y_1 y_2 - i (x_1 y_2 - x_2 y_1)] + (1 - i)[x_1 x_2 + y_1 y_2 - i (x_2 y_1 - x_1 y_2)] $)
 #ceq($ = 3 (x_1^2 + y_1^2) + (x_2^2 + y_2^2) + 2 (x_1 x_2 + y_1 y_2) + 2 (x_1 y_2 - x_2 y_1). quad "(i)" $)
 归一化常数为

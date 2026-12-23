@@ -198,12 +198,12 @@ $A'$ 的伪逆计算为
 #tabcap[表 4　不同超参数下的预测精度]
 
 #figure(
-  table(
+  text(size: 8.4pt, table(
     columns: (auto, 5fr),
     align: (center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.4pt)[
+    
       table.header([*特征节点 $(N_1,N_2)$*], [*增强节点*], [*训练时间（s）*], [*测试精度（%）*], [*HR（%）*], [*FAR（%）*]),
       table.hline(stroke: 0.5pt),
       [5, 24], [2332], [58.68], [86.83], [81.14], [11.18],
@@ -216,8 +216,8 @@ $A'$ 的伪逆计算为
       [7, 24], [3000], [73.34], [86.24], [78.28], [10.98],
       [8, 24], [3000], [77.02], [85.50], [78.86], [12.18],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -256,12 +256,12 @@ $A'$ 的伪逆计算为
 #tabcap[表 6　2005 年 Wilma 形成期间的最佳路径信息]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 4fr),
     align: (center, center),
     stroke: none,
     inset: 2.4pt,
-    text(size: 8pt)[
+    
       table.header([*时间（UTC）*], [*状态*], [*经度*], [*纬度*], [*风速*]),
       table.hline(stroke: 0.5pt),
       [10–15 18:00], [TD], [78.50°W], [17.60°N], [25],
@@ -289,8 +289,8 @@ $A'$ 的伪逆计算为
       [10–18 12:00], [HU], [80.30°W], [16.20°N], [65],
       [10–18 15:00], [HU], [80.68°W], [16.44°N], [70],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 #block(width: 88%)[

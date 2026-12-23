@@ -136,7 +136,9 @@
 修改的不完全因子分解（MILU，SPD 情形下为 MIC）力求保持 $A$ 与 $tilde(L) tilde(U)$ 的行和相等，即 $tilde(L) tilde(U) e = A e$（$e$ 为全 1 向量）。该方法不是丢弃目标稀疏模式之外的潜在填充，而是把它从 $tilde(U)$ 的对角元中减去；这在算法 10.5 中概述。注意 MILU 因子分解可能中断。若目标稀疏模式对应于 ILU($ell$) 因子分解的模式，则计算出 MILU($ell$) 因子分解。
 
 $A$ 与 $tilde(L) tilde(U)$ 行和相等可如下理解。若保留所有填充元素（即 $cal(S){tilde(L) + tilde(U)} = cal(S){tilde(L) + tilde(U)}$），则结论显然成立。现假设某些填充元素未保留。若 $A$ 第 $i$ 行第 $j$ 列的元素属于目标稀疏模式，则在 $i <= j$ 时其值在第 8 步修改，在 $i > j$ 时在第 15 步修改；否则修改 $tilde(U)$ 的第 $i$ 个对角元（第 10 或 17 步）。每种情形下都从 $tilde(L) tilde(U)$ 第 $i$ 行的元素中减去 $tilde(l)_(i k) tilde(u)_(k j)$。考虑 $tilde(L) tilde(U)$ 的第 $i$ 行，该乘积为
-$ sum_(j=1)^(i-1) tilde(l)_(i j) sum_(k=j)^n tilde(u)_(j k) = sum_(j=1)^(i-1) tilde(l)_(i j) tilde(u)_(j j) + sum_(j=1)^(i-1) tilde(l)_(i j) sum_(k=j+1)^n tilde(u)_(j k) + sum_(k=i)^n tilde(u)_(i k) = sum_(j=1)^(i-1) (a_(i j) - sum_(k=1)^(j-1) tilde(l)_(i k) tilde(u)_(k j)) + sum_(j=1)^(i-1) tilde(l)_(i j) sum_(k=j+1)^n tilde(u)_(j k) + sum_(k=i)^n (a_(i k) - sum_(j=1)^(i-1) tilde(l)_(i j) tilde(u)_(j k)) = sum_(j=1)^n a_(i j) + sum_(j=1)^(i-1) tilde(l)_(i j) sum_(k=j+1)^n tilde(u)_(j k) - (sum_(j=1)^(i-1) sum_(k=1)^(j-1) tilde(l)_(i k) tilde(u)_(k j) + sum_(k=i)^n sum_(j=1)^(i-1) tilde(l)_(i j) tilde(u)_(j k)). $
+$ sum_(j=1)^(i-1) tilde(l)_(i j) sum_(k=j)^n tilde(u)_(j k) &= sum_(j=1)^(i-1) tilde(l)_(i j) tilde(u)_(j j) + sum_(j=1)^(i-1) tilde(l)_(i j) sum_(k=j+1)^n tilde(u)_(j k) + sum_(k=i)^n tilde(u)_(i k) \
+&= sum_(j=1)^(i-1) (a_(i j) - sum_(k=1)^(j-1) tilde(l)_(i k) tilde(u)_(k j)) + sum_(j=1)^(i-1) tilde(l)_(i j) sum_(k=j+1)^n tilde(u)_(j k) + sum_(k=i)^n (a_(i k) - sum_(j=1)^(i-1) tilde(l)_(i j) tilde(u)_(j k)) \
+&= sum_(j=1)^n a_(i j) + sum_(j=1)^(i-1) tilde(l)_(i j) sum_(k=j+1)^n tilde(u)_(j k) - (sum_(j=1)^(i-1) sum_(k=1)^(j-1) tilde(l)_(i k) tilde(u)_(k j) + sum_(k=i)^n sum_(j=1)^(i-1) tilde(l)_(i j) tilde(u)_(j k)). $
 重排二重求和的指标，最后三项相互抵消。此外，新增的二重求和是算法 10.5 中所有修改项 $tilde(l)_(i k) tilde(u)_(k j)$ 之和，而被减去的两个二重求和也包含全部修改项。因此不完全因子的乘积保持了 $A$ 的行和。
 
 对于模型 PDE 问题，定理 10.3 为保持常数行和提供了动机。该结果对 Neumann 或混合边界条件也成立，并可推广到三维问题和 $ell > 0$ 的 MIC($ell$)。然而，虽然定理 10.1 对 MILU 因子分解成立，该方法对一般 $A$ 可能并不有用。

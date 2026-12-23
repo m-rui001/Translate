@@ -78,38 +78,30 @@ PyTorch 实现集。
 
 #example-box(title: "黑盒优化")[
 
-#link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/rl/black_box.ipynb")[Colab 笔记本]
+你可以在 #link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/rl/black_box.ipynb")[Colab 笔记本] 中查看交互示例。
 
 ]
 
-=== 11.2.2 随机最优控制
-
-=== 11.2.3 使用策略的梯度，但不使用环境的梯度
+=== 11.2.2 使用策略的梯度，但不使用环境的梯度
 
 你可以在#link("http://underactuated.csail.mit.edu/rl_policy_search.html")[这里]找到这些算法的推导细节和一些基础分析。
 
-=== 11.2.4 REINFORCE、PPO、TRPO
+=== 11.2.3 REINFORCE、PPO、TRPO
 
 #todo-note[在六峰驼函数上给出每种算法的例子（环境/策略很简单）。]
 
 #example-box(title: "翻起盒子")[
 
-#link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/rl/box_flipup.ipynb")[Colab 笔记本]
+你可以在 #link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/rl/box_flipup.ipynb")[Colab 笔记本] 中运行该示例。
 
 ]
 
-=== 11.2.5 用于操作的控制应该很容易
+=== 11.2.4 用于操作的控制应该很容易
 
 现在是理论 RL +
 控制的绝佳时代：控制专家拥抱机器学习的新技术与洞见，反之亦然。举个例子，我们越来越理解，即便许多经典控制问题（如线性二次型调节器）的代价地形在典型策略参数下不是凸的，我们#link("http://underactuated.csail.mit.edu/policy_search.html")[现在也理解梯度下降仍然有效]（没有局部极小值），而且能做出这类结论的问题/参数化类别正在迅速扩大。
 
-== 11.3 基于价值的方法
-
-== 11.4 基于模型的 RL
-
-#todo-note[带学习模型的 MPC，通常用神经网络表示。]
-
-== 11.5 习题
+== 11.3 习题
 
 #exercise-box(title: "随机优化")[
 

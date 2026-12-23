@@ -120,11 +120,16 @@ $omega$ 的最优值将减少迭代求解器收敛所需的迭代次数，但计
 令
 $ macron(L) = D^(-1) L_A, quad macron(U) = D^(-1) U_A, quad macron(A) = D^(-1) A, quad macron(b) = (I + macron(L))^(-1) D^(-1) b, $
 并利用 (9.6)，得到
-$ A' = (D + L_A)^(-1) A [D^(-1)(D + U_A)]^(-1) = [(D + L_A)^(-1) D] D^(-1) A [D^(-1)(D + U_A)]^(-1) = [D^(-1)(D + L_A)]^(-1) D^(-1) A (I + D^(-1) U_A)^(-1) = (I + macron(L))^(-1) macron(A) (I + macron(U))^(-1). $
+$ A' &= (D + L_A)^(-1) A [D^(-1)(D + U_A)]^(-1) \
+     &= [(D + L_A)^(-1) D] D^(-1) A [D^(-1)(D + U_A)]^(-1) \
+     &= [D^(-1)(D + L_A)]^(-1) D^(-1) A (I + D^(-1) U_A)^(-1) \
+     &= (I + macron(L))^(-1) macron(A) (I + macron(U))^(-1). $
 也就是说，(9.12) 中的系统变为
 #eqn("9.13")[$ A' y = (I + macron(L))^(-1) macron(A) (I + macron(U))^(-1) y = (I + macron(L))^(-1) D^(-1) b = macron(b). $]
 若 $y$ 解 (9.13)，则 $(I + macron(U)) x = y$ 的解 $x$ 解 $A x = b$。但 $A'$ 的表达式还可进一步变换为
-$ A' = (I + macron(L))^(-1) (I + macron(L) + D^(-1) D_A - 2 I + I + macron(U)) (I + macron(U))^(-1) = (I + macron(L))^(-1) [(I + macron(L))(I + macron(U))^(-1) + (D^(-1) D_A - 2 I)(I + macron(U))^(-1) + I] = (I + macron(U))^(-1) + (I + macron(L))^(-1) [(D^(-1) D_A - 2 I)(I + macron(U))^(-1) + I]. $
+$ A' &= (I + macron(L))^(-1) (I + macron(L) + D^(-1) D_A - 2 I + I + macron(U)) (I + macron(U))^(-1) \
+     &= (I + macron(L))^(-1) [(I + macron(L))(I + macron(U))^(-1) + (D^(-1) D_A - 2 I)(I + macron(U))^(-1) + I] \
+     &= (I + macron(U))^(-1) + (I + macron(L))^(-1) [(D^(-1) D_A - 2 I)(I + macron(U))^(-1) + I]. $
 因此，为对给定 $w$ 计算 $z = A' w = (I + macron(L))^(-1) macron(A) (I + macron(U))^(-1) w$，只需解两个三角系统：先解
 $ (I + macron(U)) z_1 = w $
 然后解

@@ -596,29 +596,19 @@ $f_0(x|z).$ 那么，仅根据条件概率和边缘概率的定义，
 
 == 习题
 
-F.1$§F.1.3.1$ 断言可以在 Neyman 检验中使用余弦标准正交基函数，
+F.1 §F.1.3.1 断言可以在 Neyman 检验中使用余弦标准正交基函数
 
-#deq(none)[$"with" h_j(x)=c_(j "cos" 2)"pijx". "Find" a n "expression" "for" "the" "normalizing" "constant" c_j "such" "that"$]
+#deq(none)[$h_j(x) = c_j cos(2 pi j x).$]
 
-这些函数满足式 F.18 与式 F.19。
+求归一化常数 $c_j$ 的表达式，使这些函数满足式 F.18 与 F.19。
 
 F.2 证明式 F.24。提示：变量替换。另外，证明
 
-#deq(none)[$sum_(∞d)sum_(1d) \ f(x) "exp" product_(j=1)theta j h j(F (x))_(d x ="exp") product^(j=1"thetajhj"(y))d y=z(theta)$]
+#deq("F.39")[$integral_(-infinity)^infinity f(x) exp(sum_(j=1)^infinity theta_j h_j(F(x))) d x = integral_0^1 exp(sum_(j=1)^infinity theta_j h_j(y)) d y = z(theta).$]
 
-(F.39)
+F.3 若 $X ∼ "Pareto"(alpha, x_0)$，则 $"log"(X/x_0) ∼ "Exp"(alpha)$——即幂律分布的变量取对数后服从指数分布。利用第 6 章的 `wealth.dat` 数据，用 `ddst.exp.test` 检验净资产超过 $3 × 10^8$ 的财富是否服从 Pareto 分布。
 
-#deq(none)[$-∞ 0$]
-
-F.3 若 $X ∼$Pareto($alpha,x 0"",""$，则 log$X/x 0 ∼$Exp($alpha""$ —— 即幂律分布的
-
-变量取对数后服从指数分布。利用第 6 章的 `wealth.dat` 数据，
-
-#deq(none)[$"ddst". "exp". "test","test" "whether" "net" "worths" "over"\$3 × 10^8 "follow" a "Pareto" "distribution".$]
-
-F.4 设 $T$ = $h(X)$，其中 $h.$ 为某个固定且严格单调的函数。证明相对
-
-#deq(none)[$"density" o f T i s "the" "same" a s "the" "relative" "density" o f X. "Hint":"find" "the" "density" o f T "under" \ "both" "the" "reference" "and" "comparison" "distribution" ∈ "terms" o f f 0,f "and" h.$]
+F.4 设 $T = h(X)$，其中 $h$ 为某个固定且严格单调的函数。证明 $T$ 的相对密度与 $X$ 的相对密度相同。提示：用 $f_0$、$f$ 和 $h$ 表示参考分布与比较分布下 $T$ 的密度。
 
 ```r
 ##

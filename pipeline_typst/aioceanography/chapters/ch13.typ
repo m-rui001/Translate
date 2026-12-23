@@ -40,12 +40,12 @@ AlgaeNet 模型性能评估包括分别评估 MODIS 与 SAR 图像的藻类检�
 #tabcap[表 1　AlgaeNet 模型性能]
 
 #figure(
-  table(
+  text(size: 8pt, table(
     columns: (auto, 5fr),
     align: (left, center, center, center, center, center, center),
     stroke: none,
     inset: 2.6pt,
-    text(size: 8pt)[
+    
       table.header([*输入数据*], [*AI 模型*], [*精度（%）*], [*精确率（%）*], [*召回率（%）*], [*F1 分数（%）*], [*IoU（%）*]),
       table.hline(stroke: 0.5pt),
       table.cell(rowspan: 2)[MODIS], [经典 U-Net], [96.37], [62.96], [53.84], [58.04], [37.89],
@@ -54,8 +54,8 @@ AlgaeNet 模型性能评估包括分别评估 MODIS 与 SAR 图像的藻类检�
       [Sentinel-1/GF-3 SAR], [AlgaeNet], [99.83], [95.35], [92.04], [93.67], [88.09],
       [Sentinel-1/GF-3 SAR], [随机森林], [99.39], [72.95], [87.96], [79.96], [66.60],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 

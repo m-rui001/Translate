@@ -79,19 +79,19 @@ $  & upright(S p l i t)_(+)^(upright(t r e e)) \( x \, a^(+) \, b^(+) \) = 0 thi
 $ upright(S p l i t)_h^(upright(t r e e)) \( x \, a^(- lambda_a) \, b^(- lambda_b) \) = upright(S p l i t)_(- h)^(upright(t r e e)) \( x \, a^(lambda_a) \, b^(lambda_b) \) #scale(x: 180%, y: 180%)[\|]_(chevron.l a b chevron.r arrow.l.r \[ b a \]) thin . $
 ]
 我们现在根据对三点 MHV
-振幅~(附录 A)的了解来推导这些表达式。由于共线运动学较为微妙，以系统的方式趋近共线构型是有利的，即在极限
+振幅 (1.170) 和 (1.171) 的了解来推导这些表达式。由于共线运动学较为微妙，以系统的方式趋近共线构型是有利的，即在极限
 $z arrow.r 0$ 下取
 
 其中 $P^mu = p_1^mu + p_2^mu + cal(O) \( z^2 \)$ 是极限共线动量矢量，而
 $r^mu$ 是不平行于 $P^mu$ 的零参考动量。此外，上面的共线参数为
-$x = cos^2 phi.alt$。它将共线粒子的四动量参数化为 implying that
-$p_1 + p_2 = P + z^2 thin r$, as claimed. One then has
+$x = cos^2 phi.alt$。它将共线粒子的四动量参数化为
+$p_1 + p_2 = P + z^2 thin r$，正如所断言的那样。于是有
 
 #equnnum[$ chevron.l 12 chevron.r = z chevron.l P r chevron.r thin \, #h(2em) chevron.l 1 P chevron.r = z sin phi.alt thin chevron.l P r chevron.r thin \, #h(2em) chevron.l 2 P chevron.r = - z cos phi.alt thin chevron.l P r chevron.r thin \, $]
 $ = z \[ P r \] thin \, #h(2em) \[ 1 P \] = z sin phi.alt thin \[ P r \] thin \, #h(2em) \[ 2 P \] = - z cos phi.alt thin \[ P r \] thin \, $
 #equnnum[$ \( p_1 + p_2 \)^2 = z^2 chevron.l P r chevron.r \[ r P \] thin . $]
 
-利用上述恒等式，由 (2.6) 和两个 MHV 三点振幅~(附录 A)
+利用上述恒等式，由 (2.6) 和两个 MHV 三点振幅 (1.170) 和 (1.171)
 可立即得到分裂函数~(2.7)。
 $upright(S p l i t)_(+)^(upright(t r e e)) \( x \, 1^(+) \, 2^(+) \)$
 的消失可由全正螺旋度振幅的消失得出。利用 (1.170) 的 $upright("MHV")_3$
@@ -187,7 +187,7 @@ $delta thin q$ 要么通过三点耦合连接到一条出射硬腿 $a$
 
 $ A_n^(upright("tree")) \( delta thin q \, { p_a } \) = #inlineimg("/figures/inline/ch2_trees_01.pdf") $
 
-我们看到，领头阶软函数的发散 solely 来源于规范场或引力场与硬腿 $a$
+我们看到，领头阶软函数的发散仅来源于规范场或引力场与硬腿 $a$
 的三点耦合。对于含 $n$
 个标量以及一个软光子或软引力子的振幅，这些耦合具有如下形式
 
@@ -195,7 +195,7 @@ $ #inlineimg("/figures/inline/ch2_trees_02.pdf") prop quad cases(delim: "{", e_a
 这在相差一个总体的因子意义下确定了 (2.17)
 中的软函数。对于带有一条软胶子腿的色序纯胶子振幅
 $A_n^(upright("tree")) \( 1 \, dots.h \, n \, delta thin q \)$，由于色序的原因，软腿只能耦合到硬胶子腿
-$1$ 或 $n$ 上。仔细考察费曼定则~(附录 A) 就会发现在 $delta$ 的领头阶上，当
+$1$ 或 $n$ 上。仔细考察费曼定则 (1.150) 就会发现在 $delta$ 的领头阶上，当
 $a = 1 \, n$ 时耦合为
 $plus.minus g thin p_a dot.op epsilon.alt$，其相对符号因子恰好重现了~(2.17)
 的形式。 研究领头软函数~(2.17)
@@ -246,12 +246,14 @@ $ cal(S)_(upright("EM"))^(\[ 1 \]) \( q \) = sum_(a = 1)^n e_a frac(epsilon.alt_
 
 其中局域角动量算符为
 $ J_a^(mu nu) = 2 thin p_a^(\[ mu) frac(partial, partial p_(a \, thin nu \])) + 2 thin epsilon.alt_a^(\[ mu) frac(partial, partial epsilon.alt_(a \, thin nu \])) thin . $
-上式中的 $\[ mu nu \]$ 表示权重为 1 的反对称化，见附录 附录 A。
+上式中的 $\[ mu nu \]$ 表示权重为 1 的反对称化，见附录 A。
 类似地，对于色序的软胶子我们有
 
 $ cal(S)_(upright("YM"))^(\[ 1 \]) \( n \, q \, 1 \) = - upright(i) g / sqrt(2) (frac(epsilon.alt_mu q_nu thin J_1^(mu nu), p_1 dot.op q) - frac(epsilon.alt_mu q_nu thin J_n^(mu nu), p_n dot.op q)) thin \, $
 
 而对于软引力子，我们则有如下形式的次次领先和次次次领先软算符
+
+#equnnum[$ cal(S)_(upright("GR"))^(\[ 1 \]) \( q \) = - upright(i) kappa sum_(a = 1)^n frac(epsilon.alt dot.op p_a \, epsilon.alt_mu q_nu thin J_a^(mu nu), p_a dot.op q) thin \, quad cal(S)_(upright("GR"))^(\[ 2 \]) \( q \) = - frac(kappa, 2) sum_(a = 1)^n frac([\( epsilon.alt_mu q_nu thin J_a^(mu nu) \)]^2, p_a dot.op q) thin . $]
 
 同样地，可以证明这些次领先软算符与规范不变性是一致的。对于规范理论算符而言，由于
 $J^(mu nu)$ 的反对称性，这一点是平凡的；而引力情形下
@@ -260,12 +262,12 @@ $cal(S)_(upright("EM"))^(\[ 1 \]) \( q \)$
 
 $ cal(S)_(upright("GR"))^(\[ 1 \]) \( q \) #scale(x: 180%, y: 180%)[\|]_(epsilon.alt arrow.r q) = - upright(i) kappa thin epsilon.alt_mu q_nu thin sum_(a = 1)^n J_a^(mu nu) = 0 thin \, $
 
-它与领先阶的总动量守恒 nicely teaming
-up。因此，引力软定理与散射振幅的庞加莱不变性直接相关。
+它与领先阶的总动量守恒完美契合。因此，引力软定理与散射振幅的庞加莱不变性直接相关。
 用旋量--螺旋度变量表示，次次领先软算符具有形式
 
-其中与前面一样，$x$ 和 $y$ 是任意参考旋量。(附录 A)
-中的次次次领先引力算符用旋量--螺旋度变量表示 simply 读作
+#equnnum[$ cal(S)_(upright("YM"))^(\[ 1 \]) \( n \, q^(+) \, 1 \) &= g \( frac(\[ q partial_n \], chevron.l q n chevron.r) - frac(\[ q partial_1 \], chevron.l q 1 chevron.r) \) \ cal(S)_(upright("GR"))^(\[ 1 \]) \( q^(+) \, 1 \, dots.h \, n \) &= frac(kappa, 2) sum_(a = 1)^n frac(\[ a q \], chevron.l a q chevron.r) \( frac(chevron.l a x chevron.r, chevron.l q x chevron.r) + frac(chevron.l a y chevron.r, chevron.l q y chevron.r) \) \[ q partial_a \] thin . $]
+
+其中与前面一样，$x$ 和 $y$ 是任意参考旋量。次次次领先引力算符用旋量--螺旋度变量表示如下
 
 $ cal(S)_(upright("GR"))^(\[ 2 \]) \( q^(+) \, 1 \, dots.h \, n \) = kappa / 2 sum_(a = 1)^n frac(\[ a q \], chevron.l a q chevron.r) \[ q partial_a \]^2 thin \, $
 
@@ -282,7 +284,7 @@ $2$。这实际上意味着
 $ S \[ delta thin q \, { p_a } \] thin delta^(\( D \)) \( P \) = delta^(\( D \)) \( delta thin q + P \) thin S \[ delta thin q \, { p_a } \] thin \, $
 
 由此可以利用 (2.16) 对软函数 $S \[ delta thin q \, { p_a } \]$ 的
-$delta$ 展开施加强有力的约束。它要求次领头项必须是微分算符，甚至 (附录 A)
+$delta$ 展开施加强有力的约束。它要求次领头项必须是微分算符，甚至上述次次领先软算符
 的函数形式也由领头软函数的知识所确定~\[4\]。
 
 #exer-box("2.3")[
@@ -307,8 +309,7 @@ $A_(macron(q) q g dots.h g)^(upright("tree")) \( 1_(macron(q))^(-) \, 2_q^(+) \,
 7\]
 是由低点数振幅计算高点数树级振幅的一种高效方法。它并不利用费曼规则，而是巧妙地利用散射振幅的因子化性质~(2.3)，在区域动量趋于在壳时建立在幺正性的基础之上。正如我们将要看到的，我们对式~(1.170)
 和~(1.171)
-中胶子（以及引力子）三点振幅的了解，使得以递推方式构造#emph[所有]高点数树级振幅成为可能。首先，让我们专注于色序的情形，而将引力子的讨论留待
-later。
+中胶子（以及引力子）三点振幅的了解，使得以递推方式构造#emph[所有]高点数树级振幅成为可能。首先，让我们专注于色序的情形，而将引力子的讨论留待稍后。
 
 递推的核心思想是：对一个色序振幅中两个相邻的动量，在#emph[单个]复变量
 $z$ 上进行形变，从而把该振幅的奇点映射为 $z in bb(C)$ 中的极点。对于树级
@@ -325,8 +326,8 @@ $\[ n thin 1 chevron.r$ 位移生成了一个单参数振幅族，
 $ A_n \( z \) := A_n #scale(x: 120%, y: 120%)[\(] hat(p)_1 \( z \) \, p_2 \, dots.h \, p_(n - 1) \, hat(p)_n \( z \) #scale(x: 120%, y: 120%)[\)] thin . $
 注意，(2.35) 中的 $hat(p)_1$ 和 $hat(p)_n$
 现在是复的，因为其所依赖的螺旋度旋量 $lambda_(1 \, n)$ 和
-$tilde(lambda)_(1 \, n)$ 已不再是彼此的复共轭。这使得式~(附录 A)
-中涉及这些态的三点振幅不再为零。它们将成为递推关系的种子。 变形振幅
+ $tilde(lambda)_(1 \, n)$ 已不再是彼此的复共轭。这使得式 (1.170) 和 (1.171)
+ 中涉及这些态的三点振幅不再为零。它们将成为递推关系的种子。 变形振幅
 $A_n \( z \)$ 具有怎样的解析性质？因子化意味着变形振幅 $A_n \( z \)$ 在
 $z$ 中恰好有 $n - 3$ 个极点。利用区域动量
 $P_i := sum_(j = 1)^(i - 1) p_j$，这 $n - 3$ 个极点具有形式
@@ -822,7 +823,7 @@ $ sum_(i = 1)^n lambda_(i thin alpha) thin partial_(i thin beta) = sum_(i = 1)^n
 
 它可由把左端分解为对称部分与反对称部分得到。右端的第一项就是洛伦兹生成子
 $m_(alpha beta)$，我们已经知道它把 $A_n^(upright("MHV"))$
-annihilate（湮灭掉）。剩下的项给出
+湮灭掉。剩下的项给出
 
 $ sum_(i = 1)^n lambda_i^beta thin frac(partial, partial lambda_i^alpha) thin A_n^(upright("MHV")) = 1 / 2 thin delta_alpha^beta thin sum_i lambda_i^delta thin partial_(i thin delta) thin A_n^(upright("MHV")) = \( 4 - n \) thin A_n^(upright("MHV")) thin . $
 
@@ -952,7 +953,7 @@ $ M_4^(upright("tree")) \( 1^(- -) \, 2^(- -) \, 3^(+ +) \, 4^(+ +) \) = s_12 th
 和动量矢量 $p_i^mu$（其中 $i = 1 \, dots.h \, 4$）来描述运动学。
 它可以写为
 
-$ upright(bold(A))_4^(upright("tree")) = - upright(i) g^2 (frac(n_s c_s, s) + frac(n_t c_t, t) + frac(n_u c_s, u)) thin \, $
+$ upright(bold(A))_4^(upright("tree")) = - upright(i) g^2 (frac(n_s c_s, s) + frac(n_t c_t, t) + frac(n_u c_u, u)) thin \, $
 分解为 $s$、$t$ 和 $u$ 通道，即
 
 $ c_s = - 2 f^(a_1 a_2 e) thin f^(e a_3 a_4) thin \, $
@@ -1002,7 +1003,11 @@ $ M_4^(upright("tree")) #scale(x: 180%, y: 180%)[\|]_(epsilon.alt_4 arrow.r p_4)
 等价。为此，我们将用最小颜色和运动学基底来表示胶子振幅~(2.110)。转到第~1.10~节的
 DDM 基底，相当于通过 $c_t = - c_s - c_u$~消去 $c_t$，得到
 
+#equnnum[$ c_s = f^(a_1 a_2 e) f^(e a_3 a_4) thin \, quad - c_u = f^(a_1 a_3 e) f^(e a_2 a_4) thin . $]
+
 此时振幅取如下形式
+
+#equnnum[$ frac(upright(i), g^2) upright(bold(A))_4^"tree" &= c_s \( frac(n_s, s) - frac(n_t, t) \) - c_u \( frac(n_t, t) - frac(n_u, u) \) \ &= c_s A_4^"tree" \( 1 \, 2 \, 3 \, 4 \) - c_u A_4^"tree" \( 1 \, 3 \, 2 \, 4 \) thin . $]
 
 因此，两个色序振幅应分别认定为
 
@@ -1011,7 +1016,7 @@ $ A_4^(upright("tree")) \( 1 \, 2 \, 3 \, 4 \) = n_s / s - n_t / t thin \, #h(2e
 得到，例如~#equnnum[$ A_4^(upright("tree")) \( 1 \, 2 \, 3 \, 4 \) #scale(x: 180%, y: 180%)[\|]_(epsilon.alt_4 arrow.r p_4) = (s / s - t / t) thin alpha = 0 thin . $]
 这一点必然成立，正如我们此前就色序振幅的规范不变性所论证的那样。
 由于运动学雅可比恒等式，上述振幅表示尚非最小表示。现在，类似于消去 $c_t$
-的做法，我们也通过 $n_t = - n_s - n_u$ 在（附录 A）中消去
+的做法，我们也通过 $n_t = - n_s - n_u$ 在上述色序振幅表达式中消去
 $n_t$，从而得到如下关系
 
 $ vec(A_4^(upright("tree")) \( 1 \, 2 \, 3 \, 4 \), A_4^(upright("tree")) \( 1 \, 3 \, 2 \, 4 \)) = mat(delim: "(", s^(- 1) + t^(- 1), t^(- 1); - t^(- 1), - u^(- 1) - t^(- 1)) thin vec(n_s, n_u) thin . $

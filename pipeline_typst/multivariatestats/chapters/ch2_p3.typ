@@ -3,13 +3,13 @@
 
 #heading(level: 3, outlined: true, bookmarked: true)[2.3a　来自复 Gaussian 总体的简单随机样本]
 
-来自任何总体的简单随机样本的定义与实情形相同。一组复标量随机变量 $tilde (x)_1, dots, tilde (x)_n$，若独立同分布于 $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$，则称为来自该复 Gaussian 总体的简单随机样本。令 $tilde(X)$ 是以这些样本变量为分量的 $n times 1$ 向量，$overline(tilde (x)) = 1/n (tilde (x)_1 + dots.c + tilde (x)_n)$ 表示样本均值，$overline(tilde(X))' = (overline(tilde (x)), dots, overline(tilde (x)))$ 为样本均值组成的 $1 times n$ 向量。则 $tilde(X)$、$overline(tilde(X))$ 与样本乘积和 $tilde(s)$ 分别为
-#ceq($ tilde(X) = mat(tilde (x)_1; dots.v; tilde (x)_n), quad overline(tilde(X)) = mat(overline(tilde (x)); dots.v; overline(tilde (x))), quad tilde(s) = (tilde(X) - overline(tilde(X)))^*(tilde(X) - overline(tilde(X))). $)
-利用全 1 向量 $J' = (1, 1, dots, 1)$，这些量可化简为：$overline(tilde (x)) = 1/n J' tilde(X)$，$tilde(X) - overline(tilde(X)) = [I - 1/n J J'] tilde(X)$，$overline(tilde(X)) = 1/n J J' tilde(X)$，$tilde(s) = tilde(X)^* [I - 1/n J J'] tilde(X)$。考虑 Hermitian 型
-#ceq($ tilde(X)^* [I - 1/n J J'] tilde(X) = sum_(j=1)^n (tilde (x)_j - overline(tilde (x)))^*(tilde (x)_j - overline(tilde (x))) = n tilde(s)^2, $)
+来自任何总体的简单随机样本的定义与实情形相同。一组复标量随机变量 $tilde(x)_1, dots, tilde(x)_n$，若独立同分布于 $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$，则称为来自该复 Gaussian 总体的简单随机样本。令 $tilde(X)$ 是以这些样本变量为分量的 $n times 1$ 向量，$overline(tilde(x)) = 1/n (tilde(x)_1 + dots.c + tilde(x)_n)$ 表示样本均值，$overline(tilde(X))' = (overline(tilde(x)), dots, overline(tilde(x)))$ 为样本均值组成的 $1 times n$ 向量。则 $tilde(X)$、$overline(tilde(X))$ 与样本乘积和 $tilde(s)$ 分别为
+#ceq($ tilde(X) = mat(tilde(x)_1; dots.v; tilde(x)_n), quad overline(tilde(X)) = mat(overline(tilde(x)); dots.v; overline(tilde(x))), quad tilde(s) = (tilde(X) - overline(tilde(X)))^*(tilde(X) - overline(tilde(X))). $)
+利用全 1 向量 $J' = (1, 1, dots, 1)$，这些量可化简为：$overline(tilde(x)) = 1/n J' tilde(X)$，$tilde(X) - overline(tilde(X)) = [I - 1/n J J'] tilde(X)$，$overline(tilde(X)) = 1/n J J' tilde(X)$，$tilde(s) = tilde(X)^* [I - 1/n J J'] tilde(X)$。考虑 Hermitian 型
+#ceq($ tilde(X)^* [I - 1/n J J'] tilde(X) = sum_(j=1)^n (tilde(x)_j - overline(tilde(x)))^*(tilde(x)_j - overline(tilde(x))) = n tilde(s)^2, $)
 其中 $tilde(s)^2$ 是复标量情形中容量为 $n$ 的简单随机样本的样本方差。
 
-考虑线性型 $tilde(u)_1 = L_1^* tilde(X) = overline(a)_1 tilde (x)_1 + dots.c + overline(a)_n tilde (x)_n$ 与 $tilde(u)_2 = L_2^* tilde(X) = overline(b)_1 tilde (x)_1 + dots.c + overline(b)_n tilde (x)_n$，其中 $a_j, b_j$ 为实或复标量常数，$overline(a)_j, overline(b)_j$ 表示其复共轭。由于 $tilde (x)_j$ 是 iid $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$，$j = 1, dots, n$，
+考虑线性型 $tilde(u)_1 = L_1^* tilde(X) = overline(a)_1 tilde(x)_1 + dots.c + overline(a)_n tilde(x)_n$ 与 $tilde(u)_2 = L_2^* tilde(X) = overline(b)_1 tilde(x)_1 + dots.c + overline(b)_n tilde(x)_n$，其中 $a_j, b_j$ 为实或复标量常数，$overline(a)_j, overline(b)_j$ 表示其复共轭。由于 $tilde(x)_j$ 是 iid $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$，$j = 1, dots, n$，
 #ceq($ EE[tilde(X)] = (tilde(mu)_1)[1, 1, dots, 1] = (tilde(mu)_1) J'. $)
 记 $(dot)$ 表示实部，则 $tilde(u)_1$ 与 $tilde(u)_2$ 的 mgf 及联合 mgf 为
 #ceq($ M_(tilde(u)_1) (tilde(t)_1) = EE[e^((tilde(t)_1 tilde(u)_1))] = EE[e^((tilde(t)_1 L_1^* tilde(X)))] = e^((tilde(mu)_1 tilde(t)_1^* L_1^* J)) EE[e^((tilde(t)_1 L_1^*(tilde(X) - EE(tilde(X)))))] = e^((tilde(mu)_1 tilde(t)_1^* L_1^* J)) e^(sigma_1^2/4 tilde(t)_1^* L_1^* L_1 tilde(t)_1), quad "(i)" $)
@@ -17,12 +17,12 @@
 #ceq($ M_(tilde(u)_1, tilde(u)_2) (tilde(t)_1, tilde(t)_2) = M_(tilde(u)_1)(tilde(t)_1) M_(tilde(u)_2)(tilde(t)_2) e^(sigma_1^2/2 tilde(t)_1^* L_1^* L_2 tilde(t)_2). quad "(iii)" $)
 因此 $tilde(u)_1$ 与 $tilde(u)_2$ 独立分布，当且仅当指数部分为 1，即 $tilde(t)_1^* L_1^* L_2 tilde(t)_2 = 0$。因 $tilde(t)_1, tilde(t)_2$ 任意，这意味着 $L_1^* L_2 = 0 => L_2^* L_1 = 0$。于是有如下结果。
 
-#thm("2.3a.1")[设 $tilde (x)_1, dots, tilde (x)_n$ 是来自单变量复 Gaussian 总体 $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$ 的容量为 $n$ 的简单随机样本。考虑线性型 $tilde(u)_1 = L_1^* tilde(X)$ 与 $tilde(u)_2 = L_2^* tilde(X)$，其中 $L_1, L_2$ 与 $tilde(X)$ 是前述 $n times 1$ 向量，星号表示共轭转置。则 $tilde(u)_1$ 与 $tilde(u)_2$ 独立分布，当且仅当 $L_1^* L_2 = 0$。]
+#thm("2.3a.1")[设 $tilde(x)_1, dots, tilde(x)_n$ 是来自单变量复 Gaussian 总体 $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$ 的容量为 $n$ 的简单随机样本。考虑线性型 $tilde(u)_1 = L_1^* tilde(X)$ 与 $tilde(u)_2 = L_2^* tilde(X)$，其中 $L_1, L_2$ 与 $tilde(X)$ 是前述 $n times 1$ 向量，星号表示共轭转置。则 $tilde(u)_1$ 与 $tilde(u)_2$ 独立分布，当且仅当 $L_1^* L_2 = 0$。]
 
-#exmp("2.3a.1")[设 $tilde (x)_j$，$j = 1, 2, 3, 4$，是 iid 单变量复正态 $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$。考虑线性型
-#ceq($ tilde(u)_1 = L_1^* tilde(X) = (1+i)tilde (x)_1 + 2i tilde (x)_2 - (1-i)tilde (x)_3 + 2 tilde (x)_4 $)
-#ceq($ tilde(u)_2 = L_2^* tilde(X) = (1+i)tilde (x)_1 + (2+3i)tilde (x)_2 - (1-i)tilde (x)_3 - i tilde (x)_4 $)
-#ceq($ tilde(u)_3 = L_3^* tilde(X) = -(1+i)tilde (x)_1 + i tilde (x)_2 + (1-i)tilde (x)_3 + tilde (x)_4 $)
+#exmp("2.3a.1")[设 $tilde(x)_j$，$j = 1, 2, 3, 4$，是 iid 单变量复正态 $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$。考虑线性型
+#ceq($ tilde(u)_1 = L_1^* tilde(X) = (1+i)tilde(x)_1 + 2i tilde(x)_2 - (1-i)tilde(x)_3 + 2 tilde(x)_4 $)
+#ceq($ tilde(u)_2 = L_2^* tilde(X) = (1+i)tilde(x)_1 + (2+3i)tilde(x)_2 - (1-i)tilde(x)_3 - i tilde(x)_4 $)
+#ceq($ tilde(u)_3 = L_3^* tilde(X) = -(1+i)tilde(x)_1 + i tilde(x)_2 + (1-i)tilde(x)_3 + tilde(x)_4 $)
 验证这三个线性型是否两两独立。]
 
 #sol[
@@ -39,9 +39,9 @@
 #ceq($ M_(tilde(U)_1, tilde(U)_2)(tilde(T)_1, tilde(T)_2) = M_(tilde(U)_1)(tilde(T)_1) M_(tilde(U)_2)(tilde(T)_2) e^(sigma_1^2/2 tilde(T)_1^* A_1 A_2^* tilde(T)_2). quad "(vi)" $)
 因此 $tilde(U)_1$ 与 $tilde(U)_2$ 独立，当且仅当 $A_1 A_2^* = O$ 或 $A_2 A_1^* = O$。于是有：
 
-#thm("2.3a.2")[设 $tilde (x)_j$ 与 $tilde(X)$ 如定理 2.3a.1 所定义。设 $A_1$ 为 $m_1 times n$、$A_2$ 为 $m_2 times n$ 常矩阵，$m_1, m_2 <= n$。考虑一般线性型 $tilde(U)_1 = A_1 tilde(X)$ 与 $tilde(U)_2 = A_2 tilde(X)$。则 $tilde(U)_1$ 与 $tilde(U)_2$ 独立分布，当且仅当 $A_1 A_2^* = O$，等价地 $A_2 A_1^* = O$。]
+#thm("2.3a.2")[设 $tilde(x)_j$ 与 $tilde(X)$ 如定理 2.3a.1 所定义。设 $A_1$ 为 $m_1 times n$、$A_2$ 为 $m_2 times n$ 常矩阵，$m_1, m_2 <= n$。考虑一般线性型 $tilde(U)_1 = A_1 tilde(X)$ 与 $tilde(U)_2 = A_2 tilde(X)$。则 $tilde(U)_1$ 与 $tilde(U)_2$ 独立分布，当且仅当 $A_1 A_2^* = O$，等价地 $A_2 A_1^* = O$。]
 
-#exmp("2.3a.2")[设 $tilde (x)_j$，$j = 1, 2, 3, 4$，是 iid 单变量复 Gaussian $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$。考虑线性型组 $tilde(U)_1 = A_1 tilde(X)$，$tilde(U)_2 = A_2 tilde(X)$，$tilde(U)_3 = A_3 tilde(X)$，其中
+#exmp("2.3a.2")[设 $tilde(x)_j$，$j = 1, 2, 3, 4$，是 iid 单变量复 Gaussian $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$。考虑线性型组 $tilde(U)_1 = A_1 tilde(X)$，$tilde(U)_2 = A_2 tilde(X)$，$tilde(U)_3 = A_3 tilde(X)$，其中
 #ceq($ A_1 = mat(2+3i, 2+3i, 2+3i, 2+3i; 1+i, -(1+i), -(1+i), 1+i), $)
 #ceq($ A_2 = mat(2i, -2i, 2i, -2i; 1-i, 1-i, -1+i, -1+i; -(1+2i), 1+2i, -(1+2i), 1+2i), quad A_3 = mat(1+2i, 0, 1-2i, -2; -2, -1+i, -1+i, 2i). $)
 验证 $tilde(U)_1, tilde(U)_2, tilde(U)_3$ 中哪些配对独立分布。]
@@ -50,8 +50,8 @@
   计算乘积得 $A_1 A_2^* = O$，$A_1 A_3^* = O$，$A_2 A_3^* = O$？（按原书结论：仅 $tilde(U)_1$ 与 $tilde(U)_2$ 独立分布。）
 ]
 
-作为定理 2.3a.2 的推论，复 Gaussian 情形中样本均值 $overline(tilde (x))$ 与样本乘积和 $tilde(s)$ 也独立分布，与实情形平行。取 $A_1 = 1/n J J'$，$A_2 = I - 1/n J J'$，则 $A_1 = A_1'$，$A_2 = A_2'$，$A_1 A_2 = O$，故
-#eqn("2.3a.1", $ 1/sigma_1^2 n tilde(s)^2 = 1/sigma_1^2 sum_(j=1)^n (tilde (x)_j - overline(tilde (x)))^*(tilde (x)_j - overline(tilde (x))) ~ tilde(chi)_(n - 1)^2, $)
+作为定理 2.3a.2 的推论，复 Gaussian 情形中样本均值 $overline(tilde(x))$ 与样本乘积和 $tilde(s)$ 也独立分布，与实情形平行。取 $A_1 = 1/n J J'$，$A_2 = I - 1/n J J'$，则 $A_1 = A_1'$，$A_2 = A_2'$，$A_1 A_2 = O$，故
+#eqn("2.3a.1", $ 1/sigma_1^2 n tilde(s)^2 = 1/sigma_1^2 sum_(j=1)^n (tilde(x)_j - overline(tilde(x)))^*(tilde(x)_j - overline(tilde(x))) ~ tilde(chi)_(n - 1)^2, $)
 且 $1/sigma_1^2 tilde(X)^* A_1 tilde(X) ~ tilde(chi)_1^2$（当 $tilde(mu)_1 = 0$），二者独立。复情形中自由度为 $n - 1$ 的 Student-$t$ 也可用标准化样本均值与样本方差定义。
 
 #heading(level: 3, outlined: true, bookmarked: true)[2.3.1　实域中自由度为 $n$ 的非中心卡方]
@@ -109,7 +109,7 @@
 
 #heading(level: 3, outlined: true, bookmarked: true)[2.3a.1　复域中自由度为 $n$ 的非中心卡方]
 
-设复标量变量 $tilde (x)_j ~ tilde(N)_1 (tilde(mu)_j, sigma_j^2)$，$j = 1, dots, n$，独立分布。前面已证明 $sum_(j=1)^n ((tilde (x)_j - tilde(mu)_j)/sigma_j)^*((tilde (x)_j - tilde(mu)_j)/sigma_j) ~ tilde(chi)_n^2$。令 $tilde(u) = sum_(j=1)^n tilde (x)_j^* tilde (x)_j/sigma_j^2$，则称 $tilde(u)$ 在复域中服从自由度为 $n$、非中心参数为 $lambda$ 的非中心卡方分布（标量 $tilde (x)_j^*$ 只是共轭）。由于 $tilde(u)$ 为实数，可给其 mgf 配实参数 $t$。仿照实情形，
+设复标量变量 $tilde(x)_j ~ tilde(N)_1 (tilde(mu)_j, sigma_j^2)$，$j = 1, dots, n$，独立分布。前面已证明 $sum_(j=1)^n ((tilde(x)_j - tilde(mu)_j)/sigma_j)^*((tilde(x)_j - tilde(mu)_j)/sigma_j) ~ tilde(chi)_n^2$。令 $tilde(u) = sum_(j=1)^n tilde(x)_j^* tilde(x)_j/sigma_j^2$，则称 $tilde(u)$ 在复域中服从自由度为 $n$、非中心参数为 $lambda$ 的非中心卡方分布（标量 $tilde(x)_j^*$ 只是共轭）。由于 $tilde(u)$ 为实数，可给其 mgf 配实参数 $t$。仿照实情形，
 #eqn("2.3a.2", $ M_(tilde(u))(t) = EE[e^(t tilde(u))] = (1 - t)^(-n) e^(-lambda + lambda/(1 - t)), quad 1 - t > 0, quad lambda = sum_(j=1)^n (tilde(mu)_j^* tilde(mu)_j)/sigma_j^2 = tilde(mu)^* Sigma^(-1) tilde(mu) $)
 #ceq($ = sum_(k=0)^infinity (lambda^k e^(-lambda))/(k!) (1 - t)^(-(n + k)). $)
 注意 $(1 - t)^(-(n + k))$ 对应复域中自由度为 $n + k$ 的卡方密度，其密度部分为
@@ -118,8 +118,8 @@
 #eqn("2.3a.3", $ f_(u, lambda)(u) = (u^(n - 1) e^(-u))/(Gamma(n)) sum_(k=0)^infinity (lambda^k e^(-lambda))/(k!) (u^k)/((n)_k), $)
 它可仿照实域非中心卡方的 (2.3.5)—(2.3.9) 用多种方式表示。
 
-#exmp("2.3a.3")[设 $tilde (x)_1 ~ tilde(N)_1 (1 + i, 2)$，$tilde (x)_2 ~ tilde(N)_1 (2 + i, 4)$，$tilde (x)_3 ~ tilde(N)_1 (1 - i, 2)$ 是独立分布的复 Gaussian 单变量随机变量，且
-#ceq($ tilde(u) = (tilde (x)_1^* tilde (x)_1)/sigma_1^2 + (tilde (x)_2^* tilde (x)_2)/sigma_2^2 + (tilde (x)_3^* tilde (x)_3)/sigma_3^2 = (tilde (x)_1^* tilde (x)_1)/2 + (tilde (x)_2^* tilde (x)_2)/4 + (tilde (x)_3^* tilde (x)_3)/2 $)
+#exmp("2.3a.3")[设 $tilde(x)_1 ~ tilde(N)_1 (1 + i, 2)$，$tilde(x)_2 ~ tilde(N)_1 (2 + i, 4)$，$tilde(x)_3 ~ tilde(N)_1 (1 - i, 2)$ 是独立分布的复 Gaussian 单变量随机变量，且
+#ceq($ tilde(u) = (tilde(x)_1^* tilde(x)_1)/sigma_1^2 + (tilde(x)_2^* tilde(x)_2)/sigma_2^2 + (tilde(x)_3^* tilde(x)_3)/sigma_3^2 = (tilde(x)_1^* tilde(x)_1)/2 + (tilde(x)_2^* tilde(x)_2)/4 + (tilde(x)_3^* tilde(x)_3)/2 $)
 计算 $EE[tilde(u)]$ 与 $"Var"(tilde(u))$，并给出密度显式表示。]
 
 #sol[

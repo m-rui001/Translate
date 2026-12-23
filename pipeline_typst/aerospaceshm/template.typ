@@ -106,6 +106,7 @@
   #align(center)[#image(figroot + "fig_" + num.replace(".", "_") + ".png", width: width)]
   #v(0.28em)
   #block(width: 88%)[
+    #set align(left)
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 8.8pt, fill: luma(68))[#text(weight: "bold", fill: accent)[图 #num]　#body]
   ]
@@ -122,6 +123,7 @@
   #align(center)[#block(width: width, graphic)]
   #v(0.28em)
   #block(width: 88%)[
+    #set align(left)
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 8.8pt, fill: luma(68))[#text(weight: "bold", fill: accent)[图 #num]　#body]
   ]
@@ -137,6 +139,7 @@
 )[
   #set par(first-line-indent: 0pt, leading: 0.72em)
   #block(width: 88%)[
+    #set align(left)
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 8.8pt, fill: luma(68))[#text(weight: "bold", fill: accent)[表 #num]　#body]
   ]
@@ -151,6 +154,7 @@
 )[
   #set par(first-line-indent: 0pt, leading: 0.72em)
   #block(width: 88%)[
+    #set align(left)
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 8.2pt, fill: luma(72), body)
   ]

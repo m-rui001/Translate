@@ -31,7 +31,7 @@
 
 #eqn("5.2", $ x^((n)) = f \( x^((0 tilde.op n - 1)) \) + Delta f \( x^((0 tilde.op n - 1)) \) + L \( x^((0 tilde.op n - 1)) \) u \, $)
 
-其中 $Delta f \( x^((0 tilde.op n - 1)) \) in bb(R)^r$ 是系统的非线性不确定性。上述不确定 FAS 模型的推导可能有两个途径：一是通过物理建模，例如见 Duan (2021b) 中的例 2，当扰动 $d_i \,$$i = 1 \, 2 \, 3 \,$ 被视为不确定性时；另一是通过模型转换。
+其中 $Delta f \( x^((0 tilde.op n - 1)) \) in bb(R)^r$ 是系统的非线性不确定性。上述不确定 FAS 模型的推导可能有两个途径：一是通过物理建模，例如见 Duan (2021b) 中的例 2，当扰动 $d_i \,$$i = 1 \, 2 \, 3 $ 被视为不确定性时；另一是通过模型转换。
 
 在本节中，让我们考虑在以下条件下对由单阶 FAS 模型 (5.2) 表示的系统进行控制：
 
@@ -89,10 +89,9 @@
 
 镇定控制器 关于具有非线性不确定性的高阶系统 (5.2) 的鲁棒镇定，我们有以下定理。
 
-*定理 5.1* 假设系统 (5.2) 满足假设 5.1 和 5.2。令 $mu$ 和 $epsilon$ 为两个任意给定的正数，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 \,$ 为一组满足 (5.5) 的矩阵。那么，如下控制律
+*定理 5.1* 假设系统 (5.2) 满足假设 5.1 和 5.2。令 $mu$ 和 $epsilon$ 为两个任意给定的正数，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 $ 为一组满足 (5.5) 的矩阵。那么，如下控制律
 
-#eqn("5.10", $ {u = - L^(- 1) \( x^((0 tilde.op n - 1)) \) (A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) + u^(*))\
-u^(*) = f \( x^((0 tilde.op n - 1)) \) + frac(1, 4 epsilon) rho^2 \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) \, $)
+#eqn("5.10", $ cases(u = - L^(- 1) \( x^((0 tilde.op n - 1)) \) (A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) + u^(*)), u^(*) = f \( x^((0 tilde.op n - 1)) \) + frac(1, 4 epsilon) rho^2 \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1))) $)
 
 对于不确定系统 (5.2) 保证状态 $x^((0 tilde.op n - 1))$ 收敛到如下以原点为中心的椭球内：
 
@@ -124,9 +123,7 @@ u^(*) = f \( x^((0 tilde.op n - 1)) \) + frac(1, 4 epsilon) rho^2 \( x^((0 tilde
 
 且 $f (x^((0 tilde.op n - 1)))$、$Delta f (x^((0 tilde.op n - 1)))$ 和 $L (x^((0 tilde.op n - 1)))$ 均可转化为关于 $z^((0 tilde.op n - 1))$ 和 $t$ 的函数，即
 
-#eqn("5.14", $ {f (x^((0 tilde.op n - 1))) = f (z^((0 tilde.op n - 1)) \, t)\
-Delta f (x^((0 tilde.op n - 1))) = Delta f (z^((0 tilde.op n - 1)) \, t)\
-L (x^((0 tilde.op n - 1))) = L (z^((0 tilde.op n - 1)) \, t) . $)
+#eqn("5.14", $ cases(f (x^((0 tilde.op n - 1))) = f (z^((0 tilde.op n - 1)) \, t), Delta f (x^((0 tilde.op n - 1))) = Delta f (z^((0 tilde.op n - 1)) \, t), L (x^((0 tilde.op n - 1))) = L (z^((0 tilde.op n - 1)) \, t) .) $)
 
 因此系统 (5.2) 可以转化为
 
@@ -134,15 +131,13 @@ L (x^((0 tilde.op n - 1))) = L (z^((0 tilde.op n - 1)) \, t) . $)
 
 将定理 5.1 应用于上述系统，得到如下鲁棒镇定控制律：
 
-#eq0($ {u = - L^(- 1) (z^((0 tilde.op n - 1)) \, t) (A_(0 tilde.op n - 1) z^((0 tilde.op n - 1)) + u^(*))\
-u^(*) = frac(1, 4 epsilon) rho^2 \( z^((0 tilde.op n - 1)) \, t \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) z^((0 tilde.op n - 1)) + f (z^((0 tilde.op n - 1)) \, t) - (x^(*))^((n)) . $)
+#eq0( $ cases(u = - L^(- 1) (z^((0 tilde.op n - 1)) \, t) (A_(0 tilde.op n - 1) z^((0 tilde.op n - 1)) + u^(*)), u^(*) = frac(1, 4 epsilon) rho^2 \( z^((0 tilde.op n - 1)) \, t \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) z^((0 tilde.op n - 1)) + f (z^((0 tilde.op n - 1)) \, t) - (x^(*))^((n)) .) $)
 
 然后，再次反向利用 (5.13)–(5.14) 中的关系，我们可以得到原系统 (5.2) 的鲁棒跟踪控制律。
 
-*定理 5.2* 假设系统 (5.2) 满足假设 5.1 和 5.2。令 $mu$ 和 $epsilon$ 为两个任意给定的正数，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 \,$ 为一组满足 (5.5) 的矩阵。那么，如下控制律
+*定理 5.2* 假设系统 (5.2) 满足假设 5.1 和 5.2。令 $mu$ 和 $epsilon$ 为两个任意给定的正数，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 $ 为一组满足 (5.5) 的矩阵。那么，如下控制律
 
-#eq0($ {u = - L^(- 1) \( x^((0 tilde.op n - 1)) \) (A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) + u^(*))\
-u^(*) = frac(1, 4 epsilon) rho^2 \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) + f \( x^((0 tilde.op n - 1)) \) - u_0 \( x^(*) \) \, $)
+#eq0( $ cases(u = - L^(- 1) \( x^((0 tilde.op n - 1)) \) (A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) + u^(*)), u^(*) = frac(1, 4 epsilon) rho^2 \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) + f \( x^((0 tilde.op n - 1)) \) - u_0 \( x^(*) \)) $)
 
 其中
 
@@ -171,7 +166,7 @@ u^(*) = frac(1, 4 epsilon) rho^2 \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \
 
 #eqn("5.16", $ upright("Re") thin lambda_i (F) < - mu / 2 \, thin i = 1 \, 2 \, dots.h \, n r . $)
 
-显然，在选择 $F \,$ 时有相当多的自由度（DOFs），而另一方面我们还有参数矩阵 $Z \,$，它提供 $r^2 n$ 个自由度。所有这些自由度都可以进一步用于实现系统的附加性能 [参见，例如，Duan (1992a, 1993a)]。
+显然，在选择 $F $ 时有相当多的自由度（DOFs），而另一方面我们还有参数矩阵 $Z $，它提供 $r^2 n$ 个自由度。所有这些自由度都可以进一步用于实现系统的附加性能 [参见，例如，Duan (1992a, 1993a)]。
 
 最后，我们指出，对于矩阵 $A_(0 tilde.op n - 1)$ 的求解，命题 1.1 可直接使用。
 
@@ -179,13 +174,11 @@ u^(*) = frac(1, 4 epsilon) rho^2 \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \
 
 *例 5.1* 所提出的鲁棒 FAS 方法在一些实际系统中的应用将在别处研究。在本节中，我们仅通过一个由如下一阶严格反馈系统（SFS）得到的示例来说明所提出方法的应用步骤（Kokotovic & Arcak, 2001, p. 648）：
 
-#eqn("5.17", $ {dot(x)_1 = x_1^2 + x_2\
-dot(x)_2 = u \, $)
+#eqn("5.17", $ cases(dot(x)_1 = x_1^2 + x_2, dot(x)_2 = u) $)
 
 其中所有变量均为标量。通过将一阶导数改为二阶导数，并同时加入不确定性，我们得到如下二阶不确定性 SFS：
 
-#eqn("5.18", $ {dot.double(x)_1 = x_1^2 + Delta f_1 \( x_1 \) + x_2\
-dot.double(x)_2 = Delta f_2 \( x_1 \, dot(x)_2 \) + u . $)
+#eqn("5.18", $ cases(dot.double(x)_1 = x_1^2 + Delta f_1 \( x_1 \) + x_2, dot.double(x)_2 = Delta f_2 \( x_1 \, dot(x)_2 \) + u .) $)
 
 显然，我们有
 
@@ -199,9 +192,9 @@ dot.double(x)_2 = Delta f_2 \( x_1 \, dot(x)_2 \) + u . $)
 
 #eqn("5.20", $ lr(|frac(partial Delta f_1 \( x_1 \), partial x_1)|) lt.eq gamma_1 lr(|dot(x)_1|) \, thin lr(|frac(partial^2 Delta f_1 \( x_1 \), partial x_1^2)|) lt.eq gamma_2 lr(|dot.double(x)_1|) \, $)
 
-其中 $sigma_i$ 和 $gamma_i \,$$i = 1 \, 2 \,$ 为某些非负标量。
+其中 $sigma_i$ 和 $gamma_i \,$$i = 1 \, 2 $ 为某些非负标量。
 
-根据 Duan (2021b) 中的推论 3.3，我们有 $L = 1 \,$ 且
+根据 Duan (2021b) 中的推论 3.3，我们有 $L = 1 $ 且
 
 #eqn("5.21", $ h \( x_1 \, x_2 \) & = [1 thin thin thin G_1] mat(delim: "[", frac(upright(d)^2, upright(d) t^2) (x_1^2 + Delta f_1 \( x_1 \)); Delta f_2 \( x_1 \, dot(x)_2 \))\
  & = [1 thin thin thin 1] mat(delim: "[", 2 dot(x)_1^2 + 2 x_1 dot.double(x)_1 + Delta dot.double(f)_1 \( x_1 \); Delta f_2 \( x_1 \, dot(x)_2 \))\
@@ -253,8 +246,7 @@ Delta f (z^(\( 0 tilde.op 3 \))) & = Delta dot.double(f)_1 \( z \) + Delta f_2 \
 
 利用上述命题中定义的函数 $rho (z^(\( 0 tilde.op 3 \)))$，我们可以为系统 (5.18)，或全驱系统 (5.22)–(5.24) 设计鲁棒镇定控制律
 
-#eqn("5.25", $ {u = - (A_(0 tilde.op 3) z ""^((0 tilde.op 3)) + f \( z ""^((0 tilde.op 2)) \) + u^(*))\
-u^(*) = frac(1, 4 epsilon) rho^2 \( z^((0 tilde.op 3)) \) P_L^(upright(T)) \( A_(0 tilde.op 3) \) z^((0 tilde.op 3)) \, $)
+#eqn("5.25", $ cases(u = - (A_(0 tilde.op 3) z ""^((0 tilde.op 3)) + f \( z ""^((0 tilde.op 2)) \) + u^(*)), u^(*) = frac(1, 4 epsilon) rho^2 \( z^((0 tilde.op 3)) \) P_L^(upright(T)) \( A_(0 tilde.op 3) \) z^((0 tilde.op 3))) $)
 
 其中 $A_(0 tilde.op 3)$ 的选取满足
 
@@ -296,11 +288,9 @@ $mu$ 和 $epsilon$ 是两个任意给定的正数。该控制器保证向量 $z^
 
 关于具有未知参数的全驱系统 (5.27) 的控制，我们有以下定理。
 
-*定理 5.3* 假设假设 5.1 成立。令 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 \,$ 是一组矩阵，使得矩阵 $Phi \( A_(0 tilde.op n - 1) \)$ 稳定，且 $P_L \( A_(0 tilde.op n - 1) \)$ 由 (5.28)–(5.30) 给出。那么，对任意未知常向量 $theta in bb(R)^m$，存在自适应控制律
+*定理 5.3* 假设假设 5.1 成立。令 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 $ 是一组矩阵，使得矩阵 $Phi \( A_(0 tilde.op n - 1) \)$ 稳定，且 $P_L \( A_(0 tilde.op n - 1) \)$ 由 (5.28)–(5.30) 给出。那么，对任意未知常向量 $theta in bb(R)^m$，存在自适应控制律
 
-#eqn("5.31", $ {dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1))\
-u = - L^(- 1) \( x^((0 tilde.op n - 1)) \) (A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) + u^(*))\
-u^(*) = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) + q \( x^((0 tilde.op n - 1)) \) \, $)
+#eqn("5.31", $ cases(dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)), u = - L^(- 1) \( x^((0 tilde.op n - 1)) \) (A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) + u^(*)), u^(*) = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) + q \( x^((0 tilde.op n - 1)) \)) $)
 
 用于系统 (5.27)，使得闭环系统的状态满足
 
@@ -323,9 +313,7 @@ u^(*) = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) + q \( x^((0 tild
 
 并且 $H (x^((0 tilde.op n - 1)))$、$q (x^((0 tilde.op n - 1)))$ 和 $L (x^((0 tilde.op n - 1)))$ 可以变换为关于 $z^((0 tilde.op n - 1))$ 和 $t$ 的函数，即，
 
-#eqn("5.33", $ {H (x^((0 tilde.op n - 1))) = H (z^((0 tilde.op n - 1)) \, t)\
-q (x^((0 tilde.op n - 1))) = q (z^((0 tilde.op n - 1)) \, t)\
-L (x^((0 tilde.op n - 1))) = L (z^((0 tilde.op n - 1)) \, t) . $)
+#eqn("5.33", $ cases(H (x^((0 tilde.op n - 1))) = H (z^((0 tilde.op n - 1)) \, t), q (x^((0 tilde.op n - 1))) = q (z^((0 tilde.op n - 1)) \, t), L (x^((0 tilde.op n - 1))) = L (z^((0 tilde.op n - 1)) \, t) .) $)
 
 因此系统 (5.27) 变为
 
@@ -333,18 +321,13 @@ L (x^((0 tilde.op n - 1))) = L (z^((0 tilde.op n - 1)) \, t) . $)
 
 将定理 5.3 应用于上述系统，可得以下自适应镇定控制器
 
-#eq0($ {dot(hat(theta)) = H \( z^((0 tilde.op n - 1)) \, t \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) z^((0 tilde.op n - 1))\
-u = - L^(- 1) (z^((0 tilde.op n - 1)) \, t) (A_(0 tilde.op n - 1) z^((0 tilde.op n - 1)) + u^(*))\
-u^(*) = H^(upright(T)) \( z^((0 tilde.op n - 1)) \, t \) hat(theta) + q \( z^((0 tilde.op n - 1)) \, t \) - (x^(*))^((n)) . $)
+#eq0( $ cases(dot(hat(theta)) = H \( z^((0 tilde.op n - 1)) \, t \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) z^((0 tilde.op n - 1)), u = - L^(- 1) (z^((0 tilde.op n - 1)) \, t) (A_(0 tilde.op n - 1) z^((0 tilde.op n - 1)) + u^(*)), u^(*) = H^(upright(T)) \( z^((0 tilde.op n - 1)) \, t \) hat(theta) + q \( z^((0 tilde.op n - 1)) \, t \) - (x^(*))^((n)) .) $)
 
 再次利用 (5.32)–(5.33) 中的关系，得到原系统 (5.27) 的自适应跟踪控制律如下。
 
-*定理 5.4* 假设系统 (5.27) 满足假设 5.1。令 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 \,$ 是一组矩阵，使得 $Phi \( A_(0 tilde.op n - 1) \)$ 稳定，且 $P_L \( A_(0 tilde.op n - 1) \)$ 由 (5.28)–(5.30) 给出。那么，以下控制律
+*定理 5.4* 假设系统 (5.27) 满足假设 5.1。令 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1 $ 是一组矩阵，使得 $Phi \( A_(0 tilde.op n - 1) \)$ 稳定，且 $P_L \( A_(0 tilde.op n - 1) \)$ 由 (5.28)–(5.30) 给出。那么，以下控制律
 
-#eq0($ {dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) (x^((0 tilde.op n - 1)) - \( x^(*) \)^((0 tilde.op n - 1)))\
-u = - L^(- 1) (x^((0 tilde.op n - 1))) (A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) + u^(*))\
-u^(*) = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) + q \( x^((0 tilde.op n - 1)) \) + u_0 \( x^(*) \)\
-u_0 \( x^(*) \) = - \( x^(*) \)^((n)) - A_(0 tilde.op n - 1) \( x^(*) \)^((0 tilde.op n - 1)) \, $)
+#eq0( $ cases(dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) (x^((0 tilde.op n - 1)) - \( x^(*) \)^((0 tilde.op n - 1))), u = - L^(- 1) (x^((0 tilde.op n - 1))) (A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) + u^(*)), u^(*) = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) + q \( x^((0 tilde.op n - 1)) \) + u_0 \( x^(*) \), u_0 \( x^(*) \) = - \( x^(*) \)^((n)) - A_(0 tilde.op n - 1) \( x^(*) \)^((0 tilde.op n - 1))) $)
 
 当应用于系统 (5.27) 时，保证以下各项：
 
@@ -382,15 +365,13 @@ upright("adj") (s I + Phi^(upright(T))) &  & eq.delta sum_(i = 0)^(n - 1) C_i^Ph
 
 #eqn("5.38", $ P_0 = sum_(i = 0)^n c_i^Phi Phi^i . $)
 
-显然，在 $F \,$ 的选择中存在相当多的自由度；另一方面，我们还有参数矩阵 $Z \,$，它提供 $r^2 n$ 个自由度。所有这些自由度都可以进一步用于实现系统的附加性能。
+显然，在 $F $ 的选择中存在相当多的自由度；另一方面，我们还有参数矩阵 $Z $，它提供 $r^2 n$ 个自由度。所有这些自由度都可以进一步用于实现系统的附加性能。
 
 === 5.2.4 示例
 
 所提出的自适应全驱系统方法在一些实际系统中的应用将在别处研究。在本节中，我们仅考虑一个简单的示例（Kokotovic & Arcak, 2001, p. 649），它最初由 Kokotovic and Kanellakopoulos (1990) 提出：
 
-#eqn("5.39", $ {dot(x)_1 = theta x_1^2 + x_2\
-dot(x)_2 = x_3\
-dot(x)_3 = u \, $)
+#eqn("5.39", $ cases(dot(x)_1 = theta x_1^2 + x_2, dot(x)_2 = x_3, dot(x)_3 = u) $)
 
 其中所有变量均为标量，$theta$ 是一个未知参数，其真值为 $0.8$。根据 Kokotovic and Arcak (2001, p. 649)，在“基准问题”中遇到了真正的困难。全局镇定和收敛最终由 Kanellakopoulos et al. (1991) 的第一个过参数化版本的自适应反步法实现，该方法还采用了 Feuer and Morse (1978) 的非线性阻尼。Jiang and Praly (1991) 将过参数化减少了一半，而 Krstic et al. (1992) 的调谐函数方法则完全消除了它。
 
@@ -406,20 +387,15 @@ accent(z, ⃛) & = 2 theta z dot.double(z) + 2 theta dot(z)^2 + dot(x)_3 = 2 the
 
 而系统 (5.39) 的原始状态由变换给出
 
-#eqn("5.41", $ {x_1 = z\
-x_2 = dot(z) - theta z^2\
-x_3 = dot.double(z) - 2 theta z dot(z) . $)
+#eqn("5.41", $ cases(x_1 = z, x_2 = dot(z) - theta z^2, x_3 = dot.double(z) - 2 theta z dot(z) .) $)
 
 对应于 (5.27) 的形式，我们有
 
-#eq0($ {H (z^(\( 0 tilde.op 2 \))) = 2 (dot(z)^2 + z dot.double(z))\
-q (z^(\( 0 tilde.op 2 \))) = 0\
-L (z^(\( 0 tilde.op 2 \))) = 1 \, $)
+#eq0( $ cases(H (z^(\( 0 tilde.op 2 \))) = 2 (dot(z)^2 + z dot.double(z)), q (z^(\( 0 tilde.op 2 \))) = 0, L (z^(\( 0 tilde.op 2 \))) = 1) $)
 
 因此，由定理 5.3，系统 (5.40) 的自适应镇定控制器为
 
-#eqn("5.42", $ {dot(hat(theta)) = 2 (dot(z)^2 + z dot.double(z)) P_L^(upright(T)) (A_(0 tilde.op 2)) z^(\( 0 tilde.op 2 \))\
-u = - A_(0 tilde.op 2) z^(\( 0 tilde.op 2 \)) - 2 (dot(z)^2 + z dot.double(z)) hat(theta) . $)
+#eqn("5.42", $ cases(dot(hat(theta)) = 2 (dot(z)^2 + z dot.double(z)) P_L^(upright(T)) (A_(0 tilde.op 2)) z^(\( 0 tilde.op 2 \)), u = - A_(0 tilde.op 2) z^(\( 0 tilde.op 2 \)) - 2 (dot(z)^2 + z dot.double(z)) hat(theta) .) $)
 
 $A_(0 tilde.op 2)$ 和 $P_L (A_(0 tilde.op 2))$ 的求解
 
@@ -439,11 +415,9 @@ $A_(0 tilde.op 2)$ 和 $P_L (A_(0 tilde.op 2))$ 的求解
 
 其中
 
-#eqn("5.46", $ {a_0 = c \( a^2 + b^2 \)\
-a_1 = a^2 + b^2 + 2 a c\
-a_2 = 2 a + c . $)
+#eqn("5.46", $ cases(a_0 = c \( a^2 + b^2 \), a_1 = a^2 + b^2 + 2 a c, a_2 = 2 a + c .) $)
 
-因此，利用上述得到的矩阵 $A_(0 tilde.op 2) \,$，以下矩阵
+因此，利用上述得到的矩阵 $A_(0 tilde.op 2) $，以下矩阵
 
 #eq0($ Phi \( A_(0 tilde.op 2) \) = V F V^(- 1) $)
 
@@ -488,12 +462,11 @@ upright("adj") \( s I + Phi^(upright(T)) \) & = mat(delim: "[", s^2 - 3 s + 4, -
 
 仿真结果 基于上述得到的 $A_(0 tilde.op 2)$ 和 $P_L^(upright(T)) (A_(0 tilde.op 2))$，系统的自适应控制器最终可得到为
 
-#eq0($ {dot(hat(theta)) = 1 / 20 (dot(z)^2 + z dot.double(z)) (10 z + 19 dot(z) + 13 dot.double(z))\
-u = - (2 z + 4 dot(z) + 3 dot.double(z)) - 2 (dot(z)^2 + z dot.double(z)) hat(theta) . $)
+#eq0( $ cases(dot(hat(theta)) = 1 / 20 (dot(z)^2 + z dot.double(z)) (10 z + 19 dot(z) + 13 dot.double(z)), u = - (2 z + 4 dot(z) + 3 dot.double(z)) - 2 (dot(z)^2 + z dot.double(z)) hat(theta) .) $)
 
 在仿真中，考虑两组初始值：
 
-情形 A $hat(theta) \( 0 \) = - 1.0 \,$ 和
+情形 A $hat(theta) \( 0 \) = - 1.0 $ 和
 
 #eq0($ z \( 0 \) = 3.0 \, dot(z) \( 0 \) = 1.0 \, dot.double(z) \( 0 \) = 2.0 \, $)
 
@@ -501,7 +474,7 @@ u = - (2 z + 4 dot(z) + 3 dot.double(z)) - 2 (dot(z)^2 + z dot.double(z)) hat(th
 
 #eq0($ x_1 \( 0 \) = 3.0 \, x_2 \( 0 \) = - 6.2 \, x_3 \( 0 \) = - 2.8 . $)
 
-情形 B $hat(theta) \( 0 \) = 1.5 \,$ 和
+情形 B $hat(theta) \( 0 \) = 1.5 $ 和
 
 #eq0($ z \( 0 \) = 3.5 \, dot(z) \( 0 \) = - 0.5 \, dot.double(z) \( 0 \) = - 1.0 \, $)
 
@@ -548,9 +521,7 @@ FAS 模型与预备知识 本节考虑以下不确定性 FAS 的控制：
 
 首先，令 $hat(theta)$ 为 $theta$ 的估计，并定义
 
-#eqn("5.50", $ {tilde(theta) = theta - hat(theta)\
-tilde(theta)_(e 0) = hat(theta) - theta_0\
-tilde(theta)_(r 0) = theta - theta_0 \, $)
+#eqn("5.50", $ cases(tilde(theta) = theta - hat(theta), tilde(theta)_(e 0) = hat(theta) - theta_0, tilde(theta)_(r 0) = theta - theta_0) $)
 
 则有如下引理。
 
@@ -574,7 +545,7 @@ dot(tilde(theta))_(r 0)^(upright(T)) tilde(theta) &  & lt.eq ∥dot(tilde(theta)
 
 因此第二个和第三个结论也成立。
 
-其次，如果对任意 $mu > 0$，存在一组矩阵 $A_i in bb(R)^(r times r) \,$$i = 0 \, 1$$\, dots.h \,$$n - 1 \,$ 满足以下条件
+其次，如果对任意 $mu > 0$，存在一组矩阵 $A_i in bb(R)^(r times r) \,$$i = 0 \, 1$$\, dots.h \,$$n - 1 $ 满足以下条件
 
 #eqn("5.51", $ upright("Re") thin lambda_i (Phi (A_(0 tilde.op n - 1))) < - mu / 2 \, thin i = 1 \, 2 \, dots.h \, n r . $)
 
@@ -582,7 +553,7 @@ dot(tilde(theta))_(r 0)^(upright(T)) tilde(theta) &  & lt.eq ∥dot(tilde(theta)
 
 #eqn("5.52", $ Phi^(upright(T)) \( A_(0 tilde.op n - 1) \) P \( A_(0 tilde.op n - 1) \) + P \( A_(0 tilde.op n - 1) \) Phi \( A_(0 tilde.op n - 1) \) lt.eq - mu P \( A_(0 tilde.op n - 1) \) . $)
 
-如前面两节所做的那样，我们可以定义矩阵 $P_L \( A_(0 tilde.op n - 1) \) \,$，它将在以下各节中经常使用。
+如前面两节所做的那样，我们可以定义矩阵 $P_L \( A_(0 tilde.op n - 1) \) $，它将在以下各节中经常使用。
 
 *注 5.8* 在以下讨论中，在不引起混淆的情况下，我们经常省略一些自变量，例如，$P \( A_(0 tilde.op n - 1) \)$ 和 $P_L \( A_(0 tilde.op n - 1) \)$ 分别记为 $P$ 和 $P_L$；$H \( x^((0 tilde.op n - 1)) \)$ 和 $L \( x^((0 tilde.op n - 1)) \)$ 分别记为 $H$ 和 $L$。
 
@@ -600,14 +571,13 @@ dot(tilde(theta))_(r 0)^(upright(T)) tilde(theta) &  & lt.eq ∥dot(tilde(theta)
 
 其中 $epsilon$ 为任意选定的正实数，是鲁棒性部分，其作用是克服不确定非线性 $Delta f \( x^((0 tilde.op n - 1)) \)$ 的影响；而
 
-#eqn("5.56", $ {dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0\
-u_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) $)
+#eqn("5.56", $ cases(dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0, u_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta)) $)
 
 是自适应部分，其目的是在线估计参数并根据估计结果相应地调整控制输入。
 
 控制器三个部分的一个共同方面是它们都是状态 $x^((0 tilde.op n - 1))$ 的静态或动态反馈。它们的表达式实际上由李雅普诺夫稳定性理论确定，如下述结果的证明所示，该结果揭示了上述控制器对 FAS (5.49) 的能力。
 
-*定理 5.5* 假设 FAS (5.49) 连同未知参数向量 $theta_0$ 的预估计 $theta \,$ 满足假设 5.1、5.2 和 5.3。令 $mu$ 和 $epsilon$ 为两个任意选择的非负实数，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 \,$ 为一组满足 (5.51) 的矩阵。则系统 (5.49) 的控制律 (5.53)–(5.56) 保证闭环系统的状态 $x^((0 tilde.op n - 1))$ 和参数估计误差 $tilde(theta)$ 收敛到以下椭球：
+*定理 5.5* 假设 FAS (5.49) 连同未知参数向量 $theta_0$ 的预估计 $theta $ 满足假设 5.1、5.2 和 5.3。令 $mu$ 和 $epsilon$ 为两个任意选择的非负实数，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 $ 为一组满足 (5.51) 的矩阵。则系统 (5.49) 的控制律 (5.53)–(5.56) 保证闭环系统的状态 $x^((0 tilde.op n - 1))$ 和参数估计误差 $tilde(theta)$ 收敛到以下椭球：
 
 #eq0($ Theta_((mu \, epsilon \, delta)) \( 0 \) = {mat(delim: "[", x^((0 tilde.op n - 1)); quad tilde(theta))| ∥x^((0 tilde.op n - 1))∥_P^2 + ∥tilde(theta)∥^2 lt.eq 2 frac(epsilon + delta, mu)} \, $)
 
@@ -623,8 +593,7 @@ u_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) $)
 
 相应的鲁棒自适应控制律变为
 
-#eqn("5.59", $ {dot(hat(theta)) = H \( x \) P_L^(upright(T)) \( A \) x - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0\
-u = L^(- 1) \( x \) (- A x - f \( x \) - frac(1, 4 epsilon) rho^2 \( x \) P_L^(upright(T)) \( A \) x - H^(upright(T)) \( x \) hat(theta)) . $)
+#eqn("5.59", $ cases(dot(hat(theta)) = H \( x \) P_L^(upright(T)) \( A \) x - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0, u = L^(- 1) \( x \) (- A x - f \( x \) - frac(1, 4 epsilon) rho^2 \( x \) P_L^(upright(T)) \( A \) x - H^(upright(T)) \( x \) hat(theta)) .) $)
 
 在这种情况下，状态 $x$ 和参数估计误差 $tilde(theta)$ 最终收敛到以下椭球：
 
@@ -642,11 +611,7 @@ u = L^(- 1) \( x \) (- A x - f \( x \) - frac(1, 4 epsilon) rho^2 \( x \) P_L^(u
 
 且 FAS (5.49) 中的函数均可转化为关于 $tilde(x) ""^((0 tilde.op n - 1))$ 和 $t$ 的函数，即
 
-#eqn("5.61", $ {f (x^((0 tilde.op n - 1))) = f (tilde(x) ""^((0 tilde.op n - 1)) \, t) quad\
-Delta f (x^((0 tilde.op n - 1))) = Delta f (tilde(x) ""^((0 tilde.op n - 1)) \, t) quad\
-rho (x^((0 tilde.op n - 1))) = rho (tilde(x) ""^((0 tilde.op n - 1)) \, t) quad\
-H (x^((0 tilde.op n - 1))) = H (tilde(x) ""^((0 tilde.op n - 1)) \, t) quad\
-L (x^((0 tilde.op n - 1))) = L (tilde(x) ""^((0 tilde.op n - 1)) \, t) . $)
+#eqn("5.61", $ cases(f (x^((0 tilde.op n - 1))) = f (tilde(x) ""^((0 tilde.op n - 1)) \, t) quad, Delta f (x^((0 tilde.op n - 1))) = Delta f (tilde(x) ""^((0 tilde.op n - 1)) \, t) quad, rho (x^((0 tilde.op n - 1))) = rho (tilde(x) ""^((0 tilde.op n - 1)) \, t) quad, H (x^((0 tilde.op n - 1))) = H (tilde(x) ""^((0 tilde.op n - 1)) \, t) quad, L (x^((0 tilde.op n - 1))) = L (tilde(x) ""^((0 tilde.op n - 1)) \, t) .) $)
 
 于是 FAS (5.49) 变为
 
@@ -663,9 +628,7 @@ L (x^((0 tilde.op n - 1))) = L (tilde(x) ""^((0 tilde.op n - 1)) \, t) . $)
 
 #eqn("5.65", $ u_r = frac(1, 4 epsilon) rho^2 \( tilde(x) ""^((0 tilde.op n - 1)) \, t \) P_L^(upright("T")) \( A_(0 tilde.op n - 1) \) tilde(x) ""^((0 tilde.op n - 1)) \, $)
 
-#eqn("5.66", $ {dot(hat(theta)) = H \( tilde(x) ""^((0 tilde.op n - 1)) \, t \) P_L^(upright("T")) \( A_(0 tilde.op n - 1) \) tilde(x) ""^((0 tilde.op n - 1)) quad\
-#h(2em) - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0 quad\
-u_a = H^(upright("T")) \( tilde(x) ""^((0 tilde.op n - 1)) \, t \) hat(theta) . $)
+#eqn("5.66", $ cases(dot(hat(theta)) = H \( tilde(x) ""^((0 tilde.op n - 1)) \, t \) P_L^(upright("T")) \( A_(0 tilde.op n - 1) \) tilde(x) ""^((0 tilde.op n - 1)) quad, #h(2em) - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0 quad, u_a = H^(upright("T")) \( tilde(x) ""^((0 tilde.op n - 1)) \, t \) hat(theta) .) $)
 
 将 (5.60)–(5.61) 中的关系代回 (5.63)–(5.66)，得到原 FAS (5.49) 的以下鲁棒自适应跟踪控制律：
 
@@ -673,16 +636,14 @@ u_a = H^(upright("T")) \( tilde(x) ""^((0 tilde.op n - 1)) \, t \) hat(theta) . 
 
 其中
 
-#eqn("5.68", $ {hat(u)_0 = A_(0 tilde.op n - 1) (x - x^(*))^((0 tilde.op n - 1)) + f \( x^((0 tilde.op n - 1)) \) - \( x^(*) \)^(\( n \))\
-hat(u)_r = frac(1, 4 epsilon) rho^2 \( x^((0 tilde.op n - 1)) \) P_L^(upright("T")) \( A_(0 tilde.op n - 1) \) (x - x^(*))^((0 tilde.op n - 1))\
-hat(u)_a = H^(upright("T")) \( x^((0 tilde.op n - 1)) \) hat(theta) \, $)
+#eqn("5.68", $ cases(hat(u)_0 = A_(0 tilde.op n - 1) (x - x^(*))^((0 tilde.op n - 1)) + f \( x^((0 tilde.op n - 1)) \) - \( x^(*) \)^(\( n \)), hat(u)_r = frac(1, 4 epsilon) rho^2 \( x^((0 tilde.op n - 1)) \) P_L^(upright("T")) \( A_(0 tilde.op n - 1) \) (x - x^(*))^((0 tilde.op n - 1)), hat(u)_a = H^(upright("T")) \( x^((0 tilde.op n - 1)) \) hat(theta)) $)
 
 $hat(theta)$ 由以下调节律给出：
 
 #eqn("5.69", $ dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright("T")) \( A_(0 tilde.op n - 1) \) (x - x^(*))^((0 tilde.op n - 1)) quad\
 #h(2em) - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0 . $)
 
-*定理 5.6* 假设 FAS (5.49) 连同未知参数向量 $theta_0$ 的预估计 $theta \,$ 满足假设 5.1–5.3。令 $mu$ 和 $epsilon$ 为两个任意选择的正实数，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 \,$ 为一组满足 (5.51) 的矩阵。则不确定系统 (5.49) 的控制律 (5.67)–(5.69) 保证跟踪误差 $tilde(x) = x - x^(*)$ 和参数估计误差 $tilde(theta)$ 收敛到以下椭球：
+*定理 5.6* 假设 FAS (5.49) 连同未知参数向量 $theta_0$ 的预估计 $theta $ 满足假设 5.1–5.3。令 $mu$ 和 $epsilon$ 为两个任意选择的正实数，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 $ 为一组满足 (5.51) 的矩阵。则不确定系统 (5.49) 的控制律 (5.67)–(5.69) 保证跟踪误差 $tilde(x) = x - x^(*)$ 和参数估计误差 $tilde(theta)$ 收敛到以下椭球：
 
 #eq0($ &  & Theta_((mu \, epsilon \, delta)) (mat(delim: "[", tilde(x) ""^((0 tilde.op n - 1)); tilde(theta)))\
  & = {mat(delim: "[", tilde(x) ""^((0 tilde.op n - 1)); tilde(theta)) |∥tilde(x) ""^((0 tilde.op n - 1))∥_P^2 + ∥tilde(theta)∥^2 lt.eq 2 frac(epsilon + delta, mu)} . $)
@@ -715,7 +676,7 @@ delta & = 1 / 2 (mu + 1) delta_0^2 . $)
 
 在本节中，让我们将假设 5.2 替换为
 
-*假设 5.4* 存在非负连续标量函数 $rho \( x^((0 tilde.op n - 1)) \) \,$，使得
+*假设 5.4* 存在非负连续标量函数 $rho \( x^((0 tilde.op n - 1)) \) $，使得
 
 #eq0($ ∥Delta f \( x^((0 tilde.op n - 1)) \)∥ lt.eq rho \( x^((0 tilde.op n - 1)) \) ∥P_L^(upright(T)) x^((0 tilde.op n - 1))∥ . $)
 
@@ -730,13 +691,12 @@ delta & = 1 / 2 (mu + 1) delta_0^2 . $)
 
 #li([•], [#set par(first-line-indent: 0pt); 将鲁棒自适应控制器 (5.53)–(5.56) 中的鲁棒部分替换为 #parbreak #eqn("5.74", $ u_r = 1 / epsilon rho \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)) \, $) #parbreak 其中 $epsilon$ 是任意选定的不大于 1 的正实数，并且])
 #v(0.2em)
-#li([•], [#set par(first-line-indent: 0pt); 将鲁棒自适应控制器 (5.53)–(5.56) 中的自适应部分替换为以下内容： #parbreak #eqn("5.75", $ {dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1))\
-u_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) . $)])
+#li([•], [#set par(first-line-indent: 0pt); 将鲁棒自适应控制器 (5.53)–(5.56) 中的自适应部分替换为以下内容： #parbreak #eqn("5.75", $ cases(dot(hat(theta)) = H \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) x^((0 tilde.op n - 1)), u_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) .) $)])
 #v(0.2em)
 
 因此，我们得到以下定理。
 
-*定理 5.7* 假设 FAS (5.49) 满足假设 5.1 和 5.4，且参数向量 $theta$ 为常数。令 $mu$ 和 $epsilon$ 为两个选定的正实数，其中 $epsilon lt.eq 1 \,$，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 \,$ 为一组满足 (5.51) 的矩阵。那么，由 (5.53)–(5.54) 和 (5.74)–(5.75) 给出的控制律，对于系统 (5.49)，保证
+*定理 5.7* 假设 FAS (5.49) 满足假设 5.1 和 5.4，且参数向量 $theta$ 为常数。令 $mu$ 和 $epsilon$ 为两个选定的正实数，其中 $epsilon lt.eq 1 $，且 $A_i in bb(R)^(r times r) \, thin i = 0 \, 1 \, dots.h \, n - 1 $ 为一组满足 (5.51) 的矩阵。那么，由 (5.53)–(5.54) 和 (5.74)–(5.75) 给出的控制律，对于系统 (5.49)，保证
 
 #li([•], [#set par(first-line-indent: 0pt); $lim_(t arrow.r oo) ∥x^((0 tilde.op n - 1))∥ = 0 italic(";")$])
 #v(0.2em)
@@ -751,9 +711,7 @@ u_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) . $)])
 
 其中
 
-#eqn("5.77", $ {u^frown_0 = A_(0 tilde.op n - 1) (x - x^(*))^((0 tilde.op n - 1)) + f \( x^((0 tilde.op n - 1)) \) - \( x^(*) \)^(\( n \))\
-u^frown_r = 1 / epsilon rho \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) (x - x^(*))^((0 tilde.op n - 1))\
-u^frown_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) \, $)
+#eqn("5.77", $ cases(u^frown_0 = A_(0 tilde.op n - 1) (x - x^(*))^((0 tilde.op n - 1)) + f \( x^((0 tilde.op n - 1)) \) - \( x^(*) \)^(\( n \)), u^frown_r = 1 / epsilon rho \( x^((0 tilde.op n - 1)) \) P_L^(upright(T)) \( A_(0 tilde.op n - 1) \) (x - x^(*))^((0 tilde.op n - 1)), u^frown_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta)) $)
 
 且 $hat(theta)$ 由自适应律给出
 
@@ -763,7 +721,7 @@ u^frown_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) \, $)
 
 #eqn("5.79", $ lim_(t arrow.r oo) ∥(x - x^(*))^((0 tilde.op n - 1))∥ = 0 . $)
 
-因此，在这种情况下可以实现系统状态向量对参考信号的渐近跟踪。在 $Delta f \( x^((0 tilde.op n - 1)) \) = 0 \,$ 的特殊情形下，该结果退化为 Duan (2021d) 中给出的结果。进一步注记
+因此，在这种情况下可以实现系统状态向量对参考信号的渐近跟踪。在 $Delta f \( x^((0 tilde.op n - 1)) \) = 0 $ 的特殊情形下，该结果退化为 Duan (2021d) 中给出的结果。进一步注记
 
 *注 5.11* 本节的工作再次证实了 Duan (2020a) 中所述的线性主导设计思想，即通过首先消除系统中的已知非线性、然后适当地设计闭环中的线性部分，来克服不确定性和未知参数的影响。本章提出的鲁棒自适应镇定控制律的线性主导部分 $A_i in bb(R)^(r times r) \, #h(0em) i = 0 \, 1 \, dots.h \, n - 1$，或 $Phi (A_(0 tilde.op n - 1))$，仍可通过 Duan (2020a) 中的参数化设计方法求解。具体而言，我们可以直接使用命题 1.1。
 
@@ -781,9 +739,7 @@ u^frown_a = H^(upright(T)) \( x^((0 tilde.op n - 1)) \) hat(theta) \, $)
 
 回顾第 5.2.4 节中处理的以下系统，该系统由 Kokotovic and Kanellakopoulos (1990) 以及 Kokotovic and Arcak (2001), p. 649 所考虑：
 
-#eqn("5.80", $ {dot(x)_1 = theta x_1^2 + x_2\
-dot(x)_2 = x_3\
-dot(x)_3 = u \, $)
+#eqn("5.80", $ cases(dot(x)_1 = theta x_1^2 + x_2, dot(x)_2 = x_3, dot(x)_3 = u) $)
 
 其中所有变量均为标量，$theta$ 是未知参数。根据 Koko-tovic and Arcak (2001, p. 649)，在这个“基准问题”中遇到了真正的困难。全局镇定和收敛最终通过 Kanellakopoulos et al. (1991) 的第一个过参数化版本的自适应反步法实现，该方法还采用了 Feuer and Morse (1978) 的非线性阻尼。Jiang and Praly (1991) 将过参数化减少到一半，而 Krstic et al. (1992) 的调节函数方法将其完全消除。
 
@@ -811,8 +767,7 @@ dot(x)_3 = u \, $)
 
 以及
 
-#eqn("5.85", $ {u_a = 2 (dot(x)^2 + x dot.double(x)) hat(theta)\
-dot(hat(theta)) = 2 (dot(x)^2 + x dot.double(x)) P_L^(upright(T)) \( A_(0 tilde.op 2) \) x^((0 tilde.op 2)) - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0 . $)
+#eqn("5.85", $ cases(u_a = 2 (dot(x)^2 + x dot.double(x)) hat(theta), dot(hat(theta)) = 2 (dot(x)^2 + x dot.double(x)) P_L^(upright(T)) \( A_(0 tilde.op 2) \) x^((0 tilde.op 2)) - (mu + 1) (hat(theta) - theta_0) + dot(theta)_0 .) $)
 
 $A_(0 tilde.op 2)$ 和 $P_L (A_(0 tilde.op 2))$ 的求解 根据 Duan (2021d)，为了使矩阵 $Phi \( A_(0 tilde.op 2) \)$ 具有特征值 $- a plus.minus upright(j) b$ 和 $- c$，我们需要选择 $A_(0 tilde.op 2)$ 为
 
@@ -850,7 +805,7 @@ $A_(0 tilde.op 2)$ 和 $P_L (A_(0 tilde.op 2))$ 的求解 根据 Duan (2021d)，
 
 #eq0($ rho (x \, dot(x) \, dot.double(x)) = 1 / 100 (4 x^2 + dot(x)^2 + 100) . $)
 
-进一步取 $epsilon = 10^(- 5) \,$，则我们得到控制器的鲁棒部分为
+进一步取 $epsilon = 10^(- 5) $，则我们得到控制器的鲁棒部分为
 
 #eqn("5.89", $ u_r = 5 / 2 (4 x^2 + dot(x)^2 + 100)^2 P_L^(upright(T)) \( A_(0 tilde.op 2) \) x^((0 tilde.op 2)) . $)
 
@@ -864,16 +819,15 @@ $A_(0 tilde.op 2)$ 和 $P_L (A_(0 tilde.op 2))$ 的求解 根据 Duan (2021d)，
 
 因此控制器的自适应部分变为
 
-#eqn("5.90", $ {u_a = 2 (dot(x)^2 + x dot.double(x)) hat(theta)\
-dot(hat(theta)) = 2 (dot(x)^2 + x dot.double(x)) P_L^(upright(T)) \( A_(0 tilde.op 2) \) x^((0 tilde.op 2)) - 9 (hat(theta) - 1) . $)
+#eqn("5.90", $ cases(u_a = 2 (dot(x)^2 + x dot.double(x)) hat(theta), dot(hat(theta)) = 2 (dot(x)^2 + x dot.double(x)) P_L^(upright(T)) \( A_(0 tilde.op 2) \) x^((0 tilde.op 2)) - 9 (hat(theta) - 1) .) $)
 
 在仿真中，考虑了两组初始值：
 
-情形 A $hat(theta) \( 0 \) = - 1.0 \,$ 以及
+情形 A $hat(theta) \( 0 \) = - 1.0 $ 以及
 
 #eq0($ x \( 0 \) = 3.0 \, dot(x) \( 0 \) = 1.0 \, dot.double(x) \( 0 \) = 2.0 . $)
 
-情形 B $hat(theta) \( 0 \) = 1.5 \,$ 以及
+情形 B $hat(theta) \( 0 \) = 1.5 $ 以及
 
 #eq0($ x \( 0 \) = 3.5 \, dot(x) \( 0 \) = - 0.5 \, dot.double(x) \( 0 \) = - 1.0 . $)
 

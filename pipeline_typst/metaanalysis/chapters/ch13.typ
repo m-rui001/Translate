@@ -1,13 +1,15 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(13)
+#counter(math.equation).update(0)
 = 第 13 章　贝叶斯元分析 <bayesian-ma>
 
 #fig-block((image("../figures/ch13_ch13-0002_waves.jpg", width: 100%),), none)
 
 在最后几章中，我们深入研究了元分析的更复杂的扩展，例如“多级”模型（第 10 章）、元分析结构方程建模（第 11 章）和网络元分析（第 12 章）。现在，我们将退后一步，再次回顾“传统”荟萃分析——但这一次是从另一个角度。在本章中，我们讨论#strong[贝叶斯荟萃分析]。
 
-我们已经在网络元分析的最后一章中介绍了贝叶斯模型。在那里，我们讨论了贝叶斯统计背后的主要思想，包括贝叶斯定理和先验分布的思想（参见第 12.3.1 节）。在本章中，我们将在这些知识的基础上尝试更深入地理解“贝叶斯方法”进行元分析。例如，当我们建立贝叶斯网络元分析模型时，#strong[{gemtc}] 包会自动为我们指定先验。在这里，我们将自己做这件事。
+我们已经在网络元分析的最后一章中介绍了贝叶斯模型。在那里，我们讨论了贝叶斯统计背后的主要思想，包括贝叶斯定理和先验分布的思想（参见第 12.3.1 节）。在本章中，我们将在这些知识的基础上尝试更深入地理解“贝叶斯方法”进行元分析。例如，当我们建立贝叶斯网络元分析模型时，#strong[gemtc] 包会自动为我们指定先验。在这里，我们将自己做这件事。
 
 虽然其背景稍微复杂一些，但我们将看到贝叶斯荟萃分析本质上旨在做与任何“传统”荟萃分析相同的事情：它将观察到的效应大小汇集到一个整体（真实）效应中。然而，与频率论方法相比，使用贝叶斯模型还具有一些实际优势。这使得我们有必要学习如何使用 #emph[R] 来实现此类模型。
 
@@ -36,9 +38,9 @@ $ (μ, τ^2) &∼ p(.) \ τ^2 &> 0 $ <eq-by3>
 
 第一行尤其重要。它定义了参数$μ$和$τ^2$的#strong[先验分布]。这使我们能够先验地指定我们对真实的汇总效应大小$μ$和研究间异质性$τ^2$的看法，以及我们对此的确定程度。第二个方程添加了研究间异质性方差必须大于零的约束。但是，此公式并未指定用于 $μ$ 和 $τ^2$ 的先验分布的确切 #strong[类型]。它只告诉我们假设#strong[一些]先验分布。稍后我们将更详细地介绍贝叶斯荟萃分析模型的合理、具体先验。
 
-在网络元分析一章中，我们已经介绍了贝叶斯方法估计模型参数的方法。回顾一下，这涉及使用基于#strong[马尔可夫链蒙特卡罗]的抽样程序，例如#strong[吉布斯抽样]。在本章中我们将使用的#strong[{brms}]包中，使用了所谓的#strong[No-U-Turn]采样[NUTS，\@hoffman2014no]#footnote[NUTS是所谓的#strong[哈密尔顿蒙特卡罗]（HMC）的扩展，后者是另一种类型的马尔可夫链蒙特卡罗方法。与其他方法（例如吉布斯采样）相比，HMC 可以提供更有效的解决方案来估计分层模型[例如用于荟萃分析的模型，\@betancourt2015hamiltonian]。 HMC 和 NUTS 的简要说明可以在 #strong[Stan] \<a href="https://mc-stan.org/docs/2\_26/reference-manual/hamiltonian-monte-carlo.html" target="\_blank"\>参考手册\</a\>中找到（Stan 是 #strong[{brms}] 所基于的低级编程语言，请参阅第 13.3 节）。]。
+在网络元分析一章中，我们已经介绍了贝叶斯方法估计模型参数的方法。回顾一下，这涉及使用基于#strong[马尔可夫链蒙特卡罗]的抽样程序，例如#strong[吉布斯抽样]。在本章中我们将使用的#strong[brms]包中，使用了所谓的#strong[No-U-Turn]采样[NUTS，\@hoffman2014no]#footnote[NUTS是所谓的#strong[哈密尔顿蒙特卡罗]（HMC）的扩展，后者是另一种类型的马尔可夫链蒙特卡罗方法。与其他方法（例如吉布斯采样）相比，HMC 可以提供更有效的解决方案来估计分层模型[例如用于荟萃分析的模型，\@betancourt2015hamiltonian]。 HMC 和 NUTS 的简要说明可以在 #strong[Stan] \<a href="https://mc-stan.org/docs/2\_26/reference-manual/hamiltonian-monte-carlo.html" target="\_blank"\>参考手册\</a\>中找到（Stan 是 #strong[brms] 所基于的低级编程语言，请参阅第 13.3 节）。]。
 
-在前面的章节中，我们主要使用了 #strong[{meta}] 和 #strong[{metafor}] 包。这些软件包允许基于非贝叶斯或#strong[频率主义]框架进行荟萃分析。因此，您可能想知道为什么应该开始使用贝叶斯方法，因为我们已经可以使用“传统”方法求助于如此强大的工具。原因是贝叶斯荟萃分析具有一些明显的优势@williams2018bayesian#h(0pt)；@mcneish2016using#h(0pt)；@chung2013nondegenerate#h(0pt)：
+在前面的章节中，我们主要使用了 #strong[meta] 和 #strong[metafor] 包。这些软件包允许基于非贝叶斯或#strong[频率主义]框架进行荟萃分析。因此，您可能想知道为什么应该开始使用贝叶斯方法，因为我们已经可以使用“传统”方法求助于如此强大的工具。原因是贝叶斯荟萃分析具有一些明显的优势@williams2018bayesian#h(0pt)；@mcneish2016using#h(0pt)；@chung2013nondegenerate#h(0pt)：
 
 - 贝叶斯方法允许直接对我们估计的$τ^2$中的#strong[不确定性]进行建模。它们在估计汇总效应方面也可能表现出色，特别是当纳入的研究数量较少时（实践中经常出现这种情况）。
 - 贝叶斯方法为 $μ$ 和 $τ^2$ 生成完整的#strong[后验分布]。这允许计算 $μ$ 或 $τ^2$ 小于或大于某个指定值的精确#strong[概率]。这与频率论方法形成鲜明对比，在频率论方法中我们只计算置信区间。然而，（95%）置信区间仅表明，如果数据采样重复很多很多次，总体参数（如$μ$或$τ^2$）的真实值将落入95%样本的置信区间范围内。它们没有告诉我们真实参数位于两个指定值之间的#strong[概率]。
@@ -71,7 +73,7 @@ Half-Cauchy 分布由两个参数控制。第一个是位置参数$x_0$，它指
 
 半柯西分布通常具有相当重的尾部，这使得它作为$τ$的先验分布特别有用。重尾确保我们仍然给出非常高的 $τ$ #strong[一些] 概率值，同时假设较低的值更有可能。
 
-在许多荟萃分析中，$τ$（$τ^2$ 的平方根）位于 0.3 左右，或者至少在相同的范围内。为了指定 Half-Cauchy 先验，我们可以使用 $s=$ 0.3。这确保小于 $τ=$ 0.3 的值有 50% 的概率@williams2018bayesian#h(0pt)。我们可以使用 #strong[{extraDistr}] 包 @extradistr#h(0pt) 的 `phcauchy` 函数中实现的 Half-Cauchy 分布函数来确认这一点。
+在许多荟萃分析中，$τ$（$τ^2$ 的平方根）位于 0.3 左右，或者至少在相同的范围内。为了指定 Half-Cauchy 先验，我们可以使用 $s=$ 0.3。这确保小于 $τ=$ 0.3 的值有 50% 的概率@williams2018bayesian#h(0pt)。我们可以使用 #strong[extraDistr] 包 @extradistr#h(0pt) 的 `phcauchy` 函数中实现的 Half-Cauchy 分布函数来确认这一点。
 
 #r-code("library(extraDistr)\nphcauchy(0.3, sigma = 0.3)")
 
@@ -86,9 +88,9 @@ $ hat(θ)_k &∼ cal(N)(θ_k,σ_k^2) \ θ_k &∼ cal(N)(μ,τ^2) \ μ &∼ cal(N
 
 == 13.3　#emph[R] <bayes-ma-R>
 
-中的贝叶斯元分析 现在我们已经为元分析定义了贝叶斯模型，是时候在 #emph[R] 中实现它了。在这里，我们使用 #strong[{brms}] 包 @burknerJSS#h(0pt)；@burkner2017advanced#h(0pt) 来拟合我们的模型。 #strong[{brms}] 包是一个非常通用且强大的工具，可以拟合贝叶斯回归模型。它可用于广泛的应用，包括多级（混合效应）模型、广义线性模型、多元模型和广义加性模型等。这些模型中的大多数需要个人级别的数据，但 #strong[{brms}] 也可以用于元分析，我们在其中处理（加权）研究级别的数据#footnote[#strong[{brms}] 包基于 #strong[Stan]，这是一种用于贝叶斯建模的低级编程语言。 Stan 项目有自己的、积极维护的在线论坛 (https://discourse.mc-stan.org/)，也可以在其中讨论与 #strong[{brms}] 有关的问题。该论坛还有一个“元分析”标签，可以过滤掉潜在的相关主题。]。
+中的贝叶斯元分析 现在我们已经为元分析定义了贝叶斯模型，是时候在 #emph[R] 中实现它了。在这里，我们使用 #strong[brms] 包 @burknerJSS#h(0pt)；@burkner2017advanced#h(0pt) 来拟合我们的模型。 #strong[brms] 包是一个非常通用且强大的工具，可以拟合贝叶斯回归模型。它可用于广泛的应用，包括多级（混合效应）模型、广义线性模型、多元模型和广义加性模型等。这些模型中的大多数需要个人级别的数据，但 #strong[brms] 也可以用于元分析，我们在其中处理（加权）研究级别的数据#footnote[#strong[brms] 包基于 #strong[Stan]，这是一种用于贝叶斯建模的低级编程语言。 Stan 项目有自己的、积极维护的在线论坛 (https://discourse.mc-stan.org/)，也可以在其中讨论与 #strong[brms] 有关的问题。该论坛还有一个“元分析”标签，可以过滤掉潜在的相关主题。]。
 
-在开始拟合模型之前，我们首先必须安装并加载 #strong[{brms}] 包。
+在开始拟合模型之前，我们首先必须安装并加载 #strong[brms] 包。
 
 #r-code("library(brms)")
 
@@ -101,9 +103,9 @@ $ hat(θ)_k &∼ cal(N)(θ_k,σ_k^2) \ θ_k &∼ cal(N)(μ,τ^2) \ μ &∼ cal(N
 
 #r-code("priors <- c(prior(normal(0,1), class = Intercept),\n            prior(cauchy(0,0.5), class = sd))")
 
-现在，我们可以继续并拟合模型。为此，我们使用 #strong[{brms}] 中的 `brm` 函数。该函数有很多参数，但只有少数与我们相关。
+现在，我们可以继续并拟合模型。为此，我们使用 #strong[brms] 中的 `brm` 函数。该函数有很多参数，但只有少数与我们相关。
 
-在 #strong[`formula`] 参数中，指定了模型的公式。 #strong[{brms}] 包使用回归公式表示法，其中结果（在我们的例子中是观察到的效应大小）`y` 由一个或多个预测变量`x` 预测。波形符 (`~`) 用于指定存在预测关系：`y ~ x`。
+在 #strong[`formula`] 参数中，指定了模型的公式。 #strong[brms] 包使用回归公式表示法，其中结果（在我们的例子中是观察到的效应大小）`y` 由一个或多个预测变量`x` 预测。波形符 (`~`) 用于指定存在预测关系：`y ~ x`。
 
 荟萃分析有些特殊，因为我们没有预测效应大小的变量（除非我们执行荟萃回归）。这意味着`x`必须替换为`1`，表示#strong[仅拦截]模型。此外，我们不能简单地使用`y`#strong[中每项研究的效应大小]。我们还必须给予精度更高（即样本量）的研究更大的权重。这可以通过使用`y|se(se_y)`而不是仅使用`y`来完成，其中`se(se_y)`部分代表我们数据集中每个效应大小`y`的标准误差。
 
@@ -165,7 +167,7 @@ $hat(R)$ 值代表我们在讨论贝叶斯网络元分析 (Assessing Model Conve
 
 #v(2.0mm)
 
-使用`post.samples`中的数据，我们现在可以生成后验分布的#strong[密度图]。我们使用 #strong[{ggplot2}] 包进行绘图。
+使用`post.samples`中的数据，我们现在可以生成后验分布的#strong[密度图]。我们使用 #strong[ggplot2] 包进行绘图。
 
 #r-code("ggplot(aes(x = smd), data = post.samples) +\n  geom_density(fill = \"lightblue\",                # set the color\n               color = \"lightblue\", alpha = 0.7) +  \n  geom_point(y = 0,                               # add point at mean\n             x = mean(post.samples$smd)) +\n  labs(x = expression(italic(SMD)),\n       y = element_blank()) +\n  theme_minimal()\n\nggplot(aes(x = tau), data = post.samples) +\n  geom_density(fill = \"lightgreen\",               # set the color\n               color = \"lightgreen\", alpha = 0.7) +  \n  geom_point(y = 0, \n             x = mean(post.samples$tau)) +        # add point at mean\n    labs(x = expression(tau),\n       y = element_blank()) +\n  theme_minimal()")
 
@@ -194,15 +196,15 @@ $hat(R)$ 值代表我们在讨论贝叶斯网络元分析 (Assessing Model Conve
 
 正如您所看到的，贝叶斯模型允许我们提取它们的采样后验分布。这对于直接评估给定模型的特定值的概率非常有帮助。我们还可以利用此功能来创建增强的#strong[森林图] (第 6 章)，这些图信息丰富且赏心悦目#footnote[我们在此介绍的一些代码的灵感来自于 Matti Vuorre @vuorre2016bayesian#h(0pt) 编写的#link("https://mvuorre.github.io/posts/2016-09-29-bayesian-meta-analysis/")[博客文章]。]。
 
-不幸的是，目前没有维护的软件包可以直接从 #strong[{brms}] 模型创建森林图。但可以使用 #strong[{tidybayes}] 包 @tidybayes#h(0pt) 的功能自行构建它们。因此，在继续之前，让我们首先加载这个包以及其他一些包。
+不幸的是，目前没有维护的软件包可以直接从 #strong[brms] 模型创建森林图。但可以使用 #strong[tidybayes] 包 @tidybayes#h(0pt) 的功能自行构建它们。因此，在继续之前，让我们首先加载这个包以及其他一些包。
 
 #r-code("library(tidybayes)\nlibrary(dplyr)\nlibrary(ggplot2)\nlibrary(ggridges)\nlibrary(glue)\nlibrary(stringr)\nlibrary(forcats)")
 
 #v(2.0mm)
 
-在生成绘图之前，我们必须准备数据。特别是，我们需要单独提取#strong[每项研究]的后验分布（因为森林图也描述了每项研究的具体效应大小）。为了实现这一点，我们可以使用 #strong[{tidybayes}] 包中的 `spread_draws` 函数。该函数需要三个参数作为输入：我们的拟合 #strong[{brms}] 模型、对结果进行索引的随机效应因子以及我们要提取的参数（此处为 `b_Intercept`，因为我们要提取固定项：效应大小）。
+在生成绘图之前，我们必须准备数据。特别是，我们需要单独提取#strong[每项研究]的后验分布（因为森林图也描述了每项研究的具体效应大小）。为了实现这一点，我们可以使用 #strong[tidybayes] 包中的 `spread_draws` 函数。该函数需要三个参数作为输入：我们的拟合 #strong[brms] 模型、对结果进行索引的随机效应因子以及我们要提取的参数（此处为 `b_Intercept`，因为我们要提取固定项：效应大小）。
 
-使用管道运算符，我们可以直接操作输出。使用 #strong[{dplyr}] 中的 `mutate` 函数，我们通过将汇总效应大小 `b_Intercept` 添加到每项研究的估计偏差中来计算每项研究的实际效应大小。我们将结果保存为`study.draws`。
+使用管道运算符，我们可以直接操作输出。使用 #strong[dplyr] 中的 `mutate` 函数，我们通过将汇总效应大小 `b_Intercept` 添加到每项研究的估计偏差中来计算每项研究的实际效应大小。我们将结果保存为`study.draws`。
 
 #r-code("study.draws <- spread_draws(m.brm, r_Author[Author,], b_Intercept) %>% \n  mutate(b_Intercept = r_Author + b_Intercept)")
 
@@ -224,7 +226,7 @@ $hat(R)$ 值代表我们在讨论贝叶斯网络元分析 (Assessing Model Conve
 
 #v(2.0mm)
 
-我们现在准备使用 #strong[{ggplot2}] 包生成森林图。生成绘图的代码如下所示：
+我们现在准备使用 #strong[ggplot2] 包生成森林图。生成绘图的代码如下所示：
 
 #r-code("ggplot(aes(b_Intercept, \n           relevel(Author, \"Pooled Effect\", \n                   after = Inf)), \n       data = forest.data) +\n  \n  # Add vertical lines for pooled effect and CI\n  geom_vline(xintercept = fixef(m.brm)[1, 1], \n             color = \"grey\", size = 1) +\n  geom_vline(xintercept = fixef(m.brm)[1, 3:4], \n             color = \"grey\", linetype = 2) +\n  geom_vline(xintercept = 0, color = \"black\", \n             size = 1) +\n  \n  # Add densities\n  geom_density_ridges(fill = \"blue\", \n                      rel_min_height = 0.01, \n                      col = NA, scale = 1,\n                      alpha = 0.8) +\n  geom_pointintervalh(data = forest.data.summary, \n                      size = 1) +\n  \n  # Add text and labels\n  geom_text(data = mutate_if(forest.data.summary, \n                             is.numeric, round, 2),\n    aes(label = glue(\"{b_Intercept} [{.lower}, {.upper}]\"), \n        x = Inf), hjust = \"inward\") +\n  labs(x = \"Standardized Mean Difference\", # summary measure\n       y = element_blank()) +\n  theme_minimal()")
 

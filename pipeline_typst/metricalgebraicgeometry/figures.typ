@@ -335,32 +335,41 @@
 // 图 11.1：投掷硬币实验的概率树
 #let fig-11-1() = canvas({
   import draw: *
-  set-style(stroke: (paint: _ink, thickness: 0.65pt))
-  let root = (-2.1, 0.0)
-  let left = (-0.6, 0.75)
-  let right = (-0.6, -0.75)
-  let ll = (0.95, 1.25)
-  let lr = (0.95, 0.35)
-  let rl = (0.95, -0.35)
-  let rr = (0.95, -1.25)
-  line(root, left); line(root, right)
-  line(left, ll); line(left, lr)
-  line(right, rl); line(right, rr)
-  content((root.at(0), root.at(1) + 0.2), text(size: 9pt, {$s$}))
-  content((-1.35, 0.35), text(size: 9pt, {$s$}))
-  content((-1.35, -0.38), text(size: 9pt, {$1 - s$}))
-  content((0.28, 1.02), text(size: 9pt, {$s$}))
-  content((0.28, 0.57), text(size: 9pt, {$1 - s$}))
-  content((0.28, -0.57), text(size: 9pt, {$s$}))
-  content((0.28, -1.02), text(size: 9pt, {$1 - s$}))
-  for (p, y, lab) in ((ll, 1.25, $p_0$), (lr, 0.35, $p_1$), (rl, -0.35, $p_1$), (rr, -1.25, $p_2$)) {
-    circle(p, radius: 0.045, fill: _ink, stroke: none)
-    content((p.at(0) + 0.2, y), anchor: "west", text(size: 9pt, {lab}))
+  set-style(stroke: (paint: _ink, thickness: 0.75pt))
+  // 两级投币树：根 -> 第一次投掷 -> 第二次投掷的四个结果
+  let root = (0.0, 0.0)
+  let n1 = (3.2, 1.75)
+  let n2 = (3.2, -1.75)
+  let l0 = (6.4, 2.9)
+  let l1 = (6.4, 0.65)
+  let l2 = (6.4, -0.65)
+  let l3 = (6.4, -2.9)
+  line(root, n1); line(root, n2)
+  line(n1, l0); line(n1, l1)
+  line(n2, l2); line(n2, l3)
+  // 分支节点
+  for p in (root, n1, n2) {
+    circle(p, radius: 0.06, fill: _ink, stroke: none)
   }
-  content((1.85, 1.25), anchor: "west", text(size: 8pt, {[两次正面]}))
-  content((1.85, 0.35), anchor: "west", text(size: 8pt, {[一正一反]}))
-  content((1.85, -0.35), anchor: "west", text(size: 8pt, {[一反一正]}))
-  content((1.85, -1.25), anchor: "west", text(size: 8pt, {[两次反面]}))
+  // 第一层边标签：置于各线段中点外侧
+  content((1.45, 1.16), text(size: 10pt, {$s$}))
+  content((1.45, -1.16), text(size: 10pt, {$1 - s$}))
+  // 第二层边标签：置于各线段中点外侧
+  content((4.69, 2.63), text(size: 10pt, {$s$}))
+  content((4.90, 0.90), text(size: 10pt, {$1 - s$}))
+  content((4.70, -0.90), text(size: 10pt, {$s$}))
+  content((4.91, -2.63), text(size: 10pt, {$1 - s$}))
+  // 叶子：结果概率与文字说明
+  for (p, lab, desc) in (
+    (l0, $p_0$, [两次正面]),
+    (l1, $p_1$, [一正一反]),
+    (l2, $p_1$, [一反一正]),
+    (l3, $p_2$, [两次反面]),
+  ) {
+    circle(p, radius: 0.055, fill: _ink, stroke: none)
+    content((p.at(0) + 0.28, p.at(1)), anchor: "west", text(size: 10pt, {lab}))
+    content((7.62, p.at(1)), anchor: "west", text(size: 9.5pt, {desc}))
+  }
 })
 
 // ================= 第 12 章 =================
@@ -424,44 +433,53 @@
 #let fig-13-1() = canvas({
   import draw: *
   set-style(stroke: (paint: _ink, thickness: 0.65pt))
-  // 左图：标准相机
-  let c = (-2.6, -0.95)
-  let p3 = (-0.25, 0.75)
+  // 左图：标准位置。相机中心 c 在原点，像平面 H 位于 (0,0,1) 处，
+  // 光轴沿 z 轴水平穿过 H 的中心，空间点 x 的像 C(x) 是射线 c→x 与 H 的交点。
+  let c = (-2.6, -0.9)
+  let p3 = (-0.2, 0.1)
+  let hx = -1.5
+  line((c.at(0), c.at(1)), (hx + 0.18, c.at(1)), stroke: (paint: luma(120), thickness: 0.5pt, dash: "dashed"))
+  content((hx + 0.25, c.at(1)), anchor: "west", text(size: 8pt, fill: luma(80), {$(0, 0, 1)$}))
   // 像平面 H（竖直线段）
-  line((-1.65, -0.05), (-1.65, 1.05), stroke: (paint: _blue, thickness: 0.8pt))
-  content((-1.78, 1.05), text(fill: _blue, $H$), anchor: "east")
+  line((hx, -1.35), (hx, 0.6), stroke: (paint: _blue, thickness: 0.8pt))
+  content((hx - 0.12, 0.6), anchor: "east", text(fill: _blue, $H$))
+  // 射线 c→x 与其在 H 上的交点 C(x)
   line(c, p3, stroke: (paint: _ink, thickness: 0.65pt))
-  let pimg = (c.at(0) + (p3.at(0) - c.at(0)) * 0.52, c.at(1) + (p3.at(1) - c.at(1)) * 0.52)
+  let t = (hx - c.at(0)) / (p3.at(0) - c.at(0))
+  let pimg = (hx, c.at(1) + (p3.at(1) - c.at(1)) * t)
   circle(pimg, radius: 0.055, fill: _red, stroke: none)
-  content((pimg.at(0) - 0.15, pimg.at(1) - 0.18), anchor: "east", text(size: 8.5pt, fill: _red, {$C(x)$}))
+  content((hx - 0.18, pimg.at(1) - 0.05), anchor: "north-east", text(size: 8.5pt, fill: _red, {$C(x)$}))
   circle(p3, radius: 0.055, fill: _ink, stroke: none)
   content((p3.at(0) + 0.15, p3.at(1) + 0.04), anchor: "west", text(size: 8.5pt, {$x = (x, y, z)$}))
   circle(c, radius: 0.055, fill: _ink, stroke: none)
-  content((c.at(0) + 0.1, c.at(1) + 0.02), $c$, anchor: "west")
-  line((-2.0, -0.95), (-0.6, -0.95), stroke: (paint: luma(120), thickness: 0.5pt, dash: "dashed"))
-  content((-0.55, -0.95), anchor: "west", text(size: 8pt, fill: luma(80), {$(0, 0, 1)$}))
-  content((-1.65, -1.35), text(size: 8.5pt, {[标准位置]}))
-  // 右图：任意标定相机
-  let c2 = (1.0, -0.95)
-  let p32 = (3.1, 0.78)
-  let q1 = (1.8, 0.15)
-  let q2 = (2.4, 1.25)
-  let q3 = (1.3, 0.72)
-  let q4 = (1.9, 1.82)
+  content((c.at(0) + 0.1, c.at(1) - 0.06), $c$, anchor: "east")
+  content((hx, -1.55), text(size: 8.5pt, {[标准位置]}))
+  // 右图：任意位置。相机经旋转平移 R,t 后，像平面 H 倾斜，C(x) 仍为射线与 H 的交点。
+  let c2 = (1.15, -0.9)
+  let p32 = (3.45, 0.62)
+  let td = (3.45 - 1.15, 0.62 + 0.9)
+  let t2 = 0.46
+  let pimg2 = (c2.at(0) + td.at(0) * t2, c2.at(1) + td.at(1) * t2)
+  // 以 pimg2 为中心的平行四边形像平面
+  let e1 = (0.62, 0.24)
+  let e2 = (0.28, 0.92)
+  let q1 = (pimg2.at(0) - e1.at(0) - e2.at(0), pimg2.at(1) - e1.at(1) - e2.at(1))
+  let q2 = (pimg2.at(0) + e1.at(0) - e2.at(0), pimg2.at(1) + e1.at(1) - e2.at(1))
+  let q3 = (pimg2.at(0) + e1.at(0) + e2.at(0), pimg2.at(1) + e1.at(1) + e2.at(1))
+  let q4 = (pimg2.at(0) - e1.at(0) + e2.at(0), pimg2.at(1) - e1.at(1) + e2.at(1))
   line(q1, q2, q3, q4, close: true, fill: _blue.transparentize(82%), stroke: (paint: _blue, thickness: 0.7pt))
-  content((2.45, 1.42), text(fill: _blue, $H$), anchor: "west")
+  content((q3.at(0) + 0.12, q3.at(1) + 0.08), text(fill: _blue, $H$), anchor: "west")
   line(c2, p32, stroke: (paint: _ink, thickness: 0.65pt))
-  let pimg2 = (1.78, 0.23)
   circle(pimg2, radius: 0.055, fill: _red, stroke: none)
-  content((1.6, 0.35), anchor: "south-east", text(size: 8.5pt, fill: _red, {$C(x)$}))
+  content((pimg2.at(0) - 0.12, pimg2.at(1) - 0.16), anchor: "north-east", text(size: 8.5pt, fill: _red, {$C(x)$}))
   circle(p32, radius: 0.055, fill: _ink, stroke: none)
   content((p32.at(0) + 0.12, p32.at(1) + 0.05), $x$, anchor: "west")
   circle(c2, radius: 0.055, fill: _ink, stroke: none)
   content((c2.at(0) - 0.12, c2.at(1) + 0.02), $c$, anchor: "east")
   // 旋转平移箭头
-  line((0.35, -0.25), (0.85, 0.15), stroke: (paint: _green, thickness: 0.7pt), mark: (end: "stealth", scale: 0.55))
-  content((0.15, 0.0), text(size: 8.5pt, fill: _green, {$R, t$}))
-  content((1.9, -1.35), text(size: 8.5pt, {[任意位置（旋转与平移）]}))
+  line((0.3, -0.55), (0.85, -0.2), stroke: (paint: _green, thickness: 0.7pt), mark: (end: "stealth", scale: 0.55))
+  content((0.22, -0.62), anchor: "north-east", text(size: 8.5pt, fill: _green, {$R, t$}))
+  content((2.2, -1.55), text(size: 8.5pt, {[任意位置（旋转与平移）]}))
 })
 
 // 图 13.2：两个相机中心在对方图像中的像（对极点）

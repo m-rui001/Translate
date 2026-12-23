@@ -171,7 +171,10 @@
   但
   #ceq($ integral_(t_11 > 0) 2 tilde(t)_11^3 e^(-tilde(t)_11^2) d tilde(t)_11 = integral_0^infinity u e^(-u) d u = 1, $)
   #ceq($ integral_(t_22 > 0) 2 tilde(t)_22 e^(-tilde(t)_22^2) d tilde(t)_22 = integral_0^infinity e^(-v) d v = 1, $)
-  #ceq($ integral_(tilde(t)_21) e^(-|tilde(t)_21|^2) d tilde(t)_21 = integral_(-infinity)^infinity integral_(-infinity)^infinity e^(-(t_(21 1)^2 + t_(21 2)^2)) d t_(21 1) ∧ d t_(21 2) = [integral_(-infinity)^infinity e^(-t_(21 1)^2) d t_(21 1)] [integral_(-infinity)^infinity e^(-t_(21 2)^2) d t_(21 2)] = sqrt(pi) sqrt(pi) = pi, $)
+  #ceq($ integral_(tilde(t)_21) e^(-|tilde(t)_21|^2) d tilde(t)_21 &= integral_(-infinity)^infinity integral_(-infinity)^infinity e^(-(t_(21 1)^2 + t_(21 2)^2)) d t_(21 1) ∧ d t_(21 2) \
+    &= [integral_(-infinity)^infinity e^(-t_(21 1)^2) d t_(21 1)] [integral_(-infinity)^infinity e^(-t_(21 2)^2) d t_(21 2)] \
+    &= sqrt(pi) sqrt(pi) \
+    &= pi, $)
   其中 $tilde(t)_21 = t_(21 1) + i t_(21 2)$，$i = sqrt(-1)$，$t_(21 1), t_(21 2)$ 为实数。因此
   #ceq($ integral_(tilde(X)_2 > O) e^(-"tr"(tilde(X)_2)) d tilde(X)_2 = pi. $)
 ]

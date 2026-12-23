@@ -174,9 +174,10 @@
     #v(0.45em)
     #align(center)[
       #block(width: 88%)[
+        #set align(left)
         #set par(first-line-indent: 0pt, justify: true, leading: 0.72em, spacing: 0.45em)
         #set text(size: 9.2pt, fill: luma(45))
-        [图 #num　#title]
+        图 #num　#title
         #if note != "" [
           #v(0.18em)
           #set text(size: 8.8pt, fill: luma(75))
@@ -191,9 +192,10 @@
 #let tab-caption(num, title) = {
   align(center)[
     #block(width: 88%)[
+      #set align(left)
       #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
       #set text(size: 9.3pt, fill: luma(40))
-      [表 #num　#title]
+      表 #num　#title
     ]
   ]
 }
@@ -208,6 +210,7 @@
       #v(0.3em)
       #align(center)[
         #block(width: 88%)[
+          #set align(left)
           #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
           #set text(size: 8.8pt, fill: luma(75))
           #note
@@ -271,6 +274,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Times New Roman", "Noto Sans SC"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => block(above: 0.1em, below: 0.5em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 19.5pt, fill: accent)

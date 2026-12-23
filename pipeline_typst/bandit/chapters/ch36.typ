@@ -92,30 +92,34 @@ $pi_t(a | a_1, x_1, dots, a_(t-1), x_(t-1)) = Q(B_a | a_1, x_1, dots, a_(t-1), x
 
 #eqn("(36.4)", $ E[T_i(n)] = E[ sum_(t=1)^n I{A_t = i} ] = E[ sum_(t=1)^n I{A_t = i, E_i(t)} ] + E[ sum_(t=1)^n I{A_t = i, E_i^c(t)} ] $)
 
-"为了界定第一个项"，"令" $A_(0t) = op("argmax")_(i != 1) theta_i(t)$。"则"
+为了界定第一个项，令 $A_(0t) = op("argmax")_(i != 1) theta_i(t)$。则
 
-#eqn("(36.5)", $ P(A_t = 1, E_i(t) | F_(t-1)) &>= P(A_(0t) = i, E_i(t), theta_1(t) >= mu_1 - epsilon | F_(t-1))  &= P(theta_1(t) >= mu_1 - epsilon | F_(t-1)) P(A_(0t) = i, E_i(t) | F_(t-1))  &>= frac(G_1^(T_1(t-1)), 1 - G_1^(T_1(t-1))) P(A_t = i, E_i(t) | F_(t-1)) $)
+#eqn("(36.5)", $ P(A_t = 1, E_i(t) | F_(t-1)) &>= P(A_(0t) = i, E_i(t), theta_1(t) >= mu_1 - epsilon | F_(t-1)) \
+  &= P(theta_1(t) >= mu_1 - epsilon | F_(t-1)) P(A_(0t) = i, E_i(t) | F_(t-1)) \
+  &>= frac(G_1^(T_1(t-1)), 1 - G_1^(T_1(t-1))) P(A_t = i, E_i(t) | F_(t-1)) $)
 
-"其中在第一处等号中"，"我们用到了" $theta_1(t)$ "在给定" $F_(t-1)$ "后与" $A_(0t)$ "和" $E_i(t)$ "条件独立这一事实"。"在第二处不等式中"，"我们用到了" $G_1^s$ "的定义以及以下事实"：
+其中在第一处等号中，我们用到了 $theta_1(t)$ 在给定 $F_(t-1)$ 后与 $A_(0t)$ 和 $E_i(t)$ 条件独立这一事实；在第二处不等式中，我们用到了 $G_1^s$ 的定义以及以下事实：
 
 #ceq($P(A_t = i, E_i(t) | F_(t-1)) <= (1 - P(theta_1(t) > mu_1 - epsilon | F_(t-1))) P(A_(0t) = i, E_i(t) | F_(t-1)) $)
 
-"这是因为" ${A_t = i, E_i(t) "发生"} subset {A_(0t) = i, E_i(t) "发生"} inter {theta_1(t) <= mu_1 - epsilon}$，"且这两个相交事件在给定" $F_(t-1)$ "后条件独立"。"因此"，"利用式" (36.5)，"我们有"
+这是因为 ${A_t = i, E_i(t) "发生"} subset {A_(0t) = i, E_i(t) "发生"} inter {theta_1(t) <= mu_1 - epsilon}$，且这两个相交事件在给定 $F_(t-1)$ 后条件独立。因此，利用式 (36.5)，我们有
 
-#ceq($P(A_t = i, E_i(t) | F_(t-1)) <= (frac(1, G_1^(T_1(t-1))) - 1) P(A_t = 1, E_i(t) | F_(t-1))  <= (frac(1, G_1^(T_1(t-1))) - 1) P(A_t = 1 | F_(t-1)) $)
+#ceq($
+  P(A_t = i, E_i(t) | F_(t-1)) &<= (frac(1, G_1^(T_1(t-1))) - 1) P(A_t = 1, E_i(t) | F_(t-1)) \
+  &<= (frac(1, G_1^(T_1(t-1))) - 1) P(A_t = 1 | F_(t-1))
+$)
 
-"将其代入式" (36.4) "的第一个项"，"得到"
+将其代入式 (36.4) 的第一个项，得到
 
-#eqn("(36.6)", $ E[ sum_(t=1)^n I{A_t = i, E_i(t) "发生"} ] &<= E[ sum_(t=1)^n (frac(1, G_1^(T_1(t-1))) - 1) P(A_t = 1 | F_(t-1)) ]  &= E[ sum_(t=1)^n (frac(1, G_1^(T_1(t-1))) - 1) I{A_t = 1} ]  &<= E[ sum_(s=0)^(n-1) (frac(1, G_1^s) - 1) ] $)
+#eqn("(36.6)", $ E[ sum_(t=1)^n I{A_t = i, E_i(t) "发生"} ] &<= E[ sum_(t=1)^n (frac(1, G_1^(T_1(t-1))) - 1) P(A_t = 1 | F_(t-1)) ] \
+  &= E[ sum_(t=1)^n (frac(1, G_1^(T_1(t-1))) - 1) I{A_t = 1} ] \
+  &<= E[ sum_(s=0)^(n-1) (frac(1, G_1^s) - 1) ] $)
 
-"其中在最后一步"，"我们用到了" $T_1(t - 1) = s$ 只可能对一个
-
-在 $A_t = 1$ 的回合之后，令 $T = {t in [n] : 1 - F_(i,T_i(t-1))(µ_1 - ε) > 1/n}$。根据某个计算（习题 36.5），我们得到
-#ceq($)
-  E [ sum_(t=1)^n 1{A_t = i, E_i^c(t)} ])
-  <= E [ sum_(t in T) 1{A_t = i} + sum_(t in T) 1{E_i^c(t)} ]
-  <= E [ sum_(s=0)^(n-1) 1{1 - F_(i,s)(µ_1 - ε) > 1/n} + sum_(t in T) 1/n ]
-  <= E [ sum_(s=0)^(n-1) 1{G_s > 1/n} + 1 ]
+其中在最后一步，我们用到了 $T_1(t - 1) = s$ 只可能对一个在 $A_t = 1$ 的回合之后，令 $T = {t in [n] : 1 - F_(i,T_i(t-1))(µ_1 - ε) > 1/n}$。根据某个计算（习题 36.5），我们得到
+#ceq($
+  E [ sum_(t=1)^n 1{A_t = i, E_i^c(t)} ] &<= E [ sum_(t in T) 1{A_t = i} + sum_(t in T) 1{E_i^c(t)} ] \
+  &<= E [ sum_(s=0)^(n-1) 1{1 - F_(i,s)(µ_1 - ε) > 1/n} + sum_(t in T) 1/n ] \
+  &<= E [ sum_(s=0)^(n-1) 1{G_s > 1/n} + 1 ]
 $)
 
 把各部分拼合起来，即可完成证明。
@@ -124,11 +128,11 @@ $)
 
 #thm("36.3")[
 设 $F_i(1) = δ_∞$ 为无穷远处的狄拉克测度，并设 $"Update"(F_i(t), A_t, X_t)$ 为高斯分布 $cal(N)(hat(µ)_i(t), 1/t)$ 的累积分布函数。则算法 24 在高斯赌博机 $ν in cal(E)^k_1$ 上的遗憾满足
-#ceq($)
+#ceq($
   lim_(n -> infinity) R_n/log(n) = sum_(i: Δ_i > 0) 2/Δ_i
 $)
 而且，存在一个普适常数 $C > 0$，使
-#ceq($)
+#ceq($
   R_n <= sqrt(C n k log(n))
 $)
 ]
@@ -235,7 +239,9 @@ $= E_(t-1) [F (M_t) - F (M_(t-1)) - nabla_(M_(t-1)) F (M_(t-1))]$
 ]
 
 其中第一条不等式由 Fatou 引理得到，第二条由 $F$ 的凸性得到。最后一个等号来自 $E_(t-1)[M_t] = M_(t-1)$。因此，
-#ceq($ B R_n = E[ sum_(t=1)^n Δ_t ] ≤ E[ sum_(t=1)^n β E_(t-1)[D_F(M_t, M_(t-1))] ]  ≤ β sqrt(n) E[ sqrt( sum_(t=1)^n E_(t-1)[D_F(M_t, M_(t-1))] ) ] ≤ β sqrt(n) "diam"_F(P_(k-1)), $)
+#ceq($ B R_n = E[ sum_(t=1)^n Δ_t ] &≤ E[ sum_(t=1)^n β E_(t-1)[D_F(M_t, M_(t-1))] ] \
+  &≤ β sqrt(n) E[ sqrt( sum_(t=1)^n E_(t-1)[D_F(M_t, M_(t-1))] ) ] \
+  &≤ β sqrt(n) "diam"_F(P_(k-1)), $)
 其中第一条不等式由定理中的假设得到，第二条由 Cauchy–Schwarz 不等式得到，第三条由式 (36.8)、望远镜求和以及直径的定义得到。
 
 剩下的工作是选择 $F$，并证明前面那个结果的条件可以满足。你或许已经猜到了，一个合适的选择是未归一化的负熵势
@@ -247,7 +253,11 @@ $= E_(t-1) [F (M_t) - F (M_(t-1)) - nabla_(M_(t-1)) F (M_(t-1))]$
 
 #proof[
 给定一个测度 $P$，我们将 $P_(X|Y)( dot )$ 记为 $P(X ∈  dot  | Y)$。在下面的应用中，$X$ 是一个随机变量，因此 $P(X ∈  dot  | Y)$ 可以由定理 3.11 选择为一个概率测度。当 $Y$ 离散时，我们将 $P_(X|Y=y)( dot )$ 记为 $P(X ∈  dot  | Y = y)$。该结果由 Pinsker 不等式与 Cauchy–Schwarz 不等式相链得到：
-#ceq($ E_(t-1)[Δ_t]) = sum_(a=1)^k P_(t-1)(A_t = a) (E_(t-1)[X_(t a) | A^* = a] - E_(t-1)[X_(t a)])  ≤ sum_(a=1)^k P_(t-1)(A_t = a) sqrt( (1/2) D(P_(t-1,X_(t a)|A^* = a), P_(t-1,X_(t a))) )  ≤ sqrt( (1/2) sum_(a=1)^k P_(t-1)(A_t = a)^2 D(P_(t-1,X_(t a)|A^* = a), P_(t-1,X_(t a))) )  ≤ sqrt( (1/2) sum_(a=1)^k P_(t-1)(A_t = a) sum_(b=1)^k P_(t-1)(A^* = a) D(P_(t-1,X_(t a)|A^* = b), P_(t-1,X_(t a))) )  = sqrt( (k/2) E_(t-1)[D(P_t(A^* ∈  dot ), P_(t-1)(A^* ∈  dot ))] ), $)
+#ceq($ E_(t-1)[Δ_t]) &= sum_(a=1)^k P_(t-1)(A_t = a) (E_(t-1)[X_(t a) | A^* = a] - E_(t-1)[X_(t a)]) \
+  &<= sum_(a=1)^k P_(t-1)(A_t = a) sqrt( (1/2) D(P_(t-1,X_(t a)|A^* = a), P_(t-1,X_(t a))) ) \
+  &<= sqrt( (1/2) sum_(a=1)^k P_(t-1)(A_t = a)^2 D(P_(t-1,X_(t a)|A^* = a), P_(t-1,X_(t a))) ) \
+  &<= sqrt( (1/2) sum_(a=1)^k P_(t-1)(A_t = a) sum_(b=1)^k P_(t-1)(A^* = a) D(P_(t-1,X_(t a)|A^* = b), P_(t-1,X_(t a))) ) \
+  &= sqrt( (k/2) E_(t-1)[D(P_t(A^* ∈  dot ), P_(t-1)(A^* ∈  dot ))] ), $)
 其中最后一个等号由 Bayes 法则得到，留作习题。
 ]
 ]
@@ -286,7 +296,9 @@ $V_t = I + sum_(s=1)^t A_s A_s^T$ 且 $hat(theta)_t = V_(t-1)^(-1) sum_(s=1)^t X
 #noteitem("10", [用 $F(p) = -2 sum_(i=1)^k sqrt(p_i)$ 替换未归一化负熵势函数，对任意先验的有限臂多臂赌博机都可得到界 $B R_n <= 2 sqrt(n k)$ [Lattimore and Szepesvári, 2019c]。你将在习题 36.10 中证明这一点。同一个势函数也为习题 28.15 中的对抗性多臂赌博机带来了极小极大界，这表明二者之间可能存在某种联系。Zimmert 和 Lattimore [2019] 研究了这种联系，他们证明，用于在镜像下降分析中界定对偶范数“稳定性”项的同一技术也控制着 汤普森采样的一个版本的信息比率。])
 
 #noteitem("11", [令 $E = [0, 1]^(n times k)$ 为所有对抗性多臂赌博机的集合，$Π$ 为所有随机化策略的集合，$Q$ 为 $E$ 上所有有限支撑分布的集合，即 $Q in Q$ 是一个函数 $Q : E -> [0, 1]$，其 $"Supp"(Q) = {x : Q(x) > 0}$ 是有限集，且 $sum_(x in "Supp"(Q)) Q(x) = 1$。给定 $x in E$ 和 $pi in Π$，令 $E_(x π)$ 表示关于策略 $pi$ 与环境 $x$ 之间交互的期望。于是，
-#eqn("(36.9)", $ R_n^*(E) = min_(pi in Π) sup_(x in E) E_(x π) max_(i in [k]) sum_(t=1)^n (x_(t i) - x_(t A_t)) underbrace("对抗性遗憾")  = sup_(Q in Q) min_(pi in Π) sum_(x in "Supp"(Q)) Q(x) E_(x π) max_(i in [k]) sum_(t=1)^n (x_(t i) - x_(t A_t)) underbrace("贝叶斯最优遗憾")  <= sqrt(n k log(k) / 2) $)
+#eqn("(36.9)", $ R_n^*(E) &= min_(pi in Π) sup_(x in E) E_(x π) max_(i in [k]) sum_(t=1)^n (x_(t i) - x_(t A_t)) underbrace("对抗性遗憾") \
+  &= sup_(Q in Q) min_(pi in Π) sum_(x in "Supp"(Q)) Q(x) E_(x π) max_(i in [k]) sum_(t=1)^n (x_(t i) - x_(t A_t)) underbrace("贝叶斯最优遗憾") \
+  &<= sqrt(n k log(k) / 2) $)
 其中第二个等号来自 Sion 的极小极大定理（习题 36.11），不等式来自定理 36.5。这个界比我们在定理 11.2 中给出的界好一个因子 $sqrt(2)$，并且可用上一条注记中的论证和习题 36.10 改进到 $2 sqrt(n k)$。该方法已被用于更复杂的场景，例如对抗性凸多臂赌博机的首个近最优分析 [Bubeck et al., 2015a, Bubeck and Eldan, 2016] 或部分监测 [Lattimore and Szepesvári, 2019c]。正如前文所述，])
 
 #heading(level: 2)[参考文献注记]

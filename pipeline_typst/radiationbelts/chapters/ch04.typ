@@ -52,11 +52,11 @@ Lev Landau（1946）求出了无背景场时 Vlasov 方程的解。乍看之下�
 让我们考虑无环境电磁场（$bold(E)_0 = bold(B)_0 = 0$）的均匀等离子体，采用静电近似，其中电场扰动由标量势的梯度给出 $bold(E)_1 = -nabla phi_1$，磁场扰动 $bold(B)_1 = 0$。线性化 Vlasov 方程现在为
 #eqn("4.1")[$ (partial f_(alpha 1))/(partial t) + bold(v) dot (partial f_(alpha 1))/(partial bold(r)) - q_alpha/m_alpha (partial phi_1)/(partial bold(r)) dot (partial f_(alpha 0))/(partial bold(v)) = 0 , $]
 其中
-#eqn("4.2")[$ nabla^2 phi_1 = -1/epsilon_0 sum_alpha n_alpha q_alpha integral f_(alpha 1) "d"^3 bold(v) . $]
+#eqn("4.2")[$ nabla^2 phi_1 = -1/epsilon_0 sum_alpha n_alpha q_alpha integral f_(alpha 1) dif^3 bold(v) . $]
 这里把分布函数归一化为 1 是方便的。由于我们假设等离子体均匀，（4.2）中的常数背景密度 $n_alpha$ 已移到积分之外。
 
 Vlasov 在 20 世纪 30 年代末试图用空间和时间的傅里叶变换求解这些方程。他最终得到积分
-$ integral_(-infinity)^infinity (partial f_(alpha 0)\/partial bold(v))/(omega - bold(k) dot bold(v)) "d"^3 bold(v) , $
+$ integral_(-infinity)^infinity (partial f_(alpha 0)\/partial bold(v))/(omega - bold(k) dot bold(v)) dif^3 bold(v) , $
 它在积分路径上具有奇性。Vlasov 没有找到处理奇性的方法。
 
 Landau 意识到，由于扰动必须在某个时刻开始，问题应作为初值问题处理，并且时间域中应使用拉普拉斯变换而不是傅里叶变换。在这种方法中，初始扰动原来是随时间消逝的瞬态，而渐近解给出等离子体的固有性质，即频率与波数之间的色散方程。拉普拉斯变换使频率成为复量 $omega = omega_r + i omega_i$，代入平面波表达式 $exp(i(bold(k) dot bold(r) - omega t))$ 后产生一个正比于 $exp(omega_i t)$ 的项，它随时间指数增长（$omega_i > 0$）或衰减（$omega_i < 0$）。
@@ -64,17 +64,17 @@ Landau 意识到，由于扰动必须在某个时刻开始，问题应作为初�
 在空间作傅里叶变换、时间作拉普拉斯变换之后，扰动 $f_(alpha 1)$ 和 $phi_1$ 的渐近解给出色散方程
 #eqn("4.3")[$ K(omega, bold(k)) = 0 , $]
 其中
-#eqn("4.4")[$ K(omega, bold(k)) = 1 + 1/epsilon_0 sum_alpha (n_alpha q_alpha^2)/m_alpha 1/k^2 integral (bold(k) dot partial f_(alpha 0)\/partial bold(v))/(omega - bold(k) dot bold(v)) "d"^3 bold(v) . $]
+#eqn("4.4")[$ K(omega, bold(k)) = 1 + 1/epsilon_0 sum_alpha (n_alpha q_alpha^2)/m_alpha 1/k^2 integral (bold(k) dot partial f_(alpha 0)\/partial bold(v))/(omega - bold(k) dot bold(v)) dif^3 bold(v) . $]
 $K$ 称为介电函数，因为它描述等离子体的介电行为，即形式上把电场与电位移联系起来 $bold(D) = K epsilon_0 bold(E)$。现在频率是 $omega = i p$，其中 $p$ 是拉普拉斯变换时间域 $exp(-p t)$ 中的坐标。
 
 由于 $K(omega, bold(k))$ 包含频率与波矢之间关系的信息，我们通常不需要反变换回 $(t, bold(r))$ 空间。然而，重要的是知道如何作拉普拉斯反变换，以便正确处理（4.4）中的极点。这是复积分中的一个不平凡练习。其步骤可以在高级等离子体物理教科书中找到（例如 Koskinen 2011）。这里我们略去技术细节。
 
 非磁化均匀等离子体本质上一维的。我们可以通过选取一个坐标轴沿 $bold(k)$ 方向来简化记号，并写出一维分布函数
-#eqn("4.5")[$ F_(alpha 0)(u) equiv integral f_(alpha 0)(bold(v)) delta(u - (bold(k) dot bold(v))/|bold(k)|) "d"^3 bold(v) , $]
+#eqn("4.5")[$ F_(alpha 0)(u) equiv integral f_(alpha 0)(bold(v)) delta(u - (bold(k) dot bold(v))/|bold(k)|) dif^3 bold(v) , $]
 其中 $delta(x)$ 是狄拉克 $delta$ 函数。
 
 对拉普拉斯反变换的仔细分析表明，（4.4）中的积分必须沿一条在复平面上半部分闭合且从极点下方经过的围道计算。该积分路径称为 Landau 围道，记作 $integral_L$，色散方程为
-#eqn("4.6")[$ K(omega, bold(k)) equiv 1 - sum_alpha (omega_(p alpha)^2)/(k^2) integral_L (partial F_(alpha 0)\/partial u)/(u - omega\/|bold(k)|) "d"u = 0 . $]
+#eqn("4.6")[$ K(omega, bold(k)) equiv 1 - sum_alpha (omega_(p alpha)^2)/(k^2) integral_L (partial F_(alpha 0)\/partial u)/(u - omega\/|bold(k)|) dif u = 0 . $]
 积分中的极点导致（4.6）的复解
 #eqn("4.7")[$ omega(bold(k)) = omega_r (bold(k)) + i omega_i (bold(k)) . $]
 如果 $omega_i < 0$，静电势 $phi_1$ 被阻尼，分布函数是稳定的。如果 $omega_i > 0$，$phi_1$ 增长，对应于不稳定性。
@@ -90,9 +90,9 @@ Landau 积分只对某些特定分布函数才能解析完成。即使麦克斯�
 其中热速度 $v_("th",alpha)$ 定义为
 #eqn("4.9")[$ v_("th",alpha) = sqrt((2 k_B T_alpha)/m_alpha) . $]
 Landau 围道的一个困难（尽管可以处理）是当 $u -> infinity$ 时在复平面中计算
-$ integral (partial F_(alpha 0)\/partial u)/(u - omega\/|bold(k)|) "d"u prop integral (u F_(alpha 0))/(u - omega\/|bold(k)|) "d"u $
+$ integral (partial F_(alpha 0)\/partial u)/(u - omega\/|bold(k)|) dif u prop integral (u F_(alpha 0))/(u - omega\/|bold(k)|) dif u $
 的积分路径闭合。其结果通常用等离子体色散函数
-#eqn("4.10")[$ Z(zeta) = 1/sqrt(pi) integral_(-infinity)^infinity (exp(-x^2))/(x - zeta) "d"x ; quad "Im"(zeta) > 0 $]
+#eqn("4.10")[$ Z(zeta) = 1/sqrt(pi) integral_(-infinity)^infinity (exp(-x^2))/(x - zeta) dif x ; quad "Im"(zeta) > 0 $]
 及其导数表示。$Z(zeta)$ 与数学中的误差函数有关，实践中必须数值计算。
 
 只考虑电子振荡，类似于冷等离子体振荡的情形（第 3.1.2 节），但现在假设有限温度，色散方程变为
@@ -100,11 +100,11 @@ $ integral (partial F_(alpha 0)\/partial u)/(u - omega\/|bold(k)|) "d"u prop int
 其中 $Z'$ 表示等离子体色散函数对其自变量的导数。
 
 对简正模（$|omega_i| << omega_r$），色散方程可以在 $omega = omega_r$ 附近展开为
-#eqn("4.12")[$ 1 - sum_alpha (omega_(p alpha)^2)/(k^2) [ integral "P" (partial F_(alpha 0)\/partial u)/(u - omega_r\/|bold(k)|) "d"u + i omega_i partial/(partial omega_i) (integral "P" (partial F_(alpha 0)\/partial u)/(u - omega_r\/|bold(k)|) "d"u) + pi i (partial F_(alpha 0))/(partial u) |_(u = omega_r\/|bold(k)|) ] = 0 . $]
+#eqn("4.12")[$ 1 - sum_alpha (omega_(p alpha)^2)/(k^2) [ integral "P" (partial F_(alpha 0)\/partial u)/(u - omega_r\/|bold(k)|) dif u + i omega_i partial/(partial omega_i) (integral "P" (partial F_(alpha 0)\/partial u)/(u - omega_r\/|bold(k)|) dif u) + pi i (partial F_(alpha 0))/(partial u) |_(u = omega_r\/|bold(k)|) ] = 0 . $]
 这里 $"P"$ 表示柯西主值。括号中的第二项来自极点的留数。由于此情形下极点在实轴上，留数乘以 $pi i$ 而不是 $2 pi i$。利用这个表达式，我们可以找到长波长和短波长下色散方程的解。它们分别对应于色散函数 $Z$ 在大自变量和小自变量下的级数展开。在中等波长处，无法避免对 $Z$ 的数值计算。
 
 最基本的简正模是基本等离子体振荡（第 3.1.2 节）的传播变体，称为 Langmuir 波。它可以作为（4.12）的长波长（$omega\/k >> v_"th"$）解找到。在这个极限下，
-#eqn("4.13")[$ -"P" integral (partial F_(alpha 0)\/partial u)/(u - omega_r\/|bold(k)|) "d"u = integral (partial F_(alpha 0))/(partial u) [ 1/(omega\/|bold(k)|) + u/(omega\/|bold(k)|)^2 + u^2/(omega\/|bold(k)|)^3 + dots.c ] "d"u . $]
+#eqn("4.13")[$ -"P" integral (partial F_(alpha 0)\/partial u)/(u - omega_r\/|bold(k)|) dif u = integral (partial F_(alpha 0))/(partial u) [ 1/(omega\/|bold(k)|) + u/(omega\/|bold(k)|)^2 + u^2/(omega\/|bold(k)|)^3 + dots.c ] dif u . $]
 利用这个展开，只考虑电子动力学，并代入麦克斯韦电子分布函数，我们得到 Langmuir 波的色散方程。频率的实部为
 #eqn("4.14")[$ omega_r approx omega_(p e) (1 + 3 k^2 lambda_(D e)^2)^(1\/2) approx omega_(p e) (1 + 3/2 k^2 lambda_(D e)^2) $]
 虚部为
@@ -124,7 +124,7 @@ Landau 的解一直受到怀疑，直到 20 世纪 60 年代在实验室实验�
 其中 $omega_bold(k)$ 是色散方程的解，$hat(f)_(alpha b)$ 和 $hat(f)_(alpha bold(k))$ 是与时间无关的振幅。对 $omega_bold(k)$ 求和的项与扰动势 $phi_bold(k)(t)$ 以相同速率阻尼。在（4.16）右边第一项中，下标 $b$ 代表弹道（ballistic）。弹道项是刘维尔定理的结果，根据该定理 Vlasov 方程守恒熵。由于系统是确定性的，每个粒子无论运动到相空间何处都“记得”其初始扰动。
 
 当 $t$ 增大时，弹道项在速度空间中变得越来越振荡，其对 $phi_bold(k)(t)$ 的贡献在 $t -> infinity$ 极限下表现为
-#eqn("4.17")[$ k^2 phi_bold(k) = 1/epsilon_0 sum_alpha q_alpha n_alpha integral hat(f)_(alpha b) exp(-i bold(k) dot bold(v) t) "d"^3 bold(v) -> 0 . $]
+#eqn("4.17")[$ k^2 phi_bold(k) = 1/epsilon_0 sum_alpha q_alpha n_alpha integral hat(f)_(alpha b) exp(-i bold(k) dot bold(v) t) dif^3 bold(v) -> 0 . $]
 也就是说，在时间渐近极限下，每个粒子种类的弹道项包含初始扰动的信息，但它们对可观测电场没有贡献。
 
 弹道项的存在导致一种可观测的非线性现象，称为 Landau 回波。假设初始扰动发生在时刻 $t_1$，其频谱在波数 $k_1$ 附近很窄。等到扰动已阻尼到可观测极限以下，只剩下叠加在平衡分布上的弹道项。然后在时刻 $t_2$ 在 $k_2$ 附近发射另一个窄带波，并等待它也被阻尼。在由
@@ -160,18 +160,18 @@ $ (dif f_(alpha 1)(bold(r)', bold(v)', t'))/(dif t') &= (partial f_(alpha 1)(bol
 #eqn("4.27")[$ f_(alpha bold(k)) = -q_alpha/m_alpha integral_0^infinity (bold(E)_(bold(k) omega) + bold(v)' times bold(B)_(bold(k) omega)) dot (partial f_(alpha 0)(bold(v)'))/(partial bold(v)') exp[i(bold(k) dot bold(R) - omega tau)] dif tau , $]
 其中 $tau = t' - t$，$bold(R) = bold(r)' - bold(r)$。衰减解（$"Im"(omega) < 0$）通过把 $f_(alpha bold(k))$ 解析延拓到下半平面得到。把它代入 $(omega, bold(k))$ 空间的麦克斯韦方程并消去 $bold(B)_(bold(k) omega)$，得到波动方程
 #eqn("4.28")[$ bold(K) dot bold(E) = 0 . $]
-现在介电函数是介电张量或色散张量 $bold(K)$。即使是在均匀背景磁场中，它也是一个复杂的函数。让我们从无场各向同性情况开始（$bold(E)_0 = bold(B)_0 = 0$ 且 $f_0 = f_0(v^2)$）。定义 $F_(alpha 0)(u) = integral f_(alpha 0) delta(u - bold(k) dot bold(v)\/|bold(k)|) "d"^3 bold(v)$，并把波电场在波传播方向的分量记为 $E_k = (bold(k) dot bold(E))\/|bold(k)|$，横向分量记为 $E_perp = (bold(k) times bold(E))\/|bold(k)|$。波动方程变为
+现在介电函数是介电张量或色散张量 $bold(K)$。即使是在均匀背景磁场中，它也是一个复杂的函数。让我们从无场各向同性情况开始（$bold(E)_0 = bold(B)_0 = 0$ 且 $f_0 = f_0(v^2)$）。定义 $F_(alpha 0)(u) = integral f_(alpha 0) delta(u - bold(k) dot bold(v)\/|bold(k)|) dif^3 bold(v)$，并把波电场在波传播方向的分量记为 $E_k = (bold(k) dot bold(E))\/|bold(k)|$，横向分量记为 $E_perp = (bold(k) times bold(E))\/|bold(k)|$。波动方程变为
 #eqn("4.29")[$ mat(delim: "[", K_perp, 0, 0; 0, K_perp, 0; 0, 0, K_k) mat(delim: "[", E_(perp 1); E_(perp 2); E_k) = 0 , $]
 其中
-#eqn("4.30")[$ K_perp = 1 - (k^2 c^2)/(omega^2) - sum_alpha (omega_(p alpha)^2)/omega integral (F_(alpha 0))/(omega - |bold(k)| u) "d"u $]
-#eqn("4.31")[$ K_k = 1 + sum_alpha (omega_(p alpha)^2)/omega integral_L (partial F_(alpha 0)\/partial u)/(omega\/|bold(k)| - u) "d"u . $]
+#eqn("4.30")[$ K_perp = 1 - (k^2 c^2)/(omega^2) - sum_alpha (omega_(p alpha)^2)/omega integral (F_(alpha 0))/(omega - |bold(k)| u) dif u $]
+#eqn("4.31")[$ K_k = 1 + sum_alpha (omega_(p alpha)^2)/omega integral_L (partial F_(alpha 0)\/partial u)/(omega\/|bold(k)| - u) dif u . $]
 这些给出
 
 - 静电模：$K_k = 0$（$E_perp = 0$）；
 - 电磁模：$K_perp = 0$（$E_k = 0$）。
 
 静电解就是上面熟悉的 Landau 解。电磁模的色散方程为
-#eqn("4.32")[$ omega^2 = k^2 c^2 + sum_alpha omega_(p alpha)^2 integral_(-infinity)^infinity (omega F_(alpha 0))/(omega - |bold(k)| u) "d"u . $]
+#eqn("4.32")[$ omega^2 = k^2 c^2 + sum_alpha omega_(p alpha)^2 integral_(-infinity)^infinity (omega F_(alpha 0))/(omega - |bold(k)| u) dif u . $]
 当 $omega >> k v_("th",e)$ 时它有传播解，我们得到非磁化冷等离子体中的电磁波：
 #eqn("4.33")[$ omega^2 approx k^2 c^2 + omega_(p e)^2 . $]
 传播限于高于 $omega_(p e)$ 的频率。
@@ -334,7 +334,7 @@ $ n^2 -> c^2/v_A^2 $
 #eqn("4.65")[$ v_p = omega/k = c sqrt(omega_(c e)) / omega_(p e) sqrt(omega) $]
 #eqn("4.66")[$ v_g = (partial omega)/(partial k) = 2 c sqrt(omega_(c e)) / omega_(p e) sqrt(omega) . $]
 有频散的哨声模在第一次世界大战期间首次被识别为在约 10 kHz 频段感应到通信电缆中的下降哨声调。直到 Storey（1953）提出这些波源于闪电放电的宽带电磁辐射，信号的起源才被理解。一部分波能量沿磁场被导管引导作为哨声波传到另一个半球。到达时间取决于频率：
-#eqn("4.67")[$ t(omega) = integral ("d"s)/(v_g) = integral (omega_(p e)(s))/(2 c sqrt(omega) omega_(c e)(s)) "d"s prop 1/sqrt(omega) , $]
+#eqn("4.67")[$ t(omega) = integral (dif s)/(v_g) = integral (omega_(p e)(s))/(2 c sqrt(omega) omega_(c e)(s)) dif s prop 1/sqrt(omega) , $]
 这意味着较高频率先于较低音调到达，当作为音频信号重放时产生哨声。这个解释最初没有被立即接受，因为它要求内磁层中的等离子体密度比当时所知的更高。Storey 实际上发现了等离子体层，此后人们利用无线电波传播实验和原位卫星观测对其进行了彻底研究。
 
 大气中某处总是有雷暴，因此在基于地面的 VLF 接收机记录中连续观测到闪电产生的哨声。为避免混淆、有时也包括误解，最好把“哨声”（whistler）一词专用于下降音调的闪电产生信号，而把此频率范围内所有右旋偏振波统称为“哨声模波”。例如，已知会影响辐射带的海军通信发射机的人造 VLF 信号并不会发出哨声，因为它们从一开始就是窄带信号。同样，在辐射带物理中最重要的哨声模合唱（第 5.2 节）和等离子体层嘶声（第 5.3 节）波也不同于闪电产生的哨声。例如，合唱由上升音调组成，反映的是内磁层中的局地非线性物理，而不是长距离传播。

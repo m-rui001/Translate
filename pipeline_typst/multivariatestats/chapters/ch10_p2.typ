@@ -85,7 +85,12 @@ $B$ 的特征值同样为 $nu_1 = 15 + sqrt(29)$、$nu_2 = 15 - sqrt(29)$。计�
 计算 $3 A$ 的特征值。考虑
 #ceq($ abs(mat(2 - lambda, -2; 2, 10 - lambda)) = 0 => (2 - lambda)(10 - lambda) + 4 = 0, $)
 解得 $lambda = (12 plus.minus sqrt(12^2 - 4(24)))/2 = 6 + 2 sqrt(3)$、$6 - 2 sqrt(3)$，故 $A$ 的特征值为 $lambda_((1)) = 2 + 2/3 sqrt(3)$、$lambda_((2)) = 2 - 2/3 sqrt(3)$。这些是 (10.1.1) 所得典范相关系数 $rho$ 的平方。下面确定对应于 $lambda_((1))$ 与 $lambda_((2))$ 的特征向量。关于 $X$ 与 $Y$ 的线性函数记号为 $u = alpha' X$ 与 $v = beta' Y$；此情形 $alpha' = (alpha_1, alpha_2)$，$beta' = (beta_1, beta_2, beta_3)$。对应于 $lambda_((1))$ 的特征向量 $alpha$ 由方程
-#ceq($ mat(2/3 - (2 + 2/3 sqrt(3)), -2/3; 2/3, 10/3 - (2 + 2/3 sqrt(3))) mat(alpha_1; alpha_2) = mat(0; 0) => -(2 + sqrt(3)) alpha_1 - alpha_2 = 0 => alpha_1 = 1, quad alpha_2 = -(2 + sqrt(3)). quad "(i)" $)
+#ceq($ mat(2/3 - (2 + 2/3 sqrt(3)), -2/3; 2/3, 10/3 - (2 + 2/3 sqrt(3))) mat(alpha_1; alpha_2) &= mat(0; 0) \
+    &=> -(2 + sqrt(3)) alpha_1 - alpha_2 \
+    &= 0 \
+    &=> alpha_1 \
+    &= 1, quad alpha_2 \
+    &= -(2 + sqrt(3)). quad "(i)" $)
 确定。注意到由于 (i) 为奇异线性方程组，只需考虑一个方程，并可预指定 $alpha_1$ 或 $alpha_2$ 的值。取 $alpha_1 = 1$，通过约束 $alpha' Sigma_11 alpha = 1$ 归一化所得向量。由于
 #ceq($ alpha' Sigma_11 alpha = [1, -(2 + sqrt(3))] mat(2, 1; 1, 2) mat(1; -(2 + sqrt(3))) = 12 + 6 sqrt(3) equiv gamma_1, $)
 归一化后的 $alpha$（记作 $alpha_((1))$）为
@@ -97,7 +102,8 @@ $B$ 的特征值同样为 $nu_1 = 15 + sqrt(29)$、$nu_2 = 15 - sqrt(29)$。计�
 使 $alpha' Sigma_11 alpha = 1$ 的归一化 $alpha$ 为
 #ceq($ alpha_((2)) = 1/sqrt(gamma_2) mat(1; -2 + sqrt(3)) => u_2 = 1/sqrt(gamma_2) [x_1 + (-2 + sqrt(3)) x_2]. quad "(iii)" $)
 注意由方程 $|B - lambda_((j)) I| = 0$ 计算 $B$ 的特征值将很困难。不过已知它们就是上述 $lambda_((1))$ 与 $lambda_((2))$，第三个等于零。因此先验证 $3 lambda_((1))$ 是 $3 B$ 的特征值。考虑
-#ceq($ |3 B - (6 + 2 sqrt(3)) I| = abs(mat(4 - (6 + 2 sqrt(3)), -6, 4; -2, 6 - (6 + 2 sqrt(3)), -2; 2, 0, 2 - (6 + 2 sqrt(3)))) = 2 times 2 times 2 abs(mat(1, -sqrt(3), 1; -(1 + sqrt(3)), -3, 2; 1, 0, -(2 + sqrt(3)))) $)
+#ceq($ |3 B - (6 + 2 sqrt(3)) I| &= abs(mat(4 - (6 + 2 sqrt(3)), -6, 4; -2, 6 - (6 + 2 sqrt(3)), -2; 2, 0, 2 - (6 + 2 sqrt(3)))) \
+    &= 2 times 2 times 2 abs(mat(1, -sqrt(3), 1; -(1 + sqrt(3)), -3, 2; 1, 0, -(2 + sqrt(3)))) $)
 #ceq($ = 8 abs(mat(1, -sqrt(3), 1; 0, sqrt(3), 3 + sqrt(3); 0, -sqrt(3), -(3 + sqrt(3)))) = 0. $)
 所作运算如下：从每行提出 2；交换第二行与第一行；把第一行的 $(1 + sqrt(3))$ 倍加到第二行，把第一行的 $-1$ 倍加到第三行。类似可验证 $lambda_((2))$ 也是 $B$ 的特征值。此外，由于 $B$ 的第三行等于其前两行之和，$B$ 奇异，这意味着剩余特征值必为零。在例 10.2.1 中，我们利用 10.1 节 (ii) 所得公式确定第二组典范变量；此情形将直接从 $B$ 计算，以说明另一种方法。现在确定对应于 $lambda_((1))$ 与 $lambda_((2))$ 的关于 $B$ 的特征向量：
 #ceq($ B = Sigma_22^(-1) Sigma_21 Sigma_11^(-1) Sigma_12 = 1/3 mat(4, -6, 4; -2, 6, -2; 2, 0, 2); $)
@@ -112,7 +118,9 @@ $B$ 的特征值同样为 $nu_1 = 15 + sqrt(29)$、$nu_2 = 15 - sqrt(29)$。计�
 因此归一化 $beta$（记作 $beta_((1))$）为
 #ceq($ beta_((1)) = 1/sqrt(delta_1) mat(2 + sqrt(3); -(1 + sqrt(3)); 1) => v_1 = 1/sqrt(delta_1) [(2 + sqrt(3)) y_1 - (1 + sqrt(3)) y_2 + y_3]. quad "(vii)" $)
 注意也可利用 10.3.1 节 (iii) 由 $alpha_((1))$ 与 $alpha_((2))$ 计算 $beta_((1))$ 与 $beta_((2))$。考虑第二特征值 $lambda_((2)) = 6/3 - 2/3 sqrt(3)$ 与方程 $(B - lambda_((2)) I) beta = O$，即
-#ceq($ mat(4/3 - (6/3 - 2/3 sqrt(3)), -6/3, 4/3; -2/3, 6/3 - (6/3 - 2/3 sqrt(3)), -2/3; 2/3, 0, 2/3 - (6/3 - 2/3 sqrt(3))) mat(beta_1; beta_2; beta_3) = mat(0; 0; 0) => mat(-1 + sqrt(3), -3, 2; -1, sqrt(3), -1; 1, 0, -2 + sqrt(3)) mat(beta_1; beta_2; beta_3) = mat(0; 0; 0), $)
+#ceq($ mat(4/3 - (6/3 - 2/3 sqrt(3)), -6/3, 4/3; -2/3, 6/3 - (6/3 - 2/3 sqrt(3)), -2/3; 2/3, 0, 2/3 - (6/3 - 2/3 sqrt(3))) mat(beta_1; beta_2; beta_3) &= mat(0; 0; 0) \
+    &=> mat(-1 + sqrt(3), -3, 2; -1, sqrt(3), -1; 1, 0, -2 + sqrt(3)) mat(beta_1; beta_2; beta_3) \
+    &= mat(0; 0; 0), $)
 它导致方程
 #ceq($ (-1 + sqrt(3)) beta_1 - 3 beta_2 + 2 beta_3 = 0 quad "(viii)" $)
 #ceq($ -beta_1 + sqrt(3) beta_2 - beta_3 = 0 quad "(ix)" $)
@@ -128,7 +136,13 @@ $B$ 的特征值同样为 $nu_1 = 15 + sqrt(29)$、$nu_2 = 15 - sqrt(29)$。计�
 其中
 #ceq($ gamma_1 delta_1 = 6(2 + sqrt(3)) 2(3 + sqrt(3)) = 12(9 + 5 sqrt(3)), $)
 故
-#ceq($ ([alpha'_((1)) Sigma_12 beta_((1))]^2)/(gamma_1 delta_1) = (16(3 + 2 sqrt(3))^2)/(12(9 + 5 sqrt(3))) = (16(21 + 12 sqrt(3)))/(12(9 + 5 sqrt(3))) = (4(7 + 4 sqrt(3)))/(3(9 + 5 sqrt(3))) = (4(7 + 4 sqrt(3))(9 - 5 sqrt(3)))/6 = 2/3 (3 + sqrt(3)) = 2 + 2/3 sqrt(3) = lambda_((1)), $)
+#ceq($ ([alpha'_((1)) Sigma_12 beta_((1))]^2)/(gamma_1 delta_1) &= (16(3 + 2 sqrt(3))^2)/(12(9 + 5 sqrt(3))) \
+    &= (16(21 + 12 sqrt(3)))/(12(9 + 5 sqrt(3))) \
+    &= (4(7 + 4 sqrt(3)))/(3(9 + 5 sqrt(3))) \
+    &= (4(7 + 4 sqrt(3))(9 - 5 sqrt(3)))/6 \
+    &= 2/3 (3 + sqrt(3)) \
+    &= 2 + 2/3 sqrt(3) \
+    &= lambda_((1)), $)
 即 $A$ 的最大特征值，这印证了 $alpha_((1))$、$beta_((1))$ 与 $lambda_((1))$ 的结果。类似可验证 $alpha_((2))$、$beta_((2))$ 与 $lambda_((2))$ 的计算正确。]
 
 #heading(level: 2, outlined: true, bookmarked: true)[10.4　典范相关矩阵的抽样分布]
@@ -140,7 +154,9 @@ $B$ 的特征值同样为 $nu_1 = 15 + sqrt(29)$、$nu_2 = 15 - sqrt(29)$。计�
 并令 $d S = d S_11 ∧ d S_22 ∧ d S_12$。注意 $"tr"(S) = "tr"(S_11) + "tr"(S_22)$，且
 #ceq($ |S| = |S_22| |S_11 - S_12 S_22^(-1) S_21| = |S_22| |S_11| |I - S_11^(-1/2) S_12 S_22^(-1) S_21 S_11^(-1/2)|. $)
 令 $U = S_11^(-1/2) S_12 S_22^(-1/2)$，对固定的 $S_11$ 与 $S_22$，$d U = |S_11|^(-q/2) |S_22|^(-p/2) d S_12$，于是 $S_11, S_22, S_12$ 的联合密度为
-#eqn("10.4.2", $ f_1 (S) d S_11 ∧ d S_22 ∧ d S_12 = (|S_11|^(m/2 - (p + 1)/2) e^(-1/2 "tr"(S_11)))/(2^(m p/2) Gamma_p (m/2)) d S_11 times (|S_22|^(m/2 - (q + 1)/2) e^(-1/2 "tr"(S_22)))/(2^(m q/2) Gamma_q (m/2)) d S_22 times (Gamma_p (m/2) Gamma_q (m/2))/(Gamma_(p + q) (m/2)) |I - U U'|^(m/2 - (p + q - 1)/2) d U. $)
+#eqn("10.4.2", $ &f_1 (S) d S_11 ∧ d S_22 ∧ d S_12 \
+    &= (|S_11|^(m/2 - (p + 1)/2) e^(-1/2 "tr"(S_11)))/(2^(m p/2) Gamma_p (m/2)) d S_11 times (|S_22|^(m/2 - (q + 1)/2) e^(-1/2 "tr"(S_22)))/(2^(m q/2) Gamma_q (m/2)) d S_22 times (Gamma_p (m/2) Gamma_q (m/2))/(Gamma_(p + q) (m/2)) |I \
+    &quad - U U'|^(m/2 - (p + q - 1)/2) d U. $)
 由 (10.4.2) 可见 $S_11$、$S_22$ 与 $U$ 相互独立分布，$S_11$、$S_22$ 与 $W = U U'$ 也如此。此外 $S_11 ~ W_p (m, I)$，$S_22 ~ W_q (m, I)$。注意 $W = U U' = S_11^(-1/2) S_12 S_22^(-1) S_21 S_11^(-1/2)$ 为样本典范相关矩阵。由第 4 章定理 4.2.3，对 $p <= q$ 且 $U$ 满秩 $p$，
 #eqn("10.4.3", $ d U = pi^(p q/2)/(Gamma_p (q/2)) |W|^(q/2 - (p + 1)/2) d W. $)
 从 (10.4.2) 对 $S_11$ 与 $S_22$ 积分并代入 $d S_12$，得到 $W$ 的密度的如下表示：
@@ -166,7 +182,8 @@ $B$ 的特征值同样为 $nu_1 = 15 + sqrt(29)$、$nu_2 = 15 - sqrt(29)$。计�
 其中 $h (Q) = ∧ [(d Q) Q']$ 是与 $Q$ 相关的微分元素，且有如下结果：
 
 #thm("10.4.2")[密度由 (10.4.4) 指定的 $W = U U'$（假定 $U$ 满秩 $p$）的不同特征值 $1 > nu_1 > nu_2 > dots.c > nu_p > 0$（$p <= q$）与对应于 $nu_1, dots, nu_p$ 的归一化特征向量的联合密度（记作 $f_3 (D, Q)$）如下：
-#eqn("10.4.6", $ f_3 (D, Q) d D ∧ h (Q) = (Gamma_p (m/2))/(Gamma_p (q/2) Gamma_p ((m - q)/2)) { product_(j=1)^p nu_j^(q/2 - (p + 1)/2) } { product_(j=1)^p (1 - nu_j)^((m - q)/2 - (p + 1)/2) } times { product_(i < j) (nu_i - nu_j) } d D ∧ h (Q) $)
+#eqn("10.4.6", $ &f_3 (D, Q) d D ∧ h (Q) \
+    &= (Gamma_p (m/2))/(Gamma_p (q/2) Gamma_p ((m - q)/2)) { product_(j=1)^p nu_j^(q/2 - (p + 1)/2) } { product_(j=1)^p (1 - nu_j)^((m - q)/2 - (p + 1)/2) } times { product_(i < j) (nu_i - nu_j) } d D ∧ h (Q) $)
 其中 $h (Q)$ 如 (10.4.5) 所定义。为得到样本典范相关平方 $r_((j))^2$ 与相应典范向量的联合密度，只需把 $nu_j$ 替换为 $r_((j))^2$，$1 > r_((1))^2 > dots.c > r_((p))^2 > 0$，$-1 < r_((j)) < 1$，$j = 1, dots, p$。]
 
 此实情形中，从 (10.4.6) 对 $h (Q)$ 积分即可确定特征值的联合密度。由定理 4.2.2，
@@ -230,7 +247,9 @@ $Sigma_11 = "Cov"(X) > O$ 为 $p times p$，$Sigma_22 = "Cov"(Y) > O$ 为 $q tim
 #ceq($ |S_11|^(-h) = 1/(Gamma_p (h)) integral_(Y_1 > O) |Y_1|^(h - (p + 1)/2) e^(-"tr"(Y_1 S_11)) d Y_1, quad Re (h) > (p - 1)/2; $)
 #ceq($ |S_22|^(-h) = 1/(Gamma_q (h)) integral_(Y_2 > O) |Y_2|^(h - (q + 1)/2) e^(-"tr"(Y_2 S_22)) d Y_2, quad Re (h) > (q - 1)/2. $)
 于是
-#eqn("10.5.2", $ EE[u^h] = 1/(|Sigma|^(m/2) Gamma_(p + q) (m/2)) 1/(Gamma_p (h) Gamma_q (h)) integral_(Y_1 > O) integral_(Y_2 > O) |Y_1|^(h - (p + 1)/2) |Y_2|^(h - (q + 1)/2) integral_(S > O) |S|^(m/2 + h - (p + q + 1)/2) times e^(-"tr"((Sigma^(-1) + Y) S)) d S ∧ d Y_1 ∧ d Y_2 $)
+#eqn("10.5.2", $ &EE[u^h] \
+    &= 1/(|Sigma|^(m/2) Gamma_(p + q) (m/2)) 1/(Gamma_p (h) Gamma_q (h)) integral_(Y_1 > O) integral_(Y_2 > O) |Y_1|^(h - (p + 1)/2) |Y_2|^(h - (q + 1)/2) \
+    &quad integral_(S > O) |S|^(m/2 + h - (p + q + 1)/2) times e^(-"tr"((Sigma^(-1) + Y) S)) d S ∧ d Y_1 ∧ d Y_2 $)
 其中
 #ceq($ "tr"(Y S) = "tr"({ mat(Y_1, O; O, Y_2) mat(S_11, S_12; S_21, S_22) }) = "tr"(Y_1 S_11) + "tr"(Y_2 S_22), quad Y = mat(Y_1, O; O, Y_2). $)
 对 (10.5.2) 中的 $S$ 积分得
@@ -248,9 +267,12 @@ $Sigma_11 = "Cov"(X) > O$ 为 $p times p$，$Sigma_22 = "Cov"(Y) > O$ 为 $q tim
 故 $|B|$ 可表示为如下形式：
 #ceq($ |B| = (|Sigma^(11)| |Y_2 + C|)/(|Sigma^(22) + Y_2|), quad C = Sigma^(22) - Sigma^(21) (Sigma^(11))^(-1) Sigma^(12) = Sigma_22^(-1), quad "(i)" $)
 因此
-#ceq($ |B|^(-m/2) = |Sigma^(11)|^(-m/2) |Y_2 + Sigma_22^(-1)|^(-m/2) |Y_2 + Sigma^(22)|^(m/2) => |B|^(-m/2) |Y_2 + Sigma^(22)|^(-(m/2 + h)) = |Sigma^(11)|^(-m/2) |Y_2 + Sigma_22^(-1)|^(-m/2) |Y_2 + Sigma^(22)|^(-h). quad "(ii)" $)
+#ceq($ |B|^(-m/2) &= |Sigma^(11)|^(-m/2) |Y_2 + Sigma_22^(-1)|^(-m/2) |Y_2 + Sigma^(22)|^(m/2) \
+    &=> |B|^(-m/2) |Y_2 + Sigma^(22)|^(-(m/2 + h)) \
+    &= |Sigma^(11)|^(-m/2) |Y_2 + Sigma_22^(-1)|^(-m/2) |Y_2 + Sigma^(22)|^(-h). quad "(ii)" $)
 收集全部含 $Y_2$ 的因子并积分，得：
-#ceq($ 1/(Gamma_q (h)) integral_(Y_2 > O) |Y_2|^(h - (q + 1)/2) |Y_2 + Sigma_22^(-1)|^(-m/2) |Y_2 + Sigma^(22)|^(-h) d Y_2 = |Sigma^(22)|^(m/2 + h)/Gamma_q (h) integral_(Y_2 > O) |Y_2|^(h - (q + 1)/2) |I + Sigma_22^(1/2) Y_2 Sigma_22^(1/2)|^(-m/2) times |Sigma_22^(1/2) Y_2 Sigma_22^(1/2) + Sigma_22^(1/2) Sigma^(22) Sigma_22^(1/2)|^(-h) d Y_2 $)
+#ceq($ 1/(Gamma_q (h)) integral_(Y_2 > O) |Y_2|^(h - (q + 1)/2) |Y_2 + Sigma_22^(-1)|^(-m/2) |Y_2 + Sigma^(22)|^(-h) d Y_2 &= |Sigma^(22)|^(m/2 + h)/Gamma_q (h) integral_(Y_2 > O) |Y_2|^(h - (q + 1)/2) |I \
+    &quad + Sigma_22^(1/2) Y_2 Sigma_22^(1/2)|^(-m/2) times |Sigma_22^(1/2) Y_2 Sigma_22^(1/2) + Sigma_22^(1/2) Sigma^(22) Sigma_22^(1/2)|^(-h) d Y_2 $)
 #ceq($ = |Sigma^(22)|^(m/2)/Gamma_q (h) integral_(W > O) |W|^(h - (q + 1)/2) |I + W|^(-m/2) |W + Sigma_22^(1/2) Sigma^(22) Sigma_22^(1/2)|^(-h) d W, quad W = Sigma_22^(1/2) Y_2 Sigma_22^(1/2), quad "(iii)" $)
 因为 $W = Sigma_22^(1/2) Y_2 Sigma_22^(1/2) => d Y_2 = |Sigma_22|^(-(q + 1)/2) d W$。现在令 $W = U^(-1) - I$，故 $d W = |U|^(-(q + 1)) d U$，$O < U < I$，则 (iii) 中的表达式（记作 $delta$）变为
 #ceq($ delta = |Sigma^(22)|^(m/2)/Gamma_q (h) integral_(O < U < I) |U|^(m/2 - (q + 1)/2) |I - U|^(h - (q + 1)/2) |I - A U|^(-h) d U $)
@@ -299,10 +321,23 @@ $delta$ 的积分部分可利用矩阵变量 Gauss 超几何函数的 Euler 表�
   [在例 10.3.2 中，验证 $([alpha'_((2)) Sigma_12 beta_((2))]^2)/(gamma_2 delta_2) = lambda_2$，其中 $lambda_2$ 是典范相关矩阵 $A$ 的第二大特征值。],
   [在例 10.3.2 中，使用方程 (10.1.1) 或其后方程 (ii) 取 $rho_1 = rho_2 = rho$，由 $alpha_((1))$ 与 $alpha_((2))$ 计算 $beta_((1))$ 与 $beta_((2))$。先求 $beta$，在约束 $beta' Sigma_22 beta = 1$ 下归一化，然后得到 $beta_((1))$ 与 $beta_((2))$。再验证结果 $([alpha'_((1)) Sigma_12 beta_((1))]^2)/(gamma_1 delta_1) = lambda_1$ 与 $([alpha'_((2)) Sigma_12 beta_((2))]^2)/(gamma_2 delta_2) = lambda_2$，其中 $lambda_1$ 与 $lambda_2$ 是典范相关矩阵 $A$ 的最大与第二大特征值。],
   [设
-#ceq($ X = mat(x_1; x_2; x_3), quad Y = mat(y_1; y_2), quad "Cov"(X) = Sigma_11 = mat(1, 1, 0; 1, 3, 0; 0, 0, 4), quad "Cov"(Y) = Sigma_22 = mat(2, -1; -1, 3), quad "Cov"(X, Y) = mat(1, 0; -1, 1; 1, 0), $)
+#ceq($ X &= mat(x_1; x_2; x_3), quad Y \
+    &= mat(y_1; y_2), quad "Cov"(X) \
+    &= Sigma_11 \
+    &= mat(1, 1, 0; 1, 3, 0; 0, 0, 4), quad "Cov"(Y) \
+    &= Sigma_22 \
+    &= mat(2, -1; -1, 3), quad "Cov"(X, Y) \
+    &= mat(1, 0; -1, 1; 1, 0), $)
 其中 $x_1, x_2, x_3, y_1, y_2$ 为实标量随机变量。使用本章记号计算：(1) 典范相关 $rho_((1))$ 与 $rho_((2))$；(2) 按例 10.3.2 直接计算第一对典范变量 $(u_1, v_1)$；(3) 验证 $([beta'_((1)) Sigma_21 alpha_((1))]^2)/(gamma_1 delta_1) = lambda_1$：$B = Sigma_22^(-1/2) Sigma_21 Sigma_11^(-1) Sigma_12 Sigma_22^(-1/2)$ 的最大特征值；(4) 先用 (10.1.1) 构造 $alpha_((1))$ 与 $alpha_((2))$（在得到 $beta_((1))$ 与 $beta_((2))$ 之后）计算第二对典范变量 $(u_2, v_2)$；(5) 验证 $([beta'_((2)) Sigma_21 alpha_((2))]^2)/(gamma_2 delta_2) = lambda_2$：$B$ 的第二大特征值。],
   [重复习题 10.3，其中 $X, Y$ 及其相关协方差矩阵定义如下：
-#ceq($ X = mat(x_1; x_2; x_3), quad Y = mat(y_1; y_2; y_3), quad "Cov"(X) = Sigma_11 = mat(2, 0, 0; 0, 2, 2; 0, 2, 3), quad "Cov"(Y) = Sigma_22 = mat(2, 2, 0; 2, 3, 0; 0, 0, 2), quad "Cov"(X, Y) = Sigma_12 = mat(1, 1, 1; 1, -1, 1; -1, 1, -1), $)
+#ceq($ X &= mat(x_1; x_2; x_3), quad Y \
+    &= mat(y_1; y_2; y_3), quad "Cov"(X) \
+    &= Sigma_11 \
+    &= mat(2, 0, 0; 0, 2, 2; 0, 2, 3), quad "Cov"(Y) \
+    &= Sigma_22 \
+    &= mat(2, 2, 0; 2, 3, 0; 0, 0, 2), quad "Cov"(X, Y) \
+    &= Sigma_12 \
+    &= mat(1, 1, 1; 1, -1, 1; -1, 1, -1), $)
 其中 $x_1, x_2, x_3, y_1, y_2, y_3$ 为实标量随机变量。并计算三对典范变量。],
   [证明 (10.5.10) 所指定的密度可得 (10.5.5) 中的 M 变换。],
 ))

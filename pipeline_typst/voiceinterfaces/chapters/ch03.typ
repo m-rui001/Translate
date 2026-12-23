@@ -296,7 +296,7 @@ Shlonsky (1987: 134) 给出了 (15) 中的对例，并在脚注中指出 lehikan
 为了解释 #emph[niXYaZ] 中非主动动词的行为，我提出中心语 Voice−D。这个未指定 Voice 的非主动变体在 (20) 中简要定义。Voice−D 的句法与许多相关工作（Lidz 2001; Schäfer 2008; Alexiadou & Doron 2012; Alexiadou et al. 2015; Bruening 2013; Wood 2015; Myler 2016; Kastner & Zu 2017）中的“中动 Voice”“非主动 Voice”“虚化 Voice”或 Voice{} 相似，因为它不允准指示语。其语义不引入开放的 Agent 角色，而拼出它的词汇项表现为模板 #emph[niXYaZ] 而非 #emph[XaYaZ]。本节余下部分更直接地讨论这个元素的句法、语义和音系。在第 3.7.1 节中我将完善这一图景。
 
 #exitem("20", [Voice−D
-#sublist[#subitem("a", [带 \[−D\] 特征的 Voice 中心语，禁止任何带 \[D\] 特征的成分在其指示语中合并。正如对非宾格小 v 或非宾格 Voice 通常假设的那样，Voice−D 既不自己通过特征核查指派宾格（Chomsky 1995），也不通过计算依存格指派宾格（Marantz 1991）。])#subitem("b", [⟦Voice−D⟧ = $cases("λPλe∃x.Agent(x,e) & P(e)",   " / " "{√rtsx ‘murder’, √’mr ‘say’, …}", "λP"\_(⟨s,t⟩)".P")$])#subitem("c", [Voice−D ↔ #emph[niXYaZ]（其异形体 #emph[hitXaY̯eZ] 将在第 3.7.1 节讨论）])]])
+#sublist[#subitem("a", [带 \[−D\] 特征的 Voice 中心语，禁止任何带 \[D\] 特征的成分在其指示语中合并。正如对非宾格小 v 或非宾格 Voice 通常假设的那样，Voice−D 既不自己通过特征核查指派宾格（Chomsky 1995），也不通过计算依存格指派宾格（Marantz 1991）。])#subitem("b", [⟦Voice−D⟧ = $cases("λPλe∃x.Agent(x,e) & P(e)",   " / " "{√rtsx ‘murder’, √’mr ‘say’, …}", "λP"_(⟨s,t⟩)".P")$])#subitem("c", [Voice−D ↔ #emph[niXYaZ]（其异形体 #emph[hitXaY̯eZ] 将在第 3.7.1 节讨论）])]])
 
 句法中 Voice 与 Voice−D 的这一基本区分由此馈送到各接口：拼出不同、语义不同，所得构式的句法也不同。
 
@@ -325,7 +325,7 @@ Voice 和 Voice−D 的运作方式与上述文献所熟悉的方式相同。外
 Voice−D 的指称如下：
 
 #exitem("23", [⟦Voice−D⟧ =
-#sublist[#subitem("a", [λPλe∃x.Agent(x,e) & P(e) / {√rtsx“谋杀”，√’mr“说”，……}])#subitem("b", [λP\_⟨s,t⟩.P])]])
+#sublist[#subitem("a", [λPλe∃x.Agent(x,e) & P(e) / {√rtsx“谋杀”，√’mr“说”，……}])#subitem("b", [λP#sub[⟨s,t⟩]​.P])]])
 
 有两个问题需要展开。第一是非宾格与被动之间的差异。第二涉及起始的组合。
 
@@ -339,7 +339,7 @@ Voice−D 语义中的第二个问题与起始的组合有关。下面我稍微�
 
 回想 Voice−D 的相关语义：
 
-#exitem("24", [⟦Voice−D⟧ = λP\_⟨s,t⟩.P])
+#exitem("24", [⟦Voice−D⟧ = λP#sub[⟨s,t⟩]​.P])
 
 当底层 vP 是打破玻璃杯的事件时，这运作得很好，就像我们的常用例子。原则上，我们期待 vP 描述一个事件，然后该事件可以接受 Agent（用 Voice）或不接受（用 Voice−D）。但如果不存在 \[Voice vP\] 结构，即 #emph[XaYaZ] 中没有主动动词，如 nirdam“睡着了”，该怎么办？它不是从使役动词 \*radam 派生的，因为没有这样的动词（据我所知，在语言史上也没有过）。
 
@@ -492,7 +492,7 @@ Kastner (2019) 讨论的韵律良构约束确保元音插入正确的“槽位�
 
 (42) 中的虚线箭头表示这一系统中语义（题元）角色的指派。#footnote[我假定题元角色是语义函数，但传统意义上的 theta-角色并不存在（Schäfer 2008; Alexiadou et al. 2015; Wood 2014; Wood 2015; Wood & Marantz 2017; Myler 2016; Kastner 2017）；背景见第 1 章。]
 
-#exitem("42", [#sublist[#subitem("a", [#treebox[#stree(([#emph[p]P], [DP#linebreak() #emph[the book]#linebreak() \tikz\node (Fig) #strong[#smallcaps[figure]];], ([#h(0.6em) ], [#emph[p]], ([PP], [P#linebreak() #emph[on]], [DP#linebreak() #emph[the table]#linebreak() \tikz\node (Ground) #strong[#smallcaps[ground]];]))))]])#subitem("b", [⟦Voice⟧ = λxλe.Agent(x,e)])#subitem("c", [⟦p⟧ = λxλs.Figure(x,s)])]])
+#exitem("42", [#sublist[#subitem("a", [#treebox[#stree(([#emph[p]P], [DP#linebreak() #emph[the book]#linebreak() #strong[#smallcaps[figure]]], ([#h(0.6em) ], [#emph[p]], ([PP], [P#linebreak() #emph[on]], [DP#linebreak() #emph[the table]#linebreak() #strong[#smallcaps[ground]]]))))]])#subitem("b", [⟦Voice⟧ = λxλe.Agent(x,e)])#subitem("c", [⟦p⟧ = λxλs.Figure(x,s)])]])
 
 希伯来语中一个普通介词短语见 (43)，用于 #emph[XaYaZ] 中的动词。如上一章所见，结构包括词根、v 和未指定 Voice。
 
@@ -760,7 +760,7 @@ Kastner (2019) 讨论的韵律良构约束确保元音插入正确的“槽位�
 
 句法结构构建照常进行。我们通过推导 #emph[XiY̯eZ] 中的使役 pirek 与 #emph[hitXaY̯eZ] 中的反使役 hitparek 之间的交替来展示这一点。√ACTION 与 vP 的组合预测：由 \[√ACTION vP\] 表达的事件，如果合并 Voice 就可获得外部论元，如果合并 Voice−D 就没有。这正是我们所发现的；许多文献谈到 #emph[XiY̯eZ] 与 #emph[hitXaY̯eZ] 交替（Doron 2003、Arad 2005，以及许多先前工作和传统语法）。
 
-#exitem("77", [#sublist[#subitem("a", [#treebox[核心 vP #stree(([vP], [√#smallcaps[ACTION]], ([vP], ([v], [√prk], [v]), [DP])))]])#subitem("b", [#treebox[pirek“拆开” #stree(([VoiceP], [DP\_2], ([#h(0.6em) ], [Voice], ([vP], [√#smallcaps[ACTION]], ([vP], ([v], [√prk], [v]), [DP\_1])))))]])#subitem("c", [#treebox[hitparek“散开” #stree(([VoiceP], [—], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[−D]], ([vP], [√#smallcaps[ACTION]], ([vP], ([v], [√prk], [v]), [DP])))))]])]])
+#exitem("77", [#sublist[#subitem("a", [#treebox[核心 vP #stree(([vP], [√#smallcaps[ACTION]], ([vP], ([v], [√prk], [v]), [DP])))]])#subitem("b", [#treebox[pirek“拆开” #stree(([VoiceP], [DP#sub[2]​], ([#h(0.6em) ], [Voice], ([vP], [√#smallcaps[ACTION]], ([vP], ([v], [√prk], [v]), [DP#sub[1]​])))))]])#subitem("c", [#treebox[hitparek“散开” #stree(([VoiceP], [—], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[−D]], ([vP], [√#smallcaps[ACTION]], ([vP], ([v], [√prk], [v]), [DP])))))]])]])
 
 与 √ACTION 相关的语义在 (78) 中重复：
 
@@ -769,7 +769,7 @@ Kastner (2019) 讨论的韵律良构约束确保元音插入正确的“槽位�
 
 本节将看到 Voice−D 的两个异义项：一个是我们熟悉的恒等函数 (79c)，另一个是我们从 √ACTION 所预期的施事版本 (79a)。被动异义项 (79b) 为完整起见重列，但没有规则在 √ACTION 语境中调用它。
 
-#exitem("79", [#sublist[#subitem("a", [⟦Voice−D⟧ ↔ λxλe.Agent(x,e) / — √ACTION])#subitem("b", [⟦Voice−D⟧ ↔ λPλe∃x.Agent(x,e) & P(e) / — {√rtsx“谋杀”，√’mr“说”，……}])#subitem("c", [⟦Voice−D⟧ ↔ λP\_⟨s,t⟩.P])]])
+#exitem("79", [#sublist[#subitem("a", [⟦Voice−D⟧ ↔ λxλe.Agent(x,e) / — √ACTION])#subitem("b", [⟦Voice−D⟧ ↔ λPλe∃x.Agent(x,e) & P(e) / — {√rtsx“谋杀”，√’mr“说”，……}])#subitem("c", [⟦Voice−D⟧ ↔ λP#sub[⟨s,t⟩]​.P])]])
 
 然而把各部分放在一起，我们发现并没有得到反使役（使役但非施事性）语义。(79) 中的解释不能是全部，因为 (79a) 直接蕴含 #emph[hitXaY̯eZ] 中动词的施事语义。
 
@@ -781,7 +781,7 @@ Kastner (2017) 提出 (80) 中的异义规则对像 √prk̯ 这样产生反使�
 
 编码这一信息的另一种方式是直接把它写回 Voice 的指称中，如 (81)：
 
-#exitem("81", [对 (79) 的补充（待弃）：⟦Voice−D⟧ = λP\_⟨s,t⟩.P / — √ACTION {√prk̯ ‘DISMANTLE’, √bʃl ‘COOK’, √ptsts ‘EXPLODE’, …}])
+#exitem("81", [对 (79) 的补充（待弃）：⟦Voice−D⟧ = λP#sub[⟨s,t⟩]​.P / — √ACTION {√prk̯ ‘DISMANTLE’, √bʃl ‘COOK’, √ptsts ‘EXPLODE’, …}])
 
 这里的问题是局部性：词根与 Voice−D 被 √ACTION 隔开。现有的语境异义理论坚持触发成分与异义项之间严格的线性邻接要求（Marantz 2013; Kastner 2016）。词根允准中心语这种远距离作用更像特征削减，而后者同样发生在距离之外。
 
@@ -826,7 +826,7 @@ Kastner (2017) 提出 (80) 中的异义规则对像 √prk̯ 这样产生反使�
 #exitem("85", [#treebox[#stree(([TP], [#h(0.6em) ], ([#h(0.6em) ], ([T+Agr], [T#linebreak() \[Fut\]], [#smallcaps[3SG.F]#linebreak() #emph[t-]]), ([VoiceP], [—], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[−D]#linebreak() #emph[it-,a,e]], ([#h(0.6em) ], [√#smallcaps[ACTION]], ([#h(0.6em) ], ([v], [√ndv], [v]), [DP])))))))]])
 
 #exitem("86", [词汇项：
-#sublist[#subitem("a", [√ndv ↔ ndv])#subitem("b", [√ACTION ↔ \[−cont\]\_ACT / — { √XYZ | Y ∈ p, b, k }])#subitem("c", [Voice−D ↔ it,a,e / T\[Fut,3SG.F\] — √ACTION])#subitem("d", [3SG.F ↔ t / — T\[Fut\]])]])
+#sublist[#subitem("a", [√ndv ↔ ndv])#subitem("b", [√ACTION ↔ \[−cont\]#sub[ACT]​ / — { √XYZ | Y ∈ p, b, k }])#subitem("c", [Voice−D ↔ it,a,e / T\[Fut,3SG.F\] — √ACTION])#subitem("d", [3SG.F ↔ t / — T\[Fut\]])]])
 
 #exitem("87", [音系：t + /it-a,e-ndv/ → t + \[it.na.dev\] → \[tit.na.dev\]])
 

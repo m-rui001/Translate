@@ -708,12 +708,12 @@ $ ι_A: M otimes M otimes L^v e e arrow.r A $
 是一个 $R$-模同态，满足
 
 （i）对所有 $x in M$ 和 $f in L^v e e$，有
-$ ι_A(x otimes x otimes f) = f(Q(x)) $；
+$ ι_A(x otimes x otimes f) = f(Q(x)) ；$
 
 （ii）对所有 $x,y,z in M$ 以及 $f,g in L^v e e$，有
-$ ι_A(x otimes y otimes f) ι_A(y otimes z otimes g) = f(Q(y)) ι_A(x otimes z otimes g) $；
+$ ι_A(x otimes y otimes f) ι_A(y otimes z otimes g) = f(Q(y)) ι_A(x otimes z otimes g) ；$
 
 则存在唯一的 $R$-代数同态 $φ: Clf_0(Q) arrow.r A$，使得下图交换；等价地，
-$ φ compose ι = ι_A $。
+$ φ compose ι = ι_A 。$
 
 由此推出，$(Clf_0(Q),ι)$ 在唯一同构意义下是唯一的。]

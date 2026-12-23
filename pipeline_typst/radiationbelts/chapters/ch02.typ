@@ -9,13 +9,13 @@
 == 2.1　导心近似
 
 在由电场（$bold(E)$）和磁场（$bold(B)$）产生的洛伦兹力作用下，电荷为 $q$、质量为 $m$、速度为 $bold(v)$ 的粒子的运动方程为
-#eqn("2.1")[$ ("d"bold(p))/("d"t) = q (bold(E) + bold(v) times bold(B)) , $]
+#eqn("2.1")[$ (dif bold(p))/(dif t) = q (bold(E) + bold(v) times bold(B)) , $]
 其中 $bold(p) = gamma m bold(v)$ 是相对论动量，$gamma = (1 - v^2\/c^2)^(-1\/2)$ 是洛伦兹因子。如附录 A.1 所讨论，我们不使用“静质量”或“相对论质量”这类术语。电子的质量为 $m_e = 511 "keV" c^(-2)$，质子的质量为 $m_p = 931 "MeV" c^(-2)$。
 
 在实际磁场位形中对运动方程积分必须数值进行。即使对相当大量的粒子轨道进行数值计算，对今天的计算机来说也不是问题；但为了获得对粒子运动的直观图像，我们需要一种解析上可处理的方法。这就是 Hannes Alfvén 在 20 世纪 40 年代引入的导心近似（Alfvén 1950）。
 
 为简单起见，让我们从非相对论粒子开始，考虑沿 $z$ 坐标方向的均匀静磁场，电场为零。带电粒子的运动方程
-#eqn("2.2")[$ m ("d"bold(v))/("d"t) = q (bold(v) times bold(B)) $]
+#eqn("2.2")[$ m (dif bold(v))/(dif t) = q (bold(v) times bold(B)) $]
 描述了一条螺旋轨道：沿磁场方向速度恒定，同时绕磁力线作圆周运动，角频率为
 #eqn("2.3")[$ omega_c = (|q| B)/m . $]
 我们称 $omega_c$ 为回旋频率（回旋加速频率或拉莫尔频率也常被使用）。在文献中，$omega_c$ 有时包含电荷 $q$ 的符号。在本书中，我们把回旋频率写成正量 $omega_c = |q|B\/m$，并显式标明符号。电子和质子相应的振荡频率 $f_(c alpha) = omega_(c alpha)\/(2 pi)$ 为
@@ -170,7 +170,7 @@ $r sin phi$ 依赖关系意味着远离地球时粒子跟随对流电场，而�
 === 2.4.1　第一绝热不变量
 
 关于辐射带粒子哈密顿处理的推荐性导论见 Ukhorskiy 和 Sitnov（2013）。为了在哈密顿框架中证明磁矩是绝热不变量，回顾经典电动力学：粒子在电磁场中的动量为 $bold(p) = m bold(v) + q bold(A)$，其中 $bold(A)$ 是场的矢势。我们可以取回旋半径矢量 $bold(r)_L$ 作为垂直于磁场平面内的正则坐标。那么相应的正则动量是 $bold(p)_perp$。假设导心近似有效，即回旋运动是近乎周期的，则积分
-#eqn("2.36")[$ I &= integral bold(p)_perp dot "d"bold(r)_L = integral m bold(v)_perp dot "d"bold(r)_L + q integral_S (nabla times bold(A)) dot "d"bold(S) \ &= integral_0^(2 pi r_L) m v_perp "d"l + q integral_S bold(B) dot "d"bold(S) \ &= 2 pi m v_perp r_L - |q| B pi r_L^2 = 2 pi m/|q| mu $]
+#eqn("2.36")[$ I &= integral bold(p)_perp dot dif bold(r)_L = integral m bold(v)_perp dot dif bold(r)_L + q integral_S (nabla times bold(A)) dot dif bold(S) \ &= integral_0^(2 pi r_L) m v_perp dif l + q integral_S bold(B) dot dif bold(S) \ &= 2 pi m v_perp r_L - |q| B pi r_L^2 = 2 pi m/|q| mu $]
 是绝热不变量。在等离子体物理中，磁矩称为第一绝热不变量。
 
 $mu$ 的物理量纲是能量/磁场。其 SI 单位是 $ "J T"^(-1)$，但在辐射带物理中通常使用非 SI 单位 $ "MeV G"^(-1)$。
@@ -185,9 +185,9 @@ $mu$ 的物理量纲是能量/磁场。其 SI 单位是 $ "J T"^(-1)$，但在�
 #eqn("2.38")[$ (d W_parallel)/(d t) + (d W_perp)/(d t) = 0 . $]
 由于 $W_perp = mu B$，
 #eqn("2.39")[$ (d W_perp)/(d t) = mu (d B)/(d t) + (d mu)/(d t) B . $]
-现在 $"d"B\/"d"t = v_parallel "d"B\/"d"s$ 是磁场沿 GC 路径的变化。根据（2.14），平行力为
+现在 $dif B\/dif t = v_parallel dif B\/dif s$ 是磁场沿 GC 路径的变化。根据（2.14），平行力为
 #eqn("2.40")[$ m (d v_parallel)/(d t) = -mu (d B)/(d s) . $]
-乘以 $v_parallel = "d"s\/"d"t$ 得到
+乘以 $v_parallel = dif s\/dif t$ 得到
 #eqn("2.41")[$ (d W_parallel)/(d t) = -mu (d B)/(d t) . $]
 因此
 #eqn("2.42")[$ (d W_parallel)/(d t) + (d W_perp)/(d t) = B (d mu)/(d t) = 0 , $]
@@ -196,10 +196,10 @@ $mu$ 的物理量纲是能量/磁场。其 SI 单位是 $ "J T"^(-1)$，但在�
 如果磁场随时间缓慢变化（$partial\/partial t << omega_c$），法拉第定律意味着沿粒子回旋路径存在感应电场，给出加速度
 #eqn("2.43")[$ (d W_perp)/(d t) = q (bold(E) dot bold(v)_perp) . $]
 在一个回旋周期内粒子获得能量
-#eqn("2.44")[$ Delta W_perp = q integral_0^(2 pi slash omega_c) bold(E) dot bold(v)_perp "d"t . $]
+#eqn("2.44")[$ Delta W_perp = q integral_0^(2 pi slash omega_c) bold(E) dot bold(v)_perp dif t . $]
 由于变化缓慢，我们可以把时间积分换成一个闭合回旋上的线积分，并使用斯托克斯定理：
-#eqn("2.45")[$ Delta W_perp = q integral_C bold(E) dot "d"bold(l) = q integral_S (nabla times bold(E)) dot "d"bold(S) = -q integral_S (partial bold(B))/(partial t) dot "d"bold(S) , $]
-其中 $"d"bold(S) = bold(n) "d"S$，$bold(n)$ 是曲面 $S$ 的法向量，其方向由回路 $C$ 正向环流的右手定则确定。对于场的微小变化，$partial bold(B)\/partial t approx omega_c Delta bold(B)\/(2 pi)$。于是
+#eqn("2.45")[$ Delta W_perp = q integral_C bold(E) dot dif bold(l) = q integral_S (nabla times bold(E)) dot dif bold(S) = -q integral_S (partial bold(B))/(partial t) dot dif bold(S) , $]
+其中 $dif bold(S) = bold(n) dif S$，$bold(n)$ 是曲面 $S$ 的法向量，其方向由回路 $C$ 正向环流的右手定则确定。对于场的微小变化，$partial bold(B)\/partial t approx omega_c Delta bold(B)\/(2 pi)$。于是
 #eqn("2.46")[$ Delta W_perp = 1/2 |q| omega_c r_L^2 Delta B = mu Delta B . $]
 另一方面
 #eqn("2.47")[$ Delta W_perp = mu Delta B + B Delta mu , $]
@@ -232,25 +232,25 @@ $mu$ 的物理量纲是能量/磁场。其 SI 单位是 $ "J T"^(-1)$，但在�
 === 2.4.2　第二绝热不变量
 
 假设能量守恒，即粒子的速度 $v$ 是常数。如果磁场在一个反弹周期（或反弹时间 $tau_b$）内变化不大，则在磁瓶的两个磁镜之间的反弹运动是近乎周期的：
-#eqn("2.54")[$ tau_b = 2 integral_(s_m)^(s'_m) ("d"s)/(v_parallel (s)) = 2/v integral_(s_m)^(s'_m) ("d"s)/((1 - B(s)\/B_m)^(1\/2)) , $]
+#eqn("2.54")[$ tau_b = 2 integral_(s_m)^(s'_m) (dif s)/(v_parallel (s)) = 2/v integral_(s_m)^(s'_m) (dif s)/((1 - B(s)\/B_m)^(1\/2)) , $]
 其中 $s$ 是沿 GC 轨道的弧长，$s_m$ 和 $s'_m$ 是磁镜点的坐标。这里我们使用了式（2.51）和 $v_parallel\/v = cos alpha = sqrt(1 - B(s)\/B_m)$，把常数速度移到积分外，现在积分只取决于磁场位形。反弹周期定义为整个来回反弹运动的周期。
 
 在导心近似中，如果 $tau_b >> tau_L$，反弹运动的概念才有意义。因此，反弹运动近乎周期的条件比回旋运动近乎周期的条件更严格：
-#eqn("2.55")[$ tau_b (("d"B\/"d"t))/B << 1 . $]
+#eqn("2.55")[$ tau_b ((dif B\/dif t))/B << 1 . $]
 如果这个条件满足，就存在相应的绝热不变量。在近乎周期的反弹运动中，GC 的轨迹不包围任何磁通量，正则动量简化为 $p_parallel$。现在正则坐标是 GC 沿磁力线的位置。因此，
-#eqn("2.56")[$ J = integral p_parallel "d"s $]
+#eqn("2.56")[$ J = integral p_parallel dif s $]
 是绝热不变量，通常称为第二绝热不变量或纵向不变量。当磁场的时间变化发生在与反弹运动相当或更短的时间尺度上时，$J$ 的不变性被破坏。
 
 $mu$ 和 $J$ 都依赖于粒子动量。只要 $mu$ 守恒，就可以通过引入一个纯磁场几何量 $K$ 从第二不变量中消去动量：
-#eqn("2.57")[$ K = J/sqrt(8 m mu) = I sqrt(B_m) = integral_(s_m)^(s'_m) [B_m - B(s)]^(1\/2) "d"s , $]
+#eqn("2.57")[$ K = J/sqrt(8 m mu) = I sqrt(B_m) = integral_(s_m)^(s'_m) [B_m - B(s)]^(1\/2) dif s , $]
 其中 $m$ 是粒子的质量。积分 $I$ 为
-#eqn("2.58")[$ I = integral_(s_m)^(s'_m) (1 - (B(s))/B_m)^(1\/2) "d"s $]
+#eqn("2.58")[$ I = integral_(s_m)^(s'_m) (1 - (B(s))/B_m)^(1\/2) dif s $]
 而 $J = 2 p I$。由于 $J$ 的不变性要求 $mu$ 的不变性，且 $m$ 是常数质量，$J$ 与 $K$ 在物理上等价。$K$ 的物理量纲是磁场平方根乘以长度，在辐射带研究中以 $R_E "G"^(1\/2)$ 为单位表示。
 
 反弹周期和积分 $I$ 都不能用闭式表达。不过，对于在对称磁瓶极小值附近（例如偶极赤道）反射的粒子，我们可以找到有用的表达式，那里可以用抛物线近似磁场：
 #eqn("2.59")[$ B(s) approx B_0 + 1/2 a_0 s^2 . $]
-这里 $a_0 = partial^2 B\/partial s^2$ 在赤道处取值，那里磁场为 $B_0$。现在平行运动方程 $m "d"v_parallel\/"d"t = -mu partial B\/partial s$ 变为
-#eqn("2.60")[$ m ("d"^2 s)/("d"t^2) = -mu a_0 s . $]
+这里 $a_0 = partial^2 B\/partial s^2$ 在赤道处取值，那里磁场为 $B_0$。现在平行运动方程 $m dif v_parallel\/dif t = -mu partial B\/partial s$ 变为
+#eqn("2.60")[$ m (dif^2 s)/(dif t^2) = -mu a_0 s . $]
 这是熟悉的线性摆运动方程，其周期为
 #eqn("2.61")[$ tau_b = 2 pi sqrt(m/(mu a_0)) = 2 pi sqrt((m B)/(W_perp a_0)) approx 2 pi sqrt(2)/v sqrt(B_0/a_0) , $]
 其中我们近似 $v approx v_perp$ 和 $B approx B_0$，因为考虑的是赤道投掷角 $alpha_"eq" approx 90°$ 的粒子。
@@ -268,7 +268,7 @@ $mu$ 和 $J$ 都依赖于粒子动量。只要 $mu$ 守恒，就可以通过引�
 === 2.4.3　第三绝热不变量
 
 如果漂移运动绕某一轴进行，穿越磁场的漂移也可能是近乎周期的。这在辐射带中特别重要，那里粒子在准偶极磁场中绕地球漂移。相应的第三绝热不变量是通过 GC 赤道轨迹所定义的闭合轮廓的磁通量 $Phi$：
-#eqn("2.65")[$ Phi = integral bold(A) dot "d"bold(l) , $]
+#eqn("2.65")[$ Phi = integral bold(A) dot dif bold(l) , $]
 其中 $bold(A)$ 是场的矢势，$bold(l)$ 是沿 GC 漂移路径的弧元，现在可视为正则动量和坐标。为了使 $Phi$ 成为绝热不变量，漂移周期 $tau_d$ 必须满足 $tau_d >> tau_b >> tau_L$。因此，该不变量比 $mu$ 和 $J$ 弱，磁场中慢得多的变化就能破坏 $Phi$ 的不变性。
 
 #tbl("2.1", [绝热不变量小结], {
@@ -292,17 +292,17 @@ $mu$ 和 $J$ 都依赖于粒子动量。只要 $mu$ 守恒，就可以通过引�
 在三维空间中至多有三个独立的绝热不变量，但实际数量可能更少，甚至为零。在辐射带中，$mu$ 通常是很好的不变量；对于至少有一部分时间处于近偶极场磁瓶中的粒子，$J$ 也是不变量。在稳态条件下 $Phi$ 也是常数，但其不变性会被空间不均匀性和磁层磁场的超低频（ULF）振荡破坏，这将在第 6 章讨论。
 
 用哈密顿力学的语言来说，式（2.36）、（2.56）和（2.65）定义的函数 ${mu, J, Phi}$ 无论是否守恒，都构成一组正则作用变量，或正则电磁动量 $bold(p) + q bold(A)$ 在正则坐标 $s_i$ 周期上的作用积分
-#eqn("2.66")[$ J_i = 1/(2 pi) integral_i (bold(p) + q bold(A)) dot "d"bold(s)_i $]
+#eqn("2.66")[$ J_i = 1/(2 pi) integral_i (bold(p) + q bold(A)) dot dif bold(s)_i $]
 每个都有一个相伴的相位角 $phi_i$：回旋相位、反弹相位和漂移相位。${J_i, phi_i}$ 是一组方便的六个独立变量，例如在讨论辐射带粒子的速度分布函数（也称相空间密度，第 3.5 节）时。
 
 注意作用积分集合及其绝热不变性取决于磁场位形的对称性。例如，在地球磁尾电流片的二维图像中，带电粒子的运动可能关于电流片中心对称，并具有相应的绝热不变量。这种运动称为 Speiser 运动。这种情况下不变性的破坏导致粒子运动的混沌化，对电流片的稳定性产生影响（例如 Büchner and Zelenyi 1989）。
 
 === 2.4.4　电子感应加速与费米加速
 
-当粒子在不均匀磁场中绝热漂移时，它们的能量和/或投掷角会受到影响。考虑一般时变磁场 $bold(B)$ 中带电粒子的动能 $W$ 的变化率。在运动参考系中的时间导数为 $"d"\/"d"t = partial\/partial t + bold(V) dot nabla$，其中 $bold(V)$ 是参考系的速度，即 GC 的速度。在 GCS 中能量方程为
+当粒子在不均匀磁场中绝热漂移时，它们的能量和/或投掷角会受到影响。考虑一般时变磁场 $bold(B)$ 中带电粒子的动能 $W$ 的变化率。在运动参考系中的时间导数为 $dif \/dif t = partial\/partial t + bold(V) dot nabla$，其中 $bold(V)$ 是参考系的速度，即 GC 的速度。在 GCS 中能量方程为
 #eqn("2.67")[$ (d W_"GCS")/(d t) = mu (d B)/(d t) = mu (partial B)/(partial t) + bold(V)_perp dot nabla_perp B + V_parallel (partial B)/(partial s) . $]
 这个方程可以变换到观测者参考系（OBS）中的能量方程：
-#eqn("2.68")[$ (d W_"OBS")/(d t) = (d W_"GCS")/(d t) + "d"/("d"t) (1/2 m V_parallel^2) + "d"/("d"t) (1/2 m V_perp^2) = mu (partial B)/(partial t) + q bold(V) dot bold(E) , $]
+#eqn("2.68")[$ (d W_"OBS")/(d t) = (d W_"GCS")/(d t) + dif/(dif t) (1/2 m V_parallel^2) + dif/(dif t) (1/2 m V_perp^2) = mu (partial B)/(partial t) + q bold(V) dot bold(E) , $]
 其中忽略了非电磁力。
 
 式（2.68）右边的第一项描述带电粒子的回旋电子感应加速效应，即 GC 位置处变化的磁场通过感应电场导致带电粒子的回旋电子感应加速。粒子垂直速度的增加也增大了取决于垂直能量的 GC 梯度漂移速度（2.15）。
@@ -313,7 +313,7 @@ $mu$ 和 $J$ 都依赖于粒子动量。只要 $mu$ 守恒，就可以通过引�
 #eqn("2.69")[$ (W_(perp 2))/(W_(perp 1)) = B_2/B_1 . $]
 因此 $W_(perp 2) > W_(perp 1)$。这导致由对流电场从磁尾输运到内磁层的粒子形成各向异性的“薄饼”速度空间分布（第 3.4 节）。薄饼分布驱动辐射带动力学中两种最重要的波模：电磁离子回旋波和哨声模合唱波（第 5.2 节）。由感应电场驱动的电子感应加速效应将在第 2.6 节结合准偶极磁场中的漂移壳进行讨论。
 
-电子感应加速的一个特例是粒子在保持 $J$ 的反弹运动中向镜场增大的区域漂移。这对应于把磁镜点移得更近，从而减小 $integral "d"s$。为补偿这一点，观测者参考系中粒子的 $v_parallel$ 以及平行能量 $W_parallel$ 必须增大。这种机制称为费米加速。费米加速的力学类比是用球拍击打网球。在旁观者参考系中球被加速，但在球拍参考系中它只是反射。费米加速的概念常用于运动的天体物理激波前沿，其日地例子包括相互作用的 CME 激波或接近地球弓激波的 ICME 激波。
+电子感应加速的一个特例是粒子在保持 $J$ 的反弹运动中向镜场增大的区域漂移。这对应于把磁镜点移得更近，从而减小 $integral dif s$。为补偿这一点，观测者参考系中粒子的 $v_parallel$ 以及平行能量 $W_parallel$ 必须增大。这种机制称为费米加速。费米加速的力学类比是用球拍击打网球。在旁观者参考系中球被加速，但在球拍参考系中它只是反射。费米加速的概念常用于运动的天体物理激波前沿，其日地例子包括相互作用的 CME 激波或接近地球弓激波的 ICME 激波。
 
 == 2.5　偶极场中的带电粒子
 
@@ -342,7 +342,7 @@ $mu$ 和 $J$ 都依赖于粒子动量。只要 $mu$ 守恒，就可以通过引�
 #fig("2.6", "figures/fig2_6.png", [$L$ 参数为 2–7 时大气损失锥半宽随磁纬的变化], width: 68%)
 
 偶极磁瓶中的反弹周期为
-#eqn("2.75")[$ tau_b &= 4 integral_0^(lambda_m) ("d"s)/(v_parallel) = 4 integral_0^(lambda_m) ("d"s)/("d"lambda) ("d"lambda)/(v_parallel) \ &= (4 r_0)/v integral_0^(lambda_m) (cos lambda (1 + 3 sin^2 lambda)^(1\/2))/(sqrt(1 - sin^2 alpha_"eq" (1 + 3 sin^2 lambda)^(1\/2) \/ cos^6 lambda)) "d"lambda = (4 r_0)/v T(alpha_"eq") . $]
+#eqn("2.75")[$ tau_b &= 4 integral_0^(lambda_m) (dif s)/(v_parallel) = 4 integral_0^(lambda_m) (dif s)/(dif lambda) (dif lambda)/(v_parallel) \ &= (4 r_0)/v integral_0^(lambda_m) (cos lambda (1 + 3 sin^2 lambda)^(1\/2))/(sqrt(1 - sin^2 alpha_"eq" (1 + 3 sin^2 lambda)^(1\/2) \/ cos^6 lambda)) dif lambda = (4 r_0)/v T(alpha_"eq") . $]
 $T(alpha_"eq")$ 称为反弹函数，需要数值积分。在极限 $lambda_m = 90°$（$alpha_"eq" = 0$）下，该积分可用闭式给出，得到 $T(0) = (S\/r_0)\/2 = 1.38$，其中 $S$ 是磁力线长度（1.7）。对于近乎赤道镜反射的粒子（$alpha_"eq" approx 90°$），偶极场可近似为抛物线（2.59），得到 $T(pi\/2) = (pi\/6) sqrt(2) approx 0.74$。在这两个极端之间（$0 < alpha_"eq" < 90°$），一个好的近似是（Schulz and Lanzerotti 1974）
 #eqn("2.76")[$ T(alpha_"eq") approx 1.3802 - 0.3198 (sin alpha_"eq" + sqrt(sin alpha_"eq")) . $]
 对于 $alpha_"eq" gt.tilde 40°$，一个稍不准确的近似
@@ -353,10 +353,10 @@ $T(alpha_"eq")$ 称为反弹函数，需要数值积分。在极限 $lambda_m = 
 #eqn("2.78")[$ bold(v)_"GC" &= W/(q B R_C) (1 + cos^2 alpha) \ &= (3 m v^2 r_0^2)/(2 q k_0) (cos^5 lambda (1 + sin^2 lambda))/((1 + 3 sin^2 lambda)^2) (2 - (sin^2 alpha (1 + 3 sin^2 lambda)^(1\/2))/(cos^6 lambda)) , $]
 其中代入了偶极场 $B(lambda)$ 和曲率半径 $R_C (lambda)$ 的公式（1.4）和（1.8）。
 
-在绕地球的漂移运动中，$v_"GC"$ 通常不如反弹平均的方位速度 $chevron.l "d"phi\/"d"t chevron.r = chevron.l v_"GC" \/ (r cos lambda) chevron.r$ 有趣，后者给出导心绕偶极轴的漂移速率。直接计算得到
-#eqn("2.79")[$ chevron.l (d phi)/(d t) chevron.r = 4/(v tau_b) integral_0^(lambda_m) (v_"GC" (lambda) (1 + 3 sin^2 lambda)^(1\/2))/(cos^2 lambda cos alpha(lambda)) "d"lambda equiv (3 m v^2 r_0)/(2 q k_0) g(alpha_"eq") = (3 m v^2 R_E L)/(2 q k_0) g(alpha_"eq") , $]
+在绕地球的漂移运动中，$v_"GC"$ 通常不如反弹平均的方位速度 $chevron.l dif phi\/dif t chevron.r = chevron.l v_"GC" \/ (r cos lambda) chevron.r$ 有趣，后者给出导心绕偶极轴的漂移速率。直接计算得到
+#eqn("2.79")[$ chevron.l (d phi)/(d t) chevron.r = 4/(v tau_b) integral_0^(lambda_m) (v_"GC" (lambda) (1 + 3 sin^2 lambda)^(1\/2))/(cos^2 lambda cos alpha(lambda)) dif lambda equiv (3 m v^2 r_0)/(2 q k_0) g(alpha_"eq") = (3 m v^2 R_E L)/(2 q k_0) g(alpha_"eq") , $]
 其中
-#eqn("2.80")[$ g(alpha_"eq") = 1/(T(alpha_"eq")) integral_0^(lambda_m) (cos^3 lambda (1 + sin^2 lambda) [1 + cos^2 alpha(lambda)])/((1 + 3 sin^2 lambda)^(3\/2) cos alpha(lambda)) "d"lambda . $]
+#eqn("2.80")[$ g(alpha_"eq") = 1/(T(alpha_"eq")) integral_0^(lambda_m) (cos^3 lambda (1 + sin^2 lambda) [1 + cos^2 alpha(lambda)])/((1 + 3 sin^2 lambda)^(3\/2) cos alpha(lambda)) dif lambda . $]
 与 $T(alpha_"eq")$ 类似，$g(alpha_"eq")$ 的量级也为 1。对于大于 $30°$ 的赤道投掷角，$g(alpha_"eq")$ 可近似为
 #eqn("2.81")[$ g(alpha_"eq") approx 0.7 + 0.3 sin(alpha_"eq") $]
 对非相对论赤道粒子（$alpha_"eq" = 90°$）得到
@@ -454,7 +454,7 @@ $L^*$ 只在纯偶极场中等于 McIlwain 的 $L$ 参数。在其他情况下�
 
 我们从保持全部三个绝热不变量的完全绝热运动#footnote[“绝热运动”一词常用来指第一绝热不变量的守恒，而不要求其他作用积分守恒。]开始，即假设磁场的时间变化慢于绕偶极的漂移运动：
 #eqn("2.86")[$ B/(dif B \/ dif t) >> tau_d , $]
-其中 $tau_d$ 是反弹平均漂移周期（2.83）。磁场的随时间增大或减小与方位感应电场 $bold(E)_i$ 相关。在赤道平面中，这导致穿越磁力线的向外或向内 $bold(E)_i times bold(B)$ 漂移，对应于正的或负的 $"d"L^*\/"d"t$。
+其中 $tau_d$ 是反弹平均漂移周期（2.83）。磁场的随时间增大或减小与方位感应电场 $bold(E)_i$ 相关。在赤道平面中，这导致穿越磁力线的向外或向内 $bold(E)_i times bold(B)$ 漂移，对应于正的或负的 $dif L^*\/dif t$。
 
 因此，当粒子被 $bold(E)_i times bold(B)$ 漂移输运穿过磁场大小增大（减小）的区域时，它们可以获得（损失）能量。在磁场如此缓慢收缩或膨胀期间，粒子的径向位置和能量发生变化，但完全绝热过程是可逆的；当磁场恢复到原始强度时，粒子的初始状态也随之恢复。在磁场扰动开始时位于共同漂移壳上的粒子被转移到外部漂移壳，当磁位形恢复扰动前的状态时又回到原壳层。
 
@@ -468,7 +468,7 @@ $L^*$ 只在纯偶极场中等于 McIlwain 的 $L$ 参数。在其他情况下�
 
 然后让我们考虑一个急脉冲（SI，第 1.4.2 节），其中太阳风激波突然压缩磁层，此后磁场缓慢松弛，环电流没有重大磁暴发展。假设压缩足够快，以致破坏第三不变量。由于现在压缩也是不对称的，位于不同经度（即绕地球漂移运动不同相位）的粒子对扰动响应不同。压缩在昼侧最强，那里的粒子经历最大的 $bold(E)_i$，并主要被 $bold(E)_i times bold(B)$ 漂移输运向地球。由于现在压缩快于漂移运动且冻结条件适用，这可以考虑为粒子随着磁力线被压缩向地球而跟随磁力线。另一方面，激波到达时位于夜侧的粒子或多或少保留其原始漂移轨道。结果，原本在同一漂移壳上但位于不同经度的粒子被输运到距地球不同的距离，并以不可逆的方式获得不同的能量。
 
-假设在初始快速压缩之后感应电场效应绝热地消失，粒子发现自己处于不同的漂移壳上。感应电场引起的漂移壳变化取决于不对称压缩时粒子所在经度（即磁地方时），并且 $"d"L^*\/"d"t$ 对某些粒子为正、对另一些为负。在恢复到原始状态之后，原始分布已经扩散到更宽的 $L^*$ 范围。这是径向扩散的一个例子，将在第 6 章结合 ULF 波进一步讨论。因此，要破坏 $L^*$，扰动既必须相对于绕地球的漂移运动足够快，又必须在方位上不对称。否则，起初在同一漂移壳上的所有粒子将经历相同大小的 $bold(E)_i times bold(B)$ 漂移位移，$L^*$ 中就不会有扩散。
+假设在初始快速压缩之后感应电场效应绝热地消失，粒子发现自己处于不同的漂移壳上。感应电场引起的漂移壳变化取决于不对称压缩时粒子所在经度（即磁地方时），并且 $dif L^*\/dif t$ 对某些粒子为正、对另一些为负。在恢复到原始状态之后，原始分布已经扩散到更宽的 $L^*$ 范围。这是径向扩散的一个例子，将在第 6 章结合 ULF 波进一步讨论。因此，要破坏 $L^*$，扰动既必须相对于绕地球的漂移运动足够快，又必须在方位上不对称。否则，起初在同一漂移壳上的所有粒子将经历相同大小的 $bold(E)_i times bold(B)$ 漂移位移，$L^*$ 中就不会有扩散。
 
 最后让我们考虑激波压缩之后跟随磁暴的情况。如果主相（Dst 指数的迅速下降）不太快，粒子将受到上述完全绝热的 Dst 效应的影响。更快且不对称的变化可以来自例如与亚暴相关的 $partial bold(B)\/partial t$ 及相应的感应电场，以及 ULF 波。它们可以导致对 $L^*$ 的进一步破坏，并使漂移壳相较于初始情况进一步扩散。此外，辐射带粒子通过各种波–粒相互作用被加速并在投掷角上被散射（第 6 章）。因此，可逆的 Dst 效应虽然在观测中部分可辨认，但可能被其他过程掩盖。
 

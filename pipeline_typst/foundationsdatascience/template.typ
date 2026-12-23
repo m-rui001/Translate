@@ -31,6 +31,7 @@
           first-line-indent: (amount: 2em, all: true))
   set heading(outlined: true, bookmarked: true, numbering: none)
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
 
   // 一级标题：章（单行，outlined + bookmarked）
   show heading.where(level: 1): it => block(
@@ -173,6 +174,7 @@
 #let eqrows(rows, n: none, above: 0.48em, below: 0.48em) = block(
   width: 100%, breakable: false, above: above, below: below
 )[
+  #let rows = if type(rows) == array { rows } else { (rows,) }
   #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
   #if n != none {
     grid(columns: (1fr, auto), column-gutter: 0.5em,

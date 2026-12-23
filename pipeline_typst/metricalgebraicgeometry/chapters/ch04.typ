@@ -51,7 +51,10 @@
 #ex("4.4")[
   恒等式 $mu_0 (X) = deg(X)$ 一般成立。若 $i = 0$，则定义 4.2 中一般子空间 $V$ 的维数为 $codim X - 2$。因此，对每个 $p in op("Reg")(X)$，
 
-  #dmath[$ dim((V + p) + T_p X) = dim(V + T_p X) = dim V + dim X - dim(V inter T_p X) <= (codim X - 2) + dim X + 1 = n - 1. $]
+  #dmath[$
+    dim((V + p) + T_p X) &= dim(V + T_p X) = dim V + dim X - dim(V inter T_p X) \
+    &<= (codim X - 2) + dim X + 1 = n - 1.
+  $]
 
   这意味着 $V + p$ 在 $p$ 处与 $X$ 非横截相交。我们得出 $i = 0$ 的极簇就是簇本身。用符号表示，$P(X, V) = X$，因此 $mu_0 (X) = deg(X)$。 ⋄
 ]

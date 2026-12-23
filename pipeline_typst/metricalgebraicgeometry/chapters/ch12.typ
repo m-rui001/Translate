@@ -193,7 +193,12 @@ Segre 簇诱导张量 $A in RR^(n_1 times ··· times n_d)$ 的*秩*概念。�
 
 因此 (12.9) 关于 $v_k$ 的梯度等于
 
-#eqn("12.10")[$ -2 (d)/(d v_k) ⟨A, psi(v_1, ..., v_d)⟩ + (d)/(d v_k)(norm(v_1)^2 ··· norm(v_d)^2) = -2 mat(⟨A, v_1 ⊗ ··· ⊗ v_(k-1) ⊗ e_1 ⊗ v_(k+1) ⊗ ··· ⊗ v_d⟩; dots.v; ⟨A, v_1 ⊗ ··· ⊗ v_(k-1) ⊗ e_(n_k) ⊗ v_(k+1) ⊗ ··· ⊗ v_d⟩) + 2 (product_(j != k) norm(v_j)^2) v_k. $]
+#eqn("12.10")[$
+  &-2 (d)/(d v_k) ⟨A, psi(v_1, ..., v_d)⟩ \
+  &quad + (d)/(d v_k)(norm(v_1)^2 ··· norm(v_d)^2) \
+  &= -2 mat(⟨A, v_1 ⊗ ··· ⊗ v_(k-1) ⊗ e_1 ⊗ v_(k+1) ⊗ ··· ⊗ v_d⟩; dots.v; ⟨A, v_1 ⊗ ··· ⊗ v_(k-1) ⊗ e_(n_k) ⊗ v_(k+1) ⊗ ··· ⊗ v_d⟩) \
+  &quad + 2 (product_(j != k) norm(v_j)^2) v_k.
+$]
 
 这里 $e_1, ..., e_(n_k)$ 是 $RR^(n_k)$ 的标准基。缩写 $sigma_k := product_(j != k) norm(v_j)^2$，把 (12.10) 中的临界方程 $(d)/(d v_k) norm(A - psi(v_1, ..., v_d))^2 = 0$ 紧凑地写为：
 

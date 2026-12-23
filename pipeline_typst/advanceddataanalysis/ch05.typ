@@ -306,7 +306,5 @@ Distributions.html.
 
 == 习题
 
-5.1 修改$§5.2.3.2$中的`rmultinoulli`，使输出中的值不再是整数
-
-#deq(none)[$"from" 1 t o k,"but" "come" "from" a "vector" o f "arbitrary" "labels".$]
+5.1 修改 §5.2.3.2 中的 `rmultinoulli`，使输出中的值不再是 1 到 $k$ 的整数，而是来自一个任意标签的向量。
 

@@ -6,13 +6,16 @@
 设 $p times 1$ 向量服从实 $p$ 元 Gaussian 分布 $X ~ N_p (mu, Sigma)$，$Sigma > O$。把 $X, mu, Sigma^(-1)$ 分块：
 #ceq($ X = mat(x_1; dots.v; x_p) = mat(X_1; X_2), quad mu = mat(mu^((1)); mu^((2))), quad Sigma^(-1) = mat(Sigma^(11), Sigma^(12); Sigma^(21), Sigma^(22)), $)
 其中 $X_1, mu^((1))$ 为 $r times 1$，$X_2, mu^((2))$ 为 $(p - r) times 1$，$Sigma^(11)$ 为 $r times r$，等等。则
-#ceq($ (X - mu)' Sigma^(-1) (X - mu) = (X_1 - mu^((1)))' Sigma^(11) (X_1 - mu^((1))) + (X_2 - mu^((2)))' Sigma^(22) (X_2 - mu^((2))) + (X_1 - mu^((1)))' Sigma^(12) (X_2 - mu^((2))) + (X_2 - mu^((2)))' Sigma^(21) (X_1 - mu^((1))). quad "(i)" $)
+#ceq($ (X - mu)' Sigma^(-1) (X - mu) &= (X_1 - mu^((1)))' Sigma^(11) (X_1 - mu^((1))) + (X_2 - mu^((2)))' Sigma^(22) (X_2 - mu^((2))) \
+    &quad + (X_1 - mu^((1)))' Sigma^(12) (X_2 - mu^((2))) + (X_2 - mu^((2)))' Sigma^(21) (X_1 - mu^((1))). quad "(i)" $)
 但 $[(X_1 - mu^((1)))' Sigma^(12) (X_2 - mu^((2)))]' = (X_2 - mu^((2)))' Sigma^(21) (X_1 - mu^((1)))$，且两者均为实 $1 times 1$，故相等，其和可写成任一者的两倍。收集含 $X_2 - mu^((2))$ 的项得
 #ceq($ (X_2 - mu^((2)))' Sigma^(22) (X_2 - mu^((2))) + 2 (X_2 - mu^((2)))' Sigma^(21) (X_1 - mu^((1))). quad "(ii)" $)
 展开形如 $(X_2 - mu^((2)) + C)' Sigma^(22) (X_2 - mu^((2)) + C)$ 的二次型：
-#ceq($ (X_2 - mu^((2)) + C)' Sigma^(22) (X_2 - mu^((2)) + C) = (X_2 - mu^((2)))' Sigma^(22) (X_2 - mu^((2))) + (X_2 - mu^((2)))' Sigma^(22) C + C' Sigma^(22) (X_2 - mu^((2))) + C' Sigma^(22) C. quad "(iii)" $)
+#ceq($ (X_2 - mu^((2)) + C)' Sigma^(22) (X_2 - mu^((2)) + C) &= (X_2 - mu^((2)))' Sigma^(22) (X_2 - mu^((2))) + (X_2 - mu^((2)))' Sigma^(22) C \
+    &quad + C' Sigma^(22) (X_2 - mu^((2))) + C' Sigma^(22) C. quad "(iii)" $)
 比较 "(ii)" 与 "(iii)"，令 $Sigma^(22) C = Sigma^(21)(X_1 - mu^((1))) => C = (Sigma^(22))^(-1) Sigma^(21) (X_1 - mu^((1)))$。则 $C' Sigma^(22) C = (X_1 - mu^((1)))' Sigma^(12) (Sigma^(22))^(-1) Sigma^(21) (X_1 - mu^((1)))$。于是
-#ceq($ (X - mu)' Sigma^(-1) (X - mu) = (X_1 - mu^((1)))'[Sigma^(11) - Sigma^(12) (Sigma^(22))^(-1) Sigma^(21)](X_1 - mu^((1))) + (X_2 - mu^((2)) + C)' Sigma^(22) (X_2 - mu^((2)) + C), $)
+#ceq($ (X - mu)' Sigma^(-1) (X - mu) &= (X_1 - mu^((1)))'[Sigma^(11) - Sigma^(12) (Sigma^(22))^(-1) Sigma^(21)](X_1 - mu^((1))) \
+    &quad + (X_2 - mu^((2)) + C)' Sigma^(22) (X_2 - mu^((2)) + C), $)
 对 $X_2$ 积分后，指数的剩余部分为 $(X_1 - mu^((1)))' Sigma_11^(-1) (X_1 - mu^((1)))$，其中 $Sigma_11$ 是 $Sigma$ 的 $r times r$ 顺序主子矩阵；分块矩阵求逆结果见 1.3 节。注意 $Sigma_11^(-1) = Sigma^(11) - Sigma^(12)(Sigma^(22))^(-1) Sigma^(21)$。关于 $X_2$ 的积分只给出常数，故 $X_1$ 的边缘密度为
 #ceq($ f_1 (X_1) = c_1 e^(-1/2 (X_1 - mu^((1)))' Sigma_11^(-1) (X_1 - mu^((1)))), $)
 其结构与实多元 Gaussian 密度相同，易定规范化常数：
@@ -30,14 +33,20 @@
 给定 $X_2$ 时 $X_1$ 的条件密度 $g_1 (X_1 | X_2) = f(X)/f_2 (X_2)$ 为
 #ceq($ g_1 (X_1 | X_2) = |Sigma_22|^(1/2)/((2 pi)^(r/2) |Sigma|^(1/2)) exp(-1/2 [(X - mu)' Sigma^(-1)(X - mu) - (X_2 - mu^((2)))' Sigma_22^(-1)(X_2 - mu^((2)))]). $)
 指数部分（除去 $-1/2$）涉及
-#ceq($ (X - mu)' Sigma^(-1)(X - mu) - (X_2 - mu^((2)))' Sigma_22^(-1)(X_2 - mu^((2))) = (X_1 - mu^((1)))' Sigma^(11)(X_1 - mu^((1))) + 2(X_1 - mu^((1)))' Sigma^(12)(X_2 - mu^((2))) + (X_2 - mu^((2)))' Sigma^(22)(X_2 - mu^((2))) - (X_2 - mu^((2)))' Sigma_22^(-1)(X_2 - mu^((2))). $)
+#ceq($ &(X - mu)' Sigma^(-1)(X - mu) - (X_2 - mu^((2)))' Sigma_22^(-1)(X_2 - mu^((2))) \
+    &= (X_1 - mu^((1)))' Sigma^(11)(X_1 - mu^((1))) \
+    &quad + 2(X_1 - mu^((1)))' Sigma^(12)(X_2 - mu^((2))) + (X_2 - mu^((2)))' Sigma^(22)(X_2 - mu^((2))) \
+    &quad - (X_2 - mu^((2)))' Sigma_22^(-1)(X_2 - mu^((2))). $)
 由于 $Sigma_22^(-1) = Sigma^(22) - Sigma^(21)(Sigma^(11))^(-1) Sigma^(12)$，含 $Sigma^(22)$ 的项抵消；剩余含 $X_2$ 的项与 $(X_1 - mu^((1)))' Sigma^(11)(X_1 - mu^((1)))$ 合并为 $(X_1 - mu^((1)) + C)' Sigma^(11)(X_1 - mu^((1)) + C)$，其中 $C = (Sigma^(11))^(-1) Sigma^(12)(X_2 - mu^((2)))$。又 $|Sigma|^(-1/2)|Sigma_22|^(1/2) = [|Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21|]^(-1/2)$，故
-#eqn("3.3.4", $ g_1 (X_1 | X_2) = 1/((2 pi)^(r/2) |Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21|^(1/2)) exp(-1/2 (X_1 - mu^((1)) + C)'(Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21)^(-1)(X_1 - mu^((1)) + C)), $)
+#eqn("3.3.4", $ &g_1 (X_1 | X_2) \
+    &= 1/((2 pi)^(r/2) |Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21|^(1/2)) exp(-1/2 (X_1 - mu^((1)) + C)'(Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21)^(-1)(X_1 - mu^((1)) + C)), $)
 其中 $C = (Sigma^(11))^(-1) Sigma^(12)(X_2 - mu^((2)))$。因此条件期望与条件协方差为
 #eqn("3.3.5", $ EE[X_1 | X_2] = mu^((1)) - C = mu^((1)) - (Sigma^(11))^(-1) Sigma^(12)(X_2 - mu^((2))) = mu^((1)) + Sigma_12 Sigma_22^(-1)(X_2 - mu^((2))), $)
 #ceq($ "Cov"(X_1 | X_2) = Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21, quad ("与" X_2 "无关"). $)
 由分块逆矩阵结果，$-(Sigma^(11))^(-1) Sigma^(12) = Sigma_12 Sigma_22^(-1)$。矩阵 $Sigma_12 Sigma_22^(-1)$ 常称为回归系数矩阵。由对称性，给定 $X_1$ 时 $X_2$ 的条件密度为
-#eqn("3.3.6", $ g_2 (X_2 | X_1) = 1/((2 pi)^((p-r)/2) |Sigma_22 - Sigma_21 Sigma_11^(-1) Sigma_12|^(1/2)) exp(-1/2 (X_2 - mu^((2)) + C_1)'(Sigma_22 - Sigma_21 Sigma_11^(-1) Sigma_12)^(-1)(X_2 - mu^((2)) + C_1)), $)
+#eqn("3.3.6", $ &g_2 (X_2 | X_1) \
+    &= 1/((2 pi)^((p-r)/2) |Sigma_22 - Sigma_21 Sigma_11^(-1) Sigma_12|^(1/2)) \
+    &quad exp(-1/2 (X_2 - mu^((2)) + C_1)'(Sigma_22 - Sigma_21 Sigma_11^(-1) Sigma_12)^(-1)(X_2 - mu^((2)) + C_1)), $)
 其中 $C_1 = (Sigma^(22))^(-1) Sigma^(21)(X_1 - mu^((1)))$，条件期望与方差为
 #eqn("3.3.7", $ EE[X_2 | X_1] = mu^((2)) + Sigma_21 Sigma_11^(-1)(X_1 - mu^((1))) quad ("关于" X_1 "线性"), quad "Cov"(X_2 | X_1) = Sigma_22 - Sigma_21 Sigma_11^(-1) Sigma_12, $)
 矩阵 $Sigma_21 Sigma_11^(-1)$ 常称为回归系数矩阵。
@@ -62,7 +71,8 @@
   #ceq($ f_2 (X_2) = 1/((2 pi) sqrt(5)) e^(-1/2 Q_1), quad Q_1 = 1/5 [3 x_2^2 - 2 x_2 (x_3 + 2) + 2(x_3 + 2)^2]. $)
   条件分布为 $x_1 | X_2 ~ N_1 (EE(x_1 | X_2), "Var"(x_1 | X_2))$ 与 $X_2 | x_1 ~ N_2 (EE(X_2 | x_1), "Cov"(X_2 | x_1))$，相应密度为
   #ceq($ g_1 (x_1 | X_2) = 1/sqrt((2 pi)(3/5)) e^(-5/6 [x_1 + 1 + 6/5 x_2 - 2/5 (x_3 + 2)]^2), $)
-  #ceq($ g_2 (X_2 | x_1) = 1/(2 pi sqrt(det(mat(2/3, 1; 1, 3)))) e^(-1/2 Q_2), quad Q_2 = 3 [x_2 + 2/3 (x_1 + 1)]^2 - 2 [x_2 + 2/3 (x_1 + 1)](x_3 + 2) + (x_3 + 2)^2. $)
+  #ceq($ g_2 (X_2 | x_1) &= 1/(2 pi sqrt(det(mat(2/3, 1; 1, 3)))) e^(-1/2 Q_2), quad Q_2 \
+    &= 3 [x_2 + 2/3 (x_1 + 1)]^2 - 2 [x_2 + 2/3 (x_1 + 1)](x_3 + 2) + (x_3 + 2)^2. $)
   计算完毕。
 ]
 
@@ -81,7 +91,8 @@
 由 $|det(Sigma)| = |det(Sigma_22)| |det(Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21)|$，规范化常数为 $[pi^r |det(Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21)|]^(-1)$。取 $tilde(U) = tilde(X) - tilde(mu)$，指数部分化为
 #eqn("3.3a.3", $ tilde(U)^* Sigma^(-1) tilde(U) - tilde(U)_2^* Sigma_22^(-1) tilde(U)_2 = [tilde(U)_1 + (Sigma^(11))^(-1) Sigma^(12) tilde(U)_2]^* Sigma^(11) [tilde(U)_1 + (Sigma^(11))^(-1) Sigma^(12) tilde(U)_2]. $)
 这与均值为 $EE[tilde(U)_1 | tilde(U)_2] = -(Sigma^(11))^(-1) Sigma^(12) tilde(U)_2$、条件协方差为 $"Cov"(tilde(X)_1 | tilde(X)_2) = (Sigma^(11))^(-1) = Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21$ 的复 Gaussian 密度结构相同。故
-#eqn("3.3a.4", $ tilde(g)_1 (tilde(X)_1 | tilde(X)_2) = 1/(pi^r |det(Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21)|) e^(-(tilde(X)_1 - tilde(mu)^((1)) + C)^* Sigma^(11)(tilde(X)_1 - tilde(mu)^((1)) + C)), quad C = -(Sigma^(11))^(-1) Sigma^(12)(tilde(X)_2 - tilde(mu)^((2))). $)
+#eqn("3.3a.4", $ tilde(g)_1 (tilde(X)_1 | tilde(X)_2) &= 1/(pi^r |det(Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21)|) e^(-(tilde(X)_1 - tilde(mu)^((1)) + C)^* Sigma^(11)(tilde(X)_1 - tilde(mu)^((1)) + C)), quad C \
+    &= -(Sigma^(11))^(-1) Sigma^(12)(tilde(X)_2 - tilde(mu)^((2))). $)
 条件期望为
 #eqn("3.3a.5", $ EE[tilde(X)_1 | tilde(X)_2] = tilde(mu)^((1)) + Sigma_12 Sigma_22^(-1)(tilde(X)_2 - tilde(mu)^((2))) quad ("关于" tilde(X)_2 "线性"), $)
 矩阵 $Sigma_12 Sigma_22^(-1)$ 称为回归系数矩阵，条件协方差矩阵为 $"Cov"(tilde(X)_1 | tilde(X)_2) = Sigma_11 - Sigma_12 Sigma_22^(-1) Sigma_21$（与 $tilde(X)_2$ 无关）。由对称性，给定 $tilde(X)_1$ 时 $tilde(X)_2$ 的条件密度为
@@ -99,9 +110,17 @@
   #ceq($ tilde(X)_1 ~ tilde(N)_2 (tilde(mu)^((1)), Sigma_11), quad tilde(mu)^((1)) = mat(1+i; 2-i), quad tilde(X)_2 = tilde(x)_3 ~ tilde(N)_1 (3i, 3). $)
   边缘密度为
   #ceq($ tilde(f)_2 (tilde(x)_3) = 1/(pi (3)) e^(-1/3 (tilde(x)_3 - 3i)^* (tilde(x)_3 - 3i)), quad tilde(f)_1 (tilde(X)_1) = 1/(pi^2 (4)) e^(-Q_1), $)
-  #ceq($ Q_1 = [2(tilde(x)_1 - (1+i))^*(tilde(x)_1 - (1+i)) - (1+i)(tilde(x)_1 - (1+i))^*(tilde(x)_2 - (2-i)) - (1-i)(tilde(x)_2 - (2-i))^*(tilde(x)_1 - (1+i)) + 3(tilde(x)_2 - (2-i))^*(tilde(x)_2 - (2-i))]/4. $)
+  #ceq($ &Q_1 \
+    &= [2(tilde(x)_1 - (1+i))^*(tilde(x)_1 - (1+i)) \
+    &quad - (1+i)(tilde(x)_1 - (1+i))^*(tilde(x)_2 - (2-i)) \
+    &quad - (1-i)(tilde(x)_2 - (2-i))^*(tilde(x)_1 - (1+i)) \
+    &quad + 3(tilde(x)_2 - (2-i))^*(tilde(x)_2 - (2-i))]/4. $)
   条件密度为 $tilde(g)_1 (tilde(X)_1 | tilde(X)_2) = (pi^2 (3))^(-1) e^(-Q_2)$，其中
-  #ceq($ Q_2 = 1/3 [ (tilde(x)_1 - (1+i))^*(tilde(x)_1 - (1+i)) - (1+i)(tilde(x)_1 - (1+i))^*(tilde(x)_2 - (2-i) - i/3 (tilde(x)_3 - 3i)) - (1-i)(tilde(x)_2 - (2-i) - i/3 (tilde(x)_3 - 3i))^*(tilde(x)_1 - (1+i)) + 3(tilde(x)_2 - (2-i) - i/3 (tilde(x)_3 - 3i))^*(tilde(x)_2 - (2-i) - i/3 (tilde(x)_3 - 3i)) ], $)
+  #ceq($ &Q_2 \
+    &= 1/3 [ (tilde(x)_1 - (1+i))^*(tilde(x)_1 - (1+i)) \
+    &quad - (1+i)(tilde(x)_1 - (1+i))^*(tilde(x)_2 - (2-i) - i/3 (tilde(x)_3 - 3i)) \
+    &quad - (1-i)(tilde(x)_2 - (2-i) - i/3 (tilde(x)_3 - 3i))^*(tilde(x)_1 - (1+i)) \
+    &quad + 3(tilde(x)_2 - (2-i) - i/3 (tilde(x)_3 - 3i))^*(tilde(x)_2 - (2-i) - i/3 (tilde(x)_3 - 3i)) ], $)
   且 $tilde(g)_2 (tilde(X)_2 | tilde(X)_1) = (pi (9/4))^(-1) e^(-Q_3)$，$Q_3 = |tilde(x)_3 - M_3|^2$，$M_3 = 3i + 1/3 [(1+i)(tilde(x)_1 - (1+i)) - 3i(tilde(x)_2 - (2-i))]$。
 ]
 
@@ -172,7 +191,14 @@
 
 #proof[
   由 $A B = O$ 得 $A B = O = O' = (A B)' = B' A' = B A$，即 $A$ 与 $B$ 可交换。于是存在标准正交矩阵 $P$ 同时对角化 $A$ 与 $B$：
-  #ceq($ A B = O => P' A B P = O => P' A P P' B P = D_1 D_2 = O, quad D_1 = "diag"(lambda_1, dots, lambda_p), quad D_2 = "diag"(nu_1, dots, nu_p), quad (3.4.5) $)
+  #ceq($ A B &= O \
+    &=> P' A B P \
+    &= O \
+    &=> P' A P P' B P \
+    &= D_1 D_2 \
+    &= O, quad D_1 \
+    &= "diag"(lambda_1, dots, lambda_p), quad D_2 \
+    &= "diag"(nu_1, dots, nu_p), quad (3.4.5) $)
   其中 $lambda_j$ 是 $A$ 的特征值，$nu_j$ 是 $B$ 的特征值。令 $Y = P' X$，则
   #ceq($ u_1 = lambda_1 y_1^2 + dots.c + lambda_p y_p^2, quad (3.4.6); quad u_2 = nu_1 y_1^2 + dots.c + nu_p y_p^2, quad (3.4.7) $)
   $y_j$ 实且独立分布。$D_1 D_2 = O$ 意味着凡 $lambda_j != 0$ 时相应 $nu_j = 0$，反之亦然；即凡 $y_j$ 出现在 (3.4.6) 中就在 (3.4.7) 中不出现，反之亦然。独立的 $y_j$ 在 (3.4.6) 与 (3.4.7) 中被分开，故 $u_1$ 与 $u_2$ 独立分布。必要性部分（由独立性推出 $A B = O$）需更多矩阵运算，不能简单逆推；注意统计文献中有若干不正确或不完整的证明，中心情形的正确证明见 Mathai 与 Provost (1992)。
@@ -226,7 +252,11 @@ $p$ 元实 Gaussian 密度指数中出现的二次型 $y = (X - mu)' Sigma^(-1)(
 
 #sol[
   注意 $Sigma = Sigma^*$ 为 Hermitian。顺序主子式 $det((3)) = 3 > 0$，$det(mat(3, -(1+i); -(1-i), 3)) = 9 - 2 = 7 > 0$，$det(Sigma) = 13 > 0$，故 $Sigma$ 为 Hermitian 正定。当 $tilde(mu) = O$ 时验证 $A Sigma A = A$：令 $A = J J'$，$J' = [1, 1, 1]$，$J' J = 3$，$J' Sigma = 1/3 J'$？按原书结果可得 $A Sigma A = A$，由定理 3.4a.2，$tilde(u) ~ tilde(chi)_1^2$，即参数 $(alpha = 1, beta = 1)$ 的实 gamma。也可独立验证：令 $tilde(u)_1 = tilde(x)_1 + tilde(x)_2 + tilde(x)_3 = A_1 tilde(X)$，$A_1 = (1, 1, 1)'$，则 $tilde(u)_1^* tilde(u)_1 = tilde(X)^* A_1 A_1 tilde(X) = tilde(X)^* A tilde(X)$。当 $tilde(mu) = O$ 时 $EE[tilde(u)_1] = 0$，
-  #ceq($ "Var"(tilde(u)_1) = "Var"(tilde(x)_1) + "Var"(tilde(x)_2) + "Var"(tilde(x)_3) + ["Cov"(tilde(x)_1, tilde(x)_2) + "Cov"(tilde(x)_2, tilde(x)_1)] + ["Cov"(tilde(x)_1, tilde(x)_3) + "Cov"(tilde(x)_3, tilde(x)_1)] + ["Cov"(tilde(x)_2, tilde(x)_3) + "Cov"(tilde(x)_3, tilde(x)_2)] = 1/3 {3 + 3 + 3 + [-(1+i) - (1-i)] + [-(1-i) - (1+i)] + [-(1+i) - (1-i)]} = 1/3 [9 - 6] = 1. $)
+  #ceq($ "Var"(tilde(u)_1) &= "Var"(tilde(x)_1) + "Var"(tilde(x)_2) + "Var"(tilde(x)_3) + ["Cov"(tilde(x)_1, tilde(x)_2) + "Cov"(tilde(x)_2, tilde(x)_1)] \
+    &quad + ["Cov"(tilde(x)_1, tilde(x)_3) + "Cov"(tilde(x)_3, tilde(x)_1)] + ["Cov"(tilde(x)_2, tilde(x)_3) + "Cov"(tilde(x)_3, tilde(x)_2)] \
+    &= 1/3 {3 + 3 + 3 + [-(1+i) - (1-i)] + [-(1-i) - (1+i)] + [-(1+i) - (1-i)]} \
+    &= 1/3 [9 - 6] \
+    &= 1. $)
   故 $tilde(u)_1$ 为复域标准正态，$tilde(u)_1^* tilde(u)_1 ~ tilde(chi)_1^2$。当 $tilde(mu) = (2+i, -i, 2i)'$ 时，该卡方非中心，非中心参数 $lambda = tilde(mu)^* Sigma^(-1) tilde(mu)$。计算 $Sigma^(-1) = 1/(|Sigma|) ["Cof"(Sigma)]'$ 得
   #ceq($ Sigma^(-1) = 1/13 mat(7, 3+i, 3-i; 3-i, 7, 3+i; 3+i, 3-i, 7), quad lambda = 1/13 [2-i, i, -2i] mat(7, 3+i, 3-i; 3-i, 7, 3+i; 3+i, 3-i, 7) mat(2+i; -i; 2i) = 2052/13 approx 157.85. $)
   计算完毕。

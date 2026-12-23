@@ -73,7 +73,9 @@
 若所选 ADRC 实现不允许修改状态反馈控制律怎么办？如 4.2 节所见，控制器增益 $bold(k)^T$ 可能有些难以触及，深埋在传递函数系数中。
 
 幸运的是，比较图 6.3 与图 3.5，可以导出一个模块化方案。若从图 6.3 控制器的参考信号输入中提取增益向量 $1/k_1 dot mat(k_1, dots, k_N, 1)$，便得到该增益向量与图 3.5 未修改 ADRC 结构的串联——后者当然也可用传递函数实现。就控制律（6.2）而言，这意味着
-#eqc($ u(t) = 1/b_0 dot mat(k_1, dots, k_N, 1) dot (bold(r)(t) - hat(bold(x))(t)) = 1/b_0 dot (mat(k_1, dots, k_N, 1) dot bold(r)(t) - mat(k_1, dots, k_N, 1) dot hat(bold(x))(t)) = 1/b_0 dot (k_1 dot underbrace(1/k_1 dot mat(k_1, dots, k_N, 1) dot bold(r)(t), "“标准”ADRC 的输入") - mat(k_1, dots, k_N, 1) dot hat(bold(x))(t)). $)
+#eqc($ u(t) &= 1/b_0 dot mat(k_1, dots, k_N, 1) dot (bold(r)(t) - hat(bold(x))(t)) \
+  &= 1/b_0 dot (mat(k_1, dots, k_N, 1) dot bold(r)(t) - mat(k_1, dots, k_N, 1) dot hat(bold(x))(t)) \
+  &= 1/b_0 dot (k_1 dot underbrace(1/k_1 dot mat(k_1, dots, k_N, 1) dot bold(r)(t), "“标准”ADRC 的输入") - mat(k_1, dots, k_N, 1) dot hat(bold(x))(t)). $)
 因此，若可获得由 $r(t)$ 及其前 N 阶导数组成的参考向量（6.1），就可在 $bold(r)(t)$ 与任何“标准”ADRC 实现（第 3 章引入）的参考输入之间插入增益向量 $1/k_1 dot mat(k_1, dots, k_N, 1)$，以改善跟踪性能。图 6.5 展示图 6.3 的控制回路，现用未修改 ADRC 的传递函数表示与所述增益向量模块实现。
 
 #fig("6.5", [带“标准”ADRC（本书所理解）的控制回路，此处采用 4.2.2 节的传递函数实现，并在参考信号输入端增加增益向量模块 $1/k_1 dot mat(k_1, dots, k_N, 1)$，以便在参考向量 $bold(r)(t)$ 含参考导数时改善跟踪性能], fig-6-5())

@@ -345,9 +345,9 @@ NG 玻色子的定义性质是它与对称性及其自发破缺的关系。在�
 
 重新定义的意义在于，多体系统的谱由 $H_mu$ 而非 $H$ 的本征态组成。我将保留记号 $E_n(bold(p))$ 表示本征态 $|n, bold(p) chevron.r$ 中 $H_mu$ 的本征值（激发能量）。遵循与 6.2.1 节相同步骤便得到（6.11）的类似式：
 
-#eqn("6.33")[$ chevron.l 0|_mu [Q_(+ Omega)(t), J_-^0(0)] |0 chevron.r_mu = e^(i mu q t) chevron.l 0|_mu [Q_(+ Omega)^mu(t), J_-^0(0)] |0 chevron.r_mu \
-  quad = e^(i mu q t) sum_n integral d^d p (exp[-i E_n(bold(p)) t] delta_Omega^d(bold(p)) |chevron.l 0|_mu J_+^0(0)|n, bold(p) chevron.r|^2 \
-  quad - exp[+i E_n(bold(p)) t] delta_Omega^d(-bold(p)) |chevron.l 0|_mu J_-^0(0)|n, bold(p) chevron.r|^2) . $]
+#eqn("6.33")[$ & chevron.l 0|_mu [Q_(+ Omega)(t), J_-^0(0)] |0 chevron.r_mu = e^(i mu q t) chevron.l 0|_mu [Q_(+ Omega)^mu(t), J_-^0(0)] |0 chevron.r_mu \
+  & = e^(i mu q t) sum_n integral d^d p (exp[-i E_n(bold(p)) t] (delta^d(bold(p)))/Omega |chevron.l 0|_mu J_+^0(0)|n, bold(p) chevron.r|^2 \
+  & quad - exp[+i E_n(bold(p)) t] (delta^d(-bold(p)))/Omega |chevron.l 0|_mu J_-^0(0)|n, bold(p) chevron.r|^2) . $]
 
 在 $mu$ 与 $q$ 为正时，$Q_(+ Omega)^mu(t)$ 的对易子 VEV 在 $Omega -> infinity$ 极限下与时间无关的假定保证对任何本征态 $|n, bold(p) chevron.r$，$lim_(bold(p) -> 0) chevron.l 0|_mu J_-^0(0)|n, bold(p) chevron.r = 0$。另一方面，假定初始 VEV 非零保证存在态使得 $chevron.l 0|_mu J_+^0(0)|n, bold(p) chevron.r != 0$，并且
 

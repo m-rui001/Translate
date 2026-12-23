@@ -93,7 +93,7 @@ show outline.entry.where(level: 1): it => {
         #set par(justify: true, first-line-indent: 0em, leading: 0.55em)
         #context {
           let n = _fig-counter.get().first()
-          [#text(weight: "bold")[图 #n]#if caption != none [：#caption] else [：原书插图。]]
+          [#text(weight: "bold")[图 #n]#if caption != none [：#caption] else [：原书示意图。]]
         }
       ]
     ],
@@ -138,15 +138,8 @@ show outline.entry.where(level: 1): it => {
   #body
 ]
 
-// 待补小注
-#let utodo(body) = block(
-  width: 100%,
-  above: 0.55em,
-  below: 0.55em,
-)[
-  #set par(first-line-indent: 0em, justify: false, leading: 0.5em)
-  #text(size: 8.8pt, fill: rgb("#777777"))[【待补】#body]
-]
+// 原书作者待补小注（已从正文移除，仅保留调用兼容）
+#let utodo(body) = none
 
 // 公式：不编号
 #let ueq(body) = block(

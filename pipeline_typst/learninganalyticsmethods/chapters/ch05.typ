@@ -261,7 +261,7 @@ Shapiro-Wilk 检验检验数据样本来自正态分布这一原假设 \[21\]。
 
 #codeimg("code/ch05_46.png")
 
-#fig("1", [相关矩阵图（颜色越深表示相关越强）], image("../figures/ch05_p1.png", width: 76%))
+#fig("1", [相关矩阵图（颜色越深表示相关越强）], fitimg("figures/ch05_p1.png", width: 76%))
 
 图中显示了相关的强度，颜色越深表示相关越强。可视化将在第 6 章 \[4\] 中更详细地介绍。
 
@@ -295,13 +295,13 @@ Shapiro-Wilk 检验检验数据样本来自正态分布这一原假设 \[21\]。
 
 #codeimg("code/ch05_51.png")
 
-#fig("2", [正态 Q-Q 图], image("../figures/ch05_p2.png", width: 68%))
+#fig("2", [正态 Q-Q 图], fitimg("figures/ch05_p2.png", width: 68%))
 
 对于我们模型，绝大多数残差都很好地落在直线上。除 q-q 图之外，我们还可以借助 performance \[25\] 软件包获得更多模型诊断。该软件包提供广泛的工具来评估模型对数据的拟合程度。通用函数 `check_model()` 使用若干指标提供模型拟合的可视化概览。
 
 #codeimg("code/ch05_52.png")
 
-#fig("3", [`check_model()` 输出的模型诊断图组], image("../figures/ch05_p3.png", width: 82%))
+#fig("3", [`check_model()` 输出的模型诊断图组], fitimg("figures/ch05_p3.png", width: 82%))
 
 该函数执行与线性回归模型假定相关的各种检验。例如，右下面板包含我们此前用 `qqnorm()` 和 `qqline()` 函数构造的同一 q-q 图。关于其余检验的更多信息，读者可参阅 performance 软件包的文档。
 

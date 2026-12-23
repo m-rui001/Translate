@@ -7,6 +7,7 @@
 #import "figures.typ": *
 #import "cover_b2.typ": b2cover-page
 
+#show: book
 #b2cover-page()
 
 // ---------- 前置部分（罗马页码） ----------

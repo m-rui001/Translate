@@ -15,6 +15,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.8em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"))
+  show heading: set block(sticky: true)
   show link: set text(fill: c-accent)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.68em, justify: true)
   show footnote.entry: set text(size: 8.5pt)

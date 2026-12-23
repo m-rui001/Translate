@@ -44,23 +44,23 @@
 
 == 习题
 
-B.1（让分母消失）证明：当 $""|x| <<""$1 时，1+1$""_x ≈$1$-x$。
+B.1 （让分母消失）证明：当 $|x| << 1$ 时，$1 \/ (1 + x) ≈ 1 - x$。
 
-B.2 证明：当 $""|x| <<""$1 时，(1 +$x""^k ≈$1 +$k x$。
+B.2 证明：当 $|x| << 1$ 时，$(1 + x)^k ≈ 1 + k x$。
 
-B.3（贷款还款，改编自 Milanfar 1996）考虑在 $n$ 时间内偿还金额为 $a$ 的贷款
+B.3 （贷款还款，改编自 Milanfar 1996）考虑在 $n$ 个周期内偿还金额为 $a$ 的贷款，每个周期的利率为 $r$。
 
-#deq(none)[$"periods","with" "the" ∩"est" "rate" "per" "time" "period" "being" r. \ 1. "Show" "that" "the" "exact" "payment" "per" "time" "period" i s p =a frac(r(1+r)^n, (1+""_("show")r)^n-1) . \ 2. "Using" a "first" "order" "Taylor" ≈"imation" "around" r= 0,"that" p ≈ frac(a, n) + frac(a(n+1)r, 2 n) . \ 3. "Show" "that" "for" r "small" "and" n "large",p ≈ frac(a, n) + frac(a r, 2) .$]
+1. 证明每个周期的精确还款额为
 
-B.4（在最优点附近一切都像二次函数）假设 $f$ 有一个局部极小值或
+#deq(none)[$p = a frac(r (1 + r)^n, (1 + r)^n - 1).$]
 
-#deq(none)[$"maximum" a t x. "Find" "the" 2^(n d)"order" "Taylor" "expansion" "around" x.("You" "may" "assume" "the" \ 0 0 \ "curvature" a t x 0 i s "non"-"zero".)"Where" i s "the" "extremum" o f "the" ≈"imation"?$]
+2. 利用在 $r = 0$ 附近的一阶泰勒近似，证明 $p ≈ a/n + a(n + 1) r \/ (2 n)$。
 
-B.5（牛顿法）假设 $f$ 在 $x 0,""$ 处有局部极小值或极大值，但我们
+3. 证明当 $r$ 较小、$n$ 较大时，$p ≈ a/n + a r \/ 2$。
 
-#deq(none)[$"Taylor"-"expand" f t o "second" "order" "around" "another" "point" x,"which" i s "not" x 0 "but" i s "close" t o \ i t. "Find" "the" "extremum" o f "the" ≈"imation". "Can" "you" "say" "when" "this" "will" b e "closer" t o x 0 \ "than" "the" "initial" "expansion" "point" x "was"?$]
+B.4 （在最优点附近一切都像二次函数）假设 $f$ 在 $x_0$ 处有一个局部极小值或极大值。求在 $x_0$ 附近的二阶泰勒展开。（可以假设 $x_0$ 处的曲率非零。）该近似的极值点在哪里？
 
-#margin-note[（待办: Replace witha copyrightfreepicture,or get permission）]
+B.5 （牛顿法）假设 $f$ 在 $x_0$ 处有局部极小值或极大值，但我们在另一个点 $x$ 附近展开，$x$ 不是 $x_0$，但离它很近。把 $f$ 在 $x$ 附近展开到二阶，求该近似的极值点。你能判断它在什么条件下会比初始展开点 $x$ 更接近 $x_0$ 吗？
 
 #fig("B.1", [对几乎所有统计理论问题都适用的忠告。], image("figures/fig_B_1.png", width: 86%))
 

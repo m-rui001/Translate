@@ -15,7 +15,7 @@
 #fig([图 32-1], [用基于所提方法构建的 OBB BVH 渲染的 Breakfast Room。OBB 是比 AABB 更好的选择：前者能更紧致地包围物体（右下），并降低 BVH 遍历成本。], image("../figures/ch32_fig01.png", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 32-1　Listing 32-1. 求交数据返回结构：由 t 参数化的交点、法线 n、面 f 与纹理坐标 uv；sNone 表示未命中。]
+清单 32-1　求交数据返回结构：由 t 参数化的交点、法线 n、面 f 与纹理坐标 uv；sNone 表示未命中。]
 ```
 face f, and texture coordinates uv; sNone denotes a miss.
   struct SurfaceHit
@@ -37,7 +37,7 @@ face f, and texture coordinates uv; sNone denotes a miss.
 #heading(level: 2)[32.3　射线\/AABB 求交]
 32.3　光线\/AABB 求交
 
-#fig([图 32-2], [坐标系间的光线变换（蓝色与紫色箭头）。模型空间光线由 OBB 逆矩阵 M⁻¹\_OBB 映射到 AABB 空间，实际求交测试在那里进行。], image("../figures/ch32_fig02.png", width: 11.98cm))
+#fig([图 32-2], [坐标系间的光线变换（蓝色与紫色箭头）。模型空间光线由 OBB 逆矩阵 $M_("OBB")^(-1)$ 映射到 AABB 空间，实际求交测试在那里进行。], image("../figures/ch32_fig02.png", width: 11.98cm))
 每三个平面共享 Pmin 或 Pmax，法线沿 ±X、±Y、±Z 轴，因此式 32.1 的点积只作用于法线的非零坐标轴。例如对 n = +X：(Pmin – O) · \[1,0,0\] \/ (d · \[1,0,0\]) = (Pmin.x – O.x) \/ d.x。　(32.2)　于是六个平面的交可向量化为 tmin = (Pmin – O)\/d，tmax = (Pmax – O)\/d。　(32.3)　SIMD 硬件适合加速用于光线\/AABB 求交的平板算法 \[1, 9\]。给定 tmin 与 tmax，相对每对平行平面的 t 被排序为两组：一组 sc 含离光线更近的平面，另一组 sf 含更远的平面，最后检查 sc 与 sf 是否重叠。当最近与最远 t 集合不重叠（即 t0 \< t1）时有交点。算法概括为：sc = min(tmin, tmax)，sf = max(tmin, tmax)，　(32.4)　t0 = max(max(sc.x, sc.y), sc.z)，t1 = min(min(sf.x, sf.y), sf.z)，
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
@@ -61,7 +61,7 @@ face f, and texture coordinates uv; sNone denotes a miss.
 
        // Face ID
        int f = int(dot(abs(n),vec3(1,2,4)));
-          f ^= int(any(greaterThan(n,vec3(0))));
+          $f ^= "int"("any"("greaterThan"(n,"vec3"(0))));$
 
        // Texture coordinates
        vec3 uv3 = ro+t0*rd;
@@ -76,14 +76,14 @@ face f, and texture coordinates uv; sNone denotes a miss.
 #heading(level: 2)[32.4　射线\/OBB 求交]
 32.4　光线\/OBB 求交
 
-用 M⁻¹\_OBB 把射线变换到 AABB 空间;把标准 AABB 空间定义为单位立方体……
+用 $M_("OBB")^(-1)$ 把射线变换到 AABB 空间；把标准 AABB 空间定义为单位立方体……
 
 #align(center, image("../figures/ch32_eq03.png", width: 9.19cm))
-P′\_i = R^T(Pi – P)，V′min = min(P′)，V′max = max(P′)，V′center = (V′min + V′max) × 0.5，S = scale(V′max – V′min)，T = P + R V′center，M\_OBB = T R S。　(32.6)　该方法按特征向量基旋转顶点，再在该参考系中计算顶点 AABB。可确信由此得到紧致贴合的 OBB，但未必是最小盒配置 \[2\]。作为统计方法，PCA 依赖几何体的空间模式确定 OBB 轴：特征向量基跟随顶点密度。若网格中有相当比例顶点近似对齐，创建 OBB 时旋转部分会以该对角线为基，可通过忽略凸包外顶点来缓解。矩阵 M\_OBB 编码单位 AABB 到网格局部 OBB 的变换，故 M⁻¹\_OBB 把模型空间光线变换到单位 AABB 空间（图 32-2）。该矩阵还可编码进一步变换：给定模型实例矩阵 M\_inst，可用 M\_AABB = M⁻¹\_OBB M⁻¹\_inst 把世界空间光线变换到单位 AABB 空间：O′′ = M\_AABB O，d′′ = M\_AABB d。　(32.7)　最后把新光线 P′′(t) = O′′ + t d′′ 代入光线\/AABB 算法：#h(0pt, weak: true);intersectRayAABB#h(0pt, weak: true);(O′′, d′′, \[–0.5, –0.5, –0.5\], \[0.5, 0.5, 0.5\])。　(32.8)
+该方法按特征向量基旋转顶点，再在该参考系中计算顶点 AABB。可确信由此得到紧致贴合的 OBB，但未必是最小盒配置 \[2\]。作为统计方法，PCA 依赖几何体的空间模式确定 OBB 轴：特征向量基跟随顶点密度。若网格中有相当比例顶点近似对齐，创建 OBB 时旋转部分会以该对角线为基，可通过忽略凸包外顶点来缓解。矩阵 $M_("OBB")$ 编码单位 AABB 到网格局部 OBB 的变换，故 $M_("OBB")^(-1)$ 把模型空间光线变换到单位 AABB 空间（图 32-2）。该矩阵还可编码进一步变换：给定模型实例矩阵 $M_("inst")$，可用 $M_("AABB") = M_("OBB")^(-1) M_("inst")^(-1)$ 把世界空间光线变换到单位 AABB 空间：$O ′′ = M_("AABB") O$，$d ′′ = M_("AABB") d$。　(32.7)　最后把新光线 P′′(t) = O′′ + t d′′ 代入光线\/AABB 算法：intersectRayAABB(O′′, d′′, \[–0.5, –0.5, –0.5\], \[0.5, 0.5, 0.5\])。　(32.8)
 
 网格中近似对齐顶点的部分,创建 OBB 时旋转部分……
 
-所得 t 在世界空间有效，但法线可能需用 (M⁻¹\_AABB)^T 变换到世界空间。
+所得 t 在世界空间有效，但法线可能需用 $(M ⁻¹_("AABB"))^T$ 变换到世界空间。
 
 #heading(level: 2)[32.5　计算附加求交数据]
 32.5　计算额外求交数据
@@ -111,7 +111,7 @@ P′\_i = R^T(Pi – P)，V′min = min(P′)，V′max = max(P′)，V′center
      return s;
   }
 ```
-需用法线矩阵 N=(M′⁻¹\_OBB)^T 变换到模型空间……
+需用法线矩阵 $N=(M ′⁻¹_("OBB"))^T$ 变换到模型空间……
 
 #heading(level: 2)[32.6　结论]
 我们提出一种基于光线变换的便捷光线\/OBB 求交方法。它构建在光线追踪硬件已有的光线\/AABB 算法上，只增加两次矩阵\/向量乘法成本，很适合基于实例的交互式图形管线：鲁棒快速，并有进一步优化 BVH 的潜力（图 32-3）。Wald 等人 \[8\] 用非常类似的方法给出了 GPU 加速 OBB 遍历的创造性实现。然而……

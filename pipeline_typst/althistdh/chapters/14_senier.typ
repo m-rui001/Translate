@@ -1,6 +1,6 @@
 #import "../template.typ": *
 
-#ch([第 14 章　面向原住民未来的原住民主义互联网：超越学院与“保存”的数字人文])
+#ch([第 14 章　面向原住民未来的原住民主义互联网：超越学院与#box[“保存”的数字人文]])
 
 #origtitle([An Indigenist Internet for Indigenous Futures: DH Beyond the Academy and “Preservation”])
 

@@ -23,7 +23,7 @@
   // 陶瓷（高强、低延性，左上蓝色竖带）
   set-style(stroke: (paint: rgb("#6f86c9"), thickness: 4pt))
   line((0.62, 3.4), (0.62, 4.95))
-  content((1.21, 4.78), text(size: 8pt, {[高强度陶瓷]}))
+  content((0.82, 4.78), anchor: "west", text(size: 8pt, {[高强度陶瓷]}))
   // 各材料类别标注
   set-style(fill: ink)
   content((1.05, 3.55), anchor: "west", text(size: 8pt, {[马氏体钢]}))

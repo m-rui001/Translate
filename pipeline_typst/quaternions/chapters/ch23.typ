@@ -32,7 +32,7 @@ $ "discrd"(O) = D M $
 *23.1.3.（艾希勒序）* 更一般地，在满足 $gcd(D,M) = 1$（即避开 $B$ 中分歧的素数）的条件下，我们可以考虑“模 $M$ 上三角”的序。序
 $ mat(ZZ_p, ZZ_p; p^e ZZ_p, ZZ_p) subset.eq M_2(ZZ_p) $
 称为 $M_2(Q_p)$ 中层为 $p^e$ 的标准艾希勒序。若一个 $ZZ_p$-序 $O_p subset.eq M_2(Q_p)$ 同构于标准艾希勒序，则称 $O_p$ 是艾希勒序。层为 $p^e$ 的艾希勒序所对应的三元二次型为
-$ x y - p^e z^2 $。
+$ x y - p^e z^2 。$
 
 总体而言，如果 $O subset B$ 满足
 $ "discrd"(O) = N = D M $
@@ -67,19 +67,19 @@ $ N_(GL_2(Q_p))(O_p) / Q_p^times O_p^times tilde.eq ZZ / 2ZZ $
 (iii) 对所有 $p subset.eq R$，$O_p$ 是极大的 $R_p$-序。
 
 我们回忆（定理 15.5.5），整体环 $R$ 上的序是极大的，当且仅当
-$ "discrd"(O) = "disc"_R(B) $。
+$ "discrd"(O) = "disc"_R(B) 。$
 局部极大的 $R$-序具有如下良好的局部描述。
 
 *23.2.3.* 假设 $R$ 是局部的，并且 $B tilde.eq M_2(F)$ 是分裂的。那么根据推论 10.5.5，$M_2(F)$ 中的每个极大 $R$-序都通过 $GL_2(R)$ 中的元素与 $M_2(R)$ 共轭，即
-$ O tilde.eq M_2(R) $。
+$ O tilde.eq M_2(R) 。$
 我们有
-$ "discrd"(O) = R $。
+$ "discrd"(O) = R 。$
 $O$ 的所有双边理想都是
 $ "rad"(O) = p O $
 的幂，并且
-$ O / "rad"(O) tilde.eq M_2(k) $。
+$ O / "rad"(O) tilde.eq M_2(k) 。$
 由例 22.3.12 和分类定理（主定理 22.1.1），相应的三元二次型类似于
-$ Q(x,y,z) = x y - z^2 $。
+$ Q(x,y,z) = x y - z^2 。$
 最后，
 #eqn("23.2.4")[$N_(B^times)(O) = N_(GL_2(F))(M_2(R)) = F^times O^times$]。
 
@@ -91,7 +91,7 @@ $ O subset B $
 进一步假设剩余域 $k$ 是有限的（等价地，$F$ 是局部域）。于是定理 13.3.11 适用，并且有
 $ O tilde.eq S oplus S j subset.eq mat(K, pi; ; ) $ 
 其中 $K supset.eq F$ 是 $F$ 的唯一二次非分歧扩张，$S$ 是其赋值环。我们在 15.2.12 中计算过
-$ "discrd"(O) = p $。
+$ "discrd"(O) = p 。$
 $O$ 的所有双边理想都是唯一极大理想
 $ "rad"(O) = P = O j O $
 的幂，并且
@@ -99,16 +99,16 @@ $ e l l := O / "rad"(O) $
 是 $k$ 的一个二次域扩张。根据习题 13.7，有
 $ P = [O,O] $
 等于换位子。我们还有
-$ P = "diff" O $；这可以直接计算得到，也可以由条件
+$ P = "diff" O ；$这可以直接计算得到，也可以由条件
 $ "nrd"("diff" O) = "discrd" O = p $
 推出。
 
 写 $S = R[i]$，其中
-$ i^2 = u i - b $，
+$ i^2 = u i - b ，$
 且 $u,b in R$。于是 $1,i,j,k$（其中 $k = -i j$）是 $O$ 的一个 $R$-基。我们有
-$ k^2 = i(j i)j = i(i j)j = "nrd"(i) pi $，
+$ k^2 = i(j i)j = i(i j)j = "nrd"(i) pi ，$
 因此 $"trd"(k) = 0$，且
-$ overline(k) = -k = i j $。
+$ overline(k) = -k = i j 。$
 这给出乘法表
 
 #eqn("23.2.6")[$i^2 = u i - b quad j k = - pi i$]$ j^2 = pi quad k i = b j $

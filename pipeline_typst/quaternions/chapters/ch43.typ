@@ -328,9 +328,9 @@ $ Pi=(lambda_(i j))_(i,j) in Mat_(g times 2g)(C) $
 称为格 $Lambda$ 的大周期矩阵（相对于基 ${lambda_j}_j$）。
 
 $C^g$ 的基变换对应于在 $Pi$ 左侧乘以 $GL_g(C)$ 中的一个元素，并诱导复环面之间的一个同构。写成
-$ Pi=(P_1 quad P_2) $，
+$ Pi=(P_1 quad P_2) ，$
 其中 $P_1,P_2 in GL_g(C)$，我们有
-$ P_2^(-1) Pi=(Omega quad 1) $，
+$ P_2^(-1) Pi=(Omega quad 1) ，$
 以及
 $ Omega=P_2^(-1)P_1 in GL_g(C)$。因此，每个复环面都同构于形如
 $ C^g/(Omega Z^g+Z^g) $
@@ -366,7 +366,7 @@ $ * = t $
 *例 43.4.7.* 令 $f(x) in C[x]$ 是一个次数为 $2g+1$ 或 $2g+2$ 的无平方因子多项式，其中 $g ge 1$。方程
 $ y^2=f(x) $
 定义了一个代数曲线，其射影闭包 $X$ 是 $C$ 上的非奇异曲线。$X$ 上全纯微分 $1$-形式的一组基为
-$ omega_i=x^(i-1)d x/y $，
+$ omega_i=x^(i-1)d x/y ，$
 其中 $i=1,...,g$。
 
 点集 $X(C)$ 自然地具有亏格 $g ge 1$ 的紧致（连通）黎曼曲面结构。令
@@ -379,13 +379,13 @@ $alpha_1,beta_1,...,alpha_g,beta_g$
 $ Omega^1 times H_1(X,Z) to C $
 $ (omega,upsilon) mapsto integral_(upsilon) omega $
 是非退化的，从而给出一个映射
-$ H_1(X,Z) to Hom_C(Omega^1,C) $。
+$ H_1(X,Z) to Hom_C(Omega^1,C) 。$
 令
-$ Lambda={ (integral_(upsilon) omega_i)_(i=1,...,g)^t : upsilon in H_1(X,Z) } subset.eq C^g $。
+$ Lambda={ (integral_(upsilon) omega_i)_(i=1,...,g)^t : upsilon in H_1(X,Z) } subset.eq C^g 。$
 当 $upsilon=alpha_i,beta_i$（$i=1,...,g$）时的积分给出了 $Lambda$ 的一组 $Z$-基。令
 $ J a c X:=Hom_C(Omega^1,C)/H_1(X,Z) simeq C^g/Lambda $
 为 $X$ 的雅可比簇。于是 $J a c X$ 是维数为 $g$ 的复环面。它的大周期矩阵为
-$ Pi=(P_1 quad P_2) $，
+$ Pi=(P_1 quad P_2) ，$
 其中
 $ P_1=(integral_(alpha_i) omega_j)_(i,j), quad
 P_2=(integral_(beta_i) omega_j)_(i,j) $。
@@ -445,11 +445,11 @@ $ E'(phi(x), phi(y)) = E(x,y) $
 现在我们寻求黎曼形式的各种可能性。
 
 *43.4.15.* 交错矩阵存在一种标准形，类似于整数矩阵的史密斯标准形，称为弗罗贝尼乌斯标准形。设 $M$ 是秩为 $2g$ 的自由 $bb(Z)$-模，并装备了交错形式
-$ E: M times M arrow.r bb(Z) $。
+$ E: M times M arrow.r bb(Z) 。$
 则 $M$ 存在一个基，使得 $E$ 在此基下的矩阵为
 $ [E] = mat(0, D; -D, 0) $
 其中 $D = d i a g(d_1, ..., d_g)$ 是对角矩阵，对角元 $d_i in bb(Z)_(ge 0)$，且
-$ d_1 mid d_2 mid dots mid d_g $。
+$ d_1 mid d_2 mid dots mid d_g 。$
 当所有 $d_i > 0$ 时（等价地，$E$ 非退化），整数 $d_1, ..., d_g$ 由 $E$ 唯一确定，称为 $E$ 的初等因子。
 
 #defn("43.4.16")[
@@ -458,7 +458,7 @@ $ d_1 mid d_2 mid dots mid d_g $。
 
 #lem("43.4.17")[
 设 $A = V/Lambda$ 是带极化的阿贝尔簇，并设黎曼形式 $E$ 的初等因子为 $d_1, ..., d_g$。则 $V$ 存在一个基，$Lambda$ 存在一个基，使得 $Lambda$ 的大周期矩阵为 $Omega D$，其中
-$ D = d i a g(d_1, ..., d_g) $，
+$ D = d i a g(d_1, ..., d_g) ，$
 且 $Omega$ 对称并且 $I m Omega$ 正定。
 
 特别地，如果 $A$ 是主极化的，则对于小周期矩阵 $Omega$，引理 43.4.17 的结论仍然成立。
@@ -468,11 +468,11 @@ $ D = d i a g(d_1, ..., d_g) $，
 
 #ex("43.4.18")[
 设 $A_1 = V_1/Lambda_1$ 和 $A_2 = V_2/Lambda_2$ 是两个带极化的阿贝尔簇，其黎曼形式分别为 $E_1,E_2$。令
-$ A = A_1 times A_2 = V/Lambda $，
+$ A = A_1 times A_2 = V/Lambda ，$
 其中
 $ V = V_1 oplus V_2 $
 且
-$ Lambda = Lambda_1 oplus Lambda_2 subset.eq V_1 oplus V_2 = V $。
+$ Lambda = Lambda_1 oplus Lambda_2 subset.eq V_1 oplus V_2 = V 。$
 则 $A$ 可以装备乘积极化 $E = E_1 b o x t i m e s E_2$，其定义为
 $ E(x_1 + x_2, y_1 + y_2)
   = E_1(x_1,y_1) + E_2(x_2,y_2) $。
@@ -482,13 +482,13 @@ $ E(x_1 + x_2, y_1 + y_2)
 *43.4.19.* 极化可以如下用对偶性来理解。
 
 设 $A = V/Lambda$ 是一个复环面。$V$ 上的一个 $bb(C)$-反线性泛函是一个函数 $f: V arrow.r bb(C)$，满足对所有 $x,x' in V$ 有
-$ f(x + x') = f(x) + f(x') $，
+$ f(x + x') = f(x) + f(x') ，$
 并且对所有 $a in bb(C)$ 及 $x in V$ 有
-$ f(a x) = overline(a) f(x) $。
+$ f(a x) = overline(a) f(x) 。$
 令
 $ V^* = Hom_(bb(C))(V,bb(C)) $
 为 $V$ 上的 $bb(C)$-反线性泛函所成的 $bb(C)$-向量空间。于是 $V^*$ 是一个 $bb(C)$-向量空间，且
-$ dim_(bb(C)) V = dim_(bb(C)) V^* $；
+$ dim_(bb(C)) V = dim_(bb(C)) V^* ；$
 此外，$V^*$ 的底层 $bb(R)$-向量空间与 $Hom_(bb(R))(V,bb(R))$ 具有典范同构。典范的 $bb(R)$-双线性形式
 $ V^* times V arrow.r bb(R), quad (f,x) mapsto I m f(x) $
 是非退化的，因此
@@ -496,16 +496,16 @@ $ Lambda^* := \{ f in V^*: I m f(Lambda) subset.eq bb(Z) \} $
 是 $V^*$ 中的一个格，称为 $Lambda$ 的对偶格；商
 $ A^v e e := V^* slash Lambda^* $
 是一个复环面。二重反对偶性与非退化性给出典范同构
-$ (V^*)^* tilde.eq V $，
+$ (V^*)^* tilde.eq V ，$
 从而得到典范同构
-$ (A^v e e)^v e e tilde.eq A $。
+$ (A^v e e)^v e e tilde.eq A 。$
 
 现在设 $A$ 带有极化，$E$ 是 $(V,Lambda)$ 的黎曼形式，并令 $H$ 为相伴的厄米形式 (43.4.12)。于是二重对偶性在 $(V^*,Lambda^*)$ 上诱导出一个黎曼形式 $E^*$，因此 $A^v e e$ 是带极化的阿贝尔簇。我们有一个 $bb(C)$-线性映射
 #eqn("43.4.20")[$lambda: V arrow.r V^*, quad x mapsto H(x,-)$]
 并且满足 $lambda(Lambda) subset.eq Lambda^*$。由于该形式非退化，诱导的同态
 $ lambda: A arrow.r A^v e e $
 是带极化阿贝尔簇之间的一个等ogeny。等ogeny $lambda$ 的次数等于 $E$ 的初等因子的乘积
-$ d_1 cdot ... cdot d_g $，
+$ d_1 cdot ... cdot d_g ，$
 所以特别地，当 $E$ 为主黎曼形式时，$lambda$ 是主极化阿贝尔簇之间的同构。
 
 *43.4.21.* 设 $A = V/Lambda$ 是带主极化的复阿贝尔簇，黎曼形式为 $E$。设
@@ -523,27 +523,27 @@ Rosati 对合 $dagger$ 是 $End(A) tensor_(bb(Z)) bb(Q)$ 上的一个正对合�
 ]
 
 *证明.* 令
-$ B := End(A) tensor_(bb(Z)) bb(Q) $，
+$ B := End(A) tensor_(bb(Z)) bb(Q) ，$
 取 $alpha in B$ 且 $alpha ne 0$。令
-$ beta := alpha^dagger alpha $。
+$ beta := alpha^dagger alpha 。$
 由于 $beta^dagger = beta$，并且 $dagger$ 是关于正定厄米形式 $H$ 的伴随对合，所以 $beta$ 在 $V$ 上的作用可对角化，且特征值为正实数：事实上，若 $x in V$ 是特征值为 $lambda$ 的特征向量，则
-$ lambda H(x,x) = H(beta x,x) = H(alpha x, alpha x) in bb(R)_(>0) $，
+$ lambda H(x,x) = H(beta x,x) = H(alpha x, alpha x) in bb(R)_(>0) ，$
 而 $H(x,x) in bb(R)_(>0)$，故 $lambda in bb(R)_(>0)$。$beta$ 在 $End(A)$ 上通过左乘作用的特征值，就是它的特征值（带有某些重数），因此迹
 $ tr(beta) = tr(alpha^dagger alpha) $
 是这些特征值的一个非空和，因而为正。□
 
 *43.4.25.* 依照引理 43.4.17，我们定义 Siegel 上半空间
-$ H_g = \{ tau in M_g(bb(C)): tau^t = tau and I m tau "is positive definite" \} $。
+$ H_g = \{ tau in M_g(bb(C)): tau^t = tau and I m tau "is positive definite" \} 。$
 对 $tau in H_g$，令格
 $ Lambda_tau = tau bb(Z)^g oplus bb(Z)^g subset.eq bb(C)^g $
 以及带主极化的阿贝尔簇
-$ A_tau = bb(C)^g/Lambda_tau $，
+$ A_tau = bb(C)^g/Lambda_tau ，$
 其中
 $ E_tau(tau x_1 + x_2, tau y_1 + y_2)
   := x_1^t y_2 - x_2^t y_1
   = (x_1^t, x_2^t) mat(0,1;-1,0) mat(y_1;y_2) $。
 令
-$ J = mat(0,1;-1,0) $。
+$ J = mat(0,1;-1,0) 。$
 由引理 43.4.17，每个带主极化的复阿贝尔簇都以这种方式出现。
 
 两个元素 $tau,tau' in H_g$ 给出同构的阿贝尔簇，当且仅当它们来自 $Lambda$ 的一次辛基变换；这又当且仅当它们在群
@@ -552,15 +552,15 @@ $ Sp_(2g)(bb(Z))
 的作用下属于同一个轨道，其中
 $ Sp_(2g)(bb(Z)) a c t H_g $
 的作用为
-$ tau mapsto (a tau + b)(c tau + d)^(-1) $，
+$ tau mapsto (a tau + b)(c tau + d)^(-1) ，$
 其中
-$ mat(a,b;c,d) in Sp_(2g)(bb(Z)) $。
+$ mat(a,b;c,d) in Sp_(2g)(bb(Z)) 。$
 
 这些映射给出维数为 $g$ 的带主极化复阿贝尔簇的集合与商之间的一个双射：
-$ A_g(bb(C)) := Sp_(2g)(bb(Z)) backslash H_g $。
+$ A_g(bb(C)) := Sp_(2g)(bb(Z)) backslash H_g 。$
 
 根据 theta 函数理论，$A_g(bb(C))$ 是某个定义在 $bb(Q)$ 上的拟射影簇的复点集，其维数为
-$ (g^2 + g)/2 $。
+$ (g^2 + g)/2 。$
 
 = 43.5　复阿贝尔曲面
 
@@ -919,19 +919,19 @@ Deligne [Del71] 证明了函子 $F_O$ 可由一条定义在 $bb(Q)$ 上的曲线
 
 #defn("43.9.1")[设 $k in 2bb(Z)_(ge 0)$。若映射 $f: H^2 arrow.r bb(C)$ 满足对所有
 $gamma = mat(a,b;c,d) in Gamma$ 都有
-$ f(gamma z) = (c z + d)^k f(z) $，
+$ f(gamma z) = (c z + d)^k f(z) ，$
 则称 $f$ 在 $Gamma$ 下具有权 $k$ 不变性。]
 
 称 $Gamma$ 的一个权为 $k$ 的模形式，是一个全纯函数 $f: H^2 arrow.r bb(C)$，它具有权 $k$ 不变性，并且在各尖点处全纯。
 
 记 $M_k(Gamma)$ 为 $Gamma$ 的权为 $k$ 的模形式所成的 $bb(C)$-向量空间，并令
-$ M(Gamma) := sum_(k in 2bb(Z)_(ge 0)) M_k(Gamma) $；
+$ M(Gamma) := sum_(k in 2bb(Z)_(ge 0)) M_k(Gamma) ；$
 则 $M(Gamma)$ 在乘法下是一个分次 $bb(C)$-代数。
 
 我们可以如下理解 $M_k(Gamma)$ 中因子的次数。
 
 #thm("43.9.4")[$f in M_k(Gamma)$ 时，有
-$ sum_(Gamma z in Gamma backslash H^2) frac(1, \# "Stab"_Gamma(z)) "ord"_z(f) = frac(k, 4 pi) mu(X) $。]
+$ sum_(Gamma z in Gamma backslash H^2) frac(1, \# "Stab"_Gamma(z)) "ord"_z(f) = frac(k, 4 pi) mu(X) 。$]
 
 *证明.* 见 Shimura [Shi71, Proposition 2.16, Theorem 2.20]。$square$
 
@@ -960,9 +960,9 @@ cases(
 == 习题
 
 #exer("43.1")[令 $g=1$，并考虑周期矩阵 $Pi = mat(omega_1,omega_2)$，其中 $omega_1,omega_2 in bb(C)$。令
-$ E = mat(0,1;-1,0) $。
+$ E = mat(0,1;-1,0) 。$
 证明在定义 43.4.5 中，对于 $E$，条件 (i) 是自动满足的，而条件 (ii) 等价于
-$ I m(omega_2 / omega_1) > 0 $。]
+$ I m(omega_2 / omega_1) > 0 。$]
 
 #exer("43.2")[令 $Pi in Mat_(g times 2g)(bb(C))$。证明 $Pi$ 是复环面的周期矩阵，当且仅当将 $Pi$ 竖直堆叠在其复共轭矩阵 $overline(Pi)$ 之上所得的矩阵
 $ mat(Pi; overline(Pi)) $
@@ -988,7 +988,7 @@ $ E( frac(tau_1,1) i x, frac(tau_1,1) i y ) = E( frac(tau_1,1) x, frac(tau_1,1) 
 (a) 令 $H: V times V arrow.r bb(C)$ 为 $V$ 上的非退化 Hermite 型。令 $S := R e(H)$ 且 $E := I m(H)$，于是对于 $bb(R)$-双线性型 $S,E: V times V arrow.r bb(R)$，有 $H = S + i E$。证明 $S$ 是对称的（即 $S(y,x)=S(x,y)$），$E$ 是交错的（即 $E(y,x)=-E(x,y)$），并且对所有 $x,y in V$ 都有 $S(x,y)=E(i x,y)$；此外，证明 $E$（以及 $S$）是非退化的。
 
 (b) 令 $E$ 是 $V$ 作为一个 $bb(R)$-向量空间上的非退化交错型。证明存在唯一的满足 $I m(H)=E$ 的非退化 Hermite 型 $H$，当且仅当对所有 $x,y in V$ 都有
-$ E(i x,i y)=E(x,y) $。
+$ E(i x,i y)=E(x,y) 。$
 
 (c) 证明 $V$ 上的 Hermite 型是正定的，当且仅当相应的对称型 $S := R e(H)$ 是正定的。
 ]
@@ -999,10 +999,10 @@ $ E(i x,i y)=E(x,y) $。
 在下面的习题中，我们对生成函数作若干运算，以帮助理解下一道习题中模形式环的表示。
 
 (a) 证明
-$ sum_(k in 2bb(Z)_(ge 2)) floor(k/4) t^k = frac(t^4, (1-t^2)^2 (1+t^2)) $，
+$ sum_(k in 2bb(Z)_(ge 2)) floor(k/4) t^k = frac(t^4, (1-t^2)^2 (1+t^2)) ，$
 
 以及
-$ sum_(k in 2bb(Z)_(ge 2)) floor(k/3) t^k = frac(t^4+t^6, 1-t^2-t^6+t^8) $。
+$ sum_(k in 2bb(Z)_(ge 2)) floor(k/3) t^k = frac(t^4+t^6, 1-t^2-t^6+t^8) 。$
 
 ［提示：按向下取整所得的同余类拆分求和，然后使用几何级数。］
 
@@ -1020,7 +1020,7 @@ frac(1 + g t^2 + a_4 t^4 + a_6 t^6 + a_4 t^8 + g t^10 + t^12, (1-t^4)(1-t^6)) $�
 其中
 $ a_4 = 3g + m_2 + m_3 - 4 $
 且
-$ a_6 = 4g + m_2 + 2m_3 - 6 $。
+$ a_6 = 4g + m_2 + 2m_3 - 6 。$
 ]
 
 #exer("43.9")[
@@ -1029,19 +1029,19 @@ $ a_6 = 4g + m_2 + 2m_3 - 6 $。
 (a) 证明函数 $f_4,f_6$ 在代数上独立。［提示：将问题化为关系是带权齐次的情形，然后代入 $z_2$，证明该关系化为一个次数更小的关系。］
 
 (b) 证明 $f_4,g_6,h_12$ 之间的任意关系都是 $r$ 的倍数。［提示：不失一般性，可设 $r$ 具有形式
-$ h_12^2 in bb(C)[f_4,g_6]_(24) $。
+$ h_12^2 in bb(C)[f_4,g_6]_(24) 。$
 因此，另一个关系将 $h_12$ 表示为 $f_4,g_6$ 的有理函数。利用 (a) 和唯一分解性证明这个所谓的关系实际上是多项式关系，并从
 $ f_4^3,g_6^2,h_12 $
 的线性无关性得到矛盾。］
 
 (c) 证明由 $f_4,g_6,h_12$ 生成的 $M(Gamma_1)$ 的子环同构于
-$ M' = bb(C)[f_4,g_6,h_12] / chevron.l r(f_4,g_6,h_12) chevron.r $。
+$ M' = bb(C)[f_4,g_6,h_12] / chevron.l r(f_4,g_6,h_12) chevron.r 。$
 
 (d) 证明
 $ sum_(k in 2bb(Z)_(ge 0)) (dim_(bb(C)) M_k(Gamma_1)) t^k =
 frac(1+t^12, (1-t^4)(1-t^6)) $
 并且对所有 $k$ 都有
-$ dim_(bb(C)) M_k = dim_(bb(C)) M'_k $。
+$ dim_(bb(C)) M_k = dim_(bb(C)) M'_k 。$
 ［提示：使用习题 43.8。］
 ]
 

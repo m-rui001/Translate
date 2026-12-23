@@ -472,7 +472,7 @@ Queue 存储来自工作者的 $s_i$。在两次广播之间，服务器按先�
   ```text
   // 共享内存代码
   // 初始化 x=0, y=-b
-  // Pr_i = prox_{alpha*g_i}, G_f = f 的梯度
+  // Pr_i = Prox(alpha*g_i), G_f = f 的梯度
   WHILE (未收敛) {
     // i = 主体编号
     读取 y
@@ -510,7 +510,7 @@ $m$ 个主体运行：
   ```text
   // 工作者代码
   // 初始化 x(1)=...=x(m)=0
-  // Pr_i = Prox_{alpha*g_i}, G_f = f 的梯度
+  // Pr_i = Prox(alpha*g_i), G_f = f 的梯度
   WHILE (未收敛) {
     // i = 主体编号
     y << 从服务器收到的最新值
@@ -568,7 +568,7 @@ $ argmin_(x_1, dots, x_m, y in RR^n) 1/m sum_(i=1)^m f_i (x_i) + g(y) quad "s.t.
     WHILE (在下一次广播计划之前)
       s = Queue.pop()（若为空则等待直到非空）
       u_sum = u_sum + s
-    y = Prox_{rho*g}(u_sum/m)
+    y = Prox(rho*g)(u_sum/m)
     广播 (y)
   }
   ```
@@ -584,7 +584,7 @@ $m$ 个主体运行：
   WHILE (未收敛) {
     // i = 主体编号
     y << 从服务器收到的最新值
-    x_i = Prox_{rho*f_i}(2*y - u_i)
+    x_i = Prox(rho*f_i)(2*y - u_i)
     2*eta*(x_i - y) >> 服务器的 Queue
     u_i = u_i + 2*eta*(x_i - y)
   }

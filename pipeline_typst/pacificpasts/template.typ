@@ -170,6 +170,13 @@
 ]
 
 // ---------------- 图片 / 图注 ----------------
+#let fitimg(src, width: 88%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 #let figimg(num, cap, img, source: none, width: 88%, height: none, above: 0.8em, below: 0.85em) = block(
   width: 100%, breakable: false, above: above, below: below,
 )[
@@ -179,7 +186,7 @@
         if height != none {
           image(img, width: 100%, height: height, fit: "contain")
         } else {
-          image(img, width: 100%)
+          fitimg(img, width: 100%)
         }
       }))
     ],

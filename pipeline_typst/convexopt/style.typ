@@ -144,7 +144,7 @@
   inset: 9pt,
   stroke: 0.7pt + luma(165),
   radius: 3pt,
-  breakable: true,
+  breakable: false,
 )[
   #align(center, text(weight: "bold")[#title])
   #v(3pt)

@@ -213,7 +213,7 @@ Oseki (2017) 随后表明这一系统如何预测使役 -sase 应用词（作为
 
 #exitem("15", [#sublist[#subitem("a", [#treebox[#emph[niXYaZ] 中的反使役 #stree(([#emph[i]\*P#linebreak() (VoiceP)], [—], ([#h(0.6em) ], [#emph[i]\*#sub["[−D]"] #linebreak() (Voice#text(size: 0.72em, baseline: -0.25em)[−D])#linebreak() #emph[ni-]], [vP])))]])#subitem("b", [#treebox[#emph[niXYaZ] 中的图形反身 #stree(([#emph[i]\*P#linebreak() (VoiceP)], [DP], ([#h(0.6em) ], [#emph[i\*]#linebreak() (Voice)], ([vP], [v], ([#emph[i\*]P#linebreak() (#emph[p]P)], [—], ([#h(0.6em) ], [#emph[i]\*#sub["[−D]"] #linebreak() (#emph[p]#text(size: 0.72em, baseline: -0.25em)[−D])#linebreak() #emph[ni-]], [PP]))))))]])]])
 
-清楚地说，我不相信 i\* 假说必须为真三价解释才能成立。但如果这一假说方向正确，可以表述一个强版本：i\* 的所有体现形式（以及其变体 i\*\_"\[−D\]" 和 i\*\_"\[+D\]"）应彼此相同。这样一个假说将立即预测 Voice 与 p 之间的相似——无论默认还是无声——以及 Voice−D 与 p−D 之间的相似。
+清楚地说，我不相信 i\* 假说必须为真三价解释才能成立。但如果这一假说方向正确，可以表述一个强版本：i\* 的所有体现形式（以及其变体 i\*#sub[\[−D\]] 和 i\*#sub[\[+D\]]）应彼此相同。这样一个假说将立即预测 Voice 与 p 之间的相似——无论默认还是无声——以及 Voice−D 与 p−D 之间的相似。
 
 #subsec("7.2.3", [跨语言的三价 Voice/i\*])
 
@@ -252,7 +252,7 @@ Oseki (2017) 随后表明这一系统如何预测使役 -sase 应用词（作为
 
 本章开头的第二个问题涉及可能存在于 i\*/Voice 上的特征清单。有趣的是，几乎所有关于 Voice 特征的工作都假设 \[D\] 特征和/或 phi 特征。
 
-在希伯来语中，我已论证 Voice 可以是 \[+D\]（如 Voice+D）、\[−D\]（如 Voice−D）或非固有赋值（如未指定 Voice）。然而原则上，这一架构允许任何句法特征出现在 Voice 上。理论中没有任何东西禁止例如 Voice\_"\[wh\]"，它会要求 Spec,VoiceP 中有 wh-短语。诚然，任何句法理论都必须以某种方式规定哪些特征可能出现在哪些功能元素上。限制理论的一种方式是只要求不可解释特征（Chomsky 1995）即纯句法特征存在于 Voice 上。EPP 特征 \[D\] 就是这样一个特征。这类解决方案将依赖关于哪些特征可解释哪些不可解释的某种观点……
+在希伯来语中，我已论证 Voice 可以是 \[+D\]（如 Voice+D）、\[−D\]（如 Voice−D）或非固有赋值（如未指定 Voice）。然而原则上，这一架构允许任何句法特征出现在 Voice 上。理论中没有任何东西禁止例如 Voice#sub[\[wh\]]，它会要求 Spec,VoiceP 中有 wh-短语。诚然，任何句法理论都必须以某种方式规定哪些特征可能出现在哪些功能元素上。限制理论的一种方式是只要求不可解释特征（Chomsky 1995）即纯句法特征存在于 Voice 上。EPP 特征 \[D\] 就是这样一个特征。这类解决方案将依赖关于哪些特征可解释哪些不可解释的某种观点……
 
 我迄今尚未处理的另一个问题是 \[D\] 在多大程度上真的是 EPP 特征。尽管我顺带称它为 EPP 特征——见第 1.3.1.1、2.3.4 和 6.2.2 节——Chomsky (2000)、Chomsky (2001) 对 Voice 上 EPP 的最初刻画把它表述为强特征 v\*，为不被中心语自身选择的论元提供落点：Spec,v\* 中移位宾语的位置。那么在这个严格意义上，T 或当代 Voice 上的 EPP 与 Chomsky 式 v\* 上的 EPP 并不相同。当前利用 \[D\] 调节外部论元句法投射的理论对 v\*/Voice 上的 EPP 有不同概念，汇聚于 Adger 的强特征用法……
 

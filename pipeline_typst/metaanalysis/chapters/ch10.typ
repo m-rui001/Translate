@@ -4,6 +4,8 @@
 = 第三部分　进阶方法
 
 
+#counter("chap").update(10)
+#counter(math.equation).update(0)
 = 第 10 章　“多层次”荟萃分析 <multilevel-ma>
 
 #fig-block((image("../figures/ch10_ch10-0003_multilevel_felder.jpg", width: 100%),), none)
@@ -106,12 +108,12 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 
 我们看到，与随机效应模型相比，该公式现在包含#strong[两个]异质性项。第一个是$ζ_((2)i j)$，它代表第 2 级的#strong[簇内]异质性（即簇$j$内的#strong[真实]效应大小遵循平均值为$κ_j$的分布）。另一个是$ζ_((3)j)$，第3级的#strong[簇间]异质性。因此，拟合三级荟萃分析模型不仅仅涉及一个异质性方差参数$τ^2$的估计。我们必须估计两个 $τ^2$ 值：一个用于级别 2，另一个用于级别 3。
 
-#strong[{metafor}] 包特别适合拟合元分析三层模型。它使用（受限的）最大似然程序来执行此操作。以前，我们主要使用 #strong[{meta}] 包的函数来运行荟萃分析。我们这样做是因为这个包的技术含量较低，因此更适合初学者。然而，正如我们在 第 8.3.3 节 中看到的那样，一旦数据准备正确，#strong[{metafor}] 包也相当容易使用。到底如何使用#strong[{metafor}]来拟合#emph("R")中的三级模型将是下一节的主题#footnote[请注意，最新版本的#strong[{meta}]现在也允许实现三级元分析模型。在我们在第 4.2 节中介绍的所有元分析池函数中，现在有一个名为`cluster`的参数。该参数允许定义数据集中变量的名称，该数据集中包含每个效应大小所属的（第 3 级）簇。如果指定了`cluster`参数，则会自动拟合分层三层模型。例如，我们可以通过运行 `metagen(TE, seTE, cluster = InterventionType, data = ThirdWave)` 将荟萃分析从 第 4.2.1 节 转换为三层模型。尽管如此，学习如何使用 #strong[{meta}] 拟合三层模型还是很有意义的：首先因为 #strong[{meta}] 也在后台使用 #strong[{metafor}] 来拟合这些类型的模型，其次因为我们在本章中介绍的 `rma.mv` 函数非常通用。正如我们将在第 10.4 节中看到的那样，它的用途远不止“简单”的分层三层模型。]。
+#strong[metafor] 包特别适合拟合元分析三层模型。它使用（受限的）最大似然程序来执行此操作。以前，我们主要使用 #strong[meta] 包的函数来运行荟萃分析。我们这样做是因为这个包的技术含量较低，因此更适合初学者。然而，正如我们在 第 8.3.3 节 中看到的那样，一旦数据准备正确，#strong[metafor] 包也相当容易使用。到底如何使用#strong[metafor]来拟合#emph("R")中的三级模型将是下一节的主题#footnote[请注意，最新版本的#strong[meta]现在也允许实现三级元分析模型。在我们在第 4.2 节中介绍的所有元分析池函数中，现在有一个名为`cluster`的参数。该参数允许定义数据集中变量的名称，该数据集中包含每个效应大小所属的（第 3 级）簇。如果指定了`cluster`参数，则会自动拟合分层三层模型。例如，我们可以通过运行 `metagen(TE, seTE, cluster = InterventionType, data = ThirdWave)` 将荟萃分析从 第 4.2.1 节 转换为三层模型。尽管如此，学习如何使用 #strong[meta] 拟合三层模型还是很有意义的：首先因为 #strong[meta] 也在后台使用 #strong[metafor] 来拟合这些类型的模型，其次因为我们在本章中介绍的 `rma.mv` 函数非常通用。正如我们将在第 10.4 节中看到的那样，它的用途远不止“简单”的分层三层模型。]。
 
 
 == 10.2　在#emph("R") 中拟合三级荟萃分析模型 <multilevel-R>
 
-如前所述，我们需要 #strong[{metafor}] 包来拟合三级荟萃分析模型。因此，我们需要首先从我们的库中加载它。
+如前所述，我们需要 #strong[metafor] 包来拟合三级荟萃分析模型。因此，我们需要首先从我们的库中加载它。
 
 #r-code("library(metafor)")
 
@@ -120,9 +122,9 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 #callout("boxdmetar", [#strong[“切尔诺贝利”数据集]])[
 #v(2.0mm)
 
-`Chernobyl` 数据集是 #strong[{dmetar}] 包的一部分。如果您已安装 #strong[{dmetar}] 并从库中加载它，则运行 `data(Chernobyl)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。
+`Chernobyl` 数据集是 #strong[dmetar] 包的一部分。如果您已安装 #strong[dmetar] 并从库中加载它，则运行 `data(Chernobyl)` 会自动将数据集保存在您的 #emph[R] 环境中。然后数据集就可以使用了。
 
-如果您没有安装#strong[{dmetar}]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/Chernobyl.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
+如果您没有安装#strong[dmetar]，您可以从#link("https://www.protectlab.org/meta-analysis-in-r/data/Chernobyl.rda")[Internet]下载数据集作为#emph(".rda")文件，将其保存在您的工作目录中，然后在R Studio窗口中单击它以导入它。
 ]
 
 #r-code("# Load data set from 'dmetar'\nlibrary(dmetar)\ndata(\"Chernobyl\")")
@@ -142,11 +144,11 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 
 === 10.2.1　模型拟合
 
-可以使用 #strong[{metafor}] 中的 `rma.mv` 函数拟合三级荟萃分析模型。以下是该函数最重要参数的列表，以及如何指定它们：
+可以使用 #strong[metafor] 中的 `rma.mv` 函数拟合三级荟萃分析模型。以下是该函数最重要参数的列表，以及如何指定它们：
 
 - #strong[`yi`]。我们的数据集中包含计算的效果大小的列的名称。在我们的示例中，这是 `z`，因为 Fisher-$z$ 变换相关性比“未变换”相关性具有更好的数学属性。
 - #strong[`V`]。我们的数据集中的列的名称，其中包含计算的效果大小的#strong[方差]。在我们的例子中，这是`var.z`。由于$"SE"_k^2 = v_k$，也可以使用效应大小的#strong[平方]标准误差。
-- #strong[`slab`]。我们的数据集中包含研究标签的列的名称，类似于 #strong[{meta}] 中的 `studlab`。
+- #strong[`slab`]。我们的数据集中包含研究标签的列的名称，类似于 #strong[meta] 中的 `studlab`。
 - #strong[`data`]。数据集的名称。
 - #strong[`test`]。我们要对回归系数应用的测试。我们可以从`"z"`（默认）和`"t"`（推荐；使用类似于 Knapp-Hartung 方法的测试）中进行选择。
 - #strong[`method`]。用于估计模型参数的方法。 `"REML"`（推荐；受限最大似然）和`"ML"`（最大似然）都是可能的。请注意，其他类型的研究间异质性估计量（例如 Paule-Mandel）此处不适用。然而，
@@ -173,7 +175,7 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 
 第二个方差分量`sigma^2.2` 显示聚类内的方差（级别 2）。在`nlvls`列中，我们看到每个级别的组数。 3级有14个组，相当于$K=$ 14个纳入的研究。这 14 项研究总共包含 33 种效应大小，如第二行所示。
 
-在`Model Results`下，我们看到了汇总效应的估计值，即$z=$ 0.52 (95%CI: 0.25--0.80)。为了便于解释，建议将效应转换回正常相关性。这可以使用 #strong[{esc}] 包中的 `convert_z2r` 函数来完成：
+在`Model Results`下，我们看到了汇总效应的估计值，即$z=$ 0.52 (95%CI: 0.25--0.80)。为了便于解释，建议将效应转换回正常相关性。这可以使用 #strong[esc] 包中的 `convert_z2r` 函数来完成：
 
 #r-code("library(esc)\nconvert_z2r(0.52)")
 
@@ -189,13 +191,13 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 #callout("boxdmetar", [#strong[“var.comp”函数]])[
 #v(4.0mm)
 
-#strong[{dmetar}] 中的 `var.comp` 函数可用于计算多级 $I^2$ 值。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明进行操作：
+#strong[dmetar] 中的 `var.comp` 函数可用于计算多级 $I^2$ 值。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明进行操作：
 
 #v(2.0mm)
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/mlm.variance.distribution.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{ggplot2}] 包已安装并加载。
++ 确保 #strong[ggplot2] 包已安装并加载。
 ]
 
 `var.comp` 函数仅需要拟合的`rma.mv` 模型作为输入。我们将输出保存在`i2`中，然后使用`summary`函数打印结果。
@@ -217,7 +219,7 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 
 仅当三水平模型比两水平模型更好地代表数据的可变性时，拟合三水平模型才有意义。当我们发现两级模型提供与三级模型相当的拟合时，应该应用#strong[奥卡姆剃刀]：我们更喜欢两级模型而不是三级模型，因为它不太复杂，但也能解释我们的数据。
 
-幸运的是，#strong[{metafor}] 包可以将我们的三层模型与删除了一层的模型进行比较。为此，我们再次使用 `rma.mv` 函数；但这一次，将一个水平的方差分量设置为零。这可以通过指定 `sigma2` 参数来完成。我们必须提供一个通用形式 `c(level 3, level 2)` 的向量。在此向量中，当方差分量应设置为零时，我们填写`0`，同时使用`NA`表示应根据数据估计参数。
+幸运的是，#strong[metafor] 包可以将我们的三层模型与删除了一层的模型进行比较。为此，我们再次使用 `rma.mv` 函数；但这一次，将一个水平的方差分量设置为零。这可以通过指定 `sigma2` 参数来完成。我们必须提供一个通用形式 `c(level 3, level 2)` 的向量。在此向量中，当方差分量应设置为零时，我们填写`0`，同时使用`NA`表示应根据数据估计参数。
 
 在我们的示例中，检查研究中的嵌套个体效应大小是否改进了我们的模型是有意义的。因此，我们拟合了一个模型，其中表示研究间异质性的 3 级方差设置为零。这相当于拟合一个简单的随机效应模型，在该模型中我们假设所有效应大小都是独立的（我们知道它们不是独立的）。由于级别 3 保持恒定为零，因此`sigma2` 的输入为`c(0, NA)`。这会导致以下对`rma.mv`的调用，我们将其输出保存在名称`l3.removed`下。
 
@@ -355,7 +357,7 @@ $ bold(V)^("R")_(bold(hat(β))) =
 
 === 10.4.2　用稳健方差估计拟合 CHE 模型 <fit-rve>
 
-现在是时候用 #emph[R] 拟合我们的第一个相关和分层效应模型，同时采用稳健方差估计来防止我们的模型出现错误指定。和之前一样，我们可以使用 #strong[{metafor}] 中的 `rma.mv` 函数来运行我们的模型。这次，我们还需要#strong[{clubSandwich}]包@clubSandwich#h(0pt)提供的一些额外功能。因此，请确保安装该包，然后从库中加载它。
+现在是时候用 #emph[R] 拟合我们的第一个相关和分层效应模型，同时采用稳健方差估计来防止我们的模型出现错误指定。和之前一样，我们可以使用 #strong[metafor] 中的 `rma.mv` 函数来运行我们的模型。这次，我们还需要#strong[clubSandwich]包@clubSandwich#h(0pt)提供的一些额外功能。因此，请确保安装该包，然后从库中加载它。
 
 #r-code("library(clubSandwich)")
 
@@ -365,7 +367,7 @@ $ bold(V)^("R")_(bold(hat(β))) =
 
 #r-code("# constant sampling correlation assumption\nrho <- 0.6")
 
-现在，利用这种相关性，我们可以计算每项研究的假设方差-协方差矩阵。我们使用 #strong[{clubSandwich}] 中的 `impute_covariance_matrix` 函数来执行此操作：
+现在，利用这种相关性，我们可以计算每项研究的假设方差-协方差矩阵。我们使用 #strong[clubSandwich] 中的 `impute_covariance_matrix` 函数来执行此操作：
 
 - 对于 `vi` 参数，我们指定数据集中包含每个效应大小的#emph[方差]（即平方标准误差）的变量名称。
 - `cluster` 参数定义将每个效应大小与#strong[研究]或#strong[聚类]相关联的变量。在`Chernobyl`数据集中，这是`author`。
@@ -381,7 +383,7 @@ $ bold(V)^("R")_(bold(hat(β))) =
 
 #r-code("che.model <- rma.mv(z ~ 1 + radiation,\n                    V = V,\n                    random = ~ 1 | author/es.id,\n                    data = Chernobyl,\n                    sparse = TRUE)")
 
-要计算元回归系数的#strong[置信区间]，我们可以使用 #strong[{clubSandwich}] 中的 `conf_int` 函数。我们只需提供拟合模型，并在`vcov`下指定使用#strong[小样本调整]即可。根据建议，我们使用`"CR2"`调整（参见第 10.4.1 节）。
+要计算元回归系数的#strong[置信区间]，我们可以使用 #strong[clubSandwich] 中的 `conf_int` 函数。我们只需提供拟合模型，并在`vcov`下指定使用#strong[小样本调整]即可。根据建议，我们使用`"CR2"`调整（参见第 10.4.1 节）。
 
 #r-code("conf_int(che.model, \n         vcov = \"CR2\")")
 
@@ -401,10 +403,10 @@ $ bold(V)^("R")_(bold(hat(β))) =
 稳健的方差估计在这方面很有帮助，因为它们可以#strong[保护我们的推论]（即我们计算的置信区间和$p$值），防止模型潜在的#strong[错误指定]。
 ]
 
-#callout("boxinfo", [#strong[{robumeta} 包]])[
+#callout("boxinfo", [#strong[robumeta 包]])[
 在本节中，我们结合相关和分层效应模型介绍了稳健的方差估计。该模型以及其他一些创新是由 Pustejosky 和 ​​Tipton @pustejovsky2021meta#h(0pt) 提出的。
 
-Hedges、Tipton 和 Jackson @hedges2010robust#h(0pt) 的 #strong[“原始”RVE 方法]，以及一些小样本扩展，可以使用 #strong[{robumeta}] 包 @robumeta#h(0pt) 来应用。该软件包允许使用 Hedges、Tipton 和 Jackson 最初提出的两种模型类型来拟合元回归：#strong[分层]以及#strong[相关效应]模型（但不能同时结合）。
+Hedges、Tipton 和 Jackson @hedges2010robust#h(0pt) 的 #strong[“原始”RVE 方法]，以及一些小样本扩展，可以使用 #strong[robumeta] 包 @robumeta#h(0pt) 来应用。该软件包允许使用 Hedges、Tipton 和 Jackson 最初提出的两种模型类型来拟合元回归：#strong[分层]以及#strong[相关效应]模型（但不能同时结合）。
 ]
 
 
@@ -421,14 +423,14 @@ Hedges、Tipton 和 Jackson @hedges2010robust#h(0pt) 的 #strong[“原始”RVE
 
 + 根据原始数据计算完整模型，并导出感兴趣的检验统计量（例如$t$或$F$值）。
 + 根据原始数据拟合空模型并提取其残差$bold(e)$。
-+ 对于每个研究或聚类 $j$，从分布中抽取一个随机值#footnote[在本指南中使用的 #strong[R] 包 #strong[{wildmeta}] 中，使用 #strong[Rademacher] 分布。];将 $j$ 的残差乘以该随机值。
++ 对于每个研究或聚类 $j$，从分布中抽取一个随机值#footnote[在本指南中使用的 #strong[R] 包 #strong[wildmeta] 中，使用 #strong[Rademacher] 分布。];将 $j$ 的残差乘以该随机值。
 + 通过将变换后的残差添加到基于原始数据的零模型的预测值，生成新的引导效应大小。
 + 使用引导效应大小值再次拟合完整模型；再次计算检验统计量。然后重复
 
 步骤3至5$R$次。 boostrap $p$值可以导出为boostrap测试统计量比基于原始数据的统计量#strong[更极端]的#strong[次数比例]。
 ]
 
-要使用引导程序测试多重对比假设，我们可以使用#strong[{wildmeta}]包@wildmeta#h(0pt)。对于我们的下一个示例，需要安装该包并从库中加载该包。此外，使用 #strong[{tidyverse}] 的函数，我们在 `Chernobyl` 数据集中生成一个新变量，在其中保存每项研究的年份。
+要使用引导程序测试多重对比假设，我们可以使用#strong[wildmeta]包@wildmeta#h(0pt)。对于我们的下一个示例，需要安装该包并从库中加载该包。此外，使用 #strong[tidyverse] 的函数，我们在 `Chernobyl` 数据集中生成一个新变量，在其中保存每项研究的年份。
 
 #r-code("# Make sure {wildmeta} and {tidyverse} is loaded\nlibrary(wildmeta)\nlibrary(tidyverse)\n\n# Add year as extra variable\nChernobyl$year <- str_extract(Chernobyl$author, \n                              \"[0-9]{4}\") %>% as.numeric()")
 
@@ -436,13 +438,13 @@ Hedges、Tipton 和 Jackson @hedges2010robust#h(0pt) 的 #strong[“原始”RVE
 
 #r-code("che.model.bs <- rma.mv(z ~ 0 + radiation + scale(year),\n                       V = V,\n                       random = ~ 1 | author/es.id,\n                       data = Chernobyl,\n                       sparse = TRUE)")
 
-在开始引导之前，我们需要为我们想要进行的测试定义一个#strong[线性对比度]。假设我们想要测试 `radiation` 变量的#strong[整体调节效果]。为此，我们必须使用 #strong[{clubSandwich}] 中的 `constrain_equal` 函数来创建用于测试的约束矩阵。原假设是 `radiation` 变量的所有三个水平之间的效果相等，因此我们将 `constraints` 参数设置为 `1:3`。此外，我们通过提供刚刚拟合的模型的系数来指定 `coefs` 参数。我们将结果保存为`rad.constraints`。
+在开始引导之前，我们需要为我们想要进行的测试定义一个#strong[线性对比度]。假设我们想要测试 `radiation` 变量的#strong[整体调节效果]。为此，我们必须使用 #strong[clubSandwich] 中的 `constrain_equal` 函数来创建用于测试的约束矩阵。原假设是 `radiation` 变量的所有三个水平之间的效果相等，因此我们将 `constraints` 参数设置为 `1:3`。此外，我们通过提供刚刚拟合的模型的系数来指定 `coefs` 参数。我们将结果保存为`rad.constraints`。
 
 #r-code("rad.constraints <- constrain_equal(constraints = 1:3,\n                                   coefs = coef(che.model.bs))\nrad.constraints")
 
 #r-output("##      [,1] [,2] [,3] [,4]\n## [1,]   -1    1    0    0\n## [2,]   -1    0    1    0")
 
-现在，我们可以使用 #strong[{wildmeta}] 中的 `Wald_test_cwb` 函数来计算多重对比假设的 bootstrap $p$ 值。我们必须指定我们的拟合完整模型、约束矩阵、我们想要使用的小样本调整类型，以及`R`，引导复制的数量。建议使用#strong[大量的复制]（例如 1000 次或更多），因为这可以提高我们的能力。在我们的示例中，我们使用 2000 次复制，并将结果保存为 `cw.boot`。请注意，根据迭代次数，此过程可能#strong[需要几分钟才能完成]。
+现在，我们可以使用 #strong[wildmeta] 中的 `Wald_test_cwb` 函数来计算多重对比假设的 bootstrap $p$ 值。我们必须指定我们的拟合完整模型、约束矩阵、我们想要使用的小样本调整类型，以及`R`，引导复制的数量。建议使用#strong[大量的复制]（例如 1000 次或更多），因为这可以提高我们的能力。在我们的示例中，我们使用 2000 次复制，并将结果保存为 `cw.boot`。请注意，根据迭代次数，此过程可能#strong[需要几分钟才能完成]。
 
 #r-code("cw.boot <- Wald_test_cwb(full_model = che.model.bs,\n                         constraints = rad.constraints,\n                         adjust = \"CR2\",\n                         R = 2000)\ncw.boot")
 

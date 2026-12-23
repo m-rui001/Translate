@@ -23,9 +23,17 @@ $m = 2$ 时为 Euclidean 距离 $d_2 (X_r, X_s) = [sum_(i=1)^p |x_(i r) - x_(i s
 下标 $g$ 表示广义距离。由于 $Sigma$ 未知，可能希望估计它。但若存在聚类，使用全部 $n$ 个点可能不合适，因为每个聚类内的联合变异或协方差很可能不同；又因事前不知道是否有聚类，获得 $Sigma$ 的合适估计变得困难。因此通常用普通 Euclidean 距离代替广义距离。
 
 考察缩放向量的影响。若一个向量的测量单位改变，对平方距离有何影响？考虑
-#ceq($ X_1 = mat(-1; 0; -2), quad X_2 = mat(-3; 2; 4) => d^2 (X_1, X_2) = (X_1 - X_2)'(X_1 - X_2) = [(-1) - (-3)]^2 + [0 - 2]^2 + [(-2) - 4]^2 = 44. $)
+#ceq($ X_1 &= mat(-1; 0; -2), quad X_2 \
+    &= mat(-3; 2; 4) \
+    &=> d^2 (X_1, X_2) \
+    &= (X_1 - X_2)'(X_1 - X_2) \
+    &= [(-1) - (-3)]^2 + [0 - 2]^2 + [(-2) - 4]^2 \
+    &= 44. $)
 当 (1) $X_1$ 乘以 2；(2) $X_2$ 乘以 2；(3) $X_1$ 与 $X_2$ 都乘以 2 时，向量间平方距离分别为
-#ceq($ d^2 (2 X_1, X_2) = (-2 + 3)^2 + (0 - 2)^2 + (-4 - 4)^2 = 69, quad d^2 (X_1, 2 X_2) = (-1 + 6)^2 + (0 - 4)^2 + (-2 - 8)^2 = 141, $)
+#ceq($ d^2 (2 X_1, X_2) &= (-2 + 3)^2 + (0 - 2)^2 + (-4 - 4)^2 \
+    &= 69, quad d^2 (X_1, 2 X_2) \
+    &= (-1 + 6)^2 + (0 - 4)^2 + (-2 - 8)^2 \
+    &= 141, $)
 #ceq($ d^2 (2 X_1, 2 X_2) = 4 [(X_1 - X_2)'(X_1 - X_2)] = 4 times 44 = 176. $)
 注意它们完全失真：$69 != 4(44)$，$141 != 4(44)$。因此，若原数据中有聚类，对单个向量缩放会完全改变聚类性质；原聚类的成员在缩放后数据的同一聚类中未必仍属同一类，聚类数也可能改变。因此使用广义距离确实不可取；若在寻找聚类，重新缩放单个向量也不是好主意。推荐程序是使用原数据而不作修改。也可能每个 $p$ 向量的分量以不同测量单位记录。如何消除每个向量分量的位置与尺度效应？可分别标准化，即从各向量分量中减去其平均值并除以样本标准差。看数值例子：令 $overline(x)_1$ 与 $overline(x)_2$ 为 $X_1, X_2$ 分量的平均，$s_1^2, s_2^2$ 为相应乘积和，则
 #ceq($ overline(x)_1 = 1/3 [(-1) + 0 + (-2)] = -1, quad overline(x)_2 = 1/3 [(-3) + 2 + 4] = 1, $)
@@ -113,11 +121,14 @@ $k$ 均值方法有严重缺点：若从不同种子向量集开始，可能得�
 在组效应或聚类效应相同的假设下，且对 $X_(i j)$ 作正态性假定，$U$ 与 $V$ 为独立分布的 Wishart 矩阵，自由度分别为 $n_(dot.c) - k$ 与 $k - 1$，$Sigma > O$ 为 Wishart 密度中的参数矩阵以及 $X_(i j)$ 的共同协方差矩阵（参阅第 5 章）。因此 $W_1 = (U + V)^(-1/2) U (U + V)^(-1/2)$ 为实矩阵变量 1 型 beta 随机变量，参数为 $((n_(dot.c) - k)/2, (k - 1)/2)$；$W_2 = U^(-1/2) V U^(-1/2)$ 为实矩阵变量 2 型 beta 随机变量，参数为 $((k - 1)/2, (n_(dot.c) - k)/2)$；$W_3 = U + V$ 服从自由度 $n_(dot.c) - 1$、参数矩阵 $Sigma > O$ 的实 Wishart 分布。注意 $U$ 与 $V$ 均为实正定矩阵，故特征值都为正。检验组效应相同假设的似然比准则 $lambda$ 为
 #eqn("15.3.8", $ lambda^(2/n_(dot.c)) = |U|/|U + V| = |W_1| = 1/|I + U^(-1/2) V U^(-1/2)| = 1/|I + W_2|. $)
 我们希望聚类内变异小、聚类间变异大，意即 $U$ 小、$V$ 大，此时 (15.3.8) 中 $lambda$ 小；这也意味着 $"tr"(U)$ 必须小、$W_2$ 的迹必须大。因此一些合并聚类的准则基于 $"tr"(U)$、$|U|$ 与 $"tr"(W_2)$。常用准则包括：(1) 极小化 $"tr"(U)$；(2) 极小化 $|U|$；(3) 极大化 $"tr"(W_2)$。这些准则应用如下：若某观测向量的移动使 $"tr"(U)$ 极小（其他准则分别为 $|U|$ 极小、$"tr"(W_2)$ 极大），则把它移到选定聚类。逐一把观测向量移到选定聚类后计算 $"tr"(U)$，每次记下；使 $"tr"(U)$ 达到最小的向量属于选定聚类，即与选定聚类合并。注意
-#eqn("15.3.9", $ "tr"(U) = "tr"(sum_(i, j) (X_(i j) - overline(X)_i)(X_(i j) - overline(X)_i)') = "tr"(sum_(j=1)^(n_1) (X_(1 j) - overline(X)_1)(X_(1 j) - overline(X)_1)') + dots.c + "tr"(sum_(j=1)^(n_k) (X_(k j) - overline(X)_k)(X_(k j) - overline(X)_k)') = sum_(j=1)^(n_1) (X_(1 j) - overline(X)_1)'(X_(1 j) - overline(X)_1) + dots.c + sum_(j=1)^(n_k) (X_(k j) - overline(X)_k)'(X_(k j) - overline(X)_k), $)
+#eqn("15.3.9", $ "tr"(U) &= "tr"(sum_(i, j) (X_(i j) - overline(X)_i)(X_(i j) - overline(X)_i)') \
+    &= "tr"(sum_(j=1)^(n_1) (X_(1 j) - overline(X)_1)(X_(1 j) - overline(X)_1)') + dots.c + "tr"(sum_(j=1)^(n_k) (X_(k j) - overline(X)_k)(X_(k j) - overline(X)_k)') \
+    &= sum_(j=1)^(n_1) (X_(1 j) - overline(X)_1)'(X_(1 j) - overline(X)_1) + dots.c + sum_(j=1)^(n_k) (X_(k j) - overline(X)_k)'(X_(k j) - overline(X)_k), $)
 这由于对两矩阵 $P, Q$，只要 $P Q$ 与 $Q P$ 有定义就有 $"tr"(P Q) = "tr"(Q P)$；又因 $(X_(i j) - overline(X)_i)'(X_(i j) - overline(X)_i)$ 对标量而言等于其迹。此准则实际如何工作？考虑把某成员从第 $s$ 聚类移到选定聚类即第 $r$ 聚类。原质心为 $overline(X)_r$ 与 $overline(X)_s$，当一元素从第 $s$ 聚类加入第 $r$ 聚类时，两质心分别变为 $overline(X)_(r + 1)$ 与 $overline(X)_(s - 1)$（记号）。计算新的第 $r$ 与第 $s$ 聚类中更新后的平方和，再把所有聚类平方和相加得新 $"tr"(U)$。对每个其他聚类中的每个成员做此过程并每次计算 $"tr"(U)$，取所算 $"tr"(U)$ 的最小值（包括考虑转移任何点之前的原值）。使 $"tr"(U)$ 最小的向量真正属于第 $r$ 聚类，故纳入其中。重复直到不能再改进，此时无需再转移点。
 
 *$"tr"(U)$ 计算的化简。* 可如下化简计算 $"tr"(U)$。考虑第 $r$ 聚类中的新平方和，记新旧平方和为 $(bold("New"))_r, (bold("New"))_s$ 与 $(bold("Old"))_r, (bold("Old"))_s$。令从第 $s$ 聚类转到第 $r$ 聚类的向量为 $Y$，则
-#ceq($ (bold("New"))_r = sum_(j=1)^r (X_(r j) - overline(X)_(r + 1))'(X_(r j) - overline(X)_(r + 1)) + (Y - overline(X)_(r + 1))'(Y - overline(X)_(r + 1)) = (bold("Old"))_r + r (overline(X)_r - overline(X)_(r + 1))'(overline(X)_r - overline(X)_(r + 1)) + (Y - overline(X)_(r + 1))'(Y - overline(X)_(r + 1)). $)
+#ceq($ (bold("New"))_r &= sum_(j=1)^r (X_(r j) - overline(X)_(r + 1))'(X_(r j) - overline(X)_(r + 1)) + (Y - overline(X)_(r + 1))'(Y - overline(X)_(r + 1)) \
+    &= (bold("Old"))_r + r (overline(X)_r - overline(X)_(r + 1))'(overline(X)_r - overline(X)_(r + 1)) + (Y - overline(X)_(r + 1))'(Y - overline(X)_(r + 1)). $)
 新旧平方和之差为 $delta_1 = r (overline(X)_r - overline(X)_(r + 1))'(overline(X)_r - overline(X)_(r + 1)) + (Y - overline(X)_(r + 1))'(Y - overline(X)_(r + 1))$。注意 $overline(X)_r - overline(X)_(r + 1) = 1/(r + 1) (overline(X)_r - Y)$，$Y - overline(X)_(r + 1) = r/(r + 1) (Y - overline(X)_r)$，故
 #ceq($ delta_1 = r/(r + 1) (Y - overline(X)_r)'(Y - overline(X)_r). $)
 对第 $s$ 聚类类似：$(bold("New"))_s = sum_(j=1)^(s - 1) (X_(s j) - overline(X)_(s - 1))'(X_(s j) - overline(X)_(s - 1)) = sum_(j=1)^s (X_(s j) - overline(X)_(s - 1))'(X_(s j) - overline(X)_(s - 1)) - (Y - overline(X)_(s - 1))'(Y - overline(X)_(s - 1))$。与第 $r$ 聚类情形类似，记新旧平方和之差为 $delta_2$，得

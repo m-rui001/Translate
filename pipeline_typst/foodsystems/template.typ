@@ -36,6 +36,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.8em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false)
 
   // 一级标题：部分扉页 / 前言与后记
@@ -132,17 +133,17 @@
 #let glist(..items, marker: "•") = {
   let arr = items.pos()
   grid(
-    columns: (1.2em, 1fr), column-gutter: 0.35em,
+    columns: (1.2em, 1fr), column-gutter: 0.35em, row-gutter: 0.35em,
     align: (left + top, left + top),
-    ..arr.map(it => (text(fill: c-green)[#marker], it)).flatten()
+    ..arr.map(it => (text(fill: c-green)[#marker], [#set par(first-line-indent: 0pt); #it])).flatten()
   )
 }
 #let nlist(..items) = {
   let arr = items.pos()
   grid(
-    columns: (1.5em, 1fr), column-gutter: 0.35em,
+    columns: (1.5em, 1fr), column-gutter: 0.35em, row-gutter: 0.35em,
     align: (left + top, left + top),
-    ..arr.enumerate().map(((i, it)) => (text(fill: c-green-d)[#(i+1).], it)).flatten()
+    ..arr.enumerate().map(((i, it)) => (text(fill: c-green-d)[#(i+1).], [#set par(first-line-indent: 0pt); #it])).flatten()
   )
 }
 

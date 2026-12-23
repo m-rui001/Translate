@@ -60,10 +60,17 @@
   ]
 ]
 
+#let fitimg(src, width: 80%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 #let fig(id, caption, width: none) = {
   let path = "/" + figmap.at(id)
   let w = if width != none { width } else { figw.at(id) }
-  figblock(id, caption, image(path, width: w))
+  figblock(id, caption, fitimg(path, width: w))
 }
 #let figraw(num, caption, body) = figblock(num, caption, body)
 

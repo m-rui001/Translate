@@ -47,11 +47,11 @@
 
 #exitem("3", [船被故意弄沉了。])
 
-#exitem("4", [EA\_i 船被弄沉以便 PRO\_i 领取保险金。])
+#exitem("4", [EA#sub[i]​ 船被弄沉以便 PRO#sub[i]​ 领取保险金。])
 
-#exitem("5", [EA\_i 孩子\_\*i/j 被梳了头。])
+#exitem("5", [EA#sub[i]​ 孩子#sub[\*i/j]​ 被梳了头。])
 
-#exitem("6", [#sublist[#subitem("a", [Mary\_i 想让 John 被看见（\*被 Mary\_i）。])#subitem("b", [每位记者\_i 都想让总统被采访（被某人\_\*i/j）。])]])
+#exitem("6", [#sublist[#subitem("a", [Mary#sub[i]​ 想让 John 被看见（\*被 Mary#sub[i]​）。])#subitem("b", [每位记者#sub[i]​ 都想让总统被采访（被某人#sub[\*i/j]​）。])]])
 
 综合现有关于被动中心语的文献（Bruening 2013; Alexiadou et al. 2015），我把 Pass 形式化如下。在句法中，Pass 合并在 Voice 之上，它与紧邻其下的 Spec,VoiceP 中 DP 的合并不相容。Bruening (2013) 把这一约束实现为对与被动中心语组合的 VoiceP 大小的选择要求。
 
@@ -62,7 +62,7 @@
 这一指称与我在第 3.3.2 节为 Voice−D 的被动异义项所提出的相同 (8)。
 
 #exitem("8", [⟦Voice−D⟧ =
-#sublist[#subitem("a", [λPλe∃x.Agent(x,e) & P(e) / {√rtsx“谋杀”，√’mr“说”，……}])#subitem("b", [λP\_⟨s,t⟩.P])]])
+#sublist[#subitem("a", [λPλe∃x.Agent(x,e) & P(e) / {√rtsx“谋杀”，√’mr“说”，……}])#subitem("b", [λP#sub[⟨s,t⟩]​.P])]])
 
 另一种语义是迫使 Voice 在 Pass 语境中选择无 Agent 的异义项，然后让 Pass 自己引入（存在封闭的）Agent。为完整起见我指出这一可能。
 
@@ -84,11 +84,11 @@ Pass 的音系是语言特异的。在英语中它拼出助动词 be，在德语
 
 #exitem("12", [#gloss((([ha-sfina], [#emph[hutbea]], [#strong[be-jodin].]), ([the-ship], [sank.#smallcaps[CAUS.PASS]], [in-cognizance])), trans: [“船被故意弄沉了。”])])
 
-#exitem("13", [#gloss((([EA#sub[i] ], [ha-sfina], [#emph[hutbea]], [kedej], [PRO#sub[i] ], [lekabel], [et], [ha-bituax.]), ([], [the-ship], [sank.#smallcaps[CAUS.PASS]], [in.order.to], [], [to.receive], [#smallcaps[ACC]], [the-insurance])), trans: [“船被弄沉以领取保险金。”])])
+#exitem("13", [#gloss((([EA#sub[i]​ ], [ha-sfina], [#emph[hutbea]], [kedej], [PRO#sub[i]​ ], [lekabel], [et], [ha-bituax.]), ([], [the-ship], [sank.#smallcaps[CAUS.PASS]], [in.order.to], [], [to.receive], [#smallcaps[ACC]], [the-insurance])), trans: [“船被弄沉以领取保险金。”])])
 
-#exitem("14", [#gloss((([EA#sub[i] ], [ha-jeled#sub[\*i/j] ], [#emph[sorak].]), ([], [the-boy], [combed.#smallcaps[INTNS.PASS]])), trans: [“男孩被梳了头。”])])
+#exitem("14", [#gloss((([EA#sub[i]​ ], [ha-jeled#sub[\*i/j]​ ], [#emph[sorak].]), ([], [the-boy], [combed.#smallcaps[INTNS.PASS]])), trans: [“男孩被梳了头。”])])
 
-#exitem("15", [#sublist[#subitem("a", [#gloss((([dana#sub[i] ], [rotsa], [ʃe-ha-jeled], [#emph[jesorak]], [(\*al-jedej], [dana#sub[i] ).]), ([Dana], [wants], [that-the-boy], [will.comb.#smallcaps[INTNS.PASS]], [by], [Dana])), trans: [“Dana 想让男孩被梳头（\*被 Dana\_i）。”])])#subitem("b", [#gloss((([kol], [hore#sub[i] ], [rotse], [ʃe-roʃ], [ha-memʃala], [#emph[jesorak]], [(al-jedej], [miʃeu#sub[\*i/j] ).]), ([every], [parent], [wants], [that-head.of], [the-government], [will.comb.#smallcaps[INTNS.PASS]], [by], [someone])), trans: [“每位家长都想让总理被梳头（被别人）。”])])]])
+#exitem("15", [#sublist[#subitem("a", [#gloss((([dana#sub[i]​ ], [rotsa], [ʃe-ha-jeled], [#emph[jesorak]], [(\*al-jedej], [dana#sub[i]​ ).]), ([Dana], [wants], [that-the-boy], [will.comb.#smallcaps[INTNS.PASS]], [by], [Dana])), trans: [“Dana 想让男孩被梳头（\*被 Dana#sub[i]​）。”])])#subitem("b", [#gloss((([kol], [hore#sub[i]​ ], [rotse], [ʃe-roʃ], [ha-memʃala], [#emph[jesorak]], [(al-jedej], [miʃeu#sub[\*i/j]​ ).]), ([every], [parent], [wants], [that-head.of], [the-government], [will.comb.#smallcaps[INTNS.PASS]], [by], [someone])), trans: [“每位家长都想让总理被梳头（被别人）。”])])]])
 
 人们普遍接受希伯来语的动词性被动通过某种句法被动化操作从主动对应项派生，无论框架是句法的（Doron 2003; Alexiadou & Doron 2012; Borer 2013）还是词汇主义的（Reinhart & Siloni 2005; Ussishkin 2005; Laks 2011）。被动中动词的意义是组合性的、透明的，非被动模板则不然。例如，“强化被动” #emph[XuYaZ] 中的动词总是“强化” #emph[XiY̯eZ] 中主动动词的被动化版本（表 5.2a），“使役被动” #emph[huXYaZ] 中的动词总是“使役” #emph[heXYiZ] 中主动动词的被动化版本（b 行）。
 
@@ -163,15 +163,15 @@ Pass 的音系是语言特异的。在英语中它拼出助动词 be，在德语
 
 既有 VoiceP 可以被 Pass 被动化。为精确起见，主动 hegdil“扩大”的结构见 (17a)，被动 hugdal“被扩大”的结构见 (17b)。
 
-#exitem("17", [#sublist[#subitem("a", [#treebox[#stree(([TP], [DP\_2], ([#h(0.6em) ], [T], ([VoiceP], [#strike[DP\_2]], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]#linebreak() #emph[he-,i]], ([#h(0.6em) ], ([v], [√gdl], [v]), [DP\_1]))))))]])#subitem("b", [#treebox[#stree(([TP], [DP], ([#h(0.6em) ], [T], ([PassP], [Pass#linebreak() #emph[-u-]], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]#linebreak() #emph[he-,a]], ([#h(0.6em) ], ([v], [√gdl], [v]), [#strike[DP]]))))))]])]])
+#exitem("17", [#sublist[#subitem("a", [#treebox[#stree(([TP], [DP#sub[2]​], ([#h(0.6em) ], [T], ([VoiceP], [#strike[DP#sub[2]​]], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]#linebreak() #emph[he-,i]], ([#h(0.6em) ], ([v], [√gdl], [v]), [DP#sub[1]​]))))))]])#subitem("b", [#treebox[#stree(([TP], [DP], ([#h(0.6em) ], [T], ([PassP], [Pass#linebreak() #emph[-u-]], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]#linebreak() #emph[he-,a]], ([#h(0.6em) ], ([v], [√gdl], [v]), [#strike[DP]]))))))]])]])
 
 这些结构推导出句法和语义概括，被动词直接从两个特定模板中的主动动词派生。
 
 Kastner (2019) 详细表明这一结构配置如何也正确预测异形互动。对上面的例子，Voice+D 在结构上与 T 相邻，因此其词干元音可由时态值或 T 上的 phi 特征条件化。一旦 Pass 介入，Voice+D 的这种语境条件化就不可能，导致统一的 u-a 模式。#emph[XuYaZ] 同样如此。
 
-#exitem("18", [#treebox[#stree(([TP], [T+Agr], ([#h(0.6em) ], [#strong[Pass]#linebreak() \tikz\node (Pass) #strong[#emph[u]];], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]#linebreak() #emph[he,a]], [vP]))))]])
+#exitem("18", [#treebox[#stree(([TP], [T+Agr], ([#h(0.6em) ], [#strong[Pass]#linebreak() #strong[#emph[u]]], ([#h(0.6em) ], [Voice#text(size: 0.72em, baseline: -0.25em)[+D]#linebreak() #emph[he,a]], [vP]))))]])
 
-#exitem("19", [#sublist[#subitem("a", [√gdl ↔ gdl])#subitem("b", [Voice+D ↔ $cases("he,a" & "/" "Pass —", "he,i" & "/" "—")$])#subitem("c", [Pass ↔ \[+high +round\]\_"Pass"])]])
+#exitem("19", [#sublist[#subitem("a", [√gdl ↔ gdl])#subitem("b", [Voice+D ↔ $cases("he,a" & "/" "Pass —", "he,i" & "/" "—")$])#subitem("c", [Pass ↔ \[+high +round\]#sub[Pass]​])]])
 
 #exitem("20", [#sublist[#subitem("a", [循环 1（VoiceP）：/he,a/ + /gdl/ ⇒ hegdal])#subitem("b", [循环 2（PassP）：/u/ + hegdal ⇒ hugdal])]])
 
@@ -299,13 +299,13 @@ Horvath & Siloni (2008) 给出额外理由把两种形式归入两个词汇范�
 
 形容词可以出现在各种形态音系模式中，每一种都列为小 a 的可能体现形式。#footnote[如第 1 章所述，我用“模式”指形容词或名词领域中的一种形态音系形式。原则上不同模式数量无限，但动词模板只有七个。]
 
-#exitem("40", [#treebox[a. barur“清楚的”（#emph[XaYuZ]） #stree(([a], [√brr], [a#sub["XaYuZ"] ])) b. katan“小的”（#emph[XaYaZ]） #stree(([a], [√k̯tn], [a#sub["XaYaZ"] ])) c. ʃamen“胖的”（#emph[XaYeZ]） #stree(([a], [√ʃmn], [a#sub["XaYeZ"] ]))]])
+#exitem("40", [#treebox[a. barur“清楚的”（#emph[XaYuZ]） #stree(([a], [√brr], [a#sub["XaYuZ"]​ ])) b. katan“小的”（#emph[XaYaZ]） #stree(([a], [√k̯tn], [a#sub["XaYaZ"]​ ])) c. ʃamen“胖的”（#emph[XaYeZ]） #stree(([a], [√ʃmn], [a#sub["XaYeZ"]​ ]))]])
 
-这些模式中有两个与现在时（分词）动词被动 meXuYaZ 和 muXYaZ 同音。因此我被迫假设存在两个独立的形容词中心语，即 a\_"INTNS" 和 a\_"CAUS"，以及其他可能模式，就像英语显示形容词性 -ed（wingéd, learnéd）与动词性 -ed 并存。给定词根通常有一个基本形容词形式，如 (40) 中的形式。因此形容词可能以这种形式或类似分词的形式出现，意义有细微 (41a–b) 或实质 (42a–b) 差异。
+这些模式中有两个与现在时（分词）动词被动 meXuYaZ 和 muXYaZ 同音。因此我被迫假设存在两个独立的形容词中心语，即 a#sub[INTNS]​ 和 a#sub[CAUS]​，以及其他可能模式，就像英语显示形容词性 -ed（wingéd, learnéd）与动词性 -ed 并存。给定词根通常有一个基本形容词形式，如 (40) 中的形式。因此形容词可能以这种形式或类似分词的形式出现，意义有细微 (41a–b) 或实质 (42a–b) 差异。
 
-#exitem("41", [#treebox[a. kaur“丑的”（#emph[XaYuZ]） #stree(([a], [√k’r], [a#sub["XaYuZ"] ])) b. mexoar“丑的” #stree(([a#sub["INTNS"] ], [√k’r], [a#sub["INTNS"] ]))]])
+#exitem("41", [#treebox[a. kaur“丑的”（#emph[XaYuZ]） #stree(([a], [√k’r], [a#sub["XaYuZ"]​ ])) b. mexoar“丑的” #stree(([a#sub["INTNS"]​ ], [√k’r], [a#sub["INTNS"]​ ]))]])
 
-#exitem("42", [#treebox[a. parua“野的”（#emph[XaYuZ]） #stree(([a], [√pr’], [a#sub["XaYuZ"] ])) b. mufra“疯狂的” #stree(([a#sub["CAUS"] ], [√pr’], [a#sub["CAUS"] ]))]])
+#exitem("42", [#treebox[a. parua“野的”（#emph[XaYuZ]） #stree(([a], [√pr’], [a#sub["XaYuZ"]​ ])) b. mufra“疯狂的” #stree(([a#sub["CAUS"]​ ], [√pr’], [a#sub["CAUS"]​ ]))]])
 
 另一种可能是假设即使这些静态形容词也有底层动词结构，只是该结构不被解释。这一路径让人想起第 3.3.2 节提到的起始和希腊语事实。也许上述希伯来语情况中只有一个形容词化中心语 a，它接一个不被解释的动词结构。我没有特别理由支持哪一种观点，因此坚持 (41–42) 中的分析，只因为它们涉及较少结构。下节复杂事件名词也可以作同样说明。但注意这一替代方案随后应扩展到英语 (39b) 等情况：什么阻止我们假设 closed 中有底层动词结构呢……
 
@@ -314,10 +314,10 @@ Horvath & Siloni (2008) 给出额外理由把两种形式归入两个词汇范�
 静态形容词与形容词性被动的区别在于后者嵌入 VoiceP。Bruening (2014: 386) 论证形容词性被动的内部论元是一个 Operator，由被解释为该论元的名词绑定。对希伯来语实现这一分析得到如下结构（系词的确切性质无关紧要）。如同动词中的词干元音，我假设词干元音起源于 Voice，并受嵌入的 a 中心语条件化。
 
 #exitem("43", [#emph[XaYuZ] 中的形容词性被动（来自 #emph[XaYaZ]）：
-#sublist[#subitem("a", [#gloss((([ha-sefer], [#emph[jihie]], [#strong[katuv]], [be-et], [kaxol.]), ([the-book], [will.be.#smallcaps[SMPL]], [written], [in-pen], [blue])), trans: [“这本书将（已经）用蓝墨水写下。”])])#subitem("b", [#treebox[#stree(([TP], [DP#sub[i] #linebreak() #emph[ha-sefer]#linebreak() #emph[the book]], ([#h(0.6em) ], [T#sub["[Fut]"] #linebreak() #emph[ji-]], ([#h(0.6em) ], [Voice], ([vP], [v#linebreak() #emph[-hie]], ([aP], [#h(1em) Op#sub[i] #h(1em) ], ([aP], [a], ([VoiceP], ([VoiceP], [Voice#linebreak() #emph[a,u]], ([vP], ([v], [√ktv], [v]), [#strike[Op#sub[i] ]])), [#emph[p]P#linebreak() #emph[be-et kaxol]#linebreak() #emph[in blue ink]]))))))))]])]])
+#sublist[#subitem("a", [#gloss((([ha-sefer], [#emph[jihie]], [#strong[katuv]], [be-et], [kaxol.]), ([the-book], [will.be.#smallcaps[SMPL]], [written], [in-pen], [blue])), trans: [“这本书将（已经）用蓝墨水写下。”])])#subitem("b", [#treebox[#stree(([TP], [DP#sub[i]​ #linebreak() #emph[ha-sefer]#linebreak() #emph[the book]], ([#h(0.6em) ], [T#sub["[Fut]"] #linebreak() #emph[ji-]], ([#h(0.6em) ], [Voice], ([vP], [v#linebreak() #emph[-hie]], ([aP], [#h(1em) Op#sub[i]​ #h(1em) ], ([aP], [a], ([VoiceP], ([VoiceP], [Voice#linebreak() #emph[a,u]], ([vP], ([v], [√ktv], [v]), [#strike[Op#sub[i]​ ]])), [#emph[p]P#linebreak() #emph[be-et kaxol]#linebreak() #emph[in blue ink]]))))))))]])]])
 
 #exitem("44", [meXuYaZ 中的形容词性被动（来自 #emph[XiY̯eZ]）：
-#sublist[#subitem("a", [#gloss((([dani], [#emph[jihie]], [#strong[mesorak].]), ([Danny], [will.be.#smallcaps[SMPL]], [combed.#smallcaps[INTNS.PASS.PRS]])), trans: [“Danny 将（已经）被梳好头。”])])#subitem("b", [#treebox[#stree(([TP], [DP#sub[i] #linebreak() #emph[dani]], ([#h(0.6em) ], [T#sub["[Fut]"] #linebreak() #emph[ji-]], ([#h(0.6em) ], [Voice], ([vP], [v#linebreak() #emph[hie]], ([DP#sub[i] ], [D], ([NP], [N#linebreak() #strike[#emph[dani]]], ([aP], [a], ([VoiceP], [Voice#linebreak() #emph[me-,o,a]], ([vP], [√#smallcaps[ACTION]], ([vP], ([v], [√srk̯], [v]), [Op#sub[i] ])))))))))))]])]])
+#sublist[#subitem("a", [#gloss((([dani], [#emph[jihie]], [#strong[mesorak].]), ([Danny], [will.be.#smallcaps[SMPL]], [combed.#smallcaps[INTNS.PASS.PRS]])), trans: [“Danny 将（已经）被梳好头。”])])#subitem("b", [#treebox[#stree(([TP], [DP#sub[i]​ #linebreak() #emph[dani]], ([#h(0.6em) ], [T#sub["[Fut]"] #linebreak() #emph[ji-]], ([#h(0.6em) ], [Voice], ([vP], [v#linebreak() #emph[hie]], ([DP#sub[i]​ ], [D], ([NP], [N#linebreak() #strike[#emph[dani]]], ([aP], [a], ([VoiceP], [Voice#linebreak() #emph[me-,o,a]], ([vP], [√#smallcaps[ACTION]], ([vP], ([v], [√srk̯], [v]), [Op#sub[i]​ ])))))))))))]])]])
 
 本节的推导类似于 Doron (2014)，但我因若干理由偏离她的具体实现。第一，如前几章所讨论，Doron 使用的功能中心语是语义原语，驱动语义但不能像句法中心语通常那样直接转化为形态音系，其确切句法职责也不清楚。此外，更具体到形容词性被动，Doron (2014) 使用一个主动 Voice 中心语引入与 EA 相关的中心语 v，后者再引入外部论元。为了产生主动语态动词，她的系统需要一个要求主动 Voice 的较低中心语——即 CAUS——以便 CAUS 引入主动……
 
@@ -356,7 +356,7 @@ Voice−D 与形容词性被动不相容。非正式地说，形容词性被动�
 
 Doron (2014) 把这一差异归因于她认为构成 #emph[heXYiZ] 基础的使役中心语 CAUS 的行为。我使用 Voice+D 的分析也沿同一思路。注意隐含 EA 不在句法上表示；例如它不能创造新的语篇指称。
 
-#exitem("47", [\* #gloss((([nadia], [komanetʃi], [#emph[haj-ta]], [sportait], [#strong[(EA#sub[i] )]], [#emph[muxʃer-et]], [bekfida.], [#strong[hu#sub[i] ]], [asa], [avoda], [tova], [aval], [safag], [harbe], [bikoret]), ([Nadia], [Com\uaneci], [was.#smallcaps[SMPL]-#smallcaps[F]], [athlete.#smallcaps[F]], [], [prepared.#smallcaps[CAUS.PASS]-#smallcaps[F]], [carefully], [he], [did.#smallcaps[SMPL]], [job], [good], [but], [absorbed.#smallcaps[SMPL]], [much], [criticism])), trans: [（字面义：“Nadia Comăneci 是一位训练有素的运动员。他（=Béla Károlyi）干得不错却受到严厉批评。”）])])
+#exitem("47", [\* #gloss((([nadia], [komanetʃi], [#emph[haj-ta]], [sportait], [#strong[(EA#sub[i]​ )]], [#emph[muxʃer-et]], [bekfida.], [#strong[hu#sub[i]​ ]], [asa], [avoda], [tova], [aval], [safag], [harbe], [bikoret]), ([Nadia], [Com\uaneci], [was.#smallcaps[SMPL]-#smallcaps[F]], [athlete.#smallcaps[F]], [], [prepared.#smallcaps[CAUS.PASS]-#smallcaps[F]], [carefully], [he], [did.#smallcaps[SMPL]], [job], [good], [but], [absorbed.#smallcaps[SMPL]], [much], [criticism])), trans: [（字面义：“Nadia Comăneci 是一位训练有素的运动员。他（=Béla Károlyi）干得不错却受到严厉批评。”）])])
 
 最后我按模板汇集额外观察，主要借鉴 Doron (2000)、Doron (2014) 和 Meltzer-Asscher (2011)。
 
@@ -410,9 +410,9 @@ Doron (2000) 论证在这个模板中只有状态变化词根可以作为形容�
   row-gutter: 0.42em,
   table.hline(stroke: 0.75pt),
   [], [解释], [Heads/structure], [EA?], [Form], [(template)],
-  [Adjectives], [stative], [\[√root a#sub["SMPL"] \]], [✗], [#emph[XaYuZ]], [(#emph[XaYaZ])],
-  [], [], [\[√root a#sub["INTNS"] \]], [✗], [#emph[meXuYaZ]], [(#emph[XiY̯eZ])],
-  [], [], [\[√root a#sub["CAUS"] \]], [✗], [#emph[muXYaZ]], [(#emph[heXYiZ])],
+  [Adjectives], [stative], [\[√root a#sub["SMPL"]​ \]], [✗], [#emph[XaYuZ]], [(#emph[XaYaZ])],
+  [], [], [\[√root a#sub["INTNS"]​ \]], [✗], [#emph[meXuYaZ]], [(#emph[XiY̯eZ])],
+  [], [], [\[√root a#sub["CAUS"]​ \]], [✗], [#emph[muXYaZ]], [(#emph[heXYiZ])],
   [Adjectival passives], [resultative], [\[a \[Voice \[√root v\]\]\]], [✓/✗], [#emph[XaYuZ]], [(#emph[XaYaZ])],
   [], [], [\[a \[Voice \[√#smallcaps[ACTION] \[√root v\]\]\]\]], [✓/✗], [#emph[meXuYaZ]], [(#emph[XiY̯eZ])],
   [], [], [\[a \[Voice#text(size: 0.72em, baseline: -0.25em)[+D] \[√root v\]\]\]], [✓], [#emph[muXYaZ]], [(#emph[heXYiZ])],
@@ -482,7 +482,7 @@ CEN 的意义总是与底层动词的意义透明相关。
 
 简单名词在希伯来语中以各种模式存在。我假设这些模式拼出名词化成分小 n 的各变体；可能有几十种。假设分解为词根和名词化成分，简单名词的示例结构如下：
 
-#exitem("58", [#treebox[a. kelev“狗” #stree(([n], [√klb], [n\_XeYeZ])) b. telefon“电话” #stree(([n], [√tlfn], [n\_XeYeZoW]))]])
+#exitem("58", [#treebox[a. kelev“狗” #stree(([n], [√klb], [n#sub[XeYeZ]​])) b. telefon“电话” #stree(([n], [√tlfn], [n#sub[XeYeZoW]​]))]])
 
 在希伯来语中如其他语言一样，派生 CEN 只需在既有 VoiceP 结构之上添加小 n（Hazout 1995; Engelhardt 2000）。由于我的主要兴趣在形态以及它如何反映句法和语义，我不讨论论元在哪里生成的问题（如同在 vP 内作完整 DP，或作为运算符基础生成而完整 DP 附加到名词上，如形容词性被动的内部论元那样）。#footnote[对某些构式名词化成分 n 可能附着得更高，如 \[n TP\]（Alexiadou 2017）。我这里不探讨那样更大的结构；关于该问题的近期综述与综合见 Wood (2020)，关于希伯来语整个小句的名词化见 Kastner (2015)，以及 Kastner & Zu…]
 
@@ -492,7 +492,7 @@ CEN 的意义总是与底层动词的意义透明相关。
 
 众所周知，有些形式在简单解读与 CEN 解读之间有歧义；英语 transmission 和 examination 是著名例子，希伯来语 kibuts 既可指“聚集”（CEN）也可指 kibbutz（简单名词）。我在此勾勒的分析最终是说，在希伯来语中该形式在动词 kibets“聚集”的 CEN (60a) 与直接从词根派生的名词 (60b) 之间有歧义。
 
-#exitem("60", [#sublist[#subitem("a", [#treebox[“以色列国将向犹太移民开放，并接纳流散者的回归。”（《以色列独立宣言》） #stree(([n], [n], ([VoiceP], [Voice], ([#h(0.6em) ], [√#smallcaps[ACTION]], ([vP], ([v], [√k̯bts], [v]), [DP])))))]])#subitem("b", [“据他作证，在 60 年代初，在他于美国开始政治生涯之前，……” #gloss((([#emph[ʃaha]], [sanderz], [kama], [xodaʃim], [be-israel], [ve-#emph[hitnadev]], [be-#strong[kibuts]]), ([stayed.#smallcaps[SMPL]], [Sanders], [a.few], [months], [in-Israel], [and-volunteered.#smallcaps[INTNS.MID]], [in-kibbutz])), trans: [“……Sanders 在以色列待了几个月，在一个基布兹做志愿者。”（链接 2016 年 4 月检索）n \[√k̯bts\] \[n\_"INTNS"\]])])]])
+#exitem("60", [#sublist[#subitem("a", [#treebox[“以色列国将向犹太移民开放，并接纳流散者的回归。”（《以色列独立宣言》） #stree(([n], [n], ([VoiceP], [Voice], ([#h(0.6em) ], [√#smallcaps[ACTION]], ([vP], ([v], [√k̯bts], [v]), [DP])))))]])#subitem("b", [“据他作证，在 60 年代初，在他于美国开始政治生涯之前，……” #gloss((([#emph[ʃaha]], [sanderz], [kama], [xodaʃim], [be-israel], [ve-#emph[hitnadev]], [be-#strong[kibuts]]), ([stayed.#smallcaps[SMPL]], [Sanders], [a.few], [months], [in-Israel], [and-volunteered.#smallcaps[INTNS.MID]], [in-kibbutz])), trans: [“……Sanders 在以色列待了几个月，在一个基布兹做志愿者。”（链接 2016 年 4 月检索）n \[√k̯bts\] \[n#sub[INTNS]​\]])])]])
 
 这一观点与 Arad (2003) 提出的闪米特语形态句法路径中的词根论证相符，她表明名词可以从词根或既有名词派生。在三价提议语境中，动词模板是特殊的：动词领域中的每个功能中心语都有确定性拼出，只有语境异形修正。相反，名词和形容词可以用一系列名词模式派生，也许因为其论元结构没有什么需要标示。数据似乎支持这一点：主动动词模板有五个，而名词模式有几十个（尤其如果我们希望假设像 entsiklopedja“百科全书”这样的借词实例化某个模式）。
 
@@ -506,7 +506,7 @@ CEN 的意义总是与底层动词的意义透明相关。
 
 #sec("5.4", [结论])
 
-本章分析了前几章呈现的既有结构被嵌入文献中提出的被动、形容词和名词中心语之下的案例。架构上的底线是 VoiceP 可以作为进一步派生的输入。如果 Pass、小 a 或小 n 合并在它之上，结果完全可以预测：被动词、形容词性被动或 CEN。形容词和名词化迫使我们使理论稍弱，因为存在看起来像既有模板的独立形容词化成分和名词化成分。例如，我们已看到名词化成分 n\_INTNS 的证据，其输出与名词化既有动词相同 \[n XiY̯e…
+本章分析了前几章呈现的既有结构被嵌入文献中提出的被动、形容词和名词中心语之下的案例。架构上的底线是 VoiceP 可以作为进一步派生的输入。如果 Pass、小 a 或小 n 合并在它之上，结果完全可以预测：被动词、形容词性被动或 CEN。形容词和名词化迫使我们使理论稍弱，因为存在看起来像既有模板的独立形容词化成分和名词化成分。例如，我们已看到名词化成分 n#sub[INTNS]​ 的证据，其输出与名词化既有动词相同 \[n XiY̯e…
 
 这似乎是一个受欢迎的结果，因为我们不会期待希伯来语在架构上与其他语言有根本不同。一旦基本动词构建起来，不同功能中心语可以以可预测结果合并，而且这些派生过程在希伯来语和其他语言中看起来基本相同，这一事实是支持一般路径的有力论据。关于名词系统的相关探索见 Ahdout (in prep)。
 

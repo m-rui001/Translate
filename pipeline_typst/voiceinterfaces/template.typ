@@ -129,12 +129,12 @@
 ]
 
 // ---------- 句法树（CeTZ） ----------
-#let stree(root, grow: 1.55, spread: 0.68, size: 8.6pt) = layout(region => {
+#let stree(root, grow: 1.55, spread: 0.68, size: 8.6pt, pad: 0.11) = layout(region => {
   set text(font: ("Times New Roman", "Noto Serif SC"), size: size)
   set par(first-line-indent: 0pt)
   let c = canvas({
     import draw: *
-    set-style(content: (padding: 0.11, fill: white))
+    set-style(content: (padding: pad, fill: white))
     tree.tree(root, grow: grow, spread: spread)
   })
   let w = measure(c).width

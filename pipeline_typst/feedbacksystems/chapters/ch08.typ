@@ -404,7 +404,8 @@ $= A P[k] A^T + R_v - A P[k] C^T L^T - L C P[k] A^T + L(R_w + C P[k] C^T) L^T.$
 
 令 $R_ epsilon = (R_w + C P [ k ] C^T)$，我们有
 
-#eqn("8.27")[$ P [ k+1 ] = A P [ k ] A^T + R_v - A P [ k ] C^T L^T - L C P [ k ] A^T + L R_ epsilon L^T = A P [ k ] A^T + R_v + (L - A P [ k ] C^T R_ epsilon ^(-1))(R_ epsilon )(L - A P [ k ] C^T R_ epsilon ^(-1))^T - A P [ k ] C^T R_ epsilon ^(-1)C P^T [ k ] A^T. $]
+#eqn("8.27")[$ P [ k+1 ] &= A P [ k ] A^T + R_v - A P [ k ] C^T L^T - L C P [ k ] A^T + L R_ epsilon L^T \
+  &= A P [ k ] A^T + R_v + (L - A P [ k ] C^T R_ epsilon ^(-1))(R_ epsilon )(L - A P [ k ] C^T R_ epsilon ^(-1))^T - A P [ k ] C^T R_ epsilon ^(-1)C P^T [ k ] A^T. $]
 
 为使该表达式最小化，我们选取 $L = A P [ k ] C^T R_ epsilon ^(-1)$，定理得证。
 

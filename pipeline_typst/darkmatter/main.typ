@@ -32,6 +32,7 @@
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.4pt, lang: "zh", region: "cn")
 #set par(justify: true, leading: 0.86em, spacing: 0.82em, first-line-indent: (amount: 2em, all: true))
 #show heading: set text(font: ("Times New Roman", "Noto Sans SC"), weight: "bold")
+#show heading: set block(sticky: true)
 
 #show heading.where(level: 1): it => {
   pagebreak(weak: true)

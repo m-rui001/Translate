@@ -14,7 +14,7 @@
 让我们从最喜欢的简单例子开始。
 
 #ubox("例", [阻尼摆的稳定性])[
-#ufig-box([#image("figures/simple_pend.svg", width: 25%)], caption: none)
+#ufig-box([#image("figures/simple_pend.svg", width: 25%)], caption: [单摆示意图。])
 
 回顾一下，阻尼单摆的运动方程可写为
 
@@ -30,7 +30,7 @@
 
 回顾一下，这个能量函数的等值线就是无阻尼摆的轨道。
 
-#ufig-box([#image("figures/pend_undamped_phase.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/pend_undamped_phase.svg", width: 50%)], caption: [无阻尼单摆的相图。])
 
 证明向下不动点稳定性的一条自然途径，是论证阻尼摆（$b > 0$）的能量（几乎总是）减小，因此系统最终会在最小能量 $E = - m g l$ 处静止，而这种情况出现在 $theta = 2 pi k$。下面我们把这一论证表述得更精确一些。
 
@@ -129,9 +129,9 @@ V \( upright(bold(x)) \) arrow.r oo upright(" whenever ") \| \| upright(bold(x))
 
 而我们已经证明的是 $dot(V) lt.eq 0$。根据 LaSalle 定理，我们只能推断闭环系统将收敛到最大不变集，而这里正是整个同宿轨道：$tilde(E) \( upright(bold(x)) \) = 0$。为了稳定 upright，我们必须切换到 LQR 控制器。
 
-#ufig-box([#image("data/shot_cartpole_swingup_V.png", width: 78%)], caption: none)
+#ufig-box([#image("data/shot_cartpole_swingup_V.png", width: 78%)], caption: [李雅普诺夫函数 $V(bold(x)) = 1/2 tilde(E)^2 (bold(x))$。])
 
-#ufig-box([#image("data/shot_cartpole_swingup_Vdot.png", width: 78%)], caption: none)
+#ufig-box([#image("data/shot_cartpole_swingup_Vdot.png", width: 78%)], caption: [李雅普诺夫函数的时间导数 $dot(V)(bold(x))$。])
 
 从图中可以看到，$dot(V) \( upright(bold(x)) \)$ 最终是一个非常不简单的函数！在接下来的各节中，我们将开发计算工具，以验证这种复杂度系统的李雅普诺夫/LaSalle 条件。
 ]
@@ -171,7 +171,7 @@ V \( upright(bold(x)) \) arrow.r oo upright(" whenever ") \| \| upright(bold(x))
 #ubox("例", [一维系统的吸引域])[
 考虑一阶一维系统 $dot(x) = - x + x^3 .$。我们可以利用图形分析工具快速理解这个系统。
 
-#ufig-box([#image("figures/cubicPolynomialExample.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/cubicPolynomialExample.svg", width: 80%)], caption: [一阶系统 $dot(x) = -x + x^3$ 的图像。])
 
 在原点附近，$dot(x)$ 看起来像 $- x$，而随着我们逐渐远离原点，它越来越像 $x^3$。原点是一个稳定不动点，$plus.minus 1$ 是不稳定不动点。事实上，我们可以从图像上直观推断，原点处稳定不动点的吸引域是 $upright(bold(x)) in \( - 1 \, 1 \)$。让我们看看能否用李雅普诺夫论证来证明这一点。
 
@@ -203,7 +203,7 @@ V \( upright(bold(x)) \) arrow.r oo upright(" whenever ") \| \| upright(bold(x))
 
 绘制 $alpha$ 取若干值时的一维动力学图像，我们可以看到原点的固定点仍然是稳定的，但该固定点的#emph[鲁棒吸引域]（下图中以蓝色阴影表示）小于系统在 $alpha = 1$ 时的吸引域。
 
-#ufig-box([#image("figures/cubicPolynomialExample_gain_uncertainty.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/cubicPolynomialExample_gain_uncertainty.svg", width: 80%)], caption: [不同 $alpha$ 值下原点的鲁棒吸引域（蓝色阴影区域）。])
 
 采用与上面相同的李雅普诺夫候选函数 $V = 1 / 2 x^2$，我们有
 
@@ -225,7 +225,7 @@ V \( upright(bold(x)) \) arrow.r oo upright(" whenever ") \| \| upright(bold(x))
 
 绘制 $alpha$ 取若干值时的一维动力学图像，这一次我们可以看到固定点不一定位于原点；固定点的位置会随 $alpha$ 的取值而移动。但利用不变集论证，我们应当能够保证：如果初始位置靠近原点，不确定系统就会一直保持在原点附近。
 
-#ufig-box([#image("figures/cubicPolynomialExample_additive_uncertainty.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/cubicPolynomialExample_additive_uncertainty.svg", width: 80%)], caption: [加性不确定系统在若干 $alpha$ 值下的一维动力学图像。])
 
 采用与上文相同的李雅普诺夫候选函数 $V = 1 / 2 x^2$，我们有
 
@@ -262,7 +262,7 @@ V \( upright(bold(x)) \) arrow.r oo upright(" whenever ") \| \| upright(bold(x))
 
 在本节中，我们将介绍一些计算方法，用于验证李雅普诺夫条件，甚至用于搜索李雅普诺夫函数本身（的系数）。
 
-如果你设想用数值算法来检验复杂李雅普诺夫函数和复杂动力学系统中的李雅普诺夫条件，首先想到的可能是在大量采样点上计算 $V$ 和 $dot(V)$，并检查 $V$ 是否为正、$dot(V)$ 是否为负。#link("https://github.com/RobotLocomotion/drake/blob/master/systems/analysis/test/lyapunov_test.cc")[这种方法确实有效]，并且有可能结合一些光滑性或正则性假设，将结论推广到采样点之外。（待补：为摆的能量线性规划李雅普诺夫示例添加 Python 绑定。）但在许多情况下，我们能够做得更好------提供优化算法，无需密集采样即可严格验证这些条件对#emph[所有 $upright(bold(x))$] 都成立；这些算法还会为搜索李雅普诺夫函数提供额外的助力。
+如果你设想用数值算法来检验复杂李雅普诺夫函数和复杂动力学系统中的李雅普诺夫条件，首先想到的可能是在大量采样点上计算 $V$ 和 $dot(V)$，并检查 $V$ 是否为正、$dot(V)$ 是否为负。#link("https://github.com/RobotLocomotion/drake/blob/master/systems/analysis/test/lyapunov_test.cc")[这种方法确实有效]，并且有可能结合一些光滑性或正则性假设，将结论推广到采样点之外。但在许多情况下，我们能够做得更好------提供优化算法，无需密集采样即可严格验证这些条件对#emph[所有 $upright(bold(x))$] 都成立；这些算法还会为搜索李雅普诺夫函数提供额外的助力。
 
 === 9.2.1 线性系统
 
@@ -315,7 +315,7 @@ V \( upright(bold(x)) \) arrow.r oo upright(" whenever ") \| \| upright(bold(x))
 
 这只是规定不确定性的一种方式；从几何上看，它描述的是不确定参数空间中的一个多边形（位于 $upright(bold(A))$ 的元素空间中，其中每个 $upright(bold(A))_i$ 都是该多边形的一个顶点）。
 
-#ufig-box([#image("data/affine_combination_of_matrices.svg", width: 50%)], caption: none)
+#ufig-box([#image("data/affine_combination_of_matrices.svg", width: 50%)], caption: [不确定矩阵参数空间中的仿射组合多面体。])
 
 现在我们可以利用
 
@@ -612,7 +612,7 @@ upright("subject to") quad & - dot(cal(B)) \( x \) & upright("is SOS") \,\
 
 为了让问题的数值性质稍好一些，你会看到我在代码中要求 $dot(cal(B)) \( x \)$ 严格负定，并且选择在 $cal(B) \( x \)$ 和 $W \( x \)$ 中只包含偶次单项式。绘制解的结果如下：
 
-#ufig-box([#image("data/cubic_polynomial_outer_approx.svg", width: 90%)], caption: none)
+#ufig-box([#image("data/cubic_polynomial_outer_approx.svg", width: 90%)], caption: [吸引域多项式外部近似的示意：曲线 $f(x)$、$cal(B)(x)$ 与 $W(x)$。])
 
 如你所见，超水平集 $cal(B) \( x \) gt.eq 0$ 是真实吸引域的一个紧致外部近似。当多项式的次数趋于无穷大时，我们预期 $W \( upright(bold(x)) \)$ 将收敛到一个指示函数：在吸引域内取 1，在吸引域外取 0（我们目前离这一目标还很远，但已经通过 $cal(B) \( upright(bold(x)) \) gt.eq 0$ 得到了一个紧致的近似）。
 
@@ -706,7 +706,7 @@ V = RegionOfAttraction(sys, context)
 
 一如既往，请务必打开代码仔细查看。所得李雅普诺夫函数看起来很熟悉（这里用等值线图进行可视化）：
 
-#ufig-box([#image("figures/pend_global_sos.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/pend_global_sos.svg", width: 80%)], caption: [平方和优化得到的全局李雅普诺夫函数（等值线图）。])
 
 果然如此！优化不仅为我们找到了满足李雅普诺夫条件的李雅普诺夫函数系数，而且结果看起来很像机械能。事实上，这个结果比能量还要好一点……其中加入了一些小的额外项，无需调用 LaSalle 定理就能证明指数稳定性。
 ]
@@ -914,7 +914,7 @@ upright("subject to") #h(2em) & V \( upright(bold(x)) \) upright(" is SOS")\
 
 当然，$cal(B) \( upright(bold(x)) \) gt.eq 0$ 现在是不动点 \[110, 122\] 的真实“向后可达集”（BRS）的外近似。同样，\[112\] 中有一些很好的例子，直接以平方和形式给出了这一结果。
 
-接下来这一点有些令人沮丧。显然，通过适当选择 $upright(bold(u))$，$cal(B) \( upright(bold(x)) \)$ 的次水平集是控制不变集。但我们不能（也无法）期望整个估计区域（0-超水平集）都能变成不变集。该估计区域是向后可达集的外近似。（待补：它还不止于此…… =0 会出现在内部某处，而且由于 forall u，它是保守的。）\[123\] 给出了一种从 BRS 中提取多项式控制律的方法；利用原有的 SOS 吸引域工具，可以获得该控制律的内近似。遗憾的是，这种做法是次优的/保守的。虽然我们希望直接在内近似上验证控制-李雅普诺夫条件，但 $exists$ 量词仍然是一个障碍。
+接下来这一点有些令人沮丧。显然，通过适当选择 $upright(bold(u))$，$cal(B) \( upright(bold(x)) \)$ 的次水平集是控制不变集。但我们不能（也无法）期望整个估计区域（0-超水平集）都能变成不变集。该估计区域是向后可达集的外近似。\[123\] 给出了一种从 BRS 中提取多项式控制律的方法；利用原有的 SOS 吸引域工具，可以获得该控制律的内近似。遗憾的是，这种做法是次优的/保守的。虽然我们希望直接在内近似上验证控制-李雅普诺夫条件，但 $exists$ 量词仍然是一个障碍。
 
 === 9.4.4 基于 SOS 的近似动态规划
 
@@ -980,7 +980,7 @@ upright("subject to") quad & ell \( upright(bold(x)) \, upright(bold(u)) \) + fr
 
 我提供了在区间 $upright(bold(x)) in \[ - 1 \, 1 \] .$ 上优化代价函数的代码
 
-#ufig-box([#image("figures/sos_dp_cubic.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/sos_dp_cubic.svg", width: 100%)], caption: [近似动态规划在区间 $bold(x) in [-1, 1]$ 上得到的平方和代价函数。])
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/lyapunov/approximate_dp.ipynb")[在 Colab 中打开笔记本]
 ]
@@ -1117,7 +1117,7 @@ dot(z)_3 & = u_2 . $)
 dot(x)_2 & = - frac(u_1 sin x_3, x_1) \,\
 dot(x)_3 & = - frac(u_1 sin x_3, x_1) - u_2 . $)
 
-#ufig-box([#image("figures/exercises/wheeled_robot.svg", width: 40%)], caption: none)
+#ufig-box([#image("figures/exercises/wheeled_robot.svg", width: 40%)], caption: [带笛卡尔坐标系 $bold(z)$ 与极坐标系 $bold(x)$ 的轮式机器人。])
 
 #enum(numbering: "(a)",
   [对于候选李雅普诺夫函数 $V \( upright(bold(x)) \) = V_1 \( x_1 \) + V_2 \( x_2 \, x_3 \)$，其中 $V_1 \( x_1 \) = 1 / 2 x_1^2$ 且 $V_2 \( x_2 \, x_3 \) = 1 / 2 \( x_2^2 + x_3^2 \)$，计算时间导数 $dot(V)_1 \( upright(bold(x)) \, u_1 \)$ 和 $dot(V)_2 \( upright(bold(x)) \, upright(bold(u)) \)$。],

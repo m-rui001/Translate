@@ -62,6 +62,7 @@
   )
   set heading(numbering: none, outlined: true, bookmarked: true)
   show heading: set text(font: ("Times New Roman", "Noto Sans SC", "Microsoft YaHei"), lang: "zh")
+  show heading: set block(sticky: true)
 
   // 一级标题：章
   show heading.where(level: 1): it => {

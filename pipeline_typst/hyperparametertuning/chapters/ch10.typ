@@ -283,7 +283,7 @@ names(specList$specGeneric_prep$dense_features())
 - `model`：通过 `getModelConf` 指定的模型 A。默认：“dl”。SPOTMisc 后续版本将提供额外的 DNN 模型类型，例如卷积神经网络（CNN）。
 - `nClasses`：分类（多类）中的类别数。指定最后一层（softmax 之前）的单元数。默认：1（二分类）。
 - `resDummy`：若为 TRUE，生成用于测试的虚拟（模拟）结果；若为 FALSE，运行 `keras` 与 `tensorflow` 评估。默认：FALSE。
-- `returnValue`：返回值，可为 “trainingLoss”、“negTrainingAccuracy”、“validationLoss”、“negValidationAccuracy”、“testLoss” 或 “negTestAccuracy”。
+- `returnValue`：返回值，可为 “trainingLoss”、 “negTrainingAccuracy”、 “validationLoss”、 “negValidationAccuracy”、 “testLoss” 或 “negTestAccuracy”。
 - `returnObject`：返回对象，可为 “evaluation”、“model” 或 “pred”。默认：“evaluation”。
 - `shuffle`：逻辑值（是否在每个 epoch 前打乱训练数据 $(X, Y)^("train")$）或字符串（用于 “batch”）。用于函数 `df_to_dataset`。“batch” 是处理层次数据格式（HDF）版本 5 数据限制的特殊选项，它按批次大小分块打乱。默认：FALSE。
 - `testData`：测试数据 $(X, Y)^("test")$，在优化结束时使用函数 `evaluate` 评估损失 $L$ 及模型指标 $psi^("test")$。

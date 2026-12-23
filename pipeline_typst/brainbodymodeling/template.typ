@@ -99,12 +99,19 @@
   ]
 ]
 
+#let fitimg(src, width: 82%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 // 位图插图
 #let figimg(num, cap, src, width: 82%, above: 0.8em) = block(
   width: 100%, breakable: false, above: above, below: 0.85em
 )[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, box(width: width, image(src, width: 100%)))
+  #align(center, fitimg(src, width: width))
   #v(0.3em)
   #figcap(num, cap)
 ]

@@ -1,5 +1,89 @@
 // 第 4 章 交互式证明
 #import "template.typ": *
+#import "@preview/cetz:0.5.3": canvas, draw
+
+#let _gkr-note(body) = block(width: 4.3cm, {
+  set par(first-line-indent: 0pt, justify: false, leading: 0.72em)
+  set text(size: 9.8pt, font: ("Noto Sans SC", "Times New Roman"))
+  body
+})
+
+#let gkr-tree(box: none, note: none) = canvas({
+  import draw: *
+  let edge(a, b) = line(a, b, stroke: (paint: luma(45), thickness: 0.8pt), mark: (end: "stealth", scale: 0.5))
+  let node(x, y, m) = {
+    circle((x, y), radius: 0.27, fill: rgb("#5b8fd6"), stroke: none)
+    content((x, y), text(size: 12pt, fill: white, weight: "bold", m))
+  }
+  let root = (0, 3.15)
+  let l1 = ((-0.85, 2.35), (0.85, 2.35))
+  let l2 = ((-1.55, 1.55), (-0.45, 1.55), (0.45, 1.55), (1.55, 1.55))
+  let lf = ((-1.55, 0.65), (-0.45, 0.65), (0.45, 0.65), (1.55, 0.65))
+  for i in range(4) {
+    let (x, y) = l2.at(i)
+    let (lx, ly) = lf.at(i)
+    edge((lx - 0.07, ly + 0.22), (x - 0.09, y - 0.25))
+    edge((lx + 0.07, ly + 0.22), (x + 0.09, y - 0.25))
+    let pi = if i < 2 { 0 } else { 1 }
+    let p = l1.at(pi)
+    let sx = if calc.rem(i, 2) == 0 { -0.09 } else { 0.09 }
+    edge((x, y + 0.27), (p.at(0) + sx, p.at(1) - 0.25))
+  }
+  edge((l1.at(0).at(0), l1.at(0).at(1) + 0.27), (-0.09, root.at(1) - 0.25))
+  edge((l1.at(1).at(0), l1.at(1).at(1) + 0.27), (0.09, root.at(1) - 0.25))
+  node(root.at(0), root.at(1), [+])
+  for p in l1 { node(p.at(0), p.at(1), [+]) }
+  for p in l2 { node(p.at(0), p.at(1), [×]) }
+  let labs = ($a_1$, $a_2$, $a_3$, $a_4$)
+  for (i, p) in lf.enumerate() {
+    circle(p, radius: 0.26, fill: white, stroke: (paint: luma(60), thickness: 0.9pt))
+    content(p, text(size: 11pt, labs.at(i)))
+  }
+  if box == "l1" { rect((-1.3, 2.0), (1.3, 2.68), stroke: (paint: rgb("#2f6db3"), thickness: 1.1pt), fill: none) }
+  if box == "l2" { rect((-1.95, 1.2), (1.95, 1.9), stroke: (paint: rgb("#2f6db3"), thickness: 1.1pt), fill: none) }
+  if box == "leaves" { rect((-1.95, 0.3), (1.95, 1.02), stroke: (paint: rgb("#2f6db3"), thickness: 1.1pt), fill: none) }
+  if note != none {
+    content((2.2, 2.8), anchor: "north-west", _gkr-note(note))
+  }
+})
+
+#let gkr-circuit() = canvas({
+  import draw: *
+  let edge(a, b) = line(a, b, stroke: (paint: luma(45), thickness: 0.8pt), mark: (end: "stealth", scale: 0.5))
+  let gnode(x, y, m) = {
+    circle((x, y), radius: 0.27, fill: rgb("#5b8fd6"), stroke: none)
+    content((x, y), text(size: 12pt, fill: white, weight: "bold", m))
+  }
+  let xs = (0.4, 1.4, 2.4, 3.4)
+  let yf = 0.55
+  let yl1 = 1.65
+  let y0 = 2.75
+  let top = ((0.9, y0), (2.9, y0))
+  edge((0.4, yl1 + 0.27), (0.72, y0 - 0.25))
+  edge((1.4, yl1 + 0.27), (1.08, y0 - 0.25))
+  edge((2.4, yl1 + 0.27), (2.72, y0 - 0.25))
+  edge((3.4, yl1 + 0.27), (3.08, y0 - 0.25))
+  edge((0.33, yf + 0.24), (0.31, yl1 - 0.25))
+  edge((0.47, yf + 0.24), (0.49, yl1 - 0.25))
+  edge((1.33, yf + 0.24), (1.31, yl1 - 0.25))
+  edge((1.47, yf + 0.24), (1.49, yl1 - 0.25))
+  edge((1.47, yf + 0.22), (2.31, yl1 - 0.25))
+  edge((2.4, yf + 0.26), (2.4, yl1 - 0.25))
+  edge((3.33, yf + 0.24), (3.31, yl1 - 0.25))
+  edge((3.47, yf + 0.24), (3.49, yl1 - 0.25))
+  let vals = ($3$, $2$, $3$, $1$)
+  for (i, x) in xs.enumerate() {
+    circle((x, yf), radius: 0.26, fill: white, stroke: (paint: luma(60), thickness: 0.9pt))
+    content((x, yf), text(size: 11pt, vals.at(i)))
+    gnode(x, yl1, [×])
+  }
+  for p in top { gnode(p.at(0), p.at(1), [×]) }
+  content((4.4, y0), anchor: "west", $W_0(0) = 36, quad W_0(1) = 6$)
+  content((4.4, 1.95), anchor: "west", $W_1(0,0) = 9, quad W_1(0,1) = 4,$)
+  content((4.4, 1.35), anchor: "west", $W_1(1,0) = 6, quad W_1(1,1) = 1$)
+  content((4.4, 0.85), anchor: "west", $W_2(0,0) = 3, quad W_2(0,1) = 2,$)
+  content((4.4, 0.25), anchor: "west", $W_2(1,0) = 3, quad W_2(1,1) = 1$)
+})
 
 #pagebreak(weak: true)
 
@@ -639,15 +723,31 @@ Goldwasser、Kalai 与 Rothblum [129] 描述了一个卓越的交互式证明协
 
 GKR 协议还使用了“连线谓词”的概念，它编码了第 $i+1$ 层的哪些导线对连接到 $C$ 中第 $i$ 层的某个给定门。设 $in_(1,i), in_(2,i) : {0, 1}^(k_i) -> {0, 1}^(k_(i+1))$ 表示这样的函数：以 $C$ 第 $i$ 层某个门的标签 $a$ 为输入，分别输出门 $a$ 的第一个和第二个入邻居的标签。例如，若第 $i$ 层的门 $a$ 计算第 $i+1$ 层的门 $b$ 和 $c$ 之和，则 $in_(1,i)(a) = b$ 且 $in_(2,i)(a) = c$。
 
-定义两个函数 $"add"_i$ 和 $"mult"_i$，将 ${0, 1}^(k_i + 2k_(i+1))$ 映射到 ${0, 1}$，二者共同构成 $C$ 第 $i$ 层的连线谓词。具体而言，这些函数以三个门标签 $(a, b, c)$ 为输入，#zfig("figures/fig4.8.png", [图 4.8：GKR 协议的开始。], width: 80%)
+定义两个函数 $"add"_i$ 和 $"mult"_i$，将 ${0, 1}^(k_i + 2k_(i+1))$ 映射到 ${0, 1}$，二者共同构成 $C$ 第 $i$ 层的连线谓词。具体而言，这些函数以三个门标签 $(a, b, c)$ 为输入，#zfigc(gkr-tree(note: [
+  #text(fill: rgb("#c0392b"), weight: "bold")[P] 以答案（输出）开始对话。
+]), [图 4.8：GKR 协议的开始。])
 
-#zfig("figures/fig4.9.png", [图 4.9：第 1 次迭代将关于电路输出的断言归约为关于前一层门值的多线性扩展（MLE）的断言。], width: 80%)
+#zfigc(gkr-tree(box: "l1", note: [
+  #text(fill: rgb("#2f6db3"), weight: "bold")[V] 发送一系列挑战。\
+  #text(fill: rgb("#c0392b"), weight: "bold")[P] 以关于下一电路层的信息作答。
+]), [图 4.9：第 1 次迭代将关于电路输出的断言归约为关于前一层门值的多线性扩展（MLE）的断言。])
 
-#zfig("figures/fig4.10.png", [图 4.10：一般地，第 $i$ 次迭代将关于第 $i$ 层门值 MLE 的断言归约为关于第 $i+1$ 层门值 MLE 的断言。], width: 80%)
+#zfigc(grid(columns: (auto, auto, auto), column-gutter: 8pt, align: horizon,
+  gkr-tree(box: "l2"),
+  block(width: 2.4cm)[
+    #set par(first-line-indent: 0pt, justify: false, leading: 0.72em)
+    #set text(size: 9.2pt)
+    挑战逐层向下继续，直至抵达输入。
+  ],
+  gkr-tree(box: "leaves"),
+), [图 4.10：一般地，第 $i$ 次迭代将关于第 $i$ 层门值 MLE 的断言归约为关于第 $i+1$ 层门值 MLE 的断言。])
 
-#zfig("figures/fig4.11.png", [图 4.11：在最后一次迭代中，$P$ 对输入的 MLE 作出断言（此处，长度为 $n$、元素属于 $bb(F)$ 的输入被解释为映射 ${0, 1}^(log_2 n) -> bb(F)$ 的函数。由事实 3.5，任何这样的函数都有唯一的 MLE）。$V$ 无需帮助即可检查该断言，因为 $V$ 显式地看到了输入。], width: 80%)
+#zfigc(gkr-tree(box: "leaves", note: [
+  #text(fill: rgb("#c0392b"), weight: "bold")[P] 在最后一轮对输入的多线性扩展（MLE）作出断言。\
+  #text(fill: rgb("#2f6db3"), weight: "bold")[V] 直接检查该断言，因为输入已知。
+]), [图 4.11：在最后一次迭代中，$P$ 对输入的 MLE 作出断言（此处，长度为 $n$、元素属于 $bb(F)$ 的输入被解释为映射 ${0, 1}^(log_2 n) -> bb(F)$ 的函数。由事实 3.5，任何这样的函数都有唯一的 MLE）。$V$ 无需帮助即可检查该断言，因为 $V$ 显式地看到了输入。])
 
-#zfig("figures/fig4.12.png", [图 4.12：示例电路 $C$ 及输入 $x$，以及 $C$ 每一层所对应的函数 $W_i$。注意 $C$ 有两个输出门。], width: 80%)
+#zfigc(gkr-circuit(), [图 4.12：示例电路 $C$ 及输入 $x$，以及 $C$ 每一层所对应的函数 $W_i$。注意 $C$ 有两个输出门。])
 
 当且仅当 $(b, c) = ("in"_("1,i")(a), "in"_("2,i")(a))$ 且门 $a$ 是一个加法门（相应地，乘法门）时返回 1。
 

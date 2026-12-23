@@ -22,7 +22,9 @@
 对 $p = 2$，一般密度的指数（不计 $minus 1$）形如 $(tilde(X) - tilde(mu))^* tilde(Sigma)^(-1) (tilde(X) - tilde(mu))$。进一步，
 #ceq($ [(tilde(X) - tilde(mu))^* tilde(Sigma)^(-1) (tilde(X) - tilde(mu))]^* = (tilde(X) - tilde(mu))^* tilde(Sigma)^(-1) (tilde(X) - tilde(mu)) $)
 因为 $tilde(Sigma)$ 与 $tilde(Sigma)^(-1)$ 都是 Hermitian 的。因此该指数（为 $1 times 1$）是实的且负定的。对 $p = 2$ 与给定协方差矩阵 $tilde(Sigma)$，其显式形式（不计 $minus 1$）为
-#ceq($ Q = 1/4 {3[(x_1 - mu_1)^2 + (y_1 - nu_1)^2] + 2[(x_2 - mu_2)^2 + (y_2 - nu_2)^2] + 2[(x_1 - mu_1)(x_2 - mu_2) + (y_1 - nu_1)(y_2 - nu_2)]}, $)
+#ceq($ &Q \
+    &= 1/4 {3[(x_1 - mu_1)^2 + (y_1 - nu_1)^2] + 2[(x_2 - mu_2)^2 + (y_2 - nu_2)^2] \
+    &quad + 2[(x_1 - mu_1)(x_2 - mu_2) + (y_1 - nu_1)(y_2 - nu_2)]}, $)
 而对 $p = 2$ 与该 $tilde(Sigma)$，一般密度具有如下形式：
 #ceq($ f(tilde(X)) = 1/(4 pi^2) e^(-Q), $)
 其中 $Q$ 如上。设以下为来自 $tilde(N)_2 (tilde(mu)_o, tilde(Sigma))$ 总体、容量 $n = 4$ 的观测样本，其对应协方差矩阵 $tilde(Sigma)$ 如前所指定：
@@ -31,7 +33,9 @@
 #ceq($ overline(tilde(X)) = 1/4 (vec(1, 1 + i) + vec(2 - 3i, i) + vec(2 + i, 3) + vec(i, 2 - i)) = 1/4 vec(5 - i, 6 + i), $)
 #ceq($ overline(tilde(X)) - tilde(mu)_o = 1/4 vec(5 - i, 6 + i) - vec(1 + i, 1 - 2i) = 1/4 vec(1 - 5i, 2 + 9i), $)
 #ceq($ 2 n (overline(tilde(X)) - tilde(mu)_o)^* tilde(Sigma)^(-1) (overline(tilde(X)) - tilde(mu)_o) = (2)(4) 1/4^2 mat(1 + 5i, 2 - 9i) 1/4 mat(3, -(1 + i); -(1 - i), 2) vec(1 - 5i, 2 + 9i) $)
-#ceq($ = 1/8 {3(1 + 5i)(1 - 5i) + 2(2 - 9i)(2 + 9i) - (1 + i)(1 + 5i)(2 + 9i) - (1 - i)(2 - 9i)(1 - 5i)} = 1/8 {3 times 26 + 2 times 85 + 2 times 62} = 46.5. $)
+#ceq($ &= 1/8 {3(1 + 5i)(1 - 5i) + 2(2 - 9i)(2 + 9i) - (1 + i)(1 + 5i)(2 + 9i) - (1 - i)(2 - 9i)(1 - 5i)} \
+    &= 1/8 {3 times 26 + 2 times 85 + 2 times 62} \
+    &= 46.5. $)
 在显著性水平 $alpha = 0.05$ 下检验所述原假设。由于 $chi_(2 p, alpha)^2 = chi_(4, 0.05)^2 = 9.49$ 且 $46.5 > 9.49$，我们拒绝 $H_o$。此情形下的 $p$ 值为 $P r{chi_(2 p)^2 >= 46.5} = P r{chi_4^2 >= 46.5} approx 0$。]
 
 #heading(level: 3, outlined: true, bookmarked: true)[6.2.3　$Sigma$ 已知时涉及均值向量子向量的检验]
@@ -44,20 +48,22 @@
 #ceq($ max_Omega L = e^(-1/2 "tr"(Sigma^(-1) S))/((2 pi)^(n p/2) |Sigma|^(n/2)). quad "(ii)" $)
 现在确定 $mu^((2))$ 的 MLE，它是原假设下唯一未知的量。为此考虑如下展开：
 #ceq($ (overline(X) - mu)' Sigma^(-1) (overline(X) - mu) = [(overline(X)^((1)) - mu_o^((1)))', (overline(X)^((2)) - mu^((2)))'] mat(Sigma^(11), Sigma^(12); Sigma^(21), Sigma^(22)) vec(overline(X)^((1)) - mu^((1)), overline(X)^((2)) - mu^((2))) $)
-#ceq($ = (overline(X)^((1)) - mu_o^((1)))' Sigma^(11) (overline(X)^((1)) - mu_o^((1))) + (overline(X)^((2)) - mu^((2)))' Sigma^(22) (overline(X)^((2)) - mu^((2))) + 2 (overline(X)^((2)) - mu^((2)))' Sigma^(21) (overline(X)^((1)) - mu_o^((1))). quad "(iii)" $)
+#ceq($ = (overline(X)^((1)) - mu_o^((1)))' Sigma^(11) (overline(X)^((1)) - mu_o^((1))) + (overline(X)^((2)) - mu^((2)))' Sigma^(22) (overline(X)^((2)) - mu^((2))) \
+    quad + 2 (overline(X)^((2)) - mu^((2)))' Sigma^(21) (overline(X)^((1)) - mu_o^((1))). quad "(iii)" $)
 注意到 (iii) 中仅有两项涉及 $mu^((2))$，我们有
 #ceq($ partial/(partial mu^((2))) ln L = O => O - 2 Sigma^(22) (overline(X)^((2)) - mu^((2))) - 2 Sigma^(21) (overline(X)^((1)) - mu_o^((1))) = O $)
 #ceq($ => hat(mu)^((2)) = overline(X)^((2)) + (Sigma^(22))^(-1) Sigma^(21) (overline(X)^((1)) - mu_o^((1))). $)
 然后将此 MLE $hat(mu)^((2))$ 代入 (iii) 的各项，得到：
 #ceq($ (overline(X)^((2)) - hat(mu)^((2)))' Sigma^(22) (overline(X)^((2)) - hat(mu)^((2))) = (overline(X)^((1)) - mu_o^((1)))' Sigma^(12) (Sigma^(22))^(-1) Sigma^(21) (overline(X)^((1)) - mu_o^((1))), $)
 #ceq($ 2 (overline(X)^((2)) - hat(mu)^((2)))' Sigma^(21) (overline(X)^((1)) - mu_o^((1))) = -2 (overline(X)^((1)) - mu_o^((1)))' Sigma^(12) (Sigma^(22))^(-1) Sigma^(21) (overline(X)^((1)) - mu_o^((1))) => $)
-#ceq($ (overline(X) - mu)' Sigma^(-1) (overline(X) - mu) = (overline(X)^((1)) - mu_o^((1)))' [Sigma^(11) - Sigma^(12) (Sigma^(22))^(-1) Sigma^(21)] (overline(X)^((1)) - mu_o^((1))) = (overline(X)^((1)) - mu_o^((1)))' Sigma_11^(-1) (overline(X)^((1)) - mu_o^((1))), $)
+#ceq($ (overline(X) - mu)' Sigma^(-1) (overline(X) - mu) &= (overline(X)^((1)) - mu_o^((1)))' [Sigma^(11) - Sigma^(12) (Sigma^(22))^(-1) Sigma^(21)] (overline(X)^((1)) - mu_o^((1))) \
+    &= (overline(X)^((1)) - mu_o^((1)))' Sigma_11^(-1) (overline(X)^((1)) - mu_o^((1))), $)
 因为如 1.3 节所建立，$Sigma_11 = Sigma^(11) - Sigma^(12) (Sigma^(22))^(-1) Sigma^(21)$。因此原假设下 $L$ 的最大值由
 #ceq($ max_(H_o) L = e^(-1/2 "tr"(Sigma^(-1) S) - n/2 (overline(X)^((1)) - mu_o^((1)))' Sigma_11^(-1) (overline(X)^((1)) - mu_o^((1))))/((2 pi)^(n p/2) |Sigma|^(n/2)) $)
 给出，于是 $lambda$ 准则为
-#eqn("6.2.1", $ lambda = frac(max_(H_o) L, max_Omega L) = e^(-n/2 (overline(X)^((1)) - mu_o^((1)))' Sigma_11^(-1) (overline(X)^((1)) - mu_o^((1)))). $)
+#eqn("6.2.9", $ lambda = frac(max_(H_o) L, max_Omega L) = e^(-n/2 (overline(X)^((1)) - mu_o^((1)))' Sigma_11^(-1) (overline(X)^((1)) - mu_o^((1)))). $)
 因此，我们对 $lambda$ 的小值或 $n (overline(X)^((1)) - mu_o^((1)))' Sigma_11^(-1) (overline(X)^((1)) - mu_o^((1))) ~ chi_r^2$ 的大值拒绝 $H_o$，因为 $overline(X)^((1))$ 的期望值与协方差矩阵分别为 $mu_o^((1))$ 与 $Sigma_11 / n$。相应地，准则可表述如下：
-#eqn("6.2.2", $ "拒绝" H_o : mu^((1)) = mu_o^((1)) "（给定），若" u equiv n (overline(X)^((1)) - mu_o^((1)))' Sigma_11^(-1) (overline(X)^((1)) - mu_o^((1))) >= chi_(r, alpha)^2, $)
+#eqn("6.2.10", $ "拒绝" H_o : mu^((1)) = mu_o^((1)) "（给定），若" u equiv n (overline(X)^((1)) - mu_o^((1)))' Sigma_11^(-1) (overline(X)^((1)) - mu_o^((1))) >= chi_(r, alpha)^2, $)
 其中 $P r{chi_r^2 >= chi_(r, alpha)^2} = alpha$。在复 Gaussian 情形中，相应的 $2 tilde(u)$ 将分布为自由度为 $2 r$ 的实卡方随机变量；因此准则为：当 $2 tilde(u)$ 的观测值 $>= chi_(2 r, alpha)^2$ 时拒绝相应的原假设。
 
 #exmp("6.2.4")[设 $4 times 1$ 向量 $X$ 服从实正态分布 $N_4 (mu, Sigma)$，$Sigma > O$。考虑 $mu$ 的一部分被指定的假设。例如，设原假设 $H_o$ 与 $Sigma$ 如下：
@@ -89,9 +95,9 @@
 现在注意到在 $H_o$ 下 $A' mu = 0$，有
 #ceq($ max_(H_o) L = e^(-1/(2 A' Sigma A) sum_(j=1)^n A' X_j X_j' A)/((2 pi)^(n p/2) [A' Sigma A]^(n/2)). quad "(iii)" $)
 由 (i) 至 (iii)，并注意 $A' (sum_(j=1)^n X_j X_j') A = sum_(j=1)^n A' (X_j - overline(X))(X_j - overline(X))' A + n A' (overline(X) overline(X)' A) = A' S A + n A' overline(X) overline(X)' A$，$lambda$ 准则如下：
-#eqn("6.2.3", $ lambda = e^(-n/2 A' overline(X) overline(X)' A / A' Sigma A). $)
+#eqn("6.2.11", $ lambda = e^(-n/2 A' overline(X) overline(X)' A / A' Sigma A). $)
 但因为在 $H_o$ 下 $(sqrt(n))/(sqrt(A' Sigma A)) A' overline(X) ~ N_1 (0, 1)$，我们可以用标准正态变量或卡方变量检验该原假设，因为在 $H_o$ 下 $(n)/(A' Sigma A) A' overline(X) overline(X)' A ~ chi_1^2$。相应地，准则为拒绝 $H_o$：
-#eqn("6.2.4", $ "当" abs(frac(sqrt(n), sqrt(A' Sigma A)) A' overline(X)) >= z_(alpha/2), quad P r{z >= z_beta} = beta, z ~ N_1 (0, 1), $)
+#eqn("6.2.12", $ "当" abs(frac(sqrt(n), sqrt(A' Sigma A)) A' overline(X)) >= z_(alpha/2), quad P r{z >= z_beta} = beta, z ~ N_1 (0, 1), $)
 #ceq($ "或当" u equiv n/(A' Sigma A) (A' overline(X) overline(X)' A) >= chi_(1, alpha)^2, quad P r{chi_1^2 >= chi_(1, alpha)^2} = alpha, u ~ chi_1^2. $)
 
 #exmp("6.2.5")[考虑 $4$ 元实 Gaussian 向量 $X ~ N_4 (mu, Sigma)$，$Sigma > O$，$Sigma$ 如例 6.2.4 所指定，原假设为均值向量 $mu$ 的各分量全部相等，即
@@ -122,13 +128,13 @@
 再次考虑 $X_j ~ N_p (mu, Sigma)$，$Sigma > O$，$j = 1, dots, n$，$X_j$ 相互独立分布，$Sigma$ 假设已知。设 $X_1, dots, X_n$ 的联合密度记为 $L$，则如前所确定，
 #ceq($ L = e^(-1/2 "tr"(Sigma^(-1) S) - n/2 (overline(X) - mu)' Sigma^(-1) (overline(X) - mu))/((2 pi)^(n p/2) |Sigma|^(n/2)), quad "(i)" $)
 其中 $n$ 为样本容量，$S$ 为样本乘积和矩阵。在整个参数空间
-#ceq($ {(mu, Sigma) | Sigma > O "已知", mu = (mu_1, dots, mu_p)}, $)
+#ceq($ {(mu, Sigma) | Sigma > O " 已知", mu = (mu_1, dots, mu_p)}, $)
 中，$mu$ 的 MLE 为样本平均 $overline(X)$。则
 #ceq($ max_Omega L = e^(-1/2 "tr"(Sigma^(-1) S))/((2 pi)^(n p/2) |Sigma|^(n/2)). quad "(ii)" $)
 考虑关于 $mu = (mu_1, dots, mu_p)$ 的如下假设：
 #ceq($ H_o : mu_1 = dots.c = mu_p = nu, quad nu "未知". $)
 则在 $H_o$ 下 $mu$ 的 MLE 为 $hat(mu) = J hat(nu) = J 1/p J' overline(X)$，$J' = (1, dots, 1)$。此 $hat(nu)$ 实际上是 $X_j$（$j = 1, dots, n$）所有分量的全部观测之和除以 $n p$，这等同于把 $overline(X)$ 的全部坐标之和除以 $p$，即 $hat(mu) = 1/p J J' overline(X)$。为计算 $H_o$ 下 $L$ 的最大值，只需将 $hat(mu)$ 代入 (i) 中的 $mu$。相应地，$lambda$ 准则为
-#eqn("6.2.5", $ lambda = frac(max_(H_o) L, max_Omega L) = e^(-n/2 (overline(X) - hat(mu))' Sigma^(-1) (overline(X) - hat(mu))). $)
+#eqn("6.2.13", $ lambda = frac(max_(H_o) L, max_Omega L) = e^(-n/2 (overline(X) - hat(mu))' Sigma^(-1) (overline(X) - hat(mu))). $)
 因此，对 $lambda$ 的小值或 $w equiv n (overline(X) - hat(mu))' Sigma^(-1) (overline(X) - hat(mu))$ 的大值拒绝 $H_o$。下面确定 $v$ 的分布。首先注意
 #ceq($ overline(X) - hat(mu) = overline(X) - 1/p J J' overline(X) = (I_p - 1/p J J') overline(X), $)
 并令
@@ -143,7 +149,7 @@
 其中 $B$ 是与 $U_1$ 相联系的协方差矩阵，因此 $U_1 ~ N_(p-1) (O, B)$，$B > O$。于是 $U_1' B^(-1) U_1 ~ chi_(p-1)^2$，是自由度为 $p - 1$ 的实标量卡方随机变量。因此，计算
 #ceq($ w = overline(X)' (I - 1/p J J') Sigma^(-1) (I - 1/p J J') overline(X) $)
 后，当 $w$ 的观测值满足
-#eqn("6.2.6", $ w >= chi_(p-1, alpha)^2, quad P r{chi_(p-1)^2 >= chi_(p-1, alpha)^2} = alpha, $)
+#eqn("6.2.14", $ w >= chi_(p-1, alpha)^2, quad P r{chi_(p-1)^2 >= chi_(p-1, alpha)^2} = alpha, $)
 时，便拒绝 $H_o : mu_1 = dots.c = mu_p = nu$（$nu$ 未知）。注意此卡方变量的自由度，即 $p - 1$，与 $H_o$ 所约束的参数个数一致。
 
 #exmp("6.2.6")[考虑三元实 Gaussian 总体 $X ~ N_3 (mu, Sigma)$，$Sigma > O$，如例 6.2.1 所指定，使用相同的 $Sigma$ 与相同的观测样本向量检验 $H_o : mu' = (nu, nu, nu)$，即
@@ -153,7 +159,8 @@
 为确定 $w$ 的值，需要计算如下各量：
 #ceq($ 1/3 J J' Sigma^(-1) = 1/3 mat(1/2, 1, 0; 1/2, 1, 0; 1/2, 1, 0), quad Sigma^(-1) 1/3 J J' = 1/3 mat(1/2, 1/2, 1/2; 1, 1, 1; 0, 0, 0), $)
 #ceq($ 1/3 J J' Sigma^(-1) 1/3 J J' = 1/9 mat(3/2, 3/2, 3/2; 3/2, 3/2, 3/2; 3/2, 3/2, 3/2) = 1/6 mat(1, 1, 1; 1, 1, 1; 1, 1, 1), $)
-#ceq($ mat(1/2, 0, 0; 0, 2, -1; 0, -1, 1) - 1/3 mat(1/2, 1, 0; 1/2, 1, 0; 1/2, 1, 0) - 1/3 mat(1/2, 1/2, 1/2; 1, 1, 1; 0, 0, 0) + 1/6 mat(1, 1, 1; 1, 1, 1; 1, 1, 1) = mat(1/3, -1/3, 0; -1/3, 3/2, -7/6; 0, -7/6, 7/6) = (I - 1/3 J J') Sigma^(-1) (I - 1/3 J J'). $)
+#ceq($ mat(1/2, 0, 0; 0, 2, -1; 0, -1, 1) - 1/3 mat(1/2, 1, 0; 1/2, 1, 0; 1/2, 1, 0) - 1/3 mat(1/2, 1/2, 1/2; 1, 1, 1; 0, 0, 0) + 1/6 mat(1, 1, 1; 1, 1, 1; 1, 1, 1) &= mat(1/3, -1/3, 0; -1/3, 3/2, -7/6; 0, -7/6, 7/6) \
+    &= (I - 1/3 J J') Sigma^(-1) (I - 1/3 J J'). $)
 因此，
 #ceq($ w = overline(X)' (I - 1/3 J J') Sigma^(-1) (I - 1/3 J J') overline(X), quad J' = (1, 1, 1) $)
 #ceq($ = 1/5^2 mat(9, 4, 3) mat(1/3, -1/3, 0; -1/3, 3/2, -7/6; 0, -7/6, 7/6) mat(9; 4; 3) = 1/5^2 [9^2 1/3 + 4^2 3/2 + 3^2 7/6 - 2/3 (9)(4) - 14/6 (4)(3)] = 0.38. $)

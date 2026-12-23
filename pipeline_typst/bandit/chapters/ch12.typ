@@ -20,7 +20,8 @@ Exp3 的不良行为之所以发生，是因为重要性加权估计量的方差
 #eqn("(12.2)", $ hat(R)_(n i) = sum_(t=1)^n x_t - sum_(t=1)^n x_(t i) = tilde(L)_n - L_(n i) $)
 
 将上述定义代入式 (12.1) 并整理，相对于臂 $i$ 的遗憾有界为
-#eqn("(12.3)", $ hat(R)_(n i) = tilde(L)_n - L_(n i) = (tilde(L)_n - hat(L)_n) + (hat(L)_n - hat(L)_(n i)) + (hat(L)_(n i) - L_(n i))  & <= log(k)/eta + (tilde(L)_n - hat(L)_n) + (hat(L)_(n i) - L_(n i)) + (eta/2) sum_(j=1)^k hat(L)_(n j) $)
+#eqn("(12.3)", $ hat(R)_(n i) = tilde(L)_n - L_(n i) &= (tilde(L)_n - hat(L)_n) + (hat(L)_n - hat(L)_(n i)) + (hat(L)_(n i) - L_(n i)) \
+  &<= log(k)/eta + (tilde(L)_n - hat(L)_n) + (hat(L)_(n i) - L_(n i)) + (eta/2) sum_(j=1)^k hat(L)_(n j) $)
 
 这意味着可以通过控制 $tilde(L)_n - hat(L)_n$、$hat(L)_(n j) - L_(n j)$ 以及每个 $j$ 的 $hat(L)_(n j)$ 来界定随机遗憾。如承诺的那样，我们现在修改损失估计量。取 $gamma > 0$ 为一个待稍后选择的小常数，并定义有偏估计量
 #eqn("(12.4)", $ hat(Y)_(t i) = (I_(A_t = i) Y_t) / (P_(t i) + gamma) $)
@@ -126,7 +127,8 @@ $ exp(x/(1 + λ)) <= exp(x/(1 + x/2)) <= 1 + x， $
 固定 $t ∈ [n]$，并令 $E_t [ dot ] = E[ dot  | F_t]$ 表示关于 $F_t$ 的条件期望。由引理 12.5 以及假设 $0 <= alpha_(t i) tilde(Y)_(t i) <= 2 lambda_(t i)$，有
 $ exp(alpha_(t i) tilde(Y)_(t i)/(1 + lambda_(t i))) <= 1 + alpha_(t i) tilde(Y)_(t i)， $
 对 $i$ 取这些不等式的乘积，
-#eqn("(12.10)", $ E_(t - 1) exp(sum_(i=1)^k (alpha_(t i) tilde(Y)_(t i))/(1 + lambda_(t i))) &= E_(t - 1)(product_(i=1)^k (1 + alpha_(t i) tilde(Y)_(t i)))  & <= 1 + E_(t - 1)(sum_(i=1)^k alpha_(t i) tilde(Y)_(t i)) = 1 + sum_(i=1)^k alpha_(t i) y_(t i) <= exp(sum_(i=1)^k alpha_(t i) y_(t i)) $)
+#eqn("(12.10)", $ E_(t - 1) exp(sum_(i=1)^k (alpha_(t i) tilde(Y)_(t i))/(1 + lambda_(t i))) &= E_(t - 1)(product_(i=1)^k (1 + alpha_(t i) tilde(Y)_(t i))) \
+  &<= 1 + E_(t - 1)(sum_(i=1)^k alpha_(t i) tilde(Y)_(t i)) = 1 + sum_(i=1)^k alpha_(t i) y_(t i) <= exp(sum_(i=1)^k alpha_(t i) y_(t i)) $)
 其中第二个不等式来自于 $product_(i=1)^k (1 + a_i) = sum_(b ∈ \{0,1\}^k) product_(i=1)^k a_i^(b_i)$，以及假设对 $S ⊆ [k]$ 满足 $|S| > 1$ 时 $E_(t - 1) [product_(i ∈ S) tilde(Y)_(t i)] <= 0$；第三个不等式来自于假设 $E_(t - 1) [tilde(Y)_(t i)] = y_(t i)$，而最后一个不等式来自于 $1 + x <= exp(x)$。定义
 #ceq($ Z_t = exp(sum_(i=1)^k alpha_(t i) (tilde(Y)_(t i)/(1 + lambda_(t i)) - y_(t i))) $)
 并令 $M_t = Z_1 ... Z_t$，$t ∈ [n]$，其中 $M_0 = 1$。由式 (12.10)，$E_(t - 1) [Z_t] <= 1$。因此

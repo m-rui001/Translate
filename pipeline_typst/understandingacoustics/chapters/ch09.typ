@@ -52,9 +52,9 @@
 
 我们之前对理想柔度和惯量的表示类似于理想电容器和电感器；能量可以作为压缩（弹性）势能储存在柔度中，或作为动能储存在惯量中，但它不会被耗散，而在电流流过电阻 $R_"dc"$ 的电路中则可能被耗散。流过电阻的电流 $I$ 与电阻两端电压差 $Delta V$ 之间的关系称为欧姆定律：$I = Delta V / R_"dc"$。电阻是一个（数学上的）实数量（通常被认为是与电流无关的常数#footnote[斯坦福大学电气工程专业学生 William Hewlett 在他的硕士论文中使用了一个电流相关电阻（手电筒灯泡）来稳定音频振荡器电路的振幅。该振荡器后来成为 HP-200。它是原硅谷初创公司 Hewlett-Packard 商业化开发的第一款产品。他们“生产”型号中的前五台被 Walt Disney 购买，用于在动画长片《Fantasia》中制作音效。]），因此电流和电压同相；因此，$phi  = 0$。
 
-电阻器中耗散的时间平均电功率 $chevron.l Pi _"el"chevron.r_t$ 是电流或电压的正定函数。
+电阻器中耗散的时间平均电功率 $chevron.l Pi _"el" chevron.r_t$ 是电流或电压的正定函数。
 
-#eqn("9.5")[$ chevron.l Pi _"el"chevron.r_t = (I Delta V)/2 cos  phi  = (I^2 R_"dc")/2 = (( Delta V)^2)/(2 R_"dc") $]
+#eqn("9.5")[$ chevron.l Pi _"el" chevron.r_t = (I Delta V)/2 cos  phi  = (I^2 R_"dc")/2 = (( Delta V)^2)/(2 R_"dc") $]
 
 正如我们对声学变量所做的那样，$Delta V$ 和 $I$ 用其峰值表示，而不是交流电压表所显示的均方根值。$I(t)$ 与 $Delta V(t)$ 之间的相位角为 $phi$，但由于 $I(t)$ 与 $Delta V(t)$ 同相，$cos  phi  = 1$。无论电流向右还是向左流动都无关紧要；功率将在电阻器中耗散，熵将由不可逆过程产生。电阻器中的这种电功率耗散通常称为焦耳加热，以 James Prescott Joule（1818–1889）命名。
 
@@ -274,7 +274,7 @@ $C_1$ 和 $C_2$ 是积分常数。由于 $v_x(0)$ 必须保持有限，$C_1 = 0$
 
 #eqn("9.34")[$ (partial arrow(E))/(partial t) = 1/(sigma mu) nabla^2 arrow(E) $]
 
-在这种情况下，$delta = (2 / sigma mu omega)^(1) / 2}$ 被称为电磁“趋肤深度”。这里 $mu$ 是磁导率（不是黏度），$sigma$ 是前面在欧姆定律 (9.6) 中引入的同一电导率。
+在这种情况下，$delta = (2 / sigma mu omega)^(1/2)$ 被称为电磁“趋肤深度”。这里 $mu$ 是磁导率（不是黏度），$sigma$ 是前面在欧姆定律 (9.6) 中引入的同一电导率。
 
 == 9.4.3 亥姆霍兹共振器颈部的黏性阻力
 
@@ -304,7 +304,7 @@ $dot(e)_"vis"$ 最右侧的表达式是通过使用式 (9.33) 中黏性穿透深
 
 颈部的表面积 $A_y = pi D_"neck" L = 3.86 times 10^(-3) "m"^2$，因此由于振荡边界层中的黏性阻力而在颈部耗散的时间平均功率为 $<Pi_"vis">_t = dot(e)_"vis" (pi D_"neck" L) = 167.4 mu "W"$。这与 DELTAEC 模型中给出的颈部耗散值 (1E)–(1F) $= 174 mu "W"$ 相当接近。这一微小差异（约 3.7%）源于我们所取的速度平均值未按式 (9.37) 中 $dot(e)_"vis"$ 的 $v_x^2$ 依赖关系进行加权（即积分）。DELTAEC 是正确的。使用图 8.27 的 DELTAEC 模型中的相同结果来计算速度平方的平均值，$<v_x^2> = 0.6818 "m"^2/"s"^2$，因此 $<Pi_"vis">_t = dot(e)_"vis" (pi D_"neck" L) = 170.2 mu "W"$。这一结果更接近正确的 DELTAEC 结果。我们避免了任何积分的求值，但在此过程中对黏性边界层中的耗散建立了基本的理解。
 
-尽管我们尚未推导出由热传导引起的相应单位面积功率耗散 $dot{e}_("th")$，但该策略已在第 9.3.3 节中给出，并在 THERMAL.EXE 动画中进行了演示。#footnote[式 (9.39) 的推导见 G. W. Swift, *Thermoacoustics: A unifying perspective for some engines and refrigerators*, 2nd ed. (Acoust. Soc. Am., 2017); ISBN 978-3-319-66932-8, Chapter 5.1。]
+尽管我们尚未推导出由热传导引起的相应单位面积功率耗散 $dot(e)_("th")$，但该策略已在第 9.3.3 节中给出，并在 THERMAL.EXE 动画中进行了演示。#footnote[式 (9.39) 的推导见 G. W. Swift, *Thermoacoustics: A unifying perspective for some engines and refrigerators*, 2nd ed. (Acoust. Soc. Am., 2017); ISBN 978-3-319-66932-8, Chapter 5.1。]
 
 #eqn("9.39")[$ dot(e) = dot(e)_"vis" + dot(e)_"th" = - rho_m/4 abs(hat(U)/A)^2 delta_nu omega - ((gamma - 1)/(4 gamma)) abs(hat(p)/p_m)^2 delta_kappa omega $]
 
@@ -366,9 +366,9 @@ $dot(e)_"vis"$ 最右侧的表达式是通过使用式 (9.33) 中黏性穿透深
 
 式 (9.45) 中的 $Q_"vis"$ 和式 (9.49) 中的 $Q_"th"$ 的结果可用于估算 500 ml 烧瓶示例的品质因数；该示例用于创建图 8.27 中的 DELTAEC 文件，使用图 9.9 中给出的 $f_o = 241.73$ Hz 处的穿透深度，并按式 (9.41) 所示组合。由此得到 $Q_"vis" = 88$、$Q_"th" = 482$，从而 $Q_"tot" = 74.4$。DELTAEC 模型也给出 $Q = 74.4$。
 
-尽管时间平均辐射功率 $"langle" Pi _"rad" "rangle"_t$ 要到第 12 章才会推导（见式 12.18），但第 8 章的脚注 24 中已经提到过它。#footnote[原文此处为 Footnote 24 in Chap. 8。]
+尽管时间平均辐射功率 $chevron.l Pi _"rad" chevron.r_t$ 要到第 12 章才会推导（见式 12.18），但第 8 章的脚注 24 中已经提到过它。#footnote[原文此处为 Footnote 24 in Chap. 8。]
 
-#eqn("9.50")[$ chevron.l Pi _"radchevron".r_t = pi ( rho _m f^2)/(2c) |hat(U)|^2 $]
+#eqn("9.50")[$ chevron.l Pi _"rad" chevron.r_t = pi ( rho _m f^2)/(2c) |hat(U)|^2 $]
 
 对 $|U_1|^2$ 的依赖意味着，利用式 (9.43) 表示储存能量，就可以很容易地计算辐射“损耗”对品质因数的贡献。
 
@@ -402,7 +402,7 @@ $dot(e)_"vis"$ 最右侧的表达式是通过使用式 (9.33) 中黏性穿透深
 
 值得注意的是，平均自由程与 $overline(v)$ 或 $arrow(v)'$ 无关，因而与温度无关。在更高温度下，粒子运动得更快，但 $V_("swept")$ 也相应更大。
 
-在室温附近，对于大气压下的空气，数密度可由理想气体定律或由摩尔体积和阿伏伽德罗常数计算：$n = rho /m = p m / k_B T approx 2.5 times 10^(25) "particles/m"^3 approx N_A/(22.4 times 10^(-3) "m"^3)$。对于空气，典型分子直径 $D_("air") approx 2 times 10^(-10) "m" = 2 "Å"$，因此 $pi D^2 approx 1.3 times 10^(-19) "m"^2$，从而 $ell approx 2.2 times 10^(-7) "m" = 0.22 "microns"$。使用相同的数值，碰撞之间的时间为 $ell/overline(v) approx 6 times 10^(-10) "seconds"$，或者碰撞率 $dot{n}$ 为 $2 times 10^9/"second" = 2 "GHz"$。在大气压和室温下，每个空气分子每秒经历约二十亿次碰撞。
+在室温附近，对于大气压下的空气，数密度可由理想气体定律或由摩尔体积和阿伏伽德罗常数计算：$n = rho /m = p m / k_B T approx 2.5 times 10^(25) "particles/m"^3 approx N_A/(22.4 times 10^(-3) "m"^3)$。对于空气，典型分子直径 $D_("air") approx 2 times 10^(-10) "m" = 2 "Å"$，因此 $pi D^2 approx 1.3 times 10^(-19) "m"^2$，从而 $ell approx 2.2 times 10^(-7) "m" = 0.22 "microns"$。使用相同的数值，碰撞之间的时间为 $ell/overline(v) approx 6 times 10^(-10) "seconds"$，或者碰撞率 $dot(n)$ 为 $2 times 10^9/"second" = 2 "GHz"$。在大气压和室温下，每个空气分子每秒经历约二十亿次碰撞。
 
 == 9.5.2 理想气体的热导率
 

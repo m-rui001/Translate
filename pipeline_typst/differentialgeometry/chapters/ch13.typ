@@ -85,12 +85,18 @@ Willmore 泛函的临界点曲面 $f$ 的特征是：在 $M$ 边界附近固定�
   设 $f : M -> RR^3$ 是具有单位法向量 $N$ 及沿边界 $partial M$ 的副法向量场 $B$ 的曲面。设 $t |-> f_t$ 是 $f$ 的变分，其变分向量场为
   $ dot(f) = phi N + d f(Z), $
   其中 $phi in C^infinity(M)$，$Z in Gamma(T M)$。则
-  $ (d)/(d t)|_(t=0) cal(W)(f_t) = -integral_M phi(Delta H + 2 H(H^2 - K)) "det" + integral_(partial M) chevron.l B, H^2 Z - H "grad" phi + phi "grad" H chevron.r d s. $
+  $ (d)/(d t)|_(t=0) cal(W)(f_t) &= -integral_M phi(Delta H + 2 H(H^2 - K)) "det" \
+    &quad + integral_(partial M) chevron.l B, H^2 Z - H "grad" phi + phi "grad" H chevron.r d s. $
 ]
 
 #proofbox[
   利用定理 12.18 以及借自那里的记号 $G := "grad" phi$，得到
-  $ (H^2 "det")dot = (2 H (dif_Z H - 1/2 "div" G - phi(2 H^2 - K)) + H^2 (2 H phi + "div" Z)) "det" = (2 H chevron.l "grad" H, Z chevron.r - H "div" G - 2 phi H(H^2 - K) + H^2 "div" Z) "det" = ("div"(H^2 Z) - H "div" G - 2 phi H(H^2 - K)) "det" = ("div"(H^2 Z - H G) + chevron.l "grad" H, "grad" phi chevron.r - 2 phi H(H^2 - K)) "det" = ("div"(H^2 Z - H G) + "div"(phi "grad" H) - phi Delta H - 2 phi H(H^2 - K)) "det" = ("div"(H^2 Z - H G + phi "grad" H) - phi(Delta H + 2 H(H^2 - K))) "det". $
+  $ (H^2 "det")dot &= (2 H (dif_Z H - 1/2 "div" G - phi(2 H^2 - K)) + H^2 (2 H phi + "div" Z)) "det" \
+    &= (2 H chevron.l "grad" H, Z chevron.r - H "div" G - 2 phi H(H^2 - K) + H^2 "div" Z) "det" \
+    &= ("div"(H^2 Z) - H "div" G - 2 phi H(H^2 - K)) "det" \
+    &= ("div"(H^2 Z - H G) + chevron.l "grad" H, "grad" phi chevron.r - 2 phi H(H^2 - K)) "det" \
+    &= ("div"(H^2 Z - H G) + "div"(phi "grad" H) - phi Delta H - 2 phi H(H^2 - K)) "det" \
+    &= ("div"(H^2 Z - H G + phi "grad" H) - phi(Delta H + 2 H(H^2 - K))) "det". $
   结合散度定理 12.7，即得结论。 #h(1fr) □
 ]
 
@@ -134,7 +140,8 @@ $ g : RR^3 \\ {bold(o)} -> RR^3, quad g(bold(p)) = bold(p)/(chevron.l bold(p), b
 复合，得到新曲面
 $ tilde(f) : M -> RR^3, quad tilde(f) = f/(chevron.l f, f chevron.r). $
 计算 $tilde(f)$ 的导数很直接，给出
-$ d tilde(f) = (d f)/(chevron.l f, f chevron.r) - 2 (chevron.l d f, f chevron.r f)/(chevron.l f, f chevron.r^2) = 1/(chevron.l f, f chevron.r) R d f, $
+$ d tilde(f) &= (d f)/(chevron.l f, f chevron.r) - 2 (chevron.l d f, f chevron.r f)/(chevron.l f, f chevron.r^2) \
+  &= 1/(chevron.l f, f chevron.r) R d f, $
 其中对每个 $p in M$，正交 $(3 times 3)$-矩阵 $R(p) in O(3)$ 作用在 $bold(v) in RR^3$ 上为
 $ R(p) bold(v) = bold(v) - 2 (chevron.l f(p), bold(v) chevron.r)/(chevron.l f(p), f(p) chevron.r) f(p). $
 对每个 $p in M$，矩阵 $R(p)$ 是反射，因而反定向。单位法向量的符号取决于定向，因此 $tilde(f)$ 的单位法向量场为
@@ -142,13 +149,17 @@ $ tilde(N) = -R N = (2 chevron.l N, f chevron.r)/(chevron.l f, f chevron.r) f - 
 
 #thm("13.12")[
   在上述情形中，$tilde(f)$ 的诱导度量 $chevron.l dot, dot chevron.r^tilde$、面积形式 $tilde("det")$ 与形状算子 $tilde(A)$ 由
-  $ chevron.l dot, dot chevron.r^tilde = 1/(chevron.l f, f chevron.r^2) chevron.l dot, dot chevron.r, quad tilde("det") = 1/(chevron.l f, f chevron.r^2) "det", quad tilde(A) = -chevron.l f, f chevron.r A + 2 chevron.l N, f chevron.r I $
+  $ chevron.l dot, dot chevron.r^tilde &= 1/(chevron.l f, f chevron.r^2) chevron.l dot, dot chevron.r, \
+    quad tilde("det") &= 1/(chevron.l f, f chevron.r^2) "det", \
+    quad tilde(A) &= -chevron.l f, f chevron.r A + 2 chevron.l N, f chevron.r I $
   给出。
 ]
 
 #proofbox[
   前两个公式直接来自上面的计算。第三个来自
-  $ d tilde(N) = ((2 chevron.l d N, f chevron.r)/(chevron.l f, f chevron.r) - (4 chevron.l N, f chevron.r chevron.l d f, f chevron.r)/(chevron.l f, f chevron.r^2)) f + (2 chevron.l N, f chevron.r)/(chevron.l f, f chevron.r) d f - d N = 2 chevron.l N, f chevron.r d tilde(f) - chevron.l f, f chevron.r d tilde(f) compose A. $
+  $ d tilde(N) &= ((2 chevron.l d N, f chevron.r)/(chevron.l f, f chevron.r) - (4 chevron.l N, f chevron.r chevron.l d f, f chevron.r)/(chevron.l f, f chevron.r^2)) f \
+    &quad + (2 chevron.l N, f chevron.r)/(chevron.l f, f chevron.r) d f - d N \
+    &= 2 chevron.l N, f chevron.r d tilde(f) - chevron.l f, f chevron.r d tilde(f) compose A. $
   #h(1fr) □
 ]
 

@@ -249,7 +249,7 @@ P-hacking、HARKing。两者都会导致积极发现的夸大，即使没有真�
 
 否。我们发现小规模研究效应的原因还有其他几种解释，包括研究间异质性、协变量的影响（例如，规模较小的研究中治疗保真度更高）或机会。
 
-#strong[6。 P 曲线估计什么：我们的荟萃分析中包含的所有研究的真实效果，还是只是所有\_显着\_效应大小的真实效果？]
+#strong[6。 P 曲线估计什么：我们的荟萃分析中包含的所有研究的真实效果，还是只是所有_显着_效应大小的真实效果？]
 
 P 曲线仅估计所有显着效应大小的真实效果。这是当存在研究间异质性时它表现不佳的原因之一。
 
@@ -442,20 +442,20 @@ utils 4.2.0
 
 == E.2　第 4.2 章
 
-#strong[{meta}] 的新版本（版本 5.0-0）最近已发布。我们相应地调整了本章中的代码以避免弃用消息：
+#strong[meta] 的新版本（版本 5.0-0）最近已发布。我们相应地调整了本章中的代码以避免弃用消息：
 
 - `comb.fixed` 和 `comb.random` 参数现在分别称为 `fixed` 和 `random`。
-- 要打印所有研究，现在必须对 #strong[{meta}] 荟萃分析对象使用 `summary` 方法。
+- 要打印所有研究，现在必须对 #strong[meta] 荟萃分析对象使用 `summary` 方法。
 
-在最新版本的#strong[{meta}]（版本7.0-0）中，对`update.meta`的调用现在需要替换为`update`。如果使用已弃用的 `hakn` 参数拟合 `meta` 模型，`update` 现在将生成错误消息。因此，我们在整个指南中将其更改为新的`method.random.ci`参数。这适用于所有荟萃分析功能，例如`metagen`、`metabin`、`metacor`等。
+在最新版本的#strong[meta]（版本7.0-0）中，对`update.meta`的调用现在需要替换为`update`。如果使用已弃用的 `hakn` 参数拟合 `meta` 模型，`update` 现在将生成错误消息。因此，我们在整个指南中将其更改为新的`method.random.ci`参数。这适用于所有荟萃分析功能，例如`metagen`、`metabin`、`metacor`等。
 
 
 == E.3　第7.3章
 
-#strong[{meta}]的新版本（版本5.0-0）最近已发布。我们相应地调整了本章中的代码以避免弃用消息：
+#strong[meta]的新版本（版本5.0-0）最近已发布。我们相应地调整了本章中的代码以避免弃用消息：
 
 - `byvar` 参数现在称为 `subgroup`。
-- 要打印所有研究，现在必须对 #strong[{meta}] 荟萃分析对象使用 `summary` 方法。
+- 要打印所有研究，现在必须对 #strong[meta] 荟萃分析对象使用 `summary` 方法。
 
 
 == E.4　第 12.2.1 章
@@ -465,6 +465,6 @@ utils 4.2.0
 
 == E.5　第12.2.2章
 
-#strong[{netmeta}]的新版本（版本2.0-0）最近已发布。我们相应地调整了本章中的代码以避免错误消息：
+#strong[netmeta]的新版本（版本2.0-0）最近已发布。我们相应地调整了本章中的代码以避免错误消息：
 
-- #strong[{netmeta}] 的最新版本导致`rma.mv` 中实现的 Fisher 评分算法不收敛。此问题涉及 2021 年 10 月 24 日之前安装的 #strong[{dmetar}] 的所有版本。为了避免这个问题，只需#link("https://dmetar.protectlab.org/#installation")[重新安装最新版本的 #strong[{dmetar}]]。
+- #strong[netmeta] 的最新版本导致`rma.mv` 中实现的 Fisher 评分算法不收敛。此问题涉及 2021 年 10 月 24 日之前安装的 #strong[dmetar] 的所有版本。为了避免这个问题，只需#link("https://dmetar.protectlab.org/#installation")[重新安装最新版本的 #strong[dmetar]]。

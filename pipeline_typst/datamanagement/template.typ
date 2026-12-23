@@ -138,9 +138,10 @@
     #align(center, content)
     #v(0.4em)
     #block(width: 88%, inset: (x: 0pt))[
+      #set align(left)
       #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
       #set text(size: 9.1pt)
-      #align(center)[#text(font: ("Times New Roman", "Noto Sans SC"), weight: "bold", size: 8.8pt)[图 #num]　#caption]
+      #text(font: ("Times New Roman", "Noto Sans SC"), weight: "bold", size: 8.8pt)[图 #num]　#caption
     ]
   ]
 }
@@ -180,6 +181,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Times New Roman", "Noto Sans SC"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => block(above: 0.2em, below: 1.0em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 19pt, fill: accent, it)

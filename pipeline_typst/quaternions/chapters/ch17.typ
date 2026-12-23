@@ -12,7 +12,7 @@
 四元数理想同构类的首次处理由 Brandt [Bra28] 给出。设 $B$ 是 $bb(Q)$ 上的四元数代数。在考察 $I subset B$ 的格的类时，我们作出选择，将格视为右模——左侧的考察完全类似，因为映射 $I mapsto overline(I)$ 可以在左、右之间转换。我们称格 $I,J subset.eq B$ 属于同一右类，并记作 $I tilde.eq_R J$，如果存在 $alpha in B^times$ 使得 $alpha I=J$；等价地，当且仅当 $I$ 与 $J$ 作为 $O_R(I)=O_R(J)$ 上的右模同构时，才有 $I tilde.eq_R J$。关系 $tilde.eq_R$ 显然是一个等价关系，而格 $I$ 的类记作 $[I]_R$。
 
 设 $O subset B$ 是一个序。定义 $O$ 的右类集合为
-$ Cls_R O := { [I]_R : I subset B " 可逆且 " O_R(I)=O } $；
+$ Cls_R O := { [I]_R : I subset B " 可逆且 " O_R(I)=O } ；$
 等价地，$Cls_R O$ 是 $B$ 中可逆右 $O$-模的同构类集合。标准对合在 $Cls_R O$ 与类似定义的左类集合 $Cls_L O$ 之间诱导一个双射；下面始终在右侧工作，并经常将 $Cls O := Cls_R O$ 简写为 $Cls O$。
 
 不幸的是，类集合 $Cls O$ 不具有群结构：它只是一个带基点的集合，其指定元素为 $[O]_R$。一个问题是上一章讨论过的乘法相容性。但即使允许在不相容的格之间作乘积，乘积也未必良定义：对于 $alpha in B^times$，格 $I J$ 与 $I alpha J$ 未必属于同一类，这是由于交换律失效所致。（这正是我们写作“$Cls$”而不是“$Cl$”的原因，用以提醒它只是一个类集合。）在第19章中，我们将描述自然出现的结构：格的类之间一个部分定义的乘法，即一个群胚。
@@ -60,7 +60,7 @@ $O_L(I)=alpha^(-1) Mat_n(R) alpha$，其中 $alpha in B^times$；因此以 $alph
 $O_L(I)=Mat_n(R)$。
 
 现在我们遵循 Newman [New72, Theorem II.5]。设 $alpha_1,dots,alpha_m$ 是 $I$ 的 $R$-模生成元。考虑 $n m times n$ 矩阵
-$ A=(alpha_1,dots,alpha_m)^t $。
+$ A=(alpha_1,dots,alpha_m)^t 。$
 通过在 $R$ 上作行约化（厄米特标准形，这是主理想整环上有限生成模结构定理的一部分），存在 $Q in GL_(n m)(R)$ 使得
 $Q A=(beta,0)^t$，其中 $beta in Mat_n(R)$。
 
@@ -546,9 +546,9 @@ $ I subset.eq mat(F, F; 0, 0) M_2(R) plus mat(0, 0; F, F) M_2(R). $
 (b) 证明映射
 $ Cls(O) arrow.r Cls(O'), quad [I] mapsto [I O'] $
 是良定义的、满射，并且纤维有限。［提示：取非零的 $r in R$，使得 $O' subset.eq r^(-1)O$。若 $I O'=I'$，则
-$ I'=I O' subset.eq r^(-1)I subset.eq r^(-1)I' $，
+$ I'=I O' subset.eq r^(-1)I subset.eq r^(-1)I' ，$
 因此
-$ r I' subset.eq I subset.eq I' $，
+$ r I' subset.eq I subset.eq I' ，$
 由此证明 $I$ 只有有限种可能。］
 ]
 
@@ -556,7 +556,7 @@ $ r I' subset.eq I subset.eq I' $，
 设 $O,O' subset.eq B$ 是极大 $R$-序。在本题中，我们证明如下命题：
 
 存在唯一的连接 $O,O'$ 的最小约化范数的整理想 $I$；此外，
-$ nrd(I) = [O : O sect O'] $。
+$ nrd(I) = [O : O sect O'] 。$
 
 (a) 证明该命题是局部的，即该命题在 $R$ 上成立，当且仅当它对 $R_p$ 的每个素理想 $p$ 都成立。
 
@@ -565,14 +565,14 @@ $ nrd(I) = [O : O sect O'] $。
 (c) 假设 $R$ 是带极大理想 $frak(p)$ 的离散赋值环，并且 $B tilde.eq M_2(F)$。证明存在唯一的
 $ alpha in O setminus frak(p)O $
 使得
-$ O' = alpha^(-1) O alpha $，
+$ O' = alpha^(-1) O alpha ，$
 其中唯一性取模于左乘 $O^times$；并证明
 $ I=O a l p h a $
 是连接 $O,O'$ 的具有最小约化范数的唯一整理想。［提示：
-$ N_(GL_2(F))(M_2(R)) = F^times GL_2(R) $。］
+$ N_(GL_2(F))(M_2(R)) = F^times GL_2(R) 。$］
 
 (d) 延续 (c)，证明
-$ nrd(alpha) = [O : O sect O'] $。
+$ nrd(alpha) = [O : O sect O'] 。$
 ［提示：该命题在将 $alpha$ 左乘或右乘 $O^times tilde.eq GL_2(R)$ 后保持不变，因此考察不变因子即可。］［从另一个角度看，参见第 23.5 节。］
 ]
 
@@ -590,24 +590,24 @@ $alpha in (O : I)_R$，
 ▷ 设 $B$ 是 $m a t h b b(Q)$ 上的定四元数代数，且 $O subset B$ 是一个序。
 
 (a) 设 $B_infinity = B tensor_(m a t h b b(Q)) m a t h b b(R)$。证明 $nrd$ 是 $B_infinity$ 上的欧几里得范数，并且 $O$ 在 $B_infinity$ 中离散，且
-$ c o v o l(O) = 4 sqrt(discrd(O)) $。
+$ c o v o l(O) = 4 sqrt(discrd(O)) 。$
 ［因此最好改用 $sqrt(2) nrd$，这样便可严格得到
-$ c o v o l(O) = discrd(O) $。］
+$ c o v o l(O) = discrd(O) 。$］
 
 (b) 设 $K_1,K_2 subset.eq B$ 是包含于 $B$ 中的二次域，且
-$ K_1 sect K_2 = m a t h b b(Q) $。
+$ K_1 sect K_2 = m a t h b b(Q) 。$
 令
-$ S_i = K_i sect O $，
-$ d_i = disc(S_i) $。
+$ S_i = K_i sect O ，$
+$ d_i = disc(S_i) 。$
 证明
-$ (abs(d_1) - 1)(abs(d_2) - 1) ge 4 discrd(O) $。
+$ (abs(d_1) - 1)(abs(d_2) - 1) ge 4 discrd(O) 。$
 ［提示：写成 $S_i = m a t h b b(Z)[alpha_i]$，并考察序
-$ m a t h b b(Z) chevron.l alpha_1, alpha_2 chevron.r $。］
+$ m a t h b b(Z) chevron.l alpha_1, alpha_2 chevron.r 。$］
 
 (c) 证明：若 $alpha_1,alpha_2 in O$ 满足
-$ nrd(alpha_1), nrd(alpha_2) < discrd(O)/2 $，
+$ nrd(alpha_1), nrd(alpha_2) < discrd(O)/2 ，$
 则
-$ alpha_1 alpha_2 = alpha_2 alpha_1 $。
+$ alpha_1 alpha_2 = alpha_2 alpha_1 。$
 ]
 
 #exer("17.8")[
@@ -616,22 +616,22 @@ $ alpha_1 alpha_2 = alpha_2 alpha_1 $。
 
 #exer("17.9")[
 设 $R$ 是满足 $\#{Cl}(R)=1$ 的整体环，即每个分式 $R$-理想都是主理想
-$ a = a R $。
+$ a = a R 。$
 进一步假设 $\#{Cls}(O)=1$。设 $alpha in O$ 满足 $nrd(alpha) ne 0$，并且分解
-$ nrd(alpha) = pi_1 pi_2 dots pi_r in R $，
+$ nrd(alpha) = pi_1 pi_2 dots pi_r in R ，$
 其中 $pi_i in R$ 是两两不相伴的非零素元（等价地，$pi_i R$ 是两两不同的非零素理想）。
 
 (a) 证明存在 $v a r p i_1,v a r p i_2,dots,v a r p i_r in O$，使得
 $ alpha = v a r p i_1 v a r p i_2 dots v a r p i_r $
 且对所有 $i=1,dots,r$，有
-$ nrd(v a r p i_i)R = pi_i R $。
+$ nrd(v a r p i_i)R = pi_i R 。$
 
 (b) 证明任何其他这样的分解都具有如下形式：
-$ alpha = (v a r p i_1 gamma_1)(gamma_1^(-1) v a r p i_2 gamma_2) dots (gamma_(r-1)^(-1) v a r p i_r) $，
+$ alpha = (v a r p i_1 gamma_1)(gamma_1^(-1) v a r p i_2 gamma_2) dots (gamma_(r-1)^(-1) v a r p i_r) ，$
 其中 $gamma_1,dots,gamma_r in O^times$。
 
 (c) 假设 $nrd(O^times)=R^times$。细化 (a)，证明可以得到更强的结论：存在 $v a r p i_i$，使得对所有 $i$，
-$ nrd(v a r p i_i) = pi_i $。
+$ nrd(v a r p i_i) = pi_i 。$
 
 ［这推广了定理 11.4.8。］
 ]
@@ -640,12 +640,12 @@ $ nrd(v a r p i_i) = pi_i $。
 我们已经看到，判别式为 $2$（赫尔维茨序）和判别式为 $3$（习题 11.11）的（定）四元数代数中的极大序关于范数是欧几里得的，特别地，它们具有平凡的右类集。
 
 (a) 证明判别式为 $5,7,13$ 的四元数代数中的极大序 $O$ 满足
-$ \#{Cls}(O)=1 $。
+$ \#{Cls}(O)=1 。$
 
 (b) 推出以下四元二次型是乘法的且是普适的，即表示所有正整数：
 $ t^2 + t x + t y + t z + x^2 + x y + x z + 2y^2 - y z + 2z^2, $
 $ t^2 + t z + x^2 + x y + 2y^2 + 2z^2, $
-$ t^2 + t y + t z + 2x^2 + x y + 2x z + 2y^2 + y z + 4z^2 $。
+$ t^2 + t y + t z + 2x^2 + x y + 2x z + 2y^2 + y z + 4z^2 。$
 
 (c) 证明对于判别式 $7,13$，极大序关于范数不是欧几里得的。
 
@@ -656,7 +656,7 @@ $ t^2 + t y + t z + 2x^2 + x y + 2x z + 2y^2 + y z + 4z^2 $。
 在本题中，我们证明主双边理想群 $PIdl(O)$ 不一定是序的可逆分式 $O$-理想群 $Idl(O)$ 的正规子群。
 
 设
-$ B = (-1,-1 v e r t m a t h b b(Q)) $，
+$ B = (-1,-1 v e r t m a t h b b(Q)) ，$
 且设 $O subset.eq B$ 是赫尔维茨序。令
 $ O' = m a t h b b(Z) + 5O = O(5) $
 （参见习题 18.6）。证明
@@ -676,29 +676,29 @@ $ Nm_(B|m a t h b b(Q))(x_1 alpha_1 + dots + x_n alpha_n) in m a t h b b(Q)[x_1,
 是 $n$ 次齐次多项式。
 
 (c) 证明存在 $C in m a t h b b(Z)_(>0)$，使得对所有 $t>0$ 及所有满足 $abs(x_i) le t$ 的 $x in m a t h b b(Z)^n$，都有
-$ abs(Nm_(B|F)(x_1 alpha_1 + dots + x_n alpha_n)) le C t^n $。
+$ abs(Nm_(B|F)(x_1 alpha_1 + dots + x_n alpha_n)) le C t^n 。$
 
 (d) 设 $I subset.eq O$ 是一个格。取 $s in m a t h b b(Z)$，使得
-$ s^n le N(I) = \#(O/I) le (s+1)^n $。
+$ s^n le N(I) = \#(O/I) le (s+1)^n 。$
 
 运用鸽巢原理，证明存在
-$ alpha = sum_i x_i alpha_i in I $，
+$ alpha = sum_i x_i alpha_i in I ，$
 其中 $x_i in m a t h b b(Z)$ 且对所有 $i$ 都有
-$ abs(x_i) le 2(s+1) $。
+$ abs(x_i) le 2(s+1) 。$
 
 (e) 证明
-$ N(alpha O) le 2^n(s+1)^n C $，
+$ N(alpha O) le 2^n(s+1)^n C ，$
 并推出
-$ \#(I/alpha O) le 4^n C $。
+$ \#(I/alpha O) le 4^n C 。$
 
 (f) 令
-$ M = (4^n C)! $，
+$ M = (4^n C)! ，$
 证明
-$ M I subset.eq alpha O $，
+$ M I subset.eq alpha O ，$
 从而
-$ M O subset.eq I' subset.eq O $，
+$ M O subset.eq I' subset.eq O ，$
 其中
-$ I' = (M alpha^(-1))I $。
+$ I' = (M alpha^(-1))I 。$
 证明 $I'$ 的可能性只有有限多个，进而证明包含于 $O$ 的格的右类只有有限多个，并因此
-$ \#{Cls}(O) < infinity $。
+$ \#{Cls}(O) < infinity 。$
 ]

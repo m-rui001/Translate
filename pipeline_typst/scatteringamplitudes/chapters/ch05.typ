@@ -80,7 +80,7 @@ $ \( sigma^mu \)_(alpha dot(alpha)) \( macron(sigma)_mu \)^(dot(beta) beta) = 2 
   $ gamma_(upright("ch"))^5 = U gamma^5 U^dagger = mat(delim: "(", - upright(bold(1))_2, 0; 0, upright(bold(1))_2) thin . $
   最后，手征表示中狄拉克方程的解为
   $ U u_(+) = (0 \, 0 \, sqrt(k^(+)) \, upright(e)^(upright(i) phi.alt) sqrt(k^(-)))^top thin \, #h(2em) U u_(-) = (sqrt(k^(-)) upright(e)^(- upright(i) phi.alt) \, - sqrt(k^(+)) \, 0 \, 0)^top thin \, $
-  对 $v_plus.minus$ similarly 成立。
+  对 $v_plus.minus$ 同样成立。
 
 + 在手征表示~(5.16) 中，四个狄拉克矩阵的乘积为
   $ gamma^mu gamma^nu gamma^rho gamma^tau = mat(delim: "(", sigma^mu macron(sigma)^nu sigma^rho macron(sigma)^tau, 0; 0, macron(sigma)^mu sigma^nu macron(sigma)^rho sigma^tau; #none) thin . $
@@ -115,8 +115,7 @@ $ \( sigma^mu \)_(alpha dot(alpha)) \( macron(sigma)_mu \)^(dot(beta) beta) = 2 
 + 任意 $N_c times N_c$ 复矩阵 $M$ 都可以分解为单位矩阵
   $upright(bold(1))_(N_c)$ 与 $s u \( N_c \)$ 生成元 $T^a$（其中
   $a = 1 \, dots.h \, N_c^2 - 1$）之和，
-  $ M = m_0 thin upright(bold(1))_(N_c) + m_a thin T^a thin . $ 如同
-  usual，重复的指标要对其求和。展开式的系数可以通过两边分别乘以
+  $ M = m_0 thin upright(bold(1))_(N_c) + m_a thin T^a thin . $ 如常，重复的指标要对其求和。展开式的系数可以通过两边分别乘以
   $upright(bold(1))_N$ 和 $T^a$ 并取迹来得到。利用 $T^a$ 的无迹性以及
   $upright(T r) T^a T^b = delta^(a b)$，我们得到
   $m_0 = upright(T r) \( M \) \/ N_c$ 以及
@@ -156,7 +155,7 @@ $ \( sigma^mu \)_(alpha dot(alpha)) \( macron(sigma)_mu \)^(dot(beta) beta) = 2 
 ]
 
 #heading(level: 2, numbering: none)[练习 1.5：旋量恒等式]
-恒等式 a) 和 b) 可以直接由 bra-ket 记号的定义以及用泡利矩阵表示的
+恒等式 a) 和 b) 可以直接由左矢--右矢记号的定义以及用泡利矩阵表示的
 $gamma^mu$ 的表达式得到，
 $ \[ i \| gamma^mu \| j chevron.r = mat(delim: "(", 0, tilde(lambda)_i; #none) dot.op mat(delim: "(", 0, sigma^mu; macron(sigma)^mu, 0; #none) dot.op vec(lambda_j, 0, ) = \( tilde(lambda)_i \)_(dot(alpha)) \( macron(sigma)^mu \)^(dot(alpha) alpha) \( lambda_j \)_alpha thin \, $
 $ chevron.l i \| gamma^mu \| j \] = mat(delim: "(", lambda_i, 0; #none) dot.op mat(delim: "(", 0, sigma^mu; macron(sigma)^mu, 0; #none) dot.op vec(0, tilde(lambda)_j, ) = lambda_i^alpha \( sigma^mu \)_(alpha dot(alpha)) tilde(lambda)_j^(dot(alpha)) thin . $
@@ -308,7 +307,7 @@ $U \( 1 \)$ 部分在这里相消了。
 
 #equnnum[$ V_4 = frac(upright(i) g^2, 2) upright(T r) (T^a T^b T^c T^d) thin #scale(x: 120%, y: 120%)[\[] 2 \( epsilon.alt_1 dot.op epsilon.alt_2 \) \( epsilon.alt_3 dot.op epsilon.alt_4 \) - \( epsilon.alt_1 dot.op epsilon.alt_3 \) \( epsilon.alt_2 dot.op epsilon.alt_4 \) $]
 $ #h(2em) - \( epsilon.alt_1 dot.op epsilon.alt_4 \) \( epsilon.alt_2 dot.op epsilon.alt_3 \) #scale(x: 120%, y: 120%)[\]] + upright("cyclic") thin \, $
-这就是式~(附录 A)中所引用的结果。
+这就是式 (1.150) 中所引用的结果。
 
 #heading(level: 2, numbering: none)[习题 1.9：独立的胶子分振幅]
 a) 考虑宇称和循环性，我们有如下独立的四胶子树级振幅：
@@ -341,7 +340,7 @@ $A_5^(upright("tree")) \( 1^(-) \, 2^(+) \, 3^(+) \, 4^(+) \, 5^(+) \)$、$A_5^(
 
 #heading(level: 2, numbering: none)[习题
 1.10：$overline(upright("MHV"))_3$ 振幅]
-利用式~(附录 A) 中的三点顶点，我们得到
+利用式 (1.150) 中的三点顶点，我们得到
 
 $ A_3^(upright("tree")) (1^(+) \, 2^(+) \, 3^(-)) = & frac(upright(i) g, sqrt(2)) #scale(x: 120%, y: 120%)[{] \( epsilon.alt_(+ \, 1) dot.op epsilon.alt_(+ \, 2) \) thin \( p_1 - p_2 \) dot.op epsilon.alt_(- \, 3)\ & + \( epsilon.alt_(+ \, 2) dot.op epsilon.alt_(- \, 3) \) thin \( p_2 - p_3 \) dot.op epsilon.alt_(+ \, 1) + \( epsilon.alt_(- \, 3) dot.op epsilon.alt_(+ \, 1) \) thin \( p_3 - p_1 \) dot.op epsilon.alt_(+ \, 2) #scale(x: 120%, y: 120%)[}] thin . $
 
@@ -1134,7 +1133,7 @@ $ Z = (Z_1 thin Z_2 thin Z_3 thin Z_4) thin \, quad upright("其中") quad Z_i =
 于是我们可以读出 $lambda_(i alpha)$，并通过
 $chevron.l i j chevron.r = - lambda_(i alpha) epsilon.alt^(alpha beta) lambda_(j beta)$
 计算所有的 $chevron.l i j chevron.r$。我们对 $epsilon.alt^(alpha beta)$
-的约定见习题~附录 A。例如，我们有
+的约定见习题 1.1。例如，我们有
 $ chevron.l 1 2 chevron.r = - \( 1 med 0 \) dot.op mat(delim: "(", 0, - 1; 1, 0; #none) dot.op vec(0, 1, ) = 1 thin . $
 对所有的 $chevron.l i j chevron.r$ 重复这一过程，我们得到
 $ chevron.l 1 2 chevron.r = chevron.l 1 3 chevron.r = chevron.l 1 4 chevron.r = 1 thin \, quad chevron.l 2 3 chevron.r = - 1 / y thin \, quad chevron.l 2 4 chevron.r = y thin \, quad chevron.l 3 4 chevron.r = frac(1 + y^2, y) thin . $
@@ -1160,7 +1159,7 @@ $ s_12 = x^2 thin \, #h(2em) s_23 = - frac(x^2, 1 + y^2) thin . $
 $s_34 = s_12$。 我们通过
 $p_i^mu = - lambda_(i alpha) epsilon.alt^(alpha beta) \( sigma^mu \)_(beta dot(beta)) tilde(lambda)_i^(dot(beta))$
 由 $lambda_(i alpha)$ 和 $tilde(lambda)_i^(dot(alpha))$ 得到动量
-$p_i^mu$。关于 $sigma^mu$ 的约定见习题~附录 A。我们得到
+$p_i^mu$。关于 $sigma^mu$ 的约定见习题 1.1。我们得到
 $ p_1^mu = x / 2 vec(- 1, 0, 0, - 1) thin \, #h(2em) p_2^mu = x / 2 vec(- 1, 0, 0, 1) thin \, #h(2em) p_3^mu = x / 2 vec(1, frac(2 y, 1 + y^2), 0, frac(1 - y^2, 1 + y^2)) thin \, $
 以及 $p_4 = - p_1 - p_2 - p_3$。该参数化描述了两个入射粒子，其动量分别为
 $- p_1$ 和 $- p_2$，在质心系中沿 $z$ 轴运动，能量为
@@ -1213,7 +1212,7 @@ $ = #scale(x: 120%, y: 120%)[\(] - p^2 - upright(i) 0 #scale(x: 120%, y: 120%)[\
 $ p_1 = x_2 - x_1 thin \, quad quad p_2 = x_3 - x_2 thin \, quad quad p_3 = x_1 - x_3 thin . $
 注意，动量守恒（$p_1 + p_2 + p_3 = 0$）在对偶坐标下自动满足。
 
-#fig-box("5.1", "/figures/chextra_solutions_01.pdf", [三角形费曼积分 $F_3$ 的图示，$F_3$ 由 eq.~(4.18)
+#fig-box("5.1", "/figures/chextra_solutions_01.pdf", [三角形费曼积分 $F_3$ 的图示，$F_3$ 由式~(4.18)
 
 定义。我们在每个内部边旁写上对应的动量。箭头表示动量的方向。图的边将空间划分为四个区域，并用对偶坐标
 
@@ -1240,11 +1239,11 @@ $ F_3 = Gamma \( 1 + epsilon.alt \) integral_0^oo frac(upright(d) alpha_1 uprigh
 #heading(level: 2, numbering: none)[习题 4.3：Log-Gamma 函数的泰勒级数]
 #block[
 #set enum(numbering: "a)", start: 1)
-+ digamma 函数的递推关系可由 $Gamma$ 函数的递推关系~(4.23) 得到。
++ 双伽马函数的递推关系可由 $Gamma$ 函数的递推关系~(4.23) 得到。
   对后式求导，并在两边同除以 $x Gamma \( x \)$，得到
   $ frac(Gamma' \( x + 1 \), Gamma \( x + 1 \)) = 1 / x + frac(Gamma' \( x \), Gamma \( x \)) thin \, $
   其中我们用到了 $x Gamma \( x \) = Gamma \( x + 1 \)$。 与 (4.29) 中
-  digamma 函数的定义比较，可将上式改写为
+  双伽马函数的定义比较，可将上式改写为
   $ psi \( x + 1 \) = 1 / x + psi \( x \) thin . $
   我们从 $psi \( x + n \)$（$n in bb(N)$）出发递归地应用 (5.284)，
   $ psi \( x + n \) & = frac(1, x + n - 1) + psi \( x + n - 1 \)\ & = frac(1, x + n - 1) + frac(1, x + n - 2) + psi \( x + n - 2 \)\ & = sum_(s = 1)^n frac(1, x + n - s) + psi \( x \) thin . $
@@ -1264,7 +1263,7 @@ $ F_3 = Gamma \( 1 + epsilon.alt \) integral_0^oo frac(upright(d) alpha_1 uprigh
 + 双伽马函数的级数表示~(4.31) 允许我们计算泰勒展开~(4.28) 中的高阶导数，
   $ frac(upright(d)^n, upright(d) x^n) log Gamma \( 1 + x \) #scale(x: 240%, y: 240%)[\|]_(x = 0) & = frac(upright(d)^(n - 1), upright(d) x^(n - 1)) psi \( 1 + x \) #scale(x: 240%, y: 240%)[\|]_(x = 0)\ & = \( - 1 \)^n thin \( n - 1 \) ! thin sum_(k = 0)^oo frac(1, \( 1 + k \)^n) thin \, $
   其中 $n gt.eq 2$。 通过将求和指标改为
-  $k' = k + 1$，我们在最后一行识别出 (4.26) 中给出的黎曼 zeta 常数
+  $k' = k + 1$，我们在最后一行识别出 (4.26) 中给出的黎曼 $zeta$ 常数
   $zeta_n$ 的定义。将 (5.289) 代入 (4.28) 并最终化简，得到 (4.24)。
 ]
 
@@ -1492,8 +1491,7 @@ $\[ u \, v \] + \[ v \, u \]$ 中认出 $log u log v$
 $ cal(S) #scale(x: 120%, y: 120%)[\[] f_1 \( u \, v \) #scale(x: 120%, y: 120%)[\]] = cal(S) #scale(x: 120%, y: 120%)[\[] - upright(L i)_2 \( u \) - upright(L i)_2 \( v \) - log u log v #scale(x: 120%, y: 120%)[\]] thin \, $
 该表达式在符号层面上与(4.112)中 $f_2 \( u \, v \)$ 的表达式一致。
 
-#heading(level: 2, numbering: none)[Exercise 4.11: 无质量的二圈 kite
-积分]
+#heading(level: 2, numbering: none)[习题 4.11：无质量的二圈风筝图积分]
 我们定义该积分族为
 $ G_(a_1 \, a_2 \, a_3 \, a_4 \, a_5)^(upright("kite")) := integral frac(upright(d)^D k_1, upright(i) pi^(D \/ 2)) frac(upright(d)^D k_2, upright(i) pi^(D \/ 2)) frac(1, D_1^(a_1) D_2^(a_2) D_3^(a_3) D_4^(a_4) D_5^(a_5)) thin \, $
 其中逆传播子 $D_i$ 由以下公式给出#footnote[在~4 章中，我们将逆传播子写作
@@ -1528,7 +1526,7 @@ $epsilon.alt = 0$ 附近展开，最终得到（4.130）。
 
  
 
-#heading(level: 2, numbering: none)[Exercise 4.13:
+#heading(level: 2, numbering: none)[习题 4.13：
 ”$upright(d) log$”形式的质量气泡被积函数，其中 $D = 2$]
 我们从（4.170）第一行中的被积函数 $omega_(1 \, 1)$ 出发。我们使用参数化
 $k = beta_1 p_1 + beta_2 p_2$，其中
@@ -1573,14 +1571,14 @@ $ upright(d) log \( tau_1 \) thin upright(d) log \( tau_2 \) = (frac(partial tau
 $k_(+) = beta_1^(+) thin p_1 + beta_2^(+) thin p_2$，其中 $beta_1^(+)$
 由 (5.362) 给出，且 $beta_2^(+) = x \/ beta_1^(+)$。此时我们有
 $ \( k - k_(+) \)^2 = s / 2 thin #scale(x: 180%, y: 180%)[\[] 2 x + beta_1 + beta_2 + 2 beta_1 beta_2 + \( beta_1 - beta_2 \) sqrt(1 - 4 x) #scale(x: 180%, y: 180%)[\]] thin . $
-将 eqs.~(5.367) 和~(5.358) 代入 (5.365)，再将后者代入
-(5.366)。对结果进行化简（可能借助计算机代数系统）后得到
+将式~(5.367) 和~(5.358) 代入 (5.365)，再将后者代入
+(5.366)。对结果进行化简（可借助计算机代数系统）后得到
 $ frac(1, s thin sqrt(1 - 4 x)) thin upright(d) log \( tau_1 \) thin upright(d) log \( tau_2 \) = 1 / s thin frac(upright(d) beta_1 thin upright(d) beta_2, \( beta_1 beta_2 - x \) #scale(x: 120%, y: 120%)[\[] \( 1 + beta_1 \) \( 1 + beta_2 \) - x #scale(x: 120%, y: 120%)[\]]) thin \, $
 这与 (5.359) 中 $omega_(1 \, 1)$ 的表达式一致，正如所断言的那样。
 
  
 
-#heading(level: 2, numbering: none)[Exercise 4.14:
+#heading(level: 2, numbering: none)[习题 4.14：
 具有双极点被积函数：$D = 4$ 中的两圈"风筝图"]
 我们用由它们的旋量构造的两个动量补充 $p_1$ 和 $p_2$，
 $ p_3^mu = 1 / 2 chevron.l 1 \| gamma^mu \| 2 \] thin \, quad p_4^mu = 1 / 2 chevron.l 2 \| gamma^mu \| 1 \] thin \, $
@@ -1589,7 +1587,7 @@ $ p_3^mu = 1 / 2 chevron.l 1 \| gamma^mu \| 2 \] thin \, quad p_4^mu = 1 / 2 che
 $ k_1^mu = sum_(i = 1)^4 a_i thin p_i^mu thin \, #h(2em) k_2^mu = sum_(i = 1)^4 b_i thin p_i^mu thin \, $
 并将积分变量由 $k_1^mu$ 和 $k_2^mu$ 换成 $a_i$ 和 $b_i$。 在 (5.350)
 中定义的逆传播子由下式给出
-$  & D_1 = (a_3 a_4 - a_1 a_2) s thin \, #h(2em) #h(2em) & D_2 = (a_3 a_4 - a_1 a_2 + a_1 + a_2 - 1) s thin \,\ D_3 = (b_3 b_4 - b_1 b_2) s thin \, #h(2em) #h(2em) & D_4 = (b_3 b_4 - b_1 b_2 - b_1 - b_2 - 1) s thin \,\ \ & thin D_5 = (a_3 a_4 - a_1 a_2 + b_3 b_4 - b_1 b_2 + a_3 b_4 + a_4 b_3 - a_1 b_2 - a_2 b_1) s thin . $
+$ & D_1 = (a_3 a_4 - a_1 a_2) s thin \, \ & D_2 = (a_3 a_4 - a_1 a_2 + a_1 + a_2 - 1) s thin \, \ & D_3 = (b_3 b_4 - b_1 b_2) s thin \, \ & D_4 = (b_3 b_4 - b_1 b_2 - b_1 - b_2 - 1) s thin \, \ & D_5 = (a_3 a_4 - a_1 a_2 + b_3 b_4 - b_1 b_2 + a_3 b_4 + a_4 b_3 - a_1 b_2 - a_2 b_1) s thin . $
 变量变换 ${ k_1^mu } arrow.r { a_i }$ 的雅可比行列式 $\| J_1 \|$
 是带有如下元素的 $4 times 4$ 矩阵的行列式
 $ (J_1)_i^mu = frac(partial k_1^mu, partial a_i) thin \, quad mu = 0 \, dots.h \, 3 thin \, quad i = 1 \, dots.h \, 4 thin . $
@@ -1616,7 +1614,7 @@ $ F_(upright("kite"))^(upright("max cut")) prop 1 / s integral frac(upright(d) t
 
  
 
-#heading(level: 2, numbering: none)[Exercise 4.16:
+#heading(level: 2, numbering: none)[习题 4.16：
 用微分方程法求解盒子积分]
 <exercise-4.16-用微分方程法求解盒子积分>
 
@@ -1625,7 +1623,7 @@ a) 我们利用#smallcaps[LiteRed]~\[2\]定义并分析该盒子积分族。共�
 $s$-道气泡以及盒子（见图~5.3）。 我们将其记为 $arrow(g)$，
 $ arrow(g) \( s \, t \; epsilon.alt \) = vec(I_(0 \, 1 \, 0 \, 1)^(upright("box")), I_(1 \, 0 \, 1 \, 0)^(upright("box")), I_(1 \, 1 \, 1 \, 1)^(upright("box"))) thin . $
 
-#fig-box("5.3", "/figures/chextra_solutions_03.pdf", [框积分族中 eq.~(5.379) 的主积分。])
+#fig-box("5.3", "/figures/chextra_solutions_03.pdf", [框积分族中式~(5.379) 的主积分。])
 
 b) 我们对 $arrow(g)$ 关于 $s$ 与 $t$ 求导，并对结果进行 IBP
 约化。我们得到

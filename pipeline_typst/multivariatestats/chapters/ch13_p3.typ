@@ -16,7 +16,14 @@
 误差平方和为
 #ceq($ sum_(i j k) e_(i j k)^2 = sum_(i j k) (x_(i j k) - mu - alpha_i - beta_j - gamma_(i j))^2. $)
 首要目标在于分离出交互作用的平方和并检验无交互作用假设 $H_o: gamma_(i j) = 0$（对所有 $i, j, k$）。若 $gamma_(i j) != 0$，则第 $i$ 行 $R_i$ 效应的一部分与交互作用混在一起，类似地，第 $j$ 列 $C_j$ 效应的一部分也与 $gamma_(i j)$ 混杂，因此除非 $gamma_(i j)$ 为零或可忽略，或假设 $gamma_(i j) = 0$ 不被拒绝，否则无法对 $alpha_i$ 与 $beta_j$ 做检验。另外注意在 $[mu + alpha_i + beta_j + gamma_(i j)]$ 中，下标或不同时出现、或只出现一个、或两个同时出现，故可写作 $mu + alpha_i + beta_j + gamma_(i j) = m_(i j)$。于是
-#ceq($ sum_(i j k) e_(i j k)^2 = sum_(i j k) (x_(i j k) - m_(i j))^2 => (partial)/(partial m_(i j)) [e_(i j k)^2] = 0 => sum_k (x_(i j k) - m_(i j)) = 0 => x_(i j .) - t hat(m)_(i j) = 0, quad "or" quad hat(m)_(i j) = x_(i j .)/t. $)
+#ceq($ sum_(i j k) e_(i j k)^2 &= sum_(i j k) (x_(i j k) - m_(i j))^2 \
+    &=> (partial)/(partial m_(i j)) [e_(i j k)^2] \
+    &= 0 \
+    &=> sum_k (x_(i j k) - m_(i j)) \
+    &= 0 \
+    &=> x_(i j .) - t hat(m)_(i j) \
+    &= 0, quad "or" quad hat(m)_(i j) \
+    &= x_(i j .)/t. $)
 采用此领域的标准记号，即对下标求和用点表示。则一般模型下的最小二乘极小值或残差平方和（记作 $s^2$）为
 #eqn("13.4.2", $ s^2 = sum_(i j k) (x_(i j k) - x_(i j .)/t)^2. $)
 现在考虑假设 $H_o: gamma_(i j) = 0$（对所有 $i, j$）。在 $H_o$ 下模型变为
@@ -26,7 +33,8 @@
 #ceq($ (partial)/(partial alpha_i) [e_(i j k)^2] = 0 => sum_(j k) [x_(i j k) - mu - alpha_i - beta_j] = 0 => x_(i dot.c dot.c) - s t mu - s t alpha_i - t beta_(dot.c) = 0 => hat(alpha)_i = x_(i dot.c dot.c)/(s t) - hat(mu); $)
 #ceq($ (partial)/(partial beta_j) [e_(i j k)^2] = 0 => sum_(i k) [x_(i j k) - mu - alpha_i - beta_j] = 0 => x_(dot.c j dot.c) - r t mu - t alpha_(dot.c) - r t beta_j = 0 => hat(beta)_j = x_(dot.c j dot.c)/(r t) - hat(mu). $)
 故假设 $H_o$ 下的最小二乘极小值（记作 $s_0^2$）为
-#ceq($ s_0^2 = sum_(i j k) (x_(i j k) - x_(dot.c dot.c dot.c)/(r s t) - (x_(i dot.c dot.c)/(s t) - x_(dot.c dot.c dot.c)/(r s t)) - (x_(dot.c j dot.c)/(r t) - x_(dot.c dot.c dot.c)/(r s t)))^2 = sum_(i j k) (x_(i j k) - x_(dot.c dot.c dot.c)/(r s t))^2 - s t sum_i (x_(i dot.c dot.c)/(s t) - x_(dot.c dot.c dot.c)/(r s t))^2 - r t sum_j (x_(dot.c j dot.c)/(r t) - x_(dot.c dot.c dot.c)/(r s t))^2, $)
+#ceq($ s_0^2 &= sum_(i j k) (x_(i j k) - x_(dot.c dot.c dot.c)/(r s t) - (x_(i dot.c dot.c)/(s t) - x_(dot.c dot.c dot.c)/(r s t)) - (x_(dot.c j dot.c)/(r t) - x_(dot.c dot.c dot.c)/(r s t)))^2 \
+    &= sum_(i j k) (x_(i j k) - x_(dot.c dot.c dot.c)/(r s t))^2 - s t sum_i (x_(i dot.c dot.c)/(s t) - x_(dot.c dot.c dot.c)/(r s t))^2 - r t sum_j (x_(dot.c j dot.c)/(r t) - x_(dot.c dot.c dot.c)/(r s t))^2, $)
 化简来自下标求和的性质。因此由假设 $H_o: gamma_(i j) = 0$（对所有 $i, j$）引起的平方和或交互作用平方和（记作 $s_gamma^2$）如下：
 #ceq($ s_gamma^2 = s_0^2 - s^2 = sum_(i j k) (x_(i j k) - x_(dot.c dot.c dot.c)/(r s t))^2 - s t sum_i (x_(i dot.c dot.c)/(s t) - x_(dot.c dot.c dot.c)/(r s t))^2 - r t sum_j (x_(dot.c j dot.c)/(r t) - x_(dot.c dot.c dot.c)/(r s t))^2 - sum_(i j k) (x_(i j k) - x_(i j .)/t)^2, $)
 且因为
@@ -78,7 +86,8 @@
 故残差平方与交叉乘积矩阵（记作 $S_("res")$）为
 #eqn("13.5.2", $ S_("res") = sum_(i j k) (X_(i j k) - X_(i j .)/t)(X_(i j k) - X_(i j .)/t)'. $)
 其他推导与实标量情形类似。由交互作用引起的平方与交叉乘积矩阵（记作 $S_("int")$）为
-#eqn("13.5.3", $ S_("int") = t sum_(i j) (X_(i j .)/t - X_(dot.c dot.c dot.c)/(r s t))(X_(i j .)/t - X_(dot.c dot.c dot.c)/(r s t))' - s t sum_i (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))(X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))' - r t sum_j (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))(X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))'. $)
+#eqn("13.5.3", $ S_("int") &= t sum_(i j) (X_(i j .)/t - X_(dot.c dot.c dot.c)/(r s t))(X_(i j .)/t - X_(dot.c dot.c dot.c)/(r s t))' - s t sum_i (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))(X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))' \
+    &quad - r t sum_j (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))(X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))'. $)
 由行与列引起的平方与交叉乘积矩阵分别为
 #eqn("13.5.4", $ S_("row") = s t sum_(i=1)^r (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))(X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))', $)
 #eqn("13.5.5", $ S_("col") = r t sum_(j=1)^s (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))(X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))'. $)
@@ -104,20 +113,25 @@
 #heading(level: 3, outlined: true, bookmarked: true)[13.5.1　多元双向区组的似然比检验]
 
 在误差或随机分量 $E_(i j k) ~ N_p (O, Sigma)$、$Sigma > O$（对所有 $i, j, k$）的假定下，多元正态密度除去 $-1/2$ 后的指数部分如下：
-#ceq($ E'_(i j k) E_(i j k) = (X_(i j k) - M - A_i - B_j - Gamma_(i j))' Sigma^(-1) (X_(i j k) - M - A_i - B_j - Gamma_(i j)) = "tr"[Sigma^(-1) (X_(i j k) - M - A_i - B_j - Gamma_(i j))(X_(i j k) - M - A_i - B_j - Gamma_(i j))'] => $)
+#ceq($ E'_(i j k) E_(i j k) &= (X_(i j k) - M - A_i - B_j - Gamma_(i j))' Sigma^(-1) (X_(i j k) - M - A_i - B_j - Gamma_(i j)) \
+    &= "tr"[Sigma^(-1) (X_(i j k) - M - A_i - B_j - Gamma_(i j))(X_(i j k) - M - A_i - B_j - Gamma_(i j))'] \
+    &=> $)
 #ceq($ sum_(i j k) E'_(i j k) E_(i j k) = "tr"(Sigma^(-1) sum_(i j k) (X_(i j k) - M - A_i - B_j - Gamma_(i j))(X_(i j k) - M - A_i - B_j - Gamma_(i j))'). $)
 因此所有 $X_(i j k)$ 的联合密度（记作 $L$）为
 #ceq($ L = 1/((2 pi)^((p r s t)/2) |Sigma|^((r s t)/2)) times e^(-1/2 "tr"[Sigma^(-1) sum_(i j k) (X_(i j k) - M - A_i - B_j - Gamma_(i j))(X_(i j k) - M - A_i - B_j - Gamma_(i j))']). $)
 $M, A_i, B_j, Gamma_(i j)$ 的极大似然估计与最小二乘估计相同，故 $Sigma$ 的极大似然估计（MLE）为最小二乘极小值，即残差平方与交叉乘积矩阵 $S$ 或 $S_("res")$：
-#eqn("13.5.7", $ S_("res") = sum_(i j k) (X_(i j k) - hat(M) - hat(A)_i - hat(B)_j - hat(Gamma)_(i j))(X_(i j k) - hat(M) - hat(A)_i - hat(B)_j - hat(Gamma)_(i j))' = sum_(i j k) (X_(i j k) - X_(i j .)/t)(X_(i j k) - X_(i j .)/t)'. $)
+#eqn("13.5.7", $ S_("res") &= sum_(i j k) (X_(i j k) - hat(M) - hat(A)_i - hat(B)_j - hat(Gamma)_(i j))(X_(i j k) - hat(M) - hat(A)_i - hat(B)_j - hat(Gamma)_(i j))' \
+    &= sum_(i j k) (X_(i j k) - X_(i j .)/t)(X_(i j k) - X_(i j .)/t)'. $)
 这是一般模型下的样本平方与交叉乘积矩阵，其行列式的 $(r s t)/2$ 次幂是似然比准则 $lambda$ 分子中的量。考虑假设 $H_o: Gamma_(i j) = O$（对所有 $i, j$）。在 $H_o$ 下 $Sigma$ 的估计为 $S_0$：
-#ceq($ S_0 = sum_(i j k) (X_(i j k) - X_(dot.c dot.c dot.c)/(r s t) - (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t)) - (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t)))(X_(i j k) - X_(dot.c dot.c dot.c)/(r s t) - (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t)) - (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t)))', $)
+#ceq($ &S_0 \
+    &= sum_(i j k) (X_(i j k) - X_(dot.c dot.c dot.c)/(r s t) - (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t)) - (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t)))(X_(i j k) - X_(dot.c dot.c dot.c)/(r s t) - (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t)) - (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t)))', $)
 且 $|S_0|^((r s t)/2)$ 是 $lambda$ 分母中的量。然而 $S_0 - S_("res") = S_("int")$ 是由交互项 $Gamma_(i j)$ 或假设引起的平方与交叉乘积矩阵，故 $S_0 = S_("res") + S_("int")$。因此 $lambda$ 为
 #eqn("13.5.8", $ lambda = (|S_("res")|^((r s t)/2))/(|S_("res") + S_("int")|^((r s t)/2)). $)
 令 $w = lambda^(2/(r s t))$，
 #eqn("13.5.9", $ w = (|S_("res")|)/(|S_("res") + S_("int")|). $)
 由第 5 章结果，$S_("res") ~ W_p (r s (t - 1), Sigma)$，在假设下 $S_("int") ~ W_p ((r - 1)(s - 1), Sigma)$，且 $S_("res")$ 与 $S_("int")$ 独立分布。因此在 $H_o$ 下
-#ceq($ W = (S_("res") + S_("int"))^(-1/2) S_("res") (S_("res") + S_("int"))^(-1/2) ~ "实" p "元 1 型 beta 随机变量，参数为" ((r s (t - 1))/2, ((r - 1)(s - 1))/2). $)
+#ceq($ &W \
+    &= (S_("res") + S_("int"))^(-1/2) S_("res") (S_("res") + S_("int"))^(-1/2) ~ "实" p "元 1 型 beta 随机变量，参数为" ((r s (t - 1))/2, ((r - 1)(s - 1))/2). $)
 此外
 #ceq($ W_1 = S_("res")^(-1/2) S_("int") S_("res")^(-1/2) ~ "实" p "元 2 型 beta 随机变量，参数为" (((r - 1)(s - 1))/2, (r s (t - 1))/2). $)
 在 $H_o$ 下，由实矩阵变量 1 型 beta 变量的矩可得 $w$ 与 $lambda$ 的任意 $h$ 阶矩：
@@ -201,9 +215,16 @@ $M, A_i, B_j, Gamma_(i j)$ 的极大似然估计与最小二乘估计相同，�
 检验无交互作用假设时，5% 显著性水平下的 $F$ 值为 $F_(2, 18, 0.05) approx 19$。$F_(2, 18)$ 的观测值 $2/5.78 approx 0.35 < 19$，故无交互作用假设不被拒绝。于是可检验行与列效应的显著性。考虑假设 $alpha_1 = alpha_2 = 0$。在此假设与无交互作用假设下，行平方和的 $F$ 比为 $24/5.78 approx 4.15 < 4.41 = F_(1, 18, 0.05)$（$alpha = 0.05$ 时的 $F_(1, 18)$ 表值）。故该假设不被拒绝。再考虑假设 $beta_1 = beta_2 = beta_3 = 0$。在此假设与无交互作用假设下，列平方和的 $F$ 比为 $2/5.78 = 0.35 < 3.55 = F_(2, 18, 0.05)$，也不被拒绝。因此数据表明运动方案与药物之间无显著交互作用，运动方案或两种药物组合对使收缩压接近标准值 120 均无显著效应。
 
 现在对全部数据进行 MANOVA 计算。按标准记号用大写字母表示向量与矩阵。行与列的平方与交叉乘积矩阵分别记作 $S_("row")$ 与 $S_("col")$：
-#ceq($ S_("row") = s t sum_(i=1)^2 (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))(X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))' = 12 {mat(1; -1; 0) [1, -1, 0] + mat(-1; 1; 0) [-1, 1, 0]} = 12 mat(2, -2, 0; -2, 2, 0; 0, 0, 0) = mat(24, -24, 0; -24, 24, 0; 0, 0, 0), $)
-#ceq($ S_("col") = r t sum_(j=1)^3 (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))(X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))' = 8 {O + 1/4 mat(1; -1; 1) [1, -1, 1] + 1/4 mat(-1; 1; -1) [-1, 1, -1]} = mat(4, -4, 4; -4, 4, -4; 4, -4, 4), $)
-#ceq($ S_("int") = t sum_(i j) (X_(i j .)/t - X_(i dot.c dot.c)/(s t) - X_(dot.c j dot.c)/(r t) + X_(dot.c dot.c dot.c)/(r s t))(X_(i j .)/t - X_(i dot.c dot.c)/(s t) - X_(dot.c j dot.c)/(r t) + X_(dot.c dot.c dot.c)/(r s t))' = 4 {O + 1/4 mat(1; 1; 1) [1, 1, 1] + 1/4 mat(1; 1; 1)[1, 1, 1] + O + 1/4 mat(1; 1; 1)[1, 1, 1] + 1/4 mat(1; 1; 1)[1, 1, 1]} = mat(4, 4, 4; 4, 4, 4; 4, 4, 4), $)
+#ceq($ S_("row") &= s t sum_(i=1)^2 (X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))(X_(i dot.c dot.c)/(s t) - X_(dot.c dot.c dot.c)/(r s t))' \
+    &= 12 {mat(1; -1; 0) [1, -1, 0] + mat(-1; 1; 0) [-1, 1, 0]} \
+    &= 12 mat(2, -2, 0; -2, 2, 0; 0, 0, 0) \
+    &= mat(24, -24, 0; -24, 24, 0; 0, 0, 0), $)
+#ceq($ S_("col") &= r t sum_(j=1)^3 (X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))(X_(dot.c j dot.c)/(r t) - X_(dot.c dot.c dot.c)/(r s t))' \
+    &= 8 {O + 1/4 mat(1; -1; 1) [1, -1, 1] + 1/4 mat(-1; 1; -1) [-1, 1, -1]} \
+    &= mat(4, -4, 4; -4, 4, -4; 4, -4, 4), $)
+#ceq($ S_("int") &= t sum_(i j) (X_(i j .)/t - X_(i dot.c dot.c)/(s t) - X_(dot.c j dot.c)/(r t) + X_(dot.c dot.c dot.c)/(r s t))(X_(i j .)/t - X_(i dot.c dot.c)/(s t) - X_(dot.c j dot.c)/(r t) + X_(dot.c dot.c dot.c)/(r s t))' \
+    &= 4 {O + 1/4 mat(1; 1; 1) [1, 1, 1] + 1/4 mat(1; 1; 1)[1, 1, 1] + O + 1/4 mat(1; 1; 1)[1, 1, 1] + 1/4 mat(1; 1; 1)[1, 1, 1]} \
+    &= mat(4, 4, 4; 4, 4, 4; 4, 4, 4), $)
 #ceq($ S_("sub") = t sum_(i j) (X_(i j .)/t - overline(X))(X_(i j .)/t - overline(X))' = mat(1, -1, 0; -1, 1, 0; 0, 0, 0) + dots.c + mat(4, -2, 2; -2, 1, -1; 2, -1, 1) = mat(32, -24, 8; -24, 32, 0; 8, 0, 8). $)
 验证：$S_("row") + S_("col") + S_("int") = mat(24, -24, 0; -24, 24, 0; 0, 0, 0) + mat(4, -4, 4; -4, 4, -4; 4, -4, 4) + mat(4, 4, 4; 4, 4, 4; 4, 4, 4) = mat(32, -24, 8; -24, 32, 0; 8, 0, 8) = S_("sub")$，结果得到验证。总平方与交叉乘积矩阵及残差矩阵为
 #ceq($ S_("tot") = mat(136, 11, 16; 11, 112, 6; 16, 6, 60), quad S_("res") = mat(104, 35, 8; 35, 80, 6; 8, 6, 52). $)

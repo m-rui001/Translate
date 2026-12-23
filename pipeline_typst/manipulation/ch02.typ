@@ -270,7 +270,7 @@ iiwa 仿真。
 
 === 2.3.1 灵巧手
 
-#figure(image("figures/shadow_dexterous_hand.jpg"),
+#figure(image("figures/shadow_dexterous_hand.jpg", width: 42%),
   caption: [
     灵巧手。左：#link("https://www.shadowrobot.com/dexterous-hand-series/")[Shadow 灵巧手]。右：#link("https://wonikrobotics.com/en/")[Allegro 手]。
   ]

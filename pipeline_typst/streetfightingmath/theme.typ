@@ -10,6 +10,7 @@
 #let chapter-open(num, title, epigraph: none, sections: ()) = {
   pagebreak(weak: true)
   block(above: 16mm, below: 8mm, {
+    set par(first-line-indent: 0pt)
     text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 46pt, weight: "bold", fill: accent)[#num]
     v(2mm)
     heading(level: 1, numbering: "1", bookmarked: true, outlined: true, title)

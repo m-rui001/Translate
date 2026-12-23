@@ -32,7 +32,7 @@
   )
   set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.4pt,
            lang: "zh", region: "cn", hyphenate: false)
-  set par(justify: true, leading: 0.85em, spacing: 0.8em,
+  set par(justify: true, leading: 0.85em, spacing: 1em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
 
@@ -53,6 +53,7 @@
   ]
   show link: set text(fill: c-accent)
   set math.equation(numbering: none)
+  set grid(inset: (x: 0pt, y: 5pt))
   set list(indent: 1.4em, body-indent: 0.5em)
   set enum(indent: 1.4em, body-indent: 0.5em)
   show list: set par(first-line-indent: 0pt)
@@ -66,7 +67,7 @@
 // 带编号的行间公式：编号右对齐，正文居中，公式内取消首行缩进
 #let eqn(num, body) = block(width: 100%, above: 0.7em, below: 0.7em, breakable: false)[
   #set par(first-line-indent: 0pt, justify: false)
-  #grid(columns: (1fr, 3.0em), align(center, body),
+  #grid(inset: (x: 0pt, y: 0pt), columns: (1fr, 3.0em), align(center, body),
     align(right, text(size: 9.2pt, fill: luma(70))[#("(" + str(num) + ")")]))
 ]
 

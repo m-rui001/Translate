@@ -10,11 +10,13 @@
 都是多元情形，但元素或各变量必须保持在矩阵中的指定位置。
 
 讨论中需要矩阵的正定性。正定性只对实域中的对称矩阵和复域中的 Hermitian 矩阵定义。设 $A = A'$ 为实 $p times p$ 矩阵，$Y$ 为 $p times 1$ 实向量，$Y'$ 表示转置。考虑对所有非零向量 $Y != O$ 的二次型 $Y' A Y$。若对所有非零 $Y$ 有 $Y' A Y > 0$，则称实二次型 $Y' A Y$ 与实矩阵 $A = A'$ 为正定，记作 $A > O$。设 $A = A'$ 为实 $p times p$ 矩阵，若对所有非零实 $p times 1$ 向量 $Y != O$，
-#eqn("3.1.1", $ Y' A Y > 0, A > O ("正定"); quad Y' A Y >= 0, A >= O ("半正定"); quad Y' A Y < 0, A < O ("负定"); quad Y' A Y <= 0, A <= O ("半负定"). $)
+#eqn("3.1.1", $ Y' A Y > 0, A > O ("正定"); quad Y' A Y >= 0, A >= O ("半正定"); quad Y' A Y < 0, A < O ("负定"); \
+    quad Y' A Y <= 0, A <= O ("半负定"). $)
 不属于以上任何一类的矩阵称为不定矩阵，此时 $A$ 同时有正、负特征值。Hermitian 矩阵的正定性可类似定义。复域中的方阵 $A$ 若满足 $A = A^*$（$A^*$ 为 $A$ 的共轭转置），则称为 Hermitian。若 $tilde(z) = a + i b$，$i = sqrt(-1)$，$a, b$ 为实标量，则 $tilde(z)$ 的共轭（用横线表示）为 $overline(tilde(z)) = a - i b$，即把 $i$ 换成 $-i$。例如
 #ceq($ B = mat(2, 1+i; 1-i, 5) => overline(B) = mat(2, 1-i; 1+i, 5) => (overline(B))' = overline(B)' = mat(2, 1+i; 1-i, 5) = B^*, $)
 故 $B = B^*$，$B$ 为 Hermitian。一般地，若 $tilde(X)$ 为 $p times p$ 矩阵，可写 $tilde(X) = X_1 + i X_2$，其中 $X_1, X_2$ 为实矩阵；若 $tilde(X) = tilde(X)^*$，则 $X_1$ 对称、$X_2$ 反对称，因此 Hermitian 矩阵的所有对角元素都是实数。Hermitian 矩阵正定性的定义与实情形平行：设 $A = A^*$ 为 Hermitian 矩阵，$Y != O$ 为 $p times 1$ 非零向量，$Y^*$ 为其共轭转置。考虑 Hermitian 型 $Y^* A Y$。若对所有非零 $Y$ 有 $Y^* A Y > 0$，则称 Hermitian 型与矩阵 $A$ 为正定，记作 $A > O$。若 $A = A^*$，对所有非零 $Y$，
-#eqn("3.1.2", $ Y^* A Y > 0, A > O ("Hermitian 正定"); quad Y^* A Y >= 0, A >= O ("Hermitian 半正定"); quad Y^* A Y < 0, A < O ("Hermitian 负定"); quad Y^* A Y <= 0, A <= O ("Hermitian 半负定"), $)
+#eqn("3.1.2", $ Y^* A Y > 0, A > O ("Hermitian 正定"); quad Y^* A Y >= 0, A >= O ("Hermitian 半正定"); \
+    quad Y^* A Y < 0, A < O ("Hermitian 负定"); quad Y^* A Y <= 0, A <= O ("Hermitian 半负定"), $)
 且以上情形都不成立时为不定矩阵或不定 Hermitian 型。
 
 还要利用矩阵平方根的性质。若把 $A$ 的平方根定义为满足 $B^2 = A$ 的 $B$，则 $B$ 会有多个候选。例如
@@ -26,9 +28,12 @@
 考虑复标量随机变量 $tilde(x)_1, dots, tilde(x)_p$。令 $tilde(x)_j = x_(j 1) + i x_(j 2)$，$x_(j 1), x_(j 2)$ 为实数，$i = sqrt(-1)$。令 $EE[x_(j 1)] = mu_(j 1)$，$EE[x_(j 2)] = mu_(j 2)$，$EE[tilde(x)_j] = mu_(j 1) + i mu_(j 2) equiv tilde(mu)_j$。方差为 $"Var"(x_(j 1)) = sigma_(j 1)^2$，$"Var"(x_(j 2)) = sigma_(j 2)^2$。复变量的方差定义为
 #ceq($ "Var"(tilde(x)_j) = EE[(tilde(x)_j - EE(tilde(x)_j))(tilde(x)_j - EE(tilde(x)_j))^*] = "Var"(x_(j 1)) + "Var"(x_(j 2)) = sigma_(j 1)^2 + sigma_(j 2)^2 equiv sigma_j^2. $)
 复域中与 $p times 1$ 向量 $tilde(X) = (tilde(x)_1, dots, tilde(x)_p)'$ 相联系的协方差矩阵定义为 $"Cov"(tilde(X)) = EE[(tilde(X) - EE(tilde(X)))(tilde(X) - EE(tilde(X)))^*] equiv Sigma$，其中 $EE(tilde(X)) equiv tilde(mu) = (tilde(mu)_1, dots, tilde(mu)_p)'$。于是 $Sigma = (sigma_(r s))$，对角元素为 $sigma_r^2$。两个不同元素 $tilde(x)_r$ 与 $tilde(x)_s$ 之间的协方差为
-#ceq($ "Cov"(tilde(x)_r, tilde(x)_s) = EE[(tilde(x)_r - EE(tilde(x)_r))(tilde(x)_s - EE(tilde(x)_s))^*] = "Cov"(x_(r 1), x_(s 1)) + "Cov"(x_(r 2), x_(s 2)) + i["Cov"(x_(r 2), x_(s 1)) - "Cov"(x_(r 1), x_(s 2))] = sigma_(r s). $)
+#ceq($ "Cov"(tilde(x)_r, tilde(x)_s) &= EE[(tilde(x)_r - EE(tilde(x)_r))(tilde(x)_s - EE(tilde(x)_s))^*] \
+    &= "Cov"(x_(r 1), x_(s 1)) + "Cov"(x_(r 2), x_(s 2)) + i["Cov"(x_(r 2), x_(s 1)) - "Cov"(x_(r 1), x_(s 2))] \
+    &= sigma_(r s). $)
 右端各个协方差不必彼此相等，故 $sigma_(r s)$ 不必等于 $sigma_(s r)$。向量形式下：令 $tilde(X) = X_1 + i X_2$，$X_1, X_2$ 为实向量，则
-#ceq($ "Cov"(tilde(X)) = EE[(X_1 - EE(X_1))(X_1 - EE(X_1))'] + EE[(X_2 - EE(X_2))(X_2 - EE(X_2))'] + i["Cov"(X_2, X_1) - "Cov"(X_1, X_2)] equiv Sigma_11 + Sigma_22 + i[Sigma_21 - Sigma_12], $)
+#ceq($ "Cov"(tilde(X)) &= EE[(X_1 - EE(X_1))(X_1 - EE(X_1))'] + EE[(X_2 - EE(X_2))(X_2 - EE(X_2))'] \
+    &quad + i["Cov"(X_2, X_1) - "Cov"(X_1, X_2)] equiv Sigma_11 + Sigma_22 + i[Sigma_21 - Sigma_12], $)
 其中 $Sigma_12$ 不必等于 $Sigma_21$。因此一般地 $"Cov"(X_1, X_2) != "Cov"(X_2, X_1)$。记 $"Cov"(tilde(X)) = Sigma$，并假定它 Hermitian 正定。复域中 $p$ 元 Gaussian 密度定义为如下实值函数：
 #eqn("3.1a.1", $ f(tilde(X)) = 1/(pi^p |det(Sigma)|) e^(-(tilde(X) - tilde(mu))^* Sigma^(-1) (tilde(X) - tilde(mu))), $)
 其中 $|det(Sigma)|$ 表示 $Sigma$ 行列式的绝对值。验证规范化常数确为 $1/(pi^p |det(Sigma)|)$：考虑变换 $tilde(Y) = Sigma^(-1/2)(tilde(X) - tilde(mu))$，由 (1.6a.1) 得 $d tilde(X) = [det(Sigma Sigma^*)]^(1/2) d tilde(Y) = |det(Sigma)| d tilde(Y)$。于是 $|det(Sigma)|$ 被约去，指数变为 $-tilde(Y)^* tilde(Y) = -[|tilde(y)_1|^2 + dots.c + |tilde(y)_p|^2]$。而
@@ -47,7 +52,11 @@
   $Sigma$ 的转置与共轭转置为 $Sigma' = mat(2, 1-i; 1+i, 3)$，$Sigma^* = overline(Sigma)' = mat(2, 1+i; 1-i, 3) = Sigma$，故 $Sigma$ 为 Hermitian。特征值由方程 $(2 - lambda)(3 - lambda) - (1 - i)(1 + i) = 0 => lambda^2 - 5 lambda + 4 = 0 => (lambda - 4)(lambda - 1) = 0$ 得 $lambda_1 = 4$，$lambda_2 = 1 > 0$。由 Hermitian 矩阵特征值为正且 $Sigma$ Hermitian 可知 $Sigma$ 正定；也可由顺序主子式 $det((2)) = 2 > 0$、$det(Sigma) = (2)(3) - (1-i)(1+i) = 4 > 0$ 得出。利用 $Sigma^(-1) = 1/(det(Sigma)) ("Cof"(Sigma))'$（对实或复元素均成立），得
   #ceq($ Sigma^(-1) = 1/4 mat(3, -(1+i); -(1-i), 2), quad Sigma^(-1) Sigma = I. quad "(ii)" $)
   指数为 $-(tilde(X) - tilde(mu))^* Sigma^(-1) (tilde(X) - tilde(mu))$，即
-  #ceq($ -(tilde(X) - tilde(mu))^* Sigma^(-1) (tilde(X) - tilde(mu)) = -{3 [tilde(x)_1 - (1+2i)]^* [tilde(x)_1 - (1+2i)] - (1+i)[tilde(x)_1 - (1+2i)]^* [tilde(x)_2 - (2-i)] - (1-i)[tilde(x)_2 - (2-i)]^* [tilde(x)_1 - (1+2i)] + 2 [tilde(x)_2 - (2-i)]^* [tilde(x)_2 - (2-i)]}. quad "(iii)" $)
+  #ceq($ &-(tilde(X) - tilde(mu))^* Sigma^(-1) (tilde(X) - tilde(mu)) \
+    &= -{3 [tilde(x)_1 - (1+2i)]^* [tilde(x)_1 - (1+2i)] \
+    &quad - (1+i)[tilde(x)_1 - (1+2i)]^* [tilde(x)_2 - (2-i)] \
+    &quad - (1-i)[tilde(x)_2 - (2-i)]^* [tilde(x)_1 - (1+2i)] \
+    &quad + 2 [tilde(x)_2 - (2-i)]^* [tilde(x)_2 - (2-i)]}. quad "(iii)" $)
   因此分量可取任意复值的 $tilde(N)_2 (tilde(mu), Sigma)$ 向量的密度为
   #eqn("3.1a.2", $ f(tilde(X)) = (e^(-(tilde(X) - tilde(mu))^* Sigma^(-1) (tilde(X) - tilde(mu))))/(4 pi^2), $)
   其中 $Sigma^(-1)$ 由 "(ii)" 给出，指数由 "(iii)" 给出。
@@ -78,7 +87,9 @@
 (3.2.2) 称为实情形中的非奇异正态密度（$Sigma$ 非奇异；非奇异情形中 $Sigma$ 实正定）。当 $Sigma$ 奇异时，得到奇异正态分布，它没有密度函数；但奇异情形的所有性质都可借助 mgf (3.2.1) 研究，因为无论 $Sigma$ 奇异与否 mgf 都存在。用标准记号 $X ~ N_p (mu, Sigma)$ 表示均值为 $mu$、协方差矩阵为 $Sigma$ 的 $p$ 元实正态或 Gaussian 分布。非奇异时写 $Sigma > O$；奇异时 $|Sigma| = 0$；若兼顾两者，写 $Sigma >= O$。
 
 实 $p$ 元 Gaussian 向量 $X$ 的均值向量与协方差矩阵是什么？令 $Y = Sigma^(-1/2)(X - mu)$，则
-#ceq($ EE[X] = mu + integral_X (X - mu) f(X) d X = mu + 1/(|Sigma|^(1/2) (2 pi)^(p/2)) integral_X (X - mu) e^(-1/2 (X - mu)' Sigma^(-1) (X - mu)) d X = mu + Sigma^(1/2)/(2 pi)^(p/2) integral_Y Y e^(-1/2 Y' Y) d Y. $)
+#ceq($ EE[X] &= mu + integral_X (X - mu) f(X) d X \
+    &= mu + 1/(|Sigma|^(1/2) (2 pi)^(p/2)) integral_X (X - mu) e^(-1/2 (X - mu)' Sigma^(-1) (X - mu)) d X \
+    &= mu + Sigma^(1/2)/(2 pi)^(p/2) integral_Y Y e^(-1/2 Y' Y) d Y. $)
 $Y' = (y_1, dots, y_p)$ 的分量 $y_j$ 的期望为 $EE[y_j] = (1/sqrt(2 pi)) integral_(-infinity)^infinity y_j e^(-1/2 y_j^2) d y_j product_(i != j) (1/sqrt(2 pi)) integral_(-infinity)^infinity e^(-1/2 y_i^2) d y_i$；乘积为 1，第一个被积函数是 $y_j$ 的奇函数，积分收敛，故为零。因此 $EE[Y] = O$，$EE[X] = mu$。协方差矩阵为
 #ceq($ "Cov"(X) = EE[(X - mu)(X - mu)'] = (1/((2 pi)^(p/2))) Sigma^(1/2) integral_Y Y Y' e^(-1/2 Y' Y) d Y Sigma^(1/2). $)
 $Y Y'$ 的非对角元素 $y_i y_j$（$i != j$）对每个变量线性且为奇函数，积分为零；对角元素 $y_1^2$ 的积分给出 1（用 $u = y_1^2$ 化为 $Gamma(3/2) 2^(3/2) = sqrt(2 pi)$，与常数相消）。故积分给出单位矩阵，$"Cov"(X) = Sigma^(1/2) Sigma^(1/2) = Sigma$。因此两个参数为
@@ -111,7 +122,8 @@ $|rho|$ 越小，$u$ 的方差越大，反之亦然。二元正态中 $rho = 0$ 
   #ceq($ "Cof"(Sigma) = mat(5, -1, 3; -1, 5, -3; 3, -3, 9), quad Sigma^(-1) = 1/12 mat(5, -1, 3; -1, 5, -3; 3, -3, 9). quad "(i)" $)
   三元实 Gaussian 密度的指数为 $-1/2 Q$，其中
   #ceq($ Q = 1/12 [x_1 - 1, x_2 + 1, x_3 + 2] mat(5, -1, 3; -1, 5, -3; 3, -3, 9) mat(x_1 - 1; x_2 + 1; x_3 + 2) $)
-  #ceq($ = 1/12 {5(x_1 - 1)^2 + 5(x_2 + 1)^2 + 9(x_3 + 2)^2 - 2(x_1 - 1)(x_2 + 1) + 6(x_1 - 1)(x_3 + 2) - 6(x_2 + 1)(x_3 + 2)}. quad "(ii)" $)
+  #ceq($ = 1/12 {5(x_1 - 1)^2 + 5(x_2 + 1)^2 + 9(x_3 + 2)^2 \
+    quad - 2(x_1 - 1)(x_2 + 1) + 6(x_1 - 1)(x_3 + 2) - 6(x_2 + 1)(x_3 + 2)}. quad "(ii)" $)
   规范化常数为 $(2 pi)^(3/2) |Sigma|^(1/2) = (2 pi)^(3/2) [12]^(1/2) = 2^(5/2) 3^(1/2) pi^(3/2)$，故三元 Gaussian 密度为
   #ceq($ f(X) = [2^(5/2) 3^(1/2) pi^(3/2)]^(-1) e^(-1/2 Q), quad -infinity < x_j < infinity, j = 1, 2, 3, $)
   其中 $Q$ 由 "(ii)" 给出。
@@ -134,7 +146,10 @@ $|rho|$ 越小，$u$ 的方差越大，反之亦然。二元正态中 $rho = 0$ 
 又
 #ceq($ partial/(partial T') M_X (T) = e^(T' mu + 1/2 T' Sigma T)[mu + T' Sigma]. quad "(ii)" $)
 注意标量 $M_X (T)$ 写在左侧作为矩阵数乘。于是
-#ceq($ partial/(partial T) partial/(partial T') M_X (T) = M_X (T)[mu + Sigma T][mu + T' Sigma] + M_X (T)[Sigma] => EE[X X'] = partial/(partial T) partial/(partial T') M_X (T)|_(T = O) = Sigma + mu mu'. quad "(iii)" $)
+#ceq($ partial/(partial T) partial/(partial T') M_X (T) &= M_X (T)[mu + Sigma T][mu + T' Sigma] + M_X (T)[Sigma] \
+    &=> EE[X X'] \
+    &= partial/(partial T) partial/(partial T') M_X (T)|_(T = O) \
+    &= Sigma + mu mu'. quad "(iii)" $)
 但
 #ceq($ "Cov"(X) = EE[X X'] - EE[X] EE[X'] = (Sigma + mu mu') - mu mu' = Sigma. quad "(iv)" $)
 因此多元实 Gaussian 情形只有两个参数 $mu, Sigma$。一般地，高阶矩为
@@ -231,7 +246,9 @@ $|rho|$ 越小，$u$ 的方差越大，反之亦然。二元正态中 $rho = 0$ 
 #ceq($ partial/(partial T_1)(T_1' Sigma_1 T_1) = 2 Sigma_1 T_1, quad partial/(partial T_1)(-2 T_1' Sigma_2 T_2) = -2 Sigma_2 T_2, quad partial/(partial T_1)(tilde(T)^* tilde(mu)) = mu^((1)), $)
 #ceq($ partial/(partial T_2)(T_2' Sigma_1 T_2) = 2 Sigma_1 T_2, quad partial/(partial T_2)(2 T_2' Sigma_2 T_1) = 2 Sigma_2 T_1, quad partial/(partial T_2)(tilde(T)^* tilde(mu)) = mu^((2)). $)
 于是作用于 mgf 指数得
-#ceq($ (partial/(partial T_1) + i partial/(partial T_2)) u = mu^((1)) + i mu^((2)) + 1/4 [2 Sigma_1 T_1 - 2 Sigma_2 T_2 + 2 Sigma_1 i T_2 + 2 Sigma_2 i T_1] = tilde(mu) + 1/4 [2(Sigma_1 + i Sigma_2) T_1 + 2(Sigma_1 + i Sigma_2) i T_2] = tilde(mu) + 1/2 Sigma tilde(T), $)
+#ceq($ (partial/(partial T_1) + i partial/(partial T_2)) u &= mu^((1)) + i mu^((2)) + 1/4 [2 Sigma_1 T_1 - 2 Sigma_2 T_2 + 2 Sigma_1 i T_2 + 2 Sigma_2 i T_1] \
+    &= tilde(mu) + 1/4 [2(Sigma_1 + i Sigma_2) T_1 + 2(Sigma_1 + i Sigma_2) i T_2] \
+    &= tilde(mu) + 1/2 Sigma tilde(T), $)
 故
 #ceq($ partial/(partial tilde(T)) M_(tilde(X)) (tilde(T))|_(tilde(T) = O) = (partial/(partial T_1) + i partial/(partial T_2)) M_(tilde(X)) (tilde(T))|_(tilde(T) = O) = M_(tilde(X))(tilde(T))[tilde(mu) + Sigma tilde(T)]|_(T_1 = O, T_2 = O) = tilde(mu), quad "(vii)" $)
 注意 $tilde(T) = O$ 意味着 $T_1 = O, T_2 = O$。为方便记算子 $partial/(partial tilde(T)) = partial/(partial T_1) + i partial/(partial T_2)$。由 "(vii)" 得 $partial/(partial tilde(T)) M_(tilde(X))(tilde(T)) = M_(tilde(X))(tilde(T))[tilde(mu) + 1/2 Sigma tilde(T)]$，$partial/(partial tilde(T)^*) M_(tilde(X)) = [tilde(mu)^* + 1/2 tilde(T)^* Sigma] M_(tilde(X))$。注意 $tilde(T)^* Sigma = (T_1 - i T_2)' Sigma = T_1' Sigma - i T_2' Sigma$，故 $(partial/(partial T_1) + i partial/(partial T_2))(tilde(T)^* Sigma) = Sigma - i"(i)" Sigma = 2 Sigma$，于是

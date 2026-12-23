@@ -453,7 +453,7 @@ $
 $
 
 通过代换 $x_1 = cos theta$，得到 $d x_1 = -sin theta d theta$，且 $pi/2 ge theta ge alpha$。利用部分分式分解，有
-$ integral (d u)/(a^2-u^2) = (1/(2a)) log((a+u)/(a-u)) $。
+$ integral (d u)/(a^2-u^2) = (1/(2a)) log((a+u)/(a-u)) 。$
 
 取 $a = sqrt(1-x_1^2) = sin theta$，对 $x_2$ 积分，得到
 #eqn("36.5.15")[$integral_alpha^(pi/2) integral_0^(cos theta tan alpha) (sin theta d x_2)/(sin^2 theta-x_2^2) d theta
@@ -463,7 +463,7 @@ $ integral (d u)/(a^2-u^2) = (1/(2a)) log((a+u)/(a-u)) $。
 &= -1/4 (L(pi/2+alpha)-L(2 alpha)-L(pi/2-alpha)).$]
 
 最后，使用倍增公式（推论 36.5.9）
-$ L(2 alpha) = 2L(alpha)+L(alpha+pi/2)-L(pi/2-alpha) $；
+$ L(2 alpha) = 2L(alpha)+L(alpha+pi/2)-L(pi/2-alpha) ；$
 代入后得到体积 $L(alpha)/2$，再对其余 5 个三角形求和，即得结论。□
 
 现在定义一种标准四面体，用于计算体积。设 $T_(alpha,gamma)$ 是一个顶点在 $infinity$、其余顶点 $A,B,C$ 位于单位半球上的四面体；它们在 $bb(C)$ 上的投影为 $A',B',C'$，其中 $A'=0$，使得 $A'B'C'$ 是一个欧几里得三角形，在 $B'$ 处的角为 $pi/2$，在 $A'$ 处的角为 $alpha$。从 $A$ 到 $infinity$ 的射线处的二面角为 $alpha$。设沿 $B C$ 的二面角为 $gamma$。这些锐角确定了 $T_(alpha,gamma)$ 的等距类，我们称 $T_(alpha,gamma)$ 为角为 $alpha,gamma$ 的标准四面体。图示见图 36.5.18。
@@ -483,9 +483,9 @@ $]
 #eqn("36.5.20")[$L(theta) = sum_(n=1)^infinity (sin(2n theta))/(2n^2).$]
 
 级数 (36.5.20) 收敛较慢，但如习题 36.12 所示，对 $cot theta$ 的 Laurent 级数展开积分两次，可得
-$ L(theta) = theta(1-log(abs(2theta))) + sum_(n=1)^infinity (abs(B_(2n))(2theta)^(2n+1))/(4n(2n+1)!) $，
+$ L(theta) = theta(1-log(abs(2theta))) + sum_(n=1)^infinity (abs(B_(2n))(2theta)^(2n+1))/(4n(2n+1)!) ，$
 其中
-$ x/(e^x-1) = sum_(k=0)^infinity B_k x^k/k! = 1-x/2+x^2/12-x^4/720+... $，
+$ x/(e^x-1) = sum_(k=0)^infinity B_k x^k/k! = 1-x/2+x^2/12-x^4/720+... ，$
 因此 $abs(B_2)=1/6$、$abs(B_4)=1/30$ 等等；这些数称为伯努利数。
 
 == 36.6　皮卡模群

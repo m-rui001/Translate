@@ -6,6 +6,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.78em, first-line-indent: (amount: 2em, all: true))
   set heading(numbering: none)
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"))
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false, leading: 0.68em, spacing: 0.55em)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)

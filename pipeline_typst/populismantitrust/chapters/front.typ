@@ -5,6 +5,8 @@
 // ===================== 封面 =====================
 #let cover-page() = page(
   margin: 0pt,
+  numbering: none,
+  header: none,
   fill: gradient.linear(rgb("#0b1c2e"), rgb("#17384f"), angle: 145deg),
 )[
   #set text(font: ("Times New Roman", "Noto Serif SC"), fill: rgb("#f4f1ea"), lang: "zh")

@@ -1,6 +1,6 @@
 #import "../template.typ": *
 
-#ch([第 9 章　培养设计师二号：女性主义游戏与数字人文中的意识形态冲突])
+#ch([第 9 章　培养设计师二号：女性主义游戏与数字人文中的#box[意识形态冲突]])
 
 #origtitle([Training Designer Two: Ideological Conflicts in Feminist Games + Digital Humanities])
 

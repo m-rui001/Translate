@@ -2,7 +2,7 @@
 #import "figures/cetz_figs.typ": *
 = 第7章 维数递增的严格反馈系统
 
-本章进一步研究维数递增的严格反馈系统（SFS）的控制问题。与第 6 章所处理的通常考虑的 SFS（其中各子系统具有相同维数）相比，维数递增的 SFS 的控制更具挑战性。与第 6 章一样，一阶、二阶和混合阶情形均已考虑。我们首先考虑增益矩阵 $G_i \, med i = 1 \, 2 \, dots.h \, n \,$ 均为常矩阵的 SFS，然后将结果推广到更一般的情形，其中增益 $G_i \, med i = 1 \, 2 \, dots.h \, n \,$ 为状态依赖的矩阵函数。引入坐标变换以获得高阶全驱系统（HOFAS）模型。基于高阶全驱系统模型，直接给出了指数镇定控制器。除一阶 SFS 外，还并行考虑了维数递增的二阶和高阶 SFS。
+本章进一步研究维数递增的严格反馈系统（SFS）的控制问题。与第 6 章所处理的通常考虑的 SFS（其中各子系统具有相同维数）相比，维数递增的 SFS 的控制更具挑战性。与第 6 章一样，一阶、二阶和混合阶情形均已考虑。我们首先考虑增益矩阵 $G_i \, med i = 1 \, 2 \, dots.h \, n $ 均为常矩阵的 SFS，然后将结果推广到更一般的情形，其中增益 $G_i \, med i = 1 \, 2 \, dots.h \, n $ 为状态依赖的矩阵函数。引入坐标变换以获得高阶全驱系统（HOFAS）模型。基于高阶全驱系统模型，直接给出了指数镇定控制器。除一阶 SFS 外，还并行考虑了维数递增的二阶和高阶 SFS。
 
 == 7.1 维数递增的一阶 SFS
 
@@ -12,18 +12,15 @@
 
 考虑如下 SFS：
 
-#eqn("7.1", $ {dot(x)_1 = f_1 \( x_1 \) + G_1 x_2\
-dot(x)_2 = f_2 \( x_(1 tilde.op 2) \) + G_2 x_3\
-med med med med med med med dots.v\
-dot(x)_n = f_n \( x_(1 tilde.op n) \) + G_n u \, $)
+#eqn("7.1", $ cases(dot(x)_1 = f_1 \( x_1 \) + G_1 x_2, dot(x)_2 = f_2 \( x_(1 tilde.op 2) \) + G_2 x_3, med med med med med med med dots.v, dot(x)_n = f_n \( x_(1 tilde.op n) \) + G_n u) $)
 
 © 作者 2026 G.-R. Duan, Fully Actuated System Approach, https://doi.org/10.1007/978-981-96-8395-6_7
 
-其中 $x_i in bb(R)^(r_i) \,$$f_i \( x_(1 tilde.op i) \) in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n$, $u in bb(R)^m$, $G_i in bb(R)^(r_i times r_(i + 1)) \, med i = 1 \, 2 \, dots.h \, n - 1 \,$ 且 $G_n in bb(R)^(r_n times m)$。在本章中，假设 $r_1 lt.eq r_2 lt.eq dots.h.c lt.eq r_n lt.eq m .$ 因此，子系统的维数是递增的。此外，对于常矩阵 $G_i \, med i = 1 \, 2 \, dots.h \, n .$，需要如下假设。
+其中 $x_i in bb(R)^(r_i) \,$$f_i \( x_(1 tilde.op i) \) in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n$, $u in bb(R)^m$, $G_i in bb(R)^(r_i times r_(i + 1)) \, med i = 1 \, 2 \, dots.h \, n - 1 $ 且 $G_n in bb(R)^(r_n times m)$。在本章中，假设 $r_1 lt.eq r_2 lt.eq dots.h.c lt.eq r_n lt.eq m .$ 因此，子系统的维数是递增的。此外，对于常矩阵 $G_i \, med i = 1 \, 2 \, dots.h \, n .$，需要如下假设。
 
-*假设 7.1* 增益矩阵 $G_i \, med i = 1 \, 2 \, dots.h \, n \,$ 均为行满秩，即 $upright("rank") \( G_i \) = r_i \, med i = 1 \, 2 \, dots.h \, n$。
+*假设 7.1* 增益矩阵 $G_i \, med i = 1 \, 2 \, dots.h \, n $ 均为行满秩，即 $upright("rank") \( G_i \) = r_i \, med i = 1 \, 2 \, dots.h \, n$。
 
-*假设 7.1* 保证存在非奇异矩阵 $Q_i$ 和 $macron(G)_i \, med i = 1 \, 2 \, dots.h \, n \,$，使得
+*假设 7.1* 保证存在非奇异矩阵 $Q_i$ 和 $macron(G)_i \, med i = 1 \, 2 \, dots.h \, n $，使得
 
 #eq0($ G_i Q_i = mat(delim: "[", macron(G)_i, 0) . $)
 
@@ -58,12 +55,7 @@ Q_i^(- 1) f_(i + 1) \( x_1 \, x_2 \, dots.h.c \, x_(i + 1) \) & = mat(delim: "["
 
 经过 $n$ 步归纳后，系统 (7.1) 便可转化为
 
-#eqn("7.7", $ {dot(x)_12 = f_1 \( x_12 \) + macron(G)_1 x_21\
-dot(x)_21 = f_21 \( x_21 \, x_(1 tilde.op 2 \, 2) \) + mat(delim: "[", I_(r_1), 0) Q_1^(- 1) macron(G)_2 x_31\
-dot(x)_22 = f_22 \( x_21 \, x_(1 tilde.op 2 \, 2) \) + mat(delim: "[", 0, I_(r_2 - r_1)) Q_1^(- 1) macron(G)_2 x_31\
-med med med med med med med med med dots.v\
-dot(x)_(n 1) = f_(n 1) \( x_(2 tilde.op n \, 1) \, x_(1 tilde.op n \, 2) \) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1\
-dot(x)_(n 2) = f_(n 2) \( x_(2 tilde.op n \, 1) \, x_(1 tilde.op n \, 2) \) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 . $)
+#eqn("7.7", $ cases(dot(x)_12 = f_1 \( x_12 \) + macron(G)_1 x_21, dot(x)_21 = f_21 \( x_21 \, x_(1 tilde.op 2 \, 2) \) + mat(delim: "[", I_(r_1), 0) Q_1^(- 1) macron(G)_2 x_31, dot(x)_22 = f_22 \( x_21 \, x_(1 tilde.op 2 \, 2) \) + mat(delim: "[", 0, I_(r_2 - r_1)) Q_1^(- 1) macron(G)_2 x_31, med med med med med med med med med dots.v, dot(x)_(n 1) = f_(n 1) \( x_(2 tilde.op n \, 1) \, x_(1 tilde.op n \, 2) \) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1, dot(x)_(n 2) = f_(n 2) \( x_(2 tilde.op n \, 1) \, x_(1 tilde.op n \, 2) \) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 .) $)
 
 我们利用新得到的系统 (7.7) 为一阶 SFS (7.1) 推导 HOFAS 模型。具体地，可得如下定理。
 
@@ -112,8 +104,7 @@ macron(G)_(1 tilde.op i + 1) & = mat(delim: "[", macron(G)_(1 tilde.op i), 0; 0,
 
 回顾系统 (7.7)，我们还可得如下方程：
 
-#eqn("7.15", $ {dot(x)_(i 1) = f_(i 1) \( x_(2 tilde.op i \, 1) \, x_(1 tilde.op i \, 2) \) + mat(delim: "[", I_(r_(i - 1)), 0) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1)\
-dot(x)_(i 2) = f_(i 2) \( x_(2 tilde.op i \, 1) \, x_(1 tilde.op i \, 2) \) + mat(delim: "[", 0, I_(r_i - r_(i - 1))) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1) . $)
+#eqn("7.15", $ cases(dot(x)_(i 1) = f_(i 1) \( x_(2 tilde.op i \, 1) \, x_(1 tilde.op i \, 2) \) + mat(delim: "[", I_(r_(i - 1)), 0) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1), dot(x)_(i 2) = f_(i 2) \( x_(2 tilde.op i \, 1) \, x_(1 tilde.op i \, 2) \) + mat(delim: "[", 0, I_(r_i - r_(i - 1))) Q_(i - 1)^(- 1) macron(G)_i x_(i + 1 \, 1) .) $)
 
 接下来，对式 (7.13) 两边求导并将 (7.15) 的第一个方程代入所得结果，可得
 
@@ -156,8 +147,7 @@ macron(G)_(1 tilde.op i + 1) & = mat(delim: "[", macron(G)_(1 tilde.op i), 0; 0,
 
 我们回顾 (7.7) 中的如下方程：
 
-#eqn("7.23", $ {dot(x)_(n 1) = f_(n 1) \( x_(2 tilde.op n \, 1) \, x_(1 tilde.op n \, 2) \) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1\
-dot(x)_(n 2) = f_(n 2) \( x_(2 tilde.op n \, 1) \, x_(1 tilde.op n \, 2) \) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 . $)
+#eqn("7.23", $ cases(dot(x)_(n 1) = f_(n 1) \( x_(2 tilde.op n \, 1) \, x_(1 tilde.op n \, 2) \) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1, dot(x)_(n 2) = f_(n 2) \( x_(2 tilde.op n \, 1) \, x_(1 tilde.op n \, 2) \) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 .) $)
 
 与前面步骤中的讨论类似，对 (7.20) 两边求导并将 (7.23) 的第一个方程代入所得结果，我们得到
 
@@ -203,12 +193,9 @@ macron(G)_(1 tilde.op n) & = mat(delim: "[", macron(G)_(1 tilde.op n - 1), 0; 0,
 
 #eq0($ A_(0 tilde.op n - k \, k) = mat(delim: "[", A_(0 k), A_(1 k), dots.h.c, A_(n - k \, k)) \, med k = 1 \, 2 \, dots.h \, n \, $)
 
-其中 $A_(p i) \, med i = 1 \, 2 \, dots.h \, n \, med 0 lt.eq p lt.eq n - i \,$ 为具有适当维数的矩阵，则闭环系统可写为
+其中 $A_(p i) \, med i = 1 \, 2 \, dots.h \, n \, med 0 lt.eq p lt.eq n - i $ 为具有适当维数的矩阵，则闭环系统可写为
 
-#eq0($ {x_12^(\( n \)) = sum_(p = 0)^(n - 1) A_(p 1) x_12^(\( p \))\
-x_22^(\( n - 1 \)) = sum_(p = 0)^(n - 2) A_(p 2) x_22^(\( p \))\
-#h(2em) dots.v\
-x_(n 2)^(\( 1 \)) = A_(0 n) x_(n 2) \, $)
+#eq0( $ cases(x_12^(\( n \)) = sum_(p = 0)^(n - 1) A_(p 1) x_12^(\( p \)), x_22^(\( n - 1 \)) = sum_(p = 0)^(n - 2) A_(p 2) x_22^(\( p \)), #h(2em) dots.v, x_(n 2)^(\( 1 \)) = A_(0 n) x_(n 2)) $)
 
 *注 7.2* 正如 Duan (2021b) 所指出的，与反步法相比，FAS 方法具有两个显著优点。第一，FAS 方法总能产生一个 LTI 闭环系统。第二，FAS 方法可以避免“微分爆炸”问题，而该问题使得反步法通常不适用于具有超过 3 或 4 个子系统的 SFS。
 
@@ -216,10 +203,7 @@ x_(n 2)^(\( 1 \)) = A_(0 n) x_(n 2) \, $)
 
 在上一小节中，我们仅假设 $G_i \, med i = 1 \, 2 \, dots.h \, n$ 为常数矩阵。在本小节中，我们考虑更一般的情形，即 $G_i \, med i = 1 \, 2 \, dots.h \, n$ 为矩阵函数，其由如下动力学描述：
 
-#eqn("7.28", $ {dot(x)_1 = f_1 \( x_1 \) + G_1 \( x_1 \) x_2\
-dot(x)_2 = f_2 \( x_1 \, x_2 \) + G_2 \( x_1 \, x_2 \) x_3\
-med med med med med med med med med dots.v\
-dot(x)_n = f_n \( x_1 \, x_2 \, dots.h.c \, x_n \) + G_n \( x_1 \, x_2 \, dots.h.c \, x_n \) u \, $)
+#eqn("7.28", $ cases(dot(x)_1 = f_1 \( x_1 \) + G_1 \( x_1 \) x_2, dot(x)_2 = f_2 \( x_1 \, x_2 \) + G_2 \( x_1 \, x_2 \) x_3, med med med med med med med med med dots.v, dot(x)_n = f_n \( x_1 \, x_2 \, dots.h.c \, x_n \) + G_n \( x_1 \, x_2 \, dots.h.c \, x_n \) u) $)
 
 其中 $x_i in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n$，且 $u in bb(R)^m$。此外，$f_i (dot.op)$ 和 $G_i (dot.op)$ 是充分光滑函数。本文假设 $r_1 lt.eq r_2 lt.eq dots.h.c lt.eq r_n lt.eq m$，并为方便起见引入以下记号：
 
@@ -239,26 +223,15 @@ dot(x)_n = f_n \( x_1 \, x_2 \, dots.h.c \, x_n \) + G_n \( x_1 \, x_2 \, dots.h
 
 如下：
 
-#eqn("7.29", $ {macron(x)_1 = x_1\
-macron(x)_2 = Q_1^(- 1) \( x_1 \) x_2\
-macron(x)_3 = Q_2^(- 1) \( x_1 \, x_2 \) x_3\
-#h(2em) dots.v\
-macron(x)_n = Q_(n - 1)^(- 1) \( x_1 \, x_2 \, dots.h.c \, x_(n - 1) \) x_n . $)
+#eqn("7.29", $ cases(macron(x)_1 = x_1, macron(x)_2 = Q_1^(- 1) \( x_1 \) x_2, macron(x)_3 = Q_2^(- 1) \( x_1 \, x_2 \) x_3, #h(2em) dots.v, macron(x)_n = Q_(n - 1)^(- 1) \( x_1 \, x_2 \, dots.h.c \, x_(n - 1) \) x_n .) $)
 
 则从 $macron(x)$ 到 $x$ 的逆映射可写为
 
-#eqn("7.30", $ {x_1 = macron(x)_1\
-x_2 = Q_1 \( macron(x)_1 \) macron(x)_2 eq.delta macron(Q)_1 \( macron(x)_1 \) macron(x)_2\
-x_3 = Q_2 (macron(x)_1 \, macron(Q)_1 \( macron(x)_1 \) macron(x)_2) macron(x)_3 eq.delta macron(Q)_2 \( macron(x)_1 \, macron(x)_2 \) macron(x)_3\
-#h(2em) dots.v\
-x_n = Q_(n - 1) (macron(x)_1 \, macron(Q)_1 \( macron(x_1) \) macron(x)_2 \, dots.h.c \, macron(Q)_(n - 2) \( macron(x)_1 \, dots.h.c \, macron(x)_(n - 2) \) macron(x)_(n - 1)) macron(x)_n\
-quad thin thin thin eq.delta macron(Q)_(n - 1) \( macron(x)_1 \, dots.h.c \, macron(x)_(n - 1) \) macron(x)_n . $)
+#eqn("7.30", $ cases(x_1 = macron(x)_1, x_2 = Q_1 \( macron(x)_1 \) macron(x)_2 eq.delta macron(Q)_1 \( macron(x)_1 \) macron(x)_2, x_3 = Q_2 (macron(x)_1 \, macron(Q)_1 \( macron(x)_1 \) macron(x)_2) macron(x)_3 eq.delta macron(Q)_2 \( macron(x)_1 \, macron(x)_2 \) macron(x)_3, #h(2em) dots.v, x_n = Q_(n - 1) (macron(x)_1 \, macron(Q)_1 \( macron(x_1) \) macron(x)_2 \, dots.h.c \, macron(Q)_(n - 2) \( macron(x)_1 \, dots.h.c \, macron(x)_(n - 2) \) macron(x)_(n - 1)) macron(x)_n, quad thin thin thin eq.delta macron(Q)_(n - 1) \( macron(x)_1 \, dots.h.c \, macron(x)_(n - 1) \) macron(x)_n .) $)
 
 此外，定义 $macron(x)_(i 1)$,$macron(x)_(i 2)$ 和 $macron(u)_1$ 如下：
 
-#eq0($ {macron(x)_(i 1) = mat(delim: "[", I_(r_(i - 1)), 0) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n\
-macron(x)_(i 2) = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n\
-macron(u)_1 = mat(delim: "[", I_(r_n), 0) macron(Q)_n^(- 1) u . $)
+#eq0( $ cases(macron(x)_(i 1) = mat(delim: "[", I_(r_(i - 1)), 0) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n, macron(x)_(i 2) = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n, macron(u)_1 = mat(delim: "[", I_(r_n), 0) macron(Q)_n^(- 1) u .) $)
 
 记
 
@@ -292,12 +265,7 @@ macron(f)_(i 2) \( macron(x)_(2 tilde.op i \, 1) \, macron(x)_(1 tilde.op i \, 2
 
 经过 $n$ 步归纳后，系统 (7.28) 可被变换为
 
-#eqn("7.33", $ {dot(macron(x))_12 = macron(f)_1 \( macron(x)_12 \) + macron(G)_1 \( macron(x)_12 \) macron(x)_21\
-dot(macron(x))_21 = macron(f)_21 \( macron(x)_21 \, macron(x)_(1 tilde.op 2 \, 2) \) + mat(delim: "[", I_(r_1), 0) macron(Q)_1^(- 1) macron(G)_2 \( macron(x)_21 \, macron(x)_(1 tilde.op 2 \, 2) \) macron(x)_31\
-dot(macron(x))_22 = macron(f)_22 \( macron(x)_21 \, macron(x)_(1 tilde.op 2 \, 2) \) + mat(delim: "[", 0, I_(r_2 - r_1)) macron(Q)_1^(- 1) macron(G)_2 \( macron(x)_21 \, macron(x)_(1 tilde.op 2 \, 2) \) macron(x)_31\
-med med med med med med med med med dots.v\
-dot(macron(x))_(n 1) = macron(f)_(n 1) \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) + mat(delim: "[", I_(r_(n - 1)), 0) macron(Q)_(n - 1)^(- 1) macron(G)_n \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) macron(u)_1\
-dot(macron(x))_(n 2) = macron(f)_(n 2) \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) macron(Q)_(n - 1)^(- 1) macron(G)_n \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) macron(u)_1 . $)
+#eqn("7.33", $ cases(dot(macron(x))_12 = macron(f)_1 \( macron(x)_12 \) + macron(G)_1 \( macron(x)_12 \) macron(x)_21, dot(macron(x))_21 = macron(f)_21 \( macron(x)_21 \, macron(x)_(1 tilde.op 2 \, 2) \) + mat(delim: "[", I_(r_1), 0) macron(Q)_1^(- 1) macron(G)_2 \( macron(x)_21 \, macron(x)_(1 tilde.op 2 \, 2) \) macron(x)_31, dot(macron(x))_22 = macron(f)_22 \( macron(x)_21 \, macron(x)_(1 tilde.op 2 \, 2) \) + mat(delim: "[", 0, I_(r_2 - r_1)) macron(Q)_1^(- 1) macron(G)_2 \( macron(x)_21 \, macron(x)_(1 tilde.op 2 \, 2) \) macron(x)_31, med med med med med med med med med dots.v, dot(macron(x))_(n 1) = macron(f)_(n 1) \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) + mat(delim: "[", I_(r_(n - 1)), 0) macron(Q)_(n - 1)^(- 1) macron(G)_n \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) macron(u)_1, dot(macron(x))_(n 2) = macron(f)_(n 2) \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) macron(Q)_(n - 1)^(- 1) macron(G)_n \( macron(x)_(2 tilde.op n \, 1) \, macron(x)_(1 tilde.op n \, 2) \) macron(u)_1 .) $)
 
 基于等价系统 (7.33)，可推导出以下结果。
 
@@ -329,13 +297,9 @@ SFS (7.33) 可以等价变换为以下 HOFAS 模型：
 
 在本小节中，首先讨论以下维数递增的二阶严格反馈系统：
 
-#eqn("7.37", $ {dot.double(x)_1 = f_1 (x_1^(\( 0 tilde.op 1 \))) + G_1 x_2\
-dot.double(x)_2 = f_2 (x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \))) + G_2 x_3\
-med med med med med med med med med dots.v\
-dot.double(x)_(n - 1) = f_(n - 1) (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 2) \, x_(n - 1)^(\( 0 tilde.op 1 \))) + G_(n - 1) x_n\
-dot.double(x)_n = f_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1) \, x_n^(\( 0 tilde.op 1 \))) + G_n u \, $)
+#eqn("7.37", $ cases(dot.double(x)_1 = f_1 (x_1^(\( 0 tilde.op 1 \))) + G_1 x_2, dot.double(x)_2 = f_2 (x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \))) + G_2 x_3, med med med med med med med med med dots.v, dot.double(x)_(n - 1) = f_(n - 1) (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 2) \, x_(n - 1)^(\( 0 tilde.op 1 \))) + G_(n - 1) x_n, dot.double(x)_n = f_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1) \, x_n^(\( 0 tilde.op 1 \))) + G_n u) $)
 
-其中 $x_i in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n$，$u in bb(R)^m$，$G_i in bb(R)^(r_i times r_(i + 1)) \, med i = 1 \, 2 \, dots.h \, n - 1 \,$ 且 $G_n in bb(R)^(r_n times m)$。我们对 $x_(i + 1 \, 1) in bb(R)^(r_i)$、$x_(i + 1 \, 2) in bb(R)^(r_(i + 1) - r_i)$、$f_(i 1) in bb(R)^(r_i)$、$u_1 in bb(R)^(r_n)$ 和 $u_2 in bb(R)^(m - r_n)$ 采用与 (7.2)–(7.4) 类似的定义。
+其中 $x_i in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n$，$u in bb(R)^m$，$G_i in bb(R)^(r_i times r_(i + 1)) \, med i = 1 \, 2 \, dots.h \, n - 1 $ 且 $G_n in bb(R)^(r_n times m)$。我们对 $x_(i + 1 \, 1) in bb(R)^(r_i)$、$x_(i + 1 \, 2) in bb(R)^(r_(i + 1) - r_i)$、$f_(i 1) in bb(R)^(r_i)$、$u_1 in bb(R)^(r_n)$ 和 $u_2 in bb(R)^(m - r_n)$ 采用与 (7.2)–(7.4) 类似的定义。
 
 对于系统 (7.37) 的第一个子系统，首先由 $x_12$ 和 $x_21$ 的定义可得
 
@@ -351,12 +315,7 @@ dot.double(x)_n = f_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i =
 
 经过 $n$ 步归纳，系统 (7.37) 随后可变换为
 
-#eqn("7.38", $ {dot.double(x)_12 = f_1 (x_1^(\( 0 tilde.op 1 \))) + macron(G)_1 x_21\
-dot.double(x)_21 = f_21 (x_21^(\( 0 tilde.op 1 \)) \, x_(1 tilde.op 2 \, 2)^(\( 0 tilde.op 1 \))) + mat(delim: "[", I_(r_1), 0) Q_1^(- 1) macron(G)_2 x_31\
-dot.double(x)_22 = f_22 (x_21^(\( 0 tilde.op 1 \)) \, x_(1 tilde.op 2 \, 2)^(\( 0 tilde.op 1 \))) + mat(delim: "[", 0, I_(r_2 - r_1)) Q_1^(- 1) macron(G)_2 x_31\
-med med med med med med med med med dots.v\
-dot.double(x)_(n 1) = f_(n 1) (x_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1\
-dot.double(x)_(n 2) = f_(n 2) (x_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 . $)
+#eqn("7.38", $ cases(dot.double(x)_12 = f_1 (x_1^(\( 0 tilde.op 1 \))) + macron(G)_1 x_21, dot.double(x)_21 = f_21 (x_21^(\( 0 tilde.op 1 \)) \, x_(1 tilde.op 2 \, 2)^(\( 0 tilde.op 1 \))) + mat(delim: "[", I_(r_1), 0) Q_1^(- 1) macron(G)_2 x_31, dot.double(x)_22 = f_22 (x_21^(\( 0 tilde.op 1 \)) \, x_(1 tilde.op 2 \, 2)^(\( 0 tilde.op 1 \))) + mat(delim: "[", 0, I_(r_2 - r_1)) Q_1^(- 1) macron(G)_2 x_31, med med med med med med med med med dots.v, dot.double(x)_(n 1) = f_(n 1) (x_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)) + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1, dot.double(x)_(n 2) = f_(n 2) (x_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)) + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 .) $)
 
 基于系统 (7.38)，我们可以推导出维数递增的二阶严格反馈系统的高阶全驱模型。特别地，我们给出以下定理。
 
@@ -383,13 +342,9 @@ macron(G)_(1 tilde.op i + 1) & = mat(delim: "[", macron(G)_(1 tilde.op i), 0; 0,
 
 === 7.2.2 状态相关增益情形
 
-接下来，与一阶严格反馈系统类似，还可以考虑更一般的情形，即假设 $G_i \, med i = 1 \, 2 \, dots.h \, n \,$ 为矩阵函数。特别地，讨论以下二阶严格反馈系统：
+接下来，与一阶严格反馈系统类似，还可以考虑更一般的情形，即假设 $G_i \, med i = 1 \, 2 \, dots.h \, n $ 为矩阵函数。特别地，讨论以下二阶严格反馈系统：
 
-#eqn("7.43", $ {dot.double(x)_1 = f_1 (x_1^(\( 0 tilde.op 1 \))) + G_1 (x_1^(\( 0 tilde.op 1 \))) x_2\
-dot.double(x)_2 = f_2 (x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \))) + G_2 (x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \))) x_3\
-med med med med med med med med med dots.v\
-dot.double(x)_(n - 1) = f_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 2) \, x_(n - 1)^(\( 0 tilde.op 1 \))) + G_(n - 1) (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 2) \, x_(n - 1)^(\( 0 tilde.op 1 \))) x_n\
-dot.double(x)_n = f_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1) \, x_n^(\( 0 tilde.op 1 \))) + G_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1) \, x_n^(\( 0 tilde.op 1 \))) u \, $)
+#eqn("7.43", $ cases(dot.double(x)_1 = f_1 (x_1^(\( 0 tilde.op 1 \))) + G_1 (x_1^(\( 0 tilde.op 1 \))) x_2, dot.double(x)_2 = f_2 (x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \))) + G_2 (x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \))) x_3, med med med med med med med med med dots.v, dot.double(x)_(n - 1) = f_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 2) \, x_(n - 1)^(\( 0 tilde.op 1 \))) + G_(n - 1) (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 2) \, x_(n - 1)^(\( 0 tilde.op 1 \))) x_n, dot.double(x)_n = f_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1) \, x_n^(\( 0 tilde.op 1 \))) + G_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1) \, x_n^(\( 0 tilde.op 1 \))) u) $)
 
 其中 $x_i in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n$，$u in bb(R)^m$。此外，$f_i$ 和 $G_i$ 是充分光滑函数。在本工作中，假设 $r_1 lt.eq r_2 lt.eq dots.h.c lt.eq r_n lt.eq m .$ 以下假设对矩阵函数 $G_i \, med i = 1 \, 2 \, dots.h \, n .$ 是必要的。
 
@@ -405,19 +360,11 @@ dot.double(x)_n = f_n (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i =
 
 如下：
 
-#eqn("7.44", $ {macron(x)_1 = x_1\
-macron(x)_2 = Q_1^(- 1) (x_1^(\( 0 tilde.op 1 \))) x_2\
-macron(x)_3 = Q_2^(- 1) (x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \))) x_3\
-#h(2em) dots.v\
-macron(x)_n = Q_(n - 1)^(- 1) (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n)) x_n . $)
+#eqn("7.44", $ cases(macron(x)_1 = x_1, macron(x)_2 = Q_1^(- 1) (x_1^(\( 0 tilde.op 1 \))) x_2, macron(x)_3 = Q_2^(- 1) (x_1^(\( 0 tilde.op 1 \)) \, x_2^(\( 0 tilde.op 1 \))) x_3, #h(2em) dots.v, macron(x)_n = Q_(n - 1)^(- 1) (x_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n)) x_n .) $)
 
 那么从 $macron(x)$ 到 $x$ 的逆映射可以写为
 
-#eqn("7.45", $ {x_1 = macron(x)_1\
-x_2 = Q_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2 eq.delta macron(Q)_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2\
-x_3 = Q_2 (macron(x)_1^(\( 0 tilde.op 1 \)) \, (macron(Q)_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2)^(\( 0 tilde.op 1 \))) macron(x)_3\
-#h(2em) dots.v\
-x_n = Q_(n - 1) ((macron(Q)_(i - 1) macron(x)_i)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n . $)
+#eqn("7.45", $ cases(x_1 = macron(x)_1, x_2 = Q_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2 eq.delta macron(Q)_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2, x_3 = Q_2 (macron(x)_1^(\( 0 tilde.op 1 \)) \, (macron(Q)_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2)^(\( 0 tilde.op 1 \))) macron(x)_3, #h(2em) dots.v, x_n = Q_(n - 1) ((macron(Q)_(i - 1) macron(x)_i)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n .) $)
 
 考虑
 
@@ -433,19 +380,11 @@ x_n = Q_(n - 1) ((macron(Q)_(i - 1) macron(x)_i)^(\( 0 tilde.op 1 \)) #scale(x: 
 
 利用上述关系，我们可以进一步将 (7.45) 中的逆关系写为
 
-#eqn("7.46", $ {x_1 = macron(x)_1\
-x_2 = Q_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2 eq.delta macron(Q)_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2\
-x_3 = Q_2 (macron(x)_1^(\( 0 tilde.op 1 \)) \, (macron(Q)_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2)^(\( 0 tilde.op 1 \))) macron(x)_3\
-quad thin thin thin eq.delta macron(Q)_2 (macron(x)_1^(\( 0 tilde.op 1 \)) \, macron(x)_2^(\( 0 tilde.op 1 \))) macron(x)_3\
-#h(2em) dots.v\
-x_n = Q_(n - 1) ((macron(Q)_(i - 1) macron(x)_i)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n\
-quad thin thin thin eq.delta macron(Q)_(n - 1) (macron(x)_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n . $)
+#eqn("7.46", $ cases(x_1 = macron(x)_1, x_2 = Q_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2 eq.delta macron(Q)_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2, x_3 = Q_2 (macron(x)_1^(\( 0 tilde.op 1 \)) \, (macron(Q)_1 (macron(x)_1^(\( 0 tilde.op 1 \))) macron(x)_2)^(\( 0 tilde.op 1 \))) macron(x)_3, quad thin thin thin eq.delta macron(Q)_2 (macron(x)_1^(\( 0 tilde.op 1 \)) \, macron(x)_2^(\( 0 tilde.op 1 \))) macron(x)_3, #h(2em) dots.v, x_n = Q_(n - 1) ((macron(Q)_(i - 1) macron(x)_i)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n, quad thin thin thin eq.delta macron(Q)_(n - 1) (macron(x)_i^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n .) $)
 
 定义 $macron(x)_(i 1)$、$macron(x)_(i 2)$ 和 $macron(u)_1$ 如下：
 
-#eq0($ {macron(x)_(i 1) = mat(delim: "[", I_(r_(i - 1)), 0) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n \,\
-macron(x)_(i 2) = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n \,\
-macron(u)_1 = mat(delim: "[", 0, I_(r_n)) macron(Q)_n^(- 1) u . $)
+#eq0( $ cases(macron(x)_(i 1) = mat(delim: "[", I_(r_(i - 1)), 0) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n, macron(x)_(i 2) = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n, macron(u)_1 = mat(delim: "[", 0, I_(r_n)) macron(Q)_n^(- 1) u .) $)
 
 此外，记
 
@@ -480,16 +419,7 @@ macron(f)_(i 2) \( dot.op \) & = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(
 
 经过 $n$ 步归纳后，系统 (7.28) 便可转化为
 
-#eqn("7.48", $ {dot.double(macron(x))_1 = macron(f)_1 (macron(x)_12^(\( 0 tilde.op 1 \))) + macron(G)_1 (macron(x)_12^(\( 0 tilde.op 1 \))) macron(x)_21\
-dot.double(macron(x))_21 = macron(f)_21 (macron(x)_12^(\( 0 tilde.op 1 \)) \, macron(x)_21^(\( 0 tilde.op 1 \)) \, macron(x)_22^(\( 0 tilde.op 1 \)))\
-med med med med med med med med med + mat(delim: "[", I_(r_1), 0) macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op 1 \)) \, macron(x)_21^(\( 0 tilde.op 1 \)) \, macron(x)_22^(\( 0 tilde.op 1 \))) macron(x)_31\
-dot.double(macron(x))_22 = macron(f)_22 (macron(x)_12^(\( 0 tilde.op 1 \)) \, macron(x)_21^(\( 0 tilde.op 1 \)) \, macron(x)_22^(\( 0 tilde.op 1 \)))\
-med med med med med med med med med + mat(delim: "[", 0, I_(r_2 - r_1)) macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op 1 \)) \, macron(x)_21^(\( 0 tilde.op 1 \)) \, macron(x)_22^(\( 0 tilde.op 1 \))) macron(x)_31\
-med med med med med med med dots.v\
-dot.double(macron(x))_(n 1) = macron(f)_(n 1) #scale(x: 240%, y: 240%)[\(] macron(x)_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)]\
-med med med med med med med med med med + mat(delim: "[", I_(r_(n - 1)), 0) macron(Q)_(n - 1)^(- 1) macron(G)_n #scale(x: 240%, y: 240%)[\(] macron(x)_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)] macron(u)_1\
-dot.double(macron(x))_(n 2) = macron(f)_(n 2) #scale(x: 240%, y: 240%)[\(] macron(x)_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)]\
-med med med med med med med med med med + mat(delim: "[", 0, I_(r_n - r_(n - 1))) macron(Q)_(n - 1)^(- 1) macron(G)_n #scale(x: 240%, y: 240%)[\(] macron(x)_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)] macron(u)_1 \, $)
+#eqn("7.48", $ cases(dot.double(macron(x))_1 = macron(f)_1 (macron(x)_12^(\( 0 tilde.op 1 \))) + macron(G)_1 (macron(x)_12^(\( 0 tilde.op 1 \))) macron(x)_21, dot.double(macron(x))_21 = macron(f)_21 (macron(x)_12^(\( 0 tilde.op 1 \)) \, macron(x)_21^(\( 0 tilde.op 1 \)) \, macron(x)_22^(\( 0 tilde.op 1 \))), med med med med med med med med med + mat(delim: "[", I_(r_1), 0) macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op 1 \)) \, macron(x)_21^(\( 0 tilde.op 1 \)) \, macron(x)_22^(\( 0 tilde.op 1 \))) macron(x)_31, dot.double(macron(x))_22 = macron(f)_22 (macron(x)_12^(\( 0 tilde.op 1 \)) \, macron(x)_21^(\( 0 tilde.op 1 \)) \, macron(x)_22^(\( 0 tilde.op 1 \))), med med med med med med med med med + mat(delim: "[", 0, I_(r_2 - r_1)) macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op 1 \)) \, macron(x)_21^(\( 0 tilde.op 1 \)) \, macron(x)_22^(\( 0 tilde.op 1 \))) macron(x)_31, med med med med med med med dots.v, dot.double(macron(x))_(n 1) = macron(f)_(n 1) #scale(x: 240%, y: 240%)[\(] macron(x)_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)], med med med med med med med med med med + mat(delim: "[", I_(r_(n - 1)), 0) macron(Q)_(n - 1)^(- 1) macron(G)_n #scale(x: 240%, y: 240%)[\(] macron(x)_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)] macron(u)_1, dot.double(macron(x))_(n 2) = macron(f)_(n 2) #scale(x: 240%, y: 240%)[\(] macron(x)_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)], med med med med med med med med med med + mat(delim: "[", 0, I_(r_n - r_(n - 1))) macron(Q)_(n - 1)^(- 1) macron(G)_n #scale(x: 240%, y: 240%)[\(] macron(x)_(i j)^(\( 0 tilde.op 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)] macron(u)_1) $)
 
 其中
 
@@ -539,13 +469,9 @@ SFS (7.48)可以等价地变换为以下HOFAS模型：
 
 特别地，我们考虑以下系统：
 
-#eqn("7.55", $ {x_1^(\( m_1 \)) = f_1 (x_1^(\( 0 tilde.op m_1 - 1 \))) + G_1 x_2\
-x_2^(\( m_2 \)) = f_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) + G_2 x_3\
-med med med med med med med med med dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) + G_(n - 1) x_n\
-x_n^(\( m_n \)) = f_n (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n)) + G_n u \, $)
+#eqn("7.55", $ cases(x_1^(\( m_1 \)) = f_1 (x_1^(\( 0 tilde.op m_1 - 1 \))) + G_1 x_2, x_2^(\( m_2 \)) = f_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) + G_2 x_3, med med med med med med med med med dots.v, x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) + G_(n - 1) x_n, x_n^(\( m_n \)) = f_n (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n)) + G_n u) $)
 
-其中 $x_i in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n$，$u in bb(R)^m$，$G_i in bb(R)^(r_i times r_(i + 1)) \, med i = 1 \, 2 \, dots.h \, n - 1 \,$ 且 $G_n in bb(R)^(r_n times m)$。我们对 $x_(i + 1 \, 1) in bb(R)^(r_i)$、$x_(i + 1 \, 2) in bb(R)^(r_(i + 1) - r_i)$、$f_(i + 1 \, 1) in bb(R)^(r_i)$、$u_1 in bb(R)^(r_n)$ 和 $u_2 in bb(R)^(m - r_n)$ 采用与(7.2)–(7.4)中类似的定义。
+其中 $x_i in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n$，$u in bb(R)^m$，$G_i in bb(R)^(r_i times r_(i + 1)) \, med i = 1 \, 2 \, dots.h \, n - 1 $ 且 $G_n in bb(R)^(r_n times m)$。我们对 $x_(i + 1 \, 1) in bb(R)^(r_i)$、$x_(i + 1 \, 2) in bb(R)^(r_(i + 1) - r_i)$、$f_(i + 1 \, 1) in bb(R)^(r_i)$、$u_1 in bb(R)^(r_n)$ 和 $u_2 in bb(R)^(m - r_n)$ 采用与(7.2)–(7.4)中类似的定义。
 
 对于系统(7.55)的第一个子系统，由 $x_12$ 和 $x_21$ 的定义可得
 
@@ -563,12 +489,7 @@ x_n^(\( m_n \)) = f_n (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|
 
 经过 $n$ 步归纳后，系统(7.55)便可变换为
 
-#eqn("7.56", $ {x_12^(\( m_1 \)) = f_1 (x_12^(\( 0 tilde.op m_1 - 1 \))) + macron(G)_1 x_21\
-x_21^(\( m_2 \)) = f_21 (x_12^(\( 0 tilde.op m_1 - 1 \)) \, x_21^(\( 0 tilde.op m_2 - 1 \)) \, x_22^(\( 0 tilde.op m_2 - 1 \))) + mat(delim: "[", I_(r_1), 0) Q_1^(- 1) macron(G)_2 x_31\
-x_22^(\( m_2 \)) = f_22 (x_12^(\( 0 tilde.op m_1 - 1 \)) \, x_21^(\( 0 tilde.op m_2 - 1 \)) \, x_22^(\( 0 tilde.op m_2 - 1 \))) + mat(delim: "[", 0, I_(r_2 - r_1)) Q_1^(- 1) macron(G)_2 x_31\
-med med med med med med med med med dots.v\
-x_(n 1)^(\( m_n \)) = f_(n 1) #scale(x: 240%, y: 240%)[\(] x_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)] + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1\
-x_(n 2)^(\( m_n \)) = f_(n 2) #scale(x: 240%, y: 240%)[\(] x_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)] + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 . $)
+#eqn("7.56", $ cases(x_12^(\( m_1 \)) = f_1 (x_12^(\( 0 tilde.op m_1 - 1 \))) + macron(G)_1 x_21, x_21^(\( m_2 \)) = f_21 (x_12^(\( 0 tilde.op m_1 - 1 \)) \, x_21^(\( 0 tilde.op m_2 - 1 \)) \, x_22^(\( 0 tilde.op m_2 - 1 \))) + mat(delim: "[", I_(r_1), 0) Q_1^(- 1) macron(G)_2 x_31, x_22^(\( m_2 \)) = f_22 (x_12^(\( 0 tilde.op m_1 - 1 \)) \, x_21^(\( 0 tilde.op m_2 - 1 \)) \, x_22^(\( 0 tilde.op m_2 - 1 \))) + mat(delim: "[", 0, I_(r_2 - r_1)) Q_1^(- 1) macron(G)_2 x_31, med med med med med med med med med dots.v, x_(n 1)^(\( m_n \)) = f_(n 1) #scale(x: 240%, y: 240%)[\(] x_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)] + mat(delim: "[", I_(r_(n - 1)), 0) Q_(n - 1)^(- 1) macron(G)_n u_1, x_(n 2)^(\( m_n \)) = f_(n 2) #scale(x: 240%, y: 240%)[\(] x_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2) #scale(x: 240%, y: 240%)[\)] + mat(delim: "[", 0, I_(r_n - r_(n - 1))) Q_(n - 1)^(- 1) macron(G)_n u_1 .) $)
 
 为记号方便，我们对 $j gt.eq i gt.eq 1$ 记
 
@@ -607,18 +528,13 @@ macron(G)_(1 tilde.op i + 1) & = mat(delim: "[", macron(G)_(1 tilde.op i), 0; 0,
 
 与一阶和二阶 SFS 类似，我们也可以考虑如下更一般的高阶 SFS，其中 $G_i \, med i = 1 \, 2 \, dots.h \, n$ 为矩阵函数：
 
-#eqn("7.61", $ {x_1^(\( m_1 \)) = f_1 (x_1^(\( 0 tilde.op m_1 - 1 \))) + G_1 (x_1^(\( 0 tilde.op m_1 - 1 \))) x_2\
-x_2^(\( m_2 \)) = f_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) + G_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) x_3\
-med med med med med med med med med dots.v\
-x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1))\
-med med med med med med med med med med med med med med med + G_(n - 1) (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) x_n\
-x_n^(\( m_n \)) = f_n (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n)) + G_n (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n)) u \, $)
+#eqn("7.61", $ cases(x_1^(\( m_1 \)) = f_1 (x_1^(\( 0 tilde.op m_1 - 1 \))) + G_1 (x_1^(\( 0 tilde.op m_1 - 1 \))) x_2, x_2^(\( m_2 \)) = f_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) + G_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) x_3, med med med med med med med med med dots.v, x_(n - 1)^(\( m_(n - 1) \)) = f_(n - 1) (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)), med med med med med med med med med med med med med med med + G_(n - 1) (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) x_n, x_n^(\( m_n \)) = f_n (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n)) + G_n (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n)) u) $)
 
-其中 $x_i in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n \,$ 且 $u in bb(R)^m$。此外，$f_i \( dot.op \)$ 和 $G_i \( dot.op \)$ 为充分光滑函数。在本工作中，我们假设 $r_1 lt.eq r_2 lt.eq dots.h.c lt.eq r_n lt.eq m .$ 系统 (7.61) 需要如下假设。
+其中 $x_i in bb(R)^(r_i) \, med i = 1 \, 2 \, dots.h \, n $ 且 $u in bb(R)^m$。此外，$f_i \( dot.op \)$ 和 $G_i \( dot.op \)$ 为充分光滑函数。在本工作中，我们假设 $r_1 lt.eq r_2 lt.eq dots.h.c lt.eq r_n lt.eq m .$ 系统 (7.61) 需要如下假设。
 
 *假设 7.4* 对任意 $X_i in bb(R)^(pi.alt_i)$（其中 $pi.alt_i = sum_(p = 1)^(i - 1) \( m_p + 1 \) r_p$）和 $Y_i in bb(R)^(m_i r_i)$，增益矩阵函数 $G_i (X_i \, Y_i)$ 是行满秩的，即 $upright("rank") G_i (X_i \, Y_i) = r_i \, med i = 1 \, 2 \, dots.h \, n .$
 
-由假设 7.4 可知，存在充分光滑函数 $Q_i \( dot.op \)$ 和 $macron(G)_i \( dot.op \)$（$i = 1 \, 2 \, dots.h \, n \,$），使得
+由假设 7.4 可知，存在充分光滑函数 $Q_i \( dot.op \)$ 和 $macron(G)_i \( dot.op \)$（$i = 1 \, 2 \, dots.h \, n $），使得
 
 #eq0($ G_i \( dot.op \) Q_i \( dot.op \) = mat(delim: "[", macron(G)_i \( dot.op \), 0) \, $)
 
@@ -628,27 +544,15 @@ x_n^(\( m_n \)) = f_n (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|
 
 如下：
 
-#eqn("7.62", $ {macron(x)_1 = x_1\
-macron(x)_2 = Q_1^(- 1) (x_1^(\( 0 tilde.op m_1 - 1 \))) x_2\
-macron(x)_3 = Q_2^(- 1) (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) x_3\
-#h(2em) dots.v\
-macron(x)_n = Q_(n - 1)^(- 1) (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) x_n . $)
+#eqn("7.62", $ cases(macron(x)_1 = x_1, macron(x)_2 = Q_1^(- 1) (x_1^(\( 0 tilde.op m_1 - 1 \))) x_2, macron(x)_3 = Q_2^(- 1) (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) x_3, #h(2em) dots.v, macron(x)_n = Q_(n - 1)^(- 1) (x_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) x_n .) $)
 
 与本章第 7.2 节中给出的推理类似，从 $macron(x)$ 到 $x$ 的逆映射可以写为
 
-#eqn("7.63", $ {x_1 = macron(x)_1\
-x_2 = Q_1 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \))) macron(x)_2 eq.delta macron(Q)_1 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \))) macron(x)_2\
-x_3 = Q_2 (macron(x)_1^(\( 0 tilde.op m_1 \)) \, (macron(Q)_1 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \))) macron(x)_2)^(\( 0 tilde.op m_2 - 1 \))) macron(x)_3\
-#h(2em) eq.delta macron(Q)_2 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_2^(\( 0 tilde.op m_2 - 1 \))) macron(x)_3\
-#h(2em) dots.v\
-x_n = Q_(n - 1) ((macron(Q)_(i - 1) macron(x)_i)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n\
-#h(2em) eq.delta macron(Q)_(n - 1) (macron(x)_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n . $)
+#eqn("7.63", $ cases(x_1 = macron(x)_1, x_2 = Q_1 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \))) macron(x)_2 eq.delta macron(Q)_1 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \))) macron(x)_2, x_3 = Q_2 (macron(x)_1^(\( 0 tilde.op m_1 \)) \, (macron(Q)_1 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \))) macron(x)_2)^(\( 0 tilde.op m_2 - 1 \))) macron(x)_3, #h(2em) eq.delta macron(Q)_2 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_2^(\( 0 tilde.op m_2 - 1 \))) macron(x)_3, #h(2em) dots.v, x_n = Q_(n - 1) ((macron(Q)_(i - 1) macron(x)_i)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n, #h(2em) eq.delta macron(Q)_(n - 1) (macron(x)_i^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n - 1)) macron(x)_n .) $)
 
 进一步，定义 $macron(x)_(i 1)$、$macron(x)_(i 2)$ 和 $macron(u)_1$ 如下：
 
-#eq0($ {macron(x)_(i 1) = mat(delim: "[", I_(r_(i - 1)), 0) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n\
-macron(x)_(i 2) = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n\
-macron(u)_1 = mat(delim: "[", I_(r_n), 0) macron(Q)_n^(- 1) u . $)
+#eq0( $ cases(macron(x)_(i 1) = mat(delim: "[", I_(r_(i - 1)), 0) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n, macron(x)_(i 2) = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(x)_i \, med i = 2 \, 3 \, dots.h \, n, macron(u)_1 = mat(delim: "[", I_(r_n), 0) macron(Q)_n^(- 1) u .) $)
 
 记
 
@@ -664,7 +568,7 @@ macron(f)_(i 2) & = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(-
 macron(f)_(i 2) & = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(- 1) (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \,\
  & #h(2em) #h(2em) i = 2 \, 3 \, dots.h \, n \, $)
 
-其中 $C_(m_i)^k \,$$i = 2 \, 3 \, dots.h \, n \,$ 为二项式系数。同时，为记号方便，我们还定义 $macron(x)_12 = macron(x)_1 .$
+其中 $C_(m_i)^k \,$$i = 2 \, 3 \, dots.h \, n $ 为二项式系数。同时，为记号方便，我们还定义 $macron(x)_12 = macron(x)_1 .$
 
 对于系统 (7.61) 的第一个子系统，首先由 $macron(x)_12$ 和 $macron(x)_21$ 的定义可得
 
@@ -674,33 +578,29 @@ macron(f)_(i 2) & = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(-
 
 然后，对于系统 (7.61) 的第二个子系统，可以得到
 
-#eq0($ mat(delim: "[", macron(x)_21^(\( m_2 \)); macron(x)_22^(\( m_2 \))) & = macron(Q)_1^(- 1) (- sum_(k = 1)^(m_2) C_(m_2)^k macron(Q)_1^(\( k \)) macron(x)_2^(\( m_2 - k \)) + f_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))))\
- &  & + macron(Q)_1^(- 1) G_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) macron(Q)_2 macron(Q)_2^(- 1) x_3\
+#eq0($ mat(delim: "[", macron(x)_21^(\( m_2 \)); macron(x)_22^(\( m_2 \))) & = macron(Q)_1^(- 1) (- sum_(k = 1)^(m_2) C_(m_2)^k macron(Q)_1^(\( k \)) macron(x)_2^(\( m_2 - k \)) \
+ & quad + f_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))))\
+ & quad + macron(Q)_1^(- 1) G_2 (x_1^(\( 0 tilde.op m_1 - 1 \)) \, x_2^(\( 0 tilde.op m_2 - 1 \))) macron(Q)_2 macron(Q)_2^(- 1) x_3\
  & = mat(delim: "[", macron(f)_21 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))); macron(f)_22 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))))\
- &  & + macron(Q)_1^(- 1) mat(delim: "[", macron(G)_2 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))), 0) macron(x)_3\
+ & quad + macron(Q)_1^(- 1) mat(delim: "[", macron(G)_2 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))), 0) macron(x)_3\
  & = mat(delim: "[", macron(f)_21 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))); macron(f)_22 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))))\
- &  & + macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))) macron(x)_31 . $)
+ & quad + macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))) macron(x)_31 . $)
 
 经过 $n$ 步归纳后，系统 (7.61) 便可转化为
 
-#eqn("7.66", $ {macron(x)_12^(\( m_1 \)) = macron(f)_1 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \))) + macron(G)_1 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \))) macron(x)_21\
-macron(x)_21^(\( m_2 \)) = macron(f)_21 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \)))\
-med med med med med med med med med med med + mat(delim: "[", I_(r_1), 0) macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))) macron(x)_31\
-macron(x)_22^(\( m_2 \)) = macron(f)_22 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \)))\
-med med med med med med med med med med med + mat(delim: "[", 0, I_(r_2 - r_1)) macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))) macron(x)_31\
-med med med med med med med med med dots.v\
-macron(x)_(n 1)^(\( m_n \)) = macron(f)_(n 1) (macron(x)_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2))\
-med med med med med med med med med med med + mat(delim: "[", I_(r_(n - 1)), 0) macron(Q)_(n - 1)^(- 1) macron(G)_n (macron(x)_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)) macron(u)_1\
-macron(x)_(n 2)^(\( m_n \)) = macron(f)_(n 2) (macron(x)_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2))\
-med med med med med med med med med med med + mat(delim: "[", 0, I_(r_n - r_(n - 1))) macron(Q)_(n - 1)^(- 1) macron(G)_n (macron(x)_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)) macron(u)_1 \, $)
+#eqn("7.66", $ cases(macron(x)_12^(\( m_1 \)) = macron(f)_1 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \))) + macron(G)_1 (macron(x)_1^(\( 0 tilde.op m_1 - 1 \))) macron(x)_21, macron(x)_21^(\( m_2 \)) = macron(f)_21 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))), quad quad + mat(delim: "[", I_(r_1), 0) macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))) macron(x)_31, macron(x)_22^(\( m_2 \)) = macron(f)_22 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))), quad quad + mat(delim: "[", 0, I_(r_2 - r_1)) macron(Q)_1^(- 1) macron(G)_2 (macron(x)_12^(\( 0 tilde.op m_1 - 1 \)) \, macron(x)_21^(\( 0 tilde.op m_2 - 1 \)) \, macron(x)_22^(\( 0 tilde.op m_2 - 1 \))) macron(x)_31, quad quad quad quad dots.v, macron(x)_(n 1)^(\( m_n \)) = macron(f)_(n 1) (macron(x)_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)), quad quad + mat(delim: "[", I_(r_(n - 1)), 0) macron(Q)_(n - 1)^(- 1) macron(G)_n (macron(x)_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)) macron(u)_1, macron(x)_(n 2)^(\( m_n \)) = macron(f)_(n 2) (macron(x)_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)), quad quad + mat(delim: "[", 0, I_(r_n - r_(n - 1))) macron(Q)_(n - 1)^(- 1) macron(G)_n (macron(x)_(i j)^(\( 0 tilde.op m_i - 1 \)) #scale(x: 180%, y: 180%)[|]_(i = 1 tilde.op n \, j = 1 tilde.op 2)) macron(u)_1) $)
 
-其中 $macron(f)_1 = f_1 \,$，并且对于 $i = 2 \, 3 \, dots.h \, n \,$
+其中 $macron(f)_1 = f_1 $，并且对于 $i = 2 \, 3 \, dots.h \, n \,$
 
-#eqn("7.67", $ macron(f)_(i 1) & = mat(delim: "[", I_(r_(i - 1)), 0) macron(Q)_(i - 1)^(- 1) (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \,\
-macron(f)_(i 2) & = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(- 1) (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \, $)
+#eqn("7.67", $ macron(f)_(i 1) &= mat(delim: "[", I_(r_(i - 1)), 0) macron(Q)_(i - 1)^(- 1) \
+ &quad times (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \,\
+macron(f)_(i 2) &= mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(- 1) \
+ &quad times (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \, $)
 
-#eqn("7.68", $ macron(f)_(i 1) & = mat(delim: "[", I_(r_(i - 1)), 0) macron(Q)_(i - 1)^(- 1) (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \,\
-macron(f)_(i 2) & = mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(- 1) (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \, $)
+#eqn("7.68", $ macron(f)_(i 1) &= mat(delim: "[", I_(r_(i - 1)), 0) macron(Q)_(i - 1)^(- 1) \
+ &quad times (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \,\
+macron(f)_(i 2) &= mat(delim: "[", 0, I_(r_i - r_(i - 1))) macron(Q)_(i - 1)^(- 1) \
+ &quad times (- sum_(k = 1)^(m_i) C_(m_i)^k macron(Q)_(i - 1)^(\( k \)) macron(x)_i^(\( m_i - k \)) + f_i) \, $)
 
 其中 $C$ 为由下式定义的二项式系数
 
@@ -743,8 +643,7 @@ SFS (7.66) 可以等价地转化为以下 HOFAS 模型：
 
 考虑以下一阶系统：
 
-#eqn("7.73", $ {dot(x)_1 = 0.1 x_1 + mat(delim: "[", 1, 1) x_2\
-dot(x)_2 = x_1 x_2 + mat(delim: "[", 0, 1, 1; 1, 2, 2) u \, $)
+#eqn("7.73", $ cases(dot(x)_1 = 0.1 x_1 + mat(delim: "[", 1, 1) x_2, dot(x)_2 = x_1 x_2 + mat(delim: "[", 0, 1, 1; 1, 2, 2) u) $)
 
 其中
 
@@ -752,7 +651,7 @@ dot(x)_2 = x_1 x_2 + mat(delim: "[", 0, 1, 1; 1, 2, 2) u \, $)
 
 是状态和控制输入。
 
-显然，系统 (7.73) 是一个维数递增的一阶 SFS。具体地，我们有 $r_1 = 1 \,$$r_2 = 2 \,$ 且 $m = 3$。注意到
+显然，系统 (7.73) 是一个维数递增的一阶 SFS。具体地，我们有 $r_1 = 1 \,$$r_2 = 2 $ 且 $m = 3$。注意到
 
 #eq0($ G_1 = mat(delim: "[", 1, 1) \, thin G_2 = mat(delim: "[", 0, 1, 1; 1, 2, 2) \, $)
 
@@ -796,8 +695,7 @@ mat(delim: "[", u_1; u_2) & = Q_2^(- 1) u = mat(delim: "[", 1, 0, 0; 0, 1, 1; 0,
 
 因此，由定理 7.1 可知，所需的变换为
 
-#eqn("7.78", $ {x_1 = x_12\
-x_2 = mat(delim: "[", dot(x)_12 - 0.1 x_12 - x_22; x_22) \, $)
+#eqn("7.78", $ cases(x_1 = x_12, x_2 = mat(delim: "[", dot(x)_12 - 0.1 x_12 - x_22; x_22)) $)
 
 在该变换下，系统(7.73)等价地变换为如下多阶全驱系统：
 
@@ -819,8 +717,7 @@ x_2 = mat(delim: "[", dot(x)_12 - 0.1 x_12 - x_22; x_22) \, $)
 
 全驱系统(7.79)在控制器(7.80)作用下的闭环系统显然由下式给出：
 
-#eq0($ {dot.double(x)_12 + 2 dot(x)_12 + x_12 = 0\
-dot(x)_22 + x_22 = 0 \, $)
+#eq0( $ cases(dot.double(x)_12 + 2 dot(x)_12 + x_12 = 0, dot(x)_22 + x_22 = 0) $)
 
 其具有闭环极点集合 $- 1 \, - 1 \, - 1$。
 
@@ -828,7 +725,7 @@ dot(x)_22 + x_22 = 0 \, $)
 
 #eq0($ mat(delim: "[", dot(x)_1; dot(x)_(2 a); dot(x)_(2 b)) = mat(delim: "[", 0.1, 1, 1; - 1.21, - 2.1, - 1.1; 0, 0, - 1) mat(delim: "[", x_1; x_(2 a); x_(2 b)) . $)
 
-选取 $u_2 = 0 \,$，并选取原系统(7.73)的初始值为
+选取 $u_2 = 0 $，并选取原系统(7.73)的初始值为
 
 #eq0($ x_1 (0) = - 2 \, thin x_2 (0) = mat(delim: "[", - 2, 4)^(upright(T)) \, $)
 
@@ -842,8 +739,7 @@ dot(x)_22 + x_22 = 0 \, $)
 
 考虑如下二阶系统：
 
-#eqn("7.82", $ {dot.double(x)_1 = dot(x)_1 sin x_1 + mat(delim: "[", 2, 3) x_2\
-dot.double(x)_2 = dot(x)_2 sin x_1^2 + mat(delim: "[", 0, 1, 2; 3, 2, 1) u \, $)
+#eqn("7.82", $ cases(dot.double(x)_1 = dot(x)_1 sin x_1 + mat(delim: "[", 2, 3) x_2, dot.double(x)_2 = dot(x)_2 sin x_1^2 + mat(delim: "[", 0, 1, 2; 3, 2, 1) u) $)
 
 其中
 
@@ -851,7 +747,7 @@ dot.double(x)_2 = dot(x)_2 sin x_1^2 + mat(delim: "[", 0, 1, 2; 3, 2, 1) u \, $)
 
 是状态和控制输入。
 
-显然，系统 (7.82) 是一个维数递增的二阶 SFS。具体而言，我们有 $r_1 = 1 \,$$r_2 = 2 \,$ 且 $m = 3$。注意到
+显然，系统 (7.82) 是一个维数递增的二阶 SFS。具体而言，我们有 $r_1 = 1 \,$$r_2 = 2 $ 且 $m = 3$。注意到
 
 #eq0($ G_1 = mat(delim: "[", 2, 3) \, thin G_2 = mat(delim: "[", 0, 1, 2; 3, 2, 1) \, $)
 
@@ -899,8 +795,7 @@ mat(delim: "[", u_1; u_2) & = Q_2^(- 1) u = mat(delim: "[", 1, 0, - 1; 0, 1, 2; 
 
 因此，由定理 7.3 可知，所需变换为
 
-#eqn("7.88", $ {x_1 = x_12\
-x_2 = mat(delim: "[", 0.5 dot.double(x)_12 - 0.5 dot(x)_12 sin x_12 - 1.5 x_22; x_22) \, $)
+#eqn("7.88", $ cases(x_1 = x_12, x_2 = mat(delim: "[", 0.5 dot.double(x)_12 - 0.5 dot(x)_12 sin x_12 - 1.5 x_22; x_22)) $)
 
 在该变换下，系统 (7.82) 等价变换为如下多阶 FAS：
 
@@ -937,8 +832,7 @@ u_12 & = - 0.5 L_21 (x_12^((0 tilde.op 3)) \, dot(x)_21) - 3 x_12^(\( 3 \)) - 9 
 
 在控制器 (7.90)–(7.92) 作用下，FAS (7.89) 的闭环系统显然由下式给出
 
-#eq0($ {x_12^(\( 4 \)) + 6 x_12^(\( 3 \)) + 18 dot.double(x)_12 + 24 dot(x)_12 + 16 x_12 = 0\
-dot.double(x)_22 + 2 dot(x)_22 + x_22 = 0 \, $)
+#eq0( $ cases(x_12^(\( 4 \)) + 6 x_12^(\( 3 \)) + 18 dot.double(x)_12 + 24 dot(x)_12 + 16 x_12 = 0, dot.double(x)_22 + 2 dot(x)_22 + x_22 = 0) $)
 
 其闭环极点集合为 $- 1 \, - 1 \, - 1 plus.minus upright(i) \, - 2 plus.minus upright(2 i)$。
 
@@ -948,18 +842,20 @@ dot.double(x)_22 + 2 dot(x)_22 + x_22 = 0 \, $)
 
 其中
 
-#eq0($ zeta (x_1^((0 tilde.op 1)) \, x_(2 a)^((0 tilde.op 1)) \, x_(2 b)^((0 tilde.op 1))) = alpha (x_1^((0 tilde.op 1))) + beta (x_1^((0 tilde.op 1)) \, x_(2 a)^((0 tilde.op 1))) + gamma (x_1^((0 tilde.op 1)) \, x_(2 b)^((0 tilde.op 1))) \, $)
+#eq0($ zeta (x_1^((0 tilde.op 1)) \, x_(2 a)^((0 tilde.op 1)) \, x_(2 b)^((0 tilde.op 1))) = alpha (x_1^((0 tilde.op 1))) \
+ + beta (x_1^((0 tilde.op 1)) \, x_(2 a)^((0 tilde.op 1))) + gamma (x_1^((0 tilde.op 1)) \, x_(2 b)^((0 tilde.op 1))) \, $)
 
 且
 
 #eq0($ alpha (x_1^((0 tilde.op 1))) & = - 0.5 dot(x)_1 sin^3 x_1 - 2 dot(x)_1^2 sin x_1 cos x_1 + 0.5 dot(x)_1^3 sin x_1\
- &  & - 3 dot(x)_1 sin^2 x_1 - 3 dot(x)_1^2 cos x_1 - 9 dot(x)_1 sin x_1 - 12 dot(x)_1 - 8 x_1 \,\
-beta (x_1^((0 tilde.op 1)) \, x_(2 a)^((0 tilde.op 1))) & = - x_(2 a) sin^2 x_1 - dot(x)_(2 a) sin x_1 - 3 dot(x)_1 x_(2 a) cos x_1\
- &  & - 6 x_(2 a) sin x_1 - 6 dot(x)_(2 a) - 18 x_(2 a) \,\
+ & quad - 3 dot(x)_1 sin^2 x_1 - 3 dot(x)_1^2 cos x_1 - 9 dot(x)_1 sin x_1 \
+ & quad - 12 dot(x)_1 - 8 x_1 \,\
+beta (x_1^((0 tilde.op 1)) \, x_(2 a)^((0 tilde.op 1))) & = - x_(2 a) sin^2 x_1 - dot(x)_(2 a) sin x_1 \
+ & quad - 3 dot(x)_1 x_(2 a) cos x_1 - 6 x_(2 a) sin x_1 - 6 dot(x)_(2 a) - 18 x_(2 a) \,\
 gamma (x_1^((0 tilde.op 1)) \, x_(2 b)^((0 tilde.op 1))) & = - 1.5 x_(2 b) sin^2 x_1 - 1.5 dot(x)_(2 b) sin x_1\
- &  & - 4.5 dot(x)_1 x_(2 b) cos x_1 - 9 x_(2 b) sin x_1 - 6 dot(x)_(2 b) - 25.5 x_(2 b) . $)
+ & quad - 4.5 dot(x)_1 x_(2 b) cos x_1 - 9 x_(2 b) sin x_1 - 6 dot(x)_(2 b) - 25.5 x_(2 b) . $)
 
-选择 $u_2 = 0 \,$，并取 FAS (7.89) 的初值为
+选择 $u_2 = 0 $，并取 FAS (7.89) 的初值为
 
 #eq0($ x_12^((0 tilde.op 3)) (0) = mat(delim: "[", 0.5, - 0.5, 0, 0)^(upright(T)) \, thin x_22 (0) = 1 \, thin dot(x)_22 (0) = 0 \, $)
 

@@ -557,7 +557,7 @@ $ O := bb(Z)_2 plus bb(Z)_2 i plus bb(Z)_2 j plus bb(Z)_2 (1 + i + j + i j)/2 su
 设 $B$ 是非阿基米德局部域 $F$ 上的一个除四元数代数。给出另一个证明，说明 $F$ 的非分歧二次扩张 $K$ 嵌入 $B$ 中。
 
 假设它不嵌入；于是对于所有 $alpha in O$，扩张 $F(alpha) supset.eq F$ 都是分歧的，因此存在 $a in R$ 使得 $alpha - a in P intersection K(alpha)$。令 $P = j O$，并写成
-$ alpha = alpha_0 = a + j alpha_1 $，
+$ alpha = alpha_0 = a + j alpha_1 ，$
 再迭代这一过程，得到
 $ alpha = sum_(n=0)^infinity a_n j^n $
 其中 $a_n in R$。但 $F(j)$ 是完备的，所以 $O subset.eq F(j)$，矛盾。
@@ -582,9 +582,9 @@ $w(alpha), w(alpha + 1) ge 0$，
 
 #exer("13.5")[
 如下扩展定理 13.3.11。设 $R$ 是一个完备离散赋值环，分式域为 $F$，且设 $B$ 是 $F$ 上的除四元数代数。证明
-$ B tilde.eq (K, b slash F) $，
+$ B tilde.eq (K, b slash F) ，$
 其中 $K supset.eq F$ 是 $F$ 的非分歧可分二次扩张，且
-$ b n o t i n Nm_(K|F)(K^times) $。
+$ b n o t i n Nm_(K|F)(K^times) 。$
 ]
 
 #exer("13.6")[
@@ -609,7 +609,7 @@ $B_0 := (a, b slash QQ)$
 为 $m a t h b b Q$ 上的除四元数代数，并令
 $B := B_0 tensor_Q F = (a, b slash F)$。
 证明 $B$ 是 $F$ 上的除四元数代数，其赋值环为
-$ O := R + R i + R j + R i j $。
+$ O := R + R i + R j + R i j 。$
 ]
 
 #exer("13.8")[
@@ -620,7 +620,7 @@ $ O := R + R i + R j + R i j $。
 (b) 令
 $ [O, O] := chevron.l alpha beta - beta alpha : alpha, beta in O chevron.r $
 为 $O$ 的交换子理想，即由 $O$ 中元素的交换子生成的双边理想。证明
-$ P = [O, O] $。
+$ P = [O, O] 。$
 ]
 
 #exer("13.9")[
@@ -633,7 +633,7 @@ $ P = [O, O] $。
 
 #exer("13.11")[
 设 $F$ 是非阿基米德局部域，赋值环为 $R$，极大理想为 $m a t h f r a k p$，剩余域为 $k$。设 $D$ 是 $F$ 上的除代数，且
-$ dim_F D = n^2 $，
+$ dim_F D = n^2 ，$
 其赋值环为 $O$，极大双边理想为 $P$。证明 $O/P$ 是 $k$ 的有限扩张，次数为 $n$，并且
 $P^n = m a t h f r a k p O$
 （参见注 13.4.3）。
@@ -647,9 +647,9 @@ $P^n = m a t h f r a k p O$
 设 $F$ 是带绝对值 $abs(" ")$ 的域，$V$ 是有限维 $F$-向量空间。
 
 (a) 设 $x_1, dots, x_n$ 是 $V$ 的一组基，并对 $a_i in F$ 定义
-$ norm(a_1 x_1 + dots + a_n x_n) := max(abs(a_1), dots, abs(a_n)) $。
+$ norm(a_1 x_1 + dots + a_n x_n) := max(abs(a_1), dots, abs(a_n)) 。$
 证明 $V$ 是一个度量空间，其距离为
-$ d(x, y) = norm(x - y) $。
+$ d(x, y) = norm(x - y) 。$
 
 (b) 证明 (a) 中的拓扑与基的选择无关。
 
@@ -680,7 +680,7 @@ $B^times subset B$
 
 #exer("13.16")[
 设 $F$ 是 $m a t h b b Q_2$ 的有限扩张。证明
-$ (-1, -1)_F = (-1)^[F:QQ_2] $。
+$ (-1, -1)_F = (-1)^[F:QQ_2] 。$
 ]
 
 #exer("13.17")[

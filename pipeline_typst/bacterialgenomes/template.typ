@@ -28,8 +28,11 @@
     let p0 = (c.at(0) + r0 * calc.cos(ang), c.at(1) + r0 * calc.sin(ang))
     let p1 = (c.at(0) + r1 * calc.cos(ang), c.at(1) + r1 * calc.sin(ang))
     let col = cols.at(calc.rem(k, cols.len()))
-    line(p0, p1, stroke: (paint: col.lighten(10%), thickness: 0.8pt))
+    (p0, p1, col)
   })
+  for (p0, p1, col) in dirs {
+    line(p0, p1, stroke: (paint: col.lighten(10%), thickness: 0.8pt))
+  }
   // 分枝小枝
   for k in range(0, 30) {
     let ang = (k * 12 + 3) * 1deg
@@ -181,6 +184,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Noto Sans SC", "Microsoft YaHei"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     block(above: 0.25em, below: 1.35em, width: 100%)[

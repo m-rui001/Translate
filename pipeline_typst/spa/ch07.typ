@@ -186,9 +186,9 @@ $ ⟦v⟧ = lambda p . "JOIN"(v)(p) $
 ⟦condition⟧ = ⟦entry⟧
 ⟦assert(condition)⟧ = ⟦condition⟧
 ⟦open()⟧ = λp.{open}
-⟦flag = 1⟧ = [flag ≠ 0 ↦ ⋃_{p∈Partition} ⟦open()⟧(p), flag = 0 ↦ ∅]
+⟦flag = 1⟧ = [flag ≠ 0 ↦ ⋃(p∈Partition) ⟦open()⟧(p), flag = 0 ↦ ∅]
 ⟦assert(!condition)⟧ = ⟦condition⟧
-⟦flag = 0⟧ = [flag = 0 ↦ ⋃_{p∈Partition} ⟦assert(!condition)⟧(p), flag ≠ 0 ↦ ∅]
+⟦flag = 0⟧ = [flag = 0 ↦ ⋃(p∈Partition) ⟦assert(!condition)⟧(p), flag ≠ 0 ↦ ∅]
 ⟦...⟧ = λp. ⟦flag = 1⟧(p) ∪ ⟦flag = 0⟧(p)
 ⟦flag⟧ = ⟦...⟧
 ⟦assert(flag)⟧ = [flag ≠ 0 ↦ ⟦flag⟧(flag ≠ 0), flag = 0 ↦ ∅]

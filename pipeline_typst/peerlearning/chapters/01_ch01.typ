@@ -96,23 +96,24 @@ $ "RPF" = ("个人团队成员的总评分") / ("全体团队成员总评分的�
 #figblock(1.1)[过程同伴评价：计算选项][
   #set text(size: 8pt)
   #grid(columns: (1.5em, 1fr), column-gutter: 0.4em,
-    grid.cell(rowspan: 2, fill: c-yel, inset: 6pt, align(center + horizon)[
+    grid.cell(fill: c-yel, inset: 6pt, align(center + horizon)[
       #rotate(-90deg, reflow: true)[*同伴评价（过程）*]
     ]),
-    block(width: 100%, inset: 4pt, fill: c-grn, radius: 2pt)[整体式同伴评分],
-    block(width: 100%, inset: 4pt, fill: c-grn, radius: 2pt)[基于标准的评分],
-  )
-  #v(0.2em)
-  #grid(columns: (1fr, 1fr, 1fr), column-gutter: 0.35em, row-gutter: 0.35em,
-    block(fill: c-blu, inset: 4pt, radius: 2pt)[基于同伴评分对可用分数的分配],
-    block(fill: c-blu, inset: 4pt, radius: 2pt)[仅基于同伴评分],
-    block(fill: c-blu, inset: 4pt, radius: 2pt)[基于相对绩效因子],
-    block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 总分在成员间平均分配],
-    block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 根据每位成员的贡献分配总分],
-    block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 同伴评分的平均值],
-    block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 经教师审核调整后的同伴评分平均值],
-    block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 个人 RPF ÷ 最大 RPF × 100],
-    block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 教师审核后的同伴评分],
+    stack(dir: ttb, spacing: 0.28em,
+      block(width: 100%, inset: 4pt, fill: c-grn, radius: 2pt)[整体式同伴评分],
+      block(width: 100%, inset: 4pt, fill: c-grn, radius: 2pt)[基于标准的评分],
+      grid(columns: (1fr, 1fr, 1fr), column-gutter: 0.35em, row-gutter: 0.35em,
+        block(fill: c-blu, inset: 4pt, radius: 2pt)[基于同伴评分对可用分数的分配],
+        block(fill: c-blu, inset: 4pt, radius: 2pt)[仅基于同伴评分],
+        block(fill: c-blu, inset: 4pt, radius: 2pt)[基于相对绩效因子],
+        block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 总分在成员间平均分配],
+        block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 根据每位成员的贡献分配总分],
+        block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 同伴评分的平均值],
+        block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 经教师审核调整后的同伴评分平均值],
+        block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 个人 RPF ÷ 最大 RPF × 100],
+        block(fill: c-org, inset: 4pt, radius: 2pt)[个人分数 = 教师审核后的同伴评分],
+      ),
+    ),
   )
 ]
 

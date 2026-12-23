@@ -1,5 +1,6 @@
 // ============================================================
 //  《土壤科学导论（第二版）》中文译本
+#import "@preview/chemformula:0.1.3": ch as chem
 //  Introduction to Soil Science, Second Edition
 //  Amber Anderson & Rivka Fidel, Iowa State University Digital Press, 2025
 //  CC BY 4.0, DOI: 10.31274/isudp.2025.201

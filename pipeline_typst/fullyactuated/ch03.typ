@@ -34,8 +34,7 @@
 
 其中 $g \( x^((0 tilde.op n - 1)) \, u \, t \) in bb(R)^r$ 是满足假设2.2的分段连续函数。为实现相同目标，基于假设2.2，我们可以设计如下控制器：
 
-#eqn("3.5", $ {u = - g^(- 1) \( x^((0 tilde.op n - 1)) \, u' \, t \)\
-u' = f \( x^((0 tilde.op n - 1)) \) - f_0^(*) \( x^((0 tilde.op n - 1)) \, t \) - v . $)
+#eqn("3.5", $ cases(u = - g^(- 1) \( x^((0 tilde.op n - 1)) \, u' \, t \), u' = f \( x^((0 tilde.op n - 1)) \) - f_0^(*) \( x^((0 tilde.op n - 1)) \, t \) - v .) $)
 
 如果 $f_0^(*) \( x^((0 tilde.op n - 1)) \, t \)$ 是线性的，即，
 
@@ -47,8 +46,7 @@ u' = f \( x^((0 tilde.op n - 1)) \) - f_0^(*) \( x^((0 tilde.op n - 1)) \, t \) 
 
 以及
 
-#eqn("3.7", $ {u = - g^(- 1) \( x^((0 tilde.op n - 1)) \, u' \, t \)\
-u' = f \( x^((0 tilde.op n - 1)) \) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) - v \, $)
+#eqn("3.7", $ cases(u = - g^(- 1) \( x^((0 tilde.op n - 1)) \, u' \, t \), u' = f \( x^((0 tilde.op n - 1)) \) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) - v) $)
 
 分别地，且系统 (3.2) 变为
 
@@ -84,8 +82,7 @@ u' = f \( x^((0 tilde.op n - 1)) \) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)
 
 其中变量如第2章所述，$g (dot.op) in bb(R)^r$ 是满足假设2.4的分段连续向量函数，控制器可以设计为
 
-#eqn("3.13", $ {u = - g^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, u' \, t)\
-u' = f (dot.op) - f^(*) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - v \, $)
+#eqn("3.13", $ cases(u = - g^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, u' \, t), u' = f (dot.op) - f^(*) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - v) $)
 
 这产生了相同的系统 (3.11)。
 
@@ -99,7 +96,7 @@ u' = f (dot.op) - f^(*) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t
 
 通过 FAS 方法，系统的非线性分量可以被灵活配置，而不局限于线性系统。这一一般性概念提供了更大的设计自由度，允许根据具体应用场景和性能要求选择最合适的非线性函数 $f^(*) \( dot.op \)$。
 
-特别地，$f_k^(*) (x_k^((0 tilde.op mu_k - 1)) \, t) \,$$k = 1 \, 2 \, dots.h \, eta \,$ 为线性的情形将在下一节之后的章节中处理。
+特别地，$f_k^(*) (x_k^((0 tilde.op mu_k - 1)) \, t) \,$$k = 1 \, 2 \, dots.h \, eta $ 为线性的情形将在下一节之后的章节中处理。
 
 === 3.1.3 有限时间镇定
 
@@ -113,11 +110,7 @@ u' = f (dot.op) - f^(*) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t
 
 其中 $B_c = mat(delim: "[", 0, dots.h.c, 0, I_r)^(upright(T))$。展开后，上述系统 (3.15) 可以等价地转换为以下系统：
 
-#eqn("3.16", $ {dot(x)_1 = x_2\
-dot(x)_2 = x_3\
-upright("    ") dots.v\
-dot(x)_(n - 1) = x_n\
-dot(x)_n = f^(*) (x_(1 tilde.op n) \, t) \, $)
+#eqn("3.16", $ cases(dot(x)_1 = x_2, dot(x)_2 = x_3, upright("    ") dots.v, dot(x)_(n - 1) = x_n, dot(x)_n = f^(*) (x_(1 tilde.op n) \, t)) $)
 
 在微分同胚下
 
@@ -129,13 +122,13 @@ dot(x)_n = f^(*) (x_(1 tilde.op n) \, t) \, $)
 
 在本小节的其余部分，让我们集中讨论有限时间镇定的具体问题 [见 Song et al. (2017) 和综述论文 Song et al. (2023)]。为便于表述，我们引入以下定义。
 
-*定义 3.1* 函数 $f (x_(1 tilde.op n) \, t) in bb(R)^r$，其中 $x_(1 tilde.op n) in bb(R)^(n r) \,$，若它使系统 (3.16) 在某种意义下有限时间稳定，则称为允许有限时间稳定的函数。
+*定义 3.1* 函数 $f (x_(1 tilde.op n) \, t) in bb(R)^r$，其中 $x_(1 tilde.op n) in bb(R)^(n r) $，若它使系统 (3.16) 在某种意义下有限时间稳定，则称为允许有限时间稳定的函数。
 
 因此，由上述可知，为了实现某种有限时间镇定，只需针对仿射系统 (3.1) 设计形如 (3.3) 的控制器，或针对非仿射系统 (3.4) 设计形如 (3.5) 的控制器，其中项 $f^(*) (x^(\( 0 tilde.op n - 1 \)) \, t)$ 使得相应的 $f^(*) (x_(1 tilde.op n) \, t)$ 是允许有限时间稳定的某种函数。
 
 在文献中，有限时间镇定（包括预定时间镇定）已被广泛研究，并提出了多种不同类型的允许有限时间稳定的典型函数 (Song et al., 2023)。在 $r = 1$ 的情形下，例子包括以下三种类型：
 
-#li([1.], [#set par(first-line-indent: 0pt); 允许有限时间稳定的函数 (Bhat & Bernstein, 2005)： #parbreak #eq0($ f^(*) (x) = - sum_(i = 1)^n k_i x_i^(alpha_i) \, $) #parbreak 其中 $k_i \,$$i = 1 \, 2 \, dots.h \, n \,$ 使多项式 $k_1 + k_2 s + dots.h.c + k_n s^(n - 1) + s^n$ 为 Hurwitz，且 $alpha_i \,$$i = 1 \, 2 \, dots.h \, n \,$ 由迭代公式给出。])
+#li([1.], [#set par(first-line-indent: 0pt); 允许有限时间稳定的函数 (Bhat & Bernstein, 2005)： #parbreak #eq0($ f^(*) (x) = - sum_(i = 1)^n k_i x_i^(alpha_i) \, $) #parbreak 其中 $k_i \,$$i = 1 \, 2 \, dots.h \, n $ 使多项式 $k_1 + k_2 s + dots.h.c + k_n s^(n - 1) + s^n$ 为 Hurwitz，且 $alpha_i \,$$i = 1 \, 2 \, dots.h \, n $ 由迭代公式给出。])
 #v(0.2em)
 #li([2.], [#set par(first-line-indent: 0pt); 允许以预定时间 $t_f$ 稳定的函数 (Ye & Song, 2022)： #parbreak #eq0($ f^(*) (x) = - sum_(i = 1)^n k_i gamma^(n + 1 - i) x_i \, thin thin gamma = frac(b, t_f - t) \, $) #parbreak 其中 $t_f > 0$ 表示期望的收敛时间，$b$ 是常数设计参数。])
 #v(0.2em)
@@ -166,9 +159,7 @@ FAS 模型的另一个巨大优势在于，它有助于将许多非线性控制�
 
 如下线性问题：
 
-#eqn("3.18", $ {x^((n)) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) = v\
-y = C x^((0 tilde.op n - 1))\
-lim_(t arrow.r oo) (y (t) - r (t)) = 0 . $)
+#eqn("3.18", $ cases(x^((n)) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) = v, y = C x^((0 tilde.op n - 1)), lim_(t arrow.r oo) (y (t) - r (t)) = 0 .) $)
 
 现在，线性系统中跟踪控制的各种求解方法都可以应用。参考信号 $r (t)$ 可以是常值信号、时变信号或由参考模型生成的信号。在最后一种情况下，该问题实际上是一个模型参考跟踪问题 (Duan, 2022d)。
 
@@ -188,8 +179,7 @@ lim_(t arrow.r oo) (y (t) - r (t)) = 0 . $)
 
 同样，在控制变换 (3.6) 下，非线性最优控制问题被转化为以下著名的线性二次控制问题：
 
-#eq0($ {x^((n)) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) = v\
-min integral_0^oo (∥x^((0 tilde.op n - 1))∥_Q^2 + ∥x^((n))∥_R^2) upright(d) t . $)
+#eq0( $ cases(x^((n)) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) = v, min integral_0^oo (∥x^((0 tilde.op n - 1))∥_Q^2 + ∥x^((n))∥_R^2) upright(d) t .) $)
 
 对于多阶子全驱系统，该问题同样在 Duan (2026b) 中有较为详细的讨论。
 
@@ -197,8 +187,7 @@ min integral_0^oo (∥x^((0 tilde.op n - 1))∥_Q^2 + ∥x^((n))∥_R^2) upright
 
 考虑具有输出方程 (3.17) 的 FAS (3.1)。回顾一下，在控制变换 (3.6) 下，导出了线性系统 (3.8)。在此阶段，我们可以设计一个针对线性系统 (3.8) 的观测器，而不是针对原非线性系统的观测器。因此，基于观测器的控制器可给出为
 
-#eqn("3.20", $ {u = - B^(- 1) \( dot.op \) (f (hat(x)^((0 tilde.op n - 1)) \, t) + A_(0 tilde.op n - 1) hat(x)^((0 tilde.op n - 1)) - v)\
-dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.op n - 1)) + B_c v - L (y - C hat(x)^((0 tilde.op n - 1))) . $)
+#eqn("3.20", $ cases(u = - B^(- 1) \( dot.op \) (f (hat(x)^((0 tilde.op n - 1)) \, t) + A_(0 tilde.op n - 1) hat(x)^((0 tilde.op n - 1)) - v), dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.op n - 1)) + B_c v - L (y - C hat(x)^((0 tilde.op n - 1))) .) $)
 
 显然，在以下情形下
 
@@ -224,8 +213,7 @@ dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.o
 
 其中 $[upright("UCT")]$ 表示不确定项的某些可能的粗略信息，则针对原非线性系统 (3.21) 的具有相同性质的控制器可给出如下：
 
-#eq0($ {u = - B^(- 1) (f (dot.op) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) - v)\
-v = v_d (x^((0 tilde.op n - 1)) \, [upright("UCT")]) . $)
+#eq0( $ cases(u = - B^(- 1) (f (dot.op) + A_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) - v), v = v_d (x^((0 tilde.op n - 1)) \, [upright("UCT")]) .) $)
 
 干扰抑制与解耦
 
@@ -279,8 +267,7 @@ v = v_d (x^((0 tilde.op n - 1)) \, [upright("UCT")]) . $)
 
 *定理 3.1* 令 $A_(0 tilde.op n - 1) in bb(R)^(r times n r)$ 为一组任意给定的矩阵。则以下控制器
 
-#eqn("3.25", $ {u = - g^(- 1) (x^(\( 0 tilde.op n - 1 \)) \, u' \, t)\
-u' = f (x^(\( 0 tilde.op n - 1 \)) \, t) + A_(0 tilde.op n - 1) x^(\( 0 tilde.op n - 1 \)) - v \, $)
+#eqn("3.25", $ cases(u = - g^(- 1) (x^(\( 0 tilde.op n - 1 \)) \, u' \, t), u' = f (x^(\( 0 tilde.op n - 1 \)) \, t) + A_(0 tilde.op n - 1) x^(\( 0 tilde.op n - 1 \)) - v) $)
 
 对于系统 (3.4)，其中 $v in bb(R)^r$ 为外部信号，产生线性时不变 (LTI) 闭环系统
 
@@ -292,8 +279,7 @@ u' = f (x^(\( 0 tilde.op n - 1 \)) \, t) + A_(0 tilde.op n - 1) x^(\( 0 tilde.op
 
 上述控制器 (3.25) 简化为
 
-#eqn("3.27", $ {u = - B^(- 1) (x^(\( 0 tilde.op n - 1 \)) \, t) (A_(0 tilde.op n - 1) x^(\( 0 tilde.op n - 1 \)) + u^(*))\
-u^(*) = f (x^(\( 0 tilde.op n - 1 \)) \, t) - v . $)
+#eqn("3.27", $ cases(u = - B^(- 1) (x^(\( 0 tilde.op n - 1 \)) \, t) (A_(0 tilde.op n - 1) x^(\( 0 tilde.op n - 1 \)) + u^(*)), u^(*) = f (x^(\( 0 tilde.op n - 1 \)) \, t) - v .) $)
 
 应当注意，线性系统 (3.26) 等价于以下状态空间形式：
 
@@ -313,8 +299,7 @@ u^(*) = f (x^(\( 0 tilde.op n - 1 \)) \, t) - v . $)
 
 *定理 3.2* 设 $A_(k \, 0 tilde.op mu_k - 1) in bb(R)^(r_k times mu_k r_k) \, med k = 1 \, 2 \, dots.h \, eta$ 为一组任意给定的矩阵。则以下控制器
 
-#eqn("3.30", $ {u = - g^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, u' \, t)\
-u' = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) + mat(delim: "[", A_(1 \, 0 tilde.op mu_1 - 1) x_1^((0 tilde.op mu_1 - 1)); A_(2 \, 0 tilde.op mu_2 - 1) x_2^((0 tilde.op mu_2 - 1)); dots.v; A_(eta \, 0 tilde.op mu_eta - 1) x_eta^((0 tilde.op mu_eta - 1))) - v \, $)
+#eqn("3.30", $ cases(u = - g^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, u' \, t), u' = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) + mat(delim: "[", A_(1 \, 0 tilde.op mu_1 - 1) x_1^((0 tilde.op mu_1 - 1)); A_(2 \, 0 tilde.op mu_2 - 1) x_2^((0 tilde.op mu_2 - 1)); dots.v; A_(eta \, 0 tilde.op mu_eta - 1) x_eta^((0 tilde.op mu_eta - 1))) - v) $)
 
 用于非仿射 FAS (3.12)，其中
 
@@ -330,8 +315,7 @@ u' = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) + mat(delim: "[
 
 非仿射 FAS (3.12) 变为仿射 FAS (3.9)，且控制器 (3.30) 简化为
 
-#eqn("3.34", $ {u = - B^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) (mat(delim: "[", A_(1 \, 0 tilde.op mu_1 - 1) x_1^((0 tilde.op mu_1 - 1)); A_(2 \, 0 tilde.op mu_2 - 1) x_2^((0 tilde.op mu_2 - 1)); dots.v; A_(eta \, 0 tilde.op mu_eta - 1) x_eta^((0 tilde.op mu_eta - 1))) + u^(*))\
-u^(*) = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - v . $)
+#eqn("3.34", $ cases(u = - B^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) (mat(delim: "[", A_(1 \, 0 tilde.op mu_1 - 1) x_1^((0 tilde.op mu_1 - 1)); A_(2 \, 0 tilde.op mu_2 - 1) x_2^((0 tilde.op mu_2 - 1)); dots.v; A_(eta \, 0 tilde.op mu_eta - 1) x_eta^((0 tilde.op mu_eta - 1))) + u^(*)), u^(*) = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - v .) $)
 
 请注意，(3.32) 中闭环系统的状态空间形式为
 
@@ -350,8 +334,7 @@ k & = 1 \, 2 \, dots.h \, eta . $)
 
 *定理 3.3* 设 $A_E in bb(R)^(r times 𝜘_0)$ 为任意给定的矩阵。则以下控制器
 
-#eqn("3.37", $ {u = - g^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, u' \, t)\
-u' = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - A_E x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) - v \, $)
+#eqn("3.37", $ cases(u = - g^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, u' \, t), u' = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - A_E x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) - v) $)
 
 用于系统 (3.12)，其中 $v in bb(R)^r$ 为外部信号，产生以下闭环系统：
 
@@ -359,8 +342,7 @@ u' = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - A_E x_k^((0 t
 
 当 (3.33) 成立时，上述控制器 (3.37) 简化为以下针对仿射全驱系统 (3.9) 的控制器：
 
-#eqn("3.39", $ {u = - B^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) (- A_E x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) + u^(*))\
-u^(*) = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - v . $)
+#eqn("3.39", $ cases(u = - B^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) (- A_E x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) + u^(*)), u^(*) = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - v .) $)
 
 == 3.4 控制器参数的参数化解
 
@@ -370,11 +352,11 @@ u^(*) = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - v . $)
 
 在第 3.3.2 节中，针对非仿射全驱系统 (3.12) 所提出的解耦控制器 (3.30)，或针对仿射全驱系统 (3.9) 的 (3.34)，涉及一系列参数矩阵 $A_(k \, 0 tilde.op mu_k - 1) \, quad k = 1 \, 2 \, dots.h \, eta .$ 这里我们给出这些参数的参数化解。
 
-回顾闭环系统 (3.35) 中的矩阵 $Phi (A_(k \, 0 tilde.op mu_k - 1)) \, quad k = 1 \, 2 \, dots.h \, eta \,$ 由 (3.36) 给出。我们的目的是使这些矩阵具有期望的特征结构。
+回顾闭环系统 (3.35) 中的矩阵 $Phi (A_(k \, 0 tilde.op mu_k - 1)) \, quad k = 1 \, 2 \, dots.h \, eta $ 由 (3.36) 给出。我们的目的是使这些矩阵具有期望的特征结构。
 
 直接应用命题 1.1，我们立即得到以下结果。
 
-*定理 3.4* 设 $k in 1 \, 2 \, dots.h.c \, eta$。则，对于任意矩阵 $F_k in bb(R)^(mu_k r_k times mu_k r_k) \,$，所有矩阵 $A_(k \, 0 tilde.op mu_k - 1)$ 与 $V_k in bb(R)^(mu_k r_k times mu_k r_k) \,$ 满足 $det V_k eq.not 0$ 以及
+*定理 3.4* 设 $k in 1 \, 2 \, dots.h.c \, eta$。则，对于任意矩阵 $F_k in bb(R)^(mu_k r_k times mu_k r_k) $，所有矩阵 $A_(k \, 0 tilde.op mu_k - 1)$ 与 $V_k in bb(R)^(mu_k r_k times mu_k r_k) $ 满足 $det V_k eq.not 0$ 以及
 
 #eqn("3.40", $ Phi_k (A_(k \, 0 tilde.op mu_k - 1)) = V_k F_k V_k^(- 1) \, $)
 
@@ -399,7 +381,7 @@ V & = upright("diag") (V_1 \, V_2 \, dots.h.c \, V_eta) \, $)
 
 #eqn("3.44", $ dot(x)_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) = (V F V^(- 1)) x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, $)
 
-其具有清晰的、可任意配置的特征结构。特别地，闭环特征值（或极点）由矩阵 $F \,$ 的特征值给出，或等价地，由 $F_k \,$$k = 1 \, 2 \, dots.h \, eta$ 的特征值给出。整个设计中所提供的设计自由度 (DOFs) 由两部分组成，第一部分在于矩阵 $F \,$ 的选择，第二部分由 $Z_k in bb(R)^(r_k times mu_k r_k) \,$$k = 1 \, 2 \, dots.h \, eta$ 给出，其贡献为
+其具有清晰的、可任意配置的特征结构。特别地，闭环特征值（或极点）由矩阵 $F $ 的特征值给出，或等价地，由 $F_k \,$$k = 1 \, 2 \, dots.h \, eta$ 的特征值给出。整个设计中所提供的设计自由度 (DOFs) 由两部分组成，第一部分在于矩阵 $F $ 的选择，第二部分由 $Z_k in bb(R)^(r_k times mu_k r_k) \,$$k = 1 \, 2 \, dots.h \, eta$ 给出，其贡献为
 
 #eqn("3.45", $ d_(upright("freedom"))^(upright("d")) = mu_1 r_1^2 + mu_2 r_2^2 + dots.h.c + mu_eta r_eta^2 . $)
 
@@ -411,14 +393,11 @@ V & = upright("diag") (V_1 \, V_2 \, dots.h.c \, V_eta) \, $)
 
 为实现这一点，我们分别将非仿射全驱系统 (3.12) 的耦合控制器 (3.37) 和仿射全驱系统 (3.9) 的控制器 (3.39) 等价地重写为
 
-#eqn("3.46", $ {u = - g^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, u^(*) \, t)\
-u^(*) = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - u'\
-u' = A_E x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) + v \, $)
+#eqn("3.46", $ cases(u = - g^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, u^(*) \, t), u^(*) = f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - u', u' = A_E x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) + v) $)
 
 以及
 
-#eqn("3.47", $ {u = - B^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) (f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - u')\
-u' = A_E x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) + v . $)
+#eqn("3.47", $ cases(u = - B^(- 1) (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) (f (x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) \, t) - u'), u' = A_E x_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op eta) + v .) $)
 
 将上述控制器 (3.46) 应用于非仿射全驱系统 (3.12)，以及控制器 (3.47) 和仿射全驱系统 (3.9)，分别得到，首先，线性系统
 
@@ -460,15 +439,12 @@ B & = upright("diag") (B_(c k) \, upright(" ") k = 1 \, 2 \, dots.h \, eta) \, $
 #li([Step 1], [#set par(first-line-indent: 0pt); 选择 #parbreak #eqn("3.53", $ N_k (s) = mat(delim: "[", I_(r_k); I_(r_k) s; dots.v; I_(r_k) s^(mu_k - 1)) \, quad D_k (s) = I_(r_k) s^(mu_k) . $) #parbreak 显然，$N_k (s)$ 和 $D_k (s)$ 是右互质的，并满足右互质 #parbreak 分解（RCF） #parbreak #eq0($ [s I_(mu_k r_k) - Phi_k (0_(0 tilde.op mu_k - 1))]^(- 1) B_(c k) & = N_k (s) D_k^(- 1) (s) \,\
 k & = 1 \, 2 \, dots.h \, eta . $)])
 #v(0.2em)
-#li([Step 2], [#set par(first-line-indent: 0pt); 定义 #parbreak #eqn("3.54", $ {N (s) = upright("blockdiag") (N_k (s) \, quad k = 1 \, 2 \, dots.h \, eta)\
-D (s) = upright("blockdiag") (D_k (s) \, quad k = 1 \, 2 \, dots.h \, eta) . $) #parbreak 可以验证 $N (s)$ 和 $D (s)$ 是右互质的，并满足 RCF (1.14)。])
+#li([Step 2], [#set par(first-line-indent: 0pt); 定义 #parbreak #eqn("3.54", $ cases(N (s) = upright("blockdiag") (N_k (s) \, quad k = 1 \, 2 \, dots.h \, eta), D (s) = upright("blockdiag") (D_k (s) \, quad k = 1 \, 2 \, dots.h \, eta) .) $) #parbreak 可以验证 $N (s)$ 和 $D (s)$ 是右互质的，并满足 RCF (1.14)。])
 #v(0.2em)
-#li([Step 3], [#set par(first-line-indent: 0pt); 根据定理 1.1，通过下式求解参数矩阵 $A_E in bb(R)^(r times 𝜘_0)$ 的一般参数化表达式 #parbreak #eqn("3.55", $ {A_E = W V^(- 1)\
-V = N_0 Z + N_1 Z F + dots.h.c + N_omega Z F^omega\
-W = D_0 Z + D_1 Z F + dots.h.c + D_omega Z F^omega \, $) #parbreak 其中参数矩阵 $Z in bb(R)^(r times 𝜘_0)$ 需要满足形如 (1.17) 的约束，$F$ 是具有设计特征结构的矩阵。])
+#li([Step 3], [#set par(first-line-indent: 0pt); 根据定理 1.1，通过下式求解参数矩阵 $A_E in bb(R)^(r times 𝜘_0)$ 的一般参数化表达式 #parbreak #eqn("3.55", $ cases(A_E = W V^(- 1), V = N_0 Z + N_1 Z F + dots.h.c + N_omega Z F^omega, W = D_0 Z + D_1 Z F + dots.h.c + D_omega Z F^omega) $) #parbreak 其中参数矩阵 $Z in bb(R)^(r times 𝜘_0)$ 需要满足形如 (1.17) 的约束，$F$ 是具有设计特征结构的矩阵。])
 #v(0.2em)
 
-尽管矩阵 $F$ 的选择存在自由度，但上述设计中存在的自由度由参数矩阵 $Z in bb(R)^(r times 𝜘_0) .$ 表示。鉴于参数矩阵 $Z \,$ 的维数，耦合设计提供的自由度为
+尽管矩阵 $F$ 的选择存在自由度，但上述设计中存在的自由度由参数矩阵 $Z in bb(R)^(r times 𝜘_0) .$ 表示。鉴于参数矩阵 $Z $ 的维数，耦合设计提供的自由度为
 
 #eq0($ d_(upright("freedom"))^(upright("c")) = sum_(k = 1)^eta r_k sum_(i = 1)^eta r_i mu_i . $)
 
@@ -548,12 +524,9 @@ i eq.not k)^eta r_k r_i mu_i . $)
 
 让我们考虑以下系统（Isidori, 1995, p. 358）：
 
-#eqn("3.60", $ {dot(x)_1 = x_1 + x_1 x_4 + x_3 u_1 + u_2\
-dot(x)_2 = x_2 upright(e)^(x_3) + u_1\
-dot(x)_3 = x_2 + x_3^2\
-dot(x)_4 = x_1 + x_2 - x_4 + x_1 x_4 + (1 + x_3) u_1 + u_2 \, $)
+#eqn("3.60", $ cases(dot(x)_1 = x_1 + x_1 x_4 + x_3 u_1 + u_2, dot(x)_2 = x_2 upright(e)^(x_3) + u_1, dot(x)_3 = x_2 + x_3^2, dot(x)_4 = x_1 + x_2 - x_4 + x_1 x_4 + (1 + x_3) u_1 + u_2) $)
 
-其中 $x_i \,$$i = 1 \, 2 \, 3 \, 4 \,$ 是状态，$u_i \,$$i = 1 \, 2 \,$ 是输入。
+其中 $x_i \,$$i = 1 \, 2 \, 3 \, 4 $ 是状态，$u_i \,$$i = 1 \, 2 $ 是输入。
 
 一个等价的状态空间形式
 
@@ -583,10 +556,7 @@ dot(x)_4 = x_1 + x_2 - x_4 + x_1 x_4 + (1 + x_3) u_1 + u_2 \, $)
 
 即，
 
-#eq0($ {y_1 = - x_1 - x_2 + x_4\
-y_2 = x_3\
-y_3 = x_2\
-y_4 = x_1 \, $)
+#eq0( $ cases(y_1 = - x_1 - x_2 + x_4, y_2 = x_3, y_3 = x_2, y_4 = x_1) $)
 
 可得
 
@@ -623,17 +593,11 @@ y_4 & = - y_1 - dot(y)_1 - y_3 upright(e)^(y_2)\
 
 基于这些关系，我们引入以下微分同胚：
 
-#eqn("3.65", $ {z_1 = y_1\
-z_2 = y_2\
-dot(z)_1 = - y_1 - y_4 - y_3 upright(e)^(y_2)\
-dot(z)_2 = y_3 + y_2^2 \, $)
+#eqn("3.65", $ cases(z_1 = y_1, z_2 = y_2, dot(z)_1 = - y_1 - y_4 - y_3 upright(e)^(y_2), dot(z)_2 = y_3 + y_2^2) $)
 
 其逆为
 
-#eqn("3.66", $ {y_1 = z_1\
-y_2 = z_2\
-y_3 = dot(z)_2 - z_2^2\
-y_4 = - z_1 - dot(z)_1 - (dot(z)_2 - z_2^2) upright(e)^(z_2) . $)
+#eqn("3.66", $ cases(y_1 = z_1, y_2 = z_2, y_3 = dot(z)_2 - z_2^2, y_4 = - z_1 - dot(z)_1 - (dot(z)_2 - z_2^2) upright(e)^(z_2) .) $)
 
 对系统 (3.63) 取微分，给出
 
@@ -649,12 +613,15 @@ y_4 = - z_1 - dot(z)_1 - (dot(z)_2 - z_2^2) upright(e)^(z_2) . $)
 
 #eq0($ dot.double(z)_1 & = dot.double(y)_1\
  & = - dot(y)_1 - dot(y)_2 y_3 upright(e)^(y_2) - y_3 upright(e)^(2 y_2)\
- &  & - \( 1 + y_1 + y_3 + y_4 \) y_4 - y_2 u_1 - upright(e)^(y_2) u_1 - u_2\
- & = - dot(z)_1 - dot(z)_2 \( z^dot.op_2 - z_2^2 \) upright(e)^(z_2) - \( dot(z)_2 - z_2^2 \) upright(e)^(2 z_2) - z_2 u_1 - upright(e)^(z_2) u_1 - u_2\
- &  & + \( 1 + z_1 + dot(z)_2 - z_2^2 - z_1 - dot(z)_1 - \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) \)\
- &  & times \( z_1 + dot(z)_1 + \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) \)\
- & = - dot(z)_1 - \( dot(z)_2 - z_2^2 \) \( dot(z)_2 upright(e)^(z_2) + upright(e)^(2 z_2) \) - z_2 u_1 - upright(e)^(z_2) u_1 - u_2\
- &  & + \( 1 + dot(z)_2 - z_2^2 - dot(z)_1 - \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) \) \( z_1 + dot(z)_1 + \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) \) \,\
+ & quad - \( 1 + y_1 + y_3 + y_4 \) y_4 - y_2 u_1 - upright(e)^(y_2) u_1 - u_2\
+ & = - dot(z)_1 - dot(z)_2 \( z^dot.op_2 - z_2^2 \) upright(e)^(z_2)\
+ & quad - \( dot(z)_2 - z_2^2 \) upright(e)^(2 z_2) - z_2 u_1 - upright(e)^(z_2) u_1 - u_2\
+ & quad + \( 1 + z_1 + dot(z)_2 - z_2^2 - z_1 - dot(z)_1 - \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) \)\
+ & quad times \( z_1 + dot(z)_1 + \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) \)\
+ & = - dot(z)_1 - \( dot(z)_2 - z_2^2 \) \( dot(z)_2 upright(e)^(z_2) + upright(e)^(2 z_2) \)\
+ & quad - z_2 u_1 - upright(e)^(z_2) u_1 - u_2\
+ & quad + \( 1 + dot(z)_2 - z_2^2 - dot(z)_1 - \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) \)\
+ & quad times \( z_1 + dot(z)_1 + \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) \) \,\
 dot.double(z)_2 & = dot.double(y)_2\
  & = 2 y_2 dot(y)_2 + y_3 upright(e)^(y_2) + u_1\
  & = 2 z_2 dot(z)_2 + \( dot(z)_2 - z_2^2 \) upright(e)^(z_2) + u_1 \, $)
@@ -685,12 +652,11 @@ eta & = (dot(z)_2 - z_2^2) (e^(2 z_2) + dot(z)_2 upright(e)^(z_2)) . $)
 
 #eqn("3.74", $ u = - L^(- 1) (z_2) (h (z_(1 tilde.op 2)^((0 tilde.op 1))) + mat(delim: "[", a_1 dot(z)_1 + a_0 z_1; b_1 dot(z)_2 + b_0 z_2)) \, $)
 
-其中 $a_i$ 和 $b_i \,$$i = 0 \, 1 \,$ 均为正实标量。通过使用变换 (3.65)，该控制器可以立即转换为变量 $y_(1 tilde.op 4) \,$ 的反馈形式，并通过进一步使用变换 $x_(1 tilde.op 4)$ 转换为原始状态 $x_(1 tilde.op 4) = Q^(- 1) y_(1 tilde.op 4)$ 的反馈形式。
+其中 $a_i$ 和 $b_i \,$$i = 0 \, 1 $ 均为正实标量。通过使用变换 (3.65)，该控制器可以立即转换为变量 $y_(1 tilde.op 4) $ 的反馈形式，并通过进一步使用变换 $x_(1 tilde.op 4)$ 转换为原始状态 $x_(1 tilde.op 4) = Q^(- 1) y_(1 tilde.op 4)$ 的反馈形式。
 
 显然，将控制器 (3.74) 应用于所得到的全驱系统 (3.69) 得到以下闭环系统：
 
-#eqn("3.75", $ {dot.double(z)_1 + a_1 dot(z)_1 + a_0 z_1 = 0\
-dot.double(z)_2 + b_1 dot(z)_2 + b_0 z_2 = 0 . $)
+#eqn("3.75", $ cases(dot.double(z)_1 + a_1 dot(z)_1 + a_0 z_1 = 0, dot.double(z)_2 + b_1 dot(z)_2 + b_0 z_2 = 0 .) $)
 
 在该仿真中，控制器参数选择为
 
@@ -718,13 +684,13 @@ dot.double(z)_2 + b_1 dot(z)_2 + b_0 z_2 = 0 . $)
 
 #eqn("3.77", $ dot.double(z)_(1 tilde.op 2) + A_(0 tilde.op 1) z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) = v \, $)
 
-其中 $v$ 是外部向量，$A_(0 tilde.op 1) in bb(R)^(2 times 4)$ 是参数矩阵。再次，利用变换 (3.65)，该控制器可以立即转换为变量 $y_(1 tilde.op 4) \,$ 的反馈形式，并进一步利用变换 $x_(1 tilde.op 4)$ 转换为原始状态 $x_(1 tilde.op 4) = Q^(- 1) y_(1 tilde.op 4)$ 的反馈形式。此外，一旦从闭环系统 (3.77) 得到 $z_(1 tilde.op 2)^((0 tilde.op 1))$，则可通过变换 (3.65) 得到 $y_(1 tilde.op 4)$，并进一步利用变换 $x_(1 tilde.op 4)$ 得到 $x_(1 tilde.op 4) = Q^(- 1) y_(1 tilde.op 4)$。
+其中 $v$ 是外部向量，$A_(0 tilde.op 1) in bb(R)^(2 times 4)$ 是参数矩阵。再次，利用变换 (3.65)，该控制器可以立即转换为变量 $y_(1 tilde.op 4) $ 的反馈形式，并进一步利用变换 $x_(1 tilde.op 4)$ 转换为原始状态 $x_(1 tilde.op 4) = Q^(- 1) y_(1 tilde.op 4)$ 的反馈形式。此外，一旦从闭环系统 (3.77) 得到 $z_(1 tilde.op 2)^((0 tilde.op 1))$，则可通过变换 (3.65) 得到 $y_(1 tilde.op 4)$，并进一步利用变换 $x_(1 tilde.op 4)$ 得到 $x_(1 tilde.op 4) = Q^(- 1) y_(1 tilde.op 4)$。
 
 按照我们的约定，闭环系统 (3.77) 的状态空间形式为
 
 #eq0($ dot(z)_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) = Phi (A_(0 tilde.op 1)) z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) + B_c v . $)
 
-鉴于关系 $Phi (A_(0 tilde.op 1)) = Phi (0) + B_c A_(0 tilde.op 1) \,$ 和命题 1.1（另见 Duan et al., 2024），控制器参数 $A_(0 tilde.op 1)$ 可由下式给出：
+鉴于关系 $Phi (A_(0 tilde.op 1)) = Phi (0) + B_c A_(0 tilde.op 1) $ 和命题 1.1（另见 Duan et al., 2024），控制器参数 $A_(0 tilde.op 1)$ 可由下式给出：
 
 #eq0($ A_(0 tilde.op 1) = Z F^2 V^(- 1) \, upright(" ") V = mat(delim: "[", Z; Z F) \, $)
 
@@ -756,8 +722,7 @@ dot.double(z)_2 + b_1 dot(z)_2 + b_0 z_2 = 0 . $)
 
 其表示在以 $(x_3 \, x_4)$ 为坐标的 $Z^(*)$ 中表达，a s
 
-#eq0($ {dot(x)_3 = x_3^2\
-dot(x)_4 = - x_4 . $)
+#eq0( $ cases(dot(x)_3 = x_3^2, dot(x)_4 = - x_4 .) $)
 
 #fig("figures/fig_3_4.jpg", [图 3.4　例 1：状态响应与控制信号，耦合设计])
 
@@ -769,11 +734,7 @@ dot(x)_4 = - x_4 . $)
 
 考虑以下动力学系统：
 
-#eqn("3.78", $ {dot(x)_1 = x_2 + x_3^2\
-dot(x)_2 = - x_1 + x_4 + x_4^2 + u_1\
-dot(x)_3 = x_1 + x_4\
-dot(x)_4 = - x_1^3 + x_5\
-dot(x)_5 = - x_3^2 + (1 + x_1^2) u_2 \, $)
+#eqn("3.78", $ cases(dot(x)_1 = x_2 + x_3^2, dot(x)_2 = - x_1 + x_4 + x_4^2 + u_1, dot(x)_3 = x_1 + x_4, dot(x)_4 = - x_1^3 + x_5, dot(x)_5 = - x_3^2 + (1 + x_1^2) u_2) $)
 
 其中 $x_1$、$x_2$、$x_3$、$x_4$ 和 $x_5$ 是系统的状态，$u_1$ 和 $u_2$ 是控制输入。该示例系统与 Duan (2023c) 中的系统类似，只是忽略了时滞项。
 
@@ -781,19 +742,11 @@ dot(x)_5 = - x_3^2 + (1 + x_1^2) u_2 \, $)
 
 首先，基于 (3.78) 中的系统方程，我们引入以下微分同胚：
 
-#eqn("3.79", $ {x_1 = y_1\
-x_2 = dot(y)_1 - y_2^2\
-x_3 = y_2\
-x_4 = dot(y)_2 - y_1\
-x_5 = dot.double(y)_2 - dot(y)_1 + y_1^3 \, $)
+#eqn("3.79", $ cases(x_1 = y_1, x_2 = dot(y)_1 - y_2^2, x_3 = y_2, x_4 = dot(y)_2 - y_1, x_5 = dot.double(y)_2 - dot(y)_1 + y_1^3) $)
 
 其逆可求得为
 
-#eqn("3.80", $ {y_1 = x_1\
-dot(y)_1 = x_2 + y_2^2 = x_2 + x_3^2\
-y_2 = x_3\
-dot(y)_2 = x_4 + y_1 = x_1 + x_4\
-dot.double(y)_2 = x_5 + dot(y)_1 - y_1^3 = x_5 + x_2 + x_3^2 - x_1^3 \, $)
+#eqn("3.80", $ cases(y_1 = x_1, dot(y)_1 = x_2 + y_2^2 = x_2 + x_3^2, y_2 = x_3, dot(y)_2 = x_4 + y_1 = x_1 + x_4, dot.double(y)_2 = x_5 + dot(y)_1 - y_1^3 = x_5 + x_2 + x_3^2 - x_1^3) $)
 
 即，
 
@@ -866,18 +819,17 @@ dot.double(y)_2 = x_5 + dot(y)_1 - y_1^3 = x_5 + x_2 + x_3^2 - x_1^3 \, $)
 
 #eqn("3.91", $ u = - B^(- 1) (y_1) (mat(delim: "[", f_1 (y_1 \, y_2^((0 tilde.op 2))); f_2 (y_1^((0 tilde.op 1)) \, y_2^((0 tilde.op 2)))) + mat(delim: "[", A_(1 \, 0 tilde.op 1) y_1^((0 tilde.op 1)); A_(2 \, 0 tilde.op 2) y_2^((0 tilde.op 2)))) \, $)
 
-其中 $A_(1 \, 0 tilde.op 1)$ 和 $A_(2 \, 0 tilde.op 2)$ 是待设计的实参数。将变换 (3.81) 代入上式，即可容易地得到原坐标下的控制器 (3.91)，$u = u (x_(1 tilde.op 5)) \,$。
+其中 $A_(1 \, 0 tilde.op 1)$ 和 $A_(2 \, 0 tilde.op 2)$ 是待设计的实参数。将变换 (3.81) 代入上式，即可容易地得到原坐标下的控制器 (3.91)，$u = u (x_(1 tilde.op 5)) $。
 
 控制器 (3.91) 作用下的闭环系统显然由下式给出：
 
-#eqn("3.92", $ {dot.double(y)_1 + A_(1 \, 0 tilde.op 1) y_1^((0 tilde.op 1)) = 0\
-accent(y, ⃛)_2 + A_(2 \, 0 tilde.op 2) y_2^((0 tilde.op 2)) = 0 . $)
+#eqn("3.92", $ cases(dot.double(y)_1 + A_(1 \, 0 tilde.op 1) y_1^((0 tilde.op 1)) = 0, accent(y, ⃛)_2 + A_(2 \, 0 tilde.op 2) y_2^((0 tilde.op 2)) = 0 .) $)
 
-在 (3.92) 中第一个子系统的特征值设为 $- 1$,$- 2 \, #h(0em)$，且 (3.92) 中第二个子系统的特征值设为 $- 3$、$- 4$、$- 5$ 的情况下，相应的控制器参数为
+在 (3.92) 中第一个子系统的特征值设为 $- 1$、$- 2$，且 (3.92) 中第二个子系统的特征值设为 $- 3$、$- 4$、$- 5$ 的情况下，相应的控制器参数为
 
 #eq0($ A_(1 \, 0 tilde.op 1) = mat(delim: "[", 2, 3) \, #h(0em) A_(2 \, 0 tilde.op 2) = mat(delim: "[", 60, 47, 12) . $)
 
-为进行仿真，闭环系统的初始值，即 $y_1^((0 tilde.op 1)) (0)$ 和 $y_2^((0 tilde.op 2)) (0) \,$ 取为
+为进行仿真，闭环系统的初始值，即 $y_1^((0 tilde.op 1)) (0)$ 和 $y_2^((0 tilde.op 2)) (0) $ 取为
 
 #eqn("3.93", $ y_1 (0) = y_2 (0) = 0.1 \, thin thin dot(y)_1 (0) = dot(y)_2 (0) = 0.2 \, thin thin dot.double(y)_2 (0) = 0.3 \, $)
 
@@ -893,7 +845,7 @@ accent(y, ⃛)_2 + A_(2 \, 0 tilde.op 2) y_2^((0 tilde.op 2)) = 0 . $)
 
 #eqn("3.94", $ u = - B^(- 1) (y_1) (A_E y_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op 2) + f (y_1^((0 tilde.op 1)) \, y_2^((0 tilde.op 2)))) \, $)
 
-其中 $A_E in bb(R)^(2 times 5)$ 是参数矩阵。再次，通过将变换 (3.81) 代入上述 (3.94)，即可容易地得到原坐标下的控制器 $u = u (x_(1 tilde.op 5)) \,$。
+其中 $A_E in bb(R)^(2 times 5)$ 是参数矩阵。再次，通过将变换 (3.81) 代入上述 (3.94)，即可容易地得到原坐标下的控制器 $u = u (x_(1 tilde.op 5)) $。
 
 控制器 (3.94) 下的闭环系统显然由下式给出
 
@@ -910,7 +862,7 @@ accent(y, ⃛)_2 + A_(2 \, 0 tilde.op 2) y_2^((0 tilde.op 2)) = 0 . $)
 #eqn("3.96", $ Phi_E & = upright("diag") (mat(delim: "[", 0, 1; 0, 0) \, mat(delim: "[", 0, 1, 0; 0, 0, 1; 0, 0, 0)) \,\
 B_(c E) & = upright("diag") (mat(delim: "[", 0; 1) \, mat(delim: "[", 0; 0; 1)) . $)
 
-选择期望闭环特征值集合为 ${- 1 \, - 2 \, - 3 \, - 4 \, - 5} \,$，即
+选择期望闭环特征值集合为 ${- 1 \, - 2 \, - 3 \, - 4 \, - 5} $，即
 
 #eq0($ upright("eig") (Phi_E + B_(c E) A_E) = {- 1 \, - 2 \, - 3 \, - 4 \, - 5} . $)
 

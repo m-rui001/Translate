@@ -1,6 +1,6 @@
 #import "../template.typ": *
 
-#ch([第 19 章　反对透镜式建模：从“每个人都说”项目定位黑人性的一些信笺])
+#ch([第 19 章　反对透镜式建模：从“每个人都说”项目定位#box[黑人性的一些信笺]])
 
 #origtitle([Against Lenticular Modeling: Missives on Locating Blackness from the WhatEvery1Says Project])
 

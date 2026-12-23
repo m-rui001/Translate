@@ -72,9 +72,9 @@
       for i in range(n) {
         let y0 = 0.35 + i * 0.35
         let amp = 0.10 + i * 0.033
-        let pts = range(49).map(k => {
-          let x = k * 0.25
-          (x, y0 + calc.sin(k * 0.33 + i * 0.48) * amp + calc.sin(k * 0.91 + i) * amp * 0.25)
+        let pts = range(0, 241).map(k => {
+          let x = k * 12.0 / 240
+          (x, y0 + calc.sin(x * 1.32 + i * 0.48) * amp + calc.sin(x * 3.64 + i) * amp * 0.25)
         })
         let col = if i < 5 { c1 } else if i < 11 { c2 } else { c3 }
         ln(..pts, stroke: (paint: col, thickness: if i == 5 or i == 12 { 1.1pt } else { 0.55pt }))
@@ -103,17 +103,23 @@
         }
       }
     } else if name == "dna" {
-      let N = 72
-      let up = range(N + 1).map(k => (k * 12.0 / N, 2.75 + calc.sin(k * 0.26) * 1.3))
-      let dn = range(N + 1).map(k => (k * 12.0 / N, 2.75 - calc.sin(k * 0.26) * 1.3))
+      let N = 360
+      let up = range(N + 1).map(k => {
+        let s = k * 72.0 / N
+        (s * 12.0 / 72, 2.75 + calc.sin(s * 0.26) * 1.3)
+      })
+      let dn = range(N + 1).map(k => {
+        let s = k * 72.0 / N
+        (s * 12.0 / 72, 2.75 - calc.sin(s * 0.26) * 1.3)
+      })
       ln(..up, stroke: (paint: c1, thickness: 1.4pt))
       ln(..dn, stroke: (paint: c2, thickness: 1.4pt))
       for j in range(1, 36) {
-        let k = j * 2
-        let x = k * 12.0 / N
-        let y = calc.sin(k * 0.26) * 1.3
-        let col = if calc.rem(k, 4) == 0 { c3 } else { c1.transparentize(35%) }
-        ln((x, 2.75 - y), (x, 2.75 + y), stroke: (paint: col, thickness: if calc.rem(k, 4) == 0 { 0.95pt } else { 0.55pt }))
+        let s = j * 2
+        let x = s * 12.0 / 72
+        let y = calc.sin(s * 0.26) * 1.3
+        let col = if calc.rem(j, 2) == 0 { c3 } else { c1.transparentize(35%) }
+        ln((x, 2.75 - y), (x, 2.75 + y), stroke: (paint: col, thickness: if calc.rem(j, 2) == 0 { 0.95pt } else { 0.55pt }))
       }
     } else if name == "curve" {
       for i in range(1, 11) {
@@ -124,20 +130,25 @@
       }
       ln((0.5, 0.35), (11.45, 0.35), stroke: (paint: c1.transparentize(20%), thickness: 0.7pt))
       ln((0.6, 0.25), (0.6, 5.3), stroke: (paint: c1.transparentize(20%), thickness: 0.7pt))
-      let f1(k) = {
-        let x = k * 1.06
-        0.7 + 0.042 * x * x + 0.42 * calc.sin(x * 0.62)
+      let f1(s) = {
+        let x = s * 1.06
+        (0.6 + x, 0.7 + 0.042 * x * x + 0.42 * calc.sin(x * 0.62))
       }
-      let p1 = range(0, 11).map(k => (0.6 + k * 1.06, f1(k)))
+      let f2(s) = {
+        let x = s * 1.06
+        (0.6 + x, 4.45 - 0.29 * s + 0.42 * calc.sin(s * 0.8))
+      }
+      let n = 160
+      let p1 = range(0, n + 1).map(k => f1(k * 10.0 / n))
       ln((0.6, 0.35), ..p1, (11.2, 0.35), close: true, fill: c1.transparentize(84%), stroke: none)
       ln(..p1, stroke: (paint: c1, thickness: 1.5pt))
-      let p2 = range(0, 11).map(k => (0.6 + k * 1.06, 4.45 - 0.29 * k + 0.42 * calc.sin(k * 0.8)))
+      let p2 = range(0, n + 1).map(k => f2(k * 10.0 / n))
       ln(..p2, stroke: (paint: c2, thickness: 1.2pt))
-      for k in (2, 5, 8) {
-        let pt = p1.at(k)
+      for s in (2, 5, 8) {
+        let pt = f1(s)
         ci(pt, radius: 0.1, fill: c3, stroke: none)
       }
-      ln((p1.at(5).at(0), p1.at(5).at(1)), (p2.at(5).at(0), p2.at(5).at(1)), stroke: (paint: c3.transparentize(40%), thickness: 0.6pt))
+      ln(f1(5), f2(5), stroke: (paint: c3.transparentize(40%), thickness: 0.6pt))
     } else if name == "bars" {
       let hs = (1.6, 2.2, 1.9, 2.8, 2.4, 3.4, 3.0, 3.9, 3.5, 4.3, 3.8, 4.6, 4.1, 4.8, 4.4, 5.0)
       let bw = 0.56
@@ -149,10 +160,11 @@
         let col = if calc.rem(k, 4) == 3 { c3 } else if calc.rem(k, 2) == 0 { c1 } else { c2 }
         rc((x, 0.45), (x + bw, 0.45 + h), fill: col.transparentize(if calc.rem(k, 4) == 3 { 0% } else { 30% }), stroke: none)
       }
-      let trend = range(16).map(k => (0.85 + k * (bw + gap) + bw / 2, 1.0 + k * 0.27 + 0.22 * calc.sin(k * 0.9)))
+      let trendpt(k) = (0.85 + k * (bw + gap) + bw / 2, 1.0 + k * 0.27 + 0.22 * calc.sin(k * 0.9))
+      let trend = range(0, 161).map(i => trendpt(i * 15.0 / 160))
       ln(..trend, stroke: (paint: c3, thickness: 1.5pt))
-      for k in range(16) {
-        if calc.rem(k, 3) == 0 { ci(trend.at(k), radius: 0.085, fill: c3, stroke: none) }
+      for k in (0, 3, 6, 9, 12, 15) {
+        ci(trendpt(k), radius: 0.085, fill: c3, stroke: none)
       }
     } else if name == "tree" {
       let xs = (0.35, 1.95, 3.7, 5.45, 7.2, 11.3)
@@ -272,8 +284,14 @@
       ar(c, start: 140deg, stop: 220deg, radius: 3.35, stroke: (paint: c2, thickness: 1.0pt))
     } else if name == "soil" {
       ci((10.85, 4.72), radius: 0.5, fill: c3.transparentize(18%), stroke: none)
-      let surf = range(0, 13).map(k => (k * 1.0, 2.78 + 0.16 * calc.sin(k * 0.9)))
-      let deep = range(0, 13).map(k => (k * 1.0, 1.5 + 0.13 * calc.sin(k * 0.8 + 1)))
+      let surf = range(0, 121).map(k => {
+        let x = k * 12.0 / 120
+        (x, 2.78 + 0.16 * calc.sin(x * 0.9))
+      })
+      let deep = range(0, 121).map(k => {
+        let x = k * 12.0 / 120
+        (x, 1.5 + 0.13 * calc.sin(x * 0.8 + 1))
+      })
       ln((0, 0), ..surf, (12, 0), close: true, fill: c1.transparentize(10%), stroke: none)
       ln((0, 0), ..deep, (12, 0), close: true, fill: c1.darken(22%).transparentize(8%), stroke: none)
       ln(..surf, stroke: (paint: c1.lighten(30%), thickness: 1.2pt))
@@ -294,7 +312,10 @@
       tr(8.8, 2.85, 2.8, 0.8)
     } else if name == "marine" {
       for (k, yb) in (3.95, 4.55, 5.15).enumerate() {
-        let pts = range(0, 13).map(kk => (kk * 1.0, yb + 0.2 * calc.sin(kk * 0.85 + k * 1.4)))
+        let pts = range(0, 121).map(kk => {
+          let x = kk * 12.0 / 120
+          (x, yb + 0.2 * calc.sin(x * 0.85 + k * 1.4))
+        })
         let col = if k == 0 { c1 } else if k == 1 { c2 } else { c3 }
         ln((0, 5.75), ..pts, (12, 5.75), close: true, fill: col.transparentize(38% + k * 8%), stroke: none)
       }

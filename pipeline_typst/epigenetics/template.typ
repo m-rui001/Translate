@@ -28,6 +28,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"))
+  show heading: set block(sticky: true)
   show heading: set par(first-line-indent: 0pt, justify: false, leading: 0.65em, spacing: 0.55em)
 
   show heading.where(level: 1): it => {

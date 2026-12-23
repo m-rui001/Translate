@@ -24,7 +24,7 @@ ReBLUR 基于递归时空滤波 \[8\]:上帧降噪结果作当前帧历史缓冲
 
 #fig([图 49-2], [带光追钴材质的 Lumberyard Bistro。左:含噪输入(0.5 rpp);右:ReBLUR 降噪结果。], image("../figures/ch49_fig02.png", width: 11.98cm))
 #heading(level: 2)[49.4　输入]
-ReBLUR 面向现代游戏,每像素需以下输入(清单 49-1):n 世界法线;viewZ 线性视图深度(重建主命中位置);roughness 线性粗糙度;motion vector 世界空间表面运动 Xprev=X+motion vector;c\_diffuse 含噪漫反射;c\_specular 含噪镜面;hitT 命中距离,控制空间通道滤波半径及镜面重投影。注意 ReBLUR 的世界位置重建与 Primary Surface Replacement(路径追踪游戏渲染完美反射折射 \[4\])不兼容,因真实首次主命中被经真镜面潜在无限次反弹替代,无法用 viewZ 重建,需显式逐像素世界位置。
+ReBLUR 面向现代游戏,每像素需以下输入(清单 49-1):n 世界法线;viewZ 线性视图深度(重建主命中位置);roughness 线性粗糙度;motion vector 世界空间表面运动 $"Xprev"=X+"motion" "vector";c_("diffuse")$ 含噪漫反射;$c_"specular"$ 含噪镜面;hitT 命中距离,控制空间通道滤波半径及镜面重投影。注意 ReBLUR 的世界位置重建与 Primary Surface Replacement(路径追踪游戏渲染完美反射折射 \[4\])不兼容,因真实首次主命中被经真镜面潜在无限次反弹替代,无法用 viewZ 重建,需显式逐像素世界位置。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
@@ -65,7 +65,7 @@ ReBLUR 面向现代游戏,每像素需以下输入(清单 49-1):n 世界法线;v
 
 #fig([图 49-4], [环境光遮蔽示例上的历史修复:上为输入前四级(最左为输入)用简单双线性上采样(色渗明显);下为同四级双边上采样。], image("../figures/ch49_fig04.png", width: 11.98cm))
 #note([无渗色上采样。])
-历史重建从粗级开始(依镜面粗糙度),迅速收敛回基础级;为避免色渗用分层重建滤波:按像素粗糙度从最粗 mip 开始做 3×3 跨双边滤波(图 49-4);足迹每样本权重比较基础级真实 viewZ 与当前级插值 viewZ\_mip;若权重和接近零,说明当前级数据过度平均与当前像素 viewZ 不匹配,切换下一更细级,重复至权重和超阈值。历史修复为性能不使用法线\/粗糙度等其他权重。完整重建仅在新出现区域持续 1–3 帧(依粗糙度);之后模糊通道按材质属性重新分配能量;历史重置后下一帧先前模糊信号仍在时域累积中与当前输入混合,历史修复切到更细级。
+历史重建从粗级开始(依镜面粗糙度),迅速收敛回基础级;为避免色渗用分层重建滤波:按像素粗糙度从最粗 mip 开始做 3×3 跨双边滤波(图 49-4);足迹每样本权重比较基础级真实 viewZ 与当前级插值 `viewZ_mip`;若权重和接近零,说明当前级数据过度平均与当前像素 viewZ 不匹配,切换下一更细级,重复至权重和超阈值。历史修复为性能不使用法线\/粗糙度等其他权重。完整重建仅在新出现区域持续 1–3 帧(依粗糙度);之后模糊通道按材质属性重新分配能量;历史重置后下一帧先前模糊信号仍在时域累积中与当前输入混合,历史修复切到更细级。
 
 该通道还做基于方差的颜色钳制,以更快跟踪历史(更少累积帧)提高响应,及基于 Rank Conditioned Rank Selection 滤波 \[1\] 的抗萤火虫滤波。
 
@@ -156,7 +156,7 @@ ReBLUR 只有一个时域累积通道;时域稳定通道不同,主要目的是�
   float GetSpecAccumSpeed(float Amax, float roughness, float NoV, float
       parallax)
   {
-     float acos01sq = 1.0 - NoV; // Approximation of acos^2 in normalized
+     $"float" "acos01sq" = 1.0 - "NoV"; // "Approximation" "of" "acos"^2 "in" "normalized"$
                           // form
      float a = pow(saturate(acos01sq), IsReference() ? 0.5 : SPEC_ACCUM_CURVE
          );
@@ -173,7 +173,7 @@ ReBLUR 只有一个时域累积通道;时域稳定通道不同,主要目的是�
 后者 ReBLUR 未用,因预模糊空间滤波不足以保证充分降噪,高局部方差妨碍时域累积用宽方差颜色钳制(若输入较干净仍可用)。可定义 A=f(A,n·v,parallax) 估计不增加时域滞后的最大允许累积帧数;f 应:低粗糙度更小;|n·v| 小更小(Fresnel 不随表面运动);视差大(两帧视角变化大)更小。经验发现清单 49-4 效果良好。最终仅用表面运动重投影合并历史的步骤:
 
 #fig([图 49-6], [反射虚拟位置。], image("../figures/ch49_fig06.png", width: 11.98cm))
-1. parallax=ComputeParallax(X,Xprev,cameraDelta)(清单 49-3);2. A\_surf=#h(0pt, weak: true);GetSpecAccumSpeed#h(0pt, weak: true);(A,roughness,NoV,parallax)(清单 49-4);3. 用表面运动重投影镜面历史;4. current=lerp(history,input,1\/(1+A\_surf))。
+1. parallax=ComputeParallax(X,Xprev,cameraDelta)(清单 $49-3);2. A_("surf")="GetSpecAccumSpeed"(A,"roughness","NoV","parallax")($清单 49-4);3. 用表面运动重投影镜面历史$;4. "current"="lerp"("history","input",1/(1+A_("surf")))$。
 
 #heading(level: 3)[49.8.2　基于虚拟运动的镜面重投影]
 虚拟运动重投影对镜面反射有效:反射世界有自己的运动,基于反射虚拟位置运动(图 49-6)。着色器中基于虚拟运动投影到上帧可计算为(假设 v 指向表面外):
@@ -341,7 +341,7 @@ ReBLUR 基于世界空间核收集图像样本:漫反射围绕像素法线构建
        return atan( m * percentOfVolume / ( 1.0 - percentOfVolume ) );
     }
 ```
-#h(0pt, weak: true);GetSpecularLobeHalfAngle#h(0pt, weak: true); 实现详见 \[2, p.72\]。
+GetSpecularLobeHalfAngle 实现详见 \[2, p.72\]。
 
 #heading(level: 2)[49.11　抗滞后]
 时域稳定通道有自己历史,在钳到当前帧前比时域累积历史更慢;抗滞后基于慢(时域累积)与更慢(时域稳定)历史的相对差。分基于命中距离与基于强度两类;差大则减少累积帧数,下帧从此新值继续累积。

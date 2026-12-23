@@ -36,10 +36,10 @@
     inset: (x: 8pt, y: 3.2pt),
     align: (left, left, left),
     text(weight: "bold")[名称], text(weight: "bold")[阳极], text(weight: "bold")[阴极],
-    [全钒], [$"VO"^(2+) + "H"_2"O" <==> "VO"_2^+ + 2 "H"^+ + "e"^-$], [$"V"^(3+) + "e"^- <==> "V"^(2+)$],
-    [锌/溴混合], [$2 "Br"^- <==> "Br"_2 + 2 "e"^-$], [$"Zn"^(2+) + 2 "e"^- <==> "Zn"$],
-    [铁/铬], [$"Fe"^(2+) <==> "Fe"^(3+) + "e"^-$], [$"Cr"^(3+) + "e"^- <==> "Cr"^(2+)$],
-    [氢/溴], [$2 "Br"^- <==> "Br"_2 + 2 "e"^-$], [$2 "H"^+ + 2 "e"^- <==> "H"_2$],
+    [全钒], [$chem("VO^2+") + chem("H2O") <==> chem("VO2+") + 2 chem("H+") + chem("e-")$], [$chem("V^3+") + chem("e-") <==> chem("V^2+")$],
+    [锌/溴混合], [$2 chem("Br-") <==> chem("Br2") + 2 chem("e-")$], [$chem("Zn^2+") + 2 chem("e-") <==> chem("Zn")$],
+    [铁/铬], [$chem("Fe^2+") <==> chem("Fe^3+") + chem("e-")$], [$chem("Cr^3+") + chem("e-") <==> chem("Cr^2+")$],
+    [氢/溴], [$2 chem("Br-") <==> chem("Br2") + 2 chem("e-")$], [$2 chem("H+") + 2 chem("e-") <==> chem("H2")$],
   ))
 ]
 
@@ -48,15 +48,15 @@
 如图 7.2 所示，在穿透流电极配置中没有单独流道，流动完全穿过电极。这通常用于提高传质速率。反应物必须扩散的长度尺度减小到孔径的一小部分，因此极限电流密度可相对较高。如引言和图 7.2 所示，压降更低的替代方案是叉指设计。当通道长度 $h$ 替换为与流动相关的某个特征距离（量级为叉指通道间距 [5]）时，下面分析近似成立。
 
 如 7.5.1 节所述，流动方向上的扩散输运通常相对于平流输运可忽略。对 $z$ 方向表观速度 $W$，稳态下式 (3.15)、(3.16) 和 (3.18) 结合给出
-#eqn("7.1")[$ W ("d"c) / ("d"z) = a j_("⊥") / (n F) . $]
+#eqn("7.1")[$ W (dif c) / (dif z) = a j_("⊥") / (n F) . $]
 这里假定浓度 $c(z)$ 仅是流动方向 $z$ 的函数#footnote[在没有欧姆限制时，电极有效性因子接近 1，反应速率在横向 $x$ 方向近似恒定。]。对阳极，代入依赖浓度的 Tafel 方程式 (1.28) $j_("⊥") = j^* (c \/ c_("in")) e^(eta \/ b)$，式 (7.1) 给出
-#eqn("7.2")[$ W ("d"c) / ("d"z) = - k a c quad "其中" quad k = (j^* e^(eta \/ b)) / (n F c_("in")) . $]
+#eqn("7.2")[$ W (dif c) / (dif z) = - k a c quad "其中" quad k = (j^* e^(eta \/ b)) / (n F c_("in")) . $]
 对恒定反应速率系数 $k = j_("⊥") \/ (n F c)$，式 (7.2) 在边界条件 $c(0) = c_("in")$ 下的解为
 #eqn("7.3")[$ c(z) = c_("in") e^(- (k a \/ W) z) . $]
 因此反应物浓度在流动中指数降低，正如反应速率正比于浓度所预期#footnote[另注意与式 (7.18) 的相似性：在极限电流条件下若将 $k_("m")$ 替换为 $k$，旁流配置中的浓度分布也是如此。原因在于传质和所考虑的一级反应都对浓度线性。]。
 
 将式 (7.1) 在电极厚度 $L$ 上对 $x$ 积分，得
-#eqn("7.4")[$ W L ("d"c) / ("d"z) = j / (n F) , $]
+#eqn("7.4")[$ W L (dif c) / (dif z) = j / (n F) , $]
 其中利用式 (3.35) 引入的转换因子 $a L$，有 $j = a L j_("⊥")$。其解为
 #eqn("7.5")[$ c(z) = c_("in") - (integral_0^z j d z) / (n F W L) . $]
 对恒定电流密度 $j$，这给出线性降低的分布 $c(z) = c_("in") - (j \/ (n F W L)) z$。一般而言，浓度将介于这一线性降低分布与式 (7.5) 的指数降低之间。
@@ -79,7 +79,7 @@
 
 对垂直于流动和电流方向厚度为 $l_y$ 的电池，电极面积 $A = h l_y$，流道截面积为 $l l_y$。电阻耗散功率 $P_("res")$ 近似为电流 $chevron.l j chevron.r A$ 与平均电势降 $chevron.l j chevron.r l \/ kappa$ 之积，因此#footnote[实际上应对电流与电势降之积取平均，而非将其平均值相乘。对 $j(z)$ 变化不太大时，$chevron.l j^2 chevron.r$ 与 $chevron.l j chevron.r^2$ 的差异可能小到可接受，从而使用此近似。]
 #eqn("7.8")[$ (P_("res")) / A approx (chevron.l j chevron.r^2 l) / kappa . $]
-层流压降由 Hagen–Poiseuille 方程给出#footnote[该结果的推导类似于第 5 章脚注 11 处理的圆柱情形。使用平面拉普拉斯算子 $("d"^2)\/(d x^2)$ 给出前因子 12 而非 8。]
+层流压降由 Hagen–Poiseuille 方程给出#footnote[该结果的推导类似于第 5 章脚注 11 处理的圆柱情形。使用平面拉普拉斯算子 $(dif^2)\/(d x^2)$ 给出前因子 12 而非 8。]
 #eqn("7.9")[$ Delta p = (12 mu chevron.l w chevron.r) / l^2 h . $]
 通道中摩擦耗散功率 $P_("fr")$ 为体积流量 $l l_y chevron.l w chevron.r$ 之积，因此
 #eqn("7.10")[$ (P_("fr")) / A = (12 mu chevron.l w chevron.r^2) / l = (12 mu chevron.l j chevron.r^2) / ((n F X c_("in"))^2 l^3) , $]
@@ -110,7 +110,7 @@
 边界条件为：在 $x = l$ 的顶壁（代表集流体）零通量；在 $x = 0$ 的流道–扩散层界面给定但未知的通量 $j \/ (n F) = D (d c_("w")) \/ (d x)$。通道问题是求浓度 $c_("w") = c(x = 0)$，它将提供与 MEA 模型的连接或作为其输入。
 
 将式 (7.12) 从 $x = 0$ 积分到 $x = l$，得壁面通量#footnote[这里 $n$ 是每个反应物分子消耗或生成的电子数（正数）。]
-#eqn("7.13")[$ j(z) / (n F) = - "d" / ("d"z) integral_0^l w c d x = - chevron.l w chevron.r l ("d" c_("m")) / ("d"z) , $]
+#eqn("7.13")[$ j(z) / (n F) = - dif / (dif z) integral_0^l w c d x = - chevron.l w chevron.r l (dif c_("m")) / (dif z) , $]
 其中积分 $integral_0^l D (partial^2 c) \/ (partial x^2) d x = D (partial c) \/ (partial x) |_l - D (partial c) \/ (partial x) |_0$ 利用图 7.5 所示边界条件计算。定义杯混浓度
 #eqn("7.14")[$ c_("m")(z) equiv 1 / (chevron.l w chevron.r l) integral_0^l w c d x . $]
 这表示在位置 $x$ 的液体流入杯中所获得的平均浓度；由于流速较快的液体对收集物贡献更大，它以局部速度加权浓度。
@@ -118,7 +118,7 @@
 将式 (7.13) 再积分一次（现沿 $z$ 方向），对平均电流密度 $chevron.l j chevron.r = 1\/h integral_0^h j d z$ 得
 #eqn("7.15")[$ (chevron.l j chevron.r h) / (n F) = chevron.l w chevron.r l (c_("in") - c_("out")) . $]
 这里 $c_("in")$ 和 $c_("out")$ 是入口 $z = 0$ 和出口 $z = h$ 处杯混浓度#footnote[取 $y$ 方向宽度 $l_y$，离开通道的摩尔数 $l l_y chevron.l w chevron.r (c_("in") - c_("m"))$ 等于 $chevron.l j chevron.r h l_y \/ n F$，给出式 (7.15)。]。利用式 (7.17) 的定义，摩尔通量为
-#eqn("7.16")[$ j / (n F) = - l chevron.l w chevron.r ("d" c_("m")) / ("d"z) = "Sh" D (c_("m") - c_("w")) / l . $]
+#eqn("7.16")[$ j / (n F) = - l chevron.l w chevron.r (dif c_("m")) / (dif z) = "Sh" D (c_("m") - c_("w")) / l . $]
 这里引入 Sherwood 数 $"Sh"$，表示通量 $N = j \/ (n F)$ 与特征扩散通量 $D (c_("m") - c_("w")) \/ l$ 之比：
 #eqn("7.17")[$ "Sh" equiv (N l \/ D) / (c_("m") - c_("w")) . $]
 这是无量纲数，类似于热输运的 Nusselt 数。用第 4 章的传质系数 $k_("m") = N \/ Delta c$，有 $"Sh" = k_("m") l \/ D$。在入口附近浓度分布正在发展，因此 $"Sh"$ 会非常大#footnote[对恒定速度 $chevron.l w chevron.r$，这类似于 Sand 解 $"Sh" = l \/ delta = sqrt(pi l^2 \/ (4 t D))$，但用 $z \/ chevron.l w chevron.r$ 代替 $t$。沿通道更远处浓度分布充分发展，练习 7.3 表明 $"Sh"$ 变为 $35\/13 approx 2.7$。]。
@@ -136,7 +136,7 @@
 === 7.5.3 MEA 问题
 
 这里侧重对多孔电极（或气态反应物情形的扩散层和催化剂层）建模。图 7.7 将这些层描绘为串联阻力，夹在流道和膜之间。由于扩散层中无反应，来自流道的反应物通量可等于穿过扩散层的通量以及进入催化剂层的通量。于是式 (7.16) 推广为
-#eqn("7.19")[$ j / (n F) = - l chevron.l w chevron.r ("d" c_("m")) / ("d"z) = "Sh" D (c_("m") - c_("w")) / l = "Sh"_("d") D (c_("w") - c_("r")) / l = k c_("r") = S D c_("m") / l . $]
+#eqn("7.19")[$ j / (n F) = - l chevron.l w chevron.r (dif c_("m")) / (dif z) = "Sh" D (c_("m") - c_("w")) / l = "Sh"_("d") D (c_("w") - c_("r")) / l = k c_("r") = S D c_("m") / l . $]
 对扩散层应用菲克定律 $j \/ (n F) = D_("d") (c_("w") - c_("r")) \/ l_("d")$，得
 #eqn("7.20")[$ "Sh"_("d") = (D_("d")) / D l / (l_("d")) . $]
 在式 (7.19) 第三个等式中，假定反应对浓度 $c_("r")$ 一级，积分反应速率系数为 $k$（见图 7.7）#footnote[这里引入新符号 $k = j \/ (n F c_("r"))$，因为该速率常数是整个反应层的积分值。与先前使用的局部速率系数 $k = N_("⊥") \/ c$ 不同，它不乘以局部浓度 $c$，而是乘以边界值 $c_("r")$，并且相对于电极面积而非固–液界面面积定义。]。由于没有反应物进入膜，通量可等于这一反应通量。
@@ -191,12 +191,12 @@
 
 == 7.6 小结
 
-- 由于大多数流道的长宽比很大，流向扩散可忽略，因此一维 + 一维建模方法可独立求解沿通道和 MEA 问题。沿通道，反应物杯混浓度降低，即 $("d" c_("m")) \/ ("d"z) = - "Sh" D (c_("m") - c_("w")) \/ (l^2 chevron.l w chevron.r)$（式 (7.16)），因此 $c_("m") = c_("in") e^(- (chevron.l S chevron.r D) \/ (chevron.l w chevron.r l^2) z)$（式 (7.22)），其中无量纲传递阻力 $1\/S = 1\/"Sh" + 1\/"Sh"_("d") + D\/(k l)$（式 (7.21)）由通道、扩散层和反应贡献之和组成。
+- 由于大多数流道的长宽比很大，流向扩散可忽略，因此一维 + 一维建模方法可独立求解沿通道和 MEA 问题。沿通道，反应物杯混浓度降低，即 $(dif c_("m")) \/ (dif z) = - "Sh" D (c_("m") - c_("w")) \/ (l^2 chevron.l w chevron.r)$（式 (7.16)），因此 $c_("m") = c_("in") e^(- (chevron.l S chevron.r D) \/ (chevron.l w chevron.r l^2) z)$（式 (7.22)），其中无量纲传递阻力 $1\/S = 1\/"Sh" + 1\/"Sh"_("d") + D\/(k l)$（式 (7.21)）由通道、扩散层和反应贡献之和组成。
 - 将此指数下降解代入电极活化过电位表达式，见式 (7.27) 和 (7.30)：
   $ eta_0 = b ln( (j \/ (cal(E) J^*)) / ( (c_("m") \/ c_("in")) (1 - j\/j_("lim")) ) ) = b ln( (j \/ (J^* cal(E))) / (1 - j\/j_("lim")) ) + (chevron.l S chevron.r D) / (chevron.l w chevron.r l^2) z , $（式 (7.32)）
   给出沿通道线性增加的浓差极化。
 - 对流道位于电极与膜之间的情况，较大宽度增加欧姆压降，而较小宽度增加泵送耗散功率。在恒定转化率下，得到最优间隙宽度 $l_("opt") = (36 mu kappa)^(1\/4) sqrt(h \/ (n F c_("in") X))$（式 (7.11)）。
-- 在穿透流电极中，忽略流向扩散，多孔电极平流–反应方程 $W ("d"c) \/ ("d"z) = a j_("⊥") \/ (n F)$ 在恒定一级反应速率系数 $k$ 情形给出指数降低的浓度 $c(z) = c_("in") e^(- (k a \/ W) z)$。
+- 在穿透流电极中，忽略流向扩散，多孔电极平流–反应方程 $W (dif c) \/ (dif z) = a j_("⊥") \/ (n F)$ 在恒定一级反应速率系数 $k$ 情形给出指数降低的浓度 $c(z) = c_("in") e^(- (k a \/ W) z)$。
 
 == 7.7 练习
 
@@ -227,17 +227,17 @@ c. 假定 $(partial c) \/ (partial z) = (partial c_("m")) \/ (partial z)$，由�
 其中 $overline(c) = c \/ c_("in")$，且
 #eqn("7.A.34")[$ overline(j)_l = j / J_l quad "其中" quad J_l = (n F D c_("in")) / l , $]
 相对于特征扩散驱动通量 $n F D c_("in") \/ l$。注意 $J_l$ 类似于多孔电极建模中使用的 $J_("D")$，只是所用长度尺度是流道的 $l$ 而非催化剂层的 $L$。再引入无量纲轴向坐标 $overline(z) = z \/ h$（从入口 0 到出口 1），可将式 (7.16) 写为
-#eqn("7.A.35")[$ "Gz" ("d" overline(c)_("m")) / ("d" overline(z)) = - overline(j)_l = - "Sh" (overline(c)_("m") - overline(c)_("w")) , $]
+#eqn("7.A.35")[$ "Gz" (dif overline(c)_("m")) / (dif overline(z)) = - overline(j)_l = - "Sh" (overline(c)_("m") - overline(c)_("w")) , $]
 其中 Graetz 数
 #eqn("7.A.36")[$ "Gz" equiv (chevron.l w chevron.r l^2) / (h D) , $]
-类似于 Péclet 数#footnote[这又类似于雷诺数 $"Re" = chevron.l w chevron.r l \/ nu$，但用扩散系数 $D$ 代替运动黏度 $nu = mu \/ rho$。] $"Pe" = chevron.l w chevron.r l \/ D$，但使用不同长度尺度 $l^2 \/ h$ 而非 $l$。由式 (7.12)，平流和扩散项的特征大小分别为 $chevron.l w chevron.r c \/ h$ 和 $D c \/ l^2$。Graetz 数给出这两个特征值之比：若 $"Gz" >> 1$，平流占主导；若 $"Gz" << 1$，横向扩散占主导。
+类似于 Péclet 数#footnote[这又类似于雷诺数 $chem("Re") = chevron.l w chevron.r l \/ nu$，但用扩散系数 $D$ 代替运动黏度 $nu = mu \/ rho$。] $"Pe" = chevron.l w chevron.r l \/ D$，但使用不同长度尺度 $l^2 \/ h$ 而非 $l$。由式 (7.12)，平流和扩散项的特征大小分别为 $chevron.l w chevron.r c \/ h$ 和 $D c \/ l^2$。Graetz 数给出这两个特征值之比：若 $"Gz" >> 1$，平流占主导；若 $"Gz" << 1$，横向扩散占主导。
 
 用 $c_("in")$ 将全部浓度无量纲化，式 (7.19) 变为
 #eqn("7.A.37")[$ overline(j)_l = "Sh" (overline(c)_("m") - overline(c)_("w")) = "Sh"_("d") (overline(c)_("w") - overline(c)_("r")) = overline(k) overline(c)_("r") equiv S overline(c)_("m") , $]
 其中无量纲反应速率常数为
 #eqn("7.A.38")[$ overline(k) = k / (D \/ l) . $]
 将式 (7.A.37) 用于式 (7.A.35)，得式 (7.A.39) 的无量纲形式
-#eqn("7.A.39")[$ "Gz" ("d" overline(c)_("m")) / ("d" overline(z)) = - overline(j)_l = - S overline(c)_("m") . $]
+#eqn("7.A.39")[$ "Gz" (dif overline(c)_("m")) / (dif overline(z)) = - overline(j)_l = - S overline(c)_("m") . $]
 其解为
 #eqn("7.A.40")[$ overline(c)_("m") = e^(- (chevron.l S chevron.r \/ "Gz") overline(z)) . $]
 结合式 (7.A.40) 和 (7.A.39)，给出 $overline(z)$ 处通量：
@@ -256,5 +256,5 @@ c. 假定 $(partial c) \/ (partial z) = (partial c_("m")) \/ (partial z)$，由�
 其中 $overline(R) = (A R j_l) \/ b$，$Delta overline(V) equiv abs(V_("eq") - V_("cell")) \/ b$。利用式 (7.A.38) 和 (7.B.44)，式 (7.21) 变为
 #eqn("7.B.46")[$ 1 / S = 1 / ("Sh"_("tot")) + 1 / J^* (J_l) / (e^(Delta overline(V) - overline(j)_l overline(R))) , $]
 其中定义 $1 \/ "Sh"_("tot") equiv 1\/"Sh" + 1\/"Sh"_("d")$。这可代入式 (7.A.39) 给出
-#eqn("7.B.47")[$ "Gz" ("d" (overline(j)_l \/ S)) / ("d" overline(z)) = - overline(j)_l . $]
+#eqn("7.B.47")[$ "Gz" (dif (overline(j)_l \/ S)) / (dif overline(z)) = - overline(j)_l . $]
 一般而言，这一常微分方程需数值求解。

@@ -39,7 +39,7 @@
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 12-1　Listing 12-1. 用插值矩阵变换插值包围盒。]
+清单 12-1　用插值矩阵变换插值包围盒。]
 ```
   void transformMovingAABB(
         const AABB objBox[2],

@@ -361,7 +361,7 @@ plot.states_scaled(state.pca$x[, 1], min.size = 0.3, max.size = 1.5, xlab = "lon
 
 === 15.4.1 《纽约时报》的主成分
 
-为了更具体地了解潜在语义分析是如何工作的，以及它如何揭示语义信息，让我们在一个已知（或能够猜出）答案应该是什么样子的情形中试一试。数据文件基于取自《纽约时报》标注语料库（New York Times Annotated Corpus，Sandhaus, 2008）的一些新闻报道，该语料库包含约 1$.8$ 万篇《纽约时报》1987 年至 2007 年间的报道，每篇都由真实的人工标注者添加了关于其内容的标准化机器可读信息。我从这个语料库中随机选取了 57 篇关于艺术的文章和 45 篇关于音乐的文章，并把它们转换成一个词袋数据框，每篇文章一行，每个词一列；另外在第一列中加入一个指示变量，标明该文章是关于艺术还是关于音乐。#footnote[实际上，按照语言处理中的标准做法，我对词袋向量做了归一化，使不同长度的文档具有可比性，并使用了“逆文档频率加权”，以降低“the”这类超高频词的权重，同时突出更有信息量的词。如果你感兴趣，可参见\[待办: CROSS-REF\]数据挖掘的讲义。] 因此，原始数据框有 102 行、4432 列：一个是分类标签，另外 4431 列是在至少一篇文章中出现过的每个不同词的计数。#footnote[如果我们处理的是完整语料库，那么预计至少会有 50000 个词，甚至可能更多。] 
+为了更具体地了解潜在语义分析是如何工作的，以及它如何揭示语义信息，让我们在一个已知（或能够猜出）答案应该是什么样子的情形中试一试。数据文件基于取自《纽约时报》标注语料库（New York Times Annotated Corpus，Sandhaus, 2008）的一些新闻报道，该语料库包含约 1.8 万篇《纽约时报》1987 年至 2007 年间的报道，每篇都由真实的人工标注者添加了关于其内容的标准化机器可读信息。我从这个语料库中随机选取了 57 篇关于艺术的文章和 45 篇关于音乐的文章，并把它们转换成一个词袋数据框，每篇文章一行，每个词一列；另外在第一列中加入一个指示变量，标明该文章是关于艺术还是关于音乐。#footnote[实际上，按照语言处理中的标准做法，我对词袋向量做了归一化，使不同长度的文档具有可比性，并使用了“逆文档频率加权”，以降低“the”这类超高频词的权重，同时突出更有信息量的词。如果你感兴趣，可参见相关数据挖掘的讲义。] 因此，原始数据框有 102 行、4432 列：一个是分类标签，另外 4431 列是在至少一篇文章中出现过的每个不同词的计数。#footnote[如果我们处理的是完整语料库，那么预计至少会有 50000 个词，甚至可能更多。] 
 
 主成分分析的做法与其他任何数据一样：
 
@@ -495,25 +495,17 @@ $§15.5$ 只是触及了多维标度法浩瀚文献的皮毛，其总体目标�
 
 == 习题
 
-15.1 假设我们不投影到一条直线上，而是投影到一个$q-"dimensional" "subspace",""$
+15.1 假设我们不投影到一条直线上，而是投影到一个 $q$ 维子空间，它由 $q$ 个正交的单位向量 $arrow(w)_1, ..., arrow(w)_q$ 定义。我们想证明：最小化投影的均方误差等价于最大化沿这些方向的得分方差之和。
 
-#deq(none)[$"defined" b y q "orthogonal" "length"-"one" "vectors" arrow(w)1 arrow(... w)q. W e "want" t o "show" "that" "minimizing"$]
+1. 记 $bold(W)$ 为把各 $arrow(w)_i$ 作为列堆叠成的矩阵。证明 $bold(W)^T bold(W) = I_q$。
 
-投影的均方误差等价于最大化各方向
+2. 求用 $X$ 和 $bold(W)$ 表示的 $q$ 维得分矩阵。提示：当 $q = 1$ 时，你的答案应化为 $arrow(x)_i · arrow(w)_1$。
 
-#deq(none)[$"variances" o f "the" "scores" "along" "these" q "directions". \ 1. "Write" w "for" "the" "matrix" "forms" b y "stacking" "the" arrow(w). "Prove" "that" w^T w= I q. \ i \ 2. "Find" "the" "matrix" o f q-"dimensional" "scores" ∈ "terms" o f x "and" w. "Hint": "your" "answer" "should" \ "reduce" t o arrow(x)_(i ·)arrow(w)1 "when" q= 1. \ 3. "Find" "the" "matrix" o f p-"dimensional" ≈"imations" "based" o n "these" "scores" ∈ "terms" o f x \ "and" w. "Hint":"your" "answer" "should" "reduce" t o(arrow(x)_(i ·)arrow(w)1)arrow(w)1 "when" q= 1. \ 4. "Show" "that" "the" "MSE" o f "using" "the" "vectors" arrow(w)1 arrow(... w)q i s "the" sum o f "two" "terms","one" o f$]
+3. 求用 $X$ 和 $bold(W)$ 表示的 $p$ 维近似矩阵。提示：当 $q = 1$ 时，你的答案应化为 $(arrow(x)_i · arrow(w)_1) arrow(w)_1$。
 
-其中一项只依赖于 x 而不依赖于 w，另一项只依赖于沿这些方向的得分，
+4. 证明使用向量 $arrow(w)_1, ..., arrow(w)_q$ 的 MSE 是两项之和，其中一项只依赖于 $X$ 而不依赖于 $bold(W)$，另一项只依赖于沿这些方向的得分，而不依赖于这些方向本身是什么。提示：参见式 15.5 的推导。
 
-（而不依赖于这些方向本身是什么）。提示：参见式 15.5 的推导，
+5. 请解释在何种意义上最小化投影残差等价于最大化沿不同方向的方差之和。
 
-并利用习题 41。
-
-5. 请解释在何种意义上最小化投影残差等价于最大化
-
-沿不同方向的方差之和。
-
-15.2 假设 u 有两个特征向量 $arrow(w)1$ 和 $arrow(w)2,""$，它们具有相同的特征值 $a.$。证明
-
-#deq(none)[$"any" "linear" "combination" o f arrow(w)1 "and" arrow(w)2 i s "also" a n "eigenvector" o f u "with" "eigenvalue" a.$]
+15.2 假设 $bold(u)$ 有两个特征向量 $arrow(w)_1$ 和 $arrow(w)_2$，它们具有相同的特征值 $a$。证明 $arrow(w)_1$ 和 $arrow(w)_2$ 的任意线性组合也是 $bold(u)$ 的特征向量，且特征值为 $a$。
 

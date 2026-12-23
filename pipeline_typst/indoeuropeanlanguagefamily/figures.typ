@@ -54,35 +54,40 @@
 #let fig-1-1() = canvas({
   import draw: *
   set-style(stroke: (paint: ink, thickness: 0.55pt))
-  let ox = 1.55
-  let oy = -2.5
+  let ox = 1.35
+  let oy = 0.0
+  let bx = ox + 1.15
   content((ox - 0.08, oy), text(size: isize)[印欧语], anchor: "east")
-  // 安纳托利亚单支
-  line((ox, oy), (ox + 1.15, oy - 1.95))
-  content((ox + 1.22, oy - 1.95), text(size: tsize)[安纳托利亚], anchor: "west")
-  // 吐火罗—印度—伊朗等分支
   let rows = (
-    (0.95, [吐火罗]), (0.55, [意大利]), (0.15, [凯尔特]), (-0.25, [日耳曼]), (-0.65, [希腊]),
-    (-1.05, [亚美尼亚]), (-1.45, [阿尔巴尼亚]),
+    (0.0, [吐火罗]), (-0.42, [意大利]), (-0.84, [凯尔特]), (-1.26, [日耳曼]),
+    (-1.68, [希腊]), (-2.10, [亚美尼亚]), (-2.52, [阿尔巴尼亚]),
   )
-  for (i, r) in rows.enumerate() {
-    line((ox, oy), (ox + 1.15, oy + r.at(0)))
-    content((ox + 1.22, oy + r.at(0)), text(size: tsize, r.at(1)), anchor: "west")
+  for r in rows {
+    line((ox, oy), (bx, oy + r.at(0)))
+    content((bx + 0.08, oy + r.at(0)), text(size: tsize, r.at(1)), anchor: "west")
   }
-  // 印度—伊朗：伊朗 / 印度
-  line((ox, oy), (ox + 1.15, oy - 1.05))
-  line((ox + 1.15, oy - 1.05), (ox + 1.75, oy - 0.92))
-  line((ox + 1.15, oy - 1.05), (ox + 1.75, oy - 1.18))
-  content((ox + 1.12, oy - 1.05), text(size: isize)[印度—伊朗], anchor: "east")
-  content((ox + 1.82, oy - 0.92), text(size: tsize)[伊朗], anchor: "west")
-  content((ox + 1.82, oy - 1.18), text(size: tsize)[印度], anchor: "west")
-  // 波罗的—斯拉夫：波罗的 / 斯拉夫
-  line((ox, oy), (ox + 1.15, oy - 1.50))
-  line((ox + 1.15, oy - 1.50), (ox + 1.75, oy - 1.37))
-  line((ox + 1.15, oy - 1.50), (ox + 1.75, oy - 1.63))
-  content((ox + 1.12, oy - 1.50), text(size: isize)[波罗的—斯拉夫], anchor: "east")
-  content((ox + 1.82, oy - 1.37), text(size: tsize)[波罗的], anchor: "west")
-  content((ox + 1.82, oy - 1.63), text(size: tsize)[斯拉夫], anchor: "west")
+  // 安纳托利亚单支
+  let ya = oy - 5.15
+  line((ox, oy), (bx, ya))
+  content((bx + 0.08, ya), text(size: tsize)[安纳托利亚], anchor: "west")
+  // 印度—伊朗
+  let y1 = oy - 3.15
+  line((ox, oy), (bx, y1))
+  content((bx + 0.08, y1 + 0.05), text(size: isize)[印度—伊朗], anchor: "south-west")
+  line((bx, y1), (bx + 2.30, y1))
+  line((bx + 2.30, y1), (bx + 2.65, y1 + 0.34), (bx + 3.35, y1 + 0.34))
+  line((bx + 2.30, y1), (bx + 2.65, y1 - 0.34), (bx + 3.35, y1 - 0.34))
+  content((bx + 3.43, y1 + 0.34), text(size: tsize)[伊朗], anchor: "west")
+  content((bx + 3.43, y1 - 0.34), text(size: tsize)[印度], anchor: "west")
+  // 波罗的—斯拉夫
+  let y2 = oy - 4.25
+  line((ox, oy), (bx, y2))
+  content((bx + 0.08, y2 + 0.05), text(size: isize)[波罗的—斯拉夫], anchor: "south-west")
+  line((bx, y2), (bx + 2.30, y2))
+  line((bx + 2.30, y2), (bx + 2.65, y2 + 0.34), (bx + 3.35, y2 + 0.34))
+  line((bx + 2.30, y2), (bx + 2.65, y2 - 0.34), (bx + 3.35, y2 - 0.34))
+  content((bx + 3.43, y2 + 0.34), text(size: tsize)[波罗的], anchor: "west")
+  content((bx + 3.43, y2 - 0.34), text(size: tsize)[斯拉夫], anchor: "west")
 })
 
 // 图 1.2 林奇团队（Ringe group）二叉树模型

@@ -34,8 +34,8 @@
   content((7.1, 10.6), text(size: 8.6pt, weight: "bold", fill: rgb("#1c3a5e"), "气候变化"))
   content((5.35, 11.05), text(size: 6.8pt, fill: ink)[温度变化])
   content((8.85, 11.05), text(size: 6.8pt, fill: ink)[降水变化])
-  content((5.45, 9.2), text(size: 6.8pt, fill: ink)[海平面上升])
-  content((8.85, 9.2), text(size: 6.8pt, fill: ink)[极端事件])
+  content((6.05, 9.2), text(size: 6.8pt, fill: ink)[海平面上升])
+  content((8.75, 9.2), text(size: 6.8pt, fill: ink)[极端事件])
 
   // 左侧橙色框：气候过程驱动因素
   rect((0.35, 6.0), (4.05, 8.45), fill: orange, stroke: 0.8pt + orangeedge, radius: 2pt)
@@ -53,9 +53,9 @@
   content((12.0, 8.12), text(size: 7.4pt, weight: "bold", fill: rgb("#204d1a"))[影响与脆弱性])
   content((10.85, 7.55), text(size: 6.0pt, fill: ink)[生态系统])
   content((13.1, 7.55), text(size: 6.0pt, fill: ink)[水资源])
-  content((10.95, 6.42), text(size: 5.8pt, fill: ink)[粮食安全])
-  content((12.0, 6.42), text(size: 5.8pt, fill: ink)[聚落与社会])
-  content((13.12, 6.42), text(size: 5.8pt, fill: ink)[人类健康])
+  content((10.72, 6.40), text(size: 5.4pt, fill: ink)[粮食安全])
+  content((12.0, 6.40), text(size: 5.4pt, fill: ink)[聚落与社会])
+  content((13.28, 6.40), text(size: 5.4pt, fill: ink)[人类健康])
 
   // 底部棕色框：社会经济发展
   rect((4.25, 1.5), (9.85, 4.1), fill: brown, stroke: 0.8pt + brownedge, radius: 2pt)
@@ -78,11 +78,11 @@
 
   // 粗箭头：地球系统内部与跨系统联系
   // 驱动因素 → 气候变化
-  line((3.9, 7.75), (4.9, 9.15), stroke: 3.2pt + arrowc, mark: mk)
+  line((3.9, 7.75), (4.68, 8.85), stroke: 3.2pt + arrowc, mark: mk)
   // 气候变化 → 影响与脆弱性
   line((9.85, 9.35), (10.25, 7.75), stroke: 3.2pt + arrowc, mark: mk)
   // 气候变化 → 驱动因素（反馈）
-  line((5.0, 8.95), (3.2, 8.15), stroke: 2.2pt + arrowc, mark: mk)
+  line((4.95, 8.90), (4.12, 8.32), stroke: 2.2pt + arrowc, mark: mk)
   // 影响与脆弱性 → 气候变化（反馈）
   line((11.4, 8.15), (9.9, 9.35), stroke: 2.2pt + arrowc, mark: mk)
   // 社会经济发展 → 驱动因素
@@ -90,7 +90,7 @@
   // 影响与脆弱性 → 社会经济发展
   line((11.3, 5.9), (8.9, 3.9), stroke: 3.0pt + arrowc, mark: mk)
   // 减缓 → 驱动因素
-  line((1.6, 1.35), (1.6, 5.85), stroke: 3.2pt + arrowc, mark: mk)
+  line((1.6, 1.35), (1.6, 5.62), stroke: 3.2pt + arrowc, mark: mk)
   // 影响与脆弱性 → 适应
   line((12.4, 5.9), (12.4, 1.35), stroke: 3.2pt + arrowc, mark: mk)
   // 社会经济发展 ↔ 减缓 / 适应

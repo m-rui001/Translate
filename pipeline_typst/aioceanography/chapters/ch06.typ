@@ -42,12 +42,12 @@ OHC“真值”由 Roemmich 与 Gilson[44]的 Argo 网格产品导出，包含 0
 #tabcap[表 1　本章使用的数据集]
 
 #figure(
-  table(
+  text(size: 7.8pt, table(
     columns: (auto, auto, auto, auto),
     align: (left, left, center, left),
     stroke: none,
     inset: 2.6pt,
-    text(size: 7.8pt)[
+    
       table.header([*数据缩写*], [*全称*], [*时间跨度*], [*用途/来源*]),
       table.hline(stroke: 0.5pt),
       [Argo OHC], [由网格化 Argo 三维温度生成的海洋热含量], [2005–2018], [训练与检验神经网络；Roemmich 和 Gilson[44]],
@@ -60,8 +60,8 @@ OHC“真值”由 Roemmich 与 Gilson[44]的 Argo 网格产品导出，包含 0
       [EN4], [英国气象局哈德莱中心 EN 系列数据集第 4 版], [1900–至今], [与 OPEN 比较；Good 等[22]],
       [GLORYS2V4], [全球海洋再分析与模拟], [1993–2019], [比较],
       [ARMOR3D], [三维多观测海洋再分析], [1993–至今], [比较；Guinehut 等[23]],
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -153,12 +153,12 @@ OHC“真值”由 Roemmich 与 Gilson[44]的 Argo 网格产品导出，包含 0
 #tabcap[表 3　OPEN 与其他数据集的精度比较]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, auto, 5fr),
     align: (left, left, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*深度*], [*指标*], [*Argo*], [*IAP*], [*EN4*], [*ARMOR3D*], [*GLORYS2V4*]),
       table.hline(stroke: 0.5pt),
       table.cell(rowspan: 3)[OHC300], [$R^2$], [0.993], [0.984], [0.990], [0.991], [0.988],
@@ -177,8 +177,8 @@ OHC“真值”由 Roemmich 与 Gilson[44]的 Argo 网格产品导出，包含 0
       [RMSE（$times 10^19$ J）], [2.333], [4.755], [2.643], [2.957], [3.645],
       [NRMSE（%）], [10.6], [20.3], [8.9], [11.2], [14.2],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -189,12 +189,12 @@ OHC“真值”由 Roemmich 与 Gilson[44]的 Argo 网格产品导出，包含 0
 #tabcap[表 4　不同深度全球海洋 OHC 的变暖速率（#super[a]，单位 $times 10^22$ J/十年）]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 6fr),
     align: (left, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*深度（m）*], [*EN4*], [*GLORYS2V4*], [*ARMOR3D*], [*IAP*], [*NCEI*], [*OPEN*]),
       table.hline(stroke: 0.5pt),
       [0–300], [4.86/3.93#super[b]], [6.95/6.12], [7.45/5.68], [4.62/4.18], [3.78/3.83], [3.71/3.95],
@@ -202,8 +202,8 @@ OHC“真值”由 Roemmich 与 Gilson[44]的 Argo 网格产品导出，包含 0
       [0–1500], [10.46/10.31], [15.55/13.55], [18.31/12.92], [9.19/9.07], [–#super[c]], [9.78/10.63],
       [0–2000], [10.98/11.20], [16.05/14.61], [18.83/13.41], [9.79/9.77], [–], [10.10/11.21],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 
@@ -221,12 +221,12 @@ OHC“真值”由 Roemmich 与 Gilson[44]的 Argo 网格产品导出，包含 0
 #tabcap[表 5　不同海盆的 OHC 线性趋势（#super[a]，单位 $times 10^22$ J/十年）]
 
 #figure(
-  table(
+  text(size: 8.2pt, table(
     columns: (auto, 5fr),
     align: (left, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.2pt)[
+    
       table.header([*海盆*], [*EN4*], [*GLORYS2V4*], [*ARMOR3D*], [*IAP*], [*OPEN*]),
       table.hline(stroke: 0.5pt),
       [大西洋], [1.27/0.62#super[b]], [2.24/1.25], [1.93/0.88], [1.27/0.66], [1.47/1.28],
@@ -234,8 +234,8 @@ OHC“真值”由 Roemmich 与 Gilson[44]的 Argo 网格产品导出，包含 0
       [印度洋], [0.80/1.36], [1.26/1.75], [1.43/1.50], [0.95/1.48], [1.17/1.36],
       [南大洋], [−0.15/0.12], [−0.25/−0.15], [0.16/0.36], [0.01/0.20], [0.14/0.30],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 

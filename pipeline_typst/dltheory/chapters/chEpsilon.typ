@@ -72,17 +72,17 @@ $ lim_(n arrow.r oo) p #scale(x: 180%, y: 180%)[\(] z \( T \) #scale(x: 180%, y:
 
 - 回应#strong[问题 1], @eq:example-of-sparsity-finite-n-1，对所有 $k gt.eq 4$ 的导数 $d^k f \/ d theta^k$ 均为 $O #h(-0.17em) (1 \/ n^2)$，所以我们只需追踪到三阶导数的统计变量:
 
-  $ z thin \, quad frac(d z, d theta) thin \, quad frac(d^2 z, d theta^2) thin \, quad frac(d^3 z, d theta^3) quad arrow.r.double.long quad z_delta thin \, hat(H)_(delta_1 delta_2) thin \, accent(upright("d") H, ̂)_(delta_0 delta_1 delta_2) thin \, accent(upright("dd")_(upright("I")) H, ̂)_(delta_0 delta_1 delta_2 delta_3) thin \, accent(upright("dd")_(upright("II")) H, ̂)_(delta_1 delta_2 delta_3 delta_4) thin . $<eq:example-of-sparsity-finite-n-1-reprint>
+  $ z thin \, quad frac(d z, d theta) thin \, quad frac(d^2 z, d theta^2) thin \, quad frac(d^3 z, d theta^3) quad arrow.r.double.long quad z_delta thin \, hat(H)_(delta_1 delta_2) thin \, accent(dif H, ̂)_(delta_0 delta_1 delta_2) thin \, accent(upright("dd")_(upright("I")) H, ̂)_(delta_0 delta_1 delta_2 delta_3) thin \, accent(upright("dd")_(upright("II")) H, ̂)_(delta_1 delta_2 delta_3 delta_4) thin . $<eq:example-of-sparsity-finite-n-1-reprint>
 
   这里,NTK、dNTK 与 ddNTK 捕捉了我们泰勒展开 @eq:proto-dynamics-reprint 中针对基于梯度的学习更新直到三阶导数的全部项，参见 @eq:preactivation-updated-finite-width-refined、@eq:NTK-updated-finite-width-refined 与 @eq:dNTK-updated-finite-width。
 
 - 回应#strong[问题 2], @eq:example-of-sparsity-finite-n-2，我们求出了所有这些统计变量的分布，发现其联合分布是近高斯的:
 
-  $ p #h(-0.17em) (z \, frac(d z, d theta) \, frac(d^2 z, d theta^2) \, thin dots.h) = p #h(-0.17em) (z \, thin hat(H) \, thin accent(upright("d") H, ̂) \, thin accent(upright("dd")_(upright("I")) H, ̂) \, thin accent(upright("dd")_(upright("II")) H, ̂)) + O #h(-0.17em) (1 / n^2) thin . $<eq:example-of-sparsity-finite-n-2-reprint>
+  $ p #h(-0.17em) (z \, frac(d z, d theta) \, frac(d^2 z, d theta^2) \, thin dots.h) = p #h(-0.17em) (z \, thin hat(H) \, thin accent(dif H, ̂) \, thin accent(upright("dd")_(upright("I")) H, ̂) \, thin accent(upright("dd")_(upright("II")) H, ̂)) + O #h(-0.17em) (1 / n^2) thin . $<eq:example-of-sparsity-finite-n-2-reprint>
 
 - 回应#strong[问题 3], @eq:example-of-sparsity-finite-n-3，我们能用微扰论求解非线性训练动力学，并求出有限宽下完全训练后网络的预测:
 
-  $ z \( x_delta \; theta^star.op \) = [z \( x_delta \; theta^star.op \)] (z \, thin hat(H) \, thin accent(upright("d") H, ̂) \, thin accent(upright("dd")_(upright("I")) H, ̂) \, thin accent(upright("dd")_(upright("II")) H, ̂) \; thin "算法投影算子") thin . $<eq:example-of-sparsity-finite-n-3-reprint>
+  $ z \( x_delta \; theta^star.op \) = [z \( x_delta \; theta^star.op \)] (z \, thin hat(H) \, thin accent(dif H, ̂) \, thin accent(upright("dd")_(upright("I")) H, ̂) \, thin accent(upright("dd")_(upright("II")) H, ̂) \; thin "算法投影算子") thin . $<eq:example-of-sparsity-finite-n-3-reprint>
 
   这里预测的#emph[算法依赖性]细节是显式的，完全由少数几个算法投影子捕捉，参见 @eq:implicit-ZA-tensor --@eq:implicit-ZB-tensor-II。
 
@@ -90,7 +90,7 @@ $ lim_(n arrow.r oo) p #scale(x: 180%, y: 180%)[\(] z \( T \) #scale(x: 180%, y:
 
 $ p #scale(x: 180%, y: 180%)[\(] z \( T \) #scale(x: 180%, y: 180%)[\)] equiv p #h(-0.17em) (z \( T \) #scale(x: 180%, y: 180%)[\|] y \, G \, H \, V \, A \, B \, D \, F \, P \, Q \, R \, S \, T \, U) + O #h(-0.17em) (1 / n^2) thin \, $<eq:finite-width-correct-conditioning>
 
-是一个#emph[近高斯分布]；其统计量完全由此处列出的条件变量描述，不过为了把它们都放进一行，我们省略了样本指标。#footnote[注意我们在该条件中也省略了算法投影子，假定考虑的是固定学习算法：一旦算法固定，投影子就只能是以含 $O #h(-0.17em) (1)$ 项的任意训练集张量为自变量的固定函数——即仅在训练集上求值的度量子矩阵与 NTK 均值子矩阵 $tilde(G)_(tilde(alpha)_1 tilde(alpha)_2)$ 与 $tilde(H)_(tilde(alpha)_1 tilde(alpha)_2)$——以及全局学习率 $eta$，例如梯度下降参见 @eq:implicit-ZA-tensor --@eq:implicit-ZB-tensor-II。因此，算法依赖性完全由我们已经作为条件的张量所处理。] 除了度量 $G$ 与 NTK 均值 $H$，在条件中我们还计入了来自预激活四点连通关联函数分解 $bb(E) [z z z z]_("连通")$ @eq:C4_MLPH、NTK-预激活交叉关联函数 $bb(E) [accent(Delta H, ̂) z z]$ @eq:D-F-decomposition-general-layer、NTK 方差 $bb(E) [accent(Delta H, ̂)^2]$ @eq:NTH-variance-decomposition、dNTK-预激活交叉关联函数 $bb(E) [accent(upright("d") H, ̂) z]$ @eq:dntk-ell-layer-decomposition，以及 ddNTK 均值 $bb(E) [accent(upright("dd")_(upright("I")) H, ̂)]$ 与 $bb(E) [accent(upright("dd")_(upright("II")) H, ̂)]$ 的有限宽数据依赖耦合，参见 @eq:decomposition-ddNTK 与 @eq:decomposition-ddNTK-II。重要的是，所有这些 $O #h(-0.17em) (1 \/ n)$ 阶有限宽张量各自都是恰好四个输入样本的函数，例如四点顶角有 $V_(\( delta_1 delta_2 \) \( delta_3 delta_4 \)) equiv V #h(-0.17em) (x_(delta_1) \, x_(delta_2) \, x_(delta_3) \, x_(delta_4))$，而这些数据依赖耦合的具体函数形式决定了分布的整体数据依赖。因此，虽然比无限宽描述 @eq:infinite-width-correct-conditioning 略复杂，截断到 $O #h(-0.17em) (1 \/ n)$ 阶的解 @eq:finite-width-correct-conditioning 是一种近稀疏描述，仅以近乎简单的方式依赖两只手数得过来的对象。
+是一个#emph[近高斯分布]；其统计量完全由此处列出的条件变量描述，不过为了把它们都放进一行，我们省略了样本指标。#footnote[注意我们在该条件中也省略了算法投影子，假定考虑的是固定学习算法：一旦算法固定，投影子就只能是以含 $O #h(-0.17em) (1)$ 项的任意训练集张量为自变量的固定函数——即仅在训练集上求值的度量子矩阵与 NTK 均值子矩阵 $tilde(G)_(tilde(alpha)_1 tilde(alpha)_2)$ 与 $tilde(H)_(tilde(alpha)_1 tilde(alpha)_2)$——以及全局学习率 $eta$，例如梯度下降参见 @eq:implicit-ZA-tensor --@eq:implicit-ZB-tensor-II。因此，算法依赖性完全由我们已经作为条件的张量所处理。] 除了度量 $G$ 与 NTK 均值 $H$，在条件中我们还计入了来自预激活四点连通关联函数分解 $bb(E) [z z z z]_("连通")$ @eq:C4_MLPH、NTK-预激活交叉关联函数 $bb(E) [accent(Delta H, ̂) z z]$ @eq:D-F-decomposition-general-layer、NTK 方差 $bb(E) [accent(Delta H, ̂)^2]$ @eq:NTH-variance-decomposition、dNTK-预激活交叉关联函数 $bb(E) [accent(dif H, ̂) z]$ @eq:dntk-ell-layer-decomposition，以及 ddNTK 均值 $bb(E) [accent(upright("dd")_(upright("I")) H, ̂)]$ 与 $bb(E) [accent(upright("dd")_(upright("II")) H, ̂)]$ 的有限宽数据依赖耦合，参见 @eq:decomposition-ddNTK 与 @eq:decomposition-ddNTK-II。重要的是，所有这些 $O #h(-0.17em) (1 \/ n)$ 阶有限宽张量各自都是恰好四个输入样本的函数，例如四点顶角有 $V_(\( delta_1 delta_2 \) \( delta_3 delta_4 \)) equiv V #h(-0.17em) (x_(delta_1) \, x_(delta_2) \, x_(delta_3) \, x_(delta_4))$，而这些数据依赖耦合的具体函数形式决定了分布的整体数据依赖。因此，虽然比无限宽描述 @eq:infinite-width-correct-conditioning 略复杂，截断到 $O #h(-0.17em) (1 \/ n)$ 阶的解 @eq:finite-width-correct-conditioning 是一种近稀疏描述，仅以近乎简单的方式依赖两只手数得过来的对象。
 
 ==== 完全训练后神经网络的模型复杂度
 <model-complexity-of-fully-trained-neural-networks>

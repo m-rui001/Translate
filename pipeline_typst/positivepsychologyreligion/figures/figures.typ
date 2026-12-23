@@ -44,7 +44,7 @@
   if curve == none {
     draw.line(a, b, stroke: st, mark: (end: "stealth", scale: scale, fill: col))
   } else {
-    draw.bezier(a, ..curve, b, stroke: st, mark: (end: "stealth", scale: scale, fill: col))
+    draw.bezier(a, b, ..curve, stroke: st, mark: (end: "stealth", scale: scale, fill: col))
   }
   if both { draw.line(b, a, stroke: st, mark: (end: "stealth", scale: scale, fill: col)) }
 }
@@ -294,13 +294,13 @@
   }))
   arw((4.7,8.35), (5.45,8.35), thick: 0.95pt)
   arw((10.05,8.35), (10.75,8.35), thick: 0.95pt)
-  // 直接路径
-  arw((4.7,6.25), (10.75,9.35), curve: ((6.7,5.7),(10.75,8.8)), thick: 0.7pt, dashed: true)
-  draw.content((8.0,11.95), text(size: 6.6pt, {text(font: fnt, size: 6.6pt, fill: gray)[路径：直接效应与间接效应]}))
+  // 直接路径：从中介机制下方绕行，避免穿过框内文字
+  arw((4.7,5.5), (10.75,5.5), curve: ((6.6,3.9),(10.4,3.9)), thick: 0.7pt, dashed: true)
+  draw.content((4.2,12.0), text(size: 6.6pt, {text(font: fnt, size: 6.6pt, fill: gray)[路径：直接效应与间接效应]}))
   // 调节变量
   tbox(7.75, 2.45, 14.6, 1.15, [*调节因素*：文化背景 · 发展阶段 · 人格特质 · 宗教传统 · 应对资源 · 社会生态], fill: gray-l, size: 6.8pt)
   arw((7.75,3.05), (7.75,5.15), thick: 0.65pt)
-  arw((12.95,5.15), (12.95,3.05), curve: ((14.5,4.2),(13.6,3.05)), thick: 0.55pt, dashed: true)
+  arw((12.95,5.25), (12.95,3.03), curve: ((14.3,4.3),(12.95,3.9)), thick: 0.55pt, dashed: true)
   // 反馈
   arw((12.9,11.45), (8.0,12.0), curve: ((11.4,12.6),(8.2,12.25)), col: gray, thick: 0.6pt, dashed: true)
 })
@@ -360,15 +360,15 @@
   }
   // 各层文字位于顶部
   draw.content((8.2,15.05), text(font: fnt, size: 7.2pt, weight: "bold", fill: blue)[时间])
-  draw.content((8.2,14.3), text(font: fnt, size: 6.3pt, fill: ink)[（如灾后即时、周年纪念）])
+  draw.content((8.2,14.3), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(font: fnt, size: 6.3pt, fill: ink)[（如灾后即时、周年纪念）]))
   draw.content((8.2,12.95), text(font: fnt, size: 7.2pt, weight: "bold", fill: blue)[政府与社会])
-  draw.content((8.2,12.2), text(font: fnt, size: 6.3pt, fill: ink)[（公共卫生、媒体应对）])
+  draw.content((8.2,12.2), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(font: fnt, size: 6.3pt, fill: ink)[（公共卫生、媒体应对）]))
   draw.content((8.2,10.85), text(font: fnt, size: 7.2pt, weight: "bold", fill: blue)[社区])
-  draw.content((8.2,10.1), text(font: fnt, size: 6.3pt, fill: ink)[（R/S 共同体、学校、工作场所）])
+  draw.content((8.2,10.1), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(font: fnt, size: 6.3pt, fill: ink)[（R/S 共同体、学校、工作场所）]))
   draw.content((8.2,8.75), text(font: fnt, size: 7.2pt, weight: "bold", fill: blue)[人际])
   draw.content((8.2,8.0), text(font: fnt, size: 6.3pt, fill: ink)[（伴侣、家庭、朋友）])
-  draw.content((8.2,6.65), text(font: fnt, size: 7.2pt, weight: "bold", fill: blue)[个体内])
-  draw.content((8.2,5.9), text(font: fnt, size: 6.3pt, fill: ink)[（个人优势与脆弱性）])
+  draw.content((8.2,6.95), text(font: fnt, size: 7.2pt, weight: "bold", fill: blue)[个体内])
+  draw.content((8.2,6.20), box(fill: white, inset: (x: 1pt, y: 0.5pt), text(font: fnt, size: 6.3pt, fill: ink)[（个人优势与脆弱性）]))
   // 中心四象限
   draw.circle((8.2,3.9), radius: 2.05, fill: rgb("#aeb7bf"), stroke: 0.8pt + ink)
   draw.line((8.2,1.85), (8.2,5.95), stroke: 1.3pt + white)

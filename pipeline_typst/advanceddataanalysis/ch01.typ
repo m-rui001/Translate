@@ -496,25 +496,25 @@ short#footnote[这通常写作 $y ˆ i,""$，但这种记法并不太合乎逻�
 
 == 习题
 
-1.1 设$Y 1,Y 2,... Y n$是具有相同均值$mu "and" "standard" "deviation"$的随机变量
+1.1 设 $Y_1, Y_2, ..., Y_n$ 是具有相同均值 $mu$ 和标准差 $sigma$ 的随机变量，且它们彼此都不相关，但未必独立（不要求同分布）。证明以下结论：
 
-#deq(none)[$sigma,"and" "that" "they" "are" "all" "uncorrelated" "with" "each" "other","but" "not" "necessarily" "independent"^(20)$]
+#deq(none)[$1. quad bb(V)[sum_(i=1)^n Y_i] = n sigma^2, quad 2. quad bb(V)[n^(-1) sum_(i=1)^n Y_i] = sigma^2 / n.$]
 
-或同分布。证明以下结论：
+#deq(none)[$3. quad n^(-1) sum_(i=1)^n Y_i " 的标准差为 " sigma / sqrt(n), quad 4. quad mu - n^(-1) sum_(i=1)^n Y_i " 的标准差为 " sigma / sqrt(n).$]
 
-#deq(none)[$""_(1.)bb(V)[product_n]_(="nsigma" 2.) \ i i \ 2. bb(V)[n^(-1) product_("standard"_("standard"))^(=1^Y)_(n Y)]_(=sigma 2/n.) \ i=1 i_√(#h(0.25em)) \ 3. "The" "deviation" o f n^(-1) product_(""_n-1) i s sigma/n. \ i i_√(#h(0.25em)) \ 4. "The" "deviation" o f mu - product_("when")^(n_(=1Y))^n Y i s sigma/n. \ i=1^i \ "Can" "you" "state" "the" "analogous" "results" "the" Y i "share" "mean" mu "but" "each" "has" "its" "own" \ "standard" "deviation" sigma_i?"When" "each" Y_i "has" a "distinct" "mean" mu_i?("Assume" ∈ "both" cases "that" \ "the" Y i "remain" "uncorrelated".)$]
+你能说出类似的结论吗：当各 $Y_i$ 具有相同均值 $mu$、但各自的标准差为 $sigma_i$ 时？当各 $Y_i$ 具有不同均值 $mu_i$ 时？（在这两种情形下都假设 $Y_i$ 仍互不相关。）
 
 1.2 假设我们用平均绝对误差代替均方误差：
 
-#deq("1.84")[$"MAE"(m) =bb(E) [|Y-m|] \ I s "this" "also" "minimized" b y "taking" m=bb(E) [Y ]?I f "not","what" "value" mu˜"minimizes" "the" "MAE"?$]
+#deq("1.84")[$"MAE"(m) = bb(E)[|Y - m|].$]
+
+它是否也在 $m = bb(E)[Y]$ 处取得最小值？如果不是，那么什么值 $tilde(mu)$ 能使 MAE 最小？
 
 我们应该用 MSE 还是 MAE 来度量误差？
 
 1.3 通过最小化式 1.40 推导式 1.42 和式 1.41。
 
-1.4 说高斯核回归趋近于最近邻
-
-#deq(none)[$"regression" a s h ->0?"Why" "does" i t d o s o?I s "this" "true" "for" "all" "kinds" o f "kernel" "regression"?$]
+1.4 说明当 $h -> 0$ 时，高斯核回归趋近于最近邻回归。为什么它会如此？这对所有类型的核回归都成立吗？
 
 1.5 证明式 1.61 中的 w 是幂等的，即 w2 = w。
 
@@ -526,19 +526,17 @@ short#footnote[这通常写作 $y ˆ i,""$，但这种记法并不太合乎逻�
 
 利用式 1.66 中的定义，证明它具有一个自由度。
 
-1.8 把 $k-"nearest"-"neighbors"$ 回归视为线性平滑器。求出影响矩
+1.8 把 $k$ 最近邻回归视为线性平滑器。求出影响矩阵 $bold(w)$，并按式 1.66 的定义给出用 $k$ 和 $n$ 表示的自由度数目。（提示：当 $k = n$ 时，你的答案应化为上一题的结果。）
 
-阵 w，并给出自由度数目（按式
+1.9 假设 $Y_i = mu(x_i) + epsilon_i$，其中 $epsilon_i$ 互不相关、均值为 0，且具有恒定方差 $sigma^2$。证明：对于线性平滑器，
 
-#deq(none)[$1.66""∈ "terms" o f k "and" n. "Hint":"Your" "answers" "should" "reduce" t o "those" o f "the" "previous" \ "problem" "when" k=n.$]
+#deq(none)[$bb(E)[n^(-1) sum_(i=1)^n bb(V)[hat(mu)_i]] = (sigma^2 / n) "tr"(bold(w) bold(w)^T).$]
 
-1.9 假设 $Y i$ = $mu(x i) +epsilon i,""$，其中 $epsilon i$ 互不相关，均值为 0，且具有恒定
+并说明对于普通线性回归，这化为 $sigma^2 p / n$。
 
-#deq(none)[$"variance" sigma^2. "Prove" "that","for" a "linear" "smoother",n^(-1) product_("regression".)^n bb(V) [ˆ mu] = (sigma^2/n) "tr" (w w^(T ).)"Show" \ i=1 i \ "that" "this" "reduces" t o sigma^2 p/n "for" "ordinary" "linear"$]
+1.10 假设 $Y_i = mu(x_i) + epsilon_i$，其中 $epsilon_i$ 互不相关且均值为 0，但每个 $epsilon_i$ 都有各自的方差 $sigma_i^2$。考虑把自由度定义改为
 
-1.10 假设 $Y_i$ = $mu(x_i)$ + $epsilon_i,""$，其中 $epsilon_i$ 互不相关且均值为 0，但每个
+#deq(none)[$sum_(i=1)^n "Cov"[Y_i, hat(mu)_i] / sigma_i^2$]
 
-#deq(none)[$"its" "own" "variance" sigma^2. "Consider" "modifying" "the" "definition" o f °s o f "freedom" t o \ i \ product^("has")^n "Cov" [Y, ˆ mu]/sigma^2("which" "reduces" t o E q.1.67 "if" "all" "the" sigma^2=sigma^2). "Show" "that" "this" \ i=1 i i i i$]
-
-对于影响矩阵为 w 的线性平滑器，仍等于 tr w。
+（当所有 $sigma_i^2 = sigma^2$ 时，这化为式 1.67）。证明对于影响矩阵为 $bold(w)$ 的线性平滑器，该量仍等于 $"tr"(bold(w))$。
 

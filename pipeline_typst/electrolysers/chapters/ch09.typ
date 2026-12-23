@@ -19,8 +19,8 @@
 #eqn("3.67")[$ cal(E) approx 1 / (1 + j \/ J_("D") + j \/ (2 J_kappa)) quad "（有效性因子）" $]
 #eqn("4.24")[$ (chevron.l C chevron.r) / (C_("max")) = e^(- integral (a_("s")) / (1\/k + 1\/k_("m")) d t) quad "（单电池颗粒 SOC）" $]
 #eqn("5.5")[$ p_("c") = p_("l") - p_("g") = (2 gamma cos theta.alt) / r quad "（Laplace 压力）" $]
-#eqn("5.11")[$ - ("d" p_("l")) / ("d" x) = (mu U_("l")) / (K k) quad "（Darcy 定律）" $]
-#eqn("5.13")[$ ("d" s) / ("d" x) = - (lambda mu) / (p_("t") K) U_("l") s^3 , quad "忽略" p'_("g") quad "（水饱和度）" $]
+#eqn("5.11")[$ - (dif p_("l")) / (dif x) = (mu U_("l")) / (K k) quad "（Darcy 定律）" $]
+#eqn("5.13")[$ (dif s) / (dif x) = - (lambda mu) / (p_("t") K) U_("l") s^3 , quad "忽略" p'_("g") quad "（水饱和度）" $]
 #eqn("6.4")[$ F_("D") = 3 pi mu d (w_("g") - w_("l")) quad "（Stokes 阻力）" $]
 #eqn("6.9")[$ epsilon = (W_("g")) / (w_("S") + W_("l") + W_("g") \/ epsilon_max) quad "（气泡气体分数）" $]
 #eqn("7.9")[$ Delta p_("f") = (12 mu W_("l")) / (l^2) h quad "（平面 Hagen–Poiseuille）" $]
@@ -53,7 +53,7 @@
 
 将式 (3.67) 代入式 (3.42) 得
 #eqn("3.69")[$ eta_0 approx 2 b ln( j / sqrt(a j^*) sqrt(1 \/ (2 kappa b) + 1 \/ (n F D c_0)) ) . $]
-有效性因子的表达式也可由公式表中的公式推导#footnote[对多孔电极方程 (3.B.96) 关于 $x$ 求导并代入式 (3.B.97)，得 $"d"^2 c \/ "d"(x\/L)^2 = M^2 c$，其中 $M^2 = J^* e^(eta\/b) \/ J_("D")$；对恒定 $M^2 >> 1$，解为 $c = c_0 e^(- M x\/L)$，利用式 (3.42) 有效性因子 $cal(E) = chevron.l c chevron.r \/ c_0 = 1\/M = J_("D") \/ j$。对欧姆限制 $M approx j \/ (2 J_kappa)$，对二元电解质 $M = (1 + r + alpha) \/ 2 (j \/ J_("D"))$。]，但记住这些可能更容易。下一段考虑一些可由公式表推导的关系，因此不必一定记住。
+有效性因子的表达式也可由公式表中的公式推导#footnote[对多孔电极方程 (3.B.96) 关于 $x$ 求导并代入式 (3.B.97)，得 $dif^2 c \/ dif (x\/L)^2 = M^2 c$，其中 $M^2 = J^* e^(eta\/b) \/ J_("D")$；对恒定 $M^2 >> 1$，解为 $c = c_0 e^(- M x\/L)$，利用式 (3.42) 有效性因子 $cal(E) = chevron.l c chevron.r \/ c_0 = 1\/M = J_("D") \/ j$。对欧姆限制 $M approx j \/ (2 J_kappa)$，对二元电解质 $M = (1 + r + alpha) \/ 2 (j \/ J_("D"))$。]，但记住这些可能更容易。下一段考虑一些可由公式表推导的关系，因此不必一定记住。
 
 === 由公式表推导
 

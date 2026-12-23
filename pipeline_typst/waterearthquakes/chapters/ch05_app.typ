@@ -156,7 +156,10 @@ $ q_b = 0 = G P^*_t + H q^*_t + (G E' + H G') P'^*_t + (G F' + H H') q'^*_t, $
 
 其中 $lambda$ 是经度（向东为正），$theta$ 是纬度（向北为正），$z$ 是垂向。把式（A5.41）代入式（A5.40），可把裂隙中压力的潮汐响应与裂隙方位、柔度常数 $C$ 及潮汐应变联系起来：
 
-#eqn[(A5.42)][$ tilde(p)(omega_k) = C (1 - nu)/nu [tilde(e)_(lambda lambda)(omega_k) + tilde(e)_(theta theta)(omega_k)] - C (1 - nu) cos^2 alpha_1 [tilde(e)_(lambda lambda)(omega_k) + nu tilde(e)_(theta theta)(omega_k)] - C (1 - nu) cos^2 alpha_2 [tilde(e)_(theta theta)(omega_k) + nu tilde(e)_(lambda lambda)(omega_k)] - C tilde(e)_(lambda theta)(omega_k) cos alpha_1 cos alpha_2 $]
+#eqn[(A5.42)][$ tilde(p)(omega_k) &= C (1 - nu)/nu [tilde(e)_(lambda lambda)(omega_k) + tilde(e)_(theta theta)(omega_k)] \
+  &quad - C (1 - nu) cos^2 alpha_1 [tilde(e)_(lambda lambda)(omega_k) + nu tilde(e)_(theta theta)(omega_k)] \
+  &quad - C (1 - nu) cos^2 alpha_2 [tilde(e)_(theta theta)(omega_k) + nu tilde(e)_(lambda lambda)(omega_k)] \
+  &quad - C tilde(e)_(lambda theta)(omega_k) cos alpha_1 cos alpha_2 $]
 
 其中使用了以下关系来简化表达式：
 
@@ -170,18 +173,26 @@ $ op("arg") tilde(e)_(lambda lambda)(omega_k) = op("arg") tilde(e)_(theta theta)
 
 方程（A5.42）变为
 
-#eqn[(A5.43)][$ tilde(p)(omega_k) = C (1 - nu)/nu [abs(tilde(e)_(lambda lambda)(omega_k)) + abs(tilde(e)_(theta theta)(omega_k))] exp(i phi_k) - C (1 - nu) [abs(tilde(e)_(lambda lambda)(omega_k)) + nu abs(tilde(e)_(theta theta)(omega_k))] exp(i phi_k) cos^2 alpha_1 - C (1 - nu) [abs(tilde(e)_(theta theta)(omega_k)) + nu abs(tilde(e)_(lambda lambda)(omega_k))] exp(i phi_k) cos^2 alpha_2 -+ i C abs(tilde(e)_(lambda theta)(omega_k)) exp(i phi_k) cos alpha_1 cos alpha_2 $]
+#eqn[(A5.43)][$ tilde(p)(omega_k) &= C (1 - nu)/nu [abs(tilde(e)_(lambda lambda)(omega_k)) + abs(tilde(e)_(theta theta)(omega_k))] exp(i phi_k) \
+  &quad - C (1 - nu) [abs(tilde(e)_(lambda lambda)(omega_k)) + nu abs(tilde(e)_(theta theta)(omega_k))] exp(i phi_k) cos^2 alpha_1 \
+  &quad - C (1 - nu) [abs(tilde(e)_(theta theta)(omega_k)) + nu abs(tilde(e)_(lambda lambda)(omega_k))] exp(i phi_k) cos^2 alpha_2 \
+  &quad -+ i C abs(tilde(e)_(lambda theta)(omega_k)) exp(i phi_k) cos alpha_1 cos alpha_2 $]
 
 其中负号用于日潮，正号用于半日潮。
 
 式（A5.43）右边的头三项是实数，最后一项是虚数。若现在把测得的压力响应参照潮汐势，我们有
 
-#eqn[(A5.44a)][$ op("Re")[tilde(p)(omega_k) exp(-i phi_k)] = C (1 - nu)/nu [abs(tilde(e)_(lambda lambda)(omega_k)) + abs(tilde(e)_(theta theta)(omega_k))] - C (1 - nu) [abs(tilde(e)_(lambda lambda)(omega_k)) + nu abs(tilde(e)_(theta theta)(omega_k))] cos^2 alpha_1 - C (1 - nu) [abs(tilde(e)_(theta theta)(omega_k)) + nu abs(tilde(e)_(lambda lambda)(omega_k))] cos^2 alpha_2 $]
+#eqn[(A5.44a)][$ op("Re")[tilde(p)(omega_k) exp(-i phi_k)] &= C (1 - nu)/nu [abs(tilde(e)_(lambda lambda)(omega_k)) + abs(tilde(e)_(theta theta)(omega_k))] \
+  &quad - C (1 - nu) [abs(tilde(e)_(lambda lambda)(omega_k)) + nu abs(tilde(e)_(theta theta)(omega_k))] cos^2 alpha_1 \
+  &quad - C (1 - nu) [abs(tilde(e)_(theta theta)(omega_k)) + nu abs(tilde(e)_(lambda lambda)(omega_k))] cos^2 alpha_2 $]
 #eqn[(A5.44b)][$ op("Im")[tilde(p)(omega_k) exp(-i phi_k)] = -+ i C abs(tilde(e)_(lambda theta)(omega_k)) cos alpha_1 cos alpha_2 $]
 
 Hanson 和 Owen（1982）由流体水位潮汐响应的三个参数推断裂隙方位：一个日潮与一个半日潮的相位，以及这两个分量振幅之比。通过使用 M2 与 O1 潮汐振幅之比，避免了对裂隙柔度的依赖。压力变化相对于潮汐势的相位由下式给出：
 
-#eqn[(A5.45)][$ op("arg")[tilde(p)(omega_k) exp(-i phi_k)] = tan^(-1) ( (-+ (1 - nu) [abs(tilde(e)_(lambda theta)(omega_k))\/abs(tilde(e)_(theta theta)(omega_k))] cos alpha_1 cos alpha_2) / ([abs(tilde(e)_(lambda lambda))\/abs(tilde(e)_(theta theta))] + nu) - cos^2 alpha_1 [1 + nu (abs(tilde(e)_(lambda lambda))\/abs(tilde(e)_(theta theta)))] - cos^2 alpha_2 [nu + (abs(tilde(e)_(lambda lambda))\/abs(tilde(e)_(theta theta)))] ) $]
+#eqn[(A5.45)][$ op("arg")[tilde(p)(omega_k) exp(-i phi_k)] &= tan^(-1) ( (-+ (1 - nu) [abs(tilde(e)_(lambda theta)(omega_k))\/abs(tilde(e)_(theta theta)(omega_k))] cos alpha_1 cos alpha_2) / ( \
+  &quad [abs(tilde(e)_(lambda lambda))\/abs(tilde(e)_(theta theta))] + nu) \
+  &quad - cos^2 alpha_1 [1 + nu (abs(tilde(e)_(lambda lambda))\/abs(tilde(e)_(theta theta)))] \
+  &quad - cos^2 alpha_2 [nu + (abs(tilde(e)_(lambda lambda))\/abs(tilde(e)_(theta theta)))] ) $]
 
 其中负号用于日潮，正号用于半日潮；而 M2 与 O1 潮汐的振幅比为
 

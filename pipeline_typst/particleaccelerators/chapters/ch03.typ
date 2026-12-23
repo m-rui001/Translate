@@ -127,9 +127,11 @@ $)
 与 $bold("B") = ( 0 thin B_y thin 0 )$ 产生运动参数方程
 
 #eqn("3.5", $
-{x ( t ) = v / omega_(upright("rev")) cos ( omega_(upright("rev")) t - alpha ) - frac(v cos alpha, omega_(upright("rev")))\
-y ( t ) = upright("constant")\
-z ( t ) = v / omega_(upright("rev")) sin ( omega_(upright("rev")) t - alpha ) + frac(v sin alpha, omega_(upright("rev")))
+cases(delim: "{",
+  x ( t ) & = v / omega_(upright("rev")) cos ( omega_(upright("rev")) t - alpha ) - frac(v cos alpha, omega_(upright("rev"))),
+  y ( t ) & = upright("constant"),
+  z ( t ) & = v / omega_(upright("rev")) sin ( omega_(upright("rev")) t - alpha ) + frac(v sin alpha, omega_(upright("rev")))
+)
 $)
 
 导致
@@ -228,8 +230,10 @@ cases(delim: "{", r ( s ) - R_0 & = x ( s ) = x_0 cos sqrt(1 + k) / R_0 ( s - s_
 $)
 
 #eqn("3.17", $
-{y ( s ) = y_0 cos sqrt(- k) / R_0 ( s - s_0 ) + y'_0 R_0 / sqrt(- k) sin sqrt(- k) / R_0 ( s - s_0 )\
-y' ( s ) = - y_0 sqrt(- k) / R_0 sin sqrt(- k) / R_0 ( s - s_0 ) + y'_0 cos sqrt(- k) / R_0 ( s - s_0 )
+cases(delim: "{",
+  y ( s ) & = y_0 cos sqrt(- k) / R_0 ( s - s_0 ) + y'_0 R_0 / sqrt(- k) sin sqrt(- k) / R_0 ( s - s_0 ),
+  y' ( s ) & = - y_0 sqrt(- k) / R_0 sin sqrt(- k) / R_0 ( s - s_0 ) + y'_0 cos sqrt(- k) / R_0 ( s - s_0 )
+)
 $)
 
 可以引入径向波数和轴向波数，
@@ -882,8 +886,10 @@ FAISCEAU 可以控制动量和轨迹半径匹配，这意味着 OBJET 处的坐�
 图 3.30 给出了光线追迹中旋转运动在纵轴上几圈的投影图，以及运动参数方程的纵向分量
 
 #eqn("3.37", $
-{S_X = hat(S) thin cos ( G gamma theta )\
-S_Y = hat(S) thin sin ( G gamma theta )
+cases(delim: "{",
+  S_X & = hat(S) thin cos ( G gamma theta ),
+  S_Y & = hat(S) thin sin ( G gamma theta )
+)
 $)
 
 运动幅度为$hat(S) = sin phi.alt$，$phi.alt$ 为自旋矢量与垂直进动轴所成的角度。在此仿真中，$bold("S")$与OX并行启动，因此$phi.alt = pi / 2$和$hat(S) = 1$。
@@ -1087,7 +1093,7 @@ $)
 能量 E 处的聚焦指数$k_E$ 的值可以用 DIPOLE 数据来表示，即$R_0$ 处的指数值 k (式（3.11），参考半径 $R_0$，场$B_0 = B_Z ( R_0 )$，即
 
 #eqblock($
-k_E = R_E / B_E frac(partial B, partial R) = frac(R_0 + Delta R, B_0 + Delta B) frac(partial B, partial R) approx k thin frac(1 + Delta R / R_0, 1 + k Delta R / R_0) approx k #scale(x: 180%, y: 180%)[[] 1 + ( 1 - k ) frac(Delta R, R_0) #scale(x: 180%, y: 180%)[]]
+k_E = R_E / B_E frac(partial B, partial R) = frac(R_0 + Delta R, B_0 + Delta B) frac(partial B, partial R) approx k thin frac(1 + Delta R / R_0, 1 + k Delta R / R_0) approx k [1 + (1 - k) frac(Delta R, R_0)]
 $)
 
 ，其中$Delta R$假设很小，$partial B / partial R = k B_E / R_E$是与能量无关的量，索引E表示在参考能量处获取的量。后一个属性如图 3.40 所示，是使用表 3.23 的输入数据文件生成的。

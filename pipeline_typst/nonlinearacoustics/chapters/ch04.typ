@@ -326,9 +326,9 @@ Thuras、Jenkins 和 O'Neil（1935）在充气平面波管中进行的实验首�
 在假设 $omega_a > omega_b$ 的条件下，可将解整理为（Fenlon, 1972）
 
 #eqn("4.61")[$ cases(
-  p(sigma, tau) = p_0 sum_(l=1)^infinity (2)/(l n_a sigma) J_l(l n_a P_a sigma) J_0(l n_a P_b sigma) sin l omega_a T \,
-  quad + p_0 sum_(m=1)^infinity (2)/(m n_b sigma) J_0(m n_b P_a sigma) J_m(m n_b P_b sigma) sin m omega_b T \,
-  quad + p_0 sum_(l=1)^infinity sum_(m=1)^infinity (2)/(N_(l m)^+ sigma) J_l(N_(l m)^+ P_a sigma) J_m(N_(l m)^+ P_b sigma) sin N_(l m)^+ omega tau \,
+  p(sigma, tau) = p_0 sum_(l=1)^infinity (2)/(l n_a sigma) J_l(l n_a P_a sigma) J_0(l n_a P_b sigma) sin l omega_a T,
+  quad + p_0 sum_(m=1)^infinity (2)/(m n_b sigma) J_0(m n_b P_a sigma) J_m(m n_b P_b sigma) sin m omega_b T,
+  quad + p_0 sum_(l=1)^infinity sum_(m=1)^infinity (2)/(N_(l m)^+ sigma) J_l(N_(l m)^+ P_a sigma) J_m(N_(l m)^+ P_b sigma) sin N_(l m)^+ omega tau,
   quad + p_0 sum_(l=1)^infinity sum_(m=1)^infinity ((-1)^m)/(N_(l m)^- sigma) J_l(N_(l m)^- P_a sigma) J_m(N_(l m)^- P_b sigma) sin N_(l m)^- omega tau
 ) $]
 
@@ -550,12 +550,12 @@ Rankine（1870）和 Taylor（1910）给出的推导，以及几乎所有流体�
 
 Rankine–Hugoniot 方程对弱激波（即 $|Delta P|/rho_"av" << 1$）的后果，可以通过把 $h(P, s)$ 在 $Delta P = P - P_"av"$ 与 $Delta s = s - s_"av"$ 附近作泰勒展开来考察，各系数记为 $h^0$、$h_P^0$、$h_s^0$、$h_(P P)^0$、$h_(P s)^0$ 等等，例如 $h_(P s)^0$ 表示 $partial^2 h / partial P partial s$ 在 $P_"av"$ 和 $s_"av"$ 处的取值。于是有
 
-#eqn("4.106")[
-$ h = h^0 + h_P^0 Delta P + h_s^0 Delta s + 1/2 [h_(P P)^0 (Delta P)^2 + 2 h_(P s)^0 (Delta P)(Delta s) + h_(s s)^0 (Delta s)^2]
-+ 1/6 [h_(P P P)^0 (Delta P)^3 + 3 h_(P P s)^0 (Delta P)^2 Delta s + 3 h_(s s P)^0 Delta P (Delta s)^2 + h_(s s s)^0 (Delta s)^3]
-+ 1/24 [h_(P P P P)^0 (Delta P)^4 + 4 h_(P P P s)^0 (Delta P)^3 Delta s + 6 h_(P P s s)^0 (Delta P)^2 (Delta s)^2
-+ 4 h_(P s s s)^0 (Delta P)(Delta s)^3 + h_(s s s s)^0 (Delta s)^4] + dots $
-]
+#eqn("4.106")[$
+  h &= h^0 + h_P^0 Delta P + h_s^0 Delta s + 1/2 [h_(P P)^0 (Delta P)^2 + 2 h_(P s)^0 (Delta P)(Delta s) + h_(s s)^0 (Delta s)^2] \
+  &quad + 1/6 [h_(P P P)^0 (Delta P)^3 + 3 h_(P P s)^0 (Delta P)^2 Delta s + 3 h_(s s P)^0 Delta P (Delta s)^2 + h_(s s s)^0 (Delta s)^3] \
+  &quad + 1/24 [h_(P P P P)^0 (Delta P)^4 + 4 h_(P P P s)^0 (Delta P)^3 Delta s + 6 h_(P P s s)^0 (Delta P)^2 (Delta s)^2 \
+  &quad quad + 4 h_(P s s s)^0 (Delta P)(Delta s)^3 + h_(s s s s)^0 (Delta s)^4] + dots
+$]
 
 要求 $h_a$，在此展开式中取 $Delta P -> -1/2 Delta P$、$Delta s -> -1/2 Delta s$；要求 $h_b$，则取 $Delta P -> 1/2 Delta P$、$Delta s -> 1/2 Delta s$。因此得到
 
@@ -569,22 +569,22 @@ $ Delta h = h_P^0 Delta P + h_s^0 Delta s + 1/24 [h_(P P P)^0 (Delta P)^3 + 3 h_
 
 于是有
 
-#eqn("4.109")[
-$ 1/rho = (partial h)/(partial P) = h_P^0 + 1/2 [2 h_(P P)^0 Delta P + 2 h_(P s)^0 Delta s]
-+ 1/6 [3 h_(P P P)^0 (Delta P)^2 + 6 h_(P P s)^0 (Delta P)(Delta s) + 3 h_(s s P)^0 (Delta s)^2]
-+ 1/24 [4 h_(P P P P)^0 (Delta P)^3 + 12 h_(P P P s)^0 (Delta P)^2 Delta s + 12 h_(P P s s)^0 (Delta P)(Delta s)^2
-+ 4 h_(P s s s)^0 (Delta s)^3] + dots $
-]
+#eqn("4.109")[$
+  1/rho &= (partial h)/(partial P) = h_P^0 + 1/2 [2 h_(P P)^0 Delta P + 2 h_(P s)^0 Delta s] \
+  &quad + 1/6 [3 h_(P P P)^0 (Delta P)^2 + 6 h_(P P s)^0 (Delta P)(Delta s) + 3 h_(s s P)^0 (Delta s)^2] \
+  &quad + 1/24 [4 h_(P P P P)^0 (Delta P)^3 + 12 h_(P P P s)^0 (Delta P)^2 Delta s + 12 h_(P P s s)^0 (Delta P)(Delta s)^2 \
+  &quad quad + 4 h_(P s s s)^0 (Delta s)^3] + dots
+$]
 
 #eqn("4.110")[
 $ (1/rho)_"av" = h_P^0 + 1/24 [3 h_(P P P)^0 (Delta P)^2 + 6 h_(P P s)^0 Delta P Delta s + 3 h_(s s P)^0 (Delta s)^2] + dots $
 ]
 
-#eqn("4.111")[
-$ Delta (1/rho) = 1/2 [2 h_(P P)^0 Delta P + 2 h_(P s)^0 Delta s]
-+ 1/96 [4 h_(P P P P)^0 (Delta P)^3 + 12 h_(P P P s)^0 (Delta P)^2 Delta s + 12 h_(P P s s)^0 (Delta P)(Delta s)^2
-+ 4 h_(P s s s)^0 (Delta s)^3] + dots $
-]
+#eqn("4.111")[$
+  Delta (1/rho) &= 1/2 [2 h_(P P)^0 Delta P + 2 h_(P s)^0 Delta s] \
+  &quad + 1/96 [4 h_(P P P P)^0 (Delta P)^3 + 12 h_(P P P s)^0 (Delta P)^2 Delta s + 12 h_(P P s s)^0 (Delta P)(Delta s)^2 \
+  &quad quad + 4 h_(P s s s)^0 (Delta s)^3] + dots
+$]
 
 上面导出的 $Delta h$ 与 $(1/rho)_"av"$ 的展开式进而给出
 
@@ -720,7 +720,10 @@ $ Delta h - 1/2 Delta P (1/rho + (1/rho)_"av") = h_s^0 Delta s - 1/12 h_(P P P)^
 
 并且对熵不连续量 $(delta s)_m - (delta s)_a$ 和 $(delta s)_b - (delta s)_m$ 也有类似的方程。此外，式（4.133）给出
 
-#eqn("4.138")[$ u_i - u_a = [(delta P)_i - (delta P)_a]^(1/2) {-h_0^P [(delta P)_i - (delta P)_a] - h_0^s [(delta s)_i - (delta s)_a] - 1/2 h_0^(P P) [(delta P)_i^2 - (delta P)_a^2] - 1/6 h_0^(P P P) [(delta P)_i^3 - (delta P)_a^3]}^(1/2) $]
+#eqn("4.138")[$
+  u_i - u_a &= [(delta P)_i - (delta P)_a]^(1/2) {-h_0^P [(delta P)_i - (delta P)_a] - h_0^s [(delta s)_i - (delta s)_a] \
+  &quad - 1/2 h_0^(P P) [(delta P)_i^2 - (delta P)_a^2] - 1/6 h_0^(P P P) [(delta P)_i^3 - (delta P)_a^3]}^(1/2)
+$]
 
 并且对 $u_m - u_a$ 和 $u_b - u_m$ 也有类似的方程。这里的目的在于一致地保留压强差直到三阶的所有项，同时认识到熵差是三阶量。（还要注意 $h_0^(P P)$ 为负。）这组方程的最后一个来自式（4.134），在同等近似精度下它给出
 
@@ -737,27 +740,23 @@ $ Delta h - 1/2 Delta P (1/rho + (1/rho)_"av") = h_s^0 Delta s - 1/12 h_(P P P)^
 为了以最低非零阶量化差值 $(delta P)_b - (delta P)_i$ 的大小，只需在 $u_i - u_a$ 这一项出现的所有位置替换 $(delta P)_i$。随后可将该项按压强增量展开至三阶，得到
 
 #eqn("4.141")[$
-mat(
-(u_b - u_i) + (u_i - u_a) = (-h_0^(P P))^(1/2) [(delta P)_b - (delta P)_i],
-quad + (-h_0^(P P))^(1/2) {[(delta P)_b - (delta P)_a],
-quad + 1/4 (h_0^(P P P))/(h_0^(P P)) [(delta P)_b^2 - (delta P)_a^2],
-quad + 1/12 (h_0^(P P P P))/(h_0^(P P)) [(delta P)_b^3 - (delta P)_a^3],
-quad + 1/24 (h_0^(P P P) h_0^(P s))/(h_0^s h_0^(P P)) [(delta P)_b - (delta P)_a]^3,
-quad - 1/32 ((h_0^(P P P))^2)/((h_0^(P P))^2) [(delta P)_b^2 - (delta P)_a^2][(delta P)_b + (delta P)_a]}
-)
+  (u_b - u_i) + (u_i - u_a) &= (-h_0^(P P))^(1/2) [(delta P)_b - (delta P)_i], \
+  &quad + (-h_0^(P P))^(1/2) {[(delta P)_b - (delta P)_a] \
+  &quad + 1/4 (h_0^(P P P))/(h_0^(P P)) [(delta P)_b^2 - (delta P)_a^2] \
+  &quad + 1/12 (h_0^(P P P P))/(h_0^(P P)) [(delta P)_b^3 - (delta P)_a^3] \
+  &quad + 1/24 (h_0^(P P P) h_0^(P s))/(h_0^s h_0^(P P)) [(delta P)_b - (delta P)_a]^3 \
+  &quad - 1/32 ((h_0^(P P P))^2)/((h_0^(P P))^2) [(delta P)_b^2 - (delta P)_a^2] [(delta P)_b + (delta P)_a]}
 $]
 
 类似地，对式（4.140）右端作类似的展开得到
 
 #eqn("4.142")[$
-mat(
-(u_b - u_m) + (u_m - u_a) = (-h_0^(P P))^(1/2) {[(delta P)_b - (delta P)_a],
-quad + 1/4 (h_0^(P P P))/(h_0^(P P)) [(delta P)_b^2 - (delta P)_a^2],
-quad + 1/12 (h_0^(P P P P))/(h_0^(P P)) [(delta P)_b^3 - (delta P)_a^3],
-quad + 1/24 (h_0^(P P P) h_0^(P s))/(h_0^s h_0^(P P)) ([(delta P)_b - (delta P)_m]^3 + [(delta P)_m - (delta P)_a]^3),
-quad - 1/32 ((h_0^(P P P))^2)/((h_0^(P P))^2) ([(delta P)_b^2 - (delta P)_m^2][(delta P)_b + (delta P)_m],
-quad + [(delta P)_m^2 - (delta P)_a^2][(delta P)_m + (delta P)_a])}
-)
+  (u_b - u_m) + (u_m - u_a) &= (-h_0^(P P))^(1/2) {[(delta P)_b - (delta P)_a], \
+  &quad + 1/4 (h_0^(P P P))/(h_0^(P P)) [(delta P)_b^2 - (delta P)_a^2], \
+  &quad + 1/12 (h_0^(P P P P))/(h_0^(P P)) [(delta P)_b^3 - (delta P)_a^3], \
+  &quad + 1/24 (h_0^(P P P) h_0^(P s))/(h_0^s h_0^(P P)) ([(delta P)_b - (delta P)_m]^3 + [(delta P)_m - (delta P)_a]^3), \
+  &quad - 1/32 ((h_0^(P P P))^2)/((h_0^(P P))^2) ([(delta P)_b^2 - (delta P)_m^2][(delta P)_b + (delta P)_m] \
+  &quad quad + [(delta P)_m^2 - (delta P)_a^2][(delta P)_m + (delta P)_a])}
 $]
 
 当令 $u_b - u_a$ 的这两个表达式相等并求解 $(delta P)_b - (delta P)_i$ 时，一阶项和二阶项恰好相消。经过一些代数运算，最低非零阶的结果为

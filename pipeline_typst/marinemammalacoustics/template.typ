@@ -386,6 +386,7 @@
   )
   set heading(numbering: none)
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     block(above: 0.25em, below: 1.15em, width: 100%)[

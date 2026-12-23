@@ -56,30 +56,30 @@
 
 #heading(level: 2, outlined: true, bookmarked: true)[2.2a　复域中的 Hermitian 型、卡方性与独立性]
 
-设 $tilde (x)_1, tilde (x)_2, dots, tilde (x)_k$ 是复域中独立同分布的标准单变量 Gaussian 变量，$tilde(X)$ 是以 $tilde (x)_1, dots, tilde (x)_k$ 为分量的 $k times 1$ 向量。考虑 Hermitian 型 $tilde(X)^* A tilde(X)$，$A = A^*$（Hermitian），其中 $A$ 为 $k times k$ 常 Hermitian 矩阵。则存在酉矩阵 $Q$（$Q Q^* = I$，$Q^* Q = I$）使 $Q^* A Q = "diag"(lambda_1, dots, lambda_k)$。注意 $lambda_j$ 为实数（因 $A$ 为 Hermitian）。考虑变换 $tilde(X) = Q tilde(Y)$，则
+设 $tilde(x)_1, tilde(x)_2, dots, tilde(x)_k$ 是复域中独立同分布的标准单变量 Gaussian 变量，$tilde(X)$ 是以 $tilde(x)_1, dots, tilde(x)_k$ 为分量的 $k times 1$ 向量。考虑 Hermitian 型 $tilde(X)^* A tilde(X)$，$A = A^*$（Hermitian），其中 $A$ 为 $k times k$ 常 Hermitian 矩阵。则存在酉矩阵 $Q$（$Q Q^* = I$，$Q^* Q = I$）使 $Q^* A Q = "diag"(lambda_1, dots, lambda_k)$。注意 $lambda_j$ 为实数（因 $A$ 为 Hermitian）。考虑变换 $tilde(X) = Q tilde(Y)$，则
 #ceq($ tilde(X)^* A tilde(X) = lambda_1 |tilde(y)_1|^2 + dots.c + lambda_k |tilde(y)_k|^2, $)
 其中 $tilde(y)_j$ 是复域中 iid 标准正态 $tilde(N)_1 (0, 1)$，$j = 1, dots, k$。于是 $tilde(y)_j^* tilde(y)_j = |tilde(y)_j|^2 ~ tilde(chi)_1^2$，即复域中自由度为 1 的卡方变量，等价于参数 $(alpha = 1, beta = 1)$ 的实 gamma 随机变量，且各 $|tilde(y)_j|^2$ 独立。因此可陈述与实情形平行证明的结果。
 
-#thm("2.2a.1")[设 $tilde (x)_1, dots, tilde (x)_k$ 是复域中 iid $tilde(N)_1 (0, 1)$ 变量。考虑 Hermitian 型 $u = tilde(X)^* A tilde(X)$，$A = A^*$，其中 $tilde(X)$ 为以 $tilde (x)_1, dots, tilde (x)_k$ 为分量的 $k times 1$ 向量。则 $u$ 服从复域中自由度为 $r$ 的卡方分布（或参数 $(alpha = r, beta = 1)$ 的实 gamma 分布），当且仅当 $A$ 的秩为 $r$ 且 $A = A^2$。]
+#thm("2.2a.1")[设 $tilde(x)_1, dots, tilde(x)_k$ 是复域中 iid $tilde(N)_1 (0, 1)$ 变量。考虑 Hermitian 型 $u = tilde(X)^* A tilde(X)$，$A = A^*$，其中 $tilde(X)$ 为以 $tilde(x)_1, dots, tilde(x)_k$ 为分量的 $k times 1$ 向量。则 $u$ 服从复域中自由度为 $r$ 的卡方分布（或参数 $(alpha = r, beta = 1)$ 的实 gamma 分布），当且仅当 $A$ 的秩为 $r$ 且 $A = A^2$。]
 
-#thm("2.2a.2")[设 $tilde (x)_j$ 与 $tilde(X)$ 如定理 2.2a.1。考虑两个 Hermitian 型 $u_1 = tilde(X)^* A tilde(X)$，$A = A^*$ 与 $u_2 = tilde(X)^* B tilde(X)$，$B = B^*$。则 $u_1$ 与 $u_2$ 独立分布，当且仅当 $A B = O$（零矩阵）。]
+#thm("2.2a.2")[设 $tilde(x)_j$ 与 $tilde(X)$ 如定理 2.2a.1。考虑两个 Hermitian 型 $u_1 = tilde(X)^* A tilde(X)$，$A = A^*$ 与 $u_2 = tilde(X)^* B tilde(X)$，$B = B^*$。则 $u_1$ 与 $u_2$ 独立分布，当且仅当 $A B = O$（零矩阵）。]
 
 #exmp("2.2a.1")[构造两个 $3 times 3$ Hermitian 矩阵 $A$ 与 $B$（$A = A^*$，$B = B^*$），使 $A = A^2$（幂等）、秩为 2 且 $A B = O$。然后：(1) 验证定理 2.2a.1；(2) 验证定理 2.2a.2。]
 
 #sol[
   考虑矩阵
   #ceq($ A = mat(1/2, 0, -(1+i)/sqrt(8); 0, 1, 0; -(1-i)/sqrt(8), 0, 1/2), quad B = mat(1/2, 0, (1+i)/sqrt(8); 0, 0, 0; (1-i)/sqrt(8), 0, 1/2). $)
-  容易验证 $A = A^*$，$B = B^*$，$A = A^2$，$A B = O$；且 $A$ 第一行乘以 $-2(1-i)/sqrt(8)$ 得第三行，第一、二行线性无关，故 $A$ 的秩为 2。设 $tilde (x)_j ~ tilde(N)_1 (0, 1)$ 独立，$j = 1, 2, 3$。则 $tilde (x)_j^* tilde (x)_j ~ tilde(chi)_1^2$。考虑 Hermitian 型 $u = tilde(X)^* A tilde(X)$ 与 $v = tilde(X)^* B tilde(X)$，其中 $tilde(X)' = (tilde (x)_1, tilde (x)_2, tilde (x)_3)$。则
-  #ceq($ u = 1/2 tilde (x)_1^* tilde (x)_1 - ((1+i))/sqrt(8) tilde (x)_1^* tilde (x)_3 - ((1-i))/sqrt(8) tilde (x)_3^* tilde (x)_1 + 1/2 tilde (x)_3^* tilde (x)_3 + tilde (x)_2^* tilde (x)_2 $)
-  #ceq($ = tilde (x)_2^* tilde (x)_2 + 1/2 [tilde (x)_1^* tilde (x)_1 - (4(1+i))/sqrt(8) tilde (x)_1^* tilde (x)_3 + tilde (x)_3^* tilde (x)_3] = tilde(chi)_1^2 + [1/sqrt(2)(tilde(y)_1 - tilde (x)_3)]^* [1/sqrt(2)(tilde(y)_1 - tilde (x)_3)], quad "(i)" $)
-  其中 $tilde(y)_1 = (2(1+i))/sqrt(8) tilde (x)_1$，满足 $EE[tilde(y)_1] = 0$，$"Var"(tilde(y)_1) = |2(1+i)/sqrt(8)|^2 "Var"(tilde (x)_1) = 1$，故 $tilde(y)_1 ~ tilde(N)_1 (0, 1)$。由于 $tilde(y)_1 - tilde (x)_3 ~ tilde(N)_1 (0, 2)$，第二项为 $tilde(chi)_1^2$。因此 $u = tilde(chi)_1^2 + tilde(chi)_1^2 = tilde(chi)_2^2$，且两个卡方独立（一个只含 $tilde (x)_2$，另一个含 $tilde (x)_1, tilde (x)_3$），这就验证了 (1)。
+  容易验证 $A = A^*$，$B = B^*$，$A = A^2$，$A B = O$；且 $A$ 第一行乘以 $-2(1-i)/sqrt(8)$ 得第三行，第一、二行线性无关，故 $A$ 的秩为 2。设 $tilde(x)_j ~ tilde(N)_1 (0, 1)$ 独立，$j = 1, 2, 3$。则 $tilde(x)_j^* tilde(x)_j ~ tilde(chi)_1^2$。考虑 Hermitian 型 $u = tilde(X)^* A tilde(X)$ 与 $v = tilde(X)^* B tilde(X)$，其中 $tilde(X)' = (tilde(x)_1, tilde(x)_2, tilde(x)_3)$。则
+  #ceq($ u = 1/2 tilde(x)_1^* tilde(x)_1 - ((1+i))/sqrt(8) tilde(x)_1^* tilde(x)_3 - ((1-i))/sqrt(8) tilde(x)_3^* tilde(x)_1 + 1/2 tilde(x)_3^* tilde(x)_3 + tilde(x)_2^* tilde(x)_2 $)
+  #ceq($ = tilde(x)_2^* tilde(x)_2 + 1/2 [tilde(x)_1^* tilde(x)_1 - (4(1+i))/sqrt(8) tilde(x)_1^* tilde(x)_3 + tilde(x)_3^* tilde(x)_3] = tilde(chi)_1^2 + [1/sqrt(2)(tilde(y)_1 - tilde(x)_3)]^* [1/sqrt(2)(tilde(y)_1 - tilde(x)_3)], quad "(i)" $)
+  其中 $tilde(y)_1 = (2(1+i))/sqrt(8) tilde(x)_1$，满足 $EE[tilde(y)_1] = 0$，$"Var"(tilde(y)_1) = |2(1+i)/sqrt(8)|^2 "Var"(tilde(x)_1) = 1$，故 $tilde(y)_1 ~ tilde(N)_1 (0, 1)$。由于 $tilde(y)_1 - tilde(x)_3 ~ tilde(N)_1 (0, 2)$，第二项为 $tilde(chi)_1^2$。因此 $u = tilde(chi)_1^2 + tilde(chi)_1^2 = tilde(chi)_2^2$，且两个卡方独立（一个只含 $tilde(x)_2$，另一个含 $tilde(x)_1, tilde(x)_3$），这就验证了 (1)。
 
   再看 $v$：
-  #ceq($ v = 1/2 tilde (x)_1^* tilde (x)_1 + ((1+i))/sqrt(8) tilde (x)_1^* tilde (x)_3 + ((1-i))/sqrt(8) tilde (x)_3^* tilde (x)_1 + 1/2 tilde (x)_3^* tilde (x)_3 $)
+  #ceq($ v = 1/2 tilde(x)_1^* tilde(x)_1 + ((1+i))/sqrt(8) tilde(x)_1^* tilde(x)_3 + ((1-i))/sqrt(8) tilde(x)_3^* tilde(x)_1 + 1/2 tilde(x)_3^* tilde(x)_3 $)
   可写成
-  #ceq($ v = [(1+i)/2 tilde (x)_1 + i/sqrt(2) tilde (x)_3]^* [(1+i)/2 tilde (x)_1 + i/sqrt(2) tilde (x)_3] = tilde(chi)_1^2 $)
-  即 $v$ 是复域中自由度为 1 的卡方变量。由于 $v$ 中不含 $tilde (x)_2$，只需比较 "(i)" 与 $v$ 中含 $tilde (x)_1, tilde (x)_3$ 的项，即 $tilde(y)_2 = ((1+i)/2) tilde (x)_1 + (i/sqrt(2)) tilde (x)_3$ 与 $tilde(y)_3 = ((1+i)/2) tilde (x)_1 - (i/sqrt(2)) tilde (x)_3$ 的协方差：
-  #ceq($ "Cov"(tilde(y)_2, tilde(y)_3) = |(1+i)/2|^2 "Var"(tilde (x)_1) - |i/sqrt(2)|^2 "Var"(tilde (x)_3) = 1/2 - 1/2 = 0, $)
+  #ceq($ v = [(1+i)/2 tilde(x)_1 + i/sqrt(2) tilde(x)_3]^* [(1+i)/2 tilde(x)_1 + i/sqrt(2) tilde(x)_3] = tilde(chi)_1^2 $)
+  即 $v$ 是复域中自由度为 1 的卡方变量。由于 $v$ 中不含 $tilde(x)_2$，只需比较 "(i)" 与 $v$ 中含 $tilde(x)_1, tilde(x)_3$ 的项，即 $tilde(y)_2 = ((1+i)/2) tilde(x)_1 + (i/sqrt(2)) tilde(x)_3$ 与 $tilde(y)_3 = ((1+i)/2) tilde(x)_1 - (i/sqrt(2)) tilde(x)_3$ 的协方差：
+  #ceq($ "Cov"(tilde(y)_2, tilde(y)_3) = |(1+i)/2|^2 "Var"(tilde(x)_1) - |i/sqrt(2)|^2 "Var"(tilde(x)_3) = 1/2 - 1/2 = 0, $)
   故二者独立，从而 $u$ 与 $v$ 独立，验证了 (2)。
 ]
 
@@ -107,8 +107,8 @@
 
 #heading(level: 3, outlined: true, bookmarked: true)[2.2a.1　复域结果的推广]
 
-设复标量变量 $tilde (x)_j ~ tilde(N)_1 (tilde(mu)_j, sigma_j^2)$，$j = 1, dots, k$，独立分布，$Sigma = "diag"(sigma_1^2, dots, sigma_k^2)$。令
-#ceq($ tilde(X) = mat(tilde (x)_1; dots.v; tilde (x)_k), quad Sigma^(-1/2) tilde(X) = tilde(Y) = mat(tilde(y)_1; dots.v; tilde(y)_k), quad tilde(mu) = mat(tilde(mu)_1; dots.v; tilde(mu)_k), $)
+设复标量变量 $tilde(x)_j ~ tilde(N)_1 (tilde(mu)_j, sigma_j^2)$，$j = 1, dots, k$，独立分布，$Sigma = "diag"(sigma_1^2, dots, sigma_k^2)$。令
+#ceq($ tilde(X) = mat(tilde(x)_1; dots.v; tilde(x)_k), quad Sigma^(-1/2) tilde(X) = tilde(Y) = mat(tilde(y)_1; dots.v; tilde(y)_k), quad tilde(mu) = mat(tilde(mu)_1; dots.v; tilde(mu)_k), $)
 其中 $Sigma^(1/2)$ 是 $Sigma$ 的 Hermitian 正定平方根。此时 $tilde(y)_j ~ tilde(N)_1 (tilde(mu)_j/sigma_j, 1)$，且 $tilde(y)_j$ 独立。于是对任何 Hermitian 型 $tilde(X)^* A tilde(X)$，$A = A^*$，有 $tilde(X)^* A tilde(X) = tilde(Y)^* Sigma^(1/2) A Sigma^(1/2) tilde(Y)$。若 $tilde(mu) = O$，由前面的卡方性结果有：
 
 #thm("2.2a.3")[设 $tilde(X), Sigma, tilde(Y), tilde(mu)$ 如上定义。设 $u = tilde(X)^* A tilde(X)$，$A = A^*$ 为 Hermitian 型。则 $u ~ tilde(chi)_r^2$（复域中）当且仅当 $A$ 的秩为 $r$，$tilde(mu) = O$ 且 $A = A Sigma A$。〔复域中自由度为 $r$ 的卡方是参数 $(alpha = r, beta = 1)$ 的实 gamma。〕]
@@ -129,14 +129,14 @@
   [设 $x_j ~ N_1 (0, sigma^2)$，$j = 1, 2$ 独立分布，$X' = (x_1, x_2)$。令 $u = X' A X$，$A = A'$。计算 $u$ 的密度，若 $A$ 的特征值为 (1) 2 与 1；(2) 2 与 $-1$；(3) 构造一个实 $2 times 2$ 矩阵 $A = A'$，其特征值为 2 与 1。],
   [证明若 $A != A^*$ 或 $B != B^*$，实域或复域中的卡方性与独立性结果未必成立。],
   [构造一个 $2 times 2$ Hermitian 矩阵 $A = A^*$ 使 $A = A^2$，并验证定理 2.2a.3；再构造 $2 times 2$ Hermitian 矩阵 $A, B$ 使 $A B = O$，验证定理 2.2a.4。],
-  [设 $tilde (x)_1, dots, tilde (x)_m$ 是来自复正态总体 $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$ 的容量为 $m$ 的简单随机样本，$tilde(y)_1, dots, tilde(y)_n$ 是 iid $tilde(N)_1 (tilde(mu)_2, sigma_2^2)$，两复正态总体独立。令
-  #ceq($ s_1^2 = sum_(j=1)^m (tilde (x)_j - overline(tilde (x)))^*(tilde (x)_j - overline(tilde (x)))/sigma_1^2, quad s_2^2 = sum_(j=1)^n (tilde(y)_j - overline(tilde(y)))^*(tilde(y)_j - overline(tilde(y)))/sigma_2^2, $)
-  #ceq($ s_(1 1)^2 = 1/sigma_1^2 sum_(j=1)^m (tilde (x)_j - tilde(mu)_1)^*(tilde (x)_j - tilde(mu)_1), quad s_(2 1)^2 = 1/sigma_2^2 sum_(j=1)^n (tilde(y)_j - tilde(mu)_2)^*(tilde(y)_j - tilde(mu)_2). $)
+  [设 $tilde(x)_1, dots, tilde(x)_m$ 是来自复正态总体 $tilde(N)_1 (tilde(mu)_1, sigma_1^2)$ 的容量为 $m$ 的简单随机样本，$tilde(y)_1, dots, tilde(y)_n$ 是 iid $tilde(N)_1 (tilde(mu)_2, sigma_2^2)$，两复正态总体独立。令
+  #ceq($ s_1^2 = sum_(j=1)^m (tilde(x)_j - overline(tilde(x)))^*(tilde(x)_j - overline(tilde(x)))/sigma_1^2, quad s_2^2 = sum_(j=1)^n (tilde(y)_j - overline(tilde(y)))^*(tilde(y)_j - overline(tilde(y)))/sigma_2^2, $)
+  #ceq($ s_(1 1)^2 = 1/sigma_1^2 sum_(j=1)^m (tilde(x)_j - tilde(mu)_1)^*(tilde(x)_j - tilde(mu)_1), quad s_(2 1)^2 = 1/sigma_2^2 sum_(j=1)^n (tilde(y)_j - tilde(mu)_2)^*(tilde(y)_j - tilde(mu)_2). $)
   证明当 $sigma_1^2 = sigma_2^2$ 时，$(s_(1 1)^2/m)/(s_(2 1)^2/n) ~ tilde(F)_(m,n)$，$(s_1^2/(m - 1))/(s_2^2/(n - 1)) ~ tilde(F)_(m-1,n-1)$。],
   [在习题 2.2.8 中，证明当 $sigma_1^2 = sigma_2^2$ 时 $s (1 1)^2/s (2 1)^2$ 是参数为 $m, n$ 的 2 型 beta，$s_1^2/s_2^2$ 是参数为 $m - 1, n - 1$ 的 2 型 beta。],
   [在习题 2.2.8 中，若 $sigma_1^2 = sigma_2^2 = sigma^2$，证明
-  #ceq($ 1/sigma^2 [sum_(j=1)^m (tilde (x)_j - overline(tilde (x)))^*(tilde (x)_j - overline(tilde (x))) + sum_(j=1)^n (tilde(y)_j - overline(tilde(y)))^*(tilde(y)_j - overline(tilde(y)))] ~ tilde(chi)_(m+n-2)^2. $)],
-  [在习题 2.2.10 中，若把 $overline(tilde (x))$ 与 $overline(tilde(y))$ 分别换成 $tilde(mu)_1$ 与 $tilde(mu)_2$，证明卡方自由度为 $m + n$。],
+  #ceq($ 1/sigma^2 [sum_(j=1)^m (tilde(x)_j - overline(tilde(x)))^*(tilde(x)_j - overline(tilde(x))) + sum_(j=1)^n (tilde(y)_j - overline(tilde(y)))^*(tilde(y)_j - overline(tilde(y)))] ~ tilde(chi)_(m+n-2)^2. $)],
+  [在习题 2.2.10 中，若把 $overline(tilde(x))$ 与 $overline(tilde(y))$ 分别换成 $tilde(mu)_1$ 与 $tilde(mu)_2$，证明卡方自由度为 $m + n$。],
   [推导 (2.2.1) 中一般二次型 $X' A X$ 的表示。],
 ))
 

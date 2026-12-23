@@ -12,7 +12,9 @@
 而 $u$ 的密度由 Mellin 反演得到。若 $g(u)$ 是 $u$ 的密度，则
 #eqn("2.5.1", $ g(u) = 1/(2 pi i) integral_(c - i infinity)^(c + i infinity) [product_(j=1)^k (Gamma(alpha_j + s - 1))/(Gamma(alpha_j)) beta_j^(s - 1)] u^(-s) d s, quad i = sqrt(-1). $)
 这是围道积分，$c$ 为任意实数，满足 $c > -(alpha_j - 1)$，$j = 1, dots, k$。积分 (2.5.1) 可用已知特殊函数 Meijer $G$ 函数表示。$G$ 函数定义为
-#eqn("2.5.2", $ G(z) = G_(p,q)^(m,n) (z) = G_(p,q)^(m,n) (z | mat(a_1, dots, a_p; b_1, dots, b_q)) = 1/(2 pi i) integral_L ([product_(j=1)^m Gamma(b_j + s)] [product_(j=1)^n Gamma(1 - a_j - s)])/([product_(j=m+1)^q Gamma(1 - b_j - s)] [product_(j=n+1)^p Gamma(a_j + s)]) z^(-s) d s, $)
+#eqn("2.5.2", $ G(z) &= G_(p,q)^(m,n) (z) \
+    &= G_(p,q)^(m,n) (z | mat(a_1, dots, a_p; b_1, dots, b_q)) \
+    &= 1/(2 pi i) integral_L ([product_(j=1)^m Gamma(b_j + s)] [product_(j=1)^n Gamma(1 - a_j - s)])/([product_(j=m+1)^q Gamma(1 - b_j - s)] [product_(j=n+1)^p Gamma(a_j + s)]) z^(-s) d s, $)
 $i = sqrt(-1)$。存在条件、各种可能围道 $L$ 以及性质与应用见 Mathai (1993)、Mathai 与 Saxena (1973, 1978)、Mathai 等 (2010)。借助 (2.5.2)，可将 (2.5.1) 写成 $G$ 函数形式：
 #eqn("2.5.3", $ g(u) = [{product_(j=1)^k 1/(beta_j Gamma(alpha_j))}] G_(0,k)^(k,0) ( u/(beta_1 dots.c beta_k) | mat("—"; alpha_j - 1, j = 1, dots, k) ), quad 0 <= u < infinity. $)
 一般 $G$ 函数的级数与可计算形式见 Mathai (1993)；它们是符号计算软件 Mathematica 与 MAPLE 的内置函数。
@@ -96,7 +98,11 @@ $i = sqrt(-1)$。存在条件、各种可能围道 $L$ 以及性质与应用见 
 也可写成
 #eqn("2.6.4", $ P r{|x - mu| >= k} <= (mu_r/k)^r quad "或" quad P r{|x - mu| < k} >= 1 - (mu_r/k)^r, quad r = 1, 2, dots. $)
 当 $r = 2$ 时 $mu_r^2 = sigma^2$，由 (2.6.3)、(2.6.4) 分别得 (2.6.1)、(2.6.2)。若 $x$ 是实标量正随机变量（$x <= 0$ 时 $f (x) = 0$），则可由一阶矩 $mu$ 得到类似不等式。对 $k > 0$，
-#ceq($ mu = EE (x) = integral_0^infinity x f (x) d x = integral_0^k x f (x) d x + integral_k^infinity x f (x) d x >= integral_k^infinity x f (x) d x >= integral_k^infinity k f (x) d x => mu/k >= integral_k^infinity f (x) d x = P r{x >= k}. $)
+#ceq($ mu &= EE (x) \
+    &= integral_0^infinity x f (x) d x \
+    &= integral_0^k x f (x) d x + integral_k^infinity x f (x) d x >= integral_k^infinity x f (x) d x >= integral_k^infinity k f (x) d x \
+    &=> mu/k >= integral_k^infinity f (x) d x \
+    &= P r{x >= k}. $)
 因此对任何实正随机变量 $x$，
 #eqn("2.6.5", $ P r{x >= k} <= mu/k quad ("对" x > 0, k > 0). $)
 
@@ -110,7 +116,10 @@ $i = sqrt(-1)$。存在条件、各种可能围道 $L$ 以及性质与应用见 
 另一个极限性质称为中心极限定理。设 $x_1, dots, x_n$ 是公共均值 $mu$、公共方差 $sigma^2 < infinity$ 的 iid 实标量随机变量。令 $overline(x) = 1/n (x_1 + dots.c + x_n)$，标准化样本均值为
 #ceq($ u = (overline(x) - EE(overline(x)))/sqrt("Var"(overline(x))) = sqrt(n)/sigma (overline(x) - mu) = 1/(sigma sqrt(n))[(x_1 - mu) + dots.c + (x_n - mu)]. quad "(i)" $)
 考虑 $x - mu$ 的特征函数：
-#ceq($ phi_(x - mu)(t) = EE[e^(i t (x - mu))] = 1 + (i t)/(1!) EE(x - mu) + ((i t)^2)/(2!) EE(x - mu)^2 + dots.c = 1 + 0 - t^2/2 EE(x - mu)^2 + dots.c = 1 + (t phi'(0))/(1!) + (t^2 phi''(0))/(2!) + dots.c, quad "(ii)" $)
+#ceq($ phi_(x - mu)(t) &= EE[e^(i t (x - mu))] \
+    &= 1 + (i t)/(1!) EE(x - mu) + ((i t)^2)/(2!) EE(x - mu)^2 + dots.c \
+    &= 1 + 0 - t^2/2 EE(x - mu)^2 + dots.c \
+    &= 1 + (t phi'(0))/(1!) + (t^2 phi''(0))/(2!) + dots.c, quad "(ii)" $)
 其中 $phi^((r))(0)$ 是 $phi(t)$ 对 $t$ 的 $r$ 阶导数在 $t = 0$ 处的值。由 "(i)" 中 $u$ 的最后表示，
 #ceq($ phi_u (t) = [phi_(x_j - mu)(t/(sigma sqrt(n)))]^n, quad ln phi_u (t) = n ln phi_(x_j - mu)(t/(sigma sqrt(n))). $)
 由 (ii) 得
@@ -179,13 +188,17 @@ $i = sqrt(-1)$。存在条件、各种可能围道 $L$ 以及性质与应用见 
 因此给定 $x$ 后 $p$ 的后验密度为
 #ceq($ g_1 (p | x) = (f(x, p))/(f_1  (x)) = (Gamma(alpha + beta + n))/(Gamma(alpha + x) Gamma(beta + n - x)) p^(alpha + x - 1)(1 - p)^(beta + n - x - 1). $)
 于是此条件分布中 $p$ 的期望（即后验密度下 $p$ 的期望）称为 $p$ 的 Bayes 估计：
-#ceq($ EE[p | x] = (Gamma(alpha + beta + n))/(Gamma(alpha + x) Gamma(beta + n - x)) integral_0^1 p p^(alpha + x - 1)(1 - p)^(beta + n - x - 1) d p = (Gamma(alpha + x + 1))/(Gamma(alpha + x)) (Gamma(alpha + beta + n))/(Gamma(alpha + beta + n + 1)) = (alpha + x)/(alpha + beta + n). $)
+#ceq($ EE[p | x] &= (Gamma(alpha + beta + n))/(Gamma(alpha + x) Gamma(beta + n - x)) integral_0^1 p p^(alpha + x - 1)(1 - p)^(beta + n - x - 1) d p \
+    &= (Gamma(alpha + x + 1))/(Gamma(alpha + x)) (Gamma(alpha + beta + n))/(Gamma(alpha + beta + n + 1)) \
+    &= (alpha + x)/(alpha + beta + n). $)
 由二项分布所得的 $p$ 的先验估计/估计量为 $x/n$，后验估计或 Bayes 估计为 $(alpha + x)/(alpha + beta + n)$，即将 $x/n$ 修正为 $(alpha + x)/(alpha + beta + n)$。一般地，若给定 $theta$ 时 $x$ 的条件密度/概率函数为 $f(x | theta)$，$theta$ 的先验密度/概率函数为 $g(theta)$，则 $theta$ 的后验密度为 $g_1 (theta | x)$，$EE[theta | x]$（$theta$ 在给定 $x$ 的条件分布下的期望）就是 $theta$ 的 Bayes 估计。
 
 #heading(level: 3, outlined: true, bookmarked: true)[2.7.3　区间估计]
 
 在结束本节前，简述置信区间或参数区间估计的概念。例如设 $x_1, dots, x_n$ 是 iid $N_1 (mu, sigma^2)$，$overline(x) = 1/n (x_1 + dots.c + x_n)$。则 $overline(x) ~ N_1 (mu, sigma^2/n)$，$z = sqrt(n)(overline(x) - mu)/sigma ~ N_1 (0, 1)$。由于标准正态密度不含参数，可从标准正态表选取两个百分位数 $a, b$，对任意给定 $alpha$ 作概率陈述 $P r{a < z < b} = 1 - alpha$；例如 $alpha = 0.05$ 时 $P r{-1.96 <= z <= 1.96} approx 0.95$。令 $P r{-z_(alpha/2) <= z <= z_(alpha/2)} = 1 - alpha$，其中 $z_(alpha/2)$ 满足 $P r(z > z_(alpha/2)) = alpha/2$。以下不等式数学等价，故相应区间的概率相等：
-#ceq($ -z_(alpha/2) <= z <= z_(alpha/2) <=> -z_(alpha/2) <= sqrt(n)/sigma (overline(x) - mu) <= z_(alpha/2) <=> mu - z_(alpha/2) sigma/sqrt(n) <= overline(x) <= mu + z_(alpha/2) sigma/sqrt(n) <=> overline(x) - z_(alpha/2) sigma/sqrt(n) <= mu <= overline(x) + z_(alpha/2) sigma/sqrt(n). quad "(i)" $)
+#ceq($ -z_(alpha/2) <= z <= z_(alpha/2) &<=> -z_(alpha/2) <= sqrt(n)/sigma (overline(x) - mu) <= z_(alpha/2) \
+    &<=> mu - z_(alpha/2) sigma/sqrt(n) <= overline(x) <= mu + z_(alpha/2) sigma/sqrt(n) \
+    &<=> overline(x) - z_(alpha/2) sigma/sqrt(n) <= mu <= overline(x) + z_(alpha/2) sigma/sqrt(n). quad "(i)" $)
 因此
 #ceq($ P r{mu - z_(alpha/2) sigma/sqrt(n) <= overline(x) <= mu + z_(alpha/2) sigma/sqrt(n)} = 1 - alpha quad "(ii)" $)
 #ceq($ <=> P r{overline(x) - z_(alpha/2) sigma/sqrt(n) <= mu <= overline(x) + z_(alpha/2) sigma/sqrt(n)} = 1 - alpha. quad "(iii)" $)

@@ -67,7 +67,7 @@
   }
   // 中央框
   draw.rect((4.55, 2.55), (7.45, 4.05), fill: mid, stroke: none, radius: 0.04)
-  draw.content((6.0, 3.30), lab(size: 8pt)[练习与表演期间\真实与想象的\他人在场], anchor: "center")
+  draw.content((6.0, 3.30), lab(size: 8pt)[练习与表演期间#linebreak()真实与想象的#linebreak()他人在场], anchor: "center")
   // 四角类别椭圆（圆角矩形近似）
   let blobs = (
     (2.4, 5.15, 1.55, 0.78, [协商视角]),

@@ -85,7 +85,7 @@
   #grid(
     columns: (1fr, 3.4em),
     align(center)[#body],
-    align(right, text(size: 8.8pt, fill: ink-soft)[(#num)]),
+    align(right, text(size: 8.8pt, fill: ink-soft)[#if num != "" [(#num)]]),
   )
 ]
 
@@ -115,6 +115,7 @@
   #v(0.28em)
   #align(center)[
     #block(width: 88%)[
+      #set align(left)
       #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
       #text(size: 8.8pt, fill: luma(68))[#text(weight: "bold")[图 #num]　#body]
     ]
@@ -131,6 +132,7 @@
   #set par(first-line-indent: 0pt, leading: 0.72em)
   #align(center)[
     #block(width: 88%)[
+      #set align(left)
       #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
       #text(size: 8.8pt, fill: luma(68))[#text(weight: "bold")[表 #num]　#body]
     ]
@@ -150,6 +152,7 @@
   #set par(first-line-indent: 0pt, leading: 0.72em)
   #align(center)[
     #block(width: 88%)[
+      #set align(left)
       #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
       #text(size: 8.8pt, fill: luma(68))[#text(weight: "bold")[表 #num]　#body]
     ]

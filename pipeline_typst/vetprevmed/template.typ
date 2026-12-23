@@ -45,6 +45,7 @@
   set par(justify: true, leading: 0.85em, spacing: 0.85em,
           first-line-indent: (amount: 2em, all: true))
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
+  show heading: set block(sticky: true)
 
   // 一级标题：章 / 附录扉页
   show heading.where(level: 1): it => {
@@ -116,10 +117,17 @@
   ]
 ]
 
+#let fitimg(src, width: 78%, maxh: 76%) = layout(size => {
+  let w = width * size.width
+  let cap = maxh * size.height
+  let nat = measure(image(src, width: w))
+  if nat.height > cap { image(src, height: cap) } else { image(src, width: w) }
+})
+
 // 位图插图（紧边界裁剪/原始图）
 #let figimg(num, cap, src, width: 78%, above: 0.9em) = block(width: 100%, breakable: false, above: above, below: 0.85em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, box(width: width, image(src, width: 100%)))
+  #align(center, fitimg(src, width: width))
   #v(0.32em)
   #figcap(num, cap)
 ]

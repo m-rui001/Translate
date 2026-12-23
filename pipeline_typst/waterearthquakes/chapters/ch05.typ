@@ -46,7 +46,10 @@
 
 其中 $M$ 是行星质量。用 $a$、$R$ 和 $alpha$ 表示 $1\/s$，我们有
 
-$ 1/s = 1/(sqrt(a^2 + R^2 - 2 a R cos alpha)) = 1/R (1 - 2 a/R cos alpha + (a/R)^2)^(-1\/2) = 1/R (1 + a/R cos alpha + (a/R)^2 (3 cos^2 alpha - 1)/2 + (a/R)^3 (5 cos^3 alpha - 3 cos alpha)/2 + dots) $
+$ 1/s &= 1/(sqrt(a^2 + R^2 - 2 a R cos alpha)) \
+  &= 1/R (1 - 2 a/R cos alpha + (a/R)^2)^(-1\/2) \
+  &= 1/R (1 + a/R cos alpha + (a/R)^2 (3 cos^2 alpha - 1)/2 \
+  &quad + (a/R)^3 (5 cos^3 alpha - 3 cos alpha)/2 + dots) $
 
 #fig("5.2", [由于行星 $P$ 引起的地球表面等势面的潮汐位移（幅度夸大）。], [#figph("5.2")])
 
@@ -64,7 +67,9 @@ $ 1/s = 1/(sqrt(a^2 + R^2 - 2 a R cos alpha)) = 1/R (1 - 2 a/R cos alpha + (a/R)
 
 最后，用观测点与行星的经纬度、以及 $omega t$ 表示 $cos alpha$（其中 $omega$ 是地球自转角频率），我们有（例如 Doan et al. 2006）：
 
-#eqn[(5.6)][$ W_2 = (G M a^2)/R^3 { frac(1, 32) cos 2lambda_N cos 2lambda_P cos(2 omega t - 2 phi_P) + frac(3, 8) [sin(2lambda_N) sin(2lambda_P) cos(omega t - phi_P)] + frac(1, 32) [3 cos(2lambda_N) - 1][3 cos(2lambda_P) - 1] } $]
+#eqn[(5.6)][$ W_2 &= (G M a^2)/R^3 { frac(1, 32) cos 2lambda_N cos 2lambda_P cos(2 omega t - 2 phi_P) \
+  &quad + frac(3, 8) [sin(2lambda_N) sin(2lambda_P) cos(omega t - phi_P)] \
+  &quad + frac(1, 32) [3 cos(2lambda_N) - 1][3 cos(2lambda_P) - 1] } $]
 
 括号内第一项是半日潮，它产生图 5.2 中的两个对称隆起；第二项是由于行星（月球）轨道相对赤道倾斜而产生的日潮；第三项与地球自转无关，因而是一个常数。
 

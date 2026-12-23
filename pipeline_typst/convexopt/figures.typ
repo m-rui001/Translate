@@ -25,10 +25,12 @@
   let bx(n) = {
     let x = if n <= 6 { lx } else if n <= 12 { rx } else { 0.0 }
     let y = if n <= 6 { 2.4 - (n - 1) * 0.8 } else if n <= 12 { 2.4 - (n - 7) * 0.8 } else { -4.1 }
-    let _ = _box(x, y, 0.78, 0.40, [第 #n 章], size: 7.2pt);
     (x, y)
   }
   let pos = range(1, 14).map(bx)
+  for (idx, p) in pos.enumerate() {
+    _box(p.at(0), p.at(1), 0.78, 0.40, [第 #(idx + 1) 章], size: 7.2pt)
+  }
   let arrow(a, b, dashed: false, thick: 0.55pt) = {
     let (p, q) = (pos.at(a - 1), pos.at(b - 1))
     let trim(p, q, r: 0.40) = {
@@ -321,17 +323,25 @@
   draw.content((0.38, -0.12), text(size: 5.8pt)[$1/2$])
 })
 
-#let fig-averaged-classes() = canvas(length: 0.85cm, {
+#let fig-averaged-classes() = canvas(length: 1.15cm, {
   draw.circle((-0.55, 0), radius: 0.62, fill: luma(242), stroke: 0.7pt + luma(120))
   draw.circle((-0.15, 0), radius: 0.48, fill: luma(230), stroke: 0.7pt + luma(120))
   draw.circle((0.22, 0), radius: 0.32, fill: luma(214), stroke: 0.7pt + luma(120))
-  draw.content((-1.18, 0.5), text(size: 6.6pt)[压缩])
-  draw.content((-0.58, 0.38), text(size: 6.6pt)[平均])
-  draw.content((0.42, 0.28), text(size: 6.2pt)[非扩张])
-  // 符号注释
-  draw.content((-1.45, -0.62), text(size: 6.2pt)[$L < 1$])
-  draw.content((-0.55, -0.55), text(size: 6.2pt)[$theta in (0, 1)$])
-  draw.content((0.95, -0.48), text(size: 6.2pt)[1-Lipschitz])
+  // 类别标签：分别置于各自圆的上方，用细引线指明所属圆
+  draw.content((-1.12, 0.82), text(size: 7.2pt)[压缩])
+  draw.content((-0.12, 0.82), text(size: 7.2pt)[平均])
+  draw.content((0.78, 0.82), text(size: 7.2pt)[非扩张])
+  let leader = 0.35pt + luma(160)
+  draw.line((-1.02, 0.68), (-0.93, 0.49), stroke: leader)
+  draw.line((-0.12, 0.68), (-0.12, 0.48), stroke: leader)
+  draw.line((0.66, 0.68), (0.45, 0.22), stroke: leader)
+  // 符号注释：分别置于各自圆的下方
+  draw.content((-1.30, -0.78), text(size: 7pt)[$L < 1$])
+  draw.content((-0.12, -0.78), text(size: 7pt)[$theta in (0, 1)$])
+  draw.content((1.14, -0.66), text(size: 7pt)[1-Lipschitz])
+  draw.line((-1.18, -0.66), (-1.02, -0.40), stroke: leader)
+  draw.line((-0.12, -0.68), (-0.12, -0.48), stroke: leader)
+  draw.line((0.94, -0.57), (0.50, -0.16), stroke: leader)
 })
 
 // ---------- 第 4 章：并行归约示意图 ----------
@@ -450,7 +460,7 @@
     }
   }
   draw.content((0.42, 0.55), text(size: 5.6pt)[主体 1 与 2 并发写])
-  draw.content((5.55, -0.62), text(size: 5.4pt, fill: _red)[结果 $y=[2,1,1]$])
+  draw.content((6.0, -0.62), anchor: "west", text(size: 5.4pt, fill: _red)[结果 $y=[2,1,1]$])
 })
 
 #let fig-spherical-triangle() = canvas(length: 0.85cm, {
@@ -708,7 +718,7 @@
 
 #let fig-srg-normal() = canvas(length: 0.78cm, {
   draw.line((-1.5, 0), (1.7, 0), stroke: 0.45pt + luma(130))
-  for (lbl, x) in (("$lambda_1$", -1.2), ("$lambda_2$", -0.75), ("$lambda_3$", -0.25), ("$lambda_4$", 0.25), ("$lambda_5$", 0.75), ("$lambda_6$", 1.3)) {
+  for (lbl, x) in (($lambda_1$, -1.2), ($lambda_2$, -0.75), ($lambda_3$, -0.25), ($lambda_4$, 0.25), ($lambda_5$, 0.75), ($lambda_6$, 1.3)) {
     draw.circle((x, 0), radius: 0.045, fill: _blue)
     draw.content((x, -0.28), text(size: 5.4pt)[#lbl])
   }

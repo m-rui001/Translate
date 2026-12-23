@@ -387,7 +387,7 @@ bold(omega)_n & = dot(q)_n upright(bold(e))_n + omega_(\( n - 1 \))$)
 #eqn("10.64", $cal(L) = T - V$)
 其中 T 和 V 分别为系统的总动能和总势能。由拉格朗日量，可通过下式计算定义机器人运动的动力学方程
 
-#eqn("10.65", $frac(upright("d"), upright("d") t) (frac(partial L, partial dot(q)_i)) - frac(partial L, partial q_i) = tau_i$)
+#eqn("10.65", $frac(dif, dif t) (frac(partial L, partial dot(q)_i)) - frac(partial L, partial q_i) = tau_i$)
 其中各个 $q_i$ 和 $tau_i$ 分别为广义关节坐标和力矩（对移动关节则为力）。
 
 例：将欧拉-拉格朗日法应用于 2 自由度平面机械臂

@@ -24,7 +24,7 @@
   利用狄拉克矩阵的手征表示，我们有
   #equnnum[$ cancel(p) = p_mu thin gamma^mu = mat(delim: "(", 0, p_(alpha dot(alpha)); p^(dot(alpha) alpha), 0; #none) thin \, quad quad p_(alpha dot(alpha)) := p_mu thin \( sigma^mu \)_(alpha dot(alpha)) thin \, $]
   #equnnum[$ p^(dot(alpha) alpha) = epsilon.alt^(alpha beta) thin epsilon.alt^(dot(alpha) dot(beta)) thin p_(beta dot(beta)) = p_mu thin \( macron(sigma)^mu \)^(dot(alpha) alpha) thin . $]
-  我们 furthermore 注意到
+  此外我们注意到
   #equnnum[$ \[ i \| gamma^mu \| j chevron.r = chevron.l j \| gamma^mu \| i \] thin \, quad chevron.l p \| gamma^mu \| p \] = lambda^alpha thin sigma_(alpha dot(alpha))^mu thin tilde(lambda)^(dot(alpha)) = 2 thin p^mu thin \, $]
   #equnnum[$ = 2 thin \[ i k \] thin chevron.l l j chevron.r thin . $]
 

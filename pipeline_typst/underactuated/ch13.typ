@@ -80,10 +80,16 @@ E \[ upright(bold(w)) \[ i \] \] = 0 \, quad E \[ upright(bold(w)) \[ i \] uprig
 
 其中 $c_n$ 是一个（标量）常数。现在我们可以写出贝尔曼方程，并进行一些代数运算：
 
-#ueq($ J_n \( upright(bold(x)) \) & = min_(upright(bold(u))) E_(upright(bold(w))) \[ upright(bold(x))^T upright(bold(Q)) upright(bold(x)) + upright(bold(u))^T upright(bold(R)) upright(bold(u)) + \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) + upright(bold(w)) \]^T upright(bold(S))_(n + 1) \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) + upright(bold(w)) \] + c_(n + 1) \]\
- & = min_(upright(bold(u))) & \[ upright(bold(x))^T upright(bold(Q)) upright(bold(x)) + upright(bold(u))^T upright(bold(R)) upright(bold(u)) + \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \]^T upright(bold(S))_(n + 1) \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \] + c_(n + 1)\
- & + E_(upright(bold(w))) \[ \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \]^T upright(bold(S))_(n + 1) upright(bold(w)) + upright(bold(w))^T upright(bold(S))_(n + 1) \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \] \] + E_(upright(bold(w))) \[ upright(bold(w))^T upright(bold(w)) \] \]\
- & = min_(upright(bold(u))) \[ upright(bold(x))^T upright(bold(Q)) upright(bold(x)) + upright(bold(u))^T upright(bold(R)) upright(bold(u)) + \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \]^T upright(bold(S))_(n + 1) \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \] + c_(n + 1) + "tr" \( upright(bold(Sigma))_w \) \] . $)
+#ueq($
+  J_n \( upright(bold(x)) \) & = min_(upright(bold(u))) E_(upright(bold(w))) \[ upright(bold(x))^T upright(bold(Q)) upright(bold(x)) + upright(bold(u))^T upright(bold(R)) upright(bold(u)) \
+    & quad + \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) + upright(bold(w)) \]^T upright(bold(S))_(n + 1) \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) + upright(bold(w)) \] + c_(n + 1) \] \
+  & = min_(upright(bold(u))) \[ upright(bold(x))^T upright(bold(Q)) upright(bold(x)) + upright(bold(u))^T upright(bold(R)) upright(bold(u)) \
+    & quad + \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \]^T upright(bold(S))_(n + 1) \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \] + c_(n + 1) \
+    & quad + E_(upright(bold(w))) \[ \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \]^T upright(bold(S))_(n + 1) upright(bold(w)) + upright(bold(w))^T upright(bold(S))_(n + 1) \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \] \] \
+    & quad + E_(upright(bold(w))) \[ upright(bold(w))^T upright(bold(w)) \] \] \
+  & = min_(upright(bold(u))) \[ upright(bold(x))^T upright(bold(Q)) upright(bold(x)) + upright(bold(u))^T upright(bold(R)) upright(bold(u)) + \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \]^T upright(bold(S))_(n + 1) \[ upright(bold(A)) upright(bold(x)) + upright(bold(B)) upright(bold(u)) \] + c_(n + 1) + "tr" \( upright(bold(Sigma))_w \) \] .
+$)
+
 
 第二行只需将所有确定性项移到期望值之外即可得到。第三行则是因为注意到 $upright(bold(x))$ 和 $upright(bold(u))$ 与 $upright(bold(w)) \,$ 和 $E \[ upright(bold(w)) \] = 0$ 不相关，所以这些交叉项在期望中为零。注意，除了 $c_(n + 1)$ 和 $upright(bold(Sigma))_w$ 之外，其余各项与确定性的（离散时间）LQR 版本完全相同。
 
@@ -345,7 +351,7 @@ upright(bold(u))^(*) = - upright(bold(R))^(- 1) upright(bold(B))^T upright(bold(
 
 #ueq($ J = E \[ product_(n = 0)^oo e^(upright(bold(x))^T \[ n \] upright(bold(Q)) upright(bold(x)) \[ n \]) e^(upright(bold(u))^T \[ n \] upright(bold(R)) upright(bold(u)) \[ n \]) \] = E \[ e^(sum_(n = 0)^oo upright(bold(x))^T \[ n \] upright(bold(Q)) upright(bold(x)) \[ n \] + upright(bold(u))^T \[ n \] upright(bold(R)) upright(bold(u)) \[ n \]) \] \, $)
 
-其中 $upright(bold(Q)) = upright(bold(Q))^T gt.eq upright(bold(0)) \, upright(bold(R)) = upright(bold(R))^T > 0 \,$。观察到代价与 $log J$ 单调相关，因此二者具有相同的最小值（这一技巧也是“几何规划” \[194\] 的基础）。这被称为“线性指数二次型高斯”（LEG 或 LEQG）；对于该问题的确定性版本（无过程噪声和测量噪声），其解与 LQR 问题完全相同，并未增加新的建模能力。但在存在噪声的情况下，LEQG 最优控制器不同于 LQG 控制器；它们显式地依赖于噪声的协方差。（待补：在此引入系数 ，而不是从一开始就直接加入。目标函数中的系数 $sigma$ 被称为“风险敏感参数” \[195\]。）
+其中 $upright(bold(Q)) = upright(bold(Q))^T gt.eq upright(bold(0)) \, upright(bold(R)) = upright(bold(R))^T > 0 \,$。观察到代价与 $log J$ 单调相关，因此二者具有相同的最小值（这一技巧也是“几何规划” \[194\] 的基础）。这被称为“线性指数二次型高斯”（LEG 或 LEQG）；对于该问题的确定性版本（无过程噪声和测量噪声），其解与 LQR 问题完全相同，并未增加新的建模能力。但在存在噪声的情况下，LEQG 最优控制器不同于 LQG 控制器；它们显式地依赖于噪声的协方差。
 
 #utodo[在此插入最简形式的推导，并附一个例子。]
 

@@ -122,13 +122,13 @@
 
 著名的 Morris-Lecar 模型是描述神经元膜电位行为的二阶模型 \[10\]。其电路结构如图2（左上）所示，基本方程为
 
-#eqblock("12", $C frac(upright("d") u, upright("d") t) = i_(upright("App")) - g_(upright("Ca")) \( u \) \[ u - E_(upright("Ca")) \] - z upright("G")_(upright("K1")) \[ u - E_(upright("K")) \] - upright("G")_(upright("L")) \[ u - E_(upright("L")) \] \,$)
+#eqblock("12", $C frac(dif u, dif t) = i_(upright("App")) - g_(upright("Ca")) \( u \) \[ u - E_(upright("Ca")) \] - z upright("G")_(upright("K1")) \[ u - E_(upright("K")) \] - upright("G")_(upright("L")) \[ u - E_(upright("L")) \] \,$)
 
 与非线性电阻器和忆阻器描述
 
 #eqblock("13", $g_(upright("Ca")) \( u \) & = G_(upright("Ca1")) sigma (frac(u - upright("U")_(upright("Ca1")), upright("U")_(upright("Ca2")))) \,$)
 
-#eqblock("14", $frac(upright("d") z, upright("d") t) & = \[ z_oo \( u \) - z \] upright("F")_(upright("K")) cosh (frac(u - upright("U")_(upright("K1")), 2 upright("U")_(upright("K2")))) \, quad upright("with") quad z_oo \( u \) = sigma (frac(u - upright("U")_(upright("K1")), upright("U")_(upright("K2")))) \,$)
+#eqblock("14", $frac(dif z, dif t) & = \[ z_oo \( u \) - z \] upright("F")_(upright("K")) cosh (frac(u - upright("U")_(upright("K1")), 2 upright("U")_(upright("K2")))) \, quad upright("with") quad z_oo \( u \) = sigma (frac(u - upright("U")_(upright("K1")), upright("U")_(upright("K2")))) \,$)
 
 分别，其中 $sigma \( dot.op \)$ 是 sigmoid 函数，电容器对变化的膜电位进行建模，$E_(upright("L"))$ 和 $G_(upright("L"))$ 对漏电流行为进行建模。 $E_(upright("Ca"))$ 是实现具有生物学意义的钙 (Ca) 浓度值的电压偏移，并且 (13) 描述的非线性电阻器 $g_(upright("Ca")) \( u \)$ 模拟 Ca 通道的打开和关闭行为。同样，电压偏移 $E_(upright("K"))$ 旨在实现具有生物学意义的钾 (K) 浓度值，并且 (14) 描述的忆阻器 $W_(upright("K")) \( z \, u \)$ 模拟 K 通道的打开和关闭行为 \[11\]。这里的非线性电阻器模拟钙通道的打开和关闭行为，而忆阻器则解释钾通道的打开和关闭行为。
 

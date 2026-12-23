@@ -112,7 +112,7 @@ $ op("trd")(beta alpha_i) = sum_(j=1)^n a_j op("trd")(alpha_j alpha_i) $
 且 $op("trd")(alpha_j alpha_i) in R$。现在由于 $B$ 是可分的，矩阵
 $ (op("trd")(alpha_i alpha_j))_(i,j=1,dots,n) $
 是可逆的。设
-$ r = det(op("trd")(alpha_i alpha_j)) $，
+$ r = det(op("trd")(alpha_i alpha_j)) ，$
 于是我们可以利用克拉默法则由这些方程解出 $a_j$，并得到 $a_j in r^(-1) R$。因此
 $ O subset.eq r^(-1)(R alpha_1 plus.dot R alpha_n) $
 是有限生成模的子模，所以（因为 $R$ 是诺特环）$O$ 是有限生成的。□
@@ -132,7 +132,7 @@ $R$ 在 $F$ 中的整闭包是包含所有整元的最大环。相应地，我�
 #lem("10.4.3")[设 $R$-序 $O subset.eq B$。则 $O$ 是极大的，当且仅当对于 $R$ 的每个素理想 $p$，$O_(p)$ 是极大的 $R_(p)$-序。]
 
 *证明.* 如果对于每个素理想 $p$，$O_(p)$ 都是极大的，那么由推论 9.4.7 可知 $O$ 是极大的。反之，设 $O$ 是极大的，并且对于某个非零素理想 $p$，有真包含
-$ O_(p) subset O'_(p) $，
+$ O_(p) subset O'_(p) ，$
 其中两者都是序。于是由引理 10.2.10 和定理 9.4.9，集合
 $ O' = intersection_(q ne p) O_q sect O'_(p) $
 是一个严格包含 $O$ 的 $R$-序。□
@@ -142,7 +142,7 @@ $ O_(p) = O tensor_R R_(p) $
 是极大的。]
 
 *证明.* 由 10.4.2，存在一个包含 $O$ 的极大序 $O' s u p e r s e t.eq O$。由格的局部—整体原理（定理 9.4.9），对于除有限多个素理想 $p$ 外，都有
-$ O'_p = O_p $。□
+$ O'_p = O_p 。$□
 
 数学上具有重要意义的整环上的四元数代数中的（极大）序的结构，是本书第二部分的主题。
 
@@ -153,68 +153,68 @@ $ O'_p = O_p $。□
 $F$ 上的矩阵环就是有限维 $F$-向量空间的自同态环；我们希望得到类似的描述，即把序描述为格的自同态环（参见 10.2.5）。
 
 设 $V$ 是一个 $F$-向量空间，$dim_F V = n$，并令 $B = op("End")_F(V)$。选取 $V$ 的一组基给出同构
-$ B = op("End")_F(V) tilde.eq M_n(F) $。
+$ B = op("End")_F(V) tilde.eq M_n(F) 。$
 给定一个 $R$-格 $M subset.eq V$，定义
 #eqn("10.5.1")[$op("End")_R(M) := { f in op("End")_F(V) : f(M) subset.eq M } subset.eq B$]
 左序（10.2.5）是 (10.5.1) 的特殊情形，其中 $M = I subset.eq V = B$。
 
 #ex("10.5.2")[
 若 $V = F x_1 plus.dot F x_n$ 且 $M = R x_1 plus.dot R x_n$，则
-$ op("End")_R(M) tilde.eq M_n(R) $。
+$ op("End")_R(M) tilde.eq M_n(R) 。$
 
 更一般地，若 $M$ 完全可分解，即
-$ M = a_1 x_1 plus.dot a_n x_n $，
+$ M = a_1 x_1 plus.dot a_n x_n ，$
 其中每个 $a_i subset.eq F$ 都是可逆分式理想，那么
 $op("End")_R(M) subset.eq M_n(F)$ 是这样的矩阵所成的子环：其 $i j$-项属于 $R$-模
-$ a_j a_i^(-1) tilde.eq op("Hom")_R(a_i,a_j) subset.eq op("Hom")_F(F,F) tilde.eq F $，
+$ a_j a_i^(-1) tilde.eq op("Hom")_R(a_i,a_j) subset.eq op("Hom")_F(F,F) tilde.eq F ，$
 其中同构由乘法给出。例如，当 $n=2$ 时，
-$ op("End")_R(M) tilde.eq mat(R, a_2 a_1^(-1); a_1 a_2^(-1), R) subset.eq M_2(F) $。
+$ op("End")_R(M) tilde.eq mat(R, a_2 a_1^(-1); a_1 a_2^(-1), R) subset.eq M_2(F) 。$
 
 （注意，在乘法中交叉项的排列是正确的！）例如，若
-$ M = R x_1 plus a x_2 $，
+$ M = R x_1 plus a x_2 ，$
 则
-$ op("End")_R(M) tilde.eq mat(R, a^(-1); a, R) $。
+$ op("End")_R(M) tilde.eq mat(R, a^(-1); a, R) 。$
 ]
 
 #lem("10.5.3")[设 $M$ 是 $V$ 的一个 $R$-格。那么 $op("End")_R(M)$ 是 $B = op("End")_F(V)$ 中的一个 $R$-序。]
 
 *证明.* 如引理 10.2.7 的证明所述，我们得到
-$ op("End")_R(M) F = B $。
+$ op("End")_R(M) F = B 。$
 设 $alpha_1, alpha_2, dots, alpha_n$ 是 $V$ 的一组 $F$-基，并令
-$ N = R alpha_1 plus.dot R alpha_n $。
+$ N = R alpha_1 plus.dot R alpha_n 。$
 于是 $op("End")_R(N) tilde.eq M_n(R)$，作为 $R$-模是有限生成的。
 
 由引理 9.3.5，存在非零 $r in R$，使得
-$ r N subset.eq M subset.eq r^(-1) N $。
+$ r N subset.eq M subset.eq r^(-1) N 。$
 因此，若 $phi in op("End")_R(M)$，即 $phi(M) subset.eq M$，则
-$ (r^2 phi)(N) = r phi(r N) subset.eq r phi(M) subset.eq r M subset.eq N $，
+$ (r^2 phi)(N) = r phi(r N) subset.eq r phi(M) subset.eq r M subset.eq N ，$
 从而
-$ op("End")_R(M) subset.eq r^(-2) op("End")_R(N) $。
+$ op("End")_R(M) subset.eq r^(-2) op("End")_R(N) 。$
 由于 $R$ 是诺特环，这意味着 $op("End")_R(M)$ 作为 $R$-模是有限生成的，且 $op("End")_R(M)$ 是 $B$ 中的一个 $R$-序。□
 
 #lem("10.5.4")[设 $O subset.eq B = op("End")_F(V)$ 是一个 $R$-序。则存在某个 $R$-格 $M subset.eq V$，使得
-$ O subset.eq op("End")_R(M) $。
+$ O subset.eq op("End")_R(M) 。$
 特别地，若 $O subset.eq B$ 是极大的 $R$-序，则对于某个 $R$-格 $M$，有
-$ O = op("End")_R(M) $。]
+$ O = op("End")_R(M) 。$]
 
 *证明.* 一般地，若 $N$ 是 $V$ 中任意一个 $R$-格，则
 $ M = { x in N : O x subset.eq N } $
 是 $N$ 的一个 $R$-子模，并且 $F M = V$（如引理 10.2.7 中所述）；因此 $M$ 是 $V$ 中的一个 $R$-格，且
-$ O subset.eq op("End")_R(M) $。
+$ O subset.eq op("End")_R(M) 。$
 如果进一步假设 $O$ 是极大的，则由极大性得到另一个包含关系，故两者相等。□
 
 #cor("10.5.5")[若 $R$ 是主理想整环，则每个极大 $R$-序 $O subset.eq B tilde.eq M_n(F)$ 都在 $B$ 中与 $M_n(R)$ 共轭。]
 
 *证明.* 同构 $B tilde.eq M_n(F)$ 来源于对 $V$ 的一组基 $x_1, dots, x_n$ 的选择。令
-$ N = sum_(i=1)^n R x_i $，
+$ N = sum_(i=1)^n R x_i ，$
 则 $op("End")_R(N) tilde.eq M_n(R)$。由习题 10.6，$R$ 整闭时，$R$-序 $M_n(R)$ 是极大的。
 
 由引理 10.5.4，存在某个 $R$-格 $M subset.eq V$，使得
-$ O subset.eq op("End")_R(M) $；
+$ O subset.eq op("End")_R(M) ；$
 因此当 $O$ 极大时，
-$ O = op("End")_R(M) $。
+$ O = op("End")_R(M) 。$
 若 $R$ 是主理想整环，则 $M$ 作为 $R$-模是自由的，于是可以写成
-$ M = R y_1 plus.dot R y_n $；
+$ M = R y_1 plus.dot R y_n ；$
 从 $x_i$ 到 $y_i$ 的换基矩阵就把 $op("End")_R(M)$ 表示为 $op("End")_R(N) tilde.eq M_n(R)$ 的一个共轭。□
 
 == 习题
@@ -236,10 +236,10 @@ $op("nrd"): O arrow.r R$
 (b) 若 $O subset.eq O'$，证明 $O'^times sect O = O^times$。]
 
 #exer("10.4")[设 $O subset B$ 是 $F$-代数 $B$ 中的一个 $R$-序，并设 $R$ 是整闭的。证明
-$ F sect O = R $。]
+$ F sect O = R 。$]
 
 #exer("10.5")[设 $A_1, dots, A_r$ 是 $F$-代数，令
-$ B = A_1 times dots times A_r $。
+$ B = A_1 times dots times A_r 。$
 证明 $O subset.eq B$ 是一个 $R$-序，当且仅当 $O$ 是 $B$ 中的一个 $R$-格，且对于每个 $i$，$O sect A_i$ 是一个 $R$-序。]
 
 #exer("10.6")[设 $R$ 是整闭的。证明 $M_n(R)$ 是 $M_n(F)$ 中的极大 $R$-序。]
@@ -247,7 +247,7 @@ $ B = A_1 times dots times A_r $。
 #exer("10.7")[设
 $ B = (K, b | F) $
 是一个 $b in R$ 的四元数代数，且 $S$ 是 $K$ 中的一个 $R$-序。令
-$ O = S + S j $。
+$ O = S + S j 。$
 证明 $O$ 是 $B$ 中的一个 $R$-序。]
 
 #exer("10.8")[设 $R$ 是主理想整环，且 $O subset.eq B$ 是四元数代数 $B$ 中的一个 $R$-序。设 $alpha in O$，使得
@@ -271,32 +271,32 @@ $op("trd")(alpha^n) in R$。
 #exer("10.12")[设 $B = M_n(F)$，且 $I subset.eq B$ 是一个 $R$-格。令
 $ I^t = { alpha^t : alpha in I } $
 为转置格。证明
-$ O_L(I^t) = O_R(I) $。]
+$ O_L(I^t) = O_R(I) 。$]
 
 #exer("10.13")[设 $I,J subset.eq B$ 是 $R$-格。令 $I J$ 为由所有乘积 $alpha beta$（其中 $alpha in I$、$beta in J$）生成的 $B$ 的 $R$-子模；即
-$ I J := { sum_(i=1)^n alpha_i beta_i : alpha_i in I, beta_i in J } $。
+$ I J := { sum_(i=1)^n alpha_i beta_i : alpha_i in I, beta_i in J } 。$
 
 (a) 证明 $I J$ 是一个 $R$-格。
 
 (b) 设 $p$ 是 $R$ 的一个素理想。证明乘法与局部化相容，即
-$ (I J) tensor_R R_(p) = (I tensor_R R_(p))(J tensor_R R_(p)) subset.eq B_(p) = B $。]
+$ (I J) tensor_R R_(p) = (I tensor_R R_(p))(J tensor_R R_(p)) subset.eq B_(p) = B 。$]
 
 #exer("10.14")[设 $O subset.eq B$ 是 $F$-代数 $B$ 中的一个 $R$-序。
 
 (a) 证明
-$ O_L(O) = O_R(O) = O $。
+$ O_L(O) = O_R(O) = O 。$
 
 (b) 设 $alpha in B^times$，并令
-$ alpha O = { alpha beta : beta in O } $。
+$ alpha O = { alpha beta : beta in O } 。$
 证明 $alpha O$ 是一个 $R$-格，并且
-$ O_L(alpha O) = alpha O alpha^(-1) $。]
+$ O_L(alpha O) = alpha O alpha^(-1) 。$]
 
 #exer("10.15")[设 $O subset.eq B$ 是 $F$-代数 $B$ 中的一个 $R$-序。令 $gamma in O$，并设
 $ N : B^times arrow.r F^times $
 是一个乘法映射。证明
 $ gamma in O^times $
 当且仅当
-$ N(gamma) in R^times $；
+$ N(gamma) in R^times ；$
 特别地，如果 $B$ 带有标准对合，则
 $ gamma in O^times $
 当且仅当

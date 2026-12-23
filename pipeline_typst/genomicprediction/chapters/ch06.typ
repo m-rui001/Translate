@@ -798,9 +798,9 @@ table(columns: (0.55fr, 0.84fr, 1.68fr, 1.68fr),
 #eqn(none)[$ mu = frac(alpha, alpha + beta) \, phi.alt = alpha + beta . $]],
   [•], [Laplace 分布的 pdf 为下式。该分布的均值和方差分别为 0 和 2b²。
 #eqn(none)[$ f (x \; b) = frac(1, 2 b) exp med (- lr(|x|) / b) \, b > 0 \, - oo lt.eq x lt.eq oo . $]],
-  [•], [维度 p × p 的随机矩阵 Σ 服从参数为 v 和 S 的逆 Wishart 分布,记为 Σ ∼ IW(v, S),若其密度函数如下,其中 Γ\_p(v/2) 是多元 gamma 函数,v \> 0,Σ 和 S 是正定矩阵。该分布的均值矩阵为 $frac(bold(S), v - p - 1)$。
+  [•], [维度 p × p 的随机矩阵 Σ 服从参数为 v 和 S 的逆 Wishart 分布,记为 Σ ∼ IW(v, S),若其密度函数如下,其中 $Gamma_p (v / 2)$ 是多元 gamma 函数, $v > 0$, $Sigma$ 和 $S$ 是正定矩阵。该分布的均值矩阵为 $frac(bold(S), v - p - 1)$。
 #eqn(none)[$ f (bold(Sigma)) = frac(1, 2^(frac(v p, 2)) Gamma_p (v \/ 2)) lr(|bold(S)|)^(v / 2) lr(|bold(Sigma)|)^(- frac(v + p + 1, 2)) exp [- 1 / 2 "tr" (bold(S) bold(Sigma)^(- 1))] \, $]],
-  [•], [(p × q) 随机矩阵 Z 服从矩阵参数为 M(p × q)、U(p × p) 和 V(q × q) 的矩阵正态分布,Z ∼ MN\_(p, q)(M, U, V),若其密度为
+  [•], [(p × q) 随机矩阵 Z 服从矩阵参数为 M(p × q)、U(p × p) 和 V(q × q) 的矩阵正态分布,$Z tilde.op "MN"_(p, q)(M, U, V)$, 若其密度为
 #eqn(none)[$ f (bold(Z) \| bold(M) \, bold(U) \, bold(V)) = frac(exp {- 1 / 2 "tr" [bold(V)^(- 1) (bold(Z) - bold(M))^("T") bold(U)^(- 1) (bold(Z) - bold(M))]}, (2 pi)^(p q \/ 2) lr(|bold(V)|)^(p \/ 2) lr(|bold(U)|)^(q \/ 2)) . $]],
 )
 
@@ -816,15 +816,15 @@ table(columns: (0.55fr, 0.84fr, 1.68fr, 1.68fr),
 
 #eqn(none)[$ 1 / n sum_(j = 1)^n "Var" (y_j) = 1 / n sum_(j = 1)^n "Var" (bold(x)_j^("T") bold(beta)_0) + sigma^2 = 1 / n "tr" (bold(X) bold(X)^("T")) sigma_beta^2 + sigma^2 = V_M + V_epsilon.alt . $]
 
-然后,通过令 $R_1^2$ 为标记先验解释的总方差(V\_y)比例,$V_M = R_1^2 V_y$,并将 V\_M 中的 $sigma_beta^2$ 替换为其先验众数 $frac(S_beta, v_beta + 2)$,可得
+然后,通过令 $R_1^2$ 为标记先验解释的总方差（$V_y$）比例, $V_M = R_1^2 V_y$, 并将 $V_M$ 中的 $sigma_beta^2$ 替换为其先验众数 $frac(S_beta, v_beta + 2)$,可得
 
 #eqn(none)[$ 1 / n "tr" (bold(X) bold(X)^("T")) (frac(S_beta, v_beta + 2) med) = R_1^2 upright(bold(V))_y . $]
 
-由此,一旦设定 v\_β 的值,尺度参数由下式给出:
+由此,一旦设定 $v_beta$ 的值,尺度参数由下式给出:
 
 #eqn(none)[$ S_beta = frac(R_1^2 upright(bold(V))_y, 1 / n "tr" (bold(X) bold(X)^("T"))) (v_beta + 2) . $]
 
-形状参数的常用值为 v\_β = 5,解释方差比例值为 $R_1^2 = 0.5$。
+形状参数的常用值为 $v_beta = 5$, 解释方差比例值为 $R_1^2 = 0.5$。
 
 由于模型只有两个预测变量,且 $R_1^2$ 设为标记先验解释的总方差比例,对应的误差先验解释比例为 $R_2^2 = 1 - R_1^2$。然后,与之前所做类似,一旦 σ² 先验分布的形状参数 v 有值,尺度参数的值由下式给出:
 

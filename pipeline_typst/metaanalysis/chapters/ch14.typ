@@ -4,6 +4,8 @@
 = 第四部分　实用工具
 
 
+#counter("chap").update(14)
+#counter(math.equation).update(0)
 = 第 14 章　功效分析 <power>
 
 #fig-block((image("../figures/ch14_ch14-0003_power_analysis.jpg", width: 100%),), none)
@@ -76,13 +78,13 @@ $ "Power" &= 1-β \ &= 1-Φ(c_(α)-z)+Φ(-c_(α)-z) \ &= 1-Φ(1.96-z)+Φ(-1.96-z
 #callout("boxdmetar", [#strong[“power.analysis”功能]])[
 #v(4.0mm)
 
-`power.analysis` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`power.analysis` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 #v(2.0mm)
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/power.analysis.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{ggplot2}] 包已安装并加载。
++ 确保 #strong[ggplot2] 包已安装并加载。
 ]
 
 `power.analysis` 函数包含以下参数：
@@ -153,11 +155,11 @@ $ σ^*_(θ) = sqrt(2× frac(σ^2_(θ), K)) $ <eq-pow8>
 #callout("boxdmetar", [#strong[“power.analysis.subgroup”函数]])[
 #v(2.0mm)
 
-`power.analysis.subgroup` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`power.analysis.subgroup` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/power.analysis.subgroup.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
-+ 确保 #strong[{ggplot2}] 包已安装并加载。
++ 确保 #strong[ggplot2] 包已安装并加载。
 ]
 
 假设我们预计第一组的效果为 SMD = 0.3，标准误差为 0.13，而第二组的效果为 SMD = 0.66，标准误差为 0.14。我们可以使用这些假设作为函数调用的输入：

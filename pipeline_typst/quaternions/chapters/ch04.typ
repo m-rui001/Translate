@@ -19,13 +19,13 @@ $ Q(x_1 e_1 + dots + x_n e_n) = Q(x_1, ..., x_n) = a_1 x_1^2 + dots + a_n x_n^2 
 
 其中 $a_i in F$。我们将 $Q$ 的判别式定义为下列良定义的乘积：
 
-$ disc(Q) := (a_1 dots a_n)/(2^n) in F/F^(times 2) $。
+$ disc(Q) := (a_1 dots a_n)/(2^n) in F/F^(times 2) 。$
 
 （因子 $2^n$ 是为了与更一般的概念保持一致；虽然有些烦人，但并无实质影响。）如果一个二次型的判别式非零，就称其为非退化的。约化范数二次型 (4.1.1) 在基 $1, i, j, k$ 下已经是对角的，并且由于 $a,b ne 0$，它是非退化的。
 
 从 $Q$ 到另一个二次型 $Q': V' arrow.r F$ 的相似是一个二元组 $(f,u)$，其中 $f: V tilde.eq V'$ 是一个 $F$-线性同构，且 $u in F^times$，满足对所有 $x in V$ 都有 $Q'(f(x)) = u Q(x)$。等距是相似因子 $u=1$ 的相似。$Q$ 的正交群是 $Q$ 的自等距所成的群，即
 
-$ O(Q)(F) := { f in Aut_F(V) : Q(f(x)) = Q(x) " for all " x in V } $。
+$ O(Q)(F) := { f in Aut_F(V) : Q(f(x)) = Q(x) " for all " x in V } 。$
 
 一个等距 $f in O(Q)(F)$ 如果满足 $det f = 1$，就称为特殊的；$Q$ 的特殊正交群是特殊等距所成的群。
 
@@ -77,11 +77,11 @@ $ Q(x_1 e_1 + dots + x_n e_n) = sum_(i=1)^n Q(e_i) x_i^2 + sum_(i<j) T(e_i,e_j) 
 
 $Q$ 在基 $e_i$ 下的 Gram 矩阵是下列（对称）矩阵：
 
-$ [T] := (T(e_i,e_j))_(i,j) in M_n(F) $。
+$ [T] := (T(e_i,e_j))_(i,j) in M_n(F) 。$
 
 于是，对 $x,y in V tilde.eq F^n$（视为列向量），有
 
-$ T(x,y) = x^t [T] y $。
+$ T(x,y) = x^t [T] y 。$
 
 在基变换 $A in GL_n(F)$ 下，若 $e'_i = A e_i$，则基 $e'_i$ 下的 Gram 矩阵 $[T]'$ 满足
 
@@ -89,17 +89,17 @@ $ T(x,y) = x^t [T] y $。
 
 #defn("4.2.4")[从二次型 $Q: V arrow.r F$ 到二次型 $Q': V' arrow.r F$ 的相似是一个二元组 $(f,u)$，其中 $f: V tilde.eq V'$ 是一个 $F$-线性同构，且 $u in F^times$，满足对所有 $x in V$ 都有 $Q'(f(x)) = u Q(x)$，即满足交换图表
 
-$ Q' dot f = u dot Q $。
+$ Q' dot f = u dot Q 。$
 
 在相似 $(f,u)$ 中，标量 $u$ 称为该相似的相似因子。二次型的等距（或二次空间的同构）是相似因子 $u=1$ 的相似；在此情形下我们写作 $Q tilde.eq Q'$。]
 
 #defn("4.2.6")[二次型 $Q$ 的一般正交群（或相似群）是 $Q$ 的自相似在复合运算下所成的群：
 
-$ G O(Q)(F) := { (f,u) in Aut_F(V) times F^times : Q(f(x)) = u Q(x) " for all " x in V } $；
+$ G O(Q)(F) := { (f,u) in Aut_F(V) times F^times : Q(f(x)) = u Q(x) " for all " x in V } ；$
 
 $Q$ 的正交群是 $Q$ 的自等距所成的群，即
 
-$ O(Q)(F) := { f in Aut_F(V) : Q(f(x)) = Q(x) " for all " x in V } $。]
+$ O(Q)(F) := { f in Aut_F(V) : Q(f(x)) = Q(x) " for all " x in V } 。$]
 
 #rem("4.2.7")[相似允许目标 $F$ 作为一维 $F$-向量空间发生同构。当我们在 $RR$ 上的向量空间中使用通常的欧几里得范数型来度量长度时，等距的概念便由此而来：相似允许这些长度按同一比例缩放（例如相似三角形）。]
 
@@ -137,7 +137,7 @@ $ T(alpha,beta) = (alpha+beta)(overline(alpha)+overline(beta)) - alpha overline(
 
 是双线性的，并且
 
-$ T(alpha,beta) = trd(alpha overline(beta)) = trd(alpha (trd(beta)-beta)) = trd(alpha) trd(beta) - trd(alpha beta) $。 (4.2.15)
+$ T(alpha,beta) = trd(alpha overline(beta)) = trd(alpha (trd(beta)-beta)) = trd(alpha) trd(beta) - trd(alpha beta) 。$ (4.2.15)
 
 所以，$alpha, beta in B$ 关于 $op("nrd")$ 正交，当且仅当
 

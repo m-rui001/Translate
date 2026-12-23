@@ -225,7 +225,7 @@ c) 完全网络中所有成员获得相同价值，而在 $n$ 节点星形网络
 
 例如，你可以试验参数值，看能否对 20 世纪 80 年代到 2020 年代美国收入不平等大幅上升（图 13.15）给出一个一致解释。
 
-使用第 13 章导言所述并在图 13.16 总结的整个经济模型，参考以下交互应用：\#link("https://bowles-halliday.github.io/bh-textbook//graphs/fig15-15.html")[https://bowles-halliday.github.io/bh-textbook//graphs/fig15-15.html]。
+使用第 13 章导言所述并在图 13.16 总结的整个经济模型，参考以下交互应用：#link("https://bowles-halliday.github.io/bh-textbook//graphs/fig15-15.html")[https://bowles-halliday.github.io/bh-textbook//graphs/fig15-15.html]。
 
 参数含义如下：$B$：失业救济；$rho$：资本机会成本；$gamma$：每小时产出（等于生产一单位所需劳动时间的倒数）；$b$：进入壁垒；$t$：终止概率；$u$：努力负效用。
 

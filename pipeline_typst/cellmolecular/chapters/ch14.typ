@@ -126,7 +126,7 @@
   )
 ]
 
-#tabcap([表 14.1　真核重复 DNA 的类别、性质及一些功能。VNTR：可变数目串联重复。])
+#tabcap([VNTR：可变数目串联重复。])
 
 该表比较重复序列 DNA 的性质（长度、拷贝数、功能、占基因组百分比、在基因组中位置等）。真核基因组大部分由重复 DNA 组成，转座子可占基因组的 80%——这令人惊讶！接下来我们聚焦不同种类转座元件。
 
@@ -272,7 +272,8 @@ Mu 噬菌体的三种生活方式选择在接下来几页说明。图 14.15 说�
 
 表 14.2 总结不同类别和类型转座元件代表的基因组分布和比例。
 
-#block(above: 0.8em, below: 0.4em)[
+#block(breakable: false)[
+#block(above: 0.4em, below: 0.2em)[
   #set par(first-line-indent: 0pt)
   #align(center)[
     #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", size: 10.4pt)[表 14.2　不同生物中 DNA 与 RNA 转座子的比例]
@@ -301,39 +302,42 @@ Mu 噬菌体的三种生活方式选择在接下来几页说明。图 14.15 说�
     [水稻（*O. sativa*）], [~15%], [~1%], [~85%], [~5%], [~6%],
   )
 ]
+]
 
-#tabcap([表 14.2　不同生物中 DNA 与 RNA 转座子的比例。该表证实细菌转座子相对较少，而真核生物转座子负荷差异很大（占基因组 DNA 百分比从低至 4% 到超过 70%）。])
+#tabcap([该表证实细菌转座子相对较少，而真核生物转座子负荷差异很大（占基因组 DNA 百分比从低至 4% 到超过 70%）。])
 
 表 14.3 按类别、亚型、大小、基因组分布、转座机制、自然界中的分布及其他独特特征总结转座元件。
 
-#block(above: 0.8em, below: 0.4em)[
+#block(breakable: false)[
+#block(above: 0.4em, below: 0.2em)[
   #set par(first-line-indent: 0pt)
   #align(center)[
     #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", size: 10.4pt)[表 14.3　转座元件的类型、特征与分布]
   ]
 ]
 
-#block(width: 98%, breakable: false)[
-  #set par(first-line-indent: 0pt, leading: 0.68em, spacing: 0.3em)
-  #set text(size: 7.9pt)
+#block(width: 100%, breakable: false)[
+  #set par(first-line-indent: 0pt, leading: 0.68em, spacing: 0.3em, justify: false)
+  #set text(size: 7.4pt)
   #table(
-    columns: (0.13fr, 0.12fr, 0.15fr, 0.14fr, 0.17fr, 0.1fr, 0.09fr, 0.1fr),
-    stroke: (x, y) => if y == 0 { (bottom: 0.8pt + black) } else { none },
-    inset: (x: 0.22em, y: 0.25em),
+    columns: (0.17fr, 0.11fr, 0.115fr, 0.1fr, 0.14fr, 0.105fr, 0.095fr, 0.155fr),
+    stroke: (x, y) => if y == 0 { (bottom: 0.8pt + black) } else if x > 0 { (left: 0.25pt + luma(170)) } else { none },
+    inset: (x: 0.28em, y: 0.28em),
     align: (left + top, left + top, left + top, left + top, left + top, left + top, left + top, left + top),
     table.header([*类别*], [*类型*], [*亚型*], [*移动基础*], [*生物分布*], [*例子*], [*占全基因组*], [*长度 / 位置*]),
     [原核移动元件], [DNA 转座子], [IS（插入序列）], [剪切粘贴], [大肠杆菌], [IS1、IS2、IS3……], [3%], [1000–2000 bp / 基因间 DNA；通常插入位点特异],
     [], [], [复合 Tn], [剪切粘贴], [大肠杆菌], [Tn5], [], [~5900 bp / 抗生素抗性基因来源],
     [], [], [复杂 Tn], [复制、共整合形成], [大肠杆菌], [Mu], [], [~37 Kbp / 可作噬菌体或转座子],
-    [真核 II 类（DNA）转座子：通过 DNA 中间体移动], [DNA 转座子], [—], [剪切粘贴], [黑腹果蝇、秀丽隐杆线虫、玉米、人类], [P 元件、Mariner；Tc1（Mariner）；Ac、Ds；Mariner], [±1%–12%–40%–2.5%], [1000–7000 bp / 分散],
+    [真核 II 类（DNA）转座子：通过 DNA 中间体移动], [DNA 转座子], [—], [剪切粘贴], [黑腹果蝇、秀丽隐杆线虫、玉米、人类], [P 元件、Mariner；Tc1（Mariner）；Ac、Ds；Mariner], [±1%–#h(0pt, weak: true)12%–#h(0pt, weak: true)40%–#h(0pt, weak: true)2.5%], [1000–7000 bp / 分散],
     [], [], [—], [复制、共整合形成], [水稻等（植物、细菌）], [微型反向重复转座元件（MITEs）], [~6%（水稻）], [低于 500 bp / 多与基因相关；转录为小 RNA],
-    [真核 I 类（RNA）转座子：通过 RNA 中间体移动], [逆转录转座子、逆转座子], [LTR 逆转录转座子], [逆转录与整合（原拷贝不切除）], [酵母、果蝇、人类], [Ty；Copia；L1], [~3%、~3%、~5%], [至 7000 bp / 分散（类似逆转录病毒但无包膜蛋白基因）],
+    [真核 I 类（RNA）转座子：通过 RNA 中间体移动], [逆转录转座子、逆转座子], [LTR 逆转录转座子], [逆转录与整合（原拷贝不切除）], [酵母、果蝇、人类], [Ty；Copia；L1], [~3%、#h(0pt, weak: true)~3%、#h(0pt, weak: true)~5%], [至 7000 bp / 分散（类似逆转录病毒但无包膜蛋白基因）],
     [], [], [LINE（非 LTR）], [], [玉米], [Cin-1], [~45%], [~6000 bp / 基因间],
     [], [], [SINE（非 LTR）], [], [人类], [Alu], [~40%], [80–400 bp / 分散],
   )
 ]
+]
 
-#tabcap([表 14.3　转座元件的类型、特征与基因组分布。DNA 转座子可通过剪切粘贴或复制性转座移动；逆转录转座子需其转录本逆转录为 cDNA 并翻译成整合所需的酶才活跃。许多转座子已被突变或其他因素沉默。活跃的真核 I 类或 II 类转座子要么自主，要么非自主；自主转座子具有转座所需全部结构特征（如玉米 Ac 元件），非自主转座子缺少或不能转录一个或多个移动所需酶基因（如玉米 Ds 元件），但可借助活跃转座的自主元件提供的缺失酶而移动。])
+#tabcap([DNA 转座子可通过剪切粘贴或复制性转座移动；逆转录转座子需其转录本逆转录为 cDNA 并翻译成整合所需的酶才活跃。许多转座子已被突变或其他因素沉默。活跃的真核 I 类或 II 类转座子要么自主，要么非自主；自主转座子具有转座所需全部结构特征（如玉米 Ac 元件），非自主转座子缺少或不能转录一个或多个移动所需酶基因（如玉米 Ds 元件），但可借助活跃转座的自主元件提供的缺失酶而移动。])
 
 从上面两表可得出以下结论：
 

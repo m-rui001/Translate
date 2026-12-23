@@ -71,7 +71,7 @@
       出版：Society for Transparency, Openness, and Replication in Kinesiology（STORK） \
       2021 年 \
       ISBN：978-0-578-93236-1 \
-      DOI：\#link("https://doi.org/10.51224/B1000")[https://doi.org/10.51224/B1000] \
+      DOI：#link("https://doi.org/10.51224/B1000")[https://doi.org/10.51224/B1000] \
       原文采用知识共享署名 4.0 国际许可协议（CC BY 4.0）。 \
       中译本由坟头草翻译；原文版权归原作者与出版者所有。 \
       \  \

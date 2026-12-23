@@ -25,16 +25,16 @@
 
   // ---- 背景色块（仅面板 2、3）----
   if overlay == "two" {
-    draw.rect((dx - 0.05, -1.06), (dx + 6.5, -0.28), fill: rgb(240, 160, 160).transparentize(55%), stroke: none)
-    draw.rect((dx - 0.05, -6.5), (dx + 6.5, -1.25), fill: rgb(70, 130, 200).transparentize(72%), stroke: none)
+    draw.rect((dx - 0.05, -1.06), (dx + 4.2, -0.28), fill: rgb(240, 160, 160).transparentize(55%), stroke: none)
+    draw.rect((dx - 0.05, -5.25), (dx + 4.2, -1.25), fill: rgb(70, 130, 200).transparentize(72%), stroke: none)
   }
   if overlay == "three" {
     draw.rect((dx - 0.05, -1.43), (dx + 2.85, -0.28), fill: rgb(240, 160, 160).transparentize(55%), stroke: none)
-    draw.rect((dx + 2.6, -0.95), (dx + 6.5, -0.1), fill: rgb(90, 190, 200).transparentize(55%), stroke: none)
+    draw.rect((dx + 2.6, -0.95), (dx + 4.2, -0.1), fill: rgb(90, 190, 200).transparentize(55%), stroke: none)
     draw.rect((dx - 0.05, -5.3), (dx + 3.15, -1.2), fill: rgb(210, 120, 100).transparentize(60%), stroke: none)
-    draw.rect((dx + 2.9, -4.2), (dx + 6.5, -1.2), fill: rgb(120, 170, 110).transparentize(58%), stroke: none)
-    draw.rect((dx - 0.05, -6.4), (dx + 2.35, -4.0), fill: rgb(235, 150, 160).transparentize(58%), stroke: none)
-    draw.rect((dx + 2.35, -6.4), (dx + 6.5, -4.0), fill: rgb(150, 150, 160).transparentize(58%), stroke: none)
+    draw.rect((dx + 2.9, -4.2), (dx + 4.2, -1.2), fill: rgb(120, 170, 110).transparentize(58%), stroke: none)
+    draw.rect((dx - 0.05, -5.25), (dx + 2.35, -4.0), fill: rgb(235, 150, 160).transparentize(58%), stroke: none)
+    draw.rect((dx + 2.35, -5.25), (dx + 4.2, -4.0), fill: rgb(150, 150, 160).transparentize(58%), stroke: none)
   }
 
   // ---- 连线（先画线，再画框）----
@@ -53,35 +53,35 @@
   // ---- 节点 ----
   // toggle 小方框
   draw.rect((dx - 0.02, -0.32), (dx + 0.32, -0.02), radius: 0.05, stroke: 0.9pt + luma(35), fill: white)
-  drawbox(0.45, 0.0, 1.45, 0.34, "loadmess 1000")
-  drawbox(0.85, 0.68, 0.66, 0.34, "1000", size: 6.8pt)
+  drawbox(0.40, 0.0, 1.70, 0.34, "loadmess 1000")
+  drawbox(0.85, 0.68, 0.72, 0.34, "1000", size: 6.8pt)
   draw.line((dx + 0.9, -0.72), (dx + 0.9, -0.92), (dx + 0.98, -0.82), (dx + 0.9, -0.72), stroke: 0.4pt + luma(35), fill: luma(35))
-  drawbox(0.22, 1.18, 0.66, 0.34, "metro", size: 6.6pt)
+  drawbox(0.22, 1.18, 0.75, 0.34, "metro", size: 6.6pt)
   drawbox(0.12, 1.8, 1.25, 0.34, "t 60 b", size: 6.8pt)
-  drawbox(2.68, 2.35, 1.12, 0.34, "random 100", size: 6.6pt)
-  drawbox(2.9, 2.9, 0.7, 0.34, "/ 100.", size: 6.6pt)
+  drawbox(2.46, 2.35, 1.35, 0.34, "random 100", size: 6.6pt)
+  drawbox(2.75, 2.9, 1.00, 0.34, "/ 100.", size: 6.6pt)
   drawbox(2.65, 3.45, 1.18, 0.34, "* 1.", size: 6.6pt)
-  drawbox(0.2, 3.66, 1.78, 0.38, "makenote 120 500", size: 6.4pt)
-  drawbox(0.42, 4.6, 0.96, 0.34, "noteout 1", size: 6.4pt)
+  drawbox(0.05, 3.66, 2.10, 0.38, "makenote 120 500", size: 6.4pt)
+  drawbox(0.30, 4.6, 1.20, 0.34, "noteout 1", size: 6.4pt)
 
   // ---- 标注（面板 2、3；中文化）----
   if annot {
-    draw.content((dx - 0.25, 0.16), anchor: "east", text(size: 6.8pt, fill: c-red, font: ("Noto Sans SC",), [开关]))
-    draw.content((dx + 1.95, 0.18), anchor: "east", text(size: 7.0pt, fill: c-red, font: ("Noto Sans SC",), [人类]))
-    draw.content((dx + 1.55, 0.78), anchor: "east", text(size: 6.8pt, fill: c-red, font: ("Noto Sans SC",), [整数]))
-    draw.content((dx + 2.1, 1.35), anchor: "east", text(size: 7.0pt, fill: c-blue, font: ("Noto Sans SC",), [非人类]))
-    draw.content((dx - 0.6, 1.85), anchor: "east", text(size: 6.8pt, fill: c-blue, font: ("Noto Sans SC",), [触发器]))
+    draw.content((dx - 0.25, -0.17), anchor: "east", text(size: 6.8pt, fill: c-red, font: ("Noto Sans SC",), [开关]))
+    draw.content((dx + 1.25, 0.34), anchor: "center", text(size: 7.0pt, fill: c-red, font: ("Noto Sans SC",), [人类]))
+    draw.content((dx + 1.72, -0.85), anchor: "west", text(size: 6.8pt, fill: c-red, font: ("Noto Sans SC",), [整数]))
+    draw.content((dx + 1.05, -1.35), anchor: "west", text(size: 6.8pt, fill: c-blue, font: ("Noto Sans SC",), [触发器]))
+    draw.content((dx + 1.05, -1.68), anchor: "west", text(size: 7.0pt, fill: c-blue, font: ("Noto Sans SC",), [非人类]))
   }
 }
 
-#let fig61() = canvas(length: 22cm, {
+#let fig61() = canvas(length: 1.25cm, {
   import draw: *
-  max-panel(0.35)
-  max-panel(7.6, overlay: "two", annot: true)
-  max-panel(14.85, overlay: "three")
-  content((0.3, 5.55), anchor: "west", text(size: 9pt, weight: "bold", fill: luma(45), "(a)"))
-  content((7.55, 5.55), anchor: "west", text(size: 9pt, weight: "bold", fill: luma(45), "(b)"))
-  content((14.8, 5.55), anchor: "west", text(size: 9pt, weight: "bold", fill: luma(45), "(c)"))
+  max-panel(0.3)
+  max-panel(5.3, overlay: "two", annot: true)
+  max-panel(10.3, overlay: "three")
+  content((0.25, 0.72), anchor: "west", text(size: 9pt, weight: "bold", fill: luma(45), "(a)"))
+  content((5.25, 0.72), anchor: "west", text(size: 9pt, weight: "bold", fill: luma(45), "(b)"))
+  content((10.25, 0.72), anchor: "west", text(size: 9pt, weight: "bold", fill: luma(45), "(c)"))
 })
 
 // ---------- 图 6.4：三种 Max 使用技术的交叉轴 ----------

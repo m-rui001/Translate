@@ -38,6 +38,7 @@
           first-line-indent: (amount: 2em, all: true))
   set heading(numbering: "1.1")
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"))
+  show heading: set block(sticky: true)
   show raw: set text(font: ("DejaVu Sans Mono", "Consolas", "Noto Sans SC"), size: 8.2pt)
   show raw.where(block: true): set par(first-line-indent: 0pt, leading: 0.6em, spacing: 0.55em)
   show math.equation: set text(font: ("New Computer Modern Math", "Times New Roman"))

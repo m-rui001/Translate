@@ -171,7 +171,7 @@
   "6.21": ("figures/fig-6-21.png", 81.6%),
   "7.1": ("figures/fig-7-1.png", 81.6%),
   "7.2": ("figures/fig-7-2.png", 81.6%),
-  "7.3": ("figures/fig-7-3.png", 57.9%),
+  "7.3": ("figures/fig-7-3.png", 54%),
   "7.4": ("figures/fig-7-4.png", 81.6%),
   "7.5": ("figures/fig-7-5.png", 82.0%),
   "7.6": ("figures/fig-7-6.png", 81.6%),

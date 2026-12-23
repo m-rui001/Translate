@@ -36,33 +36,33 @@
   line(T, R, B, close: true, fill: grey, stroke: 0.7pt + luma(20))
   line(T, B, stroke: 0.55pt + luma(20))
   content((0, 1.5), text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt)[目标人群], anchor: "center")
-  content((-0.92, 0.95), text(font: ("Times New Roman", "Noto Serif SC"), size: 10pt)[处理组], anchor: "center")
-  content((0.92, 0.95), text(font: ("Times New Roman", "Noto Serif SC"), size: 10pt)[未处理组], anchor: "center")
+  content((-1.15, 0.90), text(font: ("Times New Roman", "Noto Serif SC"), size: 10pt)[处理组], anchor: "center")
+  content((1.15, 0.90), text(font: ("Times New Roman", "Noto Serif SC"), size: 10pt)[未处理组], anchor: "center")
 
   // 两条分叉箭头：左侧因果，右侧关联
   line((-0.16, 0.14), (-0.66, -0.28), stroke: 0.7pt + luma(20), mark: (end: "stealth", scale: 0.62))
   line((0.16, 0.14), (0.66, -0.28), stroke: 0.7pt + luma(20), mark: (end: "stealth", scale: 0.62))
-  content((-0.86, -0.46), text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt)[因果], anchor: "center")
-  content((0.86, -0.46), text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt)[关联], anchor: "center")
+  content((-0.95, -0.58), text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt)[因果], anchor: "center")
+  content((0.95, -0.58), text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt)[关联], anchor: "center")
 
   // 左下：因果对比 —— 反事实均值 E[Y^(a=1)] 与 E[Y^(a=0)]
   let dia(cx, cy, r, fillc) = line((cx, cy + r), (cx + r, cy), (cx, cy - r), (cx - r, cy), close: true, fill: fillc, stroke: 0.7pt + luma(20))
-  dia(-2.75, -1.38, 0.40, light)
-  dia(-1.15, -1.38, 0.40, grey)
-  content((-1.95, -1.38), text(size: 8pt)[对比], anchor: "center")
-  content((-2.75, -2.02), $E[Y^(a=1)]$, anchor: "center")
-  content((-1.15, -2.02), $E[Y^(a=0)]$, anchor: "center")
+  dia(-3.15, -1.38, 0.40, light)
+  dia(-1.50, -1.38, 0.40, grey)
+  content((-2.325, -1.38), text(size: 8pt)[对比], anchor: "center")
+  content((-3.15, -2.02), $E[Y^(a=1)]$, anchor: "center")
+  content((-1.50, -2.02), $E[Y^(a=0)]$, anchor: "center")
 
   // 右下：关联对比 —— 处理组与未处理组的条件均值，分别为菱形的左/右半
-  let cx = 1.15; let cy = -1.38; let rr = 0.40
+  let cx = 1.10; let cy = -1.38; let rr = 0.40
   line((cx, cy + rr), (cx - rr, cy), (cx, cy - rr), close: true, fill: light, stroke: 0.7pt + luma(20))
   line((cx, cy + rr), (cx, cy - rr), stroke: 0.55pt + luma(20))
-  let cx2 = 2.75
+  let cx2 = 3.60
   line((cx2, cy + rr), (cx2 + rr, cy), (cx2, cy - rr), close: true, fill: grey, stroke: 0.7pt + luma(20))
   line((cx2, cy + rr), (cx2, cy - rr), stroke: 0.55pt + luma(20))
-  content((1.95, -1.38), text(size: 8pt)[对比], anchor: "center")
-  content((1.15, -2.02), $E[Y | A = 1]$, anchor: "center")
-  content((2.75, -2.02), $E[Y | A = 0]$, anchor: "center")
+  content((2.35, -1.38), text(size: 8pt)[对比], anchor: "center")
+  content((1.10, -2.02), $E[Y | A = 1]$, anchor: "center")
+  content((3.60, -2.02), $E[Y | A = 0]$, anchor: "center")
 })
 
 // ---------- 图 6.1 / 7.1：L 同时作用于 A 与 Y ----------

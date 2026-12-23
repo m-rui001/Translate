@@ -223,7 +223,7 @@ $N$ 是振幅衰减到原来的 $x$ 倍所需的周期数。
 
 #eqn("E.2")[$ cosh x = (e^x + e^(-x))/2; quad sinh x = (e^x - e^(-x))/2 $]
 
-#eqn("E.3")[$ tanh x = (e^x - e^(-x))/(e^x + e^(-x)) = (e^(2)x} - 1)/(e^(2)x} + 1); quad coth x = 1/(tanh x) $]
+#eqn("E.3")[$ tanh x = (e^x - e^(-x))/(e^x + e^(-x)) = (e^(2x) - 1)/(e^(2x) + 1); quad coth x = 1/(tanh x) $]
 
 === 级数展开
 

@@ -99,7 +99,7 @@ upright(bold(y)) \[ n \] = upright(bold(g)) \( upright(bold(x)) \[ n \] \, uprig
 
 下面是闭环系统最大特征值（实部）随 $k .$ 变化的图像。只有当该最大值小于零时，系统才是稳定的。你会发现，镇定性的 $k$ 集合是一个不连通的集合。
 
-#ufig-box([#image("data/static_feedback_disconnected.svg", width: 80%)], caption: none)
+#ufig-box([#image("data/static_feedback_disconnected.svg", width: 80%)], caption: [闭环系统最大特征值（实部）随 $k$ 变化的曲线。只有当该最大值小于零时，系统才是稳定的；可见能镇定系统的 $k$ 集合是不连通的。])
 ]
 
 这个问题是 NP-hard 的，并不意味着我们在实践中找不到好的控制器。强化学习领域最近的一些成果已经提醒了我们这一点。我们不应指望存在一个对所有问题实例都高效的全局最优算法；但我们绝对应该继续研究这个问题。也许机器人在真实世界中实际会遇到的那类问题，要比一般情形简单一些（线性系统中那些标准的最坏情况例子，例如极点与零点交错分布的情形，确实让人感觉有些刻意，在实践中不太可能出现）。
@@ -153,7 +153,7 @@ $upright(bold(b)) \[ n \] in cal(B) \[ n \] subset Delta^(\| S \|)$ 其中 $Delt
 #ubox("例", [奶酪迷宫（Cheeze Maze）])[
 POMDP 领域一个经典的简单例子是“奶酪迷宫”\[209\]（虽然它算不上真正的迷宫）。机器鼠每次可以移动一格，观测就是下图地图上标注的整数标签。目标是阴影区域。
 
-#ufig-box([#image("figures/cheesemaze.png", width: 50%)], caption: none)
+#ufig-box([#image("figures/cheesemaze.png", width: 50%)], caption: [奶酪迷宫：机器鼠每次可移动一格，观测为地图上标注的整数，目标为阴影区域。])
 
 想象你被放在迷宫中一个（均匀）随机位置。你知道地图，但不知道自己的位置。你会用什么策略导航到目标？如果你的初始观测是 5，你就面临一个抉择……你是乐观地尝试向下移动（指望能找到目标？），还是向上移动去看是 1、3 还是 4？如果你的初始观测是 2 呢？
 

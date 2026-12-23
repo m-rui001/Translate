@@ -7,7 +7,7 @@
   (3.7 + 1.72 * calc.cos(t), 2.85 + 1.30 * calc.sin(t))
 })
 
-= 第 9 章　是时候“心神漫游”了：心智游移与直觉心理模式
+= 第 9 章　是时候“心神漫游”了：心智游移与#box[直觉心理模式]
 
 #authorline[Óscar F. Gonçalves、Mariana Rachel Dias da Silva]
 

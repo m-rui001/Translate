@@ -73,7 +73,7 @@ the projection matrix and the camera basis right (gData.view[0].xyz), up
 来自视图矩阵;若视图与投影矩阵在 GPU 上仅作为单个矩阵提供……
 
 #fig([图 14-3], [可视化几何实例索引（左）与三角形重心坐标（右），有助于测试主光线追踪是否正常。], image("../figures/ch14_fig03.png", width: 11.98cm))
-相交几何(InstanceIndex())与三角形重心坐标(#h(0pt, weak: true);BuiltInTriangleIntersectionAttributes#h(0pt, weak: true);)……
+相交几何(InstanceIndex())与三角形重心坐标(BuiltInTriangleIntersectionAttributes)……
 
 #heading(level: 3)[14.3.3　加载几何与材质属性]
 主光线已能遍历加速结构并与场景几何求交，下一步是加载被交表面的几何与材质属性。示例在光线追踪与光栅化中都用无绑定方式访问 GPU 资源：用一组包含场景全部几何与材质数据的线性缓冲，并标记为任何着色器调用可访问。光线追踪的主要区别是几何的索引与顶点数据（位置、纹理坐标、法线）须在着色器中显式加载并手动插值。为此把几何与材质数据的缓冲索引编码存入每个 TLAS 几何实例描述符的 24 位实例 ID 参数：如图 14-4，包含几何索引与顶点数据数组的缓冲索引打包进实例 ID 高 14 位，材质索引打包进低 10 位（限制唯一几何与材质条目数分别为 16,384 与 1,024）。最近（或任意）命中着色器用 InstanceID() 读取编码值、解码并加载对应材质与几何数据。清单 14-2 给出两个互补 HLSL 函数。
@@ -81,7 +81,7 @@ the projection matrix and the camera basis right (gData.view[0].xyz), up
 #fig([图 14-4], [使用编码实例 ID 的无绑定几何与材质数据访问。], image("../figures/ch14_fig04.png", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 14-2　Listing 14-2. 编码与解码几何、材质索引的 HLSL。]
+清单 14-2　编码与解码几何、材质索引的 HLSL。]
 ```
   inline uint packInstanceID(uint materialID , uint geometryID) {
      return ((geometryID & 0x3FFF) << 10) | (materialID & 0x3FF);
@@ -106,7 +106,7 @@ the projection matrix and the camera basis right (gData.view[0].xyz), up
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 14-3　每个路径追踪器核心都有随机数生成器（RNG）。路径追踪器模拟光传输时，材质、光源、程序化纹理等采样都需随机数。长周期的高质量 RNG 是路径追踪的关键工具，确保每个样本都朝降低噪声、提高渲染方程近似且无偏的方向有效推进。我们依赖伪随机数——统计性质与真随机数相同，由单一初始种子确定性生成。GPU 上常见做法是在着色器运行时计算伪随机数，快速流行的方法是 xorshift 函数或线性同余生成器（LCG），以哈希函数播种 \[12\]。首先对当前像素屏幕坐标与帧号哈希建立 RNG 随机种子（清单 14-3），确保相邻像素空间上及后续帧时间上随机数分布良好；使用 Jenkins 的 one\_at\_a\_time 哈希 \[8\]，也可用 Wang 哈希 \[17\] 等快速哈希。之后每个新随机数通过把种子转为浮点数并再次哈希生成（清单 14-4）。注意 rand 函数会修改 RNG 状态；生成数是构成无符号整数的随机位序列，需转为 \[0,1) 内浮点数：取高 23 位作为浮点尾数，符号位与指数设为零，产生 \[1,2) 范围数值再减一移到 \[0,1)。示例还包含近期的 PCG4D 生成器 \[7\]：输入四个数（像素屏幕坐标、帧号、当前样本号）返回四个随机数（清单 14-5）。]
+清单 14-3　每个路径追踪器核心都有随机数生成器（RNG）。路径追踪器模拟光传输时，材质、光源、程序化纹理等采样都需随机数。长周期的高质量 RNG 是路径追踪的关键工具，确保每个样本都朝降低噪声、提高渲染方程近似且无偏的方向有效推进。我们依赖伪随机数——统计性质与真随机数相同，由单一初始种子确定性生成。GPU 上常见做法是在着色器运行时计算伪随机数，快速流行的方法是 xorshift 函数或线性同余生成器（LCG），以哈希函数播种 \[12\]。首先对当前像素屏幕坐标与帧号哈希建立 RNG 随机种子（清单 14-3），确保相邻像素空间上及后续帧时间上随机数分布良好；使用 Jenkins 的 $"one"_("at", a, "time")$ 哈希 \[8\]，也可用 Wang 哈希 \[17\] 等快速哈希。之后每个新随机数通过把种子转为浮点数并再次哈希生成（清单 14-4）。注意 rand 函数会修改 RNG 状态；生成数是构成无符号整数的随机位序列，需转为 \[0,1) 内浮点数：取高 23 位作为浮点尾数，符号位与指数设为零，产生 \[1,2) 范围数值再减一移到 \[0,1)。示例还包含近期的 PCG4D 生成器 \[7\]：输入四个数（像素屏幕坐标、帧号、当前样本号）返回四个随机数（清单 14-5）。]
 ```
 
 ```
@@ -120,15 +120,15 @@ the xorshift function to modify the RNG state in place and then converts the res
 ```
   uint jenkinsHash(uint x) {
      x += x << 10;
-     x ^= x >> 6;
+     $x ^= x >> 6;$
      x += x << 3;
-     x ^= x >> 11;
+     $x ^= x >> 11;$
      x += x << 15;
      return x;
   }
 
   uint initRNG(uint2 pixel, uint2 resolution , uint frame) {
-     uint rngState = dot(pixel, uint2(1, resolution.x)) ^ jenkinsHash(frame);
+     $"uint" "rngState" = dot("pixel", "uint2"(1, "resolution".x)) ^ "jenkinsHash"("frame");$
      return jenkinsHash(rngState);
   }
 ```
@@ -174,7 +174,7 @@ PCG4D 所需四个输入在光线生成着色器中易得，但须传入其他�
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 14-7　Listing 14-7. 抖动主光线方向以实现抗锯齿。]
+清单 14-7　抖动主光线方向以实现抗锯齿。]
 ```
        float2 pixel = float2(DispatchRaysIndex().xy);
        float2 resolution = float2(DispatchRaysDimensions().xy);
@@ -201,17 +201,17 @@ PCG4D 所需四个输入在光线生成着色器中易得，但须传入其他�
 #block(above: 0.5em, below: 0.5em, width: 88%)[#set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
 #set text(size: 9.1pt)
 图 14-7　重要性采样确保路径上每条新射线……]
-……brdfPdf 是在所有可能方向中选择特定光线方向的概率密度函数（PDF），特定于所用重要性采样方法。示例中该过程封装在 sampleBrdf 函数：为路径下一条光线生成方向，并计算给定入射与反射方向组合的 BRDF 值（图 14-9）。入门 BRDF 实现建议从漫反射材质开始：入射光向所有方向均等反射，较易实现——在余弦加权半球内生成光线方向（示例中 #h(0pt, weak: true);sampleHemisphere#h(0pt, weak: true);），用 PDF brdfPdf = cos ω \/ π，使光线按渲染方程中的余弦项比例分布于表面上半球；Lambert 项 brdfWeight = diffuseColor\/π 可预先除以 PDF 并乘以余弦项，使 brdfWeight\/brdfPdf 等于表面漫反射颜色。为支持广泛基于物理的材质，我们组合游戏常用的镜面与漫反射 BRDF（见 Boksansky \[4\] 详述）。注意这些实现返回的 BRDF 值已除以 PDF 并考虑渲染方程余弦项，因此示例代码未显式显示这些计算。选择 BRDF 瓣：许多材质模型由两个或更多 BRDF 瓣组成，常见做法分别求值镜面与漫反射分量；渲染半透明或折射物体时还求值双向透射分布函数（BTDF）（详见第 11 章）。由于参考路径追踪器累积图像，可渐进采样材质 BRDF 所有瓣，同时每帧每个表面只追踪一条光线。随之而来的是选择：每次交点应采样哪个 BRDF 瓣？简单方案是以等概率随机选一个瓣，但可能采样对最终结果贡献不大的分量，例如高反射金属没有漫反射分量，无须采样漫反射瓣。为此我们 (a) 预先求值每瓣部分项以 (b) 估计瓣贡献，再 (c) 用估计设置选择该瓣的概率，估计贡献高的瓣获高概率、更常被选中。该方法需在选择前求值项数与整个选择过程效率间仔细权衡；注意某些项只有反射光线方向确定后才能求值，而生成方向代价昂贵。
+……brdfPdf 是在所有可能方向中选择特定光线方向的概率密度函数（PDF），特定于所用重要性采样方法。示例中该过程封装在 sampleBrdf 函数：为路径下一条光线生成方向，并计算给定入射与反射方向组合的 BRDF 值（图 14-9）。入门 BRDF 实现建议从漫反射材质开始：入射光向所有方向均等反射，较易实现——在余弦加权半球内生成光线方向（示例中 sampleHemisphere），用 PDF brdfPdf = cos ω \/ π，使光线按渲染方程中的余弦项比例分布于表面上半球；Lambert 项 brdfWeight = diffuseColor\/π 可预先除以 PDF 并乘以余弦项，使 brdfWeight\/brdfPdf 等于表面漫反射颜色。为支持广泛基于物理的材质，我们组合游戏常用的镜面与漫反射 BRDF（见 Boksansky \[4\] 详述）。注意这些实现返回的 BRDF 值已除以 PDF 并考虑渲染方程余弦项，因此示例代码未显式显示这些计算。选择 BRDF 瓣：许多材质模型由两个或更多 BRDF 瓣组成，常见做法分别求值镜面与漫反射分量；渲染半透明或折射物体时还求值双向透射分布函数（BTDF）（详见第 11 章）。由于参考路径追踪器累积图像，可渐进采样材质 BRDF 所有瓣，同时每帧每个表面只追踪一条光线。随之而来的是选择：每次交点应采样哪个 BRDF 瓣？简单方案是以等概率随机选一个瓣，但可能采样对最终结果贡献不大的分量，例如高反射金属没有漫反射分量，无须采样漫反射瓣。为此我们 (a) 预先求值每瓣部分项以 (b) 估计瓣贡献，再 (c) 用估计设置选择该瓣的概率，估计贡献高的瓣获高概率、更常被选中。该方法需在选择前求值项数与整个选择过程效率间仔细权衡；注意某些项只有反射光线方向确定后才能求值，而生成方向代价昂贵。
 
 以有意义的方式参与表面材质求值 \[9\]。brdfPdf 是概率……
 
 
-#fig([图 14-10], [重要性采样与 BRDF 瓣选择：用随机数与概率 p\_specular 选择瓣；根据所选瓣把 throughput 除以 p\_specular 或 1 – p\_specular。], image("../figures/ch14_fig10.png", width: 11.98cm))
-示例用图 14-10 的重要性采样算法实现 BRDF 瓣选择。选择镜面或漫反射瓣的概率作为其贡献估计 e\_specular 与 e\_diffuse：p\_specular = e\_specular \/ (e\_specular + e\_diffuse)，　(14.1)　其中 e\_specular 等于 Fresnel 项 F。我们用着色法线而非微面法线（即视线与反射方向的半向量）求值 F，因为真实微面法线只有通过采样镜面瓣算出反射光线方向后才知道。这对多数材质效果尚可，但对掠射角观察的粗糙表面效率较低。估计 e\_diffuse 只基于表面漫反射率；视材质模型组合漫反射与镜面瓣的方式，e\_diffuse 可能还需乘以 1 – F。该方法简单快速，但有时会产生很小的瓣贡献估计（如带轻微镜面高光的粗糙材质，或仅微弱半透明的物体），低概率估计会使某些瓣欠采样，在图像中表现为“椒盐”图案；除以小概率值还会引入数值精度问题与 firefly 伪影。解决方法是当 p\_specular 不等于 0 或 1 时钳制到 \[0.1, 0.9\]，确保估计很小时每个有贡献瓣仍具合理最小采样频率。
+#fig([图 14-10], [重要性采样与 BRDF 瓣选择：用随机数与概率 $p_("specular")$ 选择瓣；根据所选瓣把 throughput 除以 $p_("specular")$ 或 $1 − p_("specular")$。], image("../figures/ch14_fig10.png", width: 11.98cm))
+示例用图 14-10 的重要性采样算法实现 BRDF 瓣选择。选择镜面或漫反射瓣的概率作为其贡献估计 $e_("specular")$ 与 $e_("diffuse")$：$p_("specular") = e_("specular") / (e_("specular") + e_("diffuse"))$，　(14.1)　其中 $e_("specular")$ 等于 Fresnel 项 F。我们用着色法线而非微面法线（即视线与反射方向的半向量）求值 F，因为真实微面法线只有通过采样镜面瓣算出反射光线方向后才知道。这对多数材质效果尚可，但对掠射角观察的粗糙表面效率较低。估计 $e_("diffuse")$ 只基于表面漫反射率；视材质模型组合漫反射与镜面瓣的方式，$e_("diffuse")$ 可能还需乘以 1 – F。该方法简单快速，但有时会产生很小的瓣贡献估计（如带轻微镜面高光的粗糙材质，或仅微弱半透明的物体），低概率估计会使某些瓣欠采样，在图像中表现为“椒盐”图案；除以小概率值还会引入数值精度问题与 firefly 伪影。解决方法是当 $p_("specular")$ 不等于 0 或 1 时钳制到 \[0.1, 0.9\]，确保估计很小时每个有贡献瓣仍具合理最小采样频率。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 14-8　Listing 14-8. 用俄罗斯轮盘决定路径是否终止。]
+清单 14-8　用俄罗斯轮盘决定路径是否终止。]
 ```
        if (bounce > MIN_BOUNCES) {
           float rr_p = min(0.95f, luminance(throughput));
@@ -231,7 +231,7 @@ PCG4D 所需四个输入在光线生成着色器中易得，但须传入其他�
 #fig([图 14-11], [带俄罗斯轮盘赌路径终止的改进路径追踪循环。], image("../figures/ch14_fig11.png", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 14-9　Listing 14-9. 背面法线反转。]
+清单 14-9　背面法线反转。]
 ```
      float3 V = -ray.Direction;
      if (dot(geometryNormal , V) < 0.0f) geometryNormal *= -1;
@@ -285,11 +285,11 @@ PCG4D 所需四个输入在光线生成着色器中易得，但须传入其他�
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 14-12　Listing 14-12. 用 any-hit 着色器实现 alpha 测试透明……]
+清单 14-12　用 any-hit 着色器实现 alpha 测试透明……]
 ```
 
 ```
-两种方案间合理折中是 Talbot \[15\] 提出的基于重采样的方法：不为所有光源求值完整表面 BRDF，而用简单均匀分布随机选少数候选（约 8 个），再对候选光源求值完整或部分 BRDF 并按贡献随机选择一个。这样能快速丢弃表面背向的光源，更常选择可见、更亮、更近的光源。示例中该方法在 sampleLightRIS 函数；光源选择与重采样详见第 22、23 章。透明：透明与半透明表面渲染是图形学经典挑战，实时光线追踪为改进现有实时透明技术提供强大新工具。示例（清单 14-12）包含简单 alpha 测试透明模式：比较表面 alpha 与指定阈值，按结果忽略交点。搜索最近命中时对每个被交表面调用 any-hit 着色器，从而可在表面 alpha 低于透明阈值时忽略命中。alpha 值常来自纹理，须在所有 any-hit 调用中加载，开销较大，故最好确保 any-hit 只对透明材质几何执行：在 DXR 中把表示完全不透明表面的 BLAS 几何标记 #h(0pt, weak: true);D3D12\_RAYTRACING\_GEOMETRY\_FLAG\_OPAQUE#h(0pt, weak: true);。
+两种方案间合理折中是 Talbot \[15\] 提出的基于重采样的方法：不为所有光源求值完整表面 BRDF，而用简单均匀分布随机选少数候选（约 8 个），再对候选光源求值完整或部分 BRDF 并按贡献随机选择一个。这样能快速丢弃表面背向的光源，更常选择可见、更亮、更近的光源。示例中该方法在 sampleLightRIS 函数；光源选择与重采样详见第 22、23 章。透明：透明与半透明表面渲染是图形学经典挑战，实时光线追踪为改进现有实时透明技术提供强大新工具。示例（清单 14-12）包含简单 alpha 测试透明模式：比较表面 alpha 与指定阈值，按结果忽略交点。搜索最近命中时对每个被交表面调用 any-hit 着色器，从而可在表面 alpha 低于透明阈值时忽略命中。alpha 值常来自纹理，须在所有 any-hit 调用中加载，开销较大，故最好确保 any-hit 只对透明材质几何执行：在 DXR 中把表示完全不透明表面的 BLAS 几何标记 `D3D12_RAYTRACING_GEOMETRY_FLAG_OPAQUE`。
 
 #note([搜索最近命中时对每个被测表面执行相当多操作。])
 ```
@@ -307,7 +307,7 @@ PCG4D 所需四个输入在光线生成着色器中易得，但须传入其他�
 
   if (opacity < mData.alphaCutoff) IgnoreHit();
 ```
-alpha 测试透明只触及透明给渲染过程带来复杂性的一点皮毛；该主题值得单独一章（或一本书！）——半透明表面渲染详见第 11 章。14.3.8 散焦模糊：散焦模糊（景深或散景）是有趣视觉 effects，光栅化渲染器难以实现，路径追踪器却容易：以实现真实相机镜头光传输的方式生成主光线，再随时间累积多帧平滑结果。示例包含薄透镜模型简单实现（#h(0pt, weak: true);generateThinLensCameraRay#h(0pt, weak: true); 函数），详见第 1 章与《Physically Based Rendering》\[11\]。
+alpha 测试透明只触及透明给渲染过程带来复杂性的一点皮毛；该主题值得单独一章（或一本书！）——半透明表面渲染详见第 11 章。14.3.8 散焦模糊：散焦模糊（景深或散景）是有趣视觉 effects，光栅化渲染器难以实现，路径追踪器却容易：以实现真实相机镜头光传输的方式生成主光线，再随时间累积多帧平滑结果。示例包含薄透镜模型简单实现（generateThinLensCameraRay 函数），详见第 1 章与《Physically Based Rendering》\[11\]。
 
 #heading(level: 2)[14.4　结论]
 本章所述路径追踪器相对简单，但适合为游戏渲染高质量参考，并作为开发实时效果的实验平台；它已在某未发布 3A 游戏开发中使用并证明有帮助。配套示例免费提供，包含可工作的路径追踪器，可无限制扩展并集成到游戏引擎。该路径追踪器有多方面可改进，包括支持折射、体积与次表面散射，以及降噪与性能优化，以在实时帧率下产生无噪声结果。本书其他章节、前卷 \[6\] 与《Physically Based Rendering》\[11\] 也是改进的绝佳灵感来源。博客“Effectively Integrating RTX Ray Tracing into a Real-Time Rendering Engine”\[14\] 与“Optimizing VK\/VKR and DX12\/DXR Applications Using Nsight Graphics: GPU Trace Advanced Mode Metrics”\[3\] 提供把实时光线追踪集成进现有引擎与性能优化的指导。

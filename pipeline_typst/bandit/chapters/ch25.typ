@@ -51,7 +51,9 @@ $liminf_(n -> infinity) frac(lambda_(min)(overline(G)_n), log(n)) > 0$。此外�
 
 对任意事件 $E$，
 
-#eqn("(25.2)", $ P(E) + P_0(E^c) >= 1/2 exp(-D(P, P_0)) = 1/2 exp(-EE[1/2 sum_(t=1)^n ⟨A_t, theta - theta_0⟩^2]) = 1/2 exp(-1/2 norm(theta - theta_0, bar(G)_n)^2) $)
+#eqn("(25.2)", $ P(E) + P_0(E^c) &>= 1/2 exp(-D(P, P_0)) \
+  &= 1/2 exp(-EE[1/2 sum_(t=1)^n ⟨A_t, theta - theta_0⟩^2]) \
+  &= 1/2 exp(-1/2 norm(theta - theta_0, bar(G)_n)^2) $)
 
 一个简单的重排给出
 

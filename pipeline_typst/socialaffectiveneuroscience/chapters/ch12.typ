@@ -24,7 +24,7 @@
   pts
 }
 
-= 第 12 章　EEG 与 ERP 在语言和社会知识研究中的应用
+= 第 12 章　EEG 与 ERP 在#box[语言和社会知识研究中的应用]
 
 #authorline[Alice Mado Proverbio]
 

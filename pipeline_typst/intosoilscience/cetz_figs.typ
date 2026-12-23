@@ -1,3 +1,5 @@
+#import "@preview/chemformula:0.1.3": ch as chem
+
 // CeTZ redrawn schematics (Chinese labels)
 #import "@preview/cetz:0.5.3": canvas, draw
 
@@ -360,11 +362,11 @@
   }
   // O2 三角
   line((2.55, 3.8), (3.35, 3.8), (2.95, 2.0), close: true, fill: rgb("#7fd6c9").transparentize(15%), stroke: 1pt + rgb("#2b9e92"))
-  content((2.95, 3.5), text(size: 8pt, weight: "bold", fill: rgb("#0f4d47"))[O#sub[2]])
+  content((2.95, 3.5), text(size: 8pt, weight: "bold", fill: rgb("#0f4d47"))[#chem("O2")])
   line((2.95, 3.25), (2.95, 2.35), stroke: (paint: rgb("#d4a017"), thickness: 1.2pt, dash: "dashed"))
   // CO2 三角
   line((4.1, 2.0), (4.9, 2.0), (4.5, 3.8), close: true, fill: rgb("#f4a582").transparentize(10%), stroke: 1pt + rgb("#c0501f"))
-  content((4.5, 2.45), text(size: 8pt, weight: "bold", fill: rgb("#7a2a0a"))[CO#sub[2]])
+  content((4.5, 2.45), text(size: 8pt, weight: "bold", fill: rgb("#7a2a0a"))[#chem("CO2")])
   line((4.5, 2.85), (4.5, 3.55), stroke: (paint: rgb("#d4a017"), thickness: 1.2pt, dash: "dashed"))
 }, length: 0.95cm)
 
@@ -395,7 +397,7 @@
   line((4.6, 3.8), (3.0, 2.7), stroke: 3pt + rgb("#8a5a2b"))
   line((3.0, 2.7), (2.2, 2.35), stroke: 2.2pt + rgb("#8a5a2b"))
   content((2.2, 2.35), text(size: 7pt, weight: "bold", fill: rgb("#5b2f0f"))[根])
-  content((2.2, 4.35), text(size: 7pt)[O#sub[2] 较低、CO#sub[2] 较高])
+  content((2.2, 4.35), text(size: 7pt)[#chem("O2") 较低、#chem("CO2") 较高])
   content((4.75, 2.5), text(size: 8pt, weight: "bold", fill: rgb("#5b2f0f"))[根]
   )
   line((4.35, 2.55), (5.2, 2.25), stroke: 0.8pt + luma(70))
@@ -411,7 +413,7 @@
     circle((2.4, 2.4), radius: r, fill: col, stroke: 0.5pt + rgb("#6b8f3a").transparentize(50%))
   }
   content((2.4, 2.4), text(size: 6.4pt, weight: "bold")[微生物])
-  content((2.4, 4.35), text(size: 7pt)[O#sub[2] 较低、CO#sub[2] 较高])
+  content((2.4, 4.35), text(size: 7pt)[#chem("O2") 较低、#chem("CO2") 较高])
   content((0.85, 4.25), text(size: 7pt)[枯落物等有机底物]
   )
 }, length: 0.9cm)
@@ -467,13 +469,13 @@
 #let redox-ladder() = canvas({
   import draw: *
   let labels = (
-    ("O#sub[2] / H#sub[2]O", "好氧微生物"),
-    ("NO#sub[3]#super[–] / N#sub[2]", "反硝化微生物"),
-    ("MnO#sub[2] / Mn#super[2+]", "锰还原微生物"),
-    ("Fe(OH)#sub[3] / Fe#super[2+]", "铁还原微生物"),
-    ("SO#sub[4]#super[2–] / H#sub[2]S", "硫酸盐还原微生物"),
-    ("CO#sub[2] / CH#sub[4]", "产甲烷微生物"),
-    ("H#sub[2]O / H#sub[2]", "产氢微生物"),
+    ([#chem("O2") / #chem("H2O")], [好氧微生物]),
+    ([#chem("NO3")#super[–] / #chem("N2")], [反硝化微生物]),
+    ([#chem("MnO2") / #chem("Mn^2+")], [锰还原微生物]),
+    ([#chem("Fe(OH)3") / #chem("Fe^2+")], [铁还原微生物]),
+    ([#chem("SO4")#super[2–] / #chem("H2S")], [硫酸盐还原微生物]),
+    ([#chem("CO2") / #chem("CH4")], [产甲烷微生物]),
+    ([#chem("H2O") / #chem("H2")], [产氢微生物]),
   )
   let colors = (rgb("#8ecae6"), rgb("#8ecae6"), rgb("#a7d7c5"), rgb("#f4e285"), rgb("#f6bd60"), rgb("#f28482"), rgb("#b8b8f3"))
   let x0 = 1.15
@@ -514,7 +516,7 @@
   }
   content((3.3, 4.72), text(size: 7.2pt)[ΔG（相对自由能）])
   let rows = (
-    ("O#sub[2] 还原", 3.85, 2.15),
+    ([#chem("O2") 还原], 3.85, 2.15),
     ("反硝化", 3.4, 2.45),
     ("锰还原", 2.95, 2.75),
     ("铁还原", 2.5, 1.75),
@@ -654,14 +656,14 @@
     }
   }
   step(0.0, "1", "用 NH4+ 饱和表面", rgb("#8ecae6"))
-  for k in range(0, 5) { content((0.3 + k * 0.38, 3.15), text(size: 6pt, fill: rgb("#1f5fa8"))[NH#sub[4]+]) }
+  for k in range(0, 5) { content((0.3 + k * 0.38, 3.15), text(size: 6pt, fill: rgb("#1f5fa8"))[#chem("NH4")+]) }
   content((2.35, 3.1), text(size: 10pt)[→])
   step(2.65, "2", "用 K+ 置换 NH4+", rgb("#f4a582"))
   for k in range(0, 5) { content((2.95 + k * 0.38, 3.15), text(size: 6pt, fill: rgb("#b0450f"))[K+]) }
   content((5.0, 3.1), text(size: 10pt)[→])
   step(5.3, "3", "测定溶液中的 NH4+", rgb("#a9d18e"))
-  for k in range(0, 5) { content((5.6 + k * 0.38, 3.15), text(size: 6pt, fill: rgb("#2f6b2f"))[NH#sub[4]+]) }
-  content((0.0, 1.45), text(size: 7pt)[先以 NH#sub[4]+ 饱和全部交换位点 → 再用过量 K+ 把 NH#sub[4]+ 置换进入溶液 → 测定置换出的 NH#sub[4]+，其量等于 CEC。])
+  for k in range(0, 5) { content((5.6 + k * 0.38, 3.15), text(size: 6pt, fill: rgb("#2f6b2f"))[#chem("NH4")+]) }
+  content((0.0, 1.45), text(size: 7pt)[先以 #chem("NH4")+ 饱和全部交换位点 → 再用过量 K+ 把 #chem("NH4")+ 置换进入溶液 → 测定置换出的 #chem("NH4")+，其量等于 CEC。])
 }, length: 0.95cm)
 
 // ---------- Chapter 32 ----------
@@ -680,13 +682,13 @@
   for k in range(0, 6) {
     line((2.4 + k * 0.3, 2.35), (2.32 + k * 0.3, 2.0), stroke: 1pt + rgb("#2b6cb0"))
   }
-  content((3.3, 1.55), text(size: 6.6pt)[H#sub[2]SO#sub[4]、HNO#sub[3] 随降水进入土壤])
+  content((3.3, 1.55), text(size: 6.6pt)[#chem("H2SO4")、#chem("HNO3") 随降水进入土壤])
   // 土壤
   rect((2.2, 0.15), (4.4, 0.85), fill: rgb("#8a6a45"), stroke: 0.5pt + luma(60))
   content((3.3, 0.5), text(size: 6.4pt, fill: rgb("#fff"))[土壤酸化])
   // 箭头与文字
   line((0.9, 2.4), (2.35, 2.9), stroke: 1pt + luma(60))
   content((0.1, 4.25), text(size: 7pt, weight: "bold", fill: rgb("#7a2a0a"))[1. 化石燃料燃烧排放 SO#sub[x]、NO#sub[x]])
-  content((3.05, 4.25), text(size: 7pt, weight: "bold", fill: rgb("#8a5a1f"))[2. SO#sub[2]+½O#sub[2]+H#sub[2]O→H#sub[2]SO#sub[4]; 2NO#sub[2]+½O#sub[2]+H#sub[2]O→2HNO#sub[3]])
+  content((3.05, 4.25), text(size: 7pt, weight: "bold", fill: rgb("#8a5a1f"))[2. #chem("SO2")+½#chem("O2")+#chem("H2O")→#chem("H2SO4"); 2#chem("NO2")+½#chem("O2")+#chem("H2O")→2#chem("HNO3")])
   content((3.05, 4.68), text(size: 7pt, weight: "bold", fill: rgb("#1f4f80"))[3. 酸雨使土壤酸化])
 }, length: 0.95cm)

@@ -79,12 +79,12 @@ Dense-UNet 模型由数据融合模块与特征提取模块组成（图 5）。�
 #tabcap[表 1　不同海域不同测试数据集上 Dense-UNet 模型的损失与精度]
 
 #figure(
-  table(
+  text(size: 8.4pt, table(
     columns: (auto, 5fr),
     align: (center, center, center, center, center),
     stroke: none,
     inset: 2.8pt,
-    text(size: 8.4pt)[
+    
       table.header([*海域*], [*数据集*], [*模型*], [*Dice 损失*], [*精度*]),
       table.hline(stroke: 0.5pt),
       table.cell(rowspan: 2)[SCS], [SSHA], [Res–UNet], [0.1455], [0.9131],
@@ -93,8 +93,8 @@ Dense-UNet 模型由数据融合模块与特征提取模块组成（图 5）。�
       table.cell(rowspan: 2)[KE], [SSHA], [Res–UNet], [0.1637], [0.9480],
       [融合数据集], [Dense–UNet], [0.1183], [0.9640],
       table.hline(stroke: 0.5pt),
-    ],
-  ),
+    
+  )),
   caption: none, numbering: none, supplement: none, gap: 0.3em,
 )
 

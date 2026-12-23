@@ -175,17 +175,19 @@
 ]
 
 // ---------------- 表格样式 ----------------
-#let tab(num, cap, body, note: none, size: 8.4pt) = block(
-  width: 100%, breakable: false, above: 0.85em, below: 0.9em
+#let tab(num, cap, body, note: none, size: 8.4pt, breakable: false) = block(
+  width: 100%, breakable: breakable, above: 0.85em, below: 0.9em
 )[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
-  #align(center)[
-    #block(width: 90%)[
-      #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
-      #text(size: 9.1pt)[#text(weight: "bold", fill: c-main-d)[表 #num]　#cap]
+  #if num != "" or cap != "" [
+    #align(center)[
+      #block(width: 90%)[
+        #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
+        #text(size: 9.1pt)[#if num != "" [#text(weight: "bold", fill: c-main-d)[表 #num]　]#cap]
+      ]
     ]
+    #v(0.3em)
   ]
-  #v(0.3em)
   #align(center)[
     #set text(size: size)
     #body

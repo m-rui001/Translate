@@ -358,7 +358,7 @@ nearly.linear.generalization <- function(n, m = 100) {
 
 代码示例 23：将近线性问题的样本外误差作为函数进行评估——
 
-#emph[tion of] $n,""$ #emph[并在许多样本上取平均来评估泛化误差。] 
+#emph[计算 $n$ 的样本外误差，并在许多样本上取平均来评估泛化误差。]
 
 == 9.3 延伸阅读
 

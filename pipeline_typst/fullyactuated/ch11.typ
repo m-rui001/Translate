@@ -49,12 +49,11 @@
 
 考虑系统
 
-#eqn("11.1", $ {x^((n)) = f (x^((0 tilde.op n - 1)) \, t) + B (y \, t) u\
-y = C_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) \, $)
+#eqn("11.1", $ cases(x^((n)) = f (x^((0 tilde.op n - 1)) \, t) + B (y \, t) u, y = C_(0 tilde.op n - 1) x^((0 tilde.op n - 1))) $)
 
 其中 $x in bb(R)^r$ 和 $u in bb(R)^r$ 分别是系统基本状态向量和系统输入向量，$y in med bb(R)^m$ 是输出向量，$C_(0 tilde.op n - 1) in bb(R)^(m times n r)$ 是已知常矩阵。此外，$f (x^((0 tilde.op n - 1)) \, t)$ 是非线性函数，$B (y \, t)$ 是满足以下假设的矩阵函数。
 
-*假设 11.1* $det B (y \, t) eq.not 0$$upright(" or ") oo$,$upright("for all ") y in bb(R)^m \,$ 且 $t gt.eq 0 .$
+*假设 11.1* $det B (y \, t) eq.not 0$$upright("或") oo$，$upright("对所有") y in bb(R)^m $ 且 $t gt.eq 0 .$
 
 *假设 11.2* 存在标量 $rho > 0$ 和包含原点的凸子集 $Omega subset.eq bb(R)^(n r)$，使得：
 
@@ -64,10 +63,9 @@ y = C_(0 tilde.op n - 1) x^((0 tilde.op n - 1)) \, $)
 
 系统 (11.1) 的基于观测器的动态输出控制器可设计为
 
-#eqn("11.3", $ {u = - B^(- 1) (dot.op) (f (hat(x)^((0 tilde.op n - 1)) \, t) + A_(0 tilde.op n - 1) hat(x)^((0 tilde.op n - 1)))\
-dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.op n - 1)) - L (y - C_(0 tilde.op n - 1) hat(x)^((0 tilde.op n - 1))) \, $)
+#eqn("11.3", $ cases(u = - B^(- 1) (dot.op) (f (hat(x)^((0 tilde.op n - 1)) \, t) + A_(0 tilde.op n - 1) hat(x)^((0 tilde.op n - 1))), dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.op n - 1)) - L (y - C_(0 tilde.op n - 1) hat(x)^((0 tilde.op n - 1)))) $)
 
-其中 $hat(x)^((0 tilde.op n - 1))$ 是 $x^((0 tilde.op n - 1)) \,$ 的估计，$A_(0 tilde.op n - 1) in bb(R)^(r times n r)$ 和 $L in bb(R)^(n r times m)$ 是待设计矩阵。
+其中 $hat(x)^((0 tilde.op n - 1))$ 是 $x^((0 tilde.op n - 1)) $ 的估计，$A_(0 tilde.op n - 1) in bb(R)^(r times n r)$ 和 $L in bb(R)^(n r times m)$ 是待设计矩阵。
 
 采用上述控制器后，系统 (11.1) 变为
 
@@ -112,7 +110,7 @@ dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.o
 
 #eqn("11.10", $ A^(upright(T)) P + P A lt.eq - gamma P . $)
 
-*引理 11.2* 对任意 $mu_c > 0$，存在一组矩阵 $A_i in med bb(R)^(r times r) \,  i = 0 \, 1 \, dots.h \, n - 1 \,$ 满足
+*引理 11.2* 对任意 $mu_c > 0$，存在一组矩阵 $A_i in med bb(R)^(r times r) \,  i = 0 \, 1 \, dots.h \, n - 1 $ 满足
 
 #eqn("11.11", $ upright("Re") lambda_i (Phi (A_(0 tilde.op n - 1))) < - mu_(upright(c)) / 2 \, i = 1 \, 2 \, dots.h \, n r . $)
 
@@ -154,8 +152,7 @@ dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.o
 
 通过将上述方程与 (11.17) 结合，我们得到以下闭环系统：
 
-#eqn("11.21", $ {dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.op n - 1)) - L C_(0 tilde.op n - 1) tilde(x)^((0 tilde.op n - 1))\
-dot(tilde(x))^((0 tilde.op n - 1)) = (Phi (0_(0 tilde.op n - 1)) + L C_(0 tilde.op n - 1)) tilde(x)^((0 tilde.op n - 1)) + B_c Delta f (dot.op) . $)
+#eqn("11.21", $ cases(dot(hat(x))^((0 tilde.op n - 1)) = Phi (A_(0 tilde.op n - 1)) hat(x)^((0 tilde.op n - 1)) - L C_(0 tilde.op n - 1) tilde(x)^((0 tilde.op n - 1)), dot(tilde(x))^((0 tilde.op n - 1)) = (Phi (0_(0 tilde.op n - 1)) + L C_(0 tilde.op n - 1)) tilde(x)^((0 tilde.op n - 1)) + B_c Delta f (dot.op) .) $)
 
 定义
 
@@ -177,8 +174,7 @@ dot(tilde(x))^((0 tilde.op n - 1)) = (Phi (0_(0 tilde.op n - 1)) + L C_(0 tilde.
 #v(0.2em)
 #li([2.], [#set par(first-line-indent: 0pt); $A_(0 tilde.op n - 1) in bb(R)^(r times n r)$ 和 $L in bb(R)^(n r times m)$ 分别为满足 (11.11) 和 (11.13) 的两个矩阵；以及])
 #v(0.2em)
-#li([3.], [#set par(first-line-indent: 0pt); $P^(upright(c))$ 和 $P^(upright(o))$ 为满足 (11.12)、(11.14) 以及 #parbreak #eqn("11.24", $ {mu_(upright(c)) - lambda_max (P^(upright(c))) > 0\
-mu_(upright(o)) - frac(2 rho ∥P^(upright(o)) B_c∥, lambda_min (P^(upright(o)))) - frac(∥L C_(#h(-1em) #h(-1em) med 0 tilde.op n - 1)∥^2, lambda_min (P^(upright(o)))) > 0 . $)])
+#li([3.], [#set par(first-line-indent: 0pt); $P^(upright(c))$ 和 $P^(upright(o))$ 为满足 (11.12)、(11.14) 以及 #parbreak #eqn("11.24", $ cases(mu_(upright(c)) - lambda_max (P^(upright(c))) > 0, mu_(upright(o)) - frac(2 rho ∥P^(upright(o)) B_c∥, lambda_min (P^(upright(o)))) - frac(∥L C_(#h(-1em) #h(-1em) med 0 tilde.op n - 1)∥^2, lambda_min (P^(upright(o)))) > 0 .) $)])
 #v(0.2em)
 
 那么，基于观测器的控制器 (11.3) 保证系统 (11.23) 是一致指数稳定的。
@@ -193,8 +189,7 @@ mu_(upright(o)) - frac(2 rho ∥P^(upright(o)) B_c∥, lambda_min (P^(upright(o)
 
 考虑如下带有输出方程的全驱系统：
 
-#eqn("11.25", $ {mat(delim: "[", x_1^(\( n_1 \)); x_2^(\( n_2 \))) = f \( x_1^(\( 0 tilde.op n_1 - 1 \)) \, x_2^(\( 0 tilde.op n_2 - 1 \)) \) + B \( x_1^(\( 0 tilde.op n_1 - 1 \)) \, t \) u\
-y = x_1^(\( 0 tilde.op n_1 - 1 \)) \, $)
+#eqn("11.25", $ cases(mat(delim: "[", x_1^(\( n_1 \)); x_2^(\( n_2 \))) = f \( x_1^(\( 0 tilde.op n_1 - 1 \)) \, x_2^(\( 0 tilde.op n_2 - 1 \)) \) + B \( x_1^(\( 0 tilde.op n_1 - 1 \)) \, t \) u, y = x_1^(\( 0 tilde.op n_1 - 1 \))) $)
 
 其中 $x_1 in bb(R)^(r_1)$ 和 $x_2 in bb(R)^(r_2)$ 是状态，$u in bb(R)^(r_1 + r_2)$ 是输入，$y in bb(R)^(n_1 r_1)$ 是输出，$f \( dot.op \, dot.op \) : bb(R)^(n_1 r_1) times$$bb(R)^(n_2 r_2) arrow.r bb(R)^(r_1 + r_2)$ 是充分光滑的（向量）函数，$B \( dot.op \, t \) : bb(R)^(n_1 r_1) times \[ 0 \, oo \) arrow.r bb(R)^(\( r_1 + r_2 \) times \( r_1 + r_2 \))$ 是充分光滑的（矩阵）函数。假设全驱系统 (11.25) 满足如下假设。
 
@@ -208,10 +203,9 @@ y = x_1^(\( 0 tilde.op n_1 - 1 \)) \, $)
 
 #eqn("11.27", $ F_D = mat(delim: "[", F_11, F_12; F_21, F_22) \, $)
 
-其中 $F_11 in bb(R)^(r_1 times n_1 r_1)$、$F_12 in bb(R)^(r_1 times n_2 r_2)$、$F_21 in bb(R)^(r_2 times n_1 r_1)$、$F_22 in bb(R)^(r_2 times n_2 r_2)$ 为已知矩阵。在 $f_0 \( z_1 \, z_2 \) = 0 \,$ 的特殊情形下，系统 (11.25) 简化为
+其中 $F_11 in bb(R)^(r_1 times n_1 r_1)$、$F_12 in bb(R)^(r_1 times n_2 r_2)$、$F_21 in bb(R)^(r_2 times n_1 r_1)$、$F_22 in bb(R)^(r_2 times n_2 r_2)$ 为已知矩阵。在 $f_0 \( z_1 \, z_2 \) = 0 $ 的特殊情形下，系统 (11.25) 简化为
 
-#eqn("11.28", $ {mat(delim: "[", x_1^(\( n_1 \)); x_2^(\( n_2 \))) = F_D mat(delim: "[", x_1^(\( 0 tilde.op n_1 - 1 \)); x_2^(\( 0 tilde.op n_2 - 1 \))) + B \( x_1^(\( 0 tilde.op n_1 - 1 \)) \, t \) u\
-y = x_1^(\( 0 tilde.op n_1 - 1 \)) . $)
+#eqn("11.28", $ cases(mat(delim: "[", x_1^(\( n_1 \)); x_2^(\( n_2 \))) = F_D mat(delim: "[", x_1^(\( 0 tilde.op n_1 - 1 \)); x_2^(\( 0 tilde.op n_2 - 1 \))) + B \( x_1^(\( 0 tilde.op n_1 - 1 \)) \, t \) u, y = x_1^(\( 0 tilde.op n_1 - 1 \)) .) $)
 
 当 $x_1^(\( 0 tilde.op n_1 - 1 \))$ 和 $x_2^(\( 0 tilde.op n_2 - 1 \))$ 均可测时，我们可以为系统 (11.25) 设计如下状态反馈控制器：
 
@@ -231,11 +225,7 @@ y = x_1^(\( 0 tilde.op n_1 - 1 \)) . $)
 
 其中
 
-#eqn("11.31", $ {Phi_(F A) = mat(delim: "[", Phi_11, Phi_12; Phi_21, Phi_22)\
-Phi_11 = Phi \( 0_(r_1 times n_1 r_1) \) + B_1 (F_11 - A_11)\
-Phi_12 = B_1 \( F_12 - A_12 \)\
-Phi_21 = B_2 \( F_21 - A_21 \)\
-Phi_22 = Phi \( 0_(r_2 times n_2 r_2) \) + B_2 (F_22 - A_22) \, $)
+#eqn("11.31", $ cases(Phi_(F A) = mat(delim: "[", Phi_11, Phi_12; Phi_21, Phi_22), Phi_11 = Phi \( 0_(r_1 times n_1 r_1) \) + B_1 (F_11 - A_11), Phi_12 = B_1 \( F_12 - A_12 \), Phi_21 = B_2 \( F_21 - A_21 \), Phi_22 = Phi \( 0_(r_2 times n_2 r_2) \) + B_2 (F_22 - A_22)) $)
 
 且
 
@@ -249,15 +239,13 @@ Phi_22 = Phi \( 0_(r_2 times n_2 r_2) \) + B_2 (F_22 - A_22) \, $)
 
 回顾控制器 (11.29) 产生闭环系统 (11.30)，我们可以不针对非线性系统 (11.25) 设计观测器，而是针对线性系统 (11.30) 设计具有 (11.25) 中相同观测方程的观测器，即
 
-#eqn("11.32", $ {mat(delim: "[", dot(x)_1^(\( 0 tilde.op n_1 - 1 \)); dot(x)_2^(\( 0 tilde.op n_2 - 1 \))) = mat(delim: "[", Phi_11, Phi_12; Phi_21, Phi_22) mat(delim: "[", x_1^(\( 0 tilde.op n_1 - 1 \)); x_2^(\( 0 tilde.op n_2 - 1 \)))\
-y = x_1^(\( 0 tilde.op n_1 - 1 \)) . $)
+#eqn("11.32", $ cases(mat(delim: "[", dot(x)_1^(\( 0 tilde.op n_1 - 1 \)); dot(x)_2^(\( 0 tilde.op n_2 - 1 \))) = mat(delim: "[", Phi_11, Phi_12; Phi_21, Phi_22) mat(delim: "[", x_1^(\( 0 tilde.op n_1 - 1 \)); x_2^(\( 0 tilde.op n_2 - 1 \))), y = x_1^(\( 0 tilde.op n_1 - 1 \)) .) $)
 
 在使 $Phi_(F A)$ 稳定的情形下，上述系统显然是可检测的。
 
 根据线性系统的标准降阶观测器设计，可以基于上述系统 (11.32) 设计相应观测器如下：
 
-#eqn("11.33", $ {dot(z) = (Phi_22 + L Phi_12) z + (L Phi_11 - (Phi_22 + L Phi_12) L + Phi_21) y\
-hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) = z - L y \, $)
+#eqn("11.33", $ cases(dot(z) = (Phi_22 + L Phi_12) z + (L Phi_11 - (Phi_22 + L Phi_12) L + Phi_21) y, hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) = z - L y) $)
 
 其中 $L in bb(R)^(n_2 r_2 times n_1 r_1)$ 是待确定的观测器增益。然后，通过将 (11.29) 中的 $x_2^((0 tilde.op n_2 - 1))$ 替换为 $hat(x)_2^((0 tilde.op n_2 - 1))$，我们可以设计输出反馈控制器如下：
 
@@ -274,11 +262,11 @@ hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) = z - L y \, $)
 
 基于上述描述，本节要解决的问题可以陈述如下：
 
-*问题 11.2* 给定满足假设 11.4 的系统 (11.25)，求反馈控制器增益矩阵 $A_F$ 和观测器增益 $L \,$，使得由 (11.33) 和 (11.35) 构成的闭环系统全局指数稳定。
+*问题 11.2* 给定满足假设 11.4 的系统 (11.25)，求反馈控制器增益矩阵 $A_F$ 和观测器增益 $L $，使得由 (11.33) 和 (11.35) 构成的闭环系统全局指数稳定。
 
 === 11.3.2 $f_0 \( z_1 \, z_2 \)$ 与 $z_2$ 无关的情形
 
-本节考虑非线性项 $f_0 \( z_1 \, z_2 \)$ 与 $z_2 \,$ 无关的情形，即
+本节考虑非线性项 $f_0 \( z_1 \, z_2 \)$ 与 $z_2 $ 无关的情形，即
 
 #eqn("11.37", $ f_0 \( z_1 \, z_2 \) = f_0 \( z_1 \) \, forall (z_1 \, z_2) in bb(R)^(n_1 r_1) times bb(R)^(n_2 r_2) . $)
 
@@ -313,17 +301,20 @@ Phi_33 & = Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12 . $)
 
 根据 (11.33) 和 (11.42)，观测器误差 $e$ 的动态可得到为
 
-#eqn("11.43", $ dot(e) & = dot(x)_2^(\( 0 tilde.op n_2 - 1 \)) - dot(hat(x))_2^(\( 0 tilde.op n_2 - 1 \))\
- & = dot(x)_2^(\( 0 tilde.op n_2 - 1 \)) - dot(z) + L dot(y)\
- & = Phi_21 x_1^(\( 0 tilde.op n_1 - 1 \)) + Phi_22 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_2 A_22 (x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \)))\
- &  & - (Phi_22 + L Phi_12) (hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) + L y) - (L Phi_11 - (\( Phi_22 + L Phi_12) L + Phi_21) y\
- &  & + L (Phi_11 x_1^(\( 0 tilde.op n_1 - 1 \)) + Phi_12 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_1 A_12 (x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \))))\
- & = Phi_22 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_2 A_22 e - Phi_22 hat(x)_2^(\( 0 tilde.op n_2 - 1 \))\
- &  & - L Phi_12 hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) + L Phi_12 x_2^(\( 0 tilde.op n_2 - 1 \)) + L B_1 A_12 e\
- & = Phi_22 e + B_2 A_22 e + L Phi_12 e + L B_1 A_12 e\
- & = (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 - B_2 A_22) e + B_2 A_22 e + L B_1 (F_12 - A_12) e + L B_1 A_12 e\
- & = (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12) e\
- & = Phi_33 e . $)
+#eqn("11.43", $ dot(e) &= dot(x)_2^(\( 0 tilde.op n_2 - 1 \)) - dot(hat(x))_2^(\( 0 tilde.op n_2 - 1 \))\
+ &= dot(x)_2^(\( 0 tilde.op n_2 - 1 \)) - dot(z) + L dot(y)\
+ &= Phi_21 x_1^(\( 0 tilde.op n_1 - 1 \)) + Phi_22 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_2 A_22 (x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \)))\
+ &quad - (Phi_22 + L Phi_12) (hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) + L y)\
+ &quad - (L Phi_11 - (Phi_22 + L Phi_12) L + Phi_21) y\
+ &quad + L (Phi_11 x_1^(\( 0 tilde.op n_1 - 1 \)) + Phi_12 x_2^(\( 0 tilde.op n_2 - 1 \))\
+ &quad quad + B_1 A_12 (x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \))))\
+ &= Phi_22 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_2 A_22 e - Phi_22 hat(x)_2^(\( 0 tilde.op n_2 - 1 \))\
+ &quad - L Phi_12 hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) + L Phi_12 x_2^(\( 0 tilde.op n_2 - 1 \)) + L B_1 A_12 e\
+ &= Phi_22 e + B_2 A_22 e + L Phi_12 e + L B_1 A_12 e\
+ &= (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 - B_2 A_22) e\
+ &quad + B_2 A_22 e + L B_1 (F_12 - A_12) e + L B_1 A_12 e\
+ &= (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12) e\
+ &= Phi_33 e . $)
 
 结合 (11.42) 和 (11.43) 得到 (11.38)。证明完成 $quad square.stroked.tiny$
 
@@ -388,7 +379,7 @@ Phi_12^f & = B_1 F_12 = mat(delim: "[", 0; dots.v; 0; F_12) . $)
 
 #eq0($ C_M eq.delta mat(delim: "[", I_(n_1 r_1), 0) . $)
 
-然后，关于观测器增益 $L \,$ 的求解，我们有以下结果。
+然后，关于观测器增益 $L $ 的求解，我们有以下结果。
 
 *定理 11.4* 存在观测器增益 $L$ 使得 $Phi_33$ 为 Hurwitz 当且仅当以下条件之一成立：
 
@@ -439,27 +430,31 @@ Phi_12^f & = B_1 F_12 = mat(delim: "[", 0; dots.v; 0; F_12) . $)
 
 #eqn("11.50", $ mat(delim: "[", dot(x)_1^(\( 0 tilde.op n_1 - 1 \)); dot(x)_2^(\( 0 tilde.op n_2 - 1 \)); dot(e)) = A_C mat(delim: "[", x_1^(\( 0 tilde.op n_1 - 1 \)); x_2^(\( 0 tilde.op n_2 - 1 \)); e) + mat(delim: "[", B_1 Delta f_1; B_2 Delta f_2; L B_1 Delta f_1 + B_2 Delta f_2) \, $)
 
-其中 $A_C$，$e \,$ 和 $Phi_33$ 由 (11.39)–(11.41) 给出。
+其中 $A_C$，$e $ 和 $Phi_33$ 由 (11.39)–(11.41) 给出。
 
 *证明* 将 (11.35) 的状态空间形式写为
 
 #eqn("11.51", $ mat(delim: "[", dot(x)_1^(\( 0 tilde.op n_1 - 1 \)); dot(x)_2^(\( 0 tilde.op n_2 - 1 \))) & = Phi_(F A) mat(delim: "[", x_1^(\( 0 tilde.op n_1 - 1 \)); x_2^(\( 0 tilde.op n_2 - 1 \)))\
- & med med med + mat(delim: "[", B_1 A_12 \( x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) \); B_2 A_22 \( x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) \)) + mat(delim: "[", B_1 Delta f_1; B_2 Delta f_2) . $)
+ &quad + mat(delim: "[", B_1 A_12 \( x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) \); B_2 A_22 \( x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) \)) + mat(delim: "[", B_1 Delta f_1; B_2 Delta f_2) . $)
 
 根据 (11.33) 和 (11.51)，观测器误差 $e$ 的动态可得为
 
-#eqn("11.52", $ dot(e) & = dot(x)_2^(\( 0 tilde.op n_2 - 1 \)) - dot(hat(x))_2^(\( 0 tilde.op n_2 - 1 \))\
- & = dot(x)_2^(\( 0 tilde.op n_2 - 1 \)) - dot(z) + L dot(y)\
- & = Phi_21 x_1^(\( 0 tilde.op n_1 - 1 \)) + Phi_22 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_2 A_22 (x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \))) + B_2 Delta f_2\
- &  & - (Phi_22 + L Phi_12) (hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) + L y) - (L Phi_11 - \( Phi_22 + L Phi_12 \) L + Phi_21) y\
- &  & + L (Phi_11 x_1^(\( 0 tilde.op n_1 - 1 \)) + Phi_12 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_1 A_12 (x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \))) + B_1 Delta f_1)\
- & = Phi_22 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_2 A_22 e + B_2 Delta f_2 - Phi_22 hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) - L Phi_12 hat(x)_2^(\( 0 tilde.op n_2 - 1 \))\
- &  & + L Phi_12 x_2^(\( 0 tilde.op n_2 - 1 \)) + L B_1 A_12 e + L B_1 Delta f_1\
- & = Phi_22 e + B_2 A_22 e + B_2 Delta f_2 + L Phi_12 e + L B_1 A_12 e + L B_1 Delta f_1\
- & = (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 - B_2 A_22) e + B_2 A_22 e\
- &  & + L B_1 (F_12 - A_12) e + L B_1 A_12 e + L B_1 Delta f_1 + B_2 Delta f_2\
- & = (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12) e + L B_1 Delta f_1 + B_2 Delta f_2\
- & = Phi_33 e + L B_1 Delta f_1 + B_2 Delta f_2 . $)
+#eqn("11.52", $ dot(e) &= dot(x)_2^(\( 0 tilde.op n_2 - 1 \)) - dot(hat(x))_2^(\( 0 tilde.op n_2 - 1 \))\
+ &= dot(x)_2^(\( 0 tilde.op n_2 - 1 \)) - dot(z) + L dot(y)\
+ &= Phi_21 x_1^(\( 0 tilde.op n_1 - 1 \)) + Phi_22 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_2 A_22 (x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \))) + B_2 Delta f_2\
+ &quad - (Phi_22 + L Phi_12) (hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) + L y)\
+ &quad - (L Phi_11 - (Phi_22 + L Phi_12) L + Phi_21) y\
+ &quad + L (Phi_11 x_1^(\( 0 tilde.op n_1 - 1 \)) + Phi_12 x_2^(\( 0 tilde.op n_2 - 1 \))\
+ &quad quad + B_1 A_12 (x_2^(\( 0 tilde.op n_2 - 1 \)) - hat(x)_2^(\( 0 tilde.op n_2 - 1 \))) + B_1 Delta f_1)\
+ &= Phi_22 x_2^(\( 0 tilde.op n_2 - 1 \)) + B_2 A_22 e + B_2 Delta f_2\
+ &quad - Phi_22 hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) - L Phi_12 hat(x)_2^(\( 0 tilde.op n_2 - 1 \))\
+ &quad + L Phi_12 x_2^(\( 0 tilde.op n_2 - 1 \)) + L B_1 A_12 e + L B_1 Delta f_1\
+ &= Phi_22 e + B_2 A_22 e + B_2 Delta f_2 + L Phi_12 e + L B_1 A_12 e + L B_1 Delta f_1\
+ &= (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 - B_2 A_22) e + B_2 A_22 e\
+ &quad + L B_1 (F_12 - A_12) e + L B_1 A_12 e + L B_1 Delta f_1 + B_2 Delta f_2\
+ &= (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12) e\
+ &quad + L B_1 Delta f_1 + B_2 Delta f_2\
+ &= Phi_33 e + L B_1 Delta f_1 + B_2 Delta f_2 . $)
 
 结合(11.51)和(11.52)得到(11.50)。证明完成 $quad square.stroked.tiny$
 
@@ -479,7 +474,7 @@ Phi_12^f & = B_1 F_12 = mat(delim: "[", 0; dots.v; 0; F_12) . $)
 
 对此可以得到以下简单结果。
 
-*定理 11.6* 设假设11.4和11.5成立，条件(11.48)满足，且反馈和观测器增益 $A_F$ 和 $L$ 设计使得 $A_C$ 是 Hurwitz。则若存在标量 $k > 0 \,$$epsilon > 0 \,$ 和正定矩阵 $P in bb(R)^(n times n)$ 使得以下 LMI
+*定理 11.6* 设假设11.4和11.5成立，条件(11.48)满足，且反馈和观测器增益 $A_F$ 和 $L$ 设计使得 $A_C$ 是 Hurwitz。则若存在标量 $k > 0 \,$$epsilon > 0 $ 和正定矩阵 $P in bb(R)^(n times n)$ 使得以下 LMI
 
 #eqn("11.55", $ mat(delim: "[", A_C^(upright(T)) P + P A_C + k alpha^2 I_n, P B_c; B_c^(upright(T)) P, - k I_r) < - epsilon I $)
 
@@ -513,17 +508,13 @@ Phi_12^f & = B_1 F_12 = mat(delim: "[", 0; dots.v; 0; F_12) . $)
 
 === 11.3.4 $A_F = 0$ 的情形
 
-本节特别考虑 $A_F = 0 \,$ 的情形，或等价地，$A_(i j) = 0 \,$$i \, j = 1 \, 2 \,$ 的情形。在此情形下，系统(11.32)简化为以下系统：
+本节特别考虑 $A_F = 0 $ 的情形，或等价地，$A_(i j) = 0 \,$$i \, j = 1 \, 2 $ 的情形。在此情形下，系统(11.32)简化为以下系统：
 
-#eqn("11.57", $ {mat(delim: "[", dot(x)_1^(\( 0 tilde.op n_1 - 1 \)); dot(x)_2^(\( 0 tilde.op n_2 - 1 \))) = Phi_F mat(delim: "[", x_1^(\( 0 tilde.op n_1 - 1 \)); x_2^(\( 0 tilde.op n_2 - 1 \)))\
-y = x_1^(\( 0 tilde.op n_1 - 1 \)) \, $)
+#eqn("11.57", $ cases(mat(delim: "[", dot(x)_1^(\( 0 tilde.op n_1 - 1 \)); dot(x)_2^(\( 0 tilde.op n_2 - 1 \))) = Phi_F mat(delim: "[", x_1^(\( 0 tilde.op n_1 - 1 \)); x_2^(\( 0 tilde.op n_2 - 1 \))), y = x_1^(\( 0 tilde.op n_1 - 1 \))) $)
 
 其中 $Phi_F$ 由(11.45)给出。同样，我们不必为非线性系统(11.25)设计观测器，而可以为线性系统(11.57)设计如下降阶观测器：
 
-#eqn("11.58", $ {dot(z) = (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12) z\
-quad #h(2em) #h(-1em) #h(-1em) #h(-1em) + L (Phi \( 0_(r_1 times n_1 r_1) \) + B_1 F_11) y\
-quad #h(2em) #h(-1em) #h(-1em) #h(-1em) - [(Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12) L - B_2 F_21] y\
-hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) = z - L y \, $)
+#eqn("11.58", $ cases(dot(z) = (Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12) z, quad #h(2em) #h(-1em) #h(-1em) #h(-1em) + L (Phi \( 0_(r_1 times n_1 r_1) \) + B_1 F_11) y, quad #h(2em) #h(-1em) #h(-1em) #h(-1em) - [(Phi \( 0_(r_2 times n_2 r_2) \) + B_2 F_22 + L B_1 F_12) L - B_2 F_21] y, hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) = z - L y) $)
 
 其中 $L in bb(R)^(n_2 r_2 times n_1 r_1)$ 是待确定的观测器增益。然后，我们可以将输出反馈控制器设计为
 
@@ -582,11 +573,11 @@ hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) = z - L y \, $)
 
 #eqn("11.66", $ B_L = mat(delim: "[", L B_1, B_2) . $)
 
-而 $Phi_F$ 和 $B_E$ 分别由 (11.45) 和 (11.46) 给出，且 $e \,$$Phi_33 \,$ 和 $Delta f_0$ 分别由 (11.40)、(11.41) 和 (11.36) 给出。
+而 $Phi_F$ 和 $B_E$ 分别由 (11.45) 和 (11.46) 给出，且 $e \,$$Phi_33 $ 和 $Delta f_0$ 分别由 (11.40)、(11.41) 和 (11.36) 给出。
 
 关于由 (11.64)–(11.65) 组成的闭环系统的指数稳定性，显然，定理 11.6 可以很容易地用于解决该问题，但需设置 $A_(i j) = 0 \,$$i \, j = 1 \, 2$。然而，在这种特殊情况下，可以提供更方便的结果。
 
-*定理 11.7* 设假设 11.4 和 11.5 成立，条件 (11.48) 满足，且反馈和观测器增益 $A_F$ 和 $L$ 设计使得 $Phi_F$ 和 $Phi_33$ 为 Hurwitz。则闭环系统 (11.64)–(11.65) 全局指数稳定，如果存在正常数 $k$ 和 $epsilon$ 以及正定矩阵 $P in bb(R)^(m_0 times m_0) \,$$m_0 = n_2 r_2 \,$ 使得以下 LMI
+*定理 11.7* 设假设 11.4 和 11.5 成立，条件 (11.48) 满足，且反馈和观测器增益 $A_F$ 和 $L$ 设计使得 $Phi_F$ 和 $Phi_33$ 为 Hurwitz。则闭环系统 (11.64)–(11.65) 全局指数稳定，如果存在正常数 $k$ 和 $epsilon$ 以及正定矩阵 $P in bb(R)^(m_0 times m_0) \,$$m_0 = n_2 r_2 $ 使得以下 LMI
 
 #eqn("11.67", $ mat(delim: "[", Phi_33^(upright(T)) P + P Phi_33 + k alpha^2 I_n, P B_L; B_L^(upright(T)) P, - k I_r) < - epsilon I $)
 
@@ -600,20 +591,17 @@ hat(x)_2^(\( 0 tilde.op n_2 - 1 \)) = z - L y \, $)
 
 Zhao et al. (2023b) 中的热声不稳定系统用于说明所提出的基于观测器的控制器的有效性。考虑一个无时滞的 Rijke 管
 
-#eqn("11.68", $ {dot.double(eta)_1 = f_1 (eta_(1 tilde.op 2)^((0 tilde.op 1)) (t)) + q_1 (eta_1^((0 tilde.op 1)) (t)) + u_1\
-dot.double(eta)_2 = f_2 (eta_(1 tilde.op 2)^((0 tilde.op 1)) (t)) + q_2 (eta_2^((0 tilde.op 1)) (t)) + u_2 \, $)
+#eqn("11.68", $ cases(dot.double(eta)_1 = f_1 (eta_(1 tilde.op 2)^((0 tilde.op 1)) (t)) + q_1 (eta_1^((0 tilde.op 1)) (t)) + u_1, dot.double(eta)_2 = f_2 (eta_(1 tilde.op 2)^((0 tilde.op 1)) (t)) + q_2 (eta_2^((0 tilde.op 1)) (t)) + u_2) $)
 
 其中 $eta = mat(delim: "[", eta_1, eta_2)^(upright(T))$，$eta_i \, dot(eta)_i$ 分别表示第 $i$ 阶声学模态的速度和压力脉动幅值，$u_1 \, u_2$ 是控制输入，且
 
-#eq0($ {f_i (eta_(1 tilde.op 2)^((0 tilde.op 1)) (t)) = - 2 i pi (gamma - 1) dot(Q)_(s i) (t) sin (i pi x_f)\
-q_i (eta_i^((0 tilde.op 1)) (t)) = - mat(delim: "[", (i pi)^2, epsilon.alt_i) eta_i^((0 tilde.op 1)) \, i = 1 \, 2 \, $)
+#eq0( $ cases(f_i (eta_(1 tilde.op 2)^((0 tilde.op 1)) (t)) = - 2 i pi (gamma - 1) dot(Q)_(s i) (t) sin (i pi x_f), q_i (eta_i^((0 tilde.op 1)) (t)) = - mat(delim: "[", (i pi)^2, epsilon.alt_i) eta_i^((0 tilde.op 1)) \, i = 1 \, 2) $)
 
 其中 $gamma$ 是介质的比热比，$x_f$ 是热源位置，$epsilon.alt_i \,$$i = 1 \, 2$ 表示阻尼系数。我们假设系统 (11.68) 的输出为
 
-#eq0($ {y = C_(0 tilde.op 1) eta^((0 tilde.op 1))\
-C_(0 tilde.op 1) = mat(delim: "[", 1, 0, 0, 0; 0, 1, 0, 0) . $)
+#eq0( $ cases(y = C_(0 tilde.op 1) eta^((0 tilde.op 1)), C_(0 tilde.op 1) = mat(delim: "[", 1, 0, 0, 0; 0, 1, 0, 0) .) $)
 
-此外，$dot(Q)_(s i) (t) \,$$i = 1 \, 2 \,$ 是以下形式的无量纲放热率：
+此外，$dot(Q)_(s i) (t) \,$$i = 1 \, 2 $ 是以下形式的无量纲放热率：
 
 #eqn("11.69", $ dot(Q)_(s i) (t) = frac(2 L_omega (T_omega - macron(T)_0), sqrt(3 upsilon_0) gamma P_0 S) sqrt(pi lambda C_upsilon rho_0 d_omega / 2) (sqrt(lr(|1 / 3 + upsilon_(f i)|)) - sqrt(1 / 3)) \, $)
 
@@ -650,8 +638,7 @@ hat(eta)^((0 tilde.op 1)) (0) & = mat(delim: "[", 0, 0, 0, 0)^(upright(T)) . $)
 
 考虑以下全驱系统：
 
-#eqn("11.70", $ {mat(delim: "[", x_1^((3)); dot.double(x)_2) = f \( x_1^(\( 0 tilde.op 2 \)) \, x_2^(\( 0 tilde.op 1 \)) \) + B \( x_1^(\( 0 tilde.op 2 \)) \, t \) u\
-y = x_1^(\( 0 tilde.op 2 \)) \, $)
+#eqn("11.70", $ cases(mat(delim: "[", x_1^((3)); dot.double(x)_2) = f \( x_1^(\( 0 tilde.op 2 \)) \, x_2^(\( 0 tilde.op 1 \)) \) + B \( x_1^(\( 0 tilde.op 2 \)) \, t \) u, y = x_1^(\( 0 tilde.op 2 \))) $)
 
 其中
 
@@ -704,7 +691,7 @@ F_22 & = mat(delim: "[", 1, - 2) \, $)
 #li([•], [#set par(first-line-indent: 0pt); 验证假设 11.4 和 11.5 以及条件 (11.48)])
 #v(0.2em)
 
-显然，系统 (11.70)–(11.77) 具有 (11.25)–(11.26) 的形式。具体地，我们有 $r_1 = 2 \,$$r_2 = 1 \,$$n_1 = 3 \,$ 和 $n_2 = 2 .$ 注意到 (11.77)，我们有
+显然，系统 (11.70)–(11.77) 具有 (11.25)–(11.26) 的形式。具体地，我们有 $r_1 = 2 \,$$r_2 = 1 \,$$n_1 = 3 $ 和 $n_2 = 2 .$ 注意到 (11.77)，我们有
 
 #eq0($ det B \( x_1^(\( 0 tilde.op 2 \)) \, t \) = - 1 . $)
 
@@ -735,11 +722,9 @@ F_22 & = mat(delim: "[", 1, - 2) \, $)
 
 上述假设和条件允许如下基于降阶观测器的控制器：
 
-#eq0($ {dot(z) = (Phi_22 + L Phi_12) z + (L Phi_11 - (Phi_22 + L Phi_12) L + Phi_21) y\
-hat(x)_2^(\( 0 tilde.op 1 \)) = z - L y\
-u = - B^(- 1) \( x_1^(\( 0 tilde.op 2 \)) \) (f_0 \( x_1^(\( 0 tilde.op 2 \)) \, hat(x)_2^(\( 0 tilde.op 1 \)) \) + mat(delim: "[", A_11, A_12; A_21, A_22) mat(delim: "[", x_1^(\( 0 tilde.op 2 \)); hat(x)_2^(\( 0 tilde.op 1 \)))) \, $)
+#eq0( $ cases(dot(z) = (Phi_22 + L Phi_12) z + (L Phi_11 - (Phi_22 + L Phi_12) L + Phi_21) y, hat(x)_2^(\( 0 tilde.op 1 \)) = z - L y, u = - B^(- 1) \( x_1^(\( 0 tilde.op 2 \)) \) (f_0 \( x_1^(\( 0 tilde.op 2 \)) \, hat(x)_2^(\( 0 tilde.op 1 \)) \) + mat(delim: "[", A_11, A_12; A_21, A_22) mat(delim: "[", x_1^(\( 0 tilde.op 2 \)); hat(x)_2^(\( 0 tilde.op 1 \))))) $)
 
-其中参数矩阵 $Phi_(i j) \,$$i = 1 \, 2 \,$$j = 1 \, 2 \,$ 和反馈增益矩阵 $A_(i j) \,$$i = 1 \, 2 \,$$j = 1 \, 2 \,$ 以及增益矩阵 $L$ 将在下面指定。
+其中参数矩阵 $Phi_(i j) \,$$i = 1 \, 2 \,$$j = 1 \, 2 $ 和反馈增益矩阵 $A_(i j) \,$$i = 1 \, 2 \,$$j = 1 \, 2 $ 以及增益矩阵 $L$ 将在下面指定。
 
 #li([•], [#set par(first-line-indent: 0pt); 设计反馈和观测器增益 $A_11$,$A_12$,$A_21$,$A_22$ 和 $L$])
 #v(0.2em)
@@ -756,7 +741,7 @@ u = - B^(- 1) \( x_1^(\( 0 tilde.op 2 \)) \) (f_0 \( x_1^(\( 0 tilde.op 2 \)) \,
 
 #eq0($ Phi_11 = Phi (0_(2 times 6)) - B_1 (A_11 - F_11) $)
 
-通过某种极点配置技术被指定为 ${- 1 plus.minus j \, - 2 plus.minus 2 j \, - 3 plus.minus 3 j} \,$ 时，得到一个解为
+通过某种极点配置技术被指定为 ${- 1 plus.minus j \, - 2 plus.minus 2 j \, - 3 plus.minus 3 j} $ 时，得到一个解为
 
 #eq0($ A_11 - F_11 = mat(delim: "[", - 12, - 12, 0, - 22, 6, - 6; 12, - 12, 22, 0, 6, 6) \, $)
 
@@ -787,7 +772,7 @@ u = - B^(- 1) \( x_1^(\( 0 tilde.op 2 \)) \) (f_0 \( x_1^(\( 0 tilde.op 2 \)) \,
 #li([•], [#set par(first-line-indent: 0pt); 验证闭环稳定性])
 #v(0.2em)
 
-求解不等式 (11.55)，我们得到 $k = 2.6938 \,$$epsilon = 0.0387 \,$ 以及正定矩阵
+求解不等式 (11.55)，我们得到 $k = 2.6938 \,$$epsilon = 0.0387 $ 以及正定矩阵
 
 #eq0($ P = mat(delim: "[", P_1, P_2) \, $)
 
@@ -830,7 +815,7 @@ u = - B^(- 1) \( x_1^(\( 0 tilde.op 2 \)) \) (f_0 \( x_1^(\( 0 tilde.op 2 \)) \,
 
 #fig("figures/fig_11_6.jpg", [图 11.6　控制输入$u$])
 
-#li([1.], [#set par(first-line-indent: 0pt); 在系统非线性 $f_0 \( z_1 \, z_2 \)$ 与 $z_2 \,$ 无关的情况下，通过给出控制增益和观测器增益的解，使得矩阵 $Phi_(F A)$ 和 $Phi_33$ 为 Hurwitz 矩阵，从而解决了所考虑的镇定问题。控制增益 $A_(i j)$, $i \, j = 1 \, 2 \,$ 的解被证明可转化为一个 ESA 问题，并且还给出了 $L$ 的解存在的三个充分必要条件。])
+#li([1.], [#set par(first-line-indent: 0pt); 在系统非线性 $f_0 \( z_1 \, z_2 \)$ 与 $z_2 $ 无关的情况下，通过给出控制增益和观测器增益的解，使得矩阵 $Phi_(F A)$ 和 $Phi_33$ 为 Hurwitz 矩阵，从而解决了所考虑的镇定问题。控制增益 $A_(i j)$, $i \, j = 1 \, 2 $ 的解被证明可转化为一个 ESA 问题，并且还给出了 $L$ 的解存在的三个充分必要条件。])
 #v(0.2em)
 #li([2.], [#set par(first-line-indent: 0pt); 在 $f_0 \( z_1 \, z_2 \)$ 依赖于 $z_2$ 的情况下，对 $f_0 \( z_1 \, z_2 \)$ 施加部分 Lipschitz 条件，给出了闭环系统全局指数稳定的条件。随后，考虑了控制增益矩阵 $A_F$ 取为零矩阵这一特殊情形，并给出了与之平行的结果。通过一个示例说明了所提方法的有效性。])
 #v(0.2em)

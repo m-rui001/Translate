@@ -248,6 +248,7 @@
   )
   set heading(numbering: none, outlined: true, bookmarked: true)
   show heading: set text(font: head-font, weight: "bold")
+  show heading: set block(sticky: true)
   show heading.where(level: 1): it => {
     pagebreak(weak: true)
     block(above: 0.2em, below: 1.1em, width: 100%)[

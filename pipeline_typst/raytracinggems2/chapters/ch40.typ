@@ -11,7 +11,7 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 #heading(level: 2)[摘要]
 检查或展示精细场景时，常需裁剪掉部分几何体以更好观察模型内部。虽然可直接对几何体裁剪，但这是昂贵复杂的操作，常阻碍交互式可视化。本章讨论如何用 NVIDIA OptiX API 加速复杂布尔可见性操作：方法无需任何几何预处理，并支持实时使用任意可见性形状进行任意布尔裁剪操作。本章所有思想同样适用于 DirectX Raytracing 与 Vulkan Ray Tracing。
 
-几何体。any-hit 程序可调用 #h(0pt, weak: true);optixIgnoreIntersection#h(0pt, weak: true); 跳过交点，从而用于实现几何体的挖空与部分可见性。自定义 any-hit 程序虽灵活，但会中断固定功能 RTX 光线遍历，带来可观开销 \[1\]。另一方面，OptiX 还提供访问固定功能 RTX 硬件加速的 8 位可见性掩码 \[3, 2\]：应用可为每个 OptiX 实例指定自定义可见性掩码；类似地为每条追踪光线通过 optixTrace 参数指定自定义光线可见性掩码。若对某实例可见性条件 (ray.mask & instance.mask) != 0 为假，遍历时剔除该实例。因此可见性掩码可指定沿光线与哪些实例求交。掩码 8 位可编码八个独立可见性组：构建加速结构时用实例可见性掩码把每个实例分配到任意或所有组，传给 optixTrace 的逐光线掩码指定该光线可见的组。对一次 optixTrace 调用，每个实例要么完全可见要么完全不可见，故掩码本身无法表达裁剪所需的部分可见性。
+几何体。any-hit 程序可调用 optixIgnoreIntersection 跳过交点，从而用于实现几何体的挖空与部分可见性。自定义 any-hit 程序虽灵活，但会中断固定功能 RTX 光线遍历，带来可观开销 \[1\]。另一方面，OptiX 还提供访问固定功能 RTX 硬件加速的 8 位可见性掩码 \[3, 2\]：应用可为每个 OptiX 实例指定自定义可见性掩码；类似地为每条追踪光线通过 optixTrace 参数指定自定义光线可见性掩码。若对某实例可见性条件 (ray.mask & instance.mask) != 0 为假，遍历时剔除该实例。因此可见性掩码可指定沿光线与哪些实例求交。掩码 8 位可编码八个独立可见性组：构建加速结构时用实例可见性掩码把每个实例分配到任意或所有组，传给 optixTrace 的逐光线掩码指定该光线可见的组。对一次 optixTrace 调用，每个实例要么完全可见要么完全不可见，故掩码本身无法表达裁剪所需的部分可见性。
 
 #heading(level: 2)[40.2　概述]
 本章将基于硬件加速可见性掩码实现高效的实例部分可见性方法：用任意可见性形状与布尔值可见性函数指定实例的部分可见性，并在此基础上实现高层追踪操作——通过组合多次 optixTrace 调用并在 any-hit 程序中求值布尔可见性函数来与部分可见实例求交；随后展示如何通过硬件加速实例与光线可见性掩码消除 any-hit 程序调用来加速该操作；给出实际示例，说明如何把任意布尔值可见性函数近似为八个任意硬件加速布尔值可见性表达式的析取来加速；最后讨论如何在嵌套的、部分裁剪的实心实例端盖（cap）上解析材质。
@@ -19,7 +19,7 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 #fig([图 40-2], [一个形状把空间划分为定义良好的内外区域；多个形状共同把空间划分为多个区域。左：简单形状。中左：复杂形状但内外区域定义良好。中右：无效形状，因为……], image("../figures/ch40_fig02.png", width: 11.98cm))
 #note([内部与外部区域定义不清;右:两个形状把空间分为四区域。])
 #heading(level: 2)[40.3　部分可见性]
-本节展示如何指定实例在整个空间中的部分可见性。最一般地，实例可见性可定义为依赖空间位置的任意布尔值函数：实例可见区域函数为真，否则为假。本方法中这些可见性恒定的区域直接由最多 N 个形状对三维空间的分割指定；每个形状表面由一个实例定义（通常不同于要定义可见性的实例），须把所有空间划分为定义良好的内外区域，即每个形状必须是无边界的可定向流形（图 40-2）。N 个形状共同把三维空间划分成最多 2^N 个区域；每个区域恰由其位于其内部的形状集合定义——换言之，任意形状子集隐式定义一个区域。由于实例可见性在区域内恒定，实例要么在该区域处处可见，要么处处不可见。给定这些可见区域，可见性函数可表达为关于区域所处形状集合的布尔值函数。
+本节展示如何指定实例在整个空间中的部分可见性。最一般地，实例可见性可定义为依赖空间位置的任意布尔值函数：实例可见区域函数为真，否则为假。本方法中这些可见性恒定的区域直接由最多 N 个形状对三维空间的分割指定；每个形状表面由一个实例定义（通常不同于要定义可见性的实例），须把所有空间划分为定义良好的内外区域，即每个形状必须是无边界的可定向流形（图 40-2）。N 个形状共同把三维空间划分成最多 $2^N$ 个区域；每个区域恰由其位于其内部的形状集合定义——换言之，任意形状子集隐式定义一个区域。由于实例可见性在区域内恒定，实例要么在该区域处处可见，要么处处不可见。给定这些可见区域，可见性函数可表达为关于区域所处形状集合的布尔值函数。
 
 #heading(level: 2)[40.4　遍历]
 上节用形状集合与以形状子集为参数的布尔值可见性函数指定了实例可见性。现在展示如何构建尊重实例可见性的高层追踪操作：先用 any-hit 程序求值每个实例的最终可见性；下一节再用可见性掩码进一步加速并避免调用 any-hit 程序。
@@ -27,7 +27,7 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 #fig([图 40-3], [光线穿过三个区域直至找到最近可见命中。场景有两个形状 S0、S1 与三个物体 M0、M1、M2，对应可见性函数……], image("../figures/ch40_fig03.png", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 40-1　Listing 40-1. 穿过可见性恒定区域的 ray marching 循环。]
+清单 40-1　穿过可见性恒定区域的 ray marching 循环。]
 ```
   // March through regions.
   while( true )
@@ -43,7 +43,7 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
      return true; // Report hit.
 
     // We hit a shape surface; update the shape set.
-    shapeSet ^= (1u << instance.shapeIndex);
+    $"shapeSet" ^= (1u << "instance"."shapeIndex");$
     // Continue in adjacent region.
     tmin = t;
   }
@@ -53,7 +53,7 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 40-2　Listing 40-2. 可见性 any-hit 程序。]
+清单 40-2　可见性 any-hit 程序。]
 ```
     __global__ void __anyhit__trace()
     {
@@ -71,11 +71,11 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 实例可见性最终在 any-hit 程序中通过针对当前形状集合 S 求值实例可见性函数确定（清单 40-2）：形状集合位向量作为光线数据载荷的一部分传给 any-hit 程序。由于构造上 S 在每个区域内恒定，每个实例的可见性在区域内也恒定。注意实例可见性函数可通过着色器绑定表（SBT）修改——要么为其几何索引不同 any-hit 程序，要么用 SBT 记录中实例特定数据参数化可见性函数（SBT 设置详见第 15 章与 OptiX 文档 \[3\]）。
 
 #heading(level: 2)[40.5　作为布尔可见性函数的可见性掩码]
-到目前为止忽略了可见性掩码，而选择在 any-hit 程序中求值实例可见性。这虽灵活，但当场景大片几何不可见时可能频繁调用 many any-hit 而代价很高。为加速，希望在其 any-hit 程序被调用前借助实例与光线可见性掩码剔除不可见实例。可把 OptiX 可见性掩码测试解释为对八个布尔变量 b0,…,b7 的布尔可见性函数 V′\_i 求值：在当前变量真值赋值下若函数为假则剔除实例。传给 optixTrace 的光线可见性掩码编码这八个变量的真值赋值（每变量一位）；实例可见性掩码把实例布尔可见性函数编码为逻辑析取（布尔变量的逻辑 OR），变量对应位为 1 时出现在析取中。例如实例可见性掩码 0b00010001 编码可见性函数 b0 ∨ b4。
+到目前为止忽略了可见性掩码，而选择在 any-hit 程序中求值实例可见性。这虽灵活，但当场景大片几何不可见时可能频繁调用 many any-hit 而代价很高。为加速，希望在其 any-hit 程序被调用前借助实例与光线可见性掩码剔除不可见实例。可把 OptiX 可见性掩码测试解释为对八个布尔变量 b0,…,b7 的布尔可见性函数 $V′_i$ 求值：在当前变量真值赋值下若函数为假则剔除实例。传给 optixTrace 的光线可见性掩码编码这八个变量的真值赋值（每变量一位）；实例可见性掩码把实例布尔可见性函数编码为逻辑析取（布尔变量的逻辑 OR），变量对应位为 1 时出现在析取中。例如实例可见性掩码 0b00010001 编码可见性函数 b0 ∨ b4。
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 40-3　Listing 40-3. 用可见性掩码加速可见性测试。]
+清单 40-3　用可见性掩码加速可见性测试。]
 ```
     // Re-evaluate the Boolean variables b0 . . . b7.
     visibilityMask = B(shapeSet);
@@ -87,11 +87,11 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 #block(above: 0.7em, below: 0.35em, width: 100%)[#set par(first-line-indent: 0pt)
 #set text(size: 9.4pt, weight: "bold")
 表 40-1　BI 与 BE 下的可见性函数示例及对应加速可见性函数。]
-借助此，可为某实例 i 用可见性掩码指定保守的加速可见性函数 V′\_i 来加速实例可见性函数 V\_i。若 V\_i 应可见时 V′\_i 从不剔除实例，则 V′\_i 相对 V\_i 保守；但它可能未能剔除不可见实例（假阳性），即 V\_i(S) ⇒ V′\_i(B(S))，其中 B 是把形状集合 S 映射到组成光线可见性掩码的八个布尔变量 b0…b7 的任意映射（清单 40-3）。
+借助此，可为某实例 i 用可见性掩码指定保守的加速可见性函数 $V′_i$ 来加速实例可见性函数 $V_i$。若 $V_i$ 应可见时 $V′_i$ 从不剔除实例，则 $V′_i$ 相对 $V_i$ 保守；但它可能未能剔除不可见实例（假阳性），即 $V_(i)(S) ⇒ V ′_i(B(S))$，其中 B 是把形状集合 S 映射到组成光线可见性掩码的八个布尔变量 b0…b7 的任意映射（清单 40-3）。
 
-注意可见性函数 V\_i 与加速可见性函数 V′\_i 特定于每个实例，但映射 B 是全局定义的。B 的选择决定加速可见性函数能多好地近似实例可见性函数，任何假阳性都带来 any-hit 程序开销。最简单的映射 B 是恒等映射 B\_I：直接用当前形状集合作可见性掩码，即当前区域位于形状 Si 内时布尔变量 b\_i 为真。这允许部分可见性，但把形状数限制为 8，且把可见区域限制为形状的并集——只能近似形状的交，完全无法表达形状的否定。表 40-1 给出恒等映射下无法（精确）加速的实例可见性函数示例。
+注意可见性函数 $V_i$ 与加速可见性函数 $V′_i$ 特定于每个实例，但映射 B 是全局定义的。B 的选择决定加速可见性函数能多好地近似实例可见性函数，任何假阳性都带来 any-hit 程序开销。最简单的映射 B 是恒等映射 $B_I$：直接用当前形状集合作可见性掩码，即当前区域位于形状 $S_i$ 内时布尔变量 $b_(i)$ 为真。这允许部分可见性，但把形状数限制为 8，且把可见区域限制为形状的并集——只能近似形状的交，完全无法表达形状的否定。表 40-1 给出恒等映射下无法（精确）加速的实例可见性函数示例。
 
-可见性函数　在 B\_I 下加速　在 B\_E 下加速　V0 = ¬S0 无　V′0 = E0　V1 = S0 ∧ S1 V′1 = S0 或 V′1 = S1　V′1 = E1　V2 = S0 ∧ S1 ∨ S2 V′2 = S0 或 V′2 = S1 ∨ S2　V′2 = E1 ∨ E2　V3 = ¬S0 ∨ S1 ∨ S2 无　V′3 = E0 ∨ E1 ∨ E2
+可见性函数　在 $B_I$ 下加速　在 $B_E$ 下加速　$V_0 = ¬S_0$ 无　$V′_0 = E_0$　$V_1 = S_0 ∧ S_1$　$V′_1 = S_0$ 或 $V′_1 = S_1$　$V′_1 = E_1$　$V_2 = S_0 ∧ S_1 ∨ S_2$　$V′_2 = S_0$ 或 $V′_2 = S_1 ∨ S_2$　$V′_2 = E_1 ∨ E_2$　$V_3 = ¬S_0 ∨ S_1 ∨ S_2$ 无　$V′_3 = E_0 ∨ E_1 ∨ E_2$
 
 #align(center, image("../figures/ch40_eq05.png", width: 11.67cm))
 #note([V3 无法加速,而 V1、V2 只能近似;在映射 BE 下,通过精心选择加速表达式 Ei 可完全加速所有函数;使用这些可见性函数的示例场景见图 40-4。])
@@ -100,17 +100,17 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 ```
 灰色区域表示可见性函数求值为 true 的区域。
 ```
-我们改为提出更灵活的映射 B\_E：每个变量 b\_i 由关于形状的任意逻辑表达式 E\_i 定义，每个实例可见性函数 V\_i 是这些表达式某子集的析取，该析取可由加速可见性函数 V′\_i 完美表示。由于映射 B 只在形状表面由软件求值，这些逻辑表达式不受硬件功能限制，可包含形状的合取与否定等 OptiX API 不原生支持的操作（图 40-4）。换言之，只要所有可见性函数都能表达为八个共享加速布尔表达式的析取（这八个表达式可自由选择），可见性函数就完全硬件加速；若某些函数只能保守近似为这些表达式的析取，则仍部分硬件加速，但依赖 any-hit 程序做精确测试。表 40-1 给出用表达式表达图 40-4 可见性函数的示例；表 40-2 给出使用 B\_E 映射时图 40-4 遍历光线的算法内部状态逐步演化。
+我们改为提出更灵活的映射 $B_E$：每个变量 $b_(i)$ 由关于形状的任意逻辑表达式 $E_i$ 定义，每个实例可见性函数 $V_i$ 是这些表达式某子集的析取，该析取可由加速可见性函数 $V′_i$ 完美表示。由于映射 B 只在形状表面由软件求值，这些逻辑表达式不受硬件功能限制，可包含形状的合取与否定等 OptiX API 不原生支持的操作（图 40-4）。换言之，只要所有可见性函数都能表达为八个共享加速布尔表达式的析取（这八个表达式可自由选择），可见性函数就完全硬件加速；若某些函数只能保守近似为这些表达式的析取，则仍部分硬件加速，但依赖 any-hit 程序做精确测试。表 40-1 给出用表达式表达图 40-4 可见性函数的示例；表 40-2 给出使用 $B_E$ 映射时图 40-4 遍历光线的算法内部状态逐步演化。
 
 #heading(level: 2)[40.6　加速表达式]
-上节介绍了加速布尔表达式。本节给出形状数 N 较小时定义与求值这些表达式的一种高效方式：利用形状集合 S 的位向量编码。N 个形状上任意逻辑表达式的真值表大小为 2^N；用 2^N 位向量表示实例可见性函数 V\_i 的真值表。S 的位向量编码可方便地索引真值表并查找当前形状集合的可见性赋值。该方法只对较小 N 实用，但求值非常高效。我们取 N = 5，使真值表可用单个 32 位字表示；清单 40-4 给出 any-hit 程序中的实现。更大的 N 需用稀疏格式跟踪集合 S 与表达式真值表，求值更复杂。还需把实例可见性函数分解为给定加速表达式 E\_j 的析取：同样用 2^N 位向量表示每个 E\_j 的真值表，把可见性函数真值表与表达式真值表结合分解（清单 40-5）。注意添加重言式作为表达式 E\_7，保证任何可见性函数至少可被保守近似。剩下是映射 B\_E 本身实现：类似用形状集合索引真值表，把形状集合映射到 OptiX 可见性掩码（清单 40-6）。如何选择最优表达式集以表示场景所有实例可见性函数取决于应用与可见性函数类型，一般最优选择是 NP 时间复杂度的。若编译时未知可见性函数、需运行时选择，可用贪心近似快速找合理集合：例如朴素选取 7 个最常见可见性函数加 1 个回退重言式作为 8 个表达式；另一种直接方法选取可视性函数字面量中出现最频繁的 3 个形状，用其 2³ = 8 种唯一逻辑组合作为加速表达式，其他形状触发 any-hit 软件回退；更高级方法会识别并利用字面量间公共逻辑关系。
+上节介绍了加速布尔表达式。本节给出形状数 N 较小时定义与求值这些表达式的一种高效方式：利用形状集合 S 的位向量编码。N 个形状上任意逻辑表达式的真值表大小为 $2^N$；用 $2^N$ 位向量表示实例可见性函数 $V_i$ 的真值表。S 的位向量编码可方便地索引真值表并查找当前形状集合的可见性赋值。该方法只对较小 N 实用，但求值非常高效。我们取 N = 5，使真值表可用单个 32 位字表示；清单 40-4 给出 any-hit 程序中的实现。更大的 N 需用稀疏格式跟踪集合 S 与表达式真值表，求值更复杂。还需把实例可见性函数分解为给定加速表达式 $E_j$ 的析取：同样用 $2^N$ 位向量表示每个 $E_j$ 的真值表，把可见性函数真值表与表达式真值表结合分解（清单 40-5）。注意添加重言式作为表达式 $E_7$，保证任何可见性函数至少可被保守近似。剩下是映射 $B_E$ 本身实现：类似用形状集合索引真值表，把形状集合映射到 OptiX 可见性掩码（清单 40-6）。如何选择最优表达式集以表示场景所有实例可见性函数取决于应用与可见性函数类型，一般最优选择是 NP 时间复杂度的。若编译时未知可见性函数、需运行时选择，可用贪心近似快速找合理集合：例如朴素选取 7 个最常见可见性函数加 1 个回退重言式作为 8 个表达式；另一种直接方法选取可视性函数字面量中出现最频繁的 3 个形状，用其 2³ = 8 种唯一逻辑组合作为加速表达式，其他形状触发 any-hit 软件回退；更高级方法会识别并利用字面量间公共逻辑关系。
 
 #block(above: 0.7em, below: 0.35em, width: 100%)[#set par(first-line-indent: 0pt)
 #set text(size: 9.4pt, weight: "bold")
-表 40-2　图 40-4 中光线穿过区域直到找到命中时算法演化（使用表 40-1 的可见性函数与 B\_E 映射）……]
+表 40-2　图 40-4 中光线穿过区域直到找到命中时算法演化（使用表 40-1 的可见性函数与 $B_E$ 映射）……]
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 40-4　Listing 40-4. 回退可见性 any-hit 程序。]
+清单 40-4　回退可见性 any-hit 程序。]
 ```
   __global__ void __anyhit__trace()
   {
@@ -139,7 +139,7 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 40-5　Listing 40-5. 为图 40-4 对象设置实例可见性掩码。]
+清单 40-5　为图 40-4 对象设置实例可见性掩码。]
 ```
   // Generic 32-bit masks for 5 shapes (only 3 are used in this sample)
   const unsigned int MASK_TRUE = 0b11111111111111111111111111111111u;
@@ -195,13 +195,12 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
       accelerated expressions.
   setupInstance( M0, ~MASK_S0 ); // V0 = ¬S0
   setupInstance( M1, MASK_S0 & MASK_S1 ); // V1 = S0 ∧ S1
-                                                 ( )
   setupInstance( M2, MASK_S0 & (MASK_S1 | MASK_S2) ); // V2 = S0 ∧ S1 ∨ S2
   setupInstance( M3, ~MASK_S0 | MASK_S1 | MASK_S2 ); // V3 = ¬S0 ∨ S1 ∨ S2
 ```
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 40-6　Listing 40-6. 用任意逻辑表达式把形状集合映射为可见性掩码。]
+清单 40-6　用任意逻辑表达式把形状集合映射为可见性掩码。]
 ```
     // Map shape set encoding to RTX visibility mask
     // using accelerated expressions.
@@ -224,11 +223,6 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 
      return visibilityMask;
     }
-                        S0
-                                         S1
-                             M0
-                   M1 M2
-                                     M3
 ```
 #fig([图 40-5], [在嵌套、部分可见对象的端盖处记录命中并解析端盖材质；每区域光线段重新追踪以更新材质栈；形状 S0 上的端盖命中解析为材质 M2。对象可见性函数 V0 = S0 ∨ S1，V1 = ¬S0，V2 = (¬S0 ∧ S1) ∨ (S0 ∧ ¬S1)，V3 = ¬S0 ∧ S1。], image("../figures/ch40_fig08.png", width: 11.98cm))
 #align(center, image("../figures/ch40_eq09.png", width: 11.02cm))
@@ -236,13 +230,13 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 40-7　Listing 40-7. 测试实心与形状实例的交是否产生端盖。]
+清单 40-7　测试实心与形状实例的交是否产生端盖。]
 ```
   bool isCap( Instance &solidInstance , Instance &shapeInstance , unsigned int
       shapeSet )
   {
     unsigned int preShapeSet = shapeSet;
-    unsigned int postShapeSet = shapeSet ^ shapeInstance.shapeMask;
+    $"unsigned" "int" "postShapeSet" = "shapeSet" ^ "shapeInstance"."shapeMask";$
 
     // Expand shape set to standard unit bit vector (i.e., exactly 1 bit set).
     unsigned int preShapeSetMask = 1 << (31 - preShapeSet);
@@ -258,7 +252,7 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 40-8　Listing 40-8. 带端盖检测的 ray marching。]
+清单 40-8　带端盖检测的 ray marching。]
 ```
     // March through regions.
     while( true )
@@ -307,7 +301,7 @@ Dirk Gerrit van Antwerpen、Oliver Klehm　NVIDIA
        return capSolid; // Report solid cap hit.
 
      // Update shape set.
-     shapeSet ^= (1u << instance.shapeIndex);
+     $"shapeSet" ^= (1u << "instance"."shapeIndex");$
      // Continue in adjacent region.
      tmin = t;
     }

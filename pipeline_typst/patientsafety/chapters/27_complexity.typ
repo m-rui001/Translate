@@ -32,7 +32,27 @@
 
 许多人这样做：他们想象下一条政策或指南或强制变革或质量改进项目或程序或检查结果或新 IT 系统将无问题地在照护一线被采用。与这种思维相反，医疗复杂性有多层 [19]；除照护环境动态（系统复杂性）外，患者带来一系列复杂状况和需求，诊断、治疗和随访很少无问题（医学复杂性）。此外患者有复杂生活史、家庭生活、社会经济状况以及家庭、伴侣、孩子和父母（情境复杂性）。所有这些复杂性共同演化产生难解问题（图 27.2）。确实，图 27.2 描绘的三种复杂性交错处显现许多 wickedness [20]。所谓 wickedness，我们指有相当困难程度的问题，甚至难以定义，原则上常不可能解决。任何个人或群体（如执行成员或小组，或临床医生或团队）如何以及在多大程度上能有效管理复杂性或由此产生的 wicked 问题，完全不清楚。
 
-#figr("27.1", [医疗照护中的线性思维示例（作者概念化）。], "../figures/fig27.1.png", width: 64%)
+#figcetz("27.1", [医疗照护中的线性思维示例（作者概念化）。], {
+  canvas({
+    let linec = luma(120)
+    let lightc = rgb("#e8e8e8")
+    let darkc = rgb("#595959")
+    // 左框：原因（线性思维中的措施）
+    draw.rect((-5.3, -2.35), (-0.75, 2.35), radius: 0.28, fill: lightc, stroke: 1.1pt + linec)
+    draw.content((-3.025, 1.72), text(size: 10pt, weight: "bold", fill: luma(25))[原因], anchor: "center")
+    for (i, s) in ([测试], [诊断], [干预], [新证据]).enumerate() {
+      draw.content((-4.85, 0.95 - i * 0.66), text(size: 9pt, fill: luma(30))[#s], anchor: "west")
+    }
+    // 右框：结果（期望的临床终点）
+    draw.rect((0.75, -2.35), (5.3, 2.35), radius: 0.28, fill: darkc, stroke: 1.1pt + darkc)
+    draw.content((3.025, 1.72), text(size: 10pt, weight: "bold", fill: white)[结果], anchor: "center")
+    for (i, s) in ([诊断], [治疗], [改善], [最佳实践]).enumerate() {
+      draw.content((1.2, 0.95 - i * 0.66), text(size: 9pt, fill: white)[#s], anchor: "west")
+    }
+    // 连接箭头
+    draw.line((-0.62, 0), (0.62, 0), stroke: 3.2pt + luma(120), mark: (end: "stealth", scale: 1.5, fill: luma(120)))
+  })
+}, width: 78%)
 
 #figr("27.2", [共同演化为 wicked 问题的三种复杂性。（转载自 Kuipers 等，2011）], "../figures/fig27.2.png", width: 56%)
 

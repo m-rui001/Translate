@@ -387,7 +387,10 @@ $D$-模的一个关键事实（见 [155, 第 5.5 节]）是：在 Fourier 变换
 
 该理论对所有半代数集 (14.2) 都适用。固定整数 $d$，它超过 $f$ 的次数。构造三个格式为 $binom(n+d, d) times binom(n+d, d)$ 的对称矩阵，其元素关于决策变量线性。矩阵的行列由元素 $alpha in NN^n$（$abs(alpha) = alpha_1 + ··· + alpha_n$ 至多为 $d$）索引，对应次数不超过 $d$ 的单项式 $x^alpha$。第一个矩阵 $M_d (bold(m))$ 在行 $alpha$、列 $beta$ 处元素为 $m_(alpha+beta)$。第二个矩阵 $M_d (hat(bold(m)))$ 在行 $alpha$、列 $beta$ 处元素为 $hat(m)_(alpha+beta)$。最后，假设定义 $S$ 的多项式 $f$ 的系数为 $c_alpha$，则第三个矩阵 $M_d (f bold(m))$ 在行 $alpha$、列 $beta$ 处元素为 $sum_gamma c_gamma m_(alpha+beta+gamma)$。考虑下述半定规划：
 
-#eqn("14.16")[$ "Maximize" quad m_0 quad "subject to" quad m_alpha + hat(m)_alpha = b_alpha quad "对所有" alpha in NN^n, abs(alpha) <= d, "其中对称矩阵" M_d (bold(m)), M_d (hat(bold(m))), M_d (f bold(m)) "半正定". $]
+#eqn("14.16")[$
+  "Maximize" quad m_0 quad "subject to" quad m_alpha + hat(m)_alpha = b_alpha quad "对所有" alpha in NN^n, abs(alpha) <= d, \
+  "其中对称矩阵" M_d (bold(m)), M_d (hat(bold(m))), M_d (f bold(m)) "半正定".
+$]
 
 第三个矩阵可替换为 $M_(d')(f bold(m))$，其中 $d' = d - ceil(deg(f)\/2)$。目标函数值依赖 $d$，随 $d$ 增大而减小。当 $d -> infinity$ 时的极限等于 $S$ 的体积。事实上，该 SDP 问题序列是 (14.14) 的逼近。收敛性在 [86] 中证明。
 

@@ -18,13 +18,13 @@
 
 #eqn("14.2")[$ beta \( t \) = sum_(l = 1)^(L_1) beta_l phi.alt_l \( t \) \, $]
 
-其中 ϕ\_l(·),l = 1, …, L₁,是对应于函数空间基的前 L₁ 个元素的函数集合,β\_l 是依赖于待表示函数的常数(Ramsay et al. 2009)。然后,通过假设 β(t) 的这种形式,模型(14.1)可表示为
+其中 $phi.alt_l (dot)$, $l = 1, dots, L_1$, 是对应于函数空间基的前 $L_1$ 个元素的函数集合, $beta_l$ 是依赖于待表示函数的常数（Ramsay et al. 2009）。然后,通过假设 $beta(t)$ 的这种形式,模型（14.1）可表示为
 
 #eqn(none)[$ Y = mu + sum_(l = 1)^(L_1) beta_l integral_0^T x \( t \) phi.alt_l \( t \) d t + epsilon.alt = mu + bold(x)^("T") bold(beta)_0 + epsilon.alt $]
 
 #eqn("14.3")[$ = bold(x)^(* "T") bold(beta) + epsilon.alt \, $]
 
-其中 x\* = \[1, xᵀ\]ᵀ,$bold(x) = [x_1, ..., x_(L_1)]^"T"$, $x_l = integral_0^T x(t) phi.alt_l(t) dif t$,l = 1, …, L₁。因此,如果 y\_i(i = 1, …, n)是模型(14.1)的独立观测,对应协变量函数 x\_i(·)(i = 1, …, n),则通过估计模型(14.3)中的参数获得 beta 系数函数的基展开解,然后在(14.2)中代入 $hat(bold(beta)) = [mu, hat(beta)_1, ..., hat(beta)_(L_1)]^"T"$ 获得 β(t) 的基于基的估计:
+其中 $x^* = [1, x^"T"]^"T"$, $bold(x) = [x_1, dots, x_(L_1)]^"T"$, $x_l = integral_0^T x(t) phi.alt_l(t) dif t$, $l = 1, dots, L_1$。因此,如果 $y_i$（$i = 1, dots, n$）是模型（14.1）的独立观测,对应协变量函数 $x_i (dot)$（$i = 1, dots, n$）,则通过估计模型（14.3）中的参数获得 beta 系数函数的基展开解,然后在（14.2）中代入 $hat(bold(beta)) = [mu, hat(beta)_1, ..., hat(beta)_(L_1)]^"T"$ 获得 $beta(t)$ 的基于基的估计:
 
 #eqn(none)[$ hat(beta) \( t \) = sum_(l = 1)^(L_1) hat(beta)_l phi.alt_l \( t \) . $]
 
@@ -36,13 +36,13 @@
 
 #eqn("14.5")[$ hat(sigma)^2 = 1 / n (bold(y) - bold(X)^(*) hat(bold(beta)))^("T") (bold(y) - bold(X)^(*) hat(bold(beta))) \, $]
 
-其中 X\* = \[1\_n, X\],X = \[x\_1, …, x\_n\]ᵀ 假设列满秩(n \> L₁),1\_n 是维度 n × 1 且所有元素等于 1 的向量,$bold(x)_i = [x_(i 1), ..., x_(i L_1)]^"T", i = 1, ..., n$。
+其中 $X^* = [1_n, X]$, $X = [x_1, dots, x_n]^"T"$ 假设列满秩（$n > L_1$）, $1_n$ 是维度 $n times 1$ 且所有元素等于 1 的向量, $bold(x)_i = [x_(i 1), ..., x_(i L_1)]^"T"$, $i = 1, ..., n$。
 
-然而,实践中函数协变量通常未知且未被连续观测。通常只在有限数量的点 t₁ \< t₂ \< … \< t\_m(时间或其他域中)测量。因此,为完成上述解,通常方法还假设协变量函数可以表示为一组基函数(ψ\_l(·),l = 1, …, L₂)的线性组合:
+然而,实践中函数协变量通常未知且未被连续观测。通常只在有限数量的点 $t_1 < t_2 < dots < t_m$（时间或其他域中）测量。因此,为完成上述解,通常方法还假设协变量函数可以表示为一组基函数（$psi_l (dot)$, $l = 1, dots, L_2$）的线性组合:
 
 #eqn("14.6")[$ x_i \( t \) = sum_(o = 1)^(L_2) c_(i o) psi_o \( t \) \, $]
 
-其中 c\_(io),o = 1, …, L₂,是每个观测 i = 1, …, n 待确定的常数。通常通过最小二乘确定;假设所有曲线在相同时间点观测,这可以计算为
+其中 $c_(i o)$, $o = 1, dots, L_2$, 是每个观测 $i = 1, dots, n$ 待确定的常数。通常通过最小二乘确定;假设所有曲线在相同时间点观测,这可以计算为
 
 #eqn("14.7")[$ hat(bold(c))_i = [hat(c)_(i 1) \, dots.h \, hat(c)_(i L_2)]^("T") = (bold(Psi)^("T") bold(Psi))^(- 1) bold(Psi)^("T") bold(x)_(bold(i)) (bold(t)) \, $]
 
@@ -50,7 +50,7 @@
 
 #eqn("14.8")[$ bold(Psi) = mat(delim: "[", psi_1 (t_1), dots.h.c, psi_(L_2) (t_1);  psi_1 (t_2), dots.down, psi_(L_2) (t_2);  dots.v, dots.v, dots.v;  psi_1 (t_m), dots.h.c, psi_(L_2) (t_m)) $]
 
-而 x\_i(t) = \[x\_i(t₁), …, x\_i(t\_m)\]ᵀ 是观测个体 i 协变量曲线的实际值向量。由此,$bold(x)_i = [x_(i 1), ..., x_(i L_1)]^"T"$ 的元素 $x_(i l) = integral_0^T x_i(t) phi.alt_l(t) dif t$ 可重新表示为 $x_(i l) = integral_0^T x_i(t) phi.alt_l(t) dif t = sum_(o = 1)^(L_2) hat(c)_(i o) integral_0^T psi_o(t) phi.alt_l(t) dif t = bold(x)_l^(* * "T") hat(bold(c))_i$,其中 $bold(x)_l^(* *) = [x_(l 1)^(*), ..., x_(l L_2)^(*)]^"T"$,$x_(l o)^(*) = integral_0^T phi.alt_l(t) psi_o(t) dif t$,o = 1, …, L₂,l = 1, …, L₁。由此,x\_i 可表示为
+而 $x_i (t) = [x_i (t_1), dots, x_i (t_m)]^"T"$ 是观测个体 $i$ 协变量曲线的实际值向量。由此,$bold(x)_i = [x_(i 1), ..., x_(i L_1)]^"T"$ 的元素 $x_(i l) = integral_0^T x_i(t) phi.alt_l(t) dif t$ 可重新表示为 $x_(i l) = integral_0^T x_i(t) phi.alt_l(t) dif t = sum_(o = 1)^(L_2) hat(c)_(i o) integral_0^T psi_o(t) phi.alt_l(t) dif t = bold(x)_l^(* * "T") hat(bold(c))_i$,其中 $bold(x)_l^(* *) = [x_(l 1)^(*), ..., x_(l L_2)^(*)]^"T"$,$x_(l o)^(*) = integral_0^T phi.alt_l(t) psi_o(t) dif t$,$o = 1, dots, L_2$, $l = 1, dots, L_1$。由此, $x_i$ 可表示为
 
 #eqn(none)[$ bold(x)_i = mat(delim: "[", bold(x)_1^(* * "T") hat(bold(c))_i;  dots.v;  bold(x)_(L_1)^(* * "T") hat(bold(c))_i) = mat(delim: "[", bold(x)_1^(* * "T");  dots.v;  bold(x)_(L_1)^(* * "T")) hat(bold(c))_i = mat(delim: "[", integral_0^T phi.alt_1 \( t \) psi_1 \( t \) d t, dots.h.c, integral_0^T phi.alt_1 \( t \) psi_(L_2) \( t \) d t;  dots.v, dots.down, dots.v;  integral_0^T phi.alt_(L_1) \( t \) psi_m \( t \) d t, upright(bold(dots.h.c)), integral_0^T phi.alt_(L_1) \( t \) psi_(L_2) \( t \) d t) hat(bold(c))_i = bold(Q) hat(bold(c))_i \, $]
 
@@ -80,41 +80,41 @@
 
 #eqn(none)[$ x_i (t_j) = sum_(o = 1)^(L_2) c_(i o) psi_o (t_j) + epsilon.alt_(i j) \, $]
 
-其中对于每个 i = 1, …, n,ϵ\_(ij),j = 1, …, m,是独立随机变量,分布为 $N(0, sigma_x^2)$。那么待估计参数($bold(c)_i = (c_(i 1), ..., c_(i L_2))^"T"$ 和 $sigma_x^2$)的似然为
+其中对于每个 $i = 1, dots, n$, $epsilon.alt_(i j)$, $j = 1, dots, m$, 是独立随机变量,分布为 $N(0, sigma_x^2)$。那么待估计参数($bold(c)_i = (c_(i 1), ..., c_(i L_2))^"T"$ 和 $sigma_x^2$)的似然为
 
 #eqn(none)[$ L (bold(c)_i \, sigma_x^2 \; bold(x)_i (bold(t))) = product_(j = 1)^m f_(n x_i (t_j)) (x_i (t_j))\
  = (frac(1, 2 pi sigma_x^2))^(m \/ 2) exp med [- frac(1, 2 sigma_x^2) sum_(j = 1)^m (x_i (t_j) - sum_(o = 1)^(L_2) c_(i o) psi_o (t_j))^2] . $]
 
-由此,c\_i 和 $sigma_x^2$ 的最大似然分别为 $hat(bold(c))_i = [hat(c)_(i 1), ..., hat(c)_(i L_2)]^"T" = (bold(Psi)^"T" bold(Psi))^(-1) bold(Psi)^"T" bold(x)_i(bold(t))$ 和 $hat(sigma)_x^2 = 1/m sum_(j = 1)^m (x_i(t_j) - sum_(o = 1)^(L_2) hat(c)_(i o) psi_o(t_j))^2$。因此,在拟合回归模型之前,可以选择对应模型 BIC 最小的 L₂“最优”值来表示样本中的每条曲线:
+由此, $c_i$ 和 $sigma_x^2$ 的最大似然分别为 $hat(bold(c))_i = [hat(c)_(i 1), ..., hat(c)_(i L_2)]^"T" = (bold(Psi)^"T" bold(Psi))^(-1) bold(Psi)^"T" bold(x)_i(bold(t))$ 和 $hat(sigma)_x^2 = 1/m sum_(j = 1)^m (x_i(t_j) - sum_(o = 1)^(L_2) hat(c)_(i o) psi_o(t_j))^2$。因此,在拟合回归模型之前,可以选择对应模型 BIC 最小的 L₂“最优”值来表示样本中的每条曲线:
 
 #eqn(none)[$ "BIC" = - 2 log [L (hat(bold(c))_i \, hat(sigma)_x^(upright(bold(2))) \; bold(x)_i (bold(t)))] + (L_2 + 1) log \( m \) . $]
 
-可如 Górecki 等(2018)所建议,采用 L₂ 的全局值,即所有表示曲线所得“最优”值的众数。注意 c\_i 的最大似然估计与上述最小二乘估计相同。
+可如 Górecki 等(2018)所建议,采用 L₂ 的全局值,即所有表示曲线所得“最优”值的众数。注意 $c_i$ 的最大似然估计与上述最小二乘估计相同。
 
 BIC 方法的另一种替代是通过使用不同 L₂ 值估计预测能力并选择预测性能最佳的值,来选择“最优”基函数数量(Ruppert et al. 2003)。一种方法是以预测均方误差为衡量预测性能的准则,使用留一交叉验证(LOOCV):
 
 #eqn(none)[$ "C" "V"_1 (L_2) = sum_(j = 1)^m (x (t_j) - hat(x)_(- j) (t_j))^2 \, $]
 
-其中 $hat(x)_(-j)(t_j)$ 是点 j 的预测值 x(t\_j),通过在无该点的情况下用 L₂ 个基表示函数获得,即
+其中 $hat(x)_(-j)(t_j)$ 是点 $j$ 的预测值 $x(t_j)$, 通过在无该点的情况下用 $L_2$ 个基表示函数获得,即
 
 #eqn(none)[$ hat(x)_(- j) (t_j) = sum_(o = 1)^(L_2) hat(c)_(- j \, o) psi_o (t_j) \, $]
 
-其中 $hat(bold(c))_(-j) = [hat(c)_1^(-j), ..., hat(c)_(L_2)^(-j)]^"T" = (bold(Psi)_(-j)^"T" bold(Psi)_(-j))^(-1) bold(Psi)_(-j)^"T" bold(x)_(-j)$,Ψ\_(−j) 是维度 (m − 1) × L₂ 的矩阵,类似于(14.8)中定义的 L₂ 个基函数的设计基矩阵但去掉第 j 行,x\_(−j) 是包含潜在函数 x(t) 观测值的同一向量但去掉位置 j 的值。对于特定基,最优基数量是 CV₁(L₂) 值最低者。
+其中 $hat(bold(c))_(-j) = [hat(c)_1^(-j), ..., hat(c)_(L_2)^(-j)]^"T" = (bold(Psi)_(-j)^"T" bold(Psi)_(-j))^(-1) bold(Psi)_(-j)^"T" bold(x)_(-j)$,$Psi_(-j)$ 是维度 $(m - 1) times L_2$ 的矩阵,类似于（14.8）中定义的 $L_2$ 个基函数的设计基矩阵但去掉第 $j$ 行, $x_(-j)$ 是包含潜在函数 $x(t)$ 观测值的同一向量但去掉位置 $j$ 的值。对于特定基,最优基数量是 $upright("CV")_1 (L_2)$ 值最低者。
 
 == 14.2　基函数
 
-“基”是一组基函数(ϕ\_l,l = 1, 2, 3, …),使得“任意”函数 x(t) 都可以通过其中 L₂ 个函数的线性组合按需近似:
+“基”是一组基函数（$phi.alt_l$, $l = 1, 2, 3, dots$）,使得“任意”函数 $x(t)$ 都可以通过其中 $L_2$ 个函数的线性组合按需近似:
 
 #eqn(none)[$ x \( t \) = sum_(l = 1)^(L_2) c_l phi.alt_l \( t \) \, $]
 
-其中 c\_l 是决定函数的值。
+其中 $c_l$ 是决定函数的值。
 
 一般而言,要通过基函数以函数形式表示数据,需要:
 
 #listblock(
   [(a)], [(a) 选择适当的基函数(多项式基、Fourier 基、B 样条基等)。],
   [(b)], [(b) 确定要考虑的基函数数量(L₂)。],
-  [(c)], [(c) 估计系数 c\_l,l = 1, …, L₂。],
+  [(c)], [(c) 估计系数 $c_l$, $l = 1, dots, L_2$。],
 )
 
 函数 x(t) 的平滑程度取决于所选择的 L₂ 值(L₂ 小使曲线更平滑),L₂ 的最优值可使用贝叶斯信息准则(BIC)(Górecki et al. 2018)或如前所述使用交叉验证来选择。
@@ -147,11 +147,11 @@ legend('topright',paste('i = ',1:5,sep=''),lty=1:5,col=1:5, bty='n',lwd=1,ncol=3
 
 B 样条基通常用于非周期数据,其中底层函数局部平滑。B 样条基的系数可以快速计算;它们形成非常灵活的系统,因为即使基函数数量相对较少也可以获得非常好的函数近似。
 
-B 样条是一种样条,它是分段多项式连续函数,并在区间上具有特定数量的连续导数。具体而言,观察区间 \[0, T\] = (0, T₁\] ∪ (T₁, T₂\] ∪ … ∪ (T\_K, T\] 上具有内部节点 T\_j(j = 1, …, K,通常放置以考虑数据变化点)的 q + 1 阶样条是连续函数 s\_q,使得在每个子区间 (T\_(j − 1), T\_j\] 中存在次数 q+1 的多项式,且在每个节点具有 q−1 阶连续导数,即 s\_q 的 d 阶导数 $s_q^((d))(T_j)$ 在每个节点处连续,对于每个 d = 1, …, q − 1(Quarteroni et al. 2000; Hastie et al. 2009)。
+B 样条是一种样条,它是分段多项式连续函数,并在区间上具有特定数量的连续导数。具体而言,观察区间 $[0, T] = (0, T_1] union (T_1, T_2] union dots union (T_K, T]$ 上具有内部节点 $T_j$（$j = 1, dots, K$, 通常放置以考虑数据变化点）的 $q + 1$ 阶样条是连续函数 $s_q$, 使得在每个子区间 $(T_(j - 1), T_j]$ 中存在次数 $q + 1$ 的多项式,且在每个节点具有 $q - 1$ 阶连续导数,即 $s_q$ 的 $d$ 阶导数 $s_q^((d))(T_j)$ 在每个节点处连续,对于每个 $d = 1, dots, q - 1$（Quarteroni et al. 2000; Hastie et al. 2009）。
 
 事实上,给定节点序列上的 q + 1 阶 B 样条基是 q + 1 阶样条函数空间的基,即 q + 1 阶的任何样条函数都可以表示为 B 样条的线性组合;与其他基(例如截断幂基)相比,它在数值上非常有吸引力(Quarteroni et al. 2000; Hastie et al. 2009)。
 
-一旦为样条选定阶数(q + 1)和内部节点 T\_j(j = 1, …, K),因为需要 K + 1 个多项式(对应 K + 1 个区间各一个)和 Kq 个约束(B 样条在内部节点的连续性 + 每个节点处 q − 1 阶导数的连续性),基函数数量由下式给出:
+一旦为样条选定阶数（$q + 1$）和内部节点 $T_j$（$j = 1, dots, K$）, 因为需要 $K + 1$ 个多项式（对应 $K + 1$ 个区间各一个）和 $K q$ 个约束（B 样条在内部节点的连续性 + 每个节点处 $q - 1$ 阶导数的连续性）, 基函数数量由下式给出:
 
 #eqn(none)[$ L = (q + 1) (K + 1) - K q = q + K + 1 = "order" + "number" med "of" med "interior" med "knots" . $]
 
@@ -434,7 +434,7 @@ legend('topright',paste(c('Fourier (','B-Spline ('),c(nboF,nboBS),
 
 === 例 14.3
 
-现在考虑使用高光谱图像数据预测小麦籽粒产量(吨/公顷)。本例考虑 Montesinos-López 等(2017a, b)所用数据的一部分:20 个品系和三个环境。对于每株个体植物,其叶片反射率 x(t\_j)在 m = 250 个波长(测量了 392 至 851 nm)及其生长的不同阶段测定,但这里使用的信息对应其中一个阶段。
+现在考虑使用高光谱图像数据预测小麦籽粒产量(吨/公顷)。本例考虑 Montesinos-López 等(2017a, b)所用数据的一部分:20 个品系和三个环境。对于每株个体植物,其叶片反射率 $x(t_j)$ 在 $m = 250$ 个波长(测量了 392 至 851 nm)及其生长的不同阶段测定,但这里使用的信息对应其中一个阶段。
 
 图 14.10 显示 60 个观测对应的测定反射率,这些观测的颜色表示它们属于同一环境。所有这些曲线的 Fourier 和 B 样条表示见图 14.11,其中每种情况使用的基数量分别为 29 和 16;它们是 BIC 在所有曲线上最频繁选择的基函数数量(Fourier 为 29,B 样条为 12、16 和 73)的中位数(重现这些结果的 R 代码见附录 1)。
 
@@ -507,19 +507,19 @@ table(columns: (1.47fr, 1.68fr, 1.79fr),
 
 #eqn("14.10")[$ "SS" "E"_lambda (bold(beta)) = sum_(i = 1)^n (y_i - mu - sum_(l = 1)^(L_1) x_(i l) beta_l)^2 + lambda J_beta \, $]
 
-其中 J\_β 是惩罚项,λ 是平滑参数,表示模型对数据拟合(第一项)与函数 β(·)平滑性(第二项)之间的折中。当 λ = 0 时,问题简化为无惩罚的最小二乘(或在正态误差下的最大似然);当 λ 增大时,粗糙度受到高度惩罚,以至于 β(t) 可以是常数。
+其中 $J_beta$ 是惩罚项,λ 是平滑参数,表示模型对数据拟合(第一项)与函数 β(·)平滑性(第二项)之间的折中。当 λ = 0 时,问题简化为无惩罚的最小二乘(或在正态误差下的最大似然);当 λ 增大时,粗糙度受到高度惩罚,以至于 β(t) 可以是常数。
 
-通常惩罚项 J\_β 基于 p 阶导数的积分(Usset et al. 2016):
+通常惩罚项 $J_beta$ 基于 $p$ 阶导数的积分(Usset et al. 2016):
 
 #eqn("14.11")[$ J_beta = integral_0^T [frac(d^p, d t^p) beta \( t \)]^2 d t \, $]
 
-其中 $frac(d^p, d t^p) beta(t)$ 是函数 β(t) 的 p 阶导数。利用 β(t) 的表示(14.2),J\_β 可表示为
+其中 $frac(d^p, d t^p) beta(t)$ 是函数 β(t) 的 p 阶导数。利用 $beta(t)$ 的表示（14.2）, $J_beta$ 可表示为
 
 #eqn(none)[$ J_beta = bold(beta)^("T") bold(P) bold(beta) \, $]
 
-其中 P 是方阵,元素为 $P_(i j) = integral_0^T phi.alt_i^((p))(t) phi.alt_j^((p))(t) dif t$,i, j = 1, …, L₁,$phi.alt_i^((p))(t)$ 是 ϕ\_i(t) 的 p 阶导数。p 的典型取值为 1 和 2。
+其中 P 是方阵,元素为 $P_(i j) = integral_0^T phi.alt_i^((p))(t) phi.alt_j^((p))(t) dif t$, $i, j = 1, dots, L_1$, $phi.alt_i^((p))(t)$ 是 $phi.alt_i (t)$ 的 $p$ 阶导数。$p$ 的典型取值为 1 和 2。
 
-通过关于参数 β\_l(l = 1, …, L₁)最小化(14.10),可以获得函数 β(t) 的平滑解。然而,由于该解依赖于平滑参数,需要确定该参数。因此,如前面章节描述的 Ridge 和 Lasso 回归模型一样,这里首先采用交叉验证方法,后面将描述贝叶斯方法。
+通过关于参数 $beta_l$（$l = 1, dots, L_1$）最小化（14.10）, 可以获得函数 $beta(t)$ 的平滑解。然而,由于该解依赖于平滑参数,需要确定该参数。因此,如前面章节描述的 Ridge 和 Lasso 回归模型一样,这里首先采用交叉验证方法,后面将描述贝叶斯方法。
 
 在惩罚项(14.11)下,惩罚平方和误差(14.10)可写为
 
@@ -533,7 +533,7 @@ table(columns: (1.47fr, 1.68fr, 1.79fr),
 
 === 例 14.4
 
-为示例具有惩罚(14.11)的函数回归(14.10)的惩罚估计,这里重新使用例 14.3 的数据。为将其预测准确性与上一节描述的非惩罚函数回归比较,使用 100 个随机划分,每个划分中用数据集的 80% 训练模型,其余评估预测性能。训练模型时使用内部五折交叉验证选择最优参数(λ)并估计 β\_l 系数。这在 beta 函数表示中使用 Fourier 和 B 样条基完成,两种情况都使用两个基。两种情况中,惩罚矩阵(14.11)及其谱分解元素(14.12)可在 R 中计算为
+为示例具有惩罚(14.11)的函数回归(14.10)的惩罚估计,这里重新使用例 14.3 的数据。为将其预测准确性与上一节描述的非惩罚函数回归比较,使用 100 个随机划分,每个划分中用数据集的 80% 训练模型,其余评估预测性能。训练模型时使用内部五折交叉验证选择最优参数(λ)并估计 $beta_l$ 系数。这在 beta 函数表示中使用 Fourier 和 B 样条基完成,两种情况都使用两个基。两种情况中,惩罚矩阵(14.11)及其谱分解元素(14.12)可在 R 中计算为
 
 ```
 #Penalty matrix of derivative of order p
@@ -567,9 +567,9 @@ A_PFR = cv.glmnet(x =Xa,y = y ,alpha = 0, nfolds=k, penalty.factor=dv,
 
 == 14.5　函数回归的贝叶斯估计
 
-与第 3 章和第 6 章所做类似,具有惩罚项(14.11)的惩罚平方误差解(14.12)与多元线性回归 $y_i = mu + sum_(l = 1)^(L_1) x_(i l) beta_l + epsilon.alt_i$(y = 1\_n μ + Xβ + ϵ)中 β 后验分布的均值/众数重合,其先验分布为 $bold(beta) tilde.op N (bold(0), sigma_beta^2 bold(P)^(-1))$,其中 $sigma_beta^2 = lambda / sigma^2$。因此,为完成函数回归模型(14.1)中系数函数(β(t))平滑解的贝叶斯公式(PBFR),可为其余参数假设以下先验:$sigma^2 tilde.op chi_(v, S)^(-2)$ 和 $sigma_beta^2 tilde.op chi_(v_beta, S_beta)^(-2)$,其中 $chi_(v, S)^(-2)$ 表示形状参数 v、尺度参数 S 的缩放逆卡方分布。当 P 不满秩时,β 系数先验分布只需很小改变:例如在 Fourier 基中,其第一个元素是常数函数,因此 P 第一行和第一列的元素等于 0。
+与第 3 章和第 6 章所做类似,具有惩罚项(14.11)的惩罚平方误差解(14.12)与多元线性回归 $y_i = mu + sum_(l = 1)^(L_1) x_(i l) beta_l + epsilon.alt_i$（$y = 1_n mu + X beta + epsilon.alt$）中 $beta$ 后验分布的均值/众数重合,其先验分布为 $bold(beta) tilde.op N (bold(0), sigma_beta^2 bold(P)^(-1))$,其中 $sigma_beta^2 = lambda / sigma^2$。因此,为完成函数回归模型(14.1)中系数函数(β(t))平滑解的贝叶斯公式(PBFR),可为其余参数假设以下先验:$sigma^2 tilde.op chi_(v, S)^(-2)$ 和 $sigma_beta^2 tilde.op chi_(v_beta, S_beta)^(-2)$,其中 $chi_(v, S)^(-2)$ 表示形状参数 v、尺度参数 S 的缩放逆卡方分布。当 P 不满秩时,β 系数先验分布只需很小改变:例如在 Fourier 基中,其第一个元素是常数函数,因此 P 第一行和第一列的元素等于 0。
 
-类似地,回归模型的贝叶斯公式可表示为 y = 1\_n μ + X\*β\* + ϵ,具有相同先验分布,除了现在 $bold(beta)^* tilde.op N (bold(0), sigma_beta^2 bold(I)_(L_1))$ 且 X\* = XΓD^(−1/2),其中 $bold(D)^(-1/2)$ 是 D 的平方根矩阵的逆。这种等价性与第 6 章描述的贝叶斯 Ridge 回归(BRR)相同,因此可用 BGLR R 包实施。
+类似地,回归模型的贝叶斯公式可表示为 $y = 1_n mu + X^* beta^* + epsilon.alt$, 具有相同先验分布,除了现在 $bold(beta)^* tilde.op N (bold(0), sigma_beta^2 bold(I)_(L_1))$ 且 $X^* = X Gamma D^(-1/2)$, 其中 $bold(D)^(-1/2)$ 是 $D$ 的平方根矩阵的逆。这种等价性与第 6 章描述的贝叶斯 Ridge 回归(BRR)相同,因此可用 BGLR R 包实施。
 
 === 例 14.5
 
@@ -691,7 +691,7 @@ MSEP_df
 
 #eqn("14.13")[$ bold(y) = upright(bold(1))_n mu + bold(X)_E bold(beta)_E + bold(X) bold(beta) + bold(epsilon.alt) \, $]
 
-其中 X\_E 是环境设计矩阵,β\_E 是环境效应向量,可通过为 β\_E 假设先验分布来完成贝叶斯公式。如第 6 章中 BGLR 包所描述,有几种选项:FIXED、BRR、BayesA、BayesB、BayesC 和 BL。下一示例使用第一种。
+其中 $X_E$ 是环境设计矩阵, $beta_E$ 是环境效应向量,可通过为 $beta_E$ 假设先验分布来完成贝叶斯公式。如第 6 章中 BGLR 包所描述,有几种选项:FIXED、BRR、BayesA、BayesB、BayesC 和 BL。下一示例使用第一种。
 
 === 例 14.6
 
@@ -803,17 +803,17 @@ table(columns: (1.05fr, 0.63fr, 0.84fr, 0.84fr, 0.84fr, 0.84fr),
 
 #eqn(none)[$ integral_0^T x \( t \) beta_e \( t \) d t \, $]
 
-其中 β\_e(t) 是对应于函数部分的系数函数,表示第 e 个环境与波长 t 处反射率之间的互作(一般而言,是在时间 t 测量的函数协变量),以允许反射率效应随环境变化(见 Montesinos-López et al. 2017b)。假设环境 e 中有 n\_e 个观测,e = 1, …, I,在用与 β(t) 相同基函数表示系数函数 β\_e(t) 后($beta_e(t) = sum_(l = 1)^(L_(1 e)) beta_(e l) phi.alt_l(t)$),相应的重新表达模型为
+其中 $beta_e (t)$ 是对应于函数部分的系数函数,表示第 $e$ 个环境与波长 $t$ 处反射率之间的互作（一般而言,是在时间 $t$ 测量的函数协变量）,以允许反射率效应随环境变化（见 Montesinos-López et al. 2017b）。假设环境 $e$ 中有 $n_e$ 个观测, $e = 1, dots, I$, 在用与 $beta(t)$ 相同基函数表示系数函数 $beta_e (t)$ 后($beta_e(t) = sum_(l = 1)^(L_(1 e)) beta_(e l) phi.alt_l(t)$),相应的重新表达模型为
 
 #eqn("14.14")[$ bold(y) = upright(bold(1))_n mu + bold(X)_E bold(beta)_E + bold(X) bold(beta) + bold(X)_(E F) bold(beta)_(E F) + bold(epsilon.alt) \, $]
 
-其中 1\_n 是维度 n × 1 且所有元素等于 1 的向量,$bold(X) = [bold(x)_1, ..., bold(x)_n]^"T"$ 且 $bold(x)_i = [x_(i 1), ..., x_(i L_1)]^"T", i = 1, ..., n = n_1 + ... + n_I$,如(14.4)和(14.5)中所定义,X\_E 是环境设计矩阵,β\_E 是环境效应向量(见 14.13),X\_(EF) 是环境—反射率互作效应的设计矩阵,β\_(EF) 是对应的环境—反射率互作效应,如下给出:
+其中 $1_n$ 是维度 $n times 1$ 且所有元素等于 1 的向量, $bold(X) = [bold(x)_1, ..., bold(x)_n]^"T"$ 且 $bold(x)_i = [x_(i 1), ..., x_(i L_1)]^"T", i = 1, ..., n = n_1 + ... + n_I$, 如（14.4）和（14.5）中所定义, $X_E$ 是环境设计矩阵, $beta_E$ 是环境效应向量（见 14.13）, $X_(E F)$ 是环境—反射率互作效应的设计矩阵, $beta_(E F)$ 是对应的环境—反射率互作效应,如下给出:
 
 #eqn(none)[$ bold(X)_(E F) = mat(delim: "[", bold(x)_1^("T"), upright(bold(0)), dots.h.c, upright(bold(0));  dots.v, dots.v, dots.v, dots.v;  bold(x)_(n_1)^("T"), upright(bold(0)), dots.h.c, upright(bold(0));  upright(bold(0)), bold(x)_(n_1 + 1)^("T"), dots.v, upright(bold(0));  upright(bold(dots.v)), dots.v, dots.v, dots.v;  upright(bold(0)), bold(x)_(n_1 + n_2)^("T"), dots.h.c, upright(bold(0));  dots.v, dots.v, dots.v, dots.v;  upright(bold(0)), upright(bold(0)), upright(bold(0)), bold(x)_(n - n_I + 1)^("T");  dots.v, dots.v, dots.v, dots.v;  upright(bold(0)), upright(bold(0)), upright(bold(0)), bold(x)_n^("T")) med "and" med bold(beta)_(E F) = mat(delim: "[", bold(beta)_1;  bold(beta)_2;  upright(bold(dots.v));  bold(beta)_I) . $]
 
 该模型也用 100 个随机划分、Fourier 和 B 样条基以及有(PBFR (14.14))和无(BFR (14.14))一阶导数惩罚评估。结果见表 14.3,同时给出无互作项模型(模型 14.13)的预测性能。我们可以观察到,通过添加环境与函数协变量的互作,两个贝叶斯模型(PBFR 和 BFR)平均使 MSE 降低约 35%(PBFR (14.13)对 PBFR (14.14),以及 BFR (14.13)对 BFR (14.14));同样,在 Fourier 基中无惩罚矩阵的贝叶斯模型更好(0.2955 对 0.2899),而在 B 样条基中有惩罚矩阵的贝叶斯模型更好(0.2814 对 0.2818)。
 
-#tabx("14.3", [Fourier 和 B 样条表示在 100 个随机划分中的预测均方误差(MSE);其中 PBFR (14.13)和 BFR (14.13)是模型(14.13)在函数项(Xβ)中使用和不使用基于一阶导数的惩罚矩阵时的 MSE,PBFR (14.14)和 BFR (14.14)是模型(14.14)在函数项(Xβ, X\_(EF)β\_(EF))中使用和不使用基于一阶导数的惩罚矩阵时的 MSE], {
+#tabx("14.3", [Fourier 和 B 样条表示在 100 个随机划分中的预测均方误差(MSE);其中 PBFR (14.13)和 BFR (14.13)是模型(14.13)在函数项(Xβ)中使用和不使用基于一阶导数的惩罚矩阵时的 MSE,PBFR（14.14）和 BFR（14.14）是模型（14.14）在函数项（$X beta$, $X_(E F) beta_(E F)$）中使用和不使用基于一阶导数的惩罚矩阵时的 MSE], {
 table(columns: (1.05fr, 0.63fr, 1.47fr, 1.37fr, 1.47fr, 1.37fr),
   stroke: 0.4pt + luma(165),
   inset: 3pt,

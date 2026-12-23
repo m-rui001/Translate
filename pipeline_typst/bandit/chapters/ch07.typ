@@ -88,7 +88,7 @@ argmax 内部的值称为臂 $i$ 的指标（index）。一般而言，指标算
 ]
 
 该定理将通过对每个次优臂 $i$ 的 $E[T_i(n)]$ 做上界来证明。我们采用一个相当常规的想法，即将随机性与 UCB 算法的行为解耦。令 $G_i$ 为“好”事件，定义为
-$G_i = \{ mu_1 < min_(t in [n]) U C B_1(t, delta) \} i n e q \{ hat(mu)_(i u_i) + sqrt( (2/u_i) log(1/delta) ) < mu_1 \}$，
+#ceq($ G_i = \{ mu_1 < min_(t in [n]) U C B_1(t, delta) \} inter \{ hat(mu)_(i u_i) + sqrt((2/u_i) log(1/delta)) < mu_1 \} $)
 其中 $u_i in [n]$ 是稍后再决定的常数。因此 $G_i$ 是这样的事件：$mu_1$ 从未被第一臂的置信上界所低估，同时在对该臂取得 $u_i$ 次观测之后，臂 $i$ 均值的置信上界低于最优臂的收益。我们将证明两件事：
 
 1. 若 $G_i$ 发生，则臂 $i$ 至多被播放 $u_i$ 次：$T_i(n) <= u_i$。
@@ -98,18 +98,23 @@ $G_i = \{ mu_1 < min_(t in [n]) U C B_1(t, delta) \} i n e q \{ hat(mu)_(i u_i) 
 #eqn("(7.5)", $E[T_i(n)] = E[1_(G_i) T_i(n)] + E[1_(G_i^c) T_i(n)] <= u_i + P(G_i^c) n$)
 
 下一步是兑现我们的承诺：在 $G_i$ 上说明 $T_i(n) <= u_i$，并说明 $P(G_i^c)$ 很小。先假设 $G_i$ 成立，并证明 $T_i(n) <= u_i$；我们通过反证法来做。设 $T_i(n) > u_i$。那么在 $n$ 轮中，臂 $i$ 被播放超过 $u_i$ 次，因此必存在一个回合 $t in [n]$，使得 $T_i(t - 1) = u_i$ 且 $A_t = i$。根据 $G_i$ 的定义，
-#ceq($ U C B_i(t - 1, delta) &= hat(mu)_i(t - 1) + sqrt( (2 log(1/delta))/T_i(t - 1) ) & text("（UCB_i(t-1, delta) 的定义）")  &= hat(mu)_(i u_i) + sqrt( (2 log(1/delta))/u_i ) & text("（因为 T_i(t-1)=u_i）")  &< mu_1 & text("（定义 G_i）")  &< U C B_1(t - 1, delta) & text("（定义 G_i）") $)
+#ceq($ U C B_i(t - 1, delta) &= hat(mu)_i(t - 1) + sqrt( (2 log(1/delta))/T_i(t - 1) ) & text("（UCB 指标的定义）") \
+  &= hat(mu)_(i u_i) + sqrt( (2 log(1/delta))/u_i ) & text("（因 T 计数等于 u）") \
+  &< mu_1 & text("（好事件定义）") \
+  &< U C B_1(t - 1, delta) & text("（好事件定义）") $)
 
 因此 $A_t = op("argmax")_j U C B_j(t - 1, delta) != i$，这是矛盾。所以若 $G_i$ 发生，则 $T_i(n) <= u_i$。现在转而上界 $P(G_i^c)$。由其定义，
 #eqn("(7.6)", $G_i^c = \{ mu_1 >= min_(t in [n]) U C B_1(t, delta) \} union \{ hat(mu)_(i u_i) + sqrt( (2 log(1/delta))/u_i ) >= mu_1 \}$)
 
 这些集合中的第一个集合利用 UCB1 ($t,delta$) 的定义进行分解：
 
-#ceq($ mu_1 >= min_(t in [n]) "UCB1"(t, delta) subset.eq mu_1 >= min_(s in [n]) [hat(mu)_(1s) + sqrt(2 log(1/delta)/s)]) = mu_1 >= hat(mu)_(1s) + sqrt(2 log(1/delta)/s), "当" s in [n] $)
+#ceq($ mu_1 >= min_(t in [n]) "UCB1"(t, delta) &subset.eq mu_1 >= min_(s in [n]) [hat(mu)_(1s) + sqrt(2 log(1/delta)/s)] \
+  &= mu_1 >= hat(mu)_(1s) + sqrt(2 log(1/delta)/s), quad "当" s in [n] $)
 
 然后使用并集界以及推论 5.5 中独立次高斯随机变量之和的集中不等式，我们得到：
 
-#eqn("(7.7)", $ PP(mu_1 >= min_(t in [n]) "UCB1"(t, delta)) <= PP(mu_1 >= min_(s in [n]) [hat(mu)_(1s) + sqrt(2 log(1/delta)/s)]) <= sum_(s = 1)^n PP(mu_1 >= hat(mu)_(1s) + sqrt(2 log(1/delta)/s)) <= n delta $)
+#eqn("(7.7)", $ PP(mu_1 >= min_(t in [n]) "UCB1"(t, delta)) &<= PP(mu_1 >= min_(s in [n]) [hat(mu)_(1s) + sqrt(2 log(1/delta)/s)]) \
+  &<= sum_(s = 1)^n PP(mu_1 >= hat(mu)_(1s) + sqrt(2 log(1/delta)/s)) <= n delta $)
 
 下一步是界定 (7.6) 中第二个集合的概率。假设 $u_i$ 被选得足够大，使得
 
@@ -117,7 +122,8 @@ $G_i = \{ mu_1 < min_(t in [n]) U C B_1(t, delta) \} i n e q \{ hat(mu)_(i u_i) 
 
 其中 $c in (0, 1)$ 将在以后选取。那么，由于 $mu_1 = mu_i + Delta_i$，并使用推论 5.5，
 
-#ceq($ PP(hat(mu)_(i u_i) + sqrt(2 log(1/delta)/u_i) >= mu_1) = PP(hat(mu)_(i u_i) - mu_i >= Delta_i - sqrt(2 log(1/delta)/u_i)) <= PP(hat(mu)_(i u_i) - mu_i >= c Delta_i) <= exp(- u_i c^2 Delta_i^2 / 2) $)
+#ceq($ PP(hat(mu)_(i u_i) + sqrt(2 log(1/delta)/u_i) >= mu_1) &= PP(hat(mu)_(i u_i) - mu_i >= Delta_i - sqrt(2 log(1/delta)/u_i)) \
+  &<= PP(hat(mu)_(i u_i) - mu_i >= c Delta_i) <= exp(- u_i c^2 Delta_i^2 / 2) $)
 
 将上述与 (7.7) 和 (7.6) 结合，我们得到
 
@@ -152,7 +158,7 @@ $G_i = \{ mu_1 < min_(t in [n]) U C B_1(t, delta) \} i n e q \{ hat(mu)_(i u_i) 
 ]
 带加号的 $sum_i Δ_i$ 项不可避免，因为没有任何合理的算法能避免每个臂都至少播放一次（不妨尝试算出若它这样做会怎样）。无论如何，该项不随视界 $n$ 增长，并且通常可以忽略。
 
-#fig("7.1", [图 7.1 实验显示 UCB 相对于固定 ETC 实例的普适性], [#figph("7.1")])
+#fig("7.1", [实验显示 UCB 相对于固定 ETC 实例的普适性], [#figph("7.1")])
 
 #remark[第 15 章将看到，在所有 ESG (1) 下的问题上，没有任何算法能享有小于 $O(sqrt(n k))$ 的遗憾；第 9 章还将看到算法 3 的一种更复杂的变体，它将从上文给出的上界中去掉对数项。]
 

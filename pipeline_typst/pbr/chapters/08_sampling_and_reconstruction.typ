@@ -59,7 +59,7 @@
 
 #grid(columns: (1fr, 4.5em), align: (center + horizon, right + horizon), $ F (omega) = integral_(-∞)^(∞) f (x) upright(e)^(- upright(i)) 2 pi omega x upright(d) x . $, text(size: 8.5pt)[( 8.1 )])
 
-（回顾一下，$upright(e)^(upright(i) x) = cos x + upright(i) sin x$，其中 $upright(i) = sqrt(-1)$。）为简单起见，这里只考虑满足 $f (-x) = f (x)$ 的#emph[偶]函数，在这种情况下，$f$ 的傅里叶变换不含虚数项。新函数 $F$ 是一个关于#emph[频率]的函数，即 $omega$。#footnote[在本章中，我们将使用 &omega; 符号表示频率。在本书的其余部分，&omega; 表示归一化方向向量。鉴于这些符号的使用语境，这种记号复用应当不会造成混淆。同样，本章提到函数的“频谱”时，指的是其频率空间表示中的频率分布。] 我们将用 $cal(F)$ 表示傅里叶变换算子，使得 $cal(F) {f (x)} = F (omega)$。$cal(F)$ 显然是一个线性算子——也就是说，对于任意标量 $a$，都有 $cal(F) {a f (x)} = a cal(F) {f (x)}$，并且 $cal(F) {f (x) + g (x)} = cal(F) {f (x)} + cal(F) {g (x)}$。傅里叶变换可以直接推广到多维函数，其中 $omega$ 是相应的多维值，不过为了简化记号，我们通常仍以一维情况为主。
+（回顾一下，$upright(e)^(upright(i) x) = cos x + upright(i) sin x$，其中 $upright(i) = sqrt(-1)$。）为简单起见，这里只考虑满足 $f (-x) = f (x)$ 的#emph[偶]函数，在这种情况下，$f$ 的傅里叶变换不含虚数项。新函数 $F$ 是一个关于#emph[频率]的函数，即 $omega$。#footnote[在本章中，我们将使用 $omega$ 符号表示频率。在本书的其余部分，$omega$ 表示归一化方向向量。鉴于这些符号的使用语境，这种记号复用应当不会造成混淆。同样，本章提到函数的“频谱”时，指的是其频率空间表示中的频率分布。] 我们将用 $cal(F)$ 表示傅里叶变换算子，使得 $cal(F) {f (x)} = F (omega)$。$cal(F)$ 显然是一个线性算子——也就是说，对于任意标量 $a$，都有 $cal(F) {a f (x)} = a cal(F) {f (x)}$，并且 $cal(F) {f (x) + g (x)} = cal(F) {f (x)} + cal(F) {g (x)}$。傅里叶变换可以直接推广到多维函数，其中 $omega$ 是相应的多维值，不过为了简化记号，我们通常仍以一维情况为主。
 
 式 (8.1) 称为#emph[傅里叶分析]方程，有时也简称为#emph[傅里叶变换]。我们还可以使用#emph[傅里叶综合]方程，即#emph[逆傅里叶变换]，从频域变换回空间域：
 

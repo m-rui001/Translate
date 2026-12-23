@@ -676,7 +676,7 @@ U.z.M. 系列的最后一篇论文，即第 30 号，由奥托·罗伯特·弗�
   content((6.9,2.75), text(size: 8pt)[钠束])
 }))
 
-所涉及的 光子动量为 $h nu \/ c$，其中 $nu$ 为 D 线的频率，由此产生约 3 cm/s 的反冲速度 $h nu \/ (m_"Na" c)$（$m_"Na"$ 为钠原子质量）。鉴于钠原子的平均速度约为 $9 times 10^4 "cm/s"$，因吸收或发射光子引起的角偏转仅约 29 µrad。对于约 30 cm 的束长（在准直缝后照明），这对应于约 10 µm 的垂直偏转。
+所涉及的 光子动量为 $h nu \/ c$，其中 $nu$ 为 D 线的频率，由此产生约 3 cm/s 的反冲速度 $h nu \/ (m_chem("Na") c)$（$m_chem("Na")$ 为钠原子质量）。鉴于钠原子的平均速度约为 $9 times 10^4 "cm/s"$，因吸收或发射光子引起的角偏转仅约 29 µrad。对于约 30 cm 的束长（在准直缝后照明），这对应于约 10 µm 的垂直偏转。
 
 #figimg("27", "ch05_f27.png", [垂直于准直缝照明时钠原子束的偏转（B），参见图 26。上虚线：被照明的钠束；实线：未照明钠束的 2/3；下虚线：上述两条曲线之差，对应被偏转钠原子的分布（Frisch 1933a）], width: 44%)
 
@@ -692,7 +692,7 @@ U.z.M. 系列的最后一篇论文，即第 30 号，由奥托·罗伯特·弗�
 
 === 2.6　通过重力偏转分子束对麦克斯韦-玻尔兹曼速度分布的实验验证
 
-测量分子束微小偏转的能力，促使斯特恩重温那个使他走上成为 20 世纪杰出实验物理学家之路的主题：麦克斯韦-玻尔兹曼速度分布的验证。他 1919 年的尝试 (Stern 1920a,b) 基于科里奥利力对分子束的偏转（只给出一个麦克斯韦-玻尔兹曼平均速度），而 1937–1947 年的工作则依靠重力施加的偏转。这一实验的想法出现在斯特恩的单独论文 (Stern 1937) 中，不过该文主要关心的是由玻尔磁子测量精确确定精细结构常数。斯特恩考虑一束水平原子束穿过一个水平准直缝，该缝置于源与朗缪尔-泰勒探测器的水平丝之间的中点，见图 28。假设距离 $A B = B C = ell$，斯特恩得到在距源 A 水平距离 $2 ell$ 处的自由落体垂直距离 $S_v = g ell^2 \/ v^2$。对于从温度 450 K 的源泻出的铯，且 $ell = 100 "cm"$，对麦克斯韦-玻尔兹曼最概然速度 $alpha = sqrt(2 k_B T \/ m_"Cs")$，这给出自由落体距离 $S_alpha = 0.177 "mm"$——那时已是容易测量的偏转。斯特恩进一步考虑用非均匀磁场 $H$ 补偿这一自由落体偏转，其梯度 $partial H \/ partial r$ 与重力场方向相反，从而通过与原子的磁矩 $mu$ 相互作用把原子抬起。对于与原子束平行、距离为 $d$、通有电流 $I$ 的导体（导线）产生的磁场梯度，重力与磁力的平衡在 $m g = mu |partial H \/ partial r| = mu (2 I_0 \/ d^2)$ 时达到。为了确定补偿电流 $I_0$，斯特恩考虑了两种选择 (Stern 1937)：(a) 通过增加电流 $I$ 把原子束抬到点 $C'$，见图 28：
+测量分子束微小偏转的能力，促使斯特恩重温那个使他走上成为 20 世纪杰出实验物理学家之路的主题：麦克斯韦-玻尔兹曼速度分布的验证。他 1919 年的尝试 (Stern 1920a,b) 基于科里奥利力对分子束的偏转（只给出一个麦克斯韦-玻尔兹曼平均速度），而 1937–1947 年的工作则依靠重力施加的偏转。这一实验的想法出现在斯特恩的单独论文 (Stern 1937) 中，不过该文主要关心的是由玻尔磁子测量精确确定精细结构常数。斯特恩考虑一束水平原子束穿过一个水平准直缝，该缝置于源与朗缪尔-泰勒探测器的水平丝之间的中点，见图 28。假设距离 $A B = B C = ell$，斯特恩得到在距源 A 水平距离 $2 ell$ 处的自由落体垂直距离 $S_v = g ell^2 \/ v^2$。对于从温度 450 K 的源泻出的铯，且 $ell = 100 "cm"$，对麦克斯韦-玻尔兹曼最概然速度 $alpha = sqrt(2 k_B T \/ m_chem("Cs"))$，这给出自由落体距离 $S_alpha = 0.177 "mm"$——那时已是容易测量的偏转。斯特恩进一步考虑用非均匀磁场 $H$ 补偿这一自由落体偏转，其梯度 $partial H \/ partial r$ 与重力场方向相反，从而通过与原子的磁矩 $mu$ 相互作用把原子抬起。对于与原子束平行、距离为 $d$、通有电流 $I$ 的导体（导线）产生的磁场梯度，重力与磁力的平衡在 $m g = mu |partial H \/ partial r| = mu (2 I_0 \/ d^2)$ 时达到。为了确定补偿电流 $I_0$，斯特恩考虑了两种选择 (Stern 1937)：(a) 通过增加电流 $I$ 把原子束抬到点 $C'$，见图 28：
 
 #notebox[一旦 $I$ 大于 $I_0$，无论速度如何，一半的原子都会被向上偏转，一些原子会击中导线。由于偏转量取决于速度，最慢的原子先击中导线，然后随着 $I - I_0$ 增加，较快的原子接着击中。无论我们把探测丝设在束上方多远处，只要 $I$ 大于 $I_0$，我们就会得到离子电流。]
 
@@ -976,7 +976,7 @@ U.z.M. 系列的最后一篇论文，即第 30 号，由奥托·罗伯特·弗�
 #ref(76, [I.I. Rabi (1937). Space quantization in a gyrating magnetic field 51, 652])
 #ref(77, [O.I. Rabi (1936). On the process of spin quantization. Phys. Rev. 49(4), 328–342])
 #ref(78, [I.I. Rabi et al. (1938a). A new method of measuring nuclear magnetic moment. Phys. Rev. 53, 318])
-#ref(79, [I.I. Rabi et al. (1938b). The magnetic moments of $""^3 "Li"_6$, $""^3 "Li"_7$ and $""^9 "F"_19$. Phys. Rev. 53, 495])
+#ref(79, [I.I. Rabi et al. (1938b). The magnetic moments of $""^3 chem("Li6")$, $""^3 chem("Li7")$ and $""^9 chem("F19")$. Phys. Rev. 53, 495])
 #ref(80, [I.I. Rabi, S. Millman, P. Kusch, J.R. Zacharias (1939). The molecular beam resonance method for measuring nuclear magnetic moments. Phys. Rev. 55, 526–535])
 #ref(81, [I.I. Rabi, J. Kellogg, J. Zacharias (1934). The magnetic moment of the proton. Phys. Rev. 31, 157–163])
 #ref(82, [I.I. Rabi, as told to Rigden (1988), J.S., Otto Stern and the discovery of space quantization. Z. Phys. D – Atoms, Molecules and Clusters 10, 119–120])
@@ -1019,7 +1019,7 @@ U.z.M. 系列的最后一篇论文，即第 30 号，由奥托·罗伯特·弗�
 #ref(119, [M. Utz, M.H. Levitt, N. Cooper, H. Ulbricht (2015). Visualisation of quantum evolution in the Stern-Gerlach and Rabi experiments. Phys. Chem. Chem. Phys. 17, 3867–3872])
 #ref(120, [H. Wennerström, P. Westlund (2012). The Stern-Gerlach experiment and the effects of spin relaxation. Phys. Chem. Chem. Phys. 14, 1677–1684])
 #ref(121, [E. Wigner (1933). Über die paramagnetische Umwandlung von Para-Orthowasserstoff. III. Zeitschrift für Physikalische Chemie B23, 28–32])
-#ref(122, [D. Wineland, H. Dehmelt (1975). Proposed $10^14 nu < nu$ laser fluorescence spectroscopy on $"Tl"^+$ mono-ion oscillator III. Bull. Am. Phys. Soc. 20, 637])
+#ref(122, [D. Wineland, H. Dehmelt (1975). Proposed $10^14 nu < nu$ laser fluorescence spectroscopy on $chem("Tl+")$ mono-ion oscillator III. Bull. Am. Phys. Soc. 20, 637])
 #ref(123, [Z. Zhou, Y. Margalit, D. Rohrlich, Y. Japha, R. Folman (2018). Quantum complementarity of clocks in the context of general relativity. Classical Quant. Gravity 35, 185003])
 #ref(124, [Z. Zhou, Y. Margalit, S. Moukouri, Y. Meir, R. Folman (2020). An experimental test of the geodesic rule proposition for the non-cyclic geometric phase. Sci. Adv. 6, eaay8345])
 ]

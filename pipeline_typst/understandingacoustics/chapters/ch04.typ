@@ -244,7 +244,7 @@
 
 #eqn("4.25")[$ (delta x) / (dif x) = (h tan phi) / (dif x) approx h (phi) / (dif x) => (dif F) / (dif S) = E (h phi) / (dif x) $]
 
-在图 4.11（左）中，这些力相互抵消，但它们关于中性面的弯矩 $"mathfrak"{M}$ 不为零。该弯矩可以通过对力乘以距中性面的距离进行积分来计算。
+在图 4.11（左）中，这些力相互抵消，但它们关于中性面的弯矩 $"frak"(M)$ 不为零。该弯矩可以通过对力乘以距中性面的距离进行积分来计算。
 
 #eqn("4.26")[$ "frak"(M) = integral h dif F = (E phi) / (dif x) integral h^2 dif S equiv (E S phi kappa^2) / (dif x) quad "其中" quad kappa^2 = (integral h^2 dif S) / S $]
 
@@ -476,7 +476,7 @@ $"forall"$ 频率下 $x_1$ 的行为可以通过写出施加在 $x_1$ 处的力 
 
 #eqn("4.62")[$ lim_(omega tau_R -> 0) [bold(F)(x_1)] = lim_(omega tau_R -> 0) [-(K_1 bold(x)_1) (omega tau_R)/(1 + (omega tau_R)^2) (omega tau_R + j)] = -j omega R_m bold(x)_1 $]
 
-当力施加于 $x_1$ 时，只有阻尼器能够耗散功率。利用式 (1.73)，时间平均功率耗散 $"langle" Pi (t) "rangle"_t$ 由两个复量的乘积导出。
+当力施加于 $x_1$ 时，只有阻尼器能够耗散功率。利用式 (1.73)，时间平均功率耗散 $chevron.l Pi (t) chevron.r_t$ 由两个复量的乘积导出。
 
 #eqn("4.63")[
   $ <Pi(t)>_t &= 1/2 Re[F dot(x)_2] = 1/2 Re[hat(F)_1 e^(-j omega t) j omega hat(x)_2 e^(j omega t)] = 1/2 Re[hat(F)_1 hat(x)_1 (j omega - omega^2 tau_R)/(1 + (omega tau_R)^2)] \ &= (-omega |hat(x)_1| |hat(F)_1|)/2 ((omega tau_R)/(1 + (omega tau_R)^2)) = (-|dot(x)_1| |hat(F)_1|)/2 ((omega tau_R)/(1 + (omega tau_R)^2)) $
@@ -486,7 +486,7 @@ $"forall"$ 频率下 $x_1$ 的行为可以通过写出施加在 $x_1$ 处的力 
   $ d/"dx" ((1 + x^2)/x) = d/"dx" (1/x + x) = 0 $
 ]。
 
-力的式 (4.60) 和耗散的式 (4.63) 在高频和低频极限下表现出预期的行为。既然我们已经有了它们完整频率依赖关系的显式表达式，就可以绘制它们的行为。为了使这类图“通用”，对刚度和耗散进行标度（即无量纲化）是有用的。由于我们知道高频刚度 $K_ infinity = K_1$，我们可以将式 (4.60) 实部的负值除以 $K_1$ 作为 $omega tau _R$ 的函数来绘制。时间平均功率耗散可以绘制为每周期耗散的能量，$"langle" Pi "rangle"_t T = "langle" Pi "rangle"_t / f = 2 pi "langle" Pi "rangle"_t / omega$，除以高频极限下弹簧中储存的势能，$("PE")_ infinity = (1/2)|hat(F)_1||hat(x)_1|$，同样作为 $omega tau _R$ 的函数。
+力的式 (4.60) 和耗散的式 (4.63) 在高频和低频极限下表现出预期的行为。既然我们已经有了它们完整频率依赖关系的显式表达式，就可以绘制它们的行为。为了使这类图“通用”，对刚度和耗散进行标度（即无量纲化）是有用的。由于我们知道高频刚度 $K_ infinity = K_1$，我们可以将式 (4.60) 实部的负值除以 $K_1$ 作为 $omega tau _R$ 的函数来绘制。时间平均功率耗散可以绘制为每周期耗散的能量，$chevron.l Pi chevron.r_t T = chevron.l Pi chevron.r_t / f = 2 pi chevron.l Pi chevron.r_t / omega$，除以高频极限下弹簧中储存的势能，$("PE")_ infinity = (1/2)|hat(F)_1||hat(x)_1|$，同样作为 $omega tau _R$ 的函数。
 
 #eqn("4.64")[
   $ (|K(omega tau_R)|)/K_infinity = (omega tau_R)^2/(1 + (omega tau_R)^2) quad "and" quad (<Pi>_t)/((|hat(F)_1| |hat(x)_1|)/2 f) = pi (omega tau_R)/(1 + (omega tau_R)^2) $
@@ -524,7 +524,7 @@ Maxwell 模型不能很好地表示橡胶弹簧；即使 $omega "cong" 0$，橡�
 
 #eqn("4.69")[$ E_"stored" = 1/2 K_o x_1^2 + 1/2 K_1 (x_1 - x_2)^2 = (x_1^2)/2 [K_o + K_1 (( omega tau _R)^2)/(1 + ( omega tau _R)^2)] $]
 
-与之前一样，我们可以构造一个无量纲比值：时间平均功率幅值 $chevron.l Pi (t)chevron.r_t$ 除以每个周期耗散的能量，再除以弹簧中储存的能量。
+与之前一样，我们可以构造一个无量纲比值：时间平均功率幅值 $chevron.l Pi (t) chevron.r_t$ 除以每个周期耗散的能量，再除以弹簧中储存的能量。
 
 #eqn("4.70")[$ (2 pi chevron.l Pi chevron.r_t)/( omega E_"stored") = 2 pi (K_1 ( omega tau _R))/(K_o [1 + ( omega tau _R)^2] + K_1 ( omega tau _R)^2) = 2 pi ((K_ infinity - K_o)( omega tau _R))/(K_o [1 + ( omega tau _R)^2] + (K_ infinity - K_o)( omega tau _R)^2) $]
 
@@ -610,9 +610,9 @@ Kramers-Kronig（K-K）关系与迄今给出的任何方程都非常不同，因
 
 这将式 (4.81) 转化为一个无穷级数。
 
-#eqn("4.83")[$ K''( omega ) = -2/ pi sum _(n=0)^ infinity 1/(2n)! (dif^(2)n} G(0))/(dif x^(2)n}) integral _(- infinity )^ infinity x^(2)n} ln coth (|x|/2) dif x $]
+#eqn("4.83")[$ K''( omega ) = -2/ pi sum _(n=0)^ infinity 1/(2n)! (dif^(2n) G(0))/(dif x^(2n)) integral _(- infinity )^ infinity x^(2n) ln coth (|x|/2) dif x $]
 
-对尖锐峰函数 $ln(coth |x|/2)$ 的积分将该积分转化为代数结果，因为对所有 n 都有 $(0)^(2)n+1} = 0$。
+对尖锐峰函数 $ln(coth |x|/2)$ 的积分将该积分转化为代数结果，因为对所有 n 都有 $G^((2n+1))(0) = 0$。
 
 #eqn("4.84")[$ K''( omega ) &= -4/ pi ( pi ^2/8 G(0) + pi ^4/96 (dif^2 G(0))/(dif x^2) + dots.c) \ &= - pi /2 ((dif K'(x))/(dif x))_(x=0) - pi ^3/24 ((dif^3 K'(x))/(dif x^3))_(x=0) - dots.c $]
 
@@ -634,7 +634,7 @@ Kramers-Kronig（K-K）关系与迄今给出的任何方程都非常不同，因
 
 同样，我们看到在 $omega tau_R$ $= 1$ 处的归一化衰减仅通过极限刚度 $K_ infinity$ 与 $K_0$ 的差值 $(K_ infinity$ $-$ $K_0)$ 及其平均值 $(K_ infinity$ $+ K_0)/2$ 来体现。与式 (4.71) 中归一化耗散最大值的精确结果相比较可知，恰当的“平均值”是 $K_ infinity$ 与 $K_0$ 的几何平均值，而非二者之和的一半，因为最大值并不恰好出现在 $omega tau_R$ $= 1$ 处。
 
-#eqn("4.89")[$ - (K''( omega ) / K'( omega ))_max = (chevron.l Pi chevron.r_t / chevron.l omega E_"storedchevron".r)_max = 1/2 K_1 / sqrt(K_ infinity ^2 + K_0 K_1) = 1/2 (K_ infinity - K_0) / sqrt(K_ infinity K_0) $]
+#eqn("4.89")[$ - (K''( omega ) / K'( omega ))_max = (chevron.l Pi chevron.r_t / chevron.l omega E_"stored" chevron.r)_max = 1/2 K_1 / sqrt(K_ infinity ^2 + K_0 K_1) = 1/2 (K_ infinity - K_0) / sqrt(K_ infinity K_0) $]
 
 K''($omega$) 的峰值出现在 K'($omega$) 斜率的最大值处，如图 4.25 所示。我们可以由式 (4.86) 求得最大斜率：(dK'/d$omega )_max ≃ 0.65 N dot$s/m，它出现在 ($omega tau_R )_max = 0.577$ 处。将所有这些代回式 (4.84)，并仅保留泰勒级数的第一项，所得 K''($omega$) 的值与式 (4.73) 中的精确结果相差在 2% 以内。
 
@@ -678,7 +678,7 @@ K''($omega$) 的峰值出现在 K'($omega$) 斜率的最大值处，如图 4.25 
 
 == 4.5.2 橡胶到玻璃的转变（I 型和 II 型橡胶）
 
-粘弹性的标准线性模型（SLM）建立在单一松弛时间 $tau _R = R_m/K_1$ 存在的基础之上。在远低于 $omega tau _R = 1$ 的频率下，动态刚度 $K'$ 为常数，归一化耗散随频率线性增加，但始终很小：$K''/K' << 1$。这种行为在图 4.25 中很明显，其中归一化耗散被绘制为 $2 pi omega E_("stored")/"langle" Pi (t)"rangle"_t = 2 pi (K''/K')$ [26]。对于类橡胶材料，这种行为对应于与频率无关的动态剪切模量 $G$ 和很小的耗散因子 $delta << 1$。对于橡胶，这被称为 I 型（低阻尼）行为，是天然橡胶（乳胶）和氯丁橡胶的典型特征。
+粘弹性的标准线性模型（SLM）建立在单一松弛时间 $tau _R = R_m/K_1$ 存在的基础之上。在远低于 $omega tau _R = 1$ 的频率下，动态刚度 $K'$ 为常数，归一化耗散随频率线性增加，但始终很小：$K''/K' << 1$。这种行为在图 4.25 中很明显，其中归一化耗散被绘制为 $2 pi omega E_("stored")/chevron.l Pi (t) chevron.r_t = 2 pi (K''/K')$ [26]。对于类橡胶材料，这种行为对应于与频率无关的动态剪切模量 $G$ 和很小的耗散因子 $delta << 1$。对于橡胶，这被称为 I 型（低阻尼）行为，是天然橡胶（乳胶）和氯丁橡胶的典型特征。
 
 在接近 $omega tau _R "cong" 1$ 的频率下，动态刚度 $K'$ 随频率增加（在 SLM 中为线性增加），而归一化耗散几乎保持恒定，K''/K' "cong" 1。对于类橡胶材料，这种行为对应于与频率相关的动态剪切模量 $G( omega )$ 和几乎恒定（与频率无关）的耗散因子 $delta "cong" 1$。对于橡胶，这就是 II 型（高阻尼）行为。Thiokol RD、增塑聚乙烯基丁基树脂（PVB）、增塑聚乙酸乙烯酯（PVA）以及填充（炭黑）丁基橡胶（如汽车内胎）等合成类橡胶材料，都是表现出 II 型行为的橡胶实例。
 

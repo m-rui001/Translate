@@ -1,15 +1,17 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(17)
+#counter(math.equation).update(0)
 = 第 17 章　效应量计算和转换 <es-calc>
 
 #fig-block((image("../figures/ch17_ch17-0002_effect_size_calculation.jpg", width: 100%),), none)
 
-元分析师经常面临的一个问题是，无法从所有纳入的研究中提取合适的“原始”效应量数据。 #strong[{meta}] 包中的大多数函数，例如 `metacont` (第 4.2.2 节) 或 `metabin` (Risk & Odds Ratios)，只能在完整的原始效果大小数据可用时使用。
+元分析师经常面临的一个问题是，无法从所有纳入的研究中提取合适的“原始”效应量数据。 #strong[meta] 包中的大多数函数，例如 `metacont` (第 4.2.2 节) 或 `metabin` (Risk & Odds Ratios)，只能在完整的原始效果大小数据可用时使用。
 
 在实践中，这常常会导致困难。一些已发表的文章，尤其是较旧的文章，没有以允许提取所需（原始）效果大小数据的方式报告结果。经常会发现一项研究报告了 $t$ 检验、单向方差分析或 $χ^2$ 检验的结果，但没有报告我们进行荟萃分析所需的分组均值和标准差，或研究条件下的事件数量。
 
-好消息是，我们有时可以将报告的信息#strong[转换]为所需的效果大小格式。这使得可以将受影响的研究纳入使用 `metagen` 的 #strong[预先计算] 数据 (第 4.2.1 节) 的荟萃分析中。例如，我们可以将双样本$t$检验的结果转换为标准化均值差及其标准误差，然后使用`metagen`对预先计算的SMD进行荟萃分析。 #strong[{esc}] 包@esc#h(0pt)提供了几个有用的函数，允许我们直接在#emph("R")中执行此类转换。
+好消息是，我们有时可以将报告的信息#strong[转换]为所需的效果大小格式。这使得可以将受影响的研究纳入使用 `metagen` 的 #strong[预先计算] 数据 (第 4.2.1 节) 的荟萃分析中。例如，我们可以将双样本$t$检验的结果转换为标准化均值差及其标准误差，然后使用`metagen`对预先计算的SMD进行荟萃分析。 #strong[esc] 包@esc#h(0pt)提供了几个有用的函数，允许我们直接在#emph("R")中执行此类转换。
 
 
 == 17.1　平均值和标准误差
@@ -25,7 +27,7 @@ $ "SD" ="SE"sqrt(n) $ <eq-esc1>
 
 == 17.2　回归系数
 
-可以根据标准化或非标准化回归系数 @lipsey2001practical[附录 B]#h(0pt) 计算 SMD、Hedges' $g$ 或相关性 $r$。对于非标准化系数，我们可以使用#strong[{esc}]中的`esc_B`函数。这是一个例子：
+可以根据标准化或非标准化回归系数 @lipsey2001practical[附录 B]#h(0pt) 计算 SMD、Hedges' $g$ 或相关性 $r$。对于非标准化系数，我们可以使用#strong[esc]中的`esc_B`函数。这是一个例子：
 
 #r-code("library(esc)\n\nesc_B(b = 3.3,       # unstandardized regression coefficient\n      sdy = 5,       # standard deviation of predicted variable y\n      grp1n = 100,   # sample size of the first group\n      grp2n = 150,   # sample size of the second group\n      es.type = \"d\") # convert to SMD; use \"g\" for Hedges' g")
 
@@ -97,7 +99,7 @@ $ "SMD" = frac(t(n_1+n_2), sqrt((n_1+n_2-2)(n_1n_2))) $ <eq-esc5>
 #callout("boxdmetar", [#strong[“se.from.p”函数]])[
 #v(4.0mm)
 
-`se.from.p` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`se.from.p` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/SE_from_p.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
@@ -144,7 +146,7 @@ $ "NNT" = (p_(e_("treat"))-p_(e_("control")))^(-1) $ <eq-esc6>
 - #strong[Kraemer 和 Kupfer] @kraemer2006size#h(0pt) 的方法，根据#strong[曲线下面积] (AUC) 计算 NNT，定义为治疗组患者的结果优于对照组患者的概率。此方法允许直接从 SMD 或 $g$ 计算 NNT，无需任何额外信息。
 - #strong[Furukawa 和 Leucht] 的方法使用 CER 或其合理估计来计算 SMD 的 NNT 值。与 Kraemer & Kupfer 方法@furukawa2011obtain#h(0pt) 相比，Furukawa 方法在估计真实 NNT 值方面已被证明更为优越。如果我们能够对 CER 做出合理的估计，那么古河方法应该始终是首选。
 
-当我们使用风险或比值比作为效果大小度量时，可以使用 `nnt` 函数直接从 #strong[{meta}] 对象计算 NNT。使用 `metabin` (Risk & Odds Ratios) 运行元分析后，我们只需将结果插入 `nnt` 函数即可。下面是一个示例：
+当我们使用风险或比值比作为效果大小度量时，可以使用 `nnt` 函数直接从 #strong[meta] 对象计算 NNT。使用 `metabin` (Risk & Odds Ratios) 运行元分析后，我们只需将结果插入 `nnt` 函数即可。下面是一个示例：
 
 #r-code("library(meta)\ndata(Olkin1995)\n\n# Run meta-analysis with binary effect size data\nm.b <- metabin(ev.exp, n.exp, ev.cont, n.cont, \n               data = Olkin1995,\n               sm = \"RR\")\nnnt(m.b)")
 
@@ -158,12 +160,12 @@ $ "NNT" = (p_(e_("treat"))-p_(e_("control")))^(-1) $ <eq-esc6>
 
 #v(4.0mm)
 
-标准化均值差或 Hedges 的 $g$ 可以使用 #strong[{dmetar}] 中的 `NNT` 函数转换为 NNT。
+标准化均值差或 Hedges 的 $g$ 可以使用 #strong[dmetar] 中的 `NNT` 函数转换为 NNT。
 
 #callout("boxdmetar", [#strong[“NNT”函数]])[
 #v(4.0mm)
 
-如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 #v(2.0mm)
 
@@ -197,7 +199,7 @@ $ n_("pooled") &= n_1 + n_2 \ m_("pooled") &= frac(n_1m_1+n_2m_2, n_1+n_2) \ "SD
 #callout("boxdmetar", [#strong[“pool.groups”函数]])[
 #v(4.0mm)
 
-`pool.groups` 函数包含在 #strong[{dmetar}] 包中。一旦 #strong[{dmetar}] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[{dmetar}]，请按照以下说明操作：
+`pool.groups` 函数包含在 #strong[dmetar] 包中。一旦 #strong[dmetar] 安装并加载到您的计算机上，该功能就可以使用了。如果您#strong[没有]安装#strong[dmetar]，请按照以下说明操作：
 
 + #link("https://raw.githubusercontent.com/MathiasHarrer/dmetar/master/R/pool.groups.R")[在线]访问该函数的源代码。
 + 让 #emph[R] 通过将整个源代码复制并粘贴到控制台（R Studio 的左下窗格）中来“学习”该函数，然后按“Enter”。
@@ -210,7 +212,7 @@ $ n_("pooled") &= n_1 + n_2 \ m_("pooled") &= frac(n_1m_1+n_2m_2, n_1+n_2) \ "SD
 
 == 17.10　效应大小的聚合 <aggregate-es>
 
-#strong[{metafor}] 中的 `aggregate` 函数可用于将多个相关的、#strong[预先计算的效应大小]聚合为一个估计值，例如，因为它们是同一研究或集群的一部分。这是避免#strong[分析单位错误]（参见第 3.5.2 节）的一种方法，但要求我们假设研究内相关性的值，该值通常是未知的。处理效应大小依赖性的另一种（通常是更好的）方法是（相关的）分层模型，如第 10 章所示。
+#strong[metafor] 中的 `aggregate` 函数可用于将多个相关的、#strong[预先计算的效应大小]聚合为一个估计值，例如，因为它们是同一研究或集群的一部分。这是避免#strong[分析单位错误]（参见第 3.5.2 节）的一种方法，但要求我们假设研究内相关性的值，该值通常是未知的。处理效应大小依赖性的另一种（通常是更好的）方法是（相关的）分层模型，如第 10 章所示。
 
 在这个例子中，我们聚合了`Chernobyl`数据集的效应大小（参见第 10.2 节），这样每项研究只提供一种效应大小：
 

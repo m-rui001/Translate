@@ -58,11 +58,11 @@ $|hat(p)|$ 的结果与先前由式 (12.1) 得到的结果完全相同。
 
 膨胀持续四分之一个声学周期，即 $T/4$。在这段时间间隔内，声源改变其体积 $delta V = U_1(a)/omega$，因为半径随时间作正弦变化，将流体向前推出。再次如式 (12.2) 中那样，对绝热气体定律取对数微分，将把因果球内（体积为 $V_(lambda/4) = (4 pi/3)R^3 = (pi/48)lambda^3$）的平均压力变化 $<p_1(R)>_s$ 与 $delta V$ 联系起来。
 
-#eqn("12.3")[$ ("langle" p_1 "rangle"_s) / p_m = gamma (delta V) / V_(lambda/4) => "langle" p_1 "rangle"_s = gamma p_m (|tilde(U)(a)|) / (omega V_(lambda/4)) = rho_m c^2 (|tilde(U)(a)|) / (omega V_(lambda/4)) $]
+#eqn("12.3")[$ (chevron.l p_1 chevron.r_s) / p_m = gamma (delta V) / V_(lambda/4) => chevron.l p_1 chevron.r_s = gamma p_m (|tilde(U)(a)|) / (omega V_(lambda/4)) = rho_m c^2 (|tilde(U)(a)|) / (omega V_(lambda/4)) $]
 
 式 (12.3) 最右侧的最终形式再次利用了理想气体中声速的平方由 $c^2 = gamma p_m/rho_m$ 给出这一事实。我们可以求解声源表面处的体积速度 $U_1(a)$ 与观测点（位于因果球内紧邻 $R = lambda/4$ 处）的平均压力 $<p_1(R)>_s$ 之间的平均声学传递阻抗 $<bold(Z)_("tr")>_s = <p_1(R)/U_1(a)>_s$。
 
-#eqn("12.4")[$ "langle" bold(Z)_("tr") "rangle"_s = ("langle" p_1(R) "rangle"_s) / (U_1(a)) = 6 / pi^2 (rho_m c) / (R_lambda) approx 0.61 (rho_m c) / (R_lambda) $]
+#eqn("12.4")[$ chevron.l bold(Z)_("tr") chevron.r_s = (chevron.l p_1(R) chevron.r_s) / (U_1(a)) = 6 / pi^2 (rho_m c) / (R_lambda) approx 0.61 (rho_m c) / (R_lambda) $]
 
 正如我们在求解精确流体力学方程时将看到的，这一近似结果接近精确结果，精确结果给出的式 (12.4) 数值前因子为 0.50 而非 0.61。
 
@@ -148,13 +148,13 @@ $|hat(p)|$ 的结果与先前由式 (12.1) 得到的结果完全相同。
 
 总的时间平均辐射声功率 $<Pi_"rad">_t$ 是声源在声压 $hat(p)(a)$ 和（径向）声质点速度 $hat(v)_r(a)$ 的同相分量作用下，在声源表面对周围流体做“$p d V$”功的速率。
 
-#eqn("12.17")[$ "chevron.l angle" Pi _"rad" "chevron.r angle"_t &= 1/T integral_0^T hat(P)(a) dot hat(v)_r (a) dif S dif t = 1/T integral_0^T abs(hat(p)(a)) abs((dif V(a))/(dif t)) cos phi dif t \ &= 1/T integral_0^T abs(hat(p)(a)) abs(hat(U)(a)) cos phi dif t $]
+#eqn("12.17")[$ chevron.l Pi _"rad" chevron.r_t &= 1/T integral_0^T hat(P)(a) dot hat(v)_r (a) dif S dif t = 1/T integral_0^T abs(hat(p)(a)) abs((dif V(a))/(dif t)) cos phi dif t \ &= 1/T integral_0^T abs(hat(p)(a)) abs(hat(U)(a)) cos phi dif t $]
 
 与 $hat(v)_r (a)$ 同相位的 $hat(p)(a)$ 分量可以用辐射阻 $r_"rad"$ 表示，其中 $r_"rad"$ 是球面上比声阻抗 $z_"sp" (a)$ 的实部。由于 $Re[hat(p)(a)] = r_"rad" abs(hat(v)_r (a))$ 且 $abs(hat(U)(a)) = 4 pi a^2 abs(hat(v)_r (a))$，我们可以用 $r_"rad"$ 和 $hat(v)_r (a)$ 来表示式 (12.17)。
 
-利用式 (12.16) 中 $r_"rad"$ 的表达式，并用声源强度的大小 $abs(hat(U)(a))$ 来表示 $hat(v)_r (a)$，请给出基于声源表面比声阻抗实部 $Re[z_"sp" (a)] equiv r_"rad"$ 的、从声源辐射出的时间平均功率 $"chevron.l angle" Pi _"rad" "chevron.r angle"_t$ 的紧凑表达式。
+利用式 (12.16) 中 $r_"rad"$ 的表达式，并用声源强度的大小 $abs(hat(U)(a))$ 来表示 $hat(v)_r (a)$，请给出基于声源表面比声阻抗实部 $Re[z_"sp" (a)] equiv r_"rad"$ 的、从声源辐射出的时间平均功率 $chevron.l Pi _"rad" chevron.r_t$ 的紧凑表达式。
 
-#eqn("12.18")[$ "chevron.l angle" Pi _"rad" "chevron.r angle"_t = ( pi /2) ( rho _m c)/ lambda ^2 abs(hat(U)(a))^2 = ( pi /2) ( rho _m/c) f^2 abs(hat(U)(a))^2 $]
+#eqn("12.18")[$ chevron.l Pi _"rad" chevron.r_t = ( pi /2) ( rho _m c)/ lambda ^2 abs(hat(U)(a))^2 = ( pi /2) ( rho _m/c) f^2 abs(hat(U)(a))^2 $]
 
 该结果右侧的版本说明了为什么辐射低频更加困难。要么需要提高表面的速度，而这常常会引起失真；要么必须增大扬声器的面积，前提是 $(k a)^2 << 1$。这就是为什么用于重放低音的箱体采用大直径扬声器来提供足够的声源强度 $abs(hat(U)(a))$，如图 12.1 所示。
 
@@ -178,13 +178,13 @@ $|hat(p)|$ 的结果与先前由式 (12.1) 得到的结果完全相同。
 
 这一结果与式 (12.4) 的“因果球”近似非常接近；后者基于绝热气体定律，但忽略了压力随位置呈波状变化，而式 (12.8) 精确表达了这种变化。
 
-现在，声学传递阻抗使我们能够表示远场（$k R >> 1$）中某个遥远点处的声压 $hat(bold(p))(R)$，该点距声源声学中心 $R = 0$ 的距离为 $R$。这个源强度为 $|U_1 (a)|$ 的紧致声源辐射波长为 $lambda = c / f = 2 pi c / omega$ 的声波。在远场的该位置，根据式 (12.13)，我们可以假定 $hat(bold(p))(R)$ 与 $hat(bold(v))_r (R)$ 同相，并且二者之比由行波平面波的特征阻抗值 $z_"sp" (R) = rho_m c$ 给出。这简化了利用式 (10.36) 计算声的远场时间平均强度 $"angle.bracket"(hat(bold(I))(R))_t$ 的过程。
+现在，声学传递阻抗使我们能够表示远场（$k R >> 1$）中某个遥远点处的声压 $hat(bold(p))(R)$，该点距声源声学中心 $R = 0$ 的距离为 $R$。这个源强度为 $|U_1 (a)|$ 的紧致声源辐射波长为 $lambda = c / f = 2 pi c / omega$ 的声波。在远场的该位置，根据式 (12.13)，我们可以假定 $hat(bold(p))(R)$ 与 $hat(bold(v))_r (R)$ 同相，并且二者之比由行波平面波的特征阻抗值 $z_"sp" (R) = rho_m c$ 给出。这简化了利用式 (10.36) 计算声的远场时间平均强度 $chevron.l hat(bold(I))(R) chevron.r_t$ 的过程。
 
-#eqn("12.23")[$ "angle.bracket"(hat(bold(I))(R))_t &= (1/2) "cal"(R)e {hat(bold(p))(R) hat(bold(v))_r^*(R)} = (|hat(bold(p))(R)|^2)/(2 rho_m c) \ &= 1/(2 rho_m c) ((rho_m c)/(2 R lambda) |hat(bold(U))(a)|)^2 = (rho_m c)/(8 R^2 lambda^2) |hat(bold(U))(a)|^2 $]
+#eqn("12.23")[$ chevron.l hat(bold(I))(R) chevron.r_t &= (1/2) "cal"(R)e {hat(bold(p))(R) hat(bold(v))_r^*(R)} = (|hat(bold(p))(R)|^2)/(2 rho_m c) \ &= 1/(2 rho_m c) ((rho_m c)/(2 R lambda) |hat(bold(U))(a)|)^2 = (rho_m c)/(8 R^2 lambda^2) |hat(bold(U))(a)|^2 $]
 
-时间平均声强与距声源距离的平方成反比，但时间平均总辐射功率 $"angle.bracket"(Pi_"rad")_t$ 与距离无关，因为所有形式的耗散均已被忽略。
+时间平均声强与距声源距离的平方成反比，但时间平均总辐射功率 $chevron.l Pi_"rad" chevron.r_t$ 与距离无关，因为所有形式的耗散均已被忽略。
 
-#eqn("12.24")[$ "angle.bracket"(Pi_"rad")_t = 4 pi R^2 "angle.bracket"(I(R))_t = (pi/2) (rho_m c)/(lambda^2) |hat(bold(U))(a)|^2 $]
+#eqn("12.24")[$ chevron.l Pi_"rad" chevron.r_t = 4 pi R^2 chevron.l I(R) chevron.r_t = (pi/2) (rho_m c)/(lambda^2) |hat(bold(U))(a)|^2 $]
 
 当然，在周围流体中不存在任何耗散的情况下，这与我们利用声源在其表面（即近场中）“感受到”的辐射阻 $r_"rad" (a)$ 在“局部”计算得到的辐射功率相同，该结果由式 (12.18) 给出。
 
@@ -194,7 +194,7 @@ $|hat(p)|$ 的结果与先前由式 (12.1) 得到的结果完全相同。
 
 源形状无关性的这一断言并未得到证明，因为需要求解完整的三维问题，然后确定在何种情况下高阶多极贡献可以忽略。利用波动方程中式 (12.5) 的拉普拉斯算子，完整三维问题的解是球贝塞尔函数 $j_n (k r)$ 与连带勒让德多项式 $P_l^m (cos theta)$ 的乘积。
 
-#eqn("12.25")[$ p(r, theta, "theta.alt"; t) = Re[ sum C_(n,m,l) e^(j omega t) j_n(k r) sqrt((2l+1)/(2pi) ((l-m)!)/((l+m)!)) P_l^m(cos theta) { (cos(m phi)), (sin(m phi)) } ] $]
+#eqn("12.25")[$ p(r, theta, "theta.alt"; t) = Re[ sum C_(n,m,l) e^(j omega t) j_n(k r) sqrt((2l+1)/(2pi) ((l-m)!)/((l+m)!)) P_l^m(cos theta) cases(cos(m phi), sin(m phi)) ] $]
 
 常数 $C_(n,m,l)$ 的确定方式与我们在式 (12.8) 中确定 $C$ 的方式相同：利用欧拉方程，将波的速度分量与源表面上的速度分布相匹配。式 (12.25) 的无穷级数所提供的完整函数集可以拟合任意形状的源，其中表面的各个部分可以沿任意方向、以任意相对相位运动，尽管结果仍限于单一频率 [5]。我们对式 (12.8) 的解对应于球对称的 $n = 0$ 球贝塞尔函数，$j_0(k r) = sin(k r) / (k r)$，这迫使 $m = l = 0$，因此没有角度依赖性。#footnote[完整三维波动方程的解可在大多数高等工程数学或数学物理教材中找到。本版本取自 E. Butkov, *Mathematical Physics* (Addison-Wesley, 1968)。]
 
@@ -250,7 +250,7 @@ $|hat(p)|$ 的结果与先前由式 (12.1) 得到的结果完全相同。
 
 利用式 (9.38)，由热弛豫引起的单位面积时间平均功率耗散 ė_th 与气泡内振荡压力的幅值 $|p̃|^2$ 成二次关系，而总的时间平均功率耗散 $chevron.l Pi_"th" chevron.r_t$ 将等于 ė_th 乘以气泡的表面积。
 
-#eqn("12.33")[$ dot(e)_"th" = (gamma - 1)/(4 gamma) (|hat(p)|^2)/(p_m) omega delta_kappa quad => quad "angle.bracket"(Pi_"th" "angle.bracket")_t = 4 pi a^2 dot(e)_"th" = (gamma - 1)/gamma pi a^2 omega delta_kappa (|hat(p)|^2)/(p_m) $]
+#eqn("12.33")[$ dot(e)_"th" = (gamma - 1)/(4 gamma) (|hat(p)|^2)/(p_m) omega delta_kappa quad => quad chevron.l Pi_"th" chevron.r_t = 4 pi a^2 dot(e)_"th" = (gamma - 1)/gamma pi a^2 omega delta_kappa (|hat(p)|^2)/(p_m) $]
 
 气泡振荡中储存的总能量等于最大势能密度 $("P.E"./"Vol.")_"max"$ 乘以气泡体积 $(4 pi / 3) a^3$。势能密度已在式 (10.35) 中计算。
 
@@ -258,7 +258,7 @@ $|hat(p)|$ 的结果与先前由式 (12.1) 得到的结果完全相同。
 
 球形气-水界面上的热弛豫损失所导致的品质因数可用式 (B.2) 表示。
 
-#eqn("12.35")[$ Q_"th" = (omega E_"stored")/("angle.bracket"(Pi_"th" "angle.bracket")_t) = 2/(3(gamma - 1)) a/delta_kappa quad "for" quad a > delta_kappa $]
+#eqn("12.35")[$ Q_"th" = (omega E_"stored")/(chevron.l Pi_"th" chevron.r_t) = 2/(3(gamma - 1)) a/delta_kappa quad "for" quad a > delta_kappa $]
 
 注意，该结果与式 (9.48) 中针对半径为 $R$ 的球形体积表面上的热弛豫损失所计算的 Helmholtz 谐振器 $Q_"th"$ 结果相同。由式 (9.14)，$delta_kappa = sqrt(2 kappa / rho_m c_P omega)$，因此 $delta_kappa$ 正比于 $omega^(-1/2)$。由式 (12.30)，$a$ 正比于 $omega^(-1)$，因此热品质因数 $Q_"th"$ 正比于 $omega^(-1/2)$。在绝热极限下，与 $Q_"th"$ 的倒数成正比的热阻尼随频率的平方根增大，如图 12.8 所示。
 
@@ -452,11 +452,11 @@ $f_o = omega_o / 2 pi = 20.6 "kHz"$。在该频率下，空气中的热穿透深
 
 时间平均辐射强度的径向分量与压力和质点速度的同相乘积成正比。
 
-#eqn("12.52")[$ "langle" I_r "rangle"_t = rho_m c ( (k^2 |d tilde(U)(a)|) / (4 pi |r|) )^2 cos^2 theta_p quad "for" quad k a << 1 $]
+#eqn("12.52")[$ chevron.l I_r chevron.r_t = rho_m c ( (k^2 |d tilde(U)(a)|) / (4 pi |r|) )^2 cos^2 theta_p quad "for" quad k a << 1 $]
 
-强度矢量 $arrow(I)$ 在极向或方位方向上都没有分量：$I_(theta_p) = I_phi = 0$。总辐射功率 $"langle" Pi_"dipole" "rangle"_t$ 只是式 (12.52) 在所有方向上的积分，但 $"langle" I_r "rangle"_t prop r^(-2)$，因此辐射功率将与距离无关，就像单极子一样，因为耗散仍然被忽略。
+强度矢量 $arrow(I)$ 在极向或方位方向上都没有分量：$I_(theta_p) = I_phi = 0$。总辐射功率 $chevron.l Pi_"dipole" chevron.r_t$ 只是式 (12.52) 在所有方向上的积分，但 $chevron.l I_r chevron.r_t prop r^(-2)$，因此辐射功率将与距离无关，就像单极子一样，因为耗散仍然被忽略。
 
-#eqn("12.53")[$ "langle" Pi_"dipole" "rangle"_t = 2 pi r^2 integral_0^pi "langle" I_r "rangle"_t sin theta_p dif theta_p = rho_m c (4 pi^2) / (3 lambda^4) |d tilde(U)(a)|^2 = (rho_m omega^4) / (12 pi c^3) |d tilde(U)(a)|^2 $]
+#eqn("12.53")[$ chevron.l Pi_"dipole" chevron.r_t = 2 pi r^2 integral_0^pi chevron.l I_r chevron.r_t sin theta_p dif theta_p = rho_m c (4 pi^2) / (3 lambda^4) |d tilde(U)(a)|^2 = (rho_m omega^4) / (12 pi c^3) |d tilde(U)(a)|^2 $]
 
 这一结果利用了以下定积分：
 
@@ -577,7 +577,7 @@ Bauer 的方法示意性地示于图 2.19（左）。在该图中，振膜正面
 
 未置于箱体中的扬声器表现为一个来回振荡的刚性圆盘。圆盘一侧（即扬声器锥盆）的运动在一个方向上所排开的流体量，与圆盘另一侧在相反方向上所吸入的流体量相同。流体体积没有净周期性变化。类似地，经历振荡平移运动的不可压缩球体，如图 12.22 中的流线所示，在向前推动流体的同时，从后方吸入相同量的流体。
 
-通过用 Hankel 函数和 Legendre 多项式表示球体表面的速度，可以再次建立经历平移振荡的刚性球体所辐射的声与偶极子之间的等价性 [31]。如果球体中心具有随时间变化的速度，$u(t) = "Re"(tilde(u)_o e^(j omega t))$，且 $"ka" << 1$，则其等效偶极子强度，$|tilde(d)U(a)|_("sphere")$，可以通过将式 (12.53) 中计算的时间平均功率 $"langle" Pi _("rad")"rangle"_t$ 与体积为 $V_("sphere") = 4 pi a^3/3$ 的振荡紧凑刚性球体的相同结果相等同来表达 [32]。
+通过用 Hankel 函数和 Legendre 多项式表示球体表面的速度，可以再次建立经历平移振荡的刚性球体所辐射的声与偶极子之间的等价性 [31]。如果球体中心具有随时间变化的速度，$u(t) = "Re"(tilde(u)_o e^(j omega t))$，且 $"ka" << 1$，则其等效偶极子强度，$|tilde(d)U(a)|_("sphere")$，可以通过将式 (12.53) 中计算的时间平均功率 $chevron.l Pi _("rad") chevron.r_t$ 与体积为 $V_("sphere") = 4 pi a^3/3$ 的振荡紧凑刚性球体的相同结果相等同来表达 [32]。
 
 #eqn("12.66")[$ |hat(d) hat(U)(a)|_"sphere" = (3|hat(u)_o|)/(2sqrt(2)) V_"sphere" approx 1.06 |hat(u)_o| V_"sphere" $]
 
@@ -605,19 +605,19 @@ $ |hat(d) hat(U)(a)|_"sphere" = 1.06 |hat(d) hat(U)(a)|_"cylinder" . $
 
 #fig("12.23")[中性浮力流体粒子速度传感器及其悬挂系统。四个白色塑料环为中心处的中性浮力气检波器（见第 2.6 节以及图 2.22 和图 2.23）提供弹性悬挂系统；该气检波器长 8 cm、直径 3.5 cm [33]]
 
-（由球体受到稳定水流作用而产生），那么就可以确定球体的速度振幅 $hat{bold(u)}_o$ 与不存在球体时的自由场流体粒子速度 $hat{bold(v)}$ 之比 [34]。
+（由球体受到稳定水流作用而产生），那么就可以确定球体的速度振幅 $hat(bold(u))_o$ 与不存在球体时的自由场流体粒子速度 $hat(bold(v))$ 之比 [34]。
 
 #eqn("12.70")[$ (abs(hat(u)_o)) / (abs(hat(v))) = (3 rho_m) / (rho_m + 2 rho_s) quad "其中" quad rho_s = m_"sphere" / V_"sphere" $]
 
 这一结果表明，与周围流体具有非零密度差的球形体积，其运动速度将不同于周围流体的速度。
 
-这一结果在中性浮力球体的极限情况下是合理的：该球体具有与周围流体相同的有效密度，即 $rho _s = rho _m$，因为这种不均匀体必然随流体一起运动。此外，一个以某种方式受到约束的静止刚性球体将具有无限大的有效密度，即 $rho _s = infinity$，因此根据式 (12.70) 可得 $|hat{bold(u)}_o| = 0$，这与其假定的静止性相符。
+这一结果在中性浮力球体的极限情况下是合理的：该球体具有与周围流体相同的有效密度，即 $rho _s = rho _m$，因为这种不均匀体必然随流体一起运动。此外，一个以某种方式受到约束的静止刚性球体将具有无限大的有效密度，即 $rho _s = infinity$，因此根据式 (12.70) 可得 $|hat(bold(u))_o| = 0$，这与其假定的静止性相符。
 
-式 (12.70) 更有趣的推论是，密度小于周围介质的物体（例如气泡）“跑在”流体前面（见习题 14）。对于有效密度非常低的物体，例如液体中的气泡，$rho _s << rho _m$，有 $hat{bold(u)}_o = -3hat{bold(v)}$。在气泡对声波的散射情况下，这种平移速度的增加远不如以下事实重要：这种可压缩物体在受到 $hat{bold(p)}_("ff")$ 驱动时会作为单极子辐射。对于具有充气鱼鳔的鱼，鱼鳔速度增至三倍使其成为对周围流体声致运动更加灵敏的探测器（见习题 5）。
+式 (12.70) 更有趣的推论是，密度小于周围介质的物体（例如气泡）“跑在”流体前面（见习题 14）。对于有效密度非常低的物体，例如液体中的气泡，$rho _s << rho _m$，有 $hat(bold(u))_o = -3hat(bold(v))$。在气泡对声波的散射情况下，这种平移速度的增加远不如以下事实重要：这种可压缩物体在受到 $hat(bold(p))_("ff")$ 驱动时会作为单极子辐射。对于具有充气鱼鳔的鱼，鱼鳔速度增至三倍使其成为对周围流体声致运动更加灵敏的探测器（见习题 5）。
 
 由于 $rho _s = rho _m$ 的中性浮力物体随周围流体一起运动，因此可以通过在该物体上安装某种惯性振动传感器（如加速度计或气检波器；见第 2.6 节）来制作偶极子传感器。与将两个单极子（全向）传感器相减相比，这种偶极子传感器的一个优点是：不要求两个全向传感器具有完全相同的灵敏度和频率响应，以保证方向图中的最小值具有零灵敏度。图 12.23 展示了这种速度传感器的一种实验室版本，其中采用气检波器作为运动传感器。置于中性浮力外壳中的高灵敏度、低噪声双轴光纤干涉式加速度计 [35] 也可以用作双轴速度传感器 [36]。
 
-有了一个将外部施加声场驱动的固体物体的平移速度与周围流体速度联系起来的表达式，就可以利用式 (12.49) 计算刚性球体相对于流体速度 $hat{bold(v)} = hat{bold(p)}_("ff")/( rho _m c)$ 的相对速度振幅 $hat{bold(v)}_("rel")$。
+有了一个将外部施加声场驱动的固体物体的平移速度与周围流体速度联系起来的表达式，就可以利用式 (12.49) 计算刚性球体相对于流体速度 $hat(bold(v)) = hat(bold(p))_("ff")/( rho _m c)$ 的相对速度振幅 $hat(bold(v))_("rel")$。
 
 #eqn("12.71")[$ tilde(bold(v))_"rel" = tilde(bold(u))_o - tilde(bold(v)) = (2( rho _m - rho _s))/(( rho _m + 2 rho _s)) tilde(bold(v)) = (2( rho _m - rho _s))/(( rho _m + 2 rho _s)) (hat(bold(p))_"ff")/( rho _m c) $]
 
@@ -631,9 +631,9 @@ $ |hat(d) hat(U)(a)|_"sphere" = 1.06 |hat(d) hat(U)(a)|_"cylinder" . $
 
 第二个表达式假设散射体积为球形。尽管这一处理忽略了刚性球体上的黏性力，但利用第 9.4 节的结果可以证明，在 $"ka" << 1$ 的极限下，这类力通常可以忽略 #footnote[原书参考文献 [33]。]。
 
-远场强度与声压的平方成正比，如式 (10.40) 所示，因此时间平均散射强度 $"chevron.l I"_"scat"chevron.r_t$ 与自由场时间平均入射强度 $"chevron.l I"_"ff"chevron.r_t$ 之比正比于 $("ka")^4$。
+远场强度与声压的平方成正比，如式 (10.40) 所示，因此时间平均散射强度 $chevron.l I_"scat" chevron.r_t$ 与自由场时间平均入射强度 $chevron.l I_"ff" chevron.r_t$ 之比正比于 $("ka")^4$。
 
-#eqn("12.74")[$ |("chevron.l I"_"scat"chevron.r_t)/("chevron.l I"_"ff"chevron.r_t)| = |(p(|arrow(r)|, theta _p))/(hat(bold(p))_"ff")|^2 = (("ka")^4)/2 (a/(|arrow(r)|))^2 (( rho _m - rho _s)/( rho _m + 2 rho _s))^2 cos^2 theta _p $]
+#eqn("12.74")[$ |(chevron.l I_"scat" chevron.r_t)/(chevron.l I_"ff" chevron.r_t)| = |(p(|arrow(r)|, theta _p))/(hat(bold(p))_"ff")|^2 = (("ka")^4)/2 (a/(|arrow(r)|))^2 (( rho _m - rho _s)/( rho _m + 2 rho _s))^2 cos^2 theta _p $]
 
 散射强度的依赖关系具有与光的散射相同的 $omega ^4$ 频率依赖关系，后者称为瑞利散射，它解释了天空的蓝色 #footnote[原书参考文献 [37, 38]。]。在分子对光的散射中，原因有所不同：电磁波诱导出涨落的偶极矩，而该振荡偶极子辐射出散射电磁波。
 
@@ -683,7 +683,7 @@ $ |hat(d) hat(U)(a)|_"sphere" = 1.06 |hat(d) hat(U)(a)|_"cylinder" . $
 
 如果入射声场以非常接近气泡固有频率的频率振荡，即 $omega$ ≃ $omega_o$，那么气泡的运动将受阻尼控制，因此气泡径向速度的振幅将由其品质因数决定，该品质因数已在第 12.3.1 节中计算。
 
-将气泡视为准一维简谐振子，驱动力由入射波的自由场声压振幅 $hat(p)_"ff"$ 乘以气泡的平均表面积 $4 pi a^2$ 确定，这里假设 ka $<<$ 1，因此 $hat(p)_"ff"$ 在气泡表面上均匀分布。气泡的径向速度 $xi$̇$""_1 (t) =$ $"Re"$e[j$omega$ $xi ̂ e^{j omega$t}] 对声压驱动力的响应，由式 (2.62) 中的机械阻抗给出。
+将气泡视为准一维简谐振子，驱动力由入射波的自由场声压振幅 $hat(p)_"ff"$ 乘以气泡的平均表面积 $4 pi a^2$ 确定，这里假设 $k a << 1$，因此 $hat(p)_"ff"$ 在气泡表面上均匀分布。气泡的径向速度 $dot(xi)_1 (t) = "Re"[j omega hat(xi) e^(j omega t)]$ 对声压驱动力的响应，由式 (2.62) 中的机械阻抗给出。
 
 #eqn("12.80")[$ |Û_"scat"(a)| = 4 pi a^2 xi ̇_1 = (4 pi a^2)^2 |p̂_"ff"| / |Z_"mech"| = (12 pi a) / ( rho _m omega _o) |p̂_"ff"| / [(( omega _o/ omega - omega / omega _o)^2 + 1/Q^2)^(1/2)] $]
 
@@ -823,21 +823,21 @@ $ |hat(d) hat(U)(a)|_"sphere" = 1.06 |hat(d) hat(U)(a)|_"cylinder" . $
 
 在远场极限 $|arrow(r)| >> L$ 下，式 (12.95) 积分内项的分子可以近似为 $|arrow(R)| approx |arrow(r)| sin theta$。
 
-#fig("12.30")[长度为 $L$ 的连续线声源的示意图。假设其半径 $a$ 沿全长作均匀的简谐变化，从而产生体积速度幅值 $|tilde(U)(a)|$。长度为 $"d"z$ 的圆柱形线声源的每个体积速度微元产生微元源强 $"d"|tilde(U)(a)| = 2 pi a|tilde(v)_r(a)|"d"z$，其中 $tilde(v)_r(a)$ 是圆柱形线声源表面的径向速度幅值。]
+#fig("12.30")[长度为 $L$ 的连续线声源的示意图。假设其半径 $a$ 沿全长作均匀的简谐变化，从而产生体积速度幅值 $|tilde(U)(a)|$。长度为 $dif z$ 的圆柱形线声源的每个体积速度微元产生微元源强 $dif |tilde(U)(a)| = 2 pi a|tilde(v)_r(a)|dif z$，其中 $tilde(v)_r(a)$ 是圆柱形线声源表面的径向速度幅值。]
 
-#eqn("12.96")[$p_1(|arrow(r)|, 0, t) "cong" Re[ frac{j rho _m c k a tilde(v)_r(a)}{2} frac{e^(j( omega t - k|arrow(r)|))}{|arrow(r)|} "int"_(-L/2)^(L/2) e^("jkzsin" theta ) "d"z ]$]
+#eqn("12.96")[$p_1(|arrow(r)|, 0, t) "cong" Re[ frac(j rho _m c k a tilde(v)_r(a), 2) frac(e^(j( omega t - k|arrow(r)|)), |arrow(r)|) "int"_(-L/2)^(L/2) e^("jkzsin" theta ) dif z ]$]
 
 由于被积函数是指数函数，该积分可以求出。
 
-#eqn("12.97")[$"int"_(-L/2)^(L/2) e^("jkzsin" theta ) "d"z = .frac{e^("jkzsin" theta )}{"jksin" theta }|_(-L/2)^(L/2) = frac{e^(j("kL")/(2)sin theta ) - e^(-j("kL")/(2)sin theta )}{"jksin" theta } = (2sin(("kL")/(2)sin theta ))/("ksin" theta )$]
+#eqn("12.97")[$"int"_(-L/2)^(L/2) e^("jkzsin" theta ) dif z = .frac(e^("jkzsin" theta ), "jksin" theta )|_(-L/2)^(L/2) = frac(e^(j("kL")/(2)sin theta ) - e^(-j("kL")/(2)sin theta ), "jksin" theta ) = (2sin(("kL")/(2)sin theta ))/("ksin" theta )$]
 
-利用“sinc”函数 $"operatorname"{"sinc"}(x) equiv (sin x)/x$ 可以简化该结果的表达式，其图像如图 12.31 所示。#footnote[“sinc”函数也称为第一类零阶球贝塞尔函数：$j_0(z) = (sin z)/z$。例如，参见 M. Abramowitz 和 I. A. Stegun，*Handbook of Mathematical Functions with Formulas, Graphs, and Mathematical Tables*，National Bureau of Standards，Applied Mathematics Series #55，第 438 页。]
+利用“sinc”函数 $"sinc"(x) equiv (sin x)/x$ 可以简化该结果的表达式，其图像如图 12.31 所示。#footnote[“sinc”函数也称为第一类零阶球贝塞尔函数：$j_0(z) = (sin z)/z$。例如，参见 M. Abramowitz 和 I. A. Stegun，*Handbook of Mathematical Functions with Formulas, Graphs, and Mathematical Tables*，National Bureau of Standards，Applied Mathematics Series #55，第 438 页。]
 
-#eqn("12.98")[$H( theta ) = |"operatorname"{"sinc"}(("kL")/(2)sin theta )|$]
+#eqn("12.98")[$H( theta ) = |"sinc"(("kL")/(2)sin theta )|$]
 
 赤道平面上的远场声压与总源强 $|tilde(U)(a)| = 2 pi a|tilde(v)_r|L$ 有关。
 
-#eqn("12.99")[$p_("ax")(|arrow(r)|) = frac{ rho _m c|tilde(v)_r|"kLa"}{2|arrow(r)|} = frac{ rho _m c}{2|arrow(r)| lambda }|tilde(U)(a)|$]
+#eqn("12.99")[$p_("ax")(|arrow(r)|) = frac( rho _m c|tilde(v)_r|"kLa", 2|arrow(r)|) = frac( rho _m c, 2|arrow(r)| lambda )|tilde(U)(a)|$]
 
 我们再次看到，轴向压力场幅值 $p_("ax")$ 由前面关于单极声学传递阻抗 $bold(Z)_("tr")$ 的表达式（式 (12.22)）给出。
 
@@ -877,7 +877,7 @@ $hat(e)_x$ 是 $x$ 方向的单位矢量，$hat(e)_y$ 是 $y$ 方向的单位矢
 
 积分自变量中的复指数可以表示为三角函数之和：$e^(j x) = cos(x) + j sin(x)$。虚部积分因对称性而消失，从而得到第一类 $J_1$ 贝塞尔函数的积分定义 [47]。这些贝塞尔函数和诺伊曼函数的前三个已绘于图 6.8 和 6.9 中。
 
-#eqn("12.106")[$ J_nu(z) = ((z / 2)^nu) / (pi^(1/2) Gamma(nu + 1/2)) integral_0^pi cos(z cos phi) sin^(2) nu} phi dif phi $]
+#eqn("12.106")[$ J_nu(z) = ((z / 2)^nu) / (pi^(1/2) Gamma(nu + 1/2)) integral_0^pi cos(z cos phi) sin^(2 nu) phi dif phi $]
 
 $Gamma$ 函数 $Gamma(nu + 1/2)$ 是非整数阶乘的推广，$z! = Gamma(z + 1)$。它可以通过欧拉积分来求值。
 
@@ -899,7 +899,7 @@ $Gamma$ 函数 $Gamma(nu + 1/2)$ 是非整数阶乘的推广，$z! = Gamma(z + 1
 
 各瓣的相对幅度由 $|H(theta)| = 2 J_1(v) / v$ 的极大值确定。幸运的是，$J_1(v) / v$ 的导数与 $J_2(v)$ 有关 [48]。
 
-#eqn("12.110")[$ (1 / z d / (d z))^k {z^(-nu) J_nu(z)} = (-1)^k z^(-nu-k) J_(nu+k)(z); quad k = 0, 1, 2 dots => quad d / (d z) (J_1(z) / z) = - J_2(z) / z $]
+#eqn("12.110")[$ (1 / z d / (d z))^k (z^(-nu) J_nu(z)) = (-1)^k z^(-nu-k) J_(nu+k)(z); quad k = 0, 1, 2 dots => quad d / (d z) (J_1(z) / z) = - J_2(z) / z $]
 
 第一个旁瓣（即 $theta$ $!=$ 0）将出现在 $J_2$($j_2 ,_n) = 0$ 的取值处。该极值出现在 $j_2$,$""_1$ $= 5.13562$ 处，此时 2$J_1$($j_2$,$""_1$)/$j_2$,$""_1$ $approx$ 0.132。第一个旁瓣将出现在 $"ka" sin$ $theta$ = $j_2$,$""_1$ $= 5.13562$ 的方向上。由于 $J_1$(z) 在原点附近的泰勒级数展开为 $J_1 (z) = z/2 +$ $z^3$/16 $-$ …，故 2$J_1 (0)/0 = z/z = 1$。因此，主瓣幅度与第一个旁瓣幅度之比为 20 lo$g_1 ""_0 (0.132) =$ $-$17.6 dB。
 
@@ -919,7 +919,7 @@ $Gamma$ 函数 $Gamma(nu + 1/2)$ 是非整数阶乘的推广，$z! = Gamma(z + 1
 
 #fig("12.34")[“瑞利分辨判据”示意图，展示具有不同角间隔的两个声源的像。点线和虚线表示位于 $plus.minus theta = sin^(-1)( nu / k a)$ 的各个信号作为 $nu = (k a)sin theta$ 的函数所对应的接收振幅。实线是它们信号之和。（上）这两个峰未被分辨。对于 $nu = 1.616$，两个峰在其 $-3$ dB 点相交；对于 $nu = 2.215$，两个峰在其 $-6$ dB 点相交。它们看起来像一个单一物体，尽管其表观角宽度已比单个声源的宽度有所增加。（下）这两个峰被分辨。对于 $nu = 2.732$，两个峰在其 $-10$ dB 点相交；对于 $nu = 3.83$，两个峰在二者振幅均为零处相交。]
 
-#eqn("12.112")[$ D = ("langle" I_("ax")(r) "rangle"_t)/("langle" I_("omni")(r) "rangle"_t) = (|hat(P)_("ax")(r)|^2)/(|hat(P)_("omni")(r)|^2) $]
+#eqn("12.112")[$ D = (chevron.l I_("ax")(r) chevron.r_t)/(chevron.l I_("omni")(r) chevron.r_t) = (|hat(P)_("ax")(r)|^2)/(|hat(P)_("omni")(r)|^2) $]
 
 定向声源辐射的总功率需要对 $H^2(theta)$ 在所有立体角 $dif Omega$ 上积分。
 
@@ -927,11 +927,11 @@ $Gamma$ 函数 $Gamma(nu + 1/2)$ 是非整数阶乘的推广，$z! = Gamma(z + 1
 
 这类似于二维中角度的定义，即弧长除以半径；尽管角度是无量纲的，却赋予其单位“弧度”。立体角同样是无量纲的，其单位是球面度。如果将式 (12.113) 在任意半径球体的整个表面上积分，立体角取得其最大值 $4pi$ 球面度。
 
-声源辐射的总时间平均功率 $"langle" Pi "rangle"_t$ 可以通过将远场声压的平方在所有立体角上积分得到。
+声源辐射的总时间平均功率 $chevron.l Pi chevron.r_t$ 可以通过将远场声压的平方在所有立体角上积分得到。
 
-#eqn("12.114")[$ "chevron.l angle" Pi "chevron.r angle"_t = 1/(2 rho_m c) integral_(4 pi) abs(p_1(r, theta, phi))^2 r^2 dif Omega = (r^2 abs(hat(P)_("ax")(r))^2)/(2 rho_m c) integral_(4 pi) H^2(theta, phi) dif Omega $]
+#eqn("12.114")[$ chevron.l Pi chevron.r_t = 1/(2 rho_m c) integral_(4 pi) abs(p_1(r, theta, phi))^2 r^2 dif Omega = (r^2 abs(hat(P)_("ax")(r))^2)/(2 rho_m c) integral_(4 pi) H^2(theta, phi) dif Omega $]
 
-对于紧凑的全向声源，$H_("omni")(theta) = 1$，因此总时间平均辐射功率为 $"chevron.l angle" Pi_("omni") "chevron.r angle"_t = 4 pi r^2 abs(hat(p)_("omni"))^2 / (2 rho_m c)$。将式 (12.112) 所表示的轴上时间平均声强 $"chevron.l angle" I_("ax")(r) "chevron.r angle"_t$ 与具有等效源强的单极子的轴上时间平均声强 $"chevron.l angle" I_("omni")(r) "chevron.r angle"_t$ 之比，可得到一个将指向性因子平方 $H^2(theta)$ 与指向性 $D$ 联系起来的表达式。
+对于紧凑的全向声源，$H_("omni")(theta) = 1$，因此总时间平均辐射功率为 $chevron.l Pi_("omni") chevron.r_t = 4 pi r^2 abs(hat(p)_("omni"))^2 / (2 rho_m c)$。将式 (12.112) 所表示的轴上时间平均声强 $chevron.l I_("ax")(r) chevron.r_t$ 与具有等效源强的单极子的轴上时间平均声强 $chevron.l I_("omni")(r) chevron.r_t$ 之比，可得到一个将指向性因子平方 $H^2(theta)$ 与指向性 $D$ 联系起来的表达式。
 
 #eqn("12.115")[$ D = (abs(hat(P)_("ax")(r))^2)/(abs(hat(P)_("omni")(r))^2) = (4 pi)/(integral_(4 pi) H^2(theta, phi) dif Omega) $]
 
@@ -1218,7 +1218,7 @@ Gutin 的计算给出了小 $k a$ 极限下的有效长度修正 $ell_"Gutin" = 
 (c) *有效空气质量。* 当 $p_m = 100\ "kPa"$ 且 $c = 20" degree C"$ 时，对于 $"ka" < 1$，被活塞前表面加速的空气的水动力质量是多少？#footnote[当扬声器安装在无限大障板上时，由于辐射到障板另一侧空间中的声音，还会存在相等的水动力质量。当同一扬声器安装在密封箱中时，锥盆背面会感受到箱内气体的刚度。对于本题，我们将忽略背面辐射。] 将此结果与扬声器的运动质量 $m_o$ 进行比较。
 
 (d) *辐射功率。* （机械）辐射阻 $rho_m c pi a^2 R_1(2"ka")$ 可用于将 (b) 部分计算得到的体积速度转换为时间平均辐射功率，
-#eqn("12.71a")[$ "angle.bracket"(Pi_"rad")_t = (1/2) Re[Z_"mech"] abs(U/A_"pist")^2 . $]
+#eqn("12.71a")[$ chevron.l Pi_"rad" chevron.r_t = (1/2) Re[Z_"mech"] abs(U/A_"pist")^2 . $]
 绘制辐射功率（以 1 瓦为参考的 dB）随频率对数（从 10 Hz 到 3500 Hz）变化的曲线。
 
 (e) *扬声器远场辐射的“平坦”区域。* 在什么频率范围内，扬声器的时间平均辐射功率保持在 $plus.minus 2\ "dB"$ 以内？给出极限频率 $f_min$ 和 $f_max$，以及 $plus.minus 2\ "dB"$ 频率带宽，$Delta f_(plus.minus 2"dB") = f_max - f_min$。]

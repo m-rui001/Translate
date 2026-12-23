@@ -14,7 +14,7 @@
 数域的绝对判别式是一个体积，也是算术复杂度的一种度量，具体如下。设 $x_1, dots, x_n$ 是 $O_F$ 的一个 $bb(Z)$-基，并令
 $ ι: F arrow.r F tensor_Q bb(R) tilde.eq bb(R)^n $
 （在复位处额外乘以 $sqrt(2)$ 进行归一化），则在此嵌入下 $O_F$ 的体积是以 $ι(x_i)$ 为列的矩阵的绝对值行列式，其平方定义为 $F$ 的绝对判别式。将式 (15.1.1) 中 $M$ 的定义里的点积替换为迹型
-$ (x, y) mapsto Tr_(F\/Q)(x y) $，
+$ (x, y) mapsto Tr_(F\/Q)(x y) ，$
 我们看到绝对判别式是一个正整数。当且仅当素数 $p$ 整除判别式时，$p$ 在 $F$ 中分歧，因此这个体积也记录了 $F$ 的算术性质。
 
 更一般地，只要在有限维 $F$-向量空间 $V$ 上给定一个对称双线性型
@@ -28,10 +28,10 @@ $ (alpha, beta) mapsto Tr_(B\/F)(alpha beta) $
 本章将建立判别式的基本事实，包括它们在包含关系下（测量指标）以及局部化下的行为。为作说明，设 $B$ 是 $bb(Q)$ 上的四元数代数，且 $O subset B$ 是一个序。我们定义 $O$ 的判别式为
 #eqn("15.1.2")[$disc(O) := abs(det(op("trd")(alpha_i alpha_j))_(i,j)) in bb(Z)_(>0)$]
 其中 $alpha_1, dots, alpha_4$ 是 $O$ 的一个 $bb(Z)$-基。例如，若
-$ B = (a, b | bb(Q)) $，其中 $a, b in bb(Z) setminus {0}$，则标准序
+$ B = (a, b | bb(Q)) ，$其中 $a, b in bb(Z) setminus {0}$，则标准序
 $ O = bb(Z) + bb(Z)i + bb(Z)j + bb(Z)k $
 满足
-$ disc(O) = (4 a b)^2 $；
+$ disc(O) = (4 a b)^2 ；$
 事实上，这是约化范数限制在 $O$ 上得到的二次型
 $ chevron.l 1, -a, -b, a b chevron.r $
 的判别式。若 $a, b < 0$，即 $B$ 是定的，则约化范数是
@@ -44,7 +44,7 @@ $ (sqrt(2) bb(Z))^4 subset bb(R)^4 $
 的余体积的平方。
 
 若 $O' supset.eq O$，则
-$ disc(O) = [O':O]^2 disc(O') $；
+$ disc(O) = [O':O]^2 disc(O') ；$
 特别地，$O' = O$ 当且仅当 $disc(O') = disc(O)$。由此可知，序的判别式总是一个平方数，所以我们定义约化判别式 $discrd(O)$ 为其正的平方根，即
 $discrd(O)^2 = disc(O)$。序的判别式测量该序距离成为极大序还有多远。我们将证明（定理 15.5.5）：$O$ 是极大序，当且仅当
 $discrd(O) = disc(B)$，
@@ -69,7 +69,7 @@ $ { d(alpha_1, dots, alpha_n) : alpha_1, dots, alpha_n in I } $
 
 *15.2.3.* 若 $I = O$，则对于 $alpha_1, dots, alpha_n in O$，有 $alpha_i alpha_j in O$，从而对所有 $i, j$ 都有
 $op("trd")(alpha_i alpha_j) in R$。因此
-$ d(alpha_1, dots, alpha_n) in R $，
+$ d(alpha_1, dots, alpha_n) in R ，$
 于是 $disc(O) subset.eq R$。
 
 *注 15.2.4.* 在 $bb(Z)$ 上工作时，通常将判别式定义为作为理想的判别式的正生成元；在这两种定义之间转换不会引起混淆。
@@ -81,31 +81,31 @@ $disc(O') mid disc(O)$。
 
 #lem("15.2.5")[
 设 $alpha_1, dots, alpha_n in B$，并设 $beta_1, dots, beta_n in B$ 具有如下形式：
-$ beta_i = sum_(j=1)^n m_(i j) alpha_j $，
+$ beta_i = sum_(j=1)^n m_(i j) alpha_j ，$
 其中 $m_(i j) in F$。令
-$ M = (m_(i j))_(i,j=1,dots,n) $。则
+$ M = (m_(i j))_(i,j=1,dots,n) 。$则
 #eqn("15.2.6")[$d(beta_1, dots, beta_n) = det(M)^2 d(alpha_1, dots, alpha_n)$]
 ]
 
 *证明.* 根据行列式的性质，若 $beta_1, dots, beta_n$ 线性相关（在 $F$ 上），则
-$ d(beta_1, dots, beta_n) = 0 $；
+$ d(beta_1, dots, beta_n) = 0 ；$
 而 $alpha_1, dots, alpha_n$ 或者也线性相关，或者 $det(M) = 0$。在这两种情形下，等式 (15.2.6) 都显然成立。
 
 因此设 $beta_1, dots, beta_n$ 线性无关，则 $alpha_1, dots, alpha_n$ 也线性无关，并且矩阵 $M$（一个换基矩阵）是可逆的。通过高斯消元，我们可以将 $M$ 写成初等矩阵（除一个非对角元素外其余都与单位矩阵相同的矩阵）、置换矩阵（只需考虑交换行的情形）以及对角矩阵的乘积；因此只需检验 $M$ 为这些形式之一时的情形。对于这样的矩阵，利用行列式的相应性质即可直接检验该等式。$□$
 
 #cor("15.2.7")[
 若 $I$ 作为 $R$-模是自由的，且 $alpha_1, dots, alpha_n$ 是 $I$ 的一个 $R$-基，则
-$ disc(I) = d(alpha_1, dots, alpha_n) R $。
+$ disc(I) = d(alpha_1, dots, alpha_n) R 。$
 ]
 
 *证明.* 将任意其他的 $beta_1, dots, beta_n in I$ 用该基表示时所得的矩阵 $M$ 满足
 $M in Mat_n(R)$，所以 $det(M) in R$。由引理 15.2.5，
-$ d(beta_1, dots, beta_n) in d(alpha_1, dots, alpha_n) R $。$□$
+$ d(beta_1, dots, beta_n) in d(alpha_1, dots, alpha_n) R 。$$□$
 
 *15.2.8.* 更一般地，若 $I$ 是完全可分解的，即
 $ I = a_1 alpha_1 d i r e c t s u m dots d i r e c t s u m a_n alpha_n $
 如 (9.3.7) 中所示，则由式 (15.2.6) 得
-$ disc(I) = (a_1 dots a_n)^2 d(alpha_1, dots, alpha_n) $。
+$ disc(I) = (a_1 dots a_n)^2 d(alpha_1, dots, alpha_n) 。$
 
 更一般地，由于约化迹具有良好的性质，判别式在自同构下也具有良好行为。
 
@@ -119,7 +119,7 @@ $disc(phi(I)) = disc(I)$。
 *证明.* 根据命题 7.8.6，对于所有 $alpha, beta in B$，有
 $op("trd")(phi(alpha beta)) = op("trd")(alpha beta)$。
 因此，对于所有 $alpha_1, dots, alpha_n in B$，有
-$ d(phi(alpha_1), dots, phi(alpha_n)) = d(alpha_1, dots, alpha_n) $；
+$ d(phi(alpha_1), dots, phi(alpha_n)) = d(alpha_1, dots, alpha_n) ；$
 所需结论
 $disc(phi(I)) = disc(I)$
 随即得到。$□$
@@ -128,7 +128,7 @@ $disc(phi(I)) = disc(I)$
 
 #ex("15.2.10")[
 设 $char(F) ne 2$。令
-$ B := (a, b | F) $，其中 $a, b in R$。令
+$ B := (a, b | F) ，$其中 $a, b in R$。令
 $ O := R d i r e c t s u m R i d i r e c t s u m R j d i r e c t s u m R i j $
 为标准序。则 $disc(O)$ 是由下式生成的主 $R$-理想：
 #eqn("15.2.10")[$d(1, i, j, i j)
@@ -144,14 +144,14 @@ $disc(O) = R$（习题 15.2）。
 *15.2.12.* 设
 $ B := (K, b | F) $
 是 $F$ 上的四元数代数，其中 $b in R$，并设 $S$ 是 $K$ 中的一个 $R$-序。令
-$ O := S d i r e c t s u m S j $；
+$ O := S d i r e c t s u m S j ；$
 根据习题 10.7，$O$ 是 $B$ 中的一个 $R$-序。由习题 15.4，
-$ disc(O) = b^2 disc(S)^2 $。
+$ disc(O) = b^2 disc(S)^2 。$
 
 特别地，设 $F$ 是一个非阿基米德局部域，$R$ 是其赋值环，且
 $ m a t h f r a k(p) = R pi $
 是其极大理想；设 $B$ 是 $F$ 上的除四元数代数。由定理 13.3.11，有
-$ B tilde.eq (K, pi | F) $，
+$ B tilde.eq (K, pi | F) ，$
 其中 $K supset.eq F$ 是 $F$ 的一个非分歧可分二次扩张。$K$ 的赋值环 $S$ 满足
 $disc(S) = R$，
 因此 $B$ 的赋值环
@@ -166,7 +166,7 @@ $ I_(m a t h f r a k(p)) = I tensor_R R_(m a t h f r a k(p)) $
 同理，在完备化下有等式
 $disc(I_p) = disc(I)_p$。
 换言之，判别式保持局部化与完备化，因此可以在局部计算。于是由局部—整体原理（引理 9.4.6），
-$ disc(I) = sect_(m a t h f r a k(p)) disc(I_(m a t h f r a k(p))) $。
+$ disc(I) = sect_(m a t h f r a k(p)) disc(I_(m a t h f r a k(p))) 。$
 
 #lem("15.2.14")[
 若 $B$ 作为 $F$-代数是可分的，且 $I$ 作为 $R$-模是投射的，则 $disc(I)$ 是 $R$ 的一个非零投射分式理想。
@@ -193,7 +193,7 @@ $ disc(I) = [J : I]^2_R disc(J) = disc(J) $
 可得 $[J : I]_R = R$，于是由命题 9.6.8 得 $J = I$。$square$
 
 #rem("15.2.16")[我们对半单代数定义判别式，使其能够用约化迹表示。将约化迹替换为代数迹 $Tr_(B m i d F)$，这个定义可以推广到任意有限维 $F$-代数 $B$。若 $B$ 是维数为 $n^2$ 的中心单 $F$-代数，则
-$ n "trd" = Tr_(B m i d F) $；
+$ n "trd" = Tr_(B m i d F) ；$
 因此，当 $n in F^times$ 时，可以从这一更一般的定义恢复我们在此处所定义的判别式；但若 $n = 0 in F$，则用代数迹计算出的 $B$ 的判别式将为零。]
 
 == 15.3　二次型
@@ -221,7 +221,7 @@ $g: M tilde.eq M'$ 与 $h: L tilde.eq L'$ 在 $R$ 上相似。只需在局部验
 $M = b i g o p l u s_(i=1)^n R x_i$ 与 $M' = b i g o p l u s_(i=1)^n R x'_i$，其中 $x'_i = g(x_i)$，并取 $L = R e$、$L' = R e'$，其中 $e' = h(e)$。令 $f, f'$ 分别为 $e, e'$ 的对偶元；将 $Q$ 与 $Q'$ 分别复合以 $f, f'$ 后，不妨设 $L = L' = R$ 且 $h$ 为恒等映射。
 
 于是对于所有 $x in M$，都有 $Q'(g(x)) = Q(x)$，因此对应的双线性型 $T, T'$ 也满足同样的关系。但是
-$ d(x'_1, dots, x'_n) = d(x_1, dots, x_n) $，
+$ d(x'_1, dots, x'_n) = d(x_1, dots, x_n) ，$
 由 15.3.5 得
 $disc(Q) = disc(Q')$
 作为 $R$ 的理想成立。$square$

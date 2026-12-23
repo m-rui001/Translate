@@ -339,9 +339,9 @@ $
 *16.5.3.* 如果 $I,J$ 是可逆格且 $I$ 与 $J$ 相容，则 $I J$ 是可逆的（习题 16.10）。
 
 *16.5.4.* 如果 $I$ 是主格，则 $I$ 是可逆的：若 $I = O alpha$，其中 $alpha in B^times$，并且 $O = O_L(I)$，则 $I' = alpha^(-1) O$ 满足
-$ I I' = (O alpha)(alpha^(-1) O) = O(alpha alpha^(-1))O = O O = O $，
+$ I I' = (O alpha)(alpha^(-1) O) = O(alpha alpha^(-1))O = O O = O ，$
 因此 $I'$ 是一个右逆元；而
-$ I' I = (alpha^(-1) O)(O alpha) = alpha^(-1) O alpha = O_R(I) $，
+$ I' I = (alpha^(-1) O)(O alpha) = alpha^(-1) O alpha = O_R(I) ，$
 所以 $I'$ 也是一个左逆元。
 
 逆元的一个候选者自然地出现了。如果 $I I' = O_L(I)$ 且 $I' I = O_R(I)$，那么 $I I' I = I$。
@@ -380,9 +380,9 @@ $ I' I = (alpha^(-1) O)(O alpha) = alpha^(-1) O alpha = O_R(I) $，
 *证明.* 蕴含 (i) $arrow.r$ (ii) 是显然的。对于 (ii) $arrow.r$ (i)，我们需要检查乘积的相容性：由于 $I^(-1) I = O_R(I)$，有 $O_L(I^(-1)) subset.eq O_R(I)$；从另一方向可以得到另一个包含关系，因此二者相等。
 
 蕴含 (i) $arrow.r$ (iii) 是显然的。对于 (iii) $arrow.r$ (i)，设 $I'$ 是 $I$ 的一个逆元。于是 $I = I I' I$，由定义可知 $I' subset.eq I^(-1)$。因此
-$ I subset.eq I I^(-1) I subset.eq I $，
+$ I subset.eq I I^(-1) I subset.eq I ，$
 全都取等号。在左边和右边分别乘以 $I'$，得到
-$ I^(-1) = (I' I) I^(-1) (I I') = I' I I' = I' $。
+$ I^(-1) = (I' I) I^(-1) (I I') = I' I I' = I' 。$
 
 同样，蕴含 (i) $arrow.r$ (iv) 是立即的。为证明 (iv) $arrow.r$ (ii)，我们需要证明 $I I^(-1) = O_L(I)$ 以及 $I^(-1) I = O_R(I)$；这里只证明前者。由相容性，
 $O_R(I^(-1)) = O_L(I) = O$。
@@ -566,7 +566,7 @@ $I^(-1)=overline(I)op("nrd")(I)^(-1)$。
 令 $p$ 为 $R$ 的极大理想，并考虑 $k=R/p$ 上的四维代数 $J/p J$。$I/p I subset.eq J/p J$ 是一个包含 $1$ 的 $k$-子空间。若 $(I/p I)^2=I/p I$，则由维数可知，这与 $(I/p I)^3=J/p J$ 矛盾；因此 $(I/p I)^2 sup I/p I$。若 $dim_k(I/p I) le 2$，则 $I/p I$ 是一个真 $k$-子代数，这是不可能的。因此 $dim_k(I/p I) ge 3$，且 $dim_k((I/p I)^2) ge 4$，故 $(I/p I)^2=J/p J$。由中山引理可得 $I^2=J=I^3$。包含关系直接成立，例如 $O_L(I) subset.eq O_L(I I)=O_L(O)=O$。
 
 对于 (b)，由 (a) 可知，利用极大性有 $O=O_L(I)$，右侧同理。又由于 $I$ 是半序，由推论 16.6.8 得
-$ I overline(I)=O_L(I)=O_R(I)=overline(I)I $，
+$ I overline(I)=O_L(I)=O_R(I)=overline(I)I ，$
 故由定义，$I$ 的逆为 $overline(I)$。□
 
 == 16.7　单边可逆性

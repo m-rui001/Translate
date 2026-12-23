@@ -17,11 +17,11 @@
 
 1996 年末，本田汽车公司宣布他们已经秘密开展了近 15 年的行走机器人技术研究，机器人领域由此发生了改变。他们的设计不断演进，最终形成了一款他们称为 ASIMO（Advanced Step in Innovative MObility）的人形机器人。在近 20 年里，本田的机器人被广泛认为代表了行走机器人的最先进水平，尽管现在已有许多机器人的设计和性能与 ASIMO 非常相似。在讨论行走算法时，我们将投入精力理解 ASIMO 的一些细节……现在，我只希望大家熟悉 ASIMO 运动的外观和感觉\[现在就观看下面的 ASIMO 视频\]。
 
-#ufig-box([#image("data/yt_vA0xLVCb-OA.jpg", width: 68%)], caption: none)
+#ufig-box([#image("data/yt_vA0xLVCb-OA.jpg", width: 68%)], caption: [本田的 ASIMO 人形机器人。])
 
 我希望你的第一反应是对 ASIMO 动作的精湛与灵活赞叹不已。现在再仔细看一遍。虽然这些动作非常平滑，但 ASIMO 的步态总有些不太自然的地方。感觉有点像一位被笨重宇航服拖累的宇航员。事实上，这个类比相当贴切……ASIMO 走路的样子，有点像不太熟悉自身动力学的人。它的控制系统采用高增益反馈，并施加相当大的关节力矩来抵消机器的自然动力学，严格跟踪期望轨迹。这种控制方法代价高昂。按运输代价衡量，ASIMO 在平地上行走所消耗的能量（经缩放）大约是人类的 20 倍\[1\]。此外，在这种方法中，控制稳定化只在状态空间中相对较小的一部分内有效（即支撑脚平放在地面上时），因此 ASIMO 的速度远不及人类，也无法在未建模或不平整的地形上行走。
 
-#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("data/yt_rFYOZtp3n_4.jpg", width: 100%)], [#image("data/yt_PK7cgLJD2nQ.jpg", width: 100%)])], caption: none)
+#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("data/yt_rFYOZtp3n_4.jpg", width: 100%)], [#image("data/yt_PK7cgLJD2nQ.jpg", width: 100%)])], caption: [由 Steve Collins、Martijn Wisse 与 Andy Ruina 研制的三维被动动力学行走器。])
 
 作为对比，现在让我们考虑一种非常不同类型的行走机器人，称为被动动力学行走器（PDW）。这个“机器人”没有电机、没有控制器、没有计算机，却仍能仅靠重力驱动，稳定地走下一个小斜坡［现在就去观看上面的视频］。大多数人都会认为，这台机器的被动步态比 ASIMO 的步态更自然；它无疑也更高效。被动行走机器有着悠久的历史------关于被动行走玩具的专利可以追溯到 19 世纪中叶。我们将详细讨论人们对这些机器动力学的认识，以及已经通过实验取得的成果。迄今为止最令人印象深刻的被动动力学行走器，是 Steve Collins 在康奈尔大学 Andy Ruina 的实验室中建造的\[2\]。
 
@@ -29,7 +29,7 @@
 
 世界才刚刚开始看到这种愿景可能呈现的模样。下面这段来自 Boston Dynamics 的视频一直是我最喜欢的视频之一：
 
-#ufig-box([#image("data/yt_fRj34o4hN4I.jpg", width: 68%)], caption: none)
+#ufig-box([#image("data/yt_fRj34o4hN4I.jpg", width: 68%)], caption: [Boston Dynamics 的 Atlas 机器人完成后空翻。])
 
 这一成果是工程学的奇迹（单是机械设计就令人惊叹……）。在本课程中，我们将教你使机器人以这种方式运动所需的计算工具。我们还将尝试分析这类机动动作的鲁棒性，以及它们能够达到何种鲁棒程度。不用担心：如果你没有一台超轻量、超高性能且超耐用的人形机器人，我们会为你提供仿真环境。
 
@@ -92,7 +92,7 @@
 请注意，一个控制系统是否欠驱动可能取决于系统的状态，甚至取决于时间，尽管对于大多数系统（包括本书中的所有系统）而言，欠驱动是模型的一个全局属性。如果一个模型在#emph[所有]状态和时间下都是欠驱动的，我们就会将其称为欠驱动模型。在实践中，只要系统在#emph[大多数]状态下是全驱动的，我们就常常非正式地称其为全驱动（例如，一个“全驱动”系统仍可能存在关节限位，或在运动学奇异点处失去秩）。诚然，这会带来一个灰色地带：用全驱动或欠驱动来描述这个#emph[模型]可能会显得别扭（我们应当只描述其状态）；即使是工厂车间里强大的机械臂，也确实存在执行器限制，但我们通常仍可以按全驱动系统来设计它们的控制器。本书主要关注这样一些模型：对这些模型而言，欠驱动对于制定控制策略是有益的或必要的。
 
 #ubox("例", [机器人机械臂])[
-#ufig-box([#image("figures/simple_double_pend.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/simple_double_pend.svg", width: 80%)], caption: [简单双摆（机器人机械臂）模型。])
 
 考虑上图所示的简单机器人机械臂。正如 #link("multibody.html")[Appendix] 中所述，该系统的运动方程很容易推导，其形式就是标准的“机械臂方程”：
 
@@ -233,7 +233,7 @@ v = sqrt(dot(x)^2 + dot(y)^2) $)
 == 1.7 习题
 
 #ubox("习题 1", [Atlas 后空翻])[
-#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("figures/exercises/atlas_backflip.jpg", width: 100%)], [#image("figures/exercises/atlas_standing.jpg", width: 100%)])], caption: none)
+#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("figures/exercises/atlas_backflip.jpg", width: 100%)], [#image("figures/exercises/atlas_standing.jpg", width: 100%)])], caption: [Atlas 完成后空翻以及 Atlas 站立时的两种状态。])
 
 在本章开头，你已经看到 Atlas 人形机器人完成后空翻。现在考虑上图所捕捉到的机器人的两种状态。假设 Atlas 的执行器能够产生无界力矩 $upright(bold(u))$，判断以下每个命题是否成立。简要说明你的理由。
 

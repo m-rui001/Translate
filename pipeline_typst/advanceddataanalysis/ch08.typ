@@ -64,9 +64,7 @@ $""""$ $hat(beta)_0 <-$($n^(-1) product^n_(i=1) y_i"" -product^p_(j=1)hat(beta)_
 
 #emph[until 循环。回忆第 1 章，对数据做中心化不会改变] 
 
-$beta j s;""$ #emph[这样截距只需在最后计算一次。（ATTN: Fix horizontal] 
-
-#emph[横线）]数据点偏离全局均值的程度，并对这些偏差关于第一个输入变量做简单回归。这能让我们更好地了解回归曲面究竟是什么样子，然后我们用相对该曲面的偏差对下一个变量做简单回归；这应当能捕捉到 $Y$ 与 $X_2$ 之间那些仅对 $X_1.$ 回归时尚未捕捉到的关系。接着依次处理下一个变量。在每一步中，每个系数都被调整以与我们对其余系数已有的猜测相协调——这正是“回代拟合”得名的原因。它是否会收敛并不显然#footnote[除非——我猜——你是高斯。]，但它（通常）确实会收敛，且收敛到的不动点就是 $beta.$ 常规的最小二乘估计。
+$beta_j$；这样截距只需在最后计算一次。数据点偏离全局均值的程度，并对这些偏差关于第一个输入变量做简单回归。这能让我们更好地了解回归曲面究竟是什么样子，然后我们用相对该曲面的偏差对下一个变量做简单回归；这应当能捕捉到 $Y$ 与 $X_2$ 之间那些仅对 $X_1.$ 回归时尚未捕捉到的关系。接着依次处理下一个变量。在每一步中，每个系数都被调整以与我们对其余系数已有的猜测相协调——这正是“回代拟合”得名的原因。它是否会收敛并不显然#footnote[除非——我猜——你是高斯。]，但它（通常）确实会收敛，且收敛到的不动点就是 $beta.$ 常规的最小二乘估计。
 
 如今回代拟合很少用于拟合线性模型，因为借助现代
 
@@ -459,43 +457,37 @@ Gauss-Seidel 或后向拟合算法由 Gauss 在19世纪初研究线性模型的�
 
 == 习题
 
-8.1 用宾夕法尼亚州房价数据重复对加州房价所做的分析。哪些
+8.1 用宾夕法尼亚州房价数据重复对加州房价所做的分析。哪些偏响应函数可以合理地期望保持不变？它们确实如此吗？你如何判断？
 
-偏响应函数可以合理地期望保持不变？它们确实如此吗？
+8.2 #emph[可加性？] 对一般的 $p$，令 $||arrow(x)||$ 为向量 $arrow(x)$ 的（普通欧几里得）长度。$||arrow(x)||$ 是否是（普通笛卡尔）坐标的可加函数？$||arrow(x)||^2$ 是否是（普通笛卡尔）坐标的可加函数？对固定的 $arrow(x)_0$，$||arrow(x) - arrow(x)_0||$ 是否为可加函数？$||arrow(x) - arrow(x)_0||^2$ 呢？
 
-#deq(none)[$("How" "can" "you" t ℓ?)$]
+8.3 #emph[可加性与平行性]
 
-8.2#emph[可加性？] 对一般的 $p,""$，令 $""||arrow(x)||""$ 为向量$arrow(x).$ 的（普通欧几里得）长度。是否
+1. 取 $p$ 个自变量 $x_1, x_2, ..., x_p$ 的任意可加函数 $f$。固定坐标下标 $i$ 和实数 $c$。证明 $f(x_1, x_2, ..., x_i, ..., x_p) - f(x_1, x_2, ..., x_i + c, ..., x_p)$ 只依赖于 $x_i$ 和 $c$，而不依赖于其他坐标。
 
-#deq(none)[$"this" a n "additive" "function" o f "the"("ordinary","Cartesian")"coordinates"?I s||arrow(x)||""^2 a n "additive" \ "function"?||arrow(x) -arrow(x)||"for" a "fixed" arrow(x)?||arrow(x) -arrow(x)||""^2? \ 0 0 0$]
+2. 假设 $p = 2$，仍假设 $f$ 是可加的。考虑把 $f(x_1, x_2)$ 对 $x_1$ 作图、并固定 $x_2$ 的某个取值所得到的曲线，以及把 $f(x_1, x_2)$ 对 $x_1$ 作图、并把 $x_2$ 固定在另一个不同取值 $x_2'$ 所得到的曲线。证明这两条曲线相互平行，即二者之间的竖直距离为常数。
 
-8.3#emph[可加性与平行性] 
-
-#deq(none)[$1. "Take" "any" "additive" "function" f o f p "arguments" x 1,x 2,... x p. "Fix" a "coordinate" "index" i "and" \ a "real" "number" c. "Prove" "that" f(x 1,x 2,... x_i,... x p)-f(x 1,x 2,... x_(i +)c,... x p) "depends" \ "only" o n x_i "and" c,"and" "not" o n "the" "other" "coordinates". \ 2. "Suppose" p=2,"and" "continue" t o "assume" f i s "additive". "Consider" "the" "curve" "formed" b y \ "plotting" f(x 1,x 2)"against" x 1 "for" a "fixed" "value" o f x 2, "and" "the" "curved" "formed" b y "plotting"$]
-
-#deq(none)[$f(x,x)"against" x "with" x "fixed" a t a ∂"erent" "value","say" x^'. "Prove" "that" "the" "curves" \ 1 2 1 2 2$]
-
-相互平行，即二者之间的竖直距离为常数。
-
-#deq(none)[$3. "For" "general" p "and" "additive" f,"consider" "the" "surfaces" "formed" b y "the" f b y "varying" "all" "but"$]
-
-其中一个坐标。证明这些曲面总是彼此平行。
+3. 对一般的 $p$ 和可加函数 $f$，考虑固定其中一个坐标以外的其余坐标所得到的曲面。证明这些曲面总是彼此平行。
 
 4. 逆命题成立吗？也就是说，回归曲面相互平行是否蕴含可加模型？
 
-8.4#emph[可加性与偏导数] 
+8.4 #emph[可加性与偏导数]
 
-#deq(none)[$1. "Suppose" "that" "the" "true" "regression" "function" mu i s "additive", "with" "partial" "response" "functions" \ f_j. "Show" "that" frac(∂mu, ∂x j) = frac(d, d x) f_j(x_j),s o "that" "each" "partial" "derivative" i s a "function" o f "that"$]
+1. 假设真实回归函数 $mu$ 是可加的，其偏响应函数为 $f_j$。证明 $partial mu \/ partial x_j = d/(d x) f_j(x_j)$，因此每个偏导数都只是该坐标的函数。
 
-仅该坐标的函数。
+2. （难得多）假设对每个坐标 $x_j$，都存在仅仅依赖于 $x_j$ 的某个函数 $g_j$，使得 $partial mu \/ partial x_j = g_j(x_j)$。$mu$ 是否必然是可加的？
 
-#deq(none)[$2.("Much" "harder")"Suppose" "that","for" "each" "coordinate" x_j,"there" i s "some" "function" g_j o f x_j \ "alone" "such" "that" frac(∂mu, ∂x j) =g_j(x_j). I s mu "necessarily" "additive"?$]
+8.5 假设可加模型成立，即
 
-8.5 假设可加模型成立，即 $""_Y$ =$""_(alpha +)product_(p j=1)_(f j(X j) +epsilon,)$，其中 $""_(alpha =)E E_([Y ],)$
+#deq(none)[$Y = alpha + sum_(j=1)^p f_j(X_j) + epsilon,$]
 
-#deq(none)[$bb(E)[f_j(X_j)]= 0 "for" "each" j,"and" bb(E) [epsilon|X=x] = 0 "for" "all" x. \_(1. "Foreachj","letmuj"(x j) =)bb(E)[""_(Y |X j=x j)]_(. "that") \ mu_j(x_j) =alpha +f_j(x_j) + sum_(k=j)^("Show") bb(E)[""_(f k(X k)|X j=x j)] \ 2. "Show" "that" "if" X_k i s "statistically" "independent" o f X_j,"for" "all" k=j,"then" mu_j(x_j) -alpha= \ f j(x j). \ 3. "Does" "the" "conclusion" o f "Exercise" 22 "still" "hold" "if" "one" o r "more" o f "the" X_k s i s "statistically" \ "dependent" o n X j?"Explain" "why" "this" "should" b e "the" "case",o r "give" a "counter"-"example" t o$]
+其中 $alpha = bb(E)[Y]$，$bb(E)[f_j(X_j)] = 0$ 对每个 $j$ 成立，且 $bb(E)[epsilon | X = x] = 0$ 对所有 $x$ 成立。
 
-证明它并不成立。提示：所有线性模型都是可加模型，所以如果该命题对所有可加模型成立，
+1. 对每个 $j$，令 $mu_j(x_j) = bb(E)[Y | X_j = x_j]$。证明
 
-那么它对所有线性模型也成立。它对所有线性模型都成立吗？
+#deq(none)[$mu_j(x_j) = alpha + f_j(x_j) + sum_(k != j) bb(E)[f_k(X_k) | X_j = x_j].$]
+
+2. 证明如果对一切 $k != j$，$X_k$ 与 $X_j$ 统计独立，则 $mu_j(x_j) - alpha = f_j(x_j)$。
+
+3. 如果有一个或多个 $X_k$ 与 $X_j$ 统计相关，第 2 小题的结论是否仍然成立？解释为什么应该如此，或者给出一个反例。提示：所有线性模型都是可加模型，所以如果该命题对所有可加模型成立，那么它对所有线性模型也成立。它对所有线性模型都成立吗？
 

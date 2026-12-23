@@ -81,7 +81,7 @@
 #figcetz("1", [价值创造矩阵（资料来源：改编自 Schramade, 2020）], canvas({
   import draw: *
   let cell(x,y,w,h,fill,txt,tc: black, sz: 8.2pt) = {
-    rect((x,y),(w,h), fill: fill, stroke: white + 1.2pt)
+    rect((x,y),(x+w,y+h), fill: fill, stroke: white + 1.2pt)
     content((x+w/2,y+h/2), text(size: sz, fill: tc, weight: "bold", align(center, txt)), anchor: "center")
   }
   cell(0,0,2.2,0.9, rgb("#d9dde1"), [])
@@ -127,7 +127,7 @@
 #figcetz("2", [利润与影响之间的长期一致性], canvas({
   import draw: *
   let cell(x,y,w,h,fill,txt,tc: black, sz: 8.2pt) = {
-    rect((x,y),(w,h), fill: fill, stroke: white + 1.2pt)
+    rect((x,y),(x+w,y+h), fill: fill, stroke: white + 1.2pt)
     content((x+w/2,y+h/2), text(size: sz, fill: tc, weight: "bold", align(center, txt)), anchor: "center")
   }
   cell(0,0,2.2,0.9, rgb("#d9dde1"), [])
@@ -249,9 +249,9 @@
   arrow((1.3, 2.05), (1.55, 1.85), thick: 1pt)
   content((2.38, 2.1), text(size: 9pt)[÷], anchor: "center")
   content((2.38, 1.75), text(size: 9pt)[=], anchor: "center")
-  content((3.6, 2.71), text(size: 9pt, weight: "bold")[??], anchor: "center")
-  content((3.6, 1.71), text(size: 9pt, weight: "bold")[较低], anchor: "center")
-  content((3.6, 0.76), text(size: 9pt, weight: "bold")[??], anchor: "center")
+  content((4.05, 2.71), text(size: 9pt, weight: "bold")[未定], anchor: "center")
+  content((4.05, 1.71), text(size: 9pt, weight: "bold")[较低], anchor: "center")
+  content((4.05, 0.76), text(size: 9pt, weight: "bold")[未定], anchor: "center")
   content((6.1, 2.71), text(size: 9pt, weight: "bold")[较高], anchor: "center")
   content((6.1, 1.71), text(size: 9pt, weight: "bold")[较低], anchor: "center")
   content((6.1, 0.76), text(size: 9pt, weight: "bold")[较高], anchor: "center")
@@ -345,7 +345,10 @@
 // ======================= 目录 =======================
 #pagebreak()
 #fmhead[目录]
-#outline(depth: 2)
+#[
+  #show heading.where(level: 1): it => it.body
+  #outline(depth: 2, title: none)
+]
 
 // ======================= 关于作者 =======================
 #pagebreak()
@@ -392,15 +395,15 @@
   ("SC", [社会资本（Social capital）]),
 )))
 #abbr(title: [贴现率], rows: ((
-  ("$r_D$", [债务资本成本（Debt cost of capital）]),
-  ("$r_E$", [股权资本成本（Equity cost of capital）]),
-  ("$r_EV$", [环境资本成本（社会贴现率）（Cost of environmental capital）]),
-  ("$r_f$", [无风险利率（Risk-free rate）]),
-  ("$r_FV$", [财务资本成本（财务贴现率）（Cost of financial capital）]),
-  ("$r_i$", [公司 i 的资本成本（Cost of capital for company i）]),
-  ("$r_IV$", [综合资本成本（Cost of integrated capital）]),
-  ("$r_s$", [社会贴现率（Social discount rate）]),
-  ("$r_SV$", [社会资本成本（社会贴现率）（Cost of social capital）]),
+  ([$r_D$], [债务资本成本（Debt cost of capital）]),
+  ([$r_E$], [股权资本成本（Equity cost of capital）]),
+  ([$r_("EV")$], [环境资本成本（社会贴现率）（Cost of environmental capital）]),
+  ([$r_f$], [无风险利率（Risk-free rate）]),
+  ([$r_("FV")$], [财务资本成本（财务贴现率）（Cost of financial capital）]),
+  ([$r_i$], [公司 i 的资本成本（Cost of capital for company i）]),
+  ([$r_("IV")$], [综合资本成本（Cost of integrated capital）]),
+  ([$r_s$], [社会贴现率（Social discount rate）]),
+  ([$r_("SV")$], [社会资本成本（社会贴现率）（Cost of social capital）]),
   ("WACC", [加权平均资本成本（Weighted average cost of capital）]),
 )))
 #abbr(title: [估值], rows: ((
@@ -429,8 +432,8 @@
   ("NPV", [净现值（Net present value）]),
 )))
 #abbr(title: [风险], rows: ((
-  ("$β_i$", [公司 i 的贝塔（Beta of company i）]),
-  ("$σ$", [波动率（Volatility）]),
+  ([$β_i$], [公司 i 的贝塔（Beta of company i）]),
+  ([$σ$], [波动率（Volatility）]),
   ("APT", [套利定价理论（Arbitrage pricing theory）]),
   ("CAPM", [资本资产定价模型（Capital asset pricing model）]),
   ("CRP", [信用风险溢价（Credit risk premium）]),

@@ -162,7 +162,7 @@ upright("subject to") quad & upright(bold(x)) \[ n + 1 \] = upright(bold(f)) \( 
 
 结果表明，在这种最适用的情形下，优化中唯一需要的决策变量是样条所谓“断点”处的采样值 $upright(bold(u)) \( t \)$ 和 $upright(bold(x)) \( t \)$。你可能以为需要三次样条的系数，但其实并不需要。对于 $upright(bold(u)) \( t \)$ 上的一次插值，给定 $upright(bold(u)) \( t_k \)$ 和 $upright(bold(u)) \( t_(k + 1) \)$，我们就可以求出区间 $t in \[ t_k \, t_(k + 1) \]$ 内每一个 $upright(bold(u)) \( t \)$ 的值。但三次样条所需的全部信息我们也已经具备：给定 $upright(bold(x)) \( t_k \)$ 和 $upright(bold(u)) \( t_k \) \,$，我们可以计算 $dot(upright(bold(x))) \( t_k \) = f \( upright(bold(x)) \( t_k \) \, upright(bold(u)) \( t_k \) \)$；而 $upright(bold(x)) \( t_k \) \, upright(bold(x)) \( t_(k + 1) \) \, dot(upright(bold(x))) \( t_k \) \, dot(upright(bold(x))) \( t_(k + 1) \)$ 这四个值完全确定了区间 $t in \[ t_k \, t_(k + 1) \]$ 上三次样条的所有参数。这非常方便，因为在采样点处对 $upright(bold(u))$ 和 $upright(bold(x))$ 写出约束是非常自然的（如果不得不把每个约束都转换成对样条系数的约束，就会相对困难得多）。
 
-#ufig-box([#image("data/collocation.svg", width: 80%)], caption: none)
+#ufig-box([#image("data/collocation.svg", width: 80%)], caption: [直接配点法中使用的三次样条参数。])
 
 给定动力学以及决策变量的值（断点处的 $upright(bold(u)) \( t_k \)$ 和 $upright(bold(x)) \( t_k \)$），样条就被完全确定了，但我们还需要 dim$\( upright(bold(x)) \)$ 个额外约束，以约束 $upright(bold(x)) \( t_(k + 1) \)$（近似）等于 $upright(bold(x)) \( t_k \) + integral_(t_k)^(t_(k + 1)) f \( upright(bold(x)) \( t \) \, upright(bold(u)) \( t \) \) d t .$。在直接配点法中，我们通过所谓的#emph[配点]处的导数约束来施加这一条件。具体而言，如果选择样条的中点作为配点时刻，那么有
 
@@ -183,7 +183,7 @@ upright("subject to") quad & dot(upright(bold(x))) \( t_(c \, n) \) = f \( uprig
 同样，直接配点法通过满足优化的约束来有效地积分运动方程------这一次得到的动力学积分具有三阶精度，并且每个分段实际上只需对系统动力学求值两次（因为我们在两个区间上使用 $dot(upright(bold(x))) \( t_k \)$）。\[132\] 未经证明便断言：当各断点逐渐靠近时，轨迹将收敛到该微分方程的真实解。同样，在代价函数中添加额外项，或添加额外的输入/状态约束，都是非常自然的做法，而且计算目标函数和约束的梯度也非常容易。就我个人而言，我觉得在求解方法中显式地考虑轨迹的参数化编码非常好。
 
 #ubox("例", [单摆、体操机器人和小车-摆的直接配点法])[
-#ufig-box([#image("data/pend_trajopt_swingup.svg", width: 80%)], caption: none)
+#ufig-box([#image("data/pend_trajopt_swingup.svg", width: 80%)], caption: [使用直接配点法优化的单摆起摆轨迹（转矩受到严格限制）。])
 
 直接配点法也能轻松解决单摆、体操机器人和小车-摆系统的摆动上升问题。不妨亲自试一试：
 
@@ -324,7 +324,7 @@ upright("subject to") quad & dot(upright(bold(x))) \( t_(c \, n) \) = f \( uprig
 
 从 2008 年到 2014 年，我的研究小组开展了一系列日益复杂的研究 \[149, 150, 151, 152, 153, 154\]，探讨了这样一个问题：固定翼无人机能否像鸟一样落在栖木上？
 
-#ufig-box([#image("figures/perch-sequence.jpg", width: 80%)], caption: none)
+#ufig-box([#image("figures/perch-sequence.jpg", width: 80%)], caption: [滑翔机降落到栖木上的基本实验装置。])
 
 起初，这是一项令人生畏的任务。鸟落在栖木上时，会抬头仰起，使机翼迎向一个远超典型飞行包线的“攻角”。传统上，飞机会极力避免进入这一状态，因为它会导致气动“失速”------气流从机翼分离后，升力突然丧失。但升力丧失的同时，阻力也会显著增加，鸟在迅速减速以落在栖木上时，正是利用了这一点。失速后空气动力学对控制而言是一个挑战，因为：(1) 空气动力学具有时变性（以周期性涡脱落为特征）并且是非线性的；(2) 至少要在风洞中为这一飞行状态建立精确模型要困难得多；(3) 失速意味着机翼上的附着气流丧失，因此控制面上的附着气流也会丧失，从而可能大幅降低控制效能。
 
@@ -334,11 +334,11 @@ upright("subject to") quad & dot(upright(bold(x))) \( t_(c \, n) \) = f \( uprig
 
 最终，这些实验非常成功。我们开始寻找能够构建的“最简单”的飞行器，既要抓住本质的控制动力学、降低复杂度，又要仍能完成任务。我们最终制造了一系列平板泡沫滑翔机（没有螺旋桨），仅用一个执行器控制升降舵。我们给机翼加了上反角，以帮助飞行器保持在纵向平面内。这些飞行器的简单性，加上它们可以通过相当简单的模型来理解，使它们成为我最喜爱的典型欠驱动系统之一。
 
-#ufig-box([#image("data/yt_syJF8js9aEU.jpg", width: 68%)], caption: none)
+#ufig-box([#image("data/yt_syJF8js9aEU.jpg", width: 68%)], caption: [最初的栖息实验（Cory08）：在动作捕捉场地中以一根简单的绳子作为栖木。主要视频由高速相机拍摄，一次完整的栖息轨迹约需 0.8 秒。])
 
 === 10.6.1 平板滑翔机模型
 
-#ufig-box([#image("figures/glider.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/glider.svg", width: 50%)], caption: [平板滑翔机模型。注意传统上飞行器坐标系的选取使正俯仰使机头上仰，这意味着正 $z$ 方向向下（以构成右手系）。为保持一致，我沿用了全书使用的机体坐标系——正 $z$ 方向向上，而正俯仰向下。])
 
 在我们的实验中，我们发现，所谓“平板模型” \[155\] 第 4 章第 6 节能很好地描述我们的飞行器 \[149\] 的动力学。在平板理论中，机翼的升力和阻力被归结为作用在机翼压力中心、垂直于机翼的单个力，其大小为：
 
@@ -366,15 +366,15 @@ dot.double(theta) = 1 / I \( l_w f_w + \( l_h c_phi.alt + l_e \) f_e \) . $)
 
 === 10.6.3 轨迹稳定化
 
-#ufig-box([#image("figures/perching_lqr.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/perching_lqr.svg", width: 100%)], caption: [有限时域 LQR 调节器的多次仿真轨迹。])
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/trajopt/perching.ipynb")[在 Colab 中打开笔记本]
 
-#ufig-box([#image("figures/perching_controllability.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/perching_controllability.svg", width: 100%)], caption: [栖息轨迹上叠加的 $bold(S)(t)$ 最大特征值倒数渲染图，展示了飞行器速度趋近零时可控性较差的区域 \[Roberts09\]。])
 
 === 10.6.4 轨迹漏斗
 
-#ufig-box([#image("figures/perching_funnels_xz_trajs.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/perching_funnels_xz_trajs.svg", width: 100%)], caption: [栖息轨迹周围 LQR 控制器的有限时间不变集（通过平方和优化得到）。])
 
 === 10.6.5 超越单条轨迹
 
@@ -472,7 +472,7 @@ forall t in \[ t_0 \, t_f \] \, quad & u^(*) = "argmin"_(upright(bold(u)) in cal
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/acrobot/acrobot.ipynb")[在 Colab 中打开笔记本]
 
-#ufig-box([#image("figures/differential_flatness.svg", width: 100%)], caption: none)
+#ufig-box([#image("figures/differential_flatness.svg", width: 100%)], caption: [平面四旋翼的微分平坦性：通过求解一个简单优化问题找到 $x(t)$ 与 $y(t)$ 的光滑轨迹，即可反推出 $theta(t)$ 乃至 $bold(u)(t)$。])
 ]
 
 上述例子表明，平面四旋翼系统在输出 $x \( t \)$、$y \( t \)$ 上是微分平坦的。更一般地，如果我们有一个动力学系统
@@ -495,7 +495,7 @@ upright(bold(u)) \( t \) = upright(bold(u)) \( upright(bold(z)) \, frac(d uprigh
 #ubox("例", [三维四旋翼的微分平坦性])[
 微分平坦性最著名的例子可能来自完整的三维四旋翼。\[157\] 表明，三维四旋翼在输出 ${ x \, y \, z \, theta_(y a w) }$ 意义下是微分平坦的。他们利用这一性质，以惊人的效果实现了各种特技飞行。由此产生的视频非常精彩（四旋翼在随后几年于学术界和工业界广泛流行，这些视频很可能功不可没）。
 
-#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("data/yt_MvRTALJp8DM.jpg", width: 100%)], [#image("data/yt_geqip_0Vjec.jpg", width: 100%)])], caption: none)
+#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("data/yt_MvRTALJp8DM.jpg", width: 100%)], [#image("data/yt_geqip_0Vjec.jpg", width: 100%)])], caption: [利用微分平坦性得到的四旋翼激进轨迹 \[Mellinger11\]。])
 
 关于这些例子，有几点需要注意，以便我们同时理解其局限性。首先，上述方法非常适合设计轨迹，但要使这些轨迹稳定，还需要额外的工作（我们将在本笔记后面更详细地讨论这一主题）。轨迹稳定极大地受益于良好的状态估计，而上述所有例子都是在动作捕捉场地中完成的。此外，速度足以用于穿越移动圆环的“简单”轨迹设计版本仅限于凸优化形式------这意味着必须事先硬编码决策，确定绕过每个障碍物时向左还是向右、向上还是向下。
 ]
@@ -529,7 +529,7 @@ iLQR 的一个关键局限是，它仅支持无约束轨迹优化------至少通
 
 现在，我们可以通过定义带约束的边，使每个时间步直接连接到目标，从而将时间持续时间设为可选：
 
-#ufig-box([#image("figures/min_time_gcs.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/min_time_gcs.svg", width: 80%)], caption: [用带约束的边将每个时间步直接连接到目标、从而将时间持续时间设为可选的 GCS 构造。])
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/trajopt/double_integrator.ipynb")[在 Colab 中打开笔记本]
 
@@ -545,7 +545,7 @@ iLQR 的一个关键局限是，它仅支持无约束轨迹优化------至少通
 #ubox("例", [绕过障碍物的运动规划])[
 让我们考虑一个简单问题：为一个点机器人规划绕过障碍物的路径（甚至不涉及任何动力学）。这是我们在轨迹优化表述中可能遇到的一种典型的非凸约束。
 
-#ufig-box([#image("figures/planning_around_obstacles.png", width: 80%)], caption: none)
+#ufig-box([#image("figures/planning_around_obstacles.png", width: 80%)], caption: [点机器人绕过障碍物从起点到目标的路径规划示意。])
 
 在下面的笔记本中，我实现了多种不同的方法，将这个问题转录为优化问题。
 
@@ -563,7 +563,7 @@ iLQR 的一个关键局限是，它仅支持无约束轨迹优化------至少通
 
 亲自试一试：#link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/trajopt/gcs_quadrotor.ipynb")[在 Colab 中打开笔记本]
 
-#ufig-box([#image("data/drones.png", width: 90%)], caption: none)
+#ufig-box([#image("data/drones.png", width: 90%)], caption: [四旋翼从建筑左下角飞向右上角房间的三条候选轨迹。蓝色轨迹（凸 GCS 轨迹优化）速度快但不够平滑，且因初始加速度过大而出现不现实的滚转。黄色与红色轨迹（所提方法）强制高阶连续性、限制加速度，从而得到更平滑的路径，其中黄色轨迹还最小化了加加速度（snap）。（改编自 \[Wrangel24\]）])
 
 你可以在 #link("data/drones_crazy.html")[meshcat 动画] 中查看这些轨迹。
 ]
@@ -632,7 +632,7 @@ iLQR 的一个关键局限是，它仅支持无约束轨迹优化------至少通
 m dot.double(y) & = F_1 sin theta - F_2 cos theta - m g\
 I dot.double(theta) & = r F_1 $)
 
-#ufig-box([#image("figures/differential_flatness.png", width: 60%)], caption: none)
+#ufig-box([#image("figures/differential_flatness.png", width: 60%)], caption: [受机体固连力控制的平面刚体。])
 
 #enum(numbering: "(a)",
   [证明该系统在输出 $Z$（即振荡中心）下是微分平坦的，其中 $upright(bold(z)) = \( z_1 \, z_2 \)$ $ z_1 = x - frac(I, m r) sin theta quad quad z_2 = y + frac(I, m r) cos theta $。换句话说，你必须证明：给定一条足够光滑的轨迹 $upright(bold(z)) \( t \)$，可以唯一确定轨迹 $upright(bold(x)) \( t \)$（除了 $theta$ 中存在 $pi$ 的歧义）。~#emph[提示：] 证明 $theta$ 由 $z_1$ 和 $z_2$ 的某些高阶导数唯一确定。然后证明 $dot.double(x)_1$ 和 $dot.double(x)_2$ 由 $z_1$ 和 $z_2$ 的某些高阶导数唯一确定。~#emph[提示：] 第 10.8.1 节和例 10.3 是很好的参考。将 $dot.double(z)_1$、$dot.double(z)_2$ 代入 $dot.double(x)$ 和 $dot.double(y)$ 的表达式。],

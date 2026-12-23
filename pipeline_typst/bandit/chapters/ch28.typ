@@ -89,7 +89,7 @@
 
 #eqn("(28.9)", $ η y_t + ∇F(ã_(t+1)) - ∇F(a_t) = 0 $)
 
-由于 F 是 Legendre 函数，定理 26.6 表明 ∇F 是 integral(dom(F)) 和 integral(dom(F\^\*)) 之间的双射，这意味着 $ã_(t+1) = (∇F)^(-1)(∇F(a_t) - η y_t)$。
+由于 $F$ 是 Legendre 函数，定理 26.6 表明 $nabla F$ 是 $op("int")(op("dom")(F))$ 和 $op("int")(op("dom")(F^*))$ 之间的双射，这意味着 $tilde(a)_(t+1) = (nabla F)^(-1)(nabla F(a_t) - eta y_t)$。
 
 式 (28.8) 中的优化问题通常更难以解析计算，但存在重要的例外，我们将在下面看到。
 
@@ -144,13 +144,13 @@
 
 #eqn("(28.10)", $R_n <= sum_(t=1)^n ⟨a_(t+1) - a, y_t⟩ + (F(a) - F(a_1))/η - 1/η sum_(t=1)^n D(a_(t+1), a_t)$)
 
-其中最后一行不等式由 D(a, a\_{n+1}) ≥ 0 以及 D(a, a\_1) ≤ F(a) - F(a\_1)，后者由一阶最优性条件、对应 a\_1 = argmin\_(b ∈ A) F(b)，所保证。要看第二部分，注意到
+其中最后一行不等式由 $D(a, a_(n+1)) >= 0$ 以及 $D(a, a_1) <= F(a) - F(a_1)$，后者由一阶最优性条件、对应 $a_1 = op("argmin")_(b in A) F(b)$，所保证。要看第二部分，注意到
 
 #ceq($⟨a_(t+1) - a, y_t⟩ = 1/η ⟨a_(t+1) - a, ∇F(a_t) - ∇F(tilde(a)_(t+1))⟩ = 1/η (D(a_(t+1), a_t) + D(a_t, tilde(a)_(t+1)) - D(a_(t+1), tilde(a)_(t+1))) <= 1/η (D(a_(t+1), a_t) + D(a_t, tilde(a)_(t+1)))$)
 
 将该式代入式 (28.10) 即得结果。
 
-假定 a\_1 极小化势函数，这一假设只用于界定 D(a, a\_1) ≤ F(a) - F(a\_1)。对不同的初始化，下面的界仍然成立：
+假定 a#sub[1] 极小化势函数，这一假设只用于界定 D(a, a#sub[1]) ≤ F(a) - F(a#sub[1])。对不同的初始化，下面的界仍然成立：
 
 #eqn("(28.11)", $R_n(a) <= 1/η D(a, a_1) + 1/η sum_(t=1)^n D(a_t, tilde(a)_(t+1))$)
 
@@ -158,7 +158,7 @@
 
 定理 28.4 的第一部分也对 follow-the-regularised-leader 成立，具体见下一结果；其证明留给 习题 28.5。
 
-#thm("28.5")[设 η > 0，F 为定义域为 D 的凸函数，A ⊆ RR\^d 为非空凸集。假设]
+#thm("28.5")[设 η > 0，F 为定义域为 D 的凸函数，A ⊆ $RR^(d)$ 为非空凸集。假设]
 
 续上一段：由 follow-the-regularised-leader 选择的 $a_1,dots,a_(n+1)$ 是良定义的。则对任意 $a i n A$，follow-the-regularised-leader 的遗憾由下式界定：
 #ceq($ R_n(a) <= (F(a)-F(a_1))/eta + 1/eta sum_(t=1)^n ⟨tilde(a)_(t+1)-a_(t+1), y_t⟩ - 1/eta sum_(t=1)^n D(a_(t+1), a_t). $)
@@ -415,29 +415,32 @@ $ inf_(x in X) sup_(y in Y) f(x, y) = sup_(y in Y) inf_(x in X) f(x, y) $。]
 提示：使用 定理 26.6(b)。])
 #exer("28.11", [设 $A$ 为凸集，$y_1, ..., y_n in L subset RR^d$。设 $F$ 为定义域 $D$ 上的 Legendre 函数，且])
 
-A ∩ integral(D) 非空，并假设式 (28.6) 成立。令 η0, η1, . . . , ηn > 0，a1, a2, . . . , an+1 ∈ A；另设 ã2, . . . , ãn+1 为序列，使得 η0 = ∞，a1 = argmin\_{a ∈ A} F(a)，并且
+$A inter op("int")(D)$ 非空，并假设式 (28.6) 成立。令 $eta_0, eta_1, dots, eta_n > 0$，$a_1, a_2, dots, a_(n+1) in A$；另设 $tilde(a)_2, dots, tilde(a)_(n+1)$ 为序列，使得 $eta_0 = infinity$，$a_1 = op("argmin")_(a in A) F(a)$，并且
 
-#ceq($ tilde(a)_(t+1) = op("argmin")_(a in D) eta_t (a, y_t) + D F(a, a_t)  a_(t+1) = op("argmin")_(a in A inter D) D F(a, tilde(a)_(t+1)) $)
+#ceq($ tilde(a)_(t+1) &= op("argmin")_(a in D) eta_t (a, y_t) + D F(a, a_t) \
+  a_(t+1) &= op("argmin")_(a in A inter D) D F(a, tilde(a)_(t+1)) $)
 
 对所有 a ∈ A，
 
-#ceq($ R_n(a) = sum_(t=1)^n (hat(a) - a, y_t) <= sum_(t=1)^n frac(D F(a_t, tilde(a)_(t+1)), eta_t) + sum_(t=1)^n frac(D F(a, a_t) - D F(a, tilde(a)_(t+1)), eta_t) ;  R_n(a) <= sum_(t=1)^n frac(D F(a_t, tilde(a)_(t+1)), eta_t) + sum_(t=1)^n D F(a, a_t) (frac(1, eta_t) - frac(1, eta_(t-1))) . $)
+#ceq($ R_n(a) &= sum_(t=1)^n (hat(a) - a, y_t) \
+  &<= sum_(t=1)^n frac(D F(a_t, tilde(a)_(t+1)), eta_t) + sum_(t=1)^n frac(D F(a, a_t) - D F(a, tilde(a)_(t+1)), eta_t) $)
+#ceq($ R_n(a) &<= sum_(t=1)^n frac(D F(a_t, tilde(a)_(t+1)), eta_t) + sum_(t=1)^n D F(a, a_t) (frac(1, eta_t) - frac(1, eta_(t-1))) . $)
 
 这一结论允许时变学习率序列 (ηt)t 以任意方式构造。这种灵活性在设计自适应算法时可能很有用。若对每个 t，ηt 依赖于在第 t 回合结束时可得的数据，则称学习率序列 (ηt)t 为非前瞻（non-anticipating）的。
 
-#exer("28.12", [（正则化跟随领先者与变化势）如同上一习题，设 A 为非空凸集，y1, . . . , yn ∈ L ⊆ RR\^d。设 F1, . . . , Fn, Fn+1 为一列凸函数，Φt(a) = Ft(a) + Σ\_{s=1}\^{t−1} ⟨a, ys⟩，且 at = argmin\_{a∈A} Φt(a)，可假设这些 argmin 是良定义的。
+#exer("28.12", [（正则化跟随领先者与变化势）如同上一习题，设 $A$ 为非空凸集，$y_1, dots, y_n in L subset.eq RR^d$。设 $F_1, dots, F_n, F_(n+1)$ 为一列凸函数，$Phi_t (a) = F_t (a) + sum_(s=1)^(t-1) ⟨a, y_s⟩$，且 $a_t = op("argmin")_(a in A) Phi_t (a)$，可假设这些 argmin 是良定义的。
 
 (a) 证明
 
-R\_n(a) ≤ Σ\_{t=1}\^n (⟨hat a − at+1, yt⟩ − D\_{F\_t}(at+1, at)) + Fn+1(a) − F1(a1) + Σ\_{t=1}\^n (Ft(at+1) − Ft+1(at+1)) .
+$R_n (a) <= sum_(t=1)^n (⟨hat(a) - a_(t+1), y_t⟩ - D_(F_t) (a_(t+1), a_t)) + F_(n+1)(a) - F_1 (a_1) + sum_(t=1)^n (F_t (a_(t+1)) - F_(t+1)(a_(t+1)))$ .
 
-(b) 证明若 Ft = F/ηt，且 (ηt)\_{t=1}\^{n+1} 递减且 ηn = ηn+1，则
+(b) 证明若 $F_t = F/eta_t$，且 $(eta_t)_(t=1)^(n+1)$ 递减且 $eta_n = eta_(n+1)$，则
 
-R\_n(a) ≤ (F(a) − min\_{b∈A} F(b))/ηn + Σ\_{t=1}\^n (⟨hat a − at+1, yt⟩ − D\_F(at+1, at)/ηt) .
+$R_n (a) <= (F(a) - op("min")_(b in A) F(b))/eta_n + sum_(t=1)^n (⟨hat(a) - a_(t+1), y_t⟩ - D_F (a_(t+1), a_t)/eta_t)$ .
 
 再者，该结论适用于任意 Legendre 函数序列，包括那些基于过去信息构造的 Legendre 函数。])
 
-#exer("28.13", [（Exp3 的任何时刻版本）考虑第 11 章中所述的 k 臂对抗性赌博机问题，其中对手选择 (yt)\_{t=1}\^n 。])
+#exer("28.13", [（Exp3 的任何时刻版本）考虑第 11 章中所述的 $k$ 臂对抗性赌博机问题，其中对手选择 $(y_t)_(t=1)^n$。])
 
 $y_t in [0,1]^k$。令 $P_t in P_(k-1)$ 由
 
@@ -471,7 +474,7 @@ $y_t in [0,1]^k$。令 $P_t in P_(k-1)$ 由
 
 其中 C 是适当的大通用常数。
 
-\*提示：\* 选择学习率时，你可以参考定理 18.3。
+*提示：* 选择学习率时，你可以参考定理 18.3。
 
 本习题中的算法是 Wei 与 Luo [2018] 所分析算法的简化变体。
 
@@ -498,7 +501,7 @@ $y_t in [0,1]^k$。令 $P_t in P_(k-1)$ 由
 (a) 使用在线线性优化的工具，在 $X = P_(k-1)$、$Y = P_(j-1)$ 且 $f(x, y) = x^(T) G y$（其中 $G in RR^(k times j)$）时证明 Sion 极小极大定理。
 (b) 将结果推广到 $X$ 与 $Y$ 为 $RR^d$ 的非空、凸、紧子集，且 $f : X times Y -> RR$ 是凸/凹的且具有有界梯度的情形。
 
-\*提示：\* 考虑一个重复的同时博弈，其中第一位玩家选择 $(x_t)_(t=1)^(infinity)$，第二位玩家选择 $(y_t)_(t=1)^(infinity)$。第 $t$ 轮中，第一位玩家的损失为 $f(x_t, y_t)$，第二位玩家的损失为 $-f(x_t, y_t)$。查看当 $(x_t)$ 与 $(y_t)$ 由（适当的）最小化遗憾算法选择时，平均迭代
+*提示：* 考虑一个重复的同时博弈，其中第一位玩家选择 $(x_t)_(t=1)^(infinity)$，第二位玩家选择 $(y_t)_(t=1)^(infinity)$。第 $t$ 轮中，第一位玩家的损失为 $f(x_t, y_t)$，第二位玩家的损失为 $-f(x_t, y_t)$。查看当 $(x_t)$ 与 $(y_t)$ 由（适当的）最小化遗憾算法选择时，平均迭代
   $overline(x)_n = 1/n sum_(t=1)^n x_t$ 与 $overline(y)_n = 1/n sum_(t=1)^n y_t$
   会发生什么。对于第二部分，参见注记 12。另外注意，$X$ 与 $Y$ 都具有维数 $d$ 并非根本性。]
 

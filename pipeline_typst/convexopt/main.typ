@@ -20,7 +20,8 @@
   },
 )
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt, lang: "zh", region: "cn")
-#set par(justify: true, leading: 0.82em, first-line-indent: (amount: 2em, all: true))
+// 本书行内公式极密，使用左对齐避免整行被长公式拉伸产生大空隙。
+#set par(justify: false, leading: 0.82em, first-line-indent: (amount: 2em, all: true))
 #set heading(numbering: "1.1")
 #set math.equation(numbering: n => context { "(" + str(counter(heading).get().first()) + "." + str(n) + ")" })
 
@@ -53,6 +54,10 @@
     it
   }
 })
+
+
+// 行内公式整体不拆行：避免关系符（≠、⇒、∈ 等）留在行尾、后半段掉到下一行。
+#show math.equation.where(block: false): it => box(it)
 
 // 公式中的中文说明
 
@@ -105,7 +110,9 @@
 // ---------- 目录 ----------
 #page(numbering: "i")[
   #counter(heading).update(0)
-  #show heading: set text(size: 20pt, weight: "bold")
+  #show heading.where(level: 1): it => block(above: 0pt, below: 1.4em, width: 100%)[
+    #align(center)[#text(size: 20pt, weight: "bold")[#it.body]]
+  ]
   #outline(title: [目录], depth: 2, indent: 1.2em)
 ]
 #set page(numbering: "1")

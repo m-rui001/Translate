@@ -1,6 +1,8 @@
 #import "../template.typ": *
 
 
+#counter("chap").update(2)
+#counter(math.equation).update(0)
 = 第 2 章　初识 R <discovering-R>
 
 #fig-block((image("../figures/ch02_ch02-0002_discover.jpg", width: 100%),), none)
@@ -49,9 +51,9 @@
 
 在 #emph[R] 中，我们同样使用一个名为 `install.packages` 的函数来#strong[安装包]。我们只需告诉这个函数想要安装的包的名称即可。目前，有三个包需要安装，因为它们在后面会派上用场。
 
-- #strong[{tidyverse}]。#strong[{tidyverse}] 包 @tidyverse#h(0pt) 并不是单个包，而实际上是一组包的集合，这些包让在 #emph[R] 中操作和可视化数据变得十分容易。当我们安装 #strong[{tidyverse}] 包时，会同时获得 #strong[{ggplot2}]、#strong[{dplyr}]、#strong[{tidyr}]、#strong[{readr}]、#strong[{purrr}]、#strong[{stringr}] 和 #strong[{forcats}] 这些包。tidyverse 中包含的函数近年来在 #emph[R] 社区中变得非常流行，被众多研究者、程序员和数据科学家所使用。如果你想进一步了解 tidyverse，可以访问其#link("https://www.tidyverse.org/")[网站]。
-- #strong[{meta}]。这个包包含一些函数，可以轻松运行不同类型的元分析 @meta#h(0pt)。在本指南中，我们将主要使用这个包，因为它易于使用、文档完善，而且功能非常多样。关于 #strong[{meta}] 包的更多信息，可以在其#link("http://www.imbi.uni-freiburg.de/lehre/lehrbuecher/meta-analysis-with-r")[网站]上找到。
-- #strong[{metafor}]。#strong[{metafor}] 包 @urviecht#h(0pt) 同样专用于开展元分析，就功能而言堪称真正的强大工具。由于我们会在后面的章节中不时用到这个包，而且 #strong[{meta}] 包在许多应用中也会调用 #strong[{metafor}]，因此最好将其安装。#strong[{metafor}] 包还针对各种元分析相关主题提供了出色的#link("http://www.metafor-project.org/doku.php/metafor")[文档]。
+- #strong[tidyverse]。#strong[tidyverse] 包 @tidyverse#h(0pt) 并不是单个包，而实际上是一组包的集合，这些包让在 #emph[R] 中操作和可视化数据变得十分容易。当我们安装 #strong[tidyverse] 包时，会同时获得 #strong[ggplot2]、#strong[dplyr]、#strong[tidyr]、#strong[readr]、#strong[purrr]、#strong[stringr] 和 #strong[forcats] 这些包。tidyverse 中包含的函数近年来在 #emph[R] 社区中变得非常流行，被众多研究者、程序员和数据科学家所使用。如果你想进一步了解 tidyverse，可以访问其#link("https://www.tidyverse.org/")[网站]。
+- #strong[meta]。这个包包含一些函数，可以轻松运行不同类型的元分析 @meta#h(0pt)。在本指南中，我们将主要使用这个包，因为它易于使用、文档完善，而且功能非常多样。关于 #strong[meta] 包的更多信息，可以在其#link("http://www.imbi.uni-freiburg.de/lehre/lehrbuecher/meta-analysis-with-r")[网站]上找到。
+- #strong[metafor]。#strong[metafor] 包 @urviecht#h(0pt) 同样专用于开展元分析，就功能而言堪称真正的强大工具。由于我们会在后面的章节中不时用到这个包，而且 #strong[meta] 包在许多应用中也会调用 #strong[metafor]，因此最好将其安装。#strong[metafor] 包还针对各种元分析相关主题提供了出色的#link("http://www.metafor-project.org/doku.php/metafor")[文档]。
 
 `install.packages` 函数只需要我们将想要安装的包的名称作为输入。逐个安装这些包，我们的代码应该如下所示：
 
@@ -65,38 +67,38 @@
 不要忘记将包名放入#strong[引号]中（`""`），否则会出现错误信息。
 ]
 
-按下回车键后，#emph[R] 就会开始安装该包，并输出一些有关安装进度的信息。当 `install.packages` 函数运行完毕后，这个包就可以使用了。已安装的包会被添加到 #emph[R] 的#strong[系统库]中。该系统库可以在 RStudio 界面左下角的 #strong[Packages] 窗格中访问。每当我们想使用某个已安装的包时，都可以使用 `library` 函数将其从库中加载。让我们来试一试，加载 #strong[{tidyverse}] 包。
+按下回车键后，#emph[R] 就会开始安装该包，并输出一些有关安装进度的信息。当 `install.packages` 函数运行完毕后，这个包就可以使用了。已安装的包会被添加到 #emph[R] 的#strong[系统库]中。该系统库可以在 RStudio 界面左下角的 #strong[Packages] 窗格中访问。每当我们想使用某个已安装的包时，都可以使用 `library` 函数将其从库中加载。让我们来试一试，加载 #strong[tidyverse] 包。
 
 #r-code("library(tidyverse)")
 
 
-== 2.3　#strong[{dmetar}] 包 <dmetar>
+== 2.3　#strong[dmetar] 包 <dmetar>
 
-在本指南中，我们希望让作为研究者的您能够尽可能轻松便捷地开展元分析。尽管有 #strong[{meta}] 和 #strong[{metafor}] 这样出色的包可以替您完成大部分繁重的工作，但元分析中仍有一些我们认为十分重要的方面，目前在 #emph[R] 中还不太容易实现，尤其是当您没有编程或统计学背景时。
+在本指南中，我们希望让作为研究者的您能够尽可能轻松便捷地开展元分析。尽管有 #strong[meta] 和 #strong[metafor] 这样出色的包可以替您完成大部分繁重的工作，但元分析中仍有一些我们认为十分重要的方面，目前在 #emph[R] 中还不太容易实现，尤其是当您没有编程或统计学背景时。
 
-为了填补这一空白，我们开发了 #strong[{dmetar}] 包，作为本书的配套 #emph[R] 包。#strong[{dmetar}] 包有自己的文档，可以#link("https://dmetar.protectlab.org/")[在线]查阅。#strong[{dmetar}] 包中的函数为 #strong[{meta}] 和 #strong[{metafor}] 包（以及其他一些更高级的包）提供了额外的功能，我们会在本指南中频繁使用这些包。#strong[{dmetar}] 包中包含的大多数函数，以及它们如何改善您的元分析工作流程，都将在全书各章节中详细介绍。我们在本指南中使用的大多数示例数据集也包含在 #strong[{dmetar}] 中。
+为了填补这一空白，我们开发了 #strong[dmetar] 包，作为本书的配套 #emph[R] 包。#strong[dmetar] 包有自己的文档，可以#link("https://dmetar.protectlab.org/")[在线]查阅。#strong[dmetar] 包中的函数为 #strong[meta] 和 #strong[metafor] 包（以及其他一些更高级的包）提供了额外的功能，我们会在本指南中频繁使用这些包。#strong[dmetar] 包中包含的大多数函数，以及它们如何改善您的元分析工作流程，都将在全书各章节中详细介绍。我们在本指南中使用的大多数示例数据集也包含在 #strong[dmetar] 中。
 
 #callout("boxinfo", [提示])[
-尽管我们强烈建议安装 #strong[{dmetar}] 包，但要完成本指南的学习，#strong[并非必须]安装该包。对于该包中的每个函数，我们也会提供相应的源代码，您可以用它将这些函数保存到自己的计算机上；同时还会提供这些函数所依赖的其他 #emph[R] 包。对于包中包含的数据集，我们也会提供补充下载链接。
+尽管我们强烈建议安装 #strong[dmetar] 包，但要完成本指南的学习，#strong[并非必须]安装该包。对于该包中的每个函数，我们也会提供相应的源代码，您可以用它将这些函数保存到自己的计算机上；同时还会提供这些函数所依赖的其他 #emph[R] 包。对于包中包含的数据集，我们也会提供补充下载链接。
 
-不过，事先安装 #strong[{dmetar}] 包要方便得多，因为这样可以将所有函数和数据集预先安装到您的计算机上。
+不过，事先安装 #strong[dmetar] 包要方便得多，因为这样可以将所有函数和数据集预先安装到您的计算机上。
 ]
 
-要安装 #strong[{dmetar}] 包，您计算机上的 #emph[R] 版本必须为 3.6 或更高。如果您最近（重新）安装过 #emph[R]，那么很可能已经满足这一要求。要检查您的 #emph[R] 版本是否足够新，可以将这行代码粘贴到控制台（Console）中，然后按回车键。
+要安装 #strong[dmetar] 包，您计算机上的 #emph[R] 版本必须为 3.6 或更高。如果您最近（重新）安装过 #emph[R]，那么很可能已经满足这一要求。要检查您的 #emph[R] 版本是否足够新，可以将这行代码粘贴到控制台（Console）中，然后按回车键。
 
 #r-code("R.Version()$version.string")
 
 这将显示你当前使用的 #emph[R] 版本。如果 #emph[R] 版本低于 3.6，你就必须对其进行更新。互联网上有一些不错的#link("https://www.linkedin.com/pulse/3-methods-update-r-rstudio-windows-mac-woratana-ngarmtrakulchol/")[博客文章]，提供了关于如何更新的指导。
 
-如果你想安装 #strong[{dmetar}]，首先需要在电脑上安装好另一个包。这个包叫作 #strong[{devtools}]。因此，如果你的电脑上还没有 #strong[{devtools}]，可以按照我们之前的方法安装它。
+如果你想安装 #strong[dmetar]，首先需要在电脑上安装好另一个包。这个包叫作 #strong[devtools]。因此，如果你的电脑上还没有 #strong[devtools]，可以按照我们之前的方法安装它。
 
 #r-code("install.packages(\"devtools\")")
 
-然后，你就可以使用下面这行代码来安装 #strong[{dmetar}]：
+然后，你就可以使用下面这行代码来安装 #strong[dmetar]：
 
 #r-code("devtools::install_github(\"MathiasHarrer/dmetar\")")
 
-这将启动安装过程。安装可能需要一些时间，因为要让 #strong[{dmetar}] 包正常运行，还必须同时安装其他几个包。在安装过程中，安装管理器可能会询问你是否要更新电脑上已有的 #emph[R] 包。输出可能类似于下面这样：
+这将启动安装过程。安装可能需要一些时间，因为要让 #strong[dmetar] 包正常运行，还必须同时安装其他几个包。在安装过程中，安装管理器可能会询问你是否要更新电脑上已有的 #emph[R] 包。输出可能类似于下面这样：
 
 #r-output("## These packages have more recent versions available.\n## Which would you like to update?\n## \n## 1: All                          \n## 2: CRAN packages only            \n## 3: None                          \n## 4: ggpubr (0.2.2 -> 0.2.3) [CRAN]\n## 5: zip    (2.0.3 -> 2.0.4) [CRAN]\n## \n## Enter one or more numbers, or an empty line to skip updates:")
 
@@ -146,10 +148,10 @@
 
 随后，你的数据集就会以 `SuicidePrevention` 这个名称显示在右上方的 #strong[Environment] 窗格中。这表明数据已经加载完毕，可以被 #emph[R] 代码使用了。像我们刚刚导入的这种表格型数据集，在 #emph[R] 中被称为#strong[数据框]（`data.frame`）。数据框就是由列和行组成的数据集，就像我们刚刚导入的 #emph[Excel] 电子表格一样。
 
-#callout("boxinfo", [#strong[{openxlsx}]])[
+#callout("boxinfo", [#strong[openxlsx]])[
 #v(4.0mm)
 
-也可以直接通过代码来导入数据文件。为此可以使用一个很不错的包，叫做 #strong[{openxslx}] @openxlsx#h(0pt)。与所有 #emph[R] 包一样，必须先安装它。然后就可以使用 `read.xlsx` 函数来导入 #emph[Excel] 工作表。
+也可以直接通过代码来导入数据文件。为此可以使用一个很不错的包，叫做 #strong[openxslx] @openxlsx#h(0pt)。与所有 #emph[R] 包一样，必须先安装它。然后就可以使用 `read.xlsx` 函数来导入 #emph[Excel] 工作表。
 
 #v(2.0mm)
 
@@ -161,14 +163,14 @@
 
 == 2.5　数据操作 <data-manip-R>
 
-既然我们已经使用 RStudio 导入了第一个数据集，接下来就让我们对它做一些操作。#strong[数据整理]（data wrangling），指的是对数据进行转换，使其能够用于进一步的分析，它是所有数据分析工作中不可或缺的一部分。有些职业（比如数据科学家）会把大部分时间花在将原始的、“不整洁”的数据转化为“整洁”的数据集上。#strong[{tidyverse}] 中的函数为数据整理提供了一个极佳的工具箱。如果你还没有从库中加载这个包，那么为了接下来的示例，现在就应该先加载它。
+既然我们已经使用 RStudio 导入了第一个数据集，接下来就让我们对它做一些操作。#strong[数据整理]（data wrangling），指的是对数据进行转换，使其能够用于进一步的分析，它是所有数据分析工作中不可或缺的一部分。有些职业（比如数据科学家）会把大部分时间花在将原始的、“不整洁”的数据转化为“整洁”的数据集上。#strong[tidyverse] 中的函数为数据整理提供了一个极佳的工具箱。如果你还没有从库中加载这个包，那么为了接下来的示例，现在就应该先加载它。
 
 #r-code("library(tidyverse)")
 
 
 === 2.5.1　类别转换 <class-conversion>
 
-首先，我们应该看一眼上一章导入的 `SuicidePrevention` 数据集。为此，我们可以使用 #strong[{tidyverse}] 提供的 `glimpse` 函数。
+首先，我们应该看一眼上一章导入的 `SuicidePrevention` 数据集。为此，我们可以使用 #strong[tidyverse] 提供的 `glimpse` 函数。
 
 #r-code("glimpse(SuicidePrevention)")
 

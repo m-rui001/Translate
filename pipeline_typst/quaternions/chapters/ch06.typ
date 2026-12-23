@@ -280,9 +280,9 @@ $ (K,b)_F ≃ (K,u b)_F $
 #exer("6.5")[设 $B$ 是 $F$ 上的四元数代数，且 $K_0 supset.eq F$ 是二次域。证明存在一个与 $K_0$ 在 $F$ 上线性无交的可分扩张 $K supset.eq F$（即 $K tensor_F K_0$ 是整环），使得 $K$ 分裂 $B$。]
 
 #exer("6.6")[设 $char F = 2$，且 $a in F$、$b in F^times$。
-(a) 证明若 $a ne 0$，则 $ (a,b)_F ≃ (a,a b)_F $。
+(a) 证明若 $a ne 0$，则 $ (a,b)_F ≃ (a,a b)_F 。$
 (b) 证明若 $t in F$ 且 $u in F^times$，则
-$ (a,b)_F ≃ (a + (t + t^2), b u^2)_F $。]
+$ (a,b)_F ≃ (a + (t + t^2), b u^2)_F 。$]
 
 #exer("6.7")[设 $char F = 2$，且 $B = (a,b)_F$ 是 $F$ 上的四元数代数。计算左正则表示 $lambda: B arrow.r End_K(B) ≃ M_2(K)$，其中 $K = F[i]$，如式 (2.3.8)。]
 

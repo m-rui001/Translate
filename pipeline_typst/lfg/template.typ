@@ -173,7 +173,9 @@
     delim: "[",
     ..rows.map(r => {
       if type(r) == array and r.len() == 2 {
-        (text(r.at(0), weight: "bold", size: 9.4pt), r.at(1))
+        let k = r.at(0)
+        let kk = if type(k) == str { text(k, weight: "bold", size: 9.4pt) } else { text(weight: "bold", size: 9.4pt)[#k] }
+        (kk, r.at(1))
       } else if type(r) == array {
         r
       } else { (r,) }

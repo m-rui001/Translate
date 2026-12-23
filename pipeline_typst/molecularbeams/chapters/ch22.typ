@@ -542,7 +542,7 @@
   line((Z(1), 5.3), (Z(1) - 0.45, 5.3), stroke: 2.2pt + luma(170))
   content((Z(1) - 0.12, 5.45), text(size: 6.5pt)[He], anchor: "east")
   line((Z(5.5), 4.6), (Z(5.5), 5.2), stroke: 2.2pt + luma(170))
-  content((Z(5.5) + 0.12, 5.35), text(size: 6.5pt)[SF#sub[6]], anchor: "west")
+  content((Z(5.5) + 0.12, 5.35), text(size: 6.5pt)[#chem("SF6")], anchor: "west")
   // 烧蚀激光与靶
   line((Z(3.5), 5.6), (Z(3.5), 2.65), stroke: 0.9pt + red)
   content((Z(3.5) - 0.2, 6.05), text(size: 6.5pt)[烧蚀激光], anchor: "east")

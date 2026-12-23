@@ -3,7 +3,7 @@
 
 #heading(level: 2, outlined: true, bookmarked: true)[2.1　引言]
 
-假定读者已充分接触过概率论、数理统计、微积分与线性代数的基本概念。本章回顾单变量 Gaussian（正态）分布及相关分布的基本概念。先讨论单变量 Gaussian 密度。采用如下记号：实标量数学变量或随机变量用小写字母（如 $x, y, z$）表示，向量或矩阵变量的数学变量或随机变量用大写字母（如 $X, Y, Z, dots$）表示。统计学家通常同时使用 $X$ 与 $x$ 的双重记号，并称 $x$ 是 $X$ 的实现；由于 $x$ 可以变化，它在数学意义上是变量。把数学变量与随机变量同样看待将简化记号，并可能减少混淆。复变量加波浪号表示，如 $tilde (x), tilde(y), tilde(X), tilde(Y)$。常标量与常矩阵不加波浪号，除非强调该常矩阵在复域中；此时也对常数使用波浪号。常矩阵记为 $A, B, C, dots$。编号先标明章再标明节：例如式 (2.1.9) 是本章 2.1 节的第九个方程；子节内的局部编号用 $"(i)"$、$"(ii)"$ 等表示。
+假定读者已充分接触过概率论、数理统计、微积分与线性代数的基本概念。本章回顾单变量 Gaussian（正态）分布及相关分布的基本概念。先讨论单变量 Gaussian 密度。采用如下记号：实标量数学变量或随机变量用小写字母（如 $x, y, z$）表示，向量或矩阵变量的数学变量或随机变量用大写字母（如 $X, Y, Z, dots$）表示。统计学家通常同时使用 $X$ 与 $x$ 的双重记号，并称 $x$ 是 $X$ 的实现；由于 $x$ 可以变化，它在数学意义上是变量。把数学变量与随机变量同样看待将简化记号，并可能减少混淆。复变量加波浪号表示，如 $tilde(x), tilde(y), tilde(X), tilde(Y)$。常标量与常矩阵不加波浪号，除非强调该常矩阵在复域中；此时也对常数使用波浪号。常矩阵记为 $A, B, C, dots$。编号先标明章再标明节：例如式 (2.1.9) 是本章 2.1 节的第九个方程；子节内的局部编号用 $"(i)"$、$"(ii)"$ 等表示。
 
 设 $x_1$ 是参数为 $mu_1$ 与 $sigma_1^2$ 的实单变量 Gaussian（正态）随机变量，记作 $x_1 ~ N_1 (mu_1, sigma_1^2)$，相应密度为
 #ceq($ f(x_1) = 1/(sqrt(2 pi) sigma_1) e^(-1/(2 sigma_1^2) (x_1 - mu_1)^2), quad -infinity < x_1 < infinity, -infinity < mu_1 < infinity, sigma_1 > 0. $)
@@ -12,30 +12,30 @@
 
 #heading(level: 3, outlined: true, bookmarked: true)[2.1a　复标量 Gaussian 变量]
 
-令 $tilde (x) = x_1 + i x_2$，$i = sqrt(-1)$，$x_1, x_2$ 为实标量变量，且 $EE[x_1] = mu_1$，$EE[x_2] = mu_2$，$"Var"(x_1) = sigma_1^2$，$"Var"(x_2) = sigma_2^2$，$"Cov"(x_1, x_2) = sigma_(1 2)$。按定义，复随机变量 $tilde (x)$ 的方差定义为
-#ceq($ "Var"(tilde (x)) = EE[(tilde (x) - EE(tilde (x)))(tilde (x) - EE(tilde (x)))^*] $)
-其中 $*$ 一般表示共轭转置；本例中 $tilde (x)$ 为标量，故只表示共轭。由于 $tilde (x) - EE(tilde (x)) = (x_1 - mu_1) + i (x_2 - mu_2)$，其共轭为 $(x_1 - mu_1) - i (x_2 - mu_2)$，于是
-#ceq($ "Var"(tilde (x)) = EE[(x_1 - mu_1)^2 + (x_2 - mu_2)^2] = sigma_1^2 + sigma_2^2 equiv sigma^2. quad "(i)" $)
+令 $tilde(x) = x_1 + i x_2$，$i = sqrt(-1)$，$x_1, x_2$ 为实标量变量，且 $EE[x_1] = mu_1$，$EE[x_2] = mu_2$，$"Var"(x_1) = sigma_1^2$，$"Var"(x_2) = sigma_2^2$，$"Cov"(x_1, x_2) = sigma_(1 2)$。按定义，复随机变量 $tilde(x)$ 的方差定义为
+#ceq($ "Var"(tilde(x)) = EE[(tilde(x) - EE(tilde(x)))(tilde(x) - EE(tilde(x)))^*] $)
+其中 $*$ 一般表示共轭转置；本例中 $tilde(x)$ 为标量，故只表示共轭。由于 $tilde(x) - EE(tilde(x)) = (x_1 - mu_1) + i (x_2 - mu_2)$，其共轭为 $(x_1 - mu_1) - i (x_2 - mu_2)$，于是
+#ceq($ "Var"(tilde(x)) = EE[(x_1 - mu_1)^2 + (x_2 - mu_2)^2] = sigma_1^2 + sigma_2^2 equiv sigma^2. quad "(i)" $)
 注意标量情形中不出现 $"Cov"(x_1, x_2)$；向量/矩阵情形中会出现协方差，将在后面各章说明。复 Gaussian 密度为
-#ceq($ f(tilde (x)) = 1/(pi sigma^2) e^(-1/sigma^2 (tilde (x) - tilde(mu))^*(tilde (x) - tilde(mu))), quad "(ii)" $)
-其中 $tilde (x) = x_1 + i x_2$，$tilde(mu) = mu_1 + i mu_2$，$-infinity < x_j, mu_j < infinity$，$sigma^2 > 0$，$j = 1, 2$。记作 $tilde (x) ~ tilde(N)_1 (tilde(mu), sigma^2)$。可以证明 "(ii)" 中出现的两个参数就是 $tilde (x)$ 的均值与方差。下面说明 "(ii)" 的密度等价于一个实二元 Gaussian 密度，其 $sigma_1^2 = sigma_2^2 = sigma^2/2$ 且相关系数为零。在实二元正态密度中，指数部分为
+#ceq($ f(tilde(x)) = 1/(pi sigma^2) e^(-1/sigma^2 (tilde(x) - tilde(mu))^*(tilde(x) - tilde(mu))), quad "(ii)" $)
+其中 $tilde(x) = x_1 + i x_2$，$tilde(mu) = mu_1 + i mu_2$，$-infinity < x_j, mu_j < infinity$，$sigma^2 > 0$，$j = 1, 2$。记作 $tilde(x) ~ tilde(N)_1 (tilde(mu), sigma^2)$。可以证明 "(ii)" 中出现的两个参数就是 $tilde(x)$ 的均值与方差。下面说明 "(ii)" 的密度等价于一个实二元 Gaussian 密度，其 $sigma_1^2 = sigma_2^2 = sigma^2/2$ 且相关系数为零。在实二元正态密度中，指数部分为
 #ceq($ -1/2 [x_1 - mu_1, x_2 - mu_2] Sigma^(-1) mat(x_1 - mu_1; x_2 - mu_2), quad Sigma = mat(sigma^2/2, 0; 0, sigma^2/2) $)
-#ceq($ = -1/(2) 2/sigma^2 [(x_1 - mu_1)^2 + (x_2 - mu_2)^2] = -1/sigma^2 (tilde (x) - tilde(mu))^*(tilde (x) - tilde(mu)), $)
+#ceq($ = -1/(2) 2/sigma^2 [(x_1 - mu_1)^2 + (x_2 - mu_2)^2] = -1/sigma^2 (tilde(x) - tilde(mu))^*(tilde(x) - tilde(mu)), $)
 与复情形的指数一致。再考察实二元情形的常数部分：
 #ceq($ (2 pi)^1 |Sigma|^(1/2) = (2 pi) (sigma^2/2) = pi sigma^2, $)
 也与复 Gaussian 一致。因此复标量 Gaussian 等价于上述参数的实二元 Gaussian。
 
-考虑复 Gaussian 标量情形的 mgf。令 $tilde(t) = t_1 + i t_2$，$i = sqrt(-1)$，$t_1, t_2$ 为实参数，则 $tilde(t)^* = overline(tilde(t)) = t_1 - i t_2$ 是 $tilde(t)$ 的共轭。于是 $tilde(t)^* tilde (x) = t_1 x_1 + t_2 x_2 + i(t_1 x_2 - t_2 x_1)$。注意 $t_1 x_1 + t_2 x_2$ 已包含必要数目的参数（即 2 个），因此为与实二元情形 mgf 定义一致，不应计入虚部；故应把 mgf 定义为 $EE[e^((tilde(t)^* tilde (x)))]$，其中 $(dot)$ 表示实部。相应地，
-#ceq($ M_(tilde (x)) (tilde(t)) = EE[e^((tilde(t)^* tilde (x)))] = 1/(pi sigma^2) integral_(tilde (x)) e^((tilde(t)^* tilde (x)) - 1/sigma^2 (tilde (x) - tilde(mu))^*(tilde (x) - tilde(mu))) d tilde (x) $)
-#ceq($ = (e^((tilde(t)^* tilde(mu))))/(pi sigma^2) integral_(tilde (x)) e^((tilde(t)^*(tilde (x) - tilde(mu))) - 1/sigma^2 (tilde (x) - tilde(mu))^*(tilde (x) - tilde(mu))) d tilde (x). $)
+考虑复 Gaussian 标量情形的 mgf。令 $tilde(t) = t_1 + i t_2$，$i = sqrt(-1)$，$t_1, t_2$ 为实参数，则 $tilde(t)^* = overline(tilde(t)) = t_1 - i t_2$ 是 $tilde(t)$ 的共轭。于是 $tilde(t)^* tilde(x) = t_1 x_1 + t_2 x_2 + i(t_1 x_2 - t_2 x_1)$。注意 $t_1 x_1 + t_2 x_2$ 已包含必要数目的参数（即 2 个），因此为与实二元情形 mgf 定义一致，不应计入虚部；故应把 mgf 定义为 $EE[e^((tilde(t)^* tilde(x)))]$，其中 $(dot)$ 表示实部。相应地，
+#ceq($ M_(tilde(x)) (tilde(t)) = EE[e^((tilde(t)^* tilde(x)))] = 1/(pi sigma^2) integral_(tilde(x)) e^((tilde(t)^* tilde(x)) - 1/sigma^2 (tilde(x) - tilde(mu))^*(tilde(x) - tilde(mu))) d tilde(x) $)
+#ceq($ = (e^((tilde(t)^* tilde(mu))))/(pi sigma^2) integral_(tilde(x)) e^((tilde(t)^*(tilde(x) - tilde(mu))) - 1/sigma^2 (tilde(x) - tilde(mu))^*(tilde(x) - tilde(mu))) d tilde(x). $)
 化简指数：
-#ceq($ (tilde(t)^*(tilde (x) - tilde(mu))) - 1/sigma^2 (tilde (x) - tilde(mu))^*(tilde (x) - tilde(mu)) $)
+#ceq($ (tilde(t)^*(tilde(x) - tilde(mu))) - 1/sigma^2 (tilde(x) - tilde(mu))^*(tilde(x) - tilde(mu)) $)
 #ceq($ = -{1/sigma^2 (x_1 - mu_1)^2 + 1/sigma^2 (x_2 - mu_2)^2 - t_1 (x_1 - mu_1) - t_2 (x_2 - mu_2)} $)
 #ceq($ = sigma^2/4 (t_1^2 + t_2^2) - {(y_1 - (sigma t_1)/2)^2 + (y_2 - (sigma t_2)/2)^2} $)
 其中 $y_1 = (x_1 - mu_1)/sigma$，$y_2 = (x_2 - mu_2)/sigma$，$d y_j = (1/sigma) d x_j$，$j = 1, 2$。而
 #ceq($ 1/(sqrt(pi)) integral_(-infinity)^infinity e^(-(y_j - (sigma t_j)/2)^2) d y_j = 1, quad j = 1, 2. $)
 因此
-#eqn("2.1a.1", $ M_(tilde (x)) (tilde(t)) = e^((tilde(t)^* tilde(mu)) + sigma^2/4 tilde(t)^* tilde(t)) = e^(t_1 mu_1 + t_2 mu_2 + sigma^2/4 (t_1^2 + t_2^2)), $)
+#eqn("2.1a.1", $ M_(tilde(x)) (tilde(t)) = e^((tilde(t)^* tilde(mu)) + sigma^2/4 tilde(t)^* tilde(t)) = e^(t_1 mu_1 + t_2 mu_2 + sigma^2/4 (t_1^2 + t_2^2)), $)
 这正是等价实二元 Gaussian 分布的 mgf。
 
 #note("2.1.1")[统计密度总是所涉及变量（无论标量、向量还是矩阵变量，无论实域还是复域）的实值标量函数。]
@@ -66,22 +66,22 @@
 
 #heading(level: 4, outlined: true, bookmarked: true)[2.1a.1　复域中的线性函数]
 
-也可考察独立复 Gaussian 变量的线性函数的分布。设 $a$ 为常数，$tilde (x)$ 为复随机变量，$a$ 可为实数或复数。由复域方差定义，
-#ceq($ "Var"(a tilde (x)) = EE[(a tilde (x) - EE(a tilde (x)))(a tilde (x) - EE(a tilde (x)))^*] = a EE[(tilde (x) - EE(tilde (x)))(tilde (x) - EE(tilde (x)))^*] a^* $)
-#ceq($ = a "Var"(tilde (x)) a^* = a a^* "Var"(tilde (x)) = |a|^2 "Var"(tilde (x)) = |a|^2 sigma^2 $)
-其中 $tilde (x)$ 的方差为 $sigma^2$，$|a|$ 表示 $a$ 的绝对值。又 $EE[a tilde (x)] = a EE[tilde (x)] = a tilde(mu)$。于是得到定理 2.1.1 的伴随结果。
+也可考察独立复 Gaussian 变量的线性函数的分布。设 $a$ 为常数，$tilde(x)$ 为复随机变量，$a$ 可为实数或复数。由复域方差定义，
+#ceq($ "Var"(a tilde(x)) = EE[(a tilde(x) - EE(a tilde(x)))(a tilde(x) - EE(a tilde(x)))^*] = a EE[(tilde(x) - EE(tilde(x)))(tilde(x) - EE(tilde(x)))^*] a^* $)
+#ceq($ = a "Var"(tilde(x)) a^* = a a^* "Var"(tilde(x)) = |a|^2 "Var"(tilde(x)) = |a|^2 sigma^2 $)
+其中 $tilde(x)$ 的方差为 $sigma^2$，$|a|$ 表示 $a$ 的绝对值。又 $EE[a tilde(x)] = a EE[tilde(x)] = a tilde(mu)$。于是得到定理 2.1.1 的伴随结果。
 
-#thm("2.1a.1")[设 $tilde (x)_1, dots, tilde (x)_k$ 是独立分布的标量复 Gaussian 变量，$tilde (x)_j ~ tilde(N)_1 (tilde(mu)_j, sigma_j^2)$，$j = 1, dots, k$。设 $a_1, dots, a_k$ 为实数或复数，$tilde(u) = a_1 tilde (x)_1 + dots.c + a_k tilde (x)_k$ 为线性函数。则 $tilde(u)$ 服从单变量复 Gaussian 分布：$tilde(u) ~ tilde(N)_1 (sum_(j=1)^k a_j tilde(mu)_j, sum_(j=1)^k |a_j|^2 "Var"(tilde (x)_j))$。]
+#thm("2.1a.1")[设 $tilde(x)_1, dots, tilde(x)_k$ 是独立分布的标量复 Gaussian 变量，$tilde(x)_j ~ tilde(N)_1 (tilde(mu)_j, sigma_j^2)$，$j = 1, dots, k$。设 $a_1, dots, a_k$ 为实数或复数，$tilde(u) = a_1 tilde(x)_1 + dots.c + a_k tilde(x)_k$ 为线性函数。则 $tilde(u)$ 服从单变量复 Gaussian 分布：$tilde(u) ~ tilde(N)_1 (sum_(j=1)^k a_j tilde(mu)_j, sum_(j=1)^k |a_j|^2 "Var"(tilde(x)_j))$。]
 
-#exmp("2.1a.1")[设 $tilde (x)_1, tilde (x)_2, tilde (x)_3$ 是独立分布的复 Gaussian 单变量随机变量，期望分别为 $tilde(mu)_1 = -1 + 2i$，$tilde(mu)_2 = i$，$tilde(mu)_3 = -1 - i$。令 $tilde (x)_j = x_(1 j) + i x_(2 j)$，$j = 1, 2, 3$，且 $["Var"(x_(1 j)), "Var"(x_(2 j))] = [(1, 1), (1, 2), (2, 3)]$。令 $a_1 = 1 + i$，$a_2 = 2 - 3i$，$a_3 = 2 + i$，$a_4 = 3 + 2i$。求线性函数 $tilde(u) = a_1 tilde (x)_1 + a_2 tilde (x)_2 + a_3 tilde (x)_3 + a_4$ 的密度。]
+#exmp("2.1a.1")[设 $tilde(x)_1, tilde(x)_2, tilde(x)_3$ 是独立分布的复 Gaussian 单变量随机变量，期望分别为 $tilde(mu)_1 = -1 + 2i$，$tilde(mu)_2 = i$，$tilde(mu)_3 = -1 - i$。令 $tilde(x)_j = x_(1 j) + i x_(2 j)$，$j = 1, 2, 3$，且 $["Var"(x_(1 j)), "Var"(x_(2 j))] = [(1, 1), (1, 2), (2, 3)]$。令 $a_1 = 1 + i$，$a_2 = 2 - 3i$，$a_3 = 2 + i$，$a_4 = 3 + 2i$。求线性函数 $tilde(u) = a_1 tilde(x)_1 + a_2 tilde(x)_2 + a_3 tilde(x)_3 + a_4$ 的密度。]
 
 #sol[
   #ceq($ EE(tilde(u)) = (1 + i)(-1 + 2i) + (2 - 3i)"(i)" + (2 + i)(-1 - i) + (3 + 2i) $)
   #ceq($ = (-3 + i) + (3 + 2i) + (-1 - 3i) + (3 + 2i) = 2 + 2i. $)
-  又 $"Var"(tilde(u)) = |a_1|^2 "Var"(tilde (x)_1) + |a_2|^2 "Var"(tilde (x)_2) + |a_3|^2 "Var"(tilde (x)_3)$，协方差为零。注意 $tilde (x)_1 = x_(1 1) + i x_(2 1)$，例如
-  #ceq($ "Var"(tilde (x)_1) = EE[((x_(1 1) - EE(x_(1 1))) + i(x_(2 1) - EE(x_(2 1))))((x_(1 1) - EE(x_(1 1))) - i(x_(2 1) - EE(x_(2 1))))] $)
+  又 $"Var"(tilde(u)) = |a_1|^2 "Var"(tilde(x)_1) + |a_2|^2 "Var"(tilde(x)_2) + |a_3|^2 "Var"(tilde(x)_3)$，协方差为零。注意 $tilde(x)_1 = x_(1 1) + i x_(2 1)$，例如
+  #ceq($ "Var"(tilde(x)_1) = EE[((x_(1 1) - EE(x_(1 1))) + i(x_(2 1) - EE(x_(2 1))))((x_(1 1) - EE(x_(1 1))) - i(x_(2 1) - EE(x_(2 1))))] $)
   #ceq($ = "Var"(x_(1 1)) + "Var"(x_(2 1)) = 1 + 1 = 2. $)
-  类似地 $"Var"(tilde (x)_2) = 3$，$"Var"(tilde (x)_3) = 5$。又 $|a_1|^2 = 2$，$|a_2|^2 = 13$，$|a_3|^2 = 5$。故 $"Var"(tilde(u)) = 2(2) + 13(3) + 5(5) = 68$。因此 $tilde(u) ~ tilde(N)_1 (2 + 2i, 68)$。注意常数 $a_4$ 只影响均值；若 $tilde(u)$ 中没有 $a_4$，则其均值将是实数 $-1$。
+  类似地 $"Var"(tilde(x)_2) = 3$，$"Var"(tilde(x)_3) = 5$。又 $|a_1|^2 = 2$，$|a_2|^2 = 13$，$|a_3|^2 = 5$。故 $"Var"(tilde(u)) = 2(2) + 13(3) + 5(5) = 68$。因此 $tilde(u) ~ tilde(N)_1 (2 + 2i, 68)$。注意常数 $a_4$ 只影响均值；若 $tilde(u)$ 中没有 $a_4$，则其均值将是实数 $-1$。
 ]
 
 #heading(level: 3, outlined: true, bookmarked: true)[2.1.2　实域中的卡方分布]
@@ -129,15 +129,16 @@ $tilde(u)$ 称为复域中自由度为 $k$ 的标量卡方变量，记作 $tilde
 #ceq($ tilde(u) = sum_(j=1)^k ((tilde(z)_j - tilde(mu)_j)/sigma_j)^* ((tilde(z)_j - tilde(mu)_j)/sigma_j). $)
 则称 $tilde(u)$ 为复域中自由度为 $k$ 的标量卡方变量，其密度 (2.1a.2) 是参数 $alpha = k$、$beta = 1$ 的实标量 gamma 随机变量的密度。]
 
-#exmp("2.1a.2")[设 $tilde (x)_1 ~ tilde(N)_1 (i, 2)$、$tilde (x)_2 ~ tilde(N)_1 (1 - i, 1)$ 是独立分布的复 Gaussian 单变量随机变量。令 $tilde(u) = tilde (x)_1^* tilde (x)_1 + 2 tilde (x)_2^* tilde (x)_2 - 2 tilde (x)_2^* - 2 tilde (x)_2 + i(tilde (x)_1 + 2 tilde (x)_2^*) - i(tilde (x)_1^* + 2 tilde (x)_2) + 5$。求 $tilde(u)$ 的密度。]
+#exmp("2.1a.2")[设 $tilde(x)_1 ~ tilde(N)_1 (i, 2)$、$tilde(x)_2 ~ tilde(N)_1 (1 - i, 1)$ 是独立分布的复 Gaussian 单变量随机变量。令 $tilde(u) = tilde(x)_1^* tilde(x)_1 + 2 tilde(x)_2^* tilde(x)_2 - 2 tilde(x)_2^* - 2 tilde(x)_2 + i(tilde(x)_1 + 2 tilde(x)_2^*) - i(tilde(x)_1^* + 2 tilde(x)_2) + 5$。求 $tilde(u)$ 的密度。]
 
 #sol[
-  结合 $tilde (x)_1$ 与 $tilde (x)_2$ 密度中的参数化简 $tilde(u)$。由 $tilde (x)_1$ 的密度，$(tilde (x)_1 - i)^*(tilde (x)_1 - i) ~ tilde(chi)_1^2$，其中
-  #ceq($ (tilde (x)_1 - i)^*(tilde (x)_1 - i) = tilde (x)_1^* tilde (x)_1 + i tilde (x)_1 - i tilde (x)_1^* + 1. quad "(i)" $)
+  结合 $tilde(x)_1$ 与 $tilde(x)_2$ 密度中的参数化简 $tilde(u)$。由 $tilde(x)_1$ 的密度，$(tilde(x)_1 - i)^*(tilde(x)_1 - i) ~ tilde(chi)_1^2$，其中
+  #ceq($ (tilde(x)_1 - i)^*(tilde(x)_1 - i) = tilde(x)_1^* tilde(x)_1 + i tilde(x)_1 - i tilde(x)_1^* + 1. quad "(i)" $)
   从 $tilde(u)$ 中扣除 "(i)" 各项后，余下
-  #ceq($ 2 tilde (x)_2^* tilde (x)_2 - 2 tilde (x)_2^* - 2 tilde (x)_2 + 2i tilde (x)_2^* - 2i tilde (x)_2 + 4 = 2[(tilde (x)_2 - 1)^*(tilde (x)_2 - 1) - i tilde (x)_2 + i tilde (x)_2^* + 1] = 2[(tilde (x)_2 - 1 + i)^*(tilde (x)_2 - 1 + i)]. $)
+  #ceq($ 2 tilde(x)_2^* tilde(x)_2 - 2 tilde(x)_2^* - 2 tilde(x)_2 + 2i tilde(x)_2^* - 2i tilde(x)_2 + 4 &= 2[(tilde(x)_2 - 1)^*(tilde(x)_2 - 1) - i tilde(x)_2 + i tilde(x)_2^* + 1] \
+    &= 2[(tilde(x)_2 - 1 + i)^*(tilde(x)_2 - 1 + i)]. $)
   因此
-  #ceq($ tilde(u) = 2[((tilde (x)_1 - i)^*(tilde (x)_1 - i))/2 + (tilde (x)_2 - 1 + i)^*(tilde (x)_2 - 1 + i)] = 2[tilde(chi)_1^2 + tilde(chi)_1^2] = 2 tilde(chi)_2^2 $)
+  #ceq($ tilde(u) = 2[((tilde(x)_1 - i)^*(tilde(x)_1 - i))/2 + (tilde(x)_2 - 1 + i)^*(tilde(x)_2 - 1 + i)] = 2[tilde(chi)_1^2 + tilde(chi)_1^2] = 2 tilde(chi)_2^2 $)
   其中 $tilde(chi)_2^2$ 是复域中 2 阶标量卡方变量，等价于参数 $(alpha = 2, beta = 1)$ 的实标量 gamma 变量。令 $y = tilde(chi)_2^2$，其密度为 $f_y (y) = y e^(-y)$，$0 <= y < infinity$，其他处为零。则 $u = 2 y$ 的密度为
   #ceq($ f_u (u) = u/2 e^(-u/2), quad 0 <= u < infinity, $)
   其他处为零，即参数 $(alpha = 2, beta = 2)$ 的实标量 gamma 密度。
@@ -202,7 +203,7 @@ $0 <= y_1, y_2 < infinity$，$m, n = 1, 2, dots$，其他处为零。记 $u, v$ 
 
 类似地，由定理 2.1a.3 可得复域中的 1 型 beta 表示，现陈述为定理。
 
-#thm("2.1a.5")[设 $tilde (x)_1 ~ tilde(chi)_m^2$ 与 $tilde (x)_2 ~ tilde(chi)_n^2$ 是复域中自由度分别为 $m$ 与 $n$ 的独立标量卡方变量。令 $tilde(u)_1 = tilde (x)_1/(tilde (x)_1 + tilde (x)_2)$（这是实变量，记作 $u_1$）。则 $tilde(u)_1$ 是复域中参数为 $m, n$ 的标量 1 型 beta 随机变量，其实标量密度为
+#thm("2.1a.5")[设 $tilde(x)_1 ~ tilde(chi)_m^2$ 与 $tilde(x)_2 ~ tilde(chi)_n^2$ 是复域中自由度分别为 $m$ 与 $n$ 的独立标量卡方变量。令 $tilde(u)_1 = tilde(x)_1/(tilde(x)_1 + tilde(x)_2)$（这是实变量，记作 $u_1$）。则 $tilde(u)_1$ 是复域中参数为 $m, n$ 的标量 1 型 beta 随机变量，其实标量密度为
 #eqn("2.1a.5", $ tilde(f)_1 (tilde(u)_1) = (Gamma(m + n))/(Gamma(m) Gamma(n)) u_1^(m - 1) (1 - u_1)^(n - 1), quad 0 <= u_1 <= 1, $) 其中 $m, n = 1, 2, dots$，其他处为零。]
 
 #heading(level: 3, outlined: true, bookmarked: true)[2.1.4　1 型与 2 型 beta 随机变量的幂变换]

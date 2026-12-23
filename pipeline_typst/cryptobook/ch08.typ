@@ -3182,7 +3182,7 @@ $o$。之后，当 Alice 想打开承诺时，她就把 $m$ 和 $o$ 发送给Bob
 - #strong[绑定(binding)：]一旦产生了承诺 $cal(C)$，Alice
   就只能将其打开到单一的一条消息。特别地，对于每一个输出五元组
   $( c \, m_1 \, o_1 \, m_2 \, o_2 )$ 的有效对手 $cal(A)$，它的优势：
-  $ upright(B I N D) sans(a d v) [ cal(A) \, cal(C) ] := Pr #scale(x: 120%, y: 120%)[[] m_1 eq.not m_2 and V ( m_1 \, c \, o_1 ) = V ( m_2 \, c \, o_2 ) = sans(a c c e p t) #scale(x: 120%, y: 120%)[]] $
+  $ upright(B I N D) sans(a d v) [ cal(A) \, cal(C) ] := Pr [ m_1 eq.not m_2 and V ( m_1 \, c \, o_1 ) = V ( m_2 \, c \, o_2 ) = sans(a c c e p t) ] $
   是可忽略不计的。
 
 - #strong[隐藏(hiding)：]承诺序列 $c$ 不应透露任何关于承诺消息
@@ -3362,8 +3362,6 @@ $cal(C)_H$ 可以被证明是不易控制的。
 
 ]
 == 笔记
-
-对文献的引用有待补充。
 
 == 练习
 

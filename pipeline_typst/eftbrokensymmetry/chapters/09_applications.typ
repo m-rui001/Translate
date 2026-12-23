@@ -112,9 +112,11 @@ $S U(n_f)_L times S U(n_f)_R$ 的李代数是 $frak(s u)(n_f)_L plus frak(s u)(n
   #eqn("9.16")[$ chevron.l overline(Psi) Psi chevron.r = -n_f f_pi^2 B . $]
   
   现在关注（9.15）的双线性部分。用 $n_f^2 - 1$ 个介子场 $pi^a$ 把矩阵 $Pi(pi)$ 进一步参数化为 $Pi(pi) = pi^a lambda_a$ 是方便的。这里 $lambda_a$ 是无迹厄米 $n_f times n_f$ 矩阵的基，归一化为 $tr(lambda_a lambda_b) = 2 delta_(a b)$。这保证介子场动能项的正则归一化。$n_f = 2$ 时 $lambda_a$ 就是通常的泡利矩阵 $tau_a$，而 $n_f = 3$ 时可使用所谓盖尔曼矩阵。下一步是找出 $pi^a$ 质量矩阵的本征值。取 $n_f = 3$ 并利用轻赝标量介子的已知味组成，这些本征值可与图 9.1 中单个态的质量对应：
-  #eqn("9.17")[$ m_(pi^0)^2 = (2B)/3 (m_u + m_d + m_s - sqrt(m_u^2 + m_d^2 + m_s^2 - m_u m_d - m_u m_s - m_d m_s)) , \
-    quad m_(pi^plus.minus)^2 = B(m_u + m_d) , quad m_(K^plus.minus)^2 = B(m_u + m_s) , quad m_(K^0)^2 = B(m_d + m_s) , \
-    quad m_eta^2 = (2B)/3 (m_u + m_d + m_s + sqrt(m_u^2 + m_d^2 + m_s^2 - m_u m_d - m_u m_s - m_d m_s)) . $]
+  #eqn("9.17")[$ & m_(pi^0)^2 = (2B)/3 (m_u + m_d + m_s \
+    & quad - sqrt(m_u^2 + m_d^2 + m_s^2 - m_u m_d - m_u m_s - m_d m_s)) , \
+    & m_(pi^plus.minus)^2 = B(m_u + m_d) , quad m_(K^plus.minus)^2 = B(m_u + m_s) , quad m_(K^0)^2 = B(m_d + m_s) , \
+    & m_eta^2 = (2B)/3 (m_u + m_d + m_s \
+    & quad + sqrt(m_u^2 + m_d^2 + m_s^2 - m_u m_d - m_u m_s - m_d m_s)) . $]
   这用三个流夸克质量确定了五种不同介子质量，然而后者并不能由（9.17）唯一固定。确实，夸克质量的任何整体重标都可以吸收进参数 $B$ 的重定义。不过可以利用（9.17）完全消去 $B$ 与夸克质量，从而得到介子谱的一个约束：
   #eqn("9.18")[$ 2(m_(pi^plus.minus)^2 + m_(K^plus.minus)^2 + m_(K^0)^2) = 3(m_(pi^0)^2 + m_eta^2) . $]
   这个所谓盖尔曼–大久保公式例如可以解释为根据 $pi$ 介子与 $K$ 介子质量估计 $eta$ 介子质量。以图 9.1 所示数据为输入，得到 $m_eta approx 568 "MeV"$，与正确值相差不到百分之四。
@@ -122,19 +124,27 @@ $S U(n_f)_L times S U(n_f)_R$ 的李代数是 $frak(s u)(n_f)_L plus frak(s u)(n
 
 8.2 节发展的机器原则上可应用于 ChPT 导数展开任意高阶。然而在 NLO（$n = 4$）构造有效拉格朗日量已经是非平凡练习。因此我满足于写出最终结果，读者可参阅 [7] 3.2 节，那里所有细节都相当学究地给出。对 $n_f = 2$ 与 $n_f = 3$ 两者，ChPT 拉格朗日量 NLO 的不变部分可以写成
 
-  #eqn("9.19")[$ cal(L)_("eff")^((4)) = c_1 tr(D_mu U D^mu U^dagger D_nu U D^nu U^dagger) + c_2 tr(D_mu U D^mu U^dagger) tr(D_nu U D^nu U^dagger) \
-    quad + c_3 tr(D_mu U D_nu U^dagger) tr(D^mu U D^nu U^dagger) \
-    quad + c_4 tr(F_(mu nu)^L D^mu U D^nu U^dagger + F_(mu nu)^R D^mu U^dagger D^nu U) + c_5 tr(F_(mu nu)^L U F_(R)^(mu nu) U^dagger) \
-    quad + c_6 (F_(mu nu)^L F^(L mu nu) + F_(mu nu)^R F^(R mu nu)) \
-    quad + d_1 tr(M U^dagger) tr(M^dagger U) + d_2 [(tr M U^dagger)^2 + (tr M^dagger U)^2] + d_3 tr(M U^dagger M U^dagger + M^dagger U M^dagger U) \
-    quad + d_4 tr(M M^dagger) + d_5 tr(M U^dagger + M^dagger U) tr(D_mu U D^mu U^dagger) + d_6 tr((M U^dagger + U M^dagger) D_mu U D^mu U^dagger) . $]
+  #eqn("9.19")[$ & cal(L)_("eff")^((4)) = c_1 tr(D_mu U D^mu U^dagger D_nu U D^nu U^dagger) \
+    & quad + c_2 tr(D_mu U D^mu U^dagger) tr(D_nu U D^nu U^dagger) \
+    & quad + c_3 tr(D_mu U D_nu U^dagger) tr(D^mu U D^nu U^dagger) \
+    & quad + c_4 tr(F_(mu nu)^L D^mu U D^nu U^dagger + F_(mu nu)^R D^mu U^dagger D^nu U) \
+    & quad + c_5 tr(F_(mu nu)^L U F_(R)^(mu nu) U^dagger) \
+    & quad + c_6 (F_(mu nu)^L F^(L mu nu) + F_(mu nu)^R F^(R mu nu)) \
+    & quad + d_1 tr(M U^dagger) tr(M^dagger U) \
+    & quad + d_2 [(tr M U^dagger)^2 + (tr M^dagger U)^2] \
+    & quad + d_3 tr(M U^dagger M U^dagger + M^dagger U M^dagger U) \
+    & quad + d_4 tr(M M^dagger) \
+    & quad + d_5 tr(M U^dagger + M^dagger U) tr(D_mu U D^mu U^dagger) \
+    & quad + d_6 tr((M U^dagger + U M^dagger) D_mu U D^mu U^dagger) . $]
 
 这里 $F_(mu nu)^L$ 与 $F_(mu nu)^R$ 是背景规范场的场强张量。12 个有效耦合 $c_(1-6)$ 与 $d_(1-6)$ 在 $n_f = 3$ 情形彼此独立。对 $n_f = 2$，$2 times 2$ 矩阵的特殊性质使 $c_1$ 算符与 $c_2$ 冗余，$d_6$ 算符与 $d_5$ 冗余。
 
 （9.19）所示 NLO 拉格朗日量形式与 [7] 的详细推导一致。不过文献中常使用略有不同的算符基。为方便读者，这里列出上面引入的参数 $c_(1-6), d_(1-6)$ 与更常见的 ChPT NLO 耦合 $L_(1-10), H_(1-2)$ 之间的详细关系，参见 [3] 3.5.1 节：
 
-  #eqn("9.20")[$ c_1 = L_3 , quad c_2 = L_1 , quad c_3 = L_2 , quad c_4 = -i L_9 , quad c_5 = L_10 , quad c_6 = H_1 , \
-    quad d_1 = 2(L_6 - L_7) , quad d_2 = L_6 + L_7 , quad d_3 = L_8 , quad d_4 = H_2 , quad d_5 = L_4 , quad d_6 = L_5 . $]
+  #eqn("9.20")[$ & c_1 = L_3 , quad c_2 = L_1 , quad c_3 = L_2 , \
+    & quad c_4 = -i L_9 , quad c_5 = L_10 , quad c_6 = H_1 , \
+    & d_1 = 2(L_6 - L_7) , quad d_2 = L_6 + L_7 , quad d_3 = L_8 , \
+    & quad d_4 = H_2 , quad d_5 = L_4 , quad d_6 = L_5 . $]
 
 === 9.1.3 与外场的相互作用
 
@@ -144,8 +154,10 @@ $S U(n_f)_L times S U(n_f)_R$ 的李代数是 $frak(s u)(n_f)_L plus frak(s u)(n
 
 动能项可以进一步展开并按背景规范场幂次组织：
 
-  #eqn("9.22")[$ tr(D_mu U^dagger D^mu U) = tr(partial_mu U^dagger partial^mu U) - i A_(L mu) (U partial^mu U^dagger - partial^mu U U^dagger) \
-    quad - i A_(R mu) (U^dagger partial^mu U - partial^mu U^dagger U) - 2 U A_(R mu) U^dagger A_L^mu + A_(L mu) A_L^mu + A_(R mu) A_R^mu . $]
+  #eqn("9.22")[$ & tr(D_mu U^dagger D^mu U) = tr(partial_mu U^dagger partial^mu U) \
+    & quad - i A_(L mu) (U partial^mu U^dagger - partial^mu U U^dagger) \
+    & quad - i A_(R mu) (U^dagger partial^mu U - partial^mu U^dagger U) \
+    & quad - 2 U A_(R mu) U^dagger A_L^mu + A_(L mu) A_L^mu + A_(R mu) A_R^mu . $]
 
 知道对背景场的显式依赖，是推导手征对称性诺特流的有用起点。不过我将关注说明某些实际物理背景场选择的意义。
 
@@ -176,8 +188,10 @@ QCD 本身并不涵盖全部粒子物理。强子还可以通过弱相互作用�
 
 #example("9.3", [
   瞥一眼（9.22）可见，加入电弱规范扇区即使在 ChPT 基态 $chevron.l U chevron.r = 1$ 也会导致非平凡效应。也就是说，（9.22）最后三项生成电弱规范玻色子的质量项：
-  #eqn("9.30")[$ (f_pi^2)/4 tr(A_(L mu) A_L^mu + A_(R mu) A_R^mu - 2 A_(L mu) A_R^mu) = (f_pi^2)/4 tr((A_(L mu) - A_(R mu))(A_L^mu - A_R^mu)) \
-    quad = (f_pi^2)/8 [(g A_(1 mu))^2 + (g A_(2 mu))^2 + (g A_(3 mu) - g' B_mu)^2] = (f_pi^2)/8 [2 g^2 W_mu^+ W^-mu + (g^2 + g'^2) Z_mu Z^mu] . $]
+  #eqn("9.30")[$ & (f_pi^2)/4 tr(A_(L mu) A_L^mu + A_(R mu) A_R^mu - 2 A_(L mu) A_R^mu) \
+    & = (f_pi^2)/4 tr((A_(L mu) - A_(R mu))(A_L^mu - A_R^mu)) \
+    & = (f_pi^2)/8 [(g A_(1 mu))^2 + (g A_(2 mu))^2 + (g A_(3 mu) - g' B_mu)^2] \
+    & = (f_pi^2)/8 [2 g^2 W_mu^+ W^-mu + (g^2 + g'^2) Z_mu Z^mu] . $]
   这里引入了带电规范玻色子场 $W_mu^plus.minus equiv (A_(1 mu) plus.minus i A_(2 mu))\/sqrt(2)$，以及中性弱规范玻色子 $Z_mu equiv A_(3 mu) cos theta_W - B_mu sin theta_W$。最后，温伯格角 $theta_W$ 与规范耦合的关系为 $cos theta_W = g\/sqrt(g^2 + g'^2)$。因此 QCD 中手征对称性的自发破缺导致电弱规范玻色子质量的以下贡献：
   #eqn("9.31")[$ m_W^2 = 1/4 f_pi^2 g^2 , quad m_Z^2 = 1/4 f_pi^2 (g^2 + g'^2) . $]
   给定 QCD 特征能标（编码在下面精确确定的 $f_pi$ 值中），这些贡献很小。不过规范玻色子质量可能由自发破缺手征对称性的强动力学产生的想法很引人入胜。它位于动力学电弱对称破缺的“ technicolor”方案背后。在此方案中，希格斯玻色子不是基本的，而是组分“ techniquark”的复合束缚态。$f_pi$ 值预期为电弱标度量级，即几百 $"GeV"$。 technicolor 模型的教学式介绍见 [11]。

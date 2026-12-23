@@ -1062,7 +1062,7 @@ find.se.in.median <- function(B,simulator) {
   medians <- replicate(B, median(simulator()))
 ```
 
-#margin-note[（待办: Increase number ofreplicatesfor production draft）]
+#margin-note[（待办：为正式稿增加重复次数。）]
 
 ```r
   se.in.median <- sd(medians)

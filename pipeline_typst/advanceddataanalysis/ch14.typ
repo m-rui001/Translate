@@ -505,73 +505,43 @@ Glivenko-Cantelli 定理有一个更“定量”的版本，即“Dvoretzky-Kief
 
 14.2（参考 $§14.4.5""$）从定性角度看，图 14.4 与图 14.1 是否相容？
 
-14.3（参考 $§14.4.5""$）我们如何利用 `popinv2` 来计算 `popgro` 与
-
-```r
-inv (not exp(popgro) and exp(inv))?
-```
+14.3 （参考 §14.4.5）我们如何利用 `popinv2` 来计算 `popgro` 与 `inv`（而不是用 `exp(popgro)` 和 `exp(inv)`）？
 
 14.4（参考 $§14.4.5""$）`popinv2` 对这些变量所蕴含的密度是否应当
 
 与我们直接用核方法估计它们的密度所得的结果相同？
 
-14.5 给定一个满足 $""_(K(u))_(>=)$0、$"integral"_(K(u)d u)$ = 1、$"integral"_(u K(u)d u)$ = 0 的核 $""_K$，
+14.5 给定一个满足 $K(u) >= 0$、$integral K(u) d u = 1$、$integral u K(u) d u = 0$ 的核 $K$，并设
 
-#deq(none)[$"integral"_(u 2K(u)d u=sigma 2<∞. "Youarealsogivenabandwidthh">0,"andacollectionofn") \ K \ "univariate" "observations" x 1,x 2,... x n. "Assume" "that" "the" "data" "are" "independent" "samples" "from" \ "some" "unknown" "density" f.$]
+#deq(none)[$integral u^2 K(u) d u = sigma_K^2 < infinity.$]
 
-“Histogram”词条，`http://jeff560.tripod.com/h.html`。我没有核实其中引用的文献，
+还给定带宽 $h > 0$，以及 $n$ 个一元观测 $x_1, x_2, ..., x_n$。假设这些数据是从某个未知密度 $f$ 中独立抽样得到的。
 
-#deq(none)[$1. "Give" "the" "formula" "for" f^ˆ_h,"the" "kernel" "density" "estimate" "corresponding" t o "these" "data","this"$]
+1. 写出与这些数据、该带宽和该核相对应的核密度估计 $hat(f)_h$ 的公式。
 
-带宽以及这个核。
+2. 用样本矩、$h$ 以及核函数的性质，求以 $hat(f)_h$ 为密度的随机变量的期望。
 
-#deq(none)[$2. "Find" "the" "expectation" o f a "random" "variable" "whose" "density" i s f^ˆ_h,∈ "terms" o f "the" "sample" \ "moments",h,"and" "the" ∝"erties" o f "the" "kernel" "function". \ 3. "Find" "the" "variance" o f a "random" "variable" "whose" "density" i s f^ˆ_h,∈ "terms" o f "the" "sample" \ "moments",h,"and" "the" ∝"erties" o f "the" "kernel" "function". \ 4. "How" "must" h "change" a s n "grows" t o "ensure" "that" "the" "expectation" "and" "variance" o f f^ˆ_h "will" \ "converge" o n "the" "expectation" "and" "variance" o f f?$]
+3. 用样本矩、$h$ 以及核函数的性质，求以 $hat(f)_h$ 为密度的随机变量的方差。
 
-14.6#emph[变换方法] 许多变量有自然的取值范围限制，比如非
+4. 当 $n$ 增大时，$h$ 必须如何变化，才能保证 $hat(f)_h$ 的期望和方差收敛到 $f$ 的期望和方差？
 
-负，或位于某个区间内。核密度估计量并不遵守这些限制，
+14.6 #emph[变换方法] 许多变量的取值范围有自然限制，比如非负，或位于某个区间内。核密度估计量并不遵守这些限制，因此可能给不可能的取值赋予正的概率密度。解决这一问题的一种办法是使用变换方法（或称技巧）：用一个可逆函数 $q$ 把 $X$ 的受限取值范围映射到整条实直线，求出变换后变量的密度，然后再撤销该变换。
 
-因此可能给不可能的取值赋予正的概率密度。解决这一问题的一种办法是
+在接下来的讨论中，设 $X$ 是概率密度函数为 $f$ 的随机变量，$Y$ 是概率密度函数为 $g$ 的随机变量，且 $Y = q(X)$，其中 $q$ 是已知函数。可以假设 $q$ 连续、可微且单调递增，逆函数 $q^(-1)$ 存在，并且也连续、可微且单调递增。
 
-#deq(none)[$"the" "transformation" "method" (o r "trick"): "use" a n "invertible" "function" q t o "map" "the" "limited" \ "range" o f X t o "the" "whole" "real" "line","find" "the" "density" o f "the" "transformed" "variable","and" "then"$]
+1. 用 $f$ 和 $q$ 表示 $g(y)$。
 
-撤销该变换。
+2. 用 $g$ 和 $q$ 表示 $f(x)$。
 
-#deq(none)[$I n "what" "follows",X i s a "random" "variable" "with" "pdf" f,Y i s a "random" "variable" "with" "pdf" g, "and" \ Y=q(X),"for" a "known" "function" q. "You" "may" "assume" "that" q i s "continuous",∂"erentiable" \ "and" "monotonically" "increasing", "inverse" q^(-1)"exists", "and" i s "also" "continuous", ∂"erentiable" "and"$]
+3. 假设 $X$ 取值限于单位区间 $[0, 1]$，且 $q(x) = "log"(x \/ (1 - x))$。用 $g$ 和这个特定的 $q$ 表示 $f(x)$。
 
-单调递增。
+4. beta 分布取值限于 $[0, 1]$。从两个形状参数均取 $1\/2$ 的 beta 分布中抽取 1000 个随机值。把该样本记为 `x`，并绘制其直方图。（提示：`?rbeta`。）
 
-#deq(none)[$1. "Find" g(y)∈ "terms" o f f "and" q. \ 2. "Find" f(x)∈ "terms" o f g "and" q. \ 3. "Suppose" X i s "confined" t o "the" "unit" ∩"val" [0, 1] "and" q(x) = "log" frac(x, 1-x) . "Find" f(x) ∈ "terms" \ o f g "and" "this" "particular" q. \ 4. "The" beta "distribution" i s "confined" t o[0, 1]. "Draw" 1000 "random" "values" "from" "the" beta$]
-
-分布，且两个形状参数均取 1\/2。将此样本记为 `x`，并绘制其
-
-直方图。（提示：`?rbeta`。）
-
-5. 对 `x` 拟合一个高斯核密度估计，使用 `density`、`npudens`，或任何其他你喜欢的
-
-现成的一维密度估计器。
+5. 对 `x` 拟合一个高斯核密度估计，使用 `density`、`npudens`，或任何其他你喜欢的一维密度估计器。
 
 6. 求 `logit(x)` 的一个高斯核密度估计。
 
-7. 利用前面的结果，将 `logit(x)` 的核密度估计转换为对
+7. 利用前面的结果，将 `logit(x)` 的核密度估计转换为对 `x` 的密度估计。
 
-`x` .
-
-8. 作一幅图，同时显示 (i) 真实的 beta 密度，(ii) 来自第 35 题的“原始”核密度估计，
-
-以及 (iii) 来自第 37 题的变换后的核密度估计。务必使绘图区域
-
-（待办:
-
-能充分显示这三条曲线，且三条曲线在视觉上可以区分。
-
-Fixexer-
-
-cisecross-
-
-reference
-
-数字
-
-这里！）
+8. 作一幅图，同时显示 (i) 真实的 beta 密度，(ii) 第 5 小题中的“原始”核密度估计，以及 (iii) 第 7 小题中的变换后核密度估计。务必使绘图区域能充分显示这三条曲线，且三条曲线在视觉上可以区分。
 

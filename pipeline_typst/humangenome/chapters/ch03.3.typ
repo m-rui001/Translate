@@ -12,7 +12,7 @@
 
 鉴于其独特性，新化石被暂定为一个新物种 *Homo neanderthalensis*——通称尼安德特人——与今人 *Homo sapiens* 同属。
 
-#fig("3.46", image("../figures/fig3.46.png", width: 52%), [头骨对比：尼安德特人（上）与早期人类。两个头骨脑容量相似但形状非常不同。两者都在法国发现，尼安德特人约 6 万年前，人类约 3 万年前。], source: "Chris Stringer；巴黎人类博物馆；经许可使用")
+#fig("3.46", fitimg("figures/fig3.46.png", width: 52%), [头骨对比：尼安德特人（上）与早期人类。两个头骨脑容量相似但形状非常不同。两者都在法国发现，尼安德特人约 6 万年前，人类约 3 万年前。], source: "Chris Stringer；巴黎人类博物馆；经许可使用")
 
 自 1856 年以来，古人类学家发掘出惊人数量的早期古人类。我们现在知道直到仅 5 万年前#footnote[缩写：KYA = 千年前；MYA = 百万年前。]，在群体遗传学意义上几乎就是昨天，非洲和欧亚还有多个主要古人类谱系。但在短时间尺度内这些多样谱系被现代人类完全取代。
 
@@ -30,7 +30,7 @@
   *从古 DNA 推断：* 古 DNA 研究试图从古代骨骼遗骸和沉积物回收 DNA 序列。对理解近期人类史前史及我们与尼安德特人等近期古老型人类关系贡献巨大。但 DNA 随时间降解，限制其研究较老标本，尤其在炎热气候。超过约 1 万年保存不寻常，超过约 10 万年极其罕见#footnote[Meyer M, et al. Nuclear DNA sequences from the Middle Pleistocene Sima de los Huesos hominins. *Nature*. 2016;531(7595):504-7 报告最老人类古 DNA 来自 43 万年前；保存取决于温度湿度。]。
 ])
 
-#fig("3.47", image("../figures/fig3.47.png", width: 50%), [南非 6 万年前刻纹鸵鸟蛋壳容器碎片。实物遗骸也可洞察文化发展；这些蛋壳可能是象征性表现的早期例子。], source: "Pierre-Jean Texier 等（2010）")
+#fig("3.47", fitimg("figures/fig3.47.png", width: 50%), [南非 6 万年前刻纹鸵鸟蛋壳容器碎片。实物遗骸也可洞察文化发展；这些蛋壳可能是象征性表现的早期例子。], source: "Pierre-Jean Texier 等（2010）")
 
 #sec([拥挤的家谱])
 
@@ -38,7 +38,7 @@
 
 下图显示主要谱系及其关系模型#footnote[该未发表图由 Alyssa Lyn Fortier 绘制，借鉴多来源，包括 James Cole 未发表图；关键化石定年来自 Gruen 和 Stringer（2023）；Nielsen 等（2017）；Denisovan 模型来自 Jacobs 等（2019），非洲模型来自 Ragsdale 等（2023）、Fan 等（2023）。]：#footnote[该模型最小化简化关键事件；例如遗传证据表明不同时间有进出非洲的额外基因流和高度复杂人类迁徙模式。]，#footnote[这里呈现当前共识版本的深层人类进化观。但重要注意主要化石间进化联系仍不确定，随着更多化石、群体遗传学和关键古 DNA 出现，主要方面仍可能改变。]
 
-#fig("3.48", image("../figures/fig3.48.png", width: 92%), [古人类进化时间线。基于化石形态和遗传学，对过去 250 万年主要古人类谱系关系的一种解释的简化模型。小箭头表示群体间基因流。通向 H. floresiensis 和 luzonensis 的虚线反映假设的与 H. erectus 关系。H. naledi 直接祖先不清楚。美洲和波利尼西亚未显示，因为只有现代人类近期居住证据。], source: "未发表图由 Alyssa Lyn Fortier 善意提供，CC BY 4")
+#fig("3.48", fitimg("figures/fig3.48.png", width: 92%), [古人类进化时间线。基于化石形态和遗传学，对过去 250 万年主要古人类谱系关系的一种解释的简化模型。小箭头表示群体间基因流。通向 H. floresiensis 和 luzonensis 的虚线反映假设的与 H. erectus 关系。H. naledi 直接祖先不清楚。美洲和波利尼西亚未显示，因为只有现代人类近期居住证据。], source: "未发表图由 Alyssa Lyn Fortier 善意提供，CC BY 4")
 
 #subsec([登场人物])
 
@@ -46,11 +46,11 @@
 
 *早期古人类谱系（约 650–200 万年前）*已知于主要在中非、东非和南非发现的一系列化石#footnote[Almécija 等（2021）。]。右图来自乍得的头骨昵称 Toumaï，定年约 700 万年前，接近人–黑猩猩分化时间（*Sahelanthropus tchadensis*）。此后古人类化石主要分为两属：首先是 *Ardipithecus*（约 580–440 万年前），随后 *Australopithecus*（约 450–200 万年前）。南方古猿脑小（仅比现代黑猩猩略大），但已知第一个真正直立行走的古人类（见右图脚印）。晚期存活的古老型 *Paranthropus*（约 290–120 万年前）可能是南方古猿后裔，与早期 *Homo* 物种并存。
 
-#fig("3.49", image("../figures/fig3.49.png", width: 40%), [Toumaï 头骨，定年 700 万年前，来自乍得，接近人–黑猩猩分化时间。物种名：*Sahelanthropus tchadensis*。], source: "Didier Descouens，CC BY-SA 4.0")
+#fig("3.49", fitimg("figures/fig3.49.png", width: 40%), [Toumaï 头骨，定年 700 万年前，来自乍得，接近人–黑猩猩分化时间。物种名：*Sahelanthropus tchadensis*。], source: "Didier Descouens，CC BY-SA 4.0")
 
-#fig("3.50", image("../figures/fig3.50.png", width: 54%), [Laetoli 脚印，定年 360 万年前，来自坦桑尼亚，是第一个明确完全双足行走证据。图中显示 Laetoli 遗址一系列足迹之一。], source: "Fidelis Masao 等，CC BY 4.0")
+#fig("3.50", fitimg("figures/fig3.50.png", width: 54%), [Laetoli 脚印，定年 360 万年前，来自坦桑尼亚，是第一个明确完全双足行走证据。图中显示 Laetoli 遗址一系列足迹之一。], source: "Fidelis Masao 等，CC BY 4.0")
 
-#fig("3.51", image("../figures/fig3.51.png", width: 40%), [非洲以外最早古人类：Homo erectus 头骨，定年 180 万年前，来自格鲁吉亚（东欧/西亚边界）。Dmanisi 头骨 3。], source: "Rama，公有领域")
+#fig("3.51", fitimg("figures/fig3.51.png", width: 40%), [非洲以外最早古人类：Homo erectus 头骨，定年 180 万年前，来自格鲁吉亚（东欧/西亚边界）。Dmanisi 头骨 3。], source: "Rama，公有领域")
 
 *早期古老型 Homo（约 250 万年前起）*及其古老后代由南方古猿演化。在非洲，这些早期 Homo 是最终产生现代人类谱系的祖先；同时 *H. erectus* 是已知第一个非洲以外古人类。注意下面许多谱系持续多么晚：
 
@@ -70,7 +70,7 @@
 
 *晚期古老型 Homo（第二次主要迁出非洲波）*：
 
-#fig("3.52", image("../figures/fig3.52.png", width: 36%), [Homo naledi 头骨，定年 23.5–33.5 万年前，来自南非。H. naledi 混合南方古猿和 Homo 特征，与早期 Homo sapiens 同时代。], source: "John Hawks 等（2017）图 5，CC BY 4.0")
+#fig("3.52", fitimg("figures/fig3.52.png", width: 36%), [Homo naledi 头骨，定年 23.5–33.5 万年前，来自南非。H. naledi 混合南方古猿和 Homo 特征，与早期 Homo sapiens 同时代。], source: "John Hawks 等（2017）图 5，CC BY 4.0")
 
 #blist([
   *H. heidelbergensis*：非洲、欧洲，可能东亚。约 60–30 万年前。最著名于西欧遗骸。但该物种可能分布很广，同等时期相似特征化石在中国及南部和东部非洲发现。Heidelbergensis 混合早期和晚期古老特征，不清楚是非洲古老型与现代人类或尼安德特人的连接，还是进化旁支。非洲标本用名 *H. rhodesiensis*，但可能是同一物种。
@@ -82,7 +82,7 @@
 
 *解剖学现代人类：*
 
-#fig("3.53", image("../figures/fig3.53.png", width: 42%), [英国古老燧石手斧。这把可爱古斧约 40 万年，可能由 heidelbergensis 或早期尼安德特人制造。展现古老型 Homo 工艺。昵称“Big Boy”，长超过 25 cm，重近 1.5 kg。], source: "大英博物馆，CC BY-NC-SA 4.0")
+#fig("3.53", fitimg("figures/fig3.53.png", width: 42%), [英国古老燧石手斧。这把可爱古斧约 40 万年，可能由 heidelbergensis 或早期尼安德特人制造。展现古老型 Homo 工艺。昵称“Big Boy”，长超过 25 cm，重近 1.5 kg。], source: "大英博物馆，CC BY-NC-SA 4.0")
 
 #blist([
   *H. sapiens*：现代人类在非洲演化，现代特征化石约 20–30 万年前出现在摩洛哥、埃塞俄比亚和南非地点。化石也显示约 12 万年前解剖学现代人类进入阿拉伯半岛和中东。更远，有证据表明 5–7 万年前、也许早至 10 万年前人类居住欧洲、东亚和大洋洲#footnote[Hublin JJ, et al. *Nature*. 2017;546(7657):289-92 摩洛哥 Jebel Irhoud 化石约 30 万年前；Harvati K, et al. *Nature*. 2019 希腊 Apidima 化石约 21 万年前。]，#footnote[关于现代人类走出非洲时间和路线，见 Bergström A, et al. *Nature*. 2021;590(7845):229-37。]。但如我们将看到，遗传数据提示这些早期扩散者对现代人类群体贡献不显著。
@@ -90,7 +90,7 @@
 
 现在认识了主要角色，把它们画在地图上很有帮助：下面是过去 50 万年主要化石地点。我一直惊叹于直到非常晚近仍有惊人全球古人类多样性。
 
-#fig("3.54", image("../figures/fig3.54.png", width: 92%), [关键晚期古人类化石概览：(A) 0–50 万年前古老型 Homo；(B) 5 万年前之前 Homo sapiens。标为 Denisovans 的东亚化石是暂定。尼安德特人和 Denisovans 在过去 5 万年与现代人类群体混合，但更古老谱系 H. erectus、luzonensis、floresiensis 和 naledi 可能没有。非洲以外早期 H. sapiens 群体在 5 万年后很大程度上或完全被 sapiens 扩张取代。所示年龄非常近似。], source: "未发表图由 Clemens Weiß 善意提供，CC BY 4；部分基于 Anders Bergström 等（2021）图")
+#fig("3.54", fitimg("figures/fig3.54.png", width: 92%), [关键晚期古人类化石概览：(A) 0–50 万年前古老型 Homo；(B) 5 万年前之前 Homo sapiens。标为 Denisovans 的东亚化石是暂定。尼安德特人和 Denisovans 在过去 5 万年与现代人类群体混合，但更古老谱系 H. erectus、luzonensis、floresiensis 和 naledi 可能没有。非洲以外早期 H. sapiens 群体在 5 万年后很大程度上或完全被 sapiens 扩张取代。所示年龄非常近似。], source: "未发表图由 Clemens Weiß 善意提供，CC BY 4；部分基于 Anders Bergström 等（2021）图")
 
 本章余下部分聚焦从遗传数据了解这个故事#footnote[下一章涵盖古 DNA。现在有尼安德特人和 Denisovans 高质量基因组，但尚未能从其他古老谱系获得数据。]。
 
@@ -104,7 +104,7 @@
 
 第一种理论最突出由古人类学家 Milford Wolpoff 及同事在 1980–90 年代论证，称*多地区假说*（multiregional hypothesis）。Wolpoff 主张 *Homo erectus* 等早期古老化石与同地区现代形式之间有形态连续性，包括中国、欧洲和澳大拉西亚。基于此他写道：“多地区进化把所有现代群体追溯到至少一百万年前人类首次离开非洲时……现代人类起源于这些广泛分布的群体”#footnote[Wolpoff MH, et al. *One Hundred Years of Homosexuality* 等；见 Wolpoff 等（1984）。]。模型允许群体间基因流，使所有现代人类共享的关键遗传适应（如语言能力）在群体间传播。
 
-#fig("3.55", image("../figures/fig3.55.png", width: 80%), [人类起源模型。（不正确）多地区模型特征是局部遗传连续性：例如现代亚洲人来自亚洲 *Homo erectus*。在近期非洲起源模型中，有 2–3 次迁出非洲，所有现代人类共享非洲近期祖先。], source: "未发表图由 Alyssa Lyn Fortier 善意提供，CC BY 4")
+#fig("3.55", fitimg("figures/fig3.55.png", width: 80%), [人类起源模型。（不正确）多地区模型特征是局部遗传连续性：例如现代亚洲人来自亚洲 *Homo erectus*。在近期非洲起源模型中，有 2–3 次迁出非洲，所有现代人类共享非洲近期祖先。], source: "未发表图由 Alyssa Lyn Fortier 善意提供，CC BY 4")
 
 相反，*近期非洲起源模型*（Recent African Origin model）提出解剖学现代人类完全在非洲演化。在该模型中现代人类在过去 10 万年内走出非洲，扩散欧亚及其他地区时取代古老形式。
 
@@ -112,7 +112,7 @@
 
 下面可以看到 1991 年论文关键图：非洲人和非非洲人 mtDNA 序列变异推断树。分析提示两个关键点：(1) 树最深谱系在 MRCA 两侧都是非洲人，大多数非非洲多样性在受限支系中；(2) MRCA 时间约 20 万年前。
 
-#fig("3.56", image("../figures/fig3.56.png", width: 82%), [mtDNA 变异的近期非洲起源（1991）。135 种不同 mtDNA 类型从 189 个体采样得到的树。非洲人类型直端标记，非非洲人端框标记。树最深分叉在非洲人中，提示非洲共同祖先。], source: "Linda Vigilant 等（1991）图 3，经许可使用")
+#fig("3.56", fitimg("figures/fig3.56.png", width: 82%), [mtDNA 变异的近期非洲起源（1991）。135 种不同 mtDNA 类型从 189 个体采样得到的树。非洲人类型直端标记，非非洲人端框标记。树最深分叉在非洲人中，提示非洲共同祖先。], source: "Linda Vigilant 等（1991）图 3，经许可使用")
 
 作者正确解释这暗示所有人类近期非洲起源。特别是多地区模型有超过 100 万年强群体结构，难以与如此近期共同祖先调和；此外多地区模型预测最深谱系分裂应在不同地区之间，而不是全在非洲。
 
@@ -130,7 +130,7 @@ mtDNA 工作之后，另一个关键早期观察是遗传多样性在非洲最�
 
 2005 年 Sohini Ramachandran 及同事论文给出引人注目说明，他们计算了 HGDP 原住民群体短串联重复位点平均杂合度（面板 A）#footnote[Ramachandran S, et al. Support from the relationship of genetic and geographic distance in human populations for a serial founder effect originating in Africa. *PNAS*. 2005;102(44):15942-7。]：
 
-#fig("3.57", image("../figures/fig3.57.png", width: 86%), [遗传多样性降低、LD 随距非洲距离增加。A. HGDP 群体 STR 位点杂合度。距东非距离沿可能扩散路线测量；注意美洲原住民距离经白令海峡测量。B. 同一 HGDP 样本平均 LD，用相隔 10 kb SNP 对间 $r^2$ 衡量。], source: "修改自 Michael DeGiorgio 等（2009）图 1")
+#fig("3.57", fitimg("figures/fig3.57.png", width: 86%), [遗传多样性降低、LD 随距非洲距离增加。A. HGDP 群体 STR 位点杂合度。距东非距离沿可能扩散路线测量；注意美洲原住民距离经白令海峡测量。B. 同一 HGDP 样本平均 LD，用相隔 10 kb SNP 对间 $r^2$ 衡量。], source: "修改自 Michael DeGiorgio 等（2009）图 1")
 
 上图中 53 个人类群体遗传多样性变异的 85% 仅由距东非扩散距离解释。
 
@@ -142,7 +142,7 @@ Ramachandran 等用*连续奠基者模型*（serial founder model）解释。核
 
 一个例子显示于下面单个基因组区域（下面面板 A）。注意单倍型共享块在距非洲更远群体（图右侧）通常更长：
 
-#fig("3.58", image("../figures/fig3.58.png", width: 88%), [LD 随距非洲距离增加。A. 不同群体典型 330 kb 区域单倍型可视化。单倍型按行绘制，水平轴反映基因组位置；颜色表示单倍型共享，相似单倍型相邻。B. LD 衰减率（$4 N r$ 衡量）在班图（非洲）中远高于 Pima（美洲原住民），显示 32 个基因组区域。], source: "Don Conrad 等（2006）图 1a、4b")
+#fig("3.58", fitimg("figures/fig3.58.png", width: 88%), [LD 随距非洲距离增加。A. 不同群体典型 330 kb 区域单倍型可视化。单倍型按行绘制，水平轴反映基因组位置；颜色表示单倍型共享，相似单倍型相邻。B. LD 衰减率（$4 N r$ 衡量）在班图（非洲）中远高于 Pima（美洲原住民），显示 32 个基因组区域。], source: "Don Conrad 等（2006）图 1a、4b")
 
 本书后面讲全基因组关联研究时，会看到这些不同 LD 水平对我们检测和定位不同群体致病变异能力有重要后果。
 
@@ -154,7 +154,7 @@ Ramachandran 等用*连续奠基者模型*（serial founder model）解释。核
 
 总之：化石显示现代人类特征约 20–30 万年前出现在非洲。遗传数据显示过去 20 万年非洲深层结构，以及一次近期非洲起源在很大程度上取代了先前分布在欧亚大部分地区的古老型多样性。现代人类扩散时遇到晚期古老型——尼安德特人和 Denisovans——它们向现代非非洲人基因组贡献 1.5–5%#footnote[尼安德特人贡献约 2%；Denisovans 贡献大洋洲/巴布亚人约 3–5%，东亚人少量。]。
 
-#fig("3.59", image("../figures/fig3.59.png", width: 82%), [现代人类的全球扩散。最早具有现代特征的化石约 20–30 万年前出现在非洲。早期现代人类进入欧亚的扩散（12–5 万年前）很可能被 5 万年后一次主要扩散取代。箭头和混合事件精确位置一般不详。所有时间为近似。], source: "未发表图由 Alyssa Lyn Fortier 和 Clemens Weiß 善意提供，CC BY 4")
+#fig("3.59", fitimg("figures/fig3.59.png", width: 82%), [现代人类的全球扩散。最早具有现代特征的化石约 20–30 万年前出现在非洲。早期现代人类进入欧亚的扩散（12–5 万年前）很可能被 5 万年后一次主要扩散取代。箭头和混合事件精确位置一般不详。所有时间为近似。], source: "未发表图由 Alyssa Lyn Fortier 和 Clemens Weiß 善意提供，CC BY 4")
 
 我们还没怎么讲非洲内部发生什么。这是另一个迷人故事。但首先需要多说一点解释遗传数据的工具。
 
@@ -172,7 +172,7 @@ Ramachandran 等用*连续奠基者模型*（serial founder model）解释。核
 
 假设我们想用来自一个或多个群体的基因组序列推断群体历史。应如何分析数据？
 
-#fig("3.60", image("../figures/fig3.60.png", width: 60%), [两群体模型示例显示这类模型多复杂——包括群体大小、群体分裂时间、瓶颈大小、迁徙率 $m$ 以及每群体指数增长阶段（指定开始时间和增长率）参数——注意即使这个模型也肯定比现实简单。])
+#fig("3.60", fitimg("figures/fig3.60.png", width: 60%), [两群体模型示例显示这类模型多复杂——包括群体大小、群体分裂时间、瓶颈大小、迁徙率 $m$ 以及每群体指数增长阶段（指定开始时间和增长率）参数——注意即使这个模型也肯定比现实简单。])
 
 在群体遗传学中，我们有奢侈条件拥有定义明确的模型描述数据（基因组序列）如何由标准群体遗传过程——突变、漂变、重组——以及群体历史具体细节（古代群体大小、群体分裂时间、迁徙率）产生#footnote[关于带迁移和群体大小变化模型的系统发育推断，见 Rasmussen MD, et al. *PLoS Genetics*. 2014；以及 Gutenkunst RN, et al. *PLoS Genetics*. 2009。]。这意味着在复杂群体历史模型下模拟数据相对直接#footnote[模拟软件如 msprime、SLiM 使这容易实现。]。
 
@@ -180,7 +180,7 @@ Ramachandran 等用*连续奠基者模型*（serial founder model）解释。核
 
 要计算完整似然，我们需要能推断样本未知祖先重组图（ARG）#footnote[关于 ARG 推断的挑战与进展，见 Rasmussen 等（2014）；Speidel L, et al. *Nature*. 2024。]。记住 ARG 记录基因组每个位置的合并家系，以及不同家系如何由连锁粘在一起并被重组分开。关键的是，ARG 告诉我们过去不同时间群体内和群体间合并率，这些率反映古代群体大小、群体分裂时间和迁徙率。下面卡通显示基因组单个位置合并家系如何随群体历史变化：
 
-#fig("3.61", image("../figures/fig3.61.png", width: 76%), [祖先家系反映群体历史。例如近期分裂允许群体间近期合并（比较 A 与 B）；迁徙允许近期合并但速率较低（C）。单一位点信息很有限，但全基因组数据对历史非常有用。我们还可利用合并率随时间变化推断有效群体大小如何变化。为可视化，谱系若仅左群体末端祖先为蓝；仅右为红；两者为黑。])
+#fig("3.61", fitimg("figures/fig3.61.png", width: 76%), [祖先家系反映群体历史。例如近期分裂允许群体间近期合并（比较 A 与 B）；迁徙允许近期合并但速率较低（C）。单一位点信息很有限，但全基因组数据对历史非常有用。我们还可利用合并率随时间变化推断有效群体大小如何变化。为可视化，谱系若仅左群体末端祖先为蓝；仅右为红；两者为黑。])
 
 不幸的是，虽然模拟合并模型相对直接，在 ARG 下进行似然比较极其困难，尤其在大型数据中。
 
@@ -238,7 +238,7 @@ Ramachandran 等用*连续奠基者模型*（serial founder model）解释。核
 
 在 2011 年一篇了不起论文中，Heng Li 和 Richard Durbin 把逻辑翻转，关注能从单个二倍体基因组获得的信息，方法称为 *PSMC*（Pairwise Sequentially Markovian Coalescent）#footnote[Li H, Durbin R. Inference of human population history from individual whole-genome sequences. *Nature*. 2011;475(7357):493-6。]。关键洞见是单个基因组包含大量关于合并时间分布的信息，这反过来告诉我们很多群体历史。
 
-#fig("3.62", image("../figures/fig3.62.png", width: 72%), [极度濒危苏门答腊犀牛的 PSMC。PSMC 已成为许多物种重要分析工具。分析显示苏门答腊犀牛自末次冰期结束 1 万年前以来群体很小。典型 PSMC 图，时间对数尺度，最近时间在左。], source: "William Strien，CC BY 2.0；修改自 Herman Mays Jr 等（2017）图 1")
+#fig("3.62", fitimg("figures/fig3.62.png", width: 72%), [极度濒危苏门答腊犀牛的 PSMC。PSMC 已成为许多物种重要分析工具。分析显示苏门答腊犀牛自末次冰期结束 1 万年前以来群体很小。典型 PSMC 图，时间对数尺度，最近时间在左。], source: "William Strien，CC BY 2.0；修改自 Herman Mays Jr 等（2017）图 1")
 
 Li 和 Durbin 借鉴思想：如果知道成对合并时间分布，可推断很多群体历史。群体大小小时合并率倾向高，大时合并稀有。具体定义时间 $t$ 的合并率为时间 $t$ 瞬时合并率（假设此前未合并；如常向后度量时间）。
 
@@ -246,7 +246,7 @@ Li 和 Durbin 借鉴思想：如果知道成对合并时间分布，可推断很
 
 下一个洞见是这类信息记录在单个二倍体基因组中。基因组每个点母源与父源拷贝之间有随机合并时间——这些合并时间从总体合并时间分布抽取。沿染色体看是一系列未知合并时间：可以想象一段连续染色体共享同一共同祖先，然后另一块有不同时间不同共同祖先。连续块被历史重组事件分开。近期共同祖先块倾向长（重组时间少）且变异低（突变时间少），相比更古老共同祖先块#footnote[块长度与合并时间关系：近期合并块长且变异低，古老合并块短且变异高。]。
 
-#fig("3.63", image("../figures/fig3.63.png", width: 72%), [PSMC 示意概览。A. 二倍体基因组两条单倍型。杂合位点标出：祖先蓝、衍生红。B. 基因组一些片段有深合并时间：倾向短、杂合位点密度高。近期合并片段倾向长且杂合位点密度低。C. PSMC 用离散时间纪元模型拟合数据，每个纪元估计一个 $N_e$ 参数。有更多合并事件的纪元推断 $N_e$ 低。])
+#fig("3.63", fitimg("figures/fig3.63.png", width: 72%), [PSMC 示意概览。A. 二倍体基因组两条单倍型。杂合位点标出：祖先蓝、衍生红。B. 基因组一些片段有深合并时间：倾向短、杂合位点密度高。近期合并片段倾向长且杂合位点密度低。C. PSMC 用离散时间纪元模型拟合数据，每个纪元估计一个 $N_e$ 参数。有更多合并事件的纪元推断 $N_e$ 低。])
 
 为简化计算，PSMC 把时间分成一系列离散时间纪元。基于上面直觉，PSMC 用隐马尔可夫模型方法估计沿基因组合并时间。HMM 输入参数包括每个时间纪元 $(t_i, t_(i+1))$ 的合并率。这些参数通过最大化 PSMC 模型总体似然从数据估计：直观想象，若许多区域在纪元 $(t_i, t_(i+1))$ 合并，则 PSMC 推断该纪元合并率高（$N_e$ 低）。
 
@@ -254,7 +254,7 @@ Li 和 Durbin 借鉴思想：如果知道成对合并时间分布，可推断很
 
 下一图显示 PSMC 对来自多种群体人类基因组的典型应用：
 
-#fig("3.64", image("../figures/fig3.64.png", width: 88%), [人类群体中的 PSMC。A. 多种非洲群体估计的有效群体大小随时间变化，法国人对比。注意走出非洲瓶颈在法国人明显但非洲人缺失，以及约 25 万年前共享历史。B. 非非洲群体大小。注意约 6 万年前共享瓶颈。Mixe（黄），墨西哥原住民群体，显示约 1.5 万年前额外瓶颈，可能对应通过白令陆桥殖民美洲期间群体小。非常近期尺度（每图左侧）变异性既反映群体特异增长或收缩，也反映近期估计误差更高。], source: "修改自 Swapan Mallick 等（2016）图 2d、2f，经许可使用")
+#fig("3.64", fitimg("figures/fig3.64.png", width: 88%), [人类群体中的 PSMC。A. 多种非洲群体估计的有效群体大小随时间变化，法国人对比。注意走出非洲瓶颈在法国人明显但非洲人缺失，以及约 25 万年前共享历史。B. 非非洲群体大小。注意约 6 万年前共享瓶颈。Mixe（黄），墨西哥原住民群体，显示约 1.5 万年前额外瓶颈，可能对应通过白令陆桥殖民美洲期间群体小。非常近期尺度（每图左侧）变异性既反映群体特异增长或收缩，也反映近期估计误差更高。], source: "修改自 Swapan Mallick 等（2016）图 2d、2f，经许可使用")
 
 这些图说明几个重要特征：
 
@@ -268,19 +268,19 @@ Li 和 Durbin 借鉴思想：如果知道成对合并时间分布，可推断很
 
 然而你可能注意到近期人口增长信号在 PSMC 分析中比大样本基于 SFS 分析弱得多。这突出 PSMC 弱点：它倾向在最近时间纪元产生非常噪声大的估计。这是因为看一对基因组合并时，最近时间框架合并事件非常少，更早时期较多。
 
-#fig("3.65", image("../figures/fig3.65.png", width: 66%), [理论合并时间概率密度，$n=2$，恒定 $N_e = 20\,000$。])
+#fig("3.65", fitimg("figures/fig3.65.png", width: 66%), [理论合并时间概率密度，$n=2$，恒定 $N_e = 20\,000$。])
 
 但读者你可能会惊呼——“等等！合并概率不是在近期最高并随时间稳定下降吗？PSMC 不应该在近期表现更好吗？”确实合并率近期最高（Figure 3.65），但关键点是近期合并事件跨越染色体区域比古老事件大得多。所以虽然每单位时间参与非常近期合并事件的基因组比例更大，但独立事件更少，这增加估计噪声。此外，如果像许多人类群体有近期人口增长，合并率近期降低使问题更糟。自原始 PSMC 论文以来，已开发方法通过把样本增加到超过两条单倍型改善近期表现#footnote[如 MSMC：Schiffels S, Durbin R. *Nature Genetics*. 2014;46(8):919-25；以及 SMC++：Terhorst J, et al. *Nature Genetics*. 2017。]。
 
 到目前为止我们讨论 PSMC 作为测量同一群体一对单倍型合并强度的方法。但也可把相同概念应用于来自不同群体的单倍型对。2014 年 Stephan Schiffels 和 Richard Durbin 引入*相对交叉合并率*（relative cross coalescence rate），衡量来自不同群体两条谱系合并率相对于群体内平均率（定义为 <= 1）#footnote[Schiffels 和 Durbin（2014）。]。
 
-#fig("3.66", image("../figures/fig3.66.png", width: 66%), [逐渐分裂期间交叉合并。A. 假设群体模型：向过去回溯，两群体最初隔离；然后开始交换迁徙者（允许祖先谱系在群体间移动）；然后合并为单一祖先群体。B. 该模型下交叉合并率最初为 0（群体隔离时）；迁徙阶段较高；群体合并时为 1。注：这里现在放左侧以匹配 PSMC 图标准方向。])
+#fig("3.66", fitimg("figures/fig3.66.png", width: 66%), [逐渐分裂期间交叉合并。A. 假设群体模型：向过去回溯，两群体最初隔离；然后开始交换迁徙者（允许祖先谱系在群体间移动）；然后合并为单一祖先群体。B. 该模型下交叉合并率最初为 0（群体隔离时）；迁徙阶段较高；群体合并时为 1。注：这里现在放左侧以匹配 PSMC 图标准方向。])
 
 交叉合并率允许我们可视化过去群体合并过程：不交换迁徙者的两个群体交叉合并率应为零，而已完全合并为单一祖先群体的两个群体交叉合并率为一。
 
 下一图显示七对非非洲群体间交叉群体合并率（粗线）及假设瞬时群体分裂模拟率（浅线）：
 
-#fig("3.67", image("../figures/fig3.67.png", width: 82%), [非非洲群体交叉合并。实线显示群体对交叉合并率估计随距现在时间变化。颜色键在顶部。淡背景线显示瞬时分裂模拟数据估计交叉合并率（KYA 指示时间）。群体：Karitiana、Pima：南/北美洲原住民；Druze：中东；Sardinian：欧洲；Han：中国；Yakut：西伯利亚；Papuans：巴布亚新几内亚。], source: "Anders Bergström 等（2019）图 5b，CC BY-NC-ND 4.0")
+#fig("3.67", fitimg("figures/fig3.67.png", width: 82%), [非非洲群体交叉合并。实线显示群体对交叉合并率估计随距现在时间变化。颜色键在顶部。淡背景线显示瞬时分裂模拟数据估计交叉合并率（KYA 指示时间）。群体：Karitiana、Pima：南/北美洲原住民；Druze：中东；Sardinian：欧洲；Han：中国；Yakut：西伯利亚；Papuans：巴布亚新几内亚。], source: "Anders Bergström 等（2019）图 5b，CC BY-NC-ND 4.0")
 
 如上所示，模拟数据中交叉合并率从 0（不同群体）升到接近 1（单一祖先群体），以正确模拟分裂时间为中心，尽管实际信号在正确时间前后相邻时间箱有些涂抹。
 
@@ -296,7 +296,7 @@ Li 和 Durbin 借鉴思想：如果知道成对合并时间分布，可推断很
 
 非洲群体遗传学通过现代群体采样和有限古 DNA 结合研究#footnote[非洲古 DNA 研究相对有限，部分因 DNA 在热气候保存差；见 Schlebusch CM, et al. *Science*. 2017;358(6363):652-5。]。近期工作识别撒哈拉以南非洲至少四个主要祖源组，每个主要组内还有额外结构#footnote[关于北非结构见 Figure 3.15。]。四个组间分化时间都比任何非非洲群体间更古老！下面简述这些组。
 
-#fig("3.68", image("../figures/fig3.68.png", width: 82%), [Admixture 推断的非洲群体结构。A. 群体样本地图。颜色标签与右图一致。菱形表示古 DNA。B. 现代群体 Admixture 分析。顶部标签指示主要地理或民族志组；除少数例外大致对应 Admixture 聚类。], source: "修改自 Mário Vicente 和 Carina Schlebusch（2020）图 1，CC BY 4.0")
+#fig("3.68", fitimg("figures/fig3.68.png", width: 82%), [Admixture 推断的非洲群体结构。A. 群体样本地图。颜色标签与右图一致。菱形表示古 DNA。B. 现代群体 Admixture 分析。顶部标签指示主要地理或民族志组；除少数例外大致对应 Admixture 聚类。], source: "修改自 Mário Vicente 和 Carina Schlebusch（2020）图 1，CC BY 4.0")
 
 #blist([
   *南部非洲科伊桑狩猎采集者*（上图红色）。科伊桑（Khoe-San）指南部非洲卡拉哈里地区多个群体，正如我们将看到的，他们有所有人类群体中最深分裂日期。科伊桑语言大量使用“搭嘴”辅音#footnote[搭嘴语言相当了不起；如果不熟悉推荐搜索在线视频。]。
@@ -310,7 +310,7 @@ Li 和 Durbin 借鉴思想：如果知道成对合并时间分布，可推断很
 
 北非人（蓝）起源通常与撒哈拉以南非洲分开考虑，因为大部分祖源来自非非洲来源。除偶尔变绿时期外，撒哈拉沙漠长期是撒哈拉以南地区与北非间基因流主要屏障。摩洛哥古 DNA 工作表明大多数早期北非祖源来自东地中海非非洲来源；此外有与东非和西非相关的较小撒哈拉以南贡献#footnote[关于北非古 DNA，见 Fregel R, et al. *PNAS*. 2018；以及 van de Loosdrecht M, et al. *Science*. 2018。]。
 
-#fig("3.69", image("../figures/fig3.69.png", width: 58%), [近期非洲迁徙事件。蓝箭头显示从中东回迁非洲；灰/棕是沿萨赫勒迁移；灰箭头显示班图向南向东扩张；棕/蓝是携带中东混合的东非牧民扩散。], source: "Mário Vicente 和 Carina Schlebusch（2020）图 2b，CC BY 4.0")
+#fig("3.69", fitimg("figures/fig3.69.png", width: 58%), [近期非洲迁徙事件。蓝箭头显示从中东回迁非洲；灰/棕是沿萨赫勒迁移；灰箭头显示班图向南向东扩张；棕/蓝是携带中东混合的东非牧民扩散。], source: "Mário Vicente 和 Carina Schlebusch（2020）图 2b，CC BY 4.0")
 
 #subsec([近期群体移动与混合])
 
@@ -324,7 +324,7 @@ Li 和 Durbin 借鉴思想：如果知道成对合并时间分布，可推断很
 
 下一图显示几个非洲和非非洲群体交叉合并分析：
 
-#fig("3.70", image("../figures/fig3.70.png", width: 82%), [非洲群体及部分其他群体交叉合并。实色线对。淡背景线显示指示时间（KY）分裂模拟数据交叉合并率。群体：Biaka、Mbuti：中非狩猎采集者；Yoruba：西非；San：南部非洲科伊桑。非洲外：Han：中国；Neanderthals、Denisovans：古老型欧亚人。], source: "Anders Bergström 等（2019）图 5a，CC BY-NC-ND 4.0")
+#fig("3.70", fitimg("figures/fig3.70.png", width: 82%), [非洲群体及部分其他群体交叉合并。实色线对。淡背景线显示指示时间（KY）分裂模拟数据交叉合并率。群体：Biaka、Mbuti：中非狩猎采集者；Yoruba：西非；San：南部非洲科伊桑。非洲外：Han：中国；Neanderthals、Denisovans：古老型欧亚人。], source: "Anders Bergström 等（2019）图 5a，CC BY-NC-ND 4.0")
 
 如你所见，大多数群体对合并约 5 万年前开始，但持续远超过 20 万年前。这表明非洲存在长期群体结构#footnote[与上面非非洲群体图（Figure 3.67）形成对比，那里所有对到 5 万年前已超过 80%。]。
 
@@ -348,7 +348,7 @@ Li 和 Durbin 借鉴思想：如果知道成对合并时间分布，可推断很
 
 Aaron Ragsdale 及同事一个具体模型显示于此，但应提醒细节仍有大量不确定性#footnote[Ragsdale 等（2023）。]：
 
-#fig("3.71", image("../figures/fig3.71.png", width: 80%), [基于复合似然方法的非洲深层群体结构模型。注意 y 轴时间为对数尺度；该模型推断深层结构（“Stem 1”和“Stem 2”）延伸至 110 万年前。虽然 Stem 1 是所有群体主要祖先，Stem 2 对 Mende 分支贡献最大。注：箭头表示模型参数中的迁徙率。分析包括三个主要非洲谱系（中非狩猎采集者未显示）；Nama 是科伊桑群体；Vindija 是高质量尼安德特人基因组。为清晰原始论文更喜欢更复杂模型（未显示）。], source: "Aaron Ragsdale 等（2022）图 3A，CC BY-NC-ND 4.0")
+#fig("3.71", fitimg("figures/fig3.71.png", width: 80%), [基于复合似然方法的非洲深层群体结构模型。注意 y 轴时间为对数尺度；该模型推断深层结构（“Stem 1”和“Stem 2”）延伸至 110 万年前。虽然 Stem 1 是所有群体主要祖先，Stem 2 对 Mende 分支贡献最大。注：箭头表示模型参数中的迁徙率。分析包括三个主要非洲谱系（中非狩猎采集者未显示）；Nama 是科伊桑群体；Vindija 是高质量尼安德特人基因组。为清晰原始论文更喜欢更复杂模型（未显示）。], source: "Aaron Ragsdale 等（2022）图 3A，CC BY-NC-ND 4.0")
 
 这个模型说明上面描述的关键特征：非非洲人（这里由英国人代表）是东非人的侧分支；模型说明南非科伊桑、西非和东非之间更古老结构（中非人未显示但会是单独深分支）。
 

@@ -140,7 +140,7 @@
   for (name, (x, y, z)) in pts {
     let p = P(x, y, z)
     circle(p, radius: 0.055, fill: acc)
-    content((p.at(0) + 0.16, p.at(1) + 0.10), lab([$#name$], size: 6.4pt))
+    content((p.at(0) + 0.16, p.at(1) + 0.10), lab([#eval(name, mode: "math")], size: 6.4pt))
   }
   // 轴标签
   content((P(4.2, 0, 0).at(0) + 0.12, P(4.2, 0, 0).at(1) - 0.30), lab([第 1 变量], size: 6.4pt))
@@ -170,7 +170,7 @@
   )
   for (name, (x, y)) in pts {
     circle((x, y), radius: 0.07, fill: acc2)
-    content((x + 0.18, y + 0.12), lab([$#name$], size: 6.4pt))
+    content((x + 0.18, y + 0.12), lab([#eval(name, mode: "math")], size: 6.4pt))
   }
 }), width: 62%)
 
@@ -184,13 +184,13 @@
   let rpts = (("r_1", (-2.15, -0.65)), ("r_2", (-0.85, -0.25)), ("r_3", (-0.35, 0.55)), ("r_4", (0.35, 0.95)))
   for (name, (x, y)) in rpts {
     circle((x, y), radius: 0.065, fill: acc)
-    content((x - 0.12, y + 0.22), lab([$#name$], size: 6pt))
+    content((x - 0.12, y + 0.22), lab([#eval(name, mode: "math")], size: 6pt))
   }
   // 列点
   let cpts = (("c_1", (-0.25, -1.65)), ("c_2", (0.15, 2.55)), ("c_3", (1.65, 0.35)))
   for (name, (x, y)) in cpts {
     circle((x, y), radius: 0.065, fill: acc2)
-    content((x + 0.16, y + 0.08), lab([$#name$], size: 6pt))
+    content((x + 0.16, y + 0.08), lab([#eval(name, mode: "math")], size: 6pt))
   }
 }), width: 60%)
 

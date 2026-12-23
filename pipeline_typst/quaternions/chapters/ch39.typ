@@ -129,7 +129,7 @@ $ tau_1(hat(O)^1) = p r o d_p tau_(1,p)(hat(O)_p^1) = |d_F|^(-3/2) zeta_F(2)^(-1
 #eqn("39.2.7")[$tau_(1,infinity)(O^1 "∖" B_infinity^1) = d_F^(3/2) zeta_F(2) varphi(D).$]
 
 *39.2.8.* 一般而言，若 $cal(O) subset.eq cal(O)'$ 且 $cal(O)'$ 是极大序，则
-$ tau_1(cal(O)'^1) = [cal(O)'^1 : cal(O)^1] tau_1(cal(O)^1) $，
+$ tau_1(cal(O)'^1) = [cal(O)'^1 : cal(O)^1] tau_1(cal(O)^1) ，$
 因此同理有
 
 #eqn("39.2.9")[$tau_1^infinity(cal(O)^1 backslash B^1_infinity) = d_F^(3/2) zeta_F(2) phi(D) [cal(O)'^1 : cal(O)^1].$]

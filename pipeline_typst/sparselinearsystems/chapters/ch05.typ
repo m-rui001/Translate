@@ -318,9 +318,10 @@ $ L_(1:i-1, 1:i-1) y = A_(1:i-1, i) $
     draw.content((0.75, 3.08), text(size: 8pt)[$L_"diag"$])
     draw.content((3.0, 3.08), text(size: 8pt)[$L_"diag" quad L_"rect"$])
     draw.content((5.25, 3.08), text(size: 8pt)[$L_"diag" quad L_"dest"$])
-    draw.content((0.85, 0.4), text(size: 8pt, fill: luma(70))[$"factorize_block"$])
-    draw.content((3.1, 0.4), text(size: 8pt, fill: luma(70))[$"factorize_block"$（续）])
-    draw.content((5.35, 0.4), text(size: 8pt, fill: luma(70))[$"solve_block"$])
+    draw.content((1.02, 0.10), text(size: 7.2pt, fill: luma(70))[$"factorize_block"$])
+    draw.content((3.27, 0.26), text(size: 7.2pt, fill: luma(70))[$"factorize_block"$])
+    draw.content((3.27, -0.06), text(size: 7.2pt, fill: luma(70))[（续）])
+    draw.content((5.52, 0.10), text(size: 7.2pt, fill: luma(70))[$"solve_block"$])
   })
 }, width: 95%)
 

@@ -52,7 +52,7 @@ $upright(bold(z))^(*)$ 成为该约束优化最优值的必要条件是 $L$ 关�
 
 $x + y$ 的水平集是斜率为 $- 1$ 的直线，而约束要求解位于单位圆上。
 
-#ufig-box([#image("figures/lagrange_multipliers_unit_circle.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/lagrange_multipliers_unit_circle.svg", width: 80%)], caption: [单位圆约束与目标函数 $x + y$ 的等值线。])
 
 仅凭观察，我们就能确定最优解应为 $x = y = - sqrt(2) / 2 .$。下面我们用拉格朗日乘子法来验证能否得到同样的结果。
 
@@ -111,7 +111,7 @@ upright("subject to") quad & y - 2 b x + b^2 gt.eq 1\
 
 其中我们把 $y gt.eq x^2$ 写成半正定约束 $mat(delim: "[", y, x; x, 1) succ.curly.eq 0 .$（注：#super[†] 请注意，这个特定的 SDP 约束非常简单，其实也可以写成二阶锥约束。）
 
-#ufig-box([#image("data/sdp_relaxation_quadratic.svg", width: 80%)], caption: none)
+#ufig-box([#image("data/sdp_relaxation_quadratic.svg", width: 80%)], caption: [目标函数在 $a = 0.8$、$b = 0.5$ 时的优化景观。])
 
 我在图中画出了可行域，并用箭头标出了目标函数。可以看到，可行域是 $y = x^2$ 的上图与线性约束的交集。现在来看关键之处：对于线性目标函数，最优解（几乎）不会在非顶点处触及线性约束（这与线性规划中的经典图像有关）。具体到本例，只有当 $a = b \;$ 时约束 $y = x^2$ 才会不起作用；而对于其他任何目标函数，这个松弛都会给出 $y = x^2$，从而给出原问题的最优解。注意，我们同样也可以写成二次等式约束的形式。
 
@@ -189,7 +189,7 @@ upright("subject to") quad & upright(bold(x))^T upright(bold(x)) lt.eq 1 \, $)
 
 该函数有六个局部极小值，其中两个是全局极小值 \[336\]。
 
-#ufig-box([#image("figures/six_hump_camel.svg", width: 90%)], caption: none)
+#ufig-box([#image("figures/six_hump_camel.svg", width: 90%)], caption: [六峰骆驼函数（six-hump camel）的三维曲面与等高线。])
 
 通过构造一个简单的平方和优化问题，我们实际上可以求出这个函数的最小值（严格来说，这只是一个下界，但在本例以及许多情况下，这个下界出奇地紧）：
 
@@ -231,7 +231,7 @@ S-过程
 
 你脑海中应当呈现的画面是：一个定义在（多维）$z$ 上的非线性、可能非凸的目标函数，其中满足约束的 $z$ 取值构成其一个子集。
 
-#ufig-box([#image("figures/nonlinear_optimization_w_minima.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/nonlinear_optimization_w_minima.svg", width: 80%)], caption: [非线性优化问题的一维示意。红点表示局部极小值，蓝点表示最优解。])
 
 注意，极小值既可能源于目标函数导数为零，#emph[也可能]源于倾斜的目标函数受到约束的阻挡。
 
@@ -312,7 +312,7 @@ GCS 相对较新，但对于原始最短路径问题的整数规划形式，人�
 #ubox("例", [二维凸集图的一个例子])[
 我用各种不同的集合构建了一个二维的玩具 GCS 问题。通过求解凸松弛，我们可以得到总代价（路径长度）的下界。然后通过取整，我们可以找到一个可行解，它给出总代价的上界。由于二者在数值容差范围内相等，在这个问题中我们可以确认------甚至无需求解混合整数版本的问题------凸松弛是紧的。
 
-#ufig-box([#image("figures/gcs_2d.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/gcs_2d.svg", width: 80%)], caption: [二维图凸集（GCS）玩具问题：由多个凸集组成的可行域与求得的最优路径。])
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/optimization/gcs.ipynb")[在 Colab 中打开笔记本]
 ]

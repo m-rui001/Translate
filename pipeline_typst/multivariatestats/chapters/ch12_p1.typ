@@ -53,7 +53,8 @@
 对某些权函数 $eta_i$（$i = 1, 2$）成立。
 
 若观测来自 $pi_1$：$P_1 (X)$，则误分类的期望代价为 $q_1 P_1 (X) C(2 | 1) + q_2 P_2 (X) C(2 | 2) = q_1 P_1 (X) C(2 | 1)$，因为 $C(i | i) = 0$，$i = 1, 2$。类似地，把来自 $pi_2$：$P_2 (X)$ 的观测 $X$ 误分类的期望代价为 $q_2 P_2 (X) C(1 | 2)$。若 $P_1 (X)$ 是我们偏好的分布，则希望相关误分类期望代价较小，即
-#eqn("12.3.4", $ q_1 P_1 (X) C(2 | 1) < q_2 P_2 (X) C(1 | 2) quad "in" A_2 => (P_1 (X))/(P_2 (X)) < (q_2 C(1 | 2))/(q_1 C(2 | 1)) quad "in" A_2 quad "or" quad (P_1 (X))/(P_2 (X)) >= (q_2 C(1 | 2))/(q_1 C(2 | 1)) quad "in" A_1, $)
+#eqn("12.3.4", $ q_1 P_1 (X) C(2 | 1) < q_2 P_2 (X) C(1 | 2) quad "in" A_2 &=> (P_1 (X))/(P_2 (X)) < (q_2 C(1 | 2))/(q_1 C(2 | 1)) quad "in" A_2 quad "or" \
+    &quad (P_1 (X))/(P_2 (X)) >= (q_2 C(1 | 2))/(q_1 C(2 | 1)) quad "in" A_1, $)
 这与 (12.3.3) 中的规则相同，只需把 $q_1$ 替换为 $q_1 C(2 | 1)$，$q_2$ 替换为 $q_2 C(1 | 2)$。
 
 #heading(level: 3, outlined: true, bookmarked: true)[12.3.1　最佳程序]
@@ -101,14 +102,37 @@
 #exmp("12.3.2")[假设不涉及先验概率或代价。设在某诊所，顾客被接待前的等待时间取决于值班经理。若经理 $M_1$ 值班，期望等待时间为 10 分钟；若经理 $M_2$ 值班，期望等待时间为 5 分钟。假设等待时间服从指数分布，期望等待时间等于 $theta_i$，$i = 1, 2$。某天：(1) 一位顾客在被接待前等待了 6 分钟；(2) 三位顾客分别等待了 6、6 和 8 分钟。$M_1$ 与 $M_2$ 中谁那天可能值班？]
 
 #sol[(1) 此情形 $theta_1 = 10$，$theta_2 = 5$，总体为参数分别等于 $theta_1, theta_2$ 的指数分布。于是 $k = (theta_1 theta_2)/(theta_1 - theta_2) ln (theta_1)/(theta_2) = (10)(5)/(10 - 5) ln 2 = 10 ln 2$，$k/theta_1 = ln 2$，$k/theta_2 = 2 ln 2 = ln 4$，$e^(-k/theta_1) = e^(-ln 2) = 1/2 = 0.5$，$e^(-k/theta_2) = e^(-ln 4) = 1/4 = 0.25$。在 (1) 中，观测值 $x = 6 < 10(ln 2) = 10(0.69314718056) approx 6.9315$。因此把 $x$ 分类到 $M_2$，即经理 $M_2$ 那天可能值班。于是
-#ceq($ P(2 | 2, A) = "作出正确决策的概率" = integral_(x < k) P_2 (x) d x = integral_0^k P_2 (x) d x = integral_0^k 1/5 e^(-x/5) d x = 1 - e^(-ln 4) = 1 - 1/4 = 0.75; $)
-#ceq($ P(2 | 1, A) = "误分类或作出错误决策的概率" = integral_0^k P_1 (x) d x = integral_0^k 1/10 e^(-x/10) d x = 1 - e^(-k/10) = 1 - e^(-ln 2) = 1/2 = 0.5. $)
+#ceq($ P(2 | 2, A) &= "作出正确决策的概率" \
+    &= integral_(x < k) P_2 (x) d x \
+    &= integral_0^k P_2 (x) d x \
+    &= integral_0^k 1/5 e^(-x/5) d x \
+    &= 1 - e^(-ln 4) \
+    &= 1 - 1/4 \
+    &= 0.75; $)
+#ceq($ P(2 | 1, A) &= "误分类或作出错误决策的概率" \
+    &= integral_0^k P_1 (x) d x \
+    &= integral_0^k 1/10 e^(-x/10) d x \
+    &= 1 - e^(-k/10) \
+    &= 1 - e^(-ln 2) \
+    &= 1/2 \
+    &= 0.5. $)
 (2) 此时 $u = 6 + 6 + 8 = 20$，$n = 3$，$k_1 = (theta_1 theta_2)/(theta_1 - theta_2) ln [(theta_1)/(theta_2)]^n = (10)(5)/(10 - 5) 3 ln 5? $ 更正为 $= (theta_1 theta_2)/(theta_1 - theta_2) n ln (theta_1)/(theta_2) = 30 ln 2$。由于 $30 ln 2 approx 20.795$，而 $u$ 的观测值为 20，$u < k_1$，将样本分给 $pi_2$ 或 $P_2 (X)$ 或 $M_2$，且 $k_1/theta_2 = 30 ln 2/5 = 6 ln 2$，$k_1/theta_1 = 30 ln 2/10 = 3 ln 2$。因此
-#ceq($ P(2 | 2, A) = "作出正确分类决策的概率" = P r {u < k_1 | P_2 (X)} = integral_0^(k_1) (u^(n - 1))/(theta_2^n Gamma(n)) e^(-u/theta_2) d u = integral_0^(6 ln 2) (v^2 e^(-v))/(Gamma(3)) d v, quad Gamma(3) = 2! = 2. $)
+#ceq($ P(2 | 2, A) &= "作出正确分类决策的概率" \
+    &= P r {u < k_1 | P_2 (X)} \
+    &= integral_0^(k_1) (u^(n - 1))/(theta_2^n Gamma(n)) e^(-u/theta_2) d u \
+    &= integral_0^(6 ln 2) (v^2 e^(-v))/(Gamma(3)) d v, quad Gamma(3) \
+    &= 2! \
+    &= 2. $)
 分部积分得 $integral v^2 e^(-v) d v = -[v^2 + 2v + 2] e^(-v)$。于是
-#ceq($ 1/2 integral_0^(6 ln 2) v^2 e^(-v) d v = -1/2 {[v^2 + 2v + 2] e^(-v)}_0^(6 ln 2) = 1 - 1/2 [(6 ln 2)^2 + 2(6 ln 2) + 2] e^(-6 ln 2) = 1 - 1/64 [(6 ln 2)^2/2 + 6 ln 2 + 1] approx 1 - [13.797]/64? $)
+#ceq($ 1/2 integral_0^(6 ln 2) v^2 e^(-v) d v &= -1/2 {[v^2 + 2v + 2] e^(-v)}_0^(6 ln 2) \
+    &= 1 - 1/2 [(6 ln 2)^2 + 2(6 ln 2) + 2] e^(-6 ln 2) \
+    &= 1 - 1/64 [(6 ln 2)^2/2 + 6 ln 2 + 1] approx 1 - [13.797]/64? $)
 更直接地，代入 $6 ln 2$ 得 $approx 0.785$，以及
-#ceq($ P(2 | 1, A) = "误分类概率" = integral_0^(k_1) P_1 (X) d X = 1/2 integral_0^(3 ln 2) v^2 e^(-v) d v = -1/2 [v^2 + 2v + 2] e^(-v)|_0^(3 ln 2) = 1 - 1/8 [(3 ln 2)^2 + 2(3 ln 2) + 2]? approx 0.485. $)
+#ceq($ P(2 | 1, A) &= "误分类概率" \
+    &= integral_0^(k_1) P_1 (X) d X \
+    &= 1/2 integral_0^(3 ln 2) v^2 e^(-v) d v \
+    &= -1/2 [v^2 + 2v + 2] e^(-v)|_0^(3 ln 2) \
+    &= 1 - 1/8 [(3 ln 2)^2 + 2(3 ln 2) + 2]? approx 0.485. $)
 ]
 
 #exmp("12.3.3")[设两个总体 $pi_1$ 与 $pi_2$ 为单变量正态总体，均值分别为 $mu_1$ 与 $mu_2$，方差同为 $sigma^2$，即 $P_1 (x): N_1 (mu_1, sigma^2)$，$P_2 (x): N_1 (mu_2, sigma^2)$。设从这些总体抽取观测的先验概率分别为 $q_1 = 1/2$ 与 $q_2 = 1/2$，误分类的代价或损失为 $C(1 | 2) = C(2 | 1)$。确定误分类区域及相应误分类概率，若 (1) 有单个观测 $x$ 可用；(2) 有来自 $pi_1$ 或 $pi_2$ 的 iid 观测 $x_1, dots, x_n$ 可用。]
@@ -140,11 +164,19 @@
 #exmp("12.3.4")[假设不涉及先验概率或代价。农民种植一种称为木薯的块根作物。农民 $F_1$ 施用标准肥料以增强木薯植株生长，而农民 $F_2$ 不施任何肥料，让植株自然生长。收获时，将木薯植株连同附着在茎基部的全部块根拔出；茎的上部被切掉，下部连同块根出售。每株块根产量 $x$ 通过称量带块根的茎下部来测量。根据以往经验，对 $F_1$ 型农场，$x$ 服从均值 $mu_1 = 5$、方差 $sigma^2 = 1$ 的正态分布，即 $x ~ N_1 (mu_1 = 5, sigma^2 = 1) | F_1$；对 $F_2$ 型农场，$x ~ N_1 (mu_2 = 3, sigma^2 = 1) | F_2$，重量以千克计。一位路边小贩出售木薯，其货源或来自 $F_1$ 型农场，或来自 $F_2$ 型农场，而非两者兼有。一位顾客挑选了 (1) 一根带块根的茎，重 4.2 kg；(2) 四根茎的随机样本，分别重 6、4、3 和 5 kg。你将把 (1) 和 (2) 中的观测分类到哪类农场？]
 
 #sol[(1) 决策基于 $k = 1/2 (mu_1 + mu_2) = 1/2 (5 + 3) = 4$。此情形决策规则 $A = (A_1, A_2)$ 满足（对 $mu_1 > mu_2$）$A_1: x >= k$，$A_2: x < k$。注意 $(k - mu_1)/sigma = k - mu_1 = 4 - 5 = -1$，$(k - mu_2)/sigma = (4 - 3) = 1$。由于观测 $x = 4.2 > 4 = k$，将 $x$ 分类到 $P_1 (X): N_1 (mu_1, 1)$。此外
-#ceq($ P(1 | 1, A) = "作出正确分类决策的概率" = P r {x >= k | P_1 (x)} = integral_k^infinity (e^(-1/2 (x - mu_1)^2))/sqrt(2 pi) d x = integral_(-1)^infinity (e^(-u^2/2))/sqrt(2 pi) d u = 0.5 + integral_0^1 (e^(-u^2/2))/sqrt(2 pi) d u approx 0.84, $)
+#ceq($ P(1 | 1, A) &= "作出正确分类决策的概率" \
+    &= P r {x >= k | P_1 (x)} \
+    &= integral_k^infinity (e^(-1/2 (x - mu_1)^2))/sqrt(2 pi) d x \
+    &= integral_(-1)^infinity (e^(-u^2/2))/sqrt(2 pi) d u \
+    &= 0.5 + integral_0^1 (e^(-u^2/2))/sqrt(2 pi) d u approx 0.84, $)
 且
 #ceq($ P(1 | 2, A) = "误分类概率" = P r {x >= k | P_2 (x)} = integral_k^infinity (e^(-1/2 (x - mu_2)^2))/sqrt(2 pi) d x = integral_1^infinity (e^(-u^2/2))/sqrt(2 pi) d u approx 0.16. $)
 (2) 此情形 $overline(x) = 1/4 (6 + 4 + 3 + 5) = 4.5$，$n = 4$，$overline(x) ~ N(mu_i, 1/n)$，$i = 1, 2$，$(k - mu_1)/(sigma/sqrt(n)) = 2(4 - 5) = -2$，$(k - mu_2)/(sigma/sqrt(n)) = 2(4 - 3) = 2$。由于观测 $overline(x) = 4.5 > 4 = k$，将样本分给 $P_1 (X): N(mu_1, 1)$，准则为 $A_1: overline(x) >= k$，$A_2: overline(x) < k$。此外
-#ceq($ P(1 | 1, A) = "正确分类的概率" = P r {overline(x) >= k | P_1 (X)} = integral_k^infinity (sqrt(n))/(sqrt(2 pi)) e^(-n/2 (overline(x) - mu_1)^2) d overline(x) = integral_(-2)^infinity (e^(-u^2/2))/sqrt(2 pi) d u = 0.5 + integral_0^2 (e^(-u^2/2))/sqrt(2 pi) d u approx 0.98, $)
+#ceq($ P(1 | 1, A) &= "正确分类的概率" \
+    &= P r {overline(x) >= k | P_1 (X)} \
+    &= integral_k^infinity (sqrt(n))/(sqrt(2 pi)) e^(-n/2 (overline(x) - mu_1)^2) d overline(x) \
+    &= integral_(-2)^infinity (e^(-u^2/2))/sqrt(2 pi) d u \
+    &= 0.5 + integral_0^2 (e^(-u^2/2))/sqrt(2 pi) d u approx 0.98, $)
 且
 #ceq($ P(1 | 2, A) = "误分类概率" = P r {overline(x) >= k | P_2 (X)} = integral_k^infinity (sqrt(n))/(sqrt(2 pi)) e^(-n/2 (overline(x) - mu_2)^2) d overline(x) = integral_2^infinity (e^(-u^2/2))/sqrt(2 pi) d u approx 0.023. $)
 ]
@@ -156,14 +188,22 @@
 考虑不等式
 #ceq($ (P_1 (X))/(P_2 (X)) >= (C(1 | 2) q_2)/(C(2 | 1) q_1) = 1 => e^(-1/2 [(X - mu^((1)))' Sigma^(-1) (X - mu^((1))) - (X - mu^((2)))' Sigma^(-1) (X - mu^((2)))]) >= 1. $)
 取对数，有
-#ceq($ -1/2 [(X - mu^((1)))' Sigma^(-1) (X - mu^((1))) - (X - mu^((2)))' Sigma^(-1) (X - mu^((2)))] >= 0 => (mu^((1)) - mu^((2)))' Sigma^(-1) X - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) >= 0. $)
+#ceq($ -1/2 [(X - mu^((1)))' Sigma^(-1) (X - mu^((1))) - (X - mu^((2)))' Sigma^(-1) (X - mu^((2)))] >= 0 &=> (mu^((1)) - mu^((2)))' Sigma^(-1) X \
+    &quad - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) >= 0. $)
 令
 #eqn("12.3.7", $ u = (mu^((1)) - mu^((2)))' Sigma^(-1) X - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))). $)
 则 $u$ 服从单变量正态分布，因为它是 $X$（$p$ 元正态）各分量的线性函数。因此
-#eqn("12.3.8", $ "Var"(u) = "Var"[(mu^((1)) - mu^((2)))' Sigma^(-1) X] = (mu^((1)) - mu^((2)))' Sigma^(-1) "Cov"(X) Sigma^(-1) (mu^((1)) - mu^((2))) = (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) = Delta^2, $)
+#eqn("12.3.8", $ "Var"(u) &= "Var"[(mu^((1)) - mu^((2)))' Sigma^(-1) X] \
+    &= (mu^((1)) - mu^((2)))' Sigma^(-1) "Cov"(X) Sigma^(-1) (mu^((1)) - mu^((2))) \
+    &= (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) \
+    &= Delta^2, $)
 其中 $Delta^2$ 是 Mahalanobis 距离。$u$ 在 $pi_1$ 与 $pi_2$ 下的均值分别为
-#eqn("12.3.9", $ EE(u) | pi_1 = (mu^((1)) - mu^((2)))' Sigma^(-1) EE(X) | pi_1 - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) = 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) = 1/2 Delta^2, $)
-#eqn("12.3.10", $ EE(u) | pi_2 = (mu^((1)) - mu^((2)))' Sigma^(-1) mu^((2)) - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) = 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((2)) - mu^((1))) = -1/2 Delta^2, $)
+#eqn("12.3.9", $ EE(u) | pi_1 &= (mu^((1)) - mu^((2)))' Sigma^(-1) EE(X) | pi_1 - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) \
+    &= 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) \
+    &= 1/2 Delta^2, $)
+#eqn("12.3.10", $ EE(u) | pi_2 &= (mu^((1)) - mu^((2)))' Sigma^(-1) mu^((2)) - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2))) \
+    &= 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((2)) - mu^((1))) \
+    &= -1/2 Delta^2, $)
 于是
 #eqn("12.3.11", $ u ~ N_1 (1/2 Delta^2, Delta^2) quad "under" pi_1, quad u ~ N_1 (-1/2 Delta^2, Delta^2) quad "under" pi_2. $)
 因此误分类区域为

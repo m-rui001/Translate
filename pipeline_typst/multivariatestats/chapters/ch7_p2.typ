@@ -46,7 +46,9 @@
 注意到与 (7.2.16) 相比，被积函数中的唯一变化是把 $gamma$ 替换为 $gamma + h$。因此结果可由归一化常数 $c_10$ 得到，答案为
 #eqn("7.2.23", $ EE[|A X B X'|^h] = [a (1 - alpha)]^(-p h) (Gamma_p (gamma + q/2 + h))/(Gamma_p (gamma + q/2)) (Gamma_p (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2))/(Gamma_p (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2 + h)) $)
 对 $Re (gamma + q/2 + h) > (p - 1)/2$，$a > 0$，$alpha < 1$。因此
-#eqn("7.2.24", $ EE[|a (1 - alpha) A X B X'|^h] = (Gamma_p (gamma + q/2 + h))/(Gamma_p (gamma + q/2)) (Gamma_p (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2))/(Gamma_p (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2 + h)) = product_(j=1)^p (Gamma (gamma + q/2 - (j - 1)/2 + h))/(Gamma (gamma + q/2 - (j - 1)/2)) (Gamma (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2 - (j - 1)/2))/(Gamma (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2 - (j - 1)/2 + h)) = product_(j=1)^p EE[y_j^h] $)
+#eqn("7.2.24", $ EE[|a (1 - alpha) A X B X'|^h] &= (Gamma_p (gamma + q/2 + h))/(Gamma_p (gamma + q/2)) (Gamma_p (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2))/(Gamma_p (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2 + h)) \
+    &= product_(j=1)^p (Gamma (gamma + q/2 - (j - 1)/2 + h))/(Gamma (gamma + q/2 - (j - 1)/2)) (Gamma (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2 - (j - 1)/2))/(Gamma (gamma + q/2 + eta/(1 - alpha) + (p + 1)/2 - (j - 1)/2 + h)) \
+    &= product_(j=1)^p EE[y_j^h] $)
 其中 $y_j$ 是参数为 $(gamma + q/2 - (j - 1)/2, eta/(1 - alpha) + (p + 1)/2)$ 的实标量 1 型 beta 随机变量，$j = 1, dots, p$，且各 $y_j$ 相互独立。因此有结构关系
 #eqn("7.2.25", $ |a (1 - alpha) A X B X'| = y_1 dots.c y_p. $)
 对模型 (7.2.17) 同样处理，有
@@ -64,9 +66,13 @@
 对 $b > 0$，$B = B' > O$，$a > 0$，$eta > 0$，$gamma + q/2 > 0$，$-infinity < x_j < infinity$，$j = 1, dots, q$，$1 - a (1 - alpha) b X B X' > 0$，$alpha < 1$，且在别处 $f_12 = 0$。注意
 #ceq($ X B X' = (x_1, dots, x_q) B mat(x_1; dots.v; x_q) $)
 是实二次型，其相关矩阵 $B$ 正定。令 $1 times q$ 向量 $Y = X B^(1/2)$，当 $alpha < 1$ 时 $Y$ 的密度为
-#eqn("7.2.30", $ f_13 (Y) d Y = b^(gamma + q/2) [a (1 - alpha)]^(gamma + q/2) (Gamma (q/2))/pi^(q/2) (Gamma (gamma + q/2 + eta/(1 - alpha) + 1))/(Gamma (gamma + q/2) Gamma (eta/(1 - alpha) + 1)) times [(y_1^2 + dots.c + y_q^2)]^gamma [1 - a (1 - alpha) b (y_1^2 + dots.c + y_q^2)]^(eta/(1 - alpha)) d Y $)
+#eqn("7.2.30", $ &f_13 (Y) d Y \
+    &= b^(gamma + q/2) [a (1 - alpha)]^(gamma + q/2) (Gamma (q/2))/pi^(q/2) (Gamma (gamma + q/2 + eta/(1 - alpha) + 1))/(Gamma (gamma + q/2) Gamma (eta/(1 - alpha) + 1)) \
+    &quad times [(y_1^2 + dots.c + y_q^2)]^gamma [1 - a (1 - alpha) b (y_1^2 + dots.c + y_q^2)]^(eta/(1 - alpha)) d Y $)
 对 $b > 0$，$gamma + q/2 > 0$，$eta > 0$，$-infinity < y_j < infinity$，$j = 1, dots, q$，$1 - a (1 - alpha) b (y_1^2 + dots.c + y_q^2) > 0$，且在别处 $f_13 = 0$；我们称其为路径广义形式下实多元 gamma 密度的标准形式，当 $gamma = 1$ 时，它就是标准多元情形下 Maxwell-Boltzmann 密度的实路径广义形式。当 $alpha > 1$ 时，实多元 gamma 密度与 Maxwell-Boltzmann 密度的相应标准形式为
-#eqn("7.2.31", $ f_14 (Y) d Y = b^(gamma + q/2) [a (alpha - 1)]^(gamma + q/2) (Gamma (q/2))/pi^(q/2) (Gamma (eta/(alpha - 1)))/(Gamma (gamma + q/2) Gamma (eta/(alpha - 1) - gamma - q/2)) times [(y_1^2 + dots.c + y_q^2)]^gamma [1 + a (alpha - 1) b (y_1^2 + dots.c + y_q^2)]^(-eta/(alpha - 1)) d Y $)
+#eqn("7.2.31", $ &f_14 (Y) d Y \
+    &= b^(gamma + q/2) [a (alpha - 1)]^(gamma + q/2) (Gamma (q/2))/pi^(q/2) (Gamma (eta/(alpha - 1)))/(Gamma (gamma + q/2) Gamma (eta/(alpha - 1) - gamma - q/2)) \
+    &quad times [(y_1^2 + dots.c + y_q^2)]^gamma [1 + a (alpha - 1) b (y_1^2 + dots.c + y_q^2)]^(-eta/(alpha - 1)) d Y $)
 对 $b > 0$，$gamma + q/2 > 0$，$a > 0$，$eta > 0$，$eta/(alpha - 1) - gamma - q/2 > 0$，$-infinity < y_j < infinity$，$j = 1, dots, q$，且在别处 $f_14 = 0$。我们称其为 $alpha > 1$ 时的路径广义实多元 gamma 密度；当 $gamma = 1$ 时，它是 $alpha > 1$ 时实路径扩展 Maxwell-Boltzmann 密度的标准形式。注意当 (7.2.30) 中 $alpha -> 1^-$ 且 (7.2.31) 中 $alpha -> 1^+$ 时，有
 #eqn("7.2.32", $ f_15 (Y) d Y = b^(gamma + q/2) (a eta)^(gamma + q/2) (Gamma (q/2))/(pi^(q/2) Gamma (gamma + q/2)) times [(y_1^2 + dots.c + y_q^2)]^gamma e^(-a eta b (y_1^2 + dots.c + y_q^2)) d Y $)
 对 $b > 0$，$a > 0$，$eta > 0$，$gamma + q/2 > 0$，且在别处 $f_15 = 0$；当 $gamma = 1$ 时，它就是标准形式下的实多元 Maxwell-Boltzmann 密度。由 (7.2.30)、(7.2.31) 以及由此得到的 (7.2.32)，可通过一般极坐标变换或变量变换方法（即从 $d Y$ 过渡到 $d S$，$S = Y Y'$，$Y$ 为 $1 times p$）得到 $u = y_1^2 + dots.c + y_q^2$ 的密度。于是 $alpha < 1$ 情形 $u$ 的密度为
@@ -80,7 +86,9 @@
 对 $a > 0$，$b > 0$，$eta > 0$，$u >= 0$，且在别处 $f_18 = 0$。当 $gamma = 1/2$ 时，就是相应的 Rayleigh 情形。
 
 在 (7.2.32) 中令 $gamma = 1$、$q = 1$，有
-#eqn("7.2.36", $ f_19 (y_1) = (b^(3/2))/(Gamma (gamma + 1/2)) (y_1^2)^gamma e^(-b y_1^2) = (2 b^(3/2))/sqrt(pi) y_1^2 e^(-b y_1^2), quad -infinity < y_1 < infinity, quad b > 0; quad = (4 b^(3/2))/sqrt(pi) y_1^2 e^(-b y_1^2), quad 0 <= y_1 < infinity, quad b > 0, $)
+#eqn("7.2.36", $ f_19 (y_1) &= (b^(3/2))/(Gamma (gamma + 1/2)) (y_1^2)^gamma e^(-b y_1^2) \
+    &= (2 b^(3/2))/sqrt(pi) y_1^2 e^(-b y_1^2), quad  - infinity < y_1 < infinity, quad b > 0; quad \
+    &= (4 b^(3/2))/sqrt(pi) y_1^2 e^(-b y_1^2), quad 0 <= y_1 < infinity, quad b > 0, $)
 且在别处 $f_19 = 0$。这就是实 Maxwell-Boltzmann 情形。对 Rayleigh 情形，在 (7.2.32) 中令 $gamma = 1/2$、$p = 1$、$q = 1$，得到如下密度：
 #eqn("7.2.37", $ f_20 (y_1) = b (y_1^2)^(1/2) e^(-b y_1^2), quad -infinity < y_1 < infinity, quad b > 0; quad = 2 b |y_1| e^(-b y_1^2), quad 0 <= y_1 < infinity, quad b > 0, $)
 且在别处 $f_20 = 0$。
@@ -174,7 +182,10 @@
 #heading(level: 3, outlined: true, bookmarked: true)[7.2a.5　复域中的 Maxwell-Boltzmann 情形与 Rayleigh 情形]
 
 Maxwell-Boltzmann 情形与 Rayleigh 情形的复域对应物在文献中可能尚未出现。它们的密度可由 (7.2a.8) 推出。在 (7.2a.8) 中令 $p = 1$、$q = 1$，有
-#eqn("7.2a.18", $ tilde(f)_8 (tilde(y)_1) = (b^(gamma + 1))/(pi tilde(Gamma) (gamma + 1)) [|tilde(y)_1|^2]^gamma e^(-b |tilde(y)_1|^2), quad tilde(y)_1 = y_11 + i y_12, quad i = sqrt(-1), quad = (b^(gamma + 1))/(pi tilde(Gamma) (gamma + 1)) [y_11^2 + y_12^2]^gamma e^(-b (y_11^2 + y_12^2)) $)
+#eqn("7.2a.18", $ tilde(f)_8 (tilde(y)_1) &= (b^(gamma + 1))/(pi tilde(Gamma) (gamma + 1)) [|tilde(y)_1|^2]^gamma e^(-b |tilde(y)_1|^2), quad tilde(y)_1 \
+    &= y_11 + i y_12, quad i \
+    &= sqrt(-1), quad \
+    &= (b^(gamma + 1))/(pi tilde(Gamma) (gamma + 1)) [y_11^2 + y_12^2]^gamma e^(-b (y_11^2 + y_12^2)) $)
 对 $b > 0$，$Re (gamma + 1) > 0$，$-infinity < y_(1 j) < infinity$，$j = 1, 2$，且在别处 $tilde(f)_8 = 0$。可取 $gamma = 1$ 为 Maxwell-Boltzmann 情形、$gamma = 1/2$ 为 Rayleigh 情形。于是当 $gamma = 1$ 时，有
 #ceq($ tilde(f)_9 (tilde(y)_1) = (b^2)/pi |tilde(y)_1|^2 e^(-b |tilde(y)_1|^2), quad tilde(y)_1 = y_11 + i y_12, $)
 对 $b > 0$，$-infinity < y_(1 j) < infinity$，$j = 1, 2$，且在别处 $tilde(f)_9 = 0$。注意实情形中 $y_12 = 0$，因此 $tilde(f)_6$ 的函数部分变为 $y_11^2 e^(-b y_11^2)$（$-infinity < y_11 < infinity$）。然而实情形与复情形的归一化常数是在不同区域上计算的。注意到与 (7.2a.18) 对应，实情形的归一化常数为 $b^(gamma + 1/2)/[pi^(1/2) Gamma (gamma + 1/2)]$。因此归一化常数需分别计算。考虑积分
@@ -182,7 +193,9 @@ Maxwell-Boltzmann 情形与 Rayleigh 情形的复域对应物在文献中可能�
 因此
 #eqn("7.2a.19", $ f_10 (y_11) = (2 b^(3/2))/sqrt(pi) y_11^2 e^(-b y_11^2), quad -infinity < y_11 < infinity, quad b > 0; quad = (4 b^(3/2))/sqrt(pi) y_11^2 e^(-b y_11^2), quad 0 <= y_11 < infinity, quad b > 0, $)
 且在别处 $f_10 = 0$。这就是实 Maxwell-Boltzmann 情形。对 Rayleigh 情形，在 (7.2a.18) 中令 $gamma = 1/2$，得
-#eqn("7.2a.20", $ tilde(f)_11 (tilde(y)_1) = (b^(3/2))/(pi Gamma (3/2)) [|tilde(y)_1|^2]^(1/2) e^(-b |tilde(y)_1|^2), quad b > 0, quad = (2 b^(3/2))/pi^(3/2) [y_11^2 + y_12^2]^(1/2) e^(-b (y_11^2 + y_12^2)), quad -infinity < y_(1 j) < infinity, quad j = 1, 2, quad b > 0, $)
+#eqn("7.2a.20", $ tilde(f)_11 (tilde(y)_1) &= (b^(3/2))/(pi Gamma (3/2)) [|tilde(y)_1|^2]^(1/2) e^(-b |tilde(y)_1|^2), quad b > 0, quad \
+    &= (2 b^(3/2))/pi^(3/2) [y_11^2 + y_12^2]^(1/2) e^(-b (y_11^2 + y_12^2)), quad  - infinity < y_(1 j) < infinity, quad j \
+    &= 1, 2, quad b > 0, $)
 且在别处 $tilde(f)_11 = 0$。于是对 $y_12 = 0$，$tilde(f)_11$ 的函数部分为 $|y_11| e^(-b y_11^2)$，$-infinity < y_11 < infinity$。对 $y_11$ 的积分给出
 #ceq($ integral_(-infinity)^infinity |y_11| e^(-b y_11^2) d y_11 = 2 integral_0^infinity y_11 e^(-b y_11^2) d y_11 = b^(-1). $)
 因此在 Rayleigh 情形，

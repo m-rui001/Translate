@@ -21,7 +21,7 @@
   [除上面提供的 Walsh et al. (2019) 和 Walsh et al. (2015) 外，既往海冰变率还可见：Fetterer, F., Knowles, K., Meier, W.N., Savoie, M., & Windnagel, A.K. (2017). Sea Ice Index, Version 3. Boulder, Colorado USA. NSIDC: National Snow and Ice Data Center……],
   [美国政府全球变化研究计划（2023 年 6 月 10 日访问）。海平面上升. U.S. Global Change Research Program, https://www.globalchange.gov/browse/indicators/global-sea-level-rise，来自 EPA, 2022……],
   [Lindsay, R., (2022). Climate Change: Global Sea Level. Climate.gov. https://www.climate.gov/news-features/understanding-climate/climate-change-global-sea-level.],
-  [今天大约有 20 万条冰川（估计随定义而异），覆盖超过 726×10^{3} 平方千米；若全部融化，将导致不到 0.5 米海平面上升。今天有两个冰盖——格陵兰冰盖和南极冰盖——分别覆盖约 1.7×10^{6} 和 14×10^{6} 平方千米。以每年吉吨（1 Gt = 10 亿 [1×10^{9}] 吨）计量的冰川陆冰质量融化，对全球海洋面积 361×10^{6} 平方千米，可换算为每年毫米海平面上升：约 360 Gt 融冰产生 1 毫米全球海平面上升。作为把冰盖质量平衡损失与观测海平面上升联系起来的例子，总贡献……],
+  [今天大约有 20 万条冰川（估计随定义而异），覆盖超过 726×10³ 平方千米；若全部融化，将导致不到 0.5 米海平面上升。今天有两个冰盖——格陵兰冰盖和南极冰盖——分别覆盖约 1.7×10⁶ 和 14×10⁶ 平方千米。以每年吉吨（1 Gt = 10 亿 [1×10⁹] 吨）计量的冰川陆冰质量融化，对全球海洋面积 361×10⁶ 平方千米，可换算为每年毫米海平面上升：约 360 Gt 融冰产生 1 毫米全球海平面上升。作为把冰盖质量平衡损失与观测海平面上升联系起来的例子，总贡献……],
   [见 Felis (2020).],
   [\*Data sources\*: Brohan et al. (2006), Kerr (2000), Mann et al. (2009), Mann (2008), Mantua et al. (1997).],
   [Tierney et al. (2015).],

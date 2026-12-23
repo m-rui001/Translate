@@ -26,15 +26,15 @@ $P_nu^0$ 的密度除了将 $p_(a_t)$ 替换为 $p_(a_t)^0$ 以外完全相同�
 
 并且
 
-#ceq($ E_nu log frac(p_(A_t)^0(X_t), p_(A_t)(X_t)) = E_nu E_nu [ log frac(p_(A_t)^0(X_t), p_(A_t)(X_t)) | A_t ]) = E_nu D(P_(A_t), P_(A_t)^0) $)
+#ceq($ E_nu log frac(p_(A_t)^0(X_t), p_(A_t)(X_t)) = E_nu E_nu [ log frac(p_(A_t)^0(X_t), p_(A_t)(X_t)) | A_t ] = E_nu D(P_(A_t), P_(A_t)^0) $)
 
 其中，在第二个等号中我们用到在 $P_nu( dot  | A_t)$ 下，$X_t$ 的分布为 $d P_(A_t) = p_(A_t) d lambda$。代回前一个显示，
 
-#ceq($)
-E_nu log frac(d P_nu, d P_nu^0)(A_1, X_1, ..., A_n, X_n) = sum_(t=1)^n E_nu log frac(p_(A_t)^0(X_t), p_(A_t)(X_t))
-= sum_(t=1)^n E_nu D(P_(A_t), P_(A_t)^0)
-= sum_(i=1)^k sum_(t=1)^n E_nu [ 1_(A_t = i) D(P_i, P_i^0) ])
-= sum_(i=1)^k E_nu [ T_i(n) ] D(P_i, P_i^0)
+#ceq($
+  E_nu log frac(d P_nu, d P_nu^0)(A_1, X_1, ..., A_n, X_n) &= sum_(t=1)^n E_nu log frac(p_(A_t)^0(X_t), p_(A_t)(X_t)) \
+  &= sum_(t=1)^n E_nu D(P_(A_t), P_(A_t)^0) \
+  &= sum_(i=1)^k sum_(t=1)^n E_nu [ 1_(A_t = i) D(P_i, P_i^0) ] \
+  &= sum_(i=1)^k E_nu [ T_i(n) ] D(P_i, P_i^0)
 $)
 
 当式 (15.1) 的右端为无穷时，由我们前面的计算可以不难看出，左端也同样为无穷。
@@ -59,15 +59,15 @@ $ R_n(pi, nu_mu) >= 1/sqrt(27) quad sqrt((k - 1)n) $
 证明的思想如图 15.1 所示。
 
 #proof[
-固定一个策略 π。令 ∆ ∈ [0, 1/2] 为稍后选择的某个常数。如第 13 章建议的，我们从单位方差、均值向量 µ = (∆, 0, 0, ..., 0) 的高斯赌博机开始。该环境与 π 给出典范赌博机模型 (H\_n, F\_n) 上的分布 P\_(νµ, π)。为简洁起见，我们用 P\_µ 代替 P\_(νµ, π)，并用 E\_µ 表示 P\_µ 下的期望。为了选择第二个环境，令
+固定一个策略 π。令 ∆ ∈ [0, 1/2] 为稍后选择的某个常数。如第 13 章建议的，我们从单位方差、均值向量 µ = (∆, 0, 0, ..., 0) 的高斯赌博机开始。该环境与 π 给出典范赌博机模型 (H#sub[n], F#sub[n]) 上的分布 P#sub[νµ, π]。为简洁起见，我们用 P#sub[µ] 代替 P#sub[νµ, π]，并用 E#sub[µ] 表示 P#sub[µ] 下的期望。为了选择第二个环境，令
 
 #ceq($ i = op("argmin")_(j > 1) E_µ [T_j (n)]) $)
 
-由于 sum\_(j = 1)\^k E\_µ [T\_j (n)] = n，因此 E\_µ [T\_i (n)] ≤ n/(k − 1)。第二个赌博机也是高斯赌博机，单位方差，均值为
+由于 sum#sub[j = 1]#super[k] E#sub[µ] [T#sub[j] (n)] = n，因此 E#sub[µ] [T#sub[i] (n)] ≤ n/(k − 1)。第二个赌博机也是高斯赌博机，单位方差，均值为
 
 #ceq($ µ_0 = (∆, 0, 0, ..., 0, 2∆, 0, ..., 0) $)
 
-其中具体地 µ\_(0i) = 2∆。因此，除非在指标 i 处，µ\_j = µ\_(0j)，且在 νµ 中最优臂是第一个臂，而在 νµ\_0 中臂 i 是最优的。我们将 P\_(µ\_0) 记为 P\_(νµ\_0, π)。
+其中具体地 µ#sub[0i] = 2∆。因此，除非在指标 i 处，µ#sub[j] = µ#sub[0j]，且在 νµ 中最优臂是第一个臂，而在 νµ#sub[0] 中臂 i 是最优的。我们将 P#sub[µ#sub[0]] 记为 P#sub[νµ#sub[0], π]。
 
 根据引理 4.5 和一个简单的计算，得到
 
@@ -75,9 +75,10 @@ $ R_n(pi, nu_mu) >= 1/sqrt(27) quad sqrt((k - 1)n) $
 
 然后，应用上一章（定理 14.2）的 Bretagnolle–Huber 不等式，得到
 
-#eqn("(15.3)", $ R_n (π, ν_µ) + R_n (π, ν_(µ_0)) > frac(n∆, 2) (P_µ (T_1 (n) ≤ n/2) + P_(µ_0) (T_1 (n) > n/2)) >= frac(n∆, 4) exp(- D(P_µ, P_(µ_0))) $)
+#eqn("(15.3)", $ R_n (π, ν_µ) + R_n (π, ν_(µ_0)) &> frac(n∆, 2) (P_µ (T_1 (n) ≤ n/2) + P_(µ_0) (T_1 (n) > n/2)) \
+  &>= frac(n∆, 4) exp(- D(P_µ, P_(µ_0))) $)
 
-剩下的工作是上界 D(P\_µ, P\_{µ\_0})。为此，我们使用引理 15.1 和 µ 与 µ\_0 的定义，得到
+剩下的工作是上界 D(P#sub[µ], P#sub[µ#sub[0]])。为此，我们使用引理 15.1 和 µ 与 µ#sub[0] 的定义，得到
 
 #ceq($ D(P_µ, P_(µ_0)) = E_µ [T_i (n)]) D(N(0, 1), N(2∆, 1)) = E_µ [T_i (n)] frac((2∆)^2, 2) ≤ frac(2 n ∆^2, k - 1) $)
 
@@ -85,17 +86,17 @@ $ R_n(pi, nu_mu) >= 1/sqrt(27) quad sqrt((k - 1)n) $
 
 #ceq($ R_n (π, ν_µ) + R_n (π, ν_(µ_0)) >= frac(n∆, 4) exp( - frac(2 n ∆^2, k - 1) ) $)
 
-最后通过选择 ∆ = sqrt((k − 1)/(4n)) ≤ 1/2 完成结果，该不等式由定理陈述中的假设给出。最后的步骤是下界 exp(−1/2)，并使用 2 max(a, b) ≥ a + b。
+最后通过选择 $Delta = sqrt((k - 1)/(4n)) <= 1/2$ 完成结果，该不等式由定理陈述中的假设给出。最后的步骤是下界 exp(−1/2)，并使用 2 max(a, b) ≥ a + b。
 ]
 
 我们鼓励读者阅读习题 15.2 中概述的替代证明，它走了一条略有不同的路径。
 
 #heading(level: 2)[注记]
 
-#noteitem("1", [我们使用高斯噪声模型，是因为在这种情况下 KL 散度计算非常容易，但我们实际上只用到了：当均值之间的差距 ∆ = µ\_i − µ\_{i\_0} 很小时，D(P\_i, P\_{i\_0}) = O((µ\_i − µ\_{i\_0})\^2)。虽然显然并非对所有分布都成立，但它经常成立。为什么？设 {P\_µ : µ ∈ RR} 为 Ω 上某个参数族的分布，并假设分布 P\_µ 的均值为 µ。假设密度具有二阶可微性，并且一切足够好，以至于积分和导数可以交换（这几乎总是如此），我们可以对关于展开泰勒级数……])
+#noteitem("1", [我们使用高斯噪声模型，是因为在这种情况下 KL 散度计算非常容易，但我们实际上只用到了：当均值之间的差距 ∆ = µ#sub[i] − µ#sub[i#sub[0]] 很小时，D(P#sub[i], P#sub[i#sub[0]]) = O((µ#sub[i] − µ#sub[i#sub[0]])#super[2])。虽然显然并非对所有分布都成立，但它经常成立。为什么？设 {P#sub[µ] : µ ∈ $RR$} 为 Ω 上某个参数族的分布，并假设分布 P#sub[µ] 的均值为 µ。假设密度具有二阶可微性，并且一切足够好，以至于积分和导数可以交换（这几乎总是如此），我们可以对关于展开泰勒级数……])
 
 µ 用来证明
-#ceq($)
+#ceq($
 D(P_mu, P_(mu+Delta)) & ≈ ( ∂/∂Delta D(P_mu, P_(mu+Delta)) )_(Delta=0) Delta + 1/2 ( ∂^2/∂Delta^2 D(P_mu, P_(mu+Delta)) )_(Delta=0) Delta^2 \
 &= ∫_Omega ( ∂/∂Delta log(d P_mu/d P_(mu+Delta)) )_(Delta=0) d P_mu Delta + I(mu) Delta^2/2 \
 &= -∫_Omega ( ∂/∂Delta log(d P_(mu+Delta)/d P_mu) )_(Delta=0) d P_mu Delta + I(mu) Delta^2/2 \
@@ -106,7 +107,7 @@ D(P_mu, P_(mu+Delta)) & ≈ ( ∂/∂Delta D(P_mu, P_(mu+Delta)) )_(Delta=0) Del
 $)
 
 其中 $I(mu)$ 在第二行中引入，称为族 $(P_mu)_mu$ 在 $mu$ 处的 Fisher 信息（Fisher information）。注意，若 $lambda$ 是 $(P_(mu+Delta))$ 对小 $Delta$ 的公共支配测度，则 $d P_(mu+Delta) = p_(mu+Delta) d lambda$，并且可写为
-#ceq($)
+#ceq($
 I(mu) = -∫_Omega ( ∂^2/∂Delta^2 log p_(mu+Delta) )_(Delta=0) p_mu d lambda .
 $)
 

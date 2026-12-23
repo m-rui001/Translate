@@ -276,11 +276,11 @@ $ nrd: Typ(O) tilde.eq Cl_(G_N(O),R). $]
 *证明.* 在定理 28.5.5 的双射中进一步对正规化子取商即可。$square$
 
 *28.5.11.* 回到 17.4.16，当 $B = M_2(F)$ 且 $O = M_2(R)$ 时，我们计算得到
-$ nrd(N_(B^times)(O)) = F^(times 2) R^times $，
+$ nrd(N_(B^times)(O)) = F^(times 2) R^times ，$
 所以
-$ Cl_(G_N(O),R) = Cl(R) / (Cl(R))^2 $。
+$ Cl_(G_N(O),R) = Cl(R) / (Cl(R))^2 。$
 因此由推论 28.5.10，$O$ 中极大序的型由下式给出：
-$ [a] $，其中 $[a]$ 取遍 $(Cl(R))/(Cl(R))^2$ 的一组代表元。
+$ [a] ，$其中 $[a]$ 取遍 $(Cl(R))/(Cl(R))^2$ 的一组代表元。
 
 强逼近的另外两个直接应用——它们也是我们研究强逼近的动机——现在显现出来。
 
@@ -300,7 +300,7 @@ $ O^1 arrow.r (O/m O)^1 $
 *证明.* 对于任意 $alpha_m in (O/m O)^1$，由强逼近，开集
 $ { beta in O^1 : beta equiv alpha_m (mod m O) } subset.eq hat(O)^1 $
 包含某个
-$ alpha in B^1 c a p hat(O)^1 = O^1 $，
+$ alpha in B^1 c a p hat(O)^1 = O^1 ，$
 且该元素在约化映射下映到 $alpha_m$。第二个结论直接由拓扑的定义以及上述论证得到。$square$
 
 现在我们为一大类序命名；对于这些序，控制主性的群 $G(O)$ 可以被显式给出。
@@ -325,7 +325,7 @@ $ nrd: Cls(O) arrow.r Cl_(Omega,R) $
 #prop("28.5.18")[令 $T supset.eq S$ 是一组生成 $Cl_(G(O),R)$ 的素理想，并假设 $B$ 是 $T$-不定的。那么 $Cls(O)$ 中的每个类都包含一个整数的（可逆的右）$O$-理想，其约化范数支撑在集合 $T$ 中。]
 
 *证明.* 令 $R(T)$ 表示在 $T$ 中的素理想处对 $R$ 作（进一步的）局部化。我们将定理 28.5.5 应用于序
-$ O(T) := O tensor_R R(T) $；
+$ O(T) := O tensor_R R(T) ；$
 于是得到双射
 $ Cls(O(T)) arrow.r Cl_(G(O(T)),R(T)). $
 但是 $Cl_(G(O(T)),R(T))$ 是 $Cl_(G(O),R)$ 对 $T$ 中素理想取商所得的群，因而根据假设是平凡的。因此，如果 $I$ 是右 $O$-理想，那么
@@ -348,20 +348,20 @@ $ I(T) := I tensor_R R(T) $
 $ U_p := { beta_p in B_p^1 : trd(beta_p alpha) in R_p } $ #footnote[这里的 $trd$ 表示约化迹。]
 #eqn("28.6.2")[$U_p := { beta_p in B_p^1 : trd(beta_p alpha) in R_p }$]
 是开且闭的，因为 $trd$ 连续；此外 $U_p$ 非空：如果 $p in Ram(B)$，那么 $alpha_p$ 已经在 $R_p$ 上整，因而 $1 in U_p$；否则 $B_p tilde.eq M_2(F_p)$，且 $alpha_p$ 处于有理标准形。于是我们可以设
-$ alpha_p = mat(0, -n; 1, t) $，
+$ alpha_p = mat(0, -n; 1, t) ，$
 其中 $t = trd(alpha_p) in R_p$。计算得到
 $ trd(mat(0, 1; -1, 0) mat(0, -n; 1, t)) = trd(mat(1, t; 0, n)) = n + 1 in R_p, $
 即
 #eqn("28.6.3")[$trd(mat(0, 1; -1, 0) mat(0, -n; 1, t)) = trd(mat(1, t; 0, n)) = n + 1 in R_p.$]
 从而
-$ beta_p = mat(0, 1; -1, 0) in U_p $。
+$ beta_p = mat(0, 1; -1, 0) in U_p 。$
 
 令
-$ U := (product_p U_p) c a p B^1 $；
+$ U := (product_p U_p) c a p B^1 ；$
 于是 $U$ 是开且非空的。由强逼近，存在 $beta in U c a p B^1$。因此
 $ trd(beta alpha) in product_p R_p = R $
 且
-$ nrd(beta alpha) = nrd(alpha) = n $。
+$ nrd(beta alpha) = nrd(alpha) = n 。$
 所以 $beta alpha$ 即为所求。$square$
 
 令
@@ -374,7 +374,7 @@ $ nrd(O^times) = R^times_(>Omega_0). $]
 *证明.* 令 $u in R^times_(>Omega_0)$。我们对定理 28.6.1 的论证稍作修改后重复使用。令 $M$ 为 $O$ 的层。
 
 令 $p mid M$ 为整除层 $M$ 的素理想。我们选取同构
-$ B_p tilde.eq M_2(F_p) $，
+$ B_p tilde.eq M_2(F_p) ，$
 使得 $alpha_p$ 处于有理标准形，并令 $O'_p$ 为 $M_2(F_p)$ 中与 $O$ 具有相同层的标准艾希勒序。定义
 $ U_p := { beta_p in B_p^1 : beta_p alpha in O'_p }. $
 
@@ -393,7 +393,7 @@ $ gamma = nu gamma' nu^(-1) in O $
 满足 $nrd(gamma) = u$，这就是所需结论。$square$
 
 #ex("28.6.5")[设 $O$ 是 $F = Q$ 上一个不定四元数代数中的艾希勒序。那么由推论 28.6.4，
-$ nrd(O^times) = { plus.minus 1 } $。
+$ nrd(O^times) = { plus.minus 1 } 。$
 特别地，存在 $gamma in O^times$ 使得 $nrd(gamma) = -1$。]
 
 *注 28.6.6.* 我们将在发展选择性的理论之后证明推论 28.6.4 的一个更强版本：见推论 31.1.11。
@@ -837,9 +837,9 @@ $ 1 arrow.r N_B^times(O) / (F^times O^times) arrow.r Pic_R(O) arrow.r^c Cl_(G(O)
 式 (28.9.14)
 
 由式 (28.9.14)，我们看到
-$ c(Idl(R) / P Idl(R)) = (Cl_(G(O))(R))^2 $；
+$ c(Idl(R) / P Idl(R)) = (Cl_(G(O))(R))^2 ；$
 进一步，
-$ c(Cl R) = (Cl_(G(O))(R))^2 $，
+$ c(Cl R) = (Cl_(G(O))(R))^2 ，$
 并且
 $ ker(c|_(Cl R)) = (Cl R)[2]^u p h a r p o o n O := img(Cl_(G(O))(R)[2] arrow.r Cl(R)) subset.eq (Cl R)[2]. $  
 式 (28.9.15)
@@ -865,27 +865,27 @@ $ 1 arrow.r (Cl R)[2]^u p h a r p o o n O arrow.r N_B^times(O)/(F^times O^times)
 下面给出第二个自包含的证明，它概括了上述讨论。称一个双边（整）$O$-理想 $I$ 是 $R$-本原的，如果 $I$ 不被任何形如 $a O$（其中 $a p r o p e r subset R$）的整理想整除。（如果 $I$ 是整的但不是 $R$-本原的，取 $I subset.eq a O$，其中 $a$ 尽可能小，则 $a^(-1) I subset.eq O$ 是整理想，并且现在是 $R$-本原的。）
 
 令 $alpha in N_B^times(O)$。则
-$ O alpha O = I in Idl(O) $，
+$ O alpha O = I in Idl(O) ，$
 因而可以唯一地分解为
-$ I = c J $，
+$ I = c J ，$
 其中 $c$ 是 $R$ 的分式理想，而 $J$ 是一个 $R$-本原理想。我们有
 $ a R = nrd(alpha) R = nrd(I) = c^2 nrd(J) = c^2 a $  
 式 (28.9.19)
 
 因此
-$ 1 = [(a)] = [c]^2 [a] in Cl_(G(O))(R) $，
+$ 1 = [(a)] = [c]^2 [a] in Cl_(G(O))(R) ，$
 特别地，
-$ [nrd(J)] in (Cl_(G(O))(R))^2 $。
+$ [nrd(J)] in (Cl_(G(O))(R))^2 。$
 于是得到映射
 $ N_B^times(O) arrow.r A L(O). $  
 式 (28.9.20)
 
 由强逼近性（见引理 28.9.4），该映射是满射：若 $J in Idl(O)$ 满足 $nrd(J) = a$ 且
-$ [a] = [c^(-1)]^2 in (Cl_(G(O))(R))^2 $，
+$ [a] = [c^(-1)]^2 in (Cl_(G(O))(R))^2 ，$
 则
-$ [nrd(c J)] = 1 in Cl_(G(O))(R) $，
+$ [nrd(c J)] = 1 in Cl_(G(O))(R) ，$
 所以根据定理 28.5.5，存在 $alpha in B^times$ 使得
-$ O alpha O = c J $；
+$ O alpha O = c J ；$
 由于 $c J in Idl(O)$，我们有
 $ alpha in N_B^times(O)$。
 
@@ -893,13 +893,13 @@ $ alpha in N_B^times(O)$。
 $ O alpha O = c O $（其中 $c in Idl(R)$）的 $alpha in N_B^times(O)$ 组成；由上一段可知
 $ [c^2] = 1 in Cl_(G(O))(R)$，
 所以
-$ [c] in Cl_(G(O))(R)[2] $；
+$ [c] in Cl_(G(O))(R)[2] ；$
 然而，该核还包含 $F^times O^times$，因此 $c$ 的类只有在 $Cl(R)$ 中才是良定义的。故该核典范地同构于 $(Cl R)[2]^u p h a r p o o n O$。$square$
 
 #cor("28.9.21")[假设 $O$ 是一个判别式满足 $discrd(O) = N$ 的艾希勒序，且 $B$ 是 $S$-非定号的。则
 $ N_B^times(O)/(F^times O^times) tilde.eq A L(O) times (Cl R)[2]^u p h a r p o o n O $
 是一个阿贝尔 2-群，其秩至多为 $omega(N) + h_2(R)$，其中 $omega(N)$ 是 $N$ 的不同素因子个数，并且
-$ h_2(R) = dim_(F_2)(Cl R)[2] $。]
+$ h_2(R) = dim_(F_2)(Cl R)[2] 。$]
 
 *证明.* 合并命题 28.9.17 与例 28.9.10 即得。$square$
 
@@ -925,7 +925,7 @@ $ nrd: S t C l O arrow.r F^times_(>Omega 0) backslash F^times / nrd(O^times) $
 式 (28.10.2)
 
 特别地，如果 $B$ 是四元数代数且 $O$ 是局部范数极大序，则
-$ S t C l O tilde.eq Cl_Omega R $，
+$ S t C l O tilde.eq Cl_Omega R ，$
 其中 $Omega subset.eq Ram B$ 是 $B$ 中分歧的实位集合。
 ]
 
@@ -934,7 +934,7 @@ $ S t C l O tilde.eq Cl_Omega R $，
 我们首先证明映射 (28.10.2) 是良定义的。假设
 $ I oplus O^r tilde.eq I' oplus O^r $
 且 $r ge 0$。若 $r = 0$，则结论显然；因此设 $r ge 1$。扩张标量后，我们得到左 $B$-模的同构
-$ phi: B^(r+1) tilde.eq B^(r+1) $，
+$ phi: B^(r+1) tilde.eq B^(r+1) ，$
 它由 $gamma in GL_(r+1)(B)$ 表示，并在左侧作用。类似地，与 $I oplus O^r$ 相关联，我们通过在每个完备化中选取与 $O_p^(r+1)$ 的同构，得到类
 $ GL_(r+1)(B) alpha GL_(r+1)(O)
 in GL_(r+1)(B) backslash GL_(r+1)(B bar) / GL_(r+1)(O) $，
@@ -954,13 +954,13 @@ in F^times_(>Omega 0) backslash F^times / nrd(O^times) $，
 类似地，映射 (28.10.2) 是群同态：一个同构
 $ I oplus I' tilde.eq J oplus O $
 给出
-$ nrd(gamma beta) = nrd(beta) = nrd(alpha alpha') $。
+$ nrd(gamma beta) = nrd(beta) = nrd(alpha alpha') 。$
 该映射是满射。若 $[I]_"St"$ 属于核且 $nrd(I)$ 是平凡的，那么对应于 $I oplus O$ 的 $alpha_1$ 的约化范数也同样是平凡的；由强逼近性，这意味着存在
 $ beta in GL_2(B) $ 与 $mu in GL_2(O)$
 使得
-$ alpha_1 = beta mu $，
+$ alpha_1 = beta mu ，$
 因此通过 $beta$ 有
-$ I oplus O tilde.eq O^(oplus 2) $，
+$ I oplus O tilde.eq O^(oplus 2) ，$
 这意味着 $[I]_"St" = [O]$。$square$
 
 == 习题
@@ -972,7 +972,7 @@ $ I oplus O tilde.eq O^(oplus 2) $，
 (a) 设 $S subset.eq P l(m a t h b b Q)$ 是一个有限非空的位集合。证明：对于每个 $v in S$，存在 $y_v in m a t h b b Q^times$，使得
 $ |y_v|_v l t 1 $
 且对所有 $v' in S setminus {v}$ 都有
-$ |y_v|_(v') g t 1 $。
+$ |y_v|_(v') g t 1 。$
 
 【提示：令
 $ y_infinity := product_(p in S) 1/p $
@@ -981,7 +981,7 @@ $ y_infinity := product_(p in S) 1/p $
 (b) 对于 (a) 中构造的元素 $y_v$，证明对所有 $v in S$，有
 $ 1/(1 + y_v^n) arrow.r 1 in m a t h b b Q_v $
 且当 $v' ne v$ 时
-$ 1/(1 + y_v^n) arrow.r 0 in m a t h b b Q_(v') $。
+$ 1/(1 + y_v^n) arrow.r 0 in m a t h b b Q_(v') 。$
 【这与中国剩余定理的证明有何关系？】]
 
 #exer("28.2")[证明：对所有 $N ge 1$，群 $SL_2(m a t h b b Z/N m a t h b b Z)$ 由两个阶为 $N$ 的元素生成。]
@@ -1013,7 +1013,7 @@ $ N(r) l t N(b)$。
 (a) 证明对所有 $b in A$，有 $N(b) ge N(0)$，且等号成立当且仅当 $b = 0$。
 
 (b) 令
-$ m = min{N(b) : b ne 0} $。
+$ m = min{N(b) : b ne 0} 。$
 证明：若 $N(b) = m$，则 $b in A^times$。
 
 (c) 证明 $A$ 的每个理想都是主理想。【我们称 $A$ 为主理想环。】
@@ -1021,13 +1021,13 @@ $ m = min{N(b) : b ne 0} $。
 现在考虑一些例子。
 
 (d) 设 $A$ 是阿廷局部主理想环，且唯一极大理想为
-$ m = pi A $。
+$ m = pi A 。$
 （例如，可以取 $A = R / p^e$，其中 $R$ 是戴德金整环，$p$ 是非零素理想，且 $e in m a t h b b Z_(ge 0)$。）证明：对于所有满足 $x ne 0$ 的 $x in A$，存在 $u in A^times$ 以及唯一的 $n in m a t h b b Z_(ge 0)$，使得
-$ x = u pi^n $。
+$ x = u pi^n 。$
 证明 $A$ 关于 $N(x) = n$ 是欧几里得的。
 
 (e) 若
-$ A tilde.eq product_(i=1)^r A_i $，
+$ A tilde.eq product_(i=1)^r A_i ，$
 其中每个 $A_i$ 都是阿廷局部主理想环，证明 $A$ 关于
 $ N(x) = sum_(i=1)^r N_i(pi_i(x)) $
 是欧几里得的；其中 $N_i$ 是 (a) 中针对 $A_i$ 给出的函数，而

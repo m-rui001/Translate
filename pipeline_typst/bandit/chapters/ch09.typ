@@ -31,10 +31,10 @@ $R_n <= 39 sqrt(k n) + sum_(i=1)^k Delta_i$.]
 由亚高斯随机变量的定义及 引理 5.4，
 $E[exp(lambda S_n)] <= exp(n sigma^2 lambda^2 / 2)$.
 然后，取 $lambda = epsilon/(n sigma^2)$，得到
-$ P(exists t <= n : S_t >= epsilon) = P(max_(t <= n) exp(lambda S_t) >= exp(lambda epsilon))
-  & <= E[exp(lambda S_n)] / exp(lambda epsilon)
-  <= exp(n sigma^2 lambda^2 / 2 - lambda epsilon)
-  = exp(- epsilon^2 / (2 n sigma^2)). $
+#ceq($ P(exists t <= n : S_t >= epsilon) &= P(max_(t <= n) exp(lambda S_t) >= exp(lambda epsilon)) \
+  &<= E[exp(lambda S_n)] / exp(lambda epsilon) \
+  &<= exp(n sigma^2 lambda^2 / 2 - lambda epsilon) \
+  &= exp(- epsilon^2 / (2 n sigma^2)). $)
 第一个不等式是新颖之处，它由 Doob 的次鞅不等式（定理 3.10）以及 $exp(lambda S_t)$ 关于由 $X_1, X_2, . . . , X_n$ 生成的滤子构成次鞅（习题 9.1）这一事实所推出。
 ]
 
@@ -73,11 +73,13 @@ $P(exists s >= 1 : hat(mu)_s + sqrt((4 + 1/s)/s * log(1/(s delta))) + Delta <= 0
 
 遗憾分解（引理 引理 4.5）以及根据次优差是否小于或大于 $2∆$ 来划分动作，得到
 
-#ceq($ R_n = sum_(i: ∆_i > 0) ∆_i E[T_i(n)]  ≤ E[2n∆ + sum_(i: ∆_i > 2∆) ∆_i T_i(n)]  ≤ E[2n∆ + 8 sqrt(k n) + sum_(i: ∆_i > max\{2∆, 8 sqrt(k/n)\}) ∆_i T_i(n)] $)
+#ceq($ R_n = sum_(i: ∆_i > 0) ∆_i E[T_i(n)] &≤ E[2n∆ + sum_(i: ∆_i > 2∆) ∆_i T_i(n)] \
+  &≤ E[2n∆ + 8 sqrt(k n) + sum_(i: ∆_i > max\{2∆, 8 sqrt(k/n)\}) ∆_i T_i(n)] $)
 
 第一个项用 命题 2.8 和 引理 9.3 即可轻松界定：
 
-#ceq($ E[2n∆] = 2n E[∆] = 2n ∫_0^∞ P(∆ ≥ x) d x ≤ 2n ∫_0^∞ min\{1, 15k/(n x^2)\} d x ≤ 16 sqrt(k n) $)
+#ceq($ E[2n∆] = 2n E[∆] = 2n ∫_0^∞ P(∆ ≥ x) d x &≤ 2n ∫_0^∞ min\{1, 15k/(n x^2)\} d x \
+  &≤ 16 sqrt(k n) $)
 
 对次优臂 $i$，定义
 
@@ -85,18 +87,18 @@ $P(exists s >= 1 : hat(mu)_s + sqrt((4 + 1/s)/s * log(1/(s delta))) + Delta <= 0
 
 选择 $κ_i$ 的原因在于：对于次优差 $∆_i > 2∆$ 的臂 $i$，最优臂的指数始终大于 $µ_i + ∆_i/2$，因此 $κ_i$ 是臂 $i$ 被播放次数的上界，即 $T_i(n)$。若 $∆_i ≥ 8 (k/n)^(1/2)$，则由 引理 8.2 可对 $∆_i κ_i$ 的期望加以界定：
 
-#ceq($ ∆_i E[κ_i] ≤ 1/∆_i + ∆_i E[ sum_(s=1)^n I( hat(µ)_i^s + (4/s) log( (2 s)/k + (n ∆_i)/2 ) ≥ µ_i + ∆_i/2 ) ]  ≤ 1/∆_i + ∆_i + (8/∆_i)  dot  2 log( n∆_i/k ) + 2π log( n∆_i/k + 1 )  ≤ n/(8 k) + ∆_i + (n/k) (4 log(8 + 2π) + log(8 + 1)) ≤ ∆_i + 15 n/k $)
+#ceq($ ∆_i E[κ_i] &≤ 1/∆_i + ∆_i E[ sum_(s=1)^n I( hat(µ)_i^s + (4/s) log( (2 s)/k + (n ∆_i)/2 ) ≥ µ_i + ∆_i/2 ) ] \
+  &≤ 1/∆_i + ∆_i + (8/∆_i) dot 2 log( n∆_i/k ) + 2π log( n∆_i/k + 1 ) \
+  &≤ n/(8 k) + ∆_i + (n/k) (4 log(8 + 2π) + log(8 + 1)) ≤ ∆_i + 15 n/k $)
 
 其中第一个不等式是通过将对数中的 $s$ 替换为 $1/∆_i^2$，并加上 $∆_i × 1/∆_i^2$ 的修正项而得到的，以补偿前 $∆_i^(-2)$ 轮中该界不成立的部分。然后我们使用 引理 8.2 以及对 $p ∈ [0,1]$、正的 $a$ 和 $x ≥ e/√a$，函数 $x ↦ x^(-1-p) log_(+)(a x^2)$ 的单调性。最后一个不等式
 
 由朴素地把 $1/8 + 4 log 8 + 2 pi log 8 + 1 <= 15$ 界定，即得右端：
 
-#ceq($)
-E[ sum_(i: Δ_i > max(sqrt(2Δ), 8 k/n)) Δ_i T_i(n)]
-<= E[ sum_(i: Δ_i > sqrt(8 k/n)) Δ_i κ_i]
-<= sum_(i: Δ_i > sqrt(8 k/n)) Δ_i (sqrt(n/k) + 15)
-<= 15 sqrt(n k) + sum_(i=1)^k Δ_i
-$)
+#ceq($ E[ sum_(i: Δ_i > max(sqrt(2Δ), 8 k/n)) Δ_i T_i(n)] \
+  &<= E[ sum_(i: Δ_i > sqrt(8 k/n)) Δ_i κ_i] \
+  &<= sum_(i: Δ_i > sqrt(8 k/n)) Δ_i (sqrt(n/k) + 15) \
+  &<= 15 sqrt(n k) + sum_(i=1)^k Δ_i $)
 
 合并所有结果，我们得到
 
@@ -122,7 +124,7 @@ $R_n^("MOSS") = Omega(sqrt(k n)) = Omega(k^2)$。
 
 过分努力降低期望遗憾有隐藏成本，即遗憾的分布变得较少良好。考虑一个次优间隙为 $Δ$ 的双臂高斯赌博机。随机（伪）遗憾为 $hat(R)_n = sum_(t=1)^n Δ_(A_t)$，对于一个仔细调参的算法，其大致呈双峰分布：
 
-#ceq($)
+#ceq($
 hat(R)_n ≈ cases(n Δ & "以概率" δ, Δ log(1/δ) & "否则")
 $)
 
@@ -147,12 +149,13 @@ $hat(mu)_i(t-1) + sqrt((4 + log(n/T_i(t-1)))/T_i(t-1))$
 （式 (9.2)）
 所得算法不会比 UCB 更差，你将在])
 
-习题 9.3表明，它具有 O(sqrt(n k log k)) 的无分布遗憾（distribution-free 遗憾）。另一种在伪装下几乎做相同事情的算法称为“改进UCB”（improved UCB），它按阶段运行，并消除置信上界低于某个臂的下置信界的臂 [Auer and Ortner, 2010]。该算法是习题 6.8 的主题。
+习题 9.3表明，它具有 $O(sqrt(n k log k))$ 的无分布遗憾（distribution-free 遗憾）。另一种在伪装下几乎做相同事情的算法称为“改进UCB”（improved UCB），它按阶段运行，并消除置信上界低于某个臂的下置信界的臂 [Auer and Ortner, 2010]。该算法是习题 6.8 的主题。
 
 #noteitem("3", [
 克服 MOSS 未达到实例最优性而又不牺牲极小极大最优性的方法，是采用自适应置信水平，使乐观程度与实例相匹配。一位作者提出了两种这样做的方式，分别使用以下指标：
 
-#eqn("(9.3)", $ hat(mu)_i (t - 1) + sqrt( 2 (1 + e p s i) / T_i (t - 1) ) log( ceil(n) / t ), space.thin "或" space.thin hat(mu)_i (t - 1) + t sqrt( 2 / T_i (t - 1) log( sum_(j = 1)^n ( n / min\{ T_i (t - 1), T_i (t - 1) T_j (t - 1) \} ) ) ) $)
+#eqn("(9.3)", $ hat(mu)_i (t - 1) + sqrt( 2 (1 + epsilon) / T_i (t - 1) ) log( ceil(n) / t ), \
+  quad "或" quad hat(mu)_i (t - 1) + t sqrt( 2 / T_i (t - 1) log( sum_(j = 1)^n ( n / min\{ T_i (t - 1), T_i (t - 1) T_j (t - 1) \} ) ) ) $)
 
 其中第一个算法称为“最优置信UCB”（optimally confident UCB）[Lattimore, 2015b]，第二个算法称为 AdaUCB [Lattimore, 2018]。这两个算法均极小极大最优（至常数因子），且永不劣于 UCB。后者也渐近最优。如果时域未知，则 AdaUCB 可通过将 n 替换为 t 来修改。对这些算法给出直接的分析仍然是一项挑战。])
 

@@ -330,9 +330,9 @@ auto.formula <- function(order) {
 }
 ```
 
-代码示例 33：对时间序列拟合任意阶的可加自回归。参见
+代码示例 33：对时间序列拟合任意阶的可加自回归。
 
-#emph[online for comments.] 需要估计的内容更多，因此维数灾难再次出现，但我们的方法与基本回归分析中的方法基本相同。
+由于需要估计的内容更多，因此维数灾难再次出现，但我们的方法与基本回归分析中的方法基本相同。
 
 === 23.4.2 可加自回归
 
@@ -1029,51 +1029,27 @@ ARMA 模型催生了大量的修改、扩展和重新诠释。Holan et al. (2010
 http://bactra.org/notebooks/prediction-process.html.
 ```
 
-#margin-note[待办: CiteRaginskyon Kalman]
+#margin-note[待办：引用 Raginsky 关于 Kalman 的工作。]
 
 == 习题
 
-23.11.（简单）证明每个强平稳过程也是弱（二阶）平
+23.1 1.（简单）证明每个强平稳过程也是弱（二阶）平稳的。
 
-稳的。
+2. 高斯过程是指对任意指标集合 $t_1, ..., t_k$，其联合分布 $(X_(t_1), X_(t_2), ..., X_(t_k))$ 总是（多元）高斯的。证明弱平稳的高斯过程也是强平稳的。
 
-#deq(none)[$2. A "Gaussian" "process" i s "one" "where" "the" "joint" "distribution"(X t_1,X t_2,... X t_k)i s "always" \ ("multivariate")"Gaussian","for" "any" "collection" o f "indices" t 1,... t_k. "Show" "that" a "weakly"$]
+3.（较难）给出一个弱平稳但非强平稳的过程的例子。提示：由上一小题可知，这个例子不可能是高斯的。
 
-稳高斯过程也是强平稳的。
+23.2 编写一个函数，输入一个时间序列 $X$，并像图 23.3 那样绘制 $X_(t+1)$ 对 $X_t$ 的图。提示：使用代码示例 32。
 
-3.（较难）给出一个弱平稳但非强平稳的过程的例子。
+23.3 1. 证明：在式 23.26 的约束下，最大化式 23.25 中的对数似然，会得到式 23.27 中的极大似然估计。提示：使用拉格朗日乘子法，并解出乘子的取值。
 
-#emph[提示：] 由上一小题可知，这个例子不可能是高斯的。
+2. 转移率作为概率必须非负，即 $p_(i j) >= 0$。解释为什么无需再添加更多的拉格朗日乘子来强制这一约束。
 
-23.2 编写一个函数，输入一个时间序列 $X$，并像图 23.3 那样绘制 $X t+1$ 对 $X t,""$ 的图。
+3. 式 23.27 假设矩阵 $P$ 的元素 $p_(i j)$ 可以在约束条件下独立变化。反之，假设它们都是某个更低维参数向量 $theta$ 的函数。求出 $theta$ 的极大似然估计的表达式。你还需要拉格朗日乘子吗？
 
-提示：使用代码示例 32。
+23.4 在式 23.40 中，假设 $m(x)$ 必须是线性函数，$m(x) = beta x$。用 $y$、$x$ 和 $Gamma$ 求出最优的 $beta$。这一广义最小二乘（GLS）解在 $Gamma = sigma^2 I$ 时应化为普通最小二乘。
 
-23.31. 证明：在式 23.26 的约束下，最大化式 23.25 中的对数似然，会得到式 23.27 中的极大似然估计。提示：使用拉格朗日乘子法，并解出乘子的
-
-取值。
-
-乘子的取值。
-
-#deq(none)[$2. "Transition" "rates","being" "probabilities","must" b e "non"-"negative",p i j>=0. "Explain" "why" "you"$]
-
-无需再添加更多的拉格朗日乘子来强制这一约束。
-
-#deq(none)[$3. E q.23.27 "presumes" "that" "the" "elements" p i j ∈ "the" p "matrix" "can" "vary" "independently"$]
-
-（在约束条件下）。反之，假设它们都是某个更低
-
-#deq(none)[$"dimensional" "parameter" "vector" theta. "Find" a n "expression" "for" "the" "MLE" o f theta. D o "you" "still"$]
-
-需要拉格朗日乘子吗？
-
-#deq(none)[$·$]
-
-23.4 在式 23.40 中，假设 $m(x)$ 必须是线性函数，$m(x)$ = $beta x.$ 求解
-
-#deq(none)[$"optimal" beta ∈ "terms" o f y,x,"and" Γ. "Thisgeneralized" "least" "squares"("GLS")"solution" "should" \ "reduce" t o "ordinary" "least" "squares" "when" Γ =sigma^2 I. \ bb(V)$]
-
-23.5 若 $Z t$ =$Z t-1 +epsilon t,""$，其中 $epsilon t$ 独立同分布，证明 $Z t$ 不是平稳的。提示：考虑 \[$Z t"".$
+23.5 若 $Z_t = Z_(t-1) + epsilon_t$，其中 $epsilon_t$ 独立同分布，证明 $Z_t$ 不是平稳的。提示：考虑 $"Var"(Z_t)$。
 
 23.6 从代码示例 34 中的 `rblockboot` 出发。
 
@@ -1093,17 +1069,19 @@ http://bactra.org/notebooks/prediction-process.html.
 
 #deq(none)[$-$]
 
-23.7 假设 $X_i$ 独立同分布，但我们对其进行差分，转而考察 $Y_i$ = $X_i$$X_(i-1).$ 求
+23.7 假设 $X_i$ 独立同分布，但我们对其进行差分，转而考察 $Y_i = X_i - X_(i-1)$。用 $X_i$ 的矩求出 $Y$ 序列的自协方差函数。
 
-#deq(none)[$"the" "autocovariance" "function" o f "the" Y "series",∈ "terms" o f "the" "moments" o f "the" X_i.$]
+23.8 #emph[一个非平稳遍历定理] 假设 $X_t$ 是非平稳的，但它们都有有限（不一定相等）的均值 $bb(E)[X_t]$ 和有限协方差 $"Cov"[X_t, X_s]$。定义
 
-23.8#emph[一个非平稳遍历定理] 假设 $X t$ 是非平稳的，但它们都
+#deq("23.81")[$m_n ≡ 1/n sum_(t=1)^n bb(E)[X_t], quad V_n ≡ sum_(t=1)^n sum_(s=1)^n "Cov"[X_t, X_s].$]
 
-#deq("23.81")[$"have" "finite" ("not" "necessarily" "equal") "means" bb(E) [X], "and" "finite" "covariances" "Cov" [X t,X s]. "Define" \ m n ≡ frac(1, n) sum_(t=1)^(t) bb(E) [X t] \ "and" \ V n ≡ sum sum "Cov" [X t,X s] \ "Show" "that" "if" V n=o(n^2),"then" \ bb(E)[(""_(m -X))_2]_(->0) \ n n \ "and" s o "that" X n->m n. "Does" "this" "result" "imply" E q. 23.15 "under" "the" "conditions" o f §23.2.2.1?$]
+证明：若 $V_n = o(n^2)$，则 $bb(E)[(m_n - bar(X)_n)^2] -> 0$，从而 $bar(X)_n - m_n -> 0$。这个结果是否在 §23.2.2.1 的条件下蕴含式 23.15？你能从式 23.15 推出这个结果吗？
 
-你能从式 23.15 推出这个结果吗？23.9#emph[状态估计的递推方程] 
+23.9 #emph[状态估计的递推方程]
 
-#deq(none)[$1. "Derive" E q.23.74. "Hint":"First" "show" "that" S t+1 ⊥⊥ X 1:t|S t. \ 2. "Derive" E q.23.75. "Hint":"First" "show" "that" X t+1 ⊥⊥ X 1:t|S t.$]
+1. 推导式 23.74。提示：先证明 $S_(t+1) ⊥⊥ X_(1:t) | S_t$。
+
+2. 推导式 23.75。提示：先证明 $X_(t+1) ⊥⊥ X_(1:t) | S_t$。
 
 3. 推导式 23.76。
 

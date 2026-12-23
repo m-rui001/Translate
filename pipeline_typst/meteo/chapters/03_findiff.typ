@@ -76,10 +76,14 @@ $ (u_(j+1) - u_(j-1))/(2 Delta x) = ((d u)/(d x))_j + 1/6 (Delta x)^2 ((d^3 u)/(
 
 如果利用式（3.2）的泰勒展开，将 $f(y)$ 替换为 $u(x)$、$a$ 替换为 $x_j$、$y$ 替换为 $x_(j+2)$，可以得到四阶精度的格式：
 
-#eqn("3.9")[$ u_(j+2) = u_j + 2 Delta x ((d u)/(d x))_j + 1/2 (2 Delta x)^2 ((d^2 u)/(d x^2))_j + 1/6 (2 Delta x)^3 ((d^3 u)/(d x^3))_j + 1/24 (2 Delta x)^4 ((d^4 u)/(d x^4))_j + 1/120 (2 Delta x)^5 ((d^5 u)/(d x^5))_j + dots $]
+#eqn("3.9")[$ u_(j+2) &= u_j + 2 Delta x ((d u)/(d x))_j + 1/2 (2 Delta x)^2 ((d^2 u)/(d x^2))_j \
+  & quad + 1/6 (2 Delta x)^3 ((d^3 u)/(d x^3))_j + 1/24 (2 Delta x)^4 ((d^4 u)/(d x^4))_j \
+  & quad + 1/120 (2 Delta x)^5 ((d^5 u)/(d x^5))_j + dots $]
 类似地，
 
-#eqn("3.10")[$ u_(j-2) = u_j - 2 Delta x ((d u)/(d x))_j + 1/2 (2 Delta x)^2 ((d^2 u)/(d x^2))_j - 1/6 (2 Delta x)^3 ((d^3 u)/(d x^3))_j + 1/24 (2 Delta x)^4 ((d^4 u)/(d x^4))_j - 1/120 (2 Delta x)^5 ((d^5 u)/(d x^5))_j + dots, $]
+#eqn("3.10")[$ u_(j-2) &= u_j - 2 Delta x ((d u)/(d x))_j + 1/2 (2 Delta x)^2 ((d^2 u)/(d x^2))_j \
+  & quad - 1/6 (2 Delta x)^3 ((d^3 u)/(d x^3))_j + 1/24 (2 Delta x)^4 ((d^4 u)/(d x^4))_j \
+  & quad - 1/120 (2 Delta x)^5 ((d^5 u)/(d x^5))_j + dots, $]
 从而
 
 $ (u_(j+2) - u_(j-2))/(4 Delta x) = ((d u)/(d x))_j + 4/6 (Delta x)^2 ((d^3 u)/(d x^3))_j + 16/120 (Delta x)^4 ((d^5 u)/(d x^5))_j + dots. $

@@ -186,7 +186,13 @@ $ w_t = cases(w > 0\, & 0 <= t < T', 0\, & T' <= t < T)$, 其中 $T' < T$
 
 即每一瞬间的消费低于工资。现在我们来考察工作年限内（$t <= T'$）的债券持有量。观察式 (11.32) 并利用式 (11.38)，可得
 
-#eqn("11.39")[$ b_t = integral_0^t w e^(r(t-s)) dif s - (e^(r t) - 1) w frac(1 - e^(-r T'), 1 - e^(-r T)) frac(1, r) = w e^(r t) frac([1 - e^(-r t)]/r - (e^(r t) - 1) frac(1 - e^(-r T'), 1 - e^(-r T)) frac(1, r), 1) = w frac([e^(r t) - 1]/r - (e^(r t) - 1) frac(1 - e^(-r T'), 1 - e^(-r T)) frac(1, r), 1) = w frac([e^(r t) - 1]/r [(1 - e^(-r T)) - (1 - e^(r T'))], 1 - e^(-r T)) = w frac(e^(r t) - 1, r) frac(e^(-r T') - e^(-r T), 1 - e^(-r T)) $]
+#eqn("11.39")[$
+  b_t &= integral_0^t w e^(r(t-s)) dif s - (e^(r t) - 1) w frac(1 - e^(-r T'), 1 - e^(-r T)) frac(1, r) \
+  &= w e^(r t) ([1 - e^(-r t)]/r - (e^(r t) - 1) frac(1 - e^(-r T'), 1 - e^(-r T)) frac(1, r)) \
+  &= w ([e^(r t) - 1]/r - (e^(r t) - 1) frac(1 - e^(-r T'), 1 - e^(-r T)) frac(1, r)) \
+  &= w frac([e^(r t) - 1]/r [(1 - e^(-r T)) - (1 - e^(-r T'))], 1 - e^(-r T)) \
+  &= w frac(e^(r t) - 1, r) frac(e^(-r T') - e^(-r T), 1 - e^(-r T))
+$]
 
 同理，工作年限内（$t <= T'$）的储蓄只需对该表达式关于时间求导即可得到：
 

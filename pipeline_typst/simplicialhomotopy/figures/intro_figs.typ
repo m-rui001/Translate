@@ -66,7 +66,7 @@
   draw.content(nw, [范畴])
   draw.content(ne, [操作子])
   draw.content(sw, [单纯集])
-  draw.content(se, [#text(fill: acc)[???]])
+  draw.content(se, [#text(fill: acc)[树状集]])
   // 上箭头：多输入推广
   draw.line((1.5, 2.45), (4.3, 2.45), stroke: (paint: acc, thickness: 1pt), mark: (end: "stealth"))
   draw.content((2.9, 2.95), [#text(size: 8.5pt, fill: acc)[多个输入]])

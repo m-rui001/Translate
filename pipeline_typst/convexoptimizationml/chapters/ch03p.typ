@@ -20,7 +20,15 @@
 
 #lead2([观察])[从把优化 (3.286) 转化为更利于编程的形式开始：]
 
-#eq([$ mat(delim: "(", min_w max_(theta : sum_z D_theta(hat(y), z) = 1) 1/m (sum_(i=1)^m ell_"CE"(y^((i)), hat(y)^((i))) + lambda sum_(i=1)^m log D_theta(hat(y)^((i)), z^((i)))); &= min_w max_theta 1/m (sum_(i=1)^m ell_"CE"(y^((i)), hat(y)^((i))) + lambda (sum_(i : z^((i)) = 1) log D_theta(hat(y)^((i))) + sum_(i : z^((i)) = 0) log(1 - D_theta(hat(y)^((i)))))); &= min_w max_theta 1/m (sum_(i=1)^m ell_"CE"(y^((i)), hat(y)^((i))) + lambda sum_(i=1)^m [z^((i)) log D_theta(hat(y)^((i))) + (1 - z^((i))) log(1 - D_theta(hat(y)^((i))))]); &= min_w max_theta 1/m (sum_(i=1)^m ell_"CE"(y^((i)), hat(y)^((i))) - lambda sum_(i=1)^m ell_"CE"(z^((i)), D_theta(hat(y)^((i))))); &= min_w max_theta 1/m (sum_(i=1)^m ell_"CE"(y^((i)), G_w(x^((i)))) - lambda ell_"CE"(z^((i)), D_theta(G_w(x^((i)))))) ) $])
+#eq([$
+  min_w max_(theta : sum_z D_theta(hat(y), z) = 1) 1/m (sum_(i=1)^m ell_"CE"(y^((i)), hat(y)^((i))) + lambda sum_(i=1)^m log D_theta(hat(y)^((i)), z^((i)))); \
+  &= min_w max_theta 1/m (sum_(i=1)^m ell_"CE"(y^((i)), hat(y)^((i))) + lambda sum_(i : z^((i)) = 1) log D_theta(hat(y)^((i))) \
+  &quad + lambda sum_(i : z^((i)) = 0) log(1 - D_theta(hat(y)^((i))))); \
+  &= min_w max_theta 1/m (sum_(i=1)^m ell_"CE"(y^((i)), hat(y)^((i))) + lambda sum_(i=1)^m [z^((i)) log D_theta(hat(y)^((i))) \
+  &quad + (1 - z^((i))) log(1 - D_theta(hat(y)^((i))))]); \
+  &= min_w max_theta 1/m (sum_(i=1)^m ell_"CE"(y^((i)), hat(y)^((i))) - lambda sum_(i=1)^m ell_"CE"(z^((i)), D_theta(hat(y)^((i))))); \
+  &= min_w max_theta 1/m (sum_(i=1)^m ell_"CE"(y^((i)), G_w(x^((i)))) - lambda ell_"CE"(z^((i)), D_theta(G_w(x^((i)))))).
+$])
 
 #pit([], [其中等号 (a) 是因为考虑二值敏感属性设定并简单地把 $D_theta(hat(y)^((i)), 1)$ 记为 $D_theta(hat(y)^((i)))$；(b) 是因为 $z^((i)) in \{0, 1\}$；(c) 来自二值交叉熵损失 $ell_"CE"(dot, dot)$ 的定义；(d) 来自 $G_w(x^((i))) := hat(y)^((i))$。最后一个表达式下括号项记为 $J(w, theta)$。])
 

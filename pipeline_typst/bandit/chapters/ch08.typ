@@ -39,8 +39,8 @@
 
 这一结果的直观解释如下。由于 $X_i$ 相互独立且 $EE[hat(mu)_t] = 0$，在 $t$ 至少达到 $2a/epsilon^2$ 之前，我们不能期望 $hat(mu)_t + sqrt(2a/t)$ 小于 $epsilon$。引理确认了这正是 $EE[kappa]$ 的估计的正确阶数。
 #proof[由推论 5.5 可得
-$ E[kappa] <= E[kappa_0] = u + sum_(t=d_epsilon)^n P(mu hat_t + sqrt(2a/t) >= epsilon) <= u + sum_(t=d_epsilon)^n exp(-(sqrt(t) epsilon - sqrt(2a))^2/2) $
-$ <= 1 + u + integral_u^(infinity) exp(-(sqrt(t) epsilon - sqrt(2a))^2/2) d t = 1 + (2/epsilon) sqrt(a + pi a + 1) $，]
+#ceq($ E[kappa] <= E[kappa_0] = u + sum_(t=d_epsilon)^n P(mu hat_t + sqrt(2a/t) >= epsilon) <= u + sum_(t=d_epsilon)^n exp(-(sqrt(t) epsilon - sqrt(2a))^2/2) $)
+#ceq($ <= 1 + u + integral_u^(infinity) exp(-(sqrt(t) epsilon - sqrt(2a))^2/2) d t = 1 + (2/epsilon) sqrt(a + pi a + 1) $)。]
 
 其中最后一个等号是通过代入替换 $s = ε t − 2a$ 并代入引理陈述中 $u$ 的值而得到的。
 
@@ -50,11 +50,14 @@ $ <= 1 + u + integral_u^(infinity) exp(-(sqrt(t) epsilon - sqrt(2a))^2/2) d t = 
 
 其余部分的证明围绕着对 $E[T_i (n)]$ 的界展开。令 $i$ 为一个次优臂。主要思想是将 $T_i (n)$ 分解为两个项。第一个项衡量的是最优臂的指标小于 $mu_1 − ε$ 的次数；第二个项衡量的是 $A_t = i$ 且其指标大于 $mu_1 − ε$ 的次数。
 
-#eqn("(8.4)", $T_i (n) = sum_(t=1)^n I \{A_t = i\} <= sum_(t=1)^n I \{hat(mu)_1 (t − 1) + sqrt(2 log f (t)/T_1 (t − 1)) <= mu_1 − ε\} + sum_(t=1)^n I \{hat(mu)_i (t − 1) + sqrt(2 log f (t)/T_i (t − 1)) >= mu_1 − ε and A_t = i\}$)
+#eqn("(8.4)", $T_i (n) = sum_(t=1)^n I \{A_t = i\} &<= sum_(t=1)^n I \{hat(mu)_1 (t − 1) + sqrt(2 log f (t)/T_1 (t − 1)) <= mu_1 − ε\} \
+  &+ sum_(t=1)^n I \{hat(mu)_i (t − 1) + sqrt(2 log f (t)/T_i (t − 1)) >= mu_1 − ε and A_t = i\}$)
 
 定理的第一部分的证明通过对这两个求和式各自的期望进行界来完成。从第一个开始，我们再次使用推论 5.5：
 
-#ceq($ E[ sum_(t=1)^n I \{hat(mu)_1 (t − 1) + sqrt(2 log f (t)/T_1 (t − 1)) <= mu_1 − ε\} ] &= sum_(t=1)^n sum_(s=1)^n P \{hat(mu)_(1s) + sqrt(2 log f (t)/s) <= mu_1 − ε\}  &= sum_(t=1)^n sum_(s=1)^n exp(− s/2 (sqrt(2 log f (t)/s) + ε)^2)  &= sum_(t=1)^n 1/f (t) sum_(s=1)^n exp(− s ε^2 / 2) <= 2. $)
+#ceq($ E[ sum_(t=1)^n I \{hat(mu)_1 (t − 1) + sqrt(2 log f (t)/T_1 (t − 1)) <= mu_1 − ε\} ] &= sum_(t=1)^n sum_(s=1)^n P \{hat(mu)_(1s) + sqrt(2 log f (t)/s) <= mu_1 − ε\} \
+  &= sum_(t=1)^n sum_(s=1)^n exp(− s/2 (sqrt(2 log f (t)/s) + ε)^2) \
+  &= sum_(t=1)^n 1/f (t) sum_(s=1)^n exp(− s ε^2 / 2) <= 2. $)
 
 第一条不等式是由关于 $T_1 (t − 1)$ 所有可能值的并集界得到的。最后一条不等式是一个代数练习（习题 8.1）。函数 $f (t)$ 的选择正是为了保证此界成立。对于 (8.4) 中的第二项，
 

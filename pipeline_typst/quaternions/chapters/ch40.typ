@@ -36,7 +36,7 @@ $ sum_(r=1)^infinity r^(1-k) $
 $ G_k(z) = G_k(bb(Z) + bb(Z)z) = sum_((m,n) in bb(Z)^2, (m,n) ne (0,0)) 1/(m+n z)^k. $ (40.1.6)
 
 #lem("40.1.7")[$G_k(z)$ 在 $z in H^2$ 上全纯，并且对于所有
-$ gamma = mat(a,b;c,d) in "PSL"_2(bb(Z)) $，
+$ gamma = mat(a,b;c,d) in "PSL"_2(bb(Z)) ，$
 $ G_k(gamma z) = (c z + d)^k G_k(z). $
 ]
 
@@ -104,7 +104,7 @@ $ j : H^2 arrow.r bb(C) $ (40.1.18)
 令 $Gamma_infinity le Gamma = "PSL"_2(bb(Z))$ 为 $infinity$ 的稳定子群；于是 $Gamma_infinity$ 是由
 $ T = mat(1,1;0,1) $
 生成的无限循环群。我们考虑陪集 $Gamma_infinity backslash Gamma$：对于 $t in bb(Z)$ 以及 $gamma = mat(a,b;c,d)$，有
-$ T^t gamma = mat(a+t c, b+t d;c,d) $，
+$ T^t gamma = mat(a+t c, b+t d;c,d) ，$
 其底行相同。因此，函数 $(c z+d)^(-2)$ 在陪集 $Gamma_infinity gamma$ 上良定义。于是可以形成级数
 $ E_k(z) = 1/2 sum_(Gamma_infinity gamma in Gamma_infinity backslash Gamma) 1/(c z+d)^k
 = 1/2 sum_((c,d) in bb(Z)^2, gcd(c,d)=1) 1/(c z+d)^k, $ (40.1.20)

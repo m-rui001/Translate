@@ -539,7 +539,7 @@
     line(..pts, stroke: (paint: luma(20), thickness: 0.65pt))
   }
   content((w / 2, -0.72), [$cos p$], anchor: "center")
-  content((-0.45, h / 2), [$U_9 (cos p) \/ U_8 (cos p)$], anchor: "east")
+  content((-1.0, h / 2), [$U_9 (cos p) \/ U_8 (cos p)$], anchor: "east")
 })
 
 // ---------- 式 (3.12)：MA 正规形下的 k-奇偶性矩阵转移图 ----------

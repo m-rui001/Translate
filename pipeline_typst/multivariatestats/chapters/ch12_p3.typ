@@ -8,10 +8,13 @@
 #ceq($ L_0 = e^(-1/2 rho_1)/((2 pi)^((n_1 + n_2 + 1)p/2) |Sigma|^((n_1 + n_2 + 1)/2)), quad rho_1 = nu + (X - mu^((1)))' Sigma^(-1) (X - mu^((1))), quad "(i)" $)
 #ceq($ L_1 = e^(-1/2 rho_2)/((2 pi)^((n_1 + n_2 + 1)p/2) |Sigma|^((n_1 + n_2 + 1)/2)), quad rho_2 = nu + (X - mu^((2)))' Sigma^(-1) (X - mu^((2))), quad "(ii)" $)
 其中
-#ceq($ nu = "tr"(Sigma^(-1) S_1) + n_1/2 (overline(X)^((1)) - mu^((1)))' Sigma^(-1) (overline(X)^((1)) - mu^((1))) + "tr"(Sigma^(-1) S_2) + n_2/2 (overline(X)^((2)) - mu^((2)))' Sigma^(-1) (overline(X)^((2)) - mu^((2))), quad "(iii)" $)
+#ceq($ nu &= "tr"(Sigma^(-1) S_1) + n_1/2 (overline(X)^((1)) - mu^((1)))' Sigma^(-1) (overline(X)^((1)) - mu^((1))) + "tr"(Sigma^(-1) S_2) \
+    &quad + n_2/2 (overline(X)^((2)) - mu^((2)))' Sigma^(-1) (overline(X)^((2)) - mu^((2))), quad "(iii)" $)
 $S_1$ 与 $S_2$ 分别为来自样本 $X_1^((1)), dots, X_(n_1)^((1))$ 与 $X_1^((2)), dots, X_(n_2)^((2))$ 的样本乘积和矩阵。关于向量/矩阵导数与正态总体参数的极大似然估计（MLE），参阅第 1 章与第 3 章。由 (i) 得到的 MLE 如下（用帽子表示估计/估计量）：$L_0$ 下的 MLE 为
 #ceq($ hat(mu)^((1)) = (n_1 overline(X)^((1)) + X)/(n_1 + 1), quad hat(mu)^((2)) = overline(X)^((2)), quad hat(Sigma) = (S_1 + S_2 + S_3^((1)))/(n_1 + n_2 + 1) equiv hat(Sigma)_1, $)
-#eqn("12.6.1", $ S_3^((1)) = (X - hat(mu)^((1)))(X - hat(mu)^((1)))' = (X - (n_1 overline(X)^((1)) + X)/(n_1 + 1))(X - (n_1 overline(X)^((1)) + X)/(n_1 + 1))' = (n_1/(n_1 + 1))^2 (X - overline(X)^((1)))(X - overline(X)^((1)))', $)
+#eqn("12.6.1", $ S_3^((1)) &= (X - hat(mu)^((1)))(X - hat(mu)^((1)))' \
+    &= (X - (n_1 overline(X)^((1)) + X)/(n_1 + 1))(X - (n_1 overline(X)^((1)) + X)/(n_1 + 1))' \
+    &= (n_1/(n_1 + 1))^2 (X - overline(X)^((1)))(X - overline(X)^((1)))', $)
 注意到标量
 #ceq($ (X - hat(mu)^((1)))' Sigma^(-1) (X - hat(mu)^((1))) = "tr"((X - hat(mu)^((1)))' Sigma^(-1) (X - hat(mu)^((1)))) = "tr"(Sigma^(-1) S_3^((1))). $)
 把 MLE 代入 $L_0$，得到 $L_0$ 的最大值：
@@ -20,7 +23,8 @@ $S_1$ 与 $S_2$ 分别为来自样本 $X_1^((1)), dots, X_(n_1)^((1))$ 与 $X_1^
 #eqn("12.6.3", $ hat(mu)^((2)) = (n_2 overline(X)^((2)) + X)/(n_2 + 1), quad hat(mu)^((1)) = overline(X)^((1)), quad hat(Sigma) = (S_1 + S_2 + S_3^((2)))/(n_1 + n_2 + 1) equiv hat(Sigma)_2, $)
 #ceq($ S_3^((2)) = (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))(X - overline(X)^((2)))'. $)
 因此，
-#ceq($ max L_1 = (e^(-(n_1 + n_2 + 1)p/2))/((2 pi)^((n_1 + n_2 + 1)p/2) |hat(Sigma)_2|^((n_1 + n_2 + 1)/2)), quad hat(Sigma)_2 = 1/(n_1 + n_2 + 1) [S_1 + S_2 + (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))(X - overline(X)^((2)))']. $)
+#ceq($ max L_1 &= (e^(-(n_1 + n_2 + 1)p/2))/((2 pi)^((n_1 + n_2 + 1)p/2) |hat(Sigma)_2|^((n_1 + n_2 + 1)/2)), quad hat(Sigma)_2 \
+    &= 1/(n_1 + n_2 + 1) [S_1 + S_2 + (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))(X - overline(X)^((2)))']. $)
 于是
 #eqn("12.6.4", $ lambda_1 = (max L_0)/(max L_1) = (|hat(Sigma)_2|/|hat(Sigma)_1|)^((n_1 + n_2 + 1)/2) => lambda_1^(2/(n_1 + n_2 + 1)) = z_1 = |hat(Sigma)_2|/|hat(Sigma)_1|, $)
 故
@@ -35,7 +39,8 @@ $S_1$ 与 $S_2$ 分别为来自样本 $X_1^((1)), dots, X_(n_1)^((1))$ 与 $X_1^
 #ceq($ 1 + (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))' S^(-1) (X - overline(X)^((2))) >= 1 + (n_1/(n_1 + 1))^2 (X - overline(X)^((1)))' S^(-1) (X - overline(X)^((1))). $)
 即
 #eqn("12.6.5", $ z_2 = (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))' S^(-1) (X - overline(X)^((2))) - (n_1/(n_1 + 1))^2 (X - overline(X)^((1)))' S^(-1) (X - overline(X)^((1))) >= 0 => $)
-#ceq($ z_3 = (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))' (S/(n_1 + n_2 - 2))^(-1) (X - overline(X)^((2))) - (n_1/(n_1 + 1))^2 (X - overline(X)^((1)))' (S/(n_1 + n_2 - 2))^(-1) (X - overline(X)^((1))) >= 0. $)
+#ceq($ z_3 &= (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))' (S/(n_1 + n_2 - 2))^(-1) (X - overline(X)^((2))) \
+    &quad - (n_1/(n_1 + 1))^2 (X - overline(X)^((1)))' (S/(n_1 + n_2 - 2))^(-1) (X - overline(X)^((1))) >= 0. $)
 因此分类区域如下：
 #ceq($ A_1: z_3 >= 0 quad "and" quad A_2: z_3 < 0. quad "(vii)" $)
 于是当 $z_3 >= 0$ 时把 $X$ 分给 $pi_1$，当 $z_3 < 0$ 时分给 $pi_2$。当 $n_1$ 与 $n_2$ 较大时，会得到一些有趣结果。当 $n_1 -> infinity$ 且 $n_2 -> infinity$ 时，有 $n_i/(n_i + 1) -> 1$（$i = 1, 2$），$overline(X)^((i)) -> mu^((i))$（$i = 1, 2$），且 $S/(n_1 + n_2 - 2) -> Sigma$。于是 $z_3$ 收敛到 $z_4$，其中
@@ -52,7 +57,8 @@ $S_1$ 与 $S_2$ 分别为来自样本 $X_1^((1)), dots, X_(n_1)^((1))$ 与 $X_1^
 #exmp("12.6.1")[利用极大似然程序重做例 12.5.1 中考虑的问题。]
 
 #sol[为回答问题，需要计算
-#ceq($ z_4 = (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))' (S/(n_1 + n_2 - 2))^(-1) (X - overline(X)^((2))) - (n_1/(n_1 + 1))^2 (X - overline(X)^((1)))' (S/(n_1 + n_2 - 2))^(-1) (X - overline(X)^((1))). $)
+#ceq($ z_4 &= (n_2/(n_2 + 1))^2 (X - overline(X)^((2)))' (S/(n_1 + n_2 - 2))^(-1) (X - overline(X)^((2))) \
+    &quad - (n_1/(n_1 + 1))^2 (X - overline(X)^((1)))' (S/(n_1 + n_2 - 2))^(-1) (X - overline(X)^((1))). $)
 此情形中 $n_1/(n_1 + 1) = 100/101 approx 1$，$n_2/(n_2 + 1) = 102/103 approx 1$，故准则 $z_4$ 与 (12.5.4) 的 $w$ 相同，例 12.5.1 所得决策在此例中保持不变。由于 $n_1$ 与 $n_2$ 较大，参数有如下相当准确的近似：
 #ceq($ overline(X)^((1)) -> mu^((1)), quad overline(X)^((2)) -> mu^((2)), quad S/(n_1 + n_2 - 2) -> Sigma, $)
 从而可用其估计计算误分类概率。近似分布为
@@ -60,7 +66,10 @@ $S_1$ 与 $S_2$ 分别为来自样本 $X_1^((1)), dots, X_(n_1)^((1))$ 与 $X_1^
 其中 $hat(Delta)^2 = (overline(X)^((1)) - overline(X)^((2)))' (S/(n_1 + n_2 - 2))^(-1) (overline(X)^((1)) - overline(X)^((2)))$。由例 12.5.1 所做计算，
 #ceq($ (overline(X)^((1)) - overline(X)^((2)))' = [1, -1, 0], quad (overline(X)^((1)) - overline(X)^((2)))' (S/(n_1 + n_2 - 2))^(-1) = [3, 1, -1], quad hat(Delta)^2 = [3, 1, -1] mat(1; -1; 0) = 2, $)
 故近似有 $w | pi_1 ~ N_1 (1, 2)$，$w | pi_2 ~ N_1 (-1, 2)$。且 $A_1: w >= 0$，$A_2: w < 0$。对例 12.5.1 中 (1) 的数据，$w > 0$，$X_1$ 分给 $pi_1$。注意到 $w -> u$（(12.5.7)），
-#ceq($ P(1 | 1, A) = "得到正确决策的概率" = P r {u > 0 | pi_1} = integral_0^infinity 1/(sqrt(2) sqrt(2 pi)) e^(-1/4(u - 1)^2) d u = integral_(-1/sqrt(2))^infinity 1/sqrt(2 pi) e^(-1/2 v^2) d v approx 0.76; $)
+#ceq($ P(1 | 1, A) &= "得到正确决策的概率" \
+    &= P r {u > 0 | pi_1} \
+    &= integral_0^infinity 1/(sqrt(2) sqrt(2 pi)) e^(-1/4(u - 1)^2) d u \
+    &= integral_(-1/sqrt(2))^infinity 1/sqrt(2 pi) e^(-1/2 v^2) d v approx 0.76; $)
 #ceq($ P(1 | 2, A) = "误分类概率" = P r {u > 0 | pi_2} = integral_0^infinity 1/(sqrt(2) sqrt(2 pi)) e^(-1/4(u + 1)^2) d u = integral_(1/sqrt(2))^infinity 1/sqrt(2 pi) e^(-1/2 v^2) d v approx 0.24. $)
 在例 12.5.1 中，(2) 的观测向量因 $w < 0$ 被分给 $pi_2$。故作出正确决策的概率为 $P(2 | 2, A) = P r {u < 0 | pi_2} approx 0.76$，误分类概率为 $P(2 | 1, A) = P r {u < 0 | pi_1} approx 0.24$。对例 12.5.1 中 (3) 的数据，唯一差别是 $pi_1$ 与 $pi_2$ 中的分布略有不同，均值保持不变，而方差 $hat(Delta)^2$ 换为 $hat(Delta)^2/n$，其中 $n = 5$。计算与 (1) 类似，此情形样本均值分给 $pi_1$。]
 
@@ -83,7 +92,8 @@ $S_1$ 与 $S_2$ 分别为来自样本 $X_1^((1)), dots, X_(n_1)^((1))$ 与 $X_1^
 #heading(level: 3, outlined: true, bookmarked: true)[12.7.1　总体为实正态时的分类]
 
 设总体为 $p$ 元实正态，即 $pi_j ~ N_p (mu^((j)), Sigma)$，$Sigma > O$，$j = 1, dots, k$，具有不同均值向量但相同协方差矩阵 $Sigma > O$。令 $pi_j$ 的密度记作 $P_j (X) ≃ N_p (mu^((j)), Sigma)$，$Sigma > O$。当前向量 $X$ 待分给 $pi_i$ 之一，$i = 1, dots, k$。在 12.3 节或例 12.3.3 中，决策规则涉及两个总体，令两个总体为特定 $i$ 与 $j$ 的 $pi_i: P_i (X)$ 与 $pi_j: P_j (X)$，已确定决策规则为：若 $ln (P_i (X))/(P_j (X)) >= ln rho$ 则把 $X$ 分给 $pi_i$，其中 $rho = (q_j C(i | j))/(q_i C(j | i))$；当 $C(i | j) = C(j | i)$ 且 $q_i = q_j$ 时 $rho = 1$，故 $ln rho = 0$。当 $ln rho = 0$ 时已看到，决策规则是：若 $u_(i j) (X) >= 0$ 则把 $p$ 向量 $X$ 分给 $pi_i$ 或 $P_i (X)$，若 $u_(i j) (X) < 0$ 则把 $X$ 分给 $P_j (X)$ 或 $pi_j$，其中
-#ceq($ u_(i j) (X) = (mu^((i)) - mu^((j)))' Sigma^(-1) X - 1/2 (mu^((i)) - mu^((j)))' Sigma^(-1) (mu^((i)) + mu^((j))) = [X - 1/2 (mu^((i)) + mu^((j)))]' Sigma^(-1) (mu^((i)) - mu^((j))). quad "(iv)" $)
+#ceq($ u_(i j) (X) &= (mu^((i)) - mu^((j)))' Sigma^(-1) X - 1/2 (mu^((i)) - mu^((j)))' Sigma^(-1) (mu^((i)) + mu^((j))) \
+    &= [X - 1/2 (mu^((i)) + mu^((j)))]' Sigma^(-1) (mu^((i)) - mu^((j))). quad "(iv)" $)
 现在，把 (iv) 所得结果应用于 (12.7.1) 与 (12.7.2)，得到如下决策规则：
 #eqn("12.7.3", $ A_i: u_(i j) (X) >= 0 quad "或" quad A_i: u_(i j) (X) >= ln k, quad k = (q_j C(i | j))/(q_i C(j | i)), quad j = 1, dots, k, quad j != i, $)
 当 $q_i = q_j$ 且 $C(i | j) = C(j | i)$ 时出现 $ln rho = 0$。
@@ -123,7 +133,9 @@ $S_1$ 与 $S_2$ 分别为来自样本 $X_1^((1)), dots, X_(n_1)^((1))$ 与 $X_1^
 其中 $d X = d x_1 ∧ dots.c ∧ d x_p$，积分实际上是多重积分。但 $A_i$ 由不等式 $u_(i 1) (X) >= 0$、$u_(i 2) (X) >= 0$、…、$u_(i k) (X) >= 0$ 定义（排除 $u_(i i) (X)$）。这是不涉及先验概率与代价时、或先验概率相等且代价函数相同时的情形。否则区域为 ${A_i: u_(i j) (X) >= ln k_(i j), k_(i j) = (q_j C(i | j))/(q_i C(j | i)), j = 1, dots, k, j != i}$。由于区域由 $k - 1$ 个不等式确定，积分 (12.7.5) 具有挑战性。
 
 当参数 $mu^((j))$（$j = 1, dots, k$）与 $Sigma$ 已知时，可在 $pi_j$（$j = 1, dots, k$）的正态性假定下计算 $u_(i j) (X)$ 的联合分布。考察正态分布 $pi_i: P_i (X)$（$i = 1, dots, k$）下 $u_(i j) (X)$ 的分布。此情形 $EE[X] | pi_i = mu^((i))$，在 $pi_i$ 下
-#ceq($ EE[u_(i j) (X)] | pi_i = (mu^((i)) - mu^((j)))' Sigma^(-1) mu^((i)) - 1/2 (mu^((i)) - mu^((j)))' Sigma^(-1) (mu^((i)) + mu^((j))) = 1/2 (mu^((i)) - mu^((j)))' Sigma^(-1) (mu^((i)) - mu^((j))) = 1/2 Delta_(i j)^2; $)
+#ceq($ EE[u_(i j) (X)] | pi_i &= (mu^((i)) - mu^((j)))' Sigma^(-1) mu^((i)) - 1/2 (mu^((i)) - mu^((j)))' Sigma^(-1) (mu^((i)) + mu^((j))) \
+    &= 1/2 (mu^((i)) - mu^((j)))' Sigma^(-1) (mu^((i)) - mu^((j))) \
+    &= 1/2 Delta_(i j)^2; $)
 #ceq($ "Var"(u_(i j) (X)) | pi_i = "Var"[(mu^((i)) - mu^((j)))' Sigma^(-1) X] = Delta_(i j)^2. $)
 由于 $u_(i j) (X)$ 是向量正态变量 $X$ 的线性函数，它是正态的，$u_(i j) (X) | pi_i$ 的分布为
 #eqn("12.7.6", $ u_(i j) (X) ~ N_1 (1/2 Delta_(i j)^2, Delta_(i j)^2), quad j = 1, dots, k, quad j != i. $)
@@ -134,23 +146,37 @@ $S_1$ 与 $S_2$ 分别为来自样本 $X_1^((1)), dots, X_(n_1)^((1))$ 与 $X_1^
 其密度函数记作 $g_(i i) (U_(i i))$，为
 #ceq($ g_(i i) (U_(i i)) = 1/((2 pi)^((k - 1)/2) |Sigma_(i i)|^(1/2)) e^(-1/2 (U_(i i) - mu^((i i)))' Sigma_(i i)^(-1) (U_(i i) - mu^((i i)))). $)
 于是
-#eqn("12.7.7", $ P(i | i, A) = integral_(u_(i j) (X) >= 0, j = 1, dots, k, j != i) g_(i i) (U_(i i)) d U_(i i) = integral_(u_(i 1) (X) = 0)^infinity dots.c integral_(u_(i k) (X) = 0)^infinity g_(i i) (U_(i i)) d u_(i 1) (X) ∧ dots.c ∧ d u_(i k) (X), $)
+#eqn("12.7.7", $ P(i | i, A) &= integral_(u_(i j) (X) >= 0, j = 1, dots, k, j != i) g_(i i) (U_(i i)) d U_(i i) \
+    &= integral_(u_(i 1) (X) = 0)^infinity dots.c integral_(u_(i k) (X) = 0)^infinity g_(i i) (U_(i i)) d u_(i 1) (X) ∧ dots.c ∧ d u_(i k) (X), $)
 微分 $d U_(i i)$ 中不含 $d u_(i i)$，积分中也不含 $u_(i i) (X) >= 0$。若涉及先验概率与代价函数，则把积分 (12.7.7) 中的 $u_(i j) (X) >= 0$ 换为 $u_(i j) (X) >= ln k_(i j)$，$k_(i j) = (q_j C(i | j))/(q_i C(j | i))$。于是问题化为确定联合密度 $g_(i i) (U_(i i))$，然后计算 (12.7.7) 中的多重积分。为计算 (12.7.7) 所指定的概率，可通过令 $V_(i i) = Sigma_(i i)^(-1/2) U_(i i)$ 标准化正态密度，其中 $V_(i i) ~ N_(k - 1) (O, I)$，借助此标准正态可通过 $V_(i i)$ 计算该概率。注意 (12.7.7) 对每个 $i$（$i = 1, dots, k$）成立，因此正确分类概率 $P(i | i, A)$（$i = 1, dots, k$）均可由 (12.7.7) 得到。
 
 计算形如 $P(i | j, A)$ 的误分类概率时，可如下进行：此情形基础总体为 $pi_j: P_j (X) ~ N_p (-1/2 Delta_(i j)^2, Delta_(i j)^2)$，积分区域为 $A_i: {u_(i 1) (X) >= 0, dots, u_(i k) (X) >= 0}$（排除 $u_(i i) (X) >= 0$）。考虑与向量 $U_(i i)$ 对应的向量 $U_(i j)$。$U_(i j)$ 中 $i$ 表示区域 $A_i$，$j$ 表示原始总体 $P_j (X)$。$U_(i j)$ 的元素与 $U_(i i)$ 相同，即 $U'_(i j) = (u_(i 1) (X), dots, u_(i k) (X))$，排除 $u_(i i) (X)$。然后如前进行，在原始总体 $P_j (X)$ 中计算 $U_(i j)$ 的协方差矩阵 $Sigma_(i j)$。$u_(i m) (X)$（$m = 1, dots, k$，$m != i$）的方差保持不变，但协方差将不同，因为它们依赖于均值。于是 $U_(i j) ~ N_(k - 1) (mu^((i j)), Sigma_(i j))$，标准化后有 $V_(i j) ~ N_(k - 1) (O, I)$，从而所需概率 $P(i | j, A)$ 可由 $V_(i j)$ 的元素计算。注意当前验概率与代价相等时，
-#eqn("12.7.8", $ P(i | j, A) = integral_(u_(i 1) (X) >= 0, dots, u_(i k) (X) >= 0) g_(i j) (U_(i j)) d u_(i 1) (X) ∧ dots.c ∧ d u_(i k) (X) = integral_(u_(i 1) (X) = 0)^infinity dots.c integral_(u_(i k) (X) = 0)^infinity g_(i j) (U_(i j)) d U_(i j), $)
+#eqn("12.7.8", $ P(i | j, A) &= integral_(u_(i 1) (X) >= 0, dots, u_(i k) (X) >= 0) g_(i j) (U_(i j)) d u_(i 1) (X) ∧ dots.c ∧ d u_(i k) (X) \
+    &= integral_(u_(i 1) (X) = 0)^infinity dots.c integral_(u_(i k) (X) = 0)^infinity g_(i j) (U_(i j)) d U_(i j), $)
 积分中与微分 $d u_(i i) (X)$ 中均排除 $u_(i i) (X)$。即 $d U_(i j) = d u_(i 1) (X) ∧ dots.c ∧ d u_(i k) (X)$，排除 $d u_(i i) (X)$。
 
 #exmp("12.7.2")[给定例 12.7.1 的数据，把 $X$ 正确分给 $pi_1$ 的概率是多少？即计算概率 $P(1 | 1, A)$。]
 
 #sol[注意 $u_(12) (X)$ 与 $u_(13) (X)$ 的联合密度为二元正态分布，因为 $u_(12) (X)$ 与 $u_(13) (X)$ 是同一向量 $X$ 的线性函数，而 $X$ 具有多元正态分布。为计算联合二元正态密度，需要 $EE[u_(1 j) (X)]$、$"Var"(u_(1 j) (X))$（$j = 2, 3$）以及 $"Cov"(u_(12) (X), u_(13) (X))$。由例 12.7.1 所给数据计算如下：
-#ceq($ "Var"(u_(12) (X)) = "Var"[(mu^((1)) - mu^((2)))' Sigma^(-1) X - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2)))] = "Var"[(mu^((1)) - mu^((2)))' Sigma^(-1) X] = (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) = [1/3, -1, -2] mat(1; 0; -1) = 7/3 => EE[u_(12) (X)] = 7/6; $)
+#ceq($ "Var"(u_(12) (X)) &= "Var"[(mu^((1)) - mu^((2)))' Sigma^(-1) X - 1/2 (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) + mu^((2)))] \
+    &= "Var"[(mu^((1)) - mu^((2)))' Sigma^(-1) X] \
+    &= (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((2))) \
+    &= [1/3, -1, -2] mat(1; 0; -1) \
+    &= 7/3 \
+    &=> EE[u_(12) (X)] \
+    &= 7/6; $)
 #ceq($ "Var"(u_(13) (X)) = (mu^((1)) - mu^((3)))' Sigma^(-1) (mu^((1)) - mu^((3))) = [0, -2, -4] mat(0; 0; -2) = 8 => EE[u_(13) (X)] = 4; $)
 #ceq($ "Cov"(u_(12) (X), u_(13) (X)) = (mu^((1)) - mu^((2)))' Sigma^(-1) (mu^((1)) - mu^((3))) = [1/3, -1, -2] mat(0; 0; -2) = 4. $)
 因此 $U_(11) = mat(u_(12) (X); u_(13) (X))$ 的协方差矩阵 $Sigma_(11)$ 如下：
 #ceq($ Sigma_(11) = mat(7/3, 4; 4, 8) => |Sigma_(11)| = 8/3, quad Sigma_(11)^(-1) = 3/8 mat(8, -4; -4, 7/3) = 1/8 mat(24, -12; -12, 7), $)
 其中
-#ceq($ 1/8 mat(24, -12; -12, 7) = 1/8 mat(2 sqrt(6), 0; -sqrt(6), 1) mat(2 sqrt(6), -sqrt(6); 0, 1) = B' B, quad B = 1/sqrt(8) mat(2 sqrt(6), -sqrt(6); 0, 1) => |B| = |B'| = |Sigma_(11)|^(-1/2) = 2 sqrt(6)/8. $)
+#ceq($ 1/8 mat(24, -12; -12, 7) &= 1/8 mat(2 sqrt(6), 0; -sqrt(6), 1) mat(2 sqrt(6), -sqrt(6); 0, 1) \
+    &= B' B, quad B \
+    &= 1/sqrt(8) mat(2 sqrt(6), -sqrt(6); 0, 1) \
+    &=> |B| \
+    &= |B'| \
+    &= |Sigma_(11)|^(-1/2) \
+    &= 2 sqrt(6)/8. $)
 $U_(11)$ 的二元正态密度为
 #eqn("12.7.9", $ U_(11) = mat(u_(12) (X); u_(13) (X)) ~ N_2 (mu^((1)), Sigma_(11)), quad mu^((1)) = mat(7/6; 4), $)
 其中 $Sigma_(11)$ 与 $Sigma_(11)^(-1) = B' B$ 如前所指定。令 $Y = B (U_(11) - EE[U_(11)])$，则 $Y ~ N_2 (O, I)$。注意
@@ -191,7 +217,8 @@ $U_(11)$ 的二元正态密度为
 则总体参数的无偏估计（用帽子标识）为
 #eqn("12.8.2", $ hat(mu)^((i)) = overline(X)^((i)), quad i = 1, dots, k, quad "and" quad hat(Sigma) = S/(n_1 + n_2 + dots.c + n_k - k). $)
 零假设可取为：$X_1^((i)), dots, X_(n_i)^((i))$ 与 $X$ 源于 $pi_i$，且 $X_1^((j)), dots, X_(n_j)^((j))$ 来自 $pi_j$（$j = 1, dots, k$，$j != i$）；备择假设为：$X$ 与 $X_1^((j)), dots, X_(n_j)^((j))$ 来自 $pi_j$（$j = 1, dots, k$，$j != i$），而 $X_1^((i)), dots, X_(n_i)^((i))$ 源于 $pi_i$。按 12.6 节进行，当前验概率相等且代价函数相同时，把观测向量 $X$ 分给特定 $i$ 的 $pi_i$ 的准则为
-#eqn("12.8.3", $ A_i: (n_j/(n_j + 1))^2 (X - overline(X)^((j)))' (S/n^((k)))^(-1) (X - overline(X)^((j))) - (n_i/(n_i + 1))^2 (X - overline(X)^((i)))' (S/n^((k)))^(-1) (X - overline(X)^((i))) >= 0 $)
+#eqn("12.8.3", $ A_i: (n_j/(n_j + 1))^2 (X - overline(X)^((j)))' (S/n^((k)))^(-1) (X - overline(X)^((j))) \
+    quad - (n_i/(n_i + 1))^2 (X - overline(X)^((i)))' (S/n^((k)))^(-1) (X - overline(X)^((i))) >= 0 $)
 对 $j = 1, dots, k$、$j != i$，其中决策规则为 $A = (A_1, dots, A_k)$，$S = S^((1)) + dots.c + S^((k))$，$n^((k)) = n_1 + n_2 + dots.c + n_k - k$。注意 (12.8.3) 对每个 $i$（$i = 1, dots, k$）成立，故 $A_1, dots, A_k$ 可由 (12.8.3) 得到。于是若 (12.8.3) 中的不等式满足，则把当前向量 $X$ 分给 $A_i$，即分给总体 $pi_i$。此陈述对每个 $i$（$i = 1, dots, k$）成立。(12.8.3) 中准则的精确分布难以建立，但分类概率可由 12.7 节所讨论的渐近理论计算，只需注意：当 $n_i -> infinity$ 时 $overline(X)^((i)) -> mu^((i))$（$i = 1, dots, k$）；当 $n_1 -> infinity, dots, n_k -> infinity$ 时 $hat(Sigma) -> Sigma$。于是渐近地，当 $n_i -> infinity$（$i = 1, dots, k$）时，(12.8.3) 所指定的准则化为 12.7 节的准则 (12.7.3)。因此，当 $n_i -> infinity$ 或 $n_i$ 很大（$i = 1, dots, k$）时，可用 (12.7.3) 计算分类概率，例 12.7.1 与 12.7.2 已作说明。
 
 #heading(level: 2, outlined: true, bookmarked: true)[12.9　极大似然方法与协方差矩阵不等式情形]

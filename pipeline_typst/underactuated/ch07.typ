@@ -20,7 +20,7 @@
 
 如果你想为这个系统建立一个力学类比（我总是这样做），可以把它想象成一块单位质量的砖块，在无摩擦表面上沿 $x$ 轴运动，控制输入提供一个水平力 $u$。任务是设计一个控制系统 $u = pi \( upright(bold(x)) \, t \)$、$upright(bold(x)) = \[ q \, dot(q) \]^T$，使砖块调节至 $upright(bold(x)) = \[ 0 \, 0 \]^T$。
 
-#ufig-box([#image("figures/double_integrator_brick.svg", width: 70%)], caption: none)
+#ufig-box([#image("figures/double_integrator_brick.svg", width: 70%)], caption: [双积分器：无摩擦表面上单位质量的物块。])
 
 为了用最优控制来表述这个控制系统设计问题，我们必须定义一个标量目标函数，用以评估从每个初始条件 $\( upright(bold(x))_0 \, t_0 \)$ 出发运行各候选控制策略 $pi \( upright(bold(x)) \, t \)$ 时的长期性能，并列出必须满足的约束。对于驱动双积分器到达原点的任务，可以设想多种能够完成任务的最优控制表述，例如：
 
@@ -61,7 +61,7 @@ q \( t \) = q \( 0 \) + dot(q) \( 0 \) t - 1 / 2 t^2 . $)
 
 其中 $c_(-) = q \( 0 \) + 1 / 2 dot(q)^2 \( 0 \)$。
 
-#ufig-box([#image("figures/double_integrator_orbits.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/double_integrator_orbits.svg", width: 80%)], caption: [系统在 $u = -1$ 时的两条解曲线。])
 
 类似地，当 $u = 1$ 时，其解为 $q = 1 / 2 dot(q)^2 + c_(+)$，其中 $c_(+) = q \( 0 \) - 1 / 2 dot(q)^2 \( 0 \)$。
 
@@ -69,11 +69,11 @@ q \( t \) = q \( 0 \) + dot(q) \( 0 \) t - 1 / 2 t^2 . $)
 
 #ueq($ u = cases(delim: "{", + 1 \, & upright("if ") \( dot(q) < 0 upright(" and ") q lt.eq 1 / 2 dot(q)^2 \) upright(" or ") \( dot(q) gt.eq 0 upright(" and ") q < - 1 / 2 dot(q)^2 \) \,, 0 \, & upright("if ") q = 0 upright(" and ") dot(q) = 0 \, upright(" or"), - 1 \, & upright("otherwise.")) $)
 
-#ufig-box([#image("figures/double_integrator_mintime_policy.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/double_integrator_mintime_policy.svg", width: 80%)], caption: [最小时间双积分器问题的候选最优（砰-砰）策略。])
 
 我们可以展示一些最优解的轨迹：
 
-#ufig-box([#image("figures/double_integrator_mintime_orbits.svg", width: 80%)], caption: none)
+#ufig-box([#image("figures/double_integrator_mintime_orbits.svg", width: 80%)], caption: [采用最优策略时系统的解轨迹。])
 
 为完整起见，我们可以通过求出到达切换面所需的时间，再加上沿切换面运动到目标所花费的时间，来计算到达目标的最优时间。经过一些代数运算，你会发现，到达目标的时间 $J \( upright(bold(x)) \)$ 为
 
@@ -81,7 +81,7 @@ q \( t \) = q \( 0 \) + dot(q) \( 0 \) t - 1 / 2 t^2 . $)
 
 其图像如下：
 
-#ufig-box([#image("data/shot_double_integrator_mintime_cost_to_go.png", width: 78%)], caption: none)
+#ufig-box([#image("data/shot_double_integrator_mintime_cost_to_go.png", width: 78%)], caption: [采用砰-砰策略时到达原点所需的时间。])
 
 注意，“到达原点的时间函数”在状态上是连续的（尽管不光滑），即使策略本身是不连续的。
 ]
@@ -106,7 +106,7 @@ q \( t \) = q \( 0 \) + dot(q) \( 0 \) t - 1 / 2 t^2 . $)
 
 设想你有一个有向图，其中包含状态（或节点）${ s_1 \, s_2 \, . . . } in S$，以及与边相关联、标记为 ${ a_1 \, a_2 \, . . . } in A$ 的“动作”，如下面这个简单例子所示：
 
-#ufig-box([#image("figures/graph_search.svg", width: 70%)], caption: none)
+#ufig-box([#image("figures/graph_search.svg", width: 70%)], caption: [一个简单的有向图。])
 
 我们再假设每条边都有一个相关的权重或代价，用 $ell \( s \, a \)$ 表示处于状态 $s$ 并采取动作 $a$ 的代价。此外，我们用下面的式子表示转移“动力学”：
 
@@ -129,7 +129,7 @@ q \( t \) = q \( 0 \) + dot(q) \( 0 \) t - 1 / 2 t^2 . $)
 #ubox("例", [网格世界])[
 想象一个机器人生活在一个网格（有限状态）世界中 \[73\]。机器人想要到达目标位置，但必须绕过带有障碍物的格子（在下面的动画中表示为红色坑）。机器人可以向上、下、左、右移动，也可以不移动。允许在单步中沿对角线移动（例如同时向上和向右）。
 
-#ufig-box([#image("data/shot_grid_world.png", width: 78%)], caption: none)
+#ufig-box([#image("data/shot_grid_world.png", width: 78%)], caption: [网格世界最小时间问题。目标状态的代价为 0，障碍格代价为 10，其余每格代价为 1。第一帧显示单步代价，后续各帧显示反复应用值迭代更新（7.1）直至收敛的过程。])
 
 一如既往，我鼓励你运行笔记本，并亲自尝试修改代码：
 
@@ -542,7 +542,7 @@ upright("subject to") quad forall a \, upright(bold(J)) lt.eq upright(bold(ell))
 ]
 
 #ubox("习题 2", [选择代价函数])[
-#ufig-box([#image("figures/exercises/choosing_cost.svg", width: 50%)], caption: none)
+#ufig-box([#image("figures/exercises/choosing_cost.svg", width: 50%)], caption: [以速度 $v$ 在直路上行驶的自动驾驶汽车。])
 
 上图展示了一辆在直路上以恒定速度 $v > 0$ 行驶的自动驾驶汽车。设 $x$ 为汽车沿道路方向的（纵向）位置，$y$ 为它到中心线的（横向）距离，$theta$ 为中心线与运动方向之间的夹角。唯一的控制作用是转向角速度 $u$，其取值范围限制在区间 $\[ u_(upright("min")) \, u_(upright("max")) \]$ 内（其中 $u_(upright("min")) < 0$ 和 $u_(upright("max")) > 0$）。我们用简单的运动学模型描述汽车动力学：
 

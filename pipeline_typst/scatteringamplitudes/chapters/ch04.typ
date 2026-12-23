@@ -156,8 +156,8 @@ $D = 4$ 维中趋于零的项。
 让我们考虑一个一般的单圈标量 $n$ 点费曼积分，如第~3章中那样，
 
 $ F_n^(1 - upright(l o o p)) = & integral frac(upright(d)^D k, upright(i) pi^(D \/ 2)) frac(1, #scale(x: 120%, y: 120%)[\[] - k^2 + m_1^2 #scale(x: 120%, y: 120%)[\]]^(a_1))\ & times frac(1, #scale(x: 120%, y: 120%)[\[] - \( k + p_1 \)^2 + m_2^2 #scale(x: 120%, y: 120%)[\]]^(a_2) dots.h #scale(x: 120%, y: 120%)[\[] - \( k + p_1 + dots.h + p_(n - 1) \)^2 + m_n^2 #scale(x: 120%, y: 120%)[\]]^(a_n)) thin \, $
-see fig.~3.2, where the external momenta $p_i$ may or may not satisfy
-on-shell conditions. 引入坐标，或称 $x_i$ 是比较方便的。
+见图~3.2，其中外动量 $p_i$ 可能满足也可能不满足在壳条件。
+引入坐标，或称 $x_i$ 是比较方便的。
 每个对偶坐标标记费曼图将平面划分成的一个区域，如图~4.2
 所示。#footnote[为此，我们把外部腿视为延伸到无穷远。]
 于是图中每条边上流过的动量由相邻两个对偶区域的坐标之差给出，
@@ -202,8 +202,7 @@ $ frac(1, product_(i = 1)^n X_i^(a_i)) = frac(Gamma \( a_1 + dots.h + a_n \), pr
 的形式，从而可以执行时空积分（示例见习题~4.1）。其结果为
 $ F_n = frac(Gamma \( a - D \/ 2 \), product_(i = 1)^n Gamma \( a_i \)) integral_0^oo frac(product_(i = 1)^n upright(d) alpha_i alpha_i^(a_i - 1), upright(G L) \( 1 \)) frac(U^(a - D), \( V + U sum_(i = 1)^n m_i^2 alpha_i - upright(i) 0 \)^(a - D \/ 2)) thin \, $
 其中
-$U = sum_(i = 1)^n alpha_i$，$V = sum_(i < j) alpha_i alpha_j \( - x_(i j)^2 \)$。这些多项式称为（Symanzik
-polynomials），它们具有图论上的解释，参见例如~\[2\]。考虑与构成回路的那些传播子相对应的图，其中对应于分母
+$U = sum_(i = 1)^n alpha_i$，$V = sum_(i < j) alpha_i alpha_j \( - x_(i j)^2 \)$。这些多项式称为 Symanzik 多项式，它们具有图论上的解释，参见例如~\[2\]。考虑与构成回路的那些传播子相对应的图，其中对应于分母
 $X_i$ 的边被标记为
 $alpha_i$。然后，考虑去掉最少数量的边而使图变为一棵树的所有方式。对每一项，取被去掉的那些边所对应的
 $alpha_i$ 因子之积。对所有这样的项求和即得到 $U$。类似地，为了定义
@@ -215,12 +214,12 @@ $- alpha_i alpha_j x_(i j)^2$。
 不变性作不同的固定方式可能尤为方便。例如可以固定
 $U = 1$，或者也可以把某一个费曼参数 $alpha_i$ 取为 $1$。
 
-（图 ch4_loopints_03）
+#fig-box("4.3", "/figures/ch4_loopints_03_cn.png", [气泡与三角形费曼积分。上图为气泡图，下图为三角形图；(a) 中标注了各传播子的动量，箭头表示动量方向。])
 
 #exer-box("4.1")[
 #strong[无质量气泡积分]
 
-考虑气泡积分，参见图~附录 A，其中传播子无质量但幂次一般：
+考虑气泡积分，参见图~4.3，其中传播子无质量但幂次一般：
 $ F_2 (a_1 \, a_2 \; D) = integral frac(upright(d)^D k, upright(i) pi^(D / 2)) frac(1, (- k^2 - upright(i) 0)^(a_1) (- \( k - p \)^2 - upright(i) 0)^(a_2)) thin . $
 #block[
 #set enum(numbering: "a)", start: 1)
@@ -235,7 +234,7 @@ $ F_2 (a_1 \, a_2 \; D) = integral frac(upright(d)^D k, upright(i) pi^(D / 2)) f
 解答见第~5 章。
 ]
 #example-box([例子：红外发散的无质量三角形积分])[
-作为单圈费曼参数公式~(4.14)的一个例子，我们来考虑图~附录 A
+作为单圈费曼参数公式~(4.14)的一个例子，我们来考虑图~4.3
 中的无质量在壳三角形图，
 $ F_3 = integral frac(upright(d)^D k, upright(i) pi^(D \/ 2)) frac(1, \[ - k^2 - upright(i) 0 \] \[ - \( k + p_1 \)^2 - upright(i) 0 \] \[ - \( k - p_2 \)^2 - upright(i) 0 \]) thin . $
 为了使用 (4.14)，我们需要把运动学量与该处所用的一般记号对应起来。 注意
@@ -323,10 +322,10 @@ $psi \( x \)$（即伽玛函数的对数导数）的级数表示，
 $ psi \( x \) := frac(upright(d) log Gamma \( x \), upright(d) x) = frac(Gamma' \( x \), Gamma \( x \)) thin . $
 #block[
 #set enum(numbering: "a)", start: 1)
-+ 证明 digamma 函数的如下递推关系，
++ 证明双伽马函数的如下递推关系，
   $ psi \( x + n \) = psi \( x \) + sum_(k = 0)^(n - 1) frac(1, x + k) thin \, #h(2em) n in bb(N) thin . $
 
-+ 证明 digamma 函数的如下级数表示，
++ 证明双伽马函数的如下级数表示，
   $ psi \( x \) = - gamma_(upright("E")) - sum_(k = 0)^oo (frac(1, x + k) - frac(1, 1 + k)) thin . $
   提示：利用斯特林公式，研究 $psi \( x + n \) - psi \( 1 + n \)$ 在
   $n arrow.r oo$ 时的极限，
@@ -349,7 +348,7 @@ $a_1 = a_2 = 1$，且只有一个运动学变量 $x_12^2 = p^2$。
 应用 (4.14)，我们得到
 $ F_2 \( s \, m^2 \; D \) = Gamma (2 - D / 2) thin integral_0^oo frac(upright(d) alpha_1 upright(d) alpha_2, upright(G L) \( 1 \)) frac(\( alpha_1 + alpha_2 \)^(2 - D), \[ alpha_1 alpha_2 \( - s \) + \( alpha_1 + alpha_2 \)^2 m^2 - upright(i) 0 \]^(2 - D \/ 2)) thin . $
 正如上文的三角形例子一样，我们看到此公式中的被积函数在欧氏区域
-$s < 0 \, m > 0$ 中是正定的，并且我们可以把 $upright(i) 0$ prescriptions
+$s < 0 \, m > 0$ 中是正定的，并且我们可以把 $upright(i) 0$ 处方
 吸收到 $s$ 中。
 
 我们看到 $Gamma \( 2 - D \/ 2 \)$ 在 $D arrow.r 4$ 时发散，需要 $D < 4$
@@ -415,7 +414,7 @@ $ frac(Gamma \( a - L D \/ 2 \), product_(i = 1)^n Gamma \( a_i \)) integral_0^o
 与费曼参数积分相比，由此得到的梅林--巴恩斯表示使积分的某些性质更容易看清。特别地，人们已经发展出一些有用的算法来处理
 $epsilon.alt$ 中的奇点，并为费曼积分洛朗展开中的各项提供表示。
 
-#fig-box("4.4", "/figures/ch4_loopints_04.pdf", [Mellin-Barnes 表示中 eq.~(4.38)
+#fig-box("4.4", "/figures/ch4_loopints_04.pdf", [Mellin-Barnes 表示中 式~(4.38)
 
 的积分围道。积分围道（虚线）平行于纵轴，满足
 
@@ -503,7 +502,7 @@ $ upright(R e) \( z \) = - 3 / 4 thin \, quad epsilon.alt = - 1 / 2 thin . $
 
 #fig-box("4.6", "/figures/ch4_loopints_06.pdf", [一圈盒积分的 Mellin-Barnes 参数化（4.46）中涉及的 $Gamma$
 
-函数的极点，假设 $- 1 < epsilon.alt < 0$。为使 eq.~(4.45)
+函数的极点，假设 $- 1 < epsilon.alt < 0$。为使 式~(4.45)
 
 中的积分良定义，$z$ 的实部必须位于阴影区域内，即介于
 
@@ -1048,9 +1047,7 @@ $upright(L i)_3$， 并且预计在更高圈数下会出现更复杂的函数。
 
 #emph[微分方程向多个奇点的推广]。实现上述性质的 $A \( x \)$
 的最简单形式如下： $ A \( x \) = sum_k frac(A_k, x - x_k) thin \, $ 其中
-$A_k$ 为常数有理矩阵。与之相关的特殊函数类有时被称为（multiple
-polylogarithms）、冈察洛夫多重对数（Goncharov
-polylogarithms）或超对数（hyperlogarithms），它们在费曼积分的文献中十分重要。
+$A_k$ 为常数有理矩阵。与之相关的特殊函数类有时被称为多重多对数（multiple polylogarithms）、冈察洛夫多重对数（Goncharov polylogarithms）或超对数（hyperlogarithms），它们在费曼积分的文献中十分重要。
 由于其超出了本讲稿的范围，我们请感兴趣的读者参阅~\[18\]及其中的参考文献。
 作为具有对数型积分核的迭代积分，这些函数容许上述超越权的概念。
 因此，我们把权为 $w$ 的函数按 $epsilon.alt^w$ 归一化，并将它们排成向量
@@ -1161,7 +1158,7 @@ $log Lambda$ 描述，其中 $Lambda$
 + 求解微分方程（参见第~4.5.5 节）。
 
 === 用积分族组织计算
-我们以有质量气泡积分（参见图~附录 A）为例，说明如何组织一般计算。 如第~3
+我们以有质量气泡积分（参见图~4.3）为例，说明如何组织一般计算。 如第~3
 章所述，只需考虑标量积分。
 给定一个费曼图，定义积分族会很有用，其中传播子取任意（整数）次幂：
 $ G_(a_1 \, a_2) \( s \, m^2 \; D \) = integral frac(upright(d)^D k, upright(i) pi^(D \/ 2)) frac(1, \[ - k^2 + m^2 \]^(a_1) \[ - \( k + p \)^2 + m^2 \]^(a_2)) thin \, $
@@ -1171,7 +1168,7 @@ $\( a_1 \, a_2 \)$ 取不同值的积分满足线性关系。
 
 #emph[动量空间中的分部积分恒等式]。 我们有
 $ integral frac(upright(d)^D k, upright(i) pi^(D \/ 2)) frac(partial, partial k^mu) {v^mu frac(1, \[ - k^2 + m^2 \]^(a_1) \[ - \( k + p \)^2 + m^2 \]^(a_2))} = 0 thin \, $
-该式对任意四矢量 $v^mu$ 均成立。 这 simply
+该式对任意四矢量 $v^mu$ 均成立。 这仅仅
 来自对全导数进行分部积分。无穷远处的边界项消失，至少在 $a_1 \, a_2 \, D$
 的某些取值范围内如此，而通过解析延拓，该结论处处成立。 将 $v^mu = k^mu$
 代入此式，得到以下分部积分（IBP）关系：
@@ -1423,14 +1420,14 @@ $epsilon.alt = 0$ 部分。然而，研究一般 $D$
 下的切割积分同样有趣（尽管更加复杂）。] $D = 2$，我们得到
 $ G_(1 \, 1) arrow.r integral upright(d)^2 k thin delta #scale(x: 120%, y: 120%)[\(] - k^2 + m^2 #scale(x: 120%, y: 120%)[\)] thin delta #scale(x: 120%, y: 120%)[\(] - \( k + p \)^2 + m^2 #scale(x: 120%, y: 120%)[\)] = 1 / sqrt(\( - s \) \( 4 m^2 - s \)) thin . $
 这正是我们在 (4.143) 中引入的因子，用以消去微分方程的 $epsilon.alt = 0$
-部分。 对 tadpole 积分 $G_(1 \, 0)$
+部分。 对蝌蚪图积分 $G_(1 \, 0)$
 施行同样的切割则得到零，原因很简单：它 缺少一个被切割的传播子。
 事实上，通过切割所有传播子------其数目在此恰好与时空维数 $D = 2$
 相同------我们执行了所谓的。这使我们能够专注于给定的积分扇区。
 用微分方程的语言来说，这意味着该切割描述了微分方程的一个块，
 其大小对应于相关主积分的数目。
 在本例中，只有一个具有两个传播子的主积分，因此该块对应于微分方程的一个元素。
-我们也可以通过考虑广义幺正性切割来了解有关 tadpole
+我们也可以通过考虑广义幺正性切割来了解有关蝌蚪图
 积分的一些信息。最明显的是切割其中存在的那一个传播子。这样做是有启发性的：
 $ G_(1 \, 0) arrow.r integral upright(d)^2 k thin delta #scale(x: 120%, y: 120%)[\(] - k^2 + m^2 #scale(x: 120%, y: 120%)[\)] thin . $
 方便起见，我们引入两个类光矢量 $p_1$ 和 $p_2$，满足
@@ -1503,8 +1500,8 @@ $sqrt(\( - s \) \( 4 m^2 - s \)) thin integral omega_(1 \, 1)$
 
 这两个判据与上文讨论的性质一一对应。
 第一个要求旨在消除权小于最大权的函数，从而得到具有均匀且最大权的积分。
-参见 exercise~4.14 中一个被积函数含双极点的例子，这是权下降的迹象。 如
-exercise~4.11)
+参见习题~4.14 中一个被积函数含双极点的例子，这是权下降的迹象。 如
+习题~4.11）
 中显式计算所示，答案的权为三，低于四维中两圈积分所预期的最大权四。
 第二个要求处理另一个潜在问题：如果一个积分是具有不同代数前置因子的最大权函数之和，
 这会破坏微分下所期望的简单结构。将所有前置因子归一化为运动学无关常数可解决这一问题。

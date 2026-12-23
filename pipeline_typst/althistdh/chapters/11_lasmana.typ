@@ -1,6 +1,6 @@
 #import "../template.typ": *
 
-#ch([第 11 章　走向勤勉的人文：1965 年后印度尼西亚的数字文化与档案])
+#ch([第 11 章　走向勤勉的人文：1965 年后印度尼西亚的#box[数字文化与档案]])
 
 #origtitle([Toward a Diligent Humanities: Digital Cultures and Archives of Post-1965 Indonesia])
 

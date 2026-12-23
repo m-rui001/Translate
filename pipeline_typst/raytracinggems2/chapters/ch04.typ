@@ -53,7 +53,7 @@ Johannes Hanika　KIT\/Weta Digital
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
-清单 4-1　Listing 4-1. 文献 \[7\] 所述简单着色点偏移过程的伪代码。]
+清单 4-1　文献 \[7\] 所述简单着色点偏移过程的伪代码。]
 ```
   // get distance vectors from triangle vertices
   vec3 tmpu = P - A, tmpv = P - B, tmpw = P - C

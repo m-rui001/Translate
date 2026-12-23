@@ -36,9 +36,9 @@ $x_j >= 0$，$1 + x_1 + dots.c + x_k > 0$，$alpha = sum alpha_j$。
 
 对 1 型 Dirichlet 变量，
 #eqn("5.8.3", $ EE[x_1^(h_1) dots.c x_k^(h_k)] = ([product_(j=1)^k Gamma(alpha_j + h_j)] [Gamma(alpha_(k+1))])/([product_(j=1)^k Gamma(alpha_j)] Gamma(alpha_(k+1) + h_1 + dots.c + h_k)), $)
-仅需条件 "Re"(alpha_(k+1) + h_1 + dots.c + h_k) > 0。对 2 型，
+仅需条件 $"Re"(alpha_(k+1) + h_1 + dots.c + h_k) > 0$。对 2 型，
 #eqn("5.8.4", $ EE[x_1^(h_1) dots.c x_k^(h_k)] = ([product_(j=1)^k Gamma(alpha_j + h_j)] [Gamma(alpha_(k+1) - h_1 - dots.c - h_k)])/([product_(j=1)^k Gamma(alpha_j)] Gamma(alpha_(k+1))), $)
-条件 "Re"(alpha_(k+1) - h_1 - dots.c - h_k) > 0。
+条件 $"Re"(alpha_(k+1) - h_1 - dots.c - h_k) > 0$。
 
 #thm("5.8.1")[设 $x_1, dots, x_k$ 具有参数 $(alpha_1, dots, alpha_k; alpha_(k+1))$ 的实标量 1 型 Dirichlet 密度。则 $u = 1 - x_1 - dots.c - x_k$ 具有参数 $(alpha_(k+1), alpha_1 + dots.c + alpha_k)$ 的实标量 1 型 beta 分布，且 $1 - u = x_1 + dots.c + x_k$ 具有参数 $(alpha_1 + dots.c + alpha_k, alpha_(k+1))$ 的实标量 1 型 beta 分布。]
 
