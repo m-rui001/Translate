@@ -46,6 +46,7 @@ description: 'Chinese Typst book translation & typesetting quality contract. Use
 - 图/表块 `breakable: false`（或整个图置于一页内），避免图注与图分页；多面板图必须整组同页，并保证每页能看到坐标/核/面板标签。
 - 表格：用 `grid`/`table` 重建，禁止出现 `/ 操作 1 /` 这种角格；角格写 `操作 1` 或真对角线；表头/表注中文；跨页长表用 `table.header`。
 - **禁止把原 PDF 裁图直接当插图**：裁图常带入页眉、正文、英文图注且被裁断。示意图/框图/流程图一律 CeTZ 重绘（中文标注、简洁、中文注释），导出 PNG 与原文页面图对照后再定稿；位图数据图可保留原图但必须紧边界裁切 + 中文图注。
+- **位图转矢量 / 有机化学结构 / 严格自审**：见 skill `vector-figures-cetz`（`skills/vector-figures-cetz/SKILL.md`）：AI 手写 CeTZ（禁 vtracer/自动描摹），有机结构用 `@preview/typed-smiles:0.14.0`，审核目录 `work/vector_review/<book>/`（原图 + `_new.typ` + `_new.svg`），`vector_audit_cmp.py` 对照图 + 20 路严格审核清单。
 - 图号/表号与原书一致；检查重复号、缺号、`#fig("")` 空号、`_fig-fallback` 占位。
 - **图形忠实性硬规则（禁止泛型占位图）**：
   - 原图是内容，不是装饰。重绘必须逐项保留原图的**所有面板、点、曲线、阴影区域、箭头、图例、线型（实/虚）、坐标刻度与标注**；不得用 `plot2`/`indiffplot`/`plot-cross` 之类只接两个标签的泛型示意线替代。
