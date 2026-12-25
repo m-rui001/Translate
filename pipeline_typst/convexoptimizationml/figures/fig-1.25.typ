@@ -8,6 +8,26 @@
 #let Hpx = 462
 #let u = 13.2cm / Wpx
 
+#let smooth(pts, n: 12) = {
+  let out = ()
+  let m = pts.len()
+  for i in range(m) {
+    let p0 = pts.at(calc.rem(i - 1 + m, m))
+    let p1 = pts.at(i)
+    let p2 = pts.at(calc.rem(i + 1, m))
+    let p3 = pts.at(calc.rem(i + 2, m))
+    for j in range(n) {
+      let t = j / n
+      let t2 = t * t
+      let t3 = t2 * t
+      let x = 0.5 * ((2 * p1.at(0)) + (-p0.at(0) + p2.at(0)) * t + (2 * p0.at(0) - 5 * p1.at(0) + 4 * p2.at(0) - p3.at(0)) * t2 + (-p0.at(0) + 3 * p1.at(0) - 3 * p2.at(0) + p3.at(0)) * t3)
+      let y = 0.5 * ((2 * p1.at(1)) + (-p0.at(1) + p2.at(1)) * t + (2 * p0.at(1) - 5 * p1.at(1) + 4 * p2.at(1) - p3.at(1)) * t2 + (-p0.at(1) + 3 * p1.at(1) - 3 * p2.at(1) + p3.at(1)) * t3)
+      out.push((x, y))
+    }
+  }
+  out
+}
+
 #context canvas(length: u, {
   draw.rect(P(0, 0), P(Wpx, Hpx), fill: white, stroke: none)
 
@@ -19,8 +39,7 @@
     (410, 392), (380, 370), (350, 338), (312, 305), (280, 292), (250, 300), (225, 328),
     (208, 350),
   )
-  let pp1 = ()
-  for p in blob1 { pp1.push(P(p.at(0), p.at(1))) }
+  let pp1 = smooth(blob1, n: 14).map(p => P(p.at(0), p.at(1)))
   draw.line(..pp1, close: true, fill: rgb("#d9c7c9"), stroke: (paint: lgray, thickness: 0.6pt))
 
   // 内部偏左的绿色高密度区
@@ -30,11 +49,10 @@
     (462, 228), (432, 218), (398, 220), (368, 232), (338, 240), (305, 242), (274, 252),
     (245, 272), (222, 300),
   )
-  let pp2 = ()
-  for p in blob2 { pp2.push(P(p.at(0), p.at(1))) }
+  let b2s = smooth(blob2, n: 14)
+  let pp2 = b2s.map(p => P(p.at(0), p.at(1)))
   draw.line(..pp2, close: true, fill: rgb(112, 170, 150, 170), stroke: none)
-  let pp3 = ()
-  for p in blob2 { pp3.push(P(p.at(0) - 4, p.at(1) + 2)) }
+  let pp3 = b2s.map(p => P(p.at(0) - 4, p.at(1) + 2))
   draw.line(..pp3, close: true, fill: rgb(80, 140, 128, 110), stroke: none)
 
   // 坐标轴

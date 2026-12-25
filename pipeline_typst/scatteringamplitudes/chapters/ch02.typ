@@ -351,7 +351,7 @@ $h$，其具体形式依赖于所考虑理论的场内容。对于胶子，它�
 $h = { + 1 \, - 1 }$ 上的求和。 最后我们只关心未变形的振幅，即
 $A_n \( z = 0 \)$，而我们可以利用复分析，从 $A_n \( z \)$
 的留白的知识来构造它：
-$ A_n \( z = 0 \) & = frac(1, 2 pi upright(i)) integral.cont_(C_0) #h(-1em) frac(upright(d) z, z) thin A_n \( z \)\ & = sum_(i = 2)^(n - 1) sum_(h = plus.minus) A_L^(- h) \( z_(P_i) \) upright(i) / P_i^2 A_R^h \( z_(P_i) \) + upright(R e s) \( z = oo \) thin . $
+$ A_n \( z = 0 \) & = frac(1, 2 pi upright(i)) integral.cont_(C_0) frac(upright(d) z, z) thin A_n \( z \)\ & = sum_(i = 2)^(n - 1) sum_(h = plus.minus) A_L^(- h) \( z_(P_i) \) upright(i) / P_i^2 A_R^h \( z_(P_i) \) + upright(R e s) \( z = oo \) thin . $
 
 #fig-box("2.4", "/figures/fig_ch2_trees_04.pdf", [利用 Cauchy 定理得到 式~(2.41) 后，我们可以将初始圆 $C_0$
 
