@@ -473,28 +473,26 @@ XLE 中还实现了另一种解决方案，它允许语法编写者可选地使�
 正如不同的原子值属性可以具有相同的值，一个 f-结构也可以作为多个属性的值。这种现象称为结构共享，是 LFG 中与转换框架里“移位”概念最接近的对应物；Belyaev 2023b [本卷] 有更详细的讨论。这种配置可以有两种可视表示方式：要么在每个出现处完整拼写出 f-结构 (27a)，要么只写一次——然后用线连接其他出现处 (27b)，或用共指点标记 (27c)。
 
 #ex(27)[
-  #grid(columns: (1.2em, 1fr), column-gutter: 0.4em, row-gutter: 0.55em, align: (left, left),
+  #grid(
+    columns: (1.4em, auto, 1fr),
+    column-gutter: (0.3em, 1em),
+    row-gutter: 0.65em,
+    align: (left + top, left + horizon, left + horizon),
     [a.],
-    [
-      #fs(
-        ("attr1", fs(("a1", "v1"), ("a2", "v2"))),
-        ("attr2", fs(("a1", "v1"), ("a2", "v2")))
-      )
-    ],
+    fs(
+      ("attr1", fs(("a1", "v1"), ("a2", "v2"))),
+      ("attr2", fs(("a1", "v1"), ("a2", "v2")))
+    ),
+    [],
     [b.],
-    [
-      #grid(columns: (auto, auto), column-gutter: 0.4em, align: horizon,
-        fs(("attr1", fs(("a1", "v1"), ("a2", "v2"))), ("attr2", [])),
-        [#box[（attr2 与 attr1 指向同一结构）]]
-      )
-    ],
+    fs(
+      ("attr1", fs(("a1", "v1"), ("a2", "v2"))),
+      ("attr2", text(size: 11pt)[↑])
+    ),
+    [（attr2 与 attr1 指向同一结构）],
     [c.],
-    [
-      #grid(columns: (auto, auto), column-gutter: 0.4em, align: horizon,
-        fs(("attr1", $𝑓$), ("attr2", $𝑓$)),
-        [（attr1 与 attr2 共享同一个 f-结构 #box[$𝑓$]）]
-      )
-    ]
+    fs(("attr1", $𝑓$), ("attr2", $𝑓$)),
+    [（attr1 与 attr2 共享同一个 f-结构 #box[$𝑓$]）]
   )
 ]
 
@@ -502,7 +500,7 @@ XLE 中还实现了另一种解决方案，它允许语法编写者可选地使�
 
 #ex(28)[
   #align(center)[
-    #fs(("a", box[$\{$ #h(0.2em) #fs(("distr1", "l"), ("distr2", "m")) #h(0.3em) #fs(("distr1", "l"), ("distr2", "n")) #h(0.2em) $\}$]))
+    #fs(("a", fset(fs(("distr1", "l"), ("distr2", "m")), fs(("distr1", "l"), ("distr2", "n")))))
   ]
 ]
 

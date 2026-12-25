@@ -148,7 +148,7 @@
 
 局部效应使行波传播的分析大为复杂，而它们对解的贡献甚微，因为它们引起的畸变与累积效应引起的畸变相比通常很小。因此，忽略局部效应可以以很小的代价获得大幅简化。
 
-二阶近似理论基于两个假设。第一，波不是极强波，即 $|u|/c_0 << 1$（或 $epsilon << 1$）——这一限制即使在非线性声学中也极少被违反。据此，虽然必须保留 $O(epsilon^2)$ 项，但 $O(epsilon^3)$ 项可以放心地舍弃。第二，畸变由累积效应主导，即观察点不靠近源。#footnote[对周期波而言，“不靠近源”意味着 $x >> lambda s l a s h (2 pi beta)$，其中 $lambda$ 是基频分量的波长（Blackstock, 1962）。对大多数流体，这意味着 $x$ 大于约一个波长。]这两个假设的直接推论如下：
+二阶近似理论基于两个假设。第一，波不是极强波，即 $frac(|u|, c_0) << 1$（或 $epsilon << 1$）——这一限制即使在非线性声学中也极少被违反。据此，虽然必须保留 $O(epsilon^2)$ 项，但 $O(epsilon^3)$ 项可以放心地舍弃。第二，畸变由累积效应主导，即观察点不靠近源。#footnote[对周期波而言，“不靠近源”意味着 $x >> lambda s l a s h (2 pi beta)$，其中 $lambda$ 是基频分量的波长（Blackstock, 1962）。对大多数流体，这意味着 $x$ 大于约一个波长。]这两个假设的直接推论如下：
 
 - 可以使用线性特性阻抗关系（或超密度 $rho' = rho - rho_0$ 与 $u$ 之间的相应关系）。
 - 源相对其静止位置的有限位移可以忽略——即不必使用式（4.6），式（4.3）已足够。
@@ -548,7 +548,7 @@ Rankine（1870）和 Taylor（1910）给出的推导，以及几乎所有流体�
 
 === 4.3.2 弱激波
 
-Rankine–Hugoniot 方程对弱激波（即 $|Delta P|/rho_"av" << 1$）的后果，可以通过把 $h(P, s)$ 在 $Delta P = P - P_"av"$ 与 $Delta s = s - s_"av"$ 附近作泰勒展开来考察，各系数记为 $h^0$、$h_P^0$、$h_s^0$、$h_(P P)^0$、$h_(P s)^0$ 等等，例如 $h_(P s)^0$ 表示 $partial^2 h / partial P partial s$ 在 $P_"av"$ 和 $s_"av"$ 处的取值。于是有
+Rankine–Hugoniot 方程对弱激波（即 $frac(|Delta P|, rho_"av") << 1$）的后果，可以通过把 $h(P, s)$ 在 $Delta P = P - P_"av"$ 与 $Delta s = s - s_"av"$ 附近作泰勒展开来考察，各系数记为 $h^0$、$h_P^0$、$h_s^0$、$h_(P P)^0$、$h_(P s)^0$ 等等，例如 $h_(P s)^0$ 表示 $partial^2 h / partial P partial s$ 在 $P_"av"$ 和 $s_"av"$ 处的取值。于是有
 
 #eqn("4.106")[$
   h &= h^0 + h_P^0 Delta P + h_s^0 Delta s + 1/2 [h_(P P)^0 (Delta P)^2 + 2 h_(P s)^0 (Delta P)(Delta s) + h_(s s)^0 (Delta s)^2] \
@@ -721,8 +721,8 @@ $ Delta h - 1/2 Delta P (1/rho + (1/rho)_"av") = h_s^0 Delta s - 1/12 h_(P P P)^
 并且对熵不连续量 $(delta s)_m - (delta s)_a$ 和 $(delta s)_b - (delta s)_m$ 也有类似的方程。此外，式（4.133）给出
 
 #eqn("4.138")[$
-  u_i - u_a &= [(delta P)_i - (delta P)_a]^(1/2) {-h_0^P [(delta P)_i - (delta P)_a] - h_0^s [(delta s)_i - (delta s)_a] \
-  &quad - 1/2 h_0^(P P) [(delta P)_i^2 - (delta P)_a^2] - 1/6 h_0^(P P P) [(delta P)_i^3 - (delta P)_a^3]}^(1/2)
+  u_i - u_a &= [(delta P)_i - (delta P)_a]^(1/2) \{-h_0^P [(delta P)_i - (delta P)_a] - h_0^s [(delta s)_i - (delta s)_a] \
+  &quad - 1/2 h_0^(P P) [(delta P)_i^2 - (delta P)_a^2] - 1/6 h_0^(P P P) [(delta P)_i^3 - (delta P)_a^3]\}^(1/2)
 $]
 
 并且对 $u_m - u_a$ 和 $u_b - u_m$ 也有类似的方程。这里的目的在于一致地保留压强差直到三阶的所有项，同时认识到熵差是三阶量。（还要注意 $h_0^(P P)$ 为负。）这组方程的最后一个来自式（4.134），在同等近似精度下它给出
@@ -1000,7 +1000,7 @@ $ times $ [$( delta P)_b  -  ( delta P)_a$][$( delta P)_b  -  ( delta P)_m$][$( 
 
 并非所有的波都会饱和。N 波就是一个例子。N 波的幅值由式（4.172）给出，在离源很远处该式化为
 
-#eqn("4.186")[$ p_"sh" = cases(p_0 rho_0 c_0^3 T_0 / beta x, quad b x < 1, sqrt(p_0 rho_0 c_0^3 T_0 / beta x), quad b x > 1) $]
+#eqn("4.186")[$ p_"sh" = cases(p_0 rho_0 c_0^3 T_0 / beta x & quad b x < 1, sqrt(p_0 rho_0 c_0^3 T_0 / beta x) & quad b x > 1) $]
 
 其中 $b = beta p_0 / rho_0 c_0^3 T_0$。虽然并不发生饱和（在幅值与源幅无关的意义上），但 N 波的幅值只按源幅的平方根增长。因此源级增加 6 dB 只使 N 波幅值增加 3 dB。
 

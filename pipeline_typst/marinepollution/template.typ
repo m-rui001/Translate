@@ -148,14 +148,34 @@
 #let tbl(num, cap, body, cols: 3) = block(
   above: 1.0em,
   below: 1.05em,
+  breakable: false,
+  width: 100%,
+)[
+  #set par(first-line-indent: 0pt, justify: true, leading: 0.72em, spacing: 0.45em)
+  #block(sticky: true, width: 100%)[
+    #align(center, block(width: 92%)[
+      #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
+      #text(size: 9.2pt, fill: luma(35))[#text(weight: "bold")[表 #num]　#cap]
+    ])
+  ]
+  #v(0.35em)
+  #align(center, body)
+]
+
+// 跨页长表（表头自动重复）
+#let tbll(num, cap, body) = block(
+  above: 1.0em,
+  below: 1.05em,
   breakable: true,
   width: 100%,
 )[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.72em, spacing: 0.45em)
-  #align(center, block(width: 92%)[
-    #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
-    #text(size: 9.2pt, fill: luma(35))[#text(weight: "bold")[表 #num]　#cap]
-  ])
+  #block(sticky: true, width: 100%)[
+    #align(center, block(width: 92%)[
+      #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
+      #text(size: 9.2pt, fill: luma(35))[#text(weight: "bold")[表 #num]　#cap]
+    ])
+  ]
   #v(0.35em)
   #align(center, body)
 ]
@@ -188,8 +208,8 @@
   #body
 ]
 
-#let ref-entry(body) = block(above: 0.12em, below: 0.12em, width: 100%)[
-  #set par(first-line-indent: 0pt, hanging-indent: 1.25em, leading: 0.70em, spacing: 0.35em, justify: true)
+#let ref-entry(body) = block(above: 1.0em, below: 0.9em, width: 100%)[
+  #set par(first-line-indent: 0pt, hanging-indent: 1.25em, leading: 0.82em, spacing: 0.35em, justify: true)
   #set text(size: 9.0pt)
   #body
 ]
@@ -226,15 +246,15 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.58em)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.98em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 0.98em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.38em)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.7pt, fill: accent2, it)
   ]

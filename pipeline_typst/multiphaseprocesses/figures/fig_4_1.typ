@@ -17,7 +17,7 @@
 #let u = 19 / 1056
 #set page(width: 19cm, height: 417 * u * 1cm, margin: 0pt)
 #let c-ink = rgb("#221F20")
-#set text(font: ("Arial", "Noto Sans SC"), size: 9.5pt, fill: c-ink, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, fill: c-ink, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -30,7 +30,7 @@
 #let c-gray-dot = rgb("#7A7A7A") // 灰色点线
 
 // 统一的黑色细描边（实验点外轮廓、三角框）
-#let frame-stroke = stroke(paint: c-ink, thickness: 1.15pt, join: "round", cap: "round")
+#let frame-stroke = stroke(paint: c-ink, thickness: 0.9pt, join: "round", cap: "round")
 
 // ---------------------------------------------------------------------
 // 曲线辅助：Catmull-Rom 样条采样，使折线经过所有给定控制点且平滑
@@ -61,37 +61,37 @@
 }
 
 // 平滑实线/虚线：给出一组像素控制点与描边
-#let spline(pts, thickness: 2pt, dash: none) = {
+#let spline(pts, thickness: 1.2pt, dash: none) = {
   let p = catmull(pts)
   draw.line(..p, stroke: stroke(paint: c-blue, thickness: thickness, dash: dash))
 }
 
 // 彩色虚线：控制点 + 颜色 + 虚线样式
-#let dash-curve(pts, col, dash) = draw.line(..catmull(pts), stroke: stroke(paint: col, thickness: 1.6pt, dash: dash, cap: "round"))
+#let dash-curve(pts, col, dash) = draw.line(..catmull(pts), stroke: stroke(paint: col, thickness: 1.05pt, dash: dash, cap: "round"))
 
 // ---------------------------------------------------------------------
 // 实验点符号（中心在像素坐标 (x, y)）
 // ---------------------------------------------------------------------
 // 蓝色菱形（半对角线 7 px）
-#let diamond(x, y, r: 8) = draw.line(
+#let diamond(x, y, r: 5.2) = draw.line(
   P(x, y - r), P(x + r, y), P(x, y + r), P(x - r, y),
   close: true, fill: c-blue, stroke: frame-stroke,
 )
 
 // 灰色方块（边长 11 px）
-#let square(x, y, h: 6.2) = draw.rect(
+#let square(x, y, h: 4.5) = draw.rect(
   P(x - h, y - h), P(x + h, y + h),
   fill: c-gray-sq, stroke: frame-stroke,
 )
 
 // 橙色正三角形（高 13 px，半宽 7 px）
-#let triangle(x, y, w: 7.8, h: 14.5) = draw.line(
+#let triangle(x, y, w: 5.5, h: 10.5) = draw.line(
   P(x, y - h * 0.62), P(x + w, y + h * 0.38), P(x - w, y + h * 0.38),
   close: true, fill: c-orange, stroke: frame-stroke,
 )
 
 // 绿色五角星（外半径 8 px，内半径 3.6 px，尖角朝上）
-#let star(x, y, r-out: 9, r-in: 4) = {
+#let star(x, y, r-out: 6.2, r-in: 2.7) = {
   let pts = ()
   for i in range(10) {
     let ang = (-90 + i * 36) * 1deg
@@ -159,10 +159,10 @@
   // 蓝色实线：双结点线左支（自底边左下顶点向顶点方向上升）
   spline(
     ((109, 358), (138, 303), (179, 238), (200, 205), (213, 183), (228, 158), (241, 138), (257, 114), (273, 90)),
-    thickness: 2pt,
+    thickness: 1.2pt,
   )
   // 右支：靠近底边右端的短竖段
-  spline(((410.5, 326), (411, 338), (412, 348), (413, 358)), thickness: 2pt)
+  spline(((410.5, 326), (411, 338), (412, 348), (413, 358)), thickness: 1.2pt)
   // 绿色虚线：星形点所在的两条曲线（左上支 + 右侧近竖直支）
   dash-curve(
     ((120, 360), (131, 356), (180, 285), (197, 262), (214, 243), (226, 227), (252, 198), (265, 185), (274, 177), (311, 156), (332, 145)),
@@ -184,21 +184,21 @@
   for (x, y) in ((273, 90), (241.5, 138), (228.5, 158), (213, 183), (199.5, 205), (179, 237.5), (138.5, 303), (109, 358)) {
     diamond(x, y)
   }
-  for (x, y) in ((411, 326), (411, 334), (412, 340), (412, 346), (413, 352), (414, 358)) {
+  for (x, y) in ((411.3, 328), (411.5, 337), (411, 346), (410.8, 355), (410.7, 360)) {
     diamond(x, y)
   }
   // 橙色三角形：左支 9 个 + 右下竖直堆叠 6 个
-  for (x, y) in ((145, 356), (160, 338), (172, 324), (182, 311), (193, 300), (201, 290), (210, 282), (225, 265), (239, 254)) {
+  for (x, y) in ((145, 357), (161, 338), (173, 324), (182, 311), (192.5, 300), (200, 290), (210, 282), (219, 270), (227, 268), (239.4, 254), (265, 235)) {
     triangle(x, y)
   }
-  for (x, y) in ((356.5, 317), (358, 325), (360, 333), (362, 341), (364, 348), (365.5, 356)) {
+  for (x, y) in ((320, 263), (330.5, 290), (339.8, 317), (347.6, 344), (356.4, 317), (358.1, 325), (360.4, 333), (363, 341), (364, 349), (366, 358)) {
     triangle(x, y)
   }
   // 绿色五角星：曲线上一列 9 个 + 右侧近竖直一列 11 个
-  for (x, y) in ((131, 356), (180, 285.5), (197, 262), (214, 243), (226, 227), (252, 198), (265, 185), (274, 177), (311, 156)) {
+  for (x, y) in ((128.2, 358), (146.6, 335), (180, 286), (196.6, 262.4), (214.3, 241.2), (225.5, 227), (250, 200), (264.7, 185.5), (275.3, 175.4), (289.5, 164), (311.8, 156.1)) {
     star(x, y)
   }
-  for (x, y) in ((367, 258), (367, 281), (367, 289), (367, 297), (368, 305), (370, 313), (372, 321), (374, 329), (376, 337), (378, 345), (381, 357)) {
+  for (x, y) in ((359, 244), (369, 255), (362, 266), (367, 284), (367, 291), (367, 301), (370, 314), (372, 323), (374, 331), (379, 342), (375, 355), (384, 358)) {
     star(x, y)
   }
 
@@ -217,8 +217,8 @@
   draw.content(P(424, 372), [#text(size: 10pt)[1]])
 
   // 物种标签与面板角标
-  draw.content(P(257, 25), [#text(size: 10pt)[1-dodecene]])
-  draw.content(P(58, 391), [#text(size: 10pt)[n-decane]])
+  draw.content(P(257, 25), [#text(size: 10pt)[1-十二烯]])
+  draw.content(P(58, 391), [#text(size: 10pt)[正癸烷]])
   draw.content(P(474, 387), [#text(size: 10pt)[DMF]])
   draw.content(P(263, 393), [#text(size: 10pt, style: "italic")[w]])
   panel-tag(29.5, 32.5, [a])
@@ -234,7 +234,7 @@
     ((672, 358), (680, 345), (700, 325), (720, 308), (740, 292), (760, 279), (780, 269), (800, 264),
      (820, 263), (840, 265), (860, 271), (880, 280), (900, 292), (920, 306), (940, 324), (960, 341),
      (975, 352), (988, 358)),
-    thickness: 2pt,
+    thickness: 1.2pt,
   )
   // 灰色点线：位于蓝色双结点线上方的虚线（逐点绘制小圆点）
   let dot-pts = (
@@ -256,11 +256,10 @@
   for (x, y) in ((908.5, 317.5), (918.5, 324.5), (930, 331), (941.5, 338), (950, 346), (961.5, 355)) {
     diamond(x, y)
   }
-  // 灰色方块：左支 4 个、中部 4 个、右支 5 个、底边 7 个
-  for (x, y) in ((678, 334), (692, 320), (710, 306), (732, 291)) { square(x, y) }
-  for (x, y) in ((793, 275), (823, 278), (866, 289), (891, 297)) { square(x, y) }
-  for (x, y) in ((927, 319), (938, 330), (950, 337), (962, 347), (974, 358)) { square(x, y) }
-  for (x, y) in ((677, 359), (712, 359), (754, 359), (796, 359), (837, 360), (879, 359), (921, 359)) { square(x, y) }
+  // 灰色方块：左支 5 个、中部 4 个、右支 6 个（底边无方块）
+  for (x, y) in ((674.7, 335.7), (680.6, 331.1), (692, 320), (708.5, 305.5), (731, 288.6)) { square(x, y) }
+  for (x, y) in ((793, 275), (823, 278), (865.5, 289.5), (890.6, 296)) { square(x, y) }
+  for (x, y) in ((926.9, 319.6), (938.7, 329.9), (948.8, 338.3), (958, 345.5), (967, 352.5), (974, 358.5)) { square(x, y) }
 
   // --- 坐标轴文字 ---
   draw.content(P(841, 65), [#text(size: 10pt)[1]])
@@ -277,8 +276,8 @@
   draw.content(P(980, 372), [#text(size: 10pt)[1]])
 
   // 物种标签与面板角标
-  draw.content(P(814, 25), [#text(size: 10pt)[n-dodecanal]])
-  draw.content(P(608, 391), [#text(size: 10pt)[n-decane]])
+  draw.content(P(814, 25), [#text(size: 10pt)[正十二醛]])
+  draw.content(P(608, 391), [#text(size: 10pt)[正癸烷]])
   draw.content(P(1024, 387), [#text(size: 10pt)[DMF]])
   draw.content(P(813, 393), [#text(size: 10pt, style: "italic")[w]])
   panel-tag(580, 31.5, [b])

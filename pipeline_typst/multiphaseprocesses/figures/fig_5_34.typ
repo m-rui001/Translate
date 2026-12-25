@@ -16,7 +16,7 @@
 // 画布：原图 664×523，宽 14 cm
 #let u = 14 / 664
 #set page(width: 14cm, height: 523 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "SimSun"), size: 11pt, fill: black, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "SimSun"), size: 6.99pt, fill: black, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -70,7 +70,7 @@
 )
 
 // 数学标注
-#let mathlabel(x, y, body, size: 14pt) = draw.content(
+#let mathlabel(x, y, body, size: 8.89pt) = draw.content(
   P(x, y), text(size: size, fill: c-ink, body), anchor: "center",
 )
 
@@ -101,22 +101,23 @@
   draw.line(P(53, 496.5), P(602, 496.5), stroke: ink2)
   draw.line(P(600, 484), P(613, 496.5), P(600, 508), stroke: ink2)
   // 轴名
-  draw.content(P(9, 282), text(size: 9.5pt)[状态变量 X3], anchor: "west")
-  draw.content(P(407, 469), text(size: 16pt)[状态变量 #$X_i$], anchor: "center")
+  draw.content(P(9, 282), text(size: 6.04pt)[状态变量 X3], anchor: "west")
+  draw.content(P(407, 469), text(size: 10.17pt)[状态变量 #$X_i$], anchor: "center")
 
   // ===================================================================
   // 3. t = t_0 灰色团块（左半被白框遮挡；原图为深灰 #939597）
   // ===================================================================
+  // 团块中心 (345,414)、rx≈60、ry≈65（原图实测），左缘被白框遮住约 15 px
   blob((
-    (285, 374), (305, 379), (315, 391), (316, 410), (312, 432),
-    (300, 456), (285, 473), (270, 480), (252, 475), (238, 461),
-    (233, 440), (236, 418), (245, 398), (258, 386), (270, 378),
+    (350, 355), (372, 360), (383, 374), (385, 397), (380, 422),
+    (366, 447), (348, 463), (330, 470), (309, 465), (295, 450),
+    (291, 428), (294, 404), (304, 382), (320, 366), (334, 358),
   ), c-dgray, c-out)
 
-  // 白色遮挡框 + “状态变量 X2”，框右侧露出“= t0”
-  draw.rect(P(83, 379), P(268, 459), fill: white, stroke: none)
-  draw.content(P(176, 414), text(size: 21pt)[状态变量 X2], anchor: "center")
-  draw.content(P(270, 414), anchor: "west", text(size: 15pt)[$= t_0$])
+  // 白色遮挡框 + “状态变量 X2”，框右侧露出“= t0”（原图框 x 83–310、y 357–467）
+  draw.rect(P(83, 357), P(310, 467), fill: white, stroke: none)
+  draw.content(P(196, 412), text(size: 12.07pt)[状态变量 X2], anchor: "center")
+  draw.content(P(324, 412), anchor: "west", text(size: 9.53pt)[$= t_0$])
 
   // ===================================================================
   // 4. t = t_f 与 t = t_1 团块
@@ -126,14 +127,14 @@
     (232, 68), (256, 76), (270, 98), (265, 122), (252, 142),
     (232, 153), (212, 145), (197, 128), (185, 108), (192, 88), (210, 74),
   ), c-gray, c-out)
-  mathlabel(218, 112, [$t = t_f$], size: 15pt)
+  mathlabel(218, 112, [$t = t_f$], size: 9.53pt)
 
   // t_1（蓝色，位于左中部）
   blob((
     (224, 247), (248, 257), (264, 278), (267, 302), (252, 323),
     (228, 333), (203, 326), (186, 308), (181, 284), (191, 263), (205, 251),
   ), c-blue, c-out)
-  mathlabel(218, 291, [$t = t_1$], size: 15pt)
+  mathlabel(218, 291, [$t = t_1$], size: 9.53pt)
 
   // ===================================================================
   // 5. 灰色虚线轨迹
@@ -230,42 +231,42 @@
   oarrow(504, 130, 522, 111, len: 7, half: 4, st: rr)
   oarrow(494, 137, 472, 146, len: 7, half: 4, st: rr)
   oarrow(508, 138, 526, 151, len: 7, half: 4, st: rr)
-  mathlabel(505, 140, [$r_V$], size: 12pt)
+  mathlabel(505, 140, [$r_V$], size: 7.62pt)
 
   // 7.6 颗粒内的黑点与向下粗箭头（f_V，生长/收缩速度）
   draw.circle(P(481, 164), radius: 3.2 * u, fill: c-ink, stroke: none)
   draw.line(P(481.5, 167), P(481.5, 218), stroke: stroke(paint: c-ink, thickness: 2pt))
   // 实心三角箭头
   draw.line(P(473, 213), P(490, 213), P(481.5, 230), close: true, fill: c-ink, stroke: none)
-  mathlabel(502, 186, [$f_V$], size: 14pt)
+  mathlabel(502, 186, [$f_V$], size: 8.89pt)
 
   // ===================================================================
   // 8. 放大圆内的外部通量箭头与标注
   // ===================================================================
-  // q̇_A：自顶部进入颗粒
-  mathlabel(486, 50, [$dot(q)_A$], size: 15pt)
-  oarrow(478, 62, 486, 102, len: 14, half: 6)
+  // q̇_A：自顶部偏右向左下进入颗粒（原图箭尖在左下方）
+  mathlabel(486, 50, [$dot(q)_A$], size: 9.53pt)
+  oarrow(503, 59, 480, 102, len: 14, half: 6)
   // j_{A,α}：自左上方进入颗粒
-  mathlabel(427, 74, [$j_(A,alpha)$], size: 15pt)
+  mathlabel(427, 74, [$j_(A,alpha)$], size: 9.53pt)
   oarrow(454, 58, 470, 102, len: 14, half: 6)
   // w_t：自右上方进入颗粒
-  mathlabel(546, 70, [$w_t$], size: 15pt)
+  mathlabel(546, 70, [$w_t$], size: 9.53pt)
   oarrow(587, 74, 549, 113, len: 14, half: 6)
   // τ_A：自右侧进入颗粒
-  mathlabel(568, 130, [$tau_A$], size: 15pt)
+  mathlabel(568, 130, [$tau_A$], size: 9.53pt)
   oarrow(606, 135, 561, 166, len: 14, half: 6)
   // ṁ_A：自右下方离开颗粒
-  mathlabel(578, 188, [$dot(m)_A$], size: 15pt)
+  mathlabel(578, 188, [$dot(m)_A$], size: 9.53pt)
   oarrow(590, 221, 543, 199, len: 14, half: 6)
   // g：重力加速度（左侧，无箭头）
-  mathlabel(386, 135, [$g$], size: 15pt)
+  mathlabel(386, 135, [$g$], size: 9.53pt)
 
   // g 与颗粒左侧的短引线？原图 g 独立位于圆内左侧，不画引线
 
   // 7.7 “外观 地域”标注与引线
   draw.line(P(508, 238), P(540, 266), stroke: ink1)
-  draw.content(P(561, 285), text(size: 11.5pt)[外观], anchor: "center")
-  draw.content(P(560, 313), text(size: 11.5pt)[地域], anchor: "center")
+  draw.content(P(561, 272), text(size: 7.31pt)[外观], anchor: "center")
+  draw.content(P(560, 300), text(size: 7.31pt)[地域], anchor: "center")
 
   // ===================================================================
   // 9. 红色导数点、箭头与公式框
@@ -280,7 +281,7 @@
   // 公式 ẋ := dx/dt
   draw.content(
     P(453, 407),
-    text(size: 16.5pt, fill: black)[$dot(x) := frac(d x, d t)$],
+    text(size: 8.89pt, fill: black)[$dot(x) := frac(d x, d t)$],
     anchor: "center",
   )
 })

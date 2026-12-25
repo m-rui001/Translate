@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 非线性代数导引
 // 原书：Mateusz Michałek & Bernd Sturmfels, Invitation to Nonlinear Algebra
 // AMS Graduate Studies in Mathematics 211, 2021

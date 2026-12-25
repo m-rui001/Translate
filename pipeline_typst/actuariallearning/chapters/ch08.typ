@@ -54,11 +54,11 @@
 
 图 8.1 展示了处理输入 (x#sub[t];, z#sub[t−1];) 的 RN 层 z#super[(1)];，参见 (8.2)。从该图可以清楚看出循环结构，因为存在一个循环（环路），将输出 z#sub[t]; 反馈回 RN 层以处理下一个输入 (x#sub[t+1];, z#sub[t];)。
 
-#fig("8.1", [处理输入 (x#sub[t];, z#sub[t−1];) 的 RN 层 z#super[(1)];], [#image("../figures/fig_ch08_8_1.png", width: 100%)])
+#fig("8.1", [处理输入 (x#sub[t];, z#sub[t−1];) 的 RN 层 z#super[(1)];], [#image("../figures/fig_ch08_8_1.svg", width: 100%)])
 
 通常以所谓的展开方式描绘 RN 架构。图 8.2 即如此。与图 8.1（彩色版本中的橙色箭头）绘制循环（环）不同，我们通过多次绘制 RN 层来展开该循环。注意，图 8.2 中的该 RN 层对所有 t 始终使用相同的网络权重$bold(w)_j^(\( 1 \))$和$bold(u)_j^(\( 1 \))$，1 ≤ j ≤ q#sub[1];。此外，两幅图中箭头颜色（在彩色版本中）的使用是一致的。
 
-#fig("8.2", [处理输入 (x#sub[t];, z#sub[t−1];) 的 RN 层 z#super[(1)]; 的展开表示], [#image("../figures/fig_ch08_8_2.png", width: 90%)])
+#fig("8.2", [处理输入 (x#sub[t];, z#sub[t−1];) 的 RN 层 z#super[(1)]; 的展开表示], [#image("../figures/fig_ch08_8_2.svg", width: 90%)])
 
 注 8.1。
 
@@ -83,9 +83,9 @@ RN 网络架构生成一个新过程 (z#sub[t];)#sub[t];。该过程编码过去
 
 将浅层 RN 网络扩展为深度 RN 网络有许多不同方式。假设我们希望建模一个深度为 d ≥ 2 的 RN 网络。得到深度 RN 网络架构的第一种（显然的）方式是
 
-#eqn("8.5", $ bold(z)_t^(\[ 1 \]) & = & bold(z)^(\( 1 \)) (bold(x)_t \, bold(z)_(t - 1)^(\[ 1 \])) med in med bb(R)^(q_1) \, $)
+#eqn("8.5", $ bold(z)_t^(\[ 1 \]) &= bold(z)^(\( 1 \)) (bold(x)_t \, bold(z)_(t - 1)^(\[ 1 \])) med in med bb(R)^(q_1) \, $)
 
-#eqn("8.6", $ bold(z)_t^(\[ m \]) & = & bold(z)^(\( m \)) (bold(z)_t^(\[ m - 1 \]) \, bold(z)_(t - 1)^(\[ m \])) med in med bb(R)^(q_m) #h(2em) upright("对所有 ") 2 lt.eq m lt.eq d upright(",") $)
+#eqn("8.6", $ bold(z)_t^(\[ m \]) &= bold(z)^(\( m \)) (bold(z)_t^(\[ m - 1 \]) \, bold(z)_(t - 1)^(\[ m \])) med in med bb(R)^(q_m) #h(2em) upright("对所有 ") 2 lt.eq m lt.eq d upright(",") $)
 
 其中所有 RN 层 z#super[(m)];，1 ≤ m ≤ d，均为类型 (8.3)–(8.4)，并且另外在 RN 层 z#super[(m)];，2 ≤ m ≤ d，中包含截距分量。我们给时间序列$\( bold(z)_t^(\[ m \]) \)_t$添加上标（置于方括号 \[⋅\] 中），以表明是哪个 RN 层输出这些学得的表示（记忆过程）。事实上，我们也可以写$bold(z)_t^(\[ m : 1 \])$而不是$bold(z)_t^(\[ m \])$，因为在$bold(z)_t^(\[ m : 1 \])$中，特征输入 x#sub[0:t]; 已经过 m 个 RN 层 z#super[(1)];，…，z#super[(m)]; 处理。为简单起见，我们只使用记号$bold(z)_t^(\[ m \]) = bold(z)_t^(\[ m \]) \( bold(x)_(0 : t) \)$。
 
@@ -97,17 +97,17 @@ RN 网络架构生成一个新过程 (z#sub[t];)#sub[t];。该过程编码过去
 
 图 8.3 展示了由 (8.5)–(8.6) 定义的深度为 d = 2 的 RN 网络架构。输入$bold(z)_t^(\[ 0 \]) = bold(x)_t in cal(X) subset.eq { 1 } times bb(R)^(q_0)$的维度为 q#sub[0]; + 1，第一个 RN 层有 q#sub[1]; 个神经元，第二个 RN 层有 q#sub[2]; 个神经元。从该图可以清楚看出，任意深度$d in bb(N)$的 RN 网络架构如何（递归地）构造。备注 8.2。构建深层 RN 网络有许多替代方式。例如，我们可以添加一个循环，将第二个 RN 层的输出连接回第一个 RN 层
 
-#dmath($ bold(z)_t^(\[ 1 \]) & = & bold(z)^(\( 1 \)) (bold(x)_t \, bold(z)_(t - 1)^(\[ 1 \]) \, bold(z)_(t - 1)^(\[ 2 \])) \,\
-bold(z)_t^(\[ 2 \]) & = & bold(z)^(\( 2 \)) (bold(z)_t^(\[ 1 \]) \, bold(z)_(t - 1)^(\[ 2 \])) \, $)
+#dmath($ bold(z)_t^(\[ 1 \]) &= bold(z)^(\( 1 \)) (bold(x)_t \, bold(z)_(t - 1)^(\[ 1 \]) \, bold(z)_(t - 1)^(\[ 2 \])) \,\
+bold(z)_t^(\[ 2 \]) &= bold(z)^(\( 2 \)) (bold(z)_t^(\[ 1 \]) \, bold(z)_(t - 1)^(\[ 2 \])) \, $)
 
 或者我们可以添加一个从输入变量 x#sub[t]; 到第二个 RN 层的跳跃连接
 
-#dmath($ bold(z)_t^(\[ 1 \]) & = & bold(z)^(\( 1 \)) (bold(x)_t \, bold(z)_(t - 1)^(\[ 1 \])) \,\
-bold(z)_t^(\[ 2 \]) & = & bold(z)^(\( 2 \)) (bold(x)_t \, bold(z)_t^(\[ 1 \]) \, bold(z)_(t - 1)^(\[ 2 \])) . $)
+#dmath($ bold(z)_t^(\[ 1 \]) &= bold(z)^(\( 1 \)) (bold(x)_t \, bold(z)_(t - 1)^(\[ 1 \])) \,\
+bold(z)_t^(\[ 2 \]) &= bold(z)^(\( 2 \)) (bold(x)_t \, bold(z)_t^(\[ 1 \]) \, bold(z)_(t - 1)^(\[ 2 \])) . $)
 
 我们不再进一步显式研究此类 RN 网络变体。
 
-#fig("8.3", [深度为 d = 2 的 RN 网络架构的展开表示], [#image("../figures/fig_ch08_8_3.png", width: 90%)])
+#fig("8.3", [深度为 d = 2 的 RN 网络架构的展开表示], [#image("../figures/fig_ch08_8_3.svg", width: 90%)])
 
 === 8.2.3　设计网络输出
 
@@ -119,7 +119,7 @@ bold(z)_t^(\[ 2 \]) & = & bold(z)^(\( 2 \)) (bold(x)_t \, bold(z)_t^(\[ 1 \]) \,
 
 因此，我们首先通过 RN 网络处理时间序列特征 x#sub[0:T];，以在时间 T 获得学习到的表示$bold(z)_T^(\[ d \]) \( bold(x)_(0 : T) \) in bb(R)^(q_d)$。然后，将该学习到的表示作为特征输入到一个 FN 网络$macron(bold(z))^(\( D : 1 \))$，该网络使我们能够预测响应 Y#sub[T+1];。这在图 8.4 中针对深度 d = 1 进行了说明。
 
-#fig("8.4", [基于单个 RN 层 d = 1 和深度为 D 的 FN 网络，使用 RN 网络 (8.8) 预测响应 Y#sub[T+1];], [#image("../figures/fig_ch08_8_4.png", width: 90%)])
+#fig("8.4", [基于单个 RN 层 d = 1 和深度为 D 的 FN 网络，使用 RN 网络 (8.8) 预测响应 Y#sub[T+1];], [#image("../figures/fig_ch08_8_4.svg", width: 90%)])
 
 备注 8.3。
 
@@ -150,7 +150,7 @@ RN 网络建模中有一个特殊特性，称为时间分布层。从图 8.4 可
 
 图 8.5 展示了一个时间分布输出，其中我们预测 (Y#sub[t+1];)#sub[t];，依据是历史 (x#sub[0:t];)#sub[t];，并且我们始终将相同的 FN 网络$macron(bold(z))^(\( D : 1 \))$应用于记忆$bold(z)_t^(\[ 1 \]) = bold(z)_t^(\[ 1 \]) \( bold(x)_(0 : t) \)$。
 
-#fig("8.5", [基于单个 RN 层 d = 1，使用 RN 网络 (8.10) 预测 (Y#sub[t+1];)#sub[t];，并使用时间分布 FN 层处理输出], [#image("../figures/fig_ch08_8_5.png", width: 90%)])
+#fig("8.5", [基于单个 RN 层 d = 1，使用 RN 网络 (8.10) 预测 (Y#sub[t+1];)#sub[t];，并使用时间分布 FN 层处理输出], [#image("../figures/fig_ch08_8_5.svg", width: 90%)])
 
 时间分布层改变了拟合过程。我们不再仅针对最终观测 Y#sub[i,T+1]; 考虑目标函数 (8.9)，而是现在将所有观测 Y = (Y#sub[i,t+1];)#sub[0≤t≤T,1≤i≤n]; 纳入目标函数。这导致研究偏差损失函数
 
@@ -192,8 +192,8 @@ LSTM网络依赖于若干RN层，其结构与(8.7)中给出的普通RN层相同�
 
 这些门的输出位于 (0, 1) 内，它们决定每一步中记忆被更新和被释放的相对量。所谓单元状态过程$\( bold(c)_t^(\[ m \]) \)_t$用于存储相关记忆。给定$bold(z)_t^(\[ m - 1 \])$、$bold(z)_(t - 1)^(\[ m \])$和$bold(c)_(t - 1)^(\[ m \])$，更新后的单元状态定义为
 
-#eqn("8.13", $ bold(c)_t^(\[ m \]) & = & bold(c)^(\( m \)) (bold(z)_t^(\[ m - 1 \]) \, bold(z)_(t - 1)^(\[ m \]) \, bold(c)_(t - 1)^(\[ m \]))\
- & = & bold(f)_t^(\[ m \]) dot.o bold(c)_(t - 1)^(\[ m \]) + bold(i)_t^(\[ m \]) dot.o phi.alt_tanh (⟨W_c^(\( m \)) \, bold(z)_t^(\[ m - 1 \])⟩ + ⟨U_c^(\( m \)) \, bold(z)_(t - 1)^(\[ m \])⟩) med in med bb(R)^(q_m) \, $)
+#eqn("8.13", $ bold(c)_t^(\[ m \]) &= bold(c)^(\( m \)) (bold(z)_t^(\[ m - 1 \]) \, bold(z)_(t - 1)^(\[ m \]) \, bold(c)_(t - 1)^(\[ m \]))\
+ &= bold(f)_t^(\[ m \]) dot.o bold(c)_(t - 1)^(\[ m \]) + bold(i)_t^(\[ m \]) dot.o phi.alt_tanh (⟨W_c^(\( m \)) \, bold(z)_t^(\[ m - 1 \])⟩ + ⟨U_c^(\( m \)) \, bold(z)_(t - 1)^(\[ m \])⟩) med in med bb(R)^(q_m) \, $)
 
 其中网络权重为$W_c^(\( m \)) in bb(R)^(\( q_(m - 1) + 1 \) times q_m)$和$U_c^(\( m \)) in bb(R)^(q_m times q_m)$，⊙表示Hadamard积。这定义了如何分别使用遗忘门$bold(f)_t^(\[ m \])$和输入门$bold(i)_t^(\[ m \])$来更新记忆（细胞状态）并将其向前传递。
 
@@ -205,7 +205,7 @@ LSTM网络依赖于若干RN层，其结构与(8.7)中给出的普通RN层相同�
 
 图8.6 #footnote[该图基于 colah 解释 LSTM 的博客 https://colah.github.io/posts/2015-08-Understanding-LSTMs/。]展示了一个LSTM单元(8.13)–(8.14)，其中包含四个RN层(8.7)，分别用于遗忘门f#super[(m)];、输入门i#super[(m)];、输出门o#super[(m)];以及细胞状态更新(8.13)。这些RN层使用Hadamard积⊙组合，得到更新后的细胞状态$bold(c)_t^(\[ m \])$和学习到的表示$bold(z)_t^(\[ m \])$，二者均为输入x#sub[0:t];的函数。
 
-#fig("8.6", [LSTM单元z#super[(m)];，含遗忘门$phi.alt_sigma^f$、输入门$phi.alt_sigma^i$和输出门$phi.alt_sigma^o$], [#image("../figures/fig_ch08_8_6.png", width: 90%)])
+#fig("8.6", [LSTM单元z#super[(m)];，含遗忘门$phi.alt_sigma^f$、输入门$phi.alt_sigma^i$和输出门$phi.alt_sigma^o$], [#image("../figures/fig_ch08_8_6.svg", width: 90%)])
 
 #overview[下面我们将LSTM单元更新(8.13)–(8.14)总结如下：]
 
@@ -232,14 +232,14 @@ LSTM网络依赖于若干RN层，其结构与(8.7)中给出的普通RN层相同�
 
 给定$bold(z)_t^(\[ m - 1 \])$和$bold(z)_(t - 1)^(\[ m \])$，神经元激活值$bold(z)_t^(\[ m \])$按如下方式更新：
 
-#eqn("8.16", $ bold(z)_t^(\[ m \]) & = & bold(z)^(\( m \)) (bold(z)_t^(\[ m - 1 \]) \, bold(z)_(t - 1)^(\[ m \]))\
- & = & bold(r)_t^(\[ m \]) dot.o bold(z)_(t - 1)^(\[ m \]) + \( bold(1) - bold(r)_t^(\[ m \]) \) dot.o phi.alt (chevron.l W^(\( m \)) \, bold(z)_t^(\[ m - 1 \]) chevron.r + bold(u)_t^(\[ m \]) dot.o chevron.l U^(\( m \)) \, bold(z)_(t - 1)^(\[ m \]) chevron.r) med in med bb(R)^(q_m) \, $)
+#eqn("8.16", $ bold(z)_t^(\[ m \]) &= bold(z)^(\( m \)) (bold(z)_t^(\[ m - 1 \]) \, bold(z)_(t - 1)^(\[ m \]))\
+ &= bold(r)_t^(\[ m \]) dot.o bold(z)_(t - 1)^(\[ m \]) + \( bold(1) - bold(r)_t^(\[ m \]) \) dot.o phi.alt (chevron.l W^(\( m \)) \, bold(z)_t^(\[ m - 1 \]) chevron.r + bold(u)_t^(\[ m \]) dot.o chevron.l U^(\( m \)) \, bold(z)_(t - 1)^(\[ m \]) chevron.r) med in med bb(R)^(q_m) \, $)
 
 其中网络权重为$W^(\( m \)) in bb(R)^(\( q_(m - 1) + 1 \) times q_m)$和$U^(\( m \)) in bb(R)^(q_m times q_m)$，并针对一般激活函数ϕ。
 
 GRU与LSTM架构相似，前者使用的参数更少，因为我们没有显式建模细胞状态过程。GRU单元的图示参见图8.7。下文我们重点关注LSTM架构；尽管GRU架构更简单且参数更少，但其拟合稳健性较差。
 
-#fig("8.7", [GRU单元z#super[(m)];，含重置门$phi.alt_sigma^r$和更新门$phi.alt_sigma^u$], [#image("../figures/fig_ch08_8_7.png", width: 90%)])
+#fig("8.7", [GRU单元z#super[(m)];，含重置门$phi.alt_sigma^r$和更新门$phi.alt_sigma^u$], [#image("../figures/fig_ch08_8_7.svg", width: 90%)])
 
 == 8.4　实验：使用RN网络进行死亡率预测
 
@@ -279,7 +279,7 @@ GRU与LSTM架构相似，前者使用的参数更少，因为我们没有显式�
 
 图 8.8 在虚线左侧展示了估计的时间指数过程$\( hat(k)_t^(\( p \)) \)_(t in cal(T))$，在虚线右侧我们得到了带漂移的随机游走外推$\( hat(k)_t^(\( p \)) \)_(t > t_1)$。总体观察是，带漂移的随机游走确实似乎是$\( hat(k)_t^(\( p \)) \)_t$的一个合适模型。此外，不同国家之间存在很大的相似性，只有荷兰 (NL) 在某种程度上是一个离群值。
 
-#fig("8.8", [不同国家和性别的时间指数过程$\( hat(k)_t \)_t$的带漂移随机游走外推；两幅图的 y 轴尺度相同], [#image("../figures/fig_ch08_8_8.png", width: 100%)])
+#fig("8.8", [不同国家和性别的时间指数过程$\( hat(k)_t \)_t$的带漂移随机游走外推；两幅图的 y 轴尺度相同], [#image("../figures/fig_ch08_8_8.svg", width: 100%)])
 
 注 8.4。
 
@@ -317,7 +317,7 @@ t_1 & c & g & epsilon_(t_1 - tau)^(\( p \)) med dots.h.c med epsilon_(t_1 - 1)^(
 因此，每个观测$Y_t = epsilon_t^(\( p \))$都具有特征信息 (t, c, g, x#sub[t−τ:t−1];)。正如 Lindholm–Palmborg \[252\] 所讨论的，应当强调，由于特征与观测 (x#sub[t−τ:t−1];, Y#sub[t];) 中存在对角队列结构，因此存在跨 t 的相依性。通常，在随机梯度下降拟合中，这种相依性并不会造成危害。
 
 #envblock([代码清单 8.1 LSTM 架构示例], [
-#align(center)[#image("../figures/fig_ch08_x01.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch08_x01.svg", width: 100%)]
 ], listing: true)
 
 在图 8.9 中，我们绘制了用于预测 t \> t#sub[1]; 时$epsilon_t^(\( p \))$的 LSTM 架构，代码清单 8.1 给出了相应的 R 代码。我们通过 LSTM 单元处理时间序列 x#sub[t−τ:t−1];，见代码清单 8.1 第14–16行。我们选择浅层 LSTM 网络（d = 1），因此去掉 (8.15) 中的上标 m = 1，但我们添加一个上标#super[\[LSTM\]];以突出 LSTM 单元的输出。这给出了 t − τ ≤ s ≤ t − 1 时的 LSTM 单元更新
@@ -326,7 +326,7 @@ t_1 & c & g & epsilon_(t_1 - tau)^(\( p \)) med dots.h.c med epsilon_(t_1 - 1)^(
 
 这一用于处理时间序列 x#sub[t−τ:t−1]; 的 LSTM 递归给出了 LSTM 输出$bold(z)_(t - 1)^(upright(\[ L S T M \])) in bb(R)^(q_1)$，并且在输入维度 q#sub[0]; = 1 和输出维度 q#sub[1]; = 15 下，涉及 4(q#sub[0]; + 1 + q#sub[1];)q#sub[1]; = 4(2 + 15)15 = 1′020 个网络参数。
 
-#fig("8.9", [用于预测 t \> t#sub[1]; 时$epsilon_t^(\( p \))$的 LSTM 架构], [#image("../figures/fig_ch08_8_9.png", width: 90%)])
+#fig("8.9", [用于预测 t \> t#sub[1]; 时$epsilon_t^(\( p \))$的 LSTM 架构], [#image("../figures/fig_ch08_8_9.svg", width: 90%)])
 
 对于分类国家代码 c 和二值性别 g，我们选择二维嵌入层，见 (7.31)，
 
@@ -336,7 +336,7 @@ t_1 & c & g & epsilon_(t_1 - tau)^(\( p \)) med dots.h.c med epsilon_(t_1 - 1)^(
 
 为了拟合该模型，我们有 8 ⋅ 2 = 16 个总体，对于每个总体，我们拥有日历年 1950 ≤ t ≤ 2003 的观测值$hat(k)_t^(\( p \))$。考虑增量$epsilon_t^(\( p \))$以及 τ = 3 个日历年的回看期，我们得到每个总体 p 有 2003 − 1950 − τ = 50 个观测值，即 (8.19) 中的行，因此总共有 800 个观测值。对于梯度下降拟合和早停，我们选择 8:2 的训练集与验证集划分。作为损失函数，我们选择平方误差损失函数。这隐含地意味着我们假设增量$Y_t = epsilon_t^(\( p \))$服从高斯分布，换言之，最小化平方误差损失函数意味着最大化高斯对数似然函数。然后，我们按照 (7.27) 中所述使用早停来将该模型拟合到数据。我们分析这个拟合模型。图 8.10 给出了国家代码 c 的学习到的嵌入。这些学习到的嵌入与欧洲地图具有一定相似性。
 
-#fig("8.10", [用于预测$\( hat(k)_t \)_t$的学习到的国家嵌入], [#image("../figures/fig_ch08_8_10.png", width: 76%)])
+#fig("8.10", [用于预测$\( hat(k)_t \)_t$的学习到的国家嵌入], [#image("../figures/fig_ch08_8_10.svg", width: 76%)])
 
 最后一步是外推$hat(k)_t$，其中 t \> t#sub[1];。这些更新需要递归进行。对于 t = t#sub[1]; + 1，我们初始化时间序列特征
 
@@ -354,13 +354,13 @@ t_1 & c & g & epsilon_(t_1 - tau)^(\( p \)) med dots.h.c med epsilon_(t_1 - 1)^(
 
 在图 8.11 中，我们给出了比利时女性和男性的$\( epsilon_t^(\( p \)) \)_t$外推。蓝色曲线显示了观测到的增量$\( epsilon_t^(\( p \)) \)_(1951 lt.eq t lt.eq 2003)$，而 LSTM 拟合（样本内）值$\( hat(Y)_t \)_(1954 lt.eq t lt.eq 2003)$为红色。首先，我们在蓝色观测值$\( epsilon_t^(\( p \)) \)_(1951 lt.eq t lt.eq 2003)$及其红色估计均值$\( hat(Y)_t \)_(1954 lt.eq t lt.eq 2003)$中都观察到负相关（锯齿状行为）。因此，LSTM 发现了这种负相关（并且它没有提出 i.i.d. 残差）。其次，红色曲线中的波动性小于蓝色曲线；前者与期望值相关，后者与随机变量的观测值相关（后者应更具波动性）。浅蓝色显示了带漂移的随机游走外推（它只是位于$hat(delta)_p^(upright(M L E))$水平处的一条水平直线，参见 (8.18)）。橙色显示了使用递归的一期向前更新 (8.20)–(8.22) 的 LSTM 外推，其具有随时间消失的锯齿状行为。这种消失行为至关重要，接下来将予以讨论。
 
-#fig("8.11", [比利时 (BE) 女性与男性的 LSTM 网络外推$\( hat(Y)_t \)_(t > t_1)$], [#image("../figures/fig_ch08_8_11.png", width: 100%)])
+#fig("8.11", [比利时 (BE) 女性与男性的 LSTM 网络外推$\( hat(Y)_t \)_(t > t_1)$], [#image("../figures/fig_ch08_8_11.svg", width: 100%)])
 
 这种递归的一期向前更新算法存在一个问题。该更新算法在数据使用方式上并不完全一致。原始 LSTM 架构的校准基于特征分量$epsilon_t^(\( p \))$，见 (8.20)。由于在较后的时期 t \> t#sub[1]; 中这些增量未知，我们用预测值替换其未知值，见 (8.22)。这里的微妙之处在于，预测值处于期望值层面，而非随机变量层面。因此，$hat(Y)_t$的波动性通常低于$epsilon_t^(\( p \))$，但在 (8.22) 中我们假定可以将这些预测值作为一一对应的替代。更一致的做法是从$cal(N) \( hat(Y)_t \, sigma^2 \)$模拟/自助法抽样$epsilon_t^(\( p \))$，使外推获得与原始过程相同的波动性。为简单起见，我们不做此处理，但图 8.11 表明这将是必要的一步，因为橙色曲线中的波动性在日历年份 2003 年之后将消失，即锯齿状行为消失，这显然不合适。
 
 $\( hat(k)_t \)_t$的 LSTM 外推见图 8.12。我们观察到它与图 8.8 中带漂移随机游走外推有相当程度的相似性，而且带漂移随机游走似乎确实效果很好（尽管自相关尚未被正确设定）。注意，图 8.8 基于 p 中的各个单独外推，而在图 8.12 中我们对所有人群采用一个共同模型。
 
-#fig("8.12", [不同国家和性别的$\( hat(k)_t \)_t$的 LSTM 网络外推], [#image("../figures/fig_ch08_8_12.png", width: 100%)])
+#fig("8.12", [不同国家和性别的$\( hat(k)_t \)_t$的 LSTM 网络外推], [#image("../figures/fig_ch08_8_12.svg", width: 100%)])
 
 表 8.1 显示了一个模型优于另一个模型的频率（在日历年份 2004 ≤ t ≤ 2018 上的样本外，并按性别分别统计）。在 8 个欧洲国家的男性人群中，两个模型各有 4 次优于对方，而在女性人群中，带漂移随机游走有 5 次给出更好的样本外预测。当然，这对 LSTM 方法而言似乎令人失望。这种观察相当常见，即深度学习方法在复杂问题上优于经典方法。然而，对于像这里这样的简单问题，我们应当选择经典（更简单）的模型，如带漂移随机游走或 ARIMA 模型。
 
@@ -403,10 +403,10 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[男�
 
 这些嵌入给出 8 + 2 = 10 个嵌入权重。在彩色版本中，图 8.13 用橙色显示 LSTM 单元，用黄色显示嵌入。
 
-#fig("8.13", [用于处理原始死亡率 (M#sub[x,t];)#sub[x,t]; 的 LSTM 架构], [#image("../figures/fig_ch08_8_13.png", width: 100%)])
+#fig("8.13", [用于处理原始死亡率 (M#sub[x,t];)#sub[x,t]; 的 LSTM 架构], [#image("../figures/fig_ch08_8_13.svg", width: 100%)])
 
 #envblock([代码清单 8.2 直接处理原始死亡率 (M#sub[x,t];)#sub[x,t]; 的 LSTM 架构], [
-#align(center)[#image("../figures/fig_ch08_x02.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch08_x02.svg", width: 100%)]
 ], listing: true)
 
 然后将 LSTM 输出和两个嵌入拼接为学习到的表示。22 维学习表示 z#sub[t−1]; 编码了 500 维输入$bold(x)_(t - tau : t - 1) in bb(R)^(100 times 5)$以及两个分类变量 c 和 g。最后一步是解码该表示$bold(z)_(t - 1) in bb(R)^22$，以同时针对所有年龄 x 预测对数死亡率$\( Y_(x \, t) \)_(0 lt.eq x lt.eq 99) = \( log M_(x \, t) \)_(0 lt.eq x lt.eq 99) in bb(R)^100$。该解码由代码清单 8.2 第 17–19 行的代码实现；其内容如下：
@@ -478,7 +478,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[LSTM 
 
 我们通过分析解码器(8.25)的函数形式来结束本节和本示例。我们观察到，该解码器与LC模型假设(7.63)有很大相似性。
 
-#dmath($ hat(Y)_(x \, t) & = & beta_x^0 + beta_x^C bold(e)^(upright(C)) \( c \) + beta_x^G bold(e)^(upright(G)) \( g \) + ⟨bold(beta)_x \, bold(z)_(t - 1)^(upright(\[ L S T M \]))⟩ \,\
-log \( mu_(x \, t)^(\( p \)) \) & = & a_x^(\( p \)) + b_x^(\( p \)) k_t^(\( p \)) . $)
+#dmath($ hat(Y)_(x \, t) &= beta_x^0 + beta_x^C bold(e)^(upright(C)) \( c \) + beta_x^G bold(e)^(upright(G)) \( g \) + ⟨bold(beta)_x \, bold(z)_(t - 1)^(upright(\[ L S T M \]))⟩ \,\
+log \( mu_(x \, t)^(\( p \)) \) &= a_x^(\( p \)) + b_x^(\( p \)) k_t^(\( p \)) . $)
 
 LC模型考虑每个种群 p = (c, g) 和每个年龄 x 的平均死亡力$a_x^(\( p \)) in bb(R)$；LSTM架构具有相同的项$beta_x^0 + beta_x^C bold(e)^(upright(C)) \( c \) + beta_x^G bold(e)^(upright(G)) \( g \)$。在LC模型中，死亡力的变化由依赖于种群的项$b_x^(\( p \)) k_t^(\( p \))$来考虑，而LSTM架构具有项$chevron.l bold(beta)_x \, bold(z)_(t - 1)^(upright(\[ L S T M \])) chevron.r$。后一项也依赖于种群，因为LSTM单元直接处理来自不同种群 p 的原始死亡数据 M#sub[x,t];。注意，这是LSTM架构中唯一依赖于时间 t 的项。我们得出结论，这两种预测方法的主要区别在于如何处理过去的死亡观测。除此之外，总体结构相同。

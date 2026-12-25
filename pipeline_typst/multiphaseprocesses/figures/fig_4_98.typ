@@ -16,7 +16,7 @@
 // 画布按原图比例 1062 : 1171，宽 18 cm
 #let u = 18 / 1062
 #set page(width: 18cm, height: (1171 - 687) * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7.38pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -(y - 687) * u)
@@ -57,7 +57,7 @@
 #let pl(pts, stroke: curve-st) = draw.line(..pts.map(((x, y)) => P(x, y)), stroke: stroke)
 
 // 文本快捷函数
-#let txt(body, x, y, size: 11pt, anchor: "base-west", fill: c-ink) = draw.content(
+#let txt(body, x, y, size: 7.38pt, anchor: "base-west", fill: c-ink) = draw.content(
   P(x, y), anchor: anchor, text(size: size, fill: fill, body),
 )
 
@@ -126,7 +126,7 @@
   // 面板标号圆圈
   for (px, letter) in ((30, "(a)"), (563, "(b)")) {
     draw.circle(P(px, 719), radius: 17.5 * u, fill: none, stroke: stroke(paint: c-ink, thickness: 1.6 * pt-per-px))
-    txt([#letter], px, 726, size: 12pt, anchor: "base")
+    txt([#letter], px, 726, size: 8.05pt, anchor: "base")
   }
 
   // —— 面板 (a) 坐标：x 82..467（0→82，1.0→418），y 784..1095（20→784，0→1095）——
@@ -138,19 +138,19 @@
     draw.line(P(ax(w), 1095), P(ax(w), 1087), stroke: tick-st)
     draw.line(P(ax(w), 784), P(ax(w), 792), stroke: tick-st)
     let s = if w == 0 { "0" } else if w == 1.0 { "1" } else { str(w) }
-    txt(s, ax(w), 1118, size: 12pt, anchor: "base")
+    txt(s, ax(w), 1118, size: 8.05pt, anchor: "base")
   }
   for v in (0, 5, 10, 15, 20) {
     draw.line(P(82, ay(v)), P(90, ay(v)), stroke: tick-st)
     draw.line(P(467, ay(v)), P(459, ay(v)), stroke: tick-st)
-    txt(str(v), 74, ay(v) + 5, size: 12pt, anchor: "base-east")
+    txt(str(v), 74, ay(v) + 5, size: 8.05pt, anchor: "base-east")
   }
   // 轴标题
-  txt([particle mass fraction w [wt%]], 274, 1150, size: 13pt, anchor: "base")
+  txt([particle mass fraction w [重量%]], 274, 1150, size: 8.72pt, anchor: "base")
   draw.content(
     P(30, 940),
     anchor: "center",
-    rotate(-90deg, reflow: true, text(size: 13pt, fill: c-ink)[Sauter mean diameter $d_("3,2")$ [μm]]),
+    rotate(-90deg, reflow: true, text(size: 8.72pt, fill: c-ink)[Sauter mean diameter $d_("3,2")$ [μm]]),
   )
   // w = 0.25 处竖直虚线
   for k in range(0, 18) {
@@ -158,9 +158,9 @@
     draw.line(P(ax(0.25), y1), P(ax(0.25), calc.min(y1 + 10, 1095)),
       stroke: stroke(paint: c-ink, thickness: 1.6 * pt-per-px))
   }
-  // "unstable PEs" 文字与向左箭头
-  txt([unstable], 128, 744, size: 11pt, anchor: "base")
-  txt([PEs], 128, 766, size: 11pt, anchor: "base")
+  // "不稳定的PE" 文字与向左箭头
+  txt([不稳定的], 128, 744, size: 7.38pt, anchor: "base")
+  txt([PEs], 128, 766, size: 7.38pt, anchor: "base")
   draw.line(P(168, 772), P(88, 772), stroke: stroke(paint: c-ink, thickness: 1.6 * pt-per-px))
   draw.line(P(88, 772), P(98, 767), stroke: stroke(paint: c-ink, thickness: 1.6 * pt-per-px))
   draw.line(P(88, 772), P(98, 777), stroke: stroke(paint: c-ink, thickness: 1.6 * pt-per-px))
@@ -175,10 +175,10 @@
   draw.rect(P(347, 795), P(468, 841), fill: white, stroke: stroke(paint: c-ink, thickness: 1.8 * pt-per-px), radius: 8 * u)
   pl(((357, 808), (388, 808)), stroke: stroke(paint: c-ink, thickness: 1.9 * pt-per-px))
   open-square(372.5, 808)
-  txt([HDK H20], 392, 813, size: 8.2pt)
+  txt([HDK H20], 392, 813, size: 5.5pt)
   pl(((357, 828), (388, 828)), stroke: stroke(paint: c-red, thickness: 1.9 * pt-per-px))
   open-circle(372.5, 828, col: c-red)
-  txt([HDK H18], 392, 833, size: 8.2pt)
+  txt([HDK H18], 392, 833, size: 5.5pt)
 
   // ===================================================================
   // 下排面板 (b)：d32 vs w（0–80 μm，w 0–1.0）
@@ -197,20 +197,20 @@
     let w = k * 0.2
     draw.line(P(bx(w), 1095), P(bx(w), 1087), stroke: tick-st)
     draw.line(P(bx(w), 784), P(bx(w), 792), stroke: tick-st)
-    txt(s, bx(w), 1118, size: 12pt, anchor: "base")
+    txt(s, bx(w), 1118, size: 8.05pt, anchor: "base")
   }
   draw.line(P(bx(0.1), 1095), P(bx(0.1), 1087), stroke: tick-st)
   for v in (0, 10, 20, 30, 40, 50, 60, 70, 80) {
     draw.line(P(625, by(v)), P(633, by(v)), stroke: tick-st)
     draw.line(P(1047, by(v)), P(1039, by(v)), stroke: tick-st)
-    txt(str(v), 617, by(v) + 5, size: 12pt, anchor: "base-east")
+    txt(str(v), 617, by(v) + 5, size: 8.05pt, anchor: "base-east")
   }
   // 轴标题
-  txt([particle mass fraction w [wt%]], 836, 1150, size: 13pt, anchor: "base")
+  txt([particle mass fraction w [重量%]], 836, 1150, size: 8.72pt, anchor: "base")
   draw.content(
     P(573, 940),
     anchor: "center",
-    rotate(-90deg, reflow: true, text(size: 13pt, fill: c-ink)[Sauter mean diameter $d_("3,2")$ [μm]]),
+    rotate(-90deg, reflow: true, text(size: 8.72pt, fill: c-ink)[Sauter mean diameter $d_("3,2")$ [μm]]),
   )
 
   // 数据：误差棒 + 折线 + 空心方块
@@ -223,7 +223,7 @@
   for (x, y, h) in db-square { open-square(x, y) }
 
   // 区域标号 I / II / III（斜体衬线，位于 y≈1058）
-  let roman(s, x) = draw.content(P(x, 1070), anchor: "base", text(size: 17pt, fill: c-ink, s))
+  let roman(s, x) = draw.content(P(x, 1070), anchor: "base", text(size: 11.41pt, fill: c-ink, s))
   roman([I], 645)
   roman([II], 684)
   roman([III], 789)

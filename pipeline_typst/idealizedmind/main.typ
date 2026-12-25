@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 理想化的心智：从基于模型的科学到认知科学
 // Michael D. Kirchhoff 著，坟头草 译
 #import "template.typ": *

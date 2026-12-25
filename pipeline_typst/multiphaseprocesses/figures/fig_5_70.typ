@@ -94,7 +94,7 @@
   // 1) 左中部：1-dodecene（CH2=CH-(CH2)9-CH3，12 碳末端烯烃）
   //    SMILES: CCCCCCCCCCC=C，末端 C=C 在右端
   // ------------------------------------------------------------------
-  draw.content(P(168, 166), text(size: 10.5pt)[1-dodecene], anchor: "center")
+  draw.content(P(168, 166), text(size: 10.5pt)[1-十二烯], anchor: "center")
   // 键长 0.73 cm（≈37 px，与原图一致），水平放置、末端双键在右
   mol("CCCCCCCCCCC=C", 191, 195, s: 0.735, fs: 10.5pt)
 
@@ -102,7 +102,7 @@
   // 2) 右上部：tridecanal（CH3(CH2)11-CHO，正构十三碳醛）
   //    SMILES: O=CCCCCCCCCCCCC，醛基在右端
   // ------------------------------------------------------------------
-  draw.content(P(698, 22), text(size: 10.5pt)[tridecanal], anchor: "center")
+  draw.content(P(698, 22), text(size: 10.5pt)[十三醛], anchor: "center")
   // 13 碳正构醛，水平镜像使 CHO 在右端
   mol("O=CCCCCCCCCCCCC", 704, 52, s: 0.66, mirror: "horizontal", fs: 10.5pt)
 
@@ -110,7 +110,7 @@
   // 3) 右中部：b-aldehyde（支链醛，2-乙基十一碳醛）
   //    SMILES: CCCCCCCCCC(CC)C=O，主链水平、醛基向上、乙基在右
   // ------------------------------------------------------------------
-  draw.content(P(690, 155), text(size: 10.5pt)[b-aldehyde], anchor: "center")
+  draw.content(P(690, 155), text(size: 10.5pt)[β-醛], anchor: "center")
   // 支链醛：醛基朝上、乙基在右
   mol("CCCCCCCCCC(CC)C=O", 718, 184, s: 0.73, fs: 10.5pt)
 
@@ -118,14 +118,14 @@
   // 4) 左下部：dodecane（正十二烷，饱和锯齿链）
   //    SMILES: CCCCCCCCCCCC
   // ------------------------------------------------------------------
-  draw.content(P(185, 370), text(size: 10.5pt)[dodecane], anchor: "center")
+  draw.content(P(185, 370), text(size: 10.5pt)[十二烷], anchor: "center")
   mol("CCCCCCCCCCCC", 191, 343, s: 0.74, fs: 10.5pt)
 
   // ------------------------------------------------------------------
   // 5) 右下部：iso-dodecene（内烯烃，十二碳-2-烯）
   //    SMILES: CCCCCCCCCC=CC，双键位于右起第 2~3 个碳之间
   // ------------------------------------------------------------------
-  draw.content(P(690, 368), text(size: 10.5pt)[iso-dodecene], anchor: "center")
+  draw.content(P(690, 368), text(size: 10.5pt)[异十二烯], anchor: "center")
   mol("CCCCCCCCCC=CC", 704, 343, s: 0.73, fs: 10.5pt)
 
   // ------------------------------------------------------------------

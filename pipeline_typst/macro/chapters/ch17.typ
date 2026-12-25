@@ -112,7 +112,7 @@
 
 假定经济处于上述初始稳态，消费由 (17.15) 给出。在时刻 0，支出出现一次未被预期到的暂时性增加：
 
-#eqn("17.17")[$ g_t = cases(g^H, quad 0 <= t < T, g^L, quad t >= T) $]
+#eqn("17.17")[$ g_t = cases(g^H & quad 0 <= t < T, g^L & quad t >= T) $]
 
 其中 $T > 0$。首先计算消费路径。由 (17.12) 可知，消费立即下降到由下式给出的水平：
 
@@ -293,7 +293,7 @@ $ "其他资产" quad quad quad "或有负债" $
 
 #unnum[注释]
 
-#note(1)[真的有那么容易吗？设 $bar(Y)$ 为稳态产出水平，$C$ 和 $G$ 也类似地取稳态水平。现在从方程两边减去 $bar(Y)$，并将两边同除以 $bar(Y)$。注意到 $bar(Y) = bar(C) + bar(G)$，这就得到 $frac(Y_t - bar(Y), bar(Y)) = frac(C_t - bar(C), bar(Y)) + frac(G_t - bar(G), bar(Y))$。再将右边第一项乘以并除以 $bar(C)$，第二项乘以并除以 $bar(G)$，你就会得到结果。]
+#note(1)[真的有那么容易吗？设 $overline(Y)$ 为稳态产出水平，$C$ 和 $G$ 也类似地取稳态水平。现在从方程两边减去 $overline(Y)$，并将两边同除以 $overline(Y)$。注意到 $overline(Y) = overline(C) + overline(G)$，这就得到 $frac(Y_t - overline(Y), overline(Y)) = frac(C_t - overline(C), overline(Y)) + frac(G_t - overline(G), overline(Y))$。再将右边第一项乘以并除以 $overline(C)$，第二项乘以并除以 $overline(G)$，你就会得到结果。]
 
 #note(2)[这一条的推导如下：由资源约束可得 $hat(c)_t = frac(gamma, 1 - gamma) hat(y)_t - frac(1, 1 - gamma) hat(g)_t$，将其代入式 (17.29)。两边同乘 $(1 - gamma)$，得到 $hat(y)_t = E_t hat(y)_(t+1) - gamma (E_t hat(g)_(t+1) - hat(g)_t) - sigma (1 - gamma) r_t$。定义 $Delta hat(g)_(t+1) = E_t hat(g)_(t+1) - hat(g)_t$ 并整理各项，即得结果。]
 
@@ -324,3 +324,4 @@ $ "其他资产" quad quad quad "或有负债" $
 #refitem("Ramey, V. A. & Shapiro, M. D. (1999). Costly capital reallocation and the effects of government spending. National Bureau of Economic Research.")
 
 #refitem("Shoag, D. (2013). Using state pension shocks to estimate fiscal multipliers since the Great Recession. American Economic Review, 103(3), 121–24.")
+

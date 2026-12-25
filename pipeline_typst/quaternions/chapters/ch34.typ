@@ -71,15 +71,15 @@ $G arrow.r G x subset.eq X$，$g arrow.r g x$
 
 其中 $G slash K$ 配备商拓扑；于是式 (34.1.13) 是一个连续双射，这是轨道—稳定子定理的拓扑升级。式 (34.1.13) 中的映射不一定总是同胚（习题 34.5），但我们将在下文看到，在进一步的良好假设下，它会成为同胚（习题 34.6、命题 34.4.11）。
 
-为了具体研究商 $G slash X$，方便起见，我们为每个轨道选取代表元如下。记 $c l$ 为拓扑闭包，$i n t$ 为拓扑内部。
+为了具体研究商 $G slash X$，方便起见，我们为每个轨道选取代表元如下。记 $c l$ 为拓扑闭包，$op("int")$ 为拓扑内部。
 
 #defn("34.1.14")[$G$ 作用于 $X$ 的一个基本集，是满足以下条件的子集 $◊ subset.eq X$：
 
-(i) $c l(i n t(◊))=◊$；
+(i) $c l(op("int")(◊))=◊$；
 
 (ii) $G◊=X$；且
 
-(iii) 对所有 $g in G$ 且 $g ne 1$，$i n t(◊) sect i n t(g◊)=emptyset$。]
+(iii) 对所有 $g in G$ 且 $g ne 1$，$op("int")(◊) sect op("int")(g◊)=emptyset$。]
 
 (ii) 条件表示 $◊$ 铺砌 $X$；而 (iii) 条件说明这些铺砌仅沿边界重叠，内部没有冗余。(i) 条件确保我们对铺砌的基本直觉成立（并避免基本集包含多余数量的孤立点）。若 $G$ 作用于 $X$ 存在基本集，则该作用是忠实的。
 
@@ -143,7 +143,7 @@ $
 $
 U_i sect g_i U_i subset.eq U_i sect g_i W'_i subset.eq V_i sect W_i = emptyset. quad (34.3.8)
 $
-我们断言 $U' = b i g c a p_(i=1)^n U_i$ 具有条件 (ii) 中所需的性质。设某个 $g in G$ 满足 $g U' sect U' ne emptyset$。因为对所有 $i$ 都有 $U_i subset.eq U$，故 $U' subset.eq U$，于是 $g U sect U ne emptyset$；根据 (34.3.7)，必有 $g x = x$，或 $g = g_i$（某个 $i$）。不可能有 $g = g_i$，否则便有 $g_i U' sect U' subset.eq g_i U_i sect U_i = emptyset$，这与 (34.3.8) 矛盾。因此 $g x = x$，从而 $g in "Stab"_G(x)$，如所断言。
+我们断言 $U' = inter.big_(i=1)^n U_i$ 具有条件 (ii) 中所需的性质。设某个 $g in G$ 满足 $g U' sect U' ne emptyset$。因为对所有 $i$ 都有 $U_i subset.eq U$，故 $U' subset.eq U$，于是 $g U sect U ne emptyset$；根据 (34.3.7)，必有 $g x = x$，或 $g = g_i$（某个 $i$）。不可能有 $g = g_i$，否则便有 $g_i U' sect U' subset.eq g_i U_i sect U_i = emptyset$，这与 (34.3.8) 矛盾。因此 $g x = x$，从而 $g in "Stab"_G(x)$，如所断言。
 
 最后，如果 $G$ 自由作用，那么对所有 $x$，$"Stab"_G(x)$ 都是平凡群，因此 (ii) 与 (iii) 等价。□
 
@@ -330,7 +330,7 @@ $
 
 #rem("34.5.2")[定理 34.5.1（v）中给出等价条件的假设“$X$ 是度量空间且 $G$ 通过等距变换作用”是必要的：参见习题 34.11。]
 
-*34.5.3.* 由引理 34.3.6 以及定理 34.5.1 中（v）推出（i）的结论可知，当 $X$ 是局部紧度量空间且 $G$ 通过等距变换作用时，适当作用推广了覆盖空间作用。事实上，还有一个更一般的结论：若 $G$ 是离散群，在 $X$ 上有覆盖空间作用，且 $G b a c k s l a s h X$ 是豪斯多夫空间，则 $G$ 在 $X$ 上适当作用。习题 34.16 要求证明这个结论的一般情形；证明稍有难度。
+*34.5.3.* 由引理 34.3.6 以及定理 34.5.1 中（v）推出（i）的结论可知，当 $X$ 是局部紧度量空间且 $G$ 通过等距变换作用时，适当作用推广了覆盖空间作用。事实上，还有一个更一般的结论：若 $G$ 是离散群，在 $X$ 上有覆盖空间作用，且 $G without X$ 是豪斯多夫空间，则 $G$ 在 $X$ 上适当作用。习题 34.16 要求证明这个结论的一般情形；证明稍有难度。
 
 #rem("34.5.4")[Bourbaki 讨论了适当映射 [Bou60, 第 I 章，第 10 节]，以及更一般的拓扑空间上的适当群作用 [Bou60, 第 III 章，第 1、4 节]；适当性的定义与我们的定义等价，具体如下。设 $f : X arrow.r Y$ 连续。若对每个拓扑空间 $Z$，映射 $f times id : X times Z arrow.r Y times Z$ 都是闭映射，则称 $f$ 是 Bourbaki 适当的。若 $f$ 是 Bourbaki 适当的，则 $f$ 是适当的 [Bou60, 第 I 章，第 10 节，命题 6]。反过来，若 $f$ 是适当的，则 $f$ 是闭映射，且对所有 $y in Y$，$f^(-1)(y)$ 都是紧的；这就推出 $f$ 是 Bourbaki 适当的 [Bou60, 第 I 章，第 10 节，定理 1]。]
 
@@ -367,7 +367,7 @@ g K mapsto g i.$]
 
 $G$ 有一个极大紧子群 $K le G$，在 $G$ 中共轭意义下唯一；商空间 $X = G/K$ 同胚于欧几里得空间——特别地，$X$ 是可缩的。
 
-格 $Gamma le G$ 是满足 $mu(G a m m a b a c k s l a s h G) < infinity$ 的离散子群。格 $Gamma$ 通过左乘在 $X$ 上适当作用。
+格 $Gamma le G$ 是满足 $mu(G a m m a without G) < infinity$ 的离散子群。格 $Gamma$ 通过左乘在 $X$ 上适当作用。
 
 #rem("34.6.7")[更一般地，（整体）对称空间是形如 $G/K$ 的空间，其中 $G$ 是李群，$K le G$ 是极大紧子群。或者，也可以将其定义为满足以下条件的空间：每个点都有一个邻域，在该邻域上存在一个阶为 $2$ 且固定该点的等距变换。关于对称空间理论及其与微分几何和李群的联系，更多内容可参见 Helgason 的著作 [Hel2001]。]
 
@@ -407,7 +407,7 @@ $Gamma tilde.eq phi^(-1) Gamma phi$。
 $rho(z, g z) = rho(phi(i), g phi(i)) = rho(i, (phi^(-1) g phi)i)$，
 将上述论证应用于 $phi^(-1) Gamma phi$，即可说明轨道 $Gamma z$ 是离散的。证毕。
 
-另一种方法是给出一个自包含的证明，从而避免稍微复杂的拓扑学工具。我们仍然在单位圆盘 $D^2$ 中工作。首先证明（$L e f t a r r o w$）。由于 $Gamma$ 是离散的，存在一个包含 $1$ 的 $epsilon$-邻域 $U$，满足 $U subset.eq PSU(1,1)$ 且 $U sect Gamma = {1}$；因此，若
+另一种方法是给出一个自包含的证明，从而避免稍微复杂的拓扑学工具。我们仍然在单位圆盘 $D^2$ 中工作。首先证明（$arrow.l.double$）。由于 $Gamma$ 是离散的，存在一个包含 $1$ 的 $epsilon$-邻域 $U$，满足 $U subset.eq PSU(1,1)$ 且 $U sect Gamma = {1}$；因此，若
 $gamma = mat(a, b; overline(b), overline(a)) in Gamma setminus {1}$，
 则 $abs(b) > epsilon$，或者（不妨设）$abs(a - 1) > epsilon$。我们声称，在这两种情形下都有
 $abs(gamma(0)) = abs(frac(b,a)) > epsilon$。
@@ -415,7 +415,7 @@ $abs(gamma(0)) = abs(frac(b,a)) > epsilon$。
 事实上，若 $abs(b) > epsilon$，则由于总有 $abs(a) < 1$，立即得到 $abs(b/a) > epsilon$；若 $abs(a - 1) > epsilon$，则 $abs(a) < 1 - epsilon$，于是 $abs(a)^2 < 1 - epsilon^2$，从而 $1/abs(a)^2 > 1 + epsilon^2$，因此
 $ abs(b/a)^2 = frac(1 - abs(a)^2, abs(a)^2) > (1 + epsilon^2) - 1 = epsilon^2 。$
 
-对于（$R i g h t a r r o w$），假设 $Gamma$ 不是离散的；则存在一个由 $Gamma setminus {1}$ 中元素组成的序列 $gamma_n$，使得 $gamma_n arrow.r 1$。因此，对所有 $z in H^2$，都有 $gamma_n z arrow.r z$，并且仅有有限多个 $n$ 满足 $gamma_n z = z$，所以 $z$ 的每个邻域都包含无穷多个互不相同的点 $gamma_n z$。$quad$□
+对于（$arrow.r.double$），假设 $Gamma$ 不是离散的；则存在一个由 $Gamma setminus {1}$ 中元素组成的序列 $gamma_n$，使得 $gamma_n arrow.r 1$。因此，对所有 $z in H^2$，都有 $gamma_n z arrow.r z$，并且仅有有限多个 $n$ 满足 $gamma_n z = z$，所以 $z$ 的每个邻域都包含无穷多个互不相同的点 $gamma_n z$。$quad$□
 
 有了这一刻画，我们给出下面的重要定义。
 
@@ -446,7 +446,7 @@ $X tilde.eq Gamma backslash overline(X)$，
 当 $overline(X) = P^1(bb(C))$ 时，可能的群 $Gamma$（自由作用的）只有平凡群。当 $overline(X) = bb(C)$ 时，由分类可知，形如 $X = bb(C)/Gamma$ 的唯一黎曼曲面是平面
 $X = bb(C)$、
 穿孔平面
-$bb(C)^times tilde.eq bb(C)/l a n g l e u r a n g l e$（其中 $u in bb(C)^times$），
+$bb(C)^times tilde.eq bb(C)/chevron.l u chevron.r$（其中 $u in bb(C)^times$），
 以及复环面 $bb(C)/Lambda$，其中 $Lambda subset.eq bb(C)$ 是一个满足 $Lambda tilde.eq bb(Z)^2$ 的格。我们将在第 40.1 节中依据其 $j$-不变量着手分类这些环面，取模同构。
 
 所有其他黎曼曲面都是双曲的，即 $overline(X) = H^2$，因此具有形式
@@ -522,14 +522,14 @@ $ G slash X $
 
 #exer("34.3")[设 $G$ 是一个拓扑群，在拓扑空间 $X$ 上连续作用。证明 $G$ 的轨道是闭的（对所有 $x in X$，$G x subset.eq X$ 是闭集）当且仅当 $G slash X$ 是 $T_1$ 空间（参见习题 12.2）。]
 
-#exer("34.4")[设 $X$ 是一个度量空间。于是 $I s o m(X)$ 自然带有逐点收敛拓扑，具体如下。有一个嵌入
-$ I s o m(X) arrow.r X^X = product_(x in X) X $
+#exer("34.4")[设 $X$ 是一个度量空间。于是 $op("Isom")(X)$ 自然带有逐点收敛拓扑，具体如下。有一个嵌入
+$ op("Isom")(X) arrow.r X^X = product_(x in X) X $
 $ g arrow.r (g(x))_(x in X) 。$
 
-乘积 $X^X$ 带有乘积拓扑，因此 $I s o m(X)$（以及从 $X$ 到 $X$ 的所有映射空间）带有诱导的子空间拓扑。在此拓扑下，$I s o m(X)$ 的开集基由有限个开球的交组成：
-$ V(g; x, epsilon) = \{ h in I s o m(X) : rho(g(x), h(x)) < epsilon \} 。$
+乘积 $X^X$ 带有乘积拓扑，因此 $op("Isom")(X)$（以及从 $X$ 到 $X$ 的所有映射空间）带有诱导的子空间拓扑。在此拓扑下，$op("Isom")(X)$ 的开集基由有限个开球的交组成：
+$ V(g; x, epsilon) = \{ h in op("Isom")(X) : rho(g(x), h(x)) < epsilon \} 。$
 
-赋予群 $G = I s o m(X)$ 逐点收敛拓扑。
+赋予群 $G = op("Isom")(X)$ 逐点收敛拓扑。
 
 (a) 证明 $G$ 是一个拓扑群。
 

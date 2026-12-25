@@ -1,6 +1,6 @@
 #import "../template.typ": *
 
-#let g(term, body) = block(above: 0.62em, below: 0.5em, width: 100%)[
+#let g(term, body) = block(above: 0.42em, below: 0.34em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.78em, spacing: 0.42em)
   #set text(size: 9.3pt)
   #text(weight: "bold", size: 9.5pt, font: ("Noto Sans SC", "Times New Roman"))[#term]

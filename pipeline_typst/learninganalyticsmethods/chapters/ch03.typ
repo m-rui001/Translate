@@ -62,7 +62,7 @@ R 与 RStudio 在分析和可视化不同类型数据时非常有用。这可以
 
 首先安装 R（第 1 步），然后为你的操作系统安装 RStudio Desktop。R 与 RStudio 支持多种操作系统。图 1 所示的 RStudio 界面默认包含以下组件：
 
-#imgfig("1", [RStudio 用户界面], "figures/ch03_01.png", width: 92%)
+#imgfig("1", [RStudio 用户界面], "figures/ch03_01.svg", width: 92%)
 
 #nlist([
   [编辑器（Editor）：用于编写包含 R 代码的文件，即 R 脚本。脚本稍后会介绍，它们不过是一组放在一起即可执行特定任务的 R 命令，例如分析研究项目的数据或绘制最终结果的图。可以从“File”菜单中选择“New File”，再选择“R script”来打开新脚本；在 Windows 和 Linux 上也可以按 Ctrl + Shift + N 快捷键，在 macOS 上可用 Cmd + Shift + N。所有可用快捷键见“Tools”菜单下的“Keyboard Shortcuts Help”。在编辑器中编写的代码可以通过在该行按 Ctrl + Enter 逐行运行，也可以选中多行一次运行。顶部的 Source 按钮会运行当前文件中的全部代码。R 脚本可以像其他文件一样保存，扩展名为 `.R`。用于分析数据的所有代码都应写在脚本中；这样保存后，下次只需运行脚本就能完成所需任务，而无需从头重写代码。],
@@ -101,11 +101,11 @@ z
 
 文档顶部用 `---` 分隔符包裹的 YAML 元数据可用于以多种方式自定义输出与内容。例如，可以更改标题、作者，或添加目录。在此示例中，我们定义了标题、输出格式（HTML）和日期，但除此之外还有许多选项可用。使用 Markdown 语法格式化文本，并把 R 代码放入以 ```` ```{r} ```` 和 ```` ``` ```` 标签包围的代码块（chunk）中，代码块还可以提供其他选项。例如，我们的第一个代码块被赋予了标签 `setup`，其后的选项 `include = FALSE` 表示该代码块会被执行，但输出不会打印到最终文档中。在代码块内设置了一个全局 knitr 选项，使所有代码块默认打印（echo）其输出。还可以使用行内代码块（inline chunk）快速引用计算结果或其他 R 对象。文档中标准 Markdown 语法的例子包括用 `##` 标记的二级标题（注意在 R Markdown 文档中 `#` 不用于注释），以及用 `**` 包裹文本表示的粗体。对文档满意后，可以点击 RStudio 中的“Knit”按钮，或使用快捷键“Ctrl + Shift + K”，将其渲染为所选输出格式。图 3 展示了对应的渲染后 HTML 文档。
 
-#imgfig("2", [RStudio 中的 R Markdown 文档示例], "figures/ch03_02.png", width: 92%)
+#imgfig("2", [RStudio 中的 R Markdown 文档示例], "figures/ch03_02.svg", width: 92%)
 
 这个简单的例子只展示了 R Markdown 文档与 Markdown 语法全部功能的一小部分。R Markdown 是创建可重复研究报告、教学材料甚至网站的强大工具，它使用户能够将代码和输出无缝整合到书面成果中，更易于分享和复现分析。作为 R Markdown 文档的替代，RStudio 还支持创建 R Notebook，本质上它们是交互式的 R Markdown 文档。例如，当目标不是生成一份综合分析报告，而是跟踪代码并交互式地尝试解决问题的各种方法时，R Notebook 可能很有用。R Markdown 的深入指南见 \[7\]，该书也可在网上免费获取：#link("https://bookdown.org/yihui/rmarkdown/")[https://bookdown.org/yihui/rmarkdown/]。
 
-#imgfig("3", [渲染为 HTML 的 R Markdown 文档示例], "figures/ch03_03.png", width: 92%)
+#imgfig("3", [渲染为 HTML 的 R Markdown 文档示例], "figures/ch03_03.svg", width: 92%)
 
 == 4.2　代码是如何开发的？
 

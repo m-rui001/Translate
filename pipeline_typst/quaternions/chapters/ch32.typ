@@ -24,7 +24,7 @@ $cal(O)^times/{\{pm 1\}} arrow.r bb(H)^1/{\{pm 1\}} tilde.eq op("SO")(3)$
 现在转向实二次域及相应的不定四元数代数。对于 $d > 0$ 的实二次序 $bb(Z)[sqrt(d)]$，单位是佩尔方程
 $op("Nm")_(K\/bb(Q))(x - y sqrt(d)) = x^2 - d y^2 = pm 1$
 的解，其中 $x, y in bb(Z)$。除去符号之后，所有解都是某个基本解的幂；通过连分数可以显式计算这个基本解。因此
-$bb(Z)[sqrt(d)]^times = l a n g l e -1, u r a n g l e tilde.eq bb(Z)/2bb(Z) times bb(Z)$，
+$bb(Z)[sqrt(d)]^times = chevron.l -1, u chevron.r tilde.eq bb(Z)/2bb(Z) times bb(Z)$，
 其中 $u = x + y sqrt(d)$ 是基本单位。基本单位通常（但并非总是）高度很大（即 $x, y in bb(Z)$ 的绝对值很大）；根据舒尔和西格尔的定理，其大小相对于判别式呈指数增长。对于 $d equiv 1 (mod 4)$ 的 $bb(Q)(sqrt(d))$ 的整数环，可以用类似方法处理，只需考虑范数方程 $x^2 - x y + c y^2 = pm 1$，其中 $c = (1-d)/4$。
 
 对于四元数，我们考虑不定四元数代数中的标准序
@@ -137,14 +137,14 @@ $ O^1 arrow.r (B_S)^1 := product_(v in S) B_v^1 $
 
 #ex("32.3.8")[
 令 $B = (-1, -1 \| bb(Q))$，并令 $O$ 为由 $i,j$ 生成的 $bb(Z)$-序，于是 $S = {infinity}$。则 $B$ 是 $S$-定的，并且
-$ O^times = l a n g l e i, j r a n g l e tilde.eq Q_8 $
+$ O^times = chevron.l i, j chevron.r tilde.eq Q_8 $
 是阶为 $8$ 的四元数群。
 
 现在考虑 $S = {2, infinity}$；此时 $B$ 仍然是 $S$-定的。我们得到
-$ O[1/2]^times = l a n g l e 2, i, j, 1+i r a n g l e $ <32.3.9>
+$ O[1/2]^times = chevron.l 2, i, j, 1+i chevron.r $ <32.3.9>
 以及
 $ O[1/2]^times / bb(Z)[1/2]^times =
-(l a n g l e 2, i, j, 1+i r a n g l e)/(l a n g l e -1, 2 r a n g l e)
+(chevron.l 2, i, j, 1+i chevron.r)/(chevron.l -1, 2 chevron.r)
 tilde.eq Q_8 ⋊ bb(Z)/2bb(Z) $
 （习题 32.2）。
 
@@ -238,7 +238,7 @@ $ T^2 - (zeta_m + zeta_m^(-1))T + 1 $
 $ F(zeta_m) arrow.r B ；$
 令 $zeta$ 为 $zeta_m$ 在此嵌入下的像。若 $zeta$ 在 $P B^times$ 中的阶为 $d$，则
 $ Q(zeta_m + zeta_m^(-1), zeta_m)^d subset.eq F ；$
-由于 $zeta_m n o t i n F$，当 $m$ 为奇数时必有 $d=m$，当 $m$ 为偶数时必有 $d=m/2$。令
+由于 $zeta_m in.not F$，当 $m$ 为奇数时必有 $d=m$，当 $m$ 为偶数时必有 $d=m/2$。令
 $ gamma = 1+zeta 。$
 则
 $ gamma^2 zeta^(-1) = 2 + zeta + zeta^(-1) in F^times ，$
@@ -252,7 +252,7 @@ $ sigma := overline(gamma)gamma^(-1) in K^times 。$
 那么
 $ sigma^m = overline(gamma)^m gamma^(-m)
 = overline(a)a^(-1) = 1 $ <32.5.2>
-所以 $sigma^m=1$。若 $sigma^d=1$ 且 $d mid m$，则
+所以 $sigma^m=1$。若 $sigma^d=1$ 且 $d divides m$，则
 $ gamma^d = sigma^d gamma^d = gamma^d in F^times ，$
 从而 $d=m$；因此 $sigma$ 在 $B^times$ 中具有阶 $m$。
 
@@ -298,7 +298,7 @@ $F$-代数 $K_m=F[gamma_m]$ 是可分的，并且在同构意义下唯一确定�
 
 与命题 32.5.1 相反，$P B^times$ 中阶为 $m=2$ 的循环子群有许多，其描述如下。
 
-*32.5.6.* 若 $gamma in P B^times$ 的阶为 $m=2$，则 $gamma^2=a in F^times$ 且 $gamma n o t i n F^times$。因此，要么 $a n o t i n F^(times 2)$；等价地，$K=F[gamma] tilde.eq F(sqrt(a))$ 是一个域，并且根据斯科伦–诺特定理，嵌入 $K arrow.r B$ 在 $B^times$ 中共轭意义下唯一；要么 $a in F^(times 2)$，此时经过缩放可令 $gamma^2=1$，于是 $B tilde.eq M_2(F)$，且 $gamma$ 共轭于
+*32.5.6.* 若 $gamma in P B^times$ 的阶为 $m=2$，则 $gamma^2=a in F^times$ 且 $gamma in.not F^times$。因此，要么 $a in.not F^(times 2)$；等价地，$K=F[gamma] tilde.eq F(sqrt(a))$ 是一个域，并且根据斯科伦–诺特定理，嵌入 $K arrow.r B$ 在 $B^times$ 中共轭意义下唯一；要么 $a in F^(times 2)$，此时经过缩放可令 $gamma^2=1$，于是 $B tilde.eq M_2(F)$，且 $gamma$ 共轭于
 $ mat(1, 0; 0, -1) 。$
 
 下面的推论表明，我们通常可以归约到偶数阶子群的情形。
@@ -323,203 +323,203 @@ $ mat(1, 0; 0, -1) 。$
 $ chevron.l gamma, j chevron.r subset.eq P B^times$ 是二面体群，当且仅当 $j^2=b in F$ 且
 $B = K + K j tilde.eq (K,b | F)$。]
 
-*"证明".* "先证" (a)。"蕴含关系" $(=>)$ "是显然的"，"故我们证明" $(<=)$。"设" $m ge 2$，"并假设" $P B^times$ "含有一个" $m$ "阶循环子群"，"它由" $gamma in B^times$ "的像生成"；"令" $K=F[gamma]$。"取关于约化范数与" $K$ "正交的" $j in B$。"则" $j^2=b in F^times$，"并且"
+*证明.* 先证 (a)。蕴含关系 $(=>)$ 是显然的，故我们证明 $(<=)$。设 $m ge 2$，并假设 $P B^times$ 含有一个 $m$ 阶循环子群，它由 $gamma in B^times$ 的像生成；令 $K=F[gamma]$。取关于约化范数与 $K$ 正交的 $j in B$。则 $j^2=b in F^times$，并且
 $j gamma = gamma^(-1) j in P B^times$，
-"所以由" $gamma,j$ "生成的子群在" $P B^times$ "中是一个" $2m$ "阶二面体群"，"并且如习题" 6.2 "所示"，
+所以由 $gamma,j$ 生成的子群在 $P B^times$ 中是一个 $2m$ 阶二面体群，并且如习题 6.2 所示，
 $B tilde.eq (K,b | F)$。
 
-"现在证明" (b)。"上一部分已经证明了" $(=>)$，"因此只需证明" $(<=)$。"设" $Gamma subset.eq P B^times$ "是一个" $2m$ "阶二面体子群"，"其中" $Gamma = chevron.l gamma,j chevron.r$，$gamma in B^times$ "在" $P B^times$ "中生成一个" $m$ "阶循环子群"，"并且" $j in B^times$ "满足"
+现在证明 (b)。上一部分已经证明了 $(=>)$，因此只需证明 $(<=)$。设 $Gamma subset.eq P B^times$ 是一个 $2m$ 阶二面体子群，其中 $Gamma = chevron.l gamma,j chevron.r$，$gamma in B^times$ 在 $P B^times$ 中生成一个 $m$ 阶循环子群，并且 $j in B^times$ 满足
 $j^(-1) gamma j = gamma^(-1) in B^times slash F^times$。
 
-"令" $K=F[gamma]$。"我们断言"
+令 $K=F[gamma]$。我们断言
 $B = K + K j tilde.eq (K,b | F)$。
 
-"首先证明" $j^(-1) gamma j = overline(gamma)$。"这可以通过直接使用约化范数和约化迹来证明"（"见习题" 32.4），"但我们还有如下论证"。"由于" $K=F[gamma]$ "是半单的"（"见" 32.5.5），"并且由" $j$ "诱导的共轭作用是" $K=F[gamma]$ "的一个" $F$-"代数自同构"，"所以它要么是恒等映射"，"要么是标准对合"。"因此"
-$j^(-1) gamma j = gamma$ "或" $overline(gamma)$。
-"但不可能有" $j^(-1) gamma j = gamma$，"因为此时" $K[j] subset.eq B$ "将是一个维数至少为" $3$ "的交换子代数"，"矛盾"。
+首先证明 $j^(-1) gamma j = overline(gamma)$。这可以通过直接使用约化范数和约化迹来证明（见习题 32.4），但我们还有如下论证。由于 $K=F[gamma]$ 是半单的（见 32.5.5），并且由 $j$ 诱导的共轭作用是 $K=F[gamma]$ 的一个 $F$-代数自同构，所以它要么是恒等映射，要么是标准对合。因此
+$j^(-1) gamma j = gamma$ 或 $overline(gamma)$。
+但不可能有 $j^(-1) gamma j = gamma$，因为此时 $K[j] subset.eq B$ 将是一个维数至少为 $3$ 的交换子代数，矛盾。
 
-"现在由" (4.2.16)，"展开约化迹可得"
+现在由 (4.2.16)，展开约化迹可得
 $ trd(j gamma) = j gamma + gamma j = j gamma + gamma (trd(j) - j) $
 $ = j gamma - gamma j + trd(j) gamma = trd(j) gamma. $ (32.6.2)
 
-"由于" $1,gamma$ "线性无关"，"我们得到"
-$trd(j)=trd(j gamma)=0$，"即" $j$ "关于约化范数与" $K$ "正交"，"因此" $j^2=b in F^times$，"且"
+由于 $1,gamma$ 线性无关，我们得到
+$trd(j)=trd(j gamma)=0$，即 $j$ 关于约化范数与 $K$ 正交，因此 $j^2=b in F^times$，且
 $B tilde.eq (K,b | F)$。 □
 
-"对于" $m>2$，"阶为" $2m$ "的二面体子群分类如下"。
+对于 $m>2$，阶为 $2m$ 的二面体子群分类如下。
 
-#lem("32.6.3")[$m>2$。"则" $P B^times$ "中阶为" $2m$ "的二面体子群在共轭意义下的集合"，"与群"
+#lem("32.6.3")[$m>2$。则 $P B^times$ 中阶为 $2m$ 的二面体子群在共轭意义下的集合，与群
 $ frac(N_(K_m slash F)(K_m^(times m)), chevron.l delta chevron.r F^(times 2)) $
-"一一对应"，"其中" $K_m$ "如" 32.5.5 "中所定义"，"且"
+一一对应，其中 $K_m$ 如 32.5.5 中所定义，且
 $delta = 2 + zeta_m + zeta_m^(-1)$。]
 
-*"证明".* "设" $Gamma=chevron.l gamma,j chevron.r$ "与" $Gamma'=chevron.l gamma,j' chevron.r$ "是如引理" 32.6.1(b) "中的两个二面体子群"，"并设" $j^2=b$、$(j')^2=b'$。"则"
-$j' in K^perp = K j$，"所以" $j'=beta j$，"其中" $beta in K^times$；"于是"
+*证明.* 设 $Gamma=chevron.l gamma,j chevron.r$ 与 $Gamma'=chevron.l gamma,j' chevron.r$ 是如引理 32.6.1(b) 中的两个二面体子群，并设 $j^2=b$、$(j')^2=b'$。则
+$j' in K^perp = K j$，所以 $j'=beta j$，其中 $beta in K^times$；于是
 $nrd(j')=b'=nrd(beta)b$，
-"从而" $b b' in N_(K slash F)(K^times)$（"如习题" 6.4）。"我们断言"，$Gamma$ "与" $Gamma'$ "在" $P B^times$ "中共轭"，"当且仅当"
+从而 $b b' in N_(K slash F)(K^times)$（如习题 6.4）。我们断言，$Gamma$ 与 $Gamma'$ 在 $P B^times$ 中共轭，当且仅当
 $b b' in F^(times 2) chevron.l delta chevron.r$。
 
-"若" $Gamma'=alpha^(-1) Gamma alpha$，"其中" $alpha in B^times$，"则由" $alpha$ "诱导的共轭作用使两边的唯一循环子群保持不变"。"因此对于某个" $r$，"有"
+若 $Gamma'=alpha^(-1) Gamma alpha$，其中 $alpha in B^times$，则由 $alpha$ 诱导的共轭作用使两边的唯一循环子群保持不变。因此对于某个 $r$，有
 $gamma^r j' = alpha^(-1) j alpha$，
-"从而"
+从而
 $-delta^r b' = nrd(gamma^r j') = nrd(j) = -b$，
-"这正是所需结论"。
+这正是所需结论。
 
-"反之"，"若" $b b' in F^(times 2) chevron.l delta chevron.r$，"则对于"
+反之，若 $b b' in F^(times 2) chevron.l delta chevron.r$，则对于
 $nrd(beta)=b' b^(-1)$
-"也有同样结论"。"将" $beta$ "乘以" $F^times$ "中的元素"，"并在必要时将" $beta$ "替换为" $gamma beta$，"我们可以设"
+也有同样结论。将 $beta$ 乘以 $F^times$ 中的元素，并在必要时将 $beta$ 替换为 $gamma beta$，我们可以设
 $nrd(beta)=N_(K slash F)(beta)=1$
-（"而不改变" $Gamma'$）。"由希尔伯特定理" 90，"存在" $alpha in K^times$ "使得"
+（而不改变 $Gamma'$）。由希尔伯特定理 90，存在 $alpha in K^times$ 使得
 $beta=alpha alpha^(-1)$；
-"于是由" $alpha$ "诱导的共轭作用再次保持该循环子群不变"，"并且满足"
+于是由 $alpha$ 诱导的共轭作用再次保持该循环子群不变，并且满足
 $alpha^(-1) j alpha = alpha alpha^(-1) j = beta j$，
-"这正是所需结论"。 □
+这正是所需结论。 □
 
-#rem("32.6.5")["引理" 32.6.3 "还可以用一个整体等价关系来重新表述"，"并且进一步涵盖" $m=2$ "的情形"；"见" C h i n b u r g–F r i e d m a n [C F 2000, L e m m a 2.4]。]
+#rem("32.6.5")[引理 32.6.3 还可以用一个整体等价关系来重新表述，并且进一步涵盖 $m=2$ 的情形；见 Chinburg–Friedman [C F 2000, L e m m a 2.4]。]
 
-#cor("32.6.6")[$P B^1$ "含有一个阶为" $2m>4$ "的二面体群"，"当且仅当"
+#cor("32.6.6")[$P B^1$ 含有一个阶为 $2m>4$ 的二面体群，当且仅当
 $B tilde.eq (K_(2m),-1 | F)$。]
 
-*"证明".* "先证明" $(=>)$。"若" $P B^1$ "含有一个二面体群"
-$Gamma=chevron.l gamma,j chevron.r$，"其阶为" $2m$，"则它含有一个" $m$ "阶循环子群"。"因此由推论" 32.5.8，"群" $P B^times$ "含有一个" $2m$ "阶循环子群"；"按照" 32.5.5，"我们可以取其生成元为" $gamma_(2m)$，"其中"
-$K_(2m)=F[gamma_(2m)]=F[gamma]$。"由假设"，
+*证明.* 先证明 $(=>)$。若 $P B^1$ 含有一个二面体群
+$Gamma=chevron.l gamma,j chevron.r$，其阶为 $2m$，则它含有一个 $m$ 阶循环子群。因此由推论 32.5.8，群 $P B^times$ 含有一个 $2m$ 阶循环子群；按照 32.5.5，我们可以取其生成元为 $gamma_(2m)$，其中
+$K_(2m)=F[gamma_(2m)]=F[gamma]$。由假设，
 $j^2=-nrd(j)=-1$，
-"所以根据引理" 32.6.1 "中的分类"，
+所以根据引理 32.6.1 中的分类，
 $B tilde.eq (K_(2m),-1 | F)$。
 
-"再证明逆向蕴含" $(<=)$。"参见" 32.5.5。"在情形" (i) $zeta_(2m) in F$ "中"，"有"
+再证明逆向蕴含 $(<=)$。参见 32.5.5。在情形 (i) $zeta_(2m) in F$ 中，有
 $nrd(zeta_(2m)^(-1) gamma^m)=zeta_(2m)^2 zeta_m=1$，
-"所以可取"
+所以可取
 $Gamma=chevron.l zeta_(2m)^(-1) gamma^m,j chevron.r$；
-"在情形" (i i) $zeta_(2m) n o t i n F$ "中"，"取"
+在情形 (i i) $zeta_(2m) in.not F$ 中，取
 $Gamma=chevron.l zeta_(2m),j chevron.r$。 □
 
-= 32.7　⋆"例外子群"
+= 32.7　⋆例外子群
 
-"最后我们处理例外群"（"参见" G e h r i n g–M a c l a c h l a n–M a r t i n–R e i d [G M M R 97, p. 3635]）。"当"
+最后我们处理例外群（参见 Gehring–Maclachlan–Martin–Reid [GMMR 97, p. 3635]）。当
 $B tilde.eq (-1,-1 | F)$
-"时"，"我们在第" 11.5 "节找到了这些例外群的四元数实现"（"对于" $A_5$，"还要求" $sqrt(5) in F$）。
+时，我们在第 11.5 节找到了这些例外群的四元数实现（对于 $A_5$，还要求 $sqrt(5) in F$）。
 
-#prop("32.7.1")["下列陈述成立"。
+#prop("32.7.1")[下列陈述成立。
 
-(a) $P B^times$ "含有一个同构于" $A_4$ "的子群"，"当且仅当" $P B^1$ "含有一个同构于" $A_4$ "的子群"，"当且仅当"
+(a) $P B^times$ 含有一个同构于 $A_4$ 的子群，当且仅当 $P B^1$ 含有一个同构于 $A_4$ 的子群，当且仅当
 $B tilde.eq (-1,-1 | F)$。
 
-(b) $P B^times$ "含有一个同构于" $S_4$ "的子群"，"当且仅当它含有一个同构于" $A_4$ "的子群"；"并且" $P B^1$ "含有一个同构于" $S_4$ "的子群"，"当且仅当"
-$B tilde.eq (-1,-1 | F)$ "且" $sqrt(2) in F$。
+(b) $P B^times$ 含有一个同构于 $S_4$ 的子群，当且仅当它含有一个同构于 $A_4$ 的子群；并且 $P B^1$ 含有一个同构于 $S_4$ 的子群，当且仅当
+$B tilde.eq (-1,-1 | F)$ 且 $sqrt(2) in F$。
 
-(c) $P B^times$ "含有一个同构于" $A_5$ "的子群"，"当且仅当" $P B^1$ "含有一个同构于" $A_5$ "的子群"，"当且仅当"
-$B tilde.eq (-1,-1 | F)$ "且" $sqrt(5) in F$。
+(c) $P B^times$ 含有一个同构于 $A_5$ 的子群，当且仅当 $P B^1$ 含有一个同构于 $A_5$ 的子群，当且仅当
+$B tilde.eq (-1,-1 | F)$ 且 $sqrt(5) in F$。
 
-$P B^times$（"或" $P B^1$）"中的任意两个这样的例外子群"，"在" $B^times$ "中共轭"，"当且仅当它们作为群同构"。]
+$P B^times$（或 $P B^1$）中的任意两个这样的例外子群，在 $B^times$ 中共轭，当且仅当它们作为群同构。]
 
-*"证明".* "先证明" (a)。"设" $Gamma subset.eq P B^times$ "是一个满足" $Gamma tilde.eq A_4$ "的子群"。"约化范数给出同态"
+*证明.* 先证明 (a)。设 $Gamma subset.eq P B^times$ 是一个满足 $Gamma tilde.eq A_4$ 的子群。约化范数给出同态
 $Gamma arrow.r^(nrd) nrd(Gamma) subset.eq F^times slash F^(times 2)$，
-"但" $A_4$ "没有指数为" $2$ "的非平凡同态像"，"所以"
+但 $A_4$ 没有指数为 $2$ 的非平凡同态像，所以
 $nrd(Gamma) subset.eq F^(times 2)$。
-"因此"，$Gamma$ "在" $B^1/{plus.minus 1}$ "中有唯一提升"，"并且映射"
+因此，$Gamma$ 在 $B^1/{plus.minus 1}$ 中有唯一提升，并且映射
 $B^1/{plus.minus 1} arrow.r B^times slash F^times$
-"将该提升同构映射到" $Gamma$。"这就证明了第一个蕴含关系"；"其逆向蕴含由嵌入"
+将该提升同构映射到 $Gamma$。这就证明了第一个蕴含关系；其逆向蕴含由嵌入
 $P B^1 arrow.r P B^times$
-"得到"。
+得到。
 
-"对于第二个蕴含关系"，"设" $i,j in B^1$ "生成" $P B^1$ "中" $A_4$ "的" $V_4$-"子群"（"即指数为" $3$、"同构于克莱因四元群的正规子群"）。"则"
-$i,j n o t i n F^times$，"并且"
+对于第二个蕴含关系，设 $i,j in B^1$ 生成 $P B^1$ 中 $A_4$ 的 $V_4$-子群（即指数为 $3$、同构于克莱因四元群的正规子群）。则
+$i,j in.not F^times$，并且
 $i^2=-nrd(i)=-1=j^2$；
-"同样地"，$(i j)^2=-1$ "蕴含"
-$j i=-i j$。"由引理" 2.2.5，"我们得到"
+同样地，$(i j)^2=-1$ 蕴含
+$j i=-i j$。由引理 2.2.5，我们得到
 $B tilde.eq (-1,-1 | F)$。
-"逆向结论由赫尔维茨单位群" 11.2.4 "得到"。
+逆向结论由赫尔维茨单位群 11.2.4 得到。
 
-"对于" (b)，"蕴含关系" $(=>)$ "是立即的"；"逆向蕴含关系" $(<=)$ "可通过取赫尔维茨单位并添加元素" $1+i$ "得到"，"正如" 11.5.4 "中所做"，"但此处要对标量取模"。"对于第二个陈述"，$B^1/{plus.minus 1}$ "中的一个" $4$ "阶元素提升为" $B^1$ "中的一个" $8$ "阶元素"，"因此其约化迹为"
+对于 (b)，蕴含关系 $(=>)$ 是立即的；逆向蕴含关系 $(<=)$ 可通过取赫尔维茨单位并添加元素 $1+i$ 得到，正如 11.5.4 中所做，但此处要对标量取模。对于第二个陈述，$B^1/{plus.minus 1}$ 中的一个 $4$ 阶元素提升为 $B^1$ 中的一个 $8$ 阶元素，因此其约化迹为
 $plus.minus sqrt(2) in F$；
-"逆向结论再次由" 11.5.4 "中的显式构造得到"。
+逆向结论再次由 11.5.4 中的显式构造得到。
 
-"对于" (c)，"论证类似"。"由于" $A_5$ "由其同构于" $A_4$ "的子群生成"，"我们可以应用" (a) "得到一个提升"；"再由约化迹得到"
+对于 (c)，论证类似。由于 $A_5$ 由其同构于 $A_4$ 的子群生成，我们可以应用 (a) 得到一个提升；再由约化迹得到
 $sqrt(5) in F$。
 
-"唯一性陈述是习题" 32.5 "所要求证明的内容"。 □
+唯一性陈述是习题 32.5 所要求证明的内容。 □
 
-== "习题"
+== 习题
 
-"除非另有说明"，"设" $F$ "是一个数域"，"其整数环为" $R$；"设" $B$ "是" $F$ "上的一个四元数代数"，"且" $O subset.eq B$ "是一个" $R$-"序"。
+除非另有说明，设 $F$ 是一个数域，其整数环为 $R$；设 $B$ 是 $F$ 上的一个四元数代数，且 $O subset.eq B$ 是一个 $R$-序。
 
-#exer("32.1")["设" $F$ "是一个全实域"，"设" $K supset.eq F$ "是" $F$ "的一个全虚二次扩张"，"因此"
-$K=F(sqrt(d))$，"其中" $d$ "是全负的"。"设" $S$ "是" $K$ "的整数环"。"考虑群同态"
+#exer("32.1")[设 $F$ 是一个全实域，设 $K supset.eq F$ 是 $F$ 的一个全虚二次扩张，因此
+$K=F(sqrt(d))$，其中 $d$ 是全负的。设 $S$ 是 $K$ 的整数环。考虑群同态
 $phi: S^times arrow.r S^times,quad u mapsto u/overline(u)$，
-"其中" $overline(" ")$ "是" $K$ "的非平凡" $F$-"对合"。
+其中 $overline(" ")$ 是 $K$ 的非平凡 $F$-对合。
 
-(a) "证明若" $u in mu(S) R^times$，"则" $u in ker(phi)$。
+(a) 证明若 $u in mu(S) R^times$，则 $u in ker(phi)$。
 
-(b) "证明对于所有" $u in S^times$，$phi(u)$ "都是一个单位根"。["提示"："它在所有复嵌入下都是绝对值为" $1$ "的代数整数"。]
+(b) 证明对于所有 $u in S^times$，$phi(u)$ 都是一个单位根。[提示：它在所有复嵌入下都是绝对值为 $1$ 的代数整数。]
 
-(c) "令" $mu(S)$ "为" $S^times$ "的单位根子群"，"并令"
+(c) 令 $mu(S)$ 为 $S^times$ 的单位根子群，并令
 $psi:S^times arrow.r mu(S)/mu(S)^2$
-"为由" $phi$ "诱导的映射"。"证明若" $u in ker(psi)$，"从而"
-$phi(u)=zeta^2$，"其中" $zeta in mu(S)$，"则"
-$zeta^(-1)u in R^times$。"证明"
+为由 $phi$ 诱导的映射。证明若 $u in ker(psi)$，从而
+$phi(u)=zeta^2$，其中 $zeta in mu(S)$，则
+$zeta^(-1)u in R^times$。证明
 $ker(psi)=mu(S)R^times$。
 
-(d) "证明"
+(d) 证明
 $[S^times:mu(S)R^times] le [S^times:S^1R^times] le 2$。
 
-["指数" $[S^times:mu(S)R^times]$ "称为哈塞单位指数"。] ]
+[指数 $[S^times:mu(S)R^times]$ 称为哈塞单位指数。] ]
 
-#exer("32.2")["设"
+#exer("32.2")[设
 $B=(-1,-1 | bb(Q))$，
-"并设" $O$ "是由" $i,j$ "生成的" $bb(Z)$-"序"。"证明"
+并设 $O$ 是由 $i,j$ 生成的 $bb(Z)$-序。证明
 $O[1/2]^times tilde.eq chevron.l 2,i,j,1+i chevron.r$，
-"并将"
+并将
 $O[1/2]^times/bb(Z)[1/2]^times$
-"描述为" $Q_8$ "被" $bb(Z)/2bb(Z)$ "扩张的群"。]
+描述为 $Q_8$ 被 $bb(Z)/2bb(Z)$ 扩张的群。]
 
-#exer("32.3")["证明"
+#exer("32.3")[证明
 $frac([R^times _Omega:R^(times 2)], [R^times _Omega:nrd(O^times)])
 =
 [O^times:O^1R^times]
 =
 [nrd(O^times):R^(times 2)]$，
-"其中" $R^times _Omega$ "是在" $B$ "分歧的无穷位处取正值的单位所成的子群"，"定义见" (32.2.6)。]
+其中 $R^times _Omega$ 是在 $B$ 分歧的无穷位处取正值的单位所成的子群，定义见 (32.2.6)。]
 
-#exer("32.4")["设" $B$ "是域" $F$ "上的一个四元数代数"，"其中" $char(F) ne 2$；"设" $gamma,j in B^times$ "满足"
-$j^(-1) gamma j=gamma^(-1)$。"通过考察约化范数与约化迹"，"证明"
-$j^(-1) gamma j=overline(gamma)$（"参见引理" 32.6.1）。]
+#exer("32.4")[设 $B$ 是域 $F$ 上的一个四元数代数，其中 $char(F) ne 2$；设 $gamma,j in B^times$ 满足
+$j^(-1) gamma j=gamma^(-1)$。通过考察约化范数与约化迹，证明
+$j^(-1) gamma j=overline(gamma)$（参见引理 32.6.1）。]
 
-#exer("32.5")[▷ "证明命题" 32.7.1 "中的唯一性断言：证明" $P B^times$ "中任意两个同构的例外子群都由" $B^times$ "中的某个元素共轭；对" $B^1$ "也证明同样的结论。"]
+#exer("32.5")[▷ 证明命题 32.7.1 中的唯一性断言：证明 $P B^times$ 中任意两个同构的例外子群都由 $B^times$ 中的某个元素共轭；对 $B^1$ 也证明同样的结论。]
 
-#exer("32.6")["设" $Gamma le O_1$ "是极大有限子群。综合第" 11.2 "节、第" 11.5 "节和本章的结果，证明下列结论。"
+#exer("32.6")[设 $Gamma le O_1$ 是极大有限子群。综合第 11.2 节、第 11.5 节和本章的结果，证明下列结论。
 
-(a) $Gamma$ "同构于下列群之一："
-- "阶为" $2m$ "的循环群，其中" $m ge 1$"；"
-- "阶为" $4m$ "的二元二面体群"（"双循环群"）$2D_(2m)$"，其中" $m ge 1$"；"
-- "阶为" $24$ "的二元四面体群" $2T$"；"
-- "阶为" $48$ "的二元八面体群" $2O$"；或"
-- "阶为" $120$ "的二元二十面体群" $2I$"。"
+(a) $Gamma$ 同构于下列群之一：
+- 阶为 $2m$ 的循环群，其中 $m ge 1$；
+- 阶为 $4m$ 的二元二面体群（双循环群）$2D_(2m)$，其中 $m ge 1$；
+- 阶为 $24$ 的二元四面体群 $2T$；
+- 阶为 $48$ 的二元八面体群 $2O$；或
+- 阶为 $120$ 的二元二十面体群 $2I$。
 
-"在后三种情形下，称" $Gamma$ "为例外群。"
+在后三种情形下，称 $Gamma$ 为例外群。
 
-(b) "若" $Gamma tilde.eq 2O$"，则" $F supset.eq bb(Q)(sqrt(2))$"；若" $Gamma tilde.eq 2I$"，则" $F supset.eq bb(Q)(sqrt(5))$"。"
+(b) 若 $Gamma tilde.eq 2O$，则 $F supset.eq bb(Q)(sqrt(2))$；若 $Gamma tilde.eq 2I$，则 $F supset.eq bb(Q)(sqrt(5))$。
 
-(c) "若" $Gamma$ "是例外群，则" $B tilde.eq (-1, -1)_F$"。"]
+(c) 若 $Gamma$ 是例外群，则 $B tilde.eq (-1, -1)_F$。]
 
-#exer("32.7")["继续上一题，设" $B$ "是全定定的，因此" $F$ "是全实域。证明下列结论。"
+#exer("32.7")[继续上一题，设 $B$ 是全定定的，因此 $F$ 是全实域。证明下列结论。
 
-(a) "若" $O_1$ "不含阶为" $4$ "的元素，则" $O_1$ "是循环群。"
+(a) 若 $O_1$ 不含阶为 $4$ 的元素，则 $O_1$ 是循环群。
 
-(b) "若" $O_1$ "是四元群" $Q_8 tilde.eq 2D_4$ "或是例外群，则" $R[sqrt(-1)] h o o k a r r o w.r O$"，且" $discrd(O)$ "仅被整除" $2$ "的素数所整除。"
+(b) 若 $O_1$ 是四元群 $Q_8 tilde.eq 2D_4$ 或是例外群，则 $R[sqrt(-1)] arrow.r.hook.r O$，且 $discrd(O)$ 仅被整除 $2$ 的素数所整除。
 
-(c) "若" $O_1 tilde.eq 2D_(2m)$"，其中" $m ge 3$"，则" $R[sqrt(-1)]$ "和" $R[zeta_(2m)]$ "均嵌入" $O$"，且" $discrd(O)$ "仅被整除" $lambda_(2m)^2 - 4$ "的素数所整除，其中" $lambda_(2m) := zeta_(2m) + zeta_(2m)^(-1)$"。"]
+(c) 若 $O_1 tilde.eq 2D_(2m)$，其中 $m ge 3$，则 $R[sqrt(-1)]$ 和 $R[zeta_(2m)]$ 均嵌入 $O$，且 $discrd(O)$ 仅被整除 $lambda_(2m)^2 - 4$ 的素数所整除，其中 $lambda_(2m) := zeta_(2m) + zeta_(2m)^(-1)$。]
 
-#exer("32.8")["继续上一题，比较" $O^times$ "与" $O_1$"。"
+#exer("32.8")[继续上一题，比较 $O^times$ 与 $O_1$。
 
-(a) "证明" $[O^times : O_1] = 1, 2, 4$"。"["提示：使用习题" 32.1"。"]
+(a) 证明 $[O^times : O_1] = 1, 2, 4$。[提示：使用习题 32.1。]
 
-(b) "证明若" $O_1 tilde.eq 2O$ "或" $2I$"，则" $O^times = O_1$"。"
+(b) 证明若 $O_1 tilde.eq 2O$ 或 $2I$，则 $O^times = O_1$。
 
-(c) "证明若" $O_1 tilde.eq 2T$"，则" $[O^times : O_1] le 2$"；且等号成立当且仅当存在" $gamma in (1 + i)F^times sect O^times$"，使得" $nrd(gamma) n o t i n F^(times 2)$"。"
+(c) 证明若 $O_1 tilde.eq 2T$，则 $[O^times : O_1] le 2$；且等号成立当且仅当存在 $gamma in (1 + i)F^times sect O^times$，使得 $nrd(gamma) in.not F^(times 2)$。
 
-["关于涵盖所有情形的完整论述，见" V i g nér a s-G uéh o [V G74]"。"]]
+[关于涵盖所有情形的完整论述，见 Vignér a s-G uéh o [V G74]。]]
 
-"本章依据知识共享署名"—"非商业性使用" 4.0 "国际许可协议授权"（#link("http://creativecommons.org/licenses/by-nc/4.0/")）"。该协议允许任何非商业性使用、共享、改编、传播和复制，无论采用何种媒介或格式；但须恰当注明原作者和来源，提供指向知识共享许可协议的链接，并说明是否进行了修改。"
+本章依据知识共享署名—非商业性使用 4.0 国际许可协议授权（#link("http://creativecommons.org/licenses/by-nc/4.0/")）。该协议允许任何非商业性使用、共享、改编、传播和复制，无论采用何种媒介或格式；但须恰当注明原作者和来源，提供指向知识共享许可协议的链接，并说明是否进行了修改。
 
-"本章中的图像或其他第三方材料均包含在本章的知识共享许可协议中，除非相关材料的署名说明另有注明。若某项材料不包含在本章的知识共享许可协议中，且你的预期用途不受法定法规允许，或超出了许可用途，则须直接向版权所有者取得许可。"
+本章中的图像或其他第三方材料均包含在本章的知识共享许可协议中，除非相关材料的署名说明另有注明。若某项材料不包含在本章的知识共享许可协议中，且你的预期用途不受法定法规允许，或超出了许可用途，则须直接向版权所有者取得许可。

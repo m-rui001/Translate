@@ -121,7 +121,7 @@ $]
 
 #lead2([Wasserstein GAN])[回顾 $Q_Y$ 和 $Q_(hat(Y))$ 的定义：]
 
-#eq([$ Q_Y(z) = cases(1/m, & "若" z in cal(Y), 0, & "若" z in hat(cal(Y)) \\ cal(Y)); quad quad Q_(hat(Y))(hat(z)) = cases(1/m, & "若" hat(z) in hat(cal(Y)), 0, & "若" hat(z) in cal(Y) \\ hat(cal(Y)).) $])
+#eq([$ Q_Y(z) = cases(1/m & "若" z in cal(Y), 0 & "若" z in hat(cal(Y)) \\ cal(Y)); quad quad Q_(hat(Y))(hat(z)) = cases(1/m & "若" hat(z) in hat(cal(Y)), 0 & "若" hat(z) in cal(Y) \\ hat(cal(Y)).) $])
 
 又在原优化 (3.200) 中有关于 $G(dot)$ 的外层最小化。综合考虑所有这些，可以把原基于 Wasserstein 距离的优化转化为：
 

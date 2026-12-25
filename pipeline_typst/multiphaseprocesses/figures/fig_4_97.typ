@@ -34,11 +34,11 @@
 #let t-leg(body)  = text(size: 9.8pt, fill: ink, body)
 
 // ---------------------------------------------------------------------
-// 标记绘制：shape = "circle" | "diamond"，fill 为填充色
+// 标记绘制：shape = "圆圈" | "菱形"，fill 为填充色
 // ---------------------------------------------------------------------
 #let marker(x, y, shape, col, fill) = {
   let r = 5.2
-  if shape == "circle" {
+  if shape == "圆圈" {
     draw.circle(P(x, y), radius: r * u, fill: fill, stroke: stroke(paint: col, thickness: 1.5pt))
   } else {
     // 旋转 45° 的正方形（菱形）
@@ -123,8 +123,8 @@
     (17.41, 0.972), (18.46, 0.981), (19.39, 0.984), (20.33, 0.992),
     (21.3, 0.995), (22.3, 1.0),
   )
-  series(h2000, fa-fx, fa-fy, mid, "diamond", fillc)
-  plateau(24.0, 1.5, fa-fx, fa-fy, mid, "diamond", fillc)
+  series(h2000, fa-fx, fa-fy, mid, "菱形", fillc)
+  plateau(24.0, 1.5, fa-fx, fa-fy, mid, "菱形", fillc)
 
   // H20（圆点、深灰）：d32 = 6.6 μm —— 左侧较陡的曲线
   let h20a = (
@@ -136,8 +136,8 @@
     (13.7, 0.987), (14.5, 0.990), (15.3, 0.992), (16.2, 0.994),
     (17.2, 0.996), (18.2, 1.0),
   )
-  series(h20a, fa-fx, fa-fy, dark, "circle", fillc)
-  plateau(19.5, 1.5, fa-fx, fa-fy, dark, "circle", fillc)
+  series(h20a, fa-fx, fa-fy, dark, "圆圈", fillc)
+  plateau(19.5, 1.5, fa-fx, fa-fy, dark, "圆圈", fillc)
 
   // 轴标题与面板编号
   draw.content(P(305, 487), t-axis[Drop diameter d [μm]], anchor: "center")
@@ -148,10 +148,10 @@
   // 面板 (a) 图例
   legbox(169, 344, 295, 408)
   draw.line(P(178, 361), P(200, 361), stroke: stroke(paint: mid, thickness: 1.5pt))
-  marker(189, 361, "diamond", mid, fillc)
+  marker(189, 361, "菱形", mid, fillc)
   draw.content(P(204, 361), t-leg[H2000], anchor: "west")
   draw.line(P(178, 391), P(200, 391), stroke: stroke(paint: dark, thickness: 1.5pt))
-  marker(189, 391, "circle", dark, fillc)
+  marker(189, 391, "圆圈", dark, fillc)
   draw.content(P(204, 391), t-leg[H20], anchor: "west")
   legbox(315, 345, 467, 408)
   draw.content(P(332, 365), text(size: 9.3pt, fill: ink)[#emph[d]#sub[3,2]= 12.4 μm], anchor: "west")
@@ -169,8 +169,8 @@
     (7.14, 0.640), (7.86, 0.773), (8.57, 0.880), (9.29, 0.939),
     (10.0, 0.973), (11.07, 0.992), (12.4, 1.0),
   )
-  series(h18, fb-fx, fb-fy, mid, "circle", white)
-  plateau(14.0, 1.5, fb-fx, fb-fy, mid, "circle", white)
+  series(h18, fb-fx, fb-fy, mid, "圆圈", white)
+  plateau(14.0, 1.5, fb-fx, fb-fy, mid, "圆圈", white)
 
   // H20（实心圆、深灰）：d32 = 6.5 μm —— 左侧较陡的曲线
   let h20b = (
@@ -179,8 +179,8 @@
     (7.74, 0.587), (8.33, 0.648), (8.81, 0.733), (9.40, 0.832),
     (10.36, 0.907), (10.83, 0.968), (11.43, 0.992), (12.3, 1.0),
   )
-  series(h20b, fb-fx, fb-fy, dark, "circle", fillc)
-  plateau(13.5, 1.5, fb-fx, fb-fy, dark, "circle", fillc)
+  series(h20b, fb-fx, fb-fy, dark, "圆圈", fillc)
+  plateau(13.5, 1.5, fb-fx, fb-fy, dark, "圆圈", fillc)
 
   // 轴标题与面板编号
   draw.content(P(828, 487), t-axis[Drop diameter d [μm]], anchor: "center")
@@ -191,10 +191,10 @@
   // 面板 (b) 图例
   legbox(750, 345, 877, 408)
   draw.line(P(760, 364), P(782, 364), stroke: stroke(paint: mid, thickness: 1.5pt))
-  marker(770, 364, "circle", dark, white)
+  marker(770, 364, "圆圈", dark, white)
   draw.content(P(786, 364), t-leg[H18], anchor: "west")
   draw.line(P(760, 392), P(782, 392), stroke: stroke(paint: dark, thickness: 1.5pt))
-  marker(770, 392, "circle", dark, fillc)
+  marker(770, 392, "圆圈", dark, fillc)
   draw.content(P(786, 392), t-leg[H20], anchor: "west")
   legbox(882, 345, 1024, 408)
   draw.content(P(895, 365), text(size: 9.3pt, fill: ink)[#emph[d]#sub[3,2]= 10.2 μm], anchor: "west")

@@ -100,7 +100,7 @@
   // 标题：Φ_Oil + Φ_Mix = f(T̄ = val, α, γ, X̄ = 0.0)
   draw.content(
     P((hx0 + hx1) / 2, 25), anchor: "center",
-    text(size: 5.25pt, fill: c-ink)[Φ#sub[Oil] + Φ#sub[Mix] = f(T̄ = #val, α, γ, X̄ = 0.0)],
+    text(size: 5.25pt, fill: c-ink)[Φ#sub[油相] + Φ#sub[混合相] = f(T̄ = #val, α, γ, X̄ = 0.0)],
   )
   // 热图与坐标框
   heatmap(hx0, hy0, hx1, hy1)
@@ -294,9 +294,9 @@
   tall-photo(2, 742, 450, 873, 721)
 
   // 第一幅照片中的物相文字（原图为深色字，位置按原图：左偏于管中心）
-  draw.content(P(245, 475.5), anchor: "center", text(size: 10pt, fill: c-ink)[Oil])
-  draw.content(P(242.5, 579), anchor: "center", text(size: 10pt, fill: c-ink)[Mix])
-  draw.content(P(238.5, 654.5), anchor: "center", text(size: 10pt, fill: c-ink)[Water])
+  draw.content(P(245, 475.5), anchor: "center", text(size: 10pt, fill: c-ink)[油相])
+  draw.content(P(242.5, 579), anchor: "center", text(size: 10pt, fill: c-ink)[混合相])
+  draw.content(P(238.5, 654.5), anchor: "center", text(size: 10pt, fill: c-ink)[水])
 
   // 三支流程箭头（y=589）
   arrow(52, 182, 589)
@@ -304,19 +304,19 @@
   arrow(605, 735, 589)
 
   // 箭头说明文字（10pt，左对齐：块1 x=52，块2 x=338，块3 x=621）
-  for (yy, s) in ((523, "Mini-plant"), (549, "start-up")) {
+  for (yy, s) in ((523, "微型装置"), (549, "启动")) {
     draw.content(P(52, yy), anchor: "west", text(size: 10pt, fill: c-ink, s))
   }
-  for (yy, s) in ((455, "Stabilizing"), (479, "Recycle,"), (503, "control-"), (527, "trajectory"), (551, "applied")) {
+  for (yy, s) in ((455, "稳定"), (479, "回收利用，"), (503, "控制-"), (527, "轨迹"), (551, "应用")) {
     draw.content(P(338, yy), anchor: "west", text(size: 10pt, fill: c-ink, s))
   }
-  for (yy, s) in ((436, "Full"), (460, "recycle"), (484, "mode,"), (508, "build-up"), (532, "surfactant"), (556, "layer")) {
+  for (yy, s) in ((436, "完全"), (460, "循环"), (484, "模式，"), (508, "积聚"), (532, "表面活性剂"), (556, "层")) {
     draw.content(P(621, yy), anchor: "west", text(size: 10pt, fill: c-ink, s))
   }
 
   // 底部日期与时间（9pt；原图中心略偏于照片中心左侧）
   for (dx, tx, tm) in ((240, 242, "13:35"), (515.5, 518, "16:35"), (791.5, 796.5, "22:06")) {
-    draw.content(P(dx, 753), anchor: "center", text(size: 9pt, fill: c-ink)[Day 1])
+    draw.content(P(dx, 753), anchor: "center", text(size: 9pt, fill: c-ink)[第 1 天])
     draw.content(P(tx, 777), anchor: "center", text(size: 9pt, fill: c-ink, tm))
   }
 })

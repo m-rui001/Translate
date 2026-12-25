@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // ============================================================
 //  《日常人际互动的社会与情感神经科学：从理论到方法》
@@ -51,7 +52,7 @@
   #outline(title: none, target: figure.where(kind: image))
 ]
 
-#v(1.0em)
+#pagebreak()
 #block(above: 0.8em, below: 0.9em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center)[#text(size: 18pt, weight: "bold", fill: c-main-d, font: ("Noto Sans SC", "Times New Roman"))[表格目录]]

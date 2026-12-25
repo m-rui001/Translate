@@ -20,52 +20,54 @@
   line((0, 0), (0, 5.0), stroke: axis, mark: (end: (symbol: ">", fill: ink)))
   content((11.55, -0.30), $E$)
 
-  // 麦克斯韦-玻尔兹曼分布
-  catmull((0.12, 3.35), (0.22, 2.35), (0.38, 1.35), (0.62, 0.72), (0.95, 0.38),
-    (1.4, 0.20), (2.0, 0.11), (2.9, 0.06), (4.0, 0.035), (5.0, 0.025),
-    stroke: dash, tension: 0.45)
+  // 高密度解析采样，保证所有曲线平滑（避免稀疏控制点的折线感）
+  let plot(fn, x0, x1, n: 320) = range(n).map(i => {
+    let x = x0 + (x1 - x0) * i / (n - 1)
+    (x, fn(x))
+  })
+
+  // 麦克斯韦-玻尔兹曼分布 exp(-E/kT)
+  line(..plot(x => 0.025 + 3.35 * calc.exp(-(x - 0.10) / 0.42), 0.10, 5.2),
+    stroke: dash)
   content((0.20, 4.72), t[麦克斯韦-玻尔兹曼分布], anchor: "west")
   content((0.95, 4.12), $exp(-E \/ k T)$)
   line((1.20, 3.82), (0.62, 1.05), stroke: 0.45pt + gray)
 
-  // 伽莫夫因子
-  catmull((1.05, 0.02), (1.7, 0.085), (2.4, 0.22), (3.1, 0.47), (3.8, 0.80),
-    (4.6, 1.15), (5.4, 1.45), (6.3, 1.72), (7.2, 1.92), (8.2, 2.08),
-    (9.2, 2.18), (10.2, 2.24),
-    stroke: dash, tension: 0.45)
+  // 伽莫夫因子 exp(-chi/sqrt(E))
+  line(..plot(x => 9.0 * calc.exp(-4.5 / calc.sqrt(calc.max(x, 0.35))), 0.75, 10.4),
+    stroke: dash)
   content((5.45, 4.78), t[伽莫夫因子])
   content((5.55, 4.16), $exp(-chi \/ sqrt(E))$)
   line((6.15, 3.82), (6.75, 2.0), stroke: 0.45pt + gray)
 
-  // S(E) 曲线
-  catmull((0.9, 0.22), (1.8, 0.36), (2.8, 0.52), (3.8, 0.70), (4.8, 0.90),
-    (5.8, 1.13), (6.8, 1.42), (7.6, 1.72),
-    stroke: 0.85pt + ink, tension: 0.5)
+  // S(E)：缓慢变化的核截面因子（指数型上凹，非直线）
+  line(..plot(x => 0.14 * calc.exp(0.33 * x), 0.55, 7.9),
+    stroke: 0.85pt + ink)
   content((7.25, 0.92), $S (E)$)
   line((7.18, 1.02), (6.60, 1.32), stroke: 0.45pt + ink, mark: (end: (symbol: ">", fill: ink)))
 
-  // 伽莫夫峰
-  catmull((2.02, 0.30), (2.26, 0.52), (2.45, 0.95), (2.64, 1.38), (2.82, 1.58),
-    (2.96, 1.55), (3.12, 1.30), (3.30, 0.86), (3.52, 0.48), (3.78, 0.28),
-    stroke: 0.85pt + ink, tension: 0.5)
+  // 伽莫夫峰（平滑高斯型钟形）
+  let gamow-peak(x) = 0.26 + 1.34 * calc.exp(-calc.pow((x - 2.86) / 0.52, 2))
+  line(..plot(gamow-peak, 1.9, 3.85), stroke: 0.85pt + ink)
   content((2.42, 2.82), t[伽莫夫峰])
   line((2.75, 2.55), (2.84, 1.72), stroke: 0.45pt + ink, mark: (end: (symbol: ">", fill: ink)))
   line((2.86, 0), (2.86, 1.62), stroke: (paint: gray, thickness: 0.45pt, dash: "dashed"))
   content((2.86, -0.52), t[$E_0 = 15...30 upright("keV")$])
-  // 峰宽 Delta
-  line((2.42, 0.80), (3.54, 0.80), stroke: 0.7pt + ink,
+  // 峰宽 Delta（标在峰两侧半高附近）
+  let y-delta = gamow-peak(2.42)
+  line((2.42, y-delta), (3.54, y-delta), stroke: 0.7pt + ink,
     mark: (start: (symbol: ">", fill: ink), end: (symbol: ">", fill: ink)))
   content((4.45, 0.46), t[$Delta = 4...10 upright("keV")$])
 
-  // 共振峰
-  catmull((8.55, 0.42), (8.72, 0.78), (8.84, 1.65), (8.93, 3.05), (9.02, 4.12),
-    (9.11, 3.05), (9.21, 1.65), (9.35, 0.78), (9.55, 0.42),
-    stroke: 0.85pt + red, tension: 0.45)
+  // 共振峰（洛伦兹/高斯窄峰，整体平滑）
+  let res-peak(x) = 0.42 + 3.70 * calc.exp(-calc.pow((x - 9.02) / 0.24, 2))
+  line(..plot(res-peak, 8.48, 9.58), stroke: 0.85pt + red)
   line((9.02, 0), (9.02, 4.18), stroke: (paint: gray, thickness: 0.45pt, dash: "dashed"))
   content((9.02, -0.52), t[$E_r$])
-  line((8.70, 1.55), (9.34, 1.55), stroke: 0.7pt + red,
+  let y-gamma = res-peak(8.72)
+  line((8.74, y-gamma), (9.30, y-gamma), stroke: 0.7pt + red,
     mark: (start: (symbol: ">", fill: red), end: (symbol: ">", fill: red)))
-  content((9.02, 1.86), t[$Gamma$])
+  content((9.02, y-gamma + 0.32), t[$Gamma$])
 
   content((-0.15, -0.52), t[$k T = 1...3 upright("keV")$])
 })

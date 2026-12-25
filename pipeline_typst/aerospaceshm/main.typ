@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《航空航天结构健康监测损伤检测系统》中文译本 —— 主文件
 //  Markus G. R. Sause, Elena Jasiūnienė (eds.), Springer 2021

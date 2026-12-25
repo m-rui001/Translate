@@ -1,4 +1,5 @@
-#import "./coverkit.typ": cover-page-kit
+#show "…": it => text(font: "Noto Serif SC", it)
+#import "cover_b2.typ": b2cover-page
 // 四元数代数
 // Quaternion Algebras
 // John Voight
@@ -13,20 +14,7 @@
 
 #show: book
 
-#cover-page-kit((
-  layout: "light", motif: "spiral", seed: 6,
-  bg: rgb("#f3f1e9"), deep: rgb("#16213e"), panel: rgb("#1d2b4f"), ink: rgb("#17213a"), subink: rgb("#676b76"), accent: rgb("#9c6b22"), accent2: rgb("#e5c47f"), m1: rgb("#9fb3d9"), m2: rgb("#e5c47f"), m3: rgb("#1d2b4f"),
-  serif: true,
-  size: 44pt,
-  series: "GRADUATE TEXTS IN MATHEMATICS · 288",
-  title: ("四元数代数",),
-  orig: "Quaternion Algebras",
-  tags: "代数 · 数论 · 算术几何 · 拓扑",
-  authors: "John Voight　著",
-  authors_orig: "Springer Nature · 2021",
-  pub: "Springer　·　2021",
-  foot: "开放获取 · CC BY 4.0",
-))
+#b2cover-page()
 
 // ---------- 版权页 ----------
 #page(numbering: none)[

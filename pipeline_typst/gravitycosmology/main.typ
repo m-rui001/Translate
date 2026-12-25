@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《引力、宇宙学与天体物理学：与女性先驱者一同探索与发现之旅》
 // 原书：Betti Hartmann & Jutta Kunz (eds.), Gravity, Cosmology, and Astrophysics,
 //       Lecture Notes in Physics 1022, Springer 2023（CC BY 4.0；2024 年更正）

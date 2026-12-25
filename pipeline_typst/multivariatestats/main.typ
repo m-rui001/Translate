@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《实域与复域中的多元统计分析》
 // 原书：Arak M. Mathai, Serge B. Provost, Hans J. Haubold,
 //       Multivariate Statistical Analysis in the Real and Complex Domains,

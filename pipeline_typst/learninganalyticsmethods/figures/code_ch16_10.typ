@@ -1,0 +1,19 @@
+// 代码截图矢量化：由原图像素坐标 + 转录文本逐字着色生成（非位图）
+#set page(width: 268.200pt, height: 83.160pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 9pt, fill: rgb("#003a4f"))
+#set par(justify: false, leading: 0pt)
+
+// line 1
+#place(top + left, dx: 1.019pt, dy: 1.080pt)[#block(width: 1000pt)[#text(size: 8.682pt)[#text(fill: rgb("#000000"), "Class")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "'communities'")#text(fill: rgb("#003a4f"), "  ")#text(fill: rgb("#000000"), "hidden")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "list")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "of")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "6")]]]
+// line 2
+#place(top + left, dx: 6.424pt, dy: 12.600pt)[#block(width: 1000pt)[#text(size: 8.626pt)[#text(fill: rgb("#000000"), "$")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "membership")#text(fill: rgb("#003a4f"), ": ")#text(fill: rgb("#000000"), "num")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "[1:124]")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "1")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "2")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "3")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "4")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "5")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "6")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "7")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "8")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "9")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "10")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "...")]]]
+// line 3
+#place(top + left, dx: 6.416pt, dy: 24.840pt)[#block(width: 1000pt)[#text(size: 8.707pt)[#text(fill: rgb("#000000"), "$")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "codelength")#text(fill: rgb("#003a4f"), ": ")#text(fill: rgb("#000000"), "num")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "3")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "95")]]]
+// line 4
+#place(top + left, dx: 6.424pt, dy: 36.360pt)[#block(width: 1000pt)[#text(size: 8.620pt)[#text(fill: rgb("#000000"), "$")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "names")#text(fill: rgb("#003a4f"), "     : ")#text(fill: rgb("#000000"), "chr")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "[1:124]")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "\"54\"")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "\"55\"")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "\"56\"")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "\"57\"")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "...")]]]
+// line 5
+#place(top + left, dx: 6.415pt, dy: 48.960pt)[#block(width: 1000pt)[#text(size: 8.725pt)[#text(fill: rgb("#000000"), "$")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "vcount")#text(fill: rgb("#003a4f"), "    : ")#text(fill: rgb("#000000"), "int")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "124")]]]
+// line 6
+#place(top + left, dx: 6.423pt, dy: 60.840pt)[#block(width: 1000pt)[#text(size: 8.636pt)[#text(fill: rgb("#000000"), "$")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "algorithm")#text(fill: rgb("#003a4f"), " : ")#text(fill: rgb("#000000"), "chr")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "\"infomap\"")]]]
+// line 7
+#place(top + left, dx: 6.415pt, dy: 72.720pt)[#block(width: 1000pt)[#text(size: 8.717pt)[#text(fill: rgb("#000000"), "$")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "modularity")#text(fill: rgb("#003a4f"), ": ")#text(fill: rgb("#000000"), "num")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "0")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "927")]]]

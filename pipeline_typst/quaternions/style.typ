@@ -152,9 +152,9 @@
     block(above: 0.9em, below: 1.2em, sticky: true,
       align(center, text(size: 17pt, weight: "bold", it.body)))
   }
-  show heading.where(level: 2): it => block(above: 0.95em, below: 0.55em, sticky: true,
+  show heading.where(level: 2): it => block(above: 0.95em, below: 0.8em, sticky: true,
     text(size: 12.5pt, weight: "bold", fill: rgb("#1f3a5f"), it.body))
-  show heading.where(level: 3): it => block(above: 0.8em, below: 0.4em, sticky: true,
+  show heading.where(level: 3): it => block(above: 0.8em, below: 0.8em, sticky: true,
     text(size: 10.9pt, weight: "bold", it.body))
 
   show link: set text(fill: rgb("#1f4e79"))

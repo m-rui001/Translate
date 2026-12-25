@@ -165,60 +165,101 @@
 // ============================================================
 #let fig-vr-types = canvas({
   import draw: *
-  let ink = luma(35)
-  let ln = 1.0pt + ink
-  // ---------- 面板 1：CAVE ----------
-  content((-4.6, 2.35), anchor: "center", text(size: 8.6pt, weight: "bold", fill: c-navy)[CAVE（洞穴状自动虚拟系统）])
-  // 房间墙角
-  line((-6.6, -0.4), (-6.6, 1.75), (-5.6, 1.55), (-5.6, -0.55), stroke: ln)
-  line((-6.6, 1.75), (-3.1, 1.75), (-3.1, -0.55), (-5.6, -0.55), stroke: ln)
-  line((-5.6, 1.55), (-3.1, 1.55), stroke: 0.6pt + luma(120))
-  // 投影光束（四面墙）
-  let beam = rgb("#c55a11").lighten(20%)
-  line((0, 0), (-3.1, 1.75), stroke: 0.6pt + beam)
-  line((0, 0), (-3.1, 2.15), stroke: 0.6pt + beam)
-  line((0, 0), (-6.6, 1.75), stroke: 0.6pt + beam)
-  line((0, 0), (-4.6, 2.35), stroke: 0.6pt + beam)
-  // 站在房间中的人
-  circle((-4.85, 0.2), radius: 0.16, fill: luma(80), stroke: none)
-  line((-4.85, 0.04), (-4.85, -0.55), stroke: 1.6pt + luma(80))
-  line((-4.85, -0.2), (-5.15, -0.55), stroke: 1.0pt + luma(80))
-  line((-4.85, -0.2), (-4.55, -0.5), stroke: 1.0pt + luma(80))
-  content((-4.6, -1.25), anchor: "center", ctext([4–6 台投影仪投射到房间的墙面上，使用者位于 CAVE 内部。], 3.6, fs: 7.4pt))
-  // ---------- 面板 2：桌面式 ----------
-  content((0, 2.35), anchor: "center", text(size: 8.6pt, weight: "bold", fill: c-navy)[桌面式])
+  let ink = rgb("#22313f")
+  let wall = rgb("#dbe8f4")
+  let wall2 = rgb("#eaf2f8")
+  let floor = rgb("#e9ecef")
+  let amber = rgb("#e8a54e")
+  let st = 0.85pt + ink
+
+  let head(cx, y, body, fs: 8.8pt) = content((cx, y), anchor: "center", text(size: fs, weight: "bold", fill: c-navy, body))
+
+  // ================= 面板 1：CAVE =================
+  head(-4.8, 2.85, [CAVE（洞穴状自动虚拟系统）])
+  // 房间：后墙、左右侧墙与地面
+  rect((-6.25, 0.05), (-3.35, 2.05), fill: wall2, stroke: st, radius: 0.02)
+  line((-6.25, 2.05), (-7.0, 1.72), (-7.0, -0.55), (-6.25, 0.05), close: true, fill: wall, stroke: st)
+  line((-3.35, 2.05), (-2.60, 1.72), (-2.60, -0.55), (-3.35, 0.05), close: true, fill: wall, stroke: st)
+  line((-6.25, 0.05), (-3.35, 0.05), (-2.60, -0.55), (-7.0, -0.55), close: true, fill: floor, stroke: (paint: ink.transparentize(55%), thickness: 0.65pt))
+  // 地面透视网格
+  for k in (1, 2, 3, 4) {
+    let s = k / 5
+    line((-6.25 - 0.75 * s, 0.05 - 0.60 * s), (-3.35 + 0.75 * s, 0.05 - 0.60 * s), stroke: (paint: ink.transparentize(82%), thickness: 0.45pt))
+  }
+  for k in (1, 2, 3, 4, 5) {
+    let xb = -6.25 + 2.90 * k / 6
+    let xf = -7.0 + 4.40 * k / 6
+    line((xb, 0.05), (xf, -0.55), stroke: (paint: ink.transparentize(82%), thickness: 0.45pt))
+  }
+  // 投影仪（四角）与投射光束
+  for (px, py, tx, ty) in ((-6.85, 1.72, -4.85, 1.05), (-2.75, 1.72, -4.75, 1.05), (-6.85, -0.42, -4.85, 0.55), (-2.75, -0.42, -4.75, 0.55)) {
+    line((px, py), (tx, ty), stroke: (paint: amber.transparentize(45%), thickness: 1.3pt))
+  }
+  for (px, py) in ((-6.85, 1.72), (-2.75, 1.72), (-6.85, -0.42), (-2.75, -0.42)) {
+    rect((px - 0.13, py - 0.09), (px + 0.13, py + 0.09), fill: ink, stroke: none, radius: 0.03)
+  }
+  // 使用者剪影（站在房间中）
+  let ux = -4.80
+  circle((ux, 1.12), radius: 0.13, fill: ink, stroke: none)
+  line((ux, 0.99), (ux, 0.35), stroke: (paint: ink, thickness: 2.2pt, cap: "round"))
+  line((ux - 0.24, 0.72), (ux, 0.91), (ux + 0.24, 0.72), stroke: (paint: ink, thickness: 1.6pt, cap: "round"))
+  line((ux, 0.36), (ux - 0.18, -0.16), stroke: (paint: ink, thickness: 1.6pt, cap: "round"))
+  line((ux, 0.36), (ux + 0.18, -0.16), stroke: (paint: ink, thickness: 1.6pt, cap: "round"))
+  content((-4.8, -1.55), anchor: "center", ctext([4–6 台投影仪将画面投射到墙面，使用者位于 CAVE 内部。], 4.1, fs: 7.2pt))
+
+  // ================= 面板 2：桌面式 =================
+  head(0, 2.85, [桌面式])
   // 显示器
-  rect((-1.25, 0.15), (1.25, 1.45), fill: luma(235), stroke: ln, radius: 0.06)
-  rect((-0.95, 0.4), (0.95, 1.2), fill: rgb("#dbe8f4"), stroke: 0.5pt + luma(120))
-  line((-0.5, 0.45), (0.4, 0.85), stroke: 0.6pt + c-blue)
-  line((0.4, 0.85), (0.75, 0.55), stroke: 0.6pt + c-blue)
-  line((0, 0.15), (0, -0.2), stroke: ln)
-  line((-0.4, -0.2), (0.4, -0.2), stroke: ln)
-  // 键盘与鼠标
-  rect((-0.95, -0.85), (0.55, -0.45), fill: luma(225), stroke: ln, radius: 0.05)
-  for i in range(6) { line((-0.85 + i * 0.23, -0.78), (-0.85 + i * 0.23, -0.52), stroke: 0.5pt + luma(110)) }
-  circle((0.85, -0.65), radius: 0.2, fill: luma(225), stroke: ln)
-  content((0, -1.25), anchor: "center", ctext([显示屏、键盘与鼠标。], 3.4, fs: 7.4pt))
-  // ---------- 面板 3：头戴式显示器 ----------
-  content((4.6, 2.35), anchor: "center", text(size: 8.6pt, weight: "bold", fill: c-navy)[头戴式显示器（HMD）])
-  // 头部轮廓
-  circle((4.25, 0.55), radius: 0.88, fill: luma(240), stroke: ln)
-  // 头显主体
-  rect((3.55, 0.35), (5.35, 1.05), fill: luma(55), stroke: luma(30), radius: 0.12)
-  // 双眼显示
-  circle((4.15, 0.7), radius: 0.2, fill: c-blue, stroke: white)
-  circle((4.85, 0.7), radius: 0.2, fill: c-blue, stroke: white)
-  // 头带
-  line((3.55, 0.95), (3.35, 1.25), stroke: 2pt + luma(80))
-  line((5.35, 0.95), (5.55, 1.25), stroke: 2pt + luma(80))
+  rect((-1.55, 0.72), (1.55, 2.05), fill: rgb("#2f3e4e"), stroke: st, radius: 0.08)
+  rect((-1.42, 0.84), (1.42, 1.93), fill: rgb("#cfe3f3"), stroke: none, radius: 0.03)
+  // 屏幕中的虚拟场景（山形与立方体）
+  line((-1.42, 0.86), (-0.85, 1.42), (-0.25, 0.98), (0.25, 1.55), (0.72, 1.02), (1.42, 1.30), (1.42, 0.84), close: true, fill: rgb("#9dc3e6"), stroke: none)
+  line((-0.15, 1.14), (0.35, 1.14), (0.52, 1.32), (0.52, 1.62), (0.02, 1.62), (-0.15, 1.44), close: true, fill: rgb("#ffffff").transparentize(25%), stroke: 0.6pt + c-navy)
+  line((-0.15, 1.44), (0.35, 1.44), (0.52, 1.62), stroke: 0.5pt + c-navy)
+  line((0.35, 1.14), (0.35, 1.44), stroke: 0.5pt + c-navy)
+  // 支架与底座
+  rect((-0.18, 0.34), (0.18, 0.74), fill: rgb("#55697a"), stroke: none)
+  line((-0.62, 0.34), (0.62, 0.34), stroke: (paint: rgb("#55697a"), thickness: 2.2pt, cap: "round"))
+  // 键盘
+  rect((-1.42, -0.50), (0.99, -0.03), fill: rgb("#e7ebef"), stroke: st, radius: 0.07)
+  for row in range(3) {
+    for col in range(11) {
+      let kx = -1.28 + col * 0.20
+      let ky = -0.10 - row * 0.12
+      rect((kx, ky - 0.035), (kx + 0.15, ky + 0.035), fill: rgb("#ffffff"), stroke: (paint: ink.transparentize(65%), thickness: 0.35pt), radius: 0.015)
+    }
+  }
+  // 鼠标
+  circle((1.52, -0.27), radius: 0.24, fill: rgb("#e7ebef"), stroke: st)
+  line((1.52, -0.27), (1.52, -0.06), stroke: (paint: ink.transparentize(45%), thickness: 0.5pt))
+  line((1.52, -0.27), (1.52, -0.47), stroke: (paint: ink.transparentize(45%), thickness: 0.5pt))
+  content((0, -1.55), anchor: "center", ctext([显示屏、键盘与鼠标：通过桌面计算机进入虚拟环境。], 4.1, fs: 7.2pt))
+
+  // ================= 面板 3：头戴式显示器 =================
+  head(4.8, 2.85, [头戴式显示器（HMD）])
+  // 肩部与头部
+  line((4.0, -0.45), (4.0, -0.02), (4.35, 0.24), (5.25, 0.24), (5.6, -0.02), (5.6, -0.45), close: true, fill: rgb("#d6e1ea"), stroke: st)
+  circle((4.8, 1.02), radius: 0.70, fill: rgb("#f3dfcf"), stroke: st)
+  // 耳朵
+  circle((4.09, 1.02), radius: 0.12, fill: rgb("#f3dfcf"), stroke: st)
+  circle((5.51, 1.02), radius: 0.12, fill: rgb("#f3dfcf"), stroke: st)
+  // 头带（顶部与两侧）
+  arc((4.8, 1.04), radius: 0.74, start: 28deg, stop: 152deg, stroke: (paint: rgb("#2f3e4e"), thickness: 2.0pt))
+  line((4.14, 1.18), (4.02, 1.04), stroke: (paint: rgb("#2f3e4e"), thickness: 2.0pt))
+  line((5.46, 1.18), (5.58, 1.04), stroke: (paint: rgb("#2f3e4e"), thickness: 2.0pt))
+  // 头显主体与双眼显示
+  rect((4.12, 0.74), (5.48, 1.40), fill: rgb("#2b3a48"), stroke: (paint: ink, thickness: 0.7pt), radius: 0.15)
+  rect((4.24, 0.86), (4.76, 1.28), fill: rgb("#8fd8cc"), stroke: none, radius: 0.07)
+  rect((4.84, 0.86), (5.36, 1.28), fill: rgb("#8fd8cc"), stroke: none, radius: 0.07)
   // 传感器
-  rect((5.55, 0.35), (5.95, 0.75), fill: luma(220), stroke: ln, radius: 0.04)
+  circle((4.25, 1.35), radius: 0.035, fill: rgb("#ffffff"), stroke: none)
+  circle((5.35, 1.35), radius: 0.035, fill: rgb("#ffffff"), stroke: none)
   // 运动追踪弧线
-  arc((4.6, -0.3), radius: 1.0, start: 200deg, stop: 340deg, stroke: 0.8pt + c-accent, mark: (end: "stealth", scale: 0.6, fill: c-accent))
-  content((4.65, -1.25), anchor: "center", ctext([眼前两块显示器（每眼一块），以及追踪使用者运动与位置的传感器。], 3.8, fs: 7.4pt))
-  // 顶部说明：360° 照片与视频通过 HMD 观看
-  content((4.6, 3.15), anchor: "center", text(size: 7.6pt, fill: c-accent, weight: "bold")[360° 照片与视频通过 HMD 观看])
+  arc((4.8, 1.02), radius: 0.98, start: 15deg, stop: 65deg, stroke: (paint: amber, thickness: 1.1pt), mark: (end: "stealth", scale: 0.55, fill: amber))
+  arc((4.8, 1.02), radius: 0.98, start: 115deg, stop: 165deg, stroke: (paint: amber, thickness: 1.1pt))
+  content((4.8, -1.55), anchor: "center", ctext([每眼一块显示屏；传感器追踪头部运动与位置；可观看 360° 照片与视频。], 4.2, fs: 7.2pt))
 })
+
 
 // ============================================================
 //  图 9.1  VR-SIMI 模型的三个阶段

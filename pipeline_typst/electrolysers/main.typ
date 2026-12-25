@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 《电解槽、燃料电池与电池：分析建模》
 // 原书：J.W. Haverkort, Electrolysers, Fuel Cells and Batteries: Analytical modelling

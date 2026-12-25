@@ -12,7 +12,7 @@
 #let H = 566
 #let u = 12 / W // 画布宽 12 cm
 #set page(width: 12cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 15pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7.27pt, lang: "zh", region: "cn")
 
 // 原图像素 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -61,25 +61,25 @@
   draw.line(P(30, 236), P(526, 236), stroke: st-axis)
   draw.line(P(532, 236), P(521, 230), P(532, 236), P(521, 242), stroke: st-axis)
   // 轴名
-  draw.content(P(17, 36), text(size: 15pt, style: "italic", fill: c-ink)[y], anchor: "center")
-  draw.content(P(522, 213), text(size: 15pt, style: "italic", fill: c-ink)[x], anchor: "center")
+  draw.content(P(17, 36), text(size: 7.27pt, style: "italic", fill: c-ink)[y], anchor: "center")
+  draw.content(P(522, 213), text(size: 7.27pt, style: "italic", fill: c-ink)[x], anchor: "center")
 
   // ================= 上半部分：曲线与采样点 =================
   draw.line(..curve-pts.map(p => P(p.at(0), p.at(1))), stroke: st-curve)
   for (cx, cy) in crosses { cross(cx, cy) }
 
   // ================= 下半部分：4×4 网格 =================
-  // 竖线：x = 12, 74, 135, 197, 259，自 y=344 向下到图像底边 566（最后一行被裁切）
-  for gx in (12, 74, 135, 197, 259) {
-    draw.line(P(gx, 344), P(gx, H), stroke: st-grid)
+  // 竖线：x = 12.5, 75, 137.5, 200, 262.5，自 y=345 向下到图像底边 566（最后一行被裁切）
+  for gx in (12.5, 75, 137.5, 200, 262.5) {
+    draw.line(P(gx, 345), P(gx, H), stroke: st-grid)
   }
-  // 横线：y = 344, 406, 467, 529（网格底边位于图像之外）
-  for gy in (344, 406, 467, 529) {
-    draw.line(P(12, gy), P(259, gy), stroke: st-grid)
+  // 横线：y = 345, 402, 459, 516（网格底边 y≈573 位于图像之外，最后一行只露出 50 px）
+  for gy in (345, 402, 459, 516) {
+    draw.line(P(12.5, gy), P(262.5, gy), stroke: st-grid)
   }
 
   // 网格单元内的实心圆点（半径 3.5 px）
-  for (cx, cy) in ((150, 360), (114, 445), (243, 498), (34, 547)) {
+  for (cx, cy) in ((151.5, 363), (114, 447), (243, 492), (34, 546)) {
     draw.circle(P(cx, cy), radius: 3.5 * u, fill: c-ink, stroke: none)
   }
 })

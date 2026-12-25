@@ -61,25 +61,25 @@
 // 小型工具栏图标：文件夹 / 放大镜 / 软盘 / 打印机（简化轮廓）
 #let icon(kind, x, y) = {
   let s = stroke(paint: c-soft, thickness: 1pt)
-  if kind == "folder" {
+  if kind == "文件夹" {
     draw.line(P(x - 7, y - 5), P(x - 1, y - 5), P(x + 1, y - 3), P(x + 7, y - 3), P(x + 7, y + 5), P(x - 7, y + 5), close: true, stroke: s)
-  } else if kind == "search" {
+  } else if kind == "搜索" {
     draw.circle(P(x - 1, y - 1), radius: 4.5 * u, stroke: s)
     draw.line(P(x + 2.5, y + 2.5), P(x + 7, y + 7), stroke: s)
-  } else if kind == "save" {
+  } else if kind == "保存" {
     draw.rect(P(x - 6, y - 6), P(x + 6, y + 6), stroke: s)
     draw.line(P(x - 3, y - 6), P(x - 3, y - 1), P(x + 3, y - 1), P(x + 3, y - 6), stroke: s)
-  } else if kind == "print" {
+  } else if kind == "打印" {
     draw.line(P(x - 5, y - 2), P(x + 5, y - 2), P(x + 6, y + 4), P(x - 6, y + 4), close: true, stroke: s)
     draw.line(P(x - 4, y - 6), P(x + 4, y - 6), P(x + 4, y - 2), stroke: s)
   }
 }
 
-// 树面板中的一行：`kind` = "small" | "bold" | "big"
-#let tree-row(y, body, kind: "small") = {
+// 树面板中的一行：`kind` = "小" | "bold" | "大的"
+#let tree-row(y, body, kind: "小") = {
   let (size, weight, fill, x) = if kind == "bold" {
     (7.2pt, "bold", rgb("#111111"), 72)
-  } else if kind == "big" {
+  } else if kind == "大的" {
     (8.4pt, "bold", rgb("#111111"), 72)
   } else {
     (5.6pt, "regular", c-soft, 74)
@@ -90,7 +90,7 @@
 // 方程行（左对齐的数学公式）
 #let eq-row(y, body) = draw.content(
   P(404, y),
-  text(size: 6.6pt, fill: c-ink, body),
+  text(size: 5.5pt, fill: c-ink, body),
   anchor: "west",
 )
 
@@ -114,13 +114,13 @@
   for (dx, col) in ((48, rgb("#E2645C")), (58, rgb("#E8C25A")), (68, rgb("#6CC06A"))) {
     draw.circle(P(dx, 32), radius: 4 * u, fill: col, stroke: none)
   }
-  draw.content(P(526, 32), text(size: 6pt, fill: c-soft)[MEDA Creating], anchor: "center")
+  draw.content(P(526, 32), text(size: 6pt, fill: c-soft)[MEDA生成], anchor: "center")
 
   // ---------------- 菜单标签行 ----------------
   draw.rect(P(300, 43), P(352, 57), radius: 3 * u, fill: white, stroke: stroke(paint: c-line, thickness: 0.8pt))
   draw.content(P(326, 50), text(size: 9pt, fill: c-ink)[模型], anchor: "center")
   draw.rect(P(355, 43), P(420, 57), radius: 3 * u, fill: c-blue, stroke: none)
-  draw.content(P(387.5, 50), text(size: 8pt, fill: white)[Simulation], anchor: "center")
+  draw.content(P(387.5, 50), text(size: 8pt, fill: white)[模拟], anchor: "center")
   L(424, 50, [优化])
   L(468, 50, [工厂设计])
   L(546, 50, [成本估算])
@@ -128,42 +128,42 @@
   L(682, 50, [其他设置])
 
   // ---------------- 文件行 ----------------
-  L(70, 66, [File], size: 7.5pt)
+  L(70, 66, [文件], size: 7.5pt)
   field(90, 57, 1006, 77)
   L(93, 67, [06\_全系统/ 319188 \[2019.06.12\] 全模型厂模拟.moseva], size: 9.5pt)
   // 右侧工具按钮（白色小按钮 + 图标）
   draw.rect(P(838, 58), P(866, 76), radius: 3 * u, fill: white, stroke: stroke(paint: c-line, thickness: 0.8pt))
-  icon("folder", 852, 67)
-  icon("save", 888, 67)
-  icon("print", 918, 67)
-  icon("search", 952, 67)
+  icon("文件夹", 852, 67)
+  icon("保存", 888, 67)
+  icon("打印", 918, 67)
+  icon("搜索", 952, 67)
 
   // ---------------- Description 行 ----------------
-  blue-tab(450, 81, 511, 94, [Description])
+  blue-tab(450, 81, 511, 94, [描述])
   field(515, 80, 1006, 97)
   L(526, 88, [关键字], size: 9pt)
   L(596, 88, [用途], size: 9pt)
 
   // ---------------- Equation System 行 ----------------
-  blue-tab(402, 96, 490, 109, [Equation System])
+  blue-tab(402, 96, 490, 109, [方程组])
   field(494, 95, 1006, 111)
-  L(503, 103, [Specifications], size: 9pt)
-  L(600, 103, [Scaling], size: 9pt)
-  L(665, 103, [Evaluation], size: 9pt)
+  L(503, 103, [规格], size: 9pt)
+  L(600, 103, [缩放], size: 9pt)
+  L(665, 103, [评估], size: 9pt)
 
   // ---------------- EQ System 行 ----------------
-  L(75, 120, [EQ System], size: 8.5pt)
+  L(75, 120, [EQ 系统], size: 8.5pt)
   field(136, 110, 1006, 129)
   L(146, 120, [111843\_ \[2019.03.25\] Full Model\_Plant.moseqs], size: 9.5pt)
-  icon("save", 855, 120)
-  icon("print", 890, 120)
-  icon("search", 925, 120)
-  icon("folder", 958, 120)
+  icon("保存", 855, 120)
+  icon("打印", 890, 120)
+  icon("搜索", 925, 120)
+  icon("文件夹", 958, 120)
 
   // ---------------- Generic System / Hierarchy ----------------
-  blue-tab(419, 166, 496, 180, [Generic System])
+  blue-tab(419, 166, 496, 180, [通用系统])
   L(503, 173, [Indexing实例化系统], size: 10pt, weight: "bold")
-  blue-tab(402, 179, 475, 192, [Hierarchy])
+  blue-tab(402, 179, 475, 192, [层次结构])
   L(487, 187, [方程], size: 9.5pt)
   L(545, 187, [功能], size: 9.5pt)
   L(610, 187, [流程图], size: 9.5pt)
@@ -178,37 +178,37 @@
   // 树节点列表（与原图逐行对应；小字为子对象，粗体为模型/模块对象）
   {
     let rows = (
-      ("small", [0 - |-| S0823: 2018 01 22 01 Feed Tanks\_Pumps.moseqs]),
+      ("小", [0 - |-| S0823: 2018 01 22 01 进料罐\_Pumps.moseqs]),
       ("bold", [0--15092Z: MB\_进料\_罐1.mosequ]),
-      ("small", [1 - |-| S0923: MB\_Feed\_Tank2.mosequ]),
-      ("small", [2 - |-| S0923: MB\_Feed\_Tank3.mosequ]),
-      ("small", [3 - |-| S4200: MB\_Feed\_mixer.mosequ]),
+      ("小", [1 - |-| S0923: MB\_进料\_Tank2.mosequ]),
+      ("小", [2 - |-| S0923: MB\_进料\_Tank3.mosequ]),
+      ("小", [3 - |-| S4200: MB\_进料\_mixer.mosequ]),
       ("bold", [4-1-150924: CE\_进料\_泵1 模拟.mosequ]),
       ("bold", [5-i-150925: CE\_进料\_泵2 模拟.mosequ]),
       ("bold", [61i-150926: CE\_进料\_泵3, 模拟.mosequ]),
-      ("small", [7 - |-| S0927: HC\_Comp-Mass\_Flow\_Feed1.mosequ]),
-      ("small", [8 - |-| S0928: HC\_Comp-Mass\_Flow\_Feed2.mosequ]),
-      ("small", [9 - |-| S0929: HC\_Comp-Mass\_Flow\_Feed3.mosequ]),
-      ("small", [10 - |-| S0931: HC\_Def\_HU\_Feed\_Tank1.mosequ]),
-      ("small", [11 - |-| S0932: HC\_Def\_HU\_Feed\_Tank2.mosequ]),
-      ("small", [12 - |-| S0934: HC\_Def\_HU\_Feed\_Tank3.mosequ]),
-      ("small", [13 - |-| S4198: SR\_sS.mosequ]),
-      ("small", [tt-12176461: 蒸汽密度 mosequ]),
-      ("small", [\*f163196363: DIPPR105 液体 密度 mosequ]),
+      ("小", [7 - |-| S0927: HC\_复合材料-质量\_流量\_Feed1.mosequ]),
+      ("小", [8 - |-| S0928: HC\_复合材料-质量\_流量\_Feed2.mosequ]),
+      ("小", [9 - |-| S0929: HC\_复合材料-质量\_流量\_Feed3.mosequ]),
+      ("小", [10 - |-| S0931: HC\_Def\_HU\_进料\_Tank1.mosequ]),
+      ("小", [11 - |-| S0932: HC\_Def\_HU\_进料\_Tank2.mosequ]),
+      ("小", [12 - |-| S0934: HC\_Def\_HU\_进料\_Tank3.mosequ]),
+      ("小", [13 - |-| S4198: SR\_sS.mosequ]),
+      ("小", [tt-12176461: 蒸汽密度 mosequ]),
+      ("小", [\*f163196363: DIPPR105 液体 密度 mosequ]),
       ("bold", [1-D-196576: 2018 01 22 02 反应器 moseqs]),
       ("bold", [- 0 -ji-195859: (2018.01.09)\_02.1\_气体溶解度.moseqs]),
-      ("small", [0 - p-183924: HC\_摩尔分数LH2 polymod mosequ]),
+      ("小", [0 - p-183924: HC\_摩尔分数LH2 polymod mosequ]),
       ("bold", [1-D-183924: HC\_摩尔分数LH2 polymod mosequ]),
-      ("big", [h2-D-183944: HC\_浓度\_Co\_溶解.mosequ]),
-      ("small", [3 - |-| S3941: MC\_MixtureLiquid\_MC\_... mosequ]),
-      ("small", [4 - |-| S1943: HC Moles liquid phase.mosequ]),
+      ("大的", [h2-D-183944: HC\_浓度\_Co\_溶解.mosequ]),
+      ("小", [3 - |-| S3941: MC\_混合物液体\_MC\_... mosequ]),
+      ("小", [4 - |-| S1943: HC Moles liquid phase.mosequ]),
       ("bold", [1--195M9: 2018\_01\_09\_02\_反应动力学, mosegs]),
-      ("small", [3 - |-| S1945: ... reaction.mosegu]),
+      ("小", [3 - |-| S1945：... reaction.mosegu]),
       ("bold", [3-11-154282: CE\_气体\_进料\_反应器, mosequ]),
-      ("small", [4 - |-| S1946: CE\_Gas\_Inlet\_Reactor.mosequ]),
+      ("小", [4 - |-| S1946: CE\_气体\_入口\_Reactor.mosequ]),
     )
     for (i, (kind, body)) in rows.enumerate() {
-      tree-row(224.5 + i * 11.7, body, kind: kind)
+      tree-row(224.5 + i * 11.05, body, kind: kind)
     }
   }
   // 右侧竖向滚动条与底部横向滚动条
@@ -224,20 +224,20 @@
   for (i, y) in (246, 292, 338, 386, 432, 478, 521).enumerate() {
     draw.content(P(398, y), text(size: 6.6pt, fill: c-ink)[#("(32)", "(33)", "(34)", "(35)", "(36)", "(37)", "(38)").at(i)], anchor: "east")
   }
-  // 第 1 行：r\_a,1 主方程（含三个求和项、括号比值与指数/Logistic 因子）
-  eq-row(246, $ r_(a,1) = (1 + K_(r=1,L=1) C_(a=9,1) + K_(r=1,L=2) C_(a=9,2)) = (R_(n=12,a=9) / (A_(n=9) L_(n=9)))^"Ref1" dot (1 + (R_(n=11,a=9) K_(r=1)^(L M)) / (1 + exp(-(K^(L M) - R_(n=11,a=9) / R_(n=10,a=9)) dot P_(r=1)^"eq"))) dot psi_(r=1)^"EFI" $)
+  // 第 1 行：r_{n,1} 主方程（摩尔数 n、速率常数 k、下标 i=… 均按原图逐字核对）
+  eq-row(246, $ r_(n,1) = (1 + K_(r=1,L=1) C_(a=9,i=1) + K_(r=1,L=2) C_(a=9,i=2)) = (n_(i=12,a=9) / (A_(a=9) L_(a=9)))^"Ref1" dot (1 + (n_(i=11,a=9) k_(r=1)^"LM") / (1 + exp(-(K^"LM" - n_(i=11,a=9) / n_(i=10,a=9)) dot P_(r=1)^"eq"))) dot psi_(r=1)^"EFI" $)
   // 第 2 行：Arrhenius 形式项
-  eq-row(292, $ r_(a,2) = (R_(n=12,a=9) / (A_(n=9) L_(n=9)))^"Ref2" dot psi_"cat" dot K_(r=2)^("ref") exp(-E_(r=2) / R (1 / T_(r=9) - 1 / T^"ref")) dot C_(a=9,1=2) dot C_(a=9,6) $)
+  eq-row(292, $ r_(n,2) = (n_(i=12,a=9) / (A_(a=9) L_(a=9)))^"Ref2" dot psi_"催化剂" dot k_(r=2)^"参考" exp(-E_(r=2) / R (1 / T_(a=9) - 1 / T^"参考")) dot C_(a=9,i=2) dot C_(a=9,i=6) $)
   // 第 3 行
-  eq-row(338, $ r_(a,3) = (1 + K_(r=3,L=1) C_(a=9,1) + K_(r=3,L=2) C_(a=9,2) + K_(r=3,L=3) C_(a=9,3)) = (R_(n=12,a=9) / (A_(n=9) L_(n=9)))^"Ref3" dot psi_"cat" K_(r=3)^("ref") exp(-E_(r=3) / R (1 / T_(r=9) - 1 / T^"ref")) $)
+  eq-row(338, $ r_(n,3)(1 + K_(r=3,L=1) C_(a=9,i=1) + K_(r=3,L=2) C_(a=9,i=4) + K_(r=3,L=3) C_(a=9,i=6)) = (n_(i=12,a=9) / (A_(a=9) L_(a=9)))^"Ref3" dot psi_"催化剂" dot k_(r=3)^"参考" exp(-E_(r=3) / R (1 / T_(a=9) - 1 / T^"参考")) dot C_(a=9,i=1) dot C_(a=9,i=6) $)
   // 第 4 行
-  eq-row(386, $ r_(a,4) = (R_(n=12,a=9) / (A_(n=9) L_(n=9)))^"Ref4" dot (1 + (R_(n=11,a=9) K_(r=4)^(L M)) / (1 + exp(-(K^(L M) - R_(n=11,a=9) / R_(n=10,a=9)) dot P_(r=4)^"eq"))) dot psi_"cat" dot K_(r=4)^"ref" exp(-E_(r=4) / R (1 / T_(r=9) - 1 / T^"ref")) dot C_(a=9,1=2) dot C_(a=9,6) $)
+  eq-row(386, $ r_(n,4) = (n_(i=12,a=9) / (A_(a=9) L_(a=9)))^"Ref4" dot (1 + (n_(i=11,a=9) k_"加氢甲酰化"^"LM") / (1 + exp(-(K^"LM" - n_(i=11,a=9) / n_(i=10,a=9)) dot P_"加氢甲酰化"^"eq"))) dot psi_"催化剂" dot k_(r=4)^"参考" exp(-E_(r=4) / R (1 / T_(a=9) - 1 / T^"参考")) dot C_(a=9,i=2) dot C_(a=9,i=6) dot C_(a=9,i=1) $)
   // 第 5 行
-  eq-row(432, $ r_(a,5) = (1 + K_(r=5,L=1) C_(a=9,1) + K_(r=5,L=2) C_(a=9,2) + K_(r=5,L=3) C_(a=9,3)) = (R_(n=12,a=9) / (A_(n=9) L_(n=9)))^"Ref5" dot (1 + (R_(n=11,a=9) K_(r=5)^(L M)) / (1 + exp(-(K^(L M) - R_(n=11,a=9) / R_(n=10,a=9)) dot P_(r=5)^"eq"))) $)
+  eq-row(432, $ r_(n,5)(1 + K_(r=5,L=1) C_(a=9,i=1) + K_(r=5,L=2) C_(a=9,i=5) + K_(r=5,L=3) C_(a=9,i=6)) = (n_(i=12,a=9) / (A_(a=9) L_(a=9)))^"Ref5" dot (1 + (n_(i=11,a=9) k_"加氢甲酰化"^"LM") / (1 + exp(-(K^"LM" - n_(i=11,a=9) / n_(i=10,a=9)) dot P_"加氢甲酰化"^"eq"))) $)
   // 第 6 行
-  eq-row(478, $ r_(a,6) = (R_(n=12,a=9) / (A_(n=9) L_(n=9)))^"Ref6" dot (1 + (R_(n=11,a=9) K_(r=6)^(L M)) / (1 + exp(-(K^(L M) - R_(n=11,a=9) / R_(n=10,a=9)) dot P_(r=6)^"eq"))) dot psi_"cat" K_(r=6)^"ref" exp(-E_(r=6) / R (1 / T_(r=9) - 1 / T^"ref")) dot C_(a=9,1=2) $)
+  eq-row(478, $ r_(n,6) = (n_(i=12,a=9) / (A_(a=9) L_(a=9)))^"Ref6" dot (1 + (n_(i=11,a=9) k_"加氢甲酰化"^"LM") / (1 + exp(-(K^"LM" - n_(i=11,a=9) / n_(i=10,a=9)) dot P_"加氢甲酰化"^"eq"))) dot psi_"催化剂" dot k_(r=6)^"参考" exp(-E_(r=6) / R (1 / T_(a=9) - 1 / T^"参考")) dot C_(a=9,i=2) $)
   // 第 7 行（底部）：反应器焓衡算方程
-  eq-row(521, $ (dif "HU"^"Reactor") / (dif t) = F_(0,i) dot F_i - F_(1,i) + F_(2,i) - F_(3,i) - F_"Sample,i"^"Reactor" + M_i dot L_(n=9) dot A_(n=9) dot r_i dot 60 $)
+  eq-row(521, $ (dif "HU"^"反应器") / (dif t) = F_(0,1) - F_(1,1) + F_(2,1) - F_(3,1) - F_"Sample,1"^"反应器" + M_1 dot L_(a=9) dot A_(a=9) dot r_1 dot 60 $)
 
   // 面板右上角按钮文字
   L(922, 170, [EFI 启动], size: 11pt, weight: "bold")
@@ -252,5 +252,5 @@
   draw.rect(P(888, 555), P(902, 565), radius: 2 * u, fill: white, stroke: stroke(paint: c-soft, thickness: 0.9pt))
   draw.line(P(891, 558), P(899, 558), stroke: stroke(paint: c-soft, thickness: 0.9pt))
   draw.line(P(891, 561), P(899, 561), stroke: stroke(paint: c-soft, thickness: 0.9pt))
-  L(906, 560, [Row Height], size: 6.5pt)
+  L(906, 560, [行高], size: 6.5pt)
 })

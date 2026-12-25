@@ -108,18 +108,18 @@
   // 大括号
   draw.line(P(186, 12), P(205, 12), P(205, 180), P(219, 205), P(205, 232), P(205, 397), P(186, 397),
     stroke: (paint: c-blk, thickness: 1.3pt))
-  draw.content(P(86, 435), anchor: "center", text(size: 11pt)[Pre-Processing:])
-  draw.content(P(86, 458), anchor: "center", text(size: 11pt)[RGB filter])
+  draw.content(P(86, 435), anchor: "center", text(size: 11pt)[预处理：])
+  draw.content(P(86, 458), anchor: "center", text(size: 11pt)[RGB滤光片])
 
   // ---- 二、中上：伪彩图（Mask 前） -----------------------------------
   color-photo(244, 88, 604, 350, 430, 228, 120)
   corner(246, 348, 24, -18)
   corner(602, 90, -24, 18)
   scale-bar(494, 326)
-  callout(425, 68, 578, 205, ("Water", "hydrogen", "n = 1000 rpm", "p = 5 bar", "T = 76 °C"))
+  callout(425, 68, 578, 205, ("水", "氢", "n = 1000 rpm", "p = 5 bar", "T = 76 °C"))
   // 箭头 + Mask / RCNN
   arrow(600, 690, 214)
-  draw.content(P(636, 194), anchor: "center", text(size: 11pt)[Mask])
+  draw.content(P(636, 194), anchor: "center", text(size: 11pt)[掩码])
   draw.content(P(636, 246), anchor: "center", text(size: 11pt)[RCNN])
 
   // ---- 三、右上：伪彩图（Mask 后） -----------------------------------
@@ -140,8 +140,8 @@
   callout(378, 370, 578, 510, ("Water,1-Dodecene", "(90:10)", "n = 1000 rpm", "p = 5 bar", "T = 76 °C"))
   // 箭头 + Hummingbird Algorithm
   arrow(600, 690, 605)
-  draw.content(P(660, 512), anchor: "center", text(size: 11pt)[Hummingbird])
-  draw.content(P(648, 562), anchor: "center", text(size: 11pt)[Algorithm])
+  draw.content(P(660, 512), anchor: "center", text(size: 11pt)[蜂鸟])
+  draw.content(P(648, 562), anchor: "center", text(size: 11pt)[算法])
 
   // ---- 五、右下：灰度图 + 绿色识别圆环 -------------------------------
   draw.rect(P(716, 385), P(1040, 648), fill: rgb("#6E6E6E"), stroke: none)

@@ -13,7 +13,7 @@
 #let W = 18cm
 #let u = W / 801
 #set page(width: W, height: 410 * u, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 5.19pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -29,8 +29,8 @@
 // 线宽与文字样式
 #let frame-stroke = stroke(paint: c-ink, thickness: 1.9pt)
 #let dash-stroke  = stroke(paint: c-ink, thickness: 1.5pt, dash: (3.2pt, 2.4pt))
-#let title-text(body) = text(weight: "bold", size: 16pt, fill: c-ink, body)
-#let label-text(body) = text(size: 15.5pt, fill: c-ink, body)
+#let title-text(body) = text(weight: "bold", size: 8.31pt, fill: c-ink, body)
+#let label-text(body) = text(size: 8.05pt, fill: c-ink, body)
 #let hatch-stroke = stroke(paint: c-ink, thickness: 0.8pt)
 
 // ---------------------------------------------------------------------
@@ -191,8 +191,8 @@
   draw.rect(P(frame-l + dx, frame-t), P(frame-r + dx, frame-b), fill: none, stroke: frame-stroke)
   // 标题与区域文字
   draw.content(P(166 + dx, 28), title-text(title), anchor: "center")
-  draw.content(P(257 + dx, 88), label-text[oil phase], anchor: "center")
-  draw.content(P(24 + dx, 349), label-text[water droplet], anchor: "west")
+  draw.content(P(257 + dx, 88), label-text[油相], anchor: "center")
+  draw.content(P(24 + dx, 349), label-text[水滴], anchor: "west")
   // 箭头
   for (tail, tip) in arrows {
     arrow((tail.at(0) + dx, tail.at(1)), (tip.at(0) + dx, tip.at(1)))
@@ -204,13 +204,13 @@
   draw.rect((0cm, 0cm), (W, -410 * u), fill: white, stroke: none)
 
   // 左面板：total void area —— 箭头指向第一、第三个圆的空隙区
-  panel(0, "total void area", hatched: false, arrows: (
+  panel(0, "总空隙面积", hatched: false, arrows: (
     ((150, 92), (111, 142)),
     ((307, 241), (235, 263)),
   ))
 
   // 右面板：total oil contact area —— 圆与油相接触的部分加斜线阴影，6 个箭头
-  panel(DX, "total oil contact area", hatched: true, arrows: (
+  panel(DX, "总油接触面积", hatched: true, arrows: (
     ((74, 77), (69, 113)),
     ((164, 95), (119, 147)),
     ((226.5, 116), (189, 160)),

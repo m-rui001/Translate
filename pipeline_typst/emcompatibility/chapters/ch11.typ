@@ -46,11 +46,11 @@
   ([$i(t)$], [流过导体的电流 [A]]),
 ))
 
-#fig("11.1", [单根导体的等效集总元件电路（不含电容，因为未考虑回流路径和其他平行导体）], image("../figures/fig11.1.png", width: 66%))
+#fig("11.1", [单根导体的等效集总元件电路（不含电容，因为未考虑回流路径和其他平行导体）], image("../figures/fig11.1.svg", width: 66%))
 
 图 11.2 表明，单根导体具有内部磁场 [A/m]，但内部电场 [V/m] 为零（不存在）。因此，单根导体有内电感 $L_"int"$ [H]（与内部磁场关联），但没有内电容（由于缺少电场）。一般情况下，内电感 $L_"int"$ [H] 远小于外电感 $L_"ext"$ [H]，在高频下尤其如此（详见 11.1.4 节）。
 
-#fig("11.2", [均匀电流分布（直流）的单根圆导体在均匀环境中的内部与外部电场和磁场], image("../figures/fig11.2.png", width: 48%))
+#fig("11.2", [均匀电流分布（直流）的单根圆导体在均匀环境中的内部与外部电场和磁场], image("../figures/fig11.2.svg", width: 48%))
 
 随着信号频率 $f$ [Hz] 升高，导体改变其阻抗 $Z(f)$ [Ω]。11.1.3–11.1.7 节给出图 11.1（单根导体）和图 11.3（导体及其回流路径）所示模型的高频等效电路参数计算。以下是等效集总元件电路模型的说明：
 
@@ -63,7 +63,7 @@
   [#strong[电容。] $C'$ [F/m] 是单位长度电容，$C = C' · l$ [F] 是传输线（由正向和回流路径组成）长度为 $l$ [m] 的电容。],
 ))
 
-#fig("11.3", [闭合电流环路（例如平行导体或带正向和回流路径的 PCB 走线）的等效集总元件电路。(a) 集总 π 模型。(b) 集总 T 模型], image("../figures/fig11.3.png", width: 64%))
+#fig("11.3", [闭合电流环路（例如平行导体或带正向和回流路径的 PCB 走线）的等效集总元件电路。(a) 集总 π 模型。(b) 集总 T 模型], image("../figures/fig11.3.svg", width: 64%))
 
 #h3[11.1.3　导体的电阻]
 
@@ -97,9 +97,9 @@
   ([$l$], [导体的长度 [m]]),
 ))
 
-#fig("11.4", [高频时的表面电流], image("../figures/fig11.4.png", width: 58%))
+#fig("11.4", [高频时的表面电流], image("../figures/fig11.4.svg", width: 58%))
 
-#fig("11.5", [导体电阻与频率的关系], image("../figures/fig11.5.png", width: 46%))
+#fig("11.5", [导体电阻与频率的关系], image("../figures/fig11.5.svg", width: 46%))
 
 对于圆导线（$p = D pi$）或矩形导体（$p = 2(w+h)$），高频电阻可近似为：
 
@@ -121,7 +121,7 @@
 
 内自感 $L_"int"$ [H] 是由穿过导体自身的磁通 $Phi_"int"$ [Wb] 产生的。内自感通常远小于外电感（$L_"int" << L_"ext"$），因为导体直径通常小于导体外部磁通的环路面积。此外，内电感与频率有关，并随 $sqrt(f)$ 因子减小（一旦趋肤效应出现，见图 11.6）。
 
-#fig("11.6", [导体内部自感与频率的关系], image("../figures/fig11.6.png", width: 46%))
+#fig("11.6", [导体内部自感与频率的关系], image("../figures/fig11.6.svg", width: 46%))
 
 圆导体（例如导线）和矩形导体（例如宽度为 $w$、厚度/高度为 $h$ 的 PCB 走线）在直流和低频下的内自感 $L_"int,LF"$ 可近似为 [9]：
 
@@ -185,7 +185,7 @@
 
 图 11.7 表明，一旦趋肤效应出现，会发生以下情况：
 
-#fig("11.7", [导体内部阻抗与频率的关系], image("../figures/fig11.7.png", width: 58%))
+#fig("11.7", [导体内部阻抗与频率的关系], image("../figures/fig11.7.svg", width: 58%))
 
 #blist((
   [电阻按 $sqrt(f)$ 因子增大，内自感按 $sqrt(f)$ 因子减小。],
@@ -216,7 +216,7 @@
 
 #eqn("11.12", $ L_"round" approx 2 · 10^(-5) · l (ln((4l)/D) - 1 + D/(2l) + (mu'_r T(x))/4) $)
 
-#fig("11.8", [直径为 $D$ 的圆导体（例如导线）与宽度 $w$、高度或厚度 $h$ 的矩形导体], image("../figures/fig11.8.png", width: 66%))
+#fig("11.8", [直径为 $D$ 的圆导体（例如导线）与宽度 $w$、高度或厚度 $h$ 的矩形导体], image("../figures/fig11.8.svg", width: 66%))
 
 #eqn("11.13", $ L_"rectangular" approx 2 · 10^(-5) · l (ln((2l)/(w + h)) + 0.25049 + (w + h)/(3l) + (mu'_r T(x))/4) $)
 
@@ -266,7 +266,7 @@
 
 粗略地说，无源电阻器有三类基本类型。它们都针对不同应用设计，各有优缺点：
 
-#fig("11.9", [电阻器的简化高频等效电路 [3, 4]], image("../figures/fig11.9.png", width: 58%))
+#fig("11.9", [电阻器的简化高频等效电路 [3, 4]], image("../figures/fig11.9.svg", width: 58%))
 
 #blist((
   [#strong[碳合电阻器。] 用于高能浪涌应用。寄生电感 $L$ [14] 可忽略，寄生电容 $C$ 相对较高 [4]。],
@@ -295,9 +295,9 @@
 
 如今膜式电阻器因价格低廉且精度高而被广泛使用。图 11.11 展示了不同类型膜式电阻器频率特性的仿真。随着频率升高，寄生并联电容 $C_p$ [F] 和寄生串联电感 $L_s$ [H] 导致非理想频率响应。图 11.11 的曲线表明，对于 $f > 100$ MHz，只应使用表面贴装（SMT）电阻器（轴向引线电阻器因引线端子而不适合高频应用）。在 1 GHz 以上，专用高频薄膜电阻器表现尚可，而厚膜电阻器因寄生电感和电容高于薄膜电阻器而常常失效。
 
-#fig("11.10", [高频下电阻器的阻抗（简化）。(a) 小阻值（例如 $< 100 thin Omega$）。(b) 大阻值（例如 $> 100 thin Omega$）], image("../figures/fig11.10.png", width: 62%))
+#fig("11.10", [高频下电阻器的阻抗（简化）。(a) 小阻值（例如 $< 100 thin Omega$）。(b) 大阻值（例如 $> 100 thin Omega$）], image("../figures/fig11.10.svg", width: 62%))
 
-#fig("11.11", [不同类型膜式电阻器的阻抗 $|Z|\/R$ 与频率 $f$ [Hz] 的关系（仿真，未考虑趋肤效应）。(a) 50 Ω 膜式电阻器。(b) 1 kΩ 膜式电阻器], image("../figures/fig11.11.png", width: 58%))
+#fig("11.11", [不同类型膜式电阻器的阻抗 $|Z|\/R$ 与频率 $f$ [Hz] 的关系（仿真，未考虑趋肤效应）。(a) 50 Ω 膜式电阻器。(b) 1 kΩ 膜式电阻器], image("../figures/fig11.11.svg", width: 58%))
 
 #h2[11.3　电容器]
 
@@ -317,7 +317,7 @@
   [#strong[交流市电滤波器。] 交流市电滤波器需要具有足够安全等级的电容器（IEC 60384-14；美国：UL 1414 和 UL 1283；加拿大：CAN/CSA C22.2 和 CAN/CSA 384-14；中国：GB/T 14472），因为市电滤波电容器失效可能导致火灾（X 电容短路）或触电（Y 电容短路）。按 IEC 60384-14 [7] 的 X、Y 电容器安全分类见表 11.1。],
 ))
 
-#tab("11.1", [安全电容器分类 [15]], image("../figures/tab11.1.png", width: 88%))
+#tab("11.1", [安全电容器分类 [15]], image("../figures/tab11.1.svg", width: 88%))
 
 理想电容器的阻抗 $Z$ [Ω] 为：
 
@@ -325,7 +325,7 @@
 
 图 11.12 给出非理想电容器的简化等效电路模型。电容器不是纯电容 $C$ [F]。串联电感 $L_s$（ESL）由引线和内部结构引起。引线和内部损耗还引起串联电阻 $R_s$（ESR）。并联电阻 $R_p$ [Ω] 表示非理想介电材料（漏电流），其值通常为 10 GΩ 或更大 [8]。非理想电容器（忽略 $R_p$ [Ω]）的阻抗 $Z$ [Ω] 可写为：
 
-#fig("11.12", [电容器的简化等效电路 [4]], image("../figures/fig11.12.png", width: 58%))
+#fig("11.12", [电容器的简化等效电路 [4]], image("../figures/fig11.12.svg", width: 58%))
 
 #eqn("11.19", $ Z = (1 - omega^2 L_s C + j omega R_s C)/(j omega C) $)
 
@@ -340,7 +340,7 @@
 
 图 11.13 给出实际非理想电容器的频率响应（阻抗与频率）。从直流到 $L_s$ [H] 与 $C$ [F] 的串联谐振频率 $f_r$ [Hz]，电容占主导。在电容器谐振频率 $f_r$ [Hz] 处，电容器阻抗等于 $R_s$（ESR）。但在高于谐振频率时，电感 $L_s$ [H] 占主导，电容器变成电感器。计算电容器高频响应时通常忽略 $R_p$ [Ω]。注意：ESR 不是能用欧姆表简单测出的电阻。ESR 表示电容器的欧姆损耗与介电损耗。
 
-#fig("11.13", [高频下电容器的阻抗（简化）], image("../figures/fig11.13.png", width: 64%))
+#fig("11.13", [高频下电容器的阻抗（简化）], image("../figures/fig11.13.svg", width: 64%))
 
 常与非理想电容器行为一起使用的术语有耗散因数（DF）、损耗角正切 $tan(delta_e)$（图 11.14）和品质因数 $Q$，定义如下：
 
@@ -363,13 +363,13 @@
 
 图 11.15 展示各种电容器的外形尺寸，图 11.16 比较 C0G 电容器的阻抗行为。
 
-#fig("11.14", [电容器的损耗角 $delta_e$], image("../figures/fig11.14.png", width: 40%))
+#fig("11.14", [电容器的损耗角 $delta_e$], image("../figures/fig11.14.svg", width: 40%))
 
-#fig("11.15", [电容器的不同外形。由 Würth Elektronik GmbH 提供], image("../figures/fig11.15.png", width: 78%))
+#fig("11.15", [电容器的不同外形。由 Würth Elektronik GmbH 提供], image("../figures/fig11.15.svg", width: 78%))
 
 对于容值 $< 100$ µF 的情况，多层陶瓷电容器（MLCC）在大多数情况下是最佳选择。MLCC 具有极小的 ESR 和 ESL，价格低廉、精度高、坚固、长期稳定，并提供小封装（例如 SMT 封装 0201、0402）。但 MLCC 也有缺点，必须加以考虑 [10]：
 
-#fig("11.16", [0402 外壳 C0G SMT 电容器（1 pF、10 pF、100 pF、1 nF）的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.16.png", width: 76%))
+#fig("11.16", [0402 外壳 C0G SMT 电容器（1 pF、10 pF、100 pF、1 nF）的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.16.svg", width: 76%))
 
 #blist((
   [#strong[温度降额。] MLCC 的电容随温度 $T$ [°C] 变化。],
@@ -381,9 +381,9 @@
   [#strong[III 类。] Y5V、Z5V 等介电材料的介电常数 $epsilon'_r$ 最大，但 Z5U（$10$ °C 至 $+85$ °C）的电容可变化 $+22%$ 至 $-56%$，Y5V（$-30$ °C 至 $+85$ °C）甚至可达 $+22%$ 至 $-82%$。],
 ))
 
-#tab("11.2", [I 类陶瓷电容器类型。例如 C0G：$plus.minus 30$ ppm/K，U2J：$-750$ ppm/K $plus.minus 120$ ppm/K [10]], image("../figures/tab11.2.png", width: 62%))
+#tab("11.2", [I 类陶瓷电容器类型。例如 C0G：$plus.minus 30$ ppm/K，U2J：$-750$ ppm/K $plus.minus 120$ ppm/K [10]], image("../figures/tab11.2.svg", width: 62%))
 
-#tab("11.3", [II 类与 III 类陶瓷电容器类型 [10]。例如 X7R：$-55$ °C 至 $+125$ °C 内 $plus.minus 15%$，Z5U：$+10$ °C 至 $+85$ °C 内 $22%$ 至 $-56%$], image("../figures/tab11.3.png", width: 86%))
+#tab("11.3", [II 类与 III 类陶瓷电容器类型 [10]。例如 X7R：$-55$ °C 至 $+125$ °C 内 $plus.minus 15%$，Z5U：$+10$ °C 至 $+85$ °C 内 $22%$ 至 $-56%$], image("../figures/tab11.3.svg", width: 86%))
 
 #blist((
   [#strong[电压降额。] I 类介电材料无电压降额效应（即 C0G（NP0）或 U2J 电容器的电容不随所加直流电压变化）。但 II 类和 III 类在施加直流电压时额定电容显著下降（最多 $-90%$，见图 11.17a）。施加交流电压时情况不同。电容器电容通常规定在 1 Vrms 下。II 类和 III 类 MLCC 在施加合理范围内的交流电压时电容增大，而在小交流电压幅值下减小（例如 10 mV 时 $-10%$）。若施加足够高的交流电压，最终会像直流电压一样使电容下降。外壳尺寸越小，电容下降越快（见图 11.17b）。],
@@ -391,11 +391,11 @@
   [#strong[频率。] I 类介电材料电容不随频率变化。相反，II 类和 III 类介电材料的电容与频率有关（见图 11.19）。],
 ))
 
-#fig("11.17", [MLCC 的直流偏压降额。(a) MLCC 直流偏压降额与介电材料的关系。具体数值会变化。(b) MLCC 直流偏压降额与外壳尺寸的关系。具体数值会变化], image("../figures/fig11.17.png", width: 62%))
+#fig("11.17", [MLCC 的直流偏压降额。(a) MLCC 直流偏压降额与介电材料的关系。具体数值会变化。(b) MLCC 直流偏压降额与外壳尺寸的关系。具体数值会变化], image("../figures/fig11.17.svg", width: 62%))
 
-#fig("11.18", [MLCC 的典型老化。具体数值可能变化], image("../figures/fig11.18.png", width: 60%))
+#fig("11.18", [MLCC 的典型老化。具体数值可能变化], image("../figures/fig11.18.svg", width: 60%))
 
-#fig("11.19", [信号频率引起的 MLCC 典型电容降额。具体数值会变化], image("../figures/fig11.19.png", width: 60%))
+#fig("11.19", [信号频率引起的 MLCC 典型电容降额。具体数值会变化], image("../figures/fig11.19.svg", width: 60%))
 
 由以上各点得出结论：每当需要稳定电容 $C$ [F] 时，应使用 I 类 MLCC（例如滤波器应用中的 NP0、C0G）。另一点要记住：II 类和 III 类 MLCC 的电容 $C$ [F] 是温度 $T$ [°C]、直流电压 $V$ [V]、时间（老化）$t$ [h] 和频率 $f$ [Hz] 的函数。尽管如此，II 类和 III 类 MLCC 也有其用武之地。例如 X7R 电容器常用于 PCB 设计中的去耦，因为相同封装尺寸下 X7R 提供比 I 类电容器更高的标称电容 $C$ [F]。
 
@@ -416,13 +416,13 @@
 
 非理想电感器的简化等效电路模型见图 11.20。理想电感 $L$ [H] 受绕组电容 $C_p$ [F] 和绕组导体的欧姆串联电阻 $R_s$ [Ω] 影响。$R_p$ [Ω] 表示磁芯损耗，对于非磁性磁芯（用空气代替磁芯）可忽略。
 
-#fig("11.20", [电感器的简化高频等效电路 [4, 5]。(a) 空心电感器。(b) 磁芯电感器], image("../figures/fig11.20.png", width: 72%))
+#fig("11.20", [电感器的简化高频等效电路 [4, 5]。(a) 空心电感器。(b) 磁芯电感器], image("../figures/fig11.20.svg", width: 72%))
 
 非理想电感器的阻抗 $Z$ [Ω]（图 11.21）可写为：
 
 #eqn("11.24", $ Z = (R_s + j omega L)/(1 - omega^2 L C_p + j omega R_s C_p), quad R_p "忽略" $)
 
-#fig("11.21", [高频下电感器的阻抗（简化）], image("../figures/fig11.21.png", width: 64%))
+#fig("11.21", [高频下电感器的阻抗（简化）], image("../figures/fig11.21.svg", width: 64%))
 
 #eqn("11.25", $ Z = (R_s + j omega L)/(1 + R_s/R_p - omega^2 L C_p + j omega (L/R_p + R_s C_p)), quad R_p "计入" $)
 
@@ -461,7 +461,7 @@
 
 作为电感器非理想行为的例子，图 11.22 给出棒状电感器的频率相关阻抗 $|Z|$ [Ω] 和电流相关电感 $L$ [H]。
 
-#fig("11.22", [Würth Elektronik 滤波电感 7847121060 的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.22.png", width: 64%))
+#fig("11.22", [Würth Elektronik 滤波电感 7847121060 的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.22.svg", width: 64%))
 
 引入复磁导率（图 11.23）：
 
@@ -477,7 +477,7 @@
 
 我们可以把理想自感 $L$ [H] 与磁芯材料的磁损耗 $R_"ml"$ [Ω] 分离开来。这一概念适用于所有类型的电感器和铁氧体。现在可写为：
 
-#fig("11.23", [电感器的典型频率响应及其复磁导率 $mu = mu' - j mu''$ 与阻抗 $|Z|$ [5]], image("../figures/fig11.23.png", width: 62%))
+#fig("11.23", [电感器的典型频率响应及其复磁导率 $mu = mu' - j mu''$ 与阻抗 $|Z|$ [5]], image("../figures/fig11.23.svg", width: 62%))
 
 #eqn("11.28", $ Z = j omega mu L_0 = j omega L_0 (mu' - j mu'') = R_"ml" + j X_"ind" $)
 #eqn("11.29", $ R_"ml" = omega L_0 mu'', quad "磁损耗分量" $)
@@ -495,7 +495,7 @@
 
 图 11.24 给出忽略欧姆损耗 $R_s$ [Ω] 和电容寄生 $C_p$ [F] 时电感器的等效电路。
 
-#fig("11.24", [只考虑磁损耗、忽略欧姆损耗和绕组电容时电感器的等效电路], image("../figures/fig11.24.png", width: 50%))
+#fig("11.24", [只考虑磁损耗、忽略欧姆损耗和绕组电容时电感器的等效电路], image("../figures/fig11.24.svg", width: 50%))
 
 该装置的损耗角正切 $tan(delta_m)$ 为：
 
@@ -523,7 +523,7 @@
 
 理想电感器有 $Q = infinity$（无损耗）。但对于 EMC 应用，高 $Q$ 值并不总是首选（除非用作滤波器），因为这意味着电感器损耗低、自感 $L$ [H] 高。大多数 EMC 应用要求在宽频率范围内具有高损耗、在关注频率范围内 $Q$ 通常 $< 3$ 的电感器 [5]。这直接引向下一节 11.5 关于铁氧体磁珠的内容。
 
-#fig("11.25", [电感器的损耗角 $delta_m$], image("../figures/fig11.25.png", width: 38%))
+#fig("11.25", [电感器的损耗角 $delta_m$], image("../figures/fig11.25.svg", width: 38%))
 
 #h2[11.5　铁氧体磁珠]
 
@@ -549,9 +549,9 @@
 
 图 11.27 给出卡扣式电缆铁氧体磁珠的简化高频等效电路。自感 $L$ [H] 和磁损耗取决于信号频率 $f$ [Hz]。损耗建模为电阻 $R$ [Ω]。磁珠材料可用复磁导率表征 [13]：
 
-#fig("11.26", [卡扣式电缆铁氧体磁珠。由 Würth Elektronik GmbH 提供], image("../figures/fig11.26.png", width: 74%))
+#fig("11.26", [卡扣式电缆铁氧体磁珠。由 Würth Elektronik GmbH 提供], image("../figures/fig11.26.svg", width: 74%))
 
-#fig("11.27", [卡扣式电缆铁氧体磁珠的简化高频等效电路 [13]], image("../figures/fig11.27.png", width: 44%))
+#fig("11.27", [卡扣式电缆铁氧体磁珠的简化高频等效电路 [13]], image("../figures/fig11.27.svg", width: 44%))
 
 #eqn("11.33", $ mu(f) = mu'(f) - j mu''(f) $)
 
@@ -579,7 +579,7 @@
 
 典型卡扣式电缆铁氧体磁珠在 $f > 100$ MHz 时可预期给出约 100 Ω 量级的阻抗。图 11.28 给出卡扣式铁氧体的阻抗 $|Z|$ [Ω] 与信号频率 $f$ [Hz] 的关系。铁氧体磁珠的阻抗取决于：
 
-#fig("11.28", [Würth Elektronik 卡扣式铁氧体磁珠 74271733 的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.28.png", width: 64%))
+#fig("11.28", [Würth Elektronik 卡扣式铁氧体磁珠 74271733 的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.28.svg", width: 64%))
 
 #blist((
   [#strong[频率。] 图 11.28 给出卡扣式铁氧体的典型频率响应。],
@@ -593,9 +593,9 @@
 
 片式铁氧体磁珠的简化高频等效电路见图 11.30。$R_"DC"$ [Ω] 表示直流串联电阻，$L$ [H] 表示电感，$C_p$ [F] 表示寄生电容，$R_"AC"$ [Ω] 表示高频下的预期损耗。图 11.31 给出 PCB 安装铁氧体磁珠的典型频率响应：
 
-#fig("11.29", [SMT 片式铁氧体磁珠。由 Würth Elektronik GmbH 提供。(a) 不同外形。(b) 片式铁氧体磁珠的内部结构。左：WE-CBF。右：WE-CBF HF（因低 $C_p$ 而针对高频应用优化）], image("../figures/fig11.29.png", width: 74%))
+#fig("11.29", [SMT 片式铁氧体磁珠。由 Würth Elektronik GmbH 提供。(a) 不同外形。(b) 片式铁氧体磁珠的内部结构。左：WE-CBF。右：WE-CBF HF（因低 $C_p$ 而针对高频应用优化）], image("../figures/fig11.29.svg", width: 74%))
 
-#fig("11.30", [SMT 铁氧体片式磁珠的高频等效电路], image("../figures/fig11.30.png", width: 42%))
+#fig("11.30", [SMT 铁氧体片式磁珠的高频等效电路], image("../figures/fig11.30.svg", width: 42%))
 
 #blist((
   [$< f_r$：从直流到谐振频率 $f_r$ [Hz]，片式铁氧体磁珠呈感性。],
@@ -611,9 +611,9 @@ PCB 安装铁氧体磁珠的非理想行为包括：
   [#strong[直流偏置电流影响。] 铁氧体磁珠的阻抗 $|Z|$ [Ω] 随直流偏置电流 $I$ [A] 增大而降低（见图 11.32a），因为磁珠磁芯材料趋于饱和，导致电感 $L$ [H] 下降。],
 ))
 
-#fig("11.31", [EMI 抑制片式铁氧体磁珠 Würth Elektronik 74269244182 的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.31.png", width: 64%))
+#fig("11.31", [EMI 抑制片式铁氧体磁珠 Würth Elektronik 74269244182 的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.31.svg", width: 64%))
 
-#fig("11.32", [铁氧体磁珠的非理想行为。由 Würth Elektronik GmbH 提供 [1]。(a) Würth WE-CBF 742861160 的阻抗 $|Z|$ [Ω] 与直流偏置电流 $I$ [A] 的关系。(b) Würth WE-CBF 742792040 的阻抗 $|Z|$ [Ω] 与温度 $T$ [°C] 的关系], image("../figures/fig11.32.png", width: 54%))
+#fig("11.32", [铁氧体磁珠的非理想行为。由 Würth Elektronik GmbH 提供 [1]。(a) Würth WE-CBF 742861160 的阻抗 $|Z|$ [Ω] 与直流偏置电流 $I$ [A] 的关系。(b) Würth WE-CBF 742792040 的阻抗 $|Z|$ [Ω] 与温度 $T$ [°C] 的关系], image("../figures/fig11.32.svg", width: 54%))
 
 #h2[11.6　共模扼流圈]
 
@@ -642,7 +642,7 @@ PCB 安装铁氧体磁珠的非理想行为包括：
   ([$omega$], [$2 pi f$ = 信号频率 [rad/s]]),
 ))
 
-#fig("11.33", [共模扼流圈。(a) 共模扼流圈的共模阻抗。(b) 共模扼流圈的差模阻抗。(c) 共模扼流圈符号。(d) 共模扼流圈的高频等效电路], image("../figures/fig11.33.png", width: 68%))
+#fig("11.33", [共模扼流圈。(a) 共模扼流圈的共模阻抗。(b) 共模扼流圈的差模阻抗。(c) 共模扼流圈符号。(d) 共模扼流圈的高频等效电路], image("../figures/fig11.33.svg", width: 68%))
 
 现在假设共模电流 $I_"CM"$ [A] 均分流过共模扼流圈的两个线圈（$I_(1"CM") = I_(2"CM") = I_"CM"\/2$），且线圈自感等于互感（$L_1 = L_2 = M_(12) = M_(21)$；见图 11.34a），则每个线圈的共模阻抗为：
 
@@ -659,7 +659,7 @@ PCB 安装铁氧体磁珠的非理想行为包括：
   ([$omega$], [$2 pi f$ = 信号频率 [rad/s]]),
 ))
 
-#fig("11.34", [共模电流 $I_"CM"$ 与差模电流 $I_"DM"$ 的共模扼流圈模型 [13]。忽略寄生电容（$C_p$、$C_(12)$）和损耗（$R_s$、$R_p$）。(a) $I_"CM"$ = 共模电流。(b) $I_"DM"$ = 差模电流], image("../figures/fig11.34.png", width: 62%))
+#fig("11.34", [共模电流 $I_"CM"$ 与差模电流 $I_"DM"$ 的共模扼流圈模型 [13]。忽略寄生电容（$C_p$、$C_(12)$）和损耗（$R_s$、$R_p$）。(a) $I_"CM"$ = 共模电流。(b) $I_"DM"$ = 差模电流], image("../figures/fig11.34.svg", width: 62%))
 
 式 11.38 和式 11.39 说明了为什么共模扼流圈对共模电流具有高阻抗。另一方面，理想共模扼流圈（$L_1 = L_2 = M_(12) = M_(21)$；见图 11.34b）完全不影响差模电流：
 
@@ -678,9 +678,9 @@ PCB 安装铁氧体磁珠的非理想行为包括：
 
 图 11.35 给出共模扼流圈的不同外形，图 11.36 给出共模扼流圈的典型频率响应。
 
-#fig("11.35", [作为市电电源线滤波器或低压信号接口的共模扼流圈的不同外形。由 Würth Elektronik GmbH 提供], image("../figures/fig11.35.png", width: 58%))
+#fig("11.35", [作为市电电源线滤波器或低压信号接口的共模扼流圈的不同外形。由 Würth Elektronik GmbH 提供], image("../figures/fig11.35.svg", width: 58%))
 
-#fig("11.36", [Würth 共模线路滤波器 744230121 的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.36.png", width: 66%))
+#fig("11.36", [Würth 共模线路滤波器 744230121 的阻抗 $|Z|$ [Ω] 与频率 $f$ [Hz] 的关系。由 Würth Elektronik GmbH 提供], image("../figures/fig11.36.svg", width: 66%))
 
 共模扼流圈不仅影响共模信号，也影响差模信号（见图 11.36）。
 
@@ -716,9 +716,9 @@ PCB 安装铁氧体磁珠的非理想行为包括：
   [#strong[阻抗匹配。] 巴伦还可用于在不同系统阻抗之间变换。换言之，巴伦是阻抗匹配元件。],
 ))
 
-#fig("11.37", [巴伦。(a) 电压模式巴伦。(b) 自耦变压器巴伦非电气隔离，仅用一个绕组工作。(c) 电流模式巴伦], image("../figures/fig11.37.png", width: 66%))
+#fig("11.37", [巴伦。(a) 电压模式巴伦。(b) 自耦变压器巴伦非电气隔离，仅用一个绕组工作。(c) 电流模式巴伦], image("../figures/fig11.37.svg", width: 66%))
 
-#fig("11.38", [具有 1.5 kV 电气隔离的 10BASE-T1 与 100BASE-T1 单对以太网（SPE）接口及 Würth 巴伦 WE-STST 74930000。由 Würth Elektronik GmbH 提供], image("../figures/fig11.38.png", width: 58%))
+#fig("11.38", [具有 1.5 kV 电气隔离的 10BASE-T1 与 100BASE-T1 单对以太网（SPE）接口及 Würth 巴伦 WE-STST 74930000。由 Würth Elektronik GmbH 提供], image("../figures/fig11.38.svg", width: 58%))
 
 巴伦的应用和用例非常广泛，因此难以给出确定的一组需关注的特性。首先要确定的是需要电压巴伦、电流巴伦还是仅有一个线圈的自耦变压器巴伦。如果 unsure 需要哪种巴伦，可查找最贴近您应用的应用笔记，并从其中描述的方案入手。
 
@@ -740,13 +740,13 @@ PCB 安装铁氧体磁珠的非理想行为包括：
 
 压敏电阻的高频等效电路见图 11.39。串联电感 $L_s$ [H] 表示压敏电阻的端子电感（约 1 nH/mm），串联电阻 $R_s$ [Ω] 表示端子电阻（几 mΩ），并联电容 $C_p$ [F] 表示晶界电容（10 pF 至 10 nF），并联电阻 $R_p$ [Ω] 表示晶界电阻（几 MΩ），最后 $R_"Var"$ [Ω] 表示理想压敏电阻（0 Ω 至 ∞）（图 11.40）。
 
-#fig("11.39", [压敏电阻的等效电路 [5]], image("../figures/fig11.39.png", width: 44%))
+#fig("11.39", [压敏电阻的等效电路 [5]], image("../figures/fig11.39.svg", width: 44%))
 
-#fig("11.40", [压敏电阻的不同外形。由 Würth Elektronik GmbH 提供], image("../figures/fig11.40.png", width: 44%))
+#fig("11.40", [压敏电阻的不同外形。由 Würth Elektronik GmbH 提供], image("../figures/fig11.40.svg", width: 44%))
 
 图 11.41b 给出压敏电阻的非线性双向电流—电压特性，图 11.42 给出压敏电阻数据手册中提取的数据。在击穿电压 $V_"BR"$ [V] 或压敏电压 $V_"Var"$ [V] 处，压敏电阻从绝缘状态变为导通状态。通常击穿电压规定在 1 mA 直流电流下。理想情况下，只要 VDR 两端电压小于击穿电压 $V_"BR"$ [V]，VDR 就阻断一切电流；一旦大于 $V_"BR"$ [V]，电压便不再升高，且可有无限大电流流过 VDR。
 
-#fig("11.41", [压敏电阻（VDR）。(a) 压敏电阻的原理符号，常用字母 U 代替字母 V。(b) ZnO 与 SiC 压敏电阻的电流 $I$ [A] 与电压 $V$ [V] 的关系。ZnO VDR 属于金属氧化物压敏电阻（MOV）类别，最为常见], align(center, grid(columns: 2, gutter: 8pt, image("../figures/fig11.41a.png", width: 58%), image("../figures/fig11.41b.png", width: 90%))))
+#fig("11.41", [压敏电阻（VDR）。(a) 压敏电阻的原理符号，常用字母 U 代替字母 V。(b) ZnO 与 SiC 压敏电阻的电流 $I$ [A] 与电压 $V$ [V] 的关系。ZnO VDR 属于金属氧化物压敏电阻（MOV）类别，最为常见], align(center, grid(columns: 2, gutter: 8pt, image("../figures/fig11.41a.svg", width: 58%), image("../figures/fig11.41b.svg", width: 90%))))
 
 遗憾的是现实并非完美，在设计中考虑压敏电阻时要注意以下几点：
 
@@ -761,7 +761,7 @@ PCB 安装铁氧体磁珠的非理想行为包括：
   [#strong[老化。] 如图 11.42 所示，VDR 表现出与其经历电流脉冲次数有关的老化效应。],
 ))
 
-#fig("11.42", [用于 230 VAC 应用的 Würth 压敏电阻 820442711E。由 Würth Elektronik GmbH 提供], image("../figures/fig11.42.png", width: 66%))
+#fig("11.42", [用于 230 VAC 应用的 Würth 压敏电阻 820442711E。由 Würth Elektronik GmbH 提供], image("../figures/fig11.42.svg", width: 66%))
 
 #h3[11.8.2　TVS 二极管]
 
@@ -776,9 +776,9 @@ PCB 安装铁氧体磁珠的非理想行为包括：
 
 图 11.44 给出双向 TVS 二极管的典型电流—电压曲线。TVS 二极管最基本的参数为：
 
-#fig("11.43", [TVS 二极管。(a) TVS 二极管的不同外形。由 Würth Elektronik GmbH 提供。(b) 左：单向 TVS 二极管。右：双向 TVS 二极管], align(center, grid(columns: 2, gutter: 10pt, image("../figures/fig11.43a.png", width: 95%), image("../figures/fig11.43b.png", width: 95%))))
+#fig("11.43", [TVS 二极管。(a) TVS 二极管的不同外形。由 Würth Elektronik GmbH 提供。(b) 左：单向 TVS 二极管。右：双向 TVS 二极管], align(center, grid(columns: 2, gutter: 10pt, image("../figures/fig11.43a.svg", width: 95%), image("../figures/fig11.43b.svg", width: 95%))))
 
-#fig("11.44", [双向 TVS 二极管的电流 $I$ [A] 与电压 $V$ [V] 关系], image("../figures/fig11.44.png", width: 44%))
+#fig("11.44", [双向 TVS 二极管的电流 $I$ [A] 与电压 $V$ [V] 关系], image("../figures/fig11.44.svg", width: 44%))
 
 #blist((
   [#strong[反向截止电压、反向工作电压。] 到反向工作电压 $V_"RWM"$ [V] 为止，抑制二极管没有显著导通。$V_"RWM"$ [V] 必须始终大于最大工作电压（考虑信号幅度的所有容差）。],
@@ -790,7 +790,7 @@ PCB 安装铁氧体磁珠的非理想行为包括：
   [#strong[插入损耗 IL。] 为高速接口设计的 TVS 二极管常在其数据手册中规定插入损耗 IL [dB]（见图 11.45）。],
 ))
 
-#fig("11.45", [用于 USB 3.1（10 GB/s）或 HDMI 2.0 等高速接口的 Würth TVS 二极管 824012823。由 Würth Elektronik GmbH 提供], image("../figures/fig11.45.png", width: 64%))
+#fig("11.45", [用于 USB 3.1（10 GB/s）或 HDMI 2.0 等高速接口的 Würth TVS 二极管 824012823。由 Würth Elektronik GmbH 提供], image("../figures/fig11.45.svg", width: 64%))
 
 #h2[11.9　撬棒器件]
 
@@ -805,17 +805,17 @@ PCB 安装铁氧体磁珠的非理想行为包括：
 
 本书不再深入讨论撬棒器件，因为对于市场上许多产品，所介绍的钳位器件——如压敏电阻和 TVS 二极管——与其他无源滤波元件如电容器的组合最为实用和经济。不过，气体放电管在天线和通信产品的防雷保护中非常受欢迎。
 
-#fig("11.46", [电压钳位与撬棒器件的电压脉冲响应], image("../figures/fig11.46.png", width: 64%))
+#fig("11.46", [电压钳位与撬棒器件的电压脉冲响应], image("../figures/fig11.46.svg", width: 64%))
 
-#fig("11.47", [典型撬棒器件的原理符号。(a) 晶闸管符号。(b) 专用 TVS 晶闸管（也称晶闸管浪涌保护器件 TSPD）的符号。(c) 二电极和三电极气体放电管（GDT）的符号], align(center, grid(columns: 3, gutter: 8pt, image("../figures/fig11.47a.png", width: 78%), image("../figures/fig11.47b.png", width: 92%), image("../figures/fig11.47c.png", width: 92%))))
+#fig("11.47", [典型撬棒器件的原理符号。(a) 晶闸管符号。(b) 专用 TVS 晶闸管（也称晶闸管浪涌保护器件 TSPD）的符号。(c) 二电极和三电极气体放电管（GDT）的符号], align(center, grid(columns: 3, gutter: 8pt, image("../figures/fig11.47a.svg", width: 78%), image("../figures/fig11.47b.svg", width: 92%), image("../figures/fig11.47c.svg", width: 92%))))
 
 #h2[11.10　小结]
 
 表 11.4 汇总本章介绍的元器件，表 11.5 给出瞬态抑制器件的详细比较。
 
-#tab("11.4", [导体、电阻器、电容器、电感器、铁氧体磁珠和共模扼流圈的高频响应汇总], image("../figures/tab11.4.png", width: 86%))
+#tab("11.4", [导体、电阻器、电容器、电感器、铁氧体磁珠和共模扼流圈的高频响应汇总], image("../figures/tab11.4.svg", width: 86%))
 
-#tab("11.5", [瞬态抑制器件及其典型特性与应用汇总 [5, 12]], image("../figures/tab11.5.png", width: 96%))
+#tab("11.5", [瞬态抑制器件及其典型特性与应用汇总 [5, 12]], image("../figures/tab11.5.svg", width: 96%))
 
 #h2[参考文献]
 

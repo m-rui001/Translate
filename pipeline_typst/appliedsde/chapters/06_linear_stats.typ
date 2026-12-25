@@ -193,9 +193,9 @@
 #eqn("6.64", $ bold(C)(t, s) = bold(Psi)(t, s) bold(P)(s). $)
 
 由上述推导，协方差函数可写为
-#eqn("6.65", $ bold(C)(t, s) = cases(bold(P)(t) bold(Psi)^T (s, t), "若" t < s, bold(Psi)(t, s) bold(P)(s), "若" t >= s). $)
+#eqn("6.65", $ bold(C)(t, s) = cases(bold(P)(t) bold(Psi)^T (s, t) & "若" t < s, bold(Psi)(t, s) bold(P)(s) & "若" t >= s). $)
 在 LTI 情形下，$bold(Psi)(t, s) = exp((t - s) bold(F))$，因此
-#eqn("6.66", $ bold(C)(t, s) = cases(bold(P)(t) exp((s - t) bold(F))^T, "若" t < s, exp((t - s) bold(F)) bold(P)(s), "若" t >= s). $)
+#eqn("6.66", $ bold(C)(t, s) = cases(bold(P)(t) exp((s - t) bold(F))^T & "若" t < s, exp((t - s) bold(F)) bold(P)(s) & "若" t >= s). $)
 
 == 线性 SDE 的稳态解
 
@@ -216,7 +216,7 @@
 无需再用矩阵分式来计算 $bold(Sigma)(Delta t)$。
 
 把稳态协方差函数 $bold(P)(t) = bold(P)_infinity$ 代入式 (6.66)，即可得到稳态时的协方差函数。结果表明，协方差函数不显式依赖时间 $t$ 与 $s$，而只依赖于差 $s - t$。于是令 $tau = s - t$，稳态协方差函数成为
-#eqn("6.72", $ bold(C)(tau) = cases(bold(P)_infinity exp(-bold(F) tau)^T, "若" tau > 0, exp(bold(F) tau) bold(P)_infinity, "若" tau <= 0), $)
+#eqn("6.72", $ bold(C)(tau) = cases(bold(P)_infinity exp(-bold(F) tau)^T & "若" tau > 0, exp(bold(F) tau) bold(P)_infinity & "若" tau <= 0), $)
 这里只写成了单变量 $tau$ 的函数。下一节将继续沿用这种略微滥用的记号。这个函数有时称为自协方差函数，这里也简单称之为协方差函数。
 
 #example("6.8", "Ornstein–Uhlenbeck 模型的稳态解", [
@@ -225,7 +225,7 @@
 的稳态解，其中 $lambda > 0$，布朗运动 $beta$ 的扩散常数 $q > 0$。稳态方差由
 #eqn("6.74", $ (dif P)/(dif t) = -2 lambda P + sigma^2 q = 0 $)
 给出，得 $P = (sigma^2 q)/(2 lambda)$；协方差函数为
-#eqn("6.75", $ C(tau) = cases((sigma^2 q)/(2 lambda) exp(-lambda tau), "若" tau >= 0, (sigma^2 q)/(2 lambda) exp(lambda tau), "若" tau < 0), $)
+#eqn("6.75", $ C(tau) = cases((sigma^2 q)/(2 lambda) exp(-lambda tau) & "若" tau >= 0, (sigma^2 q)/(2 lambda) exp(lambda tau) & "若" tau < 0), $)
 也可简写为
 #eqn("6.76", $ C(tau) = (sigma^2 q)/(2 lambda) exp(-lambda abs(tau)). $)
 ])

@@ -28,7 +28,7 @@
 #heading(level: 2, outlined: true, bookmarked: true)[5.2　实矩阵变量 Gamma 密度]
 
 由 (5.1.3)，可定义形状参数为 $alpha$ 的实矩阵变量 gamma 密度：
-#eqn("5.2.1", $ f_1 (X) = cases(|X|^(alpha - (p+1)/2) e^(-"tr"(X))/Gamma_p (alpha) & X > O, "Re"(alpha) > (p - 1)/2, 0 & "其他".) $)
+#eqn("5.2.1", $ f_1 (X) = cases(|X|^(alpha - (p+1)/2) e^(-"tr"(X))/Gamma_p (alpha) & (X > O, "Re"(alpha) > (p - 1)/2), 0 & "其他".) $)
 
 #exmp("5.2.1")[设 $X = mat(x_11, x_12; x_12, x_22)$，$tilde(X) = mat(x_1, x_2 + i y_2; x_2 - i y_2, x_3)$，其中 $x_11, x_12, x_22, x_1, x_2, y_2, x_3$ 为实标量变量，$x_22 > 0$，$x_11 x_22 - x_12^2 > 0$（$X$ 正定条件），$x_1 > 0$，$x_3 > 0$，$x_1 x_3 - (x_2^2 + y_2^2) > 0$（$tilde(X)$ Hermitian 正定条件）。计算下列积分：(1) $delta_1 = integral_(X > O) e^(-(x_11 + x_22)) d x_11 d d x_12 d d x_22$；(2) $delta_2 = integral_(tilde(X) > O) e^(-(x_1 + x_3)) d x_1 d d(x_2 + i y_2) d d x_3$；(3) $delta_3 = integral_(X > O) |X| e^(-(x_11 + x_22)) d x_11 d d x_12 d d x_22$；(4) $delta_4 = integral_(tilde(X) > O) |det(tilde(X))|^2 e^(-(x_1 + x_3)) d x_1 d d(x_2 + i y_2) d d x_3$。]
 
@@ -44,7 +44,7 @@
 由此得到恒等式
 #eqn("5.2.3", $ |B|^(-alpha) equiv 1/(Gamma_p (alpha)) integral_(X > O) |X|^(alpha - (p+1)/2) e^(-"tr"(B X)) d X, quad B > O, "Re"(alpha) > (p - 1)/2, $)
 以及两参数实矩阵变量 gamma 密度
-#eqn("5.2.4", $ f(X) = cases(|B|^alpha/Gamma_p (alpha) |X|^(alpha - (p+1)/2) e^(-"tr"(B X)) & X > O, B > O, "Re"(alpha) > (p - 1)/2, 0 & "其他".) $)
+#eqn("5.2.4", $ f(X) = cases(|B|^alpha/Gamma_p (alpha) |X|^(alpha - (p+1)/2) e^(-"tr"(B X)) & (X > O, B > O, "Re"(alpha) > (p - 1)/2), 0 & "其他".) $)
 
 #heading(level: 3, outlined: true, bookmarked: true)[5.2.1　实矩阵变量 gamma 分布的 mgf]
 
@@ -69,13 +69,13 @@
 设 $tilde(X) = tilde(X)^* > O$ 为 $p times p$ Hermitian 正定矩阵。其对角元为实数，故 $"tr"(tilde(X))$ 为实数；$|det(tilde(X))|^(alpha - p) e^(-"tr"(tilde(X)))$ 为 $tilde(X)$ 的实值标量函数。定义
 #eqn("5.2a.1", $ Gamma_tilde_p (alpha) = integral_(tilde(X) > O) |det(tilde(X))|^(alpha - p) e^(-"tr"(tilde(X))) d tilde(X), $)
 由 (5.1a.3) 给出其两个表示。复 $p times p$ 矩阵变量 gamma 密度为
-#eqn("5.2a.2", $ tilde(f)_1 (tilde(X)) = cases(1/Gamma_tilde_p (alpha) |det(tilde(X))|^(alpha - p) e^(-"tr"(tilde(X))) & tilde(X) > O, "Re"(alpha) > p - 1, 0 & "其他".) $)
+#eqn("5.2a.2", $ tilde(f)_1 (tilde(X)) = cases(1/Gamma_tilde_p (alpha) |det(tilde(X))|^(alpha - p) e^(-"tr"(tilde(X))) & (tilde(X) > O, "Re"(alpha) > p - 1), 0 & "其他".) $)
 例如 $p = 2$ 时 $tilde(X) = mat(x_1, x_2 + i y_2; x_2 - i y_2, x_3)$，$det(tilde(X)) = x_1 x_3 - (x_2^2 + y_2^2)$，$|det(tilde(X))| = x_1 x_3 - (x_2^2 + y_2^2)$，$Gamma_tilde_2 (alpha) = pi Gamma(alpha) Gamma(alpha - 1)$，密度为 $[x_1 x_3 - (x_2^2 + y_2^2)]^(alpha - 2) e^(-(x_1 + x_3))/(pi Gamma(alpha) Gamma(alpha - 1))$。
 
 对 $p times p$ 参数矩阵 $tilde(B) > O$，有恒等式
 #eqn("5.2a.3", $ |det(tilde(B))|^(-alpha) equiv 1/(Gamma_tilde_p (alpha)) integral_(tilde(X) > O) |det(tilde(X))|^(alpha - p) e^(-"tr"(tilde(B) tilde(X))) d tilde(X), quad "Re"(alpha) > p - 1, $)
 及两参数复矩阵变量 gamma 密度
-#eqn("5.2a.4", $ tilde(f)(tilde(X)) = cases(|det(tilde(B))|^alpha/Gamma_tilde_p (alpha) |det(tilde(X))|^(alpha - p) e^(-"tr"(tilde(B) tilde(X))) & tilde(B) > O, tilde(X) > O, "Re"(alpha) > p - 1, 0 & "其他".) $)
+#eqn("5.2a.4", $ tilde(f)(tilde(X)) = cases(|det(tilde(B))|^alpha/Gamma_tilde_p (alpha) |det(tilde(X))|^(alpha - p) e^(-"tr"(tilde(B) tilde(X))) & (tilde(B) > O, tilde(X) > O, "Re"(alpha) > p - 1), 0 & "其他".) $)
 
 #heading(level: 3, outlined: true, bookmarked: true)[5.2a.1　复矩阵变量 gamma 分布的 mgf]
 

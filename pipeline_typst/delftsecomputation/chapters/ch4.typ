@@ -169,7 +169,7 @@ $Y without X={x | W(x) and not L(x)}$（明智但不幸运的人）。
 $P(A) = {X | X subset.eq A}$。
 例如 $A={a,b}$ 时，$A$ 的子集为 $emptyset,{a},{b},{a,b}$，故 $P(A)={emptyset,{a},{b},{a,b}}$，有四个元素。由于空集是任何集合的子集，空集是任何集合幂集的元素：$emptyset subset.eq A$ 且 $emptyset in P(A)$。$P(emptyset)={emptyset}$；集合 ${emptyset}$ 不是空集，它含一个元素 $emptyset$。
 
-#aside(kind: "人物", color: rgb("#5b3a8c"), img: "russell.png", img-w: 28mm)[
+#aside(kind: "人物", color: rgb("#5b3a8c"), img: "russell.svg", img-w: 28mm)[
   伯特兰·罗素（1872–1970）是二十世纪英国思想界的重要人物，哲学家、数学家、历史学家、社会批评家和政治活动家，诺贝尔奖得主。他与怀特海合写《数学原理》，试图为数学建立逻辑基础。他的工作对计算机科学影响深远，包括逻辑、集合论以及类型系统的开端。
 ]
 

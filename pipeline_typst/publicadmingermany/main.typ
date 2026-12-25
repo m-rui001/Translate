@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
@@ -10,7 +11,7 @@
   title: ("德国公共行政",),
   orig: "Public Administration in Germany",
   tags: "公共行政 · 治理 · 德国 · 制度",
-  authors: "Sabine Kuhlmann 等　编",
+  authors: "萨宾·库尔曼　伊莎贝拉·普罗勒　迪特·希曼克　扬·齐科　编",
   authors_orig: "Kuhlmann · Proeller · Schimanke · Ziekow (Eds.)",
   pub: "Palgrave Macmillan　·　2021",
   foot: "开放获取 · CC BY 4.0",

@@ -101,17 +101,17 @@
     #line(length: 100%, stroke: 0.5pt + luma(150))
   ]
 }
-#show heading.where(level: 3): it => block(above: 1.1em, below: 0.65em, width: 100%)[
+#show heading.where(level: 3): it => block(above: 1.1em, below: 0.8em, width: 100%)[
   #set par(justify: false, leading: 0.8em, first-line-indent: 0pt)
   #text(font: ("Noto Sans SC", "Times New Roman"), size: 13.3pt, weight: "bold", it.body)
   #v(0.25em)
   #line(length: 100%, stroke: 0.45pt + luma(185))
 ]
-#show heading.where(level: 4): it => block(above: 0.95em, below: 0.5em, width: 100%)[
+#show heading.where(level: 4): it => block(above: 0.95em, below: 0.8em, width: 100%)[
   #set par(justify: false, leading: 0.8em, first-line-indent: 0pt)
   #text(font: ("Noto Sans SC", "Times New Roman"), size: 11.4pt, weight: "bold", it.body)
 ]
-#show heading.where(level: 5): it => block(above: 0.8em, below: 0.4em, width: 100%)[
+#show heading.where(level: 5): it => block(above: 0.8em, below: 0.8em, width: 100%)[
   #set par(justify: false, leading: 0.8em, first-line-indent: 0pt)
   #text(font: ("Noto Sans SC", "Times New Roman"), size: 10.7pt, weight: "bold", fill: luma(50), it.body)
 ]

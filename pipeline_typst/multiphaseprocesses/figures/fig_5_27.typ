@@ -19,7 +19,7 @@
 #let H = 540
 #let u = 16 / W
 #set page(width: 16cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 13pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 7pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -56,21 +56,21 @@
   "bbbbbbbbbbaeeeeeeebbba7777344444444444477777bbbbeeeeggggghhhggggeeeeabbbbbbbbbbfeeeeefbbbba777777778abbbbb",
   "a77777abbbbbbbbbbbbba777744444444444444447777bbbbeeeggggggggggggeeeebbbbbbbbbbbaefeebbbbbb77777777777abbbb",
   "877777777bbbbbbbbbb977744444431011113444443777bbbeeefggggggggggheeeefbbbbbbbbbbbbbbbbbbba77777777777777bbb",
-  "77777877778bbbbbbb77777444431110111110144444877bbbeeeggggggggggfeeeefbbbbbbbbbbbbbbbbbbb777777437777777777",
-  "777783877787799887788344430000000000000003343779bbfefhhggghggghfffffabbbbbababaabbbbbbb8778773433387787777",
-  "777444477787777777777444441211100000112111344777bbbeeeegggggggeeeeeebbbbbbbbbbbbbbbbbbb7777774444477777777",
-  "7744444447777777777743444101110000000001110444777bbbeeeegghgeeeeeeebbbbbbbbbbbbbbbbbbbb7777777434777777777",
-  "7444444444377777777744444111110000000000120344777bbbfeeeeefeeeeeeeebbbbbbbbbbbbbbbbbbbb7777777887777777744",
-  "44444444443777777773444431121000000000000200444777bbbeeeeefeeeefeebbbbbbbbbbbbbbbbbbbbb7777777777777777744",
-  "444443444434377777744444210220000000000000011443778bbbfeeefeeeeffbbbbbbbbbabbbbabbbbbbbb777777787777777744",
-  "444444444444447777444444310120000000000000011444777bbbbbeefeeeebbbbbbbbbbbbbbbbbbbbbbbbbb77777777777777744",
+  "77777877778bbbbbbbb77777444431110111110144444877bbbeeeggggggggggfeeeefbbbbbbbbbbbbbbbbbb777777437777777777",
+  "777783877787799887788344430000000000000003343779bbfefhhggghggghffffbbbbbababaabbbbbbb8778773433387787777",
+  "777444477787777777777444441211100000112111344777bbbeeeegggggggeeeeebbbbbbbbbbbbbbbbbbb7777774444477777777",
+  "77444444477777777777743444101110000000001110444777bbbeeeegghgeeeeebbbbbbbbbbbbbbbbbbbb77777774347777777777",
+  "7444444444377777777744444111110000000000120344777bbbfeeeeeeeeeeebbbbbbbbbbbbbbbbbbbb7777777887777777744",
+  "44444444443777777773444431121000000000000200444777bbbeeeeefeeeeeebbbbbbbbbbbbbbbbbbbbb77777777777777777744",
+  "444443444434377777744444210220000000000000011443778bbbfeeefeeeeffbbbbbbbbbbbbbbbbbbbbbb777777787777777744",
+  "444444444444447777444444310120000000000000011444777bbbbbeefeebbbbbbbbbbbbbbbbbbbbbbbbbb77777777777777744",
   "4444444444344444444444443111200000000000000114447777bbbbbbaebbbbbbbbbbbbbbbbbbbbbbbbbbbbbb8777787777777744",
-  "4444444444444444444444444111200000000000000113444777abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbabbb8777744",
-  "34444344443444443444434421011000000000000001024337778bbbbbabbbbabbbbbbbbbbabbbbabbbbbbbbbbabbbbabbba977774",
-  "87444444443444444444444432011000000000000001144447877bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbabbbbb87773",
-  "87777744444444444444444441011000000000000101144477887bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbabbbbbb7777",
+  "4444444444444444444444444111200000000000000113444777abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb8777744",
+  "34444344443444443444434421011000000000000001024337778bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbabbba977774",
+  "87444444443444444444444432011000000000000001144447877bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb87773",
+  "87777744444444444444444441011000000000000101144477887bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb7777",
   "87777777773444444444444441111100000000001101444477777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb777",
-  "87777777777344444444444441121110000000111104444777777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbabbbbbbb777",
+  "877777777773444444444444441121110000000111104444777777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb777",
   "abb9777777873443344443444000001011110010033444778779bbbbbbabbbba7778abbbbbabbbbabbbbbbbbbbabbbaafeababbb77",
   "bbbbba77777774444444444443111111111111134444777877bbbbbbbbbbbbb777777bbbbbbbbbbbbbbbbbbbbbbbbbbfeeebbbbb77",
   "bbbbbbbb7677774444444444443111111111334444377877bbbbbbbbbbbbbbb777777bbbbbbbbbbbbbbbbbbbbbbbbbefeeefbbbbb7",
@@ -93,14 +93,14 @@
   "bbbbbffeeefeeeeeeefbbabb877777334447787777abbbbbfeeeefefeefebbbab77777777abbbbeeegggggggghhhgggfefbbbbbbbb",
   "bbbbbbbbbefeeeeeeebbbbbb7777744444447777778bbbbbfeeeeeeeeefeebbbbb7777777bbbbbeeeggggggggggggggfeebbbbbb78",
   "abbbbbbbbbbbbbebbbbbbbb77777444444444777777bbbbbeeeeeeeeeefeebbbbb8777877bbbbbeeeegggggggggggggfeebbbbb777",
-  "878bbbbbbbbbbbbbbbbbbbb77774444444444777777bbbbbeeeeeeeeeefeefbbbbb787777bbbbbeeeegggggggggggggfeebbbbb777",
-  "87889abbbbabbbbbbbbbba8777344444444441777779bbbaeeeeefhhfefeeebabbba77777babbbefeehggggggghggghfeeabbba777",
-  "77777779bbbbbbbbbbbbb7777734444444444887777bbbbbeeeeegggggfeeeeabbbba7887bbbbbbfeeeeggggggggggefeebbbb9777",
-  "777778777bbbbbbbbbbb78777734444444444877778bbbbfeeeeggggggheeeeabbbbb7787bbbbbbfeeeeehgggggggfefeebbbb9777",
-  "7777777777abbbbbbbb77777773444444444777777abbbbfeeefgggggggeeeeebbbbbb787bbbbbbbeeeeeeefgghfeeeeefbbbb9777",
-  "77777777777bbbbbbb777777773444444477777778bbbbbeeeegggggggggeeeebbbbbbb77bbbbbbbbbeeeeeeeeeeeeefebbbbb9777",
+  "878bbbbbbbbbbbbbbbbbbbb77774444444444777777bbbbbeeeeeeeeefeefbbbbb787777bbbbbeeeegggggggggggggfeebbbbb777",
+  "87889abbbbabbbbbbbbbbba8777344444444441777779bbbaeeeeefhhfefeeeebabbba77777babbbefeehggggggghggghfeeabbba777",
+  "77777779bbbbbbbbbbbbbb77777344444444444887777bbbbbeeeeeegggggfeeeabbbba7887bbbbbbfeeeeggggggggggefeebbb9777",
+  "777778777bbbbbbbbbbbb78777734444444444877778bbbbfeeeeggggggheeeeabbbbb7787bbbbbbfeeeeehgggggggfeefeebbbb9777",
+  "7777777777abbbbbbbb777777734444444444777777abbbbfeeefgggggggeeeeebbbbbb787bbbbbbbeeeeeeeefgghfeeeeeefbbbb9777",
+  "77777777777bbbbbbbb777777773444444477777778bbbbbeeeegggggggggeeeebbbbbbbb77bbbbbbbbbeeeeeeeeeeeeeefebbbbb9777",
   "7777787777abbbbb877777777788343388777777aaabbafffehgghgggghgffffabbbbaba79abbbbabbbbffffffffffffabaaaba777",
-  "8799aabbbbbbbbb77777777777777788777777bbbbbbbeeeeegggggggggggeeeebbbbbbb777bbbbbbbbbbbbbbefeeebabbbbbbb777",
+  "8799aabbbbbbbbbb777777777777777788777777bbbbbbbeeeeegggggggggggeeeebbbbbbb777bbbbbbbbbbbbbbbefeeebabbbbbbb777",
   "bbbbbbbbbbbbbbb77877777777777777777bbbbbbbbbeeeeeggggggggggggeeeebbbbbbb777777babbbbbbbbbbbbbbbabbbbbbbbbb",
   "bbbbbabbbbabbbbb777777777777777abbbbbbbbbbaeeeeegggggggggggggeeeeebbbbbb77777777789aabbbbbbbbbbbbbbbbbbbbb",
   "bbbbbbbbbbabbbbb777877777777bbbbbbbbbbbbfeeeeeefgggggggggggggfefeebbbbbb777777777777777778abbbbabbbbbbbbbb",
@@ -114,7 +114,7 @@
   "ggggggggeeeeebbbbbbbbbbbbbfeeeeeeeeeegggggggghhhhhhhhhhhhhhgggggeeeeebbbbb77777744444444444444477777bbbbee",
   "hgggggggeefeebbbbbbbbbbbbbfeeeeeeeeeehggggggghhhhhhhhhhhhhhgggggeeeeebbbbb77777744444444444444477777bbbbeh",
   "hgggghgfeeffeabbbbbbbabbbafeffffeeeeehgggghghhhhhhhhh0hhhhhhgggheefefbbbbb97777834444444443444387778abbaff",
-  "9ggggggeeefeeebbbbbbbbbbbbfeeeeeeeeeeefgggggghhhhhhhhhhhhhhgggggeeeeebbbbba7777744444444444444487777bbbbfh",
+  "9ggggggeeefeeebbbbbbbbbbbbfeeeeeeeeeeeefgggggghhhhhhhhhhhhgggggeeeeebbbbba7777744444444444444487777bbbbfh",
   "gggggheeeefeeebbbbbbbbbbbbfeeeeeeeeeeeegggggghhhhhhhhhhhhhhgggggeeeeebbbbba7777774444444444444477777bbbbbe",
   "ggggefeeeefeeebbbbbbbbbbbbfeeeeeeeeeeeeegggggghhhhhhhhhhhhhggggfeeeeabbbbbb77777744444444444444777778bbbbb",
   "ggeeefeeeefeeebbbbbbbbbbbbbbeeeeeeeeeeeeegggggghhhhhhhhhhhgggggeeeeebbbbbba77777744444444444444777777abbbb",
@@ -128,20 +128,20 @@
   "bbb77777777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb977777778bbba777777744444444444444444444444",
   "bb7777777777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa7777777777777777777777744444444444434444444444",
   "a777777777878bbaabbbbabbbbabbbbaababbbba883899888999888887877778777777787877777887734344343344334444334443",
-  "7777777777877bbbbbbbbbbbbbbbbbbbbbbbbbb7777777787777777777777777777777777777777777744444444444444444774444",
-  "8777777777777bbbbbbbbbbbbbbbbbbbbbbbbbbb777777787777777777777777777777777777777777844444444444434477777777",
+  "7777777777877bbbbbbbbbbbbbbbbbbbbbbbbbb77777777877777777777777777777777777777777777744444444444444444774444",
+  "8777777777777bbbbbbbbbbbbbbbbbbbbbbbbbb777777787777777777777777777777777777777777844444444444434477777777",
   "7777777777877bbbbbbbbbbbbbbbbbbbbbbbbbbbb77777777777777777777777777777777777777777444444444444434477777777",
-  "8777787777779bbbbbbbbbbbbbbbbbbbbbbbbbbbbb7777777777777777777777777777778777777777444444444444434777777777",
-  "877778777788bbbbbbbbbabbbbabbbbbbbbbbabbbba777777777777777877778777777777787777777344344443444437777777778",
-  "777777777777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba77777777777777777777777777777777777777744444444444447777777777",
-  "77777777777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba7777777777777777777777777777777777777774444444444777777777778",
-  "77777777777bbbbbbbbbbbbbbbbbbbbbffeeebbbbbbbb777777777777777777777777777777777777777778444377777777778abbb",
-  "77777777777bbbbbbbbbbbbbbbbbbbffeeeeeffbbbbbbb7777777777777777787777777777777777777777777777777877789bbbbb",
-  "77777777778bbbbbbbbbbbbbbbbbfeeeeeeeeeeefbbbbbb8777777777779bbbba87777777777777777777777777777777abbbbbbbb",
-  "77777777779bbbbbbbbbbbbbbbbeeeeeeeeeeeeeebbbbbbb777777778bbbbbbbbb8777777777777777777777778799babbbbbbbbbb",
-  "77777777779bbbbbbbbbbbbbbbbeeeeeeeeeeeeeeeabbbbbbb7778bbbbbbbbbbbbb7777777777777777bbbbbbbbbbbbbbbbbbbbbbb",
-  "87777777779bbbbbbbbbbbbbbbbeeeeeeeeeffeeeeabbbbbbbbbbbbbbbbbbbbbbbb777777777777779bbbbbbbbbbbbbbbbbbbbbbee",
-  "88887878878baaaaaaaaaaaaaaaeeeeeeeee1haeeeabaabaaaaaaaaaaaabbaaaaaa77777888787788abbaaaaaaaaaaaaaaaaaaaeee",
+  "87777877777779bbbbbbbbbbbbbbbbbbbbbbbbbbbb777777777777777777777777777778777777777444444444444434777777777",
+  "8777787777788bbbbbbbbbabbbbabbbbbbbbbbabbbba7777777777777778777787777777777877777777344344443444437777777778",
+  "777777777777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba777777777777777777777777777777777777777444444444444477777777777",
+  "77777777777bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba7777777777777777777777777777777777777744444444447777777777778",
+  "77777777777bbbbbbbbbbbbbbbbbbbbffeebbbbbbbb77777777777777777777777777777777777777778444377777777778abbb",
+  "777777777777bbbbbbbbbbbbbbbbbbffeeeeeffbbbbbbbb7777777777777777787777777777777777777777777777777877789bbbbb",
+  "777777777778bbbbbbbbbbbbbbbbbbfeeeeeeeeeefbbbbbb8777777777779bbbba87777777777777777777777777777777abbbbbbbb",
+  "777777777779bbbbbbbbbbbbbbbeeeeeeeeeeeeeebbbbbbb777777778bbbbbbbbbb8777777777777777777777778799babbbbbbbbbb",
+  "777777777779bbbbbbbbbbbbbbbeeeeeeeeeeeeeeeabbbbbbbb7778bbbbbbbbbbbbbb7777777777777777bbbbbbbbbbbbbbbbbbbbbbbb",
+  "87777777779bbbbbbbbbbbbbbbbeeeeeeeffeeeeabbbbbbbbbbbbbbbbbbbbbbbb777777777777779bbbbbbbbbbbbbbbbbbbbbbee",
+  "88887878878baaaaaaaaaaaaaaaeeeeeeeeee1haeeeabaabaaaaaaaaaaaabbaaaaaa77777888787788abbaaaaaaaaaaaaaaaaaaeeee",
 ).map(row => row.clusters().map(ch => int(ch, base: 36)))
 // ---------------------------------------------------------------------
 // 10 个黑色 × 标记中心（原图像素坐标，由原图实测）
@@ -218,17 +218,17 @@
 
   // ---------------- 5) 坐标轴标题与色标标题 ----------------
   // 横轴：Input variable x₁
-  draw.content(P(318, 513), text(size: 15.5pt, fill: c-ink)[Input variable #emph[x]#sub[1]], anchor: "center")
+  draw.content(P(318, 513), text(size: 8.35pt, fill: c-ink)[Input variable #emph[x]#sub[1]], anchor: "center")
   // 纵轴：Input variable x₂（旋转 90°，自下而上阅读）
   draw.content(
     P(27, 254),
-    rotate(-90deg, reflow: true, text(size: 15.5pt, fill: c-ink)[Input variable #emph[x]#sub[2]]),
+    rotate(-90deg, reflow: true, text(size: 8.35pt, fill: c-ink)[Input variable #emph[x]#sub[2]]),
     anchor: "center",
   )
   // 色标标题：Sample selection criterion η（旋转 90°，实测字长 y 112..398 → 15.9 pt）
   draw.content(
     P(646.4, 255),
-    rotate(-90deg, reflow: true, text(size: 15.9pt, fill: c-ink)[Sample selection criterion #emph[η]]),
+    rotate(-90deg, reflow: true, text(size: 8.57pt, fill: c-ink)[Sample selection criterion #emph[η]]),
     anchor: "center",
   )
 })

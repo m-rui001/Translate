@@ -15,7 +15,7 @@
 #let W = 13
 #let u = W / 703
 #set page(width: W * 1cm, height: 423 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.78pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -39,9 +39,9 @@
 #let py(t) = y-bot - (t - 50) * t-px
 
 // 文字样式
-#let tick-text(body) = text(size: 10pt, fill: c-ink, body)
-#let axis-text(body) = text(size: 11.5pt, weight: "bold", fill: c-ink, body)
-#let legend-text(body) = text(size: 11.5pt, fill: c-ink, body)
+#let tick-text(body) = text(size: 6.78pt, fill: c-ink, body)
+#let axis-text(body) = text(size: 7.8pt, weight: "bold", fill: c-ink, body)
+#let legend-text(body) = text(size: 7.8pt, fill: c-ink, body)
 
 // ---------------------------------------------------------------------
 // 三组实验数据（Re, T / °C）—— 由原图像素位置反算
@@ -157,13 +157,13 @@
   // 横轴标题（居中于刻度数字下方）
   draw.content(
     P((x0 + x1) / 2, 398),
-    axis-text[Reynolds number, Re],
+    axis-text[雷诺数，Re],
     anchor: "center",
   )
   // 纵轴标题（旋转 90°，T 为斜体）
   draw.content(
     P(22, (y-top + y-bot) / 2),
-    rotate(-90deg, reflow: true, axis-text[Outlet temperature, _T_ (°C)]),
+    rotate(-90deg, reflow: true, axis-text[出口温度，_T_ (°C)]),
     anchor: "center",
   )
 
@@ -180,7 +180,7 @@
   let entries = (
     (223, "CFI", "sq"),
     (262, "CFR", "tri"),
-    (300, "Coil", "circ"),
+    (300, "盘管", "circ"),
   )
   for (y, name, kind) in entries {
     draw.line(P(140, y), P(187, y), stroke: stroke(paint: c-ink, thickness: 0.9pt))

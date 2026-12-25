@@ -3,7 +3,7 @@
 
 
 
-=== For Students
+=== 致学生
 
 
 
@@ -13,7 +13,7 @@
 
 
 
-=== For Instructors
+=== 致教师
 
 
 

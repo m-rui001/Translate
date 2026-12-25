@@ -34,12 +34,12 @@
 #let plot-h = y-bot - y-top // 257.5 px
 #let bar-w = 9       // 单根柱宽
 #let bar-off = 5.5   // 每根柱中心距组中心
-#let rot-labels = ("n-decane", "toluene", "n-heptane", "dioxane", "ethyl acetate", "THF", "1-butanol", "2-propanol", "ethanol", "methanol", "NMP", "DMF")
+#let rot-labels = ("正癸烷", "甲苯", "正庚烷", "二氧六环", "乙酸乙酯", "THF", "1-丁醇", "2-丙醇", "乙醇", "甲醇", "NMP", "DMF")
 
 // 把类别标签渲染为带斜体前缀的 Typst 内容
 #let cat-content(name) = {
-  if name == "n-decane" { [#emph[n]-decane] }
-  else if name == "n-heptane" { [#emph[n]-heptane] }
+  if name == "正癸烷" { [#emph[n]-decane] }
+  else if name == "正庚烷" { [#emph[n]-heptane] }
   else { [#name] }
 }
 
@@ -136,17 +136,17 @@
     91.5, 479, 108, 32.25,
     0.6, 0.1, 2, 6, 1,
     data-a,
-    [$a_"i-decane"$ [-]],
-    [$-Delta Delta G^‡_"H-B"$ [kJ/mol]],
-    [Hydroformylation], "a",
+    [$a_"异癸烷"$ [-]],
+    [$-Delta Delta G^("（溶胶）")_([A-B]^‡)$ [kJ/mol]],
+    [加氢甲酰化], "a",
   )
 
   panel(
     610.5, 998, 627, 32.2,
     0.25, 0.05, 5, 14, 2,
     data-b,
-    [$a_"enamine"$ [-]],
-    [$-Delta Delta G^‡_"H-B"$ [kJ/mol]],
-    [Reductive amination], "b",
+    [$a_"烯胺"$ [-]],
+    [$-Delta Delta G^("（溶胶）")_([A-B]^‡)$ [kJ/mol]],
+    [还原胺化], "b",
   )
 })

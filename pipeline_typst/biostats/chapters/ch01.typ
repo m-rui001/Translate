@@ -5,7 +5,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/Pile_ou_face.png", height: 8cm))
+  #align(center, image("../figures/ch01/Pile_ou_face.svg", height: 8cm))
 ]
 
 
@@ -87,7 +87,7 @@ barplot(dpois(0:12, 5), names.arg = 0:12, col = "red")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/fig-Poisson5-1.png", width: 52%))
+  #align(center, image("../figures/ch01/fig-Poisson5-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.1　由 Poisson(5) 分布建模的观测到 0、1、2、…、12 个突变的概率。该图表明我们经常观测到 4 或 5 个突变，但很少达到 12 个。该分布还延伸到更大的数值($13 \, . . .$),但其概率会依次变小，这里我们不再将其可视化。]]
 ]
@@ -174,7 +174,7 @@ AA AB AO BB BO OO
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/BallsinBoxes2.png", height: 13cm))
+  #align(center, image("../figures/ch01/BallsinBoxes2.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.2　概率不相等的两种可能事件。我们用概率参数为 $p = 2 \/ 3$ 的伯努利分布来对其进行建模。]]
 ]
@@ -300,7 +300,7 @@ barplot(probabilities, names.arg = 0:15, col = "red")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/fig-binombarplot-1.png", width: 72%))
+  #align(center, image("../figures/ch01/fig-binombarplot-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.3　$B ( 15 \, 0.3 )$ 的理论分布。最高的条形位于 $x = 4$ 处。本书通篇用红色表示理论值。]]
 ]
@@ -330,7 +330,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/Simeon_Poisson.jpg", height: 13cm))
+  #align(center, image("../figures/ch01/Simeon_Poisson.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.4　Simeon Poisson，泊松分布即以他的名字命名（这也是为什么它始终首字母大写，在我们的 R 代码中除外）。]]
 ]
@@ -397,7 +397,7 @@ barplot(table(simulations), col = "lavender")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/fig-gen-simpoisson-1.png", width: 72%))
+  #align(center, image("../figures/ch01/fig-gen-simpoisson-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.5　对 B(10000, $10^(- 4)$) 进行 300000 次模拟所得的模拟分布。]]
 ]
@@ -473,7 +473,7 @@ ELISA#footnote[#strong[E];nzyme-#strong[L];inked #strong[I];mmuno#strong[S];orbe
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/fig-typicalP-1.png", width: 72%))
+  #align(center, image("../figures/ch01/fig-typicalP-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.7　由我们的背景（即假阳性命中）生成模型得到的典型数据图：蛋白质上共 100 个位置，每个位置的计数取自一个 Poisson(0.5) 随机变量。]]
 ]
@@ -488,7 +488,7 @@ barplot(e100, ylim = c(0, 7), width = 0.7, xlim = c(-0.5, 100.5),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/fig-epitopedata-1.png", width: 72%))
+  #align(center, image("../figures/ch01/fig-epitopedata-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.8　50 位患者在 100 个位置上的 ELISA 阵列结果输出。]]
 ]
@@ -670,7 +670,7 @@ mean( maxes >= 7 )
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/BallsinBoxes4.png", width: 72%))
+  #align(center, image("../figures/ch01/BallsinBoxes4.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.9　这些盒子代表一个离散#strong[分类];变量的四种结果或水平。右边的盒子代表可能性更大的结果。]]
 ]
@@ -762,7 +762,7 @@ t(rmultinom(1, prob = pvec, size = 8))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/SampleSize.png", width: 45%))
+  #align(center, image("../figures/ch01/SampleSize.svg", width: 45%))
 ]
 
 
@@ -902,7 +902,7 @@ hist(S0, breaks = 25, col = "lavender", main = "")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/fig-histS0-1.png", width: 52%))
+  #align(center, image("../figures/ch01/fig-histS0-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.10　在原假设（公平）分布下，统计量 #raw("stat"); 的模拟值 #raw("S0"); 的直方图给出了该统计量 #raw("stat"); 的#strong[抽样分布];的一个近似。]]
 ]
@@ -1057,7 +1057,7 @@ power
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch01/ProbaDiagram.png", width: 72%))
+  #align(center, image("../figures/ch01/ProbaDiagram.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1.11　我们已经研究了概率模型如何具有一个分布，我们称之为 $F$。$F$ 通常依赖于参数，按照惯例，参数用希腊字母表示，例如 $theta$。观测数据通过棕色箭头生成，用拉丁字母表示，例如 $x$。概率计算中的竖线表示“假定”或“以……为条件”。]]
 ]

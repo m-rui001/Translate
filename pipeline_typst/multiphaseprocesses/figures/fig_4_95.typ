@@ -70,7 +70,7 @@
     draw.circle(P(x0 + 8 + rx * 310, y1 - 6 - ry * 14), radius: (1.6 + 2.2 * rx) * u, fill: rgb("#E6E8EA").transparentize(20%), stroke: none)
   }
   // 标注 “oil”
-  draw.content(P(211, 80), anchor: "center", text(size: 9pt, fill: rgb("#F3F4F5"), weight: "bold")[oil])
+  draw.content(P(211, 80), anchor: "center", text(size: 9pt, fill: rgb("#F3F4F5"), weight: "bold")[油])
 }
 
 // ---------------------------------------------------------------------
@@ -137,7 +137,7 @@
     draw.circle(P(1010 + r1 * 32, y0 + 40 + r2 * 250), radius: (2.5 + 2 * r1) * u, fill: rgb("#B8BABD"), stroke: none)
   }
   // 标注 “water”
-  draw.content(P(945, 177), anchor: "center", text(size: 9pt, fill: rgb("#E9EAEB"), weight: "bold")[water])
+  draw.content(P(945, 177), anchor: "center", text(size: 9pt, fill: rgb("#E9EAEB"), weight: "bold")[水])
 }
 
 // ---------------------------------------------------------------------

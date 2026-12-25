@@ -124,12 +124,12 @@
   // 双向箭头与“3-ph. region”
   dbl-arrow(181, 510, 333)
   draw.rect(P(288, 306), P(406, 328), fill: c-white, stroke: none)
-  draw.content(P(347, 317), text(fill: c-ink, size: 10pt)[3-ph. region], anchor: "center")
+  draw.content(P(347, 317), text(fill: c-ink, size: 10pt)[3相区域], anchor: "center")
 
   // 相转变文字（竖排）
   draw.content(
     P(207, 185),
-    rotate(-90deg, reflow: true, text(fill: c-ink, size: 10pt)[phase inversion]),
+    rotate(-90deg, reflow: true, text(fill: c-ink, size: 10pt)[相转化]),
     anchor: "center",
   )
 
@@ -143,7 +143,7 @@
 
   // 左图说明框
   draw.rect(P(271, 118), P(400, 305), radius: 7 * u, fill: c-white, stroke: stroke(paint: c-ink, thickness: 1.1pt))
-  let lines-l = ("1-dodecene", "water", "C4E2", "hydrogen", "α = 0.5")
+  let lines-l = ("1-十二烯", "水", "C4E2", "氢", "α = 0.5")
   for (i, t) in lines-l.enumerate() {
     draw.content(P(285, 136 + i * 21), text(fill: c-ink, size: 10pt, t), anchor: "west")
   }
@@ -192,12 +192,12 @@
   // 双向箭头与“3-ph. region”
   dbl-arrow(646, 1040, 256)
   draw.rect(P(690, 228), P(836, 252), fill: c-gray, stroke: none)
-  draw.content(P(763, 240), text(fill: c-ink, size: 10pt)[3-ph. region], anchor: "center")
+  draw.content(P(763, 240), text(fill: c-ink, size: 10pt)[3相区域], anchor: "center")
 
   // 相转变文字（竖排）
   draw.content(
     P(891, 368),
-    rotate(-90deg, reflow: true, text(fill: c-ink, size: 10pt)[phase inversion]),
+    rotate(-90deg, reflow: true, text(fill: c-ink, size: 10pt)[相转化]),
     anchor: "center",
   )
 
@@ -207,7 +207,7 @@
 
   // 右图说明框
   draw.rect(P(621, 299), P(812, 461), radius: 8 * u, fill: c-white, stroke: stroke(paint: c-ink, thickness: 1.1pt))
-  let lines-r = ("dodecane", "water", "Marlophen NP8", "hydrogen", "α = 0.5", "γ = 0.075")
+  let lines-r = ("十二烷", "水", "马洛芬 NP8", "氢", "α = 0.5", "γ = 0.075")
   for (i, t) in lines-r.enumerate() {
     draw.content(P(635, 318 + i * 22), text(fill: c-ink, size: 10pt, t), anchor: "west")
   }

@@ -84,9 +84,9 @@
     // M -> IorS：GetS 或 PutM
     curve((3.15, 2.85), (1.6, 2.5), (1.6, 1.5), (3.1, 1.05), stroke: 0.5pt, mark: (end: "stealth"))
     content((1.35, 2.15), anchor: "east", text(size: 7pt, align(right)[GetS\ 或\ PutM]))
-    // IorS -> M：GetM
-    line((4.1, 1.15), (4.1, 2.65), mark: (end: "stealth"), stroke: 0.5pt)
-    content((4.25, 2.0), anchor: "west", text(size: 7pt)[GetM])
+    // IorS -> M：GetM（右侧外弧）
+    curve((3.939, 1.339), (5.15, 1.55), (5.15, 2.55), (3.939, 2.761), stroke: 0.5pt, mark: (end: "stealth"))
+    content((5.3, 2.05), anchor: "west", text(size: 7pt)[GetM])
   })
 ]
 
@@ -97,44 +97,41 @@
 #fig([7.3], [简单监听系统模型。])[
   #canvas({
     import draw: *
-    // 多核处理器芯片外框
-    rect((0.5, 2.55), (14.3, 8.55), fill: luma(238), stroke: 0.5pt + luma(120))
-    content((14.0, 2.95), anchor: "east", text(size: 8pt)[多核处理器芯片])
+    // 多核处理器芯片外框（包含两个核）
+    rect((0.5, 2.6), (14.3, 9.95), fill: luma(238), stroke: 0.5pt + luma(120))
+    content((14.0, 9.55), anchor: "east", text(size: 8pt)[多核处理器芯片])
     for cx in (2.6, 9.6) {
-      circle((cx, 9.15), radius: 0.48, fill: white, stroke: 0.6pt + luma(90))
-      content((cx, 9.15), anchor: "center", text(size: 8pt)[核])
+      // 核（位于芯片内顶部）
+      circle((cx, 9.0), radius: 0.55, fill: white, stroke: 0.6pt + luma(90))
+      content((cx, 9.0), anchor: "center", text(size: 8pt)[核])
       // 核与缓存控制器之间的双向箭头
-      line((cx - 0.15, 8.64), (cx - 0.15, 7.96), mark: (end: "stealth"), stroke: 0.6pt)
-      line((cx + 0.15, 7.96), (cx + 0.15, 8.64), mark: (end: "stealth"), stroke: 0.6pt)
-      // 缓存控制器与私有数据缓存（留出箭头间距）
-      rect((cx - 0.8, 6.9), (cx + 0.8, 7.9), fill: white, stroke: 0.6pt + luma(90))
-      content((cx, 7.4), anchor: "center", text(size: 7.6pt, align(center)[缓存\ 控制器]))
-      rect((cx + 1.8, 6.9), (cx + 4.0, 7.9), fill: white, stroke: 0.6pt + luma(90))
-      content((cx + 2.9, 7.4), anchor: "center", text(size: 7.6pt, align(center)[私有\ 数据缓存]))
-      line((cx + 0.86, 7.58), (cx + 1.74, 7.58), mark: (end: "stealth"), stroke: 0.6pt)
-      line((cx + 1.74, 7.24), (cx + 0.86, 7.24), mark: (end: "stealth"), stroke: 0.6pt)
+      line((cx, 8.42), (cx, 7.95), mark: (start: "stealth", end: "stealth"), stroke: 0.6pt)
+      // 缓存控制器与私有数据缓存
+      rect((cx - 0.8, 6.85), (cx + 0.8, 7.9), fill: white, stroke: 0.6pt + luma(90))
+      content((cx, 7.375), anchor: "center", text(size: 7.4pt, align(center)[缓存\ 控制器]))
+      rect((cx + 1.8, 6.85), (cx + 4.0, 7.9), fill: white, stroke: 0.6pt + luma(90))
+      content((cx + 2.9, 7.375), anchor: "center", text(size: 7.4pt, align(center)[私有\ 数据缓存]))
+      line((cx + 0.85, 7.375), (cx + 1.75, 7.375), mark: (start: "stealth", end: "stealth"), stroke: 0.6pt)
       // 缓存控制器与总线之间的双向箭头
-      line((cx - 0.15, 6.86), (cx - 0.15, 5.46), mark: (end: "stealth"), stroke: 0.6pt)
-      line((cx + 0.15, 5.46), (cx + 0.15, 6.86), mark: (end: "stealth"), stroke: 0.6pt)
+      line((cx, 6.82), (cx, 5.47), mark: (start: "stealth", end: "stealth"), stroke: 0.6pt)
     }
-    // 总线
-    rect((0.9, 4.95), (13.9, 5.42), fill: luma(225), stroke: 0.5pt + luma(90))
-    content((7.4, 5.185), anchor: "center", text(size: 8pt)[总线（BUS）])
+    // 两个私有数据缓存之间的虚线分隔
+    line((6.65, 7.375), (8.75, 7.375), stroke: (paint: luma(100), thickness: 0.5pt, dash: "dashed"))
+    // 总线（黑色粗条）
+    rect((0.8, 5.0), (14.0, 5.42), fill: luma(35), stroke: none)
+    content((7.4, 4.72), anchor: "center", text(size: 8pt)[总线（BUS）])
     // LLC/内存控制器与最后一级缓存
     rect((1.8, 3.1), (4.2, 4.3), fill: white, stroke: 0.6pt + luma(90))
     content((3.0, 3.7), anchor: "center", text(size: 7.4pt, align(center)[LLC/内存\ 控制器]))
     rect((5.4, 3.1), (8.0, 4.3), fill: white, stroke: 0.6pt + luma(90))
     content((6.7, 3.7), anchor: "center", text(size: 7.4pt, align(center)[最后一级\ 缓存 (LLC)]))
-    line((4.26, 3.86), (5.34, 3.86), mark: (end: "stealth"), stroke: 0.6pt)
-    line((5.34, 3.54), (4.26, 3.54), mark: (end: "stealth"), stroke: 0.6pt)
+    line((4.25, 3.7), (5.35, 3.7), mark: (start: "stealth", end: "stealth"), stroke: 0.6pt)
     // 总线与 LLC/内存控制器之间的双向箭头
-    line((2.85, 4.9), (2.85, 4.36), mark: (end: "stealth"), stroke: 0.6pt)
-    line((3.15, 4.36), (3.15, 4.9), mark: (end: "stealth"), stroke: 0.6pt)
+    line((3.0, 4.98), (3.0, 4.33), mark: (start: "stealth", end: "stealth"), stroke: 0.6pt)
     // 主存与双向箭头
     rect((1.8, 1.2), (6.4, 2.15), fill: luma(232), stroke: 0.5pt + luma(90))
     content((4.1, 1.675), anchor: "center", text(size: 8pt)[主存])
-    line((2.85, 3.04), (2.85, 2.2), mark: (end: "stealth"), stroke: 0.6pt)
-    line((3.15, 2.2), (3.15, 3.04), mark: (end: "stealth"), stroke: 0.6pt)
+    line((3.0, 3.05), (3.0, 2.2), mark: (start: "stealth", end: "stealth"), stroke: 0.6pt)
   })
 ]
 
@@ -476,37 +473,62 @@ LLC/内存比 MSI 协议多一个稳定状态。LLC/内存现在必须区分由�
 #fig([7.11], [带分离事务总线的系统模型。])[
   #canvas({
     import draw: *
-    // 两个多核处理器芯片，各含两个核与缓存控制器
-    for x0 in (0.6, 8.6) {
-      rect((x0, 5.3), (x0 + 5.2, 7.0), fill: luma(238), stroke: 0.5pt + luma(120))
-      for dx in (1.2, 3.9) {
-        circle((x0 + dx, 6.4), radius: 0.38, fill: white, stroke: 0.5pt + luma(90))
-        content((x0 + dx, 6.4), anchor: "center", text(size: 7pt)[核])
+    // FIFO 队列图标：两条竖边 + 三条横线（白色底板遮住背后的连接线）
+    let fifo(x, y) = {
+      rect((x - 0.17, y - 0.3), (x + 0.17, y + 0.3), fill: white, stroke: none)
+      line((x - 0.16, y - 0.28), (x - 0.16, y + 0.28), stroke: 0.4pt + luma(80))
+      line((x + 0.16, y - 0.28), (x + 0.16, y + 0.28), stroke: 0.4pt + luma(80))
+      for dy in (-0.14, 0, 0.14) {
+        line((x - 0.16, y + dy), (x + 0.16, y + dy), stroke: 0.4pt + luma(80))
       }
-      rect((x0 + 0.3, 5.5), (x0 + 1.8, 6.05), fill: white, stroke: 0.5pt + luma(90))
-      content((x0 + 1.05, 5.77), anchor: "center", text(size: 6.3pt)[缓存控制器])
-      rect((x0 + 3.3, 5.5), (x0 + 4.8, 6.05), fill: white, stroke: 0.5pt + luma(90))
-      content((x0 + 4.05, 5.77), anchor: "center", text(size: 6.3pt)[缓存控制器])
     }
-    // 请求总线与响应总线
-    rect((0.6, 4.55), (13.8, 5.0), fill: luma(230), stroke: 0.5pt + luma(90))
-    rect((0.6, 3.75), (13.8, 4.2), fill: luma(230), stroke: 0.5pt + luma(90))
-    content((7.2, 4.775), anchor: "center", text(size: 7.4pt)[请求总线])
-    content((7.2, 3.975), anchor: "center", text(size: 7.4pt)[响应总线])
-    // 各缓存控制器连接到两条总线
-    for x0 in (1.05, 4.05, 9.05, 12.05) {
-      line((x0, 5.48), (x0, 4.22), stroke: 0.5pt)
+    // 请求总线与响应总线（黑色粗条，标签位于右端外侧）
+    rect((0.2, 4.42), (12.8, 4.58), fill: luma(35), stroke: none)
+    rect((0.2, 3.82), (12.8, 3.98), fill: luma(35), stroke: none)
+    content((12.95, 4.5), anchor: "west", text(size: 8pt)[请求总线])
+    content((12.95, 3.9), anchor: "west", text(size: 8pt)[响应总线])
+    // 两组核 + 缓存控制器 + 缓存
+    for cx in (2.0, 9.0) {
+      circle((cx, 8.7), radius: 0.55, fill: white, stroke: 0.5pt + luma(90))
+      content((cx, 8.7), anchor: "center", text(size: 8pt)[核])
+      // 核与缓存控制器之间的双向箭头
+      line((cx, 8.12), (cx, 7.55), mark: (start: "stealth", end: "stealth"), stroke: 0.5pt)
+      // 缓存控制器
+      rect((cx - 1.0, 6.1), (cx + 1.0, 7.5), fill: white, stroke: 0.5pt + luma(90))
+      content((cx, 6.8), anchor: "center", text(size: 7.6pt, align(center)[缓存\ 控制器]))
+      // 缓存与双向箭头
+      rect((cx + 1.9, 6.35), (cx + 3.6, 7.25), fill: white, stroke: 0.5pt + luma(90))
+      content((cx + 2.75, 6.8), anchor: "center", text(size: 8pt)[缓存])
+      line((cx + 1.05, 6.8), (cx + 1.85, 6.8), mark: (start: "stealth", end: "stealth"), stroke: 0.5pt)
+      // 四条带 FIFO 的连接：发请求、收请求、收响应、发响应
+      // 1) 向下到请求总线
+      line((cx - 0.6, 6.05), (cx - 0.6, 4.6), mark: (end: "stealth"), stroke: 0.5pt)
+      fifo(cx - 0.6, 5.3)
+      // 2) 从请求总线向上进入控制器
+      line((cx - 0.2, 4.6), (cx - 0.2, 6.05), mark: (end: "stealth"), stroke: 0.5pt)
+      fifo(cx - 0.2, 5.3)
+      // 3) 向下穿过请求总线到响应总线
+      line((cx + 0.2, 6.05), (cx + 0.2, 4.0), mark: (end: "stealth"), stroke: 0.5pt)
+      fifo(cx + 0.2, 5.3)
+      // 4) 从响应总线向上进入控制器
+      line((cx + 0.6, 4.0), (cx + 0.6, 6.05), mark: (end: "stealth"), stroke: 0.5pt)
+      fifo(cx + 0.6, 5.3)
     }
+    // 两个缓存之间的虚线
+    line((5.65, 6.8), (7.95, 6.8), stroke: (paint: luma(100), thickness: 0.5pt, dash: "dashed"))
     // 内存控制器与 LLC
-    rect((1.4, 2.2), (4.7, 3.1), fill: white, stroke: 0.5pt + luma(90))
-    content((3.05, 2.65), anchor: "center", text(size: 7.6pt)[内存控制器])
-    rect((6.8, 2.2), (10.1, 3.1), fill: white, stroke: 0.5pt + luma(90))
-    content((8.45, 2.65), anchor: "center", text(size: 7.6pt)[LLC])
-    line((4.76, 2.78), (6.74, 2.78), mark: (end: "stealth"), stroke: 0.6pt)
-    line((6.74, 2.52), (4.76, 2.52), mark: (end: "stealth"), stroke: 0.6pt)
-    // 内存控制器连接：向响应总线发送响应，从请求总线接收请求
-    line((2.65, 3.15), (2.65, 3.71), mark: (end: "stealth"), stroke: 0.5pt)
-    line((3.45, 4.51), (3.45, 3.15), mark: (end: "stealth"), stroke: 0.5pt)
+    rect((4.6, 1.2), (6.4, 2.2), fill: white, stroke: 0.5pt + luma(90))
+    content((5.5, 1.7), anchor: "center", text(size: 7.6pt, align(center)[内存\ 控制器]))
+    rect((6.9, 1.15), (8.9, 2.25), fill: white, stroke: 0.5pt + luma(90))
+    content((7.9, 1.7), anchor: "center", text(size: 8pt)[LLC])
+    line((6.45, 1.7), (6.85, 1.7), mark: (start: "stealth", end: "stealth"), stroke: 0.5pt)
+    // 内存控制器：向左上向响应总线发送响应；从请求总线、响应总线接收
+    line((4.9, 2.25), (4.9, 3.8), mark: (end: "stealth"), stroke: 0.5pt)
+    fifo(4.9, 3.05)
+    line((5.5, 4.4), (5.5, 2.25), mark: (end: "stealth"), stroke: 0.5pt)
+    fifo(5.5, 3.05)
+    line((6.1, 3.8), (6.1, 2.25), mark: (end: "stealth"), stroke: 0.5pt)
+    fifo(6.1, 3.05)
   })
 ]
 
@@ -593,34 +615,57 @@ E10000 的体系结构针对可扩展性进行了优化，这种优化设计要�
 #fig([7.12], [Starfire E10000（为清晰起见只画八个处理器）。一致性请求先单播到根，在根处串行化，然后向下广播给所有处理器。])[
   #canvas({
     import draw: *
-    content((6.6, 6.55), anchor: "center", text(size: 7.6pt)[逻辑总线之根])
-    content((3.0, 6.05), anchor: "center", text(size: 6.6pt, align(center)[沿树向下\ 广播请求]))
-    content((10.2, 6.05), anchor: "center", text(size: 6.6pt, align(center)[沿树向下\ 广播请求]))
-    rect((5.95, 4.95), (7.25, 5.6), fill: white, stroke: 0.5pt + luma(90))
-    content((6.6, 5.275), anchor: "center", text(size: 6.8pt)[交换机])
-    // 根到四个下层交换机：广播向下
-    for x in (1.6, 4.0, 6.6, 9.2) {
-      rect((x - 0.55, 3.3), (x + 0.55, 3.95), fill: white, stroke: 0.5pt + luma(90))
-      content((x, 3.625), anchor: "center", text(size: 6.8pt)[交换机])
-      line((6.6, 4.9), (x, 4.0), mark: (end: "stealth"), stroke: 0.5pt)
+    // 交换机矩形辅助
+    let sw(x, y) = {
+      rect((x - 0.55, y - 0.28), (x + 0.55, y + 0.28), fill: white, stroke: 0.5pt + luma(90))
+      content((x, y), anchor: "center", text(size: 6pt)[交换机])
     }
-    // 单播请求沿左二链路向上到根
-    line((4.15, 4.0), (6.5, 4.85), mark: (end: "stealth"), stroke: 0.5pt)
-    content((4.65, 4.52), anchor: "east", text(size: 6.4pt, align(right)[单播请求\ 上到根]))
-    // 八个处理器（每个下层交换机连接两个）
-    for x0 in (1.6, 4.0, 6.6, 9.2) {
-      for x in (x0 - 0.85, x0 + 0.85) {
-        circle((x, 2.25), radius: 0.36, fill: white, stroke: 0.5pt + luma(90))
-        content((x, 2.25), anchor: "center", text(size: 6pt)[处理器])
-        line((x0, 3.25), (x, 2.63), mark: (end: "stealth"), stroke: 0.5pt)
-        // 处理器与交叉开关数据网络之间的双向箭头
-        line((x - 0.08, 1.87), (x - 0.08, 1.45), mark: (end: "stealth"), stroke: 0.45pt)
-        line((x + 0.08, 1.45), (x + 0.08, 1.87), mark: (end: "stealth"), stroke: 0.45pt)
+    // 二叉树的 1 + 2 + 4 个交换机
+    let root = (5.0, 5.5)
+    let l2 = ((2.7, 4.2), (7.3, 4.2))
+    let l3 = ((1.5, 2.95), (3.9, 2.95), (6.1, 2.95), (8.5, 2.95))
+    // 标题与广播标注
+    content((5.0, 5.95), anchor: "center", text(size: 7.6pt, style: "italic")[逻辑总线之根])
+    content((2.3, 5.35), anchor: "center", text(size: 6.8pt, align(center)[沿树向下\ 广播请求]))
+    content((7.7, 5.35), anchor: "center", text(size: 6.8pt, align(center)[沿树向下\ 广播请求]))
+    // 树边（双向）：根 → 第二层
+    for (x, y) in l2 {
+      line((4.55, 5.25), (x, y + 0.3), mark: (start: "stealth", end: "stealth"), stroke: 0.5pt)
+    }
+    // 第二层 → 第三层
+    for (i, (x2, y2)) in l2.enumerate() {
+      for (x3, y3) in l3.slice(i * 2, i * 2 + 2) {
+        line((x2, y2 - 0.3), (x3, y3 + 0.3), mark: (start: "stealth", end: "stealth"), stroke: 0.5pt)
       }
     }
-    // 交叉开关数据网络
-    rect((0.55, 0.85), (10.25, 1.42), fill: luma(230), stroke: 0.5pt + luma(90))
-    content((5.4, 1.135), anchor: "center", text(size: 7.6pt)[交叉开关数据网络])
+    // 画出交换机
+    sw(..root)
+    for (x, y) in l2 { sw(x, y) }
+    for (x, y) in l3 { sw(x, y) }
+    // 处理器与树边（每个第三层交换机连接两个处理器）
+    for (x3, y3) in l3 {
+      for dx in (-0.75, 0.75) {
+        let x = x3 + dx
+        line((x3, y3 - 0.3), (x, 2.31), mark: (start: "stealth", end: "stealth"), stroke: 0.5pt)
+        circle((x, 1.95), radius: 0.36, fill: white, stroke: 0.5pt + luma(90))
+        content((x, 1.95), anchor: "center", text(size: 5pt)[处理器])
+      }
+    }
+    // 单播请求沿树向上到根（虚线）
+    line((4.65, 2.31), (4.65, 2.6), stroke: (paint: luma(60), thickness: 0.5pt, dash: "dashed"))
+    line((4.65, 2.6), (4.85, 5.22), mark: (end: "stealth"), stroke: (paint: luma(60), thickness: 0.5pt, dash: "dashed"))
+    content((5.05, 4.35), anchor: "west", text(size: 6.4pt, align(left)[单播请求\ 上到根]))
+    // 交叉开关数据网络（椭圆）
+    circle((5.0, 0.75), radius: (5.6, 0.55), fill: white, stroke: 0.5pt + luma(90))
+    content((5.0, 0.75), anchor: "center", text(size: 7.6pt)[交叉开关数据网络])
+    // 处理器与交叉开关数据网络之间的双向箭头
+    for (x3, y3) in l3 {
+      for dx in (-0.75, 0.75) {
+        let x = x3 + dx
+        let ey = 0.75 + 0.55 * calc.sqrt(1 - calc.pow((x - 5.0) / 5.6, 2))
+        line((x, 1.58), (x, ey + 0.02), mark: (start: "stealth", end: "stealth"), stroke: 0.45pt)
+      }
+    }
   })
 ]
 

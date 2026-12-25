@@ -57,7 +57,7 @@
     })
   }
   // 节标题（正文中已含节号）
-  show heading.where(level: 2): it => block(above: 1.1em, below: 0.62em, {
+  show heading.where(level: 2): it => block(above: 1.1em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: accent, size: 13.4pt)
     set par(first-line-indent: 0pt, leading: 0.75em)
     it.body
@@ -69,7 +69,7 @@
     it.body
   })
   // 四级标题
-  show heading.where(level: 4): it => block(above: 0.75em, below: 0.36em, {
+  show heading.where(level: 4): it => block(above: 0.75em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: rgb("#356b55"), size: 10.2pt)
     set par(first-line-indent: 0pt, leading: 0.75em)
     it.body

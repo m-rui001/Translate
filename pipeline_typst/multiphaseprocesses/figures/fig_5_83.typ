@@ -155,11 +155,11 @@
   }
 
   // 坐标轴标题
-  draw.content(P(444, 507), anchor: "center", text(size: 12pt, fill: c-ink)[Time/h])
+  draw.content(P(444, 507), anchor: "center", text(size: 12pt, fill: c-ink)[时间/h])
   draw.content(
     P(25, 267),
     anchor: "center",
-    box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 12pt, fill: c-ink)[Conversion X, Yield Y / -])),
+    box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 12pt, fill: c-ink)[转化率X，收率Y / -])),
   )
 
   // ---------------- 二、区域名称圆角框 ----------------
@@ -167,13 +167,13 @@
     draw.rect(P(x0, 92), P(x1, 116), radius: 5 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 0.8pt))
     draw.content(P((x0 + x1) / 2, 104), anchor: "center", text(size: 10.3pt, fill: c-ink, txt))
   }
-  tag([Start Up], 155, 250)
-  tag([Full Recycle], 331, 469)
-  tag([Continuous Operation], 542, 777)
+  tag([启动], 155, 250)
+  tag([完全再循环], 331, 469)
+  tag([连续运行], 542, 777)
 
   // ---------------- 三、顶部“Start Reaction”与图例 ----------------
-  draw.content(P(285.5, 35.5), anchor: "center", text(size: 12.5pt, fill: c-ink)[Start])
-  draw.content(P(285.5, 60), anchor: "center", text(size: 12.5pt, fill: c-ink)[Reaction])
+  draw.content(P(285.5, 35.5), anchor: "center", text(size: 12.5pt, fill: c-ink)[启动])
+  draw.content(P(285.5, 60), anchor: "center", text(size: 12.5pt, fill: c-ink)[反应])
 
   // 图例圆角框
   draw.rect(P(339, 12), P(570, 49), radius: 6 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 0.8pt))
@@ -188,8 +188,8 @@
   draw.content(P(509, 30.5), anchor: "center", text(font: "Times New Roman", style: "italic", size: 13pt, fill: c-ink)[Y])
 
   // ---------------- 四、收率参考标注 ----------------
-  draw.content(P(199, 153), anchor: "center", text(size: 12pt, fill: c-ink)[Yield])
-  draw.content(P(200, 185), anchor: "center", text(size: 12pt, fill: c-ink)[Reference])
+  draw.content(P(199, 153), anchor: "center", text(size: 12pt, fill: c-ink)[产率])
+  draw.content(P(200, 185), anchor: "center", text(size: 12pt, fill: c-ink)[参考])
   // 指向右边界的水平箭头（线 + 两翼）
   let ar = stroke(paint: c-ink, thickness: 1.0pt)
   draw.line(P(234, 169), P(288, 169), stroke: ar)

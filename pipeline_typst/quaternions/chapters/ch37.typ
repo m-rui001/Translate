@@ -17,7 +17,7 @@ $◊(Gamma; z_0) = {z in bb(H)^2 : rho(z, z_0) le rho(gamma z, z_0) " for all " 
 随着群 $Gamma$ 的变化，我们省略对 $Gamma$ 的依赖，常简记为 $◊(z_0) = ◊(Gamma; z_0)$。
 
 *37.1.2.* 集合 $◊(z_0)$ 是如下交集：
-#eqn("37.1.3")[$◊(z_0) = b i g c a p_(gamma in Gamma) H(gamma; z_0)$]
+#eqn("37.1.3")[$◊(z_0) = inter.big_(gamma in Gamma) H(gamma; z_0)$]
 其中
 #eqn("37.1.4")[$H(gamma; z_0) := {z in bb(H)^2 : rho(z, z_0) le rho(gamma z, z_0) = rho(z, gamma^(-1) z_0)}$].
 特别地，由于每个 $H(gamma; z_0)$ 都是闭集，我们由式 (37.1.3) 得出 $◊(z_0)$ 是闭集。
@@ -52,7 +52,7 @@ $equiv abs(z - 2i)^2 le 4 abs(z - i/2)^2$
 #eqn("37.1.10")[$rho(z, 2i) le rho(S z, 2i) equiv abs(z) ge 1$]
 且 $H(S; 2i) = {z in bb(H)^2 : abs(z) ge 1}$。从几何上看，$2i$ 与 $S(2i) = (1/2)i$ 之间的测地线沿虚轴，其中点为 $i$，因此垂直平分测地线 $L(S; 2i)$ 是单位半圆。
 
-于是，由式 (37.1.9)–(37.1.10) 直接得到式 (37.1.8) 中的包含关系 ($subset.eq$)。反过来，我们证明内部的包含关系 ($supset.eq$)——由于 $◊(2i)$ 是闭集，这就推出完整的包含关系。设 $z in bb(H)^2$ 满足 $abs("Re " z) < 1/2$ 且 $abs(z) > 1$，并假设 $z n o t i n ◊(2i)$；那么存在 $gamma in op("PSL")_2(bb(Z))$，使得 $z' = gamma z$ 且 $rho(z', 2i) < rho(z, 2i)$。不失一般性（将 $z'$ 替换为 $S z'$ 或 $T z'$），我们可以假设 $abs("Re " z') le 1/2$ 且 $abs(z') ge 1$；但由引理 35.1.10 得 $z' = z$，矛盾。
+于是，由式 (37.1.9)–(37.1.10) 直接得到式 (37.1.8) 中的包含关系 ($subset.eq$)。反过来，我们证明内部的包含关系 ($supset.eq$)——由于 $◊(2i)$ 是闭集，这就推出完整的包含关系。设 $z in bb(H)^2$ 满足 $abs("Re " z) < 1/2$ 且 $abs(z) > 1$，并假设 $z in.not ◊(2i)$；那么存在 $gamma in op("PSL")_2(bb(Z))$，使得 $z' = gamma z$ 且 $rho(z', 2i) < rho(z, 2i)$。不失一般性（将 $z'$ 替换为 $S z'$ 或 $T z'$），我们可以假设 $abs("Re " z') le 1/2$ 且 $abs(z') ge 1$；但由引理 35.1.10 得 $z' = z$，矛盾。
 
 （注意，对所有 $t in bb(R)_(>0)$ 且 $t > 1$，同一论证对 $z_0 = t i$ 也成立。）
 
@@ -60,7 +60,7 @@ $equiv abs(z - 2i)^2 le 4 abs(z - i/2)^2$
 
 #defn("37.1.11")[若对每个紧集 $K subset.eq bb(H)^2$，仅有有限多个 $gamma in Gamma$ 满足 $gamma K sect ◊ ne emptyset$，则称 $Gamma$ 的基本集 $◊$ 是局部有限的。
 
-对作用 $Gamma c u r v e a r r o w bb(H)^2$，$Gamma$ 的基本域是满足 $mu(b d ◊) = 0$ 的基本集 $◊ subset.eq bb(H)^2$。]
+对作用 $Gamma arrow.r.curve bb(H)^2$，$Gamma$ 的基本域是满足 $mu(b d ◊) = 0$ 的基本集 $◊ subset.eq bb(H)^2$。]
 
 本节的第一个主要结果如下（定理 37.5.3）。
 
@@ -88,7 +88,7 @@ $phi(◊(z_0)) = ◊(w_0) subset.eq D^2$。
 #eqn("37.2.4")[$◊(Gamma; 0) = {w in D^2 : abs(w) le abs(gamma w) " for all " gamma in Gamma}$].
 
 设
-$g = mat(d, c; overline(c), overline(d)) in PSU(1, 1) c u r v e a r r o w D^2$
+$g = mat(d, c; overline(c), overline(d)) in PSU(1, 1) arrow.r.curve D^2$
 其中 $c, d in bb(C)$ 且满足 $abs(d)^2 - abs(c)^2 = 1$。
 
 *37.2.5.* 现在我们继续对集合 (37.2.4) 给出一个简洁的描述。由 (37.2.1)，有 $rho(w,0) le rho(g w,0)$ 当且仅当
@@ -115,7 +115,7 @@ $ I(g) = { w in bb(C) : d g/d w(w) = 1 } = { w in bb(C) : abs(c w + d) = 1 } 。
 *37.2.9.* 总结而言，对于所有 $g in "PSU"(1,1)$，都有
 $ rho(w,0) < rho(g w,0) $ 当且仅当 $w in e x t(I(g))$；
 $ rho(w,0) = rho(g w,0) $ 当且仅当 $w in I(g)$；
-$ rho(w,0) > rho(g w,0) $ 当且仅当 $w in i n t(I(g))$。
+$ rho(w,0) > rho(g w,0) $ 当且仅当 $w in op("int")(I(g))$。
 
 特别地，
 $ ◊(Gamma;0) = c l( union_(gamma in Gamma setminus "Stab"_Gamma(0)) e x t(I(gamma)) ) 。$
@@ -136,21 +136,21 @@ $ ◊(Gamma;0) = c l( union_(gamma in Gamma setminus "Stab"_Gamma(0)) e x t(I(ga
 
 #thm("37.3.1")[
 $Gamma$ 由集合
-$ { gamma in Gamma : ◊ i n t e r s e c t gamma ◊ ne emptyset } $
+$ { gamma in Gamma : ◊ op("int") e r s e c t gamma ◊ ne emptyset } $
 生成。
 ]
 
-因此，由定理 37.3.1，为了找出生成元，我们必须在由 $◊$ 给出的镶嵌中寻找“重叠”。若 $z in ◊ i n t e r s e c t gamma ◊$，其中 $gamma in Gamma setminus {1}$，则存在 $z,z' in ◊$ 使得 $z=gamma z'$，从而
+因此，由定理 37.3.1，为了找出生成元，我们必须在由 $◊$ 给出的镶嵌中寻找“重叠”。若 $z in ◊ op("int") e r s e c t gamma ◊$，其中 $gamma in Gamma setminus {1}$，则存在 $z,z' in ◊$ 使得 $z=gamma z'$，从而
 #eqn("37.3.2")[$rho(z,z_0) le rho(gamma^(-1) z,z_0) = rho(z',z_0) le rho(gamma z',z_0) = rho(z,z_0)$]
 （两次应用 $◊$ 的定义性质），所以等号成立，并且（见 (37.1.2)）$z in b d(◊)$。由于 $◊$ 的边界是测地的，为了理解生成元，我们应当整理沿 $◊$ 的测地边界所给出的匹配。
 
 在方便时，我们将继续在 $H^2$ 与 $D^2$ 之间来回转换。
 
-*37.3.3.* 一条边是形如 $◊ i n t e r s e c t gamma ◊$ 的正长度测地线段，其中 $gamma in Gamma setminus {1}$。如果两条边在 $D^2$ 中相交，则交点称为 $◊$ 的一个顶点；等价地，顶点是形如
-$ ◊ i n t e r s e c t gamma ◊ i n t e r s e c t gamma' ◊ $
+*37.3.3.* 一条边是形如 $◊ op("int") e r s e c t gamma ◊$ 的正长度测地线段，其中 $gamma in Gamma setminus {1}$。如果两条边在 $D^2$ 中相交，则交点称为 $◊$ 的一个顶点；等价地，顶点是形如
+$ ◊ op("int") e r s e c t gamma ◊ op("int") e r s e c t gamma' ◊ $
 的单点，其中 $gamma,gamma' in Gamma$。
 
-不过，我们作如下约定（以简化下面的论证）：如果 $L = ◊ i n t e r s e c t gamma ◊$ 是 $◊$ 的一个极大测地子集，且 $gamma^2 = 1$，或者等价地，$gamma L=L$，那么 $gamma$ 固定 $L$ 的中点；我们把 $L$ 看作两条边的并，这两条边在等于该中点的顶点处相交。当 $gamma^2 ne 1$ 时，将一条边表示为 $◊ i n t e r s e c t gamma ◊$ 的方式是唯一的。
+不过，我们作如下约定（以简化下面的论证）：如果 $L = ◊ op("int") e r s e c t gamma ◊$ 是 $◊$ 的一个极大测地子集，且 $gamma^2 = 1$，或者等价地，$gamma L=L$，那么 $gamma$ 固定 $L$ 的中点；我们把 $L$ 看作两条边的并，这两条边在等于该中点的顶点处相交。当 $gamma^2 ne 1$ 时，将一条边表示为 $◊ op("int") e r s e c t gamma ◊$ 的方式是唯一的。
 
 由于 $◊$ 是局部有限的，所以在一个紧邻域内只有有限多个顶点（习题 37.7）。
 
@@ -167,8 +167,8 @@ $ ◊ i n t e r s e c t gamma ◊ i n t e r s e c t gamma' ◊ $
 狄利克雷域 $◊$ 具有一个边配对 $P$。
 ]
 
-*证明.* 设 $L$ 是一条边，且 $L subset.eq ◊ i n t e r s e c t gamma ◊$，其中 $gamma$ 是唯一的元素。回忆 37.3.3 中的约定：若 $gamma^2 ne 1$，则等号成立，并且
-$ gamma^(-1) L = ◊ i n t e r s e c t gamma^(-1) ◊ = L^* ne L ，$
+*证明.* 设 $L$ 是一条边，且 $L subset.eq ◊ op("int") e r s e c t gamma ◊$，其中 $gamma$ 是唯一的元素。回忆 37.3.3 中的约定：若 $gamma^2 ne 1$，则等号成立，并且
+$ gamma^(-1) L = ◊ op("int") e r s e c t gamma^(-1) ◊ = L^* ne L ，$
 所以由唯一性，$L$ 的等价类只包含 $L,L^*$。若 $gamma^2=1$，则 $L$ 在 $gamma$ 的不动点处与 $gamma L=L^*$ 相交；同样，$L$ 的等价类只包含 $L,L^*$。在两种情形下，我们都得到 $P$ (37.3.6) 是一个边配对。□
 
 *37.3.8.* 现在我们给出点 $w in b d(◊)$ 邻域中 $◊$ 的一个标准图景。
@@ -269,7 +269,7 @@ $ "bd" H(x_1, x_2) = L(x_1, x_2) = {x in X : rho(x, x_1) = rho(x, x_2)} $
 
 *证明.* 取 $x in H(x_1, x_2)$，并令 $y$ 为从 $x$ 到 $x_1$ 的唯一测地线上的一点。那么
 $ rho(x_1, y) + rho(y, x) = rho(x_1, x). $
-若 $y n o t i n H(x_1, x_2)$，则 $rho(x_2, y) < rho(x_1, y)$，于是
+若 $y in.not H(x_1, x_2)$，则 $rho(x_2, y) < rho(x_1, y)$，于是
 $ rho(x_2, x) le rho(x_2, y) + rho(y, x) < rho(x_1, y) + rho(y, x) = rho(x_1, x) $
 这与 $x in H(x_1, x_2)$ 矛盾。因此 $y in H(x_1, x_2)$，如所求。□
 
@@ -310,7 +310,7 @@ $ rho(x, gamma^(-1) x_0) ge rho(x_0, gamma^(-1) x_0) - rho(x, x_0) > 2r - r = r 
 
 #lem("37.4.16")[
 我们有
-$ i n t(◊(x_0)) = {x in ◊ : rho(x, x_0) < rho(gamma x, x_0) " for all " gamma in Gamma - Stab_Gamma(x_0)} 。$
+$ op("int")(◊(x_0)) = {x in ◊ : rho(x, x_0) < rho(gamma x, x_0) " for all " gamma in Gamma - Stab_Gamma(x_0)} 。$
 
 由引理 37.4.16 可知，当且仅当存在 $gamma in Gamma - Stab_Gamma(x_0)$ 使得
 $ rho(x, x_0) = rho(gamma x, x_0) ，$
@@ -319,12 +319,12 @@ $ rho(x, x_0) = rho(gamma x, x_0) ，$
 
 *证明.* 设 $x in ◊$，并令 $U$ 是 $x$ 的一个有界开邻域。由引理 37.4.13，对于除有限多个 $gamma in Gamma$ 之外的所有 $gamma$，都有 $U subset.eq H(gamma; x_0)$，因而
 $ U intersection ◊ = U intersection_i H(x_0, gamma_i^(-1) x_0) ，$
-其中交集取遍有限多个满足 $gamma_i n o t i n Stab_Gamma(x_0)$ 的 $gamma_i in Gamma$，如图 37.4.17 所示。
+其中交集取遍有限多个满足 $gamma_i in.not Stab_Gamma(x_0)$ 的 $gamma_i in Gamma$，如图 37.4.17 所示。
 
 #fig("37.4.17")[$U$ 的邻域]
 
 于是
-$ U intersection i n t(◊) = U intersection_i i n t H(x_0, gamma_i^(-1) x_0) 。$
+$ U intersection op("int")(◊) = U intersection_i op("int") H(x_0, gamma_i^(-1) x_0) 。$
 
 引理由式 (37.4.7) 得证。□
 
@@ -344,7 +344,7 @@ $ A intersection b d ◊(Gamma; x_0) subset.eq union_i L(x_0, gamma_i x_0) ，$
 #eqn("37.4.19")[$rho(Gamma x, x_0) = inf({rho(gamma x, x_0) : gamma in Gamma})$]
 在某个点 $gamma x in ◊$ 处取得最小值，其中 $gamma in Gamma$。因此 $◊(x_0)$ 至少包含每个 $Gamma$-轨道中的一个点，进而 $◊$ 是一个基本集。
 
-现在引用引理 37.4.16。由于 $X$ 完备，该引理推出 $c l(i n t(◊)) = ◊$。并且对于所有 $gamma in Gamma - {1}$，都有 $i n t(◊) intersection i n t(gamma ◊) = emptyset$，因为若 $x, gamma x in i n t(◊)$ 且 $gamma ne 1$，则
+现在引用引理 37.4.16。由于 $X$ 完备，该引理推出 $c l(op("int")(◊)) = ◊$。并且对于所有 $gamma in Gamma - {1}$，都有 $op("int")(◊) intersection op("int")(gamma ◊) = emptyset$，因为若 $x, gamma x in op("int")(◊)$ 且 $gamma ne 1$，则
 #eqn("37.4.20")[$rho(x, x_0) < rho(gamma x, x_0) < rho(gamma^(-1)(gamma x), x_0) = rho(x, x_0)$]，
 
 矛盾。
@@ -395,7 +395,7 @@ $ gamma_0(gamma z) in ◊(Gamma_0; u_0) 。$于是
 $ rho(gamma_0(gamma z), z_0) = rho(gamma z, z_0) ，$
 所以 $gamma_0 gamma z in ◊$。
 
-对于所有 $gamma in Gamma - {1}$，都有 $i n t(◊) intersection i n t(gamma ◊) = emptyset$，因为若 $z, gamma z in i n t(◊)$ 且 $gamma ne 1$，那么或者 $gamma n o t i n Gamma_0$，此时得到与式 (37.4.20) 中相同的矛盾；或者 $gamma in Gamma_0 - {1}$，此时则由 $◊(Gamma_0; u_0)$ 是基本集这一事实得到矛盾。
+对于所有 $gamma in Gamma - {1}$，都有 $op("int")(◊) intersection op("int")(gamma ◊) = emptyset$，因为若 $z, gamma z in op("int")(◊)$ 且 $gamma ne 1$，那么或者 $gamma in.not Gamma_0$，此时得到与式 (37.4.20) 中相同的矛盾；或者 $gamma in Gamma_0 - {1}$，此时则由 $◊(Gamma_0; u_0)$ 是基本集这一事实得到矛盾。
 
 最后证明 $◊$ 的其余拓扑性质。我们知道 $◊$ 是局部有限的，因为它是两个局部有限集的交。我们在 37.1.2 中看到，$H^2$ 中的莱布尼茨半空间是凸的，并具有测地边界；由习题 36.9，$H^3$ 中也有同样的性质。因此 $◊$ 作为凸集的交也是凸的。于是
 $ b d ◊ subset.eq union_(gamma in Gamma - {1}) L(z_0, gamma^(-1) z_0) $
@@ -410,9 +410,9 @@ $ sum_(v_i in Gamma v intersection ◊) vartheta(◊, v_i) = frac(2 pi, e) 。$
 
 换句话说，当标准图形中的一个顶点的 $Gamma$-轨道所对应的内角之和是 $2 pi$ 的整数分之一时，$cal(D)$ 满足循环条件。
 
-现在设 $cal(D) subset.eq H^3$。接下来处理棱：对于 $cal(D)$ 的一条棱 $e l l$，令 $vartheta(cal(D), e l l)$ 表示 $cal(D)$ 在 $e l l$ 处的内角。若对于 $cal(D)$ 的每一条棱 $e l l$，都存在 $e in bb(Z)_(>0)$，使得
+现在设 $cal(D) subset.eq H^3$。接下来处理棱：对于 $cal(D)$ 的一条棱 $ell$，令 $vartheta(cal(D), ell)$ 表示 $cal(D)$ 在 $ell$ 处的内角。若对于 $cal(D)$ 的每一条棱 $ell$，都存在 $e in bb(Z)_(>0)$，使得
 $
-sum_(e l l_i in Gamma e l l sect cal(D)) vartheta(cal(D), e l l_i) = frac(2 pi, e),
+sum_(ell_i in Gamma ell sect cal(D)) vartheta(cal(D), ell_i) = frac(2 pi, e),
 $
 则称 $cal(D)$ 满足循环条件。
 
@@ -441,7 +441,7 @@ $
 
 那么，由边/面配对元素生成的群
 $
-Gamma := l a n g l e G(P) r a n g l e
+Gamma := chevron.l G(P) chevron.r
 $
 是一个富克斯群/克莱因群，$cal(D)$ 是 $Gamma$ 的基本域，并且 $R(P)$ 构成 $G(P)$ 的一组完备关系。
 ]
@@ -532,8 +532,6 @@ $
 *37.8.2.* 我们要寻找双曲平面中与 $w in D^2$ 相对应的顶点 $z in H^2$ 的位置。放大观察，我们得到如图 37.8.3 所示的图形。
 
 #fig("37.8.3")[确定 $z$ 的位置]
-
-由于用户未提供可读取的 PDF 页面图像，以下仅依据所给文本层还原；其中个别公式可能存在识别误差。
 
 曲线包含 $w$ 及其复共轭，并由等距圆 $|c w+d|=1$ 定义，其中 $d^2-c^2=1$；由对称性，$c,d in bb(R)_(>0)$。根据标记的角度，得到 $w=(-d+e^(pi i/12))/c$。由于 $a r g(w)=3pi/4$，计算得
 
@@ -671,11 +669,11 @@ $g=±3/2±1/2i±1/2j±1/2i j quad "或" quad g=±1/2±3/2i±1/2j±1/2i j$。
 
 除了这一边配对之外，我们还检验四个顶点轨道上的循环关系：不动点 v_1、v_3、v_5，以及轨道 v_2、v_4、v_6。综上，
 
-#eqn("37.9.9")[$Gamma = l a n g l e gamma_1, gamma_2, gamma_3 backslash | backslash gamma_1^2 = gamma_2^3 = gamma_3^3 = (gamma_3 gamma_2 gamma_1)^2 = 1 r a n g l e$]
+#eqn("37.9.9")[$Gamma = chevron.l gamma_1, gamma_2, gamma_3 backslash | backslash gamma_1^2 = gamma_2^3 = gamma_3^3 = (gamma_3 gamma_2 gamma_1)^2 = 1 chevron.r$]
 
 令 $gamma_4 = gamma_3 gamma_2 gamma_1 = -2 i + j$，则可以将其更对称地改写为
 
-$ Gamma = l a n g l e gamma_1, gamma_2, gamma_3, gamma_4 backslash | backslash gamma_1^2 = gamma_2^3 = gamma_3^3 = gamma_4^2 = gamma_4 gamma_3 gamma_2 gamma_1 = 1 r a n g l e. $
+$ Gamma = chevron.l gamma_1, gamma_2, gamma_3, gamma_4 backslash | backslash gamma_1^2 = gamma_2^3 = gamma_3^3 = gamma_4^2 = gamma_4 gamma_3 gamma_2 gamma_1 = 1 chevron.r. $
 
 稳定子群的阶告诉我们每个顶点处的角度，因此由高斯–博内公式（定理 33.6.8）可得面积为
 

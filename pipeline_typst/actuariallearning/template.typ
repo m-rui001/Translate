@@ -28,11 +28,11 @@
     block(above: 0.9em, below: 1.25em, sticky: true,
       align(center, text(size: 17.5pt, weight: "bold", it.body)))
   }
-  show heading.where(level: 2): it => block(above: 1.0em, below: 0.58em, sticky: true,
+  show heading.where(level: 2): it => block(above: 1.0em, below: 0.8em, sticky: true,
     text(size: 12.8pt, weight: "bold", fill: c-main, it.body))
-  show heading.where(level: 3): it => block(above: 0.85em, below: 0.42em, sticky: true,
+  show heading.where(level: 3): it => block(above: 0.85em, below: 0.8em, sticky: true,
     text(size: 11.2pt, weight: "bold", fill: c-accent, it.body))
-  show heading.where(level: 4): it => block(above: 0.65em, below: 0.32em, sticky: true,
+  show heading.where(level: 4): it => block(above: 0.65em, below: 0.8em, sticky: true,
     text(size: 10.5pt, weight: "bold", it.body))
 
   show link: set text(fill: c-accent)
@@ -91,7 +91,7 @@
 
 // ---------- 定理/定义/注/证明/代码清单环境 ----------
 #let envblock(title, body, listing: false) = block(
-  width: 100%, above: 7pt, below: 7pt, breakable: true,
+  width: 100%, above: 7pt, below: 7pt, breakable: if listing { false } else { true },
   inset: (left: 8pt, right: 4pt, y: 4pt),
   stroke: (left: if listing { 0.9pt + luma(190) } else { 1.4pt + c-main }),
   fill: if listing { luma(248) } else { none },
@@ -101,6 +101,17 @@
       block(above: 2pt, below: 4pt, text(weight: "bold", fill: c-main, title))
     }
     body
+  },
+)
+
+// ---------- 代码清单（无环境框，标题+代码图像不可分页） ----------
+#let listingblock(title, body) = block(
+  width: 100%, above: 7pt, below: 7pt, breakable: false,
+  {
+    set par(first-line-indent: 0pt, justify: true, leading: 0.84em)
+    title
+    v(0.35em)
+    align(center, body)
   },
 )
 

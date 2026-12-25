@@ -198,7 +198,7 @@
   translate(center)
   // 圆弧从 90° 逆时针扫到 360°，留出右上角缺口
   set-style(stroke: (paint: ink, thickness: 0.85pt), fill: none)
-  arc((0, 0), start: 90deg, stop: 360deg, radius: r)
+  arc((0, 0), start: 90deg, stop: 360deg, radius: r, anchor: "origin")
   line((0, r), (0, 0), (r, 0))
   // 两条粘贴边（灰色带）
   set-style(stroke: none, fill: luma(190))
@@ -212,8 +212,8 @@
 
 #let cone-templates() = canvas(length: 1cm, {
   import draw: *
-  sector-template((-1.8, 0.15), 1.0, [1 in])
-  sector-template((1.4, 0.05), 1.9, [2 in])
+  sector-template((-1.8, 0.15), 1.0, [1 英寸])
+  sector-template((1.4, 0.05), 1.9, [2 英寸])
 })
 
 // 单个小圆锥：口沿椭圆、两侧母线、内部虚线
@@ -238,7 +238,7 @@
   line((0, 0.06), (0, 0.62), mark: (end: ">"))
   line((0, -1.76), (0, -2.35), mark: (end: ">"))
   set-style(stroke: none)
-  content((0.14, 0.48), [$F_"drag"$], anchor: "west")
+  content((0.14, 0.48), [$F_"阻"$], anchor: "west")
   content((0.14, -2.17), [$W = m g$], anchor: "west")
 })
 
@@ -259,7 +259,7 @@
   set-style(stroke: (paint: ink, thickness: 0.9pt))
   line((0, 0), (0.82, 0.82), mark: (end: ">"))
   set-style(stroke: (paint: luma(80), thickness: 0.55pt))
-  arc((0, 0), start: 0deg, stop: 45deg, radius: 0.46)
+  arc((0, 0), start: 0deg, stop: 45deg, radius: 0.46, anchor: "origin")
   set-style(stroke: none)
   content((0.93, 0.86), [$v$])
   content((0.58, 0.20), [$theta$])

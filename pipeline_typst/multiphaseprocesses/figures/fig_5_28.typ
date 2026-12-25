@@ -170,7 +170,7 @@
     draw.content(P(x, 448), text(size: 18pt, fill: c-ink, lab), anchor: "north")
   }
   // 横轴标题
-  draw.content(P(362, 481), text(size: 18pt, fill: c-ink)[training sample size], anchor: "north")
+  draw.content(P(362, 481), text(size: 18pt, fill: c-ink)[训练样本量], anchor: "north")
 
   // 纵轴主刻度 10^-1（右对齐于坐标框左侧）
   draw.line(P(x0 - 7, y-major), P(x0, y-major), stroke: stroke(paint: c-ink, thickness: 2pt))
@@ -204,5 +204,5 @@
       draw.line(P(cx - dx * r, cy - dy * r), P(cx + dx * r, cy + dy * r), stroke: stroke(paint: c-cyan, thickness: 1.6pt))
     }
   }
-  draw.content(P(520, 67), text(size: 19pt, fill: c-ink)[Adaptive], anchor: "west")
+  draw.content(P(520, 67), text(size: 19pt, fill: c-ink)[自适应], anchor: "west")
 })

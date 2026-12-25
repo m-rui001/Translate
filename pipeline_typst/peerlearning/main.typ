@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #import "figures.typ": *
@@ -14,8 +15,8 @@
   zhsub: "促进学生的学习过程与结果",
   orig: "The Power of Peer Learning: Fostering Students’ Learning Processes and Outcomes",
   tags: "同伴学习 · 合作学习 · 高等教育 · 学习成效",
-  authors: "Omid Noroozi　Bram De Wever　编",
-  authors_orig: "Springer Cham · 2023",
+  authors: "奥米德·诺鲁齐　布拉姆·德·韦弗　编",
+  authors_orig: "Omid Noroozi · Bram De Wever · Springer Cham · 2023",
   pub: "Springer　·　2023",
   foot: "中文全译本",
 ))

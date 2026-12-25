@@ -15,7 +15,7 @@
 // 画布比例：634 × 413 px，宽 18 cm
 #let u = 18 / 634
 #set page(width: 18cm, height: 413 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.46pt, lang: "zh", region: "cn")
 
 // 原图像素坐标（左上原点，y 向下）→ 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -164,7 +164,7 @@
   draw.content(
     P(26, 180),
     text(
-      size: 16pt,
+      size: 9.39pt,
       fill: c-ink,
       rotate(-90deg, reflow: true, $n_(q,c,r) \/ n_(q,c,0)$),
     ),

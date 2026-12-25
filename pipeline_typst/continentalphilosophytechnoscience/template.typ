@@ -51,12 +51,12 @@
     ]
   }
   // 节标题（二级）
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.68em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent, it.body)
   ]
   // 小节标题（三级）
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.45em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it.body)
   ]
@@ -106,12 +106,12 @@
 // ---------- 参考文献条目 ----------
 #let bibentry(body) = block(
   width: 100%,
-  above: 0.22em,
-  below: 0.22em,
+  above: 1.25em,
+  below: 1.15em,
   breakable: true,
 )[
-  #set par(first-line-indent: 0pt, justify: false, leading: 0.74em)
-  #set text(size: 8.9pt)
+  #set par(first-line-indent: 0pt, justify: false, leading: 0.82em)
+  #set text(size: 9.1pt)
   #grid(
     columns: (1.1em, 1fr),
     column-gutter: 0.2em,

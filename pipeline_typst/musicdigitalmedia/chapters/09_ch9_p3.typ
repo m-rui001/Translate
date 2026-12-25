@@ -1,12 +1,12 @@
 #import "../template.typ": *
 
-#figimg("9.4", [催眠流行的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig4.png", width: 90%)
+#figimg("9.4", [催眠流行的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig4.svg", width: 90%)
 
-#figimg("9.5", [寒潮的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig5.png", width: 90%)
+#figimg("9.5", [寒潮的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig5.svg", width: 90%)
 
 #figimg("9.6", [swaptv.tumblr.com（上）与 glitchgifs.tumblr.com（下）截图。鸣谢：Christopher Haworth。], "figures/ch9_fig6.png", width: 78%)
 
-#figimg("9.7", [蒸汽波的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig7.png", width: 90%)
+#figimg("9.7", [蒸汽波的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig7.svg", width: 90%)
 
 #sec([第二部分——在线互文与跨媒介：论后互联网唯物主义美学])
 

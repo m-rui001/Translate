@@ -54,14 +54,14 @@
     ]
   }
   // 二级标题：编号节
-  show heading.where(level: 2): it => block(above: 1.5em, below: 0.62em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.5em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 14.2pt, weight: "bold", fill: c-green-d, it.body)
     #v(0.18em)
     #line(length: 100%, stroke: 0.7pt + c-line)
   ]
   // 三级标题
-  show heading.where(level: 3): it => block(above: 1.1em, below: 0.42em)[
+  show heading.where(level: 3): it => block(above: 1.1em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 11.4pt, weight: "bold", fill: c-green, it.body)
   ]
@@ -81,8 +81,8 @@
 // 带编号的行间公式
 #let eqn(num, body) = block(width: 100%, above: 0.65em, below: 0.65em, breakable: false)[
   #set par(first-line-indent: 0pt, justify: false)
-  #grid(columns: (1fr, 3.2em), align(center, body),
-    align(right, text(size: 9.2pt, fill: luma(80))[#("(" + str(num) + ")")]))
+  #grid(columns: (1fr, 3.2em), align(center + horizon, body),
+    align(right + horizon, text(size: 9.2pt, fill: luma(80))[#("(" + str(num) + ")")]))
 ]
 
 // 图注：88% 宽、两端对齐、行距 0.72em

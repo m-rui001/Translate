@@ -60,7 +60,7 @@ $ X times Y subset.eq AA^(m+n). $
   在实数域上，这就是下图所描绘的圆柱面。
 ]
 
-#fig("8.1", [圆柱面 $X times Y = V(x^2 + y^2 - 1)$，其中 $X = V(x^2 + y^2 - 1) subset.eq AA^2$，$Y = AA^1$], image("../figures/fig-52.png", width: 26%))
+#fig("8.1", [圆柱面 $X times Y = V(x^2 + y^2 - 1)$，其中 $X = V(x^2 + y^2 - 1) subset.eq AA^2$，$Y = AA^1$], image("../figures/fig-52.svg", width: 26%))
 
 知道仿射簇的乘积仍是仿射簇，是研究乘积的重要第一步；但为了研究坐标环、维数与切空间，我们需要理解它们的消失理想。
 
@@ -85,7 +85,7 @@ $ I(X times Y) = ⟨f_1, dots, f_k, g_1, dots, g_ell⟩ subset.eq K[x_1, dots, x
 
   为证明另一个包含关系，假设 $h in I(X times Y)$。总能找到如下形式的表达式
   #eqn("8.5")[
-    h = f_1 g_1 + dots + f_k g_k
+    $ h = f_1 g_1 + dots + f_k g_k $
   ]
   其中 $f_1, dots, f_k in K[x_1, dots, x_m]$，$g_1, dots, g_k in K[y_1, dots, y_n]$（例如，把 $h$ 写成单项式之和，然后在每个单项式中分离 $x$-变量与 $y$-变量）。在形如 (8.5) 的任何表达式中，经过重新排列，我们可以假设 $g_1, dots, g_j in.not I(Y)$ 且 $g_(j+1), dots, g_k in I(Y)$；固定一个使 $j$ 最小的这种形式的表达式。对于这个 $j$ 最小的特定表达式，我们断言 $f_1, dots, f_j in I(X)$，由此得到
   $ h = f_1 g_1 + dots + f_j g_j + f_(j+1) g_(j+1) + dots + f_k g_k in ⟨I(X)⟩ + ⟨I(Y)⟩, $
@@ -160,14 +160,14 @@ $ I(X times Y) = ⟨f_1, dots, f_k, g_1, dots, g_ell⟩ subset.eq K[x_1, dots, x
   如下图所示。
 ]
 
-#fig("8.2", [可约乘积 $X times Y = V(x) union V(y) subset.eq AA^3$，其中 $X = V(x y) subset.eq AA^2$，$Y = AA^1$], image("../figures/fig-54.png", width: 28%))
+#fig("8.2", [可约乘积 $X times Y = V(x) union V(y) subset.eq AA^3$，其中 $X = V(x y) subset.eq AA^2$，$Y = AA^1$], image("../figures/fig-54.svg", width: 28%))
 
 虽然这个例子因 $Y$ 是整个仿射空间而显得相当简化，但它蕴含了命题 8.6 证明的核心：若 $Y$ 不可约，则 $X times Y$ 分解为两个仿射簇的并，只能来自 $X$ 的类似分解。
 
 #proofof[命题 8.6 的证明][
   设 $X subset.eq AA^m$ 与 $Y subset.eq AA^n$ 是不可约仿射簇。为证明 $X times Y$ 不可约，我们必须证明：对仿射簇 $Z_1, Z_2 subset.eq X times Y subset.eq AA^(m+n)$，形如
   #eqn("8.9")[
-    X times Y = Z_1 union Z_2
+    $ X times Y = Z_1 union Z_2 $
   ]
   的等式成立时，必有 $Z_1 = X times Y$ 或 $Z_2 = X times Y$。
 
@@ -181,7 +181,7 @@ $ I(X times Y) = ⟨f_1, dots, f_k, g_1, dots, g_ell⟩ subset.eq K[x_1, dots, x
   $ X_1 = {a in X | {a} times Y subset.eq Z_1}, quad X_2 = {a in X | {a} times Y subset.eq Z_2}, $
   我们有
   #eqn("8.10")[
-    X_1 union X_2 = X.
+    $ X_1 union X_2 = X. $
   ]
 
   到目前为止，我们只知道 $X_1$ 与 $X_2$ 是 $X$ 的子集，但实际上它们本身也是仿射簇。为看出这一点，回忆 $Z_1$ 是仿射簇，故有
@@ -222,7 +222,9 @@ $ I(X times Y) = ⟨f_1, dots, f_k, g_1, dots, g_ell⟩ subset.eq K[x_1, dots, x
   由于 $dim(X) + dim(Y) > 0$，不妨假设 $dim(X) > 0$。于是 $X$ 多于一个点，从而可以找到多项式 $f in K[x_1, dots, x_m]$ 使得 $nothing ⊊ V(f) ∩ X ⊊ X$。把该多项式也视为 $K[x_1, dots, x_m, y_1, dots, y_n]$ 中的元素，我们有
   $ V(f) ∩ (X times Y) = (V(f) ∩ X) times Y. $
   对上述等式两边应用维数理论基本定理，便得到所需结论：
-  $ dim(X times Y) = dim(V(f) ∩ (X times Y)) + 1 = dim((V(f) ∩ X) times Y) + 1 = (dim(X) - 1) + dim(Y) + 1 = dim(X) + dim(Y), $
+  $ dim(X times Y) &= dim(V(f) ∩ (X times Y)) + 1 \
+    &= dim((V(f) ∩ X) times Y) + 1 \
+    &= (dim(X) - 1) + dim(Y) + 1 = dim(X) + dim(Y), $
   其中第三个等号使用了归纳假设。
 ]
 
@@ -364,7 +366,7 @@ $ 1 dot (x^2, 3y) + 1 dot (x, 2 + 4y^2) $
 
 $a_1 (m_1, n_1) + dots + a_k (m_k, n_k)$ 在 $M times.o_R N$ 中的陪集记作
 #eqn("8.20")[
-  a_1 (m_1 times.o n_1) + dots + a_k (m_k times.o n_k).
+  $ a_1 (m_1 times.o n_1) + dots + a_k (m_k times.o n_k). $
 ]
 
 定义 8.19 需要不少功夫来解读，但主要要点是：关于 $H$ 取商保证了以下等式对所有 $m, m_1, m_2 in M$，所有 $n, n_1, n_2 in N$ 以及所有 $r in R$ 成立：
@@ -384,7 +386,7 @@ $ r(m times.o n) = (r m) times.o n = m times.o (r n). $
 #ex("8.22", title: "$ZZ_2 times.o_ZZ ZZ_4$ 的元素")[
   考虑两个有限阿贝尔群 $ZZ_2 = ZZ slash 2 ZZ$ 与 $ZZ_4 = ZZ slash 4 ZZ$，我们把它们视为 $ZZ$-模。通过轻微的记号滥用，我们把 $ZZ_n$ 中的元素简单地写成整数，这里理解为每个整数代表一个模 $n$ 的同余类。$ZZ_2 times.o_ZZ ZZ_4$ 中一个元素的例子可以写成
   #eqn("8.23")[
-    1 times.o 2 + 1 times.o 3.
+    $ 1 times.o 2 + 1 times.o 3. $
   ]
   利用张量积关系，这可以用多种方式重写；例如，第一项等于
   $ 1 times.o (2 dot 1) = (2 dot 1) times.o 1 = 0 times.o 1, $

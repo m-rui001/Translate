@@ -44,13 +44,13 @@
       #line(length: 28%, stroke: 1.1pt + c-accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.48em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
     #text(size: 13.8pt, fill: c-main-d, it.body)
     #v(0.18em)
     #line(length: 100%, stroke: 0.55pt + c-line)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.35em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 11.4pt, fill: c-main, it.body)
   ]
@@ -275,7 +275,7 @@
   #line(length: 24%, stroke: 1pt + c-accent)
   #v(0.8em)
 ]
-#let fmh2(body) = block(above: 1.1em, below: 0.45em, width: 100%)[
+#let fmh2(body) = block(above: 1.1em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false)
   #text(size: 13.2pt, weight: "bold", fill: c-main, font: ("Noto Sans SC", "Times New Roman"))[#body]
 ]

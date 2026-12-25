@@ -22,7 +22,7 @@
 
 
 
-#fig("20.1", [对于爱丽丝和鲍勃在多次独立使用量子信道传递经典信息而言，最天真的策略。爱丽丝希望发送某个消息 $M$，并根据消息 $M$ 选择一些张量积态作为信道的输入。她把编码字通过信道发送，鲍勃随后接收到它的一个带噪版本。他对自己的量子系统进行单独测量，并产生对原始消息 $M$ 的某种估计 $M'$。该方案实际上是一个经典方案，因为它没有利用诸如纠缠或集体测量等量子力学特性。])[#image("/figures/F10759.png", width: 90%)]
+#fig("20.1", [对于爱丽丝和鲍勃在多次独立使用量子信道传递经典信息而言，最天真的策略。爱丽丝希望发送某个消息 $M$，并根据消息 $M$ 选择一些张量积态作为信道的输入。她把编码字通过信道发送，鲍勃随后接收到它的一个带噪版本。他对自己的量子系统进行单独测量，并产生对原始消息 $M$ 的某种估计 $M'$。该方案实际上是一个经典方案，因为它没有利用诸如纠缠或集体测量等量子力学特性。])[#image("/figures/F10759.svg", width: 90%)]
  我们首先更详细地讨论发送方和接收方在通过量子信道多次传输经典信息时可以利用的最天真的策略。图20.1展示了这种天真的方法。第一种方法模拟了香农经典方法的某些特征，但没有使用任何量子力学效应。爱丽丝和鲍勃事先约定了一个码本，使得码本中的每个经典码字 $x^n \( m \)$ 对应爱丽丝希望传输的某个信息 $m$。爱丽丝可以利用一组 ${rho_x}$ 密度算符作为量子信道的输入。也就是说，量子码字的形式为 
 #eqn("20.1",[$ rho_(x^n \( m \)) ≡ rho_(x_1 \( m \)) ⊗ rho_(x_2 \( m \)) ⊗ dots.h.c ⊗ rho_(x_n \( m \)) . $])
 。然后，鲍勃通过利用某种 POVM ${Lambda_y}$ 对量子信道输出进行单独测量。该方案 诱导如下条件概率分布：
@@ -40,7 +40,7 @@
 。因此，如果他们利用该方案，他们可以通信的最佳速率等于以下表达式：
 #eqn("20.6",[$ I_("acc") \( cal(N) \) ≡ max_({p_X \( x \) \, rho_x \, Lambda}) I \( X \; Y \) \, $])
 ，其中对经典互信息的最大化是关于所有输入分布、所有输入密度算符以及 Bob 可以在信道输出端执行的所有 POVM。这一信息量被称为信道的可获取信息 #idxterm("可获取的信息！一个频道的")。
-#fig("20.2", [一种编码策略，可以仅通过在编码器和解码器中利用纠缠，就超越之前的简单策略。])[#image("/figures/F10760.png", width: 90%)]
+#fig("20.2", [一种编码策略，可以仅通过在编码器和解码器中利用纠缠，就超越之前的简单策略。])[#image("/figures/F10760.svg", width: 90%)]
  如果信道真正是一个量子信道，上述策略不一定是最优策略——它没有利用任何量子效应，例如纠缠或集体测量（集体测量的一个例子 测量是一种贝尔测量，就像在量子传输中一样）。为了考虑这种效应，对协议的第一个简单修改是考虑对张量积通道 $cal(N) ⊗ cal(N)$ 编码，而不是原始通道。输入态将在两个通道使用之间进行纠缠，而输出测量则一次对两个通道输出进行。在这种方式下，它们将在编码器端利用纠缠态，并在解码器端进行集合测量。图 20.2 展示了修改后的协议，并且他们可以通过这种策略实现的经典通信速率是 $1 / 2 I_("acc") \( cal(N) ⊗ cal(N) \)$。这个数量总是至少与 $I_("acc") \( cal(N) \)$ 一样大，因为张量积通道 $cal(N) ⊗ cal(N)$ 策略的一个特例是选择分布 $p_X \( x \)$，其 状态$rho_x$，以及POVM$Lambda$是那些最大化$I_("acc") \( cal(N) \)$的张量积。然后我们可以通过为张量积信道$cal(N)^(⊗ k)$（其中$k$是正整数）构建码，以归纳方式扩展这个构造，这种扩展策略对于任意有限的$k$实现了$1 / k I_("acc") \( cal(N)^(⊗ k) \)$的经典通信速率。这些结果随后表明，信道的最终经典容量是信道可达信息的正规化：
 #eqn("20.7",[$ I_("reg") \( cal(N) \) ≡ lim_(k arrow.r oo) 1 / k I_("acc") \( cal(N)^(⊗ k) \) . $])
 
@@ -68,7 +68,7 @@
 我们现在讨论信息处理任务的最一般形式，并给出经典通信速率 $C$ 可实现的标准——即，我们定义在量子信道上进行经典通信的 $(n \, C \, epsilon)$ 码。艾丽斯开始时选择一些她想要传送给鲍勃的经典信息 $m$——她从一组信息 ${1 \, dots.h \, lr(|cal(M)|)}$ 中选择。设 $M$ 表示对应艾丽斯信息选择的随机变量，设 $lr(|cal(M)|)$ 表示它的基数。然后她准备一些状态 $rho_(A^(' n))^m$ 作为信道多次独立使用的输入——输入系统是信道输入系统 $A'$ 的 $n$ 份拷贝。她将该状态通过 $n$ 次信道独立使用 $cal(N)$ 传输，鲍勃接收端的状态为 
 #eqn("20.10",[$ cal(N)^(⊗ n) \( rho_(A^(' n))^m \) . $])
 。 鲍勃有一些解码 POVM ${Lambda_m}$，他可以利用它来确定爱丽丝传输的消息。图 20.3 展示了通过量子信道进行经典通信的这样一个通用协议
-#fig("20.3", [通过量子信道进行经典通信的最一般协议。Alice 选择某个消息 $M$ 并将其编码为量子码字，以输入到多次独立使用的嘈杂量子信道中。Bob 对所有信道输出执行某种 POVM，以确定 Alice 传输的消息。])[#image("/figures/F10761.png", width: 90%)]
+#fig("20.3", [通过量子信道进行经典通信的最一般协议。Alice 选择某个消息 $M$ 并将其编码为量子码字，以输入到多次独立使用的嘈杂量子信道中。Bob 对所有信道输出执行某种 POVM，以确定 Alice 传输的消息。])[#image("/figures/F10761.svg", width: 90%)]
 。
 
 设 $M'$ 表示 Bob 对消息的估计的随机变量。 他确定正确消息 $m$ 的概率如下：
@@ -384,7 +384,7 @@ HSW 定理正向部分至少有两种替代证明，这些证明可作为其他�
  令 
 #eqn("20.78",[$ omega_(X B_1 B_2 E_1 E_2) ≡ \( cal(U)_(A'_1 arrow.r B_1 E_1)^(cal(N)_("H")) ⊗ cal(U)_(A'_2 arrow.r B_2 E_2)^(cal(N)) \) \( sigma_(X A'_1 A'_2) \) . $])
  Hadamard 信道是 #idxterm("可降解信道") 可降的，并且从 Bob 到 Eve 的降解信道具有特定形式：它是一个产生经典变量 $Y$ 的测量，随后根据测量结果制备一个状态。令 $cal(D)_(B_1 arrow.r Y)^1$ 为产生经典变量 $Y$ 的降解信道的第一部分，并令 $theta_(X Y E_1 B_2 E_2) ≡ cal(D)_(B_1 arrow.r Y)^1 \( omega_(X B_1 B_2 E_1 E_2) \)$。令 $cal(D)_(Y arrow.r E'_1)^2$ 为产生状态 $E_1$ 的降解信道的第二部分，该状态依赖于经典变量 $Y$，并令 $tau_(X E'_1 E_1 B_2 E_2) ≡ cal(D)_(Y arrow.r E'_1)^2 \( theta_(X Y E_1 B_2 E_2) \)$。图 20.4 总结了这些结构关系。
-#fig("20.4", [关于可加性问题的结构关系总结，如果一个信道是量子Hadamard信道。爱丽丝首先准备一个形式如（20.77）中的状态。她将一个系统$A'_1$通过量子Hadamard信道传输，另一个系统$A'_2$通过另一个信道传输。Hadamard信道输出端的第一个鲍勃$B_1$可以模拟到第一个伊芙$E_1$的信道，因为第一个信道是量子Hadamard信道。他对自己的系统进行完整的投影测量，得到一个经典变量$Y$，然后根据该经典变量的值$Y$准备某个状态。图的底部标注了每一步系统的状态。])[#image("/figures/F10762.png", width: 90%)]
+#fig("20.4", [关于可加性问题的结构关系总结，如果一个信道是量子Hadamard信道。爱丽丝首先准备一个形式如（20.77）中的状态。她将一个系统$A'_1$通过量子Hadamard信道传输，另一个系统$A'_2$通过另一个信道传输。Hadamard信道输出端的第一个鲍勃$B_1$可以模拟到第一个伊芙$E_1$的信道，因为第一个信道是量子Hadamard信道。他对自己的系统进行完整的投影测量，得到一个经典变量$Y$，然后根据该经典变量的值$Y$准备某个状态。图的底部标注了每一步系统的状态。])[#image("/figures/F10762.svg", width: 90%)]
  考虑以下不等式链：
 #block(width: 100%, breakable: false, above: 0.5em, below: 0.5em)[
 #set par(first-line-indent: 0pt)
@@ -651,9 +651,9 @@ HSW 定理为某些类型信道的经典容量提供了很好的刻画，但同�
 
 Holevo（1973a）是第一个证明以他命名的界限的人，该界限涉及使用量子信道传输经典信息，而Holevo（1998）以及Schumacher和Westmoreland（1997）在许多年后证明了Holevo信息是经典数据传输的可实现速率。就在这些工作之前，Hausladen等人（1996）证明了对于接受经典输入并根据输入输出纯态的信道的特殊情况，Holevo信息是可实现的。他们还发表了一篇初步文章（Hausladen等人，1995），在该文章中他们回答了一个引人注目的问题（对于纯态的特殊情况）：“你能在量子力学中放入多少比特？”
 
-Shor(2002a)（） established the additivity of the Holevo information for #idxterm("纠缠破坏信道")entanglement-breaking channels. Bowen and Nagarajan（2005） proved that the classical capacity of an entanglement-breaking channel is not enhanced by a classical feedback channel from receiver to sender. King（2002） first proved additivity of the Holevo information for unital qubit channels and later showed it for the depolarizing channel （King, 2003）. Shor(2004a)（） later showed the equivalence of several additivity conjectures (that they are either all true or all false). Hayden（2007）, Winter（2007）, and a joint paper between them （Hayden and Winter, 2008） proved some results leading up to the work of Hastings（2009）, who demonstrated a counterexample to the additivity conjecture. Thus, by Shor's aforementioned
+Shor（2002a）（）证明了#idxterm("纠缠破坏信道")纠缠破坏信道的 Holevo 信息的可加性。Bowen 和 Nagarajan（2005）证明了从接收方到发送方的经典反馈信道不会提升纠缠破坏信道的经典容量。King（2002）首先证明了一元量子比特信道的 Holevo 信息可加性，随后又证明了去极化信道的可加性（King, 2003）。Shor（2004a）（）后来证明了几种可加性猜想的等价性（它们要么全真，要么全假）。Hayden（2007）、Winter（2007）以及两人的合作论文（Hayden and Winter, 2008）证明了一些结果，最终导向 Hastings（2009）的工作，后者给出了可加性猜想的反例。因此，根据 Shor 上述
 
-在论文中，所有的可加性猜想通常都是错误的。为了理解Hastings的结果，已经有许多后续工作（Brandao 和 Horodecki, 2010；Fukuda 和 King, 2010；Fukuda 等, 2010；Aubrun 等, 2011）。
+论文，所有的可加性猜想通常都是错误的。为了理解Hastings的结果，已经有许多后续工作（Brandao 和 Horodecki, 2010；Fukuda 和 King, 2010；Fukuda 等, 2010；Aubrun 等, 2011）。
 
 在一项具有里程碑意义的成果中，Giovannetti 等人（2015）建立了所有相位不敏感量子高斯通道的经典容量，这建立在从 Holevo 和 Werner（2001）开始的一系列长期研究的基础上。
 
@@ -663,6 +663,6 @@ Shor(2002a)（） established the additivity of the Holevo information for #idxt
 
 Hayashi（2007）后来在混合态经典-量子信道方面改进了这一结果。Dalai（2013）推导了经典-量子信道的最优误差指数的上界，称为球面堆积界。
 
-One can also ask about the behavior of the error probability when the communication rate exceeds the capacity by an additive constant. This regime is known as the strong converse regime, and a channel obeys the strong converse property if the error probability tends to one when the communication rate exceeds the capacity. Winter(1999a)（） and Ogawa and Nagaoka（1999） proved the strong converse for the classical capacity of classical–quantum channels, Koenig and Wehner（2009） for channels with certain symmetry, Wilde et al.（2014） for #idxterm("纠缠破坏信道")entanglement-breaking and Hadamard channels, Bardhan et al.（2015） for phase-insensitive quantum Gaussian channels, and Ding and Wilde（2015） for entanglement-breaking channels assisted by a noiseless classical feedback channel.
+人们还可以询问当通信速率以加性常数超过容量时，错误概率的行为。这一区域称为强逆区域；如果当通信速率超过容量时错误概率趋于 1，则称信道满足强逆性质。Winter（1999a）（）和 Ogawa 与 Nagaoka（1999）证明了经典–量子信道的经典容量的强逆性质；Koenig 和 Wehner（2009）证明了具有特定对称性的信道的强逆性质；Wilde 等（2014）证明了对 #idxterm("纠缠破坏信道")纠缠破坏信道和 Hadamard 信道的强逆性质；Bardhan 等（2015）证明了相位不敏感量子高斯信道的强逆性质；Ding 和 Wilde（2015）证明了借助无噪经典反馈信道的纠缠破坏信道的强逆性质。
 
 二阶表征研究的是当误码率固定为常数时，通信速率能以多快的速度收敛到容量。这里的主要工具之一是中心极限定理的 Berry–Esseen 精炼（参见例如 Feller（1971）；Tyurin（2010））。Tomamichel 和 Tan（2015）为经典-量子信道推导了最优的二阶表征（甚至进一步将其建立在“图像可加”信道上）。Wilde 等（2016）则表征了纯损耗玻色信道可实现的二阶策略（其反向部分仍然未解决）。

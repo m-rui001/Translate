@@ -2064,7 +2064,7 @@
 #refitem[Olszewski, D. I. 1993. ‘The Late Baradostian occupation at Warwasi rockshelter, Iran’, in D. I. Olszewski and H. L. Dibble (eds) The Palaeolithic Prehistory of the Zagros-Taurus. Philadelphia: University Museum, University of Pennsylvania, 187–206.]
 #refitem[Olszewski, D. I. and Dibble, H. L. 1994. ‘The Zagros Aurignacian’. Current Anthropology 35/1, 68–75.]
 #refitem[Olszewski, D. I. 2009. ‘Comparing Middle to Upper Paleolithic transitions in the Middle East and Egypt’, in M. Camps and P. Chauhan (eds) Sourcebook of Paleolithic Transitions: Methods, Theories, and Interpretations. New York: Springer, 315–322.]
-#refitem[Olszewski, D. I. 2012. ‘The Zarzian in the context of the Epipaleolithic Middle East’. International Journal of the Humanities 19/3, 1–20.\[\[Tab\]\]]
+#refitem[Olszewski, D. I. 2012. ‘The Zarzian in the context of the Epipaleolithic Middle East’. International Journal of the Humanities 19/3, 1–20.]
 #refitem[Olszewski, D. I. 2017. ‘Assessing patterning in the Upper Paleolithic and Epipaleolithic at Warwasi, Iran’. International Journal of the Society of Iranian Archaeologists 3/5, 1–12.]
 #refitem[Omrani, B., Khatib Shahidi, H. and Abedi, A. 2012. ‘Early Bronze Age, new migrants and the beginning of township in Azerbaijan, NW Iran’. Iranica Antiqua 47, 1–27.]
 #refitem[Orange, M., Abedi, A., Le Bourdonnec, F.-X., Vosough, B., Ebrahimi, G., Razani, M. and Marro, C. 2021a. ‘Consuming local: the new obsidian source of Ideloo (northwestern Iran) and first evidence of use by neighbouring prehistoric communities’. Geoarchaeology 36/2, 1–17.]

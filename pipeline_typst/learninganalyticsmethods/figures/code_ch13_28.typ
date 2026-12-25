@@ -1,0 +1,12 @@
+// 原图：code/ch13_28.png（889×196px）；人工逐行录入的 R 代码/控制台输出。
+// 页面按原图尺寸 × 0.36pt/px 还原；行距 27.0px、字号 10.1pt；RStudio 配色。
+#set page(width: 320.04pt, height: 70.56pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 10.09pt, lang: "en")
+#let tk(s, col: rgb("#003a4f")) = text(fill: col)[#raw(s)]
+#place(top + left, dx: 2.52pt, dy: -0.94pt)[#tk("initial_probs <- ", col: rgb("#003a4f"))#tk("matrix", col: rgb("#4658ab"))#tk("(", col: rgb("#003a4f"))#tk("0.001", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("nrow", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("4", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("ncol", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("4", col: rgb("#cc0000"))#tk(")", col: rgb("#003a4f"))]
+#place(top + left, dx: 1.80pt, dy: 8.78pt)[#tk("transition_probs <- ", col: rgb("#003a4f"))#tk("matrix", col: rgb("#4658ab"))#tk("(", col: rgb("#003a4f"))#tk("0.001", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("nrow", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("4", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("ncol", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("4", col: rgb("#cc0000"))#tk(")", col: rgb("#003a4f"))]
+#place(top + left, dx: 56.52pt, dy: 18.50pt)[#tk("n_clusters <- ", col: rgb("#003a4f"))#tk("4", col: rgb("#cc0000"))]
+#place(top + left, dx: 230.76pt, dy: 28.22pt)[#tk("left_right <- ", col: rgb("#003a4f"))#tk("FALSE", col: rgb("#8f5803"))]
+#place(top + left, dx: 41.76pt, dy: 47.66pt)[#tk("emission_probs <- ", col: rgb("#003a4f"))#tk("matrix", col: rgb("#4658ab"))#tk("(", col: rgb("#003a4f"))#tk("0.001", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("nrow", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("4", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("ncol", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("3", col: rgb("#cc0000"))#tk(")", col: rgb("#003a4f"))]
+#place(top + left, dx: 210.60pt, dy: 57.38pt)[#tk("n_symbols <- ", col: rgb("#003a4f"))#tk("3", col: rgb("#cc0000"))]
+#place(top + left, dx: 216.00pt, dy: 67.10pt)[#tk("n_clusters <- ", col: rgb("#003a4f"))#tk("4", col: rgb("#cc0000"))]

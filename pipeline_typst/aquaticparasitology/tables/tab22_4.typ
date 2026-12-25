@@ -24,7 +24,7 @@
   [], [Myticin B 调控], [升高], [升高],
   [], [Mytilin B 调控], [升高], [无效应],
   [东部牡蛎（Crassostrea virginica）], [活性氧中间体（ROI）产生], [突然升高], [无效应],
-  [Zhinhong 扇贝（Chlamys farreri）], [SOD 活性], [升高], [无效应],
+  [栉孔扇贝（Chlamys farreri）], [SOD 活性], [升高], [无效应],
   [], [酸性磷酸酶活性], [升高], [下降],
   [菲律宾蛤仔（Ruditapes philippinarum）], [亮氨酸氨肽酶浓度], [温度与病原体挑战], [改变],
   [#text(size:8.2pt)[棘皮动物]], [], [], [],

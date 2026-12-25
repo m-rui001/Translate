@@ -68,12 +68,12 @@
     ]
   }
   // 第三层：节
-  show heading.where(level: 3): it => block(above: 1.35em, below: 0.65em, sticky: true)[
+  show heading.where(level: 3): it => block(above: 1.35em, below: 0.8em, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 13.2pt, weight: "bold", fill: rgb("#1a3c6e"), font: ("Times New Roman", "Noto Sans SC"))[#it.body]
   ]
   // 第四层：小节
-  show heading.where(level: 4): it => block(above: 1.05em, below: 0.5em, sticky: true)[
+  show heading.where(level: 4): it => block(above: 1.05em, below: 0.8em, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 11.3pt, weight: "bold", fill: rgb("#294b6f"), font: ("Times New Roman", "Noto Sans SC"))[#it.body]
   ]

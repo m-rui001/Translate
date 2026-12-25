@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 从内部理解人工智能：面向 AI 安全的机制可解释性现状（中文译本）
 // Typst 0.15+
 #import "cover_b2.typ": b2cover-page
@@ -20,7 +21,7 @@
   ],
 )
 #set text(font: ("Times New Roman", "Noto Serif SC", "New Computer Modern"), size: 10.5pt, lang: "zh", region: "cn")
-#set par(justify: true, leading: 0.85em, spacing: 0.95em, first-line-indent: (amount: 2em, all: true))
+#set par(justify: true, leading: 0.82em, spacing: 0.55em, first-line-indent: (amount: 2em, all: true))
 #show raw: set text(font: ("Consolas", "Noto Sans SC"), size: 9pt)
 #show heading.where(level: 1): it => {
   pagebreak(weak: true)

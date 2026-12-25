@@ -73,15 +73,15 @@
       #align(center, text(size: 20pt, weight: "bold", fill: rgb("#1a3c6e"), it))
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.6em)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 13pt, weight: "bold", fill: rgb("#1a3c6e"), it)
   ]
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 11.2pt, weight: "bold", fill: rgb("#233d5c"), it)
   ]
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.4em)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 10.4pt, weight: "bold", style: "italic", fill: rgb("#233d5c"), it)
   ]
@@ -101,7 +101,7 @@
 }
 
 // 章扉页上的作者行
-#let byline(author) = align(center, block(above: 0.3em, below: 0.6em)[
+#let byline(author) = align(center, block(above: 0.3em, below: 0.8em)[
   #set par(first-line-indent: 0pt, justify: false)
   #text(size: 11.5pt, font: ("Times New Roman", "Noto Serif SC"), style: "italic", fill: rgb("#333333"))[#author]
 ])

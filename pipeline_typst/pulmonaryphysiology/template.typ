@@ -202,11 +202,11 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it)
   ]
@@ -218,8 +218,8 @@
 }
 
 // ---------- 参考文献条目 ----------
-#let ref-entry(body) = block(above: 0.22em, below: 0.22em)[
-  #par(first-line-indent: 0pt, hanging-indent: 1.2em, leading: 0.72em)[#body]
+#let ref-entry(body) = block(above: 1.0em, below: 0.9em)[
+  #par(first-line-indent: 0pt, hanging-indent: 1.2em, leading: 0.82em)[#body]
 ]
 
 // ---------- 封面 / 扉页 ----------

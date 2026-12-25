@@ -118,7 +118,7 @@
   // 框 4：平台专用模型
   lbl(793, 40, "平台专用模型")
   lbl(901, 68, "–", size: 11pt)
-  lbl(791, 85, "Automatically Generated")
+  lbl(791, 85, "自动生成")
   lbl(838, 112, "课程代码")
   // 框 5：元模型/语言指定器
   lbl(336, 192, "元模型")
@@ -130,14 +130,14 @@
   lbl(36, 339, "目标、假设、")
   lbl(56, 363, "方程等。")
   // 框 7：目标平台
-  draw.content(P(903, 291), text(size: 7.6pt, fill: c-ink, "目标平台[Target Platform]"), anchor: "north")
+  draw.content(P(903, 291), text(size: 7.6pt, fill: c-ink, "目标平台[目标平台]"), anchor: "north")
   lbl(842, 308, "具体型号")
   lbl(905, 336, "–", size: 11pt)
   lbl(807, 356, "手动实施")
   lbl(847, 380, "课程代码")
   // 虚线旁的标注
   lbl(783, 204, "等效实施")
-  draw.content(P(520, 337), text(size: 10.5pt, fill: c-ink, "Conventional Path"), anchor: "center")
+  draw.content(P(520, 337), text(size: 10.5pt, fill: c-ink, "常规路径"), anchor: "center")
 }
 
 // ---------------------------------------------------------------------

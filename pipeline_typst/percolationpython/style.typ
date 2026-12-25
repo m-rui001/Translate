@@ -35,7 +35,7 @@
 
   // 二级标题：节标题
   show heading.where(level: 2): it => block(
-    above: 1.15em, below: 0.55em, {
+    above: 1.15em, below: 0.8em, {
       set text(font: ("Noto Sans SC", "Times New Roman"), size: 12.8pt,
                weight: "bold", fill: accent)
       it.body
@@ -44,7 +44,7 @@
 
   // 三级标题（若使用）：小标题
   show heading.where(level: 3): it => block(
-    above: 0.9em, below: 0.35em, {
+    above: 0.9em, below: 0.8em, {
       set text(font: ("Noto Sans SC", "Times New Roman"), size: 11pt,
                weight: "bold", fill: rgb("#2b5f8a"))
       it.body
@@ -98,7 +98,7 @@
 
 // 原书无编号的粗体小标题（不进入目录与书签）
 #let topic(title) = block(
-  above: 0.85em, below: 0.3em, width: 100%,
+  above: 0.85em, below: 0.8em, width: 100%,
   text(font: ("Noto Sans SC", "Times New Roman"), size: 10.8pt,
        weight: "bold", fill: rgb("#2b5f8a"))[#title]
 )
@@ -176,7 +176,7 @@
 // ---------- 列表 ----------
 #let blist(..items) = {
   let cells = items.pos().map(it => (text(fill: accent)[•], it)).flatten()
-  grid(columns: (auto, 1fr), column-gutter: 0.55em, row-gutter: 0.28em,
+  grid(columns: (auto, 1fr), column-gutter: 0.55em, row-gutter: 0.2em,
        align: (left + top, left + top), ..cells)
 }
 
@@ -186,14 +186,14 @@
   for it in items.pos() {
     cells += (it.at(0), it.at(1))
   }
-  grid(columns: (auto, 1fr), column-gutter: 0.5em, row-gutter: 0.28em,
+  grid(columns: (auto, 1fr), column-gutter: 0.5em, row-gutter: 0.2em,
        align: (left + top, left + top), ..cells)
 }
 
 // ---------- 习题 ----------
 #let exercise(num, title, body) = block(
-  above: 0.75em, below: 0.7em, breakable: true, {
-    set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.5em)
+  above: 0.55em, below: 0.5em, breakable: true, {
+    set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.4em)
     text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", size: 10pt, fill: rgb("#1f3d5c"))[习题 #num]
     if title != none {
       h(0.35em)

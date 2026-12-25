@@ -53,7 +53,7 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 在每一次单独的仿真中，状态始终随机地跳动，甚至可能从一个不动点附近转移到另一个不动点。另一种可视化这些结果的方法是，将粒子状态的直方图制作成动画。
 
-#ufig-box([#image("data/shot_cubic_bistable.png", width: 78%)], caption: [含噪双稳态系统（$sigma = 1$）从随机初始条件仿真至 $t = 20$ 后的状态直方图。])
+#ufig-box([#image("data/shot_cubic_bistable.svg", width: 78%)], caption: [含噪双稳态系统（$sigma = 1$）从随机初始条件仿真至 $t = 20$ 后的状态直方图。])
 
 你可以亲自运行这个演示：
 
@@ -172,7 +172,7 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 #ufig-box([#image("figures/cubic_histogram.svg", width: 80%)], caption: [含噪双稳态系统（$h = 0.1$，$sigma = 1.5$）从随机初始条件仿真至 $t = 1$ 后的状态直方图。])
 
-#ufig-box([#image("data/shot_cubic_histogram.png", width: 78%)], caption: [含噪双稳态系统（$sigma = 1.5$）的状态直方图。])
+#ufig-box([#image("data/shot_cubic_histogram.svg", width: 78%)], caption: [含噪双稳态系统（$sigma = 1.5$）的状态直方图。])
 
 务必观看动画。或者更好的是，自己运行模拟：改变双稳态示例中导数的符号，然后重新运行：
 
@@ -198,7 +198,7 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 #utodo[改进可视化效果]
 
-#ufig-box([#image("data/shot_vdp_particles.png", width: 78%)], caption: [随机范德波尔振荡器的多条仿真轨迹。])
+#ufig-box([#image("data/shot_vdp_particles.svg", width: 78%)], caption: [随机范德波尔振荡器的多条仿真轨迹。])
 
 解释很简单：系统的周期解只是#emph[轨道稳定]的；沿极限环方向并不存在稳定性。因此，任何将粒子沿极限环推动的扰动都不会受到抑制。最终，分布会沿整个环“混合”。也许令人意外的是，这个在 $w = 0$ 时具有极限环稳定性的系统，最终会在主方程中达到一个平稳分布（不动点）。
 
@@ -282,7 +282,7 @@ E \[ w \[ i \] w \[ j \] \] = cases(delim: "{", sigma^2 \, & upright(" if ") i =
 
 这为我们提供了一个自然的模型，可在遵守非穿透条件的同时加入噪声。在每个时间步，我们将施加一个高斯扰动（例如布朗运动）$w \[ n \]$，并应用动力学 $q \[ n + 1 \] = f \( q \[ n \] + w \[ n \] \) .$。在该模型中，若系统从已知的初始条件 $p_0 \( q \) = delta \( q - q_0 \) \,$ 出发，则一步之后我们得到左下角所示的分布：
 
-#ufig-box([#image("figures/stochastic_force_field_pang22.png", width: 90%)], caption: [(a) 靠近墙面的物块。(b) 分布 $q + w$（绿色）与 $f(q + w)$（粉色）。(c) 单步随机动力学的期望值看起来像是确定性动力学的“平滑”版本。(d) 这对基于梯度的优化具有重要意义 \[Suh22b\]。])
+#ufig-box([#image("figures/stochastic_force_field_pang22.svg", width: 90%)], caption: [(a) 靠近墙面的物块。(b) 分布 $q + w$（绿色）与 $f(q + w)$（粉色）。(c) 单步随机动力学的期望值看起来像是确定性动力学的“平滑”版本。(d) 这对基于梯度的优化具有重要意义 \[Suh22b\]。])
 
 在某些随机最优控制框架中（以及几乎所有强化学习算法中），目标函数是用代价/奖励的期望值来表述的。因此，思考随机性对仿真 rollout 期望值的影响非常有意思。这里我们看到，即使只经过一步，随机性也会产生“平滑”硬接触动力学的效果，并赋予系统一种“远距离接触力”的形式。\[69\] 研究了这种现象可能对优化景观产生的影响。
 

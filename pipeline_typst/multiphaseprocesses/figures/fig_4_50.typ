@@ -17,7 +17,7 @@
 // 画布按原图比例 733 : 555，宽 16 cm
 #let u = 16 / 733
 #set page(width: 16cm, height: 555 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 12.5pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 8.03pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -144,8 +144,8 @@
     draw.line(..outer, close: true, fill: none, stroke: stroke(paint: c-ink, thickness: 1.9 * pt-per-px))
     // 内部小椭圆
     let inner = ()
-    for k in range(0, 24) {
-      let a = k * 360deg / 24
+    for k in range(0, 96) {
+      let a = k * 360deg / 96
       inner.push(P(ox - sgn * 1 + 5 * calc.cos(a), cy + 10 * calc.sin(a)))
     }
     draw.line(..inner, close: true, fill: none, stroke: stroke(paint: c-ink, thickness: 1.6 * pt-per-px))
@@ -217,7 +217,7 @@
   vesicle(630.5, 330.5)
 
   // ---- 图内文字标注 ----
-  let lab(body, x, y) = draw.content(P(x, y), anchor: "base-west", text(size: 13pt, fill: c-ink, body))
+  let lab(body, x, y) = draw.content(P(x, y), anchor: "base-west", text(size: 8.35pt, fill: c-ink, body))
 
   lab([10 mmol L#super[-1]], 427, 133)
   lab([1 mmol L#super[-1]], 418, 180)
@@ -227,7 +227,7 @@
   draw.content(
     P(240, 213),
     anchor: "center",
-    rotate(29deg, reflow: true, text(size: 15pt, fill: c-ink)[$c_("TX-100") = 0$ mmol/L]),
+    rotate(29deg, reflow: true, text(size: 9.63pt, fill: c-ink)[$c_("TX-100") = 0$ mmol/L]),
   )
 
   // ---- 左下角图例框（白底、黑色圆角边框，覆盖其后的曲线与标记）----
@@ -235,19 +235,19 @@
     P(123, 265), P(458, 448),
     fill: white, stroke: stroke(paint: c-ink, thickness: 2 * pt-per-px), radius: 8 * u,
   )
-  let leg(body, y) = draw.content(P(145, y), anchor: "base-west", text(size: 12.5pt, fill: c-ink, body))
-  leg([1-octanol/water], 290)
+  let leg(body, y) = draw.content(P(145, y), anchor: "base-west", text(size: 8.03pt, fill: c-ink, body))
+  leg([1-辛醇/水], 290)
   leg([$c_("PADA,0") = 0.25$ [mg L#super[-1]], TX-100], 322)
   leg([$d_p = 2.0$ mm], 353)
 
   // 图例中的线型示例（线段在左、说明文字在右）
   draw.line(P(158, 389), P(206, 389), stroke: stroke(paint: c-red, thickness: 2.8 * pt-per-px))
-  draw.content(P(216, 397), anchor: "base-west", text(size: 12.5pt, fill: c-ink)[fluid particle])
+  draw.content(P(216, 397), anchor: "base-west", text(size: 8.03pt, fill: c-ink)[流体颗粒])
   draw.line(P(158, 425), P(206, 425), stroke: stroke(paint: c-ink, thickness: 2.8 * pt-per-px))
-  draw.content(P(216, 433), anchor: "base-west", text(size: 12.5pt, fill: c-ink)[solid particle])
+  draw.content(P(216, 433), anchor: "base-west", text(size: 8.03pt, fill: c-ink)[固体颗粒])
 
   // ---- 坐标轴刻度文字 ----
-  let tick(body, x, y, anchor) = draw.content(P(x, y), anchor: anchor, text(size: 13pt, fill: c-ink, body))
+  let tick(body, x, y, anchor) = draw.content(P(x, y), anchor: anchor, text(size: 8.35pt, fill: c-ink, body))
   // y 轴刻度（右对齐于 x = 84）
   let yticks = (("1.2", 24), ("1", 96.7), ("0.8", 169.3), ("0.6", 242), ("0.4", 314.7), ("0.2", 387.3), ("0", 460))
   for (s, yy) in yticks { tick(s, 90, yy + 1, "base-east") }
@@ -257,10 +257,10 @@
   }
 
   // 轴标题
-  draw.content(P(377, 538), anchor: "center", text(size: 14pt, fill: c-ink)[Time t [s]])
+  draw.content(P(377, 538), anchor: "center", text(size: 8.99pt, fill: c-ink)[Time t [s]])
   draw.content(
     P(22, 247),
     anchor: "center",
-    rotate(-90deg, reflow: true, text(size: 14pt, fill: c-ink)[Dimensionless concentration $c^*$ [-]]),
+    rotate(-90deg, reflow: true, text(size: 8.99pt, fill: c-ink)[Dimensionless concentration $c^*$ [-]]),
   )
 })

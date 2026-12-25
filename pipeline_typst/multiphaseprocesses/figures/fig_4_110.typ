@@ -160,10 +160,10 @@
     let bx(x) = x + off
     // 说明框：实验点 / 拟合 / 预测
     draw.rect(P(bx(106), 92), P(bx(345), 170), radius: 8 * u, fill: white, stroke: (paint: c-blk, thickness: 1.1pt))
-    draw.content(P(bx(118), 103), anchor: "west", text(size: 9.5pt)[experimental: data points])
-    draw.content(P(bx(118), 128), anchor: "west", text(size: 9.5pt)[model fit:])
+    draw.content(P(bx(118), 103), anchor: "west", text(size: 9.5pt)[实验：数据点])
+    draw.content(P(bx(118), 128), anchor: "west", text(size: 9.5pt)[模型拟合：])
     draw.line(P(bx(274), 128), P(bx(334), 128), stroke: (paint: c-blk, thickness: 1.8pt))
-    draw.content(P(bx(118), 153), anchor: "west", text(size: 9.5pt)[model prediction:])
+    draw.content(P(bx(118), 153), anchor: "west", text(size: 9.5pt)[模型预测：])
     draw.line(P(bx(274), 153), P(bx(334), 153), stroke: (paint: c-blk, thickness: 1.5pt, dash: (4pt, 3pt)))
 
     // 温度系列图例

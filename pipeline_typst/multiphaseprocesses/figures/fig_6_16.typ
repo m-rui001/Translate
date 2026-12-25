@@ -13,7 +13,7 @@
 #let u = W / 654
 #let H = 524
 #set page(width: W * 1cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.52pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -121,13 +121,13 @@
     draw.line(P(px-r, y), P(px-r - 5, y), stroke: 0.8pt + c-axis)
     // 刻度文字（6 写 "6"，其余保留一位小数或整数）
     let lab = if v == int(v) { str(int(v)) } else { str(v) }
-    draw.content(P(px-l - 8, y), anchor: "east", text(size: 12pt, fill: c-axis, lab))
+    draw.content(P(px-l - 8, y), anchor: "east", text(size: 7.83pt, fill: c-axis, lab))
   }
   for i in xticks {
     let x = X(i)
     draw.line(P(x, px-b), P(x, px-b - 5), stroke: 0.8pt + c-axis)
     draw.line(P(x, px-t), P(x, px-t + 5), stroke: 0.8pt + c-axis)
-    draw.content(P(x, px-b + 8), anchor: "north", text(size: 12pt, fill: c-axis, str(i)))
+    draw.content(P(x, px-b + 8), anchor: "north", text(size: 7.83pt, fill: c-axis, str(i)))
   }
 
   // --- 轴标题 ---
@@ -135,8 +135,8 @@
   draw.content(
     P(25, (px-t + px-b) / 2),
     anchor: "center",
-    text(size: 13pt, fill: c-axis, rotate(-90deg, reflow: true)[Cost per kg of Product]),
+    text(size: 8.48pt, fill: c-axis, rotate(-90deg, reflow: true)[每千克产品的成本]),
   )
   // x 轴标题
-  draw.content(P((px-l + px-r) / 2, 478), anchor: "center", text(size: 13pt, fill: c-axis)[Design ID])
+  draw.content(P((px-l + px-r) / 2, 478), anchor: "center", text(size: 8.48pt, fill: c-axis)[设计ID])
 })

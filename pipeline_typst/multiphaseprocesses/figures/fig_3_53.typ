@@ -3,12 +3,17 @@
 // 原图：pipeline_typst/multiphaseprocesses/figures/fig_3_53.png（715×1513 px）
 //
 // 三个分图：
-//   (a) 异构化示意：红框内 n+m=6 的烯烃链，经 [Rh] 催化与另一链（下标 7）
-//       发生链交换（灰色容器示意）；
-//   (b) 催化剂预平衡（PC、Dimer、RS、H2）与催化循环（1、7i、3i、2 四个
-//       Rh–P∩P 物种，红箭头为异构化 ISO 路径，黑箭头为迁移/加氢路径）；
+//   (a) 异构化示意：红框内 n+m=6 的 2-烯烃链，经 [Rh] 催化与灰底容器中
+//       下标 7 的 1-烯烃链（CH2=CH-(CH2)7-CH3）发生链交换；
+//   (b) 催化剂预平衡（PC、RS、Dimer）与催化循环（1、7i、2、3i 四个
+//       Rh–P∩P 物种）。红箭头为 2-烯烃→1-烯烃 的异构化路径，黑箭头为
+//       1-烯烃生成/释放路径；每个 Rh 中心均含 P∩P 双齿膦螯合配体
+//       （上 P：虚楔键，下 P：实楔键）、H、CO 以及配位/插入的烯烃/烷基；
 //   (c) 参数灵敏度分析 → 参数子集选择 → 参数估计 / 实验设计 的流程图。
-// 坐标沿用原图像素（左上原点，y 向下），由 P(x, y) 换算到画布。
+//
+// 坐标沿用原图像素（左上原点，y 向下），由 P(x, y) 换算到画布坐标。
+// 小分子烯烃/烷基链用 typed-smiles（SMILES → 骨架式）绘制；金属配合物
+// 的 P∩P 卡通弧、楔形键与 Rh/H/CO 按原图位置用 CeTZ 显式绘制。
 // =====================================================================
 #import "@preview/cetz:0.5.3": canvas, draw
 #import "@preview/typed-smiles:0.14.0": smiles-cetz
@@ -16,56 +21,67 @@
 // 画布：原图 715 : 1513，宽 16 cm
 #let u = 16 / 715
 #set page(width: 16cm, height: 1513 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
-// 有机结构均用 typed-smiles（SMILES）绘制：
-//   2-烯烃 = CC=C{R}（CH3-CH=CH-R）；1-烯烃 = C=C{R}（CH2=CH-R）
-//   链交换示意 = C=CCCCC（n+m=6）与 C=CCCCCC（下标 7）
-//   乙酰丙酮配体 = {Rh}1OC(C)=CC(C)O1
-//   物种 3i 的支链烷基 = CC(C){R}（Rh-CH(CH3)-CH2-R? 见调用处说明）
-#let mol(s, x, y, rot: 0deg, sc: 0.24) = smiles-cetz(s, origin: P(x, y),
-  color: false, scale: sc, font-size: 8pt, rotation: rot)
+
+// 有机骨架统一用 typed-smiles 绘制（SMILES → 骨架式）。
+// s 为相对默认键长（约 1.06 cm）的缩放；origin 为分子中心。
+#let mol(o, smi, s: 0.30, font: 9pt, rot: 0deg) = {
+  draw.scale(s, origin: o)
+  smiles-cetz(smi, origin: o, color: false, font-size: font, rotation: rot, bond-stroke: 0.9pt)
+  draw.scale(1 / s, origin: o)
+}
 
 // 调色板（取自原图）
 #let c-ink  = rgb("#1A1A1A") // 文字 / 线条
 #let c-red  = rgb("#EC2227") // 异构化红（方框、箭头、ISO）
-#let c-gray = rgb("#BBBDC0") // 灰底（分图 a 容器、分图 c 文字底）
+#let c-gray = rgb("#BBBDBF") // 灰底（分图 a 容器、分图 c 文字底）
 
 // 线型
-#let ln   = stroke(paint: c-ink, thickness: 1.1pt, join: "round")
-#let thin = stroke(paint: c-ink, thickness: 0.9pt, join: "round")
-#let red  = stroke(paint: c-red, thickness: 1.4pt, join: "round")
-#let gray-st = stroke(paint: rgb("#8E9093"), thickness: 1.1pt, join: "round")
+#let ln   = stroke(paint: c-ink, thickness: 1.0pt, join: "round")
+#let thin = stroke(paint: c-ink, thickness: 0.95pt, join: "round")
+#let red  = stroke(paint: c-red, thickness: 1.2pt, join: "round")
+#let gray-st = stroke(paint: rgb("#9A9A9A"), thickness: 1.0pt, join: "round")
 
-// 文字
-#let T(x, y, body, sz: 9pt, bold: false, fill: c-ink, style: "normal") = {
+// 文字（居中 / 左对齐）
+#let T(x, y, body, sz: 11pt, bold: false, fill: c-ink, style: "normal") = {
   draw.content(P(x, y), text(size: sz, weight: if bold { "bold" } else { "regular" }, style: style, fill: fill, body), anchor: "center")
 }
-// 左对齐文字
-#let TL(x, y, body, sz: 9pt) = {
-  draw.content(P(x, y), text(size: sz, fill: c-ink, body), anchor: "west")
+#let TL(x, y, body, sz: 11pt, bold: false, fill: c-ink) = {
+  draw.content(P(x, y), text(size: sz, weight: if bold { "bold" } else { "regular" }, fill: fill, body), anchor: "west")
 }
 
-// 折线
-#let pline(pts, st: ln, close: false, fill: none) = draw.line(..pts.map(p => P(p.at(0), p.at(1))), stroke: st, close: close, fill: fill)
+// 直线键
+#let bond(x1, y1, x2, y2, st: thin) = draw.line(P(x1, y1), P(x2, y2), stroke: st)
+// 双键：两条平行线（off 为半间距，px）
+#let dbl(x1, y1, x2, y2, off: 2.0, st: thin) = {
+  let dx = x2 - x1
+  let dy = y2 - y1
+  let len = calc.sqrt(dx * dx + dy * dy)
+  let (nx, ny) = (-dy / len * off, dx / len * off)
+  draw.line(P(x1 + nx, y1 + ny), P(x2 + nx, y2 + ny), stroke: st)
+  draw.line(P(x1 - nx, y1 - ny), P(x2 - nx, y2 - ny), stroke: st)
+}
 
-// 实心/线式箭头：tip 为尖，dir 为单位向量，双线叶
-#let arrow(tip, dx, dy, hl: 12, hw: 5, st: thin) = {
+// 开放式 V 形箭头头部：tip 为尖端，(dx,dy) 为指向，hl 翼长、hw 半张角（像素）
+#let vhead(tip, dx, dy, hl: 9, hw: 4, st: thin) = {
   let len = calc.sqrt(dx * dx + dy * dy)
   let (ux, uy) = (dx / len, dy / len)
   let (px, py) = (-uy, ux)
-  let bx = tip.at(0) - ux * hl
-  let by = tip.at(1) - uy * hl
-  draw.line(
-    P(bx + px * hw, by + py * hw), P(tip.at(0), tip.at(1)), P(bx - px * hw, by - py * hw),
-    stroke: st,
-  )
+  draw.line(P(tip.at(0), tip.at(1)), P(tip.at(0) - ux * hl + px * hw, tip.at(1) - uy * hl + py * hw), stroke: st)
+  draw.line(P(tip.at(0), tip.at(1)), P(tip.at(0) - ux * hl - px * hw, tip.at(1) - uy * hl - py * hw), stroke: st)
 }
 
-// 三次贝塞尔曲线（需手动采样）
-#let bezier-pts(a, b, c, d, n: 20) = {
+// 单线直线箭头
+#let arrow(tail, tip, hl: 8, hw: 3.5, st: thin) = {
+  draw.line(P(tail.at(0), tail.at(1)), P(tip.at(0), tip.at(1)), stroke: st)
+  vhead(tip, tip.at(0) - tail.at(0), tip.at(1) - tail.at(1), hl: hl, hw: hw, st: st)
+}
+
+// 三次贝塞尔采样
+#let bezier-pts(a, b, c, d, n: 24) = {
   let pts = ()
   for i in range(0, n + 1) {
     let t = i / n
@@ -78,15 +94,15 @@
   pts
 }
 
-// 曲线箭头（单线）
-#let carrow(a, b, c, d, st: ln, hl: 13, hw: 5) = {
+// 单线曲线箭头
+#let carrow(a, b, c, d, hl: 9, hw: 3.5, st: thin, head: true) = {
   let pts = bezier-pts(a, b, c, d)
   draw.line(..pts.map(p => P(p.at(0), p.at(1))), stroke: st)
-  arrow(d, d.at(0) - c.at(0), d.at(1) - c.at(1), hl: hl, hw: hw, st: st)
+  if head { vhead(d, d.at(0) - c.at(0), d.at(1) - c.at(1), hl: hl, hw: hw, st: st) }
 }
 
-// 双线曲线箭头（粗箭头，两条平行曲线 + 尖端）
-#let cbarrow(a, b, c, d, off: 3, st: ln, hl: 15, hw: 6) = {
+// 双线（粗）曲线箭头：两条平行贝塞尔曲线 + 末端 V 形箭头
+#let cbarrow(a, b, c, d, off: 2.4, hl: 11, hw: 4.5, st: ln) = {
   let pts = bezier-pts(a, b, c, d)
   let n = pts.len()
   let up = ()
@@ -105,281 +121,359 @@
   }
   draw.line(..up, stroke: st)
   draw.line(..dn, stroke: st)
-  arrow(d, d.at(0) - c.at(0), d.at(1) - c.at(1), hl: hl, hw: hw, st: st)
+  vhead(d, d.at(0) - c.at(0), d.at(1) - c.at(1), hl: hl, hw: hw, st: st)
 }
 
-// Rh–P∩P 配合物左半部：弧形“钳口” + 上下两个 P
-#let pp(x, y, r: 22) = {
-  let ry = r + 8
-  // cetz arc 以起点为 position：start=90° 时起点在圆心上方 ry 处，圆心 (x-16, y)
-  draw.arc(P(x - 16, y - ry), start: 90deg, stop: 270deg, radius: (r * u, ry * u), stroke: thin)
-  T(x - 26, y - 26, sz: 9.5pt)[P]
-  T(x - 22, y + 26, sz: 9.5pt)[P]
-  // 通向 Rh 的楔形键
-  draw.line(P(x - 18, y - 12), P(x + 32, y - 4), stroke: thin)
-  draw.line(P(x - 14, y + 12), P(x + 32, y + 4), stroke: thin)
+// 虚线楔形键（P → Rh 的“朝里”键）：沿线段画 n 条由短到长的横线
+#let hashwedge(x1, y1, x2, y2, n: 3, base: 2.6) = {
+  let dx = x2 - x1
+  let dy = y2 - y1
+  let len = calc.sqrt(dx * dx + dy * dy)
+  let (ux, uy) = (dx / len, dy / len)
+  let (px, py) = (-uy, ux)
+  for i in range(0, n) {
+    let t = 0.30 + i * 0.27
+    let cx = x1 + dx * t
+    let cy = y1 + dy * t
+    let half = base * (0.55 + 0.45 * i)
+    draw.line(P(cx - px * half, cy - py * half), P(cx + px * half, cy + py * half), stroke: thin)
+  }
+}
+
+// 实心楔形键（P → Rh 的“朝外”键）：P 端宽、Rh 端收成尖
+#let wedge(x1, y1, x2, y2, base: 4.2) = {
+  let dx = x2 - x1
+  let dy = y2 - y1
+  let len = calc.sqrt(dx * dx + dy * dy)
+  let (ux, uy) = (dx / len, dy / len)
+  let (px, py) = (-uy, ux)
+  let ax = x1 + dx * 0.18
+  let ay = y1 + dy * 0.18
+  let bx = x1 + dx * 0.92
+  let by = y1 + dy * 0.92
+  draw.line(P(ax + px * base, ay + py * base), P(ax - px * base, ay - py * base), P(bx, by), close: true, fill: c-ink, stroke: none)
+}
+
+// Rh–P∩P 配合物的双齿膦卡通骨架（弧在左、开口向右）：
+//   px, ytop, ybot 为上下两个 P 的标签中心；rhx, rhy 为 Rh 标签中心。
+//   上 P 用虚楔键、下 P 用实楔键连向 Rh。
+#let core(px, ytop, ybot, rhx, rhy, ext: 6) = {
+  let cy = rhy - 1
+  let ry = (ybot - ytop) / 2 + ext
+  let rx = 13.5
+  let ax = px - 7
+  let a0 = 42deg
+  // CeTZ arc 的 position 是弧起点：此处为椭圆上 a0 角处
+  let sx = ax + rx * calc.cos(a0)
+  let sy = cy - ry * calc.sin(a0)
+  draw.arc(P(sx, sy), start: a0, stop: 318deg, radius: (rx * u, ry * u), stroke: thin)
+  T(px, ytop, [P], sz: 11pt)
+  T(px - 0.5, ybot, [P], sz: 11pt)
+  hashwedge(px + 3.5, ytop + 4.5, rhx - 5, rhy - 2.2)
+  wedge(px + 3.5, ybot - 4.5, rhx - 5, rhy + 2.2)
+}
+
+// 镜像的双齿膦（弧在右、开口向左），用于二聚体右侧 Rh
+#let core-r(px, ytop, ybot, rhx, rhy, ext: 6) = {
+  let cy = rhy - 1
+  let ry = (ybot - ytop) / 2 + ext
+  let rx = 13.5
+  let ax = px + 7
+  let a0 = -42deg
+  let sx = ax + rx * calc.cos(a0)
+  let sy = cy - ry * calc.sin(a0)
+  draw.arc(P(sx, sy), start: a0, stop: 42deg, radius: (rx * u, ry * u), stroke: thin)
+  T(px, ytop, [P], sz: 11pt)
+  T(px + 0.5, ybot, [P], sz: 11pt)
+  hashwedge(px - 3.5, ytop + 4.5, rhx + 5, rhy - 2.2)
+  wedge(px - 3.5, ybot - 4.5, rhx + 5, rhy + 2.2)
+}
+
+// 波浪键（烯烃链的“其余碳链”示意）
+#let wavy(x1, y1, x2, y2, amp: 1.8, n: 4) = {
+  let pts = ()
+  for i in range(0, 21) {
+    let t = i / 20
+    let x = x1 + (x2 - x1) * t
+    let y = y1 + (y2 - y1) * t
+    let dx = x2 - x1
+    let dy = y2 - y1
+    let len = calc.sqrt(dx * dx + dy * dy)
+    let s = calc.sin(t * n * 360deg) * amp
+    pts.push(P(x - dy / len * s, y + dx / len * s))
+  }
+  draw.line(..pts, stroke: thin)
 }
 
 // 分图编号圆圈 (a)/(b)/(c)
 #let panel-tag(x, y, body) = {
-  draw.circle(P(x, y), radius: 19 * u, stroke: stroke(paint: c-ink, thickness: 1.6pt), fill: white)
-  draw.content(P(x, y), text(size: 14pt, style: "italic", weight: "bold", fill: c-ink, body), anchor: "center")
+  draw.circle(P(x, y), radius: 11.5 * u, stroke: stroke(paint: c-ink, thickness: 1.4pt), fill: white)
+  draw.content(P(x, y), text(size: 12pt, style: "italic", weight: "bold", fill: c-ink, body), anchor: "center")
 }
 
 #context canvas({
+  // 白色满幅底板固定 bbox（否则 CeTZ 会自动平移到内容包围盒左上角，整幅漂移）
+  draw.rect(P(0, 0), P(715, 1513), fill: white, stroke: none)
+
   // ===================================================================
   // 分图 (a) 异构化示意
   // ===================================================================
   panel-tag(26, 30, [a])
-  T(320, 70, sz: 15pt, bold: true)[Isomerization]
+  T(307, 59, sz: 14.5pt, bold: true)[异构化]
 
-  // 灰色容器（圆角矩形，右端带一个白色圆形缺口）
-  draw.rect(P(145, 98), P(446, 172), radius: 4 * u, fill: c-gray, stroke: gray-st)
-  draw.circle(P(446, 135), radius: 21 * u, fill: white, stroke: gray-st)
-  // 红框（右端以半圆凸出，表示 [Rh] 活性中心）
-  draw.rect(P(170, 98), P(322, 172), fill: c-red, stroke: none)
-  draw.circle(P(322, 135), radius: 21 * u, fill: c-red, stroke: none)
-  draw.circle(P(322, 135), radius: 21 * u, fill: none, stroke: none)
+  // 灰底容器（圆角矩形 + 右端白色圆形缺口）
+  draw.rect(P(165, 98), P(471, 172), radius: 8 * u, fill: c-gray, stroke: gray-st)
+  draw.circle(P(471, 141), radius: 28 * u, fill: white, stroke: gray-st)
+  draw.rect(P(471, 113), P(500, 169), fill: white, stroke: none) // 擦掉缺口右半外露的圆弧描边
 
-  // 红框内文字与结构
-  T(250, 116, sz: 12pt, bold: true)[n+m=6]
-  // 左链：n+m=6 的烯烃链（SMILES CCC=CCC，内双键 3-己烯）
-  mol("CCC=CCC", 232, 148, sc: 0.10)
-  T(233, 164, sz: 10pt)[n]
-  T(271, 164, sz: 10pt)[m]
-  // 原图链上的重复单元括号 ( )_n、( )_m
-  T(198, 140, sz: 14pt)[(]
-  T(220, 140, sz: 14pt)[)]
-  T(252, 140, sz: 14pt)[(]
-  T(274, 140, sz: 14pt)[)]
-  // [Rh] 与两条方向相反的箭头
-  T(313, 126, sz: 11pt, bold: true)[[Rh]]
-  draw.line(P(296, 135), P(343, 135), stroke: thin)
-  arrow((341, 135), 1, 0, hl: 9, hw: 4, st: thin)
-  draw.line(P(300, 142), P(345, 142), stroke: thin)
-  arrow((296, 142), 1, 0, hl: 9, hw: 4, st: thin)
+  // 红色活性区（圆角矩形 + 右端半圆凸出）
+  draw.rect(P(167, 98), P(330, 171), radius: 2 * u, fill: c-red, stroke: none)
+  draw.circle(P(330, 141), radius: 27 * u, fill: c-red, stroke: none)
 
-  // 框外右侧链（下标 7）：7 个碳的烯烃链（SMILES C=CCCCCC）
-  mol("C=CCCCCC", 402, 140, sc: 0.05)
-  T(424, 160, sz: 10pt)[7]
+  // 红框内：n+m=6 的 2-烯烃链示意（CH3-(CH2)n-CH=CH-(CH2)m-CH3）
+  T(249, 116, sz: 14pt)[n+m=6]
+  bond(181, 142, 196, 150)
+  // 左端括号与波浪链段
+  T(194, 141, sz: 13pt)[(]
+  T(209, 141, sz: 13pt)[)]
+  wavy(198, 150, 208, 143, amp: 1.4, n: 3)
+  bond(211, 142, 222, 138)
+  // 中间 C=C 双键
+  dbl(222, 138, 242, 152, off: 1.8)
+  bond(242, 152, 264, 141)
+  // 右端括号与末端甲基
+  T(253, 140, sz: 13pt)[(]
+  T(271, 140, sz: 13pt)[)]
+  bond(264, 141, 280, 152)
+  T(216, 162, sz: 10pt)[n]
+  T(273, 162, sz: 10pt)[m]
+
+  // 灰底容器内：下标 7 的 1-烯烃链（CH2=CH-(CH2)7-CH3）
+  dbl(375, 150, 394, 138.5, off: 1.8)
+  bond(394, 138.5, 414, 150)
+  bond(414, 150, 434, 138.5)
+  T(405, 141, sz: 13pt)[(]
+  T(423, 141, sz: 13pt)[)]
+  T(427, 162, sz: 10pt)[7]
+
+  // [Rh] 与两条反向平衡箭头
+  T(322, 133, sz: 12.5pt, bold: true)[[Rh]]
+  arrow((292, 146), (347, 146), hl: 7.5, hw: 3.2)
+  arrow((349, 152), (294, 152), hl: 7.5, hw: 3.2)
 
   // ===================================================================
   // 分图 (b) 催化剂预平衡与催化循环
   // ===================================================================
-  panel-tag(27, 228, [b])
-  T(152, 245, sz: 14pt, bold: true)[Catalyst]
-  T(152, 271, sz: 14pt, bold: true)[pre-equilibrium]
+  panel-tag(26, 238, [b])
+  TL(74, 258, sz: 12.5pt, bold: true)[催化剂]
+  TL(74, 281, sz: 12.5pt, bold: true)[预平衡]
 
-  // 分隔虚线 y=470
-  for i in range(0, 26) {
-    let x0 = 90 + i * 24
-    draw.line(P(x0, 470), P(x0 + 12, 470), stroke: stroke(paint: c-ink, thickness: 1pt))
-  }
-  T(130, 493, sz: 14pt, bold: true)[Catalytic]
-  T(130, 519, sz: 14pt, bold: true)[cycle]
+  // ---- 左侧：PC 配合物（Rh(acac)(CO)2，乙酰丙酮螯合环）----
+  T(160, 374, sz: 11pt)[OC]
+  T(160, 403, sz: 11pt)[OC]
+  bond(172, 379, 182, 385)
+  bond(172, 395, 182, 389)
+  T(189, 386, sz: 11pt)[Rh]
+  // 螯合环：Rh–O=C(CH3)–CH=C(CH3)–O⁻（上 O 双键连 C，下 O 带负电荷）
+  T(202, 363, sz: 11pt)[O]
+  draw.content(P(203, 414), text(size: 12pt)[O#super[–]], anchor: "center")
+  dbl(210, 363.5, 225, 366.5, off: 1.7)   // 上 O=C
+  bond(227, 366, 240, 345)                // 上甲基
+  bond(227, 366, 238, 389)                // C–CH
+  dbl(238, 389, 228, 414, off: 2.2)       // 环内 C=C
+  bond(228, 414, 241, 435)                // 下甲基
+  bond(210, 414, 227, 414)                // 下 C–O
+  T(207, 456, sz: 10.5pt, bold: true)[PC]
 
-  // ---- 预平衡左侧：PC 配合物（Rh 与乙酰丙酮配体）----
-  T(163, 375)[OC]
-  T(163, 402)[OC]
-  draw.line(P(174, 380), P(196, 385), stroke: thin)
-  draw.line(P(174, 395), P(196, 390), stroke: thin)
-  // 乙酰丙酮螯合配体（原图为 Rh–O–C=C–C–O 六元螯合环，金属配合物按原图手工绘制）
-  T(192, 390)[Rh]
-  T(202, 364)[O]
-  T(202, 415)[O]
-  draw.line(P(197, 381), P(203, 372), stroke: thin)
-  draw.line(P(197, 399), P(203, 407), stroke: thin)
-  // O=C 双键（上/下）与右侧 C=C 双键及甲基
-  draw.line(P(210, 361), P(226, 361), stroke: thin)
-  draw.line(P(210, 365), P(226, 365), stroke: thin)
-  draw.line(P(210, 410), P(226, 410), stroke: thin)
-  draw.line(P(210, 414), P(226, 414), stroke: thin)
-  draw.line(P(228, 366), P(243, 389), stroke: thin)
-  draw.line(P(243, 389), P(228, 413), stroke: thin)
-  draw.line(P(232, 371), P(240, 384), stroke: thin)
-  draw.line(P(240, 395), P(232, 409), stroke: thin)
-  draw.line(P(228, 366), P(244, 350), stroke: thin)
-  draw.line(P(228, 413), P(244, 430), stroke: thin)
-  T(207, 456, sz: 10pt, bold: true)[PC]
+  // PC → 1：2 CO, H2, P∩P 进入；acac-H 脱除
+  arrow((260, 389), (322, 389), hl: 8, hw: 3.6)
+  carrow((262, 354), (267, 369), (275, 383), (287, 389), head: false)
+  carrow((289, 389), (303, 393), (311, 402), (316, 413), hl: 7.5, hw: 3.4)
+  T(292, 326, sz: 11pt)[2 CO, H#sub[2],]
+  T(277, 344, sz: 11pt)[P∩P]
+  T(313, 431, sz: 11pt)[acac-H]
 
-  // 弧形箭头：PC → 物种 1，标注 2 CO, H2 与 P∩P；生成 acac-H
-  carrow((272, 384), (292, 384), (316, 382), (338, 382), st: thin, hl: 11, hw: 4)
-  T(290, 326, sz: 10pt)[2 CO, H#sub[2],]
-  T(277, 343, sz: 10pt)[P∩P]
-  carrow((270, 396), (278, 408), (284, 416), (290, 422), st: thin, hl: 11, hw: 4)
-  T(296, 431)[acac-H]
+  // ---- 预平衡中心：RS 配合物（Rh(H)(CO)(P∩P)(CO)）----
+  core(363, 374, 399, 383, 389)
+  T(383, 361, sz: 11pt)[H]
+  bond(383, 368, 383, 382)
+  T(384, 421, sz: 11pt)[CO]
+  bond(383, 397, 383, 414)
+  bond(396, 389, 407, 389)
+  T(419, 389, sz: 11pt)[CO]
+  T(414, 349, sz: 11pt, bold: true)[RS]
 
-  // ---- 物种 1（预平衡中心配合物）----
-  pp(352, 388)
-  T(392, 388)[Rh]
-  T(392, 356)[H]
-  T(392, 420)[CO]
-  T(414, 388)[–CO]
-  draw.line(P(402, 372), P(402, 358), stroke: thin)
-  draw.line(P(402, 402), P(402, 416), stroke: thin)
-  draw.line(P(408, 388), P(402, 388), stroke: thin)
-  T(414, 350, sz: 10pt, bold: true)[RS]
+  // RS ⇌ Dimer：H2 平衡箭头
+  draw.content(P(463, 344), text(size: 12pt)[H#sub[2]], anchor: "center")
+  cbarrow((463, 362), (478, 372), (491, 381), (504, 388), off: 1.8, hl: 9, hw: 4.0, st: ln)
+  cbarrow((507, 391), (485, 390), (463, 390), (446, 394), off: 1.8, hl: 9, hw: 4.0, st: ln)
 
-  // 物种 1 与二聚体之间的 H2 平衡箭头
-  T(462, 345)[H]
-  T(472, 345)[2]
-  draw.line(P(438, 367), P(498, 372), stroke: thin)
-  arrow((504, 372), 1, 0, hl: 9, hw: 4, st: thin)
-  draw.line(P(498, 379), P(438, 384), stroke: thin)
-  arrow((432, 384), -1, 0, hl: 9, hw: 4, st: thin)
+  // ---- 二聚体（Dimer）：两个 P∩P–Rh，两个 μ-CO 桥 + 端基 CO ----
+  // 左 Rh 单元
+  core(544, 375, 400, 562, 390, ext: 7)
+  // 右 Rh 单元（镜像）
+  core-r(640, 375, 400, 612, 390, ext: 7)
+  // 金属中心
+  T(562, 390, sz: 11pt)[Rh]
+  T(612, 390, sz: 11pt)[Rh]
+  // 端基 CO
+  T(566, 360, sz: 11pt)[CO]
+  bond(567, 369, 567, 380)
+  T(614, 414, sz: 11pt)[CO]
+  bond(613, 399, 613, 407)
+  // 上桥联 CO（C=O 朝上）：C 桥联两个 Rh
+  T(588, 344, sz: 11pt)[O]
+  T(588, 368, sz: 11pt)[C]
+  dbl(588, 352, 588, 360, off: 2.0)
+  bond(588, 371, 575, 384)
+  bond(588, 371, 601, 384)
+  // 下桥联 CO（C=O 朝下）
+  T(588, 403, sz: 11pt)[C]
+  T(588, 424, sz: 11pt)[O]
+  dbl(588, 409, 588, 417, off: 2.0)
+  bond(588, 399, 575, 394)
+  bond(588, 399, 601, 394)
+  // Rh–Rh 键（从两个 Rh 字母之间穿过）
+  bond(573, 390, 603, 390)
+  T(591, 452, sz: 11pt, bold: true)[二聚体]
 
-  // ---- 二聚体（Dimer）：左右对称的两个 P∩P-Rh，CO 与 μ-η2-C=O 桥 ----  // 左钳口（弧在左）
-  draw.arc(P(551, 388 - 32), start: 90deg, stop: 270deg, radius: (25 * u, 32 * u), stroke: thin)
-  T(545, 362)[P]
-  T(545, 414)[P]
-  draw.line(P(553, 372), P(561, 381), stroke: thin)
-  draw.line(P(553, 404), P(561, 395), stroke: thin)
-  // 右钳口（弧在右，镜像）
-  draw.arc(P(633, 388 + 32), start: -90deg, stop: 90deg, radius: (25 * u, 32 * u), stroke: thin)
-  T(640, 362)[P]
-  T(640, 414)[P]
-  draw.line(P(632, 372), P(624, 381), stroke: thin)
-  draw.line(P(632, 404), P(624, 395), stroke: thin)
-  // 两个 Rh、CO、桥联 C=O
-  T(568, 388)[Rh]
-  T(614, 388)[Rh]
-  T(566, 357)[CO]
-  T(590, 350)[O]
-  T(590, 372)[C]
-  T(590, 410)[C]
-  T(590, 430)[O]
-  T(612, 420)[CO]
-  T(592, 456, sz: 10pt, bold: true)[Dimer]
-  draw.line(P(566, 364), P(566, 380), stroke: thin)
-  draw.line(P(590, 359), P(590, 365), stroke: thin)
-  draw.line(P(577, 380), P(586, 374), stroke: thin)
-  draw.line(P(594, 374), P(606, 380), stroke: thin)
-  draw.line(P(577, 396), P(586, 409), stroke: thin)
-  draw.line(P(594, 409), P(606, 396), stroke: thin)
-  draw.line(P(590, 416), P(590, 423), stroke: thin)
-  draw.line(P(612, 394), P(612, 407), stroke: thin)
-  draw.line(P(576, 388), P(607, 388), stroke: thin)
+  // 分隔虚线 y=484（预平衡 / 催化循环）
+  draw.line(P(71, 484), P(673, 484), stroke: (paint: c-ink, thickness: 1.0pt, dash: (0.31cm, 0.20cm)))
 
-  // 物种 1 上下方向：与 AC 的竖直箭头及 CO 脱除曲线箭头
-  draw.line(P(385, 438), P(385, 508), stroke: thin)
-  arrow((385, 436), 0, -1, hl: 10, hw: 4, st: thin)
-  arrow((385, 512), 0, 1, hl: 10, hw: 4, st: thin)
-  // CO 脱除（向下后向右）
-  draw.line(P(385, 462), P(385, 480), stroke: thin)
-  T(443, 470)[CO]
-  carrow((386, 448), (398, 462), (416, 466), (432, 466), st: thin, hl: 10, hw: 4)
+  TL(74, 511, sz: 12.5pt, bold: true)[催化]
+  TL(74, 535, sz: 12.5pt, bold: true)[循环]
+
+  // RS ⇌ 1：竖直双向箭头；同时脱去一分子 CO（曲线箭头指向 CO）
+  arrow((383, 514), (383, 438), hl: 7.5, hw: 3.4)
+  arrow((389, 434), (389, 516), hl: 7.5, hw: 3.4)
+  carrow((389, 432), (395, 450), (408, 461), (424, 467), hl: 8, hw: 3.6)
+  T(443, 470, sz: 11pt)[CO]
 
   // ---- 循环入口：2-烯烃（红框 + 红色三角）与 1-烯烃（黑框 + 圆圈）----
-  pline(((198, 510), (214, 520), (198, 530)), st: red, close: true)
-  draw.rect(P(233, 498), P(292, 542), radius: 5 * u, fill: white, stroke: stroke(paint: c-red, thickness: 1.4pt))
+  // 红色空心三角（Δ，表示 2-烯烃）
+  draw.line(P(188, 530), P(212, 530), P(200, 508), close: true, stroke: red, fill: none)
+  draw.rect(P(221, 499), P(291, 544), radius: 5 * u, fill: white, stroke: stroke(paint: c-red, thickness: 1.5pt))
   // 2-烯烃：CH3-CH=CH-R（SMILES CC=C{R}）
-  mol("CC=C{R}", 263, 520, sc: 0.12)
-  T(262, 533, sz: 8pt)[2-alkene]
-  // 循环右侧：1-烯烃框
-  draw.rect(P(458, 498), P(529, 542), radius: 5 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.4pt))
-  // 1-烯烃：CH2=CH-R（SMILES C=C{R}）
-  mol("C=C{R}", 493, 520, sc: 0.12)
-  T(492, 533, sz: 8pt)[1-alkene]
-  draw.circle(P(551, 520), radius: 12 * u, stroke: stroke(paint: c-ink, thickness: 2pt))
+  mol(P(252, 517), "CC=C{R}", s: 0.31, rot: -14deg)
+  T(257, 536, sz: 8.5pt)[2-烯烃]
 
-  // ---- 催化循环四个物种 ----
-  // 物种 1（顶部，x≈370,y≈545）
-  pp(362, 545)
-  T(392, 545)[Rh]
-  T(392, 520)[H]
-  T(392, 582)[CO]
-  T(372, 602, sz: 10pt, bold: true)[1]
-  draw.line(P(392, 528), P(392, 514), stroke: thin)
-  draw.line(P(392, 560), P(392, 574), stroke: thin)
+  // 1-烯烃框：CH2=CH-CH2-R（SMILES C=CC{R}）
+  draw.rect(P(458, 497), P(529, 546), radius: 5 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.5pt))
+  mol(P(490, 519), "C=CC{R}", s: 0.31, rot: -6deg)
+  T(492, 538, sz: 8.5pt)[1-烯烃]
+  draw.circle(P(546, 521), radius: 10.5 * u, stroke: stroke(paint: c-ink, thickness: 2pt))
 
-  // 物种 7i（左侧，y≈672）
-  pp(230, 672)
-  T(260, 672)[Rh]
-  T(260, 642)[H]
-  T(260, 706)[CO]
-  T(204, 720, sz: 10pt, bold: true)[7i]
-  // 7i 上配位烯烃：CH2=CH-R（SMILES C=C{R}）
-  mol("C=C{R}", 307, 676, sc: 0.13)
-  draw.line(P(276, 672), P(292, 672), stroke: stroke(paint: c-ink, thickness: 0.7pt, dash: (2pt, 2pt)))
+  // ---- 循环顶部：物种 1（Rh(H)(CO)(P∩P)，饱和 16e 配合物）----
+  core(365, 546, 568, 386, 562)
+  T(387, 530, sz: 11pt)[H]
+  bond(387, 537, 387, 553)
+  T(390, 591, sz: 11pt)[CO]
+  bond(386, 569, 388, 582)
+  T(371, 608, sz: 11pt, bold: true)[1]
 
-  // 物种 2（右侧，y≈672）
-  pp(458, 672)
-  T(490, 672)[Rh]
-  T(490, 642)[H]
-  T(490, 706)[CO]
-  T(522, 710, sz: 10pt, bold: true)[2]
-  // 2 上配位烯烃：CH2=CH-R（SMILES C=C{R}）
-  mol("C=C{R}", 540, 676, sc: 0.13)
-  draw.line(P(504, 672), P(520, 672), stroke: stroke(paint: c-ink, thickness: 0.7pt, dash: (2pt, 2pt)))
+  // ---- 循环左侧：物种 7i（配位 2-烯烃：CH3-CH=CH-R）----
+  core(232, 663, 686, 256, 673)
+  T(258, 648, sz: 11pt)[H]
+  bond(257, 655, 256, 666)
+  T(258, 704, sz: 11pt)[CO]
+  bond(256, 680, 257, 697)
+  mol(P(300, 674), "CC=C{R}", s: 0.30, rot: -70deg)
+  draw.line(P(270, 673), P(289, 673), stroke: stroke(paint: c-ink, thickness: 0.8pt, dash: (2pt, 2pt)))
+  T(226, 716, sz: 11pt, bold: true)[7i]
 
-  // 物种 3i（底部，y≈802）
-  pp(358, 802)
-  T(392, 802)[Rh]
-  T(392, 842)[CO]
-  T(419, 850, sz: 10pt, bold: true)[3i]
-  // 3i 的支链烷基：Rh-CH(CH3)-CH2-R（SMILES 片段 CC(C){R}）
-  mol("CC(C){R}", 438, 770, rot: 30deg, sc: 0.14)
+  // ---- 循环右侧：物种 2（配位 1-烯烃：CH2=CH-CH2-R）----
+  core(463, 666, 688, 484, 676)
+  T(484, 650, sz: 11pt)[H]
+  bond(484, 657, 484, 668)
+  T(487, 707, sz: 11pt)[CO]
+  bond(484, 683, 486, 700)
+  mol(P(530, 674), "C=CC{R}", s: 0.30, rot: 70deg)
+  draw.line(P(497, 674), P(514, 674), stroke: stroke(paint: c-ink, thickness: 0.8pt, dash: (2pt, 2pt)))
+  T(517, 707, sz: 11pt, bold: true)[2]
 
-  // 红色“ISO”标识
-  T(381, 670, sz: 17pt, bold: true, fill: c-red)[ISO]
+  // ---- 循环底部：物种 3i（Rh–CH(CH3)–CH2–R 烷基插入产物）----
+  core(362, 787, 811, 383, 803)
+  T(389, 832, sz: 11pt)[CO]
+  bond(383, 810, 387, 825)
+  // 烷基链：Rh–CH(CH3)–CH2–R
+  bond(383, 790, 382, 778)
+  bond(382, 778, 363, 768)
+  bond(382, 778, 402, 768)
+  bond(402, 768, 412, 771)
+  T(420, 774, sz: 11pt)[R]
+  T(415, 840, sz: 11pt, bold: true)[3i]
+
+  // 红色“ISO”标识（位于循环中央）
+  T(387, 663, sz: 13.5pt, bold: true, fill: c-red)[ISO]
 
   // ---- 循环内部的弯曲箭头 ----
-  // 1 → 7i（红）
-  carrow((292, 530), (262, 556), (250, 584), (251, 606), st: red, hl: 12, hw: 4)
-  // 7i → 3i（红）
-  carrow((246, 724), (248, 762), (276, 792), (322, 808), st: red, hl: 12, hw: 4)
-  // 1 → 2（黑双线）
-  cbarrow((410, 560), (440, 580), (468, 606), (478, 634), off: 2.5, st: ln, hl: 14, hw: 5)
-  // 3i → 2（黑双线）
-  cbarrow((446, 782), (478, 764), (498, 744), (502, 722), off: 2.5, st: ln, hl: 14, hw: 5)
+  // 1 → 7i（红，双线）：沿左侧向下
+  cbarrow((342, 562), (310, 574), (266, 600), (260, 636), off: 1.8, hl: 11, hw: 4.0, st: red)
+  vhead((293, 590), -0.55, 0.83, hl: 9, hw: 4.0, st: red)
+  // 7i → 1（红，双线）：沿右侧向上返回；并分叉出 2-烯烃脱附箭头
+  cbarrow((256, 642), (266, 606), (296, 578), (336, 557), off: 1.8, hl: 11, hw: 4.0, st: red)
+  cbarrow((293, 585), (288, 575), (293, 563), (298, 552), off: 2.0, hl: 9, hw: 4.0, st: red)
+  // 7i → 3i（红，双线，烷基迁移插入）
+  cbarrow((250, 720), (250, 760), (288, 785), (334, 793), off: 1.8, hl: 11, hw: 4.0, st: red)
+  // 1 → 2（黑，双线）：1-烯烃配位
+  cbarrow((406, 570), (450, 584), (482, 606), (489, 634), off: 1.8, hl: 11, hw: 4.0, st: ln)
+  // 2 → 1（黑，双线）：返回；并分叉出 1-烯烃脱附箭头
+  cbarrow((493, 636), (492, 596), (452, 571), (408, 566), off: 1.8, hl: 11, hw: 4.0, st: ln)
+  cbarrow((458, 584), (446, 571), (440, 562), (438, 552), off: 2.0, hl: 9, hw: 4.0, st: ln)
+  // 3i → 2（黑，双线，β-H 消除）
+  cbarrow((439, 786), (470, 772), (488, 750), (487, 724), off: 1.8, hl: 11, hw: 4.0, st: ln)
 
   // ===================================================================
   // 分图 (c) 参数灵敏度分析 → 参数子集选择 → 估计 / 设计
   // ===================================================================
-  panel-tag(27, 885, [c])
+  panel-tag(26, 878, [c])
 
   // ---- 框 1：Parameter Sensitivity Analysis ----
-  draw.rect(P(125, 892), P(664, 1002), radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 2pt))
-  draw.rect(P(133, 922), P(520, 994), fill: c-gray, stroke: none)
-  T(395, 907, sz: 16.5pt, bold: true)[Parameter Sensitivity Analysis]
-  TL(140, 937, sz: 10.5pt, [Strategy: calculation and transient analysis])
-  TL(140, 956, sz: 10.5pt, [of parameter sensitivities with Singular Value])
-  TL(140, 975, sz: 10.5pt, [Decomposition (SVD) / QR-Decomposition])
+  draw.rect(P(124, 876), P(658, 1015), radius: 11 * u, fill: white, stroke: none)
+  draw.rect(P(124, 926), P(545, 1014), radius: 3 * u, fill: c-gray, stroke: none)
+  draw.rect(P(124, 876), P(658, 1015), radius: 11 * u, fill: none, stroke: stroke(paint: c-ink, thickness: 2pt))
+  T(382, 900, sz: 15.5pt, bold: true)[参数敏感性分析]
+  TL(144, 946, sz: 11pt)[策略：计算和瞬态分析]
+  TL(144, 969, sz: 11pt)[参数敏感性（使用奇异值）]
+  TL(144, 993, sz: 11pt)[分解（SVD）/QR 分解]
   // 公式：s̄_i = ∂c_i / ∂θ_i
-  draw.content(P(598, 953), text(size: 12pt, font: "Times New Roman")[$macron(s)_i = (partial c_i)/(partial theta_i)$], anchor: "center")
+  draw.content(P(597, 970), text(size: 15pt)[$macron(s)_i = (partial c_i)/(partial theta_i)$], anchor: "center")
 
   // 向下箭头
-  draw.line(P(388, 1008), P(388, 1060), stroke: stroke(paint: c-ink, thickness: 1.6pt))
-  arrow((388, 1070), 0, 1, hl: 16, hw: 9, st: stroke(paint: c-ink, thickness: 1.6pt))
+  draw.line(P(391, 1025), P(391, 1072), stroke: stroke(paint: c-ink, thickness: 1.8pt))
+  vhead((391, 1073), 0, 1, hl: 18, hw: 16, st: stroke(paint: c-ink, thickness: 1.8pt))
 
   // ---- 框 2：Parameter Subset Selection ----
-  draw.rect(P(95, 1068), P(675, 1242), radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 2pt))
-  draw.rect(P(103, 1115), P(667, 1234), fill: c-gray, stroke: none)
-  T(385, 1093, sz: 16.5pt, bold: true)[Parameter Subset Selection]
-  TL(112, 1128, sz: 10.5pt, [• Identification of sensitive parameters using Matrix FIM(t) = S(t)])
-  TL(112, 1151, sz: 10.5pt, [• Number of sensitive parameters = rank(FIM(t))])
-  TL(112, 1174, sz: 10.5pt, [• Straight forward model reduction (keep significant parameters!)])
-  TL(140, 1193, sz: 10.5pt, [and (dynamic) experimental design])
+  draw.rect(P(86, 1083), P(697, 1241), radius: 11 * u, fill: white, stroke: none)
+  draw.rect(P(86, 1125), P(697, 1240), radius: 3 * u, fill: c-gray, stroke: none)
+  draw.rect(P(86, 1083), P(697, 1241), radius: 11 * u, fill: none, stroke: stroke(paint: c-ink, thickness: 2pt))
+  T(377, 1104, sz: 15.5pt, bold: true)[参数子集选择]
+  TL(109, 1146, sz: 11pt)[• 利用矩阵 FIM(t) = S(t) 辨识敏感参数]
+  TL(109, 1170, sz: 11pt)[• 敏感参数数量 = rank(FIM(t))]
+  TL(109, 1193, sz: 11pt)[• 直接的模型降阶（保留重要参数！）]
+  TL(122, 1217, sz: 11pt)[和（动态）实验设计]
 
   // 弧形箭头：框 2 → 框 4（右）
-  carrow((325, 1262), (385, 1226), (470, 1226), (516, 1262), st: stroke(paint: c-ink, thickness: 1.8pt), hl: 16, hw: 7)
+  cbarrow((308, 1286), (340, 1250), (430, 1248), (478, 1286), off: 1.4, hl: 14, hw: 11, st: stroke(paint: c-ink, thickness: 1.9pt))
 
   // ---- 框 3：Parameter Estimation ----
-  draw.rect(P(150, 1275), P(402, 1450), radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 2pt))
-  draw.rect(P(158, 1352), P(394, 1442), fill: c-gray, stroke: none)
-  T(276, 1302, sz: 16.5pt, bold: true)[Parameter]
-  T(276, 1334, sz: 16.5pt, bold: true)[Estimation]
-  TL(166, 1388, sz: 10.5pt, [• Reduced models])
-  TL(166, 1414, sz: 10.5pt, [• Min uncertainties])
+  draw.rect(P(154, 1297), P(373, 1457), radius: 11 * u, fill: white, stroke: none)
+  draw.rect(P(154, 1376), P(374, 1456), radius: 3 * u, fill: c-gray, stroke: none)
+  draw.rect(P(154, 1297), P(373, 1457), radius: 11 * u, fill: none, stroke: stroke(paint: c-ink, thickness: 2pt))
+  T(266, 1322, sz: 15.5pt, bold: true)[参数]
+  T(266, 1353, sz: 15.5pt, bold: true)[估算]
+  TL(165, 1401, sz: 11pt)[• 降阶模型]
+  TL(165, 1425, sz: 11pt)[• 最小不确定性]
 
   // ---- 框 4：Experimental Design ----
-  draw.rect(P(438, 1272), P(680, 1448), radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 2pt))
-  draw.rect(P(446, 1350), P(672, 1440), fill: c-gray, stroke: none)
-  T(559, 1300, sz: 16.5pt, bold: true)[Experimental]
-  T(559, 1332, sz: 16.5pt, bold: true)[Design]
-  TL(454, 1388, sz: 10.5pt, [• Min experimental effort])
-  TL(454, 1414, sz: 10.5pt, [• Max information gain])
+  draw.rect(P(415, 1294), P(650, 1458), radius: 11 * u, fill: white, stroke: none)
+  draw.rect(P(415, 1375), P(650, 1456), radius: 3 * u, fill: c-gray, stroke: none)
+  draw.rect(P(415, 1294), P(650, 1458), radius: 11 * u, fill: none, stroke: stroke(paint: c-ink, thickness: 2pt))
+  T(533, 1324, sz: 15.5pt, bold: true)[实验性]
+  T(533, 1355, sz: 15.5pt, bold: true)[设计]
+  TL(429, 1403, sz: 11pt)[• 最小的试验工作量]
+  TL(429, 1427, sz: 11pt)[• 最大信息增益]
 
   // 底部弧形箭头：框 4 → 框 3（左）
-  carrow((545, 1448), (495, 1484), (390, 1484), (322, 1462), st: stroke(paint: c-ink, thickness: 1.8pt), hl: 16, hw: 7)
+  cbarrow((477, 1466), (440, 1497), (340, 1498), (307, 1466), off: 1.4, hl: 14, hw: 11, st: stroke(paint: c-ink, thickness: 1.9pt))
 })

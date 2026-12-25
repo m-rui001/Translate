@@ -80,9 +80,9 @@
   // 1) 顶部两个反应名称圆角框
   // ===================================================================
   draw.rect(P(52, 13), P(341, 51), radius: 10 * u / L, fill: white, stroke: box-stroke)
-  draw.content(P(196, 32), [#text(weight: "bold", size: 13pt)[Enamine-condensation]])
+  draw.content(P(196, 32), [#text(weight: "bold", size: 13pt)[烯胺缩合]])
   draw.rect(P(479, 13), P(665, 51), radius: 10 * u / L, fill: white, stroke: box-stroke)
-  draw.content(P(572, 32), [#text(weight: "bold", size: 13pt)[Hydrogenation]])
+  draw.content(P(572, 32), [#text(weight: "bold", size: 13pt)[加氢]])
 
   // ===================================================================
   // 2) 醛（1）→ 烯胺（2）：烯胺缩合
@@ -112,8 +112,8 @@
   )
   wavy-bond("enam.atom-0", "enam.atom-1")
   // 烯胺名称与编号
-  name-tag(56, 246, 270, [aldehyde], [(1)])
-  name-tag(340, 246, 270, [enamine], [(2)])
+  name-tag(56, 246, 270, [醛], [(1)])
+  name-tag(340, 246, 270, [烯胺], [(2)])
 
   // ===================================================================
   // 3) 烯胺（2）→ 胺（3）：氢化
@@ -128,7 +128,7 @@
     "{R}CCN(CC)CC",
     origin: P(724, 152), color: false, scale: mol-scale, font-size: mol-font, bond-stroke: mol-stroke,
   )
-  name-tag(720, 246, 270, [amine], [(3)])
+  name-tag(720, 246, 270, [胺], [(3)])
 
   // ===================================================================
   // 4) 红色反应路径
@@ -148,11 +148,11 @@
 
   // 羟醛缩合 / 加氢（左下）名称框
   draw.rect(P(103, 337), P(340, 373), radius: 10 * u / L, fill: white, stroke: box-stroke)
-  draw.content(P(222, 355), [#text(weight: "bold", size: 12pt)[Aldol-condensation]])
+  draw.content(P(222, 355), [#text(weight: "bold", size: 12pt)[醛醇缩合]])
   txt(68, 448, [H#sub[2]], size: 11pt)
   txt(68, 468, [[Rh]], size: 11pt)
   draw.rect(P(93, 467), P(277, 503), radius: 10 * u / L, fill: white, stroke: box-stroke)
-  draw.content(P(185, 485), [#text(weight: "bold", size: 11.5pt)[Hydrogenation]])
+  draw.content(P(185, 485), [#text(weight: "bold", size: 11.5pt)[加氢]])
 
   // ===================================================================
   // 5) 醇（4）：R–CH₂–CH₂–OH
@@ -161,7 +161,7 @@
     "{R}CCO",
     origin: P(383, 514), color: false, scale: mol-scale, font-size: mol-font, bond-stroke: mol-stroke,
   )
-  name-tag(385, 562, 590, [alcohol], [(4)])
+  name-tag(385, 562, 590, [醇], [(4)])
 
   // ===================================================================
   // 6) 羟醛缩合物（5）：R–CH=C(R)–CHO
@@ -172,7 +172,7 @@
     bond-stroke: mol-stroke, rotation: -60deg,
   )
   wavy-bond("aldol.atom-0", "aldol.atom-1", rot: -60deg)
-  draw.content(P(568, 455), [#text(size: 11pt)[aldol condensate]])
+  draw.content(P(568, 455), [#text(size: 11pt)[醛醇缩合物]])
   draw.content(P(568, 485), [#text(weight: "bold", size: 12pt)[(5)]])
 
   // ===================================================================
@@ -180,11 +180,11 @@
   // ===================================================================
   draw.rect(P(663, 283), P(1030, 477), radius: 14 * u / L, fill: white, stroke: box-stroke)
   draw.rect(P(735, 300), P(957, 333), radius: 10 * u / L, fill: white, stroke: box-stroke)
-  draw.content(P(846, 316), [#text(weight: "bold", size: 11.5pt)[Used aldehyde (1)]])
+  draw.content(P(846, 316), [#text(weight: "bold", size: 11.5pt)[用过的醛 (1)]])
   // 1-decanal：CH₃(CH₂)₈CHO
   smiles-cetz(
     "CCCCCCCCCC=O",
     origin: P(846, 405), color: false, scale: mol-scale, font-size: mol-font, bond-stroke: mol-stroke,
   )
-  draw.content(P(825, 463), [#text(size: 11.5pt)[1-decanal]])
+  draw.content(P(825, 463), [#text(size: 11.5pt)[1-癸醛]])
 })

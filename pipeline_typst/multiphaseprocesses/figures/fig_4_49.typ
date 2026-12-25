@@ -16,7 +16,7 @@
 #let W = 15cm
 #let u = W / 706
 #set page(width: W, height: 536 * u, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 7.33pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -140,16 +140,16 @@
   // 2. 坐标轴刻度与标签
   // =================================================================
   for t in range(0, 9, step: 2) {
-    draw.content(P(X(t), 466), text(size: 11.5pt, fill: ink)[#t], anchor: "center")
+    draw.content(P(X(t), 466), text(size: 7.66pt, fill: ink)[#t], anchor: "center")
   }
   for v in range(55, 81, step: 5) {
-    draw.content(P(90, Y(v)), text(size: 11.5pt, fill: ink)[#v], anchor: "east")
+    draw.content(P(90, Y(v)), text(size: 7.66pt, fill: ink)[#v], anchor: "east")
   }
-  draw.content(P(375, 486), text(size: 13pt, fill: ink)[Time t [s]], anchor: "center")
+  draw.content(P(375, 486), text(size: 8.66pt, fill: ink)[Time t [s]], anchor: "center")
   // 纵轴标题（逆时针旋转 90°）
   draw.content(
     P(28, 235),
-    text(size: 13pt, fill: ink)[Sedimentation velocity v#sub[P] [mm s#super[−1]]],
+    text(size: 8.66pt, fill: ink)[Sedimentation velocity v#sub[P] [mm s#super[−1]]],
     anchor: "center", angle: 90deg,
   )
 
@@ -159,15 +159,15 @@
   // c_TX100 = 0 mmol L⁻¹（位于顶部平台线上方）
   draw.content(
     P(354, 69),
-    text(size: 12.5pt, fill: ink)[#emph[c]#sub[TX100]= 0 mmol L#super[−1]],
+    text(size: 8.33pt, fill: ink)[#emph[c]#sub[TX100]= 0 mmol L#super[−1]],
     anchor: "west",
   )
   // 0.01 mmol L⁻¹ 与 0.1 mmol L⁻¹ 标注（直接放在对应曲线带旁）
-  draw.content(P(448, 122), text(size: 12pt, fill: ink)[0.01 mmol L#super[−1]], anchor: "west")
-  draw.content(P(482, 174), text(size: 12pt, fill: ink)[0.1 mmol L#super[−1]], anchor: "west")
+  draw.content(P(448, 122), text(size: 7.99pt, fill: ink)[0.01 mmol L#super[−1]], anchor: "west")
+  draw.content(P(482, 174), text(size: 7.99pt, fill: ink)[0.1 mmol L#super[−1]], anchor: "west")
   // 1 mmol L 标注及引线
   seg(183, 212, 247, 288, st: stroke(paint: ink, thickness: 1.1pt))
-  draw.content(P(170, 303), text(size: 12pt, fill: ink)[1 mmol L], anchor: "west")
+  draw.content(P(170, 303), text(size: 7.99pt, fill: ink)[1 mmol L], anchor: "west")
 
   // =================================================================
   // 4. 右上角示意图：流体颗粒与固体颗粒
@@ -217,16 +217,16 @@
     fill: white, stroke: stroke(paint: ink, thickness: 1.1pt),
     radius: 10 * u,
   )
-  draw.content(P(383, 283), text(size: 12pt, fill: ink)[1-octanol/water], anchor: "west")
-  draw.content(P(382, 313), text(size: 12pt, fill: ink)[TX-100(CMC 0.2 mmol L#super[−1])], anchor: "west")
+  draw.content(P(383, 283), text(size: 7.99pt, fill: ink)[1-辛醇/水], anchor: "west")
+  draw.content(P(382, 313), text(size: 7.99pt, fill: ink)[TX-100(CMC 0.2 mmol L#super[−1])], anchor: "west")
   draw.content(
     P(383, 344),
-    text(size: 12pt, fill: ink)[#emph[d]#sub[p] = 2.0 mm],
+    text(size: 7.99pt, fill: ink)[#emph[d]#sub[p] = 2.0 mm],
     anchor: "west",
   )
   // 图例线型示例
   seg(362, 382, 398, 382, st: stroke(paint: ink, thickness: 2.2pt))
-  draw.content(P(414, 382), text(size: 12pt, fill: ink)[fluid particle], anchor: "west")
+  draw.content(P(414, 382), text(size: 7.99pt, fill: ink)[流体颗粒], anchor: "west")
   seg(362, 421, 398, 421, st: stroke(paint: red, thickness: 2.2pt))
-  draw.content(P(415, 421), text(size: 12pt, fill: ink)[solid particle], anchor: "west")
+  draw.content(P(415, 421), text(size: 7.99pt, fill: ink)[固体颗粒], anchor: "west")
 })

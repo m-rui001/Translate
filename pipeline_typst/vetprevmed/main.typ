@@ -1,4 +1,5 @@
-#import "./coverkit.typ": cover-page-kit
+#show "…": it => text(font: "Noto Serif SC", it)
+#import "cover_b2.typ": b2cover-page
 // ============================================================
 //  《兽医预防医学》（Veterinary Preventive Medicine）中文译本
 //  原作者：Margaret Root Kustritz
@@ -17,19 +18,7 @@
 
 #show: book
 
-#cover-page-kit((
-  layout: "light", motif: "helix", seed: 5,
-  bg: rgb("#f2efe4"), deep: rgb("#23351f"), panel: rgb("#2d4327"), ink: rgb("#24301f"), subink: rgb("#6b7161"), accent: rgb("#8a5a24"), accent2: rgb("#e3c98f"), m1: rgb("#b9cf9a"), m2: rgb("#e2aa5a"), m3: rgb("#2d4327"),
-  size: 44pt,
-  series: "UNIVERSITY OF MINNESOTA PRESS",
-  title: ("兽医预防医学",),
-  orig: "Veterinary Preventive Medicine",
-  tags: "兽医 · 预防医学 · 群体健康 · 动物医学",
-  authors: "Margaret Root Kustritz　著",
-  authors_orig: "University of Minnesota Press · 2022",
-  pub: "University of Minnesota Press　·　2022",
-  foot: "开放获取 · 中文全译本",
-))
+#b2cover-page()
 #title-page()
 #copyright-page()
 #toc-page()

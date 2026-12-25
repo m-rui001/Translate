@@ -18,7 +18,7 @@
 
 #ceq[$ hat(y)^* = f(x^*) $]
 
-#tab("2.1", [本书使用的符号。], {
+#tab("2.1", [本书使用的符号。], breakable: true, {
   let rows = (
     ([$A$], [算法、模型、方法（见定义 2.20）]),
     ([$A_lambda^((t))$], [在时间步 $t$ 具有超参数配置 $lambda$ 的模型]),
@@ -81,9 +81,9 @@
   set text(size: 8.1pt)
   set par(first-line-indent: 0pt, leading: 0.62em, spacing: 0pt)
   table(
-    columns: (3.4em, 1fr),
+    columns: (7.2em, 1fr),
     stroke: none,
-    column-gutter: 0.5em,
+    column-gutter: 0.6em,
     row-gutter: 1.8pt,
     align: (left + top, left + top),
     table.hline(stroke: 0.8pt + luma(40)),

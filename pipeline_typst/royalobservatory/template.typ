@@ -228,11 +228,11 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.2em, below: 0.55em)[
+  show heading.where(level: 2): it => block(above: 1.2em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent2, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.5pt, fill: accent, it)
   ]

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 机器人操作 —— 中文 Typst 书稿主文件
 // Russ Tedrake, Robotic Manipulation: Perception, Planning, and Control
 // 译：坟头草译

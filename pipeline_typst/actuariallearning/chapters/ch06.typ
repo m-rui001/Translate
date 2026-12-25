@@ -28,8 +28,8 @@ Y 与 β 的联合密度由下式给出
 
 如果我们想要计算一个新随机变量 Y#sub[n+1]; 的期望，该变量在给定 β 的条件下与 Y 独立，并服从与 Y 相同的 GLM，那么利用塔性质和条件独立性，我们可以直接计算#footnote[注意，对于给定的 β，我们将概率识别为$bb(P)_(bold(beta)) \[ dot.op \] = bb(P) \[ dot.op \| bold(beta) \]$。]
 
-#dmath($ bb(E)_pi [Y_(n + 1)\| bold(Y)] & = & bb(E)_pi [bb(E) [Y_(n + 1)\| bold(beta) \, bold(Y)]\| bold(Y)] med = med bb(E)_pi [bb(E) [Y_(n + 1)\| bold(beta)]\| bold(Y)]\
- & = & bb(E)_pi [g^(- 1) chevron.l bold(beta) \, bold(x)_(n + 1) chevron.r\| bold(Y)] med = med integral g^(- 1) chevron.l bold(beta) \, bold(x)_(n + 1) chevron.r med pi \( bold(beta) \| bold(Y) \) d nu \( bold(beta) \) \, $)
+#dmath($ bb(E)_pi [Y_(n + 1)\| bold(Y)] &= bb(E)_pi [bb(E) [Y_(n + 1)\| bold(beta) \, bold(Y)]\| bold(Y)] med = med bb(E)_pi [bb(E) [Y_(n + 1)\| bold(beta)]\| bold(Y)]\
+ &= bb(E)_pi [g^(- 1) chevron.l bold(beta) \, bold(x)_(n + 1) chevron.r\| bold(Y)] med = med integral g^(- 1) chevron.l bold(beta) \, bold(x)_(n + 1) chevron.r med pi \( bold(beta) \| bold(Y) \) d nu \( bold(beta) \) \, $)
 
 假定该一阶矩存在，且 x#sub[n+1]; 是 Y#sub[n+1]; 的特征。我们看到，这一切都归结为对 (6.2) 中给出的后验密度 π(β|Y) 有足够显式的了解。
 
@@ -120,7 +120,7 @@ LASSO 正则化的优点是它可以将（不重要的）回归分量精确收�
 #envblock([岭正则化与 LASSO 正则化], [
 岭正则化（p = 2）与 LASSO 正则化（p = 1）的表现截然不同。最好借助预算约束（6.6）的解释来理解这一点，这种解释能为我们提供良好的几何图示。关键在于，该侧约束所给出的是预算约束$parallel bold(beta)_(-) parallel zws_2^2 = sum_(j = 1)^q beta_j^2 lt.eq c$（平方欧几里得范数）或$parallel bold(beta)_(-) parallel zws_1 = sum_(j = 1)^q \| beta_j \| lt.eq c$（曼哈顿范数）。在图 6.1 中，我们图示了这两种情形：左侧显示二维情形下的蓝色欧几里得球，右侧显示相应的蓝色曼哈顿方形；该图类似于 Hastie 等\[184\] 中的图 2.2。
 
-#fig("6.1", [预算约束下优化问题（6.6）的示意图：（左侧）p = 2（欧几里得范数）与（右侧）p = 1（曼哈顿范数）], [#image("../figures/fig_ch06_6_1.png", width: 100%)])
+#fig("6.1", [预算约束下优化问题（6.6）的示意图：（左侧）p = 2（欧几里得范数）与（右侧）p = 1（曼哈顿范数）], [#image("../figures/fig_ch06_6_1.svg", width: 100%)])
 
 无约束 MLE $hat(bold(beta))^(upright(M L E))$由图 6.1 中的红点表示。如果红点位于蓝色区域内，则预算约束不会成为紧约束。在图 6.1 中，红点（MLE）并不位于蓝色预算约束内，因此我们必须在 MLE 的最优性上作出折中。假设对数似然 β↦ℓ#sub[Y];(β) 是关于 β 的凹函数，则我们得到围绕 MLE $hat(bold(beta))^(upright(M L E))$的凸水平集 {β; ℓ#sub[Y];(β) ≥ γ#sub[0];}。使该水平集与蓝色预算约束相切的临界常数 γ#sub[0]; 恰好给出（6.6）的解；该解对应于图 6.1 中的黄点。岭正则化与 LASSO 正则化的关键差异在于，在后一种情形中，如果我们将预算约束 c 收缩到零，黄点最终会落在曼哈顿方形的角点上。换言之，当 c 较小或 λ 较大时，β 的某些分量会被精确地设为零；在图 6.1（右侧）中，在给定的预算约束 c 下，这种情况发生在$hat(bold(beta))^(upright(L A S S O))$的第一个分量上。在岭正则化中，除红点 MLE 的位置所涉及的特殊情形外，情况并非如此。因此，岭回归通常会使参数估计的各分量更小，而 LASSO 会将其中一些分量精确收缩到零（这也解释了 LASSO 这一名称的由来）。
 ])
@@ -132,7 +132,7 @@ LASSO 正则化在处理特征分量间的共线性时会遇到困难。特别�
 
 对某个 α ∈ (0, 1)。L#super[1]; 项带来稀疏性，二次项消除了对所选变量数量的限制，从而实现分组选择。在图 6.2 中，我们将弹性网正则化（橙色）与岭正则化和 LASSO 正则化（黑色和蓝色）进行比较。岭正则化给出光滑的严格凸边界（黑色），而 LASSO 给出的边界在角点处不可微（蓝色）。弹性网在角点处仍不可微，这是变量选择所需要的；同时，它在角点之间严格凸，这是分组所需要的。
 
-#fig("6.2", [弹性网正则化], [#image("../figures/fig_ch06_6_2.png", width: 76%)])
+#fig("6.2", [弹性网正则化], [#image("../figures/fig_ch06_6_2.svg", width: 76%)])
 ])
 
 === 6.2.3　岭回归
@@ -173,7 +173,7 @@ Fisher 评分更新 (6.10) 可以改写如下
 
 图6.3（左）显示了所得样本内偏差损失随 λ \> 0 的变化。正则化参数 λ 使我们能够连续连接零模型（2.085）与模型 Gamma GLM1（1.717）的样本内偏差损失，见表5.13。图6.3（右）显示了回归参数估计$hat(beta)_j^(upright(r i d g e)) \( lambda \)$，1 ≤ j ≤ q = 8，随 λ \> 0 的变化。总体而言，它们会减小，因为随着 λ 增大，预算约束变得更紧；然而，各个参数不必是单调的，因为一个参数可能（更好地）补偿另一个参数的减小（通过特征分量之间的相关性）。
 
-#fig("6.3", [模型 Gamma GLM1 中的岭正则化 MLE：（左）样本内偏差损失随正则化参数 λ \> 0 的变化；（右）所得的$hat(beta)_j^(upright(r i d g e)) \( lambda \)$，1 ≤ j ≤ q = 8], [#image("../figures/fig_ch06_6_3.png", width: 100%)])
+#fig("6.3", [模型 Gamma GLM1 中的岭正则化 MLE：（左）样本内偏差损失随正则化参数 λ \> 0 的变化；（右）所得的$hat(beta)_j^(upright(r i d g e)) \( lambda \)$，1 ≤ j ≤ q = 8], [#image("../figures/fig_ch06_6_3.svg", width: 100%)])
 
 最后，我们需要选择最优正则化参数 λ \> 0。这通过交叉验证完成。我们采用广义交叉验证损失，见 (5.67)，而此岭正则化情形下的帽子矩阵由下式给出
 
@@ -183,7 +183,7 @@ Fisher 评分更新 (6.10) 可以改写如下
 
 图6.4 绘制了广义交叉验证损失随 λ \> 0 的变化。我们观察到最小值出现在参数 λ = e#super[−9.4]; 处。所得广义交叉验证损失为 1.76742。这大于模型 Gamma GLM2 中得到的值，见表5.16，因此，与最优岭正则化的模型 GLM1 相比，我们仍更偏好模型 Gamma GLM2。注意，对于模型 Gamma GLM2，我们进行了变量选择，而岭回归只是总体上收缩回归参数。更多解释请参见下文的例6.8，该例考虑 LASSO 正则化。$square.filled.medium$
 
-#fig("6.4", [广义交叉验证损失$hat(frak(D))^(upright(G C V)) \( lambda \)$随 λ \> 0 的变化], [#image("../figures/fig_ch06_6_4.png", width: 76%)])
+#fig("6.4", [广义交叉验证损失$hat(frak(D))^(upright(G C V)) \( lambda \)$随 λ \> 0 的变化], [#image("../figures/fig_ch06_6_4.svg", width: 76%)])
 ])
 
 === 6.2.4　LASSO 正则化
@@ -224,7 +224,7 @@ Fisher 评分更新 (6.10) 可以改写如下
 
 图 6.5 展示了 λ = 4 时的该软阈值算子。
 
-#fig("6.5", [λ = 4 时的软阈值算子$x mapsto cal(S)_lambda \( x \)$（红色虚线）], [#image("../figures/fig_ch06_6_5.png", width: 76%)])
+#fig("6.5", [λ = 4 时的软阈值算子$x mapsto cal(S)_lambda \( x \)$（红色虚线）], [#image("../figures/fig_ch06_6_5.svg", width: 76%)])
 
 该方法可以推广到多个特征分量$bold(x) in bb(R)^q$。对所有 1 ≤ j ≤ q，我们标准化观测值和特征$sum_(i = 1)^n Y_i = 0$、$sum_(i = 1)^n x_(i \, j) = 0$和$n^(- 1) sum_(i = 1)^n x_(i \, j)^2 = 1$。这再次使我们能够去掉截距项并直接考虑
 
@@ -270,7 +270,7 @@ Fisher 评分更新 (6.10) 可以改写如下
 
 该约束凸优化问题的解可通过如下方式获得：首先，采取一个无约束梯度下降步 β#super[(t)];↦β#super[(t)]; − ϱ#sub[t+1];∇#sub[β]; g(β#super[(t)];)；其次，若该步不在凸集$cal(C)$内，则将其投影回$cal(C)$；图 6.6 对此进行了说明，且该方法称为投影梯度下降步（论证见下文引理 6.6）。因此，应用该投影梯度下降步的唯一困难在于找到一种有效方法，将无约束解 (6.14)–(6.15) 投影回凸约束集$cal(C)$。
 
-#fig("6.6", [投影梯度下降步：首先，将 β#super[(t)]; 映射到 (6.15) 的无约束解 β#super[(t)]; − ϱ#sub[t+1];∇#sub[β]; g(β#super[(t)];)；其次，将该无约束解投影回凸集$cal(C)$，得到 β#super[(t+1)];；另见 Hastie et al. \[184\] 中的图 5.5。], [#image("../figures/fig_ch06_6_6.png", width: 76%)])
+#fig("6.6", [投影梯度下降步：首先，将 β#super[(t)]; 映射到 (6.15) 的无约束解 β#super[(t)]; − ϱ#sub[t+1];∇#sub[β]; g(β#super[(t)];)；其次，将该无约束解投影回凸集$cal(C)$，得到 β#super[(t+1)];；另见 Hastie et al. \[184\] 中的图 5.5。], [#image("../figures/fig_ch06_6_6.svg", width: 76%)])
 
 假设凸约束集$cal(C)$由凸函数 h 表示（不一定可微）。为求解 (6.16) 并阐明投影梯度下降步的动机，我们使用 Hastie et al. \[184\] 第 5.3.3 节讨论的近端梯度法。近端梯度法有助于我们在投影梯度下降步中完成投影。对于$bold(z) in bb(R)^(q + 1)$，我们引入广义投影算子。
 
@@ -315,7 +315,7 @@ Fisher 评分更新 (6.10) 可以改写如下
 
 我们得出结论，对于（凸）LASSO 约束$cal(C) = { bold(beta) \; parallel bold(beta)_(-) parallel zws_1 lt.eq c }$，约束优化问题 (6.16) 被转化为引理 6.6 的对偶拉格朗日形式 (6.18)，其中 h(β)=λ∥β#sub[−];∥#sub[1];，λ=λ(c) 取适当值。随后，LASSO 正则化参数估计的求解方式是：先执行无约束梯度下降步骤 β#super[(t)];↦β#super[(t)];−ϱ#sub[t+1];∇#sub[β];g(β#super[(t)];)，再利用引理 6.7 的广义投影算子将该更新参数投影回$cal(C)$，其中 h(β)=ϱ#sub[t+1];λ∥β#sub[−];∥#sub[1];。
 
-#align(center)[#image("../figures/fig_ch06_x01.png", width: 100%)]
+#block(breakable: false, align(center, image("../figures/fig_ch06_x01.svg", width: 100%)))
 
 若梯度 ∇#sub[β];g(⋅) 是 Lipschitz 连续的，且 Lipschitz 常数 L\>0，则近端梯度下降算法在固定步长 0\<ϱ=ϱ#sub[t+1];≤L 下将以 O(1∕t) 的速率收敛，参见 Parikh–Boyd \[292\] 第 4.2 节。
 
@@ -329,7 +329,7 @@ Fisher 评分更新 (6.10) 可以改写如下
 
 我们自己实现了近端梯度下降算法，使用正则化参数 λ\>0 的等距网格、固定学习率 ϱ#sub[t+1];=0.05 和归一化特征。由于这一做法相当直接穷举，图 6.7 中呈现的结果看起来有些起伏。这些结果应与图 6.3 比较。我们看到，与岭正则化不同，在 LASSO 正则化中较不重要的回归参数会被精确收缩到零。下面给出参数被收缩到零的顺序：β#sub[1];（OwnerAge）、β#sub[4];（RiskClass）、β#sub[6];（VehAge#super[2];）、β#sub[8];（BonusClass）、β#sub[7];（GenderMale）、β#sub[2];（OwnerAge#super[2];）、β#sub[3];（AreaGLM）和 β#sub[5];（VehAge）。鉴于清单 5.11，这一顺序似乎有些出人意料。造成这一出人意料的顺序的原因是我们在此对特征进行了分组，显然这些特征应联合考虑。特别是，我们首先剔除 OwnerAge，因为这也可由 OwnerAge#super[2]; 部分解释，因此我们不应将这两个变量单独处理。意识到这一弱点，支持了清单 5.11 中 Wald 检验所得出的结论，我们将在下文例 6.10 中再讨论这一点。
 
-#fig("6.7", [模型 Gamma GLM1 中 LASSO 正则化 MLEs：（左）样本内损失随正则化参数 λ\>0 的变化；（右）所得的$hat(beta)_j^(upright(L A S S O)) \( lambda \)$，其中 1≤j≤q], [#image("../figures/fig_ch06_6_7.png", width: 100%)])
+#fig("6.7", [模型 Gamma GLM1 中 LASSO 正则化 MLEs：（左）样本内损失随正则化参数 λ\>0 的变化；（右）所得的$hat(beta)_j^(upright(L A S S O)) \( lambda \)$，其中 1≤j≤q], [#image("../figures/fig_ch06_6_7.svg", width: 100%)])
 
 $square.filled.medium$
 ])
@@ -338,7 +338,7 @@ $square.filled.medium$
 
 一个有趣的问题是，所选正则化是否满足所谓的 oracle 性质。为简单起见，我们假设在归一化高斯情形下工作，这使我们能够排除截距 β#sub[0];，见 (6.11)。因此，我们使用回归参数$bold(beta) in bb(R)^q$。假设存在一个可由（真实）回归参数$bold(beta)^(*) in bb(R)^q$描述的真实数据模型。记$cal(A)^(*) = { j in { 1 \, dots.h \, q } \; beta_j^(*) eq.not 0 }$为$bold(x) in bb(R)^q$中决定真实回归函数的特征分量集合，并假设$\| cal(A)^(*) \| < q$。记$hat(bold(beta))_n \( lambda \)$为在给定正则化参数 λ ≥ 0 且基于样本量为 n 的独立同分布数据时，通过正则化 MAP 估计得到的参数估计。我们称$\( hat(bold(beta))_n \( lambda_n \) \)_(n in bb(N))$满足 oracle 性质，如果存在正则化参数 λ#sub[n]; ≥ 0 的序列$\( lambda_n \)_(n in bb(N))$，使得
 
-#eqn("6.19", $ lim_(n arrow.r oo) bb(P) \[ hat(cal(A))_n = cal(A)^(*) \] & = & 1 \, $)
+#eqn("6.19", $ lim_(n arrow.r oo) bb(P) \[ hat(cal(A))_n = cal(A)^(*) \] &= 1 \, $)
 
 #eqn("6.20", $ sqrt(n) (hat(bold(beta))_(n \, A^(*)) \( lambda_n \) - bold(beta)_(A^(*))^(*)) arrow.r.double cal(N) (0 \, cal(I)_(A^(*))^(- 1)) #h(2em) upright("当 ") n arrow.r oo \, $)
 
@@ -358,7 +358,7 @@ Zou \[408\] 指出，LASSO 正则化一般而言不满足 oracle 性质。LASSO 
 
 图 6.8 比较了 LASSO 与 SCAD 的两种阈值算子。
 
-#fig("6.8", [（左）λ = 4 时 LASSO 软阈值算子$x mapsto cal(S)_lambda \( x \)$（红色点线），（右）λ = 4 且 a = 3 时 SCAD 阈值算子$x mapsto cal(S)_lambda^(upright(S C A D)) \( x \)$], [#image("../figures/fig_ch06_6_8.png", width: 100%)])
+#fig("6.8", [（左）λ = 4 时 LASSO 软阈值算子$x mapsto cal(S)_lambda \( x \)$（红色点线），（右）λ = 4 且 a = 3 时 SCAD 阈值算子$x mapsto cal(S)_lambda^(upright(S C A D)) \( x \)$], [#image("../figures/fig_ch06_6_8.svg", width: 100%)])
 
 另外，我们建议在第一步中使用 LASSO 正则化进行变量选择。由于所得的 LASSO 正则化估计量可能不相合，应当探索第二个回归步骤，在该步骤中对 LASSO 选出的分量使用无惩罚回归模型；我们也可参考 Lee 等\[237\]。
 
@@ -411,12 +411,12 @@ LASSO 正则化是这种分组正则化的一个特例，即，如果所有分�
 至此证明完毕。□
 ])
 
-#align(center)[#image("../figures/fig_ch06_x02.png", width: 100%)]
+#block(breakable: false, align(center, image("../figures/fig_ch06_x02.svg", width: 100%)))
 
 #envblock([例 6.10（分组 LASSO 回归）], [
 我们重新审视例 6.8，该例使用模型 Gamma GLM1 进行索赔额建模。这次我们将变量 OwnerAge 和 OwnerAge#super[2];（β#sub[1];，β#sub[2];）以及 VehAge 和 VehAge#super[2];（β#sub[5];，β#sub[6];）分组。结果见图 6.9。
 
-#fig("6.9", [模型 Gamma GLM1 中分组 LASSO 正则化 MLE：左侧为样本内损失作为正则化参数 λ \> 0 的函数，右侧为 1 ≤ j ≤ q 时所得的$hat(beta)_j^(upright(g r o u p)) \( lambda \)$], [#image("../figures/fig_ch06_6_9.png", width: 100%)])
+#fig("6.9", [模型 Gamma GLM1 中分组 LASSO 正则化 MLE：左侧为样本内损失作为正则化参数 λ \> 0 的函数，右侧为 1 ≤ j ≤ q 时所得的$hat(beta)_j^(upright(g r o u p)) \( lambda \)$], [#image("../figures/fig_ch06_6_9.svg", width: 100%)])
 
 参数被正则化至零的顺序为：β#sub[4];（RiskClass）、β#sub[8];（BonusClass）、β#sub[7];（GenderMale）、（β#sub[1];，β#sub[2];）（OwnerAge，OwnerAge#super[2];）、β#sub[3];（AreaGLM）以及（β#sub[5];，β#sub[6];）（VehAge，VehAge#super[2];）。这一顺序现在更多地反映了由清单 5.11 的 Wald 统计量所得到的变量重要性，并表明为确定分组特征的重要性，应对其进行联合正则化。$square.filled.medium$
 ])
@@ -449,7 +449,7 @@ LASSO 正则化是这种分组正则化的一个特例，即，如果所有分�
 
 图 6.10 (lhs) 显示了混合分布的密度，该混合分布混合了 K = 3 个伽马密度，其形状参数为 α#sub[k]; = 1, 20, 40（橙色、绿色和蓝色），并带有混合概率；混合分量已经乘以 p。所得红色混合密度是连续的。图 6.10 (rhs) 将左侧图中的蓝色伽马分量替换为 Pareto 分量（蓝色）。因此我们观察到，所得红色混合密度不再连续。这个例子在实践中经常使用，然而不连续性在应用中可能是一个严重问题，可以改用 Lomax（Pareto II 型）分量，参见第 2.2.5 节。
 
-#fig("6.10", [(lhs) 混合三个伽马密度的混合分布，以及 (rhs) 混合两个伽马分量和一个 Pareto 分量的混合分布，并带有橙色、绿色和蓝色分量的混合概率（密度分量已乘以 p）], [#image("../figures/fig_ch06_6_10.png", width: 100%)])
+#fig("6.10", [(lhs) 混合三个伽马密度的混合分布，以及 (rhs) 混合两个伽马分量和一个 Pareto 分量的混合分布，并带有橙色、绿色和蓝色分量的混合概率（密度分量已乘以 p）], [#image("../figures/fig_ch06_6_10.svg", width: 100%)])
 
 === 6.3.2　不完全对数似然与完全对数似然
 
@@ -467,9 +467,9 @@ LASSO 正则化是这种分组正则化的一个特例，即，如果所有分�
 
 这些是 (K − 1) 单位单纯形 Δ#sub[K]; 的 K 个角点。独热编码不同于哑变量编码(5.21)。独热编码不会得到满秩设计矩阵，因为存在冗余，即我们可以去掉 Z 的一个分量而仍具有相同信息。Z 的独热编码 Z 使我们能够如下将不完全（数据）对数似然 ℓ#sub[Y];(θ, p)（见(6.23)–(6.24)）扩展到完全信息 (Y, Z) 下
 
-#eqn("6.26", $ ell_(\( Y \, bold(Z) \)) \( bold(theta) \, bold(p) \) & = & log (product_(k = 1)^K (p_k f_k \( Y \; theta_k \, v \/ phi_k \))^(Z_k))\
- & = & log (product_(k = 1)^K (p_k exp {frac(Y theta_k - kappa_k \( theta_k \), phi_k \/ v) + a_k \( Y \; v \/ phi_k \)})^(Z_k)) #h(2em) \
- & = & sum_(k = 1)^K Z_k (log \( p_k \) + frac(Y theta_k - kappa_k \( theta_k \), phi_k \/ v) + a_k \( Y \; v \/ phi_k \)) . $)
+#eqn("6.26", $ ell_(\( Y \, bold(Z) \)) \( bold(theta) \, bold(p) \) &= log (product_(k = 1)^K (p_k f_k \( Y \; theta_k \, v \/ phi_k \))^(Z_k))\
+ &= log (product_(k = 1)^K (p_k exp {frac(Y theta_k - kappa_k \( theta_k \), phi_k \/ v) + a_k \( Y \; v \/ phi_k \)})^(Z_k)) #h(2em) \
+ &= sum_(k = 1)^K Z_k (log \( p_k \) + frac(Y theta_k - kappa_k \( theta_k \), phi_k \/ v) + a_k \( Y \; v \/ phi_k \)) . $)
 
 ℓ#sub[(Y,Z)];(θ, p) 称为完全（数据）对数似然。由最后一个表达式，我们观察到在完全信息 (Y#sub[i];, Z#sub[i];)#sub[1≤i≤n]; 下，θ 和 p 的 MLE 可以完全类似于上文确定。即，θ#sub[k]; 由所有满足 Z#sub[i]; 属于水平 k 的观测 Y#sub[i]; 估计，而水平指示变量 (Z#sub[i];)#sub[1≤i≤n]; 用于估计混合概率 p。因此，目标函数在完全信息下很好地解耦为分别估计 θ#sub[k]; 和 p 的独立部分。仍存在一个问题：如何在不完全信息 Y 下拟合该模型。下一节将讨论这个问题。
 
@@ -494,7 +494,7 @@ M 步。基于 Y 和$hat(bold(Z))$，用最大似然估计（MLE）估计参数 
 
 这两个步骤交替进行，得到以下递归算法。我们假设有独立响应 (Y#sub[i];, Z#sub[i];)，1 ≤ i ≤ n，服从混合分布 (6.26)，其中为简便起见，我们假设只有风险暴露量 v#sub[i]; \> 0 依赖于 i。
 
-#align(center)[#image("../figures/fig_ch06_x03.png", width: 86%)]
+#block(breakable: false, align(center, image("../figures/fig_ch06_x03.svg", width: 57%)))
 
 #envblock([注 6.11], [
 #bullist((
@@ -512,8 +512,8 @@ E 步使用贝叶斯法则。这促使我们在这一贝叶斯章节中考虑 EM
 ],
 [
 若逐元素计算得分，我们得到
-#dmath($ frac(partial, partial theta_k) sum_(i = 1)^n frac(Y_i theta_k - kappa_k \( theta_k \), phi_k \/ \( v_i hat(Z)_(i \, k)^(\( t \)) \)) & = & 0 \, #h(2em) #h(2em)\
-frac(partial, partial p_k) sum_(i = 1)^n (hat(Z)_(i \, k)^(\( t \)) log \( p_k \) + hat(Z)_(i \, K)^(\( t \)) log \( p_K \)) & = & 0 \, $)
+#dmath($ frac(partial, partial theta_k) sum_(i = 1)^n frac(Y_i theta_k - kappa_k \( theta_k \), phi_k \/ \( v_i hat(Z)_(i \, k)^(\( t \)) \)) &= 0 \, #h(2em) #h(2em)\
+frac(partial, partial p_k) sum_(i = 1)^n (hat(Z)_(i \, k)^(\( t \)) log \( p_k \) + hat(Z)_(i \, K)^(\( t \)) log \( p_K \)) &= 0 \, $)
 回顾归一化$p_K = 1 - sum_(k = 1)^(K - 1) p_k in \( 0 \, 1 \)$。
 由第一个得分方程可见，我们得到经典的 MLE/GLM 框架，上文为参数估计引入的所有工具都可直接使用。唯一变化的部分是权重$v_i mapsto v_i hat(Z)_(i \, k)^(\( t \))$。在齐次情形，即零模型中，经过 EM 算法第 t 次迭代后，我们得到最大似然估计
 #dmath($ hat(theta)_k^(\( t \)) = h_k (frac(sum_(i = 1)^n v_i hat(Z)_(i \, k)^(\( t \)) Y_i, sum_(i = 1)^n v_i hat(Z)_(i \, k)^(\( t \)))) \, $)
@@ -536,10 +536,10 @@ frac(partial, partial p_k) sum_(i = 1)^n (hat(Z)_(i \, k)^(\( t \)) log \( p_k \
 
 因此，我们利用贝叶斯法则引入完全对数似然。选择具有 K 个类别的任意分类分布 π ∈ Δ#sub[K];。利用上一步，我们有
 
-#eqn("6.32", $ ell_Y \( bold(theta) \, bold(p) \) & = & log f \( Y \; bold(theta) \, bold(p) \) med = med sum_(bold(z)) pi \( bold(z) \) log f \( Y \; bold(theta) \, bold(p) \)\
- & = & sum_(bold(z)) pi \( bold(z) \) log (frac(f \( Y \, bold(z) \; bold(theta) \, bold(p) \) \/ pi \( bold(z) \), f \( bold(z) \| Y \; bold(theta) \, bold(p) \) \/ pi \( bold(z) \)))\
- & = & sum_(bold(z)) pi \( bold(z) \) log (frac(f \( Y \, bold(z) \; bold(theta) \, bold(p) \), pi \( bold(z) \))) + sum_(bold(z)) pi \( bold(z) \) log (frac(pi \( bold(z) \), f \( bold(z) \| Y \; bold(theta) \, bold(p) \))) #h(2em)\
- & = & sum_(bold(z)) pi \( bold(z) \) log (frac(f \( Y \, bold(z) \; bold(theta) \, bold(p) \), pi \( bold(z) \))) + D_(upright(K L)) (pi \| \| f \( dot.op \| Y \; bold(theta) \, bold(p) \)) \
+#eqn("6.32", $ ell_Y \( bold(theta) \, bold(p) \) &= log f \( Y \; bold(theta) \, bold(p) \) med = med sum_(bold(z)) pi \( bold(z) \) log f \( Y \; bold(theta) \, bold(p) \)\
+ &= sum_(bold(z)) pi \( bold(z) \) log (frac(f \( Y \, bold(z) \; bold(theta) \, bold(p) \) \/ pi \( bold(z) \), f \( bold(z) \| Y \; bold(theta) \, bold(p) \) \/ pi \( bold(z) \)))\
+ &= sum_(bold(z)) pi \( bold(z) \) log (frac(f \( Y \, bold(z) \; bold(theta) \, bold(p) \), pi \( bold(z) \))) + sum_(bold(z)) pi \( bold(z) \) log (frac(pi \( bold(z) \), f \( bold(z) \| Y \; bold(theta) \, bold(p) \))) #h(2em)\
+ &= sum_(bold(z)) pi \( bold(z) \) log (frac(f \( Y \, bold(z) \; bold(theta) \, bold(p) \), pi \( bold(z) \))) + D_(upright(K L)) (pi \| \| f \( dot.op \| Y \; bold(theta) \, bold(p) \)) \
  & gt.eq & sum_(bold(z)) pi \( bold(z) \) log (frac(f \( Y \, bold(z) \; bold(theta) \, bold(p) \), pi \( bold(z) \))) \, $)
 
 该不等式成立是因为KL散度始终非负，见引理2.21。对于任意分类分布 π ∈ Δ#sub[K]; 和任意 (θ, p) ∈ Θ× Δ#sub[K];，这给出了不完全对数似然 ℓ#sub[Y];(θ, p) 的一个下界：
@@ -695,7 +695,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[k = 5
 
 图6.11给出了所得的估计混合分布。它分别给出了各个混合分量（左上）、所得的混合密度（右上）、QQ 图（左下）和双对数图（右下）。总体而言，我们发现拟合相当好；也许第一个众数有点过于尖峭。然而，该图也可能具有误导性，因为经验密度图依赖于具有给定带宽的核平滑。因此，真实观测值可能比图中所显示的更加尖峭。第三个众数表明，观测值在 1’100 附近存在两个不同的取值，这一点在 QQ 图中也可见。尽管如此，总体结果似乎令人满意。这些结果（基于 13 个估计参数）也汇总在表 6.2 中。
 
-#fig("6.11", [混合零模型：（左上）各个估计的 Gamma 分量$f_k \( dot.op \; hat(alpha)_k^(\( 100 \)) \, hat(beta)_k^(\( 100 \)) \)$，1 ≤ k ≤ K，以及 Lomax 分量$f_5 \( dot.op \; hat(beta)_5^(\( 100 \)) \)$，（右上）估计的混合密度$sum_(k = 1)^4 hat(p)_k^(\( 100 \)) f_k \( dot.op \; hat(alpha)_k^(\( 100 \)) \, hat(beta)_k^(\( 100 \)) \) + hat(p)_5^(\( 100 \)) f_5 \( dot.op \; hat(beta)_5^(\( 100 \)) \)$，（左下）估计模型的 QQ 图，（右下）估计模型的双对数图], [#image("../figures/fig_ch06_6_11.png", width: 76%)])
+#fig("6.11", [混合零模型：（左上）各个估计的 Gamma 分量$f_k \( dot.op \; hat(alpha)_k^(\( 100 \)) \, hat(beta)_k^(\( 100 \)) \)$，1 ≤ k ≤ K，以及 Lomax 分量$f_5 \( dot.op \; hat(beta)_5^(\( 100 \)) \)$，（右上）估计的混合密度$sum_(k = 1)^4 hat(p)_k^(\( 100 \)) f_k \( dot.op \; hat(alpha)_k^(\( 100 \)) \, hat(beta)_k^(\( 100 \)) \) + hat(p)_5^(\( 100 \)) f_5 \( dot.op \; hat(beta)_5^(\( 100 \)) \)$，（左下）估计模型的 QQ 图，（右下）估计模型的双对数图], [#image("../figures/fig_ch06_6_11.svg", width: 76%)])
 
 #tab("6.2", [用于法国 MTPL 索赔额建模的混合模型], [#tablebody[
 #table(
@@ -729,7 +729,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[$hat(
 
 我们可能会倾向于也用 MLE 估计 Lomax 阈值 M。在图 6.12 中，我们绘制了最大对数似然作为 M 的函数（如果我们始终按表 6.1 给出的相同配置启动 EM 算法）。从该图看，阈值 M = 1#super[′];600 似乎最优。选择该阈值 M = 1#super[′];600 会得到略大的对数似然值 −199’304 和略小的尾部参数$hat(beta)_5^(\( 100 \)) = 1.318$。然而，总体而言，该模型与 M = 2#super[′];000 的模型非常相似。一般而言，我们不建议用 MLE 估计 M，而应将其视为由建模者选择的超参数。提出这一建议的原因是，该阈值对于确定大额索赔建模至关重要，而根据数据对其进行估计通常并不十分稳健；另请参见下文注 6.15。
 
-#fig("6.12", [Lomax 阈值 M 的选择], [#image("../figures/fig_ch06_6_12.png", width: 76%)])
+#fig("6.12", [Lomax 阈值 M 的选择], [#image("../figures/fig_ch06_6_12.svg", width: 76%)])
 
 下一步，我们通过纳入特征信息 x#sub[i]; 来解释响应 Y#sub[i];，从而增强混合建模。鉴于图 13.17，我们决定仅对混合概率 p = p(x) 建立依赖于特征的模型，因为特征信息似乎主要影响峰值的高度。我们不考虑特征 VehPower 和 VehGas，因为这些特征似乎没有贡献；也不考虑 Density，因为其与 Area 高度共线，见图 13.12（右侧）。因此，我们剩下特征 Area、VehAge、DrivAge、BonusMalus、VehBrand 和 Region。这些特征的预处理按清单 5.1 进行，只是我们将 Area 保留为分类变量。利用这些特征$bold(x) in cal(X) subset { 1 } times bb(R)^q$，我们为混合概率选择 logistic 分类 GLM。
 
@@ -805,11 +805,11 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[k = 5
 
 图 6.13 绘制了保险保单 1 ≤ i ≤ n 上各个估计的混合概率$bold(x)_i mapsto hat(bold(p)) \( bold(x)_i \) in Delta_5$；这些图受到 Frei \[138\] 学位论文的启发。上方的图将这些概率与估计的索赔额$hat(mu) \( bold(x)_i \) = sum_(k = 1)^5 hat(p)_k \( bold(x)_i \) hat(mu)_k$对照，下方的图则与$hat(mu) \( bold(x)_i \)$的秩对照；后者由于索赔额的重尾性而在 x 轴上给出了不同的尺度。左侧的图显示所有个别的保单 1 ≤ i ≤ n，右侧的图显示对这些观测拟合的二次样条。不出所料，我们观察到索赔额估计$hat(mu) \( bold(x)_i \)$主要受描述 Lomax 贡献的大额索赔概率$hat(p)_5 \( bold(x)_i \)$驱动。
 
-#fig("6.13", [个别保单 1 ≤ i ≤ n 上的混合概率$bold(x)_i mapsto hat(bold(p)) \( bold(x)_i \)$：（上）与估计均值$hat(mu) \( bold(x)_i \)$对照，（下）与估计均值$hat(mu) \( bold(x)_i \)$的秩对照；（左）对保单 1 ≤ i ≤ n，（右）二次样条拟合], [#image("../figures/fig_ch06_6_13.png", width: 76%)])
+#fig("6.13", [个别保单 1 ≤ i ≤ n 上的混合概率$bold(x)_i mapsto hat(bold(p)) \( bold(x)_i \)$：（上）与估计均值$hat(mu) \( bold(x)_i \)$对照，（下）与估计均值$hat(mu) \( bold(x)_i \)$的秩对照；（左）对保单 1 ≤ i ≤ n，（右）二次样条拟合], [#image("../figures/fig_ch06_6_13.svg", width: 76%)])
 
 在图 6.14 中，我们比较混合空模型的 QQ 图以及用逻辑斯谛分类 GLM 对混合概率建模的模型的 QQ 图。我们看到，后者（更复杂的模型）明显优于更简单的模型；事实上，对于法国 MTPL 索赔额数据，这个 QQ 图看起来相当令人信服。最后，我们进行 Wald 检验（5.32）。我们同时处理属于同一特征变量的所有参数（类似于 ANOVA 分析）；例如，对于 22 个 Regions，回归参数 γ 的相应部分包含 4 ⋅ 21 = 84 个分量。删除此类分量所得的 p 值都接近 0，这表明我们不应剔除任何一个特征变量。本示例到此结束。$square.filled.medium$
 
-#fig("6.14", [混合模型的 QQ 图：（左）空模型，（右）用于混合概率的逻辑斯谛分类 GLM], [#image("../figures/fig_ch06_6_14.png", width: 100%)])
+#fig("6.14", [混合模型的 QQ 图：（左）空模型，（右）用于混合概率的逻辑斯谛分类 GLM], [#image("../figures/fig_ch06_6_14.svg", width: 100%)])
 ])
 
 #envblock([注 6.15], [
@@ -836,7 +836,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[k = 5
 
 其中 F(⋅;θ) 是与密度 f(⋅;θ) 对应的分布函数。下截断密度 f#sub[(τ,∞)];(y;θ) 仅考虑落入区间 (τ, ∞) 的索赔。显然，我们可以通过改为考虑区间 (−∞, τ\] 来完全类似地定义上截断。图6.15（左图）给出了一个下截断密度的例子，图6.15（右图）给出了一个下截断和上截断密度的例子。
 
-#fig("6.15", [（左图）截断点 τ = 2′000 的下截断伽马密度，以及（右图）截断点为 2′000 和 6′000 的下截断和上截断伽马密度], [#image("../figures/fig_ch06_6_15.png", width: 100%)])
+#fig("6.15", [（左图）截断点 τ = 2′000 的下截断伽马密度，以及（右图）截断点为 2′000 和 6′000 的下截断和上截断伽马密度], [#image("../figures/fig_ch06_6_15.svg", width: 100%)])
 
 删失发生在销售具有最高保额 M \> 0 的保险产品时，因为在这种情况下，只有保险索赔$Y and M = min { Y \, M }$会得到赔付，而超过最高保额 M 的确切索赔额可能无法获得。这种情况称为右删失，因为超过 M 的确切索赔额未知。对原始索赔 Y ∼ F(⋅;θ) 以删失点$M in bb(R)$进行右删失，得到分布
 
@@ -844,7 +844,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[k = 5
 
 即在删失点 M 处有一个点质量。类似地，通过考虑索赔$Y or M = max { Y \, M }$可以定义左删失。图6.16（左图）展示了删失点 M = 6′000 的右删失伽马分布，图6.16（右图）展示了一个删失点为 2′000 和 6′000 的左删失和右删失示例。
 
-#fig("6.16", [（左图）M = 6′000 的右删失伽马分布，以及（右图）删失点为 2′000 和 6′000 的左删失和右删失伽马分布], [#image("../figures/fig_ch06_6_16.png", width: 100%)])
+#fig("6.16", [（左图）M = 6′000 的右删失伽马分布，以及（右图）删失点为 2′000 和 6′000 的左删失和右删失伽马分布], [#image("../figures/fig_ch06_6_16.svg", width: 100%)])
 
 在再保险中，通常会将免赔额（也称为自留额）与最高保额结合使用，例如，在自留额 d \> 0 之上、规模为 u \> 0 的超额赔款（XL）保险保障承保索赔
 
@@ -898,7 +898,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[k = 5
 
 后者利用了归一化项 a(⋅;v∕φ) 与 θ 的 MLE 无关这一事实。也就是说，(6.46) 描述了在删失观测 Y ≥ M 时、观测$hat(Y)^(\( t \))$下的常规 MLE 步；而若 Y \< M，我们只需使用对数似然 (6.43)。
 
-#align(center)[#image("../figures/fig_ch06_x04.png", width: 86%)]
+#block(breakable: false, align(center, image("../figures/fig_ch06_x04.svg", width: 86%)))
 
 注意，上述 EM 算法利用了 EDF 的对数似然 ℓ#sub[Y];(θ) 关于与参数 θ 相互作用的观测呈线性这一性质。我们重新审视第 5.3.7 节的伽马索赔额示例。
 
@@ -907,8 +907,8 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[k = 5
 
 为计算 E 步，我们需要在伽马模型下计算条件期望 (6.45)
 
-#eqn("6.47", $ hat(Y)^(\( t \)) & = & integral z thin f \( z \| Y gt.eq M \; hat(theta)^(\( t - 1 \)) \, v \/ phi \) thin d nu \( z \)\
- & = & integral_M^oo z thin frac(frac(beta^alpha, Gamma \( alpha \)) z^(alpha - 1) exp { - beta z }, 1 - cal(G) \( alpha \, beta M \)) thin d z med = med alpha / beta frac(1 - cal(G) \( alpha + 1 \, beta M \), 1 - cal(G) \( alpha \, beta M \)) \, $)
+#eqn("6.47", $ hat(Y)^(\( t \)) &= integral z thin f \( z \| Y gt.eq M \; hat(theta)^(\( t - 1 \)) \, v \/ phi \) thin d nu \( z \)\
+ &= integral_M^oo z thin frac(frac(beta^alpha, Gamma \( alpha \)) z^(alpha - 1) exp { - beta z }, 1 - cal(G) \( alpha \, beta M \)) thin d z med = med alpha / beta frac(1 - cal(G) \( alpha + 1 \, beta M \), 1 - cal(G) \( alpha \, beta M \)) \, $)
 
 其中形状参数 α = v∕φ，尺度参数$beta = - hat(theta)^(\( t - 1 \)) v \/ phi$，见 (5.45)，以及缩放不完全伽马函数
 
@@ -960,7 +960,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[相�
 
 图 6.17 展示了单个索赔层面的估计均值$hat(mu)_i$。x 轴始终给出完整对数似然模型 Gamma GLM2 的估计值。左侧 y 轴显示粗略 GLM 的估计值，右侧显示 EM 算法拟合对应模型（基于右删失数据拟合）的估计值。我们观察到，粗略模型低估了索赔（位于对角线下方），并且在我们示例中最大估计值低于 M = 50#super[′];000（水平虚线）。EM 算法拟合的模型考虑了数据存在右删失这一事实，对删失进行了校正，所得估计值与完整对数似然模型的估计值相当接近。事实上，此处我们在右删失下可能略有高估。请注意，所有这些讨论都是在相同的离散参数估计值$hat(phi)^(upright(M L E))$下进行的。对于完整对数似然情形，均值估计实际上并不需要它，因为它在均值估计的得分方程中相消。然而，合理的离散参数估计对于不完整情形至关重要，因为它会在 E 步中进入$hat(Y)^(\( t \))$，见 (6.47)；因此，这里的注意事项是，我们需要从右删失数据中得到合理的离散参数估计（我们在此未讨论这一点，且这需要进一步研究）。$square.filled.medium$
 
-#fig("6.17", [模型 Gamma GLM2 中估计均值$hat(mu)_i$与（左侧）粗略 GLM 及（右侧）EM 拟合的右删失模型的比较；两个坐标轴均为对数尺度，虚线表示删失点$log \( M \)$], [#image("../figures/fig_ch06_6_17.png", width: 100%)])
+#fig("6.17", [模型 Gamma GLM2 中估计均值$hat(mu)_i$与（左侧）粗略 GLM 及（右侧）EM 拟合的右删失模型的比较；两个坐标轴均为对数尺度，虚线表示删失点$log \( M \)$], [#image("../figures/fig_ch06_6_17.svg", width: 100%)])
 ])
 
 === 6.4.3　下截断下的参数估计
@@ -1006,8 +1006,8 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[相�
 
 后者描述了$sum_(j = 1)^K Z_j$的复合分布，其中计数随机变量 K 服从几何分布，且独立同分布随机变量 Z#sub[1];, Z#sub[2];, … 具有上截断密度$f_(\( - oo \, tau \]) \( dot.op \; hat(theta)^(\( t - 1 \)) \, v \/ phi \)$。这使我们能够计算截断点以下的期望复合索赔
 
-#dmath($ hat(Y)_(lt.eq tau)^(\( t \)) & = & bb(E)_(hat(pi)^(\( t \))) [sum_(j = 1)^K Z_j] med = med bb(E)_(hat(pi)^(\( t \))) [K] med bb(E)_(hat(pi)^(\( t \))) [Z_1]\
- & = & frac(F \( tau \; hat(theta)^(\( t - 1 \)) \, v \/ phi \), 1 - F \( tau \; hat(theta)^(\( t - 1 \)) \, v \/ phi \)) med integral z thin f_(\( - oo \, tau \]) \( z \; hat(theta)^(\( t - 1 \)) \, v \/ phi \) thin d nu \( z \) . $)
+#dmath($ hat(Y)_(lt.eq tau)^(\( t \)) &= bb(E)_(hat(pi)^(\( t \))) [sum_(j = 1)^K Z_j] med = med bb(E)_(hat(pi)^(\( t \))) [K] med bb(E)_(hat(pi)^(\( t \))) [Z_1]\
+ &= frac(F \( tau \; hat(theta)^(\( t - 1 \)) \, v \/ phi \), 1 - F \( tau \; hat(theta)^(\( t - 1 \)) \, v \/ phi \)) med integral z thin f_(\( - oo \, tau \]) \( z \; hat(theta)^(\( t - 1 \)) \, v \/ phi \) thin d nu \( z \) . $)
 
 至此完成 E 步。
 
@@ -1024,7 +1024,7 @@ Y & mapsto & hat(Y)^(\( t \)) med = med frac(Y + hat(Y)_(lt.eq tau)^(\( t \)), 1
 
 注意，这里利用了 EDF 的特定结构，特别是我们在此受益于线性性，从而可以得到闭式解。
 
-#align(center)[#image("../figures/fig_ch06_x05.png", height: 13.0cm)]
+#block(breakable: false, align(center, image("../figures/fig_ch06_x05.svg", height: 12.4cm)))
 
 #envblock([注记 6.17], [
 本质上，上述算法利用了 EDF 中的 MLE 基于观测的充分统计量这一点，而在我们的情形中，该充分统计量为$hat(Y)_i^(\( t \))$。
@@ -1039,7 +1039,7 @@ Y & mapsto & hat(Y)^(\( t \)) med = med frac(Y + hat(Y)_(lt.eq tau)^(\( t \)), 1
 
 其中形状参数 α = v∕φ，尺度参数为$beta = - hat(theta)^(\( t - 1 \)) v \/ phi$。与 (6.47) 完全类似，我们有
 
-#dmath($ hat(Z)_1^(\( t \)) & = & integral z thin f_(\( oo \, tau \]) \( z \; hat(theta)^(\( t - 1 \)) \, v \/ phi \) thin d nu \( z \) med = med alpha / beta frac(cal(G) \( alpha + 1 \, beta tau \), cal(G) \( alpha \, beta tau \)) . $)
+#dmath($ hat(Z)_1^(\( t \)) &= integral z thin f_(\( oo \, tau \]) \( z \; hat(theta)^(\( t - 1 \)) \, v \/ phi \) thin d nu \( z \) med = med alpha / beta frac(cal(G) \( alpha + 1 \, beta tau \), cal(G) \( alpha \, beta tau \)) . $)
 
 建模时，我们再次选择模型 Gamma GLM2 所使用的特征，这给出 q + 1 = 7 个回归参数分量，此外我们将离散参数设为$hat(phi)^(upright(M L E)) = 1.427$。在本例研究的所有模型中，我们都保持该离散参数固定。第一步，我们仅对下截断数据 Y#sub[i]; \> τ 拟合一个伽马 GLM。我们称该模型为“crude GLM2”，它会高估真实索赔额，因为它忽略了下截断数据这一事实。
 
@@ -1085,7 +1085,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[相�
 
 图 6.18 展示了个体索赔层面上的估计均值$hat(mu)_i$。x 轴始终给出完全对数似然模型 Gamma GLM2 的估计值。左侧 y 轴显示粗略 GLM 的估计值，右侧显示 EM 算法拟合对应模型的估计值（基于下截断数据拟合）。我们观察到，粗略模型高估了索赔额（位于橙色对角线上方），尤其是预期索赔额较低的索赔。考虑到我们拥有下截断数据这一事实，EM 算法拟合的模型对截断进行了校正，所得估计值与完全对数似然模型的估计值几乎完全一致。我们再次指出，我们使用相同的离散参数估计$hat(phi)^(upright(M L E))$，而从下截断数据中选择一个合理值仍是一个有待解决的问题。$square.filled.medium$
 
-#fig("6.18", [Gamma GLM2 模型中的估计均值$hat(mu)_i$与（lhs）粗略 GLM 及（rhs）EM 拟合的下截断模型的比较；两坐标轴均采用对数刻度], [#image("../figures/fig_ch06_6_18.png", width: 100%)])
+#fig("6.18", [Gamma GLM2 模型中的估计均值$hat(mu)_i$与（lhs）粗略 GLM 及（rhs）EM 拟合的下截断模型的比较；两坐标轴均采用对数刻度], [#image("../figures/fig_ch06_6_18.svg", width: 100%)])
 ])
 
 #envblock([例 6.19（零截断索赔次数与障碍 Poisson 模型）], [
@@ -1105,8 +1105,8 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[相�
 
 根据(6.51)，这给出我们的完全对数似然（注意对所有 j，Z#sub[j]; = 0）
 
-#dmath($ ell_(\( N \, K \, Z \)) \( theta \) & = & N theta - v e^theta - log \( N ! \) + N log \( v \) + sum_(j = 1)^K (Z_j theta - v e^theta - log \( Z_j ! \) + Z_j log \( v \))\
- & = & N theta - (1 + K) v e^theta - log \( N ! \) + N log \( v \) . $)
+#dmath($ ell_(\( N \, K \, Z \)) \( theta \) &= N theta - v e^theta - log \( N ! \) + N log \( v \) + sum_(j = 1)^K (Z_j theta - v e^theta - log \( Z_j ! \) + Z_j log \( v \))\
+ &= N theta - (1 + K) v e^theta - log \( N ! \) + N log \( v \) . $)
 
 现在我们可以直接应用针对下截断数据的简化版 EM 算法。对于 E 步，在给定参数$hat(theta)^(\( t - 1 \))$时，我们有
 
@@ -1124,7 +1124,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[相�
 
 其中 1 ≤ i ≤ m 遍历所有至少有一次索赔的保险单，且典范参数 θ#sub[i]; 由线性预测器 θ#sub[i]; = 〈β, x#sub[i];〉 给出。我们使用针对下截断数据的 EM 算法拟合该模型。在每次循环中，这要求按照 (6.55) 调整偏移项$o_i^(\( t \)) = log \( v_i^(\( t \)) \)$；关于偏移项的讨论参见第 5.2.3 节。EM 算法经过约 75 次迭代后收敛，见图 6.19（左侧）。
 
-#fig("6.19", [（左侧）泊松障碍情形下下截断数据的 EM 算法收敛性；（右侧）在所有数据$cal(L)$上拟合的泊松 GLM 与仅在 N#sub[i]; \> 0 的保单上拟合的泊松 GLM 的典范参数。], [#image("../figures/fig_ch06_6_19.png", width: 100%)])
+#fig("6.19", [（左侧）泊松障碍情形下下截断数据的 EM 算法收敛性；（右侧）在所有数据$cal(L)$上拟合的泊松 GLM 与仅在 N#sub[i]; \> 0 的保单上拟合的泊松 GLM 的典范参数。], [#image("../figures/fig_ch06_6_19.svg", width: 100%)])
 
 在第一次分析中，我们不考虑泊松障碍模型，而只是考虑泊松 GLM3 模型。然而，这个含回归参数 β 的泊松模型仅对数据 N#sub[i]; \> 0 进行拟合（确切地说，是使用针对下截断数据 N#sub[i]; \> 0 的 EM 算法结果）。所得的预测模型见表 6.7。我们观察到，仅在数据 N#sub[i]; \> 0 上拟合的泊松 GLM3 模型显然不具竞争力，即我们不能简单地将该估计模型外推到 {N#sub[i]; = 0}。这种外推得到的泊松 GLM 具有过大的平均频率 15.11%，见表 6.7 的最后一列；这一偏误在图 6.19（右侧）中清晰可见，其中比较了两种拟合。由此我们得出结论：要么泊松模型假设总体上与数据不符，要么我们存在超额零（若仅考虑至少有一次索赔的保单，这些超额零不会影响估计程序）。让我们仅在至少有一次索赔的保单上（ZTP 模型）比较样本外下截断对数似然 ℓ#sub[N\>0];。我们观察到，EM 拟合模型对数据提供了更好的描述，因为与在所有数据$cal(L)$上拟合的模型相比，我们得到了更大的对数似然（即 ZTP 对数似然为 − 0.2195 对 − 0.2278）。因此，当仅在这些下截断索赔次数上拟合时，下截断拟合程序在 {N#sub[i]; \> 0} 上找到了更好的模型。
 

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 私法理论的新方向 —— 中文 Typst 书稿主文件
 #import "template.typ": *
 #show: book

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《应用随机微分方程》中文译本 —— 主文件
 //  Simo Särkkä, Arno Solin, Applied Stochastic Differential Equations

@@ -142,17 +142,17 @@
   // ================================================================
   // 四个单元外框与标题
   // ================================================================
-  unit(102, 237, 76, ("reactor",))
-  unit(315, 450, 76, ("catalyst", "recycling"))
-  unit(529, 664, 76, ("substrate", "recycling"))
-  unit(741, 876, 76, ("product", "purification"))
+  unit(102, 237, 76, ("反应器",))
+  unit(315, 450, 76, ("催化剂", "循环"))
+  unit(529, 664, 76, ("底物", "循环"))
+  unit(741, 876, 76, ("产品", "纯化"))
 
   // ================================================================
   // 顶部主流道箭头与物料标签
   // ================================================================
   // 进料：alkene / H2/CO → 反应器
   arrow(13, 74, 94, 74)
-  draw.content(P(44, 41), text(size: 9.5pt, fill: c-ink)[alkene], anchor: "center")
+  draw.content(P(44, 41), text(size: 9.5pt, fill: c-ink)[烯烃], anchor: "center")
   draw.content(P(44, 101), text(size: 9.5pt, fill: c-ink)[H#sub[2]/CO], anchor: "center")
   // 单元之间的连接箭头
   arrow(245, 74, 309, 74)
@@ -160,7 +160,7 @@
   arrow(669, 74, 733, 74)
   // 出料：product purification → n-aldehyde
   arrow(881, 74, 960, 74)
-  draw.content(P(920, 41), text(size: 9.5pt, fill: c-ink)[n-aldehyde], anchor: "center")
+  draw.content(P(920, 41), text(size: 9.5pt, fill: c-ink)[正醛], anchor: "center")
 
   // ================================================================
   // 单元 1：反应器内部（搅拌釜 + 夹套）
@@ -293,14 +293,14 @@
   draw.line(P(383, 189), P(383, 159), stroke: st-ink) // 右端接催化剂单元底部
   arrow(192, 189, 192, 159, st: st-ink) // 左端向上回反应器
   draw.content(P(287, 171),
-    text(size: 9.5pt, fill: c-ink)[catalyst + polar solvent], anchor: "center")
+    text(size: 9.5pt, fill: c-ink)[催化剂 + 极性溶剂], anchor: "center")
 
   // 循环 2：substrate + nonpolar solvent（y=225，从底物单元底部返回反应器底部）
   draw.line(P(147, 225), P(599, 225), stroke: st-ink)
   draw.line(P(599, 225), P(599, 159), stroke: st-ink) // 右端接底物单元底部
   arrow(147, 225, 147, 159, st: st-ink) // 左端向上回反应器
   draw.content(P(373, 209),
-    text(size: 9.5pt, fill: c-ink)[substrate + nonpolar solvent], anchor: "center")
+    text(size: 9.5pt, fill: c-ink)[底物 + 非极性溶剂], anchor: "center")
 
   // 产品净化单元底部采出（向下箭头）
   arrow(808, 159, 808, 228, st: st-ink)

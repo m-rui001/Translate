@@ -186,12 +186,12 @@
     draw.content(P(ax(k * 10), pa.b + 18), anchor: "center", tick-text(str(k * 10)))
   }
   // 轴标题
-  draw.content(P(316, 464), anchor: "center", axis-title("time [min]"))
-  draw.content(P(25, 262), anchor: "center", rot-text(axis-title("normalized flux [-]"), -90deg))
+  draw.content(P(316, 464), anchor: "center", axis-title("时间[分钟]"))
+  draw.content(P(25, 262), anchor: "center", rot-text(axis-title("归一化通量 [-]"), -90deg))
 
   // 面板 a 图例（圆角白底框，紧贴绘图区右下角）
   draw.rect(P(345, 301), P(497, 414), radius: 11 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.4pt))
-  draw.content(P(422.5, 324), anchor: "center", legend-text("Flux at 4 bar:"))
+  draw.content(P(422.5, 324), anchor: "center", legend-text("4 bar 时的通量："))
   sq(378.5, 349, c-blue)
   draw.content(P(397, 350), anchor: "west", legend-text("50C18-"))
   sq(378.5, 374.5, c-orange)
@@ -230,21 +230,21 @@
   }
   // 横轴分类标签（逆时针倾斜 45°）
   for (label, cx, cy) in (
-    ("fresh", 679, 442),
-    ("after reaction", 810, 455),
-    ("after filtration", 947, 457),
+    ("新鲜的", 679, 442),
+    ("反应后", 810, 455),
+    ("过滤后", 947, 457),
   ) {
     draw.content(P(cx, cy), anchor: "center", rot-text(tick-text(label), -45deg))
   }
   // 纵轴标题（竖排）
-  draw.content(P(566, 262), anchor: "center", rot-text(axis-title("Sauter mean diameter [μm]"), -90deg))
+  draw.content(P(566, 262), anchor: "center", rot-text(axis-title("索特平均直径 [μm]"), -90deg))
 
   // 面板 b 图例（圆角白底框，位于右上角，与绘图区上/右轴相接）
   draw.rect(P(835, 110.5), P(1047, 196), radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.4pt))
   sq(854, 130, c-blue, s: 11)
   draw.content(P(866, 131), anchor: "west", legend-text("50C18- 0.5wt%"))
   sq(854, 155, c-orange, s: 11)
-  draw.content(P(866, 155), anchor: "west", legend-text("50C18+ 0.5wt"))
+  draw.content(P(866, 155), anchor: "west", legend-text("50C18+0.5wt%"))
   tri(854, 180, c-green, hw: 7.5, hh: 6)
   draw.content(P(866, 180), anchor: "west", legend-text("100C18+ 1.0wt%"))
 })

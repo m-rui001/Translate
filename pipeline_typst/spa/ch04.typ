@@ -84,11 +84,11 @@ $ limits(⊓) X ⊑ X and forall y in S : y ⊑ X ==> y ⊑ limits(⊓) X $
 
 任何有限偏序都可以用 *Hasse 图* 表示：元素是节点，序关系是从低节点指向高节点的边的传递闭包。用这种记号，下面所有这些偏序也都是格：
 
-#fig(image("figures/hasse_lattices.png", width: 88%), caption: [构成格的有限偏序的 Hasse 图。])
+#fig(image("figures/hasse_lattices.svg", width: 88%), caption: [构成格的有限偏序的 Hasse 图。])
 
 而下面这些偏序不是格：
 
-#fig(image("figures/hasse_nonlattices.png", width: 46%), caption: [不构成格的有限偏序的 Hasse 图。])
+#fig(image("figures/hasse_nonlattices.svg", width: 46%), caption: [不构成格的有限偏序的 Hasse 图。])
 
 #ex(4.6)[为什么这两个图不定义格？]
 
@@ -108,7 +108,7 @@ $ limits(⊓) X ⊑ X and forall y in S : y ⊑ X ==> y ⊑ limits(⊓) X $
 
 每个集合 $A = {a_1, a_2, ...}$ 定义一个完全格 $(cal(P)(A), subset.eq)$，其中 $⊥ = emptyset$，$⊤ = A$，$x ⊔ y = x union y$，$x ⊓ y = x ∩ y$。称它为 $A$ 的*幂集格*。对于四元素集合 ${0, 1, 2, 3}$，幂集格如下所示：
 
-#fig(image("figures/powerset.png", width: 74%), caption: [四元素集合幂集格的 Hasse 图。])
+#fig(image("figures/powerset.svg", width: 74%), caption: [四元素集合幂集格的 Hasse 图。])
 
 上面的幂集格高度为 4。一般地，格 $(cal(P)(A), subset.eq)$ 的高度为 $|A|$。我们在第 5 章使用幂集格来表示变量集合或表达式集合。
 

@@ -262,7 +262,7 @@
   thin-arrow(366, 258, 425, 258)
   beads(((438, 246, "g"), (432, 254, "g"), (444, 254, "g"), (438, 261, "k")))
   // --- 第 2 行：Crossover ---
-  draw.content(P(246, 308), anchor: "west", text(size: 8pt, fill: c-ink)[Crossover])
+  draw.content(P(246, 308), anchor: "west", text(size: 8pt, fill: c-ink)[交叉])
   // 左：两条珠链
   beads(((332, 300, "g"), (340, 296, "g"), (348, 292, "g"), (357, 288, "g"), (365, 286, "r")))
   beads(((327, 338, "g"), (335, 334, "r"), (342, 330, "r"), (350, 326, "r"), (358, 322, "g")))
@@ -373,12 +373,12 @@
     draw.line(P(ex, ey), P(ex + 3, ey - 5), stroke: 1.3pt + c-ink)
   }
   // 关键物性两行
-  draw.content(P(615, 366), anchor: "center", text(size: 8pt, fill: c-ink)[p#sub[crit]])
-  draw.content(P(656, 366), anchor: "center", text(size: 8pt, fill: c-ink)[T#sub[crit]])
+  draw.content(P(615, 366), anchor: "center", text(size: 8pt, fill: c-ink)[p#sub[临界]])
+  draw.content(P(656, 366), anchor: "center", text(size: 8pt, fill: c-ink)[T#sub[临界]])
   draw.content(P(690, 366), anchor: "center", text(size: 8pt, fill: c-ink)[μ])
   draw.content(P(722, 366), anchor: "center", text(size: 8pt, fill: c-ink)[T#sub[消融]])
-  draw.content(P(615, 403), anchor: "center", text(size: 8pt, fill: c-ink)[V#sub[crit]])
-  draw.content(P(656, 403), anchor: "center", text(size: 8pt, fill: c-ink)[T#sub[boil]])
+  draw.content(P(615, 403), anchor: "center", text(size: 8pt, fill: c-ink)[V#sub[临界]])
+  draw.content(P(656, 403), anchor: "center", text(size: 8pt, fill: c-ink)[T#sub[沸腾]])
   draw.content(P(690, 403), anchor: "center", text(size: 8pt, fill: c-ink)[c#sub[p]])
   draw.content(P(720, 403), anchor: "center", text(size: 8pt, fill: c-ink)[γ#sub[i]])
 
@@ -498,7 +498,7 @@
   draw.line(P(900, 505), P(906, 501), stroke: pf)
   draw.line(P(900, 505), P(906, 509), stroke: pf)
   // 底部文字（原图含 “↑Cooler↑?” 标记）
-  draw.content(P(905, 490), anchor: "center", text(size: 7.5pt, fill: c-ink)[↑Cooler↑?])
+  draw.content(P(905, 490), anchor: "center", text(size: 7.5pt, fill: c-ink)[↑冷却器↑？])
   draw.content(P(918, 537), anchor: "center", text(size: 7.5pt, fill: c-ink)[进料])
   draw.content(P(975, 537), anchor: "center", text(size: 7.5pt, fill: c-ink)[惰性气体])
   // 冷却器右出口 → 进料；惰性气体 → 解吸塔底 的向上箭头

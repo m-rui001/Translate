@@ -30,9 +30,9 @@ $ r_3(n) = sum_(d^2 | n) r_3^"prim"(n/d^2) 。$
   $
   r_3^"prim"(n) =
   cases(
-    0 & "若 " n equiv 0, 4, 7 " (mod 8)," \
-    12 h(-4n) & "若 " n equiv 1, 2, 5, 6 " (mod 8) 且 " n ne 1, " \
-    8 h(-4n) = 24 h(-n) & """若"" " n equiv 3 " (mod 8) ""且"" " n ne 3."
+    0 & "若 " (n equiv 0, 4, 7 " (mod 8)"),
+    12 h(-4n) & "若 " (n equiv 1, 2, 5, 6 " (mod 8) 且 " n ne 1),
+    8 h(-4n) = 24 h(-n) & "若 " (n equiv 3 " (mod 8) 且 " n ne 3).
   )
   $
 ]
@@ -111,21 +111,21 @@ $alpha' = beta^(-1) alpha beta$，其中 $beta in B^times$（但反过来未必�
 #eqn("30.2.2")[$E := {beta in B^times : beta^(-1) alpha beta in W}.$]
 集合 $E$ 在序 $O$ 的正规化子 $N_(B^times)(O)$ 上具有右作用（需检查本原性得到保持）。
 
-我们如下将 $E$ 与分式理想群 $Idl(S)$ 联系起来。设 $m a t h f r a k b subset K$ 是一个分式 $S$-理想。由于 $O$ 是（右）欧几里得的，存在某个 $beta in B^times$ 使得
-$m a t h f r a k b O = beta O$，并且 $beta$ 在右乘 $O^times$ 的意义下确定。证明的核心是下面的断言：映射
+我们如下将 $E$ 与分式理想群 $Idl(S)$ 联系起来。设 $@ F R A K _ b @ subset K$ 是一个分式 $S$-理想。由于 $O$ 是（右）欧几里得的，存在某个 $beta in B^times$ 使得
+$@ F R A K _ b @ O = beta O$，并且 $beta$ 在右乘 $O^times$ 的意义下确定。证明的核心是下面的断言：映射
 #eqn("30.2.3")[$Idl(S) arrow.r E/N_(B^times)(O),
-  m a t h f r a k b mapsto beta N_(B^times)(O)$]
+  @ F R A K _ b @ mapsto beta N_(B^times)(O)$]
 是一个良定义的满射。
 
 证明这一断言最有效（也最清楚）的方法是使用伊代尔方法；我们分两步进行证明。
 
 首先，映射 (30.2.3) 是良定义的：也就是说，$beta in E$。写作
-$m a t h f r a k b S = m a t h f r a k b S$，
+$@ F R A K _ b @ S = @ F R A K _ b @ S$，
 从而
-$beta O = m a t h f r a k b O$，
+$beta O = @ F R A K _ b @ O$，
 且
 $beta = b mu$
-，其中 $mu in O^times$。由于 $m a t h f r a k b$ 与 $alpha$ 对易（它们都在 $K subset B$ 中），所以
+，其中 $mu in O^times$。由于 $@ F R A K _ b @$ 与 $alpha$ 对易（它们都在 $K subset B$ 中），所以
 $
 alpha' = beta^(-1) alpha beta
 = mu^(-1) b^(-1) alpha b mu
@@ -148,9 +148,9 @@ $ beta in K^times N_(B^times)(O) 。$
 $
 K^times N_(B^times)(O) = K^times O^times,
 $
-因此 $beta = b mu$，其中 $b in K^times$ 且 $mu in O^times$。于是 $b O = beta O$，从而 $beta O = b O$，其中 $m a t h f r a k b = b S$。
+因此 $beta = b mu$，其中 $b in K^times$ 且 $mu in O^times$。于是 $b O = beta O$，从而 $beta O = b O$，其中 $@ F R A K _ b @ = b S$。
 
-由此断言，我们得到该定理。$beta^(-1) alpha beta = alpha$ 当且仅当 $beta$ 使 $alpha$ 对易，当且仅当 $beta in K^times$；因此，所需的元素 $beta^(-1) alpha beta$ 在 $N_(B^times)(O)$ 作用下由类 $[m a t h f r a k b] in Pic S = Idl S / P Idl S$ 唯一确定。最后，当 $n > 1$ 时，我们有 $S^times = {+/- 1}$，所以
+由此断言，我们得到该定理。$beta^(-1) alpha beta = alpha$ 当且仅当 $beta$ 使 $alpha$ 对易，当且仅当 $beta in K^times$；因此，所需的元素 $beta^(-1) alpha beta$ 在 $N_(B^times)(O)$ 作用下由类 $[@ F R A K _ b @] in Pic S = Idl S / P Idl S$ 唯一确定。最后，当 $n > 1$ 时，我们有 $S^times = {+/- 1}$，所以
 $
 \# O^times / S^times = 12,
 $
@@ -168,7 +168,7 @@ $
 
 == 30.3　最优嵌入
 
-现在我们正式开始。我们先考察四元数中的二次嵌入，包括有理的和整的情形。设 $R$ 是一个 Dedekind 整环，$F = F r a c R$，且 $B$ 是 $F$ 上的一个四元数代数。
+现在我们正式开始。我们先考察四元数中的二次嵌入，包括有理的和整的情形。设 $R$ 是一个 Dedekind 整环，$F = Frac R$，且 $B$ 是 $F$ 上的一个四元数代数。
 
 设 $K$ 是一个可分二次 $F$-代数：于是，或者 $K supset.eq F$ 是一个可分二次域扩张，或者 $K tilde.eq F times F$。假设给定一个嵌入 $K arrow.r B$。
 
@@ -187,15 +187,15 @@ $]
 
 令
 $
-E m b_R(S, O) := {"最优嵌入" S arrow.r O}.
+op("Emb")_R(S, O) := {"最优嵌入" S arrow.r O}.
 $ (30.3.3)
 
-在不会引起混淆时，我们省略下标 $R$，简单写作 $E m b(S, O)$。
+在不会引起混淆时，我们省略下标 $R$，简单写作 $op("Emb")(S, O)$。
 
 *30.3.4.* 如果嵌入 $phi: S arrow.r O$ 不是最优的，那么它对于某个更大的序 $S' supset.eq S$ 是最优的。因此存在自然分解
 $
 {S arrow.r O "的嵌入"}
-= union_(S' supset.eq S) E m b(S', O).
+= union_(S' supset.eq S) op("Emb")(S', O).
 $ (30.3.5)
 
 #lem("30.3.6")[一个 $R$-代数嵌入 $phi: S arrow.r O$ 是最优的，当且仅当由它诱导的
@@ -217,7 +217,7 @@ $
 
 #lem("30.3.8")[映射
 $
-K^times backslash E arrow.r E m b(S,O)
+K^times backslash E arrow.r op("Emb")(S,O)
 $ (30.3.9)
 $
 beta mapsto phi_beta,
@@ -234,27 +234,27 @@ O^1 subset.eq Gamma subset.eq N_(B^times)(O).
 $
 则 $Gamma$ 在 $N_(B^times)(O)/F^times$ 中的像具有有限指数。例如，可以取 $Gamma = O^times$。（标量在嵌入理论中不起作用：它们在共轭作用下恒等。）
 
-对于 $gamma in Gamma$ 和一个最优嵌入 $phi in E m b(S,O)$，通过
+对于 $gamma in Gamma$ 和一个最优嵌入 $phi in op("Emb")(S,O)$，通过
 $
 alpha mapsto gamma^(-1) phi(alpha) gamma
 $
-得到一个新的嵌入；也就是说，$Gamma$ 通过共轭在 $E m b(S,O)$ 上右作用，并相应地通过右乘在 $E$ 上右作用。
+得到一个新的嵌入；也就是说，$Gamma$ 通过共轭在 $op("Emb")(S,O)$ 上右作用，并相应地通过右乘在 $E$ 上右作用。
 
 令
 $
-E m b(S,O; Gamma)
+op("Emb")(S,O; Gamma)
 := {S arrow.r O "的最优嵌入的" Gamma-"共轭类"}.
 $ (30.3.11)
 
 $
-m(S,O; Gamma) := \# E m b(S,O; Gamma).
+m(S,O; Gamma) := \# op("Emb")(S,O; Gamma).
 $ (30.3.12)
 
 量 $m(S,O; Gamma)$ 只取决于 $O$ 的型（即同构类）；当然，在序的同构下要将 $Gamma$ 一并传输。
 
 由引理 30.3.8，存在双射
 $
-E m b(S,O; Gamma) arrow.r K^times backslash E / Gamma.
+op("Emb")(S,O; Gamma) arrow.r K^times backslash E / Gamma.
 $ (30.3.13)
 
 我们以如下比较结束本节：对于介于单位群和范数为 $1$ 的单位群之间的群 $Gamma$，嵌入数可以如下比较。
@@ -268,7 +268,7 @@ $ (30.3.15)]
 
 *证明.* 我们有一个满射
 $
-E m b(S,O; Gamma) arrow.r E m b(S,O; O^times),
+op("Emb")(S,O; Gamma) arrow.r op("Emb")(S,O; O^times),
 $
 而引理归结为考察其纤维。由式 (30.3.13)，我们转而考察
 $
@@ -307,7 +307,7 @@ $
 
 == 30.4　用伊代尔计数嵌入：迹公式
 
-本节中，我们使用局部–整体（伊代尔）方法，给出嵌入共轭类数目的公式。我们保留上一节的记号，但现在专门考虑 $R$ 是一个整体环且 $F = F r a c R$ 的情形。我们使用如 27.6.4 中的阿代尔（主要是伊代尔）记号。
+本节中，我们使用局部–整体（伊代尔）方法，给出嵌入共轭类数目的公式。我们保留上一节的记号，但现在专门考虑 $R$ 是一个整体环且 $F = Frac R$ 的情形。我们使用如 27.6.4 中的阿代尔（主要是伊代尔）记号。
 
 我们在上一节从一个初始嵌入 $K arrow.r B$ 开始。提醒如下：这种嵌入的存在性由下述局部–整体原理决定。
 
@@ -333,14 +333,14 @@ $
 
 于是，我们类似地定义
 $
-E m b_hat(R)(hat(S), hat(O); hat(Gamma))
+op("Emb")_hat(R)(hat(S), hat(O); hat(Gamma))
 := {hat(Gamma)-"共轭类的最优" hat(S) arrow.r hat(O)}.
 $ (30.4.3)
 
 以及
 $
 m(hat(S), hat(O); hat(Gamma))
-:= \# E m b_hat(R)(hat(S), hat(O); hat(Gamma)).
+:= \# op("Emb")_hat(R)(hat(S), hat(O); hat(Gamma)).
 $ (30.4.4)
 
 *30.4.5.* 如引理 30.3.8 中那样，我们定义
@@ -353,7 +353,7 @@ $
 
 并得到一个双射
 $
-E m b_hat(R)(hat(S),hat(O);hat(Gamma))
+op("Emb")_hat(R)(hat(S),hat(O);hat(Gamma))
 arrow.r
 hat(K)^times backslash hat(E) / hat(Gamma).
 $ (30.4.6)
@@ -372,27 +372,27 @@ $ (30.4.8)]
 
 关于“迹公式”这一名称的解释，请参见注 30.4.24。
 
-*证明.* 我们以两种不同的方式分解集合 $K^t i m e s b a c k s l a s h E/O^times$。
+*证明.* 我们以两种不同的方式分解集合 $K^times without E/O^times$。
 
 首先，有一个自然映射
-#eqn("30.4.9")[$K^t i m e s b a c k s l a s h E/O^times arrow.r B^t i m e s b a c k s l a s h B^times/O^times$ \ $  $]
+#eqn("30.4.9")[$K^times without E/O^times arrow.r B^times without B^times/O^times$ \ $  $]
 它是 pointed 集合之间的满射。式 (30.4.9) 在单位元上的纤维为
-#eqn("30.4.10")[$K^t i m e s b a c k s l a s h K^times/S^times tilde.eq Pic(S)$ \ $  $]
+#eqn("30.4.10")[$K^times without K^times/S^times tilde.eq Pic(S)$ \ $  $]
 
-我们断言，式 (30.4.9) 的各个纤维也可以类似地加以识别。事实上，位于 $K^times beta O^times$ 上的纤维由双陪集 $K^times nu beta O^times$ 构成，其中 $K^times nu in K^t i m e s b a c k s l a s h K^times$，并且
+我们断言，式 (30.4.9) 的各个纤维也可以类似地加以识别。事实上，位于 $K^times beta O^times$ 上的纤维由双陪集 $K^times nu beta O^times$ 构成，其中 $K^times nu in K^times without K^times$，并且
 $K^times nu beta O^times = K^times beta O^times$
 当且仅当
 $nu beta = rho beta mu$
 其中 $rho in K^times$ 且 $mu in O^times$；这又当且仅当
 #eqn("30.4.11")[$rho^(-1)nu = beta mu beta^(-1) in K^times sect beta O^times beta^(-1) = S^times$ \ $  $]
 （因为 $beta in E$）；这再当且仅当 $K^times nu subset.eq K^times S^times$，断言得证。由此断言及式 (30.4.6)，得到
-#eqn("30.4.12")[$\#(K^t i m e s b a c k s l a s h E/O^times) = h(S)m(overline(S), O; O^times).$ \ $  $]
+#eqn("30.4.12")[$\#(K^times without E/O^times) = h(S)m(overline(S), O; O^times).$ \ $  $]
 
 另一方面，每个 $beta O^times in E/O^times$ 定义了一个右 $O$-理想；将其与 $B$ 相交，并按这些右理想的类进行整理，我们现在说明它们产生了相应左序的极优嵌入。为简便起见，记 $O_I = O_L(I)$。有一个 pointed 集合之间的映射
-#eqn("30.4.13")[$K^t i m e s b a c k s l a s h E/O^times arrow.r B^t i m e s b a c k s l a s h B^times/O^times arrow.r "Cls" O.$ \ $  $]
+#eqn("30.4.13")[$K^times without E/O^times arrow.r B^times without B^times/O^times arrow.r "Cls" O.$ \ $  $]
 
 取代表元
-#eqn("30.4.14")[$B^t i m e s b a c k s l a s h B^times/O^times = {B^times alpha_I O^times}_([I] in "Cls" O)$ \ $  $]
+#eqn("30.4.14")[$B^times without B^times/O^times = {B^times alpha_I O^times}_([I] in "Cls" O)$ \ $  $]
 使得 $I = alpha_I O sect B$。于是
 $O_I = O_L(I) = alpha_I O alpha_I^(-1) sect B.$
 
@@ -416,7 +416,7 @@ $K sect beta' O_I beta'^(-1)
 
 因此
 $K sect beta' O_I beta'^(-1) = S$ 当且仅当 $K sect (beta' alpha_I^(-1))O(beta' alpha_I^(-1))^(-1) = S$。于是存在双射
-#eqn("30.4.16")[$K^t i m e s b a c k s l a s h E/O^times arrow.r K^t i m e s b a c k s l a s h E_I/O_I^times arrow.r E m b(S,O_I;O_I^times)$ \ $  $]
+#eqn("30.4.16")[$K^times without E/O^times arrow.r K^times without E_I/O_I^times arrow.r op("Emb")(S,O_I;O_I^times)$ \ $  $]
 其中
 $K^times beta O^times mapsto K^times beta' O_I^times$。
 
@@ -434,11 +434,11 @@ $m(S,O;O^times) = h(S)m(overline(S),O;O^times).$
 我们回顾，$O$ 的属（定义 17.4.8）是集合 $"Gen" O$，其中元素 $O' subset.eq B$ 是与 $O$ 局部同构的 $R$-序。
 
 #cor("30.4.18")[
-若对所有素数 $p$ 都有 $E m b(S_p,O_p) = emptyset$，则存在一个序 $O' in "Gen" O$，使得 $E m b(S,O') = emptyset$。
+若对所有素数 $p$ 都有 $op("Emb")(S_p,O_p) = emptyset$，则存在一个序 $O' in "Gen" O$，使得 $op("Emb")(S,O') = emptyset$。
 ]
 
 *证明.* 由迹公式，
-$p r o d_p m(S_p,O_p;O_p^times) = m(overline(S),O;O^times) > 0$，
+$product_p m(S_p,O_p;O_p^times) = m(overline(S),O;O^times) > 0$，
 因此，由于公式中的所有项都是非负整数，对某个 $[I] in "Cls" O$ 有
 $m(S,O_L(I);O_L(I)^times) > 0$，
 且 $O_L(I) in "Gen" O$。$square$
@@ -448,7 +448,7 @@ $m(S,O_L(I);O_L(I)^times) > 0$，
 ]
 
 *30.4.20.* 更一般地，序的同构 $phi: O tilde.eq O'$ 诱导双射
-$E m b_R(S,O) arrow.r E m b_R(S,O')$，
+$op("Emb")_R(S,O) arrow.r op("Emb")_R(S,O')$，
 并且 $phi(O^times) = O'^times$，因此我们可以按照类型集 $"Typ" O$ 将式 (30.4.8) 中的项归并。令
 
 $h(O) := [Idl(O) : PIdl(O)]$
@@ -464,13 +464,13 @@ $h(O) := [Idl(O) : PIdl(O)]$
 
 #cor("30.4.23")[
 左乘定义了一个群作用
-$K^t i m e s b a c k s l a s h K^times/S^times l o n g a r r o w.r K^t i m e s b a c k s l a s h E/O^times$
+$K^times without K^times/S^times l o n g arrow.r.r K^times without E/O^times$
 它给出了皮卡群 $Pic(S)$ 在集合
-$d i s j o i n t_union_([I] in "Cls" O) E m b(S,O_L(I);O_L(I)^times)$
+$d i s j o op("int")_union_([I] in "Cls" O) op("Emb")(S,O_L(I);O_L(I)^times)$
 上的自由作用。
 ]
 
-*证明.* 在迹公式的证明中，我们把 $K^t i m e s b a c k s l a s h K^times/S^times$ 识别为 $Pic(S)$，并在式 (30.4.16) 中建立了从伊代尔对象到整体对象的双射；在式 (30.4.11) 中，映射 (30.4.9) 的每个纤维都被识别为 $Pic(S)$，这描述了该作用的轨道。（另见习题 30.12，其中要求给出一个直接证明。）$square$
+*证明.* 在迹公式的证明中，我们把 $K^times without K^times/S^times$ 识别为 $Pic(S)$，并在式 (30.4.16) 中建立了从伊代尔对象到整体对象的双射；在式 (30.4.11) 中，映射 (30.4.9) 的每个纤维都被识别为 $Pic(S)$，这描述了该作用的轨道。（另见习题 30.12，其中要求给出一个直接证明。）$square$
 
 #rem("30.4.24")[
 定理 30.4.7 被称为迹公式，因为它可以用于计算某些矩阵（称为勃兰特矩阵）的迹，而这些矩阵编码了赫克算子在模形式空间上的作用。我们将在第 41 章详细回到这一重要观点，并在第 41.5 节应用上述公式计算迹。
@@ -513,7 +513,7 @@ $m(S,O;N_(B^times)(O)) = 1$，
 以及
 $m(S,O;O^times) = 1 - ( K / p ).$
 
-若 $K$ 不是域，或者 $S$ 不是整闭的，则 $E m b(S,O) = emptyset$。
+若 $K$ 不是域，或者 $S$ 不是整闭的，则 $op("Emb")(S,O) = emptyset$。
 ]
 
 我们回顾，$N_(GL_2(F))(M_2(R)) = F^times GL_2(R)$，所以 (a) 也包含正规化子的情形。
@@ -546,10 +546,10 @@ $ mat(a,b;c,d) = alpha mat(0,-(a d-b c);1,a+d) alpha^(-1) $
 #cor("30.5.5")[$m(S,O;Gamma) < infinity$。]
 
 *证明.* 回忆 $Gamma$ 在 $N_(B^times)(O)/F^times$ 中的像是有限指数子群，因此自然满射
-$ E m b(S,O;Gamma) arrow.r E m b(S,O;N_(B^times)(O)) $
+$ op("Emb")(S,O;Gamma) arrow.r op("Emb")(S,O;N_(B^times)(O)) $
 是有限到一的；重复应用这一论证，可将问题归结为 $Gamma = O^times$ 的情形。
 
-令 $O' supset.eq O$ 为一个极大 $R$-序。则 $O^times subset.eq O'^times$。此外，每个 $phi in E m b(S,O)$ 通过与 $O arrow.r O'$ 复合，给出一个嵌入 $phi: S arrow.r O'$，它对某个上序 $S' supset.eq S$ 是最优的。因此
+令 $O' supset.eq O$ 为一个极大 $R$-序。则 $O^times subset.eq O'^times$。此外，每个 $phi in op("Emb")(S,O)$ 通过与 $O arrow.r O'$ 复合，给出一个嵌入 $phi: S arrow.r O'$，它对某个上序 $S' supset.eq S$ 是最优的。因此
 $ m(S,O;O^times) le sum_(S' supset.eq S) [O'^times:O^times] m(S',O';O'^times) 。$
 该和中只有有限多个上序 $S'$，因为整闭包 $R_K$ 包含所有 $S'$，所以 $[R_K:S']_R$ 整除 $[R_K:S]_R$；或者也可以比较判别式。应用命题 30.5.3，得 $m(S,O;O^times) < infinity$。□
 
@@ -560,17 +560,17 @@ $ m(S,O;O^times) le sum_(S' supset.eq S) [O'^times:O^times] m(S',O';O'^times) �
 本节仍假设 $R$ 是局部环，并沿用 30.5.1 中的记号。此外，假设 $O$ 是层数为 $p^e$ 的艾希勒序，其中 $e ge 0$。
 
 *30.6.1.* 令
-$ v a r p i = mat(0,1;pi^e,0) in O ；$
+$ pi.alt = mat(0,1;pi^e,0) in O ；$
 
 则
-#eqn("30.6.2")[$N_(B^times)(O)/(F^times O^times) = l a n g l e v a r p i r a n g l e$]
-若 $e = 0$，则 $v a r p i in O^times$ 且 $N_(B^times)(O) = F^times O^times$；若 $e ge 1$，则 $l a n g l e v a r p i r a n g l e cong Z/2Z$。
+#eqn("30.6.2")[$N_(B^times)(O)/(F^times O^times) = chevron.l pi.alt chevron.r$]
+若 $e = 0$，则 $pi.alt in O^times$ 且 $N_(B^times)(O) = F^times O^times$；若 $e ge 1$，则 $chevron.l pi.alt chevron.r cong Z/2Z$。
 
-对 $phi in E m b(S,O)$，定义 $phi^v a r p i$ 为
-$ phi^v a r p i: S arrow.r O, quad phi^v a r p i(alpha) = v a r p i^(-1) phi(alpha) v a r p i 。$
-由 (30.6.2)，$phi, phi' in E m b(S,O)$ 在 $E m b(S,O;N_(B^times)(O))$ 中等价，当且仅当 $phi'$ 在 $E m b(S,O;O^times)$ 中与 $phi$ 或 $phi^v a r p i$ 等价。
+对 $phi in op("Emb")(S,O)$，定义 $phi^pi.alt$ 为
+$ phi^pi.alt: S arrow.r O, quad phi^pi.alt(alpha) = pi.alt^(-1) phi(alpha) pi.alt 。$
+由 (30.6.2)，$phi, phi' in op("Emb")(S,O)$ 在 $op("Emb")(S,O;N_(B^times)(O))$ 中等价，当且仅当 $phi'$ 在 $op("Emb")(S,O;O^times)$ 中与 $phi$ 或 $phi^pi.alt$ 等价。
 
-#lem("30.6.3")[设 $phi in E m b(S,O)$。则存在 $x in R$ 和 $nu in N_(B^times)(O)$，使得
+#lem("30.6.3")[设 $phi in op("Emb")(S,O)$。则存在 $x in R$ 和 $nu in N_(B^times)(O)$，使得
 $ f_gamma(x) = x^2 - t_gamma x + n_gamma equiv 0 (mod p^e) $
 且
 $ nu^(-1) phi(gamma) nu = mat(x,1;-f_gamma(x),t_gamma-x)"。" $]
@@ -587,7 +587,7 @@ $ f_gamma(a) = a^2-(a+d)a+(a d-b c pi^e) = -b c pi^e $
 #eqn("30.6.5")[$nu^(-1) phi(gamma) nu = mat(a,1;b c pi^e,d) = mat(a,1;-f_gamma(a),t_gamma-a)$]
 如所需。
 
-若 $c in R^times$，则取 $nu = v a r p i = mat(0,1;pi^e,0)$；此时
+若 $c in R^times$，则取 $nu = pi.alt = mat(0,1;pi^e,0)$；此时
 #eqn("30.6.6")[$nu^(-1) phi(gamma) nu = mat(d,c;b pi^e,a)$]
 再应用前一种情况。
 
@@ -595,19 +595,19 @@ $ f_gamma(a) = a^2-(a+d)a+(a d-b c pi^e) = -b c pi^e $
 #eqn("30.6.7")[$nu^(-1) phi(gamma) nu = mat(a-c pi^e,a-d+b-c pi^e;c pi^e,c pi^e+d)$]
 从而再次归结为第一种情况。□
 
-#defn("30.6.8")[若最优嵌入 $phi in E m b(S,O)$ 满足
+#defn("30.6.8")[若最优嵌入 $phi in op("Emb")(S,O)$ 满足
 $ phi(gamma) = mat(x,1;-f_gamma(x),t_gamma-x) $
 （如 (30.6.4)），则称 $phi$ 以 $x in R$ 为关联元且已标准化。]
 
-引理 30.6.3 表明，对所有 $phi in E m b(S,O)$，$phi$ 或 $phi^v a r p i$ 在 $E m b(S,O;O^times)$ 中的等价类，都有一个由标准化嵌入代表。要完成这部分讨论，我们需要确定其中哪些嵌入彼此等价。回忆 $d_gamma = t_gamma^2-4n_gamma$。
+引理 30.6.3 表明，对所有 $phi in op("Emb")(S,O)$，$phi$ 或 $phi^pi.alt$ 在 $op("Emb")(S,O;O^times)$ 中的等价类，都有一个由标准化嵌入代表。要完成这部分讨论，我们需要确定其中哪些嵌入彼此等价。回忆 $d_gamma = t_gamma^2-4n_gamma$。
 
 #lem("30.6.9")[设 $phi, phi'$ 是分别以 $x,x' in R$ 为关联元的标准化嵌入。则下列结论成立。
 
 (a) $phi, phi'$ 在 $O^times$ 下共轭，当且仅当 $x equiv x' (mod p^e)$。
 
-(b) 若 $d_gamma in R^times$ 或 $e=0$，则 $phi^v a r p i$ 在 $E m b(S,O;O^times)$ 中与 $phi'$ 等价，当且仅当 $x' equiv t_gamma-x (mod p^e)$。
+(b) 若 $d_gamma in R^times$ 或 $e=0$，则 $phi^pi.alt$ 在 $op("Emb")(S,O;O^times)$ 中与 $phi'$ 等价，当且仅当 $x' equiv t_gamma-x (mod p^e)$。
 
-(c) 若 $d_gamma n o t i n R^times$ 且 $e ge 1$，则 $phi^v a r p i$ 在 $E m b(S,O;O^times)$ 中与 $phi'$ 等价，当且仅当 $x' equiv t_gamma-x (mod p^e)$ 且 $f_gamma(x) not equiv 0 (mod p^(e+1))$。]
+(c) 若 $d_gamma in.not R^times$ 且 $e ge 1$，则 $phi^pi.alt$ 在 $op("Emb")(S,O;O^times)$ 中与 $phi'$ 等价，当且仅当 $x' equiv t_gamma-x (mod p^e)$ 且 $f_gamma(x) not equiv 0 (mod p^(e+1))$。]
 
 *证明.* 先证 (a)。若 $phi, phi'$ 被某个 $mu in O^times$ 共轭，则将其模 $p^e M_2(R)$ 化简，得到上三角矩阵环，由此可见 $phi(gamma), phi'(gamma)$ 的对角元模 $p^e$ 同余，尤其是 $x equiv x' (mod p^e)$。反过来，若 $x equiv x' (mod p^e)$，令
 $ mu = mat(1,0;x'-x,1) ；$
@@ -615,17 +615,17 @@ $ mu = mat(1,0;x'-x,1) ；$
 $ mu^(-1) phi(gamma) mu = mat(x',1;-f_gamma(x'),t_gamma-x') = phi'(gamma) 。$
 
 为证明 (b) 和 (c)，注意到
-#eqn("30.6.10")[$phi^v a r p i(gamma) = mat(t_gamma-x,-f_gamma(x)/pi^e;pi^e,x)$]
+#eqn("30.6.10")[$phi^pi.alt(gamma) = mat(t_gamma-x,-f_gamma(x)/pi^e;pi^e,x)$]
 
 ===== PDF PAGE 561 =====
 
-现在证明 (b)。若 $e=0$，结论成立：$v a r p i in O^times$，且所有嵌入都共轭。假设 $e ge 1$。由于 $f_gamma(x) equiv 0 (mod p^e)$，我们有
+现在证明 (b)。若 $e=0$，结论成立：$pi.alt in O^times$，且所有嵌入都共轭。假设 $e ge 1$。由于 $f_gamma(x) equiv 0 (mod p^e)$，我们有
 $ d_gamma equiv (x-(t_gamma-x))^2 = (t_gamma-2x)^2 (mod p^e) $
 因此 $t_gamma-2x in R^times$。对 $u in R$，令 $mu = mat(1,u;0,1)$，并考虑
-#eqn("30.6.11")[$mu^(-1) phi^v a r p i(gamma) mu = mat(t_gamma-x-u pi^e,u(t_gamma-2x)-u^2 pi^e-pi^(-e)f_gamma(x);pi^e,x+u pi^e)$ \ $ quad equiv mat(t_gamma-x,u(t_gamma-2x)-f_gamma(x)/pi^e;pi^e,x) (mod p^e)"。" $]
+#eqn("30.6.11")[$mu^(-1) phi^pi.alt(gamma) mu = mat(t_gamma-x-u pi^e,u(t_gamma-2x)-u^2 pi^e-pi^(-e)f_gamma(x);pi^e,x+u pi^e)$ \ $ quad equiv mat(t_gamma-x,u(t_gamma-2x)-f_gamma(x)/pi^e;pi^e,x) (mod p^e)"。" $]
 因此可以选取 $u$，使得 (30.6.11) 的右上角元素等于 $1$。由 (a) 即得结论。
 
-最后证明 (c)，此时 $e ge 1$ 且 $d_gamma n o t i n R^times$。若 $pi^(-e) f_gamma(x) in R^times$，则由 (30.6.10)，并回看 (30.6.5)，可知 $phi^v a r p i$ 已经在 $O^times$ 下与以 $t_gamma-x$ 为关联元的标准化嵌入共轭。因此由 (a)，$phi^v a r p i$ 与 $phi'$ 等价当且仅当 $x' equiv t_gamma-x (mod p^e)$。最后，设 $f_gamma(x) in p^(e+1)$ 且 $d_gamma in p$。模 $p^e M_2(R)$ 化简后，环 $O/(p^e M_2(R))$ 由上三角矩阵组成，其单位群由对角矩阵以及前一段中所述的 $mu$ 型单位生成。但由 (30.6.11)，$phi^v a r p i(gamma)$ 的每个 $O^times$-共轭的右上角元素都属于 $p$，因此不可能等于 $phi'(gamma)$。□
+最后证明 (c)，此时 $e ge 1$ 且 $d_gamma in.not R^times$。若 $pi^(-e) f_gamma(x) in R^times$，则由 (30.6.10)，并回看 (30.6.5)，可知 $phi^pi.alt$ 已经在 $O^times$ 下与以 $t_gamma-x$ 为关联元的标准化嵌入共轭。因此由 (a)，$phi^pi.alt$ 与 $phi'$ 等价当且仅当 $x' equiv t_gamma-x (mod p^e)$。最后，设 $f_gamma(x) in p^(e+1)$ 且 $d_gamma in p$。模 $p^e M_2(R)$ 化简后，环 $O/(p^e M_2(R))$ 由上三角矩阵组成，其单位群由对角矩阵以及前一段中所述的 $mu$ 型单位生成。但由 (30.6.11)，$phi^pi.alt(gamma)$ 的每个 $O^times$-共轭的右上角元素都属于 $p$，因此不可能等于 $phi'(gamma)$。□
 
 以上结论给出了一种通过 $R$ 的算术来计算局部嵌入数的方法。
 
@@ -634,7 +634,7 @@ $ M(s) := {x in R/p^s : f_gamma(x) equiv 0 (mod p^s)} 。$
 则当 $e ge 1$ 时，
 $ m(S,O;O^times) = cases(\#M(e) & d_gamma in R^times, \#M(e) + \#img(M(e+1) arrow.r R/p^e) & "否则") 。$]
 
-*证明.* 由引理 30.6.3，集合 $E m b(S,O;O^times)$ 可由标准化嵌入及其在 $v a r p i$ 下的共轭代表。由引理 30.6.9(a)，对应于 $x in M(s)$ 的标准化嵌入彼此不同；由 (b)–(c)，其余共轭嵌入在提升到 $M(e+1)$ 时给出新的嵌入。□
+*证明.* 由引理 30.6.3，集合 $op("Emb")(S,O;O^times)$ 可由标准化嵌入及其在 $pi.alt$ 下的共轭代表。由引理 30.6.9(a)，对应于 $x in M(s)$ 的标准化嵌入彼此不同；由 (b)–(c)，其余共轭嵌入在提升到 $M(e+1)$ 时给出新的嵌入。□
 
 #ex("30.6.14")[令 $R=Z_2$ 且 $S=Z_2[sqrt(-1)]$，于是 $gamma=sqrt(-1)$ 且 $f_gamma(x)=x^2+1$。我们有
 $ M(s) = cases({1 mod 2} & s=1, emptyset & s ge 2) 。$
@@ -648,7 +648,7 @@ $
 m(S, O; O^times) = 1 + frac(K, frak(p)).
 $]
 
-*证明.* 参照命题 30.6.12，我们先计算 $M(1)$ 的元素个数，也就是有限域 $k=R/frak(p)$ 上满足 $f_gamma(x) equiv 0 (mod frak(p))$ 的解的个数。根据 $frac(K,frak(p))=1,0,-1$，该数分别为 $2,1,0$。若 $d in R^times$，结论即得；因此不妨设 $d n o t i n R^times$，从而 $frac(K,frak(p))=0$。取 $x in M(2)$。我们断言 $(gamma-x)/pi$ 是整的，这与 $S$ 极大矛盾。事实上，$pi^2 mid f_gamma(x)=x^2-t_gamma x+n_gamma=nrd(gamma-x)$，且 $frak(p) mid d_gamma=t_gamma^2-4n_gamma=(t_gamma-2x)^2$，故 $frak(p) mid (t_gamma-2x)=trd(gamma-x)$。因此 $M(2)=emptyset$，计数保持不变。$square$
+*证明.* 参照命题 30.6.12，我们先计算 $M(1)$ 的元素个数，也就是有限域 $k=R/frak(p)$ 上满足 $f_gamma(x) equiv 0 (mod frak(p))$ 的解的个数。根据 $frac(K,frak(p))=1,0,-1$，该数分别为 $2,1,0$。若 $d in R^times$，结论即得；因此不妨设 $d in.not R^times$，从而 $frac(K,frak(p))=0$。取 $x in M(2)$。我们断言 $(gamma-x)/pi$ 是整的，这与 $S$ 极大矛盾。事实上，$pi^2 divides f_gamma(x)=x^2-t_gamma x+n_gamma=nrd(gamma-x)$，且 $frak(p) divides d_gamma=t_gamma^2-4n_gamma=(t_gamma-2x)^2$，故 $frak(p) divides (t_gamma-2x)=trd(gamma-x)$。因此 $M(2)=emptyset$，计数保持不变。$square$
 
 最后，当 $q=|k|$ 为奇数时，我们可以将命题 30.6.12 完全显式化。
 
@@ -728,22 +728,22 @@ Pizer [Piz76b, §§3–5] 研究了 $Q$ 上剩余分裂序的最优嵌入（见 
 
 *30.7.1.* 我们的整体环 $R=R(T)$ 来自一个合格集合 $T subset.eq P l(F)$。（这个集合通常记作 $S$，但为了避免与二次 $R$-代数 $S subset.eq K$ 混淆，我们不这样记。）
 
-除有限多个 $v n o t i n T$ 外，我们有 $O_v tilde.eq M_2(R_v)$，且 $O_v$ 为极大序，$Gamma_v=O_v^times$。由命题 30.5.3(a)，对这样的 $v$，有 $|E m b_(R_v)(S_v,O_v;O_v^times)|=1$。因此，阿代尔嵌入数
+除有限多个 $v in.not T$ 外，我们有 $O_v tilde.eq M_2(R_v)$，且 $O_v$ 为极大序，$Gamma_v=O_v^times$。由命题 30.5.3(a)，对这样的 $v$，有 $|op("Emb")_(R_v)(S_v,O_v;O_v^times)|=1$。因此，阿代尔嵌入数
 $
-m(S,O;Gamma)=|E m b_R(S,O;Gamma)|
+m(S,O;Gamma)=|op("Emb")_R(S,O;Gamma)|
 $
 由以下良定义的有限乘积给出：
-#eqn("30.7.2")[$m(S,O;Gamma)=p r o d_v m(S_v,O_v;Gamma_v).$]
+#eqn("30.7.2")[$m(S,O;Gamma)=product_v m(S_v,O_v;Gamma_v).$]
 
 我们得到第一个整体结果。
 
 #thm("30.7.3")[令 $N=discrd(O)$。则
 $
 sum_([I] in Cls(O)) m(S,O_L(I);O_L(I)^times)
-=h(S) p r o d_(frak(p) mid N) m(S_frak(p),O_frak(p);O_frak(p)^times).
+=h(S) product_(frak(p) divides N) m(S_frak(p),O_frak(p);O_frak(p)^times).
 $]
 
-*证明.* 对所有 $frak(p) n o t m i d N$，都有 $O_frak(p) tilde.eq M_2(R_frak(p))$，故结合定理 30.4.7 与 30.7.1 即得。$square$
+*证明.* 对所有 $frak(p) nmid N$，都有 $O_frak(p) tilde.eq M_2(R_frak(p))$，故结合定理 30.4.7 与 30.7.1 即得。$square$
 
 改用正规化子，我们得到以下结果。
 
@@ -759,13 +759,13 @@ $]
 #ex("30.7.5")[令 $D=disc_R(B)$，并设 $O subset.eq B$ 是一个层数为平方自由数 $M$ 的 Eichler $R$-序，因此 $discrd(O)=D M$。进一步设 $S$ 是 $K$ 中的极大 $R$-序。此时定理 30.7.3 给出
 $
 sum_([I] in Cls(O))m(S,O_L(I);O_L(I)^times)
-=h(S) p r o d_(frak(p) mid D)(1-frac(K,frak(p))) p r o d_(frak(p) mid M)(1+frac(K,frak(p))),
+=h(S) product_(frak(p) divides D)(1-frac(K,frak(p))) product_(frak(p) divides M)(1+frac(K,frak(p))),
 $
-其中 $frak(p) mid D$ 处的局部嵌入数由命题 30.5.3(b) 计算，而 $frak(p) mid M$ 处的局部嵌入数由引理 30.6.16 计算。
+其中 $frak(p) divides D$ 处的局部嵌入数由命题 30.5.3(b) 计算，而 $frak(p) divides M$ 处的局部嵌入数由引理 30.6.16 计算。
 
 进一步设 $B$ 是 $T$-非定定的，且 $|Cl_Omega(R)|=1$；于是由推论 28.5.17（强逼近的一个应用），$|Cls(O)|=|Cl_Omega(R)|$，故
 #eqn("30.7.6")[$m(S,O;O^times)
-=h(S) p r o d_(frak(p) mid D)(1-frac(K,frak(p))) p r o d_(frak(p) mid M)(1+frac(K,frak(p))).$]]
+=h(S) product_(frak(p) divides D)(1-frac(K,frak(p))) product_(frak(p) divides M)(1+frac(K,frak(p))).$]]
 
 分圆序的嵌入尤其值得关注。
 
@@ -774,16 +774,16 @@ $
 若 $K supset.eq Q$ 是分圆二次扩张，则 $K=Q(omega)=Q(sqrt(-3))$ 或 $K=Q(i)=Q(sqrt(-4))$，相应的整数环分别为 $Z_K=Z[omega]$ 和 $Z_K=Z[i]$，且二者的类数均为 $1$。利用引理 30.6.17 计算局部嵌入数，定理 30.7.3 遂给出
 $
 m(Z[omega],O;O^times)=cases(
-p r o d_(p mid D)(1-frac(-3,p)) p r o d_(p mid M)(1+frac(-3,p)) & "若 9 notdiv M",
-0 & "若 9 mid M"
+product_(p divides D)(1-frac(-3,p)) product_(p divides M)(1+frac(-3,p)) & "若 9 notdiv M",
+0 & "若 9 divides M"
 ).
 $
 
 类似地，利用式 (30.6.15)，有
 $
 m(Z[i],O;O^times)=cases(
-p r o d_(p mid D)(1-frac(-4,p)) p r o d_(p mid M)(1+frac(-4,p)) & "若 4 notdiv M",
-0 & "若 4 mid M"
+product_(p divides D)(1-frac(-4,p)) product_(p divides M)(1+frac(-4,p)) & "若 4 notdiv M",
+0 & "若 4 divides M"
 ).
 $
 
@@ -823,18 +823,18 @@ $
 
 现在回顾艾希勒质量公式（主定理 26.1.5），它给出加权类数的显式公式
 $
-m a s s(Cls O) := sum_([I] in Cls O) frac(1, w_I),
+op("mass")(Cls O) := sum_([I] in Cls O) frac(1, w_I),
 $
 其中 $w_I = [O_(L(I))^times : R^times]$。
 
-#thm("30.8.6", title: [艾希勒类数公式])[设 $R$ 是具有合格集合 $T$ 的整体环，设 $B$ 是 $F = F r a c R$ 上一个 $T$-定的四元数代数，且 $O subset.eq B$ 是一个 $R$-序。那么
-#eqn("30.8.6")[$\# Cls O = m a s s(Cls O) + frac(1, 2) sum_(q ge 2, [S^times : R^times] = q) (1 - frac(1, q)) h(S) m(S, O; O^times),$]
+#thm("30.8.6", title: [艾希勒类数公式])[设 $R$ 是具有合格集合 $T$ 的整体环，设 $B$ 是 $F = Frac R$ 上一个 $T$-定的四元数代数，且 $O subset.eq B$ 是一个 $R$-序。那么
+#eqn("30.8.6")[$\# Cls O = op("mass")(Cls O) + frac(1, 2) sum_(q ge 2, [S^times : R^times] = q) (1 - frac(1, q)) h(S) m(S, O; O^times),$]
 其中内层求和遍历所有满足 $S supset.eq R$ 且 $[S^times : R^times] = q in bb(Z)_(ge 2)$ 的二次 $R$-代数 $S$，并且 $h(S) = \# Pic S$。]
 
 *证明.* 对每个满足 $[I] in Cls O$ 的序 $O_(L(I))$ 应用命题 30.8.5 并求和，得到
 $
 sum_([I] in Cls O) frac(1, w_I)
-= \# Cls O - m a s s(Cls O)
+= \# Cls O - op("mass")(Cls O)
 $
 $
 = frac(1, 2) sum_(q ge 2, [S^times : R^times] = q) (1 - frac(1, q)) sum_([I] in Cls O) m(S, O_(L(I)); O_(L(I))^times)
@@ -945,7 +945,7 @@ $ a + b + c + d = m $
 其中 $a,b,c,d in bb(Z)$。[提示：考虑赫尔维茨序中的单位 $(1-i-j-k)/2$。]]
 
 #exer("30.6")[将定理 30.1.5 特化到 $D=p$、$N=1$ 的情形如下。设 $B$ 是判别式为素数 $D=p$ 的定定 $bb(Q)$ 上四元数代数，$O subset B$ 是一个极大序（即等级 $M=1$ 的艾希勒序）。证明
-$op("card") Cls(O) = cases(1 & "若 " p = 2, 3, (p - 1)/12 & "若 " p equiv 1 (mod 12), (p + 7)/12 & "若 " p equiv 5 (mod 12), (p + 5)/12 & "若 " p equiv 7 (mod 12), (p + 13)/12 & "若 " p equiv 11 (mod 12))$。]
+$op("card") Cls(O) = cases(1 & "若 " p in {2, 3}, (p - 1)/12 & "若 " p equiv 1 (mod 12), (p + 7)/12 & "若 " p equiv 5 (mod 12), (p + 5)/12 & "若 " p equiv 7 (mod 12), (p + 13)/12 & "若 " p equiv 11 (mod 12))$。]
 
 #exer("30.7")[设 $R$ 是局部环，$O$ 是等级为 $p$ 的艾希勒 $R$-序（因此 $O$ 是遗传序，但不是极大序）。设 $K$ 是一个二次 $F$-代数，$S subset.eq K$ 是一个 $R$-序。证明
 $m(S,O;O^times) = emptyset$
@@ -953,7 +953,7 @@ $m(S,O;O^times) = emptyset$
 
 #exer("30.8")[设 $B$ 是判别式为 $D$ 的 $bb(Q)$ 上不定四元数代数，$O subset B$ 是一个艾希勒序。设 $S subset.eq K$ 是判别式为 $d_S = d f^2$ 的二次序，其中 $d$ 是基本判别式。
 
-(a) 假设 $O$ 是极大序。证明存在最优嵌入 $S arrow.r O$，当且仅当对所有 $p | D$，都有 $(K/p) ne 1$ 且 $p n o t i n f$。
+(a) 假设 $O$ 是极大序。证明存在最优嵌入 $S arrow.r O$，当且仅当对所有 $p | D$，都有 $(K/p) ne 1$ 且 $p in.not f$。
 
 (b) 假设 $O$ 是等级为 $M$ 的艾希勒序，并且（为简单起见）$N := D M$ 是奇数。证明存在最优嵌入 $S arrow.r O$，当且仅当以下条件成立：
 - 对所有 $p | D$，都有 $(K/p) ne 1$。
@@ -965,7 +965,7 @@ $m(S,O;O^times) = emptyset$
 
 #exer("30.9")[设 $F = bb(Q)(sqrt(d))$ 是判别式 $d > 0$ 的实二次域。证明存在 $q in {2,3}$ 使得 $[F(zeta_(2q)) : F] = 2$，当且仅当 $d = 5, 8, 12$。]
 
-#exer("30.10")[设 $R$ 是分式域为 $F$ 的整体环，$B$ 是 $F$ 上的四元数代数，且 $O,O' subset.eq B$ 是极大 $R$-序。设 $K subset.eq B$ 是 $B$ 中的二次 $F$-代数，并假设 $K c a p O = K c a p O'$；令 $S$ 为这个共同的、最优嵌入的二次 $R$-序。证明存在一个可逆分式 $S$-理想 $a subset.eq K$，使得 $O a = a O'$。[提示：该命题是局部的，因此取艾希勒序 $O c a p O'$ 和 $S$ 中的生成元 $gamma$，使其具有标准形式；证明存在 $mu_p in O^times cong op("GL")_2(R)$ 和 $alpha_p in S_p$，使得 $mu_p alpha_p = v a r p i_p$，其中 $v a r p i_p$ 生成正规化子。]]
+#exer("30.10")[设 $R$ 是分式域为 $F$ 的整体环，$B$ 是 $F$ 上的四元数代数，且 $O,O' subset.eq B$ 是极大 $R$-序。设 $K subset.eq B$ 是 $B$ 中的二次 $F$-代数，并假设 $K c a p O = K c a p O'$；令 $S$ 为这个共同的、最优嵌入的二次 $R$-序。证明存在一个可逆分式 $S$-理想 $a subset.eq K$，使得 $O a = a O'$。[提示：该命题是局部的，因此取艾希勒序 $O c a p O'$ 和 $S$ 中的生成元 $gamma$，使其具有标准形式；证明存在 $mu_p in O^times cong op("GL")_2(R)$ 和 $alpha_p in S_p$，使得 $mu_p alpha_p = pi.alt_p$，其中 $pi.alt_p$ 生成正规化子。]]
 
 #exer("30.11")[本题中，我们将以自包含的方式证明最优嵌入的局部—整体原理。[若要了解更精确的结果，请继续阅读第 31 章！]设 $F$ 是数域，整数环为 $R$。设 $B$ 是 $F$ 上的四元数代数，$O subset.eq B$ 是一个 $R$-序。设 $K$ 是二次 $F$-代数，$S subset.eq K$ 是一个 $R$-序。假设 $K arrow.r B$；等价地，由嵌入的局部—整体原理（命题 14.6.7），每个位 $v in P l F$ 都不在 $K$ 中分裂。
 

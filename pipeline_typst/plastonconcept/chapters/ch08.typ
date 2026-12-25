@@ -55,7 +55,7 @@
 
 为进一步理解控制局部塑性变形萌生行为的因素，我们采用具有不同晶体结构的多种材料的各类单晶体进行了系统分析。所有样品表面的垂直方向均取向为 $chevron.l 0 0 1 chevron.r$。图 8.3 给出了由 pop-in 载荷 $"P"_"c"$ 经式（8.3）计算得到的最大剪切应力 $tau_max$ 与刚度模量 $"G"$ 之间的关系，其中 $"G"$ 由卸载曲线计算得到的杨氏模量换算而来（Ohmura 等，2012）。对于所有被测材料，该关系均呈线性，且其系数接近 $1 "slash" 2 pi$。
 
-#figimg("8.3", [由突跳载荷 $"P"_"c"$ 按式 (8.3) 计算得到的最大剪切应力 $tau_max$ 与由卸载曲线计算得到的杨氏模量换算出的刚度模量 $"G"$ 之间的关系（Ohmura 等，2012）。转载自 [T. Ohmura, L. Zhang, K. Sekido and K. Tsuzaki: J. Mater. Res., 27 (2012), 1742–1749.]，经 Cambridge University Press 许可，版权所有 (2012)。], "/figures/fig_8_3.png", width: 58%)
+#figimg("8.3", [由突跳载荷 $"P"_"c"$ 按式 (8.3) 计算得到的最大剪切应力 $tau_max$ 与由卸载曲线计算得到的杨氏模量换算出的刚度模量 $"G"$ 之间的关系（Ohmura 等，2012）。转载自 [T. Ohmura, L. Zhang, K. Sekido and K. Tsuzaki: J. Mater. Res., 27 (2012), 1742–1749.]，经 Cambridge University Press 许可，版权所有 (2012)。], "/figures/fig_8_3.svg", width: 58%)
 
 另一方面，对完整晶体在滑移面上的摩擦应力进行公式化的模型之一可表示为
 
@@ -75,7 +75,7 @@
 
 样品为添加 Ti 的间隙原子（IF）钢，平均晶粒尺寸为数百微米。实验方法的细节见其他文献（Ohmura 等，2005）。压痕位置按两种方式设置：紧邻晶界上方，以及远离晶界的晶粒内部。图 8.4 给出了纳米压痕测量所得载荷–位移曲线的一个示例。在加载曲线上，晶界处（空心圆）与晶粒内部（实心点）均清晰出现了 pop-in 事件。图 8.5 给出了临界载荷 Pc 与 pop-in 深度 Δh 之间的关系。图中右下角插入了纳米压痕后样品表面的一个 SPM 图像示例，用以说明压痕确实形成于紧邻晶界上方。如图中所示，形成该晶界的两个晶粒分别命名为晶粒 1 和晶粒 2，各晶粒内部的数据被绘制为
 
-#figimg("8.4", [纳米压痕测量获得的载荷–位移曲线示例。加载曲线上，晶界（空心圆）与晶粒内部（实心点）均明显出现 pop-in 现象（Ohmura 等，2005）。转载自 [T. Ohmura, K. Tsuzaki and F. Yin: Mater. Trans., 46 (2005), 2026–2029.]，经 The Japan Institute of Metals and Materials 许可，版权所有 (2005)。], "/figures/fig_8_4.png", width: 62%)
+#figimg("8.4", [纳米压痕测量获得的载荷–位移曲线示例。加载曲线上，晶界（空心圆）与晶粒内部（实心点）均明显出现 pop-in 现象（Ohmura 等，2005）。转载自 [T. Ohmura, K. Tsuzaki and F. Yin: Mater. Trans., 46 (2005), 2026–2029.]，经 The Japan Institute of Metals and Materials 许可，版权所有 (2005)。], "/figures/fig_8_4.svg", width: 62%)
 
 #figimg("8.5", [临界载荷 $"P"_"c"$ 与弹出深度 $Delta "h"$ 之间的关系。图右下角插入了纳米压痕后样品表面的 SPM 图像示例，表明压痕标记确实正好形成于晶界正上方（Ohmura 等，2005）。转载自 [T. Ohmura, K. Tsuzaki and F. Yin: Mater. Trans., 46 (2005), 2026–2029.]，经 The Japan Institute of Metals and Materials 许可，版权 (2005)。], "/figures/fig_8_5.png", width: 57%)
 
@@ -95,15 +95,15 @@ Pc 在 100–600 μN 范围内分散的原因将在下文讨论。与上一节�
 
 图 8.6 给出了不同碳含量的 Fe–C 二元合金通过纳米压痕获得的典型载荷–位移曲线（Nakano 和 Ohmura，2020）。在所有加载过程中，均出现了由虚线箭头标示的位移突跳，即 pop-in（突跳）。如图 8.6 所示，发生 pop-in 的临界载荷 $"P"_"c"$ 随固溶碳浓度的增加而增大。
 
-#figimg("8.6", [所有样品的典型载荷–位移曲线（Nakano 和 Ohmura 2020）。转载自 [K. Nakano and T. Ohmura, J. Iron and Steel Inst. Japan, 106 (2020), 82–91.]，经日本钢铁协会许可，版权 (2020) 日本钢铁协会。], "/figures/fig_8_6.png", width: 83%)
+#figimg("8.6", [所有样品的典型载荷–位移曲线（Nakano 和 Ohmura 2020）。转载自 [K. Nakano and T. Ohmura, J. Iron and Steel Inst. Japan, 106 (2020), 82–91.]，经日本钢铁协会许可，版权 (2020) 日本钢铁协会。], "/figures/fig_8_6.svg", width: 83%)
 
 图 8.7 给出了将图 8.6 中的 $"P"_"c"$ 值代入式（8.3）所得的 $tau_max$ 与碳浓度之间的关系。数据点为平均值，误差棒为标准差（SD）。随着碳浓度的增加，$tau_max$ 和标准差均增大。
 
-#figimg("8.7", [溶质碳浓度与临界弹出载荷 $"P"_"c"$ 之间的关系（Nakano and Ohmura 2020）。转载自 [K. Nakano and T. Ohmura, J. Iron and Steel Inst. Japan, 106 (2020), 82–91.]，经 The Iron and Steel Institute of Japan 许可，版权 (2020)。], "/figures/fig_8_7.png", width: 63%)
+#figimg("8.7", [溶质碳浓度与临界弹出载荷 $"P"_"c"$ 之间的关系（Nakano and Ohmura 2020）。转载自 [K. Nakano and T. Ohmura, J. Iron and Steel Inst. Japan, 106 (2020), 82–91.]，经 The Iron and Steel Institute of Japan 许可，版权 (2020)。], "/figures/fig_8_7.svg", width: 63%)
 
 为厘清偏差的变化规律，图 8.8 给出了各试样的 $"P"_"c"$ 概率分布。在 0 C 和 3 C 条件下，$"P"_"c"$ 的分布近似高斯型，峰值位于约 350 μN 处。另一方面，在较高碳浓度下，约 350 μN 处的峰高降低，并在 500 μN 以上的较高载荷处出现另一个峰。此外，与 30 C 的情况相比，120 C 时峰位向较高载荷移动且峰宽增大。由于无论峰的位置如何，两个峰均呈高斯分布，因此 pop-in 现象受热激活过程控制。据此，即使固溶碳原子与之相关，热激活过程似乎仍是 pop-in 产生的主导因素。
 
-#figimg("8.8", [临界弹出载荷的频率（Nakano 和 Ohmura 2020）。转载自 [K. Nakano and T. Ohmura, J. Iron and Steel Inst. Japan, 106 (2020), 82–91.]，经日本钢铁协会许可，版权 (2020) 日本钢铁协会。], "/figures/fig_8_8.png", width: 63%)
+#figimg("8.8", [临界弹出载荷的频率（Nakano 和 Ohmura 2020）。转载自 [K. Nakano and T. Ohmura, J. Iron and Steel Inst. Japan, 106 (2020), 82–91.]，经日本钢铁协会许可，版权 (2020) 日本钢铁协会。], "/figures/fig_8_8.svg", width: 63%)
 
 基于位错形核机制，讨论固溶碳对 pop-in 现象的影响。如上所述，pop-in 现象对应于塑性变形的起始。我们此前（Zhang 和 Ohmura，2014）通过实验证明，pop-in 现象对应于无缺陷区域中位错的形核（详见 8.4 节）。Lorentz 等（2003）得出结论，位错的产生是剪切位错环的均匀形核，因为实验测得的 pop-in 处剪切应力与理想强度吻合良好。另一方面，Schuh 等（2005）从 pop-in 应力的概率分布函数求得了激活体积，并指出非均匀形核主导该事件，因为激活体积非常小，低于 1.0 $"b"^3$（$"b"$ 为伯格斯矢量的大小）。由于在两种情况下剪切位错环的产生均被视为基本过程，Sato 等（2019）利用有限温度下的分子动力学模拟对该过程进行了建模，结果表明 $tau_"max"$ 的温度依赖性与 W 和 Fe 的实验结果吻合良好。因此，实验与原子模拟表明，位错形核对于 pop-in（位移突发）的形成是必要的，且即使在存在固溶碳原子的情况下，热激活过程仍被认为是主导机制。由此，这些碳原子通过提高 $tau_"max"$ 来抑制该形核过程。关于该机制的详细模型将在后文进行描述。
 
@@ -219,13 +219,13 @@ $omega/rho >= 10^(-18) "wt%m"^2$
 
 其中 $"A"$ 为常数。图 8.16 给出了由应力–应变曲线得到的流变应力变化与由 TEM 图像得到的位错密度变化按式（8.16）拟合的结果。由该图可确定指数 $"m"$ 的值约为 7。根据文献（Stein 和 Low，1960），在 Fe-Si 合金中以刃型位错为主导时，通过实验确定剪切应力与迁移率之间关系所得到的 $"m"$ 值约为 40，比图 8.16 所示结果大 6 倍。这归因于 bcc 中螺型位错的迁移率低于刃型位错的迁移率，这与我们对螺型位错迁移率的认识一致。此外，对应力指数 $"m"$ 的取值讨论如下。在式（8.15）中，在位错密度恒定的条件下，应变速率与应力之间的关系可表示为：
 
-#figimg("8.16", [由式 (8.16) 对由应力–应变曲线得到的流变应力变化与由 TEM 图像得到的位错密度进行拟合的结果（Zhang et al. 2014）。转载自 [L. Zhang, N. Sekido and T. Ohmura: Mater. Sci. Eng., A611 (2014), 188–193.]，经 Elsevier 许可，版权所有 (2014)。], "/figures/fig_8_16.png", width: 62%)
+#figimg("8.16", [由式 (8.16) 对由应力–应变曲线得到的流变应力变化与由 TEM 图像得到的位错密度进行拟合的结果（Zhang et al. 2014）。转载自 [L. Zhang, N. Sekido and T. Ohmura: Mater. Sci. Eng., A611 (2014), 188–193.]，经 Elsevier 许可，版权所有 (2014)。], "/figures/fig_8_16.svg", width: 62%)
 
 #eqn("8.17")[$ (partial ln dot(gamma))/(partial tau) = "m"/tau . $]
 
 另一方面，图 8.17 给出了纯铁单晶屈服应力及其应变率依赖性的结果（Aono 等，1981）。室温下的屈服应力及其应变率依赖性可分别读取为 20 MPa 和 3 MPa。将它们代入式（8.17），计算得到 $"m"$ 值约为 7。值得注意的是，该值与由图 8.16 所示曲线得到的值吻合良好。这些结果是 Johnston–Gilman 模型的首次实时验证，该模型表达了位错密度与流变应力之间的关系；可以说，借助新的观测与分析技术，位错行为与力学响应之间关系的基本过程得到了深入探究。
 
-#figimg("8.17", [纯铁单晶屈服应力结果及其应变速率依赖性（Aono 等，1981）。转载自 [Y. Aono, E. Kuramoto and K. Kitajima: Rep. Res. Inst. Appl. Mechanics, Kyu-shu Univ. XXIX, (1981), 127.]，经九州大学应用力学研究所许可，版权 (1981) 归九州大学应用力学研究所所有。], "/figures/fig_8_17.png", width: 63%)
+#figimg("8.17", [纯铁单晶屈服应力结果及其应变速率依赖性（Aono 等，1981）。转载自 [Y. Aono, E. Kuramoto and K. Kitajima: Rep. Res. Inst. Appl. Mechanics, Kyu-shu Univ. XXIX, (1981), 127.]，经九州大学应用力学研究所许可，版权 (1981) 归九州大学应用力学研究所所有。], "/figures/fig_8_17.svg", width: 63%)
 
 == 8.4.3 相变诱发的塑性
 
@@ -255,11 +255,11 @@ $omega/rho >= 10^(-18) "wt%m"^2$
 
 图 8.18a–c 给出了在 1、4 和 8 mN 峰值载荷下纳米压痕试验得到的典型 P–h 曲线。在 P–h 曲线上可观察到突然的位移突跳，称为 pop-in（突跳），如图中左上角的插图所示。首次 pop-in 发生时的临界载荷记为 Pc，相应的突跳深度记为 h。三幅图中的虚线对应由式（8.1）计算得到的曲线，计算时取 $"E"^* = 200 "GPa"$、$"R"_"i" = 230 "nm"$。Pc 以下的实验数据与计算曲线吻合，表明 Pc 以下为纯弹性变形。图 8.18d–f 分别给出了由图 8.18a–c 计算得到的 P/h–h 图。如图 8.18d–f 所示，在 1 mN 以下发生首次 pop-in 之后，塑性变形早期的 P/h–h 图斜率约为 0.06 μN/nm²。如图 8.18e、f 所示，当载荷进一步增加至 4 和 8 mN 时，斜率约为 0.10 μN/nm²。推测 P/h–h 曲线上的这种斜率变化是主导变形模式发生改变的结果。
 
-#figimg("8.18", [峰值载荷为 a 1 mN、b 4 mN 和 c 8 mN 时通过纳米压痕获得的 $"P"$–$"h"$ 曲线。首次 pop-in 后的 $"P"$–$"h"$ 曲线 (a)、(b) 和 (c) 分别转换为 d 1 mN、e 4 mN 和 f 8 mN 的 $"P"/"h"$ 对 $"h"$ 曲线（Sekido et al. 2011b）。转载自 [K. Sekido, T. Ohmura, T. Sawaguchi, M. Koyama, H.W. Park and K. Tsuzaki: Scripta Mater., 65 (2011), 942–945.]，经 Elsevier 许可，版权所有 (2011)], "/figures/fig_8_18.png", width: 95%)
+#figimg("8.18", [峰值载荷为 a 1 mN、b 4 mN 和 c 8 mN 时通过纳米压痕获得的 $"P"$–$"h"$ 曲线。首次 pop-in 后的 $"P"$–$"h"$ 曲线 (a)、(b) 和 (c) 分别转换为 d 1 mN、e 4 mN 和 f 8 mN 的 $"P"/"h"$ 对 $"h"$ 曲线（Sekido et al. 2011b）。转载自 [K. Sekido, T. Ohmura, T. Sawaguchi, M. Koyama, H.W. Park and K. Tsuzaki: Scripta Mater., 65 (2011), 942–945.]，经 Elsevier 许可，版权所有 (2011)], "/figures/fig_8_18.svg", width: 95%)
 
 SPM 观察表明，应力诱发的 ε-马氏体相变是纳米压痕过程中塑性变形早期阶段占主导地位的变形模式（Sekido 等，2011b）。图 8.19 给出了首次 pop-in 时的临界载荷 Pc 与相应突进深度 Δh 之间的关系。为便于比较，图中还给出了 Fe-33Ni 钢（FCC）和添加 Ti 的 IF 钢（BCC）的结果。该图表明，在等效 Pc 值下，本合金的 Δh 值显著小于 IF 钢和 Fe–Ni 钢中的 Δh 值。已有研究表明，Pc 和 Δh 与它们的杨氏模量密切相关（Ohmura 和 Tsuzaki，2007b）；然而，本合金的杨氏模量与 IF 钢和 Fe–Ni 钢相当，这表明较小的 Δh 值不能归因于弹性性质。需要注意的是，本合金在较低载荷下即表现出应力诱发的 ε-马氏体相变（Otsuka 等，（1990），而在 IF 钢与 Fe–Ni 钢中，至少在宏观尺度上，滑移变形已被确认为主导变形模式。因此，较小的 Δh 源于本合金中起作用的变形模式，即应力诱导 ε-马氏体相变。采用 Shibutani 等（Shibutani 等，2007）提出的几何必需（GN）位错环模型，偏移深度 Δh 可表示为
 
-#figimg("8.19", [首次弹出（pop-in）的 $"P"_"c"$ 与 $Delta "h"$ 之间的关系（Sekido 等，2011b）。转载自 [Ohmura, T. Sawaguchi, M. Koyama, H.W. Park and K. Tsuzaki: Scripta Mater., 65 (2011), 942–945.]，经 Elsevier 许可，版权所有 (2011)。], "/figures/fig_8_19.png", width: 38%)
+#figimg("8.19", [首次弹出（pop-in）的 $"P"_"c"$ 与 $Delta "h"$ 之间的关系（Sekido 等，2011b）。转载自 [Ohmura, T. Sawaguchi, M. Koyama, H.W. Park and K. Tsuzaki: Scripta Mater., 65 (2011), 942–945.]，经 Elsevier 许可，版权所有 (2011)。], "/figures/fig_8_19.svg", width: 38%)
 
 #eqn("8.23")[$ Delta "h" = "n" "b", $]
 
@@ -271,15 +271,15 @@ SPM 观察表明，应力诱发的 ε-马氏体相变是纳米压痕过程中塑
 
 #figimg("8.20", [a 相图和 b SPM 图像，显示压痕标记位于晶粒尺寸较小（1.55 $mu$m）的残余奥氏体晶粒中的位置，由虚线三角形标出。c、d 中等晶粒尺寸 2.76 $mu$m，由虚线四边形标出；e、f 较大晶粒尺寸 5.38 $mu$m，由虚线三角形标出（Man et al. 2019）。转载自 [T. Man, T. Ohmura and Y. Tomota: ISIJ Int., 59 (2019), 559–566.]，经 The Iron and Steel Institute of Japan 许可，版权 (2019)。], "/figures/fig_8_20.png", width: 83%)
 
-#figimg("8.21", [对应于图 8.6 中所示尺寸分别为 a 1.55 μm、b 2.76 μm、c 5.38 μm 的三个晶粒的 $"P"/"h"$ 与 $"h"$ 关系图。所有图均呈现 I（蓝色）和 II（绿色）两个阶段（Man et al. 2019）。转载自 [T. Man, T. Ohmura and Y. Tomota: ISIJ Int., 59 (2019), 559–566.]，经 The Iron and Steel Institute of Japan 许可，版权 (2019)。], "/figures/fig_8_21.png", width: 63%)
+#figimg("8.21", [对应于图 8.6 中所示尺寸分别为 a 1.55 μm、b 2.76 μm、c 5.38 μm 的三个晶粒的 $"P"/"h"$ 与 $"h"$ 关系图。所有图均呈现 I（蓝色）和 II（绿色）两个阶段（Man et al. 2019）。转载自 [T. Man, T. Ohmura and Y. Tomota: ISIJ Int., 59 (2019), 559–566.]，经 The Iron and Steel Institute of Japan 许可，版权 (2019)。], "/figures/fig_8_21.svg", width: 63%)
 
-#figimg("8.22", [(a) 第 I 阶段的斜率 $"a"$ 和 (b) 转变载荷 $"P"_"t"$ 随残余奥氏体相晶粒尺寸 $"D"$ 的变化关系（Man et al. 2019）。转载自 [T. Man, T. Ohmura and Y. Tomota: ISIJ Int., 59 (2019), 559–566.]，经日本钢铁协会（The Iron and Steel Institute of Japan）许可，版权 (2019)。], "/figures/fig_8_22.png", width: 63%)
+#figimg("8.22", [(a) 第 I 阶段的斜率 $"a"$ 和 (b) 转变载荷 $"P"_"t"$ 随残余奥氏体相晶粒尺寸 $"D"$ 的变化关系（Man et al. 2019）。转载自 [T. Man, T. Ohmura and Y. Tomota: ISIJ Int., 59 (2019), 559–566.]，经日本钢铁协会（The Iron and Steel Institute of Japan）许可，版权 (2019)。], "/figures/fig_8_22.svg", width: 63%)
 
 采用纳米压痕与透射电子显微镜相结合的方法，表征了 Fe–Ni 钢中界面对亚稳奥氏体（γ）力学稳定性的影响（Man 等，2020）。图 8.23a、c 给出了纳米压痕试验后绘制的相图，其中红色和绿色分别表示 γ 和 α’。图 8.23b、d 给出了相应的图像质量（Image Quality）图。峰值载荷为 2000 μN 的纳米压痕试验在 γ 晶粒内部、γ/γ 晶界附近以及 γ/α’ 界面处进行。如图 8.23b、d 所示，γ 晶粒内部、γ/γ 晶界附近以及 γ/α’ 界面处的压痕分别用粉色、橙色和蓝色圆圈及箭头标出。图 8.24 给出了 Fe-27Ni 中亚稳 γ 与 Fe-30Ni 中稳定 γ 在阶段 I 的 $"P"/"h" - "h"$ 曲线上斜率 $"a"$ 的平均值以及 $"P"_"t"$ 的曲线图。图中包含 γ 晶粒内部、γ/γ 晶界以及 γ/α’ 界面的结果，分别用矩形、圆形和菱形表示。在每种情况下，误差棒均基于全部数据的标准差（SD）计算得到。结果表明，对于亚稳 γ，阶段 I 的斜率 a 平均值和 Pt 平均值依次在 γ/α’ 界面、γ/γ 晶界和 γ 晶粒内部呈降低趋势。此外，Fe-27Ni 中亚稳 γ 阶段 I 的 γ 晶粒内部 a 值平均斜率（0.013 μN/nm²）低于 Fe-30Ni 中稳定 γ 塑性变形阶段的对应值（0.025 μN/nm²）。另外，Fe-27Ni 中亚稳 γ 的 γ/γ 晶界与 γ 晶粒内部之间的平均斜率差值（0.012 μN/nm²）高于 Fe-30Ni 中稳定 γ 的对应差值（0.004 μN/nm²）。γ/γ 晶界与 γ/α’ 界面的第 I 阶段斜率 a 平均值和 Pt 均高于 γ 晶粒内部，表明晶界对马氏体相变的阻力高于 γ 晶粒内部。此外，γ/α’ 界面的第 I 阶段斜率 a 平均值和 Pt 高于 γ/γ 晶界，说明 γ/α’ 界面的约束效应强于 γ/γ 晶界，因为 α’ 的硬度高于 γ。
 
 #figimg("8.23", [a、c 相图，其中红色表示奥氏体（$gamma$），绿色表示马氏体（$alpha'$）；b、d 为峰值载荷 2000 μN 纳米压痕试验后拍摄的 IQ 图。在 Fe-27Ni-H 中 $gamma$ 晶粒内部及 $gamma$/$gamma$ 晶界附近的压痕标记，以及在 Fe-27Ni-S 中 $gamma$/$alpha'$ 界面附近的压痕标记，分别由 (b) 和 (d) 中的粉色、橙色和蓝色圆圈及箭头标出（Man et al. 2020）。转载自 [T. Man, T. Ohmura and Y. Tomota: Mater. Today Comm., 23 (2020), 100896]，经 Elsevier 许可，版权所有 (2020)], "/figures/fig_8_23.png", width: 95%)
 
-#figimg("8.24", [Fe-27Ni-H 和 Fe-27Ni-S 中亚稳 $gamma$ 相第 I 阶段斜率 $"a"$ 与 $"P"_"t"$ 的平均值，以及 Fe-30Ni 中稳定 $gamma$ 相塑性变形阶段斜率 $"a"$ 的图。其中 $gamma$ 晶粒内部、$gamma$/$gamma$ 晶界和 $gamma$/$alpha'$ 界面分别用矩形、圆形和菱形表示。误差棒根据每种情况下全部数据的标准差计算得出（Man et al. 2020）。转载自 [T. Man, T. Ohmura and Y. Tomota: Mater. Today Comm., 23 (2020), 100896]，经 Elsevier 许可，版权所有 (2020)。], "/figures/fig_8_24.png", width: 63%)
+#figimg("8.24", [Fe-27Ni-H 和 Fe-27Ni-S 中亚稳 $gamma$ 相第 I 阶段斜率 $"a"$ 与 $"P"_"t"$ 的平均值，以及 Fe-30Ni 中稳定 $gamma$ 相塑性变形阶段斜率 $"a"$ 的图。其中 $gamma$ 晶粒内部、$gamma$/$gamma$ 晶界和 $gamma$/$alpha'$ 界面分别用矩形、圆形和菱形表示。误差棒根据每种情况下全部数据的标准差计算得出（Man et al. 2020）。转载自 [T. Man, T. Ohmura and Y. Tomota: Mater. Today Comm., 23 (2020), 100896]，经 Elsevier 许可，版权所有 (2020)。], "/figures/fig_8_24.svg", width: 63%)
 
 == 8.5 小结
 

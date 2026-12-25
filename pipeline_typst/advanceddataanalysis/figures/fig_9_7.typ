@@ -1,0 +1,55 @@
+// 图 9.7：根泛化误差随样本量 n 的变化（实线与虚线为两种估计/拟合，灰线为渐近噪声水平）
+// AI 手写 CeTZ 矢量重绘：坐标沿用原图像素（左上为原点，y 向下），便于逐点核对原图
+#import "@preview/cetz:0.5.3": canvas, draw
+
+#set page(width: 13cm, height: 11.83cm, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
+
+#let u = 13cm / 809
+#let P(x, y) = (x * u, -y * u)   // 像素坐标 → 画布坐标
+#let ink = rgb("#000000")
+#let gray = rgb("#7f7f7f")
+#let blue = rgb("#0000ff")
+#let red = rgb("#ff0000")
+#let white = rgb("#ffffff")
+
+#context canvas({
+  // 满幅白色底板，固定包围盒
+  draw.rect(P(0, 0), P(809, 736), fill: white, stroke: none)
+  draw.rect(P(106, 9), P(800, 629), fill: none, stroke: (paint: ink, thickness: 1.2pt))
+  draw.line(P(132, 629), P(132, 636), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(132, 641), anchor: "north", text(size: 10pt, fill: ink)[5])
+  draw.line(P(216, 629), P(216, 636), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(216, 641), anchor: "north", text(size: 10pt, fill: ink)[10])
+  draw.line(P(300, 629), P(300, 636), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(300, 641), anchor: "north", text(size: 10pt, fill: ink)[20])
+  draw.line(P(411, 629), P(411, 636), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(411, 641), anchor: "north", text(size: 10pt, fill: ink)[50])
+  draw.line(P(495, 629), P(495, 636), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(495, 641), anchor: "north", text(size: 10pt, fill: ink)[100])
+  draw.line(P(579, 629), P(579, 636), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(579, 641), anchor: "north", text(size: 10pt, fill: ink)[200])
+  draw.line(P(690, 629), P(690, 636), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(690, 641), anchor: "north", text(size: 10pt, fill: ink)[500])
+  draw.line(P(774, 629), P(774, 636), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(774, 641), anchor: "north", text(size: 10pt, fill: ink)[1000])
+  draw.line(P(99, 71), P(106, 71), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(96, 71), anchor: "east", text(size: 10pt, fill: ink, [0.21]))
+  draw.line(P(99, 150), P(106, 150), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(96, 150), anchor: "east", text(size: 10pt, fill: ink, [0.20]))
+  draw.line(P(99, 232), P(106, 232), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(96, 232), anchor: "east", text(size: 10pt, fill: ink, [0.19]))
+  draw.line(P(99, 319), P(106, 319), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(96, 319), anchor: "east", text(size: 10pt, fill: ink, [0.18]))
+  draw.line(P(99, 411), P(106, 411), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(96, 411), anchor: "east", text(size: 10pt, fill: ink, [0.17]))
+  draw.line(P(99, 509), P(106, 509), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(96, 509), anchor: "east", text(size: 10pt, fill: ink, [0.16]))
+  draw.line(P(99, 612), P(106, 612), stroke: (paint: ink, thickness: 1.2pt))
+  draw.content(P(96, 612), anchor: "east", text(size: 10pt, fill: ink, [0.15]))
+  draw.content(P(453.0, 690), anchor: "north", text(size: 11pt, fill: ink)[n])
+  draw.content(P(34, 319.0), anchor: "center", text(size: 11pt, fill: ink, rotate(-90deg, reflow: true)[泛化误差均方根]))
+  draw.line(P(106, 601.7), P(800, 601.7), stroke: (paint: gray, thickness: 1.2pt))
+  draw.line(P(132, 90), P(180, 300), P(260, 470), P(320, 590), P(411, 610), P(800, 610), stroke: (paint: ink, thickness: 1.2pt, dash: "dashed"))
+  draw.line(P(132, 100), P(150, 250), P(175, 450), P(210, 560), P(250, 600), P(300, 610), P(411, 610), P(800, 610), stroke: (paint: ink, thickness: 1.3pt))
+})

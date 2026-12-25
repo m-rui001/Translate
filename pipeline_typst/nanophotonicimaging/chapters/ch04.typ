@@ -17,7 +17,7 @@
 
 #eqn("4.1")[$ EE[Y(A times I)] = integral_I integral_A lambda(y, t) dif y dif t. $]
 
-注意这包括所有探测到的光子，也包含所有背景贡献。始终假设 $lambda >= 0$，确保 (4.1) 中积分有定义（但可能为 $oo$）。
+#noind[注意这包括所有探测到的光子，也包含所有背景贡献。始终假设 $lambda >= 0$，确保 (4.1) 中积分有定义（但可能为 $oo$）。]
 
 全章讨论取决于物理测量装置的观测 $Y$ 分布统计模型。假设 $lambda$ 已知，因为推导或估计 $lambda$ 及/或由 $lambda$（隐式）描述的其他模型参数是其他章节的主题（见第 5 章或第 11 章）。
 
@@ -41,17 +41,17 @@
 
 #eqn("4.1b")[$ PP[X = j] = (mu^j)/(j!) exp(-mu), quad j in NN_0. $]
 
-记 $X tilde cal(P)(mu)$。以下关于点过程的基本定理解释了为何建模光子计数时泊松分布常出现：
+#noind[记 $X tilde cal(P)(mu)$。以下关于点过程的基本定理解释了为何建模光子计数时泊松分布常出现：]
 
 *定理 4.1*　假设观测到随机数 $N$ 个光子，到达时间为随机 $0 <= t_1 < dots < t_N <= T$，使得：(a) 对任意互不相交区间 $I_1, dots, I_n subset [0, T]$，对应 $I_i$ 期间观测光子数的随机变量 $sum_(1 <= k <= N) 1_(t_k in I_i)$（$1 <= i <= n$）独立；(b) 存在 $[0, T]$ 上可积函数 $mu$，使对任意 $0 <= a < b <= T$ 有
 
 #eqn("4.1c")[$ EE[sum_(1 <= k <= N) 1_(a <= t_k <= b)] = integral_a^b mu(t) dif t. $]
 
-则在所有 $0 <= a < b <= T$ 下，时间 $a$ 与 $b$ 之间观测光子数服从参数为 $integral_a^b mu(t) dif t$ 的泊松分布：
+#noind[则在所有 $0 <= a < b <= T$ 下，时间 $a$ 与 $b$ 之间观测光子数服从参数为 $integral_a^b mu(t) dif t$ 的泊松分布：]
 
 #eqn("4.1d")[$ sum_(1 <= k <= N) 1_(a <= t_k <= b) tilde cal(P)(integral_a^b mu(t) dif t). $]
 
-证明见 [13, 定理 1.11.8]。在概率论意义上，该定理表明：若上述假设满足，点过程 $X := sum_(i=1)^N delta_(t_i)$（$delta_t$ 为 $t$ 处狄拉克测度）是强度为 $mu$ 的泊松点过程。
+#noind[证明见 [13, 定理 1.11.8]。在概率论意义上，该定理表明：若上述假设满足，点过程 $X := sum_(i=1)^N delta_(t_i)$（$delta_t$ 为 $t$ 处狄拉克测度）是强度为 $mu$ 的泊松点过程。]
 
 讨论这些假设。条件 (b) 是整个建模过程 (4.1) 的基础，似普遍成立。条件 (a) 中到达时间的时间独立更关键，但在光子来自高强度源的许多成像模式（包括相干 X 射线成像）中（至少近似）合理。不过若光子来自荧光标记，隐藏内部态、不同荧光团在小时间与空间尺度上的能量转移（如 FRET）或探测器死时间都可能破坏时间独立性。
 
@@ -61,7 +61,7 @@
 
 #eqn("4.2")[$ Y_(x,t) tilde cal(P)(integral_0^t integral_(B_x) lambda(y, tau) dif y dif tau), quad x in Xi, t in [0, T] $]
 
-对某强度函数 $lambda >= 0$ 成立。
+#noind[对某强度函数 $lambda >= 0$ 成立。]
 
 这是许多覆盖不同应用的流行模型的基础，例如 PET（见 Vardi 等 [9]）、天文学与荧光显微术（见 Bertero 等 [7] 或 Hohage 与 Werner [12]），或 Snyder 等 [14, 15] 对 CCD 相机的更精细模型。
 
@@ -69,11 +69,11 @@
 
 #eqn("4.3")[$ Y_(x,t) = sum_(i=1)^(Y_(x,t)) X_i, $]
 
-其中伯努利随机变量 $X_i$ 成功概率 $eta_i in [0, 1]$，每个 $X_i$ 指示第 $i$ 个光子是否被探测。若进一步每个光子的稀疏化独立同分布，即 $X_i tilde cal(B)(1, eta)$，则泊松律 (4.2) 中只有参数改变，分布结构不变。更准确地说，此时有（见附录）
+#noind[其中伯努利随机变量 $X_i$ 成功概率 $eta_i in [0, 1]$，每个 $X_i$ 指示第 $i$ 个光子是否被探测。若进一步每个光子的稀疏化独立同分布，即 $X_i tilde cal(B)(1, eta)$，则泊松律 (4.2) 中只有参数改变，分布结构不变。更准确地说，此时有（见附录）]
 
 #eqn("4.3b")[$ Y_(x,t) tilde cal(P)(eta integral_0^t integral_(B_x) lambda(y, tau) dif y dif tau). $]
 
-因此，只要稀疏化对每个光子独立，探测器不完美性可视为用效率因子 $eta in (0, 1]$ 缩放潜在光子强度 $lambda$。与图 4.1 一致，以下可假设建模 $lambda$ 时所有造成稀疏化的物理过程都已处理。
+#noind[因此，只要稀疏化对每个光子独立，探测器不完美性可视为用效率因子 $eta in (0, 1]$ 缩放潜在光子强度 $lambda$。与图 4.1 一致，以下可假设建模 $lambda$ 时所有造成稀疏化的物理过程都已处理。]
 
 除这种独立稀疏化外，许多成像模式中另一个重要问题是所用探测器的死时间 $Delta t$。死时间依探测器类型差异很大，但通常在纳秒范围。若光子在时刻 $t in [0, T)$ 到达，探测器只能记录在 $t + Delta t$ 之后到达的下一个光子。注意只要 $Delta t > 0$，整个测量期间最多探测 $T\/Delta t$ 个光子，这与 (4.2) 矛盾，因为此时 $PP(Y_(x,T) > T\/Delta t) = 0$。对探测光子总数的这种上限会关键性地改变分布，例如可由附录中证明的以下事实看出：
 
@@ -81,7 +81,7 @@
 
 #eqn("4.3c")[$ p_i = (integral_(I_i) integral_(B_x) lambda(y, tau) dif y dif tau)/(integral_0^T integral_(B_x) lambda(y, tau) dif y dif tau). $]
 
-换言之，定理 4.2 表明：给定总光子数后，单个光子的到达时间行为像强度为 $tau -> integral_(B_x) lambda(y, tau) dif y$ 的伯努利过程。这说明对总光子数取条件会在不同时间区间计数之间引入依赖结构。因此若 $Delta t$ 不可忽略，时间独立性不再成立，泊松律受损，需要不同建模方法。
+#noind[换言之，定理 4.2 表明：给定总光子数后，单个光子的到达时间行为像强度为 $tau -> integral_(B_x) lambda(y, tau) dif y$ 的伯努利过程。这说明对总光子数取条件会在不同时间区间计数之间引入依赖结构。因此若 $Delta t$ 不可忽略，时间独立性不再成立，泊松律受损，需要不同建模方法。]
 
 #figfile("4.2", [探测器界面处的统计光子稀疏化：到达探测平面的光子可因多种原因未被探测，例如未能释放光电子、错过探测器箱灵敏区，或在先前记录光子造成的死时间内到达。], width: 86%)
 
@@ -93,11 +93,11 @@
 
 #eqn("4.4")[$ Y_(x,i) tilde cal(B)(1, p_(x,i)), $]
 
-成功概率
+#noind[成功概率]
 
 #eqn("4.5")[$ p_(x,i) approx integral_(I_i) integral_(B_x) lambda(y, tau) dif y dif tau. $]
 
-如前所述，探测器几乎不会计数所有到达光子，造成 (4.3) 中的统计稀疏化。若稀疏化与光子到达独立，则得 $Y_(x,i) tilde cal(B)(1, eta dot p_(x,i))$，其中 $eta$ 为入射光子被探测概率；这立即由 $X dot Z tilde cal(B)(1, p p')$ 得出（若 $X tilde cal(B)(1, p)$ 与 $Z tilde cal(B)(1, p')$ 独立）。
+#noind[如前所述，探测器几乎不会计数所有到达光子，造成 (4.3) 中的统计稀疏化。若稀疏化与光子到达独立，则得 $Y_(x,i) tilde cal(B)(1, eta dot p_(x,i))$，其中 $eta$ 为入射光子被探测概率；这立即由 $X dot Z tilde cal(B)(1, p p')$ 得出（若 $X tilde cal(B)(1, p)$ 与 $Z tilde cal(B)(1, p')$ 独立）。]
 
 许多成像装置难以存储整个时间序列 $Y_(x,i)$（如内存限制）。例子包括共聚焦、STED 或 4Pi 荧光显微装置，或相干 X 射线成像，其中短时间观测到数百万光子，需要不合理精细的时间离散化。但其他例子如 SMS 显微术，时间结构可能重要（例如调整时间漂移，见 [16, 17]），因而须使用上述模型的大部分数据。若时间依赖性不太重要，只需在比 $delta$ 大的某区间 $I subset [0, T]$ 内计数光子到达，即考虑 $Y_(x,I) := sum_(I_i subset I) Y_(x,i)$。$Y_(x,I)$ 的分布强烈依赖 $Y_(x,i)$ 的时间依赖结构。若它们独立且所有 $1 <= i <= n$ 有 $p_(x,i) equiv p_x$，则得二项模型：
 
@@ -105,7 +105,7 @@
 
 #eqn("4.6")[$ Y_(x,I) tilde cal(B)("#" {I_i subset I}, p_x) $]
 
-其中所有 $1 <= i <= n$ 有 $p_(x,i) equiv p_x$，且 $p_(x,i)$ 如 (4.5)。
+#noind[其中所有 $1 <= i <= n$ 有 $p_(x,i) equiv p_x$，且 $p_(x,i)$ 如 (4.5)。]
 
 注意若对稀疏化观测 $Y_(x,i)$ 类似处理，得 $Y_(x,I) tilde cal(B)("#" {I_i subset I}, eta p_x)$，即 (4.6) 的典范稀疏化，见 [18]。$Y_(x,i)$ 的独立性与光子源密切相关，如上讨论。若 $epsilon >= Delta t$，探测器死时间不再影响时间依赖结构。第二个假设 $p_(x,i) equiv p_x$ 等价于潜在光子源平稳，这也取决于成像模式；例如若冻干样品成像足够快，该假设合理。
 
@@ -119,7 +119,7 @@
 
 #eqn("4.7")[$ sum_(k=0)^oo |PP[X = k] - (lambda_m^k)/(k!) exp(-lambda_m)| <= 2 sum_(i=1)^m (log(1 - q_i))^2. $]
 
-教材式证明见 [20, 定理 5.1]。图 4.3 可视化小数定律。注意 (4.7) 右端界可用 $log(1 - x) <= -x$ 简化，结果为 $sum_(i=1)^m q_i^2$。另见 [21, 命题 4.3 与 4.4]，其中给出左端用 $k$ 上确界而非求和的界。定理 4.3 可以更差上界为代价推广到相依伯努利随机变量，见 [20, 定理 5.5]。
+#noind[教材式证明见 [20, 定理 5.1]。图 4.3 可视化小数定律。注意 (4.7) 右端界可用 $log(1 - x) <= -x$ 简化，结果为 $sum_(i=1)^m q_i^2$。另见 [21, 命题 4.3 与 4.4]，其中给出左端用 $k$ 上确界而非求和的界。定理 4.3 可以更差上界为代价推广到相依伯努利随机变量，见 [20, 定理 5.5]。]
 
 该定律的经典例子是所有 $1 <= i <= m$ 有 $q_i equiv q_m$，且 $q_m dot m$ 收敛到某 $lambda > 0$，即 $q_m tilde 1\/m$。此时对小 $x$ 用 $log(1 - x) approx -x$，得 $lambda_m approx m q_m -> lambda$，且 $2 sum_(i=1)^m (log(1 - q_i))^2 approx 2 sum_(i=1)^m q_i^2 = 2 m q_m^2 tilde 1\/m -> 0$（$m -> oo$），即 $X$ 的二项分布快速收敛到参数 $lambda$ 的泊松分布。
 
@@ -129,11 +129,11 @@
 
 #eqn("4.7b")[$ p_(x,i) approx integral_(I_i) integral_(B_x) lambda(y, tau) dif y dif tau $]
 
-的二项随机变量，这里用了观测到一个以上光子的概率接近 0。因此若记 $I_m$ 中最大时间为 $t_m$，再次用 $log(1 - x) approx -x$，则直到 $t_m$ 观测的光子数近似泊松分布，参数 $lambda_(x,m) = p_(x,1) + dots + p_(x,m) approx integral_0^(t_m) integral_(B_x) lambda(y, tau) dif y dif tau$（忽略等待时间）。这与 (4.2) 良好一致。按 (4.7)，该近似误差界为
+#noind[的二项随机变量，这里用了观测到一个以上光子的概率接近 0。因此若记 $I_m$ 中最大时间为 $t_m$，再次用 $log(1 - x) approx -x$，则直到 $t_m$ 观测的光子数近似泊松分布，参数 $lambda_(x,m) = p_(x,1) + dots + p_(x,m) approx integral_0^(t_m) integral_(B_x) lambda(y, tau) dif y dif tau$（忽略等待时间）。这与 (4.2) 良好一致。按 (4.7)，该近似误差界为]
 
 #eqn("4.7c")[$ 2 sum_(i=1)^m (log(1 - p_(x,i)))^2 <= 2 lambda_(x,m) max_(1 <= i <= m) p_(x,i) <= C max_(1 <= i <= m) |I_i|, $]
 
-表明只要时间离散足够细它就有效。
+#noind[表明只要时间离散足够细它就有效。]
 
 #figfile("4.3", [小数定律。a：50 个 $q_i = 0.1$ 的伯努利变量之和的概率及相应泊松近似 $lambda = -50 log(0.9) approx 5$。b：随 $m$ 增大、$q_i := 5\/m$ 时定理 4.3 中 (4.7) 左端及相应上界（右端）。], width: 86%)
 
@@ -145,23 +145,23 @@
 
 #eqn("4.8")[$ (Y_x - n p_x)/sqrt(n p_x (1 - p_x)) -> Z quad "当" n -> oo $]
 
-依分布收敛，其中 $Z tilde cal(N)(0, 1)$ 服从标准正态分布。注意 $(Y_x - n p_x)\/sqrt(n p_x (1 - p_x))$ 正是总计数 $Y_x$ 的中心化标准化版本。这表明若 $n$ 足够大，$Y_x$ 的分布可用均值 $n p_x$、方差 $n p_x (1 - p_x)$ 的高斯分布近似。这给出第一个高斯模型：
+#noind[依分布收敛，其中 $Z tilde cal(N)(0, 1)$ 服从标准正态分布。注意 $(Y_x - n p_x)\/sqrt(n p_x (1 - p_x))$ 正是总计数 $Y_x$ 的中心化标准化版本。这表明若 $n$ 足够大，$Y_x$ 的分布可用均值 $n p_x$、方差 $n p_x (1 - p_x)$ 的高斯分布近似。这给出第一个高斯模型：]
 
 *高斯模型 I*　对每个 $x in Xi$，直到时间 $T$ 在中心 $x$ 的箱中观测光子数为
 
 #eqn("4.9")[$ Y_x tilde cal(N)(n p_x, n p_x (1 - p_x)) $]
 
-其中 $n = n(T) tilde T\/delta$，$delta$ 为各时间帧长度。
+#noind[其中 $n = n(T) tilde T\/delta$，$delta$ 为各时间帧长度。]
 
 (4.8) 的收敛速度可更精确。例如 Berry–Esseen 定理的特殊情形给出
 
 #eqn("4.10")[$ sup_(y in RR) |PP[(Y_x - n p_x)/sqrt(n p_x (1 - p_x)) <= y] - Phi(y)| < (sqrt(10) + 3)/(6 sqrt(2 pi)) (p_x^2 + (1 - p_x)^2)/sqrt(n p_x (1 - p_x)), $]
 
-其中 $Phi$ 为 $cal(N)(0, 1)$ 分布函数，即
+#noind[其中 $Phi$ 为 $cal(N)(0, 1)$ 分布函数，即]
 
 #eqn("4.10b")[$ Phi(y) = 1/sqrt(2 pi) integral_(-oo)^y exp(-x^2/2) dif x. $]
 
-事实上 (4.10) 右端常数不能改进 [22]。该定理解释是：只要 $n p_x (1 - p_x) > 9$，导致模型 (4.9) 的近似就合理，此时 (4.10) 右端至多为 $(sqrt(10) + 3)\/(18 sqrt(2 pi)) approx 0.137$。
+#noind[事实上 (4.10) 右端常数不能改进 [22]。该定理解释是：只要 $n p_x (1 - p_x) > 9$，导致模型 (4.9) 的近似就合理，此时 (4.10) 右端至多为 $(sqrt(10) + 3)\/(18 sqrt(2 pi)) approx 0.137$。]
 
 若成功概率 $p_(x,i)$ 随 $i$ 变化，de Moivre–Laplace 定理 (4.8) 不能直接应用。但在一定条件下仍可通过 Lindeberg 中心极限定理（见 [23]）导出形如 (4.9) 的近似高斯模型：即使 $Y_(x,i)$ 非独立同分布，和 $Y_x$ 经中心化标准化后仍依分布收敛到 $cal(N)(0, 1)$。这启发第二个高斯模型：
 
@@ -169,7 +169,7 @@
 
 #eqn("4.11")[$ Y_x tilde cal(N)(sum_(i=1)^n p_(x,i), sum_(i=1)^n p_(x,i)(1 - p_(x,i))). $]
 
-注意若 $Y_(x,i)$ 相依，依赖类型很大程度决定中心极限定理是否仍成立（极限方差不同），见 [24] 或 [25–27] 对混合序列、[28] 对鞅差序列的讨论，仅举两大类例子。
+#noind[注意若 $Y_(x,i)$ 相依，依赖类型很大程度决定中心极限定理是否仍成立（极限方差不同），见 [24] 或 [25–27] 对混合序列、[28] 对鞅差序列的讨论，仅举两大类例子。]
 
 == 作为泊松模型的近似
 
@@ -177,11 +177,11 @@
 
 #eqn("4.11b")[$ (X - mu)/sqrt(mu) -> Z, quad "当" mu -> oo $]
 
-其中 $Z tilde cal(N)(0, 1)$。一般 Berry–Esseen 定理也可用于界定用 $Z$ 近似 $(X - mu)\/sqrt(mu)$ 的误差，得到（另见 [29]）
+#noind[其中 $Z tilde cal(N)(0, 1)$。一般 Berry–Esseen 定理也可用于界定用 $Z$ 近似 $(X - mu)\/sqrt(mu)$ 的误差，得到（另见 [29]）]
 
 #eqn("4.12")[$ sup_(y in RR) |PP[(X - mu)/sqrt(mu) <= y] - Phi(y)| < 5/(2 sqrt(mu)). $]
 
-因此若 $mu$ 足够大，$X$ 的分布可用均值与方差均为 $mu$ 的高斯分布近似。若假设 $Y_(x,t)$ 满足 (4.2) 且当 $t -> oo$ 时 $integral_0^t integral_(B_x) lambda(y, tau) dif y dif tau -> oo$，上述推理给出另一高斯模型：
+#noind[因此若 $mu$ 足够大，$X$ 的分布可用均值与方差均为 $mu$ 的高斯分布近似。若假设 $Y_(x,t)$ 满足 (4.2) 且当 $t -> oo$ 时 $integral_0^t integral_(B_x) lambda(y, tau) dif y dif tau -> oo$，上述推理给出另一高斯模型：]
 
 *高斯模型 III*　对每个 $x in Xi$，直到时间 $t$ 在中心 $x$ 的箱中观测光子数为
 
@@ -205,13 +205,13 @@
 
 #eqn("4.14c")[$ VV[2 sqrt(Y + c)] = 1 + (3 - 8 c)/(8 mu) + O(1/mu^2). $]
 
-由此可知 $c = 3\/8$ 确保 $2 sqrt(Y + c)$ 的方差直到二阶不再依赖参数 $mu$；为减小偏差，$c = 1\/4$ 是最佳选择。此外，把该结果应用于 (4.2) 泊松模型给出第四个高斯模型：
+#noind[由此可知 $c = 3\/8$ 确保 $2 sqrt(Y + c)$ 的方差直到二阶不再依赖参数 $mu$；为减小偏差，$c = 1\/4$ 是最佳选择。此外，把该结果应用于 (4.2) 泊松模型给出第四个高斯模型：]
 
 *高斯模型 IV*　对每个 $x in Xi$，记直到时间 $t$ 中心在 $x$ 的箱中观测光子数为 $Y_(x,t)$。假设
 
 #eqn("4.14")[$ 2 sqrt(Y_(x,t) + 3/8) tilde cal(N)(2 (integral_0^t integral_(B_x) lambda(y, tau) dif y dif tau)^(1\/2), 1) $]
 
-对每个 $x in Xi$ 成立。
+#noind[对每个 $x in Xi$ 成立。]
 
 强调模型 (4.14) 在统计学中的重要性：当总光子数（从而参数 $t$）趋于 $oo$ 时，它在严格意义上等价于前文泊松模型 (4.2)（见 [31–33]）。
 
@@ -241,15 +241,18 @@ X 射线衍射成像也允许一整组模型。乍看高斯模型足够，因为
 
 #eqn("4.14d")[$ tilde(Y) := sum_(i=1)^Y X_i. $]
 
-下面证明 $tilde(Y)$ 的分布仍为泊松，但参数为 $eta dot mu$。为此注意 $tilde(Y) = k$ 的概率等于对所有 $Y = l$ 且前 $l$ 个 $X_i$ 中恰有 $k$ 个为 1 的概率求和：
+#noind[下面证明 $tilde(Y)$ 的分布仍为泊松，但参数为 $eta dot mu$。为此注意 $tilde(Y) = k$ 的概率等于对所有 $Y = l$ 且前 $l$ 个 $X_i$ 中恰有 $k$ 个为 1 的概率求和：]
 
 #eqn("4.14e")[$ PP[tilde(Y) = k] = sum_(l=k)^oo PP[Y = l, sum_(i=1)^l X_i = k] = sum_(l=k)^oo PP[Y = l] PP[sum_(i=1)^l X_i = k], $]
 
-由独立性。代入 $Y$ 的泊松分布与 $sum_(i=1)^l X_i$ 的二项分布：
+#noind[由独立性。代入 $Y$ 的泊松分布与 $sum_(i=1)^l X_i$ 的二项分布：]
 
-#eqn("4.14f")[$ PP[tilde(Y) = k] = sum_(l=k)^oo (mu^l)/(l!) exp(-mu) binom(l, k) eta^k (1 - eta)^(l-k) = (exp(-mu))/(k!) (eta mu)^k sum_(l=k)^oo (mu(1 - eta))^(l-k)/((l-k)!) = (exp(-mu))/(k!) (eta mu)^k exp(mu(1 - eta)) = ((eta mu)^k)/(k!) exp(-mu eta), $]
+#eqn("4.14f")[$ PP[tilde(Y) = k] &= sum_(l=k)^oo (mu^l)/(l!) exp(-mu) binom(l, k) eta^k (1 - eta)^(l-k) \
+  &= (exp(-mu))/(k!) (eta mu)^k sum_(l=k)^oo (mu(1 - eta))^(l-k)/((l-k)!) \
+  &= (exp(-mu))/(k!) (eta mu)^k exp(mu(1 - eta)) \
+  &= ((eta mu)^k)/(k!) exp(-mu eta), $]
 
-证明 $tilde(Y) tilde cal(P)(eta mu)$。
+#noind[证明 $tilde(Y) tilde cal(P)(eta mu)$。]
 
 = 附录：条件泊松过程
 
@@ -257,15 +260,17 @@ X 射线衍射成像也允许一整组模型。乍看高斯模型足够，因为
 
 #eqn("4.14g")[$ Y_i := sum_(1 <= j <= N) 1_(t_j in I_i), quad 1 <= i <= m $]
 
-为 $I_i$ 期间观测光子数。再假设 $Y_1, dots, Y_m$ 独立。下面证明给定 $N = n$ 时 $(Y_1, dots, Y_m)$ 的条件分布为参数 $n$、概率向量 $(p_1, dots, p_m)$ 的多项分布，其中
+#noind[为 $I_i$ 期间观测光子数。再假设 $Y_1, dots, Y_m$ 独立。下面证明给定 $N = n$ 时 $(Y_1, dots, Y_m)$ 的条件分布为参数 $n$、概率向量 $(p_1, dots, p_m)$ 的多项分布，其中]
 
 #eqn("4.14h")[$ p_i = (integral_(I_i) mu(t) dif t)/(integral_0^T mu(t) dif t). $]
 
-为此设 $n_1, dots, n_m in NN_0$ 使 $sum_(i=1)^m n_i = n$。则
+#noind[为此设 $n_1, dots, n_m in NN_0$ 使 $sum_(i=1)^m n_i = n$。则]
 
-#eqn("4.14i")[$ PP[Y_1 = n_1, dots, Y_m = n_m | N = n] = (PP[Y_1 = n_1, dots, Y_m = n_m, N = n])/(PP[N = n]) = (product_(i=1)^m [exp(- integral_(I_i) mu(t) dif t) 1/(n_i!) (integral_(I_i) mu(t) dif t)^(n_i)])/(exp(- integral_0^T mu(t) dif t) 1/(n!) (integral_0^T mu(t) dif t)^n) = n! product_(i=1)^m (p_i^(n_i))/(n_i!), $]
+#eqn("4.14i")[$ PP[Y_1 = n_1, dots, Y_m = n_m | N = n] &= (PP[Y_1 = n_1, dots, Y_m = n_m, N = n])/(PP[N = n]) \
+  &= (product_(i=1)^m [exp(- integral_(I_i) mu(t) dif t) 1/(n_i!) (integral_(I_i) mu(t) dif t)^(n_i)])/(exp(- integral_0^T mu(t) dif t) 1/(n!) (integral_0^T mu(t) dif t)^n) \
+  &= n! product_(i=1)^m (p_i^(n_i))/(n_i!), $]
 
-即证。
+#noind[即证。]
 
 #refhead()
 #refs-list(

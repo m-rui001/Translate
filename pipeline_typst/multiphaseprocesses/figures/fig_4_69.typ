@@ -17,7 +17,7 @@
 #let px-cm = 12 / 432
 #let L = bond-px * px-cm
 #set page(width: 12cm, height: 89 * px-cm * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 16pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.73pt, lang: "en")
 
 // 原图像素坐标（左上原点，y 向下）→ 画布单位（1 单位 = 1 个键长 = L cm）
 #let P(x, y) = (x / bond-px, -y / bond-px)
@@ -43,9 +43,9 @@
   draw.line(P(291, 41), P(304, 49), stroke: 1.6pt)
   draw.line(P(291, 57), P(304, 49), stroke: 1.6pt)
   // 箭头上方：[Pt], H₂O₂
-  draw.content(P(209, 26), text(size: 15pt)[[Pt], H#sub[2]O#sub[2]], anchor: "center")
+  draw.content(P(209, 26), text(size: 5.37pt)[[Pt], H#sub[2]O#sub[2]], anchor: "center")
   // 箭头下方：water, surfactant
-  draw.content(P(206, 68), text(size: 14.5pt)[water, surfactant], anchor: "center")
+  draw.content(P(206, 68), text(size: 5.19pt)[水、表面活性剂], anchor: "center")
 
   // --- 3. 产物：末端环氧化物（2-取代环氧乙烷） ---
   // rotation: -90deg 使 O 朝上、环氧环在下、碳链朝右上方接 R；

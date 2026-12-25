@@ -25,11 +25,11 @@
 
 作者也用实验绘制定位时间（其主要因变量）对难度指数——结合目标大小和它们之间距离（两个自变量）的测量。
 
-#align(center, image("../figures/fig_43_card1.png", width: 88%))
+#align(center, image("../figures/fig_43_card1.svg", width: 88%))
 
 #align(center)[#text(size: 8.6pt, fill: rgb("#555555"))[Card 等人实验中的学习曲线：不同输入设备的定位时间随练习区组变化。]]
 
-#align(center, image("../figures/fig_43_card2.png", width: 52%))
+#align(center, image("../figures/fig_43_card2.svg", width: 52%))
 
 #align(center)[#text(size: 8.6pt, fill: rgb("#555555"))[定位时间作为难度指数的函数。]]
 
@@ -119,7 +119,7 @@
 
 然而该论文有争议。参与研究的 Facebook 用户没有像研究中通常预期那样给出知情同意，也没有以清晰方式允许其实验性操纵情绪。
 
-#align(center, image("../figures/fig_43_fb.png", width: 78%))
+#align(center, image("../figures/fig_43_fb.svg", width: 78%))
 
 #align(center)[#text(size: 8.6pt, fill: rgb("#555555"))[Facebook 情绪传染实验中，实验条件与控制条件下用户后续发布的积极词和消极词比例。]]
 ])

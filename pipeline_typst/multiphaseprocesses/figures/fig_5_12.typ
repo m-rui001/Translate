@@ -75,16 +75,16 @@
   // --- 四个灰色圆角框 ---
   // 1. Eulerian multifluid model（上）
   gray-box(417, 64, 643, 151)
-  box-text(530, 107.5, [Eulerian multifluid], [model])
+  box-text(530, 107.5, [欧拉多流体], [模型])
   // 2. Mean diameter (dispersed phase*)（左中）
   gray-box(226, 196, 452, 284)
-  box-text(339, 240, [Mean diameter], [(dispersed phase\*)])
+  box-text(339, 240, [平均直径], [（分散相\*)])
   // 3. Volume fraction / Phase velocity（右中）
   gray-box(607, 196, 833, 284)
-  box-text(720, 240, [Volume fraction], [Phase velocity])
+  box-text(720, 240, [体积分数], [相速度])
   // 4. Population Balance Model*（下）
   gray-box(417, 325, 643, 412)
-  box-text(530, 368.5, [Population Balance], [Model\*])
+  box-text(530, 368.5, [群体平衡], [模型\*])
 
   // --- 四支弧形箭头（按顺时针方向首尾相接） ---
   // 左上：由 Mean diameter 指向 Eulerian multifluid model
@@ -100,20 +100,20 @@
   draw.content(P(397, 26), text(weight: "bold")[OpenFOAM], anchor: "center")
 
   // --- 左上说明（位于箭头左侧） ---
-  draw.content(P(97, 73), text[The updated diameters], anchor: "west")
-  draw.content(P(97, 100), text[are used to compute], anchor: "west")
-  draw.content(P(97, 127), text[the coalescence terms], anchor: "west")
+  draw.content(P(97, 73), text[更新后的直径], anchor: "west")
+  draw.content(P(97, 100), text[用于计算], anchor: "west")
+  draw.content(P(97, 127), text[聚结项], anchor: "west")
 
   // --- 左下说明 ---
-  draw.content(P(12, 358), text[After updating the moments,], anchor: "west")
-  draw.content(P(13, 384), text[the new mean diameter can], anchor: "west")
-  draw.content(P(14, 412), text[be computed locally for each], anchor: "west")
-  draw.content(P(14, 439), text[population], anchor: "west")
+  draw.content(P(12, 358), text[更新矩后，], anchor: "west")
+  draw.content(P(13, 384), text[新的平均直径可以], anchor: "west")
+  draw.content(P(14, 412), text[对每个……进行本地计算], anchor: "west")
+  draw.content(P(14, 439), text[群体], anchor: "west")
 
   // --- 右下说明（两条项目符号） ---
-  draw.content(P(740, 358), text[• Transfer the phase velocities], anchor: "west")
-  draw.content(P(740, 384), text[• Estimate the moments from], anchor: "west")
-  draw.content(P(757, 412), text[the volume fractions], anchor: "west")
+  draw.content(P(740, 358), text[• 传递相速度], anchor: "west")
+  draw.content(P(740, 384), text[• 估算力矩，依据], anchor: "west")
+  draw.content(P(757, 412), text[体积分数], anchor: "west")
 
   // --- 底部的求解器名称 ---
   draw.content(P(676, 452), text(weight: "bold")[OpenQBMM], anchor: "center")

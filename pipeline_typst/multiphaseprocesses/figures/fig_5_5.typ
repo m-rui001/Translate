@@ -3,11 +3,11 @@
 // 原图：pipeline_typst/multiphaseprocesses/figures/fig_5_5.png（1061×533 px）
 //
 // 画面元素：
-//   * 上方 "Discretization System" 框：两个二阶差商近似公式（a 对 b、c）；
-//   * 中间 "Transformation Specification" 框：变量与网格下标映射（C→a、x→b、
+//   * 上方 "离散化系统" 框：两个二阶差商近似公式（a 对 b、c）；
+//   * 中间 "改造规格" 框：变量与网格下标映射（C→a、x→b、
 //     y→c 以及边界 x=0/1、y=0/1 对应的网格编号）；
-//   * 下方左侧 "Original PDAE System" 框：原始二维 Laplace 型 PDAE 及边界条件；
-//   * 下方右侧 "Discretized PDAE System" 框：离散化后的差分方程及边界条件；
+//   * 下方左侧 "原始 PDAE 系统" 框：原始二维 Laplace 型 PDAE 及边界条件；
+//   * 下方右侧 "离散化 PDAE 系统" 框：离散化后的差分方程及边界条件；
 //   * 三条箭头：离散系统 → 变换规范 → 原始系统 → 离散化系统。
 //
 // 坐标约定：沿用原图像素值（左上角原点，y 向下），经 P(x, y) 换算到 cm 画布。
@@ -80,18 +80,18 @@
 // 标题文字
 // ---------------------------------------------------------------------
 #let draw-titles() = {
-  caption-text(256, 13, "Discretization System", size: 8.8pt)
+  caption-text(256, 13, "离散化系统", size: 8.8pt)
   // 变换规范（两行，居中于箭头右侧）
-  caption-text(368, 198, "Transformation", size: 8.8pt, anchor: "north")
-  caption-text(368, 226, "Specification", size: 8.8pt, anchor: "north")
+  caption-text(368, 198, "转化", size: 8.8pt, anchor: "north")
+  caption-text(368, 226, "规格", size: 8.8pt, anchor: "north")
   // 原始 PDAE 系统（两行，左对齐）
-  caption-text(17, 252, "Original PDAE", size: 8.8pt)
-  caption-text(17, 277, "System", size: 8.8pt)
+  caption-text(17, 252, "原始PDAE", size: 8.8pt)
+  caption-text(17, 277, "系统", size: 8.8pt)
   // 离散化后的 PDAE 系统（单行）
-  caption-text(505, 299, "Discretized PDAE System", size: 8.8pt)
+  caption-text(505, 299, "离散化 PDAE 系统", size: 8.8pt)
   // 变换应用（两行，居中）
-  caption-text(364, 462, "Transformation", size: 8.8pt, anchor: "north")
-  caption-text(350, 495, "Application", size: 8.8pt, anchor: "north")
+  caption-text(364, 462, "转化", size: 8.8pt, anchor: "north")
+  caption-text(350, 495, "应用", size: 8.8pt, anchor: "north")
 }
 
 // ---------------------------------------------------------------------

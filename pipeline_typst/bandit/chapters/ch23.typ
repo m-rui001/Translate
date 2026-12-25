@@ -21,7 +21,7 @@
 
 #ceq($||theta||_0 = sum_(i=1)^d I\{theta_i != 0\}$)
 
-它有时称为零“范数”（引号是因为它并不是真正的范数；见习题 23.1）。
+它有时称为零“范数”（引号是因为它并不是真正的范数；见习⁠题 23.1）。
 
 #thm("23.1", title: [假设])[以下条件成立：
 (a)（稀疏参数）存在已知常数 $m_0$ 和 $m_2$，使得
@@ -67,7 +67,7 @@ $ sign(theta)_i = cases(1 & "if" theta_i > 0, 0 & "if" theta_i = 0, -1 & "if" th
 #algoline("3:")[for $t = 1, dots, n$ do]
 #algoline("4:")[对每个 $i in [d]$ 采样 $B_(t i) tilde "Rademacher"$]
 #algoline("5:")[选择动作 $A_t$：]
-$ A_(t i) = cases(B_(t i), "若" 0 in C_(t i), 1, "若" forall j, C_(t j) subset (0, infinity), -1, "若" C_(t i) subset (-infinity, 0)) $
+$ A_(t i) = cases(B_(t i) & "若" 0 in C_(t i), 1 & "若" forall j\, C_(t j) subset (0, infinity), -1 & "若" C_(t i) subset (-infinity, 0)) $
 #algoline("6:")[播放 $A_t$ 并观察 $X_t$]
 #algoline("7:")[构造经验估计量：]
 $ (forall i) quad T_i(t) = sum_(s=1)^t E_(s i) quad "且" quad hat(theta)_(t i) = (sum_(s=1)^t E_(s i) A_(s i) X_s) / T_i(t) $
@@ -75,7 +75,7 @@ $ (forall i) quad T_i(t) = sum_(s=1)^t E_(s i) quad "且" quad hat(theta)_(t i) 
 $ (forall i) quad W_(t i) = 2 sqrt(1/T_i(t) + 1/T_i(t)^2 quad log(sqrt(n) T_i(t) + 1)) $
 $ (forall i) quad C_(t+1, i) = [hat(theta)_(t i) - W_(t i), hat(theta)_(t i) + W_(t i)] $
 #algoline("9:")[更新探索参数：]
-$ (forall i) quad E_(t+1, i) = cases(0, "若" 0 in C_(t+1, i) "或" E_(t i) = 0, 1, "否则") $
+$ (forall i) quad E_(t+1, i) = cases(0 & "若" 0 in C_(t+1, i) "或" E_(t i) = 0, 1 & "否则") $
 #algoline("10:")[end for]
 ])
 
@@ -107,7 +107,7 @@ $ (forall i) quad E_(t+1, i) = cases(0, "若" 0 in C_(t+1, i) "或" E_(t i) = 0,
 
 #ceq($ R_(n i) ≤ 2n|θ_i|P(F_i) + |θ_i| + C log(n)/|θ_i| $)
 
-利用引理 23.3 界定 $P(F_i)$，并代入分解式 (23.3)，便完成了第一部分的证明。第二部分留作给你的小礼物（习题 23.2）。
+利用引理 23.3 界定 $P(F_i)$，并代入分解式 (23.3)，便完成了第一部分的证明。第二部分留作给你的小礼物（习⁠题 23.2）。
 
 引理 23.3 的证明　令 $S_(t i) = sum_(j != i) A_(t j) θ_j$ 且 $Z_(t i) = A_(t i) η_t + A_(t i) S_(t i)$。对 $t ≤ τ_i$，
 
@@ -122,7 +122,7 @@ $ wide= exp(lambda^2/2)  E[E[exp(lambda A_(t i) S_(t i)) | G_(t-1), S_(t i)] | G
 $ wide<= exp(lambda^2/2)  E[exp(lambda^2 S_(t i)^2 / 2) | G_(t-1)] $
 $ wide<= exp(lambda^2) $.
 
-第一条不等式利用了 $eta_t$ 是条件 1-次高斯的事实。倒数第二条不等式成立，因为对于 $t <= tau_i$，$A_(t i)$ 是条件 Rademacher 的，由 Hoeffding 引理（5.11）知它是 1-次高斯的。最后一条不等式成立，因为 $S_(t i) <= ||A_i||_infinity ||theta||_1 <= 1$。该结果由应用习题 20.8 中的集中不等式得到。
+第一条不等式利用了 $eta_t$ 是条件 1-次高斯的事实。倒数第二条不等式成立，因为对于 $t <= tau_i$，$A_(t i)$ 是条件 Rademacher 的，由 Hoeffding 引理（5.11）知它是 1-次高斯的。最后一条不等式成立，因为 $S_(t i) <= ||A_i||_infinity ||theta||_1 <= 1$。该结果由应用习⁠题 20.8 中的集中不等式得到。
 
 #heading(level: 2)[在线到置信集的转换]
 
@@ -181,7 +181,7 @@ $ wide<= exp(lambda^2) $.
 
 #thm("23.4")[设 $δ in (0, 1)$，并假设 $θ^* in Θ$ 且 $sup_(θ in Θ) ρ_t(θ) <= B_t$。若 $C_(t+1) = \{ θ in RR^d : norm(θ, 2)^2 + sum_(s=1)^t (hat(X)_s - ⟨θ, A_s i⟩)^2 <= m_2^2 + β_t(δ) \}$，则 $PP("存在" t in NN "使得"  θ^* "不属于" C_(t+1)) <= δ$。]
 
-定理 23.4 中的置信集并不是最方便的形式。通过定义 $V_t = I + sum_(s=1)^t A_s A_s^T$、$S_t = sum_(s=1)^t A_s hat(X)_s$ 以及 $hat(θ)_t = V_t^(-1) S_t$，并进行留给读者的代数计算（见 习题 23.5），可以看出
+定理 23.4 中的置信集并不是最方便的形式。通过定义 $V_t = I + sum_(s=1)^t A_s A_s^T$、$S_t = sum_(s=1)^t A_s hat(X)_s$ 以及 $hat(θ)_t = V_t^(-1) S_t$，并进行留给读者的代数计算（见 习⁠题 23.5），可以看出
 
 #eqn("(23.11)", $norm(θ, 2)^2 + sum_(s=1)^t (hat(X)_s - ⟨θ, A_s i⟩)^2 = norm(θ - hat(θ)_t, V_t)^2 + sum_(s=1)^t (hat(X)_s - ⟨hat(θ)_t, A_s i⟩)^2 + norm(hat(θ)_t, 2)^2$)
 
@@ -245,7 +245,7 @@ subgaussian（次高斯）性质意味着，以概率 $1 - delta$，$|eta_t| <= 
 
 选择性探索—提交算法归功于作者们 [Lattimore et al., 2015]。稀疏情形下的构造出自作者之一与他人共同撰写的另一文 [Abbasi-Yadkori et al., 2012]。与稀疏参数向量竞争的在线线性预测器及其在定理 23.6 中概述的分析归功于 Gerchinovitz [2013, theorem 10]。Rakhlin 与 Sridharan [2017] 的一篇近期论文也讨论了在线学习遗憾界与本节所给出的自归一化尾界之间的关系。有趣的是，他们表明这种关系具有双向性：尾不等式蕴含遗憾界，而遗憾界也蕴含尾不等式。Francesco Orabona 告知我们，类似于第 23.3 节中构造的置信集在此之前已在 Claudio Gentile 及其合作者的一系列论文中使用过 [Dekel et al., 2010, 2012, Crammer and Gentile, 2013, Gentile and Orabona, 2012, 2014]。Carpentier 与 Munos [2012] 考虑了一个特殊情形，其中动作集为单位球面，噪声为向量值，使得奖励为 $X_t = ⟨ A_t, theta + eta_t ⟩$。他们证明了本质上依赖于 $theta$ 的稀疏性以及 $E[||eta_t||_2^2]$ 的界。取 $eta_t$ 为独立标准高斯随机变量向量，即可恢复我们的设定，但在这种情形下，所提算法所恢复的界是次优的。
 
-#heading(level: 2)[习题]
+#heading(level: 2)[习⁠题]
 
 #exer("23.1", [(零“范数”) $R^d$ 上的范数是一个函数 $k dot k : R^d -> R$，使得对所有 $a in R$ 和 $x, y in R^d$ 都成立：(a) $k x k = 0$ 当且仅当 $x = 0$；(b) $k a x k = |a| k x k$；(c) $k x + y k <= k x k + k y k$；(d) $k x k >= 0$。证明由 $k x k_0 = sum_(i=1)^d I\{x_i != 0\}$ 给出的 $k dot k_0$ 不是一个范数。])
 

@@ -2,6 +2,25 @@
 #import "../tables.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
 
+// ---- 插图辅助（CeTZ 坐标 y 轴向上）----
+#let _arrow(a, b, bend: 0, both: false, stroke: 0.55pt) = {
+  let marks = if both { (start: "stealth", end: "stealth") } else { (end: "stealth") }
+  if bend == 0 {
+    draw.line(a, b, mark: marks, stroke: stroke)
+  } else {
+    let dx = b.at(0) - a.at(0)
+    let dy = b.at(1) - a.at(1)
+    let L = calc.sqrt(dx * dx + dy * dy)
+    let nx = -dy / L
+    let ny = dx / L
+    let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
+    let c = (m.at(0) + nx * bend * 2, m.at(1) + ny * bend * 2)
+    let c1 = (a.at(0) + 2 / 3 * (c.at(0) - a.at(0)), a.at(1) + 2 / 3 * (c.at(1) - a.at(1)))
+    let c2 = (b.at(0) + 2 / 3 * (c.at(0) - b.at(0)), b.at(1) + 2 / 3 * (c.at(1) - b.at(1)))
+    draw.bezier(a, b, c1, c2, mark: marks, stroke: stroke)
+  }
+}
+
 = 异构系统的一致性与缓存一致性
 
 这是一个专业化的时代。如今的服务器、移动和桌面处理器不仅包含传统 CPU，还包含各种加速器。加速器中最突出的是图形处理器（GPU）。其他类型的加速器，包括数字信号处理器（DSP）、AI 加速器（例如 Apple 的 Neural Engine、Google 的 TPU）、密码学加速器以及现场可编程门阵列（FPGA），也日益常见。
@@ -17,49 +36,49 @@ CPU、GPU 和其他加速器既可以紧密集成并实际共享同一物理内�
 #fig([10.1], [含 CPU、GPU 与加速器的异构片上系统模型。SM 指流式多处理器；CTA 指协作线程阵列。])[
   #canvas({
     import draw: *
-    for (x, lab) in ((0.4, [CPU]), (4.6, [GPU]), (9.6, [加速器])) {
-      content((x + 1.8, 6.65), anchor: "center", text(size: 8pt, weight: "bold", lab))
+    // 系统范围（虚线外框）
+    rect((0.2, 0.22), (15.45, 6.78), fill: none, stroke: (paint: luma(40), thickness: 0.6pt, dash: "dashed"))
+    content((0.35, 0.45), anchor: "west", text(size: 6.4pt, style: "italic")[系统范围])
+    // 三种处理设备
+    let dev(x0, x1, title, n: 2) = {
+      rect((x0, 1.6), (x1, 6.3), fill: white, stroke: 0.6pt + luma(40))
+      content(((x0 + x1) / 2, 6.02), anchor: "center", text(size: 7.6pt, title))
+    }
+    let core(xc, y0: 4.05, lab: [核]) = {
+      rect((xc - 0.55, y0), (xc + 0.55, 5.6), fill: white, stroke: 0.6pt + luma(40))
+      content((xc, 5.28), anchor: "center", text(size: 6.6pt, lab))
+      rect((xc - 0.4, y0 + 0.18), (xc + 0.4, y0 + 0.62), fill: white, stroke: 0.5pt + luma(60))
+      content((xc, y0 + 0.4), anchor: "center", text(size: 5.8pt)[L1])
     }
     // CPU
-    for x in (0.8, 2.6) {
-      circle((x, 5.9), radius: 0.35, fill: white, stroke: 0.5pt + luma(90))
-      content((x, 5.9), anchor: "center", text(size: 6.2pt)[核])
-      rect((x - 0.55, 4.95), (x + 0.55, 5.35), fill: white, stroke: 0.5pt + luma(90))
-      content((x, 5.15), anchor: "center", text(size: 6pt)[L1])
-    }
-    // GPU SMs
-    for x in (5.1, 6.9) {
-      rect((x - 0.6, 4.85), (x + 0.6, 5.45), fill: white, stroke: 0.5pt + luma(90))
-      content((x, 5.15), anchor: "center", text(size: 6pt)[SM])
-      rect((x - 0.55, 5.5), (x + 0.55, 5.95), fill: white, stroke: 0.5pt + luma(90))
-      content((x, 5.72), anchor: "center", text(size: 5.8pt)[L1])
-    }
-    // Accelerator
-    for x in (10.0, 11.6) {
-      circle((x, 5.9), radius: 0.32, fill: white, stroke: 0.5pt + luma(90))
-      content((x, 5.9), anchor: "center", text(size: 6pt)[核])
-      rect((x - 0.5, 4.95), (x + 0.5, 5.35), fill: white, stroke: 0.5pt + luma(90))
-      content((x, 5.15), anchor: "center", text(size: 6pt)[L1])
-    }
-    // 范围标注
-    content((5.9, 4.45), anchor: "center", text(size: 6.6pt)[CTA 范围])
-    content((5.9, 3.75), anchor: "center", text(size: 6.6pt)[GPU 范围])
-    // L2
-    rect((0.6, 3.05), (3.6, 3.55), fill: white, stroke: 0.5pt + luma(90))
-    content((2.1, 3.3), anchor: "center", text(size: 6.8pt)[L2])
-    rect((4.8, 3.05), (7.6, 3.55), fill: white, stroke: 0.5pt + luma(90))
-    content((6.2, 3.3), anchor: "center", text(size: 6.8pt)[L2])
-    rect((9.4, 3.05), (12.2, 3.55), fill: white, stroke: 0.5pt + luma(90))
-    content((10.8, 3.3), anchor: "center", text(size: 6.8pt)[L2])
-    rect((0.6, 1.8), (12.2, 2.45), fill: luma(238), stroke: 0.5pt + luma(110))
-    content((6.4, 2.12), anchor: "center", text(size: 7.2pt)[LLC + 内存控制器])
-    content((6.4, 1.35), anchor: "center", text(size: 6.6pt)[系统范围])
-    line((2.1, 4.9), (2.1, 3.6), stroke: 0.5pt)
-    line((6.2, 4.85), (6.2, 3.6), stroke: 0.5pt)
-    line((10.8, 4.9), (10.8, 3.6), stroke: 0.5pt)
-    line((2.1, 3.0), (2.1, 2.5), stroke: 0.5pt)
-    line((6.2, 3.0), (6.2, 2.5), stroke: 0.5pt)
-    line((10.8, 3.0), (10.8, 2.5), stroke: 0.5pt)
+    dev(0.95, 4.85, [CPU])
+    core(2.0)
+    core(3.8)
+    content((2.9, 4.95), anchor: "center", text(size: 9pt)[…])
+    rect((1.45, 2.0), (4.35, 2.6), fill: white, stroke: 0.6pt + luma(40))
+    content((2.9, 2.3), anchor: "center", text(size: 6.8pt)[L2])
+    // GPU（含 GPU 范围、CTA 范围虚线框）
+    rect((5.55, 1.36), (10.15, 6.62), fill: none, stroke: (paint: luma(40), thickness: 0.6pt, dash: "dashed"))
+    rect((5.75, 1.68), (9.95, 6.3), fill: white, stroke: 0.6pt + luma(40))
+    content((7.85, 6.02), anchor: "center", text(size: 7.6pt)[GPU])
+    core(6.68, lab: [SM])
+    core(8.78, lab: [SM])
+    content((7.75, 4.95), anchor: "center", text(size: 9pt)[…])
+    rect((5.98, 3.9), (7.4, 5.75), fill: none, stroke: (paint: luma(40), thickness: 0.55pt, dash: "dashed"))
+    content((6.69, 3.58), anchor: "center", text(size: 5.8pt)[CTA 范围])
+    rect((6.1, 2.0), (9.6, 2.6), fill: white, stroke: 0.6pt + luma(40))
+    content((7.85, 2.3), anchor: "center", text(size: 6.8pt)[L2])
+    content((5.7, 1.52), anchor: "west", text(size: 5.4pt, style: "italic")[GPU 范围])
+    // 加速器
+    dev(10.65, 14.65, [加速器])
+    core(11.6)
+    core(13.5)
+    content((12.6, 4.95), anchor: "center", text(size: 9pt)[…])
+    rect((11.05, 2.0), (14.05, 2.6), fill: white, stroke: 0.6pt + luma(40))
+    content((12.55, 2.3), anchor: "center", text(size: 6.8pt)[L2])
+    // 共享 LLC 与内存控制器
+    rect((0.95, 0.68), (14.65, 1.2), fill: luma(238), stroke: 0.6pt + luma(40))
+    content((7.8, 0.94), anchor: "center", text(size: 7.2pt)[LLC + 内存控制器])
   })
 ]
 
@@ -323,23 +342,40 @@ RCC 在灵活性上作妥协，只能强制 RC 的变体。但作为减少灵活
 #fig([10.2], [异构体系结构的语义：核 C1 与 C2 支持 SC，而 C3 与 C4 支持 TSO。])[
   #canvas({
     import draw: *
-    for (x, lab, sub) in ((1.4, [C1], [SC]), (3.0, [C2], [SC]), (5.6, [C3], [TSO]), (7.2, [C4], [TSO])) {
-      circle((x, 4.9), radius: 0.42, fill: white, stroke: 0.5pt + luma(90))
-      content((x, 4.9), anchor: "center", text(size: 7pt, lab))
-      content((x, 4.35), anchor: "center", text(size: 6.2pt)[#sub])
+    let cores = ((2.8, [C1]), (5.1, [C2]), (7.7, [C3]), (10.2, [C4]))
+    // 开关（弧线）
+    draw.bezier((2.0, 2.65), (13.5, 2.55), (5.2, 4.35), (10.8, 4.35), stroke: 0.6pt)
+    content((6.6, 3.45), anchor: "center", text(size: 7pt, style: "italic")[开关])
+    // 核
+    for (x, lab) in cores {
+      circle((x, 5.55), radius: 0.5, fill: white, stroke: 0.6pt + luma(40))
+      content((x, 5.55), anchor: "center", text(size: 7pt, lab))
     }
-    content((4.3, 4.95), anchor: "center", text(size: 9pt)[…])
-    line((2.2, 4.45), (2.2, 3.75), mark: (end: "stealth"), stroke: 0.5pt)
-    line((3.8, 3.75), (3.8, 4.45), mark: (end: "stealth"), stroke: 0.5pt)
-    content((1.8, 4.1), anchor: "east", text(size: 6.2pt)[加载])
-    content((4.2, 4.1), anchor: "west", text(size: 6.2pt)[加载])
-    content((0.9, 3.6), anchor: "east", text(size: 6.2pt)[存储])
-    content((5.1, 3.6), anchor: "west", text(size: 6.2pt)[存储])
-    arc((4.3, 3.0), start: 180deg, stop: 0deg, radius: 2.3, stroke: 0.6pt)
-    content((4.3, 3.1), anchor: "center", text(size: 7pt)[开关])
-    line((4.3, 2.85), (4.3, 2.35), stroke: 0.5pt)
-    rect((1.2, 1.35), (7.4, 2.2), fill: white, stroke: 0.5pt + luma(90))
-    content((4.3, 1.78), anchor: "center", text(size: 7.4pt)[内存])
+    // C1、C2（SC）：加载/存储直接进入开关
+    _arrow((2.8, 5.03), (2.8, 3.08), stroke: 0.55pt)
+    _arrow((5.1, 5.03), (5.1, 3.73), stroke: 0.55pt)
+    // C3（TSO）：加载直达开关；存储先入存储缓冲区，再进入开关
+    line((7.7, 5.03), (7.7, 4.55), stroke: 0.55pt)
+    _arrow((7.7, 4.55), (7.55, 3.98), stroke: 0.55pt)
+    _arrow((7.7, 4.55), (8.25, 4.68), stroke: 0.55pt)
+    rect((8.35, 4.15), (8.55, 4.75), fill: white, stroke: 0.6pt + luma(40))
+    _arrow((8.38, 4.2), (7.98, 3.98), stroke: 0.55pt)
+    content((7.2, 4.72), anchor: "center", text(size: 6.2pt, style: "italic")[加载])
+    content((8.68, 4.22), anchor: "west", text(size: 6.2pt, style: "italic")[存储])
+    // C4（TSO）
+    line((10.2, 5.03), (10.2, 4.55), stroke: 0.55pt)
+    _arrow((10.2, 4.55), (10.05, 3.72), stroke: 0.55pt)
+    _arrow((10.2, 4.55), (10.75, 4.68), stroke: 0.55pt)
+    rect((10.85, 4.15), (11.05, 4.75), fill: white, stroke: 0.6pt + luma(40))
+    _arrow((10.88, 4.2), (10.48, 3.74), stroke: 0.55pt)
+    content((9.7, 4.72), anchor: "center", text(size: 6.2pt, style: "italic")[加载])
+    content((11.18, 4.22), anchor: "west", text(size: 6.2pt, style: "italic")[存储])
+    // 内存：经黑色连接点与开关相连
+    rect((3.0, 0.35), (11.5, 1.35), fill: white, stroke: 0.6pt + luma(40))
+    content((7.25, 0.85), anchor: "center", text(size: 7.4pt)[内存])
+    line((7.25, 1.35), (7.25, 2.85), stroke: 0.55pt)
+    circle((7.25, 2.87), radius: 0.09, fill: black, stroke: none)
+    _arrow((7.28, 2.9), (11.2, 3.42), stroke: 0.55pt)
   })
 ]
 
@@ -375,29 +411,31 @@ HRF 有两个变体：HRF-direct 与 HRF-indirect。HRF-direct 中，两个线�
 #fig([10.3], [通过层次化一致性把两个或多个设备集成为一个异构机器：通过全局一致性协议把两个本地一致性协议组合起来。])[
   #canvas({
     import draw: *
-    for (x, lab) in ((0.5, [设备 A]), (7.4, [设备 B])) {
-      rect((x, 1.55), (x + 6.0, 6.55), fill: luma(238), stroke: 0.5pt + luma(120))
-      content((x + 3.0, 6.25), anchor: "center", text(size: 7.6pt, weight: "bold", lab))
-      for dx in (1.0, 4.2) {
-        circle((x + dx, 5.55), radius: 0.36, fill: white, stroke: 0.5pt + luma(90))
-        content((x + dx, 5.55), anchor: "center", text(size: 6.6pt)[核])
-        rect((x + dx - 0.52, 4.55), (x + dx + 0.52, 5.0), fill: white, stroke: 0.5pt + luma(90))
-        content((x + dx, 4.78), anchor: "center", text(size: 6.2pt)[L1])
+    for (x, lab, suf) in ((0.3, [设备 A], [A]), (7.05, [设备 B], [B])) {
+      rect((x, 2.85), (x + 6.6, 7.0), fill: white, stroke: 0.6pt + luma(40))
+      content((x + 3.3, 6.72), anchor: "center", text(size: 7.6pt, lab))
+      // 两个核（各含 L1）
+      for dx in (1.15, 4.45) {
+        rect((x + dx - 0.55, 5.35), (x + dx + 0.55, 6.42), fill: white, stroke: 0.6pt + luma(40))
+        content((x + dx, 6.1), anchor: "center", text(size: 6.8pt)[核])
+        rect((x + dx - 0.38, 5.48), (x + dx + 0.38, 5.88), fill: white, stroke: 0.5pt + luma(60))
+        content((x + dx, 5.68), anchor: "center", text(size: 5.8pt)[L1])
       }
-      content((x + 2.6, 5.6), anchor: "center", text(size: 8pt)[…])
-      rect((x + 0.6, 3.3), (x + 2.4, 3.9), fill: white, stroke: 0.5pt + luma(90))
-      content((x + 1.5, 3.6), anchor: "center", text(size: 6.8pt)[L2])
-      rect((x + 3.0, 3.3), (x + 5.4, 3.9), fill: white, stroke: 0.5pt + luma(90))
-      content((x + 4.2, 3.6), anchor: "center", text(size: 6.5pt, align(center)[本地一致性\ 控制器 #if x < 1 [A] else [B]]))
-      rect((x + 0.6, 2.3), (x + 5.4, 2.85), fill: luma(245), stroke: 0.5pt + luma(110))
-      content((x + 3.0, 2.57), anchor: "center", text(size: 6.8pt)[垫片（Shim）])
+      content((x + 2.8, 5.9), anchor: "center", text(size: 9pt)[…])
+      // L2
+      rect((x + 0.45, 3.15), (x + 2.15, 4.15), fill: white, stroke: 0.6pt + luma(40))
+      content((x + 1.3, 3.65), anchor: "center", text(size: 6.8pt)[L2])
+      // 本地一致性控制器与其下的垫片
+      rect((x + 2.6, 3.65), (x + 5.95, 4.3), fill: white, stroke: 0.6pt + luma(40))
+      content((x + 4.275, 3.975), anchor: "center", text(size: 6.4pt, align(center)[本地一致性\ 控制器 #suf]))
+      rect((x + 2.6, 3.1), (x + 5.95, 3.55), fill: luma(205), stroke: 0.6pt + luma(40))
+      content((x + 4.275, 3.325), anchor: "center", text(size: 6.4pt)[垫片（Shim）])
     }
-    rect((0.5, 0.85), (13.4, 1.45), fill: luma(232), stroke: 0.5pt + luma(110))
-    content((6.95, 1.15), anchor: "center", text(size: 7.2pt)[全局一致性控制器 + 可选 LLC])
-    rect((4.2, 0.1), (9.6, 0.65), fill: luma(240), stroke: 0.5pt + luma(110))
-    content((6.9, 0.37), anchor: "center", text(size: 7.2pt)[内存])
-    line((3.0, 2.25), (3.0, 1.5), stroke: 0.5pt)
-    line((10.0, 2.25), (10.0, 1.5), stroke: 0.5pt)
+    // 全局一致性控制器与内存
+    rect((0.3, 0.85), (13.65, 1.45), fill: luma(205), stroke: 0.6pt + luma(40))
+    content((6.975, 1.15), anchor: "center", text(size: 7.2pt)[全局一致性控制器 + 可选 LLC])
+    rect((2.6, 0.1), (11.35, 0.65), fill: white, stroke: 0.6pt + luma(40))
+    content((6.975, 0.375), anchor: "center", text(size: 7.2pt)[内存])
   })
 ]
 
@@ -449,15 +487,15 @@ HRF 有两个变体：HRF-direct 与 HRF-indirect。HRF-direct 中，两个线�
       rect((x - 0.85, 2.6), (x + 0.85, 3.45), fill: white, stroke: 0.5pt + luma(90))
       content((x, 3.02), anchor: "center", text(size: 5.4pt, labs.at(i)))
     }
-    let steps = ("1. GetV(flag)", "2. GetV(flag)", "3. Req-Write-back", "4. Req-Write-back", "5. Write-back", "6. Write-back", "7. Data(flag)", "8. Data(flag)")
+    let steps = ([1. Send GetV\ (flag)], [2. GetV(flag)], [3. Req-Write-back], [4. Req-Write-back], [5. Write-back\ (data1/flag)], [6. Write-back\ (data1/flag)], [7. Data(flag)], [8. Data(flag)])
     for i in range(0, 4) {
       line((xs.at(i) + 0.85, 3.85), (xs.at(i + 1) - 0.85, 3.85), mark: (end: "stealth"), stroke: 0.45pt)
-      content(((xs.at(i) + xs.at(i + 1)) / 2, 4.1), anchor: "center", text(size: 5.2pt, steps.at(i)))
+      content(((xs.at(i) + xs.at(i + 1)) / 2, 4.0), anchor: "south", text(size: 5.2pt, steps.at(i)))
     }
     for i in range(0, 4) {
       let j = 7 - i
       line((xs.at(i + 1) - 0.85, 2.2), (xs.at(i) + 0.85, 2.2), mark: (end: "stealth"), stroke: 0.45pt)
-      content(((xs.at(i) + xs.at(i + 1)) / 2, 1.95), anchor: "center", text(size: 5.2pt, steps.at(j)))
+      content(((xs.at(i) + xs.at(i + 1)) / 2, 2.05), anchor: "north", text(size: 5.2pt, steps.at(j)))
     }
   })
 ]

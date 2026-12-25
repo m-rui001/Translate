@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《技术科学的大陆哲学》中文译本 —— 主文件
 //  Hub Zwart, Continental Philosophy of Technoscience

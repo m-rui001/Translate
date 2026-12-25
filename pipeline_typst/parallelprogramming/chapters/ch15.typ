@@ -596,7 +596,7 @@ else if ( proc_target ) {
 
 MPI 允许你编写自己的剖析接口。为此，每个例程 `MPI_Something` 都调用实际工作的例程 `PMPI_Something`。现在你可以编写自己的 `MPI_...` 例程，在其中调用 `PMPI_...`，并插入自己的剖析调用。
 
-#figbox("15.1", image("../figures/img/pmpi.png", width: 70%), [MPI 与 PMPI 例程的调用层次])
+#figbox("15.1", image("../figures/pmpi.svg", width: 70%), [MPI 与 PMPI 例程的调用层次])
 
 见图15.1。
 
@@ -606,7 +606,7 @@ MPI 允许你编写自己的剖析接口。为此，每个例程 `MPI_Something`
 #pragma weak MPI_Send = PMPI_Send
 ```
 
-#figbox("15.2", image("../figures/img/pmpi-trace.png", width: 82%), [一个栈回溯，显示 `PMPI` 调用])
+#figbox("15.2", image("../figures/pmpi-trace.svg", width: 82%), [一个栈回溯，显示 `PMPI` 调用])
 
 如图15.2所示，通常只有 `PMPI` 例程出现在栈回溯中。
 

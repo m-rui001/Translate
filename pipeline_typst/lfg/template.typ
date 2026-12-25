@@ -50,17 +50,17 @@
       #line(length: 24%, stroke: 1.2pt + c-accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.3em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.3em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 13.5pt, fill: c-main-d, it.body)
     #v(0.24em)
     #line(length: 100%, stroke: 0.55pt + c-line)
   ]
-  show heading.where(level: 3): it => block(above: 1.05em, below: 0.45em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.05em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 11.6pt, fill: c-main, it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.38em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 10.6pt, fill: c-main-d, it.body)
   ]
@@ -99,11 +99,11 @@
 #let subsec(title) = heading(level: 3, numbering: none, outlined: true, bookmarked: true, title)
 #let subsubsec(title) = heading(level: 4, numbering: none, outlined: true, bookmarked: true, title)
 
-#let subtitle(body) = block(above: 0.25em, below: 0.55em, width: 100%)[
+#let subtitle(body) = block(above: 0.25em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.7em)
   #text(size: 12.0pt, fill: luma(55), body)
 ]
-#let byline(body) = align(center, block(above: 0.2em, below: 0.15em, width: 100%)[
+#let byline(body) = align(center, block(above: 0.2em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
   #text(size: 11.0pt, fill: luma(60), body)
 ])
@@ -169,22 +169,43 @@
 // 每个参数是一行：二元数组 (属性, 值)，或单个跨列内容。
 #let fs(..rows) = {
   let rows = rows.pos()
-  math.mat(
-    delim: "[",
+  let body = grid(
+    columns: (auto, auto),
+    column-gutter: 0.55em,
+    row-gutter: 0.36em,
+    align: (left + horizon, left + horizon),
     ..rows.map(r => {
       if type(r) == array and r.len() == 2 {
         let k = r.at(0)
-        let kk = if type(k) == str { text(k, weight: "bold", size: 9.4pt) } else { text(weight: "bold", size: 9.4pt)[#k] }
-        (kk, r.at(1))
+        let v = r.at(1)
+        let kk = if type(k) == content { k } else { text(weight: "bold", size: 9.4pt, str(k)) }
+        let vv = if type(v) == content { v } else { text(size: 9.6pt, str(v)) }
+        (kk, vv)
       } else if type(r) == array {
-        r
-      } else { (r,) }
-    })
+        r.map(c => if type(c) == content { c } else { text(size: 9.6pt, str(c)) })
+      } else {
+        (if type(r) == content { r } else { text(size: 9.6pt, str(r)) },)
+      }
+    }).flatten()
+  )
+  block(
+    stroke: (left: 0.65pt + luma(30), right: 0.65pt + luma(30)),
+    inset: (left: 0.48em, right: 0.48em, y: 0.28em),
+    {
+      place(top + left, dx: -0.48em, dy: -0.28em, line(length: 0.30em, stroke: 0.65pt + luma(30)))
+      place(bottom + left, dx: -0.48em, dy: 0.28em, line(length: 0.30em, stroke: 0.65pt + luma(30)))
+      place(top + right, dx: 0.48em, dy: -0.28em, line(length: 0.30em, stroke: 0.65pt + luma(30)))
+      place(bottom + right, dx: 0.48em, dy: 0.28em, line(length: 0.30em, stroke: 0.65pt + luma(30)))
+      body
+    }
   )
 }
 // f-结构集合（并列共享/集合值）
 #let fset(..items) = {
-  math.mat(delim: "{", ..items.pos().map(x => (x,)))
+  math.display(math.mat(
+    delim: "{",
+    items.pos().map(x => math.display(x))
+  ))
 }
 // 带对齐的表格化 AVM（复杂多列时用）
 #let avm(..rows) = block(above: 0.3em, below: 0.3em, {

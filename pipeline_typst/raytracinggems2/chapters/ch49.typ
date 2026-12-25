@@ -43,7 +43,7 @@ ReBLUR 面向现代游戏,每像素需以下输入(清单 49-1):n 世界法线;v
        return p;
     }
 ```
-#fig([图 49-3], [管线概览。], image("../figures/ch49_fig03.png", width: 12.47cm))
+#fig([图 49-3], [管线概览。], image("../figures/ch49_fig03.svg", width: 12.47cm))
 #heading(level: 2)[49.5　管线概览]
 漫反射与镜面降噪器共用同一管线:图 49-3 的通道序列。
 
@@ -63,7 +63,7 @@ ReBLUR 面向现代游戏,每像素需以下输入(清单 49-1):n 世界法线;v
 
 (表格)
 
-#fig([图 49-4], [环境光遮蔽示例上的历史修复:上为输入前四级(最左为输入)用简单双线性上采样(色渗明显);下为同四级双边上采样。], image("../figures/ch49_fig04.png", width: 11.98cm))
+#fig([图 49-4], [环境光遮蔽示例上的历史修复:上为输入前四级(最左为输入)用简单双线性上采样(色渗明显);下为同四级双边上采样。], image("../figures/ch49_fig04.svg", width: 11.98cm))
 #note([无渗色上采样。])
 历史重建从粗级开始(依镜面粗糙度),迅速收敛回基础级;为避免色渗用分层重建滤波:按像素粗糙度从最粗 mip 开始做 3×3 跨双边滤波(图 49-4);足迹每样本权重比较基础级真实 viewZ 与当前级插值 `viewZ_mip`;若权重和接近零,说明当前级数据过度平均与当前像素 viewZ 不匹配,切换下一更细级,重复至权重和超阈值。历史修复为性能不使用法线\/粗糙度等其他权重。完整重建仅在新出现区域持续 1–3 帧(依粗糙度);之后模糊通道按材质属性重新分配能量;历史重置后下一帧先前模糊信号仍在时域累积中与当前输入混合,历史修复切到更细级。
 
@@ -126,7 +126,7 @@ ReBLUR 只有一个时域累积通道;时域稳定通道不同,主要目的是�
 #heading(level: 3)[49.8.1　基于表面运动的镜面重投影]
 用常规表面运动向量重投影镜面历史;若累积因子固定,对低\/中粗糙度、掠射角、高视差无效。视差是相机
 
-#fig([图 49-5], [两帧间当前与上帧位置视差。], image("../figures/ch49_fig05.png", width: 11.98cm))
+#fig([图 49-5], [两帧间当前与上帧位置视差。], image("../figures/ch49_fig05.svg", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
 清单 49-3　计算视差。]
@@ -156,7 +156,7 @@ ReBLUR 只有一个时域累积通道;时域稳定通道不同,主要目的是�
   float GetSpecAccumSpeed(float Amax, float roughness, float NoV, float
       parallax)
   {
-     $"float" "acos01sq" = 1.0 - "NoV"; // "Approximation" "of" "acos"^2 "in" "normalized"$
+     "float" "acos01sq" = 1.0 - "NoV"; // "Approximation" "of" "acos"^2 "in" "normalized"
                           // form
      float a = pow(saturate(acos01sq), IsReference() ? 0.5 : SPEC_ACCUM_CURVE
          );
@@ -172,7 +172,7 @@ ReBLUR 只有一个时域累积通道;时域稳定通道不同,主要目的是�
 ```
 后者 ReBLUR 未用,因预模糊空间滤波不足以保证充分降噪,高局部方差妨碍时域累积用宽方差颜色钳制(若输入较干净仍可用)。可定义 A=f(A,n·v,parallax) 估计不增加时域滞后的最大允许累积帧数;f 应:低粗糙度更小;|n·v| 小更小(Fresnel 不随表面运动);视差大(两帧视角变化大)更小。经验发现清单 49-4 效果良好。最终仅用表面运动重投影合并历史的步骤:
 
-#fig([图 49-6], [反射虚拟位置。], image("../figures/ch49_fig06.png", width: 11.98cm))
+#fig([图 49-6], [反射虚拟位置。], image("../figures/ch49_fig06.svg", width: 11.98cm))
 1. parallax=ComputeParallax(X,Xprev,cameraDelta)(清单 $49-3);2. A_("surf")="GetSpecAccumSpeed"(A,"roughness","NoV","parallax")($清单 49-4);3. 用表面运动重投影镜面历史$;4. "current"="lerp"("history","input",1/(1+A_("surf")))$。
 
 #heading(level: 3)[49.8.2　基于虚拟运动的镜面重投影]
@@ -184,7 +184,7 @@ ReBLUR 只有一个时域累积通道;时域稳定通道不同,主要目的是�
 ```
 结果纹理坐标取重投影历史;直接用只对纯镜面(roughness=0)有效,一般镜面瓣可"压平",使反射"视觉上"更靠近表面;直觉虚拟运动在 roughness=1 时应解为表面运动(图 49-7)。良好数学近似
 
-#fig([图 49-7], [粗糙度与镜面反射。], image("../figures/ch49_fig07.png", width: 11.98cm))
+#fig([图 49-7], [粗糙度与镜面反射。], image("../figures/ch49_fig07.svg", width: 11.98cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
 清单 49-5　镜面主导因子。]
@@ -297,7 +297,7 @@ ReBLUR 只有一个时域累积通道;时域稳定通道不同,主要目的是�
 #heading(level: 2)[49.9　采样空间]
 ReBLUR 基于世界空间核收集图像样本:漫反射围绕像素法线构建采样基;镜面围绕反射 dGGX(图 49-9);切向量垂直于像素法线,允许依视角缩放以实现真实镜面拉长。清单 49-9 计算 Poisson 盘样本分布平面。
 
-#fig([图 49-9], [采样空间。], image("../figures/ch49_fig09.png", width: 12.01cm))
+#fig([图 49-9], [采样空间。], image("../figures/ch49_fig09.svg", width: 12.01cm))
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
 #set text(size: 9.2pt, weight: "bold")
 清单 49-9　获取核基。]

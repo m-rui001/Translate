@@ -151,7 +151,7 @@ $ argmin_(x in RR^p) r(x) + 1/n sum_(i=1)^n (f_i (x) + h_i (x)), $ <eq-dist-prob
 
 生成。由
 
-#align(center, math.equation(block: true, numbering: none, $inf_(y in RR^q) sum_(i=1)^n ⟨v_i, y⟩ = cases(0, &"若" v_1 + dots.c + v_n = 0, -infinity, &"否则",)$))
+#align(center, math.equation(block: true, numbering: none, $inf_(y in RR^q) sum_(i=1)^n ⟨v_i, y⟩ = cases(0 &"若" v_1 + dots.c + v_n = 0, -infinity &"否则",)$))
 
 以及
 
@@ -183,7 +183,7 @@ $ argmin_(x in RR^p) r(x) + 1/n sum_(i=1)^n (f_i (x) + h_i (x)), $ <eq-dist-prob
 
 生成，其中 $RR_+^q$ 表示非负象限。令
 
-#align(center, math.equation(block: true, numbering: none, $psi_i (u) = cases(sup_(x_i in RR^(p_i)) (⟨-u, g_i (x_i)⟩ - f_i (x_i)), &"若" u >= 0, infinity, &"否则",)$))
+#align(center, math.equation(block: true, numbering: none, $psi_i (u) = cases(sup_(x_i in RR^(p_i)) (⟨-u, g_i (x_i)⟩ - f_i (x_i)) &"若" u >= 0, infinity &"否则",)$))
 
 得到主对偶问题
 

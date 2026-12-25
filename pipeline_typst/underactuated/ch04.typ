@@ -366,7 +366,7 @@ m r^2 dot.double(theta) + 2 m r dot(r) dot(theta) - m g r sin theta = 0 . $)
 
 我们的弹簧负载倒立摆（SLIP）分析之所以能大幅简化，关键在于假设腿是无质量的，并且可以在腾空阶段瞬时移动到期望的落足位置。这听起来可能像是一种过度的简化，但事实上，如今腿足机器人领域的一个明显趋势，正是制造出能够使这类抽象（近似）成立的物理装置。尤其是对四足机器人而言，只要能把脚瞬时移到身体倾倒的方向，就很难摔倒。
 
-#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("data/ext_8e224272.jpg", width: 100%)], [#image("data/ext_fe79b80a.jpg", width: 100%)])], caption: [(左) Boston Dynamics 的 Spot-mini；(右) 麻省理工学院的 Mini-Cheetah。这两款都是四足机器人。])
+#ufig-box([#grid(columns: (1fr, 1fr), column-gutter: 1em, [#image("data/ext_8e224272.svg", width: 100%)], [#image("data/ext_fe79b80a.svg", width: 100%)])], caption: [(左) Boston Dynamics 的 Spot-mini；(右) 麻省理工学院的 Mini-Cheetah。这两款都是四足机器人。])
 
 假设腿无质量还带来一个很好的概念上的优势------我们可以很自然地认为，控制器设计就是#emph[每一步]做一次控制决策。这与我们的庞加莱分析很契合------我们可以把 SLIP 模型的顶点到顶点映射看作由（标量）控制决策 $u \[ n \]$ 参数化，该决策设定第 $n$ 次跳跃的落足角：
 

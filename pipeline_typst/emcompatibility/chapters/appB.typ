@@ -39,7 +39,7 @@
   ([$b$], [$op("Im")(c)$ = $c$ 的虚部 = 纵坐标]),
 ))
 
-#fig("B.1", [笛卡尔复平面], image("../figures/figB.1.png", width: 38%))
+#fig("B.1", [笛卡尔复平面], image("../figures/figB.1.svg", width: 38%))
 
 #h2[B.3　极坐标复平面]
 
@@ -56,7 +56,7 @@
   ([$j$], [$sqrt(-1)$]),
 ))
 
-#fig("B.2", [极坐标复平面], image("../figures/figB.2.png", width: 40%))
+#fig("B.2", [极坐标复平面], image("../figures/figB.2.svg", width: 40%))
 
 #h2[B.4　复共轭]
 
@@ -77,4 +77,4 @@ $c = a + j b$ 的复共轭在本书中记为 $c^*$，定义为：
 
 图 B.3 给出电阻 $R$、电感 $L$ 和电容 $C$ 在笛卡尔复平面中的阻抗。
 
-#fig("B.3", [笛卡尔复平面中的 RLC 阻抗。(a) 笛卡尔复平面中的电阻。(b) 笛卡尔复平面中的电感。(c) 笛卡尔复平面中的电容。(d) 串联电阻与电感], image("../figures/figB.3.png", width: 58%))
+#fig("B.3", [笛卡尔复平面中的 RLC 阻抗。(a) 笛卡尔复平面中的电阻。(b) 笛卡尔复平面中的电感。(c) 笛卡尔复平面中的电容。(d) 串联电阻与电感], image("../figures/figB.3.svg", width: 58%))

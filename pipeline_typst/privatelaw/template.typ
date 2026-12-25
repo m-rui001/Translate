@@ -47,19 +47,19 @@
       #it
     ]
   show heading.where(level: 2): it => block(
-    above: 1.1em, below: 0.5em, width: 100%,
+    above: 1.1em, below: 0.8em, width: 100%,
   )[
     #set text(size: 12.6pt, weight: "bold")
     #it
   ]
   show heading.where(level: 3): it => block(
-    above: 0.92em, below: 0.4em, width: 100%,
+    above: 0.92em, below: 0.8em, width: 100%,
   )[
     #set text(size: 11.2pt, weight: "bold")
     #it
   ]
   show heading.where(level: 4): it => block(
-    above: 0.8em, below: 0.35em, width: 100%,
+    above: 0.8em, below: 0.8em, width: 100%,
   )[
     #set text(size: 10.5pt, weight: "bold")
     #it

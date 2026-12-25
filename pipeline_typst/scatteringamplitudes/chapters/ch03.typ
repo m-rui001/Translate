@@ -53,7 +53,7 @@ $g_(upright(Y M)) = 1$ 和 $mu_(upright(R)) = 1$。此外，因子
 $alpha_(upright(Y M)) mu_(upright(R))^(\( 4 - D \)) \/ \( 4 pi \)^(\( D - 2 \) \/ 2)$
 也将被省略，因为它们同样可以在计算结束时恢复。
 
-#fig-box("3.1", "/figures/ch3_loopamps_01_cn.png", [示例环形拓扑图。(a) 三角形；(b) 盒图；(c) 两圈双盒图。])
+#fig-box("3.1", "/figures/ch3_loopamps_01_cn.svg", [示例环形拓扑图。(a) 三角形；(b) 盒图；(c) 两圈双盒图。])
 
 在单圈层次上，所有拓扑都具有 $n$ 边形的形式，并带有一个可能的分子函数
 $N$，
@@ -344,7 +344,7 @@ $cal(N) = 4$
   )
 
 ]
-$cal(N) = 4$ sYM 理论的粒子内容总结于图~3.1 中。 除了针对胶子的
+$cal(N) = 4$ sYM 理论的粒子内容总结于表~3.1 中。 除了针对胶子的
 Parke--Taylor MHV 公式~(1.191) 之外，我们还有
 $ A^(\( 0 \)) \( 1_Lambda^(-) \, 2^(-) \, 3^(+) \, 4_Lambda^(+) \) & = frac(- upright(i) thin chevron.l 1 2 chevron.r^3 chevron.l 2 4 chevron.r, chevron.l 1 2 chevron.r chevron.l 2 3 chevron.r chevron.l 3 4 chevron.r chevron.l 4 1 chevron.r) thin \,\ A^(\( 0 \)) \( 1_Lambda^(-) \, 2^(+) \, 3^(-) \, 4_Lambda^(+) \) & = frac(- upright(i) thin chevron.l 1 3 chevron.r^3 chevron.l 3 4 chevron.r, chevron.l 1 2 chevron.r chevron.l 2 3 chevron.r chevron.l 3 4 chevron.r chevron.l 4 1 chevron.r) thin \,\ A^(\( 0 \)) \( 1_Lambda^(+) \, 2^(-) \, 3^(+) \, 4_Lambda^(-) \) & = frac(- upright(i) thin chevron.l 1 2 chevron.r chevron.l 2 4 chevron.r^3, chevron.l 1 2 chevron.r chevron.l 2 3 chevron.r chevron.l 3 4 chevron.r chevron.l 4 1 chevron.r) thin \,\ A^(\( 0 \)) \( 1_Lambda^(+) \, 2^(+) \, 3^(-) \, 4_Lambda^(-) \) & = frac(- upright(i) thin chevron.l 1 3 chevron.r chevron.l 3 4 chevron.r^3, chevron.l 1 2 chevron.r chevron.l 2 3 chevron.r chevron.l 3 4 chevron.r chevron.l 4 1 chevron.r) thin \,\ A^(\( 0 \)) \( 1_phi.alt \, 2^(-) \, 3^(+) \, 4_phi.alt \) & = frac(upright(i) thin chevron.l 1 2 chevron.r^2 chevron.l 2 4 chevron.r^2, chevron.l 1 2 chevron.r chevron.l 2 3 chevron.r chevron.l 3 4 chevron.r chevron.l 4 1 chevron.r) thin \,\ A^(\( 0 \)) \( 1_phi.alt \, 2^(+) \, 3^(-) \, 4_phi.alt \) & = frac(upright(i) thin chevron.l 1 3 chevron.r^2 chevron.l 3 4 chevron.r^2, chevron.l 1 2 chevron.r chevron.l 2 3 chevron.r chevron.l 3 4 chevron.r chevron.l 4 1 chevron.r) thin \, $
 其中我们对胶子省略了粒子下标。

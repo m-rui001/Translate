@@ -25,7 +25,7 @@ $ O' = O_L(I) = mat(R, frak(p); frak(p)^(-1), R). $]
 我们断言存在嵌入 $bb(Z)_K arrow.r O$，但不存在嵌入 $bb(Z)_K arrow.r O'$。断言的第一部分很容易：取有理标准形，考虑嵌入
 #eqn("31.1.2")[$w arrow.r alpha = mat(0, 1; 1, sqrt(-5)).$]
 
-证明 $bb(Z)_K n o t i n O'$ 较为困难。（嵌入 (31.1.2) 无法扩张到 $O'$，因为非对角系数不合；而且我们也无法显然地将这个嵌入共轭过去，因为理想 $frak(p)$ 不是主理想。）这样的嵌入由矩阵
+证明 $bb(Z)_K in.not O'$ 较为困难。（嵌入 (31.1.2) 无法扩张到 $O'$，因为非对角系数不合；而且我们也无法显然地将这个嵌入共轭过去，因为理想 $frak(p)$ 不是主理想。）这样的嵌入由矩阵
 $ alpha' = mat(a, b; c, -a + sqrt(-5)) in mat(R, frak(p); frak(p)^(-1), R) $
 确定，并满足
 #eqn("31.1.3")[$-det(alpha') = a^2 - sqrt(-5) a + b c = 1.$]
@@ -40,14 +40,14 @@ $ alpha' = mat(a, b; c, -a + sqrt(-5)) in mat(R, frak(p); frak(p)^(-1), R) $
 
 *31.1.4.* 令 $R = R(T)$ 为一个带有合格集合 $T$ 的整体环，并令 $F = op("Frac")(R)$ 为其分式域。设 $B$ 是 $F$ 上的四元数代数，且假设 $B$ 是 $T$-不定的。令 $O subset.eq B$ 为一个 $R$-序。
 
-令 $K supset.eq F$ 为可分二次 $F$-代数，且令 $S subset.eq K$ 为一个 $R$-序。假设 $E m b(S; O) neq emptyset$，也就是说，对所有素理想 $frak(p) subset.eq R$，$R_frak(p)$-代数 $S_frak(p)$ 都最优地嵌入 $O_frak(p)$。
+令 $K supset.eq F$ 为可分二次 $F$-代数，且令 $S subset.eq K$ 为一个 $R$-序。假设 $op("Emb")(S; O) neq emptyset$，也就是说，对所有素理想 $frak(p) subset.eq R$，$R_frak(p)$-代数 $S_frak(p)$ 都最优地嵌入 $O_frak(p)$。
 
-我们要解决的问题，是弄清局部最优嵌入何时能够粘合起来，得到整体最优嵌入。首先，由推论 30.4.18，我们知道在 $O$ 的属中存在某个序 $O' in Gen O$（即与 $O$ 局部同构），使得 $E m b(S, O') neq emptyset$。
+我们要解决的问题，是弄清局部最优嵌入何时能够粘合起来，得到整体最优嵌入。首先，由推论 30.4.18，我们知道在 $O$ 的属中存在某个序 $O' in Gen O$（即与 $O$ 局部同构），使得 $op("Emb")(S, O') neq emptyset$。
 
 == 31.1　选择性序
 
-#defn("31.1.5")[若对所有 $O' in Gen O$ 都有 $E m b(S, O') neq emptyset$，则称 $Gen O$ 对 $S$ 是全有的。若 $Gen O$ 不是全有的，即存在 $O' in Gen O$ 使得
-$ E m b(S, O') = emptyset, $
+#defn("31.1.5")[若对所有 $O' in Gen O$ 都有 $op("Emb")(S, O') neq emptyset$，则称 $Gen O$ 对 $S$ 是全有的。若 $Gen O$ 不是全有的，即存在 $O' in Gen O$ 使得
+$ op("Emb")(S, O') = emptyset, $
 则称 $Gen O$ 对 $S$ 是最优选择性的。
 
 按定义，$Gen O$ 对 $S$ 全有，当且仅当 $S$ 最优地嵌入每个与 $O$ 局部同构的序 $O'$。]
@@ -60,7 +60,7 @@ $ (O S) quad K "是" F "的类域" H_(G N(O)) "的子域，该类域由" Cl_(G N
 
 (a) $Gen O$ 对 $S$ 最优选择，当且仅当最优选择性条件 (OS) 成立。
 
-(b) 若 $Gen O$ 对 $S$ 最优选择，则恰有一半的型 $[O'] in Typ O$ 满足 $E m b(S, O') neq emptyset$。
+(b) 若 $Gen O$ 对 $S$ 最优选择，则恰有一半的型 $[O'] in Typ O$ 满足 $op("Emb")(S, O') neq emptyset$。
 
 (c) 在所有情况下，只要两边都非零，对所有 $O' in Gen O$，都有
 $ m(S, O'; O'^times) = m(S, O; O^times). $
@@ -71,9 +71,9 @@ $ m(S, O'; O'^times) = m(S, O; O^times). $
 
 *31.1.9.* 当 $Gen O$ 对 $S$ 最优选择时，我们可以细化主定理 31.1.7(b)，辨别出哪些一半的序型存在 $S$ 的最优嵌入。
 
-由假设 $E m b(S, O) neq emptyset$，我们知道 $S$ 嵌入到 $O$ 的属中的某个序里；不妨直接取这个序为 $O$，因此假设 $E m b(S, O) neq emptyset$。令 $O' in Gen O$。那么 $O'$ 与 $O$ 相连，故对某个可逆右 $O$-理想 $I subset.eq O$，有 $O' = O_L(I)$。令
+由假设 $op("Emb")(S, O) neq emptyset$，我们知道 $S$ 嵌入到 $O$ 的属中的某个序里；不妨直接取这个序为 $O$，因此假设 $op("Emb")(S, O) neq emptyset$。令 $O' in Gen O$。那么 $O'$ 与 $O$ 相连，故对某个可逆右 $O$-理想 $I subset.eq O$，有 $O' = O_L(I)$。令
 $ a = [O : O sect O'] = [O' : O sect O'].$
-则 $E m b(S, O') neq emptyset$ 当且仅当 $Frob_a$ 在 $Gal(K | F)$ 中平凡。
+则 $op("Emb")(S, O') neq emptyset$ 当且仅当 $Frob_a$ 在 $Gal(K | F)$ 中平凡。
 
 例如，若 $a = frak(p)$ 为素理想，则 $Frob_frak(p)$ 在 $Gal(K | F)$ 中平凡，当且仅当 $frak(p)$ 在 $K$ 中不是惰性的。对于极大序，我们也可以用布鲁哈–蒂茨树上的距离等价地表述这个指数（见第 23.5 节及习题 23.9）。
 
@@ -109,7 +109,7 @@ $ nrd(O^times) = R^times_(>Omega_0). $]
 
 回忆 $G(O) = F^times_(>Omega_0) nrd(O^times) = F^times_(>Omega_0) R^times$，因为 $O$ 是艾希勒序，因而局部范数极大。因此 $H_(G(O))$ 是 $F$ 的最大阿贝尔扩张，它在 $Ram(B)$ 中的实位之外处处不分歧，并且 $T$ 中其余各位 $v$ 完全分裂。
 
-正规化子 $nrd(N_(B^times)(O))$ 是局部正规化子的受限直积；这些正规化子在 $frak(p) | D$ 时由 (23.2.8) 计算，在 $frak(p) not| D$ 时由推论 23.3.14 计算。对于后一种情形，
+正规化子 $nrd(N_(B^times)(O))$ 是局部正规化子的受限直积；这些正规化子在 $frak(p) | D$ 时由 (23.2.8) 计算，在 $frak(p) nmid D$ 时由推论 23.3.14 计算。对于后一种情形，
 $ nrd(N_(B_frak(p)^times)(O_frak(p))) =
 cases(
   F_frak(p)^(times 2) R_frak(p)^times & "若" ord_frak(p)(M) "为偶数",
@@ -122,7 +122,7 @@ $op("Cl")_G(O)_R arrow.r op("Cl")_(G N(O))_R$
 $op("Cl")_G(O)_R/(op("Cl")_G(O)_R)^2$，
 再进一步模掉满足 $p | D = op("disc")(B)$ 且 $p | M$、$op("ord")_p(M)$ 为奇数的素数。
 
-现在我们完成证明。若 $K$ 不是域，则所有所需结论都成立；因此设 $K$ 是域。由于 $K h o o k a r r o w.r B$，若 $v in op("Pl")(F)$ 在 $B$ 中分歧，则 $v$ 在 $B$ 中也分歧。$K subset.eq H_(G N(O))$ 在阿基米德位处成立，当且仅当扩张 $K supset.eq F$ 中的阿基米德分歧不超过这一分歧。类似地，上一段中的条件给出了 (c)–(d)，并且 $K$ 在所有非阿基米德位 $v$ 处均不分歧。为得出 (b)，若 $p | D$，则 $p$ 在 $H_(G N(O))$ 中分裂，因而也在 $K$ 中分裂；但我们假设 $K h o o k a r r o w.r B$，故 $K_p h o o k a r r o w.r B_p$，这与 $B_p$ 是除代数矛盾，因此不存在这样的 $p$。□
+现在我们完成证明。若 $K$ 不是域，则所有所需结论都成立；因此设 $K$ 是域。由于 $K arrow.r.hook.r B$，若 $v in op("Pl")(F)$ 在 $B$ 中分歧，则 $v$ 在 $B$ 中也分歧。$K subset.eq H_(G N(O))$ 在阿基米德位处成立，当且仅当扩张 $K supset.eq F$ 中的阿基米德分歧不超过这一分歧。类似地，上一段中的条件给出了 (c)–(d)，并且 $K$ 在所有非阿基米德位 $v$ 处均不分歧。为得出 (b)，若 $p | D$，则 $p$ 在 $H_(G N(O))$ 中分裂，因而也在 $K$ 中分裂；但我们假设 $K arrow.r.hook.r B$，故 $K_p arrow.r.hook.r B_p$，这与 $B_p$ 是除代数矛盾，因此不存在这样的 $p$。□
 
 == 31.3　选择性问题的准备
 
@@ -135,7 +135,7 @@ $op("Cl")_G(O)_R/(op("Cl")_G(O)_R)^2$，
 本章余下部分始终假设 $K$ 是域。
 
 设 $O^1 le Gamma le N_(B^times)(O)$（见 30.3.10）。回顾双射（30.3.13）：
-$E m b(S, O; Gamma) arrow.l.r K^times backslash E/Gamma$
+$op("Emb")(S, O; Gamma) arrow.l.r K^times backslash E/Gamma$
 
 其中
 $E = { beta in B^times : K_beta sect O = S_beta}$
@@ -257,7 +257,7 @@ $F^times_(>Sigma_0) op("nrd")(K^times) = F^times_(>Omega_0) op("nrd")(K^times) o
 
 #prop("31.4.4")[
 设 $[O'] in Typ(O)$，并由 $B^times nu N_(B^times)(O)$ 中的类表示。则
-$E m b(S,O') ne emptyset$
+$op("Emb")(S,O') ne emptyset$
 当且仅当
 $op("nrd")(nu) in F^times_(>Omega_0) op("nrd")(E)$。
 ]
@@ -265,12 +265,12 @@ $op("nrd")(nu) in F^times_(>Omega_0) op("nrd")(E)$。
 *证明.* 定义
 $E' = {beta' in B^times : K_(beta') sect O' = S_(beta')}$，
 于是
-$E m b_R(S,O') arrow.l.r K^times backslash E'$，对 $hat(E')$ 也有类似的对应。
+$op("Emb")_R(S,O') arrow.l.r K^times backslash E'$，对 $hat(E')$ 也有类似的对应。
 
-设 $E m b(S,O') ne emptyset$，并由 $beta' in E'$ 表示。那么
+设 $op("Emb")(S,O') ne emptyset$，并由 $beta' in E'$ 表示。那么
 $K_(beta') sect O' = K_(beta') sect O_(nu^(-1)) = S_(beta')$。
 
-所以 $beta' nu=b e t a i n E$。因此
+所以 $beta' nu=beta i n E$。因此
 $
 op("nrd")(nu)=op("nrd")(beta'^(-1))op("nrd")(beta)
   in F^times_(>0) op("nrd")(E).
@@ -292,12 +292,12 @@ $
 $
 op("nrd")(beta')=op("nrd")(beta nu^(-1))=a^(-1) in F^times_(>0).
 $
-因此由引理 31.3.5，存在映到 $beta'$ 的 $beta' in E'$，从而 $E m b(S,O') ne emptyset$，如所述。□
+因此由引理 31.3.5，存在映到 $beta'$ 的 $beta' in E'$，从而 $op("Emb")(S,O') ne emptyset$，如所述。□
 
 下面的推论说明了上述命题的重要性。
 
 #cor("31.4.6")[
-若 $F^times_(>0) op("nrd")(E)=F^times$，则对于属 $Gen(O)$ 中的所有序 $O'$，都有 $E m b(S,O') ne emptyset$。否则，$F^times_(>0) op("nrd")(E) < F^times$ 且其指数为 $2$；在 $Typ(O)$ 中，恰有一半的序的类型满足 $E m b(S,O') ne emptyset$：当且仅当
+若 $F^times_(>0) op("nrd")(E)=F^times$，则对于属 $Gen(O)$ 中的所有序 $O'$，都有 $op("Emb")(S,O') ne emptyset$。否则，$F^times_(>0) op("nrd")(E) < F^times$ 且其指数为 $2$；在 $Typ(O)$ 中，恰有一半的序的类型满足 $op("Emb")(S,O') ne emptyset$：当且仅当
 $
 op("nrd")(nu) in F^times_(>0) op("nrd")(K^times),
 $
@@ -305,7 +305,7 @@ $
 $
 O'=nu O nu^(-1) sect B
 $
-且 $E m b(S,O') ne emptyset$。
+且 $op("Emb")(S,O') ne emptyset$。
 
 特别地，在后一种情形下，$\# Typ(O)$ 为偶数。
 ]
@@ -324,7 +324,7 @@ $
 F^times_(>0) op("nrd")(K^times) op("nrd")(N_B^times(O))
   le F^times_(>0) op("nrd")(E), t a g(31.5.2)
 $
-其指数至多为 $2$。若式 (31.5.2) 中取等号，则对于任意 $O' in Gen(O)$，只要 $E m b(S,O')$ 非空，就有
+其指数至多为 $2$。若式 (31.5.2) 中取等号，则对于任意 $O' in Gen(O)$，只要 $op("Emb")(S,O')$ 非空，就有
 $
 m(S,O;O^times)=m(S,O';O'^times).
 $
@@ -332,7 +332,7 @@ $
 
 *证明.* 关于指数的断言由夹逼 31.3.15 的分层得到。
 
-对于第二个断言，设 $E m b(S,O')$ 非空；则由命题 31.4.4，有 $O'=O nu^(-1) sect B$，其中 $op("nrd")(nu) in F^times_(>0) op("nrd")(E)$。若式 (31.5.2) 中取等号，则存在 $a in F^times_(>0)$、$alpha in K^times$ 以及 $eta in N_B^times(O)$，使得
+对于第二个断言，设 $op("Emb")(S,O')$ 非空；则由命题 31.4.4，有 $O'=O nu^(-1) sect B$，其中 $op("nrd")(nu) in F^times_(>0) op("nrd")(E)$。若式 (31.5.2) 中取等号，则存在 $a in F^times_(>0)$、$alpha in K^times$ 以及 $eta in N_B^times(O)$，使得
 $
 op("nrd")(nu)=a op("nrd")(alpha) op("nrd")(eta). t a g(31.5.3)
 $
@@ -505,7 +505,7 @@ $
 $
 w^2-b w+1=0.
 $
-因此 $E m b(S,O) ne emptyset$（命题 30.5.3(a)）。
+因此 $op("Emb")(S,O) ne emptyset$（命题 30.5.3(a)）。
 
 由于我们特意取了 $K=H^+$，最优选择性条件 (OS) 成立。因此，$S$ 恰好嵌入 $O_1$ 或 $O_2$ 中的一个。我们发现
 $
@@ -584,7 +584,7 @@ $0 = lambda_0 < lambda_1 le lambda_2 le dots,$
 $ iota: B arrow.r M_2(R)^t times M_2(C)^c.$
 令 $H := (H^2)^t times (H^3)^c$，如 (38.2.9) 所示，并令
 $P B^(times>0) := B^(times>0) / F^times,$
-则可见 $iota(P B^(times>0)) subset.eq I s o m^+(H)$，它通过分式线性变换作用于 $H$，且作用保持定向。
+则可见 $iota(P B^(times>0)) subset.eq op("Isom")^+(H)$，它通过分式线性变换作用于 $H$，且作用保持定向。
 
 令 $R = Z_F$ 为 $F$ 的整数环，令 $O subset.eq B$ 为一个 $R$-序。那么群
 $Gamma_1(O) := iota(O^1 / { -1, 1 }) subset.eq P B^(times>0)$
@@ -611,7 +611,7 @@ $m(S, O; O^times) = m(S, O'; O'^times)$。
 
 #cor("31.8.4")[$Gen O$ 是友好的，且 $O' in Gen O$ 满足 $O' ne O$。再假设对所有 $sigma in Aut(F)$，都有 $sigma(Ram(B)) ne Ram(B)$。那么 $X_1(O)$ 和 $X_1(O')$ 是维数为 $m$、拉普拉斯等谱但不同构的黎曼流形。]
 
-*证明.* 由定理 31.8.2 和主定理 31.1.7，得到等谱性。为证明 $X$ 与 $X'$ 不等距，由于 $O' ne O$，我们知道 $P O'$ 与 $P O$ 在 $B^times$ 中不共轭；但我们需要对 $I s o m^+(H)$ 中的群 $Gamma_1(O')$ 与 $Gamma_1(O)$ 证明这一点，而后者稍大一些（见注 38.2.11）。细节留作习题 31.3（或参见 Linowitz–Voight [LV2015, Proposition 2.24]）。□
+*证明.* 由定理 31.8.2 和主定理 31.1.7，得到等谱性。为证明 $X$ 与 $X'$ 不等距，由于 $O' ne O$，我们知道 $P O'$ 与 $P O$ 在 $B^times$ 中不共轭；但我们需要对 $op("Isom")^+(H)$ 中的群 $Gamma_1(O')$ 与 $Gamma_1(O)$ 证明这一点，而后者稍大一些（见注 38.2.11）。细节留作习题 31.3（或参见 Linowitz–Voight [LV2015, Proposition 2.24]）。□
 
 定理 31.8.1 证明的其余部分涉及寻找合适的数据 $F, B, O$。我们按照 Linowitz–Voight [LV2015, Example 5.2] 给出 $m = 2$ 时的一对例子：一对紧致双曲二维流形，亏格均为 $6$，它们等谱但不同构。
 
@@ -632,7 +632,7 @@ $K = F(sqrt(-1))$ 和 $K = F(sqrt(-3))$。
 由于 $B$ 在一个有限位处分歧，由命题 31.2.1，$O$ 的属是 genial 的；又由于 $Aut(F)$ 是平凡的，推论 31.8.4 的假设得到满足：$X_(11)$ 与 $X_(12)$ 拉普拉斯等谱，但不同构。
 
 最后，由定理 39.1.13，
-$a r e a(X_i) = 20 pi$，
+$op("area")(X_i) = 20 pi$，
 因此当 $i = 1, 2$ 时，均有 $g(X_i) = 6$。它们的基本域见图 31.8.6。
 
 #fig("31.8.6")[亏格为 $6$ 的流形 $X(Gamma_(11))$、$X(Gamma_(12))$ 的基本域。]
@@ -671,8 +671,8 @@ $
 #exer("31.3")[▷ 采用第 31.8 节的记号，设
 $Gamma, Gamma' le B^times/F^times$，
 且
-$iota: B^times_(>0)/F^times arrow.r I s o m^+(H)$。
-则 $X(Gamma)$ 与 $X(Gamma')$ 等距，当且仅当存在 $G := I s o m^+(H)$ 的因子置换 $sigma$ 和 $nu in iota(B^times)$，使得
+$iota: B^times_(>0)/F^times arrow.r op("Isom")^+(H)$。
+则 $X(Gamma)$ 与 $X(Gamma')$ 等距，当且仅当存在 $G := op("Isom")^+(H)$ 的因子置换 $sigma$ 和 $nu in iota(B^times)$，使得
 $sigma(Gamma) = nu Gamma' nu^(-1)$，
 并且存在一个 $Q$-代数自同构
 $tau: B arrow.r B$，

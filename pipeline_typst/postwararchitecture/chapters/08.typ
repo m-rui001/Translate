@@ -26,7 +26,7 @@
 
 学校结构体现了贝加莫会议对建筑师新培训的建议：它摆脱任何预先确定的方法，
 
-#fig("8.2", [CIAM 暑期学校学生设计（1949）。引自《Architects’ Journal》，1949 年 9 月 15 日，276–7。由《Architects’ Journal》提供。], "figures/fig_8.2.png")
+#fig("8.2", [CIAM 暑期学校学生设计（1949）。引自《Architects’ Journal》，1949 年 9 月 15 日，276–7。由《Architects’ Journal》提供。], "figures/fig_8.2.svg")
 
 倾向于一种开放的教学经验，学生、导师与各学科专家可以共享。
 
@@ -136,7 +136,7 @@
 
 尽管其众多参与者中有国际教授与学生，CIAM 学校从未在国际辩论中产生反响（国际期刊与专著中痕迹极少），也没有给威尼斯地方当局留下印象，尽管罗杰斯与萨莫纳起初希望他们能考虑学校研讨会产生的一些关于威尼斯增长的想法。#super[52] 话虽如此，对所有参与者而言，CIAM 暑期学校代表了一次与建筑和城市规划杰出人物进行文化交流的非凡经验。此外，那些年在威尼斯种下的种子已在别处结果：
 
-#fig("8.4", [CIAM 暑期学校学生设计（1956）。引自 Gabriele Scimemi, ‘La quarta scuola estiva dei CIAM a Venezia’, Casabella-Continuità 213 (1956), 73。由《Casabella》提供。], "figures/fig_8.4.png")
+#fig("8.4", [CIAM 暑期学校学生设计（1956）。引自 Gabriele Scimemi, ‘La quarta scuola estiva dei CIAM a Venezia’, Casabella-Continuità 213 (1956), 73。由《Casabella》提供。], "figures/fig_8.4.svg")
 
 学校结构、其会议、研讨会与非正式的联合项目展示——由知名建筑师而非学生进行——类似于自 1962 年鲁瓦约蒙会议以来 Team X 每次会议的结构。德·卡洛于 1976 至 1996 年在三个地点（乌尔比诺、锡耶纳与圣马力诺）建立的国际建筑与城市设计实验室（ILAUD）的经验，忠实追随了 1950 年代暑期学校的模式。#super[53]
 

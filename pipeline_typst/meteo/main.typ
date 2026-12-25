@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《气象与海洋学中的基本数值方法》
 // 原作者：Kristofer Döös, Peter Lundberg, Aitor Aldama Campino
 // 原书：Basic Numerical Methods in Meteorology and Oceanography
@@ -28,7 +29,7 @@
   },
 )
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt, lang: "zh", region: "cn")
-#set par(justify: true, leading: 0.82em, spacing: 0.86em, first-line-indent: (amount: 2em, all: true))
+#set par(justify: true, leading: 0.82em, spacing: 0.5em, first-line-indent: (amount: 2em, all: true))
 #show heading: set text(font: ("Arial", "Noto Sans SC"), weight: "bold")
 #show heading: set block(sticky: true)
 
@@ -41,11 +42,11 @@
     ]
   ]
 }
-#show heading.where(level: 2): it => block(above: 1.25em, below: 0.6em)[
+#show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 13pt, weight: "bold", fill: c-accent, it.body)
 ]
-#show heading.where(level: 3): it => block(above: 1.0em, below: 0.45em)[
+#show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 11.3pt, weight: "bold", fill: rgb("#233d5c"), it.body)
 ]

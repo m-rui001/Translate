@@ -129,11 +129,7 @@ $ dot(g)_t(x) := (d)/(d tau)|_(tau=t) g_tau(x). $
 为了定义并确定那些代表几何上有趣的变分泛函之平衡态的曲线，需要曲线的变分（定义 2.3）。泛函是定义在全体曲线 $gamma : [a,b] -> RR^n$ 所成空间 $cal(M)$（第 2.1 节中已引入）上的某些实值函数。
 
 #defn("2.10")[
-  假设对每条曲线 $gamma : [a,b] -> RR^n$ 都能指定一个实数 $cal(E)(gamma)$。若对曲线的每个光滑单参数族
-  $ t |-> gamma_t, quad t in [t_0,t_1], quad gamma_t : [a,b] -> RR^n, $
-  函数
-  $ [t_0,t_1] -> RR, quad t |-> cal(E)(gamma_t) $
-  都是光滑的，则称 $cal(E)$ 是*光滑泛函*。
+  假设对每条曲线 $gamma : [a,b] -> RR^n$ 都能指定一个实数 $cal(E)(gamma)$。若对曲线的每个光滑单参数族 $t |-> gamma_t, quad t in [t_0,t_1], quad gamma_t : [a,b] -> RR^n$，函数 $[t_0,t_1] -> RR, quad t |-> cal(E)(gamma_t)$ 都是光滑的，则称 $cal(E)$ 是*光滑泛函*。
 ]
 
 在许多情形下，我们只想考虑那些在区间 $[a,b]$ 的边界附近保持曲线固定的变分（见图 2.2）。

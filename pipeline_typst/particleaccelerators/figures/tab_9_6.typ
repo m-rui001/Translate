@@ -1,0 +1,159 @@
+// 表 9.7  超级单元输入文件 superCell.inc（等宽文本矢量重排）
+#set page(width: 15cm, height: 21.9cm, margin: 0.1cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 5.6pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#let col(s) = raw(block: true, s)
+#grid(columns: (1fr, 1fr), column-gutter: 0.25cm,
+  col("! File: superCell.inc
+'OBJET'
+1. *1e3            ! Rigidity is 1 T m.
+5
+.001 .001 .001 .001 0. .0001
+0. 0. 0. 0. 0. 1.
+
+'MARKER'  superCell_S
+
+'INCLUDE'
+1
+F_BEND.inc[F_BEND_S:F_BEND_E]
+'DRIFT'
+40.988209
+'DRIFT'
+40.988209
+'INCLUDE'
+1
+F_BEND.inc[F_BEND_S:F_BEND_E]
+'DRIFT'
+15.600113
+'DRIFT'
+15.600113
+'INCLUDE'
+1
+D_BEND.inc[D_BEND_S:D_BEND_E]
+'DRIFT'
+24.062811
+'DRIFT'
+24.062811
+'INCLUDE'
+1
+D_BEND.inc[D_BEND_S:D_BEND_E]
+'DRIFT'
+15.600113
+'DRIFT'
+15.600113
+'INCLUDE'
+1
+F_BEND.inc[F_BEND_S:F_BEND_E]
+'DRIFT'
+40.988209
+'DRIFT'
+40.988209
+'INCLUDE'
+1
+F_BEND.inc[F_BEND_S:F_BEND_E]
+'DRIFT'
+15.600113
+'INCLUDE'
+1
+D_BEND.inc[D_BEND_S:D_BEND_E]
+'DRIFT'
+15.600113
+'DRIFT'
+15.600113
+'INCLUDE'
+1
+D_BEND.inc[D_BEND_S:D_BEND_E]
+'DRIFT'
+40.988209
+'DRIFT'
+40.988209
+'INCLUDE'
+1
+F_BEND.inc[F_BEND_S:F_BEND_E]
+'DRIFT'
+15.600113
+'DRIFT'
+15.600113
+'INCLUDE'
+1
+F_BEND.inc[F_BEND_S:F_BEND_E]
+'DRIFT'
+24.062811
+'INCLUDE'
+1
+BD2.inc[BD2_S:BD2_E]"),
+  col("'DRIFT'
+24.062811
+'MULTIPOL'
+0  .Dip
+44.6375  10. 0.1022198 -0.0437325 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+0. 0. 10.00 4.0 0.800 0.00 0.00 0.00 0.00 0. 0. 0.
+4 .1455  2.2670  -.6395  1.1558  0. 0. 0.
+0. 0. 10.00 4.0 0.800 0.00 0.00 0.00 0.00 0. 0. 0.
+4 .1455  2.2670  -.6395  1.1558  0. 0. 0.
+0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+#30|45|30     Dip  B129VA
+3   0.000000000E+00  1.77777778E-02  -2.2814180400E-03
+'MULTIPOL'
+0  .Dip
+275.505 10. 0.1022165  0.0842350 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+0. 0. 10.00 4.0 0.800 0.00 0.00 0.00 0.00 0. 0. 0.
+4 .1455  2.2670  -.6395  1.1558  0. 0. 0.
+0. 0. 10.00 4.0 0.800 0.00 0.00 0.00 0.00 0. 0. 0.
+4 .1455  2.2670  -.6395  1.1558  0. 0. 0.
+0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+#30|276|30    Dip  B129HB
+3   0.000000000E+00  0.65358025  -1.4081043695E-02
+'DRIFT'
+24.062811
+
+'DRIFT'
+60.800000
+'DRIFT'
+244.000000
+'DRIFT'
+244.000000
+'DRIFT'
+60.800000
+
+'DRIFT'
+24.062811
+'MULTIPOL'
+0  .Dip
+275.505 10. 0.1022165 -0.0844460 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+0. 0. 10.00 4.0 0.800 0.00 0.00 0.00 0.00 0. 0. 0.
+4 .1455  2.2670  -.6395  1.1558  0. 0. 0.
+0. 0. 10.00 4.0 0.800 0.00 0.00 0.00 0.00 0. 0. 0.
+4 .1455  2.2670  -.6395  1.1558  0. 0. 0.
+0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+#30|276|30    Dip  B128VA
+3   0.000000000E+00  0.6397805  -1.4081043695E-02
+'MULTIPOL'
+0  .Dip
+44.6375  10. 0.1022198 0.0435214 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+0. 0. 10.00 4.0 0.800 0.00 0.00 0.00 0.00 0. 0. 0.
+4 .1455  2.2670  -.6395  1.1558  0. 0. 0.
+0. 0. 10.00 4.0 0.800 0.00 0.00 0.00 0.00 0. 0. 0.
+4 .1455  2.2670  -.6395  1.1558  0. 0. 0.
+0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+#30|45|30    Dip  B128HB
+3   0.000000000E+00  1.77777778E-02  -2.2814180400E-03
+'DRIFT'
+24.062811
+
+'INCLUDE'
+1
+5 * FD.inc[FD_S:FD_E]
+'DRIFT'
+7.073665    ! -24.126561 + 2*15.600113
+
+'MARKER'  superCell_E
+
+ 'TWISS'
+2  1. 1.
+
+'SYSTEM'
+1
+gnuplot <./gnuplot_TWISS.gnu
+
+'END'"))

@@ -332,7 +332,7 @@
   // 决速步说明（整体逆时针倾斜约 13°，与箭头方向一致）
   draw.content(
     P(392, 148),
-    text(size: 10pt, rotate(-13deg, reflow: true, [Rate determining step])),
+    text(size: 10pt, rotate(-13deg, reflow: true, [速率决定步骤])),
     anchor: "center",
   )
   sarr((332, 180), (515, 157))
@@ -342,7 +342,7 @@
   // 不可逆步说明
   draw.content(
     P(432, 302),
-    text(size: 10pt, rotate(-13deg, reflow: true, [Irreversible step])),
+    text(size: 10pt, rotate(-13deg, reflow: true, [不可逆步骤])),
     anchor: "center",
   )
   sarr((330, 282), (522, 350))
@@ -589,12 +589,12 @@
   draw.rect(P(275, 752), P(388, 846), radius: 7 * u, stroke: ln-stroke, fill: white)
   // O=CH–CH₂–CH₂–R（SMILES {R}CCC=O，镜像使 CHO 在左、R 在右）
   mol(P(337, 790), "{R}CCC=O", s: 0.28, mirror: "horizontal", rot: 30deg)
-  draw.content(P(331, 828), text(size: 9pt, [n-aldeyhde]), anchor: "center")
+  draw.content(P(331, 828), text(size: 9pt, [正醛]), anchor: "center")
 
   // 1-烯烃圆角框
   draw.rect(P(650, 752), P(742, 820), radius: 7 * u, stroke: ln-stroke, fill: white)
   // CH₂=CH–R（SMILES C=C{R}）
   mol(P(694, 787), "C=C{R}", s: 0.31)
-  draw.content(P(696, 804), text(size: 9pt, [1-alkene]), anchor: "center")
+  draw.content(P(696, 804), text(size: 9pt, [1-烯烃]), anchor: "center")
 
 })

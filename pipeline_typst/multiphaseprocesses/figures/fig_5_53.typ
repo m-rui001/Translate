@@ -112,11 +112,11 @@
   // 左塔：x_A^Dist
   draw.line(P(252, 55), P(322, 55), stroke: axis)
   draw.line(P(308, 47), P(322, 55), P(308, 63), stroke: axis)
-  draw.content(P(282, 32), text(fill: c-ink, size: 11pt, style: "italic")[x#sub[A]#super[Dist]], anchor: "center")
+  draw.content(P(282, 32), text(fill: c-ink, size: 11pt, style: "italic")[x#sub[A]#super[馏出物]], anchor: "center")
   // 右塔：x^Dist
   draw.line(P(650, 55), P(722, 55), stroke: axis)
   draw.line(P(708, 47), P(722, 55), P(708, 63), stroke: axis)
-  draw.content(P(692, 31), text(fill: c-ink, size: 11pt, style: "italic")[x#super[Dist]], anchor: "center")
+  draw.content(P(692, 31), text(fill: c-ink, size: 11pt, style: "italic")[x#super[馏出物]], anchor: "center")
 
   // ---------------- 中间变换箭头 x̄ = Ax ----------------
   draw.line(P(294, 242), P(366, 242), stroke: axis)

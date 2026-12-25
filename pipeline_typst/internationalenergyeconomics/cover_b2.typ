@@ -2,7 +2,7 @@
 
 #let b2cover-page() = b2cover((
   layout: "dark",
-  motif: "curve",
+  motif: "globe",
   title-font: "sans",
   panel: rgb("#172a3a"),
   panel2: rgb("#234256"),

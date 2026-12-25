@@ -19,35 +19,34 @@
 #fig([6.1], [缓存控制器。])[
   #canvas({
     import draw: *
-    // 核
-    circle((4.6, 5.4), radius: 0.75, fill: white, stroke: 0.5pt + luma(90))
+    // 核（位于缓存控制器正上方）
+    circle((4.6, 5.4), radius: 0.7, fill: white, stroke: 0.5pt + luma(90))
     content((4.6, 5.4), anchor: "center", text(size: 8pt)[核])
     // 缓存控制器
     rect((3.4, 2.95), (5.8, 4.0), fill: white, stroke: 0.6pt + luma(90))
-    content((4.6, 3.47), anchor: "center", text(size: 7.6pt)[缓存\ 控制器])
-    // 缓存
-    rect((7.0, 2.85), (9.0, 4.15), fill: white, stroke: 0.5pt + luma(90))
-    content((8.0, 3.5), anchor: "center", text(size: 8pt)[缓存])
-    // 核侧箭头
-    line((4.15, 4.65), (3.95, 4.05), mark: (end: "stealth"), stroke: 0.5pt)
-    content((3.5, 4.35), anchor: "east", text(size: 7.2pt, align(right)[加载和\ 存储]))
-    line((4.95, 4.05), (5.15, 4.65), mark: (end: "stealth"), stroke: 0.5pt)
-    content((5.5, 4.35), anchor: "west", text(size: 7.2pt, align(left)[加载的\ 值]))
-    // 缓存控制器与缓存
-    line((5.85, 3.6), (6.95, 3.6), mark: (end: "stealth"), stroke: 0.5pt)
-    line((6.95, 3.35), (5.85, 3.35), mark: (end: "stealth"), stroke: 0.5pt)
-    // 核侧 / 网络侧标注与分隔线
+    content((4.6, 3.475), anchor: "center", text(size: 7.6pt)[缓存\ 控制器])
+    // 缓存（位于控制器右侧，竖向较高）
+    rect((6.9, 2.55), (8.9, 4.45), fill: white, stroke: 0.5pt + luma(90))
+    content((7.9, 3.5), anchor: "center", text(size: 8pt)[缓存])
+    // 核侧：左侧向下为加载和存储，右侧向上为加载的值
+    line((4.35, 4.62), (4.35, 4.03), mark: (end: "stealth"), stroke: 0.5pt)
+    content((4.2, 4.33), anchor: "east", text(size: 7.2pt, align(right)[加载和\ 存储]))
+    line((4.85, 4.03), (4.85, 4.62), mark: (end: "stealth"), stroke: 0.5pt)
+    content((5.0, 4.33), anchor: "west", text(size: 7.2pt, align(left)[加载的\ 值]))
+    // 缓存控制器与缓存之间的双向箭头
+    line((5.85, 3.5), (6.85, 3.5), stroke: 0.5pt, mark: (start: "stealth", end: "stealth"))
+    // 核侧 / 网络侧标注与分隔虚线
     content((1.9, 4.45), anchor: "center", text(size: 7.6pt, align(center)[核\ 侧]))
     content((1.9, 3.2), anchor: "center", text(size: 7.6pt, align(center)[网络\ 侧]))
-    line((2.6, 3.85), (3.7, 3.85), stroke: (paint: luma(100), thickness: 0.5pt, dash: "dashed"))
-    // 网络
+    line((1.4, 3.85), (2.5, 3.85), stroke: (paint: luma(100), thickness: 0.5pt, dash: "dashed"))
+    // 互连网络
     circle((4.6, 1.35), radius: (2.6, 0.38), fill: white, stroke: 0.5pt + luma(90))
     content((4.6, 1.35), anchor: "center", text(size: 8pt)[互连网络])
-    // 网络侧箭头
-    line((4.15, 2.95), (4.05, 1.8), mark: (end: "stealth"), stroke: 0.5pt)
-    content((3.45, 2.35), anchor: "east", text(size: 7.1pt, align(right)[发出的\ 一致性请求\ 与响应]))
-    line((5.05, 1.8), (5.15, 2.95), mark: (end: "stealth"), stroke: 0.5pt)
-    content((5.55, 2.3), anchor: "west", text(size: 7.1pt, align(left)[收到的\ 一致性请求\ 与响应]))
+    // 网络侧：左侧向下为发出的一致性请求与响应，右侧向上为收到的一致性请求与响应
+    line((4.35, 2.92), (4.35, 1.77), mark: (end: "stealth"), stroke: 0.5pt)
+    content((4.2, 2.3), anchor: "east", text(size: 7.1pt, align(right)[发出的\ 一致性请求\ 与响应]))
+    line((4.85, 1.77), (4.85, 2.92), mark: (end: "stealth"), stroke: 0.5pt)
+    content((5.0, 2.3), anchor: "west", text(size: 7.1pt, align(left)[收到的\ 一致性请求\ 与响应]))
   })
 ]
 
@@ -60,17 +59,24 @@
 #fig([6.2], [内存控制器。])[
   #canvas({
     import draw: *
+    // LLC/内存控制器
     rect((3.2, 2.95), (5.8, 4.0), fill: white, stroke: 0.6pt + luma(90))
-    content((4.5, 3.47), anchor: "center", text(size: 7.6pt)[LLC/内存\ 控制器])
-    content((6.3, 4.25), anchor: "west", text(size: 7.8pt)[内存])
+    content((4.5, 3.475), anchor: "center", text(size: 7.6pt)[LLC/内存\ 控制器])
+    // 内存（位于控制器右侧的高矩形）
+    rect((6.7, 2.35), (8.3, 4.6), fill: white, stroke: 0.5pt + luma(90))
+    content((7.5, 3.475), anchor: "center", text(size: 8pt)[内存])
+    line((5.85, 3.475), (6.65, 3.475), stroke: 0.5pt, mark: (start: "stealth", end: "stealth"))
+    // 网络侧标注与分隔虚线
     content((1.85, 3.45), anchor: "center", text(size: 7.6pt, align(center)[网络\ 侧]))
-    line((2.6, 3.85), (3.1, 3.85), stroke: (paint: luma(100), thickness: 0.5pt, dash: "dashed"))
+    line((1.3, 3.85), (2.5, 3.85), stroke: (paint: luma(100), thickness: 0.5pt, dash: "dashed"))
+    // 互连网络
     circle((4.5, 1.35), radius: (2.6, 0.38), fill: white, stroke: 0.5pt + luma(90))
     content((4.5, 1.35), anchor: "center", text(size: 8pt)[互连网络])
-    line((4.05, 2.95), (3.95, 1.8), mark: (end: "stealth"), stroke: 0.5pt)
-    content((3.35, 2.35), anchor: "east", text(size: 7.1pt, align(right)[发出的\ 一致性响应]))
-    line((4.95, 1.8), (5.05, 2.95), mark: (end: "stealth"), stroke: 0.5pt)
-    content((5.45, 2.3), anchor: "west", text(size: 7.1pt, align(left)[收到的\ 一致性请求]))
+    // 网络侧：左侧向下为发出的一致性响应，右侧向上为收到的一致性请求
+    line((4.25, 2.92), (4.25, 1.77), mark: (end: "stealth"), stroke: 0.5pt)
+    content((4.1, 2.3), anchor: "east", text(size: 7.1pt, align(right)[发出的\ 一致性响应]))
+    line((4.75, 1.77), (4.75, 2.92), mark: (end: "stealth"), stroke: 0.5pt)
+    content((4.9, 2.3), anchor: "west", text(size: 7.1pt, align(left)[收到的\ 一致性请求]))
   })
 ]
 
@@ -108,14 +114,17 @@
 #fig([6.3], [缓存控制器处块的稳定状态之间的迁移。])[
   #canvas({
     import draw: *
-    circle((2.2, 3.5), radius: 0.45, fill: white, stroke: 0.5pt + luma(90))
-    content((2.2, 3.5), anchor: "center", text(size: 8pt)[V])
-    circle((2.2, 1.2), radius: 0.45, fill: white, stroke: 0.5pt + luma(90))
-    content((2.2, 1.2), anchor: "center", text(size: 8pt)[I])
-    line((2.65, 3.25), (2.65, 1.45), mark: (end: "stealth"), stroke: 0.5pt)
-    line((1.75, 1.45), (1.75, 3.25), mark: (end: "stealth"), stroke: 0.5pt)
-    content((3.4, 2.95), anchor: "west", text(size: 7.6pt)[Own-Put 或 Other-Get])
-    content((3.4, 1.65), anchor: "west", text(size: 7.6pt)[Own-Get + DataResp])
+    // 状态圆：V 在上，I 在下
+    circle((4.2, 3.2), radius: 0.42, fill: white, stroke: 0.5pt + luma(90))
+    content((4.2, 3.2), anchor: "center", text(size: 8pt)[V])
+    circle((4.2, 1.0), radius: 0.42, fill: white, stroke: 0.5pt + luma(90))
+    content((4.2, 1.0), anchor: "center", text(size: 8pt)[I])
+    // 左侧弧：V → I（Own-Put 或 Other-Get）
+    bezier((3.856, 2.959), (3.856, 1.241), (2.7, 2.7), (2.7, 1.5), mark: (end: "stealth"), stroke: 0.5pt)
+    content((2.45, 2.1), anchor: "east", text(size: 7.6pt)[Own-Put 或 Other-Get])
+    // 右侧弧：I → V（Own-Get+DataResp）
+    bezier((4.544, 1.241), (4.544, 2.959), (5.7, 1.5), (5.7, 2.7), mark: (end: "stealth"), stroke: 0.5pt)
+    content((5.95, 2.1), anchor: "west", text(size: 7.6pt)[Own-Get+DataResp])
   })
 ]
 
@@ -191,28 +200,27 @@
 #fig([6.4], [MOESI 状态。])[
   #canvas({
     import draw: *
-    // 外圈：有效性
-    circle((3.3, 2.75), radius: 2.25, stroke: 0.5pt + luma(100))
-    // 所有权矩形（左半）
-    rect((1.55, 0.85), (3.25, 4.65), stroke: 0.5pt + luma(100))
-    // 三个互叠状态椭圆/矩形
-    rect((1.75, 0.95), (3.05, 4.35), stroke: 0.4pt + luma(130))
-    content((2.4, 3.85), anchor: "center", text(size: 7.2pt)[Owned])
-    rect((1.95, 2.55), (2.85, 3.55), stroke: 0.5pt + luma(100))
-    content((2.4, 3.05), anchor: "center", text(size: 7.2pt)[Modified])
-    rect((1.95, 1.15), (2.85, 2.45), fill: white, stroke: 0.5pt + luma(100))
-    content((2.4, 1.85), anchor: "center", text(size: 7.2pt)[Exclusive])
-    content((2.4, 0.45), anchor: "center", text(size: 7.2pt)[Shared])
-    content((6.9, 0.5), anchor: "center", text(size: 7.2pt)[Invalid])
-    // 右侧标注与引线
-    content((7.0, 3.9), anchor: "west", text(size: 7.2pt, style: "italic")[所有权（注意：Exclusive 状态\ 不总被视为所有权状态）])
-    line((5.5, 3.55), (4.5, 3.55), mark: (end: "stealth"), stroke: 0.4pt)
-    content((7.0, 2.9), anchor: "west", text(size: 7.2pt, style: "italic")[有效性])
-    line((5.5, 2.75), (4.5, 2.75), mark: (end: "stealth"), stroke: 0.4pt)
-    content((7.0, 2.2), anchor: "west", text(size: 7.2pt, style: "italic")[脏性])
-    line((5.5, 2.05), (4.5, 2.05), mark: (end: "stealth"), stroke: 0.4pt)
-    content((7.0, 1.55), anchor: "west", text(size: 7.2pt, style: "italic")[独占性])
-    line((5.5, 1.4), (4.5, 1.4), mark: (end: "stealth"), stroke: 0.4pt)
+    // 外层大圆：有效性；圆内矩形：所有权
+    circle((3.7, 3.0), radius: 2.25, stroke: 0.5pt + luma(90))
+    rect((2.45, 1.34), (4.95, 4.66), stroke: 0.5pt + luma(90))
+    // 两个上下交叠的椭圆：上为脏性（M、O），下为独占性（M、E），交集为 M
+    circle((3.7, 3.49), radius: (0.87, 0.99), stroke: 0.5pt + luma(90))
+    circle((3.7, 2.44), radius: (0.87, 0.99), stroke: 0.5pt + luma(90))
+    // 各区域对应的状态标签
+    content((3.7, 3.95), anchor: "center", text(size: 7pt)[拥有 (O)])
+    content((3.7, 2.97), anchor: "center", text(size: 6.8pt)[已修改 (M)])
+    content((3.7, 1.95), anchor: "center", text(size: 7pt)[独占 (E)])
+    content((3.7, 1.0), anchor: "center", text(size: 7pt)[共享 (S)])
+    content((6.05, 0.72), anchor: "center", text(size: 7pt)[无效 (I)])
+    // 右侧特征标注与引线
+    content((6.85, 4.62), anchor: "west", text(size: 6.6pt, style: "italic")[所有权\ （注意：独占（E）状态不总被视为所有权状态）])
+    line((6.66, 4.05), (4.97, 4.05), mark: (end: "stealth"), stroke: 0.4pt)
+    content((6.85, 3.52), anchor: "west", text(size: 7pt, style: "italic")[有效性])
+    line((6.66, 3.52), (5.93, 3.2), mark: (end: "stealth"), stroke: 0.4pt)
+    content((6.85, 2.82), anchor: "west", text(size: 7pt, style: "italic")[脏性])
+    line((6.66, 2.82), (4.50, 3.22), mark: (end: "stealth"), stroke: 0.4pt)
+    content((6.85, 1.90), anchor: "west", text(size: 7pt, style: "italic")[独占性])
+    line((6.66, 1.90), (4.53, 2.35), mark: (end: "stealth"), stroke: 0.4pt)
   })
 ]
 

@@ -8,7 +8,7 @@
 //   * 左侧短纵轴 x=45，带 4 条向左短刻度；
 //   * x=391.5 处一条竖直虚线（65 vol% 参考线），自图顶贯穿至轴下注记处；
 //   * 右端双线圆角边框（x=633 与 x=645 两条竖线在底部圆角收拢）；
-//   * 轴下刻度数字 0~100 与粗体轴标题 "Volume fraction oil φ_d [vol%]"。
+//   * 轴下刻度数字 0~100 与粗体轴标题 "Volume fraction oil φ_d [体积%]"。
 //
 // 坐标沿用原图像素（左上为原点，y 向下），由 P(x, y) 换算到画布坐标（cm）。
 // =====================================================================
@@ -17,7 +17,7 @@
 // 画布尺寸按原图比例：655 : 126，宽 14 cm
 #let u = 14 / 655
 #set page(width: 14cm, height: 126 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 3.94pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -95,10 +95,10 @@
     draw.content(P(x, 62.5), anchor: "center", text(size: L(21), fill: c-ink, t))
   }
 
-  // --- 横轴标题：Volume fraction oil φ_d [vol%]（粗体，φ 斜体带下标 d） ---
+  // --- 横轴标题：Volume fraction oil φ_d [体积%]（粗体，φ 斜体带下标 d） ---
   draw.content(
     P(333, 100),
     anchor: "center",
-    text(weight: "bold", size: L(25), fill: c-ink)[Volume fraction oil #text(font: "Times New Roman", style: "italic")[φ]#text(font: "Times New Roman", style: "italic", size: L(16), baseline: -0.22em)[d] [vol%]],
+    text(weight: "bold", size: L(25), fill: c-ink)[Volume fraction oil #text(font: "Times New Roman", style: "italic")[φ]#text(font: "Times New Roman", style: "italic", size: L(16), baseline: -0.22em)[d] [体积%]],
   )
 })

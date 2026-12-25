@@ -14,7 +14,7 @@
 
 对正整数 $n_1, ..., n_d$，实 $n_1 times ··· times n_d$ 张量构成的向量空间记为
 
-#dmath[$ RR^(n_1 times ··· times n_d) := { A = (a_(i_1, ..., i_d))_(1 <= i_1 <= n_1, ..., 1 <= i_d <= n_d) mid a_(i_1, ..., i_d) in RR }. $]
+#dmath[$ RR^(n_1 times ··· times n_d) := { A = (a_(i_1, ..., i_d))_(1 <= i_1 <= n_1, ..., 1 <= i_d <= n_d) divides a_(i_1, ..., i_d) in RR }. $]
 
 文献中，向量空间 $RR^(n_1 times ··· times n_d)$ 中的元素也称为超矩阵或笛卡尔张量，因为我们把张量定义为多维数组依赖于一组基。向量空间 $RR^(n_1 times ··· times n_d)$ 的维数为 $n_1 ··· n_d$。也考虑复张量空间 $CC^(n_1 times ··· times n_d)$。数 $d$ 称为张量的*阶*。一阶张量是向量，二阶张量是矩阵。
 
@@ -45,7 +45,7 @@
 #defn("12.2")[
   若对所有 $pi in frak(S)_d$ 有 $pi(A) = A$，则称张量 $A in (RR^n)^(⊗ d)$ 是*对称的*。对对称张量构成的向量空间使用下述记号：
 
-  #dmath[$ S^d (RR^n) := { A in (RR^n)^(⊗ d) mid A "是对称的" }. $]
+  #dmath[$ S^d (RR^n) := { A in (RR^n)^(⊗ d) divides A "是对称的" }. $]
 ]
 
 作为对称张量是一个线性条件。因此，对称张量空间 $S^d (RR^n)$ 是 $(RR^n)^(⊗ d)$ 的线性子空间。对 $v in RR^n$，把 $d$ 重外积写作
@@ -83,7 +83,7 @@
 #defn("12.4")[
   （实）*Segre 簇* $cal(S)_(n_1, ..., n_d)$ 由所有秩一的 $n_1 times ··· times n_d$ 张量组成，即
 
-  #dmath[$ cal(S)_(n_1, ..., n_d) := { v_1 ⊗ ··· ⊗ v_d mid v_i in RR^(n_i), 1 <= i <= d }. $]
+  #dmath[$ cal(S)_(n_1, ..., n_d) := { v_1 ⊗ ··· ⊗ v_d divides v_i in RR^(n_i), 1 <= i <= d }. $]
 ]
 
 当 $n_1, ..., n_d$ 从上下文清楚时，简写为 $cal(S)$。看出 $cal(S)$ 是代数簇的最直接方法如下。总可以把张量 $A in RR^(n_1 times ··· times n_d)$ 展平成 $d$ 个矩阵 $F_1, ..., F_d$，其中 $F_i in RR^(n_i times (product_(j != i) n_j))$。则 $A in cal(S)$ 当且仅当对 $1 <= i <= d$，$F_i$ 的列空间维数至多为一。这等价于说 $F_i$ 的秩均至多为一；即它们的 $2 times 2$ 子式都为零。Segre 簇的维数为 $dim cal(S) = n_1 + ··· + n_d + 1 - d$。
@@ -93,7 +93,7 @@
 #defn("12.5")[
   *Veronese 簇*是秩一对称张量构成的簇：
 
-  #dmath[$ cal(V) := cal(V)_(n,d) := { v^(⊗ d) mid v in RR^n }. $]
+  #dmath[$ cal(V) := cal(V)_(n,d) := { v^(⊗ d) divides v in RR^n }. $]
 ]
 
 它是 Segre 簇 $cal(S)$ 与一个线性子空间的交。因此，$cal(V)$ 是代数簇。注意 $dim cal(V) = n$。
@@ -108,11 +108,11 @@
 
 Segre 簇诱导张量 $A in RR^(n_1 times ··· times n_d)$ 的*秩*概念。即定义
 
-#dmath[$ op("rank")(A) := min { r >= 0 mid "存在" A_1, ..., A_r in cal(S) "使得" A = A_1 + ··· + A_r }. $]
+#dmath[$ op("rank")(A) := min { r >= 0 divides "存在" A_1, ..., A_r in cal(S) "使得" A = A_1 + ··· + A_r }. $]
 
 对矩阵（$d = 2$），这就是通常的矩阵秩。把秩至多为 $r$ 的张量记为
 
-#dmath[$ cal(R)_r := cal(R)_(r, n_1, ..., n_d) := { A in RR^(n_1 times ··· times n_d) mid op("rank")(A) <= r }. $]
+#dmath[$ cal(R)_r := cal(R)_(r, n_1, ..., n_d) := { A in RR^(n_1 times ··· times n_d) divides op("rank")(A) <= r }. $]
 
 三阶秩 $r$ 张量可以如下可视化：$A = A_1 + ··· + A_r$ 为若干秩一张量之和。
 
@@ -135,7 +135,7 @@ Segre 簇诱导张量 $A in RR^(n_1 times ··· times n_d)$ 的*秩*概念。�
 
   #eqn("12.6")[$ X.A = ⟨h, w_1⟩ · u_1 ⊗ v_1 + ⟨h, w_2⟩ · u_2 ⊗ v_2. $]
 
-  现在选取非零 $h$ 使得 $⟨h, z_1⟩ = 0$。由 (12.5)，矩阵 $X.A$ 的秩为一，因此由 (12.6)，$⟨h, w_1⟩ = 0$ 或 $⟨h, w_2⟩ = 0$。可假设 $⟨h, w_1⟩ = 0$。这意味着 $w_1$ 是 $z_1$ 的倍数，因为二者都垂直于 $h$。区分两种情形。第一，若对 $(w_1, w_2)$ 线性无关，则存在另一个 $h'$ 使得 $⟨h', w_1⟩ != 0$ 但 $⟨h', w_2⟩ = 0$。于是 $⟨h', z_1⟩ != 0$，所以由 (12.5) $X.A$ 的秩为二，而由 (12.6) 其秩为一，矛盾。第二，若 $w_1, w_2$ 与 $z_1$ 互为倍数，则张量 $A$ 具有形式 $A = (lambda_1 u_1 ⊗ v_1 + lambda_2 u_2 ⊗ v_2) ⊗ z_1$（即其“第三行空间”由 $z_1$ 张成）。这与 $A = x_1 ⊗ y_1 ⊗ z_2 + (x_1 ⊗ y_2 + x_2 ⊗ y_1) ⊗ z_1$ 矛盾。两种情形都导出矛盾，所以 $A$ 不能秩为二，必秩为三。最后，同一证明可推广到更大张量格式：只需把 $A$ 嵌入更大张量格式而保持相关秩性质。 ∎
+  现在选取非零 $h$ 使得 $⟨h, z_1⟩ = 0$。由 (12.5)，矩阵 $X.A$ 的秩为一，因此由 (12.6)，$⟨h, w_1⟩ = 0$ 或 $⟨h, w_2⟩ = 0$。可假设 $⟨h, w_1⟩ = 0$。这意味着 $w_1$ 是 $z_1$ 的倍数，因为二者都垂直于 $h$。区分两种情形。第一，若对 $(w_1, w_2)$ 线性无关，则存在另一个 $h'$ 使得 $⟨h', w_1⟩ != 0$ 但 $⟨h', w_2⟩ = 0$。于是 $⟨h', z_1⟩ != 0$，所以由 (12.5) $X.A$ 的秩为二，而由 (12.6) 其秩为一，矛盾。第二，若 $w_1, w_2$ 与 $z_1$ 互为倍数，则张量 $A$ 具有形式 $A = (lambda_1 u_1 ⊗ v_1 + lambda_2 u_2 ⊗ v_2) ⊗ z_1$（即其“第三行空间”由 $z_1$ 张成）。这与 $A = x_1 ⊗ y_1 ⊗ z_2 + (x_1 ⊗ y_2 + x_2 ⊗ y_1) ⊗ z_1$ 矛盾。两种情形都导出矛盾，所以 $A$ 不能秩为二，必秩为三。最后，同一证明可推广到更大张量格式：只需把 $A$ 嵌入更大张量格式而保持相关秩性质。 
 ]
 
 形如 $A = A_1 + ··· + A_r$（$A_i in cal(S)$）的张量 $A$ 的分解称为*秩 $r$ 分解*。在信号处理文献中，也称为规范多向分解。高阶张量的一个吸引人的性质是*可识别性*：许多张量分解实际上是唯一的（而秩至少为二的矩阵没有唯一分解）。下述结果即 [48, 定理 1.1] 与 [149, 引理 28]。
@@ -219,7 +219,7 @@ $]
 ]
 
 #proof[
-  (12.10) 中的计算表明，优化问题 (12.8) 的每个临界点都是张量 $A$ 的奇异向量元组。反过来，考虑 (12.11) 的解。把 (12.11) 左乘 $v_k^top$，得到 $sigma_k · norm(v_k)^2 = A bullet (⊗_((j=1)^d v_j)$ 与 $k$ 无关。因此 $t := sigma_k · norm(v_k)^2 \/ product_(j=1)^d norm(v_j)^2$ 与 $k$ 无关。现在用 $(t_1, ..., t_d)$ 缩放 $(v_1, ..., v_d)$，使得 $t_1 · t_2 ··· t_d = t$，得到 (12.11) 的新解，对所有 $k$ 满足 $sigma_k = product_(j != k) norm(v_j)^2$。因此，若把奇异向量元组视为 $PP^(n_1-1) times ··· times PP^(n_d-1)$ 中的点，则临界点与奇异向量元组一一对应。 ∎
+  (12.10) 中的计算表明，优化问题 (12.8) 的每个临界点都是张量 $A$ 的奇异向量元组。反过来，考虑 (12.11) 的解。把 (12.11) 左乘 $v_k^top$，得到 $sigma_k · norm(v_k)^2 = A bullet (⊗_((j=1)^d v_j)$ 与 $k$ 无关。因此 $t := sigma_k · norm(v_k)^2 \/ product_(j=1)^d norm(v_j)^2$ 与 $k$ 无关。现在用 $(t_1, ..., t_d)$ 缩放 $(v_1, ..., v_d)$，使得 $t_1 · t_2 ··· t_d = t$，得到 (12.11) 的新解，对所有 $k$ 满足 $sigma_k = product_(j != k) norm(v_j)^2$。因此，若把奇异向量元组视为 $PP^(n_1-1) times ··· times PP^(n_d-1)$ 中的点，则临界点与奇异向量元组一一对应。 
 ]
 
 #ex("12.12", title: [$d = 3$])[
@@ -301,7 +301,7 @@ Friedland 与 Ottaviani [68] 的下一定理用 $n_1, n_2, ..., n_d$ 给出奇�
 
   #dmath[$ ((d-1)^n - 1)/(d-2) = sum_(i=0)^(n-1) (d-1)^i. $]
 
-  我们得出格式 $n times ··· times n$ 的一般张量有 $sum_(i=0)^(n-1) (d-1)^i$ 个特征向量。 ∎
+  我们得出格式 $n times ··· times n$ 的一般张量有 $sum_(i=0)^(n-1) (d-1)^i$ 个特征向量。 
 ]
 
 对矩阵，每个线性无关的 $n$ 元组都可以是某个矩阵的特征向量。对张量则不然。Abo、Sturmfels 与 Seigal 在 [1] 中证明：$CC^2$ 中 $d$ 个点的集合 $v_1, ..., v_d$ 是 $S^d (CC^2)$ 中某个对称张量的特征构型，当且仅当 $d$ 为奇数，或者 $d = 2k$ 为偶数且微分算子 $((partial^2)/(partial x^2) + (partial^2)/(partial y^2))^k$ 消去二元型 $f_(v_i)(x, y) := product_(i=1)^d (b_i x - a_i y)$，其中 $v_i = (a_i, b_i)$，对所有 $i = 1, ..., d$。该结果到任意变量数的推广由 Beorchia、Galuppi 与 Venturello 在 [17] 中研究。这种对特征构型的研究至今仍是活跃研究领域。
@@ -312,7 +312,7 @@ Friedland 与 Ottaviani [68] 的下一定理用 $n_1, n_2, ..., n_d$ 给出奇�
 
 现在改变话题，考察 Segre 簇与 Veronese 簇的度量几何。二者现在都取为复射影簇。为此转到复射影空间 $PP^N$，其中 $N = n_1 ··· n_d - 1$，或者当 $n_i$ 全相等时 $N = n^d - 1$。我们的两个复射影簇是
 
-#eqn("12.14")[$ cal(S)_PP = { v_1 ⊗ ··· ⊗ v_d in PP^N mid v_i in PP^(n_i-1), 1 <= i <= d } quad "与" quad cal(V)_PP = { v^(⊗ d) in PP^N mid v_i in PP^(n-1) }. $]
+#eqn("12.14")[$ cal(S)_PP = { v_1 ⊗ ··· ⊗ v_d in PP^N divides v_i in PP^(n_i-1), 1 <= i <= d } quad "与" quad cal(V)_PP = { v^(⊗ d) in PP^N divides v_i in PP^(n-1) }. $]
 
 因此，$cal(S)_PP$ 由秩一张量 $v_1 ⊗ ··· ⊗ v_d$ 组成，其中 $v_i in CC^(n_i)$，并模去 $CC^*$ 缩放。类似地，$cal(V)_PP$ 由所有 $v in CC^n$ 的 $v^(⊗ d)$ 组成，同样模去 $CC^*$ 缩放。
 
@@ -324,23 +324,23 @@ Friedland 与 Ottaviani [68] 的下一定理用 $n_1, n_2, ..., n_d$ 给出奇�
 
 把 $CC^(n_1 times ··· times n_d)$ 视为维数为 $2 n_1 ··· n_d$ 的实欧几里得空间，其中欧几里得内积为 $(A, B) |-> Re ⟨A, B⟩_CC$。同样的定义在 $CC^n$ 中有意义（现在与 $RR^(2n)$ 等同），并定义欧几里得空间 $CC^n$ 中的单位球面为
 
-#dmath[$ S^(2n-1) := { a in CC^n mid ⟨a, a⟩_CC = 1 }. $]
+#dmath[$ S^(2n-1) := { a in CC^n divides ⟨a, a⟩_CC = 1 }. $]
 
 这个球面是实维数为 $dim_RR S^(2n-1) = 2n-1$ 的实流形。投影 $pi : S^(2n-1) -> PP^(n-1)$ 把向量 $a in S^(2n-1)$ 送到它在复射影空间中的类。商映射 $pi$ 的纤维实维数为一：它是一个圆。球面 $S^(2n-1)$ 在点 $a$ 处的切空间是实向量空间
 
-#dmath[$ T_a S^(2n-1) = { t in CC^n mid Re ⟨a, t⟩_CC = 0 } tilde.eq RR^(2n-1). $]
+#dmath[$ T_a S^(2n-1) = { t in CC^n divides Re ⟨a, t⟩_CC = 0 } tilde.eq RR^(2n-1). $]
 
 #lem("12.18")[
   设 $t in CC^n$。$Re(⟨a, t⟩_CC) = 0$ 当且仅当 $t$ 位于由经过 $sqrt(-1) · a$ 的实直线与由 $⟨a, t⟩_CC = 0$ 定义的余维二线性空间张成的实超平面中。
 ]
 
 #proof[
-  所有满足 $Re(⟨a, t⟩_CC) = 0$ 的 $t in CC^n$ 构成 $CC^n tilde.eq RR^(2n)$ 中实余维一的线性空间。若 $t$ 是 $sqrt(-1) · a$ 的实倍数或 $⟨a, t⟩_CC = 0$，则 $Re(⟨a, t⟩_CC) = 0$。另一个包含关系由维数比较推出。 ∎
+  所有满足 $Re(⟨a, t⟩_CC) = 0$ 的 $t in CC^n$ 构成 $CC^n tilde.eq RR^(2n)$ 中实余维一的线性空间。若 $t$ 是 $sqrt(-1) · a$ 的实倍数或 $⟨a, t⟩_CC = 0$，则 $Re(⟨a, t⟩_CC) = 0$。另一个包含关系由维数比较推出。 
 ]
 
-对 $x = pi(a) in PP^(n-1)$，$pi$ 下的纤维是 $pi^(-1)(x) = { exp(sqrt(-1) phi) · a mid phi in RR }$。它在 $a$ 处的切空间由 $(d)/(d phi) exp(sqrt(-1) phi) · a |_(phi=0) = sqrt(-1) · a$ 张成。因此，引理 12.18 蕴涵球面切空间 $T_a S^(2n-1)$ 有正交分解，分解为纤维切空间 $T_a pi^(-1)(x) = RR · sqrt(-1) a$ 与由 $⟨a, t⟩_CC = 0$ 定义的线性空间。于是，可以把下述空间视为射影空间在点 $x = pi(a)$（其中 $a in S^(2n-1)$）处的切空间：
+对 $x = pi(a) in PP^(n-1)$，$pi$ 下的纤维是 $pi^(-1)(x) = { exp(sqrt(-1) phi) · a divides phi in RR }$。它在 $a$ 处的切空间由 $(d)/(d phi) exp(sqrt(-1) phi) · a |_(phi=0) = sqrt(-1) · a$ 张成。因此，引理 12.18 蕴涵球面切空间 $T_a S^(2n-1)$ 有正交分解，分解为纤维切空间 $T_a pi^(-1)(x) = RR · sqrt(-1) a$ 与由 $⟨a, t⟩_CC = 0$ 定义的线性空间。于是，可以把下述空间视为射影空间在点 $x = pi(a)$（其中 $a in S^(2n-1)$）处的切空间：
 
-#eqn("12.15")[$ T_x PP^(n-1) = { t in CC^n mid ⟨a, t⟩_CC = 0 } tilde.eq RR^(2n-2). $]
+#eqn("12.15")[$ T_x PP^(n-1) = { t in CC^n divides ⟨a, t⟩_CC = 0 } tilde.eq RR^(2n-2). $]
 
 总之，复射影空间 $PP^(n-1)$ 关于欧几里得结构 $Re(⟨a, b⟩)_CC$ 是 Riemann 流形。这诱导 $PP^(n-1)$ 子集的体积概念。
 
@@ -375,7 +375,7 @@ Friedland 与 Ottaviani [68] 的下一定理用 $n_1, n_2, ..., n_d$ 给出奇�
 
   #dmath[$ norm(theta)^2 = norm(t_1)^2 + norm(t_2)^2 + ··· + norm(t_d)^2. $]
 
-  因此 $psi_PP$ 的导数保持范数，$psi_PP$ 是保体积嵌入。 ∎
+  因此 $psi_PP$ 的导数保持范数，$psi_PP$ 是保体积嵌入。 
 ]
 
 #prop("12.20")[
@@ -393,7 +393,7 @@ Friedland 与 Ottaviani [68] 的下一定理用 $n_1, n_2, ..., n_d$ 给出奇�
 
   #dmath[$ op("vol")(cal(V)_PP) = (sqrt(d))^(dim_RR PP^(n-1)) · op("vol")(PP^(n-1)) = d^(n-1) · op("vol")(PP^(n-1)), $]
 
-  它把 Veronese 簇的体积与底射影空间的体积联系起来。 ∎
+  它把 Veronese 簇的体积与底射影空间的体积联系起来。 
 ]
 
 复射影簇的体积与其次数密切相关。这是 Howard 的*运动学公式* [94] 的内容，它涉及齐性空间中子流形交的平均体积。对复射影空间，如下应用 [94, 定理 3.8 与推论 3.9]。设 $M subset PP^N$ 是复维数为 $m$ 的光滑流形。这里运动学公式断言
@@ -421,7 +421,7 @@ Friedland 与 Ottaviani [68] 的下一定理用 $n_1, n_2, ..., n_d$ 给出奇�
 
   #dmath[$ op("deg")(cal(S)_PP) = (op("vol")(PP^(n_1-1)) ··· op("vol")(PP^(n_d-1)))/(op("vol")(PP^m)) = (pi^(sum_(i=1)^d (n_i - 1)))/(pi^m) (m!)/((n_1-1)! ··· (n_d-1)!) = ((n_1 + ··· + n_d - d)!)/((n_1-1)! ··· (n_d-1)!), $]
 
-  其中使用了 $m = n_1 + ··· + n_d - d$。 ∎
+  其中使用了 $m = n_1 + ··· + n_d - d$。 
 ]
 
 #rem("12.22")[

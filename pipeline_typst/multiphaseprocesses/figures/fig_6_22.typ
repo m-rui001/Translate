@@ -77,50 +77,50 @@
   // 1) 顶部方框：EPF 方法合成反应网络
   // ------------------------------------------------------------------
   box(535, 13, 718, 118, st: stroke(paint: c-ink, thickness: 2.2pt))
-  lbl(627, 41, [Reactor network])
-  lbl(627, 67, [synthesis using the])
-  lbl(627, 92, [EPF methodology])
+  lbl(627, 41, [反应器网络])
+  lbl(627, 67, [使用……的合成])
+  lbl(627, 92, [EPF 方法])
 
   // 双向反馈/传递箭头
   // 左：虚线向上（参数敏感性 → 反应网络合成）
   varrow(585, 282, 585, 139, dash: (7pt, 5pt), thick: 1.8pt)
   // 右：实线向下（反应网络候选物 → 超结构优化）
   varrow(667, 136, 667, 278, thick: 1.8pt)
-  lbl(402, 194, [(Global) Parameter sensitivities])
-  lbl(821, 194, [Reactor network candidates])
+  lbl(402, 194, [（全局）参数敏感性])
+  lbl(821, 194, [反应器网络候选方案])
 
   // ------------------------------------------------------------------
   // 2) 中部方框：不确定性下的超结构优化
   // ------------------------------------------------------------------
   box(534, 293, 718, 398, st: stroke(paint: c-ink, thickness: 2.6pt), shadow: true)
-  lbl(626, 321, [Superstructure])
-  lbl(626, 346, [optimization under])
-  lbl(626, 372, [uncertainties])
+  lbl(626, 321, [超结构])
+  lbl(626, 346, [在……下的优化])
+  lbl(626, 372, [不确定性])
 
   // 右侧粗箭头：最优过程
-  lbl(848, 250, [Same optimal design for all])
-  lbl(848, 276, [realizations of the uncertain])
-  lbl(848, 301, [parameters])
+  lbl(848, 250, [对所有都采用相同的最优设计])
+  lbl(848, 276, [不确定性的实现])
+  lbl(848, 301, [参数])
   fat-arrow(759, 947, 346, dir: 1)
-  lbl(1001, 337, [Optimal])
-  lbl(1001, 362, [process])
+  lbl(1001, 337, [最优])
+  lbl(1001, 362, [过程])
 
   // ------------------------------------------------------------------
   // 3) 左侧说明文字 + 粗箭头 → 参数估计
   // ------------------------------------------------------------------
   // 参数/不确定性说明(灰 + 黑粗体两行)
-  lbl(13, 359, [Model parameters, confidence], col: c-gray, anchor: "west")
-  lbl(13, 385, [intervals,], col: c-gray, anchor: "west")
-  lbl(13, 411, [Local/Global Parameter], weight: "bold", anchor: "west")
-  lbl(13, 436, [sensitivities & non-idealities], weight: "bold", anchor: "west")
+  lbl(13, 359, [模型参数、置信度], col: c-gray, anchor: "west")
+  lbl(13, 385, [间隔，], col: c-gray, anchor: "west")
+  lbl(13, 411, [局部/全局参数], weight: "bold", anchor: "west")
+  lbl(13, 436, [灵敏度和非理想性], weight: "bold", anchor: "west")
 
   // 斜箭头：参数说明 → 超结构优化
   varrow(456, 485, 518, 428, thick: 1.8pt)
 
   // 可行性实验/预选溶剂说明(灰 + 黑粗体)
-  lbl(13, 534, [Feasible reaction,], col: c-gray, anchor: "west")
-  lbl(13, 559, [Screening experiments,], col: c-gray, anchor: "west")
-  lbl(13, 585, [Pre-selection of solvents,], weight: "bold", anchor: "west")
+  lbl(13, 534, [可行反应，], col: c-gray, anchor: "west")
+  lbl(13, 559, [筛选实验，], col: c-gray, anchor: "west")
+  lbl(13, 585, [溶剂的预选，], weight: "bold", anchor: "west")
   lbl(13, 611, [UNIFAC-DO, COSMO], weight: "bold", anchor: "west")
   fat-arrow(238, 338, 568, dir: 1)
 
@@ -129,10 +129,10 @@
   // ------------------------------------------------------------------
   box(364, 516, 545, 621, st: stroke(paint: c-border, thickness: 2pt))
   draw.content(P(455, 556), text(size: 10pt, font: ("DejaVu Serif", "Noto Sans SC"))[参数], anchor: "center")
-  draw.content(P(455, 583), text(size: 9.6pt, font: ("DejaVu Serif", "Times New Roman"))[estimation], anchor: "center")
+  draw.content(P(455, 583), text(size: 9.6pt, font: ("DejaVu Serif", "Times New Roman"))[估算], anchor: "center")
 
   // 新测量反馈箭头（从下方新实验指回参数估计）
-  lbl(366, 688, [New measurements], col: c-gray)
+  lbl(366, 688, [新测量], col: c-gray)
   varrow(519, 715, 450, 654, col: c-gray, thick: 1.5pt, head: 13)
   // 参数估计 → 超结构优化（向上斜箭头）
   // （上面已画）
@@ -141,39 +141,39 @@
   // 5) 敏感性分析方框（中右）
   // ------------------------------------------------------------------
   box(702, 516, 891, 621, st: stroke(paint: c-border, thickness: 2pt))
-  draw.content(P(796, 569), text(size: 8.6pt, font: ("DejaVu Serif", "Times New Roman"))[Sensitivitiy analysis], anchor: "center")
+  draw.content(P(796, 569), text(size: 8.6pt, font: ("DejaVu Serif", "Times New Roman"))[敏感性分析], anchor: "center")
 
   // 超结构优化 → 敏感性分析（最优设计参数，灰色斜箭头）
-  lbl(877, 436, [Optimal design parameters], col: c-gray)
+  lbl(877, 436, [最优设计参数], col: c-gray)
   varrow(730, 426, 791, 486, col: c-gray, thick: 1.5pt, head: 13)
 
   // ------------------------------------------------------------------
   // 6) 新实验性能方框（左下）
   // ------------------------------------------------------------------
   box(364, 752, 545, 857, st: stroke(paint: c-border, thickness: 2pt))
-  lbl(455, 786, [Performance of new])
-  lbl(455, 812, [experiments])
+  lbl(455, 786, [新...的性能])
+  lbl(455, 812, [实验])
 
   // ------------------------------------------------------------------
   // 7) 改进的实验设计方框（右下）
   // ------------------------------------------------------------------
   box(702, 752, 891, 858, st: stroke(paint: c-border, thickness: 2pt))
-  lbl(796, 786, [Modified optimal])
-  lbl(796, 812, [design of])
-  lbl(796, 838, [experiments])
+  lbl(796, 786, [修正后的最优])
+  lbl(796, 812, [……的设计])
+  lbl(796, 838, [实验])
 
   // 新实验 → 参数估计反馈
   // （已在上方画 New measurements 箭头）
 
   // 敏感性分析 → 改进实验设计（成本函数对不确定参数的敏感性）
-  lbl(898, 655, [Sensitivities of the cost], col: c-gray)
-  lbl(898, 680, [function with respect to], col: c-gray)
-  lbl(898, 705, [the uncertain parameters], col: c-gray)
+  lbl(898, 655, [成本敏感性], col: c-gray)
+  lbl(898, 680, [关于……的函数], col: c-gray)
+  lbl(898, 705, [不确定参数], col: c-gray)
   varrow(796, 654, 731, 715, col: c-gray, thick: 1.5pt, head: 13)
 
   // 改进实验设计 → 新实验性能（最优实验条件，灰色水平左箭头）
   varrow(670, 807, 573, 807, col: c-gray, thick: 1.5pt, head: 15)
-  lbl(632, 848, [Optimal], col: c-gray)
-  lbl(632, 874, [experimental], col: c-gray)
-  lbl(632, 899, [conditions], col: c-gray)
+  lbl(632, 848, [最优], col: c-gray)
+  lbl(632, 874, [实验的], col: c-gray)
+  lbl(632, 899, [条件], col: c-gray)
 })

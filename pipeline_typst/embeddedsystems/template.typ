@@ -8,7 +8,7 @@
 #let accent2 = rgb("#b5651d")
 #let ink-soft = luma(92)
 #let rule-gray = luma(178)
-#let figroot = "/figures/"
+#let figroot = "figures/"
 
 #let book(body) = {
   set document(
@@ -50,17 +50,17 @@
     ]
   }
   // 节标题（二级）
-  show heading.where(level: 2): it => block(above: 1.1em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.1em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 13.6pt, fill: accent, it.body)
   ]
   // 小节标题（三级）
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.38em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 11.3pt, fill: rgb("#24496f"), it.body)
   ]
   // 四级标题（不进入目录）
-  show heading.where(level: 4): it => block(above: 0.78em, below: 0.3em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.78em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 10.4pt, fill: rgb("#2d5478"), it.body)
   ]
@@ -112,8 +112,8 @@
 )[
   #grid(
     columns: (1fr, 3.6em),
-    align(center)[#body],
-    align(right, text(size: 8.8pt, fill: ink-soft)[(#num)]),
+    align(center + horizon)[#body],
+    align(right + horizon, text(size: 8.8pt, fill: ink-soft)[(#num)]),
   )
 ]
 

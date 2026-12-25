@@ -13,7 +13,7 @@
 
 #let u = 16 / 865
 #set page(width: 16cm, height: 606 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.42pt, lang: "zh", region: "cn")
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -83,7 +83,7 @@
   }
   // 下轴数字
   for (t, x) in ((0, 155), (24, 289), (48, 430), (72, 570), (96, 711), (120, 838)) {
-    draw.content(P(x, 525), anchor: "center", text(size: 13pt, fill: c-ink, str(t)))
+    draw.content(P(x, 525), anchor: "center", text(size: 8.35pt, fill: c-ink, str(t)))
   }
   // 左右轴刻度：主刻度每 200 µm，次刻度每 50 µm
   for d in range(0, 901, step: 50) {
@@ -95,15 +95,15 @@
   }
   // 左轴数字（0, 200, …, 800）
   for (d, y) in ((0, 499), (200, 391), (400, 283), (600, 175), (800, 67)) {
-    draw.content(P(128, y), anchor: "east", text(size: 13pt, fill: c-ink, str(d)))
+    draw.content(P(128, y), anchor: "east", text(size: 8.35pt, fill: c-ink, str(d)))
   }
   // 轴标题
   draw.content(P(24, 256), anchor: "center", {
-    set text(size: 14pt, fill: c-ink)
+    set text(size: 8.99pt, fill: c-ink)
     rotate(-90deg, reflow: true)[Characteristic diameter d#sub[i] [µm]]
   })
   draw.content(P(500, 568), anchor: "center",
-    text(size: 14pt, fill: c-ink)[Time after agitation stop t [h]])
+    text(size: 8.99pt, fill: c-ink)[Time after agitation stop t [h]])
 
   // ===================================================================
   // 2) 实验装置照片（矢量示意，位于图右上角）
@@ -175,7 +175,7 @@
   // 黑色比例尺条与文字 "100 µm"
   draw.rect(P(797, 246), P(838, 252), fill: c-ink, stroke: none)
   // 比例尺文字须完全落在红框内：右对齐到 x=843，避免压住/越出红边
-  draw.content(P(843, 266), anchor: "east", text(size: 11pt, fill: c-ink)[100 µm])
+  draw.content(P(843, 266), anchor: "east", text(size: 7.07pt, fill: c-ink)[100 µm])
   // 红色粗边框（画在内容之上）
   draw.rect(P(mx0, my0), P(mx1, my1), fill: none, stroke: (paint: c-red, thickness: 3.0pt))
 
@@ -214,8 +214,8 @@
     // 文字：斜体 d + 下标
     let sub-txt = if kind == "dia" { "v,10" } else if kind == "cir" { "3,2" } else { "v,90" }
     draw.content(P(352, yc), anchor: "west", {
-      text(size: 15pt, style: "italic", fill: c-ink)[d]
-      text(size: 10.5pt, fill: c-ink)[#sub[#sub-txt]]
+      text(size: 9.63pt, style: "italic", fill: c-ink)[d]
+      text(size: 6.74pt, fill: c-ink)[#sub[#sub-txt]]
     })
   }
 })

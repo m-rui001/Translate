@@ -113,7 +113,7 @@
   }
   // 轴标题（y 轴标题位于左上角、水平书写）
   label(45, 82, 14pt, [T / °C])
-  draw.content(P(263.5, 412.5), text(size: 14pt, fill: c-ink, $x_("n-dodecane")$), anchor: "center")
+  draw.content(P(263.5, 412.5), text(size: 14pt, fill: c-ink, $x_("正十二烷")$), anchor: "center")
 
   // 两条黑色边界曲线：上支（自左上缓降，右端加速下降到右框附近）
   poly((
@@ -159,7 +159,7 @@
     draw.content(P(528, y), text(size: 12pt, fill: c-ink, s), anchor: "east")
   }
   label(514, 80, 14pt, [T / °C])
-  draw.content(P(730, 412.5), text(size: 14pt, fill: c-ink, $x_("methanol")$), anchor: "center")
+  draw.content(P(730, 412.5), text(size: 14pt, fill: c-ink, $x_("甲醇")$), anchor: "center")
 
   // 黑色曲线 1：左上角几乎垂直骤降，在 ~66 °C 处转为水平直至右端
   poly((

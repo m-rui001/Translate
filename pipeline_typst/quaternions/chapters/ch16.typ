@@ -268,19 +268,19 @@ ${Nm_(B|F)(alpha) : alpha in I}$
 （v）$nrd(I)^n = [O_R(I) : I]R$。
 
 *证明.* 令 $O = O_L(I)$。对 $alpha in I$，右乘 $alpha$ 给出一个 $R$-模同构
-$O arrow.r O a l p h a$（这是两个自由 $R$-模之间的换基），因此由引理 9.6.4，
-$[O : O a l p h a]R = det(alpha)R = Nm_(B|F)(alpha)R$，
+$O arrow.r O alpha$（这是两个自由 $R$-模之间的换基），因此由引理 9.6.4，
+$[O : O alpha]R = det(alpha)R = Nm_(B|F)(alpha)R$，
 其中把 $alpha in End_F(B)$ 来看。
 
 现在证明（i）$arrow.l.r$（ii）。可以假设 $R$ 是局部环，从而 $R$ 是离散赋值环。对所有 $alpha in I$，都有以下等式：
-#eqn("16.4.4")[$[O : I]R [I : O a l p h a]R = [O : O a l p h a]R = Nm_(B|F)(alpha)R.$]
-为证明（i）$arrow.r$（ii），若 $I = O a l p h a$，则
+#eqn("16.4.4")[$[O : I]R [I : O alpha]R = [O : O alpha]R = Nm_(B|F)(alpha)R.$]
+为证明（i）$arrow.r$（ii），若 $I = O alpha$，则
 $Nm_(B|F)(I) = Nm_(B|F)(alpha)R$，
-所以在式 (16.4.4) 中约去 $[I : O a l p h a]R = R$，便得到（ii）。
+所以在式 (16.4.4) 中约去 $[I : O alpha]R = R$，便得到（ii）。
 
 为证明（ii）$arrow.r$（i），假设
 $Nm_(B|F)(I) = [O : I]R$。
-取 $alpha in I$，使得 $Nm_(B|F)(alpha)$ 的赋值最小；则 $Nm_(B|F)(alpha)$ 生成 $Nm_(B|F)(I)$。由式 (16.4.4)，在等式两边约去 $[I : O a l p h a]R = R$，又因为 $O a l p h a subset.eq I$，所以得到 $I = O a l p h a$。右侧的论证类似，证明了（i）$arrow.l.r$（iii）。最后，由
+取 $alpha in I$，使得 $Nm_(B|F)(alpha)$ 的赋值最小；则 $Nm_(B|F)(alpha)$ 生成 $Nm_(B|F)(I)$。由式 (16.4.4)，在等式两边约去 $[I : O alpha]R = R$，又因为 $O alpha subset.eq I$，所以得到 $I = O alpha$。右侧的论证类似，证明了（i）$arrow.l.r$（iii）。最后，由
 $Nm_(B|F)(alpha) = nrd(alpha)^n$，
 得到（iii）$arrow.l.r$（iv）；右侧同理。□
 
@@ -436,13 +436,13 @@ $1 in I I^(-1)$，才有 $1 in I_(p) (I^(-1))_(p)$。$square$
   因而在乘积
   #eqn("16.5.15")[$I I^(-1) = I^(-1) I
     = p bb(Z) plus p bb(Z)i plus p bb(Z)j plus bb(Z)i j
-    s u b s e t n e q O$]
+    subset.neq O$]
   中，我们看到 $I$ 不可逆，并且该乘积不相容。
 
   从另一种角度看，我们有 $bar(I) = I$；而在相容乘积
   #eqn("16.5.16")[$I^2 = I bar(I) = I I
     = p bb(Z) plus p bb(Z)i plus p bb(Z)j plus bb(Z)i j$]
-  中，有 $i,j in O_L(I^2) = O_R(I^2)$，但 $i,j n o t i n O$；因此根据引理 16.5.11，$I$ 不可逆。事实上，
+  中，有 $i,j in O_L(I^2) = O_R(I^2)$，但 $i,j in.not O$；因此根据引理 16.5.11，$I$ 不可逆。事实上，
   $O_L(I^2) = O_R(I^2) = p^(-1) I^2 = bb(Z) + p^(-1) O$。
 
 
@@ -461,7 +461,7 @@ $ f = f bb(Z) + f sqrt(d) bb(Z) = f dot S(d)$，
 所以 $f$ 是主理想，从而作为 $S(d)$ 的理想当然是可逆的——但作为较小序 $S(d)$ 的理想则不是。更一般地，如果 $a subset K = bb(Q)(sqrt(d))$ 是 $K$ 中的一个格（秩为 $2$ 的自由 $bb(Z)$-模），我们将其乘子环定义为
 $S(a) := {x in K : x a subset.eq a}$；
 环 $S(a)$ 是 $K$ 的一个序，因此也称为 $a$ 的序。在上述例子中，
-$S(f) = S(f (bb(Z) + sqrt(d) bb(Z))) = S(d) s u p e r s e t S(d)$。
+$S(f) = S(f (bb(Z) + sqrt(d) bb(Z))) = S(d) supset S(d)$。
 事实证明，$K$ 中的每个格都是其乘子环的理想，并且作为该环的理想是可逆的 [Cox89, Proposition 7.4]；这一陈述在复乘法理论中发挥着重要作用。（有时，如果理想 $a subset.eq S$ 满足 $S = S(a)$，则称 $a$ 是 proper 或 regular；这两个术语在数学中都有多种含义，所以我们通常不采用这一概念。）
 
 遗憾的是，不同于二次情形，并非每个格 $I subset B$ 都是其左序上的左模投射的：这是必要条件，但并不充分。第 24 章将对具有如下性质的序 $O$ 进行分类：每个满足 $O_L(I) = O$ 的格 $I$ 都是一个 $O$-模投射模；这些序就是戈伦斯坦序。
@@ -615,7 +615,7 @@ $O=O_R(I)=O_L(overline(I'))=O_R(overline(I'))$，
 
 左逆也有类似结论；特别地，这说明右逆必定唯一。]
 
-*证明.* 蕴含关系 $(R i g h t a r r o w)$ 显然，故证明 $(L e f t a r r o w)$。令 $O=O_L(I)$。则
+*证明.* 蕴含关系 $(arrow.r.double)$ 显然，故证明 $(arrow.l.double)$。令 $O=O_L(I)$。则
 $O=I I' subset.eq I(O:I)_R subset.eq O$，
 故必为等号，并且 $I I'=I(O:I)_R$。由 16.7.5，$I$ 可逆；在等式两边乘以 $I^(-1)$，得到 $I'=(O:I)_R$。□
 
@@ -642,20 +642,20 @@ $O=I I' subset.eq I(O:I)_R subset.eq O$，
 
 #defn("16.8.1")[我们定义 $O$ 的不同为余不同的拟逆：
 $
-op("diff")(O) := op("codiff")(O)^(-1) = {alpha in B : O^s h a r p alpha O^s h a r p subset O^s h a r p}.
+op("diff")(O) := op("codiff")(O)^(-1) = {alpha in B : O^sharp alpha O^sharp subset O^sharp}.
 $]
 
 #lem("16.8.2")[$op("diff")(O)$ 是一个整的双边 $O$-理想。]
 
-*证明.* 由引理 15.6.16，$O O^s h a r p O = O^s h a r p$，因此若 $alpha in op("diff")(O)$，则
+*证明.* 由引理 15.6.16，$O O^sharp O = O^sharp$，因此若 $alpha in op("diff")(O)$，则
 $
-O^s h a r p (O alpha O) O^s h a r p = O^s h a r p alpha O^s h a r p = O^s h a r p,
+O^sharp (O alpha O) O^sharp = O^sharp alpha O^sharp = O^sharp,
 $
-故 $op("diff")(O)$ 是一个双边 $O$-理想。为证明 $op("diff")(O) subset O$，参照引理 15.6.2，从 $O^s h a r p alpha O^s h a r p subset O^s h a r p$ 出发，取 $1 in O^s h a r p$，得到 $alpha O^s h a r p subset O^s h a r p$，于是
+故 $op("diff")(O)$ 是一个双边 $O$-理想。为证明 $op("diff")(O) subset O$，参照引理 15.6.2，从 $O^sharp alpha O^sharp subset O^sharp$ 出发，取 $1 in O^sharp$，得到 $alpha O^sharp subset O^sharp$，于是
 $
-(alpha O^s h a r p)^s h a r p = (O^s h a r p)^s h a r p alpha^(-1) supset (O^s h a r p)^s h a r p.
+(alpha O^sharp)^sharp = (O^sharp)^sharp alpha^(-1) supset (O^sharp)^sharp.
 $
-由引理 15.6.5，$(O^s h a r p)^s h a r p = O$，故 $O alpha^(-1) supset O$，从而 $O alpha subset O$；再取 $1$，便得 $alpha in O$。□
+由引理 15.6.5，$(O^sharp)^sharp = O$，故 $O alpha^(-1) supset O$，从而 $O alpha subset O$；再取 $1$，便得 $alpha in O$。□
 
 *16.8.3.* 若 $op("codiff")(O)$ 局部主（见第 16.2 节），则 $op("diff")(O)$ 也局部主；由命题 16.4.3，
 $
@@ -671,13 +671,13 @@ $
 
 *证明.* 首先回顾几项事实：由推论 15.6.13，
 $
-(I I^s h a r p)^s h a r p = O_L(I) = O.
+(I I^sharp)^sharp = O_L(I) = O.
 $
-根据命题 15.6.6，乘积 $I I^s h a r p$ 是相容的。由引理 15.6.5，$I I^s h a r p = O^s h a r p = op("codiff")(O)$。
+根据命题 15.6.6，乘积 $I I^sharp$ 是相容的。由引理 15.6.5，$I I^sharp = O^sharp = op("codiff")(O)$。
 
-现在，根据可逆性假设，$O^s h a r p (O^s h a r p)^(-1) = O_L(O^s h a r p) = O$ 是相容乘积。因此乘积 $I^s h a r p (O^s h a r p)^(-1)$ 相容，并且
+现在，根据可逆性假设，$O^sharp (O^sharp)^(-1) = O_L(O^sharp) = O$ 是相容乘积。因此乘积 $I^sharp (O^sharp)^(-1)$ 相容，并且
 
-#eqn("16.8.6")[$I (I^s h a r p (O^s h a r p)^(-1)) = (I I^s h a r p)(O^s h a r p)^(-1) = O^s h a r p (O^s h a r p)^(-1) = O.$]
+#eqn("16.8.6")[$I (I^sharp (O^sharp)^(-1)) = (I I^sharp)(O^sharp)^(-1) = O^sharp (O^sharp)^(-1) = O.$]
 
 右侧的情形可用类似论证证明。□
 
@@ -689,9 +689,9 @@ $
 
 (ii) $op("diff")(O)$ 可逆；
 
-(iii) 所有给定的左分式 $O$-理想 $I$ 都可逆，且其逆为 $I^(-1) = I^s h a r p op("diff")(O)$；以及
+(iii) 所有给定的左分式 $O$-理想 $I$ 都可逆，且其逆为 $I^(-1) = I^sharp op("diff")(O)$；以及
 
-(iii′) 所有给定的右分式 $O$-理想 $I$ 都可逆，且其逆为 $I^(-1) = op("diff")(O) I^s h a r p$。]
+(iii′) 所有给定的右分式 $O$-理想 $I$ 都可逆，且其逆为 $I^(-1) = op("diff")(O) I^sharp$。]
 
 *证明.* 结合命题 16.8.5、式 (16.8.6)、引理 16.7.5 与推论 16.7.6 即得。□
 
@@ -699,7 +699,7 @@ $
 
 #prop("16.8.8", title: [勃兰特可逆性判据])[设 $I subset B$ 是一个 $R$-格。那么 $I$ 可逆，当且仅当
 $
-op("nrd")(I^s h a r p) op("disc")_"rd"(I) subset op("nrd")(I).
+op("nrd")(I^sharp) op("disc")_"rd"(I) subset op("nrd")(I).
 $]
 
 *证明.* 参见 Kaplansky [Kap69, 定理 10] 或 Brzezinski [Brz82, 定理 3.4]。□
@@ -739,13 +739,13 @@ $]
 
 #exer("16.12")[设 $p$ 是素数，令 $B = (p, p | QQ)$，且 $O := ZZ chevron.l i, j chevron.r = ZZ oplus ZZ i oplus ZZ j oplus ZZ i j$。
 
-(a) 令 $I = {alpha in O : p mid op("nrd")(alpha)}$。证明 $I = p Z Z oplus ZZ i oplus ZZ j oplus ZZ i j$。
+(a) 令 $I = {alpha in O : p divides op("nrd")(alpha)}$。证明 $I = p Z Z oplus ZZ i oplus ZZ j oplus ZZ i j$。
 
 (b) 证明 $I = O i + O j$，$I$ 是双边 $O$-理想，且 $[O : I] = p$。
 
-(c) 证明对所有 $alpha in I_(p)$，都有 $I_(p) ne O_(p) alpha$。[提示：证明若 $alpha in I$，则 $p^2 mid [O : O a l p h a]$。]
+(c) 证明对所有 $alpha in I_(p)$，都有 $I_(p) ne O_(p) alpha$。[提示：证明若 $alpha in I$，则 $p^2 divides [O : O alpha]$。]
 
-(d) 计算得 $O_L(I) = ZZ + ZZ i + ZZ j + ZZ(i j/p) s u p s e t n e q O$，并且 $I = O_L(I)i = O_L(I)j$。
+(d) 计算得 $O_L(I) = ZZ + ZZ i + ZZ j + ZZ(i j/p) supset n e q O$，并且 $I = O_L(I)i = O_L(I)j$。
 
 (e) 计算 $op("codiff")(O)$ 和 $op("diff")(O)$，并证明它们可逆。
 
@@ -776,13 +776,13 @@ $]
 
 #exer("16.17")[▷ 设 $O subset B$ 是一个 $R$-序。
 
-(a) 设 $alpha in B^times$。证明 $I = O a l p h a$ 是一个格且 $O_L(I) = O_R(I) = O$，当且仅当 $alpha in B^times$ 且 $O a l p h a = alpha O$。推出满足 $O_L(I) = O_R(I) = O$ 的可逆双边主格 $I$ 构成一个群。
+(a) 设 $alpha in B^times$。证明 $I = O alpha$ 是一个格且 $O_L(I) = O_R(I) = O$，当且仅当 $alpha in B^times$ 且 $O alpha = alpha O$。推出满足 $O_L(I) = O_R(I) = O$ 的可逆双边主格 $I$ 构成一个群。
 
 (b) 证明 $O$ 的正规化子
 $
 N_(B^times)(O) = {alpha in B^times : alpha O alpha^(-1) = O}
 $
-是由满足 $O a l p h a$ 为双边 $O$-理想的元素 $alpha in B^times$ 所生成的群。]
+是由满足 $O alpha$ 为双边 $O$-理想的元素 $alpha in B^times$ 所生成的群。]
 
 #exer("16.18")[以下例子出自 Kaplansky [Kap69, 第 220、221 页]。设 $R$ 是分式域为 $F$、极大理想为 $p = pi R$ 的离散赋值环（DVR）。
 

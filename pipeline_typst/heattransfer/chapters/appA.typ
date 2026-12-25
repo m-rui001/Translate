@@ -19,14 +19,14 @@
 #tab("A.0", [附录 A 数据表目录], [
   #table(columns: (auto, 1fr, auto), stroke: 0.3pt + luma(190), inset: 3pt, align: (center + horizon, left + horizon, center + horizon),
     table.header([表], [数据], [页码]),
-    [A.1], [金属固体的性质], [739],
-    [A.2], [非金属固体的性质], [741],
-    [A.3], [饱和液体的性质], [745],
-    [A.4], [汽化潜热，$T_("tp")$，$T_c$], [751],
-    [A.5], [饱和蒸气的性质（$p != 1 "atm"$）], [752],
-    [A.6], [1 atm 下气体的性质], [755],
-    [A.7], [国际 CODATA 物理常数], [760],
-    [A.8], [正文中的其他物性数据], [760],
+    [A.1], [金属固体的性质], [365],
+    [A.2], [非金属固体的性质], [367],
+    [A.3], [饱和液体的性质], [371],
+    [A.4], [汽化潜热，$T_("tp")$，$T_c$], [377],
+    [A.5], [饱和蒸气的性质（$p != 1 "atm"$）], [378],
+    [A.6], [1 atm 下气体的性质], [381],
+    [A.7], [国际 CODATA 物理常数], [385],
+    [A.8], [正文中的其他物性数据], [385],
   )
 ])
 
@@ -58,58 +58,58 @@
   #set text(size: 9.3pt)
   #text(weight: "bold")[表 A.1]　金属固体的性质（原文数据表；$20 °"C"$ 下的性质及各温度下的热导率）
   #v(0.25em)
-  #align(center)[#image("/figures/appA_753.png", width: 88%)]
+  #align(center)[#image("/figures/appA_753.svg", width: 88%)]
 ]
-#align(center)[#image("/figures/appA_754.png", width: 88%)]
+#align(center)[#image("/figures/appA_754.svg", width: 88%)]
 
 #block(breakable: false)[
   #set text(size: 9.3pt)
   #text(weight: "bold")[表 A.2]　非金属固体的性质（原文数据表）
   #v(0.25em)
-  #align(center)[#image("/figures/appA_755.png", width: 88%)]
+  #align(center)[#image("/figures/appA_755.svg", width: 88%)]
 ]
-#align(center)[#image("/figures/appA_756.png", width: 88%)]
-#align(center)[#image("/figures/appA_757.png", width: 88%)]
-#align(center)[#image("/figures/appA_758.png", width: 88%)]
+#align(center)[#image("/figures/appA_756.svg", width: 88%)]
+#align(center)[#image("/figures/appA_757.svg", width: 88%)]
+#align(center)[#image("/figures/appA_758.svg", width: 88%)]
 
 #block(breakable: false)[
   #set text(size: 9.3pt)
   #text(weight: "bold")[表 A.3]　饱和液体的热物性（原文数据表）
   #v(0.25em)
-  #align(center)[#image("/figures/appA_759.png", width: 88%)]
+  #align(center)[#image("/figures/appA_759.svg", width: 88%)]
 ]
-#align(center)[#image("/figures/appA_760.png", width: 88%)]
-#align(center)[#image("/figures/appA_761.png", width: 88%)]
-#align(center)[#image("/figures/appA_762.png", width: 88%)]
-#align(center)[#image("/figures/appA_763.png", width: 88%)]
-#align(center)[#image("/figures/appA_764.png", width: 88%)]
+#align(center)[#image("/figures/appA_760.svg", width: 88%)]
+#align(center)[#image("/figures/appA_761.svg", width: 88%)]
+#align(center)[#image("/figures/appA_762.svg", width: 88%)]
+#align(center)[#image("/figures/appA_763.svg", width: 88%)]
+#align(center)[#image("/figures/appA_764.svg", width: 88%)]
 
 #block(breakable: false)[
   #set text(size: 9.3pt)
   #text(weight: "bold")[表 A.4]　部分物质的汽化潜热 $h_("fg")$（kJ/kg），附三相点 $T_("tp")$ 和临界温度 $T_c$（原文数据表）
   #v(0.25em)
-  #align(center)[#image("/figures/appA_765.png", width: 88%)]
+  #align(center)[#image("/figures/appA_765.svg", width: 88%)]
 ]
 
 #block(breakable: false)[
   #set text(size: 9.3pt)
   #text(weight: "bold")[表 A.5]　饱和蒸气的热物性（$p != 1 "atm"$）（原文数据表）
   #v(0.25em)
-  #align(center)[#image("/figures/appA_766.png", width: 88%)]
+  #align(center)[#image("/figures/appA_766.svg", width: 88%)]
 ]
-#align(center)[#image("/figures/appA_767.png", width: 88%)]
-#align(center)[#image("/figures/appA_768.png", width: 88%)]
+#align(center)[#image("/figures/appA_767.svg", width: 88%)]
+#align(center)[#image("/figures/appA_768.svg", width: 88%)]
 
 #block(breakable: false)[
   #set text(size: 9.3pt)
   #text(weight: "bold")[表 A.6]　1 atm 下气体的热物性（原文数据表）
   #v(0.25em)
-  #align(center)[#image("/figures/appA_769.png", width: 88%)]
+  #align(center)[#image("/figures/appA_769.svg", width: 88%)]
 ]
-#align(center)[#image("/figures/appA_770.png", width: 88%)]
-#align(center)[#image("/figures/appA_771.png", width: 88%)]
-#align(center)[#image("/figures/appA_772.png", width: 88%)]
-#align(center)[#image("/figures/appA_773.png", width: 88%)]
+#align(center)[#image("/figures/appA_770.svg", width: 88%)]
+#align(center)[#image("/figures/appA_771.svg", width: 88%)]
+#align(center)[#image("/figures/appA_772.svg", width: 88%)]
+#align(center)[#image("/figures/appA_773.svg", width: 88%)]
 
 #tab("A.7", [2018 CODATA 物理常数。经 2018 年调整后，此处所列所有数值均为精确定义值。], [
   #table(columns: (1fr, auto, auto), stroke: 0.3pt + luma(190), inset: 3pt, align: (left + horizon, right + horizon, left + horizon),

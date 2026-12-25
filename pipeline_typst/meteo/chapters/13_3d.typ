@@ -52,7 +52,7 @@ Boussinesq 近似不能用于真实的大气模式，因为密度从海平面的
 
 于是我们的简化三维模式位于一个平底的矩形海洋区域上，并进一步采用静力近似和 Boussinesq 近似。所用运动方程为
 
-#figimg("13.1", [一个可能的矩形模式网格的水平视图（经度–纬度），陆地用黄色网格单元表示。只显示非零变量。$I$ 和 $J$ 分别是纬向和经向网格单元总数。], "figures/fig13.1.png", width: 58%)
+#figimg("13.1", [一个可能的矩形模式网格的水平视图（经度–纬度），陆地用黄色网格单元表示。只显示非零变量。$I$ 和 $J$ 分别是纬向和经向网格单元总数。], "figures/fig13.1.svg", width: 58%)
 
 #eqn("13.1a")[$ (partial u)/(partial t) + u (partial u)/(partial x) + v (partial u)/(partial y) + w (partial u)/(partial z) - f v = -1/rho_0 (partial p)/(partial x) + A_H nabla_H^2 u + A_V (partial^2 u)/(partial z^2) + F^x, $]
 #eqn("13.1b")[$ (partial v)/(partial t) + u (partial v)/(partial x) + v (partial v)/(partial y) + w (partial v)/(partial z) + f u = -1/rho_0 (partial p)/(partial y) + A_H nabla_H^2 v + A_V (partial^2 v)/(partial z^2) + F^y, $]
@@ -62,9 +62,9 @@ Boussinesq 近似不能用于真实的大气模式，因为密度从海平面的
 #eqn("13.1f")[$ (partial S)/(partial t) + u (partial S)/(partial x) + v (partial S)/(partial y) + w (partial S)/(partial z) = K_H nabla_H^2 S + K_V (partial^2 S)/(partial z^2), $]
 #eqn("13.1g")[$ rho = rho(S, T, p). $]
 
-#figimg("13.2", [模式网格的纬向–垂直视图，陆地/海底用黄色网格单元表示。只显示非零变量。$K$ 是垂直深度层总数。注意垂直指标 $k$ 随深度增大，因此与 $z$ 坐标方向相反。], "figures/fig13.2.png", width: 58%)
+#figimg("13.2", [模式网格的纬向–垂直视图，陆地/海底用黄色网格单元表示。只显示非零变量。$K$ 是垂直深度层总数。注意垂直指标 $k$ 随深度增大，因此与 $z$ 坐标方向相反。], "figures/fig13.2.svg", width: 58%)
 
-#figimg("13.3", [C 网格，标出纬向速度 $u$、经向速度 $v$、水柱或气柱高度 $h$ 以及涡度 $xi$ 的点。], "figures/fig13.3.png", width: 52%)
+#figimg("13.3", [C 网格，标出纬向速度 $u$、经向速度 $v$、水柱或气柱高度 $h$ 以及涡度 $xi$ 的点。], "figures/fig13.3.svg", width: 52%)
 
 这里 $A$ 和 $K$ 分别是黏性系数和扩散系数，下标 $H$ 和 $V$ 分别对应水平和垂直过程。$F^x$ 和 $F^y$ 表示风强迫，$Q$ 是海表面的热强迫。这七个海洋环流方程对应于 Bjerknes（1904）为大气建立的方程。主要区别在于：湿度方程被盐度方程取代，空气是可压缩的而水被视为不可压缩。为便于离散，把方程改写为
 
@@ -155,7 +155,7 @@ $]
   + K_V (T_(i,j,k-1)^(n-1) - 2 T_(i,j,k)^(n-1) + T_(i,j,k+1)^(n-1))/((Delta z)^2) + Q_(i,j,k)^n].
 $]
 
-#figimg("13.4", [在 C 网格上应用示踪物方程的水平（左）和垂直（右）视图。蓝色箭头表示示踪物通量 $U_(i,j,k) = u_(i,j,k) 1/2 (T_(i,j,k) + T_(i+1,j,k)) Delta y Delta z$ 和 $W_(i,j,k) equiv w_(i,j,k) 1/2 (T_(i,j,k) + T_(i,j,k+1)) Delta x Delta y$。], "figures/fig13.4.png", width: 82%)
+#figimg("13.4", [在 C 网格上应用示踪物方程的水平（左）和垂直（右）视图。蓝色箭头表示示踪物通量 $U_(i,j,k) = u_(i,j,k) 1/2 (T_(i,j,k) + T_(i+1,j,k)) Delta y Delta z$ 和 $W_(i,j,k) equiv w_(i,j,k) 1/2 (T_(i,j,k) + T_(i,j,k+1)) Delta x Delta y$。], "figures/fig13.4.svg", width: 82%)
 
 === 13.3.2 正交曲线网格上的离散化
 

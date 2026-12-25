@@ -114,11 +114,11 @@
   // 顶部左侧：加氢（HYD）→ 癸烷（decane）
   // ===================================================================
   {
-    draw.content(P(141, 26), text(size: 14pt, fill: c-yel)[Hydrogenation (HYD)], anchor: "center")
+    draw.content(P(141, 26), text(size: 14pt, fill: c-yel)[加氢（HYD）], anchor: "center")
     round-box(19, 51, 244, 127, 6, stroke(paint: c-yel, thickness: 2.2pt))
     // 癸烷 CH3(CH2)8CH3，SMILES = CCCCCCCCCC（10 个碳）
     mol("CCCCCCCCCC", 132, 76, s: 0.49)
-    draw.content(P(133, 106), text(size: 10pt, fill: c-ink)[decane], anchor: "center")
+    draw.content(P(133, 106), text(size: 10pt, fill: c-ink)[癸烷], anchor: "center")
     // 黄色六边形标记
     let hc = (237, 123)
     let hp = ()
@@ -137,12 +137,12 @@
   // 顶部中间：正氢甲酰化（nHYFO）→ 十一醛（undecanal）
   // ===================================================================
   {
-    draw.content(P(531, 26), text(size: 14pt, fill: c-grn)[Hydroformylation (nHYFO)], anchor: "center")
+    draw.content(P(531, 26), text(size: 14pt, fill: c-grn)[加氢甲酰化（nHYFO）], anchor: "center")
     round-box(395, 51, 660, 127, 6, stroke(paint: c-grn, thickness: 2.2pt))
     // 十一醛 O=CH-(CH2)9-CH3，SMILES = {H}C(=O)CCCCCCCCCC（11 个碳）
     // mirror: "vertical" 使 H 朝上、C=O 朝下、碳链向右（与原图一致）
     mol("{H}C(=O)CCCCCCCCCC", 525, 82, s: 0.47, fs: 13pt, extra: (mirror: "vertical"))
-    draw.content(P(528, 108), text(size: 9.5pt, fill: c-ink)[undecanal], anchor: "center")
+    draw.content(P(528, 108), text(size: 9.5pt, fill: c-ink)[十一醛], anchor: "center")
     // 绿色方形标记
     draw.rect(P(648, 116), P(665, 133), fill: white, stroke: stroke(paint: c-grn, thickness: 1.8pt))
     // 反应箭头与速率
@@ -155,13 +155,13 @@
   // 顶部右侧：异构氢甲酰化（isoHYFO）→ 支链醛（branched aldehydes）
   // ===================================================================
   {
-    draw.content(P(883, 26), text(size: 14pt, fill: c-ink)[Hydroformylation (isoHYFO)], anchor: "center")
+    draw.content(P(883, 26), text(size: 14pt, fill: c-ink)[加氢甲酰化（isoHYFO）], anchor: "center")
     round-box(793, 50, 1003, 128, 6, stroke(paint: rgb("#B3B4B6"), thickness: 2.2pt))
     // 支链醛（示例：2-丁基己醛 OHC-CH(CH2CH2CH2CH3)-CH2CH2CH2CH3），
     // SMILES = CCCCC(CCCC)C=O，abbreviate CHO 把醛基画成 OHC 标签；
     // mirror: "vertical" 使 OHC 朝上、碳链水平（与原图一致）
     mol("CCCCC(CCCC){OHC}", 912, 80, s: 0.35, fs: 12pt, extra: (mirror: "vertical"))
-    draw.content(P(924, 106), text(size: 8.5pt, weight: "bold", fill: c-ink)[branched aldehydes], anchor: "center")
+    draw.content(P(924, 106), text(size: 8.5pt, weight: "bold", fill: c-ink)[支链醛], anchor: "center")
     // 灰色菱形标记
     let dc = (1011, 125)
     draw.line(P(dc.at(0), dc.at(1) - 10), P(dc.at(0) + 10, dc.at(1)), P(dc.at(0), dc.at(1) + 10), P(dc.at(0) - 10, dc.at(1)), close: true, fill: white, stroke: stroke(paint: c-gray, thickness: 1.8pt))
@@ -182,7 +182,7 @@
     round-box(18, 196, 237, 253, 6, stroke(paint: c-grey, thickness: 2.2pt))
     // 1-癸烯 CH2=CH-(CH2)7-CH3，SMILES = C=CCCCCCCCC（10 个碳）
     mol("C=CCCCCCCCC", 134, 208, s: 0.40)
-    draw.content(P(100, 241), text(size: 9.5pt, fill: c-ink)[1-decene], anchor: "center")
+    draw.content(P(100, 241), text(size: 9.5pt, fill: c-ink)[1-癸烯], anchor: "center")
     // 灰色圆形标记
     draw.circle(P(238, 248), radius: 8 * u, fill: white, stroke: stroke(paint: c-grey, thickness: 1.8pt))
 
@@ -210,7 +210,7 @@
     round-box(18, 321, 1040, 405, 8, stroke(paint: c-red, thickness: 2.6pt))
 
     // 异构化红色标题（框下方）
-    draw.content(P(131, 428), text(size: 14pt, fill: c-red)[Isomerization (ISO)], anchor: "center")
+    draw.content(P(131, 428), text(size: 14pt, fill: c-red)[异构化（ISO）], anchor: "center")
 
     // --- 四种癸烯结构（左端 !s 波浪键表示双键构型未指定，与原图一致） ---
     // cis/trans-2-decene：CH3!sCH=CH-(CH2)6-CH3，SMILES = C!sC=CCCCCCCC

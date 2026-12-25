@@ -119,7 +119,7 @@ $liminf_(n -> infinity) frac(lambda_(min)(overline(G)_n), log(n)) > 0$。此外�
 
 #ceq($ lim sup_(n -> infinity) log(n) k a - a* k^2_(bar(G)_n^(-1)) <= Delta_a^2 / 2 $)
 
-证明推论留给读者作为习题。不过，本质上，任何一致的算法都必须选择其动作，使得期望下
+证明推论留给读者作为习⁠题。不过，本质上，任何一致的算法都必须选择其动作，使得期望下
 
 #ceq($ k a - a* k^2_(bar(G)_n^(-1)) <= (1 + o(1)) Delta_a^2 / (2 log(n)) $)
 
@@ -168,7 +168,7 @@ $liminf_(n -> infinity) frac(lambda_(min)(overline(G)_n), log(n)) > 0$。此外�
 
 本章的定理均出自作者之手：Lattimore 与 Szepesvári [2017]。第 25.2 节中的例子最初出现在 Soare 等人 [2014] 的论文中，该论文处理线性赌博机的最佳臂识别问题（关于最佳臂识别的介绍，见第 33 章）。与下界匹配的基于优化的算法由 Lattimore 与 Szepesvári [2017]、Ok 等人 [2018]、Combes 等人 [2017] 和 Hao 等人 [2020] 提出，其中后者还处理了具有有限多个上下文的上下文情形。
 
-#heading(level: 2)[习题]
+#heading(level: 2)[习⁠题]
 
 #exer("25.1", [证明推论 25.2。])
 

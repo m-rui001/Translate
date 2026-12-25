@@ -496,9 +496,9 @@
   // 顶部类群标注
   clabel_l(0.25, 6.80, [系统发生树（脊椎动物）], size: 8.4pt, weight: "bold")
   cline((0.25, 6.70), (4.90, 6.70), thickness: 0.6pt)
-  clabel(3.90, 6.15, [鸟类], size: 7.8pt, fill: luma(70))
-  clabel(3.90, 3.95, [非灵长类哺乳动物], size: 7.8pt, fill: luma(70))
-  clabel(3.90, 1.60, [灵长类], size: 7.8pt, fill: luma(70))
+  clabel_l(3.62, 6.15, [鸟类], size: 7.6pt, fill: luma(70))
+  clabel_l(3.62, 3.95, [非灵长类哺乳动物], size: 7.6pt, fill: luma(70))
+  clabel_l(3.62, 1.60, [灵长类], size: 7.6pt, fill: luma(70))
 })
 
 // ------------------------------------------------------------

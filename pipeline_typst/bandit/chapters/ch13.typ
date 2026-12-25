@@ -95,7 +95,7 @@ $ Delta = 1 / sqrt(EE [T_i (n)]) >= sqrt((k - 1) / n) $
 用于式(13.1)的高斯尾界，来自 Abramowitz 与 Stegun [1964] 所著参考书的 §7.1.13，该文献给出
 #eqn("(13.4)", $ sqrt(exp(-x^2)/(x + sqrt(2))) <= integral_x^infinity exp(-t^2) d t <= sqrt(exp(-x^2)/(x + x^2 + 4/pi)) quad "对所有" x >= 0 $)
 
-#heading(level: 2)[习题]
+#heading(level: 2)[习⁠题]
 #exer("13.1", [极小极大风险与假设检验：设 $P_mu = N(mu, 1)$ 为均值为 $mu in \{0, Delta\}$、单位方差的高斯测度，定义于 $(RR, B(RR))$ 上。设 $X : RR -> RR$ 为恒等随机变量（$X(omega) = omega$）。对决策规则 $d : RR -> \{0, Delta\}$，定义风险
 #ceq($ R(d) = max_(mu in \{0, Delta\}) P_mu(d(X) != mu) $)
 证明使 $R(d)$ 达到最小的决策规则是 $d(x) = op("argmin")_(tilde(mu) in \{0, Delta\}) |x - tilde(mu)|$。])

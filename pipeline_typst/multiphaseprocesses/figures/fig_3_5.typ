@@ -13,7 +13,7 @@
 // 画布：490 px → 12 cm
 #let u = 12 / 490
 #set page(width: 12cm, height: 403 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 9.5pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 3.72pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -85,7 +85,7 @@
       // 10 的幂次标签：用上标排版
       let ex = -1 - k
       draw.content(P(x-left - 16, y),
-        text(size: 16pt, fill: c-ink)[$10^(#ex)$], anchor: "east")
+        text(size: 6.26pt, fill: c-ink)[$10^(#ex)$], anchor: "east")
     }
   }
 }
@@ -100,7 +100,7 @@
     tick-x(x, y-bot, len)
     tick-x(x, y-top, -len)
     if major {
-      draw.content(P(x, y-bot + 22), text(size: 16pt, fill: c-ink)[#T], anchor: "center")
+      draw.content(P(x, y-bot + 22), text(size: 6.26pt, fill: c-ink)[#T], anchor: "center")
     }
   }
 }
@@ -134,12 +134,12 @@
   diamond(172, 280.5)
 
   // --- 曲线右侧的烷烃链长标注 ---
-  draw.content(P(433, 138.5), text(size: 18pt, fill: c-ink)[C#sub[6]], anchor: "west")
-  draw.content(P(433, 174.5), text(size: 18pt, fill: c-ink)[C#sub[8]], anchor: "west")
-  draw.content(P(433, 209), text(size: 18pt, fill: c-ink)[C#sub[10]], anchor: "west")
-  draw.content(P(433, 241.5), text(size: 18pt, fill: c-ink)[C#sub[12]], anchor: "west")
+  draw.content(P(433, 138.5), text(size: 7.05pt, fill: c-ink)[C#sub[6]], anchor: "west")
+  draw.content(P(433, 174.5), text(size: 7.05pt, fill: c-ink)[C#sub[8]], anchor: "west")
+  draw.content(P(433, 209), text(size: 7.05pt, fill: c-ink)[C#sub[10]], anchor: "west")
+  draw.content(P(433, 241.5), text(size: 7.05pt, fill: c-ink)[C#sub[12]], anchor: "west")
 
   // --- 坐标轴标题 ---
-  draw.content(P(18.5, 66.5), text(size: 19pt, weight: "bold", fill: c-ink)[x], anchor: "center")
-  draw.content(P(277, 378.5), text(size: 17pt, weight: "bold", fill: c-ink)[T / °C], anchor: "center")
+  draw.content(P(18.5, 66.5), text(size: 7.44pt, weight: "bold", fill: c-ink)[x], anchor: "center")
+  draw.content(P(277, 378.5), text(size: 6.65pt, weight: "bold", fill: c-ink)[T / °C], anchor: "center")
 })

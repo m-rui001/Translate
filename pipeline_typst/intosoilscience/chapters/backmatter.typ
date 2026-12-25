@@ -5,9 +5,9 @@
 #small-note[以下术语按拼音/主题汇集，供查阅；正文首次出现处已给出中文译名与英文原名。]
 
 #let gloss(entries) = {
-  set par(first-line-indent: 0pt, leading: 0.76em, spacing: 0.38em)
+  set par(first-line-indent: 0pt, leading: 0.69em, spacing: 0.24em)
   for (term, def) in entries {
-    block(above: 0.18em, below: 0.18em, width: 100%)[
+    block(above: 0.06em, below: 0.06em, width: 100%)[
       #text(weight: "bold", fill: accent)[#term]　#def
     ]
   }

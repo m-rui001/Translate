@@ -65,14 +65,14 @@
   //     abbreviate ("OAc",) → 末端乙酰氧基显示为 OAc
   // -------------------------------------------------------------------
   mol("CC(=O)OC/C=C/c1ccccc1", 96, 46, 0.42, font-size: 9pt, mirror: "horizontal", abbreviate: ("OAc",))
-  chem-text(116, 97, [#emph[trans-cinnamyl acetate]], size: 10pt)
+  chem-text(96, 97, [#emph[反式肉桂醇乙酸酯]], size: 9pt)
 
   // 加号
   chem-text(228, 60, [+], size: 12pt)
 
   // 二正丁基胺：N(nBu)2H（原文以缩写分子式给出）
-  chem-text(320, 60, [N(#emph[n]Bu)#sub[2]H], size: 10.5pt)
-  chem-text(319, 97, [#emph[di-n-butylamine]], size: 10pt)
+  chem-text(309, 60, [N(#emph[n]Bu)#sub[2]H], size: 10.5pt)
+  chem-text(309, 97, [#emph[二正丁胺]], size: 9pt)
 
   // -------------------------------------------------------------------
   // 二、反应箭头与条件
@@ -96,10 +96,10 @@
 
   // 四次循环的收率文字
   let runs = (
-    [1st run: Y = 66%],
-    [2nd run: Y = 99%],
-    [3rd run: Y = 99%],
-    [4th run: Y = 99%],
+    [第1次运行：Y = 66%],
+    [第2次运行：Y = 99%],
+    [第3次运行：Y = 99%],
+    [第4次运行：Y = 99%],
   )
   for (i, line) in runs.enumerate() {
     chem-text(868, 30 + i * 23.2, line, size: 9pt)

@@ -1,0 +1,6 @@
+// code/ch07_15.png：控制台输出（手写矢量文本块，内容按原截屏逐行转录）
+// 原图 878×261 px；页面按原图比例，字号与行距按原图测量换算。
+#set page(width: 316.08pt, height: 93.96pt, margin: 0pt)
+#set text(font: ("DejaVu Sans Mono",), size: 7.67pt, fill: black)
+#set par(leading: 0.61em, spacing: 0pt)
+#pad(left: 1.80pt, top: 0.71pt, raw(block: true, "$ Grade.Group_self    <dbl> 5, 1, 10, 1, 10, 6, 10, 9, 10, 10, 10, 6, 10, 10, 10, 9~\n$ Grade.Group_All     <dbl> 4.00, 3.00, 9.11, 4.00, 9.18, 4.00, 8.56, 8.56, 9.2~\n$ Grade.Excercises    <dbl> 10.00, 10.00, 10.00, 10.00, 10.00, 3.33, 10.00, 10.~\n$ Grade.Project       <dbl> 0.00, 7.00, 9.33, 6.00, 5.33, 7.67, 0.00, 9.33, 10.~\n$ Grade.Literature    <dbl> 6.67, 6.67, 10.00, 4.33, 10.00, 9.67, 5.00, 6.67, 1~\n$ Grade.Data          <dbl> 4, 3, 5, 3, 5, 5, 1, 4, 5, 4, 5, 4, 4, 5, 3, 4, 5, ~\n$ Grade.Introduction  <dbl> 6, 6, 10, 4, 10, 10, 4, 8, 10, 8, 10, 10, 6, 8, 6, ~\n$ Grade.Theory        <dbl> 2, 2, 10, 2, 10, 10, 2, 8, 6, 2, 8, 2, 2, 8, 8, 6, ~\n$ Grade.Ethics        <dbl> 2, 8, 10, 2, 10, 10, 4, 6, 10, 6, 10, 10, 6, 8, 4, ~\n$ Grade.Critique      <dbl> 4, 4, 10, 6, 10, 10, 2, 2, 10, 6, 10, 10, 6, 6, 6, ~\n$ Final_grade         <dbl> 2.626970, 4.670169, 9.244600, 0.000000, 8.238179, 5~"))

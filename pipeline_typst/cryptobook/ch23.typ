@@ -2472,7 +2472,7 @@ $ y_1[1] = H_1(u_1 + r dot.op (C[1] - (C[1] - e_1))) = H_1(u_1 + r dot.op e_1). 
 
 #exer("23.2", title: "用算术电路实现查表" )[考虑函数 $f : ZZ_q^(n+1) -> {0, 1}$，定义如下：
 
-$ f(x_1, dots.h, x_n, x) := cases(1 " if " x in {x_1, dots.h, x_n}, 0 " otherwise".) $
+$ f(x_1, dots.h, x_n, x) := cases(1 & " if " x in {x_1, dots.h, x_n}, 0 & " otherwise".) $
 给出 $f$ 的一个算术电路，使用 $O(n + log q)$ 个乘法门和 $O(n)$ 个加法/减法门。
 
 提示：使用费马小定理。]

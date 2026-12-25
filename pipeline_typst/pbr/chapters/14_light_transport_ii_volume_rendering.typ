@@ -112,13 +112,13 @@
 
 对于包含表面散射的完整传输方程，表面散射项和沿光线范围上的积分都会导致传输方程的递归求值。然而，在路径追踪的背景下，我们希望只对其中一项求值，以避免工作量的指数级增长。因此，我们首先定义一个概率 $q$ 用于估计表面散射项；否则对体积散射求值。给定这样一个 $q$，蒙特卡罗估计量
 
-#align(center)[$ L_(upright(i)) (upright(p) , omega) ≈ cases(frac(T_(upright("maj")) (upright(p)_(upright(s)) → upright(p)) L_(upright(o)) (upright(p)_(upright(s)) , - omega), q) , & "以概率" q, frac(sigma_(upright("maj")) integral_(0)^(t) T_(upright("maj")) (upright(p)' → upright(p)) L_(upright(n)) (upright(p)' , - omega) upright(d) t', 1 - q) , & "否则") $]
+#align(center)[$ L_(upright(i)) (upright(p) , omega) ≈ cases(frac(T_(upright("maj")) (upright(p)_(upright(s)) → upright(p)) L_(upright(o)) (upright(p)_(upright(s)) , - omega), q) & "以概率" q, frac(sigma_(upright("maj")) integral_(0)^(t) T_(upright("maj")) (upright(p)' → upright(p)) L_(upright(n)) (upright(p)' , - omega) upright(d) t', 1 - q) & "否则") $]
 
 在期望意义上给出 $L_(upright(i)) (upright(p) , omega)$。
 
 对 $q$ 的一个好选择是令其等于 $T_(upright("maj")) (upright(p)_(upright(s)) → upright(p))$。这样，表面散射以与到表面的透射率成比例的概率被求值，且比值 $T_(upright("maj")) / q$ 等于 1，只剩下 $L_(upright(o))$ 因子。此外，可以使用一个采样技巧在这两项之间进行选择：如果从 $sigma_(upright("maj")) T_(upright("maj"))$ 的分布中抽取一个样本 $t' ∈ [0 , ∞)$，那么 $t' > t$ 的概率等于 $T_(upright("maj")) (upright(p)_(upright(s)) → upright(p))$。（这可以通过对 $T_(upright("maj"))$ 的 PDF 积分以求得其累积分布函数（CDF），然后考虑其 CDF 在 $t$ 处的值来证明。）使用这一技术，然后进行与得到方程 (14.6) 相同的简化，我们得到估计量
 
-#grid(columns: (1fr, 4.5em), align: (center + horizon, right + horizon), $ L_(upright(i)) (upright(p) , omega) ≈ cases(L_(upright(o)) (upright(p)_(upright(s)) , omega) , & "若" t' > t, L_(upright(n)) (upright(p)' , - omega) , & "否则" .) $, text(size: 8.5pt)[( 14.7 )])
+#grid(columns: (1fr, 4.5em), align: (center + horizon, right + horizon), $ L_(upright(i)) (upright(p) , omega) ≈ cases(L_(upright(o)) (upright(p)_(upright(s)) , omega) & "若" t' > t, L_(upright(n)) (upright(p)' , - omega) & "否则" .) $, text(size: 8.5pt)[( 14.7 )])
 
 从这里开始，表面的出射辐射度可以使用第 13 章中介绍的技术进行估计，而 $L_(upright(n))$ 可以按照前文所述进行估计。
 
@@ -361,7 +361,7 @@ break;
 
 首先，我们将只关注编码在配置向量 $bold(c)$ 中的 $n$ 个表面和介质顶点的特定排列。相关的路径集合由表面位置和介质位置的笛卡尔积给出，
 
-#align(center)[$ cal(P)_(n)^(bold(c)) = ×_(i = 1)^(n) cases(A , & "若" bold(c)_(i) = 0, V , & "若" bold(c)_(i) = 1, V_(∅) , & "若" bold(c)_(i) = 2 .) $]
+#align(center)[$ cal(P)_(n)^(bold(c)) = ×_(i = 1)^(n) cases(A & "若" bold(c)_(i) = 0, V & "若" bold(c)_(i) = 1, V_(∅) & "若" bold(c)_(i) = 2 .) $]
 
 长度为 $n$ 的所有路径的集合是上述集合在所有可能配置向量上的并集：
 
@@ -369,7 +369,7 @@ break;
 
 接下来，我们定义一个#emph[测度]（measure），它提供了子集 $D ⊆ cal(P)_(n)$ 体积的抽象概念，这对积分至关重要。我们将使用的测度只是对每个特定配置的路径空间中与各个顶点相关联的表面积和体积的乘积进行求和。
 
-#align(center)[$ mu_(n) (D) = sum_(bold(c) ∈ {0 , 1}^(n)) mu_(n)^(bold(c)) (D ∩ cal(P)_(n)^(bold(c))) "其中" mu_(n)^(bold(c)) (D) = integral_(D) product_(i = 1)^(n) cases(upright(d) A (upright(p)_(i)) , & "若" bold(c)_(i) = 0, upright(d) V (upright(p)_(i)) , & "若" bold(c)_(i) = 1, upright(d) V_(∅) (upright(p)_(i)) , & "若" bold(c)_(i) = 2 .) $]
+#align(center)[$ mu_(n) (D) = sum_(bold(c) ∈ {0 , 1}^(n)) mu_(n)^(bold(c)) (D ∩ cal(P)_(n)^(bold(c))) "其中" mu_(n)^(bold(c)) (D) = integral_(D) product_(i = 1)^(n) cases(upright(d) A (upright(p)_(i)) & "若" bold(c)_(i) = 0, upright(d) V (upright(p)_(i)) & "若" bold(c)_(i) = 1, upright(d) V_(∅) (upright(p)_(i)) & "若" bold(c)_(i) = 2 .) $]
 
 无散射顶点 $upright(d) V_(∅)$ 的测度包含一个狄拉克 delta 分布，以将积分限制在相继的真实散射顶点之间的直线上。
 
@@ -379,7 +379,7 @@ break;
 
 其中
 
-#grid(columns: (1fr, 4.5em), align: (center + horizon, right + horizon), $ hat(L)_(upright(e)) (upright(p)_(n) → upright(p)_(n - 1)) = cases(L_(upright(e)) (upright(p)_(n) → upright(p)_(n - 1)) & "若" upright(p)_(n) ∈ A ,, sigma_(upright(a)) (upright(p)_(n)) L_(upright(e)) (upright(p)_(n) → upright(p)_(n - 1)) & "若" upright(p)_(n) ∈ V .) $, text(size: 8.5pt)[( 14.10 )])
+#grid(columns: (1fr, 4.5em), align: (center + horizon, right + horizon), $ hat(L)_(upright(e)) (upright(p)_(n) → upright(p)_(n - 1)) = cases(L_(upright(e)) (upright(p)_(n) → upright(p)_(n - 1)) & "若" upright(p)_(n) ∈ A , sigma_(upright(a)) (upright(p)_(n)) L_(upright(e)) (upright(p)_(n) → upright(p)_(n - 1)) & "若" upright(p)_(n) ∈ V .) $, text(size: 8.5pt)[( 14.10 )])
 
 由于前面定义的测度，广义路径贡献是考虑了所有可能的表面、体积和无散射事件序列的许多积分之和。
 
@@ -402,7 +402,7 @@ break;
 
 散射分布函数 $hat(f)$ 定义为
 
-#grid(columns: (1fr, 4.5em), align: (center + horizon, right + horizon), $ hat(f) (upright(p)_(i + 1) → upright(p)_(i) → upright(p)_(i - 1)) = cases(f (upright(p)_(i + 1) → upright(p)_(i) → upright(p)_(i - 1)) , & "若" upright(p)_(i) ∈ A, sigma_(upright(s)) (upright(p)_(i)) p (upright(p)_(i + 1) → upright(p)_(i) → upright(p)_(i - 1)) , & "若" upright(p)_(i) ∈ V, sigma_(upright(n)) (upright(p)_(i)) H ((upright(p)_(i) - upright(p)_(i + 1)) ⋅ (upright(p)_(i - 1) - upright(p)_(i))) , & "若" upright(p)_(i) ∈ V_(∅) .) $, text(size: 8.5pt)[( 14.12 )])
+#grid(columns: (1fr, 4.5em), align: (center + horizon, right + horizon), $ hat(f) (upright(p)_(i + 1) → upright(p)_(i) → upright(p)_(i - 1)) = cases(f (upright(p)_(i + 1) → upright(p)_(i) → upright(p)_(i - 1)) & "若" upright(p)_(i) ∈ A, sigma_(upright(s)) (upright(p)_(i)) p (upright(p)_(i + 1) → upright(p)_(i) → upright(p)_(i - 1)) & "若" upright(p)_(i) ∈ V, sigma_(upright(n)) (upright(p)_(i)) H ((upright(p)_(i) - upright(p)_(i + 1)) ⋅ (upright(p)_(i - 1) - upright(p)_(i))) & "若" upright(p)_(i) ∈ V_(∅) .) $, text(size: 8.5pt)[( 14.12 )])
 
 这里，$H$ 是 Heaviside 函数：当其参数为正时取 1，否则取 0。
 
@@ -416,7 +416,7 @@ break;
 
 其中
 
-#align(center)[$ C_(upright(p)) (upright(p) , upright(p)') = cases(abs(bold(n)_(upright(p)) ⋅ frac(upright(p) - upright(p)', ‖ upright(p) - upright(p)' ‖)) , & "若" upright(p) ∈ A, 1 , & "若" upright(p) ∈ V) $]
+#align(center)[$ C_(upright(p)) (upright(p) , upright(p)') = cases(abs(bold(n)_(upright(p)) ⋅ frac(upright(p) - upright(p)', ‖ upright(p) - upright(p)' ‖)) & "若" upright(p) ∈ A, 1 & "若" upright(p) ∈ V) $]
 
 当底层顶点 $upright(p)$ 位于表面上时，会纳入连接线段与法线方向之间夹角余弦的绝对值。注意，$C_(upright(p))$ 只针对真实散射顶点 $upright(r)_(i)$ 求值，因此无需考虑 $upright(p) ∈ V_(∅)$ 的情况。
 

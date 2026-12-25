@@ -115,34 +115,36 @@
   // 三、第一分支：氢甲酰化反应（y = 74）
   // -------------------------------------------------------------------
   draw.line(P(251.5, 74), P(520.5, 74), stroke: stroke-main)
-  draw.content(P(330, 59), anchor: "center", T[氢甲酰化反应])
+  // 原图“氢甲酰化反应”中心 x≈358（原稿 330 偏左 28 px）
+  draw.content(P(358, 59), anchor: "center", T[氢甲酰化反应])
   // 右侧分叉竖线 x = 520.5，y = 39 ~ 106
   draw.line(P(520.5, 39), P(520.5, 106), stroke: stroke-main)
-  // 上支：1-十二烯 → 十三醛
+  // 上支：1-十二烯 → 十三醛（“十三醛”在原图与箭头同一高度，左端 x≈763）
   arrow-h(39, 520.5, 756)
-  draw.content(P(605, 26), anchor: "center", T[1-十二烯])
-  draw.content(P(774, 27), anchor: "west", T[十三醛])
-  // 下支：不饱和油脂化学品 → 双功能油脂化学品
+  draw.content(P(620, 26), anchor: "center", T[1-十二烯])
+  draw.content(P(763, 42), anchor: "west", T[十三醛])
+  // 下支：不饱和油脂化学品 → 双功能油脂化学品（原图右列文字左端 x≈767）
   arrow-h(106, 520.5, 750)
-  draw.content(P(627, 92), anchor: "center", T[不饱和油脂化学品])
-  draw.content(P(795, 92), anchor: "west", T[双功能])
-  draw.content(P(795, 121), anchor: "west", T[油脂化学品])
+  draw.content(P(627, 94), anchor: "center", T[不饱和油脂化学品])
+  draw.content(P(767, 96), anchor: "west", T[双功能])
+  draw.content(P(767, 122), anchor: "west", T[油脂化学品])
 
   // -------------------------------------------------------------------
   // 四、第二分支：酯化水解（y = 190）
   // -------------------------------------------------------------------
   draw.line(P(251.5, 190), P(526, 190), stroke: stroke-main)
-  draw.content(P(305, 170), anchor: "center", T[酯化水解])
+  // 原图“酯化水解”中心 x≈332
+  draw.content(P(332, 173), anchor: "center", T[酯化水解])
   // 右侧分叉竖线 x = 525.5，y = 155 ~ 222
   draw.line(P(525.5, 155), P(525.5, 222), stroke: stroke-main)
-  // 上支：1-十二烯 → 酯
+  // 上支：1-十二烯 → 酯（“酯”与箭头同高：原图 y≈159，左端 x≈745）
   arrow-h(155, 525.5, 742)
-  draw.content(P(605, 138), anchor: "center", T[1-十二烯])
-  draw.content(P(756, 138), anchor: "west", T[酯])
-  // 下支：不饱和油脂化学品 → 二酯
+  draw.content(P(620, 142), anchor: "center", T[1-十二烯])
+  draw.content(P(745, 159), anchor: "west", T[酯])
+  // 下支：不饱和油脂化学品 → 二酯（“二酯”与箭头同高：y≈225）
   arrow-h(222, 525.5, 750)
-  draw.content(P(630, 208), anchor: "center", T[不饱和油脂化学品])
-  draw.content(P(761, 210), anchor: "west", T[二酯])
+  draw.content(P(630, 210), anchor: "center", T[不饱和油脂化学品])
+  draw.content(P(753, 225), anchor: "west", T[二酯])
 
   // -------------------------------------------------------------------
   // 五、两个圆角说明框：氧气的引入（上）/ 氮气的引入（下）
@@ -163,32 +165,32 @@
   // -------------------------------------------------------------------
   arrow-h(412, 251.5, 522)
   arrow-h(412, 527, 754)
-  draw.content(P(350, 396), anchor: "center", T[氢甲酰化反应])
-  draw.content(P(350, 431), anchor: "center", T[癸烯])
-  draw.content(P(620, 396), anchor: "center", T[还原胺化])
-  draw.content(P(620, 431), anchor: "center", T[癸醛])
-  draw.content(P(760, 396), anchor: "west", T[长链])
-  draw.content(P(760, 431), anchor: "west", T[胺])
+  draw.content(P(358, 398), anchor: "center", T[氢甲酰化反应])
+  draw.content(P(361, 431), anchor: "center", T[癸烯])
+  draw.content(P(620, 398), anchor: "center", T[还原胺化])
+  draw.content(P(603, 431), anchor: "center", T[癸醛])
+  draw.content(P(763, 400), anchor: "west", T[长链])
+  draw.content(P(753, 426), anchor: "west", T[胺])
 
   // -------------------------------------------------------------------
   // 七、第四分支：氢甲酰化反应 → 还原胺化（y = 500）
   // -------------------------------------------------------------------
   arrow-h(500, 251.5, 522)
   arrow-h(500, 527, 754)
-  draw.content(P(350, 484), anchor: "center", T[氢甲酰化反应])
-  draw.content(P(350, 516), anchor: "center", T[10-十一碳烯酸])
-  draw.content(P(350, 542), anchor: "center", T[(%甲酯)])
-  draw.content(P(620, 484), anchor: "center", T[还原胺化])
-  draw.content(P(630, 516), anchor: "center", T[十二烷(1)醛-])
-  draw.content(P(630, 542), anchor: "center", T[(12) 酸甲酯])
-  draw.content(P(760, 484), anchor: "west", T[长链])
-  draw.content(P(760, 510), anchor: "west", T[氨基-烷基-酸])
-  draw.content(P(760, 536), anchor: "west", T[(%甲酯)])
+  draw.content(P(358, 486), anchor: "center", T[氢甲酰化反应])
+  draw.content(P(350, 520), anchor: "center", T[10-十一碳烯酸])
+  draw.content(P(361, 549), anchor: "center", T[(%甲酯)])
+  draw.content(P(620, 486), anchor: "center", T[还原胺化])
+  draw.content(P(632, 520), anchor: "center", T[十二烷(1)醛-])
+  draw.content(P(625, 545), anchor: "center", T[(12) 酸甲酯])
+  draw.content(P(753, 487), anchor: "west", T[长链])
+  draw.content(P(753, 510), anchor: "west", T[氨基-烷基-酸])
+  draw.content(P(766, 540), anchor: "west", T[(%甲酯)])
 
   // -------------------------------------------------------------------
   // 八、底部的氨甲基化反应大括号（两端上翘，中间向下 V 形凹口）
   // -------------------------------------------------------------------
   let br = stroke(paint: c-ink, thickness: 1.2pt)
   draw.line(P(265, 579), P(265, 589), P(486, 589), P(504, 608), P(522, 589), P(743, 589), P(743, 579), stroke: br)
-  draw.content(P(442, 633), anchor: "center", T[氨甲基化反应])
+  draw.content(P(442, 627), anchor: "center", T[氨甲基化反应])
 })

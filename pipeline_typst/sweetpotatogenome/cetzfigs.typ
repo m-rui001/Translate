@@ -177,9 +177,9 @@
   arrow((8.65, 5.5), (9.6, 4.6))
   arrow((2.3, 1.6), (5.6, 2.55), col: rgb("#8a6d9c"))
   arrow((8.65, 2.55), (9.6, 1.5), col: rgb("#8a6d9c"))
-  arrow((7.4, 7.5), (8.2, 6.45), col: rgb("#4f7a3a"))
-  arrow((8.2, 6.45), (11.0, 5.35), col: rgb("#4f7a3a"))
-  content((8.35, 6.85), text(size: 6.8pt, fill: rgb("#4f7a3a"))[蔗糖信号], anchor: "west")
+  arrow((7.1, 7.5), (7.1, 6.45), col: rgb("#4f7a3a"))
+  arrow((9.9, 7.5), (11.7, 5.35), col: rgb("#4f7a3a"))
+  content((7.25, 6.95), text(size: 6.8pt, fill: rgb("#4f7a3a"))[蔗糖信号], anchor: "west")
   content((5.0, 0.55), text(size: 7.6pt, weight: "bold")[同一植株内不定根经历贮藏根形成的能力不同（库强差异）])
 })
 

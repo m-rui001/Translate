@@ -327,7 +327,7 @@
   // SMILES：COc1cc(C(C)(C)C)c(OP2Oc3ccccc3-c3ccccc3O2)c(-c2c(OP3Oc4ccccc4-c4ccccc4O3)c(C(C)(C)C)cc(OC)c2)c1
   // OMe 与 tBu 用 abbreviate 显示为缩写标签（与原图一致）
   mol(P(852, 670), "COc1cc(C(C)(C)C)c(OP2Oc3ccccc3-c3ccccc3O2)c(-c2c(OP3Oc4ccccc4-c4ccccc4O3)c(C(C)(C)C)cc(OC)c2)c1",
-    name: "biphe", s: 0.54, font: 11pt, ab: ("OMe", "tBu"))
+    name: "双苯丙酸", s: 0.54, font: 11pt, ab: ("OMe", "tBu"))
   // 标注名
   txt(840, 808, [BiPhePhos], size: 15pt)
 }
@@ -359,7 +359,7 @@
   // 纵轴标题（竖排）
   draw.content(
     P(80, 1035),
-    rotate(-90deg, origin: center, reflow: true)[#text(font: "Arial", size: 17pt)[MAD in kJ/mol]],
+    rotate(-90deg, origin: center, reflow: true)[#text(font: "Arial", size: 17pt)[MAD，单位为 kJ/mol]],
     anchor: "center",
   )
   // 柱子下方的竖排方法名

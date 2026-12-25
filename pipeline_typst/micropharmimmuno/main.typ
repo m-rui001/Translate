@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《临床前学生的微生物学、药理学与免疫学》中文译本
 #import "template.typ": *
 #import "cover_b2.typ": b2cover-page

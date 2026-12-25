@@ -55,9 +55,9 @@
 // 空心标记（白底 + 同色描边）
 #let marker-px(kind, cx, cy, col, r: 4.6) = {
   let st = stroke(paint: col, thickness: lw-mark)
-  if kind == "circle" {
+  if kind == "圆圈" {
     draw.circle(P(cx, cy), radius: r * u, fill: white, stroke: st)
-  } else if kind == "square" {
+  } else if kind == "正方形" {
     let h = r * 0.86
     draw.rect(P(cx - h, cy - h), P(cx + h, cy + h), fill: white, stroke: st)
   } else {
@@ -115,14 +115,14 @@
   draw.content(P(lx, 31), anchor: "center",
     text(font: "Times New Roman", fill: c-ink, size: 11pt, style: "italic", weight: "bold", letter))
   // 横轴标题
-  draw.content(P((x0 + x1) / 2, 366), anchor: "center", text(fill: c-ink, size: 9.5pt)[Time / min])
+  draw.content(P((x0 + x1) / 2, 366), anchor: "center", text(fill: c-ink, size: 9.5pt)[时间/分钟])
 }
 
 // 图例项：标记 + 虚线 + 文字
 #let leg-item(kind, col, xmark, xline0, xline1, xtxt, y, name, dashed: true) = {
   marker-px(kind, xmark, y, col, r: 4.6)
   draw.line(P(xline0, y), P(xline1, y),
-    stroke: stroke(paint: col, thickness: 1.1pt, dash: dash-pat))
+    stroke: stroke(paint: col, thickness: 1.1pt))
   draw.content(P(xtxt, y + 1), anchor: "west", text(fill: c-ink, size: 7pt, name))
 }
 
@@ -140,29 +140,29 @@
 
 // 面板 (a)
 #let a-data = (
-  ("circle", c-gray,   "1-decene",       (0.87, 0.61, 0.46, 0.38, 0.32, 0.27, 0.21, 0.16, 0.10, 0.04, 0.020, 0.010, 0.005)),
-  ("utri",   c-red,    "2-decene",       (0.00, 0.04, 0.09, 0.13, 0.15, 0.17, 0.19, 0.205, 0.215, 0.22, 0.22, 0.215, 0.205)),
-  ("dtri",   c-blue,   "3-decene",       (0.020, 0.018, 0.016, 0.014, 0.012, 0.010, 0.009, 0.008, 0.006, 0.004, 0.003, 0.002, 0.002)),
-  ("square", c-green,  "undecanal",      (0.00, 0.03, 0.10, 0.18, 0.28, 0.38, 0.44, 0.48, 0.52, 0.58, 0.61, 0.67, 0.67)),
-  ("diamond", c-gray,  "iso-aldehydes",  (0.00, 0.002, 0.004, 0.006, 0.008, 0.010, 0.010, 0.010, 0.008, 0.005, 0.004, 0.003, 0.003)),
-  ("hex",    c-orange, "decane",         (0.000, 0.008, 0.018, 0.028, 0.035, 0.035, 0.030, 0.025, 0.018, 0.012, 0.010, 0.008, 0.008)),
+  ("圆圈", c-gray,   "1-癸烯",       (0.87, 0.61, 0.46, 0.38, 0.32, 0.27, 0.21, 0.16, 0.10, 0.04, 0.020, 0.010, 0.005)),
+  ("utri",   c-red,    "2-癸烯",       (0.00, 0.04, 0.09, 0.13, 0.15, 0.17, 0.19, 0.205, 0.215, 0.22, 0.22, 0.215, 0.205)),
+  ("dtri",   c-blue,   "3-癸烯",       (0.020, 0.018, 0.016, 0.014, 0.012, 0.010, 0.009, 0.008, 0.006, 0.004, 0.003, 0.002, 0.002)),
+  ("正方形", c-green,  "十一醛",      (0.00, 0.03, 0.10, 0.18, 0.28, 0.38, 0.44, 0.48, 0.52, 0.58, 0.61, 0.67, 0.67)),
+  ("菱形", c-gray,  "异醛",  (0.00, 0.002, 0.004, 0.006, 0.008, 0.010, 0.010, 0.010, 0.008, 0.005, 0.004, 0.003, 0.003)),
+  ("hex",    c-orange, "癸烷",         (0.000, 0.008, 0.018, 0.028, 0.035, 0.035, 0.030, 0.025, 0.018, 0.012, 0.010, 0.008, 0.008)),
 )
 
 // 面板 (b)
 #let b-data = (
-  ("circle", c-gray, "1-decene",        (0.87, 0.61, 0.46, 0.38, 0.32, 0.27, 0.21, 0.16, 0.10, 0.04, 0.020, 0.010, 0.005)),
-  ("utri",   c-red,  "2-decene",        (0.42, 0.46, 0.485, 0.50, 0.508, 0.512, 0.515, 0.518, 0.518, 0.512, 0.50, 0.47, 0.44)),
-  ("dtri",   c-blue, "3-decene",        (0.170, 0.155, 0.148, 0.147, 0.150, 0.155, 0.160, 0.170, 0.180, 0.190, 0.197, 0.207, 0.215)),
+  ("圆圈", c-gray, "1-癸烯",        (0.87, 0.61, 0.46, 0.38, 0.32, 0.27, 0.21, 0.16, 0.10, 0.04, 0.020, 0.010, 0.005)),
+  ("utri",   c-red,  "2-癸烯",        (0.42, 0.46, 0.485, 0.50, 0.508, 0.512, 0.515, 0.518, 0.518, 0.512, 0.50, 0.47, 0.44)),
+  ("dtri",   c-blue, "3-癸烯",        (0.170, 0.155, 0.148, 0.147, 0.150, 0.155, 0.160, 0.170, 0.180, 0.190, 0.197, 0.207, 0.215)),
   ("ltri",   c-lgray, "(4+5)-decene",   (0.280, 0.262, 0.250, 0.242, 0.238, 0.236, 0.236, 0.240, 0.248, 0.260, 0.266, 0.275, 0.290)),
 )
 
 // 面板 (c)
 #let c-data = (
-  ("circle", c-gray,   "1-decene",      (0.630, 0.450, 0.320, 0.250, 0.200, 0.160, 0.130, 0.100, 0.070, 0.040, 0.025, 0.012, 0.010)),
-  ("utri",   c-red,    "2-decene",      (0.420, 0.360, 0.300, 0.260, 0.230, 0.210, 0.190, 0.170, 0.140, 0.105, 0.090, 0.075, 0.060)),
-  ("dtri",   c-blue,   "3-decene",      (0.170, 0.152, 0.145, 0.144, 0.144, 0.145, 0.143, 0.140, 0.132, 0.120, 0.112, 0.101, 0.095)),
+  ("圆圈", c-gray,   "1-癸烯",      (0.630, 0.450, 0.320, 0.250, 0.200, 0.160, 0.130, 0.100, 0.070, 0.040, 0.025, 0.012, 0.010)),
+  ("utri",   c-red,    "2-癸烯",      (0.420, 0.360, 0.300, 0.260, 0.230, 0.210, 0.190, 0.170, 0.140, 0.105, 0.090, 0.075, 0.060)),
+  ("dtri",   c-blue,   "3-癸烯",      (0.170, 0.152, 0.145, 0.144, 0.144, 0.145, 0.143, 0.140, 0.132, 0.120, 0.112, 0.101, 0.095)),
   ("ltri",   c-lgray,  "(4+5)-decene",  (0.290, 0.250, 0.238, 0.232, 0.228, 0.226, 0.224, 0.220, 0.218, 0.214, 0.211, 0.210, 0.210)),
-  ("hex",    c-orange, "decane",        (0.020, 0.100, 0.160, 0.200, 0.240, 0.270, 0.290, 0.310, 0.330, 0.360, 0.370, 0.440, 0.490)),
+  ("hex",    c-orange, "癸烷",        (0.020, 0.100, 0.160, 0.200, 0.240, 0.270, 0.290, 0.310, 0.330, 0.360, 0.370, 0.440, 0.490)),
 )
 
 #let all-data = (a-data, b-data, c-data)
@@ -176,7 +176,7 @@
       let (px, py) = data-px(pi, t, ys.at(i))
       P(px, py)
     })
-    draw.line(..cpts, stroke: stroke(paint: col, thickness: lw-curve, dash: dash-pat))
+    draw.line(..cpts, stroke: stroke(paint: col, thickness: lw-curve))
     // 空心标记
     for (i, t) in tt.enumerate() {
       marker(pi, t, ys.at(i), kind, col)
@@ -199,27 +199,27 @@
   // --- 面板 (a) 图例（右上角，圆角框，两列三行；行距/列位按原图量取） ---
   leg-box(82, 58, 352, 126)
   let ya = (72, 91, 110)
-  leg-item("circle", c-gray, 101, 91, 121, 132, ya.at(0), [1-decene])
-  leg-item("utri", c-red, 101, 91, 121, 132, ya.at(1), [2-decene])
-  leg-item("dtri", c-blue, 101, 91, 121, 132, ya.at(2), [3-decene])
-  leg-item("square", c-green, 218, 206, 232, 243, ya.at(0), [undecanal])
-  leg-item("diamond", c-gray, 218, 206, 232, 243, ya.at(1), [iso-aldehydes])
-  leg-item("hex", c-orange, 218, 206, 232, 243, ya.at(2), [decane])
+  leg-item("圆圈", c-gray, 101, 91, 121, 132, ya.at(0), [1-癸烯])
+  leg-item("utri", c-red, 101, 91, 121, 132, ya.at(1), [2-癸烯])
+  leg-item("dtri", c-blue, 101, 91, 121, 132, ya.at(2), [3-癸烯])
+  leg-item("正方形", c-green, 218, 206, 232, 243, ya.at(0), [十一醛])
+  leg-item("菱形", c-gray, 218, 206, 232, 243, ya.at(1), [异醛])
+  leg-item("hex", c-orange, 218, 206, 232, 243, ya.at(2), [癸烷])
 
   // --- 面板 (b) 图例（右上角单列四行：1-decene … (4+5)-decene） ---
   leg-box(546, 58, 702, 143)
   let yb = (72, 91, 110, 129)
-  leg-item("circle", c-gray, 570, 559, 586, 596, yb.at(0), [1-decene])
-  leg-item("utri", c-red, 570, 559, 586, 596, yb.at(1), [2-decene])
-  leg-item("dtri", c-blue, 570, 559, 586, 596, yb.at(2), [3-decene])
+  leg-item("圆圈", c-gray, 570, 559, 586, 596, yb.at(0), [1-癸烯])
+  leg-item("utri", c-red, 570, 559, 586, 596, yb.at(1), [2-癸烯])
+  leg-item("dtri", c-blue, 570, 559, 586, 596, yb.at(2), [3-癸烯])
   leg-item("ltri", c-lgray, 570, 559, 586, 596, yb.at(3), [(4+5)-decene])
 
   // --- 面板 (c) 图例（右上角，两列：左 4 行、右 1 行 decane） ---
   leg-box(822, 58, 1048, 143)
   let yc = (72, 91, 110, 129)
-  leg-item("circle", c-gray, 843, 832, 860, 868, yc.at(0), [1-decene])
-  leg-item("utri", c-red, 843, 832, 860, 868, yc.at(1), [2-decene])
-  leg-item("dtri", c-blue, 843, 832, 860, 868, yc.at(2), [3-decene])
+  leg-item("圆圈", c-gray, 843, 832, 860, 868, yc.at(0), [1-癸烯])
+  leg-item("utri", c-red, 843, 832, 860, 868, yc.at(1), [2-癸烯])
+  leg-item("dtri", c-blue, 843, 832, 860, 868, yc.at(2), [3-癸烯])
   leg-item("ltri", c-lgray, 843, 832, 860, 868, yc.at(3), [(4+5)-decene])
-  leg-item("hex", c-orange, 957, 946, 972, 977, yc.at(0), [decane])
+  leg-item("hex", c-orange, 957, 946, 972, 977, yc.at(0), [癸烷])
 })

@@ -26,7 +26,7 @@ MPI_Send( x, /* to: */ p );
 
 == 窗口
 
-#figbox("9.1", image("../figures/img/one-sided-window.png", width: 78%), [用于单边数据访问的窗口的集合定义])
+#figbox("9.1", image("../figures/one-sided-window.svg", width: 78%), [用于单边数据访问的窗口的集合定义])
 
 在单边通信中，每个处理器可以让一块称为窗口的内存区域可供单边传输使用。它存储在 `MPI_Win` 类型变量中。进程可以把自身内存中的任意项（不限于任何窗口）put 到另一个进程的窗口，或从另一个进程的窗口 get 到自己的内存中。
 
@@ -48,7 +48,7 @@ MPI_Win_allocate( /* size info */, info, comm, &memory, &window );
 MPI_Win_free( &window );
 ```
 
-#figbox("9.2", image("../figures/img/one-sided-getput.png", width: 78%), [进程内存与窗口之间的 put 和 get])
+#figbox("9.2", image("../figures/one-sided-getput.svg", width: 78%), [进程内存与窗口之间的 put 和 get])
 
 === 窗口的创建与释放
 
@@ -174,7 +174,7 @@ MPI_Win_fence( ... win ... ); // end the epoch
 
 假设所有进程大致同时执行第一个栅栏。零号进程在能执行第二个栅栏调用前要做大量工作，而其他所有进程可以立即调用它。然而，它们必须等到所有单边通信结束才能完成第二个栅栏调用，这意味着它们要等待零号进程。
 
-#figbox("9.3", image("../figures/img/lonestar-twonode-put.png", width: 88%), [一个单边通信 epoch 的轨迹：只有进程零发起单边传输])
+#figbox("9.3", image("../figures/lonestar-twonode-put.svg", width: 88%), [一个单边通信 epoch 的轨迹：只有进程零发起单边传输])
 
 进一步限制是：在单个 epoch 中不能把 `MPI_Get` 与 `MPI_Put` 或 `MPI_Accumulate` 调用混用。因此，我们可以把 epoch 刻画为源上的访问 epoch 和目标上的暴露 epoch。
 
@@ -203,7 +203,7 @@ MPI_Win_fence(MPI_MODE_NOSUCCEED, win);
 
 还有一种更精细的机制，只在处理器组上同步。它需要四个不同调用：两个开始、两个结束 epoch，分别针对目标和源。
 
-#figbox("9.4", image("../figures/img/postwait.png", width: 78%), [细粒度主动目标同步中的窗口锁定调用])
+#figbox("9.4", image("../figures/postwait.svg", width: 78%), [细粒度主动目标同步中的窗口锁定调用])
 
 用 `MPI_Win_post` / `MPI_Win_wait` 开始并完成暴露 epoch：
 
@@ -398,7 +398,7 @@ Accumulate 是带远程结果的原子归约。这意味着同一 epoch 中对�
 用单边通信实现一个 all-gather 操作：每个处理器存储一个数，你希望每个处理器构建包含所有处理器值的数组。注意不需要为处理器收集自己的值做特殊处理：处理器与自身“通信”完全合法。
 ])
 
-#figbox("9.5", image("../figures/img/workpool.png", width: 78%), [带共享栈指针的工作描述符池])
+#figbox("9.5", image("../figures/workpool.svg", width: 78%), [带共享栈指针的工作描述符池])
 
 下一个练习参考图9.5。
 

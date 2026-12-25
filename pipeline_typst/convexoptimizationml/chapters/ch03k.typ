@@ -26,7 +26,7 @@
 
 为什么？考虑图像数据设定，其中数据维数通常非常大，例如 ImageNet 中一张图像的维数为 $227 times 227 times 3 = 154,587$。在这个设定中，任何伪造图像恰好与某张真实图像相同的概率几乎为 0，因此是测度为零的事件。结合 (3.183) 与我们在 3.7 节建立的 $Q_Y$ 和 $Q_(hat(Y))$ 的定义，得到：
 
-#eqn("3.184", $ Q_Y(z)/((Q_Y(z) + Q_(hat(Y))(z))/2) = cases((1/m)/((1/m + 0)/2) = 2, & "若" z in cal(Y), 0/((1/m + 0)/2) = 0, & "若" z in hat(cal(Y))), quad Q_(hat(Y))(z)/((Q_Y(z) + Q_(hat(Y))(z))/2) = cases(0/((1/m + 0)/2) = 0, & "若" z in cal(Y), (1/m)/((0 + 1/m)/2) = 2, & "若" z in hat(cal(Y)).) $)
+#eqn("3.184", $ Q_Y(z)/((Q_Y(z) + Q_(hat(Y))(z))/2) = cases((1/m)/((1/m + 0)/2) = 2 & "若" z in cal(Y), 0/((1/m + 0)/2) = 0 & "若" z in hat(cal(Y))), quad Q_(hat(Y))(z)/((Q_Y(z) + Q_(hat(Y))(z))/2) = cases(0/((1/m + 0)/2) = 0 & "若" z in cal(Y), (1/m)/((0 + 1/m)/2) = 2 & "若" z in hat(cal(Y)).) $)
 
 #pit([], [将其代入 (3.182)，得到：])
 
@@ -102,7 +102,7 @@ $]
 
 #lead2([拉格朗日函数、对偶函数与对偶问题])[为推导对偶问题，首先考虑拉格朗日函数：]
 
-#eqn("3.194", $ mat(delim: "(", L(x, lambda, nu, mu) &= sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) norm(z - hat(z)) x(z, hat(z)) - sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) lambda(z, hat(z)) x(z, hat(z)); &quad + sum_(z in cal(Y) union hat(cal(Y))) nu(z)(Q_Y(z) - sum_(hat(z) in cal(Y) union hat(cal(Y))) x(z, hat(z))) + sum_(hat(z) in cal(Y) union hat(cal(Y))) mu(hat(z))(Q_(hat(Y))(hat(z)) - sum_(z in cal(Y) union hat(cal(Y))) x(z, hat(z))); &= sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) [norm(z - hat(z)) - lambda(z, hat(z)) - nu(z) - mu(hat(z))] x(z, hat(z)) + sum_(z in cal(Y) union hat(cal(Y))) nu(z) Q_Y(z) + sum_(hat(z) in cal(Y) union hat(cal(Y))) mu(hat(z)) Q_(hat(Y))(hat(z)) ) $)
+#eqn("3.194", $ mat(delim: "(", L(x, lambda, nu, mu) &= sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) norm(z - hat(z)) x(z, hat(z)); &quad - sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) lambda(z, hat(z)) x(z, hat(z)); &quad + sum_(z in cal(Y) union hat(cal(Y))) nu(z)(Q_Y(z) - sum_(hat(z) in cal(Y) union hat(cal(Y))) x(z, hat(z))); &quad + sum_(hat(z) in cal(Y) union hat(cal(Y))) mu(hat(z))(Q_(hat(Y))(hat(z)) - sum_(z in cal(Y) union hat(cal(Y))) x(z, hat(z))); &= sum_(z in cal(Y) union hat(cal(Y))) sum_(hat(z) in cal(Y) union hat(cal(Y))) [norm(z - hat(z)) - lambda(z, hat(z)) - nu(z) - mu(hat(z))] x(z, hat(z)); &quad + sum_(z in cal(Y) union hat(cal(Y))) nu(z) Q_Y(z) + sum_(hat(z) in cal(Y) union hat(cal(Y))) mu(hat(z)) Q_(hat(Y))(hat(z)). ) $)
 
 #pit([], [其中 $(lambda, nu, mu)$ 是拉格朗日乘子。注意上述最后一个等式中双求和项内与 $x(z, hat(z))$ 相乘的因子（红色标出）应当为零：])
 

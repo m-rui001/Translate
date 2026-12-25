@@ -41,12 +41,12 @@ $ "discrd"(O) = N = D M $
 艾希勒序的这种局部描述也有一个整体描述。标准艾希勒序 $O_p$ 可以写成
 $ O_p = mat(ZZ_p, ZZ_p; p^e ZZ_p, ZZ_p)
 = M_2(ZZ_p) sect mat(ZZ_p, p^(-e) ZZ_p; p^e ZZ_p, ZZ_p)
-= M_2(ZZ_p) sect v a r p i^(-1) M_2(ZZ_p) v a r p i $
+= M_2(ZZ_p) sect pi.alt^(-1) M_2(ZZ_p) pi.alt $
 即为一对（唯一的）极大序的交，其中
-$ v a r p i := mat(0, 1; p^e, 0) in N_(GL_2(Q_p))(O_p) $
+$ pi.alt := mat(0, 1; p^e, 0) in N_(GL_2(Q_p))(O_p) $
 是群
 $ N_(GL_2(Q_p))(O_p) / Q_p^times O_p^times tilde.eq ZZ / 2ZZ $
-的一个生成元，并且 $v a r p i^2 = p^e$。不同理想 $"diff" O_p$ 是由 $v a r p i$ 生成的双边理想。
+的一个生成元，并且 $pi.alt^2 = p^e$。不同理想 $"diff" O_p$ 是由 $pi.alt$ 生成的双边理想。
 
 由局部–整体对应可知，$O subset B$ 是艾希勒序，当且仅当 $O$ 是两个（不一定不同的）极大序的交。
 
@@ -95,7 +95,7 @@ $ "discrd"(O) = p 。$
 $O$ 的所有双边理想都是唯一极大理想
 $ "rad"(O) = P = O j O $
 的幂，并且
-$ e l l := O / "rad"(O) $
+$ ell := O / "rad"(O) $
 是 $k$ 的一个二次域扩张。根据习题 13.7，有
 $ P = [O,O] $
 等于换位子。我们还有
@@ -117,7 +117,7 @@ $ k^2 = b pi quad i j = k $
 
 从而按照 22.4.7 的意义，这个基是一个良基；相应的三元二次型为
 
-#eqn("23.2.7")[$"nrd"^s h a r p(O)(x,y,z)
+#eqn("23.2.7")[$"nrd"^sharp(O)(x,y,z)
 = -pi x^2 + b y^2 + u y z + z^2
 = -pi x^2 + "Nm"_(K|F)(z + y i)$]。
 
@@ -174,27 +174,27 @@ $O_0(frak(p)) := mat(R, R; frak(p), R) subset.eq M_2(R).$
 
 现在令
 
-#eqn("23.3.8")[$v a r p i = mat(0, 1; pi, 0).$]
+#eqn("23.3.8")[$pi.alt = mat(0, 1; pi, 0).$]
 
 直接计算可得
 
-#eqn("23.3.9")[$J = O v a r p i = v a r p i O,$]
+#eqn("23.3.9")[$J = O pi.alt = pi.alt O,$]
 
-这与 23.3.1(ii)–23.3.1(iii) 一致，并且 $J$ 是可逆 $O$-理想。由于 $v a r p i^2 = pi$，因此
+这与 23.3.1(ii)–23.3.1(iii) 一致，并且 $J$ 是可逆 $O$-理想。由于 $pi.alt^2 = pi$，因此
 
 #eqn("23.3.10")[$J^2 = frak(p)O.$]
 
 特别地，$J^(-1) = pi^(-1)J$，而 $J$ 的幂给出滤过
 
-#eqn("23.3.11")[$O s u p e r s e t J s u p e r s e t frak(p)O s u p e r s e t J^3 s u p e r s e t dots.$]
+#eqn("23.3.11")[$O supset J supset frak(p)O supset J^3 supset dots.$]
 
 *23.3.12.* 我们计算得到
 
-$v a r p i M_2(R)v a r p i^(-1) = mat(R, frak(p)^(-1)R; frak(p)R, R),$
+$pi.alt M_2(R)pi.alt^(-1) = mat(R, frak(p)^(-1)R; frak(p)R, R),$
 
 因此
 
-$O = M_2(R) sect v a r p i M_2(R)v a r p i^(-1)$
+$O = M_2(R) sect pi.alt M_2(R)pi.alt^(-1)$
 
 是两个极大序的交。
 
@@ -202,9 +202,9 @@ $O = M_2(R) sect v a r p i M_2(R)v a r p i^(-1)$
 
 *证明.* 因为 $R$ 是局部环，可逆等价于主（主定理 16.6.1），所以 $"Idl"(O) = "PIdl"(O)$。
 
-令 $I subset.eq O$ 是可逆双边 $O$-理想。由式 (23.3.11)，我们可以用 $J^(-1)$ 的某个幂替换 $I$，并假设 $O subset I subset.eq J$。可逆意味着局部主，因此 $I = O a l p h a = alpha O$，并且
+令 $I subset.eq O$ 是可逆双边 $O$-理想。由式 (23.3.11)，我们可以用 $J^(-1)$ 的某个幂替换 $I$，并假设 $O subset I subset.eq J$。可逆意味着局部主，因此 $I = O alpha = alpha O$，并且
 
-$[O : I]_R = "nrd"(I)^2 = "nrd"(alpha)^2R mid [O : J]_R = frak(p)^2.$
+$[O : I]_R = "nrd"(I)^2 = "nrd"(alpha)^2R divides [O : J]_R = frak(p)^2.$
 
 于是 $[O : I]_R = frak(p)^2$，故 $[I : J]_R = R$，从而 $I = J$。（这也可直接由命题 16.4.3 得出。）
 
@@ -214,7 +214,7 @@ $I = mat(R, frak(p); frak(p), frak(p)) quad "or" quad I = mat(frak(p), frak(p); 
 
 但是
 
-$mat(R, frak(p); frak(p), frak(p)) mat(0, 1; 0, 0) = mat(0, R; 0, frak(p)) n s u b s e t.eq mat(R, frak(p); frak(p), frak(p));$
+$mat(R, frak(p); frak(p), frak(p)) mat(0, 1; 0, 0) = mat(0, R; 0, frak(p)) n subset.eq mat(R, frak(p); frak(p), frak(p));$
 
 若取另一种可能并从左侧相乘，也会得到矛盾。习题 23.1 还要求给出第三种“纯矩阵乘法”证明。
 
@@ -222,20 +222,20 @@ $mat(R, frak(p); frak(p), frak(p)) mat(0, 1; 0, 0) = mat(0, R; 0, frak(p)) n s u
 
 #cor("23.3.14")[有
 $N B^times(O)/(F^times O^times) simeq Z/2Z$
-且由 $v a r p i$ 生成，并且
+且由 $pi.alt$ 生成，并且
 $nrd(N B^times(O)) = cases(F^(times 2) R^times pi & "若 e 为偶数", F^times & "若 e 为奇数").$]
 
 *证明.* 由式 (18.5.4)，有同构
 
 $N B^times(O)/(F^times O^times) simeq "PIdl"(O)/"PIdl"(R);$
 
-由引理 23.3.13，后者由 $J = v a r p i O$ 生成，且 $J^2 = pi O$。约化范数的计算是直接的。□
+由引理 23.3.13，后者由 $J = pi.alt O$ 生成，且 $J^2 = pi O$。约化范数的计算是直接的。□
 
 *23.3.15.* 引理 23.3.13 还给出如下描述：
 
 #eqn("23.3.16")[$J = [O, O]$]
 
-其中 $[O,O]$ 是交换子。由于 $O/J$ 是交换的，我们知道 $[O,O] subset.eq J$；但 $[O,O] n s u b s e t.eq J^2 = frak(p)O$，因为 $O/frak(p)O$ 非交换。出于同样的原因，我们也有 $J = "diff"(O)$，因为 $"nrd"("diff"(O)) = "discr"_d(O) = frak(p)$。（习题 23.8 要求给出这些事实的矩阵证明。）
+其中 $[O,O]$ 是交换子。由于 $O/J$ 是交换的，我们知道 $[O,O] subset.eq J$；但 $[O,O] n subset.eq J^2 = frak(p)O$，因为 $O/frak(p)O$ 非交换。出于同样的原因，我们也有 $J = "diff"(O)$，因为 $"nrd"("diff"(O)) = "discr"_d(O) = frak(p)$。（习题 23.8 要求给出这些事实的矩阵证明。）
 
 *23.3.17.* 现在我们来对左 $O$-格进行分类，视同构而定。每个这样的 $O$-格都是投射的，因为 $O$ 是遗传序。
 
@@ -251,21 +251,21 @@ $N B^times(O)/(F^times O^times) simeq "PIdl"(O)/"PIdl"(R);$
 
 ${"素双边可逆 }O"-"理想"""$ $arrow.l.r$ #eqn("23.3.20")[${"R 的素理想"}, quad P mapsto P sect R$]
 
-是一个双射，它推广了定理 18.3.6。若 $frak(p) nmid N$，则 $P = frak(p)O$；若 $frak(p) mid D$，则有素双边理想 $P = O sect "rad"(O_p)$，且 $P^2 = frak(p)O$。否则，$frak(p) mid N$ 但 $frak(p) nmid D$，因此 $O_p$ 是遗传序但不是极大序；由引理 23.3.13 的局部描述，得到素理想 $P = O sect "rad"(O_p)$，且 $P^2 = frak(p)O$，与分歧情形相同。这证明了式 (23.3.20)，并且序列
+是一个双射，它推广了定理 18.3.6。若 $frak(p) nmid N$，则 $P = frak(p)O$；若 $frak(p) divides D$，则有素双边理想 $P = O sect "rad"(O_p)$，且 $P^2 = frak(p)O$。否则，$frak(p) divides N$ 但 $frak(p) nmid D$，因此 $O_p$ 是遗传序但不是极大序；由引理 23.3.13 的局部描述，得到素理想 $P = O sect "rad"(O_p)$，且 $P^2 = frak(p)O$，与分歧情形相同。这证明了式 (23.3.20)，并且序列
 
-#eqn("23.3.21")[$0 arrow.r "Idl"(R) arrow.r "Idl"(O) arrow.r b i g o p_(frak(p) mid N) Z/2Z arrow.r 0$]
+#eqn("23.3.21")[$0 arrow.r "Idl"(R) arrow.r "Idl"(O) arrow.r b i g o p_(frak(p) divides N) Z/2Z arrow.r 0$]
 
 是正合的。
 
 对 $P"Idl"(R)$ 取商，我们得到正合序列
 
-#eqn("23.3.22")[$0 arrow.r "Cl" R arrow.r "Pic"_R(O) arrow.r b i g o p_(frak(p) mid N) Z/2Z arrow.r 0.$]
+#eqn("23.3.22")[$0 arrow.r "Cl" R arrow.r "Pic"_R(O) arrow.r b i g o p_(frak(p) divides N) Z/2Z arrow.r 0.$]
 
 特别地，若 $D = (1)$，则 $"Pic"_R(O) simeq "Cl" R$。最后，双边理想模去主双边理想所得的群与皮卡群通过正合序列 (18.5.5) 相关联：
 
 $0 arrow.r N B^times(O)/(F^times O^times) arrow.r "Pic"_R(O) arrow.r "Idl"(O)/"PIdl"(O) arrow.r 0$
 
-其中映射为 $alpha F^times O^times mapsto [alpha O] = [O a l p h a]$。
+其中映射为 $alpha F^times O^times mapsto [alpha O] = [O alpha]$。
 
 （这个正合序列对 $O$ 敏感，即使 $O$ 处于同一属内也是如此；见注 18.5.9。）
 
@@ -311,7 +311,7 @@ $beta alpha gamma = mat(1, 0; 0, pi^e)$
 
 #eqn("23.4.6")[$O simeq mat(R, R; R, R) sect mat(R, frak(p)^(-e)R; frak(p)^e R, R) = mat(R, R; frak(p)^e R, R).$]
 
-为证明 (iii) $R i g h t a r r o w$ (ii)，不妨设
+为证明 (iii) $arrow.r.double$ (ii)，不妨设
 $O$ 包含
 $
 R 0
@@ -336,7 +336,7 @@ subset.eq R e_(11)
 $
 因此等号成立。于是
 $
-O s u p e r s e t.eq pi_(21)(O)
+O supset.eq pi_(21)(O)
 = mat(0, 0; p^a, 0)
 $
 其中 $a in ZZ$。再对另一个矩阵单位 $e_(22)$ 作同样的论证，我们得到
@@ -366,9 +366,9 @@ alpha^(-1) O alpha
 $
 并且正规化所给的子代数，因此结论得证。
 
-最后，我们证明 (ii) $R i g h t a r r o w$ (iv)。令
+最后，我们证明 (ii) $arrow.r.double$ (iv)。令
 $
-O' s u p e r s e t.eq O = mat(R, R; p^e, R)
+O' supset.eq O = mat(R, R; p^e, R)
 $
 为一个极大 $R$-序。由于
 $
@@ -426,26 +426,26 @@ $
 
 *23.4.13.* 令
 $
-v a r p i = mat(0, 1; pi^e, 0) in O.
+pi.alt = mat(0, 1; pi^e, 0) in O.
 $
 则
 $
-O = M_2(R) sect v a r p i^(-1) M_2(R) v a r p i
+O = M_2(R) sect pi.alt^(-1) M_2(R) pi.alt
 $
 如 (23.4.6) 所述；由命题 23.4.3，这两个极大序正是包含 $O$ 的唯一一对极大序。我们有
 $
-v a r p i^2 = pi^e,
+pi.alt^2 = pi^e,
 $
-因此 $v a r p i in N_(B^times)(O)$。由此（也可以直接验证）可知
+因此 $pi.alt in N_(B^times)(O)$。由此（也可以直接验证）可知
 $
-I = O v a r p i = v a r p i O
+I = O pi.alt = pi.alt O
 $
 是一个双边 $O$-理想。若 $e=0$，则 $I=O$。
 
 #prop("23.4.14")[设 $e ge 1$。则
 $
 N_(B^times)(O)/(F^times O^times)
-= l a n g l e v a r p i r a n g l e tilde.eq ZZ slash 2ZZ.
+= chevron.l pi.alt chevron.r tilde.eq ZZ slash 2ZZ.
 $
 此外，群
 $
@@ -457,19 +457,19 @@ I^2 = p^e O.
 $
 ]
 
-*证明.* 设 $alpha in N_(B^times)(O)$。由 23.4.13 中交的唯一性，关于 $alpha$ 的共轭置换这两个序，因此我们得到一个从 $N_(B^times)(O)$ 到二阶循环群的同态。由于 $v a r p i$ 交换这两个序，该同态是满射。若 $alpha$ 属于其核，则
+*证明.* 设 $alpha in N_(B^times)(O)$。由 23.4.13 中交的唯一性，关于 $alpha$ 的共轭置换这两个序，因此我们得到一个从 $N_(B^times)(O)$ 到二阶循环群的同态。由于 $pi.alt$ 交换这两个序，该同态是满射。若 $alpha$ 属于其核，则
 $
 alpha in N_(B^times)(M_2(R))
 = F^times GL_2(R).
 $
 对第二个因子作同样的去共轭处理，我们也得到
 $
-v a r p i alpha v a r p i^(-1) in F^times GL_2(R),
+pi.alt alpha pi.alt^(-1) in F^times GL_2(R),
 $
 所以
 $
 alpha in F^times
-  (GL_2(R) sect v a r p i^(-1) GL_2(R) v a r p i)
+  (GL_2(R) sect pi.alt^(-1) GL_2(R) pi.alt)
 = F^times O^times.
 $
 
@@ -521,7 +521,7 @@ $
 $
 discrd O = N
 $
-的艾希勒序。若 $p mid D$，则 $B_p$ 具有唯一的极大序，因此（作为一个“交”）$O_p$ 必然是极大序。若 $p not| D$ 且
+的艾希勒序。若 $p divides D$，则 $B_p$ 具有唯一的极大序，因此（作为一个“交”）$O_p$ 必然是极大序。若 $p nmid D$ 且
 $
 ord_p N = e ge 0,
 $
@@ -638,7 +638,7 @@ $
 
 (i) $L' subset.eq L$ 是极大的；
 
-(ii) $L' n o t s u b s e t.eq pi L$；
+(ii) $L' n o t subset.eq pi L$；
 
 (iii) $L/L'$ 作为 $R$-模是循环的（即有一个生成元）。
 
@@ -689,7 +689,7 @@ $O'=op("End")_R(L')tilde.eq mat(R, pi^(-e)R; pi^e R, R)$，并且 $d(O,O')=e$。
 
 *证明.* 关于自同态环的断言来自例 10.5.2；相差一个同伦缩放后，可设 $L'$ 的基为 $x_1,pi^e x_2$。如 23.5.4 所述的极大格为 $L_i=R x_1+pi^i R x_2$，其中 $i=0,dots,e$，所以距离为 $d([L],[L'])=e$。□
 
-*23.5.16.* 现在我们转而讨论艾希勒序：它们是两个唯一的极大序的交，因此对应于 $T$ 中的一对顶点，或者等价地，对应于一条路径。由引理 23.5.15，标准的、层数为 $pi^e$ 的艾希勒序对应于一条长度为 $e$ 的路径；由传递性，对每个艾希勒序也都如此。艾希勒序 23.4.13 的正规化子 $v a r p i$ 通过交换这两个顶点起作用。路径上的每个顶点对应于 $e+1$ 个可能的极大上序。
+*23.5.16.* 现在我们转而讨论艾希勒序：它们是两个唯一的极大序的交，因此对应于 $T$ 中的一对顶点，或者等价地，对应于一条路径。由引理 23.5.15，标准的、层数为 $pi^e$ 的艾希勒序对应于一条长度为 $e$ 的路径；由传递性，对每个艾希勒序也都如此。艾希勒序 23.4.13 的正规化子 $pi.alt$ 通过交换这两个顶点起作用。路径上的每个顶点对应于 $e+1$ 个可能的极大上序。
 
 这样，布鲁哈–蒂茨树为跟踪艾希勒序的许多计算提供了一种直观方式。
 
@@ -708,14 +708,14 @@ $
 
 (b) 计算
 $
-a l p h a v a r p i alpha=
+alpha pi.alt alpha=
 mat(pi(w y-x z),x^2-pi y^2; pi(w^2-pi z^2),-pi(w y-x z)).
 $
-证明 $pi mid x$，进而 $pi mid w$，于是 $alpha in v a r p i O$。
+证明 $pi divides x$，进而 $pi divides w$，于是 $alpha in pi.alt O$。
 
 (c) 推出 $N_(B^times)(O)/(F^times O^times)$ 由
 $
-v a r p i=mat(0,1;pi,0)
+pi.alt=mat(0,1;pi,0)
 $
 生成。
 
@@ -744,7 +744,7 @@ $]
 
 #exer("23.7")[证明引理 23.5.1。[提示：使用直接的矩阵方法或不变因子理论。]]
 
-#exer("23.8")[设 $R$ 是局部环，且 $O$ 是一个遗传四元数 $R$-序。证明 $op("rad") O=[O,O]$，其中 $[O,O]$ 是交换子（参见习题 13.7），并且 $d i f f O=op("rad") O$。]
+#exer("23.8")[设 $R$ 是局部环，且 $O$ 是一个遗传四元数 $R$-序。证明 $op("rad") O=[O,O]$，其中 $[O,O]$ 是交换子（参见习题 13.7），并且 $dif f O=op("rad") O$。]
 
 #exer("23.9")[设 $R$ 是局部环。令 $O,O' subset.eq B$ 为极大 $R$-序。回忆一下，$O,O'$ 是布鲁哈–蒂茨树中的顶点。定义距离 $op("dist")(O,O')$ 为布鲁哈–蒂茨树中相应顶点之间的距离。证明
 $

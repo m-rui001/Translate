@@ -17,7 +17,7 @@
 // 画布宽 12 cm，按原图比例定高
 #let u = 12 / W
 #set page(width: 12cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 4.31pt, lang: "zh", region: "cn")
 
 // 原图像素 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -106,7 +106,7 @@
 }
 
 // 带下标的数学标签
-#let lbl(x, y, body, size: 12pt, anchor: "center") = {
+#let lbl(x, y, body, size: 4.7pt, anchor: "center") = {
   draw.content(P(x, y), text(size: size, fill: c-ink, body), anchor: anchor)
 }
 
@@ -131,8 +131,8 @@
   // --- 坐标框 ---
   draw.rect(P(x0, yt), P(x1, yb), stroke: stroke(paint: c-ink, thickness: 1.1pt))
 
-  // --- 刻度（左轴 2 个内向短刻度，底轴 4 个短刻度） ---
-  for yy in (132, 243) {
+  // --- 刻度（左轴 2 个内向短刻度位于原图 y≈131 / y≈248，底轴 4 个短刻度） ---
+  for yy in (131, 248) {
     draw.line(P(x0, yy), P(x0 + 9, yy), stroke: stroke(paint: c-ink, thickness: 1pt))
   }
   for xv in (0, 0.25, 0.5, 0.75, 1) {
@@ -141,23 +141,23 @@
   }
 
   // --- 坐标轴数字与符号 ---
-  lbl(51, 330, $0$, size: 16pt)
-  lbl(456, 330, $1$, size: 16pt)
-  // 轴标题 x1（粗体）
-  draw.content(P(243, 338), text(size: 19pt, fill: c-ink, $bold(x_1)$))
+  lbl(51, 330, $0$, size: 6.26pt)
+  lbl(456, 330, $1$, size: 6.26pt)
+  // 轴标题 x1（原图为粗体正体 x + 下标 1，中心 x≈253、y≈342）
+  draw.content(P(253, 342), text(size: 7.44pt, fill: c-ink, $bold("x"_1)$))
 
-  // 关键组成标注（斜体数学符号）
-  lbl(106, 333, $x_1^alpha$, size: 18pt)
-  lbl(409, 333, $x_1^beta$, size: 18pt)
+  // 关键组成标注（原图 x≈108 / 406，y≈333）
+  lbl(108, 333, $x_1^alpha$, size: 7.05pt)
+  lbl(406, 333, $x_1^beta$, size: 7.05pt)
 
   // 曲线端部标注：g_1D（左上）、g_2D（右上）
-  lbl(30, 55, $g_("1D")$, size: 18pt)
-  lbl(480, 70, $g_("2D")$, size: 18pt)
+  lbl(30, 55, $g_("1D")$, size: 7.05pt)
+  lbl(480, 70, $g_("2D")$, size: 7.05pt)
 
-  // 纵轴标题 g（逆时针旋转 90°）
-  draw.content(P(16, 138), text(size: 16pt, fill: c-ink, $bold(g)$), anchor: "center",
+  // 纵轴标题 g（逆时针旋转 90°，原图字形较大，中心 x≈21、y≈144）
+  draw.content(P(21, 144), text(size: 8.61pt, fill: c-ink, $bold(g)$), anchor: "center",
     angle: 90deg)
 
   // 切点标注 g_m（位于黑点右下方）
-  lbl(258, 148, $g_m$, size: 18pt)
+  lbl(258, 148, $g_m$, size: 7.05pt)
 })

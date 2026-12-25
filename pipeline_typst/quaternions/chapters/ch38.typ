@@ -116,13 +116,13 @@ $P iota(B^times_(>0)) subset.eq PSL_2(bb(R))^t times PSL_2(bb(C))^c$。
 $PGL_2^+(bb(R)) tilde.eq PSL_2(bb(R))$，其中通过行列式进行了缩放。）因此，群 $P iota(B^times_(>0))$ 在
 $H := (H^2)^t times (H^3)^c$
 上通过分式线性变换忠实地从左作用，并且作用是保定向等距变换（定理 33.3.14 与 36.2.14）；也就是说，
-$P iota(B^times_(>0)) subset.eq I s o m^+(H)$。
+$P iota(B^times_(>0)) subset.eq op("Isom")^+(H)$。
 
 #rem("38.2.11")[
-同样可以考虑 $P iota(B^times) subset.eq I s o m(H)$。事实上，
-$PSL_2(bb(R))^t times PSL_2(bb(C))^c tilde.eq I s o m^+((H^2)^t) times I s o m^+((H^3)^c) subset.eq I s o m^+(H)$
-是保持每个因子并保持定向的等距变换子群。完整的群 $I s o m(H)$ 还包含更多等距变换：置换同类因子是一种等距变换；加入这些变换后，我们得到群同构
-$I s o m(H) tilde.eq (I s o m(H^2)^t times I s o m(H^3)^c) s e m i d i r e c t.product (S_t times S_c)$。
+同样可以考虑 $P iota(B^times) subset.eq op("Isom")(H)$。事实上，
+$PSL_2(bb(R))^t times PSL_2(bb(C))^c tilde.eq op("Isom")^+((H^2)^t) times op("Isom")^+((H^3)^c) subset.eq op("Isom")^+(H)$
+是保持每个因子并保持定向的等距变换子群。完整的群 $op("Isom")(H)$ 还包含更多等距变换：置换同类因子是一种等距变换；加入这些变换后，我们得到群同构
+$op("Isom")(H) tilde.eq (op("Isom")(H^2)^t times op("Isom")(H^3)^c) s e divides i r e c t.product (S_t times S_c)$。
 ]
 
 其中 $S_m$ 表示对称群。由于 $op("PSL")_2(bb(R)) ≃ op("Isom")^+ (bb(H)^2) ≤ op("Isom")(bb(H)^2)$ 的指数为 $2$，而在 $bb(H)^3$ 上也同样如此，我们得到
@@ -164,7 +164,7 @@ $[op("Isom")(cal(H)):op("PSL")_2(bb(R))^t times op("PSL")_2(bb(C))^c]=2^(t+c)t!c
 
 我们证明 $G setminus H$ 是开集。对 $x in G$，$x V$ 是包含 $x$ 的开邻域。若 $h,h' in x V c a p H$，则 $x^(-1)h,x^(-1)h' in V$，于是
 $(x^(-1)h)^(-1)(x^(-1)h')=h^(-1)h' in V^(-1)V subset.eq U$。
-根据 $U$ 的假设，必有 $h^(-1)h'=1$，所以 $h=h'$。因此 $x V$ 至多包含 $H$ 中的一个元素。由于 $G$ 是豪斯多夫的，当 $x n o t i n H$ 时，如果有必要，我们可以缩小 $V$，使得 $x V c a p H=emptyset$，这正是所需。□
+根据 $U$ 的假设，必有 $h^(-1)h'=1$，所以 $h=h'$。因此 $x V$ 至多包含 $H$ 中的一个元素。由于 $G$ 是豪斯多夫的，当 $x in.not H$ 时，如果有必要，我们可以缩小 $V$，使得 $x V c a p H=emptyset$，这正是所需。□
 
 #prop("38.3.8")[设 $Gamma≤op("Isom")^+(cal(H))$ 为算术子群。则 $Gamma$ 是离散的。
 
@@ -184,11 +184,11 @@ $(x^(-1)h)^(-1)(x^(-1)h')=h^(-1)h' in V^(-1)V subset.eq U$。
 
 (i) $Gamma$（赋予子空间拓扑）是离散的；
 
-(ii) 对所有 $z in cal(H)$，都有 $c a r d(op("Stab")_Gamma(z))<infinity$，并且存在 $z$ 的一个开邻域 $U$，使得 $gamma U c a p U ne emptyset$ 蕴含 $gamma in op("Stab")_Gamma(z)$；
+(ii) 对所有 $z in cal(H)$，都有 $op("card")(op("Stab")_Gamma(z))<infinity$，并且存在 $z$ 的一个开邻域 $U$，使得 $gamma U c a p U ne emptyset$ 蕴含 $gamma in op("Stab")_Gamma(z)$；
 
 (iii) 对所有紧子集 $K subset.eq cal(H)$，只有有限多个 $gamma in Gamma$ 满足 $K c a p gamma K ne emptyset$；以及
 
-(iv) 对所有 $z in cal(H)$，轨道 $Gamma z subset.eq cal(H)$ 是离散的，且 $c a r d(op("Stab")_Gamma(z))<infinity$。
+(iv) 对所有 $z in cal(H)$，轨道 $Gamma z subset.eq cal(H)$ 是离散的，且 $op("card")(op("Stab")_Gamma(z))<infinity$。
 
 此外，若这些等价条件成立，则商空间 $Gamma backslash cal(H)$ 具有维数 $m=2t+3c$ 的良好黎曼轨形结构，并且商映射
 $pi:cal(H) arrow.r Gamma backslash cal(H)$
@@ -239,17 +239,17 @@ $O arrow.r B_R ≃ M_2(bb(R))^t times bb(H)^(r-t) times M_2(bb(C))^c$。
 
 
 选择 $B_R$ 的一个 $R$-基，得到 $B_R≃R^(4n)$；在标准度量下，这使 $O≃Z^(4n)$ 具有欧几里得格结构（但不唯一）。令 $X subset.eq B_R$ 为紧致、凸且对称的子集，并满足
-$vol(X)>2^(4n)c o v o l(O)$。（该余体积的精确值在论证中不会用到；而且它取决于欧几里得结构的选择；所有此类结构都会给出相同的拓扑。）因此，由闵可夫斯基凸体定理（定理 17.5.5），存在非零的 $alpha in O c a p X$。此外，对所有 $g=(g_v)_v in B_R^1$，都有
+$vol(X)>2^(4n)op("covol")(O)$。（该余体积的精确值在论证中不会用到；而且它取决于欧几里得结构的选择；所有此类结构都会给出相同的拓扑。）因此，由闵可夫斯基凸体定理（定理 17.5.5），存在非零的 $alpha in O c a p X$。此外，对所有 $g=(g_v)_v in B_R^1$，都有
 $vol(g X)=vol(X)$，
-因为 $p r o d_v det(g_v)=1$；而 $g X$ 仍是紧致、凸且对称的，所以同理存在非零的 $alpha_g in O c a p g X$。
+因为 $product_v det(g_v)=1$；而 $g X$ 仍是紧致、凸且对称的，所以同理存在非零的 $alpha_g in O c a p g X$。
 
 我们将证明商空间 $O^1 backslash B_R^1$ 是序列紧的。为此，令 $(g_n)$ 为 $B_R^1$ 中的一个序列。由上一段可知，存在 $alpha_n in O$，使得 $alpha_n=g_n x_n$，其中 $x_n in X$ 且 $x_n$ 非零。由于 $X$ 紧致，我们可以取一个子列，使得 $x_n arrow.r x in X$ 收敛。
 
 约化范数 $nrd:B arrow.r F$ 经扩张后给出连续函数 $nrd:B_R arrow.r F_R$。由于 $X subset.eq B_R$ 有界，$nrd(X) subset.eq F_R$ 也有界。但
 $nrd(alpha_n)=nrd(g_n)nrd(x_n)=nrd(x_n) in nrd(X)$，
-而取值 $nrd(alpha_n) in nrd(O) subset.eq Z_F$ 落在一个离散子集中，因此 $nrd(alpha_n)$ 只有有限种可能。此外，左理想 $I_n=O a l p h a_n$ 满足
+而取值 $nrd(alpha_n) in nrd(O) subset.eq Z_F$ 落在一个离散子集中，因此 $nrd(alpha_n)$ 只有有限种可能。此外，左理想 $I_n=O alpha_n$ 满足
 #eqn("38.4.4")[$N(I_n)=N_(F|Q)(nrd(I_n))^2=N_(F|Q)(nrd(alpha_n))^2$]
-且其范数有界，所以由引理 17.7.26，$I_n$ 只有有限种可能。因此，根据抽屉原理并取子列后，可以假设对所有 $n$ 都有 $I_n=O a l p h a_n=O a l p h a_1$ 且 $nrd(alpha_n)=nrd(alpha_1)$。于是对所有 $n$，都有 $alpha_n=gamma_n a l p h a_1$，其中 $gamma_n in O^1$。
+且其范数有界，所以由引理 17.7.26，$I_n$ 只有有限种可能。因此，根据抽屉原理并取子列后，可以假设对所有 $n$ 都有 $I_n=O alpha_n=O alpha_1$ 且 $nrd(alpha_n)=nrd(alpha_1)$。于是对所有 $n$，都有 $alpha_n=gamma_n alpha_1$，其中 $gamma_n in O^1$。
 
 最后注意，由于 $B$ 是除代数，
 $nrd(x_n)=nrd(alpha_n)=nrd(alpha_1) ne 0$，
@@ -275,7 +275,7 @@ $gamma_n^(-1)g_n=gamma_n^(-1)alpha_n x_n^(-1)=alpha_1x_n^(-1) arrow.r alpha_1x^(
 
 *38.5.1.* 设 $G le GL_(n,F)$ 是一个线性代数群，即由 $F$ 上关于矩阵元素及行列式逆的多项式方程定义的 $GL_(n,F)$ 子群簇。等价地，$G$ 是一个 $F$ 上的仿射簇，配备单位、乘法与取逆态射，从而具有群簇结构。我们称子群
 $
-Gamma le G(F_infinity) = p r o d_(v | infinity) G(F_v) le p r o d_(v | infinity) GL_n(F_v)
+Gamma le G(F_infinity) = product_(v | infinity) G(F_v) le product_(v | infinity) GL_n(F_v)
 $
 是算术的（作为 $G(F_infinity)$ 的子群），如果它与 $G(Z_F)$ 可公度。算术群的这一概念由 Borel [Bor62, Bor69] 作了重要发展。
 
@@ -283,7 +283,7 @@ $
 
 #lem("38.5.3")[设 $B$ 是一个四元数代数，$O subset.eq B$ 是一个序。若群 $Gamma$ 与 $Gamma_1(O)$ 可公度，则 $Gamma$ 按 38.5.1 的意义是算术群。]
 
-*证明.* 应用 38.5.2，得到 $rho: B arrow.r M_4(F)$，通过适当的多项式方程将 $B^1 tilde.eq G(F) le GL_4(F)$ 实现为一个线性代数群。在此嵌入下，$O := rho(B) sect M_4(Z_F)$ 是一个 $Z_F$-序，因而 $O^1 tilde.eq G(Z_F)$，并且 $p r o d_v G(F_v) tilde.eq p r o d_v B_v^1$，这正是定义所要求的。□
+*证明.* 应用 38.5.2，得到 $rho: B arrow.r M_4(F)$，通过适当的多项式方程将 $B^1 tilde.eq G(F) le GL_4(F)$ 实现为一个线性代数群。在此嵌入下，$O := rho(B) sect M_4(Z_F)$ 是一个 $Z_F$-序，因而 $O^1 tilde.eq G(Z_F)$，并且 $product_v G(F_v) tilde.eq product_v B_v^1$，这正是定义所要求的。□
 
 根据定义 38.3.4，我们现在考虑反过来的问题：更一般的定义在何种条件下会导出二阶矩阵群的离散子群？
 
@@ -388,7 +388,7 @@ quad "和" quad
 H^3 arrow.l.r GL_2(CC) / (CC^times SU(2)).
 $ (38.7.1)
 
-本章中，我们一直研究与 $Gamma_1(O) = P_iota(O^1)$ 可公度的群 $Gamma le I s o m^+(H)$。为了使用伊代尔方法，我们将注意力限制在能够用伊代尔方式定义的这类群上：它们就是同余子群。
+本章中，我们一直研究与 $Gamma_1(O) = P_iota(O^1)$ 可公度的群 $Gamma le op("Isom")^+(H)$。为了使用伊代尔方法，我们将注意力限制在能够用伊代尔方式定义的这类群上：它们就是同余子群。
 
 #defn("38.7.2")[设 $M$ 为非零理想。令
 $
@@ -397,7 +397,7 @@ $
 
 级为 $M subset.eq R$ 的主同余子群是
 $
-Gamma(M) = Gamma_1(O(M)) := P_iota(O(M)_1) le I s o m^+(H),
+Gamma(M) = Gamma_1(O(M)) := P_iota(O(M)_1) le op("Isom")^+(H),
 $
 它由 $O(M)$ 中范数为 $1$ 的单位得到。
 
@@ -446,13 +446,13 @@ $
 
 式 (38.7.7) 简洁明了，也具有良好的推广性，但我们还想知道它具体是什么样的。代入 (38.7.1)，有
 $
-B^times_infinity / K_infinity = H^p l u s m i n u s,
+B^times_infinity / K_infinity = H^p l u s m i nu s,
 $
 从而
-#eqn("38.7.8")[$Y_"Sh"(Gamma) = B^times backslash ((B^times / Gamma) times H^p l u s m i n u s),$]
-其中 $B^times$ 通过 $iota$ 作用在 $H^p l u s m i n u s$ 上，并通过左乘作用在 $B^times / Gamma$ 上。由于这种作用应当不会引起混淆，去掉括号后我们写作
+#eqn("38.7.8")[$Y_"Sh"(Gamma) = B^times backslash ((B^times / Gamma) times H^p l u s m i nu s),$]
+其中 $B^times$ 通过 $iota$ 作用在 $H^p l u s m i nu s$ 上，并通过左乘作用在 $B^times / Gamma$ 上。由于这种作用应当不会引起混淆，去掉括号后我们写作
 $
-Y_"Sh"(Gamma) = B^times backslash (B^times times H^p l u s m i n u s) / Gamma.
+Y_"Sh"(Gamma) = B^times backslash (B^times times H^p l u s m i nu s) / Gamma.
 $
 
 #defn("38.7.9")[我们称 $Y_"Sh"(Gamma)$ 为级为 $Gamma$ 的四元数 Shimura 轨形。]
@@ -511,7 +511,7 @@ $
 Y(Gamma) = Y(Gamma_(1)).
 $
 将这些空间合在一起，得到
-#eqn("38.7.19")[$Y_"Sh"(Gamma) = d i s j o i n t-union_(b) Y(Gamma_b),$]
+#eqn("38.7.19")[$Y_"Sh"(Gamma) = d i s j o op("int")-union_(b) Y(Gamma_b),$]
 这是连通轨形的不交并。
 
 #rem("38.7.20")[当 $c = 0$，即 $F$ 为全实域时，根据 Shimura [Shi67] 与 Deligne [Del71] 的工作，$Y_"Sh"(Gamma)$ 可以自然地赋予定义在某个数域上的代数簇结构；在此情形下，我们将 $Y_"Sh"(Gamma)$ 提升称为四元数 Shimura 簇。Shimura 簇理论既广博又深刻——参见 Milne [Milne-SV] 及其中的参考文献。我们将在第 43 章开始研究维数为 $1$ 的四元数 Shimura 簇，并在第 43.8 节简要涉及典范模型理论。]

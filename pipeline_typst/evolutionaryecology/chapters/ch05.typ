@@ -3,6 +3,9 @@
 
 #chead(5, [更多 Maple])
 
+#block(breakable: true)[
+#set par(leading: 0.78em, spacing: 0.55em)
+
 本章开始先岔开话题，讨论如何用 Maple 计算导数与积分。本章其余部分则展示如何用 Maple 研究第 4 章引入的方程。
 
 #sec("5.1", [微积分])
@@ -253,3 +256,4 @@ $ 1 slash 1 + 1 slash 2 + 1 slash 3 + dots.c + 1 slash 100 $
 })
 
 #exerline("", [我们需要计算 $sum X slash N$、$sum Y slash N$、$sum X^2 slash N$、$sum Y^2 slash N$ 以及 $sum X Y slash N$，其中 $N$ 是观测数。请在 Maple 中用单个 `for` 循环完成。])
+]

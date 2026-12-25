@@ -36,13 +36,13 @@
       #align(center, text(size: 18pt, it.body))
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.1em, below: 0.55em)[
+  show heading.where(level: 2): it => block(above: 1.1em, below: 0.8em)[
     #text(size: 13.5pt, it.body)
   ]
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em)[
     #text(size: 11.6pt, it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.75em, below: 0.35em)[
+  show heading.where(level: 4): it => block(above: 0.75em, below: 0.8em)[
     #text(size: 10.6pt, it.body)
   ]
   set outline(indent: 1.2em, depth: 2)

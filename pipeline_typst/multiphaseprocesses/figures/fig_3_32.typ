@@ -113,7 +113,7 @@
     draw.content(P(14, 527), anchor: "west", text(fill: c-ink, size: 13pt)[#text(style: "italic")[K]#sub[#text(style: "italic")[x]]])
     // 横轴：w_decane · w_DMF^{-1}
     draw.content(P(341, 888), anchor: "center", text(fill: c-ink, size: 13pt)[
-      #text(style: "italic")[w]#sub[decane] · #text(style: "italic")[w]#sub[DMF]#super[−1]
+      #text(style: "italic")[w]#sub[癸烷] · #text(style: "italic")[w]#sub[DMF]#super[−1]
     ])
 
     // --- 三组数据：实验值（标记）+ PC-SAFT 预测值（水平短线，半长 37 px） ---

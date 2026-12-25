@@ -1,5 +1,6 @@
 #import "../template.typ": *
 
+#[
 
 #counter("chap").update(16)
 #counter(math.equation).update(0)
@@ -24,19 +25,19 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 开始分析的一个好方法是首先在 R Studio 中设置一个 #emph[R] #strong[项目]。 #emph[R] 项目在我们计算机上的文件夹中创建一个新环境。在此文件夹中，保存了分析所需的所有数据和#emph("R")代码。在 #emph[R] 项目中进行分析意味着我们创建的所有对象都会临时保存在项目环境中，并且在下次重新打开它时可以访问。要创建新的#emph("R")项目，我们可以单击R Studio窗口右上角的#strong[R项目]字段，然后单击下拉菜单中的#strong[新建项目...]。
 
-#fig-block((image("../figures/ch16_ch16-0013_0_rproj1_col.png", width: 60%),), [图 16.1　R 项目创建界面])
+#fig-block((image("../figures/ch16_ch16-0013_0_rproj1_col.svg", width: 60%),), [图 16.1　R 项目创建界面])
 
 然后我们在电脑上创建一个#strong[New Directory]，一个新文件夹，它将成为项目的工作目录。
 
-#fig-block((image("../figures/ch16_ch16-0015_0_rproj2_col.png", width: 45%),), [图 16.2　R 项目目录设置界面])
+#fig-block((image("../figures/ch16_ch16-0015_0_rproj2_col.svg", width: 45%),), [图 16.2　R 项目目录设置界面])
 
 然后，我们点击#strong[新建项目]。
 
-#fig-block((image("../figures/ch16_ch16-0017_0_rproj3_col.png", width: 45%),), [图 16.3　R 项目文件结构界面])
+#fig-block((image("../figures/ch16_ch16-0017_0_rproj3_col.svg", width: 45%),), [图 16.3　R 项目文件结构界面])
 
 我们将我们的新项目命名为“元分析项目”。项目文件夹将存储在 #strong[~Documents/R] 中。
 
-#fig-block((image("../figures/ch16_ch16-0019_0_rproj4_col.png", width: 45%),), [图 16.4　R 项目加载完成界面])
+#fig-block((image("../figures/ch16_ch16-0019_0_rproj4_col.svg", width: 45%),), [图 16.4　R 项目加载完成界面])
 
 点击#strong[创建项目]后，#emph[R 项目就设置好了。 R] 项目的一大特点是我们不必对要引用的文件使用#strong[绝对路径]。我们仅使用文件名，或者，如果文件位于（子）文件夹中，则使用文件夹和文件名。假设我们将数据集 #strong[data.xlsx] 存储在子文件夹“data”中。使用 #strong[openxlsx] 包（第 2.4 节），我们可以使用相对路径导入数据集。
 
@@ -59,7 +60,7 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch16_ch16-0030_0_rmd2_col.png", width: 55%),), [图 16.6　R Markdown 代码块运行界面])
+#fig-block((image("../figures/ch16_ch16-0030_0_rmd2_col.svg", width: 55%),), [图 16.6　R Markdown 代码块运行界面])
 
 #v(2.0mm)
 
@@ -78,7 +79,7 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch16_ch16-0037_0_rmd3_col.png", width: 25%),), [图 16.7　R Markdown 文档渲染界面])
+#fig-block((image("../figures/ch16_ch16-0037_0_rmd3_col.svg", width: 25%),), [图 16.7　R Markdown 文档渲染界面])
 
 #v(2.0mm)
 
@@ -86,7 +87,7 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch16_ch16-0041_0_rmd4_col.png", width: 40%),), [图 16.8　R Markdown 输出结果界面])
+#fig-block((image("../figures/ch16_ch16-0041_0_rmd4_col.svg", width: 40%),), [图 16.8　R Markdown 输出结果界面])
 
 
 == 16.3　OSF 存储库 <osf>
@@ -102,7 +103,7 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 #v(4.0mm)
 
-#fig-block((image("../figures/ch16_ch16-0048_0_osf1_col.png", width: 60%),), [图 16.9　OSF 项目创建界面])
+#fig-block((image("../figures/ch16_ch16-0048_0_osf1_col.svg", width: 60%),), [图 16.9　OSF 项目创建界面])
 
 #v(4.0mm)
 
@@ -110,7 +111,7 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 #v(4.0mm)
 
-#fig-block((image("../figures/ch16_ch16-0052_0_osf2_col.png", width: 60%),), [图 16.10　OSF 项目设置界面])
+#fig-block((image("../figures/ch16_ch16-0052_0_osf2_col.svg", width: 60%),), [图 16.10　OSF 项目设置界面])
 
 
 === 16.3.2　#strong[osfr] 包和身份验证
@@ -136,7 +137,7 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 #r-code("osf_open(meta_analysis_project)")
 
-#fig-block((image("../figures/ch16_ch16-0064_0_osf3_col.png", width: 60%),), [图 16.11　OSF 组件与文件管理界面])
+#fig-block((image("../figures/ch16_ch16-0064_0_osf3_col.svg", width: 60%),), [图 16.11　OSF 组件与文件管理界面])
 
 现在存储库已创建，我们可以继续向其添加#strong[组件]。在 OSF 中，组件的工作方式类似于计算机上的文件夹。假设我们想要创建两个组件：一个用于我们的数据集，另一个用于我们的 R Markdown 脚本。为此，我们可以使用 `osf_create_component` 函数。我们必须为函数提供 #emph[R] 存储库对象 (`meta_analysis_project`)，然后设置新组件的标题。
 
@@ -166,18 +167,19 @@ R Studio 是创建可重复工作流程并促进合作的最佳工具。在本�
 
 在 OSF 存储库网站上，我们还可以在 #strong[Contributors] 字段下添加协作者。
 
-#fig-block((image("../figures/ch16_ch16-0078_0_osf4_col.png", width: 65%),), [图 16.12　OSF 文件上传界面])
+#fig-block((image("../figures/ch16_ch16-0078_0_osf4_col.svg", width: 65%),), [图 16.12　OSF 文件上传界面])
 
 任何时候，都可以通过单击网站右上角的 #strong[公开] 按钮将存储库设为 #strong[公开]。
 
-#fig-block((image("../figures/ch16_ch16-0080_0_osf5.png", width: 40%),), [图 16.13　OSF 仓库页面])
+#fig-block((image("../figures/ch16_ch16-0080_0_osf5.svg", width: 40%),), [图 16.13　OSF 仓库页面])
 
 在第 1.4.2 节中，我们讨论了分析计划和预注册是高质量荟萃分析的重要组成部分。 OSF 还可以非常方便地为我们的项目创建可公开访问的预注册。我们只需单击顶部的#strong[注册]按钮，然后创建#strong[新注册]。这将引导我们访问 #strong[OSF 注册中心] 网站，在这里我们可以提供有关我们计划研究的详细信息，包括我们的分析计划。
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch16_ch16-0083_0_osf6_col.png", width: 57%),), [图 16.14　OSF 项目协作与版本界面])
+#fig-block((image("../figures/ch16_ch16-0083_0_osf6_col.svg", width: 57%),), [图 16.14　OSF 项目协作与版本界面])
 
 指定所有必需的详细信息后，即可注册研究。这将创建一个可以通过唯一 ID 访问的寄存器条目（例如 #strong[osf.io/q2jp7]）。注册完成后，将无法再更改规定的检索计划、假设和/或分析策略。
 
 #align(right)[#text(fill: accent)[■]]
+]

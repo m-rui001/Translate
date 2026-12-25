@@ -146,8 +146,8 @@
   draw.line(P(627, 153), P(627, 467), stroke: stroke(paint: rgb("#E8E6DC"), thickness: 1.6pt))
 
   // ---------- 文字注释 ----------
-  draw.content(P(356, 336), text(size: 14.5pt)[Time: 113.400000], anchor: "center")
-  draw.content(P(358, 369), text(size: 13pt)[alpha.aqueous], anchor: "center")
+  draw.content(P(356, 336), text(size: 14.5pt)[时间：113.400000], anchor: "center")
+  draw.content(P(358, 369), text(size: 13pt)[α-水相], anchor: "center")
 
   // ---------- 色标（colorbar） ----------
   let cbx0 = 204

@@ -152,7 +152,7 @@ $ x > x_(e t)$ 后 $"Nu"_D$ 与充分发展值差 5% 以内。冷水（$"Pr" app
 
 恒温壁局部 $"Nu"_D$ 的精确解按误差小于 1% 拟合为
 
-#eqn("7.28", $ "Nu"_D = cases(3.657 + 0.2362 "Gz"^(0.488) e^(-57.2\/"Gz") quad ("Gz" <= 1000), 1.077 "Gz"^(1\/3) - 0.7 quad ("Gz" > 1000)) $)
+#eqn("7.28", $ "Nu"_D = cases(3.657 + 0.2362 "Gz"^(0.488) e^(-57.2\/"Gz") & quad ("Gz" <= 1000), 1.077 "Gz"^(1\/3) - 0.7 & quad ("Gz" > 1000)) $)
 
 若需全区间光滑公式：
 
@@ -160,7 +160,7 @@ $ x > x_(e t)$ 后 $"Nu"_D$ 与充分发展值差 5% 以内。冷水（$"Pr" app
 
 对恒 $q_w$，局部努塞尔数精度 1% 的拟合为
 
-#eqn("7.30", $ "Nu"_D = cases(4.364 + 0.263 "Gz"^(0.506) e^(-41\/"Gz") quad ("Gz" <= 667), 1.302 "Gz"^(1\/3) - 0.5 quad (667 <= "Gz" <= 2 times 10^4), 1.302 "Gz"^(1\/3) - 1 quad (2 times 10^4 <= "Gz")) $)
+#eqn("7.30", $ "Nu"_D = cases(4.364 + 0.263 "Gz"^(0.506) e^(-41\/"Gz") & quad ("Gz" <= 667), 1.302 "Gz"^(1\/3) - 0.5 & quad (667 <= "Gz" <= 2 times 10^4), 1.302 "Gz"^(1\/3) - 1 & quad (2 times 10^4 <= "Gz")) $)
 
 #fig("7.4", [水力充分发展层流圆管热入口区的局部与平均努塞尔数。])
 
@@ -252,15 +252,15 @@ Gnielinski 公式再现了 90% 以上液体数据至 ±20% 以内，对气体更
 
 液体（$0.025 <= mu_b\/mu_w <= 12.5$）：
 
-#eqn("7.44", $ "Nu"_D = "Nu"_D|_(T_b)(mu_b/mu_w)^n, quad n = cases(0.11 quad (T_w > T_b), 0.25 quad (T_w < T_b)) $)
+#eqn("7.44", $ "Nu"_D = "Nu"_D|_(T_b)(mu_b/mu_w)^n, quad n = cases(0.11 & quad (T_w > T_b), 0.25 & quad (T_w < T_b)) $)
 
 气体（$0.27 <= T_b\/T_w <= 2.7$）：
 
-#eqn("7.45", $ "Nu"_D = "Nu"_D|_(T_b)(T_b/T_w)^n, quad n = cases(0.47 quad (T_w > T_b), 0 quad (T_w < T_b)) $)
+#eqn("7.45", $ "Nu"_D = "Nu"_D|_(T_b)(T_b/T_w)^n, quad n = cases(0.47 & quad (T_w > T_b), 0 & quad (T_w < T_b)) $)
 
 摩擦因子也需修正：液体 $0.5 <= mu_b\/mu_w <= 3$ 时
 
-#eqn("7.46", $ f = f|_(T_b) K, quad K = cases((7 - mu_b\/mu_w)\/6 quad (T_w > T_b), (mu_b\/mu_w)^(-0.24) quad (T_w < T_b)) $)
+#eqn("7.46", $ f = f|_(T_b) K, quad K = cases((7 - mu_b\/mu_w)\/6 & quad (T_w > T_b), (mu_b\/mu_w)^(-0.24) & quad (T_w < T_b)) $)
 
 气体 $0.14 <= T_b\/T_w <= 3.3$ 时 $f = f|_(T_b)(T_b\/T_w)^m$，$m approx 0.23$（加热与冷却均同）。
 

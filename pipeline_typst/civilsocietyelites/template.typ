@@ -5,6 +5,7 @@
 //  中文翻译：坟头草
 // ============================================================
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "../_b2coverkit.typ": b2cover
 
 #let c-main = rgb("#1d3c5a")
 #let c-main-d = rgb("#10263b")
@@ -42,17 +43,17 @@
       #line(length: 26%, stroke: 1.3pt + c-accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.35em, below: 0.58em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.35em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 13.6pt, fill: c-main-d, it.body)
     #v(0.22em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
-  show heading.where(level: 3): it => block(above: 1.05em, below: 0.45em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.05em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 11.8pt, fill: c-main, it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 10.8pt, fill: rgb("#2c6e63"), it.body)
   ]
@@ -76,11 +77,11 @@
 #let h1(title) = heading(level: 1, numbering: none, outlined: true, bookmarked: true, title)
 #let sec(title) = heading(level: 2, numbering: none, outlined: true, bookmarked: true, title)
 #let subsec(title) = heading(level: 3, numbering: none, outlined: true, bookmarked: true, title)
-#let subtitle(body) = block(above: 0.2em, below: 0.5em, width: 100%)[
+#let subtitle(body) = block(above: 0.2em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.7em)
   #text(size: 12.4pt, fill: luma(55), body)
 ]
-#let byline(body) = align(center, block(above: 0.2em, below: 0.15em, width: 100%)[
+#let byline(body) = align(center, block(above: 0.2em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
   #text(size: 11.2pt, fill: luma(60), body)
 ])
@@ -127,7 +128,7 @@
 ]
 #let refhead() = heading(level: 2, numbering: none, outlined: true, bookmarked: true, [参考文献])
 #let refs-list(..items) = block(width: 100%, above: 0.4em, below: 1.0em)[
-  #set par(first-line-indent: 0pt, hanging-indent: 1.3em, justify: false, leading: 0.72em, spacing: 0.48em)
+  #set par(first-line-indent: 0pt, hanging-indent: 1.3em, justify: false, leading: 0.69em, spacing: 0.42em)
   #set text(size: 9.0pt)
   #for (i, it) in items.pos().enumerate() {
     if i > 0 { parbreak() }
@@ -135,50 +136,25 @@
   }
 ]
 
-#let cover-page() = page(margin: 0cm, numbering: none, header: none)[
-  #set text(font: ("Times New Roman", "Noto Serif SC"))
-  #place(top + left, rect(width: 100%, height: 100%, fill: c-main-d, stroke: none))
-  #place(top + left, rect(width: 100%, height: 0.55cm, fill: c-accent, stroke: none))
-  // 抽象网络纹样：象征精英之间的交错联结
-  #place(top + left, dx: 0cm, dy: 15.2cm, canvas(length: 21cm, {
-    import "@preview/cetz:0.5.3": draw
-    let pts = ((2,5),(5,3),(7,6),(10,4),(12.5,6.5),(15,4.2),(18,5),(4,1.2),(8,2),(12,2.2),(16,1.4),(19,2.4),(10,0.6),(6,0.3),(14,0.5))
-    for (a,b) in ((0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(0,7),(1,8),(7,8),(8,9),(9,10),(10,11),(6,11),(12,8),(12,13),(13,14),(14,10),(2,8),(4,9),(13,11)) {
-      draw.line(pts.at(a), pts.at(b), stroke: 0.7pt + rgb("#5d7f9e"))
-    }
-    for p in pts { draw.circle(p, radius: 0.11, fill: rgb("#d9a26a"), stroke: none) }
-  }))
-  #place(top + left, dx: 1.9cm, dy: 1.45cm, box(width: 15cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.45em)
-    #text(size: 8.8pt, fill: rgb("#e3c9a4"), font: "Times New Roman")[
-      PALGRAVE STUDIES IN THIRD SECTOR RESEARCH
-    ]
-  ])
-  #place(top + left, dx: 1.9cm, dy: 3.6cm, box(width: 16.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.42em)
-    #text(size: 36pt, weight: "bold", fill: white)[公民社会精英]
-    #v(0.5em)
-    #text(size: 13pt, fill: rgb("#f0d9b8"))[探索公民社会行动者的构成、再生产、整合与争夺]
-    #v(0.7em)
-    #text(size: 15pt, fill: rgb("#e7d2b4"), font: "Times New Roman")[Civil Society Elites]
-    #v(0.3em)
-    #line(length: 24%, stroke: 1.5pt + rgb("#d98a48"))
-  ])
-  #place(top + left, dx: 1.9cm, dy: 9.9cm, box(width: 16cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
-    #text(size: 13.5pt, weight: "bold", fill: white)[奥坎·约翰松　安娜·米乌维瑟　编]
-    #v(0.3em)
-    #text(size: 10pt, fill: rgb("#e7d2b4"), font: "Times New Roman")[Håkan Johansson · Anna Meeuwisse (Eds.)]
-    #v(0.8em)
-    #text(size: 12pt, fill: rgb("#f3c99a"), weight: "bold")[坟头草　译]
-  ])
-  #place(top + left, dx: 1.9cm, dy: 12.5cm, box(width: 16.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
-    #set text(size: 8.0pt, fill: rgb("#e9d9c0"))
-    Palgrave Macmillan / Springer Nature 2024 年版中文全译本\
-    原作以 CC BY 4.0 许可发布；本译本依同一许可发布，署名原作者与译者
-  ])
-]
+#let cover-page() = b2cover((
+  layout: "dark",
+  motif: "network",
+  title-font: "serif",
+  panel: rgb("#10263b"),
+  panel2: rgb("#1d3c5a"),
+  accent: rgb("#d98a48"),
+  accent2: rgb("#9fc4dd"),
+  title: ("公民社会精英",),
+  sub: ("探索公民社会行动者的构成、再生产、整合与争夺",),
+  orig: "Civil Society Elites: Exploring the Composition, Reproduction, Integration, and Contestation of Civil Society Actors at the Top",
+  author: ("奥坎·约翰松　安娜·米乌维瑟　编",),
+  author-en: ("Håkan Johansson · Anna Meeuwisse",),
+  kicker: "PALGRAVE STUDIES IN THIRD SECTOR RESEARCH · 2024 · CC BY 4.0",
+  footer: (
+    "原书 Civil Society Elites · Palgrave Macmillan / Springer Nature（2024）· CC BY 4.0",
+    "中文全译本 · 坟头草 译",
+  ),
+))
 
 #let title-page() = page(numbering: none, header: none)[
   #set par(first-line-indent: 0pt, justify: false)

@@ -35,12 +35,12 @@
 对由指数向量 $alpha = (alpha_1, ..., alpha_n) in NN^n$ 定义的单项式，使用记号 $x^alpha := x_1^(alpha_1) ··· x_n^(alpha_n)$。我们可以把单项式与其指数向量等同。于是 $CC[x]$ 上的*单项式序* $>$ 由 $NN^n$ 上的全序 $>$ 定义，它满足：(1) 若 $alpha > beta$，则对每个 $gamma in NN^n$，有 $alpha + gamma > beta + gamma$；(2) $NN^n$ 的每个非空子集在 $>$ 下都有最小元（参见 [52, 第 2 章 §2, 定义 1]）。
 
 #ex("3.3")[
-  $n$ 个变量的单项式集合上的 *Lex（字典）序*定义为：对 $alpha, beta in NN^n$，若 $alpha_j - beta_j > 0$，则 $alpha > beta$，其中 $j := min {i mid alpha_i != beta_i}$ 是 $alpha$ 与 $beta$ 第一个不相等的指标。例如，$x_1^2 x_2 > x_1 x_2 x_3^3$。直观地说，Lex 序把多项式 $f in CC[x]$ 视为关于 $x_1$ 的多项式，其系数是关于 $x_2$ 的多项式，而后者的系数又是关于 $x_3$ 的多项式，依此类推。 ⋄
+  $n$ 个变量的单项式集合上的 *Lex（字典）序*定义为：对 $alpha, beta in NN^n$，若 $alpha_j - beta_j > 0$，则 $alpha > beta$，其中 $j := min {i divides alpha_i != beta_i}$ 是 $alpha$ 与 $beta$ 第一个不相等的指标。例如，$x_1^2 x_2 > x_1 x_2 x_3^3$。直观地说，Lex 序把多项式 $f in CC[x]$ 视为关于 $x_1$ 的多项式，其系数是关于 $x_2$ 的多项式，而后者的系数又是关于 $x_3$ 的多项式，依此类推。 ⋄
 ]
 
 单项式序诱导*首项*的概念。设 $f = c_alpha x^alpha + c_beta x^beta + ··· + c_gamma x^gamma$，其中 $alpha > beta > ··· > gamma$ 且 $c_alpha != 0$。则 $f$ 的首项为 $op("LT")(f) := c_alpha x^alpha$。$CC[x]$ 中理想 $I$ 的*首项理想*定义为
 
-#dmath[$ op("LT")(I) := ⟨{ op("LT")(f) mid f in I \\ {0} }⟩. $]
+#dmath[$ op("LT")(I) := ⟨{ op("LT")(f) divides f in I \\ {0} }⟩. $]
 
 #defn("3.4", title: [Gröbner 基])[
   固定理想 $I subset CC[x]$ 与单项式序 $>$。有限子集 ${g_1, ..., g_s} subset I$ 是 $I$ 关于 $>$ 的 *Gröbner 基*，如果其首项生成首项理想：
@@ -94,7 +94,7 @@ gens G")
 
 现在我们已经理解如何用 Gröbner 基求解具有有限多个零点的多项式方程组。那么具有正维分支的簇的方程组又如何呢？在这种情况下，第 $n$ 个消元理想必为零理想。为处理这种情况，可以用理想饱和化去除正维分支。设 $I, J subset CC[x]$ 是两个理想。$I$ 关于 $J$ 的*饱和化*是理想
 
-#eqn("3.1")[$ I : J^infinity := { f in CC[x] mid "存在" ell > 0 "使得对一切" g in J "有" f · g^ell in I }. $]
+#eqn("3.1")[$ I : J^infinity := { f in CC[x] divides "存在" ell > 0 "使得对一切" g in J "有" f · g^ell in I }. $]
 
 饱和化是簇层面上去除分支的理想类比。我们有
 
@@ -133,10 +133,10 @@ K = saturate(I,J)")
 #prop("3.10")[
   考虑理想 $I subset CC[x, p]$，设 $G = {g_1, ..., g_s}$ 是 $I$ 关于 Lex 序 $x_1 > ··· > x_n > p_1 > ··· > p_k$ 的 Gröbner 基。对 $1 <= i <= s$ 且 $g_i in.not CC[p]$，把 $g_i$ 写成形式 $g_i = c_i (p) x^(alpha_i) + h_i$，其中 $h_i$ 的所有项在 Lex 序下都严格小于 $x^(alpha_i)$。设 $q in V(I inter CC[p]) subset.eq CC^k$，且对所有 $g_i in.not CC[p]$ 有 $c_i (q) != 0$。则下述集合是理想 $phi_q (I) subset CC[x]$ 的 Gröbner 基：
 
-  #dmath[$ phi_q (G) = { phi_q (g_i) mid g_i in.not CC[p] }. $]
+  #dmath[$ phi_q (G) = { phi_q (g_i) divides g_i in.not CC[p] }. $]
 ]
 
-#proof[ 例如见 [52, 第 4 章 §7, 定理 2]。 ∎ ]
+#proof[ 例如见 [52, 第 4 章 §7, 定理 2]。  ]
 
 #ex("3.11", title: [再访心脏线])[
   作为例证，固定 $n = k = 2$，设 $I$ 是由三次多项式 (2.4) 与 (2.2) 的行列式生成的理想，其中 $u_1, u_2$ 替换为 $p_1, p_2$。该理想的字典序 Gröbner 基 $G$ 有 15 个元素。15 个首项系数 $c_i (p)$ 相当复杂，其中三个为
@@ -162,7 +162,7 @@ K = saturate(I,J)")
   若 $G$ 是 $I + K$ 关于 Lex 序 $u > x_1 > ··· > x_n > p_1 > ··· > p_k$ 的 Gröbner 基，则 $G inter CC[x, p]$ 是饱和理想 $I : J^infinity$ 的 Gröbner 基。
 ]
 
-#proof[ 例如见 [52, 第 4 章 §4, 定理 14]。 ∎ ]
+#proof[ 例如见 [52, 第 4 章 §4, 定理 14]。  ]
 
 #ex("3.13")[
   固定例 3.11 中的 $I$。取 $K = ⟨1 - u · h⟩$，其中 $h = x_1 x_2$，因为心脏线 (2.4) 在原点处奇异。Gröbner 基 $G$ 有 27 个元素，但首项系数更友好：$p_1 p_2^5 (p_1 + p_2 + 1)(p_1 - p_2 - 1)$、$p_2^5 (p_2 + 1)^2$、$p_1 p_2^3$、$p_2^2 (9 p_1^4 + p_2^4 + 2 p_2^3 - 9 p_1^2 + p_2^2)$、$p_2^2 (p_2 + 1)$，等等。这些系数非零确保方程组有 3 个复解（计重数）。 ⋄
@@ -183,13 +183,13 @@ K = saturate(I,J)")
 
   因此可以对 $I + K$ 应用命题 3.10，而不需要对 $q$ 作任何限制。如命题 3.12 那样，通过令 $u$ 为最大变量来扩充 Lex 序。设 $G := {g_1, ..., g_r}$ 是 $I + K$ 关于该序的 Gröbner 基。由 (3.4)，有 $g_1, ..., g_r in.not CC[p]$。把每个 $g_i$ 写成 $g_i = c_i (p) u^beta x^(alpha_i) + h_i$，其中 $h_i$ 的所有项都严格小于 $u^beta x^(alpha_i)$，并定义超曲面
 
-  #eqn("3.5")[$ Delta := { q in CC^k mid c_1 (q) ··· c_r (q) = 0 }. $]
+  #eqn("3.5")[$ Delta := { q in CC^k divides c_1 (q) ··· c_r (q) = 0 }. $]
 
   现在设 $q in CC^k \\ Delta$。由命题 3.10，集合 $phi_q (G) = {phi_q (g_1), ..., phi_q (g_r)}$ 是理想
 
   #dmath[$ phi_q (I + K) = phi_q (I) + phi_q (K) = phi_q (I) + (1 - u · phi_q (h)) $]
 
-  的 Gröbner 基。不失一般性，设 $G$ 中前 $s <= r$ 个元素不依赖变量 $u$。定义 $tilde(G) := {g_1, ..., g_s} = G inter CC[x, p]$。由命题 3.12 可知 $tilde(G)$ 是 $I : J^infinity$ 的 Gröbner 基。由于 $q in.not Delta$，$tilde(G)$ 中的首项在 $q$ 处取值时都不为零。因此 $phi_q (tilde(G)) inter CC[x] = phi_q (G) inter CC[x]$。所以由命题 3.12，$phi_q (tilde(G)) = {phi_q (g_1), ..., phi_q (g_s)}$ 是 $phi_q (I) : phi_q (J)^infinity$ 的 Gröbner 基。 ∎
+  的 Gröbner 基。不失一般性，设 $G$ 中前 $s <= r$ 个元素不依赖变量 $u$。定义 $tilde(G) := {g_1, ..., g_s} = G inter CC[x, p]$。由命题 3.12 可知 $tilde(G)$ 是 $I : J^infinity$ 的 Gröbner 基。由于 $q in.not Delta$，$tilde(G)$ 中的首项在 $q$ 处取值时都不为零。因此 $phi_q (tilde(G)) inter CC[x] = phi_q (G) inter CC[x]$。所以由命题 3.12，$phi_q (tilde(G)) = {phi_q (g_1), ..., phi_q (g_s)}$ 是 $phi_q (I) : phi_q (J)^infinity$ 的 Gröbner 基。 
 ]
 
 我们称 $Delta$ 为对 $(I, h)$ 的*判别式*。式 (3.5) 引出下述结果：
@@ -223,7 +223,7 @@ K = saturate(I,J)")
 
   #dmath[$ CC^k |-> CC[x]^n, quad p_0 |-> F(x; p_0) = mat(f_1 (x; p_0); dots.v; f_n (x; p_0)). $]
 
-  的像。该像记为 $cal(F) = { F(x; p) mid p in CC^k }$。注意这是一族大小为 $n$ 的方多项式系统。换言之，族 $cal(F)$ 由 $n$ 个变量中的 $n$ 个多项式组成，这些多项式多项式地依赖于 $k$ 个参数。
+  的像。该像记为 $cal(F) = { F(x; p) divides p in CC^k }$。注意这是一族大小为 $n$ 的方多项式系统。换言之，族 $cal(F)$ 由 $n$ 个变量中的 $n$ 个多项式组成，这些多项式多项式地依赖于 $k$ 个参数。
 ]
 
 在例 3.11、3.13 与 3.16 中，我们研究了 $n = 2$ 个变量中的多项式系统族，其中参数个数 $k$ 分别为 2、2 与 8。这些族的次数分别为 6、3 与 2。这些次数计算了对一般参数 $p$ 满足所有 $c_i (p) != 0$ 的复零点数目。
@@ -237,7 +237,7 @@ K = saturate(I,J)")
 #proof[
   我们回顾 [23] 中的证明。另一个证明也可在教材 [161] 中找到。
 
-  设 $cal(F) = {F(x; p) mid p in CC^k}$，其中 $F(x; p) = (f_1 (x; p), ..., f_n (x; p)) in cal(F)$。令
+  设 $cal(F) = {F(x; p) divides p in CC^k}$，其中 $F(x; p) = (f_1 (x; p), ..., f_n (x; p)) in cal(F)$。令
 
   #dmath[$ I = ⟨f_1, ..., f_n⟩ quad "且" quad J := ⟨det(partial f_i \/ partial x_j)⟩. $]
 
@@ -253,7 +253,7 @@ K = saturate(I,J)")
 
   #dmath[$ cal(B)_q := I_q : J_q^infinity "的标准单项式". $]
 
-  我们已经证明 $cal(B)_q$ 在 $CC^k \\ Delta$ 上为常数。另一方面，由 (3.2) 以及有限点集是 Zariski 闭的，有 $V(I : J^infinity) = V(I) \\ V(J)$。命题 3.7 以及正则零点重数为 1 的事实蕴涵：对所有不在判别式 $Delta$ 中的参数 $q$，有 $N(q) = abs(cal(B)_q)$。这表明 $N(q)$ 在 $CC^k \\ Delta$ 上为常数。隐函数定理蕴涵，对每个 $q in CC^k$，存在 $q$ 的欧几里得邻域 $U$，使得对所有 $q' in U$ 有 $N(q) <= N(q')$。由于 $Delta$ 是 $CC^k$ 的真子簇，因而维数更低，所以对 $q in CC^k \\ Delta$，有 $N = N(q) < infinity$。 ∎
+  我们已经证明 $cal(B)_q$ 在 $CC^k \\ Delta$ 上为常数。另一方面，由 (3.2) 以及有限点集是 Zariski 闭的，有 $V(I : J^infinity) = V(I) \\ V(J)$。命题 3.7 以及正则零点重数为 1 的事实蕴涵：对所有不在判别式 $Delta$ 中的参数 $q$，有 $N(q) = abs(cal(B)_q)$。这表明 $N(q)$ 在 $CC^k \\ Delta$ 上为常数。隐函数定理蕴涵，对每个 $q in CC^k$，存在 $q$ 的欧几里得邻域 $U$，使得对所有 $q' in U$ 有 $N(q) <= N(q')$。由于 $Delta$ 是 $CC^k$ 的真子簇，因而维数更低，所以对 $q in CC^k \\ Delta$，有 $N = N(q) < infinity$。 
 ]
 
 我们可以用推论 3.15 中的算法计算判别式。然而，这不一定产生具有定理 3.18 中性质的最小超曲面。
@@ -366,9 +366,9 @@ solve(F)")
 下一定理解释多项式同伦延拓为何有效，以及 (3.6) 中的初值问题何时是适定的。其证明关键依赖于参数延拓定理（定理 3.18）以及注记 3.23 中的连通性结果。
 
 #prop("3.27")[
-  设 $cal(F)$ 是带 $k$ 个参数的多项式系统族。设 $N >= 2$，$Delta$ 如定理 3.18 中所述。给定 $q in CC^k \\ Delta$ 与 $p in CC^k$，对几乎所有 $p_"mid" in CC^k$ 的选择，分段线性路径
+  设 $cal(F)$ 是带 $k$ 个参数的多项式系统族。设 $N >= 2$，$Delta$ 如定理 3.18 中所述。给定 $q in CC^k \\ Delta$ 与 $p in CC^k$，对几乎所有 $p_"divides" in CC^k$ 的选择，分段线性路径
 
-  #dmath[$ gamma(t) = cases((2t - 1) q + 2(1 - t) p_"mid" & "若" 1/2 <= t <= 1, 2t p_"mid" + (1 - 2t) p & "若" 0 < t <= 1/2) $]
+  #dmath[$ gamma(t) = cases((2t - 1) q + 2(1 - t) p_"divides" & "若" 1/2 <= t <= 1, 2t p_"divides" + (1 - 2t) p & "若" 0 < t <= 1/2) $]
 
   满足：
 
@@ -382,11 +382,11 @@ solve(F)")
 ]
 
 #proof[
-  因为 $N >= 2$，判别式 $Delta subset.neq CC^k$ 是真复子簇。因此 $Delta$ 的复余维至少为 1，从而实余维至少为 2。这是对注记 3.23 的重述。它蕴涵，对一般参数 $p_"mid" in CC^k$，路径 $gamma(t)$ 在 $t in (0, 1]$ 时不与 $Delta$ 相交。这证明了第一项。
+  因为 $N >= 2$，判别式 $Delta subset.neq CC^k$ 是真复子簇。因此 $Delta$ 的复余维至少为 1，从而实余维至少为 2。这是对注记 3.23 的重述。它蕴涵，对一般参数 $p_"divides" in CC^k$，路径 $gamma(t)$ 在 $t in (0, 1]$ 时不与 $Delta$ 相交。这证明了第一项。
 
   因为 $q = gamma(1) in.not Delta$，隐函数定理保证存在 $q$ 的欧几里得邻域 $U_0 subset CC^k$ 及光滑解映射 $s_0 : U_0 -> CC^n$，使得对所有 $p in U_0$ 有 $F(s_0 (p), p) = 0$。令
 
-  #dmath[$ t_0 := min { t in [0, 1] mid gamma(t) in overline(U_0) }, $]
+  #dmath[$ t_0 := min { t in [0, 1] divides gamma(t) in overline(U_0) }, $]
 
   其中 $overline(U_0)$ 是 $U_0$ 的欧几里得闭包。若 $t_0 > 0$，则 $gamma(t_0) in.not Delta$，我们可以对新的起始系统 $F(x; gamma(t_0))$ 重复该构造。最终，我们得到开覆盖
 
@@ -398,7 +398,7 @@ solve(F)")
 
   路径 $x(t)$ 光滑且满足 $H(x(t), t) = 0$。此外，当 $t -> 0$ 时，解路径 $x(t)$ 要么收敛到一点 $z$，要么以 $norm(x_i (t)) -> infinity$ 发散。在第一种情形下，由连续性，$z$ 是 $F(x, gamma(0)) = F(x, p)$ 的零点，但它不一定是正则的。
 
-  由定理 3.18，系统 $F(x; q)$ 有 $N$ 个正则零点。上述构造给出 $N$ 条解路径 $x_1 (t), ..., x_N (t)$。光滑性蕴涵，对所有 $t in (0, 1]$ 及 $i != j$，有 $x_i (t) != x_j (t)$。这证明了第二项。此外，对 $F(x; q)$ 的每个正则零点，我们也找到一个（局部）解映射，它恰好连接到光滑路径 $x_1 (t), ..., x_N (t)$ 中的一条。这蕴涵第三和第四项。 ∎
+  由定理 3.18，系统 $F(x; q)$ 有 $N$ 个正则零点。上述构造给出 $N$ 条解路径 $x_1 (t), ..., x_N (t)$。光滑性蕴涵，对所有 $t in (0, 1]$ 及 $i != j$，有 $x_i (t) != x_j (t)$。这证明了第二项。此外，对 $F(x; q)$ 的每个正则零点，我们也找到一个（局部）解映射，它恰好连接到光滑路径 $x_1 (t), ..., x_N (t)$ 中的一条。这蕴涵第三和第四项。 
 ]
 
 #cor("3.28")[
@@ -414,7 +414,7 @@ solve(F)")
 
   #dmath[$ G(x) = mat(x_1^(d_1) - 1; dots.v; x_n^(d_n) - 1). $]
 
-  该系统有 $d_1 ··· d_n$ 个不同复零点，即 $(xi_1^(k_1), ..., xi_n^(k_n))$，其中 $xi_i := exp(2 pi sqrt(-1) \/ d_i)$ 是 $d_i$ 次单位根，$k_i$ 从 1 到 $d_i$。称 $G(x)$ 为*全次数起始系统*。它的所有零点都是正则的，并且在无穷远处没有零点。结合命题 3.27，这蕴涵系统 $G(x)$ 在 $cal(F)_"Bézout"$ 中具有最大数目的正则零点 $N = d_1 ··· d_n$。 ∎
+  该系统有 $d_1 ··· d_n$ 个不同复零点，即 $(xi_1^(k_1), ..., xi_n^(k_n))$，其中 $xi_i := exp(2 pi sqrt(-1) \/ d_i)$ 是 $d_i$ 次单位根，$k_i$ 从 1 到 $d_i$。称 $G(x)$ 为*全次数起始系统*。它的所有零点都是正则的，并且在无穷远处没有零点。结合命题 3.27，这蕴涵系统 $G(x)$ 在 $cal(F)_"Bézout"$ 中具有最大数目的正则零点 $N = d_1 ··· d_n$。 
 ]
 
 #rem("3.29")[
@@ -434,7 +434,7 @@ solve(F)")
 下面介绍稀疏系统、其混合体积以及多面体同伦。
 
 #ex("3.31")[
-  设 $A subset NN^n$ 是有限集，记 $cal(F)_A := { sum_(alpha in A) c_alpha x^alpha mid c_alpha in CC }$。$cal(F)_A$ 中的元素称为*稀疏多项式*，因为只有指数向量在 $A$ 中的单项式出现。对有限子集 $A_1, ..., A_n subset NN^n$，考虑族
+  设 $A subset NN^n$ 是有限集，记 $cal(F)_A := { sum_(alpha in A) c_alpha x^alpha divides c_alpha in CC }$。$cal(F)_A$ 中的元素称为*稀疏多项式*，因为只有指数向量在 $A$ 中的单项式出现。对有限子集 $A_1, ..., A_n subset NN^n$，考虑族
 
   #dmath[$ cal(F)_"sparse" := cal(F)_(A_1) times ··· times cal(F)_(A_n). $]
 

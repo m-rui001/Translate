@@ -21,7 +21,8 @@
   },
 )
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt, lang: "zh", region: "cn")
-#set par(justify: true, leading: 0.82em, first-line-indent: (amount: 2em, all: true))
+#show "…": it => text(font: "Noto Serif SC", it)
+#set par(justify: true, leading: 0.82em, spacing: 0.65em, first-line-indent: (amount: 2em, all: true))
 #set heading(numbering: none)
 
 #show link: set text(fill: rgb("#1f4e79"))

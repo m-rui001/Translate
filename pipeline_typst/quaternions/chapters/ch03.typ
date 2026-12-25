@@ -7,7 +7,7 @@
 
 == 3.1　▷共轭
 
-哈密顿四元数 $H$ 上定义的四元数共轭映射 (2.4.6)，自然源于 Hamilton 所定义的实部与纯部（虚部）的概念。当域 $F$ 的特征不为 $2$ 时，这个对合自然推广到域 $F$ 上的四元数代数 $B = (a, b mid F)$：我们定义
+哈密顿四元数 $H$ 上定义的四元数共轭映射 (2.4.6)，自然源于 Hamilton 所定义的实部与纯部（虚部）的概念。当域 $F$ 的特征不为 $2$ 时，这个对合自然推广到域 $F$ 上的四元数代数 $B = (a, b divides F)$：我们定义
 #eqn("3.2.10")[$
 alpha = t + x i + y j + z i j arrow.r overline(alpha) = t - (x i + y j + z i j).
 $]
@@ -128,7 +128,7 @@ $
 
 矩阵转置是 $M_n(F)$ 上的一个对合，但它是标准对合当且仅当 $n = 1$。]
 
-*3.2.9.* 假设 $F$ 的特征不为 $2$，并令 $B = (a, b mid F)$。则映射
+*3.2.9.* 假设 $F$ 的特征不为 $2$，并令 $B = (a, b divides F)$。则映射
 $
 B arrow.r B, quad
 alpha = t + x i + y j + z i j mapsto overline(alpha) = t - x i - y j - z i j
@@ -237,7 +237,7 @@ $
 #eqn("3.3.10")[$alpha^2-(alpha+overline(alpha))alpha+alpha overline(alpha)=0$]
 恒成立，我们看到 $alpha in B$ 是多项式
 #eqn("3.3.11")[$x^2-op("trd")(alpha)x+op("nrd")(alpha) in F[x]$]
-的一个根。我们称它为 $alpha$ 的约化特征多项式。$alpha$ 满足其约化特征多项式这一事实，称为具有标准对合的代数的约化凯莱–哈密顿定理。当 $alpha n o t i n F$ 时，$alpha$ 的约化特征多项式就是它的最小多项式，因为若 $alpha$ 满足一个一次多项式，则 $alpha in F$。
+的一个根。我们称它为 $alpha$ 的约化特征多项式。$alpha$ 满足其约化特征多项式这一事实，称为具有标准对合的代数的约化凯莱–哈密顿定理。当 $alpha in.not F$ 时，$alpha$ 的约化特征多项式就是它的最小多项式，因为若 $alpha$ 满足一个一次多项式，则 $alpha in F$。
 
 == 3.4　唯一性与次数
 

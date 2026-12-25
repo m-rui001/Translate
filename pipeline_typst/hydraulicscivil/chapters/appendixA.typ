@@ -374,6 +374,7 @@ ks3=3E-5
 
 == 非恒定管流算例结果（原文第 202 页）
 
+#show figure: set block(breakable: true)
 #figure(
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto, auto),
@@ -422,6 +423,7 @@ ks3=3E-5
   ),
   caption: [表 A.1　原文第 202 页非恒定管流算例结果],
 )
+#show figure: set block(breakable: false)
 
 #figure(
   table(

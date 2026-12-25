@@ -19,7 +19,7 @@
 // ---------- 画布：按原图比例 817 : 533，宽 18 cm ----------
 #let u = 18 / 817
 #set page(width: 18cm, height: 533 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.75pt, lang: "zh", region: "cn")
 // 数学公式同样使用无衬线 Arial，与原图黑色无衬线公式一致
 #show math.equation: set text(font: "Arial")
 
@@ -55,7 +55,7 @@
 )
 
 // 数学标签助手：使用窄体视觉比例（Arial 横向压缩到 65%）贴近原图窄体公式
-#let mlabel(body, size: 19pt) = scale(
+#let mlabel(body, size: 11.65pt) = scale(
   x: 65%,
   reflow: true,
   text(size: size, fill: c-ink, body),

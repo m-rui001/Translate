@@ -6,7 +6,7 @@
 // 画面分为上下两部分：
 //   上半：四个三维曲面 (a)~(d)，每个曲面画在 MATLAB 风格的三维坐标盒中，
 //         曲面颜色表示目标函数 J 的大小（蓝→青→绿→黄），峰值处有彩色圆点；
-//         下方是原图的图注 "Figure 5.68: ..."；
+//         下方是原图的图注 "图 5.68：..."；
 //   下半：目标函数 J(u1, u2) 的二维等高线图，含四个彩色工作点及连接它们的
 //         虚线（修正步骤），坐标轴标注 u1、u2。
 //
@@ -422,12 +422,12 @@
   let cap-style = (font: "Arial", size: 10.8pt, fill: c-ink)
   draw.content(
     P(21, 824),
-    text(..cap-style, weight: "bold")[Figure 5.68: ] + text(..cap-style)[Illustration of the adaptation of the objective function of the nominal model by],
+    text(..cap-style, weight: "bold")[图5.68：] + text(..cap-style)[名义模型目标函数适应性的示意图，通过],
     anchor: "north-west",
   )
   draw.content(
     P(21, 857),
-    text(..cap-style)[modifier adaptation scheme from (a) to (d).],
+    text(..cap-style)[从 (a) 到 (d) 的修正项适配方案。],
     anchor: "north-west",
   )
 

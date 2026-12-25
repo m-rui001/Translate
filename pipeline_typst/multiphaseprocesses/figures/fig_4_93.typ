@@ -9,13 +9,12 @@
 //   Contact angle [°]：四幅接触角照片（含角度标注）+ 39±2, 113±3, 107±4, 105±3
 //   AFM scan of particle layer / RMS roughness [nm]：四幅 AFM 高度图 + 10±2, 13±4, 17±4, 29±8
 //
-// 四种硅烷的结构式一律由 typed-smiles 按 SMILES 生成规范骨架式（长链以
-// [CH₂]₁₆ 括号缩写标签表示，与原图一致）；其余文字、表格线、照片示意、
-// AFM 热图均用 CeTZ 按原图像素坐标绘制。
+// 四种硅烷的结构式按原图逐键绘制：保留原图的 H₃C/CH₃/OCH₃ 缩写标签与
+// [CH₂]₁₆ 括号长链写法，键与标签坐标均取自原图像素；其余文字、表格线、
+// 照片示意、AFM 热图均用 CeTZ 按原图像素坐标绘制。
 // 照片与 AFM 高度图为矢量示意近似（位置、尺寸、文字、色标与原图对应）。
 // =====================================================================
 #import "@preview/cetz:0.5.3": canvas, draw
-#import "@preview/typed-smiles:0.14.0": smiles-cetz
 
 // 画布：原图 1062×735，宽 18 cm
 #let W = 18
@@ -24,7 +23,7 @@
 #let bond-px = 20
 #let L = bond-px * u
 #set page(width: W * 1cm, height: 735 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "en")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "en")
 
 // 画布坐标：以「键长」为单位（1 单位 = 22 原图像素）
 #let P(x, y) = (x / bond-px, -y / bond-px)
@@ -54,11 +53,16 @@
 }
 
 // 座滴轮廓（暗色椭圆冠 + 白色高光孔）
-#let sessile(cx, cy, rx, ry, hole-x: none, hole-y: none, hole-r: 0) = {
+#let sessile(cx, cy, rx, ry, hole-x: none, hole-y: none, hole-rx: 0, hole-ry: 0, hole-fill: rgb("#F7F8F9")) = {
   let g = gradient.linear(rgb("#3C4046"), rgb("#0B0D12"), rgb("#05060A"), angle: -110deg)
-  draw.circle(P(cx, cy), radius: (rx * u, ry * u), fill: g, stroke: none)
-  if hole-r > 0 {
-    draw.circle(P(if hole-x == none { cx } else { hole-x }, if hole-y == none { cy } else { hole-y }), radius: hole-r * u, fill: rgb("#F7F8F9"), stroke: none)
+  // 注意：P() 的 1 坐标单位 = bond-px（20）个原图像素，因此半径要写“像素 / bond-px”，
+  // 不能乘 u（u 是厘米/像素的换算系数，只在 canvas length 已设为 cm 时才对）。
+  draw.circle(P(cx, cy), radius: (rx / bond-px, ry / bond-px), fill: g, stroke: none)
+  if hole-rx > 0 {
+    draw.circle(
+      P(if hole-x == none { cx } else { hole-x }, if hole-y == none { cy } else { hole-y }),
+      radius: (hole-rx / bond-px, hole-ry / bond-px), fill: hole-fill, stroke: none,
+    )
   }
 }
 
@@ -91,7 +95,7 @@
     let bias = if dark { (px - x0) / sz * 0.5 + (py - y0) / sz * 0.5 } else { 0.45 }
     let k = calc.rem(int(((r4 * contrast) + (bias - 0.5) * 0.9 + 0.75) * palette.len()), palette.len())
     let c = palette.at(calc.clamp(k, 0, palette.len() - 1))
-    draw.circle(P(px, py), radius: (rr * (0.8 + 0.5 * r3) * u, rr * (0.7 + 0.5 * r1) * u),
+    draw.circle(P(px, py), radius: (rr * (0.8 + 0.5 * r3) / bond-px, rr * (0.7 + 0.5 * r1) / bond-px),
       fill: c.at(0).transparentize(c.at(1)), stroke: none)
   }
 }
@@ -124,44 +128,113 @@
   // 白色满幅底板（固定 bbox）
   draw.rect(P(0, 0), P(1062, 735), fill: white, stroke: none)
 
+  // 表格线先画在底层，保证横跨两列的长结构式与名称不被竖线切断（原图亦然）
+  for y in (12.5, 52, 184.5, 237, 485, 721.5) {
+    draw.line(P(12, y), P(1048, y), stroke: 1.1pt + c-ink)
+  }
+  for x in (162.5, 384, 605) {
+    draw.line(P(x, 12.5), P(x, 721.5), stroke: 1.1pt + c-ink)
+  }
+  // 50C18n+ 与 100C18n+ 在结构式/名称行合并为跨列单元格，中缝竖线在该行不画
+  draw.line(P(828.5, 12.5), P(828.5, 52), stroke: 1.1pt + c-ink)
+  draw.line(P(828.5, 184.5), P(828.5, 721.5), stroke: 1.1pt + c-ink)
+
+  // ---- 表面改性剂结构式的手工绘制辅助（骨架 + 缩写标签，坐标取自原图像素） ----
+  let bline(x1, y1, x2, y2) = draw.line(P(x1, y1), P(x2, y2), stroke: (paint: c-ink, thickness: 0.75pt, cap: "round"))
+  let alab(x, y, body, size: 7.2pt) = draw.content(P(x, y), anchor: "center", text(size: size, fill: c-ink, body))
+  let bracket(x, y0, y1, left: true) = {
+    let d = if left { 7 } else { -7 }
+    bline(x, y0, x, y1)
+    bline(x, y0, x + d, y0)
+    bline(x, y1, x + d, y1)
+  }
+
   // =================== 表头 ===================
-  ctext(87, 32, [Particle type], weight: "bold")
+  ctext(87, 32, [粒子类型], weight: "bold")
   ctext(273, 32, [50TMES], weight: "bold")
   ctext(494.5, 32, [50C18n-], weight: "bold")
   ctext(716.5, 32, [50C18n#super[+]], weight: "bold")
   ctext(938, 32, [100C18n#super[+]], weight: "bold")
 
   // =================== 第一行：表面改性 ===================
-  ctext(87, 70, [Surface])
-  ctext(87, 94, [modification])
+  ctext(87, 70, [表面])
+  ctext(87, 94, [修饰])
 
-  // --- 50TMES：乙氧基(三甲基)硅烷 H3C–Si(CH3)2–O–CH2–CH3 ---
-  smiles-cetz(
-    "{H_3C}-[Si]({CH_3})({CH_3})-O-{CH_2}-{CH_3}",
-    origin: P(273, 100), color: false, font-size: 6.5pt, bond-stroke: 0.8pt,
-  )
-  ctext(273, 151, [ethoxy(trimethyl)silane], size: font-name)
+  // --- 50TMES：乙氧基(三甲基)硅烷（Si 中心，左/上/下三个 CH3，右侧 O–CH2–CH3） ---
+  // 原子标签（均为原图的缩写写法，含正确下标）
+  alab(247, 80, [H#sub[3]C])
+  alab(276, 59, [CH#sub[3]])
+  alab(276, 120, [CH#sub[3]])
+  alab(276, 82, [Si])
+  alab(315, 82, [O])
+  alab(360, 84, [CH#sub[3]])
+  // 键：左 CH3–Si、上/下 CH3–Si、Si–O、O–CH2、CH2–CH3
+  bline(258, 80, 267, 80)
+  bline(276, 68, 276, 74)
+  bline(276, 90, 276, 111)
+  bline(285, 82, 306, 82)
+  bline(324, 76, 335, 66)
+  bline(335, 66, 351, 77)
+  ctext(273, 151, [乙氧基(三甲基)硅烷], size: font-name)
 
-  // --- 50C18n-：三甲氧基(十八烷基)硅烷 H3C–[CH2]16–CH2–Si(OCH3)3 ---
-  smiles-cetz(
-    "{H_3C}-{[CH_2]_(16)}-{CH_2}-{Si(OCH_3)_3}",
-    origin: P(494.5, 100), color: false, font-size: 6.5pt, bond-stroke: 0.8pt,
-  )
-  ctext(494.5, 151, [trimethoxy(octadecyl)silane], size: font-name)
+  // --- 50C18n-：H3C–[CH2]16–CH2–Si(OCH3)3（长链按原图括号缩写） ---
+  alab(397, 84, [H#sub[3]C])
+  bracket(429, 72, 100, left: true)
+  alab(447, 84, [CH#sub[2]])
+  bracket(465, 72, 100, left: false)
+  alab(469, 98, [16], size: 6pt)
+  alab(489, 84, [CH#sub[2]])
+  alab(518, 84, [Si])
+  alab(531, 61, [H#sub[3]CO])
+  alab(561, 84, [OCH#sub[3]])
+  alab(531, 112, [H#sub[3]CO])
+  bline(408, 84, 429, 84)
+  bline(465, 84, 477, 84)
+  bline(499, 84, 508, 84)
+  bline(518, 74, 518, 68)
+  bline(527, 84, 540, 84)
+  bline(518, 93, 518, 102)
+  ctext(494.5, 151, [三甲氧基（十八烷基）硅烷], size: font-name)
 
   // --- 50C18n+ / 100C18n+：共用的长链季铵盐结构式（横跨两列） ---
-  smiles-cetz(
-    "{H_3C}-{[CH_2]_(16)}-{CH_2}-[N+]({CH_3})({CH_3})-{CH_2}-{CH_2}-{CH_2}-{Si(OCH_3)_3}",
-    origin: P(827, 94), color: false, font-size: 6.5pt, bond-stroke: 0.8pt,
-  )
+  alab(694, 84, [H#sub[3]C])
+  bracket(727, 72, 100, left: true)
+  alab(744, 84, [CH#sub[2]])
+  bracket(761, 72, 100, left: false)
+  alab(766, 98, [16], size: 6pt)
+  alab(787, 84, [CH#sub[2]])
+  alab(816, 84, [N#super[+]])
+  alab(817, 59, [CH#sub[3]])
+  alab(817, 112, [CH#sub[3]])
+  // 季铵氮右侧的丙基链：CH2–CH2–CH2–Si
+  alab(904, 82, [Si])
+  alab(918, 60, [OCH#sub[3]])
+  alab(954, 82, [OCH#sub[3]])
+  alab(918, 112, [OCH#sub[3]])
+  bline(705, 84, 727, 84)
+  bline(761, 84, 777, 84)
+  bline(797, 84, 806, 82)
+  // N 上下的两个甲基
+  bline(816, 74, 816, 66)
+  bline(816, 93, 816, 101)
+  // N–CH2–CH2–CH2–Si 折线
+  bline(825, 79, 843, 70)
+  bline(843, 70, 861, 84)
+  bline(861, 84, 881, 72)
+  bline(881, 72, 894, 79)
+  bline(895, 79, 901, 82)
+  // Si 上/右/下的三个 OCH3
+  bline(904, 73, 904, 66)
+  bline(913, 82, 932, 82)
+  bline(904, 91, 904, 101)
   // 氯离子（原图位于长链下方、N 左侧）
-  draw.content(P(788, 134), anchor: "center", text(size: 8pt)[Cl#super[−]])
+  alab(800, 124, [Cl#super[−]], size: 7pt)
   // 名称两行（居中于 50C18n+ 与 100C18n+ 两列之上）
-  ctext(826.5, 147, [dimethyloctadecyl[3-(trimethoxysilyl)propyl]], size: font-name)
-  ctext(826.5, 168, [ammonium chloride], size: font-name)
+  ctext(826.5, 147, [二甲基十八烷基[3-(三甲氧基硅基)丙基]], size: font-name)
+  ctext(826.5, 168, [氯化铵], size: font-name)
 
   // =================== 第二行：ζ 电位 ===================
-  ctext(87, 198, [ζ-Potential])
+  ctext(87, 198, [ζ电位])
   ctext(87, 220, [[mV]])
   ctext(273, 211, [-44 ± 3])
   ctext(494.5, 211, [-50 ± 3])
@@ -169,46 +242,47 @@
   ctext(938, 211, [+53 ± 4])
 
   // =================== 第三行：接触角照片 ===================
-  ctext(87, 443, [Contact angle])
+  ctext(87, 443, [接触角])
   ctext(87, 468, [[°]])
 
-  // --- 照片 1：50TMES 亲水铺展（角度 12.6°） ---
+  // --- 照片 1：50TMES 亲水铺展（原图绿色标注 39.6°） ---
   photo-bg(174, 371, 244, 442)
-  photo-substrate(174, 371, 346, 370)
-  sessile(272, 340, 96, 25)
-  angle-label(198, 356, [12.6°])
-  angle-label(340, 356, [12.6°])
+  photo-substrate(174, 371, 353, 371)
+  // 扁平液滴（厚约 26 px、宽约 156 px），中部仅有一条暗灰色水平反光（不是亮白孔）
+  sessile(272, 346, 78, 13, hole-x: 272, hole-y: 347, hole-rx: 58, hole-ry: 2.5, hole-fill: rgb("#6E747C"))
+  angle-label(198, 356, [39.6°])
+  angle-label(340, 356, [39.6°])
   ctext(273, 460, [39 ± 2])
 
-  // --- 照片 2：50C18n- 疏水球冠（角度 115.4°） ---
+  // --- 照片 2：50C18n- 疏水球冠（原图绿色标注 113.4°） ---
   photo-bg(386, 584, 244, 442)
   photo-substrate(386, 584, 340, 370)
-  sessile(490, 315, 76, 58)
-  angle-label(426, 374, [115.4°])
-  angle-label(551, 374, [115.4°])
+  // 大球冠（顶部约 y=250、基线与基底带相接），中央竖向亮反光穿过基底带
+  sessile(490, 312, 74, 62, hole-x: 490, hole-y: 340, hole-rx: 18, hole-ry: 48)
+  angle-label(426, 374, [113.4°])
+  angle-label(551, 374, [113.4°])
   ctext(494.5, 460, [113 ± 3])
 
-  // --- 照片 3：50C18n+ 疏水球冠（角度 104.4°） ---
+  // --- 照片 3：50C18n+ 疏水球冠（原图绿色标注 104.8°） ---
   photo-bg(611, 809, 244, 442)
   photo-substrate(611, 809, 340, 370)
-  sessile(713, 316, 76, 56)
-  angle-label(648, 374, [104.4°])
-  angle-label(773, 374, [104.4°])
+  sessile(713, 310, 74, 60, hole-x: 713, hole-y: 340, hole-rx: 18, hole-ry: 46)
+  angle-label(648, 374, [104.8°])
+  angle-label(773, 374, [104.8°])
   ctext(716.5, 460, [107 ± 4])
 
   // --- 照片 4：100C18n+ 独立球滴（无角度标注） ---
   photo-bg(874, 1020, 246, 442)
-  photo-substrate(874, 1020, 340, 370)
-  sessile(940, 292, 54, 56, hole-x: 940, hole-y: 292, hole-r: 14)
-  // 液滴在基底上的倒影
-  draw.circle(P(940, 410), radius: (46 * u, 26 * u), fill: rgb("#2A2C30"), stroke: none)
+  // 原图第四幅为立在基底上的大球滴：底部为深色基底带，液滴几乎占满画幅高度
+  photo-substrate(874, 1020, 402, 442)
+  sessile(940, 365, 60, 68, hole-x: 940, hole-y: 368, hole-rx: 19, hole-ry: 20)
   ctext(938, 460, [105 ± 3])
 
   // =================== 第四行：AFM 与 RMS 粗糙度 ===================
-  ctext(87, 500, [AFM scan of])
-  ctext(87, 527, [particle layer])
+  ctext(87, 500, [AFM扫描])
+  ctext(87, 527, [颗粒层])
   ctext(87, 656, [RMS])
-  ctext(87, 684, [roughness])
+  ctext(87, 684, [粗糙度])
   ctext(87, 706, [[nm]])
 
   // 四幅 AFM 高度图（1 μm × 1 μm）
@@ -227,11 +301,4 @@
   ctext(716.5, 682, [17 ± 4])
   ctext(938, 682, [29 ± 8])
 
-  // =================== 表格线 ===================
-  for y in (12.5, 52, 184.5, 237, 485, 721.5) {
-    draw.line(P(12, y), P(1048, y), stroke: 1.1pt + c-ink)
-  }
-  for x in (162.5, 384, 605, 828.5) {
-    draw.line(P(x, 12.5), P(x, 721.5), stroke: 1.1pt + c-ink)
-  }
 })

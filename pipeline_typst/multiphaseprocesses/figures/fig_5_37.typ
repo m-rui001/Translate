@@ -15,7 +15,7 @@
 // 画布按原图比例 755 : 521，宽 16 cm
 #let u = 16 / 755
 #set page(width: 16cm, height: 521 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 12pt, lang: "en", region: "us")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -183,9 +183,9 @@
   txt([$r_v$], 216, 171, size: 10.5pt, anchor: "base")
 
   // 文字标注
-  txt([Service], 52, 92, size: 14pt)
-  txt([Phase (b)], 52, 114, size: 14pt)
-  txt([$j_("A",alpha)$], 142, 27, size: 11.5pt)
+  txt([使用], 52, 90, size: 11.5pt)
+  txt([(b) 相], 52, 112, size: 11.5pt)
+  txt([$j_("A",alpha)$], 114, 27, size: 11pt)
   txt([$alpha in$ SPC \\ SPC#super[(b)]], 95, 58, size: 11pt)
   txt([$dot(q)_A$], 223, 80, size: 11.5pt)
   txt([$w_t$], 267, 99, size: 11.5pt)
@@ -216,10 +216,10 @@
   arr(517, 217, 506, 238) // w_t^(a)
   arr(554, 241, 520, 266) // τ_A^(a)
   // 灰色 b 相各通量箭头
-  arr(636, 360, 630, 381) // w_t^(b)
-  arr(677, 395, 649, 413) // τ_A^(b)
-  arr(700, 432, 665, 423) // q̇_A^(b)
-  arr(691, 465, 651, 444) // j_Aβ^(b)
+  arr(636, 348, 630, 377) // w_t^(b)
+  arr(677, 380, 649, 402) // τ_A^(b)
+  arr(700, 420, 665, 416) // q̇_A^(b)
+  arr(691, 443, 651, 424) // j_Aβ^(b)
 
   // f_v：(a) 相与 (b) 相
   draw.circle(P(472.7, 292.3), radius: 4 * u, fill: c-ink, stroke: none)
@@ -234,24 +234,24 @@
   txt([$r_v^((b))$], 636, 415, size: 11pt, anchor: "base")
 
   // 相间交换：一对平行粗箭头
-  arr(506, 363, 562, 397, head: 10)
-  arr(563, 409, 505, 375, head: 10)
+  arr(506, 345, 562, 379, head: 10)
+  arr(563, 391, 505, 357, head: 10)
 
   // 文字标注
   txt([$j_("A",alpha)^((a))$], 377, 203, size: 11.5pt)
   txt([$alpha in$ SPC#super[(a)]], 363, 236, size: 11pt)
-  txt([$dot(q)_A^((a))$], 457, 211, size: 11.5pt)
-  txt([$w_t^((a))$], 500, 211, size: 11.5pt)
-  txt([$tau_A^((a))$], 537, 239, size: 11.5pt)
-  txt([$g^((a))$], 535, 298, size: 11.5pt)
-  txt([$f_v^((a))$], 482, 320, size: 11.5pt)
-  txt([$j^((a,b))$], 447, 389, size: 11.5pt)
-  txt([$dot(q)^((a,b))$], 483, 421, size: 11.5pt)
-  txt([$w_t^((b))$], 620, 380, size: 10.5pt)
-  txt([$tau_A^((b))$], 668, 410, size: 10.5pt)
-  txt([$dot(q)_A^((b))$], 704, 440, size: 10.5pt)
-  txt([$j_("A",beta)^((b))$], 676, 482, size: 10.5pt)
-  txt([$beta in$ SPC#super[(b)]], 657, 508, size: 10.5pt)
-  txt([$g^((b))$], 550, 498, size: 11pt)
-  txt([$f_v^((b))$], 630, 470, size: 10.5pt)
+  txt([$dot(q)_A^((a))$], 457, 204, size: 11pt)
+  txt([$w_t^((a))$], 500, 203, size: 11pt)
+  txt([$tau_A^((a))$], 537, 232, size: 11pt)
+  txt([$g^((a))$], 535, 292, size: 11pt)
+  txt([$f_v^((a))$], 482, 316, size: 11pt)
+  txt([$j^((a,b))$], 447, 381, size: 11pt)
+  txt([$dot(q)^((a,b))$], 483, 413, size: 11pt)
+  txt([$w_t^((b))$], 620, 343, size: 10pt)
+  txt([$tau_A^((b))$], 668, 371, size: 10pt)
+  txt([$dot(q)_A^((b))$], 704, 401, size: 10pt)
+  txt([$j_("A",beta)^((b))$], 696, 440, size: 10pt)
+  txt([$beta in$ SPC#super[(b)]], 686, 465, size: 9pt)
+  txt([$g^((b))$], 550, 462, size: 10.5pt)
+  txt([$f_v^((b))$], 642, 451, size: 10pt)
 })

@@ -251,7 +251,7 @@ $(∂   T / ∂   B)_(S","p)$ 的符号值得注意，因为它告诉我们可�
 Walther Hermann Nernst（1864—1941）
 
 #align(center)[
-#image("../figures/BIO_nernst.png", width: 18%)
+#image("../figures/BIO_nernst.svg", width: 18%)
 ]
 
 Walther Nernst 是德国物理化学家，以其热定理——即热力学第三定律——而最为著名。

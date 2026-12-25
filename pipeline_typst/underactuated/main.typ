@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 欠驱动机器人 —— 中文 Typst 书稿主文件
 // Russ Tedrake, Underactuated Robotics (MIT 6.832)
 // 译：坟头草译

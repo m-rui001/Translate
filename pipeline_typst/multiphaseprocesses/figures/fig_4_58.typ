@@ -215,7 +215,7 @@
     draw.content(P(xx, 404), anchor: "center", text(size: 8.2pt, str(w)))
   }
   draw.content(P(386, 141), anchor: "center",
-    text(size: 8.5pt, rotate(-90deg, reflow: true)[Flux J#sub[tot] [L m#super[−2] h#super[−1]]]))
+    text(size: 8.5pt, rotate(-90deg, reflow: true)[Flux J#sub[总计] [L m#super[−2] h#super[−1]]]))
   draw.content(P(390, 310), anchor: "center",
     text(size: 8.5pt, rotate(-90deg, reflow: true)[Retention R [-]]))
   draw.content(P(579, 429), anchor: "center", text(size: 10pt)[Surfactant mass fraction w [g g#super[−1]]])
@@ -287,10 +287,10 @@
   draw.line(P(918, 228), P(1046, 228), stroke: (paint: white, thickness: 1.0pt))
   draw.line(P(745, 335), P(960, 335), stroke: (paint: white, thickness: 1.0pt))
   draw.content(P(912, 78), anchor: "center", text(size: 8.5pt, fill: white)[oNF-1])
-  draw.content(P(895, 248), anchor: "center", text(size: 8.5pt, fill: white)[Dense layer])
-  draw.content(P(786, 326), anchor: "west", text(size: 8.5pt, fill: white)[New])
-  draw.content(P(1044, 336), anchor: "east", text(size: 8.5pt, fill: white)[Pressurised])
-  draw.content(P(880, 365), anchor: "center", text(size: 8.5pt, fill: white)[Support structure])
+  draw.content(P(895, 248), anchor: "center", text(size: 8.5pt, fill: white)[致密层])
+  draw.content(P(786, 326), anchor: "west", text(size: 8.5pt, fill: white)[新])
+  draw.content(P(1044, 336), anchor: "east", text(size: 8.5pt, fill: white)[加压])
+  draw.content(P(880, 365), anchor: "center", text(size: 8.5pt, fill: white)[支撑结构])
   // 面板编号
   draw.circle(P(18, 27), radius: 11 * u, stroke: (paint: c-blk, thickness: 1.1pt))
   draw.content(P(18, 27), anchor: "center", text(size: 10pt)[a])

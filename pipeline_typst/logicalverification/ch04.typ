@@ -379,7 +379,7 @@ Iff.intro
   (_)
 ```
 
-现在我们可以尝试证明 $P t$。我们把 $x$ 重写为 $t$ 并应用假设 $P x$：
+现在我们可以尝试证明 $P t$。我们把目标中的 $t$ 重写为 $x$，并应用假设 $P x$：
 
 ```lean
 Iff.intro
@@ -782,7 +782,7 @@ theorem reverse_reverse {α : Type} :
   columns: (auto, 1fr),
   align: (left, left),
   stroke: 0.5pt + luma(180),
-  inset: 6pt,
+  inset: (x: 6pt, y: 3.4pt),
   table.header([*证明命令*], [*说明*]),
   [`assume`], [陈述假设],
   [`calc`], [通过传递性组合证明],

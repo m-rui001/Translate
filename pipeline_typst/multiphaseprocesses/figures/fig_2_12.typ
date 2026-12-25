@@ -310,7 +310,7 @@
     draw.content(P(286, 574), text(size: 8.5pt)[ME], anchor: "center")
     // 黄色 oil 滴
     drop(265, 600, 12, c-oil)
-    draw.content(P(265, 600), text(size: 7.5pt)[oil], anchor: "center")
+    draw.content(P(265, 600), text(size: 7.5pt)[油], anchor: "center")
     // 胶束
     micelle(300, 612, 9, c-oil)
     micelle(271, 644, 9, c-oil)
@@ -324,7 +324,7 @@
     // ME 灰滴（大）内部包一个 yellow oil 小滴
     draw.circle(P(470, 548), radius: 23 * u, fill: rgb("#DCDCDC"), stroke: stroke(paint: c-ink, thickness: 0.8pt))
     draw.circle(P(462, 542), radius: 10 * u, fill: c-oil, stroke: stroke(paint: c-ink, thickness: 0.7pt))
-    draw.content(P(462, 542), text(size: 7.5pt)[oil], anchor: "center")
+    draw.content(P(462, 542), text(size: 7.5pt)[油], anchor: "center")
     draw.content(P(474, 563), text(size: 8.5pt)[ME], anchor: "center")
     draw.content(P(462, 677), text(size: 8.5pt)[aq], anchor: "center")
   }

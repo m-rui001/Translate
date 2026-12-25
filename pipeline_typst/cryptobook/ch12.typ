@@ -233,7 +233,7 @@ $ quad "若" F(upright("pk"), x) = y quad "则" "取" k = H(x), "取" m = uprigh
 - 若 $hat(y) = y$，挑战者直接使用准备好的密钥 $k$ 来解密 $hat(c)$。
 - 否则，挑战者检查 $upright("Map")^ prime$ 是否在点 $hat(y)$ 处有定义，若没有，则给 $upright("Map")^ prime [hat(y)]$ 赋一个随机值 $hat(k)$。若 $hat(y)$ 有原像 $hat(x)$ 且 $upright("Map")^ prime$ 原本在 $hat(y)$ 处没有定义，这意味着对手和挑战者此前都没有在 $hat(x)$ 处查询过随机预言机，因此这个新的随机值 $hat(k)$ 就代表随机预言机在 $hat(x)$ 处的值；特别地，如果对手稍后在点 $hat(x)$ 处查询随机预言机，将使用同一个 $hat(k)$ 值。若 $hat(y)$ 没有原像，那么给 $upright("Map")^ prime [hat(y)]$ 赋一个随机值 $hat(k)$ 并没有实际作用——只是让逻辑更简洁一些。
 - 接下来，挑战者检验 $hat(y)$ 是否在 $F(upright("pk"), dot)$ 的像中。若 $hat(y)$ 不在像中，挑战者直接拒绝该密文。在图 12.1 中，我们通过调用函数 $"Image"(upright("pk"), upright("sk"), hat(y))$ 来实现这一点。目前，我们可以把 $"Image"$ 想象成如下实现：
-  $ "Image"(upright("pk"), upright("sk"), hat(y)) := cases("return "upright("yes")" 若" F(upright("pk"), I(upright("sk"), hat(y))) = hat(y), "否则" upright("return") upright("no")"") $
+  $ "Image"(upright("pk"), upright("sk"), hat(y)) := cases("return " upright("yes") & "若" F(upright("pk"), I(upright("sk"), hat(y))) = hat(y), "return " upright("no") & "否则") $
   这是我们的挑战者使用私钥的唯一地方。
 - 最后，若 $hat(y)$ 在 $F(upright("pk"), dot)$ 的值域中，挑战者直接用对称密钥 $hat(k) = upright("Map")^ prime [hat(y)]$ 解密 $hat(c)$，此时 $hat(k)$ 保证已有定义，并且代表随机预言机在 $hat(y)$ 的原像 $hat(x)$ 处的值。注意，我们的挑战者可以在并不真正知道 $hat(x)$ 的情况下做到这一点。这正是证明的关键所在。
 
@@ -1127,7 +1127,7 @@ $ c = c dot r^e = (x dot r)^e in Z_n $
 
 攻击者可以用其选择的不同的 $r in Z_n$ 值反复执行这一过程。每次攻击者都能得知 $x dot r$ 是否为合法的 PKCS1 编码。实际上，服务器就变成了一个为攻击者实现如下谓词的预言机：
 
-$ P_x(r) := cases(1\, "若" x dot r "（在" Z_n "中"）"是合法的" upright("PKCS1") "编码", 0\, "否则") $
+$ P_x(r) := cases(1 & "若" x dot r "（在" Z_n "中"）"是合法的" upright("PKCS1") "编码", 0 & "否则") $
 
 攻击者可以对其选择的任意 $r in Z_n$ 查询该谓词，次数不限。
 
@@ -1368,7 +1368,8 @@ $ E(upright("pk"), m) := cases(
 ) $
 
 $ D(upright("sk"), (c, t)) := cases(
-  (k, m) arrow.l D(upright("sk"), c), quad "若" V(k, c, t) = "accept" "则输出" m, quad "否则输出" "reject"
+  (k, m) arrow.l D(upright("sk"), c) & quad "若" V(k, c, t) = "accept" "则输出" m,
+  & quad "否则输出" "reject"
 ) $
 
 人们可能期望该方案是 CCA 安全的，因为对密文 $(c, t)$ 的任何改动都会使 MAC 标签 $t$ 失效。证明这是错误的。也就是说，给出一个 CPA 安全的加密方案 $(G, E, D)$，使得 $(G, E, D)$ 不是 CCA 安全的（对于 MAC 的任意选择）。]
@@ -1544,7 +1545,7 @@ $ D(upright("sk"), (v, w, e, z, d)) := cases(
 #boxed[
 $ G() := cases(
   alpha arrow.l^R upright("bb")(Z)_q, quad u arrow.l g^alpha,
-  "for" i = 0, 1: quad sigma_i, tau_i arrow.l^R upright("bb")(Z)_q, quad h_i arrow.l g^sigma_i u^tau_i,
+  "for" i in {0, 1}: quad (sigma_i, tau_i arrow.l^R upright("bb")(Z)_q, quad h_i arrow.l g^sigma_i u^tau_i),
   upright("pk") arrow.l (u, h_0, h_1), quad upright("sk") arrow.l (sigma_0, tau_0, sigma_1, tau_1), quad "输出" (upright("pk"), upright("sk"))
 ) $
 ]

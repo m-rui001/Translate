@@ -190,7 +190,7 @@ _注 22.2_ 定义 22.3 要求在密钥生成时指定 $t$ 与 $N$。然而，本
 
 BLS 签名方案（第 15.5.1 节）支持一种非常高效的家限签名机制，即使对于较大的 $t$ 和 $N$ 也是如此。门限签名看起来就像一个普通（非门限）的 BLS 签名。首先，让我们简要回顾一下 BLS 签名方案是如何工作的。设 $G$ 是一个素数阶 $q$ 的群，其生成元为 $g in G$。此外，我们假设存在一个高效算法 $upright("ODDH")$，可以求解 $G$ 中的决策性 Diffie-Hellman（DDH）问题。特别地，对于所有的 $alpha, beta in ZZ_q$，算法 $upright("ODDH")$ 满足
 
-$upright("ODDH")(g^alpha, g^beta, g^gamma) = cases(upright("accept") quad "若" gamma = alpha beta, upright("reject") quad "否则")$
+$upright("ODDH")(g^alpha, g^beta, g^gamma) = cases(upright("accept") & quad "若" gamma = alpha beta, upright("reject") & quad "否则")$
 
 回顾一下，在第 15.4 节中我们看到，群 $G$ 上的对称配对为 $G$ 中的 DDH 提供了一个高效算法。特别地，式 (15.8) 给出了 $upright("ODDH")$ 的一个高效实现。然后在第 15.5.1 节中，我们使用配对给出了 BLS 方案。这里我们更抽象地给出 BLS，使用的是 $G$ 中求解 DDH 的一个通用算法。
 

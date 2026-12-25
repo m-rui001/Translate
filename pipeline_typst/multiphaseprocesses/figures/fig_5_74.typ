@@ -64,7 +64,7 @@
   ctext(238, 86, 8pt, [使用])
   ctext(238, 111, 7pt, [Labview 和 Matlab])
   ctext(795, 72, 8pt, [电脑-02])
-  ctext(795, 97, 9.5pt, [with Visual Basic])
+  ctext(795, 97, 9.5pt, [带 Visual Basic])
   ctext(238, 335, 11pt, [小型工厂])
   ctext(795, 320, 6pt, [天然气])
   ctext(795, 348, 10pt, [色谱法])
@@ -90,5 +90,5 @@
   // --- 左侧反馈折线：小型工厂 → 电脑-01（进程） ---
   draw.line(P(131, 335), P(73, 335), P(73, 83), stroke: arrow-stroke)
   arrow((73, 83), (124, 83))
-  draw.content(P(8, 200), text(size: 8pt, fill: c-ink)[进程#super[#text(size: 4pt)[yes]]], anchor: "west")
+  draw.content(P(8, 200), text(size: 8pt, fill: c-ink)[进程控制], anchor: "west")
 })

@@ -43,13 +43,13 @@ show heading.where(level: 1): it => block(
   #text(size: 20pt, fill: c-main)[#it.body]
 ]
 show heading.where(level: 2): it => block(
-  width: 100%, above: 0.9em, below: 0.55em, breakable: false,
+  width: 100%, above: 0.9em, below: 0.8em, breakable: false,
 )[
   #if it.numbering != none [#text(size: 14pt, fill: c-main)[#counter(heading).display(it.numbering)　]]
   #text(size: 14pt, fill: c-main)[#it.body]
 ]
 show heading.where(level: 3): it => block(
-  width: 100%, above: 0.75em, below: 0.45em, breakable: false,
+  width: 100%, above: 0.75em, below: 0.8em, breakable: false,
 )[#text(size: 11.5pt, fill: c-main)[#it.body]]
 
 set outline(title: none, depth: 2, indent: 1.2em)

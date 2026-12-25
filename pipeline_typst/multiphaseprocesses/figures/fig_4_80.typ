@@ -18,7 +18,7 @@
 #let W = 16
 #let u = W / 939
 #set page(width: W * 1cm, height: 477 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.22pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -35,9 +35,9 @@
 #let c-black = rgb("#22262A")
 
 // 文字样式
-#let box-text(body) = text(size: 11.5pt, fill: c-ink, body)
-#let label-text(body) = text(size: 13.5pt, fill: c-ink, body)
-#let small-text(body) = text(size: 12.5pt, fill: c-ink, body)
+#let box-text(body) = text(size: 7.16pt, fill: c-ink, body)
+#let label-text(body) = text(size: 8.4pt, fill: c-ink, body)
+#let small-text(body) = text(size: 7.78pt, fill: c-ink, body)
 
 // 圆角标签框 + 居中多行文字
 #let module-box(x0, y0, x1, y1, body) = {
@@ -175,40 +175,40 @@
   draw.line(P(62, 202), P(150, 202), stroke: stroke(paint: c-metal-light, thickness: 2.2pt))
   draw.line(P(62, 202), P(150, 202), stroke: stroke(paint: c-metal-dark, thickness: 0.7pt))
   draw.line(P(78, 198), P(64, 202), P(78, 206), stroke: stroke(paint: c-ink, thickness: 1pt))
-  draw.content(P(25, 202), label-text[Oil], anchor: "west")
+  draw.content(P(25, 202), label-text[油相], anchor: "west")
   // 右侧 Feed 入口（管 + 向左箭头）
   draw.line(P(772, 202), P(840, 202), stroke: stroke(paint: c-metal-light, thickness: 2.2pt))
   draw.line(P(772, 202), P(840, 202), stroke: stroke(paint: c-metal-dark, thickness: 0.7pt))
   draw.line(P(828, 202), P(842, 198), P(842, 206), close: true, fill: c-ink, stroke: none)
-  draw.content(P(848, 202), label-text[Feed], anchor: "west")
+  draw.content(P(848, 202), label-text[进料], anchor: "west")
 
   // 下方 Water 出口（向下箭头）
   draw.line(P(250, 330), P(250, 402), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   draw.line(P(243, 392), P(250, 404), P(257, 392), stroke: stroke(paint: c-ink, thickness: 0.9pt))
-  draw.content(P(264, 358), label-text[Water], anchor: "west")
+  draw.content(P(264, 358), label-text[水], anchor: "west")
   // 下方 Emulsion 出口（向下箭头）
   draw.line(P(204, 370), P(204, 438), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   draw.line(P(197, 428), P(204, 440), P(211, 428), stroke: stroke(paint: c-ink, thickness: 0.9pt))
-  draw.content(P(160, 426), label-text[Emulsion], anchor: "east")
+  draw.content(P(160, 426), label-text[乳液], anchor: "east")
 
   // Gauge glass 引线（自文字上方向左上指）
   draw.line(P(378, 368), P(338, 322), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   draw.line(P(338, 322), P(344, 334), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   draw.line(P(338, 322), P(350, 326), stroke: stroke(paint: c-ink, thickness: 0.9pt))
-  draw.content(P(380, 372), label-text[Gauge glass], anchor: "west")
+  draw.content(P(380, 372), label-text[液面计玻璃], anchor: "west")
 
   // =================================================================
   // 7. 顶部三个模块标签（圆角框）
   // =================================================================
-  module-box(111, 13, 276, 77, text(size: 11.5pt, fill: c-ink)[
+  module-box(111, 13, 276, 77, text(size: 7.16pt, fill: c-ink)[
     Phase Drain \
     Module
   ])
-  module-box(381, 13, 558, 77, text(size: 11.5pt, fill: c-ink)[
+  module-box(381, 13, 558, 77, text(size: 7.16pt, fill: c-ink)[
     Heating \
     Module
   ])
-  module-box(708, 13, 882, 77, text(size: 11.5pt, fill: c-ink)[
+  module-box(708, 13, 882, 77, text(size: 7.16pt, fill: c-ink)[
     Stirrer \
     Module
   ])

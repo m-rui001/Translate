@@ -101,18 +101,18 @@
       draw.line(P(x, y0), P(x, y0 + 6), stroke: tick-stroke)
       tick(x, y0 + 17, text(s))
     }
-    axis-title((x0 + x1) / 2, 331, [Overall Yield n-Tridecanal / 1-Dodecene])
+    axis-title((x0 + x1) / 2, 331, [正十三醛/1-十二烯的总收率])
     // y 轴刻度与标签（7.3 … 8.8）
     let yt = ((280, "7.3"), (237, "7.55"), (194, "7.8"), (151, "8.05"), (108, "8.3"), (65, "8.55"), (22, "8.8"))
     for (y, s) in yt {
       draw.line(P(x0 - 6, y), P(x0, y), stroke: tick-stroke)
       tick(x0 - 9, y, text(s), anchor: "east")
     }
-    axis-title(14, (y0 + y1) / 2, [Expected Production Cost [€/kg]], rot: -90deg)
+    axis-title(14, (y0 + y1) / 2, [Expected Production Cost [欧元/千克]], rot: -90deg)
 
     // --- 替代方案单点（左下角，红色空心圆）+ 文字说明 ---
     red-dot(92, 262)
-    caption(150, 262, [Alternatives], anchor: "center")
+    caption(150, 262, [替代方案], anchor: "center")
 
     // --- CSTR 方案散点群（收率 75%–78%，成本 8.1–8.5 €/kg） ---
     // 最左端两个离散点 + 密集主群（逐点量取）
@@ -128,7 +128,7 @@
       (239, 127), (239, 124), (240, 116), (241, 126), (243, 121),
     )
     for p in cstr-pts { red-dot(..p) }
-    caption(206, 146, [Solutions with CSTR])
+    caption(206, 146, [采用CSTR的解决方案])
 
     // --- 反应器级联方案散点群（收率 78%–81%） ---
     let casc-pts = (
@@ -144,7 +144,7 @@
       (414, 215),
     )
     for p in casc-pts { red-dot(..p) }
-    caption(388, 240, [Solutions with reactor cascade])
+    caption(388, 240, [带反应器串联的解决方案])
   }
 
   // ===================================================================
@@ -164,8 +164,8 @@
       draw.line(P(x0 - 6, y), P(x0, y), stroke: tick-stroke)
       tick(x0 - 9, y, text(str(6 + i)), anchor: "east")
     }
-    axis-title(545, (y0 + y1) / 2, [Production cost [€/kg]], rot: -90deg)
-    axis-title((x0 + x1) / 2, 331, [Scenario index])
+    axis-title(545, (y0 + y1) / 2, [Production cost [欧元/千克]], rot: -90deg)
+    axis-title((x0 + x1) / 2, 331, [场景索引])
 
     // 16 个情景：x 位置 + 情景标签 + CSTR（蓝菱形）/ 级联（红方块）成本坐标
     let data = (
@@ -193,6 +193,6 @@
     blue-diamond(892, 229.6)
     caption(903, 230, [CSTR], anchor: "west", size: 7.8pt)
     red-square(892, 260)
-    caption(903, 260, [Reactor cascade], anchor: "west", size: 7.8pt)
+    caption(903, 260, [反应器级联], anchor: "west", size: 7.8pt)
   }
 })

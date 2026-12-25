@@ -53,19 +53,19 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.3em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.3em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 13.4pt, weight: "bold", fill: c-main, it.body)
     #v(0.15em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.38em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.65em)
     #text(size: 11.4pt, weight: "bold", fill: c-accent, it.body)
   ]
   // 四级标题
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.3em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.65em)
     #text(size: 10.6pt, weight: "bold", fill: c-main-d, it.body)
   ]
@@ -85,8 +85,8 @@
 // 行间公式（编号）
 #let eqn(num, body) = block(width: 100%, above: 0.62em, below: 0.62em, breakable: false)[
   #set par(first-line-indent: 0pt, justify: false)
-  #grid(columns: (1fr, 3.2em), align(center, body),
-    align(right, text(size: 9.2pt, fill: luma(80))[#("(" + num + ")")]))
+  #grid(columns: (1fr, 3.2em), align(center + horizon, body),
+    align(right + horizon, text(size: 9.2pt, fill: luma(80))[#("(" + num + ")")]))
 ]
 
 // 图注：88% 宽、两端对齐、行距 0.72em（最后一行左对齐）
@@ -225,8 +225,8 @@
   #h(0.4em)
   #line(length: 62%, stroke: 0.5pt + c-line)
 ]
-#let refitem(body) = block(width: 100%, above: 0.18em, below: 0.18em, breakable: true)[
-  #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
+#let refitem(body) = block(width: 100%, above: 1.0em, below: 0.9em, breakable: true)[
+  #set par(first-line-indent: 0pt, justify: true, leading: 0.82em)
   #set text(size: 9.1pt)
   #block(width: 100%, inset: (left: 1.1em, right: 0pt))[
     #set par(first-line-indent: 0pt, hanging-indent: 1.1em)
@@ -314,7 +314,7 @@
   outline(title: none, depth: 2, indent: 1.05em)
 }
 
-#let partpage(num, title, sub: none) = page(numbering: none)[
+#let partpage(num, title, sub: none, tail: none) = page(numbering: none)[
   #set par(first-line-indent: 0pt, justify: false)
   #v(6.8cm)
   #align(center)[
@@ -332,4 +332,13 @@
       ]
     }
   ]
+  #if tail != none {
+    v(1.0em)
+    align(center)[
+      #block(width: 76%)[
+        #set par(first-line-indent: 0pt, justify: true, leading: 0.78em)
+        #tail
+      ]
+    ]
+  }
 ]

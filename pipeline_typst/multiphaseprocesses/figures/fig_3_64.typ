@@ -147,9 +147,9 @@
     draw.line(P(cx - 53, 109), P(cx + 53, 109), stroke: stroke(paint: white, thickness: 1.5pt))
     draw.content(P(cx, 93), text(font: "Arial", weight: "bold", size: 14pt)[60 wt%], anchor: "center")
     draw.content(P(cx, 124), text(font: "Arial", weight: "bold", size: 14pt, fill: white)[40 wt%], anchor: "center")
-    draw.content(P(198, 93), text(font: "Arial", weight: "bold", size: 15pt)[decane], anchor: "west")
+    draw.content(P(198, 93), text(font: "Arial", weight: "bold", size: 15pt)[癸烷], anchor: "west")
     draw.content(P(198, 125), text(font: "Arial", weight: "bold", size: 15pt)[DMF], anchor: "west")
-    draw.content(P(190, 184), text(font: "Arial", weight: "bold", size: 15pt, fill: c-cyan)[Reference system], anchor: "center")
+    draw.content(P(190, 184), text(font: "Arial", weight: "bold", size: 15pt, fill: c-cyan)[参考系统], anchor: "center")
   }
 
   // ---------------- (b) 80 wt% 癸烷 / 20 wt% DMF ----------------
@@ -166,7 +166,7 @@
     draw.line(P(cx - 53, 117), P(cx + 53, 117), stroke: stroke(paint: white, thickness: 1.5pt))
     draw.content(P(cx, 93), text(font: "Arial", weight: "bold", size: 14pt)[80 wt%], anchor: "center")
     draw.content(P(cx, 130), text(font: "Arial", weight: "bold", size: 14pt, fill: white)[20 wt%], anchor: "center")
-    draw.content(P(702, 93), text(font: "Arial", weight: "bold", size: 15pt)[decane], anchor: "west")
+    draw.content(P(702, 93), text(font: "Arial", weight: "bold", size: 15pt)[癸烷], anchor: "west")
     draw.content(P(702, 125), text(font: "Arial", weight: "bold", size: 15pt)[DMF], anchor: "west")
   }
 

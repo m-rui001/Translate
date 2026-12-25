@@ -28,7 +28,7 @@
 
 从事件日志中，我们经常构建所谓直接跟随图（Directly-Follows Graph, DFG），把事件日志中所有活动图形化表示为节点，把所有观测到的转换表示为边 \[5\]。图 1 显示一个学生事件日志数据示例，其中每个案例标识符代表一个学生学习时段。首先，为每个案例构建活动序列。Layla 第一个学习时段的路径为：Calendar → Lecture → Video → Assignment。Sophia 第一个学习时段的路径为：Calendar → Instructions → Video → Assignment。我们把两条路径放在一起，构建一个从 Calendar 开始的局部 DFG，然后转换到 Lecture 或 Instructions，再汇聚回 Video，最后结束于 Assignment。我们为其余学生学习时段创建路径，然后通过迭代过程把它们组合在一起，直到得到包含活动之间所有可能转换的完整图。图 1 中四个学习时段的最终图从 Calendar 开始，然后转换到 Lecture 或 Instructions；接着可以从 Lecture 转换到 Instructions 或反之，或转到 Video。此外，Lecture 有一个自环，因为它可以触发另一场讲座（见 Layla 的 session 2）。从 Video 出发，唯一可能的转换是到 Assignment。
 
-#imgfig("1", [DFG 的逐步构建], "figures/ch14_01.png", width: 92%)
+#imgfig("1", [DFG 的逐步构建], "figures/ch14_01.svg", width: 92%)
 
 在现实场景中，为完整或大型事件日志构建 DFG 可能变得过于拥挤，难以可视化或解释 \[5\]。因此，“修剪不常发生的活动或转换”很常见。其他选择包括按组（例如班级分区）拆分事件日志，以降低事件日志粒度以便比较组间过程；也可以放大课程的特定部分（例如某个作业或讲座）以更好理解学生当时的活动；此外，可以过滤事件日志以查看包含特定活动或符合某些条件的案例。
 
@@ -56,23 +56,23 @@ Bogarín 等人 \[11\] 的文献综述描绘了教育过程挖掘的图景，发
 
 第一步，我们需要两个在本书中多次使用的基础库：用于导入数据的 `rio` \[31\] 和用于数据操作的 `tidyverse` \[32\]。至于过程挖掘所用库，我们首先依赖 `bupaverse`，一个包含许多相关库（如 `bupaR`）的元包，它将帮助我们进行频率学派方法 \[30\]。我们将使用 `processanimateR` 查看事件数据的逐镜头动画表示。可以使用以下命令安装包：
 
-#codeimg("code/ch14_01.png")
+#codeimg("figures/code_ch14_01.svg")
 
 然后使用 `library()` 函数加载包。
 
-#codeimg("code/ch14_02.png")
+#codeimg("figures/code_ch14_02.svg")
 
 == 4.2　导入数据
 
 我们将用过程挖掘分析的数据集包含学生在参与一门学习分析课程期间在 LMS 中在线活动的日志。我们还将使用学生成绩数据比较高成就者与低成就者之间的活动。有关数据集的更多信息见本书数据章节 \[33\]。在以下代码块中，我们下载学生事件和人口统计数据，并把它们合并到同一数据框（`df`）中。
 
-#codeimg("code/ch14_03.png")
+#codeimg("figures/code_ch14_03.svg")
 
 分析学生学习事件数据时，我们往往感兴趣于分别分析每个学习时段，而非考虑更长时间跨度（例如整门课程）。学习时段是一个不间断学习事件的序列（或片段）。为进行这种分组，我们定义不活动阈值，超过该阈值之后的新活动被视为属于新的学习片段或学习时段。在以下代码中，我们考虑 15 分钟阈值（15 分钟 × 60 秒/分钟 = 900 秒）把学生日志分组为学习时段，使每个学习时段有自己的时段标识符（`session_id`）。关于学习时段、代码和依据的逐步解释，请参考序列分析章 \[1\]。所得数据框预览见表 1。我们看到每组相隔小于 900 秒（15 分钟）的日志（`Time_gap` 列）位于同一时段（`new_session = FALSE`），因而具有相同 `session_id`。相隔超过 900 秒的日志被视为新时段（`new_session = TRUE`）并获得新 `session_id`。
 
-#codeimg("code/ch14_04.png")
+#codeimg("figures/code_ch14_04.svg")
 
-#imgtab("1", [分时段后的数据预览], "tables/ch14_01.png", width: 92%)
+#imgtab("1", [分时段后的数据预览], "figures/ch14_01.svg", width: 92%)
 
 === 4.2.1　创建事件日志
 
@@ -84,7 +84,7 @@ Bogarín 等人 \[11\] 的文献综述描绘了教育过程挖掘的图景，发
 
 定义所有必需参数后，可以创建事件日志。我们使用 `bupaR` 的 `simple_eventlog()` 函数，并向函数提供对应于上述过程元素的参数，指向数据集中的相应列。
 
-#codeimg("code/ch14_05.png")
+#codeimg("figures/code_ch14_05.svg")
 
 在示例中，数据每行代表单个活动。这在线轨迹日志数据中很常见，因为每个活动只是没有时长的瞬时点击。如前所述，在其他情况下活动有开始和结束，有多行表示活动的所有实例。例如，可能有一行表示学生开始做测验，另一行表示提交测验。若数据类似，可能需要使用 `bupaR` 的 `activitylog()` 函数创建活动日志，并使用 `lifecycle_id` 参数指示哪一列指示活动开始或结束甚至中间状态。
 
@@ -92,35 +92,35 @@ Bogarín 等人 \[11\] 的文献综述描绘了教育过程挖掘的图景，发
 
 创建事件日志后，可以使用 `summary()` 函数获得描述性统计。结果显示总共有 95,626 个事件、9560 个案例（示例中为学生时段）和 12 种不同活动（LMS 中的动作）。我们有 4076 条不同轨迹（即唯一案例），在本例中意味着存在具有完全相同事件序列的时段。这些轨迹平均长度为 10 个事件，时间跨度为 2019 年 9 月 9 日至 2019 年 10 月 27 日。
 
-#codeimg("code/ch14_06.png")
+#codeimg("figures/code_ch14_06.svg")
 
 现在可以检查事件日志中最常见的活动（表 2）。`absolute_frequency` 列表示每种活动类型的总计数，而 `relative_frequency` 表示每种活动相对于活动总计数的百分比（以 1 的分数表示）。我们看到小组项目工作（`Group_work`）是最频繁的活动（32748 个实例），其次是查看课程主页（`Course_view`）25293 个实例。
 
-#codeimg("code/ch14_07.png")
+#codeimg("figures/code_ch14_07.svg")
 
-#imgtab("2", [每种活动的频率], "tables/ch14_02.png", width: 88%)
+#imgtab("2", [每种活动的频率], "figures/ch14_02.svg", width: 88%)
 
 我们也可以图形形式查看最频繁的活动，甚至可以可视化比较不同组（例如高成就者与低成就者）之间的活动频率（图 2）。
 
-#codeimg("code/ch14_08.png")
+#codeimg("figures/code_ch14_08.svg")
 
-#imgfig("2", [活动频率。(a) 总体频率。(b) 按组频率], "figures/ch14_02.png", width: 92%)
+#imgfig("2", [活动频率。(a) 总体频率。(b) 按组频率], "figures/ch14_02.svg", width: 92%)
 
 我们可能还对活动存在性（即案例覆盖率）感兴趣。这指至少包含一次每种活动的案例百分比。大多数学时段（85.8%）包括访问课程主页（`Course_view`）。略超过一半（54.6%）涉及小组项目工作（`Group_work`）。约四分之一包括实践练习（`Practicals`，25.7%）、说明（`Instructions`，25.2%）和作业（`Assignment`，23.2%）。其他活动较不频繁（图 3）。
 
-#codeimg("code/ch14_09.png")
+#codeimg("figures/code_ch14_09.svg")
 
-#imgfig("3", [活动存在性。(a) 总体存在性。(b) 按组存在性], "figures/ch14_03.png", width: 92%)
+#imgfig("3", [活动存在性。(a) 总体存在性。(b) 按组存在性], "figures/ch14_03.svg", width: 92%)
 
 若对活动之间的转换感兴趣，可以绘制前因–后果矩阵。该可视化告诉我们从左侧活动（前因）到下方活动（后果）发生了多少次转换。
 
-#codeimg("code/ch14_10.png")
+#codeimg("figures/code_ch14_10.svg")
 
-#imgfig("4", [前因–后果矩阵], "figures/ch14_04.png", width: 88%)
+#imgfig("4", [前因–后果矩阵], "figures/ch14_04.svg", width: 88%)
 
 图 4 显示同一学习时段内从 `Course_view` 到 `Group_work` 有 6416 次转换。最常见的转换是
 
-#codeimg("code/ch14_11.png")
+#codeimg("figures/code_ch14_11.svg")
 
 以 `Group_work` 结束（2762 次），紧随其后的是 `Course_view`（2669 次）。另一个值得注意的方面是矩阵中一些单元格为空，表示左侧活动与下方活动之间的转换在数据集中任何案例中都未出现。例如，`Applications` 与 `Theory` 之间没有转换。另一个显而易见的例子是从 `Start` 到 `End` 的单元格，因为时段至少应有一个事件，因此它们永远不可能中间没有任何其他事件而直接从 `Start` 到 `End`。
 
@@ -128,51 +128,51 @@ Bogarín 等人 \[11\] 的文献综述描绘了教育过程挖掘的图景，发
 
 现在是使用 DFG 可视化事件日志的时候了。在 `bupaverse` 框架中，该图称为过程图（process map）。我们可以使用 `process_map()` 函数实现（图 5）。
 
-#codeimg("code/ch14_12.png")
+#codeimg("figures/code_ch14_12.svg")
 
-#imgfig("5", [默认过程图], "figures/ch14_05.png", width: 88%)
+#imgfig("5", [默认过程图], "figures/ch14_05.svg", width: 88%)
 
 默认情况下，过程图包含每个活动和活动之间的每次转换。随着活动数和案例数增加，这可能变得难以阅读，如本例所示。因此，我们可能需要修剪一些较不频繁的活动，以便更好地可视化过程。我们选择覆盖 80% 的活动，即按顺序选择最频繁的活动，直到覆盖事件日志中所有活动的 80%。回到表 2，可以看到从最频繁活动（`Group_work`）到 `Instructions` 的活动大约占 80%，因此保留活动前五名，排除其余活动。选择修剪阈值没有标准，由研究者定义。如引言所讨论，这种方法可能根据修剪阈值产生不同过程图。选择该阈值的一个好的经验法则是过程图应可读，同时不删除重要信息。在本例中，过滤掉的活动非常不频繁且特定于课程中的某些课，因此不能代表整个课程。另一种策略是把这些活动合并为单一活动（如 Reading），从而在保留所有信息的同时简化分析。为演示过程，我们继续过滤日志并在后续步骤中使用它。
 
-#codeimg("code/ch14_13.png")
+#codeimg("figures/code_ch14_13.svg")
 
 若现在绘制修剪后事件日志的过程图，就能更清晰地看到过程（图 6）。解释过程图时，通常从评论节点（活动）及其频率开始。例如，我们会说 `Group_work` 是最频繁的活动，有 32748 个实例，其次是……（如表 2 已做）。接下来描述活动之间的转换，重点是如何开始时段的。修剪后数据集中大多数时段（5059 个）以查看课程主页 `Course_view` 开始，可在从 `Start` 到 `Course_view` 的边（箭头）上看到。第二常见的起始步骤是 `Group_work`（2129 个）。大多数 `Group_work` 实例后接更多 `Group_work`（22429 次，见自环）。活动之间最常见的转换在 `Course_view` 与 `Group_work` 之间，两个方向各有 6000+ 次实例，可从相互之间的边标签推断。查看课程主页（`Course_view`）是过程图中最中心的活动，因为它与所有其他活动都有多重转换，学生经常使用主页从一个活动转到下一个活动。
 
-#codeimg("code/ch14_14.png")
+#codeimg("figures/code_ch14_14.svg")
 
 如所见，过程图的每个节点包含活动名称及其总体频率，即该活动在事件日志中的实例数。类似地，边（从一个活动到另一个活动的箭头）标注每次转换发生的次数。这些是默认过程图设置。另一种标注过程图的方式是使用 `frequency("absolute-case")` 选项，它计数包含每个给定活动和转换的案例（即日志中的学习时段）数（图 7）。这里看到的不是活动和转换的计数，而是包含每个活动和转换的时段数。例如，可以说有 8203 个时段包含 `Course_view` 活动。
 
-#imgfig("6", [修剪后的过程图], "figures/ch14_06.png", width: 90%)
+#imgfig("6", [修剪后的过程图], "figures/ch14_06.svg", width: 90%)
 
-#imgfig("7", [绝对案例过程图], "figures/ch14_07.png", width: 88%)
+#imgfig("7", [绝对案例过程图], "figures/ch14_07.svg", width: 88%)
 
-#codeimg("code/ch14_15.png")
+#codeimg("figures/code_ch14_15.svg")
 
 有时我们可能对百分比（相对比例）而非总计数感兴趣，因为它可能更易于比较和解释。此时可以使用 `frequency("relative")` 和 `frequency("relative-case")` 选项。前者标签相对于活动和转换总数（图 8a），后者标签相对于案例数（或其比例）（图 8b）。例如，在图 8a 中，`Group_work` 占活动的 39.98%；而在图 8b 中，它出现在 55.25% 的案例（即学习时段）中。
 
-#codeimg("code/ch14_16.png")
+#codeimg("figures/code_ch14_16.svg")
 
-#imgfig("8", [相对过程图。(a) 相对。(b) 相对案例], "figures/ch14_08.png", width: 92%)
+#imgfig("8", [相对过程图。(a) 相对。(b) 相对案例], "figures/ch14_08.svg", width: 92%)
 
 我们可以在同一过程图中组合多种标签，甚至添加与频率无关的标签。下一个例子中，我们根据绝对和相对频率标注节点，并根据性能即转换所花时间标注边（图 9）。我们选择平均时间来描绘边的性能，但也可以选择中位数、最小值、最大值等。例如，我们看到最长转换似乎是 `Assignment` 与 `Group_work` 之间，学生平均花费 1.59 分钟（见边标签）。最短转换是从 `Practicals` 到 `Practicals`（自环），平均 0.22 分钟。
 
-#codeimg("code/ch14_17.png")
+#codeimg("figures/code_ch14_17.svg")
 
-#imgfig("9", [相对节点与性能边过程图], "figures/ch14_09.png", width: 88%)
+#imgfig("9", [相对节点与性能边过程图], "figures/ch14_09.svg", width: 88%)
 
 另一个非常有用的功能是并排比较过程。我们可以在调用 `process_map()` 之前使用 `group_by()` 函数来实现。
 
-#codeimg("code/ch14_18.png")
+#codeimg("figures/code_ch14_18.svg")
 
 我们看到过程图并未捕捉两个组之间任何有意义的差异（图 10）。
 
-#imgfig("10", [两个过程图的比较。(a) 高成就者。(b) 低成就者], "figures/ch14_10.png", width: 92%)
+#imgfig("10", [两个过程图的比较。(a) 高成就者。(b) 低成就者], "figures/ch14_10.svg", width: 92%)
 
 我们甚至可以使用 `processanimateR` 的 `animate_process` 函数把整个事件日志重现为视频（图 11）。
 
-#codeimg("code/ch14_19.png")
+#codeimg("figures/code_ch14_19.svg")
 
-#imgfig("11", [过程动画], "figures/ch14_11.png", width: 88%)
+#imgfig("11", [过程动画], "figures/ch14_11.svg", width: 88%)
 
 = 5　讨论
 

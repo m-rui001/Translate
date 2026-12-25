@@ -13,7 +13,7 @@
 #let H = 575
 #let u = 14 / W // 画布宽 14 cm
 #set page(width: 14cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 13pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7.31pt, lang: "zh", region: "cn")
 
 // 原图像素 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -92,21 +92,21 @@
   // ================= 刻度数字 =================
   // 横轴：280、300、320、340、360（位于下框下方）
   for T in range(280, 360, step: 20) {
-    draw.content(P(tx(T), 499), text(size: 13pt, fill: c-ink)[#T], anchor: "center")
+    draw.content(P(tx(T), 499), text(size: 7.31pt, fill: c-ink)[#T], anchor: "center")
   }
   // 纵轴：-12.0 ~ -14.5（右对齐于刻度左侧，保留一位小数）
   let ylabs = ("-12.0", "-12.5", "-13.0", "-13.5", "-14.0", "-14.5")
   for (i, lab) in ylabs.enumerate() {
-    draw.content(P(137, 25 + i * 91.6), text(size: 13pt, fill: c-ink)[#lab], anchor: "east")
+    draw.content(P(137, 25 + i * 91.6), text(size: 7.31pt, fill: c-ink)[#lab], anchor: "east")
   }
 
   // ================= 轴标题 =================
   // 横轴标题：T / K（下方居中）
-  draw.content(P(425, 540), text(size: 15pt, fill: c-ink)[T / K], anchor: "center")
+  draw.content(P(425, 540), text(size: 8.43pt, fill: c-ink)[T / K], anchor: "center")
 
   // 纵轴标题（逆时针旋转 90°）：
   // [Δμ_g^0/(k_B T)]_{Tf, C8G1^-}
   draw.content(P(38, 252), angle: 90deg,
-    text(size: 15pt, fill: c-ink,
-      math.equation(block: false, $[Delta mu_g^0 \/ (k_B T)]_(T_f, C_8 G_1^-)$)))
+    text(size: 8.43pt, fill: c-ink,
+      math.equation(block: false, $[Delta mu_g^0\/ (k_B T)]_(T_f, C_8 G_1^-)$)))
 })

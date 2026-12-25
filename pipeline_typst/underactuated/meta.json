@@ -31,12 +31,12 @@
     "强化学习",
     "优化控制"
   ],
-  "pages": 286,
+  "pages": 287,
   "cjk_chars": 176513,
   "word_count": 188777,
   "format": "A4 PDF",
   "edition_note": "中文全译本",
   "publication_date": "2026-12-19",
   "compiled_at": "2026-12-19",
-  "pdf": "out/欠驱动机器人（坟头草译）.pdf"
+  "pdf": "out/欠驱动机器人：行走、奔跑、游泳、飞行与操作算法（坟头草译）.pdf"
 }

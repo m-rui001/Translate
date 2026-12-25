@@ -68,14 +68,14 @@
     ]
   }
   // 三级标题：节
-  show heading.where(level: 3): it => block(above: 1.3em, below: 0.5em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.3em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 13pt, fill: c-main-d, it.body)
     #v(0.2em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   // 四级标题
-  show heading.where(level: 4): it => block(above: 1.05em, below: 0.4em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 1.05em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 11.4pt, fill: c-main, it.body)
   ]

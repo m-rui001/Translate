@@ -163,10 +163,10 @@
     // 向下箭头：C
     arrow((765, 416), (765, 535))
     // 红色标注
-    txt(290, 468, $-Delta G_A^("solv")$, size: 11.5pt, weight: "bold", col: c-red)
-    txt(397, 468, $-Delta G_B^("solv")$, size: 11.5pt, weight: "bold", col: c-red)
-    txt(556, 470, $-Delta G_([bold(A) - bold(B)]^‡)^("solv")$, size: 11.5pt, weight: "bold", col: c-red)
-    txt(737, 468, $Delta G_C^("solv")$, size: 11.5pt, weight: "bold", col: c-red)
+    txt(290, 468, $-Delta G_A^("解决")$, size: 11.5pt, weight: "bold", col: c-red)
+    txt(397, 468, $-Delta G_B^("解决")$, size: 11.5pt, weight: "bold", col: c-red)
+    txt(556, 470, $-Delta G_([bold(A) - bold(B)]^‡)^("解决")$, size: 11.5pt, weight: "bold", col: c-red)
+    txt(737, 468, $Delta G_C^("解决")$, size: 11.5pt, weight: "bold", col: c-red)
   }
 
   // ===================================================================
@@ -210,12 +210,12 @@
   // ===================================================================
   {
     panel(268, 728, 809, 792, c-org)
-    txt(322, 760, $bold(A)_("real")$, size: 11pt)
+    txt(322, 760, $bold(A)_("实际")$, size: 11pt)
     txt(372, 760, $+$, size: 11.5pt)
-    txt(430, 760, $bold(B)_("real")$, size: 11pt)
+    txt(430, 760, $bold(B)_("实际")$, size: 11pt)
     arrow((490, 760), (748, 760))
-    txt(788, 760, $bold(C)_("real")$, size: 11pt)
-    txt(822, 760, $Delta G^("real")$, size: 11pt, anchor: "west")
+    txt(788, 760, $bold(C)_("实际")$, size: 11pt)
+    txt(822, 760, $Delta G^("实际")$, size: 11pt, anchor: "west")
     // 左侧两行说明
     txt(12, 740, [非理想溶剂], size: 9.2pt, anchor: "west")
     txt(12, 772, [解决方案中的活动], size: 9.2pt, anchor: "west")

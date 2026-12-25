@@ -33,13 +33,13 @@
   show heading.where(level: 2): it => block(above: 1.5em, below: 0.85em)[
     #text(size: 14pt, fill: rgb("#1a3c6e"))[#it]
   ]
-  show heading.where(level: 3): it => block(above: 1.25em, below: 0.65em)[
+  show heading.where(level: 3): it => block(above: 1.25em, below: 0.8em)[
     #text(size: 12pt, fill: rgb("#233d5c"))[#it]
   ]
-  show heading.where(level: 4): it => block(above: 1.0em, below: 0.5em)[
+  show heading.where(level: 4): it => block(above: 1.0em, below: 0.8em)[
     #text(size: 11pt, weight: "bold", fill: rgb("#233d5c"))[#it]
   ]
-  show heading.where(level: 5): it => block(above: 0.9em, below: 0.45em)[
+  show heading.where(level: 5): it => block(above: 0.9em, below: 0.8em)[
     #text(size: 10.5pt, weight: "bold", fill: rgb("#233d5c"))[#it]
   ]
   set math.equation(numbering: none)

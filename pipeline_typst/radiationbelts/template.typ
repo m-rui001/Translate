@@ -178,8 +178,8 @@
   #body
 ]
 
-#let ref-entry(body) = block(above: 0.14em, below: 0.14em, width: 100%)[
-  #set par(first-line-indent: 0pt, hanging-indent: 1.6em, leading: 0.70em, spacing: 0.32em, justify: true)
+#let ref-entry(body) = block(above: 1.0em, below: 0.9em, width: 100%)[
+  #set par(first-line-indent: 0pt, hanging-indent: 1.6em, leading: 0.82em, spacing: 0.32em, justify: true)
   #set text(size: 8.9pt)
   #body
 ]
@@ -228,15 +228,15 @@
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 19pt, fill: accent, it)
   ]
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.58em)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.98em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 0.98em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.3pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.38em)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.6pt, fill: accent2, it)
   ]

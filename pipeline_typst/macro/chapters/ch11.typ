@@ -132,7 +132,7 @@
 
 现在假设工资具有如下路径：
 
-#eqn("11.28")[$ w_t = cases(w^H quad, 0 <= t < T', w^L quad, T' <= t < T) quad, quad T' < T, w^H > w^L $]
+#eqn("11.28")[$ w_t = cases(w^H & quad 0 <= t < T', w^L & quad T' <= t < T) quad, quad T' < T, w^H > w^L $]
 
 于是，我们可以利用 (11.20) 来求出恒定消费是多少：
 

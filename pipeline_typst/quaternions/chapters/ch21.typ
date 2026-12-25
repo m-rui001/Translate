@@ -52,7 +52,7 @@ $ O ≃ mat(R, R; p, R) subset.eq M_2(F) ≃ B $]
 
 本节将说明如何利用雅各布森根把一个序扩张为超序，并刻画相对于这一过程为极值的序。
 
-本节始终在局部情形下工作；设 $R$ 是一个完备离散赋值环，极大理想为 $p = rad(R)$，剩余域为 $k = R/p$，并令 $F = F r a c R$。设 $B$ 是一个有限维可分 $F$-代数，且 $O subset.eq B$ 是一个 $R$-序。
+本节始终在局部情形下工作；设 $R$ 是一个完备离散赋值环，极大理想为 $p = rad(R)$，剩余域为 $k = R/p$，并令 $F = Frac R$。设 $B$ 是一个有限维可分 $F$-代数，且 $O subset.eq B$ 是一个 $R$-序。
 
 *21.2.1.* 我们的动机来自如下构造：我们规范地关联一个超序。令 $J := rad O$ 且 $O' := O_L(J)$。则 $O' supset.eq O$。由推论 20.5.5，对于某个 $r > 0$，有 $J^r subset.eq p O subset.eq p O'$，从而 $J subset.eq rad O'$。
 
@@ -180,7 +180,7 @@ $O_L(J)=O_L(E)=O$。
 
 反之，设 $O$ 是极值序，且 $J=rad O$。令 $s$ 为满足 $J^s=frak(p)O$ 的最小正整数。我们可以将 $O$ 嵌入某个 $Lambda$ 中，并取旗
 $
-E: {0}=J^s Z s u b s e t n e q J^(s-1)Z s u b s e t n e q dots s u b s e t n e q J Z s u b s e t n e q Z.
+E: {0}=J^s Z subset.neq J^(s-1)Z subset.neq dots subset.neq J Z subset.neq Z.
 $
 于是 $O subset.eq O(E)$，并且由构造有 $rad O(E) supset.eq J$；因此由于 $O$ 是极值序，得到 $O=O(E)$。$ □$
 
@@ -189,7 +189,7 @@ $
 
 现在我们把前两节中的序与另一类重要的序联系起来。极值序与遗传序的理论由 Brumer [Brum63a, Brum63b]、Drozd–Kirichenko [DK68]、Harada [Har63a, Har63b, Har63c]、Jacobinski [Jaci71] 以及 Hijikata–Nishida [HN94] 发展起来。关于遗传序的局部与整体理论，可参见 Reiner [Rei2003, §§2f, 39–40] 的综述；Drozd–Kirichenko–Roiter [DKR67] 与 Hijikata–Nishida [HN94] 将其中一些结果从遗传序推广到了 Bass 序。
 
-设 $R$ 是一个诺特整环，$F=F r a c R$，$B$ 是一个可分的 $F$-代数，且 $O subset.eq B$ 是一个 $R$-序。
+设 $R$ 是一个诺特整环，$F=Frac R$，$B$ 是一个可分的 $F$-代数，且 $O subset.eq B$ 是一个 $R$-序。
 
 #defn("21.4.1")[若每个左 $O$-理想 $I subset.eq O$ 作为左 $O$-模都是投射模，则称 $O$ 是左遗传的。]
 
@@ -235,12 +235,12 @@ $M tilde.eq (M sect E) d i r e c t.sum ker phi$，其中 $ker phi subset.eq O$ �
 
 *证明.* 证明方式与定理 18.3.4 相同；习题 21.4 要求给出一个自包含的证明。$ □$
 
-#rem("21.4.10")[定理 21.4.9 由 Vignéras [Vig80a, Théorème I.4.5] 证明，但其证明中存在一个漏洞。设 $R$ 是 Dedekind 整环，$B$ 是 $F=F r a c R$ 上的四元数代数，且 $O subset.eq B$ 是一个 $R$-序。Vignéras 声称 $O$ 的双边理想构成一个由素理想自由生成的群，而其证明使用了如下事实：若 $I$ 是一个双边理想，则 $I$ 是可逆的。对一般的序 $O$，这不成立（见例 16.5.12）。
+#rem("21.4.10")[定理 21.4.9 由 Vignéras [Vig80a, Théorème I.4.5] 证明，但其证明中存在一个漏洞。设 $R$ 是 Dedekind 整环，$B$ 是 $F=Frac R$ 上的四元数代数，且 $O subset.eq B$ 是一个 $R$-序。Vignéras 声称 $O$ 的双边理想构成一个由素理想自由生成的群，而其证明使用了如下事实：若 $I$ 是一个双边理想，则 $I$ 是可逆的。对一般的序 $O$，这不成立（见例 16.5.12）。
 
 若限制到可逆双边理想的群，证明的逻辑仍然有缺陷。该证明没有使用四元数代数的任何性质，并且对如下情形逐字适用：$R=bb(Z) subset.eq F=bb(Q)$，将 $B$ 换成 $K=bb(Q)(sqrt(d_K))$，并将 $O$ 换成判别式为 $d=d_K f^2$ 的一个非极大序，其中导子 $f in bb(Z)_(>1)$，如第 16.1 节所述。此时理想
 $frak(f)=f bb(Z)+sqrt(d)bb(Z)$
 不是可逆的，但
-$frak(f) s u p s e t n e q (sqrt(d))$，
+$frak(f) supset n e q (sqrt(d))$，
 而 $(sqrt(d))$ 是可逆的但不是极大的，所以可逆理想群并非由素理想生成。
 
 然而，若假设每个双边理想都作为格是可逆的，则该论证可以继续进行：这正是遗传序的情形，见定理 21.4.9。]
@@ -251,7 +251,7 @@ $frak(f) s u p s e t n e q (sqrt(d))$，
 
 现在我们来到本章的主定理，它在局部情形下联系了极值序、遗传序、它们的模以及合成列。
 
-#thm("21.5.1")[设 $R$ 是完备离散赋值环，且 $F:=F r a c R$。设 $B$ 是有限维 $F$-代数，$O subset.eq B$ 是一个 $R$-序。令 $J:=rad O$。以下条件彼此等价；此外，将其中的“左”全部替换为“右”后所得条件也都等价：
+#thm("21.5.1")[设 $R$ 是完备离散赋值环，且 $F:=Frac R$。设 $B$ 是有限维 $F$-代数，$O subset.eq B$ 是一个 $R$-序。令 $J:=rad O$。以下条件彼此等价；此外，将其中的“左”全部替换为“右”后所得条件也都等价：
 
 (i) $O$ 是极值序；
 
@@ -279,7 +279,7 @@ $frak(f) s u p s e t n e q (sqrt(d))$，
 
 *21.5.3.* 假设 $R$ 是完备离散赋值环且 $B tilde.eq M_n(F)$。设 $O subset.eq B$ 是遗传 $R$-序；由定理 21.5.1，$O=O_L(E)$ 是极值序，它来自链 21.3.2，而由引理 21.3.3，该链具有如下形式：
 $
-frak(p)M=M_0=J^s M s u b s e t n e q J^(s-1)M s u b s e t n e q dots s u b s e t n e q M_(s-1)=J M s u b s e t n e q M_s=M,
+frak(p)M=M_0=J^s M subset.neq J^(s-1)M subset.neq dots subset.neq M_(s-1)=J M subset.neq M_s=M,
 $
 并且每个商 $M_i/M_(i+1) tilde.eq M/J M$ 都是简单模。
 
@@ -289,7 +289,7 @@ $phi:J^i M arrow.r J^j M$
 $phi in End_B(B) tilde.eq F$，
 所以它由以 $pi$ 的某个幂作（右）乘法给出；除非 $i equiv j (mod s)$，否则这是不可能的。若 $N$ 是一个不可分解左 $O$-模，则
 $F N tilde.eq F^n$ 是“唯一的”简单 $B$-模，因此 $N$ 同构于 $V$ 中的一个格。由于 $J$ 是可逆的，我们可以取某个 $r in bb(Z)$，用 $J^r N$ 替换 $N$，从而不妨设
-$M supset.eq N s u p s e t n e q J M$。
+$M supset.eq N supset n e q J M$。
 但 $M/J M tilde.eq O/J$ 是一个简单左 $O$-模，所以 $N=M$。（另见 Reiner [Rei2003, Theorem 39.23]。）
 
 == 习题
@@ -304,13 +304,13 @@ $M supset.eq N s u p s e t n e q J M$。
 
 #exer("21.5")[令 $R$ 为完备离散赋值环，令 $O$ 为一个遗传的 $R$-序。证明 $O$ 是遗传的，当且仅当 $rad(O)$ 是一个可逆的（饱和的）双边 $O$-理想。]
 
-▷ #exer("21.6")[在本题中，我们仿照 Reiner [Rei2003, Exercise 39.2] 证明引理 21.2.4。采用该节的记号；特别地，令 $R$ 为完备离散赋值环，其极大理想为 $frak(p) = rad(R)$。令 $O$ 为一个 $R$-序，令 $O^p r i m e subset.eq B$ 为一个包含 $O$ 的 $R$-序。令 $J^p r i m e = rad(O^p r i m e)$)。
+▷ #exer("21.6")[在本题中，我们仿照 Reiner [Rei2003, Exercise 39.2] 证明引理 21.2.4。采用该节的记号；特别地，令 $R$ 为完备离散赋值环，其极大理想为 $frak(p) = rad(R)$。令 $O$ 为一个 $R$-序，令 $O^prime subset.eq B$ 为一个包含 $O$ 的 $R$-序。令 $J^prime = rad(O^prime)$)。
 
-(a) 证明 $O + J^p r i m e$ 是一个 $R$-序。
+(a) 证明 $O + J^prime$ 是一个 $R$-序。
 
-(b) 证明 $O + J^p r i m e$ 对 $O$ 作根覆盖。[提示：令 $J = rad(O)$，并断言 $J + J^p r i m e subset.eq rad(O + J^p r i m e)$。取充分大的 $r$，证明 $J^r subset.eq frak(p)O$，从而 $(J + J^p r i m e)^r subset.eq frak(p)O^p r i m e + J^p r i m e$，且 $(J^p r i m e)^r subset.eq frak(p)O^p r i m e$；再取更大的 $r$，证明 $(J + J^p r i m e)^(r^3) subset.eq frak(p)(O + J^p r i m e)$。由推论 20.5.5 得出结论。]
+(b) 证明 $O + J^prime$ 对 $O$ 作根覆盖。[提示：令 $J = rad(O)$，并断言 $J + J^prime subset.eq rad(O + J^prime)$。取充分大的 $r$，证明 $J^r subset.eq frak(p)O$，从而 $(J + J^prime)^r subset.eq frak(p)O^prime + J^prime$，且 $(J^prime)^r subset.eq frak(p)O^prime$；再取更大的 $r$，证明 $(J + J^prime)^(r^3) subset.eq frak(p)(O + J^prime)$。由推论 20.5.5 得出结论。]
 
-(c) 若进一步有 $J^p r i m e subset.eq O$，证明 $J^p r i m e subset.eq J$。]
+(c) 若进一步有 $J^prime subset.eq O$，证明 $J^prime subset.eq J$。]
 
 #exer("21.7")[令 $R$ 为戴德金整环，令 $F = op("Frac")(R)$，令 $B$ 为有限维 $F$-代数，并令 $O subset.eq B$ 为遗传序。令 $P$ 为一个有限生成的投射 $O$-模。证明 $P$ 不可分解，当且仅当 $V := P tensor_R F$ 作为 $B$-模是单的。]
 
@@ -330,23 +330,23 @@ $
 
 [提示：利用遗传序是极值序这一事实。]]
 
-#exer("21.11")[在下面的习题中，我们考虑整群环。令 $G$ 为阶数 $n = \#G$ 的有限群，令 $R$ 为戴德金整环，且令 $F = op("Frac")(R)$。假设 $char(F) n o t i n n$。根据习题 7.16，$B := F[G]$ 是可分 $F$-代数。令 $O = R[G]$。
+#exer("21.11")[在下面的习题中，我们考虑整群环。令 $G$ 为阶数 $n = \#G$ 的有限群，令 $R$ 为戴德金整环，且令 $F = op("Frac")(R)$。假设 $char(F) in.not n$。根据习题 7.16，$B := F[G]$ 是可分 $F$-代数。令 $O = R[G]$。
 
-(a) 令 $O^p r i m e supset.eq O$ 为 $B$ 中包含 $O$ 的一个 $R$-超序。证明
+(a) 令 $O^prime supset.eq O$ 为 $B$ 中包含 $O$ 的一个 $R$-超序。证明
 $
-O subset.eq O^p r i m e subset.eq n^(-1) O.
+O subset.eq O^prime subset.eq n^(-1) O.
 $
-[提示：对 $O^p r i m e$ 中的 $alpha = sum_(g in G) a_g g$（其中 $a_g in F$），证明 $Tr_(B|F)(alpha g) = n a_g in R$。由此得出 $O^p r i m e subset.eq n^(-1)O$。]
+[提示：对 $O^prime$ 中的 $alpha = sum_(g in G) a_g g$（其中 $a_g in F$），证明 $Tr_(B|F)(alpha g) = n a_g in R$。由此得出 $O^prime subset.eq n^(-1)O$。]
 
 (b) 证明 $O$ 是极大序，当且仅当 $O$ 是遗传序，当且仅当 $n in R^times$。[提示：若 $O$ 是遗传的，则根据习题 21.10，$O$ 包含中心幂等元 $n^(-1) sum_(g in G) g$。]
 
-(c) 我们将 $O^p r i m e$ 到 $O$ 的左导子定义为冒号理想
+(c) 我们将 $O^prime$ 到 $O$ 的左导子定义为冒号理想
 $
-(O^p r i m e : O)_L = { alpha in B : alpha O^p r i m e subset.eq O }.
+(O^prime : O)_L = { alpha in B : alpha O^prime subset.eq O }.
 $
 （右导子类似定义。）证明
 $
-(O^p r i m e : O)_L = sum_(i=1)^t op("codiff")(O_i^p r i m e).
+(O^prime : O)_L = sum_(i=1)^t op("codiff")(O_i^prime).
 $]
 
 #exer("21.12")[当 $dim_F V = 3, 4$ 时，像例 21.3.5 那样明确描述 $O_L(E)$。]

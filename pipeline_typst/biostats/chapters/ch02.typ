@@ -5,7 +5,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/StatDiagram.png", width: 45%))
+  #align(center, image("../figures/ch02/StatDiagram.svg", width: 45%))
 ]
 
 
@@ -30,7 +30,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/Parameters.png", width: 45%))
+  #align(center, image("../figures/ch02/Parameters.svg", width: 45%))
 ]
 
 
@@ -51,7 +51,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/ProbaDiagram.png", width: 72%))
+  #align(center, image("../figures/ch02/ProbaDiagram.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.1　我们在第 1 章得到的概率模型。数据以绿色表示为 $x$。如果我们知道 $theta$ 的真实取值，那么对于 $x$ 的所有可能取值，我们都能计算出观测到 $x$ 的概率，尤其是对于我们实际观测到的某个 $x$。]]
 ]
@@ -97,7 +97,7 @@ barplot(table(e99), space = 0.8, col = "chartreuse4")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-twopoisson-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-twopoisson-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.2　不含离群值的表位数据的观测分布。]]
 ]
@@ -115,7 +115,7 @@ rootogram(gf1, xlab = "", rect_gp = gpar(fill = "chartreuse4"))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-stat-rooto-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-stat-rooto-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.3　根图：红色圆点表示理论值的平方根，下垂的矩形表示观测频率的平方根。（我们稍后会看到 #raw("goodfit"); 函数是如何决定使用哪个 $lambda$ 的。）]]
 ]
@@ -276,7 +276,7 @@ m0
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-poislikel-1-1.png", height: 10cm))
+  #align(center, image("../figures/ch02/fig-poislikel-1-1.svg", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.4　红色曲线是对数似然函数。竖线标出了 #raw("m");（均值）的取值，横线则标出了 #raw("m"); 对应的对数似然值。看起来 #raw("m"); 使似然达到最大。]]
 ]
@@ -451,7 +451,7 @@ probs[which.max(likelihood)]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-likely1-1-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-likely1-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.5　似然作为概率的函数的图形。似然是定义在 $[ 0 \, 1 ]$ 上的函数。这里我们放大到了 $[ 0 \, 0.3 ]$ 的范围，因为当 $p$ 取更大的值时，似然几乎为零。]]
 ]
@@ -502,7 +502,7 @@ plot(p_seq, loglikelihood(p_seq), xlab = "p", ylab = "log f(p|y)", type = "l")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-loglikelihood-1-1.png", width: 40%))
+  #align(center, image("../figures/ch02/fig-loglikelihood-1-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.6　$n = 300$ 和 $y = 40$ 的对数似然函数图。]]
 ]
@@ -690,7 +690,7 @@ abline(v = quantile(simulstat, probs = c(0.95, 0.99)),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-quant12-1-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-quant12-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.7　#raw("simulstat"); 的直方图。#raw("S1"); 的值用竖直红线标出，0.95 和 0.99 分位数（见下一节）用虚线标出。]]
 ]
@@ -770,7 +770,7 @@ abline(a = 0, b = 1, col = "red")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-qqplot3-1-1.png", height: 10cm))
+  #align(center, image("../figures/ch02/fig-qqplot3-1-1.svg", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.8　用分位数-分位数（QQ）图将我们模拟统计量的分布与 $chi_30^2$ 进行比较：横轴为 $chi_30^2$ 分布的理论#strong[分位数];，纵轴为抽样得到的分位数。]]
 ]
@@ -831,7 +831,7 @@ E.coli         24.7 23.6 26.0 25.7
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-ChargaffBars-1.png", width: 72%))
+  #align(center, image("../figures/ch02/fig-ChargaffBars-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.9　#raw("ChargaffTable"); 中不同行的条形图。你能看出其中的规律吗？]]
 ]
@@ -886,7 +886,7 @@ abline(v = chfstat, lwd = 2, col = "red")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-permstatChf-1-1.png", width: 72%))
+  #align(center, image("../figures/ch02/fig-permstatChf-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.10　对表的各列按行进行置换后，由模拟计算得到的统计量 #raw("statChf"); 的直方图。红线标出了它在观测数据上得到的值。]]
 ]
@@ -1073,7 +1073,7 @@ abline(h = yv[imax], lwd = 1.5, col = "purple")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-HardyWeinberg-1-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-HardyWeinberg-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.11　塔希提（Tahiti）数据的对数似然图。]]
 ]
@@ -1136,7 +1136,7 @@ HWTernaryPlot(genotypeFrequencies[pops, ],
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-HWtern-1.png", width: 72%))
+  #align(center, image("../figures/ch02/fig-HWtern-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.12　这幅 #strong[de Finetti 图];把每个点表示为三种基因型的重心，以频率作为三角形各顶点上的权重。哈迪-温伯格模型是红色曲线，接受区域位于两条紫色线之间。可以看到，美国（US）离哈迪-温伯格平衡最远。]]
 ]
@@ -1212,7 +1212,7 @@ seqLogo(pwm, ic.scale = FALSE)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-seqlogo-1-1.png", width: 72%))
+  #align(center, image("../figures/ch02/fig-seqlogo-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.13　下面是一幅称为序列标识图的图，用于对 Kozak 基序建模的位置依赖多项分布。它以对数尺度刻画了每个位置上变异的大小。字母较大的位置表示该处出现哪种核苷酸没有不确定性。]]
 ]
@@ -1253,7 +1253,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-statsfourstateMC-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-statsfourstateMC-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.14　四状态马尔可夫链的可视化。每个可能的二元组（例如 CA）的概率由相应节点之间边的权重给出。例如，CA 的概率由边 C→A 给出。我们将在第 11 章学习如何使用 R 包绘制这类网络图。]]
 ]
@@ -1264,7 +1264,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/turtlesalltheway.png", width: 72%))
+  #align(center, image("../figures/ch02/turtlesalltheway.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.15　一环套一环，无穷无尽。对分布参数的不确定性进行贝叶斯建模时，我们使用一个随机变量，其分布可能依赖于另一些参数，而这些参数的不确定性又可以被建模为随机变量；这样的模型称为分层模型。]]
 ]
@@ -1293,7 +1293,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/STRDefinition.png", width: 72%))
+  #align(center, image("../figures/ch02/STRDefinition.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.16　DNA 中的短串联重复（STR）是指由两个或更多核苷酸组成的模式被重复，且重复序列彼此直接相邻。STR 也被称为微卫星。这种模式的长度可以从 2 到 13 个核苷酸不等，重复次数在个体之间差异很大。STR 的重复次数可以用作遗传特征标识。]]
 ]
@@ -1301,7 +1301,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/YSTRPositions.jpg", width: 72%))
+  #align(center, image("../figures/ch02/YSTRPositions.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.17　人类 Y 染色体上短串联重复（STR）的位置。来源：#link("https://strbase.nist.gov/ystrpos1.htm")[https:\/\/strbase.nist.gov/ystrpos1.htm];]]
 ]
@@ -1309,7 +1309,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/USY-STR.png", width: 72%))
+  #align(center, image("../figures/ch02/USY-STR.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.18　从 FBI 所用数据库中查询 Y 染色体 STR 单倍型。]]
 ]
@@ -1358,7 +1358,7 @@ $, text(size: 9pt)[(2.6)])]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-histobeta2-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-histobeta2-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.19　参数为 $alpha = 10 \, 20 \, 50$ 和 $beta = 30 \, 60 \, 150$ 的 Beta 分布。我们可以把它们用作二项试验中成功概率的#strong[先验];。这三个分布具有相同的均值（$frac(alpha, alpha + beta)$），但在均值附近的集中程度不同。]]
 ]
@@ -1381,7 +1381,7 @@ hist(y, breaks = 50, col = "orange", main = "", xlab = "")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-histmarginal-1-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-histmarginal-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.20　$Y$ 的边际分布。]]
 ]
@@ -1426,7 +1426,7 @@ lines(p_seq, densPostTheory, type = "l", lwd = 3)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-densityposterior-1-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-densityposterior-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.21　只选取分布中满足 $Y = 40$ 的那些值，就得到 $p$ 的后验分布。直方图（绿色）显示了后验分布的模拟值，曲线则是具有理论参数的 Beta 分布的密度。]]
 ]
@@ -1490,7 +1490,7 @@ abline(a = 0, b = 1, col = "blue")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-qqplotbeta-1-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-qqplotbeta-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.22　我们的蒙特卡洛样本 #raw("pPostMC");（来自理论分布）与模拟样本 #raw("pPostEmp"); 的分位数-分位数（QQ）图。我们也可以用类似的方法，把这两个分布中的任何一个与理论分布函数 #raw("pbeta(., 90, 610)"); 进行比较。如果曲线落在直线 $y = x$ 上，就表明二者吻合良好。在尾部存在一些随机差异。]]
 ]
@@ -1589,7 +1589,7 @@ quantile(mcPost2, c(0.025, 0.975))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/DESeq2-Prediction-Interval.png", width: 72%))
+  #align(center, image("../figures/ch02/DESeq2-Prediction-Interval.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.23　#raw("Love et al. ( 2014 )"); 中的一个例子展示了绿色基因和紫红色基因的似然（实线，已缩放使其积分为 1）与后验（虚线），以及先验（黑色实线）：由于紫红色基因的离散程度更高，其似然更宽、峰更平缓（表明信息量更少），因此先验对其后验的影响比绿色基因更大。绿色基因后验在最大值处曲率更强，这意味着其 MAP 对数倍数变化（LFC）估计所报告的标准误更小（水平误差条）。]]
 ]
@@ -1724,7 +1724,7 @@ distplot(numMatches, type = "poisson")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-poissonness-1.png", height: 13cm))
+  #align(center, image("../figures/ch02/fig-poissonness-1.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.24　对序列 #raw("Ecoli$NC_010473"); 上基序计数的泊松模型的评估。]]
 ]
@@ -1760,7 +1760,7 @@ expplot(width(betweenmotifs), rate = 1/mean(width(betweenmotifs)),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-expplotdata-1-1.png", height: 10cm))
+  #align(center, image("../figures/ch02/fig-expplotdata-1-1.svg", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.25　基序间隔对指数分布（黑线）拟合情况的评估。]]
 ]
@@ -1851,7 +1851,7 @@ plotTracks(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-freqandbayes-ideo-1.png", width: 52%))
+  #align(center, image("../figures/ch02/fig-freqandbayes-ideo-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.26　用 #strong[#link("https://bioconductor.org/packages/Gviz/")[Gviz];]; 绘制的 8 号染色体选定区域内 CpG 位置图。]]
 ]
@@ -2086,7 +2086,7 @@ plot(h2, col = rgb(1, 0, 0, 1/4), add = TRUE)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-ScoreMixture-1-1.png", height: 10cm))
+  #align(center, image("../figures/ch02/fig-ScoreMixture-1-1.svg", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.27　由函数 #raw("generateRandomScores"); 生成的 CpG 岛与非 CpG 岛分数。这是我们遇到的第一个#strong[混合];的例子。我们将在第 4 章中重新讨论混合模型。]]
 ]
@@ -2287,7 +2287,7 @@ plot(x = seq_along(gc), y = gc, type = "l")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-SlidingGC-1-1.png", width: 72%))
+  #align(center, image("../figures/ch02/fig-SlidingGC-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.28　#emph[Staphylococcus Aureus]; 基因组序列 364 沿序列的 GC 含量。]]
 ]
@@ -2304,7 +2304,7 @@ lines(lowess(x = seq_along(gc), y = gc, f = 0.2), col = 2)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-SmoothSlidingGC-1-1.png", width: 72%))
+  #align(center, image("../figures/ch02/fig-SmoothSlidingGC-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.29　与图 2.28 类似，但做了平滑处理。]]
 ]
@@ -2342,7 +2342,7 @@ ggplot(dfbetas) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch02/fig-histobeta4-1-1.png", width: 72%))
+  #align(center, image("../figures/ch02/fig-histobeta4-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2.30　不同参数取值下的 Beta 密度曲线。]]
 ]

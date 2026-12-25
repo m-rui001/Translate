@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《使用 R 的机器学习与深度学习超参数调优：实用指南》中文译本
 //  Hyperparameter Tuning for Machine and Deep Learning with R:
@@ -33,7 +34,12 @@
 
 // ---------- 页眉：章名 ----------
 #let running-header() = context {
-  let hs = query(heading.where(level: 1).before(here()))
+  // 章首页也属于该章：优先取当前页开始的一级标题，否则取之前最近的一章。
+  let pg = here().page()
+  let all = query(heading.where(level: 1))
+  let on-page = all.filter(h => h.location().page() == pg)
+  let before = query(heading.where(level: 1).before(here()))
+  let hs = if on-page.len() > 0 { on-page } else { before }
   if hs.len() > 0 {
     let name = hs.last().body
     set text(size: 8pt, fill: luma(105))

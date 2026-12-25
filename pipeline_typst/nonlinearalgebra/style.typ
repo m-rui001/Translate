@@ -35,15 +35,15 @@
     #set par(first-line-indent: 0pt, justify: false)
     #align(center, text(size: 17pt, weight: "bold", it.body))
   ]
-  show heading.where(level: 2): it => block(above: 1.05em, below: 0.55em)[
+  show heading.where(level: 2): it => block(above: 1.05em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 13pt, weight: "bold")[#context counter(heading).display(it.numbering)　#it.body]
   ]
-  show heading.where(level: 2, numbering: none): it => block(above: 1.05em, below: 0.55em)[
+  show heading.where(level: 2, numbering: none): it => block(above: 1.05em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 13pt, weight: "bold")[#it.body]
   ]
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 11.4pt, weight: "bold")[#context counter(heading).display(it.numbering)　#it.body]
   ]
@@ -97,7 +97,7 @@
 ]
 
 // 无编号小标题
-#let subhead(body) = block(above: 0.85em, below: 0.3em)[
+#let subhead(body) = block(above: 0.85em, below: 0.8em)[
   #set par(first-line-indent: 0pt, justify: false)
   #text(weight: "bold", size: 10.6pt, fill: rgb("#2d4a63"))[#body]
 ]

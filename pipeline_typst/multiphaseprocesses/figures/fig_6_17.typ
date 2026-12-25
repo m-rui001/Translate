@@ -17,7 +17,7 @@
 // 画布尺寸按原图比例：696 : 561，宽 24 cm
 #let u = 24 / 696
 #set page(width: 24cm, height: 561 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 25pt, fill: rgb("#221F20"), lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 13.61pt, fill: rgb("#221F20"), lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -109,25 +109,25 @@
 
   // --- 纵轴刻度文字（右对齐） ---
   for (v, lab) in ((1.0, "1"), (0.8, "0.8"), (0.6, "0.6"), (0.4, "0.4"), (0.2, "0.2"), (0.0, "0")) {
-    draw.content(P(98, Y(v)), text(size: 25pt, lab), anchor: "east")
+    draw.content(P(98, Y(v)), text(size: 13.61pt, lab), anchor: "east")
   }
 
   // --- 纵轴标题（逆时针旋转 90°，居中于坐标框高度） ---
   draw.content(
     P(24.5, (y-top + y-bot) / 2),
-    rotate(-90deg, reflow: true, text(size: 25pt)[Scaled recourse variable [-]]),
+    rotate(-90deg, reflow: true, text(size: 13.61pt)[Scaled recourse variable [-]]),
     anchor: "center",
   )
 
   // --- 横轴刻度标签（顺时针倾斜 30°） ---
   // T_Reac
-  xlabel(xs.at(0), text(size: 23pt)[T#sub[Reac]], dx: -10.5)
+  xlabel(xs.at(0), text(size: 12.53pt)[T#sub[反应]], dx: -10.5)
   // p_H2
-  xlabel(xs.at(1), text(size: 23pt)[p#sub[H2]], dx: -4)
+  xlabel(xs.at(1), text(size: 12.53pt)[p#sub[H2]], dx: -4)
   // p_CO
-  xlabel(xs.at(2), text(size: 23pt)[p#sub[CO]], dx: -5)
+  xlabel(xs.at(2), text(size: 12.53pt)[p#sub[CO]], dx: -5)
   // W_MeOH / W_DDC（分式：上下两行 + 分数线）
-  xlabel(xs.at(3), text(size: 22pt)[
+  xlabel(xs.at(3), text(size: 11.98pt)[
     #grid(
       columns: 1,
       align: center,
@@ -138,7 +138,7 @@
     )
   ], dx: -34)
   // T_Dec
-  xlabel(xs.at(4), text(size: 23pt)[T#sub[Dec]], dx: -7)
+  xlabel(xs.at(4), text(size: 12.53pt)[T#sub[Dec]], dx: -7)
   // c_Cat
-  xlabel(xs.at(5), text(size: 23pt)[c#sub[Cat]], dx: -3)
+  xlabel(xs.at(5), text(size: 12.53pt)[c#sub[催化剂]], dx: -3)
 })

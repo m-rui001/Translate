@@ -166,7 +166,7 @@
   // 上图纵轴标题（两行，逆时针旋转 90°）
   // 第一行：Normalized sedimentation
   draw.content(P(26, 165), angle: 90deg,
-    text(size: 14pt, fill: c-ink)[Normalized sedimentation])
+    text(size: 14pt, fill: c-ink)[归一化沉降])
   // 第二行：velocity v_p / v_{p,St} [-]
   draw.content(P(62, 165), angle: 90deg,
     text(size: 14pt, fill: c-ink)[
@@ -221,7 +221,7 @@
   // 右轴标题（逆时针旋转 90°）：Surface coverage Φ = I / I_max [-]
   draw.content(P(826, 584), angle: 90deg,
     text(size: 14pt, fill: c-ink)[
-      Surface coverage #math.equation(block: false, $Phi = I \/ I_("max")$) [−]
+      Surface coverage #math.equation(block: false, $Phi = I \/ I_("最大限度")$) [−]
     ])
 
   // 横轴标题（位于刻度标签下方，居中）
@@ -238,13 +238,13 @@
   draw.rect(P(182, 604), P(514, 802),
     radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.6pt))
   // 体系与表面活性剂信息
-  draw.content(P(186, 631), text(size: 14pt, fill: c-ink)[1-octanol/water], anchor: "west")
+  draw.content(P(186, 631), text(size: 14pt, fill: c-ink)[1-辛醇/水], anchor: "west")
   draw.content(P(182, 665), text(size: 14pt, fill: c-ink)[TX-100], anchor: "west")
   draw.content(P(182, 698),
     text(size: 14pt, fill: c-ink)[#emph[d]#sub[p] = 2.0 mm], anchor: "west")
   // 线型说明：fluid particle（黑实线）/ solid particle（红实线）
   draw.line(P(182, 742), P(225, 742), stroke: stroke(paint: c-ink, thickness: 2.4pt))
-  draw.content(P(254, 742), text(size: 14pt, fill: c-ink)[fluid particle], anchor: "west")
+  draw.content(P(254, 742), text(size: 14pt, fill: c-ink)[流体颗粒], anchor: "west")
   draw.line(P(182, 784), P(225, 784), stroke: stroke(paint: c-red, thickness: 2.2pt))
-  draw.content(P(254, 784), text(size: 14pt, fill: c-ink)[solid particle], anchor: "west")
+  draw.content(P(254, 784), text(size: 14pt, fill: c-ink)[固体颗粒], anchor: "west")
 })

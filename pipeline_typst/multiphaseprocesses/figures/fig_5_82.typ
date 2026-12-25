@@ -6,7 +6,7 @@
 //       三条曲线：Oil（黄）、Mix（灰）、Water（蓝）；
 // 下图：温度（°C）随操作时间的变化：Settler（黑实线）、Reactor（红虚线）；
 // 两幅图中均以竖直虚线标出两个时刻：
-//       "Start Recycle"（t ≈ 1.9 h）与 "Start Continuous Operation"（t ≈ 14.0 h）。
+//       "开始回收"（t ≈ 1.9 h）与 "开始连续运行"（t ≈ 14.0 h）。
 // 数据从原图逐段量取，用折线（阶跃 + 水平段）还原。
 // 所有坐标均为原图像素值（左上原点，y 向下），由 P(x, y) 换算到画布。
 // =====================================================================
@@ -93,7 +93,8 @@
       let v = i * 100
       let y = Y1(v)
       draw.line(P(104, y), P(111, y), stroke: frame-stroke)
-      tick-label(99, y, str(v), anchor: "east")
+      // 原图上面板纵轴刻度数字为竖排（自下而上），与下面板不同
+      txt(86, y, str(v), size: 9pt, rot: -90deg)
     }
     // x 轴刻度（0..70，步长 10）
     for i in range(8) {
@@ -103,8 +104,8 @@
       tick-label(x, 299, str(t))
     }
     // 轴标题
-    txt(30, 151, $upright("Recycle")^"Rec" \/ "g" \/ "h"$, size: 10pt, rot: -90deg)
-    txt(491, 336, [Operation Time / h], size: 10.5pt)
+    txt(30, 151, $upright("循环")^"Rec" \/ "g" \/ "h"$, size: 10pt, rot: -90deg)
+    txt(491, 336, [运行时间/h], size: 10.5pt)
 
     // 浅灰网格线（原图内部网格）
     for i in range(1, 7) {
@@ -119,16 +120,18 @@
     draw.line(P(132, 21), P(132, 281), stroke: dash-v)
     draw.line(P(263, 21), P(263, 281), stroke: dash-v)
     // 标注文字
-    txt(157, 103, [Start])
-    txt(157, 126, [Recycle])
-    txt(325, 103, [Start Continuous])
-    txt(322, 126, [Operation])
+    txt(157, 103, [启动])
+    txt(157, 126, [循环])
+    txt(325, 103, [开始连续运行])
+    txt(322, 126, [操作])
 
     // --- 曲线：Mix（灰，最上方） ---
+    // 原图 Mix 在 t≈0.7 先冲到 325 的窄脉冲，随后回落至 260 保持到 t≈2.0，
+    // 再于 2.0/3.0 两级台阶升至 315/335，之后缓慢升至 ~342 平台
     let mix-pts = (
-      (0.7, 0), (0.7, 250), (1.4, 250), (1.4, 262), (1.9, 300), (2.2, 335),
-      (2.9, 343), (6.0, 345), (8.2, 347), (12.0, 346), (14.0, 338),
-      (20, 337.5), (55, 339), (62, 341), (64, 342), (70, 342),
+      (0.6, 0), (0.6, 325), (0.8, 325), (0.8, 260), (1.95, 260), (1.95, 315),
+      (2.95, 315), (2.95, 335), (4.0, 337), (5.5, 342), (8.0, 345), (12.0, 345),
+      (13.8, 340), (14.0, 336), (20, 336), (55, 339), (62, 341), (64, 342), (70, 342),
     )
     curve(mix-pts, Y1, curve-stroke(c-mix))
     // --- 曲线：Water（蓝） ---
@@ -148,9 +151,9 @@
 
     // 图例
     legend(262, 225, 716, 265, (
-      (268, 349, c-oil, [Oil], false),
-      (406, 487, c-mix, [Mix], false),
-      (554, 635, c-wat, [Water], false),
+      (268, 349, c-oil, [油相], false),
+      (406, 487, c-mix, [混合相], false),
+      (554, 635, c-wat, [水], false),
     ))
   }
 
@@ -172,8 +175,8 @@
       draw.line(P(x, 663), P(x, 670), stroke: frame-stroke)
       tick-label(x, 681, str(t))
     }
-    txt(30, 533, [Temperature / °C], size: 10pt, rot: -90deg)
-    txt(491, 718, [Operation Time / h], size: 10.5pt)
+    txt(30, 533, [温度 / °C], size: 10pt, rot: -90deg)
+    txt(491, 718, [运行时间/h], size: 10.5pt)
 
     // 浅灰网格线（原图内部网格）
     for i in range(1, 7) {
@@ -187,10 +190,10 @@
     // 两个时刻的竖直虚线
     draw.line(P(133, 403), P(133, 663), stroke: dash-v)
     draw.line(P(264, 403), P(264, 663), stroke: dash-v)
-    txt(157, 538, [Start])
-    txt(157, 561, [Recycle])
-    txt(325, 538, [Start Continuous])
-    txt(322, 561, [Operation])
+    txt(157, 538, [启动])
+    txt(157, 561, [循环])
+    txt(325, 538, [开始连续运行])
+    txt(322, 561, [操作])
 
     // --- Settler（黑实线）：阶跃式降温，最终稳定在 72.4 °C ---
     let set-pts = (
@@ -208,8 +211,8 @@
 
     // 图例
     legend(311, 419, 673, 459, (
-      (318, 399, c-ink, [Settler], false),
-      (476, 557, c-red, [Reactor], true),
+      (318, 399, c-ink, [沉降器], false),
+      (476, 557, c-red, [反应器], true),
     ))
   }
 })

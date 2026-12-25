@@ -128,7 +128,7 @@
   let lh = 26
   let ltext-x = 948
   let legend-items = (
-    (yt: 77,   col: c-gray,   dash: true,  lab: [Y#sub[byproducts]]),
+    (yt: 77,   col: c-gray,   dash: true,  lab: [Y#sub[副产品]]),
     (yt: 156,  col: c-yellow, dash: false, lab: [Y#sub[iso-1]]),
     (yt: 234,  col: c-red,    dash: false, lab: [Y#sub[iso-(2+3+4)]]),
     (yt: 313,  col: c-dark,   dash: false, lab: [Y#sub[5]]),

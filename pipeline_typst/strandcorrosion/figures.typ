@@ -250,18 +250,44 @@
 // 图 2.7 相同腐蚀损失下不同损失截面的突变程度
 // ============================================================
 #let fig_2_7() = canvas({
-  // 左：突变剧烈（深而窄的缺口）
-  circle((1.5, 1.7), radius: 1.15, stroke: 0.9pt + ink, fill: palegray)
-  // 缺口（白色覆盖）
-  line((1.15, 2.85), (1.85, 2.85), (1.62, 1.55), (1.45, 1.6), close: true, fill: white, stroke: 0.8pt + ink)
-  arr((2.75, 2.35), (1.68, 2.15), thick: 0.6pt)
-  t(3.35, 2.35, [突变剧烈], size: 8.2pt)
-  // 右：突变平缓（浅而宽的缺口）
-  circle((6.4, 1.7), radius: 1.15, stroke: 0.9pt + ink, fill: palegray)
-  arc((6.4, 1.7), start: 35deg, stop: 145deg, radius: 1.15, stroke: 0.8pt + ink, fill: white, close: true)
-  arr((7.9, 2.65), (7.25, 2.3), thick: 0.6pt)
-  t(8.7, 2.65, [突变平缓], size: 8.2pt)
+  // 左：突变剧烈——深而窄的 V 形蚀坑（与右图损失面积近似相等）
+  let (cx, cy, r) = (1.55, 1.55, 1.15)
+  let a1 = 78deg
+  let a2 = 102deg
+  let pts = ()
+  for k in range(0, 69) {
+    let a = a1 - k * 5deg
+    pts.push((cx + r * calc.cos(a), cy + r * calc.sin(a)))
+  }
+  pts.push((cx, cy + 0.12))
+  line(..pts, close: true, fill: palegray, stroke: 0.9pt + ink)
+  arr((3.25, 2.38), (1.72, 2.16), thick: 0.6pt)
+  t(3.35, 2.38, [突变剧烈], size: 8.4pt, anchor: "west")
+
+  // 右：突变平缓——浅而宽的弧形蚀坑（损失面积与左图近似相等）
+  let (cx2, cy2, r2) = (6.35, 1.55, 1.15)
+  let b1 = 52deg
+  let b2 = 128deg
+  let pts2 = ()
+  for k in range(0, 53) {
+    let a = b1 - k * 5deg
+    pts2.push((cx2 + r2 * calc.cos(a), cy2 + r2 * calc.sin(a)))
+  }
+  let xl = cx2 + r2 * calc.cos(b2)
+  let xr = cx2 + r2 * calc.cos(b1)
+  let yt = cy2 + r2 * calc.sin(b1)
+  let depth = 0.22
+  for k in range(0, 21) {
+    let u = k / 20
+    let x = xl + (xr - xl) * u
+    let y = yt - depth * 4 * u * (1 - u)
+    pts2.push((x, y))
+  }
+  line(..pts2, close: true, fill: palegray, stroke: 0.9pt + ink)
+  arr((8.25, 2.64), (6.98, 2.36), thick: 0.6pt)
+  t(8.35, 2.64, [突变平缓], size: 8.4pt, anchor: "west")
 })
+
 
 // ============================================================
 // 图 3.15 预应力混凝土中应力分布示意图
@@ -426,20 +452,76 @@
 // ============================================================
 #let fig_3_20() = canvas({
   // (a) 单根外丝
-  circle((1.7, 1.8), radius: 1.05, stroke: 0.8pt + ink, fill: luma(205))
-  circle((1.7, 1.8), radius: 0.12, fill: ink, stroke: none)
-  t(1.7, 3.05, [$r_0$], size: 8.4pt)
-  t(1.7, 0.35, [(a) 单根外丝], size: 8.6pt)
-  // (b) 腐蚀产物增量面积 S1、S2
-  circle((5.7, 1.5), radius: 1.05, stroke: 0.8pt + ink, fill: luma(215))
-  circle((6.7, 2.45), radius: 1.35, stroke: 0.8pt + ink, fill: none)
-  // 交汇切线大致示意
-  line((5.0, 2.25), (7.6, 3.45), stroke: (paint: red, thickness: 0.7pt, dash: "dashed"))
-  circle((5.7, 1.5), radius: 0.1, fill: ink, stroke: none)
-  circle((6.7, 2.45), radius: 0.1, fill: ink, stroke: none)
-  t(5.35, 1.85, [$r_0$], size: 8.0pt)
-  t(7.15, 2.65, [$r_c$], size: 8.0pt)
-  t(6.15, 3.45, [$S_1$], size: 8.0pt, fill: red)
-  t(7.65, 1.55, [$S_2$], size: 8.0pt, fill: red)
-  t(5.7, 0.35, [(b) 腐蚀产物增量面积], size: 8.6pt)
+  circle((1.5, 0.95), radius: 1.0, stroke: 0.8pt + ink, fill: luma(205))
+  circle((1.5, 0.95), radius: 0.11, fill: ink, stroke: none)
+  t(1.5, 2.08, [$r_0$], size: 8.4pt)
+  t(1.5, -0.78, [(a) 单根外丝], size: 8.6pt)
+
+  // (b) 按式 (3.28)–(3.30) 的几何：r0 = 1，rc = 1.35，两圆圆心均在径向轴上，
+  // 切线 OA 与径向轴成 30°（斜率 1/√3），分别切小圆于 x = 1.5 r0、切大圆于 x = 1.5 rc。
+  let ox = 3.05
+  let cy = 0.95
+  let r0 = 1.0
+  let rc = 1.35
+  let x0 = ox + 2 * r0
+  let xc = ox + 2 * rc
+  let x1 = ox + 1.5 * r0
+  let x2 = ox + 1.5 * rc
+  let x3 = ox + 3 * r0
+  let x4 = ox + 3 * rc
+
+  // 径向轴（O 为钢绞线中心）
+  line((ox, cy), (ox + 4.42, cy), stroke: 0.5pt + luma(120))
+
+  // S1：切线 OA 与小圆上弧之间的狭长区域
+  let s1 = ()
+  let n = 24
+  for k in range(0, n + 1) {
+    let x = x1 + (x2 - x1) * k / n
+    s1.push((x, cy + (x - ox) / calc.sqrt(3)))
+  }
+  for k in range(0, n + 1) {
+    let x = x2 - (x2 - x1) * k / n
+    s1.push((x, cy + calc.sqrt(r0 * r0 - (x - x0) * (x - x0))))
+  }
+  line(..s1, close: true, fill: rgb("#f3cbb4"), stroke: none)
+
+  // S2：大圆与小圆之间（x≥1.5rc）以及大圆右侧到 x=3rc 的增量区域
+  let s2 = ()
+  for k in range(0, 41) {
+    let x = x2 + (x4 - x2) * k / 40
+    s2.push((x, cy + calc.sqrt(calc.max(0, rc * rc - (x - xc) * (x - xc)))))
+  }
+  line((x4, cy), (x3, cy), stroke: none)
+  s2.push((x4, cy))
+  s2.push((x3, cy))
+  for k in range(1, 21) {
+    let x = x3 - (x3 - x2) * k / 20
+    s2.push((x, cy + calc.sqrt(r0 * r0 - (x - x0) * (x - x0))))
+  }
+  line(..s2, close: true, fill: rgb("#f3cbb4"), stroke: none)
+
+  // 小圆（原外丝）与大圆（含腐蚀产物外丝）
+  circle((x0, cy), radius: r0, stroke: 0.8pt + ink, fill: luma(215))
+  circle((xc, cy), radius: rc, stroke: 0.8pt + ink, fill: none)
+  circle((x0, cy), radius: 0.09, fill: ink, stroke: none)
+  circle((xc, cy), radius: 0.09, fill: ink, stroke: none)
+
+  // 切线 OA（虚线）
+  let A = (x2, cy + (x2 - ox) / calc.sqrt(3))
+  line((ox, cy), A, stroke: (paint: red, thickness: 0.75pt, dash: "dashed"))
+  circle((ox, cy), radius: 0.08, fill: ink, stroke: none)
+  t(ox - 0.16, cy - 0.08, [$O$], size: 8.2pt, anchor: "east")
+  t(A.at(0) + 0.12, A.at(1) + 0.08, [$A$], size: 8.2pt, anchor: "west")
+
+  // 半径标注
+  t(x0 - 0.55, cy - 0.28, [$r_0$], size: 8.2pt)
+  t(xc + 0.85, cy - 0.28, [$r_c$], size: 8.2pt)
+
+  // S1、S2 标注
+  t(4.35, 2.34, [$S_1$], size: 8.6pt, fill: red)
+  line((4.52, 2.26), (4.82, 1.97), stroke: 0.5pt + red)
+  t(6.78, 1.46, [$S_2$], size: 8.6pt, fill: red)
+  t(5.15, -0.78, [(b) 腐蚀产物增量面积], size: 8.6pt)
 })
+

@@ -1,0 +1,13 @@
+// 代码截图矢量化：由原图像素坐标 + 转录文本逐字着色生成（非位图）
+#set page(width: 322.920pt, height: 36.000pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 9pt, fill: rgb("#003a4f"))
+#set par(justify: false, leading: 0pt)
+
+// line 1
+#place(top + left, dx: 5.465pt, dy: 1.080pt)[#block(width: 1000pt)[#text(size: 7.274pt)[#text(fill: rgb("#000000"), "[1]")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "304")#text(fill: rgb("#003a4f"), " -")#text(fill: rgb("#000000"), "3534.304")]]]
+// line 2
+#place(top + left, dx: 5.465pt, dy: 10.080pt)[#block(width: 1000pt)[#text(size: 7.274pt)[#text(fill: rgb("#000000"), "[8]")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.304")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "305")#text(fill: rgb("#003a4f"), " -")#text(fill: rgb("#000000"), "3534.305")]]]
+// line 3
+#place(top + left, dx: 1.145pt, dy: 19.440pt)[#block(width: 1000pt)[#text(size: 7.273pt)[#text(fill: rgb("#000000"), "[15]")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.305")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.306")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.308")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.310")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.332")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.335")#text(fill: rgb("#003a4f"), " -")#text(fill: rgb("#000000"), "3534.335")]]]
+// line 4
+#place(top + left, dx: 1.146pt, dy: 28.440pt)[#block(width: 1000pt)[#text(size: 7.263pt)[#text(fill: rgb("#000000"), "[22]")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.335")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.336")#text(fill: rgb("#003a4f"), " -")#text(fill: rgb("#000000"), "3534")#text(fill: rgb("#5e5e5e"), ".")#text(fill: rgb("#000000"), "337")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "-3534.337")]]]

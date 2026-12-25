@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // ============================================================
 //  《用 Python 学渗流理论》中文译本 —— 主文件

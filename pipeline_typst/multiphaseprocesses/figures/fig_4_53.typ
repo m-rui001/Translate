@@ -99,16 +99,16 @@
 
   // 图例框（覆盖在坐标区右上）
   draw.rect(P(311, 79), P(508, 330), radius: 9 * u, fill: white, stroke: stroke(paint: ink, thickness: lw(2.0)))
-  let leg-lines = ("water/1-dodecene", "Marlipal 24/70", "PADA", "α = 0.5", "γ = 0.075", "T = 80 °C")
+  let leg-lines = ("water/1-dodecene", "马里帕尔 24/70", "PADA", "α = 0.5", "γ = 0.075", "T = 80 °C")
   for (i, t) in leg-lines.enumerate() {
     draw.content(P(326, 97 + i * 18), text(size: 9.5pt, t), anchor: "west")
   }
   sq(341, 241, orange, s: 12)
-  draw.content(P(382, 241), text(size: 9.5pt)[org. Phase], anchor: "west")
+  draw.content(P(382, 241), text(size: 9.5pt)[有机相], anchor: "west")
   tri(341, 272, grey, s: 14)
-  draw.content(P(382, 272), text(size: 9.5pt)[bic. Phase], anchor: "west")
+  draw.content(P(382, 272), text(size: 9.5pt)[双连续相], anchor: "west")
   ci(341, 300, cyan, s: 11)
-  draw.content(P(382, 300), text(size: 9.5pt)[aq. Phase], anchor: "west")
+  draw.content(P(382, 300), text(size: 9.5pt)[水相], anchor: "west")
 
   // =====================================================================
   // (b) 右图：扩散系数（上）与黏度（下）
@@ -164,13 +164,13 @@
   // ---- 中间图例框 ----
   draw.rect(P(645, 304), P(1040, 363), fill: white, stroke: stroke(paint: ink, thickness: lw(2.0)))
   draw.circle(P(668, 319), radius: 7 * u, fill: ink, stroke: none)
-  draw.content(P(683, 319), text(size: 9.5pt)[PADA in bic. phase], anchor: "west")
+  draw.content(P(683, 319), text(size: 9.5pt)[双相中的PADA], anchor: "west")
   tri(862, 319, ink, s: 14)
-  draw.content(P(880, 319), text(size: 9.5pt)[Viscosity], anchor: "west")
+  draw.content(P(880, 319), text(size: 9.5pt)[黏度], anchor: "west")
   ci(668, 348, white, s: 14, open: true)
-  draw.content(P(683, 348), text(size: 9.5pt)[PADA in 1-dodecene], anchor: "west")
+  draw.content(P(683, 348), text(size: 9.5pt)[1-十二烯中的PADA], anchor: "west")
   dia(862, 348, s: 13)
-  draw.content(P(880, 348), text(size: 9.5pt)[PADA in water], anchor: "west")
+  draw.content(P(880, 348), text(size: 9.5pt)[水中的PADA], anchor: "west")
 
   // ---- 下图：黏度 ----
   // 坐标框 (645,370)–(1040,450)；y: 0 在 450，1 在 420，2 在 389

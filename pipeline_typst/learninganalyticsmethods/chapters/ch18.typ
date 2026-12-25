@@ -275,7 +275,7 @@ ena.plot(set.ena, title = "FirstGame mean plot") |>
 ```
 ]
 
-#imgfig("1", [FirstGame 组的 ENA 平均网络], "figures/ch18_01.png", width: 80%)
+#imgfig("1", [FirstGame 组的 ENA 平均网络], "figures/ch18_01.svg", width: 80%)
 
 把 SecondGame 平均网络颜色设为蓝色（图 2）：
 
@@ -286,7 +286,7 @@ ena.plot(set.ena, title = "SecondGame mean plot") |>
 ```
 ]
 
-#imgfig("2", [SecondGame 组的 ENA 平均网络], "figures/ch18_02.png", width: 80%)
+#imgfig("2", [SecondGame 组的 ENA 平均网络], "figures/ch18_02.svg", width: 80%)
 
 从两张网络可视化中可以看到，它们的节点位置完全相同。来自同一模型的所有 ENA 网络具有相同节点位置，这由优化程序决定，该程序试图放置节点，使每个单元网络的质心与降维空间中 ENA 点的位置重合。
 
@@ -309,7 +309,7 @@ ena.plot(set.ena, title = "Subtracted: FirstGame (red) - SecondGame (blue)") |>
 ```
 ]
 
-#imgfig("3", [FirstGame（红）与 SecondGame（蓝）的 ENA 相减平均网络], "figures/ch18_03.png", width: 80%)
+#imgfig("3", [FirstGame（红）与 SecondGame（蓝）的 ENA 相减平均网络], "figures/ch18_03.svg", width: 80%)
 
 这里，相减网络表明平均而言，FirstGame 条件（红）的学生与 `Technical.Constraints` 和 `Collaboration` 建立更多连接，而 SecondGame 条件（蓝）的学生与 `Design.Reasoning` 和 `Performance.Parameters` 建立更多连接。这是因为具有更多工程设计实践经验的学生不必花那么多时间和精力管理协作过程和学习问题空间的基本技术要素，而相对更多地关注更复杂的分析和设计推理任务。
 
@@ -336,15 +336,15 @@ ena.plot(set.ena, title = "points (dots),mean point (square),and confidence inte
 ```
 ]
 
-#imgfig("4", [FirstGame ENA 点（圆点）、均值点（方块）与置信区间（箱）], "figures/ch18_04.png", width: 74%)
+#imgfig("4", [FirstGame ENA 点（圆点）、均值点（方块）与置信区间（箱）], "figures/ch18_04.svg", width: 74%)
 
 #codeimg("code/ch18_03.png")
 
-#imgfig("5", [FirstGame ENA 平均网络及点], "figures/ch18_05.png", width: 80%)
+#imgfig("5", [FirstGame ENA 平均网络及点], "figures/ch18_05.svg", width: 80%)
 
-#imgfig("6", [SecondGame ENA 点（圆点）、均值点（方块）与置信区间（箱）], "figures/ch18_06.png", width: 74%)
+#imgfig("6", [SecondGame ENA 点（圆点）、均值点（方块）与置信区间（箱）], "figures/ch18_06.svg", width: 74%)
 
-#imgfig("7", [SecondGame ENA 平均网络及点], "figures/ch18_07.png", width: 80%)
+#imgfig("7", [SecondGame ENA 平均网络及点], "figures/ch18_07.svg", width: 80%)
 
 然后对 SecondGame 条件做同样操作：
 
@@ -356,7 +356,7 @@ ena.plot(set.ena, title = "points (dots),mean point (square),and confidence inte
 ```
 ]
 
-#imgfig("8", [FirstGame（蓝）与 SecondGame（红）的 ENA 相减平均网络], "figures/ch18_08.png", width: 80%)
+#imgfig("8", [FirstGame（蓝）与 SecondGame（红）的 ENA 相减平均网络], "figures/ch18_08.svg", width: 80%)
 
 最后对相减也做同样操作。注意大多数红点（FirstGame）位于空间左侧，蓝点（SecondGame）大多位于空间右侧，这与平均网络中的线权重分布一致：FirstGame 单元与空间左侧节点建立相对更多连接，而 SecondGame 单元与空间右侧节点建立相对更多连接。节点位置使维度的解释成为可能，从而解释 ENA 点的位置。
 
@@ -393,9 +393,9 @@ ena.plot(set.ena, title = "Individual network: SecondGame.samuel o") |>
 ```
 ]
 
-#imgfig("9", [FirstGame 一名学生的 ENA 网络及其相应 ENA 点], "figures/ch18_09.png", width: 80%)
+#imgfig("9", [FirstGame 一名学生的 ENA 网络及其相应 ENA 点], "figures/ch18_09.svg", width: 80%)
 
-#imgfig("10", [SecondGame 一名学生的 ENA 网络及其相应 ENA 点], "figures/ch18_10.png", width: 80%)
+#imgfig("10", [SecondGame 一名学生的 ENA 网络及其相应 ENA 点], "figures/ch18_10.svg", width: 80%)
 
 为视觉分析两个体网络之间的差异，绘制其相减网络（图 11）：
 
@@ -408,7 +408,7 @@ ena.plot(set.ena, title = "Subtracted network") |>
 ```
 ]
 
-#imgfig("11", [显示 FirstGame 一名学生（红）与 SecondGame 另一名学生（蓝）差异的 ENA 相减网络], "figures/ch18_11.png", width: 78%)
+#imgfig("11", [显示 FirstGame 一名学生（红）与 SecondGame 另一名学生（蓝）差异的 ENA 相减网络], "figures/ch18_11.svg", width: 78%)
 
 在这个单元级相减网络中，单元 A（红）与 `Technical.Constraints`、`Data` 和 `Collaboration` 等编码建立相对更多连接，而单元 B（蓝）与 `Design.Reasoning` 和 `Performance.Parameters` 建立相对更多连接。
 
@@ -516,11 +516,11 @@ ena.plot(set.ena, title = "Individual network: SecondGame.samuel o") |>
 ```
 ]
 
-#imgfig("12", [SecondGame 中 Samuel O 的 ENA 网络], "figures/ch18_12.png", width: 78%)
+#imgfig("12", [SecondGame 中 Samuel O 的 ENA 网络], "figures/ch18_12.svg", width: 78%)
 
 为此，使用 `view()` 函数并指定所需参数，这将在 Viewer 面板中激活一个窗口。若太小不便阅读，可点击“Show in new window”按钮在浏览器中查看。在 Viewer 面板中，把光标悬停在任意粗体行上，会出现大小为 7 行的矩形，表示大小为 7 的移动诗节窗口中参照行（粗体行）及其前 6 行。`Technical.Constraints` 列和 `Design.Reasoning` 列中的 1 和 0 显示连接发生的位置（图 13）。
 
-#imgfig("13", [`view()` 函数结果截图。高亮行表示同一诗节窗口内的行], "figures/ch18_13.png", width: 86%)
+#imgfig("13", [`view()` 函数结果截图。高亮行表示同一诗节窗口内的行], "figures/ch18_13.svg", width: 86%)
 
 例如，第 2477 行 Samuel 分享了他关于“注意（一个）设备如何相对于其他设备得分”的 \[Design.Reasoning\]，以回应 Casey 在第 2476 行关于 \[Performance.Parameters\]“没有一个来源/传感器能在每个方面都最好，所以我们必须牺牲某些属性”的说法，以及 Jackson 在第 2475 行关于安全作为 \[Performance.Parameters\] 之一的说法：“当涉及不同属性时，我认为每个都各有其重要性，但我认为安全是最重要的之一”。这是 `Performance.Parameters` 与 `Design.Reasoning` 之间连接的一个定性示例。
 
@@ -737,7 +737,7 @@ ona:::plot.ena.ordered.set(set.ona, title = "FirstGame (red) mean network") |>
 ```
 ]
 
-#imgfig("14", [FirstGame 组的 ONA 平均网络], "figures/ch18_14.png", width: 80%)
+#imgfig("14", [FirstGame 组的 ONA 平均网络], "figures/ch18_14.svg", width: 80%)
 
 由于这是本章第一个 ONA 网络可视化，我们简要解释如何阅读 ONA 网络。*节点大小*：在 ONA 中，节点大小正比于该编码在数据中作为对其他编码响应的出现次数，节点越大表示响应越多。例如，在该图中，FirstGame 条件的学生最频繁地以关于 `Technical.Constraints` 的话语作出响应。*自连接*：每个节点内圆圈的颜色和饱和度正比于该编码的自连接次数，即编码既是学生响应的对象又是响应内容的情况；更大、更饱和的有色圆圈反映具有更频繁自连接的编码。*边*：注意与大多数使用箭头或矛头指示方向的有向网络可视化不同，ONA 使用“广播”模型，连接的来源（学生响应的对象）放在三角形顶点侧，连接的目的地（学生响应的内容）放在其底边侧。*边上的箭头*：箭头指向连接方向。任意一对节点之间，若存在双向连接，箭头只出现在连接较强的一侧。这有助于区分连接强度相近的边，例如 `Technical.Constraints` 与 `Data` 之间，两个方向的连接强度相似；当两个编码间连接强度相同时，箭头会同时出现在两条边上。
 
@@ -751,7 +751,7 @@ ona:::plot.ena.ordered.set(set.ona, title = "SecondGame (blue) mean network") |>
 ```
 ]
 
-#imgfig("15", [SecondGame 组的 ONA 平均网络], "figures/ch18_15.png", width: 80%)
+#imgfig("15", [SecondGame 组的 ONA 平均网络], "figures/ch18_15.svg", width: 80%)
 
 然后绘制相减网络，显示 FirstGame 和 SecondGame 条件平均网络之间的差异（图 16）：
 
@@ -765,7 +765,7 @@ ona:::plot.ena.ordered.set(set.ona, title = "Subtracted mean network") |>
 ```
 ]
 
-#imgfig("16", [显示 FirstGame（红）与 SecondGame（蓝）差异的 ONA 相减网络], "figures/ch18_16.png", width: 78%)
+#imgfig("16", [显示 FirstGame（红）与 SecondGame（蓝）差异的 ONA 相减网络], "figures/ch18_16.svg", width: 78%)
 
 === 4.5.2　绘制平均网络及其点
 
@@ -778,13 +778,13 @@ ona:::plot.ena.ordered.set(set.ona, title = "points (dots),mean point (square),a
 ```
 ]
 
-#imgfig("17", [FirstGame 组的 ONA 点（圆点）及其均值点（方块）], "figures/ch18_17.png", width: 74%)
+#imgfig("17", [FirstGame 组的 ONA 点（圆点）及其均值点（方块）], "figures/ch18_17.svg", width: 74%)
 
-#imgfig("18", [FirstGame 组的 ONA 平均网络], "figures/ch18_18.png", width: 80%)
+#imgfig("18", [FirstGame 组的 ONA 平均网络], "figures/ch18_18.svg", width: 80%)
 
-#imgfig("19", [SecondGame 组的 ONA 点（圆点）及其均值点（方块）], "figures/ch18_19.png", width: 74%)
+#imgfig("19", [SecondGame 组的 ONA 点（圆点）及其均值点（方块）], "figures/ch18_19.svg", width: 74%)
 
-#imgfig("20", [SecondGame 组的 ONA 平均网络及点], "figures/ch18_20.png", width: 80%)
+#imgfig("20", [SecondGame 组的 ONA 平均网络及点], "figures/ch18_20.svg", width: 80%)
 
 再按如下绘制相减网络（图 21）：
 
@@ -802,7 +802,7 @@ ona:::plot.ena.ordered.set(set.ona, title = "Difference: FirstGame (red) vs Seco
 ```
 ]
 
-#imgfig("21", [显示 FirstGame（红）与 SecondGame（蓝）差异的 ONA 相减网络], "figures/ch18_21.png", width: 78%)
+#imgfig("21", [显示 FirstGame（红）与 SecondGame（蓝）差异的 ONA 相减网络], "figures/ch18_21.svg", width: 78%)
 
 === 4.5.3　绘制单个网络及其点
 
@@ -844,13 +844,13 @@ ona:::plot.ena.ordered.set(set.ona, title = "subtracted network") |>
 ```
 ]
 
-#imgfig("22", [FirstGame 一名学生的 ONA 网络], "figures/ch18_22.png", width: 78%)
+#imgfig("22", [FirstGame 一名学生的 ONA 网络], "figures/ch18_22.svg", width: 78%)
 
-#imgfig("23", [SecondGame 一名学生的 ONA 网络], "figures/ch18_23.png", width: 78%)
+#imgfig("23", [SecondGame 一名学生的 ONA 网络], "figures/ch18_23.svg", width: 78%)
 
 `Design.Reasoning` 与 `Data` 之间的连接由两个三角形组成：一个蓝色三角形从 `Data` 指向 `Design.Reasoning`，另一个红色三角形从 `Design.Reasoning` 指向 `Data`。这表明虽然两个单元都在这两个编码之间建立了强连接，但相对有向频率不同。回想在相同两个单元的 ENA 相减网络中，`Data` 与 `Design.Reasoning` 之间的连接基本相同。ONA 通过考虑事件顺序表明，虽然无向相对频率相似，但两个学生建立连接的时间顺序存在差异。
 
-#imgfig("24", [显示 FirstGame 一名学生（红）与 SecondGame 另一名学生（蓝）差异的 ONA 相减网络], "figures/ch18_24.png", width: 78%)
+#imgfig("24", [显示 FirstGame 一名学生（红）与 SecondGame 另一名学生（蓝）差异的 ONA 相减网络], "figures/ch18_24.svg", width: 78%)
 
 == 4.6　统计比较组间差异
 
@@ -944,9 +944,9 @@ ona:::plot.ena.ordered.set(set.ona, title = "SecondGame::samuel o") |>
 
 为此使用 `view()` 函数并指定所需参数，这将在 Viewer 面板激活窗口。若太小不便阅读，可点击“Show in new window”按钮在浏览器中查看。在 Viewer 面板中，把光标悬停在任意粗体行上，会出现大小为 7 行的矩形，表示大小为 7 的移动诗节窗口中参照行（粗体行）及其前 6 行。`Technical.Constraints` 列和 `Design.Reasoning` 列中的 1 和 0 显示连接发生的位置（图 26）。
 
-#imgfig("25", [SecondGame 一名学生的 ONA 网络], "figures/ch18_25.png", width: 78%)
+#imgfig("25", [SecondGame 一名学生的 ONA 网络], "figures/ch18_25.svg", width: 78%)
 
-#imgfig("26", [`view()` 函数结果截图。高亮行表示同一诗节窗口内的行], "figures/ch18_26.png", width: 86%)
+#imgfig("26", [`view()` 函数结果截图。高亮行表示同一诗节窗口内的行], "figures/ch18_26.svg", width: 86%)
 
 注意这里查看的是与 ENA 第 3.7.3 节相同的定性例子。第 2477 行 Samuel 分享了他关于“注意（一个）设备如何相对于其他设备得分”的 \[Design.Reasoning\]，以回应 Casey 在第 2476 行关于 \[Performance.Parameters\]“没有一个来源/传感器能在每个方面都最好，所以我们必须牺牲某些属性”的说法，以及 Jackson 在第 2475 行关于安全作为 \[Performance.Parameters\] 之一的说法：“当涉及不同属性时，我认为每个都各有其重要性，但我认为安全是最重要的之一”。这里，ONA 不仅能像 ENA 那样捕捉编码 `Design.Reasoning` 与 `Performance.Parameters` 之间的共现，还能表示从 `Design.Reasoning` 到 `Performance.Parameters` 的连接方向。
 
@@ -988,9 +988,9 @@ plot_nov$plot
 ```
 ]
 
-#imgfig("27", [专家模型中所有单元的平均网络], "figures/ch18_28.png", width: 80%)
+#imgfig("27", [专家模型中所有单元的平均网络], "figures/ch18_28.svg", width: 80%)
 
-#imgfig("28", [投影到专家空间的新手学生平均网络], "figures/ch18_27.png", width: 80%)
+#imgfig("28", [投影到专家空间的新手学生平均网络], "figures/ch18_27.svg", width: 80%)
 
 == 5.2　ONA 中的投影
 
@@ -1019,7 +1019,7 @@ ona:::plot.ena.ordered.set(set, title = "novice data into expert space") |>
 ```
 ]
 
-#imgfig("29", [把新手数据投影到专家空间], "figures/ch18_29.png", width: 80%)
+#imgfig("29", [把新手数据投影到专家空间], "figures/ch18_29.svg", width: 80%)
 
 = 6　讨论
 

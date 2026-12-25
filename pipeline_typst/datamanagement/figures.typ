@@ -310,7 +310,7 @@
   set par(first-line-indent: 0pt)
   set text(size: 7.8pt)
   grid(columns: (1fr, auto), column-gutter: 14pt, align: (center + horizon, left + horizon),
-    image("figures/fig11-6-map.png", width: 76%),
+    image("figures/fig11-6-map.svg", width: 76%),
     block[
       #text(size: 8pt, weight: "bold")[事件数量]
       #v(2pt)

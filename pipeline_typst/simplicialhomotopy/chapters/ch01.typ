@@ -199,9 +199,9 @@ $ mu_n : A^(times n) -> A, $
 
 (b)（作用）。设 $"Act"$ 是带两个颜色 $a$ 与 $m$ 的操作子，其运算定义如下：
 $ "Act"(c_1, dots.c, c_n; d) = cases(
-  ast " 若 " d = a " 且所有 " c_i = a,
-  ast " 若 " d = m " 且恰有一个 " c_i = m,
-  emptyset " 否则。"
+  ast & " 若 " d = a " 且所有 " c_i = a,
+  ast & " 若 " d = m " 且恰有一个 " c_i = m,
+  emptyset & " 否则。"
 ) $
 注意存在从交换操作子到 $"Act"$ 的包含，把 $"Com"$ 的唯一颜色映到 $a$。一个 $"Act"$-代数由两个集合 A 与 $M$ 构成，其中由上一注记，A 具有交换幺半群结构；此外，对 $n >= 1$，有映射
 $ alpha_n : A^(times (n-1)) times M -> M. $

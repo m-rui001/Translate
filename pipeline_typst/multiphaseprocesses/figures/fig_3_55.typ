@@ -5,7 +5,7 @@
 //
 // 版式（全部按原图像素坐标定位，左上原点、y 向下，经 P() 换算至画布）：
 //   (a) 反应式：灰/绿拼图胶囊，1-烯烃（typed-smiles）→ 正构醛（typed-smiles），
-//       条件框内注 [cat.] 与 CO/H₂；
+//       条件框内注 [催化剂] 与 CO/H₂；
 //   (b) 催化剂预平衡：PC1（蓝，Rh(acac)(CO)₂）、PC2（绿，Rh(acac)(P∩P)）、
 //       橙色 Rh(P∩P)(CO)₂H、灰色叉形 TC 与 Dimer，Δt 平衡箭头连接；
 //       下方催化循环 nHYFO：1、2、3n、4n、5n、6n 与灰色 5nCO 叉形，
@@ -186,7 +186,7 @@
 // =====================================================================
 #let section-a() = {
   letter(27.5, 28, "a")
-  T(350, 38, [Hydroformylation], size: 13pt, weight: "bold")
+  T(350, 38, [加氢甲酰化], size: 13pt, weight: "bold")
 
   // 拼图胶囊：左侧灰色块（带白色圆缺口）+ 右侧绿色块（左右圆形凸耳）
   draw.rect(P(132, 72), P(484, 163), radius: 14 * u, fill: c-gray, stroke: none)
@@ -196,7 +196,7 @@
   draw.circle(P(464, 117), radius: 18 * u, fill: c-green, stroke: stroke(paint: c-gray, thickness: lw(2.0)))
 
   // 条件文字（黑字直接压在胶囊上，无白底框）与箭头
-  T(304, 103, [[cat.]], size: 11pt)
+  T(304, 103, [[催化剂]], size: 11pt)
   arrow(263, 117, 340, 117, w: 1.2, head: 6)
   T(307, 128, [CO/H#sub[2]], size: 9.5pt)
 
@@ -211,8 +211,8 @@
 // =====================================================================
 #let section-b() = {
   letter(27.5, 196.5, "b")
-  T(78, 205, [Catalyst], size: 10pt, weight: "bold", anchor: "west")
-  T(78, 230, [pre-equilibrium], size: 10pt, weight: "bold", anchor: "west")
+  T(78, 205, [催化剂], size: 10pt, weight: "bold", anchor: "west")
+  T(78, 230, [预平衡], size: 10pt, weight: "bold", anchor: "west")
 
   // 虚线上边界
   draw.line(P(28, 395), P(890, 395), stroke: stroke(paint: ink, thickness: lw(1.3), dash: (5.5pt, 3.5pt)))
@@ -310,7 +310,7 @@
   T(804, 337, [OC], size: 7.4pt)
   T(862, 338, [CO], size: 7.4pt)
   T(834, 353, [O], size: 7.4pt)
-  T(835, 374, [Dimer], size: 9pt, weight: "bold")
+  T(835, 374, [二聚体], size: 9pt, weight: "bold")
 
   // ---------------- 预平衡箭头与条件 ----------------
   equil(128, 204, 316)
@@ -332,18 +332,18 @@
   // ---------------- 图例：n-aldehyde（绿框）与 1-alkene（黑框） ----------------
   rbox(248, 433, 345, 496, white, r: 8, edge: rgb("#8CC63F"))
   mol("[H]C(=O)CCC{R}", 296, 452, 0.23, fs: 5.6pt, bw: 1.0pt)
-  T(296, 480, [n-aldeyhde], size: 7.6pt)  // 原图拼写即 n-aldeyhde（保留原文）
+  T(296, 480, [正醛], size: 7.6pt)  // 原图拼写即 n-aldeyhde（保留原文）
   // 绿色小方块（R 基团图例）
   draw.rect(P(355, 447), P(370, 462), fill: white, stroke: stroke(paint: rgb("#8CC63F"), thickness: lw(1.5)))
   // 1-alkene 黑框 + 内部骨架；右侧空心圆为 R 基团图例
   rbox(495, 432, 562, 492, white, r: 8, edge: ink)
   mol("C=CC{R}", 526, 456, 0.29, fs: 5.6pt, bw: 1.0pt)
-  T(528, 480, [1-alkene], size: 7.6pt)
+  T(528, 480, [1-烯烃], size: 7.6pt)
   draw.circle(P(580, 452.5), radius: 8.5 * u, fill: white, stroke: stroke(paint: ink, thickness: lw(1.4)))
 
   // ---------------- 催化循环 ----------------
-  T(81, 470, [Catalytic], size: 10pt, weight: "bold", anchor: "west")
-  T(81, 493, [cycle], size: 10pt, weight: "bold", anchor: "west")
+  T(81, 470, [催化], size: 10pt, weight: "bold", anchor: "west")
+  T(81, 493, [循环], size: 10pt, weight: "bold", anchor: "west")
   T(446, 600, [nHYFO], size: 9.5pt, weight: "bold")
 
   // 物种 6n（左上）：Rh(P∩P)(H)₂(CO) + 酰基链（C(=O)CCC{R}）
@@ -618,7 +618,7 @@
     L(632, yy, 646, yy, w: 1.0)
     T(648, yy + 1, lab, size: 6.8pt, anchor: "west")
   }
-  T(640, 897, [Time / h], size: 10.5pt, weight: "bold", anchor: "west")
+  T(640, 897, [时间/h], size: 10.5pt, weight: "bold", anchor: "west")
 
   // --- 左侧三个催化剂配合物色块（底部带右向箭头） ---
   rbox(80, 940, 246, 1180, rgb("#FDBD29"), r: 10)
@@ -633,14 +633,14 @@
 
   // --- 底部说明箭头与文字 ---
   arrow(160, 1350, 160, 1304, w: 1.8, head: 8)
-  T(164, 1370, [Catalyst complex], size: 10.5pt, weight: "bold")
+  T(164, 1370, [催化剂络合物], size: 10.5pt, weight: "bold")
   arrow(760, 1350, 760, 1304, w: 1.8, head: 8)
-  T(748, 1368, [Perturbation], size: 10.5pt, weight: "bold")
+  T(748, 1368, [扰动], size: 10.5pt, weight: "bold")
 
   // --- 右侧扰动实验标注（左向箭头 + 上方文字） ---
   // 1-alkene
   arrow(854, 1037, 676, 1037, w: 1.1, head: 7)
-  T(728, 1025, [1-alkene], size: 8.8pt, weight: "bold")
+  T(728, 1025, [1-烯烃], size: 8.8pt, weight: "bold")
   // CO/H₂ = 1:1
   arrow(854, 1177, 676, 1177, w: 1.1, head: 7)
   T(735, 1165, [CO/H#sub[2] = 1:1], size: 8.6pt, weight: "bold")

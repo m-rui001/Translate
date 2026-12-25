@@ -39,7 +39,7 @@ SAR-1g 已在 2 毫米离散化网格上计算出 FIT，并使用不同的 FEM �
 
 图 5 沿图 6 中的虚线比较了具有不同采样步骤的 FEM SAR-1g 与 FIT SAR-1g。
 
-#figimg("5", [不同采样步骤的 FEM SAR-1g 与 FIT SAR-1g 沿 x = 30、y = 50 的直线进行比较], "figures/ch16_fig5.jpg", width: 84%)
+#figimg("5", [不同采样步骤的 FEM SAR-1g 与 FIT SAR-1g 沿 x = 30、y = 50 的直线进行比较], "figures/ch16_fig5.svg", width: 84%)
 
 #figimg("6", [用于在平面 y = 50 中进行比较的虚线], "figures/ch16_fig6.jpg", width: 84%)
 

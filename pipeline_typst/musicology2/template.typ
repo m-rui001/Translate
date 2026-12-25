@@ -29,11 +29,11 @@
     #if caption != none and caption != "" [
       #v(0.45em)
       #align(center)[
-        #block(width: capw)[
+        #block(width: capw, align(left)[
           #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
           #set text(size: 9.2pt, fill: luma(45))
           #caption
-        ]
+        ])
       ]
     ]
   ]
@@ -52,11 +52,11 @@
     #if caption != none and caption != "" [
       #v(0.45em)
       #align(center)[
-        #block(width: capw)[
+        #block(width: capw, align(left)[
           #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
           #set text(size: 9.2pt, fill: luma(45))
           #caption
-        ]
+        ])
       ]
     ]
   ]
@@ -71,11 +71,11 @@
     #if caption != none and caption != "" [
       #v(0.45em)
       #align(center)[
-        #block(width: capw)[
+        #block(width: capw, align(left)[
           #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
           #set text(size: 9.2pt, fill: luma(45))
           #caption
-        ]
+        ])
       ]
     ]
   ]
@@ -87,11 +87,11 @@
     #set par(first-line-indent: 0pt, justify: false)
     #if caption != none and caption != "" [
       #align(center)[
-        #block(width: capw)[
+        #block(width: capw, align(left)[
           #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
           #set text(font: head-font, size: 9.4pt, weight: "bold", fill: luma(40))
           #caption
-        ]
+        ])
       ]
       #v(0.45em)
     ]
@@ -236,15 +236,15 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.2em, below: 0.55em)[
+  show heading.where(level: 2): it => block(above: 1.2em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent2, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.5pt, fill: accent, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.4em)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.8pt, fill: accent2, it)
   ]

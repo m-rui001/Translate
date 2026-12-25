@@ -6,6 +6,7 @@
 //  中文翻译：坟头草
 // ============================================================
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "../_b2coverkit.typ": b2cover
 
 #let accent = rgb("#1d4e6b")
 #let accent2 = rgb("#2f7d73")
@@ -208,15 +209,15 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.5em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 13.0pt, fill: accent, it.body)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.38em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 11.2pt, fill: accent2, it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.3em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 10.4pt, fill: accent2, weight: "bold", it.body)
   ]
@@ -232,55 +233,26 @@
 #let fmhead(t) = h1(t)
 
 // ---------- 封面 ----------
-#let cover-page() = page(margin: 0cm, numbering: none, footer: none)[
-  #set text(font: ("Times New Roman", "Noto Serif SC"))
-  #place(top + left, rect(width: 100%, height: 100%, fill: rgb("#eef4f7"), stroke: none))
-  #place(top + left, rect(width: 100%, height: 13.4cm, fill: accent, stroke: none))
-  #place(top + left, rect(width: 100%, height: 0.36cm, fill: accent2, stroke: none))
-  // 装饰性神经网络/胶质细胞连接线条
-  #place(top + left, dx: 10.6cm, dy: 1.5cm, canvas({
-    import draw: *
-    let pts = ((0,0),(1.3,-0.9),(2.6,0.2),(3.9,-0.6),(5.2,0.3),(6.4,-0.4))
-    for i in range(pts.len()-1) {
-      line(pts.at(i), pts.at(i+1), stroke: (paint: rgb("#73b7ad"), thickness: 0.8pt))
-    }
-    for p in pts {
-      circle(p, radius: 0.08, fill: rgb("#f2c078"), stroke: none)
-    }
-  }))
-  #place(top + left, dx: 1.85cm, dy: 1.5cm, box(width: 15cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.42em)
-    #text(size: 8.4pt, fill: rgb("#cfe3e9"), font: "Times New Roman")[
-      SIMULA SPRINGERBRIEFS ON COMPUTING · VOL. 17\
-      REPORTS ON COMPUTATIONAL PHYSIOLOGY
-    ]
-  ])
-  #place(top + left, dx: 1.85cm, dy: 3.7cm, box(width: 15cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.44em)
-    #set text(fill: white, font: ("Noto Serif SC", "Times New Roman"))
-    #text(size: 42pt, weight: "bold")[计算生理学]
-    #v(0.5em)
-    #text(size: 19pt, fill: rgb("#d6e9ee"))[Simula 暑期学校 2023 学生报告]
-    #v(0.8em)
-    #text(size: 10.6pt, fill: rgb("#a9cfd8"), font: "Times New Roman", style: "italic")[
-      Computational Physiology: Simula Summer School 2023 – Student Reports
-    ]
-    #v(0.9em)
-    #line(length: 28%, stroke: 1.2pt + rgb("#7fc1b4"))
-  ])
-  #place(top + left, dx: 1.85cm, dy: 14.1cm, box(width: 16cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
-    #text(size: 12.5pt, weight: "bold", fill: accent)[Kimberly J. McCabe　编]
-    #v(0.95em)
-    #text(size: 13.5pt, fill: accent2, weight: "bold")[坟头草　译]
-  ])
-  #place(bottom + left, dx: 1.85cm, dy: -1.6cm, box(width: 16.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
-    #set text(size: 8.4pt, fill: luma(90))
-    原著由 Springer 于 2024 年出版（Simula SpringerBriefs on Computing 第 17 卷）\
-    原作以 CC BY 4.0 许可开放获取；本中文译本依同一许可发布
-  ])
-]
+#let cover-page() = b2cover((
+  layout: "band",
+  motif: "pulse",
+  title-font: "serif",
+  panel: rgb("#163a52"),
+  panel2: rgb("#1d4e6b"),
+  accent: rgb("#d99a4e"),
+  accent2: rgb("#7fc4bb"),
+  title: ("计算生理学",),
+  sub: ("Simula 暑期学校 2023 学生报告",),
+  orig: "Computational Physiology: Simula Summer School 2023 – Student Reports",
+  author: ("Kimberly J. McCabe　编",),
+  author-en: ("Simula SpringerBriefs on Computing · 17",),
+  kicker: "SPRINGER · SIMULA SPRINGERBRIEFS ON COMPUTING 17 · 2024",
+  footer: (
+    "原书 Computational Physiology: Simula Summer School 2023 – Student Reports · Springer（2024）· CC BY 4.0",
+    "中文全译本 · 坟头草 译",
+  ),
+  tags: ("计算生理学", "数值生理模型", "Simula 暑期学校"),
+))
 
 // ---------- 版权页 ----------
 #let imprint-page() = page(numbering: none, footer: none)[

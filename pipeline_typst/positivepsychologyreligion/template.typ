@@ -5,6 +5,7 @@
 //  中文翻译：坟头草
 // ============================================================
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "../_b2coverkit.typ": b2cover
 
 // ---------------- 配色 ----------------
 #let c-main = rgb("#234a5e")
@@ -53,24 +54,24 @@
       #line(length: 26%, stroke: 1.0pt + c-accent)
     ]
   }
-  // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.2em, below: 0.48em, width: 100%)[
+  // 二级标题：节（above 明显大于正文段距 0.8em，below 保证标题与正文分离）
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
     #text(size: 13.2pt, fill: c-main-d, it.body)
     #v(0.18em)
     #line(length: 100%, stroke: 0.5pt + c-line)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.36em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.4em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 11.3pt, fill: c-main, it.body)
   ]
   // 四级标题
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.28em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 10.5pt, fill: c-accent, weight: "bold", it.body)
   ]
-  show heading.where(level: 5): it => block(above: 0.65em, below: 0.22em, width: 100%)[
+  show heading.where(level: 5): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.56em)
     #text(size: 10.0pt, fill: c-main, weight: "bold", it.body)
   ]
@@ -182,61 +183,26 @@
 ]
 
 // ---------------- 封面 / 扉页 / 目录 ----------------
-#let cover-page() = page(margin: 0cm, numbering: none, header: none)[
-  #set text(font: ("Times New Roman", "Noto Serif SC"))
-  #place(top + left, rect(width: 100%, height: 100%, fill: rgb("#eef3f5"), stroke: none))
-  #place(top + left, rect(width: 100%, height: 14.0cm, fill: c-main-d, stroke: none))
-  #place(top + left, rect(width: 100%, height: 0.38cm, fill: c-accent, stroke: none))
-  // 装饰：上升螺旋与交汇节点（象征积极心理学与宗教/灵性研究的整合）
-  #place(top + left, dx: 10.2cm, dy: 1.1cm, canvas({
-    import draw: *
-    let pts = ((0,2.5),(1.0,2.9),(2.1,2.4),(3.1,1.6),(4.0,0.55),(4.6,-0.55),(4.8,-1.8),(4.4,-3.0))
-    for i in range(pts.len() - 1) {
-      line(pts.at(i), pts.at(i+1), stroke: (paint: rgb("#79bdb4"), thickness: 1.0pt), mark: if i > 0 { none } else { none })
-    }
-    line((0,2.5),(4.4,-3.0), stroke: (paint: rgb("#d9a45b"), thickness: 0.75pt, dash: "dashed"))
-    for p in pts {
-      circle(p, radius: if p == pts.at(3) { 0.19 } else { 0.1 }, fill: if p == pts.at(3) { rgb("#e9a94f") } else { rgb("#d5e8e5") }, stroke: none)
-    }
-    circle((3.3,-2.4), radius: 0.7, fill: none, stroke: (paint: rgb("#79bdb4"), thickness: 0.65pt))
-    circle((3.3,-2.4), radius: 0.38, fill: none, stroke: (paint: rgb("#79bdb4"), thickness: 0.65pt))
-  }))
-  #place(top + left, dx: 1.95cm, dy: 1.35cm, box(width: 14cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
-    #text(size: 8.3pt, fill: rgb("#cfe0e8"), font: "Times New Roman")[
-      HANDBOOK OF POSITIVE PSYCHOLOGY, RELIGION, AND SPIRITUALITY
-    ]
-  ])
-  #place(top + left, dx: 1.95cm, dy: 2.9cm, box(width: 16cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.42em)
-    #text(size: 31pt, weight: "bold", fill: white, font: ("Noto Serif SC", "Times New Roman"))[积极心理学、宗教]
-    #v(0.26em)
-    #text(size: 31pt, weight: "bold", fill: white, font: ("Noto Serif SC", "Times New Roman"))[与灵性手册]
-    #v(0.62em)
-    #text(size: 13.5pt, fill: rgb("#cfe6e3"), font: ("Noto Serif SC", "Times New Roman"))[历史、方法、文化、发展与应用的整合视野]
-    #v(0.78em)
-    #text(size: 9.6pt, fill: rgb("#9fc6ce"), font: "Times New Roman", style: "italic")[
-      Handbook of Positive Psychology, Religion, and Spirituality
-    ]
-    #v(0.82em)
-    #line(length: 24%, stroke: 1.2pt + rgb("#7fc1b4"))
-  ])
-  #place(top + left, dx: 1.95cm, dy: 14.55cm, box(width: 16cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
-    #text(size: 11pt, weight: "bold", fill: c-main-d)[
-      Edward B. Davis　·　Everett L. Worthington Jr.　·　Sarah A. Schnitker　编
-    ]
-    #v(0.85em)
-    #text(size: 13pt, fill: c-accent, weight: "bold")[坟头草　译]
-  ])
-  #place(bottom + left, dx: 1.95cm, dy: -1.55cm, box(width: 16.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
-    #text(size: 8.3pt, fill: luma(80))[
-      原著由 Springer（Cham）于 2023 年出版，开放获取（CC BY 4.0）\
-      DOI: 10.1007/978-3-031-10274-5　·　中文译本供学习研究使用，署名原作者与译者
-    ]
-  ])
-]
+#let cover-page() = b2cover((
+  layout: "paper",
+  motif: "curve",
+  title-font: "serif",
+  panel: rgb("#16313f"),
+  panel2: rgb("#234a5e"),
+  accent: rgb("#c98a45"),
+  accent2: rgb("#86c4b6"),
+  bg: rgb("#f4f6f3"),
+  ink: rgb("#1c2a30"),
+  title: ("积极心理学、宗教", "与灵性手册"),
+  orig: "Handbook of Positive Psychology, Religion, and Spirituality",
+  author: ("Edward B. Davis　Everett L. Worthington Jr.", "Sarah A. Schnitker　编"),
+  kicker: "SPRINGER · 2023 · CC BY 4.0",
+  footer: (
+    "原书 Handbook of Positive Psychology, Religion, and Spirituality · Springer（2023）· CC BY 4.0",
+    "中文全译本 · 坟头草 译",
+  ),
+  tags: ("积极心理学", "宗教与灵性", "心理健康"),
+))
 
 #let imprint-page() = page(numbering: none, header: none)[
   #set par(first-line-indent: 0pt, justify: false)

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 《新兴电池技术助力清洁能源转型：成本、可持续性与性能分析》
 // 原书：Stefano Passerini, Linda Barelli, Manuel Baumann, Jens F. Peters, Marcel Weil (eds.)
@@ -44,15 +45,15 @@
     ]
   ]
 }
-#show heading.where(level: 2): it => block(above: 1.25em, below: 0.58em)[
+#show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 13pt, weight: "bold", fill: c-accent, it.body)
 ]
-#show heading.where(level: 3): it => block(above: 1.0em, below: 0.42em)[
+#show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 11.3pt, weight: "bold", fill: rgb("#233d5c"), it.body)
 ]
-#show heading.where(level: 4): it => block(above: 0.85em, below: 0.35em)[
+#show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 10.5pt, weight: "bold", fill: rgb("#1f4e79"), it.body)
 ]

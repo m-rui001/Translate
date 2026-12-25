@@ -1,0 +1,36 @@
+// 图 6.1 设计流程中应用映射（application mapping）的定位
+#import "@preview/cetz:0.5.3": canvas, draw
+#import "../figkit.typ": *
+#set page(width: 14cm, height: 14cm * 279 / 799, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 7pt, lang: "en")
+
+#canvas({
+  let (u, P, fs, bg, rect, ell, circ, ln, pl, arr, arc, txt, box, axis_h, axis_v, double_v, curve) = kit(799, 279, wcm: 14)
+  bg()
+  rect(4, 14, 34, 220, fill: white, stroke: ink, lw: 0.8, radius: 0.2cm)
+  txt(19, 116, [application knowledge], px: 16, angle: -90deg)
+  box(50, 18, 200, 48, [specification], px: 16)
+  rect(50, 66, 200, 96, fill: white, stroke: red, lw: 1.2)
+  txt(125, 81, [HW-components], px: 16)
+  box(50, 108, 200, 142, [system software\n(RTOS, ...)], px: 14)
+  box(270, 12, 480, 42, [design repository], px: 17)
+  box(520, 12, 590, 42, [design], px: 16)
+  box(525, 78, 575, 106, [test], px: 16)
+  // 红框强调 application mapping
+  rect(258, 62, 492, 100, fill: none, stroke: red, lw: 1.4)
+  box(270, 68, 480, 96, [application\nmapping], px: 15)
+  box(270, 112, 480, 138, [optimization], px: 15)
+  box(270, 162, 480, 226, [evaluation & validation], px: 15)
+  arr(200, 33, 268, 28, lw: 0.8, scale: 0.28)
+  arr(200, 81, 258, 80, lw: 0.8, scale: 0.28)
+  arr(200, 125, 268, 122, lw: 0.8, scale: 0.28)
+  arr(290, 42, 290, 60, lw: 0.8, scale: 0.28)
+  arr(460, 42, 460, 60, lw: 0.8, scale: 0.28)
+  arr(480, 42, 520, 76, lw: 0.8, scale: 0.28)
+  arr(480, 28, 518, 28, lw: 0.8, scale: 0.28)
+  arr(290, 100, 290, 110, lw: 0.8, scale: 0.28)
+  arr(460, 100, 460, 110, lw: 0.8, scale: 0.28)
+  arr(290, 138, 290, 160, lw: 0.8, scale: 0.28)
+  arr(460, 138, 460, 160, lw: 0.8, scale: 0.28)
+  arr(480, 120, 522, 100, lw: 0.8, scale: 0.28)
+})

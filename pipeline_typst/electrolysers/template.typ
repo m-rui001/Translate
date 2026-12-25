@@ -26,15 +26,15 @@
       #align(center, text(size: 18.5pt, fill: c-accent, it.body))
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.5em)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0em, justify: false)
     #text(size: 13pt, fill: c-accent, it.body)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.4em)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
     #set par(first-line-indent: 0em, justify: false)
     #text(size: 11.2pt, fill: rgb("#233d5c"), it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.32em)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em)[
     #set par(first-line-indent: 0em, justify: false)
     #text(size: 10.4pt, fill: rgb("#1f4e79"), it.body)
   ]
@@ -61,8 +61,8 @@
 
 // 带编号的独立公式：居中公式 + 右侧编号
 #let eqn(num, body) = block(width: 100%, above: 0.8em, below: 0.8em, breakable: false)[
-  #grid(columns: (1fr, 3.2em), align(center, body),
-        align(right, text(size: 9.5pt, fill: luma(60))[#("(" + num + ")")]))
+  #grid(columns: (1fr, 3.2em), align(center + horizon, body),
+        align(right + horizon, text(size: 9.5pt, fill: luma(60))[#("(" + num + ")")]))
 ]
 
 // 无编号独立公式
@@ -106,8 +106,8 @@
 ]
 
 // 参考文献条目（悬挂缩进）
-#let refitem(num, body) = block(width: 100%, above: 0em, below: 0.34em, breakable: true)[
-  #set par(first-line-indent: 0em, justify: true, leading: 0.72em)
+#let refitem(num, body) = block(width: 100%, above: 1.0em, below: 0.9em, breakable: true)[
+  #set par(first-line-indent: 0em, justify: true, leading: 0.82em)
   #set text(size: 9.3pt)
   #grid(columns: (2.3em, 1fr), column-gutter: 0.45em,
     align: (right + top, left + top), num, body)

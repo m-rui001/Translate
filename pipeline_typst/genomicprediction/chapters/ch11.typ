@@ -89,58 +89,7 @@ table(columns: (0.63fr, 2.20fr),
 
 下面解释选择过小或过大学习率的后果。当学习率非常小时,更可能由于满足第一个停止条件而使反向传播算法停在非最优状态。尽管表面上可以通过增加 epoch 数来解决,但该方案不是最优的,因为增加 epoch 数会显著增加所需计算资源。另一方面,当学习率非常大时,可能无法达到最优解,因为每个 epoch 中的损失函数可能过度校正,并给出过小或过大的系数更新值(图 11.3 和 11.4)。因此,建议尝试若干学习率值,并观察算法在各个 epoch 中的表现(Baysolow II 2017)。
 
-// CeTZ 重绘:图 15.3 随机森林模型的工作原理（中文标注，对照原图 ch15_15_Fig3.png）
-#import "@preview/cetz:0.5.3": canvas, draw
-
-#figc({
-  canvas(length: 0.9cm, {
-    import draw: *
-    // 训练数据
-    line((-7.2, 2.9), (-5.8, 2.9), (-5.8, -2.9), (-7.2, -2.9), close: true,
-      fill: rgb("#e05a4f"), stroke: rgb("#b53c32"), thickness: 0.8pt)
-    content((-6.5, 0.7), text(size: 9pt, weight: "bold", fill: white)[训练])
-    content((-6.5, -0.1), text(size: 9pt, weight: "bold", fill: white)[数据])
-    let yss = (2.35, 0.78, -0.78, -2.35)
-    let votes = ([1], [1], [0], [1])
-    for k in range(4) {
-      let y = yss.at(k)
-      // 训练数据到自助样本
-      line((-5.78, y), (-5.02, y), stroke: rgb("#c0392b"), thickness: 0.8pt, mark: (end: "stealth"))
-      line((-5.05, y + 0.38), (-3.95, y + 0.38), (-3.95, y - 0.38), (-5.05, y - 0.38), close: true,
-        fill: rgb("#f7d7d3"), stroke: rgb("#c0392b"), thickness: 0.8pt)
-      content((-4.5, y + 0.14), text(size: 7.3pt)[自助样本])
-      content((-4.5, y - 0.22), text(size: 6.8pt, fill: rgb("#7a1f17"))[重抽样])
-      // 自助样本到树
-      line((-3.93, y), (-2.55, y), stroke: rgb("#7a6a58"), thickness: 0.7pt, mark: (end: "stealth"))
-      // 简化决策树：根节点 + 两个叶子
-      circle((-2.1, y), radius: 0.20, fill: rgb("#eef3fa"), stroke: rgb("#4d7fae"), thickness: 0.7pt)
-      circle((-1.55, y + 0.34), radius: 0.16, fill: white, stroke: rgb("#7a6a58"), thickness: 0.6pt)
-      circle((-1.55, y - 0.34), radius: 0.16, fill: white, stroke: rgb("#7a6a58"), thickness: 0.6pt)
-      line((-1.92, y + 0.12), (-1.69, y + 0.27), stroke: rgb("#7a6a58"), thickness: 0.6pt)
-      line((-1.92, y - 0.12), (-1.69, y - 0.27), stroke: rgb("#7a6a58"), thickness: 0.6pt)
-      // 树到投票
-      line((-1.36, y), (0.78, y), stroke: rgb("#555555"), thickness: 0.7pt, mark: (end: "stealth"))
-      line((0.85, y + 0.20), (1.47, y + 0.20), (1.47, y - 0.20), (0.85, y - 0.20), close: true,
-        fill: rgb("#5b8fc7"), stroke: rgb("#286090"), thickness: 0.7pt)
-      content((1.16, y), text(size: 8pt, weight: "bold", fill: white)[#votes.at(k)])
-    }
-    // 汇总括号与输出
-    let bx = 2.05
-    line((bx, 2.55), (bx, -2.55), stroke: rgb("#333333"), thickness: 1.0pt)
-    line((bx, 2.55), (bx + 0.35, 2.55), stroke: rgb("#333333"), thickness: 1.0pt)
-    line((bx, -2.55), (bx + 0.35, -2.55), stroke: rgb("#333333"), thickness: 1.0pt)
-    line((bx + 0.2, 0), (bx + 0.75, 0), stroke: rgb("#333333"), thickness: 1.0pt, mark: (end: "stealth"))
-    line((bx + 0.85, 0.28), (bx + 1.48, 0.28), (bx + 1.48, -0.28), (bx + 0.85, -0.28), close: true,
-      fill: rgb("#5b8fc7"), stroke: rgb("#286090"), thickness: 0.8pt)
-    content((bx + 1.17, 0), text(size: 9pt, weight: "bold", fill: white)[1])
-    content((bx + 1.25, 0.72), text(size: 7.8pt)[多数投票 / 平均])
-    // 新数据
-    line((-2.35, -4.15), (-0.95, -4.15), (-0.95, -4.75), (-2.35, -4.75), close: true,
-      fill: rgb("#e05a4f"), stroke: rgb("#b53c32"), thickness: 0.8pt)
-    content((-1.65, -4.45), text(size: 8pt, weight: "bold", fill: white)[新数据])
-    line((-1.65, -4.13), (-1.65, -3.0), stroke: rgb("#b53c32"), thickness: 0.9pt, mark: (end: "stealth"))
-  })
-}, "15.3", [随机森林模型如何工作并组合多棵树的示意])
+#figx("figures/ch11_11_Fig3.png", "11.3", [学习率过小对学习过程的影响(Samarasinghe 2007)], width: 16.30cm)
 
 #figx("figures/ch11_11_Fig4.png", "11.4", [学习率过高对学习过程的影响(Samarasinghe 2007)], width: 16.30cm)
 

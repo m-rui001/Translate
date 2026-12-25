@@ -83,7 +83,7 @@
   }
   // 轴标题
   label(48 + dx, 80, 14pt, [p / MPa])
-  draw.content(P(271 + dx, 431), text(size: 14pt, fill: c-ink, $x_("syngas")$), anchor: "center")
+  draw.content(P(271 + dx, 431), text(size: 14pt, fill: c-ink, $x_("合成气")$), anchor: "center")
 
   // ---- 三条拟合直线 ----
   // 黑线（最陡）

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // 《理解声学：实验主义者视角的声音与振动》中译本
 #import "template.typ": *

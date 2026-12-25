@@ -43,7 +43,7 @@
 #eqc($ underbrace(dot(theta)(t), y(t)) = underbrace((A U)/(m c_p)(theta_a - theta(t)) + (A epsilon sigma)/(m c_p)(theta_a^4 - theta(t)^4) + Delta b dot Q(t), f(t)) + underbrace(1/(m c_p), b_0) dot underbrace(Q(t), u(t)). $)
 它已具有 $dot(y)(t) = f(t) + b_0 dot u(t)$ 的形式，结构现在与式（2.4）非常类似。我们更实际一些，考虑给房间加热的例子。即便已经声明大部分模型细节都属于扰动 $f(t)$，我们仍需获取剩余输入增益 $b_0$ 所需的物理参数。另一种解决办法是借助一个简单实验：众所周知的阶跃响应。
 
-#fig("2.2", [室内温度对加热功率变化的阶跃响应（仿真）。其动态特性可以很好地由线性一阶模型刻画，图中给出了该模型], image("../figures/fig2.2.png", width: 68%))
+#fig("2.2", [室内温度对加热功率变化的阶跃响应（仿真）。其动态特性可以很好地由线性一阶模型刻画，图中给出了该模型], image("../figures/fig2.2.svg", width: 68%))
 
 图 2.2 给出了一个可能的响应示例。可以看到，一个简单的一阶模型很好地捕捉了该对象的相关动态。此时其传递函数为
 #eqn("2.6", $ P(s) = (y(s))/(u(s)) = K/(T s + 1) approx (2.5 "°C" \/ "kW")/(7 "min" dot s + 1). $)

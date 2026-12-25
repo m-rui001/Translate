@@ -201,17 +201,17 @@
   draw.content(
     P(274.5, 486.5),
     anchor: "center",
-    text(size: 10.5pt, fill: c-ink, "mole % A"),
+    text(size: 10.5pt, fill: c-ink, "摩尔% A"),
   )
   draw.content(
     P(115.0, 201.0),
     anchor: "center",
-    rotate(-60deg, text(size: 10.5pt, fill: c-ink, "mole % B")),
+    rotate(-60deg, text(size: 10.5pt, fill: c-ink, "摩尔% B")),
   )
   draw.content(
     P(442.0, 222.5),
     anchor: "center",
-    rotate(60deg, text(size: 10.5pt, fill: c-ink, "mole % C")),
+    rotate(60deg, text(size: 10.5pt, fill: c-ink, "C的摩尔%")),
   )
 
   // ===================================================================
@@ -261,12 +261,12 @@
   draw.content(
     P(557, 268.5),
     anchor: "center",
-    rotate(-90deg, text(size: 10.5pt, weight: "bold", fill: c-ink, "mole %")),
+    rotate(-90deg, text(size: 10.5pt, weight: "bold", fill: c-ink, "摩尔%")),
   )
   draw.content(
     P(790.5, 488.5),
     anchor: "center",
-    text(size: 10.5pt, weight: "bold", fill: c-ink, "parametrization variable t"),
+    text(size: 10.5pt, weight: "bold", fill: c-ink, "参数化变量 t"),
   )
 
   // 6) 右侧圆角图例框

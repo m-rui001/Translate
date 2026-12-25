@@ -21,8 +21,8 @@
   column-gutter: 8pt,
   row-gutter: 8pt,
   align: bottom,
-  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Retrospective_and_the_Future__tt-v1-ref.jpg", width: 100%)), align(center, text(size: 8pt)[(a) pbrt-v1 参考图])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Retrospective_and_the_Future__tt-v1.jpg", width: 100%)), align(center, text(size: 8pt)[(b) pbrt-v1])),
-  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Retrospective_and_the_Future__tt-v4-ref.jpg", width: 100%)), align(center, text(size: 8pt)[(c) pbrt-v4 参考图])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Retrospective_and_the_Future__tt-v4.jpg", width: 100%)), align(center, text(size: 8pt)[(d) pbrt-v4])),
+  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Retrospective_and_the_Future__tt-v1-ref.svg", width: 100%)), align(center, text(size: 8pt)[(a) pbrt-v1 参考图])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Retrospective_and_the_Future__tt-v1.jpg", width: 100%)), align(center, text(size: 8pt)[(b) pbrt-v1])),
+  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Retrospective_and_the_Future__tt-v4-ref.svg", width: 100%)), align(center, text(size: 8pt)[(c) pbrt-v4 参考图])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Retrospective_and_the_Future__tt-v4.jpg", width: 100%)), align(center, text(size: 8pt)[(d) pbrt-v4])),
 )
   ],
   caption: [图 16.1：由环境贴图照明的 Audi TT 汽车模型。(a) 参考图像，使用 #raw("pbrt-v1") 渲染，每像素 64k 个采样。(b) 使用 #raw("pbrt-v1") 渲染，每像素 16 个采样。(c) 参考图像，使用 #raw("pbrt-v4") 渲染，每像素 64k 个采样。(d) 使用 #raw("pbrt-v4") 渲染，每像素 16 个采样。（由于自 #raw("pbrt-v1") 以来材质模型发生了变化，预计图像会有一些差异。）从 (b) 到 (d) 的噪声降低非常显著；这完全归功于 #raw("pbrt") 生命周期期间采样算法和蒙特卡洛积分算法的改进。#emph[（汽车模型由 Marko Dabrovic 和 Mihovil Odak 提供。）]],

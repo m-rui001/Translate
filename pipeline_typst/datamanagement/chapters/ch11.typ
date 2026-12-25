@@ -85,7 +85,7 @@ id date_start best geometry
 
 结果见图 11.4。不过，我们常常想根据与要素相关的某种量对其着色/设置样式。例如可以按事件严重程度或发生年份给点着色。在 `sf` 中，可以通过把数据取子集到用于着色的变量，再次使用 `plot()` 函数，例如 `plot(events["best"])`。还有许多其他调整空间要素绘图的选项，有兴趣可查阅 `sf` 手册。
 
-#fig-box("11.4", image("../figures/fig11-4.png", width: 62%), [GED 中冲突事件的简单绘图。])
+#fig-box("11.4", image("../figures/fig11-4.svg", width: 62%), [GED 中冲突事件的简单绘图。])
 
 现在已经从 CSV 文件导入了事件数据，并将其转换为带点几何的空间数据集。空间分析所需的第二个数据集包含各市镇。每个市镇的边界存储为多边形，因此不能简单地把坐标存在 CSV 表的两列中。相反，市镇边界数据集以 shapefile 格式提供，这是 GIS 矢量数据集的旧式遗留格式。如数据仓库中所见，一个 shapefile 实际上至少由三个同名但结尾不同的文件组成（`.shp`、`.shx` 和 `.dbf`）。由于该格式仍被广泛使用，包括 `sf` 在内的所有 GIS 工具都能导入它。导入时，必须像上面那样用 `crs` 参数手动把坐标参考系统设为标准经度/纬度系统：
 
@@ -104,7 +104,7 @@ Geodetic CRS: WGS 84")
 #code-block("plot(st_geometry(municipalities), col = \"lightgrey\")
 plot(st_geometry(events), pch = 16, add = T)")
 
-#fig-box("11.5", image("../figures/fig11-5.png", width: 60%), [市镇边界与冲突事件。])
+#fig-box("11.5", image("../figures/fig11-5.svg", width: 60%), [市镇边界与冲突事件。])
 
 我们看到有些区域事件很多，另一些则没有发生暴力。不过仍难确切判断：发生在同一位置的事件坐标相同，因而相互重叠绘制，使我们无法区分。因此继续练习，统计每个市镇的事件数，帮助衡量全国暴力的空间分布。
 

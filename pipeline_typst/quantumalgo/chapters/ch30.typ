@@ -190,10 +190,8 @@
 
 其中 $c_2$、$c_3$ 是某些常数。将这些估计代入式 (30.45)，得到
 
-#eqn("30.48")[$ T/2 ||U(1)-U_a(1)|| <= c_1 ||dot(H)(0)||/Delta(0) + c_1 ||dot(H)(1)||/Delta(1) + integral_0^1 ds ( (3c_1^2+c_1+c_3) ||dot(H)||^2/Delta^3 + c_2 ||dot.double(H)||/Delta^2 ) $]
-
 #eqn("30.48")[
-  $ ||U^(1)-U_a^(1)|| <= c_1 frac(||dot(H)(0)||,Delta(0)^2) + c_1 frac(||dot(H)(1)||,Delta(1)^2) + integral_0^T dif s ((3c_1^2+c_1+c_3) frac(||dot(H)||^2,Delta^3) + c_2 frac(||dot.double(H)||,Delta^2)) . $
+  $ ||U(1)-U_a(1)|| <= c_1 frac(||dot(H)(0)||,Delta(0)^2) + c_1 frac(||dot(H)(1)||,Delta(1)^2) + integral_0^T dif s ((3c_1^2+c_1+c_3) frac(||dot(H)||^2,Delta^3) + c_2 frac(||dot.double(H)||,Delta^2)) . $
 ]
 
 综上，我们证明了如下绝热定理的定量版本：

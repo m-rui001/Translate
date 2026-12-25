@@ -1,4 +1,5 @@
-#import "./coverkit.typ": cover-page-kit
+#show "…": it => text(font: "Noto Serif SC", it)
+#import "cover_b2.typ": b2cover-page
 // ============================================================
 //  《量子场论中的散射振幅》中文译本 —— 主文件
 //  Scattering Amplitudes in Quantum Field Theory (2024)
@@ -9,19 +10,7 @@
 
 #show: book
 
-#cover-page-kit((
-  layout: "dark", motif: "waves", seed: 12,
-  bg: rgb("#1e1733"), deep: rgb("#1e1733"), panel: rgb("#2a2145"), ink: rgb("#f5f0e6"), subink: rgb("#bcb2d6"), accent: rgb("#d3a54b"), accent2: rgb("#a08fd0"), m1: rgb("#a08fd0"), m2: rgb("#d3a54b"), m3: rgb("#2a2145"),
-  size: 36pt,
-  series: "LECTURE NOTES IN PHYSICS · 1021",
-  title: ("量子场论中的散射振幅",),
-  orig: "Scattering Amplitudes in Quantum Field Theory",
-  tags: "量子场论 · 散射振幅 · 微扰论 · 规范场",
-  authors: "Simon Badger 等　著",
-  authors_orig: "Badger · Henn · Plefka · Zoia · Springer 2024",
-  pub: "Springer　·　2024",
-  foot: "开放获取 · CC BY 4.0",
-))
+#b2cover-page()
 
 // ---------- 扉页 ----------
 #pagebreak()

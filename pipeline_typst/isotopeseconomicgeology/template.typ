@@ -50,21 +50,21 @@
   }
   // 节标题（二级）
   show heading.where(level: 2): it => block(
-    above: 1.12em, below: 0.55em, width: 100%, breakable: false,
+    above: 1.12em, below: 0.8em, width: 100%, breakable: false,
   )[
     #set par(first-line-indent: 0pt, leading: 0.86em)
     #text(size: 13.2pt, fill: accent, it.body)
   ]
   // 小节标题（三级）
   show heading.where(level: 3): it => block(
-    above: 0.95em, below: 0.40em, width: 100%, breakable: false,
+    above: 0.95em, below: 0.8em, width: 100%, breakable: false,
   )[
     #set par(first-line-indent: 0pt, leading: 0.86em)
     #text(size: 11.3pt, fill: accent2, it.body)
   ]
   // 四级标题
   show heading.where(level: 4): it => block(
-    above: 0.78em, below: 0.32em, width: 100%, breakable: false,
+    above: 0.78em, below: 0.8em, width: 100%, breakable: false,
   )[
     #set par(first-line-indent: 0pt, leading: 0.86em)
     #text(size: 10.5pt, fill: accent2, weight: "bold", it.body)
@@ -74,7 +74,8 @@
   set page(header: context {
     let p = counter(page).get().first()
     if p > 1 {
-      let chs = query(heading.where(level: 1).before(here()))
+      let cur = here().page()
+      let chs = query(heading.where(level: 1)).filter(h => h.location().page() <= cur)
       let name = if chs.len() > 0 { chs.last().body } else { [经济地质、成矿与勘查中的同位素] }
       set text(font: ("Times New Roman", "Noto Serif SC"), size: 7.8pt, fill: ink-soft)
       grid(
@@ -98,8 +99,8 @@
 )[
   #grid(
     columns: (1fr, 3.2em),
-    align(center)[#body],
-    align(right, text(size: 9pt, fill: ink-soft)[(#num)]),
+    align(center + horizon)[#body],
+    align(right + horizon, text(size: 9pt, fill: ink-soft)[(#num)]),
   )
 ]
 

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《计算认知神经科学》（第五版）中文译本 —— 主文件
@@ -91,15 +92,24 @@
 // 前置与正文
 #include "chapters/front.typ"
 #counter(heading).update(0)
-#include "chapters/ch01.typ"
+#[
+  #set par(spacing: 0.88em)
+  #include "chapters/ch01.typ"
+]
 #include "chapters/ch02.typ"
 #include "chapters/ch03.typ"
-#include "chapters/ch04.typ"
+#[
+  #set par(spacing: 0.7em)
+  #include "chapters/ch04.typ"
+]
 #include "chapters/ch05.typ"
 #include "chapters/ch06.typ"
 #include "chapters/ch07.typ"
 #include "chapters/ch08.typ"
 #include "chapters/ch09.typ"
-#include "chapters/ch10.typ"
+#[
+  #set par(spacing: 0.7em)
+  #include "chapters/ch10.typ"
+]
 #include "chapters/glossary.typ"
 #include "chapters/references.typ"

@@ -1,0 +1,37 @@
+// 原图：code/ch20_20.png（647×791px）。
+// R 代码/控制台截图 → 纯矢量文本重排：等宽字体 DejaVu Sans Mono，逐行按原图位置排版；
+// 代码行采用 Typst 内置 R 语法高亮；控制台输出/表格为黑色纯文本，注释续行为灰色。
+#set page(width: 232.92pt, height: 284.76pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 8.63pt)
+#show raw: set text(size: 8.63pt, font: "DejaVu Sans Mono")
+// 单字符步进 5.20pt；左侧统一留白 1.80pt（对应原图 5px）。
+#let cw = 5.20pt
+#let code(y, n, s) = place(top + left, dx: 1.80pt + n * cw, dy: y * 1pt, raw(s, lang: "r"))
+#let out(y, n, s) = place(top + left, dx: 1.80pt + n * cw, dy: y * 1pt, raw(s))
+#let note(y, n, s) = place(top + left, dx: 1.80pt + n * cw, dy: y * 1pt, text(fill: rgb("#5e5e5e"), raw(s)))
+#let strg(y, n, s) = place(top + left, dx: 1.80pt + n * cw, dy: y * 1pt, text(fill: rgb("#20784d"), raw(s)))
+
+#out(1.08, 9, "f1      f2      f3      f4      f5")
+#out(12.96, 0, "TSC1  0.584*                              .")
+#out(24.84, 0, "TSC2  0.487*                              .")
+#out(37.08, 0, "TSC3  0.637*                      .")
+#out(48.96, 0, "TSC4  0.578*      .               .")
+#out(60.84, 0, "TSC5  0.547*                              .")
+#out(73.08, 0, "TE1           0.728*              .")
+#out(84.96, 0, "TE2       .   0.672*")
+#out(96.84, 0, "TE3           0.708*      .")
+#out(109.08, 0, "TE4           0.651*              .")
+#out(120.96, 0, "TE5           0.337*      .       .")
+#out(132.84, 0, "EE1               .   0.469*      .")
+#out(145.44, 0, "EE2       .           0.689*")
+#out(156.96, 0, "EE3                   0.768*")
+#out(168.84, 0, "EE4       .           0.732*              .")
+#out(181.08, 0, "EE5               .   0.479*      .")
+#out(192.96, 0, "DE1                  -0.353*  0.744*      .")
+#out(205.20, 0, "DE2               .           0.821*")
+#out(217.08, 0, "DE3                       .   0.755*")
+#out(229.32, 0, "RPA1                                  0.851*")
+#out(241.20, 0, "RPA2                                  0.906*")
+#out(253.08, 0, "RPA3                                  0.624*")
+#out(264.96, 0, "RPA4                      .       .   0.350*")
+#out(277.20, 0, "RPA5                      .       .   0.338*")

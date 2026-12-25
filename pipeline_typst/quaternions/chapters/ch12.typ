@@ -144,7 +144,7 @@ $v(x) + v(x^(-1)) = v(x x^(-1)) = v(1) = 0$
 
 赋值环是一个局部整环，其唯一极大理想为
 
-$frak(p) := {x in F : v(x) > 0} = {x in R : x n o t i n R^times}$。
+$frak(p) := {x in F : v(x) > 0} = {x in R : x in.not R^times}$。
 
 取 $frak(p)$ 中赋值最小的元素 $pi$，称为一个素元；比较赋值可知，$pi R = (pi) = frak(p)$。由于 $frak(p) subset R$ 是极大理想，商 $k := R/frak(p)$ 是一个域，称为 $R$（或 $F$）的剩余域。
 
@@ -179,8 +179,8 @@ $D(0, delta) = {y in F : abs(y) < delta} = {y in F : abs(y) le delta - epsilon} 
 由于 $x in F^times$ 和 $delta > 0$ 任意，包含 $0$ 的唯一连通子集就是 ${0}$。
 
 接下来证明 $R$ 是紧的。存在一个自然的连续环同态
-$phi: R arrow.r p r o d_(n=1)^infinity R/frak(p)^n$
-其中每个因子 $R/frak(p)^n$ 赋有离散拓扑，乘积赋有乘积拓扑。映射 $phi$ 是单射，因为 $sect_(n=1)^infinity frak(p)^n = {0}$（每个非零元素的赋值都是有限的）。显然，$phi$ 的像是闭集。因此，$R$ 同胚于其闭像。但根据提霍诺夫定理，紧集的乘积 $p r o d_(n=1)^infinity R/frak(p)^n$ 是紧的，而紧集的闭子集也是紧的，所以 $R$ 是紧的。□
+$phi: R arrow.r product_(n=1)^infinity R/frak(p)^n$
+其中每个因子 $R/frak(p)^n$ 赋有离散拓扑，乘积赋有乘积拓扑。映射 $phi$ 是单射，因为 $sect_(n=1)^infinity frak(p)^n = {0}$（每个非零元素的赋值都是有限的）。显然，$phi$ 的像是闭集。因此，$R$ 同胚于其闭像。但根据提霍诺夫定理，紧集的乘积 $product_(n=1)^infinity R/frak(p)^n$ 是紧的，而紧集的闭子集也是紧的，所以 $R$ 是紧的。□
 
 我们将用到的局部域的一个关键性质是亨泽尔引理。
 
@@ -191,7 +191,7 @@ $phi: R arrow.r p r o d_(n=1)^infinity R/frak(p)^n$
 也许多变量版本不那么为人熟知。
 
 #lem("12.2.18")[（亨泽尔引理）令 $F$ 为带有赋值 $v$ 和赋值环 $R$ 的非阿基米德局部域，并令 $f(x_1, dots, x_n) in R[x_1, dots, x_n]$，其中 $n ge 1$。设 $a in R^n$，令 $m := v(f(a))$，并假设
-$m > 2 min_i v((p a r t i a l f)/(p a r t i a l x_i)(a)) ge 0$。
+$m > 2 min_i v((partial f)/(partial x_i)(a)) ge 0$。
 则存在 $a' in R^n$ 使得 $f(a') = 0$ 且
 $a' equiv a (mod frak(p)^m)$。]
 
@@ -231,11 +231,11 @@ $a' equiv a (mod frak(p)^m)$。]
 
 *证明.* 对于第一个结论，根据定义有 $op("disc") Q in R^times$，因此 $op("disc") Q_k in k^times$，由约化得到。
 
-对于第二个结论，我们先证明 $(implies)$。设 $x in M setminus {0}$ 满足 $Q(x) = 0$。由于 $Q$ 是齐次的，我们可以设 $x n o t i n p M$（必要时除以 $pi$ 的适当次幂），于是 $x$ 在 $M otimes_R k$ 中的像非零，从而表明 $Q_k$ 迷向。对于 $("implied by")$，设 $a in M$ 满足 $Q_k(a) = 0 in k$，且其约化非零。选取一个基 $M tilde.eq R^n$，并以标准基将 $Q(x_1, dots, x_n) = Q(x_1 e_1 + dots + x_n e_n) in R[x_1, dots, x_n]$ 写成二次齐次多项式。令 $T$ 为其对应的对称双线性型，并令 $[T] = (T(e_i, e_j))_(i,j)$ 为格拉姆矩阵。我们已经几乎可以应用亨泽尔引理（引理 12.2.18），但还需要确保收敛。注意到
+对于第二个结论，我们先证明 $(implies)$。设 $x in M setminus {0}$ 满足 $Q(x) = 0$。由于 $Q$ 是齐次的，我们可以设 $x in.not p M$（必要时除以 $pi$ 的适当次幂），于是 $x$ 在 $M otimes_R k$ 中的像非零，从而表明 $Q_k$ 迷向。对于 $("implied by")$，设 $a in M$ 满足 $Q_k(a) = 0 in k$，且其约化非零。选取一个基 $M tilde.eq R^n$，并以标准基将 $Q(x_1, dots, x_n) = Q(x_1 e_1 + dots + x_n e_n) in R[x_1, dots, x_n]$ 写成二次齐次多项式。令 $T$ 为其对应的对称双线性型，并令 $[T] = (T(e_i, e_j))_(i,j)$ 为格拉姆矩阵。我们已经几乎可以应用亨泽尔引理（引理 12.2.18），但还需要确保收敛。注意到
 
-#eqn("12.3.7")[$frac(p a r t i a l Q, p a r t i a l x_i)(x_1, dots, x_n) = sum_(j=1)^n T(e_i, e_j) x_j$]
+#eqn("12.3.7")[$frac(partial Q, partial x_i)(x_1, dots, x_n) = sum_(j=1)^n T(e_i, e_j) x_j$]
 
-因此，偏导数向量 $((frac(p a r t i a l Q, p a r t i a l x_i))(a))_i = [T]a$ 正是格拉姆矩阵与向量 $a = (a_i)_i$ 的矩阵乘积。模 $p$ 计算，并利用 $2 in k^times$，有 $op("disc") Q_k = 2^(-n) det[T] in k^times$，所以 $[T] mod p$ 的核为零。由于 $a$ 的约化非零，我们得出 $[T]a$ 的约化也非零，这意味着 $min_i v(frac(p a r t i a l Q, p a r t i a l x_i)(a)) = 0$。因此，亨泽尔引理的条件在 $m = 1$ 时满足，于是存在非零的 $a in M$ 使得 $Q(a) = 0$，从而 $Q$ 迷向。□
+因此，偏导数向量 $((frac(partial Q, partial x_i))(a))_i = [T]a$ 正是格拉姆矩阵与向量 $a = (a_i)_i$ 的矩阵乘积。模 $p$ 计算，并利用 $2 in k^times$，有 $op("disc") Q_k = 2^(-n) det[T] in k^times$，所以 $[T] mod p$ 的核为零。由于 $a$ 的约化非零，我们得出 $[T]a$ 的约化也非零，这意味着 $min_i v(frac(partial Q, partial x_i)(a)) = 0$。因此，亨泽尔引理的条件在 $m = 1$ 时满足，于是存在非零的 $a in M$ 使得 $Q(a) = 0$，从而 $Q$ 迷向。□
 
 由引理 12.3.6，我们得到如下结论。
 
@@ -269,23 +269,23 @@ $chevron.l 1, -e, -e pi chevron.r tilde.eq chevron.l e^(-1), -1, -pi chevron.r t
 
 取 $t in R$，使得其在 $k$ 中的约化代表 $k/w p(k)$ 中的非平凡类。
 
-*证明（引理 12.3.10）。* 我们先证明第一部分。设 $Q$ 是 $k$ 上的迷向二元二次型，$T$ 是其对应的双线性型。由引理 12.3.5，二次型 $Q b o x t i m e s chevron.l -1 chevron.r$ 是迷向的；而 $Q$ 非迷向，因此 $Q$ 表示 $1$，例如 $Q(x) = 1$。将 $x$ 扩充为一组基，再重新缩放第二个基向量 $y$，使得 $T(x,y) = 0$ 或 $1$。
+*证明（引理 12.3.10）。* 我们先证明第一部分。设 $Q$ 是 $k$ 上的迷向二元二次型，$T$ 是其对应的双线性型。由引理 12.3.5，二次型 $Q b o x times chevron.l -1 chevron.r$ 是迷向的；而 $Q$ 非迷向，因此 $Q$ 表示 $1$，例如 $Q(x) = 1$。将 $x$ 扩充为一组基，再重新缩放第二个基向量 $y$，使得 $T(x,y) = 0$ 或 $1$。
 
-- 若 $T(x,y) = 0$，则 $Q = chevron.l 1, -b chevron.r$，其中 $b in k^times$。由于 $Q$ 非迷向，$b n o t i n k^(times 2)$；当 $char k ne 2$ 时，$b$ 在 $k^times/k^(times 2)$ 中的类唯一，而且 $Q$ 确实非迷向。
+- 若 $T(x,y) = 0$，则 $Q = chevron.l 1, -b chevron.r$，其中 $b in k^times$。由于 $Q$ 非迷向，$b in.not k^(times 2)$；当 $char k ne 2$ 时，$b$ 在 $k^times/k^(times 2)$ 中的类唯一，而且 $Q$ 确实非迷向。
 - 若 $T(x,y) = 1$，当 $char k ne 2$ 时，我们可以配方并化归到前一种情形。因此设 $char k = 2$，且 $Q(x,y) = x^2 + x y + c y^2$，其中 $c in k$。利用阿廷–施赖尔群，由于 $Q$ 非迷向，必有 $c + w p(k) = t + w p(k) in k$，从而得到唯一性。
 
 对于第二部分，若 $Q$ 是 $R$ 上的二元二次型，且其模 $p$ 约化迷向，那么我们可以在 $k$ 上作基变换，使 $Q_k$ 化为上面找到的唯一等距类；提升这个基后，可以设 $Q_k$ 等于这个固定的型。于是利用亨泽尔引理提升任意两个这类提升之间的恒等映射，即得结论。这是亨泽尔引理在两个（多个）变量中的一个巧妙应用：见习题 12.12。□
 
 现在我们回到定理的证明。
 
-*证明（定理 12.3.4，$char k = 2$）。* 我们首先断言，型 $[1, 1, t] b o x t i m e s chevron.l pi chevron.r$ 是非迷向的；这可由对 $char k ne 2$ 时证明中的论证作直接修改得到。
+*证明（定理 12.3.4，$char k = 2$）。* 我们首先断言，型 $[1, 1, t] b o x times chevron.l pi chevron.r$ 是非迷向的；这可由对 $char k ne 2$ 时证明中的论证作直接修改得到。
 
-现在证明该型在相似意义下唯一。设 $Q$ 是 $R$ 上的迷向三元型。取非零元 $x in V$；由于 $Q$ 非迷向，我们可以缩放 $x$，使得 $a := Q(x) in R$。由于 $dim V ge 3$，存在非零的 $y' in V$ 满足 $T(x,y') = 0$；重新缩放 $y'$，使得 $Q(y') in R$。令 $y := x + y'$。则 $T(x,y) = T(x, x + y') = a$，且 $b := Q(y) in R$，所以 $Q$ 在这组基上的限制为 $a x^2 + a x y + b y^2 tilde.eq [a, a, b]$。我们计算得 $op("disc")[a, a, b] = a(a - 4b) equiv a^2 (mod p)$，所以 $op("disc")[a, a, b] in R^times$，且 $[a, a, b]$ 非奇异。扩充成一组基，并使其正交补中含有非零元素，再作缩放，我们不妨设 $Q = [a, a, b] b o x t i m e s chevron.l c chevron.r$，其中 $a, b, c in R$ 且 $v(a), v(c) in {0, 1}$，并且 $op("disc") Q = a(a - 4b)c$。这就留下四种情形。
+现在证明该型在相似意义下唯一。设 $Q$ 是 $R$ 上的迷向三元型。取非零元 $x in V$；由于 $Q$ 非迷向，我们可以缩放 $x$，使得 $a := Q(x) in R$。由于 $dim V ge 3$，存在非零的 $y' in V$ 满足 $T(x,y') = 0$；重新缩放 $y'$，使得 $Q(y') in R$。令 $y := x + y'$。则 $T(x,y) = T(x, x + y') = a$，且 $b := Q(y) in R$，所以 $Q$ 在这组基上的限制为 $a x^2 + a x y + b y^2 tilde.eq [a, a, b]$。我们计算得 $op("disc")[a, a, b] = a(a - 4b) equiv a^2 (mod p)$，所以 $op("disc")[a, a, b] in R^times$，且 $[a, a, b]$ 非奇异。扩充成一组基，并使其正交补中含有非零元素，再作缩放，我们不妨设 $Q = [a, a, b] b o x times chevron.l c chevron.r$，其中 $a, b, c in R$ 且 $v(a), v(c) in {0, 1}$，并且 $op("disc") Q = a(a - 4b)c$。这就留下四种情形。
 
 - 若 $v(a) = v(c) = 0$，则模 $p$ 化有 $op("disc") Q_k = a^2 c ne 0$，所以 $Q_k$ 非退化。由引理 12.3.5，$Q_k$ 迷向。亨泽尔引理（引理 12.2.18）适用于 $Q$，因此 $Q$ 也迷向，矛盾；细节略去。
 - 设 $v(a) = 0$ 且 $v(c) = 1$。经过乘以单位重新缩放，我们可以设 $c = pi$。模 $p$ 约化后的 $[a, a, b]_k$ 非退化，因此若它迷向，则 $Q$ 也迷向，矛盾。因此由引理 12.3.10，我们可以设 $a = 1$ 且 $b = t$；这正是所需的型。
 - 接下来考虑 $v(a) = 1$ 且 $v(c) = 0$ 的情形；我们可以设 $c = 1$。若 $v(b) ge 2$，则 $pi^(-1)[a, a, b] tilde.eq [1, 1, b/pi]$，所以前一种情形中的论证表明 $Q$ 迷向。若 $v(b) = 1$，则将 $z$ 缩放为 $pi z$ 并将 $Q$ 除以 $pi$，即可化归到前一种情形。最后，若 $v(b) = 0$，则将 $y$ 缩放为 $pi y$，有 $pi^(-1)[a, a, b pi^2] tilde.eq [1, 1, b(pi^2/a)]$；如同 $v(b) ge 2$ 的情形，这又是迷向的。
-- 在 $v(a) = v(c) = 1$ 的情形中，若 $v(b) > 0$，则整体除以 $pi$ 可化归到第一种情形，所以我们可以设 $v(b) = 0$。接着乘以 $a$，并作替换 $x arrow.l a x$、$y arrow.l y/b$ 和 $z arrow.l z/pi$，得到 $[1, a/b, a/b] b o x t i m e s chevron.l a c/pi^2 chevron.r$；交换 $x,y$ 后，就化归到前一种情形 $v(a) = 1, v(c) = 0$。
+- 在 $v(a) = v(c) = 1$ 的情形中，若 $v(b) > 0$，则整体除以 $pi$ 可化归到第一种情形，所以我们可以设 $v(b) = 0$。接着乘以 $a$，并作替换 $x arrow.l a x$、$y arrow.l y/b$ 和 $z arrow.l z/pi$，得到 $[1, a/b, a/b] b o x times chevron.l a c/pi^2 chevron.r$；交换 $x,y$ 后，就化归到前一种情形 $v(a) = 1, v(c) = 0$。
 
 这些情形以及读者都已一一处理完毕，结论随即得出。□
 
@@ -364,8 +364,8 @@ $ K_2(F) := (F^times tensor_Z F^times) / chevron.l a tensor (1-a) : a ne 0,1 che
 现在我们转而具体讨论希尔伯特符号的取值。先考虑 $F$ 为阿基米德域的情形。若 $F=CC$，则希尔伯特符号恒等于 $1$。若 $F=RR$，则
 #eqn("12.4.5")[$(a,b)_RR =
 cases(
-  1 & "若 " a > 0 " 或 " b > 0,",
-  -1 & """若"" " a < 0 " ""且"" " b < 0."
+  1 & "若" a > 0 "或" b > 0,
+  -1 & "若" a < 0 "且" b < 0.
 )$]
 
 #lem("12.4.6")[希尔伯特符号定义了一个非退化的对称双重乘法配对
@@ -489,9 +489,9 @@ $ b x^2 + b x y + a b y^2 = 1 $
 
 #exer("12.6")[设 $k$ 是有限域，$Q: V to k$ 是三元二次型。证明 $Q$ 是迷向的。*[提示：化归到求解 $y^2 = f(x)$，其中 $f$ 是二次多项式。若 $\#k$ 为奇数，数一数平方的个数以及 $f(x)$ 在 $k$ 中取到的不同值的个数。第二种方法：先化归到 $\#k$ 为奇数的情形，再证明 $x^2 + y^2$ 能表示一个非平方元，因为平方元不可能对加法封闭！]*[本题与习题 5.5 重复！]]
 
-#exer("12.7")[$k$ 是特征不等于 $2$ 的有限域，且 $e in k^times$。直接证明存在等距同构 $l a n g l e -1, e r a n g l e simeq l a n g l e 1, -e r a n g l e$。]
+#exer("12.7")[$k$ 是特征不等于 $2$ 的有限域，且 $e in k^times$。直接证明存在等距同构 $chevron.l -1, e chevron.r simeq chevron.l 1, -e chevron.r$。]
 
-#exer("12.8")[设 $R$ 是分式域为 $F$ 的离散赋值环，$a, b, c in F$ 均非零，且 $Q = l a n g l e a, -b, -c r a n g l e$。证明 $Q$ 在 $F$ 上相似于 $l a n g l e 1, -b', -c' r a n g l e$，其中 $0 = v(b') le v(c')$。*[提示：先使 $v(a), v(b), v(c) in \{0,1\}$。]*]
+#exer("12.8")[设 $R$ 是分式域为 $F$ 的离散赋值环，$a, b, c in F$ 均非零，且 $Q = chevron.l a, -b, -c chevron.r$。证明 $Q$ 在 $F$ 上相似于 $chevron.l 1, -b', -c' chevron.r$，其中 $0 = v(b') le v(c')$。*[提示：先使 $v(a), v(b), v(c) in \{0,1\}$。]*]
 
 #exer("12.9")[$k$ 是偶数阶有限域。证明 $\#(k / cal(P)(k)) = 2$，其中 $cal(P)(k)$ 是阿廷–施赖尔群。]
 
@@ -510,12 +510,12 @@ $ b x^2 + b x y + a b y^2 = 1 $
 #exer("12.12")[本题考虑将亨泽尔引理推广到多个（多变量）多项式。设 $F$ 是赋值为 $v$、赋值环为 $R$ 的非阿基米德局部域。
 
 (a) 设 $f_1, dots, f_n in R[x_1, dots, x_n]$ 是多项式，其中 $n ge 1$。设 $a in R^n$，并令 $m := min_i v(f_i(a))$。令
-$D f := mat(frac(p a r t i a l f_i, p a r t i a l x_j)(a))_(i,j) in M_n(R).$
+$D f := mat(frac(partial f_i, partial x_j)(a))_(i,j) in M_n(R).$
 假设 $m > 2v(det D f(a))$。证明存在 $a' in R^n$，使得对所有 $i = 1, dots, n$，$f_i(a') = 0$，并且 $a' equiv a (mod frak(p)^m)$。*[提示：通过泰勒展开，用向量记号写成 $f(a + pi^t x) = f(a) + D f(a) pi^t x + pi^(2t)r(x)$，其中 $t ge m$，然后以类似牛顿法的方式迭代求解该方程组。完整论述见 Conrad [Con]。]*
 
 (b) 证明当多项式的个数 $r le n$，且 $D f(a)$ 存在一个 $r times r$ 子式，其行列式的赋值小于 $m/2$ 时，(a) 也成立。*[提示：参见习题 12.11。]*
 
-(c) 按如下方式完成引理 12.3.10 的证明。设 $Q, Q'$ 是 $R$ 上两个二元二次型，且它们的约化 $Q_k, Q'_k$ 都是非迷向的。证明 $Q simeq Q'$。*[提示：化归到 $Q_k = Q'_k$ 的情形。若 $Q_k simeq l a n g l e 1, -e r a n g l e$，使用基础版本的亨泽尔引理重新缩放基。若 $Q_k simeq [1, 1, t]$，则化归到证明 $Q simeq [1, 1, t]$。考虑从 $[1, 1, t]$ 出发、模 $frak(p)$ 同余于恒等变换的 $GL_2(R)$ 中的一般变量替换，并将习题 (b) 中的加强版亨泽尔引理用于所得的、含四个未知数的三个方程组成的方程组：存在一个行列式为 $1 - 4t in R^times$ 的子式。]*]
+(c) 按如下方式完成引理 12.3.10 的证明。设 $Q, Q'$ 是 $R$ 上两个二元二次型，且它们的约化 $Q_k, Q'_k$ 都是非迷向的。证明 $Q simeq Q'$。*[提示：化归到 $Q_k = Q'_k$ 的情形。若 $Q_k simeq chevron.l 1, -e chevron.r$，使用基础版本的亨泽尔引理重新缩放基。若 $Q_k simeq [1, 1, t]$，则化归到证明 $Q simeq [1, 1, t]$。考虑从 $[1, 1, t]$ 出发、模 $frak(p)$ 同余于恒等变换的 $GL_2(R)$ 中的一般变量替换，并将习题 (b) 中的加强版亨泽尔引理用于所得的、含四个未知数的三个方程组成的方程组：存在一个行列式为 $1 - 4t in R^times$ 的子式。]*]
 
 #exer("12.13")[设 $F$ 是局部域，$Q$ 是 $F$ 上非退化的三元二次型，$K supset.eq F$ 是二次域扩张。证明 $Q$ 在 $K$ 上是迷向的。]
 

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 人与机器意识（Human and Machine Consciousness）
 // David Gamez 著，坟头草译
 #import "template.typ": *

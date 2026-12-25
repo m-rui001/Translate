@@ -11,7 +11,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/dailies_icon.png", width: 45%))
+  #align(center, image("../figures/ch13/dailies_icon.svg", width: 45%))
 ]
 
 
@@ -210,7 +210,7 @@ $, text(size: 9pt)[(13.1)])]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/fig-confounding-1-1.png", width: 52%))
+  #align(center, image("../figures/ch13/fig-confounding-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.2　对疾病样本与健康样本之间某个（假想的）生物标志物的比较。如果我们只看到左图所示的信息，可能会认为该生物标志物在检测疾病方面表现良好。但如果再被告知数据是在两个不同的批次中获取的（例如不同的实验室、不同的仪器、不同的时间点），如右图所示，那么结论就会有所不同。]]
 ]
@@ -247,7 +247,7 @@ $, text(size: 9pt)[(13.1)])]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/fig-effectsize-1.png", height: 13cm))
+  #align(center, image("../figures/ch13/fig-effectsize-1.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.4　红色箭头表示效应量，以两组中心之间的差异来度量。这里我们用中位数来确定中心位置；有时也会使用均值。]]
 ]
@@ -265,7 +265,7 @@ In chunk 'fig-comparesamplesize': Warning: Removed 1 row containing missing valu
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/fig-comparesamplesize-1.png", width: 52%))
+  #align(center, image("../figures/ch13/fig-comparesamplesize-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.5　左侧的箱线图是用样本量为 6 的样本绘制的；右侧的样本量为 60。两种情形下，测量值都具有相同的潜在误差分布。]]
 ]
@@ -279,7 +279,7 @@ In chunk 'fig-comparesamplesize': Warning: Removed 1 row containing missing valu
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/balancechem.png", height: 13cm))
+  #align(center, image("../figures/ch13/balancechem.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.6　本节的例子使用了由 Yates 提出并由 #raw("Hotelling ( 1944 )"); 和 #raw("Mood ( 1946 )"); 加以发展的药剂师天平称重类比。]]
 ]
@@ -482,7 +482,7 @@ ggplot(tibble(lr = log2(sse[1, ] / sse[2, ])), aes(x = lr)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/fig-logsseratios-1.png", width: 72%))
+  #align(center, image("../figures/ch13/fig-logsseratios-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.7　两种方法平方误差和之比的对数（以 2 为底）。橙色竖线对应于 8。]]
 ]
@@ -521,7 +521,7 @@ In chunk 'fig-blockbox': Warning: Removed 1 row containing missing values or val
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/fig-blockbox-1.png", width: 52%))
+  #align(center, image("../figures/ch13/fig-blockbox-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.8　左图中，正在比较两个各含 6 个样本的样本组。右图展示的是同样的数据，但按数据采集的时间着色。我们注意到数据有按这些时间分块的倾向。正因如此，组间比较被稀释了。这种效应可以通过在时间内部进行比较来缓解，也就是说，通过划分成三个区组。配对分析（如问题 13.8—13.10 所示）是区组化的一种特例。]]
 ]
@@ -535,7 +535,7 @@ In chunk 'fig-blockbox': Warning: Removed 1 row containing missing values or val
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/maizeDarwin.png", height: 13cm))
+  #align(center, image("../figures/ch13/maizeDarwin.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.9　配对实验是区组化最简单的情形。]]
 ]
@@ -660,7 +660,7 @@ tidyr::pivot_longer(as.data.frame(t(pvs)), cols = everything(), names_to = "pair
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/fig-pvaluescompare-1-1.png", width: 72%))
+  #align(center, image("../figures/ch13/fig-pvaluescompare-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.10　功效计算的结果，比较了普通非配对检验与配对 $t$ 检验所得的 p 值分布。]]
 ]
@@ -918,7 +918,7 @@ ggplot(aes(x = value, col = design)) + geom_density() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/fig-effective-sample-size-sim-1-1.png", width: 52%))
+  #align(center, image("../figures/ch13/fig-effective-sample-size-sim-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.12　两种抽样方法所得民意调查结果的密度估计。相关抽样方法的离散程度更大。竖线标示真实值。]]
 ]
@@ -1226,7 +1226,7 @@ head(xldf)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch13/leakypipeline.png", width: 72%))
+  #align(center, image("../figures/ch13/leakypipeline.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 13.14　顺序执行的数据分析流程可能存在“泄漏”。如果从一个阶段传递到下一个阶段的信息不充分，整个流程最终可能表现欠佳并损失统计功效。]]
 ]

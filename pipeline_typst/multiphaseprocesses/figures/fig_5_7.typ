@@ -326,7 +326,7 @@
   lab(316, 26, [反应器], size: 16pt)
   lab(402, 199, [样本], size: 11pt)
   lab(407, 219, [反应器], size: 11pt)
-  draw.content(P(44, 116), text(size: 13pt, weight: "bold", fill: c-ink)[Feed Section], anchor: "west")
+  draw.content(P(44, 116), text(size: 13pt, weight: "bold", fill: c-ink)[进料段], anchor: "west")
   lab(579, 129, [样本], size: 12pt)
   lab(600, 148, [油相], size: 12pt)
   lab(495, 278, [沉降器], size: 11pt)

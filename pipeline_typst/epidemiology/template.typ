@@ -5,6 +5,7 @@
 //  中文翻译：坟头草
 // ============================================================
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "../_b2coverkit.typ": b2cover
 
 // 配色
 #let c-main = rgb("#17546e")
@@ -52,19 +53,19 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.35em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.35em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
     #text(size: 14.6pt, fill: c-main-d, it.body)
     #v(0.22em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.05em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.05em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 12.2pt, fill: c-main, it.body)
   ]
   // 四级标题：更小节
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.32em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 11pt, fill: c-accent, it.body)
   ]
@@ -201,7 +202,7 @@
 
 // ---------------- 参考文献 / 注释 ----------------
 #let rlist(items, size: 9.0pt) = block(width: 100%, grid(
-  columns: (2.0em, 1fr), column-gutter: 0.4em,
+  columns: (2.0em, 1fr), column-gutter: 0.4em, row-gutter: 0.5em,
   align: (right + top, left + top),
   ..items.enumerate().map(((i, it)) => (
     text(size: size - 0.2pt)[#(i + 1).],
@@ -235,50 +236,27 @@
 ]
 
 // ---------------- 封面 / 扉页 / 目录 ----------------
-#let cover-page() = page(margin: 0cm, numbering: none, header: none)[
-  #set text(font: ("Times New Roman", "Noto Serif SC"))
-  #place(top + left, rect(width: 100%, height: 100%, fill: rgb("#f3f7f8"), stroke: none))
-  // 顶部深色色块
-  #place(top + left, rect(width: 100%, height: 12.2cm, fill: c-main-d, stroke: none))
-  #place(top + left, dx: 0cm, dy: 0cm, rect(width: 100%, height: 0.42cm, fill: c-accent, stroke: none))
-  // 装饰性 2×2 四格
-  #place(top + left, dx: 15.2cm, dy: 2.3cm, box(width: 3.2cm, height: 3.2cm)[
-    #grid(columns: (1.5cm, 1.5cm), rows: (1.5cm, 1.5cm), gutter: 0.12cm,
-      rect(fill: rgb("#2f8f7f"), stroke: none),
-      rect(fill: rgb("#8fc9bd"), stroke: none),
-      rect(fill: rgb("#8fc9bd"), stroke: none),
-      rect(fill: rgb("#f2b872"), stroke: none))
-  ])
-  #place(top + left, dx: 1.85cm, dy: 1.6cm, box(width: 12cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.4em)
-    #text(size: 8.6pt, fill: rgb("#cfe3e9"), font: "Times New Roman")[
-      VIRGINIA TECH PUBLISHING　·　OPEN TEXTBOOK
-    ]
-  ])
-  #place(top + left, dx: 1.85cm, dy: 4.0cm, box(width: 14.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.42em)
-    #text(size: 40pt, weight: "bold", fill: white, font: ("Noto Serif SC", "Times New Roman"))[流行病学]
-    #v(0.55em)
-    #text(size: 16pt, fill: rgb("#d6e9ee"), font: "Times New Roman")[Epidemiology]
-    #v(0.9em)
-    #line(length: 24%, stroke: 1.2pt + rgb("#7fc1b4"))
-  ])
-  #place(top + left, dx: 1.85cm, dy: 13.6cm, box(width: 15.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
-    #text(size: 15pt, weight: "bold", fill: c-main-d)[夏洛特·贝克　著]
-    #v(0.35em)
-    #text(size: 10pt, fill: luma(85), font: "Times New Roman")[Charlotte Baker, DrPH, MPH, CPH]
-    #v(1.15em)
-    #text(size: 12.5pt, fill: c-accent, weight: "bold")[坟头草　译]
-  ])
-  #place(bottom + left, dx: 1.85cm, dy: -1.75cm, box(width: 16cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
-    #text(size: 8.6pt, fill: luma(95))[
-      弗吉尼亚理工大学出版社（Virginia Tech Publishing）2023 年版中文全译本\
-      原作以 CC BY-NC-SA 4.0 许可发布；本译本依同一许可发布，署名原作者与译者
-    ]
-  ])
-]
+#let cover-page() = b2cover((
+  layout: "paper",
+  motif: "bars",
+  title-font: "serif",
+  panel: rgb("#103c4f"),
+  panel2: rgb("#17546e"),
+  accent: rgb("#d99a4e"),
+  accent2: rgb("#8fc9bd"),
+  bg: rgb("#f3f7f8"),
+  ink: rgb("#16313f"),
+  title: ("流行病学",),
+  orig: "Epidemiology",
+  author: ("夏洛特·贝克　著",),
+  author-en: ("Charlotte Baker, DrPH, MPH, CPH",),
+  kicker: "VIRGINIA TECH PUBLISHING · OPEN TEXTBOOK · 2023",
+  footer: (
+    "原书 Epidemiology · Virginia Tech Publishing（2023）· CC BY-NC-SA 4.0",
+    "中文全译本 · 坟头草 译",
+  ),
+  tags: ("流行病学", "研究设计", "诊断与筛查"),
+))
 
 #let title-page() = page(numbering: none, header: none)[
   #set par(first-line-indent: 0pt, justify: false)

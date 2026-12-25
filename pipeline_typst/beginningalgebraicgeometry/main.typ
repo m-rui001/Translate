@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 代数几何初阶
 // Beginning in Algebraic Geometry
@@ -153,6 +154,7 @@
 
 // ---------- 目录 ----------
 #pagebreak(weak: true)
+#show outline.entry: it => block(above: 0.45em, below: 0.45em, it)
 #outline(title: [目录], depth: 2, indent: auto)
 
 // ---------- 正文（阿拉伯数字页码，从 1 开始） ----------
@@ -166,7 +168,10 @@
 
 #include "chapters/ch01.typ"
 #include "chapters/ch02.typ"
-#include "chapters/ch03.typ"
+#[
+  #set par(leading: 0.82em, spacing: 0.64em)
+  #include "chapters/ch03.typ"
+]
 #include "chapters/ch04.typ"
 #include "chapters/ch05.typ"
 #include "chapters/ch06.typ"

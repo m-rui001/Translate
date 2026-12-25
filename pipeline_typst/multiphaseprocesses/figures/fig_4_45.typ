@@ -108,10 +108,10 @@
   draw.rect(P(98, 309), P(201, 366), radius: 8 * u, fill: white, stroke: (paint: c-blk, thickness: 1.2pt))
   draw.line(P(100, 324.5), P(136, 324.5), stroke: (paint: c-lgry, thickness: 1.0pt))
   dot(117, 324.5, c-lgry, r: 5.5)
-  draw.content(P(140, 325.5), anchor: "west", text(size: 8pt)[Heating])
+  draw.content(P(140, 325.5), anchor: "west", text(size: 8pt)[加热])
   draw.line(P(100, 351.5), P(138, 351.5), stroke: (paint: c-dgry, thickness: 1.0pt))
   dot(117, 351.5, c-dgry, r: 5.5)
-  draw.content(P(140, 353), anchor: "west", text(size: 8pt)[Cooling])
+  draw.content(P(140, 353), anchor: "west", text(size: 8pt)[冷却])
 
   // 刻度：纵轴每 0.04 一内向短刻度，每 0.2 标注
   for i in range(1, 25) {
@@ -168,7 +168,7 @@
     let xc = (x0 + x1) / 2
     let yc = if k < 2 { 327 } else if k < 5 { 136.5 } else { 257.5 }
     draw.content(P(xc, yc), anchor: "center",
-      text(size: 8pt, rotate(-90deg, reflow: true)[continuous]))
+      text(size: 8pt, rotate(-90deg, reflow: true)[连续的]))
   }
   // 坐标框
   draw.rect(P(bx0, 79.5), P(bx1, 383.5), fill: none, stroke: (paint: c-blk, thickness: 1.2pt))
@@ -189,7 +189,7 @@
   draw.content(P(524, 105), anchor: "west", text(size: 8pt)[T = 83°C])
   draw.rect(P(512, 127), P(653, 159), radius: 8 * u, fill: white, stroke: (paint: c-blk, thickness: 1.2pt))
   draw.rect(P(521, 136.5), P(532, 147.5), fill: c-yel, stroke: none)
-  draw.content(P(537, 142), anchor: "west", text(size: 8pt)[org])
+  draw.content(P(537, 142), anchor: "west", text(size: 8pt)[有机相])
   draw.rect(P(569, 136.5), P(580, 147.5), fill: c-gry, stroke: none)
   draw.content(P(585, 142), anchor: "west", text(size: 8pt)[mi])
   draw.rect(P(610, 136.5), P(621, 147.5), fill: c-blu, stroke: none)

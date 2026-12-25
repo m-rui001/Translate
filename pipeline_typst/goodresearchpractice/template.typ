@@ -64,17 +64,17 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.35em, below: 0.58em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.35em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 13.6pt, fill: c-main-d, it.body)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.1em, below: 0.45em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.1em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 11.8pt, fill: c-main, it.body)
   ]
   // 四级标题
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 10.8pt, fill: c-teal, it.body)
   ]
@@ -112,7 +112,7 @@
 #let sec-plain(title) = heading(level: 2, numbering: none, outlined: true, bookmarked: true, title)
 #let boxhead(title) = heading(level: 3, numbering: none, outlined: true, bookmarked: true, title)
 
-#let byline(author) = align(center, block(above: 0.25em, below: 0.7em, width: 100%)[
+#let byline(author) = align(center, block(above: 0.25em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.68em)
   #text(size: 10.8pt, fill: luma(60), font: ("Times New Roman", "Noto Serif SC"))[#author]
 ])

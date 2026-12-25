@@ -43,15 +43,15 @@
       align(center, text(font: ("Noto Sans SC", "Times New Roman"), size: 10pt, fill: luma(110), tracking: 0.18em)[#it.body])
     })
   }
-  show heading.where(level: 2): it => block(above: 1.1em, below: 0.55em, {
+  show heading.where(level: 2): it => block(above: 1.1em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: accent, size: 13pt)
     it.body
   })
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.45em, {
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: accent-2, size: 11pt)
     it.body
   })
-  show heading.where(level: 4): it => block(above: 0.75em, below: 0.35em, {
+  show heading.where(level: 4): it => block(above: 0.75em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: luma(45), size: 10.2pt)
     it.body
   })
@@ -248,11 +248,11 @@
 )
 
 // ---------- 表环境 ----------
-#let tab(num, caption, body) = block(
+#let tab(num, caption, body, breakable: false) = block(
   width: 100%,
   above: 9pt,
   below: 10pt,
-  breakable: false,
+  breakable: breakable,
   {
     block(width: 88%, {
       set par(first-line-indent: 0pt, leading: 0.72em, spacing: 0.3em, justify: true)
@@ -298,75 +298,75 @@
 // ---------- 插图分发：CeTZ 重绘或原图裁切 ----------
 #import "figures.typ": *
 #let _fig-img = (
-  "4.3": "figures/fig-4-3.png",
-  "5.1": "figures/fig-5-1.png",
-  "8.2": "figures/fig-8-2.png",
-  "5.2": "figures/fig-5-2.png",
-  "5.3": "figures/fig-5-3.png",
-  "5.4": "figures/fig-5-4.png",
-  "5.5": "figures/fig-5-5.png",
-  "5.6": "figures/fig-5-6.png",
-  "5.7": "figures/fig-5-7.png",
-  "5.8": "figures/fig-5-8.png",
-  "5.9": "figures/fig-5-9.png",
-  "5.10": "figures/fig-5-10.png",
-  "5.11": "figures/fig-5-11.png",
-  "5.12": "figures/fig-5-12.png",
-  "5.13": "figures/fig-5-13.png",
-  "5.14": "figures/fig-5-14.png",
-  "5.15": "figures/fig-5-15.png",
-  "5.16": "figures/fig-5-16.png",
-  "5.17": "figures/fig-5-17.png",
-  "5.18": "figures/fig-5-18.png",
-  "5.19": "figures/fig-5-19.png",
-  "7.1": "figures/fig-7-1.png",
-  "7.2": "figures/fig-7-2.png",
-  "7.3": "figures/fig-7-3.png",
-  "8.6": "figures/fig-8-6.png",
-  "8.7": "figures/fig-8-7.png",
-  "8.8": "figures/fig-8-8.png",
-  "8.9": "figures/fig-8-9.png",
-  "8.10": "figures/fig-8-10.png",
-  "8.11": "figures/fig-8-11.png",
+  "4.3": "figures/fig-4-3.svg",
+  "5.1": "figures/fig-5-1.svg",
+  "8.2": "figures/fig-8-2.svg",
+  "5.2": "figures/fig-5-2.svg",
+  "5.3": "figures/fig-5-3.svg",
+  "5.4": "figures/fig-5-4.svg",
+  "5.5": "figures/fig-5-5.svg",
+  "5.6": "figures/fig-5-6.svg",
+  "5.7": "figures/fig-5-7.svg",
+  "5.8": "figures/fig-5-8.svg",
+  "5.9": "figures/fig-5-9.svg",
+  "5.10": "figures/fig-5-10.svg",
+  "5.11": "figures/fig-5-11.svg",
+  "5.12": "figures/fig-5-12.svg",
+  "5.13": "figures/fig-5-13.svg",
+  "5.14": "figures/fig-5-14.svg",
+  "5.15": "figures/fig-5-15.svg",
+  "5.16": "figures/fig-5-16.svg",
+  "5.17": "figures/fig-5-17.svg",
+  "5.18": "figures/fig-5-18.svg",
+  "5.19": "figures/fig-5-19.svg",
+  "7.1": "figures/fig-7-1.svg",
+  "7.2": "figures/fig-7-2.svg",
+  "7.3": "figures/fig-7-3.svg",
+  "8.6": "figures/fig-8-6.svg",
+  "8.7": "figures/fig-8-7.svg",
+  "8.8": "figures/fig-8-8.svg",
+  "8.9": "figures/fig-8-9.svg",
+  "8.10": "figures/fig-8-10.svg",
+  "8.11": "figures/fig-8-11.svg",
   "8.12": "figures/fig-8-12.png",
-  "8.13": "figures/fig-8-13.png",
-  "9.1": "figures/fig-9-1.png",
-  "9.2": "figures/fig-9-2.png",
-  "9.3": "figures/fig-9-3.png",
-  "9.4": "figures/fig-9-4.png",
-  "9.5": "figures/fig-9-5.png",
-  "9.6": "figures/fig-9-6.png",
-  "9.7": "figures/fig-9-7.png",
-  "9.8": "figures/fig-9-8.png",
-  "10.3": "figures/fig-10-3.png",
-  "10.5": "figures/fig-10-5.png",
-  "10.6": "figures/fig-10-6.png",
-  "10.7": "figures/fig-10-7.png",
-  "10.8": "figures/fig-10-8.png",
-  "10.9": "figures/fig-10-9.png",
-  "10.10": "figures/fig-10-10.png",
-  "10.11": "figures/fig-10-11.png",
-  "10.12": "figures/fig-10-12.png",
-  "10.13": "figures/fig-10-13.png",
-  "10.14": "figures/fig-10-14.png",
-  "11.2": "figures/fig-11-2.png",
-  "11.3": "figures/fig-11-3.png",
+  "8.13": "figures/fig-8-13.svg",
+  "9.1": "figures/fig-9-1.svg",
+  "9.2": "figures/fig-9-2.svg",
+  "9.3": "figures/fig-9-3.svg",
+  "9.4": "figures/fig-9-4.svg",
+  "9.5": "figures/fig-9-5.svg",
+  "9.6": "figures/fig-9-6.svg",
+  "9.7": "figures/fig-9-7.svg",
+  "9.8": "figures/fig-9-8.svg",
+  "10.3": "figures/fig-10-3.svg",
+  "10.5": "figures/fig-10-5.svg",
+  "10.6": "figures/fig-10-6.svg",
+  "10.7": "figures/fig-10-7.svg",
+  "10.8": "figures/fig-10-8.svg",
+  "10.9": "figures/fig-10-9.svg",
+  "10.10": "figures/fig-10-10.svg",
+  "10.11": "figures/fig-10-11.svg",
+  "10.12": "figures/fig-10-12.svg",
+  "10.13": "figures/fig-10-13.svg",
+  "10.14": "figures/fig-10-14.svg",
+  "11.2": "figures/fig-11-2.svg",
+  "11.3": "figures/fig-11-3.svg",
   "11.4": "figures/fig-11-4.png",
-  "12.1": "figures/fig-12-1.png",
-  "12.2": "figures/fig-12-2.png",
-  "12.3": "figures/fig-12-3.png",
-  "12.4": "figures/fig-12-4.png",
-  "12.5": "figures/fig-12-5.png",
-  "12.6": "figures/fig-12-6.png",
-  "12.7": "figures/fig-12-7.png",
-  "12.8": "figures/fig-12-8.png",
-  "12.9": "figures/fig-12-9.png",
-  "12.10": "figures/fig-12-10.png",
-  "12.11": "figures/fig-12-11.png",
-  "12.12": "figures/fig-12-12.png",
-  "12.13": "figures/fig-12-13.png",
-  "12.14": "figures/fig-12-14.png",
-  "12.15": "figures/fig-12-15.png",
+  "12.1": "figures/fig-12-1.svg",
+  "12.2": "figures/fig-12-2.svg",
+  "12.3": "figures/fig-12-3.svg",
+  "12.4": "figures/fig-12-4.svg",
+  "12.5": "figures/fig-12-5.svg",
+  "12.6": "figures/fig-12-6.svg",
+  "12.7": "figures/fig-12-7.svg",
+  "12.8": "figures/fig-12-8.svg",
+  "12.9": "figures/fig-12-9.svg",
+  "12.10": "figures/fig-12-10.svg",
+  "12.11": "figures/fig-12-11.svg",
+  "12.12": "figures/fig-12-12.svg",
+  "12.13": "figures/fig-12-13.svg",
+  "12.14": "figures/fig-12-14.svg",
+  "12.15": "figures/fig-12-15.svg",
 )
 
 #let _fig-width = (

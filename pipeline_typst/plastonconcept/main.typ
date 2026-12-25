@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《塑变子概念：结构材料的塑性变形》
 // 原著：Isao Tanaka, Nobuhiro Tsuji, Haruyuki Inui (eds.)
 // The Plaston Concept: Plastic Deformation in Structural Materials, Springer 2022, CC BY 4.0
@@ -41,11 +42,11 @@
     #text(size: 18pt, weight: "bold", fill: rgb("#16324f"), it.body)
   ]
 ]
-#show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em)[
+#show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 13pt, weight: "bold", fill: c-accent, it.body)
 ]
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em)[
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 11.3pt, weight: "bold", fill: rgb("#233d5c"), it.body)
 ]

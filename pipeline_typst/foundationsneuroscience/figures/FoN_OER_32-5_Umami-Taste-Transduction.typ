@@ -1,0 +1,90 @@
+// ============================================================
+//  图：鲜味转导（FoN_OER_32-5_Umami-Taste-Transduction，1281x~620）
+//  鲜味分子结合 G 蛋白偶联受体二聚体（T1R1 & T1R3）-> 磷脂酶 C ->
+//  IP3 -> 钙库释放 Ca2+ 与 Na+ 内流 -> 去极化 -> ATP 释放。
+// ============================================================
+#import "_lib.typ": *
+#import "@preview/cetz:0.5.3": canvas, draw
+#set page(width: 16cm, height: 16 * 620 / 1281 * 1cm, margin: 0pt)
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7pt, lang: "zh", region: "cn")
+#let u = 16 / 1281
+#let P(x, y) = (x * u, -y * u)
+#context canvas({
+  import draw: *
+  rect(P(0, 0), P(1281, 620), fill: white, stroke: none)
+
+  // 细胞轮廓
+  draw.bezier(P(260, 230), P(270, 160), P(262, 190), P(266, 170), stroke: 2.2pt + black)
+  draw.bezier(P(270, 160), P(285, 120), P(275, 140), P(280, 128), stroke: 2.2pt + black)
+  draw.bezier(P(285, 120), P(295, 100), P(288, 110), P(292, 104), stroke: 2.2pt + black)
+  draw.bezier(P(295, 100), P(305, 120), P(298, 108), P(302, 114), stroke: 2.2pt + black)
+  draw.bezier(P(305, 120), P(315, 100), P(308, 110), P(312, 104), stroke: 2.2pt + black)
+  draw.bezier(P(315, 100), P(325, 120), P(318, 108), P(322, 114), stroke: 2.2pt + black)
+  draw.bezier(P(325, 120), P(340, 160), P(330, 140), P(336, 150), stroke: 2.2pt + black)
+  draw.bezier(P(340, 160), P(350, 230), P(344, 190), P(348, 210), stroke: 2.2pt + black)
+  draw.bezier(P(350, 230), P(360, 400), P(355, 320), P(358, 360), stroke: 2.2pt + black)
+  draw.bezier(P(360, 400), P(300, 440), P(345, 420), P(325, 435), stroke: 2.2pt + black)
+  draw.bezier(P(300, 440), P(250, 400), P(275, 430), P(260, 418), stroke: 2.2pt + black)
+  draw.bezier(P(250, 400), P(260, 230), P(245, 320), P(252, 270), stroke: 2.2pt + black)
+
+  // 受体二聚体（T1R1 紫、T1R3 蓝绿）
+  for (x, col) in ((285, rgb("#8a4aa8")), (320, rgb("#4aa8b8"))) {
+    draw.rect(P(x - 8, 108), P(x + 8, 138), fill: col, stroke: 1.2pt + black, radius: 0.04)
+  }
+  // 鲜味分子（棕黄）
+  draw.rect(P(232, 75), P(250, 93), fill: rgb("#c0a060"), stroke: 1.2pt + black, radius: 0.03)
+  ARR(P(250, 88), P(280, 108), stroke: 1.4pt + black, scale: 0.35)
+  draw.rect(P(355, 70), P(373, 88), fill: rgb("#c0a060"), stroke: 1.2pt + black, radius: 0.03)
+  ARR(P(355, 82), P(330, 106), stroke: 1.4pt + black, scale: 0.35)
+  draw.rect(P(300, 125), P(330, 145), fill: rgb("#8ad0c0"), stroke: 1.2pt + black, radius: 0.04)
+  draw.circle(P(255, 210), radius: (12 * u, 18 * u), fill: rgb("#c08040"), stroke: 1.4pt + black)
+  ARR(P(300, 150), P(268, 192), stroke: 1.4pt + black, scale: 0.35)
+  draw.circle(P(290, 225), radius: 0.035, fill: rgb("#7a4a8a"), stroke: 1pt + black)
+  ARR(P(270, 220), P(284, 224), stroke: 1.2pt + black, scale: 0.3)
+  ARR(P(295, 225), P(320, 230), stroke: 1.2pt + black, scale: 0.3)
+  draw.circle(P(335, 220), radius: (22 * u, 36 * u), fill: rgb("#d8c8e8"), stroke: 1.6pt + black)
+  for i in range(6) {
+    draw.circle(P(330 + calc.rem(i, 2) * 10, 200 + i * 7), radius: 0.045, fill: rgb("#7a4a8a"), stroke: 1pt + black)
+  }
+  ARR(P(335, 258), P(335, 290), stroke: 1.4pt + black, scale: 0.35)
+  for (x, y) in ((330, 305), (340, 312), (325, 330), (335, 340)) {
+    draw.circle(P(x, y), radius: 0.04, fill: rgb("#7a4a8a"), stroke: 0.8pt + black)
+  }
+  draw.rect(P(248, 290), P(280, 310), fill: rgb("#4a8ad0"), stroke: 1.4pt + black, radius: 0.04)
+  draw.circle(P(220, 280), radius: 0.045, fill: rgb("#4a8ad0"), stroke: 1pt + black)
+  ARR(P(230, 285), P(262, 298), stroke: 1.4pt + black, scale: 0.35)
+  for (x, y) in ((295, 320), (305, 335), (290, 350)) {
+    draw.circle(P(x, y), radius: 0.045, fill: rgb("#4a8ad0"), stroke: 1pt + black)
+  }
+  T(P(320, 380), [去极化], size: 10pt)
+  draw.rect(P(270, 400), P(284, 430), fill: rgb("#f0d040"), stroke: 1.2pt + black, radius: 0.03)
+  draw.rect(P(320, 400), P(334, 430), fill: rgb("#f0d040"), stroke: 1.2pt + black, radius: 0.03)
+  for (x, y) in ((290, 415), (305, 425), (300, 440), (280, 440)) {
+    draw.circle(P(x, y), radius: 0.045, fill: rgb("#f0c040"), stroke: 1pt + black)
+  }
+  T(P(320, 428), [ATP], size: 10pt, anchor: "start")
+  draw.bezier(P(260, 465), P(300, 470), P(275, 462), P(290, 466), stroke: 2pt + black)
+  draw.bezier(P(300, 470), P(340, 465), P(315, 476), P(330, 470), stroke: 2pt + black)
+  draw.bezier(P(340, 465), P(335, 520), P(342, 495), P(338, 510), stroke: 2pt + black)
+  draw.bezier(P(335, 520), P(265, 520), P(305, 530), P(280, 525), stroke: 2pt + black)
+  draw.bezier(P(265, 520), P(260, 465), P(258, 495), P(257, 480), stroke: 2pt + black)
+  ARR(P(300, 448), P(300, 465), stroke: 1.4pt + black, scale: 0.35)
+
+  // 标签
+  T(P(130, 95), [鲜], size: 12pt, anchor: "start")
+  T(P(130, 123), [分子], size: 12pt, anchor: "start")
+  draw.line(P(200, 105), P(230, 85), stroke: 1.4pt + black)
+  T(P(340, 55), [G 蛋白偶联], size: 12pt, anchor: "start")
+  T(P(340, 83), [受体二聚体], size: 12pt, anchor: "start")
+  T(P(340, 111), [(T1R1 与 T1R3)], size: 12pt, anchor: "start")
+  T(P(210, 205), [磷脂酶 C], size: 11pt, anchor: "end")
+  T(P(300, 240), [IP#sub[3]], size: 10pt, anchor: "start")
+  T(P(390, 205), [钙], size: 11pt, anchor: "start")
+  T(P(390, 233), [储存], size: 11pt, anchor: "start")
+  T(P(220, 290), [Na#super[+]], size: 11pt, anchor: "end")
+  T(P(352, 300), [Ca#super[2+]], size: 10pt, anchor: "start")
+  T(P(240, 355), [钙激活], size: 11pt, anchor: "end")
+  T(P(240, 383), [离子通道], size: 11pt, anchor: "end")
+  T(P(250, 505), [传入], size: 12pt, anchor: "end")
+  T(P(250, 533), [轴突], size: 12pt, anchor: "end")
+})

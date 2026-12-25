@@ -53,19 +53,19 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.4em, below: 0.6em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.4em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 13.6pt, weight: "bold", fill: c-green-d, it.body)
     #v(0.16em)
     #line(length: 100%, stroke: 0.7pt + c-line)
   ]
   // 三级标题
-  show heading.where(level: 3): it => block(above: 1.05em, below: 0.4em)[
+  show heading.where(level: 3): it => block(above: 1.05em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 11.2pt, weight: "bold", fill: c-green, it.body)
   ]
   // 四级标题（原书无编号小标题）
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.35em)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 10.4pt, weight: "bold", fill: c-ink, it.body)
   ]
@@ -85,8 +85,8 @@
 // 带编号的行间公式
 #let eqn(num, body) = block(width: 100%, above: 0.65em, below: 0.65em, breakable: false)[
   #set par(first-line-indent: 0pt, justify: false)
-  #grid(columns: (1fr, 3.2em), align(center, body),
-    align(right, text(size: 9.2pt, fill: luma(80))[#("(" + str(num) + ")")]))
+  #grid(columns: (1fr, 3.2em), align(center + horizon, body),
+    align(right + horizon, text(size: 9.2pt, fill: luma(80))[#("(" + str(num) + ")")]))
 ]
 
 // 图注：88% 宽、两端对齐、行距 0.72em
@@ -141,21 +141,23 @@
   #text(size: 8.2pt, fill: luma(70), body)
 ]
 
-// 缩进列表（grid 两列，避免悬挂错位）
+// 悬挂缩进列表：用原生 list/enum，避免 grid 行高计算导致行间重叠
 #let glist(..items, marker: "•") = {
   let arr = items.pos()
-  grid(
-    columns: (1.2em, 1fr), column-gutter: 0.35em,
-    align: (left + top, left + top),
-    ..arr.map(it => (text(fill: c-green)[#marker], it)).flatten()
+  list(
+    marker: text(fill: c-green)[#marker],
+    indent: 1.25em,
+    body-indent: 0.45em,
+    ..arr
   )
 }
 #let nlist(..items) = {
   let arr = items.pos()
-  grid(
-    columns: (1.5em, 1fr), column-gutter: 0.35em,
-    align: (left + top, left + top),
-    ..arr.enumerate().map(((i, it)) => (text(fill: c-green-d)[#(i+1).], it)).flatten()
+  enum(
+    numbering: "1.",
+    indent: 1.35em,
+    body-indent: 0.45em,
+    ..arr
   )
 }
 

@@ -46,7 +46,7 @@
   ]
   // 二级标题：节（单行）
   show heading.where(level: 2): it => block(
-    above: 1.15em, below: 0.46em, width: 100%, sticky: true
+    above: 1.15em, below: 0.8em, width: 100%, sticky: true
   )[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
     #text(size: 13.6pt, fill: c-main-d, it.body)
@@ -55,7 +55,7 @@
   ]
   // 三级标题：小节（单行）
   show heading.where(level: 3): it => block(
-    above: 0.9em, below: 0.34em, width: 100%, sticky: true
+    above: 0.9em, below: 0.8em, width: 100%, sticky: true
   )[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
     #text(size: 11.6pt, fill: c-main, it.body)

@@ -6,8 +6,8 @@
 //   * 黑轴坐标系（x 轴为时间、y 轴为浓度），无刻度；
 //   * 蓝色实线 Substrate：每个周期起始瞬时跃升，随后指数衰减回基线；
 //   * 橙色虚线 Product：周期内由低基线快速上升至平台，平台末端垂直跌回基线；
-//   * 细竖线标出周期边界（上部实线、下部虚线），顶部双箭头标注 "Cycle i"；
-//   * 左侧尺寸线标注 "Preparation Time"，底部双箭头标注 "Time Horizon"；
+//   * 细竖线标出周期边界（上部实线、下部虚线），顶部双箭头标注 "循环 i"；
+//   * 左侧尺寸线标注 "准备时间"，底部双箭头标注 "时间范围"；
 //   * 右上角圆角图例框：蓝实线 Substrate、橙虚线 Product。
 //
 // 绘制约定：
@@ -19,7 +19,7 @@
 // ---------- 画布：按原图比例 704 : 544，宽 14 cm ----------
 #let u = 14 / 704
 #set page(width: 14cm, height: 544 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.74pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -119,14 +119,14 @@
   // ===================================================================
   // 3. 尺寸标注线
   // ===================================================================
-  // 顶部 "Cycle i" 双箭头：x 290 → 436，y = 51
+  // 顶部 "循环 i" 双箭头：x 290 → 436，y = 51
   draw.line(P(290.5, 51), P(436.5, 51), stroke: thin-stroke)
   draw.line(P(290.5, 51), P(305, 39), stroke: thin-stroke)   // 左箭头（指向左）
   draw.line(P(290.5, 51), P(305, 63), stroke: thin-stroke)
   draw.line(P(436.5, 51), P(422, 39), stroke: thin-stroke)   // 右箭头（指向右）
   draw.line(P(436.5, 51), P(422, 63), stroke: thin-stroke)
 
-  // 左中 "Preparation Time" 尺寸线：y = 122.5，从 x 95 到 x 350
+  // 左中 "准备时间" 尺寸线：y = 122.5，从 x 95 到 x 350
   // 在周期边界 x=290 处有向右箭头，在 x=338 的短刻线处有向左箭头
   draw.line(P(95, 122.5), P(350, 122.5), stroke: thin-stroke)
   draw.line(P(290.5, 122.5), P(283, 117), stroke: thin-stroke) // 指向右
@@ -136,7 +136,7 @@
   // x=338 处的竖直短刻线（标示 Preparation Time 的终点）
   draw.line(P(338, 93), P(338, 156), stroke: thin-stroke)
 
-  // 底部 "Time Horizon" 双箭头：y = 516.5，x 44.5 → 632.5
+  // 底部 "时间范围" 双箭头：y = 516.5，x 44.5 → 632.5
   draw.line(P(44.5, 516.5), P(632.5, 516.5), stroke: thin-stroke)
   draw.line(P(44.5, 516.5), P(56.5, 506), stroke: thin-stroke)   // 左箭头
   draw.line(P(44.5, 516.5), P(56.5, 527), stroke: thin-stroke)
@@ -196,28 +196,28 @@
       dash: (array: (7pt, 3pt)),
     ),
   )
-  draw.content(P(583, 50.5), anchor: "west", text(size: 11.5pt, weight: "bold", fill: c-ink, "Substrate"))
-  draw.content(P(583, 80.5), anchor: "west", text(size: 11.5pt, weight: "bold", fill: c-ink, "Product"))
+  draw.content(P(583, 50.5), anchor: "west", text(size: 6.46pt, weight: "bold", fill: c-ink, "基材"))
+  draw.content(P(583, 80.5), anchor: "west", text(size: 6.46pt, weight: "bold", fill: c-ink, "产品"))
 
   // ===================================================================
   // 7. 文字标注
   // ===================================================================
-  // "Cycle i"（i 为斜体）
+  // "循环 i"（i 为斜体）
   draw.content(
     P(370.5, 31),
     anchor: "center",
-    text(size: 13pt, fill: c-ink, [Cycle #emph[i]]),
+    text(size: 7.31pt, fill: c-ink, [Cycle #emph[i]]),
   )
-  // "Preparation Time"：位于左侧尺寸线上方
+  // "准备时间"：位于左侧尺寸线上方
   draw.content(
     P(100, 105),
     anchor: "west",
-    text(size: 13pt, fill: c-ink, "Preparation Time"),
+    text(size: 7.31pt, fill: c-ink, "准备时间"),
   )
-  // "Time Horizon"：位于底部尺寸线上方居中
+  // "时间范围"：位于底部尺寸线上方居中
   draw.content(
     P(338.5, 494),
     anchor: "center",
-    text(size: 13pt, fill: c-ink, "Time Horizon"),
+    text(size: 7.31pt, fill: c-ink, "时间范围"),
   )
 })

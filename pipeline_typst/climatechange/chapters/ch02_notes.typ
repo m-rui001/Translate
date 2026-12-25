@@ -6,7 +6,7 @@
 ]
 #block(width: 100%, above: 0.5em)[
 #notes(
-  [Koppers, A., & Coggon, R. (Eds.) (2020). \*Exploring Earth by Scientific Ocean Drilling: 2050 Science Framework.\* Integrated Ocean Discovery Program, 132 pages, https://www.iodp.org/2050-science-framework.],
+  [Koppers, A., & Coggon, R. (Eds.) (2020). _Exploring Earth by Scientific Ocean Drilling: 2050 Science Framework._ Integrated Ocean Discovery Program, 132 pages, https://www.iodp.org/2050-science-framework.],
   [某些大气分类还把第 5 层——散逸层——列为最外层。],
   [Gayatri et al. (2017); Mishra (2020); and Mishra, Aadhar (2021).],
   [Mishra (2020)],
@@ -20,8 +20,8 @@
   [AMAP, 2012. Climate Change in the Arctic–A Hot Topic. SWIPA 2011: Snow, Water, Ice and Permafrost in the Arctic. Arctic Monitoring and Assessment Programme (AMAP), Oslo. 17 pp, 978–82-7971–072-1, https://www.amap.no/documents/doc/climate-change-in-the-arctic-a-hot-topic/101.],
   [此类细节可从更详细的月图观察：https://gml.noaa.gov/ccgg/trends/。],
   [见 https://ugc.berkeley.edu/background-content/earths-internal-heat/。],
-  [\*来源\* IPCC 2021 第 7 章图 2。载：Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change……],
-  [\*来源\*：IPCC 2021 第 2 章图 10。载：Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change……],
+  [_来源_ IPCC 2021 第 7 章图 2。载：Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change……],
+  [_来源_：IPCC 2021 第 2 章图 10。载：Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change……],
   [来自美国国家冰雪数据中心：https://nsidc.org/learn/parts-cryosphere/sea-ice。],
   [表 2.4 来源：IPCC https://www.ipcc.ch/report/ar6/wg1/figures/chapter-5/figure-5-12；以及 NNEP/GRID-Arendal https://www.grida.no/resources/6453。],
 )

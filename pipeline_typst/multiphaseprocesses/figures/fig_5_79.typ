@@ -105,11 +105,12 @@
     let xt = x0 + (x1 - x0) * k / 8
     draw.line(P(xt, y1), P(xt, y1 - 5), stroke: axis-stroke)
     draw.line(P(xt, y0), P(xt, y0 + 5), stroke: axis-stroke)
-    draw.content(P(xt, y1 + 8), text(size: 9.8pt, fill: c-ink, str(k / 2) + ".0"), anchor: "north")
+    draw.content(P(xt, y1 + 8), text(size: 9.8pt, fill: c-ink,
+    if calc.even(k) { str(k / 2) + ".0" } else { str(calc.floor(k / 2)) + ".5" }), anchor: "north")
   }
   // 坐标轴名称
   draw.content(P(ylabel-pos.at(0), ylabel-pos.at(1)), rotate(-90deg, text(size: 10.5pt, fill: c-ink, ylabel)), anchor: "center")
-  draw.content(P(xlabel-pos.at(0), xlabel-pos.at(1)), text(size: 10.5pt, fill: c-ink, "Time/h"), anchor: "north")
+  draw.content(P(xlabel-pos.at(0), xlabel-pos.at(1)), text(size: 10.5pt, fill: c-ink, "时间/h"), anchor: "north")
 }
 
 // 图例：圆角白底框 + 若干行（每行 = 颜色 + 标签 + 数学符号）
@@ -161,7 +162,7 @@
   let (x0, y0, x1, y1) = (104, 113.5, 719, 383.5)
   let (ymin, ymax) = (1.0, 3.0)
   let yticks = (1.0, 1.5, 2.0, 2.5, 3.0)
-  axes(x0, y0, x1, y1, ymin, ymax, yticks, v => str(v), "Level/dm", (62, 248), (411.5, 430))
+  axes(x0, y0, x1, y1, ymin, ymax, yticks, v => str(v), "液位/dm", (62, 248), (411.5, 430))
   let M = mapper(x0, y0, x1, y1, ymin, ymax)
   for (col, se-f, sim-f, outliers, amp) in top-series {
     curve(x0, y0, x1, y1, ymin, ymax, sim-f, col, dashed: true)
@@ -206,7 +207,7 @@
   let (x0, y0, x1, y1) = (121.5, 652, 735.5, 841)
   let (ymin, ymax) = (0.0, 0.8)
   let yticks = (0.0, 0.2, 0.4, 0.6, 0.8)
-  axes(x0, y0, x1, y1, ymin, ymax, yticks, v => str(v), "Massfrac./g/g", (63, 747), (429, 882))
+  axes(x0, y0, x1, y1, ymin, ymax, yticks, v => str(v), "质量分数/g/g", (63, 747), (429, 882))
   let M = mapper(x0, y0, x1, y1, ymin, ymax)
   for (col, se-f, sim-f, meas) in mid-series {
     curve(x0, y0, x1, y1, ymin, ymax, sim-f, col, dashed: true)
@@ -247,7 +248,7 @@
   let yticks = (0.0, 0.002, 0.004, 0.006, 0.008, 0.010)
   axes(x0, y0, x1, y1, ymin, ymax, yticks, v => {
     if v == 0.0 { "0.000" } else if v == 0.010 { "0.010" } else { "0.00" + str(int(v * 1000 + 0.5)) }
-  }, "Massfrac./g/g", (63, 1209), (429, 1350))
+  }, "质量分数/g/g", (63, 1209), (429, 1350))
   let M = mapper(x0, y0, x1, y1, ymin, ymax)
   for (col, se-f, sim-f, meas) in bot-series {
     curve(x0, y0, x1, y1, ymin, ymax, sim-f, col, dashed: true)

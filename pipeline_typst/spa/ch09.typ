@@ -153,7 +153,7 @@ $ "若对某个" w in "pred"(X=E), ⟦w⟧_1 != "unreachable" $
 
 同样，如果该节点没有可达前驱，则隐含地有 $⟦X = E⟧_1 = "unreachable"$。对于 CFG 中每个可达前驱 $w$，$⟦w⟧_1$ 是 $w$ 的跳转函数。通过计算这些函数的最小上界并与传递函数复合，我们向前推进一步，从而得到 $v$ 的跳转函数，如下图所示用粗虚线边表示。
 
-#fig(image("figures/ch9_jump_step.png", width: 34%), caption: [由前驱跳转函数复合得到节点跳转函数的步骤。])
+#fig(image("figures/ch9_jump_step.svg", width: 34%), caption: [由前驱跳转函数复合得到节点跳转函数的步骤。])
 
 变量声明节点可以类似处理，并且如第 8 章那样，我们简单地把 `return E` 指令当作赋值 `result = E`。
 
@@ -169,7 +169,7 @@ $ ⟦X = square⟧_1(s) = ⟦v'⟧_1(s) without {X} union ( (t_(X="result") comp
 
 把 $s$ 看作包含 $v$ 的函数入口处可能未初始化变量集合。跳转函数与传递函数的复合 $t_(X="result") compose ⟦w⟧_1 compose t_(X_1,...,X_n=E_1,...,E_n) compose ⟦v'⟧_1$ 定义了从包含 $v$ 的函数入口，经由调用 $v'$ 穿过函数 $f$，到达 $v$ 的所有过程间有效执行路径 #footnote[如第 8.2 节解释，过程间有效路径是 CFG 中所有调用和返回都匹配的路径。] 的跳转函数：
 
-#fig(image("figures/ch9_summary_path.png", width: 78%), caption: [穿过被调用函数的过程间有效路径摘要。])
+#fig(image("figures/ch9_summary_path.svg", width: 78%), caption: [穿过被调用函数的过程间有效路径摘要。])
 
 #ex(9.6)[对其余种类的 CFG 节点（例如 `if E`）合适的约束规则是什么？]
 
@@ -211,7 +211,7 @@ $ ⟦v⟧_2 = cases(
 
 这可以图示如下：
 
-#fig(image("figures/ch9_jump_apply.png", width: 24%), caption: [将预分析跳转函数应用于入口抽象状态。])
+#fig(image("figures/ch9_jump_apply.svg", width: 24%), caption: [将预分析跳转函数应用于入口抽象状态。])
 
 #ex(9.7)[证明可能未初始化变量分析的这种两阶段替代表述与原表述具有相同精度，即对每个程序点计算出相同的可能未初始化变量集合。]
 
@@ -248,7 +248,7 @@ $ g(d) = f({d}) without f(emptyset) quad "对" d in D $
 
 任何这样的函数都可以紧凑地表示为有 $2 dot (|D| + 1)$ 个节点的二部图——换句话说，比上面建议的朴素表示指数级更简洁。例如，当 $D = {d_1, d_2, d_3}$ 时，图
 
-#fig(image("figures/ch9_bipartite.png", width: 32%), caption: [分配函数 g 的二部图表示示例。])
+#fig(image("figures/ch9_bipartite.svg", width: 32%), caption: [分配函数 g 的二部图表示示例。])
 
 表示函数 $g$，其中 $g(bullet) = {d_1}$，$g(d_1) = emptyset$，$g(d_2) = g(d_3) = {d_3}$，从而表示函数 $f$：若 $d_2 in S$ 或 $d_3 in S$ 则 $f(S) = {d_1, d_3}$，否则 $f(S) = {d_1}$。一般地，边由下式定义：
 
@@ -273,7 +273,7 @@ a = b + d;
 
 这可以用图例说明，下面是复合的一个例子：
 
-#fig(image("figures/ch9_compose.png", width: 72%), caption: [分配函数复合的二部图示意。])
+#fig(image("figures/ch9_compose.svg", width: 72%), caption: [分配函数复合的二部图示意。])
 
 结果图中的边 $d_2 -> d_1$ 和 $d_3 -> d_1$ 可以省略；由于有边 $bullet -> d_1$，它们是不必要的，但包含它们更简单。
 
@@ -294,7 +294,7 @@ $ g(d_1, bullet)(e) = ⊥ quad "对" d_1 in D, e in L $
 
 例如，假定 $D = {d_1, d_2, d_3}$，$L$ 是第 5.2 节的常量传播格。下面是这样一个函数 $g$ 的二部图表示：
 
-#fig(image("figures/ch9_labeled_bip.png", width: 42%), caption: [带函数标签的二部图表示示例。])
+#fig(image("figures/ch9_labeled_bip.svg", width: 42%), caption: [带函数标签的二部图表示示例。])
 
 如果例如 $m : D -> L$ 是函数 $m = [d_1 mapsto ⊥, d_2 mapsto 42, d_3 mapsto ⊤]$，那么 $f(m) = [d_1 mapsto 5, d_2 mapsto ⊤, d_3 mapsto ⊥]$。
 
@@ -322,7 +322,7 @@ IFDS 覆盖抽象状态格形如 $cal(P)(D)$（$D$ 为有限集合）且所有�
 
 例如，如果 $"Var" = {x, y, z}$，$v$ 是赋值 $x = y + z$，其前驱为 $v' in "pred"(v)$，那么使用可能未初始化变量分析的赋值传递函数时，$E$ 包含这些边：
 
-#fig(image("figures/ch9_exploded_edges.png", width: 34%), caption: [赋值传递函数在展开 CFG 中产生的边。])
+#fig(image("figures/ch9_exploded_edges.svg", width: 34%), caption: [赋值传递函数在展开 CFG 中产生的边。])
 
 展开 CFG 具有如下性质：数据流事实 $d in D$ 可能在 CFG 节点 $v$ 成立，当且仅当 $"⟨" v, d "⟩"$ 在展开 CFG 中沿过程间有效路径从 $"⟨entry"_"main", bullet "⟩"$ 可达（见练习 9.23）。
 
@@ -365,7 +365,7 @@ $ ==> ⟦"⟨" v_0, d_1 "⟩" arrow.r.long "⟨" v, d_5 "⟩"⟧ in P $
 
 这条规则涉及的数据流可以如下图示，其中实边和虚边分别表示 $E$ 和 $P$ 中的边，粗虚边是规则加入的新边：
 
-#fig(image("figures/ch9_ifds.png", width: 56%), caption: [IFDS 路径边规则的数据流示意。])
+#fig(image("figures/ch9_ifds.svg", width: 56%), caption: [IFDS 路径边规则的数据流示意。])
 
 注意这条规则如何使用被调用函数出口节点 $w'$ 的路径边作为函数的摘要，以及数据流只沿过程间有效路径流动，这对获得期望的上下文敏感性至关重要。
 
@@ -478,7 +478,7 @@ $ quad ==> m_4 compose m_3 compose m_2 compose m_1 ⊑ ⟦"⟨" v_0, d_1 "⟩" a
 
 边函数的复合表达 $"⟨" v_0, d_1 "⟩"$ 的抽象值如何影响 $"⟨" v, d_5 "⟩"$ 的抽象值。这条规则可以像 IFDS 中相应规则那样图示，但现在带有边标签（其中 $m = m_4 compose m_3 compose m_2 compose m_1$）：
 
-#fig(image("figures/ch9_ide.png", width: 56%), caption: [IDE 带边标签的路径规则示意。])
+#fig(image("figures/ch9_ide.svg", width: 56%), caption: [IDE 带边标签的路径规则示意。])
 
 第四条约束规则适用于调用后节点 $v$，其中 $v'$ 是关联调用节点，$v_0$ 是包含 $v$ 和 $v'$ 的函数的条目节点：
 

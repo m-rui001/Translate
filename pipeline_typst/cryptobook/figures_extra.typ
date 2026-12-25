@@ -20,10 +20,10 @@
     （b）使用 AES 在 ECB 模式下加密明文
   ])),
   "fig:4-12": grid(columns: (1fr, 1fr), column-gutter: 8pt, row-gutter: 4pt,
-    image("figures/ref-4-12-a.png", width: 100%),
-    image("figures/ref-4-12-b.png", width: 100%),
-    image("figures/ref-4-12-c.png", width: 100%),
-    image("figures/ref-4-12-d.png", width: 100%)),
+    image("figures/ref-4-12-a.svg", width: 100%),
+    image("figures/ref-4-12-b.svg", width: 100%),
+    image("figures/ref-4-12-c.svg", width: 100%),
+    image("figures/ref-4-12-d.svg", width: 100%)),
   "fig:4-9a": align(center, block(stroke: 0.6pt + luma(150), inset: 8pt, radius: 2pt, [
     #text(size: 9pt)[DES 挑战中使用的 24 字节明文消息：]
     #v(3pt)
@@ -34,22 +34,22 @@
   ])),
 
   // ---- 第 10 章 ----
-  "fig:10-1": _fig-img("fig-10.1.png", 60),
-  "fig:10-2": _fig-img("fig-10.2.png", 52),
-  "fig:10-4": _fig-img("fig-10.4.png", 80),
-  "fig:10-5": _fig-img("fig-10.5.png", 71),
+  "fig:10-1": _fig-img("fig-10.1.svg", 60),
+  "fig:10-2": _fig-img("fig-10.2.svg", 52),
+  "fig:10-4": _fig-img("fig-10.4.svg", 80),
+  "fig:10-5": _fig-img("fig-10.5.svg", 71),
 
   // ---- 第 11 章 ----
-  "fig:11-2": _fig-img("fig-11.2.png", 65),
-  "fig:11-3": _fig-img("fig-11.3.png", 65),
+  "fig:11-2": _fig-img("fig-11.2.svg", 65),
+  "fig:11-3": _fig-img("fig-11.3.svg", 65),
 
   // ---- 第 12 章 ----
-  "fig:12-1": _fig-img("fig-12.1.png", 88),
-  "fig:12-2": _fig-img("fig-12.2.png", 78),
-  "fig:12-3": _fig-img("fig-12.3.png", 88),
-  "fig:12-4": _fig-img("fig-12.4.png", 79),
-  "fig:12-5": _fig-img("fig-12.5.png", 48),
-  "fig:12-7": _fig-img("fig-12.7.png", 88),
+  "fig:12-1": _fig-img("fig-12.1.svg", 88),
+  "fig:12-2": _fig-img("fig-12.2.svg", 78),
+  "fig:12-3": _fig-img("fig-12.3.svg", 88),
+  "fig:12-4": _fig-img("fig-12.4.svg", 79),
+  "fig:12-5": _fig-img("fig-12.5.svg", 48),
+  "fig:12-7": _fig-img("fig-12.7.svg", 88),
 
   // ---- 第 13 章 ----
   "fig:13-1": align(center, canvas({
@@ -67,11 +67,11 @@
     content((1, -0.75), anchor: "north", text(size: 8pt)[$sigma_i arrow.l^R S(upright("sk"), m_i)$])
     content((3.55, -1.25), anchor: "center", text(size: 8pt)[输出 $(m, sigma)$])
   })),
-  "fig:13-2": _fig-img("fig-13.2.png", 80),
-  "fig:13-3": _fig-img("fig-13.3.png", 65),
-  "fig:13-4": _fig-img("fig-13.4.png", 88),
-  "fig:13-5": _fig-img("fig-13.5.png", 88),
-  "fig:13-6": _fig-img("fig-13.6.png", 88),
+  "fig:13-2": _fig-img("fig-13.2.svg", 80),
+  "fig:13-3": _fig-img("fig-13.3.svg", 65),
+  "fig:13-4": _fig-img("fig-13.4.svg", 88),
+  "fig:13-5": _fig-img("fig-13.5.svg", 88),
+  "fig:13-6": _fig-img("fig-13.6.svg", 88),
 
   // ---- 第 14 章（CeTZ 重绘） ----
   "fig:14-1": align(center, canvas({
@@ -288,41 +288,41 @@
   })),
 
   // ---- 第 18 章 ----
-  "fig:18-6": _fig-img("fig-18.6.png", 88),
-  "fig:18-8": _fig-img("fig-18.8.png", 88),
-  "fig:18-12": _fig-img("fig-18.12.png", 88),
+  "fig:18-6": _fig-img("fig-18.6.svg", 88),
+  "fig:18-8": _fig-img("fig-18.8.svg", 88),
+  "fig:18-12": _fig-img("fig-18.12.svg", 88),
 
   // ---- 第 19 章 ----
-  "fig:19-3": _fig-img("fig-19.3.png", 71),
-  "fig:19-4": _fig-img("fig-19.4.png", 88),
+  "fig:19-3": _fig-img("fig-19.3.svg", 71),
+  "fig:19-4": _fig-img("fig-19.4.svg", 88),
 
   // ---- 第 20 章 ----
-  "fig:20-2": _fig-img("fig-20.2.png", 64),
+  "fig:20-2": _fig-img("fig-20.2.svg", 64),
 
   // ---- 第 21 章 ----
-  "fig:21-3": _fig-img("fig-21.3.png", 85),
-  "fig:21-4": _fig-img("fig-21.4.png", 88),
-  "fig:21-5": _fig-img("fig-21.5.png", 85),
-  "fig:21-6": _fig-img("fig-21.6.png", 88),
-  "fig:21-7": _fig-img("fig-21.7.png", 85),
-  "fig:21-8": _fig-img("fig-21.8.png", 85),
+  "fig:21-3": _fig-img("fig-21.3.svg", 85),
+  "fig:21-4": _fig-img("fig-21.4.svg", 88),
+  "fig:21-5": _fig-img("fig-21.5.svg", 85),
+  "fig:21-6": _fig-img("fig-21.6.svg", 88),
+  "fig:21-7": _fig-img("fig-21.7.svg", 85),
+  "fig:21-8": _fig-img("fig-21.8.svg", 85),
 
   // ---- 第 22 章 ----
-  "fig:22-1": _fig-img("fig-22.1.png", 88),
-  "fig:22-5": _fig-img("fig-22.5.png", 57),
+  "fig:22-1": _fig-img("fig-22.1.svg", 88),
+  "fig:22-5": _fig-img("fig-22.5.svg", 57),
 
   // ---- 第 23 章 ----
-  "fig:23-1": _fig-img("fig-23.1.png", 61),
-  "fig:23-2": _fig-img("fig-23.2.png", 45),
-  "fig:23-5": _fig-img("fig-23.5.png", 74),
-  "fig:23-6": _fig-img("fig-23.6.png", 74),
-  "fig:23-10": _fig-img("fig-23.10.png", 61),
-  "fig:23-11": _fig-img("fig-23.11.png", 72),
-  "fig:23-12": _fig-img("fig-23.12.png", 66),
-  "fig:23-13": _fig-img("fig-23.13.png", 66),
-  "fig:23-14": _fig-img("fig-23.14.png", 88),
-  "fig:23-15": _fig-img("fig-23.15.png", 88),
-  "fig:23-16": _fig-img("fig-23.16.png", 77),
-  "fig:23-17": _fig-img("fig-23.17.png", 86),
-  "fig:23-18": _fig-img("fig-23.18.png", 88),
+  "fig:23-1": _fig-img("fig-23.1.svg", 61),
+  "fig:23-2": _fig-img("fig-23.2.svg", 45),
+  "fig:23-5": _fig-img("fig-23.5.svg", 74),
+  "fig:23-6": _fig-img("fig-23.6.svg", 74),
+  "fig:23-10": _fig-img("fig-23.10.svg", 61),
+  "fig:23-11": _fig-img("fig-23.11.svg", 72),
+  "fig:23-12": _fig-img("fig-23.12.svg", 66),
+  "fig:23-13": _fig-img("fig-23.13.svg", 66),
+  "fig:23-14": _fig-img("fig-23.14.svg", 88),
+  "fig:23-15": _fig-img("fig-23.15.svg", 88),
+  "fig:23-16": _fig-img("fig-23.16.svg", 77),
+  "fig:23-17": _fig-img("fig-23.17.svg", 86),
+  "fig:23-18": _fig-img("fig-23.18.svg", 88),
 )

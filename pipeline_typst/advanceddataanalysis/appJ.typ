@@ -328,7 +328,7 @@ plot(theoretical.percentiles,simulated.percentiles)
 abline(0,1)
 ```
 
-#fig("J.1", [$alpha = 2.5,""$ $x_0$ = 1 的 Pareto 分布的理论百分位数，以及用 `rpareto` 函数从该分布模拟得到的 104 个值组成的样本的经验百分位数。（实线是 $x =y$ 对角线，供视觉参照。）], image("figures/fig_J_1.png", width: 86%))
+#fig("J.1", [$alpha = 2.5,""$ $x_0$ = 1 的 Pareto 分布的理论百分位数，以及用 `rpareto` 函数从该分布模拟得到的 104 个值组成的样本的经验百分位数。（实线是 $x =y$ 对角线，供视觉参照。）], image("figures/fig_J_1.svg", width: 86%))
 
 === J.4.1 再谈调试
 
@@ -409,7 +409,7 @@ abline(0,1)
 for (i in 1:10) { pareto.sim.vs.theory() }
 ```
 
-#fig("J.2", [将多个模拟分位数值与理论分位数进行比较。], image("figures/fig_J_2.png", width: 86%))
+#fig("J.2", [将多个模拟分位数值与理论分位数进行比较。], image("figures/fig_J_2.svg", width: 86%))
 
 ```r
 # Side-effects: Creates new plot, plots simulated points vs. theory
@@ -429,7 +429,7 @@ for (i in 1:10) {
 }
 ```
 
-#fig("J.3", [同图 J.2，但利用向子函数传递参数的功能来区分不同的模拟运行。], image("figures/fig_J_3.png", width: 86%))
+#fig("J.3", [同图 J.2，但利用向子函数传递参数的功能来区分不同的模拟运行。], image("figures/fig_J_3.svg", width: 86%))
 
 ```r
 # Set up plotting window, but don't put anything in it:
@@ -497,7 +497,7 @@ points(theoretical.percentiles, simulated.percentiles, ...)
 check.rpareto()
 ```
 
-#fig("J.4", [自动化检验`rpareto`。], image("figures/fig_J_4.png", width: 86%))
+#fig("J.4", [自动化检验`rpareto`。], image("figures/fig_J_4.svg", width: 86%))
 
 图 J.5 中#emph[所绘的]理论分位数全都太小了，因为它们对应的是阈值低得多的分布。
 
@@ -512,7 +512,7 @@ x
 check.rpareto(n=1e4, exponent=2.33, threshold=9e8)
 ```
 
-#fig("J.5", [`check.rpareto`中的一个缺陷。], image("figures/fig_J_5.png", width: 86%))
+#fig("J.5", [`check.rpareto`中的一个缺陷。], image("figures/fig_J_5.svg", width: 86%))
 
 ```r
 ## [1] 7
@@ -598,7 +598,7 @@ pareto.sim.vs.theory <- function(n,exponent,threshold,
 check.rpareto(1e4,2.33,9e8)
 ```
 
-#fig("J.6", [使用修正后的模拟检验器。], image("figures/fig_J_6.png", width: 86%))
+#fig("J.6", [使用修正后的模拟检验器。], image("figures/fig_J_6.svg", width: 86%))
 
 == J.6 避免迭代：操作对象
 
@@ -696,7 +696,7 @@ curve(x^2,col="grey",from=-5,to=5,ylab="")
 curve(huber,add=TRUE)
 ```
 
-#fig("J.7", [式 J.4 中的 Huber 损失函数 $psi$（黑色）与平方误差损失（灰色）的对比。], image("figures/fig_J_7.png", width: 86%))
+#fig("J.7", [式 J.4 中的 Huber 损失函数 $psi$（黑色）与平方误差损失（灰色）的对比。], image("figures/fig_J_7.svg", width: 86%))
 
 ```r
 # Calculate Huber's loss function

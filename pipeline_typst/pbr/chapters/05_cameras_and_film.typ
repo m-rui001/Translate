@@ -127,7 +127,7 @@ void InitMetadata(ImageMetadata *metadata) const;
   column-gutter: 8pt,
   row-gutter: 8pt,
   align: bottom,
-  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Cameras_and_Film__sportscar-original.jpg", width: 100%)), align(center, text(size: 8pt)[(a) 原始])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Cameras_and_Film__sportscar-1m-world.jpg", width: 100%)), align(center, text(size: 8pt)[(b) 平移后，世界空间])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Cameras_and_Film__sportscar-1m-cameraworld.jpg", width: 100%)), align(center, text(size: 8pt)[(c) 平移后，相机-世界空间])),
+  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Cameras_and_Film__sportscar-original.jpg", width: 100%)), align(center, text(size: 8pt)[(a) 原始])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Cameras_and_Film__sportscar-1m-world.svg", width: 100%)), align(center, text(size: 8pt)[(b) 平移后，世界空间])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Cameras_and_Film__sportscar-1m-cameraworld.jpg", width: 100%)), align(center, text(size: 8pt)[(c) 平移后，相机-世界空间])),
 )
   ],
   caption: [图 5.1：远离原点时浮点精度损失的影响。(a) 按原始描述，该场景位于距原点 10 个单位以内。在世界空间中渲染该场景得到了预期的图像。(b) 如果场景和相机都从原点平移 1,000,000 个单位，并且在世界空间中渲染该场景，那么用于表示场景的浮点精度会显著减少，从而产生这个糟糕的结果。(c) 如果在相机-世界空间中渲染平移后的场景，则可用的精度要多得多，几何细节得以保留。然而，由于相机位置的表示损失了精度，视点发生了轻微偏移。#emph[（模型由 Yasutoshi Mori 提供。）]],

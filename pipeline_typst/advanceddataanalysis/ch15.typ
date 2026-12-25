@@ -67,7 +67,7 @@ segments(x0 = demo.x[, 1], y0 = demo.x[, 2], x1 = projections[, 1], y1 = project
    2], col = "grey")
 ```
 
-#fig("15.1", [将数据点 $arrow(x)$（黑点）投影到空间中一条任意直线（蓝色虚线）上的示意图，该直线由沿其方向的一个单位向量 $w$ 表示（也是蓝色，但为实线）。蓝点是投影到蓝色直线上的结果，($arrow(x) · arrow(w)""arrow(w)$；灰线是向量残差，$x -(arrow(x) · arrow(w))arrow(w).$ 这些并不是把数据向量的某个分量对另一个分量做回归所得的残差。], image("figures/fig_15_1.png", width: 86%))
+#fig("15.1", [将数据点 $arrow(x)$（黑点）投影到空间中一条任意直线（蓝色虚线）上的示意图，该直线由沿其方向的一个单位向量 $w$ 表示（也是蓝色，但为实线）。蓝点是投影到蓝色直线上的结果，($arrow(x) · arrow(w)""arrow(w)$；灰线是向量残差，$x -(arrow(x) · arrow(w))arrow(w).$ 这些并不是把数据向量的某个分量对另一个分量做回归所得的残差。], image("figures/fig_15_1.svg", width: 86%))
 
 最小化均方残差。要使均方误差变小，我们必须使第二个求和项变大，也就是说，我们要最大化
 
@@ -149,39 +149,34 @@ $q$ = 1 的情形尤其有启发性。我们知道残差向量都与投影正交
 
 我们当然可以添加更强的统计假设；事实上，第 16 章将考察当我们的假设本质上相当于“数据位于一个低维线性子空间上，再加上噪声”时会发生什么。然而即便如此，PCA 对这种统计结构的估计也并不十分令人满意。
 
-#deq(none)[$"Variable" "Meaning"$]
-
-Sports是否为跑车的二元指示变量
-
-SUV是否为运动型多用途车（SUV）的指示变量
-
-#deq(none)[$"Wagon" "Indicator" \ "Minivan" "Indicator" \ "Pickup" "Indicator"$]
-
-AWD是否为全轮驱动的指示变量
-
-RWD是否为后轮驱动的指示变量
-
-Retail建议零售价（美元）
-
-Dealer经销商提货价（美元）
-
-Engine发动机排量（升）
-
-Cylinders发动机气缸数
-
-Horsepower发动机马力
-
-#deq(none)[$"CityMPG" "City" "gas" "mileage"$]
-
-HighwayMPG高速公路油耗里程
-
-#deq(none)[$"Weight" "Weight"("pounds")$]
-
-Wheelbase轴距（英寸）
-
-#deq(none)[$"Length" "Length"("inches") \ "Width" "Width"("inches")$]
-
-表 15.1 2004 年 cars 数据的特征。
+#align(center, block(width: 88%)[
+  #set text(size: 9.5pt)
+  #set par(first-line-indent: 0em)
+  #table(
+    columns: (auto, 1fr),
+    align: (left + horizon, left + horizon),
+    table.header([变量], [含义]),
+    [Sports], [是否为跑车的二元指示变量],
+    [SUV], [是否为运动型多用途车（SUV）的指示变量],
+    [Wagon], [是否为旅行车的指示变量],
+    [Minivan], [是否为厢式车的指示变量],
+    [Pickup], [是否为皮卡的指示变量],
+    [AWD], [是否为全轮驱动的指示变量],
+    [RWD], [是否为后轮驱动的指示变量],
+    [Retail], [建议零售价（美元）],
+    [Dealer], [经销商提货价（美元）],
+    [Engine], [发动机排量（升）],
+    [Cylinders], [发动机气缸数],
+    [Horsepower], [发动机马力],
+    [CityMPG], [城市燃气里程],
+    [HighwayMPG], [高速公路油耗里程],
+    [Weight], [重量（磅）],
+    [Wheelbase], [轴距（英寸）],
+    [Length], [长度（英寸）],
+    [Width], [宽度（英寸）],
+  )
+])
+#figcap("15.1", [2004 年 cars 数据的特征。])
 
 == 15.2 例 1：汽车
 
@@ -206,21 +201,23 @@ cars04.pca <- prcomp(cars04[, 8:18], scale. = TRUE)
 http://www.amstat.org/publications/jse/datasets/04cars.txt, with incomplete records
 ```
 
-SportsSUVWagonMinivanPickupAWDRWDRetailDealer
-
-Acura 3.5 RL00000004375539014
-
-Acura 3.5 RL Navigation00000004610041100
-
-Acura MDX01000103694533337
-
-Acura NSX S10000018976579978
-
-Acura RSX00000002382021761
-
-Acura TL00000003319530299
-
-表 15.2 2004 年汽车数据集的前几行和前几列。
+#align(center, block(width: 100%)[
+  #set text(size: 7.8pt)
+  #set par(first-line-indent: 0em)
+  #table(
+    columns: (1.8fr, 0.5fr, 0.5fr, 0.55fr, 0.6fr, 0.55fr, 0.5fr, 0.5fr, 0.75fr, 0.75fr),
+    inset: (x: 3pt, y: 2.6pt),
+    align: (left + horizon, center + horizon, center + horizon, center + horizon, center + horizon, center + horizon, center + horizon, center + horizon, center + horizon, center + horizon),
+    table.header([车型], [Sports], [SUV], [Wagon], [Minivan], [Pickup], [AWD], [RWD], [Retail], [Dealer]),
+    [Acura 3.5 RL], [0], [0], [0], [0], [0], [0], [0], [43755], [39014],
+    [Acura 3.5 RL Navigation], [0], [0], [0], [0], [0], [0], [0], [46100], [41100],
+    [Acura MDX], [0], [1], [0], [0], [0], [1], [0], [36945], [33337],
+    [Acura NSX S], [1], [0], [0], [0], [0], [0], [1], [89765], [79978],
+    [Acura RSX], [0], [0], [0], [0], [0], [0], [0], [23820], [21761],
+    [Acura TL], [0], [0], [0], [0], [0], [0], [0], [33195], [30299],
+  )
+])
+#figcap("15.2", [2004 年汽车数据集的前几行和前几列。])
 
 ```r
 round(cars04.pca$rotation[, 1:2], 2)
@@ -248,20 +245,20 @@ round(cars04.pca$rotation[, 1:2], 2)
 biplot(cars04.pca, cex = 0.4)
 ```
 
-#fig("15.2", [2004 年汽车数据的“双标图”。横轴表示在第一主成分上的投影，纵轴表示在第二主成分上的投影。车名标注在各车在主成分上的投影位置处（使用上方和右侧的坐标刻度）。红色箭头表示原始变量在主成分上的投影（使用下方和左侧的坐标刻度）。], image("figures/fig_15_2.png", width: 86%))
+#fig("15.2", [2004 年汽车数据的“双标图”。横轴表示在第一主成分上的投影，纵轴表示在第二主成分上的投影。车名标注在各车在主成分上的投影位置处（使用上方和右侧的坐标刻度）。红色箭头表示原始变量在主成分上的投影（使用下方和左侧的坐标刻度）。], image("figures/fig_15_2.svg", width: 86%))
 
 ```r
 plot(cars04.pca, type = "l", main = "")
 ```
 
-#fig("15.3", [2004 年汽车数据的碎石图（scree plot）：各主成分的特征值按降序排列。每个特征值就是沿该主成分方向的方差。经验做法是不断增加主成分个数，直到图形趋于平缓，或越过某个“肘部”——在本例中，这可能是 2 或 3 个主成分。], image("figures/fig_15_3.png", width: 86%))
+#fig("15.3", [2004 年汽车数据的碎石图（scree plot）：各主成分的特征值按降序排列。每个特征值就是沿该主成分方向的方差。经验做法是不断增加主成分个数，直到图形趋于平缓，或越过某个“肘部”——在本例中，这可能是 2 或 3 个主成分。], image("figures/fig_15_3.svg", width: 86%))
 
 ```r
 biplot(state.pca, cex = c(0.5, 0.75))
 plot(state.pca, type = "l")
 ```
 
-#fig("15.4", [`state.x77` 的主成分分析的双标图和碎石图。], image("figures/fig_15_4.png", width: 86%))
+#fig("15.4", [`state.x77` 的主成分分析的双标图和碎石图。], image("figures/fig_15_4.svg", width: 86%))
 
 === 15.3 例 2：约 1977 年的美国
 
@@ -314,7 +311,7 @@ plot.states_scaled(state.pca$x[, 1], min.size = 0.3, max.size = 1.5, xlab = "lon
    ylab = "latitude")
 ```
 
-#fig("15.5", [美国各州按其地理位置绘制，符号大小随该州在第一主成分上的投影而变化。这表明该主成分所代表的或许可以称为“南方性”。], image("figures/fig_15_5.png", width: 86%))
+#fig("15.5", [美国各州按其地理位置绘制，符号大小随该州在第一主成分上的投影而变化。这表明该主成分所代表的或许可以称为“南方性”。], image("figures/fig_15_5.svg", width: 86%))
 
 == 15.4 潜在语义分析
 
@@ -435,7 +432,7 @@ plot(nyt.pca$x[, 1:2], pch = ifelse(nyt.frame[, "class.labels"] == "music", "m",
    "a"), col = ifelse(nyt.frame[, "class.labels"] == "music", "blue", "red"))
 ```
 
-#fig("15.6", [《时代》报道在前两个主成分上的投影。音乐类报道用蓝色“m”标记，艺术类报道用红色“a”标记。], image("figures/fig_15_6.png", width: 86%))
+#fig("15.6", [《时代》报道在前两个主成分上的投影。音乐类报道用蓝色“m”标记，艺术类报道用红色“a”标记。], image("figures/fig_15_6.svg", width: 86%))
 
 == 15.5 用于可视化的 PCA
 

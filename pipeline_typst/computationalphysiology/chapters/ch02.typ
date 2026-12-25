@@ -60,23 +60,26 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
 #figblock("2.1", [EMI 模型域示意，包括细胞外域 $Omega_e$、细胞膜 $Gamma$ 和细胞内域 $Omega_i$。$bold(n)_e$、$bold(n)_i$ 表示法向量，$partial Omega_e$ 表示细胞外空间的边界。], {
   align(center, box(width: 64%, canvas({
     import draw: *
+    // 细胞外域与细胞内域
     rect((-3.1, -1.7), (3.1, 1.7), fill: rgb("#d79a94"), stroke: 0.8pt + luma(60), radius: 1pt)
     rect((-1.9, -1.0), (1.3, -0.05), fill: rgb("#e9b37d"), stroke: 0.8pt + luma(60), radius: 1pt)
-    content((1.9, 1.05), text(size: 11pt, {[$Omega_e$]}))
-    content((0.95, -0.55), text(size: 11pt, {[$Omega_i$]}))
-    content((-2.45, 0.42), text(size: 11pt, {[$Gamma$]}))
-    // n_i（由细胞内指向外）
-    line((-0.75, -0.05), (-0.75, 0.85), stroke: 0.8pt + luma(30), mark: (end: "stealth", scale: 0.55))
-    content((-0.48, 0.75), text(size: 10pt, {[$bold(n)_i$]}))
-    // n_e（由细胞外指向内）
-    line((0.25, -0.05), (0.25, -0.68), stroke: 0.8pt + luma(30), mark: (end: "stealth", scale: 0.55))
-    content((0.62, -0.45), text(size: 10pt, {[$bold(n)_e$]}))
+    content((-2.82, 1.32), text(size: 8.6pt, fill: rgb("#5a2f2b"))[细胞外域], anchor: "west")
+    content((1.9, 1.08), text(size: 11pt, {[$Omega_e$]}))
+    content((-1.62, -0.55), text(size: 11pt, {[$Omega_i$]}), anchor: "west")
+    // 细胞膜标记：Gamma 标注在膜左侧，中文名称用引线指到膜边界
+    content((-2.18, -0.55), text(size: 11pt, {[$Gamma$]}), anchor: "east")
+    line((1.3, -0.55), (1.62, -0.55), stroke: 0.55pt + luma(70))
+    content((1.72, -0.55), text(size: 8.4pt, fill: rgb("#5a2f2b"))[细胞膜], anchor: "west")
+    // n_i：由细胞内指向胞外
+    line((-0.75, -0.05), (-0.75, 0.86), stroke: 0.8pt + luma(30), mark: (end: "stealth", scale: 0.55))
+    content((-0.48, 0.78), text(size: 10pt, {[$bold(n)_i$]}), anchor: "west")
+    // n_e：细胞外域在膜处的向外法向（由膜指向细胞内）
+    line((0.12, -0.05), (0.12, -0.78), stroke: 0.8pt + luma(30), mark: (end: "stealth", scale: 0.55))
+    content((0.38, -0.46), text(size: 10pt, {[$bold(n)_e$]}), anchor: "west")
     // 外边界法向
     line((0.8, 1.7), (0.8, 2.55), stroke: 0.8pt + luma(30), mark: (end: "stealth", scale: 0.55))
-    content((1.15, 2.3), text(size: 10pt, {[$bold(n)_e$]}))
-    content((2.25, 2.25), text(size: 10.5pt, {[$partial Omega_e$]}))
-    content((-2.6, 1.35), text(size: 8.4pt, fill: rgb("#5a2f2b"), {[细胞外域]}))
-    content((0.9, -0.28), text(size: 7.8pt, fill: rgb("#5a2f2b"), {[细胞膜]}))
+    content((1.04, 2.28), text(size: 10pt, {[$bold(n)_e$]}), anchor: "west")
+    content((1.85, 2.28), text(size: 10.5pt, {[$partial Omega_e$]}), anchor: "west")
   })))
 })
 
@@ -212,13 +215,13 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
     rect((1, 1), (3, 3), fill: rgb("#e9b37d"), stroke: 0.8pt + luma(50))
     content((3.45, 2.55), text(size: 10.5pt, {[$Omega_e$]}))
     content((2.0, 2.0), text(size: 10.5pt, {[$Omega_i$]}))
-    content((0.43, 0.43), text(size: 10pt, {[$Gamma$]}))
-    line((0.58, 0.6), (1.02, 1.0), stroke: 0.6pt + luma(40), mark: (end: "stealth", scale: 0.45))
+    content((-0.30, 0.25), text(size: 10pt, {[$Gamma$]}))
+    line((-0.12, 0.40), (0.98, 0.98), stroke: 0.6pt + luma(40), mark: (end: "stealth", scale: 0.45))
     content((-0.32, -0.28), text(size: 8.6pt, {[$(0, 0)$]}))
     content((4.28, -0.28), text(size: 8.6pt, {[$(1, 0)$]}))
     content((4.28, 4.05), text(size: 8.6pt, {[$(1, 1)$]}))
     content((-0.32, 4.05), text(size: 8.6pt, {[$(0, 1)$]}))
-    content((0.95, 0.66), text(size: 6.8pt, {[$(0.25, 0.25)$]}))
+    content((1.55, 0.62), text(size: 6.8pt, {[$(0.25, 0.25)$]}))
     content((3.05, 0.66), text(size: 6.8pt, {[$(0.75, 0.25)$]}))
     content((3.05, 3.32), text(size: 6.8pt, {[$(0.75, 0.75)$]}))
     content((0.95, 3.32), text(size: 6.8pt, {[$(0.25, 0.75)$]}))
@@ -393,8 +396,8 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch2_fig2_5_left.png", sub: [左：电势误差 $e_u$。]),
-    panel("figures/ch2_fig2_5_right.png", sub: [右：膜电位误差 $e_v$。]),
+    panel("figures/ch2_fig2_5_left.svg", sub: [左：电势误差 $e_u$。]),
+    panel("figures/ch2_fig2_5_right.svg", sub: [右：膜电位误差 $e_v$。]),
   )
 })
 
@@ -402,8 +405,8 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch2_fig2_6_left.png", sub: [左：电势误差 $e_u$。]),
-    panel("figures/ch2_fig2_6_right.png", sub: [右：膜电位误差 $e_v$。]),
+    panel("figures/ch2_fig2_6_left.svg", sub: [左：电势误差 $e_u$。]),
+    panel("figures/ch2_fig2_6_right.svg", sub: [右：膜电位误差 $e_v$。]),
   )
 })
 
@@ -425,7 +428,7 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
 
 我们进行了一项仿真，比较有髓轴突与无髓轴突中动作电位的传播速度。图 2.7 显示了在膜上单一点及轴突末端记录到的两种情形下的膜电位。两种情形下的动作电位波形相似。关键区别在于，有髓轴突中的电位传播更快，因此更早到达轴突末端，如图 2.7 所示。
 
-#figimg("2.7", [在轴突膜末端结处测得的有髓与无髓轴突电位随时间的变化。], "figures/ch2_fig2_7.png", width: 56%)
+#figimg("2.7", [在轴突膜末端结处测得的有髓与无髓轴突电位随时间的变化。], "figures/ch2_fig2_7.svg", width: 56%)
 
 我们的仿真支持这样一种生物学理论：髓鞘化使动作电位传播更快 [23]。这也进一步验证了通过调节郎飞结处电导值来对髓鞘化建模的方法。
 
@@ -438,12 +441,12 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
     columns: (1fr, 1fr),
     column-gutter: 10pt,
     row-gutter: 6pt,
-    panel("figures/ch2_fig2_8_a.png", sub: [(a) 无髓情形下中央轴突与周围轴突动作电位的比较。]),
-    panel("figures/ch2_fig2_8_b.png", sub: [(b) 有髓情形下中央轴突与周围轴突动作电位的比较。]),
+    panel("figures/ch2_fig2_8_a.svg", sub: [(a) 无髓情形下中央轴突与周围轴突动作电位的比较。]),
+    panel("figures/ch2_fig2_8_b.svg", sub: [(b) 有髓情形下中央轴突与周围轴突动作电位的比较。]),
   )
   v(0.35em)
   align(center, box(width: 50%)[
-    #panel("figures/ch2_fig2_8_c.png", sub: [(c) 无髓与有髓情形下中央轴突动作电位的比较。])
+    #panel("figures/ch2_fig2_8_c.svg", sub: [(c) 无髓与有髓情形下中央轴突动作电位的比较。])
   ])
 })
 
@@ -454,10 +457,10 @@ EMI 模型是一个 PDE 框架，近期被发展用于从第一性原理模拟�
     columns: (1fr, 1fr),
     column-gutter: 10pt,
     row-gutter: 6pt,
-    panel("figures/ch2_fig2_9_a.png", sub: [(a) $T = 4.76$ ms]),
-    panel("figures/ch2_fig2_9_b.png", sub: [(b) $T = 5.34$ ms]),
-    panel("figures/ch2_fig2_9_c.png", sub: [(c) $T = 5.82$ ms]),
-    panel("figures/ch2_fig2_9_d.png", sub: [(d) $T = 6.53$ ms]),
+    panel("figures/ch2_fig2_9_a.svg", sub: [(a) $T = 4.76$ ms]),
+    panel("figures/ch2_fig2_9_b.svg", sub: [(b) $T = 5.34$ ms]),
+    panel("figures/ch2_fig2_9_c.svg", sub: [(c) $T = 5.82$ ms]),
+    panel("figures/ch2_fig2_9_d.svg", sub: [(d) $T = 6.53$ ms]),
   )
 })
 

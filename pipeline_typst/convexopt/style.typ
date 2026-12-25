@@ -176,7 +176,7 @@
 #let R = math.upright("R")
 
 // 不带编号的二级标题（前言中的小节）
-#let subhead(body) = block(above: 1.15em, below: 0.65em, text(size: 13.5pt, weight: "bold", body))
+#let subhead(body) = block(above: 1.15em, below: 0.8em, text(size: 13.5pt, weight: "bold", body))
 
 // 带手动子编号的公式（用于 a/b/c 形式，配合 counter(math.equation).step() 使用）
 #let subeq(tag, body) = grid(

@@ -62,14 +62,14 @@
     }
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.45em, below: 0.62em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.45em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 14.2pt, fill: c-main-d, it.body)
     #v(0.26em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   // 三级标题
-  show heading.where(level: 3): it => block(above: 1.15em, below: 0.5em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 12.2pt, fill: c-main, it.body)
   ]
@@ -105,12 +105,12 @@
 #let subsec(title) = heading(level: 3, numbering: none, outlined: true, bookmarked: true, title)
 
 // 章首副标题（不进目录）
-#let subtitle(body) = block(above: 0.15em, below: 0.55em, width: 100%)[
+#let subtitle(body) = block(above: 0.15em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.7em)
   #text(size: 12.4pt, fill: luma(55), body)
 ]
 
-#let byline(body) = align(center, block(above: 0.3em, below: 0.25em, width: 100%)[
+#let byline(body) = align(center, block(above: 0.3em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
   #text(size: 11.0pt, fill: luma(60), body)
 ])

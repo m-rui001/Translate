@@ -175,7 +175,7 @@ Barry 及同事 2009 年写此同时呈现 Galway 共识会议健康促进健康
 
 研究显示自我调谐健康促进重要胜任力(Bakibinga et al., 2012; Vinje, 2007; Vinje & Ausland, 2013; Vinje & Mittelmark, 2006)。自我调谐概念从深度归纳定性设计探索 thriving 挪威社区健康护士工作投入本质及调查如何维持促进(Vinje, 2007; Vinje & Mittelmark, 2006)演变。概念进一步在乌干达护士(Bakibinga et al., 2012)及挪威市政卫生服务护士其他卫生专业人员工作生活(Vinje & Ausland, 2013)探索。意义体验尤其有用存在重要性似乎卫生专业人员投入工作福祉必要(同上)。当医疗工作者内在驱动与职业共鸣并表达当前工作,创造 inspiration 力量维持增强意义、热情活力体验(原自我调谐模型见图 55.1)。
 
-#figimg("55.1", [自我照护自我调谐模型(首次发表于 Deflecting the path to burnout among community health nurses... H. F. Vinje & M. B. Mittelmark, International Journal of Mental Health Promotion, 版权 © 2006 The Clifford Beers Foundation,经 Taylor & Francis Ltd 许可重印。模型自出版物以来作者稍作修订。保留所有权利)], "fig_55_1.png", width: 84%)
+#figimg("55.1", [自我照护自我调谐模型(首次发表于 Deflecting the path to burnout among community health nurses... H. F. Vinje & M. B. Mittelmark, International Journal of Mental Health Promotion, 版权 © 2006 The Clifford Beers Foundation,经 Taylor & Francis Ltd 许可重印。模型自出版物以来作者稍作修订。保留所有权利)], "fig_55_1.svg", width: 84%)
 
 教学中将此理解与健康生成边界概念联系——安东诺夫斯基澄清虽然连贯感指总体持久看世界和自己生活方式,人无需看整个世界观为连贯,我们都设边界(Antonovsky, 1987, pp. 22–23):
 
@@ -185,7 +185,7 @@ Barry 及同事 2009 年写此同时呈现 Galway 共识会议健康促进健康
 
 讨论边界安东诺夫斯基也指出不同人边界宽度不同,强连贯感者可能通过灵活重要边界内领域保持世界观连贯(同上)。由此点头存在好奇和惊奇开放,调谐增加知道自己发现重要生活领域能力并灵活。我们加此洞见到自我调谐模型说明 inspiration 力量部分,这次生活投入(图 55.2)。
 
-#figimg("55.2", [生活投入的启发力量:通过探索重要生活领域寻找意义], "fig_55_2.png", width: 84%)
+#figimg("55.2", [生活投入的启发力量:通过探索重要生活领域寻找意义], "fig_55_2.svg", width: 84%)
 
 如原自我调谐模型所示,内在驱动/召唤与职业匹配似乎作为催化过程同时导致高工作投入和高度勤勉尽责,反过来可能抑制投入(Vinje, 2008; Vinje & Mittelmark, 2007)。与健康生成视角一致,可主张每个人任何时间位置健康促进和损害因素同时影响其情境,符合健康生成异态平衡本体立场(Antonovsky, 1979)。
 
@@ -197,7 +197,7 @@ Barry 及同事 2009 年写此同时呈现 Galway 共识会议健康促进健康
 
 $ "自我调谐" -> "GRRs" -> ↑"SOC" -> ↑"使用 GRRs 和 SRRs" -> ↑"健康与福祉" $
 
-#figimg("55.3", [自我调谐中实际"调谐"实践:感知、反思、回应目标适应应对向健康生成健康连续体安适移动], "fig_55_3.png", width: 84%)
+#figimg("55.3", [自我调谐中实际"调谐"实践:感知、反思、回应目标适应应对向健康生成健康连续体安适移动], "fig_55_3.svg", width: 84%)
 
 这再次非线过程而系统关系,箭头双向连接过程每方面。
 

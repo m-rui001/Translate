@@ -11,7 +11,7 @@
 #let H = 114
 #let u = 12 / W // 画布宽 12 cm
 #set page(width: 12cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 14pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 5.01pt, lang: "zh", region: "cn")
 
 // 原图像素 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -66,11 +66,11 @@
 
   // 箭头上方：[Fe]，H2O2（下标 2 使用数学排版）
   draw.content(P(186, 33),
-    text(size: 15pt, fill: c-ink)[[Fe], H#sub[2]O#sub[2]],
+    text(size: 5.37pt, fill: c-ink)[[Fe], H#sub[2]O#sub[2]],
     anchor: "center")
   // 箭头下方：water, surfactant
   draw.content(P(197, 73),
-    text(size: 15pt, fill: c-ink)[water, surfactant],
+    text(size: 5.37pt, fill: c-ink)[水、表面活性剂],
     anchor: "center")
 
   // ================= 右侧：苯酚（产物） =================
@@ -79,5 +79,5 @@
   // 酚羟基：自右上顶点 (386, 38) 向右上方伸出 C–O 键
   bond(386, 40, 404, 30)
   // OH 标签
-  draw.content(P(421, 24), text(size: 15pt, fill: c-ink)[OH], anchor: "center")
+  draw.content(P(421, 24), text(size: 5.37pt, fill: c-ink)[OH], anchor: "center")
 })

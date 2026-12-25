@@ -53,15 +53,32 @@
   draw.content(P(cx, cy), text(size: 9pt, body), anchor: "center")
 }
 
-// 阀门（对顶双三角，白色填充 + 黑边）
-#let valve(cx, cy, w: 11, h: 6, vertical: false) = {
+// 阀门（对顶双三角，默认实心；fill: white 时为白色空心阀）
+#let valve(cx, cy, w: 11, h: 6, vertical: false, fill: c-ink) = {
   if vertical {
-    draw.line(P(cx, cy - h), P(cx + w, cy), P(cx, cy + h), P(cx - w, cy), close: true, fill: c-ink, stroke: ln)
+    // 竖直管线：上下两个三角形在圆心处对顶，形成蝴蝶结
+    draw.line(P(cx - w, cy - h), P(cx, cy), P(cx + w, cy - h), close: true, fill: fill, stroke: ln)
+    draw.line(P(cx - w, cy + h), P(cx, cy), P(cx + w, cy + h), close: true, fill: fill, stroke: ln)
   } else {
-    draw.line(P(cx - w, cy - h), P(cx + w, cy - h), P(cx, cy), close: true, fill: c-ink, stroke: ln)
-    draw.line(P(cx - w, cy + h), P(cx + w, cy + h), P(cx, cy), close: true, fill: c-ink, stroke: ln)
+    draw.line(P(cx - w, cy - h), P(cx + w, cy - h), P(cx, cy), close: true, fill: fill, stroke: ln)
+    draw.line(P(cx - w, cy + h), P(cx + w, cy + h), P(cx, cy), close: true, fill: fill, stroke: ln)
   }
 }
+
+// 压力控制仪表：横向椭圆 + 中部横线 + 上方 PC 字样（原图 PC 为椭圆框，非正圆）
+#let pc-oval(cx, cy) = {
+  let pts = ()
+  for i in range(0, 28) {
+    let th = i * (360deg / 28)
+    pts.push(P(cx + 18 * calc.cos(th), cy + 12 * calc.sin(th)))
+  }
+  draw.line(..pts, close: true, fill: white, stroke: ln)
+  draw.line(P(cx - 15, cy + 4), P(cx + 15, cy + 4), stroke: ln)
+  draw.content(P(cx, cy - 4), text(size: 8.5pt)[PC], anchor: "center")
+}
+
+// 虚线信号线（原图仪表/执行机构之间的点线）
+#let dot-line(pts) = draw.line(..pts.map(p => P(..p)), stroke: (paint: c-ink, thickness: 0.6pt, dash: "dotted"))
 
 // 卧式/立式圆筒容器：`top`、`bot` 为上下椭圆封头圆心 y；`cyl` 标志是否带椭圆顶
 #let tank(cx, top-y, bot-y, w) = {
@@ -146,7 +163,7 @@
   // ------------------------------------------------------------------
   // 二、三个分区标题框
   // ------------------------------------------------------------------
-  for (x0, x1, t) in ((123, 308, "Feed Section"), (474, 694, "高压段"), (816, 1004, "产品版块")) {
+  for (x0, x1, t) in ((123, 308, "进料段"), (474, 694, "高压段"), (816, 1004, "产品版块")) {
     draw.rect(P(x0, 55), P(x1, 82), fill: white, stroke: ln, radius: 8 * u)
     draw.content(P((x0 + x1) / 2, 68.5), text(size: 12pt)[#t], anchor: "center")
   }
@@ -154,30 +171,47 @@
   // ------------------------------------------------------------------
   // 三、Feed Section：气瓶、阀门、流量/压力仪表
   // ------------------------------------------------------------------
-  // 三只气瓶（CO、H2、CO&H2）
-  for (cx, lab) in ((85, "CO"), (187, "H2"), (306, "CO&H2")) {
-    draw.rect(P(cx - 12, 296), P(cx + 12, 360), fill: white, stroke: ln2, radius: 6 * u)
-    draw.rect(P(cx - 5, 288), P(cx + 5, 296), fill: white, stroke: ln2)
-    draw.content(P(cx, 330), text(size: 9.5pt, lab), anchor: "center")
+  // 三只气瓶（CO、H₂、CO & H₂）；下标 2 与原图一致
+  let feed-x = (80, 198, 312)
+  for (i, cx) in feed-x.enumerate() {
+    draw.rect(P(cx - 12, 366), P(cx + 12, 322), fill: white, stroke: ln2, radius: 6 * u)
+    draw.rect(P(cx - 6, 322), P(cx + 6, 296), fill: white, stroke: ln2)
+    if i == 0 {
+      draw.content(P(cx, 344), text(size: 9.5pt)[CO], anchor: "center")
+    } else if i == 1 {
+      draw.content(P(cx, 344), text(size: 9.5pt)[H#sub[2]], anchor: "center")
+    } else {
+      // 原图第三瓶分三行竖排：CO / & / H₂
+      draw.content(P(cx, 332), text(size: 9.5pt)[CO], anchor: "center")
+      draw.content(P(cx, 345), text(size: 9.5pt)[&], anchor: "center")
+      draw.content(P(cx, 357), text(size: 9.5pt)[H#sub[2]], anchor: "center")
+    }
   }
-  // 各气瓶上方的竖直管线 + 两组阀门
-  for (cx, vy) in ((82, 232), (196, 223), (310, 224)) {
-    draw.line(P(cx, 288), P(cx, vy - 10), stroke: ln)
-    valve(cx, vy, w: 8, h: 6, vertical: true)
-    draw.line(P(cx, vy - 10), P(cx, 128), stroke: ln)
-    valve(cx, 112, w: 8, h: 6, vertical: true)
-    draw.line(P(cx, 102), P(cx, 96), stroke: ln)
-    // 每个阀门侧面的小圆圈指示（原图的执行/指示符号）
-    draw.circle(P(cx + 13, vy - 8), radius: 4 * u, fill: white, stroke: ln)
-    draw.circle(P(cx + 12, 100), radius: 4 * u, fill: white, stroke: ln)
+  // 每路自下而上：白阀 → 黑阀(方形执行器) → 白阀 → 黑阀(圆形执行器) → 顶部汇管
+  for (i, cx) in feed-x.enumerate() {
+    draw.line(P(cx, 296), P(cx, 264), stroke: ln)
+    valve(cx, 258, w: 8, h: 6, vertical: true, fill: white)
+    draw.line(P(cx, 252), P(cx, 234), stroke: ln)
+    valve(cx, 228, w: 8, h: 6, vertical: true)
+    draw.rect(P(cx + 10, 224), P(cx + 18, 232), fill: white, stroke: ln)
+    draw.line(P(cx, 222), P(cx, 203), stroke: ln)
+    valve(cx, 197, w: 8, h: 6, vertical: true, fill: white)
+    draw.line(P(cx, 191), P(cx, 142), stroke: ln)
+    valve(cx, 136, w: 8, h: 6, vertical: true)
+    draw.circle(P(cx + 13, 136), radius: 4 * u, fill: white, stroke: ln)
+    draw.line(P(cx, 126), P(cx, 96), stroke: ln)
+    // 两枚 PC 椭圆仪表（上、下各一），以及连到对应阀门的虚线信号
+    let pcx = cx + 32
+    pc-oval(pcx, 187)
+    pc-oval(pcx + 5, 233)
+    dot-line(((pcx - 18, 187), (cx + 9, 187), (cx + 9, 197)))
+    dot-line(((pcx - 13, 233), (cx + 9, 233), (cx + 9, 258)))
   }
   // 顶部三路汇管（横线）与向下的竖管
-  draw.line(P(82, 96), P(360, 96), stroke: ln)
+  draw.line(P(80, 96), P(360, 96), stroke: ln)
   draw.line(P(360, 96), P(360, 330), stroke: ln)
-  // 压力控制仪表（PC 圆圈）：每路两个
-  for (cx, cy) in ((97, 188), (218, 202), (320, 205), (112, 234), (217, 236), (222, 221)) {
-    circ-inst(cx, cy, r: 12, [PC])
-  }
+  // 第二路圆形执行器 → FI 01 的点线信号（原图横跨进料段上方至仪表）
+  dot-line(((211, 136), (383, 136), (383, 343), (379, 343)))
   // FFC 11 / FI 12 仪表框与虚线信号线
   inst(120, 163, 42, 22, ([FFC], [11]))
   inst(167, 160, 38, 24, ([FI], [12]))
@@ -264,16 +298,21 @@
   inst(160, 655, 38, 26, ([LIA-], [01]))
   inst(158, 794, 34, 24, ([II], [09]))
   inst(160, 836, 40, 26, ([LIA-], [03]))
-  // B03 上方的 SIRC 01 与 M 圆圈
-  inst(276, 746, 40, 24, ([SIRC], [01]))
-  circ-inst(214, 740, r: 11, [M])
-  draw.line(P(225, 740), P(238, 740), stroke: ln)
+  // B03 上方的 SIRC 01 与 M 圆圈；M 下方的搅拌轴与桨叶通入 B03（原图可见）
+  inst(256, 744, 40, 24, ([SIRC], [01]))
+  circ-inst(216, 740, r: 11, [M])
+  draw.line(P(227, 740), P(238, 740), stroke: ln)
+  draw.line(P(216, 751), P(216, 838), stroke: ln)
+  // 原图 B03 内部为横向对顶双三角搅拌桨（非菱形）
+  draw.line(P(200, 834), P(200, 842), P(216, 838), close: true, fill: white, stroke: ln)
+  draw.line(P(232, 834), P(232, 842), P(216, 838), close: true, fill: white, stroke: ln)
+  dot-line(((287, 758), (287, 850)))
   // 进料泵 P01/P02/P03 及相连管线
   draw.line(P(230, 545), P(230, 558), P(278, 558), stroke: ln) // B01 → P01
   draw.line(P(230, 698), P(230, 707), P(278, 707), stroke: ln) // B02 → P02
   draw.line(P(230, 878), P(230, 868), P(278, 868), stroke: ln) // B03 → P03
-  pump(293, 558, [P01])
-  pump(293, 707, [P02], ly: 53)
+  pump(293, 558, [P01], ly: -16)
+  pump(293, 707, [P02], ly: -16)
   pump(293, 868, [P03])
   // 泵出口汇管与 FIC 仪表
   draw.line(P(308, 558), P(360, 558), P(360, 780), stroke: ln)
@@ -316,7 +355,7 @@
   draw.circle(P(982, 690), radius: 8 * u, fill: white, stroke: ln)
   draw.line(P(982, 672), P(982, 232), stroke: ln)
   draw.line(P(982, 232), P(972, 216), P(972, 232), close: true, fill: white, stroke: ln)
-  draw.content(P(972, 200), rotate(-90deg, reflow: true, text(size: 10pt)[Exhaust]), anchor: "center")
+  draw.content(P(972, 200), rotate(-90deg, reflow: true, text(size: 10pt)[排气]), anchor: "center")
   inst(931, 556, 38, 26, ([PI], [19]))
   // B04 顶部支路 → 取样阀 → PI 19
   draw.line(P(982, 648), P(940, 648), P(940, 569), stroke: ln)
@@ -326,7 +365,7 @@
   draw.line(P(860, 646), P(860, 930), stroke: ln)
   pump(713, 803, [P05], ly: -18)
   pump(713, 855, [P07], ly: -16)
-  pump(713, 925, [P06], ly: 38)
+  pump(713, 925, [P06], ly: -16)
   inst(650, 783, 38, 26, ([FIC], [08]))
   inst(650, 843, 38, 26, ([FIC], [05]))
   inst(650, 899, 38, 26, ([FIC], [09]))
@@ -353,9 +392,9 @@
   let dy = 25
   let rows = (
     ("B01", "进料罐：烯烃", "P05/07/06循环泵"),
-    ("B02", "进料罐：催化剂溶胶", "水/混合物/油"),
+    ("B02", "进料罐：催化剂溶胶", "Q101", "水/混合物/油"),
     ("B03", "进料罐：表面活性剂", "QI01", "微型气相色谱采样"),
-    ("B04", "产品罐", "vS1/2/3/4取样阀"),
+    ("B04", "产品罐", "VS1/2/3/4取样阀"),
     ("C01", "反应器", "W01/02", "控温仪"),
     ("P01/02/03", "进料泵", "X01", "带液面计的沉淀器"),
     ("", "", "X04", "油相缓冲罐"),
@@ -370,7 +409,8 @@
       draw.content(P(352, y), text(size: 11.5pt, r.at(2)), anchor: "west")
     } else if r.len() == 4 {
       draw.content(P(352, y), text(size: 11.5pt, r.at(2)), anchor: "west")
-      draw.content(P(408, y), text(size: 11.5pt, r.at(3)), anchor: "west")
+      // 右列说明文字原图位于 x≈435，避免与较长的位号（如 W01/02）相碰
+      draw.content(P(432, y), text(size: 11.5pt, r.at(3)), anchor: "west")
     }
   }
 })

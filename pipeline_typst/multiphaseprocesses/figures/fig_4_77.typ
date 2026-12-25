@@ -18,7 +18,7 @@
 #let W = 16
 #let u = W / 798
 #set page(width: W * 1cm, height: 627 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.68pt, lang: "en")
 
 #let P(x, y) = (x * u, -y * u)
 #let c-ink = rgb("#1A1A1A")
@@ -102,8 +102,8 @@
   let vsh = 1 - ss((vv - 0.20) / 0.55) * ss((uu - 0.55) / 0.40)
   100 - 37 * left * ramp * vsh
 }
-// 上层颜色：平台（Φ=100）约色标 10（蓝），下凹到 Φ≈63 时饱和为黄（40）
-#let c-up(uu, vv) = 10 + 1.2 * (100 - z-up(uu, vv))
+// 上层颜色：高位平台（Φ=100）取色标 5 左右（原图深蓝），下凹到 Φ≈63 时饱和为黄（40）
+#let c-up(uu, vv) = 5 + 1.08 * (100 - z-up(uu, vv))
 
 // 下层曲面高度（0..100）：右后方平顶台地（Φ≈23），左/前/右三侧斜坡降到 0
 #let z-low(uu, vv) = {
@@ -116,7 +116,7 @@
 #let c-low(uu, vv) = 2 + 0.85 * z-low(uu, vv)
 
 // 绘制曲面：逐小四边形填色（模拟原图高密度彩色网格），再叠细网格线
-#let surface(zfun, cfun, nu: 56, nv: 40) = {
+#let surface(zfun, cfun, nu: 26, nv: 20) = {
   for i in range(nu) {
     let u0 = i / nu
     let u1 = (i + 1) / nu
@@ -211,21 +211,21 @@
   // ------------------- 轴刻度数字 -------------------
   // Φ 轴（原图位置略有错落，取实测中心）
   for (lab, xx, yy) in (("100", 65.5, 154), ("50", 75.5, 316), ("0", 85.5, 477)) {
-    draw.content(P(xx, yy), anchor: "center", text(size: 12.5pt, fill: c-ink, lab))
+    draw.content(P(xx, yy), anchor: "center", text(size: 8.35pt, fill: c-ink, lab))
   }
   // 温度轴
   for (lab, xx, yy) in (("74", 80, 513), ("76", 171.5, 527), ("78", 262.5, 541), ("80", 354, 555), ("82", 444, 569)) {
-    draw.content(P(xx, yy), anchor: "center", text(size: 12.5pt, fill: c-ink, lab))
+    draw.content(P(xx, yy), anchor: "center", text(size: 8.35pt, fill: c-ink, lab))
   }
   // 时间轴
   for (lab, xx, yy) in (("0", 506.5, 558), ("10", 587.5, 491), ("20", 665, 423)) {
-    draw.content(P(xx, yy), anchor: "center", text(size: 12.5pt, fill: c-ink, lab))
+    draw.content(P(xx, yy), anchor: "center", text(size: 8.35pt, fill: c-ink, lab))
   }
 
   // ------------------- 轴标题 -------------------
-  draw.content(P(24, 282), anchor: "center", text(size: 12.5pt, fill: c-ink, rotate(-90deg, reflow: true)[Rel. phase volume fraction Φ [%]]))
-  draw.content(P(332, 604), anchor: "center", text(size: 12.5pt, fill: c-ink)[Temperature [°C]])
-  draw.content(P(606, 576), anchor: "center", text(size: 12.5pt, fill: c-ink)[Time [min]])
+  draw.content(P(24, 282), anchor: "center", text(size: 8.35pt, fill: c-ink, rotate(-90deg, reflow: true)[Rel. phase volume fraction Φ [%]]))
+  draw.content(P(332, 604), anchor: "center", text(size: 8.35pt, fill: c-ink)[Temperature [°C]])
+  draw.content(P(606, 576), anchor: "center", text(size: 8.35pt, fill: c-ink)[Time [min]])
 
   // ------------------- 右侧色标（x 704–747，y 18–532） -------------------
   let cb = gradient.linear(
@@ -238,6 +238,6 @@
   for i in range(9) {
     let val = i * 5
     let yy = 536 - i * 64
-    draw.content(P(758, yy), anchor: "west", text(size: 12.5pt, fill: c-ink, str(val)))
+    draw.content(P(758, yy), anchor: "west", text(size: 8.35pt, fill: c-ink, str(val)))
   }
 })

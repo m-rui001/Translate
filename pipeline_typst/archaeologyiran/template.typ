@@ -74,23 +74,23 @@
   )
   // 节标题（二级）
   show heading.where(level: 2): it => block(
-    width: 100%, above: 1.15em, below: 0.55em, breakable: false,
+    width: 100%, above: 1.15em, below: 0.8em, breakable: false,
     text(size: 13.0pt, fill: accent, it.body),
   )
   // 小节标题（三级）
   show heading.where(level: 3): it => block(
-    width: 100%, above: 0.95em, below: 0.42em, breakable: false,
+    width: 100%, above: 0.95em, below: 0.8em, breakable: false,
     text(size: 11.4pt, fill: accent2, it.body),
   )
   // 四级标题
   show heading.where(level: 4): it => block(
-    width: 100%, above: 0.8em, below: 0.32em, breakable: false,
+    width: 100%, above: 0.8em, below: 0.8em, breakable: false,
     text(size: 10.6pt, fill: luma(45), style: "italic", it.body),
   )
 
   // 脚注
   set footnote(numbering: "1")
-  show footnote.entry: it => block(width: 100%, above: 0.35em, below: 0.3em)[
+  show footnote.entry: it => block(width: 100%, above: 0.35em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em, spacing: 0.45em)
     #set text(size: 8.6pt, fill: luma(55))
     #it

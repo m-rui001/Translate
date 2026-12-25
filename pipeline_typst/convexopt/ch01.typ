@@ -222,7 +222,7 @@ $ f(theta x + (1 - theta) y) <= theta f(x) + (1 - theta) f(y), quad forall x, y 
 
 对 $S subset.eq RR^n$，定义指示函数
 
-#align(center, math.equation(block: true, numbering: none, $delta_S (x) = cases(0 "若" x in S, infinity "否则".)$))
+#align(center, math.equation(block: true, numbering: none, $delta_S (x) = cases(0 & "若" x in S, infinity & "否则".)$))
 
 若 $S$ 是凸的、闭的且非空的，则 $delta_S$ 是 CCP 函数。
 
@@ -277,7 +277,7 @@ $ f(y) >= f(x) + ⟨g, y - x⟩ quad forall y in RR^n, $ <eq-subgrad>
 #example[
   设 $C subset.eq RR^n$ 是闭凸集。则 $partial delta_C (x) = NN_C (x)$，其中
 
-  #align(center, math.equation(block: true, numbering: none, $NN_C (x) = cases(emptyset "若" x in.not C, {y | ⟨y, z - x⟩ <= 0 quad forall z in C} "若" x in C,)$))
+  #align(center, math.equation(block: true, numbering: none, $NN_C (x) = cases(emptyset & "若" x in.not C, {y | ⟨y, z - x⟩ <= 0 quad forall z in C} & "若" x in C,)$))
 
   是法锥算子。对 $x in op("int") C$ 有 $NN_C(x) = {0}$；对 $x in.not C$ 有 $NN_C(x) = emptyset$；仅当 $x$ 位于 $C$ 的边界上时 $NN_C(x)$ 才非平凡。
 

@@ -5,7 +5,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/t_distribution.png", width: 45%))
+  #align(center, image("../figures/ch04/t_distribution.svg", width: 45%))
 ]
 
 
@@ -79,7 +79,7 @@ ggplot(tibble(value = fairmix), aes(x = value)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-twocoins-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-twocoins-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.1　从两个正态分布的等概率混合中抽取 10000 个随机数所得的直方图。直方图左侧部分主要由来自 (A) 的数构成，右侧部分则来自 (B)。]]
 ]
@@ -123,7 +123,7 @@ ggplot(fair, aes(x = values)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-limitinghistogram-1.png", width: 72%))
+  #align(center, image("../figures/ch04/fig-limitinghistogram-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.2　与图 4.1 类似，但观测次数为一百万。]]
 ]
@@ -161,7 +161,7 @@ ggplot(dplyr::filter(fair, coinflips), aes(x = values)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-overlaydensity-1.png", width: 72%))
+  #align(center, image("../figures/ch04/fig-overlaydensity-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.3　来自正态分布 $N ( mu = 1 \, sigma^2 = 0.5^2 )$ 的五十万个抽样值的直方图。曲线是用函数 #raw("dnorm"); 计算得到的理论密度 $phi.alt ( x )$。]]
 ]
@@ -193,7 +193,7 @@ ggplot(fairtheory, aes(x = x, y = f)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-twodensity-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-twodensity-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.4　混合分布的理论密度。]]
 ]
@@ -204,7 +204,7 @@ ggplot(fairtheory, aes(x = x, y = f)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-histmystery-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-histmystery-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.5　一个较难识别的两个正态分布的混合。]]
 ]
@@ -247,7 +247,7 @@ ggplot(mystery, aes(x = values)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-betterhistogram-1-1.png", width: 72%))
+  #align(center, image("../figures/ch04/fig-betterhistogram-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.6　图 4.5 中的混合分布，但两个成分分别用红色和蓝色标出。]]
 ]
@@ -270,7 +270,7 @@ ggplot(mystery, aes(x = values, fill = coinflips)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-comparecomponents-1-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-comparecomponents-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.7　与图 4.6 相同，但两个混合成分的条形采用堆叠方式。]]
 ]
@@ -569,7 +569,7 @@ ggplot(bincts, aes(x = tagCount)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-chipseqzeros-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-chipseqzeros-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.8　在某个 ChIP-Seq 数据集中，沿 22 号染色体以 200 个核苷酸的窗口统计得到的结合位点数量。]]
 ]
@@ -594,7 +594,7 @@ ggplot(bincts, aes(x = tagCount)) + scale_y_log10() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-ChipseqHistlogY-1.png", width: 72%))
+  #align(center, image("../figures/ch04/fig-ChipseqHistlogY-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.9　与图 4.8 相同，但在 $y$ 轴上使用以 10 为底的对数刻度。与 1、2、……相比，零所占的比例似乎偏高。]]
 ]
@@ -624,7 +624,7 @@ ggplot(tibble(quadwts = quadwts), aes(x = quadwts)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-nucleotideweights-1-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-nucleotideweights-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.10　对 7,000 次核苷酸质量测量的模拟。]]
 ]
@@ -677,7 +677,7 @@ ggplot(ZeaMays, aes(x = diff, ymax = 1/15, ymin = 0)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-ecdfZea-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-ecdfZea-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.11　观测到的样本可以看作是位于各个取值处的点质量的混合（真正的点质量应是完全没有宽度的竖条）。]]
 ]
@@ -709,7 +709,7 @@ $, text(size: 9pt)[(4.12)])]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/BootstrapPrincipleNew.png", width: 72%))
+  #align(center, image("../figures/ch04/BootstrapPrincipleNew.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.12　统计量 $tau$ 的值是从由某个潜在分布 $F$ 生成的数据（灰色矩阵）中估计出来的。来自 $F$ 的不同样本会产生不同的数据，从而得到不同的估计值 $hat(tau)$：这称为#strong[抽样变异性];。所有 $hat(tau)$ 的分布就是#strong[抽样分布];。]]
 ]
@@ -726,7 +726,7 @@ $, text(size: 9pt)[(4.12)])]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/BootstrapPrinciple2New.png", width: 72%))
+  #align(center, image("../figures/ch04/BootstrapPrinciple2New.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.13　自助法通过不从潜在的真实分布 $F$ 抽样（如图 4.12 那样），而是从经验分布函数 $hat(F)_n$ 抽样，来模拟抽样变异性。]]
 ]
@@ -748,7 +748,7 @@ ggplot(tibble(medians = meds), aes(x = medians)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-bootmedian-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-bootmedian-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.14　玉米高度差值中位数的自助法抽样分布。]]
 ]
@@ -864,7 +864,7 @@ ggplot(data.frame(lps), aes(x = lps)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-Laplacedistribution-1.png", width: 40%))
+  #align(center, image("../figures/ch04/fig-Laplacedistribution-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.16　从拉普拉斯分布中抽取的数据。]]
 ]
@@ -911,7 +911,7 @@ ggplot(tibble(alps), aes(x = alps)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-ALaplacedistribution-1.png", width: 40%))
+  #align(center, image("../figures/ch04/fig-ALaplacedistribution-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.17　由非对称拉普拉斯分布生成的数据的直方图——它是众多均值与方差相互依赖的正态分布的一个尺度混合。我们记作 $X tilde.op A L ( theta \, mu \, sigma )$。]]
 ]
@@ -923,8 +923,8 @@ ggplot(tibble(alps), aes(x = alps)) +
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch04/LaplaceMixturePromoterLengths.png", height: 6cm),
-    image("../figures/ch04/tcellhist.png", height: 6cm)))
+    image("../figures/ch04/LaplaceMixturePromoterLengths.svg", height: 6cm),
+    image("../figures/ch04/tcellhist.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.18　#raw("Kristiansson et al. ( 2009 )"); 所研究的酿酒酵母（Saccharomyces cerevisiae）中长度短于 2000bp 的启动子。]]
 ]
@@ -982,8 +982,8 @@ ggplot(tibble(x = rgamma(10000, shape = 10, rate = 3/2)),
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch04/fig-gammahist1-1.png", width: 100%),
-    image("../figures/ch04/fig-gammahist1-2.png", width: 100%)))
+    image("../figures/ch04/fig-gammahist1-1.svg", width: 100%),
+    image("../figures/ch04/fig-gammahist1-2.svg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.20　伽马分布随机样本的直方图。伽马分布是一种灵活的双参数分布：#link("http://en.wikipedia.org/wiki/Gamma_distribution")[参见维基百科];。]]
 ]
@@ -1006,7 +1006,7 @@ ggplot(tibble(x = gp), aes(x = x)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-generatepoissongamma-1.png", width: 52%))
+  #align(center, image("../figures/ch04/fig-generatepoissongamma-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.21　通过 gamma-Poisson 分层模型生成的 #raw("gp"); 的直方图。]]
 ]
@@ -1042,7 +1042,7 @@ $prob
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-goofy-1.png", width: 72%))
+  #align(center, image("../figures/ch04/fig-goofy-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.22　拟合优度图。#strong[rootogram（根图）];用红点表示 gamma-泊松分布（又称负二项分布）的理论概率，用矩形条的高度表示观测频率的平方根。所有矩形条都终止于接近水平轴的位置，这表明与负二项分布拟合良好。]]
 ]
@@ -1064,7 +1064,7 @@ $, text(size: 9pt)[(4.15)])]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-mixtures-dgammapois-1.png", height: 13cm))
+  #align(center, image("../figures/ch04/fig-mixtures-dgammapois-1.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.23　生成 gamma-泊松分布的分层模型的可视化。上面板显示均值为 50（黑色竖线）、方差为 30 的 gamma 分布的密度。假设在某一次特定的实验重复中，实现的值为 60，这就是我们的潜变量。可观测的结果服从以该值为速率参数的泊松分布，如中间面板所示。在某一次特定的实验中，结果可能是 55，用绿色虚线标出。总体而言，如果我们多次重复这两个相继的随机过程，结果将如下面板所示那样分布——即 gamma-泊松分布。]]
 ]
@@ -1158,7 +1158,7 @@ ggplot(simdat, aes(x = factor(lambda), y = value)) + xlab(expression(lambda)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-seriesofpoisson-1.png", height: 9cm))
+  #align(center, image("../figures/ch04/fig-seriesofpoisson-1.svg", height: 9cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.24　泊松分布的测量数据，对应均值 #raw("lambda"); 的八种不同取值。上图中 $y$ 轴与数据成正比；下图中则采用平方根刻度。请注意分布宽度在第一种情况下如何变化，而在第二种情况下变化较小。]]
 ]
@@ -1223,7 +1223,7 @@ ggplot(simgp, aes(x = mu, y = mean, ymin = lower, ymax = upper)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-seriesofnb-1.png", width: 40%))
+  #align(center, image("../figures/ch04/fig-seriesofnb-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.25　gamma-Poisson 分布的测量数据，$mu$ 的取值范围为 1 到 1024。]]
 ]
@@ -1252,7 +1252,7 @@ ggplot(simgp, aes(x = mean, y = trsf)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-pcwlin-1-1.png", width: 40%))
+  #align(center, image("../figures/ch04/fig-pcwlin-1-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.26　使图 4.25 中数据方差稳定的分段线性函数。]]
 ]
@@ -1351,7 +1351,7 @@ ggplot(df, aes(x = x, y = y, col = factor(a))) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-plotvstgammapoisson-1-1.png", width: 72%))
+  #align(center, image("../figures/ch04/fig-plotvstgammapoisson-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.27　式 4.22 的函数在不同 $alpha$ 取值下的图像。]]
 ]
@@ -1570,7 +1570,7 @@ c(lambda, muA, muB, sdA, sdB)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-EMillustrate-1-1.png", width: 40%))
+  #align(center, image("../figures/ch04/fig-EMillustrate-1-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.28　#raw("mx"); 的直方图，即我们用于 EM 算法的示例数据。]]
 ]
@@ -1671,7 +1671,7 @@ ggplot(NPreg, aes(x = x, y = yn)) + geom_point()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-npreg-1.png", width: 72%))
+  #align(center, image("../figures/ch04/fig-npreg-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.29　这些点似乎来自两个不同的生成过程：一个是线性的，另一个是二次的。]]
 ]
@@ -1745,7 +1745,7 @@ ggplot(NPreg, aes(x = x, y = yn, group = gr)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch04/fig-npregC-1.png", width: 72%))
+  #align(center, image("../figures/ch04/fig-npregC-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 4.30　使用 #raw("flexmix"); 的回归示例，各点按其估计的类别着色。可以看到，在交点处存在一个“可辨识性”问题：我们无法区分属于直线的点与属于抛物线的点。]]
 ]

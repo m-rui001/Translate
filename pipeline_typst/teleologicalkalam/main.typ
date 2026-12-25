@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《再论目的论论证与卡拉姆宇宙论论证》中文译本 —— 主文件
 //  Andrew Loke, The Teleological and Kalam Cosmological Arguments Revisited

@@ -27,7 +27,7 @@
 
 超级神冈主要对来自太阳燃烧中 $"pp"$ 核聚变链的 $""^8 B$ 和 $"hep"$ 支路的中微子敏感。当能量高于约 4 MeV 时，探测器能够捕捉太阳中微子与原子电子的散射，该过程会在探测器中产生切伦科夫辐射。$""^8 B$ 中微子以及较为稀少的 $"hep"$ 中微子，其能谱终止于接近 20 MeV 处。
 
-#figimg("6.3", [对 SuperKamiokande I 与 II 实验的 $""^8 B$ 太阳中微子数据所作的扩散熵分析（DEA）。], "figures/fig6.3.png", width: 72%)
+#figimg("6.3", [对 SuperKamiokande I 与 II 实验的 $""^8 B$ 太阳中微子数据所作的扩散熵分析（DEA）。], "figures/fig6.3.svg", width: 72%)
 
 假设太阳中微子信号由一个概率密度函数所支配，该函数的标度由 $x$ 的 pdf 的渐近时间演化给出，并满足以下性质（Scafetta 2010; Culbreth et al. 2023）：
 
@@ -41,7 +41,7 @@
 
 #eqn("6.3")[$ S(t) = - integral_(-infinity)^(+infinity) upright(d)x p(x,t) ln p(x,t) $]
 
-#figimg("6.4", [对 SuperKamiokande I 与 II 实验的 hep 太阳中微子数据所作的扩散熵分析（DEA）。], "figures/fig6.4.png", width: 72%)
+#figimg("6.4", [对 SuperKamiokande I 与 II 实验的 hep 太阳中微子数据所作的扩散熵分析（DEA）。], "figures/fig6.4.svg", width: 72%)
 
 并结合前面的 $p(x,t)$，可得
 
@@ -51,7 +51,7 @@
 
 Haubold 等人（2012）和 Tsallis（2024）发表了关于将 SDA 和 DEA 用于已知具有非高斯行为的数据的测试计算。在这项测试计算中，对旅行者一号航天器在日球层记录的磁场强度涨落应用 SDA 和 DEA，清楚地揭示了这类涨落的标度行为；此前，非广延统计力学的相关考量已发现这种行为，并据此确定了非广延性 $q$ 三元组。
 
-#figimg("6.5", [对 SuperKamiokande I 与 II 实验的 $""^8 B$ 太阳中微子数据所作的标准差分析（SDA）。], "figures/fig6.5.png", width: 72%)
+#figimg("6.5", [对 SuperKamiokande I 与 II 实验的 $""^8 B$ 太阳中微子数据所作的标准差分析（SDA）。], "figures/fig6.5.svg", width: 72%)
 
 == 6.3 概率密度函数与微分方程：莱维飞行
 
@@ -63,7 +63,7 @@ Haubold 等人（2012）和 Tsallis（2024）发表了关于将 SDA 和 DEA 用�
 
 #eqn("6.6")[$ lambda(x) tilde.op A_alpha sigma^alpha abs(x)^(-1-alpha)=A_alpha sigma^(1-mu) abs(x)^(-mu). $]
 
-#figimg("6.6", [对 SuperKamiokande I 与 II 实验的 hep 太阳中微子数据所作的标准差分析（SDA）。], "figures/fig6.6.png", width: 72%)
+#figimg("6.6", [对 SuperKamiokande I 与 II 实验的 hep 太阳中微子数据所作的标准差分析（SDA）。], "figures/fig6.6.svg", width: 72%)
 
 当 $abs(x) >> sigma$ 时，上式成立，且 $mu=1+alpha$。将跳跃长度概率密度函数 $hat(lambda)(k)$ 在傅里叶空间中的渐近展开，以及等待时间概率密度函数
 

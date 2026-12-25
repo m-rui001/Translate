@@ -73,7 +73,7 @@
     import draw: *
     let R = 3.05
     let angs = (90deg, 162deg, 234deg, 306deg, 18deg)
-    let labels = ([提出可回答的\n问题], [检索\n最佳证据], [严格评价\n证据质量], [结合实践\n作出决策], [评估\n实施效果])
+    let labels = ([提出可回答的#linebreak()问题], [检索#linebreak()最佳证据], [严格评价#linebreak()证据质量], [结合实践#linebreak()作出决策], [评估#linebreak()实施效果])
     for (i, a) in angs.enumerate() {
       let p = (R * calc.cos(a), R * calc.sin(a))
       rect((p.at(0) - 0.98, p.at(1) - 0.5), (p.at(0) + 0.98, p.at(1) + 0.5), fill: white, stroke: (paint: _main, thickness: 1.3pt), radius: 1.5pt)
@@ -148,10 +148,10 @@
     line((-0.45, -2.1), (0.45, -2.1), stroke: (paint: _maind, thickness: 2pt))
     line((-2.75, 0.42), (2.75, -0.42), stroke: (paint: _maind, thickness: 1.8pt))
     circle((0, 0), radius: 0.12, fill: _maind, stroke: none)
-    rect((-3.45, 0.12), (-2.05, 0.42), fill: _tealfill, stroke: (paint: _teal, thickness: 1.3pt))
-    rect((2.05, -0.72), (3.45, -0.42), fill: _accfill, stroke: (paint: _accent, thickness: 1.3pt))
-    content((-2.75, 1.25), align(center, text(size: 8.0pt, fill: _maind, font: ("Noto Sans SC", "Times New Roman"))[合并症\ 单一 vs 多重\ 剂量选择\ 药代动力学]))
-    content((2.75, -1.55), align(center, text(size: 8.0pt, fill: _maind, font: ("Noto Sans SC", "Times New Roman"))[成本（项目/研究）\ 转化稳健性]))
+    rect((-3.55, -1.18), (-1.95, 0.42), fill: _tealfill, stroke: (paint: _teal, thickness: 1.3pt), radius: 2pt)
+    rect((2.05, -1.36), (3.55, -0.42), fill: _accfill, stroke: (paint: _accent, thickness: 1.3pt), radius: 2pt)
+    content((-2.75, -0.38), align(center, text(size: 8.0pt, fill: _maind, font: ("Noto Sans SC", "Times New Roman"))[合并症\ 单一 vs 多重\ 剂量选择\ 药代动力学]))
+    content((2.80, -0.89), align(center, text(size: 8.0pt, fill: _maind, font: ("Noto Sans SC", "Times New Roman"))[成本（项目/研究）\ 转化稳健性]))
     content((0, -2.65), text(size: 8.2pt, fill: luma(70), font: ("Noto Sans SC", "Times New Roman"))[均一性 vs 异质性])
   }),
 

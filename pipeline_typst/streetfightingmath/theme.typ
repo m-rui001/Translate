@@ -40,14 +40,14 @@
 }
 
 // 问题框
-#let prob(num, title, body) = block(
+#let prob(num, title, body, breakable: true) = block(
   width: 100%,
   fill: rgb("#efefef"),
   inset: (x: 12pt, y: 8pt),
   radius: 1.5pt,
   above: 9pt,
   below: 9pt,
-  breakable: true,
+  breakable: breakable,
   {
     set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.65em)
     set text(size: 9.3pt)

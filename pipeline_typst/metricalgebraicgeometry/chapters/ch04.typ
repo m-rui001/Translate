@@ -35,7 +35,7 @@
 #defn("4.2")[
   簇 $X subset.eq PP^n$ 关于子空间 $V subset.eq PP^n$ 的*极簇*为
 
-  #dmath[$ P(X, V) := { p in op("Reg")(X) \\ V mid V + p "在" p "处与" X "非横截相交" }. $]
+  #dmath[$ P(X, V) := { p in op("Reg")(X) \\ V divides V + p "在" p "处与" X "非横截相交" }. $]
 
   设 $i in {0, 1, ..., dim X}$。若 $V$ 是一般的且 $dim V = codim X - 2 + i$，则 $P(X, V)$ 的次数与 $V$ 无关，我们可以定义
 
@@ -71,7 +71,7 @@
 
 与 $V$ 意外相交的子空间构成 Schubert 簇的特殊实例：
 
-#eqn("4.2")[$ Sigma_m (V) := { T in op("Gr")(m, PP^n) mid dim(V inter T) > dim V - n + m }. $]
+#eqn("4.2")[$ Sigma_m (V) := { T in op("Gr")(m, PP^n) divides dim(V inter T) > dim V - n + m }. $]
 
 这里 $op("Gr")(m, PP^n)$ 是 $PP^n$ 中 $m$ 维射影子空间构成的 Grassmann 簇。它是维数为 $(m+1)(n-m)$ 的光滑射影簇，通过 Plücker 嵌入嵌入到 $PP^(binom(n+1, m+1)-1)$ 中；见 [133, 第 5 章]。例如，若 $m = 1$、$n = 3$，则得到 $PP^3$ 中直线的 Grassmann 簇。作为射影簇，$op("Gr")(1, PP^3)$ 由 5 维环境空间 $PP^5$ 中所有满足二次 Plücker 关系 $x_(01) x_(23) - x_(02) x_(13) + x_(03) x_(12) = 0$ 的点 $x = (x_(01) : x_(02) : x_(03) : x_(12) : x_(13) : x_(23))$ 组成。这样的点 $x$ 表示由 $PP^3$ 中点 $p$ 与 $q$ 张成的直线，其中 $x_(i j) = p_i q_j - p_j q_i$（$0 <= i < j <= 3$）。
 
@@ -115,7 +115,7 @@ $PP^n$ 中每个维数为 $m$ 的簇 $X$ 都伴随一个到 Grassmann 簇的自�
   #dmath[$ P(X, V) = gamma_X^(-1) (Sigma_m (V)). $]
 ]
 
-#proof[ 条件 (4.1) 等价于 $T_p X in Sigma_m (V)$。 ∎ ]
+#proof[ 条件 (4.1) 等价于 $T_p X in Sigma_m (V)$。  ]
 
 #ex("4.9", title: [扭转三次曲线])[
   在例 4.7 中，若 $V$ 是 $PP^3$ 中一点，则 $P(X, V) = gamma_X^(-1) (op("Gr")(1, PP^3)) = X$。对直线 $V$，把 (4.3) 代入 (4.4) 计算 $P(X, V) = gamma_X^(-1) (Sigma_1 (V))$。结果是 $(s, t)$ 的二元四次型。该四次型在 $PP^1$ 中有四个零点。它们在映射 $nu$ 下的像是极簇 $P(X, V)$。因此 $P(X, V)$ 由四个点组成。曲线 $X$ 的极度为 $mu_0 (X) = 3$ 与 $mu_1 (X) = 4$。 ⋄
@@ -125,7 +125,7 @@ $PP^n$ 中每个维数为 $m$ 的簇 $X$ 都伴随一个到 Grassmann 簇的自�
   射影线性子空间的包含关系给出极簇的反向包含关系。确切地说，对 $PP^n$ 中任意固定簇 $X$ 与子空间 $V subset V'$，有 $P(X, V') subset P(X, V)$。
 ]
 
-#proof[ 利用命题 4.8 以及 Schubert 簇的包含关系 $Sigma_m (V') subset Sigma_m (V)$。 ∎ ]
+#proof[ 利用命题 4.8 以及 Schubert 簇的包含关系 $Sigma_m (V') subset Sigma_m (V)$。  ]
 
 == 射影对偶
 
@@ -133,7 +133,7 @@ $PP^n$ 中每个维数为 $m$ 的簇 $X$ 都伴随一个到 Grassmann 簇的自�
 
 本节提供第二个入口，自包含地介绍射影簇的对偶理论，呈现方式比 2.3 节更友好、更几何化。$PP^n$ 中的超平面 $H$ 与对偶射影空间 $(PP^n)^*$ 中的点 $H^∨$ 之间有一一对应。回忆 2.3 节中的讨论：射影簇 $X subset.eq PP^n$ 的对偶簇 $X^∨$ 是余法簇 $N_X$ 到第二个因子的投影。它参数化所有切超平面：
 
-#dmath[$ X^∨ := { H^∨ in (PP^n)^* mid exists p in op("Reg")(X) : T_p X subset.eq H }. $]
+#dmath[$ X^∨ := { H^∨ in (PP^n)^* divides exists p in op("Reg")(X) : T_p X subset.eq H }. $]
 
 这推广了 (1.7) 中平面曲线的对偶。在第 2 章中，我们用欧几里得内积把射影空间与其对偶空间等同。这里，我们不使用这种等同而定义对偶簇。下述结果可在 Gel'fand、Kapranov 与 Zelevinsky 的著作 [71] 第 I.1.3 节中找到。
 
@@ -218,7 +218,7 @@ $PP^n$ 中每个维数为 $m$ 的簇 $X$ 都伴随一个到 Grassmann 簇的自�
 
   首先指出，第 2 章中余法簇的表述用欧几里得内积把射影空间与其对偶等同。本章不使用欧几里得结构，而用抽象对偶表述相关概念。余法簇为
 
-  #dmath[$ N_X = { (p, H^∨) in PP^n times (PP^n)^* mid p in op("Reg")(X), T_p X subset.eq H }. $]
+  #dmath[$ N_X = { (p, H^∨) in PP^n times (PP^n)^* divides p in op("Reg")(X), T_p X subset.eq H }. $]
 
   余法簇 $N_X$ 到第一个因子 $PP^n$ 的投影就是我们出发的簇 $X$。到第二个因子 $(PP^n)^*$ 的投影是对偶簇 $X^∨$。
 
@@ -226,7 +226,7 @@ $PP^n$ 中每个维数为 $m$ 的簇 $X$ 都伴随一个到 Grassmann 簇的自�
 
   #dmath[$ mu_i (X) = deg(P(X, V)) = |P(X, V) inter L_1| = |N_X inter (L_1 times L_2)| = delta_j (X), $]
 
-  这就给出所述公式。 ∎
+  这就给出所述公式。 
 ]
 
 应用中的许多簇由矩阵或张量的秩约束定义。行列式簇与 Segre–Veronese 簇将在后续若干章中出现。因此值得考察它们的极簇与极度。
@@ -253,7 +253,7 @@ Chern 类是光滑流形或簇上向量丛的拓扑不变量。若 $X$ 是光滑
 
 对簇 $X$ 上秩为 $r$ 的向量丛 $E$，关联 Chern 类 $c_0 (E), ..., c_r (E)$。形式上，它们是 $X$ 的 Chow 环中的元素。当向量丛 $E$ 由全局截面生成时，Chern 类较易理解。假设这对 $E$ 成立，选取一般的全局截面 $sigma_1, ..., sigma_j : X -> E$。这 $j$ 个全局截面确定给定簇 $X$ 的下述子簇：
 
-#eqn("4.8")[$ D(sigma_1, ..., sigma_j) := { x in X mid sigma_1 (x), ..., sigma_j (x) "线性相关" }. $]
+#eqn("4.8")[$ D(sigma_1, ..., sigma_j) := { x in X divides sigma_1 (x), ..., sigma_j (x) "线性相关" }. $]
 
 专家把 (4.8) 称为向量丛 $E$ 的*退化轨迹*。在具体情形中，$D(sigma_1, ..., sigma_j)$ 是由某个元素为线性的 $r times j$ 矩阵的极大子式给出的行列式簇。我们关心该簇在 Chow 环中的类。
 
@@ -319,7 +319,7 @@ Chern 类是光滑流形或簇上向量丛的拓扑不变量。若 $X$ 是光滑
 ]
 
 #proof[
-  定理 2.23 中的式 (2.19) 表明 ED 度是余法簇 $N_X$ 的次数。由定理 4.16，这是多重次数之和，从而是极度之和。见定理 2.13。现在只需对 $i = 0, 1, ..., m$ 把 (4.9) 中的交错和相加。 ∎
+  定理 2.23 中的式 (2.19) 表明 ED 度是余法簇 $N_X$ 的次数。由定理 4.16，这是多重次数之和，从而是极度之和。见定理 2.13。现在只需对 $i = 0, 1, ..., m$ 把 (4.9) 中的交错和相加。 
 ]
 
 作为应用，现在计算 Veronese 簇的一般 ED 度。

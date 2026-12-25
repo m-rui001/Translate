@@ -648,21 +648,21 @@
   import draw: *
   let step(x, n, title, col) = {
     rect((x, 2.2), (x + 2.2, 4.1), fill: rgb("#f7f9fb"), stroke: 0.6pt + luma(90))
-    content((x + 1.1, 4.45), text(size: 7.6pt, weight: "bold", fill: rgb("#1f3d5b"))[#n. #title])
+    content((x + 1.1, 4.45), text(size: 6.7pt, weight: "bold", fill: rgb("#1f3d5b"))[#n. #title])
     // 表面
     line((x + 0.15, 2.55), (x + 2.05, 2.55), stroke: 1.6pt + rgb("#6b4b2a"))
     for k in range(0, 5) {
       content((x + 0.3 + k * 0.38, 2.8), text(size: 6.2pt)[–])
     }
   }
-  step(0.0, "1", "用 NH4+ 饱和表面", rgb("#8ecae6"))
-  for k in range(0, 5) { content((0.3 + k * 0.38, 3.15), text(size: 6pt, fill: rgb("#1f5fa8"))[#chem("NH4")+]) }
+  step(0.0, "1", [用 #chem("NH4")#super[+] 饱和表面], rgb("#8ecae6"))
+  for k in range(0, 5) { content((0.3 + k * 0.38, 3.15), text(size: 5pt, fill: rgb("#1f5fa8"))[#chem("NH4")#super[+]]) }
   content((2.35, 3.1), text(size: 10pt)[→])
-  step(2.65, "2", "用 K+ 置换 NH4+", rgb("#f4a582"))
-  for k in range(0, 5) { content((2.95 + k * 0.38, 3.15), text(size: 6pt, fill: rgb("#b0450f"))[K+]) }
+  step(2.65, "2", [用 K#super[+] 置换 #chem("NH4")#super[+]], rgb("#f4a582"))
+  for k in range(0, 5) { content((2.95 + k * 0.38, 3.15), text(size: 5.2pt, fill: rgb("#b0450f"))[K#super[+]]) }
   content((5.0, 3.1), text(size: 10pt)[→])
-  step(5.3, "3", "测定溶液中的 NH4+", rgb("#a9d18e"))
-  for k in range(0, 5) { content((5.6 + k * 0.38, 3.15), text(size: 6pt, fill: rgb("#2f6b2f"))[#chem("NH4")+]) }
+  step(5.3, "3", [测定溶液中的 #chem("NH4")#super[+]], rgb("#a9d18e"))
+  for k in range(0, 5) { content((5.6 + k * 0.38, 3.15), text(size: 5pt, fill: rgb("#2f6b2f"))[#chem("NH4")#super[+]]) }
   content((0.0, 1.45), text(size: 7pt)[先以 #chem("NH4")+ 饱和全部交换位点 → 再用过量 K+ 把 #chem("NH4")+ 置换进入溶液 → 测定置换出的 #chem("NH4")+，其量等于 CEC。])
 }, length: 0.95cm)
 

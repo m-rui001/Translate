@@ -15,7 +15,7 @@
 // 画布：原图 884×430，宽 18 cm
 #let u = 18 / 884
 #set page(width: 18cm, height: 430 * u * 1cm, margin: 0pt)
-#set text(font: ("Calibri", "Noto Sans SC"), size: 11.5pt, fill: black, lang: "zh", region: "cn")
+#set text(font: ("Calibri", "Noto Sans SC"), size: 7.72pt, fill: black, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -86,28 +86,28 @@
   // -------------------------------------------------------------------
   // 3. 柱顶数值标注
   // -------------------------------------------------------------------
-  draw.content(P(43, 28), text(size: 12.5pt)[>24 h], anchor: "west")
-  draw.content(P(266, 275), text(size: 12.5pt)[106 min], anchor: "center")
-  draw.content(P(433, 314), text(size: 12.5pt)[34 min], anchor: "center")
-  draw.content(P(601, 318), text(size: 12.5pt)[22 min], anchor: "center")
-  draw.content(P(770, 331), text(size: 12.5pt)[5 min], anchor: "center")
+  draw.content(P(43, 28), text(size: 8.39pt)[>24 h], anchor: "west")
+  draw.content(P(266, 275), text(size: 8.39pt)[106分钟], anchor: "center")
+  draw.content(P(433, 314), text(size: 8.39pt)[34分钟], anchor: "center")
+  draw.content(P(601, 318), text(size: 8.39pt)[22分钟], anchor: "center")
+  draw.content(P(770, 331), text(size: 8.39pt)[5分钟], anchor: "center")
 
   // -------------------------------------------------------------------
   // 4. 横轴类别标签（居中于各柱，多行）
   // -------------------------------------------------------------------
   let xl = (
-    (98, "initial model", none),
-    (266, "implicit", "reformulation"),
-    (433, "logarithmic", "reformulation"),
-    (601, "simultaneous", "convexification"),
-    (770, "piecewise linear", "approximation"),
+    (98, "初始模型", none),
+    (266, "隐含的", "重新制定"),
+    (433, "对数", "重新制定"),
+    (601, "同时", "凸化"),
+    (770, "分段线性", "近似"),
   )
   for (cx, l1, l2) in xl {
     if l2 == none {
-      draw.content(P(cx, 383), text(size: 11.5pt, l1), anchor: "center")
+      draw.content(P(cx, 383), text(size: 7.72pt, l1), anchor: "center")
     } else {
-      draw.content(P(cx, 381), text(size: 11.5pt, l1), anchor: "center")
-      draw.content(P(cx, 408), text(size: 11.5pt, l2), anchor: "center")
+      draw.content(P(cx, 381), text(size: 7.72pt, l1), anchor: "center")
+      draw.content(P(cx, 408), text(size: 7.72pt, l2), anchor: "center")
     }
   }
 
@@ -148,12 +148,14 @@
   // -------------------------------------------------------------------
   // 6. 进料与循环管线
   // -------------------------------------------------------------------
-  // 新鲜进料（上箭头）
-  draw.line(P(396, 124), P(436, 124), stroke: ink1)
-  arrow-head(449, 124)
-  // 循环进料（下箭头，接自循环竖管）
-  draw.line(P(419.5, 152), P(438, 152), stroke: ink1)
-  arrow-head(451, 152)
+  // 新鲜进料（上箭头，原图在进釜前有折线形预热/混合符号）
+  draw.line(P(396, 124), P(413, 124), stroke: ink1)
+  draw.line(P(413, 124), P(419, 116), P(426, 132), P(433, 116), P(439, 124), P(442, 124), stroke: ink1)
+  arrow-head(452, 124)
+  // 循环进料（下箭头，接自循环竖管，同样带折线符号）
+  draw.line(P(419.5, 152), P(425, 152), stroke: ink1)
+  draw.line(P(425, 152), P(431, 145), P(438, 159), P(445, 145), P(451, 152), stroke: ink1)
+  arrow-head(462, 152)
   // 循环回路：分离器底部 → 下方横管 → 左侧上升管
   draw.line(P(690.5, 183), P(690.5, 227.5), stroke: ink1)
   draw.line(P(690.5, 227.5), P(419.5, 227.5), stroke: ink1)
@@ -167,9 +169,10 @@
   arrow-head(565, 151, len: 10, half: 6)
   // 泵体
   draw.circle(P(583, 166), radius: 17.5 * u, fill: white, stroke: ink1)
-  // 泵内波形折线
+  // 泵内波形折线（原图为完整正弦波：上—下—上，一个周期）
   draw.line(
-    P(566, 166), P(572, 156), P(586, 179), P(598, 155), P(604, 166),
+    P(566, 168), P(571, 157), P(577, 164), P(584, 176),
+    P(591, 164), P(597, 156), P(604, 166),
     stroke: ink1,
   )
   // 泵 → 分离器
@@ -180,16 +183,16 @@
   // 8. 相分离器：卧式圆角容器，上层橙色有机相、下层蓝色水相
   // -------------------------------------------------------------------
   // 8.1 填充：橙相（12.7? 全宽）+ 蓝相（底部圆角与容器一致）
-  draw.rect(P(626, 127), P(748, 156), fill: c-orange, stroke: none)
+  draw.rect(P(625, 112), P(749, 156), fill: c-orange, stroke: none,
+    radius: (north-west: 18 * u, north-east: 18 * u))
   draw.rect(P(625, 156), P(749, 184), fill: c-blue, stroke: none,
     radius: (north-west: 0, north-east: 0, south-west: 18 * u, south-east: 18 * u))
   // 8.2 分层线与容器轮廓
-  draw.line(P(626, 127), P(748, 127), stroke: thin)
   draw.line(P(626, 156), P(748, 156), stroke: thin)
   draw.rect(P(625, 112), P(749, 184), radius: 18 * u, stroke: ink1)
 
   // 8.3 上下两个液位符号
-  level-mark(730.5, 118)
+  level-mark(730.5, 124)
   level-mark(730.5, 147)
 
   // 8.4 产品出口箭头
@@ -199,8 +202,8 @@
   // -------------------------------------------------------------------
   // 9. 示意图文字标注
   // -------------------------------------------------------------------
-  draw.content(P(514, 60), text(size: 12pt)[reaction], anchor: "west")
-  draw.content(P(640, 58), text(size: 12pt)[phase], anchor: "west")
-  draw.content(P(640, 86), text(size: 12pt)[separation], anchor: "west")
-  draw.content(P(177, 29), text(size: 11.5pt)[computation time], anchor: "west")
+  draw.content(P(514, 60), text(size: 8.05pt)[反应], anchor: "west")
+  draw.content(P(640, 58), text(size: 8.05pt)[相], anchor: "west")
+  draw.content(P(640, 86), text(size: 8.05pt)[分离], anchor: "west")
+  draw.content(P(177, 29), text(size: 7.72pt)[计算时间], anchor: "west")
 })

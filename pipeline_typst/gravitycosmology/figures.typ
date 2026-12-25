@@ -81,30 +81,35 @@
 })
 
 // ---------- 第 9 章 图 1：互交与成环 ----------
-#let cetz-fig9-1() = canvas(length: 0.78cm, {
+#let cetz-fig9-1() = canvas(length: 0.82cm, {
   import draw: *
   let ink = rgb("#222222")
   let red = rgb("#c0392b")
   let blu = rgb("#2471a3")
-  let lab = body => text(size: 7.4pt, body)
-  // panel a: 互交
-  content((1.2, 3.1), lab[(a) 互交])
-  line((0.0, 1.0), (1.1, 2.5), stroke: 1.5pt + red)
-  line((0.0, 2.5), (1.1, 1.0), stroke: 1.5pt + blu)
-  content((1.25, 1.75), lab[碰撞])
-  line((1.5, 1.0), (2.6, 2.5), stroke: 1.5pt + blu)
-  line((1.5, 2.5), (2.6, 1.0), stroke: 1.5pt + red)
-  content((2.85, 1.75), lab[重新连接])
-  // panel b: 弯曲弦碰撞产生环
-  content((5.3, 3.1), lab[(b) 弯曲弦碰撞])
-  catmull((4.1, 1.0), (4.5, 2.0), (5.4, 2.5), (6.2, 1.6), stroke: 1.4pt + blu)
-  catmull((4.1, 2.6), (4.7, 1.6), (5.4, 1.0), (6.2, 2.0), stroke: 1.4pt + red)
-  circle((5.35, 1.72), radius: 0.55, stroke: 1.2pt + ink)
-  // panel c: 自交形成环
-  content((1.2, -0.4), lab[(c) 自交成环])
-  catmull((0.4, 0.6), (0.9, 1.2), (1.5, 0.7), (1.3, 0.0), (0.8, 0.3), (0.9, 1.0), (1.5, 1.4), (2.0, 0.8), stroke: 1.4pt + red)
-  circle((1.15, 0.55), radius: 0.42, stroke: 1.2pt + ink)
-  content((5.1, 1.1), lab[不同颜色仅用于区分弦段])
+  let lab(body, sz: 7.6pt, weight: "regular") = text(size: sz, weight: weight, body)
+
+  // ---------- (a) 互交：碰撞前 / 碰撞后重新连接 ----------
+  content((1.95, 5.08), lab([(a) 互交], sz: 8.0pt, weight: "bold"))
+  line((0.25, 4.15), (1.45, 2.95), stroke: 1.6pt + blu)
+  line((0.25, 2.95), (1.45, 4.15), stroke: 1.6pt + red)
+  line((2.50, 4.15), (3.70, 2.95), stroke: 1.6pt + red)
+  line((2.50, 2.95), (3.70, 4.15), stroke: 1.6pt + blu)
+  line((1.68, 3.55), (2.28, 3.55), stroke: (paint: ink, thickness: 0.9pt), mark: (end: "stealth", scale: 0.45, fill: ink))
+  content((1.98, 3.88), lab([碰撞]))
+  content((1.98, 3.16), lab([重新连接]))
+
+  // ---------- (b) 弯曲弦碰撞 ----------
+  content((5.92, 5.08), lab([(b) 弯曲弦碰撞], sz: 8.0pt, weight: "bold"))
+  catmull((4.35, 3.05), (4.85, 3.85), (5.35, 4.18), (5.85, 4.18), (6.45, 3.95), (7.35, 3.15), stroke: 1.5pt + blu)
+  catmull((4.35, 4.12), (4.90, 3.62), (5.45, 3.25), (5.95, 3.18), (6.55, 3.42), (7.35, 4.05), stroke: 1.5pt + red)
+  circle((5.88, 3.62), radius: 0.40, stroke: 1.25pt + ink)
+
+  // ---------- (c) 自交成环 ----------
+  content((1.55, 2.35), lab([(c) 自交成环], sz: 8.0pt, weight: "bold"))
+  catmull((0.35, 1.92), (0.78, 1.68), (1.12, 1.38), (1.48, 1.02), stroke: 1.6pt + red)
+  catmull((1.48, 1.02), (1.85, 0.68), (1.72, 0.28), (1.27, 0.20), (0.88, 0.42), (0.98, 0.78), (1.48, 1.02), stroke: 1.6pt + red)
+  catmull((1.48, 1.02), (1.88, 1.18), (2.28, 1.40), (2.75, 1.52), stroke: 1.6pt + red)
+  circle((1.48, 1.02), radius: 0.055, fill: red, stroke: none)
 })
 
 // ---------- 第 9 章 图 4：不同种类超弦碰撞形成束缚态 ----------

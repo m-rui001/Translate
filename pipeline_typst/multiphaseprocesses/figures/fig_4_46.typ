@@ -72,18 +72,18 @@
   // 一、左侧：Continuous phase 括线 → org / mi / aq
   // ===================================================================
   draw.content(P(29.5, 170.5), anchor: "center",
-    text(size: 10pt, rotate(-90deg, reflow: true)[Continuous phase]))
+    text(size: 10pt, rotate(-90deg, reflow: true)[连续相]))
   // 竖直连接线（org 行 → aq 行）与三支右向箭头
   draw.line(P(53, 76), P(53, 267), stroke: (paint: c-blk, thickness: 1.2pt))
   arr(53, 71, 76)
   arr(40, 71, 176)
   arr(53, 71, 267)
   // 三个连续相方框
-  let rows = ((44, "org", c-yel, c-blk), (141, "mi", c-gry, c-blk), (232, "aq", c-blu, c-blk))
+  let rows = ((44, "有机相", c-yel, c-blk), (141, "mi", c-gry, c-blk), (232, "aq", c-blu, c-blk))
   for (y0, name, col, tcol) in rows {
     sbox(79, y0, col)
   }
-  draw.content(P(113.5, 84), anchor: "center", text(size: 10pt, fill: c-blk)[org])
+  draw.content(P(113.5, 84), anchor: "center", text(size: 10pt, fill: c-blk)[有机相])
   draw.content(P(113, 177), anchor: "center", text(size: 10pt, fill: c-blk)[mi])
   draw.content(P(112.5, 275), anchor: "center", text(size: 10pt, fill: c-blk)[aq])
   // 方框 → 示意框的箭头
@@ -124,13 +124,13 @@
   circ(444, 243, 5, c-yel); circ(442, 291, 5, c-yel); circ(490, 290, 5, c-wh)
 
   // 列标题（左对齐，原图 x = 246 / 345 / 433）
-  draw.content(P(246, 321.5), anchor: "west", text(size: 9pt)[Single])
-  draw.content(P(246, 342.5), anchor: "west", text(size: 9pt)[droplets])
-  draw.content(P(345, 323), anchor: "west", text(size: 9pt)[Dimers/])
+  draw.content(P(246, 321.5), anchor: "west", text(size: 9pt)[单个])
+  draw.content(P(246, 342.5), anchor: "west", text(size: 9pt)[液滴])
+  draw.content(P(345, 323), anchor: "west", text(size: 9pt)[二聚体/])
   draw.content(P(345, 344.5), anchor: "west", text(size: 9pt)[Janus])
-  draw.content(P(345, 365.5), anchor: "west", text(size: 9pt)[droplets])
-  draw.content(P(433, 325.5), anchor: "west", text(size: 9pt)[Multiple])
-  draw.content(P(433, 345), anchor: "west", text(size: 9pt)[emulsions])
+  draw.content(P(345, 365.5), anchor: "west", text(size: 9pt)[液滴])
+  draw.content(P(433, 325.5), anchor: "west", text(size: 9pt)[多个])
+  draw.content(P(433, 345), anchor: "west", text(size: 9pt)[乳液])
 
   // ===================================================================
   // 三、右侧 6 幅显微照片（160×160，灰阶示意近似）

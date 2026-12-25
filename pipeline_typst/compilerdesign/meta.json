@@ -40,12 +40,12 @@
     "X86-64",
     "ARM"
   ],
-  "pages": 132,
+  "pages": 131,
   "cjk_chars": 77475,
   "word_count": 87544,
   "format": "A4 PDF",
   "edition_note": "中文全译本",
   "publication_date": "2026-12-22",
   "compiled_at": "2026-12-22",
-  "pdf": "out/编译器与语言设计导论（坟头草译）.pdf"
+  "pdf": "out/编译器与语言设计导论（第二版）（坟头草译）.pdf"
 }

@@ -28,7 +28,7 @@
 #let W = 15
 #let u = W / 774
 #set page(width: W * 1cm, height: 163 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.85pt, lang: "en")
 
 // 原图像素坐标（左上原点，y 向下）→ 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -52,7 +52,7 @@
   molecule("COC(=O)CCCCCCC/C=C\\CCCCCCCC", 132, 72, bond: 0.26, fs: 7.5pt, rot: -30deg)
 
   // --- 加号 ---
-  draw.content(P(207, 68), text(size: 12pt, weight: "bold")[+], anchor: "center")
+  draw.content(P(207, 68), text(size: 8.22pt, weight: "bold")[+], anchor: "center")
 
   // --- 反应物 2：3-(甲氨基)丙腈 NC-CH2-CH2-NH-CH3 ---
   molecule("CNCCC#N", 292, 72, bond: 0.30, fs: 8.5pt, rot: 180deg)
@@ -63,17 +63,17 @@
   draw.line(P(532, 60), P(515, 67), stroke: 1.4pt)
 
   // --- 箭头上方条件 ---
-  draw.content(P(442, 18), text(size: 9.8pt)[CO/H#sub[2]], anchor: "center")
-  draw.content(P(442, 40), text(size: 9.8pt)[[Rh]], anchor: "center")
+  draw.content(P(442, 18), text(size: 6.71pt)[CO/H#sub[2]], anchor: "center")
+  draw.content(P(442, 40), text(size: 6.71pt)[[Rh]], anchor: "center")
 
   // --- 箭头下方条件（逐行按原位摆放，n 为斜体） ---
-  draw.content(P(442, 90), text(size: 9.8pt)[acetonitrile/#text(style: "italic")[n]-heptane], anchor: "center")
-  draw.content(P(442, 113), text(size: 9.8pt)[T = 120°C, 4 h, 3 runs,], anchor: "center")
-  draw.content(P(442, 137), text(size: 9.8pt)[p(CO/H#sub[2]) = 50 bar], anchor: "center")
+  draw.content(P(442, 90), text(size: 6.71pt)[acetonitrile/#text(style: "italic")[n]-heptane], anchor: "center")
+  draw.content(P(442, 113), text(size: 6.71pt)[T = 120°C，4 h，3 次运行，], anchor: "center")
+  draw.content(P(442, 137), text(size: 6.71pt)[p(CO/H#sub[2]) = 50 bar], anchor: "center")
 
   // --- 产物：支链还原胺化产物（主链甲基朝右、支链 CH2-N(CH3)-CH2CH2CN 朝上） ---
   molecule("COC(=O)CCCCCCC(CN(C)CCC#N)CCCCCCCCC", 640, 68, bond: 0.21, fs: 7pt)
 
   // --- 收率 ---
-  draw.content(P(636, 119), text(size: 10pt, weight: "bold")[Y = 61-65%], anchor: "center")
+  draw.content(P(636, 119), text(size: 6.85pt, weight: "bold")[Y = 61-65%], anchor: "center")
 })

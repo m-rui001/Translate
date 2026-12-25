@@ -1,5 +1,6 @@
 #import "../template.typ": *
 
+#[
 
 #counter("chap").update(15)
 #counter(math.equation).update(0)
@@ -7,7 +8,7 @@
 
 #strong[作者：Luke A. McGuinness]
 
-#fig-block((image("../figures/ch15_ch15-0003_traffic_light.jpg", width: 100%),), none)
+#fig-block((image("../figures/ch15_ch15-0003_traffic_light.svg", width: 100%),), none)
 
 #callout("boxempty", [#strong[请将本章引用为：]])[
 McGuinness，L. A. (2021)。偏差图的风险。参见 Harrer, M.、Cuijpers, P.、Furukawa, T.A. 和 Ebert, D.D.，#emph[使用 R 进行元分析：实践指南]（在线版本）。 bookdown.org/MathiasHarrer/Doing\_Meta\_Analysis\_in\_R/rob-plots.html。
@@ -26,7 +27,7 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 同样，使用 MS PowerPoint 等软件手动生成图表非常耗时，并且意味着如果需要更改，必须手动更新图表。此外，期刊通常要求图表具有出版质量（高于约 300-400dpi），而从 RevMan 导出偏差风险图表或手动创建图表时，这可能很难实现。
 
-#fig-block((image("../figures/ch15_ch15-0012_0_robsummaryrevman.jpg", width: 75%),), [图 15.1　RevMan 输出示例。])
+#fig-block((image("../figures/ch15_ch15-0012_0_robsummaryrevman.svg", width: 75%),), [图 15.1　RevMan 输出示例。])
 
 为了避免所有这些，您现在可以使用 #strong[robvis] 包 @mcguinness2020risk#h(0pt)；@robvis#h(0pt) 在 R Studio 中自己轻松绘制偏差风险数字，该包提供将偏差风险评估汇总表转换为汇总图或红绿灯图的功能。
 
@@ -105,7 +106,7 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("rob_summary(data = data_rob2, \n            tool = \"ROB2\")")
 
-#fig-block((image("../figures/ch15_ch15-0054_0_unnamed-chunk-474-1.png", width: 90%),), [图 15.3　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0054_0_unnamed-chunk-474-1.svg", width: 90%),), [图 15.3　偏倚风险汇总图])
 
 
 === 15.2.2　修改绘图
@@ -128,11 +129,11 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("rob_summary(data = data_robins, \n            tool = \"ROBINS-I\")")
 
-#fig-block((image("../figures/ch15_ch15-0066_0_unnamed-chunk-475-1.png", width: 90%),), [图 15.4　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0066_0_unnamed-chunk-475-1.svg", width: 90%),), [图 15.4　偏倚风险汇总图])
 
 #r-code("rob_summary(data = data_quadas, \n            tool = \"QUADAS-2\")")
 
-#fig-block((image("../figures/ch15_ch15-0067_0_unnamed-chunk-476-1.png", width: 90%),), [图 15.5　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0067_0_unnamed-chunk-476-1.svg", width: 90%),), [图 15.5　偏倚风险汇总图])
 
 
 ==== 总体
@@ -141,7 +142,7 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("rob_summary(data = data_rob2, \n            tool = \"ROB2\", \n            overall = TRUE)")
 
-#fig-block((image("../figures/ch15_ch15-0070_0_unnamed-chunk-477-1.png", width: 90%),), [图 15.6　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0070_0_unnamed-chunk-477-1.svg", width: 90%),), [图 15.6　偏倚风险汇总图])
 
 
 ==== 加权或未加权条形图
@@ -152,11 +153,11 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("rob_summary(data = data_rob2, \n            tool = \"ROB2\")")
 
-#fig-block((image("../figures/ch15_ch15-0074_0_unnamed-chunk-478-1.png", width: 90%),), [图 15.7　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0074_0_unnamed-chunk-478-1.svg", width: 90%),), [图 15.7　偏倚风险汇总图])
 
 #r-code("rob_summary(data = data_rob2, \n            tool = \"ROB2\",\n            weighted = FALSE)")
 
-#fig-block((image("../figures/ch15_ch15-0075_0_unnamed-chunk-479-1.png", width: 90%),), [图 15.8　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0075_0_unnamed-chunk-479-1.svg", width: 90%),), [图 15.8　偏倚风险汇总图])
 
 
 ==== 配色方案
@@ -169,13 +170,13 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("rob_summary(data = data_rob2, \n            tool = \"ROB2\", \n            colour = \"colourblind\")")
 
-#fig-block((image("../figures/ch15_ch15-0080_0_unnamed-chunk-481-1.png", width: 90%),), [图 15.9　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0080_0_unnamed-chunk-481-1.svg", width: 90%),), [图 15.9　偏倚风险汇总图])
 
 以及定义自己的配色方案：
 
 #r-code("rob_summary(data = data_rob2, \n            tool = \"ROB2\", \n            colour = c(\"#f442c8\",\"#bef441\",\"#000000\"))")
 
-#fig-block((image("../figures/ch15_ch15-0082_0_unnamed-chunk-482-1.png", width: 90%),), [图 15.10　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0082_0_unnamed-chunk-482-1.svg", width: 90%),), [图 15.10　偏倚风险汇总图])
 
 在定义自己的配色方案时，必须确保离散判断的数量（例如“低”、“中等”、“高”、“临界”）与指定的颜色数量相同。此外，必须按照偏差风险升序指定颜色（例如“低”到“严重”），第一个十六进制对应于“低”偏差风险。
 
@@ -191,7 +192,7 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("rob_traffic_light(data = data_rob2, \n                  tool = \"ROB2\")")
 
-#fig-block((image("../figures/ch15_ch15-0088_0_unnamed-chunk-483-1.png", width: 65%),), [图 15.11　偏倚风险交通灯图])
+#fig-block((image("../figures/ch15_ch15-0088_0_unnamed-chunk-483-1.svg", width: 65%),), [图 15.11　偏倚风险交通灯图])
 
 
 === 15.3.2　修改绘图
@@ -211,11 +212,11 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("rob_traffic_light(data = data_robins, \n                  tool = \"ROBINS-I\")")
 
-#fig-block((image("../figures/ch15_ch15-0098_0_unnamed-chunk-484-1.png", width: 65%),), [图 15.12　偏倚风险交通灯图])
+#fig-block((image("../figures/ch15_ch15-0098_0_unnamed-chunk-484-1.svg", width: 65%),), [图 15.12　偏倚风险交通灯图])
 
 #r-code("rob_traffic_light(data = data_quadas, \n                  tool = \"QUADAS-2\")")
 
-#fig-block((image("../figures/ch15_ch15-0099_0_unnamed-chunk-485-1.png", width: 65%),), [图 15.13　偏倚风险交通灯图])
+#fig-block((image("../figures/ch15_ch15-0099_0_unnamed-chunk-485-1.svg", width: 65%),), [图 15.13　偏倚风险交通灯图])
 
 
 ==== 配色方案
@@ -230,13 +231,13 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("rob_traffic_light(data = data_rob2, \n                  tool = \"ROB2\", \n                  colour = \"colourblind\")")
 
-#fig-block((image("../figures/ch15_ch15-0105_0_unnamed-chunk-487-1.png", width: 65%),), [图 15.14　偏倚风险交通灯图])
+#fig-block((image("../figures/ch15_ch15-0105_0_unnamed-chunk-487-1.svg", width: 65%),), [图 15.14　偏倚风险交通灯图])
 
 并定义您自己的配色方案：
 
 #r-code("rob_traffic_light(data = data_rob2, \n                  tool = \"ROB2\", \n                  colour = c(\"#f442c8\",\"#bef441\",\"#000000\"))")
 
-#fig-block((image("../figures/ch15_ch15-0107_0_unnamed-chunk-488-1.png", width: 65%),), [图 15.15　偏倚风险交通灯图])
+#fig-block((image("../figures/ch15_ch15-0107_0_unnamed-chunk-488-1.svg", width: 65%),), [图 15.15　偏倚风险交通灯图])
 
 在定义自己的配色方案时，必须确保离散判断的数量（例如“低”、“中”、“高”、“临界”）和指定的颜色数量相同。此外，必须按照偏差风险升序指定颜色（例如“低”到“严重”），第一个十六进制对应于“低”偏差风险。
 
@@ -247,7 +248,7 @@ Cochrane 手册推荐了两种类型的图表：总结条形图，显示每个�
 
 #r-code("# Create bigger dataset (18 studies)\nnew_rob2_data <- rbind(data_rob2, data_rob2)\nnew_rob2_data$Study <- paste(\"Study\", seq(1:length(new_rob2_data$Study))) \n\n# Plot bigger dataset, reducing the psize argument from 20 to 8\nrob_traffic_light(data = new_rob2_data, \n                  tool = \"ROB2\", \n                  psize = 8)")
 
-#fig-block((image("../figures/ch15_ch15-0111_0_unnamed-chunk-489-1.png", width: 45%),), [图 15.16　偏倚风险交通灯图])
+#fig-block((image("../figures/ch15_ch15-0111_0_unnamed-chunk-489-1.svg", width: 45%),), [图 15.16　偏倚风险交通灯图])
 
 
 == 15.4　“ROB1”通用模板 <rob1-template>
@@ -284,11 +285,11 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 
 #r-code("# Create copy of the data_rob1 dataset \nnew_rob1_data <- data_rob1\n\n# Change the column heading for the first domain\ncolnames(new_rob1_data)[2] <- \"This is a test\"\n\n# Create the summary barplot\nrob_summary(data = new_rob1_data, tool = \"ROB1\")")
 
-#fig-block((image("../figures/ch15_ch15-0124_0_unnamed-chunk-491-1.png", width: 90%),), [图 15.17　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0124_0_unnamed-chunk-491-1.svg", width: 90%),), [图 15.17　偏倚风险汇总图])
 
 #r-code("# Create the traffic light plot\nrob_traffic_light(data = new_rob1_data, \n                  tool = \"ROB1\")")
 
-#fig-block((image("../figures/ch15_ch15-0125_0_unnamed-chunk-492-1.png", width: 65%),), [图 15.18　偏倚风险交通灯图])
+#fig-block((image("../figures/ch15_ch15-0125_0_unnamed-chunk-492-1.svg", width: 65%),), [图 15.18　偏倚风险交通灯图])
 
 
 == 15.5　服装化和保存
@@ -307,7 +308,7 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 
 #r-code("# Make sure you have the ggplot2 package installed and loaded\nrob_summary(data_rob2, \"ROB2\") +\n  ggtitle(\"Your custom title\")")
 
-#fig-block((image("../figures/ch15_ch15-0132_0_unnamed-chunk-494-1.png", width: 90%),), [图 15.19　偏倚风险汇总图])
+#fig-block((image("../figures/ch15_ch15-0132_0_unnamed-chunk-494-1.svg", width: 90%),), [图 15.19　偏倚风险汇总图])
 
 
 === 15.5.3　保存绘图
@@ -339,7 +340,7 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 
 === 15.6.1　登陆页面
 
-#fig-block((image("../figures/ch15_ch15-0146_0_robvis-app-landingpage.png", width: 90%),), [图 15.20　robvis 在线应用首页])
+#fig-block((image("../figures/ch15_ch15-0146_0_robvis-app-landingpage.svg", width: 90%),), [图 15.20　robvis 在线应用首页])
 
 该页面提供了前面章节中的指南的简明版本，特别是与设置数据集相关的指南。更重要的是，用户可以将每个工具的示例数据集下载为 CSV 文件，并使用它们与应用程序交互并探索其功能。
 
@@ -348,7 +349,7 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 
 单击第二个选项卡将带您进入下面显示的屏幕。
 
-#fig-block((image("../figures/ch15_ch15-0150_0_robvis-app-traffic-light.png", width: 45%),), [图 15.21　robvis 在线应用交通灯图示例])
+#fig-block((image("../figures/ch15_ch15-0150_0_robvis-app-traffic-light.svg", width: 45%),), [图 15.21　robvis 在线应用交通灯图示例])
 
 此菜单充当`rob_traffic_light` 功能的图形界面：
 
@@ -368,7 +369,7 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 
 单击第三个选项卡将带您进入下面显示的屏幕。
 
-#fig-block((image("../figures/ch15_ch15-0161_0_robvis-app-summary-plot.png", width: 45%),), [图 15.22　robvis 在线应用汇总图示例])
+#fig-block((image("../figures/ch15_ch15-0161_0_robvis-app-summary-plot.svg", width: 45%),), [图 15.22　robvis 在线应用汇总图示例])
 
 #strong[此菜单充当`rob_summary` 功能的图形界面：]
 
@@ -386,3 +387,4 @@ ROB2 示例数据集中的域列（第 2-6 列）已被赋予任意名称 #emph[
 与交通灯图选项卡一样，您可以通过选择所需的格式并单击“下载图”按钮来下载图。
 
 #align(right)[#text(fill: accent)[■]]
+]

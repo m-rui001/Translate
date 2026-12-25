@@ -13,7 +13,7 @@
 // 画布宽 15 cm，按原图比例 704:573
 #let u = 15 / 704
 #set page(width: 15cm, height: 573 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.03pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -81,13 +81,13 @@
   let xlabs = ("0", "50", "100", "150", "200", "250", "300")
   for (k, lab) in xlabs.enumerate() {
     let x = D(k * 50, 0).at(0)
-    draw.content(P(x, 493), text(size: 14pt, fill: ink, lab), anchor: "center")
+    draw.content(P(x, 493), text(size: 7.83pt, fill: ink, lab), anchor: "center")
   }
   // --- 纵轴刻度数字（-4, -5, -6, -7, -8） ---
   let ylabs = ("-4", "-5", "-6", "-7", "-8")
   for (k, lab) in ylabs.enumerate() {
     let y = D(0, -4 - k).at(1)
-    draw.content(P(90, y), text(size: 14pt, fill: ink, lab), anchor: "east")
+    draw.content(P(90, y), text(size: 7.83pt, fill: ink, lab), anchor: "east")
   }
 
   // --- 纵轴标题（旋转 90°，数学式） ---
@@ -97,12 +97,12 @@
     box(
       width: 26pt,
       height: 110pt,
-      align(center + horizon, rotate(-90deg, origin: center, text(size: 14pt)[$[Delta mu_g^0 \/ (k_B T)]_"min"$])),
+      align(center + horizon, rotate(-90deg, origin: center, text(size: 7.83pt)[$[Delta mu_g^0\/ (k_B T)]_"min"$])),
     ),
     anchor: "center",
   )
   // --- 横轴标题 ---
-  draw.content(P(388, 551), text(size: 14.5pt)[$g$], anchor: "center")
+  draw.content(P(388, 551), text(size: 8.11pt)[$g$], anchor: "center")
 
   // --- 四条曲线（原图像素坐标，逐点取自图像测量） ---
   // 红色（最上方，平台 y≈397→ f≈-7.26）

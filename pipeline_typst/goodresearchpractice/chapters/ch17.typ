@@ -59,7 +59,7 @@ table.hline(stroke: 0.5pt),
 
 出版商 Wiley（Wiley Open Science Researcher Survey 2016）与 Elsevier（Berghmans et al. 2017）以及出版技术公司 Digital Science（Science et al. 2017）开展的调查也发现了类似结果，涉及报告共享数据的研究者比例以及
 
-#figimg("17.1", [在一项大型调查（n = 7,719）中，以可呈现且有用的方式组织数据是研究者进行数据共享时最常见的问题。图改编自 Stuart et al. (2018)], "figures/f17_1.png", width: 86%)
+#figimg("17.1", [在一项大型调查（n = 7,719）中，以可呈现且有用的方式组织数据是研究者进行数据共享时最常见的问题。图改编自 Stuart et al. (2018)], "figures/f17_1.svg", width: 86%)
 
 研究者共享数据的方式（表 2）。所报告的最常见数据共享方式往往并非最优：电子邮件是私有数据共享最常用的方式（Allin 2018），期刊补充材料则是公开数据共享最常用的方式（对于私有数据共享而言电子邮件不够安全；对于公开数据共享而言，数据存储库优于补充材料）（Michener 2015）。
 
@@ -165,7 +165,7 @@ table.hline(stroke: 0.5pt),
 
 对于可获取的数据文件，评审人应考虑：
 
-#figimg("17.2", [Nature Research 报告摘要清单（Nature Research Reporting Summary Checklist），依据知识共享署名许可获取，地址为 https://www.nature.com/authors/policies/ReportingSummary.pdf], "figures/f17_2.png", width: 86%)
+#figimg("17.2", [Nature Research 报告摘要清单（Nature Research Reporting Summary Checklist），依据知识共享署名许可获取，地址为 https://www.nature.com/authors/policies/ReportingSummary.pdf], "figures/f17_2.svg", width: 86%)
 
 • 数据是否存放在最合适的存储库中？ • 数据是否以严谨且方法学合理的方式产生？ • 数据及任何元数据是否符合研究领域的文件格式和报告标准？ • 作者提交的数据文件是否完整，是否与稿件中的描述相符？ • 数据是否包含可识别个人身份、敏感或不适当的信息？
 
@@ -275,7 +275,7 @@ table.hline(stroke: 0.5pt),
 
 开放科学中心（Center for Open Science）提供数字徽章，展示在已发表的文章上，用以突出或奖励数据和材料可公开获取的论文，以及经过预注册的研究。徽章向读者表明相关内容已公开可获取，并证明其可在持久位置访问。2018 年，有 40 多种期刊提供或正在尝试授予徽章以促进透明度（Blohowiak 2013）。数字
 
-#figimg("17.3", [按期刊和半年统计的报告开放数据的文章比例。深色线表示《心理科学》（Psychological Science），红色虚线表示《心理科学》引入徽章而对照期刊均未引入的时间点。图和图例转载自 Kidwell et al. (2016)], "figures/f17_3.png", width: 76%)
+#figimg("17.3", [按期刊和半年统计的报告开放数据的文章比例。深色线表示《心理科学》（Psychological Science），红色虚线表示《心理科学》引入徽章而对照期刊均未引入的时间点。图和图例转载自 Kidwell et al. (2016)], "figures/f17_3.svg", width: 76%)
 
 徽章在心理学和人类行为研究期刊中最为普遍，但也有一些微生物学、灵长类动物学和地球科学期刊使用。
 

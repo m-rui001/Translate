@@ -72,32 +72,44 @@
   }
   draw.content(P(80, 155), anchor: "east", text(fill: ink)[进料])
   arrow(P(78, 155), P(115, 155))
-  draw.content(P(540, 150), anchor: "west", text(fill: ink)[截留物])
+  draw.content(P(540, 150), anchor: "west", text(fill: ink)[截留液])
   arrow(P(470, 150), P(535, 150))
-  draw.content(P(540, 210), anchor: "west", text(fill: ink)[渗透物])
+  draw.content(P(540, 210), anchor: "west", text(fill: ink)[渗透液])
   arrow(P(470, 205), P(535, 205))
-  // 截留物杂质（上方回流箭头）与渗透物杂质（下方）
-  draw.content(P(300, 100), anchor: "center", text(fill: ink)[截留物杂质])
+  // retentate impurity（上方回流箭头）与 permeate impurity（下方）
+  // 标签位于箭线正上方（原图如此），避免文字被线穿过
+  draw.content(P(270, 88), anchor: "center", text(fill: ink)[截留液杂质])
   arrow(P(420, 100), P(110, 100))
   let zl = P(90, 100)
-  draw.content(P(300, 230), anchor: "center", text(fill: ink)[渗透物杂质])
+  draw.content(P(300, 216), anchor: "center", text(fill: ink)[渗透液杂质])
   arrow(P(120, 228), P(520, 228))
-  // z 标注
-  draw.content(P(470, 110), anchor: "west", text(style: "italic")[z])
-  draw.content(P(520, 222), anchor: "west", text(style: "italic")[z])
+  // z 标注（置于箭线上方）
+  draw.content(P(470, 108), anchor: "west", text(style: "italic")[z])
+  draw.content(P(520, 216), anchor: "west", text(style: "italic")[z])
 
   // 四个操作单元：混合、溶解、结晶、分离
-  let xs = (110, 270, 430, 590)
+  let xs = (110, 270, 430, 578)
   let names = ([混合], [溶解], [结晶], [分离])
   let feeds = ([晶体], [液体溶剂], [溶剂], [液晶])
   for i in range(4) {
     let x = xs.at(i)
-    // 容器与液面
-    draw.rect(P(x - 45, 315), P(x + 45, 385), radius: 6 * u, stroke: mid)
-    draw.line(P(x - 45, 340), P(x + 45, 340), stroke: faint)
-    // 搅拌桨
-    draw.line(P(x, 295), P(x, 355), stroke: thin)
-    draw.line(P(x - 12, 355), P(x + 12, 355), stroke: thin)
+    // 容器（原图为带液体的圆底烧杯：内部填灰表示液相，点状小圆表示晶体）
+    draw.rect(P(x - 45, 315), P(x + 45, 385), radius: 6 * u, fill: white, stroke: mid)
+    // 液相：混合/结晶/分离后半满，溶解近满
+    let lvl = if i == 1 { 322 } else { 340 }
+    draw.rect(P(x - 44, lvl), P(x + 44, 384), radius: 4 * u, fill: rgb("#A9A9A9"), stroke: none)
+    // 搅拌桨（原图为小领结形，位于液面下）
+    draw.line(P(x, 300), P(x, 362), stroke: thin)
+    draw.line(P(x - 9, 352), P(x + 9, 362), P(x - 9, 372), close: true, fill: white, stroke: thin)
+    draw.line(P(x + 9, 352), P(x - 9, 362), P(x + 9, 372), close: true, fill: white, stroke: thin)
+    // 晶体小圆点：混合（底部分散）、结晶（上下分散）、分离（上层聚集）
+    let dots = if i == 0 { ((x - 26, 366), (x - 8, 374), (x + 14, 368), (x + 28, 376)) }
+      else if i == 2 { ((x - 24, 350), (x - 2, 368), (x + 18, 352), (x + 26, 374), (x - 12, 380)) }
+      else if i == 3 { ((x - 26, 330), (x - 8, 334), (x + 12, 328), (x + 28, 336)) }
+      else { () }
+    for (dx, dy) in dots {
+      draw.circle(P(dx, dy), radius: 2.3 * u, fill: white, stroke: thin)
+    }
     // 进料箭头与标签
     draw.content(P(x, 278), anchor: "south", text(fill: ink)[#feeds.at(i)])
     arrow(P(x, 282), P(x, 310))
@@ -114,17 +126,28 @@
   draw.line(P(160, 660), P(520, 660), stroke: mid)
   draw.line(P(160, 660), P(160, 490), stroke: mid)
   draw.content(P(170, 510), anchor: "west", text(fill: ink)[#rotate(-90deg, reflow: true)[温度]])
-  draw.content(P(350, 690), anchor: "south", text(fill: ink)[组成])
+  draw.content(P(350, 690), anchor: "south", text(fill: ink)[成分])
   draw.content(P(170, 680), anchor: "north", text(fill: ink)[B])
   draw.content(P(520, 680), anchor: "north", text(fill: ink)[A])
-  // 相界曲线（示意）
+  // 相界曲线（原图：左右两条液相线在上方汇合于顶点，下方以水平共晶线封闭，
+  // 右侧另有虚线分界线；标注 1（顶点）、2（左支，箭头指向上）、3（右虚线，箭头指向上））
   draw.line(P(175, 630), P(220, 560), P(270, 520), P(320, 505), P(360, 520), P(400, 555), P(440, 610), P(510, 650), stroke: thin)
   draw.line(P(200, 600), P(250, 545), P(300, 520), P(340, 525), P(390, 570), P(440, 635), P(490, 655), stroke: thin)
   draw.line(P(240, 610), P(300, 570), P(350, 560), P(420, 600), P(470, 645), stroke: thin)
-  draw.content(P(370, 545), anchor: "west", text(fill: ink)[1])
-  draw.content(P(320, 585), anchor: "west", text(fill: ink)[2])
-  draw.content(P(400, 590), anchor: "west", text(fill: ink)[3])
-  draw.content(P(470, 640), anchor: "east", text(fill: ink)[固相])
+  // 虚线分界（自顶点右下方斜向右下）与共晶水平线
+  let dl = (P(345, 520), P(390, 560), P(430, 610), P(470, 650))
+  for k in range(0, 3) {
+    draw.line(dl.at(k), dl.at(k + 1), stroke: (paint: ink, thickness: 0.55pt, dash: (3pt, 2pt)))
+  }
+  draw.line(P(185, 655), P(485, 650), stroke: thin)
+  // 标注 1、2、3 及指示箭头（原图数字旁均有短箭头指向对应相界）
+  draw.content(P(372, 530), anchor: "west", text(fill: ink)[1])
+  arrow(P(370, 535), P(358, 522))
+  draw.content(P(310, 580), anchor: "west", text(fill: ink)[2])
+  arrow(P(316, 578), P(292, 550))
+  draw.content(P(408, 575), anchor: "west", text(fill: ink)[3])
+  arrow(P(412, 575), P(420, 592))
+  draw.content(P(470, 648), anchor: "west", text(fill: ink)[solid])
 
   // 放大引线：从左侧相图/单元指向中部各级网络
   draw.line(P(640, 140), P(675, 110), stroke: faint)
@@ -137,46 +160,47 @@
   stage(730, 88, 130, 56)
   draw.content(P(700, 100), anchor: "east", text(fill: ink)[#text(style: "italic")[F], #text(style: "italic")[z]])
   arrow(P(705, 118), P(730, 118))
-  draw.content(P(800, 80), anchor: "south", text(fill: ink)[#text(style: "italic")[V], #text(style: "italic")[y]])
-  arrow(P(795, 86), P(795, 64))
+  draw.content(P(815, 82), anchor: "south", text(fill: ink)[#text(style: "italic")[V], #text(style: "italic")[y]])
+  arrow(P(772, 86), P(772, 64))
   draw.content(P(800, 160), anchor: "north", text(fill: ink)[#text(style: "italic")[n]=1])
   draw.content(P(860, 160), anchor: "west", text(fill: ink)[#text(style: "italic")[L], #text(style: "italic")[x]])
   arrow(P(860, 145), P(860, 165))
 
-  // n = 2
-  draw.rect(P(670, 215), P(900, 400), radius: 8 * u, stroke: thin)
-  stage(750, 240, 90, 42)
-  stage(750, 330, 90, 42)
-  draw.content(P(725, 252), anchor: "east", text(fill: ink)[#text(style: "italic")[Ẽ], #text(style: "italic")[z]])
-  arrow(P(730, 262), P(750, 262))
-  draw.content(P(800, 232), anchor: "south", text(fill: ink)[#text(style: "italic")[V], #text(style: "italic")[y]])
-  arrow(P(795, 240), P(795, 225))
-  draw.line(P(840, 252), P(875, 252), stroke: thin)
-  arrow(P(875, 252), P(875, 345), s: thin)
-  arrow(P(875, 345), P(840, 345), s: thin)
-  draw.line(P(840, 362), P(875, 362), stroke: thin)
-  arrow(P(875, 362), P(875, 285), s: thin)
-  arrow(P(875, 285), P(840, 285), s: thin)
-  draw.content(P(800, 385), anchor: "north", text(fill: ink)[#text(style: "italic")[n]=2])
-
-  // n = 3
-  draw.rect(P(670, 430), P(900, 680), radius: 8 * u, stroke: thin)
-  stage(760, 448, 80, 36)
-  stage(760, 520, 80, 36)
-  stage(760, 592, 80, 36)
-  draw.content(P(735, 462), anchor: "east", text(fill: ink)[#text(style: "italic")[Ẽ], #text(style: "italic")[z]])
-  arrow(P(738, 470), P(760, 470))
-  draw.content(P(805, 440), anchor: "south", text(fill: ink)[#text(style: "italic")[V], #text(style: "italic")[y]])
-  arrow(P(800, 448), P(800, 435))
-  draw.line(P(840, 462), P(870, 462), stroke: thin)
-  arrow(P(870, 462), P(870, 530), s: thin)
-  arrow(P(870, 530), P(840, 530), s: thin)
-  draw.line(P(840, 545), P(870, 545), stroke: thin)
-  arrow(P(870, 545), P(870, 605), s: thin)
-  arrow(P(870, 605), P(840, 605), s: thin)
-  draw.content(P(805, 575), anchor: "east", text(fill: ink)[#text(style: "italic")[n]=3])
-  draw.content(P(850, 665), anchor: "west", text(fill: ink)[#text(style: "italic")[L], #text(style: "italic")[x]])
-  arrow(P(820, 650), P(820, 665))
+  // 多级逆流级联（原图为一个大框内 3 级斜向排列的级，分别标注 n=1、n=2、n=3；
+  // 左侧 F̄/z̄ 总管分三支进入每一级；顶级 V̄/ȳ 上升、底级 L̄/x̄ 下降；
+  // 右侧为级间逆流回流线，箭头向左进入第 2、3 级）
+  draw.rect(P(670, 215), P(900, 680), radius: 8 * u, stroke: thin)
+  // 三级位置（自右上向左下斜排，全部位于大框内部）
+  let stg = ((740, 250), (705, 350), (670, 450))
+  for (sx, sy) in stg {
+    stage(sx, sy, 82, 42)
+  }
+  // F̄/z̄ 总管与三支进料箭头
+  draw.content(P(608, 370), anchor: "east", text(fill: ink)[#overline[#text(style: "italic")[F]], #overline[#text(style: "italic")[z]]])
+  arrow(P(612, 370), P(636, 370))
+  draw.line(P(636, 270), P(636, 470), stroke: thin)
+  for (sx, sy) in stg {
+    let my = sy + 21
+    draw.line(P(636, my), P(sx - 9, my), stroke: thin)
+    arrow(P(sx - 12, my), P(sx, my))
+  }
+  // 级名标注（原图位于各级上方偏右）
+  draw.content(P(814, 240), anchor: "south", text(fill: ink)[#text(style: "italic")[n]=1])
+  draw.content(P(779, 340), anchor: "south", text(fill: ink)[#text(style: "italic")[n]=2])
+  draw.content(P(744, 440), anchor: "south", text(fill: ink)[#text(style: "italic")[n]=3])
+  // 顶级气相出口 V̄/ȳ（向上箭头，位于第 1 级顶边左侧；标签在其右侧，避免与 n=1 相压）
+  draw.content(P(766, 240), anchor: "south", text(fill: ink)[#overline[#text(style: "italic")[V]], #overline[#text(style: "italic")[y]]])
+  arrow(P(752, 250), P(752, 222))
+  draw.circle(P(752, 271), radius: 2.5 * u, fill: ink)
+  // 底级液相出口 L̄/x̄（向下箭头，出口处有实心节点）
+  draw.circle(P(711, 496), radius: 2.5 * u, fill: ink)
+  arrow(P(711, 500), P(711, 540))
+  draw.content(P(724, 530), anchor: "west", text(fill: ink)[#overline[#text(style: "italic")[L]], #overline[#text(style: "italic")[x]]])
+  // 右侧级间回流竖线：箭头向左进入第 2、3 级右侧
+  draw.line(P(822, 271), P(872, 271), P(872, 471), stroke: thin)
+  arrow(P(862, 371), P(790, 371))
+  arrow(P(862, 471), P(755, 471))
+  draw.line(P(872, 471), P(872, 500), stroke: thin)
 
   // ================= 右上：参数区域图 =================
   draw.rect(P(920, 30), P(1380, 360), radius: 10 * u, stroke: thin)
@@ -197,9 +221,9 @@
     draw.content(P(gx0 - 12, y), anchor: "east", text(size: 6.5pt)[#t])
   }
   draw.content(P((gx0 + gx1) / 2, gy0 + 42), anchor: "north",
-    text(size: 7pt)[微分分布系数 #text(style: "italic")[k]#sub[diff] / 1])
+    text(size: 7pt)[differential distribution coefficient #text(style: "italic")[k]#sub[差分] / 1])
   draw.content(P(gx0 - 55, (gy0 + gy1) / 2), anchor: "center",
-    text(size: 6.6pt)[#rotate(-90deg, reflow: true)[归一化进料组成 #text(style: "italic")[z̄]#sub[norm] / 1]])
+    text(size: 6.6pt)[#rotate(-90deg, reflow: true)[normalized feed composition #text(style: "italic")[z̄]#sub[范数] / 1]])
 
   // 各最优构型区域（弯曲色带，示意）
   let bands = (
@@ -240,7 +264,7 @@
     draw.content(P(1294, y), anchor: "west", text(size: 6.5pt)[#t])
   }
   draw.content(P(1320, (cby0 + cby1) / 2), anchor: "center",
-    text(size: 6.5pt)[#rotate(-90deg, reflow: true)[相对结晶能效 / 1]])
+    text(size: 6.5pt)[#rotate(-90deg, reflow: true)[相对结晶功耗/ 1]])
 
   // ================= 右下：最优三级网络 =================
   draw.rect(P(920, 400), P(1380, 690), radius: 10 * u, stroke: thin)

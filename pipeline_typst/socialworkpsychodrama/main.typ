@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
@@ -12,8 +13,8 @@
   zhsub: "面向团体治疗师、社区领袖和社会工作者的体验式方法",
   orig: "Social Work, Sociometry, and Psychodrama: Experiential Approaches for Group Therapists, Community Leaders, and Social Workers",
   tags: "社会工作 · 社会测量 · 心理剧 · 团体治疗",
-  authors: "Scott Giacomucci　著",
-  authors_orig: "Springer Nature Singapore · 2021",
+  authors: "斯科特·贾科穆奇　著",
+  authors_orig: "Scott Giacomucci · Springer Nature Singapore · 2021",
   pub: "Springer　·　2021",
   foot: "开放获取 · CC BY 4.0",
 ))
@@ -21,10 +22,12 @@
 #copyright-page()
 #toc-page()
 
+#set page(numbering: "i")
 #include "chapters/00_front.typ"
 
 #pagebreak()
 #counter(page).update(1)
+#set page(numbering: "1")
 
 #include "chapters/ch01.typ"
 

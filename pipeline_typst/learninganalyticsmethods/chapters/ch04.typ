@@ -1,5 +1,16 @@
 #import "../template.typ": *
 
+// 代码截图已由 figures/ 下的 Typst 矢量文本重排（.typ → .svg）；宽度沿用原 code/widths.typ 中记录的原书宽度。
+#import "../code/widths.typ": codewidths
+#let codeimg(path, maxw: 100%) = {
+  let key = if path.starts-with("figures/code_") { path.replace("figures/code_", "code/").replace(".svg", ".png") } else { path.replace("figures/", "code/").replace(".svg", ".png") }
+  let w = codewidths.at(key)
+  block(width: 100%, above: 0.55em, below: 0.78em, breakable: false)[
+    #align(left, image("../" + path, width: w))
+  ]
+}
+
+
 #chead("4", [教育研究中数据清洗与整理的 R 方法])
 
 #authorline[Juho Kopra、Santtu Tikka、Merja Heinäniemi、Sonsoles López-Pernas、Mohammed Saqr]

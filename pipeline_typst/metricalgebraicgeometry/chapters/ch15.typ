@@ -2,6 +2,9 @@
 #import "../style.typ": *
 #import "../figures.typ": *
 
+#[
+#set par(spacing: 0.25em)
+
 = 采样
 
 本书从应用与计算视角研究代数簇的度量几何。现在把概率论加入其中。本章讨论从实簇 $X$ 采样。Asmussen 与 Glynn [10] 强调采样的重要性如下：“基于采样的计算方法是横跨数量庞大的不同应用领域的数值工具集中的基础部分”。
@@ -12,7 +15,7 @@
 
 设 $X$ 是 $RR^n$ 中的实代数簇。目标是计算有限子集 $S subset X$，称为*样本*。曲线上的样本如图 15.1 所示。样本 $S$ 给出 $X$ 的离散逼近，可用于探索簇的性质。
 
-#fig("15.1", [曲线 $X = {x^4 + y^4 - 2x^2 - 2 x y^2 - y + 1 = 0}$ 上的样本点。], image("../figures/fig-15-1.png", width: 88%))
+#fig("15.1", [曲线 $X = {x^4 + y^4 - 2x^2 - 2 x y^2 - y + 1 = 0}$ 上的样本点。], image("../figures/fig-15-1.svg", width: 88%))
 
 例如，若 $g : X -> RR$ 是函数，可通过计算 $max_(s in S) g(s)$ 得到优化问题 $max_(x in X) g(x)$ 的下界。或者，假设 $X$ 具有有限体积，可用有限平均 $1\/abs(S) sum_(s in S) g(s)$ 估计平均值 $1/(op("vol")(X)) integral_(x in X) g(x) d x$。
 
@@ -30,11 +33,11 @@
   设 $epsilon > 0$，$S$ 是 $X$ 的 $epsilon$-样本，记 $U = union_(s in S) B_epsilon (s)$ 为所有 $epsilon$-球之并。若 $epsilon < sqrt(3)/sqrt(20) tau (X)$，其中 $tau (X)$ 是可达性，则 $X$ 是 $U$ 的形变收缩。此时 $X$ 的同调等于 $U$ 的同调。
 ]
 
-#proof[ 见 [138, 命题 3.1]。 ∎ ]
+#proof[ 见 [138, 命题 3.1]。  ]
 
 Di Rocco、Eklund 与 Gäfvert [56] 证明，在定理 15.2 中可达性 $tau (X)$ 可替换为*局部可达性* $tau (x)$。对 $x in X$，局部可达性定义为量
 
-#eqn("15.1")[$ tau (x) := sup { r >= 0 mid "每个" u in B_r (x) "在" X "上有唯一最近点" }. $]
+#eqn("15.1")[$ tau (x) := sup { r >= 0 divides "每个" u in B_r (x) "在" X "上有唯一最近点" }. $]
 
 因此局部可达性 $tau (x)$ 是从点 $x in X$ 到中轴 $op("Med")(X)$ 的距离；参见第 7 章。全局可达性 $tau (X)$ 以每点的局部可达性为上界；事实上 $tau (X) = inf_(x in X) tau (x)$。因此，用局部可达性代替全局可达性来给出 $epsilon$ 的上界可以产生显著差别。[56] 的结果是：若对 $epsilon$-样本 $S subset X$ 中的所有点 $s$ 有 $epsilon < 5/4 tau (s)$，则 $X$ 是 $U = union_(s in S) B_epsilon (s)$ 的形变收缩。
 
@@ -50,7 +53,7 @@ Di Rocco、Eklund 与 Gäfvert [56] 证明，在定理 15.2 中可达性 $tau (X
 
 簇 $X$ 的*弱特征尺寸* $op("wfs")(X)$ 是 $k$-瓶颈的最小宽度：
 
-#dmath[$ op("wfs")(X) := min_(2 <= k <= op("EDdegree")(X)) inf { ell (B) mid B "是" X "的" k "-瓶颈" }. $]
+#dmath[$ op("wfs")(X) := min_(2 <= k <= op("EDdegree")(X)) inf { ell (B) divides B "是" X "的" k "-瓶颈" }. $]
 
 弱特征尺寸总大于等于可达性。原因是对 $k$-瓶颈 $B = {x_1, ..., x_k}$，当 $epsilon > ell (B)$ 时指数映射 $phi_epsilon$（见 (6.12)）不能单射。事实上，若成立，则满足 $ell (B) = d(x_1, u)$ 的点 $u in Gamma(B)$ 在 $phi_epsilon$ 下的纤维中有 $k$ 个点 $(x_1, v_1), ..., (x_k, v_k)$。
 
@@ -112,7 +115,7 @@ Di Rocco、Eklund 与 Gäfvert [56] 证明，在定理 15.2 中可达性 $tau (X
 
 介绍的第二个算法归功于 Di Rocco、Eklund 与 Gäfvert [56]。他们的算法也基于计算 $X$ 上的 ED 临界点，但此外还向采样中加入线性切片。需要一些定义。令 $d := dim X$。对每个 $1 <= k <= d$，用 $cal(T)_k$ 表示 ${1, ..., n}$ 的 $k$ 元子集集合。给定 $T = {t_1, ..., t_k} in cal(T)_k$，令 $V_T subset.eq RR^n$ 为由 $e_(t_1), ..., e_(t_k)$ 张成的 $k$ 维坐标平面。对 $delta > 0$，考虑网格
 
-#dmath[$ G_T (delta) := { delta · (a_1 · e_(t_1) + ··· + a_k · e_(t_k)) mid a_1, ..., a_k in ZZ } tilde.eq ZZ^k. $]
+#dmath[$ G_T (delta) := { delta · (a_1 · e_(t_1) + ··· + a_k · e_(t_k)) divides a_1, ..., a_k in ZZ } tilde.eq ZZ^k. $]
 
 令 $pi_T : RR^n -> V_T$ 为投影。仿射线性空间 $pi_T^(-1)(g)$（$g in G_T (delta)$）指定边长为 $delta$ 的立方体镶嵌的面。
 
@@ -181,17 +184,17 @@ $X$ 上的随机过程 $x_0, x_1, x_2, x_3, ...$ 是 $X$ 上随机点的序列�
 
 Markov 过程是特殊类型的随机过程。固定点 $x in X$。起点为 $x_0 = x$ 的（时间齐次）Markov 过程是如下随机过程：接下来 $k$ 个点落在某些可测集 $A_1, ..., A_k$ 中的概率是下述关于 Markov 核的迭代积分：
 
-#dmath[$ op("Prob")(x_k in A_k, ..., x_1 in A_1 mid x_0 = x) := integral_(y_1 in A_1) ··· integral_(y_(k-1) in A_(k-1)) p(x, d y_1) p(y_1, d y_2) ··· p(y_(k-1), A_k). $]
+#dmath[$ op("Prob")(x_k in A_k, ..., x_1 in A_1 divides x_0 = x) := integral_(y_1 in A_1) ··· integral_(y_(k-1) in A_(k-1)) p(x, d y_1) p(y_1, d y_2) ··· p(y_(k-1), A_k). $]
 
 Markov 过程满足 *Markov 性质*：第 $k$ 个状态的概率分布只依赖第 $(k-1)$ 个状态的位置，而不依赖更早的状态 $x_0, ..., x_(k-2)$。
 
 在离散设置 [167, 第 1.1 节] 中，Markov 性质表述为条件概率，其中以 $x_i = z_i$ 为条件，$z_i$ 是固定点。在连续设置中这不可能，因为涉及以概率为零的事件为条件。取而代之，有更技术性的描述。令
 
-#eqn("15.4")[$ mu_k (x, dot) : A |-> op("Prob")(x_k in A mid x_0 = x) $]
+#eqn("15.4")[$ mu_k (x, dot) : A |-> op("Prob")(x_k in A divides x_0 = x) $]
 
 表示第 $k$ 个状态的概率分布。则 Markov 性质为
 
-#dmath[$ op("Prob")(x_k in A mid x_(k-1), ..., x_1, x_0 = x) = op("Prob")(x_1 in A mid x_0 = z) = p(z, A), quad "其中" z tilde mu_k. $]
+#dmath[$ op("Prob")(x_k in A divides x_(k-1), ..., x_1, x_0 = x) = op("Prob")(x_1 in A divides x_0 = z) = p(z, A), quad "其中" z tilde mu_k. $]
 
 这可在 Meyn 与 Tweedie 的教材 [131, 命题 3.4.3] 中找到。左端是以随机变量 $x_i$ 生成的 $sigma$-代数为条件的概率。
 
@@ -217,7 +220,7 @@ end")
   图 15.2 显示该链的一个实现。 ⋄
 ]
 
-#fig("15.2", [状态 $x$ 处转移概率为在 $RR^2$ 中采样协方差矩阵为单位阵、均值为 $x$ 的正态向量的 Markov 链前 10 步样本。见例 15.9。], image("../figures/fig-15-2.png", width: 64%))
+#fig("15.2", [状态 $x$ 处转移概率为在 $RR^2$ 中采样协方差矩阵为单位阵、均值为 $x$ 的正态向量的 Markov 链前 10 步样本。见例 15.9。], image("../figures/fig-15-2.svg", width: 64%))
 
 我们的目标是得到任意实簇 $X subset RR^n$ 上的 Markov 链。假设 $X$ 维数为 $d$，次数至少为二。可以用下述简单几何思想在 $X$ 上创建 Markov 链。假设链处于状态 $x in X$。通过 $x$ 采样随机余维为 $n-d$ 的线性空间 $L$。然后从 $X inter L$ 中均匀随机采样一点作为链的下一状态。
 
@@ -244,7 +247,7 @@ end")
   图 15.3 显示一个实现。我们把步骤想成在曲面上本身行走。箭头画成曲线以突出该 Markov 链的非线性状态空间。 ⋄
 ]
 
-#fig("15.3", [例 15.10 中方程为 $z - x y = 0$ 的曲面上 Markov 链的若干步。], image("../figures/fig-15-3.png", width: 64%))
+#fig("15.3", [例 15.10 中方程为 $z - x y = 0$ 的曲面上 Markov 链的若干步。], image("../figures/fig-15-3.svg", width: 64%))
 
 现在朝采样努力。回顾 Roberts 与 Rosenthal 综述 [153] 中的结果。若概率分布 $pi$ 在 $X$ 上满足下述线性方程，则称它关于 Markov 核 $p$ 是*平稳的*：
 
@@ -285,9 +288,9 @@ end")
 #proof[
   对不可约性，固定 $x in X$ 及满足 $op("vol")(A) > 0$ 的可测集 $A in cal(A)$。则
 
-  #dmath[$ mu_1 (x, A) = op("Prob")(x_1 in A mid x_0 = x) = p(x, A) > 0. $]
+  #dmath[$ mu_1 (x, A) = op("Prob")(x_1 in A divides x_0 = x) = p(x, A) > 0. $]
 
-  对非周期性，假设存在两两不相交的 $A_1, ..., A_r in cal(A)$，满足 $pi(A_i) > 0$，使 Markov 链在 $A_i$ 之间周期移动。由于 $pi$ 关于 Lebesgue 测度绝对连续，也有对所有 $i$ 有 $op("vol")(A_i) > 0$。固定 $i$，令 $x in A_i$。则 $p(x, A_i) > 0$，所以 $p(x, A_(i+1 mod r)) < 1$，矛盾。 ∎
+  对非周期性，假设存在两两不相交的 $A_1, ..., A_r in cal(A)$，满足 $pi(A_i) > 0$，使 Markov 链在 $A_i$ 之间周期移动。由于 $pi$ 关于 Lebesgue 测度绝对连续，也有对所有 $i$ 有 $op("vol")(A_i) > 0$。固定 $i$，令 $x in A_i$。则 $p(x, A_i) > 0$，所以 $p(x, A_(i+1 mod r)) < 1$，矛盾。 
 ]
 
 对具有平稳分布的不可约非周期 Markov 链，有下述收敛结果 [153, 定理 4]。这是线性代数中关于有限状态空间分布的 Perron–Frobenius 定理的连续类似物。
@@ -327,7 +330,7 @@ end")
 
   #dmath[$ integral_(x in X) p(x, A) pi(d x) = integral_(x in A) p(x, X) pi(d x) = pi(A), $]
 
-  因为 $p(x, dot)$ 是概率测度，所以对所有 $x in X$ 有 $p(x, X) = 1$。 ∎
+  因为 $p(x, dot)$ 是概率测度，所以对所有 $x in X$ 有 $p(x, X) = 1$。 
 ]
 
 引理 15.17 蕴涵 Metropolis–Hastings 算法（见下面算法 6）创建平稳分布为 $pi$ 的 Markov 链。参考 [153, 命题 2]；离散情形见 [167, 命题 9.2.2]。
@@ -417,7 +420,7 @@ end")
   结果如图 15.4 所示。 ⋄
 ]
 
-#fig("15.4", [用 Metropolis–Hastings 算法生成的 Trott 曲线附近点的两个样本，如例 15.21 解释。方差参数为 $sigma^2 = 1/100$（左）与 $sigma^2 = 1/400$（右）。], image("../figures/fig-15-4.png", width: 78%))
+#fig("15.4", [用 Metropolis–Hastings 算法生成的 Trott 曲线附近点的两个样本，如例 15.21 解释。方差参数为 $sigma^2 = 1/100$（左）与 $sigma^2 = 1/400$（右）。], image("../figures/fig-15-4.svg", width: 78%))
 
 从簇 $X$ 采样时，算法 6 的一个困难是识别具有密度的提议分布。例如，取例 15.10 中的 Markov 链，下一状态 $x_(k+1) in X$ 由当前状态 $x_k$ 计算：取经过 $x_k$ 的随机线性空间 $L$，从 $X inter L$ 的点中均匀采样。描述该随机变量的生成很容易，但如何计算其密度（或密度是否存在）并不清楚。这种情形下，必须证明链关于 $pi$ 可逆。当 $X$ 不连通时还会出现进一步复杂性。此时必须选择提议，使 $X$ 的任何连通分支都不被遗漏。
 
@@ -425,7 +428,7 @@ end")
 
 [28] 中的 CMCMC 算法建立在仿射 Grassmann 簇
 
-#dmath[$ op("Gr")_a (c, RR^n) = { L subset RR^n mid L "是" c "维仿射线性空间" }, $]
+#dmath[$ op("Gr")_a (c, RR^n) = { L subset RR^n divides L "是" c "维仿射线性空间" }, $]
 
 上的 Markov 链，其中 $c = codim X$。下一定理描述我们采样线性空间 $L in op("Gr")_a (c, RR^n)$ 所依的密度（例如用算法 6）。和之前一样，假设目标分布 $pi$ 具有密度 $phi(y)$。对 $(A, b) in RR^(d times n) times RR^d$，定义
 
@@ -438,14 +441,14 @@ end")
 
   #dmath[$ psi(A, b) := (phi.alt(A, b) · tilde(phi)(A, b))/(EE_((A, b) tilde phi.alt) tilde(phi)(A, b)). $]
 
-  随机线性空间 $L := {x in RR^n mid A x = b} in op("Gr")_a (c, RR^n)$（其中 $(A, b) tilde psi$）满足：
+  随机线性空间 $L := {x in RR^n divides A x = b} in op("Gr")_a (c, RR^n)$（其中 $(A, b) tilde psi$）满足：
 
   (a) $X inter L$ 以概率一有限。
 
   (b) 若以概率 $phi(x)\/(alpha(x) · tilde(phi)(A, b))$ 从有限集 $X inter L$ 中选择 $x$，则随机点 $x$ 按簇 $X$ 上的目标密度 $phi$ 分布。
 ]
 
-#proof[ 见 [28, 定理 1.1]。 ∎ ]
+#proof[ 见 [28, 定理 1.1]。  ]
 
 [123] 中的算法类似 Metropolis–Hastings 算法。基本思想如下。假设想从目标密度 $phi(y) = exp(-V(y))$ 采样。这里 $V(y)$ 是光滑函数，称为*势函数*。给定点 $x in X$，我们创建提议分布：先在随机切方向 $v in T_x X$ 中采样，然后计算 $X$ 与随机线性空间
 
@@ -484,3 +487,4 @@ end")
 ])
 
 现在到达本书结尾。我们的叙述展示了计算代数几何中涉及簇度量方面的大量工具与结果。在处理应用问题时，我们自然与微分几何交叉，并在最后这一章中与概率论交叉。我们学到，为可靠地从簇 $X$ 采样，必须对 ED 度、曲率、可达性、中轴、瓶颈等工具有扎实的代数理解。
+]

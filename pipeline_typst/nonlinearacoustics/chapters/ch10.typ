@@ -64,9 +64,11 @@
 
 其中 $C_A$、$C_B$ 为常数（对应式（10.11）的补解），可由二阶边界条件确定，但下文表明无需其值。$B(x)$ 随 $x$ 增长，使 $phi_2$ 的解类似无阻尼单自由度振子的共振响应。$phi_2$ 随 $x$ 增长意味着解非一致有效；但势函数并非代表流体状态的物理量，此结论为时过早（例如若质点速度有常数 $O(epsilon^2)$ 项，相应势函数将正比于 $x$），故须考察由该势函数导出的质点速度与压强。把 $epsilon phi_1 + epsilon^2 phi_2$ 代入式（10.1）与（10.8），得
 
-#eqn("10.14")[$ u_x = epsilon c_0 sin(omega t - k x) + epsilon^2 [(2 k C_B + 1/2 beta omega x) sin(2 omega t - 2 k x) + (1/4 beta omega - 2 k C_A) cos(2 omega t - 2 k x)] + O(epsilon^3) $]
+#eqn("10.14")[$ u_x &= epsilon c_0 sin(omega t - k x) + epsilon^2 [(2 k C_B + 1/2 beta omega x) sin(2 omega t - 2 k x) \
+  &quad + (1/4 beta omega - 2 k C_A) cos(2 omega t - 2 k x)] + O(epsilon^3) $]
 
-#eqn("10.15")[$ p = rho_0 c_0^2 epsilon sin(omega t - k x) + rho_0 epsilon^2 [(1/2 beta omega c_0 x + 2 omega C_A) sin(2 omega t - 2 k x) - 2 omega C_A cos(2 omega t - 2 k x)] + O(epsilon^3) $]
+#eqn("10.15")[$ p &= rho_0 c_0^2 epsilon sin(omega t - k x) + rho_0 epsilon^2 [(1/2 beta omega c_0 x + 2 omega C_A) sin(2 omega t - 2 k x) \
+  &quad - 2 omega C_A cos(2 omega t - 2 k x)] + O(epsilon^3) $]
 
 两式均出现 $epsilon^2 x$ 项，故非一致有效；相比之下 $C_A$、$C_B$ 在各处均为 $O(epsilon^2)$。取 $C_A = C_B = 0$ 可简化分析而不显著影响精度；凡在 $p$ 或 $u$ 中保持 $O(epsilon^2)$ 且与 $x$ 无关的项均可忽略。由于二阶项相对一阶项随 $x$ 无界增长，正则摄动解在 $x -> infinity$ 有奇异性，但准线性解仍可能包含有用特征。例如 Fubini 解（Fubini-Ghiron，1935）在固定 $x$ 处的声压［式（4.49）］为
 
@@ -88,7 +90,7 @@
 
 #eqn("10.19")[$ ((partial phi)/(partial x))_(x = 0) = epsilon c_0 f(t) $]
 
-由于正则摄动解中 troublesome 的第二项幅值正比于 $epsilon x$，其变化比线性解长度尺度 $x$ 慢得多，故设势函数显式依赖两个长度变量
+由于正则摄动解中较为棘手的第二项幅值正比于 $epsilon x$，其变化比线性解长度尺度 $x$ 慢得多，故设势函数显式依赖两个长度变量
 
 #eqn("10.20")[$ x_0 = x, quad x_1 = epsilon x $]
 
@@ -100,7 +102,9 @@
 
 #eqn("10.23")[$ O(epsilon): (partial^2 phi_1)/(partial t^2) - c_0^2 (partial^2 phi_1)/(partial x_0^2) = 0, quad ((partial phi_1)/(partial x_0))_(x_0 = x_1 = 0) = c_0 f(t) $]
 
-#eqn("10.24")[$ O(epsilon^2): (partial^2 phi_2)/(partial t^2) - c_0^2 (partial^2 phi_2)/(partial x_0^2) = 2 c_0^2 (partial^2 phi_1)/(partial x_0 partial x_1) - 2 (partial phi_1)/(partial x_0) (partial^2 phi_1)/(partial x_0 partial t) - 2(beta - 1) (partial phi_1)/(partial t) (partial^2 phi_1)/(partial x_0^2), quad ((partial phi_2)/(partial x_0))_(x_0 = x_1 = 0) = -((partial phi_1)/(partial x_1))_(x_0 = x_1 = 0) $]
+#eqn("10.24")[$ O(epsilon^2): & (partial^2 phi_2)/(partial t^2) - c_0^2 (partial^2 phi_2)/(partial x_0^2) = 2 c_0^2 (partial^2 phi_1)/(partial x_0 partial x_1) \
+  &quad - 2 (partial phi_1)/(partial x_0) (partial^2 phi_1)/(partial x_0 partial t) - 2(beta - 1) (partial phi_1)/(partial t) (partial^2 phi_1)/(partial x_0^2), \
+  &quad ((partial phi_2)/(partial x_0))_(x_0 = x_1 = 0) = -((partial phi_1)/(partial x_1))_(x_0 = x_1 = 0) $]
 
 沿正 $x$ 方向传播的一阶方程通解为
 

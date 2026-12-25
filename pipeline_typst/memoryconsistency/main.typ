@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《内存一致性与缓存一致性引论（第二版）》
 // 原作者：Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill, David A. Wood
 // 原书：A Primer on Memory Consistency and Cache Coherence, Second Edition (2020)
@@ -27,7 +28,7 @@
   },
 )
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.5pt, lang: "zh", region: "cn")
-#set par(justify: true, leading: 0.82em, spacing: 0.82em, first-line-indent: (amount: 2em, all: true))
+#set par(justify: true, leading: 0.82em, spacing: 0.55em, first-line-indent: (amount: 2em, all: true))
 #set heading(numbering: "1.1")
 #show heading: set text(font: ("Arial", "Noto Sans SC"), weight: "bold")
 
@@ -42,18 +43,18 @@
     ]
   ]
 }
-#show heading.where(level: 2): it => block(above: 1.15em, below: 0.6em)[
+#show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 13pt, weight: "bold", fill: c-accent)[#counter(heading).display()　#it.body]
 ]
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.45em)[
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 11.2pt, weight: "bold", fill: rgb("#233d5c"))[#counter(heading).display()　#it.body]
 ]
 #if false [
   // 参考文献标题不编号
 ]
-#show heading.where(level: 2, numbering: none): it => block(above: 1.1em, below: 0.55em)[
+#show heading.where(level: 2, numbering: none): it => block(above: 1.1em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 12.5pt, weight: "bold", fill: c-accent, it.body)
 ]
@@ -152,6 +153,7 @@
 #set page(numbering: "i")
 #page[
   #show heading: set text(size: 19pt, weight: "bold")
+  #show outline: set text(size: 9.6pt)
   #outline(title: [目录], depth: 2, indent: 1.2em)
 ]
 #set page(numbering: "1")

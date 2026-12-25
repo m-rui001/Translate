@@ -41,7 +41,7 @@ cetz.canvas({
   pn(5.4, [世界其余])
   let yt = 1.9
   line((0.7, yt), (7.5, yt), stroke: (paint: gray, thickness: 0.6pt, dash: "dashed"))
-  content((0.65, yt), text(size: 6.5pt)[P_trade], anchor: "east")
+  content((0.65, yt), text(size: 6.5pt)[$P_"trade"$], anchor: "east")
   line((3.1, 1.35), (4.9, 1.35), stroke: 0.5pt)
 })
 )
@@ -72,7 +72,7 @@ cetz.canvas({
   content((1.3, 1.85), text(size: 8pt)[出口商])
   content((5.7, 1.85), text(size: 8pt)[进口商])
   line((2.0, 1.85), (5.0, 1.85), stroke: 0.8pt)
-  content((3.5, 2.0), text(size: 7pt)[P_cif − P_fob], anchor: "south")
+  content((3.5, 2.0), text(size: 7pt)[$P_"cif" - P_"fob"$], anchor: "south")
   content((3.5, 1.7), text(size: 7pt)[交易成本], anchor: "north")
   content((1.3, 1.15), text(size: 7pt)[FOB 离岸价], anchor: "north")
   content((5.7, 1.15), text(size: 7pt)[CIF 到岸价], anchor: "north")

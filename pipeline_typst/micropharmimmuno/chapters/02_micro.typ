@@ -24,12 +24,12 @@
   table.cell(colspan: 4, stroke: none, inset: (bottom: 3pt))[#align(center)[#tabcap("2.1", [常见原核细胞形状])]],
   table.cell(fill: c-soft, [#tcell([#strong[名称]], size: 8.0pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[描述]], size: 8.0pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[示意图]], size: 8.0pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[图像]], size: 8.0pt, head: true)]),
   ),
-  table.cell([#tcell([球菌#linebreak()（复数 cocci）], size: 8.0pt, head: false)]), table.cell([#tcell([圆形], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-1.jpeg", height: 0.86cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-7.jpeg", height: 0.86cm))], size: 8.0pt, head: false)]),
-  table.cell([#tcell([杆菌#linebreak()（复数 bacilli）], size: 8.0pt, head: false)]), table.cell([#tcell([杆状], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-2.jpeg", height: 1.08cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-8.jpeg", height: 1.01cm))], size: 8.0pt, head: false)]),
-  table.cell([#tcell([弧菌#linebreak()（复数 vibrios）], size: 8.0pt, head: false)]), table.cell([#tcell([弯曲杆状], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-3.jpeg", height: 1.08cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-9.jpeg", height: 0.97cm))], size: 8.0pt, head: false)]),
-  table.cell([#tcell([球杆菌#linebreak()（复数 coccobacilli）], size: 8.0pt, head: false)]), table.cell([#tcell([短杆状], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-4.jpeg", height: 1.16cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-10.jpeg", height: 1.02cm))], size: 8.0pt, head: false)]),
-  table.cell([#tcell([螺菌#linebreak()（复数 spirilla）], size: 8.0pt, head: false)]), table.cell([#tcell([螺旋状], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-5.jpeg", height: 1.25cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-11.jpeg", height: 1.13cm))], size: 8.0pt, head: false)]),
-  table.cell([#tcell([螺旋体#linebreak()（复数 spirochetes）], size: 8.0pt, head: false)]), table.cell([#tcell([长而疏松的螺旋], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-6.jpeg", height: 1.36cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-12.jpeg", height: 0.86cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([球菌#linebreak()（复数 cocci）], size: 8.0pt, head: false)]), table.cell([#tcell([圆形], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-1.svg", height: 0.86cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-7.jpeg", height: 0.86cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([杆菌#linebreak()（复数 bacilli）], size: 8.0pt, head: false)]), table.cell([#tcell([杆状], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-2.svg", height: 1.08cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-8.jpeg", height: 1.01cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([弧菌#linebreak()（复数 vibrios）], size: 8.0pt, head: false)]), table.cell([#tcell([弯曲杆状], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-3.svg", height: 1.08cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-9.jpeg", height: 0.97cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([球杆菌#linebreak()（复数 coccobacilli）], size: 8.0pt, head: false)]), table.cell([#tcell([短杆状], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-4.svg", height: 1.16cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-10.svg", height: 1.02cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([螺菌#linebreak()（复数 spirilla）], size: 8.0pt, head: false)]), table.cell([#tcell([螺旋状], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-5.svg", height: 1.25cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-11.jpeg", height: 1.13cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([螺旋体#linebreak()（复数 spirochetes）], size: 8.0pt, head: false)]), table.cell([#tcell([长而疏松的螺旋], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-6.svg", height: 1.36cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.1-part-12.jpeg", height: 0.86cm))], size: 8.0pt, head: false)]),
 ))
 
 #tabwrap(table(
@@ -41,13 +41,13 @@
   table.cell(colspan: 3, stroke: none, inset: (bottom: 3pt))[#align(center)[#tabcap("2.2", [常见原核细胞排列])]],
   table.cell(fill: c-soft, [#tcell([#strong[名称]], size: 8.4pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[描述]], size: 8.4pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[示意图]], size: 8.4pt, head: true)]),
   ),
-  table.cell([#tcell([球菌#linebreak()（复数 cocci）], size: 8.4pt, head: false)]), table.cell([#tcell([单个球菌], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-1.jpeg", height: 0.76cm))], size: 8.4pt, head: false)]),
-  table.cell([#tcell([双球菌#linebreak()（复数 diplococci）], size: 8.4pt, head: false)]), table.cell([#tcell([成对的球菌], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-2.jpeg", height: 0.76cm))], size: 8.4pt, head: false)]),
-  table.cell([#tcell([四联球菌#linebreak()（复数 tetrads）], size: 8.4pt, head: false)]), table.cell([#tcell([四个细胞排列成方形], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-3.jpeg", height: 0.76cm))], size: 8.4pt, head: false)]),
-  table.cell([#tcell([链球菌#linebreak()（复数 streptococci）], size: 8.4pt, head: false)]), table.cell([#tcell([球菌链], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-4.jpeg", height: 0.76cm))], size: 8.4pt, head: false)]),
-  table.cell([#tcell([葡萄球菌#linebreak()（复数 staphylococci）], size: 8.4pt, head: false)]), table.cell([#tcell([球菌簇], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-5.jpeg", height: 0.76cm))], size: 8.4pt, head: false)]),
-  table.cell([#tcell([杆菌#linebreak()（复数 bacilli）], size: 8.4pt, head: false)]), table.cell([#tcell([单个杆菌], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-6.jpeg", height: 0.76cm))], size: 8.4pt, head: false)]),
-  table.cell([#tcell([链杆菌#linebreak()（复数 streptobacilli）], size: 8.4pt, head: false)]), table.cell([#tcell([杆菌链], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-7.jpeg", height: 0.76cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([球菌#linebreak()（复数 cocci）], size: 8.4pt, head: false)]), table.cell([#tcell([单个球菌], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-1.svg", height: 0.76cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([双球菌#linebreak()（复数 diplococci）], size: 8.4pt, head: false)]), table.cell([#tcell([成对的球菌], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-2.svg", height: 0.76cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([四联球菌#linebreak()（复数 tetrads）], size: 8.4pt, head: false)]), table.cell([#tcell([四个细胞排列成方形], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-3.svg", height: 0.76cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([链球菌#linebreak()（复数 streptococci）], size: 8.4pt, head: false)]), table.cell([#tcell([球菌链], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-4.svg", height: 0.76cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([葡萄球菌#linebreak()（复数 staphylococci）], size: 8.4pt, head: false)]), table.cell([#tcell([球菌簇], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-5.svg", height: 0.76cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([杆菌#linebreak()（复数 bacilli）], size: 8.4pt, head: false)]), table.cell([#tcell([单个杆菌], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-6.svg", height: 0.76cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([链杆菌#linebreak()（复数 streptobacilli）], size: 8.4pt, head: false)]), table.cell([#tcell([杆菌链], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.2-part-7.svg", height: 0.76cm))], size: 8.4pt, head: false)]),
 ))
 
 === 拟核
@@ -66,7 +66,7 @@
 
 #glist(([转化：从环境中摄取裸露 DNA], [转导：基因通过病毒在细胞间转移（见第 2.11 节）], [接合：利用称为接合菌毛的中空管在细胞间转移基因],), ordered: true, size: 9.7pt)
 
-#figimg("2.3", [三种原核生物特有的水平基因转移机制。a）转化中，细胞直接从环境摄取 DNA。DNA 可保持为独立质粒或整合入宿主基因组。b）转导中，噬菌体注入由病毒 DNA 和先前感染细菌细胞 DNA 组成的杂合 DNA。c）接合中，接合菌毛将两个细胞拉近到足以形成细胞质桥后，DNA 通过细胞质桥在细胞间转移], "figures/2.3.jpg", width: 16.2cm)
+#figimg("2.3", [三种原核生物特有的水平基因转移机制。a）转化中，细胞直接从环境摄取 DNA。DNA 可保持为独立质粒或整合入宿主基因组。b）转导中，噬菌体注入由病毒 DNA 和先前感染细菌细胞 DNA 组成的杂合 DNA。c）接合中，接合菌毛将两个细胞拉近到足以形成细胞质桥后，DNA 通过细胞质桥在细胞间转移], "figures/2.3.svg", width: 16.2cm)
 
 #tabwrap(table(
   columns: (0.32fr, 0.68fr,),
@@ -87,7 +87,7 @@
 
 核糖体本身由蛋白质和核糖体 RNA（rRNA）构成。原核核糖体存在于细胞质中。它们被称为 70S 核糖体，因为其大小为 70S（图 2.4），而真核细胞质核糖体大小为 80S。尽管大小相同，细菌和古菌核糖体具有不同的蛋白质和 rRNA 分子，且古菌版本比细菌中的更类似于真核对应物。
 
-#figimg("2.4", [原核核糖体（70S）由两个亚基组成：30S（小亚基）和 50S（大亚基），每个亚基由蛋白质和 rRNA 成分组成], "figures/2.4.jpg", width: 12.1cm)
+#figimg("2.4", [原核核糖体（70S）由两个亚基组成：30S（小亚基）和 50S（大亚基），每个亚基由蛋白质和 rRNA 成分组成], "figures/2.4.svg", width: 12.1cm)
 
 === 包涵体
 
@@ -95,7 +95,7 @@
 
 有时某些类型的包涵体外包围有镶嵌蛋白质的磷脂单层。聚羟基丁酸酯（PHB）可由 #emph[Bacillus] 和 #emph[Pseudomonas] 属物种产生，是显示这种单层结构的包涵体例子。在工业上，PHB 也被用作生物塑料的可生物降解聚合物来源。图 2.5 展示了几种不同类型的包涵体。
 
-#figimg("2.5", [原核细胞可有各种类型的包涵体。（a）聚羟基丁酸酯脂滴的透射电子显微照片。（b）异染颗粒的光学显微照片。（c）硫颗粒的相衬显微照片。（d）磁小体的透射电子显微照片。（e）气泡的透射电子显微照片], "figures/2.5.jpg", width: 16.2cm)
+#figimg("2.5", [原核细胞可有各种类型的包涵体。（a）聚羟基丁酸酯脂滴的透射电子显微照片。（b）异染颗粒的光学显微照片。（c）硫颗粒的相衬显微照片。（d）磁小体的透射电子显微照片。（e）气泡的透射电子显微照片], "figures/2.5.svg", width: 16.2cm)
 
 === 芽孢
 
@@ -138,7 +138,7 @@
 
 革兰阴性细胞的肽聚糖层比革兰阳性细胞薄得多（不超过约 4 nm 厚#super[3]），其细胞被膜的整体结构更复杂。在革兰阴性细胞中，凝胶样基质占据细胞壁与质膜之间的周质空间。此外，还有第二层脂双层称为外膜，位于肽聚糖层之外（图 2.8）。该外膜通过胞壁质脂蛋白附着于肽聚糖。外膜的外小叶含有脂多糖（LPS）分子，在涉及革兰阴性菌的感染中作为内毒素，促成发热、出血和脓毒性休克等症状。每个 LPS 分子由脂质 A、核心多糖和 O-侧链组成，O-侧链由构成 LPS 外表面的类糖分子组成（图 2.10）。O-侧链的组成在不同细菌物种和菌株之间有所不同。称为抗原的 O-侧链部分可通过血清学或免疫学试验检测，以鉴定特定致病菌株，如 #emph[Escherichia coli] O157:H7，一种引起血性腹泻和肾衰竭的致命细菌菌株。
 
-#figimg("2.10", [革兰阴性细菌细胞的外膜含有脂多糖（LPS），一种由嵌入外膜的脂质 A、核心多糖和 O-侧链组成的毒素], "figures/2.10.jpg", width: 6.5cm)
+#figimg("2.10", [革兰阴性细菌细胞的外膜含有脂多糖（LPS），一种由嵌入外膜的脂质 A、核心多糖和 O-侧链组成的毒素], "figures/2.10.svg", width: 6.5cm)
 
 古菌细胞壁结构在几个重要方面与细菌不同。首先，古菌细胞壁不含肽聚糖；而是含有一种类似的聚合物称为假肽聚糖（假胞壁质），其中 NAM 被不同的亚基替代。其他古菌可能具有一层糖蛋白或多糖作为细胞壁，而非假肽聚糖。最后，与某些细菌物种一样，少数古菌似乎完全没有细胞壁。
 
@@ -174,11 +174,11 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 不同类型的运动细菌表现出不同的鞭毛排列（图 2.14）。具有单根鞭毛（通常位于细胞一端〔极生〕）的细菌称为单毛菌。单毛鞭毛致病菌的例子是#emph[霍乱弧菌]，引起霍乱的革兰阴性菌。具有两端鞭毛的细胞两端各有一根或一簇鞭毛。例子是#emph[小螺菌]，螺菌性（亚洲）鼠咬热或 sodoku 的病原体。具有单端丛毛的细胞在一端有一簇鞭毛。革兰阴性杆菌#emph[铜绿假单胞菌]（一种机会性病原体，以引起包括游泳耳和烧伤创面感染在内的许多感染而闻名）具有单端丛毛。覆盖细菌细胞整个表面的鞭毛称为周毛。革兰阴性菌#emph[大肠埃希菌]显示周毛排列。
 
-#figimg("2.14", [有鞭毛的细菌可表现出多种鞭毛排列。常见排列包括单毛、两端毛、单端丛毛或周毛], "figures/2.14.jpg", width: 16.2cm)
+#figimg("2.14", [有鞭毛的细菌可表现出多种鞭毛排列。常见排列包括单毛、两端毛、单端丛毛或周毛], "figures/2.14.svg", width: 16.2cm)
 
 定向运动取决于鞭毛的构型。细菌可响应多种环境信号而运动，包括光（趋光性）、利用磁小体的磁场（趋磁性），以及最常见的化学梯度（趋化性）。在周毛细菌中，鞭毛以明显流线型的方式全部成束（图 2.15），允许高效运动。
 
-#figimg("2.15", [细菌通过改变鞭毛旋转实现定向运动。在具有周毛的细胞中，鞭毛逆时针旋转时成束，产生“跑动”。然而，当鞭毛顺时针旋转时，鞭毛不再成束，导致“翻滚”], "figures/2.15.jpg", width: 13.3cm)
+#figimg("2.15", [细菌通过改变鞭毛旋转实现定向运动。在具有周毛的细胞中，鞭毛逆时针旋转时成束，产生“跑动”。然而，当鞭毛顺时针旋转时，鞭毛不再成束，导致“翻滚”], "figures/2.15.svg", width: 13.3cm)
 
 == 2.2　显微镜标本染色
 
@@ -199,10 +199,10 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
   table.cell(colspan: 4, stroke: none, inset: (bottom: 3pt))[#align(center)[#tabcap("2.5", [革兰染色过程。革兰染色是一种鉴别染色技术，使用初染染料和复染剂区分革兰阳性菌和革兰阴性菌。])]],
   table.cell(fill: c-soft, [#tcell([#strong[革兰染色步骤]], size: 8.0pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[细胞效应]], size: 8.0pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[革兰阳性]], size: 8.0pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[革兰阴性]], size: 8.0pt, head: true)]),
   ),
-  table.cell([#tcell([#strong[步骤 1#linebreak()结晶紫]#linebreak()#emph[向标本涂片加入初染染料]], size: 8.0pt, head: false)]), table.cell([#tcell([将细胞染成紫色或蓝色。], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-1.jpeg", height: 0.76cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-5.jpeg", height: 0.76cm))], size: 8.0pt, head: false)]),
-  table.cell([#tcell([#strong[步骤 2#linebreak()碘液]#linebreak()#emph[媒染剂使染料溶解度降低，从而附着于细胞壁。]], size: 8.0pt, head: false)]), table.cell([#tcell([将细胞染成紫色或蓝色。], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-1.jpeg", height: 0.76cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-5.jpeg", height: 0.76cm))], size: 8.0pt, head: false)]),
-  table.cell([#tcell([#strong[步骤 3#linebreak()酒精]#linebreak()#emph[脱色剂洗去革兰阴性细胞壁的染色。]], size: 8.0pt, head: false)]), table.cell([#tcell([革兰阳性细胞保持紫色或蓝色。革兰阴性细胞无色。], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-1.jpeg", height: 0.76cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-7.jpeg", height: 0.78cm))], size: 8.0pt, head: false)]),
-  table.cell([#tcell([#strong[步骤 4#linebreak()番红]#linebreak()#emph[复染剂使染料附着于革兰阴性细胞。]], size: 8.0pt, head: false)]), table.cell([#tcell([革兰阳性细胞保持紫色或蓝色。革兰阴性细胞呈粉色或红色。], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-1.jpeg", height: 0.76cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-8.jpeg", height: 0.93cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([#strong[步骤 1#linebreak()结晶紫]#linebreak()#emph[向标本涂片加入初染染料]], size: 8.0pt, head: false)]), table.cell([#tcell([将细胞染成紫色或蓝色。], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-1.svg", height: 0.76cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-5.svg", height: 0.76cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([#strong[步骤 2#linebreak()碘液]#linebreak()#emph[媒染剂使染料溶解度降低，从而附着于细胞壁。]], size: 8.0pt, head: false)]), table.cell([#tcell([将细胞染成紫色或蓝色。], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-1.svg", height: 0.76cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-5.svg", height: 0.76cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([#strong[步骤 3#linebreak()酒精]#linebreak()#emph[脱色剂洗去革兰阴性细胞壁的染色。]], size: 8.0pt, head: false)]), table.cell([#tcell([革兰阳性细胞保持紫色或蓝色。革兰阴性细胞无色。], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-1.svg", height: 0.76cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-7.svg", height: 0.78cm))], size: 8.0pt, head: false)]),
+  table.cell([#tcell([#strong[步骤 4#linebreak()番红]#linebreak()#emph[复染剂使染料附着于革兰阴性细胞。]], size: 8.0pt, head: false)]), table.cell([#tcell([革兰阳性细胞保持紫色或蓝色。革兰阴性细胞呈粉色或红色。], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-1.svg", height: 0.76cm))], size: 8.0pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.5-part-8.svg", height: 0.93cm))], size: 8.0pt, head: false)]),
 ))
 
 === 抗酸染色
@@ -235,7 +235,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 === 鞭毛染色
 
-#figimg("2.20", [#emph[蜡样芽孢杆菌]（食源性疾病常见病因）的鞭毛染色显示该细胞具有许多用于运动的鞭毛], "figures/2.20.png", width: 15.3cm)
+#figimg("2.20", [#emph[蜡样芽孢杆菌]（食源性疾病常见病因）的鞭毛染色显示该细胞具有许多用于运动的鞭毛], "figures/2.20.svg", width: 15.3cm)
 
 鞭毛（单数 flagellum）是某些细菌、古菌和真核生物用于运动的尾状细胞结构。由于非常细，鞭毛在光学显微镜下通常看不到，除非使用专门的鞭毛染色技术。鞭毛染色首先施加媒染剂（一般为鞣酸，有时为钾明矾）包被鞭毛使其变粗；然后标本用副品红（最常用）或碱性复红染色（图 2.20）。
 
@@ -267,7 +267,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 === 生长曲线
 
-#figimg("2.22", [细菌培养物的生长曲线以活细胞数的对数作为时间函数表示。该图可根据斜率分为四个阶段，每个阶段对应细胞中的事件。四个阶段是延滞期、对数期、稳定期和死亡期], "figures/2.22.jpg", width: 12.8cm)
+#figimg("2.22", [细菌培养物的生长曲线以活细胞数的对数作为时间函数表示。该图可根据斜率分为四个阶段，每个阶段对应细胞中的事件。四个阶段是延滞期、对数期、稳定期和死亡期], "figures/2.22.svg", width: 12.8cm)
 
 在封闭培养（也称分批培养）中生长的微生物——不添加营养且大多数废物不排除——遵循可重复的生长模式，称为生长曲线。培养密度定义为每单位体积的细胞数。在封闭环境中，培养密度也是种群细胞数的量度。身体感染并不总是遵循生长曲线，但根据感染部位和类型可存在相关性。当绘制活细胞数对时间的图时，在曲线上可观察到不同阶段（图 2.22）。
 
@@ -281,7 +281,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 对数期细胞显示恒定生长速率和均匀代谢活性。因此，对数期细胞优先用于工业应用和研究工作。对数期也是细菌对消毒剂和影响蛋白质、DNA 和细胞壁合成的常用抗生素作用最敏感的阶段。
 
-#figimg("2.23", [两图均说明初始种群为一个细胞、倍增时间为 1 小时的细菌样本在对数期的种群增长。（a）绘制在算术尺度上时，生长速率呈曲线状。（b）绘制在半对数尺度上（即 y 轴数值为对数）时，生长速率呈线性], "figures/2.23.jpg", width: 16.2cm)
+#figimg("2.23", [两图均说明初始种群为一个细胞、倍增时间为 1 小时的细菌样本在对数期的种群增长。（a）绘制在算术尺度上时，生长速率呈曲线状。（b）绘制在半对数尺度上（即 y 轴数值为对数）时，生长速率呈线性], "figures/2.23.svg", width: 16.2cm)
 
 ==== 稳定期
 
@@ -303,7 +303,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 α-变形菌纲中包括#emph[立克次体]，专性胞内病原体，需要其生活史的一部分在其他细胞（称为宿主细胞）内发生。当不在宿主细胞内生长时，#emph[Rickettsia] 在宿主细胞外代谢不活跃。它们不能合成自己的三磷酸腺苷（ATP），因此依赖细胞满足能量需求。
 
-#figimg("2.24", [#emph[Rickettsias] 需要特殊染色方法才能在显微镜下看见。此处显示引起落基山斑点热的 #emph[R. rickettsii] 感染蜱细胞], "figures/2.24.jpg", width: 9.1cm)
+#figimg("2.24", [#emph[Rickettsias] 需要特殊染色方法才能在显微镜下看见。此处显示引起落基山斑点热的 #emph[R. rickettsii] 感染蜱细胞], "figures/2.24.svg", width: 9.1cm)
 
 #emph[Rickettsia] 属包括许多严重的人类病原体。例如，#emph[R. rickettsii] 引起落基山斑点热，一种危及生命的脑膜脑炎（包裹脑的膜炎症）。#emph[R. rickettsii] 感染蜱，可通过受感染蜱的叮咬传播给人类（图 2.24）。
 
@@ -439,7 +439,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 变形菌门最小的纲是 ε-变形菌纲，为革兰阴性微需氧细菌（意味着它们只需要环境中少量氧气）。两个临床相关的 ε-变形菌纲属是 #emph[Campylobacter] 和 #emph[Helicobacter]，二者都包括人类病原体。#emph[Campylobacter] 可引起表现为严重肠炎（小肠炎症）的食物中毒。该病由 #emph[C. jejuni] 引起，在发达国家相当常见，通常因食用受污染的家禽产品。鸡常在胃肠道和粪便中携带 #emph[C. jejuni]，其肉在加工过程中可被污染。
 
-#figimg("2.30", [#emph[幽门螺杆菌]可引起慢性胃炎，进而导致溃疡和胃癌], "figures/2.30.jpg", width: 10.7cm)
+#figimg("2.30", [#emph[幽门螺杆菌]可引起慢性胃炎，进而导致溃疡和胃癌], "figures/2.30.svg", width: 10.7cm)
 
 在 #emph[Helicobacter] 属中，螺旋状、有鞭毛的细菌 #emph[H. pylori] 已被确认为胃菌群的有益成员，但它也是慢性胃炎及胃和十二指肠溃疡最常见的病因（图 2.30）。研究还表明 #emph[H. pylori] 与胃癌相关。#super[8] #emph[H. pylori] 在胃的高度酸性环境中生存的能力有些不同寻常。它产生尿素酶和其他酶，改变其环境使其酸性降低。
 
@@ -468,7 +468,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 #emph[Chlamydia] 属成员是革兰阴性专性胞内病原体，对细胞防御极具抗性，使其能够通过原体在宿主间快速传播。代谢和繁殖不活跃的原体是胞内细菌的一种类芽孢形式，进入上皮细胞后变为活跃。图 2.31 展示了 #emph[Chlamydia] 的生活史。
 
-#figimg("2.31", [#emph[Chlamydia] 在代谢不活跃的原体进入上皮细胞时开始感染宿主。一旦进入宿主细胞，原体转变为活跃的网状体。网状体繁殖，并在 #emph[Chlamydia] 耗尽宿主细胞全部 ATP 后细胞死亡时释放更多原体], "figures/2.31.jpg", width: 12.0cm)
+#figimg("2.31", [#emph[Chlamydia] 在代谢不活跃的原体进入上皮细胞时开始感染宿主。一旦进入宿主细胞，原体转变为活跃的网状体。网状体繁殖，并在 #emph[Chlamydia] 耗尽宿主细胞全部 ATP 后细胞死亡时释放更多原体], "figures/2.31.svg", width: 12.0cm)
 
 === 螺旋体
 
@@ -476,7 +476,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 几个螺旋体属包括人类病原体。例如，#emph[Treponema] 属包括 #emph[T. pallidum] 物种，进一步分为四个亚种：#emph[T. pallidum pallidum]、#emph[T. pallidum pertenue]、#emph[T. pallidum carateum] 和 #emph[T. pallidum endemicum]。亚种 #emph[T. pallidum pallidum] 引起称为梅毒的性传播感染，是美国第三常见的性传播细菌感染，仅次于衣原体和淋病。#emph[T. pallidum] 的其他亚种引起皮肤、骨和关节的热带传染病。
 
-#figimg("2.32", [螺旋体通常使用暗场显微镜观察（左）。然而，电子显微镜（上中、下中）提供了其细胞形态的更详细视图。螺旋体内膜和外膜之间发现的鞭毛缠绕细菌，产生用于运动的扭转运动], "figures/2.32.jpg", width: 16.2cm)
+#figimg("2.32", [螺旋体通常使用暗场显微镜观察（左）。然而，电子显微镜（上中、下中）提供了其细胞形态的更详细视图。螺旋体内膜和外膜之间发现的鞭毛缠绕细菌，产生用于运动的扭转运动], "figures/2.32.svg", width: 16.2cm)
 
 另一个螺旋体属 #emph[Borrelia] 包含许多致病物种。#emph[B. burgdorferi] 引起莱姆病，由几个蜱属（尤其是 #emph[Ixodes] 和 #emph[Amblyomma]）传播，常产生靶心状皮疹、发热、疲劳，有时还有使人虚弱的关节炎。#emph[B. recurrens] 引起称为回归热的疾病。
 
@@ -494,7 +494,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 浮霉菌门存在于水生环境中，栖息于淡水、咸水和半咸水。浮霉菌门的特殊之处在于通过出芽繁殖，即不是一个母细胞在二分裂过程中分裂为两个相等的子细胞，而是母细胞形成一个芽，芽脱落并作为独立细胞生活。这些所谓的游动细胞有动力且不附着于表面。然而，它们很快分化为固着（不运动）细胞，具有称为固着器的附属物，使其能够附着于水中表面（图 2.34）。只有固着细胞能够繁殖。
 
-#figimg("2.34", [（a）固着浮霉菌具有固着器，使其能够附着于水生环境中的表面。（b）游动细胞有动力且缺乏固着器], "figures/2.34.jpg", width: 10.7cm)
+#figimg("2.34", [（a）固着浮霉菌具有固着器，使其能够附着于水生环境中的表面。（b）游动细胞有动力且缺乏固着器], "figures/2.34.svg", width: 10.7cm)
 
 表 2.12 总结了非变形菌门一些最临床相关属的特征。
 
@@ -522,7 +522,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 一大类光养细菌包括紫色或绿色细菌，它们在细菌叶绿素帮助下进行光合作用，细菌叶绿素是与植物叶绿素相似的绿色、紫色或蓝色色素。其中一些细菌含有不同数量的红色或橙色色素，称为类胡萝卜素。其颜色从橙色到红色到紫色到绿色不等（图 2.35），能够吸收各种波长的光。传统上，这些细菌分为硫细菌和非硫细菌；并进一步按颜色区分。
 
-#figimg("2.35", [紫色和绿色硫细菌利用细菌叶绿素进行光合作用], "figures/2.35.jpg", width: 9.3cm)
+#figimg("2.35", [紫色和绿色硫细菌利用细菌叶绿素进行光合作用], "figures/2.35.svg", width: 9.3cm)
 
 硫细菌进行不产氧光合作用，利用亚硫酸盐作为电子供体并释放游离元素硫。非硫细菌利用有机底物（如琥珀酸和苹果酸）作为电子供体。
 
@@ -700,7 +700,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 一个能够成囊的原虫属是 #emph[Eimeria]，包括一些人类和动物病原体。图 2.45 展示了 #emph[Eimeria] 的生活史。
 
-#figimg("2.45", [在 #emph[Eimeria] 的有性/无性生活史中，卵囊（插图）随粪便排出，被新宿主摄入时可引起疾病], "figures/2.45.jpg", width: 13.7cm)
+#figimg("2.45", [在 #emph[Eimeria] 的有性/无性生活史中，卵囊（插图）随粪便排出，被新宿主摄入时可引起疾病], "figures/2.45.svg", width: 13.7cm)
 
 原虫具有多种繁殖机制。一些原虫无性繁殖，另一些有性繁殖；还有一些能够进行有性和无性繁殖。在原虫中，无性繁殖通过二分裂、出芽或裂体生殖发生。在裂体生殖中，细胞核在细胞分裂为许多较小细胞之前分裂多次。裂体生殖的产物称为裂殖子，储存在称为裂殖体的结构中。原虫也可有性繁殖，增加遗传多样性并可导致复杂生活史。原虫可产生单倍体配子，通过配子融合结合。然而，它们也可通过称为接合的过程连接交换 DNA 来交换遗传物质。这与细菌中发生的接合不同。原生生物接合一词指两个不同交配型细胞之间真正的真核有性生殖形式。见于纤毛虫，一个原虫群。
 
@@ -712,7 +712,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 原虫具有各种独特细胞器，有时缺乏其他细胞中发现的细胞器。一些具有伸缩泡，可用于将水移出细胞进行渗透调节（盐水平衡）的细胞器（图 2.46）。寄生虫中线粒体可能缺失，或可改变为动基体（修饰的线粒体）或氢化酶体。
 
-#figimg("2.46", [（a）#emph[Paramecium] 属具有称为纤毛的毛状附属物用于运动。（b）#emph[Amoeba] 属利用叶状伪足将细胞锚定于固体表面并向前拉。（c）#emph[Euglena] 属利用称为鞭毛的鞭状结构推动细胞], "figures/2.46.jpg", width: 16.2cm)
+#figimg("2.46", [（a）#emph[Paramecium] 属具有称为纤毛的毛状附属物用于运动。（b）#emph[Amoeba] 属利用叶状伪足将细胞锚定于固体表面并向前拉。（c）#emph[Euglena] 属利用称为鞭毛的鞭状结构推动细胞], "figures/2.46.svg", width: 16.2cm)
 
 表 2.16 列出了真核超群及一些例子。
 
@@ -770,7 +770,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 #figimg("2.47", [（a）细胞黏菌 #emph[Dictyostelium discoideum] 可在培养皿中的琼脂上生长。在该图中，单个变形细胞（可见为小球体）正汇集成聚集体，并开始在图像右上角升起。原始多细胞聚集体由各自具有自己细胞核的单个细胞组成。（b）#emph[Fuligo septica] 是一种原质团黏菌。这种颜色鲜艳的生物由一个含许多细胞核的大细胞组成], "figures/2.47.jpg", width: 16.2cm)
 
-#figimg("2.48", [细胞黏菌 #emph[Dictyostelium discoideum] 的生活史主要涉及单个变形虫，但包括由单核合子（两个单个变形细胞融合的结果）形成的多核原质团。原质团能够移动并形成产生单倍体孢子的子实体], "figures/2.48.jpg", width: 11.5cm)
+#figimg("2.48", [细胞黏菌 #emph[Dictyostelium discoideum] 的生活史主要涉及单个变形虫，但包括由单核合子（两个单个变形细胞融合的结果）形成的多核原质团。原质团能够移动并形成产生单倍体孢子的子实体], "figures/2.48.svg", width: 11.5cm)
 
 #figimg("2.49", [原质团黏菌以大型多核变形细胞存在，形成生殖柄产生孢子，孢子分裂为配子], "figures/2.49.jpg", width: 11.4cm)
 
@@ -810,7 +810,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 #emph[Leishmania] 属包括引起毁容性皮肤病、有时也引起全身性疾病的锥虫。
 
-#figimg("2.56", [#emph[Trypanosoma brucei]，非洲锥虫病的病原体，其生活史一部分在采采蝇中，一部分在人体中], "figures/2.56.jpg", width: 14.2cm)
+#figimg("2.56", [#emph[Trypanosoma brucei]，非洲锥虫病的病原体，其生活史一部分在采采蝇中，一部分在人体中], "figures/2.56.svg", width: 14.2cm)
 
 == 2.8　寄生蠕虫
 
@@ -836,7 +836,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 另一医学重要的扁形动物群通常称为绦虫（cestodes），是有节片的扁形动物，头节（头部区域）可能有吸盘或钩（图 2.59）。绦虫利用这些吸盘或钩附着于小肠壁。蠕虫身体由称为节片的节段组成，节片含生殖结构；当配子受精时节片脱落，释放含卵的孕节。绦虫常有中间宿主摄入虫卵，虫卵孵化成称为六钩蚴的幼虫形式。六钩蚴迁移至中间宿主的特定组织或器官，在那里形成囊尾蚴。被终宿主食用后，囊尾蚴在宿主消化系统中发育为成虫绦虫（图 2.61）。#emph[Taenia saginata]（牛肉绦虫）和 #emph[T. solium]（猪肉绦虫）通过摄入未煮熟的受污染肉类进入人体。成虫在肠道中发育并居留，但幼虫阶段可迁移并发现于骨骼肌和平滑肌等其他身体部位。牛肉绦虫相对良性，尽管可引起消化问题，偶尔过敏反应。猪肉绦虫在幼虫离开肠道并定植其他组织（包括中枢神经系统组织）时可引起更严重问题。#emph[Diphylobothrium latum] 是最大的人类绦虫，可经未煮熟鱼摄入，长度可达 15 米。#emph[Echinococcus granulosus]（狗绦虫）可寄生于人类并以狗为宿主。
 
-#figimg("2.59", [（a）该肝吸虫 #emph[Opisthorchis viverrini] 前端可见口吸盘。（b）该显微照片显示绦虫 #emph[Taenia solium]（又称猪肉绦虫）的头节。可见的吸盘和钩使蠕虫能够附着于肠内壁], "figures/2.59.jpg", width: 16.2cm)
+#figimg("2.59", [（a）该肝吸虫 #emph[Opisthorchis viverrini] 前端可见口吸盘。（b）该显微照片显示绦虫 #emph[Taenia solium]（又称猪肉绦虫）的头节。可见的吸盘和钩使蠕虫能够附着于肠内壁], "figures/2.59.svg", width: 16.2cm)
 
 #figimg("2.60", [#emph[Schistosoma] 属的生活史包括几种水螺，作为第二宿主。寄生虫通过接触受污染水传播给人类，并定居于消化系统静脉中。虫卵随尿液或粪便离开宿主并感染螺以完成生活史], "figures/2.60.jpg", width: 10.6cm)
 
@@ -850,7 +850,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 真菌具有明确的特征，使其与其他生物区分。大多数多细胞真菌体通常称为霉菌，由称为菌丝的丝状体组成。菌丝可形成称为菌丝体的缠结网络，并形成肉质真菌的叶状体（身体）。细胞间有壁的菌丝称为有隔菌丝；细胞间缺乏壁和细胞膜的菌丝称为无隔或共胞菌丝（图 2.62）。
 
-#figimg("2.62", [多细胞真菌（霉菌）形成菌丝，可有隔或无隔。单细胞真菌（酵母）细胞由单个酵母细胞形成假菌丝], "figures/2.62.jpg", width: 16.2cm)
+#figimg("2.62", [多细胞真菌（霉菌）形成菌丝，可有隔或无隔。单细胞真菌（酵母）细胞由单个酵母细胞形成假菌丝], "figures/2.62.svg", width: 16.2cm)
 
 与霉菌相反，酵母是单细胞真菌。出芽酵母通过出芽产生较小女儿细胞进行无性繁殖；所得细胞有时可黏在一起形成短链或假菌丝（图 2.62）。
 
@@ -862,11 +862,11 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 真菌生活史独特而复杂。真菌通过异体或自体受精进行有性繁殖。单倍体真菌形成顶端有配子的菌丝。涉及两种不同交配型（表示为 + 型和 − 型）。+ 型和 − 型配子的细胞质融合（称为质配的事件），产生具有两个不同细胞核的细胞（双核细胞）。后来，细胞核融合（称为核配的事件）形成二倍体合子。合子进行减数分裂形成孢子，孢子萌发开始单倍体阶段，最终产生更多单倍体菌丝体（图 2.64）。根据分类群，这些有性产生的孢子称为接合孢子（接合菌门中）、子囊孢子（子囊菌门中）或担孢子（担子菌门中）（图 2.65）。
 
-#figimg("2.64", [接合菌具有有性和无性生活史。在有性生活史中，+ 和 − 交配型接合形成接合孢子囊], "figures/2.64.jpg", width: 11.1cm)
+#figimg("2.64", [接合菌具有有性和无性生活史。在有性生活史中，+ 和 − 交配型接合形成接合孢子囊], "figures/2.64.svg", width: 11.1cm)
 
 真菌还可通过有丝分裂、有丝分裂伴出芽、菌丝断裂以及通过有丝分裂形成无性孢子进行无性繁殖。这些孢子是特化细胞，根据生物不同可具有用于生存、繁殖和扩散的独特特征。真菌表现出几种类型的无性孢子，这些在分类中很重要。
 
-#figimg("2.65", [这些图像显示无性产生的孢子。（a）该明场显微照片显示孢子从菌丝末端称为孢子囊梗的孢子囊释放。该生物是毛霉属（#emph[Mucor] sp.）真菌，一种常在室内发现的霉菌。（b）孢子囊生长在柄末端，柄呈现为此面包霉（#emph[Rhizopus stolonifer]）上的白色绒毛。面包霉的尖端是深色、含孢子的孢子囊], "figures/2.65.jpg", width: 16.2cm)
+#figimg("2.65", [这些图像显示无性产生的孢子。（a）该明场显微照片显示孢子从菌丝末端称为孢子囊梗的孢子囊释放。该生物是毛霉属（#emph[Mucor] sp.）真菌，一种常在室内发现的霉菌。（b）孢子囊生长在柄末端，柄呈现为此面包霉（#emph[Rhizopus stolonifer]）上的白色绒毛。面包霉的尖端是深色、含孢子的孢子囊], "figures/2.65.svg", width: 16.2cm)
 
 === 真菌多样性
 
@@ -886,11 +886,11 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 #emph[Saccharomyces] 酵母，包括面包酵母 #emph[S. cerevisiae]，是具单倍体和二倍体阶段的单细胞子囊菌（图 2.68）。该物种和其他 #emph[Saccharomyces] 物种用于酿造啤酒。
 
-#figimg("2.68", [子囊菌的生活史特征为在有性阶段产生子囊。单倍体阶段是生活史的主要阶段。无论孢子通过有性或无性过程产生，它们都能萌发为单倍体菌丝], "figures/2.68.jpg", width: 10.5cm)
+#figimg("2.68", [子囊菌的生活史特征为在有性阶段产生子囊。单倍体阶段是生活史的主要阶段。无论孢子通过有性或无性过程产生，它们都能萌发为单倍体菌丝], "figures/2.68.svg", width: 10.5cm)
 
 担子菌门（basidiomycetes）是具有担子（棒状结构）的真菌，在称为担子果的子实体内产生担孢子（通过出芽产生的孢子）（图 2.69）。它们作为分解者和食品很重要。该群包括锈菌、鬼笔、马勃和蘑菇。几个物种特别重要。#emph[Cryptococcus neoformans]，一种在环境中常以酵母存在的真菌，被免疫系统减弱者吸入时可引起严重肺部感染。食用草菇 #emph[Agricus campestris] 是担子菌，有毒蘑菇 #emph[Amanita phalloides]（称为毒鹅膏）也是。#emph[A. phalloides] 产生的致命毒素已被用于研究转录。
 
-#figimg("2.69", [担子菌的生活史交替单倍体世代和菌丝中存在两个细胞核（双核体）的延长阶段], "figures/2.69.jpg", width: 10.5cm)
+#figimg("2.69", [担子菌的生活史交替单倍体世代和菌丝中存在两个细胞核（双核体）的延长阶段], "figures/2.69.svg", width: 10.5cm)
 
 最后，微孢子虫是专性胞内寄生的单细胞真菌。它们缺乏线粒体、过氧化物酶体和中心粒，但其孢子释放独特的极管，刺穿宿主细胞膜使真菌进入细胞。许多微孢子虫是人类病原体，微孢子虫感染称为微孢子虫病。一个致病物种是 #emph[Enterocystozoan bieneusi]，可引起腹泻、胆囊炎（胆囊炎症）以及罕见情况下呼吸系统疾病等症状。
 
@@ -903,9 +903,9 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
   table.cell(colspan: 5, stroke: none, inset: (bottom: 3pt))[#align(center)[#tabcap("2.17", [部分真菌群])]],
   table.cell(fill: c-soft, [#tcell([#strong[群]], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[特征]], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[示例]], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[医学重要物种]], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([#strong[图像]], size: 7.6pt, head: true)]),
   ),
-  table.cell([#tcell([子囊菌门], size: 7.6pt, head: false)]), table.cell([#tcell([有隔菌丝#linebreak()子囊果中含子囊孢子的子囊#linebreak()分生孢子], size: 7.6pt, head: false)]), table.cell([#tcell([杯状真菌#linebreak()食用蘑菇#linebreak()羊肚菌#linebreak()松露#linebreak()#emph[Neurospora]#linebreak()#emph[Penicillium]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Aspergillus] 属#linebreak()#emph[Trichophyton] 属#linebreak()#emph[Microsporum] 属#linebreak()#emph[Epidermophyton] 属#linebreak()#emph[Blastomyces dermatitidis]#linebreak()#emph[Histoplasma capsulatum]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-1-300x208.jpeg", height: 2.30cm))#linebreak()#emph[Aspergillus niger]], size: 7.6pt, head: false)]),
+  table.cell([#tcell([子囊菌门], size: 7.6pt, head: false)]), table.cell([#tcell([有隔菌丝#linebreak()子囊果中含子囊孢子的子囊#linebreak()分生孢子], size: 7.6pt, head: false)]), table.cell([#tcell([杯状真菌#linebreak()食用蘑菇#linebreak()羊肚菌#linebreak()松露#linebreak()#emph[Neurospora]#linebreak()#emph[Penicillium]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Aspergillus] 属#linebreak()#emph[Trichophyton] 属#linebreak()#emph[Microsporum] 属#linebreak()#emph[Epidermophyton] 属#linebreak()#emph[Blastomyces dermatitidis]#linebreak()#emph[Histoplasma capsulatum]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-1-300x208.svg", height: 2.30cm))#linebreak()#emph[Aspergillus niger]], size: 7.6pt, head: false)]),
   table.cell([#tcell([担子菌门], size: 7.6pt, head: false)]), table.cell([#tcell([担子在担子果中产生担孢子], size: 7.6pt, head: false)]), table.cell([#tcell([蕈菌#linebreak()锈菌#linebreak()鬼笔#linebreak()马勃#linebreak()蘑菇#linebreak()#emph[Cryptococcus neoformans]#linebreak()#emph[Amanita phalloides]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Cryptococcus neoformans]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-2-258x300.jpeg", height: 2.30cm))#linebreak()#emph[Amanita phalloides]], size: 7.6pt, head: false)]),
-  table.cell([#tcell([微孢子虫], size: 7.6pt, head: false)]), table.cell([#tcell([缺乏线粒体、过氧化物酶体、中心粒#linebreak()孢子产生极管], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Enterocystozoan bieneusi]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Enterocystozoan bieneusi]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-3.jpg", height: 2.30cm))#linebreak()微孢子虫（未鉴定）], size: 7.6pt, head: false)]),
+  table.cell([#tcell([微孢子虫], size: 7.6pt, head: false)]), table.cell([#tcell([缺乏线粒体、过氧化物酶体、中心粒#linebreak()孢子产生极管], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Enterocystozoan bieneusi]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Enterocystozoan bieneusi]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-3.svg", height: 2.30cm))#linebreak()微孢子虫（未鉴定）], size: 7.6pt, head: false)]),
   table.cell([#tcell([接合菌门], size: 7.6pt, head: false)]), table.cell([#tcell([主要为腐生菌#linebreak()共胞菌丝#linebreak()单倍体核#linebreak()接合孢子], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Rhizopus stolonifera]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Mucor] 属], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-4-300x288.jpeg", height: 2.30cm))#linebreak()#emph[Rhizopus] sp.], size: 7.6pt, head: false)]),
 ))
 
@@ -939,7 +939,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 一般来说，病毒体（病毒颗粒）很小，不能用普通光学显微镜观察。它们比原核和真核细胞小得多；这是一种使病毒能够感染这些较大细胞的适应（见图 2.70）。病毒体大小可从小编病毒的 20 nm 到典型大病毒的 900 nm（见图 2.72）。然而，最近的发现鉴定了新的巨大病毒物种，如 #emph[Pandoravirus salinus] 和 #emph[Pithovirus sibericum]，大小接近细菌细胞。#super[20]
 
-#figimg("2.70", [（a）在该透射电子显微照片中，噬菌体（感染细菌的病毒）与其感染的细菌细胞相比显得很小。（b）显微照片中噬菌体的示意图], "figures/2.70.jpg", width: 16.2cm)
+#figimg("2.70", [（a）在该透射电子显微照片中，噬菌体（感染细菌的病毒）与其感染的细菌细胞相比显得很小。（b）显微照片中噬菌体的示意图], "figures/2.70.svg", width: 16.2cm)
 
 #figimg("2.71", [病毒大小相对于大多数细菌和真核细胞及其细胞器较小], "figures/2.71.jpg", width: 16.2cm)
 
@@ -1069,13 +1069,13 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 在溶原周期中，噬菌体基因组也通过吸附和穿入进入细胞。具有此类生活史的噬菌体的典型例子是 λ 噬菌体。在溶原周期中，噬菌体基因组不杀死宿主，而是整合入细菌染色体并成为宿主的一部分。整合的噬菌体基因组称为前噬菌体。带有前噬菌体的细菌宿主称为溶原菌。细菌被温和噬菌体感染的过程称为溶原性。温和噬菌体在细胞内处于潜伏或失活状态是典型的。当细菌复制其染色体时，它也复制噬菌体 DNA 并在繁殖过程中传递给新子细胞。噬菌体的存在可改变细菌的表型，因为它可带入额外基因（如可增加细菌毒力的毒素基因）。这种宿主表型变化称为溶原性转换或噬菌体转换。一些细菌（如#emph[霍乱弧菌]和#emph[肉毒梭菌]）在没有前噬菌体时毒力较弱。感染这些细菌的噬菌体在其基因组中携带毒素基因，当毒素基因表达时增强宿主的毒力。对于 #emph[V. cholera]，噬菌体编码的毒素可引起严重腹泻；对于 #emph[C. botulinum]，毒素可引起瘫痪。在溶原性期间，前噬菌体将持续存在于宿主染色体中直至诱导，诱导导致病毒基因组从宿主染色体切除。诱导发生后，温和噬菌体可经历裂解周期，然后在新感染的细胞中经历溶原性（见图 2.75）。
 
-#figimg("2.75", [温和噬菌体具有裂解和溶原两种周期。在溶原周期中，噬菌体 DNA 整合入宿主基因组形成前噬菌体，并传递给随后世代的细胞。环境应激（如饥饿或暴露于毒性化学物质）可导致前噬菌体切除并进入裂解周期], "figures/2.75.jpg", width: 16.2cm)
+#figimg("2.75", [温和噬菌体具有裂解和溶原两种周期。在溶原周期中，噬菌体 DNA 整合入宿主基因组形成前噬菌体，并传递给随后世代的细胞。环境应激（如饥饿或暴露于毒性化学物质）可导致前噬菌体切除并进入裂解周期], "figures/2.75.svg", width: 16.2cm)
 
 === 转导
 
 转导发生于噬菌体在连续感染期间将细菌 DNA 从一个细菌转移至另一个细菌时。有两种转导类型：普遍性转导和局限性转导。在病毒复制的裂解周期中，病毒劫持宿主细胞，降解宿主染色体并制造更多病毒基因组。当它组装并将 DNA 包装入噬菌体头部时，包装偶尔会出错。它不包装病毒 DNA，而是取一段随机宿主 DNA 并插入衣壳。释放后，该病毒体将把前宿主的 DNA 注入新感染的宿主。遗传信息的无性转移可导致 DNA 重组发生，从而为新宿主提供新基因（如抗生素耐药基因或糖代谢基因）。普遍性转导发生于噬菌体在裂解周期转移随机细菌染色体 DNA 片段时。局限性转导发生于溶原周期结束时，当前噬菌体切除且噬菌体进入裂解周期。由于噬菌体整合入宿主基因组，前噬菌体可作为宿主的一部分复制。然而，某些条件（如紫外线暴露或化学暴露）刺激前噬菌体进行诱导，导致噬菌体从基因组切除、进入裂解周期并产生新噬菌体离开宿主细胞。在从宿主染色体切除过程中，噬菌体偶尔可移除病毒整合位点附近的一些细菌 DNA。来自整合位点一端或两端的噬菌体和宿主 DNA 被包装在衣壳内。从此处被转移至新感染的宿主。由于噬菌体转移的 DNA 不是随机包装的，而是整合位点附近的特定 DNA 片段，这种基因转移机制称为局限性转导（见图 2.76）。DNA 随后可与宿主染色体重组，赋予后者新特征。转导似乎在细菌进化过程中发挥重要作用，为它们提供无性交换遗传信息的机制。
 
-#figimg("2.76", [该流程图说明局限性转导机制。整合的噬菌体切除时带入与其插入点相邻的一段 DNA。再感染新细菌时，噬菌体 DNA 连同从先前宿主获得的遗传物质一起整合], "figures/2.76.jpg", width: 16.2cm)
+#figimg("2.76", [该流程图说明局限性转导机制。整合的噬菌体切除时带入与其插入点相邻的一段 DNA。再感染新细菌时，噬菌体 DNA 连同从先前宿主获得的遗传物质一起整合], "figures/2.76.svg", width: 16.2cm)
 
 === 以动物为宿主的病毒生活史
 
@@ -1085,9 +1085,9 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 如果病毒基因组是 RNA，必须使用不同机制。RNA 基因组有三种类型：dsRNA、正（+）单链（+ssRNA）或负（−）单链 RNA（−ssRNA）。如果病毒具有 +ssRNA 基因组，可直接翻译制造病毒蛋白。病毒基因组 +ssRNA 作用类似细胞 mRNA。然而，如果病毒含 −ssRNA 基因组，宿主核糖体不能翻译它，直到 −ssRNA 被病毒 RNA 依赖性 RNA 聚合酶（RdRP）复制为 +ssRNA（见图 2.78）。RdRP 由病毒带入，可用于从原始 −ssRNA 基因组制造 +ssRNA。RdRP 也是 dsRNA 病毒复制的重要酶，因为它使用双链基因组的负链作为模板创建 +ssRNA。新合成的 +ssRNA 副本随后可由细胞核糖体翻译。
 
-#figimg("2.77", [流感病毒是少数在细胞核中复制的 RNA 病毒之一。在流感病毒感染中，病毒糖蛋白将病毒附着于宿主上皮细胞。结果，病毒被吞入。制造病毒 RNA 和病毒蛋白并组装为新病毒体，通过出芽释放], "figures/2.77.jpg", width: 14.5cm)
+#figimg("2.77", [流感病毒是少数在细胞核中复制的 RNA 病毒之一。在流感病毒感染中，病毒糖蛋白将病毒附着于宿主上皮细胞。结果，病毒被吞入。制造病毒 RNA 和病毒蛋白并组装为新病毒体，通过出芽释放], "figures/2.77.svg", width: 14.5cm)
 
-#figimg("2.78", [RNA 病毒可含可直接被核糖体读取以合成病毒蛋白的 +ssRNA。含 −ssRNA 的病毒必须首先以 −ssRNA 为模板合成 +ssRNA，然后才能合成病毒蛋白], "figures/2.78.jpg", width: 13.1cm)
+#figimg("2.78", [RNA 病毒可含可直接被核糖体读取以合成病毒蛋白的 +ssRNA。含 −ssRNA 的病毒必须首先以 −ssRNA 为模板合成 +ssRNA，然后才能合成病毒蛋白], "figures/2.78.svg", width: 13.1cm)
 
 在逆转录病毒（+ssRNA 病毒）中观察到病毒核酸合成的另一种机制（见图 2.79）。HIV 等单链 RNA 病毒在衣壳内携带称为逆转录酶的特殊酶，利用 +ssRNA 基因组作为模板合成互补 ssDNA（cDNA）副本。然后 ssDNA 制成 dsDNA，可整合入宿主染色体并成为宿主永久部分。整合的病毒基因组称为原病毒。病毒现在可在宿主中长期存在以建立慢性感染。原病毒阶段类似于溶原周期中细菌感染的前噬菌体阶段。然而，与前噬菌体不同，原病毒在剪接进入基因组后不发生切除。
 
@@ -1113,7 +1113,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 === 病毒生长曲线
 
-#figimg("2.81", [噬菌体种群的一步生长曲线遵循三个步骤：1）接种，病毒体附着于宿主细胞；2）隐蔽期，病毒基因组进入；3）裂解释放，产生足够数量的新病毒体并从宿主细胞释放。裂解量是每个细菌产生的最大病毒体数], "figures/2.81.jpg", width: 13.8cm)
+#figimg("2.81", [噬菌体种群的一步生长曲线遵循三个步骤：1）接种，病毒体附着于宿主细胞；2）隐蔽期，病毒基因组进入；3）裂解释放，产生足够数量的新病毒体并从宿主细胞释放。裂解量是每个细菌产生的最大病毒体数], "figures/2.81.svg", width: 13.8cm)
 
 与细菌种群生长曲线不同，病毒种群在其生活史中的生长曲线不遵循 S 形曲线。在初始阶段，病毒接种物引起感染。在隐蔽期，病毒结合并穿入细胞，培养基中检测不到病毒体。病毒生长曲线与细菌生长曲线相比接下来出现的主要差异发生于病毒体从裂解的宿主细胞同时释放时。这种发生称为裂解释放，每个细菌释放的病毒体数称为裂解量。在噬菌体一步生长曲线中，宿主细胞裂解，向培养基释放许多病毒颗粒，导致病毒滴度（每单位体积病毒体数）非常陡峭上升。如果没有存活的宿主细胞，病毒颗粒在培养衰退期间开始降解（见图 2.81）。
 
@@ -1134,7 +1134,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
   ),
   table.cell([#tcell([#emph[Paramyxovirus]], size: 8.4pt, head: false)]), table.cell([#tcell([合胞体和浅淡嗜碱性胞质包涵体], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-1-300x265.png", height: 1.15cm))], size: 8.4pt, head: false)]),
   table.cell([#tcell([#emph[Poxvirus]], size: 8.4pt, head: false)]), table.cell([#tcell([粉红色嗜酸性胞质包涵体（箭头）和细胞肿胀], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-2-300x255.png", height: 1.15cm))], size: 8.4pt, head: false)]),
-  table.cell([#tcell([#emph[Herpesvirus]], size: 8.4pt, head: false)]), table.cell([#tcell([胞质丝状化（箭头）和核包涵体（虚线箭头）], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-3-300x293.png", height: 1.15cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([#emph[Herpesvirus]], size: 8.4pt, head: false)]), table.cell([#tcell([胞质丝状化（箭头）和核包涵体（虚线箭头）], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-3-300x293.svg", height: 1.15cm))], size: 8.4pt, head: false)]),
   table.cell([#tcell([#emph[Adenovirus]], size: 8.4pt, head: false)]), table.cell([#tcell([细胞增大、变圆和特征性“葡萄样”簇], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-4-300x287.png", height: 1.15cm))], size: 8.4pt, head: false)]),
 ))
 
@@ -1144,7 +1144,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 要使用血凝鉴定特定致病病毒，我们必须使用间接方法。患者免疫系统为对抗特定病毒产生的称为抗体的蛋白质，可用于与特定类型病毒独特相关的成分（如血凝素）结合。抗体与病毒上血凝素的结合随后阻止红细胞直接与病毒相互作用。因此当红细胞加入抗体包被的病毒时，不出现凝集；凝集已被抑制。我们称这类检测病毒特异性抗体的间接试验为血凝抑制（HAI）试验。HAI 可用于检测针对许多类型病毒的抗体，这些病毒可能在感染后数月甚至数年仍在引起或曾引起患者感染（见图 2.82）。
 
-#figimg("2.82", [该图显示血凝试验的可能结果。A 行：红细胞不结合在一起并沉降到孔板底部；表现为孔中央的红点。B 行：许多病毒具有引起红细胞凝集的血凝素；所得血凝形成晶格结构，导致整个孔呈红色。C 行：将病毒特异性抗体、病毒和红细胞加入孔板。病毒特异性抗体抑制凝集，可见为孔底部的红点], "figures/2.82.jpg", width: 16.1cm)
+#figimg("2.82", [该图显示血凝试验的可能结果。A 行：红细胞不结合在一起并沉降到孔板底部；表现为孔中央的红点。B 行：许多病毒具有引起红细胞凝集的血凝素；所得血凝形成晶格结构，导致整个孔呈红色。C 行：将病毒特异性抗体、病毒和红细胞加入孔板。病毒特异性抗体抑制凝集，可见为孔底部的红点], "figures/2.82.svg", width: 16.1cm)
 
 ==== 核酸扩增试验
 
@@ -1156,7 +1156,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 酶免疫测定（EIA）依赖抗体检测并附着于称为抗原的特定生物分子的能力。检测抗体以高度特异性附着于目标抗原，即使处于可能复杂的生物分子混合物中。此类试验还包括附着于检测抗体的无色酶。酶作为检测抗体上的标签，可与无色底物相互作用，产生有色终产物。EIA 常依赖几层抗体捕获抗原并与抗原反应，所有这些都附着于膜过滤器（见图 2.83）。病毒抗原的 EIA 常作为初步筛查试验。如果结果阳性，进一步确认将需要敏感性更高的试验，如 Western 印迹或 NAAT。
 
-#figimg("2.83", [类似于快速非处方妊娠试验，病毒抗原 EIA 需要将几滴稀释的患者血清或血浆施加于膜过滤器（1）。膜过滤器先前已被修饰并嵌入针对病毒抗原的抗体和内对照。向过滤器加入抗体结合物（2），在阳性试验情况下目标抗体附着于抗原。从过滤器洗去过量结合物（3）。加入底物（4）激活酶介导的反应以显示阳性试验的颜色变化], "figures/2.83.jpg", width: 8.7cm)
+#figimg("2.83", [类似于快速非处方妊娠试验，病毒抗原 EIA 需要将几滴稀释的患者血清或血浆施加于膜过滤器（1）。膜过滤器先前已被修饰并嵌入针对病毒抗原的抗体和内对照。向过滤器加入抗体结合物（2），在阳性试验情况下目标抗体附着于抗原。从过滤器洗去过量结合物（3）。加入底物（4）激活酶介导的反应以显示阳性试验的颜色变化], "figures/2.83.svg", width: 8.7cm)
 
 == 2.12　类病毒、病毒拟似体与朊粒
 
@@ -1170,7 +1170,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 #figimg("2.84", [内源性正常朊蛋白（PrPc）在遇到这种变异形式的蛋白时转化为致病形式（PrPsc）。PrPsc 可在脑组织中自发产生，尤其是在存在突变形式蛋白时，也可起源于食物中摄入的错误折叠朊粒，最终进入脑组织], "figures/2.84.jpg", width: 16.2cm)
 
-#figimg("2.85", [克雅病（CJD）是一种导致神经组织变性的致命疾病。（a）这些脑扫描比较正常脑与 CJD 脑。（b）与正常脑相比，CJD 患者脑组织充满海绵样病变，由朊蛋白异常形成引起], "figures/2.85.jpg", width: 16.2cm)
+#figimg("2.85", [克雅病（CJD）是一种导致神经组织变性的致命疾病。（a）这些脑扫描比较正常脑与 CJD 脑。（b）与正常脑相比，CJD 患者脑组织充满海绵样病变，由朊蛋白异常形成引起], "figures/2.85.svg", width: 16.2cm)
 
 人类 TSE 包括库鲁病、致死性家族性失眠症、Gerstmann-Straussler-Scheinker 病和克雅病（见图 2.85）。动物 TSE 包括疯牛病、痒病（绵羊和山羊中）和慢性消耗性疾病（麋鹿和鹿中）。TSE 可通过食用受污染肉类或动物饲料在动物间及从动物传播给人类。人间传播可通过遗传（GSS 和 CJD 常如此）或接触受污染组织（如输血或器官移植期间可能发生）。没有证据表明通过偶然接触感染者传播。表 2.21 列出了影响人类的 TSE 及其传播方式。
 
@@ -1221,7 +1221,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 科赫的第二个错误假设是所有健康试验对象对疾病同样易感。我们现在知道个体对疾病并非同样易感。个体在其菌群以及任何给定时间的免疫系统状态方面都是独特的。常驻菌群的构成可影响个体对感染的易感性。正常菌群成员通过抑制短暂病原体生长在免疫中发挥重要作用。在某些情况下，菌群可阻止病原体建立感染；在其他情况下，它可能不完全预防感染，但可影响体征和症状的严重程度或类型。
 
-#figimg("2.86", [使用科赫法则确认病原体是特定疾病病因的步骤], "figures/2.86.png", width: 15.3cm)
+#figimg("2.86", [使用科赫法则确认病原体是特定疾病病因的步骤], "figures/2.86.svg", width: 15.3cm)
 
 科赫还假设所有病原体都是可在纯培养中生长的微生物（法则 2），且动物可作为人类疾病的可靠模型。然而，我们现在知道并非所有病原体都能在纯培养中生长，且许多人类疾病不能在动物宿主中可靠复制。病毒和某些细菌（包括 #emph[Rickettsia] 和 #emph[Chlamydia]）是专性胞内病原体，只能在宿主细胞内生长。如果微生物不能培养，研究者无法通过法则 2。同样，没有合适的非人类宿主，研究者不得不故意感染人类来评估法则 3，这带来明显的伦理问题。艾滋病就是此类疾病的例子，因为人类免疫缺陷病毒（HIV）只在人类中引起疾病。
 
@@ -1249,7 +1249,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 微生物因子引起疾病的能力称为#strong[致病性]，生物致病的程度称为#strong[毒力]。毒力是一个连续谱。一端是无毒力（无害）的生物，另一端是高度毒力的生物。高度毒力病原体引入身体后几乎总会导致疾病状态，有些甚至可在健康个体中引起多器官和身体系统衰竭。毒力较低的病原体可能引起初始感染，但不一定总引起严重疾病。低毒力病原体更可能导致轻微的疾病体征和症状，如低热、头痛或肌肉酸痛。一些个体甚至可能无症状。
 
-#figimg("2.87", [类似这样的图用于通过绘制病原体浓度对感染试验动物死亡百分比来确定 LD50。在该例中，LD50 = 10\^4 个致病颗粒], "figures/2.87.png", width: 12.1cm)
+#figimg("2.87", [类似这样的图用于通过绘制病原体浓度对感染试验动物死亡百分比来确定 LD50。在该例中，LD50 = 10\^4 个致病颗粒], "figures/2.87.svg", width: 12.1cm)
 
 病原体的毒力可使用实验室动物的对照实验定量。毒力的两个重要指标是半数感染剂量（ID50）和半数致死剂量（LD50），二者通常使用动物模型实验确定。ID50 是引起 50% 接种动物活动性感染所需的病原体细胞或病毒体数。LD50 是杀死 50% 感染动物所需的致病细胞、病毒体数或毒素量。为计算这些值，每组动物接种一系列已知数量之一的病原体细胞或病毒体。在如图 2.87 所示的图中，已感染（ID50）或死亡（LD50）动物的百分比对接种病原体浓度作图。图 2.87 表示来自测量病原体 LD50 的假想实验的数据图。对该图数据的解释表明，该病原体对试验动物的 LD50 为 10\^4 个病原体细胞或病毒体（取决于所研究病原体）。
 
@@ -1301,7 +1301,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 与潜在病原体的遭遇称为暴露或接触。我们吃的食物和我们触摸的物品都是我们可能接触潜在病原体的方式。然而，并非所有接触都导致感染和疾病。病原体要引起疾病，需要能够进入宿主组织。病原体可进入宿主组织的解剖部位称为侵入门户。这些是宿主细胞与外部环境直接接触的位置。主要侵入门户见图 2.88，包括皮肤、黏膜和胃肠外途径。
 
-#figimg("2.88", [图示病原体可进入身体的不同侵入门户。除仅在妊娠期间存在的胎盘外，许多这些位置直接暴露于外部环境], "figures/2.88.png", width: 13.8cm)
+#figimg("2.88", [图示病原体可进入身体的不同侵入门户。除仅在妊娠期间存在的胎盘外，大多数侵入门户直接暴露于外部环境。], "figures/2.88.svg", width: 13.8cm)
 
 黏膜表面是微生物最重要的侵入门户；包括呼吸道、胃肠道和泌尿生殖道的黏膜。尽管大多数黏膜表面位于身体内部，但有些在各种身体开口处与外部皮肤连续，包括眼、鼻、口、尿道和肛门。
 
@@ -1366,7 +1366,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 病原体要持续存在，必须使自己处于可传播给新宿主的位置，通过排出门户离开感染宿主（图 2.91）。与侵入门户一样，许多病原体适应使用特定排出门户。与侵入门户类似，最常见排出门户包括皮肤以及呼吸道、泌尿生殖道和胃肠道。咳嗽和打喷嚏可将病原体排出呼吸道。一个喷嚏可将数千病毒颗粒送入空气。分泌物和排泄物可将病原体运出其他排出门户。粪便、尿液、精液、阴道分泌物、泪液、汗液和脱落的皮肤细胞都可作为病原体离开身体的载体。依赖昆虫媒介传播的病原体在叮咬昆虫吸取的血液中离开身体。同样，一些病原体在针头抽取的血液中离开身体。
 
-#figimg("2.91", [病原体通过不同排出门户离开感染宿主身体以感染新宿主], "figures/2.91.png", width: 14.6cm)
+#figimg("2.91", [病原体通过不同排出门户离开感染宿主身体以感染新宿主], "figures/2.91.svg", width: 16.2cm)
 
 == 2.14　细菌和病毒病原体的毒力因子
 
@@ -1419,7 +1419,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
   table.cell([#tcell([蛋白酶], size: 8.4pt, head: false)]), table.cell([#tcell([#emph[Clostridium perfringens] 中的胶原酶], size: 8.4pt, head: false)]), table.cell([#tcell([降解结缔组织中的胶原以促进扩散], size: 8.4pt, head: false)]),
 ))
 
-#figimg("2.93", [（a）透明质酸是发现于连接相邻细胞的表皮层中的聚合物。（b）细菌产生的透明质酸酶降解细胞外基质中的这种黏附聚合物，允许通过原本受阻的细胞间通道], "figures/2.93.png", width: 15.3cm)
+#figimg("2.93", [（a）透明质酸是发现于连接相邻细胞的表皮层中的聚合物。（b）细菌产生的透明质酸酶降解细胞外基质中的这种黏附聚合物，允许通过原本受阻的细胞间通道], "figures/2.93.svg", width: 15.3cm)
 
 病原体产生的核酸酶，如 #emph[S. aureus] 产生的 DNAse，降解胞外 DNA 作为逃逸和通过组织扩散的手段。当细菌和宿主细胞在感染部位死亡时，它们裂解并释放胞内内容物。DNA 染色体是最大的胞内分子，大量胞外 DNA 可捕获细菌并阻止其扩散。#emph[S. aureus] 产生 DNAse 降解胞外 DNA 网以便逃逸并扩散至邻近组织。该策略也被 #emph[S. aureus] 和其他病原体用于降解并逃逸免疫系统吞噬细胞产生的用于捕获细菌的胞外 DNA 网。
 
@@ -1433,7 +1433,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 毒素可分为内毒素或外毒素。革兰阴性菌外膜上发现的脂多糖（LPS）称为内毒素（图 2.94）。在感染和疾病期间，革兰阴性菌病原体在细胞死亡（导致膜解体）时或在细菌进行二分裂时释放内毒素。内毒素的脂质成分脂质 A 负责 LPS 分子的毒性特性。脂质 A 在不同革兰阴性菌属之间相对保守；因此，无论革兰阴性病原体如何，脂质 A 的毒性特性相似。类似于肿瘤坏死因子的方式，脂质 A 触发免疫系统炎症应答（见第 1.7 节）。如果体内内毒素浓度低，炎症应答可为宿主提供有效防御感染；另一方面，血液中高浓度内毒素可引起过度炎症应答，导致血压严重下降、多器官衰竭和死亡。
 
-#figimg("2.94", [脂多糖由脂质 A、核心糖脂和 O 特异性多糖侧链组成。脂质 A 是促进炎症和发热的毒性成分], "figures/2.94.png", width: 15.3cm)
+#figimg("2.94", [脂多糖由脂质 A、核心糖脂和 O 特异性多糖侧链组成。脂质 A 是促进炎症和发热的毒性成分], "figures/2.94.svg", width: 15.3cm)
 
 检测内毒素的经典方法是使用鲎变形细胞溶解物（LAL）试验。在该程序中，鲎（#emph[Limulus polyphemus]）的血细胞（变形细胞）与患者血清混合。变形细胞对任何内毒素的存在作出反应。该反应可通过产色（颜色）或寻找血清内凝血（凝块反应）观察。已使用的替代方法是酶联免疫吸附试验（ELISA），使用抗体检测内毒素的存在。
 
@@ -1548,7 +1548,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
   draw.content((13.50, 1.34), block(width: 4.2cm, { set par(leading: 0.58em, first-line-indent: 0pt); align(center, text(size: 7pt)[液泡酸化，A 亚基分离并进入细胞质]) }), anchor: "north")
 }), width: 100%)
 
-#figimg("2.96", [白喉毒素抑制蛋白质合成的机制。A 亚基通过转移 ADP-核糖使延伸因子 2 失活。这停止蛋白质延伸，抑制蛋白质合成并杀死细胞], "figures/2.96.png", width: 14.1cm)
+#figimg("2.96", [白喉毒素抑制蛋白质合成的机制。A 亚基通过转移 ADP-核糖使延伸因子 2 失活。这停止蛋白质延伸，抑制蛋白质合成并杀死细胞], "figures/2.96.svg", width: 14.1cm)
 
 A-B 毒素的四个独特例子是白喉、霍乱、肉毒和破伤风毒素。白喉毒素由革兰阳性菌#emph[白喉棒状杆菌]产生，是鼻咽和皮肤白喉的病原体。白喉毒素 A 亚基分离并进入细胞质后，促进将二磷酸腺苷（ADP）-核糖转移至蛋白质合成所需的延伸因子蛋白（EF-2）上。因此，白喉毒素抑制宿主细胞蛋白质合成，最终杀死细胞（图 2.96）。
 
@@ -1574,7 +1574,7 @@ A-B 毒素的四个独特例子是白喉、霍乱、肉毒和破伤风毒素。�
 
 一些病原体还能产生蛋白酶保护自己免受吞噬作用。人类免疫系统产生抗体，与特定细菌上发现的表面分子（如荚膜、菌毛、鞭毛、LPS）结合。这种结合启动吞噬作用和其他抗菌杀伤和清除机制。蛋白酶通过攻击和消化抗体分子对抗抗体介导的杀伤和清除（图 2.98）。
 
-#figimg("2.98", [（a）细菌细胞周围荚膜的显微照片。（b）抗体通常通过与病原菌表面分子抗原结合发挥作用。吞噬细胞随后与抗体结合，启动吞噬作用。（c）一些细菌还产生蛋白酶，即分解宿主抗体以逃避吞噬作用的毒力因子], "figures/2.98.png", width: 15.3cm)
+#figimg("2.98", [（a）细菌细胞周围荚膜的显微照片。（b）抗体通常通过与病原菌表面分子抗原结合发挥作用。吞噬细胞随后与抗体结合，启动吞噬作用。（c）一些细菌还产生蛋白酶，即分解宿主抗体以逃避吞噬作用的毒力因子], "figures/2.98.svg", width: 15.3cm)
 
 除荚膜和蛋白酶外，一些细菌病原体产生其他使其能够逃避免疫系统的毒力因子。某些#emph[链球菌]属的菌毛含 M 蛋白，改变#emph[链球菌]表面并通过阻断协助吞噬细胞摄入细菌病原体的补体分子结合抑制吞噬作用。抗酸杆菌#emph[结核分枝杆菌]（结核病病原体）在其细胞包膜中产生称为分枝菌酸的蜡状物质。当它被肺中吞噬细胞吞噬时，保护性分枝菌酸外衣使细菌能够抵抗吞噬溶酶体内的某些杀伤机制。
 
@@ -1612,7 +1612,7 @@ A-B 毒素的四个独特例子是白喉、霍乱、肉毒和破伤风毒素。�
 
 流感病毒抗原变异速率非常高，使免疫系统难以识别许多不同流感病毒株。尽管身体可通过自然暴露或疫苗接种对一种菌株产生免疫，抗原变异导致免疫系统不会识别的新菌株持续出现。这是流感病毒疫苗必须每年接种的主要原因。每年的流感疫苗提供对该年最流行菌株的保护，但新或不同的菌株次年可能更流行。
 
-#figimg("2.99", [流感病毒中的抗原漂变和抗原转变。（a）在抗原漂变中，表面蛋白神经氨酸酶和/或血凝素基因突变导致随时间的小抗原变化。（b）在抗原转变中，细胞同时感染两种不同流感病毒导致基因混合。所得病毒具有原始病毒蛋白的混合物。流感大流行通常可追溯到抗原转变], "figures/2.99.png", width: 15.3cm)
+#figimg("2.99", [流感病毒中的抗原漂变和抗原转变。（a）在抗原漂变中，表面蛋白神经氨酸酶和/或血凝素基因突变导致随时间的小抗原变化。（b）在抗原转变中，细胞同时感染两种不同流感病毒导致基因混合。所得病毒具有原始病毒蛋白的混合物。流感大流行通常可追溯到抗原转变], "figures/2.99.svg", width: 16.2cm)
 
 #endsection([图像说明])
 #descitem("2.1", [杆状原核细胞示意图。最外层较厚结构称为荚膜，其内为较薄的细胞壁，再内为更薄的质膜。质膜内是称为细胞质的液体，还有称为核糖体的小点、称为内含物的小球、称为质粒的小环状 DNA，以及称为拟核的大折叠环状 DNA。长突起起自质膜并延伸出荚膜，称为鞭毛；较短的突起标注为菌毛；许多极短突起标注为伞毛。])

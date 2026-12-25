@@ -47,12 +47,12 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.3em, below: 0.62em)[
+  show heading.where(level: 2): it => block(above: 1.3em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.6pt, fill: accent, it)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.48em)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it)
   ]
@@ -94,8 +94,8 @@
 )[
   #grid(
     columns: (1fr, 3.0em),
-    align(center)[#body],
-    align(right, text(size: 9pt, fill: ink-soft)[(#num)]),
+    align(center + horizon)[#body],
+    align(right + horizon, text(size: 9pt, fill: ink-soft)[(#num)]),
   )
 ]
 
@@ -118,14 +118,14 @@
 ]
 
 // 无编号的观察/注记框
-#let remark(title, body, fill: luma(247), bar: luma(150)) = block(
+#let remark(title, body, fill: luma(247), bar: luma(150), breakable: true) = block(
   width: 100%,
   fill: fill,
   stroke: (left: 1.8pt + bar),
   inset: (left: 0.8em, right: 0.7em, top: 0.45em, bottom: 0.45em),
   above: 0.8em,
   below: 0.8em,
-  breakable: true,
+  breakable: breakable,
 )[
   #set par(first-line-indent: 0pt, leading: 0.8em)
   #text(weight: "bold", fill: accent)[#title]#h(0.4em)#body

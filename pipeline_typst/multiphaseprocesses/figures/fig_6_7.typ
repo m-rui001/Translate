@@ -366,13 +366,13 @@
   // ===================================================================
   // 1. 左侧分类标题
   // ===================================================================
-  draw.content(P(18, 160), text(font: "Arial", weight: "bold", size: 11pt, fill: rgb("#1493C8"))[Hydroesterification], anchor: "west")
-  draw.content(P(18, 216), text(font: "Arial", weight: "bold", size: 10pt, fill: rgb("#1B6FAF"))[1-decene with], anchor: "west")
-  draw.content(P(18, 244), text(font: "Arial", weight: "bold", size: 10pt, fill: rgb("#1B6FAF"))[methanol], anchor: "west")
+  draw.content(P(18, 160), text(font: "Arial", weight: "bold", size: 11pt, fill: rgb("#1493C8"))[加氢酯化], anchor: "west")
+  draw.content(P(18, 216), text(font: "Arial", weight: "bold", size: 10pt, fill: rgb("#1B6FAF"))[1-癸烯，含有], anchor: "west")
+  draw.content(P(18, 244), text(font: "Arial", weight: "bold", size: 10pt, fill: rgb("#1B6FAF"))[甲醇], anchor: "west")
 
-  draw.content(P(14, 495), text(font: "Arial", weight: "bold", size: 11pt, fill: rgb("#C0392B"))[Amination], anchor: "west")
-  draw.content(P(14, 522), text(font: "Arial", weight: "bold", size: 10pt, fill: rgb("#C0392B"))[Undecanal and], anchor: "west")
-  draw.content(P(14, 547), text(font: "Arial", weight: "bold", size: 10pt, fill: rgb("#C0392B"))[diethylamine], anchor: "west")
+  draw.content(P(14, 495), text(font: "Arial", weight: "bold", size: 11pt, fill: rgb("#C0392B"))[氨化], anchor: "west")
+  draw.content(P(14, 522), text(font: "Arial", weight: "bold", size: 10pt, fill: rgb("#C0392B"))[十一醛和], anchor: "west")
+  draw.content(P(14, 547), text(font: "Arial", weight: "bold", size: 10pt, fill: rgb("#C0392B"))[二乙胺], anchor: "west")
   draw.content(P(285, 735), text(font: "Arial", weight: "bold", size: 12pt, fill: rgb("#C00000"))[(1+1)], anchor: "center")
   draw.content(P(790, 739), text(font: "Arial", weight: "bold", size: 12pt, fill: rgb("#C00000"))[(2+1)], anchor: "center")
 

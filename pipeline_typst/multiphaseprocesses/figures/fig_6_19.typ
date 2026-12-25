@@ -126,12 +126,12 @@
   draw.content(
     P(xc, 390),
     anchor: "center",
-    text(size: 11.5pt, fill: c-axis)[Design ID],
+    text(size: 11.5pt, fill: c-axis)[设计ID],
   )
   draw.content(
     P(label-x, (px-t + px-b) / 2),
     anchor: "center",
-    text(size: 11.5pt, fill: c-axis, rotate(-90deg, reflow: true)[Cost per kg of Product]),
+    text(size: 11.5pt, fill: c-axis, rotate(-90deg, reflow: true)[每千克产品的成本]),
   )
 }
 

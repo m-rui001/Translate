@@ -1010,9 +1010,9 @@ LRFG 与 LFG 之间明显的对比点涉及词汇主义假设（Chomsky 1970, La
 
 给定两个词汇项 α 和 β，
 $"MostInformative"_c (alpha, beta) = cases(
-  alpha "若" pi_1(V_i(alpha)) = f and pi_1(V_i(beta)) = g and "span"(f, g),
-  beta "若" pi_1(V_i(alpha)) = f and pi_1(V_i(beta)) = g and "span"(g, f),
-  bot "否则"
+  alpha & "若" pi_1(V_i(alpha)) = f and pi_1(V_i(beta)) = g and "span"(f, g),
+  beta & "若" pi_1(V_i(alpha)) = f and pi_1(V_i(beta)) = g and "span"(g, f),
+  bot & "否则"
 )$
 ]
 ]
@@ -1028,9 +1028,9 @@ $"MostInformative"_c (alpha, beta) = cases(
 
 给定两个 VI，α 和 β，
 $"MostInformative"_f (alpha, beta) = cases(
-  alpha "若" exists f forall g. f in pi_2(V_i(alpha)) and g in pi_2(V_i(beta)) and g ⊏ f,
-  beta "若" exists f forall g. f in pi_2(V_i(beta)) and g in pi_2(V_i(alpha)) and g ⊏ f,
-  bot "否则"
+  alpha & "若" exists f forall g. f in pi_2(V_i(alpha)) and g in pi_2(V_i(beta)) and g ⊏ f,
+  beta & "若" exists f forall g. f in pi_2(V_i(beta)) and g in pi_2(V_i(alpha)) and g ⊏ f,
+  bot & "否则"
 )$
 ]
 ]
@@ -1046,9 +1046,9 @@ $"MostInformative"_f (alpha, beta) = cases(
 
 给定两个词汇项 α 和 β，
 $"MostInformative"_s (alpha, beta) = cases(
-  alpha "若" f = pi_3(V_i(alpha)) and g = pi_3(V_i(beta)) and ⟦ f ⟧ subset ⟦ g ⟧,
-  beta "若" f = pi_3(V_i(alpha)) and g = pi_3(V_i(beta)) and ⟦ g ⟧ subset ⟦ f ⟧,
-  bot "否则"
+  alpha & "若" f = pi_3(V_i(alpha)) and g = pi_3(V_i(beta)) and ⟦ f ⟧ subset ⟦ g ⟧,
+  beta & "若" f = pi_3(V_i(alpha)) and g = pi_3(V_i(beta)) and ⟦ g ⟧ subset ⟦ f ⟧,
+  bot & "否则"
 )$
 ]
 ]
@@ -1066,9 +1066,9 @@ $"MostInformative"_s (alpha, beta) = cases(
 
 给定两个词汇项 α 和 β，
 $"MostSpecific"(alpha, beta) = cases(
-  alpha "若" (V_o(beta) "host") ⊏ (V_o(alpha) "host"),
-  beta "若" (V_o(alpha) "host") ⊏ (V_o(beta) "host"),
-  bot "否则"
+  alpha & "若" (V_o(beta) "host") ⊏ (V_o(alpha) "host"),
+  beta & "若" (V_o(alpha) "host") ⊏ (V_o(beta) "host"),
+  bot & "否则"
 )$
 ]
 ]

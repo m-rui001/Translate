@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 食物经济学：农业、营养与健康
 // 原书：Food Economics: Agriculture, Nutrition, and Health
 // 作者：William A. Masters, Amelia B. Finaret

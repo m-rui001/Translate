@@ -87,7 +87,7 @@ Aaronson 最初提出的、导向非平凡碰撞下界的思路，是将接受�
 
 Kutin 证明的基本思路是考虑这样一类函数：它们在定义域的一部分上是 $a$ 对一的，在其余部分上是 $b$ 对一的。若 $m in {0,1,dots,n}$、$a | m$ 且 $b | n-m$，则称三元组 $(m,a,b)$ 是有效的。于是，我们将输入 $x_(m,a,b)$ 定义为
 
-#eqn("22.6")[$ x_i^(m,a,b) = cases(ceil(i/a) quad "若" 1 <= i <= m, n - floor((n-i)/b) quad "若" m < i <= n) $]
+#eqn("22.6")[$ x_i^(m,a,b) = cases(ceil(i/a) & quad "若" 1 <= i <= m, n - floor((n-i)/b) & quad "若" m < i <= n) $]
 
 给定这样的输入后，我们可以通过任意置换输入字母表和字符串中的字符，得到一族输入。具体而言，对 ${1,dots,n}$ 上的任意置换 $sigma$、$tau$，定义输入 $x_(m,a,b)^(sigma tau)$，其中
 

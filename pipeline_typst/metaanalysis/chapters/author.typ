@@ -27,5 +27,5 @@
 #grid(columns: (1fr, 2.9cm), column-gutter: 14pt, align: (left + top, right + top), [
 #link("https://www.protectlab.org/en/author/prof.-dr.-david-daniel-ebert/")[#strong[David D. Ebert]] 是慕尼黑工业大学心理学与行为健康技术教授。David 的研究聚焦于基于互联网的干预、临床流行病学，以及该领域的应用性研究综合。
 ], [
-  #image("../figures/author_author-0011_ebert.jpg", width: 2.9cm)
+  #image("../figures/author_author-0011_ebert.svg", width: 2.9cm)
 ])]

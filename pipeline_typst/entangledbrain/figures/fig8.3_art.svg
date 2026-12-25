@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="934" height="706" viewBox="0 0 934 706">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5a5a5a"/>
+    </marker>
+    <g id="cheetah">
+      <path d="M 30 82 C 46 54 82 40 128 40 C 168 40 202 48 230 62 C 240 55 248 47 260 43 L 272 43 L 263 55 C 259 60 253 64 245 66 C 253 70 259 77 263 85 L 252 89 C 242 78 228 74 214 77 C 198 85 178 91 156 89 C 128 85 100 89 74 93 C 52 96 34 92 26 87 Z" fill="#e8e8e8" stroke="#303030" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 252 45 L 258 31 L 267 43 Z" fill="#e8e8e8" stroke="#303030" stroke-width="2"/>
+      <circle cx="253" cy="54" r="2.6" fill="#303030"/>
+      <path d="M 28 82 C 8 80 -8 72 -20 60" fill="none" stroke="#303030" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 204 82 L 208 120 L 218 124 M 226 82 L 231 118 L 241 122 M 76 90 L 72 126 L 84 129 M 104 88 L 106 124 L 118 127" fill="none" stroke="#4a4a4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#555" opacity="0.85">
+        <ellipse cx="74" cy="66" rx="3.2" ry="2.4"/><ellipse cx="96" cy="56" rx="3.2" ry="2.4"/><ellipse cx="120" cy="62" rx="3.2" ry="2.4"/><ellipse cx="144" cy="54" rx="3.2" ry="2.4"/><ellipse cx="168" cy="64" rx="3.2" ry="2.4"/><ellipse cx="190" cy="58" rx="3.2" ry="2.4"/><ellipse cx="210" cy="69" rx="3.2" ry="2.4"/><ellipse cx="62" cy="78" rx="3.2" ry="2.4"/><ellipse cx="88" cy="72" rx="3.2" ry="2.4"/><ellipse cx="114" cy="75" rx="3.2" ry="2.4"/><ellipse cx="138" cy="68" rx="3.2" ry="2.4"/><ellipse cx="162" cy="76" rx="3.2" ry="2.4"/><ellipse cx="186" cy="72" rx="3.2" ry="2.4"/>
+      </g>
+    </g>
+    <g id="antelope">
+      <path d="M 228 86 C 208 64 174 52 132 50 C 96 48 64 56 40 66 C 32 60 24 52 8 46 L -2 46 L 6 58 C 12 64 20 68 30 70 C 22 74 16 80 12 88 L 22 92 C 34 80 48 76 64 78 C 84 86 108 90 132 88 C 162 84 194 88 214 92 Z" fill="#e8e8e8" stroke="#303030" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 18 48 C 16 30 22 14 34 4 C 30 18 28 32 30 46 M 27 47 C 34 30 44 18 56 10 C 46 24 40 36 38 48" fill="none" stroke="#3a3a3a" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="24" cy="56" r="2.4" fill="#303030"/>
+      <path d="M 48 80 L 44 124 L 36 129 M 74 82 L 70 124 L 62 129 M 190 84 L 194 124 L 186 129 M 212 84 L 216 122 L 208 127" fill="none" stroke="#4a4a4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="hyena">
+      <path d="M 220 68 C 192 48 152 43 112 48 C 82 52 54 60 36 70 C 26 62 14 54 -2 50 L -10 58 C -2 64 6 70 14 76 C 8 86 6 96 8 104 L 20 102 C 24 92 32 86 44 86 C 72 96 106 100 138 96 C 168 92 196 96 214 102 C 222 96 226 84 220 68 Z" fill="#e8e8e8" stroke="#303030" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 10 52 L 8 32 L 24 44 M 2 54 L -8 38 L 8 46" fill="#e8e8e8" stroke="#303030" stroke-width="2"/>
+      <circle cx="10" cy="61" r="2.4" fill="#303030"/>
+      <path d="M 44 88 L 40 134 L 32 138 M 76 90 L 72 132 L 64 138 M 182 90 L 186 132 L 178 138 M 206 90 L 210 130 L 202 136" fill="none" stroke="#4a4a4a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#555" opacity="0.85">
+        <ellipse cx="70" cy="66" rx="3" ry="2.3"/><ellipse cx="94" cy="58" rx="3" ry="2.3"/><ellipse cx="118" cy="64" rx="3" ry="2.3"/><ellipse cx="142" cy="56" rx="3" ry="2.3"/><ellipse cx="166" cy="64" rx="3" ry="2.3"/><ellipse cx="190" cy="60" rx="3" ry="2.3"/><ellipse cx="82" cy="78" rx="3" ry="2.3"/><ellipse cx="108" cy="74" rx="3" ry="2.3"/><ellipse cx="132" cy="80" rx="3" ry="2.3"/><ellipse cx="156" cy="74" rx="3" ry="2.3"/><ellipse cx="180" cy="80" rx="3" ry="2.3"/>
+      </g>
+    </g>
+    <g id="interaction">
+      <circle cx="392" cy="132" r="48" fill="#d0d0d0" stroke="#8a8a8a" stroke-width="2.2"/>
+      <circle cx="612" cy="132" r="48" fill="#d0d0d0" stroke="#8a8a8a" stroke-width="2.2"/>
+      <path d="M 448 108 C 492 54 534 44 566 68" fill="none" stroke="#666" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+      <path d="M 566 174 C 526 212 480 202 450 184" fill="none" stroke="#666" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)"/>
+    </g>
+  </defs>
+
+  <rect width="934" height="706" fill="#fff"/>
+  <text x="42" y="68" font-family="Arial, sans-serif" font-size="20" fill="#222">A</text>
+  <use href="#cheetah" transform="translate(60 92) scale(1.08)"/>
+  <use href="#antelope" transform="translate(628 92) scale(1.06)"/>
+  <use href="#interaction"/>
+
+  <text x="42" y="302" font-family="Arial, sans-serif" font-size="20" fill="#222">B</text>
+  <use href="#cheetah" transform="translate(60 318) scale(1.08)"/>
+  <use href="#antelope" transform="translate(628 318) scale(1.06)"/>
+  <rect x="304" y="280" width="392" height="194" rx="2" fill="#ececec" stroke="#555" stroke-width="1.6"/>
+  <g transform="translate(0 246)"><use href="#interaction"/></g>
+  <path d="M 464 520 L 464 438" fill="none" stroke="#555" stroke-width="11" stroke-linecap="round" marker-end="url(#ah)"/>
+  <use href="#hyena" transform="translate(370 546) scale(1.05)"/>
+</svg>

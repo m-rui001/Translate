@@ -15,7 +15,7 @@
 // 画布：原图 877 : 692，宽 17 cm
 #let u = 17 / 877
 #set page(width: 17cm, height: 692 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.14pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -59,7 +59,7 @@
 }
 
 // 数字标注
-#let num(x, y, n) = draw.content(P(x, y), text(size: 13pt, weight: "bold", fill: c-ink, n), anchor: "center")
+#let num(x, y, n) = draw.content(P(x, y), text(size: 8.87pt, weight: "bold", fill: c-ink, n), anchor: "center")
 
 // =====================================================================
 // 开始绘制
@@ -105,12 +105,12 @@
     // PI 3
     draw.circle(P(198, 221), radius: 21 * u, fill: white, stroke: ln)
     draw.line(P(177, 229), P(219, 229), stroke: ln)
-    draw.content(P(198, 236), text(size: 7.5pt, fill: c-ink)[PI], anchor: "center")
+    draw.content(P(198, 236), text(size: 5.12pt, fill: c-ink)[PI], anchor: "center")
     draw.line(P(198, 242), P(198, 288), stroke: ln)
     // TI 4
     draw.circle(P(255, 221), radius: 21 * u, fill: white, stroke: ln)
     draw.line(P(234, 229), P(276, 229), stroke: ln)
-    draw.content(P(255, 236), text(size: 7.5pt, fill: c-ink)[TI], anchor: "center")
+    draw.content(P(255, 236), text(size: 5.12pt, fill: c-ink)[TI], anchor: "center")
     draw.line(P(255, 242), P(255, 447), stroke: ln)
   }
 
@@ -241,7 +241,7 @@
     draw.line(P(239, 547), P(320, 547), stroke: ln-thin)
     dtick-v(239, 547)
     dtick-v(320, 547)
-    draw.content(P(282, 567), text(size: 13pt, weight: "bold")[d#sub[st]], anchor: "center")
+    draw.content(P(282, 567), text(size: 8.87pt, weight: "bold")[d#sub[st]], anchor: "center")
 
     // D：釜内径（179 → 381）
     draw.line(P(179, 570), P(179, 650), stroke: dash)
@@ -249,7 +249,7 @@
     draw.line(P(179, 641), P(381, 641), stroke: ln-thin)
     dtick-v(179, 641)
     dtick-v(381, 641)
-    draw.content(P(292, 663), text(size: 13pt, weight: "bold")[D], anchor: "center")
+    draw.content(P(292, 663), text(size: 8.87pt, weight: "bold")[D], anchor: "center")
 
     // h_c：桨中心到底部
     draw.line(P(320, 507), P(471, 507), stroke: dash)
@@ -257,14 +257,14 @@
     draw.line(P(427, 507), P(427, 588), stroke: ln-thin)
     dtick-h(427, 507)
     dtick-h(427, 588)
-    draw.content(P(449, 558), text(size: 13pt, weight: "bold")[h#sub[c]], anchor: "center")
+    draw.content(P(449, 558), text(size: 8.87pt, weight: "bold")[h#sub[c]], anchor: "center")
 
     // H：液位高度（液面到釜底）
     draw.line(P(381, 429), P(471, 429), stroke: dash)
     draw.line(P(471, 429), P(471, 588), stroke: ln-thin)
     dtick-h(471, 429)
     dtick-h(471, 588)
-    draw.content(P(488, 516), text(size: 13pt, weight: "bold")[H], anchor: "center")
+    draw.content(P(488, 516), text(size: 8.87pt, weight: "bold")[H], anchor: "center")
   }
 
   // ===================================================================
@@ -296,13 +296,13 @@
     draw.line(P(826, 315), P(826, 362), stroke: ln-thin)
     dtick-h(826, 315)
     dtick-h(826, 362)
-    draw.content(P(852, 346), text(size: 13pt, weight: "bold")[h#sub[st]], anchor: "center")
+    draw.content(P(852, 346), text(size: 8.87pt, weight: "bold")[h#sub[st]], anchor: "center")
 
     // d_st：桨叶直径
     draw.line(P(627, 383), P(808, 383), stroke: ln-thin)
     dtick-v(627, 383)
     dtick-v(808, 383)
-    draw.content(P(719, 411), text(size: 13pt, weight: "bold")[d#sub[st]], anchor: "center")
+    draw.content(P(719, 411), text(size: 8.87pt, weight: "bold")[d#sub[st]], anchor: "center")
 
     // --- 俯视图：四叶十字桨 + 中心轮毂环 ---
     // 上叶片（斜切顶边）
@@ -321,7 +321,7 @@
     draw.line(P(704, 640), P(730, 640), stroke: ln-thin)
     dtick-v(704, 640)
     dtick-v(730, 640)
-    draw.content(P(719, 668), text(size: 13pt, weight: "bold")[w#sub[st]], anchor: "center")
+    draw.content(P(719, 668), text(size: 8.87pt, weight: "bold")[w#sub[st]], anchor: "center")
   }
 
   // ===================================================================

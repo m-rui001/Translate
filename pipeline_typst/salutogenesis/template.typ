@@ -66,19 +66,19 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.4em, below: 0.6em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.4em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 13.8pt, fill: c-deep, it.body)
     #v(0.24em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   // 三级标题
-  show heading.where(level: 3): it => block(above: 1.1em, below: 0.48em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.1em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 11.9pt, fill: c-main, it.body)
   ]
   // 四级标题
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.38em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 10.9pt, fill: c-teal, it.body)
   ]
@@ -121,7 +121,7 @@
 #let h4(title) = heading(level: 4, numbering: none, outlined: true, bookmarked: true, title)
 
 // 作者署名行
-#let byline(body) = align(center, block(above: 0.1em, below: 0.6em, width: 100%)[
+#let byline(body) = align(center, block(above: 0.1em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
   #text(size: 10.8pt, fill: luma(62), font: ("Times New Roman", "Noto Serif SC"), body)
 ])

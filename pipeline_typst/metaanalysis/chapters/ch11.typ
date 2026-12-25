@@ -51,7 +51,7 @@ Now, let us "deconstruct" this formula.在模型中，$x_i$和$y_i$是观测变�
 
 使用这些组件，我们可以为线性回归模型构建路径图，如下所示。
 
-#fig-block((image("../figures/ch11_ch11-0021_0_regression_path_sep.png", width: 43%),), [图 11.1　结构方程模型路径图符号示例])
+#fig-block((image("../figures/ch11_ch11-0021_0_regression_path_sep.svg", width: 43%),), [图 11.1　结构方程模型路径图符号示例])
 
 我们还可以使用这个图形模型作为起点来重新组装回归模型方程。从模型中，我们可以推断$y$受到两个分量的影响：$x × β_1$和$1 × β_0$。如果我们将这两部分加在一起，我们再次得出之前的$y$公式。
 
@@ -62,25 +62,25 @@ Now, let us "deconstruct" this formula.在模型中，$x_i$和$y_i$是观测变�
 
 现在，我们将为之前的线性回归模型指定剩余的 $bold(A)$、$bold(F)$ 和 $bold(S)$ 矩阵。这三个矩阵都具有相同的行数和列数，与我们模型中的变量相对应：$x$和$y$。因此，我们的回归模型的通用矩阵结构总是如下所示：
 
-#fig-block((image("../figures/ch11_ch11-0026_0_M1.png", width: 18%),), [图 11.2　结构方程模型路径图 M1 示例])
+#fig-block((image("../figures/ch11_ch11-0026_0_M1.svg", width: 18%),), [图 11.2　结构方程模型路径图 M1 示例])
 
 #strong[$bold(A)$ 矩阵：单箭头]
 
 $bold(A)$ 矩阵表示路径模型中的不对称（单）箭头。我们可以通过搜索箭头开始的变量的#strong[列]条目（$x$）来填充这个矩阵，然后搜索箭头结束的变量的矩阵#strong[行]条目（$y$）。我们的箭头值 $β_1$ 放置在矩阵中所选列和行相交的位置 ($i_(y,x)$)。鉴于模型中的变量之间没有其他路径，我们用 0 填充剩余字段。因此，我们示例的 $bold(A)$ 矩阵如下所示：
 
-#fig-block((image("../figures/ch11_ch11-0029_0_M2.png", width: 20%),), [图 11.3　结构方程模型路径图 M2 示例])
+#fig-block((image("../figures/ch11_ch11-0029_0_M2.svg", width: 20%),), [图 11.3　结构方程模型路径图 M2 示例])
 
 #strong[$bold(S)$ 矩阵：单箭头]
 
 $bold(S)$ 矩阵表示我们要估计所包含变量的（共同）方差。对于我们的预测器$x$，我们需要估计方差$σ^2_x$。 For our predicted variable $y$, we want to know the prediction error variance $σ^2_(e_y)$.因此，我们这样指定 $bold(S)$：
 
-#fig-block((image("../figures/ch11_ch11-0032_0_M4.png", width: 20%),), [图 11.4　结构方程模型路径图 M4 示例])
+#fig-block((image("../figures/ch11_ch11-0032_0_M4.svg", width: 20%),), [图 11.4　结构方程模型路径图 M4 示例])
 
 #strong[$bold(F)$ 矩阵：单箭头]
 
 $bold(F)$ 矩阵允许我们指定模型中的 #strong[观察到的] 变量。为了指定一个变量已被观察到，我们只需在矩阵的相应对角域中插入 1 即可。鉴于我们的模型中同时观察到 $x$ 和 $y$，我们将 1 插入到两个对角线字段中：
 
-#fig-block((image("../figures/ch11_ch11-0035_0_M3.png", width: 20%),), [图 11.5　结构方程模型路径图 M3 示例])
+#fig-block((image("../figures/ch11_ch11-0035_0_M3.svg", width: 20%),), [图 11.5　结构方程模型路径图 M3 示例])
 
 一旦设置了这些矩阵，就可以估计 SEM 中的参数，并评估指定模型与数据的拟合程度。 This involves some matrix algebra and parameter estimation through maximum likelihood estimation, the mathematical minutiae of which we will omit here.如果您有兴趣了解此步骤背后的细节，可以查看\@cheung2015meta，第 4.3 章。
 
@@ -109,7 +109,7 @@ In a random-effects model, we assume that even the true effect size of each stud
 
 将此模型表示为 SEM 图非常简单。 We use the parameters on level 1 as latent variables to “explain” how the effect sizes we observe came into being @cheung2015meta[第 4.6.2 章]#h(0pt):
 
-#fig-block((image("../figures/ch11_ch11-0049_0_REM_SEM_sep.png", width: 45%),), [图 11.6　随机效应元分析结构方程模型示意图])
+#fig-block((image("../figures/ch11_ch11-0049_0_REM_SEM_sep.svg", width: 45%),), [图 11.6　随机效应元分析结构方程模型示意图])
 
 In the graphical model, we see that the observed effect size $hat(θ)_k$ of some study $k$ is "influenced" by two arms: the sampling error $ε_k$ with variance $v_k$, and the true effect size $θ_k$，方差$τ^2$。
 
@@ -233,7 +233,7 @@ $ hat("Cov")(θ_(1),θ_(2)) = "SE"_(θ_(1)) × "SE"_(θ_(2)) × hat(ρ)_(1, 2) $
 
 #r-code("plot(m.mv, \n     axis.labels = c(\"Perceived Stress\", \"Anxiety\"), \n     randeff.ellipse.col = \"#014d64\",\n     univariate.arrows.col = \"gray40\",\n     univariate.arrows.lwd = 9,\n     univariate.polygon.col = \"gray40\",\n     estimate.ellipse.col = \"gray40\",\n     estimate.col = \"firebrick\")")
 
-#fig-block((image("../figures/ch11_ch11-0111_0_forest_metasem.png", width: 70%),), [图 11.7　多元元分析的双变量效应量及置信区域图])
+#fig-block((image("../figures/ch11_ch11-0111_0_forest_metasem.svg", width: 70%),), [图 11.7　多元元分析的双变量效应量及置信区域图])
 
 让我们回顾一下我们所看到的。该图有两个轴：x 轴显示对压力的影响，y 轴显示对焦虑的影响。我们还看到了两种结果的汇总效应及其 95% 置信区间，以黑色菱形表示。
 
@@ -254,7 +254,7 @@ $ hat("Cov")(θ_(1),θ_(2)) = "SE"_(θ_(1)) × "SE"_(θ_(2)) × hat(ρ)_(1, 2) $
 
 以图形模型表示的建议结构如下所示#footnote[请注意，路径图中的标签有些“特殊”，以便稍后更容易识别模型的相关组件。]：
 
-#fig-block((image("../figures/ch11_ch11-0121_0_CFA_Graph-1_sep.png", width: 60%),), [图 11.8　睡眠问题问卷的验证性因子分析模型图])
+#fig-block((image("../figures/ch11_ch11-0121_0_CFA_Graph-1_sep.svg", width: 60%),), [图 11.8　睡眠问题问卷的验证性因子分析模型图])
 
 
 === 11.3.1　数据准备
@@ -457,7 +457,7 @@ SEM 研究中的一个常见问题是，研究人员往往只关注自己提出�
 
 #r-code("# Create Plot labels (left to right, bottom to top)\nlabels <- c(\"Sleep\\nQuality\",\n            \"Sleep\\nLatency\",\n            \"Sleep\\nEfficiency\",\n            \"Daytime\\nDysfunction\",\n            \"Hyper-\\nsomnia\",\"Insomnia\", \n            \"Lassitude\")\n\n# Plot\nsemPaths(cfa.plot, \n         whatLabels = \"est\", \n         edge.color = \"black\", \n         nodeLabels = labels,\n         sizeMan = 10, \n         sizeLat = 10, \n         edge.label.cex = 1)")
 
-#fig-block((image("../figures/ch11_ch11-0204_0_cfa.png", width: 65%),), [图 11.9　验证性因子分析路径系数图])
+#fig-block((image("../figures/ch11_ch11-0204_0_cfa.svg", width: 65%),), [图 11.9　验证性因子分析路径系数图])
 
 #callout("boxinfo", [#strong[进一步阅读]])[
 #v(2.0mm)
@@ -479,19 +479,15 @@ SEM 研究中的一个常见问题是，研究人员往往只关注自己提出�
 
 + 什么是结构方程建模，有什么用？
 
-#v(-2.0mm)
 
 + SEM 可以通过哪两种方式表示？
 
-#v(-2.0mm)
 
 + 从 SEM 角度描述随机效应荟萃分析。
 
-#v(-2.0mm)
 
 + 什么是多元荟萃分析，什么时候有用？
 
-#v(-2.0mm)
 
 + 当我们发现我们提出的元分析 SEM 很好地拟合数据时，这是否自动意味着该模型是“正确”的？
 

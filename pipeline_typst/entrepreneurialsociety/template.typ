@@ -244,9 +244,9 @@
 
 // ---------- 开放获取声明 ----------
 #let open-access() = {
-  block(width: 100%, above: 1.2em, below: 0.4em)[
-    #set par(first-line-indent: 0pt, justify: true, leading: 0.72em, spacing: 0.42em)
-    #set text(size: 8.3pt, fill: luma(85))
+  block(width: 100%, above: 0.7em, below: 0.3em)[
+    #set par(first-line-indent: 0pt, justify: true, leading: 0.60em, spacing: 0.34em)
+    #set text(size: 8.0pt, fill: luma(85))
     #line(length: 100%, stroke: 0.4pt + rule-gray)
     #v(0.35em)
     *开放获取声明*　本章依据知识共享署名 4.0 国际许可协议（CC BY 4.0，http://creativecommons.org/licenses/by/4.0/）授权，允许以任何媒介或格式共享、改编、分发和复制，只要适当署名原作者与来源、提供许可证链接并说明是否作过修改。本章中的图像或其他第三方材料均包含在本章的知识共享许可之内，除非在材料致谢中另有说明；若材料未包含在本章许可之内而拟议使用超出许可范围，须另行取得版权持有者许可。
@@ -260,8 +260,8 @@
 }
 
 #let ref-entry(body) = {
-  block(above: 0.22em, below: 0.22em, width: 100%)[
-    #set par(first-line-indent: 0pt, hanging-indent: 1.5em, justify: true, leading: 0.72em)
+  block(above: 1.0em, below: 0.9em, width: 100%)[
+    #set par(first-line-indent: 0pt, hanging-indent: 1.5em, justify: true, leading: 0.82em)
     #set text(font: ("Times New Roman", "Noto Serif SC"), size: 9.0pt)
     #body
   ]
@@ -311,12 +311,12 @@
     #set text(size: 19.5pt, fill: accent)
     #it
   ]
-  show heading.where(level: 2): it => block(above: 1.1em, below: 0.5em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.1em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 12.8pt, fill: accent2)
     #it
   ]
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 11.1pt, fill: accent2)
     #it

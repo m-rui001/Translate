@@ -65,7 +65,7 @@
   }
   // 轴标签
   draw.content(P(x0 - 64, (y0 + y1) / 2), rotate(-90deg, reflow: true, text(size: 9.6pt)[MAE#sub[i]]), anchor: "center")
-  draw.content(P((x0 + x1) / 2, y1 + 46), text(size: 9.6pt)[training sample size], anchor: "center")
+  draw.content(P((x0 + x1) / 2, y1 + 46), text(size: 9.6pt)[训练样本量], anchor: "center")
 
   // 误差棒与数据序列
   for (col, pts, kind, errs) in series-list {
@@ -89,14 +89,14 @@
       if kind == "x" {
         draw.line(P(x - 4, y - 4), P(x + 4, y + 4), stroke: stroke(paint: col, thickness: 1.3pt))
         draw.line(P(x - 4, y + 4), P(x + 4, y - 4), stroke: stroke(paint: col, thickness: 1.3pt))
-      } else if kind == "plus" {
+      } else if kind == "加" {
         draw.line(P(x - 5, y), P(x + 5, y), stroke: stroke(paint: col, thickness: 1.3pt))
         draw.line(P(x, y - 5), P(x, y + 5), stroke: stroke(paint: col, thickness: 1.3pt))
       } else if kind == "sq" {
         draw.rect(P(x - 3.2, y - 3.2), P(x + 3.2, y + 3.2), fill: white, stroke: stroke(paint: col, thickness: 1.3pt))
       } else if kind == "dia" {
         draw.line(P(x, y - 4.5), P(x + 4.5, y), P(x, y + 4.5), P(x - 4.5, y), close: true, fill: white, stroke: stroke(paint: col, thickness: 1.3pt))
-      } else if kind == "star" {
+      } else if kind == "星形" {
         draw.line(P(x - 5, y), P(x + 5, y), stroke: stroke(paint: col, thickness: 1.2pt))
         draw.line(P(x, y - 5), P(x, y + 5), stroke: stroke(paint: col, thickness: 1.2pt))
         draw.line(P(x - 3.5, y - 3.5), P(x + 3.5, y + 3.5), stroke: stroke(paint: col, thickness: 1.1pt))
@@ -117,14 +117,14 @@
     if kind == "x" {
       draw.line(P(cx - 4, cy - 4), P(cx + 4, cy + 4), stroke: stroke(paint: col, thickness: 1.3pt))
       draw.line(P(cx - 4, cy + 4), P(cx + 4, cy - 4), stroke: stroke(paint: col, thickness: 1.3pt))
-    } else if kind == "plus" {
+    } else if kind == "加" {
       draw.line(P(cx - 5, cy), P(cx + 5, cy), stroke: stroke(paint: col, thickness: 1.3pt))
       draw.line(P(cx, cy - 5), P(cx, cy + 5), stroke: stroke(paint: col, thickness: 1.3pt))
     } else if kind == "sq" {
       draw.rect(P(cx - 3.2, cy - 3.2), P(cx + 3.2, cy + 3.2), fill: white, stroke: stroke(paint: col, thickness: 1.3pt))
     } else if kind == "dia" {
       draw.line(P(cx, cy - 4.5), P(cx + 4.5, cy), P(cx, cy + 4.5), P(cx - 4.5, cy), close: true, fill: white, stroke: stroke(paint: col, thickness: 1.3pt))
-    } else if kind == "star" {
+    } else if kind == "星形" {
       draw.line(P(cx - 5, cy), P(cx + 5, cy), stroke: stroke(paint: col, thickness: 1.2pt))
       draw.line(P(cx, cy - 5), P(cx, cy + 5), stroke: stroke(paint: col, thickness: 1.2pt))
       draw.line(P(cx - 3.5, cy - 3.5), P(cx + 3.5, cy + 3.5), stroke: stroke(paint: col, thickness: 1.1pt))
@@ -145,9 +145,9 @@
 
   // ---------- 左上：K_{n-decane} ----------
   panel(80, 13, 507, 347,
-    ((c-red, [LHS: K#sub[n-decane]], "plus"), (c-blu, [Adaptive: K#sub[n-decane]], "x")),
+    ((c-red, [LHS: K#sub[正癸烷]], "加"), (c-blu, [Adaptive: K#sub[正癸烷]], "x")),
     (
-      (c-red, mk((0.015, 0.013, 0.012, 0.011, 0.011, 0.0085, 0.0075, 0.0095, 0.0075, 0.0032, 0.0026, 0.0022, 0.0018, 0.0011)), "plus", (1.5, 1.4, 1.5, 1.4, 1.5, 1.6, 1.4, 1.8, 1.5, 1.5, 1.4, 1.5, 1.4, 1.3)),
+      (c-red, mk((0.015, 0.013, 0.012, 0.011, 0.011, 0.0085, 0.0075, 0.0095, 0.0075, 0.0032, 0.0026, 0.0022, 0.0018, 0.0011)), "加", (1.5, 1.4, 1.5, 1.4, 1.5, 1.6, 1.4, 1.8, 1.5, 1.5, 1.4, 1.5, 1.4, 1.3)),
       (c-blu, mk((0.019, 0.0125, 0.009, 0.011, 0.008, 0.0105, 0.0065, 0.0060, 0.0048, 0.0025, 0.0016, 0.00105, 0.00085)), "x", (1.5, 1.5, 1.5, 1.6, 1.8, 1.6, 1.5, 1.4, 1.5, 1.5, 1.4, 1.4, 1.4)),
     ),
     (252, 28, 456, 82),
@@ -165,9 +165,9 @@
 
   // ---------- 左下：K_{1-dodecene} ----------
   panel(80, 442, 507, 775,
-    ((c-red, [LHS: K#sub[1-dodecene]], "star"), (c-blu, [Adaptive: K#sub[1-dodecene]], "circ")),
+    ((c-red, [LHS: K#sub[1-十二烯]], "星形"), (c-blu, [Adaptive: K#sub[1-十二烯]], "circ")),
     (
-      (c-red, mk((0.018, 0.012, 0.009, 0.006, 0.009, 0.0065, 0.0082, 0.0075, 0.005, 0.0028, 0.0023, 0.0020, 0.0018, 0.0010)), "star", (1.4, 1.4, 1.3, 1.5, 1.4, 1.4, 1.5, 1.4, 1.5, 1.5, 1.4, 1.5, 1.4, 1.3)),
+      (c-red, mk((0.018, 0.012, 0.009, 0.006, 0.009, 0.0065, 0.0082, 0.0075, 0.005, 0.0028, 0.0023, 0.0020, 0.0018, 0.0010)), "星形", (1.4, 1.4, 1.3, 1.5, 1.4, 1.4, 1.5, 1.4, 1.5, 1.5, 1.4, 1.5, 1.4, 1.3)),
       (c-blu, mk((0.016, 0.013, 0.0075, 0.006, 0.0085, 0.0042, 0.0055, 0.0035, 0.0045, 0.0020, 0.0014, 0.0010, 0.0008)), "circ", (1.4, 1.4, 1.4, 1.4, 1.4, 1.5, 1.4, 1.5, 1.4, 1.5, 1.4, 1.4, 1.5)),
     ),
     (252, 472, 496, 526),

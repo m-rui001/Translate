@@ -91,8 +91,8 @@
   chain(((345, 104), (172, 104)))
   chain(((186, 97), (172, 104), (186, 111)))
   draw.content(P(259, 75), t-body[0.5 mol% [Ru]], anchor: "center")
-  draw.content(P(257, 142), t-body[Propylene carbonate,], anchor: "center")
-  draw.content(P(257, 159), t-body[cyclohexane], anchor: "center")
+  draw.content(P(257, 142), t-body[碳酸丙烯酯，], anchor: "center")
+  draw.content(P(257, 159), t-body[环己烷], anchor: "center")
   draw.content(P(263, 180), t-body[80°C], anchor: "center")
 
   // =================================================================

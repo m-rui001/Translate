@@ -546,7 +546,7 @@ GUO 累加器，即来自未知阶群的累加器，工作方式如下：
 
 #eqn("10.5")[
   $ C(S) := cases(
-    e_i  arrow.l  H(x_i) & "for" i = 1, dots.h, n,
+    e_i  arrow.l  H(x_i) quad "for" i in {1, dots.h, n},
     E  arrow.l  e_1 dot e_2 dots.h e_n in ZZ,
     "output" c := g^E,
   ) $

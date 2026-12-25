@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 分布式算法 2020（Distributed Algorithms 2020）
 // 作者：Juho Hirvonen、Jukka Suomela（Aalto 大学）
@@ -22,8 +23,8 @@
     })
   }
 }
-#show heading.where(level: 2): it => block(above: 1.15em, below: 0.65em, text(size: 13.5pt, weight: "bold", fill: rgb("#1f5f8b"), it))
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.5em, text(size: 11.5pt, weight: "bold", fill: rgb("#1f5f8b"), it))
+#show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, text(size: 13.5pt, weight: "bold", fill: rgb("#1f5f8b"), it))
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, text(size: 11.5pt, weight: "bold", fill: rgb("#1f5f8b"), it))
 #show link: set text(fill: rgb("#1f4e79"))
 
 // ---------- 封面 ----------
@@ -64,6 +65,7 @@
 #outline(title: [目　录], depth: 2, indent: auto)
 
 // ---------- 正文 ----------
+#pagebreak(weak: true)
 #counter(page).update(1)
 #set page(numbering: "1")
 

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《森林昆虫学与病理学：第一卷：昆虫学》中文译本 —— 主文件
 //  原著编者：Jeremy D. Allison, Timothy D. Paine, Bernard Slippers, Michael J. Wingfield

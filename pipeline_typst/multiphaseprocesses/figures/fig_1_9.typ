@@ -110,16 +110,21 @@
 }
 
 #canvas({
+  // 满幅白色底板：固定画布边界为 (0,0)~(1062,478)。
+  // （原稿缺此底板时，CeTZ 按内容包围盒把整幅图向左上平移约 13 px，导致顶部被裁）
+  draw.rect(P(0, 0), P(1062, 478), fill: white, stroke: none)
+
   // -------------------------------------------------------------------
   // 一、回路 I 灰底与两个回路标识
   // -------------------------------------------------------------------
-  draw.rect(P(13, 98), P(601, 450), radius: 10 * u, fill: c-gray, stroke: none)
+  // 原图灰底范围：x 12..607、y 97..465
+  draw.rect(P(12, 97), P(607, 465), radius: 10 * u, fill: c-gray, stroke: none)
 
   // 粗边框圆角框：loop I（灰底内左侧）与 环路 II（右上）
-  draw.rect(P(121, 320), P(203, 361), radius: 9 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 2.2pt))
-  T(162, 342, sz: 12pt)[loop I]
-  draw.rect(P(885, 90), P(965, 137), radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 2.4pt))
-  T(925, 114, sz: 11pt)[环路 II]
+  draw.rect(P(121, 316), P(203, 364), radius: 9 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 2.2pt))
+  T(162, 343, sz: 12pt)[环路 I]
+  draw.rect(P(885, 88), P(967, 136), radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 2.4pt))
+  T(919, 116, sz: 11pt)[环路 II]
 
   // -------------------------------------------------------------------
   // 二、物流标签（入口五股 + 出口尾气 / 废物 / 产品）
@@ -219,7 +224,7 @@
   for (dy, w) in ((290, 8), (296, 6), (302, 4), (318, 8), (324, 6), (330, 4)) {
     draw.line(P(455, dy), P(455 + w, dy), stroke: thin)
   }
-  T(535, 223)[醒酒器（B2）]
+  T(535, 224)[醒酒器 (B2)]
   T(509, 243)[21巴]
   T(505, 262)[5°C]
 
@@ -232,13 +237,14 @@
   pline(((488, 27), (488, 276)))
   arr((488, 29), 0, -1, sz: 5)
 
-  // B2 底部出料：经小型在线阀件（斜四边形）→ B3 左侧
-  pline(((478, 356), (478, 365), (520, 365)))
-  draw.line(P(522, 358), P(558, 358), P(565, 377), P(529, 377), close: true, fill: white, stroke: ln)
-  draw.line(P(536, 368), P(552, 368), stroke: thin)
-  draw.circle(P(544, 368), radius: 2.2 * u, fill: c-ink, stroke: none)
-  pline(((565, 365), (650, 365)))
-  arr((659, 365), 1, 0, sz: 5)
+  // B2 底部出料：x=488 下行至 y=371，再经小型在线阀件 → B3 左侧（原图管线 y=371）
+  pline(((488, 356), (488, 371), (547, 371)))
+  // 原图小阀件为 23×11 px 的近矩形小框（上/下边水平、左边略斜），内有斜线与黑点
+  draw.line(P(553, 366), P(574, 366), P(576, 376), P(551, 376), close: true, fill: white, stroke: ln)
+  draw.line(P(556, 375), P(571, 367), stroke: thin)
+  draw.circle(P(563, 371), radius: 2.2 * u, fill: c-ink, stroke: none)
+  pline(((576, 371), (651, 371)))
+  arr((659, 371), 1, 0, sz: 5)
 
   // 釜左下出料 → 泵 8 → B2 底部
   pline(((245, 285), (227, 285), (227, 427), (355, 427)))
@@ -329,7 +335,7 @@
   for (dy, w) in ((215, 8), (218, 6), (221, 4), (239, 8), (242, 6), (245, 4)) {
     draw.line(P(890, dy), P(890 + w, dy), stroke: thin)
   }
-  T(968, 165)[醒酒器（B4）]
+  T(968, 165)[醒酒器 (B4)]
   T(945, 186)[10毫巴]
   T(941, 206)[20°C]
   // B4 底部/内管 → 泵 8 (963,275) → 上行至 x=1048 总管

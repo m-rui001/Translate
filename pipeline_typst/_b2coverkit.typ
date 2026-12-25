@@ -7,6 +7,7 @@
 
 #let _serif = ("Noto Serif SC", "Times New Roman")
 #let _sans = ("Noto Sans SC", "Times New Roman")
+#let _latin = ("Palatino Linotype", "Georgia", "Noto Serif SC", "Times New Roman")
 
 #let _lines(arr) = arr.map(l => [#l]).join(linebreak())
 
@@ -223,7 +224,6 @@
         let py = c.at(1) + ry * calc.sin(ang)
         ci((px, py), radius: 0.11 + calc.rem(k, 3) * 0.04, fill: if calc.rem(k, 2) == 0 { c3 } else { c2 }, stroke: none)
       }
-      ar(c, start: 200deg, stop: 340deg, radius: 3.6, stroke: (paint: c3, thickness: 1.2pt))
     } else if name == "brain" {
       let out = (paint: c1, thickness: 1.4pt)
       bz((6.0, 0.8), (5.6, 0.3), (4.2, 0.4), (3.25, 0.95), stroke: out)
@@ -531,11 +531,476 @@
 }
 
 // ============================================================
+//  "abyss" layout — editorial deep-ocean cover
+// ============================================================
+#let _abyss_page(cfg) = {
+  let accent = cfg.at("accent", default: rgb("#e8b04a"))
+  let accent2 = cfg.at("accent2", default: rgb("#8fd6e8"))
+  let light = cfg.at("light", default: rgb("#ffffff"))
+  let pale = rgb("#eaf6fa")
+  let gold = accent
+  let aqua = accent2
+  let sea = cfg.at("abyss", default: (rgb("#0f425c"), rgb("#0a2f49"), rgb("#071f33"), rgb("#04131f"), rgb("#020b13")))
+  let kicker = cfg.at("kicker", default: "")
+  let edition = cfg.at("edition", default: "")
+  let title = cfg.at("title", default: ())
+  let sub = cfg.at("sub", default: ())
+  let orig = cfg.at("orig", default: "")
+  let author = cfg.at("author", default: ())
+  let role = cfg.at("role", default: "")
+  let author-en = cfg.at("author-en", default: ())
+  let trans = cfg.at("trans", default: "坟头草　译")
+  let footer = cfg.at("footer", default: ())
+  let tags = cfg.at("tags", default: ())
+  let tsize = cfg.at("title-size", default: 44pt)
+  let strip-left = cfg.at("strip-left", default: "声谱 · SPECTROGRAM")
+  let strip-right = cfg.at("strip-right", default: "频率 0–8 kHz")
+  let sans = ("Noto Sans SC", "Arial")
+
+  let art = canvas(length: 1cm, {
+    import "@preview/cetz:0.5.3": draw
+    let ln = draw.line
+    let ci = draw.circle
+    let rc = draw.rect
+    let cm = draw.catmull
+    let ar = draw.arc
+
+    // ---------- background ----------
+    rc((0, 0), (21, 29.7), fill: gradient.linear(
+      (sea.at(0), 0%), (sea.at(1), 26%), (sea.at(2), 52%), (sea.at(3), 80%), (sea.at(4), 100%),
+      angle: 90deg,
+    ), stroke: none)
+    rc((0, 0), (21, 29.7), fill: gradient.radial(
+      (rgb("#5fc3d6").transparentize(72%), 0%), (rgb("#5fc3d6").transparentize(100%), 100%),
+      center: (68%, 4%), radius: 72%,
+    ), stroke: none)
+
+    // ---------- light shafts ----------
+    let shaft(x0, w, dx, ybot, op) = {
+      ln((x0, 29.7), (x0 + w, 29.7), (x0 + w + dx * 0.42, 16.0), (x0 + dx, ybot), close: true,
+         fill: gradient.linear((rgb("#c8f0f6").transparentize(op), 0%), (rgb("#c8f0f6").transparentize(op + 3%), 45%), (rgb("#c8f0f6").transparentize(100%), 100%), angle: 90deg), stroke: none)
+    }
+    shaft(9.0, 1.5, 5.2, 11.6, 92%)
+    shaft(11.7, 0.8, 4.0, 12.6, 91%)
+    shaft(13.6, 2.0, 5.8, 10.8, 93%)
+    shaft(16.2, 1.0, 3.4, 12.0, 92%)
+    shaft(6.6, 1.1, 4.6, 14.0, 93%)
+
+    // ---------- layered translucent depth contours ----------
+    let wave(x, base, amp, ph) = base + amp * (0.62 * calc.sin(x * 0.40 + ph) + 0.26 * calc.sin(x * 0.82 + ph * 1.7) + 0.12 * calc.sin(x * 1.55 + ph * 0.6 + 0.5))
+    let band(base, amp, ph, fillcol, fillop, edgecol, edgeop, thick, echoes: ()) = {
+      let n = 180
+      let pts = range(0, n + 1).map(k => {
+        let x = k * 21.0 / n
+        (x, wave(x, base, amp, ph))
+      })
+      ln((0, 0), ..pts, (21, 0), close: true, fill: fillcol.transparentize(fillop), stroke: none)
+      ln(..pts, stroke: (paint: edgecol.transparentize(edgeop), thickness: thick))
+      for (eo, eop, et) in echoes {
+        let ep = pts.map(p => (p.at(0), p.at(1) - eo + 0.045 * calc.sin(p.at(0) * 1.7 + ph + eo * 9)))
+        ln(..ep, stroke: (paint: edgecol.transparentize(eop), thickness: et))
+      }
+    }
+    band(20.85, 0.34, 0.4, rgb("#63bcd0"), 93%, rgb("#c4edf4"), 70%, 0.65pt, echoes: ((0.26, 85%, 0.4pt), (0.58, 88%, 0.35pt)))
+    band(19.25, 0.44, 2.1, rgb("#3896ad"), 91%, rgb("#9edce9"), 72%, 0.6pt, echoes: ((0.3, 86%, 0.4pt), (0.66, 89%, 0.35pt)))
+    band(17.5, 0.40, 4.0, rgb("#22748e"), 90%, rgb("#8ad2e3"), 74%, 0.55pt, echoes: ((0.32, 87%, 0.38pt), (0.7, 90%, 0.32pt)))
+    band(15.55, 0.48, 5.5, rgb("#1a5e79"), 89%, rgb("#7cc3d6"), 76%, 0.55pt, echoes: ((0.34, 88%, 0.36pt), (0.74, 91%, 0.3pt)))
+    band(13.5, 0.38, 0.9, rgb("#144c65"), 88%, rgb("#6db1c5"), 78%, 0.5pt, echoes: ((0.32, 89%, 0.34pt),))
+    for k in range(2) {
+      let n = 150
+      let pts = range(0, n + 1).map(kk => {
+        let x = kk * 21.0 / n
+        (x, 22.35 - k * 0.42 + 0.16 * calc.sin(x * 0.7 + k) + 0.07 * calc.sin(x * 1.55 + k * 2.0))
+      })
+      ln(..pts, stroke: (paint: aqua.transparentize(80% + k * 8%), thickness: 0.55pt))
+    }
+    // fade to abyss at the bottom for text contrast
+    rc((0, 0), (21, 9.6), fill: gradient.linear((rgb("#010810").transparentize(100%), 0%), (rgb("#010810").transparentize(32%), 62%), (rgb("#010810").transparentize(12%), 100%), angle: 90deg), stroke: none)
+
+    // ---------- plankton / suspended particles ----------
+    let fr(v) = v - calc.floor(v)
+    let rnd(i, salt: 0) = fr(calc.sin(i * 127.1 + salt * 19.37 + 311.7) * 43758.5453)
+    for i in range(150) {
+      let x = 0.3 + rnd(i) * 20.4
+      let y = 8.7 + rnd(i, salt: 1) * 12.9
+      let r = 0.012 + rnd(i, salt: 2) * 0.024
+      let op = 52 + rnd(i, salt: 3) * 38
+      ci((x, y), radius: r, fill: pale.transparentize(op * 1%), stroke: none)
+    }
+    for i in range(26) {
+      let x = 0.4 + rnd(i, salt: 4) * 20.2
+      let y = 9.5 + rnd(i, salt: 5) * 11.8
+      let r = 0.03 + rnd(i, salt: 6) * 0.035
+      ci((x, y), radius: r, fill: aqua.transparentize((55 + rnd(i, salt: 7) * 25) * 1%), stroke: none)
+    }
+
+    // ---------- whale geometry helpers ----------
+    let cubic(segs, n: 14) = {
+      let pts = ()
+      for (p0, c1, c2, p3) in segs {
+        let st = if pts.len() == 0 { 0 } else { 1 }
+        for k in range(st, n + 1) {
+          let tt = k / n
+          let u = 1 - tt
+          let x = u*u*u*p0.at(0) + 3*u*u*tt*c1.at(0) + 3*u*tt*tt*c2.at(0) + tt*tt*tt*p3.at(0)
+          let y = u*u*u*p0.at(1) + 3*u*u*tt*c1.at(1) + 3*u*tt*tt*c2.at(1) + tt*tt*tt*p3.at(1)
+          pts.push((x, y))
+        }
+      }
+      pts
+    }
+
+    // body outline: blunt rorqual head, deep throat, arched back, tapering peduncle
+    let body-segs = (
+      ((0.0, 0.02), (0.05, 0.24), (0.22, 0.36), (0.55, 0.40)),
+      ((0.55, 0.40), (0.90, 0.45), (1.25, 0.50), (1.6, 0.54)),
+      ((1.6, 0.54), (2.05, 0.60), (2.75, 0.92), (3.55, 1.02)),
+      ((3.55, 1.02), (4.1, 1.10), (4.7, 1.16), (5.2, 1.14)),
+      ((5.2, 1.14), (6.0, 1.12), (6.6, 1.04), (7.2, 0.94)),
+      ((7.2, 0.94), (7.9, 0.84), (8.6, 0.72), (9.2, 0.62)),
+      ((9.2, 0.62), (9.9, 0.52), (10.6, 0.36), (11.15, 0.20)),
+      ((11.15, 0.20), (11.36, 0.12), (11.36, -0.06), (11.15, -0.14)),
+      ((11.15, -0.14), (10.6, -0.30), (9.9, -0.42), (9.2, -0.56)),
+      ((9.2, -0.56), (8.6, -0.68), (7.9, -0.80), (7.2, -0.88)),
+      ((7.2, -0.88), (6.4, -0.98), (5.6, -1.16), (4.8, -1.24)),
+      ((4.8, -1.24), (4.2, -1.30), (3.6, -1.28), (3.2, -1.24)),
+      ((3.2, -1.24), (2.6, -1.16), (2.05, -1.02), (1.7, -0.88)),
+      ((1.7, -0.88), (1.3, -0.74), (0.95, -0.56), (0.65, -0.42)),
+      ((0.65, -0.42), (0.36, -0.34), (0.08, -0.20), (0.0, 0.02)),
+    )
+    // broad humpback-like flukes, swept back
+    let flukes-segs = (
+      ((10.68, 0.18), (10.66, 0.30), (10.66, 0.38), (10.68, 0.44)),
+      ((10.68, 0.44), (10.72, 0.58), (10.78, 0.66), (10.85, 0.74)),
+      ((10.85, 0.74), (10.94, 0.86), (11.04, 0.94), (11.18, 1.02)),
+      ((11.18, 1.02), (11.32, 1.12), (11.44, 1.20), (11.62, 1.28)),
+      ((11.62, 1.28), (11.74, 1.36), (11.90, 1.44), (12.08, 1.52)),
+      ((12.08, 1.52), (12.28, 1.60), (12.40, 1.66), (12.52, 1.72)),
+      ((12.52, 1.72), (12.68, 1.78), (12.80, 1.84), (12.90, 1.86)),
+      ((12.90, 1.86), (12.88, 1.80), (12.86, 1.76), (12.82, 1.70)),
+      ((12.82, 1.70), (12.76, 1.64), (12.70, 1.60), (12.64, 1.54)),
+      ((12.64, 1.54), (12.54, 1.46), (12.46, 1.38), (12.38, 1.30)),
+      ((12.38, 1.30), (12.28, 1.20), (12.18, 1.12), (12.10, 1.02)),
+      ((12.10, 1.02), (12.00, 0.94), (11.92, 0.84), (11.86, 0.74)),
+      ((11.86, 0.74), (11.76, 0.66), (11.70, 0.56), (11.68, 0.44)),
+      ((11.68, 0.44), (11.62, 0.34), (11.64, 0.16), (11.68, 0.03)),
+      ((11.68, 0.03), (11.70, -0.06), (11.72, -0.12), (11.76, -0.20)),
+      ((11.76, -0.20), (11.80, -0.30), (11.84, -0.38), (11.90, -0.46)),
+      ((11.90, -0.46), (11.94, -0.56), (12.02, -0.64), (12.08, -0.72)),
+      ((12.08, -0.72), (12.18, -0.84), (12.28, -0.94), (12.38, -1.04)),
+      ((12.38, -1.04), (12.44, -1.12), (12.52, -1.20), (12.60, -1.30)),
+      ((12.60, -1.30), (12.66, -1.38), (12.74, -1.48), (12.82, -1.62)),
+      ((12.82, -1.62), (12.74, -1.62), (12.68, -1.62), (12.60, -1.62)),
+      ((12.60, -1.62), (12.50, -1.60), (12.44, -1.58), (12.36, -1.54)),
+      ((12.36, -1.54), (12.26, -1.50), (12.18, -1.46), (12.08, -1.40)),
+      ((12.08, -1.40), (11.94, -1.34), (11.86, -1.28), (11.72, -1.22)),
+      ((11.72, -1.22), (11.62, -1.16), (11.52, -1.10), (11.36, -1.02)),
+      ((11.36, -1.02), (11.22, -0.94), (11.10, -0.86), (11.0, -0.76)),
+      ((11.0, -0.76), (10.92, -0.68), (10.86, -0.62), (10.82, -0.52)),
+      ((10.82, -0.52), (10.76, -0.44), (10.72, -0.40), (10.70, -0.34)),
+      ((10.70, -0.34), (10.66, -0.26), (10.66, -0.22), (10.68, -0.18)),
+      ((10.68, -0.18), (10.68, -0.06), (10.68, 0.06), (10.68, 0.18)),
+    )
+    let dorsal-segs = (
+      ((7.02, 0.965), (7.08, 1.14), (7.16, 1.32), (7.3, 1.46)),
+      ((7.3, 1.46), (7.4, 1.56), (7.54, 1.64), (7.72, 1.68)),
+      ((7.72, 1.68), (7.66, 1.5), (7.66, 1.32), (7.74, 1.16)),
+      ((7.74, 1.16), (7.82, 1.0), (7.98, 0.88), (8.22, 0.79)),
+      ((8.22, 0.79), (7.9, 0.80), (7.4, 0.88), (7.02, 0.965)),
+    )
+    let pect-segs = (
+      ((2.38, -1.06), (2.66, -1.34), (2.94, -1.64), (3.22, -1.90)),
+      ((3.22, -1.90), (3.56, -2.22), (4.0, -2.50), (4.5, -2.68)),
+      ((4.5, -2.68), (4.88, -2.80), (5.28, -2.84), (5.60, -2.72)),
+      ((5.60, -2.72), (5.66, -2.64), (5.64, -2.54), (5.56, -2.46)),
+      ((5.56, -2.46), (5.28, -2.32), (4.95, -2.16), (4.62, -1.96)),
+      ((4.62, -1.96), (4.24, -1.70), (3.88, -1.40), (3.6, -1.12)),
+      ((3.6, -1.12), (3.52, -1.02), (3.46, -0.97), (3.45, -0.96)),
+      ((3.45, -0.96), (3.1, -0.98), (2.72, -1.02), (2.38, -1.06)),
+    )
+    let rim-segs = (
+      ((0.04, 0.15), (0.12, 0.28), (0.30, 0.37), (0.55, 0.40)),
+      ((0.55, 0.40), (0.90, 0.45), (1.25, 0.50), (1.6, 0.54)),
+      ((1.6, 0.54), (2.05, 0.60), (2.75, 0.92), (3.55, 1.02)),
+      ((3.55, 1.02), (4.1, 1.10), (4.7, 1.16), (5.2, 1.14)),
+      ((5.2, 1.14), (6.0, 1.12), (6.6, 1.04), (7.2, 0.94)),
+      ((7.2, 0.94), (7.9, 0.84), (8.6, 0.72), (9.2, 0.62)),
+      ((9.2, 0.62), (9.8, 0.53), (10.3, 0.42), (10.6, 0.37)),
+    )
+    let rim-pts = cubic(rim-segs, n: 18)
+    let sheen-up = rim-pts
+    let sheen-dn = range(0, rim-pts.len()).map(j => {
+      let i = rim-pts.len() - 1 - j
+      let u = i / (rim-pts.len() - 1)
+      let th = 0.06 + 0.42 * calc.pow(calc.sin(calc.pi * u), 0.8)
+      let p = rim-pts.at(i)
+      (p.at(0), p.at(1) - th)
+    })
+    let sheen-pts = sheen-up + sheen-dn
+
+    let body-pts = cubic(body-segs, n: 14)
+    let belly-raw = cubic(body-segs.slice(7, 15), n: 12)
+    let belly = range(0, belly-raw.len()).map(j => belly-raw.at(belly-raw.len() - 1 - j))
+    let belly-dn = range(0, belly.len()).map(j => {
+      let i = belly.len() - 1 - j
+      let u = i / (belly.len() - 1)
+      let p = belly.at(i)
+      let th = 0.05 + 0.32 * calc.pow(calc.sin(calc.pi * u), 0.8)
+      (p.at(0), p.at(1) + th)
+    })
+    let belly-ribbon = belly + belly-dn
+    let flukes-pts = cubic(flukes-segs, n: 12)
+    let dorsal-pts = cubic(dorsal-segs, n: 10)
+    let pect-pts = cubic(pect-segs, n: 10)
+
+    // ---------- distant whale (depth cue) ----------
+    let ang2 = 5.5deg
+    let (wx2, wy2) = (13.25, 12.6)
+    let t2(lx, ly) = {
+      let c = calc.cos(ang2)
+      let s = calc.sin(ang2)
+      (wx2 + (lx * c - ly * s) * 0.25, wy2 + (lx * s + ly * c) * 0.25)
+    }
+    let d2(pts, ..style) = ln(..pts.map(p => t2(p.at(0), p.at(1))), close: true, ..style)
+    let l2(pts, ..style) = ln(..pts.map(p => t2(p.at(0), p.at(1))), ..style)
+    let fill2 = rgb("#134159")
+    d2(flukes-pts, fill: fill2, stroke: none)
+    d2(dorsal-pts, fill: fill2, stroke: none)
+    d2(body-pts, fill: fill2, stroke: none)
+    d2(pect-pts, fill: fill2, stroke: none)
+    l2(rim-pts, stroke: (paint: rgb("#9fd3e0").transparentize(58%), thickness: 0.45pt))
+
+    // ---------- main whale ----------
+    let ang = 7.0deg
+    let (wx, wy) = (5.70, 14.95)
+    let wt(lx, ly) = {
+      let c = calc.cos(ang)
+      let s = calc.sin(ang)
+      (wx + lx * c - ly * s, wy + lx * s + ly * c)
+    }
+    let wd(pts, ..style) = ln(..pts.map(p => wt(p.at(0), p.at(1))), close: true, ..style)
+    let wl(pts, ..style) = ln(..pts.map(p => wt(p.at(0), p.at(1))), ..style)
+    let wc(pts, ..style) = cm(..pts.map(p => wt(p.at(0), p.at(1))), ..style)
+
+    // sonar / song wavefronts from the head
+    let hc = wt(0.15, 0.0)
+    let sonar(r, span, col, op, thick, dashed: false) = {
+      let st = if dashed { (paint: col.transparentize(op), thickness: thick, dash: (2.2pt, 2.6pt)) } else { (paint: col.transparentize(op), thickness: thick) }
+      ar(hc, start: 180deg - span, stop: 180deg + span, radius: r, stroke: st, anchor: "origin")
+    }
+    sonar(0.62, 34deg, gold, 18%, 1.35pt)
+    sonar(1.02, 42deg, gold.transparentize(25%), 38%, 0.95pt)
+    sonar(1.62, 46deg, aqua, 32%, 0.85pt)
+    sonar(2.28, 42deg, aqua, 46%, 1.0pt)
+    sonar(2.96, 40deg, aqua, 58%, 0.75pt, dashed: true)
+    sonar(3.64, 36deg, aqua, 68%, 0.8pt)
+
+    let body-fill = rgb("#1d566f")
+    let fin-fill = rgb("#184a61")
+    let rim = rgb("#c8ecf4")
+    let rim2 = rgb("#8fd6e8")
+
+    // flukes, body, dorsal, near pectoral fin
+    wd(flukes-pts, fill: body-fill, stroke: none)
+    wd(body-pts, fill: body-fill, stroke: none)
+    wd(belly-ribbon, fill: rgb("#04141f").transparentize(84%), stroke: none)
+    wd(sheen-pts, fill: rgb("#9ad6e4").transparentize(85%), stroke: none)
+    wd(dorsal-pts, fill: body-fill, stroke: none)
+    wd(pect-pts, fill: fin-fill, stroke: none)
+
+    // throat pleats
+    let pleat(pts, op) = wc(pts, stroke: (paint: rim2.transparentize(op), thickness: 0.48pt))
+    pleat(((0.55, -0.30), (0.95, -0.46), (1.45, -0.66), (2.0, -0.84), (2.7, -1.00), (3.4, -1.10), (4.0, -1.14)), 56%)
+    pleat(((0.78, -0.38), (1.18, -0.54), (1.65, -0.73), (2.2, -0.91), (2.9, -1.07), (3.6, -1.17), (4.2, -1.20)), 59%)
+    pleat(((1.02, -0.46), (1.42, -0.62), (1.88, -0.80), (2.4, -0.97), (3.1, -1.12), (3.75, -1.21), (4.3, -1.23)), 62%)
+    pleat(((1.3, -0.56), (1.7, -0.72), (2.12, -0.89), (2.6, -1.05), (3.25, -1.19), (3.85, -1.26), (4.3, -1.26)), 66%)
+    pleat(((1.6, -0.68), (1.98, -0.83), (2.38, -0.99), (2.82, -1.13), (3.35, -1.25), (3.82, -1.28), (4.12, -1.27)), 70%)
+
+    // mouth line + eye
+    wc(((0.02, -0.04), (0.4, -0.2), (0.95, -0.36), (1.5, -0.44), (1.95, -0.38), (2.2, -0.24)),
+       stroke: (paint: rgb("#04141f").transparentize(8%), thickness: 0.8pt))
+    ci(wt(1.98, -0.16), radius: 0.058, fill: rgb("#04141f"), stroke: none)
+    ci(wt(2.0, -0.14), radius: 0.02, fill: gold.lighten(45%), stroke: none)
+
+    // rim highlights
+    wl(rim-pts, stroke: (paint: rim2.transparentize(88%), thickness: 3.4pt))
+    wl(rim-pts, stroke: (paint: rim.transparentize(14%), thickness: 0.95pt))
+    wc(((10.62, 0.37), (10.68, 0.44), (10.85, 0.74), (11.18, 1.02), (11.62, 1.28), (12.08, 1.52), (12.52, 1.72), (12.88, 1.85)), stroke: (paint: rim.transparentize(24%), thickness: 0.85pt))
+    wc(((10.70, -0.24), (10.70, -0.34), (10.82, -0.52), (11.0, -0.76), (11.36, -1.02), (11.72, -1.22), (12.08, -1.40), (12.36, -1.54), (12.68, -1.62)), stroke: (paint: rim.transparentize(36%), thickness: 0.75pt))
+    wl(cubic(dorsal-segs.slice(0, 3), n: 10), stroke: (paint: rim.transparentize(26%), thickness: 0.75pt))
+    wl(cubic(dorsal-segs.slice(2, 5), n: 10), stroke: (paint: rim.transparentize(52%), thickness: 0.5pt))
+    wl(cubic(pect-segs.slice(0, 3), n: 10), stroke: (paint: rim.transparentize(30%), thickness: 0.8pt))
+    let g1 = cubic((((2.8, -1.32), (3.2, -1.78), (3.8, -2.26), (4.6, -2.54)), ((4.6, -2.54), (4.85, -2.64), (5.1, -2.68), (5.3, -2.66))), n: 8)
+    let g2 = cubic((((3.05, -1.38), (3.45, -1.8), (4.0, -2.2), (4.65, -2.44)), ((4.65, -2.44), (4.85, -2.5), (5.05, -2.52), (5.2, -2.52))), n: 8)
+    wl(g1, stroke: (paint: rim2.transparentize(66%), thickness: 0.42pt))
+    wl(g2, stroke: (paint: rim2.transparentize(72%), thickness: 0.38pt))
+
+    // ---------- bubbles ----------
+    let bh = wt(1.72, 0.62)
+    for k in range(13) {
+      let t = k / 12
+      let bx = bh.at(0) + 0.05 + 0.9 * t + 0.16 * calc.sin(k * 1.7)
+      let by = bh.at(1) + 0.25 + 4.4 * t + 0.08 * calc.sin(k * 2.3)
+      let r = 0.045 + 0.085 * t + 0.015 * calc.sin(k * 2.1)
+      ci((bx, by), radius: r, fill: aqua.transparentize((88 + 8 * t) * 1%), stroke: (paint: aqua.transparentize((42 + 38 * t) * 1%), thickness: 0.45pt))
+    }
+    for (k, (bx, by, r)) in ((2.7, 13.4, 0.15), (3.3, 12.7, 0.09), (9.0, 18.3, 0.12), (9.7, 19.2, 0.07), (15.9, 18.9, 0.11), (16.7, 19.8, 0.06), (7.9, 11.9, 0.08), (13.2, 18.4, 0.1)).enumerate() {
+      ci((bx, by), radius: r, fill: aqua.transparentize(90%), stroke: (paint: aqua.transparentize(55%), thickness: 0.5pt))
+    }
+
+    // ---------- spectrogram strip ----------
+    let sx0 = 2.15
+    let sx1 = 18.85
+    let sy0 = 9.55
+    let sy1 = 11.3
+    rc((sx0, sy0), (sx1, sy1), fill: rgb("#03111c").transparentize(22%), stroke: none)
+    for k in range(1, 8) {
+      let gx = sx0 + (sx1 - sx0) * k / 8
+      ln((gx, sy0), (gx, sy1), stroke: (paint: aqua.transparentize(90%), thickness: 0.35pt))
+    }
+    for (k, gy) in (sy0 + 0.55, sy0 + 1.1).enumerate() {
+      ln((sx0, gy), (sx1, gy), stroke: (paint: aqua.transparentize(91%), thickness: 0.3pt))
+    }
+    let nb = 96
+    for k in range(nb) {
+      let u = k / (nb - 1)
+      let x = sx0 + 0.06 + u * (sx1 - sx0 - 0.12)
+      let e = (0.16
+        + 0.62 * calc.exp(-calc.pow((u - 0.20) / 0.085, 2))
+        + 0.88 * calc.exp(-calc.pow((u - 0.43) / 0.13, 2))
+        + 0.48 * calc.exp(-calc.pow((u - 0.62) / 0.07, 2))
+        + 0.70 * calc.exp(-calc.pow((u - 0.80) / 0.10, 2))
+        + 0.045 * calc.sin(u * 55) + 0.03 * calc.sin(u * 101 + 1))
+      e = calc.max(0.06, calc.min(1, e))
+      let h = 0.14 + (sy1 - sy0 - 0.22) * e
+      let mixv = calc.min(1, calc.max(0, (e - 0.45) / 0.5))
+      let col = rgb(
+        int(calc.round(58 + 174 * mixv)),
+        int(calc.round(133 + 43 * mixv)),
+        int(calc.round(158 - 84 * mixv)),
+      )
+      rc((x, sy0 + 0.06), (x + 0.118, sy0 + 0.06 + h), fill: col.transparentize((58 - 26 * mixv) * 1%), stroke: none)
+    }
+    let n = 120
+    let c1 = range(0, n + 1).map(k => {
+      let u = k / n
+      let x = sx0 + 0.35 + u * (sx1 - sx0 - 0.7)
+      let v = 0.10 + 0.66 * calc.pow(u, 1.5) + 0.055 * calc.sin(u * 16 + 0.6) - 0.06 * calc.exp(-calc.pow((u - 0.45) / 0.1, 2))
+      (x, sy0 + 0.2 + v * (sy1 - sy0 - 0.4))
+    })
+    ln(..c1, stroke: (paint: pale.transparentize(25%), thickness: 0.85pt))
+    let c2pts = range(0, n + 1).map(k => {
+      let u = k / n
+      let x = sx0 + 0.35 + u * (sx1 - sx0 - 0.7)
+      let v = 0.34 + 0.58 * calc.pow(u, 1.35) + 0.05 * calc.sin(u * 20 + 1.4) - 0.05 * calc.exp(-calc.pow((u - 0.45) / 0.12, 2))
+      (x, sy0 + 0.2 + v * (sy1 - sy0 - 0.4))
+    })
+    ln(..c2pts, stroke: (paint: aqua.transparentize(38%), thickness: 0.7pt))
+    ln((sx0, sy0), (sx1, sy0), stroke: (paint: aqua.transparentize(55%), thickness: 0.55pt))
+    ln((sx0, sy1), (sx1, sy1), stroke: (paint: aqua.transparentize(72%), thickness: 0.45pt))
+
+    // ---------- frame bars ----------
+    rc((0, 29.49), (21, 29.7), fill: gold, stroke: none)
+    rc((0, 0), (21, 0.13), fill: gold, stroke: none)
+  })
+
+  [
+    #set par(first-line-indent: 0pt, justify: false, leading: 0.5em, spacing: 0.4em)
+    #place(top + left, art)
+
+    // kicker row
+    #if kicker != "" or edition != "" [
+      #place(top + left, dx: 2.15cm, dy: 1.32cm, box(width: 16.7cm)[
+        #grid(columns: (1fr, auto), column-gutter: 10pt,
+          text(font: sans, size: 8.1pt, fill: pale.transparentize(30%), tracking: 0.14em, kicker),
+          if edition != "" { text(font: sans, size: 8.1pt, fill: aqua.transparentize(18%), tracking: 0.16em, edition) } else [],
+        )
+      ])
+    ]
+
+    // title block
+    #place(top + left, dx: 2.15cm, dy: 2.5cm, box(width: 16.7cm)[
+      #set par(leading: 0.52em, spacing: 0.4em)
+      #if title.len() >= 2 [
+        #text(font: _serif, size: 23pt, weight: 600, fill: rgb("#c3e6ef"), tracking: 0.16em)[#title.at(0)]
+        #v(0.36cm)
+        #text(font: _serif, size: tsize, weight: 800, fill: light, tracking: 0.03em)[#title.slice(1).map(l => [#l]).join(linebreak())]
+      ] else if title.len() == 1 [
+        #text(font: _serif, size: tsize, weight: 800, fill: light, tracking: 0.03em)[#title.at(0)]
+      ]
+      #if sub.len() > 0 [
+        #v(0.28cm)
+        #text(font: _serif, size: 16.5pt, weight: 600, fill: aqua.lighten(22%), tracking: 0.06em)[#sub.map(l => [#l]).join(linebreak())]
+      ]
+      #if orig != "" [
+        #v(0.34cm)
+        #text(font: _latin, style: "italic", size: 13.5pt, fill: aqua.transparentize(18%), tracking: 0.015em, orig)
+      ]
+      #v(0.5cm)
+      #line(length: 2.9cm, stroke: 1.5pt + gold)
+    ])
+
+    // spectrogram captions
+    #place(top + left, dx: 2.15cm, dy: 18.02cm, box(width: 8cm)[
+      #text(font: sans, size: 6.5pt, fill: aqua.transparentize(35%), tracking: 0.16em)[#strip-left]
+    ])
+    #place(top + left, dx: 12.85cm, dy: 18.02cm, box(width: 6cm)[
+      #align(right)[#text(font: _latin, size: 6.6pt, fill: pale.transparentize(45%), tracking: 0.05em)[#strip-right]]
+    ])
+
+    // author block
+    #if author.len() > 0 [
+      #place(top + left, dx: 2.15cm, dy: 22.25cm, box(width: 10.6cm)[
+        #line(length: 2.3cm, stroke: 1.4pt + gold)
+        #v(0.52cm)
+        #set par(leading: 0.42em, spacing: 0.34em)
+        #for (i, l) in author.enumerate() [
+          #text(size: 13.4pt, weight: 700, fill: rgb("#f3fafc"))[#l]#if i == author.len() - 1 and role != "" [#h(0.7em)#text(size: 10.4pt, weight: 500, fill: aqua.transparentize(15%))[#role]]#if i < author.len() - 1 [#linebreak()]
+        ]
+        #if author-en.len() > 0 [
+          #v(0.26cm)
+          #text(font: _latin, size: 9.4pt, fill: pale.transparentize(42%), tracking: 0.01em, author-en.map(l => [#l]).join(linebreak()))
+        ]
+        #v(0.32cm)
+        #text(size: 11.2pt, weight: 700, fill: gold, tracking: 0.10em, trans)
+      ])
+    ]
+
+    // tags column
+    #if tags.len() > 0 [
+      #place(top + left, dx: 13.15cm, dy: 22.25cm, rect(width: 0.45pt, height: 3.55cm, fill: aqua.transparentize(72%)))
+      #place(top + left, dx: 13.65cm, dy: 22.3cm, box(width: 5.2cm)[
+        #text(font: sans, size: 7.4pt, weight: 700, fill: gold.transparentize(8%), tracking: 0.2em)[关 键 主 题]
+        #v(0.5cm)
+        #set par(leading: 0.62em, spacing: 0.42em)
+        #for t in tags [
+          #grid(columns: (0.42cm, 1fr), align: (left + horizon, left + horizon),
+            box(width: 0.2cm, height: 1.1pt, fill: aqua.transparentize(25%)),
+            text(size: 9.3pt, fill: pale.transparentize(14%), tracking: 0.04em)[#t],
+          )
+        ]
+      ])
+    ]
+
+    // footer
+    #if footer.len() > 0 [
+      #place(top + left, dx: 2.15cm, dy: 27.02cm, box(width: 16.7cm)[
+        #line(length: 100%, stroke: 0.5pt + pale.transparentize(80%))
+        #v(0.34cm)
+        #set par(leading: 0.55em)
+        #text(font: _latin, size: 8.0pt, fill: pale.transparentize(36%), footer.map(l => [#l]).join(linebreak()))
+      ])
+    ]
+  ]
+}
+
+// ============================================================
 //  Main cover constructor
 // ============================================================
 #let b2cover(cfg) = {
   let layout = cfg.at("layout", default: "dark")
   let motif = cfg.at("motif", default: "network")
+  let art-fn = cfg.at("art-fn", default: none)
   let panel = cfg.at("panel", default: rgb("#14213d"))
   let panel2 = cfg.at("panel2", default: panel.lighten(9%))
   let accent = cfg.at("accent", default: rgb("#e0a458"))
@@ -594,7 +1059,7 @@
         #v(0.9em)
         #line(length: 3.0cm, stroke: 1.7pt + accent)
       ])
-      #place(top + left, dx: 0.8cm, dy: motif-y, box(width: 19.4cm, height: motif-h, align(center + horizon, _art(motif, motif-w, m1, m2, m3))))
+      #place(top + left, dx: 0.8cm, dy: motif-y, box(width: 19.4cm, height: motif-h, align(center + horizon, if art-fn != none { art-fn(motif-w, m1, m2, m3) } else { _art(motif, motif-w, m1, m2, m3) })))
       #place(top + left, dx: 1.9cm, dy: 22.35cm, box(width: 17.2cm)[
         #line(length: 2.3cm, stroke: 1.5pt + accent)
         #v(0.65em)
@@ -648,7 +1113,7 @@
         #v(0.75em)
         #line(length: 2.8cm, stroke: 1.6pt + accent)
       ])
-      #place(top + left, dx: 1.65cm, dy: band-h - mh - 0.48cm, box(width: 17.7cm, height: mh, align(center + horizon, _art(motif, mw, m1, m2, m3))))
+      #place(top + left, dx: 1.65cm, dy: band-h - mh - 0.48cm, box(width: 17.7cm, height: mh, align(center + horizon, if art-fn != none { art-fn(mw, m1, m2, m3) } else { _art(motif, mw, m1, m2, m3) })))
       // authors on light area
       #place(top + left, dx: 1.9cm, dy: band-h + 2.0cm, box(width: 10.9cm)[
         #line(length: 2.3cm, stroke: 1.5pt + accent)
@@ -678,6 +1143,8 @@
         #text(size: 8.2pt, fill: light.transparentize(30%))[#footer.map(l => [#l]).join(linebreak())]
       ])
     ]
+  } else if layout == "abyss" {
+    _abyss_page(cfg)
   } else { // paper
     let tw = 17.0cm
     let tsize = cfg.at("title-size", default: _fit-title(title, 16.6cm, 43pt, 29pt))
@@ -714,7 +1181,7 @@
       // colour visual panel
       #place(top + left, dx: 1.9cm, dy: panel-y, rect(width: 17.2cm, height: panel-h, fill: gradient.linear(panel, panel2, angle: 150deg)))
       #place(top + left, dx: 1.9cm, dy: panel-y + panel-h - 0.2cm, rect(width: 17.2cm, height: 0.2cm, fill: accent))
-      #place(top + left, dx: 2.5cm, dy: panel-y + 0.5cm, box(width: 16.0cm, height: panel-h - 1.1cm, align(center + horizon, _art(motif, mw, m1, m2, m3))))
+      #place(top + left, dx: 2.5cm, dy: panel-y + 0.5cm, box(width: 16.0cm, height: panel-h - 1.1cm, align(center + horizon, if art-fn != none { art-fn(mw, m1, m2, m3) } else { _art(motif, mw, m1, m2, m3) })))
       // authors
       #place(top + left, dx: 1.9cm, dy: panel-y + panel-h + 1.35cm, box(width: 17.2cm)[
         #grid(columns: (auto, 10pt, 1fr), align: top,

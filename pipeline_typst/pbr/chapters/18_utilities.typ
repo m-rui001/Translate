@@ -805,7 +805,7 @@ float rootDiscrim = std::sqrt(discrim);
 
 其中
 
-#align(center)[$ q = cases(- frac(1, 2) (b - sqrt(b^(2) - 4 a c)) & b < 0 ,, - frac(1, 2) (b + sqrt(b^(2) - 4 a c)) & "否则" .) $]
+#align(center)[$ q = cases(- frac(1, 2) (b - sqrt(b^(2) - 4 a c)) & b < 0 , - frac(1, 2) (b + sqrt(b^(2) - 4 a c)) & "否则" .) $]
 
 实现中使用 #raw("pstd::copysign()") 代替对 $b$ 条件的 #raw("if") 测试，将判别式平方根的符号设为与 $b$ 相同，二者是等价的。这一微优化对 #raw("pbrt") 的性能没有实质影响，但这是一个值得了解的技巧。
 

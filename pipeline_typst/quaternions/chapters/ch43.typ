@@ -11,90 +11,90 @@
 
 #eqn("43.1.1")[$SL_2(ZZ) slash H^2 arrow.l.r { "复椭圆曲线的同构类" }; quad SL_2(ZZ) tau mapsto [E_tau]$]
 
-是双射。此外，我们有一个双全纯映射 $j: SL_2(ZZ) slash H^2 arrow.r CC$；也就是说，两个复椭圆曲线同构，当且仅当它们有相同的 $j$-不变量。我们通过加入尖点 $infinity$，将其紧化为 $X := SL_2(ZZ) slash H^2_*$。"
+是双射。此外，我们有一个双全纯映射 $j: SL_2(ZZ) slash H^2 arrow.r CC$；也就是说，两个复椭圆曲线同构，当且仅当它们有相同的 $j$-不变量。我们通过加入尖点 $infinity$，将其紧化为 $X := SL_2(ZZ) slash H^2_*$。
 
-"如第"38.1"节所述""，""我们由此寻求对" (43.1.1) "的推广""，""以四元数代数替换" $B = M_2(QQ)$"。""为此""，""设" $B$ "是判别式为" $D$ "的" $QQ$ "上的不定四元数代数""，""设" $O subset B$ "是一个极大序""，""并设"
+如第38.1节所述，我们由此寻求对 (43.1.1) 的推广，以四元数代数替换 $B = M_2(QQ)$。为此，设 $B$ 是判别式为 $D$ 的 $QQ$ 上的不定四元数代数，设 $O subset B$ 是一个极大序，并设
 
 $ iota_infinity: B -> B tensor_(QQ) RR tilde.eq M_2(RR) $
 
-"为一个嵌入"（"具体而言""，""可以取" (38.1.1)）"。""由强逼近定理""，""序" $O$ "在" $B$ "中共轭意义下唯一""；""同样""，""嵌入" $iota_infinity$ "在" $M_2(RR)$ "中共轭意义下唯一""，""因此这些选择无关紧要""。""令"
+为一个嵌入（具体而言，可以取 (38.1.1)）。由强逼近定理，序 $O$ 在 $B$ 中共轭意义下唯一；同样，嵌入 $iota_infinity$ 在 $M_2(RR)$ 中共轭意义下唯一，因此这些选择无关紧要。令
 
 $ Gamma_1(O) := iota_infinity(O^1) / {+-1} subset.eq PSL_2(RR). $
 
-"当" $B ne M_2(QQ)$ "时""，""商空间" $Gamma_1(O) slash H^2$ "是紧的""；""为统一记号""，""定义"
+当 $B ne M_2(QQ)$ 时，商空间 $Gamma_1(O) slash H^2$ 是紧的；为统一记号，定义
 
 $ X_1 := Gamma_1(O) slash H^2(*) , $
 
-"其中""，""按" $D = 1$ "或" $D > 1$"，"$H^2(*) = H^2_*$ "或" $H^2$"。""于是" $X_1$ "是一个良好的"（"紧的"）"复一维轨形""。"
+其中，按 $D = 1$ 或 $D > 1$，$H^2(*) = H^2_*$ 或 $H^2$。于是 $X_1$ 是一个良好的（紧的）复一维轨形。
 
-"接下来我们可以问""："$X_1$ "参数化什么""？""粗略地说""，"$X_1$ "参数化具有" $O$ "作用的复阿贝尔曲面""。""这个对应本身和椭圆曲线的情形" (43.1.1) "一样简洁""。""对点" $tau in H^2$"，""我们关联"
+接下来我们可以问：$X_1$ 参数化什么？粗略地说，$X_1$ 参数化具有 $O$ 作用的复阿贝尔曲面。这个对应本身和椭圆曲线的情形 (43.1.1) 一样简洁。对点 $tau in H^2$，我们关联
 
 #eqn("43.1.2")[$Lambda_tau := iota_infinity(O) mat(tau; 1) subset CC^2, quad A_tau := CC^2 / Lambda_tau, quad iota_tau := iota_infinity: O -> End(A_tau)$]
 
-"于是" $A_tau$ "是一个二维复环面""，""而" $iota_tau$ "是一个单射环同态""，""由此得到" $O$ "对" $A_tau$ "的端同态作用""。"
+于是 $A_tau$ 是一个二维复环面，而 $iota_tau$ 是一个单射环同态，由此得到 $O$ 对 $A_tau$ 的端同态作用。
 
-"不过""，""要使这一说法完全严谨""，""还需要处理若干技术问题""。""我们将在第"43.4"节简要回顾复阿贝尔簇理论""。""一个基本事实是""，""并非每个复环面都有足够多的亚纯函数""，""能够使其成为嵌入射影空间中的复阿贝尔簇""。""我们需要一个由黎曼形式给出的极化""，""而最简单的极化是主极化""。"（"可以把这种刚性化理解为亏格" $1$ "曲线与椭圆曲线之间的差别""：""后者带有一个指定点""。"）"主极化在端同态环上定义一个正对合""，""称为罗萨蒂对合""。"
+不过，要使这一说法完全严谨，还需要处理若干技术问题。我们将在第43.4节简要回顾复阿贝尔簇理论。一个基本事实是，并非每个复环面都有足够多的亚纯函数，能够使其成为嵌入射影空间中的复阿贝尔簇。我们需要一个由黎曼形式给出的极化，而最简单的极化是主极化。（可以把这种刚性化理解为亏格 $1$ 曲线与椭圆曲线之间的差别：后者带有一个指定点。）主极化在端同态环上定义一个正对合，称为罗萨蒂对合。
 
-"在四元数序上""，""这种刚性化对应于如下结构""："$O$ "上的主极化是一个元素" $mu in O$"，""满足" $mu^2 + D = 0$"。""每个"（"极大"）"序都有主极化""，""而对合" $alpha mapsto alpha^* = mu^(-1) alpha mu$ "是" $O$ "上的正对合""。""一个带主极化的复阿贝尔曲面" $A$ "上由" $(O, mu)$ "给出的四元数乘法"（Q M）"结构""，""是一个单射环同态" $O -> End(A)$"，""它保持" $B$ "与" $End(A)_QQ$ "上的正对合""。"
+在四元数序上，这种刚性化对应于如下结构：$O$ 上的主极化是一个元素 $mu in O$，满足 $mu^2 + D = 0$。每个（极大）序都有主极化，而对合 $alpha mapsto alpha^* = mu^(-1) alpha mu$ 是 $O$ 上的正对合。一个带主极化的复阿贝尔曲面 $A$ 上由 $(O, mu)$ 给出的四元数乘法（Q M）结构，是一个单射环同态 $O -> End(A)$，它保持 $B$ 与 $End(A)_QQ$ 上的正对合。
 
-"令人欣喜的是""，""按" (43.1.2) "定义的" $A_tau$"，""通过" $mu$ "带有一个主极化""，""因而带有由" $(O, mu)$ "给出的" Q M"。""换言之""，"Q M "结构的选择确定了一个典范主极化""；""但它也带来有限数量的附加信息""，""因为一个带主极化的阿贝尔曲面通常会有不止一种" Q M "结构""。""在许多情形下""，""这些结构可以用阿特金"–"莱纳群来理解""："
+令人欣喜的是，按 (43.1.2) 定义的 $A_tau$，通过 $mu$ 带有一个主极化，因而带有由 $(O, mu)$ 给出的 Q M。换言之，Q M 结构的选择确定了一个典范主极化；但它也带来有限数量的附加信息，因为一个带主极化的阿贝尔曲面通常会有不止一种 Q M 结构。在许多情形下，这些结构可以用阿特金–莱纳群来理解：
 
-$ A L(O) = N_(B^times)(O) / QQ^times O^times tilde.eq p r o d_(p|D) ZZ/2ZZ $
+$ A L(O) = N_(B^times)(O) / QQ^times O^times tilde.eq product_(p|D) ZZ/2ZZ $
 
-"它通过自同构作用于" $X_1$"。"
+它通过自同构作用于 $X_1$。
 
-"无论如何""，""本章的主要结果"（"主定理" 43.6.14）"是""，""这个对应是双射""。"
+无论如何，本章的主要结果（主定理 43.6.14）是，这个对应是双射。
 
 #thm("43.1.4", title: ["主定理"])[$
 Gamma_1(O) slash H^2 arrow.l.r { (A, iota) text("：带主极化的复阿贝尔曲面") \ text("，具有由") (O, mu) text("给出的 QM，同构意义下") };
 quad Gamma_1(O) tau mapsto (A_tau, iota_tau)
 $]
 
-"这个主定理推广了" (43.1.1)"：""确实""，""我们可以取" $B = M_2(QQ) supset O = M_2(ZZ)$ "以及" $mu = mat(0, 1; 1, 0)$"，""于是得到" $A_tau tilde.eq E_tau^2$"，""作为带主极化的阿贝尔曲面""。"
+这个主定理推广了 (43.1.1)：确实，我们可以取 $B = M_2(QQ) supset O = M_2(ZZ)$ 以及 $mu = mat(0, 1; 1, 0)$，于是得到 $A_tau tilde.eq E_tau^2$，作为带主极化的阿贝尔曲面。
 
-"这一理论更引人入胜的一点是""，""阿贝尔曲面可通过阿贝尔"–"雅可比映射自然地作为亏格" $2$ "曲线的雅可比簇出现""；""这也是本理论许多内容的动机""，""因此我们将在第"43.3"节从这里开始""。""特别地""，""有一些称为伊古萨不变量的函数""，""它们类似椭圆曲线的" $j$-"函数""，""记录带主极化阿贝尔曲面的同构类""。"
+这一理论更引人入胜的一点是，阿贝尔曲面可通过阿贝尔–雅可比映射自然地作为亏格 $2$ 曲线的雅可比簇出现；这也是本理论许多内容的动机，因此我们将在第43.3节从这里开始。特别地，有一些称为伊古萨不变量的函数，它们类似椭圆曲线的 $j$-函数，记录带主极化阿贝尔曲面的同构类。
 
-*43.1.6.* "接下来""，""我们像对经典模群那样定义模形式""。""令" $k in 2ZZ_(>=0)$"。""若映射" $f: H^2 -> CC$ "满足下式""，""则称它在" $Gamma = Gamma_1(O)$ "下权" $k$ "不变""："
+*43.1.6.* 接下来，我们像对经典模群那样定义模形式。令 $k in 2ZZ_(>=0)$。若映射 $f: H^2 -> CC$ 满足下式，则称它在 $Gamma = Gamma_1(O)$ 下权 $k$ 不变：
 
 #eqn("43.1.7")[$f(gamma z) = (c z + d)^k f(z) quad "对所有" gamma = mat(a, b; c, d) in Gamma$]
 
-$Gamma$ "的一个权" $k$ "模形式""，""是一个全纯函数" $f: H^2 -> CC$"，""它权" $k$ "不变""，""并且当" $Gamma = PSL_2(ZZ)$ "时在" $infinity$ "处全纯""。""令" $M_k(Gamma)$ "为" $Gamma$ "的模形式构成的" $CC$-"向量空间""。""那么" $M_k(Gamma)$ "是有限维" $CC$-"向量空间""；""利用与命题" 40.3.4 "证明中类似的围道积分""，""可以用" $k$ "和" $Gamma$ "的签名表示" $dim_CC M_k(Gamma)$"。""并且"
+$Gamma$ 的一个权 $k$ 模形式，是一个全纯函数 $f: H^2 -> CC$，它权 $k$ 不变，并且当 $Gamma = PSL_2(ZZ)$ 时在 $infinity$ 处全纯。令 $M_k(Gamma)$ 为 $Gamma$ 的模形式构成的 $CC$-向量空间。那么 $M_k(Gamma)$ 是有限维 $CC$-向量空间；利用与命题 40.3.4 证明中类似的围道积分，可以用 $k$ 和 $Gamma$ 的签名表示 $dim_CC M_k(Gamma)$。并且
 
 #eqn("43.1.8")[$M(Gamma) := sum_(k in 2ZZ_(>=0)) M_k(Gamma)$]
 
-"在乘法下具有分次" $CC$-"代数结构""。"（"当" $D > 1$ "时没有尖点""，""因此所有模形式都自动是尖点形式""。"）
+在乘法下具有分次 $CC$-代数结构。（当 $D > 1$ 时没有尖点，因此所有模形式都自动是尖点形式。）
 
-"本书若从这里开始""，""以此为核心展开""，""也完全合理""。""在本章中""，""我们将尽力以尽可能完整""、""自成一体的方式处理复解析理论""；""但这实际上只是这一丰富""、""深刻而复杂的学科的开端""，""它值得专门写成一本书""。""例如""，""下面的结果就很基础""。"
+本书若从这里开始，以此为核心展开，也完全合理。在本章中，我们将尽力以尽可能完整、自成一体的方式处理复解析理论；但这实际上只是这一丰富、深刻而复杂的学科的开端，它值得专门写成一本书。例如，下面的结果就很基础。
 
-#thm("43.1.9", title: ["岛村定理" [S h i 67, p. 58] ])["存在一条定义在" $QQ$ "上的射影非奇异曲线" $X_1$"，""以及一个双全纯映射"
+#thm("43.1.9", title: ["岛村定理" [S h i 67, p. 58] ])[存在一条定义在 $QQ$ 上的射影非奇异曲线 $X_1$，以及一个双全纯映射
 $ quad phi: Gamma_1(O) slash H^2 tilde.eq X_1(CC). $]
 
-$X_1$ "上的曲线结构粗略表示从" $QQ$ "上的概形到集合的函子""，""其函子值是经过适当定义的" Q M "阿贝尔概形的同构类""。""此外""，""映射" $phi$ "保持某些特殊点的定义域与伽罗瓦作用""；""这些特殊点称为" $Gamma_1(O) slash H^2$ "上的" C M "点""，""它们是满足" $QQ(nu)$ "为虚二次域的元素" $nu in B^times$ "的不动点""。""因此""，""曲线" $X_1$ "是典范的""，""在同构意义下由此唯一确定""，""故称为典范模型""。""我们将在下一节通过一个例子展示这一结果的一些侧面""，""并在第"43.8"节作更一般的讨论""。"
+$X_1$ 上的曲线结构粗略表示从 $QQ$ 上的概形到集合的函子，其函子值是经过适当定义的 Q M 阿贝尔概形的同构类。此外，映射 $phi$ 保持某些特殊点的定义域与伽罗瓦作用；这些特殊点称为 $Gamma_1(O) slash H^2$ 上的 C M 点，它们是满足 $QQ(nu)$ 为虚二次域的元素 $nu in B^times$ 的不动点。因此，曲线 $X_1$ 是典范的，在同构意义下由此唯一确定，故称为典范模型。我们将在下一节通过一个例子展示这一结果的一些侧面，并在第43.8节作更一般的讨论。
 
-== 43.2　"判别式为" 6 "的" Q M
+== 43.2　判别式为 6 的 Q M
 
-"在开始一般性论述之前""，""为了具体起见""，""本节先考察一个说明性例子""；""它也格外重要""，""广为研究""，""深受四元数论研究者喜爱""，""更多参考资料见注" 43.2.21"。"
+在开始一般性论述之前，为了具体起见，本节先考察一个说明性例子；它也格外重要，广为研究，深受四元数论研究者喜爱，更多参考资料见注 43.2.21。
 
-"令" $B = (-1, 3)_(QQ)$ "为判别式" $6$ "的四元数代数""，""我们已在第"37.8–37.9"节研究过它""。""如" 37.8.12 "所述""，""我们有一个极大序"
+令 $B = (-1, 3)_(QQ)$ 为判别式 $6$ 的四元数代数，我们已在第37.8–37.9节研究过它。如 37.8.12 所述，我们有一个极大序
 
 $ O = ZZ oplus ZZ i oplus ZZ j oplus ZZ k, quad k = (1 + i + j + i j)/2 $
 
-"并且" $k^2 - k - 1 = 0$"；""还有一个嵌入"
+并且 $k^2 - k - 1 = 0$；还有一个嵌入
 
 $ iota_infinity: B -> M_2(RR), quad i, j mapsto mat(0, -1; 1, 0), mat(sqrt(3), 0; 0, -sqrt(3)). $
 
-"令" $Gamma_1 = iota_infinity(O^1)/{+-1} subset.eq PSL_2(RR)$"，""并令" $X_1 = Gamma_1 slash H^2$"。""我们在" 37.9.4 "中计算了" $Gamma_1$ "的一个紧致狄利克雷基本域" $◊$"，""其面积" $mu(◊) = 2 pi/3$"。""此外""，""我们在" 37.9.10 "中明确看到"（"并且也可由例" 39.4.21 "中的公式得到"）"，"$Gamma_1$ "的签名为" $(0; 2, 2, 3, 3)$"；""也就是说""，"$X_1$ "的拓扑亏格" $g = 0$"，""并有四个锥点""："$◊$ "中的两点" $z_2, z'_2$ "的稳定子阶为" $2$"，""两点" $z_3, z'_3$ "的稳定子阶为" $3$"。"
+令 $Gamma_1 = iota_infinity(O^1)/{+-1} subset.eq PSL_2(RR)$，并令 $X_1 = Gamma_1 slash H^2$。我们在 37.9.4 中计算了 $Gamma_1$ 的一个紧致狄利克雷基本域 $◊$，其面积 $mu(◊) = 2 pi/3$。此外，我们在 37.9.10 中明确看到（并且也可由例 39.4.21 中的公式得到），$Gamma_1$ 的签名为 $(0; 2, 2, 3, 3)$；也就是说，$X_1$ 的拓扑亏格 $g = 0$，并有四个锥点：$◊$ 中的两点 $z_2, z'_2$ 的稳定子阶为 $2$，两点 $z_3, z'_3$ 的稳定子阶为 $3$。
 
-"如同第"40"章""，""为了给出" $X_1$ "的一个模型""，""我们寻求模形式""；""下面将描述"（"偶权"）"模形式" (43.1.8) "的完整分次环""。""我们将用到以下关键命题""。"
+如同第40章，为了给出 $X_1$ 的一个模型，我们寻求模形式；下面将描述（偶权）模形式 (43.1.8) 的完整分次环。我们将用到以下关键命题。
 
 #prop("43.2.1")[
-"以下陈述成立""。"
+以下陈述成立。
 
-(a) "设" $f: H^2 -> CC$ "是" $Gamma_1$ "上一个非零的权" $k$ "亚纯模形式""。""那么"
+(a) 设 $f: H^2 -> CC$ 是 $Gamma_1$ 上一个非零的权 $k$ 亚纯模形式。那么
 
 $ sum_(Gamma_1 z in Gamma_1 slash H^2) ord_z(f) / op("Stab")_(Gamma_1)(z) = k/6. $
 
-(b) "我们有"
+(b) 我们有
 
 $ dim_CC M_k(Gamma_1) = cases(1 & "若" k = 0, 0 & "若" k = 2, 1 - k + 2 floor(k/4) + 2 floor(k/3) & "若" k >= 4). $
 ]
@@ -449,7 +449,7 @@ $ E: M times M arrow.r bb(Z) 。$
 则 $M$ 存在一个基，使得 $E$ 在此基下的矩阵为
 $ [E] = mat(0, D; -D, 0) $
 其中 $D = d i a g(d_1, ..., d_g)$ 是对角矩阵，对角元 $d_i in bb(Z)_(ge 0)$，且
-$ d_1 mid d_2 mid dots mid d_g 。$
+$ d_1 divides d_2 divides dots divides d_g 。$
 当所有 $d_i > 0$ 时（等价地，$E$ 非退化），整数 $d_1, ..., d_g$ 由 $E$ 唯一确定，称为 $E$ 的初等因子。
 
 #defn("43.4.16")[
@@ -473,7 +473,7 @@ $ A = A_1 times A_2 = V/Lambda ，$
 $ V = V_1 oplus V_2 $
 且
 $ Lambda = Lambda_1 oplus Lambda_2 subset.eq V_1 oplus V_2 = V 。$
-则 $A$ 可以装备乘积极化 $E = E_1 b o x t i m e s E_2$，其定义为
+则 $A$ 可以装备乘积极化 $E = E_1 b o x times E_2$，其定义为
 $ E(x_1 + x_2, y_1 + y_2)
   = E_1(x_1,y_1) + E_2(x_2,y_2) $。
 如果 $E_1,E_2$ 是主黎曼形式，则乘积形式 $E$ 也是主黎曼形式。
@@ -494,26 +494,26 @@ $ V^* times V arrow.r bb(R), quad (f,x) mapsto I m f(x) $
 是非退化的，因此
 $ Lambda^* := \{ f in V^*: I m f(Lambda) subset.eq bb(Z) \} $
 是 $V^*$ 中的一个格，称为 $Lambda$ 的对偶格；商
-$ A^v e e := V^* slash Lambda^* $
+$ A^vee := V^* slash Lambda^* $
 是一个复环面。二重反对偶性与非退化性给出典范同构
 $ (V^*)^* tilde.eq V ，$
 从而得到典范同构
-$ (A^v e e)^v e e tilde.eq A 。$
+$ (A^vee)^vee tilde.eq A 。$
 
-现在设 $A$ 带有极化，$E$ 是 $(V,Lambda)$ 的黎曼形式，并令 $H$ 为相伴的厄米形式 (43.4.12)。于是二重对偶性在 $(V^*,Lambda^*)$ 上诱导出一个黎曼形式 $E^*$，因此 $A^v e e$ 是带极化的阿贝尔簇。我们有一个 $bb(C)$-线性映射
+现在设 $A$ 带有极化，$E$ 是 $(V,Lambda)$ 的黎曼形式，并令 $H$ 为相伴的厄米形式 (43.4.12)。于是二重对偶性在 $(V^*,Lambda^*)$ 上诱导出一个黎曼形式 $E^*$，因此 $A^vee$ 是带极化的阿贝尔簇。我们有一个 $bb(C)$-线性映射
 #eqn("43.4.20")[$lambda: V arrow.r V^*, quad x mapsto H(x,-)$]
 并且满足 $lambda(Lambda) subset.eq Lambda^*$。由于该形式非退化，诱导的同态
-$ lambda: A arrow.r A^v e e $
+$ lambda: A arrow.r A^vee $
 是带极化阿贝尔簇之间的一个等ogeny。等ogeny $lambda$ 的次数等于 $E$ 的初等因子的乘积
 $ d_1 cdot ... cdot d_g ，$
 所以特别地，当 $E$ 为主黎曼形式时，$lambda$ 是主极化阿贝尔簇之间的同构。
 
 *43.4.21.* 设 $A = V/Lambda$ 是带主极化的复阿贝尔簇，黎曼形式为 $E$。设
-$ phi: A arrow.r A^v e e $
+$ phi: A arrow.r A^vee $
 是由 (43.4.20) 诱导的带主极化阿贝尔簇之间的同构。则我们定义与 $E$（或 $phi$）相伴的 Rosati 对合为
-#eqn("43.4.22")[$dagger: End(A) arrow.r End(A), quad alpha mapsto alpha^dagger = phi^(-1) alpha^v e e phi$]
+#eqn("43.4.22")[$dagger: End(A) arrow.r End(A), quad alpha mapsto alpha^dagger = phi^(-1) alpha^vee phi$]
 其中
-$ alpha^v e e: A^v e e arrow.r A^v e e $
+$ alpha^vee: A^vee arrow.r A^vee $
 是由拉回诱导的等ogeny。Rosati 对合由下列条件唯一确定：
 #eqn("43.4.23")[$E(x, alpha y) = E(alpha^dagger x,y)$]
 对所有 $x,y in Lambda$ 成立。
@@ -662,9 +662,9 @@ $(I_2 : I_4 : I_6 : I_10)(tau) = (I_2 : I_4 : I_6 : I_10)(tau') in bb(P)(2, 4, 6
 
 *43.6.6.* 每个 $O$ 都有一个主极化。事实上，根据分裂／嵌入的局部—整体原理（命题 14.6.7），域 $K = bb(Q)(sqrt(-D))$ 可嵌入 $B$，因为对所有 $p | D$，$K_p = bb(Q)_p(sqrt(-D))$ 都是一个域。因此存在 $mu' in B$，满足 $(mu')^2 + D = 0$；并且对某个极大序 $O'$ 有 $mu' in O'$。但根据强逼近的一个推论（定理 28.2.11），$O$ 与 $O'$ 共轭，所以存在一个共轭元素 $mu in O$，仍满足 $mu^2 + D = 0$。（根据最优嵌入理论，这也可由例 30.7.5 直接推出；该例计算了最优嵌入 $bb(Z)_K arrow.r O$ 的 $O^times$-等价类数。）
 
-#lem("43.6.7")[设 $mu$ 是 $O$ 上的主极化。则 $mu in D O^s h a r p$，即 $trd(mu O) subset.eq D bb(Z)$。]
+#lem("43.6.7")[设 $mu$ 是 $O$ 上的主极化。则 $mu in D O^sharp$，即 $trd(mu O) subset.eq D bb(Z)$。]
 
-*证明.* 我们可以在局部验证所需的等式。若 $p not| D$，则 $mu in O_p^times$，并且 $trd(mu O_p)=trd(O_p)=bb(Z)_p$。否则，若 $p | D$，则由习题 23.4，$mu$ 生成正规化子群 $N_(B_p^times)(O_p)/(bb(Q)_p^times O_p^times)$，于是 $trd(mu O_p) subset.eq p bb(Z)_p$，即得所需结论。□
+*证明.* 我们可以在局部验证所需的等式。若 $p nmid D$，则 $mu in O_p^times$，并且 $trd(mu O_p)=trd(O_p)=bb(Z)_p$。否则，若 $p | D$，则由习题 23.4，$mu$ 生成正规化子群 $N_(B_p^times)(O_p)/(bb(Q)_p^times O_p^times)$，于是 $trd(mu O_p) subset.eq p bb(Z)_p$，即得所需结论。□
 
 对于一个主极化序 $(O,mu)$，定义正对合
 $*: B arrow.r B$
@@ -714,25 +714,25 @@ $Lambda_tau := iota_infinity(O) mat(tau; 1) subset C^2.$
 $trd(iota_infinity(mu) x overline(x)) = nrd(x) trd(mu) = 0.$
 
 令
-$v a r r h o = frac(1, I m tau) mat(R e tau, -abs(tau)^2; 1, -R e tau) in M_2(R).$
+$rho.alt = frac(1, I m tau) mat(R e tau, -abs(tau)^2; 1, -R e tau) in M_2(R).$
 则
-$det(v a r r h o) = frac(-(R e tau)^2 + abs(tau)^2, (I m tau)^2) = 1,$
-故 $v a r r h o in SL_2(R)$，并且
-#eqn("43.6.17")[$v a r r h o mat(tau; 1) = frac(1, I m tau) mat(tau R e tau - abs(tau)^2; tau - R e tau) = mat(i R e tau - I m tau; i) = i mat(tau; 1).$]
+$det(rho.alt) = frac(-(R e tau)^2 + abs(tau)^2, (I m tau)^2) = 1,$
+故 $rho.alt in SL_2(R)$，并且
+#eqn("43.6.17")[$rho.alt mat(tau; 1) = frac(1, I m tau) mat(tau R e tau - abs(tau)^2; tau - R e tau) = mat(i R e tau - I m tau; i) = i mat(tau; 1).$]
 
 因此，对所有 $x,y in iota_infinity(O)$，
-#eqn("43.6.18")[$E(i x mat(tau;1), i y mat(tau;1)) = E(x v a r r h o mat(tau;1), y v a r r h o mat(tau;1)) backslash &= trd(iota_infinity(mu)(x v a r r h o) overline(y v a r r h o)) = trd(iota_infinity(mu)x v a r r h o overline(v a r r h o) overline(y)) backslash &= trd(iota_infinity(mu)x overline(y)) = E(x mat(tau;1), y mat(tau;1)).$]
+#eqn("43.6.18")[$E(i x mat(tau;1), i y mat(tau;1)) = E(x rho.alt mat(tau;1), y rho.alt mat(tau;1)) backslash &= trd(iota_infinity(mu)(x rho.alt) overline(y rho.alt)) = trd(iota_infinity(mu)x rho.alt overline(rho.alt) overline(y)) backslash &= trd(iota_infinity(mu)x overline(y)) = E(x mat(tau;1), y mat(tau;1)).$]
 
 现在证明 $(x,y) |arrow.r E_R(i x,y)$ 是 $V$ 上对称的正定 $R$-双线性形式。只需对 $x,y in iota_infinity(O)$ 验证。为使计算简洁，以下将 $iota_infinity(mu)$ 简记为 $mu$。沿用前面的记号，先证明对称性：
-#eqn("43.6.19")[$E(i x mat(tau;1), y mat(tau;1)) = trd(mu(x v a r r h o) overline(y)) = trd(overline(y) mu(x v a r r h o)) backslash &= trd(mu(y v a r r h o) overline(x)) = E(i y mat(tau;1), x mat(tau;1)),$]
-这里用到了 $overline(mu)=-mu$ 且 $overline(v a r r h o)=-v a r r h o$，因为它们的迹为零。
+#eqn("43.6.19")[$E(i x mat(tau;1), y mat(tau;1)) = trd(mu(x rho.alt) overline(y)) = trd(overline(y) mu(x rho.alt)) backslash &= trd(mu(y rho.alt) overline(x)) = E(i y mat(tau;1), x mat(tau;1)),$]
+这里用到了 $overline(mu)=-mu$ 且 $overline(rho.alt)=-rho.alt$，因为它们的迹为零。
 
-为证明正定性，我们将 $v a r r h o$ 换成关于 $mu$ 的表达式，以简化计算，然后应用正定性。由于 $mu^2=-D$，令 $mu_1=mu/sqrt(D)$，其中 $D in R_(>0)$，则 $mu_1^2=-1$。又因为 $v a r r h o^2=-1$，存在 $delta in GL_2(R)$ 使得 $delta^(-1) mu_1 delta=v a r r h o$。由
+为证明正定性，我们将 $rho.alt$ 换成关于 $mu$ 的表达式，以简化计算，然后应用正定性。由于 $mu^2=-D$，令 $mu_1=mu/sqrt(D)$，其中 $D in R_(>0)$，则 $mu_1^2=-1$。又因为 $rho.alt^2=-1$，存在 $delta in GL_2(R)$ 使得 $delta^(-1) mu_1 delta=rho.alt$。由
 $mu_1 = overline(mu_1) = sqrt(D) mu^(-1)$
 可得
-#eqn("43.6.20")[$v a r r h o = delta mu_1 delta^(-1) = delta(sqrt(D) mu^(-1)) delta^(-1) = frac(sqrt(D), nrd(delta)) delta mu^(-1) overline(delta).$]
+#eqn("43.6.20")[$rho.alt = delta mu_1 delta^(-1) = delta(sqrt(D) mu^(-1)) delta^(-1) = frac(sqrt(D), nrd(delta)) delta mu^(-1) overline(delta).$]
 于是
-#eqn("43.6.21")[$E(i x mat(tau;1), x mat(tau;1)) = trd(mu(x v a r r h o) overline(x)) = -trd(mu x v a r r h o overline(x)) backslash &= -frac(sqrt(D), nrd(delta)) trd(mu x delta mu^(-1) overline(delta) overline(x)).$]
+#eqn("43.6.21")[$E(i x mat(tau;1), x mat(tau;1)) = trd(mu(x rho.alt) overline(x)) = -trd(mu x rho.alt overline(x)) backslash &= -frac(sqrt(D), nrd(delta)) trd(mu x delta mu^(-1) overline(delta) overline(x)).$]
 这个表达式看起来或许更复杂，但现在我们利用 $*$ 的正定性，并将其应用于 $x delta$：
 $trd((x delta)(x delta)^*) = trd(x delta mu^(-1) overline(delta) overline(x) mu) = trd(mu x delta mu^(-1) overline(delta) overline(x)) > 0.$
 
@@ -740,7 +740,7 @@ $trd((x delta)(x delta)^*) = trd(x delta mu^(-1) overline(delta) overline(x) mu)
 
 #lem("43.6.22")[由 $E$ 诱导的极化是主极化。]
 
-*证明.* 令 $phi: A arrow.r A^v e e$ 为 $E$ 诱导的同源。则
+*证明.* 令 $phi: A arrow.r A^vee$ 为 $E$ 诱导的同源。则
 $deg phi = det E(x_i mat(tau;1), x_j mat(tau;1))_(i,j) = det(trd((iota_infinity(mu)/D)x_i overline(x_j)))_(i,j),$
 其中 $x_i$ 是 $iota_infinity(O)$ 的一个 $Z$-基。因此
 $det(trd((iota_infinity(mu)/D)x_i overline(x_j)))_(i,j) = frac(nrd(mu)^2, D^4) det(trd(x_i overline(x_j)))_(i,j)$
@@ -757,7 +757,7 @@ $trd(iota_infinity(mu)x iota(alpha) overline(y)) = trd(iota_infinity(mu)iota(alp
 #eqn("43.6.26")[$trd(iota_infinity(mu)z^dagger x overline(y)) = trd(iota_infinity(mu)(iota_infinity(mu)^(-1) overline(z)iota_infinity(mu))x overline(y)) backslash &= trd(iota_infinity(mu)x overline(y)overline(z)) = trd(iota_infinity(mu)x iota(alpha) overline(y)),$]
 如所需。
 
-最后，任何其他极化都对应于另一种形如 $alpha |arrow.r nu^(-1) alpha nu$ 的正对合，如 43.6.2 所述。经过缩放，我们可取 $nu in O$，使得 $trd(nu O) subset.eq D O^s h a r p$。在引理 43.6.22 的证明中可见，该极化的次数为 $nrd(nu)^2/D^2$，因此它是主极化当且仅当 $nrd(nu)=D$，即 $nu^2+D=0$。但此时由相容性，对所有 $x,y in O$，
+最后，任何其他极化都对应于另一种形如 $alpha |arrow.r nu^(-1) alpha nu$ 的正对合，如 43.6.2 所述。经过缩放，我们可取 $nu in O$，使得 $trd(nu O) subset.eq D O^sharp$。在引理 43.6.22 的证明中可见，该极化的次数为 $nrd(nu)^2/D^2$，因此它是主极化当且仅当 $nrd(nu)=D$，即 $nu^2+D=0$。但此时由相容性，对所有 $x,y in O$，
 $trd(iota_infinity(mu)x overline(y)) = trd(iota_infinity(nu)x overline(y)),$
 这就推出 $mu=nu$。□
 
@@ -801,9 +801,9 @@ $
 
 #rem("43.6.31")[遗忘 QM 结构 $iota$ 的“遗忘”映射给出从模空间 $Gamma backslash H^2$ 到 $cal(A)_2(bb(C))$ 的映射，但此映射不是单射：它经过更大的群 $Gamma chevron.l mu chevron.r$ 的商分解。换言之，主定理 43.6.14 中的双射诱导出 $Gamma chevron.l mu chevron.r backslash H^2$ 与满足下述条件的阿贝尔曲面 $A$ 的同构类集合之间的双射：$A$ 带有由 $(O, mu)$ 给出的 QM。因此，一般而言，一个可赋予由 $(O, mu)$ 给出的 QM 的曲面 $A$ 将有两种 QM 结构选择。]
 
-#rem("43.6.32")[上述关于 $F = bb(Q)$ 的结果可以推广到次数 $n = [F:bb(Q)]$ 更大的全实域 $F$，但推广方式并不直接。若维数为 $g$ 的阿贝尔簇 $A$ 带有 $F$ 上的 $B$-QM，则 $4n mid 2g$，因此我们必须考虑维数至少为 $2n$ 的阿贝尔簇。若等号 $g = 2n$ 成立，则 $A$ 是单的；根据阿贝尔簇可能的自同态代数的阿尔伯特分类，$B$ 不是全定的就是全不定的。因此，若 $t = 1$，则 $F = bb(Q)$ 且 $B$ 全不定。
+#rem("43.6.32")[上述关于 $F = bb(Q)$ 的结果可以推广到次数 $n = [F:bb(Q)]$ 更大的全实域 $F$，但推广方式并不直接。若维数为 $g$ 的阿贝尔簇 $A$ 带有 $F$ 上的 $B$-QM，则 $4n divides 2g$，因此我们必须考虑维数至少为 $2n$ 的阿贝尔簇。若等号 $g = 2n$ 成立，则 $A$ 是单的；根据阿贝尔簇可能的自同态代数的阿尔伯特分类，$B$ 不是全定的就是全不定的。因此，若 $t = 1$，则 $F = bb(Q)$ 且 $B$ 全不定。
 
-于是，我们必须考虑维数更大的阿贝尔簇。基本构造如下。首先，选取一个元素 $mu in O$，使得 $mu^2 in Z_F$ 为全负。（若 $Z_F$ 的严格类数为 $1$，则 $disc B = D = D_(Z_F)$，其中 $D$ 全正；此时可以选取 $mu$ 满足 $mu^2 = -D$。）令 $K = F(sqrt(-D))$；注意，由于 $K h o o k a r r o w B$，我们有 $B_K = B tensor_F K tilde.eq mat(2, K)$。于是复空间 $X_B(1)_bb(C)$ 参数化带有 $B_K$-端同态（QM）的复 $4n$ 维阿贝尔簇，并配备 $F$ 在 $B$ 的复微分上的一种特定作用。令人惊讶的是，这种模空间解释并不依赖于 $K$ 的选择；但正因有此选择，它不像 $F = bb(Q)$ 的情形那样是规范的。]
+于是，我们必须考虑维数更大的阿贝尔簇。基本构造如下。首先，选取一个元素 $mu in O$，使得 $mu^2 in Z_F$ 为全负。（若 $Z_F$ 的严格类数为 $1$，则 $disc B = D = D_(Z_F)$，其中 $D$ 全正；此时可以选取 $mu$ 满足 $mu^2 = -D$。）令 $K = F(sqrt(-D))$；注意，由于 $K arrow.r.hook B$，我们有 $B_K = B tensor_F K tilde.eq mat(2, K)$。于是复空间 $X_B(1)_bb(C)$ 参数化带有 $B_K$-端同态（QM）的复 $4n$ 维阿贝尔簇，并配备 $F$ 在 $B$ 的复微分上的一种特定作用。令人惊讶的是，这种模空间解释并不依赖于 $K$ 的选择；但正因有此选择，它不像 $F = bb(Q)$ 的情形那样是规范的。]
 
 == 43.7　实点与 CM 点
 
@@ -972,14 +972,14 @@ $ mat(Pi; overline(Pi)) $
 
 #exer("43.4")[证明对称性 (43.6.19) 直接推出等式
 $ E( frac(tau_1,1) i x, frac(tau_1,1) i y ) = E( frac(tau_1,1) x, frac(tau_1,1) y ) $
-其中使用 (43.6.18) 和习题 43.3（不使用 $v a r r h o$）。]
+其中使用 (43.6.18) 和习题 43.3（不使用 $rho.alt$）。]
 
 #exer("43.5")[
 设 $A = V / Lambda$ 是一个复阿贝尔簇。
 
 (a) 设 $phi: A arrow.r A' $ 是一个等ogeny，且 $n = \# ker(phi)$。证明存在唯一的等ogeny $psi: A' arrow.r A$，使得 $psi c i r c l e phi = n_A$，其中 $n_A$ 表示 $A$ 上的乘以 $n$ 映射；类似地，$phi c i r c l e psi = n_(A')$。［提示：$ker(phi) subset.eq A[n]$。］
 
-(b) 假设 $A$ 带有（不一定是主）极化，并令 $lambda: A arrow.r A^v e e$ 为由 (43.4.20) 所诱导的映射。利用 (a) 证明 (43.4.22) 在 $End(A) tensor_Q$ 上给出了一个定义良好的对合，仍称为 Rosati 对合（附属于带极化的阿贝尔簇 $A$）。
+(b) 假设 $A$ 带有（不一定是主）极化，并令 $lambda: A arrow.r A^vee$ 为由 (43.4.20) 所诱导的映射。利用 (a) 证明 (43.4.22) 在 $End(A) tensor_Q$ 上给出了一个定义良好的对合，仍称为 Rosati 对合（附属于带极化的阿贝尔簇 $A$）。
 ]
 
 #exer("43.6")[

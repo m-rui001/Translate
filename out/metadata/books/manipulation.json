@@ -31,12 +31,12 @@
     "强化学习",
     "位姿估计"
   ],
-  "pages": 164,
+  "pages": 165,
   "cjk_chars": 103013,
   "word_count": 110167,
   "format": "A4 PDF",
   "edition_note": "中文全译本",
   "publication_date": "2026-12-19",
   "compiled_at": "2026-12-19",
-  "pdf": "out/机器人操作（坟头草译）.pdf"
+  "pdf": "out/机器人操作：感知、规划与控制（坟头草译）.pdf"
 }

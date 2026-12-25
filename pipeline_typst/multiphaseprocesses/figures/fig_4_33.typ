@@ -13,7 +13,7 @@
 #let W = 18
 #let u = W / 942
 #set page(width: W * 1cm, height: 489 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, lang: "en", fill: black)
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.04pt, lang: "en", fill: black)
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -58,7 +58,7 @@
     let yy = Y(v)
     draw.line(P(119, yy), P(125, yy), stroke: (paint: c-blk, thickness: 1.1pt))
     if calc.rem(v, 20) == 0 {
-      draw.content(P(90, yy), anchor: "east", text(size: 12pt, str(v)))
+      draw.content(P(90, yy), anchor: "east", text(size: 8.05pt, str(v)))
     }
   }
   // 横轴刻度：每 5 h 一短刻度（整 20 h 为长刻度），0–90 标注
@@ -69,26 +69,26 @@
     draw.line(P(xx, 375), P(xx, 375 + l), stroke: (paint: c-blk, thickness: 1.1pt))
   }
   for i in range(10) {
-    draw.content(P(X(i * 10), 417.5), anchor: "center", text(size: 12pt, str(i * 10)))
+    draw.content(P(X(i * 10), 417.5), anchor: "center", text(size: 8.05pt, str(i * 10)))
   }
   // 轴标题
   draw.content(P(25, 114), anchor: "center",
-    text(size: 12pt, rotate(-90deg, reflow: true)[yield / %]))
-  draw.content(P(506, 464), anchor: "center", text(size: 12pt)[time/h])
+    text(size: 8.05pt, rotate(-90deg, reflow: true)[产率/%]))
+  draw.content(P(506, 464), anchor: "center", text(size: 8.05pt)[时间/h])
 
   // ---- 三、灰色操作区间横条 ------------------------------------------
   draw.rect(P(165, 165), P(463, 215), fill: c-fill, stroke: (paint: c-blk, thickness: 1.4pt))
   draw.rect(P(465, 165), P(927, 215), fill: c-fill2, stroke: (paint: c-blk, thickness: 1.4pt))
-  draw.content(P(300, 193), anchor: "center", text(size: 12pt)[p=30bar])
-  draw.content(P(680, 192), anchor: "center", text(size: 12pt)[τ =1h])
+  draw.content(P(300, 193), anchor: "center", text(size: 8.05pt)[p=30bar])
+  draw.content(P(680, 192), anchor: "center", text(size: 8.05pt)[τ =1h])
 
   // ---- 四、7 个阶段编号与条件 ----------------------------------------
   let stages = ((205, "1", "τ =2h"), (299.5, "2", "τ =0.5h"), (406.5, "3", "τ =1h"),
                 (523, "4", "p=20bar"), (634.5, "5", "p=25bar"), (750, "6", "p=35bar"), (868, "7", "p=40bar"))
   for (i, (sx, num, cond)) in stages.enumerate() {
     draw.circle(P(sx, 107.5), radius: 18 * u, fill: c-fill, stroke: (paint: c-blk, thickness: 1.4pt))
-    draw.content(P(sx, 107.5), anchor: "center", text(size: 12pt, num))
-    draw.content(P(sx - (if i == 2 { 8.5 } else { 0 }), 145), anchor: "center", text(size: 12pt, cond))
+    draw.content(P(sx, 107.5), anchor: "center", text(size: 8.05pt, num))
+    draw.content(P(sx - (if i == 2 { 8.5 } else { 0 }), 145), anchor: "center", text(size: 8.05pt, cond))
   }
 
   // ---- 五、四组数据（原图像素坐标逐点） -------------------------------
@@ -166,7 +166,7 @@
   // 注意：残段全部落在 y ≥ 0 内，避免 bbox 上扩而把整幅内容下移。
   let lbox = ((162, 1), (162, 4.5), (165, 9), (172, 12), (449, 12), (456, 9), (459, 4.5), (459, 1))
   draw.line(..lbox.map(((x, y)) => P(x, y)), close: true, fill: white, stroke: none)
-  draw.content(P(275, 11.5), anchor: "center", text(size: 9pt)[yield / %])
+  draw.content(P(275, 11.5), anchor: "center", text(size: 6.04pt)[产率/%])
   // 白条裁去文字上半与越过下边框的笔画，模拟原图上边缘裁切
   draw.rect(P(226, 0), P(334, 4.2), fill: white, stroke: none)
   draw.rect(P(226, 11.4), P(334, 30), fill: white, stroke: none)

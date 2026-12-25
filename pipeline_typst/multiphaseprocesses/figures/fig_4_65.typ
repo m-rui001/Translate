@@ -82,8 +82,8 @@
   // ===================================================================
   // 1) 步骤标题与步骤间分隔
   // ===================================================================
-  draw.content(P(22, 28), anchor: "west", [#text(size: 10.5pt)[Step 4a: Unit design for plant operation]])
-  draw.content(P(22, 370), anchor: "west", [#text(size: 10.5pt)[Step 4b: Implementation of Control Loops / Controllability Analysis]])
+  draw.content(P(22, 28), anchor: "west", [#text(size: 10.5pt)[第4a步：用于工厂运营的单元设计]])
+  draw.content(P(22, 370), anchor: "west", [#text(size: 10.5pt)[第4b步：实施控制回路/可控性分析]])
   // 全宽长虚线（步骤 4a / 4b 的分界）
   draw.line(P(22, 349.5), P(1048, 349.5), stroke: dash-long)
 
@@ -92,32 +92,32 @@
   // ===================================================================
   // --- Design Stage 1 ---
   wbox(151, 64, 971, 116)
-  draw.content(P(166, 90), anchor: "west", [#text(size: 10.3pt)[Unit type selection]])
-  chip(339, 77, 537, 106, [2 phase gravity settler])
-  chip(550, 77, 749, 107, [3 phase gravity settler])
-  chip(763, 77, 961, 106, [Centrifugal extractor])
+  draw.content(P(166, 90), anchor: "west", [#text(size: 10.3pt)[单元类型选择]])
+  chip(339, 77, 537, 106, [双相重力沉降器])
+  chip(550, 77, 749, 107, [三相重力沉降器])
+  chip(763, 77, 961, 106, [离心萃取器])
   // 左侧阶段标签（两行）
-  draw.content(P(84, 80), [#text(size: 10.3pt)[Design Stage]])
+  draw.content(P(84, 80), [#text(size: 10.3pt)[设计阶段]])
   draw.content(P(84, 101), [#text(size: 10.3pt)[1]])
 
   // --- Design Stage 2 ---
   wbox(151, 157, 971, 208)
   draw.content(P(166, 182), anchor: "west", [#text(size: 10.3pt)[Additional #linebreak() equipment]])
-  chip(338, 170, 537, 200, [Knitted wire meshes])
-  chip(551, 170, 749, 200, [Multiple heating zones])
-  chip(763, 170, 961, 200, [External fields])
-  draw.content(P(84, 173), [#text(size: 10.3pt)[Design Stage]])
+  chip(338, 170, 537, 200, [编织金属丝网])
+  chip(551, 170, 749, 200, [多个加热区])
+  chip(763, 170, 961, 200, [外场])
+  draw.content(P(84, 173), [#text(size: 10.3pt)[设计阶段]])
   draw.content(P(84, 194), [#text(size: 10.3pt)[2]])
 
   // --- Investigation ---
   wbox(151, 251, 971, 324)
-  draw.content(P(166, 288), anchor: "west", [#text(size: 10.3pt)[Feasibility Analysis / Fluid Dynamics]])
-  draw.content(P(84, 288), [#text(size: 10.3pt)[Investigation]])
+  draw.content(P(166, 288), anchor: "west", [#text(size: 10.3pt)[可行性分析/流体动力学]])
+  draw.content(P(84, 288), [#text(size: 10.3pt)[研究]])
   // 右侧三条带方块符号的问题
   for (i, line) in (
-    "Separation dynamics significantly changed?",
-    "Phase composition altered?",
-    "Accumulation phenomena?",
+    "分离动力学显着改变？",
+    "相组成发生改变？",
+    "积累现象？",
   ).enumerate() {
     let yy = 270 + i * 22
     draw.rect(P(570, yy - 3.5), P(576, yy + 2.5), fill: c-ink, stroke: none)
@@ -132,17 +132,17 @@
   // 3) 步骤 4b：Objective 与关键影响参数
   // ===================================================================
   wbox(151, 393, 971, 538, r: 10)
-  ctext(561, 412, [Stable Operation / Separation Efficiency], size: 10.3pt)
-  draw.content(P(82, 411), [#text(size: 10.3pt)[Objective]])
+  ctext(561, 412, [稳定运行/分离效率], size: 10.3pt)
+  draw.content(P(82, 411), [#text(size: 10.3pt)[目标]])
   // 框内短虚线分隔
   draw.line(P(158, 430.5), P(964, 430.5), stroke: dash-long)
   // 左侧参数说明
   draw.content(P(87, 468), align(center)[#text(size: 10.3pt)[Key Influence #linebreak() Parameters #linebreak() from Step 3]])
   // 四个关键参数标签块
-  chip(227, 452, 373, 521, [Temperature], fill: c-bg)
-  chip(399, 452, 545, 521, [Concentration A], fill: c-bg)
-  chip(571, 452, 717, 521, [Concentration B], fill: c-bg)
-  chip(743, 452, 889, 521, [Residence Time], fill: c-bg)
+  chip(227, 452, 373, 521, [温度], fill: c-bg)
+  chip(399, 452, 545, 521, [浓度 A], fill: c-bg)
+  chip(571, 452, 717, 521, [浓度 B], fill: c-bg)
+  chip(743, 452, 889, 521, [停留时间], fill: c-bg)
 
   // 四条向下的箭头（Objective → 传感器行）
   for x in (301.5, 471.5, 643.5, 814) {
@@ -155,38 +155,38 @@
   // 第一行：现成传感器 / 不可用
   wbox(227, 560, 375, 611)
   ctext(301, 576, [Pt100])
-  ctext(301, 595, [fast])
+  ctext(301, 595, [快速])
   wbox(398, 560, 546, 611)
-  ctext(472, 585.5, [! not available])
+  ctext(472, 585.5, [！不可用])
   wbox(571, 560, 718, 611)
-  ctext(644.5, 585.5, [! not available])
+  ctext(644.5, 585.5, [！不可用])
   wbox(742, 560, 890, 611)
   ctext(816, 576, [MFC])
-  ctext(816, 595, [fast])
+  ctext(816, 595, [快速])
   draw.content(P(90, 619), align(center)[#text(size: 10.3pt)[Measurability #linebreak() and Sensors]])
 
   // 第二行：软测量/状态估计（仅第 2、3 列）
   wbox(398, 637, 546, 688)
-  ctext(472, 653, [Soft-Sensor])
-  ctext(472, 672, [development])
+  ctext(472, 653, [软测量])
+  ctext(472, 672, [开发])
   wbox(571, 637, 718, 688)
-  ctext(644.5, 653, [Apply state])
-  ctext(644.5, 672, [estimation])
+  ctext(644.5, 653, [应用状态])
+  ctext(644.5, 672, [估算])
   // 传感器 → 软测量/状态估计的连接线（无箭头）
   seg(471.5, 613, 471.5, 636)
   seg(643.5, 613, 643.5, 636)
 
   // 第三行：执行/控制元件
   wbox(227, 714, 375, 765)
-  ctext(301, 730, [Heating])
-  ctext(301, 749, [element])
+  ctext(301, 730, [加热])
+  ctext(301, 749, [元素])
   wbox(398, 714, 545, 765)
-  ctext(471.5, 739.5, [Feed pump A])
+  ctext(471.5, 739.5, [进料泵A])
   wbox(570, 714, 718, 765)
-  ctext(644, 739.5, [Feed pump B])
+  ctext(644, 739.5, [进料泵B])
   wbox(742, 714, 889, 765)
-  ctext(815.5, 739.5, [Recycle])
-  draw.content(P(85, 739), [#text(size: 10.3pt)[Control Element]])
+  ctext(815.5, 739.5, [循环])
+  draw.content(P(85, 739), [#text(size: 10.3pt)[控制元件]])
 
   // 传感器/软测量 → 控制元件的竖向箭头
   arrow(301, 613, 301, 712)
@@ -203,9 +203,9 @@
   // 5) 底部总结框
   // ===================================================================
   wbox(151, 801, 971, 892, r: 10)
-  draw.content(P(216, 825.5), anchor: "west", [#text(size: 10.3pt)[Preliminary control scheme – successful if all loops closed]])
-  draw.content(P(216, 847.5), anchor: "west", [#text(size: 10.3pt)[Additional modeling tasks and implementation of APC methods possible]])
-  draw.content(P(216, 869.5), anchor: "west", [#text(size: 10.3pt)[Information on additional necessary measurements to be recorded in Step 5]])
+  draw.content(P(216, 825.5), anchor: "west", [#text(size: 10.3pt)[初步控制方案 – 如果所有回路都闭合，则为成功]])
+  draw.content(P(216, 847.5), anchor: "west", [#text(size: 10.3pt)[可进行额外的建模任务和APC方法的实施]])
+  draw.content(P(216, 869.5), anchor: "west", [#text(size: 10.3pt)[有关在第5步中要记录的其他必要测量值的信息]])
 
   // ===================================================================
   // 6) 右侧反馈回路与“If not successful”虚线框

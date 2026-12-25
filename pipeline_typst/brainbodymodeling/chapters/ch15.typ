@@ -123,7 +123,7 @@ k 均值聚类应用于 AustinMan 模型 \[5\] 的解剖结构的电导率和介
 
 #figimg("3", [完整模型和集群 k = 12 模型的横截面 SAR 地图。显示的切片包括完整模型和 12 聚类模型之间 SAR #sub[raw] 地图差异最大的体素（参见表 1）。最大的差异在于 AustinMan 手臂和躯干接触处的皮肤], "figures/ch15_fig3.jpg", width: 84%)
 
-#figimg("4", [完整 SAR #sub[1g] 和 SAR #sub[10g] 值之间的散点图。线性拟合用线条和 R #super[2] 值显示。所有斜率值均接近 1。因此，每对之间存在一对一的相关性。33、30 和 15 聚类模型显示出特别高的相关性], "figures/ch15_fig4.jpg", width: 62%)
+#figimg("4", [完整 SAR #sub[1g] 和 SAR #sub[10g] 值之间的散点图。线性拟合用线条和 R #super[2] 值显示。所有斜率值均接近 1。因此，每对之间存在一对一的相关性。33、30 和 15 聚类模型显示出特别高的相关性], "figures/ch15_fig4.svg", width: 62%)
 
 #figimg("5", [计算通常植入短支架的选定血管路径上的 E #sub[tan]], "figures/ch15_fig5.jpg", width: 62%)
 

@@ -76,7 +76,7 @@
   ln(296, 46, 523, 46, w: 1.2pt)
   ln(523, 46, 509, 39)
   ln(523, 46, 509, 53)
-  draw.content(P(407, 25), text(size: 10pt)[#("\"")#("Amano lipase PS")#("\"")], anchor: "center")
+  draw.content(P(407, 25), text(size: 10pt)[#("\"")#("天野脂肪酶PS")#("\"")], anchor: "center")
   draw.content(P(407, 64), text(size: 9.5pt)[water/methanol/1-hexanol], anchor: "center")
   draw.content(P(407, 81), text(size: 9.5pt)[T = 45 °C], anchor: "center")
 

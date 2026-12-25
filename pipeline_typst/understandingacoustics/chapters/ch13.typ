@@ -154,7 +154,7 @@ $n_z = 0$ 的解不存在，因为沿 $z$ 方向的恒定压力不是同时满�
 
 #eqn("13.20")[$ partial / partial t [1/2 rho_m v_1^2 + 1/2 (p_1^2)/(rho_m c^2)] + nabla dot (p_1 arrow(v)_1) = 0 $]
 
-由于总能量密度是瞬时动能密度和势能密度之和，并且两种能量密度的时间平均值相等（根据第 2.3.1 节中的维里定理），我们可以选择将总量表示为其中任一者的最大值。在本分析中，我们选择势能密度 $"epsilon.alt"$，因为我们通常关心的是声压。
+由于总能量密度是瞬时动能密度和势能密度之和，并且两种能量密度的时间平均值相等（根据第 2.3.1 节中的维里定理），我们可以选择将总量表示为其中任一者的最大值。在本分析中，我们选择势能密度 $epsilon$，因为我们通常关心的是声压。
 
 #eqn("13.21")[$ epsilon = (P E) / V = p_r^2 / (rho_m c^2) $]
 
@@ -622,7 +622,7 @@ Wilson 和 Leonard 使用一个商用圆底 Pyrex™ 沸腾烧瓶作为压力释
 
 #fig("13.21")[沿 $z$ 方向延伸至无穷远的矩形截面波导]
 
-#eqn("13.67")[$ k_( ell m)^2 equiv k_x^2 + k_y^2 quad ⇒ quad k_z = "plus.minussqrt"(( omega /c)^2 - k_( ell m)^2) = plus.minus( omega /c) sqrt(1 - ( omega _( ell m)/ omega )^2) $]
+#eqn("13.67")[$ k_( ell m)^2 equiv k_x^2 + k_y^2 quad ⇒ quad k_z = plus.minus sqrt(( omega /c)^2 - k_( ell m)^2) = plus.minus( omega /c) sqrt(1 - ( omega _( ell m)/ omega )^2) $]
 
 这种波数的合并使得后续结果可以推广到第 13.5.4 节中讨论的圆形截面刚性壁波导：只需令 $k_( ell m) = alpha _(m n) / a$，其中 $alpha _(m n)$ 由式 (13.49) 量子化。
 

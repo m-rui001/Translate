@@ -48,11 +48,11 @@
   // --- 箭头上方：NaOH ---
   draw.content(P(430, 39), text(size: 10pt)[NaOH], anchor: "center")
   // --- 箭头下方：surfactant solution ---
-  draw.content(P(442, 77), text(size: 10pt)[surfactant solution], anchor: "center")
+  draw.content(P(442, 77), text(size: 10pt)[表面活性剂溶液], anchor: "center")
 
   // --- 产物：癸酸钠 CH₃(CH₂)₈C(=O)O⁻ Na⁺ ---
   // 默认朝向即为长链朝左、C=O 朝上、羧酸根 O⁻ 朝右；
-  // charge-style: "circled" 用圆圈负号（与原图一致）
+  // charge-style: "圈起来的" 用圆圈负号（与原图一致）
   // SMILES 反向书写 + mirror: "horizontal" 使长链朝左、C=O 朝上、O⁻ 朝右
   smiles-cetz(
     "[O]C(=O)CCCCCCCCC",

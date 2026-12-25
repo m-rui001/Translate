@@ -1,0 +1,86 @@
+// 图 13.9：用于地图分割的回归树（图 13.10 对应），叶节点为区域预测值
+#set page(width: 10cm, height: (10 * 637 / 737) * 1cm, margin: 0pt)
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
+#import "@preview/cetz:0.5.3": canvas, draw
+#import "_adakit.typ": *
+#let W = 737
+#let H = 637
+#let u = 10 / W
+#let P(x, y) = (x * u, -y * u)
+#context canvas(length: 1cm, {
+  draw.rect((0, 0), (W * u, -H * u), fill: white, stroke: none)
+  rnode(P, 480, 22, 255, 700, [纬度 < 38.485], size: 6.6pt)
+  // 左大支
+  vconn(P, 255, 34, 132)
+  rnode(P, 255, 140, 72, 435, [经度 < -121.655], size: 6.6pt)
+  // 纬度 < 37.925
+  vconn(P, 72, 152, 208)
+  rnode(P, 72, 216, 38, 112, [纬度 < 37.925], size: 6.6pt)
+  vconn(P, 38, 228, 244)
+  vconn(P, 112, 228, 244)
+  leaf(P, 38, 254, [12.48], size: 6.6pt)
+  leaf(P, 112, 254, [12.10], size: 6.6pt)
+  // 纬度 < 34.675
+  vconn(P, 435, 152, 214)
+  rnode(P, 435, 222, 288, 595, [纬度 < 34.675], size: 6.6pt)
+  // 经度 < -118.315
+  vconn(P, 288, 234, 404)
+  rnode(P, 288, 412, 178, 398, [经度 < -118.315], size: 6.6pt)
+  vconn(P, 178, 424, 478)
+  rnode(P, 178, 486, 130, 232, [纬度 < 34.165], size: 6.2pt)
+  vconn(P, 130, 498, 510)
+  rnode(P, 130, 518, 108, 168, [经度 < -118.365], size: 5.8pt)
+  vconn(P, 108, 530, 540)
+  vconn(P, 168, 530, 540)
+  leaf(P, 108, 550, [12.86], size: 6.2pt)
+  leaf(P, 168, 550, [12.38], size: 6.2pt)
+  vconn(P, 232, 498, 510)
+  leaf(P, 232, 520, [12.37], size: 6.2pt)
+  // 经度 < -117.545
+  vconn(P, 398, 424, 478)
+  rnode(P, 398, 486, 288, 500, [经度 < -117.545], size: 6.2pt)
+  // 纬度 < 33.725
+  vconn(P, 288, 498, 530)
+  rnode(P, 288, 538, 240, 340, [纬度 < 33.725], size: 6.2pt)
+  vconn(P, 240, 550, 562)
+  rnode(P, 240, 570, 195, 292, [纬度 < 34.105], size: 5.8pt)
+  vconn(P, 195, 582, 590)
+  leaf(P, 195, 598, [12.54], size: 6.2pt)
+  vconn(P, 292, 582, 590)
+  rnode(P, 292, 598, 255, 325, [经度 < -118.165], size: 5.2pt)
+  vconn(P, 255, 610, 616)
+  vconn(P, 325, 610, 616)
+  leaf(P, 255, 626, [11.92], size: 6.2pt)
+  leaf(P, 325, 626, [12.20], size: 6.2pt)
+  vconn(P, 340, 550, 562)
+  leaf(P, 340, 572, [12.40], size: 6.2pt)
+  // 纬度 < 33.59
+  vconn(P, 500, 498, 530)
+  rnode(P, 500, 538, 430, 570, [纬度 < 33.59], size: 6.2pt)
+  vconn(P, 430, 550, 562)
+  rnode(P, 430, 570, 395, 470, [经度 < -117.165], size: 5.2pt)
+  vconn(P, 395, 582, 590)
+  vconn(P, 470, 582, 590)
+  leaf(P, 395, 598, [12.38], size: 6.2pt)
+  leaf(P, 470, 598, [11.95], size: 6.2pt)
+  vconn(P, 570, 550, 562)
+  rnode(P, 570, 570, 540, 610, [经度 < -116.33], size: 5.2pt)
+  vconn(P, 540, 582, 590)
+  vconn(P, 610, 582, 590)
+  leaf(P, 540, 598, [11.16], size: 6.2pt)
+  leaf(P, 610, 598, [11.63], size: 6.2pt)
+  // 经度 < -120.275
+  vconn(P, 595, 234, 404)
+  rnode(P, 595, 412, 560, 635, [经度 < -120.275], size: 6.6pt)
+  vconn(P, 560, 424, 478)
+  vconn(P, 635, 424, 478)
+  leaf(P, 560, 488, [11.75], size: 6.6pt)
+  leaf(P, 635, 488, [11.28], size: 6.6pt)
+  // 右大支 纬度 < 39.355
+  vconn(P, 700, 34, 132)
+  rnode(P, 700, 140, 670, 730, [纬度 < 39.355], size: 6.6pt)
+  vconn(P, 670, 152, 190)
+  vconn(P, 730, 152, 190)
+  leaf(P, 670, 200, [11.73], size: 6.6pt)
+  leaf(P, 730, 200, [11.32], size: 6.6pt)
+})

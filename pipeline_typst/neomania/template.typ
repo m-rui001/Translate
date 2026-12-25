@@ -49,7 +49,7 @@
 #show heading.where(level: 1): it => block(above: 1.35em, below: 1.15em, align(center, text(size: 19pt, weight: "bold", it.body)))
 #show heading.where(level: 2): it => block(above: 1.05em, below: 0.5em, text(size: 13pt, weight: "bold", it.body))
 #show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em, text(size: 11.2pt, weight: "bold", it.body))
-#show heading.where(level: 4): it => block(above: 0.8em, below: 0.35em, text(size: 10.5pt, weight: "bold", style: "italic", it.body))
+#show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, text(size: 10.5pt, weight: "bold", style: "italic", it.body))
 
 // ---------- 章标题（单行纯文本，供目录使用） ----------
 #let chapter-heading(num, title) = {

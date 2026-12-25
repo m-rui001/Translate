@@ -19,7 +19,7 @@
 #let W = 13
 #let u = W / 726
 #set page(width: W * 1cm, height: (1407 - 832) * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.78pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -(y - 832) * u)
@@ -96,7 +96,7 @@
     draw.line(P(x0, y), P(x0 + len, y), stroke: thin-stroke)
     draw.line(P(x1, y), P(x1 - len, y), stroke: thin-stroke)
     if major {
-      draw.content(P(x0 - 14, y), text(size: 10pt, fill: c-ink, [#i]), anchor: "center")
+      draw.content(P(x0 - 14, y), text(size: 6.78pt, fill: c-ink, [#i]), anchor: "center")
     }
   }
 
@@ -110,7 +110,7 @@
     draw.line(P(x, y0), P(x, y0 + 14), stroke: thin-stroke)
     draw.line(P(x, y1), P(x, y1 - 14), stroke: thin-stroke)
     // 轴标签：1E-8, 1E-7, 1E-6, 1E-5
-    draw.content(P(x, y1 + 27), text(size: 10pt, fill: c-ink, [#("1E" + str(k))]), anchor: "center")
+    draw.content(P(x, y1 + 27), text(size: 6.78pt, fill: c-ink, [#("1E" + str(k))]), anchor: "center")
     // 该十倍程内的 2..9 次刻度
     for m in range(2, 10) {
       let xm = x + dec-px * calc.log(float(m), base: 10)
@@ -124,13 +124,13 @@
   // 横轴标题：X_{n-octylamine}
   draw.content(
     P(390, 1390),
-    text(size: 11pt, fill: c-ink, weight: "bold", $X_("n-octylamine")$),
+    text(size: 7.46pt, fill: c-ink, weight: "bold", $X_("正辛胺")$),
     anchor: "center",
   )
   // 纵轴标题：10^6 X_{C10E8}（竖排，自下而上）
   draw.content(
     P(30, 1080),
-    text(size: 11pt, fill: c-ink, weight: "bold", rotate(-90deg, reflow: true, $10^6 X_("C"_10 "E"_8)$)),
+    text(size: 7.46pt, fill: c-ink, weight: "bold", rotate(-90deg, reflow: true, $10^6 X_("C"_10 "E"_8)$)),
     anchor: "center",
   )
 

@@ -73,7 +73,7 @@ pheatmap(as.matrix(ukraine_dists),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-HeatDists-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-HeatDists-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.1　#raw("ukraine_dists"); 距离矩阵的热图。距离以千米为单位。该函数重新排列了城市的顺序，并将距离最近的城市归为一组。]]
 ]
@@ -109,7 +109,7 @@ plotscree(ukraine_mds, m = 4)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-plotscreeeig-1.png", width: 52%))
+  #align(center, image("../figures/ch09/fig-plotscreeeig-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.2　前四个特征值的碎石图。前两个特征值之后出现了明显的下降，这表明数据可以由二维嵌入很好地描述。]]
 ]
@@ -146,7 +146,7 @@ plotscree(ukraine_mds)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-plotscreeeigall-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-plotscreeeigall-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.3　所有特征值的碎石图。]]
 ]
@@ -175,7 +175,7 @@ g
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ukrainemds1-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-ukrainemds1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.4　基于距离的 MDS 地图。]]
 ]
@@ -191,7 +191,7 @@ g + mutate(ukraine_mds_df, PCo1 = PCo1, PCo2 = -PCo2)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ukrainemds2-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-ukrainemds2-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.5　与图 9.4 相同，但 y 轴已翻转。]]
 ]
@@ -220,7 +220,7 @@ ggplot(ukraine_coords, aes(x = lon, y = lat, label = city)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ukrainecoord1-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-ukrainecoord1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.6　真实的纬度和经度，取自 #raw("ukraine_coords"); 数据框。]]
 ]
@@ -266,7 +266,7 @@ R 中有大量#link("https://cran.r-project.org/web/views/Spatial.html")[可用�
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ukrainewithborders-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-ukrainewithborders-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.7　图 9.6 中添加了国界线。]]
 ]
@@ -462,7 +462,7 @@ plotscree(mdsekm)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ekmanMDSeig-1.png", width: 40%))
+  #align(center, image("../figures/ch09/fig-ekmanMDSeig-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.8　碎石图表明，这一现象基本上是二维的。]]
 ]
@@ -486,7 +486,7 @@ ggplot(dfekm, aes(x = MDS1, y = MDS2)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ekmanMDS-1-1.png", width: 62%))
+  #align(center, image("../figures/ch09/fig-ekmanMDS-1-1.svg", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.9　散点在前两个维度上的排布呈马蹄形。标签和颜色表明，这条拱形与波长相对应。]]
 ]
@@ -545,7 +545,7 @@ ggplot(dfstr, aes(y = value, x = dimensions, group = dimensions)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-NMDSscreeplot-1-1.png", width: 52%))
+  #align(center, image("../figures/ch09/fig-NMDSscreeplot-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.10　在每个维度上运行了多次重复，以评估 stress 的稳定性。我们看到，当维度为 2 或更多时，stress 急剧下降，这表明二维解在这里是合适的。]]
 ]
@@ -562,7 +562,7 @@ stressplot(nmdsk2, pch = 20)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-Shepardsplot-1-1.png", width: 52%))
+  #align(center, image("../figures/ch09/fig-Shepardsplot-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.11　Shepard 图将原始距离或相异度（横轴）与重构距离进行比较，这里是针对 $k = 2$ 的情形（纵轴）。]]
 ]
@@ -585,8 +585,8 @@ nmdsk2$points[, 1:2] |>
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-ekmannonMDS-1-1.png", height: 6cm),
-    image("../figures/ch09/fig-ekmannonMDS-1-2.png", height: 6cm)))
+    image("../figures/ch09/fig-ekmannonMDS-1-1.svg", height: 6cm),
+    image("../figures/ch09/fig-ekmannonMDS-1-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.12　(a) 经典多维标度分析（与图 9.9 相同）与 (b) 非度量版本的输出比较。]]
 ]
@@ -704,7 +704,7 @@ fviz_eig(pcaDay12, bar_width = 0.6) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-screepc12-1.png", width: 52%))
+  #align(center, image("../figures/ch09/fig-screepc12-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.13　碎石图告诉我们，这些样本可以有效地用二维嵌入来表示。]]
 ]
@@ -722,7 +722,7 @@ rtPCA1
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-rankthreshPCA-1.png", width: 62%))
+  #align(center, image("../figures/ch09/fig-rankthreshPCA-1.svg", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.14　我们用颜色来区分不同的日期，同时也保留了样本标签。我们还为每一天添加了凸包。组均值用较大的符号（圆形、三角形或方形）来标识。]]
 ]
@@ -758,8 +758,8 @@ fviz(pcaDay123, element = "ind", axes = c(1, 2), geom = c("point", "text"),
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-Threesetspca123-1.png", height: 6cm),
-    image("../figures/ch09/fig-Threesetspca123-2.png", height: 6cm)))
+    image("../figures/ch09/fig-Threesetspca123-1.svg", height: 6cm),
+    image("../figures/ch09/fig-Threesetspca123-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.15　将三天的分析与前两天的分析进行比较时，我们注意到第二轴上坐标的符号发生了反转：这并没有生物学上的意义。重要的发现是，第 3 组与第 1 组高度重叠，这表明正是第 2 天的方案改变造成了这种变异。]]
 ]
@@ -779,7 +779,7 @@ fviz_pca_ind(pcaDay123, habillage = day, labelsize = 3,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-screepc123-1.png", width: 52%))
+  #align(center, image("../figures/ch09/fig-screepc123-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.16　3 组情形下的特征值碎石图与图 9.13 所示的两组情形极为相似。]]
 ]
@@ -809,7 +809,7 @@ fviz(pcaDayBatRM, element = "ind", geom = c("point", "text"),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-CombatIBD-1.png", width: 62%))
+  #align(center, image("../figures/ch09/fig-CombatIBD-1.svg", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.17　去除批次效应后修改的数据显示，三个批次组高度重叠，并且几乎以原点为中心。]]
 ]
@@ -906,7 +906,7 @@ PCS = respca$li[, 1:3]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-screeplotnorm-1.png", width: 52%))
+  #align(center, image("../figures/ch09/fig-screeplotnorm-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.18　标准化数据 PCA 的碎石图。]]
 ]
@@ -941,8 +941,8 @@ col = col_clus[as.character(publishedClusters)])
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/plotnormpcabatch1.png", width: 100%),
-    image("../figures/ch09/plotnormpclust1.png", width: 100%)))
+    image("../figures/ch09/plotnormpcabatch1.svg", width: 100%),
+    image("../figures/ch09/plotnormpclust1.svg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.19　三维 #strong[#link("https://cran.r-project.org/web/packages/rgl/")[rgl];]; 图的二维截图。(a) 中的点按批次编号着色，(b) 中的点按原始聚类结果着色。可以看到批次效应已被有效去除，且细胞呈现出原始的聚类结构。]]
 ]
@@ -1040,7 +1040,7 @@ fviz_eig(HIVca, geom = "bar", bar_width = 0.6) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-HIVnnrti-1.png", width: 52%))
+  #align(center, image("../figures/ch09/fig-HIVnnrti-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.20　HIV 突变之间的依赖关系显然是一个三维现象，前三个特征值在数据中显示出清晰的信号。]]
 ]
@@ -1048,7 +1048,7 @@ fviz_eig(HIVca, geom = "bar", bar_width = 0.6) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/scatter3d-HIV.png", width: 72%))
+  #align(center, image("../figures/ch09/scatter3d-HIV.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.21　交互式三维绘图函数（#raw("plot3d");）输出的截图。]]
 ]
@@ -1100,8 +1100,8 @@ In chunk 'fig-HIVca': Warning: Removed 7 rows containing missing values or value
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-HIVca-1.png", width: 100%),
-    image("../figures/ch09/fig-HIVca-2.png", width: 100%)))
+    image("../figures/ch09/fig-HIVca-1.svg", width: 100%),
+    image("../figures/ch09/fig-HIVca-2.svg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.22　突变的两幅平面图，横轴对应于对应分析的第一特征向量，纵轴在 (a) 中为第二轴，在 (b) 中为第三轴；注意两者高度上的差异。]]
 ]
@@ -1242,7 +1242,7 @@ mosaicplot(HairColor, shade=TRUE, las=1, type="pearson", cex.axis=0.7, main="")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-MosaicHair-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-MosaicHair-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.23　对独立性偏离的可视化。此时，方框的大小与实际观测计数成比例，我们不再具有“矩形”性质。对独立性的偏离用每个方框的卡方距离来度量，并根据残差是否大且为正来着色。深蓝色表示正相关，例如蓝眼睛与金发之间的关联；红色表示负相关，例如金发与棕色眼睛的情形。]]
 ]
@@ -1310,7 +1310,7 @@ fviz_ca_biplot(coaHC, repel=TRUE, col.col="brown", col.row="purple") +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-HCscatter-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-HCscatter-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.24　对应分析图呈现了数据与独立性假设下期望值之间卡方距离的很大一部分。第一轴显示了黑发学生与金发学生之间的对比，这一对比与棕眼和蓝眼的对立互为映照。在对应分析中，两个类别扮演着对称的角色，我们可以将蓝眼与金发在图上的接近解读为这些类别之间存在强烈的共现关系。]]
 ]
@@ -1352,7 +1352,7 @@ CA 具有一种特殊的重心性质：双标图所采用的标度经过选择�
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/ProustProxy.png", width: 45%))
+  #align(center, image("../figures/ch09/ProustProxy.svg", width: 45%))
 ]
 
 
@@ -1399,8 +1399,8 @@ fviz_ca_biplot(reslake,repel=TRUE)+ggtitle("")+ylim(c(-0.55,1.7))
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-LakeCAr-1.png", width: 100%),
-    image("../figures/ch09/fig-LakeCAr-2.png", width: 100%)))
+    image("../figures/ch09/fig-LakeCAr-1.svg", width: 100%),
+    image("../figures/ch09/fig-LakeCAr-2.svg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.25　湖边的各个位置沿一条弧线排列，如 (a) 所示。在双标图 (b) 中，通过观察离蓝色点最近的红色三角形，我们可以看出哪些植物在哪些位置最为常见。]]
 ]
@@ -1420,7 +1420,7 @@ fviz_ca_biplot(reslake,repel=TRUE)+ggtitle("")+ylim(c(-0.55,1.7))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/CellTree.png", width: 72%))
+  #align(center, image("../figures/ch09/CellTree.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.26　这里研究的四个细胞群代表了三个连续的状态（PS、NP、HF）以及两个可能的最终分支（4SG 和 4SFG$""^(-)$）。]]
 ]
@@ -1462,8 +1462,8 @@ plotscree(ce2Mds, m = 4)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-CMDSplotscree-1.png", height: 6cm),
-    image("../figures/ch09/fig-CMDSplotscree-2.png", height: 6cm)))
+    image("../figures/ch09/fig-CMDSplotscree-1.svg", height: 6cm),
+    image("../figures/ch09/fig-CMDSplotscree-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.27　基于 $ell_1$ 距离（a）和 $L_2$ 距离（b）进行 MDS 得到的碎石图。可以看到两者的特征值极为相似，都指向一个 $2$ 维的现象。]]
 ]
@@ -1491,8 +1491,8 @@ ggplot(c2mds, aes(x = L2_PCo1, y = L2_PCo2, color = cellt)) +
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-CMDSplotL2-1.png", height: 6cm),
-    image("../figures/ch09/fig-CMDSplotL2-2.png", height: 6cm)))
+    image("../figures/ch09/fig-CMDSplotL2-1.svg", height: 6cm),
+    image("../figures/ch09/fig-CMDSplotL2-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.28　按细胞类型着色（蓝色：PS，绿色：NP，黄色：HF，红色：4SG，紫色：4SFG$""^(-)$）的 Moignard 细胞数据，绘制在所创建的二维 MDS 图上。（a）使用 $ell_1$ 距离，（b）使用 L2 距离。]]
 ]
@@ -1561,8 +1561,8 @@ ggplot(dftsne3,aes(x = axis3, y = axis2, group = cellt)) +
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-tsnecells-1.jpeg", height: 6cm),
-    image("../figures/ch09/fig-tsnecells-2.jpeg", height: 6cm)))
+    image("../figures/ch09/fig-tsnecells-1.svg", height: 6cm),
+    image("../figures/ch09/fig-tsnecells-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.29　这里研究的四个细胞群代表三个先后状态（PS、NP、HF）和两个可能的最终分支（4SG 和 4SFG$""^(-)$）。左图是在困惑度取 30 时为 t-SNE 选择 2 个维度得到的。下图是选择 3 个维度得到的，可以看到这第三个 t-SNE 轴在这里表示为水平轴。]]
 ]
@@ -1586,8 +1586,8 @@ ggplot(dftsne3,aes(x = axis3, y = axis2, group = cellt)) +
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/tsnemoignard3scrop.png", height: 6cm),
-    image("../figures/ch09/tsnemoignard3crop.png", height: 6cm)))
+    image("../figures/ch09/tsnemoignard3scrop.svg", height: 6cm),
+    image("../figures/ch09/tsnemoignard3crop.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.30　Moignard 细胞数据按细胞类型着色（蓝色：PS，绿色：NP，黄色：HF，红色：4SG，紫色：4SFG$""^(-)$）后的三维 t-SNE 布局。可以看到紫色细胞（4SFG$""^(-)$）分布在点云顶部的外壳上。]]
 ]
@@ -1614,7 +1614,7 @@ ggplot(ukraine_tsne_df, aes(x = PCo1, y = PCo2, label = labs)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ukrainetsne-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-ukrainetsne-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.31　基于 Ukraine 数据的 t-SNE 图。]]
 ]
@@ -1868,7 +1868,7 @@ Cor(Xu,Zv):  0.9904707
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-multitableinterpretpca-1.png", width: 72%))
+  #align(center, image("../figures/ch09/fig-multitableinterpretpca-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.32　由 CCA 从多种数据类型（代谢物和 OTU）中选出的特征生成的 PCA 三重图。]]
 ]
@@ -1924,7 +1924,7 @@ ggplot() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ccpnaplotage-1.png", height: 10cm))
+  #align(center, image("../figures/ch09/fig-ccpnaplotage-1.svg", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.33　CCpnA 生成的小鼠与分类群得分。位点（小鼠样本）用三角形表示，物种用圆圈表示。不同面板对应不同的年龄组。]]
 ]
@@ -1936,14 +1936,15 @@ ggplot() +
 ]
 
 
-#callout("note", [解答])[
-#block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
-  #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ccpnaplotlitter-1.png", height: 13cm))
-  #v(0.45em)
-  #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.34　与图 9.33 类似的图形，但按窝别而非年龄区间分面。]]
-]
-
+#block(breakable: false)[
+  #callout("note", [解答])[
+  #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
+    #set par(first-line-indent: 0pt, justify: false)
+    #align(center, image("../figures/ch09/fig-ccpnaplotlitter-1.svg", height: 13cm))
+    #v(0.45em)
+    #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.34　与图 9.33 类似的图形，但按窝别而非年龄区间分面。]]
+  ]
+  ]
 ]
 
 
@@ -2034,8 +2035,8 @@ fviz(IBDca, element = "col", axes = c(1, 2), geom = "point",
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-Threesetscoa-1.png", height: 6cm),
-    image("../figures/ch09/fig-Threesetscoa-2.png", height: 6cm)))
+    image("../figures/ch09/fig-Threesetscoa-1.svg", height: 6cm),
+    image("../figures/ch09/fig-Threesetscoa-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.35　二元数据的对应分析。]]
 ]
@@ -2078,7 +2079,7 @@ fviz(IBDca, element = "col", axes = c(1, 2), geom = "point",
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/fig-ColorBiplot-1-1.png", height: 13cm))
+  #align(center, image("../figures/ch09/fig-ColorBiplot-1-1.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.36　对应分析可以对两个分类变量给出对称的图形表示，在本例中即颜色与情绪，数据是如表 9.4 那样的共现列联表。]]
 ]
@@ -2086,7 +2087,7 @@ fviz(IBDca, element = "col", axes = c(1, 2), geom = "point",
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/PlatoTableImage.png", width: 45%))
+  #align(center, image("../figures/ch09/PlatoTableImage.svg", width: 45%))
 ]
 
 ]
@@ -2128,8 +2129,8 @@ fviz_eig(resPlato, geom = "bar", width = 0.6) + ggtitle("")
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-platoca-1.png", width: 100%),
-    image("../figures/ch09/fig-platoca-2.png", width: 100%)))
+    image("../figures/ch09/fig-platoca-1.svg", width: 100%),
+    image("../figures/ch09/fig-platoca-2.svg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.37　柏拉图著作对应分析的双标图（左）与特征值碎石图（右）。左图中变量箭头的方向可提示各著作年代的先后；右图给出各轴所解释的惯量比例。]]
 ]
@@ -2366,8 +2367,8 @@ scatterplot3d(cellsn2.kcmds$points[, 1:3], color=colc, pch = 20,
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/fig-KernelMDSplots-1.png", height: 6cm),
-    image("../figures/ch09/fig-KernelMDSplots-2.png", height: 6cm)))
+    image("../figures/ch09/fig-KernelMDSplots-1.svg", height: 6cm),
+    image("../figures/ch09/fig-KernelMDSplots-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.38　核多维缩放。]]
 ]
@@ -2454,8 +2455,8 @@ plot3d(dmap1$X[,c(1,3,4)], col=colc,
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch09/TripleArm.png", height: 6cm),
-    image("../figures/ch09/SmoothLineP134h7.png", height: 6cm)))
+    image("../figures/ch09/TripleArm.svg", height: 6cm),
+    image("../figures/ch09/SmoothLineP134h7.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.39　轴 1、3 和 4 的扩散映射投影。下方的图显示了细胞在发育过程中所经历的平滑路径。]]
 ]
@@ -2475,7 +2476,7 @@ plot3d(dmap1$X[,c(1,3,4)], col=colc,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch09/dmap134.png", width: 72%))
+  #align(center, image("../figures/ch09/dmap134.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 9.41　三维扩散映射投影的输出结果。]]
 ]

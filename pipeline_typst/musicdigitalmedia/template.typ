@@ -5,6 +5,7 @@
 //  中文翻译：坟头草
 // ============================================================
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "../_b2coverkit.typ": b2cover
 
 // ---------------- 配色 ----------------
 #let c-main = rgb("#3b2a5a")
@@ -54,18 +55,18 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.45em, below: 0.62em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.45em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 14.2pt, fill: c-main-d, it.body)
     #v(0.26em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.15em, below: 0.5em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 12.2pt, fill: c-main, it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.95em, below: 0.4em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 11.0pt, fill: c-teal, it.body)
   ]
@@ -101,11 +102,11 @@
 #let subsec(title) = heading(level: 3, numbering: none, outlined: true, bookmarked: true, title)
 
 // 章首副标题（不进目录）
-#let subtitle(body) = block(above: 0.2em, below: 0.6em, width: 100%)[
+#let subtitle(body) = block(above: 0.2em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.7em)
   #text(size: 12.6pt, fill: luma(55), body)
 ]
-#let byline(body) = align(center, block(above: 0.2em, below: 0.15em, width: 100%)[
+#let byline(body) = align(center, block(above: 0.4em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
   #text(size: 11.2pt, fill: luma(60), body)
 ])
@@ -127,10 +128,10 @@
 
 // ---------------- 图注 / 图块 ----------------
 #let figcap(num, cap) = align(center)[
-  #block(width: 88%)[
+  #block(width: 88%, align(left)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 9.1pt)[#text(weight: "bold", fill: c-main-d)[图 #num]　#cap]
-  ]
+  ])
 ]
 #let figcetz(num, cap, body, width: 88%, above: 0.9em) = block(width: 100%, breakable: false, above: above, below: 0.95em)[
   #set par(first-line-indent: 0pt, justify: false)
@@ -160,10 +161,10 @@
 #let tc(body, size: 8.6pt) = text(size: size, body)
 #let tbz(body, size: 8.5pt) = text(size: size, weight: "bold", fill: c-main-d, body)
 #let tabcap(num, cap) = align(center)[
-  #block(width: 88%)[
+  #block(width: 88%, align(left)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 9.1pt)[#text(weight: "bold", fill: c-main-d)[表 #num]　#cap]
-  ]
+  ])
 ]
 #let tableblock(num, cap, body, breakable: false, above: 0.85em) = block(width: 100%, breakable: breakable, above: above, below: 0.95em)[
   #set par(first-line-indent: 0pt, justify: false)
@@ -212,42 +213,25 @@
 ]
 
 // ---------------- 封面 / 扉页 / 版权 / 目录 ----------------
-#let cover-page() = page(margin: 0cm, numbering: none, header: none)[
-  #set text(font: ("Times New Roman", "Noto Serif SC"))
-  #place(top + left, rect(width: 100%, height: 100%, fill: c-main-d, stroke: none))
-  #place(top + left, rect(width: 100%, height: 0.55cm, fill: c-accent, stroke: none))
-  #place(top + right, dx: -1.2cm, dy: 2.6cm, box(width: 7.2cm, height: 5.6cm, clip: true, image("figures/cover_art.png", width: 100%)))
-  #place(top + left, dx: 1.9cm, dy: 1.55cm, box(width: 13cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.45em)
-    #text(size: 8.8pt, fill: rgb("#e3c9a4"), font: "Times New Roman")[
-      MUSIC AND DIGITAL MEDIA　·　UCL PRESS
-    ]
-  ])
-  #place(top + left, dx: 1.9cm, dy: 4.4cm, box(width: 13.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.42em)
-    #text(size: 39pt, weight: "bold", fill: white)[音乐与数字媒体]
-    #v(0.5em)
-    #text(size: 18pt, fill: rgb("#f0d9b8"))[行星人类学]
-    #v(0.45em)
-    #text(size: 12.5pt, fill: rgb("#d9c3a6"), font: "Times New Roman")[Music and Digital Media: A Planetary Anthropology]
-    #v(0.85em)
-    #line(length: 24%, stroke: 1.5pt + rgb("#d98a48"))
-  ])
-  #place(top + left, dx: 1.9cm, dy: 11.6cm, box(width: 15cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
-    #text(size: 13.5pt, weight: "bold", fill: white)[乔治娜·博恩　编]
-    #v(0.3em)
-    #text(size: 10pt, fill: rgb("#e7d2b4"), font: "Times New Roman")[Georgina Born (Ed.)]
-    #v(0.85em)
-    #text(size: 12pt, fill: rgb("#f3c99a"), weight: "bold")[坟头草　译]
-  ])
-  #place(top + left, dx: 1.9cm, dy: 14.2cm, box(width: 16.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
-    #set text(size: 8.0pt, fill: rgb("#e9d9c0"))
-    伦敦大学学院出版社（UCL Press）2022 年版中文全译本\
-    原作以 CC BY-NC 4.0 许可发布；本译本依同一许可发布，署名原作者与译者
-  ])
-]
+#let cover-page() = b2cover((
+  layout: "dark",
+  motif: "soundbars",
+  title-font: "serif",
+  panel: rgb("#241735"),
+  panel2: rgb("#3b2a5a"),
+  accent: rgb("#d98a48"),
+  accent2: rgb("#8fc4dc"),
+  title: ("音乐与数字媒体",),
+  sub: ("行星人类学",),
+  orig: "Music and Digital Media: A Planetary Anthropology",
+  author: ("乔治娜·博恩　编",),
+  author-en: ("Georgina Born",),
+  kicker: "UCL PRESS · 2022 · CC BY-NC 4.0",
+  footer: (
+    "原书 Music and Digital Media: A Planetary Anthropology · UCL Press（2022）· CC BY-NC 4.0",
+    "中文全译本 · 坟头草 译",
+  ),
+))
 
 #let title-page() = page(numbering: none, header: none)[
   #set par(first-line-indent: 0pt, justify: false)
@@ -277,7 +261,7 @@
       #text(size: 8.8pt, fill: luma(72))[
         原作信息：Born, Georgina (ed.). (2022). *Music and Digital Media: A Planetary Anthropology*. London: UCL Press. https://doi.org/10.14324/111.9781800082434。\
         原作许可：Creative Commons Attribution-NonCommercial 4.0 International（CC BY-NC 4.0）。本译本依同一许可发布；各章版权归各章作者所有。\
-        封面装饰取自原书封面电路板插图（经裁切，仅保留图形部分），由本译本重新排版；书中示意图以 CeTZ 重绘为中文版，图号与原书一致，截图与照片保留原图并加中文图注。
+        封面主视觉为本译本重绘的矢量声波图形；书中示意图以 CeTZ 重绘为中文版，图号与原书一致，截图与照片保留原图并加中文图注。
       ]
     ]
   ]

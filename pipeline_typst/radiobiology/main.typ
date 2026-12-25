@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
@@ -15,7 +16,7 @@
   zhsub: "从辐射物理到临床与空间应用",
   orig: "Radiobiology Textbook",
   tags: "放射生物学 · 辐射物理 · 临床 · 空间医学",
-  authors: "Sarah Baatout　编",
+  authors: "萨拉·巴图特　编",
   authors_orig: "Springer Cham · 2023",
   pub: "Springer　·　2023",
   foot: "开放获取 · CC BY 4.0",

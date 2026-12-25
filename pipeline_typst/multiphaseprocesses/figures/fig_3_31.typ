@@ -13,7 +13,7 @@
 
 #let u = 24 / 937
 #set page(width: 24cm, height: 464 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7.58pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
 #let P(x, y) = (x * u, -y * u)
@@ -118,7 +118,7 @@
     draw.line(P(x, 366), P(x, 366 - len), stroke: axis-stroke)
     if major {
       let lab = ("0", "0.1", "0.2", "0.3", "0.4", "0.5").at(calc.quo(i, 2))
-      draw.content(P(x, 391), text(font: "Times New Roman", size: 17pt)[#lab], anchor: "center")
+      draw.content(P(x, 391), text(font: "Times New Roman", size: 10.74pt)[#lab], anchor: "center")
     }
   }
   // y 刻度：0~7，每 1 一格
@@ -129,7 +129,7 @@
     draw.line(P(x0, y), P(x0 + len, y), stroke: axis-stroke)
     draw.line(P(x0 + frame-w, y), P(x0 + frame-w - len, y), stroke: axis-stroke)
     if major {
-      draw.content(P(x0 - 10, y), text(font: "Times New Roman", size: 17pt)[#{ i }], anchor: "east")
+      draw.content(P(x0 - 10, y), text(font: "Times New Roman", size: 10.74pt)[#{ i }], anchor: "east")
     }
   }
 }
@@ -137,12 +137,12 @@
 // 子图编号圆圈 + 斜体字母
 #let panel-tag(x, y, label) = {
   draw.circle(P(x, y), radius: 20 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.4pt))
-  draw.content(P(x, y), text(font: "Times New Roman", style: "italic", weight: "bold", size: 17pt)[#label], anchor: "center")
+  draw.content(P(x, y), text(font: "Times New Roman", style: "italic", weight: "bold", size: 10.74pt)[#label], anchor: "center")
 }
 
 // 轴标题 K_x（左上角，x 为下标）
 #let y-label(x, y) = {
-  draw.content(P(x, y), text(font: "Times New Roman", size: 20pt)[K#sub[x]], anchor: "west")
+  draw.content(P(x, y), text(font: "Times New Roman", size: 12.63pt)[K#sub[x]], anchor: "west")
 }
 
 // =====================================================================
@@ -177,7 +177,7 @@
   }
   // 轴标题与编号
   y-label(12, 74)
-  draw.content(P(253, 431), text(font: "Times New Roman", size: 19pt)[x#sub[acetonitrile]], anchor: "center")
+  draw.content(P(253, 431), text(font: "Times New Roman", size: 12pt)[x#sub[乙腈]], anchor: "center")
   panel-tag(66, 30, "a")
 }
 
@@ -229,7 +229,7 @@
   }
   // 轴标题与编号
   y-label(481, 74)
-  draw.content(P(721, 431), text(font: "Times New Roman", size: 19pt)[x#sub[DMF]], anchor: "center")
+  draw.content(P(721, 431), text(font: "Times New Roman", size: 12pt)[x#sub[DMF]], anchor: "center")
   panel-tag(535, 30, "b")
 }
 

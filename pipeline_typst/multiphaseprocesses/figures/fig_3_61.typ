@@ -95,8 +95,8 @@
   // -------------------------------------------------------------------
   // 2. 顶部两段反应名称
   // -------------------------------------------------------------------
-  draw.content(P(295, 25), text(size: 12.5pt, fill: c-ink)[Hydroformylation], anchor: "center")
-  draw.content(P(652, 25), text(size: 12.5pt, fill: c-ink)[Reductive Amination], anchor: "center")
+  draw.content(P(295, 25), text(size: 12.5pt, fill: c-ink)[加氢甲酰化], anchor: "center")
+  draw.content(P(652, 25), text(size: 12.5pt, fill: c-ink)[还原胺化], anchor: "center")
 
   // -------------------------------------------------------------------
   // 3. 底物：1-癸烯 CH2=CH-(CH2)7-CH3（SMILES: C=CCCCCCCC）
@@ -152,5 +152,5 @@
       (454, 183), (857, 183), (865, 181), (869, 174), (869, 164))
     draw.line(..br.map(p => P(p.at(0), p.at(1))), stroke: stroke(paint: c-ink, thickness: 1.6pt), join: "round")
   }
-  draw.content(P(438, 236), text(size: 14pt, fill: c-ink)[Hydroaminomethylation], anchor: "center")
+  draw.content(P(438, 236), text(size: 14pt, fill: c-ink)[加氢氨基甲基化], anchor: "center")
 })

@@ -10,7 +10,7 @@
 
 #let u = 12 / 613
 #set page(width: 12cm, height: 415 * u * 1cm, margin: 0pt)
-#set text(font: ("Calibri", "Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Calibri", "Arial", "Noto Sans SC"), size: 5.22pt, lang: "zh", region: "cn")
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -84,7 +84,7 @@
   // 左上角圆圈标签的底部圆弧（原图上边缘裁切，仅保留可见的下半弧）
   draw.arc(P(43, 1), start: 180deg, stop: 360deg, radius: 17 * u,
     stroke: (paint: c-ink, thickness: 1.2pt), fill: none)
-  draw.content(P(43, -2), anchor: "north", text(size: 10pt, fill: c-ink)[(d)])
+  draw.content(P(43, -2), anchor: "north", text(size: 5.22pt, fill: c-ink)[(d)])
   // 上方圆角说明框的底边残影（只画下边直线与两个下圆角，全部位于页内）
   draw.line(P(160, 4), P(426, 4), stroke: (paint: c-ink, thickness: 1.2pt))
   draw.arc(P(160, 12), start: 270deg, stop: 180deg, radius: 8 * u,
@@ -113,7 +113,7 @@
     draw.line(P(px0, y), P(px0 + len, y), stroke: (paint: c-ink, thickness: 1.0pt))
     if major {
       let lab = if q == 0 { "0" } else if q == 1 { "1" } else { str(calc.round(q, digits: 1)) }
-      draw.content(P(px0 - 10, y), anchor: "east", text(size: 12pt, fill: c-ink, lab))
+      draw.content(P(px0 - 10, y), anchor: "east", text(size: 6.26pt, fill: c-ink, lab))
     }
   }
 
@@ -128,7 +128,7 @@
   for (d, lab) in ((0, "100"), (1, "1000"), (2, "10000")) {
     let x = log-pos(px0, d)
     draw.line(P(x, py1), P(x, py1 - 9), stroke: (paint: c-ink, thickness: 1.1pt))
-    draw.content(P(x, py1 + 10), anchor: "north", text(size: 12pt, fill: c-ink, lab))
+    draw.content(P(x, py1 + 10), anchor: "north", text(size: 6.26pt, fill: c-ink, lab))
   }
 
   // ---------------- 三条累积分布曲线 ----------------
@@ -146,7 +146,7 @@
     radius: 8 * u, fill: c-bg, stroke: (paint: c-ink, thickness: 1.0pt),
   )
   let rows = (
-    (yc: 233, col: c-blue,   lab: "water"),
+    (yc: 233, col: c-blue,   lab: "水"),
     (yc: 260, col: c-green,  lab: "MES"),
     (yc: 287, col: c-orange, lab: "MES"),
   )
@@ -156,14 +156,14 @@
     // 图例中的示意线（两端短竖帽）+ 实心圆点
     draw.line(P(374, yc), P(417, yc), stroke: (paint: r.col, thickness: 1.6pt))
     draw.circle(P(395.5, yc), radius: 7.0 * u, fill: r.col, stroke: none)
-    draw.content(P(432, yc), anchor: "west", text(size: 12pt, fill: c-ink, r.lab))
-    draw.content(P(508, yc), anchor: "west", text(size: 12pt, fill: c-ink, temps.at(i)))
+    draw.content(P(432, yc), anchor: "west", text(size: 6.26pt, fill: c-ink, r.lab))
+    draw.content(P(508, yc), anchor: "west", text(size: 6.26pt, fill: c-ink, temps.at(i)))
   }
 
   // ---------------- 坐标轴标题 ----------------
   // 纵轴标题：两行竖排文字（旋转 -90°）
   draw.content(P(42, (py0 + py1) / 2), anchor: "center", {
-    set text(size: 17pt, fill: c-ink)
+    set text(size: 8.87pt, fill: c-ink)
     rotate(-90deg, reflow: true, {
       set align(center)
       [Cumulative volume \ distribution Q#sub[3] [μm]]
@@ -171,5 +171,5 @@
   })
   // 横轴标题
   draw.content(P((px0 + px1) / 2, py1 + 54), anchor: "north",
-    text(size: 17pt, fill: c-ink)[Bubble diameter d [μm]])
+    text(size: 8.87pt, fill: c-ink)[Bubble diameter d [μm]])
 })

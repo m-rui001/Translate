@@ -136,8 +136,8 @@
   }
 
   // --- 坐标轴标题 ---
-  draw.content(P(254, 510), text(size: 12pt, weight: "bold")[1-Dodecen-Conversion / %], anchor: "center")
-  draw.content(P(513, 283), rotate(-90deg, reflow: true, text(size: 12pt, weight: "bold")[Tridecanal-Yield Y / %]), anchor: "center")
+  draw.content(P(254, 510), text(size: 12pt, weight: "bold")[1-十二烯-转化率/%], anchor: "center")
+  draw.content(P(513, 283), rotate(-90deg, reflow: true, text(size: 12pt, weight: "bold")[十三醛-产率 Y / %]), anchor: "center")
 
   // --- 红色系列：折线（菱形数据点的连线）+ 菱形点、实心方块点与空心方块点 ---
   // 折线次序：自底部起 →(332,374)→ 直接到 (425,217)（该点先折下至 (438,244) 再竖直升到 (446,198)）→ 顶部
@@ -187,16 +187,16 @@
   draw.line(P(771.5, 14), P(771.5, 311), stroke: tbl-stroke)
 
   // 表头（粗体，三列居中）
-  draw.content(P(667, 34), text(size: 12.5pt, weight: "bold")[Reactor Design], anchor: "center")
-  draw.content(P(836, 34), text(size: 12.5pt, weight: "bold")[Experiment], anchor: "center")
-  draw.content(P(971, 34), text(size: 12.5pt, weight: "bold")[Simulation], anchor: "center")
+  draw.content(P(667, 34), text(size: 12.5pt, weight: "bold")[反应器设计], anchor: "center")
+  draw.content(P(836, 34), text(size: 12.5pt, weight: "bold")[实验], anchor: "center")
+  draw.content(P(971, 34), text(size: 12.5pt, weight: "bold")[模拟], anchor: "center")
 
   // 第一列：反应器设计名称（粗体 + 上标脚注），第二、三列为符号
   draw.content(P(667, 84), text(size: 12pt, weight: "bold")[HCTR-CSTR#super[a,\#]], anchor: "center")
-  draw.content(P(667, 112), text(size: 11.5pt)[(Optimized Conditions)], anchor: "center")
+  draw.content(P(667, 112), text(size: 11.5pt)[（优化条件）], anchor: "center")
   draw.content(P(667, 160), text(size: 12pt, weight: "bold")[RSBR-CSTR#super[b,\#]], anchor: "center")
   draw.content(P(667, 205), text(size: 12pt, weight: "bold")[RSBR-CSTR#super[c,\*]], anchor: "center")
-  draw.content(P(667, 231), text(size: 11.5pt)[(Optimized Conditions)], anchor: "center")
+  draw.content(P(667, 231), text(size: 11.5pt)[（优化条件）], anchor: "center")
   draw.content(P(667, 284), text(size: 12pt, weight: "bold")[CSTR#super[d,\#]], anchor: "center")
 
   // Experiment 列：实心符号

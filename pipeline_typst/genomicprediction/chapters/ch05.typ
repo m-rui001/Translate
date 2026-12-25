@@ -703,7 +703,8 @@ $bold(D)^tilde.op = (bold(D)^(-1) + sigma^(-2) bold(Z)^("T") bold(Z))^(-1)$ 且 
 
 因此
 
-#eqn(none)[$ "tr" (bold(D)^tilde.op^(\( t \)) bold(D)^(- 1)) = "tr" [(bold(D)^(\( t \)) - bold(D)^(\( t \)) bold(Z)^("T") (bold(Z) bold(D)^(\( t \)) bold(Z)^("T") + sigma^(2 \( t \)) bold(I)_n)^(- 1) bold(Z) bold(D)^(\( t \))) bold(D)^(- 1)] = sum_(k = 1)^K sigma_k^(2 \( t \)) / sigma_k^2 [q_k - sigma_k^(2 \( t \)) "tr" (bold(A)_k bold(Z)_k^T bold(V)^(- \( t \)) bold(Z)_k)] \, $]
+#eqn(none)[$ "tr" (bold(D)^tilde.op^(\( t \)) bold(D)^(- 1)) = "tr" [(bold(D)^(\( t \)) - bold(D)^(\( t \)) bold(Z)^("T") (bold(Z) bold(D)^(\( t \)) bold(Z)^("T") + sigma^(2 \( t \)) bold(I)_n)^(- 1) bold(Z) bold(D)^(\( t \))) bold(D)^(- 1)] \
+  = sum_(k = 1)^K sigma_k^(2 \( t \)) / sigma_k^2 [q_k - sigma_k^(2 \( t \)) "tr" (bold(A)_k bold(Z)_k^T bold(V)^(- \( t \)) bold(Z)_k)] \, $]
 
 其中 $bold(V)^(-(t)) = (bold(Z) bold(D)^((t)) bold(Z)^"T" + sigma^(2(t)) bold(I)_n)^(-1)$。
 

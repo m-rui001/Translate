@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "template.typ": *
 #import "figures.typ": *
 #import "cover_b2.typ": b2cover-page
@@ -21,6 +22,7 @@
   #text(font: sans, size: 20pt, weight: "bold", fill: accent)[目　录]
 ]
 #v(0.55em)
+#show outline.entry: set text(size: 9.6pt)
 #outline(title: none, depth: 2, indent: auto)
 
 #include "chapters/ch00_front.typ"

@@ -36,7 +36,7 @@
 
 参量产生波场显示聚焦的空间特征可由如下分析看出。式（14.1）—（14.4）表明参量产生波 $p_2$ 的分量以 $omega_3 = omega_1 - omega_2$ 振荡，$q$ 正比于 $P_2^"*"(bold(r)) P_1(bold(r))$ 与 $P_2(bold(r)) P_1^"*"(bold(r))$，其中 $bold(r)$ 为相互作用点坐标。$p_2$ 中以 $omega_3$ 振荡的贡献记为 $p_d(bold(r), t)$。均匀流体中基于叠加的式（14.3）标准解给出
 
-#eqn("14.5")[$ p_d(bold(r)', t) = -integral (S(bold(r), t - |bold(r)' - bold(r)|/c_0))/(4 pi |bold(r)' - bold(r)|) dif^3 r $]
+#eqn("14.5")[$ p_d(bold(r)', t) = -integral (S(bold(r), t - frac(|bold(r)' - bold(r)|, c_0)))/(4 pi |bold(r)' - bold(r)|) dif^3 r $]
 
 #eqn("14.6")[$ S(bold(r), t) = omega_3^2/(2 rho_0 c_0^4) [beta(z) P_2^"*"(bold(r)) P_1(bold(r)) e^(j omega_3 t) + beta(z) P_2(bold(r)) P_1^"*"(bold(r)) e^(-j omega_3 t)] $]
 
@@ -50,7 +50,7 @@
 
 #eqn("14.9")[$ J = beta_e P_2^"*"(0) P_1(0) e^(j omega_3 t - j k_3 r') integral_(-infinity)^infinity e^(-j(x^2 + y^2) F/2) e^(j x G) e^(j y H) dif x dif y $]
 
-#eqn("14.10")[$ F = k_3/|z'| + k_1/z_1 - k_2/z_2, quad G = (k_1 x_1)/z_1 + (k_3 x')/|z'|, quad H = (k_3 y')/|z'| $]
+#eqn("14.10")[$ F = frac(k_3, |z'|) + frac(k_1, z_1) - frac(k_2, z_2), quad G = frac(k_1 x_1, z_1) + frac(k_3 x', |z'|), quad H = frac(k_3 y', |z'|) $]
 
 其中坐标轴取使 $x_2 = y_2 = 0$（如图 14.1），$r'$ 为从原点 $O$ 到观察点 $(x', y', z')$ 的距离。式（14.8）中可写 $J + J^"*" = 2 "Re"(J)$。式（14.9）积分通过把扩散因子近似为 $|z'|^(-1)$ 简化（因相位依赖通常决定 $p_d$），故入射波幅 $P_m$ 只在原点 $O$ 取值，忽略孔径效应。对层远侧的观察点，$z'$ 为负；注意在此近似水平上参量场是对称的：$p_d(x', y', -z', t) = p_d(x', y', z', t)$。
 

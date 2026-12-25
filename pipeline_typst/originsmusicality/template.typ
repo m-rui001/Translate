@@ -179,8 +179,8 @@
 
 // ---------- 参考文献条目 ----------
 #let ref-entry(body) = {
-  block(above: 0em, below: 0.42em)[
-    #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
+  block(above: 1.0em, below: 0.9em)[
+    #set par(first-line-indent: 0pt, justify: true, leading: 0.82em)
     #grid(
       columns: (auto, 1fr),
       column-gutter: 0.45em,
@@ -258,11 +258,11 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.6em)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em)[
     #set par(first-line-indent: 0pt, leading: 0.75em)
     #text(size: 13pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.5em)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em)[
     #set par(first-line-indent: 0pt, leading: 0.75em)
     #text(size: 11.5pt, fill: accent2, it)
   ]

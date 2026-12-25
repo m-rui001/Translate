@@ -101,7 +101,7 @@
   set-style(stroke: (paint: soft, thickness: 0.55pt))
   line((c, 0), (a + 0.12, 0))
   let phi = calc.atan2(ey, ex - c)
-  arc((c, 0), start: 0deg, stop: phi, radius: 0.42)
+  arc((c, 0), start: 0deg, stop: phi, radius: 0.42, anchor: "origin")
   set-style(stroke: none)
   content((c + 0.20, 0.63), [$theta$])
   content((a + 0.30, 0.16), [$0 degree$], anchor: "west")

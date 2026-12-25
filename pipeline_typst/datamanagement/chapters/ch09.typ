@@ -210,7 +210,7 @@ ORDER BY country_name, election_date\")")
 
 图 9.1 的图显示，特别是在东欧，民粹主义政党近十年来不断取得进展。在若干国家，它们的选票份额现已达到 50% 甚至更高。
 
-#fig-box("9.1", image("../figures/fig9-1.png", width: 82%), [不同国家民粹主义政党的选票份额。])
+#fig-box("9.1", image("../figures/fig9-1.svg", width: 82%), [不同国家民粹主义政党的选票份额。])
 
 最后一步，需要关闭数据库连接：
 

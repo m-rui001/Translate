@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 《自发破缺对称性的有效场论》
 // 原作者：Tomáš Brauner

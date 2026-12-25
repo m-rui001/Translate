@@ -49,15 +49,15 @@
     #set par(first-line-indent: 0pt)
     #text(size: 14.5pt, weight: "bold", fill: rgb("#1a3c6e"))[#it]
   ]
-  show heading.where(level: 3): it => block(above: 1.2em, below: 0.6em)[
+  show heading.where(level: 3): it => block(above: 1.2em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 12pt, weight: "bold", fill: rgb("#233d5c"))[#it]
   ]
-  show heading.where(level: 4): it => block(above: 1.0em, below: 0.45em)[
+  show heading.where(level: 4): it => block(above: 1.0em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11pt, weight: "bold", fill: rgb("#233d5c"))[#it]
   ]
-  show heading.where(level: 5): it => block(above: 0.9em, below: 0.4em)[
+  show heading.where(level: 5): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.4pt, weight: "bold", style: "italic", fill: rgb("#233d5c"))[#it]
   ]

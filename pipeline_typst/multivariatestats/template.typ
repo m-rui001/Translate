@@ -23,7 +23,10 @@
       let p = counter(page).get().first()
       if p > 1 {
         set text(size: 8pt, fill: luma(130), font: ("Times New Roman", "Noto Sans SC"))
-        let hs = query(heading.where(level: 1).before(here()))
+        let cur-page = here().page()
+        let onpage = query(heading.where(level: 1)).filter(h => h.location().page() == cur-page)
+        let before = query(heading.where(level: 1).before(here()))
+        let hs = if onpage.len() > 0 { onpage } else { before }
         let cur = if hs.len() > 0 { hs.last().body } else { [实域与复域中的多元统计分析] }
         grid(columns: (1fr, auto), align(left)[实域与复域中的多元统计分析], align(right)[#cur])
         v(-3pt)
@@ -49,15 +52,15 @@
       #line(length: 78%, stroke: 0.9pt + accent2)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, weight: "bold", fill: accent, it.body)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.2pt, weight: "bold", fill: accent2, it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.38em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.5pt, weight: "bold", fill: accent2, it.body)
   ]
@@ -130,8 +133,8 @@
 // ---------- 编号公式 ----------
 #let eqn(num, body) = block(width: 100%, above: 0.62em, below: 0.62em, breakable: false)[
   #set par(first-line-indent: 0pt, justify: false)
-  #grid(columns: (1fr, 3.2em), align(center, body),
-    align(right, text(size: 9.2pt, fill: luma(70))[#("(" + str(num) + ")")]))
+  #grid(columns: (1fr, 3.2em), align(center + horizon, body),
+    align(right + horizon, text(size: 9.2pt, fill: luma(70))[#("(" + str(num) + ")")]))
 ]
 
 // 无编号居中公式
@@ -206,8 +209,8 @@
   #body
 ]
 
-#let refitem(n, body) = block(width: 100%, above: 0.16em, below: 0.16em)[
-  #set par(first-line-indent: 0pt, justify: false, leading: 0.68em)
+#let refitem(n, body) = block(width: 100%, above: 1.0em, below: 0.9em)[
+  #set par(first-line-indent: 0pt, justify: false, leading: 0.82em)
   #grid(columns: (2.6em, 1fr), column-gutter: 0.35em,
     text(size: 9.2pt, fill: luma(35))[#("[" + str(n) + "]")],
     text(size: 9.2pt, body))

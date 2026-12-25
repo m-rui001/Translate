@@ -245,11 +245,11 @@ $ (dot(c)_t)/(c_t) = sigma (A - rho) $
 
 这最早由 Romer（1987）提出。其思想是，你在制造东西的过程中变得更擅长制造：知识是生产本身的副产品。这意味着生产产生外部性。如果每个企业都不将其产生的、可被他人使用的知识的回报内部化，那么尽管在经济层面存在规模报酬递增，企业仍然面临凸技术。由此，竞争行为可以得以保留。让我们用以下生产函数来建模：
 
-#eqn("5.45")[$ y = A k^alpha bar(k)^eta, $]
+#eqn("5.45")[$ y = A k^alpha overline(k)^eta, $]
 
-其中 $bar(k)$ 是知识存量（过去的投资）。据此我们计算资本的（私人）边际产品和增长率：
+其中 $overline(k)$ 是知识存量（过去的投资）。据此我们计算资本的（私人）边际产品和增长率：
 
-#eqn("5.46")[$ f'(k) = A alpha k^(alpha-1) bar(k)^eta = A alpha k^(alpha+eta-1), $]
+#eqn("5.46")[$ f'(k) = A alpha k^(alpha-1) overline(k)^eta = A alpha k^(alpha+eta-1), $]
 
 #eqn("5.47")[$ gamma_c = sigma (A alpha k^(alpha+eta-1) - rho). $]
 
@@ -273,17 +273,17 @@ $ (dot(c)_t)/(c_t) = sigma (A - rho) $
 
 但并非所有种类都被生产。假设只有 $[0, M]$ 这一部分目前可用。设每种中间品的平均生产成本为 1，这意味着我使用的每一单位中
 
-#eqn("5.52")[$ X(i) = bar(X) = Z/M, $]
+#eqn("5.52")[$ X(i) = overline(X) = Z/M, $]
 
 其中 $Z$ 是用于中间投入的总资源。于是，这给出
 
 #eqn("5.53")[$ Y = L^(1-alpha) M (Z/M)^alpha = L^(1-alpha) Z^alpha M^(1-alpha). $]
 
-注意我们可以写 $Z = M bar(X)$，因此 $Z$ 的扩张既可以通过增加 $M$（种类的数量）来实现，也可以通过增加 $bar(X)$（每种被使用的数量）来实现。换言之，你可以把更多资源投入你已经在做的事情，或者投入做不同的事情。因此我们可以写
+注意我们可以写 $Z = M overline(X)$，因此 $Z$ 的扩张既可以通过增加 $M$（种类的数量）来实现，也可以通过增加 $overline(X)$（每种被使用的数量）来实现。换言之，你可以把更多资源投入你已经在做的事情，或者投入做不同的事情。因此我们可以写
 
-#eqn("5.54")[$ Y = L^(1-alpha) (M bar(X))^alpha M^(1-alpha) = L^(1-alpha) bar(X)^alpha M. $]
+#eqn("5.54")[$ Y = L^(1-alpha) (M overline(X))^alpha M^(1-alpha) = L^(1-alpha) overline(X)^alpha M. $]
 
-瞧：增加 $bar(X)$ 会遇到报酬递减（$alpha < 1$），但增加 $M$ 时情况并非如此。换言之，专业化阻止了报酬递减。通过适当选择单位，我们可以有
+瞧：增加 $overline(X)$ 会遇到报酬递减（$alpha < 1$），但增加 $M$ 时情况并非如此。换言之，专业化阻止了报酬递减。通过适当选择单位，我们可以有
 
 #eqn("5.55")[$ M = Z. $]
 
@@ -305,7 +305,7 @@ $ (dot(c)_t)/(c_t) = sigma (A - rho) $
 
 在索洛模型中产生增长陷阱的关键，是对生产函数的形状作出特定假设。特别地，我们假设一个（二阶连续可微的）函数满足
 
-#eqn("5.58")[$ f''(k) = cases(lt 0 \, "if" \, 0 < k < k_a, gt 0 \, "if" \, k_a < k < k_b, lt 0 \, "if" \, k > k_b) $]
+#eqn("5.58")[$ f''(k) = cases(lt 0 & "if"  0 < k < k_a, gt 0 & "if"  k_a < k < k_b, lt 0 & "if"  k > k_b) $]
 
 关键在于生产函数 $f(k)$ 的中间部分表现出规模报酬递增。
 
@@ -315,7 +315,7 @@ $ (dot(c)_t)/(c_t) = sigma (A - rho) $
 
 只有当 $f''(k) = 0$ 时，该导数才可能为零，而根据式（5.58），这发生在 $k = k_a$ 和 $k = k_b$ 处。#super[5] 还可以证明
 
-#eqn("5.60")[$ (partial^2 (s f(k))/k)/(partial k^2) = cases(gt 0 \, "if" \, k = k_a, lt 0 \, "if" \, k = k_b) $]
+#eqn("5.60")[$ (partial^2 (s f(k))/k)/(partial k^2) = cases(gt 0 & "if"  k = k_a, lt 0 & "if"  k = k_b) $]
 
 由此可知，函数 $s f(k)/k$ 具有图 5.5 所描绘的形状。
 

@@ -1,0 +1,5 @@
+// tab_4_9  ZGOUBI 输入/输出清单（等宽文本矢量重排）
+#set page(width: 15.00cm, height: 4.87cm, margin: 0.08cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 6.81pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#raw(block: true, "fieldMap9odeg_f9.inc\nMARKER    #S_AVFMag_90d_f9\n\"TOSCA'\n! IL=2o to log coordinates, spin, etc., in zgoubi.plt every other 1o integration step\n1. 1. 1.1.! Normalization coefficients applied to field, and X, Y Z coordinate values read from map\nHEADER_8                                              ! The field mapfile startswithan 8-line header\n80 151 1 22.1 1.                 !IZ=1for2Dmap;MOD=22forpolar frame;.MOD2=.1:onlyonemapfile\ngeneAVFMap_9odeg_f.9_isochro.out                     !Or[..._f.1_isochro.out,or[...J_Bcst.out,etc\n!Possible boundaries within the field map,to start/stop stepwise integration\n2\n.2   cm                                                                         ! Integration step size\n!Magnetpositioning option\n0. 0. 0. 0.                                                                        ! Magnet positioning\nMARKER'    #E_AVFMag_9d_f9\nEND")

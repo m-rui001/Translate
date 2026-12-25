@@ -59,7 +59,7 @@
   smiles-cetz(
     "C=C",
     origin: P(146, 531), color: false, scale: sc, font-size: mol-font, bond-stroke: mol-stroke,
-    rotation: -68deg,
+    rotation: 0deg,
   )
   // 反应箭头
   draw.line(P(178, 523), P(330, 523), stroke: stroke(paint: c-ink, thickness: 1.2pt))

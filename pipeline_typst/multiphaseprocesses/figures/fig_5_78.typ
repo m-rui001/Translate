@@ -208,7 +208,7 @@
     )
     // 轴标题
     draw.content(P(52, 148), text(size: 12pt)[Level #emph[L] / dm], anchor: "center", angle: 90deg)
-    draw.content(P(523, 283), text(size: 12pt)[Time/h], anchor: "center")
+    draw.content(P(523, 283), text(size: 12pt)[时间/h], anchor: "center")
     // 图例
     let sub = math.equation($L_(u 11)^(O i l)$)
     legend-box(0, 0, sub)
@@ -226,7 +226,7 @@
       ((466.0, "0.375"), (546.0, "0.325")),
     )
     draw.content(P(47, 506), text(size: 12pt)[Mass fraction #emph[w] / -], anchor: "center", angle: 90deg)
-    draw.content(P(523, 641), text(size: 12pt)[Time/h], anchor: "center")
+    draw.content(P(523, 641), text(size: 12pt)[时间/h], anchor: "center")
     let sub = math.equation($w_(s 8, i 1)$)
     legend-box(0, 340, sub)
   }

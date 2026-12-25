@@ -1,0 +1,17 @@
+// 代码截图矢量化：由原图像素坐标 + 转录文本逐字着色生成（非位图）
+#set page(width: 320.040pt, height: 63.000pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 9pt, fill: rgb("#003a4f"))
+#set par(justify: false, leading: 0pt)
+
+// line 1
+#place(top + left, dx: 1.523pt, dy: 1.080pt)[#block(width: 1000pt)[#text(size: 7.083pt)[#text(fill: rgb("#000000"), "Classification")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "table")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), ":")]]]
+// line 2
+#place(top + left, dx: 1.521pt, dy: 9.360pt)[#block(width: 1000pt)[#text(size: 7.103pt)[#text(fill: rgb("#000000"), "Mean")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "cluster")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "probabilities")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "(in")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "columns)")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "by")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "the")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "most")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "probable")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "cluster")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "(rows)")]]]
+// line 4
+#place(top + left, dx: 86.117pt, dy: 28.080pt)[#block(width: 1000pt)[#text(size: 7.150pt)[#text(fill: rgb("#000000"), "Downward")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "transition")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "Upward")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "transition")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "Al")#text(fill: rgb("#5e5e5e"), "t")#text(fill: rgb("#000000"), "ernating")]]]
+// line 5
+#place(top + left, dx: 1.519pt, dy: 37.080pt)[#block(width: 1000pt)[#text(size: 7.117pt)[#text(fill: rgb("#000000"), "Downward")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "transition")#text(fill: rgb("#003a4f"), "             ")#text(fill: rgb("#000000"), "0.95727")#text(fill: rgb("#003a4f"), "            ")#text(fill: rgb("#000000"), "0")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "0267")#text(fill: rgb("#003a4f"), "      ")#text(fill: rgb("#000000"), "0")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "0161")]]]
+// line 6
+#place(top + left, dx: 1.519pt, dy: 46.080pt)[#block(width: 1000pt)[#text(size: 7.126pt)[#text(fill: rgb("#000000"), "Upward")#text(fill: rgb("#003a4f"), " ")#text(fill: rgb("#000000"), "transition")#text(fill: rgb("#003a4f"), "               ")#text(fill: rgb("#000000"), "0.03007")#text(fill: rgb("#003a4f"), "            ")#text(fill: rgb("#000000"), "0")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "8037")#text(fill: rgb("#003a4f"), "      ")#text(fill: rgb("#000000"), "0")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "1662")]]]
+// line 7
+#place(top + left, dx: 1.519pt, dy: 55.080pt)[#block(width: 1000pt)[#text(size: 7.126pt)[#text(fill: rgb("#000000"), "Alternating")#text(fill: rgb("#003a4f"), "                     ")#text(fill: rgb("#000000"), "0.00975")#text(fill: rgb("#003a4f"), "            ")#text(fill: rgb("#000000"), "0")#text(fill: rgb("#003a4f"), ".")#text(fill: rgb("#000000"), "0962")#text(fill: rgb("#003a4f"), "      ")#text(fill: rgb("#000000"), "0")#text(fill: rgb("#5e5e5e"), ".")#text(fill: rgb("#000000"), "8940")]]]

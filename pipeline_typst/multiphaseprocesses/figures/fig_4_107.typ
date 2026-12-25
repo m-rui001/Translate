@@ -245,7 +245,7 @@
   draw.content(P(252, 485), text(size: 12pt)[Pressure p [bar]], anchor: "center")
   draw.content(
     P(25, 278),
-    rotate(-90deg, text(size: 12pt)[Normalized flux J/J#sub[wash] [-]]),
+    rotate(-90deg, text(size: 12pt)[Normalized flux J/J#sub[洗涤] [-]]),
     anchor: "center",
   )
 
@@ -315,12 +315,12 @@
   // 图例内容：短线段 + 标记 + 文字
   let legend-row(y, label, col, shape) = {
     draw.line(P(96, y), P(128, y), stroke: stroke(paint: c-ink, thickness: 1.4pt))
-    if shape == "circle" { mk-circle(110, y, col) } else { mk-diamond(110, y, col) }
+    if shape == "圆圈" { mk-circle(110, y, col) } else { mk-diamond(110, y, col) }
     draw.content(P(134, y), text(size: 11pt)[#label], anchor: "west")
   }
-  legend-row(142, [–1-dodecene], c-ink, "circle")
-  legend-row(162, [H2O], c-gray, "circle")
-  legend-row(182, [H2OOO], c-green, "diamond")
+  legend-row(142, [–1-dodecene], c-ink, "圆圈")
+  legend-row(162, [H2O], c-gray, "圆圈")
+  legend-row(182, [H2OOO], c-green, "菱形")
 
   // ======================= 面板 (b)：膜表面 SEM =======================
   panel-tag(478, 31, "b")
@@ -330,19 +330,19 @@
   texture-pores(465, 68, 706, 247, 3.7, n: 300, pores: 30)
   texture-pores(465, 247, 551, 305, 3.7, n: 80, pores: 10)
   // 仪器信息条（位于左下延伸块底部）
-  info-bar(465, 287, 551, 303, ("S-4800 5.0kV 8.6mm x10.0k SE(M)",))
+  info-bar(465, 287, 551, 303, ("S-4800 5.0kV 8.6mm ×10.0k SE(M)",))
   // 文字说明与比例尺（右侧白底区域）
   draw.rect(P(551, 247), P(706, 305), fill: white, stroke: none)
-  draw.content(P(632, 262), text(size: 11.5pt)[fresh membrane], anchor: "center")
+  draw.content(P(632, 262), text(size: 11.5pt)[新膜], anchor: "center")
   draw.content(P(632, 281), text(size: 11.5pt)[1 µm], anchor: "center")
   scale-bar(632, 294, half: 32)
 
   // --- 下：used membrane ---
   texture-fibers(465, 306, 703, 497, 8.1, n: 150)
   texture-fibers(465, 497, 547, 544, 8.1, n: 40)
-  info-bar(465, 526, 547, 542, ("S-4800 5.0kV 8.6mm x10.0k SE(M)",))
+  info-bar(465, 526, 547, 542, ("S-4800 5.0kV 8.6mm ×10.0k SE(M)",))
   draw.rect(P(547, 497), P(703, 544), fill: white, stroke: none)
-  draw.content(P(630, 512), text(size: 11.5pt)[used membrane], anchor: "center")
+  draw.content(P(630, 512), text(size: 11.5pt)[用过的膜], anchor: "center")
   draw.content(P(630, 530), text(size: 11.5pt)[1 µm], anchor: "center")
   scale-bar(630, 540, half: 32)
 
@@ -357,8 +357,8 @@
   scale-bar(750, 295, half: 16)
   // 仪器信息条（两行）
   info-bar(776, 283, 1048, 300, (
-    "HV 5.00 kV | WD 6.6 mm | VP850S | Zentrum für Elektronenmikroskopie TU Berlin",
-    "Mag 10.00 KX | 30.0 nm | 5.0 um | 1.0 um",
+    "HV 5.00 kV | WD 6.6 mm | VP850S | 柏林工业大学电子显微镜中心",
+    "放大倍数 10.00 KX | 30.0 nm | 5.0 μm | 1.0 μm",
   ))
 
   // --- 下：截面（200 nm） ---
@@ -367,7 +367,7 @@
   draw.content(P(746, 512), text(size: 10.5pt)[200 nm], anchor: "center")
   scale-bar(748, 530, half: 17)
   info-bar(766, 526, 1048, 544, (
-    "HV 5.00 kV | WD 6.6 mm | VP850S | Zentrum für Elektronenmikroskopie TU Berlin",
-    "Mag 100.00 KX | 30.0 nm | 500 nm | 200 nm",
+    "HV 5.00 kV | WD 6.6 mm | VP850S | 柏林工业大学电子显微镜中心",
+    "放大倍数 100.00 KX | 30.0 nm | 500 nm | 200 nm",
   ))
 })

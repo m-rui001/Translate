@@ -145,11 +145,11 @@
   // ===================================================================
   draw.rect(P(430, 32), P(599, 128), radius: 10 * u, fill: white, stroke: frame-stroke)
   diamond(458.5, 53)
-  draw.content(P(480, 53), anchor: "west", [#text(size: 11.5pt)[185rpm]])
+  draw.content(P(480, 53), anchor: "west", [#text(size: 11.5pt)[185 rpm]])
   tri(458.8, 82.3)
-  draw.content(P(480, 82), anchor: "west", [#text(size: 11.5pt)[200rpm]])
+  draw.content(P(480, 82), anchor: "west", [#text(size: 11.5pt)[200 rpm]])
   dot(458.6, 107.7)
-  draw.content(P(480, 108), anchor: "west", [#text(size: 11.5pt)[250rpm]])
+  draw.content(P(480, 108), anchor: "west", [#text(size: 11.5pt)[250 rpm]])
 
   // ===================================================================
   // 6) 显微照片（右侧）：底色 + 颗粒纹理

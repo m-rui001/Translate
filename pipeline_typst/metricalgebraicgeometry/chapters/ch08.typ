@@ -10,18 +10,18 @@
 
 设 $X$ 是 $RR^n$ 的有限子集。$y in X$ 的 Voronoi 胞腔收集所有在 $X$ 中最近点为 $y$ 的点。记欧几里得范数为 $d(u, x) = norm(u - x)$，Voronoi 胞腔等于
 
-#eqn("8.1")[$ op("Vor")_X (y) := { u in RR^n mid y in argmin_(x in X) d(u, x) }. $]
+#eqn("8.1")[$ op("Vor")_X (y) := { u in RR^n divides y in argmin_(x in X) d(u, x) }. $]
 
 对这些胞腔及其对构型 $X$ 的依赖性的研究，在计算几何及其众多应用中无处不在。我们从如下事实开始：Voronoi 胞腔是（可能无界的）凸多面体，至多有 $abs(X) - 1$ 个面。
 
 #prop("8.1")[
   有限集 $X subset RR^n$ 中点 $y$ 的 Voronoi 胞腔是多面体
 
-  #eqn("8.2")[$ op("Vor")_X (y) = { u in RR^n mid ⟨u, x - y⟩ <= 1/2 (norm(x)^2 - norm(y)^2) quad "对所有" x in X \\ {y} }. $]
+  #eqn("8.2")[$ op("Vor")_X (y) = { u in RR^n divides ⟨u, x - y⟩ <= 1/2 (norm(x)^2 - norm(y)^2) quad "对所有" x in X \\ {y} }. $]
 ]
 
 #proof[
-  按定义，Voronoi 胞腔 $op("Vor")_X (y)$ 由所有满足对所有 $x in X \\ {y}$ 有 $d(u, x) >= d(u, y)$ 的点 $u$ 组成。这等价于 $norm(u - x)^2 - norm(u - y)^2$ 非负。但该表达式等于 $norm(x)^2 - norm(y)^2 - 2⟨u, x - y⟩$。要点是二次项消失，因此该表达式关于 $u$ 是线性的。 ∎
+  按定义，Voronoi 胞腔 $op("Vor")_X (y)$ 由所有满足对所有 $x in X \\ {y}$ 有 $d(u, x) >= d(u, y)$ 的点 $u$ 组成。这等价于 $norm(u - x)^2 - norm(u - y)^2$ 非负。但该表达式等于 $norm(x)^2 - norm(y)^2 - 2⟨u, x - y⟩$。要点是二次项消失，因此该表达式关于 $u$ 是线性的。 
 ]
 
 随着 $y$ 遍历集合 $X$，Voronoi 胞腔的汇集也称为 $X$ 的 *Voronoi 图*。这是把 $RR^n$ 多面体剖分成有限多个凸胞腔。
@@ -31,7 +31,7 @@
 #prop("8.2")[
   若 $y$ 是簇 $X$ 的光滑点，则其 Voronoi 胞腔 $op("Vor")_X (y)$ 是 $c$ 维仿射法空间
 
-  #dmath[$ N_X (y) := y + N_y X = { u in RR^n mid u - y "垂直于" X "在" y "处的切空间" } $]
+  #dmath[$ N_X (y) := y + N_y X = { u in RR^n divides u - y "垂直于" X "在" y "处的切空间" } $]
 
   中的凸半代数满维子集。
 ]
@@ -39,7 +39,7 @@
 #proof[
   固定 $u in op("Vor")_X (y)$。考虑 $X$ 中靠近 $y$ 的任意点 $x$，令 $v = x - y$。(8.2) 中的不等式蕴涵 $⟨u, v⟩ <= 1/2 (norm(y + v)^2 - norm(y)^2) = ⟨y, v⟩ + 1/2 norm(v)^2$。对 $X$ 在 $y$ 处切空间中的任意 $w$，存在 $v = epsilon w + O(epsilon^2)$ 使得 $x = y + v$ 位于 $X$ 中。
 
-  上述不等式给出 $⟨u, w⟩ <= ⟨y, w⟩$，把 $w$ 换成 $-w$ 也一样。于是 $⟨u - y, w⟩ = 0$，因此 $u$ 位于法空间 $N_X (y)$ 中。我们已经论证 $op("Vor")_X (y)$ 是凸的。由 Tarski 量词消去定理，它是半代数的。这使我们能从公式 (8.2) 中消去 $x$。最后，Voronoi 胞腔 $op("Vor")_X (y)$ 在 $c$ 维空间 $N_X (y)$ 中是满维的，因为 $y$ 的 $epsilon$-邻域中每个点在 $X$ 中都有唯一最近点。此外，若 $u in N_X (y)$ 且 $abs(u - y) < epsilon$，则 $y$ 必是 $X$ 中离 $u$ 最近的点。 ∎
+  上述不等式给出 $⟨u, w⟩ <= ⟨y, w⟩$，把 $w$ 换成 $-w$ 也一样。于是 $⟨u - y, w⟩ = 0$，因此 $u$ 位于法空间 $N_X (y)$ 中。我们已经论证 $op("Vor")_X (y)$ 是凸的。由 Tarski 量词消去定理，它是半代数的。这使我们能从公式 (8.2) 中消去 $x$。最后，Voronoi 胞腔 $op("Vor")_X (y)$ 在 $c$ 维空间 $N_X (y)$ 中是满维的，因为 $y$ 的 $epsilon$-邻域中每个点在 $X$ 中都有唯一最近点。此外，若 $u in N_X (y)$ 且 $abs(u - y) < epsilon$，则 $y$ 必是 $X$ 中离 $u$ 最近的点。 
 ]
 
 理解簇 $X$ 的 Voronoi 胞腔的一种方法是从 $X$ 中取一个很大但有限的样本，并考虑该样本的 Voronoi 图。这是对所需极限对象的有限逼近。通过取越来越细的样本，Voronoi 图应很好地收敛到具有无穷多个低维区域的剖分，即 Voronoi 胞腔 $op("Vor")_X (y)$。Brandt 与 Weinstein 在 [25] 中针对 $n = 2$ 且 $X$ 为曲线的情形研究了这一过程。图 8.1 给出了类似于 [25, 图 1] 的图示。注意，对 $n >= 3$，Voronoi 胞腔一般不是多面体。
@@ -60,12 +60,12 @@ Voronoi 胞腔 $op("Vor")_X (y)$ 在法空间 $N_X (y)$ 中的拓扑边界记作
   设 $X$ 是 $RR^3$ 中一般代数曲线。对 $y in X$，Voronoi 胞腔 $op("Vor")_X (y)$ 是法平面 $N_X (y)$ 中的凸集。其代数边界 $partial_"alg" op("Vor")_X (y)$ 是次数为 $nu_X (y)$ 的平面曲线。该 Voronoi 度可用 $X$ 的次数与亏格表达。具体地，当 $X$ 是 $RR^3$ 中两个一般二次曲面的交时，该次数为 12。图 8.2 显示这样一条曲线 $X$ 及点 $y in X$ 处的法平面。Voronoi 胞腔 $op("Vor")_X (y)$ 是右侧高亮的平面凸区域。其代数边界 $partial_"alg" op("Vor")_X (y)$ 是次数为 $nu_X (y) = 12$ 的曲线。拓扑边界 $partial op("Vor")_X (y)$ 只是该代数边界的一小部分。 ⋄
 ]
 
-#fig("8.1", [$X = {x^4 - x^2 y^2 + y^4 - 4x^2 - 2y^2 - x - 4y + 1 = 0}$ 所示四次曲线，称为蝴蝶曲线或齿曲线。每幅图中，灰线是曲线上或曲线附近一个有限样本的 Voronoi 图的边界。从左到右，样本点数增加。Voronoi 图变得更细并趋近于曲线的 Voronoi 图。注意这里中轴 $op("Med")(X)$ 如何显现。关于可达性 $tau (X)$ 见 [25, 例 6.1]。], image("../figures/fig-8-1.png", width: 94%))
+#fig("8.1", [$X = {x^4 - x^2 y^2 + y^4 - 4x^2 - 2y^2 - x - 4y + 1 = 0}$ 所示四次曲线，称为蝴蝶曲线或齿曲线。每幅图中，灰线是曲线上或曲线附近一个有限样本的 Voronoi 图的边界。从左到右，样本点数增加。Voronoi 图变得更细并趋近于曲线的 Voronoi 图。注意这里中轴 $op("Med")(X)$ 如何显现。关于可达性 $tau (X)$ 见 [25, 例 6.1]。], image("../figures/fig-8-1.svg", width: 94%))
 
-#fig("8.2", [一条四次空间曲线，显示其在一个法平面中的 Voronoi 胞腔。], image("../figures/fig-8-2.png", width: 72%))
+#fig("8.2", [一条四次空间曲线，显示其在一个法平面中的 Voronoi 胞腔。], image("../figures/fig-8-2.svg", width: 72%))
 
 #ex("8.5", title: [三维空间中的曲面])[
-  固定 $QQ[x_1, x_2, x_3]$ 中次数 $d >= 2$ 的一般多项式 $f$，令 $X = V(f)$ 为其在 $RR^3$ 中的曲面。一般点 $y in X$ 处的法空间是仿射直线 $N_X (y) = {y + lambda · nabla f(y) mid lambda in RR}$。Voronoi 胞腔 $op("Vor")_X (y)$ 是 $N_X (y)$ 中包含 $y$ 的（可能无界的）线段。拓扑边界 $partial op("Vor")_X (y)$ 由 $QQ[lambda]$ 中一个不可约多项式的零点中的至多两个点组成。我们将看到这个一元多项式的次数为 $d^3 + d - 7$。其复零点构成代数边界 $partial_"alg" op("Vor")_X (y)$。因此曲面 $X$ 的 Voronoi 度为 $d^3 + d - 7$。注意，在这个例子中，“在定义域上”的假设变得很重要。这里定义域是 $QQ$。一个边界点的 $QQ$-Zariski 闭包是 $partial_"alg" op("Vor")_X (y)$ 中所有 $d^3 + d - 7$ 个点的集合。 ⋄
+  固定 $QQ[x_1, x_2, x_3]$ 中次数 $d >= 2$ 的一般多项式 $f$，令 $X = V(f)$ 为其在 $RR^3$ 中的曲面。一般点 $y in X$ 处的法空间是仿射直线 $N_X (y) = {y + lambda · nabla f(y) divides lambda in RR}$。Voronoi 胞腔 $op("Vor")_X (y)$ 是 $N_X (y)$ 中包含 $y$ 的（可能无界的）线段。拓扑边界 $partial op("Vor")_X (y)$ 由 $QQ[lambda]$ 中一个不可约多项式的零点中的至多两个点组成。我们将看到这个一元多项式的次数为 $d^3 + d - 7$。其复零点构成代数边界 $partial_"alg" op("Vor")_X (y)$。因此曲面 $X$ 的 Voronoi 度为 $d^3 + d - 7$。注意，在这个例子中，“在定义域上”的假设变得很重要。这里定义域是 $QQ$。一个边界点的 $QQ$-Zariski 闭包是 $partial_"alg" op("Vor")_X (y)$ 中所有 $d^3 + d - 7$ 个点的集合。 ⋄
 ]
 
 #ex("8.6", title: [三维空间中的二次曲面])[
@@ -128,7 +128,7 @@ $C_I (y)$ 的实簇位于 $RR^(2n)$ 中。它由所有点对 $(u, x)$ 组成，�
   这个例子中饱和化问题微妙而有趣。在 (8.3) 中，我们没有对理想 $N_I$ 作饱和化，这导致 (8.5) 中的三个分支。相反，假设用曲线的奇点作饱和化，即把 $N_I$ 替换为 $N_I : ⟨x_1, x_2⟩^infinity$。则 (8.4) 产生比 (8.5) 严格更大的理想。第二个素理想消失，$op("Vor")_I (y)$ 仅是第一个与第三个素理想的交。几何上，我们失去了点 $(-26, 18)$。这是合理的，因为该点到 $(4, 8)$ 与 $(0, 0)$ 的距离相同。饱和化步骤已从代数表示中去除了奇点 $(0, 0)$。所得的 Voronoi 理想只看到等距的光滑点对。 ⋄
 ]
 
-#fig("8.3", [尖点三次曲线用红色显示。光滑点的 Voronoi 胞腔是绿色线段。尖点的 Voronoi 胞腔是由蓝色曲线界定的蓝色凸区域。], image("../figures/fig-8-3.png", width: 62%))
+#fig("8.3", [尖点三次曲线用红色显示。光滑点的 Voronoi 胞腔是绿色线段。尖点的 Voronoi 胞腔是由蓝色曲线界定的蓝色凸区域。], image("../figures/fig-8-3.svg", width: 62%))
 
 尖点三次曲线 $X$ 非常特殊。若把 $X$ 替换为 $RR^2$ 中（在 $QQ$ 上定义的）一般三次曲线，则模 $N_I (y)$，$op("Vor")_I (y)$ 由 $QQ[u_1, u_2]$ 中一个次数为八的不可约多项式生成。因此，一般平面三次曲线的期望 Voronoi 度为 $nu_X (y) = 8$。 ⋄
 
@@ -276,10 +276,10 @@ $C_I (y)$ 的实簇位于 $RR^(2n)$ 中。它由所有点对 $(u, x)$ 组成，�
 
   #dmath[$ A = mat(0, 0; 0, U) $]
 
-  组成，其中 $U$ 是任意 $(m-r) times (n-r)$ 矩阵。矩阵 $V$ 是离 $V + A$ 最近的秩 $r$ 矩阵，当且仅当 $U$ 的谱范数小于 $u$。这表明 Voronoi 胞腔 $op("Vor")_X (V)$ 是法空间中的满维凸体，我们已把法空间与矩阵 $U$ 等同。也就是说，$op("Vor")_X (V)$ 等于谱范数下 $RR^((m-r) times (n-r))$ 中单位球的 $u$ 倍。 ∎
+  组成，其中 $U$ 是任意 $(m-r) times (n-r)$ 矩阵。矩阵 $V$ 是离 $V + A$ 最近的秩 $r$ 矩阵，当且仅当 $U$ 的谱范数小于 $u$。这表明 Voronoi 胞腔 $op("Vor")_X (V)$ 是法空间中的满维凸体，我们已把法空间与矩阵 $U$ 等同。也就是说，$op("Vor")_X (V)$ 等于谱范数下 $RR^((m-r) times (n-r))$ 中单位球的 $u$ 倍。 
 ]
 
-#fig("8.4", [秩 1 的对称 $3 times 3$ 矩阵的 Voronoi 胞腔是三维凸体。分别显示 Frobenius 范数（左）与欧几里得范数（右）下的情形。讨论见例 8.25。], image("../figures/fig-8-4.png", width: 90%))
+#fig("8.4", [秩 1 的对称 $3 times 3$ 矩阵的 Voronoi 胞腔是三维凸体。分别显示 Frobenius 范数（左）与欧几里得范数（右）下的情形。讨论见例 8.25。], image("../figures/fig-8-4.svg", width: 90%))
 
 定理 8.24 的证明给出关于行列式簇 $X$ 的 Voronoi 胞腔 $op("Vor")_X (V)$ 的下述视角。假设 $m = n$。考虑 $RR^n$ 中至多有 $r$ 个非零坐标的向量集合 $Z$。这是具有 $binom(n, r)$ 个分支的可约簇，每个分支是一个坐标子空间。对这种子空间中一般点 $y$，Voronoi 胞腔 $op("Vor")_Z (y)$ 是凸多胞形。它与 $n-r$ 维正立方体全等，而该立方体是 $RR^(n-r)$ 上 $L_infinity$-范数的单位球。由定理 8.24，Voronoi 胞腔 $op("Vor")_X (V)$ 是该立方体在正交变换群下的轨道。为使这一作用有意义，这里把 $RR^(n-r)$ 与 $RR^((n-r) times (n-r))$ 中对角矩阵空间等同。
 

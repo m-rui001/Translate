@@ -71,14 +71,14 @@
     ]
   }
   // 三级标题：节
-  show heading.where(level: 3): it => block(above: 1.35em, below: 0.5em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.35em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 13pt, weight: "bold", fill: c-main, it.body)
     #v(0.12em)
     #line(length: 100%, stroke: 0.55pt + c-line)
   ]
   // 四级标题：小节
-  show heading.where(level: 4): it => block(above: 1.0em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.66em)
     #text(size: 11.4pt, weight: "bold", fill: c-accent, it.body)
   ]
@@ -237,11 +237,11 @@
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   block(width: 100%)[
-    #set par(first-line-indent: 0pt, justify: true, leading: 0.74em, spacing: 0.42em)
+    #set par(first-line-indent: 0pt, justify: true, leading: 0.68em, spacing: 0.28em)
     #set text(size: 9.2pt)
     #table(
       columns: (1.0em, 1fr), column-gutter: 0.32em,
-      stroke: none, inset: (x: 0pt, y: 2.1pt),
+      stroke: none, inset: (x: 0pt, y: 1.0pt),
       align: (left + top, left + top),
       ..items.map(it => ([], it)).flatten()
     )

@@ -21,27 +21,27 @@
 
 我们将逐步考虑越来越一般的情形；这样做是为了说明这些符号所代表的（具体、有效的）含义，并为下面证明强逼近作准备。关于一个简短而统一的证明（它也重新证明 CRT），见习题 28.1。
 
-#thm("28.1.8", title: [强逼近])[设 $S subset.eq op("Pl") bb(Q)$ 是一个非空位集合。那么映射 $bb(Q) arrow.r bb(Q)_(v n o t i n S)'$ 的像稠密。]
+#thm("28.1.8", title: [强逼近])[设 $S subset.eq op("Pl") bb(Q)$ 是一个非空位集合。那么映射 $bb(Q) arrow.r bb(Q)_(v in.not S)'$ 的像稠密。]
 
-*28.1.9.* 用开集的标准基将强逼近写开来，它等价于：给定一个与 $S$ 不交的有限集合 $T subset.eq op("Pl") bb(Q)$、对每个 $v in T$ 给定 $x_v in bb(Q)_v$，以及 $epsilon > 0$，则存在 $x in bb(Q)$，使得对所有 $v in T$ 都有 $|x-x_v|_v < epsilon$，并且对所有满足 $p n o t i n S c u p T$ 且 $p ne infinity$ 的素数 $p$，都有 $x in bb(Z)_p$。
+*28.1.9.* 用开集的标准基将强逼近写开来，它等价于：给定一个与 $S$ 不交的有限集合 $T subset.eq op("Pl") bb(Q)$、对每个 $v in T$ 给定 $x_v in bb(Q)_v$，以及 $epsilon > 0$，则存在 $x in bb(Q)$，使得对所有 $v in T$ 都有 $|x-x_v|_v < epsilon$，并且对所有满足 $p in.not S c u p T$ 且 $p ne infinity$ 的素数 $p$，都有 $x in bb(Z)_p$。
 
-强逼近推出弱逼近，只需忘掉 $S$，并对 $T$ 中的 $x_v$ 作弱逼近即可。这里“弱”与“强”的区别确实有意义。在弱逼近中，我们只满足有限多个条件，而对位 $v n o t i n S$ 处的有理数不作任何控制。相反，在强逼近中，集合 $S$ 的作用被调换了：我们在所有 $v n o t i n S$ 处都指定了条件，这些条件要么是在有限多个位 $T$ 处作逼近，如 28.1.9 所述，要么是在其余位处要求整性。（这导致实位处的结论略有不对称；我们可以通过定义 $bb(Z)_infinity := (-1,1)$ 来恢复对称，但这不会增加实质内容，因为我们只需把这个区间加入 $T$ 即可。）
+强逼近推出弱逼近，只需忘掉 $S$，并对 $T$ 中的 $x_v$ 作弱逼近即可。这里“弱”与“强”的区别确实有意义。在弱逼近中，我们只满足有限多个条件，而对位 $v in.not S$ 处的有理数不作任何控制。相反，在强逼近中，集合 $S$ 的作用被调换了：我们在所有 $v in.not S$ 处都指定了条件，这些条件要么是在有限多个位 $T$ 处作逼近，如 28.1.9 所述，要么是在其余位处要求整性。（这导致实位处的结论略有不对称；我们可以通过定义 $bb(Z)_infinity := (-1,1)$ 来恢复对称，但这不会增加实质内容，因为我们只需把这个区间加入 $T$ 即可。）
 
 *定理 28.1.8 的证明.* 我们证明其表述 28.1.9。自然地，我们回到弱逼近的证明。不失一般性（因为这样证明的是更强的结论），可设 $|S|=1$。
 
-若 $S={infinity}$，则我们在集合 $T$ 上应用弱逼近的第二步：所得的 $x=x'/d$ 已满足对所有 $q n o t i n T$ 都有 $x in bb(Z)_q$，因为此时 $q$ 不整除 $d$。
+若 $S={infinity}$，则我们在集合 $T$ 上应用弱逼近的第二步：所得的 $x=x'/d$ 已满足对所有 $q in.not T$ 都有 $x in bb(Z)_q$，因为此时 $q$ 不整除 $d$。
 
-现在设 $S={e l l}$，其中 $e l l$ 是素数。我们回到情形 3。为了定义 $y$，注意到 $bb(Z)[1/e l l] subset bb(R)$ 稠密，因此可取 $y in bb(Z)[1/e l l]$，特别地，对所有 $q n o t i n {e l l}$ 都有 $y in bb(Z)_q$。我们刚刚证明，可以取 $y' in bb(Z)_q$，对所有 $q n o t i n T$ 都成立。对于整数 $m$，我们断言可取 $m=e l l^k$，其中 $k in bb(Z)_(ge 0)$：事实上，我们是在应用情形 1（CRT）；如 28.1.1 所述，这要求对 $p in T$ 有 $m equiv 1 (mod p^(n_p))$（其中 $n_p in bb(Z)_(ge 1)$，且 $e l l ne p$），因此只需令 $k$ 为 $e l l$ 在各群 $(bb(Z)/p^(n_p)bb(Z))^times$ 中阶的公倍数。作了这个加强后，对于所有 $q n o t i n S c u p T$，都有 $x=y'/m+y in bb(Z)_q$。$square$
+现在设 $S={ell}$，其中 $ell$ 是素数。我们回到情形 3。为了定义 $y$，注意到 $bb(Z)[1/ell] subset bb(R)$ 稠密，因此可取 $y in bb(Z)[1/ell]$，特别地，对所有 $q in.not {ell}$ 都有 $y in bb(Z)_q$。我们刚刚证明，可以取 $y' in bb(Z)_q$，对所有 $q in.not T$ 都成立。对于整数 $m$，我们断言可取 $m=ell^k$，其中 $k in bb(Z)_(ge 0)$：事实上，我们是在应用情形 1（CRT）；如 28.1.1 所述，这要求对 $p in T$ 有 $m equiv 1 (mod p^(n_p))$（其中 $n_p in bb(Z)_(ge 1)$，且 $ell ne p$），因此只需令 $k$ 为 $ell$ 在各群 $(bb(Z)/p^(n_p)bb(Z))^times$ 中阶的公倍数。作了这个加强后，对于所有 $q in.not S c u p T$，都有 $x=y'/m+y in bb(Z)_q$。$square$
 
 *28.1.10.* 希望从 $S={infinity}$ 时强逼近的证明中已经看得清楚：除了乘法的连续性，所需的关键结论是映射 $bb(Z) arrow.r bb(Z)/m bb(Z)$ 对所有 $m in bb(Z)$ 都是满射，而这正是 CRT 所保证的。更简洁地说，所需的是映射 $bb(Z) arrow.r bb(Z)$ 的像稠密。
 
 *28.1.11.* 在弱逼近中，我们可以用乘法群 $bb(Q)^times$ 替代加法群 $bb(Q)$：映射 $bb(Q)^times arrow.r product_(v in S) bb(Q)_v^times$ 的像当然稠密。
 
-然而，嵌入 $bb(Q)^times arrow.r bb(Q)_(v n o t i n S)'^times$ 的像并不稠密：也就是说，$bb(Q)^times$ 不满足强逼近。事实上，取 $S={infinity}$，则 $bb(Q)_(v n o t i n S)'^times=bb(Q)^times$；又因为 $bb(Z)^times c a p bb(Q)^times=bb(Z)^times={plus.minus 1}$，开集 $bb(Z)^times setminus {plus.minus 1}$ 与 $bb(Q)^times$ 不相交。结合 28.1.10 来看，问题也体现于如下事实：当 $m ge 7$ 时，$bb(Z)^times={plus.minus 1}$ 到 $(bb(Z)/m bb(Z))^times$ 的映射不是满射。
+然而，嵌入 $bb(Q)^times arrow.r bb(Q)_(v in.not S)'^times$ 的像并不稠密：也就是说，$bb(Q)^times$ 不满足强逼近。事实上，取 $S={infinity}$，则 $bb(Q)_(v in.not S)'^times=bb(Q)^times$；又因为 $bb(Z)^times c a p bb(Q)^times=bb(Z)^times={plus.minus 1}$，开集 $bb(Z)^times setminus {plus.minus 1}$ 与 $bb(Q)^times$ 不相交。结合 28.1.10 来看，问题也体现于如下事实：当 $m ge 7$ 时，$bb(Z)^times={plus.minus 1}$ 到 $(bb(Z)/m bb(Z))^times$ 的映射不是满射。
 
 == 28.2　▷$op("SL")_2(bb(Q))$ 的强逼近
 
-现在我们在非交换的背景下考察逼近。为了引出本节引言的第二部分，我们考虑最简单的情形 $B=op("Mat")_2(bb(Q))$，并取 $S={infinity}$，于是 $bb(Q)_(v n o t i n S)'=bb(Q)_(f)$；类比来看，这相当于考察 CRT 的一个非交换推广。
+现在我们在非交换的背景下考察逼近。为了引出本节引言的第二部分，我们考虑最简单的情形 $B=op("Mat")_2(bb(Q))$，并取 $S={infinity}$，于是 $bb(Q)_(v in.not S)'=bb(Q)_(f)$；类比来看，这相当于考察 CRT 的一个非交换推广。
 
 *28.2.1.* 回顾 $B_v=op("Mat")_2(bb(Q)_v) approx bb(Q)_v^4$ 带有坐标拓扑（见第 13.5 节）；因此，$B=op("Mat")_2(bb(Q))$ 的弱逼近与强逼近都由 $bb(Q)$ 的相应结论推出，而 $op("GL")_2(bb(Q))$ 的弱逼近则由行列式的连续性推出。
 
@@ -153,10 +153,10 @@ $SL_2(R) arrow.r SL_2(R/m)$
 *证明.* 不妨设 $m$ 非零。由中国剩余定理，$R/m$ 是有限个局部阿廷主理想环的直积。因此 $R/m$ 是欧几里得环，并且由引理 28.3.3 的推广，群 $SL_2(R/m)$ 由初等矩阵生成：见习题 28.6。$SL_2(R/m)$ 中的每个初等矩阵都可提升为 $SL_2(R)$ 中的一个初等矩阵，命题得证。□
 
 #cor("28.3.6")[设 $F$ 是一个整体域，$R subset.eq F$ 是带有适用集合 $S$ 的整体环。则映射
-$SL_2(F) arrow.r SL_2(F^S) = product_(v n o t i n S) SL_2(F_v)$
+$SL_2(F) arrow.r SL_2(F^S) = product_(v in.not S) SL_2(F_v)$
 的像是稠密的。]
 
-*证明.* 为简便起见，记 $F = F^S$，$R = product_(v n o t i n S) R_v$。我们先证明 $SL_2(R) arrow.r SL_2(hat(R))$ 是稠密的。若 $U subset.eq SL_2(hat(R))$ 是开集，则 $U$ 包含形如
+*证明.* 为简便起见，记 $F = F^S$，$R = product_(v in.not S) R_v$。我们先证明 $SL_2(R) arrow.r SL_2(hat(R))$ 是稠密的。若 $U subset.eq SL_2(hat(R))$ 是开集，则 $U$ 包含形如
 ${ beta in SL_2(hat(R)) : beta equiv alpha_m (mod m) }$
 的标准开邻域，其中 $alpha_m in SL_2(R/m)$，且 $m subset.eq R$。于是由命题 28.3.5 的满射性可知 $U sect SL_2(R) ne emptyset$。
 
@@ -166,7 +166,7 @@ ${ beta in SL_2(hat(R)) : beta equiv alpha_m (mod m) }$
 
 本节再给出强逼近的一个动机，将其与理想类集联系起来，正如艾希勒定理中预示的那样（见第 17.8 节）。
 
-在本章余下部分，我们采用如下记号。设 $R$ 是带有适用集合 $S$ 的整体环，$F = F r a c R$ 是其整体域。设 $B$ 是 $F$ 上的一个四元数代数，且 $O subset.eq B$ 是一个 $R$-序。
+在本章余下部分，我们采用如下记号。设 $R$ 是带有适用集合 $S$ 的整体环，$F = Frac R$ 是其整体域。设 $B$ 是 $F$ 上的一个四元数代数，且 $O subset.eq B$ 是一个 $R$-序。
 
 *28.4.1.* 根据 27.7.1，约化范数映射
 #eqn("28.4.2")[$nrd: Cls O = B^times backslash B^times / O^times arrow.r F^times_>Omega_0 backslash F^times / nrd(O^times)$]
@@ -334,7 +334,7 @@ $ I(T) := I tensor_R R(T) $
 
 #ex("28.5.19")[设 $B$ 是全实（数）域 $F$ 上的定四元数代数，令 $S$ 为阿基米德位集合，于是 $R = Z_F$。令 $O$ 为 $B$ 中的局部范数极大 $R$-序。假设 $Cl_(Omega,R) = {1}$，并令 $p subset.eq R$ 是一个在 $B$ 中不分歧的素理想。那么由命题 28.5.18，$Cls(O)$ 中的每个理想类都包含一个整数 $O$-理想，其约化范数是 $p$ 的幂。
 
-作为特殊情形，可以取 $F = Q$：此时 $Cl_(Omega,Z) = Cl^+(Z) = {1}$。因此，如果 $B$ 是判别式为 $D$ 的 $Q$ 上的定四元数代数，且 $O subset.eq B$ 是局部范数极大的序（例如艾希勒序），那么对于满足 $p not| D$ 的素数 $p$，每个可逆右 $O$-理想类都可以由一个整数理想表示，该理想的约化范数是 $p$ 的幂。]
+作为特殊情形，可以取 $F = Q$：此时 $Cl_(Omega,Z) = Cl^+(Z) = {1}$。因此，如果 $B$ 是判别式为 $D$ 的 $Q$ 上的定四元数代数，且 $O subset.eq B$ 是局部范数极大的序（例如艾希勒序），那么对于满足 $p nmid D$ 的素数 $p$，每个可逆右 $O$-理想类都可以由一个整数理想表示，该理想的约化范数是 $p$ 的幂。]
 
 == 28.6　进一步的应用
 
@@ -373,7 +373,7 @@ $ nrd(O^times) = R^times_(>Omega_0). $]
 
 *证明.* 令 $u in R^times_(>Omega_0)$。我们对定理 28.6.1 的论证稍作修改后重复使用。令 $M$ 为 $O$ 的层。
 
-令 $p mid M$ 为整除层 $M$ 的素理想。我们选取同构
+令 $p divides M$ 为整除层 $M$ 的素理想。我们选取同构
 $ B_p tilde.eq M_2(F_p) ，$
 使得 $alpha_p$ 处于有理标准形，并令 $O'_p$ 为 $M_2(F_p)$ 中与 $O$ 具有相同层的标准艾希勒序。定义
 $ U_p := { beta_p in B_p^1 : beta_p alpha in O'_p }. $
@@ -382,9 +382,9 @@ $ U_p := { beta_p in B_p^1 : beta_p alpha in O'_p }. $
 $ mat(t, u^(-1); -1, 0) mat(1, 0; 0, u) = mat(t, 1; -1, 0) $
 表明 $U_p ne emptyset$。
 
-对于所有其他满足 $p not| M$ 的素理想 $p$，我们按照 (28.6.2) 定义 $U_p$。如定理 28.6.1 的证明中一样，我们找到 $beta in B^1$，使得 $nrd(beta alpha) = u$，并且令 $gamma' = beta alpha$，满足对所有 $p mid M$ 都有 $gamma'_p in O'_p$。
+对于所有其他满足 $p nmid M$ 的素理想 $p$，我们按照 (28.6.2) 定义 $U_p$。如定理 28.6.1 的证明中一样，我们找到 $beta in B^1$，使得 $nrd(beta alpha) = u$，并且令 $gamma' = beta alpha$，满足对所有 $p divides M$ 都有 $gamma'_p in O'_p$。
 
-由于 $gamma'$ 是整的，它属于某个 $R$-序 $O'$，该序在所有 $p mid M$ 处等于 $O'_p$，而在所有 $p not| M$ 处是极大序。因此 $O'$ 是层为 $M$ 的艾希勒序。
+由于 $gamma'$ 是整的，它属于某个 $R$-序 $O'$，该序在所有 $p divides M$ 处等于 $O'_p$，而在所有 $p nmid M$ 处是极大序。因此 $O'$ 是层为 $M$ 的艾希勒序。
 
 最后，由于 $Cl_(G(O),R) = Cl_(Omega,R)$ 是平凡的，型集 $Typ(O)$ 也由推论 28.5.6 可知是平凡的。因此
 $ O = nu O' nu^(-1) $
@@ -468,7 +468,7 @@ $
 $
 beta O = alpha O,
 $
-从而 $beta = alpha gamma$，其中 $gamma in O^times$。由于 $beta$ 是全正的，对于所有实位 $v n o t i n Omega$，有
+从而 $beta = alpha gamma$，其中 $gamma in O^times$。由于 $beta$ 是全正的，对于所有实位 $v in.not Omega$，有
 $
 "sgn"(v(op("nrd")(gamma))) = "sgn"(v(op("nrd")(alpha))) = epsilon_v,
 $
@@ -516,7 +516,7 @@ $
 
 #lem("28.7.2", title: [$F$ 的强逼近])[设 $S subset.eq P l F$ 是一个有限非空位集合。则映射
 $
-F arrow.r F_(not S) := product_(v n o t i n S) F_v
+F arrow.r F_(not S) := product_(v in.not S) F_v
 $
 的像是稠密的。]
 
@@ -588,7 +588,7 @@ $
 + $f(x) = x^2 - t x + 1$ 在 $F$ 上不可约且可分；
 + 对所有 $v in Sigma$，有 $abs(t - t_v)_v < epsilon$；
 + 对所有 $v in Sigma$，$f(x)$ 在 $F_v$ 上不可约；以及
-+ 对所有 $v n o t i n S union Sigma$，有 $abs(t - t_v)_v le 1$。]
++ 对所有 $v in.not S union Sigma$，有 $abs(t - t_v)_v le 1$。]
 
 *证明.* 我们如同引理 14.7.6（以及推论 14.7.8）中一样论证，但现在使用强逼近（引理 28.7.2）而不是弱逼近。我们的工作稍微容易一些，因为我们只要求不可约性，而不要求可分性。
 
@@ -606,7 +606,7 @@ gamma = (gamma_v)_v in B^1;
 $
 我们将找到一个收敛到 $gamma$ 的 $B^1$ 中元素序列。
 
-*步骤 1：设置。* 我们声称，由康托尔式对角化论证，只需考虑对除有限多个 $v$ 外均有 $gamma_v = 1$ 的情形。事实上，对于一个与 $S$ 不相交的有限集合 $T subset.eq P l F$，令 $gamma[T]$ 为如下伊代尔：将 $gamma$ 中满足 $v n o t i n T$ 的分量 $gamma_v$ 替换为 $1$。于是，对于一列最终包含每个位 $v$ 的集合 $T$，有
+*步骤 1：设置。* 我们声称，由康托尔式对角化论证，只需考虑对除有限多个 $v$ 外均有 $gamma_v = 1$ 的情形。事实上，对于一个与 $S$ 不相交的有限集合 $T subset.eq P l F$，令 $gamma[T]$ 为如下伊代尔：将 $gamma$ 中满足 $v in.not T$ 的分量 $gamma_v$ 替换为 $1$。于是，对于一列最终包含每个位 $v$ 的集合 $T$，有
 $
 gamma[T] arrow.r gamma.
 $
@@ -616,7 +616,7 @@ $
 
 为此，令 $O subset B$ 是一个参考 $R$-序，令 $T subset.eq P l F$ 是一个与 $S$ 不相交的有限位集合，其中包含满足 $gamma_v ne 1$ 的素位 $v$ 以及 $S$ 外 $B$ 的分歧位。我们考虑如下形式的开邻域：
 $
-U = product_(v in T) gamma_v U_v times product_(v n o t i n S union T) O^1_v,
+U = product_(v in T) gamma_v U_v times product_(v in.not S union T) O^1_v,
 $
 其中 $U_v subset.eq B^1_v$ 是 $1$ 的一个开邻域。
 
@@ -628,7 +628,7 @@ $
 
 我们按如下方式定义伊代尔 $t$ 的各个分量。
 
-+ 若 $v n o t i n S union T$，取
++ 若 $v in.not S union T$，取
   $
   t_v = op("trd")(gamma_v) = 2.
   $
@@ -657,7 +657,7 @@ v_"spl" in S
 $
 尚未处理（特别地，
 $
-v_"spl" n o t i n Ram B union T
+v_"spl" in.not Ram B union T
 $
 ）。
 
@@ -712,7 +712,7 @@ $
 gamma'_(n,v) arrow.r gamma_v = 1.
 $
 
-*步骤 4：协调序列。* 通过“协调”共轭元 $alpha_n$，我们将分两步（子步骤）构造一个趋于 $gamma$ 的 $B^1$ 中的序列。首先，由主定理 27.6.14，$w i d e h a t{B}^times / B^times$ 是紧的。因此取一个子序列后，可设 $alpha_n = delta_n mu_n$，其中 $mu_n in B^times$ 且 $delta_n arrow.r delta = (delta_v)_v in w i d e h a t{B}^times$。其次，由 $B$ 的弱逼近（命题 28.7.3），$B^times$ 在 $p r o d_(v in T) B_v^times$ 中稠密，因此存在一个来自 $B^times$ 的序列 $nu_n$，使得 $nu_n arrow.r (delta_v)_(v in T)$。
+*步骤 4：协调序列。* 通过“协调”共轭元 $alpha_n$，我们将分两步（子步骤）构造一个趋于 $gamma$ 的 $B^1$ 中的序列。首先，由主定理 27.6.14，$hat{B}^times / B^times$ 是紧的。因此取一个子序列后，可设 $alpha_n = delta_n mu_n$，其中 $mu_n in B^times$ 且 $delta_n arrow.r delta = (delta_v)_v in hat{B}^times$。其次，由 $B$ 的弱逼近（命题 28.7.3），$B^times$ 在 $product_(v in T) B_v^times$ 中稠密，因此存在一个来自 $B^times$ 的序列 $nu_n$，使得 $nu_n arrow.r (delta_v)_(v in T)$。
 
 *步骤 5：结论。* 为了得出结论，我们考察序列
 #eqn("28.7.7")[$(nu_n mu_n) beta_n (nu_n mu_n)^(-1) = (nu_n delta_n^(-1)) gamma'_n (delta_n nu_n^(-1)).$]
@@ -731,18 +731,18 @@ $
 
 由于强逼近十分重要，我们现在给出它的第二种证明；其基本要素相同，但借助一些群论事实简化了前一证明的最后几个步骤。我们遵循 Swan [Swa80, §14]，其中引用了 Kneser [Kne66a, Kne66b]、Platonov [Pla69-70] 和 Prasad [Pra77]；另见 Kleinert 的阐述 [Klt2000, §4.2]。
 
-令 $Z := c l(B^1) le B^1$ 为 $B^1$ 在 $B^1$ 中的闭包。对于 $v n o t i n S$，我们通过在第 $v$ 个分量取 $(..., 1, alpha_v, 1, ...)$，将 $B_v^1$ 嵌入 $B^1$。
+令 $Z := c l(B^1) le B^1$ 为 $B^1$ 在 $B^1$ 中的闭包。对于 $v in.not S$，我们通过在第 $v$ 个分量取 $(..., 1, alpha_v, 1, ...)$，将 $B_v^1$ 嵌入 $B^1$。
 
-#lem("28.8.1")[若对几乎所有 $v n o t i n S$ 都有 $B_v^1 subset.eq Z$，则 $Z = B^1$。]
+#lem("28.8.1")[若对几乎所有 $v in.not S$ 都有 $B_v^1 subset.eq Z$，则 $Z = B^1$。]
 
-*证明.* 设存在有限集合 $T$，使得对所有 $v n o t i n T$ 都有 $B_v^1 subset.eq Z$。取 $gamma in B^1$。若对所有 $v in T$ 都有 $gamma_v = 1$，则 $gamma$ 是 $Z$ 中元素的极限（在有限层面上作逼近），故 $gamma in Z$。否则，由 $B$ 的弱逼近（命题 28.7.3），存在 $gamma' in B^1$，使得对所有 $v in T$，$gamma'$ 都接近 $gamma_v$。令 $beta_v = 1$（$v in T$），并令 $beta_v = (gamma')^(-1) gamma_v$（$v n o t i n T$）；则 $beta in Z$，而 $gamma$ 是 $gamma' beta$ 的极限。□
+*证明.* 设存在有限集合 $T$，使得对所有 $v in.not T$ 都有 $B_v^1 subset.eq Z$。取 $gamma in B^1$。若对所有 $v in T$ 都有 $gamma_v = 1$，则 $gamma$ 是 $Z$ 中元素的极限（在有限层面上作逼近），故 $gamma in Z$。否则，由 $B$ 的弱逼近（命题 28.7.3），存在 $gamma' in B^1$，使得对所有 $v in T$，$gamma'$ 都接近 $gamma_v$。令 $beta_v = 1$（$v in T$），并令 $beta_v = (gamma')^(-1) gamma_v$（$v in.not T$）；则 $beta in Z$，而 $gamma$ 是 $gamma' beta$ 的极限。□
 
 现在考虑
 #eqn("28.8.2")[$Z_1 := { gamma in Z : gamma_v = 1 "对除有限多个外的所有" v }.$]
 
 #lem("28.8.3")[$Z_1 t r i c h e v r o n. B^1$ 是一个正规子群。]
 
-*证明.* 取 $gamma in B^1$，并取 $alpha in Z_1$，使得对有限集合 $T$ 外的所有 $v$ 都有 $alpha_v = 1$。由 $B$ 的弱逼近（命题 28.7.3），存在 $gamma' in B^1$，使得对所有 $v in T$，$gamma'$ 都接近 $gamma_v$。因此，当 $v in T$ 时，$(gamma')^(-1) alpha gamma'$ 接近 $gamma_v^(-1) alpha gamma_v$；而当 $v n o t i n T$ 时，
+*证明.* 取 $gamma in B^1$，并取 $alpha in Z_1$，使得对有限集合 $T$ 外的所有 $v$ 都有 $alpha_v = 1$。由 $B$ 的弱逼近（命题 28.7.3），存在 $gamma' in B^1$，使得对所有 $v in T$，$gamma'$ 都接近 $gamma_v$。因此，当 $v in T$ 时，$(gamma')^(-1) alpha gamma'$ 接近 $gamma_v^(-1) alpha gamma_v$；而当 $v in.not T$ 时，
 $(gamma')^(-1) alpha_v gamma' = (gamma')_v^(-1) alpha_v (gamma')_v = 1$，
 所以它是 $Z$ 中这类元素的极限。因此 $(gamma')^(-1) alpha gamma' in Z_1$，从而 $(gamma')^(-1) Z_1 gamma' subset.eq Z_1$，故 $Z_1 t r i c h e v r o n. B^1$。□
 
@@ -758,11 +758,11 @@ $(gamma')^(-1) alpha_v gamma' = (gamma')_v^(-1) alpha_v (gamma')_v = 1$，
 - 对所有 $v in Ram(B)$，在 $F_v$ 上不可约；
 - $t$ 可以任意好地逼近伊代尔 $t$，因此我们可以设 $t in R$。
 
-由嵌入的局部整体原理（命题 14.6.7），存在 $beta in B^1$ 使得 $f(beta) = 0$；而且 $beta$ 是整的，因此属于某个极大序。这样，我们构造出一个序列 $beta_n$，使得 $trd(beta_n) arrow.r t$。对满足 $t_v arrow.r 1$（$v in Ram(B)$）的情形重复这一过程并作对角化后，我们可以设对所有 $v n o t i n \{w\}$ 都有 $t_v = 1$。
+由嵌入的局部整体原理（命题 14.6.7），存在 $beta in B^1$ 使得 $f(beta) = 0$；而且 $beta$ 是整的，因此属于某个极大序。这样，我们构造出一个序列 $beta_n$，使得 $trd(beta_n) arrow.r t$。对满足 $t_v arrow.r 1$（$v in Ram(B)$）的情形重复这一过程并作对角化后，我们可以设对所有 $v in.not \{w\}$ 都有 $t_v = 1$。
 
 由推论 27.6.25，极大 $R$-序 $cal(O)$ 的型集 $Typ(cal(O))$ 是有限的；取其代表元 $cal(O)_i$。将元素 $beta_n$ 共轭后，不妨设每个 $beta_n$ 都属于某个序 $cal(O)_i$。由抽屉原理，存在一个序包含无穷多个 $beta_n$，因此取子序列后可设对所有 $n$ 都有 $beta_n in cal(O)_1$。
 
-但关键就在于此：$cal(O)_1$ 是紧的，所以可以取一个收敛子序列 $beta_n arrow.r beta in cal(O)_1$。按构造，每个 $beta_n$ 的约化特征多项式都可分，且对所有 $v n o t i n \{w\}$，$trd(beta_(n,v)) arrow.r 1$，故对所有 $v n o t i n \{w\}$，$beta_(n,v) arrow.r beta_v = 1$。另一方面，$trd(beta_(n,w)) arrow.r t_w$，而 $x^2 - t_w x + 1$ 不可约，因此 $beta_w n o t i n F_w^times$，如所求。□
+但关键就在于此：$cal(O)_1$ 是紧的，所以可以取一个收敛子序列 $beta_n arrow.r beta in cal(O)_1$。按构造，每个 $beta_n$ 的约化特征多项式都可分，且对所有 $v in.not \{w\}$，$trd(beta_(n,v)) arrow.r 1$，故对所有 $v in.not \{w\}$，$beta_(n,v) arrow.r beta_v = 1$。另一方面，$trd(beta_(n,w)) arrow.r t_w$，而 $x^2 - t_w x + 1$ 不可约，因此 $beta_w in.not F_w^times$，如所求。□
 
 == 28.9　⋆正规化子群
 
@@ -774,15 +774,15 @@ $(gamma')^(-1) alpha_v gamma' = (gamma')_v^(-1) alpha_v (gamma')_v = 1$，
 #eqn("18.5.5")[$1 arrow.r N_(B^times)(cal(O))/(F^times cal(O)^times) arrow.r Pic_R(cal(O)) arrow.r Idl(cal(O))/PIdl(cal(O)) arrow.r 1$]
 
 它是通过将一个双模的类视为模去主理想后的双边理想类而得到的。伊代尔词典（27.6.26）给出正合性的另一种证明：存在典范双射
-$Idl(cal(O)) arrow.r N_(w i d e h a t(B)^times)(cal(O))/w i d e h a t(cal(O)^times)$，
-其中 $N_(w i d e h a t(B)^times)(cal(O))$ 表示 $w i d e h a t{B}^times$ 中 $w i d e h a t{cal(O)}$ 的正规化子。要得到 $Idl(cal(O))/PIdl(cal(O))$，我们对 $N(cal(O))$ 取商；要得到 $Idl(cal(O))/PIdl(R)$，则对 $F^times$ 取商。因此，正合序列 (18.5.5) 可以改写为
-#eqn("28.9.2")[$1 arrow.r F^times backslash N_(B^times)(cal(O))/cal(O)^times arrow.r F^times backslash N_(w i d e h a t(B)^times)(cal(O))/w i d e h a t(cal(O)^times) arrow.r N_(B^times)(cal(O)) backslash N_(w i d e h a t(B)^times)(cal(O))/w i d e h a t(cal(O)^times) arrow.r 1$]
+$Idl(cal(O)) arrow.r N_(hat(B)^times)(cal(O))/hat(cal(O)^times)$，
+其中 $N_(hat(B)^times)(cal(O))$ 表示 $hat{B}^times$ 中 $hat{cal(O)}$ 的正规化子。要得到 $Idl(cal(O))/PIdl(cal(O))$，我们对 $N(cal(O))$ 取商；要得到 $Idl(cal(O))/PIdl(R)$，则对 $F^times$ 取商。因此，正合序列 (18.5.5) 可以改写为
+#eqn("28.9.2")[$1 arrow.r F^times backslash N_(B^times)(cal(O))/cal(O)^times arrow.r F^times backslash N_(hat(B)^times)(cal(O))/hat(cal(O)^times) arrow.r N_(B^times)(cal(O)) backslash N_(hat(B)^times)(cal(O))/hat(cal(O)^times) arrow.r 1$]
 其正合性此时一目了然。
 
 *28.9.3.* 我们有一个有基点集合之间的映射
 $Idl(cal(O)) arrow.r Cls(cal(O)), quad I mapsto [I]$
 而 $PIdl(cal(O))$ 是此映射的核，即 $op("Cls")(cal(O))$ 中平凡类的原像。将此映射与约化范数复合，得到群同态：
-#eqn("28.9.3")[$c: Idl(cal(O)) arrow.r Cl_(G(cal(O)))(R) = F_(>Omega_0)^times backslash w i d e h a t(F)^times / nrd(w i d e h a t(cal(O)^times)), quad I mapsto [nrd(I)]$]
+#eqn("28.9.3")[$c: Idl(cal(O)) arrow.r Cl_(G(cal(O)))(R) = F_(>Omega_0)^times backslash hat(F)^times / nrd(hat(cal(O)^times)), quad I mapsto [nrd(I)]$]
 
 #lem("28.9.4")[假设 $B$ 是 $S$-非定的。那么 $PIdl(cal(O)) = ker(c)$，也就是说，
 $PIdl(cal(O)) = \{ I in Idl(cal(O)) : [nrd(I)] " 在 " Cl_(G(cal(O)))(R) " 中是平凡的" \}$。]
@@ -820,9 +820,9 @@ $[nrd(J^(-1) I J)] = [nrd(I)] in Cl_(G(cal(O)))(R) = Cl_(G(cal(O)'))(R)$
 定义 (28.9.9) 是有意义的，因为 $Idl(R)$ 确实是一个子群：若 $a in Idl(R)$，则 $[nrd(a cal(O))] = [a]^2 in (Cl_(G(cal(O)))(R))^2$。
 
 #ex("28.9.10")[假设 $cal(O)$ 是一个判别式为 $N$ 的艾希勒序。那么 (23.4.21) 给出同构
-$Idl(cal(O))/Idl(R) equiv p r o d_(frak(p) | N) bb(Z)/2bb(Z)$。
+$Idl(cal(O))/Idl(R) equiv product_(frak(p) | N) bb(Z)/2bb(Z)$。
 
-因此，$A L(cal(O))$ 是一个阿贝尔 $2$-群；当 $(Cl_(G(cal(O)))(R))^2$ 平凡时，它同构于 $p r o d_(frak(p) | N) bb(Z)/2bb(Z)$。例如，对于 $cal(O) = M_2(R) subset.eq B = M_2(F)$，群 $A L(cal(O))$ 是平凡群。]
+因此，$A L(cal(O))$ 是一个阿贝尔 $2$-群；当 $(Cl_(G(cal(O)))(R))^2$ 平凡时，它同构于 $product_(frak(p) | N) bb(Z)/2bb(Z)$。例如，对于 $cal(O) = M_2(R) subset.eq B = M_2(F)$，群 $A L(cal(O))$ 是平凡群。]
 
 *28.9.11.* 存在群同态
 $ Idl(R) arrow.r Idl(O), quad a mapsto a O; $  
@@ -918,7 +918,7 @@ $(Cl R)[2]^u p h a r p o o n O = (Cl R)[2]$；
 我们以关于稳定类群的最后一个结果结束这一宏大的章节，并恢复一些一般性；我们曾在定理 20.7.16 中宣布过该定理的一个特殊情形。
 
 #thm("28.10.1", title: [Fröhlich–Swan 定理])[
-设 $R$ 是一个整体环，$F = F r a c R$，设 $B$ 是一个中心单 $F$-代数，并且 $O subset.eq B$ 是一个 $R$-序。令 $Omega subset.eq P l F$ 为满足
+设 $R$ 是一个整体环，$F = Frac R$，设 $B$ 是一个中心单 $F$-代数，并且 $O subset.eq B$ 是一个 $R$-序。令 $Omega subset.eq P l F$ 为满足
 $ B_v tilde.eq M_m(H) $
 （某个 $m ge 1$）的 $F$ 的实位 $v$ 的集合。则约化范数诱导出有限阿贝尔群的同构
 $ nrd: S t C l O arrow.r F^times_(>Omega 0) backslash F^times / nrd(O^times) $  
@@ -965,11 +965,11 @@ $ I oplus O tilde.eq O^(oplus 2) ，$
 
 == 习题
 
-除非另有说明，设 $R$ 是带有可容许集合 $S$ 的整体环，$F = F r a c R$，设 $B$ 是 $F$ 上的四元数代数，并且 $O subset.eq B$ 是一个 $R$-序。
+除非另有说明，设 $R$ 是带有可容许集合 $S$ 的整体环，$F = Frac R$，设 $B$ 是 $F$ 上的四元数代数，并且 $O subset.eq B$ 是一个 $R$-序。
 
-#exer("28.1")[给出 $m a t h b b Q$ 的弱逼近性的另一种证明如下。
+#exer("28.1")[给出 $@ B B _ Q @$ 的弱逼近性的另一种证明如下。
 
-(a) 设 $S subset.eq P l(m a t h b b Q)$ 是一个有限非空的位集合。证明：对于每个 $v in S$，存在 $y_v in m a t h b b Q^times$，使得
+(a) 设 $S subset.eq P l(@ B B _ Q @)$ 是一个有限非空的位集合。证明：对于每个 $v in S$，存在 $y_v in @ B B _ Q @^times$，使得
 $ |y_v|_v l t 1 $
 且对所有 $v' in S setminus {v}$ 都有
 $ |y_v|_(v') g t 1 。$
@@ -979,14 +979,14 @@ $ y_infinity := product_(p in S) 1/p $
 ；为了得到 $y_p$，将 $y_infinity$ 乘以 $p$ 的某个幂。】
 
 (b) 对于 (a) 中构造的元素 $y_v$，证明对所有 $v in S$，有
-$ 1/(1 + y_v^n) arrow.r 1 in m a t h b b Q_v $
+$ 1/(1 + y_v^n) arrow.r 1 in @ B B _ Q @_v $
 且当 $v' ne v$ 时
-$ 1/(1 + y_v^n) arrow.r 0 in m a t h b b Q_(v') 。$
+$ 1/(1 + y_v^n) arrow.r 0 in @ B B _ Q @_(v') 。$
 【这与中国剩余定理的证明有何关系？】]
 
-#exer("28.2")[证明：对所有 $N ge 1$，群 $SL_2(m a t h b b Z/N m a t h b b Z)$ 由两个阶为 $N$ 的元素生成。]
+#exer("28.2")[证明：对所有 $N ge 1$，群 $SL_2(@ B B _ Z @/N @ B B _ Z @)$ 由两个阶为 $N$ 的元素生成。]
 
-#exer("28.3")[设 $F$ 是一个域，且 $n in m a t h b b Z_(ge 2)$。证明：初等矩阵（即只在一个非对角位置上不同于单位矩阵的矩阵）作为一个群生成 $SL_n(F)$。
+#exer("28.3")[设 $F$ 是一个域，且 $n in @ B B _ Z @_(ge 2)$。证明：初等矩阵（即只在一个非对角位置上不同于单位矩阵的矩阵）作为一个群生成 $SL_n(F)$。
 
 【提示：用归纳法论证，并通过初等行、列变换将一个矩阵化为单位矩阵。】]
 
@@ -1002,7 +1002,7 @@ $ 1/(1 + y_v^n) arrow.r 0 in m a t h b b Q_(v') 。$
 #exer("28.6")[在本题中，我们为命题 28.3.5 的证明补充细节，考虑不一定是整环的环上的初等矩阵。
 
 设 $A$ 是一个交换环（带单位元 $1$），不必是整环。称 $A$ 是欧几里得的，如果存在函数
-$ N: A arrow.r m a t h b b Z_(ge 0) $
+$ N: A arrow.r @ B B _ Z @_(ge 0) $
 使得对所有满足 $b ne 0$ 的 $a,b in A$，都存在 $q,r in A$，使
 $ a = q b + r $
 且
@@ -1022,7 +1022,7 @@ $ m = min{N(b) : b ne 0} 。$
 
 (d) 设 $A$ 是阿廷局部主理想环，且唯一极大理想为
 $ m = pi A 。$
-（例如，可以取 $A = R / p^e$，其中 $R$ 是戴德金整环，$p$ 是非零素理想，且 $e in m a t h b b Z_(ge 0)$。）证明：对于所有满足 $x ne 0$ 的 $x in A$，存在 $u in A^times$ 以及唯一的 $n in m a t h b b Z_(ge 0)$，使得
+（例如，可以取 $A = R / p^e$，其中 $R$ 是戴德金整环，$p$ 是非零素理想，且 $e in @ B B _ Z @_(ge 0)$。）证明：对于所有满足 $x ne 0$ 的 $x in A$，存在 $u in A^times$ 以及唯一的 $n in @ B B _ Z @_(ge 0)$，使得
 $ x = u pi^n 。$
 证明 $A$ 关于 $N(x) = n$ 是欧几里得的。
 
@@ -1039,12 +1039,12 @@ $pi_i: A arrow.r A_i$ 是投影。]
 
 #exer("28.7")[考虑四元数代数 $B := (-11,-17 | bb(Q))$，并令 $cal(O) = bb(Z) oplus bb(Z)i oplus bb(Z)j oplus bb(Z)i j$。那么 $B$ 是定定的，因此强逼近不适用。事实上，证明 $B^1 subset.not B^times hat(cal(O))^times$，如下所示。
 
-(a) 求 $a,b,c,d,m in bb(Z)$，其中 $3 n o t d i v i d e s m$，使得
+(a) 求 $a,b,c,d,m in bb(Z)$，其中 $3 nmid m$，使得
 $ a^2 + 11b^2 = c^2 + 17d^2 = 3m. $
 
 (b) 现在令 $alpha = (alpha_p)_p in hat(B)^times$，满足
 $ alpha_3 = (a+b i)(c+d j)^(-1) = (a+b i)(c-d j)/(3m) $
-且当 $p ne 3$ 时 $alpha_p=1$。证明 $alpha in B^1$ 且 $alpha n o t i n B^times hat(cal(O))^times$。[提示：注意，$nrd|_(cal(O))$ 仅以 $plus.minus 3$ 表示 $9$。]
+且当 $p ne 3$ 时 $alpha_p=1$。证明 $alpha in B^1$ 且 $alpha in.not B^times hat(cal(O))^times$。[提示：注意，$nrd|_(cal(O))$ 仅以 $plus.minus 3$ 表示 $9$。]
 
 (c) 证明右 $cal(O)$-理想 $I_1 := 3cal(O)+(a+b i)cal(O)$ 和 $I_2 := 3cal(O)+(c+d i)cal(O)$ 都不是主理想。这与 (b) 有何关系？]
 

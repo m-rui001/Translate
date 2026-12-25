@@ -14,7 +14,7 @@
 
 #let u = 24 / 1058
 #set page(width: 24cm, height: 479 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
 #let P(x, y) = (x * u, -y * u)
@@ -99,8 +99,8 @@
 
 // 子图编号圆圈 + 斜体字母
 #let panel-tag(x, y, label) = {
-  draw.circle(P(x, y), radius: 15 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.3pt))
-  draw.content(P(x, y), text(font: "Times New Roman", style: "italic", weight: "bold", size: 14pt)[#label], anchor: "center")
+  draw.circle(P(x, y), radius: 16.5 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.3pt))
+  draw.content(P(x, y), text(font: "Times New Roman", style: "italic", weight: "bold", size: 16pt)[#label], anchor: "center")
 }
 
 // ---------------------------------------------------------------------
@@ -117,26 +117,27 @@
     draw.line(P(x, 393), P(x, if big { 401 } else { 398 }), stroke: axis-stroke)
     if big {
       let lab = ("0.00", "0.05", "0.10", "0.15", "0.20", "0.25", "0.30").at(calc.quo(i, 2))
-      draw.content(P(x, 418), text(font: "Times New Roman", size: 11pt)[#lab], anchor: "center")
+      draw.content(P(x, 418), text(size: 12.5pt)[#lab], anchor: "center")
     }
   }
   // y 轴刻度：20~80 每 10 °C 一格
   for i in range(0, 7) {
     let y = 393 - i * 48.5
     draw.line(P(91.5, y), P(83, y), stroke: axis-stroke)
-    draw.content(P(76, y), text(font: "Times New Roman", size: 11pt)[#{ 20 + i * 10 }], anchor: "east")
+    draw.content(P(76, y), text(size: 12.5pt)[#{ 20 + i * 10 }], anchor: "east")
   }
   // 轴标题
-  draw.content(P(22, 245), rotate(-90deg, origin: center, reflow: true)[T / °C], anchor: "center")
-  draw.content(P(298, 437), text(font: "Times New Roman", size: 12pt)[w], anchor: "center")
-  draw.content(P(325, 447), text(font: "Times New Roman", size: 9pt)[surfactant], anchor: "center")
+  draw.content(P(22, 245), rotate(-90deg, origin: center, reflow: true)[#text(size: 13.5pt)[T / °C]], anchor: "center")
+  draw.content(P(298, 437), text(size: 13.5pt)[w], anchor: "center")
+  draw.content(P(325, 447), text(size: 10.5pt)[表面活性剂], anchor: "center")
+// 说明：w 为主变量，surfactant 为其下标；下方子图同
 
   // 实心方块数据（高温分支）
   for (x, y) in (
-    (0.005, 79.2), (0.010, 79.9), (0.010, 74.0), (0.019, 74.0),
-    (0.028, 71.1), (0.066, 71.5), (0.077, 72.0), (0.090, 72.0),
-    (0.105, 73.1), (0.120, 75.1), (0.164, 77.0), (0.216, 78.8),
-    (0.218, 80.4), (0.241, 82.1),
+    (0.004, 79.5), (0.010, 78.3), (0.011, 74.2), (0.020, 74.2),
+    (0.030, 71.3), (0.067, 71.5), (0.078, 72.1), (0.0915, 72.0),
+    (0.107, 73.2), (0.122, 74.9), (0.149, 77.0), (0.152, 75.5),
+    (0.1645, 77.0), (0.2155, 79.9), (0.220, 78.3), (0.240, 82.0),
   ) {
     sq-solid(ax(x), ay(y))
   }
@@ -144,7 +145,7 @@
   for (x, y) in (
     (0.007, 53.0), (0.008, 56.1), (0.025, 47.5), (0.039, 42.2),
     (0.057, 49.0), (0.064, 52.6), (0.065, 54.7), (0.084, 54.4),
-    (0.095, 58.6), (0.108, 61.0), (0.109, 59.8), (0.160, 69.0),
+    (0.095, 58.6), (0.105, 59.9), (0.112, 61.0), (0.160, 69.0),
   ) {
     sq-hollow(ax(x), ay(y))
   }
@@ -165,7 +166,7 @@
     draw.line(P(x, 393), P(x, if big { 401 } else { 398 }), stroke: axis-stroke)
     if big {
       let lab = ("0.00", "0.05", "0.10", "0.15", "0.20", "0.25", "0.30").at(calc.quo(i, 2))
-      draw.content(P(x, 418), text(font: "Times New Roman", size: 11pt)[#lab], anchor: "center")
+      draw.content(P(x, 418), text(size: 12.5pt)[#lab], anchor: "center")
     }
   }
   // y 轴刻度：60~130 每 10 °C 标注，每 5 °C 一小格
@@ -175,12 +176,12 @@
     let major = calc.even(i)
     draw.line(P(622.5, y), P(if big { 614 } else { 617 }, y), stroke: axis-stroke)
     if major {
-      draw.content(P(608, y), text(font: "Times New Roman", size: 11pt)[#{ 60 + i * 5 }], anchor: "east")
+      draw.content(P(608, y), text(size: 12.5pt)[#{ 60 + i * 5 }], anchor: "east")
     }
   }
   // 轴标题
-  draw.content(P(570, 245), rotate(-90deg, origin: center, reflow: true)[T / °C], anchor: "center")
-  draw.content(P(837, 447), text(font: "Times New Roman", size: 12pt)[γ], anchor: "center")
+  draw.content(P(570, 245), rotate(-90deg, origin: center, reflow: true)[#text(size: 13.5pt)[T / °C]], anchor: "center")
+  draw.content(P(837, 447), text(size: 13.5pt)[γ], anchor: "center")
 
   // --- 青色曲线（上分支）：穿过除 (0.253, 99.8) 外各点，在 0.25 附近下凹后回升 ---
   {
@@ -257,7 +258,7 @@
     sq-solid(bx(x), by(y))
   }
   // 标注 α=0.5
-  draw.content(P(950, 302), text(font: "Times New Roman", weight: "bold", size: 14pt)[α=0.5], anchor: "west")
+  draw.content(P(950, 302), text(weight: "bold", size: 16pt)[α=0.5], anchor: "west")
   panel-tag(557, 30, "b")
 }
 

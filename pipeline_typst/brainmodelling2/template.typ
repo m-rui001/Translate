@@ -55,14 +55,14 @@
     ]
   }
   // 二级标题：节 / 参考文献
-  show heading.where(level: 2): it => block(above: 1.3em, below: 0.5em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.3em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
     #text(size: 14.2pt, fill: c-main-d, it.body)
     #v(0.2em)
     #line(length: 100%, stroke: 0.55pt + c-line)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.38em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 11.9pt, fill: c-main, it.body)
   ]

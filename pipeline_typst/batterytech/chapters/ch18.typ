@@ -61,7 +61,7 @@ PROMETHEE II 中没有确定权重的特定方法，通常使用其他方法完�
 偏好函数的选择能够识别备选方案之间的偏好程度，其中 0 表示无差异，1 表示严格偏好。根据所选函数的类型，可以定义偏好阈值（p）和/或无差异阈值（q）。Q 表示可忽略的最大差异，p 表示代表完全偏好的最小差异 \[38\]。表 18.1 列出了 PROMETHEE 中的六种偏好函数。当所有准则均采用 III 型 V 形偏好函数且偏好阈值 P 取相同值时，PROMETHEE II 等价于 WSM \[19, 37\]。
 
 #tabcap("18.1")[PROMETHEE 偏好函数 \[38\]]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -72,22 +72,22 @@ PROMETHEE II 中没有确定权重的特定方法，通常使用其他方法完�
   table.header(table.cell(fill: luma(236))[#align(center)[#strong[偏好函数]]], table.cell(fill: luma(236))[#align(center)[#strong[阈值]]], table.cell(fill: luma(236))[#align(center)[#strong[图形表示]]]),
   table.cell(fill: luma(236))[#align(center)[#strong[I 型 – 常规型]]],
   [无],
-  [#image("/figures/tab18_1_1.png", width: 100%)],
+  [#image("/figures/tab18_1_1.svg", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[II 型 – U 型]]],
   [q – 无差异],
-  [#image("/figures/tab18_1_2.png", width: 100%)],
+  [#image("/figures/tab18_1_2.svg", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[III 型 – V 型]]],
   [p – 偏好],
-  [#image("/figures/tab18_1_3.png", width: 100%)],
+  [#image("/figures/tab18_1_3.svg", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[IV 型 – 水平型]]],
   [q, p],
-  [#image("/figures/tab18_1_4.png", width: 100%)],
+  [#image("/figures/tab18_1_4.svg", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[V 型 – 含无差异的 V 型（线性）]]],
   [q, p],
-  [#image("/figures/tab18_1_5.png", width: 100%)],
+  [#image("/figures/tab18_1_5.svg", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[VI 型 – 高斯型]]],
   [S – 高斯阈值],
-  [#image("/figures/tab18_1_6.png", width: 100%)]
+  [#image("/figures/tab18_1_6.svg", width: 100%)]
 )
 ]
 
@@ -100,7 +100,7 @@ PROMETHEE II 中没有确定权重的特定方法，通常使用其他方法完�
 表 18.2 给出了常用 MCDA 方法在能源技术背景下与可持续性评估理想特性相关的表现。可以看出为何级别高于方法更适合与可持续性相关的决策问题。它们能够透彻理解问题的构建方式，以准确表征决策者的偏好，并利用概率分布、模糊集和阈值等技术考虑不确定信息，因此极具价值 \[25\]。
 
 #tabcap("18.2")[MCDA 方法在可持续性评估所需属性方面的性能 \[12, 14\]]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -152,7 +152,7 @@ MCDA 软件通过提供不同方法来支持用户的决策过程。现有多种
 
 MCDA KIT 工具是一个独立的 Java 桌面应用程序，其目标是教授并演示多种可用 MCDA 方法，并在实际运行环境中应用 MCDA。前者体现为灵活的设计，便于快速轻松地集成新方法，目前已形成较全面的方法集合。后者则带来清晰且用户友好的图形界面，以多种方式显示分析和结果。MCDA KIT 工具提供多种交互功能来编辑和分析 MCDA 任务。图 18.1 展示了一些较常见的交互操作，从左上角开始依次为排序柱状图、归一化、报告、稳定性分析、数值和直接赋权。
 
-#figimg("18.1", [MCDA KIT 工具截图], "/figures/fig18.1.png", width: 16.2cm)
+#figimg("18.1", [MCDA KIT 工具截图], "/figures/fig18.1.svg", width: 16.2cm)
 
 该工具采用模块化且高度通用的设计，允许组合和比较 MCDA 过程中的不同方法。已为各项任务实现了多种不同算法。权重可通过直接赋权、SMART、SWING 和 AHP（层次分析法）确定。归一化可采用多种方法，从简单的线性 min-max 函数到 Softmax 或分段线性等非线性方法。目前，聚合方法可从 WSM（加权和）、WPM（加权积）、一些投票方法、VIKOR、TOPSIS 或 PROMETHEE 中选择。按设计，可轻松添加其他算法，从而随时间扩展方法集合。
 
@@ -163,7 +163,7 @@ MCDA KIT 工具是一个独立的 Java 桌面应用程序，其目标是教授�
 电池领域已有若干 MCDA 研究，针对不同技术（不同的锂基化学体系、氧化还原液流电池或高温电池）以及从固定式到移动式的不同应用。根据具体范围，选择相应的方法和标准对电池进行评估，如表 18.3 所示。这并非旨在进行详尽综述，而是提供一些应用示例，并或许识别常见做法。所选研究应用了广泛的 MCDA 方法，主要包括补偿性方法。所选标准主要包括 LCA 指标。此外，一些研究纳入了广泛的利益相关者，而另一些研究在评估中未纳入任何利益相关者。还应牢记的一个主要因素是，所比较的技术可能具有不同的技术成熟度水平。这可能具有挑战性，因为一些技术已经经历了较大的学习曲线，而另一些技术目前才刚刚开发。考虑到这种异质性，直接比较不同研究的结果很困难。因此，无法通过单一研究确定最佳技术。
 
 #tabcap("18.3")[电池储能领域所选 MCDA 研究概览：涵盖不同化学体系、应用、准则与利益相关者参与情况]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 7.6pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -241,7 +241,7 @@ MCDA KIT 工具是一个独立的 Java 桌面应用程序，其目标是教授�
 MCDA基于全面的自下而上筛选方法，采用三项不同标准：（1）CAM成本，（2）原材料关键性，（3）碳足迹。这些标准的选择考虑了第18.6.2节中提到的可持续性问题、文献综述以及与利益相关方的研讨会。表18.4给出了与标准、指标和数据来源相关的信息。
 
 #tabcap("18.4")[用于 SIB 正极评估的所用准则概览]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.0pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -701,7 +701,7 @@ MCDA基于全面的自下而上筛选方法，采用三项不同标准：（1）
 在本例中，我们对三项标准均采用带无差异函数的V型偏好函数（线性偏好函数），因为它们都具有连续数值尺度，而且在比较时，非常小的差异可以忽略。P和Q按Haralambopoulos和Polatidis \[25\]的建议定义，其中P等于每项标准的最大值与最小值之差除以n（49种CAM），Q等于零（表18.6）。
 
 #tabcap("18.6")[用例所选偏好函数与参数]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -741,14 +741,14 @@ MCDA基于全面的自下而上筛选方法，采用三项不同标准：（1）
 
 在图18.2中，展示了在三项所考虑标准等权重时，使用PROMETHEE II方法得到的材料净流量。所得净流量越高，备选方案从可持续性角度看表现越好。在图18.2a中，备选方案从左到右按其CAM编号排序（见表18.5），而在图18.2b中，备选方案从左到右按其净流量（即排序）排列。排序中可观察到一些趋势。排名第一的是聚阴离子型SIB CAM（编号49、46、45、47），其中编号45和46对应普鲁士蓝类似物（PBAs），编号49和47对应含Si和含S的SIB。大多数LIB层状氧化物材料（CAM编号1–7）表现为负净流量（排名第32位及以后）。只有LIB CAM LFP（CAM编号30）具有正净流量。含钴或钒的CAM排名较低，而含Mn的CAM排名较优。结果的详细概览可参见Baumann等\[6\]。需要注意的是，改变能量密度可能对结果产生很大影响。此外，单体电池层面的性能可能非常不同，因此需在进一步评估中详细分析。
 
-#figimg("18.2", [在标准等权重下使用PROMETHEE得到的CAM净流量与排序，按材料编号（#strong[a]）和排序（#strong[b]）排列], "/figures/fig18.2.png", width: 9.82cm)
+#figimg("18.2", [在标准等权重下使用PROMETHEE得到的CAM净流量与排序，按材料编号（#strong[a]）和排序（#strong[b]）排列], "/figures/fig18.2.svg", width: 9.82cm)
 
 === 18.6.10 敏感性分析
 
 表18.7给出了在以下情形下不同重要性系数（权重）对应的前15位排序：（i）所有标准等权重；（ii）成本重要性更高（关键性25%和CF 25%）；（ii）关键性重要性更高（成本25%和CF 25%）；（iii）CF重要性更高（关键性25%和成本25%）。当考虑标准的不同重要性系数时，排序变化较小。
 
 #tabcap("18.7")[前 15 位正极材料的净流量]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 7.6pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(

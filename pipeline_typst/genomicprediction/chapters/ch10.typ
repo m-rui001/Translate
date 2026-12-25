@@ -299,77 +299,7 @@ $m_0$ 表示具有单个隐藏层的多层感知机的输入节点数。$m_1$ �
 
 #figx("figures/ch10_10_Fig13.png", "10.13", [具有单变量输出的简单两层循环人工神经网络], width: 9.12cm)
 
-// CeTZ 重绘:图 13.13 卷积神经网络结构（中文标注，对照原图 ch13_13_Fig13.png）
-#import "@preview/cetz:0.5.3": canvas, draw
-
-#figc({
-  canvas(length: 0.95cm, {
-    import draw: *
-    // 输入图像平面
-    line((-7.0, 2.0), (-5.7, 2.65), (-5.7, -1.15), (-7.0, -1.8), close: true,
-      fill: rgb("#eef5e3"), stroke: rgb("#6b8e4e"), thickness: 1.0pt)
-    line((-6.75, 1.5), (-6.2, 1.5), (-6.1, 0.7), (-6.45, -0.2), (-6.2, -1.0),
-      stroke: rgb("#c49a23"), thickness: 1.2pt)
-    line((-6.55, 1.15), (-6.1, 0.55), stroke: rgb("#6b8e4e"), thickness: 1.2pt)
-    line((-6.4, 0.25), (-5.98, -0.35), stroke: rgb("#6b8e4e"), thickness: 1.2pt)
-    content((-6.35, 3.15), text(size: 8.5pt, weight: "bold", fill: rgb("#1f4e79"))[输入图像])
-    // 卷积 + ReLU 特征块
-    let fboxes = ((-4.55, 1.65, 0.95, 2.4), (-3.75, 1.4, 0.95, 2.1))
-    for (x, y, w, h) in fboxes {
-      line((x, y), (x + w, y + 0.45), (x + w, y - h + 0.45), (x, y - h), close: true,
-        fill: rgb("#dbe8f4"), stroke: rgb("#4678a8"), thickness: 0.9pt)
-    }
-    // 省略号
-    content((-2.75, 0.25), text(size: 15pt, fill: rgb("#555555"))[...])
-    // 池化块
-    line((-2.15, 1.35), (-1.15, 1.75), (-1.15, -0.95), (-2.15, -1.35), close: true,
-      fill: rgb("#dcefe5"), stroke: rgb("#3d7f65"), thickness: 0.9pt)
-    line((-1.95, 1.0), (-1.45, 1.2), (-1.45, -0.55), (-1.95, -0.75), close: true,
-      fill: none, stroke: rgb("#3d7f65"), thickness: 0.6pt)
-    // 展平长条
-    for k in range(6) {
-      let yy = 1.15 - k * 0.48
-      line((0.15, yy), (0.75, yy), (0.75, yy - 0.3), (0.15, yy - 0.3), close: true,
-        fill: rgb("#f2e6d8"), stroke: rgb("#9c6b3c"), thickness: 0.7pt)
-    }
-    // 全连接层
-    let fc1 = (1.65, 1.1, 0.55, 0.0, -0.55, -1.1)
-    let fc2 = (3.0, 1.25, 0.65, 0.05, -0.55, -1.15)
-    for ya in fc1 {
-      for yb in fc2 {
-        line((1.85, ya), (2.80, yb), stroke: rgb("#b0b0b0").transparentize(25%), thickness: 0.35pt)
-      }
-    }
-    for y in fc1 {
-      circle((1.65, y), radius: 0.16, fill: rgb("#eef3fa"), stroke: rgb("#4678a8"), thickness: 0.7pt)
-      line((0.85, y), (1.49, y), stroke: rgb("#b0b0b0").transparentize(25%), thickness: 0.35pt)
-    }
-    for y in fc2 {
-      circle((3.0, y), radius: 0.16, fill: rgb("#dcefe5"), stroke: rgb("#3d7f65"), thickness: 0.7pt)
-    }
-    // 输出类别
-    let outs = ([小麦], [玉米], [番茄], [⋮], [牛油果])
-    for k in range(5) {
-      let y = 1.45 - k * 0.66
-      line((3.25, y), (4.15, y), stroke: rgb("#666666"), thickness: 0.55pt, mark: (end: "stealth"))
-      content((4.68, y), text(size: 7.6pt)[#outs.at(k)])
-    }
-    content((4.55, 3.15), text(size: 8.5pt, weight: "bold", fill: rgb("#1f4e79"))[Softmax 分类])
-    // 阶段说明
-    let stage(x, txt) = {
-      line((x - 0.65, -2.25), (x + 0.65, -2.25), stroke: rgb("#1f4e79"), thickness: 0.8pt)
-      content((x, -2.72), text(size: 7.8pt, fill: rgb("#1f4e79"))[#txt])
-    }
-    stage(-6.35, [输入])
-    stage(-3.9, [卷积 + ReLU])
-    stage(-1.55, [池化])
-    stage(0.5, [展平])
-    stage(2.3, [全连接])
-    stage(4.6, [分类])
-    content((-2.65, -3.55), text(size: 8pt, weight: "bold")[特征学习])
-    content((3.65, -3.55), text(size: 8pt, weight: "bold")[分类])
-  })
-}, "13.13", [卷积神经网络])
+#figx("figures/ch10_10_Fig14.png", "10.14", [具有三个输出变量的循环两层人工神经网络], width: 10.25cm)
 
 然而,需要指出的是,尽管循环人工神经网络具有刚才提到的优点,但它们在很大程度上仍停留在理论上,并在实际应用中产生好坏参半的结果。另一方面,前馈网络最流行,因为它们在各领域都成功实施;多层感知机(MLP,即前馈网络的另一个名称)是事实上的标准人工神经网络拓扑(Lantz 2015)。还有其他 DNN 拓扑,如卷积神经网络,这些将在第 13 章介绍,但也可以在专门讨论深度学习的书籍中找到。
 

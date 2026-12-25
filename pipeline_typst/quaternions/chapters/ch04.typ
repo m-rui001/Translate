@@ -446,7 +446,7 @@ $(a, b | F) tilde.eq (c, b | F) tilde.eq (c, b' | F) tilde.eq (a', b' | F)$。
 
 (d) 计算 $bb(Q)(sqrt(5))$ 和 $bb(Q)(alpha)$ 上的迹形式，其中 $alpha = 2 cos(2 pi/7)$，故 $alpha^3 + alpha^2 - 2 alpha - 1 = 0$。]
 
-#exer("4.10")[▷ 设 $Q: V arrow.r F$ 和 $Q': V' arrow.r F$ 是 $F$ 上的二次型，且 $dim_F V = dim_F V' = n < infinity$，对应的双线性形式分别为 $T, T'$。假设存在一个相似变换 $Q s i m Q'$，相似因子为 $u in F^times$。证明
+#exer("4.10")[▷ 设 $Q: V arrow.r F$ 和 $Q': V' arrow.r F$ 是 $F$ 上的二次型，且 $dim_F V = dim_F V' = n < infinity$，对应的双线性形式分别为 $T, T'$。假设存在一个相似变换 $Q tilde Q'$，相似因子为 $u in F^times$。证明
 $det T' = u^n det T in F/F^(times 2)$。]
 
 #exer("4.11")[设 $Q: V arrow.r F$ 是一个非退化二次型，且 $dim_F V = n < infinity$。

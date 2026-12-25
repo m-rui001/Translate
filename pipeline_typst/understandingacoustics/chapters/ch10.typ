@@ -606,15 +606,15 @@ $ c("LN"_2) = 854.1 + 0.8370 p - 0.9072 times 10^(-3) p^2 + 0.9697 times 10^(-6)
 
 对于双亥姆霍兹共振器，如图 9.18 所示，两侧具有相等的体积 V，由截面积为 $A =$ $pi r_ d^2$、长度为 $L_d$ 的管道连接，其传递阻抗取决于共振频率 $omega_o$ $= c sqrt (2A/L_d V)$ 和品质因数 Q。
 
-#eqn("10.85")[$ "Double Helmholtz resonator" : quad |Z_"tr"| = ( rho _m c Q) / sqrt(8 A V / L_d) $]
+#eqn("10.85")[$ "双亥姆霍兹共振器" : quad |Z_"tr"| = ( rho _m c Q) / sqrt(8 A V / L_d) $]
 
 截面积为 A 的平面波管也可以作为互易校准的有用几何结构，其中可包含消声终端以保证单向波传播，只要通过要求 $A^(1/2)$ $<<$ $lambda$ 来确保平面波传播即可。
 
-#eqn("10.86")[$ "Planewave tube" : quad |Z_"tr"| = ( rho _m c) / A $]
+#eqn("10.86")[$ "平面波管" : quad |Z_"tr"| = ( rho _m c) / A $]
 
 由式 (10.65) 给出的体积为 $V_"res"$、工作于其第 n 阶模态、共振频率为 $f_n$、品质因数为 $Q_n$、充有理想气体的平面波共振器的结果，重复如下。
 
-#eqn("10.87")[$ "Planewave resonator (gas-filled)" : quad |Z_"tr"| = (Q_n gamma p_m) / ( pi f_n V_"res") $]
+#eqn("10.87")[$ "平面波共振器（充气）" : quad |Z_"tr"| = (Q_n gamma p_m) / ( pi f_n V_"res") $]
 
 == 10.7.5 共振器–换能器相互作用
 

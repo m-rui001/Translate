@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 《高级数据分析：初等视角》
 // 原作者：Cosma Rohilla Shalizi（Advanced Data Analysis from an Elementary Point of View）

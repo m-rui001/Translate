@@ -76,7 +76,7 @@
   set-style(stroke: none)
   content((tx(35), ty(4.55)), [$N(t)$])
   content((tx(58) + 0.10, -0.06), [$t$（岁）], anchor: "west")
-  content((-0.36, ty(2.3)), [×$10^6$ / yr], anchor: "east", angle: 90deg)
+  content((-0.36, ty(2.3)), [×$10^6$/年], anchor: "east", angle: 90deg)
 })
 
 // ---------- 3.1 归并人口 ----------
@@ -119,7 +119,7 @@
   content((tx(38), ty(2.0)), text(fill: luma(80), [普查数据]))
   content((tx(2.2), ty(4.22)), [婴儿], anchor: "south-west")
   content((tx(80) + 0.08, -0.06), [年龄（岁）], anchor: "west")
-  content((-0.36, ty(2.3)), [×$10^6$ / yr], anchor: "east", angle: 90deg)
+  content((-0.36, ty(2.3)), [×$10^6$/年], anchor: "east", angle: 90deg)
 })
 
 // ---------- 3.2.1 指数衰减 ----------
@@ -161,7 +161,7 @@
   set-style(stroke: (paint: ink, thickness: 0.65pt))
   line((-xh, -0.15), (xh, -0.15), mark: (start: ">", end: ">"))
   set-style(stroke: none)
-  content((0, -0.42), [FWHM $= 2 sqrt(ln 2)$])
+  content((0, -0.42), [半高全宽 $= 2 sqrt(ln 2)$])
   content((-xh - 0.05, 0.72), [$e^(-x^2)$], anchor: "east")
 })
 
@@ -339,7 +339,7 @@
 // ---------- 3.5 单位圆 ----------
 #let unit-circle-sin() = canvas(length: 2.1cm, {
   set-style(stroke: (paint: ink, thickness: 0.85pt))
-  arc((0, 0), start: 0deg, stop: 90deg, radius: 1.0)
+  arc((0, 0), start: 0deg, stop: 90deg, radius: 1.0, anchor: "origin")
   line((0, 0), (1.0, 0))
   set-style(stroke: (paint: soft, thickness: 0.5pt))
   line((0, 0), (0, 1.05))
@@ -350,7 +350,7 @@
   set-style(stroke: (paint: accent, thickness: 0.9pt))
   line((calc.cos(th), 0), (calc.cos(th), calc.sin(th)))
   set-style(stroke: (paint: luma(70), thickness: 0.6pt))
-  arc((0, 0), start: 0deg, stop: th, radius: 0.48)
+  arc((0, 0), start: 0deg, stop: th, radius: 0.48, anchor: "origin")
   set-style(stroke: none)
   content((0.36, 0.14), [$theta$])
   content((calc.cos(th) + 0.08, calc.sin(th) / 2), [$sin theta$], anchor: "west")
@@ -382,7 +382,7 @@
   content((bx + 0.18, by - 0.02), [$m$], anchor: "west")
   // 角度弧
   set-style(stroke: (paint: luma(70), thickness: 0.6pt))
-  arc((0, 1.5), start: 270deg, stop: 270deg + th, radius: 0.6)
+  arc((0, 1.5), start: 270deg, stop: 270deg + th, radius: 0.6, anchor: "origin")
   set-style(stroke: none)
   content((0.17, 0.62), [$theta$])
   content((0.22, 1.28), [$l$])
@@ -410,7 +410,7 @@
   content((0.42, 1.12), [$l$], anchor: "west")
   // 夹角弧
   set-style(stroke: (paint: luma(70), thickness: 0.6pt))
-  arc((0, 1.5), start: 270deg, stop: 270deg + calc.atan2(r, 1.5 - yb), radius: 0.55)
+  arc((0, 1.5), start: 270deg, stop: 270deg + calc.atan2(r, 1.5 - yb), radius: 0.55, anchor: "origin")
   set-style(stroke: none)
   content((0.14, 0.75), [$theta$])
 })

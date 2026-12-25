@@ -20,7 +20,7 @@
 // 画布：原图 830×360，宽 14 cm（保持原图宽高比）
 #let u = 14 / 830
 #set page(width: 14cm, height: 360 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "en", region: "us")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.26pt, lang: "en", region: "us")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -158,10 +158,10 @@
   draw.rect(P(0, 0), P(830, 360), fill: white, stroke: none)
 
   // ---------------- 顶部文字与长箭头 ----------------
-  label(64.5, 28.5, [Start Up])
-  label(398, 28, [Continuous Operation])
-  label(754, 25.5, [12 h Recycle])
-  label(715, 53.5, [Stop])
+  label(64.5, 28.5, [启动])
+  label(398, 28, [连续运行])
+  label(754, 25.5, [12小时循环])
+  label(715, 53.5, [停止])
   // Continuous Operation 下方的向右长箭头（x=265 → 524，y=51）
   draw.line(P(265, 51), P(524, 51), stroke: thin-ln)
   draw.line(P(510, 44), P(524, 51), P(510, 58), stroke: thin-ln)
@@ -195,10 +195,10 @@
   draw.rect(P(540, 302), P(576, 338), fill: c-blue, stroke: none)
 
   // 图例文字（两行排布）
-  label(191, 305, [Oil])
-  label(207, 334, [phase])
-  label(417, 305, [Emulsion])
-  label(401, 336, [phase])
-  label(619, 305, [Water])
-  label(621, 334, [phase])
+  label(191, 305, [油相])
+  label(207, 334, [相])
+  label(417, 305, [乳液])
+  label(401, 336, [相])
+  label(619, 305, [水])
+  label(621, 334, [相])
 })

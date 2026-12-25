@@ -14,11 +14,11 @@
 
 就本章所关注的储能技术而言，图 4.1 按储能容量和储存时长对不同储能技术进行了排序。具有高容量和长储存时长的储能系统被称为长期储能，可用于季节性储能或与供热和出行部门的部门耦合。相比之下，具有较低容量和短储存时长的技术被称为短期储能，通常用于短期平衡应用。
 
-#figimg("4.1", [按储能容量和放电时间排序的不同类型储能系统概述], "/figures/fig4.1.png", width: 15.85cm)
+#figimg("4.1", [按储能容量和放电时间排序的不同类型储能系统概述], "/figures/fig4.1.svg", width: 15.85cm)
 
 电气、机械和电化学储能应用通常指 power-to-power 应用，其功能仍局限于电力部门。这些应用可按能源系统的相应分段进行分组。图 4.2 展示了这些应用的概述。根据应用类型的不同，不同的储能技术更适合提供所需的服务。
 
-#figimg("4.2", [按能源系统相应分段排序的 power-to-power 储能应用概述], "/figures/fig4.2.png", width: 14.65cm)
+#figimg("4.2", [按能源系统相应分段排序的 power-to-power 储能应用概述], "/figures/fig4.2.svg", width: 14.65cm)
 
 将电力部门与其他部门（例如热能、工业或交通部门）相连接的电转X（Power-to-X）概念被称为部门耦合。部门耦合是能源转型的重要组成部分，因为它能够对各个部门的脱碳做出决定性贡献 \[35\]。
 
@@ -37,7 +37,7 @@
 全球安装的储能容量中超过 96 % 由抽水蓄能系统组成。表 4.1 显示了自 1990 年以来全球抽水蓄能的安装额定功率和容量。
 
 #tabcap("4.1")[全球抽水蓄能系统装机额定功率与额定容量 \[8\]]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -84,7 +84,7 @@ PHES 建设的主要材料是混凝土#footnote[钢铁生产需要以沙子为�
 两座大型 D-CAES 分别于 1978 年和 1991 年在德国汉尔托夫（Huntorf）和美国麦金托什（McIntosh）建成。它们用于一般传统能源系统的能量时间转移和旋转备用。由于非绝热储能系统仍依赖化石燃料，研究自此以来一直集中在 A-CAES 上。首批商业化 A-CAES 于 2020 年在中国和美国投入运行，以支持这些系统中可再生发电的增加。表 4.2 概述了全球压缩空气储能系统的安装额定功率和容量。
 
 #tabcap("4.2")[全球压缩空气储能系统装机额定功率与额定容量 \[8\]]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -131,7 +131,7 @@ CAES 的机器服务寿命为 30–50 年，仅次于最高值，而盐穴的服
 飞轮储能系统主要用于短时储能应用，持续时间从毫秒到分钟，例如电能质量服务 \[1\]。这也可以从表 4.3 中看出，其中飞轮储能系统的安装额定功率显著高于安装额定容量。
 
 #tabcap("4.3")[全球飞轮储能系统装机额定功率与额定容量 \[8\]]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -173,7 +173,7 @@ CAES 的机器服务寿命为 30–50 年，仅次于最高值，而盐穴的服
 氧化还原液流电池一直在持续开发，自 2010 年以来已变得更加常用，如表 4.4 所示。其应用范围从私人住宅中的小规模用户侧应用到提供大宗能量和辅助服务。最常见的氧化还原液流电池类型是钒氧化还原液流电池 \[1\]。
 
 #tabcap("4.4")[全球氧化还原液流电池储能系统装机额定功率与额定容量 \[8\]]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(

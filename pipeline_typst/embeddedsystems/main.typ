@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《嵌入式系统设计：信息物理系统基础与物联网》中文译本 —— 主文件
 //  Peter Marwedel, Embedded System Design, 4th ed., Springer 2021 (CC BY 4.0)

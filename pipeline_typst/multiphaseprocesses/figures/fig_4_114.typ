@@ -113,11 +113,11 @@
 
   // 倾斜的柱标签（-45°，两行：表面活性剂 / 质量分数）
   draw.content(P(168, 462), angle: -45deg,
-    text(size: 11pt, fill: c-ink)[50C18n- \ 0.5 wt%], anchor: "center")
+    text(size: 11pt, fill: c-ink)[50C18n- \0.5 wt%], anchor: "center")
   draw.content(P(290, 462), angle: -45deg,
-    text(size: 11pt, fill: c-ink)[50C18n+ \ 0.5 wt%], anchor: "center")
+    text(size: 11pt, fill: c-ink)[50C18n+ \0.5 wt%], anchor: "center")
   draw.content(P(412, 462), angle: -45deg,
-    text(size: 11pt, fill: c-ink)[100C18n+ \ 1.0 wt%], anchor: "center")
+    text(size: 11pt, fill: c-ink)[100C18n+ \1.0 wt%], anchor: "center")
 
   // ================================================================
   // (b) 右图：单位活性面积的转化速率
@@ -151,9 +151,9 @@
 
   // 倾斜的柱标签
   draw.content(P(703, 462), angle: -45deg,
-    text(size: 11pt, fill: c-ink)[50C18n- \ 0.5 wt%], anchor: "center")
+    text(size: 11pt, fill: c-ink)[50C18n- \0.5 wt%], anchor: "center")
   draw.content(P(825, 462), angle: -45deg,
-    text(size: 11pt, fill: c-ink)[50C18n+ \ 0.5 wt%], anchor: "center")
+    text(size: 11pt, fill: c-ink)[50C18n+ \0.5 wt%], anchor: "center")
   draw.content(P(946, 462), angle: -45deg,
-    text(size: 11pt, fill: c-ink)[100C18n+ \ 1.0 wt%], anchor: "center")
+    text(size: 11pt, fill: c-ink)[100C18n+ \1.0 wt%], anchor: "center")
 })

@@ -43,7 +43,53 @@
 
 #("Brown, L. M., ‘Feminist Theory and the Erosion of Women’s Reproductive Rights: The Implications of Fetal Personhood Laws and in Vitro Fertilization’ (2005) 13 American University Journal of Gender, Social Policy & the Law 87.")
 
-#("Bryson, J. J., ‘Robots Should Be Slaves’ in Yorick Wilks (ed.), Close Engagements with Artificial Companions (John Benjamins Publishing Company 2010). 204 Bibliography Burdick, W. L., The Principles of Roman Law and Their Relation to Modern Law (The Lawbook Exchange, Ltd 2004). Cairns J. W., ‘The Definition of Slavery in Eighteenth-Century Thinking’ in Jean Allain (ed.), The Legal Understanding of Slavery: From the Historical to the Contemporary (Oxford University Press 2012). Calverley, D. J., ‘Imagining a Non-Biological Machine as a Legal Person’ (2008) 22 AI & Society 523. Campbell, K., ‘Fuller on Legal Fictions’ (1983) 2 Law and Philosophy 339. Carter, I., ‘Value-freeness and Value-neutrality in the Analysis of Political Concepts’ in David Sobel, Peter Vallentyne, and Steven Wall (eds), Oxford Studies in Political Philosophy, Volume 1 (Oxford University Press 2015). Chapple, C., The Moral Responsibilities of Companies (Palgrave Macmillan 2014). Chin, G. J., ‘The New Civil Death: Rethinking Punishment in the Era of Mass Conviction’ (2012) 160 University of Pennsylvania Law Review 1789. Chloros, A., Rheinstein, M., and Glendon, M. A. (eds), International Encyclopedia of Comparative Law, Volume IV: Persons and Family (Mohr Siebeck 2007). Chopra, S. and White, L. F., A Legal Theory for Autonomous Artificial Agents (University of Michigan Press 2011). Clutton-Brock, T. H. and Parker, G. A., ‘Punishment in Animal Societies’ (1995) 373 Nature 209. Coase, R., ‘The Nature of the Firm’ (1937) 4 Economica 386. Coing, H., Europäisches Privatrecht, Band II (C. H. Beck’sche Verlagsbuchhandlung 1989). Cole, D., ‘Are Foreign Nationals Entitled to the Same Constitutional Rights As Citizens?’ (2003) 25 Thomas Jefferson Law Review 367. Conard, A. F., Corporations in Perspective (Foundation Press 1976). Cupp, R. L. Jr, ‘A Dubious Grail: Seeking Tort Law Expansion and Limited Personhood as Stepping Stones toward Abolishing Animals’ Property Status, A’ (2007) 60 SMU Law Review 3. Curnutt, J., Animals and the Law: A Sourcebook (ABC-CLIO 2001). Daniels, N., ‘Reflective Equilibrium’ in Edward N Zalta (ed.), The Stanford Encyclopedia of Philosophy (Wint 2013) <http://plato.stanford.edu/entries/ reflective-equilibrium/>. Daniels, N., Justice and Justification: Reflective Equilibrium in Theory and Practice (Cambridge University Press 1996). Dayan, C., The Law is a White Dog: How Legal Rituals Make and Unmake Persons (Princeton University Press 2011). de las Heras Ballell, T. R., Introduction to Spanish Private Law: Facing the Social and Economic Challenges (Routledge-Cavendish 2010). Deakin, S., ‘The Juridical Nature of the Firm’ in Thomas Clarke and Douglas Branson (eds), The SAGE Handbook of Corporate Governance (SAGE Publications 2012). Dean, R., The Value of Humanity in Kant’s Moral Theory (Oxford University Press 2006). Dennett, D., The Intentional Stance (MIT Press 1987).")
+#("Bryson, J. J., ‘Robots Should Be Slaves’ in Yorick Wilks (ed.), Close Engagements with Artificial Companions (John Benjamins Publishing Company 2010).")
+
+#("Burdick, W. L., The Principles of Roman Law and Their Relation to Modern Law (The Lawbook Exchange, Ltd 2004).")
+
+#("Cairns J. W., ‘The Definition of Slavery in Eighteenth-Century Thinking’ in Jean Allain (ed.), The Legal Understanding of Slavery: From the Historical to the Contemporary (Oxford University Press 2012).")
+
+#("Calverley, D. J., ‘Imagining a Non-Biological Machine as a Legal Person’ (2008) 22 AI & Society 523.")
+
+#("Campbell, K., ‘Fuller on Legal Fictions’ (1983) 2 Law and Philosophy 339.")
+
+#("Carter, I., ‘Value-freeness and Value-neutrality in the Analysis of Political Concepts’ in David Sobel, Peter Vallentyne, and Steven Wall (eds), Oxford Studies in Political Philosophy, Volume 1 (Oxford University Press 2015).")
+
+#("Chapple, C., The Moral Responsibilities of Companies (Palgrave Macmillan 2014).")
+
+#("Chin, G. J., ‘The New Civil Death: Rethinking Punishment in the Era of Mass Conviction’ (2012) 160 University of Pennsylvania Law Review 1789.")
+
+#("Chloros, A., Rheinstein, M., and Glendon, M. A. (eds), International Encyclopedia of Comparative Law, Volume IV: Persons and Family (Mohr Siebeck 2007).")
+
+#("Chopra, S. and White, L. F., A Legal Theory for Autonomous Artificial Agents (University of Michigan Press 2011).")
+
+#("Clutton-Brock, T. H. and Parker, G. A., ‘Punishment in Animal Societies’ (1995) 373 Nature 209.")
+
+#("Coase, R., ‘The Nature of the Firm’ (1937) 4 Economica 386.")
+
+#("Coing, H., Europäisches Privatrecht, Band II (C. H. Beck’sche Verlagsbuchhandlung 1989).")
+
+#("Cole, D., ‘Are Foreign Nationals Entitled to the Same Constitutional Rights As Citizens?’ (2003) 25 Thomas Jefferson Law Review 367.")
+
+#("Conard, A. F., Corporations in Perspective (Foundation Press 1976).")
+
+#("Cupp, R. L. Jr, ‘A Dubious Grail: Seeking Tort Law Expansion and Limited Personhood as Stepping Stones toward Abolishing Animals’ Property Status, A’ (2007) 60 SMU Law Review 3.")
+
+#("Curnutt, J., Animals and the Law: A Sourcebook (ABC-CLIO 2001).")
+
+#("Daniels, N., ‘Reflective Equilibrium’ in Edward N Zalta (ed.), The Stanford Encyclopedia of Philosophy (Wint 2013) <http://plato.stanford.edu/entries/ reflective-equilibrium/>.")
+
+#("Daniels, N., Justice and Justification: Reflective Equilibrium in Theory and Practice (Cambridge University Press 1996).")
+
+#("Dayan, C., The Law is a White Dog: How Legal Rituals Make and Unmake Persons (Princeton University Press 2011).")
+
+#("de las Heras Ballell, T. R., Introduction to Spanish Private Law: Facing the Social and Economic Challenges (Routledge-Cavendish 2010).")
+
+#("Deakin, S., ‘The Juridical Nature of the Firm’ in Thomas Clarke and Douglas Branson (eds), The SAGE Handbook of Corporate Governance (SAGE Publications 2012).")
+
+#("Dean, R., The Value of Humanity in Kant’s Moral Theory (Oxford University Press 2006).")
+
+#("Dennett, D., The Intentional Stance (MIT Press 1987).")
 
 #("Derham, D. P., ‘Theories of Legal Personality’ in Leicester Webb (ed.) Legal Personality and Political Pluralism (Melbourne University Press 1958).")
 
@@ -89,7 +135,53 @@
 
 #("Francione, G., Animals, Property, and the Law (Temple University Press 1995).")
 
-#("Francione, G., ‘Reflections on “Animals, Property, and the Law” and “Rain without Thunder” ’ (2007) 70 Law and Contemporary Problems 9. 206 Bibliography Freeman, M. A., ‘Measuring Equality: A Comparative Perspective on Women’s Legal Capacity and Constitutional Rights in Five Commonwealth Countries’ (1990) 16 Commonwealth Law Bulletin 1418. French, P. A., ‘The Corporation as a Moral Person’ (1979) 16 American Philosophical Quarterly 207. French, P. A., Collective and Corporate Responsibility (Columbia University Press 1984). Freund, E., The Legal Nature of Corporations (Batoche Books 2000). Funkhouser, E., The Logical Structure of Kinds (Oxford University Press 2014). Gaius, Institutiones or Institutes of Roman Law (Edward Poste tr. ed., 4th edn, Clarendon Press 1904). Galanter, M., ‘The Modernization of Law’ in Myron Weiner (ed.), Modernization (Basic Books 1966). Gallie, W. B., ‘Essentially Contested Concepts’ (1956) 56 Proceedings of the Aristotelian Society. Gamauf, R., ‘Slaves Doing Business: The Role of Roman Law in the Economy of a Roman Household’ (2009) 16 European Review of History: Revue europeenne d’histoire 331. Genovese, E., Roll, Jordan, Roll: The World the Slaves Made (Random House USA 1976). Ghestin, J., Goubeaux, G., and Fabre-Magnan, M., Traité de Droit Civil: Introduction générale (Librairie générale de droit et de jurisprudence 1994). Gibson, S., ‘The Problem of Abortion: Essentially Contested Concepts and Moral Autonomy’ (2004) 18 Bioethics 221. Gierke, O., Political Theories of the Middle Age (F. W. Maitland ed., Cambridge University Press 1951). Gilbert, M., Sociality and Responsibility: New Essays in Plural Subject Theory (Rowman & Littlefield Publishers 2000). Gill, C., ‘Personhood and Personality: The Four-Personae Theory in Cicero, De Officiis I’, Oxford Studies in Ancient Philosophy: Volume VI (Oxford University Press 1988). Glackin, S. N., ‘Back to Bundles: Deflating Property Rights, Again’ (2014) 20 Legal Theory 1. Goubeaux, G., Traité de droit civil. Les personnes (Librairie générale de droit et de jurisprudence 1989). Gray, J. C., The Nature and Sources of the Law (David Campbell and Philip Thomas eds, Ashgate 1997). Groot, H. de, Inleydinge tot de Hollandsche rechts-geleertheyt (Jan Boom 1738). Grotius, H., On the Law of War and Peace (A. C. Campbell tr. ed., 1814). Grotius H., The Jurisprudence of Holland (R. W. Lee tr. ed., Clarendon Press 1926). Gunkel, D. J., ‘The Other Question: Can and Should Robots Have Rights?’ (2017) 19 Ethics and Information Technology 1. Haakonssen, K., ‘Natural Law and Personhood: Samuel Pufendorf on Social Explanation’, Max Weber Lecture Series (European University Institute 2010).")
+#("Francione, G., ‘Reflections on “Animals, Property, and the Law” and “Rain without Thunder” ’ (2007) 70 Law and Contemporary Problems 9.")
+
+#("Freeman, M. A., ‘Measuring Equality: A Comparative Perspective on Women’s Legal Capacity and Constitutional Rights in Five Commonwealth Countries’ (1990) 16 Commonwealth Law Bulletin 1418.")
+
+#("French, P. A., ‘The Corporation as a Moral Person’ (1979) 16 American Philosophical Quarterly 207.")
+
+#("French, P. A., Collective and Corporate Responsibility (Columbia University Press 1984).")
+
+#("Freund, E., The Legal Nature of Corporations (Batoche Books 2000).")
+
+#("Funkhouser, E., The Logical Structure of Kinds (Oxford University Press 2014).")
+
+#("Gaius, Institutiones or Institutes of Roman Law (Edward Poste tr. ed., 4th edn, Clarendon Press 1904).")
+
+#("Galanter, M., ‘The Modernization of Law’ in Myron Weiner (ed.), Modernization (Basic Books 1966).")
+
+#("Gallie, W. B., ‘Essentially Contested Concepts’ (1956) 56 Proceedings of the Aristotelian Society.")
+
+#("Gamauf, R., ‘Slaves Doing Business: The Role of Roman Law in the Economy of a Roman Household’ (2009) 16 European Review of History: Revue europeenne d’histoire 331.")
+
+#("Genovese, E., Roll, Jordan, Roll: The World the Slaves Made (Random House USA 1976).")
+
+#("Ghestin, J., Goubeaux, G., and Fabre-Magnan, M., Traité de Droit Civil: Introduction générale (Librairie générale de droit et de jurisprudence 1994).")
+
+#("Gibson, S., ‘The Problem of Abortion: Essentially Contested Concepts and Moral Autonomy’ (2004) 18 Bioethics 221.")
+
+#("Gierke, O., Political Theories of the Middle Age (F. W. Maitland ed., Cambridge University Press 1951).")
+
+#("Gilbert, M., Sociality and Responsibility: New Essays in Plural Subject Theory (Rowman & Littlefield Publishers 2000).")
+
+#("Gill, C., ‘Personhood and Personality: The Four-Personae Theory in Cicero, De Officiis I’, Oxford Studies in Ancient Philosophy: Volume VI (Oxford University Press 1988).")
+
+#("Glackin, S. N., ‘Back to Bundles: Deflating Property Rights, Again’ (2014) 20 Legal Theory 1.")
+
+#("Goubeaux, G., Traité de droit civil. Les personnes (Librairie générale de droit et de jurisprudence 1989).")
+
+#("Gray, J. C., The Nature and Sources of the Law (David Campbell and Philip Thomas eds, Ashgate 1997).")
+
+#("Groot, H. de, Inleydinge tot de Hollandsche rechts-geleertheyt (Jan Boom 1738).")
+
+#("Grotius, H., On the Law of War and Peace (A. C. Campbell tr. ed., 1814).")
+
+#("Grotius H., The Jurisprudence of Holland (R. W. Lee tr. ed., Clarendon Press 1926).")
+
+#("Gunkel, D. J., ‘The Other Question: Can and Should Robots Have Rights?’ (2017) 19 Ethics and Information Technology 1.")
+
+#("Haakonssen, K., ‘Natural Law and Personhood: Samuel Pufendorf on Social Explanation’, Max Weber Lecture Series (European University Institute 2010).")
 
 #("Hallevy, G., ‘The Criminal Liability of Artificial Intelligence Entities—from Science Fiction to Legal Social Control’ (2010) 4 Akron Intellectual Property Journal 171.")
 
@@ -135,7 +227,51 @@
 
 #("Hoeflich, M. H., ‘Savigny and His Anglo-American Disciples’ (1989) 37 American Journal of Comparative Law 17.")
 
-#("Hoeflich, M. H., Roman and Civil Law and the Development of Anglo-American Jurisprudence in the Nineteenth Century (University of Georgia Press 1997). 208 Bibliography Hoff-Wilson, J., ‘The Unfinished Revolution: Changing Legal Status of US Women’ (1987) 13 Signs 7. Hohfeld, W. N., ‘Nature of Stockholders’ Individual Liability for Corporation Debts’ (1909) 9 Columbia Law Review 285. Hohfeld, W. N., ‘Some Fundamental Legal Conceptions as Applied in Legal Reasoning’ (1913) 23 Yale Law Journal 16. Hohfeld, W. N., ‘Fundamental Legal Conceptions as Applied in Judicial Reasoning’ (1916) 26 Yale Law Journal 710. Holland, T. E., The Elements of Jurisprudence (Clarendon Press 1880). Holthöfer, E. and Baboukis, J. M., ‘Doneau, Hugues’ in Stanley N. Katz (ed.), The Oxford International Encyclopedia of Legal History (Oxford University Press 2009). Honoré, A. M., ‘Ownership’ in A. G. Guest (ed.), Oxford Essays in Jurisprudence (Oxford University Press 1961). Hoven van Genderen, van den R., ‘Do We Need New Legal Personhood in the Age of Robots and AI?’ in Marcelo Corrales, Mark Fenwick, and Nikolaus Forgó (eds), Robotics, AI and the Future of Law (Springer 2018). Hsiao, E. G., ‘Whanganui River Agreement: Indigenous Rights and Rights of Nature’ (2012) 42 Environmental Policy and Law 371. Hugo, G., Lehrbuch eines civilistischen Cursus (6th edn, August Molius 1820). Iwai, K., ‘Persons, Things and Corporations: The Corporate Personality Controversy and Comparative Corporate Governance’ (1999) 47 The American Journal of Comparative Law 583. Jääskinen, N., Historiallisen koulun oikeustiedekäsitys (University of Helsinki 1983). Jaworska, A. and Tannenbaum, J., ‘The Grounds of Moral Status’, The Stanford Encyclopedia of Philosophy (Summ 2018) <https://plato.stanford.edu/archives/ spr2018/entries/grounds-moral-status/>. Jhering, R. von, Geist des Römischen Rechts auf den verschiedenen Stufen seiner Entwicklung, Teil III (Breitkopf & Härtel 1877). Jolowicz, H. F., Roman Foundations of Modern Law (Clarendon Press 1957). Jones P., ‘Group Rights’ in Edward N. Zalta (ed.), Stanford Encyclopedia of Philosophy (Sum 2016) <https://plato.stanford.edu/archives/sum2016/entries/rights-group/>. Kaczor, C., The Edge of Life: Human Dignity and Contemporary Bioethics (Springer 2005). Kant, I., Metaphysical Elements of Justice. Part I of the Metaphysics of Morals (John Ladd ed., 2nd edn, Hackett Publishing 1999). Kelsen, H., ‘Zur Theorie der juristischen Fiktionen. Mit besonderer Berücksichtigung von Vaihingers Philosophie des Als Ob’ (1919) 1 Annalen der Philosophie 630. Kelsen, H., Pure Theory of Law (Max Knight tr. ed., The Lawbook Exchange, Ltd 2005). Kelsen, H., General Theory of Law and State (Transaction Publishers 2006). Kelsen, H. and Kletzer C. (tr.), ‘On the Theory of Juridic Fictions. With Special Consideration of Vaihinger’s Philosophy of the As-If’ in Maksymilian Del Mar and William Twining (eds), Legal Fictions in Theory and Practice (2015).")
+#("Hoeflich, M. H., Roman and Civil Law and the Development of Anglo-American Jurisprudence in the Nineteenth Century (University of Georgia Press 1997).")
+
+#("Hoff-Wilson, J., ‘The Unfinished Revolution: Changing Legal Status of US Women’ (1987) 13 Signs 7.")
+
+#("Hohfeld, W. N., ‘Nature of Stockholders’ Individual Liability for Corporation Debts’ (1909) 9 Columbia Law Review 285.")
+
+#("Hohfeld, W. N., ‘Some Fundamental Legal Conceptions as Applied in Legal Reasoning’ (1913) 23 Yale Law Journal 16.")
+
+#("Hohfeld, W. N., ‘Fundamental Legal Conceptions as Applied in Judicial Reasoning’ (1916) 26 Yale Law Journal 710.")
+
+#("Holland, T. E., The Elements of Jurisprudence (Clarendon Press 1880).")
+
+#("Holthöfer, E. and Baboukis, J. M., ‘Doneau, Hugues’ in Stanley N. Katz (ed.), The Oxford International Encyclopedia of Legal History (Oxford University Press 2009).")
+
+#("Honoré, A. M., ‘Ownership’ in A. G. Guest (ed.), Oxford Essays in Jurisprudence (Oxford University Press 1961).")
+
+#("Hoven van Genderen, van den R., ‘Do We Need New Legal Personhood in the Age of Robots and AI?’ in Marcelo Corrales, Mark Fenwick, and Nikolaus Forgó (eds), Robotics, AI and the Future of Law (Springer 2018).")
+
+#("Hsiao, E. G., ‘Whanganui River Agreement: Indigenous Rights and Rights of Nature’ (2012) 42 Environmental Policy and Law 371.")
+
+#("Hugo, G., Lehrbuch eines civilistischen Cursus (6th edn, August Molius 1820).")
+
+#("Iwai, K., ‘Persons, Things and Corporations: The Corporate Personality Controversy and Comparative Corporate Governance’ (1999) 47 The American Journal of Comparative Law 583.")
+
+#("Jääskinen, N., Historiallisen koulun oikeustiedekäsitys (University of Helsinki 1983).")
+
+#("Jaworska, A. and Tannenbaum, J., ‘The Grounds of Moral Status’, The Stanford Encyclopedia of Philosophy (Summ 2018) <https://plato.stanford.edu/archives/ spr2018/entries/grounds-moral-status/>.")
+
+#("Jhering, R. von, Geist des Römischen Rechts auf den verschiedenen Stufen seiner Entwicklung, Teil III (Breitkopf & Härtel 1877).")
+
+#("Jolowicz, H. F., Roman Foundations of Modern Law (Clarendon Press 1957).")
+
+#("Jones P., ‘Group Rights’ in Edward N. Zalta (ed.), Stanford Encyclopedia of Philosophy (Sum 2016) <https://plato.stanford.edu/archives/sum2016/entries/rights-group/>.")
+
+#("Kaczor, C., The Edge of Life: Human Dignity and Contemporary Bioethics (Springer 2005).")
+
+#("Kant, I., Metaphysical Elements of Justice. Part I of the Metaphysics of Morals (John Ladd ed., 2nd edn, Hackett Publishing 1999).")
+
+#("Kelsen, H., ‘Zur Theorie der juristischen Fiktionen. Mit besonderer Berücksichtigung von Vaihingers Philosophie des Als Ob’ (1919) 1 Annalen der Philosophie 630.")
+
+#("Kelsen, H., Pure Theory of Law (Max Knight tr. ed., The Lawbook Exchange, Ltd 2005).")
+
+#("Kelsen, H., General Theory of Law and State (Transaction Publishers 2006).")
+
+#("Kelsen, H. and Kletzer C. (tr.), ‘On the Theory of Juridic Fictions. With Special Consideration of Vaihinger’s Philosophy of the As-If’ in Maksymilian Del Mar and William Twining (eds), Legal Fictions in Theory and Practice (2015).")
 
 #("König, P., ‘Das System des Rechts und die Lehre von den Fiktionen bei Leibniz’ in Jan Schröder (ed.), Entwicklung der Methodenlehre in Rechtswissenschaft und Philosophie vom 16. bis zum 18. Jahrhundert (Franz Steiner Verlag 1998).")
 
@@ -175,7 +311,47 @@
 
 #("Kurki, V., ‘Why Things Can Hold Rights: Reconceptualizing the Legal Person’ in Visa A.J. Kurki and Tomasz Pietrzykowski (eds), Legal Personhood: Animals, Artificial Intelligence and the Unborn (Springer 2017) 61–90.")
 
-#("Lagercrantz, H. and Changeux, J.-P., ‘The Emergence of Human Consciousness: From Fetal to Neonatal Life’ (2009) 65 Pediatric Research 255. 210 Bibliography Larenz, K., Allgemeiner Teil des deutschen Bürgerlichen Rechts. Ein Lehrbuch (C. H. Beck’sche Verlagsbuchhandlung 1983). Larenz, K. and Wolf, M., Allgemeiner Teil des bürgerlichen Rechts (C. H. Beck’sche Verlagsbuchhandlung 1997). Law, J. and Smullen, J., A Dictionary of Finance and Banking (4th edn, Oxford University Press 2008). Lawson, F. H., ‘The Creative Use of Legal Concepts’ (1957) 32 New York University Law Review 909. Lehmann, M., ‘Der Begriff der Rechtsfähigkeit’ (2007) 207 Archiv für die civilistische Praxis 225. Leibniz, G. W., Sämtliche Schriften und Briefe, Sechste Reihe, Erster Band (Berlin- Brandenburgischen Akademie der Wissenschaften/Akademie der Wissenschaften zu Göttingen ed., 2nd edn, Akademie-Verlag 1990). List, C. and Pettit, P., Group Agency: The Possibility, Design, and Status of Corporate Agents (Oxford University Press 2011). Locke, J., An Essay Concerning Human Understanding (Thomas Bassett 1690). Lucy, W., ‘Persons in Law’ (2009) 29 Oxford Journal of Legal Studies 787. Lucy, W., Law’s Judgement (Hart Publishing 2017). Luig, K., ‘Die Privatrechtsordnung im Rechtssystem von Leibniz’ in Günter Birtsch (ed.), Grund- und Freiheitsrechte von der ständischen zur spätbürgerlichen Gesellschaft (Vandenhoeck & Ruprecht 1987). Lutz-Bachmann, M., ‘Der Mensch als Person. Überlegungen zur Geschichte des Begriffs der “moralischen Person” und der Rechtsperson’ in Eckart Klein and Christoph Menke (eds), Der Mensch als Person und Rechtsperson (Berliner Wissenschafts-Verlag 2011). MacCormick, N., ‘Children’s Rights: A Test-Case for Theories of Right’ (1976) 52 Archiv für Rechts- und Sozialphilosophie 305. MacCormick, N., ‘Persons as Institutional Facts’ in Ota Weinberger and Werner Krawietz (eds), Reine Rechtslehre im Spiegel ihrer Fortsetzer und Kritiker (Springer 1988). MacCormick, N., Institutions of Law: An Essay in Legal Theory (Oxford University Press 2007). Machen, A, W., ‘Corporate Personality’ (1911) 24 Harvard Law Review 253. Magallanes, C. J. I., ‘Nature as an Ancestor: Two Examples of Legal Personality for Nature in New Zealand’ (2015) 22 VertigO—la revue électronique en sciences de l’environnement. Maitland, F. W., State, Trust and Corporation (David Runciman and Magnus Ryan eds, Cambridge University Press 2003). Malaurie, P., Cours de droit civil. Les personnes, les incapacités (5th edn, Éditions Cujas 1999). Mauss, M. and Halls, W. D. (tr.), ‘A Category of the Human Mind: The Notion of Person; the Notion of Self’ in Michael Carrithers, Steven Collins, and Steven Lukes (eds), The Category of the Person: Anthropology, Philosophy, History (Cambridge University Press 1985).")
+#("Lagercrantz, H. and Changeux, J.-P., ‘The Emergence of Human Consciousness: From Fetal to Neonatal Life’ (2009) 65 Pediatric Research 255.")
+
+#("Larenz, K., Allgemeiner Teil des deutschen Bürgerlichen Rechts. Ein Lehrbuch (C. H. Beck’sche Verlagsbuchhandlung 1983).")
+
+#("Larenz, K. and Wolf, M., Allgemeiner Teil des bürgerlichen Rechts (C. H. Beck’sche Verlagsbuchhandlung 1997).")
+
+#("Law, J. and Smullen, J., A Dictionary of Finance and Banking (4th edn, Oxford University Press 2008).")
+
+#("Lawson, F. H., ‘The Creative Use of Legal Concepts’ (1957) 32 New York University Law Review 909.")
+
+#("Lehmann, M., ‘Der Begriff der Rechtsfähigkeit’ (2007) 207 Archiv für die civilistische Praxis 225.")
+
+#("Leibniz, G. W., Sämtliche Schriften und Briefe, Sechste Reihe, Erster Band (Berlin- Brandenburgischen Akademie der Wissenschaften/Akademie der Wissenschaften zu Göttingen ed., 2nd edn, Akademie-Verlag 1990).")
+
+#("List, C. and Pettit, P., Group Agency: The Possibility, Design, and Status of Corporate Agents (Oxford University Press 2011).")
+
+#("Locke, J., An Essay Concerning Human Understanding (Thomas Bassett 1690).")
+
+#("Lucy, W., ‘Persons in Law’ (2009) 29 Oxford Journal of Legal Studies 787.")
+
+#("Lucy, W., Law’s Judgement (Hart Publishing 2017).")
+
+#("Luig, K., ‘Die Privatrechtsordnung im Rechtssystem von Leibniz’ in Günter Birtsch (ed.), Grund- und Freiheitsrechte von der ständischen zur spätbürgerlichen Gesellschaft (Vandenhoeck & Ruprecht 1987).")
+
+#("Lutz-Bachmann, M., ‘Der Mensch als Person. Überlegungen zur Geschichte des Begriffs der “moralischen Person” und der Rechtsperson’ in Eckart Klein and Christoph Menke (eds), Der Mensch als Person und Rechtsperson (Berliner Wissenschafts-Verlag 2011).")
+
+#("MacCormick, N., ‘Children’s Rights: A Test-Case for Theories of Right’ (1976) 52 Archiv für Rechts- und Sozialphilosophie 305.")
+
+#("MacCormick, N., ‘Persons as Institutional Facts’ in Ota Weinberger and Werner Krawietz (eds), Reine Rechtslehre im Spiegel ihrer Fortsetzer und Kritiker (Springer 1988).")
+
+#("MacCormick, N., Institutions of Law: An Essay in Legal Theory (Oxford University Press 2007).")
+
+#("Machen, A, W., ‘Corporate Personality’ (1911) 24 Harvard Law Review 253.")
+
+#("Magallanes, C. J. I., ‘Nature as an Ancestor: Two Examples of Legal Personality for Nature in New Zealand’ (2015) 22 VertigO—la revue électronique en sciences de l’environnement.")
+
+#("Maitland, F. W., State, Trust and Corporation (David Runciman and Magnus Ryan eds, Cambridge University Press 2003).")
+
+#("Malaurie, P., Cours de droit civil. Les personnes, les incapacités (5th edn, Éditions Cujas 1999).")
+
+#("Mauss, M. and Halls, W. D. (tr.), ‘A Category of the Human Mind: The Notion of Person; the Notion of Self’ in Michael Carrithers, Steven Collins, and Steven Lukes (eds), The Category of the Person: Anthropology, Philosophy, History (Cambridge University Press 1985).")
 
 #("McCord, D. J., (ed), The Statutes at Large of South Carolina. Vol. 7, Containing the Acts Relating to Charleston, Courts, Slaves, and Rivers.")
 
@@ -223,7 +399,49 @@
 
 #("Palm, U., Person im Ertragsteuerrecht (Mohr Siebeck 2013).")
 
-#("Paton, G. W., A Text-Book of Jurisprudence (4th edn, Oxford University Press 1973). 212 Bibliography Patterson, O., Slavery and Social Death: A Comparative Study (Harvard University Press 1982). Penner, J. E., ‘The (True) Nature of a Beneficiary’s Equitable Proprietary Interest under a Trust’ (2014) 27 Canadian Journal of Law and Jurisprudence 473. Peterson, C., ‘Fredrik Schrevelius och den moderna personteoriens upptagande i svensk civilrättsdoktrin’ in Yrjö Blomstedt (ed.), Rättsvetenskap och lagstiftning i Norden (Juristförlaget 1982). Pietrzykowski, T., ‘Beyond Personhood: From Two Conceptions of Rights to Two Kinds of Right-Holders’ in Tomasz Pietrzykowski and Brunello Stancioli (eds), New Approaches to the Personhood in Law (Peter Lang 2016). Pietrzykowski, T., ‘The Idea of Non-personal Subjects of Law’ in Visa A.J. Kurki and Tomasz Pietrzykowski (eds), Legal Personhood: Animals, Artificial Intelligence and the Unborn (Springer 2017). Pietrzykowski, T., Personhood Beyond Humanism: Animals, Chimeras, Autonomous Agents and the Law (Springer 2018). Pollock, S. F., A First Book of Jurisprudence for Students of the Common Law (Macmillan and Co 1896). Poole, R., ‘On Being a Person’ (1996) 74 Australasian Journal of Philosophy 38. Pound, R., Jurisprudence, Volume IV (West Publishing Co 1959). Puchta, G. F., Pandekten (Verlag von Johann Ambrosius Barth 1872). Pylkkänen, A., Trapped in Equality: Women as Legal Persons in the Modernisation of Finnish Law (Suomalaisen Kirjallisuuden Seura/Finnish Literature Society 2009). Quine, W., ‘Two Dogmas of Empiricism’ (1951) 60 The Philosophical Review 20. Quinn, G. and Arstein-Kerslake, A., ‘Restoring the “Human” in “Human Rights”: Personhood and Doctrinal Innovation in the UN Disability Convention’ in Conor Gearty and Costas Douzinas (eds), The Cambridge Companion to Human Rights Law (Cambridge University Press 2012). Radding, C. M. and Ciaralli, A., The Corpus Iuris Civilis in the Middle Ages. Manuscripts and Transmission from the Sixth Century to the Juristic Revival (Brill Academic Publishers 2006). Rattigan, W. H., The Science of Jurisprudence, Chiefly Intended for Indian Students (Civil and Military Gazette Press 1888). Rauscher, F., ‘Kant’s Social and Political Philosophy’, Stanford Encyclopedia of Philosophy (Fall 2016) <http://plato.stanford.edu/archives/fall2016/entries/kantsocial-political/>. Rawls, J., ‘Outline of a Decision Procedure for Ethics’ (1951) 60 The Philosophical Review 177. Rawls, J., A Theory of Justice (Belknap Press of Harvard University Press 1971). Rawls, J., Political Liberalism. Expanded Edition (Columbia University Press 2005). Raz, J., ‘Voluntary Obligations and Normative Powers’ (1972) 46 Proceedings of the Aristotelian Society 79. Raz, J., ‘On the Nature of Rights’ (1984) 93 Mind 194.")
+#("Paton, G. W., A Text-Book of Jurisprudence (4th edn, Oxford University Press 1973).")
+
+#("Patterson, O., Slavery and Social Death: A Comparative Study (Harvard University Press 1982).")
+
+#("Penner, J. E., ‘The (True) Nature of a Beneficiary’s Equitable Proprietary Interest under a Trust’ (2014) 27 Canadian Journal of Law and Jurisprudence 473.")
+
+#("Peterson, C., ‘Fredrik Schrevelius och den moderna personteoriens upptagande i svensk civilrättsdoktrin’ in Yrjö Blomstedt (ed.), Rättsvetenskap och lagstiftning i Norden (Juristförlaget 1982).")
+
+#("Pietrzykowski, T., ‘Beyond Personhood: From Two Conceptions of Rights to Two Kinds of Right-Holders’ in Tomasz Pietrzykowski and Brunello Stancioli (eds), New Approaches to the Personhood in Law (Peter Lang 2016).")
+
+#("Pietrzykowski, T., ‘The Idea of Non-personal Subjects of Law’ in Visa A.J. Kurki and Tomasz Pietrzykowski (eds), Legal Personhood: Animals, Artificial Intelligence and the Unborn (Springer 2017).")
+
+#("Pietrzykowski, T., Personhood Beyond Humanism: Animals, Chimeras, Autonomous Agents and the Law (Springer 2018).")
+
+#("Pollock, S. F., A First Book of Jurisprudence for Students of the Common Law (Macmillan and Co 1896).")
+
+#("Poole, R., ‘On Being a Person’ (1996) 74 Australasian Journal of Philosophy 38.")
+
+#("Pound, R., Jurisprudence, Volume IV (West Publishing Co 1959).")
+
+#("Puchta, G. F., Pandekten (Verlag von Johann Ambrosius Barth 1872).")
+
+#("Pylkkänen, A., Trapped in Equality: Women as Legal Persons in the Modernisation of Finnish Law (Suomalaisen Kirjallisuuden Seura/Finnish Literature Society 2009).")
+
+#("Quine, W., ‘Two Dogmas of Empiricism’ (1951) 60 The Philosophical Review 20.")
+
+#("Quinn, G. and Arstein-Kerslake, A., ‘Restoring the “Human” in “Human Rights”: Personhood and Doctrinal Innovation in the UN Disability Convention’ in Conor Gearty and Costas Douzinas (eds), The Cambridge Companion to Human Rights Law (Cambridge University Press 2012).")
+
+#("Radding, C. M. and Ciaralli, A., The Corpus Iuris Civilis in the Middle Ages. Manuscripts and Transmission from the Sixth Century to the Juristic Revival (Brill Academic Publishers 2006).")
+
+#("Rattigan, W. H., The Science of Jurisprudence, Chiefly Intended for Indian Students (Civil and Military Gazette Press 1888).")
+
+#("Rauscher, F., ‘Kant’s Social and Political Philosophy’, Stanford Encyclopedia of Philosophy (Fall 2016) <http://plato.stanford.edu/archives/fall2016/entries/kantsocial-political/>.")
+
+#("Rawls, J., ‘Outline of a Decision Procedure for Ethics’ (1951) 60 The Philosophical Review 177.")
+
+#("Rawls, J., A Theory of Justice (Belknap Press of Harvard University Press 1971).")
+
+#("Rawls, J., Political Liberalism. Expanded Edition (Columbia University Press 2005).")
+
+#("Raz, J., ‘Voluntary Obligations and Normative Powers’ (1972) 46 Proceedings of the Aristotelian Society 79.")
+
+#("Raz, J., ‘On the Nature of Rights’ (1984) 93 Mind 194.")
 
 #("Raz, J., Practical Reason and Norms (Oxford University Press 1999).")
 
@@ -267,7 +485,51 @@
 
 #("Searle, J., ‘Proper Names’ (1958) 67 Mind 166.")
 
-#("Shammas, C., ‘Re-Assessing the Married Women’s Property Acts’ (1994) 6 Journal of Women’s History 9. 214 Bibliography Sheehy, P., The Reality of Social Groups (Ashgate 2006). Simmonds, N. E., ‘Rights at the Cutting Edge’ in Matthew H. Kramer, N. E. Simmonds, and Hillel Steiner (eds), A Debate over Rights: Philosophical Enquiries (Oxford University Press 1998). Simmonds, N. E., ‘Grotius and Pufendorf’ in Steven Nadler (ed.), A Companion to Early Modern Philosophy (Blackwell 2002). Sinclair, J., ‘Introduction’ in Belinda Van Heerden, Alfred Cockrell, and Raylene Keightley (eds), Boberg’s Law of Persons and the Family (Juta & Company 1999). Skopek, J. M., ‘Aesthetic Injuries, Animal Rights and Anthropomorphism’ (2009) 122 Harvard Law Review 1204. Smith, B., ‘Legal Personality’ (1928) 37 Yale Law Journal 283. Solum, L. B., ‘Legal Personhood for Artificial Intelligences’ (1992) 70 North Carolina Law Review 1231. Sreenivasan, G., ‘A Hybrid Theory of Claim-Rights’ (2005) 25 Oxford Journal of Legal Studies 257. Stein, P., The Character and Influence of the Roman Civil Law (The Hambledon Press 1988). Stein, P., ‘Systematization of Private Law in the Sixteenth and Seventeenth Centuries’ in Jan Schröder (ed.), Entwicklung der Methodenlehre in Rechtswissenschaft und Philosophie vom 16. bis zum 18. Jahrhundert (Franz Steiner Verlag 1998). Steiner, H., An Essay on Rights (Blackwell 1994). Stone, C. D., Should Trees Have Standing? Law, Morality, and the Environment (3rd edn, Oxford University Press 2010). Stucki, S., ‘Rechtstheoretische Reflexionen zur Begründung eines tierlichen Rechtssubjekts’ in Margot Michel, Daniela Kühne, and Julia Hänni (eds), Animal Law—Tier und Recht. Developments and Perspectives in the 21st Century (Dike 2012). Stucki, S., Grundrechte für Tiere. Eine Kritik des geltenden Tierschutzrechts und rechtstheoretische Grundlegund von Tierrechten im Rahmen einer Neupositionerung des Tieres als Rechtssubjekt (Nomos 2016). Sunstein, C., ‘Slaughterhouse Jive’ New Republic (21 January 2001) 40. Sunstein, C., ‘Can Animals Sue?’ in Cass R. Sunstein and Martha C Nussbaum (eds), Animal Rights: Current Debates and New Directions (Oxford University Press 2004). Sykes, K., ‘Human Drama, Animal Trials: What the Medieval Animal Trials Can Teach Us About Justice for Animals’ (2011) 17 Animal Law Review 273. Thibaut, A., An Introduction to the Study of Jurisprudence (Nathaniel Lindley tr. ed., T & JW Johnson 1885). Thibaut, A., System des Pandektenrechts (Mauke 1803). Thiel, U., The Early Modern Subject. Self-Consciousness and Personal Identity from Descartes to Hume (Oxford University Press 2011). Thomas, B., ‘A Critical Review of Law’s Meaning of Life: Philosophy, Religion, Darwin and the Legal Person’ (2011) 38 Journal of Law and Society 631. Thomson, J. J., The Realm of Rights (Harvard University Press 1990).")
+#("Shammas, C., ‘Re-Assessing the Married Women’s Property Acts’ (1994) 6 Journal of Women’s History 9.")
+
+#("Sheehy, P., The Reality of Social Groups (Ashgate 2006).")
+
+#("Simmonds, N. E., ‘Rights at the Cutting Edge’ in Matthew H. Kramer, N. E. Simmonds, and Hillel Steiner (eds), A Debate over Rights: Philosophical Enquiries (Oxford University Press 1998).")
+
+#("Simmonds, N. E., ‘Grotius and Pufendorf’ in Steven Nadler (ed.), A Companion to Early Modern Philosophy (Blackwell 2002).")
+
+#("Sinclair, J., ‘Introduction’ in Belinda Van Heerden, Alfred Cockrell, and Raylene Keightley (eds), Boberg’s Law of Persons and the Family (Juta & Company 1999).")
+
+#("Skopek, J. M., ‘Aesthetic Injuries, Animal Rights and Anthropomorphism’ (2009) 122 Harvard Law Review 1204.")
+
+#("Smith, B., ‘Legal Personality’ (1928) 37 Yale Law Journal 283.")
+
+#("Solum, L. B., ‘Legal Personhood for Artificial Intelligences’ (1992) 70 North Carolina Law Review 1231.")
+
+#("Sreenivasan, G., ‘A Hybrid Theory of Claim-Rights’ (2005) 25 Oxford Journal of Legal Studies 257.")
+
+#("Stein, P., The Character and Influence of the Roman Civil Law (The Hambledon Press 1988).")
+
+#("Stein, P., ‘Systematization of Private Law in the Sixteenth and Seventeenth Centuries’ in Jan Schröder (ed.), Entwicklung der Methodenlehre in Rechtswissenschaft und Philosophie vom 16. bis zum 18. Jahrhundert (Franz Steiner Verlag 1998).")
+
+#("Steiner, H., An Essay on Rights (Blackwell 1994).")
+
+#("Stone, C. D., Should Trees Have Standing? Law, Morality, and the Environment (3rd edn, Oxford University Press 2010).")
+
+#("Stucki, S., ‘Rechtstheoretische Reflexionen zur Begründung eines tierlichen Rechtssubjekts’ in Margot Michel, Daniela Kühne, and Julia Hänni (eds), Animal Law—Tier und Recht. Developments and Perspectives in the 21st Century (Dike 2012).")
+
+#("Stucki, S., Grundrechte für Tiere. Eine Kritik des geltenden Tierschutzrechts und rechtstheoretische Grundlegund von Tierrechten im Rahmen einer Neupositionerung des Tieres als Rechtssubjekt (Nomos 2016).")
+
+#("Sunstein, C., ‘Slaughterhouse Jive’ New Republic (21 January 2001) 40.")
+
+#("Sunstein, C., ‘Can Animals Sue?’ in Cass R. Sunstein and Martha C Nussbaum (eds), Animal Rights: Current Debates and New Directions (Oxford University Press 2004).")
+
+#("Sykes, K., ‘Human Drama, Animal Trials: What the Medieval Animal Trials Can Teach Us About Justice for Animals’ (2011) 17 Animal Law Review 273.")
+
+#("Thibaut, A., An Introduction to the Study of Jurisprudence (Nathaniel Lindley tr. ed., T & JW Johnson 1885).")
+
+#("Thibaut, A., System des Pandektenrechts (Mauke 1803).")
+
+#("Thiel, U., The Early Modern Subject. Self-Consciousness and Personal Identity from Descartes to Hume (Oxford University Press 2011).")
+
+#("Thomas, B., ‘A Critical Review of Law’s Meaning of Life: Philosophy, Religion, Darwin and the Legal Person’ (2011) 38 Journal of Law and Society 631.")
+
+#("Thomson, J. J., The Realm of Rights (Harvard University Press 1990).")
 
 #("Trahan, J.-R., ‘The Distinction between Persons and Things: An Historical Perspective’ (2008) 1 Journal of Civil Law Studies 9.")
 

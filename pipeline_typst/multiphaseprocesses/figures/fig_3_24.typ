@@ -16,7 +16,7 @@
 // 画布尺寸按原图比例：620 : 502，宽 14 cm
 #let u = 14 / 620
 #set page(width: 14cm, height: 502 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 4.81pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -120,10 +120,10 @@
     ),
   )
 
-  // --- 三条拟合曲线 ---
-  qline(red-co, 160, 555, c-red, 2.4)
-  qline(cyan-co, 158, 528, c-cyan, 2.4)
-  qline(blk-co, 160, 538, c-ink, 2.4)
+  // --- 三条拟合曲线（原图中三条线均画到 T≈360 K、px 556 处） ---
+  qline(red-co, 160, 556, c-red, 2.4)
+  qline(cyan-co, 158, 556, c-cyan, 2.4)
+  qline(blk-co, 160, 556, c-ink, 2.4)
 
   // --- 数据点（按原图叠放次序：先实心方块，再空心圆） ---
   // n-decane：红色实心方块（14 个）
@@ -144,20 +144,20 @@
     (200, 126.5), (250, 155), (262, 164.5), (287, 176), (312, 192),
   ) { sq(x, y, 9.5, c-ink) }
 
-  // n-heptane：黑色空心圆（10 个）
+  // n-heptane：黑色空心圆（11 个）
   for (x, y) in (
     (225, 136), (250, 150), (275, 167), (298.5, 184), (324, 193),
-    (349, 211), (374, 226), (399, 240), (424.5, 255), (449, 267),
+    (349, 211), (374, 226), (399, 240), (424.5, 255), (449, 267), (473.4, 290.4),
   ) { circ(x, y, 5.6, c-ink) }
 
-  // n-hexane：蓝色空心圆（8 个）
+  // n-hexane：蓝色空心圆（9 个）
   for (x, y) in (
     (225.5, 152), (250, 164), (275, 176), (299, 190),
-    (324, 204.5), (349, 218), (374, 231), (399, 248.5),
+    (324, 204.5), (349, 218), (374, 231), (399, 248.5), (423.3, 283.1),
   ) { circ(x, y, 5.6, c-cyan) }
 
   // --- 曲线名称 ---
-  draw.content(P(332, 114), anchor: "west", text(size: L(19), fill: c-red)[n-decane])
-  draw.content(P(155, 193), anchor: "west", text(size: L(19), fill: c-ink)[n-heptane])
-  draw.content(P(278, 262), anchor: "west", text(size: L(19), fill: c-cyan)[n-hexane])
+  draw.content(P(332, 114), anchor: "west", text(size: L(19), fill: c-red)[正癸烷])
+  draw.content(P(155, 193), anchor: "west", text(size: L(19), fill: c-ink)[正庚烷])
+  draw.content(P(278, 262), anchor: "west", text(size: L(19), fill: c-cyan)[正己烷])
 })

@@ -158,8 +158,8 @@
 
 其中
 
-#eq0($ h_1 & = & frac(partial alpha_1, partial z_1) dot(z)_1 + frac(partial alpha_1, partial dot(z)_1) (hat(f)_1 (z_1 \, dot(z)_1) + G_1 x_2) \,\
-Delta h_1 & = & frac(partial alpha_1, partial dot(z)_1) Delta hat(f)_1 (z_1 \, dot(z)_1) . $)
+#eq0($ h_1 &= frac(partial alpha_1, partial z_1) dot(z)_1 + frac(partial alpha_1, partial dot(z)_1) (hat(f)_1 (z_1 \, dot(z)_1) + G_1 x_2) \,\
+Delta h_1 &= frac(partial alpha_1, partial dot(z)_1) Delta hat(f)_1 (z_1 \, dot(z)_1) . $)
 
 另一方面，由 (9.10)，我们得到，
 

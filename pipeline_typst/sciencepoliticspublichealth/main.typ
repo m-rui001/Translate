@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #import "@preview/cetz:0.3.4": canvas, draw, coordinate
@@ -14,8 +15,8 @@
   title: ("为公共卫生融合", "科学与政治"),
   orig: "Integrating Science and Politics for Public Health",
   tags: "公共卫生 · 政策科学 · 治理 · 健康",
-  authors: "Patrick Fafard　Adèle Cassola　Evelyne de Leeuw　编",
-  authors_orig: "Palgrave Macmillan · 2022",
+  authors: "帕特里克·法法尔　阿黛尔·卡索拉　埃芙琳·德·勒乌　编",
+  authors_orig: "Patrick Fafard · Adèle Cassola · Evelyne de Leeuw · Palgrave Macmillan · 2022",
   pub: "Palgrave Macmillan　·　2022",
   foot: "开放获取 · CC BY 4.0",
 ))

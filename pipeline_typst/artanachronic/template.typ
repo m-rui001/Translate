@@ -61,14 +61,14 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.35em, below: 0.58em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.35em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 13pt, fill: c-main-d, it.body)
     #v(0.24em)
     #line(length: 100%, stroke: 0.5pt + c-line)
   ]
   // 三级标题
-  show heading.where(level: 3): it => block(above: 1.1em, below: 0.46em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.1em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 11.4pt, fill: c-main, it.body)
   ]
@@ -191,7 +191,7 @@
   #place(top + left, rect(width: 100%, height: 8mm, fill: c-main-d, stroke: none))
   #place(top + left, dy: 8mm, rect(width: 100%, height: 1.6mm, fill: c-accent, stroke: none))
   // 封面作品：拉克斯媒体小组《擒纵机构》（局部），图中钟面文字已译成中文
-  #place(top + center, dy: 17mm, box(width: 128mm, height: 125mm, clip: true, image("figures/cover_clock_zh.png", width: 128mm)))
+  #place(top + center, dy: 17mm, box(width: 128mm, height: 125mm, clip: true, image("figures/cover_clock_zh.svg", width: 128mm)))
   #place(top + left, dx: 17mm, dy: 148mm, box(width: 136mm)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
     #text(size: 9.2pt, fill: c-main, tracking: 0.05em)[艺术史研究丛书　·　Routledge Studies in Art Historiography]

@@ -56,20 +56,20 @@ $
 
 为此，我们定义偶克利福德代数构造的逆映射。设 $O subset.eq B$ 是 $R$ 上的四元数序，其约化判别式由非零元 $N in R$ 生成。回忆第 15.6 节，令
 $
-(O^s h a r p)^0 = { alpha in O^s h a r p : trd(alpha) = 0}
+(O^sharp)^0 = { alpha in O^sharp : trd(alpha) = 0}
 $
-为关于约化迹配对的对偶 $O^s h a r p$ 中迹为零的元素。于是我们将以下三元二次型与之相联系：
-#eqn("22.1.3")[$N nrd^s h a r p(O): (O^s h a r p)^0 arrow.r R \
+为关于约化迹配对的对偶 $O^sharp$ 中迹为零的元素。于是我们将以下三元二次型与之相联系：
+#eqn("22.1.3")[$N nrd^sharp(O): (O^sharp)^0 arrow.r R \
 alpha mapsto N nrd(alpha)$]
 具体地，有
 $
-N i^s h a r p = j k - k j, quad N j^s h a r p = k i - i k, quad N k^s h a r p = i j - j i.
+N i^sharp = j k - k j, quad N j^sharp = k i - i k, quad N k^sharp = i j - j i.
 $
 
 其中 $1, i, j, k$ 是 $O$ 的一个 $R$-基，因此
-#eqn("22.1.4")[$N nrd^s h a r p(x, y, z) = nrd(x(j k - k j) + y(k i - i k) + z(i j - j i)).$]
+#eqn("22.1.4")[$N nrd^sharp(x, y, z) = nrd(x(j k - k j) + y(k i - i k) + z(i j - j i)).$]
 
-随后，只需稍作优美的代数计算，即可验证 $N nrd^s h a r p$ 的判别式为 $N$，且 (22.1.3) 给出了偶克利福德映射的逆映射。
+随后，只需稍作优美的代数计算，即可验证 $N nrd^sharp$ 的判别式为 $N$，且 (22.1.3) 给出了偶克利福德映射的逆映射。
 
 与域上的情形一样，从四元数序到三元二次型的转换使分类问题变得更容易：我们用选择二次型系数这一较简单的概念，替代了在四元数代数中寻找一个对乘法封闭的格这一可能相当复杂的概念。
 
@@ -97,23 +97,23 @@ $
 
 本节构造与二次模相关联的偶克利福德代数：更多参考资料见下文注 22.2.14。初读时希望跳过技术细节的读者，不妨跳过本节，并将 22.3.2 接受为定义。
 
-设 $R$ 是一个诺特整环，且 $F = "Frac" R$。设 $Q: M arrow.r L$ 是一个 $R$-上的二次模（见第 9.7 节），因此 $M$ 是有限秩投射 $R$-模，而 $L$ 是可逆 $R$-模（秩为 $1$）。记 $L^v e e := Hom_R(L, R)$，并令 $M^(otimes 0) = R$。（关于张量代数的更多参考资料，见 Matsumura [Mat89, Appendix C] 或 Curtis–Reiner [CR81, §12]。）
+设 $R$ 是一个诺特整环，且 $F = "Frac" R$。设 $Q: M arrow.r L$ 是一个 $R$-上的二次模（见第 9.7 节），因此 $M$ 是有限秩投射 $R$-模，而 $L$ 是可逆 $R$-模（秩为 $1$）。记 $L^vee := Hom_R(L, R)$，并令 $M^(otimes 0) = R$。（关于张量代数的更多参考资料，见 Matsumura [Mat89, Appendix C] 或 Curtis–Reiner [CR81, §12]。）
 
 *22.2.1.* 令
 $
-T e n_0(M; L) := sum_(d=0)^infinity (M tensor M tensor L^v e e)^(tensor d).
+T e n_0(M; L) := sum_(d=0)^infinity (M tensor M tensor L^vee)^(tensor d).
 $
 现在，$T e n_0(M; L)$ 有一个自然的张量乘法（通过重新排列张量实现），因此 $T e n_0(M; L)$ 是一个分次 $R$-代数。令 $I_0(Q)$ 为 $T e n_0(M; L)$ 中由下式定义的双边理想：
-#eqn("22.2.2")[$I_0(Q) := l r.angle x tensor x tensor g - g(Q(x)) : x in M, g in L^v e e r r.angle subset.eq T e n_0(M; L);$]
+#eqn("22.2.2")[$I_0(Q) := l r.angle x tensor x tensor g - g(Q(x)) : x in M, g in L^vee r r.angle subset.eq T e n_0(M; L);$]
 注意，$Q(x) in L$，所以 $g(Q(x)) in R$。我们将 $Q$ 的偶克利福德代数定义为以下商：
 #eqn("22.2.3")[$Cl_0(Q) = T e n_0(M; L) / I_0(Q).$]
 
 #rem("22.2.4")[
 我们或许会尝试定义
 $
-T e n(M; L) := sum_(d=0)^infinity M^(tensor d) tensor (L^v e e)^(tensor floor(d/2)) = R oplus M oplus (M tensor M tensor L^v e e) oplus dots;
+T e n(M; L) := sum_(d=0)^infinity M^(tensor d) tensor (L^vee)^(tensor floor(d/2)) = R oplus M oplus (M tensor M tensor L^vee) oplus dots;
 $
-遗憾的是，$T e n(M; L)$ 没有自然的张量乘法，因为不存在自然映射 $M tensor M arrow.r M tensor M tensor L^v e e$。不过，奇部见下文 22.2.16。
+遗憾的是，$T e n(M; L)$ 没有自然的张量乘法，因为不存在自然映射 $M tensor M arrow.r M tensor M tensor L^vee$。不过，奇部见下文 22.2.16。
 ]
 
 #ex("22.2.5")[
@@ -122,7 +122,7 @@ $
 我们由此得出，由 $R^3$ 的像在 $Cl_0(Q_F)$ 中定义的 $R$-格对乘法封闭（这一点也可以直接验证），因此 $Cl_0(Q)$ 是 $Cl_0(Q_F)$ 中的一个 $R$-序。
 ]
 
-*22.2.7.* 与 5.3.7 中一样，对于所有 $x, y in M$ 及 $g in L^v e e$，以下计算在 $Cl_0(Q)$ 中成立：
+*22.2.7.* 与 5.3.7 中一样，对于所有 $x, y in M$ 及 $g in L^vee$，以下计算在 $Cl_0(Q)$ 中成立：
 #eqn("22.2.8")[$x tensor y tensor g + y tensor x tensor g = g(T(x, y)) in R$]
 其中 $T(x, y) = Q(x + y) - Q(x) - Q(y) in L$。
 
@@ -177,7 +177,7 @@ $Clf_0(Q) arrow.r Clf_0(Q')$
 *22.2.16.* 令
 $T e n_1(M;L) := M otimes (M otimes M otimes L^d u a l) plus dots$
 其中求和遍历所有正奇数 $d$，即
-$T e n_1(M;L) := b i g o p l u s_(d ge 1, d o d d) M^(otimes d) otimes (L^d u a l)^(otimes floor(d/2)) = M plus (M otimes M otimes M otimes L^d u a l) plus dots$。
+$T e n_1(M;L) := plus.o.big_(d ge 1, d o d d) M^(otimes d) otimes (L^d u a l)^(otimes floor(d/2)) = M plus (M otimes M otimes M otimes L^d u a l) plus dots$。
 则 $T e n_1(M;L)$ 在自然张量乘法下是一个分次 $T e n_0(M;L)$-双模。令 $I_1(Q)$ 为 $T e n_1(M;L)$ 中由 $I_0(Q)$ 在左侧和右侧与 $M$ 相乘所得像所生成的 $R$-子模；于是 $I_1(Q)$ 是由下列形式的元素生成的 $T e n_0(M;L)$-双子模：
 $x otimes x otimes y otimes g - g(Q(x))y$
 以及
@@ -193,13 +193,13 @@ $Clf_1(Q) := T e n_1(M;L)/I_1(Q)$。
 $M otimes M arrow.r M otimes M otimes L^d u a l$。
 
 *22.2.18.* 下文将使用外代数演算：这是在一般情形下记录我们的模映射的一种方便方法。令 $M$ 为一个 $R$-模且 $r ge 1$。$M$ 的第 $r$ 个外幂（在 $R$ 上）为
-$w e d g e^r M := M^(otimes r)/E_r$，
+$wedge^r M := M^(otimes r)/E_r$，
 其中 $E_r$ 是由下列元素生成的 $R$-模：
 $x_1 otimes dots otimes x_r$，其中 $x_1,dots,x_r in M$ 且对某个 $i ne j$ 有 $x_i = x_j$。
-我们令 $w e d g e^0 M = R$（以及 $w e d g e^1 M = M$）。元素
+我们令 $wedge^0 M = R$（以及 $wedge^1 M = M$）。元素
 $x_1 otimes dots otimes x_r in M^(otimes r)$
-在 $w e d g e^r M$ 中的像记为
-$x_1 w e d g e dots w e d g e x_r$。若 $M$ 是秩为 $n$ 的投射 $R$-模，则 $w e d g e^r M$ 是秩为 $binom(n,r)$ 的投射模。
+在 $wedge^r M$ 中的像记为
+$x_1 wedge dots wedge x_r$。若 $M$ 是秩为 $n$ 的投射 $R$-模，则 $wedge^r M$ 是秩为 $binom(n,r)$ 的投射模。
 
 = 第22章　[二次型]
 
@@ -279,7 +279,7 @@ $ i arrow.r mat(0, 1; 0, 0), quad j arrow.r mat(0, 0; -1, 0), quad k arrow.r mat
 
 *22.3.15.* 回到自由二次型 22.3.4，群 $GL_3(R)$ 通过换基自然作用于 $M$，并且由函子性诱导出对 $Clf^0(Q)$ 的 $R$-代数自同构作用。具体而言，对于 $rho in GL_3(R)$，其在基 $i,j,k$ 上的作用由 $rho$ 的伴随矩阵 $a d j(rho)$ 给出；该矩阵是一个 $3 times 3$ 矩阵，其元素是 $rho$ 的 $2 times 2$ 子式。验证此事实留作习题 22.2。
 
-*22.3.16.* 令 $F = F r a c(R)$。通过基扩张，我们得到二次型 $Q_F: V to F$，其中 $V = M tensor_R F$；由包含映射 $R to F$ 并利用函子性 22.2.12，我们得到包含
+*22.3.16.* 令 $F = Frac(R)$。通过基扩张，我们得到二次型 $Q_F: V to F$，其中 $V = M tensor_R F$；由包含映射 $R to F$ 并利用函子性 22.2.12，我们得到包含
 $ Clf^0(Q) to Clf^0(Q_F), $
 它将 $Clf^0(Q)$ 实现为 $F$-代数 $Clf^0(Q_F)$ 中的一个 $R$-序。
 
@@ -329,11 +329,11 @@ $ disc(nrd) = disc(O)^2 = disc(Q_F) ne 0"；"$
 介于一般的抽象定义与自由情形下的显式描述之间的，是模完全可分解的情形；此时我们可以使用伪基。]
 
 #ex("22.3.24")[令 $R$ 为戴德金整环。于是对于某些分式理想 $a,b,c,l$，我们可以写成
-$ M = a e_1 d i r e c t s u m b e_2 d i r e c t s u m c e_3 quad "and" quad L = l. $
+$ M = a e_1 plus.o.big b e_2 plus.o.big c e_3 quad "and" quad L = l. $
 令 $V = M tensor_R F tilde.eq F^3$，其基为 $e_1,e_2,e_3$，于是 $M to V$ 是一个三元 $R$-格。我们可以令 $Q_F: V to F$ 具有 22.3.5 的形式，并且 $Clf^0(Q_F) = B$ 是一个四元数代数，其中 $O := Clf^0(Q) subset.eq B$ 是一个 $R$-序。
 
 扩展 22.3.4 中的描述，我们得到
-#eqn("22.3.25")[$O = R d i r e c t s u m b c l^(-1) i d i r e c t s u m a c l^(-1) j d i r e c t s u m a b l^(-1) k,$]
+#eqn("22.3.25")[$O = R plus.o.big b c l^(-1) i plus.o.big a c l^(-1) j plus.o.big a b l^(-1) k,$]
 其中 $i,j,k$ 满足乘法表 22.3.7。我们可以直接验证 $O$ 在乘法下封闭：例如，若 $alpha in b c l^(-1)$，从而 $alpha i in O$，则
 $ (alpha i)^2 = u alpha i - alpha^2 b c in O $
 因为 $Q(b e_2) = b^2 Q(e_2) subset.eq l$，所以
@@ -349,7 +349,7 @@ $ p = (3,4 + sqrt(10)) $
 $ Q(x,y,z) = 3 x^2 + 3 y^2 + (4 + sqrt(10)) z^2. $
 
 我们有 $p = Q(R^3)$。于是偶克利福德代数为
-$ O = Clf^0(Q) = R + p^(-1) i + p^(-1) j d i r e c t s u m p^(-1) k $
+$ O = Clf^0(Q) = R + p^(-1) i + p^(-1) j plus.o.big p^(-1) k $
 其乘法律为
 $ i^2 = -3(4 + sqrt(10)), quad j^2 = -3(4 + sqrt(10)), quad k^2 = -9, $
 #eqn("22.3.27")[$j k = 3 i, quad k i = 3 j, quad i j = (4 + sqrt(10)) k.$]
@@ -373,9 +373,9 @@ $ Ram(B) = {(2,sqrt(10)), p, infinity_1, infinity_2}, $
 #rem("22.4.3")[该双射也可以用一个群的轨道来重新表述（沿用 Gross–Lucianovic [GrLu2009] 的表述）。群 $GL_3(R)$ 通过
 $ (g Q)(x,y,z) = (det g) Q(g^(-1)(x,y,z)^t) $
 自然地以扭曲方式作用于二次型；也就是说，这是通常的作用，另乘以 $det(g) in R^times$ 这一缩放因子。这是 $R$-模
-$Sym^2((R^3)^d u a l) tensor w e d g e^3 R^3$
+$Sym^2((R^3)^d u a l) tensor wedge^3 R^3$
 上的自然作用，或者等价地，这是二次模集合
-$ Q: R^3 to w e d g e^3 R^3 $
+$ Q: R^3 to wedge^3 R^3 $
 上的自然作用。主定理 22.1.1 说明，该作用的非退化轨道与 $R$ 上四元数序的同构类集合之间存在函子性双射。
 
 我们分几步证明这个定理。在本节始终令 $R$ 为 PID。
@@ -432,145 +432,145 @@ $
 
 为完成证明，我们需要说明，若两个四元数 $R$-序同构，则它们对应相似的三元二次型。为此，我们定义一个逆映射。
 
-*22.4.8.* 设 $O subset.eq B$ 是四元数 $R$-序，其 $R$-基为 $1,i,j,k$。设 $N in R$ 满足 $(N)="discrd"(O)$；则 $N ne 0$，且它在乘以 $R^times$ 的意义下唯一确定。令 $1^s h a r p,i^s h a r p,j^s h a r p,k^s h a r p$ 为对偶基（见 15.6.3）；则 ${"trd"}(i^s h a r p)="trd"(1 dot i^s h a r p)=0$，对 $j^s h a r p,k^s h a r p$ 也同样成立，因此
+*22.4.8.* 设 $O subset.eq B$ 是四元数 $R$-序，其 $R$-基为 $1,i,j,k$。设 $N in R$ 满足 $(N)="discrd"(O)$；则 $N ne 0$，且它在乘以 $R^times$ 的意义下唯一确定。令 $1^sharp,i^sharp,j^sharp,k^sharp$ 为对偶基（见 15.6.3）；则 ${"trd"}(i^sharp)="trd"(1 dot i^sharp)=0$，对 $j^sharp,k^sharp$ 也同样成立，因此
 $
-(O^s h a r p)_0 = {alpha in O^s h a r p : "trd"(alpha)=0} = R i^s h a r p + R j^s h a r p + R k^s h a r p.
+(O^sharp)_0 = {alpha in O^sharp : "trd"(alpha)=0} = R i^sharp + R j^sharp + R k^sharp.
 $
 我们定义候选二次型
-#eqn("22.4.9")[$N "nrd"^s h a r p(O)(x,y,z) = N "nrd"(xi^s h a r p+y j^s h a r p+z k^s h a r p),$]
+#eqn("22.4.9")[$N "nrd"^sharp(O)(x,y,z) = N "nrd"(xi^sharp+y j^sharp+z k^sharp),$]
 它在相似意义下良定义（构造过程中我们选取了基和一个生成元 $"discrd"(O)$）。
 
 #ex("22.4.10")[回到例 22.3.10。$R$-序 $O$ 的约化判别式为 $N=4a b$。重标度后的对偶基为
 $
-N i^s h a r p=2b i, quad N j^s h a r p=2a j, quad N k^s h a r p=-2k
+N i^sharp=2b i, quad N j^sharp=2a j, quad N k^sharp=-2k
 $
-而 $i^s h a r p,j^s h a r p,k^s h a r p$ 是 $(O^s h a r p)_0$ 的一组基；因此
+而 $i^sharp,j^sharp,k^sharp$ 是 $(O^sharp)_0$ 的一组基；因此
 $
-N "nrd"(xi^s h a r p+y j^s h a r p+z k^s h a r p)
+N "nrd"(xi^sharp+y j^sharp+z k^sharp)
 = frac(1,N)(-4a b^2x^2-4a^2b y^2+4a b z^2)
 = -b x^2-a y^2+z^2.
 $]
 
 #ex("22.4.11")[回到例 22.3.12。我们有
 $
-i^s h a r p = mat(0,0;1,0), quad
-j^s h a r p = mat(0,-1;0,0), quad
-k^s h a r p = mat(-1,0;0,1),
+i^sharp = mat(0,0;1,0), quad
+j^sharp = mat(0,-1;0,0), quad
+k^sharp = mat(-1,0;0,1),
 $
 且 $N=1$，所以
 $
-N "nrd"(xi^s h a r p+y j^s h a r p+z k^s h a r p)
+N "nrd"(xi^sharp+y j^sharp+z k^sharp)
 = det(mat(-z,-y;x,z))
 = x y-z^2.
 $]
 
-#prop("22.4.12")[$Q: R^3 arrow.r R$ 是非退化三元二次型，且 $"disc"(Q)=N$。则 $N "nrd"^s h a r p("Clf"_0(Q))$ 与 $Q$ 相似。若 $O$ 是满足 $"discrd"(O)=(N)$ 的四元数 $R$-序，则 $N "nrd"^s h a r p(O):R^3 arrow.r R$ 满足 $Clf_0(N "nrd"^s h a r p(O)) cong O$。]
+#prop("22.4.12")[$Q: R^3 arrow.r R$ 是非退化三元二次型，且 $"disc"(Q)=N$。则 $N "nrd"^sharp("Clf"_0(Q))$ 与 $Q$ 相似。若 $O$ 是满足 $"discrd"(O)=(N)$ 的四元数 $R$-序，则 $N "nrd"^sharp(O):R^3 arrow.r R$ 满足 $Clf_0(N "nrd"^sharp(O)) cong O$。]
 
 *证明.* 命题 22.4.4 表明，偶克利福德函子从 $R$ 上非退化三元二次型的相似类到四元数 $R$-序的同构类，诱导出一个满射。若证明第一个断言，则第二个断言由集合论得出（也可以用类似的方法验证）。
 
 我们从二次型 (22.3.5) 开始，并令 $O$ 满足乘法律 (22.3.7)。设 $N:="disc"(Q)$。我们断言
-#eqn("22.4.13")[$N i^s h a r p = j k-k j = (a u+v w)-2a i-w j-v k \
-N j^s h a r p = k i-i k = (b v+u w)-w i-2b j-u k \
-N k^s h a r p = i j-j i = (c w+u v)-v i-u j-2c k.$]
-"可见" ${"trd"}(N i^s h a r p)=0$"，""对" $j^s h a r p,k^s h a r p$ "也同样成立""。""回忆交错三重线性形式" $m$（"定义见" 15.4.2）"。""由" (22.3.20)"，""有"
+#eqn("22.4.13")[$N i^sharp = j k-k j = (a u+v w)-2a i-w j-v k \
+N j^sharp = k i-i k = (b v+u w)-w i-2b j-u k \
+N k^sharp = i j-j i = (c w+u v)-v i-u j-2c k.$]
+可见 ${"trd"}(N i^sharp)=0$，对 $j^sharp,k^sharp$ 也同样成立。回忆交错三重线性形式 $m$（定义见 15.4.2）。由 (22.3.20)，有
 $
-m(i,j,k) = -N = "trd"(i(j k-k j)) = "trd"(i(N i^s h a r p))
+m(i,j,k) = -N = "trd"(i(j k-k j)) = "trd"(i(N i^sharp))
 $
-"并且"
+并且
 $
-m(j,j,k)=0="trd"(j(j k-k j))="trd"(j(N i^s h a r p)),
+m(j,j,k)=0="trd"(j(j k-k j))="trd"(j(N i^sharp)),
 $
-"同理" ${"trd"}(k(N i^s h a r p))=0$"。""其他等式也可类似得到""，""这就验证了对偶基" (22.4.13)"。""特别地""，"
-${"trd"}(N i^s h a r p)={"trd"}(N j^s h a r p)={"trd"}(N k^s h a r p)=0$"。"
+同理 ${"trd"}(k(N i^sharp))=0$。其他等式也可类似得到，这就验证了对偶基 (22.4.13)。特别地，
+${"trd"}(N i^sharp)={"trd"}(N j^sharp)={"trd"}(N k^sharp)=0$。
 
-"接着我们在这组基上计算二次型""，""并断言"
-#eqn("22.4.14")[$"nrd"(N(xi^s h a r p+y j^s h a r p+z k^s h a r p))
+接着我们在这组基上计算二次型，并断言
+#eqn("22.4.14")[$"nrd"(N(xi^sharp+y j^sharp+z k^sharp))
 = N(a x^2+b y^2+c z^2+u y z+v x z+w x y) \
 = N Q(x,y,z).$]
-"事实上""，"
+事实上，
 $
-2 "nrd"(N i^s h a r p)
-= "trd"((N i^s h a r p)(N i^s h a r p))
-= -"trd"((N i^s h a r p)^2)
+2 "nrd"(N i^sharp)
+= "trd"((N i^sharp)(N i^sharp))
+= -"trd"((N i^sharp)^2)
 = -(-2a)N
 = 2a N
 $
-"因为只有项" ${"trd"}(N i^s h a r p i)=N$ "非零""；""并且"
+因为只有项 ${"trd"}(N i^sharp i)=N$ 非零；并且
 $
-"trd"(N i^s h a r p N j^s h a r p)=-w N.
+"trd"(N i^sharp N j^sharp)=-w N.
 $
-"其余等式由对称性得到""。""于是""，""由断言" (22.4.14) "可得"
-$N "nrd"(xi^s h a r p+y j^s h a r p+z k^s h a r p)=Q(x,y,z)$"，""这正是所需""。"$square$
+其余等式由对称性得到。于是，由断言 (22.4.14) 可得
+$N "nrd"(xi^sharp+y j^sharp+z k^sharp)=Q(x,y,z)$，这正是所需。$square$
 
-#cor("22.4.15")[$O$ "是四元数" $R$-"序""。""则"
+#cor("22.4.15")[$O$ 是四元数 $R$-序。则
 $
-O = R + "discrd"(O)(O^s h a r p)_0(O^s h a r p)_0
-= R + "discrd"(O)O^s h a r p O^s h a r p.
+O = R + "discrd"(O)(O^sharp)_0(O^sharp)_0
+= R + "discrd"(O)O^sharp O^sharp.
 $]
 
-*"证明".* "若在命题" 22.4.12 "的证明中于" $B supset.eq O$ "内取相应的同一识别""，""则" $Clf_0(N "nrd"^s h a r p(O))$ "由以下元素在" $R$ "上张成""："
+*证明.* 若在命题 22.4.12 的证明中于 $B supset.eq O$ 内取相应的同一识别，则 $Clf_0(N "nrd"^sharp(O))$ 由以下元素在 $R$ 上张成：
 $
-1, N i^s h a r p j^s h a r p, N j^s h a r p k^s h a r p, N k^s h a r p i^s h a r p
+1, N i^sharp j^sharp, N j^sharp k^sharp, N k^sharp i^sharp
 $
-"其中" $"discrd"(O)=(N)$"。""为了说明其余因子也属于这个环""，""我们计算得"
-#eqn("22.4.16")[$(N i^s h a r p)^2=-a N \
-(N j^s h a r p)^2=-b N \
-(N k^s h a r p)^2=-c N$]
-"并且"
-#eqn("22.4.17")[$(N j^s h a r p)(N i^s h a r p)=-N k \
-(N k^s h a r p)(N j^s h a r p)=-N i \
-(N i^s h a r p)(N k^s h a r p)=-N j.$]
+其中 $"discrd"(O)=(N)$。为了说明其余因子也属于这个环，我们计算得
+#eqn("22.4.16")[$(N i^sharp)^2=-a N \
+(N j^sharp)^2=-b N \
+(N k^sharp)^2=-c N$]
+并且
+#eqn("22.4.17")[$(N j^sharp)(N i^sharp)=-N k \
+(N k^sharp)(N j^sharp)=-N i \
+(N i^sharp)(N k^sharp)=-N j.$]
 
-"若还要加入含" $1^s h a r p$ "的因子""，""则可验证""："
+若还要加入含 $1^sharp$ 的因子，则可验证：
 $
-N 1^s h a r p = 2N - i i^s h a r p - j j^s h a r p - k k^s h a r p \
+N 1^sharp = 2N - i i^sharp - j j^sharp - k k^sharp \
 = N-2(a b c+u v w)+(a u+v w)i+(b v+u w)j+(c w+u v)k.
 $
 
-"该元素满足"
-#eqn("22.4.18")[$(N 1^s h a r p)^2-N(N 1^s h a r p)+N(a b c+u v w)=0$]
-"并且"
+该元素满足
+#eqn("22.4.18")[$(N 1^sharp)^2-N(N 1^sharp)+N(a b c+u v w)=0$]
+并且
 $
-(N 1^s h a r p)(N i^s h a r p) = -N(a u+v w-a i-v k)
-= (N i^s h a r p)(N 1^s h a r p)+N(w j-v k) \
-(N 1^s h a r p)(N j^s h a r p) = -N(b v+w u-w i-b j)
-= (N j^s h a r p)(N 1^s h a r p)+N(-w i+u k) \
-(N 1^s h a r p)(N k^s h a r p) = -N(c w+u v-u j-c k)
-= (N k^s h a r p)(N 1^s h a r p)+N(v i-u j).
+(N 1^sharp)(N i^sharp) = -N(a u+v w-a i-v k)
+= (N i^sharp)(N 1^sharp)+N(w j-v k) \
+(N 1^sharp)(N j^sharp) = -N(b v+w u-w i-b j)
+= (N j^sharp)(N 1^sharp)+N(-w i+u k) \
+(N 1^sharp)(N k^sharp) = -N(c w+u v-u j-c k)
+= (N k^sharp)(N 1^sharp)+N(v i-u j).
 $
-"结论得证""。"$square$
+结论得证。$square$
 
-"最后""，""我们正式合并前面的工作""，""证明本节的主定理""。"
+最后，我们正式合并前面的工作，证明本节的主定理。
 
-*"主定理" 22.4.1 "的证明".* "结合命题" 22.4.4 "和" 22.4.12"。"$square$
+*主定理 22.4.1 的证明.* 结合命题 22.4.4 和 22.4.12。$square$
 
-#rem("22.4.19")["与第" 5.5 "节一样""，""我们可以考察二次环嵌入序的问题""。""不过""，""从有理数情形转到整数情形稍有些棘手""，""而嵌入问题将在第" 30 "章再次成为重要主题""。""在该处""，""考察另一种三元二次型来度量嵌入会更加自然""；""它与上述双射中得到的二次型相关""，""但并不相同""，""正如迹为零的情形一样""。"]
+#rem("22.4.19")[与第 5.5 节一样，我们可以考察二次环嵌入序的问题。不过，从有理数情形转到整数情形稍有些棘手，而嵌入问题将在第 30 章再次成为重要主题。在该处，考察另一种三元二次型来度量嵌入会更加自然；它与上述双射中得到的二次型相关，但并不相同，正如迹为零的情形一样。]
 
-== 22.5　"扭转与最终双射"
+== 22.5　扭转与最终双射
 
-"在最后一节中""，""我们给出最终的双射""。""我们必须追踪理想类这一额外数据""，""并在过程中允许系数理想""。""以下均设" $R$ "为戴德金整环""。"
+在最后一节中，我们给出最终的双射。我们必须追踪理想类这一额外数据，并在过程中允许系数理想。以下均设 $R$ 为戴德金整环。
 
-"首先""，""我们需要稍作修订的相似概念""，""以便容纳分式理想的缩放""，""从而"“"粘合"”"局部相似""。"
+首先，我们需要稍作修订的相似概念，以便容纳分式理想的缩放，从而“粘合”局部相似。
 
-#defn("22.5.1")[$Q:M arrow.r l$ "是一个二次模""，""其中" $l$ "是分式" $R$-"理想""。""将" $Q$ "按分式" $R$-"理想" $u$ "扭转""，""所得二次型"
+#defn("22.5.1")[$Q:M arrow.r l$ 是一个二次模，其中 $l$ 是分式 $R$-理想。将 $Q$ 按分式 $R$-理想 $u$ 扭转，所得二次型
 $u tensor Q:u tensor M arrow.r u^2l$
-"由" $(u tensor Q)(u tensor x)=u^2Q(x)$ "定义""。"
+由 $(u tensor Q)(u tensor x)=u^2Q(x)$ 定义。
 
-"二次模" $Q$ "与" $Q'$ "之间的扭转相似""，""是指" $Q$ "与某个分式" $R$-"理想" $u$ "的扭转" $u tensor Q'$ "之间的相似""。"]
+二次模 $Q$ 与 $Q'$ 之间的扭转相似，是指 $Q$ 与某个分式 $R$-理想 $u$ 的扭转 $u tensor Q'$ 之间的相似。]
 
-#ex("22.5.2")["若" $u=u R$ "是主分式理想""，""则" $Q$ "与" $a Q'=u Q'$ "之间的扭转相似""，""恰好是将" $Q$ "与" $Q'$ "之间的相似乘以" $u$ "得到的""。""特别地""，""若" $R$ "是主理想整环""，""则相似与扭转相似的概念一致""。"]
+#ex("22.5.2")[若 $u=u R$ 是主分式理想，则 $Q$ 与 $a Q'=u Q'$ 之间的扭转相似，恰好是将 $Q$ 与 $Q'$ 之间的相似乘以 $u$ 得到的。特别地，若 $R$ 是主理想整环，则相似与扭转相似的概念一致。]
 
-#ex("22.5.3")[$Q,Q':M,M' arrow.r l$ "是余域相同的二次模""。""则" $Q,Q'$ "扭转相似""，""当且仅当它们相似""。""事实上""，""若" $u^2l=l$"，""则" $u=R$"。"]
+#ex("22.5.3")[$Q,Q':M,M' arrow.r l$ 是余域相同的二次模。则 $Q,Q'$ 扭转相似，当且仅当它们相似。事实上，若 $u^2l=l$，则 $u=R$。]
 
-*22.5.4.* "其次""，""我们将" 22.4.8 "中逆映射的定义推广到诺特整环" $R$"，""并使用约化范数如下""。""设" $O subset.eq B$ "是四元数" $R$-"序""。""由于"
+*22.5.4.* 其次，我们将 22.4.8 中逆映射的定义推广到诺特整环 $R$，并使用约化范数如下。设 $O subset.eq B$ 是四元数 $R$-序。由于
 
 $R$ 是 Dedekind 域，则 $O$ 的约化判别式 $op("discrd")(O) subset.eq R$ 是一个可逆 $R$-理想。定义映射
-#eqn("22.5.5")[$op("nrd")^s h a r p(O): (O^s h a r p)_0 arrow.r F, quad alpha mapsto op("nrd")(alpha).$]
+#eqn("22.5.5")[$op("nrd")^sharp(O): (O^sharp)_0 arrow.r F, quad alpha mapsto op("nrd")(alpha).$]
 
-#lem("22.5.6")[四元数序 $O$ 的映射 $op("nrd")^s h a r p(O)$ 定义了一个取值于 $op("discrd")(O)^(-1)$ 的三元二次模。]
+#lem("22.5.6")[四元数序 $O$ 的映射 $op("nrd")^sharp(O)$ 定义了一个取值于 $op("discrd")(O)^(-1)$ 的三元二次模。]
 
 *证明.* 约化范数定义了一个二次映射，因此我们只需验证其陪域是正确的。为此，由于约化范数和约化判别式都与局部化交换，我们可以逐局部地检验。化归到局部情形，设 $R$ 是局部 Dedekind 域，因而是主理想整环。取一个基，我们在式 (22.4.14) 中验证了：当 $op("discrd")(O) = (N)$ 时，
-$N op("nrd")^s h a r p(O) subset.eq R$，结论即得。□
+$N op("nrd")^sharp(O) subset.eq R$，结论即得。□
 
 #thm("22.5.7", title: [主定理])[设 $R$ 是 Dedekind 域。则以下对应关系
 ${
@@ -578,7 +578,7 @@ ${
 }$
 
 分别按扭曲相似和同构取等价类，给出保持判别式的双射；该双射还关于 $R$ 具有函子性：
-#eqn("22.5.8")[$Q mapsto Clf^0(Q), quad op("nrd")^s h a r p(O) arrow O.$]
+#eqn("22.5.8")[$Q mapsto Clf^0(Q), quad op("nrd")^sharp(O) arrow O.$]
 这些对应互为逆。]
 
 *证明.* 当 $R$ 是主理想整环时，我们已经在定理 22.4.1 中证明了该命题的一个版本。一般地，现在我们使用伪基而不是基，这也解释了扭曲相似出现的原因。
@@ -593,19 +593,19 @@ $Q_F(x,y,z) := Q(x e_1 + y e_2 + z e_3)$，
 $O = R oplus b c l^(-1) i oplus a c l^(-1) j oplus a b l^(-1) k$。
 
 考虑
-$op("nrd")^s h a r p(O): (O^s h a r p)_0 arrow.r op("discrd")(O)^(-1)$：
+$op("nrd")^sharp(O): (O^sharp)_0 arrow.r op("discrd")(O)^(-1)$：
 如同 22.4.8 中一样，我们有
-#eqn("22.5.9")[$(O^s h a r p)_0 = l (b c)^(-1) i^s h a r p oplus l (a c)^(-1) j^s h a r p oplus l (a b)^(-1) k^s h a r p.$]
+#eqn("22.5.9")[$(O^sharp)_0 = l (b c)^(-1) i^sharp oplus l (a c)^(-1) j^sharp oplus l (a b)^(-1) k^sharp.$]
 
 为准备扭曲相似，令
-#eqn("22.5.10")[$d := a b c l^(-1) tilde.eq 3M tensor L^v e e.$]
+#eqn("22.5.10")[$d := a b c l^(-1) tilde.eq 3M tensor L^vee.$]
 
 于是
-#eqn("22.5.11")[$d (O^s h a r p)_0 = a i^s h a r p oplus b j^s h a r p oplus c k^s h a r p.$]
+#eqn("22.5.11")[$d (O^sharp)_0 = a i^sharp oplus b j^sharp oplus c k^sharp.$]
 
-我们断言，$d (O^s h a r p)_0$ 上的约化范数取值于 $N^(-1)l$ 中，并且与 $Q$ 相似。该断言来自命题 22.4.12 证明中的同一计算，即
-$op("nrd")(x i^s h a r p + y j^s h a r p + z k^s h a r p) = N^(-1) Q_F(x,y,z)$！
-因此，$op("nrd")^s h a r p(O)$ 与 $Q$ 扭曲相似。□
+我们断言，$d (O^sharp)_0$ 上的约化范数取值于 $N^(-1)l$ 中，并且与 $Q$ 相似。该断言来自命题 22.4.12 证明中的同一计算，即
+$op("nrd")(x i^sharp + y j^sharp + z k^sharp) = N^(-1) Q_F(x,y,z)$！
+因此，$op("nrd")^sharp(O)$ 与 $Q$ 扭曲相似。□
 
 我们以二次型的如下应用结束本节。
 
@@ -616,7 +616,7 @@ $Cl Q arrow.r Typ O$。]
 $Gen Q arrow.r Gen O$，
 从而给出一个嵌入 $Cl Q arrow.r Typ O$。事实上，设 $Q' in Gen Q$，于是 $Q': M' arrow.r l'$ 在局部上与 $Q$ 等距。令 $O' := Clf^0(Q')$。由于 $Q'$ 与 $Q$ 在局部上等距，它们在局部上相似，因此由主定理 22.4.1，$O'$ 与 $O$ 在局部上同构，从而 $O' in Gen O$。如果 $Q' tilde.eq Q$ 是等距的，那么它们再次是（扭曲）相似的，于是由主定理 22.5.7 得到 $O' tilde.eq O$。
 
-为了完成证明，我们需要说明偶克利福德映射是满射的。我们按照推论 5.2.6 证明中的相同方法，从相似类转到等距类。为此，设 $O' in Gen(O)$。如式 (22.5.11) 中那样，令 $Q' := d op("nrd")^s h a r p(O')$。按照推论 5.2.6 中给出的同样的缩放论证，对 $Q'$ 施加一个相似变换后，我们还可以进一步假设
+为了完成证明，我们需要说明偶克利福德映射是满射的。我们按照推论 5.2.6 证明中的相同方法，从相似类转到等距类。为此，设 $O' in Gen(O)$。如式 (22.5.11) 中那样，令 $Q' := d op("nrd")^sharp(O')$。按照推论 5.2.6 中给出的同样的缩放论证，对 $Q'$ 施加一个相似变换后，我们还可以进一步假设
 $disc Q'_F = disc Q_F in F^times slash F^(times 2)$。
 由主定理 22.5.7 的满射性，对于 $R$ 的每个素理想 $p$，存在一个从 $Q'(p)$ 到 $Q(p)$ 的扭曲相似变换，其定义在 $R_(p)$ 上；而由于每个 $R_(p)$ 都是主理想整环，根据例 22.5.2，这些实际上都是相似变换。取这样一个相似变换，并将其视为定义在 $F$ 上的相似变换，再次重复推论 5.2.6 末尾的同一论证，我们得到 $Q'$ 与 $Q$ 在局部上等距，因此 $Q' in Gen Q$。最后，如果 $O' tilde.eq O$，则我们再一次在 $R$ 上重复这些论证（首先从扭曲相似转到相似，然后注意到该相似变换给出一个等距变换），便得到 $Q' tilde.eq Q$。□
 
@@ -666,20 +666,20 @@ $disc(op("nrd")|_O) = (disc Q)^2$。
 
 (b) 将此结果推广到 $Q: M arrow.r L$ 是二次模的情形。]
 
-#exer("22.9")[设 $Q: M arrow.r R$ 是 $R$ 上的一个二次型，其中 $M$ 作为 $R$-模具有奇数秩，并令 $F = F r a c R$。令
+#exer("22.9")[设 $Q: M arrow.r R$ 是 $R$ 上的一个二次型，其中 $M$ 作为 $R$-模具有奇数秩，并令 $F = Frac R$。令
 $S := Z(Clf Q) arrow.r K := Z(Clf Q_F)$
 为 $Q$ 的克利福德代数的中心。证明 $S$ 是 $K$ 中的一个 $R$-序。]
 
 #exer("22.10")[▷证明
-$op("nrd")(O^s h a r p) = op("nrd")((O^s h a r p)_0)$。
+$op("nrd")(O^sharp) = op("nrd")((O^sharp)_0)$。
 ［提示：使用式 (22.4.18)。］]
 
-#exer("22.11")[设 $R$ 是 Dedekind 域，$F = F r a c R$，设 $B$ 是 $F$ 上的四元数代数，且 $O subset.eq B$ 是一个 $R$-序。令 $S subset.eq O$ 是一个 $R$-序。
+#exer("22.11")[设 $R$ 是 Dedekind 域，$F = Frac R$，设 $B$ 是 $F$ 上的四元数代数，且 $O subset.eq B$ 是一个 $R$-序。令 $S subset.eq O$ 是一个 $R$-序。
 
 (a) 假设 $S subset.eq O$ 是整闭的。证明 $O$ 作为左 $S$-模是秩为 $2$ 的投射模。
 
-(b) 如果 $S$ 不是整闭的，证明 (a) 未必成立，考虑如下例子。令 $R = Z$、$F = Q$、$B = (-1,-1 mid Q)$，并且对一个奇素数 $p$，令
-$O = Z + Z p i + Z j + Z i j$
+(b) 如果 $S$ 不是整闭的，证明 (a) 未必成立，考虑如下例子。令 $R = Z$、$F = Q$、$B = (-1,-1 divides Q)$，并且对一个奇素数 $p$，令
+$O = Z + Z pi + Z j + Z i j$
 （这里是 $p i$，而不是 $pi$！）。令 $S = Z[p i] subset.eq O$。证明 $O$ 作为左 $S$-模不是投射模。
 
 (c) 证明 $O$ 作为 $S$-模是投射模这一性质是一个局部性质（在 $R$ 的素理想上）。
@@ -692,7 +692,7 @@ $b x^2 + u x y + c y^2$
 
 (e) 使用 (d)，证明一般地，如果 $S$ 的导子与 $op("discrd")(O)$ 互素，则 $O$ 作为 $S$-模是投射模。]
 
-#exer("22.12")[设 $R$ 是一个整体环，令 $F := F r a c R$，设 $B,B'$ 是 $F$ 上的四元数代数，且 $O subset.eq B$ 与 $O' subset.eq B'$ 是 $R$-序。考虑四次二次型
+#exer("22.12")[设 $R$ 是一个整体环，令 $F := Frac R$，设 $B,B'$ 是 $F$ 上的四元数代数，且 $O subset.eq B$ 与 $O' subset.eq B'$ 是 $R$-序。考虑四次二次型
 $Q := op("nrd")|_O: O arrow.r R$，
 并类似地在 $O'$ 上考虑 $Q'$。
 
@@ -702,15 +702,15 @@ $B arrow.r B'$。
 （b）鉴于（a），设 $O,O' subset.eq B = B'$。证明：$O,O'$ 作为 $R$-序同构，当且仅当 $Q,Q'$ 作为（四元）二次模等距。[提示：若 $Q$ 与 $Q'$ 等距，则证明在对偶模的迹为零元素上存在一个相似变换，从而给出一个同构 $O tilde.eq O'$。]]
 
 #exer("2.13")[设 $Q: M arrow.r L$ 是一个二次模。证明，偶克利福德代数 $Clf_0(Q)$ 及其映射
-$ ι: M otimes M otimes L^v e e arrow.r Clf_0(Q) $
+$ ι: M otimes M otimes L^vee arrow.r Clf_0(Q) $
 具有如下泛性质：若 $A$ 是一个 $R$-代数，且
-$ ι_A: M otimes M otimes L^v e e arrow.r A $
+$ ι_A: M otimes M otimes L^vee arrow.r A $
 是一个 $R$-模同态，满足
 
-（i）对所有 $x in M$ 和 $f in L^v e e$，有
+（i）对所有 $x in M$ 和 $f in L^vee$，有
 $ ι_A(x otimes x otimes f) = f(Q(x)) ；$
 
-（ii）对所有 $x,y,z in M$ 以及 $f,g in L^v e e$，有
+（ii）对所有 $x,y,z in M$ 以及 $f,g in L^vee$，有
 $ ι_A(x otimes y otimes f) ι_A(y otimes z otimes g) = f(Q(y)) ι_A(x otimes z otimes g) ；$
 
 则存在唯一的 $R$-代数同态 $φ: Clf_0(Q) arrow.r A$，使得下图交换；等价地，

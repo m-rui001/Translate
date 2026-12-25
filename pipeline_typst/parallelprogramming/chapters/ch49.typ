@@ -144,7 +144,7 @@ public :
 解释为什么这个解非常低效。生成其执行 trace 以证明。
 ])
 
-#figbox("49.2", image("../figures/img/mandelserial.png", width: 80%), [串行 Mandelbrot 计算的 trace])
+#figbox("49.2", image("../figures/mandelserial.svg", width: 80%), [串行 Mandelbrot 计算的 trace])
 
 === 批量任务调度
 
@@ -163,7 +163,7 @@ public :
 还需要重写 `complete` 方法：当 circle 对象表明所有坐标已生成时，并非所有工作者忙碌，所以需要提供合适的 `MPI_Waitall` 调用。
 ])
 
-#figbox("49.3", image("../figures/img/mandelbulk.png", width: 80%), [批量 Mandelbrot 计算的 trace])
+#figbox("49.3", image("../figures/mandelbulk.svg", width: 80%), [批量 Mandelbrot 计算的 trace])
 
 === 集合任务调度
 
@@ -181,7 +181,7 @@ public :
 编写使用 `MPI_Probe` 或 `MPI_Waitany` 的完全动态解。生成执行 trace 并报告总运行时间。
 ])
 
-#figbox("49.4", image("../figures/img/mandelasync.png", width: 80%), [异步 Mandelbrot 计算的 trace])
+#figbox("49.4", image("../figures/mandelasync.svg", width: 80%), [异步 Mandelbrot 计算的 trace])
 
 === 单边解
 
@@ -291,10 +291,10 @@ Time: 1.36181
 
 四个线程：
 
-#figure(image("../figures/img/block200t4.png", width: 72%))
+#figure(image("../figures/block200t4.svg", width: 72%))
 
 八个：
 
-#figure(image("../figures/img/block200t8.png", width: 72%))
+#figure(image("../figures/block200t8.svg", width: 72%))
 
 不清楚开头和结尾的空闲时间从哪来。

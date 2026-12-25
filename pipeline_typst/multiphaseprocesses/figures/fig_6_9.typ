@@ -454,7 +454,7 @@
   mol("C(C)(C)O", 922.5, 180.5, 36, font-pt: 12pt, rot: 65deg, sw: 1.2pt, extra: (show-h: (1, 2)))
   draw.rect(P(914, 172), P(931, 189), fill: white, stroke: none)
   draw.content(P(922.5, 180.5), anchor: "center", text(size: 10.5pt, fill: c-ink)[C])
-  draw.content(P(924, 224), anchor: "center", text(size: 9.4pt, fill: c-ink)[Isopropanol])
+  draw.content(P(924, 224), anchor: "center", text(size: 9.4pt, fill: c-ink)[异丙醇])
   draw.content(P(908, 262), anchor: "center", text(size: 9.2pt, fill: c-ink)[>利润+22.6%])
 
   // ---- 工艺流程图 → 成本模型 → 优化 ----
@@ -543,8 +543,8 @@
   }
   // 右侧物性文字
   draw.content(P(943, 458), anchor: "west", text(size: 9.5pt, fill: c-ink)[T#sub[关键] p#sub[关键]])
-  draw.content(P(943, 484), anchor: "west", text(size: 9.5pt, fill: c-ink)[T#sub[毒危] V#sub[liq]])
-  draw.content(P(943, 507), anchor: "west", text(size: 9.5pt, fill: c-ink)[H#sub[vap], C#sub[p]])
+  draw.content(P(943, 484), anchor: "west", text(size: 9.5pt, fill: c-ink)[T#sub[毒危] V#sub[液]])
+  draw.content(P(943, 507), anchor: "west", text(size: 9.5pt, fill: c-ink)[H#sub[蒸气], C#sub[p]])
   draw.content(P(943, 532), anchor: "west", text(size: 9.5pt, fill: c-ink)[Y#sub[i]])
 
   // GC 型号 → 优化（粗箭头向左）

@@ -28,7 +28,7 @@
 
 图 11.1（左图）展示了固定均值参数 μ = 2 和幂方差参数 p ∈{0, 2, 2.5, 3, 3.5} 下的单位偏差$y mapsto frak(d)_p \( y \, mu \)$；情形 p = 0 对应于对称高斯情形$frak(d)_0 \( y \, mu \) = \( y - mu \)^2$。我们观察到，随着幂方差参数 p 增大，大额索赔 Y = y 受到较小的损失惩罚（如果我们将单位偏差解释为损失函数）。这是固定均值 μ 并根据该均值评估索赔额 Y = y 的情形。出于估计目的，我们固定观测值 Y = y，并研究关于 μ 的敏感性。注意，一般而言，单位偏差$frak(d)_p \( y \, mu \)$在 y 和 μ 上并不对称。第二种情形如图 11.1（右图）所示，关于 p 的一般行为类似。因此，通过选择不同的超参数 p \> 1，我们可以控制大额（和小额）索赔对参数估计的影响，因为单位偏差$frak(d)_p \( y \, dot.op \)$在不同 p 下具有不同的斜率。基本上，损失函数（单位偏差）的选择决定了底层分布模型的选择，该模型进而根据索赔观测 Y = y 的大小以及这些大小与所做模型假设的匹配程度来评估它们。
 
-#fig("11.1", [（左图）固定均值 μ = 2 时的单位偏差$y mapsto frak(d)_p \( y \, mu \) gt.eq 0$，以及（右图）固定观测 y = 2 时的单位偏差$mu mapsto frak(d)_p \( y \, mu \) gt.eq 0$，对应幂方差参数 p ∈{0, 2, 2.5, 3, 3.5}], [#image("../figures/fig_ch11_11_1.png", width: 100%)])
+#fig("11.1", [（左图）固定均值 μ = 2 时的单位偏差$y mapsto frak(d)_p \( y \, mu \) gt.eq 0$，以及（右图）固定观测 y = 2 时的单位偏差$mu mapsto frak(d)_p \( y \, mu \) gt.eq 0$，对应幂方差参数 p ∈{0, 2, 2.5, 3, 3.5}], [#image("../figures/fig_ch11_11_1.svg", width: 100%)])
 
 在引理 2.22 中我们已经看到，单位偏差$frak(d)_p (y \, mu) gt.eq 0$为零当且仅当 y = μ。引理 2.22 中给出的二阶导数使我们能够考虑在最小值 μ#sub[0]; = y#sub[0]; 附近的二阶泰勒展开
 
@@ -151,7 +151,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[AIC]]
 
 图 11.2 针对 2’000 笔随机抽取的索赔，绘制了偏差残差（针对单位离散度）相对于对数拟合均值$hat(mu) \( bold(x)_i \)$的图，其中 p ∈ {2, 2.5, 3}；这就是 Tukey–Anscombe 图。绿线通过对偏差残差关于拟合均值$hat(mu) \( bold(x)_i \)$的样条拟合得到，青色线给出偏差残差的两倍估计标准差随拟合均值变化的关系（同样由样条拟合得到）。该估计标准差对应于偏差离散度估计$hat(phi)^(upright(D))$的平方根，见 (5.30)，不过采用的是加性形式，因为我们使用的是未缩放的索赔额观测值。大小大致恒定的青色线支持常数离散度假设。在伽马情形中，离散度似乎随均值估计的增大而增大；在逆高斯情形中则随均值估计的增大而减小。因此，幂方差参数 p = 2 和 p = 3 在本例中不支持常数离散度。只有选择 p = 2.5 才可能支持常数离散度假设（因为它没有明显趋势）。这表明方差应作为均值 μ 的函数按 V(μ) = μ#super[2.5]; 缩放，另见 (11.5)。
 
-#fig("11.2", [Tukey–Anscombe 图展示偏差残差相对于对数 GLM 拟合均值$hat(mu) \( bold(x)_i \)$的关系：（左）伽马 GLM p = 2，（中）幂方差情形 p = 2.5，（右）逆高斯 GLM p = 3；青色线显示偏差残差的两倍估计标准差作为对数估计均值$hat(mu)$大小的函数的变化。], [#image("../figures/fig_ch11_11_2.png", width: 100%)])
+#fig("11.2", [Tukey–Anscombe 图展示偏差残差相对于对数 GLM 拟合均值$hat(mu) \( bold(x)_i \)$的关系：（左）伽马 GLM p = 2，（中）幂方差情形 p = 2.5，（右）逆高斯 GLM p = 3；青色线显示偏差残差的两倍估计标准差作为对数估计均值$hat(mu)$大小的函数的变化。], [#image("../figures/fig_ch11_11_2.svg", width: 100%)])
 
 ==== 深度 FN 网络
 
@@ -333,14 +333,14 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 ]])
 
 #envblock([清单 11.1 多输出 FN 网络], [
-#align(center)[#image("../figures/fig_ch11_x01.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x01.svg", width: 100%)]
 ], listing: true)
 
 跨不同损失函数的这种同时表示学习使不同损失函数选择之间的结果更加稳定，即与分别拟合三个不同模型相比，不同输出的损失之间的变异性更小。这种稳健化情形下的预测性能似乎略优于独立情形（见粗体样本外数值）。不同损失函数之间结果的相似性（使用联合学习得到的表示 z#sub[i];）使我们能够直接比较不同 p 的相应预测变量$hat(mu)_p \( bold(x)_i \)$。
 
 图 11.3 通过考虑黑色比值$hat(mu)_(p = 2) \( bold(x)_i \) \/ hat(mu)_(p = 2.5) \( bold(x)_i \)$和蓝色比值$hat(mu)_(p = 3) \( bold(x)_i \) \/ hat(mu)_(p = 2.5) \( bold(x)_i \)$来比较三个预测变量，即用幂方差参数 p = 2.5 的（中间）预测变量作除数。左图显示这些比值在样本内的情况，并按观测到的索赔额 Y#sub[i]; 在 x 轴上排序，深灰色和青色线给出这些比值的样条拟合。右图显示这些比值在样本外的情况，并按平均预测变量$macron(mu)_i = \( hat(mu)_(p = 2) \( bold(x)_i \) + hat(mu)_(p = 2.5) \( bold(x)_i \) + hat(mu)_(p = 3) \( bold(x)_i \) \) \/ 3$在 x 轴上排序。鉴于（11.5），我们预期幂方差参数 p 较小的模型对大额索赔过拟合更严重。从图 11.3（左）可以观察到，情况确实如此（见灰色和青色样条拟合在大额索赔处发生分叉）。也就是说，幂方差参数较小的模型对大的观测值 Y#sub[i]; 反应更敏感。图 11.3 中的比值在大额索赔时显示出高达 7% 的差异。
 
-#fig("11.3", [三个预测变量的比值$hat(mu)_(p = 2) \( bold(x)_i \) \/ hat(mu)_(p = 2.5) \( bold(x)_i \)$（黑色）和$hat(mu)_(p = 3) \( bold(x)_i \) \/ hat(mu)_(p = 2.5) \( bold(x)_i \)$（蓝色）：（左）样本内数值，按对数化观测索赔额 Y#sub[i]; 在 x 轴上排序，深灰色和青色线给出样条拟合；（右）样本外数值，按三个预测变量的对数化平均规模在 x 轴上排序], [#image("../figures/fig_ch11_11_3.png", width: 100%)])
+#fig("11.3", [三个预测变量的比值$hat(mu)_(p = 2) \( bold(x)_i \) \/ hat(mu)_(p = 2.5) \( bold(x)_i \)$（黑色）和$hat(mu)_(p = 3) \( bold(x)_i \) \/ hat(mu)_(p = 2.5) \( bold(x)_i \)$（蓝色）：（左）样本内数值，按对数化观测索赔额 Y#sub[i]; 在 x 轴上排序，深灰色和青色线给出样条拟合；（右）样本外数值，按三个预测变量的对数化平均规模在 x 轴上排序], [#image("../figures/fig_ch11_11_3.svg", width: 100%)])
 
 #envblock([注记 11.3], [
 损失函数（11.7）也可以解释为正则化。例如，如果我们选择 η#sub[2]; = 1，并假设这是我们偏好的模型，那么我们可以用更多模型对该模型进行正则化，其权重 η#sub[p]; \> 0 决定正则化程度。因此，与第 6.2 节的岭正则化和 LASSO 正则化不同，此处的正则化并不直接作用于模型参数，而是作用于我们通过表示 z#sub[i]; = z#super[(d:1)];(x#sub[i];) 所学到的内容。
@@ -355,7 +355,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 与 (11.7) 不同，这里我们只有一个 FN 网络回归函数 x#sub[i];↦μ(x#sub[i];)。
 
 #envblock([清单 11.2 用于多个损失的单输出 FN 网络], [
-#align(center)[#image("../figures/fig_ch11_x02.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x02.svg", width: 100%)]
 ], listing: true)
 
 我们在表 11.3 的最后一行给出结果，该行称为“multi-loss”。在我们的情形中，该方法（样本外）竞争力略弱；然而，由于需要同时为多个损失函数获得良好的回归函数，它对异常值较不敏感。当然，这种多损失拟合方法并不限于不同的幂方差参数。如定理 4.19 所述，Bregman 散度是均值估计仅有的一致损失函数，而单位偏差是 Bregman 散度的例子。预测优势现在表明，只要任何 Bregman 散度能够反映模型（以及观测数据）的预期性质，我们就可以在清单 11.2 中将其选作损失函数；否则收敛性质会较差，另见下文第 11.1.4 节。例如，我们可通过额外考虑负二项模型的偏差损失来使泊松索赔次数模型更稳健，该损失同时也能评估过度离散。
@@ -458,11 +458,11 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 图11.4展示了不同偏差损失（单位离散度）下多损失 nagging 预测器的 Tukey–Anscombe 图。同样，p = 2.5 的情形最接近具有常数离散度，其他情形将需要对 φ(x) 进行离散度建模。
 
-#fig("11.4", [表11.4中多损失 nagging 预测器在不同幂方差参数下的偏差残差的 Tukey–Anscombe 图：（左）伽马偏差 p = 2，（中）幂方差偏差 p = 2.5，（右）逆高斯偏差 p = 3；青色线显示偏差残差的估计标准差的两倍随对数化估计均值$hat(mu)$的大小变化的函数], [#image("../figures/fig_ch11_11_4.png", width: 100%)])
+#fig("11.4", [表11.4中多损失 nagging 预测器在不同幂方差参数下的偏差残差的 Tukey–Anscombe 图：（左）伽马偏差 p = 2，（中）幂方差偏差 p = 2.5，（右）逆高斯偏差 p = 3；青色线显示偏差残差的估计标准差的两倍随对数化估计均值$hat(mu)$的大小变化的函数], [#image("../figures/fig_ch11_11_4.svg", width: 100%)])
 
 图11.5展示了多损失 nagging 预测器的经验自动校准性质。该自动校准性质按代码清单7.8计算。我们观察到自动校准性质相当准确地成立。仅当索赔预测值$hat(mu) \( bold(x)_i \)$高于 10’000 CHF（图11.5中的竖直虚线）时，拟合均值会低估观测到的平均索赔额。这（仅）影响所有索赔的1.7%，并且可按例7.19所述进行校正。
 
-#fig("11.5", [索赔额预测器的经验自动校准性质；蓝色曲线显示多损失 nagging 预测器$hat(mu) \( bold(x)_i \)$的经验密度], [#image("../figures/fig_ch11_11_5.png", width: 76%)])
+#fig("11.5", [索赔额预测器的经验自动校准性质；蓝色曲线显示多损失 nagging 预测器$hat(mu) \( bold(x)_i \)$的经验密度], [#image("../figures/fig_ch11_11_5.svg", width: 76%)])
 
 === 11.1.3　实验：深度离散度建模
 
@@ -475,7 +475,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 我们考虑变量变换 y↦x = yω = yv∕φ。在绝对连续情形 p ≥ 2 下，这给出近似
 
 #dmath($ f \( x \; theta \, v \/ phi \) & approx & (frac(2 pi phi^(1 + p), v^(1 + p)) V \( x \))^(- 1 \/ 2) exp {- frac(1, 2 phi \/ v) med frak(d)_p (frac(x phi, v) \, frac(mu phi v, phi v))} phi / v\
- & = & (frac(2 pi phi^(p - 1), v^(p - 1)) V \( x \))^(- 1 \/ 2) exp {- frac(1, 2 phi^(p - 1) \/ v^(p - 1)) med frak(d)_p (x \, mu_p)} \, $)
+ &= (frac(2 pi phi^(p - 1), v^(p - 1)) V \( x \))^(- 1 \/ 2) exp {- frac(1, 2 phi^(p - 1) \/ v^(p - 1)) med frak(d)_p (x \, mu_p)} \, $)
 
 其中 X = Y v∕φ 的均值为 μ#sub[p]; = μv∕φ。我们设 ϕ = −1∕φ#super[p−1]; \< 0。这给出近似
 
@@ -581,11 +581,11 @@ table.cell(colspan: 3, fill: luma(238), align: center + horizon)[#text(weight: "
 
 相应的图见图 11.6；与图 11.4 的区别在于，后者考虑单位离散度，而前者按离散度的平方根对残差进行缩放；注意在本例中 v#sub[i]; ≡ 1。通过按离散度的平方根进行缩放，所得的偏差残差$r_i^(upright(D))$应大致具有单位标准差。从图 11.6 中我们观察到情况确实如此，青色线显示了偏差残差$r_i^(upright(D))$的两倍标准差的样条拟合。这些样条的幅度为 2，验证了单位标准差性质。此外，青色线大致水平，这表明离散度估计和缩放对所有期望索赔额$hat(mu)_p \( bold(x)_i \)$均有效。三个不同的幂方差参数 p = 2、2.5、3 在残差的下尾和上尾表现出不同行为（围绕图 11.6 中的橙色水平零线集中），这对应于所选模型的不同分布性质。
 
-#fig("11.6", [给出联合拟合均值参数$hat(mu)_p \( bold(x)_i \)$与离散参数$hat(phi)_p \( bold(x)_i \)$的模型的离散度标度偏差残差$r_i^(upright(D))$（11.13）的 Tukey–Anscombe 图：（左）伽马模型，（中）幂方差参数 p = 2.5 模型，（右）逆高斯模型；青色线对应 2 个标准差], [#image("../figures/fig_ch11_11_6.png", width: 100%)])
+#fig("11.6", [给出联合拟合均值参数$hat(mu)_p \( bold(x)_i \)$与离散参数$hat(phi)_p \( bold(x)_i \)$的模型的离散度标度偏差残差$r_i^(upright(D))$（11.13）的 Tukey–Anscombe 图：（左）伽马模型，（中）幂方差参数 p = 2.5 模型，（右）逆高斯模型；青色线对应 2 个标准差], [#image("../figures/fig_ch11_11_6.svg", width: 100%)])
 
 我们进一步分析伽马模型和逆高斯模型。注意，对于一般幂方差参数 p ≠ 0, 1, 2, 3，幂方差模型的分析更为困难，因为 EDF 密度和 EDF 分布函数均没有闭式形式。为分析伽马模型和逆高斯模型，我们从估计的模型模拟观测值$X_t^(upright(s i m))$，t = 1, …, T（使用样本外特征$bold(x)_t^dagger$，这些特征来自测试数据$cal(T)$），并将其与真实样本外观测值$X_t^dagger$进行比较。图 11.7 展示了对数尺度上伽马模型（左）和逆高斯模型（右）的结果。若黑点位于红色对角线上（彩色版本中），则已获得良好拟合，因为此时模拟数据与观测数据具有相似特征。逆高斯模型的拟合似乎相当好。
 
-#fig("11.7", [（左）伽马模型：对数尺度上的观测值与模拟值；（中）伽马模型：估计的形状参数$hat(alpha)_t^dagger = 1 \/ hat(phi)_2 \( bold(x)_t^dagger \) < 1$，1 ≤ t ≤ T；（右）逆高斯模型：对数尺度上的观测值与模拟值], [#image("../figures/fig_ch11_11_7.png", width: 100%)])
+#fig("11.7", [（左）伽马模型：对数尺度上的观测值与模拟值；（中）伽马模型：估计的形状参数$hat(alpha)_t^dagger = 1 \/ hat(phi)_2 \( bold(x)_t^dagger \) < 1$，1 ≤ t ≤ T；（右）逆高斯模型：对数尺度上的观测值与模拟值], [#image("../figures/fig_ch11_11_7.svg", width: 100%)])
 
 另一方面，我们发现伽马模型的拟合较差，尤其是在下尾。这支持表 11.5 的 AIC 值。伽马模型的问题在于，数据比伽马模型所能实现的更重尾。因此，伽马模型中的离散参数估计值$hat(phi)_2 \( bold(x)_t^dagger \)$通过取大于 1 的值来对此进行补偿。离散参数大于 1 意味着伽马模型中的形状参数为$hat(alpha)_t^dagger = 1 \/ hat(phi)_2 \( bold(x)_t^dagger \) < 1$，所得伽马密度严格递减，见图 2.1。若从该模型进行模拟，我们会得到许多观测值$X_t^(upright(s i m))$接近零（来自严格递减的密度）。这可以从图 11.7（左）图形的左下部看出，提示我们有许多观测值满足$X_t^dagger in \( 0 \, 1 \)$，或在对数尺度上满足$upright(l o g) \( X_t^dagger \) < 0$。然而，该图表明真实数据中并非如此。图 11.7（中）展示了测试数据上估计的形状参数$hat(alpha)_t^dagger$的箱线图，1 ≤ t ≤ T，验证了测试数据$cal(T)$中的大多数保险保单得到的形状参数$hat(alpha)_t^dagger$小于 1。
 
@@ -776,19 +776,19 @@ $Lambda subset bb(R)^r$是紧集，且真实参数 ζ#sub[0]; 位于 Λ 的内�
 我们重新审视第 11.1.2 节的瑞士事故保险数据，并给出一个使用加性方法 (11.19) 和乘性方法 (11.20) 的深度分位数回归示例。
 
 #envblock([代码清单 11.3 多重 FN 分位数回归：加性方法], [
-#align(center)[#image("../figures/fig_ch11_x03.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x03.svg", width: 100%)]
 ], listing: true)
 
 我们选择 5 个不同的分位数水平$cal(Q) = \( tau_1 \, tau_2 \, tau_3 \, tau_4 \, tau_5 \) = \( 10 % \, 25 % \, 50 % \, 75 % \, 90 % \)$。我们从加性方法 (11.19) 开始。该方法需要设置 τ#sub[1]; = 10% 作为基准水平，其余分位数水平针对 τ#sub[j]; \< τ#sub[j+1];，1 ≤ j ≤ 4，以递归方式加性建模。相应的 R 代码见代码清单 11.3 的第 8–20 行，并在第 22 行编译为 5 维输出。
 
 #envblock([代码清单 11.4 多重 FN 分位数回归：乘性方法], [
-#align(center)[#image("../figures/fig_ch11_x04.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x04.svg", width: 100%)]
 ], listing: true)
 
 对于乘法方法 (11.20)，我们将 τ#sub[5]; = 90% 设为基准水平，对于 τ#sub[j+1]; \> τ#sub[j];、4 ≥ j ≥ 1，其余分位数水平以递归的乘法方式得到，见清单 11.4。加性方法和乘法方法均以极端分位数作为初始化。人们也可能对将模型初始化为中位数 τ#sub[3]; = 50% 感兴趣，此时较小的分位数可通过乘法方法得到，较大的分位数可通过加性方法得到。我们也考察这种情况，并将其称为混合方法。
 
 #envblock([清单 11.5 拟合多重 FN 分位数回归], [
-#align(center)[#image("../figures/fig_ch11_x05.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x05.svg", width: 100%)]
 ], listing: true)
 
 这些网络架构使用针对$cal(Q)$的分位数水平的 pinball 损失 (5.81) 对数据进行拟合；注意 pinball 损失要求假定一阶矩有限。清单 11.5 展示了对 pinball 损失函数的选择。随后，我们将三种架构（加性、乘性和混合）拟合到学习数据$cal(L)$，并应用早停以防止过拟合。此外，我们考虑在 20 次使用不同随机种子的运行上采用 nagging 预测器，以降低来自 SGD 拟合的随机性。
@@ -870,11 +870,11 @@ table.cell(colspan: 5, fill: luma(238), align: center + horizon)[#text(weight: "
 
 在图11.8中，我们展示了使用混合方法对个体索赔在分位数水平 τ#sub[j]; ∈{10%, 25%, 50%, 75%, 90%}（青色、蓝色、黑色、蓝色、青色）下估计的样本外分位数$hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( tau_j \)$。x轴考虑对数化后的估计中位数$hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( 50 % \)$。我们观察到异方差性，导致分位数相对于中位数（黑线）并非有序排列。这支持采用多重深度分位数回归模型，因为我们不能（简单地）外推中位数来得到其他分位数。
 
-#fig("11.8", [使用混合方法估计的随机抽取的2’000笔个体索赔在分位数水平 τ#sub[j]; ∈{10%, 25%, 50%, 75%, 90%}（青色、蓝色、黑色、蓝色、青色）下的样本外分位数$hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( tau_j \)$，红点为样本外观测值$Y_t^dagger$；x轴给出$upright(l o g) hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( 50 % \)$（也对应于黑色对角线）], [#image("../figures/fig_ch11_11_8.png", width: 76%)])
+#fig("11.8", [使用混合方法估计的随机抽取的2’000笔个体索赔在分位数水平 τ#sub[j]; ∈{10%, 25%, 50%, 75%, 90%}（青色、蓝色、黑色、蓝色、青色）下的样本外分位数$hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( tau_j \)$，红点为样本外观测值$Y_t^dagger$；x轴给出$upright(l o g) hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( 50 % \)$（也对应于黑色对角线）], [#image("../figures/fig_ch11_11_8.svg", width: 76%)])
 
 在最后一步，我们将混合深度分位数回归方法得到的估计分位数$hat(F)_(Y \| bold(x))^(- 1) \( tau_j \)$与使用例 11.4 的双 FN 网络方法从拟合的逆高斯模型中计算得到的分位数进行比较。在后一个模型中，我们用两个 FN 网络估计均值$hat(mu) \( bold(x) \)$和离散参数$hat(phi) \( bold(x) \)$，进而可利用逆高斯分布假设计算分位数。注意，对于幂方差参数 p = 2.5 的 Tweedie 族，我们无法计算分位数，因为其分布函数没有闭式。图 11.9 在分位数水平$cal(Q)$上比较了两种方法。总体而言，我们观察到相当好的吻合，尽管并非完美。水平 τ#sub[1]; = 10% 的较小分位数似乎被逆高斯方法略微低估（见图 11.9 左上），而较大分位数 τ#sub[4]; = 75% 和 τ#sub[5]; = 90% 在逆高斯方法中似乎更为保守（见图 11.9 底部）。这可能表明逆高斯分布未能完全拟合数据，即无法仅从均值$hat(mu) \( bold(x) \)$、离散参数$hat(phi) \( bold(x) \)$和逆高斯假设中完全恢复真实分位数。可以通过两种方式进一步探讨这些问题。一种方式是选择可能更契合数据性质的其他分布假设，这会进一步探讨分布方法。另一种方式是，定理 5.33 允许我们选择不同于弹球损失的损失函数，即可以考虑该定理中不同的递增函数 G，以进一步探讨无分布方法。一般而言，函数 G 的任意递增选择都会导致严格相合的分位数估计（这是一个渐近论断），但这些选择可能具有不同的有限样本性质。遵循 Komunjer–Vuong \[222\]，我们可以确定 G 的渐近有效选择。这将需要依赖于特征的选择$G_(bold(x)_i) \( y \) = F_(Y \| bold(x)_i) \( y \)$，其中$F_(Y \| bold(x)_i)$是在给定 x#sub[i]; 的条件下 Y#sub[i]; 的（真实）分布。这需要知道真实分布，而 Komunjer–Vuong \[222\] 推导了用非参数估计量替换该真实分布时的渐近有效性，这在精神上类似于定理 11.8。我们不再详述，而是参见相应论文。
 
-#fig("11.9", [在分位数水平$cal(Q) = \( 10 % \, 25 % \, 50 % \, 75 % \, 90 % \)$下，2’000 个随机抽取索赔的逆高斯分位数与深度分位数回归估计值对比], [#image("../figures/fig_ch11_11_9.png", width: 90%)])
+#fig("11.9", [在分位数水平$cal(Q) = \( 10 % \, 25 % \, 50 % \, 75 % \, 90 % \)$下，2’000 个随机抽取索赔的逆高斯分位数与深度分位数回归估计值对比], [#image("../figures/fig_ch11_11_9.svg", width: 90%)])
 
 == 11.3　深度复合模型回归
 
@@ -983,7 +983,7 @@ S_tau^(+) \( y \, a \) & = \( 1 - tau - upright(bold(1))_({ y > a }) \) a + upri
 拟合该模型类似于代码清单 11.3 和 11.5 中给出的多重深度分位数回归。不过有一个重要区别。即，我们并非具有多个输出和多个损失函数，而是具有一个三维输出，并用单一损失函数 (11.31) 同时评估输出的所有三个分量 (11.32)。代码清单 11.6 给出了 (11.31) 中逆高斯情形 p = 3 下的该损失。
 
 #envblock([代码清单 11.6 p = 3 时的损失函数 (11.31)], [
-#align(center)[#image("../figures/fig_ch11_x06.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x06.svg", width: 100%)]
 ], listing: true)
 
 我们重新使用第 11.2.3 节的瑞士事故保险数据。我们再次使用深度 d = 3、具有 (q#sub[1];, q#sub[2];, q#sub[3];) = (20, 15, 10) 个神经元的 FN 网络，采用双曲正切激活、针对分类特征的二维嵌入层、对 g#super[−1]; 和$g_(+)^(- 1)$使用指数输出激活，以及加性结构 (11.32)。我们实现分位数水平 τ = 90% 且幂方差参数 p = 3 的损失函数 (11.31)，见代码清单 11.6。这意味着对于上尾 ES 估计，我们用 V (μ) = μ#super[3]; 缩放残差，见 (11.5)。然后对该 FN 网络进行初始校准。基于这次初始校准，我们可以计算复合三元组在 (11.31) 中产生的三个损失贡献。根据这些数值，我们在 (11.31) 中选择常数 η#sub[1];, η#sub[2]; \> 0，使复合三元组的三个项对总损失贡献相等。在其余校准过程中，我们继续采用对 η#sub[1]; 和 η#sub[2]; 的这些选择。
@@ -994,7 +994,7 @@ S_tau^(+) \( y \, a \) & = \( 1 - tau - upright(bold(1))_({ y > a }) \) a + upri
 
 #dmath($ hat(upright(E S))_(90 %)^(-) \( Y \| bold(x)_t^dagger \) lt.eq hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( 90 % \) lt.eq hat(upright(E S))_(90 %)^(+) \( Y \| bold(x)_t^dagger \) \, $)
 
-#fig("11.10", [深度复合回归中估计的下尾$hat(upright(E S))_(90 %)^(-) \( Y \| bold(x)_t^dagger \)$和估计的上尾$hat(upright(E S))_(90 %)^(+) \( Y \| bold(x)_t^dagger \)$与估计的 90% 分位数$hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( 90 % \)$的比较], [#image("../figures/fig_ch11_11_10.png", width: 76%)])
+#fig("11.10", [深度复合回归中估计的下尾$hat(upright(E S))_(90 %)^(-) \( Y \| bold(x)_t^dagger \)$和估计的上尾$hat(upright(E S))_(90 %)^(+) \( Y \| bold(x)_t^dagger \)$与估计的 90% 分位数$hat(F)_(Y \| bold(x)_t^dagger)^(- 1) \( 90 % \)$的比较], [#image("../figures/fig_ch11_11_10.svg", width: 76%)])
 
 对于固定特征$bold(x)_t^dagger in cal(X)$。
 
@@ -1071,7 +1071,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[上�
 
 图11.11将这些来自深度复合回归模型的估计与深度双逆高斯模型的估计进行比较。黑点表示随机抽取的2’000笔索赔$bold(x)_t^dagger$，青色线给出对$cal(T)$中所有样本外索赔的样条拟合。两种方法的估计主体部分相当相似，但深度复合方法给出了更多较大的估计值；橙色虚线表示深度双逆高斯模型的最大估计值。
 
-#fig("11.11", [深度双逆高斯模型与深度复合模型(11.25)的估计均值比较], [#image("../figures/fig_ch11_11_11.png", width: 76%)])
+#fig("11.11", [深度双逆高斯模型与深度复合模型(11.25)的估计均值比较], [#image("../figures/fig_ch11_11_11.svg", width: 76%)])
 
 我们得出结论：当 EDF 中没有一个成员能够反映尾部数据的性质时，本节提出的深度复合回归方法提供了一种均值估计的替代方法，可以对数据的主体和尾部分别建模。固定分位数水平可以一步直接拟合，这与固定拼接点的复合模型形成对比。后一类方法在拟合上更困难，例如使用 EM 算法。
 
@@ -1155,11 +1155,11 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 本分析的主要目的是理解 nagging 预测器和自助法预测器所涉及的波动性。因此，我们考虑在单个保单 1 ≤ t ≤ T 上由 (7.43) 引入的变异系数 Vco#sub[t];。图 11.12 显示了各个预测器上的这些变异系数，即针对个别索赔$bold(x)_t^dagger$以及采用不同种子的各个网络校准。左侧给出基于100个自助法样本的变异系数，右侧给出在相同数据$cal(L)$上拟合但采用不同 SGD 算法种子的100个预测器的变异系数；两幅图的 y 轴尺度相同。我们观察到，与在不同种子下对相同数据$cal(L)$进行 SGD 拟合相比，自助法方法下的变异系数明显更高。因此，nagging 预测器对不同网络校准种子中的随机性取平均，而自助法还额外考虑模型学习时可能的不同样本$cal(L)^(*)$。我们将更详细地分析幅度差异。
 
-#fig("11.12", [各个估计器的变异系数：(lhs) bootstrap 100 与 (rhs) nagging 100；两幅图的 y 轴尺度相同], [#image("../figures/fig_ch11_11_12.png", width: 100%)])
+#fig("11.12", [各个估计器的变异系数：(lhs) bootstrap 100 与 (rhs) nagging 100；两幅图的 y 轴尺度相同], [#image("../figures/fig_ch11_11_12.svg", width: 100%)])
 
 图 11.13 比较了不同索赔额的两种变异系数。固定观测$cal(L)$的平均变异系数为 15.9%（青色柱）。在自助法下，这一平均变异系数增至 24.8%（橙色柱）。蓝线表示不同索赔额的平均相对增幅（右轴），蓝色虚线位于相对增幅 40% 处。从 图 11.13 可观察到，这种离散程度（相对增幅）在所有索赔预测之间相当恒定；我们指出，所有索赔预测中有 93.5% 低于 5’000。因此，大多数索赔位于 图 11.13 的左端。
 
-#fig("11.13", [自助法与 nagging 方法各个预测器的变异系数（按估计索赔额排序）], [#image("../figures/fig_ch11_11_13.png", width: 90%)])
+#fig("11.13", [自助法与 nagging 方法各个预测器的变异系数（按估计索赔额排序）], [#image("../figures/fig_ch11_11_13.svg", width: 90%)])
 
 从这个简短分析中，我们得出结论：存在相当大的模型与估计不确定性；回想一下，我们将深度网络架构拟合到具有7个特征分量的305’550个个体索赔上，这是一个相对较大的组合。平均而言，通过不同随机种子的SGD拟合所隐含的变异系数为15%，而在额外对观测进行自助法抽样时，该变异系数增至约25%。这是相当大的，因此我们需要对这些预测器进行集成以获得更稳健的预测。表11.9的结果支持这种重抽样与集成方法，因为我们获得了更好的样本外表现。
 
@@ -1269,7 +1269,7 @@ LocalGLMnet 允许通过回归注意力 β#sub[j];(x) 进行变量选择。粗�
 我们选择对数连接函数对泊松索赔频率建模。时间风险暴露 v \> 0 既可以作为权重纳入 EDF，也可以作为典范尺度上的偏移项，两者得到相同的泊松模型，见第 5.2.3 节。
 
 #envblock([清单 11.7 LocalGLMnet 架构], [
-#align(center)[#image("../figures/fig_ch11_x07.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x07.svg", width: 100%)]
 ], listing: true)
 
 现在我们可以定义 LocalGLMnet 架构了。我们选择一个深度为 d = 4 的网络$bold(z)^(\( d : 1 \)) : bb(R)^(q_0) arrow.r bb(R)^(q_0)$，其神经元数为 (q#sub[1];, q#sub[2];, q#sub[3];, q#sub[4];) = (20, 15, 10, 42)。R 代码见清单 11.7。我们注意到，这比普通的 FN 网络复杂不了多少。该实现中稍显特殊之处在于第 11 行对截距 β#sub[0]; 的整合。自然，我们希望加入这个截距，然而没有简单直接的代码可以实现这一点。因此，我们通过以下方式对加性分解建模
@@ -1331,7 +1331,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 ]])
 
 #envblock([清单 11.8：从 LocalGLMnet 架构中提取回归注意力], [
-#align(center)[#image("../figures/fig_ch11_x08.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x08.svg", width: 100%)]
 ], listing: true)
 
 我们首先分析两个附加分量 x#sub[i,q+1]; 和 x#sub[i,q+2];，它们分别服从均匀分布和高斯分布。清单 11.8 展示如何提取估计的回归注意力$hat(bold(beta)) \( bold(x)_i^(+) \)$。我们计算这两个附加分量的估计回归注意力的均值和标准差
@@ -1348,7 +1348,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 图 11.14 展示了 2’000 份随机抽取保单$bold(x)_i^(+)$的连续和二元特征分量的估计回归注意力$hat(beta)_j \( bold(x)_i^(+) \)$，橙色区域显示显著性水平 α = 0.1% 下的接受域 I#sub[α];。聚焦于两个附加变量 x#sub[i,q+1]; 和 x#sub[i,q+2]; 的图，即图 11.14（下、中、右），我们观察到估计的回归注意力大多位于 I#sub[α]; 的置信边界内。这表明我们应剔除这两项（当然，这很清楚，因为我们是根据这些回归注意力设定边界的）。聚焦于其他变量，我们质疑是否纳入 VehPower 项，因为它似乎集中在 I#sub[α]; 内，因此我们不能拒绝原假设 H#sub[0];：β#sub[VehPower];(x) = 0。此外，Area 项的纳入需要进一步探讨。
 
-#fig("11.14", [连续和二元特征分量 Area、BonusMalus、log-Density、DrivAge、VehAge、VehGas、VehPower 以及两个随机特征 x#sub[i,q+1]; 和 x#sub[i,q+2]; 在 2’000 份随机抽取保单$bold(x)_i^(+)$上的估计回归注意力$hat(beta)_j \( bold(x)_i^(+) \)$；橙色区域显示在显著性水平 α = 0.1% 下剔除项 β#sub[j];(x)x#sub[j]; 的区间 I#sub[α];], [#image("../figures/fig_ch11_11_14.png", width: 76%)])
+#fig("11.14", [连续和二元特征分量 Area、BonusMalus、log-Density、DrivAge、VehAge、VehGas、VehPower 以及两个随机特征 x#sub[i,q+1]; 和 x#sub[i,q+2]; 在 2’000 份随机抽取保单$bold(x)_i^(+)$上的估计回归注意力$hat(beta)_j \( bold(x)_i^(+) \)$；橙色区域显示在显著性水平 α = 0.1% 下剔除项 β#sub[j];(x)x#sub[j]; 的区间 I#sub[α];], [#image("../figures/fig_ch11_11_14.svg", width: 76%)])
 
 我们提醒，剔除项 β#sub[j];(x)x#sub[j]; 并不必然意味着必须完全剔除 x#sub[j];，因为它仍可能在其他某个回归注意力$beta_(j') \( bold(x) \)$（j′≠ j）中发挥重要作用。因此，我们重新运行整个拟合过程，但剔除纯随机特征分量 x#sub[i,q+1]; 和 x#sub[i,q+2];，同时也剔除 VehPower 和 Area，以观察是否能得到一个具有相似预测能力的模型。这将意味着我们可以剔除这些变量，其意义类似于第 5.3 节的 LRT 和 Wald 检验中的变量选择。我们将剔除这些分量后的特征记为$bold(x)^(-) in bb(R)^(q - 2)$。
 
@@ -1420,7 +1420,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 图11.15展示了2’000份随机抽取保单在显著连续与二元特征分量上的特征贡献$hat(beta)_j \( bold(x)_i^(-) \) x_(i \, j)$。品红色线给出样条拟合，黑点围绕这些样条分布得越分散，交互作用就越强；例如，较高的奖惩等级会与驾驶员年龄发生交互作用，这解释了黑点的散布。平均而言，频率随奖惩等级和密度增加而增加，随车辆年龄增加而降低；对于驾驶员年龄变量，理解交互作用很重要。我们观察到，log-Density 的样条拟合接近线性函数，这反映图11.14（右上）中的回归注意力$hat(beta)_(mono(D e n s i t y)) \( bold(x)_i \)$大体恒定。图5.4（右下）的边际图也证实了这一点，该图促使我们在表5.3的模型 Poisson GLM1 中为 log-Density 选择线性项。
 
-#fig("11.15", [2’000份随机抽取保单$bold(x)_i^(-)$的显著连续与二元分量 BonusMalus、log-Density、DrivAge、VehAge 和 VehGas 的估计特征贡献$hat(beta)_j \( bold(x)_i^(-) \) x_(i \, j)$；品红色线给出样条拟合], [#image("../figures/fig_ch11_11_15.png", width: 90%)])
+#fig("11.15", [2’000份随机抽取保单$bold(x)_i^(-)$的显著连续与二元分量 BonusMalus、log-Density、DrivAge、VehAge 和 VehGas 的估计特征贡献$hat(beta)_j \( bold(x)_i^(-) \) x_(i \, j)$；品红色线给出样条拟合], [#image("../figures/fig_ch11_11_15.svg", width: 90%)])
 
 利用回归注意力，我们定义一种重要性度量。在以下数值分析中，我们考虑扩展特征 x#super[+];。我们设
 
@@ -1430,15 +1430,15 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 图11.16展示了连续和二元变量 j 的重要性度量 IM#sub[j];。条形按这些重要性度量排序。该图证实了我们先前的结论：最不重要的变量是两个额外的纯随机分量 x#sub[i,q+1]; 和 x#sub[i,q+2];，其次是 Area 和 VehPower。这些正是从完整模型 x#super[+]; 转到简化模型 x#super[−]; 时所剔除的分量。
 
-#fig("11.16", [连续变量和二元变量的重要性度量 IM#sub[j];], [#image("../figures/fig_ch11_11_16.png", width: 76%)])
+#fig("11.16", [连续变量和二元变量的重要性度量 IM#sub[j];], [#image("../figures/fig_ch11_11_16.svg", width: 76%)])
 
 接下来，我们通过研究梯度 (11.38) 来分析交互作用。图 11.17 展示了所有保单 i = 1, …, n 上连续变量 BonusMalus、log-Density、DrivAge 和 VehAge 的组件$partial hat(beta)_j \( bold(x)_i^(-) \) \/ partial x_k$关于 x#sub[j]; 的样条拟合。组件$partial hat(beta)_j \( bold(x)_i^(-) \) \/ partial x_j$显示了 x#sub[j]; 中的非线性。我们得出结论：BonusMalus、DrivAge 和 VehAge 应取非线性，而 log-Density 是线性的，因为$partial hat(beta)_j \( bold(x)_i^(-) \) \/ partial x_j approx 0$。组件$partial hat(beta)_j \( bold(x)_i^(-) \) \/ partial x_k$（k ≠ j）决定了交互作用。BonusMalus 与 DrivAge 之间的交互作用最强，并且 BonusMalus 与所有变量都有交互作用。另一方面，log-Density 仅与 BonusMalus 有交互作用。
 
-#fig("11.17", [连续变量 BonusMalus、log-Density、DrivAge 和 VehAge 的导数$partial hat(beta)_j \( bold(x)_i^(-) \) \/ partial x_k$关于 x#sub[j]; 的样条拟合，覆盖所有保单 i = 1, …, n], [#image("../figures/fig_ch11_11_17.png", width: 76%)])
+#fig("11.17", [连续变量 BonusMalus、log-Density、DrivAge 和 VehAge 的导数$partial hat(beta)_j \( bold(x)_i^(-) \) \/ partial x_k$关于 x#sub[j]; 的样条拟合，覆盖所有保单 i = 1, …, n], [#image("../figures/fig_ch11_11_17.svg", width: 76%)])
 
 读者会注意到，我们在所有模型讨论中都排除了分类组件 VehBrand 和 Region。首先，这些组件未标准化为零均值和单位方差；其次，我们无法孤立地研究一个水平来决定保留还是剔除该变量。也就是说，类似于 group LASSO，我们需要同时研究每个分类特征组件的所有水平。我们在下一节中这样做，并在图 11.18 中以分类特征组件的回归注意力$hat(beta)_j \( bold(x) \)$作结，这些注意力似乎显著异于零（VehBrands B10、B11，以及 Regions R22、R43、R82、R93），但无法像刚才描述的那样进行变量选择。
 
-#fig("11.18", [分类特征组件 VehBrand 和 Region 的回归注意力$hat(beta)_j \( bold(x) \)$的箱线图；y 轴尺度与图 11.15 相同], [#image("../figures/fig_ch11_11_18.png", width: 100%)])
+#fig("11.18", [分类特征组件 VehBrand 和 Region 的回归注意力$hat(beta)_j \( bold(x) \)$的箱线图；y 轴尺度与图 11.15 相同], [#image("../figures/fig_ch11_11_18.svg", width: 100%)])
 
 #envblock([注 11.13], [
 表 11.11 中的偏差正则化只是通过对 α#sub[0]; 和 α#sub[1]; 应用额外的 MLE 步骤得到的。或者，我们也可以定义新特征，然后对这些新（学习到的）特征$hat(bold(z))_1 \, dots.h \, hat(bold(z))_n$应用适当的 GLM 步骤。使用典范连接将为我们带来平衡性质。Richman–Wüthrich \[317\] 的注 3.1 对此进行了更详细的讨论。
@@ -1474,7 +1474,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 #dmath($ cal(B)_epsilon.alt = {bold(beta) = \( bold(beta)_1 \, bold(beta)_2 \)^top in bb(R)^2 \; med parallel bold(beta)_1 parallel_(2 \, epsilon.alt) + parallel bold(beta)_2 parallel_(2 \, epsilon.alt) = 1} . $)
 
-#fig("11.19", [（左图）|β| 与$beta in bb(R)$的比较，以及（右图）对于 𝜖 ∈{10#super[−1];, 10#super[−2];, 10#super[−3];, 10#super[−4];, 10#super[−5];} 的单位球$cal(B)_epsilon.alt$与曼哈顿单位球的比较], [#image("../figures/fig_ch11_11_19.png", width: 100%)])
+#fig("11.19", [（左图）|β| 与$beta in bb(R)$的比较，以及（右图）对于 𝜖 ∈{10#super[−1];, 10#super[−2];, 10#super[−3];, 10#super[−4];, 10#super[−5];} 的单位球$cal(B)_epsilon.alt$与曼哈顿单位球的比较], [#image("../figures/fig_ch11_11_19.svg", width: 100%)])
 
 对于最后两个 𝜖 取值，与 ℓ#sub[1];-范数没有可见差异。
 
@@ -1485,19 +1485,19 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 我们重新审视应用于法国 MTPL 索赔频率数据的 LocalGLMnet 架构，见第 11.5.3 节。目标是进行组 LASSO 正则化，以便我们也能研究来自分类特征分量 VehBrand 和 Region 的各项的重要性。我们首先按如下方式预处理所有特征分量。我们对分类变量应用哑变量编码，然后将所有分量标准化为中心化和单位方差，这包括经哑变量编码的分量。
 
 #envblock([代码清单 11.9 组 LASSO 正则化设计], [
-#align(center)[#image("../figures/fig_ch11_x09.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x09.svg", width: 100%)]
 ], listing: true)
 
 下一步，我们需要定义自然分组。我们有 7 个连续和二元分量，其维数为 q#sub[k]; = 1（1 ≤ k ≤ 7）。VehBrand 为我们提供一个大小为 q#sub[8]; = 10 的组，Region 为我们提供一个大小为 q#sub[9]; = 21 的组。我们设置 K = 9 和$q = sum_(k = 1)^9 q_k = 38$。我们编写一个（某种）正则化设计矩阵，以编码 K 个组以及 x 的 q 个分量的权重。这在清单 11.9 中完成，为我们提供一个 38 × 9 的矩阵和权重。该正则化设计矩阵进入清单 11.10 第 13 行和第 16 行的惩罚项，对惩罚 ∥⋅∥#sub[2,𝜖]; 加权。
 
 #envblock([代码清单 11.10 带组 LASSO 正则化的 LocalGLMnet], [
-#align(center)[#image("../figures/fig_ch11_x10.png", width: 86%)]
+#align(center)[#image("../figures/fig_ch11_x10.svg", width: 86%)]
 ], listing: true)
 
 带组 LASSO 正则化的完整 LocalGLMnet 在清单 11.10 中给出，其中第 5–8 行展示回归注意力，第 10–16 行展示正则化，第 26 行的输出返回期望响应 v#sub[i]; μ(x#sub[i];) 和正则化项$sum_(k = 1)^K eta_k parallel bold(beta)_k \( bold(x)_i \) parallel zws_(2 \, epsilon.alt)$；在本例中，我们选择 𝜖 = 10#super[−5];。
 
 #envblock([代码清单 11.11 组 LASSO 正则化泊松偏差损失], [
-#align(center)[#image("../figures/fig_ch11_x11.png", width: 100%)]
+#align(center)[#image("../figures/fig_ch11_x11.svg", width: 100%)]
 ], listing: true)
 
 最后，我们需要编写损失函数 (11.42) 的代码。这在清单 11.11 中完成。我们将泊松偏差损失函数与组 LASSO 的 𝜖-近似$sum_(k = 1)^K eta_k parallel bold(beta)_k \( bold(x)_i \) parallel zws_(2 \, epsilon.alt)$相结合，后者由清单 11.10 输出。我们针对正则化参数 η ∈{0, 0.0025, 0.005} 将该网络拟合到法国 MTPL 数据（如上）。首先，我们注意到所得网络的竞争力并不充分，这可能是由于高维哑变量编码导致过拟合潜力过大，从而在梯度下降拟合中很早就停止。因此，这种方法可能无助于直接获得良好的预测模型，但可能有助于选择正确的特征分量以设计良好的预测模型。
@@ -1506,7 +1506,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 #dmath($ upright(I M)_j = 1 / n sum_(i = 1)^n lr(|hat(beta)_j \( bold(x)_i \)|) \, $)
 
-#fig("11.20", [组 LASSO 正则化 LocalGLMnet 在正则化参数 η ∈{0, 0.0025, 0.005} 下用于变量选择的重要性度量 IM#sub[j];：（左图）原始数据；（右图）随机置换的 Region 标签；两幅图的 x 轴尺度相同。], [#image("../figures/fig_ch11_11_20.png", width: 76%)])
+#fig("11.20", [组 LASSO 正则化 LocalGLMnet 在正则化参数 η ∈{0, 0.0025, 0.005} 下用于变量选择的重要性度量 IM#sub[j];：（左图）原始数据；（右图）随机置换的 Region 标签；两幅图的 x 轴尺度相同。], [#image("../figures/fig_ch11_11_20.svg", width: 76%)])
 
 所有分量 1 ≤ j ≤ q = 38。红色对应正则化参数 η = 0.005，红色 + 黄色对应 η = 0.0025，红色 + 黄色 + 绿色对应 η = 0（无正则化）。图 11.20（左）显示了原始（标准化）特征 x 上的结果。在连续特征中，观测到 VehPower 的红+黄柱远为最小，这证实了第 11.5.3 节的变量选择。在分类变量中，Region 似乎（平均而言）比 VehBrand 更重要，因为 Region 的红柱和黄柱总体上更大。VehBrand 和 Region 的所有这些红柱和黄柱都大于 VehPower 的柱，这支持纳入这两个分类变量。
 
@@ -1524,8 +1524,8 @@ MDNs由Bishop \[35\]引入，他研究了高斯混合上的MDNs，并使用SGD�
 
 我们回顾所选EDF成员的混合密度。数据(Y#sub[i];, x#sub[i];, v#sub[i];)#sub[1≤i≤n];的不完全对数似然由下式给出，见(6.24)，
 
-#dmath($ \( bold(theta) \, bold(phi) \, bold(p) \) med mapsto med ell_(bold(Y)) \( bold(theta) \, bold(phi) \, bold(p) \) & = & sum_(i = 1)^n ell_(Y_i) \( bold(theta) \( bold(x)_i \) \, bold(phi) \( bold(x)_i \) \, bold(p) \( bold(x)_i \) \)\
- & = & sum_(i = 1)^n upright(l o g) (sum_(k = 1)^K p_k \( bold(x)_i \) f_k (Y_i \; theta_k \( bold(x)_i \) \, frac(v_i, phi_k \( bold(x)_i \)))) \, $)
+#dmath($ \( bold(theta) \, bold(phi) \, bold(p) \) med mapsto med ell_(bold(Y)) \( bold(theta) \, bold(phi) \, bold(p) \) &= sum_(i = 1)^n ell_(Y_i) \( bold(theta) \( bold(x)_i \) \, bold(phi) \( bold(x)_i \) \, bold(p) \( bold(x)_i \) \)\
+ &= sum_(i = 1)^n upright(l o g) (sum_(k = 1)^K p_k \( bold(x)_i \) f_k (Y_i \; theta_k \( bold(x)_i \) \, frac(v_i, phi_k \( bold(x)_i \)))) \, $)
 
 对于典范参数、离散参数、混合概率p ∈ Δ#sub[K];，且K表示混合分量数。MDNs用网络对这些参数建模。选择一个深度为d的FN网络$bold(z)^(\( d : 1 \)) : bb(R)^(q + 1) arrow.r { 1 } times bb(R)^(q_d)$，其输入维度q等于特征$bold(x) in cal(X) subset.eq { 1 } times bb(R)^q$的维度，输出维度为q#sub[d]; + 1。这给出学习表示z#sub[i]; = z#super[(d:1)];(x#sub[i];)。这些学习表示用于对参数建模。对于混合概率p，我们基于z#sub[i];构建一个逻辑分类GLM。对于（典范）连接h，我们设置线性预测器，见(5.72)，
 
@@ -1565,15 +1565,15 @@ Delong 等\[95\] 提出了两种拟合此类 MDN 的不同方法。EM 拟合中�
 #envblock([例 11.15（Gamma 索赔额建模与混合密度网络）], [
 我们重新审视例 6.14，该例对法国 MTPL 数据的索赔额建模。为对这些索赔额建模，我们选择混合分布 (6.39)，它包含四个 gamma 分量 f#sub[1];，…，f#sub[4]; 和一个 Lomax 分量 f#sub[5];。首先，我们再次在独立于特征信息 x 的情况下对这五个混合分量建模，特征信息仅进入混合概率 p(x) ∈ Δ#sub[5];。该建模方法受到图 13.17 的启发，该图表明特征主要对混合概率产生系统性影响。我们选择与例 6.14 相同的模型和特征信息。我们仅将用于对 p(x) 建模的逻辑分类 GLM 部分 (6.40) 替换为具有 (q#sub[1];, q#sub[2];) = (20, 10) 个神经元的深度 d = 2 的 FN 网络。Area、VehAge、DrivAge 和 BonusMalus 建模为连续变量，对于分类变量 VehBrand 和 Region，我们选择二维嵌入层。
 
-代码清单 11.12 用于对混合概率 p(x) 建模的 MDN 的 R 代码
-
-#align(center)[#image("../figures/fig_ch11_x12.png", width: 86%)]
+#listingblock([代码清单 11.12 用于对混合概率 p(x) 建模的 MDN 的 R 代码], [
+#image("../figures/fig_ch11_x12.svg", width: 86%)
+])
 
 代码清单 11.12 展示了所选网络。第 13–16 行对混合概率 p(x) 建模。我们还整合了对混合密度 f#sub[1];，…，f#sub[5]; 的（齐次）参数的建模。代码清单 11.12 的第 18 和 24 行涉及 gamma 分量的均值和形状参数，第 21 行涉及 Lomax 分量的尾部参数 1∕β#sub[5];。注意，我们对该 Lomax 参数使用 sigmoid 激活。这意味着 1∕β#sub[5]; ∈ (0, 1)，因此 β#sub[5]; \> 1，从而强制得到有限均值模型。第 18 和 24 行上的指数激活确保这些参数为正。这些变量的输入 Bias 就是常数 1，即不随特征变化的齐次情形。
 
-代码清单 11.13 混合密度负不完全对数似然
-
-#align(center)[#image("../figures/fig_ch11_x13.png", width: 100%)]
+#listingblock([代码清单 11.13 混合密度负不完全对数似然], [
+#image("../figures/fig_ch11_x13.svg", width: 100%)
+])
 
 注意，到目前为止的大多数网络中，网络的输出等于我们试图预测的随机变量的期望响应。在这个 MDN 中，我们输出一个分布函数的参数，见代码清单 11.12 的第 27 行。在我们的情形中，该输出的维数为 14，随后进入代码清单 11.13 的得分函数。在第一次尝试中，我们仅通过实现由 (6.39) 得到的不完全对数似然，以蛮力方式拟合该 MDN。由于伽马函数 Γ(⋅) 在 keras \[77\] 中不易获得，我们用其鞍点近似替代伽马密度，见第 5.5.2 节。代码清单 11.13 给出了用于执行蛮力 SGD 拟合的混合密度的负对数似然。第 2–9 行给出四个伽马分量的鞍点近似，第 10 行给出尺度参数 M 的 Lomax 分量。注意，这种蛮力方法仅基于编码在 true\[,1\] 中的不完全观测 Y，见代码清单 11.13。
 
@@ -1623,21 +1623,21 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[$hat(
 
 最后一步，我们还将伽马成分的均值参数 μ#sub[k];(x)，1 ≤ k ≤ 4，建模为特征相关的，以考察我们是否能从这种额外灵活性中获得预测能力，或者初始模型选择是否已足够。出于稳健性考虑，我们既未将伽马成分的形状参数 β#sub[k];，1 ≤ k ≤ 4，建模为特征相关的，也未将 Lomax 成分的尾部参数 β#sub[5]; 建模为特征相关的。该实现只需对代码清单 11.12 作小幅修改，见代码清单 11.14。
 
-代码清单 11.14 用于建模混合概率 p(x) 和伽马均值 μ#sub[k];(x) 的 MDN 的 R 代码
-
-#align(center)[#image("../figures/fig_ch11_x14.png", width: 86%)]
+#listingblock([代码清单 11.14 用于建模混合概率 p(x) 和伽马均值 μ#sub[k];(x) 的 MDN 的 R 代码], [
+#image("../figures/fig_ch11_x14.svg", width: 86%)
+])
 
 对代码清单 11.14 的 MDN 架构进行暴力拟合，可以直接基于代码清单 11.13 的评分函数（负不完全对数似然）。在 EM 算法情形下，我们需要将评分函数改为考虑变量$hat(bold(Z))_i in Delta_5$的完全对数似然。这在代码清单 11.15 中完成，其中$hat(bold(Z))_i$编码在变量 true\[,2\] 至 true\[,6\] 中。
 
-代码清单 11.15 混合密度负完全对数似然
-
-#align(center)[#image("../figures/fig_ch11_x15.png", width: 100%)]
+#listingblock([代码清单 11.15 混合密度负完全对数似然], [
+#image("../figures/fig_ch11_x15.svg", width: 100%)
+])
 
 我们使用两种不同的拟合方法拟合该MDN，结果见表11.12的最后两行。同样，EM拟合的性能略优于暴力拟合，且更大的对数似然表明，通过同时以特征依赖的方式对伽马分量的均值建模，我们可以获得预测能力。
 
 图11.21将由EM拟合得到的MDN的QQ图与例6.14的逻辑分类GLM得到的QQ图进行比较。这些图非常相似。我们得出结论，在这个特定例子中，例6.14较简单的方案似乎就足够了。$square.filled.medium$
 
-#fig("11.21", [混合模型的QQ图：（左）用于混合概率的逻辑分类GLM；（右）用于EM拟合的MDN。], [#image("../figures/fig_ch11_11_21.png", width: 100%)])
+#fig("11.21", [混合模型的QQ图：（左）用于混合概率的逻辑分类GLM；（右）用于EM拟合的MDN。], [#image("../figures/fig_ch11_11_21.svg", width: 100%)])
 ])
 
 下一步，我们试图理解哪些特征分量对混合概率的影响最大。因此，与例6.14和例11.15类似，我们使用一个MDN，其中仅用网络拟合混合概率p(x)，并假定混合分量f#sub[1];, …, f#sub[K];是同质的。
@@ -1661,7 +1661,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[$hat(
 
 更有趣的是，我们的目标是理解由$bold(beta) \( bold(x)_i \) = \( bold(beta)_1 \( bold(x)_i \) \, dots.h \, bold(beta)_5 \( bold(x)_i \) \) in bb(R)^(11 times 5)$给出的、遍及所有索赔 1 ≤ i ≤ n 的回归注意力。图 11.22 显示了所得的箱线图，其中五幅图中的每一幅对应一个混合分量 1 ≤ k ≤ 5，不同颜色表示提供注意力权重 β#sub[k,j];(x#sub[i];), 1 ≤ j ≤ 11 的 11 个特征分量。红色箱线图显示了 1 ≤ k ≤ 5 的纯随机分量 Random，它提供了经验 Wald 检验的接受域，该检验的原假设是对应项应被剔除。这一点由橙色阴影区域突出显示（显著性水平为 0.1%）。因此，只要箱线图位于该橙色阴影区域内，我们就可以考虑剔除该项，例如对于 k = 2（右上），Area、VehPower 和 Region2（作为二维区域嵌入的第二个分量）就是这种情况。注意这种解释需要谨慎，因为我们在类别概率中没有可识别性。
 
-#fig("11.22", [不同混合分量 f#sub[1];、……、f#sub[5]; 下全部索赔 1 ≤ i ≤ n 的回归注意力$bold(beta) \( bold(x)_i \) = \( bold(beta)_1 \( bold(x)_i \) \, dots.h \, bold(beta)_5 \( bold(x)_i \) \) in bb(R)^(11 times 5)$的箱线图], [#image("../figures/fig_ch11_11_22.png", height: 12.8cm)])
+#fig("11.22", [不同混合分量 f#sub[1];、……、f#sub[5]; 下全部索赔 1 ≤ i ≤ n 的回归注意力$bold(beta) \( bold(x)_i \) = \( bold(beta)_1 \( bold(x)_i \) \, dots.h \, bold(beta)_5 \( bold(x)_i \) \) in bb(R)^(11 times 5)$的箱线图], [#image("../figures/fig_ch11_11_22.svg", height: 12.8cm)])
 
 第一个观察结果是，确实，VehPower 大部分位于橙色置信区域内，因此可以剔除。这并不适用于其他特征分量，因此我们应将它们保留在模型中。三个 gamma 混合分量 f#sub[1];、f#sub[2]; 和 f#sub[3]; 对应图 13.17 中位于 75、600 和 1’175 的三个众数。分量 f#sub[4]; 是覆盖整个索赔范围的 gamma 分量，而 f#sub[5]; 是建模尾部正则变化的 Lomax 分量。有趣的是，DrivAge 和 BonusMalus 似乎对混合分量 k = 1、k = 3 和 k = 4 非常重要（符号不同），图 13.17 支持这一点。Lomax 分量似乎主要受 DrivAge、VehBrand 和 Region 影响。只有混合分量 k = 2 较难解释。该分量似乎受大多数特征分量影响，特别是 VehAge、VehGas 和 VehBrand 的组合似乎很重要。这可能意味着混合分量 k = 2 属于某一类型的车辆。
 
@@ -1734,13 +1734,13 @@ FN 网络也已用于解决风险管理问题。我们简要介绍一个估值�
 
 其中$e^(q_T)$是时间 T 的 VA 账户价值，b a#sub[x+T];(r#sub[T];, m#sub[x+T];) 是时间 T 的 GMIB，由面值 b \> 0 构成，且 a#sub[x+T];(r#sub[T];, m#sub[x+T];) 是在时间 T 年龄为 x + T 的人的即期年金价值。我们的目标是对条件期望建模
 
-#eqn("11.57", $ mu \( bold(X)_tau \) & = & D \( tau \, T \; bold(X)_tau \) med bb(E) [S \( bold(X)_T \)\| bold(X)_tau]\
- & = & D \( tau \, T \; bold(X)_tau \) med bb(E) [max {e^(q_T) \, thin b thin a_(x + T) \( r_T \, m_(x + T) \)}\| bold(X)_tau] \, $)
+#eqn("11.57", $ mu \( bold(X)_tau \) &= D \( tau \, T \; bold(X)_tau \) med bb(E) [S \( bold(X)_T \)\| bold(X)_tau]\
+ &= D \( tau \, T \; bold(X)_tau \) med bb(E) [max {e^(q_T) \, thin b thin a_(x + T) \( r_T \, m_(x + T) \)}\| bold(X)_tau] \, $)
 
 对于固定的估值时点 0 \< τ \< T，且其中 D(τ, T) = D(τ, T;X#sub[τ];) 是 σ(X#sub[τ];)-可测的贴现因子。这需要明确指定作为 (r#sub[T];, m#sub[x+T];) 函数的 GMIB 项、对随机过程 (X#sub[t];)#sub[0≤t≤T]; 建模，以及指定贴现因子 D(τ, T;X#sub[τ];)。在金融与精算估值中，(11.57) 中的回归函数 μ(⋅) 应反映无套利价格。因此，(11.57) 中的$bb(P)$应为相对于所选计价单位的等价鞅测度。在我们的情形中，我们选择死亡力 (m#sub[x+t];)#sub[t]; 调整后的零息债券价格作为计价单位。这意味着$bb(P)$是经死亡调整的远期测度；详情及其显式推导参见 Ha–Bauer \[177\] 第 5.1 节。特别地，Ha–Bauer \[177\] 为 (X#sub[t];)#sub[t]; 引入了一个基于三维布朗运动的模型，并从中显式推导出所有相关项。我们在此略去这些计算，因为一旦确定了 GMIB 项和贴现因子，一切就归结为了解随机向量 (X#sub[τ];, X#sub[T];) 在相应概率测度$bb(P)$下的分布。我们选择初始年龄 x = 55、到期期限 T = 15 以及（偿付能力）时间范围 τ = 1。在 Ha–Bauer \[177\] 的模型与参数化下，我们得到在$bb(P)$下的多元高斯分布，由下式给出
 
-#eqn("11.58", $ & (X_tau \, X_T)^top = (q_tau \, r_tau \, m_(x + tau) \, q_T \, r_T \, m_(x + T))^top\
- & quad tilde.op cal(N) (vec(4.64, 0.02, 0.01, 4.71, 0.02, 0.03) \, mat(delim: "(", 3.2 dot.op 10^(- 2), - 4.8 dot.op 10^(- 4), 1.3 dot.op 10^(- 5), 3.1 dot.op 10^(- 2), - 1.4 dot.op 10^(- 5), 3.6 dot.op 10^(- 5); - 4.8 dot.op 10^(- 4), 7.9 dot.op 10^(- 5), - 4.4 dot.op 10^(- 7), - 1.7 dot.op 10^(- 4), 2.4 dot.op 10^(- 6), - 1.2 dot.op 10^(- 6); 1.3 dot.op 10^(- 5), - 4.4 dot.op 10^(- 7), 1.5 dot.op 10^(- 6), 1.2 dot.op 10^(- 5), - 1.3 dot.op 10^(- 8), 4.1 dot.op 10^(- 6); 3.1 dot.op 10^(- 2), - 1.7 dot.op 10^(- 4), 1.2 dot.op 10^(- 5), 4.5 dot.op 10^(- 1), - 1.3 dot.op 10^(- 3), 3.0 dot.op 10^(- 4); - 1.4 dot.op 10^(- 5), 2.4 dot.op 10^(- 6), - 1.3 dot.op 10^(- 8), - 1.3 dot.op 10^(- 3), 2.0 dot.op 10^(- 4), - 2.5 dot.op 10^(- 6); 3.6 dot.op 10^(- 5), - 1.2 dot.op 10^(- 6), 4.1 dot.op 10^(- 6), 3.0 dot.op 10^(- 4), - 2.5 dot.op 10^(- 6), 7.4 dot.op 10^(- 5))) . $)
+#eqn("11.58", $ (X_tau \, X_T)^top = (q_tau \, r_tau \, m_(x + tau) \, q_T \, r_T \, m_(x + T))^top \
+ quad tilde.op cal(N) (vec(4.64, 0.02, 0.01, 4.71, 0.02, 0.03) mat(delim: "(", row-gap: #0.24em, column-gap: #0.16em, 3.2 dot.op 10^(- 2), - 4.8 dot.op 10^(- 4), 1.3 dot.op 10^(- 5), 3.1 dot.op 10^(- 2), - 1.4 dot.op 10^(- 5), 3.6 dot.op 10^(- 5); - 4.8 dot.op 10^(- 4), 7.9 dot.op 10^(- 5), - 4.4 dot.op 10^(- 7), - 1.7 dot.op 10^(- 4), 2.4 dot.op 10^(- 6), - 1.2 dot.op 10^(- 6); 1.3 dot.op 10^(- 5), - 4.4 dot.op 10^(- 7), 1.5 dot.op 10^(- 6), 1.2 dot.op 10^(- 5), - 1.3 dot.op 10^(- 8), 4.1 dot.op 10^(- 6); 3.1 dot.op 10^(- 2), - 1.7 dot.op 10^(- 4), 1.2 dot.op 10^(- 5), 4.5 dot.op 10^(- 1), - 1.3 dot.op 10^(- 3), 3.0 dot.op 10^(- 4); - 1.4 dot.op 10^(- 5), 2.4 dot.op 10^(- 6), - 1.3 dot.op 10^(- 8), - 1.3 dot.op 10^(- 3), 2.0 dot.op 10^(- 4), - 2.5 dot.op 10^(- 6); 3.6 dot.op 10^(- 5), - 1.2 dot.op 10^(- 6), 4.1 dot.op 10^(- 6), 3.0 dot.op 10^(- 4), - 2.5 dot.op 10^(- 6), 7.4 dot.op 10^(- 5))) . $)
 
 在 Ha–Bauer \[177\] 的模型设定下，还可以进一步推导出贴现因子与年金。对 t ≥ 0 和 k \> 0，定义仿射期限结构
 
@@ -1748,10 +1748,12 @@ FN 网络也已用于解决风险管理问题。我们简要介绍一个估值�
 
 其中确定性函数为
 
-#dmath($ B \( t \, t + k \; alpha \) & = & frac(1 - e^(- alpha k), alpha) \,\
-A \( t \, t + k \) & = & macron(gamma) (B \( t \, t + k \; alpha \) - k) + frac(sigma_r^2, 2 alpha^2) (k - 2 B \( t \, t + k \; alpha \) + B \( t \, t + k \; 2 alpha \))\
- & + & frac(psi^2, 2 kappa^2) (k - 2 B \( t \, t + k \; - kappa \) + B \( t \, t + k \; - 2 kappa \))\
- & + & frac(𝜚_(2 \, 3) sigma_r psi, alpha kappa) (B \( t \, t + k \; - kappa \) - k + B \( t \, t + k \; alpha \) - B \( t \, t + k \; alpha - kappa \)) \, $)
+#dmath($ B \( t \, t + k \; alpha \) = frac(1 - e^(- alpha k), alpha) , $)
+
+#dmath($ A \( t \, t + k \) = macron(gamma) (B \( t \, t + k \; alpha \) - k) \
+ + quad frac(sigma_r^2, 2 alpha^2) (k - 2 B \( t \, t + k \; alpha \) + B \( t \, t + k \; 2 alpha \)) \
+ + quad frac(psi^2, 2 kappa^2) (k - 2 B \( t \, t + k \; - kappa \) + B \( t \, t + k \; - 2 kappa \)) \
+ + quad frac(𝜚_(2 \, 3) sigma_r psi, alpha kappa) (B \( t \, t + k \; - kappa \) - k + B \( t \, t + k \; alpha \) - B \( t \, t + k \; alpha - kappa \)) . $)
 
 其中短期利率过程的参数为 α = 25%、σ#sub[r]; = 1%，死亡力的参数为 κ = 7%、ψ = 0.12%，短期利率与死亡力之间的相关系数为 ϱ#sub[2,3]; = −4%，以及短期利率过程经风险市场价格调整的均值回复水平$macron(gamma) = 1.92 %$。这些公式之所以能够推出，是因为我们在仿射高斯结构下工作。贴现因子于是由下式给出
 
@@ -1763,12 +1765,12 @@ A \( t \, t + k \) & = & macron(gamma) (B \( t \, t + k \; alpha \) - k) + frac(
 
 此外，我们设定面值 b = 10.79205。该参数化意味着 VA 账户价值$e^(q_T)$超过 GMIB b a#sub[x+T];(r#sub[T];, m#sub[x+T];) 的概率约为 40%，即在约 60% 的情形下我们行使 GMIB 期权。图 11.23 显示了这两个变量的边缘密度，此外，它们的相关性接近于 0。
 
-#fig("11.23", [VA 账户价值$e^(q_T)$与 GMIB 价值 b a#sub[x+T];(r#sub[T];, m#sub[x+T];) 的边缘密度], [#image("../figures/fig_ch11_11_23.png", width: 76%)])
+#fig("11.23", [VA 账户价值$e^(q_T)$与 GMIB 价值 b a#sub[x+T];(r#sub[T];, m#sub[x+T];) 的边缘密度], [#image("../figures/fig_ch11_11_23.svg", width: 76%)])
 
 模型现已完全设定，因此我们可以将 (11.57) 中的条件期望估计为 X#sub[τ]; 的函数。因此，我们从 (11.58) 模拟 n = 3′000′000 个独立同分布的高斯观测$\( bold(X)_tau^(\( i \)) \, bold(X)_T^(\( i \)) \)$，1 ≤ i ≤ n。这为我们提供了观测值
 
-#dmath($ Y_i & = & D \( tau \, T \; bold(X)_tau^(\( i \)) \) med S \( bold(X)_T^(\( i \)) \)\
- & = & F \( tau \, T - tau \; r_tau^(\( i \)) \, m_(x + tau)^(\( i \)) \) med max {e^(q_T^(\( i \))) \, b thin sum_(k = 1)^50 F \( T \, k \; r_T^(\( i \)) \, m_(x + T)^(\( i \)) \)} . $)
+#dmath($ Y_i &= D \( tau \, T \; bold(X)_tau^(\( i \)) \) med S \( bold(X)_T^(\( i \)) \)\
+ &= F \( tau \, T - tau \; r_tau^(\( i \)) \, m_(x + tau)^(\( i \)) \) med max {e^(q_T^(\( i \))) \, b thin sum_(k = 1)^50 F \( T \, k \; r_T^(\( i \)) \, m_(x + T)^(\( i \)) \)} . $)
 
 所得数据$\( Y_i \, bold(X)_tau^(\( i \)) \)_(1 lt.eq i lt.eq n)$用于确定 (11.57) 中的回归函数 μ(⋅)。我们按照 Ha–Bauer \[177\] 的最小二乘蒙特卡洛近似选择 n = 3′000′000 个样本。
 
@@ -1792,13 +1794,13 @@ A \( t \, t + k \) & = & macron(gamma) (B \( t \, t + k \; alpha \) - k) + frac(
 
 图 11.24 展示了我们的前馈神经网络近似结果。箱线图显示了在 20 个不同种子下估计值$hat(mu)_k \( dot.op \)$的各个结果，水平线显示了 nagging 预测器 (11.59) 的结果。位于 140.97 的红线给出了 p = 99.5% 下的估计 VaR，该值略大于 Ha–Bauer \[177\] 中的最佳估计 139.47（橙线），后者基于涉及 37 个单项式和 40’000’000 个模拟样本的函数近似。p = 99.5% 和 p = 99% 下的 CTE 分别为 145.09 和 141.49。我们得出结论：在本例中，对于带有 GMIB 的这种 VA，$hat(upright(V a R))_(99.5 %)$（在欧洲使用）和$hat(upright(C T E))_(99 %)$（在瑞士使用）的大小近似相同。
 
-#fig("11.24", [所得的$hat(upright(V a R))_(99.5 %)$（红色）、$hat(upright(C T E))_(99.5 %)$（绿色）和$hat(upright(C T E))_(99 %)$（蓝色）；橙线给出 Ha–Bauer \[177\] 在 99.5% VaR 下的结果], [#image("../figures/fig_ch11_11_24.png", width: 76%)])
+#fig("11.24", [所得的$hat(upright(V a R))_(99.5 %)$（红色）、$hat(upright(C T E))_(99.5 %)$（绿色）和$hat(upright(C T E))_(99 %)$（蓝色）；橙线给出 Ha–Bauer \[177\] 在 99.5% VaR 下的结果], [#image("../figures/fig_ch11_11_24.svg", width: 76%)])
 
 本示例展示了如何求解需要计算条件期望的问题。或者，我们可以探索 LocalGLMnet 架构，该架构使我们能够根据在时间 τ 可用的信息 X#sub[τ]; 更明确地解释条件期望。这在实践中也可能具有相关性，因为它能够确定基础保险业务的主要风险驱动因素。
 
 图 11.25 以蓝色显示了 X#sub[τ]; = (q#sub[τ];, r#sub[τ];, m#sub[x+τ];) 各分量的边缘密度。我们以红色显示 X#sub[τ]; 相应的条件密度，其条件为$hat(mu) \( bold(X)_tau \) > hat(upright(V a R))_(99.5 %)$；因此，这些是导致损失超过$hat(mu) \( bold(X)_tau \)$的 99.5% VaR 的特征值 X#sub[τ];。从该图我们得出结论：VaR 的主要驱动因素是 VA 账户变量 q#sub[τ];，而在超过 VaR 时，短期利率 r#sub[τ]; 和死亡力 m#sub[x+τ]; 相较于其无条件对应值略低。这些较小值的解释是，它们导致较少的折现，并因此导致更大的 GMIB 值。如注 11.17 所述，这对于探索重要性抽样是有用信息。本示例到此结束。$square.filled.medium$
 
-#fig("11.25", [在 99.5% 水平上触发 VaR 的特征值 X#sub[τ];：（左）VA 账户对数值 q#sub[τ];，（中）短期利率 r#sub[τ];，以及（右）死亡力 m#sub[x+τ];；蓝色表示完整密度，红色表示以高于$hat(mu) \( bold(X)_tau \)$的 99.5% VaR 为条件的条件密度。], [#image("../figures/fig_ch11_11_25.png", width: 100%)])
+#fig("11.25", [在 99.5% 水平上触发 VaR 的特征值 X#sub[τ];：（左）VA 账户对数值 q#sub[τ];，（中）短期利率 r#sub[τ];，以及（右）死亡力 m#sub[x+τ];；蓝色表示完整密度，红色表示以高于$hat(mu) \( bold(X)_tau \)$的 99.5% VaR 为条件的条件密度。], [#image("../figures/fig_ch11_11_25.svg", width: 100%)])
 ])
 
 === 11.6.3　贝叶斯网络：展望
@@ -1840,9 +1842,9 @@ A \( t \, t + k \) & = & macron(gamma) (B \( t \, t + k \; alpha \) - k) + frac(
 #envblock([引理11.19的证明], [
 我们从该陈述的左侧开始
 
-#dmath($ upright(l o g) f \( Y \| bold(x) \) & = & integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) f \( Y \| bold(x) \) med d nu \( bold(theta.alt) \) med = med integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) (frac(f \( Y \, bold(theta.alt) \| bold(x) \), pi \( bold(theta.alt) \| Y \, bold(x) \))) d nu \( bold(theta.alt) \)\
- & = & integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) (frac(f \( Y \, bold(theta.alt) \| bold(x) \) \/ q \( bold(theta.alt) \; theta \), pi \( bold(theta.alt) \| Y \, bold(x) \) \/ q \( bold(theta.alt) \; theta \))) d nu \( bold(theta.alt) \)\
- & = & cal(E) \( theta \| Y \, bold(x) \) + D_(upright(K L)) (q \( dot.op \; theta \) #scale(x: 180%, y: 180%)[\|] #scale(x: 180%, y: 180%)[\|] pi (dot.op\| Y \, bold(x))) . $)
+#dmath($ upright(l o g) f \( Y \| bold(x) \) &= integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) f \( Y \| bold(x) \) med d nu \( bold(theta.alt) \) med = med integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) (frac(f \( Y \, bold(theta.alt) \| bold(x) \), pi \( bold(theta.alt) \| Y \, bold(x) \))) d nu \( bold(theta.alt) \)\
+ &= integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) (frac(f \( Y \, bold(theta.alt) \| bold(x) \) \/ q \( bold(theta.alt) \; theta \), pi \( bold(theta.alt) \| Y \, bold(x) \) \/ q \( bold(theta.alt) \; theta \))) d nu \( bold(theta.alt) \)\
+ &= cal(E) \( theta \| Y \, bold(x) \) + D_(upright(K L)) (q \( dot.op \; theta \) #scale(x: 180%, y: 180%)[\|] #scale(x: 180%, y: 180%)[\|] pi (dot.op\| Y \, bold(x))) . $)
 
 这就证明了结论。□
 ])
@@ -1853,8 +1855,8 @@ ELBO提供了下界（也称为变分下界）
 
 有趣的是，ELBO 不包含后验密度，而只包含给定 x 时 Y 与 𝜗 的联合密度，该联合密度被假定为已知（可获得）。它可以重写为
 
-#dmath($ cal(E) \( theta \| Y \, bold(x) \) & = & integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) f (Y \, bold(theta.alt)\| bold(x)) thin d nu \( bold(theta.alt) \) - integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) q \( bold(theta.alt) \; theta \) thin d nu \( bold(theta.alt) \)\
- & = & bb(E)_(q \( dot.op \; theta \)) #scale(x: 180%, y: 180%)[\[] upright(l o g) f (Y \, bold(theta.alt)\| bold(x)) #scale(x: 180%, y: 180%)[\|] Y \, bold(x) #scale(x: 180%, y: 180%)[\]] - bb(E)_(q \( dot.op \; theta \)) #scale(x: 180%, y: 180%)[\[] upright(l o g) q \( bold(theta.alt) \; theta \) #scale(x: 180%, y: 180%)[\]] \, $)
+#dmath($ cal(E) \( theta \| Y \, bold(x) \) &= integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) f (Y \, bold(theta.alt)\| bold(x)) thin d nu \( bold(theta.alt) \) - integral_(bold(theta.alt)) q \( bold(theta.alt) \; theta \) upright(l o g) q \( bold(theta.alt) \; theta \) thin d nu \( bold(theta.alt) \)\
+ &= bb(E)_(q \( dot.op \; theta \)) #scale(x: 180%, y: 180%)[\[] upright(l o g) f (Y \, bold(theta.alt)\| bold(x)) #scale(x: 180%, y: 180%)[\|] Y \, bold(x) #scale(x: 180%, y: 180%)[\]] - bb(E)_(q \( dot.op \; theta \)) #scale(x: 180%, y: 180%)[\[] upright(l o g) q \( bold(theta.alt) \; theta \) #scale(x: 180%, y: 180%)[\]] \, $)
 
 第一项是在变分密度 𝜗 ∼ q(⋅;θ) 下 (Y, 𝜗) 的期望联合对数似然，第二项是变分密度的熵。
 

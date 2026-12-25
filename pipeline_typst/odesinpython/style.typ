@@ -66,7 +66,7 @@
     })
   }
   // 二级标题
-  show heading.where(level: 2): it => block(above: 1.05em, below: 0.55em, {
+  show heading.where(level: 2): it => block(above: 1.05em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: accent, size: 13pt)
     if it.numbering != none {
       text(fill: accent)[#counter(heading).display("1.1")] + h(0.55em) + it.body
@@ -75,7 +75,7 @@
     }
   })
   // 三级标题
-  show heading.where(level: 3): it => block(above: 0.85em, below: 0.45em, {
+  show heading.where(level: 3): it => block(above: 0.85em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: rgb("#2b5f8a"), size: 11pt)
     if it.numbering != none {
       text(fill: rgb("#2b5f8a"))[#counter(heading).display("1.1.1")] + h(0.5em) + it.body
@@ -115,23 +115,23 @@
 
 // 图表编号 → 图片宽度映射
 #let _fig-img-map = (
-  "1.1": ("figures/fig-1-1.png", 68%),
-  "1.2": ("figures/fig-1-2.png", 68%),
-  "1.4": ("figures/fig-1-4.png", 68%),
-  "1.5": ("figures/fig-1-5.png", 58%),
-  "2.1": ("figures/fig-2-1.png", 64%),
-  "3.1": ("figures/fig-3-1.png", 68%),
-  "3.2": ("figures/fig-3-2.png", 82%),
-  "3.3": ("figures/fig-3-3.png", 82%),
-  "3.4": ("figures/fig-3-4.png", 68%),
-  "3.5": ("figures/fig-3-5.png", 82%),
-  "3.6": ("figures/fig-3-6.png", 62%),
-  "4.1": ("figures/fig-4-1.png", 82%),
-  "4.2": ("figures/fig-4-2.png", 68%),
-  "5.2": ("figures/fig-5-2.png", 62%),
-  "5.3": ("figures/fig-5-3.png", 62%),
-  "5.6": ("figures/fig-5-6.png", 64%),
-  "A.1": ("figures/fig-A-1.png", 60%),
+  "1.1": ("figures/fig-1-1.svg", 68%),
+  "1.2": ("figures/fig-1-2.svg", 68%),
+  "1.4": ("figures/fig-1-4.svg", 68%),
+  "1.5": ("figures/fig-1-5.svg", 58%),
+  "2.1": ("figures/fig-2-1.svg", 64%),
+  "3.1": ("figures/fig-3-1.svg", 68%),
+  "3.2": ("figures/fig-3-2.svg", 82%),
+  "3.3": ("figures/fig-3-3.svg", 82%),
+  "3.4": ("figures/fig-3-4.svg", 68%),
+  "3.5": ("figures/fig-3-5.svg", 82%),
+  "3.6": ("figures/fig-3-6.svg", 62%),
+  "4.1": ("figures/fig-4-1.svg", 82%),
+  "4.2": ("figures/fig-4-2.svg", 68%),
+  "5.2": ("figures/fig-5-2.svg", 62%),
+  "5.3": ("figures/fig-5-3.svg", 62%),
+  "5.6": ("figures/fig-5-6.svg", 64%),
+  "A.1": ("figures/fig-A-1.svg", 60%),
 )
 
 #let figph(id) = {
@@ -208,9 +208,10 @@
 
 
 // ---------- Butcher 表 ----------
-#let btab(rows, size: 9.2pt) = {
+#let btab(rows, size: 9.2pt, sep: none) = {
   let nrows = rows.len()
   let ncols = rows.at(0).len()
+  let line-y = if sep == none { nrows - 1 } else { sep }
   align(center, block(breakable: false, {
     set text(size: size)
     table(
@@ -219,7 +220,7 @@
       stroke: none,
       inset: (x: 5.5pt, y: 3.4pt),
       table.vline(x: 1, stroke: 0.5pt + luma(60)),
-      table.hline(y: nrows - 1, stroke: 0.5pt + luma(60)),
+      table.hline(y: line-y, stroke: 0.5pt + luma(60)),
       ..rows.flatten(),
     )
   }))

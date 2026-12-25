@@ -53,15 +53,15 @@
     #v(0.35em)
     #line(length: 20%, stroke: 1.6pt + c-accent2)
   ]
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.48em, width: 100%, sticky: true)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, width: 100%, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.56em)
     #text(size: 12.6pt, fill: c-main, it.body)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.38em, width: 100%, sticky: true)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.54em)
     #text(size: 11.3pt, fill: c-main-d, it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.3em, width: 100%, sticky: true)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, width: 100%, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.54em)
     #text(size: 10.5pt, fill: luma(45), it.body)
   ]
@@ -125,12 +125,15 @@
   )
 ]
 
+// 行间公式后的续排段落：首行顶格（不缩进）
+#let noind(body) = par(first-line-indent: 0pt, body)
+
 // ---------- 图 ----------
 #let figcap(num, cap) = align(center)[
-  #block(width: 88%)[
+  #block(width: 88%, align(left)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 9.1pt)[#text(weight: "bold", fill: c-main-d)[图 #num]　#cap]
-  ]
+  ])
 ]
 
 #let fig(num, cap, src: none, width: 88%, body: none, above: 0.9em) = block(width: 100%, breakable: false, above: above, below: 0.95em)[
@@ -151,10 +154,10 @@
 
 // ---------- 表 ----------
 #let tabcap(num, cap) = align(center)[
-  #block(width: 88%)[
+  #block(width: 88%, align(left)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     #text(size: 9.1pt)[#text(weight: "bold", fill: c-main-d)[表 #num]　#cap]
-  ]
+  ])
 ]
 #let tableblock(num, cap, body, breakable: false, above: 0.85em, width: 96%) = block(width: 100%, breakable: breakable, above: above, below: 0.9em)[
   #set par(first-line-indent: 0pt, justify: false)
@@ -198,25 +201,21 @@
   #set text(font: ("Times New Roman", "Noto Serif SC"))
   #place(top + left, rect(width: 100%, height: 100%, fill: rgb("#0d2135"), stroke: none))
   #place(top + left, rect(width: 100%, height: 12.5cm, fill: gradient.linear(rgb("#123a52"), rgb("#0d2135"), angle: 160deg), stroke: none))
-  // 纳米尺度光波装饰
-  #place(top + left, dx: 1.2cm, dy: 13.1cm, box(width: 18.5cm, height: 7.5cm)[
+  // 纳米尺度光波装饰：每行一条连续的正弦波，行数与画幅填满版面
+  #place(top + left, dx: 1.2cm, dy: 13.1cm, box(width: 18.5cm, height: 10.4cm)[
     #set par(first-line-indent: 0pt)
     #cetz.canvas(length: 1cm, {
       import cetz.draw: *
-      for j in range(9) {
-        let y0 = 0.5 + j * 0.55
-        let amp = 0.16 + j * 0.025
-        let col = color.mix((rgb("#39b7c7"), 100% - (j / 8) * 100%), (rgb("#c96a1e"), (j / 8) * 100%))
+      for j in range(14) {
+        let y0 = 0.45 + j * 0.66
+        let amp = 0.16 + j * 0.022
+        let col = color.mix((rgb("#39b7c7"), 100% - (j / 13) * 100%), (rgb("#c96a1e"), (j / 13) * 100%))
         line((0.2, y0), (17.5, y0), stroke: 0.4pt + rgb("#2d566d"))
-        for k in range(18) {
-          let xa = 0.3 + k * 0.98
-          let ya = y0 + amp * calc.sin(k * 0.75 + j * 0.45)
-          if k == 0 {
-            line((xa, ya), (xa + 0.95, y0 + amp * calc.sin((k + 1) * 0.75 + j * 0.45)), stroke: 0.9pt + col)
-          } else {
-            line((xa - 0.03, y0 + amp * calc.sin((k - 1) * 0.75 + j * 0.45)), (xa + 0.95, y0 + amp * calc.sin((k + 1) * 0.75 + j * 0.45)), stroke: 0.9pt + col)
-          }
-        }
+        let pts = range(0, 241).map(k => {
+          let x = 0.2 + k * 17.3 / 240
+          (x, y0 + amp * calc.sin(x * 1.85 + j * 0.22))
+        })
+        line(..pts, stroke: 0.9pt + col)
       }
     })
   ])

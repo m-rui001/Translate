@@ -37,7 +37,7 @@
 表 8.1 展示了最重要的正极设计及其主要性能特性和成本。可以看出，不同类型电极及其性能之间存在显著差异。例如，普兰特电极具有高功率密度，但价格较高且循环寿命较短；相比之下，管式电极的功率密度较低。目前用于VRLA电池的板栅电极与管式电极相比，成本更低、功率密度更高。此外，如“进一步发展”一节所述，双极电极的研发工作仍在持续进行，该电极旨在兼具高性能、更长的循环寿命和更低的价格。
 
 #tabcap("8.1")[铅酸技术所用最重要正极设计的主要性能与成本参数]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.0pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -119,12 +119,12 @@
 
 电动出行领域最相关的正极材料是NMC材料，目前正对其进行进一步开发，以满足对更高能量密度的主要需求，从而实现更长的续航里程。这导致镍钴锰氧化物（NMC）材料从NMC 111发展到NMC 811，镍含量增加、钴含量降低。通常，这些NMC材料与高容量的负极材料配合使用（图 8.1）。
 
-#figimg("8.1", [最相关的锂离子及后锂电池技术的重量能量密度和体积能量密度], "/figures/fig8.1.png", width: 16.2cm)
+#figimg("8.1", [最相关的锂离子及后锂电池技术的重量能量密度和体积能量密度], "/figures/fig8.1.svg", width: 16.2cm)
 
 表 8.2 和图 8.1 展示了最相关的负极/正极组合的性能和成本参数。
 
 #tabcap("8.2")[NMC 电池最相关负极/正极组合的成本与性能数据]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -186,7 +186,7 @@
 全固态电池通常被认为是未来能够实现更高能量的一类电池（见表 8.3 和图 8.2）。而实际的能量提升只有通过用金属锂负极取代石墨才能实现。
 
 #tabcap("8.3")[最主要的后锂离子电池与钠离子电池技术的成本与性能数据]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -214,7 +214,7 @@
 ]
 #tabnote[#super[a]Adelhelm \[17\]]
 
-#figimg("8.2", [不同电池技术的质量能量密度与体积能量密度], "/figures/fig8.2.png", width: 16.2cm)
+#figimg("8.2", [不同电池技术的质量能量密度与体积能量密度], "/figures/fig8.2.svg", width: 16.2cm)
 
 固态电池采用由固体材料制成的电解质来替代常用的液态电解质。就全固态电池而言，电极也由固体材料制成 \[5\]。
 
@@ -313,7 +313,7 @@ NiCd 系统的电极分为五种类型：袋式电极、烧结电极、塑料粘
 表 8.4 列出了这些电极的关键性能和成本。袋式板电极以其相对较厚的电极为特征，主要用于需要低至中等性能的应用。它一直是不间断电源（UPS）和铁路机车车辆应急电源系统等待机应用的首选。另一方面，烧结电极专为可提供显著功率输出的高功率电池设计。然而，烧结结构在充放电循环过程中会承受机械应力，这可能会影响系统的整体耐用性和寿命。此外，与其他替代方案相比，该技术的成本更高。尽管存在这些局限性，该储能系统仍被应用于航空航天、军事、铁路和车辆等要求高性能和可靠性的严苛领域。
 
 #tabcap("8.4")[最主要的镍镉电池电极设计的成本与性能数据]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.0pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -448,7 +448,7 @@ VRFB（钒氧化还原液流电池）的预期寿命一般为 20 年，前提是
 铅基和镍基体系等传统技术多年来经历了持续的面向应用的开发。这些开发的重点是调整设计（包括外部尺寸、形状和内部电化学设计）以满足特定的电化学要求，例如牵引应用所需的高循环寿命，或 UPS 应用中为保持电荷而优化的设计寿命。表 8.5 概述中所列这些体系的性能数据范围，正是通过相应的内部设计在各种领域实现高性能或满足高能量需求的结果。
 
 #tabcap("8.5")[最重要电池技术的主要性能与成本参数]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 6.9pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(

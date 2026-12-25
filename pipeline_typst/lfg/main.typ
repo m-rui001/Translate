@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《词汇功能语法手册》
 // 原书：Handbook of Lexical Functional Grammar, ed. Mary Dalrymple
 //       Language Science Press, 2023（CC BY 4.0）

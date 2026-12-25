@@ -76,7 +76,8 @@
 其次，在内环补偿总扰动之后，剩下的任务是利用 3.1.3 节所述外环控制具有积分器链行为的归一化系统。只要所有积分器级的输出可用，利用线性状态反馈控制器就能很好地解决这一问题，并且在可达闭环动态方面具有高度灵活性。回想一下，积分器链只是对闭环内环行为的（最佳情形）描述，其内部状态显然不可测，也必须被估计。
 
 这两项任务借助线性控制系统领域中成熟的工具——龙伯格观测器——联合解决。观测器围绕模型构建。我们已经有一个把积分器链与未知扰动结合起来的模型：ADRC 的对象模型（3.2）。需要它的状态空间描述，可以给出如下：
-#eqn("3.8", $ underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)) dot = underbrace(mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)), bold(A)) dot underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)) + underbrace(mat(0_((N-1) times 1); b_0; 0), bold(b)) dot u(t) + mat(0_(N times 1); 1) dot f(t), quad y(t) = underbrace(mat(1, 0_(1 times N)), bold(c)^T) dot underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)). $)
+#eqn("3.8", $ underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)) dot = underbrace(mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)), bold(A)) dot underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)) + underbrace(mat(0_((N-1) times 1); b_0; 0), bold(b)) dot u(t) + mat(0_(N times 1); 1) dot f(t), \
+quad y(t) = underbrace(mat(1, 0_(1 times N)), bold(c)^T) dot underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)). $)
 由式（3.8）中的 $bold(c)^T$ 可知第一个状态变量是 $x_1(t) = y(t)$。再看 $bold(A)$ 可见对 $i = 1, dots, N-1$ 有 $dot(x)_i(t) = x_(i+1)(t)$，即 $x_(i+1)(t)$ 是 $y(t)$ 的第 $i$ 阶导数。倒数第二个状态方程是 $dot(x)_N(t) = x_(N+1)(t) + b_0 dot u(t)$，对应 $y^((N))(t) = f(t) + b_0 dot u(t)$。这意味着 $f(t)$ 是状态变量向量的最后一个元素，$x_(N+1)(t) = f(t)$，因而最后一行正确地给出 $dot(x)_(N+1)(t) = dot(f)(t)$。
 
 在式（3.9）中建立龙伯格观测器以获取状态估计 $hat(bold(x))^T(t) = mat(hat(x)_1(t), dots, hat(x)_(N+1)(t))$ 时，只有 $u(t)$ 与 $y(t)$ 的测量值可用。省略“虚拟输入” $f(t)$ 意味着 $hat(x)_(N+1)(t)$ 被当作对象模型输入端的常值总扰动处理。这样，$hat(x)_(N+1)(t)$ 便充当 ADRC 的积分器状态，用以对常值参考与常值扰动实现零稳态误差。当然，正如经典 PI 或 PID 控制器，只要观测器与控制器足够快，ADRC 也能处理时变参考信号与扰动。ADRC 的观测器闭环方程为
@@ -163,7 +164,7 @@
 时域解释可能简化频域整定目标 $omega_"CL"$ 的选择。时域中一个常用的度量是控制回路的调节时间，即被控变量达到终值某一百分比并随后进一步收敛的时间。可以找到各种在简单与准确之间权衡的近似，例如对一阶和二阶情形分别有 $omega_"CL" approx 4/T_("settle",98%)$ 与 $omega_"CL" approx 6/T_("settle",98%)$。借助更准确的近似，下面的关系给出的 $omega_"CL"$ 值可在 $N = 1$ 到 $N = 6$ 各阶次下达到期望的 98% 调节时间且误差小于 1%，如图 3.7 所示：
 #eqn("3.21", $ omega_"CL" approx (1.9 + 2.09 N - 0.07 N^2)/(T_("settle",98%)). $)
 
-#fig("3.7", [阶次 $N = 1$ 到 $N = 6$ 的系统在带宽参数化结合近似式（3.21）下，针对 98% 调节时间 $T_("settle",98%) = 1 "s"$ 整定后的阶跃响应], image("../figures/fig3.7.png", width: 78%))
+#fig("3.7", [阶次 $N = 1$ 到 $N = 6$ 的系统在带宽参数化结合近似式（3.21）下，针对 98% 调节时间 $T_("settle",98%) = 1 "s"$ 整定后的阶跃响应], image("../figures/fig3.7.svg", width: 78%))
 
 #h3[3.2.2 观测器整定]
 

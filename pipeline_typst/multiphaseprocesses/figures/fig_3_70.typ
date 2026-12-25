@@ -270,7 +270,7 @@
   draw.content(P(145, 874), [#text(weight: "bold", size: 12pt, style: "italic")[a]])
   draw.circle(P(145, 1100), radius: 122 * u, fill: none, stroke: pipe)
   draw.circle(P(145, 1100), radius: 68 * u, fill: white, stroke: pipe)
-  txt(145, 935, [d#sub[film] = δ#sub[L] = d#sub[L]])
+  txt(145, 935, [d#sub[薄膜] = δ#sub[L] = d#sub[L]])
   // 外环厚度双箭头
   draw.line(P(145, 1002), P(145, 1042), stroke: thin)
   draw.line(P(139, 1010), P(145, 1002), P(151, 1010), stroke: thin)
@@ -294,7 +294,7 @@
   ln((460, 960), (460, 1285))
   // 液膜标注
   txt(413, 958, [液體], size: 12pt)
-  txt(413, 982, [film], size: 12pt)
+  txt(413, 982, [薄膜], size: 12pt)
   // 速度分布：近似抛物线边界 + 竖直虚线
   let prof = ()
   for i in range(0, 21) {

@@ -322,7 +322,7 @@ m2
 
 矩阵和下一种数据结构 #strong[数据框] 都是表格型数据结构。你可以使用 `[]` 并提供想要提取的行和列来对它们取子集。#ref(<fig-slicingDataFrames>) 从概念上展示了这是如何工作的。
 
-#figure(image("../figures/slicingDataFrames.png", width: 80.0%),
+#figure(image("../figures/slicingDataFrames.svg", width: 80.0%),
   caption: [     矩阵和数据框的切片/子集提取。   ]
 )
 <fig-slicingDataFrames>
@@ -633,7 +633,7 @@ x<-rnorm(50)
 hist(x) # plot the histogram of those values
 ```
 
-#figure(image("../figures/sampleForPlots-1.png", width: 40.0%),
+#figure(image("../figures/sampleForPlots-1.svg", width: 40.0%),
   caption: [     从正态分布中抽样的值的直方图。   ]
 )
 <fig-sampleForPlots>
@@ -644,7 +644,7 @@ hist(x) # plot the histogram of those values
 hist(x,main="Hello histogram!!!",col="red")
 ```
 
-#figure(image("../figures/makeHist-1.png", width: 50.0%),
+#figure(image("../figures/makeHist-1.svg", width: 50.0%),
   caption: [     红色的直方图。   ]
 )
 <fig-makeHist>
@@ -660,7 +660,7 @@ plot(x,y,main="scatterplot of random samples",
         ylab="y values",xlab="x values")
 ```
 
-#figure(image("../figures/makeScatter-1.png", width: 50.0%),
+#figure(image("../figures/makeScatter-1.svg", width: 50.0%),
   caption: [     散点图示例。   ]
 )
 <fig-makeScatter>
@@ -673,7 +673,7 @@ plot(x,y,main="scatterplot of random samples",
  boxplot(x,y,main="boxplots of random samples")
 ```
 
-#figure(image("../figures/makeBoxplot-1.png", width: 50.0%),
+#figure(image("../figures/makeBoxplot-1.svg", width: 50.0%),
   caption: [     箱线图示例   ]
 )
 <fig-makeBoxplot>
@@ -690,7 +690,7 @@ legend("topright",legend=c("test","control"),
        fill=c("red","blue"))
 ```
 
-#figure(image("../figures/makebarplot-1.png", width: 50.0%),
+#figure(image("../figures/makebarplot-1.svg", width: 50.0%),
   caption: [     条形图示例   ]
 )
 <fig-makebarplot>
@@ -708,7 +708,7 @@ plot(x,y,main="scatterplot",
         ylab="y values",xlab="x values")
 ```
 
-#figure(image("../figures/combineBasePlots-1.png", width: 55.0%),
+#figure(image("../figures/combineBasePlots-1.svg", width: 55.0%),
   caption: [     使用 `par()` 函数组合两个图形：一个直方图和一个散点图。   ]
 )
 <fig-combineBasePlots>
@@ -754,7 +754,7 @@ ggplot(myData, aes(x=col1, y=col2)) +
   geom_point() # map x and y as points
 ```
 
-#figure(image("../figures/ggScatterchp3-1.png", width: 55.0%),
+#figure(image("../figures/ggScatterchp3-1.svg", width: 55.0%),
   caption: [     使用 ggplot2 绘制的散点图   ]
 )
 <fig-ggScatterchp3>
@@ -767,7 +767,7 @@ ggplot(myData, aes(x=col1)) +
   labs(title="Histogram for a random variable", x="my variable", y="Count")
 ```
 
-#figure(image("../figures/ggHistChp3-1.png", width: 55.0%),
+#figure(image("../figures/ggHistChp3-1.svg", width: 55.0%),
   caption: [     使用 ggplot2 绘制的直方图，左侧的直方图包含由 `labs()` 函数引入的额外修改。   ]
 )
 <fig-ggHistChp3>
@@ -785,7 +785,7 @@ ggplot(myData2, aes(x=group,y=values)) +
          geom_boxplot()
 ```
 
-#figure(image("../figures/ggBoxplotchp3-1.png", width: 55.0%),
+#figure(image("../figures/ggBoxplotchp3-1.svg", width: 55.0%),
   caption: [     使用 ggplot2 绘制的箱线图。   ]
 )
 <fig-ggBoxplotchp3>
@@ -801,7 +801,7 @@ ggplot(myData2, aes(x=values)) +
          geom_histogram() +facet_grid(.~group)
 ```
 
-#figure(image("../figures/facetHistChp3-1.png", width: 55.0%),
+#figure(image("../figures/facetHistChp3-1.svg", width: 55.0%),
   caption: [     使用 `ggplot2::facet_grid()` 函数组合两幅图形。   ]
 )
 <fig-facetHistChp3>
@@ -823,7 +823,7 @@ p2 <- ggplot(myData, aes(x=col1, y=col2)) +
 plot_grid(p1, p2, labels = c('A', 'B'), label_size = 12)
 ```
 
-#figure(image("../figures/cowPlotChp3-1.png", width: 55.0%),
+#figure(image("../figures/cowPlotChp3-1.svg", width: 55.0%),
   caption: [     使用 `cowplot` 包将直方图与散点图组合在一起。通过 `plot_grid()` 函数中的参数将两幅图分别标注为 A 和 B。   ]
 )
 <fig-cowPlotChp3>
@@ -947,7 +947,7 @@ head(result)
 <apply-family-functions-instead-of-loops>
 R 还有其他重复执行任务的方式，它们往往比使用循环更高效。它们统称为 "apply" 家族函数，包括 `apply`、`lapply`、`mapply` 和 `tapply`（以及一些其他变体）。所有这些函数都是将给定的函数应用于一组实例，并返回每个实例上该函数的结果。它们之间的区别在于接受的输入类型不同。例如，`apply` 作用于数据框或矩阵，将函数应用于数据结构的每一行或每一列；`lapply` 作用于列表或向量，将一个以列表元素为参数的函数应用于每个元素。接下来我们将演示如何在矩阵上使用 `apply()`。该示例对矩阵的行应用 sum 函数；它实际上就是对矩阵每一行上的值求和，其概念示意见 #ref(<fig-applyConcept>)。
 
-#figure(image("../figures/apply.png", width: 80.0%),
+#figure(image("../figures/apply.svg", width: 80.0%),
   caption: [     R 中的 apply() 概念。   ]
 )
 <fig-applyConcept>
@@ -974,7 +974,7 @@ result
 
 注意，我们使用了第二个参数，其值为 1，这表示矩阵/数据框的行将作为函数的输入。如果将第二个参数改为 2，则表示列应作为所应用函数的输入。关于 apply() 在列上的操作可视化，参见 #ref(<fig-applyConcept2>)。
 
-#figure(image("../figures/apply2.png", width: 60.0%),
+#figure(image("../figures/apply2.svg", width: 60.0%),
   caption: [     对列应用 apply() 函数   ]
 )
 <fig-applyConcept2>
@@ -1008,7 +1008,7 @@ lapply(input,function(x) x^2)
 
 `mapply()` 是 `apply` 家族的另一个成员，它可以将函数应用于数量不限的向量/列表，就像一个能够把多个向量作为参数来处理的 `lapply` 版本。在这种情况下，`mapply()` 的参数是要应用的函数，以及将作为该函数参数提供的一组参数值。如概念化的 #ref(<fig-mapplyConcept>) 所示，要应用的函数是一个接受两个参数并将其求和的函数。待求和的参数以向量 `Xs` 和 `Ys` 的形式给出。`mapply()` 将求和函数应用于向量 `Xs` 和 `Ys` 中的每一对元素。注意，`mapply` 中输入函数与额外参数的顺序有所不同。
 
-#figure(image("../figures/mapply.png", width: 50.0%),
+#figure(image("../figures/mapply.svg", width: 50.0%),
   caption: [     mapply() 概念。   ]
 )
 <fig-mapplyConcept>
@@ -1028,7 +1028,7 @@ result
 <apply-family-functions-on-multiple-cores>
 如果你拥有大型数据集，apply 家族函数可能会比较慢（尽管可能仍优于 for 循环）。如果是这种情况，你可以轻松使用 parallel 包中这些函数的并行版本。这些函数本质上会将你的任务分割成更小的块，在单独的 CPU 上运行它们，然后合并这些并行操作的结果。这一概念在下图 #ref(<fig-mcapplyConcept>) 中进行了可视化：`mcapply` 在三个不同的处理器上运行求和函数。每个处理器对数据集的一部分执行求和函数，结果随后被合并，并以单个向量的形式返回，其顺序与输入参数 Xs 和 Ys 相同。
 
-#figure(image("../figures/mcmapply.png", width: 50.0%),
+#figure(image("../figures/mcmapply.svg", width: 50.0%),
   caption: [     mcapply() 概念。   ]
 )
 <fig-mcapplyConcept>

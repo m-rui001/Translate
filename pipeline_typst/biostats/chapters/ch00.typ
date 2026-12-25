@@ -45,7 +45,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch00/FisherParadigm.png", height: 13cm))
+  #align(center, image("../figures/ch00/FisherParadigm.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 1　R.A. Fisher 所推荐的假设检验范式，要求在收集任何数据之前，先提出原假设并设计好实验。我们可以用类似的图式化方式来思考模型拟合：只需将#emph[假设 H0];替换为#emph[参数化模型];，再替换为#emph[拟合参数];。]]
 ]
@@ -56,7 +56,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch00/iterativeparadigm.png", height: 13cm))
+  #align(center, image("../figures/ch00/iterativeparadigm.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 2　J.W. Tukey 建议任何分析都应从数据本身出发，他曾写道：“没有任何一部技术目录能够传达这样一种意愿：去寻找那些能够被看到的东西，无论它是否在预料之中。”#raw("( Holmes - Junca 1985 )");。]]
 ]
@@ -73,7 +73,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch00/roulette.png", width: 45%))
+  #align(center, image("../figures/ch00/roulette.svg", width: 45%))
 ]
 
 
@@ -127,7 +127,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch00/structuralescal.png", width: 72%))
+  #align(center, image("../figures/ch00/structuralescal.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3　数据分析并不是一步到位的过程。每一步都需要对数据中的部分复杂性进行可视化和分解。Tukey 的迭代式数据结构化可以概念化为 $T o t a l = V_1 + V_2 + V_3$]]
 ]
@@ -207,7 +207,7 @@ R 代码是本书的重要组成部分。正是借助代码，我们才能把文
 
 
 #block(above: 1.2em, below: 0.8em)[
-#set par(first-line-indent: 0pt, leading: 0.72em)
+#set par(first-line-indent: 0pt, leading: 0.68em, spacing: 0.45em)
 #text(size: 9pt, weight: "bold", fill: accent)[参考文献]
 #v(0.3em)
 #par(hanging-indent: 1.8em)[#text(size: 8.2pt, fill: luma(70))[ Efron, Bradley. 2010. Large-Scale Inference: Empirical Bayes Methods for Estimation, Testing, and Prediction. Cambridge University Press. ]]

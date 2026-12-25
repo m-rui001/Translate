@@ -21,7 +21,7 @@
   title: "静态分析导论",
   subtitle: "抽象解释视角",
   orig: "Introduction to Static Analysis: An Abstract Interpretation Perspective",
-  authors: "Xavier Rival　Kwangkeun Yi　著",
+  authors: "泽维尔·里瓦尔　李光根　著",
   authors-en: "Xavier Rival & Kwangkeun Yi",
   translator: "坟头草　译",
   source: "原著：The MIT Press，2020 · ISBN 978-0-262-04341-0",

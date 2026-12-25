@@ -162,7 +162,7 @@
   draw.content(P(301, 1133), text(size: 13pt, fill: c-ink)[$w_1^(II)$], anchor: "center")
   // --- 图例（右下）---
   legend-at(
-    ((c-ink, [activated carbon]), (c-cyan, [silica gel]), (c-red, [zeolite])),
+    ((c-ink, [活性炭]), (c-cyan, [硅胶]), (c-red, [沸石])),
     366, 389, (965, 991.5, 1018),
   )
 

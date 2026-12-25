@@ -49,7 +49,7 @@
 #let book(body) = {
   set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.4pt,
            lang: "zh", region: "cn", hyphenate: false)
-  set par(justify: true, leading: 0.85em, spacing: 0.8em,
+  set par(justify: true, leading: 0.82em, spacing: 0.55em,
           first-line-indent: (amount: 2em, all: true))
   set page(paper: "a4", margin: (x: 2.15cm, top: 2.35cm, bottom: 2.15cm),
            numbering: "1")
@@ -70,11 +70,11 @@
       align(center, text(size: 18.5pt, weight: "bold", it.body))
     })
   }
-  show heading.where(level: 2): it => block(above: 1.05em, below: 0.6em,
+  show heading.where(level: 2): it => block(above: 1.05em, below: 0.8em,
     text(size: 13pt, weight: "bold")[
       #if it.numbering != none { counter(heading).display() }　#it.body
     ])
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.45em,
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em,
     text(size: 11.3pt, weight: "bold")[
       #if it.numbering != none { counter(heading).display() }　#it.body
     ])

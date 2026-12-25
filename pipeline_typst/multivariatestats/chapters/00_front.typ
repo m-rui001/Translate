@@ -87,7 +87,7 @@
 #let symtable(rows) = block(width: 100%, above: 0.4em, below: 0.7em)[
   #set par(first-line-indent: 0pt, leading: 0.68em)
   #grid(
-    columns: (0.27fr, 1fr, auto),
+    columns: (0.33fr, 1fr, auto),
     column-gutter: 0.55em,
     row-gutter: 0.44em,
     align: (left, left + top, right + top),

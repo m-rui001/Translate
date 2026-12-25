@@ -18,7 +18,7 @@
 // 画布：原图 612×500，宽 14.5 cm
 #let u = 14.5 / 612
 #set page(width: 14.5cm, height: 500 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.94pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -181,12 +181,12 @@
   // X 轴数字（4, 6, …, 18），位于框下方居中
   for n in range(4, 19, step: 2) {
     let px = x0 + (n - n-min) * px-per-n
-    draw.content(P(px, 419), text(size: 12pt, fill: c-ink)[#n], anchor: "center")
+    draw.content(P(px, 419), text(size: 7.57pt, fill: c-ink)[#n], anchor: "center")
   }
   // Y 轴数字（0..4），位于框左侧右对齐
   for v in range(0, 5) {
     let py = y1 - v * px-per-y
-    draw.content(P(85, py), text(size: 12pt, fill: c-ink)[#v], anchor: "east")
+    draw.content(P(85, py), text(size: 7.57pt, fill: c-ink)[#v], anchor: "east")
   }
 
   // -------------------------------------------------------------------
@@ -195,13 +195,13 @@
   // X 轴标题：C_n / -
   draw.content(
     P(347, 466),
-    text(size: 14pt, fill: c-ink)[C#sub[n]/-],
+    text(size: 8.83pt, fill: c-ink)[C#sub[n]/-],
     anchor: "center",
   )
   // Y 轴标题（逆时针旋转 90°）：κ_i·10^18 / Jm^5·mol^-2
   draw.content(
     P(30, 206),
-    rotate(-90deg, origin: center, reflow: false, box(width: 0pt, align(center, text(size: 13pt, fill: c-ink)[κ#sub[i]·10#super[18] / Jm#super[5]·mol#super[−2]]))),
+    rotate(-90deg, origin: center, reflow: false, box(width: 0pt, align(center, text(size: 8.2pt, fill: c-ink)[κ#sub[i]·10#super[18] / Jm#super[5]·mol#super[−2]]))),
     anchor: "center",
   )
 })

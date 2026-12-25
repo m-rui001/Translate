@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
@@ -15,8 +16,8 @@
   zhsub: "火成岩与变质岩及其过程导论",
   orig: "Petrology: An Introduction to Igneous and Metamorphic Rocks and Processes",
   tags: "岩石学 · 火成岩 · 变质岩 · 矿物 · 地质过程",
-  authors: "Dexter Perkins　著",
-  authors_orig: "University of North Dakota · 2022",
+  authors: "德克斯特·珀金斯　著",
+  authors_orig: "Dexter Perkins · University of North Dakota · 2022",
   pub: "2022",
   foot: "开放获取 · 中文全译本",
 ))

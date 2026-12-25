@@ -32,21 +32,21 @@
   import draw: *
   let st = 0.85pt + ink
   // 双螺旋：两条正弦状骨架
-  let n = 26
+  let n = 360
   let h = 5.4
   let xs1 = ()
   let xs2 = ()
   for i in range(n + 1) {
     let y = 0.35 + h * i / n
-    let x = 2.1 + 0.62 * calc.sin(i * 360deg / 10)
+    let x = 2.1 + 0.62 * calc.sin(i * 360deg * 2.6 / n)
     xs1.push((x, y))
-    xs2.push((2.1 - 0.62 * calc.sin(i * 360deg / 10), y))
+    xs2.push((2.1 - 0.62 * calc.sin(i * 360deg * 2.6 / n), y))
   }
   line(..xs1, stroke: 1.3pt + blue)
   line(..xs2, stroke: 1.3pt + green)
-  for i in range(1, n, step: 2) {
-    let y = 0.35 + h * i / n
-    let dx = 0.62 * calc.sin(i * 360deg / 10)
+  for j in range(13) {
+    let y = 0.35 + h * (2 * j + 1) / 26
+    let dx = 0.62 * calc.sin(((2 * j + 1) / 26) * 360deg * 2.6)
     line((2.1 + dx, y), (2.1 - dx, y), stroke: 0.6pt + gray)
   }
   content((2.1, 6.05), text(size: 9pt, weight: "bold", fill: ink)[DNA 双螺旋], anchor: "center")
@@ -88,20 +88,20 @@
   import draw: *
   // 左：DNA
   content((2.6, 4.65), text(size: 9pt, weight: "bold", fill: blue)[DNA（双链双螺旋）], anchor: "center")
-  let n = 18
+  let n = 300
   let xs1 = ()
   let xs2 = ()
   for i in range(n + 1) {
     let y = 0.45 + 3.45 * i / n
-    let x = 2.6 + 0.5 * calc.sin(i * 360deg / 8)
+    let x = 2.6 + 0.5 * calc.sin(i * 360deg * 2.25 / n)
     xs1.push((x, y))
-    xs2.push((2.6 - 0.5 * calc.sin(i * 360deg / 8), y))
+    xs2.push((2.6 - 0.5 * calc.sin(i * 360deg * 2.25 / n), y))
   }
   line(..xs1, stroke: 1.2pt + blue)
   line(..xs2, stroke: 1.2pt + blue.darken(25%))
-  for i in range(1, n, step: 2) {
-    let y = 0.45 + 3.45 * i / n
-    let dx = 0.5 * calc.sin(i * 360deg / 8)
+  for j in range(9) {
+    let y = 0.45 + 3.45 * (2 * j + 1) / 18
+    let dx = 0.5 * calc.sin(((2 * j + 1) / 18) * 360deg * 2.25)
     line((2.6 + dx, y), (2.6 - dx, y), stroke: 0.55pt + gray)
   }
   content((2.6, 0.1), text(size: 7.6pt, fill: gray)[两条链，碱基为 A、T、C、G], anchor: "center")
@@ -110,9 +110,9 @@
   // 右：RNA
   content((9.0, 4.65), text(size: 9pt, weight: "bold", fill: green)[RNA（通常为单链）], anchor: "center")
   let ys = ()
-  for i in range(25 + 1) {
-    let x = 6.8 + 4.4 * i / 25
-    let y = 2.2 + 0.55 * calc.sin(i * 360deg / 9)
+  for i in range(250 + 1) {
+    let x = 6.8 + 4.4 * i / 250
+    let y = 2.2 + 0.55 * calc.sin(i * 360deg * 25 / 9 / 250)
     ys.push((x, y))
   }
   line(..ys, stroke: 1.25pt + green)

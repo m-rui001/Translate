@@ -291,7 +291,7 @@ $
 
 此外，若这些等价条件成立，则商空间 $Gamma backslash H^3$ 是豪斯多夫空间，并且对于所有满足 $Stab_Gamma(z) = {1}$ 的点 $z in H^3$，商映射 $pi: H^3 arrow.r Gamma backslash H^3$ 在 $z$ 处是局部等距。]
 
-*证明.* 结合定理 34.5.1 以及命题 34.7.2 的适当修改后的证明即可。点的稳定子是有限的，这是因为 $w = 0$ 在 $SU_2(m a t h b b H, *)$ 中的稳定子是 $SU(2)$，所以它在 $Gamma$ 中的稳定子是紧群 $SU(2)$ 的离散子群，因而必然有限（但不一定是循环群）。特别地，子群 $Gamma le PSL_2(bb(C))$ 是离散的，当且仅当 $Gamma$ 在 $H^3$ 上的作用是游荡的，从而是适当的。□
+*证明.* 结合定理 34.5.1 以及命题 34.7.2 的适当修改后的证明即可。点的稳定子是有限的，这是因为 $w = 0$ 在 $SU_2(@ B B _ H @, *)$ 中的稳定子是 $SU(2)$，所以它在 $Gamma$ 中的稳定子是紧群 $SU(2)$ 的离散子群，因而必然有限（但不一定是循环群）。特别地，子群 $Gamma le PSL_2(bb(C))$ 是离散的，当且仅当 $Gamma$ 在 $H^3$ 上的作用是游荡的，从而是适当的。□
 
 #defn("36.4.2")[克莱因群是 $PSL_2(bb(C))$ 的离散子群。]
 
@@ -363,7 +363,7 @@ $
 得到
 $
 abs(2 sin(n t))
- = abs(1 - e^(2 i n t))
+ = abs(1 - e^(2 op("int")))
  = product_(j=0)^(n-1) abs(e^(-2 i t) - e^(2 pi i j/n))
  = product_(j=0)^(n-1) abs(2 sin(t + j pi/n)).
 $
@@ -521,12 +521,12 @@ $ gamma z = z' = (1/norm(z)^2)(-x+y j)=x'+y'j $
 $Gamma z c a p {z'=x'+y'j in bb(H)^3 : abs(R e x') le 1/2, abs(I m x') le 1/2, y le y' le 1}$
 离散且紧致，故为有限集。
 
-接下来，若 $z,z' in ◊$ 且 $z in i n t(◊)$，并且 $z'=gamma z$，其中 $gamma in Gamma$，则 $gamma=1$ 且 $z=z'$；这可直接仿照引理 35.1.10 证明（细节见习题 36.7）。由此，仿照引理 35.1.12，并取 $z_0=2j in i n t(◊)$，可知矩阵 (36.6.4) 生成 $PSL_2(bb(Z)[i])$。□
+接下来，若 $z,z' in ◊$ 且 $z in op("int")(◊)$，并且 $z'=gamma z$，其中 $gamma in Gamma$，则 $gamma=1$ 且 $z=z'$；这可直接仿照引理 35.1.10 证明（细节见习题 36.7）。由此，仿照引理 35.1.12，并取 $z_0=2j in op("int")(◊)$，可知矩阵 (36.6.4) 生成 $PSL_2(bb(Z)[i])$。□
 
 一组稍为方便的生成元，以及它们在基本集上给出的粘合关系，见图 36.6.7。
 
 #rem("36.6.6")[通过对基本集 $◊$ 的结构作更深入的考察，我们将在第 37 章得到 $Gamma$ 的一个表示：
-$ Gamma tilde.eq l a n g l e gamma_1,gamma_2,gamma_3,gamma_4 backslash | backslash gamma_1^2=gamma_2^2=gamma_4^2=1,backslash (gamma_3 gamma_1)^3=(gamma_3 gamma_2)^2=(gamma_3 gamma_4)^2=(gamma_2 gamma_1)^2=(gamma_4 gamma_1)^3=1 r a n g l e $.]
+$ Gamma tilde.eq chevron.l gamma_1,gamma_2,gamma_3,gamma_4 backslash | backslash gamma_1^2=gamma_2^2=gamma_4^2=1,backslash (gamma_3 gamma_1)^3=(gamma_3 gamma_2)^2=(gamma_3 gamma_4)^2=(gamma_2 gamma_1)^2=(gamma_4 gamma_1)^3=1 chevron.r $.]
 
 #fig("36.6.7")[皮卡群 $PSL_2(bb(Z)[i])$ 在 $bb(H)^3$ 上作用的生成元]
 
@@ -562,7 +562,7 @@ $
 其中
 $
 chi(n) = cases(
-  0 & "若" 2 mid n,
+  0 & "若" 2 divides n,
   1 & "若" n equiv 1 (mod 4),
   -1 & "若" n equiv -1 (mod 4).
 )

@@ -13,7 +13,7 @@
 #let H = 200
 #let u = 10 / W
 #set page(width: 10cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 3.22pt, lang: "zh", region: "cn")
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -23,16 +23,16 @@
   for (i, col) in cols.enumerate() {
     let f = calc.max(0.02, 1 - i * 0.12)
     let pts = ()
-    for k in range(24) {
-      let th = k * 360deg / 24
+    for k in range(96) {
+      let th = k * 360deg / 96
       let x = calc.min(clp, cx + rx * f * calc.cos(th))
       pts.push(P(x, cy + ry * f * calc.sin(th)))
     }
     draw.line(..pts, close: true, fill: col, stroke: none)
   }
   let pts = ()
-  for k in range(24) {
-    let th = k * 360deg / 24
+  for k in range(96) {
+    let th = k * 360deg / 96
     let x = calc.min(clp, cx + rx * 0.55 * calc.cos(th))
     pts.push(P(x, cy + ry * 0.55 * calc.sin(th)))
   }
@@ -43,8 +43,8 @@
 #let band(x0, x1, cy, ry, cores) = {
   let ell(w0, w1, r, col) = {
     let pts = ()
-    for k in range(28) {
-      let th = k * 360deg / 28
+    for k in range(96) {
+      let th = k * 360deg / 96
       pts.push(P((w0 + w1) / 2 + (w1 - w0) / 2 * calc.cos(th), cy + r * calc.sin(th)))
     }
     draw.line(..pts, close: true, fill: col, stroke: none)
@@ -54,8 +54,8 @@
   ell(x0 + 4, x1 - 4, ry * 0.66, rgb("#3C3C3C"))
   for (cx, rx, dy) in cores {
     let pts = ()
-    for k in range(20) {
-      let th = k * 360deg / 20
+    for k in range(96) {
+      let th = k * 360deg / 96
       pts.push(P(cx + rx * calc.cos(th), cy + dy + ry * 0.55 * calc.sin(th)))
     }
     draw.line(..pts, close: true, fill: rgb("#0E0E0E"), stroke: none)
@@ -82,35 +82,37 @@
   // ---------------- 各泳道斑点与 Rf 标注 ----------------
   // 第一区段(顶部)：左侧斑点 + 竖排(倒置) "0.90"
   spot(200, 36, 10, 8.5)
+  // 原图三个 Rf 数字均紧贴板左缘（x≈176..200），竖排
   draw.content(
-    P(188, 36),
-    rotate(90deg, text(size: 16pt, weight: "bold")[0.90]),
+    P(183, 43),
+    rotate(-90deg, origin: center, reflow: true, text(size: 5.01pt, weight: "bold")[0.90]),
     anchor: "center",
   )
-  // 第二区段：右侧贴边斑点(被板边裁切)
-  spot(351, 93, 10, 13, clp: 356)
+  // 第二区段：右侧贴边斑点(中心在板外 x≈361，仅左半可见)
+  spot(354, 90, 12, 13, clp: 356)
   // 第三区段：中部一排 5 个相连斑点（合并成条带）+ 竖排 "0.63"
   band(237, 293, 145, 8, ((243, 5.5, 0), (252, 5, -0.5), (261, 6, 0.5), (271, 5.5, 0), (281, 5, -0.5), (289, 4.5, 0)))
   draw.content(
-    P(223, 145),
-    rotate(90deg, text(size: 16pt, weight: "bold")[0.63]),
+    P(183, 142),
+    rotate(-90deg, origin: center, reflow: true, text(size: 5.01pt, weight: "bold")[0.63]),
     anchor: "center",
   )
   // 第四区段(底部被裁切)：一排斑点 + 竖排 "0.48"(仅部分可见)
-  band(249, 338, 197, 10, ((257, 6, 0), (272, 6.5, -1), (288, 6.5, 0.5), (304, 6.5, -0.5), (320, 6, 0.5), (331, 5.5, 0)))
+  band(249, 338, 193, 10, ((257, 6, 0), (272, 6.5, -1), (288, 6.5, 0.5), (304, 6.5, -0.5), (320, 6, 0.5), (331, 5.5, 0)))
   draw.content(
-    P(247, 198),
-    rotate(90deg, text(size: 16pt, weight: "bold")[0.48]),
+    P(183, 198),
+    rotate(-90deg, origin: center, reflow: true, text(size: 5.01pt, weight: "bold")[0.48]),
     anchor: "center",
   )
 
   // ---------------- 两侧斜排文字标注（原图中文字整体呈倒置 180° 旋转） ----------------
-  // 左侧：rotate(-135deg)
-  draw.content(P(56, 78), rotate(-135deg, text(size: 15pt)[Ligand]), anchor: "center")
-  draw.content(P(64, 132), rotate(-135deg, text(size: 15pt)[Precursor]), anchor: "center")
-  draw.content(P(40, 180), rotate(-135deg, text(size: 15pt)[DMF]), anchor: "center")
-  // 右侧：rotate(135deg)
-  draw.content(P(425, 72), rotate(135deg, text(size: 15pt)[Ligand]), anchor: "center")
-  draw.content(P(423, 126), rotate(135deg, text(size: 15pt)[Precursor]), anchor: "center")
-  draw.content(P(417, 172), rotate(135deg, text(size: 15pt)[DMF]), anchor: "center")
+  // 左侧（中心取自原图文字包围盒：Ligand (49,72)、Precursor (62,138)、DMF (35,169)）
+  // 字号 12.5pt，旋转中心取文字自身中心（原图左右两侧文字朝向相同，均为 -135°）
+  draw.content(P(49, 72), rotate(-135deg, origin: center, reflow: true, text(size: 4.47pt)[配体]), anchor: "center")
+  draw.content(P(62, 138), rotate(-135deg, origin: center, reflow: true, text(size: 4.47pt)[前体]), anchor: "center")
+  draw.content(P(35, 169), rotate(-135deg, origin: center, reflow: true, text(size: 4.47pt)[DMF]), anchor: "center")
+  // 右侧（中心：(421,72)、(432,138)、(407,169)）
+  draw.content(P(421, 72), rotate(-135deg, origin: center, reflow: true, text(size: 4.47pt)[配体]), anchor: "center")
+  draw.content(P(432, 138), rotate(-135deg, origin: center, reflow: true, text(size: 4.47pt)[前体]), anchor: "center")
+  draw.content(P(407, 169), rotate(-135deg, origin: center, reflow: true, text(size: 4.47pt)[DMF]), anchor: "center")
 })

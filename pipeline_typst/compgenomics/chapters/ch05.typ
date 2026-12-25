@@ -123,7 +123,7 @@ dim(patient)
 boxplot(gexp[,1:50],outline=FALSE,col="cornflowerblue")
 ```
 
-#figure(image("../figures/boxML-1.png", width: 60.0%),
+#figure(image("../figures/boxML-1.svg", width: 60.0%),
   caption: [     基因表达值的箱线图。   ]
 )
 <fig-boxML>
@@ -138,7 +138,7 @@ hist(log10(gexp+1)[,5], xlab="gene expression log scale",main="",
      border="blue4",col="cornflowerblue")
 ```
 
-#figure(image("../figures/logTransform-1.png", width: 60.0%),
+#figure(image("../figures/logTransform-1.svg", width: 60.0%),
   caption: [     第 5 位患者的基因表达分布（左）。同一位患者经对数变换后的基因表达分布（右）。   ]
 )
 <fig-logTransform>
@@ -438,7 +438,7 @@ rocCurve <- pROC::roc(response = testing[,1],
 plot(rocCurve, legacy.axes = TRUE)
 ```
 
-#figure(image("../figures/ROC-1.png", width: 60.0%),
+#figure(image("../figures/ROC-1.svg", width: 60.0%),
   caption: [     k-NN 的 ROC 曲线。   ]
 )
 <fig-ROC>
@@ -481,7 +481,7 @@ plot(k,trainErr,type="p",col="#CC0000",pch=20)
 lines(loess.smooth(x=k, trainErr,degree=2),col="#CC0000")
 ```
 
-#figure(image("../figures/trainingErrork-1.png", width: 60.0%),
+#figure(image("../figures/trainingErrork-1.svg", width: 60.0%),
   caption: [     k-NN 对胶质瘤样本分类的训练误差。   ]
 )
 <fig-trainingErrork>
@@ -522,7 +522,7 @@ legend("bottomright",fill=c("#CC0000","#00CC66"),
        legend=c("training","test"),bty="n")
 ```
 
-#figure(image("../figures/testTrainErr-1.png", width: 60.0%),
+#figure(image("../figures/testTrainErr-1.svg", width: 60.0%),
   caption: [     k-NN 对胶质瘤样本分类的训练误差与测试误差。   ]
 )
 <fig-testTrainErr>
@@ -541,14 +541,14 @@ $ E \[ E r r o r \] = B i a s^2 + V a r i a n c e + sigma_e^2 $ 注意，在上�
 
 在现实中，偏差与方差之间总是存在权衡（见 #ref(<fig-varBias>)）。用复杂模型增大方差会降低偏差，但可能导致过拟合。相反，简单模型会以增大模型方差为代价提高偏差，从而可能导致欠拟合。模型复杂度存在一个最优点，即过拟合与欠拟合之间的平衡点。在实践中，并没有解析方法可以找到这个最优复杂度。我们必须使用准确的预测误差度量，探索不同的模型复杂度水平，并选择使总体误差最小的复杂度。另一种方法是使用“一个标准误规则”。我们不选择使误差估计最小的参数，而是选择误差估计落在最优模型一个标准误范围之内的最简单模型（见 \(Friedman et al. 2001)第 7 章）。其背后的理由是：由于该模型的性能与最优模型没有统计显著差异，选择简单模型有望在未见过的数据上表现更好。你可能会在某些机器学习软件包中看到选择“一个标准误”模型的选项。
 
-#figure(image("../figures/Variance-bias.png", width: 80.0%),
+#figure(image("../figures/Variance-bias.svg", width: 80.0%),
   caption: [     偏差—方差权衡的示意图：总预测误差的各组成部分与模型复杂度的关系。   ]
 )
 <fig-varBias>
 
 在我们的 k-NN 例子中，较小的 $k$ 值会产生更灵活的模型。这可能有违直觉，但正如我们之前解释过的，较小的 $k$ 值会以一种高度依赖具体数据的方式拟合数据，很可能泛化不佳。因此从这个角度看，较小的 $k$ 值会导致复杂度更高、方差更大的模型。相反，较大的 $k$ 值会导致方差较小但偏差较大。#ref(<fig-kNNboundary>) 展示了 $k = 2$ 和 $k = 12$ 两个不同 k-NN 模型的决策边界。为了能在二维平面上绘制，我们在训练数据集的主成分 1 和主成分 2 上运行模型，并预测该二维空间中许多点的类别标签。可以看到，$k = 2$ 产生了一个多变的模型，它激进地试图将所有训练样本都归入正确的类别。这造成了一个高方差模型，因为该模型在不同数据集之间可能发生剧烈变化。另一方面，设置 $k = 12$ 会产生一个决策边界更平滑的模型。由于该模型在决策时考虑了许多点，因此方差更小，决策边界也更平滑。
 
-#figure(image("../figures/knnDecisionBoundPCA.png", width: 70.0%),
+#figure(image("../figures/knnDecisionBoundPCA.svg", width: 70.0%),
   caption: [     k-NN 模型中不同 k 值对应的决策边界。k=12 产生平滑的决策边界，并忽略边界两侧的某些数据点。k=2 的边界则不那么平滑，且更多变。   ]
 )
 <fig-kNNboundary>
@@ -596,7 +596,7 @@ lines(loess.smooth(x=1:12,1-knn_fit$results[,2],degree=2),
       col="#CC0000")
 ```
 
-#figure(image("../figures/kknCv-1.png", width: 60.0%),
+#figure(image("../figures/kknCv-1.svg", width: 60.0%),
   caption: [     k-NN 模型中 k 的预测误差交叉验证估计。   ]
 )
 <fig-kknCv>
@@ -697,7 +697,7 @@ $ I_G \( p \) = sum_(i = 1)^K p_i \( 1 - p_i \) = sum_(i = 1)^K p_i - sum_(i = 1
 
 构建随机森林模型时引入的另一种抽样方法是在构建每棵树之前进行自助法重抽样。这带来了袋外（OOB）误差预测的优势。在这种情况下，可以对那些处于袋外（即在某些比例的树中未参与训练）的训练样本估计预测误差。每个样本的预测误差可以从该样本为袋外的那些树中估计得到。据称，OOB 估计是交叉验证误差估计的一种良好替代方法 \(Breiman 2001)。
 
-#figure(image("../figures/ml-random-forest-features.png", width: 70.0%),
+#figure(image("../figures/ml-random-forest-features.svg", width: 70.0%),
   caption: [     随机森林概念。通过抽样策略构建单棵决策树，各棵树的投票决定最终的类别。   ]
 )
 <fig-RFcartoon>
@@ -739,7 +739,7 @@ rfFit$finalModel$prediction.error
 plot(varImp(rfFit),top=10)
 ```
 
-#figure(image("../figures/RFvarImp-1.png", width: 50.0%),
+#figure(image("../figures/RFvarImp-1.svg", width: 50.0%),
   caption: [     基于置换方法得到的随机森林分类的前 10 个重要变量。   ]
 )
 <fig-RFvarImp>
@@ -789,7 +789,7 @@ plot(ifelse(subtype=="CIMP",1,0) ~ PDPN,
 lines(subtype ~ PDPN, newdat, col="green4", lwd=2)
 ```
 
-#figure(image("../figures/logReg1-1.png", width: 60.0%),
+#figure(image("../figures/logReg1-1.svg", width: 60.0%),
   caption: [     基于单个预测变量进行亚型预测的 S 形曲线。   ]
 )
 <fig-logReg1>
@@ -911,10 +911,12 @@ confusionMatrix(testing[,1],class.res)$overall[1]
 plot(varImp(enetFit),top=10)
 ```
 
-#figure(image("../figures/varImpEnet-1.png", width: 60.0%),
+#block(breakable: false)[
+#figure(image("../figures/varImpEnet-1.svg", width: 60.0%),
   caption: [     弹性网络的变量重要性度量。该度量使用回归系数作为重要性。   ]
 )
 <fig-varImpEnet>
+]
 
 #callout[
 #strong[想了解更多吗？]
@@ -932,7 +934,7 @@ plot(varImp(enetFit),top=10)
 
 一般而言，“提升”指的是一种迭代学习方法，其中每个新模型都试图专注于之前的简单模型集成预测不佳的数据点。梯度提升是对此的改进，每个新模型都试图专注于前一个模型的残差误差（即当前模型集成的预测误差）。具体来说，在梯度提升中，简单模型就是树。与随机森林一样，会生长许多树，但在这里树是按顺序依次生长的，且每棵树都专注于弥补之前树的不足。#ref(<fig-GBMcartoon>)展示了这一概念。目前使用最广泛的梯度提升算法之一是 `XGboost`，即“极端梯度提升”\(Chen and Guestrin 2016)。下面我们将在我们的问题上演示如何使用它。`XGboost`}以及其他梯度提升方法都有许多用于正则化和优化模型复杂度的参数。为你的问题找到最佳参数可能需要一些时间。不过，这种灵活性也带来了好处；基于 `XGboost` 的方法已经赢得了许多机器学习竞赛\(Chen and Guestrin 2016)。
 
-#figure(image("../figures/ml-GBM-features.png", width: 70.0%),
+#figure(image("../figures/ml-GBM-features.svg", width: 70.0%),
   caption: [     梯度提升机示意图。各个决策树按顺序依次构建，以修正之前树的误差。   ]
 )
 <fig-GBMcartoon>
@@ -987,7 +989,7 @@ gbFit$bestTune
 
 首先，SVM 可以将数据映射到更高维的空间，使决策边界在该空间中是线性的。这可以通过对预测变量空间施加某些数学函数（称为“核函数”）来实现。例如，可以对预测变量施加二次多项式，从而生成新的变量，在这个新空间中问题就是线性可分的。#ref(<fig-SVMcartoon>) 展示了这一概念：特征空间中的点被映射到二次空间，在那里可以进行线性分离。
 
-#figure(image("../figures/kernelSVM.png", width: 80.0%),
+#figure(image("../figures/kernelSVM.svg", width: 80.0%),
   caption: [     支持向量机的概念。借助核函数，特征空间中的点被映射到更高维的空间，在那里可以进行线性分离。   ]
 )
 <fig-SVMcartoon>
@@ -1025,7 +1027,7 @@ svmFit <- train(subtype~., data = training,
 <neural-networks-and-deep-versions-of-it>
 神经网络是另一种流行的机器学习方法，近来重新受到关注。该算法的早期版本在 20 世纪 80 年代和 90 年代广为流行。神经网络的优点与 SVM 类似：它们可以对非线性决策边界建模。神经网络的基本思想是组合预测变量，从而将响应变量建模为非线性函数。在神经网络中，输入变量会经过若干层，这些层将变量组合起来、对这些组合进行变换，并根据网络层数的多少对输出进行再组合。在 #ref(<fig-neuralNetDiagram>) 的概念示例中，输入节点接收预测变量，并以 $sum \( w_i x i + b \)$ 的形式对它们进行线性组合。简单来说，就是将变量与权重相乘再求和。这就是我们所说的“线性组合”。这些量随后被送入另一层，即所谓的隐藏层，在隐藏层中对求和结果施加激活函数。这些结果再被送入输出节点；假设我们在处理一个分类算法，输出节点会输出类别概率。还可以有更多的隐藏层，进一步组合其前面隐藏层的输出。该算法最终也有一个代价函数，类似于逻辑回归的代价函数，但现在它必须估计所有的权重参数：$w_i$。由于需要估计的参数数量众多，这是一个比逻辑回归更复杂的问题，但神经网络凭借其参数空间的灵活性，也能够拟合复杂的函数。
 
-#figure(image("../figures/neuralNetDiagram.png", width: 80.0%),
+#figure(image("../figures/neuralNetDiagram.svg", width: 80.0%),
   caption: [     简单神经网络的示意图：变量的组合经过隐藏层，并再次组合后产生输出。预测变量被输入网络，通过调整权重来优化代价函数。   ]
 )
 <fig-neuralNetDiagram>
@@ -1141,7 +1143,7 @@ hist(unlist(ameth[,-1]),border="white",
       col="cornflowerblue",main="",xlab="methylation values")
 ```
 
-#figure(image("../figures/readMethAge-1.png", width: 60.0%),
+#figure(image("../figures/readMethAge-1.svg", width: 60.0%),
   caption: [     用于年龄预测的训练集中甲基化值的直方图。   ]
 )
 <fig-readMethAge>
@@ -1195,7 +1197,7 @@ plot(ameth$Age,(rfregFit$finalModel$predictions-ameth$Age),
 abline(h=0,col="red4",lty=2)
 ```
 
-#figure(image("../figures/predictAge-1.png", width: 80.0%),
+#figure(image("../figures/predictAge-1.svg", width: 80.0%),
   caption: [     观测年龄与预测年龄（左图）。残差图显示对于年龄较大的人误差会增大（右图）。   ]
 )
 <fig-predictAge>

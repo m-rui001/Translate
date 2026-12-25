@@ -21,7 +21,7 @@
 // 画布单位长度 L（cm）= 原图一个键长（22 px ≈ 0.33 cm）；
 // smiles-cetz 在外部 canvas 中键长恒为 1 个画布单位，故把画布单位设为
 // 目标键长，再用 P() 把原图像素坐标换算为“画布单位”。
-#let L = 0.33
+#let L = 0.368
 #let P(x, y) = (x * u / L, -y * u / L)
 
 // 键长：原图锯齿键长约 22 px → 22·u ≈ 0.33 cm
@@ -41,10 +41,10 @@
   // --- 反应物：1-十二烯 C=CCCCCCCCCCC（末端 C=C 在右端） ---
   smiles-cetz(
     "C=CCCCCCCCCCC",
-    origin: P(126, 64), color: false, scale: mol-scale, font-size: mol-font,
+    origin: P(129, 64), color: false, scale: mol-scale, font-size: mol-font,
     bond-stroke: 1pt, mirror: "horizontal",
   )
-  label(125.5, 98, [1-dodecene])
+  label(125.5, 98, [1-十二烯])
 
   // --- 反应箭头 ---
   draw.line(P(257, 67.5), P(393, 67.5), stroke: stroke(paint: c-ink, thickness: 1.1pt))
@@ -61,11 +61,11 @@
   // --- 产物 1：十三醛 CH3(CH2)11-CHO（醛基在右端，O 朝右上） ---
   smiles-cetz(
     "CCCCCCCCCCCCC=O",
-    origin: P(573, 60), color: false, scale: mol-scale, font-size: mol-font,
+    origin: P(562, 60), color: false, scale: mol-scale, font-size: mol-font,
     bond-stroke: 1pt,
   )
-  label(561, 98, [tridecanal])
-  label(561, 119, [Y = 60%])
+  label(550, 98, [十三醛])
+  label(550, 119, [Y = 60%])
 
   // --- 加号 ---
   draw.content(P(730, 63), text(size: 12pt, fill: c-ink)[+], anchor: "center")
@@ -73,8 +73,8 @@
   // --- 产物 2：2-甲基十二醛 CH3(CH2)9-CH(CH3)-CHO（CHO 朝上、甲基朝右下） ---
   smiles-cetz(
     "CCCCCCCCCCC(C=O)C",
-    origin: P(882, 56), color: false, scale: mol-scale, font-size: mol-font,
+    origin: P(876, 56), color: false, scale: mol-scale, font-size: mol-font,
     bond-stroke: 1pt,
   )
-  label(866, 100, [branched aldehyde])
+  label(866, 100, [支链醛])
 })

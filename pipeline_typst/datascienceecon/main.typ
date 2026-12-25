@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 经济学与金融学的数据科学：方法论与应用
 // 原书：Data Science for Economics and Finance: Methodologies and Applications

@@ -191,8 +191,8 @@
   draw.content(P(183, 30), text(size: 13pt)[σ], anchor: "center")
   down-arrow(210, 19, 47)
   // 中上部：60% surface coverage（两行）
-  draw.content(P(313, 20), text(size: 9.5pt)[60% surface], anchor: "center")
-  draw.content(P(326, 37), text(size: 9.5pt)[coverage], anchor: "center")
+  draw.content(P(313, 20), text(size: 9.5pt)[60%表面], anchor: "center")
+  draw.content(P(326, 37), text(size: 9.5pt)[覆盖范围], anchor: "center")
   // 第二组：→ σ ↓
   right-arrow(464, 510, 30)
   draw.content(P(530, 30), text(size: 13pt)[σ], anchor: "center")
@@ -201,10 +201,10 @@
   draw.content(P(686, 47), text(size: 10pt)[cmc], anchor: "center")
 
   // --- 右侧相名称（两行一组）---
-  draw.content(P(854, 95), text(size: 11pt)[Hydrophobic], anchor: "west")
-  draw.content(P(854, 120), text(size: 11pt)[phase], anchor: "west")
-  draw.content(P(854, 174), text(size: 11pt)[Hydrophilic], anchor: "west")
-  draw.content(P(854, 199), text(size: 11pt)[phase], anchor: "west")
+  draw.content(P(854, 95), text(size: 11pt)[疏水性], anchor: "west")
+  draw.content(P(854, 120), text(size: 11pt)[相], anchor: "west")
+  draw.content(P(854, 174), text(size: 11pt)[亲水性], anchor: "west")
+  draw.content(P(854, 199), text(size: 11pt)[相], anchor: "west")
 
   // ===================================================================
   // 底部：c0 与三个浓度条件框

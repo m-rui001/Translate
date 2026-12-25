@@ -177,7 +177,7 @@
 
   // 刻度标签
   for n in range(100, 800, step: 100) {
-    draw.content(P(px-of-n(n), 513.5), anchor: "center", text(size: 13pt, fill: c-ink, str(n)))
+    draw.content(P(px-of-n(n), 513.5), anchor: "center", text(size: 8.35pt, fill: c-ink, str(n)))
   }
   let ylabs = (
     (0, [0]), (-2, [-2]), (-4, [-4]), (-6, [-6]), (-8, [-8]),
@@ -187,16 +187,16 @@
     draw.content(
       P(94, y - 3),
       anchor: "east",
-      text(size: 13pt, fill: c-ink)[10#super[#ex]],
+      text(size: 8.35pt, fill: c-ink)[10#super[#ex]],
     )
   }
 
   // 坐标轴标题
-  draw.content(P(423.5, 556), anchor: "center", text(size: 13.5pt, fill: c-ink)[Number of samples [-]])
+  draw.content(P(423.5, 556), anchor: "center", text(size: 8.67pt, fill: c-ink)[Number of samples [-]])
   draw.content(
     P(25, 252.5),
     anchor: "center",
-    box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 13.5pt, style: "italic", fill: c-ink)[MSE (ϕ) [-]])),
+    box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 8.67pt, style: "italic", fill: c-ink)[MSE (ϕ) [-]])),
   )
 
   // ---------------- 三、曲线 ----------------
@@ -219,12 +219,12 @@
   // ---------------- 五、图例 ----------------
   draw.rect(P(465, 27), P(718, 131), radius: 6 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 0.9pt))
   let legend = (
-    (47, c-blue, [Adaptive EC]),
-    (79.5, c-red, [Adaptive peaks]),
+    (47, c-blue, [自适应EC]),
+    (79.5, c-red, [自适应峰值]),
     (111.5, c-green, [LHS]),
   )
   for (ly, col, lab) in legend {
     draw.line(P(470, ly), P(528, ly), stroke: stroke(paint: col, thickness: 1.6pt))
-    draw.content(P(538, ly), anchor: "west", text(size: 13pt, fill: c-ink, lab))
+    draw.content(P(538, ly), anchor: "west", text(size: 8.35pt, fill: c-ink, lab))
   }
 })

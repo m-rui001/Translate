@@ -393,7 +393,7 @@ $ Q_2 approx a^(-1) (m/n) 1/2 R_"⊙"^(p+1) rho_c^q [(4 pi mu G)/(15 N_A k) rho_
 
 #eqn("3.53")[$ phi_11 = phi("pp") = (N_11)/(4 pi ("AU")^2) = (1)/(2 ("AU")^2) integral_0^(R_"⊙") upright(d)r r^2 n_1 n_1 < sigma v >_11 $]
 
-#eqn("3.54")[$ phi_71 = phi(""^7 B e) = (N_34 - N_71)/(4 pi ("AU")^2) = (1)/(("AU")^2) [integral_0^(R_"⊙") upright(d)r r^2 n_3 n_4 < sigma v >_34 - integral_0^(R_"⊙") upright(d)r r^2 n_7 n_1 < sigma v >_71] $]
+#eqn("3.54")[$ phi_71 = phi(""^7 "Be") = (N_34 - N_71)/(4 pi ("AU")^2) = (1)/(("AU")^2) [integral_0^(R_"⊙") upright(d)r r^2 n_3 n_4 < sigma v >_34 - integral_0^(R_"⊙") upright(d)r r^2 n_7 n_1 < sigma v >_71] $]
 
 #eqn("3.55")[$ phi_8 = phi(""^8 B) = (N_71)/(4 pi ("AU")^2) = (1)/(("AU")^2) integral_0^(R_"⊙") upright(d)r r^2 n_7 n_1 < sigma v >_71 $]
 

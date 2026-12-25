@@ -27,8 +27,8 @@ $ξ(s) := ζ(s)Γ_R(s)$，其中
 首先，我们把函数 $ξ(s)$ 本身写成积分。考察 $ξ(s)$ 中的一项，有
 
 #eqn("29.1.3")[$π^(-s/2)Γ(s/2)n^(-s)
-= π^(-s/2)n^(-s) integral_0^infinity e^(-x)x^(s/2) d i f x/x
-= integral_0^infinity e^(-π n^2 u)u^(s/2) d i f u/u$]
+= π^(-s/2)n^(-s) integral_0^infinity e^(-x)x^(s/2) dif x/x
+= integral_0^infinity e^(-π n^2 u)u^(s/2) dif u/u$]
 
 相应地，我们定义 θ 函数
 
@@ -37,17 +37,17 @@ $ξ(s) := ζ(s)Γ_R(s)$，其中
 
 该函数由 Jacobi 研究；它绝对收敛，并在右半平面 $R e u > 0$ 上给出全纯函数。对 $n ge 1$ 求和得到
 
-#eqn("29.1.5")[$ξ(s) = 1/2 integral_0^infinity (Θ(u) - 1)u^(s/2) d i f u/u$]
+#eqn("29.1.5")[$ξ(s) = 1/2 integral_0^infinity (Θ(u) - 1)u^(s/2) dif u/u$]
 
 当 $R e s > 1$ 时该式成立，此时积分收敛（因此我们可以说明交换求和与积分的合法性）。我们很快将重写这个积分，从而把它的定义延拓到除 $s = 0, 1$ 之外的所有 $s in bb(C)$。
 
-设 $f: bb(R) arrow.r bb(C)$ 是一个 Schwartz 函数，即 $f$ 无限可微，且其每阶导数都快速衰减（对所有 $m,n ge 0$，当 $abs(x) arrow.r infinity$ 时均有 $abs(f^((m))(x)) = O(x^(-n))$）。我们将 $f$ 的傅里叶变换 $f^v e e: bb(R) arrow.r bb(C)$ 定义为
+设 $f: bb(R) arrow.r bb(C)$ 是一个 Schwartz 函数，即 $f$ 无限可微，且其每阶导数都快速衰减（对所有 $m,n ge 0$，当 $abs(x) arrow.r infinity$ 时均有 $abs(f^((m))(x)) = O(x^(-n))$）。我们将 $f$ 的傅里叶变换 $f^vee: bb(R) arrow.r bb(C)$ 定义为
 
-#eqn("29.1.6")[$f^v e e(y) = integral_(-infinity)^infinity e^(-2π i x y)f(x) d i f x$]
+#eqn("29.1.6")[$f^vee(y) = integral_(-infinity)^infinity e^(-2π i x y)f(x) dif x$]
 
 #thm("29.1.7", title: [泊松求和])[我们有
 
-#eqn("29.1.8")[$sum_(m=-infinity)^infinity f(m) = sum_(n=-infinity)^infinity f^v e e(n)$]
+#eqn("29.1.8")[$sum_(m=-infinity)^infinity f(m) = sum_(n=-infinity)^infinity f^vee(n)$]
 
 且两边的级数都绝对收敛。]
 
@@ -56,44 +56,44 @@ $g(x) := sum_(m=-infinity)^infinity f(x + m)$。
 则 $g$ 以 1 为周期，因此由傅里叶展开可得
 $g(x) = sum_(n=-infinity)^infinity a_n e^(2π i n x)$，其中
 
-$ a_n := integral_0^1 g(x)e^(-2π i n x) d i f x
-= integral_0^1 sum_(m=-infinity)^infinity f(x + m)e^(-2π i n x) d i f x $
+$ a_n := integral_0^1 g(x)e^(-2π i n x) dif x
+= integral_0^1 sum_(m=-infinity)^infinity f(x + m)e^(-2π i n x) dif x $
 
-$ = sum_(m=-infinity)^infinity integral_0^1 f(x + m)e^(-2π i n(x+m)) d i f x
-= integral_(-infinity)^infinity f(x)e^(-2π i n x) d i f x
-= f^v e e(n) $。
+$ = sum_(m=-infinity)^infinity integral_0^1 f(x + m)e^(-2π i n(x+m)) dif x
+= integral_(-infinity)^infinity f(x)e^(-2π i n x) dif x
+= f^vee(n) $。
 
 因此
 
 $ sum_(m=-infinity)^infinity f(m) = g(0)
-= sum_(n=-infinity)^infinity f^v e e(n). quad □ $
+= sum_(n=-infinity)^infinity f^vee(n). quad □ $
 
 现在取 $f(x) = e^(-π x^2)$。则 $f$ 是 Schwartz 函数。通过围道积分并利用
-$integral_(-infinity)^infinity e^(-π x^2) d i f x = 1$，我们得到对所有 $y$ 都有
-$f^v e e(y) = f(y)$。对 $u > 0$，令 $f_u(x) := f(u x)$；通过换元可得
-$f_u^v e e(y) = u^(-1) f_(1/u)(y)$。将泊松求和应用于 $f_(sqrt(u))(x)$，得到
+$integral_(-infinity)^infinity e^(-π x^2) dif x = 1$，我们得到对所有 $y$ 都有
+$f^vee(y) = f(y)$。对 $u > 0$，令 $f_u(x) := f(u x)$；通过换元可得
+$f_u^vee(y) = u^(-1) f_(1/u)(y)$。将泊松求和应用于 $f_(sqrt(u))(x)$，得到
 
 #eqn("29.1.9")[$Θ(u) = 1/sqrt(u) Θ(1/u)$]
 
 该式 (29.1.9) 蕴含 $ξ(s)$ 的函数方程 (29.1.2)，如下所示：我们将积分 (29.1.5) 拆分为
 
 $ ξ(s) = -1/s
-+ 1/2 integral_0^1 Θ(u)u^(s/2) d i f u/u
-+ 1/2 integral_1^infinity (Θ(u) - 1)u^(s/2) d i f u/u $
++ 1/2 integral_0^1 Θ(u)u^(s/2) dif u/u
++ 1/2 integral_1^infinity (Θ(u) - 1)u^(s/2) dif u/u $
 
 并作变量替换 $u mapsto 1/u$，得到
 
-$ integral_0^1 Θ(u)u^(s/2) d i f u/u
-= integral_1^infinity Θ(u)u^((1-s)/2) d i f u/u $
+$ integral_0^1 Θ(u)u^(s/2) dif u/u
+= integral_1^infinity Θ(u)u^((1-s)/2) dif u/u $
 
 $ = 2/(s - 1)
-+ integral_1^infinity (Θ(u) - 1)u^((1-s)/2) d i f u/u $。
++ integral_1^infinity (Θ(u) - 1)u^((1-s)/2) dif u/u $。
 
 合并这些式子，我们有
 
 #eqn("29.1.10")[$ξ(s)
 = 1/2 integral_1^infinity (Θ(u) - 1)
-  (u^(s/2) + u^((1-s)/2)) d i f u/u
+  (u^(s/2) + u^((1-s)/2)) dif u/u
 - 1/s - 1/(1 - s)$]
 
 作为 $s in bb(C)$ 上的亚纯函数，这个表达式是合理的；它除 $s = 0,1$ 外全纯，并且右端显然在 $s mapsto 1-s$ 下不变。这就证明了 (29.1.2)。
@@ -121,7 +121,7 @@ $ μ_p(a + E) = μ_p(E) quad "对所有" a in bb(Z)_p 。$
 
 相应地，$μ_p$ 是 $bb(Q)_p$ 上的标准 Haar 测度（见 29.3）。我们将测度归一化为
 
-$ μ_p(bb(Z)_p) = integral_(bb(Z)_p) d i f μ_p(x) = 1 。$
+$ μ_p(bb(Z)_p) = integral_(bb(Z)_p) dif μ_p(x) = 1 。$
 
 由于
 $bb(Z)_p^times = bb(Z)_p setminus p bb(Z)_p$，且
@@ -132,7 +132,7 @@ $bb(Z)_p = union_(a=0)^(p-1)(a + p bb(Z)_p)$，
 
 类似地，我们在 $bb(Q)_p^times$ 上定义标准 Haar 测度 $μ_p^times$：
 
-$ d i f μ_p^times(x) := (1 - 1/p)^(-1) d i f μ_p(x)/abs(x)_p 。$
+$ dif μ_p^times(x) := (1 - 1/p)^(-1) dif μ_p(x)/abs(x)_p 。$
 
 该测度在 $x mapsto a x$（其中 $a in bb(Q)_p^times$）下不变，也在替换 $x mapsto x^(-1)$ 下不变；按照我们的归一化方式，有
 
@@ -141,13 +141,13 @@ $ μ_p^times(bb(Z)_p^times)
 
 对于复数 $s in bb(C)$，为了重新得到 $ζ_p(s)$，我们考虑（勒贝格）积分
 
-#eqn("29.2.2")[$integral_(bb(Z)_p setminus {0}) abs(x)_p^s d i f μ_p^times(x)$]
+#eqn("29.2.2")[$integral_(bb(Z)_p setminus {0}) abs(x)_p^s dif μ_p^times(x)$]
 
 乍看之下这有些奇怪，因为积分区域既不是 $bb(Q)_p^times$ 的子群，也不是类似的对象。然而它确实可行！对每个非零的
 $x in bb(Z)_p setminus {0}$，我们都可以写成
 $x = p^e x_0$，其中 $x_0 in bb(Z)_p^times$ 且 $e ge 0$；因此，积分可以写成对层集 $p^e bb(Z)_p^times$ 的求和：
 
-#eqn("29.2.3")[$integral_(bb(Z)_p setminus {0}) abs(x)_p^s d i f μ_p^times(x)
+#eqn("29.2.3")[$integral_(bb(Z)_p setminus {0}) abs(x)_p^s dif μ_p^times(x)
 = sum_(e=0)^infinity p^(-e s) μ_p^times(bb(Z)_p^times)
 = (1 - p^(-s))^(-1)
 = ζ_p(s)$]
@@ -155,18 +155,18 @@ $x = p^e x_0$，其中 $x_0 in bb(Z)_p^times$ 且 $e ge 0$；因此，积分可�
 更常见的写法是将其重写为对 $bb(Q)_p^times$ 的积分。令 $Ψ_p$ 为
 $bb(Z)_p setminus {0}$ 的示性函数，则
 
-#eqn("29.2.4")[$integral_(bb(Z)_p setminus {0}) abs(x)_p^s d i f μ_p^times(x)
-= integral_(bb(Q)_p^times) abs(x)_p^s Ψ_p(x) d i f μ_p^times(x)$]
+#eqn("29.2.4")[$integral_(bb(Z)_p setminus {0}) abs(x)_p^s dif μ_p^times(x)
+= integral_(bb(Q)_p^times) abs(x)_p^s Ψ_p(x) dif μ_p^times(x)$]
 
 类似地，我们在 $bb(R)$ 上定义测度 $μ_infinity$ 为
-$d i f x/abs(x)$，并为匹配 (29.1.1) 而定义
+$dif x/abs(x)$，并为匹配 (29.1.1) 而定义
 $Ψ_infinity(x) = e^(-π x^2)$。将这些放在一起，在伊代尔群
 $bb(A_Q)^times$ 上定义乘积测度
 $μ^times = product_v μ_v^times$，函数
 $Ψ(x) = product_v Ψ_v(x_v)$，以及绝对值
 $norm(x) = product_v abs(x_v)_v$（由乘积公式可知，该绝对值在 $bb(Q)^times$ 上为平凡的）。于是我们将 ζ 函数重新包装成一个阿代尔积分：
 
-#eqn("29.2.5")[$ξ(s) = integral_(bb(A_Q)^times) norm(x)^s Ψ(x) d i f μ^times(x)$]
+#eqn("29.2.5")[$ξ(s) = integral_(bb(A_Q)^times) norm(x)^s Ψ(x) dif μ^times(x)$]
 
 这实在很漂亮！
 
@@ -243,32 +243,32 @@ $
 
 若 $E$ 是可测集，则 $E$ 的示性函数 $1_E$（在 $E$ 上等于 $1$，在外部等于 $0$）的积分定义为
 $
-  integral_G 1_E(x) d i f mu(x) := mu(E) = integral_E d i f mu(x).
+  integral_G 1_E(x) dif mu(x) := mu(E) = integral_E dif mu(x).
 $（29.3.11）
 
 阶梯函数是可测集的示性函数的有限个 $bb(C)$-线性组合；我们利用 (29.3.11) 通过线性性定义阶梯函数的积分。
 
 若 $f$ 可测且非负，则定义
 $
-  integral_G f(x) d i f mu(x)
-  := sup { integral_G g(x) d i f mu(x) : g "为非负阶梯函数""，""且对于所有" x in G "都有" g(x) le f(x) }"，"
+  integral_G f(x) dif mu(x)
+  := sup { integral_G g(x) dif mu(x) : g "为非负阶梯函数""，""且对于所有" x in G "都有" g(x) le f(x) }"，"
 $
 并称 $f$ 可积，如果
 $
-  integral_G f(x) d i f mu(x) < infinity.
+  integral_G f(x) dif mu(x) < infinity.
 $
 
 若 $f$ 是实函数，则称 $f$ 可积，如果 $f^+ := max(f, 0)$ 与 $f^- := -min(f, 0)$ 都可积。若 $f$ 是实函数且可积，则定义
 $
-  integral_G f(x) d i f mu(x)
-  := integral_G f^+(x) d i f mu(x) - integral_G f^-(x) d i f mu(x).
+  integral_G f(x) dif mu(x)
+  := integral_G f^+(x) dif mu(x) - integral_G f^-(x) dif mu(x).
 $（29.3.12）
 
 最后，一般的 $f$ 在 $R e f$ 与 $I m f$ 都可积时称为可积；此时定义
 $
-  integral_G f(x) d i f mu(x)
-  := integral_G R e f(x) d i f mu(x)
-   + i integral_G I m f(x) d i f mu(x).
+  integral_G f(x) dif mu(x)
+  := integral_G R e f(x) dif mu(x)
+   + i integral_G I m f(x) dif mu(x).
 $
 
 *29.3.13.* 设 $H$ 是另一个 Hausdorff、局部紧、第二可数的拓扑群，且 $phi : G arrow.r H$ 是连续满射，核为 $N := ker phi$。于是有正合列
@@ -278,8 +278,8 @@ $
 
 称 $G$、$N$、$H$ 上的左 Haar 测度彼此相容，如果对于所有可积函数 $f : G arrow.r bb(C)$，都有
 $
-  integral_G f(x) d i f mu(x)
-  = integral_H integral_N f(z y) d i f mu(z) d i f mu(phi(y)).
+  integral_G f(x) dif mu(x)
+  = integral_H integral_N f(z y) dif mu(z) dif mu(phi(y)).
 $（29.3.14）
 
 给定其中两项上的测度，存在唯一的、与之相容的第三项测度——但要注意，这个测度取决于正合列（习题 29.7）。
@@ -299,9 +299,9 @@ $（29.4.2）
 
 特别地，对于 $G$ 上所有可积函数 $f$，都有
 $
-  integral_G f(x) d i f mu(x)
-  = integral_G f(phi(x)) d i f mu(phi(x))
-  = norm(phi) integral_G f(phi(x)) d i f mu(x).
+  integral_G f(x) dif mu(x)
+  = integral_G f(phi(x)) dif mu(phi(x))
+  = norm(phi) integral_G f(phi(x)) dif mu(x).
 $（29.4.3）
 
 #defn("29.4.4")[**定义 29.4.4.** $phi in "Aut"(G)$ 的模是由 (29.4.2) 定义的 $norm(phi) in bb(R)_(>0)$。]
@@ -349,25 +349,25 @@ $
 $
 其中把 $A$ 看作加法群。令
 $
-  A^v e e := "Hom"(A, C_1)
+  A^vee := "Hom"(A, C_1)
 $
-为 $A$ 的酉特征标群，群运算为逐点乘法，并在 $A^v e e$ 上赋予紧开拓扑（将其视为所有连续映射 $A arrow.r C_1$ 所成集合的闭子集）。
+为 $A$ 的酉特征标群，群运算为逐点乘法，并在 $A^vee$ 上赋予紧开拓扑（将其视为所有连续映射 $A arrow.r C_1$ 所成集合的闭子集）。
 
 #rem("29.4.11")[**注 29.4.11.** 我们保留“特征标”一词，用于表示到 $K^times$ 的连续群同态 $A arrow.r K^times$，其中 $K$ 是特征标的取值域。这个概念对任意域 $K$ 都有意义。有些作者将酉特征标直接称为特征标，而将我们这里的特征标称为拟特征标。]
 
-现在假设存在 $psi in A^v e e$，使映射
+现在假设存在 $psi in A^vee$，使映射
 $
-A arrow.r A^v e e, quad x mapsto (y mapsto psi(x y))
+A arrow.r A^vee, quad x mapsto (y mapsto psi(x y))
 $
 是拓扑群同构。（这是关于 $A$ 的一个假设，并且可能依赖于某种选择；在下面考虑的情形中，我们将确定一个标准的此类 $psi$。）
 
 #defn("29.4.12")[对于连续可积函数 $f: A arrow.r bb(C)$，$f$（相对于 $psi, mu$）的傅里叶变换是函数
 $
-f^v e e: A arrow.r bb(C), quad f^v e e(x) = integral_A f(y) psi(x y) d mu(y).
+f^vee: A arrow.r bb(C), quad f^vee(x) = integral_A f(y) psi(x y) d mu(y).
 $]
 
-#thm("29.4.13", title: [傅里叶反演])[存在唯一的 Haar 测度 $tau$（依赖于 $psi$），使得对任意连续可积函数 $f: A arrow.r bb(C)$，只要 $f^v e e$（相对于 $tau$ 定义）连续且可积，就有
-#eqn("29.4.14")[$f(x) = integral_A f^v e e(y) psi(x y) d tau(y).$]]
+#thm("29.4.13", title: [傅里叶反演])[存在唯一的 Haar 测度 $tau$（依赖于 $psi$），使得对任意连续可积函数 $f: A arrow.r bb(C)$，只要 $f^vee$（相对于 $tau$ 定义）连续且可积，就有
+#eqn("29.4.14")[$f(x) = integral_A f^vee(y) psi(x y) d tau(y).$]]
 
 *证明.* 本定理的证明超出本教材的范围，我们将其作为黑箱使用；参见例如 Deitmar–Echterhoff [DE2009, Theorem 3.5.8] 或 Folland [Fol95, Theorems 4.32–4.33]。□
 
@@ -391,8 +391,8 @@ $
 d x &= d x && "当" x in bb(R);
 d z &= 2 d x d y && "当" z = x + y i in bb(C);
 d alpha &= 4 d t d x d y d z && "当" alpha = t + x i + y j + z k in bb(H);
-d alpha &= p r o d_(i,j) d x_(i,j) && "当" alpha = (x_(i,j))_(i,j) in op("Mat")_n(bb(R));
-d alpha &= 2^(n^2) p r o d_(i,j) d x_(i,j) d y_(i,j) && "当" alpha = (x_(i,j) + y_(i,j) i)_(i,j) in op("Mat")_n(bb(C)).
+d alpha &= product_(i,j) d x_(i,j) && "当" alpha = (x_(i,j))_(i,j) in op("Mat")_n(bb(R));
+d alpha &= 2^(n^2) product_(i,j) d x_(i,j) d y_(i,j) && "当" alpha = (x_(i,j) + y_(i,j) i)_(i,j) in op("Mat")_n(bb(C)).
 $
 并且：
 $
@@ -415,7 +415,7 @@ $
 
 标准傅里叶分析中的一个基本结果（推广了 $B = bb(R), bb(C)$ 的情形，并且可用相同方式由这些情形推出）是以下命题。
 
-#prop("29.5.7")[标准酉特征诱导出拓扑群同构 $B arrow.r B^v e e$，且 29.5.1 中定义的测度 $mu$ 是自对偶的（相对于 $psi$）。]
+#prop("29.5.7")[标准酉特征诱导出拓扑群同构 $B arrow.r B^vee$，且 29.5.1 中定义的测度 $mu$ 是自对偶的（相对于 $psi$）。]
 
 鉴于命题 29.5.7，我们也将上文定义的测度记作 $tau = mu$。
 
@@ -452,7 +452,7 @@ $
 
 函数 $f: B arrow.r bb(C)$ 称为 Schwartz（–Bruhat）函数，如果 $f$ 无限次可微，且 $f$ 的每个偏导数都快速衰减。]
 
-*29.5.11.* 令 $s t a r: B arrow.r B$ 为 $B$ 上的共轭转置对合（见 8.4.3）。对 $alpha in B$，令 $Q(alpha) := op("trd")(alpha alpha^*)$。计算可得
+*29.5.11.* 令 $star: B arrow.r B$ 为 $B$ 上的共轭转置对合（见 8.4.3）。对 $alpha in B$，令 $Q(alpha) := op("trd")(alpha alpha^*)$。计算可得
 #eqn("29.5.12")[$Q(x) &= x^2 && "当" x in bb(R);
 Q(z) &= 2 |z|^2 = 2(x^2 + y^2) && "当" z = x + y i in bb(C);
 Q(alpha) &= 2 op("nrd")(alpha) && "当" alpha in bb(H);
@@ -573,16 +573,16 @@ $ tau := |"disc"(R)|^(1/2) mu = N("disc"(R))^(-1/2) mu$
 $integral_F psi(y z) d mu(y)
 = mu({ y in F : psi(y z) = 1 })
 = mu({ y in F : "Tr"_(F / QQ_p)(y z) in ZZ_p })$，
-所以 (29.6.11) 等于 $mu(R^s h a r p)$，其中
-$R^s h a r p = "codiff"(R) = { x in F : "Tr"_(F / QQ_p)(x R) in ZZ_p }$。
+所以 (29.6.11) 等于 $mu(R^sharp)$，其中
+$R^sharp = "codiff"(R) = { x in F : "Tr"_(F / QQ_p)(x R) in ZZ_p }$。
 
-设 $x_i$ 是 $R$ 的一个 $ZZ_p$-基，而 $x_i^s h a r p$ 是对偶基，从而给出 $R^s h a r p$ 的一个 $ZZ_p$-基。由引理 15.6.17，
-$"disc"(R) = [R^s h a r p : R]_(ZZ_p)$，
+设 $x_i$ 是 $R$ 的一个 $ZZ_p$-基，而 $x_i^sharp$ 是对偶基，从而给出 $R^sharp$ 的一个 $ZZ_p$-基。由引理 15.6.17，
+$"disc"(R) = [R^sharp : R]_(ZZ_p)$，
 因此，由于 $mu(R) = 1$，我们有
-$mu(R^s h a r p) = |"disc"(R)|^(-1)$。
+$mu(R^sharp) = |"disc"(R)|^(-1)$。
 
 于是
-$ tau = mu(R^s h a r p)^(-1/2) mu = |"disc"(R)|^(1/2) mu$
+$ tau = mu(R^sharp)^(-1/2) mu = |"disc"(R)|^(1/2) mu$
 是自对偶的。□
 
 = 29.7　局部 ζ 函数：非阿基米德情形
@@ -679,53 +679,53 @@ cases(
 )
 $
 
-(c) "若" $B tilde.eq M_n(F)$"，""则当" $Re(s) > 1 - 1/n$ "时""，"$zeta_B(s)$ "收敛""，""并且"
+(c) 若 $B tilde.eq M_n(F)$，则当 $Re(s) > 1 - 1/n$ 时，$zeta_B(s)$ 收敛，并且
 $ zeta_B(s) = sum_(i=0)^(n-1) zeta_F(n s - i). $
 ]
 
-*"证明".* "先证" (a)"。""对于" $e ge 0$"，""在" $O / O^times$ "中选取约化范数为" $p^e$ "的" $a_(p^e) = a_(p^e)(O)$ "个类的代表元""。""每个元素" $alpha in O intersection B^times$ "都可以写成某个代表元与" $O^times$ "中元素的乘积""；""由于" $norm(alpha) = abs(nrd(alpha))^n$"，""我们有"
+*证明.* 先证 (a)。对于 $e ge 0$，在 $O / O^times$ 中选取约化范数为 $p^e$ 的 $a_(p^e) = a_(p^e)(O)$ 个类的代表元。每个元素 $alpha in O intersection B^times$ 都可以写成某个代表元与 $O^times$ 中元素的乘积；由于 $norm(alpha) = abs(nrd(alpha))^n$，我们有
 #eqn("29.7.18")[$Z_B(s)
 = integral_(O intersection B^times) norm(alpha)^s dif tau^times(alpha)
 = tau^times(O^times) sum_(e=0)^infinity a_(p^e) / q^(e s)
 = tau^times(O^times) zeta_B(s).$]
-"这就证明了所述结论""。""对于" (b) "与" (c)"，""我们已经在习题" 26.12 "中给出了" $B = M_n(F)$ "时" $a_(p^e)$ "的公式""，""并在推论" 26.4.7 "中给出了" $B$ "为四元数代数时的公式"（"该公式无需改变即可推广到函数域情形"）"。""当然""，""这些恒等式只在各自的收敛域内成立""；""而对于" $zeta_F(s) = (1 - q^(-s))^(-1)$"，""收敛域是" $Re(s) > 0$"，""因此得到其余结论""。"$square$
+这就证明了所述结论。对于 (b) 与 (c)，我们已经在习题 26.12 中给出了 $B = M_n(F)$ 时 $a_(p^e)$ 的公式，并在推论 26.4.7 中给出了 $B$ 为四元数代数时的公式（该公式无需改变即可推广到函数域情形）。当然，这些恒等式只在各自的收敛域内成立；而对于 $zeta_F(s) = (1 - q^(-s))^(-1)$，收敛域是 $Re(s) > 0$，因此得到其余结论。$square$
 
-"在证明函数方程时""，""我们将需要以下命题""；""回忆对偶性"（"第" 15.6 "节"）"。"
+在证明函数方程时，我们将需要以下命题；回忆对偶性（第 15.6 节）。
 
 #prop("29.7.19")[
-"设" $Psi$ "为" $O$ "的特征函数""，""则"
+设 $Psi$ 为 $O$ 的特征函数，则
 $
 Psi^vee(alpha) =
 cases(
-  tau(O) = D(B)^(-1/2) & "若" alpha in O^s h a r p "；",
+  tau(O) = D(B)^(-1/2) & "若" alpha in O^sharp "；",
   0 & "否则"。
 )
 $
 
-"此外""，"
+此外，
 #eqn("29.7.20")[$Z_(Psi^vee)_B(s) = D(B)^(s - 1/2) Z_Psi_B(s).$]
 ]
 
-*"证明".* "对于第一个陈述""，""根据定义有"
+*证明.* 对于第一个陈述，根据定义有
 $ Psi^vee(alpha) = integral_O psi(alpha beta) dif tau(beta). $
 
-"若" $alpha in O^sharp$"，""则对于所有" $beta in O$ "都有" $psi(alpha beta) = 1$"，""从而"
+若 $alpha in O^sharp$，则对于所有 $beta in O$ 都有 $psi(alpha beta) = 1$，从而
 $ Psi^vee(alpha) = tau(O) = D(B)^(-1/2) mu(O) = D(B)^(-1/2). $
 
-"否则""，"$alpha notin O^sharp$"，""由特征标理论可知" $Psi^vee(alpha) = 0$"。"
+否则，$alpha notin O^sharp$，由特征标理论可知 $Psi^vee(alpha) = 0$。
 
-"由于" $O$ "是极大序""，""我们有" $O^sharp = O delta$"，""其中" $delta in B^times$ "且" $norm(delta) = D(B)$"。""因此"
+由于 $O$ 是极大序，我们有 $O^sharp = O delta$，其中 $delta in B^times$ 且 $norm(delta) = D(B)$。因此
 #eqn("29.7.21")[$Z_(Psi^vee)_B(s)
 = D(B)^(-1/2) integral_(O^sharp intersection B^times) norm(alpha)^s dif tau^times(alpha)
 = D(B)^(-1/2) integral_(O intersection B^times) norm(alpha delta)^s dif tau^times(alpha)
 = D(B)^(s - 1/2) integral_(O intersection B^times) norm(alpha)^s dif tau^times(alpha)
 = D(B)^(s - 1/2) Z_Psi_B(s),$]
-"这就证明了第二个陈述""。"$square$
+这就证明了第二个陈述。$square$
 
-"我们以一些希望能够说明测度的计算结束本节""。"
+我们以一些希望能够说明测度的计算结束本节。
 
 #lem("29.7.22")[
-"设" $B$ "是" $F$ "上的四元数代数""，""则"
+设 $B$ 是 $F$ 上的四元数代数，则
 #eqn("29.7.23")[$mu^times(O^times) =
 cases(
   1 + 1/q & "若" B "是除环；",
@@ -733,7 +733,7 @@ cases(
 )$]
 ]
 
-*"证明".* "若" $B$ "是除环""，""则" $O$ "是赋值环""；""令" $J subset.eq O$ "为极大理想""，""则" $O / J tilde.eq bb(F)_(q^2)$"，""因而" $mu(J) = 1/q^2$"，""于是"
+*证明.* 若 $B$ 是除环，则 $O$ 是赋值环；令 $J subset.eq O$ 为极大理想，则 $O / J tilde.eq bb(F)_(q^2)$，因而 $mu(J) = 1/q^2$，于是
 $
 mu^times(O^times)
 = (1 - 1/q)^(-1) (mu(O) - mu(J))
@@ -741,11 +741,11 @@ mu^times(O^times)
 = 1 + 1/q.
 $
 
-"类似地""，""若" $B tilde.eq M_2(F)$"，""则" $O tilde.eq M_2(R)$"。""由正合列"
+类似地，若 $B tilde.eq M_2(F)$，则 $O tilde.eq M_2(R)$。由正合列
 $ 1 arrow.r 1 + frak(p) M_2(R) arrow.r GL_2(R) arrow.r GL_2(k) arrow.r 1 $
-"其中" $k = R / frak(p)$"，""我们计算得到"
+其中 $k = R / frak(p)$，我们计算得到
 $ mu(1 + frak(p) M_2(R)) = mu(frak(p) M_2(R)) = 1/q^4 $
-"以及"
+以及
 $
 mu^times(GL_2(R))
 = (1 - 1/q)^(-1) mu(1 + frak(p) O) \# GL_2(k)
@@ -754,9 +754,9 @@ mu^times(GL_2(R))
 $
 $ square$
 
-*29.7.24.* "设" $B$ "是四元数代数""。""约化范数给出正合列"
+*29.7.24.* 设 $B$ 是四元数代数。约化范数给出正合列
 $ 1 arrow.r O^1 arrow.r O^times arrow.r^(nrd) R^times arrow.r 1 $
-"因此""，""在" $O^1$ "上诱导出一个相容的测度" $tau^1$"。""于是"
+因此，在 $O^1$ 上诱导出一个相容的测度 $tau^1$。于是
 $
 tau^1(O^1)
 = tau^times(O^times) / tau^times(R^times)
@@ -771,38 +771,38 @@ cases(
   1 - 1/q^2 & 若 B tilde.eq M_2(F) "。"
 )$]
 
-= "第"29"章"　"伊代尔" ζ "函数"
+= 第29章　伊代尔 ζ 函数
 
-== 29.8　"伊代尔" ζ "函数"
+== 29.8　伊代尔 ζ 函数
 
-"在本节中""，""我们将在伊代尔背景下定义"（"整体"）ζ "函数""。""设" $F$ "是整体域""，"$B$ "是" $F$ "上的中心单代数""。"
+在本节中，我们将在伊代尔背景下定义（整体）ζ 函数。设 $F$ 是整体域，$B$ 是 $F$ 上的中心单代数。
 
-"我们首先定义经典" ζ "函数""，""然后再将其推广为伊代尔" ζ "函数""。""定义"
-#eqn("29.8.1")[$zeta_B(s) := product_(v not| infinity) zeta_(B_v)(s),$]
-"其中乘积遍历所有非阿基米德位""，"$zeta_(B_v)(s)$ "是在" 29.7.16 "中定义的局部" ζ "函数""。""我们已经在第" 25 "章和第" 26 "章中研究了数域上的这些"（"整体"）ζ "函数""。"
+我们首先定义经典 ζ 函数，然后再将其推广为伊代尔 ζ 函数。定义
+#eqn("29.8.1")[$zeta_B(s) := product_(v nmid infinity) zeta_(B_v)(s),$]
+其中乘积遍历所有非阿基米德位，$zeta_(B_v)(s)$ 是在 29.7.16 中定义的局部 ζ 函数。我们已经在第 25 章和第 26 章中研究了数域上的这些（整体）ζ 函数。
 
 #ex("29.8.2")[
-"由引理" 29.7.17(c)"，""我们有"
+由引理 29.7.17(c)，我们有
 $ zeta_(M_n(F))(s) = sum_(i=0)^(n-1) zeta_F(n s - i). $
 ]
 
-"基于这一点""，""我们按照乘积测度与特征标""，""将伊代尔" ζ "函数构造为局部" ζ "函数的乘积""，""具体如下""。"
+基于这一点，我们按照乘积测度与特征标，将伊代尔 ζ 函数构造为局部 ζ 函数的乘积，具体如下。
 
-*29.8.3.* "对于" $v in P l(F)$"，""我们在" 29.5.1 "中为阿基米德位""、""在" 29.7.1 "中为非阿基米德位定义了" $B_v$ "上的测度" $mu_v$"。""我们在" $B$ "上定义测度"
+*29.8.3.* 对于 $v in P l(F)$，我们在 29.5.1 中为阿基米德位、在 29.7.1 中为非阿基米德位定义了 $B_v$ 上的测度 $mu_v$。我们在 $B$ 上定义测度
 $ mu := product_v mu_v $
-"为乘积测度"（"定义在受限直积上"）"。""特别地""，""对于位的每个适格集合" $S subset.eq P l(F)$ "以及" $B$ "中的每个" $R(S)$-"序""，""测度" $mu$ "限制为"
+为乘积测度（定义在受限直积上）。特别地，对于位的每个适格集合 $S subset.eq P l(F)$ 以及 $B$ 中的每个 $R(S)$-序，测度 $mu$ 限制为
 $ product_(v in S) B_v times product_(v notin S) O_v $
-"上的"（"收敛的"）"乘积测度""；""这唯一地定义了" $B$ "上的一个" H a a r "测度" $mu$"。"
+上的（收敛的）乘积测度；这唯一地定义了 $B$ 上的一个 Haar 测度 $mu$。
 
 #defn("29.8.4")[
-$B$ "的绝对判别式" $D(B)$ "定义为所有非阿基米德位处局部绝对判别式的乘积""："
-$ D(B) := product_(v not| infinity) D(B_v). $
+$B$ 的绝对判别式 $D(B)$ 定义为所有非阿基米德位处局部绝对判别式的乘积：
+$ D(B) := product_(v nmid infinity) D(B_v). $
 
-"绝对判别式定义良好""，""因为除有限多个" $v$ "以外都有" $D(B_v) = 1$"。"
+绝对判别式定义良好，因为除有限多个 $v$ 以外都有 $D(B_v) = 1$。
 ]
 
 #ex("29.8.5")[
-"若" $F$ "是数域""，""令" $d_F in bb(Z)$ "为" $F$ "的判别式""。""将" 29.7.6 "中的因子相乘""，""若" $B$ "是四元数代数""，""我们得到"
+若 $F$ 是数域，令 $d_F in bb(Z)$ 为 $F$ 的判别式。将 29.7.6 中的因子相乘，若 $B$ 是四元数代数，我们得到
 $
 D(B)
 = product_(frak(p) in Ram(B)) N(frak(p))^2 times
@@ -811,293 +811,293 @@ cases(
   1 & "若" F "是函数域。"
 )
 $
-"其中乘积遍历所有非阿基米德分歧位""。"
+其中乘积遍历所有非阿基米德分歧位。
 ]
 
-*29.8.6.* "鉴于命题" 29.7.7"，""我们在" $B$ "上定义" T a m a g a w a "测度"
+*29.8.6.* 鉴于命题 29.7.7，我们在 $B$ 上定义 Tamagawa 测度
 #eqn("29.8.7")[$tau := D(B)^(-1/2) mu = product_v tau_v,$]
-"其中""，""当" $v$ "为阿基米德位时" $tau_v = mu_v$"，""当" $v$ "为非阿基米德位时""，"$tau_v = D(B_v)^(-1/2) mu_v$"，""后者在" (29.7.8) "中定义""。"
+其中，当 $v$ 为阿基米德位时 $tau_v = mu_v$，当 $v$ 为非阿基米德位时，$tau_v = D(B_v)^(-1/2) mu_v$，后者在 (29.7.8) 中定义。
 
 #rem("29.8.8")[
-T a m a g a w a "测度有一个与局部规范化无关的内在定义" [W e i l 82, C h a p t e r I I]"。""除其他方面之外""，""这一内在定义对于推广是重要的"（"推广范围相当广""，""见注" 29.11.9）"。""然而""，""要展开各种定义并验证" T a m a g a w a "测度的一般概念归结为上述定义""，""并非易事""。""我们将在以下的刻画" 29.8.12 "中止步于此""。"
+Tamagawa 测度有一个与局部规范化无关的内在定义 [Weil 82, C h a p t e r I I]。除其他方面之外，这一内在定义对于推广是重要的（推广范围相当广，见注 29.11.9）。然而，要展开各种定义并验证 Tamagawa 测度的一般概念归结为上述定义，并非易事。我们将在以下的刻画 29.8.12 中止步于此。
 ]
 
-*29.8.9.* "若" $F$ "是数域""，""我们在" $B$ "上定义乘积特征标"
+*29.8.9.* 若 $F$ 是数域，我们在 $B$ 上定义乘积特征标
 $ psi := product_v psi_v. $
 
-"若" $F$ "是函数域""，""我们如下协调局部特征标""：""令"
+若 $F$ 是函数域，我们如下协调局部特征标：令
 $ omega in Omega_(F / bb(F)_q) $
-"为一个非零亚纯" 1-"形式""；""对于位" $v in P l(F)$"，""令"
+为一个非零亚纯 1-形式；对于位 $v in P l(F)$，令
 $ psi_v(alpha) = exp(2 pi i chevron.l trd(alpha) omega / d t_v chevron.r_(F_v)) $
-"其中" $t_v$ "是" $t$ "处的一个均匀化元""；""我们再次定义"
+其中 $t_v$ 是 $t$ 处的一个均匀化元；我们再次定义
 $ psi := product_v psi_v. $
 
-"在两种情况下""，""对于所有" $alpha, beta in B$"，""都有"
-$ psi(alpha beta) = psi(beta alpha) $"，"
-"因为对所有" $v$"，"$psi_v$ "都具有这一性质""。"
+在两种情况下，对于所有 $alpha, beta in B$，都有
+$ psi(alpha beta) = psi(beta alpha) $，
+因为对所有 $v$，$psi_v$ 都具有这一性质。
 
-"在所有情况下""，""我们定义函数"
-$ Phi := product_v Phi_v $"，"
-"其中""，""当" $v$ "为非阿基米德位时""，"$Phi_v$ "是极大序" $O_v$ "的特征函数""；""当" $v$ "为阿基米德位时""，"$Phi_v$ "是标准函数"（"定义" 29.5.13）"。"
+在所有情况下，我们定义函数
+$ Phi := product_v Phi_v $，
+其中，当 $v$ 为非阿基米德位时，$Phi_v$ 是极大序 $O_v$ 的特征函数；当 $v$ 为阿基米德位时，$Phi_v$ 是标准函数（定义 29.5.13）。
 
 #prop("29.8.10")[
-"乘积特征标" $psi$ "具有以下性质""。"
+乘积特征标 $psi$ 具有以下性质。
 
-(a) "映射"
+(a) 映射
 #eqn("29.8.11")[$B arrow.r B^vee tilde.eq B^vee, quad
 alpha mapsto (beta mapsto psi(alpha beta))$]
-"是拓扑群的同构""。"
+是拓扑群的同构。
 
-(b) $B$ "在" (29.8.11) "下的像""，""是在" $B$ "上恒等为" $1$ "的酉特征标所成的群""。"
+(b) $B$ 在 (29.8.11) 下的像，是在 $B$ 上恒等为 $1$ 的酉特征标所成的群。
 
-(c) "乘积测度" $tau$ "关于" $psi$ "是自对偶的""。"
+(c) 乘积测度 $tau$ 关于 $psi$ 是自对偶的。
 ]
 
-*"证明略述".* "在数域情形中""，""该陈述由局部版本与乘积公式推出""；""在函数域情形中""，""同样可得""，""并归结为留数之和为零这一事实""。"$square$
+*证明略述.* 在数域情形中，该陈述由局部版本与乘积公式推出；在函数域情形中，同样可得，并归结为留数之和为零这一事实。$square$
 
-*29.8.12.* "坦川量" $tau$ "也因此被刻画为" $B$ "上关于与标准特征标相联系的傅里叶变换自对偶的唯一" H a a r "测度。"
+*29.8.12.* 坦川量 $tau$ 也因此被刻画为 $B$ 上关于与标准特征标相联系的傅里叶变换自对偶的唯一 Haar 测度。
 
-*29.8.13.* "现在从加法转向乘法，我们在" $B^times$ "上定义归一化的" H a a r "测度"
-#eqn("29.8.14")[$mu^times = p r o d_v mu^times_v$]
-"其中，当" $v$ "为阿基米德位时，"$mu^times_v$ "在" 29.5.5 "中定义；当" $v$ "为非阿基米德位时，"$mu^times_v$ "在式" (29.7.3) "中定义。最后，我们在" $B^times$ "上定义坦川测度"
-#eqn("29.8.15")[$tau^times := D(B)^(-1/2) mu^times = p r o d_v tau^times_v$]
-"其中，当" $v$ "为阿基米德位时，"$tau^times_v = mu^times_v$"；当" $v$ "为非阿基米德位时，"$tau^times_v = D(B_v)^(-1/2)mu^times_v$"，如式" (29.7.10) "所述。"
+*29.8.13.* 现在从加法转向乘法，我们在 $B^times$ 上定义归一化的 Haar 测度
+#eqn("29.8.14")[$mu^times = product_v mu^times_v$]
+其中，当 $v$ 为阿基米德位时，$mu^times_v$ 在 29.5.5 中定义；当 $v$ 为非阿基米德位时，$mu^times_v$ 在式 (29.7.3) 中定义。最后，我们在 $B^times$ 上定义坦川测度
+#eqn("29.8.15")[$tau^times := D(B)^(-1/2) mu^times = product_v tau^times_v$]
+其中，当 $v$ 为阿基米德位时，$tau^times_v = mu^times_v$；当 $v$ 为非阿基米德位时，$tau^times_v = D(B_v)^(-1/2)mu^times_v$，如式 (29.7.10) 所述。
 
-"现在终于有了测度，我们可以用它们对函数作阿代尔积分。"
+现在终于有了测度，我们可以用它们对函数作阿代尔积分。
 
 #defn("29.8.16")[
-$B$ "上的" S c h w a r t z–B r u h a t "函数是形如" $Phi : B arrow.r bb(C)$ "的函数的有限线性组合，其中"
-$ Phi = p r o d_v Phi_v $"，"
-"每个" $Phi_v$ "都是" S c h w a r t z–B r u h a t "函数，并且除有限多个" $v$ "外，均有" $Phi_v = Psi_v$"，其中" $Psi_v$ "是标准函数。"
+$B$ 上的 Schwartz–Bruhat 函数是形如 $Phi : B arrow.r bb(C)$ 的函数的有限线性组合，其中
+$ Phi = product_v Phi_v $，
+每个 $Phi_v$ 都是 Schwartz–Bruhat 函数，并且除有限多个 $v$ 外，均有 $Phi_v = Psi_v$，其中 $Psi_v$ 是标准函数。
 ]
 
 #thm("29.8.17", title: ["泊松求和"])[
-"对于" S c h w a r t z–B r u h a t "函数" $Phi$"，有"
-$ sum_(beta in B) Phi(beta) = sum_(beta in B) Phi^v e e(beta) $"。"
+对于 Schwartz–Bruhat 函数 $Phi$，有
+$ sum_(beta in B) Phi(beta) = sum_(beta in B) Phi^vee(beta) $。
 ]
 
-*"证明".* "对其作对称化，得到"
-#eqn("29.8.18")[$(Sigma Phi)(alpha) := sum_(beta in B) Phi(alpha + beta)$]"。"
+*证明.* 对其作对称化，得到
+#eqn("29.8.18")[$(Sigma Phi)(alpha) := sum_(beta in B) Phi(alpha + beta)$]。
 
-"利用命题" 29.8.10"，通过" $psi$ "将" $B$ "与" $B/B$ "的对偶空间相识别"（"并仔细处理相关的分析问题"）"，对称化后的函数等于其傅里叶级数"
+利用命题 29.8.10，通过 $psi$ 将 $B$ 与 $B/B$ 的对偶空间相识别（并仔细处理相关的分析问题），对称化后的函数等于其傅里叶级数
 #eqn("29.8.19")[$(Sigma Phi)(alpha) = sum_(beta in B) a_beta psi(-beta alpha)$]
-"其中"
+其中
 #eqn("29.8.20")[$a_beta
 = integral_(B slash B) (Sigma Phi)(alpha) psi(beta alpha) d tau(alpha)
 = integral_(B slash B) sum_(gamma in B) Phi(alpha + gamma) psi(beta (alpha + gamma)) d tau(alpha)
 = integral_B Phi(alpha) psi(beta alpha) d tau(alpha)
-= Phi^v e e(beta)$]
-"因为对所有" $gamma in B$ "都有" $psi(gamma) = 1$"。因此"
-$ sum_(beta in B) Phi(beta) = (Sigma Phi)(0) = sum_(beta in B) Phi^v e e(beta) $"。"$square$
+= Phi^vee(beta)$]
+因为对所有 $gamma in B$ 都有 $psi(gamma) = 1$。因此
+$ sum_(beta in B) Phi(beta) = (Sigma Phi)(0) = sum_(beta in B) Phi^vee(beta) $。$square$
 
 #rem("29.8.21")[
-"当" $F$ "是函数域时，"$psi$ "中的对齐关系蕴含了函数域为" $F$ "的曲线的黎曼"–"罗赫定理：见习题" 29.13"。"
+当 $F$ 是函数域时，$psi$ 中的对齐关系蕴含了函数域为 $F$ 的曲线的黎曼–罗赫定理：见习题 29.13。
 ]
 
 #defn("29.8.22")[
-"对于" S c h w a r t z–B r u h a t "函数" $Phi$"，定义其"（"阿代尔"）ζ "函数为"
-$ Z_B(s)Phi := integral_(B^times) Phi(alpha) norm(alpha)^s d tau^times(alpha) $"；"
-"当" $Phi = Psi$ "是标准函数时，简记为" $Z_B(s)$"。"
+对于 Schwartz–Bruhat 函数 $Phi$，定义其（阿代尔）ζ 函数为
+$ Z_B(s)Phi := integral_(B^times) Phi(alpha) norm(alpha)^s d tau^times(alpha) $；
+当 $Phi = Psi$ 是标准函数时，简记为 $Z_B(s)$。
 ]
 
-"我们有"
-#eqn("29.8.23")[$Z_B(s)Phi = p r o d_(v in P l(F)) Z_(B_v)(s)Phi_v$]
-"只要该乘积绝对收敛即可；局部" ζ "函数" $Z_(B_v)(s)$ "在阿基米德位的情形下由" 29.5.16 "定义，在非阿基米德位的情形下由" 29.7.13 "定义。"
+我们有
+#eqn("29.8.23")[$Z_B(s)Phi = product_(v in P l(F)) Z_(B_v)(s)Phi_v$]
+只要该乘积绝对收敛即可；局部 ζ 函数 $Z_(B_v)(s)$ 在阿基米德位的情形下由 29.5.16 定义，在非阿基米德位的情形下由 29.7.13 定义。
 
-"我们可以如下将其与经典" ζ "函数" (29.8.1) "的比较明确到一个阿代尔体积因子。"
+我们可以如下将其与经典 ζ 函数 (29.8.1) 的比较明确到一个阿代尔体积因子。
 
 #lem("29.8.24")[
-"以下陈述成立。"
+以下陈述成立。
 
-(a) "如果" $F$ "是数域，那么"
-$ Z_B(s) = tau^times(O^times) zeta_B(s) p r o d_(v | infinity) Z_(B_v)(s) $"；"
-"如果" $F$ "是函数域，那么"
-$ Z_B(s) = tau^times(O^times) zeta_B(s) $"。"
+(a) 如果 $F$ 是数域，那么
+$ Z_B(s) = tau^times(O^times) zeta_B(s) product_(v | infinity) Z_(B_v)(s) $；
+如果 $F$ 是函数域，那么
+$ Z_B(s) = tau^times(O^times) zeta_B(s) $。
 
-(b) "假设" $B$ "是四元数代数。如果" $F$ "是数域，令" $D := disc B$"，那么"
+(b) 假设 $B$ 是四元数代数。如果 $F$ 是数域，令 $D := disc B$，那么
 #eqn("29.8.25")[$tau^times(O^times)^(-1) = |d_F|^2 zeta_F(2) varphi(D)$]
-"其中"
-$ varphi(D) = p r o d_(frak(p) | D) (Nm(frak(p)) - 1) $"。"
-"如果" $F$ "是函数域，那么"
-$ tau^times(O^times)^(-1) = zeta_F(2) p r o d_(v in Ram(B)) (1 - 1/q_v) $"。"
+其中
+$ varphi(D) = product_(frak(p) | D) (Nm(frak(p)) - 1) $。
+如果 $F$ 是函数域，那么
+$ tau^times(O^times)^(-1) = zeta_F(2) product_(v in Ram(B)) (1 - 1/q_v) $。
 ]
 
-*"证明".* "对于" (a)"，我们使用引理" 29.7.17 "给出的" ζ "函数之间的关系。对于" (b)"，我们结合引理" 29.5.18 "和引理" 29.7.17(b)"，并使用引理" 29.7.22 "对测度的局部计算，以及数域情形下的等式"
-$ p r o d_(frak(p) | D) (1 - Nm(frak(p))^(-1)) D(B) = |d_F|^2 varphi(D) $"。"$square$
+*证明.* 对于 (a)，我们使用引理 29.7.17 给出的 ζ 函数之间的关系。对于 (b)，我们结合引理 29.5.18 和引理 29.7.17(b)，并使用引理 29.7.22 对测度的局部计算，以及数域情形下的等式
+$ product_(frak(p) | D) (1 - Nm(frak(p))^(-1)) D(B) = |d_F|^2 varphi(D) $。$square$
 
-*29.8.26.* "对于模" $norm(-)$"，我们得到"
-$ norm(alpha) = p r o d_v norm(alpha_v)_v $"。"
-"特别地，回忆" 27.6.11"，我们有群"
-$ B(1) = { alpha in B^times : norm(alpha) = 1 } $"，"
-"并且由乘积公式有" $B^times subset.eq B(1)$"。"
+*29.8.26.* 对于模 $norm(-)$，我们得到
+$ norm(alpha) = product_v norm(alpha_v)_v $。
+特别地，回忆 27.6.11，我们有群
+$ B(1) = { alpha in B^times : norm(alpha) = 1 } $，
+并且由乘积公式有 $B^times subset.eq B(1)$。
 
-"现在我们将" $B(1)$ "上的测度限制到" $B^times$"。令" $n^2 = dim_F B$"。于是"
-$ norm(alpha)_B = norm(nrd(alpha))_F^n $"。"
+现在我们将 $B(1)$ 上的测度限制到 $B^times$。令 $n^2 = dim_F B$。于是
+$ norm(alpha)_B = norm(nrd(alpha))_F^n $。
 
-"我们有正合序列"
-#eqn("29.8.27")[$1 arrow.r B(1) arrow.r B^times arrow.r^(norm) norm(B^times) arrow.r 1$]"。"
+我们有正合序列
+#eqn("29.8.27")[$1 arrow.r B(1) arrow.r B^times arrow.r^(norm) norm(B^times) arrow.r 1$]。
 
-"注意到，当" $F$ "是数域时，"$norm(B^times) = bb(R)_(>0)$"；当" $F$ "是常数域为" $bb(F)_q$ "的函数域时，"$norm(B^times) subset.eq q^bb(Z)$"。据此，在两种情形下，我们都取" $norm(B^times)$ "上由" $n^(-1) d t/t$ "定义的测度。由相容性"（"见" 29.3.13）"，我们在" $B(1)$ "上得到测度" $tau^(1)$"。"
+注意到，当 $F$ 是数域时，$norm(B^times) = bb(R)_(>0)$；当 $F$ 是常数域为 $bb(F)_q$ 的函数域时，$norm(B^times) subset.eq q^bb(Z)$。据此，在两种情形下，我们都取 $norm(B^times)$ 上由 $n^(-1) d t/t$ 定义的测度。由相容性（见 29.3.13），我们在 $B(1)$ 上得到测度 $tau^(1)$。
 
-= "第"29"章"　"阿代尔" ζ "函数"
+= 第29章　阿代尔 ζ 函数
 
-== 29.9　"收敛性与留数"
+== 29.9　收敛性与留数
 
-"本节建立阿代尔" ζ "函数的收敛性质，并计算其在" $s = 1$ "处的留数。始终设" $F$ "是整体域，"$B$ "是" $F$ "上的中心单代数。令" $n^2 = dim_F B$"；允许" $n = 1$"，此时" $B = F$"。"
+本节建立阿代尔 ζ 函数的收敛性质，并计算其在 $s = 1$ 处的留数。始终设 $F$ 是整体域，$B$ 是 $F$ 上的中心单代数。令 $n^2 = dim_F B$；允许 $n = 1$，此时 $B = F$。
 
 #prop("29.9.1")[
-"令" $Phi$ "是" $B$ "上的" S c h w a r t z–B r u h a t "函数。则以下陈述成立。"
+令 $Phi$ 是 $B$ 上的 Schwartz–Bruhat 函数。则以下陈述成立。
 
-(a) "当" $R e(s) > 1$ "时，"$Z_B(s)Phi$ "绝对收敛。"
+(a) 当 $R e(s) > 1$ 时，$Z_B(s)Phi$ 绝对收敛。
 
-(b) $Z_B(s)Phi$ "在" $s = 1$ "处有一个简单极点，且留数为"
-$ r e s_(s=1) Z_B(s)Phi = Phi^v e e(0) zeta_F^a s t(1) / n $"，"
-"其中" $zeta_F^a s t(1) = r e s_(s=1) zeta_F(1)$"。"
+(b) $Z_B(s)Phi$ 在 $s = 1$ 处有一个简单极点，且留数为
+$ r e s_(s=1) Z_B(s)Phi = Phi^vee(0) zeta_F^ast(1) / n $，
+其中 $zeta_F^ast(1) = r e s_(s=1) zeta_F(1)$。
 ]
 
-*"证明".* "简言之，我们将本命题与矩阵环的经典" ζ "函数" $zeta_(M_n(F))(s)$ "作比较；对于后者，我们可以将其与一个狄利克雷级数明确比较。"
+*证明.* 简言之，我们将本命题与矩阵环的经典 ζ 函数 $zeta_(M_n(F))(s)$ 作比较；对于后者，我们可以将其与一个狄利克雷级数明确比较。
 
-"不失一般性，可设" $Phi = p r o d_v Phi_v$"，因为按照定义，"$Phi$ "是这类函数的线性组合。令" $S subset.eq P l(F)$ "为满足下列任一条件的" $F$ "的位" $v$ "所组成的"（"有限"）"集合："
+不失一般性，可设 $Phi = product_v Phi_v$，因为按照定义，$Phi$ 是这类函数的线性组合。令 $S subset.eq P l(F)$ 为满足下列任一条件的 $F$ 的位 $v$ 所组成的（有限）集合：
 
-- $v$ "是阿基米德位"（"若" $F$ "是数域"）"；"
-- $B_v tilde.eq M_n(F_v)$"；或"
-- $Phi_v ne Psi_v$"，即" $Phi_v$ "不是标准函数。"
+- $v$ 是阿基米德位（若 $F$ 是数域）；
+- $B_v tilde.eq M_n(F_v)$；或
+- $Phi_v ne Psi_v$，即 $Phi_v$ 不是标准函数。
 
-"于是"
-#eqn("29.9.2")[$Z_B(s)Phi = p r o d_(v in S) Z_(B_v)(s)Phi_v p r o d_(v n o t i n S) Z_(M_n(F_v))(s)$]"。"
+于是
+#eqn("29.9.2")[$Z_B(s)Phi = product_(v in S) Z_(B_v)(s)Phi_v product_(v in.not S) Z_(M_n(F_v))(s)$]。
 
-"其中第一个乘积是有限的。由引理" 29.7.15（"对" $v in S$ "为阿基米德位时"）"以及与阿基米德位情形下引理" 29.5.18 "的比较，第一个乘积在" $R e(s) > 1$ "时绝对收敛。对于第二个"（"无限"）"乘积，由引理" 29.7.17(c)"，有"
-#eqn("29.9.3")[$Z_(M_n(F_v))(s) = p r o d_(i=0)^(n-1) zeta_(F_v)(n s - i)
-= p r o d_(i=0)^(n-1) (1 - q_v^(i - n s))^(-1)$]
-"其中" $q_v$ "是" $F_v$ "的剩余域的大小；注意"
-$Z_(M_n(F_v))(s)^(-1) = p r o d_(i=0)^(n-1) (1 - q_v^(i - n s))$
-"是全纯的。将这些结合起来，得到"
-$ p r o d_(v n o t i n S) Z_(M_n(F_v))(s)
+其中第一个乘积是有限的。由引理 29.7.15（对 $v in S$ 为阿基米德位时）以及与阿基米德位情形下引理 29.5.18 的比较，第一个乘积在 $R e(s) > 1$ 时绝对收敛。对于第二个（无限）乘积，由引理 29.7.17(c)，有
+#eqn("29.9.3")[$Z_(M_n(F_v))(s) = product_(i=0)^(n-1) zeta_(F_v)(n s - i)
+= product_(i=0)^(n-1) (1 - q_v^(i - n s))^(-1)$]
+其中 $q_v$ 是 $F_v$ 的剩余域的大小；注意
+$Z_(M_n(F_v))(s)^(-1) = product_(i=0)^(n-1) (1 - q_v^(i - n s))$
+是全纯的。将这些结合起来，得到
+$ product_(v in.not S) Z_(M_n(F_v))(s)
 = tau^times(O^times) zeta_(M_n(F))(s)
-p r o d_(v in S) Z_(M_n(F_v))(s)^(-1) $"，"
-"因此归结为证明当" $R e(s) > 1$ "时，"$zeta_(M_n(F))(s)$ "绝对收敛。但将式" (29.9.3) "相乘得到"
-$ zeta_(M_n(F))(s) = p r o d_(i=0)^(n-1) zeta_F(n s - i) $"，"
-"当"
-$ n R e(s) - (n - 1) = n R e(s) - n + 1 > 1 $"，"
-"即" $R e(s) > 1$ "时，该函数绝对收敛"（"通过与调和级数比较"）"。这就证明了" (a)"。"
+product_(v in S) Z_(M_n(F_v))(s)^(-1) $，
+因此归结为证明当 $R e(s) > 1$ 时，$zeta_(M_n(F))(s)$ 绝对收敛。但将式 (29.9.3) 相乘得到
+$ zeta_(M_n(F))(s) = product_(i=0)^(n-1) zeta_F(n s - i) $，
+当
+$ n R e(s) - (n - 1) = n R e(s) - n + 1 > 1 $，
+即 $R e(s) > 1$ 时，该函数绝对收敛（通过与调和级数比较）。这就证明了 (a)。
 
-"为了证明" (b)"，我们进一步深入考察。观察式" (29.9.3)"，我们找出在" $s = 1$ "处对极点有贡献的项" $zeta_(F_v)(n s - n + 1)$"；当" $R e(s) > 1$ "时，由绝对收敛性，有"
+为了证明 (b)，我们进一步深入考察。观察式 (29.9.3)，我们找出在 $s = 1$ 处对极点有贡献的项 $zeta_(F_v)(n s - n + 1)$；当 $R e(s) > 1$ 时，由绝对收敛性，有
 #eqn("29.9.4")[$Z_B(s)Phi
-= p r o d_(v | infinity) Z_(B_v)(s)Phi_v
-  p r o d_(v in S) tau^times_v(O^times_v)
-  p r o d_(v n o t i n S, v not| infinity)
-  p r o d_(i=0)^(n-2) zeta_(F_v)(n s - i)
+= product_(v | infinity) Z_(B_v)(s)Phi_v
+  product_(v in S) tau^times_v(O^times_v)
+  product_(v in.not S, v nmid infinity)
+  product_(i=0)^(n-2) zeta_(F_v)(n s - i)
   . zeta_F(n s - n + 1)
-  p r o d_(v n o t i n S)
+  product_(v in.not S)
   frac(zeta_(F_v)(n s - n + 1), zeta_(F_v)(n s - n + 1))$]
-"其中前两个乘积是有限的，并且在" $s = 1$ "处有定义；第三个"（"无限"）"乘积现在在" $R e(s) > 1 - 1/n$ "时绝对收敛，因而在" $s = 1$ "的某个邻域内绝对收敛。因此，为了计算所求留数，我们可以计算一个极限。"
+其中前两个乘积是有限的，并且在 $s = 1$ 处有定义；第三个（无限）乘积现在在 $R e(s) > 1 - 1/n$ 时绝对收敛，因而在 $s = 1$ 的某个邻域内绝对收敛。因此，为了计算所求留数，我们可以计算一个极限。
 
-"令" $v$ "是" $F$ "的非阿基米德位，令" $q_v$ "是其剩余域的大小。当" $R e(s) > 1$ "时，有"
+令 $v$ 是 $F$ 的非阿基米德位，令 $q_v$ 是其剩余域的大小。当 $R e(s) > 1$ 时，有
 #eqn("29.9.5")[$Z_(B_v)(s)Phi_v
 = integral_(B_v^times) Phi_v(alpha_v) norm(alpha_v)^s d^times alpha_v
 = integral_(B_v^times) Phi_v(alpha_v) norm(alpha_v)^(s-1) d alpha_v (1 - q_v^(-1))^(-1)$]
-"这里的因子来自非阿基米德位处加法" H a a r "测度与乘法" H a a r "测度之间的归一化因子，其中" $q_v$ "是剩余域的大小。"
+这里的因子来自非阿基米德位处加法 Haar 测度与乘法 Haar 测度之间的归一化因子，其中 $q_v$ 是剩余域的大小。
 
-"因此"
-#eqn("29.9.6")[$lim_(s s e a r r o w 1)frac(Z_(B_v)(s,Phi_v), zeta_(F_v)(n s-n+1))
-=lim_(s s e a r r o w 1)frac(Phi_v(alpha_v), 1-q_v^(-1))
-i n t_(B_v^times) Phi_v(alpha_v)norm(alpha_v)^(s-1)d^t i m e s a l p h a_v$]$
-=i n t_(B_v)Phi_v(alpha_v)d a l p h a_v=Phi_v^v e e(0). $
+因此
+#eqn("29.9.6")[$lim_(s s e arrow.r 1)frac(Z_(B_v)(s,Phi_v), zeta_(F_v)(n s-n+1))
+=lim_(s s e arrow.r 1)frac(Phi_v(alpha_v), 1-q_v^(-1))
+op("int")_(B_v^times) Phi_v(alpha_v)norm(alpha_v)^(s-1)d^times alpha_v$]$
+=op("int")_(B_v)Phi_v(alpha_v)d alpha_v=Phi_v^vee(0). $
 
-"类似地，如果" $v$ "是阿基米德位，则有"（"没有烦琐的归一化因子"）
-#eqn("29.9.7")[$lim_(s s e a r r o w 1)Z_(B_v)(s,Phi_v)
-=i n t_(B_v)Phi_v(alpha_v)d a l p h a_v
-=Phi_v^v e e(0).$]"应用式" (29.9.6)"，我们得到"
+类似地，如果 $v$ 是阿基米德位，则有（没有烦琐的归一化因子）
+#eqn("29.9.7")[$lim_(s s e arrow.r 1)Z_(B_v)(s,Phi_v)
+=op("int")_(B_v)Phi_v(alpha_v)d alpha_v
+=Phi_v^vee(0).$]应用式 (29.9.6)，我们得到
 $
-lim_(s s e a r r o w 1)
+lim_(s s e arrow.r 1)
 frac(Z_B(s,Phi), zeta_F(n s-n+1))
 =
-p r o d_(v m i d i n f i n i t y)lim_(s s e a r r o w 1)Z_(B_v)(s,Phi_v)
-p r o d_(v n m i d i n f i n i t y)
-lim_(s s e a r r o w 1)
+product_(v divides i n f i n i t y)lim_(s s e arrow.r 1)Z_(B_v)(s,Phi_v)
+product_(v n divides i n f i n i t y)
+lim_(s s e arrow.r 1)
 frac(Z_(B_v)(s,Phi_v), zeta_(F_v)(n s-n+1))
 $
 $
-=p r o d_v P h i_v^v e e(0)=Phi^v e e(0). $
+=product_v P h i_v^vee(0)=Phi^vee(0). $
 
-"交换乘积与极限是合理的，因为在" $s=1$ "的某个邻域内该乘积绝对收敛。因此"
-#eqn("29.10.2")[$m a t h o p{r m r e s}_(s=1)Z_B(s,Phi)
+交换乘积与极限是合理的，因为在 $s=1$ 的某个邻域内该乘积绝对收敛。因此
+#eqn("29.10.2")[$op{r m r e s}_(s=1)Z_B(s,Phi)
 =
-Phi^v e e(0)m a t h o p{r m r e s}_(s=1)zeta_F(n s-n+1)
+Phi^vee(0)op{r m r e s}_(s=1)zeta_F(n s-n+1)
 =
-frac(Phi^v e e(0)zeta_F^*(1), n),$]"这正是所要证明的结论，"(b) "得证。"$square$
+frac(Phi^vee(0)zeta_F^*(1), n),$]这正是所要证明的结论，(b) 得证。$square$
 
-== 29.10　"主定理"
+== 29.10　主定理
 
-"现在我们建立伊代尔" ζ "函数的主要解析性质，包括亚纯延拓以及留数的计算。我们的基本参考文献是" W e i l [W e i l82, S e c t i o n I I I.1]"；关于历史评论及更多参考文献，见注" 29.10.24"。本证明采用与第" 29.2 "节相同的策略，其中泊松求和起着关键作用，而伊代尔方法则带来了概念上的清晰性。"
+现在我们建立伊代尔 ζ 函数的主要解析性质，包括亚纯延拓以及留数的计算。我们的基本参考文献是 Weil [Weil82, S e c t i o n I I I.1]；关于历史评论及更多参考文献，见注 29.10.24。本证明采用与第 29.2 节相同的策略，其中泊松求和起着关键作用，而伊代尔方法则带来了概念上的清晰性。
 
-#thm("29.10.1", title: ["主定理"])["设" $F$ "是一个整体域，"$B$ "是" $F$ "上的中心除代数，且" $n^2=dim_F B$"。设" $Phi$ "是" $B$ "上的" S c h w a r t z–B r u h a t "函数。则以下结论成立。"
+#thm("29.10.1", title: ["主定理"])[设 $F$ 是一个整体域，$B$ 是 $F$ 上的中心除代数，且 $n^2=dim_F B$。设 $Phi$ 是 $B$ 上的 Schwartz–Bruhat 函数。则以下结论成立。
 
-(a) "函数" $Z_B(s,Phi)$ "可以亚纯延拓到整个复平面" $C$"。此外："
+(a) 函数 $Z_B(s,Phi)$ 可以亚纯延拓到整个复平面 $C$。此外：
 
-(i) "如果" $F$ "是数域，则" $Z_B(s,Phi)$ "在" $C\\{0,1\\}$ "上全纯，在" $s=0,1$ "处有简单极点，并且其留数为"
+(i) 如果 $F$ 是数域，则 $Z_B(s,Phi)$ 在 $C\\{0,1\\}$ 上全纯，在 $s=0,1$ 处有简单极点，并且其留数为
 $
-m a t h o p{r m r e s}_(s=1)Z_B(s,Phi)
-=frac(Phi^v e e(0)zeta_F^*(1), n),
+op{r m r e s}_(s=1)Z_B(s,Phi)
+=frac(Phi^vee(0)zeta_F^*(1), n),
 quad quad
-m a t h o p{r m r e s}_(s=0)Z_B(s,Phi)
+op{r m r e s}_(s=0)Z_B(s,Phi)
 =-frac(Phi(0)zeta_F^*(1), n).
 $
 
-(i i) "如果" $F$ "是常数域为" $F_q$ "的函数域，则" $Z_B(s,Phi)$ "在"
-$C\\{s:q^s=q^0,q^1\\}$ "上全纯，在满足" $q^s=q^0,q^1$ "的点处有简单极点，并且"
+(i i) 如果 $F$ 是常数域为 $F_q$ 的函数域，则 $Z_B(s,Phi)$ 在
+$C\\{s:q^s=q^0,q^1\\}$ 上全纯，在满足 $q^s=q^0,q^1$ 的点处有简单极点，并且
 $
-m a t h o p{r m r e s}_(q^s=q^1)Z_B(s,Phi)
-=frac(Phi^v e e(0)zeta_F^*(1), n),
+op{r m r e s}_(q^s=q^1)Z_B(s,Phi)
+=frac(Phi^vee(0)zeta_F^*(1), n),
 quad quad
-m a t h o p{r m r e s}_(q^s=q^0)Z_B(s,Phi)
+op{r m r e s}_(q^s=q^0)Z_B(s,Phi)
 =-frac(Phi(0)zeta_F^*(1), n).
 $
 
-(b) $Z_B(s,Phi)$ "满足函数方程"
+(b) $Z_B(s,Phi)$ 满足函数方程
 $
-Z_B(1-s,Phi)=Z_B(s,Phi^v e e). $]
+Z_B(1-s,Phi)=Z_B(s,Phi^vee). $]
 
-(c) "有"
-#eqn("29.10.5")[$tau^((1))(B^t i m e s b a c k s l a s h B(1))=zeta_F^*(1).$]
+(c) 有
+#eqn("29.10.5")[$tau^((1))(B^times without B(1))=zeta_F^*(1).$]
 
-$zeta_F^*(1)$ "的值由解析类数公式"（"定理" 26.2.3）"给出。取" $n=1$"，得到以下重要的特殊情形"（"不需要将其作为输入"）"。"
+$zeta_F^*(1)$ 的值由解析类数公式（定理 26.2.3）给出。取 $n=1$，得到以下重要的特殊情形（不需要将其作为输入）。
 
-#cor("29.10.3")["设" $F$ "是一个整体域，并令"
+#cor("29.10.3")[设 $F$ 是一个整体域，并令
 $
-zeta_F(s):=p r o d_(v n m i d i n f i n i t y)(1-q_v^(-s))^(-1),
+zeta_F(s):=product_(v n divides i n f i n i t y)(1-q_v^(-s))^(-1),
 $
-"其中乘积遍及" $F$ "的所有非阿基米德位，而" $q_v$ "是位" $v$ "处剩余域的基数。则以下结论成立。"
+其中乘积遍及 $F$ 的所有非阿基米德位，而 $q_v$ 是位 $v$ 处剩余域的基数。则以下结论成立。
 
-(a) "如果" $F$ "是绝对判别式为" $d_F$ "的数域，令" $xi_F(s)$ "为式" (26.8.4) "中定义的完备" D e d e k i n d ζ "函数。则" $xi_F(s)$ "在" $C\\{0,1\\}$ "上全纯，在" $s=0,1$ "处有简单极点，并满足函数方程"
+(a) 如果 $F$ 是绝对判别式为 $d_F$ 的数域，令 $xi_F(s)$ 为式 (26.8.4) 中定义的完备 Dedekind ζ 函数。则 $xi_F(s)$ 在 $C\\{0,1\\}$ 上全纯，在 $s=0,1$ 处有简单极点，并满足函数方程
 $
 xi_F(1-s)=xi_F(s).
 $
 
-(b) "如果" $F$ "是亏格为" $g$"、常数域为" $F_q$ "的函数域，令"
+(b) 如果 $F$ 是亏格为 $g$、常数域为 $F_q$ 的函数域，令
 $
 xi_F(s):=q^((g-1)s)zeta_F(s).
 $
-"则" $zeta_F(s)$ "在" $C\\{s:q^s=q^0,q^1\\}$ "上全纯，在满足" $q^s=q^0,q^1$ "的点处有简单极点，并满足函数方程"
+则 $zeta_F(s)$ 在 $C\\{s:q^s=q^0,q^1\\}$ 上全纯，在满足 $q^s=q^0,q^1$ 的点处有简单极点，并满足函数方程
 $
 xi_F(1-s)=xi_F(s).
 $]
 
-*"证明".* "取" $n=1$"，则" $B=F$"；我们取" $Phi=Psi=p r o d_v P s i_v$ "为标准函数。"
+*证明.* 取 $n=1$，则 $B=F$；我们取 $Phi=Psi=product_v P s i_v$ 为标准函数。
 
-"在数域情形中，有"
+在数域情形中，有
 $
 xi(s)=abs(d_F)^(s/2)Z_F(s).
 $
-"由引理" 29.8.24 "以及引理" 29.5.18 "中关于阿基米德部分的结论，我们看到"
+由引理 29.8.24 以及引理 29.5.18 中关于阿基米德部分的结论，我们看到
 $
 xi_F(s)=c_F a b s(d_F)^(s/2)Z_F(s),
 $
-"其中" $c_F$ "是一个取决于" $F$ "的常数。因此，由主定理" 29.10.1(a) "可得全纯性。对于函数方程，由式" (29.7.20) "有"
+其中 $c_F$ 是一个取决于 $F$ 的常数。因此，由主定理 29.10.1(a) 可得全纯性。对于函数方程，由式 (29.7.20) 有
 $
 Z_(F_v)(s)=D(F_v)^(s-1/2)Z_(F_v)(s).
 $
-"取乘积并应用主定理" 29.10.1(b)"，得到"
+取乘积并应用主定理 29.10.1(b)，得到
 $
 xi(1-s)
 =c_F a b s(d_F)^((1-s)/2)Z_F(1-s)
@@ -1106,19 +1106,19 @@ xi(1-s)
 =xi(s).
 $
 
-"函数域情形的证明类似，但更为直接。"$square$
+函数域情形的证明类似，但更为直接。$square$
 
-"主定理" 29.10.1 "也可推广到矩阵代数"（"定义在除代数之上"）"的情形；由于零因子的存在，需要处理一些额外困难：当" $B=M_2(F)$ "时，见定理" 29.10.20"。正如我们将看到的，数域与函数域情形的证明基本上是统一的；为使陈述清晰，我们在定理中将这两种情形分开，因此特别地，函数域情形中的极点出现在"
+主定理 29.10.1 也可推广到矩阵代数（定义在除代数之上）的情形；由于零因子的存在，需要处理一些额外困难：当 $B=M_2(F)$ 时，见定理 29.10.20。正如我们将看到的，数域与函数域情形的证明基本上是统一的；为使陈述清晰，我们在定理中将这两种情形分开，因此特别地，函数域情形中的极点出现在
 $
 sin 2pi i(log q)Z
 quad quad"以及"quad quad
 sin 1+2pi i(log q)Z
 $
-"处。"
+处。
 
-#rem("29.10.4")[W e i l [W e i l82] "采用了不同的归一化，得到将" $s$ "与" $n-s$ "联系起来的函数方程；在" $s=0$ "和" $s=n$ "处的留数分别为" $Phi^v e e(0)zeta_F^*(1)$ "和" $-Phi(0)zeta_F^*(1)$"。"]
+#rem("29.10.4")[Weil [Weil82] 采用了不同的归一化，得到将 $s$ 与 $n-s$ 联系起来的函数方程；在 $s=0$ 和 $s=n$ 处的留数分别为 $Phi^vee(0)zeta_F^*(1)$ 和 $-Phi(0)zeta_F^*(1)$。]
 
-*"主定理" 29.10.1 "的证明".* "我们始终使用" T a m a g a w a "测度；为简化记号，记" $d^times:=d t a u^times$"。为拆分积分，我们定义"
+*主定理 29.10.1 的证明.* 我们始终使用 Tamagawa 测度；为简化记号，记 $d^times:=d tau^times$。为拆分积分，我们定义
 $
 lambda(t):=
 b e g i n{cases}
@@ -1127,402 +1127,402 @@ b e g i n{cases}
 0,&t>1.
 e n d{cases} $
 
-"我们根据范数用" $lambda$ "拆分" $B^times$"：对于" $a l p h a i n B^times$"，定义"
+我们根据范数用 $lambda$ 拆分 $B^times$：对于 $alpha i n B^times$，定义
 #eqn("29.10.6")[$f_+(alpha):=lambda(norm(alpha)^(-1)),$]
-#eqn("29.10.7")[$f_-(alpha):=lambda(norm(alpha)).$]"于是，对于所有" $a l p h a i n B^times$"，有"
+#eqn("29.10.7")[$f_-(alpha):=lambda(norm(alpha)).$]于是，对于所有 $alpha i n B^times$，有
 $
 f_+(alpha^(-1))=f_-(alpha),
 quad quad
 f_+(alpha)+f_-(alpha)=1.
 $
-"因此，定义"
+因此，定义
 $
 Z_B^pm(s,Phi)
 =
-i n t_(B^times)f_pm(alpha)norm(alpha)^s P h i(alpha)d^t i m e s a l p h a, $
-"我们得到"
+op("int")_(B^times)f_pm(alpha)norm(alpha)^s P h i(alpha)d^times alpha, $
+我们得到
 #eqn("29.10.8")[$Z_B(s,Phi)=Z_B^+(s,Phi)+Z_B^-(s,Phi).$]
 
-"我们断言，函数" $Z_B^+(s,Phi)$ "是全纯的。事实上，由命题" 29.9.1"，"$Z_B(s,Phi)$ "在" $R e(s)>1$ "时绝对收敛；因此" $Z_B^+(s,Phi)$ "也如此。但是，如果" $Z_B^+(s,Phi)$ "在" $s=s_0$ "处绝对收敛，那么对于所有" $R e(s)le R e(s_0)$ "它也绝对收敛，所以" $Z_B^+(s,Phi)$ "在" $C$ "上全纯。"
+我们断言，函数 $Z_B^+(s,Phi)$ 是全纯的。事实上，由命题 29.9.1，$Z_B(s,Phi)$ 在 $R e(s)>1$ 时绝对收敛；因此 $Z_B^+(s,Phi)$ 也如此。但是，如果 $Z_B^+(s,Phi)$ 在 $s=s_0$ 处绝对收敛，那么对于所有 $R e(s)le R e(s_0)$ 它也绝对收敛，所以 $Z_B^+(s,Phi)$ 在 $C$ 上全纯。
 
-"对于剩下的部分" $Z_B^-(s,Phi)$"，有"
+对于剩下的部分 $Z_B^-(s,Phi)$，有
 #eqn("29.10.9")[$Z_B^-(s,Phi)
 =
-i n t_(B^t i m e s b a c k s l a s h B^times)
+op("int")_(B^times without B^times)
 f_-(alpha)norm(alpha)^s
-sum_(b e t a i n B^times)Phi(b e t a a l p h a)d^t i m e s a l p h a.$]
+sum_(beta i n B^times)Phi(beta alpha)d^times alpha.$]
 
-"泊松求和"（"定理" 29.8.17）"给出"
-#eqn("29.10.10")[$sum_(b e t a i n B)Phi(beta)
+泊松求和（定理 29.8.17）给出
+#eqn("29.10.10")[$sum_(beta i n B)Phi(beta)
 =
-sum_(b e t a i n B)Phi^v e e(beta).$]"对于" $a l p h a i n B^times$"，令"
+sum_(beta i n B)Phi^vee(beta).$]对于 $alpha i n B^times$，令
 $
-Phi_alpha(beta):=Phi(b e t a a l p h a).
+Phi_alpha(beta):=Phi(beta alpha).
 $
-"则"
+则
 $
-Phi_alpha^v e e(beta)
+Phi_alpha^vee(beta)
 =
-i n t_B P h i(g a m m a a l p h a)psi(b e t a g a m m a)d t a u(gamma)
+op("int")_B P h i(gamma alpha)psi(beta gamma)d tau(gamma)
 $
 $
 =
 frac(1, norm(alpha))
-i n t_B P h i(g a m m a a l p h a)psi(b e t a g a m m a a l p h a^(-1))d t a u(gamma)
+op("int")_B P h i(gamma alpha)psi(beta gamma alpha^(-1))d tau(gamma)
 =
-frac(1, norm(alpha))Phi^v e e(alpha^(-1)beta). $
+frac(1, norm(alpha))Phi^vee(alpha^(-1)beta). $
 
-"最后一个等式使用了" $psi$ "在共轭类上是良定义的这一事实。将此代入定理" 29.8.17"，得到"
-#eqn("29.10.11")[$sum_(b e t a i n B)Phi(b e t a a l p h a)
+最后一个等式使用了 $psi$ 在共轭类上是良定义的这一事实。将此代入定理 29.8.17，得到
+#eqn("29.10.11")[$sum_(beta i n B)Phi(beta alpha)
 =
 frac(1, norm(alpha))
-sum_(b e t a i n B)Phi^v e e(alpha^(-1)beta).$]
+sum_(beta i n B)Phi^vee(alpha^(-1)beta).$]
 
-"此时我们使用" $B$ "是" $F$ "上的除代数这一假设。在此假设下，"
-#eqn("29.10.12")[$sum_(b e t a i n B^times)Phi(b e t a a l p h a)
+此时我们使用 $B$ 是 $F$ 上的除代数这一假设。在此假设下，
+#eqn("29.10.12")[$sum_(beta i n B^times)Phi(beta alpha)
 =
-sum_(b e t a i n B)Phi(b e t a a l p h a)-Phi(0).$]"将式" (29.10.11) "应用于式" (29.10.9) "中的求和，我们得到"
+sum_(beta i n B)Phi(beta alpha)-Phi(0).$]将式 (29.10.11) 应用于式 (29.10.9) 中的求和，我们得到
 $
 Z_B^-(s,Phi)
 =
-i n t_(B^t i m e s b a c k s l a s h B^times)
+op("int")_(B^times without B^times)
 f_-(alpha)norm(alpha)^(s-1)
 (
-sum_(b e t a i n B^times)Phi^v e e(alpha^(-1)beta)
-+Phi^v e e(0)-Phi(0)norm(alpha)
+sum_(beta i n B^times)Phi^vee(alpha^(-1)beta)
++Phi^vee(0)-Phi(0)norm(alpha)
 )
-d^t i m e s a l p h a. $
-"该式在" $R e(s)>1$ "时成立。"
+d^times alpha. $
+该式在 $R e(s)>1$ 时成立。
 
-"接下来，在" $Z_B^+(s,Phi^v e e)$ "的定义"（"式" (29.10.7)）"中作代换"
-#eqn("29.10.13")[$s a r r o w 1-s,quad quad a l p h a a r r o w a l p h a^(-1).$]T a m a g a w a "测度" $d^t i m e s a l p h a$ "在取逆变换" $a l p h a a r r o w a l p h a^(-1)$ "下不变，因此"
+接下来，在 $Z_B^+(s,Phi^vee)$ 的定义（式 (29.10.7)）中作代换
+#eqn("29.10.13")[$s arrow.r 1-s,quad quad alpha arrow.r alpha^(-1).$]Tamagawa 测度 $d^times alpha$ 在取逆变换 $alpha arrow.r alpha^(-1)$ 下不变，因此
 $
-Z_B^+(1-s,Phi^v e e)
+Z_B^+(1-s,Phi^vee)
 =
-i n t_(B^times)
+op("int")_(B^times)
 f_+(alpha^(-1))norm(alpha)^(-(1-s))
-Phi^v e e(alpha^(-1))d^t i m e s a l p h a
+Phi^vee(alpha^(-1))d^times alpha
 $
 $
 =
-i n t_(B^times)
+op("int")_(B^times)
 f_-(alpha)norm(alpha)^(s-1)
-Phi^v e e(alpha^(-1))d^t i m e s a l p h a. $
+Phi^vee(alpha^(-1))d^times alpha. $
 
-"我们按照它对" $B^times$ "的依赖来拆分这个积分。写成"
-#eqn("29.10.14")[$Z_B^+(1-s,Phi^v e e)
+我们按照它对 $B^times$ 的依赖来拆分这个积分。写成
+#eqn("29.10.14")[$Z_B^+(1-s,Phi^vee)
 =
-i n t_(B^t i m e s b a c k s l a s h B^times)
+op("int")_(B^times without B^times)
 f_-(alpha)norm(alpha)^(s-1)
-sum_(b e t a i n B^times)Phi^v e e(alpha^(-1)beta)d^t i m e s a l p h a,$]
-"其中我们在求和中作了代换" $beta^(-1)a r r o w b e t a$"。以这种方式写积分时，我们在任意一个可测集合" $B^times$ "上积分，该集合在连续商映射"
-#eqn("29.10.15")[$B^t i m e s l o n g a r r o w B^t i m e s b a c k s l a s h B^times$]"下单射映射。"
+sum_(beta i n B^times)Phi^vee(alpha^(-1)beta)d^times alpha,$]
+其中我们在求和中作了代换 $beta^(-1)arrow.r beta$。以这种方式写积分时，我们在任意一个可测集合 $B^times$ 上积分，该集合在连续商映射
+#eqn("29.10.15")[$B^times l o n g arrow.r B^times without B^times$]下单射映射。
 
-"结合式" (29.10.12) "与式" (29.10.14)"，得到"
+结合式 (29.10.12) 与式 (29.10.14)，得到
 $
-Z_B^-(s,Phi)-Z_B^+(1-s,Phi^v e e)
+Z_B^-(s,Phi)-Z_B^+(1-s,Phi^vee)
 =
-i n t_(B^t i m e s b a c k s l a s h B^times)nu(norm(alpha))d^t i m e s a l p h a, $
-"其中"
-#eqn("29.10.16")[$nu(t):=(Phi^v e e(0)t^(s-1)-Phi(0)t^s)lambda(t).$]"函数" $nu$ "只依赖于" $B^times$ "中元素的长度。回顾" 29.8.26"，特别是其中的正合列" (29.8.27)"，我们得到"
+op("int")_(B^times without B^times)nu(norm(alpha))d^times alpha, $
+其中
+#eqn("29.10.16")[$nu(t):=(Phi^vee(0)t^(s-1)-Phi(0)t^s)lambda(t).$]函数 $nu$ 只依赖于 $B^times$ 中元素的长度。回顾 29.8.26，特别是其中的正合列 (29.8.27)，我们得到
 $
-i n t_(B^t i m e s b a c k s l a s h B^times)nu(norm(alpha))d^t i m e s a l p h a
+op("int")_(B^times without B^times)nu(norm(alpha))d^times alpha
 =
-tau^((1))(B^t i m e s b a c k s l a s h B(1))
-i n t_(norm(B^times))nu(t)frac(d^times t, norm(B^times)). $
+tau^((1))(B^times without B(1))
+op("int")_(norm(B^times))nu(t)frac(d^times t, norm(B^times)). $
 
-"如前一段所述，"
+如前一段所述，
 $ integral_(B^times " / " B(1)) d tau^(1)_alpha = tau^(1)(B^times " / " B(1)) $
-"是" $B(1)$ "中任一在商映射下映射为单射的可测集的体积。"
+是 $B(1)$ 中任一在商映射下映射为单射的可测集的体积。
 
-"当" $F$ "是数域时，"
-#eqn("29.10.17")[$integral_(norm(B^times)) nu(t) d^times t = integral_0^1 (frac(Phi^v e e(0), n) t^(-s) - frac(Phi(0), n) t^(s-1)) (d t)/t = -frac(Phi^v e e(0), n(1-s)) + frac(Phi(0), n s).$]
+当 $F$ 是数域时，
+#eqn("29.10.17")[$integral_(norm(B^times)) nu(t) d^times t = integral_0^1 (frac(Phi^vee(0), n) t^(-s) - frac(Phi(0), n) t^(s-1)) (d t)/t = -frac(Phi^vee(0), n(1-s)) + frac(Phi(0), n s).$]
 
-"当" $F$ "是常数域为" $F_q$ "的函数域时，"
-#eqn("29.10.18")[$integral_(norm(B^times)) nu(t) d t = frac(Phi^v e e(0), 2n) + frac(Phi^v e e(0), n) sum_(d=1)^infinity q^(-d(s-1)) - frac(Phi(0), 2n) + frac(Phi(0), n) sum_(d=1)^infinity q^(-d s) = -frac(Phi^v e e(0), 2n) frac(1, 1-q^(s-1)) + frac(Phi(0), 2n) frac(1, 1-q^(-s)).$]
+当 $F$ 是常数域为 $F_q$ 的函数域时，
+#eqn("29.10.18")[$integral_(norm(B^times)) nu(t) d t = frac(Phi^vee(0), 2n) + frac(Phi^vee(0), n) sum_(d=1)^infinity q^(-d(s-1)) - frac(Phi(0), 2n) + frac(Phi(0), n) sum_(d=1)^infinity q^(-d s) = -frac(Phi^vee(0), 2n) frac(1, 1-q^(s-1)) + frac(Phi(0), 2n) frac(1, 1-q^(-s)).$]
 
-"现在我们完成证明，先考虑" $F$ "为数域的情形。结合式" (29.10.8)"、"(29.10.15) "和" (29.10.17)"，得到"
-#eqn("29.10.19")[$Z_B^Phi(s) = Z_B^(Phi,+)(s) + Z_B^(Phi^v e e,+)(1-s) - frac(Phi^v e e(0), n tau^(1)(B^times " / " B(1))) frac(1, 1-s) + frac(Phi(0), n tau^(1)(B^times " / " B(1))) frac(1, s).$]
+现在我们完成证明，先考虑 $F$ 为数域的情形。结合式 (29.10.8)、(29.10.15) 和 (29.10.17)，得到
+#eqn("29.10.19")[$Z_B^Phi(s) = Z_B^(Phi,+)(s) + Z_B^(Phi^vee,+)(1-s) - frac(Phi^vee(0), n tau^(1)(B^times " / " B(1))) frac(1, 1-s) + frac(Phi(0), n tau^(1)(B^times " / " B(1))) frac(1, s).$]
 
-"代换" $s arrow.l 1-s$ "会交换" $Phi$ "与" $Phi^v e e$"，因为" $(Phi^v e e)^v e e(s)=Phi(s)$"；由此可得函数方程" (b)"，并且" $Z_B^Phi(s)$ "有亚纯延拓。由于" $Z_B^(Phi,+)(s)$ "和" $Z_B^(Phi^v e e,+)(s)$ "都是整函数，我们得出" $Z_B^Phi(s)$ "在" $m a t h b b C$ "中除" $s=0,1$ "外全纯。由命题" 29.9.1(b) "得到"
-$ r e s_(s=1) Z_B^Phi(s) = frac(Phi^v e e(0) zeta_F^*(1), n), $
-"这证明了" (a)"；另一方面，式" (29.10.19) "告诉我们"
-$ r e s_(s=1) Z_B^Phi(s) = frac(tau^(1)(B^times " / " B(1)) Phi^v e e(0), n). $
-"因此" $tau^(1)(B^times " / " B(1)) = zeta_F^*(1)$"，这就证明了" (c)"。"
+代换 $s arrow.l 1-s$ 会交换 $Phi$ 与 $Phi^vee$，因为 $(Phi^vee)^vee(s)=Phi(s)$；由此可得函数方程 (b)，并且 $Z_B^Phi(s)$ 有亚纯延拓。由于 $Z_B^(Phi,+)(s)$ 和 $Z_B^(Phi^vee,+)(s)$ 都是整函数，我们得出 $Z_B^Phi(s)$ 在 $@ B B _ C @$ 中除 $s=0,1$ 外全纯。由命题 29.9.1(b) 得到
+$ r e s_(s=1) Z_B^Phi(s) = frac(Phi^vee(0) zeta_F^*(1), n), $
+这证明了 (a)；另一方面，式 (29.10.19) 告诉我们
+$ r e s_(s=1) Z_B^Phi(s) = frac(tau^(1)(B^times " / " B(1)) Phi^vee(0), n). $
+因此 $tau^(1)(B^times " / " B(1)) = zeta_F^*(1)$，这就证明了 (c)。
 
-$F$ "为函数域的情形可类似证明。"$square$
+$F$ 为函数域的情形可类似证明。$square$
 
-"上述结果可以推广到除代数上的矩阵代数情形，但会带来额外的复杂性。为聚焦于主要目标，我们只讨论" $B=M_2(F)$ "的情形。"
+上述结果可以推广到除代数上的矩阵代数情形，但会带来额外的复杂性。为聚焦于主要目标，我们只讨论 $B=M_2(F)$ 的情形。
 
-#thm("29.10.20")["设" $F$ "是整体域，且" $B=M_2(F)$"。设" $Phi$ "是" $B$ "上的" S c h w a r t z–B r u h a t "函数。那么主定理" 29.10.1 "的结论均成立，但" $Z_B^Phi(s)$ "还可能在" $s=1/2$（"若" $F$ "是数域"）"或" $q^s=q^(1/2)$（"若" $F$ "是函数域"）"处不全纯。"]
+#thm("29.10.20")[设 $F$ 是整体域，且 $B=M_2(F)$。设 $Phi$ 是 $B$ 上的 Schwartz–Bruhat 函数。那么主定理 29.10.1 的结论均成立，但 $Z_B^Phi(s)$ 还可能在 $s=1/2$（若 $F$ 是数域）或 $q^s=q^(1/2)$（若 $F$ 是函数域）处不全纯。]
 
-*"证明".* "设" $B_1=(a,b_1 | F)$ "和" $B_2=(a,b_2 | F)$ "是两个不同构的除四元数代数，满足" $Ram(B_1) sect Ram(B_2)=emptyset$"，且在任何阿基米德位都不分歧；并令" $B_3=(a,b_1 b_2 | F)$"。由希尔伯特符号的乘法性可知，"$Ram(B_3)=Ram(B_1) union Ram(B_2)$"。对" $i=1,2,3$ "及每个" $v$"，令" $Phi_(i,v)=Phi_v$"，若" $v n o t i n Ram(B_i)$"；令" $Phi_(i,v)=Psi_v$"，若" $v in Ram(B_i)$"，其中" $Psi_v$ "是标准函数；并令" $Phi_i=product_v Phi_(i,v)$"。于是"
+*证明.* 设 $B_1=(a,b_1 | F)$ 和 $B_2=(a,b_2 | F)$ 是两个不同构的除四元数代数，满足 $Ram(B_1) sect Ram(B_2)=emptyset$，且在任何阿基米德位都不分歧；并令 $B_3=(a,b_1 b_2 | F)$。由希尔伯特符号的乘法性可知，$Ram(B_3)=Ram(B_1) union Ram(B_2)$。对 $i=1,2,3$ 及每个 $v$，令 $Phi_(i,v)=Phi_v$，若 $v in.not Ram(B_i)$；令 $Phi_(i,v)=Psi_v$，若 $v in Ram(B_i)$，其中 $Psi_v$ 是标准函数；并令 $Phi_i=product_v Phi_(i,v)$。于是
 #eqn("29.10.21")[$Z_B^Phi(s) = frac(Z_(B_1)^(Phi_1)(s) Z_(B_2)^(Phi_2)(s), Z_(B_3)^(Phi_3)(s)).$]
-$Z_B^Phi$ "的亚纯延拓和函数方程随即由" $Z_(B_i)^(Phi_i)(s)$ "的相应性质及式" (29.10.21) "得出；我们也得出" $Z_B^Phi(s)$ "有所述的简单极点，并且留数处的取值满足所述结论，因为在每个" $v$ "处都成立，剥去因子" $zeta_F^*(1)/2$ "即可。"
+$Z_B^Phi$ 的亚纯延拓和函数方程随即由 $Z_(B_i)^(Phi_i)(s)$ 的相应性质及式 (29.10.21) 得出；我们也得出 $Z_B^Phi(s)$ 有所述的简单极点，并且留数处的取值满足所述结论，因为在每个 $v$ 处都成立，剥去因子 $zeta_F^*(1)/2$ 即可。
 
-"为证明" (a) "和" (b)"，我们说明" $Z_B^Phi(s)$ "在" $s=0,1/2,1$ "之外全纯"（"若" $F$ "是数域"）"，而在" $q^s=q^0,q^(1/2),q^1$ "之外全纯"（"若" $F$ "是函数域"）"。将求和分解后，不妨假设除有限多个位外均有" $Phi_v=Psi_v$"，其中" $Psi_v$ "是标准函数。取一个除四元数代数" $B'$"，使其在阿基米德位以及所有满足" $Phi_v ne Psi_v$ "的位都不分歧。则"
+为证明 (a) 和 (b)，我们说明 $Z_B^Phi(s)$ 在 $s=0,1/2,1$ 之外全纯（若 $F$ 是数域），而在 $q^s=q^0,q^(1/2),q^1$ 之外全纯（若 $F$ 是函数域）。将求和分解后，不妨假设除有限多个位外均有 $Phi_v=Psi_v$，其中 $Psi_v$ 是标准函数。取一个除四元数代数 $B'$，使其在阿基米德位以及所有满足 $Phi_v ne Psi_v$ 的位都不分歧。则
 #eqn("29.10.22")[$Z_B^Phi(s) = Z_(B')^(Phi')(s) product_(v in Ram(B')) frac(Z_(B_v)^(Phi_v)(s), Z_(B'_v)^(Psi'_v)(s)).$]
 
-"由引理" 29.7.17"，"
+由引理 29.7.17，
 $ frac(Z_(B_v)^(Psi_v)(s), Z_(B'_v)^(Psi'_v)(s)) = zeta_(F_v)(2s-1) = (1-q_v^(1-2s))^(-1), $
-"它除" $q_v^s=q_v^(1/2)$ "外全纯。当进一步假设" $F$ "是数域时，改变" $B'$ "可得其除" $s=1/2$ "外全纯"（"习题" 29.10）"。"
+它除 $q_v^s=q_v^(1/2)$ 外全纯。当进一步假设 $F$ 是数域时，改变 $B'$ 可得其除 $s=1/2$ 外全纯（习题 29.10）。
 
-"为使叙述简洁，我们将在定理" 29.11.3 "中完成定理" 29.10.1 "中" (c) "的证明。"$square$
+为使叙述简洁，我们将在定理 29.11.3 中完成定理 29.10.1 中 (c) 的证明。$square$
 
-"回顾例" 29.8.5 "中对" $D(B)$ "的计算，我们得到以下重要特例。"
+回顾例 29.8.5 中对 $D(B)$ 的计算，我们得到以下重要特例。
 
-#thm("29.10.23")["设" $B$ "是" $F$ "上的四元数代数，且" $D(B) in m a t h b b Z_(>0)$ "是" $B$ "的绝对判别式。那么" ζ "函数" $Z_B(s)$ "具有以下性质。"
+#thm("29.10.23")[设 $B$ 是 $F$ 上的四元数代数，且 $D(B) in @ B B _ Z @_(>0)$ 是 $B$ 的绝对判别式。那么 ζ 函数 $Z_B(s)$ 具有以下性质。
 
-(a) $Z_B(s)$ "有到" $m a t h b b C$ "的亚纯延拓。更具体地："
+(a) $Z_B(s)$ 有到 $@ B B _ C @$ 的亚纯延拓。更具体地：
 
-(i) "若" $F$ "是数域，则" $Z_B(s)$ "在" $s=0,1/2,1$ "之外全纯，在" $s=0,1$ "处有简单极点，且留数为"
+(i) 若 $F$ 是数域，则 $Z_B(s)$ 在 $s=0,1/2,1$ 之外全纯，在 $s=0,1$ 处有简单极点，且留数为
 $ r e s_(s=1) Z_B(s)=frac(zeta_F^*(1), 2 sqrt(D(B))), quad r e s_(s=0) Z_B(s)=-frac(zeta_F^*(1), 2); $
-"此外，"$Z_B(s)$ "在" $s=1/2$ "处全纯，当且仅当" $B$ "是除代数。"
+此外，$Z_B(s)$ 在 $s=1/2$ 处全纯，当且仅当 $B$ 是除代数。
 
-(i i) "若" $F$ "是亏格为" $g$"、常数域为" $F_q$ "的曲线的函数域，则" $Z_B(s)$ "在" $q^s=q^0,q^(1/2),q^1$ "之外全纯，在" $q^s=q^0,q^1$ "处有简单极点，且留数为"
+(i i) 若 $F$ 是亏格为 $g$、常数域为 $F_q$ 的曲线的函数域，则 $Z_B(s)$ 在 $q^s=q^0,q^(1/2),q^1$ 之外全纯，在 $q^s=q^0,q^1$ 处有简单极点，且留数为
 $ r e s_(q^s=q^1) Z_B(s)=frac(zeta_F^*(1), 2 q^(2(2-2g)) sqrt(D(B))), quad r e s_(q^s=q^0) Z_B(s)=-frac(zeta_F^*(1), 2); $
-"此外，"$Z_B(s)$ "在" $q^s=q^(1/2)$ "处全纯，当且仅当" $B$ "是除代数。"
+此外，$Z_B(s)$ 在 $q^s=q^(1/2)$ 处全纯，当且仅当 $B$ 是除代数。
 
-(b) $Z_B(s)$ "满足函数方程。更具体地："
+(b) $Z_B(s)$ 满足函数方程。更具体地：
 
-(i) "若" $F$ "是数域，则"
+(i) 若 $F$ 是数域，则
 $ Z_B(1-s)=D(B)^(1/2-s) Z_B(s). $
 
-(i i) "若" $F$ "是函数域，则"
+(i i) 若 $F$ 是函数域，则
 $ Z_B(1-s)=q^(4(2-2g)) D(B)^(1/2-s) Z_B(s). $]
 
-*"证明".* "将主定理" 29.10.1 "和定理" 29.10.20 "应用于例" 29.8.9 "中的" $Phi$"；其中，当" $v$ "是非阿基米德位时，"$Phi_v$ "取极大序的示性函数；当" $v$ "是阿基米德位时，"$Phi_v$ "取标准函数。因此" $Phi(0)=1$"。"
+*证明.* 将主定理 29.10.1 和定理 29.10.20 应用于例 29.8.9 中的 $Phi$；其中，当 $v$ 是非阿基米德位时，$Phi_v$ 取极大序的示性函数；当 $v$ 是阿基米德位时，$Phi_v$ 取标准函数。因此 $Phi(0)=1$。
 
-"在数域情形，当" $v$ "是阿基米德位时，"$Phi_v^v e e=Phi_v$"，即" $Phi_v$ "自对偶；而由式" (29.7.20) "得到"
-$ Z_(B_v)^(Phi_v^v e e)(s)=D(B_v)^(1/2-s) Z_(B_v)^(Phi_v)(s), $
-"并且当" $v$ "是非阿基米德位时，"$Phi_v^v e e(0)=D(B_v)^(-1/2)$"。将这些等式相乘并应用定理" 29.10.1(c)"，得到"
-$ Z_B(1-s)=Z_B^(Phi^v e e)(s)=D(B)^(1/2-s) Z_B(s). $
+在数域情形，当 $v$ 是阿基米德位时，$Phi_v^vee=Phi_v$，即 $Phi_v$ 自对偶；而由式 (29.7.20) 得到
+$ Z_(B_v)^(Phi_v^vee)(s)=D(B_v)^(1/2-s) Z_(B_v)^(Phi_v)(s), $
+并且当 $v$ 是非阿基米德位时，$Phi_v^vee(0)=D(B_v)^(-1/2)$。将这些等式相乘并应用定理 29.10.1(c)，得到
+$ Z_B(1-s)=Z_B^(Phi^vee)(s)=D(B)^(1/2-s) Z_B(s). $
 
-"在函数域情形，可作类似论证，但要像例" 29.8.9 "中那样，用一个整体微分来修改特征；相关的额外因子见习题" 29.13"。"
+在函数域情形，可作类似论证，但要像例 29.8.9 中那样，用一个整体微分来修改特征；相关的额外因子见习题 29.13。
 
-"最后注意，当" $B tilde.eq M_2(F)$ "时，由引理" 29.8.24 "可知，"$Z_B(s)$ "的非阿基米德部分为" $zeta_F(2s) zeta_F(2s-1)$"，这在" $s=1/2$ "处有二阶极点"（"相应地，"$q^(s-1/2)=1$ "处亦然"）"。"$square$
+最后注意，当 $B tilde.eq M_2(F)$ 时，由引理 29.8.24 可知，$Z_B(s)$ 的非阿基米德部分为 $zeta_F(2s) zeta_F(2s-1)$，这在 $s=1/2$ 处有二阶极点（相应地，$q^(s-1/2)=1$ 处亦然）。$square$
 
-#rem("29.10.24")[1929 "年，在她的博士论文中，"H e y [H e y29] "定义了" $m a t h b b Q$ "上除代数的" ζ "函数，并证明它具有欧拉乘积和函数方程"——"这在代数数论和解析数论方面都是一项非凡成就，尤其考虑到当时的时代背景！"]
+#rem("29.10.24")[1929 年，在她的博士论文中，H e y [H e y29] 定义了 $@ B B _ Q @$ 上除代数的 ζ 函数，并证明它具有欧拉乘积和函数方程——这在代数数论和解析数论方面都是一项非凡成就，尤其考虑到当时的时代背景！]
 
-"关于" H e y "的贡献及其在类域论发展中的作用，可参阅" R o q u e t t e [R o q2006, §9] "的回顾，其中包括" Z o r n "的观察：函数方程给出了除代数分类的解析证明。"H e y "的论文从未出版"（"不过其内容见于" D e u r i n g [D e u68, V I I, §8]）"，而关于" ζ "函数的经典论述大多随着" C h e v a l l e y "的阿代尔和伊代尔理论的发展而被取代。"
+关于 H e y 的贡献及其在类域论发展中的作用，可参阅 Roquette [R o q2006, §9] 的回顾，其中包括 Zorn 的观察：函数方程给出了除代数分类的解析证明。H e y 的论文从未出版（不过其内容见于 Deuring [D e u68, V I I, §8]），而关于 ζ 函数的经典论述大多随着 Chevalley 的阿代尔和伊代尔理论的发展而被取代。
 
-T a t e "的论文" [T a t e67]（"写于" 1950 "年，发表于" 1967 "年"）"通常被视为上述整体域" ζ "函数和" $L$ "函数的阿代尔化表述的标准参考文献：其中给出了与局部域、可积函数和拟特征相关的" ζ "函数的一般定义" [T a t e67, §2]"；另见" W e i l "的" B o u r b a k i "研讨班报告" [W e i l66]"。然而早在" 1946 "年，"M a t c h e t t（"同样是" E m i l A r t i n "的学生"）"就在印第安纳大学完成了一篇博士论文" [Mat46]"，开启了用阿代尔和伊代尔重新发展" H e c k e "的" ζ "函数和" $L$ "函数理论。当时" I w a s a w a "也对这一理论的发展有所贡献；参见他最近发表的致" D i e u d o n né "的信" [I w a92]"。"
+Tate 的论文 [Tate67]（写于 1950 年，发表于 1967 年）通常被视为上述整体域 ζ 函数和 $L$ 函数的阿代尔化表述的标准参考文献：其中给出了与局部域、可积函数和拟特征相关的 ζ 函数的一般定义 [Tate67, §2]；另见 Weil 的 Bourbaki 研讨班报告 [Weil66]。然而早在 1946 年，Matchett（同样是 E m i l A r t i n 的学生）就在印第安纳大学完成了一篇博士论文 [Mat46]，开启了用阿代尔和伊代尔重新发展 Hecke 的 ζ 函数和 $L$ 函数理论。当时 Iwasawa 也对这一理论的发展有所贡献；参见他最近发表的致 Dieudonné 的信 [I w a92]。
 
-G o d e m e n t [G o d58a, G o d58b]"、"F u j i s a k i [F u j58] "和" W e i l [W e i l82, C h a p t e r I I I]（"以及" W e i l [W e i l74, C h a p t e r X I]）"以与" I w a s a w a "和" T a t e "相同的方式，将这些结果推广到局部域上的中心单代数；随后" G o d e m e n t–J a c q u e t [G J72] "又将其进一步推广"（"允许表示"）"，为朗兰兹纲领提供了动机。"
+Godement [G o d58a, G o d58b]、Fujisaki [F u j58] 和 Weil [Weil82, C h a p t e r I I I]（以及 Weil [Weil74, C h a p t e r X I]）以与 Iwasawa 和 Tate 相同的方式，将这些结果推广到局部域上的中心单代数；随后 Godement–Jacquet [G J72] 又将其进一步推广（允许表示），为朗兰兹纲领提供了动机。
 
-"作为注" 29.10.24 "所述推广的一个例子，我们以一个稍一般的表述作结。"
+作为注 29.10.24 所述推广的一个例子，我们以一个稍一般的表述作结。
 
-#thm("29.10.25")["设" $F$ "是整体域，"$B$ "是" $F$ "上的中心除代数，"$Phi$ "是" $B$ "上的" S c h w a r t z–B r u h a t "函数，且" $chi: B^times arrow.r m a t h b b C$ "是一个酉特征，其在" $F^times$ "上的限制平凡。定义"
+#thm("29.10.25")[设 $F$ 是整体域，$B$ 是 $F$ 上的中心除代数，$Phi$ 是 $B$ 上的 Schwartz–Bruhat 函数，且 $chi: B^times arrow.r @ B B _ C @$ 是一个酉特征，其在 $F^times$ 上的限制平凡。定义
 $ L_B(s,Phi,chi) := integral_(B^times) Phi(alpha) chi(alpha) norm(alpha)^s d tau^times(alpha). $
-"那么，当" $op("Re") s>1$ "时，函数" $L_B(s,Phi,chi)$ "绝对收敛。若" $chi$ "非平凡，则" $L_B(s,Phi,chi)$ "可全纯延拓到" $m a t h b b C$"，并满足函数方程"
-$ L_B(s,chi)=L_B^(Phi^v e e)(s,chi^(-1)). $]
+那么，当 $op("Re") s>1$ 时，函数 $L_B(s,Phi,chi)$ 绝对收敛。若 $chi$ 非平凡，则 $L_B(s,Phi,chi)$ 可全纯延拓到 $@ B B _ C @$，并满足函数方程
+$ L_B(s,chi)=L_B^(Phi^vee)(s,chi^(-1)). $]
 
-*"证明".* "证明方法与主定理" 29.10.1 "相同，只需追踪特征" $chi$"。在" $s=0,1$ "处"（"函数域情形中更一般地在" $q^s=q^0,q^1$ "处"）"可能出现的留数会乘上"
+*证明.* 证明方法与主定理 29.10.1 相同，只需追踪特征 $chi$。在 $s=0,1$ 处（函数域情形中更一般地在 $q^s=q^0,q^1$ 处）可能出现的留数会乘上
 $ integral_(B(1)/F^times) chi^(-1)(alpha) d tau^(1)(alpha), $
-"当" $chi$ "非平凡时，由特征理论该积分为零，因此" $L$ "函数实际上在这些点全纯。"$square$
+当 $chi$ 非平凡时，由特征理论该积分为零，因此 $L$ 函数实际上在这些点全纯。$square$
 
-== 29.11　T a m a g a w a "数"
+== 29.11　Tamagawa 数
 
-"以主定理" 29.10.1 "为基础，本节将计算相对于上述归一化伊代尔测度的某些商的测度。设" $B$ "是整体域" $F$ "上的一个四元数代数。"
+以主定理 29.10.1 为基础，本节将计算相对于上述归一化伊代尔测度的某些商的测度。设 $B$ 是整体域 $F$ 上的一个四元数代数。
 
 #lem("29.11.1")[
-"设" $Omega$ "是" $B$ "中的实分歧位的集合，并令"
-$ F_(Omega)^(1) := { x in F^(1) : x_v > 0 "for all" v in Omega } $"。"
-"则序列"
+设 $Omega$ 是 $B$ 中的实分歧位的集合，并令
+$ F_(Omega)^(1) := { x in F^(1) : x_v > 0 "for all" v in Omega } $。
+则序列
 $ 1 arrow.r B^1 arrow.r B^(1) o v e r s e t(op("nrd")) arrow.r F_(Omega)^(1) arrow.r 1 $
-"是正合的，从而在" $B^1$ "上给出一个相容的测度，记为" $tau_1$"。在此测度下，有"
+是正合的，从而在 $B^1$ 上给出一个相容的测度，记为 $tau_1$。在此测度下，有
 #eqn("29.11.2")[$tau^(1)(B^times backslash B^(1)) = tau_1(B^1 backslash B^1) tau^(1)(F^times backslash F^(1)).$]
 ]
 
-*"证明".* "约化范数的满射性是在局部建立的，而其核按定义就是" $B^1$"。根据范数的哈塞"–"席林定理"（"主定理" 14.7.4）"，"$B^times$ "在约化范数下的像是" $F_(Omega)^(times)$"，其核为" $B^1$"。此外，自然包含"
+*证明.* 约化范数的满射性是在局部建立的，而其核按定义就是 $B^1$。根据范数的哈塞–席林定理（主定理 14.7.4），$B^times$ 在约化范数下的像是 $F_(Omega)^(times)$，其核为 $B^1$。此外，自然包含
 $ F_(Omega)^(times) backslash F_(Omega)^(1) arrow.r F^times backslash F^(1) $
-"由弱逼近也是满射的。将这些事实合在一起，就得到式" (29.11.2)"。我们也许会想把它概括为带基点集合的正合序列"
-$ 1 arrow.r B^1 backslash B^1 arrow.r B^times backslash B^(1) o v e r s e t(op("nrd")) arrow.r F^times backslash F^(1) arrow.r 1 $"，"
-"但我们将抵制这种诱惑。"□
+由弱逼近也是满射的。将这些事实合在一起，就得到式 (29.11.2)。我们也许会想把它概括为带基点集合的正合序列
+$ 1 arrow.r B^1 backslash B^1 arrow.r B^times backslash B^(1) o v e r s e t(op("nrd")) arrow.r F^times backslash F^(1) arrow.r 1 $，
+但我们将抵制这种诱惑。□
 
-"现在我们证明本章的最终结果。"
+现在我们证明本章的最终结果。
 
 #thm("29.11.3")[
-"设" $B$ "是整体域" $F$ "上的一个四元数代数。则"
+设 $B$ 是整体域 $F$ 上的一个四元数代数。则
 $ tau^(1)(B^times backslash B^(1)) = tau^(1)(F^times backslash F^(1)) = zeta_F^*(1) $
-"以及"
-$ tau_1(B^1 backslash B^1) = 1 $"。"
+以及
+$ tau_1(B^1 backslash B^1) = 1 $。
 ]
 
-*"证明".* "等式" $tau^(1)(F^times backslash F^(1)) = zeta_F^*(1)$ "是将主定理" 29.10.1(c) "应用于" $B = F$ "所得到的结论。若" $B$ "是除代数，则等式" $tau^(1)(B^times backslash B^(1)) = zeta_F^*(1)$ "再次由主定理" 29.10.1(c) "得出，随后由式" (29.11.2) "得到" $tau_1(B^1 backslash B^1) = 1$"。"
+*证明.* 等式 $tau^(1)(F^times backslash F^(1)) = zeta_F^*(1)$ 是将主定理 29.10.1(c) 应用于 $B = F$ 所得到的结论。若 $B$ 是除代数，则等式 $tau^(1)(B^times backslash B^(1)) = zeta_F^*(1)$ 再次由主定理 29.10.1(c) 得出，随后由式 (29.11.2) 得到 $tau_1(B^1 backslash B^1) = 1$。
 
-"最后，我们对剩下的情形作适当修改，并设" $B = M_2(F)$"。此时" $B^1 = SL_2(F)$"，类似地" $B^1 = SL_2(F)$"。由正合序列" (29.11.2)"，我们可以证明"
-$ tau_1(SL_2(F) backslash SL_2(F)) = tau_1(SL_2(F) / SL_2(F)) = 1 $"。"
+最后，我们对剩下的情形作适当修改，并设 $B = M_2(F)$。此时 $B^1 = SL_2(F)$，类似地 $B^1 = SL_2(F)$。由正合序列 (29.11.2)，我们可以证明
+$ tau_1(SL_2(F) backslash SL_2(F)) = tau_1(SL_2(F) / SL_2(F)) = 1 $。
 
-"我们将在带有自对偶测度" $tau$ "和特征标" $psi$ "的" $F^2$（"从" $F$ "扩张而来"）"上进行傅里叶分析。设" $Phi$ "是" $F^2$ "上的一个" S c h w a r t z "函数。其傅里叶变换为"
-#eqn("29.11.3")[$Phi^v e e(y) = integral_(F^2) Phi(x) psi(y^t dot x) d tau(x),$]
-"而泊松求和公式为"
-#eqn("29.11.4")[$sum_(x in F^2) Phi(x) = sum_(y in F^2) Phi^v e e(y).$]
+我们将在带有自对偶测度 $tau$ 和特征标 $psi$ 的 $F^2$（从 $F$ 扩张而来）上进行傅里叶分析。设 $Phi$ 是 $F^2$ 上的一个 Schwartz 函数。其傅里叶变换为
+#eqn("29.11.3")[$Phi^vee(y) = integral_(F^2) Phi(x) psi(y^t dot x) d tau(x),$]
+而泊松求和公式为
+#eqn("29.11.4")[$sum_(x in F^2) Phi(x) = sum_(y in F^2) Phi^vee(y).$]
 
-"群" $SL_2(F)$ "通过左乘作用在列向量" $F^2 backslash {0}$ "上，而" $F^2 backslash {0}$ "中任一点的稳定子是" $SL_2(F)$"。因此"
-#eqn("29.11.5")[$Phi^v e e(0) = integral_(F^2) Phi(x) d tau(x)
+群 $SL_2(F)$ 通过左乘作用在列向量 $F^2 backslash {0}$ 上，而 $F^2 backslash {0}$ 中任一点的稳定子是 $SL_2(F)$。因此
+#eqn("29.11.5")[$Phi^vee(0) = integral_(F^2) Phi(x) d tau(x)
 = integral_(SL_2(F) backslash SL_2(F))
   (sum_(x in F^2) Phi(alpha x) - Phi(0)) d tau_1(alpha).$]
 
-"由式" (29.11.4)"，我们得到"
+由式 (29.11.4)，我们得到
 #eqn("29.11.6")[$sum_(x in F^2) Phi(alpha x)
-= 1 / norm(alpha) sum_(y in F^2) Phi^v e e((alpha^t)^(-1) y),$]
-"并且" $norm(alpha)_(SL_2(F)) = 1$"。将式" (29.11.6)"代入式" (29.11.5)"，得到"
+= 1 / norm(alpha) sum_(y in F^2) Phi^vee((alpha^t)^(-1) y),$]
+并且 $norm(alpha)_(SL_2(F)) = 1$。将式 (29.11.6)代入式 (29.11.5)，得到
 #eqn("29.11.7")[$integral_(F^2) Phi(x) d tau(x)
 = integral_(SL_2(F) backslash SL_2(F))
-  (sum_(y in F^2) Phi^v e e((alpha^t)^(-1) y) - Phi(0))
+  (sum_(y in F^2) Phi^vee((alpha^t)^(-1) y) - Phi(0))
   d tau_1(alpha).$]
 
-"在式" (29.11.7) "中替换" $Phi arrow.l Phi^v e e$ "以及" $alpha arrow.l (alpha^t)^(-1)$（"测度保持不变"）"，得到"
-#eqn("29.11.8")[$Phi(0) = integral_(F^2) Phi^v e e(x) d tau(x)
+在式 (29.11.7) 中替换 $Phi arrow.l Phi^vee$ 以及 $alpha arrow.l (alpha^t)^(-1)$（测度保持不变），得到
+#eqn("29.11.8")[$Phi(0) = integral_(F^2) Phi^vee(x) d tau(x)
 = integral_(SL_2(F) backslash SL_2(F))
-  (sum_(y in F^2) Phi(alpha y) - Phi^v e e(0))
+  (sum_(y in F^2) Phi(alpha y) - Phi^vee(0))
   d tau_1(alpha).$]
 
-"用式" (29.11.8) "减去式" (29.11.5)"，得到"
-$ Phi^v e e(0) - Phi(0)
+用式 (29.11.8) 减去式 (29.11.5)，得到
+$ Phi^vee(0) - Phi(0)
 = integral_(SL_2(F) backslash SL_2(F))
-  (Phi^v e e(0) - Phi(0)) d tau_1(alpha) $
-$ = tau_1(SL_2(F) backslash SL_2(F))(Phi^v e e(0) - Phi(0)). $
+  (Phi^vee(0) - Phi(0)) d tau_1(alpha) $
+$ = tau_1(SL_2(F) backslash SL_2(F))(Phi^vee(0) - Phi(0)). $
 
-"取满足" $Phi(0) ne Phi^v e e(0)$ "的" $Phi$"，便得到"
-$ tau_1(SL_2(F) backslash SL_2(F)) = 1 $"。"□
+取满足 $Phi(0) ne Phi^vee(0)$ 的 $Phi$，便得到
+$ tau_1(SL_2(F) backslash SL_2(F)) = 1 $。□
 
 #rem("29.11.9")[
-"我们回到注" 29.8.8"。一般而言，对于数域" $F$ "上的半单代数群" $G$ "的阿代尔点，存在一种自然的内在测度，称为" T a m a g a w a "测度。相对于" T a m a g a w a "测度，体积" $vol(G(F) backslash G(F))$ "是有限的，而" $G$（"在" $F$ "上"）"的" T a m a g a w a "数定义为"
+我们回到注 29.8.8。一般而言，对于数域 $F$ 上的半单代数群 $G$ 的阿代尔点，存在一种自然的内在测度，称为 Tamagawa 测度。相对于 Tamagawa 测度，体积 $vol(G(F) backslash G(F))$ 是有限的，而 $G$（在 $F$ 上）的 Tamagawa 数定义为
 $ tau(G) := vol(G(F) backslash G(F)). $
 
-"例如，在上文中，我们计算了与约化范数为" $1$ "的四元数" $B^1$ "相关的群" $G$ "的体积。"
+例如，在上文中，我们计算了与约化范数为 $1$ 的四元数 $B^1$ 相关的群 $G$ 的体积。
 
-"在" 20 "世纪" 50 "年代后期，"T a m a g a w a "定义了" T a m a g a w a "测度" [T a m66]"。"W e i l [W e i l82]（"以" 1959—1960 "年在普林斯顿讲课的笔记为基础"）"计算出，对于经典的半单单连通群" $G$"，有" $tau(G) = 1$"；这一结论在一般情形下成立的猜想被称为" W e i l "关于" T a m a g a w a "数的猜想。这一困难的猜想经过许多人的努力才得以证明：历史请参见" S c h a r l a u [S c h a2009, §2]"。特别地，二次型的正交群的" T a m a g a w a "数的计算，重新得到计算格的一个属的质量的" S m i t h–M i n k o w s k i–S i e g e l "质量公式。"
+在 20 世纪 50 年代后期，Tamagawa 定义了 Tamagawa 测度 [T a m66]。Weil [Weil82]（以 1959—1960 年在普林斯顿讲课的笔记为基础）计算出，对于经典的半单单连通群 $G$，有 $tau(G) = 1$；这一结论在一般情形下成立的猜想被称为 Weil 关于 Tamagawa 数的猜想。这一困难的猜想经过许多人的努力才得以证明：历史请参见 Scharlau [S c h a2009, §2]。特别地，二次型的正交群的 Tamagawa 数的计算，重新得到计算格的一个属的质量的 Smith–Minkowski–Siegel 质量公式。
 ]
 
-== "习题"
+== 习题
 
 #exer("29.1")[
-"设" $mu_p$ "是" $bb(Q)_p$ "上的标准" H a a r "测度。"
+设 $mu_p$ 是 $bb(Q)_p$ 上的标准 Haar 测度。
 
-(a) "令" $D(a, delta) := { x in bb(Q)_p : abs(x - a) < delta }$"，其中" $delta in bb(R)_(>0)$"，且" $a in bb(Q)_p$"。计算开球" $D(a, delta)$ "的测度，并对半径为" $delta in bb(R)_(ge 0)$ "的闭球重复此计算。"
+(a) 令 $D(a, delta) := { x in bb(Q)_p : abs(x - a) < delta }$，其中 $delta in bb(R)_(>0)$，且 $a in bb(Q)_p$。计算开球 $D(a, delta)$ 的测度，并对半径为 $delta in bb(R)_(ge 0)$ 的闭球重复此计算。
 
-(b) "证明"
-$ integral_(bb(Z)_p) log(abs(x)_p) d mu_p(x) = - log(p) / (p - 1) $"。"
+(b) 证明
+$ integral_(bb(Z)_p) log(abs(x)_p) d mu_p(x) = - log(p) / (p - 1) $。
 ]
 
 #exer("29.2")[
-"令" $F := bb(F)_q(T)$"；则" $F$ "是" $bb(P)^1$ "的函数域，而" $bb(P)^1$ "是一个亏格为" $g = 0$ "的曲线，并且"
-$ zeta_F(s) = 1 / ((1 - q^(-s))(1 - q^(1-s))) $"。"
-"令" $B := M_2(F)$"。直接验证按式" (29.8.1) "定义的" $zeta_B(s)$ "满足"
-$ zeta_B(1 - s) = q^(4 - 8s) zeta_B(s) $"，"
-"然后将此结果与定理" 29.10.23 "比较。"
+令 $F := bb(F)_q(T)$；则 $F$ 是 $bb(P)^1$ 的函数域，而 $bb(P)^1$ 是一个亏格为 $g = 0$ 的曲线，并且
+$ zeta_F(s) = 1 / ((1 - q^(-s))(1 - q^(1-s))) $。
+令 $B := M_2(F)$。直接验证按式 (29.8.1) 定义的 $zeta_B(s)$ 满足
+$ zeta_B(1 - s) = q^(4 - 8s) zeta_B(s) $，
+然后将此结果与定理 29.10.23 比较。
 ]
 
 #exer("29.3")[
-"设" $G$ "是一个局部紧、第二可数的拓扑群，且" $H le G$ "是一个子群。"
+设 $G$ 是一个局部紧、第二可数的拓扑群，且 $H le G$ 是一个子群。
 
-(a) "证明" $G / H$ "是局部紧的。"["提示：使用习题" 12.4"。"]
+(a) 证明 $G / H$ 是局部紧的。[提示：使用习题 12.4。]
 
-(b) "若" $H$ "是闭的，证明" $G / H$ "是" H a u s d o r f f "的"（"重复习题" 12.5）"。"
-["本习题中不要求" $G$ "是" H a u s d o r f f "的。"]
+(b) 若 $H$ 是闭的，证明 $G / H$ 是 Hausdorff 的（重复习题 12.5）。
+[本习题中不要求 $G$ 是 Hausdorff 的。]
 ]
 
 #exer("29.4")[
-"设" $G$ "是一个" H a u s d o r f f"、局部紧、第二可数的拓扑群。"
+设 $G$ 是一个 Hausdorff、局部紧、第二可数的拓扑群。
 
-(a) "设" $mu, mu' $ "是" $G$ "上的两个" H a a r "测度。证明存在" $kappa in bb(R)_(>0)$"，使得" $mu' = kappa mu$"。"
+(a) 设 $mu, mu' $ 是 $G$ 上的两个 Haar 测度。证明存在 $kappa in bb(R)_(>0)$，使得 $mu' = kappa mu$。
 
-(b) "设" $mu$ "是" $G$ "上的左" H a a r "测度。证明" $mu(G) < infinity$ "当且仅当" $G$ "是紧的。"["提示：使用习题" 12.4"。"]
+(b) 设 $mu$ 是 $G$ 上的左 Haar 测度。证明 $mu(G) < infinity$ 当且仅当 $G$ 是紧的。[提示：使用习题 12.4。]
 ]
 
 #exer("29.5")[
-"设" $G$ "是一个" H a u s d o r f f"、局部紧、第二可数的拓扑群。设" $mu$ "是" $G$ "上的左" H a a r "测度。证明模函数"
+设 $G$ 是一个 Hausdorff、局部紧、第二可数的拓扑群。设 $mu$ 是 $G$ 上的左 Haar 测度。证明模函数
 $ Delta_G : G arrow.r bb(R)_(>0) $
-"是群同态。"
+是群同态。
 ]
 
 #exer("29.6")[
-"设" $A$ "是一个" H a u s d o r f f"、局部紧、第二可数的拓扑环，且" $a, b in A^times$"。证明"
-$ norm(a b) = norm(a) norm(b) $"。"
+设 $A$ 是一个 Hausdorff、局部紧、第二可数的拓扑环，且 $a, b in A^times$。证明
+$ norm(a b) = norm(a) norm(b) $。
 ]
 
 #exer("29.7")[
-"考虑正合序列"
-$ 1 arrow.r { plus.minus 1 } arrow.r bb(R)^times o v e r s e t(phi) arrow.r bb(R)_(>0)^times arrow.r 1 $"，"
-"其中映射" $phi$ "可以取为对" $plus.minus 1$ "的商"（"等价地，取绝对值"）"，也可以取为映射" $x arrow.r x^2$"。给" $bb(R)^times$ "和" $bb(R)_(>0)^times$ "配备标准" H a a r "测度" $d x / abs(x)$"。对于" $phi$ "的这两种取法，计算在" $ { plus.minus 1 } $ "上唯一的相容测度，并证明它们相差一个因子" $2$"。"
+考虑正合序列
+$ 1 arrow.r { plus.minus 1 } arrow.r bb(R)^times o v e r s e t(phi) arrow.r bb(R)_(>0)^times arrow.r 1 $，
+其中映射 $phi$ 可以取为对 $plus.minus 1$ 的商（等价地，取绝对值），也可以取为映射 $x arrow.r x^2$。给 $bb(R)^times$ 和 $bb(R)_(>0)^times$ 配备标准 Haar 测度 $d x / abs(x)$。对于 $phi$ 的这两种取法，计算在 $ { plus.minus 1 } $ 上唯一的相容测度，并证明它们相差一个因子 $2$。
 ]
 
 #exer("29.8")[
-"完成引理" 29.5.18 "的证明。"["提示：使用" I w a s a w a "分解"（"命题" 33.4.2 "和引理" 36.2.7）"可能会有所帮助。"]
+完成引理 29.5.18 的证明。[提示：使用 Iwasawa 分解（命题 33.4.2 和引理 36.2.7）可能会有所帮助。]
 ]
 
 #exer("29.9")[
-"如下证明命题" 29.6.9"。设" $F$ "是一个非阿基米德局部域，且" $psi : F arrow.r bb(C)^1$ "是" $F$ "的一个非平凡酉特征标，例如标准酉特征标。对每个" $x in F$"，定义" $psi_x : F arrow.r bb(C)^1$ "为"
-$ psi_x(y) = psi(x y) $"。"
+如下证明命题 29.6.9。设 $F$ 是一个非阿基米德局部域，且 $psi : F arrow.r bb(C)^1$ 是 $F$ 的一个非平凡酉特征标，例如标准酉特征标。对每个 $x in F$，定义 $psi_x : F arrow.r bb(C)^1$ 为
+$ psi_x(y) = psi(x y) $。
 
-(a) "证明" $psi_x$ "仍然是" $F$ "的一个酉特征标，并且" $psi_x$ "是平凡的当且仅当" $x = 0$"。"
+(a) 证明 $psi_x$ 仍然是 $F$ 的一个酉特征标，并且 $psi_x$ 是平凡的当且仅当 $x = 0$。
 
-(b) "证明"
-$ Psi : F arrow.r F^v e e, quad x arrow.r psi_x $
-"定义了一个连续的单射群同态。"["提示：回忆" $F^v e e$ "继承了紧开拓扑，因此单位元的邻域基由"
-$ { f in F^v e e : f(K) subset.eq V } $
-"给出，其中" $K subset.eq F$ "是紧集，"$V subset.eq F^v e e$ "是" $1$ "的一个开邻域。给定这样的" $K,V$"，证明存在" $0$ "的一个开邻域" $U subset.eq F$"，使得对所有" $x in U$ "都有" $x K subset.eq psi^(-1)(V)$"。"]
+(b) 证明
+$ Psi : F arrow.r F^vee, quad x arrow.r psi_x $
+定义了一个连续的单射群同态。[提示：回忆 $F^vee$ 继承了紧开拓扑，因此单位元的邻域基由
+$ { f in F^vee : f(K) subset.eq V } $
+给出，其中 $K subset.eq F$ 是紧集，$V subset.eq F^vee$ 是 $1$ 的一个开邻域。给定这样的 $K,V$，证明存在 $0$ 的一个开邻域 $U subset.eq F$，使得对所有 $x in U$ 都有 $x K subset.eq psi^(-1)(V)$。]
 
-(c) "证明" $Psi(F)$ "在" $F^v e e$ "中稠密。"["提示：若对所有" $x in F$ "都有" $psi_x(y) = 0$"，则" $y = 0$"。"]
+(c) 证明 $Psi(F)$ 在 $F^vee$ 中稠密。[提示：若对所有 $x in F$ 都有 $psi_x(y) = 0$，则 $y = 0$。]
 
-(d) "证明" $Psi^(-1)$ "连续"（"在其像上"）"。"["提示：沿着" (b) "中的相反方向进行。"]
+(d) 证明 $Psi^(-1)$ 连续（在其像上）。[提示：沿着 (b) 中的相反方向进行。]
 
-(e) "证明" $Psi(F)$ "是完备的，从而是" $F^v e e$ "的闭子群。得出结论："$Psi$ "是拓扑群的同构。"
+(e) 证明 $Psi(F)$ 是完备的，从而是 $F^vee$ 的闭子群。得出结论：$Psi$ 是拓扑群的同构。
 ]
 
 #exer("29.10")[
-"如下完成数域" $F$ "情形下定理" 29.10.20 "的证明。根据" $B'$ "的选取，我们已经证明" $Z_(Phi B)(s)$ "除了" $s = 0,1$ "以外都是全纯的，并且当对某个" $v in Ram(B')$ "有" $q_v^s = q_v^(1/2)$ "时也可能例外。证明通过改变" $B'$ "的选取，"$Z_(Phi B)(s)$ "在" $s = 0, 1/2, 1$ "之外都是全纯的。"
+如下完成数域 $F$ 情形下定理 29.10.20 的证明。根据 $B'$ 的选取，我们已经证明 $Z_(Phi B)(s)$ 除了 $s = 0,1$ 以外都是全纯的，并且当对某个 $v in Ram(B')$ 有 $q_v^s = q_v^(1/2)$ 时也可能例外。证明通过改变 $B'$ 的选取，$Z_(Phi B)(s)$ 在 $s = 0, 1/2, 1$ 之外都是全纯的。
 ]
 
 #exer("29.11")[
-"设" $B$ "是整体域" $F$ "上的一个四元数代数。证明存在紧集" $E subset.eq B$"，使得映射" $B arrow.r B backslash B$ "在" $E$ "上不是单射。"["提示：接受第" 29.3 "节的结果，并取满足" $mu(E) > mu(B backslash B)$ "的" $E$"，然后进行积分。"]
+设 $B$ 是整体域 $F$ 上的一个四元数代数。证明存在紧集 $E subset.eq B$，使得映射 $B arrow.r B backslash B$ 在 $E$ 上不是单射。[提示：接受第 29.3 节的结果，并取满足 $mu(E) > mu(B backslash B)$ 的 $E$，然后进行积分。]
 ]
 
 #exer("29.12")[
-"沿着定理" 29.11.3 "的证明，证明当" $B = M_n(F)$ "时"
+沿着定理 29.11.3 的证明，证明当 $B = M_n(F)$ 时
 $ tau^(1)(B^times backslash B^(1)) = tau^(1)(F^times backslash F^(1)) = zeta_F^*(1) $
-"以及"
-$ tau_1(B^1 backslash B^1) = 1 $"。"
+以及
+$ tau_1(B^1 backslash B^1) = 1 $。
 ]
 
-== "习题"
+== 习题
 
 #exer("29.13")[
-"本习题假设读者具备代数曲线的一些背景知识，参见例如" S i l v e r m a n [S i l2009, C h a p t e r I I]"；更广泛的综述可参见" R o s e n [R o s2002]"。设" $F$ "是定义在" $bb(F)_q$ "上的曲线" $X$ "的函数域。除子群" $D i v X$ "是由位" $v$ "的集合生成的自由阿贝尔群；它带有次数映射" $deg: D i v X arrow.r bb(Z)$"，其中"
-$deg v = [k_v : bb(F)_q]$"，"
-"这里" $k_v$ "是" $v$ "处的剩余域。一个非零元素" $f in F^times$ "的除子为"
-$d i v f = sum_v op("ord")_v(f)v$"。"
-$X$ "上的一个非零亚纯微分" $omega$ "也有除子"
-$K := sum_v a_v v$"，"
-"其中"
-$a_v = op("ord")_v(omega/d t_v)$"，"
-"而" $t_v$ "是" $v$ "处的局部参数；我们称" $K$ "为典范除子。给定"
-$D = sum_v d_v v in D i v X$"，"
-"令"
-$cal(L)(D) := product_v frak(p)_v^(-d_v) subset.eq bb(A)_F$"，"
-"并令"
-$L(D) := cal(L)(D) sect F = { f in F : op("ord")_v(f) ge -d_v }$"，"
-"最后令"
-$e l l(D) := dim_(bb(F)_q) L(D)$"。定义" $X$ "或" $F$ "的亏格为"
-$g := e l l(K) in bb(Z)_(ge 0)$"。"
+本习题假设读者具备代数曲线的一些背景知识，参见例如 Silverman [S i l2009, C h a p t e r I I]；更广泛的综述可参见 Rosen [R o s2002]。设 $F$ 是定义在 $bb(F)_q$ 上的曲线 $X$ 的函数域。除子群 $D i v X$ 是由位 $v$ 的集合生成的自由阿贝尔群；它带有次数映射 $deg: D i v X arrow.r bb(Z)$，其中
+$deg v = [k_v : bb(F)_q]$，
+这里 $k_v$ 是 $v$ 处的剩余域。一个非零元素 $f in F^times$ 的除子为
+$d i v f = sum_v op("ord")_v(f)v$。
+$X$ 上的一个非零亚纯微分 $omega$ 也有除子
+$K := sum_v a_v v$，
+其中
+$a_v = op("ord")_v(omega/d t_v)$，
+而 $t_v$ 是 $v$ 处的局部参数；我们称 $K$ 为典范除子。给定
+$D = sum_v d_v v in D i v X$，
+令
+$cal(L)(D) := product_v frak(p)_v^(-d_v) subset.eq bb(A)_F$，
+并令
+$L(D) := cal(L)(D) sect F = { f in F : op("ord")_v(f) ge -d_v }$，
+最后令
+$ell(D) := dim_(bb(F)_q) L(D)$。定义 $X$ 或 $F$ 的亏格为
+$g := ell(K) in bb(Z)_(ge 0)$。
 
-(a) "证明，"$L(D)$ "的特征函数" $Phi$ "是" $q^(deg D - deg K/2)$ "倍的" $L(K-D)$ "的特征函数。"
+(a) 证明，$L(D)$ 的特征函数 $Phi$ 是 $q^(deg D - deg K/2)$ 倍的 $L(K-D)$ 的特征函数。
 
-(b) "对" $Phi$ "应用泊松求和公式，得到"
-$ q^(e l l(D)) = q^(deg D - deg K/2) q^(e l l(K-D)) $"，"
-"从而"
-$e l l(D) = deg D - 1/2 deg K + e l l(K-D)$"。"
+(b) 对 $Phi$ 应用泊松求和公式，得到
+$ q^(ell(D)) = q^(deg D - deg K/2) q^(ell(K-D)) $，
+从而
+$ell(D) = deg D - 1/2 deg K + ell(K-D)$。
 
-(c) "在" (b) "中代入" $D = 0$"，得到" $L(0) = bb(F)_q$"，即常值函数，并推出"
-$deg K = 2g - 2$"。"
+(c) 在 (b) 中代入 $D = 0$，得到 $L(0) = bb(F)_q$，即常值函数，并推出
+$deg K = 2g - 2$。
 
-(d) "推出黎曼"–"罗赫定理"
-#eqn("29.11.10")[$e l l(D) - e l l(K-D) = deg D + 1 - g$]
+(d) 推出黎曼–罗赫定理
+#eqn("29.11.10")[$ell(D) - ell(K-D) = deg D + 1 - g$]
 ]
 
 #exer("29.14")[
-"证明定理" 29.10.25"。"
+证明定理 29.10.25。
 ]

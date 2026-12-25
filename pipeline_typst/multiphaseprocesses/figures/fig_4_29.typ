@@ -69,29 +69,29 @@
 // 表格数据：每行为 (底物名称, 6 个单元格)
 //   单元格为 none（空白）或 (底色, 文字行数组)
 #let data = (
-  ("Reactants", (
+  ("反应物", (
     ("#B7DB9E", (
       ("b", "1-Butanol", 6.0pt),
       ("r", "(Behr et al. 2008; Gaide et", 3.9pt, 1),
       ("r", "al. 2016c)", 3.9pt, 1),
-      ("b", "Polyethylene", 6.0pt),
-      ("b", "glycol 1000", 6.0pt),
+      ("b", "聚乙烯", 6.0pt),
+      ("b", "乙二醇1000", 6.0pt),
       ("r", "(Behr and Miao 2005)", 3.9pt, 1),
-      ("b", "Acetonitril", 6.0pt),
+      ("b", "乙腈", 6.0pt),
       ("b", "N-Methyl", 6.0pt),
-      ("b", "pyrrolidone", 6.0pt),
-      ("b", "Ethanol", 6.0pt),
+      ("b", "吡咯烷酮", 6.0pt),
+      ("b", "乙醇", 6.0pt),
       ("r", "(Behr et al. 2013a)", 3.9pt, 1),
-      ("b", "Triethylamine", 6.0pt),
+      ("b", "三乙胺", 6.0pt),
       ("r", "(Bergbreiter et al. 2003)", 3.9pt, 1),
     )),
     ("#B7DB9E", (
       ("b", "1,4-Dioxane", 6.0pt),
-      ("b", "Tetrahydrofuran", 6.0pt),
+      ("b", "四氢呋喃", 6.0pt),
       ("r", "(Behr and Fängewich 2003)", 3.9pt, 1),
-      ("b", "Toluene", 6.0pt),
+      ("b", "甲苯", 6.0pt),
       ("r", "(Behr and Miao 2004)", 3.9pt, 1),
-      ("b", "Methanol", 6.0pt),
+      ("b", "甲醇", 6.0pt),
       ("r", "(Behr et al. 2012)", 3.9pt, 1),
     )),
     none,
@@ -100,9 +100,9 @@
       ("r", "(Behr et al. 2014b; Behr et", 3.9pt, 1),
       ("r", "al. 2012)", 3.9pt, 1),
       ("b", "1,4-Dioxane,", 6.0pt),
-      ("b", "Tetrahydrofuran,", 6.0pt),
-      ("b", "Ethanol, Anisole,", 6.0pt),
-      ("b", "Toluene", 6.0pt),
+      ("b", "四氢呋喃，", 6.0pt),
+      ("b", "乙醇、苯甲醚、", 6.0pt),
+      ("b", "甲苯", 6.0pt),
       ("r", "(Behr and Fängewich 2003)", 3.9pt, 1),
     )),
     none,
@@ -110,7 +110,7 @@
   )),
   ("1-Hexanol", (
     ("#E4F0DB", (
-      ("b", "Methanol", 6.0pt),
+      ("b", "甲醇", 6.0pt),
       ("r", "(Behr et al. 2011)", 3.9pt, 1),
     )),
     none,
@@ -119,64 +119,64 @@
     none,
     none,
   )),
-  ("Cyclohexane", (
+  ("环己烷", (
     none,
     none,
     none,
     ("#B7DB9E", (
-      ("b", "Toluene", 6.0pt),
+      ("b", "甲苯", 6.0pt),
       ("r", "(Behr and Toslu 1999;", 3.9pt, 1),
       ("r", "Huang et al. 2015)", 3.9pt, 1),
-      ("b", "Ethyle Acetate", 6.0pt),
+      ("b", "醋酸乙酯", 6.0pt),
       ("r", "(Huang et al. 2015)", 3.9pt, 1),
     )),
     ("#E4F0DB", (
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Chiba et al. 2002)", 3.9pt, 1),
     )),
     ("#B7DB9E", (
-      ("b", "Dimethylacetamide", 6.0pt),
+      ("b", "二甲基乙酰胺", 6.0pt),
       ("r", "(Chiba et al. 2002; Kim et", 3.9pt, 1),
       ("r", "al. 2008c; Kim et al.", 3.9pt, 1),
       ("r", "2008a)", 3.9pt, 1),
     )),
   )),
-  ("Methyl cyclohexane", (
+  ("甲基环己烷", (
     none,
     none,
     none,
     none,
     none,
     ("#B7DB9E", (
-      ("b", "Dimethylacetamide", 6.0pt),
+      ("b", "二甲基乙酰胺", 6.0pt),
       ("r", "(Chiba et al. 2002; Kim et", 3.9pt, 1),
       ("r", "al. 2008c; Kim et al.", 3.9pt, 1),
       ("r", "2008a)", 3.9pt, 1),
     )),
   )),
-  ("n-heptane", (
+  ("正庚烷", (
     ("#CEE4BA", (
-      ("b", "Ethanol", 6.0pt),
+      ("b", "乙醇", 6.0pt),
       ("r", "(Bergbreiter et al. 1998;", 3.9pt, 1),
       ("r", "Bergbreiter et al. 2000)", 3.9pt, 1),
     )),
     ("#B7DB9E", (
-      ("b", "Toluene", 6.0pt),
+      ("b", "甲苯", 6.0pt),
       ("r", "(Huang et al. 2008)", 3.9pt, 1),
       ("b", "1,4-Dioxane", 6.0pt),
       ("r", "(Yang et al. 2007)", 3.9pt, 1),
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Lu et al. 2006)", 3.9pt, 1),
-      ("b", "*monoalkylether", 6.0pt),
+      ("b", "*单烷基醚", 6.0pt),
     )),
     none,
     ("#E4F0DB", (
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Tijani and El Ali 2006)", 3.9pt, 1),
     )),
     none,
     ("#89C763", (
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Behr et al. 2010a;", 3.9pt, 1),
       ("r", "Mizugaki et al. 2002;", 3.9pt, 1),
       ("r", "Bergbreiter et al. 2003;", 3.9pt, 1),
@@ -185,11 +185,11 @@
       ("r", "et al. 2016)", 3.9pt, 1),
     )),
   )),
-  ("n-decane", (
+  ("正癸烷", (
     none,
     none,
     ("#89C763", (
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Vorholt et al. 2013; Behr et", 3.9pt, 1),
       ("r", "al. 2014a; Vorholt et al.", 3.9pt, 1),
       ("r", "2017; Behr et al. 2013b;", 3.9pt, 1),
@@ -199,13 +199,13 @@
       ("r", "al. 2017; Behr et al. 2012)", 3.9pt, 1),
     )),
     ("#CEE4BA", (
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Schäfer et al. 2012; Ternel", 3.9pt, 1),
       ("r", "et al. 2013)", 3.9pt, 1),
     )),
     none,
     ("#89C763", (
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Brunsch and Behr 2013;", 3.9pt, 1),
       ("r", "Dreimann et al. 2016a;", 3.9pt, 1),
       ("r", "Zagajewski et al. 2014b;", 3.9pt, 1),
@@ -218,34 +218,34 @@
       ("r", "2012)", 3.9pt, 1),
     )),
   )),
-  ("n-dodecane", (
+  ("正十二烷", (
     none,
     none,
     ("#B7DB9E", (
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Gaide et al. 2016a;", 3.9pt, 1),
       ("r", "Lemberg and Sadowski", 3.9pt, 1),
       ("r", "2016; Benski et al.", 3.9pt, 1),
       ("r", "2017)", 3.9pt, 1),
     )),
     ("#B7DB9E", (
-      ("b", "1, 4-dioxane", 6.0pt),
+      ("b", "1,4-二氧六环", 6.0pt),
       ("r", "(Shaharun et al. 2010)", 3.9pt, 1),
-      ("b", "1, 4-dioxane,", 6.0pt),
-      ("b", "Pyrrolidones", 6.0pt),
-      ("b", "(N-methyl, ethyl,", 6.0pt),
-      ("b", "octyl),", 6.0pt),
-      ("b", "Ethyl-lactate,", 6.0pt),
-      ("b", "Butyl-lactate,", 6.0pt),
+      ("b", "1,4-二氧六环，", 6.0pt),
+      ("b", "吡咯烷酮", 6.0pt),
+      ("b", "(N-甲基、乙基、", 6.0pt),
+      ("b", "辛基），", 6.0pt),
+      ("b", "乳酸乙酯，", 6.0pt),
+      ("b", "乳酸丁酯，", 6.0pt),
       ("b", "p-Xylene", 6.0pt),
       ("r", "(Behr and Roll 2005a; Behr", 3.9pt, 1),
       ("r", "et al. 2005b; Behr et al.", 3.9pt, 1),
       ("r", "2005a)", 3.9pt, 1),
-      ("b", "+ other carbonates", 6.0pt),
+      ("b", "+ 其他碳酸盐", 6.0pt),
     )),
     none,
     ("#E4F0DB", (
-      ("m", "Reactants", 6.0pt),
+      ("m", "反应物", 6.0pt),
       ("r", "(Ternel et al. 2013)", 3.9pt, 1),
     )),
   )),
@@ -285,12 +285,12 @@
 
   // ============ 3. 表头文字（蓝色行，白色粗体、居中）============
   let head = (
-    (1, ("Water",)),
-    (2, ("Ethylene glycol /", "Polyethylene", "glycol")),
-    (3, ("Methanol",)),
-    (4, ("Propylene", "Carbonate")),
-    (5, ("Nitroalkanes", "(C1+C2)")),
-    (6, ("Dimethyl", "formamide")),
+    (1, ("水",)),
+    (2, ("乙二醇 /", "聚乙烯", "乙二醇")),
+    (3, ("甲醇",)),
+    (4, ("丙烯", "碳酸盐")),
+    (5, ("硝基烷烃", "(C1+C2)")),
+    (6, ("二甲基", "甲酰胺")),
   )
   for (c, lines) in head {
     let n = lines.len()

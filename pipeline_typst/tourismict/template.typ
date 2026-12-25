@@ -67,12 +67,12 @@
     ]
   }
   // 三级标题：节 / 参考文献
-  show heading.where(level: 3): it => block(above: 1.15em, below: 0.48em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 12.1pt, fill: c-main, it.body)
   ]
   // 四级标题：小节
-  show heading.where(level: 4): it => block(above: 0.92em, below: 0.38em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.92em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 10.9pt, fill: c-main-d, it.body)
   ]
@@ -213,7 +213,7 @@
 // ---------------- 参考文献 ----------------
 #let refhead() = heading(level: 3, numbering: none, outlined: true, bookmarked: true, [参考文献])
 #let refs-list(..items) = block(width: 100%, above: 0.35em, below: 0.9em)[
-  #set par(first-line-indent: 0pt, hanging-indent: 1.35em, justify: false, leading: 0.72em, spacing: 0.42em)
+  #set par(first-line-indent: 0pt, hanging-indent: 1.15em, justify: false, leading: 0.72em, spacing: 0.42em)
   #set text(size: 9.0pt)
   #for (i, it) in items.pos().enumerate() {
     if i > 0 { parbreak() }
@@ -239,8 +239,8 @@
     #text(size: 9.8pt, fill: rgb("#3a2a12"))[ENTER 2023 电子旅游会议论文集]
     #v(0.35em)
     #text(size: 42pt, weight: "bold", fill: rgb("#151515"), font: ("Noto Sans SC",))[
-      旅游信息与\
-      通信技术 2023
+      旅游信息与通信技术\
+      2023
     ]
     #v(0.55em)
     #line(length: 34%, stroke: 1.8pt + rgb("#1c2430"))
@@ -257,14 +257,14 @@
   ])
   #place(top + left, dx: 3.1cm, dy: 16.9cm, box(width: 16cm)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
-    #text(size: 10.3pt, fill: rgb("#231a0c"), font: ("Times New Roman",))[
-      Berta Ferrer-Rosell · David Massimo · Katerina Berezina　*Editors*
+    #text(size: 10.3pt, fill: rgb("#231a0c"))[
+      贝尔塔·费雷尔-罗塞尔　大卫·马西莫　卡特琳娜·贝雷齐娜　编
     ]
   ])
   #place(top + left, dx: 3.1cm, dy: 17.9cm, box(width: 16cm)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
     #text(size: 9.2pt, fill: rgb("#3a2a12"), font: ("Times New Roman",))[
-      Berta Ferrer-Rosell, David Massimo, Katerina Berezina 编
+      Berta Ferrer-Rosell · David Massimo · Katerina Berezina (Eds.)
     ]
   ])
   #place(top + left, dx: 3.1cm, dy: 25.1cm, box(width: 16cm)[

@@ -20,7 +20,7 @@
 
 按照惯例，森林图还应包含用于执行荟萃分析的效应大小数据。这为其他人提供了复制我们的结果所需的数据。
 
-#fig-block((image("../figures/ch06_ch06-0009_0_forest_sep.png", width: 100%),), [图 6.1　森林图的关键要素。])
+#fig-block((image("../figures/ch06_ch06-0009_0_forest_sep.svg", width: 100%),), [图 6.1　森林图的关键要素。])
 
 在图的底部，菱形代表平均效果。菱形的长度表示 x 轴上汇总结果的置信区间。通常，森林图还包括一条垂直的#strong[参考线]，它指示 x 轴上的点等于无影响。正如我们将在接下来的示例中看到的，森林图还可以通过显示异质性度量（例如 $I^2$ 或 $τ^2$）来增强。
 
@@ -55,7 +55,7 @@
 
 #r-code("meta::forest(m.gen, \n             sortvar = TE,\n             prediction = TRUE, \n             print.tau2 = FALSE,\n             leftlabs = c(\"Author\", \"g\", \"SE\"))")
 
-#fig-block((image("../figures/ch06_ch06-0033_0_unnamed-chunk-165-1.png", width: 88%),), [图 6.2　森林图])
+#fig-block((image("../figures/ch06_ch06-0033_0_unnamed-chunk-165-1.svg", width: 88%),), [图 6.2　森林图])
 
 `meta::forest` 为我们提供的情节看起来已经相当不错了。我们还看到图中添加了一条黑线，代表我们的汇总效应周围的预测区间。
 
@@ -65,7 +65,7 @@
 
 #r-code("meta::forest(m.gen, \n             sortvar = TE,\n             prediction = TRUE, \n             print.tau2 = FALSE,\n             leftcols = c(\"studlab\", \"TE\", \"seTE\", \"RiskOfBias\"),\n             leftlabs = c(\"Author\", \"g\", \"SE\", \"Risk of Bias\"))")
 
-#fig-block((image("../figures/ch06_ch06-0038_0_unnamed-chunk-167-1.png", width: 88%),), [图 6.3　森林图])
+#fig-block((image("../figures/ch06_ch06-0038_0_unnamed-chunk-167-1.svg", width: 88%),), [图 6.3　森林图])
 
 我们看到，现在每项研究的偏倚风险信息都已添加到森林图中。
 
@@ -80,13 +80,13 @@
 
 #r-code("meta::forest(m.gen, layout = \"JAMA\")")
 
-#fig-block((image("../figures/ch06_ch06-0045_0_unnamed-chunk-169-1.png", width: 75%),), [图 6.4　森林图])
+#fig-block((image("../figures/ch06_ch06-0045_0_unnamed-chunk-169-1.svg", width: 75%),), [图 6.4　森林图])
 
 另一种布局是`"RevMan5"`，它生成的森林图类似于 Cochrane 的 #strong[Review Manager 5] 生成的森林图。
 
 #r-code("meta::forest(m.gen, layout = \"RevMan5\")")
 
-#fig-block((image("../figures/ch06_ch06-0048_0_unnamed-chunk-171-1.png", width: 75%),), [图 6.5　森林图])
+#fig-block((image("../figures/ch06_ch06-0048_0_unnamed-chunk-171-1.svg", width: 75%),), [图 6.5　森林图])
 
 
 === 6.2.2　保存森林图
@@ -142,7 +142,7 @@
 
 #r-code("drapery(m.gen, \n        labels = \"studlab\",\n        type = \"pval\", \n        legend = FALSE)")
 
-#fig-block((image("../figures/ch06_ch06-0077_0_unnamed-chunk-176-1.png", width: 88%),), [图 6.6　帷幕图])
+#fig-block((image("../figures/ch06_ch06-0077_0_unnamed-chunk-176-1.svg", width: 88%),), [图 6.6　帷幕图])
 
 生成的图包含每个效应大小的 $p$ 值曲线，全部呈倒 V 形状。粗线表示根据随机效应模型的平均效应。我们在图中看到的阴影区域代表预测区间，它比合并效应的置信区间要宽得多。
 
@@ -162,11 +162,9 @@ Rücker 等人。 @rucker2020beyond#h(0pt) 建议除了森林地块外，还应�
 
 + 森林图的关键组成部分是什么？
 
-#v(-2.0mm)
 
 + 呈现我们的荟萃分析的森林图有哪些优点？
 
-#v(-2.0mm)
 
 + 森林地块有哪些限制，帷幔地块如何克服这一限制？
 

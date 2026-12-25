@@ -329,9 +329,9 @@ Some of the boys went to the soccer match, #en[but not all].#linebreak()
 
 第二，任何单一测试在特定例子中都可能给出不可靠的结果，因为太多复杂因素对话语意义有贡献。因此，重要的是尽可能使用多个测试，并选择最能解释全部可用数据的分析。预设尤其棘手，部分因为它们不是一个统一的类别；不同种类在某些方面似乎表现不同。下面讨论关于预设的一些具体问题。
 
-#tbl(caption: [表 8.1：区分会话隐涵与蕴涵和预设的标准], body: [
-#table(columns: 5, align: center + horizon, inset: (x: 5pt, y: 3.2pt), stroke: none, table.hline(stroke: 0.5pt), [], [], [Entailment], [Conversational Implicature], [Presupposition], table.hline(stroke: 0.5pt), [a.], [Cancellable/ defeasible], [ no], [ yes], [sometimes#footnote[Some presuppositions seem to be cancellable, but only if the clause containing the trigger is negated. Presuppositions triggered by positive statements are generally not cancellable.]], [b.], [Suspendable], [ no], [ yes], [sometimes], [c.], [Reinforceable], [ no], [ yes], [ no], [d.], [Preserved under negation and questioning], [ no], [ no], [ yes])
-])
+#block(breakable: false, width: 100%)[#tbl(caption: [表 8.1：区分会话隐涵与蕴涵和预设的标准], body: [
+#table(columns: 5, align: center + horizon, inset: (x: 5pt, y: 3.2pt), stroke: none, table.hline(stroke: 0.5pt), [], [], [Entailment], [Conversational Implicature], [Presupposition], table.hline(stroke: 0.5pt), [a.], [Cancellable/ defeasible], [no], [yes], [sometimes#footnote[Some presuppositions seem to be cancellable, but only if the clause containing the trigger is negated. Presuppositions triggered by positive statements are generally not cancellable.]], [b.], [Suspendable], [no], [yes], [sometimes], [c.], [Reinforceable], [no], [yes], [no], [d.], [Preserved under negation and questioning], [no], [no], [yes])
+])]
 
 让我们从一些简单例子开始。如果我们诚实且消息灵通的说话人作出 #exr("ex:8.23") 中的陈述，我们肯定会推断黄蜂死了。我们可以测试这一推理是否可取消/可撤销，如（#exr("ex:8.23")a）所示；结果是矛盾。我们可以测试推理是否可悬置，如（#exr("ex:8.23")b）所示；结果相当不自然。我们可以测试推理是否可加强，如（#exr("ex:8.23")c）所示；结果是不自然的冗余。
 

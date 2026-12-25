@@ -192,7 +192,7 @@ WTGCHUM1      229913      384933      220730       26115
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/flatland.png", width: 72%))
+  #align(center, image("../figures/ch07/flatland.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.1　xkcd：我们所说的低维是什么意思？我们生活在 3 维空间中，如果把时间也算上就是 4 维；平面是 2 维的，直线是 1 维的。点则被称为零维的。关于漫画中提到的那本有趣的小说，参见 #raw("Abbott ( 1884 )");。]]
 ]
@@ -262,7 +262,7 @@ ggpairs(turtles[, -1], axisLabels = "none")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-turtlespairs-1.png", width: 72%))
+  #align(center, image("../figures/ch07/fig-turtlespairs-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.2　锦龟三项生物测量指标的所有两两二元散点图。]]
 ]
@@ -289,7 +289,7 @@ Heatmap(cor(athletes_1), col = mycolourscale, name = "Correlation")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-heatmapathletes-1-1.png", width: 72%))
+  #align(center, image("../figures/ch07/fig-heatmapathletes-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.3　#raw("athletes_1"); 数据中各变量之间相关性的热图。层次聚类显示出相关学科的分组。]]
 ]
@@ -372,7 +372,7 @@ data.frame(scaledTurtles, sex = turtles[, 1]) %>%
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-turtlesDim12-1.png", width: 72%))
+  #align(center, image("../figures/ch07/fig-turtlesDim12-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.4　turtles 数据投影到由 #raw("width"); 和 #raw("height"); 变量定义的平面上：每个点按 #raw("sex"); 着色。]]
 ]
@@ -405,7 +405,7 @@ Heatmap(cor(athletes_2), col = mycolourscale, name = "Correlation")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-heatmapathletes-2-1.png", width: 72%))
+  #align(center, image("../figures/ch07/fig-heatmapathletes-2-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.5　#raw("athletes_2"); 数据中各变量之间相关性的热图。可与图 7.3 对比。]]
 ]
@@ -440,7 +440,7 @@ Heatmap(cor(athletes_2), col = mycolourscale, name = "Correlation")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-projectv-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-projectv-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.6　点 $A$ 被投影到由向量 $v$ 生成的红色直线上。虚线所示的投影线与红色直线垂直（即#strong[正交];）。投影线与红色直线的交点称为 A 在由向量 $v$ 生成的红色直线上的正交投影。]]
 ]
@@ -467,7 +467,7 @@ ath_gg +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-SimpleScatter-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-SimpleScatter-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.7　两个变量的散点图，图中以红色显示向水平 x 轴（由 $y = 0$ 定义）的投影，投影线以虚线表示。]]
 ]
@@ -516,7 +516,7 @@ pline1 +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-Reg1-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-Reg1-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.8　蓝色直线使垂直残差（红色）的平方和最小。]]
 ]
@@ -550,7 +550,7 @@ pline2 +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-Reg2-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-Reg2-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.9　绿色直线使水平残差（橙色）的平方和最小。]]
 ]
@@ -604,7 +604,7 @@ ath_gg +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-PCAmin-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-PCAmin-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.10　紫色的#strong[主成分];直线使正交投影的平方和最小。]]
 ]
@@ -612,7 +612,7 @@ ath_gg +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-PCAR1R2-1-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-PCAR1R2-1-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.11　蓝色直线使垂直残差的平方和最小，绿色直线使水平残差的平方和最小，而被称为#strong[主成分];的紫色直线则使正交投影的平方和最小。请注意这三条直线斜率的大小顺序。]]
 ]
@@ -733,7 +733,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/CAM3.png", height: 13cm))
+  #align(center, image("../figures/ch07/CAM3.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.12　一个神秘的剪影。]]
 ]
@@ -762,7 +762,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/orgacp1.png", height: 13cm))
+  #align(center, image("../figures/ch07/orgacp1.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.13　在主成分分析的过程中需要做出许多选择。]]
 ]
@@ -785,7 +785,7 @@ PCA 所依据的原理是：先找到展现最大惯性/变异性的轴，去掉
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/CAM4.png", width: 72%))
+  #align(center, image("../figures/ch07/CAM4.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.14　同一物体的另一个二维投影如图 7.12 所示。这里，这个视角提供了更多信息。一般来说，选择使点的离散程度（也就是方差）最大的视角，通常能提供最多的信息。我们希望尽可能多地看到变异，这正是主成分分析所做的。]]
 ]
@@ -897,7 +897,7 @@ $X$ 有 $4 times 3 = 12$ 个元素，而用 $u$ 和 $v$ 来表示它只需要 $4
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/SVD-mosaicXplot0.png", height: 13cm))
+  #align(center, image("../figures/ch07/SVD-mosaicXplot0.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.15　一些特殊的矩阵，其内部的数值使它们很容易被分解。此图中的每个彩色矩形，其面积都对应于其中的数值。]]
 ]
@@ -924,9 +924,9 @@ $X$ 已在图 7.15 中重新绘制为一系列矩形。我们应该在白色的 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch07/SVD-mosaicXplot1.png", height: 6cm),
-    image("../figures/ch07/SVD-mosaicXplot2.png", height: 6cm),
-    image("../figures/ch07/SVD-mosaicXplot3.png", height: 6cm)))
+    image("../figures/ch07/SVD-mosaicXplot1.svg", height: 6cm),
+    image("../figures/ch07/SVD-mosaicXplot2.svg", height: 6cm),
+    image("../figures/ch07/SVD-mosaicXplot3.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.16　单元格中的数字等于 (a)、(b) 和 (c) 中相应边缘的乘积。我们可以用几种不同的方式由乘积构造出这些单元格。在 (c) 中，我们强制边缘的范数为 $1$。]]
 ]
@@ -1192,7 +1192,7 @@ sum(turtles.svd$d^2) / 47
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/SumRankOneD.png", width: 45%))
+  #align(center, image("../figures/ch07/SumRankOneD.svg", width: 45%))
 ]
 
 
@@ -1341,8 +1341,8 @@ gg +
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch07/fig-pcablue-1.png", width: 100%),
-    image("../figures/ch07/fig-pcablue-2.png", width: 100%)))
+    image("../figures/ch07/fig-pcablue-1.svg", width: 100%),
+    image("../figures/ch07/fig-pcablue-2.svg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.17　当我们只有两个原始变量时，PCA 变换就是一个简单的旋转；新坐标总是被选为水平轴和垂直轴。]]
 ]
@@ -1505,7 +1505,7 @@ fviz_eig(pcaturtles, geom = "bar", bar_width = 0.4) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-PCAturtles-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-PCAturtles-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.18　碎石图显示了标准化 turtles 数据的特征值（#raw("scaledTurtles");）：其中一个值较大，另外两个值较小。这些数据（几乎）是一维的。我们将看到为什么这一维度被称为大小轴，这是生物测量数据中常见的现象 #raw("( Jolicoeur and Mosimann 1960 )");。]]
 ]
@@ -1572,7 +1572,7 @@ fviz_pca_biplot(pcaturtles, label = "var", habillage = turtles[, 1]) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-turtlebiplot-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-turtlebiplot-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.19　前两个维度的双标图，同时显示变量与观测。箭头表示变量，龟按性别标记；水平方向拉得很长，是因为第一特征值远大于第二特征值。]]
 ]
@@ -1640,7 +1640,7 @@ fviz_pca_var(pcaturtles, col.circle = "black") +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-turtlesCirclef-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-turtlesCirclef-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.20　“相关圆”的一部分，展示了原始变量。它们彼此之间以及与新主成分之间的相关性，由各向量之间的夹角以及各轴与向量之间的夹角给出。]]
 ]
@@ -1675,7 +1675,7 @@ sqrt(47)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/xkcdEigenVectors.png", width: 72%))
+  #align(center, image("../figures/ch07/xkcdEigenVectors.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.21　xkcd 的又一精彩之作：这次是关于特征向量的。]]
 ]
@@ -1749,7 +1749,7 @@ fviz_eig(pca.ath, geom = "bar", bar_width = 0.3) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-screeplota-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-screeplota-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.22　运动员数据的碎石图表明，数据中的大部分变异可以用一个二维平面（由前两个主成分张成）来捕捉。]]
 ]
@@ -1765,7 +1765,7 @@ fviz_pca_var(pca.ath, col.var = "blue", repel = TRUE) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-athletecorr-1.png", width: 40%))
+  #align(center, image("../figures/ch07/fig-athletecorr-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.23　原始变量的相关圆。]]
 ]
@@ -1778,7 +1778,7 @@ fviz_pca_ind(pca.ath, repel = TRUE) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-athletepc-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-athletepc-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.24　第一主平面，显示了运动员的投影。你注意到这些号码的排布有什么特点吗？]]
 ]
@@ -1830,7 +1830,7 @@ ggplot(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-AthleteScorePCA-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-AthleteScorePCA-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.25　#raw("olympic$score"); 与第一主成分之间的散点图。各点按其在数据集中的顺序标注。可以看到很强的相关性。为什么这不是一条完全线性的拟合？]]
 ]
@@ -1841,7 +1841,7 @@ ggplot(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-screeploteq-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-screeploteq-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.26　一张显示“危险地”相近方差的碎石图。若选择以方差的 80% 这一硬性阈值作为截断，会得到不稳定的主成分图。由于没有这样的截断，对应于 3 个相近特征值的三维子空间的坐标轴是不稳定的，无法逐一解释。]]
 ]
@@ -1873,7 +1873,7 @@ fviz_screeplot(pcaMsig3) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-tcellexpr-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-tcellexpr-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.27　T 细胞表达数据主成分分析的碎石图。]]
 ]
@@ -1907,7 +1907,7 @@ cbind(pcaMsig3$li, tibble(Cluster = celltypes, sample = ids)) %>%
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-tcelltypes-1-1.png", width: 72%))
+  #align(center, image("../figures/ch07/fig-tcelltypes-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.28　对 156 个与三种不同 T 细胞类型（效应 T 细胞、初始 T 细胞和记忆 T 细胞）的特异性相关的基因表达数据所做的主成分分析。同样可以看到，图形沿第一主轴方向被拉长，因为该轴解释了大部分方差。注意，有一个 T 细胞样本似乎被错误标注了。]]
 ]
@@ -1938,7 +1938,7 @@ fviz_eig(pcamat1, geom = "bar", bar_width = 0.7) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-xset3scree-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-xset3scree-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.29　展示小鼠数据特征值的碎石图。]]
 ]
@@ -1968,7 +1968,7 @@ pcsplot +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-Stretchedbiplot-1.png", width: 72%))
+  #align(center, image("../figures/ch07/fig-Stretchedbiplot-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.30　#raw("mat1"); 数据的第一主平面，它解释了 59% 的方差。]]
 ]
@@ -2019,7 +2019,7 @@ pheatmap(1 - cor(wine), treeheight_row = 0.2)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-WineHeatplot-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-WineHeatplot-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.31　1 与相关系数之差可以作为变量之间的距离，用它来绘制变量间关联的热图。]]
 ]
@@ -2057,7 +2057,7 @@ fviz_pca_biplot(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-WineBiplot2-1.png", width: 72%))
+  #align(center, image("../figures/ch07/fig-WineBiplot2-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.32　包含三种葡萄酒（barolo、grignolino 和 barbera）椭圆的主成分分析双标图。每个椭圆的轴长由一个标准差给出。向量 #raw("Phenols");、#raw("Flav"); 与 #raw("Proa"); 之间的夹角很小，表明它们高度相关；而 #raw("Hue"); 与 #raw("Alcohol"); 则不相关。]]
 ]
@@ -2105,7 +2105,7 @@ fviz_eig(pcaMouse) + ggtitle("")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-resPCADscree-1.png", width: 52%))
+  #align(center, image("../figures/ch07/fig-resPCADscree-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.33　Hiiragi 数据加权主成分分析的碎石图。第二个特征值之后的骤降表明进行二维主成分分析是合适的。]]
 ]
@@ -2123,7 +2123,7 @@ fviz_pca_ind(pcaMouse, geom = "point", col.ind = xwt$sampleGroup) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch07/fig-resPCADplot-1.png", width: 72%))
+  #align(center, image("../figures/ch07/fig-resPCADplot-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.34　对 Hiiragi 数据进行加权主成分分析的输出结果。样本按其所属分组着色。]]
 ]
@@ -2340,8 +2340,8 @@ ggplot(dfpc, aes(x = pc1, y = pc2)) + geom_point() + coord_fixed(2)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch07/fig-binormalpc-1.png", height: 6cm),
-    image("../figures/ch07/fig-binormalpc-2.png", height: 6cm)))
+    image("../figures/ch07/fig-binormalpc-1.svg", height: 6cm),
+    image("../figures/ch07/fig-binormalpc-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 7.35　散点图（A）所示的原始数据，以及使用主成分旋转得到的图（B）。]]
 ]

@@ -138,7 +138,7 @@
   lines-at(263, 398, 23, (t-sm("- 其它模型(分析方法)"), t-lg("可用")))
   lines-at(701, 393, 21, (t-sm("模型  描述"), t-md("Sreal 中的动力学"), t-md("关于Io、Uo?")))
   lines-at(705, 1021, 22, (
-    text(size: 7.6pt, fill: c-ink, style: "italic", "Modelreal"),
+    text(size: 7.6pt, fill: c-ink, style: "italic", "实际模型"),
     t-md("描述动力学"),
     t-md("在Sreal，关于"),
     t-sm(text(style: "italic", "Ireal，ureal") + " ?"),
@@ -206,7 +206,7 @@
     t-sm("系统"),
   ))
   draw.content(P(250, 821), anchor: "center", t-md("已更新输入/控制集 Irs"))
-  draw.content(P(412, 818), anchor: "center", t-sm(text(style: "italic", "al, ureal")))
+  draw.content(P(412, 818), anchor: "center", t-sm(text(style: "italic", "α_l，u_real")))
   lines-at(262, 871, 20, (t-md("相关因素的实验定量"), t-md("新影响者")))
   // 第 2 步内部箭头
   draw.line(P(190, 763), P(190, 804), stroke: line-stroke)
@@ -216,7 +216,7 @@
   lines-at(700, 632, 22, (
     t-md("调整模型以计入"),
     t-sm("以获得额外影响"),
-    text(size: 7.8pt, fill: c-ink, style: "italic", "Model" + box(baseline: -2pt)[real] + " = f(I" + box(baseline: -2pt)[real] + ", u" + box(baseline: -2pt)[real] + ", P" + box(baseline: -2pt)[real] + ")"),
+    text(size: 7.8pt, fill: c-ink, style: "italic", "模型" + box(baseline: -2pt)[实际] + " = f(I" + box(baseline: -2pt)[实际] + ", u" + box(baseline: -2pt)[实际] + ", P" + box(baseline: -2pt)[实际] + ")"),
   ))
   lines-at(616, 741, 21, (t-md("代数数学"), t-sm("表达方式"), t-md("到 kineticdata")))
   lines-at(800, 741, 21, (t-md("集成"), t-sm("已更新的套餐"), t-sm(text(style: "italic", "Ireal，ureal"))))

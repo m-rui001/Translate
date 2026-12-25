@@ -43,10 +43,10 @@
 
 // 8 个类别（Typst 数学内容）
 #let cats = (
-  [$dot(n)_"1-dodecene"$],
+  [$dot(n)_"1-十二烯"$],
   [$dot(n)_"DMF"$],
-  [$dot(n)_"n-decane"$],
-  [$dot(n)_"cat"$],
+  [$dot(n)_"正癸烷"$],
+  [$dot(n)_"催化剂"$],
   [$T_R$],
   [$p_R$],
   [$y_"CO"$],
@@ -109,7 +109,7 @@
   draw.rect(P(97, 31), P(305, 100), radius: 5 * u, fill: white,
     stroke: stroke(paint: rgb("#7F7F7F"), thickness: 0.7pt))
   draw.rect(P(110, 41), P(153, 61), fill: c-blue, stroke: none)
-  draw.content(P(160, 51), text(size: 9.5pt, fill: c-ink)[Direct Kriging], anchor: "west")
+  draw.content(P(160, 51), text(size: 9.5pt, fill: c-ink)[直接克里金法], anchor: "west")
   draw.rect(P(110, 70), P(153, 89), fill: c-red, stroke: none)
-  draw.content(P(160, 79.5), text(size: 9.5pt, fill: c-ink)[Direct ANN], anchor: "west")
+  draw.content(P(160, 79.5), text(size: 9.5pt, fill: c-ink)[直接 ANN], anchor: "west")
 })

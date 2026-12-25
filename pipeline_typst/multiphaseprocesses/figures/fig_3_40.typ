@@ -13,7 +13,7 @@
 
 #let u = 24 / 688
 #set page(width: 24cm, height: 571 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 7.91pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
 #let P(x, y) = (x * u, -y * u)
@@ -57,7 +57,7 @@
     if major and k <= 4.0 and k >= 1.5 {
       // 一位小数标签（4.0 / 3.5 / … / 1.5），与原图一致
       let lab = ("4.0", "3.5", "3.0", "2.5", "2.0", "1.5").at(calc.quo(i - 1, 2))
-      draw.content(P(85, y), text(font: "Arial", size: 19pt)[#lab], anchor: "east")
+      draw.content(P(85, y), text(font: "Arial", size: 12.53pt)[#lab], anchor: "east")
     }
   }
 
@@ -77,17 +77,17 @@
   // 最右端标为“1”的长刻度（x=669 = lx(1)）
   draw.line(P(669, 475), P(669, 485), stroke: axis-stroke)
   // x 刻度标签
-  draw.content(P(101.5, 500), text(font: "Arial", size: 19pt)[1E-3], anchor: "center")
-  draw.content(P(291.5, 500), text(font: "Arial", size: 19pt)[0.01], anchor: "center")
-  draw.content(P(481.5, 500), text(font: "Arial", size: 19pt)[0.1], anchor: "center")
-  draw.content(P(669, 500), text(font: "Arial", size: 19pt)[1], anchor: "center")
+  draw.content(P(101.5, 500), text(font: "Arial", size: 12.53pt)[1E-3], anchor: "center")
+  draw.content(P(291.5, 500), text(font: "Arial", size: 12.53pt)[0.01], anchor: "center")
+  draw.content(P(481.5, 500), text(font: "Arial", size: 12.53pt)[0.1], anchor: "center")
+  draw.content(P(669, 500), text(font: "Arial", size: 12.53pt)[1], anchor: "center")
 
   // --- 轴标题 ---
-  draw.content(P(22, 245), rotate(-90deg, origin: center, reflow: true)[#text(font: "Arial", size: 20pt)[K]], anchor: "center")
+  draw.content(P(22, 245), rotate(-90deg, origin: center, reflow: true)[#text(font: "Arial", size: 13.18pt)[K]], anchor: "center")
   // “10⁻⁴X_(n-octylamine)”：上标 -4、下标 n-octylamine（与原图一样用大号上下标）
   draw.content(
     P(380, 540),
-    text(font: "Arial", size: 20pt)[10#super[#text(size: 14pt)[-4]]X#sub[#text(size: 14pt)[n-octylamine]]],
+    text(font: "Arial", size: 13.18pt)[10#super[#text(size: 9.23pt)[-4]]X#sub[#text(size: 9.23pt)[正辛胺]]],
     anchor: "center",
   )
 

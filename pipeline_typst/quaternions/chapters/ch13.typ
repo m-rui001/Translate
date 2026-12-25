@@ -14,7 +14,7 @@ p Z_p = {x in Q_p : v(x) g t 0}.
 $ 
 事实上，可以很有益地将这两个集合作为它们的定义。
 
-对于域的任意有限扩张 $K s u p e r s e t.eq Q_p$，存在唯一的赋值 $w$，满足 $w|_(Q_p) = v$（即 $w$ 延拓了 $v$），其定义为
+对于域的任意有限扩张 $K supset.eq Q_p$，存在唯一的赋值 $w$，满足 $w|_(Q_p) = v$（即 $w$ 延拓了 $v$），其定义为
 $
 w(x) := frac(v(Nm_(K|Q_p)(x)), [K : Q_p]).
 $ 
@@ -90,7 +90,7 @@ R = {x in F : v(x) ge 0}.
 $
 令 $| |_v$ 为与 $v$ 关联的绝对值，如式 (12.2.11) 所述。
 
-设 $K s u p e r s e t.eq F$ 是一个次数为 $n := [K : F]$ 的有限可分扩张。事实上，$K$ 也是一个非阿基米德局部域；更确切地说，有如下引理。
+设 $K supset.eq F$ 是一个次数为 $n := [K : F]$ 的有限可分扩张。事实上，$K$ 也是一个非阿基米德局部域；更确切地说，有如下引理。
 
 #lem("13.2.1")[存在唯一的赋值 $w$ 作用于 $K$ 上，满足 $w|_F = v$，并定义为
 $
@@ -107,9 +107,9 @@ $
 
 同样利用式 (13.2.2)，存在唯一的绝对值 $| |_w$ 作用于 $K$ 上，并且其限制在 $F$ 上为 $| |_v$；我们将在这两种表述之间自由转换。
 
-*13.2.3.* 若 $F$ 的一个一致化子 $pi$ 同时也是 $K$ 的一致化子，则称 $K s u p e r s e t.eq F$ 是非分歧的。若某个一致化子 $pi_K$ 具有性质 $pi_K^n$ 是 $F$ 的一个一致化子，则称 $K s u p e r s e t.eq F$ 是全分歧的。
+*13.2.3.* 若 $F$ 的一个一致化子 $pi$ 同时也是 $K$ 的一致化子，则称 $K supset.eq F$ 是非分歧的。若某个一致化子 $pi_K$ 具有性质 $pi_K^n$ 是 $F$ 的一个一致化子，则称 $K supset.eq F$ 是全分歧的。
 
-一般地，存在唯一的极大非分歧子扩张 $K^u n subset.eq K$，并且扩张 $K s u p e r s e t.eq K^u n$ 是全分歧的。我们称
+一般地，存在唯一的极大非分歧子扩张 $K^u n subset.eq K$，并且扩张 $K supset.eq K^u n$ 是全分歧的。我们称
 $
 e = [K : K^u n]
 $
@@ -123,7 +123,7 @@ n = [K : F] = e f
 $
 成立。
 
-*13.2.5.* 假设 $F$ 是局部域（等价地，剩余域 $k$ 是有限域）。则对于所有 $f in Z_(ge 1)$，存在唯一一个 $F$ 的 $f$ 次非分歧扩张；这样的域对应于剩余域 $k$ 的唯一 $f$ 次扩张。在次数为 $[K : F] = f$ 的非分歧扩张 $K s u p e r s e t.eq F$ 中，我们有
+*13.2.5.* 假设 $F$ 是局部域（等价地，剩余域 $k$ 是有限域）。则对于所有 $f in Z_(ge 1)$，存在唯一一个 $F$ 的 $f$ 次非分歧扩张；这样的域对应于剩余域 $k$ 的唯一 $f$ 次扩张。在次数为 $[K : F] = f$ 的非分歧扩张 $K supset.eq F$ 中，我们有
 $
 Nm_(K|F)(K^times) = R^times pi^(f Z),
 $
@@ -133,7 +133,7 @@ b in Nm_(K|F)(K^times)
 $
 当且仅当
 $
-f mid v(b).
+f divides v(b).
 $
 
 如果 $char(k) ne 2$，那么根据亨泽尔引理，二次非分歧扩张由添加一个元素的平方根得到，该元素属于 $R$，并且其在 $k$ 中的像是 $k^times / k^(times 2)$ 中唯一的非平凡类；如果 $char(k) = 2$，那么二次非分歧扩张由添加多项式
@@ -148,7 +148,7 @@ $
 
 在继续之前，我们先通过定义多项式来描述局部域——稍后研究范数与强逼近时将需要这一点。
 
-#lem("13.2.6", title: [克拉斯纳引理])[设 $K s u p e r s e t.eq F$ 是一个有限伽罗瓦扩张，带有绝对值 $| |_w$。令 $alpha, beta in K$，并假设对于所有满足 $sigma(alpha) ne alpha$ 的
+#lem("13.2.6", title: [克拉斯纳引理])[设 $K supset.eq F$ 是一个有限伽罗瓦扩张，带有绝对值 $| |_w$。令 $alpha, beta in K$，并假设对于所有满足 $sigma(alpha) ne alpha$ 的
 $
 sigma in Gal(K | F),
 $
@@ -231,7 +231,7 @@ $
 op("disc")(g) ne 0.
 $
 
-令 $g(x)$ 如上一段所述；于是 $g(x)$ 是可分的。我们先考虑 $f(x)$ 不可约的情形。令 $K s u p e r s e t.eq F$ 为多项式的一个分裂域，并写成
+令 $g(x)$ 如上一段所述；于是 $g(x)$ 是可分的。我们先考虑 $f(x)$ 不可约的情形。令 $K supset.eq F$ 为多项式的一个分裂域，并写成
 $
 f(x) = product_(i=1)^n (x - alpha_i) in K[x],
 quad
@@ -378,7 +378,7 @@ $ B tilde.eq (K, pi | F), $
 
 (b) 设 $B$ 如 (a) 所述。则 $B$ 的赋值环为 $O tilde.eq S oplus S j$，其中 $S$ 是 $R$ 在 $K$ 中的整闭包。此外，理想 $P = O j$ 是唯一的极大理想；我们有 $P^2 = pi O$，且 $O/P supset.eq R/p$ 是有限域的二次扩张。]
 
-*证明.* 我们先证明 (a) 中的存在性：证明 $B = (K, pi | F)$ 是除代数。根据主定理 5.4.4 和定理 6.4.11，$B$ 是除环当且仅当 $pi n o t i n Nm_(K|F)(K^times)$。由于 $K supset F$ 是非分歧扩张，由 13.2.5 有 $Nm_(K|F)(K^times) = R^times pi^(2 bb(Z))$。结合以上结论即得。
+*证明.* 我们先证明 (a) 中的存在性：证明 $B = (K, pi | F)$ 是除代数。根据主定理 5.4.4 和定理 6.4.11，$B$ 是除环当且仅当 $pi in.not Nm_(K|F)(K^times)$。由于 $K supset F$ 是非分歧扩张，由 13.2.5 有 $Nm_(K|F)(K^times) = R^times pi^(2 bb(Z))$。结合以上结论即得。
 
 继续证明 (a)，现在证明唯一性。设 $B$ 是 $F$ 上的除四元数代数。参照 13.3.10，令 $P = O beta$。那么 $w(beta) in 1/2 bb(Z)_(>0)$，所以
 
@@ -392,12 +392,12 @@ $ B tilde.eq (K, pi | F), $
 
 如 (13.3.9) 所示，$O "∖" P = O^times$，所以环 $O/P$ 是 $k$ 上的除代数，因而是有限除环。由韦德伯恩小定理（习题 7.30），可得 $O/P$ 是有限域！因此存在 $i in O$，使其约化生成 $O/P$ 作为 $k$ 的有限扩张。但 $i$ 满足其约化特征多项式，这是一个系数在 $R$ 中、次数为 2 的首一多项式，所以它的约化满足一个系数在 $k$ 中、次数为 2 的多项式。由于 $i$ 是生成元，我们得到 $[O/P:k] le 2$。结合上一段的结论，得到 $[O/P:k] = dim_k(O/P) = 2$；换言之，$O/P$ 是 $k$ 的一个（可分）二次域扩张。由 13.2.5 可知，$K := F(i)$ 是 $F$ 的唯一非分歧（可分）二次扩张。因此 (13.3.13) 中等号成立，且 $P^2 = pi O$。由于 $beta^2 O = P^2 = pi O$，有 $w(beta) = 1/2$。
 
-由习题 6.2 或 7.27，存在 $b in F^times$ 使得 $B tilde.eq (K, b | F)$。回忆上面证明的第一段，由于 $B$ 是除代数，我们有 $b n o t i n Nm_(K|F)(K^times) = R^times pi^(2 bb(Z))$。应用习题 6.4，可以将 $b$ 乘以一个来自 $K^times$ 的范数，因此不妨设 $b = pi$，从而 $B tilde.eq (K, pi | F)$。这就完成了 (a) 的证明。
+由习题 6.2 或 7.27，存在 $b in F^times$ 使得 $B tilde.eq (K, b | F)$。回忆上面证明的第一段，由于 $B$ 是除代数，我们有 $b in.not Nm_(K|F)(K^times) = R^times pi^(2 bb(Z))$。应用习题 6.4，可以将 $b$ 乘以一个来自 $K^times$ 的范数，因此不妨设 $b = pi$，从而 $B tilde.eq (K, pi | F)$。这就完成了 (a) 的证明。
 
 现在证明 (b)，其中 $B = (K, pi | F) = K + K j$，且 $j^2 = pi$。设 $alpha = u + v j in B$，其中 $u, v in K$。则
 $nrd(alpha) = Nm_(K|F)(u) - pi Nm_(K|F)(v) = x - pi y$，其中 $x, y in F$，且作为来自 $K$ 的范数，$v(x)$ 为偶数而 $v(pi y)$ 为奇数。由超度量不等式，$w(alpha) = v(nrd(alpha)) ge 0$ 当且仅当 $v(x), v(y) ge 0$，也即 $u, v in S$（因为 $S$ 是 $K$ 的赋值环）。因此 $O = S + S j$。由于 $j^2 = pi$，有 $w(j) = 1/2$，故 $j O = P$。其余结论已在证明 (a) 的过程中证明。□
 
-#cor("13.3.14")[设 $F$ 是一个局部域。令 $K$ 为 $F$ 的非分歧二次扩张，且 $l a n g l e sigma r a n g l e = Gal(K|F)$。那么 $F$-子代数
+#cor("13.3.14")[设 $F$ 是一个局部域。令 $K$ 为 $F$ 的非分歧二次扩张，且 $chevron.l sigma chevron.r = Gal(K|F)$。那么 $F$-子代数
 
 $ B = { mat(u, pi v; sigma(v), sigma(u)) : u, v in K } subset.eq M_2(K) $
 
@@ -419,7 +419,7 @@ $ e(B|F) f(B|F) = 4 = [B:F], $
 
 这与交换情形相同。（从这个角度看，$B$ 是先由一个非分歧扩张，再由一个“非交换的”分歧扩张得到的。）
 
-#rem("13.4.3")[定理 13.3.11 是描述局部域上除四元数代数的基本结果，它是以下更一般结果的特例。设 $R$ 是完备离散赋值环，其极大理想为 $p = pi R$，且 $F := F r a c(R)$。
+#rem("13.4.3")[定理 13.3.11 是描述局部域上除四元数代数的基本结果，它是以下更一般结果的特例。设 $R$ 是完备离散赋值环，其极大理想为 $p = pi R$，且 $F := Frac(R)$。
 
 设 $D$ 是 $F$ 上的（有限维）除代数，$O subset.eq D$ 是赋值环，$P subset O$ 是极大理想。那么对某个 $e ge 1$，有 $P^e = p O$，称 $e$ 为分歧指数；商环 $O/P$ 是域 $k = R/p$ 上的除代数，并定义惯性次数为 $f = dim_k(O/P)$。那么 $e f = dim_F D = n^2$；此外，若 $k$ 是有限域（即 $F$ 是局部域），则 $e = f = n$。证明见习题 13.10；或参见 Reiner [Rei2003, Theorems 12.8, 13.3, 14.3]。然而，$D$ 在 $F$-代数同构意义下的唯一性不再成立。若 $F$ 是局部域，那么 $D$ 的同构类由局部不变量 $inv D in ((1/n)bb(Z))/bb(Z) tilde.eq bb(Z)/n bb(Z)$ 分类。
 
@@ -437,7 +437,7 @@ $ e(B|F) f(B|F) = 4 = [B:F], $
 
 由此可知，$B$ 包含 $F$ 的每一个可分二次扩张。
 
-#cor("13.4.5")[若 $B$ 是局部域 $F$ 上的除四元数代数，且 $K supset.eq F$ 是可分二次域扩张，则 $K h o o k a r r o w.r B$。]
+#cor("13.4.5")[若 $B$ 是局部域 $F$ 上的除四元数代数，且 $K supset.eq F$ 是可分二次域扩张，则 $K arrow.r.hook.r B$。]
 
 *证明.* 结合命题 13.4.4 与引理 5.4.7 和 6.4.12。□
 
@@ -469,7 +469,7 @@ $nrd(B^times) = cases(R_(>0)^times & "若" B tilde.eq bb(H), F^times & "否则")
 此外，若 $F$ 是非阿基米德域，且 $O subset.eq B$ 是一个极大 $R$-序，则 $nrd(O^times) = R^times$。
 ]
 
-*证明.* 若 $B tilde.eq M_2(F)$ 分裂，则 $nrd(B^times) = det(GL_2(F)) = F^times$。因此设 $B$ 是除代数。若 $B tilde.eq bb(H)$，则 $nrd(B^times) = R_(>0)^times$，所以我们可设 $F$ 是非阿基米德域。此时 $B tilde.eq (K, pi | F)$，其中如上所述，$K$ 是非分歧二次扩张，且 $pi$ 是一致化元。但 $F^times = R^times times l a n g l e pi r a n g l e$，且 $nrd(K^times) = Nm_(K|F)(K^times) = R^times pi^(2Z)$、$nrd(j) = pi$。由范数的乘法性即得结论。
+*证明.* 若 $B tilde.eq M_2(F)$ 分裂，则 $nrd(B^times) = det(GL_2(F)) = F^times$。因此设 $B$ 是除代数。若 $B tilde.eq bb(H)$，则 $nrd(B^times) = R_(>0)^times$，所以我们可设 $F$ 是非阿基米德域。此时 $B tilde.eq (K, pi | F)$，其中如上所述，$K$ 是非分歧二次扩张，且 $pi$ 是一致化元。但 $F^times = R^times times chevron.l pi chevron.r$，且 $nrd(K^times) = Nm_(K|F)(K^times) = R^times pi^(2Z)$、$nrd(j) = pi$。由范数的乘法性即得结论。
 
 第二个断言同理可证：若 $B tilde.eq M_2(F)$，则 $O tilde.eq M_2(R)$，且 $nrd(O^times) = det(GL_2(R)) = R^times$；否则 $O tilde.eq (S, pi | R)$，其中 $S$ 是 $K$ 的整数环，且 $nrd(S^times) = Nm_(K|F)(S^times) supset.eq R^times$，并且同样有 $nrd(j) = pi$。□
 
@@ -584,7 +584,7 @@ $w(alpha), w(alpha + 1) ge 0$，
 如下扩展定理 13.3.11。设 $R$ 是一个完备离散赋值环，分式域为 $F$，且设 $B$ 是 $F$ 上的除四元数代数。证明
 $ B tilde.eq (K, b slash F) ，$
 其中 $K supset.eq F$ 是 $F$ 的非分歧可分二次扩张，且
-$ b n o t i n Nm_(K|F)(K^times) 。$
+$ b in.not Nm_(K|F)(K^times) 。$
 ]
 
 #exer("13.6")[
@@ -603,10 +603,10 @@ $ [F^times : Nm_(K|F)(K^times)] = 2 $
 ]
 
 #exer("13.7")[
-令 $R := QQ[ [t] ]$ 为 $m a t h b b Q$ 上的形式幂级数环；于是 $R$ 是完备离散赋值环，其分式域为
-$F = QQ((t))$，即 $m a t h b b Q$ 上的 Laurent 级数域。令
+令 $R := QQ[ [t] ]$ 为 $@ B B _ Q @$ 上的形式幂级数环；于是 $R$ 是完备离散赋值环，其分式域为
+$F = QQ((t))$，即 $@ B B _ Q @$ 上的 Laurent 级数域。令
 $B_0 := (a, b slash QQ)$
-为 $m a t h b b Q$ 上的除四元数代数，并令
+为 $@ B B _ Q @$ 上的除四元数代数，并令
 $B := B_0 tensor_Q F = (a, b slash F)$。
 证明 $B$ 是 $F$ 上的除四元数代数，其赋值环为
 $ O := R + R i + R j + R i j 。$
@@ -624,7 +624,7 @@ $ P = [O, O] 。$
 ]
 
 #exer("13.9")[
-设 $F$ 是非阿基米德局部域，令 $B = M_2(F)$ 且 $O = M_2(R)$。证明，$O$ 存在 $q + 1$ 个范数为 $m a t h f r a k p$ 的右 $O$-理想，它们对应于 $P^1(k)$ 的元素，或等价地，对应于 $k^2$ 中的直线。
+设 $F$ 是非阿基米德局部域，令 $B = M_2(F)$ 且 $O = M_2(R)$。证明，$O$ 存在 $q + 1$ 个范数为 $@ F R A K _ p @$ 的右 $O$-理想，它们对应于 $P^1(k)$ 的元素，或等价地，对应于 $k^2$ 中的直线。
 ]
 
 #exer("13.10")[
@@ -632,10 +632,10 @@ $ P = [O, O] 。$
 ]
 
 #exer("13.11")[
-设 $F$ 是非阿基米德局部域，赋值环为 $R$，极大理想为 $m a t h f r a k p$，剩余域为 $k$。设 $D$ 是 $F$ 上的除代数，且
+设 $F$ 是非阿基米德局部域，赋值环为 $R$，极大理想为 $@ F R A K _ p @$，剩余域为 $k$。设 $D$ 是 $F$ 上的除代数，且
 $ dim_F D = n^2 ，$
 其赋值环为 $O$，极大双边理想为 $P$。证明 $O/P$ 是 $k$ 的有限扩张，次数为 $n$，并且
-$P^n = m a t h f r a k p O$
+$P^n = @ F R A K _ p @ O$
 （参见注 13.4.3）。
 ]
 
@@ -679,7 +679,7 @@ $B^times subset B$
 ]
 
 #exer("13.16")[
-设 $F$ 是 $m a t h b b Q_2$ 的有限扩张。证明
+设 $F$ 是 $@ B B _ Q @_2$ 的有限扩张。证明
 $ (-1, -1)_F = (-1)^[F:QQ_2] 。$
 ]
 

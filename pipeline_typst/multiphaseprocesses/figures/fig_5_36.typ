@@ -3,13 +3,13 @@
 // 原图：pipeline_typst/multiphaseprocesses/figures/fig_5_36.png（1062×1213 px）
 //
 // 结构：
-//   * 上半部（y 14–565）：三行两列表格——左列 "Description"（步骤描述），
-//     右列 "Characteristics"（特征），黑线表头/表尾 + 浅灰行分隔线；
+//   * 上半部（y 14–565）：三行两列表格——左列 "描述"（步骤描述），
+//     右列 "特性"（特征），黑线表头/表尾 + 浅灰行分隔线；
 //   * 下半部（y 639–1200）：EPF 方法学的模块地图——
 //     蓝色圆角外框分组（Reactor-Network Design、Economic、Multiple Phases、
 //     Back-Mixing、Robust Design、Processes、Miscellaneous 以及底部两格），
 //     组内为灰/黄圆角卡片（黄色 = EPF 相关/推荐方法，灰色 = 其他方法），
-//     每张卡片底部有白色圆角胶囊标注年份；中心青色块为 "EPF Methodology"。
+//     每张卡片底部有白色圆角胶囊标注年份；中心青色块为 "EPF 方法"。
 //
 // 绘制约定：
 //   * 全部图形由 CeTZ 代码手工绘制，不使用任何自动描摹；
@@ -31,7 +31,7 @@
 #let c-yellow = rgb("#FDBD29") // 黄色卡片（EPF 相关方法）
 #let c-gray   = rgb("#BBBDC0") // 灰色卡片（其他方法）
 #let c-blue   = rgb("#2EB8E8") // 分组外框的亮蓝色描边
-#let c-cyan   = rgb("#0EAEE5") // 中央 "EPF Methodology" 色块
+#let c-cyan   = rgb("#0EAEE5") // 中央 "EPF 方法" 色块
 #let c-ink    = rgb("#221F20") // 卡片内文字与符号
 #let c-black  = rgb("#000000") // 表格文字与黑色粗线
 #let c-rule   = rgb("#A6A6A6") // 表格行间浅灰分隔线
@@ -142,45 +142,45 @@
   draw.line(P(12, 386.5), P(1049, 386.5), stroke: stroke(paint: c-rule, thickness: 0.7pt))
 
   // ---- 表头 ----
-  tline(100, 40, text(weight: "bold", "Description"))
-  tline(579, 40, text(weight: "bold", "Characteristics"))
+  tline(100, 40, text(weight: "bold", "描述"))
+  tline(579, 40, text(weight: "bold", "特性"))
 
   // ---- Step 1 ----
   // 左列：步骤号 + 描述
-  tline(14, 90.5, "Step 1")
-  tline(100, 90.5, "Identification of the optimal route in state")
-  tline(100, 123.5, "space")
+  tline(14, 90.5, "第 1 步")
+  tline(100, 90.5, "确定状态空间中的最优路线")
+  tline(100, 123.5, "空间")
   // 右列：两条以短横线开头的特征
   tline(581, 90.5, "–")
-  tline(623, 90.5, "Unlimited outer fluxes")
+  tline(623, 90.5, "无限的外部通量")
   tline(581, 123.5, "–")
-  tline(623, 123.5, "Identification of the maximum potential")
-  tline(623, 156, "of the reaction system (optimal route in")
-  tline(623, 189.5, "state space)")
+  tline(623, 123.5, "识别最大潜力")
+  tline(623, 156, "反应体系（最佳路线")
+  tline(623, 189.5, "状态空间）")
 
   // ---- Step 2 ----
-  tline(14, 236.5, "Step 2")
-  tline(100, 236.5, "Subdivision of the time horizon into")
-  tline(100, 269, "characteristic sections & Association with")
-  tline(100, 302.5, "ideal reactor types")
+  tline(14, 236.5, "第2步")
+  tline(100, 236.5, "将时间范围细分为")
+  tline(100, 269, "特色部分及关联")
+  tline(100, 302.5, "理想反应器类型")
   tline(581, 236.5, "–")
-  tline(623, 236.5, [The control profiles $u(t)$ are subdivided])
-  tline(623, 269, "based on key characteristics of ideal")
-  tline(623, 302.5, "reactor units")
+  tline(623, 236.5, [控制曲线 $u(t)$ 被细分])
+  tline(623, 269, "基于理想的关键特征")
+  tline(623, 302.5, "反应器单元")
   tline(581, 333, "–")
-  tline(623, 333, "Each flux-profile section is associated")
-  tline(623, 368.5, "with one ideal reactor type")
+  tline(623, 333, "每个通量剖面部分都是相关联的")
+  tline(623, 368.5, "具有一种理想的反应器类型")
 
   // ---- Step 3 ----
-  tline(14, 412.5, "Step 3")
-  tline(100, 412.5, "Evaluation of reactor network candidates")
+  tline(14, 412.5, "第 3 步")
+  tline(100, 412.5, "反应器网络候选方案评估")
   tline(581, 412.5, "–")
-  tline(623, 412.5, "The reactor networks from Step 2 are")
-  tline(623, 445, "modeled rigorously")
+  tline(623, 412.5, "步骤 2 中的反应器网络是")
+  tline(623, 445, "严格建模")
   tline(581, 476, "–")
-  tline(623, 476, "The reactor network candidates are")
-  tline(623, 509, "evaluated and compared in terms of")
-  tline(623, 544.5, "performance and economic feasibility")
+  tline(623, 476, "候选反应堆网络是")
+  tline(623, 509, "评估和比较的方面")
+  tline(623, 544.5, "性能和经济可行性")
 
   // ===================================================================
   // 二、下半部 EPF 方法学模块地图
@@ -201,13 +201,13 @@
   group-frame(627, 763, 1037, 1108) // Processes
 
   // ---------- 分组标题 ----------
-  group-title(24, 658, "Reactor-(Separator)-Network Design")
-  group-title(24, 795, "Economic")
-  group-title(24, 936, "Multiple Phases")
+  group-title(24, 658, "反应器-（分离器）-网络设计")
+  group-title(24, 795, "经济的")
+  group-title(24, 936, "多相")
   group-title(456, 658, "Back-Mixing")
-  group-title(640, 658, "Robust Design")
-  group-title(640, 783, "Processes")
-  group-title(456, 952, "Miscellaneous")
+  group-title(640, 658, "稳健设计")
+  group-title(640, 783, "流程")
+  group-title(456, 952, "各种各样的")
 
   // ---------- 中央青色块：EPF Methodology ----------
   draw.rect(
@@ -224,7 +224,7 @@
   draw.content(
     P(526, 894.5),
     anchor: "center",
-    text(size: 10.5pt, weight: "bold", fill: c-ink, "Methodology"),
+    text(size: 10.5pt, weight: "bold", fill: c-ink, "方法学"),
   )
 
   // ===================================================================
@@ -233,16 +233,16 @@
 
   // ---------- Reactor-(Separator)-Network Design（4 张） ----------
   method-card(21, 677, 113, 744, c-gray, (
-    [Successive], [Approx.#super[n]],
+    [连续的], [Approx.#super[n]],
   ), (26, 722, 108, 740, "2010"))
   method-card(121, 677, 212, 744, c-yellow, (
     [Flux-Profile], [Analysis#super[a]],
   ), (126, 723, 207, 740, "2017"))
   method-card(219, 677, 299, 744, c-yellow, (
-    [Discrete], [Removal#super[b]],
+    [离散], [Removal#super[b]],
   ), (228, 723, 290, 740, "2019"))
   method-card(305, 677, 419, 744, c-gray, (
-    [Successive], [Discretization#super[c]],
+    [连续的], [Discretization#super[c]],
   ), (311, 722, 413, 740, "2019/2020"))
 
   // ---------- Economic（3 张） ----------
@@ -253,29 +253,29 @@
     [OPEX], [(EO)],
   ), (146, 861, 228, 878, "2012"))
   method-card(260, 816, 414, 882, c-yellow, (
-    [OPEX & CAPEX#super[g]], [(Hyfo 1-dodecene)],
+    [OPEX & CAPEX#super[g]], [（Hyfo 1-十二碳烯）],
   ), (306, 861, 368, 878, "2014"))
 
   // ---------- Multiple Phases（5 张） ----------
   method-card(25, 952, 152, 1019, c-yellow, (
-    [Gas / Liquid#super[l]], [(Service Phase)],
+    [Gas / Liquid#super[l]], [（使用相）],
   ), (57, 997, 119, 1014, "2012"))
   method-card(158, 952, 286, 1019, c-yellow, (
-    [Gas / Liquid#super[k]], [(EOS: PC-Saft)],
+    [Gas / Liquid#super[k]], [（EOS：PC-Saft）],
   ), (191, 997, 252, 1014, "2014"))
   method-card(290, 952, 418, 1019, c-gray, (
-    [Gas / Liquid#super[l]], [(Mass Transfer)],
+    [Gas / Liquid#super[l]], [（质量传递）],
   ), (323, 997, 385, 1015, "2018"))
   method-card(26, 1028, 168, 1094, c-gray, (
-    [Gas / Solid#super[o]], [(Shortcut)],
+    [Gas / Solid#super[o]], [（简化）],
   ), (66, 1073, 128, 1090, "2018"))
   method-card(219, 1028, 419, 1094, c-gray, (
-    [G/S & G/L#super[p]], [(pseudo-heterogeneous)],
+    [G/S & G/L#super[p]], [（准非均相）],
   ), (288, 1073, 350, 1090, "2019"))
 
   // ---------- Back-Mixing（2 张） ----------
   method-card(467, 676, 582, 744, c-yellow, (
-    [Storage], [Tanks#super[a]],
+    [储存], [Tanks#super[a]],
   ), (494, 722, 556, 739, "2017"))
   method-card(467, 751, 582, 818, c-gray, (
     [Rigorous#super[d]],
@@ -283,21 +283,21 @@
 
   // ---------- Miscellaneous（2 张） ----------
   method-card(467, 969, 582, 1036, c-gray, (
-    [Catalyst], [Deactivation],
+    [催化剂], [失活],
   ), (493, 1014, 556, 1032, "2018"))
   method-card(467, 1045, 582, 1112, c-gray, (
-    [Energy], [Efficiency],
+    [能量], [效率],
   ), (493, 1090, 556, 1108, "2018"))
 
   // ---------- Robust Design（3 张） ----------
   method-card(637, 676, 762, 744, c-yellow, (
-    [Uncertainty &], [Non-Idealities#super[e]],
+    [不确定性 &], [Non-Idealities#super[e]],
   ), (669, 722, 731, 739, "2016"))
   method-card(769, 676, 894, 744, c-gray, (
-    [Point Estimate], [Back-Off],
+    [点估计], [Back-Off],
   ), (801, 722, 863, 739, "2018"))
   method-card(902, 676, 1027, 744, c-gray, (
-    [Scenario], [Flexibility#super[m]],
+    [场景], [Flexibility#super[m]],
   ), (933, 722, 996, 739, "2019"))
 
   // ---------- Processes（12 张，4 行 × 3 列） ----------
@@ -306,47 +306,47 @@
     [SO#sub[2]], [Oxidation#super[f]],
   ), (644, 848, 726, 865, "2010"))
   method-card(757, 801, 894, 869, c-gray, (
-    [EO], [Synthesis],
+    [EO], [合成],
   ), (761, 848, 889, 865, "2011/2012/2018"))
   method-card(923, 803, 1023, 869, c-yellow, (
-    [Hyfo], [1-octene#super[h]],
+    [加氢甲酰化], [1-octene#super[h]],
   ), (927, 848, 1019, 865, "2012/2014"))
   // 第 2 行
   method-card(640, 878, 768, 945, c-yellow, (
-    [Hyfo], [1-dodecene#super[i]],
+    [加氢甲酰化], [1-dodecene#super[i]],
   ), (642, 923, 766, 941, "2014/2016/2017"))
   method-card(777, 878, 908, 945, c-gray, (
-    [Catalytic Partial], [Oxidation],
+    [催化部分], [氧化],
   ), (801, 923, 883, 941, "2010"))
   method-card(917, 879, 1022, 945, c-gray, (
-    [CO#sub[2]], [Methanation],
+    [CO#sub[2]], [甲烷化],
   ), (929, 924, 1011, 941, "2017"))
   // 第 3 行
   method-card(640, 953, 768, 1019, c-gray, (
-    [Pharmaceutical], [Synthesis],
+    [制药], [合成],
   ), (656, 998, 750, 1015, "2017/2018"))
   method-card(779, 953, 918, 1020, c-gray, (
-    [Methanol], [Synthesis#super[c]],
+    [甲醇], [Synthesis#super[c]],
   ), (783, 998, 914, 1016, "2018/2019/2020"))
   method-card(931, 953, 1022, 1019, c-gray, (
-    [CO#sub[2]], [Absorption],
+    [CO#sub[2]], [吸收],
   ), (937, 999, 1019, 1016, "2018"))
   // 第 4 行
   method-card(640, 1027, 727, 1094, c-gray, (
     [HCN], [Synthesis#super[c]],
   ), (656, 1073, 709, 1091, "2019"))
   method-card(732, 1027, 873, 1094, c-gray, (
-    [Maleic Anhydride], [Synthesis#super[m]],
+    [马来酸酐], [Synthesis#super[m]],
   ), (773, 1073, 826, 1091, "2019"))
   method-card(878, 1027, 1022, 1094, c-gray, (
-    [Methanol / Water], [Separation],
+    [甲醇/水], [分离],
   ), (924, 1073, 977, 1091, "2019"))
 
   // ---------- 底部两格（Bilevel Opt. / Heat Integration） ----------
   method-card(404, 1124, 519, 1192, c-gray, (
-    [Bilevel], [Opt. (dFBA)],
+    [双层], [最优 (dFBA)],
   ), (430, 1170, 493, 1187, "2018"))
   method-card(526, 1124, 642, 1192, c-gray, (
-    [Heat], [Integration#super[c]],
+    [热量], [Integration#super[c]],
   ), (534, 1170, 634, 1187, "2019/2020"))
 })

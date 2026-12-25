@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
@@ -14,8 +15,8 @@
   title: ("希腊罗马古代的", "诗歌与数字"),
   orig: "Poetry and Number in Graeco-Roman Antiquity",
   tags: "古典学 · 希腊罗马 · 诗歌 · 数字",
-  authors: "Max Leventhal　著",
-  authors_orig: "Cambridge University Press · 2022",
+  authors: "马克斯·莱文塔尔　著",
+  authors_orig: "Max Leventhal · Cambridge University Press · 2022",
   pub: "Cambridge University Press　·　2022",
   foot: "中文全译本",
 ))

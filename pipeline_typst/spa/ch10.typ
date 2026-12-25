@@ -244,7 +244,7 @@ main ∈ ⟦main⟧
 
 在此基础上，我们可以为该程序构造下面的过程间 CFG，它将作为后续过程间数据流分析的基础。
 
-#fig(image("figures/ch10_cfg.png", width: 78%), caption: [过程间控制流图示例。])
+#fig(image("figures/ch10_cfg.svg", width: 78%), caption: [过程间控制流图示例。])
 
 #ex(10.5)[考虑下面的 TIP 程序：
 

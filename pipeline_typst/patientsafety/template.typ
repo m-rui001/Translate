@@ -66,14 +66,14 @@
     ]
   }
   // 三级标题：节
-  show heading.where(level: 3): it => block(above: 1.35em, below: 0.55em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.35em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 13.4pt, weight: "bold", fill: c-main, it.body)
     #v(0.16em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   // 四级标题：小节
-  show heading.where(level: 4): it => block(above: 1.0em, below: 0.38em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.65em)
     #text(size: 11.4pt, weight: "bold", fill: c-accent, it.body)
   ]
@@ -92,8 +92,8 @@
 // 带编号的行间公式
 #let eqn(num, body) = block(width: 100%, above: 0.62em, below: 0.62em, breakable: false)[
   #set par(first-line-indent: 0pt, justify: false)
-  #grid(columns: (1fr, 3.0em), align(center, body),
-    align(right, text(size: 9.2pt, fill: luma(80))[#("(" + str(num) + ")")]))
+  #grid(columns: (1fr, 3.0em), align(center + horizon, body),
+    align(right + horizon, text(size: 9.2pt, fill: luma(80))[#("(" + str(num) + ")")]))
 ]
 
 // 图注：88% 宽、两端对齐、行距 0.72em
@@ -107,7 +107,7 @@
 // 位图插图（紧边界裁剪）
 #let figr(num, cap, src, width: 86%, above: 0.95em) = block(width: 100%, breakable: false, above: above, below: 0.9em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, box(width: width, image(if src.starts-with("../") { src.slice(3) } else { src }, width: 100%)))
+  #align(center, box(width: width, image(if src.starts-with("../") { src.slice(3) } else if src.starts-with("/") { src.slice(1) } else { src }, width: 100%)))
   #v(0.32em)
   #figcap(num, cap)
 ]
@@ -150,22 +150,24 @@
 
 // 表格封装：标题 + 表格 + 表注
 #let tab(num, cap, cols, body, note: none, size: 8.1pt, widths: auto, talign: left) = {
-  tabcap(num, cap)
-  block(width: 100%, breakable: false, above: 0.1em, below: 0.4em)[
+  block(width: 100%, breakable: false)[
     #set par(first-line-indent: 0pt, justify: false)
-    #align(center, table(
-      columns: if widths == auto { cols } else { widths },
-      align: if talign == left { (x, y) => left + horizon } else { talign },
-      stroke: (x, y) => (
-        top: if y == 0 { 1pt + c-main } else { 0.35pt + luma(200) },
-        bottom: if y == 0 { 0.7pt + c-main } else { 0.35pt + luma(200) },
-        left: none, right: none,
-      ),
-      inset: (x: 4pt, y: 3pt),
-      ..body
-    ))
+    #tabcap(num, cap)
+    #block(width: 100%, breakable: false, above: 0.1em, below: 0.4em)[
+      #align(center, table(
+        columns: if widths == auto { cols } else { widths },
+        align: if talign == left { (x, y) => left + horizon } else { talign },
+        stroke: (x, y) => (
+          top: if y == 0 { 1pt + c-main } else { 0.35pt + luma(200) },
+          bottom: if y == 0 { 0.7pt + c-main } else { 0.35pt + luma(200) },
+          left: none, right: none,
+        ),
+        inset: (x: 4pt, y: 3pt),
+        ..body
+      ))
+    ]
+    #if note != none { tabnote(note) }
   ]
-  if note != none { tabnote(note) }
 }
 
 // 缩进列表（逐行 grid 后纵向堆叠，确保行高随内容自适应）
@@ -211,7 +213,7 @@
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   stack(
-    dir: ttb, spacing: 0.5em,
+    dir: ttb, spacing: 0.3em,
     ..items.enumerate().map(((i, it)) => grid(
       columns: (2.0em, 1fr), column-gutter: 0.35em,
       align: (right + top, left + top),

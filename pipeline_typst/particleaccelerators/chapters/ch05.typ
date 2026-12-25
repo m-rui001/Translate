@@ -20,7 +20,7 @@
 
 电子感应加速器首次开发和生产时注定用于核物理、X 射线发生器、医疗和其他应用。直线加速器更加紧凑、轻便，易于安装在龙门系统中，允许更高的剂量，已在放射治疗和许多轻型紧凑型 X 射线源应用中占据主导地位。如今，3-10 MeV 范围内的电子感应加速器大多设计用作便携式、低剂量率 X 射线源；典型用途包括材料射线照相、货物检查\[15\]。
 
-#fig("5.3", [电子感应环，原理。平衡轨道位于半径 R 处，其中场值为轨道所包围的平均场的一半。由变化的 B(t) 产生的感应电场与轨道相切。真空室区域中的磁场形状可提供弱聚焦], "figures/fig_5_2.jpg", width: 86%)
+#fig("5.3", [电子感应环，原理。平衡轨道位于半径 R 处，其中场值为轨道所包围的平均场的一半。由变化的 B(t) 产生的感应电场与轨道相切。真空室区域中的磁场形状可提供弱聚焦], "figures/fig_5_2.svg", width: 86%)
 
 #heading(level: 2, outlined: true, bookmarked: true)[5.2　基本概念与公式]
 
@@ -263,7 +263,7 @@ DIPOLE Fortran 源子程序可以作为模板，即\[pathTo\]/ZGOUBI-code/ZGOUBI
 
 表 5.2 中的顶层文件定义了 5$""^compose$ 感应模块。表 5.2 中的底部文件设置为创建 72 个感应扇区的序列，并请求在一个感应周期内加速。
 
-#tabimg("5.2", [顶部输入数据文件：5$""^compose$“感应扇区”模块的模拟。底部输入数据文件：包括此模块，并跟踪从 135 keV 到 320 MeV 的电子（实际上是正电子，为了方便起见）], "figures/tab_5_1.jpg", width: 68.8%)
+#tabimg("5.2", [顶部输入数据文件：5$""^compose$“感应扇区”模块的模拟。底部输入数据文件：包括此模块，并跟踪从 135 keV 到 320 MeV 的电子（实际上是正电子，为了方便起见）], "figures/tab_5_1.svg", width: 68.8%)
 
 追踪结果：
 
@@ -271,25 +271,25 @@ $bullet$ 检查闭合轨道和步长的影响。
 
 使用表 5.2 的输入数据文件进行 1 圈跟踪，加速关闭（暂时设置 CAVITE\[IOPT $= 0$\]），结果在 ZGOUBI.res 底部如下，初始坐标位于左侧 OBJET，转弯后的最终坐标位于右侧：
 
-#codefig("figures/fig_5_3.jpg", width: 90%)
+#codefig("figures/fig_5_3.svg", width: 90%)
 
 文件 \[b\_\]ZGOUBI.fai 具有更高精度的坐标，特别是绕环一圈后的最终半径 $Y = 1.2200000000000026$ m 和角度 $T = - 2.2846308178614549 times 10^(- 12)$ rad，分别与起始值 122 cm 和 0 rad 基本相同。接近 1 cm 的积分步长确保了如此精确的闭合轨道闭合。
 
 经过$3.25656 times 10^6$ 转弯加速循环（能量增加如图 5.4 所示），ZGOUBI.res（文件底部）中的电子坐标如下：
 
-#codefig("figures/fig_5_4.jpg", width: 90%)
+#codefig("figures/fig_5_4.svg", width: 90%)
 
 这些结果证实了闭合轨道的稳定性，并得出预期距离 $N times cal(C) = 3.25656 times 10^6 times 2 pi R = 24.9632 times 10^6$ m，以及飞行时间 $N times cal(C) / c = 0.0833$ s。
 
-#fig("5.4", [电子感应加速器中动能与转动的关系，在 3256566 圈内从 0.135 MeV 到 320 MeV。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[39,20\] 对于 E 与回合； 7 绘制], "figures/fig_5_5.jpg", width: 86%)
+#fig("5.4", [电子感应加速器中动能与转动的关系，在 3256566 圈内从 0.135 MeV 到 320 MeV。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[39,20\] 对于 E 与回合； 7 绘制], "figures/fig_5_5.svg", width: 86%)
 
 $bullet$ TWISS 计算：
 
-#codefig("figures/fig_5_6.jpg", width: 90%)
+#codefig("figures/fig_5_6.svg", width: 90%)
 
 结果如下（ZGOUBI.res底部）：
 
-#codefig("figures/fig_5_7.jpg", width: 90%)
+#codefig("figures/fig_5_7.svg", width: 90%)
 
 这些结果表明，闭合轨道如预期位于 R $=$ 1.22 m，并且晶格是周期性稳定的。
 
@@ -297,7 +297,7 @@ $bullet$ TWISS 计算：
 
 2 个电子的加速周期仿真，其中一个电子具有近轴水平偏移，另一个电子具有近轴垂直偏移，使用表 5.2 的底部文件和以下 OBJET\[KOBJ $=$ 2，IMAX $=$ 3\]：
 
-#codefig("figures/fig_5_8.jpg", width: 90%)
+#codefig("figures/fig_5_8.svg", width: 90%)
 
 所得结果如图5.5所示。阻尼相当于
 
@@ -307,27 +307,27 @@ $)
 
 因此，Y 和 Z 运动均从 135 keV 的 $Y_0 - 122 = Z_0 = 2$ cm 衰减到 320 MeV 的 $hat(Y) - 122 approx hat(Z) approx 0.39$ cm。
 
-#fig("5.5", [横向偏移（标记）和 $( Y_0 - 1.22 ) times p_0 / p$（实线）与能量。使用zpop获得的图表：菜单7； 1/2 打开\[b\_\]ZGOUBI.fai； 2/\[20, 2\] 对于 Y 与 E； 7 绘图； $( Y_0 - 1.22 ) times p_0 / p$ 图使用选项 20 叠加], "figures/fig_5_9.jpg", width: 86%)
+#fig("5.5", [横向偏移（标记）和 $( Y_0 - 1.22 ) times p_0 / p$（实线）与能量。使用zpop获得的图表：菜单7； 1/2 打开\[b\_\]ZGOUBI.fai； 2/\[20, 2\] 对于 Y 与 E； 7 绘图； $( Y_0 - 1.22 ) times p_0 / p$ 图使用选项 20 叠加], "figures/fig_5_9.svg", width: 86%)
 
 检查收敛的另一种方法是在椭圆上发射一些粒子，并检查$epsilon_(Y thin upright("initial")) / epsilon_(Y thin upright("final")) = p_(upright("initial")) / p_(upright("final"))$。为此，将 OBJET\[KOBJ $= 2$ \] 更改为以下 OBJET\[KOBJ $= 8$\]：
 
-#codefig("figures/fig_5_10.jpg", width: 90%)
+#codefig("figures/fig_5_10.svg", width: 90%)
 
 此 OBJET 中的光学函数值取自之前的 TWISS。
 
 输入数据文件有两个 FAISCEAU（表 5.2）。第一个是在 OBJET 的对象定义之后，第二个是在跟踪结束时的 FAISCEAU。在结果列表 ZGOUBI.res 中，第一个 FAISCEAU 提供了以下浓度椭圆数据（参见第 14.5.1 节）：
 
-#codefig("figures/fig_5_11.jpg", width: 90%)
+#codefig("figures/fig_5_11.svg", width: 90%)
 
 表示 30 个电子形成的初始水平椭圆以 R $=$ 1.22 m 为中心，其表面积是浓度椭圆表面积的两倍，即 $2 times 5.0000 E upright(- 07) = 10^(- 6)$ m rad，如 OBJET 中所述。在 ZGOUBI.res 中，第二个 FAISCEAU（文件底部）提供以下浓度椭圆数据：
 
-#codefig("figures/fig_5_12.jpg", width: 90%)
+#codefig("figures/fig_5_12.svg", width: 90%)
 
 请注意，该最终浓度椭圆在 1.22002 m 处被 $20 thin mu$m 偏移（从 R $=$ 1.22 m 处的发射位置），这是一种具有各种可能原因的数值效应，例如需要更多电子来更好地定义匹配椭圆的位置，这项调查留给了读者。椭圆的表面积为 $2 times 1.9065 E upright(- 08)$ m rad。
 
 水平相空间椭圆如图 5.6 所示，显示$epsilon_(Y thin upright("final")) / epsilon_(Y thin upright("initial")) = ( 2 times 1.9066 thin times 10^(- 8) )_([ m m . m r a d ]) / 10_([ m m . m r a d ])^(- 6) = 0.0381$，接近预期的$1 / 26.456 = 0.0378$。实际上，两者预计会更加接近。椭圆居中也是如此：根据图表底部的最小-最大水平数据，30 个粒子的椭圆中心粗略估计为 $( 1.21945 + 1.22171 ) / 2 = 1.22058$ m（左），与语句 OBJET\[$Y 0 = 122_([ c m ])$\] 和 $( 1.21980 + 1.22024 ) / 2 = 1.22002$ m（右）完全不同。 ZGOUBI射线追踪精度确实可以提供更好的精度；这需要更多的电子，以便正确定义它们所在的不变量，以及来自浓度椭圆的后者的参数。
 
-#fig("5.6", [分布在初始椭圆不变量上的几十个电子的水平相空间位置，以及匹配的浓度椭圆。左：135 keV；右：320 MeV。不变值是椭圆曲面的两倍，因此分别为 $10^(- 6)$ 和 $2 times 1.9066 thin times 10^(- 8)$。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[2, 3\] 对于 T 与 Y； 7 绘制], "figures/fig_5_13.jpg", width: 86%)
+#fig("5.6", [分布在初始椭圆不变量上的几十个电子的水平相空间位置，以及匹配的浓度椭圆。左：135 keV；右：320 MeV。不变值是椭圆曲面的两倍，因此分别为 $10^(- 6)$ 和 $2 times 1.9066 thin times 10^(- 8)$。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[2, 3\] 对于 T 与 Y； 7 绘制], "figures/fig_5_13.svg", width: 86%)
 
 检查感应元件尺寸（5$""^compose$ 扇区或更小）和步长大小的数值积分的收敛性：将模块化“感应偶极子”从 5$""^compose$ 扇区更改为 10 倍以下，0.5$""^compose$，以及相应的步长大小，不会改变这些结果。
 
@@ -339,17 +339,17 @@ $)
 
 可以在执行列表 ZGOUBI.res 的 DIPOLE 数据列表下检查，DIPOLE 场已标度至 320 MeV（其值设置为 135 keV）：
 
-#codefig("figures/fig_5_14.jpg", width: 90%)
+#codefig("figures/fig_5_14.svg", width: 90%)
 
 SRPRNT 提供根据蒙特卡洛 SR 逐步计算得出的统计数据。结果如下（ZGOUBI.res 文件底部）：
 
-#codefig("figures/fig_5_15.jpg", width: 90%)
+#codefig("figures/fig_5_15.svg", width: 90%)
 
-#codefig("figures/fig_5_16.jpg", width: 90%)
+#codefig("figures/fig_5_16.svg", width: 90%)
 
 将这些逐步的 Monte Carlo SR 结果与理论预期进行比较是一个有趣的练习，留给读者。例如：
 
-#tabimg("5.3", [输入数据文件，用于跟踪一圈内的 10,000 个电子，有 SR 损失。 SCALING\[SCL $=$ 1.3182945462093764 \* 798.32335697\] 用于将 DIPOLE 场（设置为 135 keV）标度到当前参考刚性 OBJET\[BORO $=$ 1.3182945462093764 \* 798.32335697\]对应于320 MeV电子], "figures/tab_5_2.jpg", width: 90%)
+#tabimg("5.3", [输入数据文件，用于跟踪一圈内的 10,000 个电子，有 SR 损失。 SCALING\[SCL $=$ 1.3182945462093764 \* 798.32335697\] 用于将 DIPOLE 场（设置为 135 keV）标度到当前参考刚性 OBJET\[BORO $=$ 1.3182945462093764 \* 798.32335697\]对应于320 MeV电子], "figures/tab_5_2.svg", width: 90%)
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -369,7 +369,7 @@ SRPRNT 提供根据蒙特卡洛 SR 逐步计算得出的统计数据。结果如
 
 构建仿真文件从表 5.2 开始。如表 5.3 所示添加 SRLOSS，并添加 REBELOTE\[NPASS $=$ 3256566\] 以获得完整的加速周期。将 OBJET 更改为单个粒子。确保 INCLUDE 抓住 CAVITE 的“感应”加速模拟以及 5$""^compose$ DIPOLE，即段 \[\#S\_Scaling:\#E\_CAVITE\]。生成的文件如下：
 
-#codefig("figures/fig_5_17.jpg", width: 90%)
+#codefig("figures/fig_5_17.svg", width: 90%)
 
 模拟很简单，请参阅上面的初步 SR 损耗模拟以及 \[17\] 以了解跟踪结果的解释。
 

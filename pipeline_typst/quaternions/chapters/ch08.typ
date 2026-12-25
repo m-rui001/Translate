@@ -15,7 +15,7 @@ $B_1 tensor B_2 arrow.r (B_1 tensor B_2)^"op" tilde.eq B_1^"op" tensor B_2^"op"$
 为此，我们考察 $F$ 上中心单代数的同构类集合；这个集合在张量积下封闭。如果我们认为矩阵环“不会比它的基环更复杂”，那么在中心单代数上引入一种等价关系，将一个除环与其上任意秩的矩阵环视为等价，便是自然的。更精确地，若 $A,A'$ 是 $F$ 上的中心单代数，我们称 $A,A'$ 布劳尔等价，如果存在 $n,n' ge 1$ 使得
 $M_n(A) tilde.eq M_(n')(A')$。
 这样，式 (8.1.1) 写成
-$B_1 tensor_F B_2 s i m B_3$。
+$B_1 tensor_F B_2 tilde B_3$。
 布劳尔等价类 $[A]$ 在张量积下构成一个群，称为 $F$ 的布劳尔群 $Br(F)$，其单位元为 $[F]$，逆元为
 $[A]^(-1)=[A^"op"]$。
 四元数代数 $B$ 的类 $[B] in Br(F)$ 是一个 $2$-扭元，因此双四元数代数也是如此。事实上，根据 Merkurjev 的一个引人注目的定理，当
@@ -152,15 +152,15 @@ $B_1 tensor B_2 tilde.eq M_2(B_3)$
 
 == 8.3　布劳尔群
 
-恒等元为 $F$，但逆元并不具备（出于维数的原因）。因此，我们在 $op("CSA")(F)$ 上定义等价关系 $s i m$：
+恒等元为 $F$，但逆元并不具备（出于维数的原因）。因此，我们在 $op("CSA")(F)$ 上定义等价关系 $tilde$：
 
-#eqn("8.3.1")[$A s i m A' quad "if" quad M_(n')(A) tilde.eq M_n(A') quad "for some" quad n,n' ge 1$]
+#eqn("8.3.1")[$A tilde A' quad "if" quad M_(n')(A) tilde.eq M_n(A') quad "for some" quad n,n' ge 1$]
 
-此时称 $A,A'$ 是布劳尔等价的。特别地，对所有 $A in op("CSA")(F)$，都有 $A s i m M_n(A)$，这正是我们在上文中所需要的。
+此时称 $A,A'$ 是布劳尔等价的。特别地，对所有 $A in op("CSA")(F)$，都有 $A tilde M_n(A)$，这正是我们在上文中所需要的。
 
-#lem("8.3.2")[在等价关系 $s i m$ 下，中心单 $F$-代数的等价类集合在张量积运算下构成一个阿贝尔群，其恒等元为 $[F]$，且逆元为 $[A]^(-1) = [A^op]$。]
+#lem("8.3.2")[在等价关系 $tilde$ 下，中心单 $F$-代数的等价类集合在张量积运算下构成一个阿贝尔群，其恒等元为 $[F]$，且逆元为 $[A]^(-1) = [A^op]$。]
 
-*证明.* 根据习题 8.5，运算是良定义的：若 $A,A' in op("CSA")(F)$ 且 $A' s i m A'' in op("CSA")(F)$，则 $A otimes A' s i m A otimes A''$。为了完成证明，我们需要说明逆元存在。引理 7.5.4 给出了这一点：若 $dim_F A = n$，且 $A^op$ 是 $A$ 的逆代数（3.2.2），则映射
+*证明.* 根据习题 8.5，运算是良定义的：若 $A,A' in op("CSA")(F)$ 且 $A' tilde A'' in op("CSA")(F)$，则 $A otimes A' tilde A otimes A''$。为了完成证明，我们需要说明逆元存在。引理 7.5.4 给出了这一点：若 $dim_F A = n$，且 $A^op$ 是 $A$ 的逆代数（3.2.2），则映射
 
 $ A otimes_F A^op arrow.r op("End")_F(A) tilde.eq M_n(F) $
 
@@ -186,26 +186,26 @@ $H^1("Gal"(F_"sep" | F),"PGL"_n)$
 
 现在我们转而研究比标准对合更一般的带对合代数。在本节中始终设 $F subset.eq RR$ 是 $RR$ 的子域，且 $B$ 是有限维 $F$-代数。我们定义迹映射 $Tr : B arrow.r RR$ 为左乘的迹。
 
-#defn("8.4.1")[对合 $s t a r : B arrow.r B$ 称为正的，如果对所有 $alpha in B setminus {0}$，都有 $Tr(alpha^* alpha) > 0$。]
+#defn("8.4.1")[对合 $star : B arrow.r B$ 称为正的，如果对所有 $alpha in B setminus {0}$，都有 $Tr(alpha^* alpha) > 0$。]
 
-由于映射 $(alpha,beta) |arrow.r Tr(alpha^* beta)$ 是双线性的，对合 $s t a r$ 在 $B$ 上为正，当且仅当对 $B$ 的某个基中的 $alpha$ 都有 $Tr(alpha^* alpha) > 0$；因此，当且仅当它延拓到 $B otimes_F RR$ 后仍为正。
+由于映射 $(alpha,beta) |arrow.r Tr(alpha^* beta)$ 是双线性的，对合 $star$ 在 $B$ 上为正，当且仅当对 $B$ 的某个基中的 $alpha$ 都有 $Tr(alpha^* alpha) > 0$；因此，当且仅当它延拓到 $B otimes_F RR$ 后仍为正。
 
 #ex("8.4.2")[$RR$、$CC$ 和 $HH$ 上的标准对合——定义为 $alpha |arrow.r op("trd")(alpha) - alpha$——都是正对合。$RR times RR$ 上的标准对合不是正的，因为对 $alpha = (x_1,x_2) in RR times RR$，有 $Tr(alpha^* alpha) = 2x_1x_2$。$M_2(RR)$ 上的标准对合也不是正的，因为对 $alpha in M_2(RR)$，有 $Tr(alpha^* alpha) = 4 det(alpha)$。]
 
 *8.4.3.* 设 $D$ 是 $RR$、$CC$ 或 $HH$ 中的一个，且 $B = M_n(D)$。$D$ 上的标准对合逐坐标延拓为 $B$ 上的对合。共轭转置（或者更恰当地说，标准对合转置）映射
 
-$ s t a r : B arrow.r B $
+$ star : B arrow.r B $
 $ alpha |arrow.r alpha^* = alpha^t $
 
 也在 $B$ 上定义了一个对合，其中 $t$ 是转置映射。若 $alpha = (a_(i,j))_(i,j=1,dots,n)$，则
 
 #eqn("8.4.4")[$Tr(alpha^* alpha) = n (dim_R D) sum_(i,j=1)^n a_(i,j) overline(a_(i,j)) > 0.$]
 
-因此 $s t a r$ 是正的，而范数 $alpha |arrow.r Tr(alpha^* alpha)$ 是 $B$ 上弗罗贝尼乌斯范数的一个整数倍。
+因此 $star$ 是正的，而范数 $alpha |arrow.r Tr(alpha^* alpha)$ 是 $B$ 上弗罗贝尼乌斯范数的一个整数倍。
 
 我们很快将看到，每个正对合都可以由 8.4.3 中的共轭转置导出。首先，我们将情形化归到 $B$ 是半单代数的情况。
 
-#lem("8.4.5")[设 $B$ 具有正对合 $s t a r$。则 $B$ 是半单的。]
+#lem("8.4.5")[设 $B$ 具有正对合 $star$。则 $B$ 是半单的。]
 
 *证明.* 我们给出两个证明。首先，应用定理 7.9.4：由于迹配对是正定的，所以它是非退化的，从而 $B$ 立即是半单的。
 
@@ -213,18 +213,18 @@ $ alpha |arrow.r alpha^* = alpha^t $
 
 $Tr(epsilon^n (epsilon^*)^n) = Tr(epsilon^n (epsilon^n)^*) = 0$，
 
-这与 $s t a r$ 为正相矛盾。$square$
+这与 $star$ 为正相矛盾。$square$
 
-*8.4.6.* 假设 $B$ 是带有正对合 $s t a r$ 的半单代数，并设 $B_i$ 是 $B$ 的一个单因子。则 $s t a r$ 保持 $B_i$：事实上，若 $B_i^* = B_j ne B_i$，则 $B_j$ 是一个单因子且 $B_i B_j = 0$，因而
+*8.4.6.* 假设 $B$ 是带有正对合 $star$ 的半单代数，并设 $B_i$ 是 $B$ 的一个单因子。则 $star$ 保持 $B_i$：事实上，若 $B_i^* = B_j ne B_i$，则 $B_j$ 是一个单因子且 $B_i B_j = 0$，因而
 $Tr(B_i B_i^*) = Tr(B_i B_j) = {0}$，矛盾。
 
 结合引理 8.4.5 与 8.4.6，我们看到，只需对单 $RR$-代数上的正对合进行分类。根据弗罗贝尼乌斯定理（推论 3.5.8），$RR$ 上的单代数同构于 $M_n(D)$，其中 $D = RR, CC, HH$，因此 8.4.3 适用。
 
-#prop("8.4.7")[设 $B tilde.eq M_n(D)$ 是一个单 $RR$-代数，且 $s t a r$ 是 $B$ 上的共轭转置对合。令 $dagger : B arrow.r B$ 是 $B$ 上另一个正对合。则存在元素 $mu in B^times$，满足 $mu^* = mu$，使得对所有 $alpha in B$，
+#prop("8.4.7")[设 $B tilde.eq M_n(D)$ 是一个单 $RR$-代数，且 $star$ 是 $B$ 上的共轭转置对合。令 $dagger : B arrow.r B$ 是 $B$ 上另一个正对合。则存在元素 $mu in B^times$，满足 $mu^* = mu$，使得对所有 $alpha in B$，
 
 $alpha^dagger = mu^(-1) alpha^* mu$。]
 
-*证明.* 首先假设 $B$ 在 $RR$ 上为中心代数。于是对合 $dagger$ 与 $s t a r$ 给出两个 $RR$-代数映射 $B arrow.r B^op$。由斯科伦–诺特定理（主定理 7.7.1），存在 $mu in B^times$，使得
+*证明.* 首先假设 $B$ 在 $RR$ 上为中心代数。于是对合 $dagger$ 与 $star$ 给出两个 $RR$-代数映射 $B arrow.r B^op$。由斯科伦–诺特定理（主定理 7.7.1），存在 $mu in B^times$，使得
 $alpha^dagger = mu^(-1) alpha^* mu$。由于
 
 #eqn("8.4.8")[$alpha = (alpha^dagger)^dagger = (mu^(-1) alpha^* mu)^dagger = mu^(-1)(mu^(-1) alpha^* mu)^*mu = (mu^(-1)mu^*) alpha (mu^(-1)mu^*)^(-1)$]
@@ -257,7 +257,7 @@ $(alpha,beta) |arrow.r Tr(alpha^* beta)$，$mu$ 是自伴的：
 
 $ (mu alpha,beta) = Tr((mu alpha)^* beta) = Tr(alpha^*mu^* beta) = Tr(alpha^*mu beta) = (alpha,mu beta). $
 
-由谱定理，$mu$ 在 $B$ 上作为 $RR$-代数的左乘所给出的 $RR$-线性自同态，可通过一个对称矩阵对角化（其特征值为实数）。如果 $mu$ 的所有特征值都为正，我们称 $mu$（相对于 $s t a r$）是正定的。映射
+由谱定理，$mu$ 在 $B$ 上作为 $RR$-代数的左乘所给出的 $RR$-线性自同态，可通过一个对称矩阵对角化（其特征值为实数）。如果 $mu$ 的所有特征值都为正，我们称 $mu$（相对于 $star$）是正定的。映射
 $alpha |arrow.r Tr(alpha^*mu alpha)$
 在 $B$ 上定义了一个二次型，而 $mu$ 正定当且仅当这个二次型正定。
 
@@ -278,7 +278,7 @@ $Tr((e_1 + e_2)^*mu(e_1 + e_2)) = -1 + 1 = 0$，
 
 对所有 $alpha in B$ 都成立，所以 $dagger$ 是正的。$square$
 
-#ex("8.4.14")[若 $n = 1$ 且 $B = D$，则条件 $mu^* = mu$ 蕴含 $mu in RR$，而 $mu$ 正定的条件是 $mu > 0$；重新缩放不影响对合，所以可以取 $mu = 1$，于是 $D$ 上由 $s t a r$ 给出的正对合是唯一的。]
+#ex("8.4.14")[若 $n = 1$ 且 $B = D$，则条件 $mu^* = mu$ 蕴含 $mu in RR$，而 $mu$ 正定的条件是 $mu > 0$；重新缩放不影响对合，所以可以取 $mu = 1$，于是 $D$ 上由 $star$ 给出的正对合是唯一的。]
 
 #ex("8.4.15")[令 $B = M_2(RR)$。则
 
@@ -320,7 +320,7 @@ $B = End(A) tensor_Q Q$
 
 *证明.* 代数 $B$ 忠实地作用在 $Lambda tensor_Z Q equiv Q^(2g)$ 上，因此同构于 $M_(2g)(Q)$ 的一个子代数，因而是有限维的 $Q$-代数。关于正性，参见命题 43.4.24（在 $A$ 为主极化的情形）。□
 
-#rem("8.5.2")[对合 $dagger: B arrow.r B$ 称为 Rosati 对合（它取决于极化 $lambda: A arrow.r A^v e e$ 的选择，其中 $A^v e e$ 是对偶阿贝尔簇）。]
+#rem("8.5.2")[对合 $dagger: B arrow.r B$ 称为 Rosati 对合（它取决于极化 $lambda: A arrow.r A^vee$ 的选择，其中 $A^vee$ 是对偶阿贝尔簇）。]
 
 现在引理 8.4.5 与命题 8.5.1 蕴含，$B$ 作为 $Q$-代数是半单的，即
 $B equiv product_(i=1)^r M_(n_i)(D_i),$
@@ -354,9 +354,9 @@ $alpha^dagger = mu^(-1) alpha mu$；
 $D tensor_Q R equiv H^n,$
 且 $dagger$ 是标准对合；
 
-(IV) $K s u p e r s e t K_0$，并且
+(IV) $K supset K_0$，并且
 $D tensor_Q R equiv M_d(C)^n$
-（其中 $d ge 1$），且 $dagger$ 在每个因子 $M_d(C)$ 上延拓为共轭转置 $s t a r$。]
+（其中 $d ge 1$），且 $dagger$ 在每个因子 $M_d(C)$ 上延拓为共轭转置 $star$。]
 
 *证明.* 我们已经汇集了证明此定理所需的许多工具，并且希望已经充分说明了它的表述——但遗憾的是，证明仍然超出了我们目前的能力：我们还需要一些关于数域上四元数代数的结果，而这些结果尚未掌握。证明见 Mumford [Mum70, Application I, §21] 或 Birkenhake–Lange [BL2004, §§5.3–5.5]。
 
@@ -367,7 +367,7 @@ $[D] = [D^op] = [D]^(-1),$
 所以 $[D] in Br(K_0)$ 的阶至多为 $2$。由类域论（见注 14.6.10），我们得到 $D = K_0$，或者 $D$ 是 $K_0$ 上的（除）四元数代数。
 
 若 $D = K_0$，我们处于情形 (I)，所以设 $D$ 是 $K_0$ 上的四元数代数。我们有
-$D tensor_Q R equiv product_(v mid infinity) D_v,$
+$D tensor_Q R equiv product_(v divides infinity) D_v,$
 这是 $n$ 个四元数代数 $D_v$ 的直积，其中 $v$ 遍历 $K_0$ 的实位。我们有 $D_v equiv M_2(R)$ 或 $D_v equiv H$，并且我们的正对合在每个 $D_v$ 上诱导出相应的正对合。
 
 如果存在某个 $v$ 使得 $D_v equiv H$，那么由推论 8.4.10，$D_v$ 上的正对合是标准对合，因此 $D$ 上的对合也是标准对合；于是所有分量都必须满足 $D_v equiv H$，因为标准对合在 $M_2(R)$ 上不是正的——我们处于情形 (III)。否则，我们处于情形 (II)，其中命题 8.4.7 与例 8.4.15 刻画了正对合。□
@@ -426,8 +426,8 @@ $B_1 tensor B_2 equiv M_4(F)$
 
 #exer("8.4")[令 $G$ 为有限群。证明由 $g mapsto g^(-1)$（$g in G$）诱导的映射在 $R[G]$ 上定义了一个正对合。然后证明，将这个映射与逐坐标复共轭复合，在 $C[G]$（作为 $R$-代数）上定义了一个正对合。]
 
-#exer("8.5")[证明，若 $s i m$ 是 $C S A(F)$ 上的等价关系 (8.3.1)，则 $s i m$ 与张量积相容，即若 $A, A' in C S A(F)$ 且 $A' s i m A'' in C S A(F)$，则
-$A tensor A' s i m A tensor A''$。]
+#exer("8.5")[证明，若 $tilde$ 是 $C S A(F)$ 上的等价关系 (8.3.1)，则 $tilde$ 与张量积相容，即若 $A, A' in C S A(F)$ 且 $A' tilde A'' in C S A(F)$，则
+$A tensor A' tilde A tensor A''$。]
 
 #exer("8.6")[证明布劳尔群 $Br(F)$ 中的每个类都包含唯一的除 $F$-代数（在同构意义下）。]
 
@@ -440,7 +440,7 @@ $Br(F_q) = {1}$。]
 
 #exer("8.8")[令 $B in C S A(F)$，并假设 $B$ 具有一个对合（不一定是标准对合）。证明 $[B]$ 在 $Br(F)$ 中的阶至多为 $2$。]
 
-#exer("8.9")[令 $K s u p e r s e t.eq F$ 为域扩张。证明映射
+#exer("8.9")[令 $K supset.eq F$ 为域扩张。证明映射
 $A mapsto A tensor_F K$
 诱导出群同态
 $Br(F) arrow.r Br(K)$。
@@ -477,19 +477,19 @@ $delta^n in I$，
 (d) 证明 $W$ 是单代数。【提示：用归纳法论证。】]
 
 #exer("8.11")[令 $B$ 为有限维 $R$-代数，并带有正对合
-$s t a r: B arrow.r B$。令
-$P(B, s t a r) := {mu in B : mu^s t a r = mu and mu$ 对 $s t a r$ 是正定的 $}$。
+$star: B arrow.r B$。令
+$P(B, star) := {mu in B : mu^star = mu and mu$ 对 $star$ 是正定的 $}$。
 
 (a) 证明 $B^times$ 通过
-$beta dot mu := beta^s t a r mu beta$
-作用在 $P(B, s t a r)$ 上。
+$beta dot mu := beta^star mu beta$
+作用在 $P(B, star)$ 上。
 
-(b) 证明 $P(B, s t a r)$ 是
-${alpha in B : alpha^s t a r = alpha}$
+(b) 证明 $P(B, star)$ 是
+${alpha in B : alpha^star = alpha}$
 中的凸开子集，而后者是 $B$ 的一个 $R$-向量子空间。
 
 (c) 令 $psi: B arrow.r B$ 为一个 $R$-代数自同态或反自同态。证明对 $alpha in B$，定义
-$alpha^dagger := psi^(-1)(psi(alpha)^s t a r)$
+$alpha^dagger := psi^(-1)(psi(alpha)^star)$
 给出了一个正对合，并且 $psi$ 将 $P(B, dagger)$ 双射到 $P(B, psi)$。]
 
 本章依据知识共享署名—非商业性使用 4.0 国际许可协议（http://creativecommons.org/licenses/by-nc/4.0/）授权。该协议允许任何非商业性使用、分享、改编、分发及以任何媒介或格式复制本章内容，前提是适当注明原作者和来源，提供知识共享许可协议的链接，并说明是否作过修改。

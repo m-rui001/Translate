@@ -90,7 +90,7 @@
 
 性别鉴定可通过评估肛门生殖器距离(雄性的这一距离约为雌性的 1.5–2 倍),或直接观察已下降的睾丸或阴茎伸出。如果在肛门与生殖乳头之间看不到睾丸,对雄性生殖乳头两侧轻轻施压会使小而红的阴茎伸出。雌性的乳头更明显。
 
-大鼠性别鉴定 #figimg("15-4", [雌性大鼠与雄性大鼠。图中标注已译为中文。来源:https://ratsinaction.weebly.com/how-to-keep-your-animals-healthy-and-happy.html。], "/figures/ch15_rat_sex.png", width: 54%)
+大鼠性别鉴定 #figimg("15-4", [雌性大鼠与雄性大鼠。图中标注已译为中文。来源:https://ratsinaction.weebly.com/how-to-keep-your-animals-healthy-and-happy.html。], "/figures/ch15_rat_sex.svg", width: 54%)
 
 关于小鼠和大鼠的解剖要点及其他信息,可参见《异宠诊疗手册》第 326–344 页。
 

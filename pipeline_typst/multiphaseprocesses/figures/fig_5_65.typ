@@ -16,7 +16,7 @@
 // 画布：原图 1062×718，宽 18 cm
 #let u = 14 / 500
 #set page(width: 14cm, height: (920 - 534) * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "SimSun"), size: 9.5pt, fill: black, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "SimSun"), size: 5.34pt, fill: black, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -(y - 534) * u)
@@ -172,7 +172,7 @@
   // 3. 坐标轴名与最优点
   // -------------------------------------------------------------------
   // 纵轴名 J
-  draw.content(Q(16, 295), text(size: 13pt, style: "italic")[J], anchor: "center")
+  draw.content(Q(16, 295), text(size: 7.31pt, style: "italic")[J], anchor: "center")
   // 最优点（红/绿实心圆点）：按 (u1,u2) 投到曲面上，确保落在曲面内
   if dot != none {
     let (du1, du2, dcol) = dot
@@ -188,8 +188,8 @@
   // 第二幅曲面图（真实过程目标函数；平移 dy=420 保持原坐标）
   plot3d(dy: 420, dot: (0.2, 0.72, rgb("#00B050")), second: true)
   // 横轴标签 u2（左前缘外侧）与 u1（右前缘外侧）
-  draw.content(P(122, 434 + 420), text(size: 13pt)[u#sub[2]], anchor: "east")
-  draw.content(P(347, 448 + 420), text(size: 13pt)[u#sub[1]], anchor: "west")
+  draw.content(P(122, 434 + 420), text(size: 7.31pt)[u#sub[2]], anchor: "east")
+  draw.content(P(347, 448 + 420), text(size: 7.31pt)[u#sub[1]], anchor: "west")
   // 纵轴名 J
-  draw.content(P(16, 295 + 420), text(size: 13pt, style: "italic")[J], anchor: "center")
+  draw.content(P(16, 295 + 420), text(size: 7.31pt, style: "italic")[J], anchor: "center")
 })

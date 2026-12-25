@@ -40,11 +40,11 @@
 //   pts : ((t, v), ...)，t 为反应时间（h），v 为浓度
 //   fx, fy : 数据坐标 → 像素坐标的映射函数
 // ---------------------------------------------------------------------
-#let series(pts, fx, fy, color, mark: "square") = {
+#let series(pts, fx, fy, color, mark: "正方形") = {
   let pp = pts.map(p => (fx(p.at(0)), fy(p.at(1))))
   draw.line(..pp.map(p => P(p.at(0), p.at(1))), stroke: stroke(paint: color, thickness: 1.5pt))
   for p in pp {
-    if mark == "square" {
+    if mark == "正方形" {
       let s = 2.6
       draw.rect(P(p.at(0) - s, p.at(1) - s), P(p.at(0) + s, p.at(1) + s), fill: color, stroke: none)
     } else {
@@ -117,12 +117,12 @@
   let fyu1(v) = 193 - (193 - 66) * v / 3
   let fyl1(v) = 349 - (349 - 222) * v / 0.2
   // 上段：1-dodecene（黑方块）与 tridecanal（红圆点）
-  series(((0, 2.35), (0.5, 2.25), (1, 2.10), (1.5, 2.0), (2, 1.95), (3, 1.78), (4, 1.72)), fx1, fyu1, ink, mark: "square")
-  series(((0, 0.08), (0.5, 0.12), (1, 0.20), (1.5, 0.32), (2, 0.42), (3, 0.55), (4, 0.68)), fx1, fyu1, c-red, mark: "circle")
+  series(((0, 2.35), (0.5, 2.25), (1, 2.10), (1.5, 2.0), (2, 1.95), (3, 1.78), (4, 1.72)), fx1, fyu1, ink, mark: "正方形")
+  series(((0, 0.08), (0.5, 0.12), (1, 0.20), (1.5, 0.32), (2, 0.42), (3, 0.55), (4, 0.68)), fx1, fyu1, c-red, mark: "圆圈")
   // 下段：iso-dodecene（灰方块）、dodecane（黄圆点）、iso-tridecanal（蓝方块）
-  series(((0, 0.12), (0.5, 0.122), (1, 0.128), (1.5, 0.137), (2, 0.145), (3, 0.150), (4, 0.160)), fx1, fyl1, c-gray, mark: "square")
-  series(((0, 0.010), (0.5, 0.012), (1, 0.015), (1.5, 0.018), (2, 0.020), (3, 0.022), (4, 0.025)), fx1, fyl1, c-yellow, mark: "circle")
-  series(((0, 0.003), (0.5, 0.004), (1, 0.005), (1.5, 0.006), (2, 0.007), (3, 0.008), (4, 0.009)), fx1, fyl1, c-blue, mark: "square")
+  series(((0, 0.12), (0.5, 0.122), (1, 0.128), (1.5, 0.137), (2, 0.145), (3, 0.150), (4, 0.160)), fx1, fyl1, c-gray, mark: "正方形")
+  series(((0, 0.010), (0.5, 0.012), (1, 0.015), (1.5, 0.018), (2, 0.020), (3, 0.022), (4, 0.025)), fx1, fyl1, c-yellow, mark: "圆圈")
+  series(((0, 0.003), (0.5, 0.004), (1, 0.005), (1.5, 0.006), (2, 0.007), (3, 0.008), (4, 0.009)), fx1, fyl1, c-blue, mark: "正方形")
   // 轴标题
   draw.content(P(24, 206), t-axis[Concentration [mol L#super[−1]]], anchor: "center", angle: 90deg)
   draw.content(P(271, 399), t-axis[Reaction time [h]], anchor: "center")
@@ -135,12 +135,12 @@
   let fyu2(v) = 193 - (193 - 66) * v / 3
   let fyl2(v) = 349 - (349 - 222) * v / 2
   // 上段
-  series(((0, 2.25), (1, 1.65), (2, 1.05), (3, 0.72), (4, 0.35)), fx2, fyu2, ink, mark: "square")
-  series(((0, 0.08), (1, 0.35), (2, 0.52), (3, 0.68), (4, 0.78)), fx2, fyu2, c-red, mark: "circle")
+  series(((0, 2.25), (1, 1.65), (2, 1.05), (3, 0.72), (4, 0.35)), fx2, fyu2, ink, mark: "正方形")
+  series(((0, 0.08), (1, 0.35), (2, 0.52), (3, 0.68), (4, 0.78)), fx2, fyu2, c-red, mark: "圆圈")
   // 下段
-  series(((0, 0.08), (1, 0.55), (2, 0.85), (3, 1.15), (4, 1.30)), fx2, fyl2, c-gray, mark: "square")
-  series(((0, 0.02), (1, 0.02), (2, 0.03), (3, 0.04), (4, 0.06)), fx2, fyl2, c-yellow, mark: "circle")
-  series(((0, 0.01), (1, 0.015), (2, 0.03), (3, 0.05), (4, 0.07)), fx2, fyl2, c-blue, mark: "square")
+  series(((0, 0.08), (1, 0.55), (2, 0.85), (3, 1.15), (4, 1.30)), fx2, fyl2, c-gray, mark: "正方形")
+  series(((0, 0.02), (1, 0.02), (2, 0.03), (3, 0.04), (4, 0.06)), fx2, fyl2, c-yellow, mark: "圆圈")
+  series(((0, 0.01), (1, 0.015), (2, 0.03), (3, 0.05), (4, 0.07)), fx2, fyl2, c-blue, mark: "正方形")
   // 轴标题
   draw.content(P(509, 206), t-axis[Concentration [mol L#super[−1]]], anchor: "center", angle: 90deg)
   draw.content(P(755, 399), t-axis[Reaction time [h]], anchor: "center")
@@ -153,12 +153,12 @@
   let fyu3(v) = 639 - (639 - 512) * v / 3
   let fyl3(v) = 795 - (795 - 668) * v / 0.2
   // 上段
-  series(((0, 2.40), (1, 2.28), (2, 2.20), (3, 2.10), (4, 1.98)), fx3, fyu3, ink, mark: "square")
-  series(((0, 0.10), (1, 0.18), (2, 0.27), (3, 0.35), (4, 0.42)), fx3, fyu3, c-red, mark: "circle")
+  series(((0, 2.40), (1, 2.28), (2, 2.20), (3, 2.10), (4, 1.98)), fx3, fyu3, ink, mark: "正方形")
+  series(((0, 0.10), (1, 0.18), (2, 0.27), (3, 0.35), (4, 0.42)), fx3, fyu3, c-red, mark: "圆圈")
   // 下段
-  series(((0, 0.105), (1, 0.120), (2, 0.128), (3, 0.130), (4, 0.135)), fx3, fyl3, c-gray, mark: "square")
-  series(((0, 0.010), (1, 0.016), (2, 0.020), (3, 0.021), (4, 0.022)), fx3, fyl3, c-yellow, mark: "circle")
-  series(((0, 0.003), (1, 0.005), (2, 0.007), (3, 0.008), (4, 0.009)), fx3, fyl3, c-blue, mark: "square")
+  series(((0, 0.105), (1, 0.120), (2, 0.128), (3, 0.130), (4, 0.135)), fx3, fyl3, c-gray, mark: "正方形")
+  series(((0, 0.010), (1, 0.016), (2, 0.020), (3, 0.021), (4, 0.022)), fx3, fyl3, c-yellow, mark: "圆圈")
+  series(((0, 0.003), (1, 0.005), (2, 0.007), (3, 0.008), (4, 0.009)), fx3, fyl3, c-blue, mark: "正方形")
   // 轴标题
   draw.content(P(24, 653), t-axis[Concentration [mol L#super[−1]]], anchor: "center", angle: 90deg)
   draw.content(P(271, 845), t-axis[Reaction time [h]], anchor: "center")
@@ -168,11 +168,11 @@
   // =================================================================
   draw.rect(P(615, 551), P(901, 766), fill: white, stroke: frame-st, radius: 10 * u)
   let items = (
-    ("1-dodecene", ink),
-    ("iso-dodecene", c-gray),
-    ("iso-tridecanal", c-blue),
-    ("dodecane", c-yellow),
-    ("tridecanal", c-red),
+    ("1-十二烯", ink),
+    ("异十二烯", c-gray),
+    ("异十三醛", c-blue),
+    ("十二烷", c-yellow),
+    ("十三醛", c-red),
   )
   for (i, (name, col)) in items.enumerate() {
     let y = 584 + i * 37.5

@@ -8,5 +8,5 @@
   [5. Case No. 17–CV–569–JPS Candy Lab Inc. v. Milwaukee Cnty., 266 F. Supp. 3d 1139, (E.D. Wis. 2017) Author, F., Author, S., Author, T.: Book title. 2nd edn. Publisher, Location (1999)],
   [6. Williams, R: Burger King sets rivals’ ads aflame with AR app, https:/\/www.marketingdive.com/ news/burger-king-sets-rivals-ads-aflame-with-ar-app/551020/ Last Accessed 22 Oct 2022],
   [7. Post, R.C.: Between governance and management: The history and theory of the public forum. UClA L. REv. 34, 1713–1835 (1986)],
-  [8. George, R.: The public access doctrine: our constitutional right to sun, surf, and sand. Ocean Coastal LJ 11(1), 73–98 (2005) 333],
+  [8. George, R.: The public access doctrine: our constitutional right to sun, surf, and sand. Ocean Coastal LJ 11(1), 73–98 (2005)],
 )

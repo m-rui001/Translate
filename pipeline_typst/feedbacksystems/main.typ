@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《反馈系统：面向科学家与工程师的导论》中文译本 —— 主文件
 //  Karl Johan Åström & Richard M. Murray, Feedback Systems, 2nd ed.

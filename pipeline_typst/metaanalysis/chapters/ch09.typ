@@ -100,7 +100,7 @@
 
 #r-code("# Load 'meta' package\nlibrary(meta)\n\n# Produce funnel plot\nmeta::funnel(m.gen,\n             xlim = c(-0.5, 2),\n             studlab = TRUE)\n\n# Add title\ntitle(\"Funnel Plot (Third Wave Psychotherapies)\")")
 
-#fig-block((image("../figures/ch09_ch09-0051_0_unnamed-chunk-212-1.png", width: 85%),), [图 9.1　漏斗图])
+#fig-block((image("../figures/ch09_ch09-0051_0_unnamed-chunk-212-1.svg", width: 85%),), [图 9.1　漏斗图])
 
 正如所讨论的，生成的漏斗图在 x 轴上显示每个研究的效应大小（表示为标准化平均差），在 y 轴上显示标准误差（从大到小）。为了便于解释，该图还包括我们希望我们的研究遵循的理想化漏斗形状。漏斗中间的垂直线显示平均效果大小。因为我们在生成 `m.gen` 时使用了随机效应模型，所以漏斗图也使用了随机效应估计。
 
@@ -116,7 +116,7 @@
 
 #r-code("# Define fill colors for contour\ncol.contour = c(\"gray75\", \"gray85\", \"gray95\")\n\n# Generate funnel plot (we do not include study labels here)\nmeta::funnel(m.gen, xlim = c(-0.5, 2),\n             contour = c(0.9, 0.95, 0.99),\n             col.contour = col.contour)\n\n# Add a legend\nlegend(x = 1.6, y = 0.01, \n       legend = c(\"p < 0.1\", \"p < 0.05\", \"p < 0.01\"),\n       fill = col.contour)\n\n# Add a title\ntitle(\"Contour-Enhanced Funnel Plot (Third Wave Psychotherapies)\")")
 
-#fig-block((image("../figures/ch09_ch09-0059_0_unnamed-chunk-214-1.png", width: 75%),), [图 9.2　漏斗图])
+#fig-block((image("../figures/ch09_ch09-0059_0_unnamed-chunk-214-1.svg", width: 75%),), [图 9.2　漏斗图])
 
 我们看到漏斗图现在包含三个阴影区域。我们对 $p<$ 0.05 和 $p<$ 0.01 区域特别感兴趣，因为传统上认为落入该区域的效应大小很重要。
 
@@ -169,7 +169,7 @@ $ frac(hat(θ)_k, "SE"_(hat(θ)_k)) = β_0 + β_1 frac(1, "SE"_(hat(θ)_k)) $ <e
 
 下图说明了漏斗图不对称性对 Egger 检验的回归斜率和截距的影响。
 
-#fig-block((image("../figures/ch09_ch09-0086_0_eggers-1_sep.png", width: 100%), image("../figures/ch09_ch09-0086_1_eggers-2_sep.png", width: 100%), image("../figures/ch09_ch09-0086_2_eggers-3_sep.png", width: 100%), image("../figures/ch09_ch09-0086_3_eggers-4_sep.png", width: 100%),), [图 9.3　Egger 回归检验示意图], cols: 2)
+#fig-block((image("../figures/ch09_ch09-0086_0_eggers-1_sep.svg", width: 100%), image("../figures/ch09_ch09-0086_1_eggers-2_sep.svg", width: 100%), image("../figures/ch09_ch09-0086_2_eggers-3_sep.svg", width: 100%), image("../figures/ch09_ch09-0086_3_eggers-4_sep.svg", width: 100%),), [图 9.3　Egger 回归检验示意图], cols: 2)
 
 让我们看看当我们将这样的回归模型拟合到`m.gen` 中的数据时会得到什么结果。使用#emph("R")，我们可以提取`m.gen`中的原始数据来计算响应`y`和我们的预测器`x`。在下面的代码中，我们使用管道 (第 2.5.3 节) 和 `mutate` 函数来执行此操作，该函数是 #strong[tidyverse] 的一部分。之后，我们使用 #strong[l]inear #strong[m]odel 函数 `lm` 在精度 `x` 上回归 $z$ 分数 `y`。在管道的最后一部分，我们请求结果的`summary`。
 
@@ -300,7 +300,7 @@ $ w_k = frac(1, (frac(1, a_k+c_k)+frac(1, b_k+d_k))) $ <eq-pub4>
 
 #r-code("# Define fill colors for contour\ncontour <- c(0.9, 0.95, 0.99)\ncol.contour <- c(\"gray75\", \"gray85\", \"gray95\")\nld <- c(\"p < 0.1\", \"p < 0.05\", \"p < 0.01\")\n\n# Use 'par' to create two plots in one row (row, columns)\npar(mfrow=c(1,2))\n\n# Contour-enhanced funnel plot (full data)\nmeta::funnel(tf, \n             xlim = c(-1.5, 2), contour = contour,\n             col.contour = col.contour)\nlegend(x = 1.1, y = 0.01, \n       legend = ld, fill = col.contour)\ntitle(\"Funnel Plot (Trim & Fill Method)\")\n\n# Contour-enhanced funnel plot (outliers removed)\nmeta::funnel(tf.no.out, \n            xlim = c(-1.5, 2), contour = contour,\n            col.contour = col.contour)\nlegend(x = 1.1, y = 0.01, \n       legend = ld, fill = col.contour)\ntitle(\"Funnel Plot (Trim & Fill Method) - Outliers Removed\")")
 
-#fig-block((image("../figures/ch09_ch09-0152_0_unnamed-chunk-228-1.png", width: 88%),), [图 9.4　漏斗图])
+#fig-block((image("../figures/ch09_ch09-0152_0_unnamed-chunk-228-1.svg", width: 88%),), [图 9.4　漏斗图])
 
 在这些漏斗图中，估算的研究由没有填充颜色的圆圈表示。
 
@@ -436,7 +436,7 @@ $ hat(θ)_(*_k) = μ_* + sqrt(frac(τ^2, "SE"^2_k + τ^2))(hat(θ)_k - μ_*) $
 
 #r-code("# Create limitmeta object\nlmeta <- limitmeta(m.gen)\n\n# Funnel with curve\nfunnel.limitmeta(lmeta, xlim = c(-0.5, 2))\n\n# Funnel with curve and shrunken study estimates\nfunnel.limitmeta(lmeta, xlim = c(-0.5, 2), shrunken = TRUE)")
 
-#fig-block((image("../figures/ch09_ch09-0220_0_unnamed-chunk-238-1.png", width: 88%),), [图 9.5　漏斗图])
+#fig-block((image("../figures/ch09_ch09-0220_0_unnamed-chunk-238-1.svg", width: 88%),), [图 9.5　漏斗图])
 
 请注意，`limitmeta` 不仅可以应用于使用标准化均值差的荟萃分析 - 可以使用任何类型的 #strong[meta] 荟萃分析对象。为了举例说明这一点，让我们检查`m.bin`的调整后效应大小，它使用风险比作为汇总度量。
 
@@ -469,7 +469,7 @@ P 曲线基于 $p$ 值的曲线。 $p$曲线就像直方图，显示荟萃分析
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch09_ch09-0236_0_pcurve-1.png", width: 80%),), [图 9.6　针对不同研究样本量和真实效果的 P 曲线。])
+#fig-block((image("../figures/ch09_ch09-0236_0_pcurve-1.svg", width: 80%),), [图 9.6　针对不同研究样本量和真实效果的 P 曲线。])
 
 #v(2.0mm)
 
@@ -605,7 +605,7 @@ P 曲线分析通过​​ 33% 功效的测试实现了这一点。这个想法�
 
 #v(4.0mm)
 
-#fig-block((image("../figures/ch09_ch09-0303_0_unnamed-chunk-247-1.png", width: 68%),), [图 9.7　p 曲线二项检验图])
+#fig-block((image("../figures/ch09_ch09-0303_0_unnamed-chunk-247-1.svg", width: 68%),), [图 9.7　p 曲线二项检验图])
 
 我们看到运行 `pcurve` 函数会产生两个输出：我们的 p 曲线分析结果和观察到的 $p$ 曲线图。
 
@@ -636,7 +636,7 @@ $t$ 检验中的原假设是 $μ_1$ 和 $μ_2$ 均值相同，因此它们的差
 
 #v(8.0mm)
 
-#fig-block((image("../figures/ch09_ch09-0318_0_unnamed-chunk-248-1.png", width: 70%),), [图 9.8　MCMC 后验密度图])
+#fig-block((image("../figures/ch09_ch09-0318_0_unnamed-chunk-248-1.svg", width: 70%),), [图 9.8　MCMC 后验密度图])
 
 #v(4.0mm)
 
@@ -694,7 +694,7 @@ $ δ = frac(θ, sqrt(frac(n_(1)+n_(2), n_(1)n_(2)))) $ <eq-pub15>
 
 这是结果图：
 
-#fig-block((image("../figures/ch09_ch09-0347_0_unnamed-chunk-253-1.png", width: 75%),), [图 9.9　模拟分布直方图])
+#fig-block((image("../figures/ch09_ch09-0347_0_unnamed-chunk-253-1.svg", width: 75%),), [图 9.9　模拟分布直方图])
 
 在其中，我们在左侧看到中心 $t$ 分布（无影响），在右侧看到非中心分布 ($θ=$ 0.6)。因为我们已经有一个中等大小的样本 ($N=$ 50)，所以非中心分布看起来比之前的可视化右偏程度要小。然而，可以清楚地看到，我们假设的替代假设的分布向右移动，并在$δ$值处达到峰值。
 
@@ -726,7 +726,7 @@ P曲线的效果估计方法也在`pcurve`函数中实现。要使用它，我�
 
 #v(4.0mm)
 
-#fig-block((image("../figures/ch09_ch09-0364_0_unnamed-chunk-256-1.png", width: 45%),), [图 9.10　p 曲线图])
+#fig-block((image("../figures/ch09_ch09-0364_0_unnamed-chunk-256-1.svg", width: 45%),), [图 9.10　p 曲线图])
 
 输出现在包含两个新元素：真实效应大小的估计，以及显示效应大小搜索结果的图。在图中，候选效应大小形成平滑的 V 形梯度，其在效应大小为 $d=$ 0.389 时达到峰值。此时，计算出的 $ "pp" $ 分布与均匀分布（由 y 轴上的 $D$ 值表示）之间的差异很小，这意味着它代表了真实效果的最佳估计。
 
@@ -795,7 +795,7 @@ $ f^*(x_k) = frac(w(p_k)f(x_k), integral w(p_k) f(x_k) d x_k) $ <eq-pub17>
 
 段的大小由几个 #strong[分割点] 决定（我们用 $a_i$ 表示）。分割点的数量及其确切值可以由我们选择。例如，当 $w(p_k)$ 包含四个段（因此有四个切点）时，我们可以像这样定义其内部工作原理：
 
-$ w(p_k) =cases((ω_1 thin thin thin "if" thin thin thin 0 ≤ p_k ≤ a_1), (ω_2 thin thin thin "if" thin thin thin a_1 ≤ p_k ≤ a_2), (ω_3 thin thin thin "if" thin thin thin a_2 ≤ p_k ≤ a_3), (ω_4 thin thin thin "if" thin thin thin a_3 ≤ p_k ≤ a_4 thin thin thin ("where" thin thin thin a_4=1).)) $ <eq-pub18>
+$ w(p_k) = cases(ω_1 & "if" 0 ≤ p_k ≤ a_1, ω_2 & "if" a_1 ≤ p_k ≤ a_2, ω_3 & "if" a_2 ≤ p_k ≤ a_3, ω_4 & "if" a_3 ≤ p_k ≤ a_4 quad ("where" a_4 = 1)) $ <eq-pub18>
 
 我们看到，对于任何 $p$ 值，上面的函数都会根据我们的值所属的 $p$ 值区间返回特定的选择概率 $ω$。为了使这一点更加具体，我们现在定义一个选择模型，其中填充了切点 $a_i$ 的实际值和选择概率 $ω_i$。
 
@@ -805,7 +805,7 @@ $ w(p_k) =cases((ω_1 thin thin thin "if" thin thin thin 0 ≤ p_k ≤ a_1), (ω
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch09_ch09-0400_0_stepcurve-1.png", width: 56%),), [图 9.11　基于阶跃函数的选择模型。])
+#fig-block((image("../figures/ch09_ch09-0400_0_stepcurve-1.svg", width: 56%),), [图 9.11　基于阶跃函数的选择模型。])
 
 当我们定义基于阶跃函数的选择模型时，我们通常只指定切点$a_i$。这些是我们模型中唯一固定的参数，而选择概率 $ω = ω_1, ω_2, …, ω_c$ 是根据数据估计的。根据方程 9.20 中的公式，可以将选择模型拟合到我们的数据中。这涉及使用最大似然程序来联合估计$ω$，以及考虑不同选择概率$ω$的$μ$和$τ^2$的校正估计。 $μ$ 的修正估计值代表了控制假设的发表偏倚机制时的真实平均效应大小。
 
@@ -869,7 +869,7 @@ Vevea 和 Woods @vevea2005publication#h(0pt) 提供了一些示例，说明此�
 
 #v(4.0mm)
 
-#fig-block((image("../figures/ch09_ch09-0431_0_unnamed-chunk-264-1.png", width: 55%),), [图 9.12　统计图形])
+#fig-block((image("../figures/ch09_ch09-0431_0_unnamed-chunk-264-1.svg", width: 55%),), [图 9.12　统计图形])
 
 作为敏感性分析，当我们假设这些选择模型适合我们的荟萃分析时，我们可以检查 $μ$ 的估计如何变化。为此，我们必须定义上面显示的模型中使用的所有切点，以及为每个区间赋予的可能性 $ω_i$。
 
@@ -935,27 +935,21 @@ Vevea 和 Woods @vevea2005publication#h(0pt) 提供了一些示例，说明此�
 
 + 如何定义“发表偏见”一词？为什么荟萃分析中存在发表偏倚问题？
 
-#v(-2.0mm)
 
 + 还有哪些其他报道偏见？命名并解释至少三个。
 
-#v(-2.0mm)
 
 + 列出两种有问题的研究实践 (QRP)，并解释它们如何威胁我们荟萃分析的有效性。
 
-#v(-2.0mm)
 
 + 解释小规模研究效应方法背后的核心假设。
 
-#v(-2.0mm)
 
 + 当我们发现我们的数据显示出小规模研究效应时，这是否自动意味着存在发表偏倚？
 
-#v(-2.0mm)
 
 + p 曲线估计什么：我们的荟萃分析中包含的所有研究的真实效果，或者只是所有#strong[显着]效应大小的真实效果？
 
-#v(-2.0mm)
 
 + 哪种发表偏倚方法的性能最好？
 

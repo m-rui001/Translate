@@ -46,7 +46,7 @@
 #show heading.where(level: 1): it => block(above: 1.35em, below: 1.4em, align(center, text(size: 20pt, weight: "bold", it.body)))
 #show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em, text(size: 13.2pt, weight: "bold", it.body))
 #show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em, text(size: 11.3pt, weight: "bold", it.body))
-#show heading.where(level: 4): it => block(above: 0.8em, below: 0.35em, text(size: 10.6pt, weight: "bold", style: "italic", it.body))
+#show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, text(size: 10.6pt, weight: "bold", style: "italic", it.body))
 
 // ---------- 无编号章内小标题 ----------
 #let unnum(body) = heading(level: 2, numbering: none, outlined: false, bookmarked: true, body)

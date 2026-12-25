@@ -55,19 +55,19 @@
     ]
   }
   // 二级标题：节 / 参考文献
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.48em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
     #text(size: 14pt, fill: c-main-d, it.body)
     #v(0.2em)
     #line(length: 100%, stroke: 0.55pt + c-line)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.36em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 11.8pt, fill: c-main, it.body)
   ]
   // 四级标题
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.3em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 10.8pt, fill: c-ink, it.body)
   ]
@@ -220,7 +220,7 @@
 
 // 小型信息块（基金、致谢、作者简介等）
 #let smallhead(title, body) = block(
-  width: 100%, breakable: false, above: 0.85em, below: 0.55em
+  width: 100%, breakable: false, above: 0.85em, below: 0.8em
 )[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.8em, spacing: 0.45em)
   #text(size: 10.4pt, weight: "bold", fill: c-main-d, font: ("Noto Sans SC", "Times New Roman"))[#title]

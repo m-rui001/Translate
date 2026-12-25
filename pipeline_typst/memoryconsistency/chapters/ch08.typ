@@ -2,6 +2,33 @@
 #import "../tables.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
 
+// ---- 插图辅助（CeTZ 坐标 y 轴向上；所有图共用）----
+#let _rot(body) = rotate(-90deg, reflow: true, body)
+// 矩形框 + 居中文字
+#let _box(x0, y0, x1, y1, lab, size: 7pt, fill: white) = {
+  draw.rect((x0, y0), (x1, y1), fill: fill, stroke: 0.6pt + luma(60))
+  draw.content(((x0 + x1) / 2, (y0 + y1) / 2), anchor: "center", text(size: size, lab))
+}
+// 直线/弧线箭头：bend = 弧的鼓起高度（正方向为行进方向左侧，y 轴向上即向上/左）
+#let _arrow(a, b, bend: 0, both: false, stroke: 0.55pt, mark: "stealth") = {
+  let marks = if both { (start: mark, end: mark) } else { (end: mark) }
+  if bend == 0 {
+    draw.line(a, b, mark: marks, stroke: stroke)
+  } else {
+    let dx = b.at(0) - a.at(0)
+    let dy = b.at(1) - a.at(1)
+    let L = calc.sqrt(dx * dx + dy * dy)
+    let nx = -dy / L
+    let ny = dx / L
+    let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
+    let c = (m.at(0) + nx * bend * 2, m.at(1) + ny * bend * 2)
+    let c1 = (a.at(0) + 2 / 3 * (c.at(0) - a.at(0)), a.at(1) + 2 / 3 * (c.at(1) - a.at(1)))
+    let c2 = (b.at(0) + 2 / 3 * (c.at(0) - b.at(0)), b.at(1) + 2 / 3 * (c.at(1) - b.at(1)))
+    // CeTZ 的 bezier 签名：bezier(起点, 终点, 控制点1, 控制点2)
+    draw.bezier(a, b, c1, c2, mark: marks, stroke: stroke)
+  }
+}
+
 = 目录式一致性协议
 
 本章介绍目录一致性协议。目录协议最初是为了解决监听协议缺乏可扩展性而发展的。传统监听系统在有序互连网络上广播所有请求，所有一致性控制器监听所有请求。相比之下，目录协议使用一层间接性，既避免有序广播网络，也避免每个缓存控制器处理每个请求。
@@ -41,44 +68,52 @@
 #fig([8.1], [目录系统模型。])[
   #canvas({
     import draw: *
-    // 多核处理器芯片外框
-    rect((0.5, 2.55), (14.3, 8.55), fill: luma(238), stroke: 0.5pt + luma(120))
-    content((14.0, 2.95), anchor: "east", text(size: 8pt)[多核处理器芯片])
-    for cx in (2.6, 9.6) {
-      circle((cx, 9.15), radius: 0.48, fill: white, stroke: 0.6pt + luma(90))
-      content((cx, 9.15), anchor: "center", text(size: 8pt)[核])
-      // 核与缓存控制器之间的双向箭头
-      line((cx - 0.15, 8.64), (cx - 0.15, 7.96), mark: (end: "stealth"), stroke: 0.6pt)
-      line((cx + 0.15, 7.96), (cx + 0.15, 8.64), mark: (end: "stealth"), stroke: 0.6pt)
-      // 缓存控制器与私有数据缓存
-      rect((cx - 0.8, 6.9), (cx + 0.8, 7.9), fill: white, stroke: 0.6pt + luma(90))
-      content((cx, 7.4), anchor: "center", text(size: 7.6pt, align(center)[缓存\ 控制器]))
-      rect((cx + 1.8, 6.9), (cx + 4.0, 7.9), fill: white, stroke: 0.6pt + luma(90))
-      content((cx + 2.9, 7.4), anchor: "center", text(size: 7.2pt, align(center)[私有\ 数据 (L1)\ 缓存]))
-      line((cx + 0.86, 7.58), (cx + 1.74, 7.58), mark: (end: "stealth"), stroke: 0.6pt)
-      line((cx + 1.74, 7.24), (cx + 0.86, 7.24), mark: (end: "stealth"), stroke: 0.6pt)
-      // 缓存控制器到互连网络的双向箭头
-      line((cx - 0.15, 6.86), (cx - 0.15, 6.2), mark: (end: "stealth"), stroke: 0.6pt)
-      line((cx + 0.15, 6.2), (cx + 0.15, 6.86), mark: (end: "stealth"), stroke: 0.6pt)
+    // 多核处理器芯片外框（核、缓存控制器、私有缓存、互连网络与 LLC 均位于框内）
+    rect((0.2, 0.35), (14.6, 9.45), fill: luma(240), stroke: 0.6pt + luma(110))
+    content((14.25, 0.75), anchor: "east", text(size: 7.4pt, style: "italic")[多核处理器芯片])
+    for (cx, bx) in ((2.45, 1.3), (9.65, 8.5)) {
+      // 核
+      circle((cx, 8.25), radius: 0.45, fill: white, stroke: 0.6pt + luma(70))
+      content((cx, 8.25), anchor: "center", text(size: 7.2pt)[核])
+      // 核 ↔ 缓存控制器（两条方向相反的箭头）
+      line((cx - 0.16, 7.76), (cx - 0.16, 7.4), mark: (end: "stealth"), stroke: 0.55pt)
+      line((cx + 0.16, 7.4), (cx + 0.16, 7.76), mark: (end: "stealth"), stroke: 0.55pt)
+      // 缓存控制器
+      rect((bx, 6.35), (bx + 2.1, 7.35), fill: white, stroke: 0.6pt + luma(70))
+      content((bx + 1.05, 6.85), anchor: "center", text(size: 6.8pt, align(center)[缓存\ 控制器]))
+      // 私有数据 (L1) 缓存
+      rect((bx + 2.85, 6.35), (bx + 5.95, 7.35), fill: white, stroke: 0.6pt + luma(70))
+      content((bx + 4.4, 6.85), anchor: "center", text(size: 6.8pt, align(center)[私有数据 (L1)\ 缓存]))
+      // 缓存控制器 ↔ 私有缓存（双向）
+      line((bx + 2.16, 6.63), (bx + 2.79, 6.63), mark: (end: "stealth"), stroke: 0.6pt)
+      line((bx + 2.79, 7.07), (bx + 2.16, 7.07), mark: (end: "stealth"), stroke: 0.6pt)
+      // 缓存控制器 ↔ 互连网络（双向）
+      line((bx + 0.9, 6.3), (bx + 0.9, 5.72), mark: (end: "stealth"), stroke: 0.55pt)
+      line((bx + 1.2, 5.72), (bx + 1.2, 6.3), mark: (end: "stealth"), stroke: 0.55pt)
     }
+    // 两个缓存控制器之间的虚线（省略其余核）
+    line((7.35, 6.85), (8.45, 6.85), stroke: (paint: luma(40), thickness: 0.8pt, dash: "dashed"))
     // 互连网络
-    circle((7.4, 5.85), radius: (6.4, 0.48), fill: white, stroke: 0.6pt + luma(90))
-    content((7.4, 5.85), anchor: "center", text(size: 8pt)[互连网络])
+    circle((7.4, 5.1), radius: (6.6, 0.5), fill: white, stroke: 0.6pt + luma(70))
+    content((7.4, 5.1), anchor: "center", text(size: 7.6pt)[互连网络])
     // LLC/目录控制器、最后一级缓存与目录
-    rect((1.8, 3.1), (4.2, 4.3), fill: white, stroke: 0.6pt + luma(90))
-    content((3.0, 3.7), anchor: "center", text(size: 7.4pt, align(center)[LLC/目录\ 控制器]))
-    rect((4.8, 3.1), (7.0, 4.3), fill: white, stroke: 0.6pt + luma(90))
-    content((5.9, 3.7), anchor: "center", text(size: 7.4pt, align(center)[最后一级\ 缓存]))
-    rect((7.6, 3.1), (9.2, 4.3), fill: white, stroke: 0.6pt + luma(90))
-    content((8.4, 3.7), anchor: "center", text(size: 7.4pt)[目录])
-    // 互连网络与 LLC/目录控制器之间的双向箭头
-    line((2.85, 5.43), (2.85, 4.36), mark: (end: "stealth"), stroke: 0.6pt)
-    line((3.15, 4.36), (3.15, 5.43), mark: (end: "stealth"), stroke: 0.6pt)
-    // 主存与双向箭头
-    rect((1.8, 1.2), (6.4, 2.15), fill: luma(232), stroke: 0.5pt + luma(90))
-    content((4.1, 1.675), anchor: "center", text(size: 8pt)[主存])
-    line((2.85, 3.04), (2.85, 2.2), mark: (end: "stealth"), stroke: 0.6pt)
-    line((3.15, 2.2), (3.15, 3.04), mark: (end: "stealth"), stroke: 0.6pt)
+    rect((2.2, 3.15), (4.8, 4.2), fill: white, stroke: 0.6pt + luma(70))
+    content((3.5, 3.675), anchor: "center", text(size: 6.8pt, align(center)[LLC/目录\ 控制器]))
+    rect((5.7, 3.15), (8.2, 4.2), fill: white, stroke: 0.6pt + luma(70))
+    content((6.95, 3.675), anchor: "center", text(size: 6.8pt, align(center)[最后一级\ 缓存]))
+    rect((8.9, 3.15), (10.7, 4.2), fill: white, stroke: 0.6pt + luma(70))
+    content((9.8, 3.675), anchor: "center", text(size: 6.8pt)[目录])
+    // 互连网络 ↔ LLC/目录控制器（双向）
+    line((3.3, 4.55), (3.3, 4.25), mark: (end: "stealth"), stroke: 0.55pt)
+    line((3.6, 4.25), (3.6, 4.55), mark: (end: "stealth"), stroke: 0.55pt)
+    // LLC/目录控制器 ↔ 最后一级缓存（双向）
+    line((4.86, 3.67), (5.64, 3.67), mark: (end: "stealth"), stroke: 0.55pt)
+    line((5.64, 3.92), (4.86, 3.92), mark: (end: "stealth"), stroke: 0.55pt)
+    // 主存 ↔ LLC/目录控制器（双向）
+    rect((2.2, 1.35), (7.3, 2.3), fill: luma(232), stroke: 0.6pt + luma(70))
+    content((4.75, 1.825), anchor: "center", text(size: 7.4pt)[主存])
+    line((3.3, 3.1), (3.3, 2.35), mark: (end: "stealth"), stroke: 0.55pt)
+    line((3.6, 2.35), (3.6, 3.1), mark: (end: "stealth"), stroke: 0.55pt)
   })
 ]
 
@@ -106,17 +141,77 @@
 #fig([8.3], [MSI 目录协议的高层描述。在每个过渡中，请求事务的缓存控制器记作“Req”。])[
   #canvas({
     import draw: *
-    let row(y, lab, l1, l2) = {
-      content((0.3, y), anchor: "west", text(size: 6.8pt, weight: "bold", lab))
-      content((3.1, y), anchor: "west", text(size: 6.8pt, l1))
-      if l2 != none { content((3.1, y - 0.52), anchor: "west", text(size: 6.8pt, l2)) }
+    // 状态节点圆：第一行为控制器名称，其余为状态迁移
+    let node(x, y, name, trans) = {
+      circle((x, y), radius: 0.56, fill: white, stroke: 0.6pt + luma(40))
+      content((x, y), anchor: "center", text(size: 6.1pt, align(center, name + "\n" + trans)))
     }
-    row(5.9, [I→S：Dir 拥有], [Req 向 Dir 发送 GetS；Dir 向 Req 返回 Data 并加入共享者/], none)
-    row(4.75, [I→S：Owner 非 Dir], [Req 向 Dir 发送 GetS；Dir 以 Fwd-GetS 转发给 Owner/], [Owner 向 Req 与 Dir 发送 Data；Dir 进入 SD/S，之后完成])
-    row(3.35, [I/S→M], [Req 向 Dir 发送 GetM；Dir 返回带 AckCount 的 Data/], [若 Dir 为 S：向所有共享者发 Inv，共享者向 Req 回 Inv-Ack])
-    row(1.85, [M/S→I], [Req 向 Dir 发送 PutM+data（M）或 PutS（S）；Dir 回 Put-Ack/], none)
-    line((0.3, 0.95), (14.3, 0.95), stroke: 0.4pt + luma(150))
-    content((0.3, 0.62), anchor: "west", text(size: 6.7pt)[若 GetM 时目录为 M：Dir 以 Fwd-GetM 转发给 Owner，Owner 用 Data[ack=0] 响应 Req])
+    // 两个节点之间的带标签弧线箭头
+    let arc(p, q, bend: 0.55, lab: none, lp: none, r: 0.56) = {
+      let dx = q.at(0) - p.at(0)
+      let dy = q.at(1) - p.at(1)
+      let L = calc.sqrt(dx * dx + dy * dy)
+      let a = (p.at(0) + dx / L * r, p.at(1) + dy / L * r)
+      let b = (q.at(0) - dx / L * r, q.at(1) - dy / L * r)
+      _arrow(a, b, bend: bend, stroke: 0.55pt)
+      if lab != none {
+        let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
+        let l = if lp == none { (m.at(0) - dy / L * (bend + 0.24), m.at(1) + dx / L * (bend + 0.24)) } else { lp }
+        content(l, anchor: "center", text(size: 6.2pt, lab))
+      }
+    }
+    let heading(y, lab) = content((7.7, y), anchor: "center", text(size: 7.4pt, weight: "bold", lab))
+
+    // ===== 第一组：I→S =====
+    node(1.7, 14.3, "Req", "I→S")
+    node(4.7, 14.3, "Dir", "I→S\nS→S")
+    arc((1.7, 14.3), (4.7, 14.3), bend: 0.65, lab: "(1) GetS", lp: (3.2, 15.5))
+    arc((4.7, 14.3), (1.7, 14.3), bend: 0.65, lab: "(2) Data", lp: (3.2, 13.05))
+    node(7.2, 14.3, "Req", "I→S")
+    node(9.9, 14.3, "Dir", "M→S")
+    node(12.7, 14.3, "Owner", "M→S")
+    arc((7.2, 14.3), (9.9, 14.3), bend: 0.55, lab: "(1) GetS", lp: (8.55, 15.45))
+    arc((9.9, 14.3), (12.7, 14.3), bend: 0.55, lab: "(2) Fwd-GetS", lp: (11.3, 15.45))
+    arc((12.7, 14.3), (9.9, 14.3), bend: 0.5, lab: "(3) Data", lp: (11.3, 13.05))
+    arc((12.7, 14.3), (7.2, 14.3), bend: 1.05, lab: "(3) Data", lp: (9.95, 12.65))
+    heading(12.2, [从 I 到 S 的过渡])
+
+    // ===== 第二组：I 或 S → M =====
+    node(1.7, 10.7, "Req", "I→M")
+    node(4.7, 10.7, "Dir", "I→M")
+    arc((1.7, 10.7), (4.7, 10.7), bend: 0.55, lab: "(1) GetM", lp: (3.2, 11.9))
+    arc((4.7, 10.7), (1.7, 10.7), bend: 0.55, lab: "(2) Data[ack=0]", lp: (3.2, 9.45))
+    node(7.2, 10.7, "Req", "I→M")
+    node(9.9, 10.7, "Dir", "M→M")
+    node(12.7, 10.7, "Owner", "M→I")
+    arc((7.2, 10.7), (9.9, 10.7), bend: 0.55, lab: "(1) GetM", lp: (8.55, 11.85))
+    arc((9.9, 10.7), (12.7, 10.7), bend: 0.55, lab: "(2) Fwd-GetM", lp: (11.3, 11.85))
+    arc((12.7, 10.7), (9.9, 10.7), bend: 0.5, lab: "(3) Data[ack=0]", lp: (11.3, 9.45))
+    arc((12.7, 10.7), (7.2, 10.7), bend: 1.05, lab: "(3) Data[ack=0]", lp: (9.95, 9.05))
+    // 目录为 S：向共享者发 Inv、回收 Inv-Ack
+    node(1.7, 6.1, "Req", "I→M\nS→M")
+    node(4.7, 6.1, "Dir", "S→M")
+    node(7.9, 6.95, "Sharer", "S→I")
+    node(7.9, 5.25, "Sharer", "S→I")
+    arc((1.7, 6.1), (4.7, 6.1), bend: 0.55, lab: "(1) GetM", lp: (3.0, 6.85))
+    arc((4.7, 6.1), (1.7, 6.1), bend: 0.6, lab: "(2) Data[ack>0]", lp: (2.55, 5.05))
+    arc((4.7, 6.1), (7.9, 6.95), bend: 0.35, lab: "(2) Inv", lp: (5.7, 7.1))
+    arc((4.7, 6.1), (7.9, 5.25), bend: -0.35, lab: "(2) Inv", lp: (5.7, 4.7))
+    arc((7.9, 6.95), (1.7, 6.1), bend: -1.85, lab: "(3) Inv-Ack", lp: (4.4, 8.75))
+    arc((7.9, 5.25), (1.7, 6.1), bend: 1.8, lab: "(3) Inv-Ack", lp: (4.4, 4.15))
+    content((11.6, 5.3), anchor: "center", text(size: 6.2pt, style: "italic", align(center)[注：唯一的共享者可能就是请求者；\ 此时不发送任何 Invalidation 消息，且 Dir 发给 Req 的\ Data 消息中 AckCount 为零。]))
+    heading(3.0, [从 I 或 S 到 M 的过渡])
+
+    // ===== 第三组：M 或 S → I =====
+    node(1.7, 1.55, "Req", "M→I")
+    node(4.7, 1.55, "Dir", "M→I")
+    arc((1.7, 1.55), (4.7, 1.55), bend: 0.55, lab: "(1) PutM+data", lp: (3.2, 2.75))
+    arc((4.7, 1.55), (1.7, 1.55), bend: 0.55, lab: "(2) Put-Ack", lp: (3.2, 0.35))
+    node(7.2, 1.55, "Req", "S→I")
+    node(9.9, 1.55, "Dir", "S→I\nS→S")
+    arc((7.2, 1.55), (9.9, 1.55), bend: 0.55, lab: "(1) PutS", lp: (8.55, 2.7))
+    arc((9.9, 1.55), (7.2, 1.55), bend: 0.55, lab: "(2) Put-Ack", lp: (8.55, 0.35))
+    heading(-0.2, [从 M 或 S 到 I 的过渡])
   })
 ]
 
@@ -133,32 +228,97 @@
 #fig([8.4], [死锁示例。])[
   #canvas({
     import draw: *
-    circle((2.0, 2.6), radius: 0.45, fill: white, stroke: 0.5pt + luma(90))
-    content((2.0, 2.6), anchor: "center", text(size: 7.4pt)[C1])
-    circle((2.0, 1.0), radius: 0.45, fill: white, stroke: 0.5pt + luma(90))
-    content((2.0, 1.0), anchor: "center", text(size: 7.4pt)[C2])
-    content((4.5, 3.15), anchor: "center", text(size: 7.2pt)[充满请求])
-    content((4.5, 1.55), anchor: "center", text(size: 7.2pt)[充满请求])
-    line((2.55, 2.8), (7.2, 3.1), mark: (end: "stealth"), stroke: 0.5pt)
-    line((7.2, 1.55), (2.55, 1.1), mark: (end: "stealth"), stroke: 0.5pt)
-    content((5.0, 3.55), anchor: "center", text(size: 7pt)[数据响应])
-    content((5.0, 1.15), anchor: "center", text(size: 7pt)[数据响应])
+    // 控制器
+    circle((5.58, 2.89), radius: 0.50, fill: white, stroke: 0.5pt + luma(80))
+    content((5.58, 2.89), anchor: "center", text(size: 7.4pt)[C1])
+    circle((5.58, 0.865), radius: 0.50, fill: white, stroke: 0.5pt + luma(80))
+    content((5.58, 0.865), anchor: "center", text(size: 7.4pt)[C2])
+    // 左上请求队列（左侧开口，三条消息表示队列已满）
+    line((2.17, 3.26), (3.73, 3.26), stroke: 0.55pt + luma(80))
+    line((2.17, 2.51), (3.73, 2.51), stroke: 0.55pt + luma(80))
+    line((3.73, 2.51), (3.73, 3.26), stroke: 0.55pt + luma(80))
+    for x in (2.81, 3.08, 3.31) {
+      line((x, 3.08), (x, 2.65), stroke: 0.45pt + luma(90))
+    }
+    content((2.95, 3.62), anchor: "center", text(size: 6.6pt, style: "italic")[请求队列已满])
+    // 右下请求队列（右侧开口）
+    line((7.33, 1.24), (8.87, 1.24), stroke: 0.55pt + luma(80))
+    line((7.33, 0.48), (8.87, 0.48), stroke: 0.55pt + luma(80))
+    line((7.33, 0.48), (7.33, 1.24), stroke: 0.55pt + luma(80))
+    for x in (7.78, 8.03, 8.28) {
+      line((x, 1.06), (x, 0.63), stroke: 0.45pt + luma(90))
+    }
+    content((8.10, 1.54), anchor: "center", text(size: 6.6pt, style: "italic")[请求队列已满])
+    // C2 的数据响应绕左侧进入 C1 的请求队列
+    line((5.08, 0.78), (0.56, 0.78), (0.56, 2.79), (2.19, 2.79),
+      mark: (end: "stealth"), stroke: 0.55pt)
+    content((3.05, 1.15), anchor: "center", text(size: 7pt)[数据响应])
+    // 请求队列把请求交给 C1
+    line((3.73, 2.83), (4.92, 2.83), mark: (end: "stealth"), stroke: 0.55pt)
+    // C1 的数据响应绕右侧进入 C2 的请求队列
+    line((6.09, 2.88), (10.70, 2.88), (10.70, 0.87), (9.0, 0.87),
+      mark: (end: "stealth"), stroke: 0.55pt)
+    content((7.75, 3.28), anchor: "center", text(size: 7pt)[数据响应])
+    // 请求队列把请求交给 C2
+    line((7.33, 0.82), (6.15, 0.82), mark: (end: "stealth"), stroke: 0.55pt)
   })
 ]
 
 #fig([8.5], [用单独网络避免死锁。])[
   #canvas({
     import draw: *
-    circle((2.0, 2.6), radius: 0.45, fill: white, stroke: 0.5pt + luma(90))
-    content((2.0, 2.6), anchor: "center", text(size: 7.4pt)[C1])
-    circle((2.0, 1.0), radius: 0.45, fill: white, stroke: 0.5pt + luma(90))
-    content((2.0, 1.0), anchor: "center", text(size: 7.4pt)[C2])
-    content((4.5, 3.15), anchor: "center", text(size: 7.2pt)[充满请求])
-    content((4.05, 2.2), anchor: "center", text(size: 7.2pt)[充满请求])
-    line((2.55, 2.8), (7.2, 3.1), mark: (end: "stealth"), stroke: 0.5pt)
-    line((7.2, 1.55), (2.55, 1.1), mark: (end: "stealth"), stroke: 0.5pt)
-    content((5.0, 3.55), anchor: "center", text(size: 7pt)[数据响应])
-    content((5.0, 1.15), anchor: "center", text(size: 7pt)[数据响应])
+    // 控制器
+    circle((5.63, 3.45), radius: 0.50, fill: white, stroke: 0.5pt + luma(80))
+    content((5.63, 3.45), anchor: "center", text(size: 7.4pt)[C1])
+    circle((5.63, 1.43), radius: 0.50, fill: white, stroke: 0.5pt + luma(80))
+    content((5.63, 1.43), anchor: "center", text(size: 7.4pt)[C2])
+    // C1 左上两个请求队列（左侧开口）
+    line((2.27, 4.75), (3.80, 4.75), stroke: 0.55pt + luma(80))
+    line((2.27, 4.01), (3.80, 4.01), stroke: 0.55pt + luma(80))
+    line((3.80, 4.01), (3.80, 4.75), stroke: 0.55pt + luma(80))
+    for x in (2.90, 3.17, 3.40) {
+      line((x, 4.58), (x, 4.15), stroke: 0.45pt + luma(90))
+    }
+    line((2.22, 3.82), (3.76, 3.82), stroke: 0.55pt + luma(80))
+    line((2.22, 3.08), (3.76, 3.08), stroke: 0.55pt + luma(80))
+    line((3.76, 3.08), (3.76, 3.82), stroke: 0.55pt + luma(80))
+    for x in (2.86, 3.13, 3.36) {
+      line((x, 3.64), (x, 3.22), stroke: 0.45pt + luma(90))
+    }
+    // C2 右下两个请求队列（右侧开口）
+    line((7.38, 1.80), (8.92, 1.80), stroke: 0.55pt + luma(80))
+    line((7.38, 1.06), (8.92, 1.06), stroke: 0.55pt + luma(80))
+    line((7.38, 1.06), (7.38, 1.80), stroke: 0.55pt + luma(80))
+    for x in (7.83, 8.08, 8.33) {
+      line((x, 1.62), (x, 1.19), stroke: 0.45pt + luma(90))
+    }
+    line((7.38, 0.81), (8.92, 0.81), stroke: 0.55pt + luma(80))
+    line((7.38, 0.07), (8.92, 0.07), stroke: 0.55pt + luma(80))
+    line((7.38, 0.07), (7.38, 0.81), stroke: 0.55pt + luma(80))
+    for x in (7.83, 8.08, 8.33) {
+      line((x, 0.63), (x, 0.20), stroke: 0.45pt + luma(90))
+    }
+    // C2 的数据响应走左侧单独网络，分别进入 C1 的两个请求队列
+    line((5.17, 1.22), (0.29, 1.22), (0.29, 4.41), (2.28, 4.41),
+      mark: (end: "stealth"), stroke: 0.55pt)
+    line((5.14, 1.34), (0.63, 1.34), (0.63, 3.35), (2.23, 3.35),
+      mark: (end: "stealth"), stroke: 0.55pt)
+    // 队列输出到 C1
+    line((3.80, 4.37), (5.20, 3.70), mark: (end: "stealth"), stroke: 0.55pt)
+    line((3.76, 3.39), (5.14, 3.39), mark: (end: "stealth"), stroke: 0.55pt)
+    // C1 的数据响应走右侧单独网络，分别进入 C2 的两个请求队列
+    line((6.10, 3.61), (10.94, 3.61), (10.94, 0.45), (8.93, 0.45),
+      mark: (end: "stealth"), stroke: 0.55pt)
+    line((6.13, 3.44), (10.75, 3.44), (10.75, 1.36), (8.93, 1.36),
+      mark: (end: "stealth"), stroke: 0.55pt)
+    // 队列输出到 C2
+    line((7.38, 1.38), (6.15, 1.38), mark: (end: "stealth"), stroke: 0.55pt)
+    line((7.38, 0.48), (6.07, 1.19), mark: (end: "stealth"), stroke: 0.55pt)
+    // 标签
+    content((3.05, 2.85), anchor: "center", text(size: 6.6pt, style: "italic")[请求队列已满])
+    content((8.15, 2.08), anchor: "center", text(size: 6.6pt, style: "italic")[请求队列已满])
+    content((8.15, 3.84), anchor: "center", text(size: 7pt)[数据响应])
+    content((3.08, 0.96), anchor: "center", text(size: 7pt)[数据响应])
   })
 ]
 
@@ -213,16 +373,85 @@
 #fig([8.6], [MESI 目录协议的高层描述。在每个过渡中，请求事务的缓存控制器记作“Req”。])[
   #canvas({
     import draw: *
-    let row(y, lab) = content((0.4, y), anchor: "west", text(size: 7pt, weight: "bold", lab))
-    row(6.4, [I→S / I→E])
-    content((2.6, 6.05), anchor: "center", text(size: 6.7pt)[GetS 到 Dir；若目录为 I，Dir 发送独占 Data 给 Req 并转 E])
-    content((2.6, 5.65), anchor: "center", text(size: 6.7pt)[否则走 I→S 或 I→M 的转发流程，M→S/E→S])
-    row(5.0, [I/S→M（E→M 静默）])
-    content((3.0, 4.65), anchor: "center", text(size: 6.7pt)[GetM：若 Dir 为 M 则 Fwd-GetM 给 Owner；若 Dir 为 S 则向 Sharers 发 Inv 并收集 Inv-Ack])
-    content((3.0, 4.25), anchor: "center", text(size: 6.7pt)[若缓存处于 E：可静默升级到 M，无需任何一致性事务])
-    row(3.1, [M/E/S→I])
-    content((3.0, 2.75), anchor: "center", text(size: 6.7pt)[PutM+data（M）或 PutE（无数据，E）或 PutS（S）到 Dir])
-    content((3.0, 2.35), anchor: "center", text(size: 6.7pt)[Dir 响应 Put-Ack；E 块必须用 PutE 而非静默逐出])
+    // 状态节点：bold 表示相对 MSI 协议新增/改变的过渡
+    let node(x, y, name, trans, bold: false) = {
+      circle((x, y), radius: 0.52, fill: white, stroke: (if bold { 1.3pt } else { 0.55pt }) + luma(30))
+      content((x, y), anchor: "center", text(size: 5.7pt, weight: if bold { "bold" } else { "regular" }, align(center, name + "\n" + trans)))
+    }
+    let arc(p, q, bend: 0.5, lab: none, lp: none, r: 0.52, bold: false) = {
+      let dx = q.at(0) - p.at(0)
+      let dy = q.at(1) - p.at(1)
+      let L = calc.sqrt(dx * dx + dy * dy)
+      let a = (p.at(0) + dx / L * r, p.at(1) + dy / L * r)
+      let b = (q.at(0) - dx / L * r, q.at(1) - dy / L * r)
+      _arrow(a, b, bend: bend, stroke: if bold { 1.25pt } else { 0.55pt })
+      if lab != none {
+        let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
+        let l = if lp == none { (m.at(0) - dy / L * (bend + 0.22), m.at(1) + dx / L * (bend + 0.22)) } else { lp }
+        content(l, anchor: "center", text(size: 5.9pt, weight: if bold { "bold" } else { "regular" }, lab))
+      }
+    }
+    let heading(x, y, lab) = content((x, y), anchor: "center", text(size: 6.9pt, weight: "bold", lab))
+
+    // ===== 第一行：I→S（两种情形）与 I→E =====
+    node(1.4, 12.7, "Req", "I→S")
+    node(3.4, 12.7, "Dir", "S→S")
+    arc((1.4, 12.7), (3.4, 12.7), bend: 0.45, lab: "(1) GetS", lp: (2.4, 13.7))
+    arc((3.4, 12.7), (1.4, 12.7), bend: 0.45, lab: "(2) Data", lp: (2.4, 11.7))
+    node(6.0, 12.7, "Req", "I→S")
+    node(8.0, 12.7, "Dir", "M→S")
+    node(10.1, 12.7, "Owner", "M→S\nE→S")
+    arc((6.0, 12.7), (8.0, 12.7), bend: 0.4, lab: "(1) GetS", lp: (7.0, 13.65))
+    arc((8.0, 12.7), (10.1, 12.7), bend: 0.4, lab: "(2) Fwd-GetS", lp: (9.05, 13.65))
+    arc((10.1, 12.7), (8.0, 12.7), bend: 0.4, lab: "(3) Data", lp: (9.05, 11.75))
+    arc((10.1, 12.7), (6.0, 12.7), bend: 0.95, lab: "(3) Data", lp: (8.05, 11.15))
+    node(12.9, 12.7, "Req", "I→E", bold: true)
+    node(14.9, 12.7, "Dir", "I→E", bold: true)
+    arc((12.9, 12.7), (14.9, 12.7), bend: 0.5, lab: "(1) GetS", lp: (13.9, 13.75), bold: true)
+    arc((14.9, 12.7), (12.9, 12.7), bend: 0.5, lab: "(2) Data", lp: (13.9, 11.65), bold: true)
+    heading(2.4, 10.95, [从 I 到 S 的过渡])
+    heading(13.9, 10.95, [从 I 到 E 的过渡])
+
+    // ===== 第二行：I→M 与 M→M / E→M =====
+    node(1.4, 9.6, "Req", "I→M")
+    node(3.4, 9.6, "Dir", "I→M")
+    arc((1.4, 9.6), (3.4, 9.6), bend: 0.45, lab: "(1) GetM", lp: (2.4, 10.65))
+    arc((3.4, 9.6), (1.4, 9.6), bend: 0.45, lab: "(2) Data[ack=0]", lp: (2.4, 8.6))
+    node(6.0, 9.6, "Req", "I→M")
+    node(8.0, 9.6, "Dir", "M→M\nE→M", bold: true)
+    node(10.1, 9.6, "Owner", "M→I\nE→I", bold: true)
+    arc((6.0, 9.6), (8.0, 9.6), bend: 0.4, lab: "(1) GetM", lp: (7.0, 10.55))
+    arc((8.0, 9.6), (10.1, 9.6), bend: 0.4, lab: "(2) Fwd-GetM", lp: (9.05, 10.55))
+    arc((10.1, 9.6), (6.0, 9.6), bend: 1.0, lab: "(3) Data[ack=0]", lp: (9.05, 8.1))
+
+    // ===== 第三行：S→M（含共享者失效）=====
+    node(1.4, 5.9, "Req", "I→M\nS→M")
+    node(3.4, 5.9, "Dir", "S→M")
+    node(6.7, 6.75, "Sharer", "S→I")
+    node(6.7, 5.05, "Sharer", "S→I")
+    arc((1.4, 5.9), (3.4, 5.9), bend: 0.45, lab: "(1) GetM", lp: (2.7, 6.55))
+    arc((3.4, 5.9), (1.4, 5.9), bend: 0.45, lab: "(2) Data[ack>0]", lp: (2.4, 4.95))
+    arc((3.4, 5.9), (6.7, 6.75), bend: 0.3, lab: "(2) Inv", lp: (5.3, 6.9))
+    arc((3.4, 5.9), (6.7, 5.05), bend: -0.3, lab: "(2) Inv", lp: (5.3, 4.55))
+    arc((6.7, 6.75), (1.4, 5.9), bend: -1.85, lab: "(3) Inv-Ack", lp: (4.0, 8.55))
+    arc((6.7, 5.05), (1.4, 5.9), bend: 1.8, lab: "(3) Inv-Ack", lp: (4.0, 4.0))
+    content((11.6, 5.8), anchor: "center", text(size: 6.1pt, style: "italic", align(center)[注：唯一的共享者可能就是请求者；\ 此时不发送任何 Invalidation 消息，且 Dir 发给 Req 的\ Data 消息中 AckCount 为零。]))
+    heading(5.6, 2.85, [从 I 或 S 到 M 的过渡。从 E 到 M 的过渡是静默的])
+
+    // ===== 第四行：M / E / S → I =====
+    node(1.4, 1.1, "Req", "M→I")
+    node(3.4, 1.1, "Dir", "M→I")
+    arc((1.4, 1.1), (3.4, 1.1), bend: 0.45, lab: "(1) PutM+data", lp: (2.4, 2.15))
+    arc((3.4, 1.1), (1.4, 1.1), bend: 0.45, lab: "(2) Put-Ack", lp: (2.4, 0.05))
+    node(5.9, 1.1, "Req", "E→I", bold: true)
+    node(7.9, 1.1, "Dir", "E→I", bold: true)
+    arc((5.9, 1.1), (7.9, 1.1), bend: 0.5, lab: "(1) PutE (no data)", lp: (6.9, 2.2), bold: true)
+    arc((7.9, 1.1), (5.9, 1.1), bend: 0.5, lab: "(2) Put-Ack", lp: (6.9, 0.0), bold: true)
+    node(10.4, 1.1, "Req", "S→I")
+    node(12.4, 1.1, "Dir", "S→I\nS→S")
+    arc((10.4, 1.1), (12.4, 1.1), bend: 0.45, lab: "(1) PutS", lp: (11.4, 2.1))
+    arc((12.4, 1.1), (10.4, 1.1), bend: 0.45, lab: "(2) Put-Ack", lp: (11.4, 0.05))
+    heading(6.9, -0.55, [从 M、E 或 S 到 I 的过渡])
   })
 ]
 
@@ -248,15 +477,102 @@
 #fig([8.7], [MOSI 目录协议的高层描述。在每个过渡中，请求事务的缓存控制器记作“Req”。])[
   #canvas({
     import draw: *
-    let row(y, lab) = content((0.4, y), anchor: "west", text(size: 7pt, weight: "bold", lab))
-    row(6.4, [I→S])
-    content((2.8, 6.05), anchor: "center", text(size: 6.7pt)[GetS：Dir 为所有者时直接 Data；Owner 为 M 时转发并转为 O，Owner 发 Data 给 Req 与 Dir])
-    row(5.0, [I/S/O→M])
-    content((3.0, 4.65), anchor: "center", text(size: 6.7pt)[GetM：若 Owner 处于 O，目录发送 Inv 给 Sharers 并带 AckCount；Owner 响应 Data 给 Req])
-    content((3.0, 4.25), anchor: "center", text(size: 6.7pt)[若 Req 就是 Owner（O→M），目录直接向 Req 发送 AckCount，随后 Req 完成自身 Inv-Ack 收集])
-    row(3.1, [M/O/S→I])
-    content((3.0, 2.75), anchor: "center", text(size: 6.7pt)[M 用 PutM+data，O 用 PutO+data，S 用 PutS；Dir 均响应 Put-Ack])
-    content((3.0, 2.35), anchor: "center", text(size: 6.7pt)[处于 O 的块在 Fwd-GetS 后转为 O（保持所有者），无需立即写回内存])
+    let node(x, y, name, trans, bold: false) = {
+      circle((x, y), radius: 0.52, fill: white, stroke: (if bold { 1.3pt } else { 0.55pt }) + luma(30))
+      content((x, y), anchor: "center", text(size: 5.7pt, weight: if bold { "bold" } else { "regular" }, align(center, name + "\n" + trans)))
+    }
+    let arc(p, q, bend: 0.5, lab: none, lp: none, r: 0.52, bold: false) = {
+      let dx = q.at(0) - p.at(0)
+      let dy = q.at(1) - p.at(1)
+      let L = calc.sqrt(dx * dx + dy * dy)
+      let a = (p.at(0) + dx / L * r, p.at(1) + dy / L * r)
+      let b = (q.at(0) - dx / L * r, q.at(1) - dy / L * r)
+      _arrow(a, b, bend: bend, stroke: if bold { 1.25pt } else { 0.55pt })
+      if lab != none {
+        let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
+        let l = if lp == none { (m.at(0) - dy / L * (bend + 0.22), m.at(1) + dx / L * (bend + 0.22)) } else { lp }
+        content(l, anchor: "center", text(size: 5.9pt, weight: if bold { "bold" } else { "regular" }, lab))
+      }
+    }
+    let heading(x, y, lab) = content((x, y), anchor: "center", text(size: 6.9pt, weight: "bold", lab))
+
+    // ===== 第一行：I→S（Dir 直接响应 / 经 Owner 转发）=====
+    node(1.5, 16.2, "Req", "I→S")
+    node(3.6, 16.2, "Dir", "I→S\nS→S")
+    arc((1.5, 16.2), (3.6, 16.2), bend: 0.45, lab: "(1) GetS", lp: (2.55, 17.25))
+    arc((3.6, 16.2), (1.5, 16.2), bend: 0.45, lab: "(2) Data", lp: (2.55, 15.15))
+    node(6.4, 16.2, "Req", "I→S")
+    node(8.6, 16.2, "Dir", "M→O\nO→O", bold: true)
+    node(10.8, 16.2, "Owner", "M→O\nO→O", bold: true)
+    arc((6.4, 16.2), (8.6, 16.2), bend: 0.4, lab: "(1) GetS", lp: (7.5, 17.2))
+    arc((8.6, 16.2), (10.8, 16.2), bend: 0.4, lab: "(2) Fwd-GetS", lp: (9.7, 17.2))
+    arc((10.8, 16.2), (6.4, 16.2), bend: 1.0, lab: "(3) Data", lp: (8.6, 14.65))
+    heading(2.55, 14.3, [从 I 到 S 的过渡])
+
+    // ===== 第二行：I→M 与 M→M =====
+    node(1.5, 12.9, "Req", "I→M")
+    node(3.6, 12.9, "Dir", "I→M")
+    arc((1.5, 12.9), (3.6, 12.9), bend: 0.45, lab: "(1) GetM", lp: (2.55, 13.95))
+    arc((3.6, 12.9), (1.5, 12.9), bend: 0.45, lab: "(2) Data[ack=0]", lp: (2.55, 11.85))
+    node(6.4, 12.9, "Req", "I→M")
+    node(8.6, 12.9, "Dir", "M→M")
+    node(10.8, 12.9, "Owner", "M→I")
+    arc((6.4, 12.9), (8.6, 12.9), bend: 0.4, lab: "(1) GetM", lp: (7.5, 13.9))
+    arc((8.6, 12.9), (10.8, 12.9), bend: 0.4, lab: "(2) Fwd-GetM", lp: (9.7, 13.9))
+    arc((10.8, 12.9), (6.4, 12.9), bend: 0.85, lab: "(3) Data[ack=0]", lp: (8.6, 11.6))
+
+    // ===== 第三行左：S→M（含共享者）=====
+    node(1.5, 9.7, "Req", "I→M\nS→M")
+    node(3.6, 9.7, "Dir", "S→M")
+    node(6.9, 10.55, "Sharer", "S→I")
+    node(6.9, 8.85, "Sharer", "S→I")
+    arc((1.5, 9.7), (3.6, 9.7), bend: 0.45, lab: "(1) GetM", lp: (3.0, 10.4))
+    arc((3.6, 9.7), (1.5, 9.7), bend: 0.45, lab: "(2) Data[ack>0]", lp: (2.55, 8.7))
+    arc((3.6, 9.7), (6.9, 10.55), bend: 0.3, lab: "(2) Inv", lp: (5.3, 10.55))
+    arc((3.6, 9.7), (6.9, 8.85), bend: -0.3, lab: "(2) Inv", lp: (5.3, 8.4))
+    arc((6.9, 10.55), (1.5, 9.7), bend: -1.85, lab: "(3) Inv-Ack", lp: (4.0, 11.45))
+    arc((6.9, 8.85), (1.5, 9.7), bend: 1.8, lab: "(3) Inv-Ack", lp: (4.0, 6.95))
+    // ===== 第三行右：Dir 为 O 的 S→M（Owner 处于 O）=====
+    node(8.7, 9.7, "Req", "I→M\nS→M")
+    node(10.9, 9.7, "Dir", "O→M", bold: true)
+    node(13.6, 10.55, "Owner", "O→I", bold: true)
+    node(13.6, 8.85, "Sharer", "S→I")
+    arc((8.7, 9.7), (10.9, 9.7), bend: 0.4, lab: "(1) GetM", lp: (9.7, 10.3))
+    arc((10.9, 9.7), (13.6, 10.55), bend: 0.45, lab: "(2) Fwd-GetM[ack>=0]", lp: (11.6, 11.25), bold: true)
+    arc((13.6, 10.55), (8.7, 9.7), bend: -1.25, lab: "(3) Data[ack>=0]", lp: (10.9, 11.95), bold: true)
+    arc((10.9, 9.7), (13.6, 8.85), bend: -0.45, lab: "(2) Inv", lp: (12.35, 8.5))
+    arc((13.6, 8.85), (8.7, 9.7), bend: 1.25, lab: "(3) Inv-Ack", lp: (11.0, 6.95))
+    heading(7.3, 7.9, [从 I 或 S 到 M 的过渡])
+
+    // ===== 第四行左：O→M（Req 即 Owner）=====
+    node(1.5, 5.5, "Req", "O→M", bold: true)
+    node(3.6, 5.5, "Dir", "O→M", bold: true)
+    node(6.9, 6.35, "Sharer", "S→I")
+    node(6.9, 4.65, "Sharer", "S→I")
+    arc((1.5, 5.5), (3.6, 5.5), bend: 0.45, lab: "(1) GetM", lp: (2.9, 6.2))
+    arc((3.6, 5.5), (1.5, 5.5), bend: 0.45, lab: "(2) AckCount", lp: (2.55, 4.55), bold: true)
+    arc((3.6, 5.5), (6.9, 6.35), bend: 0.3, lab: "(2) Inv", lp: (5.3, 6.6))
+    arc((3.6, 5.5), (6.9, 4.65), bend: -0.3, lab: "(2) Inv", lp: (5.3, 4.2))
+    arc((6.9, 6.35), (1.5, 5.5), bend: -1.85, lab: "(3) Inv-Ack", lp: (4.0, 8.1))
+    arc((6.9, 4.65), (1.5, 5.5), bend: 1.8, lab: "(3) Inv-Ack", lp: (4.0, 2.95))
+    heading(4.2, 2.35, [从 O 到 M 的过渡])
+
+    // ===== 第四行中：PutO+data =====
+    node(8.6, 5.5, "Req", "O→I", bold: true)
+    node(10.7, 5.5, "Dir", "O→I\nO→S", bold: true)
+    arc((8.6, 5.5), (10.7, 5.5), bend: 0.5, lab: "(1) PutO+data", lp: (9.65, 6.65), bold: true)
+    arc((10.7, 5.5), (8.6, 5.5), bend: 0.5, lab: "(2) Put-Ack", lp: (9.65, 4.45), bold: true)
+
+    // ===== 第四行右：PutS 与 PutM+data =====
+    node(13.2, 6.9, "Req", "S→I")
+    node(15.1, 6.9, "Dir", "S→I\nS→S")
+    arc((13.2, 6.9), (15.1, 6.9), bend: 0.45, lab: "(1) PutS", lp: (14.15, 7.9))
+    arc((15.1, 6.9), (13.2, 6.9), bend: 0.45, lab: "(2) Put-Ack", lp: (14.15, 5.9))
+    node(13.2, 4.2, "Req", "M→I")
+    node(15.1, 4.2, "Dir", "M→I")
+    arc((13.2, 4.2), (15.1, 4.2), bend: 0.45, lab: "(1) PutM+data", lp: (14.15, 5.2))
+    arc((15.1, 4.2), (13.2, 4.2), bend: 0.45, lab: "(2) Put-Ack", lp: (14.15, 3.2))
+    heading(13.6, 2.35, [从 M、O 或 S 到 I 的过渡])
   })
 ]
 
@@ -358,7 +674,7 @@ LLC 包含的一个结果是：如果块不在 LLC 中，它也不在 L1 缓存�
     rect((4.0, 4.0), (7.0, 4.7), fill: white, stroke: 0.5pt + luma(90))
     content((2.3, 4.35), anchor: "center", text(size: 7.4pt)[Tag])
     content((5.5, 4.35), anchor: "center", text(size: 7.4pt)[Data])
-    content((8.0, 4.35), anchor: "west", text(size: 7.4pt)[(a) 典型 LLC 块])
+    content((3.8, 3.45), anchor: "center", text(size: 7.4pt)[(a) 典型 LLC 块])
     rect((0.6, 1.9), (2.1, 2.6), fill: luma(235), stroke: 0.5pt + luma(90))
     rect((2.1, 1.9), (5.0, 2.6), fill: white, stroke: 0.5pt + luma(90))
     rect((5.0, 1.9), (7.0, 2.6), fill: white, stroke: 0.5pt + luma(90))
@@ -421,22 +737,42 @@ LLC 包含的一个结果是：如果块不在 LLC 中，它也不在 L1 缓存�
 #fig([8.11], [带分布式目录的多处理器系统模型。])[
   #canvas({
     import draw: *
-    for (x0, lab) in ((0.6, [节点]), (7.2, [节点])) {
-      content((x0 + 0.6, 6.35), anchor: "center", text(size: 7.6pt, lab))
-      rect((x0, 4.8), (x0 + 5.6, 6.0), fill: luma(238), stroke: 0.5pt + luma(120))
-      circle((x0 + 1.2, 5.4), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-      content((x0 + 1.2, 5.4), anchor: "center", text(size: 6.8pt)[核])
-      rect((x0 + 0.6, 3.0), (x0 + 2.2, 3.7), fill: white, stroke: 0.5pt + luma(90))
-      content((x0 + 1.4, 3.35), anchor: "center", text(size: 6.4pt)[缓存控制器])
-      rect((x0 + 2.4, 3.0), (x0 + 4.0, 3.7), fill: white, stroke: 0.5pt + luma(90))
-      content((x0 + 3.2, 3.35), anchor: "center", text(size: 6.4pt)[目录控制器])
-      rect((x0 + 0.7, 2.0), (x0 + 2.1, 2.6), fill: white, stroke: 0.5pt + luma(90))
-      content((x0 + 1.4, 2.3), anchor: "center", text(size: 6.6pt)[内存])
-      rect((x0 + 2.7, 2.0), (x0 + 4.0, 2.6), fill: white, stroke: 0.5pt + luma(90))
-      content((x0 + 3.35, 2.3), anchor: "center", text(size: 6.6pt)[目录])
+    // 每个节点：核、缓存控制器、缓存、内存、目录与目录控制器
+    for x0 in (0.3, 8.1) {
+      content((x0 + 3.1, 6.05), anchor: "center", text(size: 7.2pt)[节点])
+      rect((x0, 0.5), (x0 + 6.2, 5.7), radius: 0.22, fill: luma(242), stroke: 0.6pt + luma(110))
+      // 核与缓存控制器（双向）
+      circle((x0 + 1.15, 5.0), radius: 0.45, fill: white, stroke: 0.6pt + luma(60))
+      content((x0 + 1.15, 5.0), anchor: "center", text(size: 6.8pt)[核])
+      line((x0 + 1.0, 4.54), (x0 + 1.0, 3.98), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x0 + 1.3, 3.98), (x0 + 1.3, 4.54), mark: (end: "stealth"), stroke: 0.55pt)
+      // 缓存控制器与缓存（双向）
+      rect((x0 + 0.55, 2.95), (x0 + 2.1, 3.95), fill: white, stroke: 0.6pt + luma(60))
+      content((x0 + 1.325, 3.45), anchor: "center", text(size: 6.2pt, align(center)[缓存\ 控制器]))
+      rect((x0 + 2.65, 2.95), (x0 + 4.25, 3.95), fill: white, stroke: 0.6pt + luma(60))
+      content((x0 + 3.45, 3.45), anchor: "center", text(size: 6.6pt)[缓存])
+      line((x0 + 2.16, 3.62), (x0 + 2.59, 3.62), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x0 + 2.59, 3.28), (x0 + 2.16, 3.28), mark: (end: "stealth"), stroke: 0.55pt)
+      // 内存、目录与目录控制器
+      rect((x0 + 4.35, 4.45), (x0 + 5.5, 5.6), fill: white, stroke: 0.6pt + luma(60))
+      content((x0 + 4.925, 5.025), anchor: "center", text(size: 6.6pt)[内存])
+      rect((x0 + 5.65, 4.45), (x0 + 6.0, 5.6), fill: white, stroke: 0.6pt + luma(60))
+      content((x0 + 5.825, 5.025), anchor: "center", text(size: 6.4pt, _rot[目录]))
+      line((x0 + 4.8, 4.4), (x0 + 4.8, 4.0), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x0 + 5.1, 4.0), (x0 + 5.1, 4.4), mark: (end: "stealth"), stroke: 0.55pt)
+      rect((x0 + 4.35, 2.95), (x0 + 5.75, 3.95), fill: white, stroke: 0.6pt + luma(60))
+      content((x0 + 5.05, 3.45), anchor: "center", text(size: 6.2pt, align(center)[目录\ 控制器]))
+      // 缓存控制器与目录控制器分别连到互连网络（双向）
+      line((x0 + 0.95, 2.9), (x0 + 0.95, 0.55), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x0 + 1.3, 0.55), (x0 + 1.3, 2.9), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x0 + 4.72, 2.9), (x0 + 4.72, 0.55), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x0 + 5.07, 0.55), (x0 + 5.07, 2.9), mark: (end: "stealth"), stroke: 0.55pt)
     }
-    circle((6.7, 1.0), radius: (4.8, 0.35), fill: white, stroke: 0.5pt + luma(90))
-    content((6.7, 1.0), anchor: "center", text(size: 7.6pt)[互连网络])
+    // 节点之间的省略（虚线）
+    line((6.55, 3.45), (8.05, 3.45), stroke: (paint: luma(40), thickness: 0.8pt, dash: "dashed"))
+    // 互连网络
+    circle((7.4, 0.15), radius: (7.1, 0.42), fill: white, stroke: 0.6pt + luma(60))
+    content((7.4, 0.15), anchor: "center", text(size: 7.2pt)[互连网络])
   })
 ]
 
@@ -469,38 +805,93 @@ LLC 包含的一个结果是：如果块不在 LLC 中，它也不在 L1 缓存�
 #fig([8.12], [有点对点顺序的例子。])[
   #canvas({
     import draw: *
-    content((0.4, 4.2), anchor: "west", text(size: 6.8pt)[C1 状态：M → O → I；Fwd-GetS 先于 Fwd-GetM 到达])
-    circle((1.4, 3.0), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-    content((1.4, 3.0), anchor: "center", text(size: 6.8pt)[C1])
-    circle((5.2, 3.0), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-    content((5.2, 3.0), anchor: "center", text(size: 6.8pt)[Dir])
-    circle((9.0, 3.0), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-    content((9.0, 3.0), anchor: "center", text(size: 6.8pt)[C2/C3])
-    line((1.85, 2.8), (4.75, 2.8), mark: (end: "stealth"), stroke: 0.5pt)
-    content((3.3, 2.55), anchor: "center", text(size: 6.6pt)[GetS / GetM])
-    line((5.65, 2.8), (8.55, 2.8), mark: (end: "stealth"), stroke: 0.5pt)
-    content((7.1, 2.55), anchor: "center", text(size: 6.6pt)[Fwd-GetS (C2), 然后 Fwd-GetM (C3)])
-    line((8.55, 1.9), (5.65, 1.9), mark: (end: "stealth"), stroke: 0.5pt)
-    content((7.1, 1.65), anchor: "center", text(size: 6.6pt)[Data / Data])
+    // 左侧：时间与 C1 的状态
+    content((0.75, 4.45), anchor: "center", text(size: 6.4pt)[时间])
+    content((2.0, 4.45), anchor: "center", text(size: 6.4pt)[C1 的状态])
+    let step(x, y, n) = {
+      rect((x - 0.17, y - 0.17), (x + 0.17, y + 0.17), fill: luma(20))
+      content((x, y), anchor: "center", text(size: 5.4pt, fill: white, n))
+    }
+    step(0.75, 3.75, "1")
+    content((2.0, 3.75), anchor: "center", text(size: 6.6pt)[M])
+    step(0.75, 2.95, "4")
+    content((2.0, 2.95), anchor: "center", text(size: 6.6pt)[O])
+    step(0.75, 2.15, "6")
+    content((2.0, 2.15), anchor: "center", text(size: 6.6pt)[I])
+    // 控制器节点
+    circle((7.6, 3.6), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((7.6, 3.6), anchor: "center", text(size: 7pt)[Dir])
+    circle((3.3, 2.45), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((3.3, 2.45), anchor: "center", text(size: 7pt)[C1])
+    circle((7.6, 1.1), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((7.6, 1.1), anchor: "center", text(size: 7pt)[C2])
+    circle((11.9, 2.45), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((11.9, 2.45), anchor: "center", text(size: 7pt)[C3])
+    // C2 的 GetS 与 C3 的 GetM 到达 Dir
+    _arrow((7.6, 1.54), (7.6, 3.16), stroke: 0.55pt)
+    step(7.6, 2.15, "1")
+    content((8.4, 2.2), anchor: "center", text(size: 6.4pt)[GetS])
+    _arrow((11.52, 2.68), (8.0, 3.52), stroke: 0.55pt)
+    step(10.1, 3.22, "2")
+    content((10.7, 3.5), anchor: "center", text(size: 6.4pt)[GetM])
+    // Dir 向 C1 转发两个请求：Fwd-GetS 先到、Fwd-GetM 后到
+    _arrow((7.22, 3.62), (3.7, 2.62), bend: 0.55, stroke: 0.55pt)
+    content((5.7, 4.0), anchor: "center", text(size: 6.2pt)[Fwd-GetS (C2)])
+    step(4.15, 3.38, "3")
+    _arrow((7.22, 3.4), (3.7, 2.38), bend: 0.22, stroke: 0.55pt)
+    content((5.9, 2.42), anchor: "center", text(size: 6.2pt)[Fwd-GetM (C3)])
+    step(4.15, 2.86, "5")
+    // C1 先以 O 响应 C2，再以 I 响应 C3
+    _arrow((3.55, 2.15), (7.2, 1.06), bend: -0.5, stroke: 0.55pt)
+    step(4.1, 1.88, "4")
+    content((5.3, 0.8), anchor: "center", text(size: 6.4pt)[Data])
+    _arrow((3.35, 2.0), (11.87, 2.05), bend: -1.65, stroke: 0.55pt)
+    step(4.0, 1.72, "6")
+    content((5.3, 0.35), anchor: "center", text(size: 6.4pt)[Data])
   })
 ]
 
 #fig([8.13], [无点对点顺序的例子。注意 C2 的 Fwd-GetS 到达 C1 时 C1 已处于状态 I，因此 C1 不响应。])[
   #canvas({
     import draw: *
-    content((0.4, 4.2), anchor: "west", text(size: 6.8pt)[C1 状态：M → I；Fwd-GetM 先到达，随后 Fwd-GetS 到达但无法响应])
-    circle((1.4, 3.0), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-    content((1.4, 3.0), anchor: "center", text(size: 6.8pt)[C1])
-    circle((5.2, 3.0), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-    content((5.2, 3.0), anchor: "center", text(size: 6.8pt)[Dir])
-    circle((9.0, 3.0), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-    content((9.0, 3.0), anchor: "center", text(size: 6.8pt)[C2/C3])
-    line((1.85, 2.8), (4.75, 2.8), mark: (end: "stealth"), stroke: 0.5pt)
-    content((3.3, 2.55), anchor: "center", text(size: 6.6pt)[GetS / GetM])
-    line((5.65, 2.8), (8.55, 2.8), mark: (end: "stealth"), stroke: 0.5pt)
-    content((7.1, 2.55), anchor: "center", text(size: 6.6pt)[Fwd-GetM 先到达；Fwd-GetS 随后])
-    line((8.55, 1.9), (5.65, 1.9), mark: (end: "stealth"), stroke: 0.5pt)
-    content((7.1, 1.65), anchor: "center", text(size: 6.6pt)[Data（仅一次）；GetS 永远得不到满足])
+    // 左侧：时间与 C1 的状态
+    content((0.75, 4.45), anchor: "center", text(size: 6.4pt)[时间])
+    content((2.0, 4.45), anchor: "center", text(size: 6.4pt)[C1 的状态])
+    let step(x, y, n) = {
+      rect((x - 0.17, y - 0.17), (x + 0.17, y + 0.17), fill: luma(20))
+      content((x, y), anchor: "center", text(size: 5.4pt, fill: white, n))
+    }
+    step(0.75, 3.75, "1")
+    content((2.0, 3.75), anchor: "center", text(size: 6.6pt)[M])
+    step(0.75, 2.95, "4")
+    content((2.0, 2.95), anchor: "center", text(size: 6.6pt)[I])
+    // 控制器节点
+    circle((7.6, 3.6), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((7.6, 3.6), anchor: "center", text(size: 7pt)[Dir])
+    circle((3.3, 2.45), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((3.3, 2.45), anchor: "center", text(size: 7pt)[C1])
+    circle((7.6, 1.1), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((7.6, 1.1), anchor: "center", text(size: 7pt)[C2])
+    circle((11.9, 2.45), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((11.9, 2.45), anchor: "center", text(size: 7pt)[C3])
+    // C2 的 GetS 与 C3 的 GetM 到达 Dir
+    _arrow((7.6, 1.54), (7.6, 3.16), stroke: 0.55pt)
+    step(7.6, 2.15, "1")
+    content((8.4, 2.2), anchor: "center", text(size: 6.4pt)[GetS])
+    _arrow((11.52, 2.68), (8.0, 3.52), stroke: 0.55pt)
+    step(10.1, 3.22, "2")
+    content((10.7, 3.5), anchor: "center", text(size: 6.4pt)[GetM])
+    // 无点对点顺序：Fwd-GetM 先到 C1，Fwd-GetS 后到
+    _arrow((7.22, 3.62), (3.7, 2.62), bend: 0.55, stroke: 0.55pt)
+    content((5.7, 4.0), anchor: "center", text(size: 6.2pt)[Fwd-GetM (C3)])
+    step(4.15, 3.38, "3")
+    _arrow((7.22, 3.4), (3.7, 2.38), bend: 0.22, stroke: 0.55pt)
+    content((5.9, 2.42), anchor: "center", text(size: 6.2pt)[Fwd-GetS (C2)])
+    step(4.15, 2.86, "5")
+    // C1 只响应 C3 的 Fwd-GetM；随后到达的 Fwd-GetS 得不到响应
+    _arrow((3.35, 2.0), (11.87, 2.05), bend: -1.65, stroke: 0.55pt)
+    step(4.0, 1.72, "4")
+    content((5.3, 0.42), anchor: "center", text(size: 6.4pt)[Data])
   })
 ]
 
@@ -517,10 +908,10 @@ LLC 包含的一个结果是：如果块不在 LLC 中，它也不在 L1 缓存�
     }
     line((1.6, 3.2), (3.85, 4.1), mark: (end: "stealth"), stroke: 0.5pt)
     line((4.55, 4.05), (6.85, 3.2), mark: (end: "stealth"), stroke: 0.5pt)
-    content((3.7, 4.55), anchor: "center", text(size: 6.8pt)[消息 M1])
+    content((3.05, 4.75), anchor: "center", text(size: 6.6pt)[消息 M1])
     line((1.6, 2.8), (3.85, 1.95), mark: (end: "stealth"), stroke: 0.5pt)
     line((4.55, 2.0), (6.85, 2.8), mark: (end: "stealth"), stroke: 0.5pt)
-    content((3.7, 1.45), anchor: "center", text(size: 6.8pt)[消息 M2])
+    content((3.05, 1.3), anchor: "center", text(size: 6.6pt)[消息 M2])
   })
 ]
 
@@ -547,23 +938,50 @@ Silicon Graphics Origin 2000 [10] 是 20 世纪 90 年代中期设计的商业�
 #fig([8.15], [SGI Origin。])[
   #canvas({
     import draw: *
-    for x in (2.2, 3.8) {
-      rect((x - 0.65, 5.6), (x + 0.65, 6.3), fill: white, stroke: 0.5pt + luma(90))
-      content((x, 5.95), anchor: "center", text(size: 6.6pt)[MIPS\ R10000])
+    // 左半部分：多个节点连接到互连网络
+    let node(x, y, name) = {
+      rect((x - 0.85, y - 0.85), (x + 0.85, y + 0.85), fill: white, stroke: 0.6pt + luma(40))
+      content((x, y), anchor: "center", text(size: 6.4pt, name))
     }
-    rect((1.0, 4.7), (5.0, 5.15), fill: luma(235), stroke: 0.5pt + luma(90))
-    content((3.0, 4.92), anchor: "center", text(size: 6.8pt)[总线（非一致性）])
-    rect((1.9, 3.6), (4.1, 4.25), fill: white, stroke: 0.5pt + luma(90))
-    content((3.0, 3.92), anchor: "center", text(size: 7pt)[Hub])
-    rect((4.6, 3.6), (6.8, 4.25), fill: white, stroke: 0.5pt + luma(90))
-    content((5.7, 3.92), anchor: "center", text(size: 6.8pt)[内存与目录])
-    line((1.9, 4.4), (1.9, 4.7), stroke: 0.5pt)
-    line((4.1, 4.4), (4.1, 4.7), stroke: 0.5pt)
-    line((4.1, 3.92), (4.55, 3.92), stroke: 0.5pt)
-    circle((3.0, 1.4), radius: (2.5, 0.38), fill: white, stroke: 0.5pt + luma(90))
-    content((3.0, 1.4), anchor: "center", text(size: 7.4pt)[互连网络])
-    line((3.0, 3.55), (3.0, 1.85), stroke: 0.5pt)
-    content((7.2, 3.9), anchor: "west", text(size: 7pt)[到网络])
+    node(1.3, 5.9, "节点 A")
+    node(3.5, 5.9, "节点 B")
+    node(5.7, 5.9, "节点 C")
+    line((4.4, 5.9), (4.8, 5.9), stroke: (paint: luma(40), thickness: 0.8pt, dash: "dashed"))
+    for x in (1.3, 3.5, 5.7) {
+      line((x - 0.15, 5.0), (x - 0.15, 3.2), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x + 0.15, 3.2), (x + 0.15, 5.0), mark: (end: "stealth"), stroke: 0.55pt)
+    }
+    circle((3.5, 2.55), radius: (3.2, 0.5), fill: white, stroke: 0.6pt + luma(50))
+    content((3.5, 2.55), anchor: "center", text(size: 7.2pt)[互连网络])
+    // 右半部分：节点 C 的放大图（虚线引出）
+    line((6.6, 6.75), (7.7, 7.35), stroke: (paint: luma(40), thickness: 0.7pt, dash: "dashed"))
+    line((6.6, 5.05), (7.7, 3.4), stroke: (paint: luma(40), thickness: 0.7pt, dash: "dashed"))
+    rect((7.7, 1.75), (15.0, 7.7), fill: white, stroke: 0.6pt + luma(40))
+    // 两个 MIPS R10000 处理器
+    for x in (9.3, 11.9) {
+      circle((x, 6.65), radius: 0.6, fill: white, stroke: 0.6pt + luma(40))
+      content((x, 6.65), anchor: "center", text(size: 5.5pt, align(center)[MIPS\ R10000]))
+      line((x - 0.15, 6.02), (x - 0.15, 5.05), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x + 0.15, 5.05), (x + 0.15, 6.02), mark: (end: "stealth"), stroke: 0.55pt)
+    }
+    // 处理器总线（非一致性）
+    line((8.0, 4.95), (13.0, 4.95), stroke: 1.4pt + luma(20))
+    // 总线 ↔ Hub
+    line((10.45, 4.85), (10.45, 3.62), mark: (end: "stealth"), stroke: 0.55pt)
+    line((10.75, 3.62), (10.75, 4.85), mark: (end: "stealth"), stroke: 0.55pt)
+    content((11.0, 4.25), anchor: "west", text(size: 6.2pt)[总线（非一致性）])
+    // Hub
+    circle((10.6, 3.12), radius: (1.15, 0.5), fill: luma(238), stroke: 0.6pt + luma(40))
+    content((10.6, 3.12), anchor: "center", text(size: 7pt)[Hub])
+    // Hub ↔ 内存与目录
+    line((11.82, 3.27), (12.55, 3.27), mark: (end: "stealth"), stroke: 0.55pt)
+    line((12.55, 2.97), (11.82, 2.97), mark: (end: "stealth"), stroke: 0.55pt)
+    rect((12.65, 2.67), (14.8, 3.57), fill: white, stroke: 0.6pt + luma(40))
+    content((13.725, 3.12), anchor: "center", text(size: 6.4pt, align(center)[内存与\ 目录]))
+    // Hub → 网络
+    line((10.45, 2.6), (10.45, 1.95), mark: (end: "stealth"), stroke: 0.55pt)
+    line((10.75, 1.95), (10.75, 2.6), mark: (end: "stealth"), stroke: 0.55pt)
+    content((11.0, 2.2), anchor: "west", text(size: 6.2pt, style: "italic")[到网络])
   })
 ]
 
@@ -592,19 +1010,66 @@ AMD 观察到，含最多八个处理器芯片的系统可以只用每个芯片�
 #fig([8.16], [四节点 Coherent HyperTransport 系统（改编自 [5]）。])[
   #canvas({
     import draw: *
-    for x in (0.8, 6.4) {
-      for y in (3.5, 1.4) {
-        rect((x, y), (x + 4.8, y + 1.3), fill: luma(238), stroke: 0.5pt + luma(120))
-        content((x + 1.4, y + 0.65), anchor: "center", text(size: 6.5pt, align(center)[多核\ 处理器]))
-        content((x + 3.4, y + 0.65), anchor: "center", text(size: 6.2pt)[DRAM])
-      }
-      content((x + 5.4, 3.2), anchor: "west", text(size: 6.4pt)[HT 交叉开关])
+    // 四个多核处理器节点（2×2 网格）；每个节点的归属 DRAM 位于其外侧
+    let proc(x, y) = {
+      rect((x, y), (x + 3.4, y + 2.2), fill: luma(242), stroke: 0.6pt + luma(60))
+      content((x + 1.7, y + 1.1), anchor: "center", text(size: 6.6pt, align(center)[多核\ 处理器]))
     }
-    content((7.1, 5.3), anchor: "center", text(size: 6.6pt)[Coherent HT 链路])
-    line((5.6, 4.15), (6.4, 4.15), stroke: 0.5pt)
-    line((5.6, 2.05), (6.4, 2.05), stroke: 0.5pt)
-    line((2.0, 3.5), (2.0, 2.7), stroke: 0.5pt)
-    line((9.0, 3.5), (9.0, 2.7), stroke: 0.5pt)
+    proc(0.7, 4.9)
+    proc(5.3, 4.9)
+    proc(0.7, 2.0)
+    proc(5.3, 2.0)
+    // 归属 DRAM
+    for x in (0.7, 5.3) {
+      for y in (7.75, 0.65) {
+        rect((x + 0.8, y), (x + 2.6, y + 0.7), fill: white, stroke: 0.6pt + luma(60))
+        content((x + 1.7, y + 0.35), anchor: "center", text(size: 6.4pt)[DRAM])
+      }
+    }
+    for x in (2.4, 7.0) {
+      line((x, 4.85), (x, 4.25), stroke: 0.55pt)
+      line((x, 7.1), (x, 7.7), stroke: 0.55pt)
+      line((x, 1.95), (x, 1.4), stroke: 0.55pt)
+    }
+    // 粗线：Coherent HT 链路（构成环）
+    line((4.15, 6.0), (5.25, 6.0), stroke: 2.2pt + luma(20))
+    line((4.15, 3.1), (5.25, 3.1), stroke: 2.2pt + luma(20))
+    line((2.4, 4.85), (2.4, 4.25), stroke: 2.2pt + luma(20))
+    line((7.0, 4.85), (7.0, 4.25), stroke: 2.2pt + luma(20))
+    // 链路标签与指示箭头
+    content((0.15, 4.55), anchor: "west", text(size: 5.8pt, style: "italic")[Coherent HT 链路])
+    _arrow((2.02, 4.55), (2.34, 4.55), stroke: 0.55pt)
+    // 放大图（虚线引出）：一个节点内部
+    line((8.75, 7.05), (9.65, 7.6), stroke: (paint: luma(40), thickness: 0.7pt, dash: "dashed"))
+    line((8.75, 5.0), (9.65, 3.65), stroke: (paint: luma(40), thickness: 0.7pt, dash: "dashed"))
+    rect((9.65, 2.6), (15.1, 8.1), fill: white, stroke: 0.6pt + luma(40))
+    // 两个核
+    circle((10.75, 7.45), radius: 0.4, fill: white, stroke: 0.6pt + luma(40))
+    content((10.75, 7.45), anchor: "center", text(size: 6.4pt)[核])
+    circle((12.45, 7.45), radius: 0.4, fill: white, stroke: 0.6pt + luma(40))
+    content((12.45, 7.45), anchor: "center", text(size: 6.4pt)[核])
+    line((11.2, 7.45), (12.0, 7.45), stroke: (paint: luma(40), thickness: 0.7pt, dash: "dashed"))
+    // 交叉开关
+    rect((10.3, 5.35), (12.8, 6.15), fill: white, stroke: 0.6pt + luma(40))
+    content((11.55, 5.75), anchor: "center", text(size: 6.6pt)[交叉开关])
+    for x in (10.75, 12.45) {
+      line((x - 0.15, 7.0), (x - 0.15, 6.22), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x + 0.15, 6.22), (x + 0.15, 7.0), mark: (end: "stealth"), stroke: 0.55pt)
+    }
+    // 内存控制器
+    rect((13.2, 5.35), (13.8, 7.95), fill: white, stroke: 0.6pt + luma(40))
+    content((13.5, 6.65), anchor: "center", text(size: 6.2pt, _rot[内存控制器]))
+    line((12.86, 5.9), (13.14, 5.9), mark: (end: "stealth"), stroke: 0.55pt)
+    line((13.14, 5.6), (12.86, 5.6), mark: (end: "stealth"), stroke: 0.55pt)
+    // 两个 HT 控制器
+    for x in (10.3, 11.75) {
+      rect((x, 3.55), (x + 0.95, 4.55), fill: white, stroke: 0.6pt + luma(40))
+      content((x + 0.475, 4.05), anchor: "center", text(size: 6.2pt, _rot[HT 控制器]))
+    }
+    for x in (10.78, 12.23) {
+      line((x - 0.13, 5.3), (x - 0.13, 4.62), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x + 0.13, 4.62), (x + 0.13, 5.3), mark: (end: "stealth"), stroke: 0.55pt)
+    }
   })
 ]
 

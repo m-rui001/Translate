@@ -9,7 +9,7 @@
 
 为引出 $bb(Q)$ 上四元数代数的分类，我们类比考虑二次域的分类。为使类比尽可能贴切，我们将范围限制在以下一类二次域中。
 
-#defn("14.1.1")[判别式为 $d in bb(Z)$ 的二次域 $F = bb(Q)(sqrt(d))$ 称为温和分歧的，如果 $8 n o t i n d$。
+#defn("14.1.1")[判别式为 $d in bb(Z)$ 的二次域 $F = bb(Q)(sqrt(d))$ 称为温和分歧的，如果 $8 in.not d$。
 
 二次域 $F$ 温和分歧，当且仅当 $F = bb(Q)(sqrt(m))$，其中 $m in bb(Z)$ 是奇数且无平方因子；此时，当 $m equiv 1, 3 (mod 4)$ 时，分别有 $d = m$ 或 $d = 4m$。]
 
@@ -21,7 +21,7 @@ $2 in Sigma arrow.l.r$ $Sigma$ 中有奇数个位与 $-1$ 模 $4$ 同余，
 
 其中约定 $infinity$ 与 $-1$ 模 $4$ 同余。
 
-注意，若 $Sigma$ 是 $bb(Q)$ 的位的有限子集，且 $2 n o t i n Sigma$，则 $Sigma$ 与 $Sigma union {infinity}$ 恰有一个满足奇偶条件；相应地，若定义 $m(Sigma)$ 为 $Sigma$ 中所有奇素数的乘积，并在 $infinity in Sigma$ 时乘以 $-1$，则可由 $m(Sigma)$ 恢复 $Sigma$。
+注意，若 $Sigma$ 是 $bb(Q)$ 的位的有限子集，且 $2 in.not Sigma$，则 $Sigma$ 与 $Sigma union {infinity}$ 恰有一个满足奇偶条件；相应地，若定义 $m(Sigma)$ 为 $Sigma$ 中所有奇素数的乘积，并在 $infinity in Sigma$ 时乘以 $-1$，则可由 $m(Sigma)$ 恢复 $Sigma$。
 
 我们已经证明了以下结果。
 
@@ -67,9 +67,9 @@ $bb(Q)$ 上四元数代数的同构类；$bb(Q)$ 的偶数势位的有限子集�
 
 *证明.* 由于每个局部希尔伯特符号都是双线性的，只需证明 $a,b in bb(Z)$ 且各自等于 $-1$ 或某个素数时的结论。希尔伯特符号也是对称的，所以可以交换 $a,b$。
 
-若 $a = b = -1$，则 $B = (-1,-1)_(bb(Q))$ 是有理数域上的哈密顿四元数代数，并且 $( -1,-1)_infinity = ( -1,-1)_2 = -1$；根据偶希尔伯特符号的计算（式 (12.4.13)），当 $v n o t i n {2,infinity}$ 时，$( -1,-1)_v = 1$。类似地，$a = -1, b = 2$ 的情形由补充公式 (14.2.5) 得出，见习题 14.1。
+若 $a = b = -1$，则 $B = (-1,-1)_(bb(Q))$ 是有理数域上的哈密顿四元数代数，并且 $( -1,-1)_infinity = ( -1,-1)_2 = -1$；根据偶希尔伯特符号的计算（式 (12.4.13)），当 $v in.not {2,infinity}$ 时，$( -1,-1)_v = 1$。类似地，$a = -1, b = 2$ 的情形由补充公式 (14.2.5) 得出，见习题 14.1。
 
-因此，我们可以设 $a = p$、$b = q$ 为素数。若 $p = q$，则 $(p,p)_(bb(Q)) tilde.eq (-1,p)_(bb(Q))$，于是归结为前一种情形，因此可设 $p ne q$。由于 $p,q > 0$，有 $(p,q)_infinity = 1$。对所有满足 $e l l notdiv 2p q$ 的素数 $e l l$，有 $(p,q)_e l l = 1$；并且由式 (12.4.12)，
+因此，我们可以设 $a = p$、$b = q$ 为素数。若 $p = q$，则 $(p,p)_(bb(Q)) tilde.eq (-1,p)_(bb(Q))$，于是归结为前一种情形，因此可设 $p ne q$。由于 $p,q > 0$，有 $(p,q)_infinity = 1$。对所有满足 $ell notdiv 2p q$ 的素数 $ell$，有 $(p,q)_e l l = 1$；并且由式 (12.4.12)，
 
 $ (p,q)_p = (q,p)_p = frac(q,p) quad "且" quad (p,q)_q = frac(p,q). $
 
@@ -95,7 +95,7 @@ $ product_(v) abs(x)_v = 1 。$
 
 特别地，由推论 14.2.6，若对 $bb(Q)$ 的除一个位以外的所有位 $v$，$Q_v$ 都是迷向的，则事实上 $Q_v$ 对所有位 $v$ 都是迷向的。
 
-*证明.* 在主定理 5.2.5 所给出的双射中，二次型 $Q$ 对应于四元数代数 $B = (a, b mid bb(Q))$；由主定理 5.4.4，$Q$ 是迷向的，当且仅当 $B$ 分裂，当且仅当 $(a, b)_(bb(Q)) = 1$。由函子性，对 $bb(Q)$ 的每个完备化 $bb(Q)_v$，其中 $v$ 是 $bb(Q)$ 的一个位，同样有此结论。因此，$Q_v$ 迷向的位 $v$ 恰好是 $B$ 不分歧的位。结论由希尔伯特互反律得到。□
+*证明.* 在主定理 5.2.5 所给出的双射中，二次型 $Q$ 对应于四元数代数 $B = (a, b divides bb(Q))$；由主定理 5.4.4，$Q$ 是迷向的，当且仅当 $B$ 分裂，当且仅当 $(a, b)_(bb(Q)) = 1$。由函子性，对 $bb(Q)$ 的每个完备化 $bb(Q)_v$，其中 $v$ 是 $bb(Q)$ 的一个位，同样有此结论。因此，$Q_v$ 迷向的位 $v$ 恰好是 $B$ 不分歧的位。结论由希尔伯特互反律得到。□
 
 为了结束本节，我们证明每个允许的希尔伯特符号乘积都能实现。
 
@@ -113,29 +113,29 @@ $ product_(v) abs(x)_v = 1 。$
 
 现在我们假设定理 14.2.9，来证明命题 14.2.7。
 
-*证明.* 令 $D := p r o d_(p in Sigma) p$ 为 $Sigma$ 中素数的乘积；若 $infinity in Sigma$，令 $u := -1$，否则令 $u := 1$。令 $D^diamond := u D$。我们考虑形如
-$ B = (q^diamond, D^diamond mid bb(Q)) $
+*证明.* 令 $D := product_(p in Sigma) p$ 为 $Sigma$ 中素数的乘积；若 $infinity in Sigma$，令 $u := -1$，否则令 $u := 1$。令 $D^diamond := u D$。我们考虑形如
+$ B = (q^diamond, D^diamond divides bb(Q)) $
 的四元数代数，其中 $q^diamond = u q$（$q$ 为素数），并选择 $q$ 使之满足某些同余条件，从而保证 $op("Ram") B = Sigma$。为此，我们要找一个素数 $q$，使得
 
-#eqn("14.2.11")[$frac(q^diamond, p) = -1 " for all odd " p mid D$]
+#eqn("14.2.11")[$frac(q^diamond, p) = -1 " for all odd " p divides D$]
 
 并且
 
-#eqn("14.2.12")[$q^diamond equiv cases(1 "mod" 8 & "if " 2 nmid D, 5 "mod" 8 & "if " 2 mid D)$]
+#eqn("14.2.12")[$q^diamond equiv cases(1 "mod" 8 & "if " 2 nmid D, 5 "mod" 8 & "if " 2 divides D)$]
 
 由定理 14.2.9，存在满足条件 (14.2.11)–(14.2.12) 的素数，因为成为二次非剩余是关于 $q^diamond$ 的同余条件，因而也是关于 $q$ 模 $p$ 的同余条件。
 
-现在验证 $op("Ram") B = Sigma$。由符号的选取，$(q^diamond, D^diamond)_infinity = u$，并且对所有 $p nmid 2D q$，有 $(q^diamond, D^diamond)_p = 1$。由 (14.2.11)，对所有奇素数 $p mid D$，有
+现在验证 $op("Ram") B = Sigma$。由符号的选取，$(q^diamond, D^diamond)_infinity = u$，并且对所有 $p nmid 2D q$，有 $(q^diamond, D^diamond)_p = 1$。由 (14.2.11)，对所有奇素数 $p divides D$，有
 $ (q^diamond, D^diamond)_p = frac(q^diamond, p) = -1 。$
 
-当 $p = 2$ 时，根据偶数希尔伯特符号的计算 (12.4.13)，若 $2 mid D$，则 $(q^diamond, D^diamond)_2 = -1$；否则 $(q^diamond, D^diamond)_2 = 1$。这说明
+当 $p = 2$ 时，根据偶数希尔伯特符号的计算 (12.4.13)，若 $2 divides D$，则 $(q^diamond, D^diamond)_2 = -1$；否则 $(q^diamond, D^diamond)_2 = 1$。这说明
 $ Sigma subset.eq op("Ram") B subset.eq Sigma c u p \{q\} 。$
 
 最后一个符号 $(q^diamond, D^diamond)_q$ 由希尔伯特互反律（命题 14.2.1）确定：因为 $|Sigma|$ 已经是偶数，所以必须有 $(q^diamond, D^diamond)_q = 1$。因此，四元数代数
-$ B := (q^diamond, D^diamond mid bb(Q)) $
+$ B := (q^diamond, D^diamond divides bb(Q)) $
 满足 $op("Ram") B = Sigma$。□
 
-#ex("14.2.13")[设 $B = (a, b mid bb(Q))$ 是一个判别式为素数 $D = p$ 的 $bb(Q)$ 上四元数代数。则：
+#ex("14.2.13")[设 $B = (a, b divides bb(Q))$ 是一个判别式为素数 $D = p$ 的 $bb(Q)$ 上四元数代数。则：
 
 (i) 若 $D = p = 2$，取 $a = b = -1$；
 
@@ -189,7 +189,7 @@ $ frac(-p, q) = -frac(q, p) = 1 ，$
 $ a x^2 + b y^2 + c z^2 = 0 $
 存在非平凡解 $x, y, z in bb(Q)$，当且仅当 $a, b, c$ 不全同号，并且 $-a b, -b c, -a c$ 分别是模 $|c|, |a|, |b|$ 的二次剩余。]
 
-*证明.* 首先，解的存在条件是必要的。符号条件是实数域上存在解的必要条件。若 $a x^2 + b y^2 + c z^2 = 0$ 且 $x, y, z in bb(Q)$ 不全为零，则经缩放可设 $x, y, z in bb(Z)$ 且 $gcd(x, y, z) = 1$；若 $p mid c$，则 $p nmid y$（否则 $p mid x$ 且 $p mid z$，与互素条件矛盾），所以
+*证明.* 首先，解的存在条件是必要的。符号条件是实数域上存在解的必要条件。若 $a x^2 + b y^2 + c z^2 = 0$ 且 $x, y, z in bb(Q)$ 不全为零，则经缩放可设 $x, y, z in bb(Z)$ 且 $gcd(x, y, z) = 1$；若 $p divides c$，则 $p nmid y$（否则 $p divides x$ 且 $p divides z$，与互素条件矛盾），所以
 $ (x/y)^2 equiv (-b/a) "mod" |c| ，$
 且 $-b a$ 是模 $|c|$ 的二次剩余。其余条件由对称性得到。
 
@@ -201,7 +201,7 @@ $ frac(z^2 - a x^2, y^2) = b = op("Nm")_(bb(Q)(sqrt(a))/bb(Q))(frac(z + x s q r 
 
 我们还可设 $|a| le |b|$。
 
-对 $m = |a| + |b|$ 作完全归纳。若 $m = 2$，则需考虑方程 $pm x^2 pm y^2 = z^2$，其中两个负号同时出现的情形已排除；其余每种情形都有解。现在设 $m > 2$，于是 $|b| ge 2$；取素数 $p mid b$。由假设，存在整数 $t, b'$ 使得 $t^2 = a + bb'$；选取一个较小的剩余后，可设 $|t| < |b|/2$。因此
+对 $m = |a| + |b|$ 作完全归纳。若 $m = 2$，则需考虑方程 $pm x^2 pm y^2 = z^2$，其中两个负号同时出现的情形已排除；其余每种情形都有解。现在设 $m > 2$，于是 $|b| ge 2$；取素数 $p divides b$。由假设，存在整数 $t, b'$ 使得 $t^2 = a + bb'$；选取一个较小的剩余后，可设 $|t| < |b|/2$。因此
 $ bb' = t^2 - a = op("Nm")_(F/bb(Q))(t + sqrt(a)) ，$
 故 $bb'$ 是 $F$ 中的范数。因此 $b$ 是范数，当且仅当 $b'$ 是范数。但是
 $ |b'| = frac(|t^2 - a|, |b|) le frac(|b|, 4) + 1 < |b| $
@@ -211,14 +211,14 @@ $ |b'| = frac(|t^2 - a|, |b|) le frac(|b|, 4) + 1 < |b| $
 
 #cor("14.3.6")[设 $Q$ 是 $bb(Q)$ 上的非退化三元二次型。则 $Q$ 是迷向的，当且仅当对 $bb(Q)$ 的所有位 $v$（除一个以外），$Q_v$ 都是迷向的。]
 
-*证明.* 若 $Q$ 是迷向的，则对所有 $v$，$Q_v$ 都是迷向的。反过来，假设 $Q_v$ 对 $bb(Q)$ 的所有位 $v$ 都是迷向的。与勒让德定理 14.3.4 的证明一样，可设 $Q(x, y, z) = a x^2 + b y^2 - z^2$。$Q$ 在 $bb(R)$ 上迷向这一事实意味着 $a, b$ 不会同时为负。现在设 $p mid a$ 且 $p$ 为奇素数。$Q_p$ 迷向等价于 $(a, b)_p = (b/p) = 1$；合并这些条件，得到 $b$ 是模 $|a|$ 的二次剩余。交换 $a, b$ 后同样成立，因此 (14.3.5) 成立，结论由此得到。□
+*证明.* 若 $Q$ 是迷向的，则对所有 $v$，$Q_v$ 都是迷向的。反过来，假设 $Q_v$ 对 $bb(Q)$ 的所有位 $v$ 都是迷向的。与勒让德定理 14.3.4 的证明一样，可设 $Q(x, y, z) = a x^2 + b y^2 - z^2$。$Q$ 在 $bb(R)$ 上迷向这一事实意味着 $a, b$ 不会同时为负。现在设 $p divides a$ 且 $p$ 为奇素数。$Q_p$ 迷向等价于 $(a, b)_p = (b/p) = 1$；合并这些条件，得到 $b$ 是模 $|a|$ 的二次剩余。交换 $a, b$ 后同样成立，因此 (14.3.5) 成立，结论由此得到。□
 
 现在我们可以完成哈塞–闵可夫斯基定理的证明了。
 
 *证明（定理 14.3.3）。* 我们遵循 Serre [Ser73, Theorem 8, §IV.3.2]。不妨设 $Q$ 是 $n ge 1$ 个变量中的非退化二次型。若 $n=1$，则结论是空的。若 $n=2$，缩放后不妨设 $Q(x,y)=x^2-a y^2$，其中 $a in bb(Q)^times$；由于对所有素数 $p$，$Q_p$ 都是迷向的，所以 $a in bb(Q)_p^(times 2)$，特别地，对所有素数 $p$ 都有 $v_p(a)$ 为偶数；由于 $Q$ 在 $infinity$ 处迷向，所以 $a>0$；于是由唯一分解定理，$a in bb(Q)^(times 2)$，结论成立。若 $n=3$，结论已由推论 14.3.6 证明。
 
 现在设 $n ge 4$。写成
-$Q=chevron.l a,b chevron.r b o x m i n u s Q'$，其中 $Q'=chevron.l c_1,...,c_(n-2) chevron.r$，且 $a,b,c_i in bb(Z)$。令
+$Q=chevron.l a,b chevron.r b o x m i nu s Q'$，其中 $Q'=chevron.l c_1,...,c_(n-2) chevron.r$，且 $a,b,c_i in bb(Z)$。令
 $d=2a b(c_1 dots c_(n-2)) ne 0$。对每个满足 $p | d$ 的素数 $p$，由于 $Q$ 是迷向的，存在 $t_p in bb(Q)_p^times$，它既被 $chevron.l a,b chevron.r$ 表示，也被 $Q'$ 在 $bb(Q)_p$ 中表示。（这需要一个小论证，见习题 6.14。）类似地，存在 $t_infinity in bb(R)^times$，它在 $bb(R)$ 中被这两个二次型表示。
 
 再次应用等差数列中素数无穷性的结果（习题 14.10），存在 $t in bb(Q)^times$，使得：
@@ -227,11 +227,11 @@ $d=2a b(c_1 dots c_(n-2)) ne 0$。对每个满足 $p | d$ 的素数 $p$，由于
 
 (ii) $t$ 与 $t_infinity$ 同号；以及
 
-(iii) 对所有满足 $p n o t i n d$ 的素数 $p$，都有 $p not| t$，至多有一个素数 $q not| d$ 例外。
+(iii) 对所有满足 $p in.not d$ 的素数 $p$，都有 $p nmid t$，至多有一个素数 $q nmid d$ 例外。
 
-由构造，对所有满足 $p | d$ 的素数 $p$ 以及在 $infinity$ 处，二次型 $chevron.l a,b,-t chevron.r$ 都是迷向的；而对于所有满足 $p not| d$ 且 $p ne q$ 的素数 $p$，由于 $p not| a b t$，它也都是迷向的。因此，由 $n=3$ 的情形（使用推论 14.3.6 中的“除一个之外所有”条件），二次型 $chevron.l a,b,-t chevron.r$ 是迷向的。
+由构造，对所有满足 $p | d$ 的素数 $p$ 以及在 $infinity$ 处，二次型 $chevron.l a,b,-t chevron.r$ 都是迷向的；而对于所有满足 $p nmid d$ 且 $p ne q$ 的素数 $p$，由于 $p nmid a b t$，它也都是迷向的。因此，由 $n=3$ 的情形（使用推论 14.3.6 中的“除一个之外所有”条件），二次型 $chevron.l a,b,-t chevron.r$ 是迷向的。
 
-另一方面，若 $n=4$，则由同样的论证，二次型 $chevron.l t chevron.r b o x p l u s Q'$ 是迷向的。若 $n ge 5$，则对 $Q'$ 应用归纳假设：该假设成立，因为按构造，$Q'$ 在 $infinity$ 处以及所有满足 $p | d$ 的素数 $p$ 处都是迷向的；而对于所有满足 $p not| d$ 的素数 $p$，完备化 $Q'_p$ 是 $bb(Z)_p$ 上至少含有 3 个变量的非退化二次型，由第 12.3 节的结果，它是迷向的，其中使用了亨泽尔引理将奇素数 $p$ 模 $p$ 的解提升。
+另一方面，若 $n=4$，则由同样的论证，二次型 $chevron.l t chevron.r b o x p l u s Q'$ 是迷向的。若 $n ge 5$，则对 $Q'$ 应用归纳假设：该假设成立，因为按构造，$Q'$ 在 $infinity$ 处以及所有满足 $p | d$ 的素数 $p$ 处都是迷向的；而对于所有满足 $p nmid d$ 的素数 $p$，完备化 $Q'_p$ 是 $bb(Z)_p$ 上至少含有 3 个变量的非退化二次型，由第 12.3 节的结果，它是迷向的，其中使用了亨泽尔引理将奇素数 $p$ 模 $p$ 的解提升。
 
 将这两部分结合起来，得到 $Q$ 在 $bb(Q)$ 上是迷向的。□
 
@@ -245,7 +245,7 @@ $Q tilde.eq chevron.l -a chevron.r b o x p l u s Q_1$ 且 $Q' tilde.eq chevron.l
 
 现在我们正式完成这些证明。
 
-*证明（命题 14.3.1）。* 蕴含 (i) $arrow.r.double $ (ii) 以及 (iii) $arrow.r.double $ (iv) 是直接的。对于蕴含 (ii) $arrow.r.double$ (iii)：若 $v in Ram B$，则 $B_v tilde.eq B'_v$ 是 $bb(Q)_v$ 上唯一的除代数（定理 12.1.5）；若 $v n o t i n Ram B$，则按定义，
+*证明（命题 14.3.1）。* 蕴含 (i) $arrow.r.double $ (ii) 以及 (iii) $arrow.r.double $ (iv) 是直接的。对于蕴含 (ii) $arrow.r.double$ (iii)：若 $v in Ram B$，则 $B_v tilde.eq B'_v$ 是 $bb(Q)_v$ 上唯一的除代数（定理 12.1.5）；若 $v in.not Ram B$，则按定义，
 $B_v tilde.eq Mat_2(bb(Q)_v) tilde.eq B'_v$。对于蕴含 (iv) $arrow.r.double$ (i)，回忆定理 5.1.1，由推论 14.3.6 应用于与 $B$ 相关的三元二次型，我们得到该二次型是迷向的；由命题 5.1.2，这意味着 $B tilde.eq Mat_2(bb(Q))$。□
 
 *证明（主定理 14.1.3）。* 由希尔伯特互反律（命题 14.2.1），映射 $B mapsto Ram B$ 的陪域符合要求；由命题 14.2.7，它是满射；由推论 14.3.6 和 14.3.7，它是单射。第二个双射（与无平方因子整数之间的双射）是直接的。□
@@ -260,7 +260,7 @@ $n=x^2+y^2+z^2$
 $n=4^a(8b+7)$，
 其中 $a,b in bb(Z)$。]
 
-*证明.* 模 8 考虑可知，所给条件是必要的（习题 14.3(a)）。反过来，设 $n>0$ 不具有形式 $n=4^a(8b+7)$，或者等价地，$-n n o t i n bb(Q)^(times 2) bb(Q)_2^(times 2)$（习题 14.4）。不妨设 $a=0,1$。
+*证明.* 模 8 考虑可知，所给条件是必要的（习题 14.3(a)）。反过来，设 $n>0$ 不具有形式 $n=4^a(8b+7)$，或者等价地，$-n in.not bb(Q)^(times 2) bb(Q)_2^(times 2)$（习题 14.4）。不妨设 $a=0,1$。
 
 令 $B=(-1,-1 | bb(Q))$ 为有理哈密顿四元数代数。我们有 $Ram B={2,infinity}$，这就是说，与之相关的三元二次型 $x^2+y^2+z^2$ 对所有奇素数 $p$ 都在 $bb(Q)_p$ 上迷向。考虑二次型
 $Q(x,y,z,w)=x^2+y^2+z^2-n w^2$。
@@ -314,11 +314,11 @@ $K arrow.r K tensor_F F_v arrow.r K_i$
 
 整体域 $F$ 对每个位 $v in P l F$ 都有一组首选嵌入
 $ι_v:F arrow.r F_v$——等价地，对每个位 $v in P l F$ 都有一个首选绝对值 $abs(x)_v$——使得乘积公式成立：对所有 $x in F^times$，
-$p r o d_(v in P l F) abs(x)_v^(m_v)=1$。 （14.4.6）
+$product_(v in P l F) abs(x)_v^(m_v)=1$。 （14.4.6）
 其中，当 $v$ 为复位时 $m_v=2$，否则 $m_v=1$。诚然，复位处额外出现的指数 2 很令人烦恼（见注 12.2.3）！通常的做法是对 $v in P l F$ 定义归一化绝对值
 $norm(x)_v:=abs(x)_v^(m_v)$，
 这样，式 (14.4.6) 变为
-$p r o d_(v in P l F) norm(x)_v=1$。 （14.4.7）
+$product_(v in P l F) norm(x)_v=1$。 （14.4.7）
 
 首选绝对值定义如下。
 
@@ -326,9 +326,9 @@ $p r o d_(v in P l F) norm(x)_v=1$。 （14.4.7）
 $abs(x)_p=p^(-v_p(x))$。
 
 对 $x in bb(Q)$，乘积公式为
-$abs(x)_infinity p r o d_p p^(-v_p(x))=1$。 （14.4.9）
+$abs(x)_infinity product_p p^(-v_p(x))=1$。 （14.4.9）
 重新整理式 (14.4.9)，它等价于
-$p r o d_p p^(v_p(x))=abs(x)$，
+$product_p p^(v_p(x))=abs(x)$，
 而这由 $bb(Z)$ 中的唯一分解定理得到。
 
 *14.4.10.* $bb(F)_p(t)$ 的位集合由首一不可约多项式 $f(t) in bb(F)_p[t]$ 索引，并配备首选绝对值
@@ -366,12 +366,12 @@ $ abs(x)_w = abs(op("Nm")_(K_w/F_v)(x))_v^(1/[K_w:F_v]) $
 #defn("14.4.16")[若集合 $S subset.eq P l F$ 有限、非空，且包含 $F$ 的所有阿基米德位，则称 $S$ 是适格的。]
 
 #defn("14.4.17")[设 $S$ 是一个适格的位集。$F$ 中的 $S$-整数环是集合
-$ R(S) := {x in F : v(x) ge 0 "对所有" v n o t i n S} $
+$ R(S) := {x in F : v(x) ge 0 "对所有" v in.not S} $
 ]
 
 整体环是整体域中对应于某个适格位集 $S$ 的 $S$-整数环。
 
-式 (14.4.18) 的表达式是有意义的，因为根据假设，若 $v n o t i n S$，则 $v$ 是非阿基米德位。若不会引起混淆，我们将整体环 $R = R(S)$ 简写为 $R$。
+式 (14.4.18) 的表达式是有意义的，因为根据假设，若 $v in.not S$，则 $v$ 是非阿基米德位。若不会引起混淆，我们将整体环 $R = R(S)$ 简写为 $R$。
 
 #ex("14.4.19")[若 $F$ 是数域，且 $S$ 仅由 $F$ 的阿基米德位组成，则 $R(S)$ 是 $F$ 的整数环，即 $bb(Z)$ 在 $F$ 中的整闭包，也记作 $R(S) = Z_F$。若 $F$ 是对应于曲线 $X$ 的函数域，则 $R(S)$ 是所有在 $S$ 之外没有极点的有理函数组成的环。（因此，在所有情形下，把环 $R(S)$ 看作由“在 $S$ 之外没有极点”的 $F$ 中元素组成，是很有帮助的。）]
 
@@ -392,12 +392,12 @@ $ R(S) := {x in F : v(x) ge 0 "对所有" v n o t i n S} $
 受二次域扩张的判别式被分歧素数整除这一事实启发，我们作如下定义。
 
 #defn("14.5.4")[$B$ 的 $R$-判别式是 $R$-理想
-$ disc_R(B) = product_(p in Ram B, p n o t i n S) p $
+$ disc_R(B) = product_(p in Ram B, p in.not S) p $
 它由 $R = R(S)$ 中所有在 $B$ 中分歧的素理想 $p$ 相乘得到。]
 
 #rem("14.5.5")[当 $F$ 是数域且 $S$ 仅由阿基米德位组成时，$R = Z_F$ 是 $F$ 的整数环；此时我们将 $disc_R(B)$ 简写为 $disc B$。判别式 $disc_R(B)$ 不包含 $S$ 中素数的信息：只有 $Ram B$ 记录了与 $S$ 无关的关于 $B$ 的信息。]
 
-#rem("14.5.6")[当 $R$ 更一般地是一个戴德金整环时，也可以作相同的定义。然而，除非 $R$ 的剩余域有限，否则这一概念并不那么有用：参见习题 14.14。（某种意义上，这是因为当 $F = F r a c R$ 是整体域时，$F$ 的布劳尔群才有较为简洁的描述；参见注 14.6.10。）]
+#rem("14.5.6")[当 $R$ 更一般地是一个戴德金整环时，也可以作相同的定义。然而，除非 $R$ 的剩余域有限，否则这一概念并不那么有用：参见习题 14.14。（某种意义上，这是因为当 $F = Frac R$ 是整体域时，$F$ 的布劳尔群才有较为简洁的描述；参见注 14.6.10。）]
 
 与往常一样，阿基米德位对数域起着特殊作用，因此我们作如下定义。
 
@@ -467,7 +467,7 @@ $ product_(v in P l F) (a, b)_v = 1 $
 
 蕴含关系 (iii) $arrow.r$ (iv) 显然。对蕴含关系 (iv) $arrow.r$ (v)，若 $v in Ram B$，则 $B_v$ 是除代数；因此若 $K_v$ 不是域，就不可能有嵌入 $K_v arrow.r B_v$。
 
-最后证明 (v) $arrow.r$ (ii)。设 $w in P l K$ 且 $w | v in P l F$。若 $v n o t i n Ram B$，则 $F_v$ 已经分裂 $B$；否则 $v in Ram B$，且 $K_w$ 是一个次数为 $2$ 的域扩张 $F_v$，由命题 13.4.4，$K_w$ 分裂 $B$。□
+最后证明 (v) $arrow.r$ (ii)。设 $w in P l K$ 且 $w | v in P l F$。若 $v in.not Ram B$，则 $F_v$ 已经分裂 $B$；否则 $v in Ram B$，且 $K_w$ 是一个次数为 $2$ 的域扩张 $F_v$，由命题 13.4.4，$K_w$ 分裂 $B$。□
 
 *14.6.8.* 命题 14.6.7 中的等价关系 (iii) $arrow.l.r$ (iv) $arrow.l.r$ (v)，对可分 $F$-代数 $K = F times F$ 也成立：存在嵌入 $F times F arrow.r B$，当且仅当 $B tilde.eq M_2(F)$。
 
@@ -480,7 +480,7 @@ $ product_(v in P l F) (a, b)_v = 1 $
 二次型迷向性的这一局部—整体原理也称为哈塞原理。关于哈塞原理的历史概述，以及更广泛地说，关于哈塞在代数算术理论方面的贡献，参见 Fenster–Schwärmer [FS2007]。
 
 #rem("14.6.10")[整体域 $F$ 上的四元数代数由其分歧集分类（主定理 14.6.1），这是类域论中的下述定理的推论：存在正合列
-#eqn("14.6.11")[$0 arrow.r "Br"(F) arrow.r b i g o p l u s_v "Br"(F_v) arrow.r bb(Q)/bb(Z) arrow.r 0$]
+#eqn("14.6.11")[$0 arrow.r "Br"(F) arrow.r plus.o.big_v "Br"(F_v) arrow.r bb(Q)/bb(Z) arrow.r 0$]
 其中第一个映射是自然的对角嵌入 $[A] mapsto ([A otimes_F F_v])_v$，第二个映射是第 13.4.3 条中的局部不变量映射 $inv_v : "Br"(F_v) arrow.r bb(Q)/bb(Z)$ 之和。由 8.3.4，域上四元数代数在布劳尔群中的类是 2-挠元；局部不变量 $inv_v(B_v)$ 在 $B_v$ 分裂或分歧时分别等于 $0$ 或 $1/2$。由此便得到主分类定理。（从这个意义上说，四元数代数的判别式记录了它在有限位处的布劳尔类，而分歧集则完整记录了该类。）正合列 (14.6.11) 有时称为整体类域论的基本正合列：参见 Milne [Milne-CFT, §VIII.4] 或 Neukirch–Schmidt–Wingberg [NSW2008, Theorem 8.1.17]。]
 
 == 14.7　范数定理
@@ -509,7 +509,7 @@ $op("nrd")(B_v^times) = cases(
 
 #lem("14.7.5")[设 $v$ 是 $F$ 的非复位。令 $n_v in F_v^times$；若 $v$ 是实位，假设 $n_v > 0$。则存在 $t_v in F_v$，使得 $x^2 - t_v x + n_v$ 在 $F_v$ 上可分且不可约。此外，若 $n_v in bb(R)$，则可以取 $t_v in bb(R)$。]
 
-*证明.* 假设 $char(F_v) ne 2$，另一种情形留作习题（习题 14.22）。若 $n_v n o t i n F_v^(times 2)$，则可取 $t_v = 0$；这包括 $v$ 为实位的情形。因此假设 $n_v in F_v^(times 2)$。令 $K_w = F_v(sqrt(d_v)) supset.eq F_v$ 为一个可分二次扩张，特别地，$d_v n o t i n F_v^(times 2)$。二次型 $chevron.l 1, -4n_v chevron.r tilde.eq chevron.l 1, -1 chevron.r$ 是 $F_v$ 上的双曲平面（定义 5.4.1），因而是万有的；取 $x_v,y_v in F_v$ 使得 $x_v^2 - 4n_v y_v^2 = d_v$。必有 $y_v ne 0$，否则 $x_v^2 = d_v in F_v^(times 2)$。令 $t_v = x_v/y_v$。则 $x^2 - t_v x + n_v$ 的判别式为 $d_v$，故它可分且不可约。
+*证明.* 假设 $char(F_v) ne 2$，另一种情形留作习题（习题 14.22）。若 $n_v in.not F_v^(times 2)$，则可取 $t_v = 0$；这包括 $v$ 为实位的情形。因此假设 $n_v in F_v^(times 2)$。令 $K_w = F_v(sqrt(d_v)) supset.eq F_v$ 为一个可分二次扩张，特别地，$d_v in.not F_v^(times 2)$。二次型 $chevron.l 1, -4n_v chevron.r tilde.eq chevron.l 1, -1 chevron.r$ 是 $F_v$ 上的双曲平面（定义 5.4.1），因而是万有的；取 $x_v,y_v in F_v$ 使得 $x_v^2 - 4n_v y_v^2 = d_v$。必有 $y_v ne 0$，否则 $x_v^2 = d_v in F_v^(times 2)$。令 $t_v = x_v/y_v$。则 $x^2 - t_v x + n_v$ 的判别式为 $d_v$，故它可分且不可约。
 
 对于第二个断言，将 $d_v$ 乘以一个平方后，不妨设 $d_v in bb(R)$。于是等式 $t_v^2 = d_v + 4n_v$ 蕴含 $v(t_v) ge 0$，从而 $t_v in bb(R)$。 □
 
@@ -553,7 +553,7 @@ $(a,p)_2 = (a,p)_p = (a/p)$
 
 #exer("14.4")[▷ 令 $n in bb(Z)$ 非零。证明 $n$ 在 $bb(Q)_2$ 中是平方，当且仅当 $n$ 可写成 $n=4^a(8b+1)$，其中 $a,b in bb(Z)$。]
 
-#exer("14.5")[令 $n>0$ 且 $-n n o t i n bb(Q)^(times 2)$。令 $B=(-1,-1 | bb(Q))$，并令 $K=bb(Q)(sqrt(-n))$。证明 $K$ 分裂 $B$。[提示：使用嵌入的局部—整体原理（命题 14.6.7）。]由此推出存在 $alpha in B$ 使得 $alpha^2=-n$，并如定理 14.3.8 中那样推出 $n$ 是三个平方数之和。]
+#exer("14.5")[令 $n>0$ 且 $-n in.not bb(Q)^(times 2)$。令 $B=(-1,-1 | bb(Q))$，并令 $K=bb(Q)(sqrt(-n))$。证明 $K$ 分裂 $B$。[提示：使用嵌入的局部—整体原理（命题 14.6.7）。]由此推出存在 $alpha in B$ 使得 $alpha^2=-n$，并如定理 14.3.8 中那样推出 $n$ 是三个平方数之和。]
 
 #exer("14.6")[令 $F$ 为数域。证明 $F$ 的每个全正元素都是 $F$ 中四个元素的平方和。]
 
@@ -565,13 +565,13 @@ $(a,p)_2 = (a,p)_p = (a/p)$
 
 (a) 设 $b in bb(Z)$ 为无平方因子整数。证明 $K:=bb(Q)(sqrt(b))$ 可嵌入判别式为 $D$ 的四元数代数，当且仅当：
 - 若 $B$ 是定的，则 $b<0$；
-- 若 $2 mid D$，则 $b equiv 1 " (mod 8)"$；
-- 对所有奇素数 $p mid D$，都有 $(b/p) ne 1$。
+- 若 $2 divides D$，则 $b equiv 1 " (mod 8)"$；
+- 对所有奇素数 $p divides D$，都有 $(b/p) ne 1$。
 
-(b) 假设 $b$ 满足 (a) 中的条件，且进一步要求 $D mid b$，也就是说，在第三个条件中要求 $(b/p)=0$。令 $q$ 为一个奇素数，使得 $q^diamond:=u q$ 满足：
-- 对所有奇素数 $p mid D$，有 $(q^diamond/p)=-1$；
-- 对所有奇素数 $p mid (b/D)$，有 $(q^diamond/p)=1$；
-- 若 $2 nmid D$，则 $q^diamond equiv 1 " (mod 8)"$；若 $2 mid D$，则 $q^diamond equiv 5 " (mod 8)"$。
+(b) 假设 $b$ 满足 (a) 中的条件，且进一步要求 $D divides b$，也就是说，在第三个条件中要求 $(b/p)=0$。令 $q$ 为一个奇素数，使得 $q^diamond:=u q$ 满足：
+- 对所有奇素数 $p divides D$，有 $(q^diamond/p)=-1$；
+- 对所有奇素数 $p divides (b/D)$，有 $(q^diamond/p)=1$；
+- 若 $2 nmid D$，则 $q^diamond equiv 1 " (mod 8)"$；若 $2 divides D$，则 $q^diamond equiv 5 " (mod 8)"$。
 
 注意，由等差数列中素数有无穷多个，满足这些条件的素数 $q$ 有无穷多个。证明
 $B=(q^diamond,b | bb(Q))$
@@ -589,23 +589,23 @@ $B=(q^diamond,b | bb(Q))$
 
 #exer("14.14")[如下说明，当 $R$ 是任意戴德金整环时，将四元数代数的判别式定义为分歧素理想之积并不是一个很好的概念。
 
-令 $R = bb(Q)[t]$；则 $R$ 是戴德金整环。令 $F = op("Frac") R = bb(Q)(t)$。设 $B_0 = (a,b mid bb(Q))$ 是 $bb(Q)$ 上的除四元数代数，并令 $B = B_0 otimes_bb(Q) F = (a,b mid bb(Q)(t))$。证明 $B$ 在无穷多个素理想处“分歧”：对每个素理想 $p = (t-c)R$，证明代数 $B_p$ 是 $F_p simeq bb(Q)((t))$ 上的除四元数代数。[提示：见习题 13.6。]]
+令 $R = bb(Q)[t]$；则 $R$ 是戴德金整环。令 $F = op("Frac") R = bb(Q)(t)$。设 $B_0 = (a,b divides bb(Q))$ 是 $bb(Q)$ 上的除四元数代数，并令 $B = B_0 otimes_bb(Q) F = (a,b divides bb(Q)(t))$。证明 $B$ 在无穷多个素理想处“分歧”：对每个素理想 $p = (t-c)R$，证明代数 $B_p$ 是 $F_p simeq bb(Q)((t))$ 上的除四元数代数。[提示：见习题 13.6。]]
 
 #exer("14.15")[利用希尔伯特互反律，可以将一个偶数处希尔伯特符号的计算转化为若干奇数处希尔伯特符号的计算，具体如下。
 
-设 $F$ 是数域，$p mid (2)$，且 $a,b in F^times$。证明存在（可计算的）$a',b' in F^times$，使得：
+设 $F$ 是数域，$p divides (2)$，且 $a,b in F^times$。证明存在（可计算的）$a',b' in F^times$，使得：
 
 - $(a,b)_p = (a',b')_p$；
-- 对所有满足 $q mid (2)$ 且 $q ne p$ 的 $q$，有 $op("ord")_q(a') = op("ord")_q(b') = 0$。
+- 对所有满足 $q divides (2)$ 且 $q ne p$ 的 $q$，有 $op("ord")_q(a') = op("ord")_q(b') = 0$。
 
 由此推出
-$(a,b)_p = product_(v in op("Pl") F,backslash v b a c k s l a s h "奇") (a',b')_v.$]
+$(a,b)_p = product_(v in op("Pl") F,backslash v without "奇") (a',b')_v.$]
 
 #exer("14.16")[设 $F$ 是数域，整数环为 $Z_F$。若理想 $b subset.eq Z_F$ 的范数 $op("Nm")(b)$ 为奇数，则称 $b$ 为奇理想；若 $b in Z_F$ 且 $(b)$ 为奇理想，则称 $b$ 为奇元素。对 $a in Z_F$ 和奇理想 $b subset.eq Z_F$，令 $frac(a,b)$ 表示广义雅可比符号，它由广义勒让德符号按乘法性延拓而来；对于 $a,b in Z_F setminus {0}$ 且 $b$ 为奇元素，记
 $frac(a,b) := frac(a,b Z_F).$
 
 (a) 设 $a,b in Z_F$ 满足 $a Z_F + b Z_F = Z_F$，其中 $b$ 为奇元素；并设 $a = a_0a_1$，其中 $a_1$ 为奇元素。证明
-$frac(a,b) = frac(b,a_1) product_(v mid 2infinity) (a,b)_v.$
+$frac(a,b) = frac(b,a_1) product_(v divides 2infinity) (a,b)_v.$
 
 (b) 假设 $F$ 有一个可计算的欧几里得函数 $N$，且 $a,b in Z_F setminus {0}$，其中 $b$ 为奇元素。描述一种利用 (a) 计算勒让德符号 $frac(a,b)$ 的算法。]
 
@@ -613,7 +613,7 @@ $frac(a,b) = frac(b,a_1) product_(v mid 2infinity) (a,b)_v.$
 
 设 $F$ 是数域，且 $Sigma subset.eq op("Pl") F$ 是由偶数个非复位组成的有限集合。令 $R = Z_F$ 为整数环。
 
-(a) 令 $D := product_(p in Sigma,backslash p b a c k s l a s h "非阿基米德") p$，即对应于 $Sigma$ 中非阿基米德位的素理想之积。利用弱逼近（见引理 28.7.1），证明存在 $a in D$，使得：
+(a) 令 $D := product_(p in Sigma,backslash p without "非阿基米德") p$，即对应于 $Sigma$ 中非阿基米德位的素理想之积。利用弱逼近（见引理 28.7.1），证明存在 $a in D$，使得：
 
 - 对所有 $v in Sigma$ 中的实位，$v(a) < 0$；对所有不属于 $Sigma$ 的实位，$v(a) > 0$（若存在实位）；
 - $a R = D b$，且 $D+b = R$、$2R+b = R$。
@@ -622,16 +622,16 @@ $frac(a,b) = frac(b,a_1) product_(v mid 2infinity) (a,b)_v.$
 
 (b) 证明存在 $t in R$，使得 $t$ 与 $8a R$ 互素并满足以下条件：
 
-- 对所有满足 $p mid D$ 且 $p nmid 2R$ 的素理想 $p$，有 $frac(t,p) = -1$；
-- 对所有满足 $p mid D$ 且 $p mid 2R$ 的素理想 $p$，扩张 $F_p(sqrt(t))$ 是 $F_p$ 的非分歧二次扩张，因此按广义克罗内克符号的意义，$frac(t,p) = -1$；
-- 对所有满足 $q mid b$ 的素理想 $q$，有 $frac(t,q) = 1$；
+- 对所有满足 $p divides D$ 且 $p nmid 2R$ 的素理想 $p$，有 $frac(t,p) = -1$；
+- 对所有满足 $p divides D$ 且 $p divides 2R$ 的素理想 $p$，扩张 $F_p(sqrt(t))$ 是 $F_p$ 的非分歧二次扩张，因此按广义克罗内克符号的意义，$frac(t,p) = -1$；
+- 对所有满足 $q divides b$ 的素理想 $q$，有 $frac(t,q) = 1$；
 - 对所有满足 $r^e parallel 8R$ 且 $r nmid D$ 的素理想幂，有 $t equiv 1 (mod r^e)$。
 
 证明 $t$ 作为 $(R/8a R)^times$ 中的元素定义良好；也就是说，若 $t' equiv t (mod 8a)$，则 $t'$ 也满足这些条件。
 
 (c) 利用数域中算术级数内素数无穷的结论（定理 26.8.26），证明存在素元 $q in R$（即 $q R$ 是素理想），使得 $q equiv t (mod 8a)$，其中 $t$ 如 (b) 所取，且进一步满足对所有 $v in Sigma$ 中的实位均有 $v(q)<0$。
 
-(d) 证明 $B := (a,q mid F)$ 满足 $op("Ram") B = Sigma$。]
+(d) 证明 $B := (a,q divides F)$ 满足 $op("Ram") B = Sigma$。]
 
 #exer("14.18")[设 $F$ 是整体域。证明两个 $F$ 上的四元数代数 $B,B'$ 同构，当且仅当它们有相同的二次子域（对于二次扩张 $K supset F$，有 $K arrow.r B$ 当且仅当 $K arrow.r B'$）。
 
@@ -653,11 +653,11 @@ $\{w in op("Pl")(K) : w " 位于 " v " 之上且 " [K_w:F_v] " 为奇数"\} subs
 
 (e) 用映射 $Br(F)[2] arrow.r Br(K)[2]$ 的核重述 (a) 和 (b)，其中该映射由 $[B] mapsto [B_K]$ 诱导（见注 14.6.10）。]
 
-#exer("14.20")[设 $R$ 是整体环，$F = op("Frac") R$，且 $K supset.eq F$ 是有限伽罗瓦扩张，$S$ 是 $R$ 在 $K$ 中的整闭包。设 $B$ 是 $F$ 上的四元数代数，并考虑 $B_K = B otimes_F K$。伽罗瓦群 $op("Gal")(K mid F)$ 通过
+#exer("14.20")[设 $R$ 是整体环，$F = op("Frac") R$，且 $K supset.eq F$ 是有限伽罗瓦扩张，$S$ 是 $R$ 在 $K$ 中的整闭包。设 $B$ 是 $F$ 上的四元数代数，并考虑 $B_K = B otimes_F K$。伽罗瓦群 $op("Gal")(K divides F)$ 通过
 $sigma(alpha otimes x) = alpha otimes sigma(x)$
 自然作用于 $B_K$。（此作用不是通过 $K$-代数同构给出的！）
 
-证明存在一个极大 $S$-序 $O subset.eq B_K$，使其在 $op("Gal")(K mid F)$ 下稳定，即对所有 $sigma in op("Gal")(K mid F)$，都有 $sigma(O)=O$。]
+证明存在一个极大 $S$-序 $O subset.eq B_K$，使其在 $op("Gal")(K divides F)$ 下稳定，即对所有 $sigma in op("Gal")(K divides F)$，都有 $sigma(O)=O$。]
 
 ▷ #exer("14.21")[设 $F$ 是整体域，$v_1,dots,v_r$ 是 $F$ 的位，并且对每个 $v_i$，给定“分歧”“分裂”或“惰性”这三种条件之一。证明存在可分二次扩张 $K supset.eq F$，使得每个局部扩张 $K_(v_i)$ 都满足给定的条件。[提示：仿照主定理 14.7.4 的证明。]]
 
@@ -673,7 +673,7 @@ $sigma(alpha otimes x) = alpha otimes sigma(x)$
 
 在 (a)–(c) 中，我们具体计算一个例子：设 $X = P^1$，函数域为 $F = k(t)$，且 $d i v t = (0) - (infinity)$。假设 $char k ne 2$，并设 $u in k^times setminus k^(times 2)$。令 $B$ 为满足 $op("Ram")(B) = \{(0),(infinity)\}$ 的四元数代数。
 
-(a) 证明 $B = (u,t mid F)$。
+(a) 证明 $B = (u,t divides F)$。
 
 (b) 令 $U = op("Spec") k[t] = X setminus \{infinity\}$。证明存在唯一的 $O_X$-序 $cal B subset.eq B$，使得
 $cal B(U) = k[t] + k[t]i + k[t]j + k[t]i j$
@@ -689,4 +689,4 @@ $cal B(U) = k[t] + k[t]i + k[t]j + k[t]i j$
 
 (f) 假设 $B$ 是除代数。证明 $cal B(X)=k$，或者 $cal B(X) simeq k_2$，其中 $k_2$ 是 $k$ 的二次扩张。
 
-(g) 仍假设 $B$ 是除代数，并且 $cal B(X)=k_2$。证明 $B$ 的每个分歧位的次数都是奇数。[提示：证明 $B simeq (K,b mid F)$，其中 $K=F k_2$ 是 $F$ 的常数域二次扩张，且 $b in F^times setminus k^times$。计算 $v in op("Ram")(B)$ 处的希尔伯特符号，以证明 $v(b)$ 为奇数。]]
+(g) 仍假设 $B$ 是除代数，并且 $cal B(X)=k_2$。证明 $B$ 的每个分歧位的次数都是奇数。[提示：证明 $B simeq (K,b divides F)$，其中 $K=F k_2$ 是 $F$ 的常数域二次扩张，且 $b in F^times setminus k^times$。计算 $v in op("Ram")(B)$ 处的希尔伯特符号，以证明 $v(b)$ 为奇数。]]

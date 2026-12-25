@@ -18,7 +18,7 @@
 #let H = 154
 #let u = W / 581
 #set page(width: W * 1cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7.52pt, lang: "zh", region: "cn")
 
 // 分子骨架的键长（cm）：typed-smiles 在 CeTZ 中以 30pt × s 为一个键长单位
 #let s = 0.55
@@ -34,7 +34,7 @@
 #let arrow-st = stroke(paint: c-ink, thickness: 1.3pt)
 
 // 居中文字
-#let lbl(x, y, body, size: 12pt, weight: "regular", style: "normal") = {
+#let lbl(x, y, body, size: 7.52pt, weight: "regular", style: "normal") = {
   draw.content(P(x, y),
     text(size: size, weight: weight, style: style, fill: c-ink, body),
     anchor: "center")
@@ -48,7 +48,7 @@
   // MeO–C(=O)–(CH₂)₇–CH=CH₂（carbonyl O 朝上、烯键朝右下，与原图一致）
   smiles-cetz(
     "{MeO}C(=O){(CH_2)_(7)}C=C",
-    origin: P(66, 56), color: false, scale: s, font-size: 8pt,
+    origin: P(66, 56), color: false, scale: s, font-size: 5.01pt,
   )
 
   // ================= 反应箭头与条件 =================
@@ -63,20 +63,20 @@
 
   // 箭头下方第一行：MeOH/n-dodecane（MeOH 粗体，n 斜体）
   draw.content(P(236, 91),
-    text(size: 12.5pt, fill: c-ink)[
+    text(size: 7.83pt, fill: c-ink)[
       #text(weight: "bold")[MeOH]/#emph[n]-dodecane
     ], anchor: "center")
   // 箭头下方第二行：90°C, 30 bar CO, 2 h
-  lbl(234, 112, [90°C, 30 bar CO, 2 h], size: 12.5pt)
+  lbl(234, 112, [90°C，30 bar CO，2 h], size: 7.83pt)
 
   // ================= 右侧：线性二酯产物 =================
   // MeO–C(=O)–(CH₂)₉–C(=O)–OMe：两端羰基 O 均朝上，OMe 在右端
   smiles-cetz(
     "{MeO}C(=O){(CH_2)_(9)}C({OMe})=O",
-    origin: P(458, 55), color: false, scale: s, font-size: 8pt,
+    origin: P(458, 55), color: false, scale: s, font-size: 5.01pt,
   )
 
   // 产物说明两行文字
-  lbl(458, 111, [linear product], size: 12.5pt, weight: "bold")
-  lbl(461, 134, [extracted product = 0.6-1.2 g], size: 12.5pt)
+  lbl(458, 111, [直链产物], size: 7.83pt, weight: "bold")
+  lbl(461, 134, [萃取产物 = 0.6–1.2 g], size: 7.83pt)
 })

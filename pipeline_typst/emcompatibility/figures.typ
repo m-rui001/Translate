@@ -44,13 +44,13 @@
 #let dot(x, y, r: 0.045) = draw.circle((x, y), radius: r, fill: ink, stroke: 0.1pt + rgb(0, 0, 0, 0))
 
 // 波浪辐射示意（3 道同心弧，direction: up/down/right/left）
-#let radiate(x, y, dir: "up", r0: 0.16, color: bblue) = {
-  if dir == "up" {
+#let radiate(x, y, dir: "向上", r0: 0.16, color: bblue) = {
+  if dir == "向上" {
     for k in range(3) {
       let r = r0 + k * 0.14
       draw.arc((x, y), start: 35deg, stop: 145deg, radius: r, stroke: 1.1pt + color)
     }
-  } else if dir == "down" {
+  } else if dir == "向下" {
     for k in range(3) {
       let r = r0 + k * 0.14
       draw.arc((x, y), start: 215deg, stop: 325deg, radius: r, stroke: 1.1pt + color)
@@ -99,7 +99,7 @@
   pl(((-4.3, 1.72), (-4.0, 1.32), (-4.34, 1.16), (-3.96, 0.74), (-4.34, 0.58), (-3.94, 0.1)), stroke: 1.25pt + bblue, arrow: true)
   lbl(-3.2, 1.52, [ESD], size: 6.4pt, fill-ink: bblue)
   // 上方：辐射发射
-  radiate(-0.55, 1.55, dir: "up")
+  radiate(-0.55, 1.55, dir: "向上")
   lbl(-0.55, 2.42, [辐射发射], size: 6.6pt, fill-ink: bblue)
   // 右侧：电源插头
   pl(((1.45, -0.32), (3.55, -0.32)), stroke: 0.95pt + ink)
@@ -141,7 +141,7 @@
   bx(-2.55, -1.02, 2.15, 0.8, [
     #set par(leading: 0.6em)
     #align(center)[辐射发射] \
-    #align(center)[（RE）]
+    #align(center)[（回复）]
   ], fill: white, stroke-col: bblue, size: 6.0pt, text-fill: bblue)
   // 抗扰度子项
   pl(((0, -0.14), (0, -0.38)), stroke: 0.75pt + ink)
@@ -166,12 +166,12 @@
   bx(2.75, -1.02, 2.0, 0.8, [
     #set par(leading: 0.6em)
     #align(center)[静电放电] \
-    #align(center)[（ESD）]
+    #align(center)[（静电放电）]
   ], fill: white, stroke-col: bblue, size: 6.0pt, text-fill: bblue)
   bx(4.75, -1.02, 2.0, 0.8, [
     #set par(leading: 0.6em)
     #align(center)[电磁脉冲] \
-    #align(center)[（EMP）]
+    #align(center)[（电磁脉冲）]
   ], fill: white, stroke-col: bblue, size: 6.0pt, text-fill: bblue)
 })
 
@@ -254,7 +254,7 @@
   bx(-3.55, -2.05, 2.55, 1.75, [
     #set par(leading: 0.62em)
     #align(center)[由关税同盟发布] \
-    #align(center)[（EU、EAEU……）]
+    #align(center)[（欧盟、欧亚经济联盟……）]
   ], fill: bbluefill, stroke-col: white, size: 6.3pt, text-fill: white)
   bx(0, -2.05, 2.55, 1.75, [
     #set par(leading: 0.62em)
@@ -289,16 +289,16 @@
   lbl(-4.55, 0.86, [传导抗扰度], size: 6.2pt, fill-ink: bblue)
   lbl(-4.55, 1.08, [（RF、脉冲群 (EFT)，若电缆 > 3 m）], size: 5.0pt, fill-ink: bblue)
   arw((-4.35, 1.92), (-4.35, 1.2), stroke: 0.6pt + ink, dashed: true, scale: 0.28)
-  lbl(-4.35, 2.32, [61000-4-6 RF], size: 5.4pt)
+  lbl(-4.35, 2.32, [61000-4-6射频], size: 5.4pt)
   lbl(-4.35, 2.1, [61000-4-4 脉冲群（EFT）], size: 5.4pt)
   // 左侧传导发射（下箭头）
   arw((-1.5, -0.52), (-5.05, -0.52), stroke: 0.85pt + bblue)
   lbl(-4.55, -0.84, [传导发射（RF）], size: 6.2pt, fill-ink: bblue)
   arw((-4.35, -1.75), (-4.35, -1.04), stroke: 0.6pt + ink, dashed: true, scale: 0.28)
-  lbl(-4.35, -2.02, [CISPR 11/32（EU）], size: 5.4pt)
-  lbl(-4.35, -2.24, [FCC 15/18（US）], size: 5.4pt)
+  lbl(-4.35, -2.02, [CISPR 11/32（欧盟）], size: 5.4pt)
+  lbl(-4.35, -2.24, [FCC 15/18（美国）], size: 5.4pt)
   // 上方：辐射抗扰度
-  radiate(-0.2, 1.45, dir: "up", color: bblue)
+  radiate(-0.2, 1.45, dir: "向上", color: bblue)
   lbl(-0.2, 2.08, [辐射抗扰度], size: 6.2pt, fill-ink: bblue)
   arw((-0.2, 3.18), (-0.2, 2.42), stroke: 0.6pt + ink, dashed: true, scale: 0.28)
   lbl(-0.2, 3.58, [61000-4-3 EM 远场], size: 5.4pt)
@@ -310,11 +310,11 @@
   lbl(1.78, 2.18, [ESD], size: 6.2pt, fill-ink: bblue)
   pl(((1.78, 1.95), (1.58, 1.68), (1.9, 1.56), (1.55, 1.2), (1.78, 1.06)), stroke: 1.15pt + bblue, arrow: true)
   // 下方：辐射发射
-  radiate(-0.2, -1.42, dir: "down", color: bblue)
+  radiate(-0.2, -1.42, dir: "向下", color: bblue)
   lbl(-0.2, -1.98, [辐射发射], size: 6.2pt, fill-ink: bblue)
   arw((-0.2, -2.98), (-0.2, -2.28), stroke: 0.6pt + ink, dashed: true, scale: 0.28)
-  lbl(-0.2, -3.3, [CISPR 11/32（EU）], size: 5.4pt)
-  lbl(-0.2, -3.52, [FCC 15/18（US）], size: 5.4pt)
+  lbl(-0.2, -3.3, [CISPR 11/32（欧盟）], size: 5.4pt)
+  lbl(-0.2, -3.52, [FCC 15/18（美国）], size: 5.4pt)
   // 右侧：AC 市电端口
   draw.line((1.5, 0.0), (5.7, 0.0), stroke: 1.0pt + ink)
   draw.line((5.7, -0.18), (6.6, -0.18), stroke: 0.8pt + ink)
@@ -325,15 +325,15 @@
   arw((5.15, 0.52), (1.85, 0.52), stroke: 0.85pt + bblue)
   lbl(3.35, 0.86, [传导抗扰度（RF、脉冲群 (EFT)、浪涌）], size: 5.6pt, fill-ink: bblue)
   arw((3.35, 2.12), (3.35, 1.1), stroke: 0.6pt + ink, dashed: true, scale: 0.28)
-  lbl(3.35, 2.54, [61000-4-6 RF], size: 5.4pt)
+  lbl(3.35, 2.54, [61000-4-6射频], size: 5.4pt)
   lbl(3.35, 2.32, [61000-4-4 脉冲群（EFT）], size: 5.4pt)
   lbl(3.35, 2.1, [61000-4-5 浪涌], size: 5.4pt)
   // 右侧传导发射（下）
   arw((1.85, -0.52), (4.85, -0.52), stroke: 0.85pt + bblue)
   lbl(3.35, -0.84, [传导发射（RF）], size: 6.2pt, fill-ink: bblue)
   arw((3.35, -1.76), (3.35, -1.06), stroke: 0.6pt + ink, dashed: true, scale: 0.28)
-  lbl(3.35, -2.02, [CISPR 11/32（EU）], size: 5.4pt)
-  lbl(3.35, -2.24, [FCC 15/18（US）], size: 5.4pt)
+  lbl(3.35, -2.02, [CISPR 11/32（欧盟）], size: 5.4pt)
+  lbl(3.35, -2.24, [FCC 15/18（美国）], size: 5.4pt)
   // 电压跌落、中断
   arw((5.7, 2.25), (5.7, 0.86), stroke: 0.6pt + ink, dashed: true, scale: 0.28)
   lbl(5.7, 2.66, [61000-4-11 AC 电压跌落], size: 5.4pt)
@@ -388,7 +388,7 @@
   draw.rect((-5.2, -2.35), (5.2, -0.38), fill: bbluefill, stroke: 0.6pt + ink)
   lbl(0, -0.72, [基础 EMC 出版物], size: 7.2pt, fill-ink: white, weight: "bold")
   lbl(0, -1.12, [关于发射与抗扰度测试以及总体上实现 EMC 的一般考虑、定义、术语、规则与指南。], size: 5.3pt, fill-ink: white)
-  lbl(0, -1.48, [IEC Guide 107、IEC 61000-1-\*、IEC 61000-2-\*、IEC 61000-3-\*、IEC 61000-5-\*], size: 5.3pt, fill-ink: white)
+  lbl(0, -1.48, [IEC 指南 107、IEC 61000-1-\*、IEC 61000-2-\*、IEC 61000-3-\*、IEC 61000-5-\*], size: 5.3pt, fill-ink: white)
   // 向下箭头到下方大框
   pl(((-3.3, 0.3), (-3.3, -0.38)), stroke: 0.65pt + white, arrow: true, scale: 0.32)
   lbl(-3.0, -0.02, [引用], size: 5.2pt)
@@ -502,24 +502,24 @@
   // 端口导线
   draw.line((-2.15, 0.72), (-1.7, 0.72), stroke: 0.65pt + ink)
   draw.line((-4.55, 0.72), (-4.2, 0.72), stroke: 0.65pt + ink)
-  lbl(-3.45, 0.32, [$R_"in"$], size: 7pt)
+  lbl(-3.45, 0.32, [$R_"在"$], size: 7pt)
   // 输出阻抗 Rload
   draw.rect((3.85, -0.48), (4.2, 0.48), fill: white, stroke: 0.65pt + ink)
   draw.line((4.02, 0.48), (4.02, 0.72), stroke: 0.65pt + ink)
   draw.line((4.02, -0.48), (4.02, -0.72), stroke: 0.65pt + ink)
   draw.line((1.7, 0.72), (4.02, 0.72), stroke: 0.65pt + ink)
   draw.line((4.02, 0.72), (4.55, 0.72), stroke: 0.65pt + ink)
-  lbl(3.3, 0.32, [$R_"load"$], size: 7pt)
+  lbl(3.3, 0.32, [$R_"负载"$], size: 7pt)
   // 电流箭头（上，蓝色）
   arw((-5.35, 1.15), (-4.65, 1.15), stroke: 0.9pt + bblue, scale: 0.38)
-  lbl(-5.0, 1.48, [$I_"in"$], size: 7pt, fill-ink: bblue)
+  lbl(-5.0, 1.48, [$I_"在"$], size: 7pt, fill-ink: bblue)
   arw((2.35, 1.15), (3.05, 1.15), stroke: 0.9pt + bblue, scale: 0.38)
-  lbl(2.7, 1.48, [$I_"out"$], size: 7pt, fill-ink: bblue)
+  lbl(2.7, 1.48, [$I_"出"$], size: 7pt, fill-ink: bblue)
   // 电压与功率标注
-  lbl(-4.0, -1.12, [$V_"in"$], size: 7pt)
-  lbl(-4.0, -1.82, [$P_"in"$], size: 7pt)
-  lbl(4.0, -1.12, [$V_"out"$], size: 7pt)
-  lbl(4.0, -1.82, [$P_"out"$], size: 7pt)
+  lbl(-4.0, -1.12, [$V_"在"$], size: 7pt)
+  lbl(-4.0, -1.82, [$P_"在"$], size: 7pt)
+  lbl(4.0, -1.12, [$V_"出"$], size: 7pt)
+  lbl(4.0, -1.82, [$P_"出"$], size: 7pt)
   // 参考地线
   draw.line((-5.1, -0.72), (-2.15, -0.72), stroke: 0.65pt + ink)
   draw.line((2.15, -0.72), (5.1, -0.72), stroke: 0.65pt + ink)
@@ -529,12 +529,12 @@
   datatable(
     ([单位], [类型], [参考值], [典型用途]),
     (
-      ([dBm], [功率绝对电平], [$1 "mW"$], [发射机输出功率、接收机灵敏度]),
-      ([dBW], [功率绝对电平], [$1 "W"$], [高功率发射机功率、天线输入功率]),
-      ([dBµV], [电压绝对电平], [$1 mu "V"$], [接收机输入电压、EMC 电压限值]),
-      ([dBµA], [电流绝对电平], [$1 mu "A"$], [传导发射限值、电流探头测量]),
-      ([dBµV/m], [电场强度绝对电平], [$1 mu "V/m"$], [辐射发射限值与辐射抗扰度测试电平]),
-      ([dBµA/m], [磁场强度绝对电平], [$1 mu "A/m"$], [磁场发射限值与磁场抗扰度测试电平]),
+      ([分贝], [功率绝对电平], [$1 "毫瓦"$], [发射机输出功率、接收机灵敏度]),
+      ([分贝宽度], [功率绝对电平], [$1 "W"$], [高功率发射机功率、天线输入功率]),
+      ([分贝微伏], [电压绝对电平], [$1 mu "V"$], [接收机输入电压、EMC 电压限值]),
+      ([分贝微安], [电流绝对电平], [$1 mu "A"$], [传导发射限值、电流探头测量]),
+      ([分贝μV/米], [电场强度绝对电平], [$1 mu "V/m"$], [辐射发射限值与辐射抗扰度测试电平]),
+      ([分贝微安/米], [磁场强度绝对电平], [$1 mu "A/m"$], [磁场发射限值与磁场抗扰度测试电平]),
     ),
     widths: (auto, auto, auto, 1fr),
     size: 8.2pt,
@@ -587,7 +587,7 @@
   for (x0, x1) in ((-5.6, -5.35), (-5.25, -4.85), (-4.5, -4.5), (-3.75, -4.15), (-3.3, -3.45)) {
     draw.arc(((x0 + x1) / 2, 0.95), start: 0deg, stop: 180deg, radius: calc.abs(x1 - x0) / 2 + 0.18, stroke: 0.55pt + bblue)
   }
-  lab(-4.45, 1.72, [空气 $epsilon_(r,"air") approx 1$])
+  lab(-4.45, 1.72, [空气 $epsilon_(r,"空气") approx 1$])
   lab(-4.45, 0.25, [介质基板 $epsilon_r$])
   lab(-3.05, 0.52, [微带线])
   draw.line((-5.9, -0.55), (-3.0, -0.55), stroke: 0.55pt + ink)
@@ -733,19 +733,19 @@
   })
   draw.line(..pts, stroke: 0.75pt + ink)
   draw.rect((-3.9, 0.05), (-2.75, 0.65), fill: white, stroke: 0.8pt + ink)
-  lbl(-3.32, 0.35, [$Z_"source"$], size: 6.6pt)
+  lbl(-3.32, 0.35, [$Z_"源"$], size: 6.6pt)
   draw.line((-2.75, 0.35), (5.0, 0.35), stroke: 0.85pt + bblue)
   draw.line((-4.45, -0.1), (-4.45, -1.2), stroke: 0.85pt + bblue)
   draw.line((-4.45, -1.2), (4.55, -1.2), stroke: 0.85pt + bblue)
   draw.line((4.55, -1.2), (4.55, 0.35), stroke: 0.85pt + bblue)
   // 负载阻抗
   draw.rect((4.15, -0.95), (4.95, 0.35), fill: white, stroke: 0.8pt + ink)
-  lbl(4.55, -0.3, [$Z_"load"$], size: 6.4pt)
+  lbl(4.55, -0.3, [$Z_"负载"$], size: 6.4pt)
   // 反射系数箭头
   draw.rect((-1.35, -0.62), (1.55, 0.18), fill: white, stroke: 0.6pt + ink, radius: 0.02)
   lbl(0.1, -0.22, [反射系数 $Gamma$（$s_11$）], size: 6.4pt)
   arw((1.62, -0.22), (4.05, -0.22), stroke: 0.85pt + bblue, scale: 0.34)
-  lbl(2.2, 0.75, [$V_"forward"$], size: 6.4pt, fill-ink: bblue)
+  lbl(2.2, 0.75, [$V_"前进"$], size: 6.4pt, fill-ink: bblue)
   arw((2.9, 0.75), (1.8, 0.75), stroke: 0.75pt + bblue, scale: 0.3)
 })
 
@@ -761,7 +761,7 @@
   })
   draw.line(..pts, stroke: 0.75pt + ink)
   draw.rect((-3.9, -0.1), (-2.75, 0.5), fill: white, stroke: 0.8pt + ink)
-  lbl(-3.32, 0.2, [$Z_"source"$], size: 6.5pt)
+  lbl(-3.32, 0.2, [$Z_"源"$], size: 6.5pt)
   draw.line((-2.75, 0.2), (-1.0, 0.2), stroke: 0.85pt + bblue)
   draw.line((-4.45, -0.25), (-4.45, -1.15), stroke: 0.85pt + bblue)
   draw.line((-4.45, -1.15), (-1.0, -1.15), stroke: 0.85pt + bblue)
@@ -769,12 +769,12 @@
   draw.line((1.0, 0.2), (4.25, 0.2), stroke: 0.85pt + bblue)
   draw.line((1.0, -1.15), (4.25, -1.15), stroke: 0.85pt + bblue)
   draw.rect((4.25, -1.15), (4.75, 0.2), fill: white, stroke: 0.8pt + ink)
-  lbl(4.5, -0.48, [$Z_"load"$], size: 6.2pt)
+  lbl(4.5, -0.48, [$Z_"负载"$], size: 6.2pt)
   // 正向与反射功率箭头
   arw((-0.8, 0.65), (0.85, 0.65), stroke: 0.9pt + bblue, scale: 0.34)
-  lbl(0.05, 0.95, [$P_"forward"$], size: 6.4pt, fill-ink: bblue)
+  lbl(0.05, 0.95, [$P_"前进"$], size: 6.4pt, fill-ink: bblue)
   arw((0.85, -0.35), (-0.8, -0.35), stroke: 0.9pt + bblue, scale: 0.34)
-  lbl(0.05, -0.62, [$P_"reflected"$], size: 6.4pt, fill-ink: bblue)
+  lbl(0.05, -0.62, [$P_"反映"$], size: 6.4pt, fill-ink: bblue)
 })
 
 #let fig-6-4() = canvas(length: 0.85cm, {
@@ -792,13 +792,13 @@
   })
   draw.line(..pts, stroke: 0.7pt + ink)
   draw.rect((-3.75, 0.95), (-2.75, 1.45), fill: white, stroke: 0.7pt + ink)
-  lbl(-3.25, 1.2, [$Z_"source"$], size: 5.8pt)
+  lbl(-3.25, 1.2, [$Z_"源"$], size: 5.8pt)
   draw.line((-2.75, 1.2), (4.45, 1.2), stroke: 0.85pt + bblue)
   draw.line((-4.55, 0.75), (-4.55, -0.1), stroke: 0.85pt + bblue)
   draw.line((-4.55, -0.1), (4.45, -0.1), stroke: 0.85pt + bblue)
   draw.line((4.45, -0.1), (4.45, 1.2), stroke: 0.85pt + bblue)
   draw.rect((4.1, 0.2), (4.8, 1.2), fill: white, stroke: 0.7pt + ink)
-  lbl(4.45, 0.7, [$Z_"load"$], size: 5.8pt)
+  lbl(4.45, 0.7, [$Z_"负载"$], size: 5.8pt)
   arw((-3.4, 1.75), (-2.55, 1.75), stroke: 0.7pt + bblue, scale: 0.28)
   lbl(-3.9, 1.75, [$I_0$], size: 5.8pt, fill-ink: bblue)
   arw((2.7, 0.55), (3.55, 0.55), stroke: 0.7pt + bblue, scale: 0.28)
@@ -825,7 +825,7 @@
   })
   draw.line(..pts2, stroke: 0.7pt + ink)
   draw.rect((-3.75, -2.6), (-2.75, -2.1), fill: white, stroke: 0.7pt + ink)
-  lbl(-3.25, -2.35, [$Z_"source"$], size: 5.6pt)
+  lbl(-3.25, -2.35, [$Z_"源"$], size: 5.6pt)
   draw.line((-2.75, -2.35), (-2.3, -2.35), stroke: 0.85pt + bblue)
   draw.line((-2.3, -2.35), (-2.3, -1.65), stroke: 0.85pt + bblue)
   draw.line((-4.55, -2.75), (-4.55, -3.0), stroke: 0.85pt + bblue)
@@ -835,7 +835,7 @@
   draw.line((2.3, -3.0), (4.45, -3.0), stroke: 0.85pt + bblue)
   draw.line((4.45, -3.0), (4.45, -2.35), stroke: 0.85pt + bblue)
   draw.rect((4.1, -2.35), (4.8, -1.35), fill: white, stroke: 0.7pt + ink)
-  lbl(4.45, -1.85, [$Z_"load"$], size: 5.8pt)
+  lbl(4.45, -1.85, [$Z_"负载"$], size: 5.8pt)
   arw((-3.4, -1.85), (-2.55, -1.85), stroke: 0.7pt + bblue, scale: 0.28)
   lbl(-3.9, -1.85, [$I_0$], size: 5.8pt, fill-ink: bblue)
   arw((2.7, -2.95), (3.55, -2.95), stroke: 0.7pt + bblue, scale: 0.28)
@@ -1105,11 +1105,11 @@
   draw.line((-1.25, 0.35), (-0.65, 0.35), stroke: 0.45pt + ink)
   draw.line((-1.55, 2.12), (-0.65, 0.35), stroke: 0.4pt + ink, dashed: true)
   draw.line((-1.55, 2.12), (1.55, 2.12), stroke: 0.5pt + ink, mark: (start: "stealth", end: "stealth", scale: 0.25))
-  lbl(0, 2.36, [$D_"coax"$], size: 6.4pt)
+  lbl(0, 2.36, [$D_"同轴电缆"$], size: 6.4pt)
   draw.line((-0.58, 1.0), (-0.58, 0.35), stroke: 0.45pt + ink)
   draw.line((0.58, 1.0), (0.58, 0.35), stroke: 0.45pt + ink)
   draw.line((-0.58, 0.88), (0.58, 0.88), stroke: 0.5pt + ink, mark: (start: "stealth", end: "stealth", scale: 0.25))
-  lbl(0, 1.12, [$D_"core"$], size: 6.2pt)
+  lbl(0, 1.12, [$D_"核心"$], size: 6.2pt)
   lbl(0, -0.78, [$epsilon_r$], size: 6.2pt)
   lbl(0, -1.0, [介质], size: 5.8pt)
   lbl(2.0, 0.35, [外屏蔽层], size: 5.8pt)
@@ -1206,9 +1206,9 @@
     draw.circle((-1.85, y), radius: 0.055, fill: ink, stroke: 0.1pt + ink)
   }
   lbl(-3.98, 1.65, [$R/2$], size: 5.2pt)
-  lbl(-3.32, 1.65, [$L_"loop"/2$], size: 5.2pt)
+  lbl(-3.32, 1.65, [$L_"循环"/2$], size: 5.2pt)
   lbl(-3.98, -0.65, [$R/2$], size: 5.2pt)
-  lbl(-3.32, -0.65, [$L_"loop"/2$], size: 5.2pt)
+  lbl(-3.32, -0.65, [$L_"循环"/2$], size: 5.2pt)
   // 并联支路 C/2 C C/2
   for (x, cap) in ((-4.35, "C/2"), (-2.95, "C"), (-1.85, "C/2")) {
     draw.line((x, 1.35), (x, 0.72), stroke: 0.65pt + ink)
@@ -1234,13 +1234,13 @@
     draw.circle((2.6, y), radius: 0.055, fill: ink, stroke: 0.1pt + ink)
   }
   lbl(0.35, 1.65, [$R/4$], size: 5.0pt)
-  lbl(0.75, 1.65, [$L_"loop"/4$], size: 5.0pt)
+  lbl(0.75, 1.65, [$L_"循环"/4$], size: 5.0pt)
   lbl(1.45, 1.65, [$R/4$], size: 5.0pt)
-  lbl(1.85, 1.65, [$L_"loop"/4$], size: 5.0pt)
+  lbl(1.85, 1.65, [$L_"循环"/4$], size: 5.0pt)
   lbl(0.35, -0.65, [$R/4$], size: 5.0pt)
-  lbl(0.75, -0.65, [$L_"loop"/4$], size: 5.0pt)
+  lbl(0.75, -0.65, [$L_"循环"/4$], size: 5.0pt)
   lbl(1.45, -0.65, [$R/4$], size: 5.0pt)
-  lbl(1.85, -0.65, [$L_"loop"/4$], size: 5.0pt)
+  lbl(1.85, -0.65, [$L_"循环"/4$], size: 5.0pt)
   // 中间电容 C
   draw.line((1.25, 1.35), (1.25, 0.62), stroke: 0.65pt + ink)
   draw.line((1.03, 0.62), (1.47, 0.62), stroke: 0.75pt + ink)
@@ -1288,7 +1288,7 @@
   lbl(-0.05, 1.82, [$l$ [m]], size: 6.4pt)
   lbl(-0.05, 0.42, [$Z_0$], size: 7pt)
   arw((-5.7, 0.42), (-4.85, 0.42), stroke: 0.85pt + bblue, scale: 0.34)
-  lbl(-5.8, 0.8, [$Z_"in"$], size: 6.8pt, fill-ink: bblue)
+  lbl(-5.8, 0.8, [$Z_"在"$], size: 6.8pt, fill-ink: bblue)
 })
 
 #let fig-7-15() = canvas(length: 0.85cm, {
@@ -1299,10 +1299,10 @@
   draw.line((3.6, 0), (3.6, 3.4), stroke: 0.45pt + luma(150), dashed: true)
   // I_charge 向量
   arw((0, 0), (0, 3.15), stroke: 1.0pt + bblue, scale: 0.36)
-  lbl(-0.1, 3.55, [$I_"charge" = j omega epsilon' E$], size: 5.8pt)
+  lbl(-0.1, 3.55, [$I_"充电" = j omega epsilon' E$], size: 5.8pt)
   // I_loss 向量
   arw((0, 0), (3.3, 0), stroke: 1.0pt + bblue, scale: 0.36)
-  lbl(2.85, -0.55, [$I_"loss" = j omega epsilon'' E$], size: 5.8pt)
+  lbl(2.85, -0.55, [$I_"损耗" = j omega epsilon'' E$], size: 5.8pt)
   // 总电流向量与夹角
   arw((0, 0), (3.05, 2.72), stroke: 0.85pt + ink, scale: 0.34)
   draw.arc((0, 0), start: 0deg, stop: 90deg, radius: 2.2, stroke: 0.55pt + ink)
@@ -1500,15 +1500,15 @@
   bx(-2.55, 0.1, 0.85, 0.42, [电缆 \ 损耗], size: 4.8pt)
   arw((-2.1, 0.1), (-1.45, 0.1), stroke: 0.65pt + ink, scale: 0.26)
   lbl(-1.75, 0.38, [$P_t$], size: 5.6pt)
-  lbl(-1.65, -0.75, [$G_"it"$], size: 5.6pt, fill-ink: bblue)
+  lbl(-1.65, -0.75, [$G_"t"$], size: 5.6pt, fill-ink: bblue)
   // 接收机
   draw.rect((1.35, -1.1), (5.35, 1.1), fill: rgb(0, 0, 0, 0), stroke: (paint: luma(150), thickness: 0.5pt, dash: "dashed"))
   lbl(3.35, 1.35, [带天线的接收机], size: 5.8pt)
-  lbl(1.65, -0.75, [$G_"ir"$], size: 5.6pt, fill-ink: bblue)
+  lbl(1.65, -0.75, [$G_"红外"$], size: 5.6pt, fill-ink: bblue)
   arw((1.45, 0.1), (2.1, 0.1), stroke: 0.65pt + ink, scale: 0.26)
   lbl(1.78, 0.38, [$P_r$], size: 5.6pt)
   bx(2.55, 0.1, 0.85, 0.42, [电缆 \ 损耗], size: 4.8pt)
-  bx(3.85, 0.1, 0.85, 0.42, [$V_"measure"$], size: 4.8pt)
+  bx(3.85, 0.1, 0.85, 0.42, [$V_"测量"$], size: 4.8pt)
   bx(4.85, 0.78, 0.7, 0.42, [$50 thin Omega$], size: 4.8pt)
   draw.line((2.95, 0.1), (3.4, 0.1), stroke: 0.65pt + ink)
   draw.line((4.28, 0.1), (4.5, 0.1), stroke: 0.65pt + ink)
@@ -1517,7 +1517,7 @@
   for k in range(0, 3) {
     draw.arc((-0.75 + k * 0.35, 0.1), start: -60deg, stop: 60deg, radius: 0.65, stroke: 0.55pt + bblue)
   }
-  lbl(0, 1.05, [$S = "EIRP"/(4 pi d^2) = (P_t G_"it")/(4 pi d^2)$], size: 5.6pt, fill-ink: bblue)
+  lbl(0, 1.05, [$S = "EIRP"/(4 pi d^2) = (P_t G_"t")/(4 pi d^2)$], size: 5.6pt, fill-ink: bblue)
 })
 
 #let fig-9-6() = canvas(length: 0.86cm, {
@@ -1654,7 +1654,7 @@
   lbl(-1.0, 1.62, [PCB], size: 5.6pt)
   draw.line((-1.0, 1.1), (-1.0, -1.35), stroke: 1.9pt + rgb("#2f6fa8"))
   lbl(-0.55, -0.15, [电缆], size: 5.4pt)
-  lbl(-1.75, 0.35, [$l_"cable"$ [m]], size: 5.4pt)
+  lbl(-1.75, 0.35, [$l_"电缆"$ [m]], size: 5.4pt)
   // 电流与电压
   arw((-1.0, 0.6), (-1.0, -0.55), stroke: 0.8pt + bblue, scale: 0.3)
   lbl(-0.45, 0.68, [$I_"AM"$], size: 5.6pt, fill-ink: bblue)
@@ -1756,7 +1756,7 @@
   lbl(4.95, 0.0, [$h$], size: 6.0pt)
   // 图例
   draw.rect((1.75, -1.78), (2.15, -1.38), fill: rgb(47, 111, 168, 70), stroke: rgb("#2f6fa8"))
-  lbl(2.25, -1.58, [$A_"eff"$ 近似], size: 5.4pt)
+  lbl(2.25, -1.58, [$A_"有效值"$ 近似], size: 5.4pt)
 })
 
 #let fig-10-6() = canvas(length: 0.84cm, {

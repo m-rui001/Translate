@@ -38,7 +38,7 @@
 #let cats-x = (153.0, 249.0, 345.0, 441.0, 537.0, 633.0)
 // 类别名称（上方图）
 #let cats-name-top = (
-  $T_("Reac")$, $p_(H_2)$, $p_("CO")$, text(style: "italic")[w#sub[MeOH]/w#sub[DDC]], $T_("Dec")$, $c_("Cat")$,
+  $T_("反应")$, $p_(H_2)$, $p_("CO")$, text(style: "italic")[w#sub[MeOH]/w#sub[DDC]], $T_("Dec")$, $c_("催化剂")$,
 )
 // 数据：(中心值, 下误差界, 上误差界)
 #let top-data = (
@@ -124,8 +124,8 @@
 #let bar-val = (0.234, 0.008, 0.223, 0.008, 0.671, 0.037, 0.041, 0.197, 0.215, 0.494, 0.056)
 // 类别标签（含下标）
 #let bar-name = (
-  [HAM.A[Cond]], [HAM.A[Hyd#sub[a]]], [HAM.A[Hyd#sub[b]]], [HAM.A[Hyfo]], [HAM.A[Iso]],
-  [HAM.B[Cond]], [HAM.B[Hyd#sub[a]]], [HAM.B[Hyd#sub[b]]], [HAM.B[Hyfo]], [HAM.B[Iso]],
+  [HAM.A[条件数]], [HAM.A[Hyd#sub[a]]], [HAM.A[Hyd#sub[b]]], [HAM.A[加氢甲酰化]], [HAM.A[Iso]],
+  [HAM.B[条件数]], [HAM.B[Hyd#sub[a]]], [HAM.B[Hyd#sub[b]]], [HAM.B[加氢甲酰化]], [HAM.B[Iso]],
   [HAM.KHyd#sub[en]],
 )
 
@@ -196,7 +196,7 @@
   bottom-cat-labels()
 
   // ---------- 图题 ----------
-  // “Figure 6.17:” 粗体 + 说明文字常规；原图右端在 "bound(s)" 处被截断
+  // “Figure 6.17:” 粗体 + 说明文字常规；原图右端在 "绑定" 处被截断
   // 用定宽裁剪盒限制题注宽度，使其在页面右缘（原图处）被截断而不溢出画布
   draw.content(
     P(14, 594),

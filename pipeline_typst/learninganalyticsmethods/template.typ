@@ -196,8 +196,20 @@
 #import "code/widths.typ": codewidths
 
 // 代码截图（原书代码为矢量轮廓，使用紧边界裁图保持代码原貌）
+// 代码截图的宽度查表：兼容早期 code/chXX_YY.png 键与新的 figures/code_chXX_YY.svg 路径
 #let codeimg(path, maxw: 100%) = {
-  let w = codewidths.at(path)
+  let k-png = path
+  let k-code = path.replace("figures/", "code/").replace(".svg", ".png")
+  let k-vec = path.replace("figures/code_", "code/").replace(".svg", ".png")
+  let w = if codewidths.at(k-png, default: none) != none {
+    codewidths.at(k-png)
+  } else if codewidths.at(k-code, default: none) != none {
+    codewidths.at(k-code)
+  } else if codewidths.at(k-vec, default: none) != none {
+    codewidths.at(k-vec)
+  } else {
+    100%
+  }
   block(width: 100%, above: 0.55em, below: 0.78em, breakable: false)[
     #align(left, image(path, width: w))
   ]
@@ -255,15 +267,15 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.35em)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.5pt, fill: luma(40), it)
   ]
@@ -275,8 +287,8 @@
 }
 
 // ---------- 参考文献条目 ----------
-#let ref-entry(body) = block(above: 0.22em, below: 0.22em)[
-  #par(first-line-indent: 0pt, hanging-indent: 1.35em, leading: 0.72em)[#body]
+#let ref-entry(body) = block(above: 1.0em, below: 0.9em)[
+  #par(first-line-indent: 0pt, hanging-indent: 1.35em, leading: 0.82em)[#body]
 ]
 
 #let ref-item(num, body) = grid(

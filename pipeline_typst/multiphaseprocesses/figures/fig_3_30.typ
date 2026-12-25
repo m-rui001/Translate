@@ -14,7 +14,7 @@
 // 画布：539 px → 12 cm
 #let u = 12 / 539
 #set page(width: 12cm, height: 455 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 4.34pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -120,7 +120,7 @@
     draw.line(P(x, y0), P(x, y0 - len), stroke: axis-stroke)
     draw.line(P(x, y1), P(x, y1 + len), stroke: axis-stroke)
     if major {
-      draw.content(P(x, y0 + 21.5), text(size: 13pt, fill: c-ink)[#xlabs.at(calc.quo(k, 2))], anchor: "north")
+      draw.content(P(x, y0 + 21.5), text(size: 6.26pt, fill: c-ink)[#xlabs.at(calc.quo(k, 2))], anchor: "north")
     }
   }
   // y 轴：主刻度 2，次刻度 1
@@ -131,7 +131,7 @@
     draw.line(P(x0, y), P(x0 + len, y), stroke: axis-stroke)
     draw.line(P(x1, y), P(x1 - len, y), stroke: axis-stroke)
     if major {
-      draw.content(P(x0 - 16, y), text(size: 13pt, fill: c-ink)[#k], anchor: "east")
+      draw.content(P(x0 - 16, y), text(size: 6.26pt, fill: c-ink)[#k], anchor: "east")
     }
   }
 
@@ -171,6 +171,6 @@
   gsquare(416, 344.5)
 
   // --- 轴标题（原图 K_x 为左上角水平字，非旋转） ---
-  draw.content(P(25.5, 59), text(size: 16pt, fill: c-ink)[K#sub[x]], anchor: "center")
-  draw.content(P(292, 430), text(size: 15pt, fill: c-ink)[$x_("ethanol,eq")$], anchor: "center")
+  draw.content(P(25.5, 59), text(size: 7.71pt, fill: c-ink)[K#sub[x]], anchor: "center")
+  draw.content(P(292, 430), text(size: 7.23pt, fill: c-ink)[$x_("乙醇当量")$], anchor: "center")
 })

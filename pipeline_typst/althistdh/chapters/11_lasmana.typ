@@ -106,7 +106,7 @@
 
 另一方面，作为建立在 LAB1100 平台上的数据可视化项目，“绘制记忆景观”容易被识别为数字人文，且对西方受众可读。事实上，我正是通过北美数字人文学者网络了解这个项目。因此我的主张是，把这两个项目一起阅读，是接近数字人文作为全球、比较、跨国领域的一种方式，而不是——如通常假定——主要聚焦西方与英语数字生产。知识是情境化的，人必须能穿越不同生产尺度中形成的各种知识。
 
-#figimg(3, [印度尼西亚社会史研究所的多媒体档案。], "figures/fig_p313.png", width: 88%)
+#figimg(3, [印度尼西亚社会史研究所的多媒体档案。], "figures/fig_p313.svg", width: 88%)
 
 对印度尼西亚社会史研究所（ISSI），其在线档案的教学目标很明确：为 1965 年悲剧数十年后出生的年轻一代弥合信息差距，他们大多不了解 1965 年历史。把这些故事与历史在线可及地动员，打开档案作为一个动态、生成性地点，使集体文化政治表达成为可能。他们为教育者、学生与更广泛公众提供的各种教育资源，表达 ISSI 在线档案的研究价值。例如“透过镜头”#footnote[Institut Sejarah Sosial Indonesia, http://sejarahsosial.org/ThroughtheLens/ThroughtheLens.html.] 使用华裔印度尼西亚文化革命者黄海春（Oey Hay Djoen）的照片与文件档案，创造互动时间线。#footnote[黄是人民文化协会（LEKRA）成员，因左翼联系与疑似共产党相关活动在新秩序政权下未经审判被监禁十四年。] 时任印度尼西亚社会史研究所联合主任希尔马尔·法里德谈到视觉人工制品（如数字化照片）的使用，作为 ISSI 使命的关键部分，以促进对印度尼西亚历史更深理解。使多媒体可及，让人民参与并从中学习，正如法里德所说，为更多人动态接触历史打开空间。#footnote[Hilmar Farid, “Does the Past Matter? Archiving Injustices in Indonesia,” paper presentation, Human Rights Archives Symposium, UCLA, Los Angeles, California, October 19, 2013.] 互动时间线是档案教学使用的关键部分，一种鼓励学生用自身经验填充时间线、把他们的故事与国家更大历史编织在一起的方式。
 

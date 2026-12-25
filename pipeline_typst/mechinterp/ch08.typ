@@ -71,7 +71,7 @@
 
 == 8.4 Patchscopes：借助语言模型自身解释中间表征
 
-#fig("images/8_Patchscopes.png", [*Patchscopes。* Patchscopes 从源提示中抽取所关注的模型表征，并将其“修补”进一个检查提示。通过观察模型输出的变化，用户可以检查该表征包含什么信息。例如，在此图中我们可以观察“United Kingdom”的表征是否正确触发“London”作为最大城市。], width: 92%)
+#fig("images/8_Patchscopes.svg", [*Patchscopes。* Patchscopes 从源提示中抽取所关注的模型表征，并将其“修补”进一个检查提示。通过观察模型输出的变化，用户可以检查该表征包含什么信息。例如，在此图中我们可以观察“United Kingdom”的表征是否正确触发“London”作为最大城市。], width: 92%)
 
 #callout("blue", [Patchscopes（图 11）])[
   Patchscopes[159]利用语言模型的表达能力，把其内部表征翻译为自然语言解释。令 $h_ell^t$ 表示第 $ell$ 层、词元位置 $t$ 的隐藏表征。Patchscopes 通过下式产生 $h_ell^t$ 的文本解释 $e(h_ell^t)$：

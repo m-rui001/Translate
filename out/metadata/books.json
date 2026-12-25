@@ -39,7 +39,7 @@
       "圣徒崇拜",
       "性别理论"
     ],
-    "pages": 162,
+    "pages": 164,
     "pdf": "out/中世纪圣徒传记中的跨性别与性别酷儿主体（坟头草译）.pdf",
     "cjk_chars": 171280,
     "word_count": 193399
@@ -77,7 +77,7 @@
       "呼吸调控",
       "临床前医学教育"
     ],
-    "pages": 97,
+    "pages": 99,
     "cjk_chars": 51826,
     "word_count": 55921,
     "format": "A4 PDF",
@@ -127,7 +127,7 @@
       "药物治疗",
       "开放获取教材"
     ],
-    "pages": 376,
+    "pages": 379,
     "cjk_chars": 310282,
     "word_count": 327022,
     "format": "A4 PDF",
@@ -170,7 +170,7 @@
       "先天性心脏病",
       "医学教育"
     ],
-    "pages": 56,
+    "pages": 57,
     "cjk_chars": 25403,
     "word_count": 29893,
     "format": "A4 PDF",
@@ -221,7 +221,7 @@
       "政策过程",
       "科学政治"
     ],
-    "pages": 138,
+    "pages": 150,
     "cjk_chars": 137962,
     "word_count": 163020,
     "format": "A4 PDF",
@@ -370,7 +370,7 @@
       "计算理论",
       "身心问题"
     ],
-    "pages": 109,
+    "pages": 108,
     "cjk_chars": 93241,
     "word_count": 101138,
     "format": "A4 PDF",
@@ -516,14 +516,14 @@
       "全基因组关联分析",
       "疾病遗传学"
     ],
-    "pages": 292,
+    "pages": 291,
     "cjk_chars": 175704,
     "word_count": 190188,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
-    "pdf": "out/人类基因组使用指南（坟头草译）.pdf"
+    "pdf": "out/人类基因组使用指南：人类群体遗传学、变异与疾病导论（坟头草译）.pdf"
   },
   "brainmodelling2": {
     "schema": 1,
@@ -629,14 +629,14 @@
       "可解释性",
       "AI对齐"
     ],
-    "pages": 151,
+    "pages": 144,
     "cjk_chars": 97442,
     "word_count": 126862,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/从内部理解人工智能（坟头草译）.pdf"
+    "pdf": "out/从内部理解人工智能：面向 AI 安全的机制可解释性现状（坟头草译）.pdf"
   },
   "quantumshannon": {
     "schema": 1,
@@ -670,7 +670,7 @@
       "纠缠",
       "容量定理"
     ],
-    "pages": 371,
+    "pages": 370,
     "cjk_chars": 303776,
     "word_count": 319885,
     "format": "A4 PDF",
@@ -762,7 +762,7 @@
       "零点定理",
       "坐标环"
     ],
-    "pages": 249,
+    "pages": 247,
     "cjk_chars": 156552,
     "word_count": 158295,
     "format": "A4 PDF",
@@ -810,7 +810,7 @@
       "仿生传感",
       "振荡器网络"
     ],
-    "pages": 295,
+    "pages": 294,
     "cjk_chars": 176222,
     "word_count": 211579,
     "format": "A4 PDF",
@@ -861,7 +861,7 @@
       "阿契美尼德帝国",
       "考古学"
     ],
-    "pages": 559,
+    "pages": 560,
     "cjk_chars": 383605,
     "word_count": 489932,
     "format": "A4 PDF",
@@ -912,7 +912,7 @@
       "热物性",
       "工程热物理"
     ],
-    "pages": 417,
+    "pages": 418,
     "cjk_chars": 157271,
     "word_count": 179584,
     "format": "A4 PDF",
@@ -1015,7 +1015,7 @@
       "健康资源",
       "健康生成模型"
     ],
-    "pages": 553,
+    "pages": 557,
     "cjk_chars": 448142,
     "word_count": 555392,
     "format": "A4 PDF",
@@ -1116,7 +1116,7 @@
       "采样",
       "GPU"
     ],
-    "pages": 392,
+    "pages": 394,
     "cjk_chars": 192818,
     "word_count": 192818,
     "format": "A4 PDF",
@@ -1219,7 +1219,7 @@
       "民族志",
       "政策实施"
     ],
-    "pages": 129,
+    "pages": 122,
     "cjk_chars": 124397,
     "word_count": 144661,
     "format": "A4 PDF",
@@ -1319,7 +1319,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
     "compiled_at": "2026-12-22",
-    "pdf": "out/公民社会精英：探索公民社会行动者的构成、再生产、整合与争夺（坟头草译）.pdf",
+    "pdf": "out/公民社会精英（坟头草译）.pdf",
     "cjk_chars": 122109,
     "word_count": 137413
   },
@@ -1352,7 +1352,7 @@
     "source_license": "CC BY-NC 4.0",
     "description": "预防医学的目标是保护、促进并维持健康与福祉，预防疾病、失能与死亡。兽医预防医学是兽医临床实践的重要组成部分。本书源自明尼苏达大学兽医学院的课程讲义，系统讲解兽医预防医学的核心内容：动物术语与生产术语、疫苗与免疫接种（介绍、个体动物、生产动物）、寄生虫防控、繁殖控制、幼龄动物护理、牙科学、行为学、营养学基础与草食动物、杂食及肉食动物营养、生物安全、庭院家禽/笼养鸟/鱼类/爬行动物/两栖动物、哺乳动物 I 与哺乳动物 II（有袋类）、药物管理，以及非传统宠物物种概览与常见疾病附录。全书兼顾犬猫等伴侣动物与牛、羊、猪、马、家禽等生产动物，突出临床实用性与动物福利。",
     "keywords": [],
-    "pages": 193,
+    "pages": 197,
     "cjk_chars": 163670,
     "word_count": 166850,
     "format": "A4 PDF",
@@ -1402,14 +1402,14 @@
       "异构计算",
       "形式化模型"
     ],
-    "pages": 152,
+    "pages": 151,
     "cjk_chars": 119859,
     "word_count": 139713,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/内存一致性与缓存一致性引论（坟头草译）.pdf"
+    "pdf": "out/内存一致性与缓存一致性引论（第二版）（坟头草译）.pdf"
   },
   "teleologicalkalam": {
     "schema": 1,
@@ -1450,7 +1450,7 @@
       "形而上学",
       "设计论证"
     ],
-    "pages": 134,
+    "pages": 140,
     "cjk_chars": 172355,
     "word_count": 185116,
     "format": "A4 PDF",
@@ -1501,7 +1501,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
-    "pdf": "out/分子生态学与进化导论（坟头草译）.pdf"
+    "pdf": "out/分子生态学与进化：导论（坟头草译）.pdf"
   },
   "consensusblockchain": {
     "schema": 1,
@@ -1589,7 +1589,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/分布式算法（坟头草译）.pdf"
+    "pdf": "out/分布式算法 2020（坟头草译）.pdf"
   },
   "distrl": {
     "schema": 1,
@@ -1626,7 +1626,7 @@
       "函数逼近",
       "深度学习"
     ],
-    "pages": 199,
+    "pages": 196,
     "cjk_chars": 140349,
     "word_count": 152856,
     "format": "A4 PDF",
@@ -1677,7 +1677,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/分析意义：语义学与语用学导论（坟头草译）.pdf"
+    "pdf": "out/分析意义：语义学与语用学导论（第三版）（坟头草译）.pdf"
   },
   "entrepreneurialsociety": {
     "schema": 1,
@@ -1722,7 +1722,7 @@
       "劳动力市场",
       "人力资本"
     ],
-    "pages": 82,
+    "pages": 88,
     "cjk_chars": 75341,
     "word_count": 88188,
     "format": "A4 PDF",
@@ -1770,7 +1770,7 @@
       "单纯操作子",
       "同伦相干神经"
     ],
-    "pages": 209,
+    "pages": 208,
     "cjk_chars": 169665,
     "word_count": 9237,
     "format": "A4 PDF",
@@ -1819,7 +1819,7 @@
       "梵语",
       "古希腊语"
     ],
-    "pages": 165,
+    "pages": 173,
     "cjk_chars": 95894,
     "word_count": 113374,
     "format": "A4 PDF",
@@ -1863,7 +1863,7 @@
       "鲁棒控制",
       "系统建模"
     ],
-    "pages": 323,
+    "pages": 324,
     "cjk_chars": 247072,
     "word_count": 258142,
     "format": "A4 PDF",
@@ -1915,7 +1915,7 @@
       "国际安全",
       "合法性"
     ],
-    "pages": 169,
+    "pages": 183,
     "cjk_chars": 180870,
     "word_count": 205140,
     "format": "A4 PDF",
@@ -1971,7 +1971,7 @@
       "土壤制图",
       "气候变化"
     ],
-    "pages": 276,
+    "pages": 296,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -2075,7 +2075,7 @@
       "数据结构",
       "微分方程"
     ],
-    "pages": 261,
+    "pages": 262,
     "cjk_chars": 113822,
     "word_count": 122612,
     "format": "A4 PDF",
@@ -2176,7 +2176,7 @@
       "噪声管理",
       "海洋保护"
     ],
-    "pages": 442,
+    "pages": 447,
     "cjk_chars": 191468,
     "word_count": 304164,
     "format": "A4 PDF",
@@ -2221,7 +2221,7 @@
       "双曲几何",
       "算术几何"
     ],
-    "pages": 597,
+    "pages": 578,
     "cjk_chars": 305742,
     "word_count": 328597,
     "format": "A4 PDF",
@@ -2313,7 +2313,7 @@
       "殖民主义",
       "现代性"
     ],
-    "pages": 192,
+    "pages": 193,
     "cjk_chars": 137253,
     "word_count": 157347,
     "format": "A4 PDF",
@@ -2363,14 +2363,14 @@
       "能源政策",
       "国际能源"
     ],
-    "pages": 423,
+    "pages": 437,
     "cjk_chars": 399350,
     "word_count": 429102,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
-    "pdf": "out/国际能源经济学手册（坟头草译）.pdf"
+    "pdf": "out/国际能源经济学 Palgrave 手册（坟头草译）.pdf"
   },
   "intosoilscience": {
     "schema": 1,
@@ -2412,12 +2412,12 @@
       "土壤侵蚀",
       "湿地"
     ],
-    "pages": 174,
+    "pages": 177,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
     "compiled_at": "2026-12-22",
-    "pdf": "out/土壤科学导论(第二版)(坟头草译).pdf",
+    "pdf": "out/土壤科学导论（第二版）（坟头草译）.pdf",
     "cjk_chars": 81975,
     "word_count": 86918
   },
@@ -2462,7 +2462,7 @@
       "OpenFOAM",
       "Octave"
     ],
-    "pages": 244,
+    "pages": 237,
     "cjk_chars": 83822,
     "word_count": 91740,
     "format": "A4 PDF",
@@ -2503,7 +2503,7 @@
     "source_license": "CC BY 4.0",
     "description": "",
     "keywords": [],
-    "pages": 173,
+    "pages": 176,
     "cjk_chars": 113318,
     "word_count": 124992,
     "format": "A4 PDF",
@@ -2546,7 +2546,7 @@
       "DNA甲基化",
       "多组学"
     ],
-    "pages": 279,
+    "pages": 278,
     "cjk_chars": 138901,
     "word_count": 168879,
     "format": "A4 PDF",
@@ -2597,7 +2597,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/基于物理的渲染（坟头草译）.pdf"
+    "pdf": "out/基于物理的渲染：从理论到实现（第 4 版）（坟头草译）.pdf"
   },
   "genomicprediction": {
     "schema": 1,
@@ -2639,7 +2639,7 @@
       "植物育种",
       "多元统计"
     ],
-    "pages": 410,
+    "pages": 411,
     "cjk_chars": 188116,
     "word_count": 256050,
     "format": "A4 PDF",
@@ -2687,7 +2687,7 @@
       "第一性原理计算",
       "镁合金"
     ],
-    "pages": 217,
+    "pages": 224,
     "cjk_chars": 105336,
     "word_count": 124078,
     "format": "A4 PDF",
@@ -2845,7 +2845,7 @@
       "序贯决策",
       "强化学习"
     ],
-    "pages": 452,
+    "pages": 453,
     "cjk_chars": 210758,
     "word_count": 232128,
     "format": "A4 PDF",
@@ -2903,7 +2903,7 @@
       "海冰",
       "EUROCHAMP"
     ],
-    "pages": 239,
+    "pages": 240,
     "cjk_chars": 119189,
     "word_count": 175884,
     "format": "A4 PDF",
@@ -2951,7 +2951,7 @@
       "比吸收率",
       "神经工程"
     ],
-    "pages": 276,
+    "pages": 278,
     "cjk_chars": 119381,
     "word_count": 144828,
     "format": "A4 PDF",
@@ -3037,7 +3037,7 @@
       "推断优化",
       "推理"
     ],
-    "pages": 219,
+    "pages": 220,
     "cjk_chars": 131327,
     "word_count": 150690,
     "format": "A4 PDF",
@@ -3089,7 +3089,7 @@
       "360° 视频",
       "引导者培训"
     ],
-    "pages": 70,
+    "pages": 71,
     "cjk_chars": 64284,
     "word_count": 64284,
     "format": "A4 PDF",
@@ -3136,7 +3136,7 @@
       "心理测量",
       "教育研究"
     ],
-    "pages": 552,
+    "pages": 553,
     "cjk_chars": 211518,
     "word_count": 248322,
     "format": "A4 PDF",
@@ -3227,7 +3227,7 @@
       "典范相关分析",
       "聚类分析"
     ],
-    "pages": 407,
+    "pages": 408,
     "cjk_chars": 150103,
     "word_count": 158802,
     "format": "A4 PDF",
@@ -3273,7 +3273,7 @@
       "可靠性",
       "误差控制"
     ],
-    "pages": 862,
+    "pages": 849,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -3314,7 +3314,7 @@
       "实时系统",
       "嵌入式软件"
     ],
-    "pages": 242,
+    "pages": 243,
     "cjk_chars": 168342,
     "word_count": 188625,
     "format": "A4 PDF",
@@ -3360,7 +3360,7 @@
       "算术诗",
       "文学研究"
     ],
-    "pages": 105,
+    "pages": 109,
     "cjk_chars": 114666,
     "word_count": 122354,
     "format": "A4 PDF",
@@ -3404,7 +3404,7 @@
       "安全证明",
       "TLS"
     ],
-    "pages": 777,
+    "pages": 779,
     "cjk_chars": 594223,
     "word_count": 626684,
     "format": "A4 PDF",
@@ -3458,7 +3458,7 @@
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
-    "pages": 150,
+    "pages": 151,
     "cjk_chars": 72795,
     "word_count": 252832,
     "compiled_at": "2026-12-22",
@@ -3502,7 +3502,7 @@
       "计算代数",
       "数据科学"
     ],
-    "pages": 152,
+    "pages": 145,
     "cjk_chars": 82028,
     "word_count": 89299,
     "format": "A4 PDF",
@@ -3633,7 +3633,7 @@
       "中子星",
       "引力波"
     ],
-    "pages": 201,
+    "pages": 209,
     "cjk_chars": 107907,
     "word_count": 119263,
     "format": "A4 PDF",
@@ -3678,7 +3678,7 @@
       "曲率",
       "几何分析"
     ],
-    "pages": 111,
+    "pages": 112,
     "cjk_chars": 37043,
     "word_count": 39084,
     "format": "A4 PDF",
@@ -3735,7 +3735,7 @@
       "数字化转型",
       "更好规制"
     ],
-    "pages": 153,
+    "pages": 157,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -3786,7 +3786,7 @@
       "用药安全",
       "医疗机构"
     ],
-    "pages": 353,
+    "pages": 347,
     "cjk_chars": 302686,
     "word_count": 351189,
     "format": "A4 PDF",
@@ -3839,7 +3839,7 @@
       "现代建筑",
       "福利国家"
     ],
-    "pages": 147,
+    "pages": 146,
     "cjk_chars": 125564,
     "word_count": 281403,
     "format": "A4 PDF",
@@ -3886,7 +3886,7 @@
       "自然哲学",
       "黑格尔"
     ],
-    "pages": 129,
+    "pages": 137,
     "cjk_chars": 172966,
     "word_count": 183327,
     "format": "A4 PDF",
@@ -3946,7 +3946,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
     "compiled_at": "2026-12-22",
-    "pdf": "out/揭示太平洋的过去：大洋洲考古学史（坟头草译）.pdf"
+    "pdf": "out/揭示太平洋的过去（坟头草译）.pdf"
   },
   "radiobiology": {
     "schema": 1,
@@ -3993,7 +3993,7 @@
       "空间放射生物学",
       "辐射防护"
     ],
-    "pages": 272,
+    "pages": 306,
     "format": "A4 PDF",
     "pdf": "out/放射生物学教程（坟头草译）.pdf",
     "cjk_chars": 79677,
@@ -4035,7 +4035,7 @@
       "因果识别",
       "社会科学方法论"
     ],
-    "pages": 150,
+    "pages": 157,
     "cjk_chars": 140278,
     "word_count": 156821,
     "format": "A4 PDF",
@@ -4138,7 +4138,7 @@
       "电商实践",
       "医疗数据"
     ],
-    "pages": 151,
+    "pages": 152,
     "cjk_chars": 144537,
     "word_count": 168230,
     "format": "A4 PDF",
@@ -4331,14 +4331,14 @@
       "材料需求",
       "性能分析"
     ],
-    "pages": 179,
+    "pages": 189,
     "cjk_chars": 139436,
     "word_count": 167601,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/新兴电池技术助力清洁能源转型（坟头草译）.pdf"
+    "pdf": "out/新兴电池技术助力清洁能源转型：成本、可持续性与性能分析（坟头草译）.pdf"
   },
   "tourismict": {
     "schema": 1,
@@ -4383,7 +4383,7 @@
       "可持续旅游",
       "ENTER 2023"
     ],
-    "pages": 203,
+    "pages": 205,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -4474,7 +4474,7 @@
       "暗物质探测",
       "宇宙学标准模型"
     ],
-    "pages": 158,
+    "pages": 159,
     "cjk_chars": 105988,
     "word_count": 113750,
     "format": "A4 PDF",
@@ -4528,7 +4528,7 @@
       "传感器",
       "执行器"
     ],
-    "pages": 342,
+    "pages": 344,
     "cjk_chars": 250403,
     "word_count": 269829,
     "format": "A4 PDF",
@@ -4573,14 +4573,14 @@
       "强化学习",
       "位姿估计"
     ],
-    "pages": 164,
+    "pages": 165,
     "cjk_chars": 103013,
     "word_count": 110167,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/机器人操作（坟头草译）.pdf"
+    "pdf": "out/机器人操作：感知、规划与控制（坟头草译）.pdf"
   },
   "nuclearneutrinoastro": {
     "schema": 1,
@@ -4618,7 +4618,7 @@
       "恒星模型",
       "中微子质量"
     ],
-    "pages": 102,
+    "pages": 104,
     "cjk_chars": 41256,
     "word_count": 47668,
     "format": "A4 PDF",
@@ -4666,14 +4666,14 @@
       "科学史",
       "英国天文学"
     ],
-    "pages": 167,
+    "pages": 168,
     "cjk_chars": 166233,
     "word_count": 179226,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-21",
     "compiled_at": "2026-12-21",
-    "pdf": "out/格林尼治皇家天文台 1881-1939（坟头草译）.pdf"
+    "pdf": "out/格林尼治皇家天文台 1881–1939：变动世界中的天文学、天文学家与遗产（坟头草译）.pdf"
   },
   "forestentomology": {
     "schema": 1,
@@ -4767,7 +4767,7 @@
       "深度学习",
       "推断算法"
     ],
-    "pages": 140,
+    "pages": 139,
     "cjk_chars": 108775,
     "word_count": 119663,
     "format": "A4 PDF",
@@ -4809,14 +4809,14 @@
       "强化学习",
       "优化控制"
     ],
-    "pages": 286,
+    "pages": 287,
     "cjk_chars": 176513,
     "word_count": 188777,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/欠驱动机器人（坟头草译）.pdf"
+    "pdf": "out/欠驱动机器人：行走、奔跑、游泳、飞行与操作算法（坟头草译）.pdf"
   },
   "sharingeconomyeurope": {
     "schema": 1,
@@ -4961,14 +4961,14 @@
       "匈牙利",
       "波兰"
     ],
-    "pages": 138,
+    "pages": 139,
     "cjk_chars": 146694,
     "word_count": 22909,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
     "compiled_at": "2026-12-22",
-    "pdf": "out/民粹主义与反垄断：民粹政府对竞争法体系的影响（坟头草译）.pdf"
+    "pdf": "out/民粹主义与反垄断（坟头草译）.pdf"
   },
   "climatechange": {
     "schema": 1,
@@ -5007,7 +5007,7 @@
       "古气候",
       "气候模型"
     ],
-    "pages": 293,
+    "pages": 294,
     "cjk_chars": 248010,
     "word_count": 272442,
     "format": "A4 PDF",
@@ -5054,7 +5054,7 @@
       "谱方法",
       "大气环流模式"
     ],
-    "pages": 113,
+    "pages": 110,
     "cjk_chars": 40725,
     "word_count": 43152,
     "format": "A4 PDF",
@@ -5150,7 +5150,7 @@
       "径流",
       "水资源"
     ],
-    "pages": 172,
+    "pages": 173,
     "pdf": "out/水文学导论（坟头草译）.pdf",
     "cjk_chars": 86555,
     "word_count": 90070
@@ -5193,7 +5193,7 @@
       "生态系统",
       "生物多样性"
     ],
-    "pages": 502,
+    "pages": 506,
     "cjk_chars": 300388,
     "word_count": 417364,
     "format": "A4 PDF",
@@ -5332,7 +5332,7 @@
       "海洋环境管理",
       "国际海洋法规"
     ],
-    "pages": 339,
+    "pages": 360,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -5382,7 +5382,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/深度学习理论原理（坟头草译）.pdf"
+    "pdf": "out/深度学习理论原理：理解神经网络的有效理论进路（坟头草译）.pdf"
   },
   "thermochem": {
     "schema": 1,
@@ -5417,7 +5417,7 @@
       "电解质溶液",
       "原电池"
     ],
-    "pages": 320,
+    "pages": 321,
     "cjk_chars": 232821,
     "word_count": 252594,
     "format": "A4 PDF",
@@ -5466,7 +5466,7 @@
       "反应显微镜",
       "科学史"
     ],
-    "pages": 409,
+    "pages": 410,
     "cjk_chars": 295691,
     "word_count": 336607,
     "format": "A4 PDF",
@@ -5598,7 +5598,7 @@
       "非线性声学",
       "开放获取教材"
     ],
-    "pages": 644,
+    "pages": 647,
     "cjk_chars": 420000,
     "word_count": 450000,
     "format": "A4 PDF",
@@ -5697,7 +5697,7 @@
       "健康差异",
       "纵向研究"
     ],
-    "pages": 442,
+    "pages": 445,
     "cjk_chars": 361768,
     "word_count": 479696,
     "format": "A4 PDF",
@@ -5742,7 +5742,7 @@
       "标度理论",
       "临界现象"
     ],
-    "pages": 165,
+    "pages": 167,
     "cjk_chars": 59784,
     "word_count": 66131,
     "format": "A4 PDF",
@@ -5786,7 +5786,7 @@
       "龙格-库塔法",
       "科学计算"
     ],
-    "pages": 92,
+    "pages": 93,
     "cjk_chars": 41228,
     "word_count": 47293,
     "format": "A4 PDF",
@@ -5832,7 +5832,7 @@
       "元回归",
       "循证研究"
     ],
-    "pages": 314,
+    "pages": 303,
     "cjk_chars": 202078,
     "word_count": 223965,
     "format": "A4 PDF",
@@ -5881,7 +5881,7 @@
       "噪声耦合",
       "趋肤效应"
     ],
-    "pages": 253,
+    "pages": 251,
     "cjk_chars": 94807,
     "word_count": 122000,
     "format": "A4 PDF",
@@ -5969,7 +5969,7 @@
       "生成语法",
       "句法—语义接口"
     ],
-    "pages": 152,
+    "pages": 153,
     "cjk_chars": 78648,
     "word_count": 99954,
     "format": "A4 PDF",
@@ -6019,7 +6019,7 @@
       "社会剧",
       "角色理论"
     ],
-    "pages": 245,
+    "pages": 247,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -6113,7 +6113,7 @@
       "运动系统",
       "神经内分泌"
     ],
-    "pages": 296,
+    "pages": 295,
     "cjk_chars": 183672,
     "word_count": 187865,
     "format": "A4 PDF",
@@ -6211,7 +6211,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
-    "pdf": "out/科学期刊史：皇家学会的出版事业 1665-2015（坟头草译）.pdf"
+    "pdf": "out/科学期刊史：皇家学会的出版事业 1665—2015（坟头草译）.pdf"
   },
   "positivepsychologyreligion": {
     "schema": 1,
@@ -6249,7 +6249,7 @@
       "心理健康",
       "文化差异"
     ],
-    "pages": 272,
+    "pages": 279,
     "cjk_chars": 257319,
     "word_count": 314620,
     "format": "A4 PDF",
@@ -6300,7 +6300,7 @@
       "老龄化",
       "即时通信"
     ],
-    "pages": 132,
+    "pages": 127,
     "cjk_chars": 127450,
     "word_count": 143169,
     "format": "A4 PDF",
@@ -6394,7 +6394,7 @@
       "地统计学",
       "空间回归"
     ],
-    "pages": 197,
+    "pages": 202,
     "cjk_chars": 78935,
     "word_count": 109440,
     "format": "A4 PDF",
@@ -6440,7 +6440,7 @@
       "阿尔茨海默病",
       "神经科学"
     ],
-    "pages": 69,
+    "pages": 70,
     "cjk_chars": 47337,
     "word_count": 68353,
     "format": "A4 PDF",
@@ -6488,7 +6488,7 @@
       "束流线",
       "数值模拟"
     ],
-    "pages": 578,
+    "pages": 572,
     "cjk_chars": 172249,
     "word_count": 194277,
     "format": "A4 PDF",
@@ -6534,7 +6534,7 @@
       "深度学习",
       "保险定价"
     ],
-    "pages": 376,
+    "pages": 378,
     "cjk_chars": 209795,
     "word_count": 232344,
     "format": "A4 PDF",
@@ -6626,7 +6626,7 @@
       "光学显微",
       "波带片"
     ],
-    "pages": 386,
+    "pages": 387,
     "cjk_chars": 201048,
     "word_count": 201048,
     "format": "PDF",
@@ -6671,7 +6671,7 @@
       "细胞周期",
       "生物学教材"
     ],
-    "pages": 401,
+    "pages": 403,
     "cjk_chars": 239827,
     "word_count": 266764,
     "format": "A4 PDF",
@@ -6715,7 +6715,7 @@
       "微生物学",
       "系统发育"
     ],
-    "pages": 151,
+    "pages": 148,
     "cjk_chars": 146962,
     "word_count": 170305,
     "format": "A4 PDF",
@@ -6762,7 +6762,7 @@
       "金属稳定同位素",
       "矿产勘查"
     ],
-    "pages": 379,
+    "pages": 380,
     "cjk_chars": 266593,
     "word_count": 345205,
     "format": "A4 PDF",
@@ -6869,7 +6869,7 @@
     "publication_date": "2026-12-22",
     "compiled_at": "2026-12-22",
     "pdf": "out/绵羊兽医实践（坟头草译）.pdf",
-    "pages": 377,
+    "pages": 378,
     "cjk_chars": 391972,
     "word_count": 425990
   },
@@ -6915,14 +6915,14 @@
       "X86-64",
       "ARM"
     ],
-    "pages": 132,
+    "pages": 131,
     "cjk_chars": 77475,
     "word_count": 87544,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
     "compiled_at": "2026-12-22",
-    "pdf": "out/编译器与语言设计导论（坟头草译）.pdf"
+    "pdf": "out/编译器与语言设计导论（第二版）（坟头草译）.pdf"
   },
   "eftbrokensymmetry": {
     "schema": 1,
@@ -7006,7 +7006,7 @@
       "执行器限幅",
       "Simulink"
     ],
-    "pages": 119,
+    "pages": 122,
     "cjk_chars": 75553,
     "word_count": 82123,
     "format": "A4 PDF",
@@ -7102,7 +7102,7 @@
       "档案",
       "纪录片"
     ],
-    "pages": 245,
+    "pages": 246,
     "cjk_chars": 161753,
     "word_count": 161753,
     "format": "PDF",
@@ -7146,7 +7146,7 @@
       "类比推理",
       "问题求解"
     ],
-    "pages": 113,
+    "pages": 112,
     "cjk_chars": 47154,
     "word_count": 48963,
     "format": "A4 PDF",
@@ -7195,7 +7195,7 @@
       "剂量补偿",
       "癌症表观遗传学"
     ],
-    "pages": 168,
+    "pages": 167,
     "cjk_chars": 113543,
     "word_count": 128282,
     "format": "A4 PDF",
@@ -7244,7 +7244,7 @@
       "组合优化",
       "工业应用"
     ],
-    "pages": 223,
+    "pages": 224,
     "cjk_chars": 171042,
     "word_count": 198910,
     "format": "A4 PDF",
@@ -7288,7 +7288,7 @@
       "知识产权",
       "人工智能法"
     ],
-    "pages": 159,
+    "pages": 157,
     "cjk_chars": 167803,
     "word_count": 173934,
     "format": "A4 PDF",
@@ -7332,7 +7332,7 @@
       "神经建模",
       "生物医学工程"
     ],
-    "pages": 69,
+    "pages": 71,
     "cjk_chars": 37767,
     "word_count": 45649,
     "format": "A4 PDF",
@@ -7378,14 +7378,14 @@
       "执行功能",
       "语言"
     ],
-    "pages": 165,
+    "pages": 161,
     "cjk_chars": 124178,
     "word_count": 131072,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/计算认知神经科学（坟头草译）.pdf"
+    "pdf": "out/计算认知神经科学（第五版）（坟头草译）.pdf"
   },
   "zkproofs": {
     "schema": 1,
@@ -7470,7 +7470,7 @@
       "语言类型学",
       "计算语言学"
     ],
-    "pages": 1020,
+    "pages": 1029,
     "cjk_chars": 760421,
     "word_count": 966847,
     "format": "A4 PDF",
@@ -7515,7 +7515,7 @@
       "逆向工程",
       "心智"
     ],
-    "pages": 440,
+    "pages": 438,
     "cjk_chars": 398551,
     "word_count": 434201,
     "format": "A4 PDF",
@@ -7609,7 +7609,7 @@
       "心理健康",
       "运动损伤康复"
     ],
-    "pages": 301,
+    "pages": 300,
     "cjk_chars": 323823,
     "word_count": 552281,
     "format": "A4 PDF",
@@ -7653,7 +7653,7 @@
       "亲缘选择",
       "最优化模型"
     ],
-    "pages": 106,
+    "pages": 103,
     "cjk_chars": 58853,
     "word_count": 63206,
     "format": "A4 PDF",
@@ -7702,7 +7702,7 @@
       "噪声影响",
       "动物行为"
     ],
-    "pages": 448,
+    "pages": 476,
     "cjk_chars": 292308,
     "word_count": 336451,
     "format": "A4 PDF",
@@ -7750,14 +7750,14 @@
       "操作语义",
       "函数式编程"
     ],
-    "pages": 149,
+    "pages": 148,
     "cjk_chars": 63044,
     "word_count": 79034,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/逻辑验证指南（坟头草译）.pdf"
+    "pdf": "out/逻辑验证指南（2026 桌面版）（坟头草译）.pdf"
   },
   "allocationmicro": {
     "schema": 1,
@@ -7888,7 +7888,7 @@
       "规范理论",
       "费曼积分"
     ],
-    "pages": 177,
+    "pages": 178,
     "cjk_chars": 86574,
     "word_count": 92826,
     "format": "A4 PDF",
@@ -7931,7 +7931,7 @@
       "哈密顿量模拟",
       "绝热计算"
     ],
-    "pages": 151,
+    "pages": 150,
     "cjk_chars": 83612,
     "word_count": 87786,
     "format": "A4 PDF",
@@ -7973,7 +7973,7 @@
       "量子信息",
       "计算复杂性理论"
     ],
-    "pages": 163,
+    "pages": 164,
     "cjk_chars": 129334,
     "word_count": 137678,
     "format": "A4 PDF",
@@ -8019,7 +8019,7 @@
       "晶界滑动",
       "蠕变疲劳"
     ],
-    "pages": 214,
+    "pages": 215,
     "cjk_chars": 106736,
     "word_count": 122580,
     "format": "A4 PDF",
@@ -8073,7 +8073,7 @@
       "媒体所有权",
       "数字媒体"
     ],
-    "pages": 169,
+    "pages": 170,
     "cjk_chars": 174948,
     "word_count": 193500,
     "format": "A4 PDF",
@@ -8123,7 +8123,7 @@
       "形状分析",
       "类型推断"
     ],
-    "pages": 165,
+    "pages": 166,
     "cjk_chars": 131352,
     "word_count": 137673,
     "format": "A4 PDF",
@@ -8166,7 +8166,7 @@
       "程序验证",
       "编译优化"
     ],
-    "pages": 130,
+    "pages": 131,
     "cjk_chars": 71167,
     "word_count": 78891,
     "format": "A4 PDF",
@@ -8217,7 +8217,7 @@
       "实验设计",
       "研究质量"
     ],
-    "pages": 232,
+    "pages": 233,
     "cjk_chars": 220631,
     "word_count": 255439,
     "format": "A4 PDF",
@@ -8359,7 +8359,7 @@
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/非线性声学（坟头草译）.pdf"
+    "pdf": "out/非线性声学（第三版）（坟头草译）.pdf"
   },
   "convexoptimizationml": {
     "schema": 1,
@@ -8446,7 +8446,7 @@
       "SYCL",
       "高性能计算"
     ],
-    "pages": 388,
+    "pages": 389,
     "format": "A4 PDF",
     "edition_note": "中文全译本，依据 2026 年持续更新版译出",
     "publication_date": "2026-12-22",
@@ -8493,7 +8493,7 @@
       "公司治理",
       "风险管理"
     ],
-    "pages": 356,
+    "pages": 360,
     "cjk_chars": 308540,
     "word_count": 321618,
     "format": "A4 PDF",
@@ -8586,14 +8586,14 @@
       "实验心理学",
       "音乐治疗"
     ],
-    "pages": 168,
+    "pages": 177,
     "cjk_chars": 147366,
     "word_count": 176140,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-20",
     "compiled_at": "2026-12-20",
-    "pdf": "out/音乐体验与技能的心理视角（坟头草译）.pdf"
+    "pdf": "out/音乐体验与技能的心理视角：西巴尔干与西欧研究（坟头草译）.pdf"
   },
   "originsmusicality": {
     "schema": 1,
@@ -8632,7 +8632,7 @@
       "音乐神经科学",
       "民族音乐学"
     ],
-    "pages": 207,
+    "pages": 221,
     "cjk_chars": 170620,
     "word_count": 157774,
     "format": "A4 PDF",
@@ -8680,7 +8680,7 @@
       "学业成就",
       "社会凝聚力"
     ],
-    "pages": 339,
+    "pages": 335,
     "cjk_chars": 333624,
     "word_count": 412061,
     "format": "A4 PDF",
@@ -8774,7 +8774,7 @@
       "价值链",
       "公共政策"
     ],
-    "pages": 219,
+    "pages": 222,
     "cjk_chars": 247557,
     "word_count": 249458,
     "format": "A4 PDF",
@@ -8830,7 +8830,7 @@
       "主动系统",
       "3D 伺服压力机"
     ],
-    "pages": 315,
+    "pages": 314,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-22",
@@ -8878,14 +8878,14 @@
       "货币政策",
       "动态随机一般均衡"
     ],
-    "pages": 260,
+    "pages": 257,
     "cjk_chars": 196101,
     "word_count": 204006,
     "format": "A4 PDF",
     "edition_note": "中文全译本",
     "publication_date": "2026-12-19",
     "compiled_at": "2026-12-19",
-    "pdf": "out/高级宏观经济学（坟头草译）.pdf"
+    "pdf": "out/高级宏观经济学：简明指南（坟头草译）.pdf"
   },
   "advanceddataanalysis": {
     "schema": 1,
@@ -8920,7 +8920,7 @@
       "密度估计",
       "机器学习"
     ],
-    "pages": 622,
+    "pages": 609,
     "cjk_chars": 345072,
     "word_count": 386572,
     "format": "A4 PDF",

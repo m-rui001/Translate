@@ -16,7 +16,7 @@
 // 画布尺寸按原图比例：744 : 705，宽 18 cm
 #let u = 18 / 744
 #set page(width: 18cm, height: 705 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 7pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 4.64pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -270,9 +270,9 @@
   lbl(670, 305, 26, [6b])
   bottle(643, 436, 697, 521, 465, c-red)
   lbl(669, 489, 26, [6c])
-  lbl(675, 184, 22, [org. phase])
-  lbl(672, 363, 22, [aq. phase])
-  lbl(671, 542, 22, [tracer])
+  lbl(675, 184, 22, [有机相])
+  lbl(672, 363, 22, [水相])
+  lbl(671, 542, 22, [示踪剂])
 
   // -------------------------------------------------------------------
   // 5. 底部数据采集盒 7、计算机 PC 与虚线信号线

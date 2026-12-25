@@ -101,7 +101,8 @@ $ mat(
   a_11+b_11 sqrt(2), a_12+b_12 sqrt(2), a_13+b_13 sqrt(2);
   a_21+b_21 sqrt(2), a_22+b_22 sqrt(2), a_23+b_23 sqrt(2);
   a_31+b_31 sqrt(2), a_32+b_32 sqrt(2), a_33+b_33 sqrt(2)
-) attach(mapsto, t: T) 1/sqrt(2) mat(
+) attach(mapsto, t: T) \
+1/sqrt(2) mat(
   1, -1, 0;
   1, 1, 0;
   0, 0, sqrt(2)

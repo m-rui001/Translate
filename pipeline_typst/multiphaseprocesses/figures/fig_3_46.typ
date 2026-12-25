@@ -183,15 +183,15 @@
   A(cx, cy - 21, [H], size: 7.5pt)
 }
 
-// 酰基链（Rh 上方，含 C=O）：kind = "n" 直链 / "iso" 支链
+// 酰基链（Rh 上方，含 C=O）：kind = "n" 直链 / "异构" 支链
 // 酰基配体（typed-smiles 绘制）
 #let acyl(cx, cy, kind: "n") = {
   if kind == "n" { mol-acyl-n(cx, cy) } else { mol-acyl-iso(cx, cy) }
 }
 
-// 烷基配体（typed-smiles 绘制）：kind = "n" / "iso" / "3c"
+// 烷基配体（typed-smiles 绘制）：kind = "n" / "异构" / "3c"
 #let alkyl(cx, cy, kind: "n") = {
-  if kind == "n" { mol-alkyl-n(cx, cy) } else if kind == "iso" { mol-alkyl-iso(cx, cy) } else { mol-alkyl-3(cx, cy) }
+  if kind == "n" { mol-alkyl-n(cx, cy) } else if kind == "异构" { mol-alkyl-iso(cx, cy) } else { mol-alkyl-3(cx, cy) }
 }
 
 // 中心铑原子
@@ -233,7 +233,7 @@
 // Rh(P∩P)(CO)(alkyl) 型（4n / 4i / 3n / 3i：含右侧 CO）
 #let complex-4(cx, cy, kind: "n") = {
   pp(cx, cy)
-  if kind == "n" { mol-alkyl-n(cx, cy) } else if kind == "iso" { mol-alkyl-iso(cx, cy) } else { mol-alkyl-3(cx, cy) }
+  if kind == "n" { mol-alkyl-n(cx, cy) } else if kind == "异构" { mol-alkyl-iso(cx, cy) } else { mol-alkyl-3(cx, cy) }
   co-r(cx, cy)
   co-d(cx, cy)
 }
@@ -325,8 +325,8 @@
   // ===================================================================
   // 顶部：催化剂预平衡
   // ===================================================================
-  A(14, 31, [Catalyst], size: 11pt, weight: "bold", anchor: "west")
-  A(14, 52, [pre-equilibrium], size: 11pt, weight: "bold", anchor: "west")
+  A(14, 31, [催化剂], size: 11pt, weight: "bold", anchor: "west")
+  A(14, 52, [预平衡], size: 11pt, weight: "bold", anchor: "west")
 
   // --- PC1：Rh(acac)(CO)2 ---
   A(18, 128, [PC1], size: 7.5pt, weight: "bold")
@@ -380,7 +380,7 @@
   A(660, 235, [H#sub[2]], size: 7.5pt)
 
   // --- Dimer：Rh2(CO)6(μ-CO)2 ---
-  A(874, 128, [Dimer], size: 7.5pt, weight: "bold")
+  A(874, 128, [二聚体], size: 7.5pt, weight: "bold")
   rh(856, 187)
   rh(892, 187)
   L(866, 187, 882, 187, w: 2.2)
@@ -426,8 +426,8 @@
   )
 
   // --- 左侧竖排标题：Catalytic cycle ---
-  A(14, 426, [Catalytic], size: 11pt, weight: "bold", anchor: "west")
-  A(14, 450, [cycle], size: 11pt, weight: "bold", anchor: "west")
+  A(14, 426, [催化], size: 11pt, weight: "bold", anchor: "west")
+  A(14, 450, [循环], size: 11pt, weight: "bold", anchor: "west")
 
   // ===================================================================
   // 配体缩写框（右侧）
@@ -438,7 +438,7 @@
     fill: none,
     stroke: stroke(paint: ink, thickness: lw(1.8), dash: (lw(9), lw(7))),
   )
-  A(928, 306, [Ligand abbreviations], size: 11pt, weight: "bold")
+  A(928, 306, [配体缩写], size: 11pt, weight: "bold")
   A(818, 360, [P∩P =], size: 9pt, anchor: "west")
   // BiPhePhos 骨架（手绘）：中心联苯带 2×OMe、2×tBu、2×O-P，
   // 每个 P 再与一个联苯-2,2'-二酚形成七元 O-P-O 螯合环
@@ -467,7 +467,7 @@
   )
   // n-醛：H-C(=O)-CH2-CH2-CH2-R（typed-smiles）
   mol("{H}C(=O)CCC{R}", 411, 485, fs: 7pt)
-  A(420, 518, [n-aldeyhde], size: 9.5pt)
+  A(420, 518, [正醛], size: 9.5pt)
 
   // --- iso-aldehyde 框（灰色） ---
   draw.rect(
@@ -478,10 +478,10 @@
   )
   // iso-醛：H-C(=O)-CH(CH3)-CH2-R（typed-smiles）
   mol("{H}C(=O)C(C)C{R}", 553, 483, fs: 7pt)
-  A(561, 518, [iso-aldeyhde], size: 9.5pt)
+  A(561, 518, [异醛], size: 9.5pt)
 
   // --- 6i ---
-  complex-6(738, 566, kind: "iso")
+  complex-6(738, 566, kind: "异构")
   A(790, 588, [6i], size: 7.5pt, weight: "bold")
   A(658, 566, [isoHYFO], size: 7.5pt, fill: dgray, weight: "bold")
 
@@ -492,9 +492,9 @@
   A(186, 746, [5n], size: 7.5pt, weight: "bold")
 
   // --- 5iCO / 5i ---
-  complex-5co(952, 712, kind: "iso")
+  complex-5co(952, 712, kind: "异构")
   A(985, 748, [5iCO], size: 7.5pt, weight: "bold")
-  complex-5(752, 712, kind: "iso")
+  complex-5(752, 712, kind: "异构")
   A(800, 746, [5i], size: 7.5pt, weight: "bold")
 
   // --- 7n ---
@@ -504,13 +504,13 @@
   // --- 4n / 4i ---
   complex-4(245, 820, kind: "n")
   A(220, 872, [4n], size: 7.5pt, weight: "bold")
-  complex-4(768, 820, kind: "iso")
+  complex-4(768, 820, kind: "异构")
   A(795, 868, [4i], size: 7.5pt, weight: "bold")
 
   // --- 3n / 3i ---
   complex-4(400, 822, kind: "n")
   A(428, 874, [3n], size: 7.5pt, weight: "bold")
-  complex-4(588, 822, kind: "iso")
+  complex-4(588, 822, kind: "异构")
   A(588, 872, [3i], size: 7.5pt, weight: "bold")
 
   // --- 1：Rh(P∩P)(H)(CO) ---
@@ -547,20 +547,20 @@
   draw.rect(P(373, 620), P(444, 668), radius: 8 * u, fill: none, stroke: stroke(paint: orange, thickness: lw(1.8)))
   // 烷烃：CH3-CH2-CH2-R（typed-smiles）
   mol("CCC{R}", 389, 641, fs: 7pt)
-  A(408, 658, [alkane], size: 7.5pt)
+  A(408, 658, [烷烃], size: 7.5pt)
   A(364, 690, [HYD], size: 7.5pt, fill: orange, weight: "bold")
 
   // 1-alkene 框（灰）
   draw.rect(P(518, 688), P(593, 737), radius: 6 * u, fill: none, stroke: stroke(paint: gray, thickness: lw(1.6)))
   // 1-烯烃：CH2=CH-CH2-R（typed-smiles）
   mol("C=CC{R}", 547, 706, fs: 7pt)
-  A(555, 724, [1-alkene], size: 8.5pt)
+  A(555, 724, [1-烯烃], size: 8.5pt)
 
   // 2-alkene 框（红）
   draw.rect(P(534, 629), P(608, 677), radius: 8 * u, fill: none, stroke: stroke(paint: red, thickness: lw(1.8)))
   // 2-烯烃：CH3-CH=CH-R（波浪键连 R，typed-smiles）
   mol("CC=C!s{R}", 555, 646, fs: 7pt)
-  A(571, 663, [2-alkene], size: 8.5pt)
+  A(571, 663, [2-烯烃], size: 8.5pt)
   A(598, 707, [ISO], size: 7.5pt, fill: red, weight: "bold")
 
   // pathway 小标记（与原图图例一致）

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《新事狂》中文版
 // Neomania: How Our Obsession With Innovation is Failing Science, and How to Restore Trust
 // Krist Vaesen, Open Book Publishers, 2026 (CC BY-NC 4.0)

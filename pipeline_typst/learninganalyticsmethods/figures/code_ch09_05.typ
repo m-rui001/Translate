@@ -1,0 +1,11 @@
+// 原图：code/ch09_05.png（798×177px）。R 代码/输出截图重绘为矢量文本，逐行人工录入。
+// 代码行配色沿用原图（正文 #003a4f、函数 #4658ab、字符串 #20784d、数字 #ac0000、注释 #5e5e5e）；输出行为黑色。
+#set page(width: 287.28pt, height: 63.72pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 6.45pt)
+#place(top + left, dx: 1.80pt, dy: 0.18pt)[#box[#text(font: "Courier New", fill: black, "# select the variables to be analyzed")]]
+#place(top + left, dx: 1.80pt, dy: 9.54pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "vars")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#4658ab"), "c")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#20784d"), "\"PRE_ENG_COND\"")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#20784d"), "\"PRE_ENG_COGN\"")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#20784d"), "\"PRE_ENG_EMOC\"")#text(fill: rgb("#003a4f"), ")")]]]
+#place(top + left, dx: 1.80pt, dy: 19.62pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "x")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#4658ab"), "select")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "data")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#4658ab"), "all_of")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "vars")#text(fill: rgb("#003a4f"), ")) |>")]]]
+#place(top + left, dx: 10.80pt, dy: 29.34pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "as_tibble")#text(fill: rgb("#003a4f"), "() |>")]]]
+#place(top + left, dx: 10.80pt, dy: 39.42pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "rename")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#20784d"), "\"BehvEngmnt\"")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"PRE_ENG_COND\"")#text(fill: rgb("#003a4f"), ",  ")#text(fill: rgb("#5e5e5e"), "# Behavioral engagement")]]]
+#place(top + left, dx: 42.48pt, dy: 50.22pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#20784d"), "\"CognEngmnt\"")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"PRE_ENG_COGN\"")#text(fill: rgb("#003a4f"), ",  ")#text(fill: rgb("#5e5e5e"), "# Cognitive engagement")]]]
+#place(top + left, dx: 42.48pt, dy: 59.22pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#20784d"), "\"EmotEngmnt\"")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"PRE_ENG_EMOC\"")#text(fill: rgb("#003a4f"), ") ")#text(fill: rgb("#5e5e5e"), "# Emotional engagement")]]]

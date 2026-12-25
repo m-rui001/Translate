@@ -258,8 +258,8 @@
 
 // ---------- 参考文献 ----------
 #let ref-entry(body) = {
-  block(above: 0.18em, below: 0.18em, width: 100%)[
-    #set par(first-line-indent: 0pt, hanging-indent: 1.5em, justify: true, leading: 0.74em, spacing: 0.2em)
+  block(above: 1.0em, below: 0.9em, width: 100%)[
+    #set par(first-line-indent: 0pt, hanging-indent: 1.5em, justify: true, leading: 0.82em, spacing: 0.2em)
     #set text(size: 9.1pt)
     #body
   ]
@@ -300,15 +300,15 @@
     #set par(first-line-indent: 0pt)
     #text(size: 19.5pt, fill: accent, it)
   ]
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.58em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent2, it)
   ]
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.3pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.5pt, fill: luma(45), it)
   ]

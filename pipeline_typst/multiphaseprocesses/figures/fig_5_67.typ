@@ -16,7 +16,7 @@
 // 画布尺寸按原图比例：910 : 508，宽 24 cm
 #let u = 24 / 910
 #set page(width: 24cm, height: 508 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 17.2pt, fill: rgb("#221F20"), lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 10.74pt, fill: rgb("#221F20"), lang: "zh", region: "cn")
 #set math.equation(numbering: none)
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
@@ -81,17 +81,17 @@
   gray-box(316, 373, 595, 494) // 下：Process
 
   // 框内文字（均居中排布）
-  draw.content(P(456, 73.5 - 15), text[Compute bias- and], anchor: "center")
-  draw.content(P(456, 73.5 + 15), text[gradient-modifiers], anchor: "center")
+  draw.content(P(456, 73.5 - 15), text[计算偏差-和], anchor: "center")
+  draw.content(P(456, 73.5 + 15), text[梯度调节剂], anchor: "center")
 
-  draw.content(P(151.5, 252 - 14), text[Steady-state identification], anchor: "center")
-  draw.content(P(151.5, 252 + 14), text[and Data reconciliation], anchor: "center")
+  draw.content(P(151.5, 252 - 14), text[稳态识别], anchor: "center")
+  draw.content(P(151.5, 252 + 14), text[和数据调和], anchor: "center")
 
-  draw.content(P(757, 252 - 30), text[Formulate and solve], anchor: "center")
-  draw.content(P(757, 252), text[modifier adaption], anchor: "center")
-  draw.content(P(757, 252 + 29), text[problem], anchor: "center")
+  draw.content(P(757, 252 - 30), text[建模和求解], anchor: "center")
+  draw.content(P(757, 252), text[修正项适配], anchor: "center")
+  draw.content(P(757, 252 + 29), text[问题], anchor: "center")
 
-  draw.content(P(455.5, 433.5), text[Process], anchor: "center")
+  draw.content(P(455.5, 433.5), text[工艺], anchor: "center")
 
   // --- 回路连线（逆时针/顺时针绕行，箭头指向下一环节） ---
   // 左上支路：左侧框顶 → 上框左侧（y_p^k）
@@ -110,12 +110,12 @@
   // y_p^k：位于左上支路上方
   // （原图希腊字母与上下标为正体，变量 y、u 为斜体）
   // （原图中变量为斜体，上下标为正体无衬线；故上下标用引号字符串按正文字体排）
-  draw.content(P(258, 61), text(size: 20pt, $y_("p")^("k")$), anchor: "center")
+  draw.content(P(258, 61), text(size: 12.48pt, $y_("p")^("k")$), anchor: "center")
   // ε_J, ε_G（右上支路上方）与 ψ_J^k, ψ_G^k（右上支路下方）
-  draw.content(P(676, 59), text(size: 20pt, $epsilon_("J"), epsilon_("G")$), anchor: "center")
-  draw.content(P(684, 96), text(size: 20pt, $psi_("J")^("k"), psi_("G")^("k")$), anchor: "center")
+  draw.content(P(676, 59), text(size: 12.48pt, $epsilon_("J"), epsilon_("G")$), anchor: "center")
+  draw.content(P(684, 96), text(size: 12.48pt, $psi_("J")^("k"), psi_("G")^("k")$), anchor: "center")
   // u^{k+1}：右侧竖直支路右方
-  draw.content(P(774, 332), text(size: 20pt, $u^("k+1")$), anchor: "west")
+  draw.content(P(774, 332), text(size: 12.48pt, $u^("k+1")$), anchor: "west")
   // u^k：右下水平支路上方（箭头右侧）
-  draw.content(P(611, 414), text(size: 20pt, $u^("k")$), anchor: "west")
+  draw.content(P(611, 414), text(size: 12.48pt, $u^("k")$), anchor: "west")
 })

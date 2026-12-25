@@ -6,8 +6,8 @@
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch12/BuildWall.png", height: 6cm),
-    image("../figures/ch12/EWall.png", width: 100%)))
+    image("../figures/ch12/BuildWall.svg", height: 6cm),
+    image("../figures/ch12/EWall.svg", width: 100%)))
 ]
 
 
@@ -25,7 +25,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-overfitting-1-1.png", width: 40%))
+  #align(center, image("../figures/ch12/fig-overfitting-1-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.1　一个#strong[过拟合];的例子：在 $( x \, y )$ 平面（黑色点）的数据上拟合了两条回归线。我们可以把这样一条线看作一条规则：给定一个 $x$ 值，预测相应的 $y$ 值。两条线都是光滑的，但它们的拟合差异在于所谓的#strong[带宽];，直观上可以理解为线的“刚度”。蓝线似乎过于热衷于追随数据中的微小波动，而橙线则抓住了总体趋势，但细节较少。描述蓝线所需的有效参数个数远高于橙线。此外，如果我们再获得一些新数据，蓝线在对新数据建模时很可能比橙线做得#strong[更差];。我们将在本章后面把训练误差和测试集误差这些概念形式化。虽然这里以直线拟合为例，但这一概念更普遍地适用于各种预测模型。]]
 ]
@@ -63,7 +63,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fourquad.png", height: 13cm))
+  #align(center, image("../figures/ch12/fourquad.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.2　在监督学习中，我们赋予变量两种不同的角色：解释变量 $X$ 和响应变量 $Y$。此外还有两组不同的观测：训练集 $X_ell$ 和 $Y_ell$，以及测试集 $X_v$ 和 $Y_v$。（下标对应这两组集合的另外两种叫法：“学习集”和“验证集”。）]]
 ]
@@ -114,7 +114,7 @@ ggplot(melt(diabetes, id.vars = "group"), aes(x = value, col = group)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-ldagroups-1-1.png", height: 10cm))
+  #align(center, image("../figures/ch12/fig-ldagroups-1-1.svg", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.3　从一维分布中我们已经可以看出，某些单个变量有可能预测患者更可能属于哪一组。我们的目标是将多个变量结合起来，以改进这类一维预测模型。]]
 ]
@@ -139,7 +139,7 @@ ggplot(melt(diabetes, id.vars = "group"), aes(x = value, col = group)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/Neumann2010Fig1b_web.jpg", height: 13cm))
+  #align(center, image("../figures/ch12/Neumann2010Fig1b_web.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.4　数据是来自延时影片的$2 times 10^9$细胞核图像。对图像进行分割以识别细胞核，并为每个细胞核计算数值特征，包括大小、形状、亮度，以及许多其他或多或少抽象的、对像素强度联合分布的定量概括。基于这些特征，细胞被划分为 16 个不同的细胞核形态类别，对应条形图中的各行。每个类别的代表性图像以黑白形式显示在中间一列。各类别的频率（非常不均衡）由条形的长度表示。]]
 ]
@@ -172,7 +172,7 @@ ggdb
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-scatterdiabetes-1-1.png", width: 52%))
+  #align(center, image("../figures/ch12/fig-scatterdiabetes-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.5　#raw("diabetes"); 数据中两个变量的散点图。每个点代表一个样本，颜色表示 #raw("group"); 变量中编码的糖尿病类型。]]
 ]
@@ -321,7 +321,7 @@ ggdb + geom_raster(aes(fill = ghat),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-modeldiabetes-1-1.png", width: 52%))
+  #align(center, image("../figures/ch12/fig-modeldiabetes-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.6　与图 12.5 相同，但显示了 LDA 模型的分类区域。三个椭圆代表各类的中心以及 LDA 模型的协方差矩阵；注意只有一个协方差矩阵，对三个类别都是相同的。因此三个类别对应的椭圆大小和方向也相同，只有中心位置不同。它们代表类别归属概率相等的等值线。]]
 ]
@@ -389,7 +389,7 @@ ggdb + geom_raster(aes(fill = ghat_up),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-diabetes-lda-uniform-prior-1-1.png", width: 72%))
+  #align(center, image("../figures/ch12/fig-diabetes-lda-uniform-prior-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.7　与图 12.6 相同，但使用了均匀的类别先验。]]
 ]
@@ -556,7 +556,7 @@ ggpairs(embryoCells, mapping = aes(col = Embryonic.day),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-HiiragiFourGenesPairs-1-1.png", width: 72%))
+  #align(center, image("../figures/ch12/fig-HiiragiFourGenesPairs-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.8　判别基因的表达值，颜色表示预测目标 Embryonic.day。]]
 ]
@@ -604,7 +604,7 @@ ggplot() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-edcontour-1-1.png", width: 62%))
+  #align(center, image("../figures/ch12/fig-edcontour-1-1.svg", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.9　Embryonic.day 的 LDA 分类区域。]]
 ]
@@ -660,7 +660,7 @@ lapply(seq_len(ncol(pairs)), function(i) {
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-qdamouse-1-1.png", width: 72%))
+  #align(center, image("../figures/ch12/fig-qdamouse-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.10　小鼠细胞数据的 QDA。图中展示了四个特征的所有两两散点图。在每个图中，另外两个特征均取中位数。]]
 ]
@@ -731,7 +731,7 @@ ggplot(mcl, aes(x = p, y = mcl)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-learnbyheart-1-1.png", width: 40%))
+  #align(center, image("../figures/ch12/fig-learnbyheart-1-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.11　应用于随机数据的 LDA 的错误分类率。在观测数 #raw("n"); 保持不变（为 20）的情况下，我们将特征数 #raw("p"); 从 2 一直增加到 21。当 #raw("p"); 接近 20 时，错误分类率几乎降为零。此时 LDA 模型变得过于复杂、参数过多，以至于能够把这些随机标签“背”下来。（当 #raw("p"); 进一步增大时，“性能”又会有所下降，这显然是由于此处所用 #raw("lda"); 实现的数值特性所致。）]]
 ]
@@ -791,7 +791,7 @@ ggplot(mcl, aes(x = p, y = value, col = variable)) + geom_line() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-mclcv-1-1.png", width: 52%))
+  #align(center, image("../figures/ch12/fig-mclcv-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.12　交叉验证：将 LDA 应用于随机数据，并在未用于学习的测试数据上评估时，错分率在 0.5 附近波动，与 #raw("p"); 无关。图中还显示了训练数据上的错分率，其表现与我们在图 12.11 中已经看到的情况类似。]]
 ]
@@ -842,7 +842,7 @@ ggplot(mcl, aes(x = p, y = value, col = variable)) + geom_line() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-curseofdim-1.png", width: 52%))
+  #align(center, image("../figures/ch12/fig-curseofdim-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.13　随着模型中纳入的特征数量增加，错分率起初会改善；而当我们开始纳入越来越多无关的特征时，错分率又会再次上升，因为我们是在拟合噪声。]]
 ]
@@ -850,7 +850,7 @@ ggplot(mcl, aes(x = p, y = value, col = variable)) + geom_line() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/BiasVarianceTradeoff.png", width: 72%))
+  #align(center, image("../figures/ch12/BiasVarianceTradeoff.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.14　图 12.13 的理想化版本，来自 #raw("Hastie et al. ( 2008 )");。机器学习中一个反复出现的目标，就是在方差与偏差的权衡中找到最佳平衡点。]]
 ]
@@ -883,7 +883,7 @@ ggplot(tibble(p = 1:400, sideLength = sideLength(p)),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-cursedimans1-1-1.png", width: 72%))
+  #align(center, image("../figures/ch12/fig-cursedimans1-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.15　在 100 万个均匀分布的点中，期望包含 10 个点的 $p$ 维超立方体的边长，作为维度 $p$ 的函数。当 $p = 1$ 时，这个边长相当小，即 $10 \/ 10^6 = 10^(- 5)$；而当 $p$ 较大时，它会趋近于 1，也就是说，与每个特征的取值范围相同。这意味着包含 10 个点的“局部邻域”所覆盖的数据范围几乎与整个数据集相同。]]
 ]
@@ -916,7 +916,7 @@ ggplot(aes(x = p, y =`V(shell)`)) + geom_line(col = "blue")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-cursedimans2-1-1.png", width: 72%))
+  #align(center, image("../figures/ch12/fig-cursedimans2-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.16　单位立方体总体积中位于其“外壳”内的比例（此处操作化定义为与表面距离小于 0.01 的那些点）随维数 $p$ 的变化。]]
 ]
@@ -951,7 +951,7 @@ ggplot(df, aes(x = log10(p), y = cv)) + geom_line(col = "orange") +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-cursedimans3-1-1.png", width: 72%))
+  #align(center, image("../figures/ch12/fig-cursedimans3-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.17　单位超立方体中随机选取的点之间距离的变异系数（CV）随维数的变化。随着维数增加，每个点与其他点的距离都差不多：距离之间几乎不再有变异。]]
 ]
@@ -1066,8 +1066,8 @@ $, text(size: 9pt)[(12.5)])]
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch12/TargetBias.png", height: 6cm),
-    image("../figures/ch12/TargetVariance.png", height: 6cm)))
+    image("../figures/ch12/TargetBias.svg", height: 6cm),
+    image("../figures/ch12/TargetVariance.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.18　在靶心图（a）中，估计值系统性地偏离目标，但偏离方式相当可重复。绿色线段表示偏差。在靶心图（b）中，估计值是无偏的，因为它们 centered 在正确的位置，但方差很大。我们之所以能区分这两种情形，是因为我们看到了多次射击的结果。如果只有一次射击且未命中靶心，我们就很难判断这是由偏差还是方差造成的。]]
 ]
@@ -1249,7 +1249,7 @@ ggplot(melt(Biobase::exprs(zellerNC)[c(510, 527), ]), aes(x = value)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-zellerHist-1-1.png", height: 9cm))
+  #align(center, image("../figures/ch12/fig-zellerHist-1-1.svg", height: 9cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.19　随机选取的两个特征的分布直方图。这些分布高度偏斜，含有大量零值，非零值则呈现一条细长的尾部。]]
 ]
@@ -1294,7 +1294,7 @@ plot(glmfit, col = RColorBrewer::brewer.pal(8, "Dark2"), lwd = sqrt(3), ylab = "
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-plotglmfit-1-1.png", width: 52%))
+  #align(center, image("../figures/ch12/fig-plotglmfit-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.20　#raw("glmfit"); 的正则化路径。]]
 ]
@@ -1328,7 +1328,7 @@ plot(cvglmfit)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-colonCV-1-1.png", width: 52%))
+  #align(center, image("../figures/ch12/fig-colonCV-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.21　#raw("cv.glmnet"); 的诊断图：图中展示的是交叉验证预测性能的度量——偏差（deviance），作为 $lambda$ 的函数。虚线竖线标出了 #raw("lambda.min"); 和 #raw("lambda.1se");。]]
 ]
@@ -1449,7 +1449,7 @@ cv.glmnet(x = t(asinh(Biobase::exprs(zellerNC))),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-colonCVTrsf-1-1.png", width: 72%))
+  #align(center, image("../figures/ch12/fig-colonCVTrsf-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.22　与图 12.21 类似，但对数据使用了 $upright("asinh")$ 变换。]]
 ]
@@ -1485,7 +1485,7 @@ plot(embryoCellsClassifier)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-mousecvglmfit-1-1.png", width: 52%))
+  #align(center, image("../figures/ch12/fig-mousecvglmfit-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.23　小鼠细胞数据中交叉验证误分类错误率随惩罚参数的变化。]]
 ]
@@ -1513,7 +1513,7 @@ ggplot(mouse_de, aes(x = p.value)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-mousecellsrowttst-1-1.png", width: 72%))
+  #align(center, image("../figures/ch12/fig-mousecellsrowttst-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.24　E3.25 细胞中各基因型之间逐特征 $t$ 检验的 p 值直方图。]]
 ]
@@ -1686,7 +1686,7 @@ Levels: E3.25 E3.5 E4.5
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch12/fig-ML-nnfit-1.png", width: 52%))
+  #align(center, image("../figures/ch12/fig-ML-nnfit-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 12.25　通过交叉验证对神经网络进行参数调优。]]
 ]

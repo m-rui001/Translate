@@ -18,7 +18,7 @@
 // 画布：原图比例 600 : 697，宽 13.5 cm
 #let u = 13.5 / 600
 #set page(width: 13.5cm, height: 697 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -70,15 +70,16 @@
   label(cx, (y-top + y-bot) / 2 + 2, body, size: size, rot: if horizontal { 0deg } else { -90deg })
 }
 
-// 泵：圆 + 内部折线（T1/WT2 型）；variant: "zig" 为折线， "hump" 为双拱形
-#let pump(cx, cy, r: 25, variant: "zig") = {
+// 泵：圆 + 内部折线（T1/WT2 型）；variant: "之字形" 为折线， "驼峰" 为双拱形
+#let pump(cx, cy, r: 25, variant: "之字形") = {
   draw.circle(P(cx, cy), radius: r * u * 1cm, fill: white, stroke: pipe)
-  if variant == "zig" {
+  if variant == "之字形" {
+    // 原图为 Σ 形折线：上横线 → 左下斜线 → 右下斜线（下部出页面被裁切）
     draw.line(
-      P(cx - r * 0.78, cy - 12),
-      P(cx + r * 0.78, cy - 12),
-      P(cx - 2, cy + 8),
-      P(cx + r * 0.78, cy + 8),
+      P(cx - r * 0.78, cy - 14),
+      P(cx + r * 0.78, cy - 14),
+      P(cx - r * 0.42, cy + 6),
+      P(cx + r * 0.78, cy + 20),
       stroke: stroke(paint: c-ink, thickness: 0.95pt),
     )
   } else {
@@ -105,11 +106,11 @@
   // 一、顶部三个竖直物流标识（GC Analyzer 方框 + Purge gas / Off-gas 箭头）
   // ===================================================================
   draw.rect(P(13, 23), P(42, 185), fill: white, stroke: pipe)
-  label(27.5, 104, [GC Analyzer], size: 8.5pt, rot: -90deg)
-  banner(80, 119, 32, 195, 8, 176, [Purge gas])
-  banner(157, 196, 31, 195, 8, 176, [Off-gas])
+  label(27.5, 104, [GC 分析仪], size: 13.5pt, rot: -90deg)
+  banner(80, 119, 32, 195, 8, 176, [吹扫气体], size: 15pt)
+  banner(157, 196, 31, 195, 8, 176, [废气], size: 15pt)
   // 右上：原材料 箭头框
-  banner(513, 552, 36, 199, 12, 178, [原材料], size: 10.5pt, horizontal: true)
+  banner(513, 552, 36, 199, 12, 178, [原材料], size: 11pt, horizontal: true)
 
   // ===================================================================
   // 二、上部取样/排放管线
@@ -122,7 +123,8 @@
   // Off-gas：自 B5 顶部左侧引出
   poly((220, 291), (177, 291))
   arrow((177, 291), (177, 189))
-  // 原材料：自 B6 右侧上方竖直向上
+  // 原材料：自 B6 右侧 (498,290) 水平接出，再竖直向上进入箭头框
+  poly((498, 290), (533, 290))
   arrow((533, 290), (533, 200))
 
   // ===================================================================
@@ -143,7 +145,7 @@
       draw.line(P(x, 288), P(x, 302), stroke: stroke(paint: c-ink, thickness: 0.8pt))
     }
     // 标签
-    label(205, 303, [B5], size: 9pt, rot: -90deg)
+    label(205, 303, [B5], size: 11pt, rot: -90deg)
   }
 
   // B5 底部出口：经阀门进入倾析器顶部
@@ -189,10 +191,10 @@
     for x in (431, 434, 437) {
       draw.line(P(x, 288), P(x, 303), stroke: stroke(paint: c-ink, thickness: 0.8pt))
     }
-    // B5 → B6 连接管
-    line((320, 291), (407, 291))
+    // B5 → B6 连接管（原图在 B6 左封头处有向右箭头）
+    arrow((337, 291), (407, 291), len: 9)
     // 标签
-    label(389, 260, [B6], size: 9pt, rot: -90deg)
+    label(389, 260, [B6], size: 11pt, rot: -90deg)
   }
   // 罐 B6 上方中文标签
   label(449, 221, [产物], size: 8.5pt)
@@ -244,9 +246,9 @@
     arrow((249, 469), (103, 469))
 
     // 标签
-    label(399, 417, [倾析器], size: 9.5pt)
-    // 罐内中部小号标注（原图字迹很小，照录）
-    label(310, 232, [v. 糖苷, 糖打], size: 4.6pt)
+    label(399, 417, [倾析器], size: 10pt)
+    // 罐内中部小号标注（原图字迹很小，为“v. 警告, 报警”）
+    label(310, 231, [v. 警告, 报警], size: 4.6pt)
   }
 
   // ===================================================================
@@ -257,15 +259,15 @@
     draw.rect(P(166, 480), P(210, 526), fill: white, stroke: pipe)
     draw.circle(P(188, 503), radius: 21 * u * 1cm, stroke: pipe)
     line((188, 482), (188, 524))
-    label(199, 503, [PI], size: 8pt)
+    label(199, 503, [PI], size: 9.5pt)
     line((210, 503), (249, 503)) // 接倾析器左壁
-    label(223, 500, [B4], size: 9pt, rot: -90deg)
+    label(223, 500, [B4], size: 10.5pt, rot: -90deg)
 
     // TIC：方框 + 内切圆 + 竖排文字
     draw.rect(P(393, 486), P(438, 532), fill: white, stroke: pipe)
     draw.circle(P(415.5, 509), radius: 22 * u * 1cm, stroke: pipe)
     line((415.5, 487), (415.5, 531))
-    label(424, 509, [TIC], size: 6.5pt)
+    label(424, 509, [TIC], size: 7.5pt)
     line((363, 509), (393, 509)) // 接倾析器右壁
     line((438, 509), (482, 509)) // 右侧输出至虚线
 
@@ -299,20 +301,19 @@
     line((444, 671), (496, 671))
 
     // T1 泵
-    pump(396, 684, r: 25, variant: "zig")
+    pump(396, 684, r: 25, variant: "之字形")
     // T1 顶部进料：x=220 上行线 → 右转 y=635 → x=395 下行进泵
     poly((220, 529), (220, 635), (395, 635), (395, 660))
     arrow((220, 529), (247, 529)) // 支路向右进入倾析器左下壁
     arrow((395, 640), (395, 660), len: 6)
 
-    // WT2 泵
-    pump(490, 684, r: 25, variant: "zig")
-    // B3 泵（双拱形内部符号，右侧被页面边缘裁切一部分）
-    pump(581, 686, r: 26, variant: "hump")
+    // WT2 泵（圆心比 T1 略低，与原图一致）
+    pump(490, 690, r: 27, variant: "之字形")
+    // B3 泵（双拱形内部符号，圆心在页面下缘之外，仅顶部露出，原图无可见标签）
+    pump(581, 702, r: 28, variant: "驼峰")
 
     // 泵标签
-    label(261, 685, [T1], size: 9pt, rot: -90deg)
-    label(512, 638, [WT2], size: 9pt, rot: -90deg)
-    label(568, 679, [B3], size: 9pt, rot: -90deg)
+    label(261, 685, [T1], size: 11pt, rot: -90deg)
+    label(512, 640, [WT2], size: 11pt, rot: -90deg)
   }
 })

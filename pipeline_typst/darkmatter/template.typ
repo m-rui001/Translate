@@ -8,7 +8,7 @@
 // 带编号的行间公式：编号右对齐
 #let eqn(num, body) = block(width: 100%, above: 0.7em, below: 0.7em)[
   #set par(first-line-indent: 0em, justify: false)
-  #grid(columns: (1fr, 2.9em), align(center, body), align(right, text(size: 9.5pt, fill: luma(60))[#("(" + num + ")")]))
+  #grid(columns: (1fr, 2.9em), align(center + horizon, body), align(right + horizon, text(size: 9.5pt, fill: luma(60))[#("(" + num + ")")]))
 ]
 
 // 图：图注置于固定 88% 宽块内，正文式两端对齐

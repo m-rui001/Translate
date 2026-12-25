@@ -130,25 +130,25 @@
 
   // ================= 轴标题 =================
   // 横轴：time / h（斜体，下方居中）
-  draw.content(P(306, 508), text(size: 18pt, style: "italic", fill: c-ink)[time / h],
+  draw.content(P(306, 508), text(size: 18pt, style: "italic", fill: c-ink)[时间/h],
     anchor: "center")
   // 纵轴：yield / %（斜体，逆时针旋转 90°）
   draw.content(P(36, 250), angle: 90deg,
-    text(size: 18pt, style: "italic", fill: c-ink)[yield / %])
+    text(size: 18pt, style: "italic", fill: c-ink)[产率/%])
 
   // ================= 图例框 =================
   draw.rect(P(310, 48), P(492, 131),
     radius: 12 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.6pt))
   // 第一行：菱形 l-aldehyde
   diamond(334, 68)
-  draw.content(P(360, 69), text(size: 14pt, style: "italic", fill: c-ink)[l-aldehyde],
+  draw.content(P(360, 69), text(size: 14pt, style: "italic", fill: c-ink)[直链醛],
     anchor: "west")
   // 第二行：三角形 b-aldehyde
   tri(334, 95)
-  draw.content(P(360, 96), text(size: 14pt, style: "italic", fill: c-ink)[b-aldehyde],
+  draw.content(P(360, 96), text(size: 14pt, style: "italic", fill: c-ink)[β-醛],
     anchor: "west")
   // 第三行：圆形 int.-olefins
   dot(334, 121)
-  draw.content(P(360, 122), text(size: 14pt, fill: c-ink)[int.-olefins],
+  draw.content(P(360, 122), text(size: 14pt, fill: c-ink)[内-烯烃],
     anchor: "west")
 })

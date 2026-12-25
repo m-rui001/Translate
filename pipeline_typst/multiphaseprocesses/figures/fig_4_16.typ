@@ -53,15 +53,19 @@
 // 离心泵（圆 + “T”形内部符号）
 #let pump(x, y, r: 17) = {
   draw.circle(P(x, y), radius: r * u, fill: white, stroke: thin)
-  draw.line(P(x - r + 2, y), P(x + r - 2, y), stroke: thin)
-  draw.line(P(x - 6, y - r + 4), P(x - 6, y + r - 4), stroke: thin)
+  // 原图为离心泵：圆内左侧竖杆 + 半横杆，右侧两条斜线汇于出口（楔形）
+  draw.line(P(x - 8, y - r + 4), P(x - 8, y + r - 4), stroke: thin)
+  draw.line(P(x - 8, y), P(x, y), stroke: thin)
+  draw.line(P(x - r * 0.45, y - r * 0.85), P(x + r * 0.95, y), P(x - r * 0.45, y + r * 0.85), stroke: thin)
 }
 
 // 压缩机/鼓风机（圆 + 双圆“8”形内部符号）
 #let blower(x, y, r: 17) = {
   draw.circle(P(x, y), radius: r * u, fill: white, stroke: thin)
+  // 原图为罗茨/双叶压缩机：两个相切圆 + 指向出口（左侧）的楔形斜线
   draw.circle(P(x, y - r * 0.42), radius: r * 0.36 * u, stroke: thin)
   draw.circle(P(x, y + r * 0.42), radius: r * 0.36 * u, stroke: thin)
+  draw.line(P(x + r * 0.45, y - r * 0.85), P(x - r * 0.95, y), P(x + r * 0.45, y + r * 0.85), stroke: thin)
 }
 
 // 阀门：两个相对三角形 + 竖直阀杆 + 顶部小方框
@@ -94,11 +98,19 @@
 }
 
 // 圆角立式容器（带内部小横线液位标记）
-#let vessel(x0, y0, x1, y1, marks: true) = {
-  draw.rect(P(x0, y0), P(x1, y1), radius: 6 * u, fill: white, stroke: thin)
+#let vessel(x0, y0, x1, y1, marks: true, cap: 11) = {
+  let rx = (x1 - x0) / 2
+  // 直筒段 + 半椭圆顶/底（原图为带拱顶与拱底的立式小罐，不是小圆角矩形）
+  draw.rect(P(x0, y0 + cap), P(x1, y1 - cap), fill: white, stroke: none)
+  draw.line(P(x0, y0 + cap), P(x0, y1 - cap), stroke: thin)
+  draw.line(P(x1, y0 + cap), P(x1, y1 - cap), stroke: thin)
+  draw.arc(P(x1, y0 + cap), start: 0deg, stop: 180deg, radius: (rx * u, cap * u), fill: white, stroke: thin)
+  draw.arc(P(x0, y1 - cap), start: 180deg, stop: 360deg, radius: (rx * u, cap * u), fill: white, stroke: thin)
+  // 液位线及三条液位短横线
+  draw.line(P(x0 + 2, y0 + cap + 2), P(x1 - 2, y0 + cap + 2), stroke: thin)
   if marks {
     for k in range(0, 3) {
-      let y = y0 + 10 + k * 5
+      let y = y0 + cap + 6 + k * 4
       let w = (x1 - x0) * (0.42 - k * 0.12)
       draw.line(P(x0 + 6, y), P(x0 + 6 + w, y), stroke: stroke(paint: c-ink, thickness: 0.5pt))
     }
@@ -156,7 +168,7 @@
   // 溶剂A：泵出口 → 右行直达 B5 左侧
   arrow-to(((187, 74), (719, 74)))
   // 惰性气体：阀后右行 → 折上进入 B5 底部
-  arrow-to(((175, 123), (740, 123), (740, 114)))
+  arrow-to(((175, 123), (730, 123), (730, 114)))
   // CO/H2：阀后右行、下行、再进入反应釜左侧
   arrow-to(((175, 173), (227, 173), (227, 252), (245, 252)))
   // 基材：泵后右行、下行、再进入反应釜左侧
@@ -169,18 +181,20 @@
   draw.line(P(274, 229), P(274, 27), stroke: pipe)
   arrow-to(((274, 27), (925, 27)))
   // 顶部气相循环：主管 x=676（自 B3 顶至顶部总管）+ 泵送到反应釜顶
-  draw.line(P(676, 27), P(676, 345), stroke: pipe)
+  draw.line(P(676, 27), P(676, 353), stroke: pipe)
   arrow-to(((676, 171), (645, 171)))
   arrow-to(((611, 171), (326, 171), (326, 236)))
 
   // 反应釜底 → 换热器 HX1 → B2 顶部
-  arrow-to(((290, 346), (290, 371), (367, 371)))
-  // HX1 圆形换热器
-  draw.circle(P(386, 364), radius: 17 * u, fill: white, stroke: thin)
-  draw.line(P(374, 355), P(398, 355), P(375, 373), P(399, 373), stroke: thin)
-  arrow-to(((403, 371), (424, 371), (424, 260), (459, 260), (459, 273)))
+  arrow-to(((290, 350), (290, 371), (367, 371)))
+  // HX1 圆形换热器（原图旋转 90°：两条竖管 + 中间 W 形折线）
+  draw.circle(P(386, 365), radius: 16 * u, fill: white, stroke: thin)
+  draw.line(P(376, 349), P(376, 378), stroke: thin)
+  draw.line(P(397, 349), P(397, 378), stroke: thin)
+  draw.line(P(376, 378), P(386.5, 365), P(397, 378), stroke: thin)
+  arrow-to(((403, 371), (424, 371), (424, 260), (463, 260), (463, 273)))
   // 反应釜右侧 → B2 上部
-  arrow-to(((345, 286), (448, 291)))
+  arrow-to(((336, 291), (448, 291)))
   // 反应釜夹套底部 → 底部压缩机 → B2 底部（与 B2 底循环）
   draw.line(P(245, 284), P(227, 284), P(227, 427), P(369, 427), stroke: pipe)
   arrow-to(((488, 427), (405, 427)))
@@ -196,7 +210,7 @@
   arrow-to(((745, 427), (763, 427), (763, 283), (796, 283)))
 
   // B5 底部 → 换热器（HX2）
-  draw.line(P(740, 112), P(740, 140), P(841, 140), stroke: pipe)
+  draw.line(P(744, 112), P(744, 140), P(841, 140), stroke: pipe)
   // HX2 圆形换热器
   draw.circle(P(858, 140), radius: 17 * u, fill: white, stroke: thin)
   draw.line(P(844, 130), P(873, 130), P(845, 150), P(873, 150), stroke: thin)
@@ -224,6 +238,9 @@
 
   // B4（醒酒器）→ 压缩机 → 环路 II → B5 右侧
   vessel(883, 200, 917, 257)
+  // B4 内部堰板/分隔（原图有竖直隔板与中部横线）
+  draw.line(P(907, 213), P(907, 252), stroke: thin)
+  draw.line(P(884, 233), P(917, 233), stroke: thin)
   arrow-to(((908, 257), (908, 275), (943, 275))) // B4 → 压缩机
   // 压缩机出口 → 右侧上升 → 顶部左行进入 B5 右侧（环路 II）
   arrow-to(((977, 273), (1048, 273), (1048, 74), (760, 74)))
@@ -241,39 +258,42 @@
   vessel(659, 353, 693, 406)
 
   // =================================================================
-  // 4. 反应釜（带搅拌、夹套）
+  // 4. 反应釜（带搅拌、夹套；几何按原图像素重新量取）
   // =================================================================
-  // 夹套外轮廓（U 形）
-  draw.line(P(246, 288), P(246, 342), stroke: thin)
-  draw.arc(P(246, 342), start: 180deg, stop: 360deg, radius: (111 * u, 34 * u), stroke: thin)
-  draw.line(P(357, 288), P(357, 342), stroke: thin)
-  // 釜体（顶/底椭圆弧半径取全宽，与原图一致）
-  draw.rect(P(258, 232), P(345, 342), fill: white, stroke: thin)
-  draw.arc(P(345, 232), start: 0deg, stop: 180deg, radius: (87 * u, 26 * u), fill: white, stroke: thin)
-  draw.arc(P(258, 342), start: 180deg, stop: 360deg, radius: (87 * u, 20 * u), fill: white, stroke: thin)
-  // 挡板/内构件
-  draw.line(P(268, 250), P(268, 330), stroke: stroke(paint: c-ink, thickness: 0.5pt))
-  // 搅拌电机
-  draw.rect(P(281, 178), P(305, 210), fill: white, stroke: thin)
-  draw.line(P(286, 184), P(300, 184), stroke: thin)
-  draw.line(P(286, 192), P(300, 192), stroke: thin)
-  // 搅拌轴与桨叶
-  draw.line(P(293, 210), P(293, 326), stroke: thin)
-  draw.line(P(293, 326), P(277, 318), P(277, 334), close: true, fill: white, stroke: thin)
-  draw.line(P(293, 326), P(309, 318), P(309, 334), close: true, fill: white, stroke: thin)
-  // 内部液位符号（三条短横线）
+  // 夹套外轮廓（U 形）：外径 x=238..343，直段至 y=322，底部椭圆半高 33
+  draw.line(P(238, 294), P(238, 322), stroke: thin)
+  draw.arc(P(238, 322), start: 180deg, stop: 360deg, radius: (52.5 * u, 33 * u), stroke: thin)
+  draw.line(P(343, 294), P(343, 322), stroke: thin)
+  // 釜体：x=245..336，直段 y=252..321，顶拱半高 26、底拱半高 29
+  draw.rect(P(245, 252), P(336, 321), fill: white, stroke: none)
+  draw.line(P(245, 252), P(245, 321), stroke: thin)
+  draw.line(P(336, 252), P(336, 321), stroke: thin)
+  draw.arc(P(336, 252), start: 0deg, stop: 180deg, radius: (45.5 * u, 26 * u), fill: white, stroke: thin)
+  draw.arc(P(245, 321), start: 180deg, stop: 360deg, radius: (45.5 * u, 29 * u), fill: white, stroke: thin)
+  // 右侧插底管：竖直段 x=331，由 y=252 至 y=316，再斜向釜底出口 (288,343)
+  draw.line(P(331, 252), P(331, 316), P(288, 343), stroke: stroke(paint: c-ink, thickness: 0.55pt))
+  // 全宽度液位线（原图 y=267）与右侧液位短横线
+  draw.line(P(245, 267), P(336, 267), stroke: thin)
   for k in range(0, 3) {
-    draw.line(P(318 + k * 3, 270 + k * 4), P(330, 270 + k * 4), stroke: stroke(paint: c-ink, thickness: 0.5pt))
+    draw.line(P(321 + k * 2, 271 + k * 4), P(333, 271 + k * 4), stroke: stroke(paint: c-ink, thickness: 0.5pt))
   }
+  // 搅拌电机（小矩形 + 两条穿出箱体的横档）
+  draw.rect(P(282, 182), P(300, 213), fill: white, stroke: thin)
+  draw.line(P(276, 190), P(306, 190), stroke: thin)
+  draw.line(P(276, 203), P(306, 203), stroke: thin)
+  // 搅拌轴与桨叶（原图桨叶中心约 y=311）
+  draw.line(P(290, 213), P(290, 311), stroke: thin)
+  draw.line(P(290, 311), P(272, 301), P(272, 322), close: true, fill: white, stroke: thin)
+  draw.line(P(290, 311), P(308, 301), P(308, 322), close: true, fill: white, stroke: thin)
 
   // =================================================================
   // 5. B2 醒酒器（带内部隔室网格，坐标与原图一致：448..532 × 275..351）
   // =================================================================
-  draw.rect(P(448, 275), P(532, 351), radius: 6 * u, fill: white, stroke: thin)
+  draw.rect(P(448, 275), P(528, 351), radius: 6 * u, fill: white, stroke: thin)
   // 竖向隔板与中部竖向出料管
   draw.line(P(474, 283), P(474, 346), stroke: thin)
   draw.line(P(501, 283), P(501, 346), stroke: thin)
-  draw.line(P(488, 313), P(488, 351), stroke: thin)
+  draw.line(P(488, 313), P(488, 427), stroke: thin)
   // 水平隔板
   draw.line(P(448, 301), P(474, 301), stroke: thin)
   draw.line(P(501, 301), P(532, 301), stroke: thin)
@@ -287,7 +307,9 @@
   }
   // 夹套/外壳边
   draw.line(P(444, 289), P(444, 355), stroke: thin)
+  draw.line(P(528, 289), P(528, 355), stroke: thin)
   draw.line(P(532, 289), P(532, 355), stroke: thin)
+  draw.line(P(444, 355), P(532, 355), stroke: thin)
 
   // =================================================================
   // 6. 标注文字

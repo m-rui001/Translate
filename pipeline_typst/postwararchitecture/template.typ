@@ -74,12 +74,12 @@
   )
   // 二级标题（节）
   show heading.where(level: 2): it => block(
-    width: 100%, above: 1.15em, below: 0.55em, breakable: false,
+    width: 100%, above: 1.15em, below: 0.8em, breakable: false,
     text(size: 12.8pt, fill: accent, it.body),
   )
   // 三级标题
   show heading.where(level: 3): it => block(
-    width: 100%, above: 0.95em, below: 0.42em, breakable: false,
+    width: 100%, above: 0.95em, below: 0.8em, breakable: false,
     text(size: 11.2pt, fill: accent2, it.body),
   )
 
@@ -143,8 +143,8 @@
 // ---------- 参考文献 ----------
 #let refitem(body, first: false) = block(
   width: 100%,
-  above: if first { 0.5em } else { 2.2pt },
-  below: 2.2pt,
+  above: if first { 0.5em } else { 1.2pt },
+  below: 1.2pt,
   breakable: true,
   {
     set par(

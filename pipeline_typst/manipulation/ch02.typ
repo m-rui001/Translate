@@ -32,7 +32,7 @@ SDF，而不是再发明一种新格式；不过我们确实有一种非常简�
 Kuka LBR iiwa 机器人（我会尽量使用小写
 “iiwa”，以#link("https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/lbr-iiwa")[与制造商保持一致]，虽然每次看到都觉得有点别扭！）。
 
-#figure(image("figures/3be5a70e96f4e78937304338ac67aa090af3d5e8-2048x1536.jpg", width: 60.0%),
+#figure(image("figures/3be5a70e96f4e78937304338ac67aa090af3d5e8-2048x1536.svg", width: 60.0%),
   caption: [
     Kuka LBR iiwa 机器人
   ]
@@ -270,13 +270,13 @@ iiwa 仿真。
 
 === 2.3.1 灵巧手
 
-#figure(image("figures/shadow_dexterous_hand.jpg", width: 42%),
+#figure(image("figures/shadow_dexterous_hand.svg", width: 42%),
   caption: [
     灵巧手。左：#link("https://www.shadowrobot.com/dexterous-hand-series/")[Shadow 灵巧手]。右：#link("https://wonikrobotics.com/en/")[Allegro 手]。
   ]
 )
 
-#figure(image("figures/allegro_hand.png", width: 45.0%),
+#figure(image("figures/allegro_hand.svg", width: 45.0%),
   caption: [
     Allegro 灵巧手。
   ]
@@ -312,20 +312,20 @@ Kuka。在具有许多关节的灵巧手上要实现同样的精度会很难。
 最后，第三个也是最新的阵营在推广巧妙的机械手设计，它们常被称为“欠驱动手”。基本思想是：对于许多任务，手上执行器的数量可能不需要和关节数量一样多。许多欠驱动手使用绳驱动机构来合拢手指，其中一根腱就能让手指的多个关节弯曲。如果设计得当，这些机构可以让手指在不改变执行器指令的情况下#link("https://www.youtube.com/watch?v=C340gbK3sZc")[被动地贴合被抓物体的形状]（参见
 [12]）。实现这一概念并不一定需要绳索；用巧妙的刚性机械连杆也能达到性质相似的行为。
 
-#figure(image("figures/RHR_Reflex_s.png"),
+#figure(image("figures/RHR_Reflex_s.svg"),
   caption: [
     欠驱动手。左：RightHand Robotics 的 Reflex2 是 i-HY 手的后裔
     [12]。右：Robotiq 三指夹爪。
   ]
 )
 
-#figure(image("figures/robotiq-3-finger-gripper.jpeg", width: 45.0%),
+#figure(image("figures/robotiq-3-finger-gripper.svg", width: 45.0%),
   caption: [
     Robotiq 三指夹爪。
   ]
 )
 
-#figure(image("figures/robotiq_3_finger_mechanism.jpeg", width: 5.83333in),
+#figure(image("figures/robotiq_3_finger_mechanism.svg", width: 5.83333in),
   caption: [
     一个#link("https://blog.robotiq.com/3-finger-adaptive-gripper-simulation-data")[巧妙的机械连杆]让欠驱动的
     Robotiq 三指夹爪能够顺应被抓物体的形状。

@@ -136,7 +136,7 @@ pheatmap::pheatmap(x1,
                    main="Gene expression data")
 ```
 
-#figure(image("../figures/mogeneExpressionHeatmap-1.png", width: 60.0%),
+#figure(image("../figures/mogeneExpressionHeatmap-1.svg", width: 60.0%),
   caption: [     结直肠癌基因表达数据的热图。   ]
 )
 <fig-mogeneExpressionHeatmap>
@@ -153,7 +153,7 @@ pheatmap::pheatmap(x2,
                    main="Mutation data")
 ```
 
-#figure(image("../figures/momutationsHeatmap-1.png", width: 50.0%),
+#figure(image("../figures/momutationsHeatmap-1.svg", width: 50.0%),
   caption: [     结直肠癌突变数据热图。   ]
 )
 <fig-momutationsHeatmap>
@@ -170,7 +170,7 @@ pheatmap::pheatmap(x3,
                    main="Copy number data")
 ```
 
-#figure(image("../figures/moCNVHeatmap-1.png", width: 50.0%),
+#figure(image("../figures/moCNVHeatmap-1.svg", width: 50.0%),
   caption: [     结直肠癌拷贝数变异数据热图。   ]
 )
 <fig-moCNVHeatmap>
@@ -195,7 +195,7 @@ $ m i n med parallel X - W H parallel . $ 由于我们通常寻求的潜变量�
 
 我们所选择最小化的损失函数还可能进一步受到某些约束或正则化项的制约。正则化已在 #ref(<sec-supervisedLearning>) 中介绍过。在当前潜因子模型的背景下，可以在损失函数中加入一个正则化项，即~我们可以选择最小化 $m i n med parallel X - W H parallel + lambda parallel W parallel^2$（这称为 $L_2$-正则化），而不仅仅是最小化重构误差。在这里，向损失函数中加入这样一项会使 $W$ 矩阵的元素趋向于 0，实际上是在更好地重构数据与更简约的模型之间取得平衡。更简约的潜因子模型是指潜因子中具有更强稀疏性的模型。这种稀疏性有利于模型解释，这一点在后面的章节中会变得显而易见。
 
-#figure(image("../figures/matrix_factorization.png", width: 75.0%),
+#figure(image("../figures/matrix_factorization.svg", width: 75.0%),
   caption: [     一般矩阵分解框架。左侧的数据矩阵被分解为右侧的因子。该等式可能只是一个近似，因为有些矩阵分解方法是无损的（精确的），而另一些则是近似的。   ]
 )
 <fig-momatrixFactorization>
@@ -208,7 +208,7 @@ $ m i n med parallel X - W H parallel . $ 由于我们通常寻求的潜变量�
 
 #ref(<fig-moMFA>) 勾勒了将 PCA 朴素地扩展到多组学情境的做法。
 
-#figure(image("../figures/mfa.png", width: 50.0%),
+#figure(image("../figures/mfa.svg", width: 50.0%),
   caption: [     将 PCA 朴素地扩展到多组学；来自不同平台的数据矩阵先被堆叠起来，然后再应用 PCA。   ]
 )
 <fig-moMFA>
@@ -249,7 +249,7 @@ ggplot2::ggplot(mfa_df, ggplot2::aes(x=Dim.1, y=Dim.2, color=subtype)) +
 ggplot2::geom_point() + ggplot2::ggtitle("Scatter plot of MFA")
 ```
 
-#figure(image("../figures/momfascatterplot-1.png", width: 50.0%),
+#figure(image("../figures/momfascatterplot-1.svg", width: 50.0%),
   caption: [     多组学数据的二维 MFA 散点图显示了各亚型之间的分离。   ]
 )
 <fig-momfascatterplot>
@@ -264,7 +264,7 @@ pheatmap::pheatmap(t(mfa.h)[1:2,], annotation_col = anno_col,
                   main="MFA for multi-omics integration")
 ```
 
-#figure(image("../figures/momfaheatmap-1.png", width: 50.0%),
+#figure(image("../figures/momfaheatmap-1.svg", width: 50.0%),
   caption: [     两个 MFA 成分的热图显示了癌症亚型之间的分离。   ]
 )
 <fig-momfaheatmap>
@@ -393,7 +393,7 @@ ggplot2::geom_point() +
 ggplot2::ggtitle("Scatter plot of 2-component NMF for multi-omics integration")
 ```
 
-#figure(image("../figures/monmfscatterplot-1.png", width: 50.0%),
+#figure(image("../figures/monmfscatterplot-1.svg", width: 50.0%),
   caption: [     NMF 利用两个成分创建了数据的解耦表示，基于从多组学数据中学习到的 NMF 因子，可以实现肿瘤亚型 CMS1 与 CMS3 之间的分离。   ]
 )
 <fig-monmfscatterplot>
@@ -409,7 +409,7 @@ pheatmap::pheatmap(t(nmf_df[,1:2]),
                    main="Heatmap of 2-component NMF")
 ```
 
-#figure(image("../figures/monmfheatmap-1.png", width: 50.0%),
+#figure(image("../figures/monmfheatmap-1.svg", width: 50.0%),
   caption: [     2 成分 NMF 因子的热图显示了肿瘤被划分为亚型聚类的可分性。当因子数扩展到两个以上、散点图变得不再实用时，这样的热图表示尤其有用。   ]
 )
 <fig-monmfheatmap>
@@ -429,7 +429,7 @@ $ X_(\( i \)) = W_(\( i \)) Z + epsilon.alt_i \, $
 
 其中 $X_(\( i \))$ 是来自单个组学平台的数据矩阵，$W_(\( i \))$ 是模型参数，$Z$ 是潜变量矩阵，并且在不同的组学平台之间共享；而 $epsilon.alt_i$ 是一个“噪声”随机变量 $epsilon.alt tilde.op N \( 0 \, Psi \)$，其中 $Psi = d i a g \( psi_1 \, dots.h psi_M \)$ 为对角协方差矩阵。
 
-#figure(image("../figures/icluster.png", width: 75.0%),
+#figure(image("../figures/icluster.svg", width: 75.0%),
   caption: [     iCluster 模型示意图。每种组学数据类型都被分解为一个系数矩阵和一个共享的潜变量矩阵，再加上噪声。   ]
 )
 <fig-moiCluster>
@@ -499,12 +499,12 @@ icp_df$subtype <- factor(covariates[rownames(icp_df),]$cms_label)
 
 与其他方法一样，我们通过查看 #ref(<fig-moiclusterplusscatter>) 中的散点图和 #ref(<fig-moiclusterplusheatmap>) 中的热图来检查 iCluster 的结果。两幅图都表明，iCluster 学到的两个因子几乎能完美地区分两种亚型的肿瘤。
 
-#figure(image("../figures/moiclusterplusscatter-1.png", width: 50.0%),
+#figure(image("../figures/moiclusterplusscatter-1.svg", width: 50.0%),
   caption: [     iCluster+ 学习到的因子可用于区分肿瘤亚型 CMS1 和 CMS3。   ]
 )
 <fig-moiclusterplusscatter>
 
-#figure(image("../figures/moiclusterplusheatmap-1.png", width: 50.0%),
+#figure(image("../figures/moiclusterplusheatmap-1.svg", width: 50.0%),
   caption: [     以热图形式展示的 iCluster+ 因子能很好地将肿瘤按其亚型分开。   ]
 )
 <fig-moiclusterplusheatmap>
@@ -551,7 +551,7 @@ pheatmap::pheatmap(t(nmf.h[order(nmf.clusters),]),
   main="Joint NMF factors\nwith clusters and molecular subtypes")
 ```
 
-#figure(image("../figures/moNMFClustering-1.png", width: 50.0%),
+#figure(image("../figures/moNMFClustering-1.svg", width: 50.0%),
   caption: [     带簇与分子亚型的 Joint NMF 因子。One-hot 聚类为每个维度分配一个簇，每个样本根据其主导组分被分配到某个簇。这些簇在很大程度上重现了 CMS 亚型。   ]
 )
 <fig-moNMFClustering>
@@ -586,7 +586,7 @@ pheatmap::pheatmap(
   main="iCluster factors\nwith clusters and molecular subtypes")
 ```
 
-#figure(image("../figures/moiClusterHeatmap-1.png", width: 50.0%),
+#figure(image("../figures/moiClusterHeatmap-1.svg", width: 50.0%),
   caption: [     对 iCluster+ 因子进行 K-means 聚类在很大程度上重现了 CMS 亚型。   ]
 )
 <fig-moiClusterHeatmap>
@@ -620,7 +620,7 @@ pheatmap::pheatmap(nmfw,
                    fontsize_row = 1)
 ```
 
-#figure(image("../figures/moNMFHeatmap-1.png", width: 50.0%),
+#figure(image("../figures/moNMFHeatmap-1.svg", width: 50.0%),
   caption: [     热图，展示多组学数据（基因表达、拷贝数变异和突变）的输入特征与 JNMF 因子之间的关联。基因表达特征在两个因子中均占主导地位，而拷贝数和突变各自主要只影响其中一个因子。   ]
 )
 <fig-moNMFHeatmap>
@@ -717,7 +717,7 @@ ggplot2::ggplot(cov_factor, ggplot2::aes(x=msi, y=factor1, group=msi)) +
   ggplot2::ggtitle("NMF factor 1 microsatellite instability")
 ```
 
-#figure(image("../figures/moNMFClinicalCovariates-1.png", width: 50.0%),
+#figure(image("../figures/moNMFClinicalCovariates-1.svg", width: 50.0%),
   caption: [     箱线图，展示 MSI/MSS 状态分布与 NMF 因子 1 的取值。   ]
 )
 <fig-moNMFClinicalCovariates>
@@ -728,7 +728,7 @@ ggplot2::ggplot(cov_factor, ggplot2::aes(x=msi, y=factor2, group=msi)) +
   ggplot2::ggtitle("NMF factor 2 and microsatellite instability")
 ```
 
-#figure(image("../figures/moNMFClinicalCovariates2-1.png", width: 50.0%),
+#figure(image("../figures/moNMFClinicalCovariates2-1.svg", width: 50.0%),
   caption: [     箱线图，展示 MSI/MSS 状态分布与 NMF 因子 2 的取值。   ]
 )
 <fig-moNMFClinicalCovariates2>

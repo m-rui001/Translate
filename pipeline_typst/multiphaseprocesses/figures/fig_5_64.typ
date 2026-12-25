@@ -12,7 +12,7 @@
 
 #let u = 16 / 1062
 #set page(width: 16cm, height: 318 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 5.73pt, lang: "zh", region: "cn")
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -45,18 +45,18 @@
   // ===================================================================
   // 式 (5.53c)：G(y_m, u) ≤ 0
   draw.content(P(490, 27), anchor: "center",
-    text(font: ("Times New Roman",), weight: "bold", size: 12.5pt, fill: c-ink)[
+    text(font: ("Times New Roman",), weight: "bold", size: 7.16pt, fill: c-ink)[
       G(y#sub[m], u) ≤ 0
     ])
   draw.content(P(1047, 25), anchor: "east",
-    text(font: ("Times New Roman",), size: 13pt, fill: c-ink)[(5.53c)])
+    text(font: ("Times New Roman",), size: 7.44pt, fill: c-ink)[(5.53c)])
   // 式 (5.53d)：u^L ≤ u ≤ u^U.
   draw.content(P(483, 84), anchor: "center",
-    text(font: ("Times New Roman",), weight: "bold", size: 12.5pt, fill: c-ink)[
+    text(font: ("Times New Roman",), weight: "bold", size: 7.16pt, fill: c-ink)[
       u#super[L] ≤ u ≤ u#super[U].
     ])
   draw.content(P(1047, 88), anchor: "east",
-    text(font: ("Times New Roman",), size: 13pt, fill: c-ink)[(5.53d)])
+    text(font: ("Times New Roman",), size: 7.44pt, fill: c-ink)[(5.53d)])
 
   // ===================================================================
   // 2) 三维坐标框（灰色透视网格，下半部被页面裁切）
@@ -79,7 +79,7 @@
   draw.line(P(31, 214), P(31, 318), stroke: (paint: c-axis, thickness: 1.6pt))
   // 轴标签 J（斜体）
   draw.content(P(16, 292), anchor: "center",
-    text(font: ("Times New Roman",), style: "italic", size: 12pt, fill: c-ink)[J])
+    text(font: ("Times New Roman",), style: "italic", size: 6.87pt, fill: c-ink)[J])
 
   // ===================================================================
   // 3) 目标函数曲面（下半部截断，仅画可见部分）

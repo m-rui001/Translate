@@ -312,27 +312,28 @@
   // =================== 一、顶部反馈回路与文字 ===================
   // 1) 黑色回路：左侧竖线（无箭头）+ 横线 + 右侧竖线（下端箭头）
   let a-st = stroke(paint: c-ink, thickness: 1.8pt)
-  draw.line(P(212, 172), P(212, 107), P(413, 107), P(413, 152), stroke: a-st)
-  // 开口箭头（尖端 413,169）
-  draw.line(P(403, 158), P(413.5, 169), P(423, 158), stroke: a-st)
-  draw.content(P(313, 139), text(size: 9.5pt, style: "italic", fill: c-ink)[initial conditions], anchor: "center")
+  // 竖线一直落到箭头尖端，避免箭头与杆脱节（原图箭头为连通的开叉 V）
+  draw.line(P(198, 172), P(198, 107), P(405, 107), P(405, 168), stroke: a-st)
+  // 开口箭头（尖端 405,168）
+  draw.line(P(395, 157), P(405.5, 169), P(415, 157), stroke: a-st)
+  draw.content(P(313, 139), text(size: 9.5pt, style: "italic", fill: c-ink)[初始条件], anchor: "center")
 
   // 2) 蓝色回路：竖直主干 x=751（自文字下方向下贯穿）+ 左侧支路 + 两个箭头
   let b-st = stroke(paint: c-blue, thickness: 2.2pt)
-  draw.line(P(751, 56), P(751, 92), stroke: b-st)
-  draw.line(P(751, 108), P(751, 156), stroke: b-st)
+  draw.line(P(751, 56), P(751, 103), stroke: b-st)
+  draw.line(P(751, 107), P(751, 168), stroke: b-st)
   draw.line(P(550, 172), P(550, 107), P(751, 107), stroke: b-st)
-  // 上方箭头（指向横线，尖端 751,105）
-  draw.line(P(741, 93), P(751, 105), P(761, 93), stroke: b-st)
-  // 下方箭头（指向框内，尖端 751,169）
-  draw.line(P(741, 157), P(751, 169), P(761, 157), stroke: b-st)
+  // 上方箭头（指向横线，尖端 751,106）
+  draw.line(P(741, 94), P(751, 106), P(761, 94), stroke: b-st)
+  // 下方箭头（指向框内，尖端 751,168）
+  draw.line(P(741, 156), P(751, 168), P(761, 156), stroke: b-st)
   // 文字（两行斜体）
-  draw.content(P(650, 131), text(size: 9.5pt, style: "italic", fill: c-ink)[optimization of model], anchor: "center")
-  draw.content(P(650, 156), text(size: 9.5pt, style: "italic", fill: c-ink)[parameters], anchor: "center")
+  draw.content(P(650, 131), text(size: 9.5pt, style: "italic", fill: c-ink)[模型优化], anchor: "center")
+  draw.content(P(650, 156), text(size: 9.5pt, style: "italic", fill: c-ink)[参数], anchor: "center")
 
   // 3) 顶部注释（两行）
-  draw.content(P(750, 21), text(size: 10.5pt, fill: c-ink)[Coalescence models], anchor: "center")
-  draw.content(P(750, 45), text(size: 10.5pt, fill: c-ink)[adapted from literature], anchor: "center")
+  draw.content(P(750, 21), text(size: 10.5pt, fill: c-ink)[聚结模型], anchor: "center")
+  draw.content(P(750, 45), text(size: 10.5pt, fill: c-ink)[改编自文献], anchor: "center")
 
   // =================== 二、圆角大框与分栏线 ===================
   let frame-st = stroke(paint: c-ink, thickness: 2.0pt)
@@ -351,7 +352,7 @@
   draw.rect(P(144, 321), P(163, 329), fill: rgb("#A9A9A9"), stroke: none)
   // 温度色标（细竖条 + 标题 + 5 个刻度）
   vbar(239.5, 244, 312, 362, jet-top2bot, n: 30)
-  draw.content(P(239, 301), text(size: 3.2pt, fill: c-ink)[Temperature], anchor: "west")
+  draw.content(P(239, 301), text(size: 3.2pt, fill: c-ink)[温度], anchor: "west")
   for k in range(0, 5) {
     let y = 316 + k * 10.5
     draw.line(P(244, y), P(246, y), stroke: stroke(paint: c-ink, thickness: 0.5pt))
@@ -371,7 +372,7 @@
   draw.line(P(152.5, 481), P(152.5, 500), stroke: stroke(paint: rgb("#5A5A5A"), thickness: 1.4pt))
   // 下部色标（细竖条 + 标题 + 刻度）
   vbar(242, 245.5, 470, 522, jet-top2bot, n: 30)
-  draw.content(P(239, 465), text(size: 3.0pt, fill: c-ink)[Velocity], anchor: "west")
+  draw.content(P(239, 465), text(size: 3.0pt, fill: c-ink)[速度], anchor: "west")
   for k in range(0, 5) {
     let y = 472 + k * 12
     draw.line(P(246, y), P(248, y), stroke: stroke(paint: c-ink, thickness: 0.5pt))
@@ -404,7 +405,7 @@
     (150, 215, 90), (110, 210, 200), (60, 175, 215), (45, 110, 190), (30, 60, 155),
   )
   vbar(486, 495, 224, 341, alpha-stops, n: 36)
-  draw.content(P(486, 217), text(size: 3.2pt, fill: c-ink)[alpha], anchor: "west")
+  draw.content(P(486, 217), text(size: 3.2pt, fill: c-ink)[α], anchor: "west")
   for k in range(0, 11) {
     let y = 224 + k * (341 - 224) / 10
     draw.line(P(495, y), P(497, y), stroke: stroke(paint: c-ink, thickness: 0.5pt))
@@ -420,9 +421,9 @@
 
   // ---- “Comparison of separation times” 文字（三行） ----
   let cmp(body) = text(size: 10pt, fill: c-ink, body)
-  draw.content(P(521, 258), anchor: "west", cmp[Comparison])
-  draw.content(P(521, 281), anchor: "west", cmp[of separation])
-  draw.content(P(521, 304), anchor: "west", cmp[times])
+  draw.content(P(521, 258), anchor: "west", cmp[比较])
+  draw.content(P(521, 281), anchor: "west", cmp[分离的])
+  draw.content(P(521, 304), anchor: "west", cmp[次数])
 
   // ---- 花括号（上方云图与下方对照之间，尖端朝上） ----
   let br-st = stroke(paint: c-ink, thickness: 1.8pt)
@@ -474,8 +475,8 @@
   draw.line(P(498, 470), P(627, 470), stroke: stroke(paint: rgb("#3A3A3A"), thickness: 0.6pt))
 
   // ---- 文字：Experiments / Simulations ----
-  draw.content(P(426, 554), text(size: 11.5pt, fill: c-ink)[Experiments], anchor: "center")
-  draw.content(P(566, 554), text(size: 11.5pt, fill: c-ink)[Simulations], anchor: "center")
+  draw.content(P(426, 554), text(size: 11.5pt, fill: c-ink)[实验], anchor: "center")
+  draw.content(P(566, 554), text(size: 11.5pt, fill: c-ink)[模拟], anchor: "center")
 
   // =================== 五、栏 3：MES 沉降器模拟 ===================
   // 3D 剖面云图：色块网格定性近似
@@ -495,7 +496,7 @@
     (120, 195, 70), (180, 205, 55), (250, 235, 55), (242, 118, 20), (230, 50, 40),
   )
   hbar(695, 859, 467, 474, aq-stops, n: 40)
-  draw.content(P(785, 458), text(size: 5pt, weight: "bold", fill: c-ink)[Aqueous], anchor: "center")
+  draw.content(P(785, 458), text(size: 5pt, weight: "bold", fill: c-ink)[水相], anchor: "center")
   for (f, lab) in ((0.0, "0.00"), (0.25, "0.25"), (0.5, "0.50"), (0.75, "0.75"), (1.0, "1.00")) {
     let x = 695 + f * (859 - 695)
     draw.line(P(x, 475), P(x, 477.5), stroke: stroke(paint: c-ink, thickness: 0.6pt))
@@ -503,9 +504,9 @@
   }
 
   // =================== 六、底部三段说明文字 ===================
-  draw.content(P(161.5, 610), text(size: 10.5pt, fill: c-ink)[Simulations of STR hydrodynamics], anchor: "center")
-  draw.content(P(483, 610), text(size: 10.5pt, fill: c-ink)[Batch separation after stopping], anchor: "center")
-  draw.content(P(483, 629), text(size: 10.5pt, fill: c-ink)[the stirrer], anchor: "center")
-  draw.content(P(842, 610), text(size: 10.5pt, fill: c-ink)[Investigation and design improvement of], anchor: "center")
-  draw.content(P(842, 631), text(size: 10.5pt, fill: c-ink)[real settler in MES process], anchor: "center")
+  draw.content(P(161.5, 610), text(size: 10.5pt, fill: c-ink)[STR流体动力学模拟], anchor: "center")
+  draw.content(P(483, 610), text(size: 10.5pt, fill: c-ink)[停止后分批分离], anchor: "center")
+  draw.content(P(483, 629), text(size: 10.5pt, fill: c-ink)[搅拌器], anchor: "center")
+  draw.content(P(842, 610), text(size: 10.5pt, fill: c-ink)[研究与设计改进], anchor: "center")
+  draw.content(P(842, 631), text(size: 10.5pt, fill: c-ink)[MES工艺中的实际沉降器], anchor: "center")
 })

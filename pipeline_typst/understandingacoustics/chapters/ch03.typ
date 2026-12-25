@@ -50,13 +50,13 @@
 
 在下面的表达式中，算子已被因式分解，以便容易看出式 (3.5) 所示的解满足波动方程，因为式 (3.6) 最右侧版本中的某一项会消失。
 
-通过引入新变量 $w_"plus"."minus" = x plus.minus "ct"$ 并使用链式法则，可以简化式 (3.5) 是式 (3.4) 或式 (3.6) 波动方程之解的证明。
+通过引入新变量 $w_(plus.minus) = x plus.minus c t$ 并使用链式法则，可以简化式 (3.5) 是式 (3.4) 或式 (3.6) 波动方程之解的证明。
 
-#eqn("3.7")[$ ( partial y)/( partial x) = ( partial f_"plus"."minus")/( partial w_"plus"."minus") ( partial w_"plus"."minus")/( partial x) = ( partial f_"plus"."minus")/( partial w_"plus"."minus") $]
+#eqn("3.7")[$ ( partial y)/( partial x) = ( partial f_(plus.minus))/( partial w_(plus.minus)) ( partial w_(plus.minus))/( partial x) = ( partial f_(plus.minus))/( partial w_(plus.minus)) $]
 
 同样的变换可以应用于对时间的偏导数。
 
-#eqn("3.8")[$ ( partial y)/( partial t) = ( partial f_"plus"."minus")/( partial w_"plus"."minus") ( partial w_"plus"."minus")/( partial t) = "plus.minusc" ( partial f_"plus"."minus")/( partial w_"plus"."minus") $]
+#eqn("3.8")[$ ( partial y)/( partial t) = ( partial f_(plus.minus))/( partial w_(plus.minus)) ( partial w_(plus.minus))/( partial t) = plus.minus c ( partial f_(plus.minus))/( partial w_(plus.minus)) $]
 
 将式 (3.7) 和式 (3.8) 代入式 (3.6) 的因式分解版本，表明 $f_-$ 使算子 $W$ 的和恒为零。
 
@@ -358,7 +358,7 @@ si$n^2$ x dx 或 co$s^2$ x dx 在整数个半波长上的积分为 L/2，因为 
 
 由于附加质量产生的“有趣”变化出现在式 (3.32) 的分母中，我们将写出周期平方 $T_n^2$ 的表达式，而不是角频率平方 $omega_n^2$ 的表达式。
 
-#eqn("3.39")[$ T_n^2 = (4 pi^2)/(omega_n^2) = 4 pi^2 "inertia"/"stability" = (4 pi^2 m_s)/(T L k_n^2) [1 + 2 m_o/m_s sin^2((n pi x)/L)] $]
+#eqn("3.39")[$ T_n^2 = (4 pi^2)/(omega_n^2) = 4 pi^2 "惯性"/"刚度" = (4 pi^2 m_s)/(T L k_n^2) [1 + 2 m_o/m_s sin^2((n pi x)/L)] $]
 
 认识到 $c^2 = (T L / m_s)$，组合 $(c k_n)^2 = omega_n^2$ 正是未扰动角频率的平方。
 

@@ -12,4 +12,4 @@
 
 本附录给出不同线径单位（如 [mm] 或 [mm²]）到 AWG 的换算（表 L.1）。
 
-#tab("L.1", [美国线规（AWG）], image("../figures/tabL.1.png", width: 70%))
+#tab("L.1", [美国线规（AWG）], image("../figures/tabL.1.svg", width: 70%))

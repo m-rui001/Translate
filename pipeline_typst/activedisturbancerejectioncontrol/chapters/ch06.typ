@@ -38,7 +38,7 @@
 #eqc($ dot(bold(x))_d(t) = underbrace(mat(0), bold(A)_d) dot bold(x)_d(t), quad d(t) = underbrace(mat(1), bold(c)_d^T) dot bold(x)_d(t), quad "以及" quad bold(e) = mat(0_((N-1) times 1); 1). $)
 遵循前面列出的步骤，得到控制器与观测器增益 $bold(k)_c^T$、$bold(k)_o$、补偿增益 $k_s$ 与扰动补偿增益 $k_d$（与式（4.13）相比保持 $k_d = 1/b_0$ 不变）。图 6.1 给出一个二阶对象的数值例子，并与“标准”ADRC 比较。
 
-#fig("6.1", [观测器中不含与含额外对象信息的 ADRC 闭环阶跃响应比较。对象具有归一化二阶低通特性 $P(s) = 1/(s^2 + 2 zeta s + 1)$，阻尼 $zeta$ 可变，即 $b_0 = 1$，增强模型的额外参数为 $a_0 = 1$、$a_1 = 2 zeta$。其他 ADRC 参数为 $N = 2$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。阻尼变化从 $zeta = 2$（较亮）到 $zeta = 6$（较深）。右侧结果表明，完全了解对象动态当然有助于维持所设计的阶跃响应，而使用“标准”ADRC 会产生一定偏离标称响应的滞后与超调——尽管在本例中幅度非常有限], image("../figures/fig6.1.png", width: 84%))
+#fig("6.1", [观测器中不含与含额外对象信息的 ADRC 闭环阶跃响应比较。对象具有归一化二阶低通特性 $P(s) = 1/(s^2 + 2 zeta s + 1)$，阻尼 $zeta$ 可变，即 $b_0 = 1$，增强模型的额外参数为 $a_0 = 1$、$a_1 = 2 zeta$。其他 ADRC 参数为 $N = 2$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。阻尼变化从 $zeta = 2$（较亮）到 $zeta = 6$（较深）。右侧结果表明，完全了解对象动态当然有助于维持所设计的阶跃响应，而使用“标准”ADRC 会产生一定偏离标称响应的滞后与超调——尽管在本例中幅度非常有限], image("../figures/fig6.1.svg", width: 84%))
 
 #strong[例：使用额外扰动模型信息]　第二个例子保持 ADRC 默认对象模型，但用扰动发生器模型增强观测器，使对象输入端的常值与正弦扰动（具有一个已知固定频率）都能被抑制。目标是用关于作用扰动的知识帮助观测器提高估计性能。扰动 $d(t)$ 相应地由一个常值分量 $d_0$ 与一个幅值 $d_1$ 未知、相移 $phi_d$ 未知但频率 $omega_d$ 已知的正弦分量组成：
 #eqc($ d(t) = d_0 + d_1 dot sin(omega_d t + phi_d). $)
@@ -52,7 +52,7 @@
 
 图 6.2 给出一个二阶对象的数值例子，比较“标准”ADRC 与所述增强变体的扰动抑制能力。可见若正弦扰动频率固定且已知，后者可将其从对象输入端完全消除。比较观测器状态也很有趣：在“标准”ADRC 中，全部负担都落在总扰动（状态 $hat(x)_3$）上；而在增强扰动模型中，$hat(x)_3$ 只需承担跟随参考信号所需的稳态控制器输出，正弦扰动完全由附加状态 $hat(x)_(d 1\/2)$ 承担。
 
-#fig("6.2", [“标准”ADRC 与带增强扰动发生器模型的变体的闭环阶跃响应，后者设计用于补偿对象输入端一个频率已知且固定的正弦扰动分量。对象具有归一化二阶低通特性 $P(s) = 1/(s^2 + 2s + 1)$；待补偿正弦扰动为 $d(t) = 4 dot sin(2 pi/0.5 "rad/s" dot t)$。ADRC 与整定参数为 $N = 2$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。从 $y(t)$、尤其是控制作用 $u(t)$ 可见，即便“标准”ADRC 也能相当好地抵消扰动；但只有采用定制扰动发生器模型才能完全抑制], image("../figures/fig6.2.png", width: 84%))
+#fig("6.2", [“标准”ADRC 与带增强扰动发生器模型的变体的闭环阶跃响应，后者设计用于补偿对象输入端一个频率已知且固定的正弦扰动分量。对象具有归一化二阶低通特性 $P(s) = 1/(s^2 + 2s + 1)$；待补偿正弦扰动为 $d(t) = 4 dot sin(2 pi/0.5 "rad/s" dot t)$。ADRC 与整定参数为 $N = 2$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。从 $y(t)$、尤其是控制作用 $u(t)$ 可见，即便“标准”ADRC 也能相当好地抵消扰动；但只有采用定制扰动发生器模型才能完全抑制], image("../figures/fig6.2.svg", width: 84%))
 
 #h2[6.2 参考信号导数的可用性]
 
@@ -80,7 +80,7 @@
 
 #fig("6.5", [带“标准”ADRC（本书所理解）的控制回路，此处采用 4.2.2 节的传递函数实现，并在参考信号输入端增加增益向量模块 $1/k_1 dot mat(k_1, dots, k_N, 1)$，以便在参考向量 $bold(r)(t)$ 含参考导数时改善跟踪性能], fig-6-5())
 
-#fig("6.4", [比较未修改（“标准”）二阶 ADRC（第 3 章）与采用修正控制律（6.2）并使用 $r(t)$ 的一或二阶导数的变体的仿真实例，导数由作为轨迹发生器的二阶低通滤波器生成。对象为归一化二阶系统 $P(s) = 1/(s^2 + 2s + 1)$。ADRC 参数为 $N = 2$、$b_0 = 1$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。显然使用参考信号导数显著改善跟踪性能；若实际应用允许增大的控制器输出 $u(t)$，使用全部 $N = 2$ 阶导数时跟踪几乎理想], image("../figures/fig6.4.png", width: 84%))
+#fig("6.4", [比较未修改（“标准”）二阶 ADRC（第 3 章）与采用修正控制律（6.2）并使用 $r(t)$ 的一或二阶导数的变体的仿真实例，导数由作为轨迹发生器的二阶低通滤波器生成。对象为归一化二阶系统 $P(s) = 1/(s^2 + 2s + 1)$。ADRC 参数为 $N = 2$、$b_0 = 1$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。显然使用参考信号导数显著改善跟踪性能；若实际应用允许增大的控制器输出 $u(t)$，使用全部 $N = 2$ 阶导数时跟踪几乎理想], image("../figures/fig6.4.svg", width: 84%))
 
 #h2[6.3 非线性 ADRC]
 
@@ -150,12 +150,12 @@
 #h4[非线性加权函数的具体情形]
 
 一般在非线性 ADRC 中可用若干不同加权函数替换控制器与观测器中的一般函数（6.9）与（6.13）。这里聚焦一个特定函数，通常称为 $op("fal")(dot)$ 函数#footnote[再次说明，讨论这个特定函数有特殊历史含义，第 7 章将解释。]：
-#eqn("6.14", $ x_"out"(t) = op("fal")(x_"in"(t), alpha, delta) = cases(x_"in"(t)/delta^(1-alpha), & |x_"in"(t)| <= delta, |x_"in"(t)|^alpha dot "sign"(x_"in"(t)), & |x_"in"(t)| > delta) $)
+#eqn("6.14", $ x_"out"(t) = op("fal")(x_"in"(t), alpha, delta) = cases(x_"in"(t)/delta^(1-alpha) & |x_"in"(t)| <= delta, |x_"in"(t)|^alpha dot "sign"(x_"in"(t)) & |x_"in"(t)| > delta) $)
 其中 $x_"in"(t)$ 是进入函数的某信号，$x_"out"(t)$ 是该非线性函数产生的加权输出。图 6.10 描绘了 $op("fal")(dot)$ 函数如何进行非线性加权的一个图形示例。
 
 非线性函数在构建的 ADRC 方案中的数量与位置完全可由控制设计者定制，如接下来的例子所示。这一决定可能提高选定信号的收敛速度，但须考虑实际可行性，因为它会影响总体实现复杂度并要求额外整定。
 
-#fig("6.10", [非线性 $op("fal")(dot)$ 函数设计参数 $alpha$（左图；在常用 $delta = 2$ 下绘制）与 $delta$（右图；在常用 $alpha = 0.75$ 下绘制）的影响。参数 $delta$ 表示发生瞬时缩放时的输入信号值，$alpha$ 表示该缩放的强度。在 $alpha = 1$ 的特殊情形下根本不发生非线性缩放（无论 $delta$ 值如何），$op("fal")(dot)$ 函数对输入信号无影响，即 $x_"out"(t) = x_"in"(t)$（左图黑色曲线）], image("../figures/fig6.10.png", width: 82%))
+#fig("6.10", [非线性 $op("fal")(dot)$ 函数设计参数 $alpha$（左图；在常用 $delta = 2$ 下绘制）与 $delta$（右图；在常用 $alpha = 0.75$ 下绘制）的影响。参数 $delta$ 表示发生瞬时缩放时的输入信号值，$alpha$ 表示该缩放的强度。在 $alpha = 1$ 的特殊情形下根本不发生非线性缩放（无论 $delta$ 值如何），$op("fal")(dot)$ 函数对输入信号无影响，即 $x_"out"(t) = x_"in"(t)$（左图黑色曲线）], image("../figures/fig6.10.svg", width: 82%))
 
 #strong[例：非线性加权的影响]　通过如下仿真实例展示非线性分量对 ADRC 性能的影响。再次考察 5.1 节的标称通用二阶对象模型，比较两种 ADRC 设计：一种用“标准”线性加权，另一种用基于 $op("fal")(dot)$ 函数的非线性加权。
 
@@ -173,7 +173,7 @@
 
 为作比较，从“标准”LADRC 出发，向其中加入非线性分量：先在观测器中，再在控制器中，最后两者都加。所得结果如图 6.11 所示。可见非线性项可在某些方面带来好处，但在其他方面带来代价。因此恰当选择、放置与整定非线性附加项应是有意识的决定，基于实际控制需求与限制，必然导致某种折衷。例如结构 NADRC3 中，非线性项不仅提高了扰动抑制与响应速度，还导致比线性对应更大的超调。而且，加入非线性可能带来的改善都伴随相当显著的代价：需要实现和整定更多元素。就个人而言，我们建议总是从线性 ADRC 开始，再由此出发。只要任务完成，工程实践偏爱简洁。这也是本书几乎只聚焦线性 ADRC 形式的又一个原因。
 
-#fig("6.11", [比较未修改（“标准”）LADRC（第 3 章）与其非线性变体的阶跃响应仿真实例：带 NESO 的结构（记为 NADRC1）、带 NLSEF（NADRC2），以及同时带 NESO 与 NLSEF（NADRC3）。对象为归一化二阶系统 $P(s) = 1/(s^2 + 2s + 1)$，ADRC 参数为 $N = 2$、$b_0 = 1$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。$op("fal")(dot)$ 函数参数整定以改善扰动抑制：非线性观测器（6.18）中取 $alpha = 1.75$、$delta = 8 dot 10^(-5)$；非线性控制器（6.16）中取 $alpha_1 = 0.7$、$alpha_2 = 0.9$、$delta = 3 dot 10^(-3)$。为测试扰动抑制，从 $t = 5 "s"$ 起施加未建模输入扰动 $d = 0.5$。图为清晰起见已放大], image("../figures/fig6.11.png", width: 84%))
+#fig("6.11", [比较未修改（“标准”）LADRC（第 3 章）与其非线性变体的阶跃响应仿真实例：带 NESO 的结构（记为 NADRC1）、带 NLSEF（NADRC2），以及同时带 NESO 与 NLSEF（NADRC3）。对象为归一化二阶系统 $P(s) = 1/(s^2 + 2s + 1)$，ADRC 参数为 $N = 2$、$b_0 = 1$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。$op("fal")(dot)$ 函数参数整定以改善扰动抑制：非线性观测器（6.18）中取 $alpha = 1.75$、$delta = 8 dot 10^(-5)$；非线性控制器（6.16）中取 $alpha_1 = 0.7$、$alpha_2 = 0.9$、$delta = 3 dot 10^(-3)$。为测试扰动抑制，从 $t = 5 "s"$ 起施加未建模输入扰动 $d = 0.5$。图为清晰起见已放大], image("../figures/fig6.11.svg", width: 84%))
 
 #h2[6.4 基于误差的 ADRC]
 
@@ -204,11 +204,13 @@
 #h3[6.4.1 状态空间形式]
 
 与 3.1 节基于输出的情形类似，这里好的起点是把（6.22）——误差域中的受扰积分器链——写成状态空间形式，得到
-#eqn("6.24", $ underbrace(mat(dot(x)_1; dots.v; dot(x)_(N+1)), dot(bold(x))(t)) = underbrace(mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)), bold(A)) dot underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)) - underbrace(mat(0_((N-1) times 1); b_0; 0), bold(b)) dot u(t) + mat(0_(N times 1); 1) dot f^*(t), quad e(t) = underbrace(mat(1, 0_(1 times N)), bold(c)^T) dot underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)). $)
+#eqn("6.24", $ underbrace(mat(dot(x)_1; dots.v; dot(x)_(N+1)), dot(bold(x))(t)) = underbrace(mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)), bold(A)) dot underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)) - underbrace(mat(0_((N-1) times 1); b_0; 0), bold(b)) dot u(t) + mat(0_(N times 1); 1) dot f^*(t), \
+quad e(t) = underbrace(mat(1, 0_(1 times N)), bold(c)^T) dot underbrace(mat(x_1(t); dots.v; x_(N+1)(t)), bold(x)(t)). $)
 由（6.24）中的 $bold(c)^T$ 可见第一个状态变量是 $x_1(t) = e(t)$。再看 $bold(A)$ 可知对 $i = 1, dots, N-1$ 有 $dot(x)_i(t) = x_(i+1)(t)$，即 $x_(i+1)(t)$ 是 $e(t)$ 的第 $i$ 阶导数。换言之，（6.24）中的估计状态向量 $hat(bold(x))(t)$ 与前面（3.16）所示相反，现在由估计反馈误差 $hat(e)(t)$ 及其连续时间导数组成。倒数第二个状态方程为 $dot(x)_N(t) = x_(N+1)(t) - b_0 dot u(t)$，对应 $e^((N))(t) = f^*(t) - b_0 dot u(t)$。这意味着 $f^*(t)$ 是状态变量向量的最后元素，$x_(N+1)(t) = f^*(t)$，因此最后一行正确地给出 $dot(x)_(N+1)(t) = dot(f)^*(t)$。
 
 对上述状态空间中的扩张状态系统模型，可设计如下龙伯格观测器以获取状态估计 $hat(bold(x))^T(t) = mat(hat(x)_1(t), dots, hat(x)_(N+1)(t))$，其中只有 $u(t)$ 与 $e(t)$ 可测：
-#eqn("6.25", $ underbrace(mat(dot(hat(x))_1; dots.v; dot(hat(x))_(N+1)), dot(hat(bold(x)))(t)) = underbrace(mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)), bold(A)) dot underbrace(mat(hat(x)_1(t); dots.v; hat(x)_(N+1)(t)), hat(bold(x))(t)) - underbrace(mat(0_((N-1) times 1); b_0; 0), bold(b)) dot u(t) + underbrace(mat(l_1; dots.v; l_(N+1)), bold(l)) dot (e(t) - hat(e)(t)), quad hat(e)(t) = mat(1, 0_(1 times N)) dot mat(hat(x)_1(t); dots.v; hat(x)_(N+1)(t)). $)
+#eqn("6.25", $ underbrace(mat(dot(hat(x))_1; dots.v; dot(hat(x))_(N+1)), dot(hat(bold(x)))(t)) = underbrace(mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)), bold(A)) dot underbrace(mat(hat(x)_1(t); dots.v; hat(x)_(N+1)(t)), hat(bold(x))(t)) - underbrace(mat(0_((N-1) times 1); b_0; 0), bold(b)) dot u(t) + underbrace(mat(l_1; dots.v; l_(N+1)), bold(l)) dot (e(t) - hat(e)(t)), \
+quad hat(e)(t) = mat(1, 0_(1 times N)) dot mat(hat(x)_1(t); dots.v; hat(x)_(N+1)(t)). $)
 这可写成更紧凑的形式
 #eqn("6.26", $ dot(hat(bold(x)))(t) = bold(A) dot hat(bold(x))(t) - bold(b) dot u(t) + bold(l) dot (e(t) - bold(c)^T dot hat(bold(x))(t)), $)
 其中 $bold(l) = mat(l_1, dots, l_(N+1))^T$ 为观测器增益，可用例如 3.2.2 节已引入的带宽参数化方法整定。
@@ -225,13 +227,13 @@
 
 那么，把 ADRC 表达成这种替代的、基于误差的形式，其依据是什么？有几个理由，但先从最明显的说起。参考导数的可用性不再是问题，因为观测器在运行中间接重构它们，估计反馈误差及其连续导数。考虑固定设定值控制任务时，即参考信号的高阶导数为零（除了可能的设定值阶跃变化），基于误差的 ADRC 呈现出非常奇特的行为，尤其是与“标准”基于输出的变体相比。
 
-#fig("6.13", [基于误差（实线）与基于输出（虚线）ADRC 的闭环阶跃响应与扰动抑制。对象具有归一化二阶低通特性 $P(s) = 1/(s^2 + 2s + 1)$。整定参数为 $N = 2$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。从 $t = 3 "s"$ 起在对象输入端施加扰动 $d = -5$。注意基于误差的 ADRC 上升时间大为缩短，但需要巨大的控制努力 $u(t)$——此处未完全显示，因为 $u(t)$ 图放大以聚焦于相同的扰动抑制行为], image("../figures/fig6.13.png", width: 84%))
+#fig("6.13", [基于误差（实线）与基于输出（虚线）ADRC 的闭环阶跃响应与扰动抑制。对象具有归一化二阶低通特性 $P(s) = 1/(s^2 + 2s + 1)$。整定参数为 $N = 2$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。从 $t = 3 "s"$ 起在对象输入端施加扰动 $d = -5$。注意基于误差的 ADRC 上升时间大为缩短，但需要巨大的控制努力 $u(t)$——此处未完全显示，因为 $u(t)$ 图放大以聚焦于相同的扰动抑制行为], image("../figures/fig6.13.svg", width: 84%))
 
 图 6.13 显示了这一点：基于误差的 ADRC 产生非常迅速的暂态系统响应，源于巨大的初始控制信号，而这又产生显著超调。这是基于误差的 ADRC 估计未知参考信号导数的结果——对阶跃参考变化而言这些导数巨大。有趣的是，两种被测控制变体具有相同水平的扰动抑制——这一特性本节后面还会回到。
 
 另一方面，基于误差的 ADRC 在轨迹跟踪任务中显示出潜力，如第二个例子图 6.14 所示，其中参考不断变化。此时它比基于输出的 ADRC 提供显著改善的跟踪质量，即便初始控制信号增大与状态收敛到合适值所需时间有关。应提醒，本例考虑的两种 ADRC 方案在观测器或控制器综合过程中都不显式利用参考导数的信息，因此与 6.2 节所见不同。
 
-#fig("6.14", [基于误差（实线）与基于输出（虚线）ADRC 对正弦参考 $r(t) = sin(2 pi/3 "s" dot t)$ 的跟踪性能。对象与整定参数同图 6.13], image("../figures/fig6.14.png", width: 84%))
+#fig("6.14", [基于误差（实线）与基于输出（虚线）ADRC 对正弦参考 $r(t) = sin(2 pi/3 "s" dot t)$ 的跟踪性能。对象与整定参数同图 6.13], image("../figures/fig6.14.svg", width: 84%))
 
 另一方面，使用基于误差的 ADRC 变体的第二个潜在理由在把控制器表示为传递函数形式时最易描述，因此现在转向其在 $s$ 域的输入输出表示。
 
@@ -252,7 +254,8 @@
 其中引入缩写系统矩阵 $bold(A)_"CL"$ 表示闭环控制器/观测器动态：
 #eqc($ bold(A)_"CL" = bold(A) - bold(l) bold(c)^T - 1/b_0 bold(b) bold(k)^T bold(1) = mat(0_(N times 1), bold(I)_(N times N); 0, 0_(1 times N)) - mat(bold(l), 0_((N+1) times N)) - mat(0_((N-1) times N), 0; bold(k)^T, 1; 0_(1 times N), 0), $)
 它与式（4.16）所见具有相同形式。现在把（6.28）代回（6.27）的拉普拉斯变换，从方程中消去 $hat(bold(x))(s)$，即可得到控制器的传递函数：
-#eqn("6.29", $ u(s) = 1/b_0 mat(k_1, dots, k_N, 1) dot (s bold(I) - bold(A)_"CL")^(-1) dot bold(l) dot e(s) = (b_0 dot det(s bold(I) - bold(A)_"CL"))^(-1) dot mat(k_1, dots, k_N, 1) dot "adj"(s bold(I) - bold(A)_"CL") dot bold(l) dot e(s). $)
+#eqn("6.29", $ u(s) = 1/b_0 mat(k_1, dots, k_N, 1) dot (s bold(I) - bold(A)_"CL")^(-1) dot bold(l) dot e(s) \
+= (b_0 dot det(s bold(I) - bold(A)_"CL"))^(-1) dot mat(k_1, dots, k_N, 1) dot "adj"(s bold(I) - bold(A)_"CL") dot bold(l) dot e(s). $)
 因此可如下用单个传递函数给出基于误差的 ADRC 控制律，这也如图 6.15 所示：
 #eqn("6.30", $ u(s) = C_"FB"(s) dot e(s). $)
 其中 $C_"FB"$ 表示反馈控制器传递函数，可直接从（6.29）读出：
@@ -273,7 +276,7 @@
 
 关于基于误差与基于输出 ADRC 方案之间的联系：基于输出 ADRC 中 $C_"PF"$ 的存在对稳定性裕度、对测量噪声的敏感度或扰动抑制没有影响，但影响稳态参考跟踪性能，如图 6.17 所示。简言之，例如从图 6.15 可见，基于误差的 ADRC 具有更简单、更紧凑的设计，导致更简单的实现（因为缺少前置滤波器），但代价是降低了对暂态跟踪性能的控制。
 
-#fig("6.17", [基于输出 ADRC（虚线）与基于误差 ADRC（实线）的闭环阶跃响应，后者结合参考信号滤波器 $F(s) = 1/(T^2 s^2 + 2 T s + 1)$，$T$ 从 0.1 s（较深色）到 0.5 s（较亮色）。对象具有归一化二阶低通特性 $P(s) = 1/(s^2 + 2s + 1)$。整定参数为 $N = 2$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。为基于误差的 ADRC 使用定制前置滤波器可实现真正 2DOF 设计，而基于输出 ADRC 设计固定在临界阻尼响应], image("../figures/fig6.17.png", width: 84%))
+#fig("6.17", [基于输出 ADRC（虚线）与基于误差 ADRC（实线）的闭环阶跃响应，后者结合参考信号滤波器 $F(s) = 1/(T^2 s^2 + 2 T s + 1)$，$T$ 从 0.1 s（较深色）到 0.5 s（较亮色）。对象具有归一化二阶低通特性 $P(s) = 1/(s^2 + 2s + 1)$。整定参数为 $N = 2$、$omega_"CL" = 3 "rad/s"$、$k_"ESO" = 10$。为基于误差的 ADRC 使用定制前置滤波器可实现真正 2DOF 设计，而基于输出 ADRC 设计固定在临界阻尼响应], image("../figures/fig6.17.svg", width: 84%))
 
 在进入下一话题之前，还有基于误差 ADRC 一个此前未提到的有趣特性。把 ADRC 重写为基于误差的形式，使其可直接与现有工业控制器（如 PI 与 PID）比较，后者也常以基于误差形式表达。这对有兴趣推动 ADRC 作为标准控制器可行替代方案在工业实践中采用的人可能很有帮助。以现场工程师熟悉的形式表达 ADRC，可能是它的卖点之一。
 

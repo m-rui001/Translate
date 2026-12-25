@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // 静态程序分析 —— 中文 Typst 书稿主文件
 // 原著：Anders Møller、Michael I. Schwartzbach, Static Program Analysis (2026 修订版)
@@ -43,6 +44,7 @@
 
 // ---------- 目录 ----------
 #set page(numbering: "i")
+#counter(page).update(1)
 #show outline.entry.where(level: 1): it => {
   v(0.8em, weak: true)
   set block(above: 0.45em, below: 0.2em)
@@ -51,6 +53,7 @@
 #outline(title: [目　录], depth: 2, indent: auto)
 
 // ---------- 正文 ----------
+#pagebreak(weak: true)
 #counter(page).update(1)
 #set page(numbering: "1")
 

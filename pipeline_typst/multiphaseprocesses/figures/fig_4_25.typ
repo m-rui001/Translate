@@ -76,7 +76,7 @@
     text(size: 10pt, fill: c-ink)[0.5 mol% \[Ru\]])
   // 箭头下方条件
   draw.content(P(314, 133), anchor: "center",
-    text(size: 10pt, fill: c-ink)[ethylene glycol/MeOH])
+    text(size: 10pt, fill: c-ink)[乙二醇/甲醇])
   draw.content(P(316, 166), anchor: "center",
     text(size: 10pt, fill: c-ink)[T = 50°C])
 

@@ -36,8 +36,8 @@ $C=C_0 C_1=n.$
 
 #eqn("25.1")[
 $ |v_(x,i)⟩ = cases(
-sum_sigma sqrt(w_(e_(sigma,i))) |sigma,x_sigma⟩ & "如果" f(x)=0,
-sum_sigma sqrt(p_(e_(sigma,i))/w_(e_(sigma,i))) |sigma,x_sigma⟩ & "如果" f(x)=1,
+sum_sigma sqrt(w_(e_(sigma,i))) |(sigma,x_sigma)⟩ & "如果" f(x)=0,
+sum_sigma sqrt(p_(e_(sigma,i))/w_(e_(sigma,i))) |(sigma,x_sigma)⟩ & "如果" f(x)=1,
 ) $
 ]
 
@@ -123,7 +123,8 @@ $ binom(n-2,r-2)binom(n-2,r-2)^(-2) = binom(n-2,r-2)^(-1) $
 
 由此得到总复杂度
 
-$ O(r) + sqrt((n-r+2)binom(n,r-2)binom(n-2,r-2)^(-1)) + sqrt((n-r+1)binom(n,r-1)binom(n-2,r-2)^(-1)) = O(r) + sqrt(n(n-1)/(n-r+1)) + sqrt(n(n-1)/(r-1)) $
+$ O(r) + sqrt((n-r+2)binom(n,r-2)binom(n-2,r-2)^(-1)) + sqrt((n-r+1)binom(n,r-1)binom(n-2,r-2)^(-1)) \
+  = O(r) + sqrt(frac(n(n-1), n-r+1)) + sqrt(frac(n(n-1), r-1)) $
 
 #eqn("25.10")[$ sqrt((n-r+2) binom(n,r-2) binom(n-2,r-2)^(-1)) = O(n) $]
 

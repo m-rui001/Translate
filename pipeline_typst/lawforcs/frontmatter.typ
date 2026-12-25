@@ -362,7 +362,7 @@
       grid(
         columns: (5.4em, 1fr),
         column-gutter: 0.6em,
-        inset: (y: 2.4pt),
+        inset: (y: 2.0pt),
         text(font: "Noto Sans SC", weight: "bold")[#a],
         m,
       )
@@ -373,6 +373,7 @@
 
 #let toc-page() = {
   heading(level: 1, outlined: false, bookmarked: false)[目录]
+  show outline.entry: set text(size: 9.5pt)
   outline(title: none, depth: 5, indent: auto)
   pagebreak(weak: true)
 }

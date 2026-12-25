@@ -80,7 +80,7 @@
     rotate(-90deg, reflow: true, text(size: 12pt)[Recycle Stream #text(style: "italic")[F]#sub("Rec") / g / h]),
     anchor: "center",
   )
-  draw.content(P((x0 + x1) / 2, 362), text(size: 12pt)[Operation Time / h], anchor: "center")
+  draw.content(P((x0 + x1) / 2, 362), text(size: 12pt)[运行时间/h], anchor: "center")
 
   // 三条台阶曲线（按原图平台高度与切换时刻）
   // Water（蓝）：1.1 h 起升至 160，2.1 h 起为 190，随后稳定在 ~185
@@ -97,9 +97,10 @@
     (9.0, 189), (12.0, 189), (12.0, 191), (13.4, 191), (13.4, 195),
     (13.9, 195), (13.9, 165), (15.0, 165),
   ), c-oil)
-  // Mix（灰）：1.1 h 起 260，2.1 h 起 310，3.1 h 起 335，5 h 后缓慢升至 ~345，14.1 h 降至 335
+  // Mix（灰）：1.05 h 先冲高至 ~326 随即回落 260（原图窄脉冲），2.1 h 起 310，3.1 h 起 335，
+  // 5 h 后缓慢升至 ~345，14.1 h 降至 335
   steps(tx, tyf, (
-    (0.0, 0), (1.1, 0), (1.1, 260), (2.0, 260), (2.0, 265), (2.1, 265),
+    (0.0, 0), (1.05, 0), (1.05, 326), (1.15, 326), (1.15, 260), (2.0, 260), (2.0, 265), (2.1, 265),
     (2.1, 310), (3.0, 310), (3.0, 335), (4.0, 335), (4.0, 338), (5.0, 338),
     (5.0, 342), (7.0, 342), (7.0, 344), (12.0, 344), (12.0, 342),
     (13.4, 342), (13.4, 345), (14.1, 345), (14.1, 336), (15.0, 336),
@@ -107,11 +108,11 @@
   // 图例框
   draw.rect(P(268, 224), P(728, 264), fill: white, stroke: stroke(paint: c-ink, thickness: 1.0pt), radius: 8 * u)
   draw.line(P(278, 244), P(345, 244), stroke: stroke(paint: c-oil, thickness: 1.8pt))
-  draw.content(P(356, 244), text(size: 12pt)[Oil], anchor: "west")
+  draw.content(P(356, 244), text(size: 12pt)[油相], anchor: "west")
   draw.line(P(419, 244), P(486, 244), stroke: stroke(paint: c-mix, thickness: 1.8pt))
-  draw.content(P(497, 244), text(size: 12pt)[Mix], anchor: "west")
+  draw.content(P(497, 244), text(size: 12pt)[混合相], anchor: "west")
   draw.line(P(565, 244), P(632, 244), stroke: stroke(paint: c-wat, thickness: 1.8pt))
-  draw.content(P(643, 244), text(size: 12pt)[Water], anchor: "west")
+  draw.content(P(643, 244), text(size: 12pt)[水], anchor: "west")
 
   // ==================================================================
   // 下面板：温度
@@ -141,10 +142,10 @@
   }
   draw.content(
     P(26, (by0 + by1) / 2),
-    rotate(-90deg, reflow: true, text(size: 12pt)[Temperature / °C]),
+    rotate(-90deg, reflow: true, text(size: 12pt)[温度 / °C]),
     anchor: "center",
   )
-  draw.content(P((x0 + x1) / 2, 776), text(size: 12pt)[Operation Time / h], anchor: "center")
+  draw.content(P((x0 + x1) / 2, 776), text(size: 12pt)[运行时间/h], anchor: "center")
 
   // 曲线：Settler（黑实线）自 ~79 °C 分级降至 ~70.5 °C；
   //       Reactor（红虚线）在 1.2~2.1 h 间短时降至 93 °C，其余维持 95 °C。
@@ -165,7 +166,7 @@
   // 图例框
   draw.rect(P(310, 452), P(682, 496), fill: white, stroke: stroke(paint: c-ink, thickness: 1.0pt), radius: 8 * u)
   draw.line(P(322, 474), P(389, 474), stroke: stroke(paint: c-ink, thickness: 1.9pt))
-  draw.content(P(400, 474), text(size: 12pt)[Settler], anchor: "west")
+  draw.content(P(400, 474), text(size: 12pt)[沉降器], anchor: "west")
   draw.line(P(487, 474), P(554, 474), stroke: (paint: c-red, thickness: 1.9pt, dash: (9pt, 4pt)))
-  draw.content(P(565, 474), text(size: 12pt)[Reactor], anchor: "west")
+  draw.content(P(565, 474), text(size: 12pt)[反应器], anchor: "west")
 })

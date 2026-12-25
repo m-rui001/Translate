@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // 运动与锻炼心理学精要：开放获取教材
 // 原书：Essentials of Exercise and Sport Psychology: An Open Access Textbook
@@ -31,7 +32,7 @@
   zhsub: "开放获取教材",
   orig: "Essentials of Exercise and Sport Psychology: An Open Access Textbook",
   tags: "运动心理学 · 锻炼 · 心理健康 · 开放获取",
-  authors: "Zachary Zenko　Leighton Jones　编",
+  authors: "扎卡里·曾科　莱顿·琼斯　编",
   authors_orig: "Society for Transparency, Openness, and Replication in Kinesiology · 2021",
   pub: "STORK　·　2021",
   foot: "开放获取 · 中文全译本",
@@ -89,6 +90,7 @@
 
 // ---------- 目录 ----------
 #set page(numbering: "i", header: none)
+#counter(page).update(1)
 #show outline.entry.where(level: 1): it => {
   v(0.45em, weak: true)
   strong(it)

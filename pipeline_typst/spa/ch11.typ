@@ -673,7 +673,7 @@ pt(n) = ∅
 
 注意，即使没有记录，我们也可以用 TIP 程序产生有趣的堆结构。非平凡堆的一个例子是
 
-#fig(image("figures/ch11_heap.png", width: 44%), caption: [非平凡堆结构的程序变量示意。])
+#fig(image("figures/ch11_heap.svg", width: 44%), caption: [非平凡堆结构的程序变量示意。])
 
 其中 `x`、`y` 和 `z` 是程序变量。我们将寻求回答关于程序变量中包含的结构是否互不相交的问题。在上例中，`x` 和 `y` 共享部分结构，而 `y` 和 `z` 互不相交。这类信息可能有用，例如在优化编译器中自动并行化执行。对于这样的分析，流不敏感推理有时太不精确。不过，我们可以创建 Andersen 分析的流敏感变体。
 
@@ -725,7 +725,7 @@ while (n>0) {
 
 循环之后，分析产生以下指向图：
 
-#fig(image("figures/ch11_points_graph.png", width: 62%), caption: [循环之后的流敏感指向图。])
+#fig(image("figures/ch11_points_graph.svg", width: 62%), caption: [循环之后的流敏感指向图。])
 
 从这个结果我们可以安全地断定 `x` 和 `y` 总是互不相交。
 

@@ -203,14 +203,14 @@
 
 // 顶部名称（各烧杯上方居中）
 #let top-labels() = {
-  draw.content(P(37, 41), head-text[添加剂], anchor: "center")
-  draw.content(P(191, 41), head-text[无], anchor: "center")
-  draw.content(P(359, 41), head-text[纳米粒子], anchor: "center")
-  draw.content(P(538, 41), head-text[清洁剂], anchor: "center")
-  draw.content(P(715, 41), head-text[溶剂], anchor: "center")
-  draw.content(P(905, 41), head-text[溶剂], anchor: "center")
+  // 原图顶部名称中心 y≈30（比原稿 y=41 高 11 px，贴近页顶）
+  draw.content(P(37, 30), head-text[添加剂], anchor: "center")
+  draw.content(P(191, 30), head-text[无], anchor: "center")
+  draw.content(P(359, 30), head-text[纳米粒子], anchor: "center")
+  draw.content(P(538, 30), head-text[清洁剂], anchor: "center")
+  draw.content(P(715, 30), head-text[溶剂], anchor: "center")
+  draw.content(P(905, 30), head-text[溶剂], anchor: "center")
 }
-
 // 左侧图例（U/P/K/A 的含义）
 #let legend() = {
   let entries = (
@@ -305,7 +305,7 @@
     beaker-outline(xc)
     stirrer(xc)
     draw.content(P(xc, 150), label-text[U+P+A+K], anchor: "center")
-    caption(374, 267, [Pickering], [乳剂])
+    caption(374, 267, [皮克林], [乳剂])
   }
 
   // --- 烧杯三：微乳液系统（U+A / 微乳液带 / P+A+K 三层） ---

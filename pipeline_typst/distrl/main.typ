@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 《分布强化学习》中文译本
 // Marc G. Bellemare, Will Dabney, Mark Rowland 著；坟头草 译

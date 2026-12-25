@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 // 《音乐的力量：证据探索》中文译本
 // Susan Hallam & Evangelos Himonides, The Power of Music (OBP, 2022)

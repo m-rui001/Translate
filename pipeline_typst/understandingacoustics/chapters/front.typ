@@ -50,9 +50,9 @@ Ning Xiang，伦斯勒理工学院
 Steven L. Garrett
 Pine Grove Mills, PA, USA
 
-ISSN 1868-4513 \quad ISSN 1868-4521（电子版）
+ISSN 1868-4513 #h(1.2em) ISSN 1868-4521（电子版）
 Graduate Texts in Physics
-ISBN 978-3-030-44786-1 \quad ISBN 978-3-030-44787-8（电子书）
+ISBN 978-3-030-44786-1 #h(1.2em) ISBN 978-3-030-44787-8（电子书）
 https://doi.org/10.1007/978-3-030-44787-8
 
 © 编辑（如适用）及作者 2020
@@ -69,8 +69,8 @@ https://doi.org/10.1007/978-3-030-44787-8
 
 #dedication[
 #align(center)[
-  \_献给伊兹、莫、\_ \
-  \_塞思和格雷格\_
+  #emph[献给伊兹、莫、\
+  塞思和格雷格]
 ]
 ]
 
@@ -102,7 +102,7 @@ ASA 的出版物和会议体现了这些技术委员会的多样性。特别是�
 
 维内克拉森基金会的慷慨资助使施普林格（Springer）得以将本第二版做成“开放获取”教科书——它可在全球免费下载，印刷版也将以大幅降低的价格提供。他们的时机再好不过了，因为本第二版将在 2020 国际声学年期间出版#footnote[L. K. Jones, “Preparing for the International Year of Sound 2020,” Acoustics Today 15(4), 68–69 (2019).]。
 
-Pine Grove Mills, PA, USA \h(1fr) Steven L. Garrett
+Pine Grove Mills, PA, USA #h(1fr) Steven L. Garrett
 
 == 第一版前言
 
@@ -335,7 +335,7 @@ Pine Grove Mills, PA, USA \h(1fr) Steven L. Garrett
   [$Re [ ]$], [], [实部], [（1.69）],
   [$R$], [$"J/K"$], [通用气体常数], [（1.16），（7.3）],
   [$T$], [$"N/m"$], [单位长度膜张力], [（6.1）],
-  [$"bar"(x)$], [], [统计平均值], [（1.87）],
+  [$macron(x)$], [], [统计平均值], [（1.87）],
 )
 
 #quote(block: true)[

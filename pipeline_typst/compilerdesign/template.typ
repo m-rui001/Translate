@@ -44,15 +44,15 @@
       #it
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 0.85em, below: 0.8em, width: 100%)[
     #set text(size: 13pt, weight: "bold", fill: accent)
     #it
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.45em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set text(size: 11.4pt, weight: "bold")
     #it
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, width: 100%)[
     #set text(size: 10.6pt, weight: "bold")
     #it
   ]
@@ -139,7 +139,7 @@
 // ===== 列表辅助：无缩进、悬挂对齐 =====
 #let bullets(..items) = {
   let arr = items.pos()
-  set par(first-line-indent: 0pt, justify: true, leading: 0.82em, spacing: 0.42em)
+  set par(first-line-indent: 0pt, justify: true, leading: 0.55em, spacing: 0.2em)
   grid(
     columns: (auto, 1fr),
     column-gutter: 0.5em,
@@ -151,7 +151,7 @@
 
 #let numbers(..items) = {
   let arr = items.pos()
-  set par(first-line-indent: 0pt, justify: true, leading: 0.82em, spacing: 0.42em)
+  set par(first-line-indent: 0pt, justify: true, leading: 0.55em, spacing: 0.2em)
   let cells = ()
   for (i, it) in arr.enumerate() {
     cells.push(text(font: ("Times New Roman", "Noto Serif SC"))[#(i + 1).])

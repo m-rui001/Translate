@@ -75,15 +75,15 @@ $ M^(-1) A x = M^(-1) b, $
 // ---------- 图 1.1 ----------
 #fig("1.1", [结构工程问题中稀疏矩阵非零元的位置（左）及其 Cholesky 因子 $L$ 的 $L + L^T$ 中非零元的位置（右）。],
   grid(columns: (1fr, 1fr), column-gutter: 10pt, align: center + bottom,
-    image("../figures/fig1_1a.png", width: 78%),
-    image("../figures/fig1_1b.png", width: 78%),
+    image("../figures/fig1_1a.svg", width: 78%),
+    image("../figures/fig1_1b.svg", width: 78%),
   ))
 
 // ---------- 图 1.2 ----------
 #fig("1.2", [图 1.1 中矩阵经对称置换后非零元的位置（左）及其置换矩阵的 Cholesky 因子 $overline(L)$ 的 $overline(L) + overline(L)^T$ 中非零元的位置（右）。],
   grid(columns: (1fr, 1fr), column-gutter: 10pt, align: center + bottom,
-    image("../figures/fig1_2a.png", width: 78%),
-    image("../figures/fig1_2b.png", width: 78%),
+    image("../figures/fig1_2a.svg", width: 78%),
+    image("../figures/fig1_2b.svg", width: 78%),
   ))
 
 == 1.2　基本术语与概念
@@ -238,7 +238,7 @@ $ y(d) = alpha d^2 + beta d - gamma, quad alpha != 0. $
     ([$"valV"$], [$1.$], [$-2.$], [$-3.$], [$5.$], [$3.$]),
     ([$"indV"$], [1], [2], [4], [6], [7]),
   ))
-])
+], breakable: false)
 
 另外，也可以使用链表。现代编程语言往往直接支持链表这种抽象数据结构，但在稀疏矩阵算法中，通常用数组显式地实现链表，并配一个指向第一个元素的整数（头指针）。每个元素都关联一个链接，指向下一个元素；若它是链表中的最后一个元素，则链接为空。调整链接就能按不同顺序扫描这些值，而无需移动它们的物理位置。把向量 (1.3) 存为链表如图例 1.2 所示。这里 $v$ 以两种不同方式存储，突出了元素的顺序由链接决定，而不是由元素的物理位置决定。
 

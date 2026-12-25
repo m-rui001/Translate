@@ -163,7 +163,7 @@
   }
   // 旋转的 y 轴标题与底部 x 轴标题
   draw.content(P(359, 123), anchor: "center",
-    rotate(-90deg, reflow: true, box(width: 3.6cm, height: 0.55cm, align(center, text(size: L(14.5), fill: c-ink)[Conversion [wt%]]))))
+    rotate(-90deg, reflow: true, box(width: 3.6cm, height: 0.55cm, align(center, text(size: L(14.5), fill: c-ink)[Conversion [重量%]]))))
   txt(538, 281, 19, [reaction time [h]])
   // 顶部断轴符号：两侧斜线与两支向上小箭头
   draw.line(P(400, 12), P(412, 0), stroke: sw-tick)
@@ -206,15 +206,15 @@
   for (x, y) in small-drops {
     draw.circle(P(x, y), radius: L(13.5), fill: c-yellow, stroke: none)
   }
-  txt(745, 57, 18, [Oil], weight: "bold")
+  txt(745, 57, 18, [油相], weight: "bold")
   size-label(808, 81, 13.5, [nm])
-  // 游离胶囊（位于油相中）
-  capsule(827, 56, 24, 13, -42deg)
-  capsule(774.5, 100, 24, 13, -80deg)
-  capsule(813, 132, 24, 13, -75deg)
-  capsule(762, 177, 24, 13, -85deg)
-  capsule(809, 217, 24, 13, -40deg)
-  capsule(757, 264, 24, 13, -20deg)
+  // 游离胶囊（位于油相中；按原图位置与倾角）
+  capsule(824, 62, 24, 13, -42deg)
+  capsule(771.5, 100, 24, 13, -80deg)
+  capsule(805, 135, 24, 13, -72deg)
+  capsule(761, 177, 24, 13, -85deg)
+  capsule(811, 217, 24, 13, -40deg)
+  capsule(756, 264, 24, 13, -20deg)
 
   // --- 竖直虚线：油相 | 乳液区 分界（x=848） ---
   {
@@ -225,42 +225,48 @@
     }
   }
   // 顶部区域标签
-  txt(932, 12, 20, [emulsions (PEs)])
+  txt(932, 12, 20, [乳液（PEs）])
 
-  // --- 右侧乳液区：大油滴（μm 标注）与吸附其表面的表面活性剂胶囊 ---
-  let big-drops = ((906, 69), (954, 155), (899, 235))
-  for (x, y) in big-drops {
-    draw.circle(P(x, y), radius: L(33), fill: c-yellow, stroke: none)
+  // --- 右侧乳液区：三个大油滴（直径约 85 px，原图比例）与吸附其表面的胶囊 ---
+  let big-drops = ((908, 80, 42), (958, 160, 43), (892, 235, 43))
+  for (x, y, r) in big-drops {
+    draw.circle(P(x, y), radius: L(r), fill: c-yellow, stroke: none)
   }
-  size-label(906, 69, 33, [μm])
+  // 顶部大油滴内的 "μm" 与水平双向箭头（原图箭头位于滴心附近、文字在其上方）
+  txt(908, 67, 17, [μm], weight: "bold")
+  draw.line(P(876, 82), P(940, 82), stroke: stroke(paint: c-ink, thickness: L(2)))
+  draw.line(P(876, 82), P(884, 78), stroke: stroke(paint: c-ink, thickness: L(2)))
+  draw.line(P(876, 82), P(884, 86), stroke: stroke(paint: c-ink, thickness: L(2)))
+  draw.line(P(940, 82), P(932, 78), stroke: stroke(paint: c-ink, thickness: L(2)))
+  draw.line(P(940, 82), P(932, 86), stroke: stroke(paint: c-ink, thickness: L(2)))
 
   // 顶部液滴周围的胶囊：沿界面切向排列（角度为屏幕角度，逆时针为正）
-  capsule(904, 30, 24, 13, 0deg)      // 正上方，水平
-  capsule(872.5, 51, 24, 13, 55deg)    // 左上，斜向
-  capsule(942, 53, 24, 13, -55deg)     // 右上，斜向
-  capsule(872, 89, 24, 13, 75deg)      // 左中，近竖直
-  capsule(939, 90, 24, 13, -75deg)     // 右中，近竖直
-  capsule(904, 108, 24, 13, 0deg)      // 正下方，水平
+  capsule(910, 33, 24, 13, 0deg)       // 正上方，水平
+  capsule(876, 54, 24, 13, 55deg)      // 左上，斜向
+  capsule(945, 56, 24, 13, -55deg)     // 右上，斜向
+  capsule(866, 84, 24, 13, 80deg)      // 左中，近竖直
+  capsule(953, 86, 24, 13, -80deg)     // 右中，近竖直
+  capsule(909, 124, 24, 13, 0deg)      // 正下方，水平
 
   // 右侧中部液滴周围的胶囊
-  capsule(952, 116, 24, 13, 5deg)      // 正上方
+  capsule(957, 116, 24, 13, 5deg)      // 正上方
   capsule(919, 137, 24, 13, 70deg)     // 左上
-  capsule(989, 139, 24, 13, -70deg)    // 右上
-  capsule(920, 174, 24, 13, 80deg)     // 左下
-  capsule(986, 176, 24, 13, -80deg)    // 右下
-  capsule(952, 194, 24, 13, 0deg)      // 正下方
+  capsule(997, 139, 24, 13, -70deg)    // 右上
+  capsule(917, 180, 24, 13, 82deg)     // 左下
+  capsule(999, 181, 24, 13, -82deg)    // 右下
+  capsule(957, 204, 24, 13, 0deg)      // 正下方
 
   // 底部液滴周围的胶囊
-  capsule(897, 196, 24, 13, 0deg)      // 正上方
-  capsule(864, 217, 24, 13, 75deg)     // 左上
-  capsule(934, 219, 24, 13, -75deg)    // 右上
-  capsule(864, 254, 24, 13, 105deg)    // 左下
-  capsule(931, 256, 24, 13, -105deg)   // 右下
-  capsule(896, 274, 24, 13, 0deg)      // 正下方
+  capsule(893, 189, 24, 13, 0deg)      // 正上方
+  capsule(857, 214, 24, 13, 78deg)     // 左上
+  capsule(935, 212, 24, 13, -78deg)    // 右上
+  capsule(858, 256, 24, 13, 105deg)    // 左下
+  capsule(929, 258, 24, 13, -105deg)   // 右下
+  capsule(892, 278, 24, 13, 0deg)      // 正下方
 
   // --- 底部：反应时间向右箭头 ---
   draw.line(P(720, 297), P(998, 297), stroke: stroke(paint: c-ink, thickness: L(2.6)))
   draw.line(P(1005, 297), P(986, 288), stroke: stroke(paint: c-ink, thickness: L(2.6)))
   draw.line(P(1005, 297), P(986, 306), stroke: stroke(paint: c-ink, thickness: L(2.6)))
-  txt(880, 310, 20, [Reaction time])
+  txt(880, 310, 20, [反应时间])
 })

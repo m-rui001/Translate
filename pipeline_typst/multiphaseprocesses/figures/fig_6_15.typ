@@ -109,50 +109,50 @@
   // 上层结构框内文字
   cline(594.5, 113, "上层结构")
   cline(594.5, 143, "优化（在以下情况下）", size: 10.5pt)
-  cline(594.5, 173, "uncertainties")
+  cline(594.5, 173, "不确定性")
 
   // 右上输出文字
   cline(1013, 126, "最优化的")
-  cline(1013, 158, "process", size: 12pt)
+  cline(1013, 158, "过程", size: 12pt)
 
   // 左侧输入文字（三行左对齐）
-  lline(14, 350, "Feasible reaction,")
-  lline(14, 376, "Screening")
-  lline(14, 402, "experiments")
+  lline(14, 350, "可行反应，")
+  lline(14, 376, "筛选")
+  lline(14, 402, "实验")
 
   // 参数估计框
   cline(411.5, 366, "参数")
-  cline(411.5, 392, "estimation")
+  cline(411.5, 392, "估算")
 
   // 灵敏度分析框
-  cline(774, 378, "Sensitivity analysis", size: 11pt)
+  cline(774, 378, "敏感性分析", size: 11pt)
 
   // 模型参数与置信区间（两行居中）
-  cline(352, 184, "Model parameters,")
-  cline(352, 209, "confidence intervals")
+  cline(352, 184, "型号参数，")
+  cline(352, 209, "置信区间")
 
   // 最优设计参数
-  cline(877, 235, "Optimal design parameters")
+  cline(877, 235, "最优设计参数")
 
   // 新测量值
-  cline(307, 503, "New measurements")
+  cline(307, 503, "新测量")
 
   // 成本函数灵敏度（三行左对齐）
-  lline(799, 475, "Sensitivities of the cost")
-  lline(799, 503, "function with respect to")
-  lline(799, 531, "the uncertain parameters")
+  lline(799, 475, "成本敏感性")
+  lline(799, 503, "相对于……的功能")
+  lline(799, 531, "不确定参数")
 
   // 新实验性能框
-  cline(411.5, 617, "Performance of new", size: 11pt)
-  cline(411.5, 647, "experiments")
+  cline(411.5, 617, "新...的性能", size: 11pt)
+  cline(411.5, 647, "实验")
 
   // 修正的最优实验设计框
-  cline(774, 595, "Modified optimal", size: 11pt)
-  cline(774, 624, "design of", size: 11pt)
-  cline(774, 654, "experiments")
+  cline(774, 595, "修正后的最优", size: 11pt)
+  cline(774, 624, "……的设计", size: 11pt)
+  cline(774, 654, "实验")
 
   // 最优实验条件（三行居中）
-  cline(583, 646, "Optimal", size: 11pt)
-  cline(583, 675, "experimental", size: 11pt)
-  cline(583, 703, "conditions", size: 11pt)
+  cline(583, 646, "最优", size: 11pt)
+  cline(583, 675, "实验的", size: 11pt)
+  cline(583, 703, "条件", size: 11pt)
 })

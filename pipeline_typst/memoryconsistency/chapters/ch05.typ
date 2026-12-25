@@ -1,6 +1,12 @@
 #import "../style.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
 
+// 程序顺序/内存顺序记号的统一下标写法
+#let _op(s) = text(size: 6pt, baseline: -0.3em, style: "italic", s)
+
+// 表格统一使用小字号（与原书排版一致）
+#show table: set text(size: 8.4pt)
+
 = 宽松内存一致性
 
 前两章探讨了顺序一致性（SC）与全存储顺序（TSO）这两种内存一致性模型。这两章把 SC 呈现为直观的模型，把 TSO 呈现为被广泛实现（例如在 x86 中）的模型。二者有时都称为*强*模型，因为每个模型的全局内存顺序通常尊重（保持）每线程的程序顺序。回想 SC 对同一线程的两个内存操作保持全部四种加载/存储组合的顺序（加载 → 加载、加载 → 存储、存储 → 存储、存储 → 加载），而 TSO 保持前三种顺序，但不保持存储 → 加载顺序。
@@ -42,7 +48,7 @@
 
 #tab([5.1], [什么顺序能保证 r2 和 r3 总是取得 NEW？])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt, text(size: 8.6pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("S1: data1 = NEW;")], [], [#raw("/* 初始时 data1 与 data2 = 0 且 flag ≠ SET */")],
       [#raw("S2: data2 = NEW;")], [], [],
@@ -50,13 +56,12 @@
       [], [#raw("B1: if (r1 ≠ SET) goto L1;")], [],
       [], [#raw("L2: r2 = data1;")], [],
       [], [#raw("L3: r3 = data2;")], [],
-    ]
   )
 ]
 
 #tab([5.2], [什么顺序能保证临界区 1 到 2 的正确交接？])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt, text(size: 8.6pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("A1: acquire(lock)")], [], [],
       [#raw("/* 临界区 1 开始 */")], [], [],
@@ -67,7 +72,6 @@
       [], [#raw("一些加载 L2i 与一些存储 S2j 交错")], [#raw("/* L2i 与 S2j 任意交错 */")],
       [], [#raw("/* 临界区 2 结束 */")], [],
       [], [#raw("R2: release(lock)")], [],
-    ]
   )
 ]
 
@@ -117,7 +121,7 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
 
 #tab([5.3], [为表 5.1 的程序添加 XC 的 FENCE])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt, text(size: 8.6pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("S1: data1 = NEW;")], [], [#raw("/* 初始时 data1 与 data2 = 0 且 flag ≠ SET */")],
       [#raw("S2: data2 = NEW;")], [], [],
@@ -127,7 +131,6 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
       [], [#raw("F2: FENCE")], [],
       [], [#raw("L2: r2 = data1;")], [],
       [], [#raw("L3: r3 = data2;")], [],
-    ]
   )
 ]
 
@@ -139,7 +142,7 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
 
 #tab([5.4], [为表 5.2 的临界区程序添加 XC 的 FENCE。（注意并非所有 FENCE 对正确性都是严格必要的。）])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt, text(size: 8.6pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("F11: FENCE")], [], [],
       [#raw("A11: acquire(lock)")], [], [],
@@ -153,7 +156,6 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
       [], [#raw("F23: FENCE")], [],
       [], [#raw("R22: release(lock)")], [],
       [], [#raw("F24: FENCE")], [],
-    ]
   )
 ]
 
@@ -206,20 +208,21 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
 
 #fig([5.1], [表 5.3 程序的两次等价执行。])[
   #set par(first-line-indent: 0em)
-  // 单幅执行图：cross 为 true 时画出重排后的交叉箭头
-  #let _e51(cross, lab) = {
+  // 单幅执行图：cross 为 true 时画出存储/加载被重排后的交叉箭头
+  #let _e51(cross) = {
     canvas({
       import draw: *
       let x1 = 0.45
       let xm = 6.3
       let x2 = 12.15
+      let dash = (paint: luma(50), thickness: 0.5pt, dash: "dashed")
       // 三条竖线
       line((x1, 7.45), (x1, 0.35), mark: (end: "stealth"), stroke: 0.5pt)
       line((xm, 7.45), (xm, 0.15), mark: (end: "stealth"), stroke: 1.0pt)
       line((x2, 7.45), (x2, 0.35), mark: (end: "stealth"), stroke: 0.5pt)
-      content((x1, 7.75), anchor: "center", text(size: 7.4pt)[核 C1 程序顺序 ($<_(italic(p))$)])
-      content((xm, 7.75), anchor: "center", text(size: 7.4pt)[内存顺序 ($<_(italic(m))$)])
-      content((x2, 7.75), anchor: "center", text(size: 7.4pt)[核 C2 程序顺序 ($<_(italic(p))$)])
+      content((x1, 7.75), anchor: "center", text(size: 7.4pt)[核 C1 的程序顺序 (<#_op[p])])
+      content((xm, 7.75), anchor: "center", text(size: 7.4pt)[内存顺序 (<#_op[m])])
+      content((x2, 7.75), anchor: "center", text(size: 7.4pt)[核 C2 的程序顺序 (<#_op[p])])
       // 左列 C1 的四个操作（占第 0~3 行）
       let left = (
         (7.0, 6.9, "S1: data1 = NEW; /* NEW */"),
@@ -239,36 +242,38 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
       )
       for (i, row) in left.enumerate() {
         let (ly, ay, t) = row
-        content((3.35, ly + 0.12), anchor: "center", text(size: 7.0pt)[#raw(t)])
+        let wt = if t.contains("FENCE") { "bold" } else { "regular" }
+        content((3.35, ly + 0.12), anchor: "center", text(size: 7.0pt, weight: wt)[#raw(t)])
         if cross and i == 0 {
-          // S1 与 S2 重排：S1 落到 S2 下方
-          line((x1 + 0.06, ay), (5.5, ay), (xm - 0.08, 6.1), mark: (end: "stealth"), stroke: 0.5pt)
+          // S1 与 S2 重排：S2 提前到 S1 之前，S1 落到 S2 之后
+          line((x1 + 0.06, ay), (5.5, ay), (xm - 0.08, 6.1), mark: (end: "stealth"), stroke: dash)
         } else if cross and i == 1 {
-          line((x1 + 0.06, ay), (5.5, ay), (xm - 0.08, 6.85), mark: (end: "stealth"), stroke: 0.5pt)
+          line((x1 + 0.06, ay), (5.5, ay), (xm - 0.08, 6.85), mark: (end: "stealth"), stroke: dash)
         } else {
-          line((x1 + 0.06, ay), (xm - 0.08, ay), mark: (end: "stealth"), stroke: 0.5pt)
+          line((x1 + 0.06, ay), (xm - 0.08, ay), mark: (end: "stealth"), stroke: dash)
         }
       }
       for (i, row) in right.enumerate() {
         let (ly, ay, t) = row
-        content((9.35, ly + 0.12), anchor: "center", text(size: 7.0pt)[#raw(t)])
+        let wt = if t.contains("FENCE") { "bold" } else { "regular" }
+        content((9.35, ly + 0.12), anchor: "center", text(size: 7.0pt, weight: wt)[#raw(t)])
         if cross and i == 5 {
-          // L2 与 L3 重排：L2 落到 L3 下方
-          line((x2 - 0.06, ay), (7.1, ay), (xm + 0.08, 1.95), mark: (end: "stealth"), stroke: 0.5pt)
+          // L2 与 L3 重排：L3 提前，L2 落到 L3 之后
+          line((x2 - 0.06, ay), (7.1, ay), (xm + 0.08, 1.95), mark: (end: "stealth"), stroke: dash)
         } else if cross and i == 6 {
-          line((x2 - 0.06, ay), (7.1, ay), (xm + 0.08, 2.55), mark: (end: "stealth"), stroke: 0.5pt)
+          line((x2 - 0.06, ay), (7.1, ay), (xm + 0.08, 2.55), mark: (end: "stealth"), stroke: dash)
         } else {
-          line((x2 - 0.06, ay), (xm + 0.08, ay), mark: (end: "stealth"), stroke: 0.5pt)
+          line((x2 - 0.06, ay), (xm + 0.08, ay), mark: (end: "stealth"), stroke: dash)
         }
       }
     })
   }
   #align(center)[
-    #_e51(true, none)
+    #_e51(true)
     #v(0.1em)
     #text(size: 8.5pt)[(a) 一次 XC 执行]
     #v(0.45em)
-    #_e51(false, none)
+    #_e51(false)
     #v(0.1em)
     #text(size: 8.5pt)[(b) 一次 SC 执行]
   ]
@@ -276,38 +281,57 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
 
 #fig([5.2], [表 5.4 临界区程序的两次等价执行。])[
   #set par(first-line-indent: 0em)
+  // 单幅执行图：cross 为 true 时“临界区内加载与存储”各用三条交叉短箭头表示重排
   #let _e52(cross) = {
     canvas({
       import draw: *
-      line((1.6, 7.2), (1.6, 0.3), mark: (end: "stealth"), stroke: 0.5pt)
-      line((6.3, 7.4), (6.3, 0.15), mark: (end: "stealth"), stroke: 1.0pt)
-      line((11.0, 7.2), (11.0, 0.3), mark: (end: "stealth"), stroke: 0.5pt)
-      content((1.6, 7.62), anchor: "center", text(size: 7.3pt)[核 C1 程序顺序 ($<_(italic(p))$)])
-      content((6.3, 7.62), anchor: "center", text(size: 7.3pt)[内存顺序 ($<_(italic(m))$)])
-      content((11.0, 7.62), anchor: "center", text(size: 7.3pt)[核 C2 程序顺序 ($<_(italic(p))$)])
+      let x1 = 1.4
+      let xm = 6.3
+      let x2 = 11.2
+      let dash = (paint: luma(50), thickness: 0.5pt, dash: "dashed")
+      line((x1, 7.15), (x1, 0.95), mark: (end: "stealth"), stroke: 0.5pt)
+      line((xm, 7.15), (xm, 0.75), mark: (end: "stealth"), stroke: 1.0pt)
+      line((x2, 7.15), (x2, 0.95), mark: (end: "stealth"), stroke: 0.5pt)
+      content((x1, 7.45), anchor: "center", text(size: 7.3pt)[核 C1 的程序顺序 (<#_op[p])])
+      content((xm, 7.45), anchor: "center", text(size: 7.3pt)[内存顺序 (<#_op[m])])
+      content((x2, 7.45), anchor: "center", text(size: 7.3pt)[核 C2 的程序顺序 (<#_op[p])])
       let r1 = ("F11: FENCE", "A11: acquire(lock)", "F12: FENCE", "一些加载 L1i 与存储 S1j", "F13: FENCE", "R11: release(lock)", "F14: FENCE")
-      let y1 = (6.5, 6.0, 5.5, 4.9, 4.2, 3.55, 3.0)
+      let ay1 = (6.55, 6.15, 5.65, 5.15, 4.55, 4.15, 3.75)
       for (i, r) in r1.enumerate() {
-        content((3.85, y1.at(i) + 0.12), anchor: "center", text(size: 6.7pt, r))
-        let ay = y1.at(i) - 0.15
-        if cross and i == 3 {
-          // 加载与存储发生重排：画出交叉的两条箭头
-          line((1.65, ay + 0.1), (6.2, ay - 0.1), mark: (end: "stealth"), stroke: 0.5pt)
-          line((1.65, ay - 0.1), (6.2, ay + 0.1), mark: (end: "stealth"), stroke: 0.5pt)
+        let wt = if r.contains("FENCE") { "bold" } else { "regular" }
+        content((3.55, ay1.at(i) + 0.27), anchor: "center", text(r, size: 6.7pt, weight: wt))
+        if i == 3 {
+          // 临界区内加载与存储：原图只用短箭头，起点靠近内存顺序线
+          if cross {
+            line((5.05, 5.0), (xm - 0.08, 5.48), mark: (end: "stealth"), stroke: dash)
+            line((5.05, 5.18), (xm - 0.08, 5.25), mark: (end: "stealth"), stroke: dash)
+            line((5.05, 5.36), (xm - 0.08, 5.02), mark: (end: "stealth"), stroke: dash)
+          } else {
+            for yy in (5.02, 5.18, 5.34) {
+              line((5.05, yy), (xm - 0.08, yy), mark: (end: "stealth"), stroke: dash)
+            }
+          }
         } else {
-          line((1.65, ay), (6.2, ay), mark: (end: "stealth"), stroke: 0.5pt)
+          line((x1 + 0.05, ay1.at(i)), (xm - 0.08, ay1.at(i)), mark: (end: "stealth"), stroke: dash)
         }
       }
       let r2 = ("F21: FENCE", "A21: acquire(lock)", "F22: FENCE", "一些加载 L2i 与存储 S2j", "F23: FENCE", "R22: release(lock)", "F24: FENCE")
-      let y2 = (5.8, 5.35, 4.8, 4.15, 3.45, 2.85, 2.3)
+      let ay2 = (4.05, 3.65, 3.2, 2.6, 2.1, 1.7, 1.3)
       for (i, r) in r2.enumerate() {
-        content((8.65, y2.at(i) + 0.12), anchor: "center", text(size: 6.7pt, r))
-        let ay = y2.at(i) - 0.15
-        if cross and i == 3 {
-          line((10.95, ay + 0.1), (6.4, ay - 0.1), mark: (end: "stealth"), stroke: 0.5pt)
-          line((10.95, ay - 0.1), (6.4, ay + 0.1), mark: (end: "stealth"), stroke: 0.5pt)
+        let wt = if r.contains("FENCE") { "bold" } else { "regular" }
+        content((9.0, ay2.at(i) + 0.27), anchor: "center", text(r, size: 6.7pt, weight: wt))
+        if i == 3 {
+          if cross {
+            line((7.35, 2.42), (xm + 0.08, 2.85), mark: (end: "stealth"), stroke: dash)
+            line((7.35, 2.60), (xm + 0.08, 2.60), mark: (end: "stealth"), stroke: dash)
+            line((7.35, 2.78), (xm + 0.08, 2.35), mark: (end: "stealth"), stroke: dash)
+          } else {
+            for yy in (2.42, 2.60, 2.78) {
+              line((7.35, yy), (xm + 0.08, yy), mark: (end: "stealth"), stroke: dash)
+            }
+          }
         } else {
-          line((10.95, ay), (6.4, ay), mark: (end: "stealth"), stroke: 0.5pt)
+          line((x2 - 0.05, ay2.at(i)), (xm + 0.08, ay2.at(i)), mark: (end: "stealth"), stroke: dash)
         }
       }
     })
@@ -360,13 +384,15 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
         // 重排单元
         rect((x - 0.55, 4.05), (x + 0.55, 4.65), fill: white, stroke: 0.5pt + luma(90))
         content((x, 4.35), anchor: "center", text(size: 7.0pt)[重排])
-        line((x, 4.0), (x, 3.58), mark: (end: "stealth"), stroke: 0.5pt)
+        // 箭头止于开关拱形上（中间箭头落在拱顶附近，两侧落在拱形斜坡上）
+        let ay = if x == 3.7 { 3.26 } else { 3.10 }
+        line((x, 4.0), (x, ay), mark: (end: "stealth"), stroke: 0.5pt)
       }
       content((5.1, 5.25), anchor: "center", text(size: 8pt)[…])
       content((5.1, 4.35), anchor: "center", text(size: 8pt)[…])
       // 开关拱形、标签、选择指针与连线
       bezier((0.55, 2.95), (7.25, 2.95), (1.7, 3.36), (6.1, 3.36), stroke: 0.6pt)
-      content((3.9, 2.56), anchor: "center", text(size: 7.4pt)[开关])
+      content((3.62, 2.58), anchor: "center", text(size: 7.4pt)[开关])
       circle((3.9, 2.16), radius: 0.06, fill: luma(40), stroke: none)
       line((3.9, 2.16), (4.6, 3.04), mark: (end: "stealth"), stroke: 0.5pt)
       line((3.9, 2.16), (3.9, 1.78), stroke: 0.5pt)
@@ -417,7 +443,7 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
 
 #tab([5.6], [TSO 中的同步与 XC 中的同步])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt, text(size: 8.4pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.5pt,
       [*代码*], [*TSO*], [*XC*],
       [*获取锁*], [#raw("RMW: test-and-set L /* 读 L，写 L=1 */")], [#raw("RMW: test-and-set L /* 读 L，写 L=1 */")],
       [], [#raw("if L==1, goto RMW /* 若锁被持有，重试 */")], [#raw("if L==1, goto RMW /* 若锁被持有，重试 */")],
@@ -425,7 +451,6 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
       [*临界区*], [加载和存储], [加载和存储],
       [*释放锁*], [#raw("Store L=0")], [#raw("FENCE")],
       [], [], [#raw("Store L=0")],
-    ]
   )
 ]
 
@@ -451,7 +476,7 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
 
 #tab([5.7], [XC 中有数据竞争的例子，有四种结果])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt, text(size: 8.2pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("F11: FENCE")], [], [#raw("/* 初始时 data1 与 data2 = 0 */")],
       [#raw("A11: acquire(lock)")], [], [],
@@ -461,13 +486,12 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
       [#raw("F13: FENCE")], [], [#raw("(r1, r2) = (0,0),(0,NEW),(NEW,0),(NEW,NEW)")],
       [#raw("R11: release(lock)")], [], [#raw("但有数据竞争 */")],
       [#raw("F14: FENCE")], [], [],
-    ]
   )
 ]
 
 #tab([5.8], [XC 中无数据竞争、与 SC 一样的例子，有两种结果])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt, text(size: 8.2pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("F11: FENCE")], [], [#raw("/* 初始时 data1 与 data2 = 0 */")],
       [#raw("A11: acquire(lock)")], [], [],
@@ -483,7 +507,6 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
       [], [#raw("F23: FENCE")], [#raw("(r1, r2) = (0,0) 或 (NEW,NEW)")],
       [], [#raw("R22: release(lock)")], [#raw("与 SC 相同 */")],
       [], [#raw("F24: FENCE")], [],
-    ]
   )
 ]
 
@@ -533,17 +556,17 @@ F1 这条对存储排序的 FENCE 对大多数读者而言是合理的，但有�
     rect((0.65, 3.55), (2.55, 4.55), fill: white, stroke: 0.5pt + luma(90))
     content((1.6, 4.05), anchor: "center", text(size: 7.2pt, align(center)[这段代码\ 会停机吗？]))
     line((1.6, 3.52), (1.6, 0.25), mark: (end: "stealth"), stroke: 0.5pt)
-    content((1.45, 3.0), anchor: "east", text(size: 7.2pt)[#raw("F1: FENCE")])
-    content((1.45, 2.35), anchor: "east", text(size: 7.2pt)[#raw("X = 1")])
-    content((1.45, 1.65), anchor: "east", text(size: 7.2pt)[#raw("F2: FENCE")])
+    content((1.45, 3.0), anchor: "east", text(size: 7.4pt)[F1: FENCE])
+    content((1.45, 2.35), anchor: "east", text(size: 7.4pt)[$X = 1$])
+    content((1.45, 1.65), anchor: "east", text(size: 7.4pt)[F2: FENCE])
     // 右侧核 C2：竖直程序顺序线与操作
     content((5.2, 5.0), anchor: "center", text(size: 8pt)[C2])
     line((5.2, 4.78), (5.2, 0.25), mark: (end: "stealth"), stroke: 0.5pt)
-    content((5.4, 4.0), anchor: "west", text(size: 7.2pt)[#raw("F3: FENCE?")])
-    content((5.4, 3.35), anchor: "west", text(size: 7.2pt)[#raw("X = 2")])
-    content((5.4, 2.7), anchor: "west", text(size: 7.2pt)[#raw("F4: FENCE?")])
-    // 斜线标出可能的竞争
-    line((1.65, 1.95), (5.15, 3.85), mark: (end: "stealth"), stroke: 0.45pt)
+    content((5.4, 4.0), anchor: "west", text(size: 7.4pt)[F3: FENCE?])
+    content((5.4, 3.35), anchor: "west", text(size: 7.4pt)[$X = 2$])
+    content((5.4, 2.7), anchor: "west", text(size: 7.4pt)[F4: FENCE?])
+    // 斜线标出可能的竞争（原图为无箭头细实线）
+    line((1.65, 1.95), (5.15, 3.85), stroke: 0.45pt)
     content((3.7, 2.42), anchor: "center", text(size: 7.2pt)[竞争？])
     // 右侧说明
     content((7.5, 4.15), anchor: "west", text(size: 7.4pt, align(left)[核 C2 的 FENCE F3 与 F4\ 仅在核 C1 实际执行“X = 1”时\ 才是必要的。判定“X = 1”是否执行\ 不可判定，因为这需要求解不可判定\ 的停机问题。]))
@@ -583,7 +606,7 @@ RC 实际上允许这些后续操作最早在临界区开始时执行，而 XC �
 
 #tab([5.9], [因果性：如果我看到一个存储并告诉你，你必须也看到它吗？])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt, text(size: 8.3pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt,
       [*核 C1*], [*核 C2*], [*核 C3*],
       [#raw("S1: data1 = NEW;")], [], [#raw("/* 初始时 data1 与 data2 = 0 */")],
       [], [#raw("L1: r1 = data1;")], [],
@@ -594,20 +617,18 @@ RC 实际上允许这些后续操作最早在临界区开始时执行，而 XC �
       [], [], [#raw("B2: if (r2 ≠ NEW) goto L2;")],
       [], [], [#raw("F2: FENCE")],
       [], [], [#raw("L3: r3 = data1; /* r3==NEW? */")],
-    ]
   )
 ]
 
 #tab([5.10], [IRIW 例子：存储必须有某种顺序吗？])[
   #table(
-    columns: 4, align: (left, left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt, text(size: 8.2pt)[
+    columns: 4, align: (left, left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt,
       [*核 C1*], [*核 C2*], [*核 C3*], [*核 C4*],
       [#raw("S1: data1 = NEW;")], [#raw("S2: data2 = NEW;")], [], [#raw("/* 初始时 data1 = data2 = 0 */")],
       [], [], [#raw("L1: r1 = data1; /* NEW */")], [],
       [], [], [#raw("F1: FENCE")], [#raw("L3: r3 = data2; /* NEW */")],
       [], [], [#raw("L2: r2 = data2; /* NEW? */")], [#raw("F2: FENCE")],
       [], [], [], [#raw("L4: r4 = data1; /* NEW? */")],
-    ]
   )
 ]
 
@@ -633,12 +654,11 @@ RISC-V 实现了一种内存模型 RVWMO\ #footnote[RISC-V 还规定了称为 zT
 
 #tab([5.11], [RVWMO：FENCE 与 RELEASE-ACQUIRE 顺序确保 r1 和 r2 都不能读到 0])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt, text(size: 8.3pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("S1: RELEASE-RCSC x = NEW;")], [#raw("S2: y = NEW;")], [初始时 x=y=0],
       [#raw("L1: ACQUIRE-RCSC r1 = y;")], [#raw("FENCE RW,RW;")], [],
       [], [#raw("L2: r2 = x;")], [],
-    ]
   )
 ]
 
@@ -646,12 +666,11 @@ RISC-V 实现了一种内存模型 RVWMO\ #footnote[RISC-V 还规定了称为 zT
 
 #tab([5.12], [地址依赖诱导的顺序。r1=&data2 且 r2=0 可以吗？])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt, text(size: 8.3pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("S1: data2 = NEW;")], [#raw("L1: r1 = pointer;")], [初始时 pointer = &data1，data1 = 0],
       [#raw("FENCE W,W")], [], [],
       [#raw("S2: pointer = &data2;")], [#raw("L2: r2 = *r1;")], [],
-    ]
   )
 ]
 
@@ -666,11 +685,10 @@ RISC-V 实现了一种内存模型 RVWMO\ #footnote[RISC-V 还规定了称为 zT
 
 #tab([5.13], [数据依赖诱导的顺序。r1 和 r2 能读到 42 吗？])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt, text(size: 8.3pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("L1: r1 = x;")], [#raw("L2: r2 = y;")], [初始时 x=y=0],
       [#raw("S1: y = r1;")], [#raw("S2: x = r2;")], [],
-    ]
   )
 ]
 
@@ -678,12 +696,11 @@ RISC-V 实现了一种内存模型 RVWMO\ #footnote[RISC-V 还规定了称为 zT
 
 #tab([5.14], [控制依赖诱导的顺序。r1 读到 42，会导致 S1（间接地）影响自身执行吗？])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt, text(size: 8.3pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.3pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("L1: r1 = x;")], [#raw("L2: r2 = y;")], [初始时 x = y = 0],
       [#raw("B1: if r1 ≠ 42 return;")], [], [],
       [#raw("S1: y = 42;")], [#raw("S2: x = r2;")], [],
-    ]
   )
 ]
 
@@ -721,7 +738,7 @@ Power 提供一种表面上与 XC 相似的宽松模型，但有一些重要差�
 
 #tab([5.15], [Power 使用 LWSYNC 确保 r2 与 r3 总是取得 NEW])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt, text(size: 8.2pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("S1: data1 = NEW;")], [], [#raw("/* 初始时 data1 与 data2 = 0 且 flag ≠ SET */")],
       [#raw("S2: data2 = NEW;")], [], [],
@@ -731,24 +748,22 @@ Power 提供一种表面上与 XC 相似的宽松模型，但有一些重要差�
       [], [#raw("F2: LWSYNC")], [#raw("/* 确保 B1 在 L2 与 L3 之前 */")],
       [], [#raw("L2: r2 = data1;")], [],
       [], [#raw("L3: r3 = data2;")], [],
-    ]
   )
 ]
 
 #tab([5.16], [Power 使用 HWSYNC 确保 r1 与 r2 都不会被置为 0])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt, text(size: 8.2pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt,
       [*核 C1*], [*核 C2*], [*说明*],
       [#raw("S1: x = NEW;")], [#raw("S2: y = NEW;")], [#raw("/* 初始时 x = 0 且 y = 0 */")],
       [#raw("F1: HWSYNC")], [#raw("F2: HWSYNC")], [#raw("/* 确保 S1 在 Li 之前（i = 1,2）*/")],
       [#raw("L1: r1 = y;")], [#raw("L2: r2 = x;")], [],
-    ]
   )
 ]
 
 #tab([5.17], [Power 使用 LWSYNC 确保因果性（r3 == NEW）])[
   #table(
-    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt, text(size: 8.2pt)[
+    columns: 3, align: (left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt,
       [*核 C1*], [*核 C2*], [*核 C3*],
       [#raw("S1: data1 = NEW;")], [], [#raw("/* 初始时 data1 与 data2 = 0 */")],
       [], [#raw("L1: r1 = data1;")], [],
@@ -759,7 +774,6 @@ Power 提供一种表面上与 XC 相似的宽松模型，但有一些重要差�
       [], [], [#raw("B2: if (r2 ≠ NEW) goto L2;")],
       [], [], [#raw("F2: LWSYNC")],
       [], [], [#raw("L3: r3 = data1; /* r3 == NEW? */")],
-    ]
   )
 ]
 
@@ -769,13 +783,12 @@ Power 提供一种表面上与 XC 相似的宽松模型，但有一些重要差�
 
 #tab([5.18], [Power 在 IRIW 例子中使用 HWSYNC])[
   #table(
-    columns: 4, align: (left, left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt, text(size: 8.1pt)[
+    columns: 4, align: (left, left, left, left), stroke: 0.5pt + luma(120), inset: 4.2pt,
       [*核 C1*], [*核 C2*], [*核 C3*], [*核 C4*],
       [#raw("S1: data1 = NEW;")], [#raw("S2: data2 = NEW;")], [], [#raw("/* 初始时 data1 = data2 = 0 */")],
       [], [], [#raw("L1: r1 = data1; /* NEW */")], [#raw("L3: r3 = data2; /* NEW */")],
       [], [], [#raw("F1: HWSYNC")], [#raw("F2: HWSYNC")],
       [], [], [#raw("L2: r2 = data2; /* NEW? */")], [#raw("L4: r4 = data1; /* NEW? */")],
-    ]
   )
 ]
 
@@ -824,21 +837,19 @@ Mador-Haim 等人 [26] 开发了一种自动比较内存一致性模型（包括
 
 #fig([5.5], [比较内存一致性模型。])[
   #set par(first-line-indent: 0em)
+  // 维恩图几何与图 4.5 一致（按原书比例重排：TSO 圆位于交集上部）
   #let _venn55() = canvas({
     import draw: *
-    // 全集框
-    rect((0.0, 0.0), (5.4, 3.6), fill: none, stroke: 0.5pt + luma(120))
-    // Power 与 MC2 两个相交圆
-    circle((1.85, 2.05), radius: 1.2, stroke: 0.5pt)
-    circle((3.55, 2.05), radius: 1.2, stroke: 0.5pt)
-    // TSO 圆及其内部的 SC 圆
-    circle((2.7, 2.05), radius: 0.72, stroke: 0.5pt)
-    circle((2.7, 2.42), radius: 0.34, stroke: 0.5pt)
-    content((0.12, 2.05), anchor: "west", text(size: 7.2pt)[Power])
-    content((5.28, 2.05), anchor: "east", text(size: 7.2pt)[MC2])
-    content((2.7, 2.42), anchor: "center", text(size: 7.2pt)[SC])
-    content((2.7, 1.72), anchor: "center", text(size: 7.4pt)[TSO])
-    content((2.7, 0.38), anchor: "center", text(size: 7.6pt)[ALL])
+    rect((0.0, 0.0), (5.4, 4.3), fill: none, stroke: 0.5pt + luma(120))
+    circle((2.61, 2.20), radius: 1.51, stroke: 0.5pt)
+    circle((3.35, 2.20), radius: 1.51, stroke: 0.5pt)
+    circle((3.02, 2.63), radius: 0.946, stroke: 0.5pt)
+    circle((3.02, 3.25), radius: 0.443, stroke: 0.5pt)
+    content((1.42, 2.20), anchor: "center", text(size: 7.2pt)[Power])
+    content((4.52, 2.20), anchor: "center", text(size: 7.2pt)[MC2])
+    content((3.02, 3.25), anchor: "center", text(size: 7.2pt)[SC])
+    content((3.02, 2.28), anchor: "center", text(size: 7.4pt)[TSO])
+    content((2.97, 0.95), anchor: "center", text(size: 7.6pt)[ALL])
   })
   #align(center)[
     #grid(
@@ -878,100 +889,95 @@ Mador-Haim 等人 [26] 开发了一种自动比较内存一致性模型（包括
 #fig([5.6], [(a) 高级语言（HLL）与 (b) 硬件内存模型。])[
   #canvas({
     import draw: *
-    // (a) 高级语言层：C++ 程序与 Java 程序
-    content((0.38, 4.85), anchor: "center", text(size: 8pt)[(a)])
-    rect((1.6, 4.55), (4.4, 5.15), fill: white, stroke: 0.5pt + luma(100))
-    content((3.0, 4.85), anchor: "center", text(size: 8pt)[C++ 程序])
-    rect((5.8, 4.55), (8.6, 5.15), fill: white, stroke: 0.5pt + luma(100))
-    content((7.2, 4.85), anchor: "center", text(size: 8pt)[Java 程序])
-    // 高层与底层之间的分界粗条
-    line((1.0, 4.35), (8.85, 4.35), stroke: 1.6pt + luma(30))
+    // 按原书 5.6 的布局比例重排（图宽约 10.5 cm）
+    // (a) 高级语言层：两个胶囊形程序框及其下方各自的粗分界线
+    content((2.81, 4.45), anchor: "center", text(size: 8pt)[(a)])
+    rect((3.85, 4.68), (6.50, 5.18), radius: 0.25, fill: white, stroke: 0.5pt + luma(100))
+    content((5.18, 4.93), anchor: "center", text(size: 8pt)[C++ 程序])
+    rect((7.43, 4.68), (10.08, 5.18), radius: 0.25, fill: white, stroke: 0.5pt + luma(100))
+    content((8.76, 4.93), anchor: "center", text(size: 8pt)[Java 程序])
+    line((3.49, 4.42), (6.88, 4.42), stroke: 2pt + luma(20))
+    line((7.10, 4.42), (10.50, 4.42), stroke: 2pt + luma(20))
     // 编译器、运行时与底层程序
-    content((3.3, 3.35), anchor: "center", text(size: 8pt)[C++ 编译器])
-    rect((0.75, 3.05), (2.35, 3.55), fill: white, stroke: 0.5pt + luma(100))
-    content((1.55, 3.3), anchor: "center", text(size: 7.4pt)[底层程序])
-    rect((5.8, 3.85), (8.6, 4.3), fill: white, stroke: 0.5pt + luma(100))
-    content((7.2, 4.075), anchor: "center", text(size: 7.8pt)[Java 编译器])
-    rect((5.8, 3.05), (8.6, 3.5), fill: white, stroke: 0.5pt + luma(100))
-    content((7.2, 3.275), anchor: "center", text(size: 7.8pt)[Java 运行时])
-    // (b) 底层内存模型分界粗条
-    content((0.38, 3.3), anchor: "center", text(size: 8pt)[(b)])
-    line((0.75, 2.45), (8.85, 2.45), stroke: 1.6pt + luma(30))
-    // 硬件
-    rect((0.75, 1.35), (8.6, 2.15), fill: luma(238), stroke: 0.5pt + luma(100))
-    content((4.675, 1.75), anchor: "center", text(size: 8pt)[硬件])
+    content((0.35, 2.93), anchor: "west", text(size: 8pt)[(b)])
+    rect((0.58, 3.13), (3.20, 3.63), radius: 0.25, fill: white, stroke: 0.5pt + luma(100))
+    content((1.89, 3.38), anchor: "center", text(size: 7.6pt)[底层程序])
+    content((5.19, 3.75), anchor: "center", text(size: 8pt)[C++ 编译器])
+    rect((7.22, 3.60), (10.29, 4.08), fill: white, stroke: 0.5pt + luma(100))
+    content((8.76, 3.84), anchor: "center", text(size: 7.8pt)[Java 编译器])
+    rect((7.22, 3.01), (10.29, 3.50), fill: white, stroke: 0.5pt + luma(100))
+    content((8.76, 3.255), anchor: "center", text(size: 7.8pt)[Java 运行时])
+    // 底层内存模型分界粗条与硬件
+    line((0.48, 2.78), (10.50, 2.78), stroke: 2pt + luma(20))
+    rect((0.51, 1.94), (10.39, 2.59), fill: white, stroke: 0.5pt + luma(100))
+    content((5.45, 2.265), anchor: "center", text(size: 8pt)[硬件])
   })
 ]
 
 #fig([5.7], [寄存器分配影响内存顺序。])[
-  #set par(first-line-indent: 0em)
-  #grid(
-    columns: 2, column-gutter: 0.8cm,
-    {
-      text(size: 8pt)[*核 C1 的各种变体*]
-      v(0.2em)
-      text(size: 8.4pt)[*(a) 高级语言*]
-      snippet[
-        ```c
-        B = 2*A;
-        D = C - A;
-        ```
-      ]
-      text(size: 8.4pt)[*(b) 朴素实现*]
-      snippet[
-        ```c
-        L1: r1 = A;
-        X1: r2 = 2*r1;
-        S1: B = r2;
-        L2: r3 = C;
-        L3: r1 = A;
-        X2: r2 = r3 - r1;
-        S2: D = r2;
-        ```
-      ]
-      text(size: 8.4pt)[*(c) 寄存器分配*]
-      snippet[
-        ```c
-        L1, L3: r1 = A;
-        X1: r2 = 2*r1;
-        S1: B = r2;
-        L2: r3 = C;
-        X2: r2 = r3 - r1;
-        S2: D = r2;
-        ```
-      ]
-    },
-    {
-      v(1.2em)
-      text(size: 8.4pt)[*程序顺序 ($<_(italic(p))$) 与内存顺序 ($<_(italic(m))$)*]
-      v(0.3em)
-      text(size: 8pt)[*(b) 朴素实现*]
-      snippet[
-        ```text
-        程序顺序 C1:      内存顺序:
-        L1: r1 = A         L1: r1 = A
-        X1: r2 = 2*r1      S1: B = r2
-        S1: B = r2         L2: r3 = C
-        L2: r3 = C         L3: r1 = A
-        L3: r1 = A         S2: D = r2
-        X2: r2 = r3 - r1
-        S2: D = r2
-        ```
-      ]
-      text(size: 8pt)[*(c) 寄存器分配*]
-      snippet[
-        ```text
-        程序顺序 C1:      内存顺序:
-        L1, L3: r1 = A     L1: r1 = A
-        X1: r2 = 2*r1      S1: B = r2
-        S1: B = r2         L2: r3 = C
-        L2: r3 = C         L3: r1 = A /* 已移 */
-        X2: r2 = r3 - r1   S2: D = r2
-        S2: D = r2
-        ```
-      ]
-    },
-  )
+  #canvas({
+    import draw: *
+    let box-stroke = 0.5pt + luma(80)
+    let dash = (paint: luma(50), thickness: 0.5pt, dash: "dashed")
+    // 左栏：总标题框与 (a)(b)(c) 三个代码框（原图用衬线等宽外形的边框行）
+    rect((0.18, 8.50), (3.5, 8.96), fill: white, stroke: box-stroke)
+    content((0.36, 8.73), anchor: "west", text(size: 8.4pt)[核 C1 的各种变体])
+    // (a) 高级语言
+    rect((0.18, 6.92), (3.5, 8.28), fill: white, stroke: box-stroke)
+    content((0.36, 7.98), anchor: "west", text(size: 8.4pt)[(a) 高级语言])
+    content((0.42, 7.64), anchor: "west", text(size: 8.3pt)[B = 2*A;])
+    content((0.42, 7.32), anchor: "west", text(size: 8.3pt)[D = C - A;])
+    // (b) 朴素实现
+    rect((0.18, 3.86), (3.5, 6.62), fill: white, stroke: box-stroke)
+    content((0.36, 6.34), anchor: "west", text(size: 8.4pt)[(b) 朴素实现])
+    let b-lines = (
+      "L1: r1 = A;", "X1: r2 = 2*r1;", "S1: B = r2;", "L2: r3 = C;",
+      "L3: r1 = A;", "X2: r2 = r3 - r1;", "S2: D = r2;",
+    )
+    for (i, s) in b-lines.enumerate() {
+      content((0.42, 6.02 - i * 0.33), anchor: "west", text(size: 8.3pt, s))
+    }
+    // (c) 寄存器分配
+    rect((0.18, 0.78), (3.5, 3.68), fill: white, stroke: box-stroke)
+    content((0.36, 3.4), anchor: "west", text(size: 8.4pt)[(c) 寄存器分配])
+    let c-lines = (
+      "L1, L3: r1 = A;", "X1: r2 = 2*r1;", "S1: B = r2;", "L2: r3 = C;",
+      "/* L3: r1 = A; moved */", "X2: r2 = r3 - r1;", "S2: D = r2;",
+    )
+    for (i, s) in c-lines.enumerate() {
+      content((0.42, 3.08 - i * 0.33), anchor: "west", text(size: 8.3pt, s))
+    }
+    // 右栏上方：朴素实现的程序顺序与内存顺序
+    content((5.6, 8.72), anchor: "center", text(size: 7.4pt)[程序顺序 (<#_op[p])])
+    content((9.85, 8.72), anchor: "center", text(size: 7.4pt)[内存顺序 (<#_op[m])])
+    line((5.55, 8.45), (5.55, 5.48), mark: (end: "stealth"), stroke: 0.5pt)
+    line((9.85, 8.45), (9.85, 5.35), mark: (end: "stealth"), stroke: 1.3pt)
+    let top-ops = (
+      "L1: r1 = A", "S1: B = r2", "L2: r3 = C", "L3: r1 = A", "S2: D = r2",
+    )
+    for (i, s) in top-ops.enumerate() {
+      let yy = 8.0 - i * 0.5
+      content((5.78, yy), anchor: "west", text(size: 8pt, s))
+      line((5.62, yy - 0.25), (9.78, yy - 0.25), mark: (end: "stealth"), stroke: dash)
+    }
+    // 右栏下方：寄存器分配后的内存顺序（L3 加载上移合并到 L1 之后）
+    line((5.55, 5.12), (5.55, 1.02), mark: (end: "stealth"), stroke: 0.5pt)
+    line((9.85, 5.02), (9.85, 0.88), mark: (end: "stealth"), stroke: 1.3pt)
+    let bot-ops = (
+      "L1: r1 = A", "S1: B = r2", "L2: r3 = C", "L3: r1 = A", "S2: D = r2",
+    )
+    for (i, s) in bot-ops.enumerate() {
+      let yy = 4.75 - i * 0.6
+      content((5.78, yy), anchor: "west", text(size: 8pt, s))
+      let ay = yy - 0.25
+      if i == 3 {
+        // L3 的加载被上移到 L1 之后：折线从本行出发，斜向上插到 L3 应在的位置
+        line((5.62, ay), (6.95, ay), (9.78, 4.38), mark: (end: "stealth"), stroke: dash)
+      } else {
+        line((5.62, ay), (9.78, ay), mark: (end: "stealth"), stroke: dash)
+      }
+    }
+  })
 ]
 
 在我们看来，2005 年的 Java 内存模型取得了实质性进展：可以说在第 (2) 点取得成功，在第 (1) 点大体成功——它禁止了一些编译器优化 [32]——但在第 (3) 点没有成功。幸运的是，大多数程序员可以使用“面向 DRF 的 SC”，而不必承受 Java 内存模型“黑暗角落”的后果。然而，编译器和运行时软件的作者必须在某种程度上面对它们。考虑这样一个必须理解的“黑暗角落”：无论怎样优化，对地址 A 的加载必须总是返回某个时刻（也许在初始化时）存入地址 A 的值，而不是像表 5.13 所示那样“凭空出现”的值。遗憾的是，这并不是必须面对的复杂性的唯一例子 [12]。

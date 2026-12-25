@@ -13,7 +13,7 @@
 // 画布：原图 583 : 1029，宽 17 cm
 #let u = 17 / 583
 #set page(width: 17cm, height: (1029 - 611) * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 4.32pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -(y - 611) * u)
@@ -96,7 +96,7 @@
       let w = i / 5
       draw.content(
         P(b-x(w), 962),
-        text(size: 18.5pt, fill: c-ink, str(w * 1.0) + if i == 0 or i == 5 { ".0" } else { "" }),
+        text(size: 8.87pt, fill: c-ink, str(w * 1.0) + if i == 0 or i == 5 { ".0" } else { "" }),
         anchor: "center",
       )
     }
@@ -109,14 +109,14 @@
     }
     for i in range(0, 7) {
       let T = 15 - i * 5
-      draw.content(P(111, b-y(T) + 1), text(size: 18.5pt, fill: c-ink, str(T)), anchor: "east")
+      draw.content(P(111, b-y(T) + 1), text(size: 8.87pt, fill: c-ink, str(T)), anchor: "east")
     }
 
     // --- 轴标题 ---
-    draw.content(P(32, 635), text(size: 19pt, fill: c-ink)[T / °C], anchor: "center")
+    draw.content(P(32, 635), text(size: 9.11pt, fill: c-ink)[T / °C], anchor: "center")
     draw.content(
       P(337, 1011),
-      text(size: 19.5pt, fill: c-ink)[#emph[w]#sub[Ethanol] / g g#super[-1]],
+      text(size: 9.35pt, fill: c-ink)[#emph[w]#sub[乙醇] / g g#super[-1]],
       anchor: "center",
     )
 

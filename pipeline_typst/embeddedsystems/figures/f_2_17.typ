@@ -1,0 +1,62 @@
+// 图 2.17 答录机状态图：on/off 转换细化（key-off 长弧）
+#import "@preview/cetz:0.5.3": canvas, draw
+#import "../figkit.typ": *
+#set page(width: 14cm, height: 14cm * 477 / 818, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 7pt, lang: "en")
+
+#canvas({
+  let (u, P, fs, bg, rect, ell, circ, ln, pl, arr, arc, txt, box, axis_h, axis_v, double_v, curve) = kit(818, 477, wcm: 14)
+  bg()
+  rect(14, 12, 806, 464, fill: white, stroke: ink, lw: 0.9, radius: 0.25cm)
+  rect(28, 0, 250, 30, fill: white, stroke: ink, lw: 0.8)
+  txt(140, 15, [answering-machine], px: 17, style: "italic")
+  rect(62, 44, 110, 86, fill: white, stroke: ink, lw: 0.8)
+  txt(86, 65, [on], px: 17, style: "italic")
+  rect(22, 86, 796, 326, fill: white, stroke: ink, lw: 0.9, radius: 0.3cm)
+  ln(428, 88, 428, 324, lw: 0.8, dash: (5pt, 4pt))
+  txt(150, 104, [line-monitoring], px: 17, style: "italic")
+  txt(528, 104, [key-monitoring], px: 17, style: "italic")
+
+  circ(92, 194, 34, fill: white, lw: 0.8)
+  txt(92, 194, [Lwait], px: 18, style: "italic")
+  rect(286, 156, 392, 230, fill: white, stroke: ink, lw: 0.8, radius: 0.2cm)
+  txt(339, 193, [Lproc], px: 18, style: "italic")
+  pl(((114, 164), (180, 130), (258, 146), (286, 168)), lw: 0.7)
+  arr(284, 168, 290, 170, lw: 0.7, scale: 0.3)
+  txt(160, 152, [ring], px: 16, style: "italic")
+  pl(((290, 216), (220, 252), (130, 240), (112, 222)), lw: 0.7)
+  arr(112, 222, 108, 218, lw: 0.7, scale: 0.3)
+  txt(190, 232, [hangup], px: 16, style: "italic")
+  txt(190, 254, [(caller)], px: 16, style: "italic")
+  circ(92, 304, 6, fill: black, stroke: none)
+  arr(92, 296, 92, 232, lw: 0.7, scale: 0.3)
+
+  circ(504, 194, 34, fill: white, lw: 0.8)
+  txt(504, 194, [Kwait], px: 18, style: "italic")
+  rect(696, 156, 802, 230, fill: white, stroke: ink, lw: 0.8, radius: 0.2cm)
+  txt(749, 193, [Kproc], px: 18, style: "italic")
+  pl(((532, 162), (606, 128), (672, 146), (696, 166)), lw: 0.7)
+  arr(694, 166, 700, 168, lw: 0.7, scale: 0.3)
+  txt(610, 148, [key pressed], px: 16, style: "italic")
+  pl(((700, 218), (626, 250), (544, 238), (526, 222)), lw: 0.7)
+  arr(526, 222, 522, 218, lw: 0.7, scale: 0.3)
+  txt(636, 232, [done], px: 16, style: "italic")
+  circ(504, 304, 6, fill: black, stroke: none)
+  arr(504, 296, 504, 232, lw: 0.7, scale: 0.3)
+
+  // off 状态
+  circ(414, 424, 26, fill: white, lw: 0.8)
+  txt(414, 424, [off], px: 18, style: "italic")
+  circ(346, 424, 6, fill: black, stroke: none)
+  arr(353, 424, 386, 424, lw: 0.7, scale: 0.3)
+  // key-on: on -> off
+  pl(((398, 362), (386, 392)), lw: 0.7)
+  arr(386, 390, 394, 402, lw: 0.7, scale: 0.3)
+  txt(330, 366, [key-on], px: 17, style: "italic")
+  // key-off: off -> Kproc（长斜线）
+  pl(((438, 404), (704, 236)), lw: 0.7)
+  arr(700, 238, 706, 234, lw: 0.7, scale: 0.3)
+  pl(((430, 418), (700, 250)), lw: 0.7)
+  arr(696, 252, 702, 248, lw: 0.7, scale: 0.3)
+  txt(470, 372, [key-off], px: 17, style: "italic")
+})

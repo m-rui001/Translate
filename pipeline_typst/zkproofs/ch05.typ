@@ -33,7 +33,7 @@ Fiat–Shamir 变换 [120] 将任意公共硬币协议 $I$ 变换为一个非交
 
 $ g_1(0) + g_1(1) = C "且" g_1(r_1) = s_1(r_1), $ #h(1fr) (5.1)
 
-#zfig("figures/fig5.1.png", [图 5.1：Fiat–Shamir 变换的示意图。图片由 Ron Rothblum 提供 [217]。], width: 80%)
+#zfig("figures/fig5.1.svg", [图 5.1：Fiat–Shamir 变换的示意图。图片由 Ron Rothblum 提供 [217]。], width: 80%)
 
 其中回顾（式 (4.2)）
 
@@ -85,7 +85,7 @@ Canetti 等人 [89] 证明了 GKR 协议（以及任何其他基于求和检验�
 
 相比之下，对于非交互式论证，作弊证明者可以“悄悄地”攻击协议，而无需与验证者进行任何交互。例如，若对一个 3 消息
 
-#zfig("figures/fig5.2.png", [图 5.2：Fiat–Shamir 变换应用于一个 3 消息交互式证明或论证的示意，如定理 5.1 的证明所示。图片由 Ron Rothblum 提供 [217]。], width: 80%)
+#zfig("figures/fig5.2.svg", [图 5.2：Fiat–Shamir 变换应用于一个 3 消息交互式证明或论证的示意，如定理 5.1 的证明所示。图片由 Ron Rothblum 提供 [217]。], width: 80%)
 
 对于下文图 5.2 所考虑的交互式协议，对所得非交互式论证的典型“研磨攻击”（grinding attack）是证明者试图“猜测”一个首消息 $alpha$，使得验证者消息 $R(x, alpha)$ 是“幸运的”，即证明者能高效找到一个响应 $gamma$，使得 $(alpha, R(x, alpha), gamma)$ 是一个被接受的转录。
 

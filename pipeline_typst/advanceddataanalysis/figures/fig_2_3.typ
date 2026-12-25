@@ -1,0 +1,57 @@
+// 图 2.3：X 与 Z 相关变为 -0.1 后的三维散点图及 R 代码
+// AI 手写 CeTZ 矢量重绘：坐标沿用原图像素（左上为原点，y 向下），便于逐点核对原图
+#import "@preview/cetz:0.5.3": canvas, draw
+
+#set page(width: 13cm, height: 7.77cm, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
+
+#let u = 13cm / 873
+#let P(x, y) = (x * u, -y * u)   // 像素坐标 → 画布坐标
+#let ink = rgb("#000000")
+#let gray = rgb("#7f7f7f")
+#let blue = rgb("#0000ff")
+#let red = rgb("#ff0000")
+#let white = rgb("#ffffff")
+
+#context canvas({
+  // 满幅白色底板，固定包围盒
+  draw.rect(P(0, 0), P(873, 522), fill: white, stroke: none)
+  draw.rect(P(239, 9), P(625, 307), fill: none, stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(302, 108), P(440, 65), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(440, 65), P(560, 116), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(302, 108), P(420, 173), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(560, 116), P(420, 173), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(302, 108), P(317, 256), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(560, 116), P(545, 266), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(420, 173), P(420, 334), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(317, 256), P(420, 334), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(545, 266), P(420, 334), stroke: (paint: ink, thickness: 1.0pt))
+  draw.line(P(440, 65), P(440, 205), stroke: (paint: ink, thickness: 0.9pt, dash: "dashed"))
+  draw.line(P(440, 205), P(317, 256), stroke: (paint: ink, thickness: 0.9pt, dash: "dashed"))
+  draw.line(P(440, 205), P(545, 266), stroke: (paint: ink, thickness: 0.9pt, dash: "dashed"))
+  draw.line(P(471.8, 183.0), P(478.2, 183.0), stroke: (paint: blue, thickness: 0.9pt))
+  draw.line(P(475.0, 179.8), P(475.0, 186.2), stroke: (paint: blue, thickness: 0.9pt))
+  draw.content(P(247, 140), anchor: "east", text(size: 9pt, fill: ink)[2])
+  draw.content(P(247, 177), anchor: "east", text(size: 9pt, fill: ink)[0])
+  draw.content(P(247, 213), anchor: "east", text(size: 9pt, fill: ink)[-2])
+  draw.content(P(258, 249), anchor: "east", text(size: 9pt, fill: ink)[-4])
+  draw.line(P(296.3, 140.56), P(305.3, 140.56), stroke: (paint: ink, thickness: 0.8pt))
+  draw.line(P(299.9, 176.07999999999998), P(308.9, 176.07999999999998), stroke: (paint: ink, thickness: 0.8pt))
+  draw.line(P(303.5, 211.6), P(312.5, 211.6), stroke: (paint: ink, thickness: 0.8pt))
+  draw.line(P(307.1, 247.12), P(316.1, 247.12), stroke: (paint: ink, thickness: 0.8pt))
+  draw.content(P(232, 170), anchor: "center", text(size: 10pt, fill: ink, rotate(-90deg, reflow: true)[Y]))
+  draw.content(P(327.875, 282.75), anchor: "north", text(size: 9pt, fill: ink)[1])
+  draw.content(P(353.625, 302.25), anchor: "north", text(size: 9pt, fill: ink)[0])
+  draw.content(P(379.375, 321.75), anchor: "north", text(size: 9pt, fill: ink)[-1])
+  draw.content(P(405.125, 341.25), anchor: "north", text(size: 9pt, fill: ink)[-2])
+  draw.content(P(348.5, 333.0), anchor: "center", text(size: 10pt, fill: ink)[Z])
+  draw.content(P(434.5, 344.2), anchor: "north", text(size: 9pt, fill: ink)[-2])
+  draw.content(P(459.5, 330.6), anchor: "north", text(size: 9pt, fill: ink)[-1])
+  draw.content(P(484.5, 317.0), anchor: "north", text(size: 9pt, fill: ink)[0])
+  draw.content(P(509.5, 303.4), anchor: "north", text(size: 9pt, fill: ink)[1])
+  draw.content(P(534.5, 289.8), anchor: "north", text(size: 9pt, fill: ink)[2])
+  draw.content(P(498.5, 340.0), anchor: "center", text(size: 10pt, fill: ink)[X])
+  draw.content(P(10, 455), anchor: "west", text(size: 8.2pt, fill: ink, font: "DejaVu Sans Mono")[new.x.z = mvrnorm(100, c(0, 0), matrix(c(1, -0.1, -0.1, 1), nrow = 2))])
+  draw.content(P(10, 477), anchor: "west", text(size: 8.2pt, fill: ink, font: "DejaVu Sans Mono")[new.y = new.x.z[, 1] + new.x.z[, 2] + rnorm(100, 0, 0.1)])
+  draw.content(P(10, 499), anchor: "west", text(size: 8.2pt, fill: ink, font: "DejaVu Sans Mono")[cloud(new.y \~ new.x.z[, 1] \* new.x.z[, 2], xlab = "X", ylab = "Z", zlab = "Y", scal])
+})

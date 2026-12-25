@@ -86,7 +86,7 @@
 )
 
 // 小标题（不计入目录）
-#let subhead(body) = block(above: 0.9em, below: 0.4em)[
+#let subhead(body) = block(above: 0.9em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(weight: "bold", fill: c-accent, body)
 ]
@@ -112,15 +112,15 @@
       #align(center, text(size: 18.5pt, weight: "bold", it.body))
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.5em)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 13.2pt, weight: "bold", fill: c-accent, it.body)
   ]
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.38em)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 11.3pt, weight: "bold", fill: rgb("#233d5c"), it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.75em, below: 0.3em)[
+  show heading.where(level: 4): it => block(above: 0.75em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 10.5pt, weight: "bold", fill: luma(45), it.body)
   ]

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 应用密码学研究生教程
 // 原著：Dan Boneh, Victor Shoup, A Graduate Course in Applied Cryptography (Version 0.6, Jan. 2023)
@@ -31,9 +32,9 @@
     ]
   }
 }
-#show heading.where(level: 2): it => block(above: 1.15em, below: 0.6em, text(size: 13.5pt, weight: "bold")[#if it.numbering != none [#counter(heading).display()　]#it.body])
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.45em, text(size: 11.5pt, weight: "bold")[#if it.numbering != none [#counter(heading).display()　]#it.body])
-#show heading.where(level: 4): it => block(above: 0.8em, below: 0.35em, text(size: 10.5pt, weight: "bold", it.body))
+#show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, text(size: 13.5pt, weight: "bold")[#if it.numbering != none [#counter(heading).display()　]#it.body])
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, text(size: 11.5pt, weight: "bold")[#if it.numbering != none [#counter(heading).display()　]#it.body])
+#show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, text(size: 10.5pt, weight: "bold", it.body))
 #show link: set text(fill: rgb("#1f4e79"))
 #show figure.where(kind: table): set figure.caption(position: top)
 

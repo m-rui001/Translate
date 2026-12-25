@@ -55,7 +55,7 @@ $ Q = a x^2 + b x y + c y^2 in Q(d) $
 $ Pic(O,O) = Pic O. $
 
 现在设 $O subset B$ 是一个序，令 $O_i$ 为型集 $Typ O$ 的代表序。令
-#eqn("19.1.7")[$B r t C l O := b i g c u p_(i,j) Pic(O_i,O_j).$]
+#eqn("19.1.7")[$B r t C l O := union.big_(i,j) Pic(O_i,O_j).$]
 
 #thm("19.1.8")[设 $B$ 是 $bb(Q)$ 上的四元数代数，且 $O subset B$ 是一个序。那么集合 $B r t C l O$ 具有群胚结构，并且其同构类与代表序 $O_i$ 的选择无关。]
 
@@ -339,7 +339,7 @@ $
 
 #exer("19.1")[验证第 19.2 节例子中的计算细节。]
 
-#exer("19.2")[设 $B = (-1, -11 | QQ)$，$disc B = 11$，且 $O = ZZ l a n g l e i, (1 + j)/2 r a n g l e$ 是一个极大序。仿照第 19.2 节的例子，计算 $B r t C l O$。]
+#exer("19.2")[设 $B = (-1, -11 | QQ)$，$disc B = 11$，且 $O = ZZ chevron.l i, (1 + j)/2 chevron.r$ 是一个极大序。仿照第 19.2 节的例子，计算 $B r t C l O$。]
 
 #exer("19.3")[设 $G$ 是一个群胚。
 
@@ -359,9 +359,9 @@ $A(G, X) = {(g, x) : g in G, x in X}$。
 
 == 习题
 
-#exer("19.7")[设 $X$ 为一个集合，且 $s i m$ 是 $X$ 上的一个等价关系，将其视为子集 $S subset.eq X times X$。赋予 $S$ 如下的部分二元运算 $s t a r$：
-$ (x, y) s t a r (y, z) = (x, z) $
-其中 $(x, y), (y, z) in S$；若 $y ne w$，则 $(x, y) s t a r (w, z)$ 无定义。证明 $S$ 是一个群胚。[这说明“等价关系是群胚”，参见 (19.3.13)。]]
+#exer("19.7")[设 $X$ 为一个集合，且 $tilde$ 是 $X$ 上的一个等价关系，将其视为子集 $S subset.eq X times X$。赋予 $S$ 如下的部分二元运算 $star$：
+$ (x, y) star (y, z) = (x, z) $
+其中 $(x, y), (y, z) in S$；若 $y ne w$，则 $(x, y) star (w, z)$ 无定义。证明 $S$ 是一个群胚。[这说明“等价关系是群胚”，参见 (19.3.13)。]]
 
 #exer("19.8")[设 $F$ 是一个域，并令
 $ GL(F) = union_(n=1)^infinity GL_n(F) 。$

@@ -44,7 +44,7 @@ $product_p bb(Q)_p$
 
 基于这些考虑，对每个素数的有限集合 $S$，定义环
 
-#eqn("27.1.5")[$U_S := bb(R) times product_(p in S) bb(Q)_p times product_(p n o t i n S) bb(Z)_p$]
+#eqn("27.1.5")[$U_S := bb(R) times product_(p in S) bb(Q)_p times product_(p in.not S) bb(Z)_p$]
 
 赋予乘积拓扑，从而 $U_S$ 是局部紧的。例如，
 
@@ -69,18 +69,18 @@ $U_S arrow.r U_(S')$（当 $S subset.eq S'$ 时）下的归纳极限。所得对
 
 *27.1.8.* 对于有限集合 $S$，记
 
-#eqn("27.1.9")[$bb(A)_bb(Q)^hat S := product_(v n o t i n S) bb(Q)_v$]
+#eqn("27.1.9")[$hat(bb(A)_bb(Q))^S := product_(v in.not S) bb(Q)_v$]
 
 表示 $bb(A)_bb(Q)$ 在远离 $S$ 的各因子上的投影。我们还记
 
 #eqn("27.1.10")[$bb(A)_bb(Q)^S := product_(v in S) bb(Q)_v$]
 
 我们将其中每一个通过补零嵌入 $bb(A)_bb(Q)$，并将其与像相辨认，于是有
-$bb(A)_bb(Q) = bb(A)_bb(Q)^hat S times bb(A)_bb(Q)^S$。
+$bb(A)_bb(Q) = hat(bb(A)_bb(Q))^S times bb(A)_bb(Q)^S$。
 
 *注 27.1.11.* 我们用 $bb(A)_bb(Q)$ 表示阿代尔环的记号回到了 Weil [Weil82] 的记号，但这并不标准；更常见的是用 $bb(A)$ 表示阿代尔环（我们认为这会造成相当明显的问题）。
 
-*注 27.1.12.* 虽然 $bb(A)_bb(Q)^hat S$ 和 $bb(A)_bb(Q)^S$ 都是环，并且通过投影自然地成为 $bb(A)_bb(Q)$ 的商环，但它们不是子环，因为它们不包含 $1$。在下文中，这一细微之处不应造成混淆（特别是因为我们将关注乘法情形并使用群；在那里，以乘法单位元 $1$ 补零不存在问题）。
+*注 27.1.12.* 虽然 $hat(bb(A)_bb(Q))^S$ 和 $bb(A)_bb(Q)^S$ 都是环，并且通过投影自然地成为 $bb(A)_bb(Q)$ 的商环，但它们不是子环，因为它们不包含 $1$。在下文中，这一细微之处不应造成混淆（特别是因为我们将关注乘法情形并使用群；在那里，以乘法单位元 $1$ 补零不存在问题）。
 
 对于所有 $v in P l_bb(Q)$，我们有自然的连续嵌入
 $bb(Q) arrow.r bb(Q)_v$，它们扩张为对角嵌入
@@ -117,7 +117,7 @@ $bb(R) times bb(Z)_hat arrow.r bb(A)_bb(Q) / bb(Q)$
 $bb(A)_bb(Q) / bb(Q) tilde.eq (bb(R) times bb(Z)_hat) / bb(Z)$。
 
 所得拓扑群
-$S o l := (bb(R) times bb(Z)_hat) / bb(Z)$
+$op("Sol") := (bb(R) times bb(Z)_hat) / bb(Z)$
 称为螺旋群：它是紧的、豪斯多夫的、连通的，但不是道路连通的（习题 27.5），如图 27.1.16 所示。
 
 #fig("27.1.16")[螺旋群]
@@ -147,7 +147,7 @@ $bb(A)_bb(Q) = bb(A)_bb(Q)^hat times bb(R)$。
 
 也就是说，$bb(I)_bb(Q)$ 是相对于 $bb(Z)_p^times$ 的各空间 $bb(Q)_p^times$ 的受限直积。其拓扑规定如下：对于素数有限集合 $S$，集合
 
-$V_S := bb(R)^times times product_(p in S) bb(Q)_p^times times product_(p n o t i n S) bb(Z)_p^times$
+$V_S := bb(R)^times times product_(p in S) bb(Q)_p^times times product_(p in.not S) bb(Z)_p^times$
 
 作为 $bb(I)_bb(Q)$ 的子群是开且闭的。
 
@@ -163,16 +163,16 @@ $V_S := bb(R)^times times product_(p in S) bb(Q)_p^times times product_(p n o t 
 
 按 $p$-进赋值，有一个典范的拓扑群同构
 $
-bb(Q)_p^times tilde.eq l a n g l e p r a n g l e times bb(Z)_p^times.
+bb(Q)_p^times tilde.eq chevron.l p chevron.r times bb(Z)_p^times.
 $
 
-由于 $l a n g l e p r a n g l e = p^bb(Z) tilde.eq bb(Z)$，我们有拓扑群同构
-#eqn("27.2.7")[$bb(A)_bb(Q)^times = bb(R)^times times product'_p bb(Q)_p^times tilde.eq { -1, 1 } times bb(R)_(>0) times product_p bb(Z)_p^times times b i g o p l u s_p bb(Z).$]
+由于 $chevron.l p chevron.r = p^bb(Z) tilde.eq bb(Z)$，我们有拓扑群同构
+#eqn("27.2.7")[$bb(A)_bb(Q)^times = bb(R)^times times product'_p bb(Q)_p^times tilde.eq { -1, 1 } times bb(R)_(>0) times product_p bb(Z)_p^times times plus.o.big_p bb(Z).$]
 
 出现直和，是因为受限直积中的元素对除有限多个 $p$ 以外的所有 $p$ 都是 $p$-进单位。将 $bb(A)_bb(Q)^times$ 投影到第一个因子和最后一个因子的乘积上，得到连续满射
-#eqn("27.2.8")[$bb(A)_bb(Q)^times arrow.r { -1, 1 } times b i g o p l u s_p bb(Z).$]
+#eqn("27.2.8")[$bb(A)_bb(Q)^times arrow.r { -1, 1 } times plus.o.big_p bb(Z).$]
 
-考察 $r in bb(Q)^times subset.eq bb(A)_bb(Q)^times$。若写成 $r = epsilon product_p p^(n(p))$，其中 $epsilon in { -1, 1}$ 且 $n(p) = ord_p(r)$，则在该投影下，$r mapsto (epsilon, (n(p))_p)$。因此，$bb(Q)^times$ 在 $bb(A)_bb(Q)^times$ 中典范地对应于 ${-1,1} times b i g o p l u s_p bb(Z)$。所以投影映射 (27.2.8) 限制在对角嵌入的 $bb(Q)^times$ 上是同构。因此
+考察 $r in bb(Q)^times subset.eq bb(A)_bb(Q)^times$。若写成 $r = epsilon product_p p^(n(p))$，其中 $epsilon in { -1, 1}$ 且 $n(p) = ord_p(r)$，则在该投影下，$r mapsto (epsilon, (n(p))_p)$。因此，$bb(Q)^times$ 在 $bb(A)_bb(Q)^times$ 中典范地对应于 ${-1,1} times plus.o.big_p bb(Z)$。所以投影映射 (27.2.8) 限制在对角嵌入的 $bb(Q)^times$ 上是同构。因此
 #eqn("27.2.9")[$bb(A)_bb(Q)^times tilde.eq bb(Q)^times times bb(R)_(>0) times product_p bb(Z)_p^times.$]
 
 由对数映射，有同构 $bb(R)_(>0) tilde.eq bb(R)$，于是
@@ -226,7 +226,7 @@ $]
 
 *27.4.1.* 为方便起见，我们回顾第 14.4 节的记号。$F$ 的位集记为 $op("Pl") F$。对于 $F$ 的一个位 $v$，记 $F_v$ 为 $F$ 在该位处的完备化，并取优选的（标准化）绝对值 $| | _v$，使得 $F$ 中的乘积公式成立；参见 14.4.12。若 $v$ 是非阿基米德位，令
 #eqn("27.4.2")[$R_v := {x in F_v : |x|_v le 1} = {x in F_v : v(x) ge 0}$]
-为 $F_v$ 的赋值环，其中我们也用 $v$ 表示与该位对应的离散赋值。若 $F$ 是数域，我们有时用 $v mid infinity$ 表示一个阿基米德位；对于阿基米德位，直接取 $R_v = F_v$。位集 $S subset.eq op("Pl") F$ 若是有限、非空且包含所有阿基米德位，则称为适格集。
+为 $F_v$ 的赋值环，其中我们也用 $v$ 表示与该位对应的离散赋值。若 $F$ 是数域，我们有时用 $v divides infinity$ 表示一个阿基米德位；对于阿基米德位，直接取 $R_v = F_v$。位集 $S subset.eq op("Pl") F$ 若是有限、非空且包含所有阿基米德位，则称为适格集。
 
 *27.4.3.* $F$ 的阿代尔环是相对于 $R_v$ 取的 $F_v$ 的受限直积：
 #eqn("27.4.4")[$bb(A)_F := product'_v F_v
@@ -312,23 +312,23 @@ $alpha = (alpha_p)_p in F_A^times$
 
 以及
 
-$a = alpha R = alpha w i d e h a t(R) subset.eq F_A$。
+$a = alpha R = alpha hat(R) subset.eq F_A$。
 
-由引理 9.4.6 和 9.5.3 可恢复 $a = alpha w i d e h a t(R) sect F$。因此，$R$ 的可逆分式理想群与下列商群典范同构：
+由引理 9.4.6 和 9.5.3 可恢复 $a = alpha hat(R) sect F$。因此，$R$ 的可逆分式理想群与下列商群典范同构：
 
-#eqn("27.5.2")[$Idl R tilde.eq F_A^times / w i d e h a t(R)^times$]
+#eqn("27.5.2")[$Idl R tilde.eq F_A^times / hat(R)^times$]
 
 主（可逆）分式理想对应于 $F^times$ 在 $F_A^times$ 中的像。因此有典范同构
 
-#eqn("27.5.3")[$Cl R tilde.eq F_A^times / w i d e h a t(R)^times F^times$]
+#eqn("27.5.3")[$Cl R tilde.eq F_A^times / hat(R)^times F^times$]
 
-$[a] arrow.r alpha w i d e h a t(R)^times F^times$
+$[a] arrow.r alpha hat(R)^times F^times$
 
 *27.5.4.* 设 $F$ 是数域。若 $S$ 由阿基米德位组成，则 $R = Z_F$ 是整数环，且 $Cl R$ 是通常的类群。对于更大的 $S$，我们有自然商映射 $Cl Z_F arrow.r Cl R$，它是通过模掉对应于 $S$ 中非阿基米德位的素理想类得到的。
 
 更一般地，可以将式 (27.5.3) 限制到由全正生成元生成的主分式理想子群；如此便得到窄（或严格）$S$-类群：
 
-#eqn("27.5.5")[$Cl^+ R tilde.eq F_A^times / w i d e h a t(R)^times F_"fin,>0"^times F^times$]
+#eqn("27.5.5")[$Cl^+ R tilde.eq F_A^times / hat(R)^times F_"fin,>0"^times F^times$]
 
 在伊代尔类域论中，常常需要在有限伊代尔的商群与全伊代尔群的商群之间转换，以下引理对此很方便。
 
@@ -350,17 +350,17 @@ $F_(infinity,>0)^times := { (a_v)_v in F_infinity : a_v > 0 " 对所有实位 " 
 
 利用引理 27.5.6，我们有
 
-$Cl R tilde.eq F_A^times / (w i d e h a t(R)^times F_(infinity,>0)^times F^times)$
+$Cl R tilde.eq F_A^times / (hat(R)^times F_(infinity,>0)^times F^times)$
 
-$Cl^+ R tilde.eq F_A^times / (w i d e h a t(R)^times F_infinity^times F^times)$
+$Cl^+ R tilde.eq F_A^times / (hat(R)^times F_infinity^times F^times)$
 
 *27.5.9.* 类域论将类群与阿贝尔扩张联系起来。例如，令
 
-$H = w i d e h a t(R)^times times F_S^times = product_(v n o t i n S) R_v^times times product_(v in S) F_v^times subset.eq C_F := F^times backslash F_A^times.$
+$H = hat(R)^times times F_S^times = product_(v in.not S) R_v^times times product_(v in S) F_v^times subset.eq C_F := F^times backslash F_A^times.$
 
 那么 $H subset.eq C_F$ 是有限指数开子群，且投影映射
 
-$C_F/H tilde.eq F_A^times / (w i d e h a t(R)^times F^times)$
+$C_F/H tilde.eq F_A^times / (hat(R)^times F^times)$
 
 是一个同构；结合式 (27.5.3)，便得到与 $Cl R$ 的同构。因此，我们转而研究 $C_F$ 的有限指数开子群。
 
@@ -388,7 +388,7 @@ $F_"fin"^times / H tilde.eq Gal(K/F)$。
 
 若 $F$ 是数域，则 $theta$ 是满射；令 $D_F$ 为 $C_F$ 中 $1$ 的连通分支。那么 $D_F$ 是闭子群，且
 
-#eqn("27.5.14")[$D_F tilde.eq RR times (RR/ZZ)^c times S o l_(r+c-1)$]
+#eqn("27.5.14")[$D_F tilde.eq RR times (RR/ZZ)^c times op("Sol")_(r+c-1)$]
 
 （见习题 27.10）。因此有同构 $C_F/D_F tilde.eq Gal(F_"ab"/F)$。
 
@@ -402,15 +402,15 @@ $F_"fin"^times / H tilde.eq Gal(K/F)$。
 
 #eqn("27.5.16")[$[C_F : F^times Nm_(K/F) C_K] = [F_A^times : F^times Nm_(K/F)(K_A^times)] = 2$]
 
-对每个 $v in Sigma$，令 $pi_v$ 为 $R_v$ 的一个素元；若 $v$ 是实位，则令 $pi_v = -1$。由于 $K_v supset.eq F_v$ 是非分歧域扩张，有 $pi_v n o t i n Nm_(K_v/F_v)(K_v^times)$。对 $v in Sigma$，令 $pi_v = (1, dots, 1, pi_v, dots) in F_A^times$。于是 $pi_v n o t i n Nm_(K/F)(K_A^times)$。
+对每个 $v in Sigma$，令 $pi_v$ 为 $R_v$ 的一个素元；若 $v$ 是实位，则令 $pi_v = -1$。由于 $K_v supset.eq F_v$ 是非分歧域扩张，有 $pi_v in.not Nm_(K_v/F_v)(K_v^times)$。对 $v in Sigma$，令 $pi_v = (1, dots, 1, pi_v, dots) in F_A^times$。于是 $pi_v in.not Nm_(K/F)(K_A^times)$。
 
-我们断言 $pi_v n o t i n F^times Nm_(K/F)(K_A^times)$。否则，便存在 $a in F^times$，使得 $a pi_v in Nm_(K/F)(K_A^times)$，因此对所有满足 $v' ne v$ 且 $w' | v'$ 的 $w'$，都有 $a in Nm_(K_(w')/F_(v'))(K_(w')^times)$；但 $a n o t i n Nm_(K_v/F_v)(K_v^times)$。然而，此时 $a$ 除一个实位外在所有地方都是局部范数，因此由哈塞范数定理（定理 26.8.23），$a in Nm_(K/F)(K^times)$ 是整体范数，这与 $a$ 在 $v$ 处不是局部范数矛盾。
+我们断言 $pi_v in.not F^times Nm_(K/F)(K_A^times)$。否则，便存在 $a in F^times$，使得 $a pi_v in Nm_(K/F)(K_A^times)$，因此对所有满足 $v' ne v$ 且 $w' | v'$ 的 $w'$，都有 $a in Nm_(K_(w')/F_(v'))(K_(w')^times)$；但 $a in.not Nm_(K_v/F_v)(K_v^times)$。然而，此时 $a$ 除一个实位外在所有地方都是局部范数，因此由哈塞范数定理（定理 26.8.23），$a in Nm_(K/F)(K^times)$ 是整体范数，这与 $a$ 在 $v$ 处不是局部范数矛盾。
 
 现在令 $p = product_(v in Sigma) pi_v$。由于 $|Sigma|$ 为偶数，由前一段及式 (27.5.16) 可得
 
 $p = b u in F^times Nm_(K/F)(K_A^times)$。
 
-考虑四元数代数 $(K,b/F)$。对所有 $v in Sigma$，$K_v$ 是域，且 $b = pi_v u_v^(-1) n o t i n Nm_(K_v/F_v)(K_v^times)$，所以 $v in Ram B$。对每个其他位 $v' n o t i n Sigma$，要么 $K_(v')$ 不是域，要么 $b = u_(v')^(-1) in Nm_(K_(v')/F_(v'))(K_(v')^times)$；两种情形下均有 $v' n o t i n Ram B$。□
+考虑四元数代数 $(K,b/F)$。对所有 $v in Sigma$，$K_v$ 是域，且 $b = pi_v u_v^(-1) in.not Nm_(K_v/F_v)(K_v^times)$，所以 $v in Ram B$。对每个其他位 $v' in.not Sigma$，要么 $K_(v')$ 不是域，要么 $b = u_(v')^(-1) in Nm_(K_(v')/F_(v'))(K_(v')^times)$；两种情形下均有 $v' in.not Ram B$。□
 
 == 27.6　非交换阿代尔
 
@@ -418,9 +418,9 @@ $p = b u in F^times Nm_(K/F)(K_A^times)$。
 
 *27.6.1.* $B$ 的阿代尔环是拓扑环 $B_v$ 关于 $O_v$ 的受限直积：
 
-$B_A := product_(v in P l(F))' B_v = { (alpha_v)_v in product_(v) B_v : alpha_v in O_v " 对除有限多个 " v n o t i n S " 外的所有 " v }$
+$B_A := product_(v in P l(F))' B_v = { (alpha_v)_v in product_(v) B_v : alpha_v in O_v " 对除有限多个 " v in.not S " 外的所有 " v }$
 
-作为拓扑环，$B_A$ 上的拓扑由如下性质唯一确定：子环 $product_(v n o t i n S) O_v$ 是开集，且赋予积拓扑。
+作为拓扑环，$B_A$ 上的拓扑由如下性质唯一确定：子环 $product_(v in.not S) O_v$ 是开集，且赋予积拓扑。
 
 由格的局部—整体对应（定理 9.4.9），$B_A$ 的定义与序 $O$、允许的集合 $S$ 以及基环 $R = R(S)$ 的选择无关。
 
@@ -430,91 +430,91 @@ $B_A := product_(v in P l(F))' B_v = { (alpha_v)_v in product_(v) B_v : alpha_v 
 
 *27.6.3.* $B$ 的伊代尔群是拓扑群 $B_v^times$ 关于 $O_v^times$ 的受限直积：
 
-$B_A^times := product_(v)' B_v^times = { (alpha_v)_v in product_v B_v^times : alpha_v in O_v^times " 对除有限多个 " v n o t i n S " 外的所有 " v }$；
+$B_A^times := product_(v)' B_v^times = { (alpha_v)_v in product_v B_v^times : alpha_v in O_v^times " 对除有限多个 " v in.not S " 外的所有 " v }$；
 
-等价地，$B_A^times$ 是带有 27.4.10 所述拓扑的 $B_A$ 的单位群。作为拓扑群，$B_A^times$ 上的拓扑由如下条件确定：子群 $product_(v n o t i n S) O_v^times$ 是开集。
+等价地，$B_A^times$ 是带有 27.4.10 所述拓扑的 $B_A$ 的单位群。作为拓扑群，$B_A^times$ 上的拓扑由如下条件确定：子群 $product_(v in.not S) O_v^times$ 是开集。
 
-其拓扑为积拓扑下的开集。再次说明，$hat B^times$ 与可选的 $O$ 以及合适集合 $S$ 的选择无关，因为任意两个这样的构造至多在有限个位处不同。
+其拓扑为积拓扑下的开集。再次说明，$hat(B)^times$ 与可选的 $O$ 以及合适集合 $S$ 的选择无关，因为任意两个这样的构造至多在有限个位处不同。
 
 *27.6.4.* $S$-有限阿代尔环为
-#eqn("27.6.5")[$hat(B)^S := 'p r o d'_"v notin S" B_v;$]
-延拓为零后，我们可以将 $hat B^S$ 与其在 $hat B$ 中的像等同起来。$S$-有限阿代尔环具有紧开子环
-#eqn("27.6.6")[$hat(O)^S := 'p r o d'_"v notin S" O_v subset.eq hat(B)^S.$]
+#eqn("27.6.5")[$hat(B)^S := product_(v in.not S) B_v;$]
+延拓为零后，我们可以将 $hat(B)^S$ 与其在 $hat(B)$ 中的像等同起来。$S$-有限阿代尔环具有紧开子环
+#eqn("27.6.6")[$hat(O)^S := product_(v in.not S) O_v subset.eq hat(B)^S.$]
 
 类似地，我们定义 $S$-有限伊代尔群及其紧开子群
-#eqn("27.6.7")[$hat(B)^(S,times) := 'p r o d'_"v notin S" B_v^times supset 'p r o d'_"v notin S" O_v^times =: hat(O)^(S,times).$]
-当不会引起混淆时（$S$ 从上下文中清楚可知），我们将省略上标并改用帽号，简单地写成 $hat B = hat B^S$、$hat O^times = hat O^(S,times)$，等等。
+#eqn("27.6.7")[$hat(B)^(S,times) := product_(v in.not S) B_v^times supset product_(v in.not S) O_v^times =: hat(O)^(S,times).$]
+当不会引起混淆时（$S$ 从上下文中清楚可知），我们将省略上标并改用帽号，简单地写成 $hat(B) = hat(B)^S$、$hat(O)^times = hat(O)^(S,times)$，等等。
 
 正如 27.5.1 中一样，伊代尔为编码分式理想提供了方便的方法，具体如下。
 
-引理 27.6.8. 局部主右分式 $O$-理想的集合与 $hat B^times/hat O^times$ 一一对应，对应关系为 $I mapsto alpha hat O^times$，其中 $I_p = alpha_p O_p$ 且 $alpha = (alpha_p)_p$；此映射诱导出双射
+引理 27.6.8. 局部主右分式 $O$-理想的集合与 $hat(B)^times/hat(O)^times$ 一一对应，对应关系为 $I mapsto alpha hat(O)^times$，其中 $I_p = alpha_p O_p$ 且 $alpha = (alpha_p)_p$；此映射诱导出双射
 #eqn("27.6.9")[$Cls_R(O) arrow.l.r hat(B)^times backslash hat(B)^times slash hat(O)^times,$]
 其中
-$[I]_R mapsto hat B^times alpha hat O^times$。
+$[I]_R mapsto hat(B)^times alpha hat(O)^times$。
 
 *证明.* 设 $I$ 是局部主右分式 $O$-理想，于是对 $R$ 的每个素位 $p$ 都有 $I_p = alpha_p O_p$。这里的 $alpha_p$ 只在右乘 $O_p^times$ 中元素的意义下确定，因此我们把 $I$ 对应到
-$(alpha_p O_p^times)_p = alpha hat O^times in hat B^times slash hat O^times$。
-反过来，给定 $alpha in hat B^times slash hat O^times$，由引理 9.4.6 和 9.5.3 可恢复
-$I = alpha hat O sect B$。
+$(alpha_p O_p^times)_p = alpha hat(O)^times in hat(B)^times slash hat(O)^times$。
+反过来，给定 $alpha in hat(B)^times slash hat(O)^times$，由引理 9.4.6 和 9.5.3 可恢复
+$I = alpha hat(O) sect B$。
 
-定义（右）类集的等价关系由 $hat B^times$ 的左乘给出，故第二个断言随即成立。$square$
+定义（右）类集的等价关系由 $hat(B)^times$ 的左乘给出，故第二个断言随即成立。$square$
 
 *注 27.6.10.* 由主定理 16.6.1，我们回顾：对于四元数代数 $B$，$B$ 中的一个 $R$-格 $I subset B$ 是局部主的，当且仅当它是可逆的。
 
 *27.6.11.* 类似于 27.4.13，我们有一个自然的乘法映射
 #eqn("27.6.12")[$norm: hat(B)^times arrow.r bb(R)_(>0), quad
-  alpha = (alpha_v)_v mapsto 'p r o d'_v abs(op("nrd")(alpha_v))_v$]
+  alpha = (alpha_v)_v mapsto product_v abs(op("nrd")(alpha_v))_v$]
 并定义
-#eqn("27.6.13")[$hat(B)^(1) = ker(norm) = { alpha = (alpha_v)_v : 'p r o d'_v abs(op("nrd")(alpha_v))_v = 1 }.$]
+#eqn("27.6.13")[$hat(B)^(1) = ker(norm) = { alpha = (alpha_v)_v : product_v abs(op("nrd")(alpha_v))_v = 1 }.$]
 
-由乘积公式 (14.4.6)，有 $B^times subset.eq hat B^(1)$。
+由乘积公式 (14.4.6)，有 $B^times subset.eq hat(B)^(1)$。
 
 作为比较，我们还有以下群：
 $B^1 = { alpha in B : op("nrd")(alpha) = 1 }$，
 以及
-$hat B^1 = { alpha in hat B : op("nrd")(alpha) = 1 }$，
+$hat(B)^1 = { alpha in hat(B) : op("nrd")(alpha) = 1 }$，
 它们满足
-$B^1 subset.eq hat B^1 subset.eq hat B^(1)$。
+$B^1 subset.eq hat(B)^1 subset.eq hat(B)^(1)$。
 
 下面的定理是基本定理（见 Fujisaki [Fuj58, Theorem 8.3]、Weil [Weil82, Lemma 3.1.1]）。
 
 #thm("27.6.14", title: [Fujisaki 引理])[
 设 $B$ 是整体域 $F$ 上的有限维除代数。则以下断言成立。
 
-(a) $B^times subset.eq hat B^(1)$ 是余紧的。
+(a) $B^times subset.eq hat(B)^(1)$ 是余紧的。
 
-(b) 对任意合适集合 $S$，子群 $B^times subset.eq hat B^(S,times) = hat B^times$ 是余紧的，并且集合
-$B^times backslash hat B^times slash hat O^times$
+(b) 对任意合适集合 $S$，子群 $B^times subset.eq hat(B)^(S,times) = hat(B)^times$ 是余紧的，并且集合
+$B^times backslash hat(B)^times slash hat(O)^times$
 是有限的。
 ]
 
-*证明.* 证明这一结果的自然时机本应是在完成一些更深入的分析之后——但这个结果太重要，不能等到那时。所需的少量输入可以看作闵可夫斯基凸体定理（定理 17.5.5）的一个（非有效的）伊代尔版本，具体如下：存在紧子集 $E$，使得对所有 $beta in hat B^(1)$，映射
-$B arrow.r B backslash hat B$
+*证明.* 证明这一结果的自然时机本应是在完成一些更深入的分析之后——但这个结果太重要，不能等到那时。所需的少量输入可以看作闵可夫斯基凸体定理（定理 17.5.5）的一个（非有效的）伊代尔版本，具体如下：存在紧子集 $E$，使得对所有 $beta in hat(B)^(1)$，映射
+$B arrow.r B backslash hat(B)$
 限制在 $beta E$ 上时都不是单射：
 #eqn("27.6.15")[$"映射 " B arrow.r B backslash hat(B) " 限制在 " beta E " 上时不是单射。"$]
-关于 (27.6.15) 的证明，见习题 29.11：简言之，在 $hat B$ 上存在一个测度 $mu$，满足 $mu(B backslash hat B) < infinity$，并存在紧集 $E$ 使得 $mu(E)$ 满足 27.6.15，因为 $mu(beta E) = mu(E)$。
+关于 (27.6.15) 的证明，见习题 29.11：简言之，在 $hat(B)$ 上存在一个测度 $mu$，满足 $mu(B backslash hat(B)) < infinity$，并存在紧集 $E$ 使得 $mu(E)$ 满足 27.6.15，因为 $mu(beta E) = mu(E)$。
 
-我们先假设 (a)，迅速证明 (b)。由于 $hat O^times$ 在 $hat B^times$ 中是开集，开覆盖
-$\{B^times alpha hat O^times\}_(alpha in hat B^times)$
+我们先假设 (a)，迅速证明 (b)。由于 $hat(O)^times$ 在 $hat(B)^times$ 中是开集，开覆盖
+$\{B^times alpha hat(O)^times\}_(alpha in hat(B)^times)$
 可以化为有限覆盖，从而双陪集空间是有限的。
 
 现在转而证明 (a)，我们分步进行。
 
 *步骤 1：设置。* 由上述得到的集合 $E$，定义
 #eqn("27.6.16")[$X := E - E = { eta - eta' : eta, eta' in E }.$]
-由于 $E$ 是紧的，我们得出 $X subset hat B$ 是紧的（减法是连续的）。我们还将使用乘积集 $X X$，它在 $hat B$ 中同样是紧的。
+由于 $E$ 是紧的，我们得出 $X subset hat(B)$ 是紧的（减法是连续的）。我们还将使用乘积集 $X X$，它在 $hat(B)$ 中同样是紧的。
 
-*步骤 2：测量差。* 我们断言，对所有 $beta in hat B^(1)$，都有
+*步骤 2：测量差。* 我们断言，对所有 $beta in hat(B)^(1)$，都有
 $beta X sect B^times ne emptyset$。
 
-事实上，设 $beta in hat B^(1)$。由 (27.6.15)，存在互不相同的 $eta, eta' in E$（取决于 $beta$），使得
+事实上，设 $beta in hat(B)^(1)$。由 (27.6.15)，存在互不相同的 $eta, eta' in E$（取决于 $beta$），使得
 #eqn("27.6.17")[$beta(eta - eta') in B.$]
 由于 $eta ne eta'$ 且 $B$ 是除代数（这里正是使用这一假设之处），有
 $beta(eta - eta') in B^times$，断言得证。
 
 在右侧也有类似的断言，只需乘以 $beta^(-1)$。
 
-*步骤 3：余紧性。* 我们断言，存在紧集 $K subset hat B^times times hat B^times$，使得对每个 $beta in hat B^(1)$，都存在 $gamma in B^times$ 与 $nu in hat B^(1)$，满足
+*步骤 3：余紧性。* 我们断言，存在紧集 $K subset hat(B)^times times hat(B)^times$，使得对每个 $beta in hat(B)^(1)$，都存在 $gamma in B^times$ 与 $nu in hat(B)^(1)$，满足
 $beta = gamma nu$ 且 $(nu, nu^(-1)) in K$。
 
 为证明这一断言，首先定义
@@ -523,7 +523,7 @@ $T^(-1) := { gamma^(-1) : gamma in T }$，
 并令
 #eqn("27.6.18")[$K := T^(-1) X times X.$]
 
-为检验该断言，设 $beta in hat B^(1)$。由步骤 2，$beta X sect B^times ne emptyset$，并且（类似地）$X beta^(-1) sect B^times ne emptyset$。因此存在 $nu, nu' in X$ 以及 $gamma, gamma' in B^times$，使得
+为检验该断言，设 $beta in hat(B)^(1)$。由步骤 2，$beta X sect B^times ne emptyset$，并且（类似地）$X beta^(-1) sect B^times ne emptyset$。因此存在 $nu, nu' in X$ 以及 $gamma, gamma' in B^times$，使得
 #eqn("27.6.19")[$beta nu = gamma quad "且" quad nu' beta^(-1) = gamma'.$]
 
 于是
@@ -534,9 +534,9 @@ $beta = gamma nu^(-1)$，其中 $gamma in B^times$ 且
 $(nu^(-1), nu) in K = T^(-1) X times X$，
 这就证明了该断言。
 
-*步骤 4：结论。* 根据 $hat B^times$ 上拓扑的定义，集合
-${ nu in hat B^(1) : (nu, nu^(-1)) in K }$
-是紧的；然后由步骤 3 中的断言，该集合映到 $B^times backslash hat B^(1)$ 上。我们得出 $B^times backslash hat B^(1)$ 是紧的，(a) 得证。$square$
+*步骤 4：结论。* 根据 $hat(B)^times$ 上拓扑的定义，集合
+${ nu in hat(B)^(1) : (nu, nu^(-1)) in K }$
+是紧的；然后由步骤 3 中的断言，该集合映到 $B^times backslash hat(B)^(1)$ 上。我们得出 $B^times backslash hat(B)^(1)$ 是紧的，(a) 得证。$square$
 
 #cor("27.6.20")[
 若 $B$ 是除代数或 $B tilde.eq M_n(F)$，且 $O subset.eq B$ 是一个 $R$-序，则类集 $Cls_R(O)$ 是有限的。
@@ -587,7 +587,7 @@ $N_(B^times)(O) backslash N_(B^times)(O) slash O^times
 最后，我们考察约化范数，并专门假设 $B$ 是一个四元数代数。
 
 *27.7.1.* 由于 $S$ 包含所有阿基米德位，根据局部范数计算（引理 13.4.9），有
-$op("nrd")(hat B^times) = F^times$。由关于范数的哈塞–席勒定理（主定理 14.7.4），有
+$op("nrd")(hat(B)^times) = F^times$。由关于范数的哈塞–席勒定理（主定理 14.7.4），有
 $op("nrd")(B^times) = F^times_(>Omega,0)$，
 其中 $Omega subset.eq Ram(B)$ 是实分歧位的集合，而
 $F^times_(>Omega,0)$ 是在所有 $v in Omega$ 处均为正的元素集合（回顾 14.7.2）。
@@ -621,7 +621,7 @@ $[F^times : nrd(cal(O)^times) F^times_(>Omega_0)] =
 
 *27.7.4.* 令
 #eqn("27.7.5")[$G(cal(O)) := F^times_(>Omega_0) nrd(cal(O)^times) ≤ F^times .$]
-由引理 27.7.3，$G(cal(O))$ 是包含 $F^times_(>0)$ 的有限指标开子群。由类域论 27.5.12，存在对应于 $G(cal(O))$ 的类域 $K$，即存在有限阿贝尔扩张 $K s u p e r s e t.eq F$ 以及阿廷同构
+由引理 27.7.3，$G(cal(O))$ 是包含 $F^times_(>0)$ 的有限指标开子群。由类域论 27.5.12，存在对应于 $G(cal(O))$ 的类域 $K$，即存在有限阿贝尔扩张 $K supset.eq F$ 以及阿廷同构
 #eqn("27.7.6")[$Cl_(G(cal(O)))^R = F^times / G(cal(O)) arrow.r^(~) Gal(K|F) .$]
 群 $Cl_(G(cal(O)))^R$ 只依赖于 $cal(O)$ 的属：若 $cal(O)' in Gen(cal(O))$，则 $cal(O)'$ 与 $cal(O)$ 局部同构，因此存在 $nu in B^times$ 使得 $cal(O)' = nu^(-1) cal(O) nu$，从而
 $nrd(cal(O)'^times) = nrd(cal(O)^times)$。
@@ -648,13 +648,13 @@ $X = product_(i in I) X_i$
 
 #exer("27.2")[复习群作用与基本集的语言（第 34.1 节）。
 
-(a) 在 $Q$ 上赋予离散拓扑。我们有一个群作用 $Q c u r v e a r r o w Q$（通过加法）。证明
+(a) 在 $Q$ 上赋予离散拓扑。我们有一个群作用 $Q arrow.r.curve Q$（通过加法）。证明
 $Z times [0,1] subset.eq Q times R$
 是此作用的基本集。
 [提示：复习引理 27.1.13–27.1.14 中的论证。]
 
 (b) 类似地，证明
-$Q^times c u r v e a r r o w Q^times$
+$Q^times arrow.r.curve Q^times$
 以及
 $Z^times times R_(>0) subset.eq Q^times times R$
 是此作用的基本集。]
@@ -675,7 +675,7 @@ $alpha = sum_(n=1)^infinity c_n n!$，
 其中 $c_n in Z$ 且 $0 ≤ c_n ≤ n$。
 
 (b) 证明作为有限群，$hat(Z)^times ≃ hat(Z) times product_(n=1)^infinity Z/n Z$。
-[提示：考虑 $p$-进对数映射的乘积，并使用如下事实：对于每个素数幂 $p^e$，存在无穷多个素数 $q$ 使得 $p^e | (q - 1)$ 且 $p^(e+1) not| (q-1)$。]
+[提示：考虑 $p$-进对数映射的乘积，并使用如下事实：对于每个素数幂 $p^e$，存在无穷多个素数 $q$ 使得 $p^e | (q - 1)$ 且 $p^(e+1) nmid (q-1)$。]
 
 (c) 对每个 $n in Z_(>0)$，证明自然映射
 $Z/n Z arrow.r hat(Z)/n hat(Z)$
@@ -684,18 +684,18 @@ $Z/n Z arrow.r hat(Z)/n hat(Z)$
 (d) 证明从 $Z_(≥0)$ 到 $hat(Z)$ 的开子群集合存在一个双射，该双射将 $n$ 映为 $n hat(Z)$。]
 
 #exer("27.5")[回顾 27.1.15，设圆柱群
-$S o l = (R times hat(Z))/Z$
+$op("Sol") = (R times hat(Z))/Z$
 （其中 $Z$ 对角嵌入，并赋予商拓扑）。
 
-(a) 证明 $S o l$ 是紧的、豪斯多夫的连通拓扑群。
+(a) 证明 $op("Sol")$ 是紧的、豪斯多夫的连通拓扑群。
 
-(b) 证明作为拓扑群，$S o l ≃ A_Q / Q$。
+(b) 证明作为拓扑群，$op("Sol") ≃ A_Q / Q$。
 
 (c) 证明
-$S o l ≃ lim_(arrow.l) R / n Z$
+$op("Sol") ≃ lim_(arrow.l) R / n Z$
 其中关于整除关系的有向系统由 $n in Z_(≥1)$ 给出。
 
-(d) 证明 $S o l$ 的道路连通分支群同构于 $hat(Z)/Z$，并由此推出 $S o l$ 不是道路连通的。
+(d) 证明 $op("Sol")$ 的道路连通分支群同构于 $hat(Z)/Z$，并由此推出 $op("Sol")$ 不是道路连通的。
 [提示：中性道路连通分支是 $Q times R$ 中 ${0} times R$ 的像。]]
 
 #exer("27.6")[回顾按定义，集合 $U subset.eq A_F$ 是开集，当且仅当对于每个合适的 $S subset.eq P l_F$，$U intersection A_F^S$ 在 $A_F^S$ 中是开集。证明，$U subset.eq A_F$ 是开集，当且仅当对于每个 $a in A_F$，集合
@@ -717,7 +717,7 @@ $A_B^times = \{(x_v)_v in product_v B_v^times : x_v in O_v^times " 对除有限�
 #exer("27.9")[▷ 证明引理 27.5.6。]
 
 #exer("27.10")[回到 27.5.13。令 $D_F$ 为 $F$ 的伊代尔类群中单位元 $1$ 的连通分支。证明 $D_F$ 是闭子群，并且
-$D_F ≃ R times (R/Z)^c times S o l^(r+c-1)$，
+$D_F ≃ R times (R/Z)^c times op("Sol")^(r+c-1)$，
 其中 $r$ 是 $F$ 的实位数，$c$ 是复位数。对于 $F$ 为二次域的情形，分别在 $F$ 为实二次域和虚二次域时，明确解释这个同构：是什么“解释了”其中出现的各个因子？]
 
 #exer("27.11")[▷ 设 $B$ 是有限维 $F$-代数。

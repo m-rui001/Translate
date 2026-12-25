@@ -269,10 +269,10 @@
   draw.content(P(38, 660), anchor: "center", text(size: 11.5pt, fill: c-ink)[CO,H#sub[2]])
   block-arrow-right(12, 688, 81, 714)
   block-arrow-right(12, 732, 81, 758)
-  draw.content(P(38, 785), anchor: "center", text(size: 11.5pt, fill: c-ink)[Feed])
+  draw.content(P(38, 785), anchor: "center", text(size: 11.5pt, fill: c-ink)[进料])
   // 循环块箭头与文字
   block-arrow-up(118, 795, 144, 864)
-  draw.content(P(128, 884), anchor: "center", text(size: 11.5pt, fill: c-ink)[Recycle])
+  draw.content(P(128, 884), anchor: "center", text(size: 11.5pt, fill: c-ink)[循环])
 
   // PFR 立管：灰色管体 + 顶部/底部白色集箱 + 水平管匝条纹
   let pfr-x0 = 188
@@ -284,12 +284,12 @@
   draw.rect(P(216, pfr-y1), P(262, pfr-y1 + 18), fill: c-bg, stroke: (paint: c-ink, thickness: 1.1pt))
   // 灰色管体
   draw.rect(P(pfr-x0, pfr-y0 + 8), P(pfr-x1, pfr-y1), fill: c-gray, stroke: (paint: c-ink, thickness: 1.2pt))
-  // 管匝：密集的深灰色微斜条纹（自上而下 28 匝）
-  let n-turn = 28
+  // 管匝：密集的深灰色微斜细条纹（原图约 34 匝、线宽 1px 左右）
+  let n-turn = 34
   for i in range(0, n-turn) {
     let t = i / (n-turn - 1)
-    let y = pfr-y0 + 16 + t * (pfr-y1 - pfr-y0 - 22)
-    draw.line(P(pfr-x0 + 2, y), P(pfr-x1 - 1, y + 1.6), stroke: (paint: c-dark, thickness: 1.5pt))
+    let y = pfr-y0 + 14 + t * (pfr-y1 - pfr-y0 - 20)
+    draw.line(P(pfr-x0 + 2, y), P(pfr-x1 - 1, y + 2.2), stroke: (paint: c-dark, thickness: 0.9pt))
   }
 
   // PFR 进料：实线来自 Feed（箭头向下进入 PFR 顶部）
@@ -308,14 +308,14 @@
   // CSTR 罐体
   stirred-tank(316, 422, 876, 966, 38, fill-frac: 0.50)
   // CSTR 出口：罐底引下后水平向右排出
-  pipe(((370, 1004), (370, 1052), (430, 1052)))
-  block-arrow-right(430, 1040, 484, 1066)
-  draw.content(P(446, 1020), anchor: "center", text(size: 10.5pt, fill: c-ink)[#emph[V]#sub[CSTR] = 1.0l])
+  pipe(((370, 1004), (370, 1055), (420, 1055)))
+  block-arrow-right(420, 1042, 482, 1068)
+  draw.content(P(432, 1020), anchor: "center", text(size: 10.5pt, fill: c-ink)[#emph[V]#sub[CSTR] = 1.0l])
 
   // PFR → CSTR 的连接管：底部出口向下折向右，再沿竖管上升进入罐顶
-  pipe(((216, 1090), (216, 1100), (287, 1100)))
-  arrowhead(286, 1100, "right", size: 9)
-  pipe(((287, 1100), (287, 850), (330, 850), (330, 873)))
+  pipe(((224, 1082), (224, 1096), (280, 1096)))
+  arrowhead(280, 1096, "right", size: 9)
+  pipe(((282, 1096), (282, 850), (330, 850), (330, 873)))
   arrowhead(330, 876, "down", size: 9)
 
   // PFR 参数文字
@@ -331,15 +331,15 @@
   draw.content(P(575, 700), anchor: "center", text(size: 11.5pt, fill: c-ink)[CO,H#sub[2]])
   block-arrow-right(557, 730, 630, 756)
   block-arrow-right(557, 774, 630, 800)
-  draw.content(P(575, 822), anchor: "center", text(size: 11.5pt, fill: c-ink)[Feed])
+  draw.content(P(575, 822), anchor: "center", text(size: 11.5pt, fill: c-ink)[进料])
   block-arrow-up(657, 838, 681, 900)
-  draw.content(P(660, 920), anchor: "center", text(size: 11.5pt, fill: c-ink)[Recycle])
+  draw.content(P(660, 920), anchor: "center", text(size: 11.5pt, fill: c-ink)[循环])
 
   // 图例：实线 = 连续流，虚线 = 间歇流
   draw.line(P(740, 700), P(790, 700), stroke: (paint: c-ink, thickness: 1.3pt))
-  draw.content(P(798, 700), anchor: "west", text(size: 11.5pt, fill: c-ink)[Continuous flow])
+  draw.content(P(798, 700), anchor: "west", text(size: 11.5pt, fill: c-ink)[连续流])
   pipe(((740, 727), (790, 727)), dash: true)
-  draw.content(P(798, 727), anchor: "west", text(size: 11.5pt, fill: c-ink)[Discontinuous flow])
+  draw.content(P(798, 727), anchor: "west", text(size: 11.5pt, fill: c-ink)[不连续流])
 
   // 虚线主干（来自 CO,H2）：在 x=810 分支入中间罐，在 x=970 入右侧 CSTR
   pipe(((630, 743), (970, 743), (970, 903)), dash: true)
@@ -363,21 +363,22 @@
   // 虚线：中间罐底部 → 下方胶囊罐 3 顶部
   pipe(((782, 990), (782, 1008), (814, 1008), (814, 1020)), dash: true)
   arrowhead(814, 1023, "down", size: 8)
-  // 中间罐参数
-  draw.content(P(726, 1009), anchor: "center", text(size: 10.5pt, fill: c-ink)[#emph[V]#sub[SBR] = 0.55l])
+  // 中间罐参数（右端止于 x≈779，避免与下方虚线出口相压）
+  draw.content(P(771, 1006), anchor: "east", text(size: 10.5pt, fill: c-ink)[#emph[V]#sub[SBR] = 0.55l])
 
   // 胶囊罐 3（下方）
   capsule-tank(800, 843, 1026, 1100, fill-frac: 0.40)
-  // 实线：胶囊罐 3 底部 → 右行 → 上升 → 进入 CSTR 顶部左侧
-  pipe(((800, 1094), (844, 1094)))
-  arrowhead(845, 1094, "right", size: 9)
-  pipe(((844, 1094), (870, 1094), (870, 878), (892, 878), (892, 903)))
+  // 实线：胶囊罐 3 底部出口（罐底中心 x=823）→ 右行至竖管（x=869）→ 上升 → 进入 CSTR 顶部左侧
+  pipe(((823, 1092), (823, 1102), (869, 1102)))
+  arrowhead(866, 1102, "right", size: 9)
+  pipe(((869, 1102), (869, 878), (892, 878), (892, 903)))
   arrowhead(892, 906, "down", size: 9)
 
   // 右侧 CSTR
   stirred-tank(884, 979, 906, 995, 38, fill-frac: 0.50)
   // 出口
-  pipe(((931, 1030), (931, 1063), (962, 1063)))
-  block-arrow-right(962, 1051, 1025, 1077)
-  draw.content(P(1000, 1037), anchor: "center", text(size: 10.5pt, fill: c-ink)[#emph[V]#sub[CSTR] = 1.0l])
+  pipe(((931, 1030), (931, 1073), (962, 1073)))
+  block-arrow-right(962, 1060, 1028, 1086)
+  // 原图右侧 CSTR 容积标注字号明显小于左侧，且右端不得出页
+  draw.content(P(1000, 1042), anchor: "center", text(size: 8.2pt, fill: c-ink)[#emph[V]#sub[CSTR] = 1.0l])
 })

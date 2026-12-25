@@ -20,7 +20,7 @@
 // 画布：原图比例 941 : 164，宽 16 cm
 #let u = 16 / 941
 #set page(width: 16cm, height: 164 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10.5pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 7.16pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -29,14 +29,14 @@
 #let bond-stroke = stroke(paint: c-ink, thickness: 1.05pt) // 箭头/文字用线宽
 
 // 说明文字（居中放置）
-#let caption-text(x, y, body, size: 10.5pt) = draw.content(
+#let caption-text(x, y, body, size: 7.16pt) = draw.content(
   P(x, y),
   text(size: size, fill: c-ink, body),
   anchor: "center",
 )
 
 // typed-smiles 分子：`s` 为键长（cm），同时作为 CeTZ 缩放因子
-#let mol(smiles, x, y, s, font-size: 10pt, rotation: 0deg, mirror: none) = {
+#let mol(smiles, x, y, s, font-size: 6.82pt, rotation: 0deg, mirror: none) = {
   draw.group({
     draw.translate(P(x, y))
     draw.scale(s)
@@ -56,13 +56,13 @@
   // 一、反应物：10-十一烯酸甲酯 CH2=CH-(CH2)8-C(=O)OCH3
   //     SMILES: COC(=O)CCCCCCCCC=C（mirror: horizontal 使 C=C 在左、酯基在右）
   // ===================================================================
-  mol("COC(=O)CCCCCCCCC=C", 141, 69, 0.41, font-size: 10pt, mirror: "horizontal")
+  mol("COC(=O)CCCCCCCCC=C", 141, 69, 0.41, font-size: 6.82pt, mirror: "horizontal")
 
   // ===================================================================
   // 二、第二种反应物：+ HSi(OEt)3（原文缩写分子式，保留文本）
   // ===================================================================
-  caption-text(288, 77, [+], size: 11pt)
-  caption-text(345, 76, [HSi(OEt)#sub[3]], size: 11pt)
+  caption-text(288, 77, [+], size: 7.5pt)
+  caption-text(351, 76, [HSi(OEt)#sub[3]], size: 7.5pt)
 
   // ===================================================================
   // 三、反应箭头与条件
@@ -73,10 +73,10 @@
     draw.line(P(397, ay), P(583, ay), stroke: bond-stroke)
     draw.line(P(570, ay - 5), P(588, ay), P(570, ay + 5), stroke: bond-stroke)
     // 催化剂（箭头上方）
-    caption-text(491, 50, [H#sub[2]PtCl#sub[6]], size: 10.5pt)
+    caption-text(491, 50, [H#sub[2]PtCl#sub[6]], size: 7.16pt)
     // 溶剂与温度（箭头下方三行）
-    caption-text(495, 100, [propylene carbonate/])
-    caption-text(495, 123, [toluene/cyclohexane])
+    caption-text(495, 100, [碳酸丙烯酯/])
+    caption-text(495, 123, [甲苯/环己烷])
     caption-text(482, 145, [T = 80°C])
   }
 
@@ -85,9 +85,9 @@
   //     SMILES: COC(=O)CCCCCCCCCC[Si](OCC)(OCC)(OCC)
   //     mirror: horizontal 使 Si 在左、碳链与甲酯向右延伸
   // ===================================================================
-  mol("COC(=O)CCCCCCCCCC[Si](OCC)(OCC)(OCC)", 740, 76, 0.417, font-size: 10pt, mirror: "horizontal")
+  mol("COC(=O)CCCCCCCCCC[Si](OCC)(OCC)(OCC)", 740, 76, 0.417, font-size: 6.82pt, mirror: "horizontal")
 
   // 收率与反应时间标注
-  caption-text(785, 112, text(weight: "bold")[Y = 80%], size: 10.5pt)
-  caption-text(785, 137, text(weight: "bold")[after 15 seconds], size: 10.5pt)
+  caption-text(785, 112, [Y = 80%], size: 7.16pt)
+  caption-text(785, 137, [15秒后], size: 7.16pt)
 }))

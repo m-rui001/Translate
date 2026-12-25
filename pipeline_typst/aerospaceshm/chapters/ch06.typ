@@ -110,85 +110,72 @@
     let ink = rgb("#1a1a1a")
     let boxc = rgb("#ededed")
     let edge = rgb("#4a4a4a")
-    // 主框
-    rect((-6.2, 0.35), (-4.9, -0.35), fill: boxc, stroke: ink + 0.6pt)
-    content((-5.55, 0), text(size: 7.5pt)[损伤识别], stroke: none)
-    let y0 = 2.0
-    let y1 = 0.05
-    let y2 = -1.85
-    line((-4.9, 0), (-4.55, 0), stroke: edge + 0.7pt)
-    line((-4.55, y0), (-4.55, y2), stroke: edge + 0.7pt)
+    let st = edge + 0.7pt
+    let harrow(a, b, y) = {
+      line((a, y), (b, y), stroke: st)
+      line((b, y), (b - 0.11, y + 0.055), stroke: st)
+      line((b, y), (b - 0.11, y - 0.055), stroke: st)
+    }
+    let mrows = (4.20, 3.42, 2.64)
+    let trows = (1.55, 0.77, -0.01, -0.79)
+    let frows = (-1.75, -2.53)
+    // 主框与第一级分叉
+    rect((-7.2, 0.80), (-6.0, 0.10), fill: boxc, stroke: ink + 0.6pt)
+    content((-6.6, 0.45), text(size: 7.5pt)[损伤识别])
+    line((-6.0, 0.45), (-5.9, 0.45), stroke: st)
+    line((-5.9, 3.42), (-5.9, -2.14), stroke: st)
     // 三大分支标签
-    rect((-4.55, y0 + 0.25), (-3.55, y0 - 0.45), fill: boxc, stroke: ink + 0.6pt)
-    content((-4.05, y0 - 0.1), text(size: 7.2pt, align(center)[模态类\n方法]), stroke: none)
-    rect((-4.55, y1 + 0.3), (-3.55, y1 - 0.4), fill: boxc, stroke: ink + 0.6pt)
-    content((-4.05, y1 - 0.05), text(size: 7.2pt, align(center)[时间序列\n方法]), stroke: none)
-    rect((-4.55, y2 + 0.35), (-3.55, y2 - 0.45), fill: boxc, stroke: ink + 0.6pt)
-    content((-4.05, y2 - 0.05), text(size: 7.2pt, align(center)[时频类\n方法]), stroke: none)
+    let fam = ((3.42, [模态类], [方法]), (0.38, [时间序列], [方法]), (-2.14, [时频类], [方法]))
+    for (cy, l1, l2) in fam {
+      rect((-5.8, cy + 0.40), (-4.6, cy - 0.40), fill: boxc, stroke: ink + 0.6pt)
+      content((-5.2, cy + 0.17), text(size: 7.0pt)[#l1])
+      content((-5.2, cy - 0.17), text(size: 7.0pt)[#l2])
+      harrow(-5.9, -5.8, cy)
+    }
     // 模态类子项
-    let mx = -2.55
-    rect((mx, 2.55), (mx + 1.75, 1.95), fill: boxc, stroke: ink + 0.6pt)
-    content((mx + 0.875, 2.25), text(size: 6.8pt)[频域方法], stroke: none)
-    rect((mx, 1.72), (mx + 1.75, 1.12), fill: boxc, stroke: ink + 0.6pt)
-    content((mx + 0.875, 1.42), text(size: 6.8pt)[时域方法], stroke: none)
-    rect((mx, 0.89), (mx + 1.75, 0.29), fill: boxc, stroke: ink + 0.6pt)
-    content((mx + 0.875, 0.59), text(size: 6.8pt)[时频域方法], stroke: none)
-    rect((-0.55, 2.55), (1.35, 0.29), fill: white, stroke: ink + 0.6pt)
-    content((-0.5, 2.38), text(size: 6.6pt)[• 固有频率], stroke: none)
-    content((-0.5, 2.02), text(size: 6.6pt)[• 模态振型], stroke: none)
-    content((-0.5, 1.66), text(size: 6.6pt)[• 模态斜率], stroke: none)
-    content((-0.5, 1.30), text(size: 6.6pt)[• 模态曲率], stroke: none)
-    content((-0.5, 0.94), text(size: 6.6pt)[• 应变能], stroke: none)
-    content((-0.5, 0.58), text(size: 6.6pt)[• 阻尼 / 插值误差], stroke: none)
-    line((-3.55, 1.42), (-3.15, 1.42), stroke: edge + 0.7pt)
-    line((-3.15, 1.42), (-3.15, 2.25), (-3.33, 2.25), stroke: edge + 0.7pt)
-    line((-3.15, 1.42), (-3.33, 0.59), stroke: edge + 0.7pt)
-    for yy in (2.25, 1.42, 0.59) {
-      line((-3.24, 2.25 + 0.02), (-3.33, 2.25), (-3.24, 2.25 - 0.02), stroke: edge + 0.7pt)
+    let msub = ([频域方法], [时域方法], [时频域方法])
+    for (i, yy) in mrows.enumerate() {
+      rect((-4.3, yy + 0.30), (-2.4, yy - 0.30), fill: boxc, stroke: ink + 0.6pt)
+      content((-3.35, yy), text(size: 6.8pt)[#msub.at(i)])
+      harrow(-4.48, -4.3, yy)
     }
-    // 修正箭头仅三处
-    line((-3.3, 2.27), (-3.32, 2.25), (-3.3, 2.23), stroke: edge + 0.7pt)
-    line((-3.3, 1.44), (-3.32, 1.42), (-3.3, 1.40), stroke: edge + 0.7pt)
-    line((-3.3, 0.61), (-3.32, 0.59), (-3.3, 0.57), stroke: edge + 0.7pt)
-    line((mx + 1.75, 2.25), (2.05, 2.25), stroke: edge + 0.7pt)
-    line((mx + 1.75, 1.42), (2.05, 1.42), stroke: edge + 0.7pt)
-    line((mx + 1.75, 0.59), (2.05, 0.59), stroke: edge + 0.7pt)
-    line((2.07, 2.27), (2.05, 2.25), (2.07, 2.23), stroke: edge + 0.7pt)
-    line((2.07, 1.44), (2.05, 1.42), (2.07, 1.40), stroke: edge + 0.7pt)
-    line((2.07, 0.61), (2.05, 0.59), (2.07, 0.57), stroke: edge + 0.7pt)
-    // 时间序列子项
-    let tx = -2.55
-    let ty = (0.9, 0.1, -0.7, -1.5)
-    let tl = ([自回归模型], [盲源分离], [奇异谱分析], [经验模态分解])
-    let tr = ([• AR、ARX 参数 / • MA 参数], [• Q 统计量 / • Hotelling $T^2$ / • I 指标], [• 奇异谱], [• 本征模态函数 / • Hilbert 谱])
-    for (i, yy) in ty.enumerate() {
-      rect((tx, yy + 0.28), (tx + 1.75, yy - 0.32), fill: boxc, stroke: ink + 0.6pt)
-      content((tx + 0.875, yy - 0.02), text(size: 6.6pt, align(center)[#tl.at(i)]), stroke: none)
-      line((tx - 0.15 - i * 0.0, 0.1), (tx - 0.3, yy - 0.02), stroke: edge + 0.6pt)
-      line((tx + 1.75, yy - 0.02), (2.05, yy - 0.02), stroke: edge + 0.7pt)
-      line((2.07, yy), (2.05, yy - 0.02), (2.07, yy - 0.04), stroke: edge + 0.7pt)
-      rect((2.05, yy + 0.26), (4.45, yy - 0.3), fill: white, stroke: ink + 0.6pt)
-      content((2.12, yy - 0.02), text(size: 6.1pt)[#tr.at(i)], stroke: none)
+    line((-4.6, 3.42), (-4.48, 3.42), stroke: st)
+    line((-4.48, 4.20), (-4.48, 2.64), stroke: st)
+    // 模态类属性
+    rect((-1.95, 4.52), (4.15, 2.32), fill: white, stroke: ink + 0.6pt)
+    let mb = ([• 固有频率], [• 模态振型], [• 模态斜率], [• 模态曲率], [• 应变能], [• 阻尼 / 插值误差])
+    for (i, yy) in (4.32, 3.98, 3.64, 3.30, 2.96, 2.62).enumerate() {
+      content((-1.82, yy), text(size: 6.3pt)[#mb.at(i)], anchor: "west")
     }
-    line((-3.55, y1 - 0.05), (-3.15, y1 - 0.05), stroke: edge + 0.7pt)
-    line((-3.15, 0.8), (-3.15, -1.55), stroke: edge + 0.7pt)
-    // 时频子项
-    let fy = (-1.55, -2.35)
-    let fl = ([短时傅里叶变换], [小波变换])
-    for (i, yy) in fy.enumerate() {
-      rect((tx, yy + 0.28), (tx + 1.75, yy - 0.32), fill: boxc, stroke: ink + 0.6pt)
-      content((tx + 0.875, yy - 0.02), text(size: 6.6pt)[#fl.at(i)], stroke: none)
-      line((tx + 1.75, yy - 0.02), (2.05, yy - 0.02), stroke: edge + 0.7pt)
+    for yy in mrows { harrow(-2.4, -1.95, yy) }
+    // 时间序列子项与属性
+    let tsub = ([自回归模型], [盲源分离], [奇异谱分析], [经验模态分解])
+    let tattr = ([• AR、ARX 参数 / • MA 参数], [• Q 统计量 / • Hotelling $T^2$ / • I 指标], [• 奇异谱], [• 本征模态函数 / • Hilbert 谱])
+    for (i, yy) in trows.enumerate() {
+      rect((-4.3, yy + 0.30), (-2.4, yy - 0.30), fill: boxc, stroke: ink + 0.6pt)
+      content((-3.35, yy), text(size: 6.7pt)[#tsub.at(i)])
+      harrow(-4.48, -4.3, yy)
+      rect((-1.95, yy + 0.28), (4.15, yy - 0.28), fill: white, stroke: ink + 0.6pt)
+      content((-1.82, yy), text(size: 6.2pt)[#tattr.at(i)], anchor: "west")
+      harrow(-2.4, -1.95, yy)
     }
-    line((-3.55, y2 - 0.05), (-3.15, y2 - 0.05), (-3.15, -1.55), stroke: edge + 0.7pt)
-    line((-3.15, -1.55), (tx, -1.55), stroke: edge + 0.7pt)
-    line((tx - 0.02, -1.53), (tx, -1.55), (tx - 0.02, -1.57), stroke: edge + 0.7pt)
-    line((-3.15, -1.55), (-3.15, -2.35), (tx, -2.35), stroke: edge + 0.7pt)
-    line((tx - 0.02, -2.33), (tx, -2.35), (tx - 0.02, -2.37), stroke: edge + 0.7pt)
-    rect((2.05, -1.27), (4.45, -2.63), fill: white, stroke: ink + 0.6pt)
-    content((2.12, -1.6), text(size: 6.6pt)[• 尺度图], stroke: none)
-    content((2.12, -2.1), text(size: 6.6pt)[• 频谱图], stroke: none)
-  })
+    line((-4.6, 0.38), (-4.48, 0.38), stroke: st)
+    line((-4.48, 1.55), (-4.48, -0.79), stroke: st)
+    // 时频子项与属性
+    let fsub = ([短时傅里叶变换], [小波变换])
+    for (i, yy) in frows.enumerate() {
+      rect((-4.3, yy + 0.30), (-2.4, yy - 0.30), fill: boxc, stroke: ink + 0.6pt)
+      content((-3.35, yy), text(size: 6.7pt)[#fsub.at(i)])
+      harrow(-4.48, -4.3, yy)
+    }
+    line((-4.6, -2.14), (-4.48, -2.14), stroke: st)
+    line((-4.48, -1.75), (-4.48, -2.53), stroke: st)
+    rect((-1.95, -1.45), (4.15, -2.85), fill: white, stroke: ink + 0.6pt)
+    content((-1.82, -1.94), text(size: 6.3pt)[• 尺度图], anchor: "west")
+    content((-1.82, -2.34), text(size: 6.3pt)[• 频谱图], anchor: "west")
+    harrow(-2.4, -1.95, -1.75)
+    harrow(-2.4, -1.95, -2.53)
+  }, length: 1.15cm)
 ]
 
 == 6.3　环境与运行影响

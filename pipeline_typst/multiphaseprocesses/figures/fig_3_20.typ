@@ -189,7 +189,7 @@
     // 左段 dodecane：空心△（2 个）与实心▲
     for (x, v) in ((0.0102, 53.1), (0.0152, 52.9)) { tri(A-left-px, x, v, c-black, open: true) }
     for (x, v) in ((0.0155, 51.90), (0.0248, 51.15), (0.0302, 50.51), (0.0375, 49.33),
-                   (0.0560, 46.80), (0.0590, 46.60), (0.0807, 44.40)) {
+                   (0.0465, 48.13), (0.0560, 46.80), (0.0590, 46.60), (0.0807, 44.40)) {
       tri(A-left-px, x, v, c-black)
     }
     // 左段 decane：实心■
@@ -215,17 +215,19 @@
     tri(A-right-px, 0.990, 18.63, c-blue, r: 4.4, open: true)
 
     // --- 面板 A 文字标注 ---
-    draw.content(P(106, 45), anchor: "center", text(fill: c-ink, size: 16pt, weight: "bold")[A])
+    // 面板编号：原图为斜体衬线大写字母，不加粗
+    draw.content(P(106, 45), anchor: "center",
+      text(font: "Times New Roman", fill: c-ink, size: 19pt, style: "italic")[A])
     // 曲线旁直接标注名称（颜色与曲线一致）
-    draw.content(P(307, 122), anchor: "center", text(fill: c-ink, size: 9pt)[dodecane])
-    draw.content(P(248, 235), anchor: "center", text(fill: c-red, size: 9pt)[decane])
-    draw.content(P(213, 350), anchor: "center", text(fill: c-blue, size: 9pt)[heptane])
+    draw.content(P(307, 122), anchor: "center", text(fill: c-ink, size: 9pt)[十二烷])
+    draw.content(P(248, 235), anchor: "center", text(fill: c-red, size: 9pt)[癸烷])
+    draw.content(P(213, 350), anchor: "center", text(fill: c-blue, size: 9pt)[庚烷])
     // 轴标题
-    draw.content(P(279.5, 458), anchor: "center", text(fill: c-ink, size: 10.5pt)[x#sub[alkane]])
+    draw.content(P(279.5, 458), anchor: "center", text(fill: c-ink, size: 10.5pt)[x#sub[烷烃]])
     draw.content(P(27, 208), anchor: "center",
-      text(fill: c-ink, size: 10pt, rotate(-90deg, reflow: true)[σ#super[VLE] + C#sub[alkane] [mN/m]]))
+      text(fill: c-ink, size: 10pt, rotate(-90deg, reflow: true)[σ#super[VLE] + C#sub[烷烃] [mN/m]]))
     draw.content(P(533, 208), anchor: "center",
-      text(fill: c-ink, size: 10pt, rotate(-90deg, reflow: true)[σ#super[VLE] + C#sub[alkane] [mN/m]]))
+      text(fill: c-ink, size: 10pt, rotate(-90deg, reflow: true)[σ#super[VLE] + C#sub[烷烃] [mN/m]]))
   }
 
   // ===================================================================
@@ -305,10 +307,11 @@
     }
 
     // --- 面板 B 文字标注 ---
-    draw.content(P(978, 45), anchor: "center", text(fill: c-ink, size: 16pt, weight: "bold")[B])
-    draw.content(P(886, 157), anchor: "center", text(fill: c-ink, size: 9pt)[dodecane])
-    draw.content(P(938, 262), anchor: "center", text(fill: c-red, size: 9pt)[decane])
-    draw.content(P(750, 321), anchor: "center", text(fill: c-blue, size: 9pt)[heptane])
+    draw.content(P(978, 45), anchor: "center",
+      text(font: "Times New Roman", fill: c-ink, size: 19pt, style: "italic")[B])
+    draw.content(P(886, 157), anchor: "center", text(fill: c-ink, size: 9pt)[十二烷])
+    draw.content(P(938, 262), anchor: "center", text(fill: c-red, size: 9pt)[癸烷])
+    draw.content(P(750, 321), anchor: "center", text(fill: c-blue, size: 9pt)[庚烷])
     draw.content(P(829.5, 455), anchor: "center", text(fill: c-ink, size: 10.5pt)[T [K]])
     draw.content(P(575, 208), anchor: "center",
       text(fill: c-ink, size: 10pt, rotate(-90deg, reflow: true)[σ#super[LLE] [mN/m]]))

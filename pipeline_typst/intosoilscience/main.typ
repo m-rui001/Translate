@@ -1,5 +1,27 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "template.typ": *
 #import "cover_b2.typ": b2cover-page
+// 正文中变量下标的原始写法（如 cmol_c、CEC_clay、SO_x）统一渲染为下标，避免下划线裸露
+#show regex("cmol_c"): it => [cmol#sub[c]]
+#show regex("CEC_clay"): it => [CEC#sub[clay]]
+#show regex("CEC_OM"): it => [CEC#sub[OM]]
+#show regex("CEC_i"): it => [CEC#sub[i]]
+#show regex("F_clay"): it => [F#sub[clay]]
+#show regex("F_OM"): it => [F#sub[OM]]
+#show regex("F_i"): it => [F#sub[i]]
+#show regex("F_m"): it => [F#sub[m]]
+#show regex("F_s"): it => [F#sub[s]]
+#show regex("F_v"): it => [F#sub[v]]
+#show regex("F_k"): it => [F#sub[k]]
+#show regex("SO_x"): it => [SO#sub[x]]
+#show regex("NO_x"): it => [NO#sub[x]]
+#show regex("V_s"): it => [V#sub[s]]
+#show regex("D_b"): it => [D#sub[b]]
+#show regex("D_p"): it => [D#sub[p]]
+#show regex("M_s"): it => [M#sub[s]]
+#show regex("E_h"): it => [E#sub[h]]
+#show regex("EC_w"): it => [EC#sub[w]]
+#show regex("EC_c"): it => [EC#sub[c]]
 #show: book
 
 #b2cover-page()

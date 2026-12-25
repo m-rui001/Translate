@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
@@ -15,8 +16,8 @@
   zhsub: "基于 DXR、Vulkan 与 OptiX 的下一代实时渲染",
   orig: "Ray Tracing Gems II: Next Generation Real-Time Rendering with DXR, Vulkan, and OptiX",
   tags: "计算机图形学 · 实时光线追踪 · GPU 渲染",
-  authors: "Adam Marrs　Peter Shirley　Ingo Wald　编",
-  authors_orig: "Apress / Springer Nature · 2021",
+  authors: "亚当·马尔斯　彼得·雪莉　英戈·瓦尔德　编",
+  authors_orig: "Adam Marrs · Peter Shirley · Ingo Wald · Apress / Springer Nature · 2021",
   pub: "Apress　·　2021",
   foot: "开放获取 · CC BY 4.0",
 ))

@@ -203,6 +203,6 @@
   draw.content(P(409, 520), text(size: 16pt)[w / g g#super[-1]], anchor: "center")
 
   // --- 底部两顶点名称 ---
-  draw.content(P(84, 493), text(size: 15pt)[Hexadecane], anchor: "center")
-  draw.content(P(708, 493), text(size: 15pt)[Ethanol], anchor: "center")
+  draw.content(P(84, 493), text(size: 15pt)[十六烷], anchor: "center")
+  draw.content(P(708, 493), text(size: 15pt)[乙醇], anchor: "center")
 })

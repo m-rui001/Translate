@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《经济地质、成矿与勘查中的同位素》中文译本 —— 主文件
 //  David Huston, Jens Gutzmer (eds.), Springer 2023

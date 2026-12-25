@@ -152,7 +152,7 @@
     draw.content(P(72, AY(k * 0.5)), anchor: "east", [#text(size: 10pt, lab)])
   }
   draw.content(P(282, 440), [#text(size: 11.5pt)[Pressure p [bar]]])
-  draw.content(P(32, 233), rotate(-90deg, reflow: true)[#text(size: 11.5pt)[Normalized flux J/J#sub[wash] [-]]])
+  draw.content(P(32, 233), rotate(-90deg, reflow: true)[#text(size: 11.5pt)[Normalized flux J/J#sub[洗涤] [-]]])
 
   // --- 面板角标 (a) ---
   draw.circle(P(29, 29), radius: 15 * u, fill: white, stroke: frame-stroke)
@@ -160,13 +160,13 @@
 
   // --- 面板 a 图例 ---
   draw.rect(P(103, 95), P(330, 198), radius: 12 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.3pt))
-  draw.content(P(115, 115), anchor: "west", [#text(size: 10.5pt)[pre-treatment]])
+  draw.content(P(115, 115), anchor: "west", [#text(size: 10.5pt)[预处理]])
   draw.content(P(247, 115), [#text(size: 10.5pt)[p↑]])
   draw.content(P(302, 115), [#text(size: 10.5pt)[p↓]])
-  draw.content(P(115, 140), anchor: "west", [#text(size: 10.5pt)[„normal“]])
+  draw.content(P(115, 140), anchor: "west", [#text(size: 10.5pt)[“正常”]])
   sq(252, 140, filled: false)
   sq(306, 140, filled: true)
-  draw.content(P(115, 172), anchor: "west", [#text(size: 9.5pt)[„specialized“]])
+  draw.content(P(115, 172), anchor: "west", [#text(size: 9.5pt)[“专用”]])
   ci(252, 172, filled: false)
   ci(306, 172, filled: true)
 
@@ -208,7 +208,7 @@
     draw.content(P(576, BY(k * 0.2)), anchor: "east", [#text(size: 10pt, lab)])
   }
   draw.content(P(786, 440), [#text(size: 11.5pt)[Pressure p [bar]]])
-  draw.content(P(538, 233), rotate(-90deg, reflow: true)[#text(size: 11.5pt)[Normalized flux J/J#sub[wash] [-]]])
+  draw.content(P(538, 233), rotate(-90deg, reflow: true)[#text(size: 11.5pt)[Normalized flux J/J#sub[洗涤] [-]]])
 
   // --- 面板角标 (b) ---
   draw.circle(P(528, 29), radius: 15 * u, fill: white, stroke: frame-stroke)
@@ -217,20 +217,20 @@
   // --- 面板 b 图例 ---
   draw.rect(P(605, 88), P(762, 190), radius: 12 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.3pt))
   let legrows = (
-    ("Water", "diamond"),
-    ("0.5 wt% H2O", "graycircle"),
-    ("1.0 wt% H2O", "opencircle"),
-    ("0.5 wt% HNTs", "graysquare"),
-    ("1.0 wt% HNTs", "opensquare"),
+    ("水", "菱形"),
+    ("0.5% 水", "灰色圆圈"),
+    ("1.0 wt%水", "开环"),
+    ("0.5 wt% HNTs", "灰色方块"),
+    ("1.0 wt% HNTs", "开放广场"),
   )
   for (i, row) in legrows.enumerate() {
     let yy = 104 + i * 19
     let kind = row.at(1)
-    if kind == "diamond" { di(622, yy, filled: true, r: 5) }
-    if kind == "graycircle" { draw.circle(P(622, yy), radius: 5 * u, fill: c-gray-fill, stroke: stroke(paint: c-ink, thickness: 1pt)) }
-    if kind == "opencircle" { ci(622, yy, filled: false, r: 5) }
-    if kind == "graysquare" { draw.rect(P(618, yy - 4.5), P(626, yy + 4.5), fill: c-gray-fill, stroke: stroke(paint: c-ink, thickness: 1pt)) }
-    if kind == "opensquare" { sq(622, yy, filled: false, s: 4.5) }
+    if kind == "菱形" { di(622, yy, filled: true, r: 5) }
+    if kind == "灰色圆圈" { draw.circle(P(622, yy), radius: 5 * u, fill: c-gray-fill, stroke: stroke(paint: c-ink, thickness: 1pt)) }
+    if kind == "开环" { ci(622, yy, filled: false, r: 5) }
+    if kind == "灰色方块" { draw.rect(P(618, yy - 4.5), P(626, yy + 4.5), fill: c-gray-fill, stroke: stroke(paint: c-ink, thickness: 1pt)) }
+    if kind == "开放广场" { sq(622, yy, filled: false, s: 4.5) }
     draw.content(P(640, yy), anchor: "west", [#text(size: 10.5pt, row.at(0))])
   }
 })

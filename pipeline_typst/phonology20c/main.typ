@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // 二十世纪音系学（第二版，修订扩充版）
 // 原作者：Stephen R. Anderson

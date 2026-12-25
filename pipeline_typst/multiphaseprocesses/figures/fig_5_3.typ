@@ -75,9 +75,9 @@
   eq(nx, mx, 234, 17, $1 = display(sum_(i = 1)^(N C) x_(t r,i))$)
   eq(nx, mx, 286, 18, $1 = display(sum_(i = 1)^(N C) y_(t r,i))$)
   // 再沸器总物料衡算
-  eq(nx, mx, 339, 19, $0 = F_(t r = N T R)^(L,n) - F_(t r = N T R + 1)^(L,n) - F^(L,n,"Reboiler,in")$)
+  eq(nx, mx, 339, 19, $0 = F_(t r = N T R)^(L,n) - F_(t r = N T R + 1)^(L,n) - F^(L,n,"再沸器，进")$)
   // 焓衡算（含热损失项）与组分衡算（含反应源项）
-  eq(nx, mx, 393, 20, $0 = F_(t r)^(F,n) dot h^(F,n) + F_(t r - 1)^(L,n) dot h_(t r - 1)^(L,n) + F_(t r + 1)^(V,n) dot h_(t r + 1)^(V,n) - F_(t r)^(L,n) dot h_(t r)^(L,n) - F_(t r)^(V,n) dot h_(t r)^(V,n) + Q_(t r)^"Loss"$)
+  eq(nx, mx, 393, 20, $0 = F_(t r)^(F,n) dot h^(F,n) + F_(t r - 1)^(L,n) dot h_(t r - 1)^(L,n) + F_(t r + 1)^(V,n) dot h_(t r + 1)^(V,n) - F_(t r)^(L,n) dot h_(t r)^(L,n) - F_(t r)^(V,n) dot h_(t r)^(V,n) + Q_(t r)^"损失"$)
   eq(nx, mx, 446, 21, $0 = F_(t r)^(F,n) dot x_i^F + F_(t r - 1)^(L,n) dot x_(t r - 1,i) + F_(t r + 1)^(V,n) dot y_(t r + 1,i) - F_(t r)^(L,n) dot x_(t r,i) - F_(t r)^(V,n) dot y_(t r,i) + r_(t r,i)^n$)
 
   // ===================================================================
@@ -88,7 +88,7 @@
   let nx2 = 882
   let mx2 = 900
   // (245)：第一块塔板（进料 + 回流液 + 上升气相 - 下降液相 - 侧线气相 + 反应项）
-  eq(nx2, mx2, 237, 245, $0 = F_(t r = 1)^(F,n) dot x_(i = 1)^F + F^(D,L,"Reflux,n") dot x_(i = 1)^D + F_(t r = 2)^(V,n) dot y_(t r = 2,i = 1) - F_(t r = 1)^(L,n) dot x_(t r = 1,i = 1) - F^(D,V,n) dot y_(i = 1)^d + r_(t r = 1,i = 1)^n$)
+  eq(nx2, mx2, 237, 245, $0 = F_(t r = 1)^(F,n) dot x_(i = 1)^F + F^(D,L,"回流,n") dot x_(i = 1)^D + F_(t r = 2)^(V,n) dot y_(t r = 2,i = 1) - F_(t r = 1)^(L,n) dot x_(t r = 1,i = 1) - F^(D,V,n) dot y_(i = 1)^d + r_(t r = 1,i = 1)^n$)
   // (246)–(251)：塔板 tr = 2 … 7 的通用展开式，邻板指标逐行递增
   eq(nx2, mx2, 291.5, 246, $0 = F_(t r = 2)^(F,n) dot x_(i = 1)^F + F_(t r = 1)^(L,n) dot x_(t r = 1,i = 1) + F_(t r = 3)^(V,n) dot y_(t r = 3,i = 1) - F_(t r = 2)^(L,n) dot x_(t r = 2,i = 1) - F_(t r = 2)^(V,n) dot y_(t r = 2,i = 1) + r_(t r = 2,i = 1)^n$)
   eq(nx2, mx2, 346.5, 247, $0 = F_(t r = 3)^(F,n) dot x_(i = 1)^F + F_(t r = 2)^(L,n) dot x_(t r = 2,i = 1) + F_(t r = 4)^(V,n) dot y_(t r = 4,i = 1) - F_(t r = 3)^(L,n) dot x_(t r = 3,i = 1) - F_(t r = 3)^(V,n) dot y_(t r = 3,i = 1) + r_(t r = 3,i = 1)^n$)
@@ -101,10 +101,10 @@
   // 四、阶段标题
   // ===================================================================
   // 左下：建模阶段
-  title-bold-italic(78, 561, [Modeling stage:], size: 10.5pt)
-  title-bold(78, 608, [Excerpt of a generic], size: 10.1pt)
-  title-bold(78, 655, [equation system], size: 10.6pt)
+  title-bold-italic(78, 561, [建模阶段：], size: 10.5pt)
+  title-bold(78, 608, [通用方程的摘录], size: 10.1pt)
+  title-bold(78, 655, [方程组], size: 10.6pt)
   // 右上：仿真阶段
-  title-bold-italic(894, 41, [Simulation stage:], size: 10.5pt)
-  title-bold(894, 88, [Excerpt of an instantiated equation], size: 10.8pt)
+  title-bold-italic(894, 41, [模拟阶段：], size: 10.5pt)
+  title-bold(894, 88, [实例化方程的摘录], size: 10.8pt)
 })

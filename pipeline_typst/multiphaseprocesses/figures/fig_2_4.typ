@@ -13,7 +13,7 @@
 // 画布尺寸按原图比例 874 : 412，宽 16 cm
 #let u = 16 / 874
 #set page(width: 16cm, height: 412 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10.5pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 5.37pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -84,7 +84,7 @@
   draw.line(P(x, 83), P(x - 11, 101), stroke: axis-stroke)
   draw.line(P(x, 83), P(x + 11, 101), stroke: axis-stroke)
   // 轴名 T（斜体，旋转 -90° 置于箭头下方，不与轴线重叠）
-  draw.content(P(x, 154), anchor: "center", text(size: 14pt, style: "italic", fill: c-ink)[T], angle: 90deg)
+  draw.content(P(x, 154), anchor: "center", text(size: 7.16pt, style: "italic", fill: c-ink)[T], angle: 90deg)
 }
 
 // 水平组成轴箭头（y 为箭头所在横线，自左向右）
@@ -97,7 +97,7 @@
 // 面板编号圆圈（a / b）
 #let panel-tag(cx, letter) = {
   draw.circle(P(cx, 30), radius: 18 * u, stroke: axis-stroke, fill: white)
-  draw.content(P(cx, 30), anchor: "center", text(size: 14pt, style: "italic", weight: "bold", fill: c-ink, letter))
+  draw.content(P(cx, 30), anchor: "center", text(size: 7.16pt, style: "italic", weight: "bold", fill: c-ink, letter))
 }
 
 // 一个完整面板。`cx` 为拱心横坐标，`dx` 为相对面板 a 的水平平移量
@@ -111,18 +111,18 @@
   // 温度轴
   temp-axis(44.5 + dx)
   // 组成为 0 / 1 的刻度文字
-  draw.content(P(82 + dx, 383), anchor: "center", text(size: 14pt, style: "italic", fill: c-ink)[0])
-  draw.content(P(411 + dx, 383), anchor: "center", text(size: 14pt, fill: c-ink)[1])
+  draw.content(P(82 + dx, 383), anchor: "center", text(size: 7.16pt, style: "italic", fill: c-ink)[0])
+  draw.content(P(411 + dx, 383), anchor: "center", text(size: 7.16pt, fill: c-ink)[1])
   // 组成轴 x_i 与箭头（x 为主体字号，i 为下沉下标）
-  draw.content(P(203 + dx, 385), anchor: "east", text(size: 19pt, fill: c-ink)[#text(style: "italic")[x]#box(baseline: 6pt, text(size: 12.5pt, style: "italic")[i])])
+  draw.content(P(203 + dx, 385), anchor: "east", text(size: 9.71pt, fill: c-ink)[#text(style: "italic")[x]#box(baseline: 6pt, text(size: 6.39pt, style: "italic")[i])])
   comp-axis(384, dx: dx)
   // 相区标注 I（上部一相区）与 II（拱内两相区）
-  draw.content(P(cx + 7, 90), anchor: "center", text(size: 14pt, fill: c-ink)[I])
-  draw.content(P(cx, 346), anchor: "center", text(size: 14pt, fill: c-ink)[II])
+  draw.content(P(cx + 7, 90), anchor: "center", text(size: 7.16pt, fill: c-ink)[I])
+  draw.content(P(cx, 346), anchor: "center", text(size: 7.16pt, fill: c-ink)[II])
   // UCST 文字
-  draw.content(P(cx + 3, 250), anchor: "center", text(size: 10.5pt, fill: c-ink)[UCST])
+  draw.content(P(cx + 3, 250), anchor: "center", text(size: 5.37pt, fill: c-ink)[UCST])
   // 工作点文字与五角星
-  draw.content(P(wp-x, wp-y), anchor: "center", text(size: 10.5pt, fill: c-ink, wp-label))
+  draw.content(P(wp-x, wp-y), anchor: "center", text(size: 5.37pt, fill: c-ink, wp-label))
   star(cx, wp-y + 26)
 }
 

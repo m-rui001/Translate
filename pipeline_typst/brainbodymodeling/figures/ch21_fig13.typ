@@ -1,0 +1,29 @@
+// =============================================================
+// 图 ch21_fig13 —— Linux 原始 CAD 模型、精度 2 的 FMM 运行时
+// 原图：ch21_fig13.jpg（685×551）
+// 说明：数据点按原图逐点量取并手工列入；CeTZ 中以 px→cm 统一缩放。
+// =============================================================
+#import "@preview/cetz:0.5.3": canvas, draw
+#import "_kit.typ": kit, st, ink, mblue, orange, green, dred, gridc, mb, mo, my, axes, dline, legend, mapf
+
+#let W = 685
+#let H = 551
+#let k = kit(W, H, wcm: 14.0)
+#let (P, rect, circle, ln, arr, pl, curve, txt) = (k.P, k.rect, k.circle, k.ln, k.arr, k.pl, k.curve, k.txt)
+
+#set page(width: 14.0cm, height: H * k.u * 1cm, margin: 0pt)
+#set text(font: ("Times New Roman", "Noto Serif SC"), size: 7pt, lang: "zh", region: "cn")
+
+#context canvas({
+  draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
+  txt(W / 2, 36, "FMM 计算时间随 ka 变化（精度 2）", size: 10.5pt, weight: "bold")
+  let m = mapf(150,95,1025,785,(0,500),(0,1600))
+  axes(k, 150,95,1025,785,(0,500),(0,1600), xticks: (0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500), yticks: (0, 200, 400, 600, 800, 1000, 1200, 1400, 1600), xlabel: "ka", ylabel: "FMM 计算时间（秒）", label-size: 9pt, tick-size: 8pt, title-size: 10.5pt, ylab-pad: 105)
+  dline(k, m, (0, 2.5, 5, 10, 20, 30, 40, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500), (15.3, 78, 79, 81, 83, 85, 87, 89, 155, 200, 270, 390, 510, 700, 850, 1120, 1330), col: mb, t: 1.1pt)
+  for i in range(17) { circle((m.x)((0, 2.5, 5, 10, 20, 30, 40, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500).at(i)), (m.y)((15.3, 78, 79, 81, 83, 85, 87, 89, 155, 200, 270, 390, 510, 700, 850, 1120, 1330).at(i)), 2.6, fill: mb) }
+  rect(327,117,718,498, fill: white, stroke: none)
+  let mi = mapf(330,120,715,495,(0,50),(0,1440.0))
+  axes(k, 330,120,715,495,(0,50),(0,1440.0), xticks: (0,10,20,30,40,50), yticks: (0,480,960,1440), xlabel: "ka", ylabel: "FMM 计算时间（秒）", tick-size: 7pt, label-size: 8pt, lw: 0.6pt, ylab-pad: 60, xlab-pad: 22)
+  dline(k, mi, (0, 2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40, 42.5, 45, 47.5, 50), (15.3, 78.6, 81.45, 77.55, 80.4, 83.25, 79.35, 82.2, 85.05, 81.15, 84, 86.85, 82.95, 85.8, 88.65, 84.75, 87.6, 90.45, 86.55, 89.4, 92.25), col: mb, t: 1.1pt)
+  for i in range(21) { circle((mi.x)((0, 2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40, 42.5, 45, 47.5, 50).at(i)), (mi.y)((15.3, 78.6, 81.45, 77.55, 80.4, 83.25, 79.35, 82.2, 85.05, 81.15, 84, 86.85, 82.95, 85.8, 88.65, 84.75, 87.6, 90.45, 86.55, 89.4, 92.25).at(i)), 2.0, fill: mb) }
+})

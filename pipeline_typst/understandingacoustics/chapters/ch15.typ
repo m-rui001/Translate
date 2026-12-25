@@ -250,13 +250,13 @@ Gol'dberg 数是衡量非线性相对于耗散重要性的无量纲量。在某�
 
 #eqn("15.31")[$ phi = t - (x - X(phi)) / (Gamma u(phi) plus.minus c_o) $]
 
-这里，Earnshaw 求解了由位于 $x = 0$ 的活塞发射的波，该活塞具有位移 $X(t)$ 和速度 $u(t) = "dX"/"dt"$。参数 $phi$ 表示波形上给定点离开活塞表面的时间。Earnshaw 还首次证明了对于服从绝热气体定律的气体中的声波，$Gamma_"gas" = (gamma + 1) / 2$，正如我们在 Eq. (15.13) 中所做的那样。
+这里，Earnshaw 求解了由位于 $x = 0$ 的活塞发射的波，该活塞具有位移 $X(t)$ 和速度 $u(t) = "dX"/"dt"$。参数 $phi$ 表示波形上给定点离开活塞表面的时间。Earnshaw 还首次证明了对于服从绝热气体定律的气体中的声波，$Gamma_"gas" = (gamma + 1) / 2$，正如我们在 式 (15.13) 中所做的那样。
 
 如果假设初始扰动是单频、向右传播的波，且初始质点速度幅度为 $v'$，我们可以利用 Earnshaw 的洞见，通过逐次近似 [23] 计算二次谐波的增长率。
 
 #eqn("15.32")[$ v_1(x, t) = v' cos(omega t - k x) = v' cos(omega (t - x / c_o)) $]
 
-通过将 Eq. (15.9) 中表达的“局部”声速代入 Eq. (15.32) 中出现的热力学声速，将产生二阶贡献，正如 Earnshaw 在 Eq. (15.31) 中所表达的那样。
+通过将 式 (15.9) 中表达的“局部”声速代入 式 (15.32) 中出现的热力学声速，将产生二阶贡献，正如 Earnshaw 在 式 (15.31) 中所表达的那样。
 
 #eqn("15.33")[$ v_1(x, t) + v_2(x, t) = v' cos(omega (t - x / (c_o + Gamma v_1))) $]
 
@@ -264,11 +264,11 @@ Gol'dberg 数是衡量非线性相对于耗散重要性的无量纲量。在某�
 
 #eqn("15.34")[$ v_1(x, t) + v_2(x, t) approx v' cos[omega (t - x / c_o (1 - Gamma v_1 / c_o))] $]
 
-两个角 $a$ 和 $b$ 之和的余弦三角恒等式为 $cos(omega (a + b)) = cos(omega a) cos(omega b) - sin(omega a) sin(omega b)$。该恒等式可用于将 Eq. (15.34) 分离为两项。
+两个角 $a$ 和 $b$ 之和的余弦三角恒等式为 $cos(omega (a + b)) = cos(omega a) cos(omega b) - sin(omega a) sin(omega b)$。该恒等式可用于将 式 (15.34) 分离为两项。
 
 #eqn("15.35")[$ v_1(x, t) + v_2(x, t) approx v' cos(omega (t - x / c_o)) - (Gamma x omega v_1) / c_o^2 v' sin(omega (t - x / c_o)) $]
 
-由于 $v_1(x, t)$ 已在 Eq. (15.32) 中定义，Eq. (15.35) 两侧的一阶项可以消去，从而只留下二阶贡献。一阶贡献也可以代入二阶表达式中。
+由于 $v_1(x, t)$ 已在 式 (15.32) 中定义，式 (15.35) 两侧的一阶项可以消去，从而只留下二阶贡献。一阶贡献也可以代入二阶表达式中。
 
 #eqn("15.36")[$ v_2(x, t) = - (Gamma x omega) / c_o^2 (v')^2 sin(omega (t - x / c_o)) cos(omega (t - x / c_o)) $]
 
@@ -632,11 +632,11 @@ Landau 对超流氦的双流体描述需要八个变量 [39]。除两个热力�
 
 #eqn("15.80")[$ ( partial v)/( partial t) + v ( partial v)/( partial x) = - 1/ rho _m ( partial p)/( partial x) $]
 
-目标是将式 (15.80) 完全用某个标量的梯度来表示，因此引入比焓（热）函数（见第 14.2 节）$h = "epsilon.alt" + "pV"$ 是有用的，其中 $"epsilon.alt"$ 是流体的单位体积内能（见第 7.1.2 节）：$d "epsilon.alt" = "dU"/V$。
+目标是将式 (15.80) 完全用某个标量的梯度来表示，因此引入比焓（热）函数（见第 14.2 节）$h = epsilon + "pV"$ 是有用的，其中 $epsilon$ 是流体的单位体积内能（见第 7.1.2 节）：$d epsilon = "dU"/V$。
 
-#eqn("15.81")[$ "dh" = d "epsilon.alt" + p "dV" + V "dp" $]
+#eqn("15.81")[$ "dh" = d epsilon + p "dV" + V "dp" $]
 
-利用式 (7.10) 中内能的定义 $d "epsilon.alt" = T "ds" - p "dV"$，压力梯度可以用比焓表示为 $"dh" = "dp"/ rho _m$，并且可以运用乘积法则来合并对流项。
+利用式 (7.10) 中内能的定义 $d epsilon = T "ds" - p "dV"$，压力梯度可以用比焓表示为 $"dh" = "dp"/ rho _m$，并且可以运用乘积法则来合并对流项。
 
 #eqn("15.82")[$ ( partial v)/( partial t) + 1/2 ( partial v^2)/( partial x) = - ( partial h)/( partial x) $]
 

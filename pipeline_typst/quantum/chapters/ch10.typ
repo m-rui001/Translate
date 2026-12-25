@@ -7,7 +7,7 @@
 
 #quote-box[
 
-：寻找一个 $N$ 维向量 $x$，使得 $A x = b$。
+寻找一个 $N$ 维向量 $x$，使得 $A x = b$。
 
 ]
 
@@ -19,7 +19,7 @@ HHL 算法可以在一定假设下非常快速地求解"良态"大型线性方�
 
 #quote-box[
 
-：寻找一个 $n$ 量子比特状态 $\| tilde(x) chevron.r$，使得存在一个 $theta in \[ 0 \, 2 pi \)$ 满足 \
+寻找一个 $n$ 量子比特状态 $\| tilde(x) chevron.r$，使得存在一个 $theta in \[ 0 \, 2 pi \)$ 满足 \
 $∥\| x chevron.r - e^(i theta) \| tilde(x) chevron.r∥ lt.eq epsilon$ 且 $A x = b$。
 
 ]

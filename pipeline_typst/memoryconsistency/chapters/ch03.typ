@@ -1,6 +1,9 @@
 #import "../style.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
 
+// 程序顺序/内存顺序记号的统一下标写法（避免数学模式下标下沉并压住右括号）
+#let _op(s) = text(size: 6pt, baseline: -0.3em, style: "italic", s)
+
 = 内存一致性动机与顺序一致性
 
 本章深入讨论内存一致性模型（又称内存模型），它们为程序员和实现者定义共享内存系统的行为。这些模型定义正确性，使程序员知道可以期待什么，实现者知道应当提供什么。我们首先说明为什么需要定义内存行为（第 3.1 节），阐明内存一致性模型应当做什么（第 3.2 节），并比较一致性与缓存一致性（第 3.3 节）。
@@ -106,51 +109,54 @@
 #fig([3.1], [一致性模型由处理器核流水线与一致性协议共同实现。])[
   #canvas({
     import draw: *
-    // 顶部三个程序框（平行四边形，分别位于三个核流水线正上方）
+    let dash = (paint: luma(80), thickness: 0.5pt, dash: "dashed")
+    // 外层实线框：一致性模型；内部上下两个虚线框：流水线与缓存一致性
+    // 纵向比例按原书图 3.1 的版式排布（私有缓存、LLC、主存依次靠下，底部留白）
+    rect((0.35, 0.3), (13.55, 8.25), fill: white, stroke: 0.5pt + luma(100))
+    rect((0.55, 4.52), (13.35, 8.05), fill: none, stroke: dash)
+    rect((0.55, 0.88), (13.35, 4.45), fill: none, stroke: dash)
+    content((0.18, 8.62), anchor: "west", text(size: 8pt)[一致性模型])
+    content((0.68, 4.68), anchor: "west", text(size: 7.8pt)[流水线])
+    content((0.68, 4.2), anchor: "west", text(size: 7.8pt)[缓存一致性])
+    // 顶部三个程序框（平行四边形）
     for cx in (2.2, 7.0, 11.8) {
       line(
-        (cx - 0.98, 9.0), (cx + 0.72, 9.0),
-        (cx + 0.98, 9.55), (cx - 0.72, 9.55),
+        (cx - 1.0, 9.42), (cx + 0.7, 9.42),
+        (cx + 1.0, 10.04), (cx - 0.7, 10.04),
         close: true, fill: white, stroke: 0.5pt + luma(90),
       )
-      content((cx, 9.275), anchor: "center", text(size: 8pt)[程序])
+      content((cx, 9.73), anchor: "center", text(size: 8pt)[程序])
     }
-    // 上方外框：一致性模型（包含流水线）；下方外框：缓存一致性
-    rect((0.4, 4.9), (13.6, 7.95), fill: white, stroke: 0.5pt + luma(110))
-    rect((0.4, 0.3), (13.6, 4.55), fill: white, stroke: 0.5pt + luma(110))
-    content((0.45, 8.2), anchor: "west", text(size: 8pt)[一致性模型])
-    content((0.55, 5.14), anchor: "west", text(size: 7.8pt)[流水线])
-    content((0.55, 4.34), anchor: "west", text(size: 7.8pt)[缓存一致性])
     // 三个核流水线
     for cx in (2.2, 7.0, 11.8) {
-      circle((cx, 6.2), radius: 0.7, fill: white, stroke: 0.6pt + luma(90))
-      content((cx, 6.2), anchor: "center", text(size: 7.4pt, align(center)[核\ 流水线]))
+      circle((cx, 6.45), radius: 0.85, fill: white, stroke: 0.6pt + luma(90))
+      content((cx, 6.45), anchor: "center", text(size: 7.6pt, align(center)[核\ 流水线]))
     }
-    content((4.6, 6.2), anchor: "center", text(size: 9pt)[…])
-    content((10.2, 6.2), anchor: "center", text(size: 9pt)[…])
-    // 中间核：程序与流水线之间的消息箭头（标注位于程序框与上外框之间）
-    line((6.6, 9.0), (6.6, 6.84), mark: (end: "stealth"), stroke: 0.6pt)
-    line((7.4, 6.84), (7.4, 9.0), mark: (end: "stealth"), stroke: 0.6pt)
-    content((6.42, 8.68), anchor: "east", text(size: 7.4pt)[#raw("load(...)")])
-    content((6.42, 8.28), anchor: "east", text(size: 7.4pt)[#raw("store(...)")])
-    content((7.58, 8.48), anchor: "west", text(size: 7.4pt)[#raw("load-response(...)")])
+    content((4.6, 6.45), anchor: "center", text(size: 9pt)[…])
+    content((9.4, 6.45), anchor: "center", text(size: 9pt)[…])
+    // 中间核：程序与流水线之间的消息箭头
+    line((6.55, 9.40), (6.55, 7.15), mark: (end: "stealth"), stroke: 0.6pt)
+    line((7.45, 7.15), (7.45, 9.40), mark: (end: "stealth"), stroke: 0.6pt)
+    content((6.38, 8.96), anchor: "east", text(size: 7.4pt)[#raw("load(...)")])
+    content((6.38, 8.58), anchor: "east", text(size: 7.4pt)[#raw("store(...)")])
+    content((7.62, 8.78), anchor: "west", text(size: 7.4pt)[#raw("load-response(...)")])
     // 流水线与私有缓存之间的一致性请求与响应
-    line((6.6, 5.62), (6.6, 2.48), mark: (end: "stealth"), stroke: 0.6pt)
-    line((7.4, 2.48), (7.4, 5.62), mark: (end: "stealth"), stroke: 0.6pt)
-    content((6.42, 4.25), anchor: "east", text(size: 7.4pt)[#raw("read-request(...)")])
-    content((6.42, 3.85), anchor: "east", text(size: 7.4pt)[#raw("write-request(...)")])
-    content((7.58, 4.25), anchor: "west", text(size: 7.4pt)[#raw("read-response(...)")])
-    content((7.58, 3.85), anchor: "west", text(size: 7.4pt)[#raw("write-response(...)")])
+    line((6.55, 5.73), (6.55, 3.71), mark: (end: "stealth"), stroke: 0.6pt)
+    line((7.45, 3.71), (7.45, 5.73), mark: (end: "stealth"), stroke: 0.6pt)
+    content((6.38, 5.27), anchor: "east", text(size: 7.4pt)[#raw("read-request(...)")])
+    content((6.38, 4.89), anchor: "east", text(size: 7.4pt)[#raw("write-request(...)")])
+    content((7.62, 5.27), anchor: "west", text(size: 7.4pt)[#raw("read-response(...)")])
+    content((7.62, 4.89), anchor: "west", text(size: 7.4pt)[#raw("write-response(...)")])
     // 私有缓存
     for cx in (2.2, 7.0, 11.8) {
-      rect((cx - 0.62, 1.78), (cx + 0.62, 2.42), fill: white, stroke: 0.5pt + luma(90))
-      content((cx, 2.1), anchor: "center", text(size: 7.4pt, align(center)[私有\ 缓存]))
+      rect((cx - 0.65, 2.89), (cx + 0.65, 3.71), fill: white, stroke: 0.5pt + luma(90))
+      content((cx, 3.3), anchor: "center", text(size: 7.6pt, align(center)[私有\ 缓存]))
     }
     // LLC 与主存
-    rect((0.95, 1.05), (13.05, 1.58), fill: white, stroke: 0.5pt + luma(90))
-    content((7.0, 1.315), anchor: "center", text(size: 8pt)[LLC])
-    rect((0.95, 0.42), (13.05, 0.95), fill: luma(232), stroke: 0.5pt + luma(90))
-    content((7.0, 0.685), anchor: "center", text(size: 8pt)[主存])
+    rect((0.72, 2.04), (13.18, 2.67), fill: white, stroke: 0.5pt + luma(90))
+    content((6.95, 2.355), anchor: "center", text(size: 8pt)[LLC])
+    rect((0.72, 1.01), (13.18, 1.81), fill: white, stroke: 0.5pt + luma(90))
+    content((6.95, 1.41), anchor: "center", text(size: 8pt)[主存])
   })
 ]
 
@@ -188,9 +194,9 @@ SC 的价值在图 3.3 中进一步展现：它展示了表 3.3 程序的四次�
     line((x1, 7.55), (x1, 0.15), mark: (end: "stealth"), stroke: 0.5pt)
     line((xm, 7.55), (xm, 0.15), mark: (end: "stealth"), stroke: 1.0pt)
     line((x2, 7.55), (x2, 0.15), mark: (end: "stealth"), stroke: 0.5pt)
-    content((x1, 7.9), anchor: "center", text(size: 8pt)[核 C1 的程序顺序 ($<_(italic(p))$)])
-    content((xm, 7.9), anchor: "center", text(size: 8pt)[内存顺序 ($<_(italic(m))$)])
-    content((x2, 7.9), anchor: "center", text(size: 8pt)[核 C2 的程序顺序 ($<_(italic(p))$)])
+    content((x1, 7.9), anchor: "center", text(size: 8pt)[核 C1 的程序顺序 (<#_op[p])])
+    content((xm, 7.9), anchor: "center", text(size: 8pt)[内存顺序 (<#_op[m])])
+    content((x2, 7.9), anchor: "center", text(size: 8pt)[核 C2 的程序顺序 (<#_op[p])])
     // 操作按内存顺序自上而下排列；标签居于各自半栏中央，箭头指向内存顺序线
     let ops = (
       ("R", "L1: r1 = flag; /* 0 */"),
@@ -205,10 +211,10 @@ SC 的价值在图 3.3 中进一步展现：它展示了表 3.3 程序的四次�
     for (side, lab) in ops {
       if side == "L" {
         content((3.35, y + 0.25), anchor: "center", text(size: 7.2pt)[#raw(lab)])
-        line((x1 + 0.06, y), (xm - 0.08, y), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x1 + 0.06, y), (xm - 0.08, y), mark: (end: "stealth"), stroke: (paint: luma(50), thickness: 0.5pt, dash: "dashed"))
       } else {
         content((9.25, y + 0.25), anchor: "center", text(size: 7.2pt)[#raw(lab)])
-        line((x2 - 0.06, y), (xm + 0.08, y), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x2 - 0.06, y), (xm + 0.08, y), mark: (end: "stealth"), stroke: (paint: luma(50), thickness: 0.5pt, dash: "dashed"))
       }
       y -= 0.92
     }
@@ -228,9 +234,9 @@ SC 的价值在图 3.3 中进一步展现：它展示了表 3.3 程序的四次�
     line((xm, ytop), (xm, 0.15), mark: (end: "stealth"), stroke: 1.0pt)
     line((x2, ytop), (x2, 0.15), mark: (end: "stealth"), stroke: 0.5pt)
     if header {
-      content((x1, 5.05), anchor: "center", text(size: 7.6pt)[核 C1 的程序顺序 ($<_(italic(p))$)])
-      content((xm, 5.05), anchor: "center", text(size: 7.6pt)[内存顺序 ($<_(italic(m))$)])
-      content((x2, 5.05), anchor: "center", text(size: 7.6pt)[核 C2 的程序顺序 ($<_(italic(p))$)])
+      content((x1, 5.05), anchor: "center", text(size: 7.6pt)[核 C1 的程序顺序 (<#_op[p])])
+      content((xm, 5.05), anchor: "center", text(size: 7.6pt)[内存顺序 (<#_op[m])])
+      content((x2, 5.05), anchor: "center", text(size: 7.6pt)[核 C2 的程序顺序 (<#_op[p])])
     }
     let y = 4.15
     let ys = ()
@@ -238,10 +244,10 @@ SC 的价值在图 3.3 中进一步展现：它展示了表 3.3 程序的四次�
       ys.push(y)
       if side == "L" {
         content((3.35, y + 0.25), anchor: "center", text(size: 7.2pt)[#raw(lab)])
-        line((x1 + 0.06, y), (xm - 0.08, y), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x1 + 0.06, y), (xm - 0.08, y), mark: (end: "stealth"), stroke: (paint: luma(50), thickness: 0.5pt, dash: "dashed"))
       } else {
         content((9.25, y + 0.25), anchor: "center", text(size: 7.2pt)[#raw(lab)])
-        line((x2 - 0.06, y), (xm + 0.08, y), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x2 - 0.06, y), (xm + 0.08, y), mark: (end: "stealth"), stroke: (paint: luma(50), thickness: 0.5pt, dash: "dashed"))
       }
       y -= 0.85
     }
@@ -408,8 +414,8 @@ SC 有两种朴素实现，它们有助于理解 SC 允许哪些执行。
     rect((0.45, 0.95), (6.05, 1.78), fill: white, stroke: 0.6pt + luma(90))
     content((3.25, 1.365), anchor: "center", text(size: 7.8pt)[内存])
     // 右侧说明文字
-    content((6.75, 4.45), anchor: "west", text(size: 8pt)[每个核 Ci 按程序顺序 $<_(italic(p))$ \ 试图执行它的下一次内存访问。])
-    content((6.75, 2.75), anchor: "west", text(size: 8pt)[开关选择一个核，允许它\ 完成一次内存访问，然后重复；\ 这定义了内存顺序 $<_(italic(m))$。])
+    content((6.75, 4.45), anchor: "west", text(size: 8pt)[每个核 Ci 按程序顺序 (<#_op[p]) \ 试图执行它的下一次内存访问。])
+    content((6.75, 2.75), anchor: "west", text(size: 8pt)[开关选择一个核，允许它\ 完成一次内存访问，然后重复；\ 这定义了内存顺序 (<#_op[m])。])
   })
 ]
 
@@ -453,8 +459,8 @@ SC 有两种朴素实现，它们有助于理解 SC 允许哪些执行。
       }
       rect((0.2, 1.45), (6.0, 3.1), fill: white, stroke: 0.6pt + luma(90))
       content((3.1, 2.28), anchor: "center", text(size: 8pt, align(center)[缓存一致的\ 内存系统]))
-      content((6.8, 4.15), anchor: "west", text(size: 8pt)[每个核 Ci 按程序顺序 $<_(italic(p))$ \ 试图执行它的下一次内存访问。])
-      content((6.8, 2.35), anchor: "west", text(size: 8pt)[内存系统*逻辑上*选择一个核，\ 允许它完成一次内存访问，然后重复；\ 这定义了内存顺序 $<_(italic(m))$。])
+      content((6.8, 4.15), anchor: "west", text(size: 8pt)[每个核 Ci 按程序顺序 (<#_op[p]) \ 试图执行它的下一次内存访问。])
+      content((6.8, 2.35), anchor: "west", text(size: 8pt)[内存系统*逻辑上*选择一个核，\ 允许它完成一次内存访问，然后重复；\ 这定义了内存顺序 (<#_op[m])。])
       // 子图标题放在图形正下方居中
       content((3.1, 0.95), anchor: "center", text(size: 8.5pt)[(a) 黑盒内存系统])
     })
@@ -657,15 +663,17 @@ R10000 是一个四路超标量 RISC 处理器核，具有分支预测和乱序�
 #fig([3.7], [一致 MESI 总线连接最多四个 MIPS R10000 处理器。])[
   #canvas({
     import draw: *
-    for x in (1.4, 4.3, 7.2, 10.1) {
-      rect((x, 2.6), (x + 2.5, 3.5), fill: white, stroke: 0.6pt + luma(90))
-      content((x + 1.25, 3.05), anchor: "center", text(size: 8pt)[MIPS\ R10000])
+    // 四个相邻的 MIPS R10000 处理器盒
+    for x in (1.5, 4.2, 6.9, 9.6) {
+      rect((x, 2.6), (x + 2.6, 3.5), fill: white, stroke: 0.6pt + luma(90))
+      content((x + 1.3, 3.05), anchor: "center", text(size: 8pt)[MIPS\ R10000])
     }
-    rect((1.4, 1.1), (12.6, 1.65), fill: luma(235), stroke: 0.5pt + luma(90))
-    content((7.0, 1.375), anchor: "center", text(size: 8pt)[一致 MESI 总线])
-    for x in (2.65, 5.55, 8.45, 11.35) {
-      line((x, 2.55), (x, 1.7), stroke: 0.5pt)
+    // 粗黑总线与各盒到总线的双向箭头
+    line((1.5, 1.55), (12.2, 1.55), stroke: 1.8pt + luma(20))
+    for x in (2.8, 5.5, 8.2, 10.9) {
+      line((x, 2.55), (x, 1.62), mark: (start: "stealth", end: "stealth"), stroke: 0.5pt)
     }
+    content((6.85, 1.12), anchor: "center", text(size: 8pt)[一致 MESI 总线])
   })
 ]
 

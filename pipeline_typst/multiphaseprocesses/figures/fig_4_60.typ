@@ -152,10 +152,10 @@
 
   // 面板内相区标注
   let a-lab(body, x, y) = draw.content(P(x, y), anchor: "base-west", text(size: 9.5pt, fill: c-ink, body))
-  a-lab([water-in-oil], 315, 197)
-  a-lab([emulsion (2Φ)], 315, 218)
-  a-lab([oil-in-water], 229, 300)
-  a-lab([emulsion (2Φ)], 229, 321)
+  a-lab([油包水], 315, 197)
+  a-lab([乳液 (2Φ)], 315, 218)
+  a-lab([水包油], 229, 300)
+  a-lab([乳液 (2Φ)], 229, 321)
   a-lab([3Φ], 252, 226)
   a-lab([1Φ], 398, 298)
 
@@ -174,7 +174,7 @@
     draw.content(P(xx, 447), anchor: "base", text(size: 9pt, fill: c-ink, str(t)))
   }
   // 轴标题
-  draw.content(P(308.5, 476), anchor: "base", axis-title[Surfactant concentration [wt%]])
+  draw.content(P(308.5, 476), anchor: "base", axis-title[Surfactant concentration [重量%]])
   draw.content(
     P(22, 261.5),
     anchor: "center",
@@ -203,10 +203,10 @@
   for (x, y) in b-black { dot(x, y) }
 
   // 区域标注
-  draw.content(P(702, 178), anchor: "base-west", text(size: 10pt, fill: c-red)[water-in-oil])
-  draw.content(P(702, 199), anchor: "base-west", text(size: 10pt, fill: c-red)[emulsion])
-  draw.content(P(755, 378), anchor: "base-west", text(size: 10pt, fill: c-ink)[oil-in-water])
-  draw.content(P(755, 400), anchor: "base-west", text(size: 10pt, fill: c-ink)[emulsion])
+  draw.content(P(702, 178), anchor: "base-west", text(size: 10pt, fill: c-red)[油包水])
+  draw.content(P(702, 199), anchor: "base-west", text(size: 10pt, fill: c-red)[乳液])
+  draw.content(P(755, 378), anchor: "base-west", text(size: 10pt, fill: c-ink)[水包油])
+  draw.content(P(755, 400), anchor: "base-west", text(size: 10pt, fill: c-ink)[乳液])
   draw.content(P(1008, 160), anchor: "base-west", text(size: 9.5pt, fill: c-ink)[3Φ])
 
   // 右下角插图框（白底）
@@ -234,7 +234,7 @@
     draw.content(P(xx, 448), anchor: "base", text(size: 9pt, fill: c-ink, str(e)))
   }
   // 轴标题
-  draw.content(P(824, 482), anchor: "base", axis-title[Degree of Ethoxylation (EO)])
+  draw.content(P(824, 482), anchor: "base", axis-title[乙氧基化度 (EO)])
   draw.content(
     P(557, 261.5),
     anchor: "center",

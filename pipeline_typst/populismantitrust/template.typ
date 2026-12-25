@@ -61,11 +61,11 @@
       #align(center, text(size: 19pt, weight: "bold", fill: c-deep, it))
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.2em, below: 0.65em)[
+  show heading.where(level: 2): it => block(above: 1.2em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 12.8pt, weight: "bold", fill: c-deep, it)
   ]
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 11.0pt, weight: "bold", fill: c-ink, it)
   ]

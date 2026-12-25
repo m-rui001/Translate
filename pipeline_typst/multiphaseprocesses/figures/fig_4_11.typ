@@ -58,7 +58,7 @@
   draw.line(P(526, 45), P(538, 52), stroke: stroke(paint: c-ink, thickness: 1.2pt))
   draw.line(P(526, 59), P(538, 52), stroke: stroke(paint: c-ink, thickness: 1.2pt))
   draw.content(P(470, 34), plain-label([[Rh]], size: 10pt), anchor: "center")
-  draw.content(P(470, 76), bold-label([isomerization]), anchor: "center")
+  draw.content(P(470, 76), bold-label([异构化]), anchor: "center")
 
   // ===================================================================
   // 3. 右上：共轭二烯酸甲酯（9,11-二烯，双键间单键为波浪键）
@@ -82,7 +82,7 @@
     origin: P(768, 110), color: false, scale: sc, font-size: mol-font, bond-stroke: mol-stroke,
   )
   draw.content(P(807, 99), plain-label([[Rh]], size: 10pt), anchor: "west")
-  draw.content(P(807, 120), bold-label([codimerization]), anchor: "west")
+  draw.content(P(807, 120), bold-label([共二聚]), anchor: "west")
 
   // ===================================================================
   // 5. 右下：乙烯插入产物（乙烯基支链，支化碳–烯碳单键为波浪键）
@@ -100,7 +100,7 @@
   draw.line(P(242, 203), P(230, 210), stroke: stroke(paint: c-ink, thickness: 1.2pt))
   draw.line(P(242, 217), P(230, 210), stroke: stroke(paint: c-ink, thickness: 1.2pt))
   draw.content(P(400, 193), plain-label([[Rh]], size: 10pt), anchor: "center")
-  draw.content(P(392, 232), bold-label([isomerization / cooligomerization], size: 9.5pt), anchor: "center")
+  draw.content(P(392, 232), bold-label([异构化/共寡聚化], size: 9.5pt), anchor: "center")
   draw.content(P(204, 206), text(weight: "bold", size: 15pt, fill: c-ink)[...], anchor: "center")
 
   // ===================================================================
@@ -111,9 +111,9 @@
     text(weight: if bold { "bold" } else { "regular" }, size: 11.5pt, fill: c-ink, body),
     anchor: "west",
   )
-  cond(277, [conditions:], bold: true)
-  cond(299, [batch:], bold: true)
-  cond(322, [TMS: polyethylene glycol/toluene Promotor: cynamyl chloride, T = 70°C, p(ethylene) = 10 bar, X = 95%, S = 98%])
-  cond(343, [continuous:], bold: true)
-  cond(365, [TMS: 1,4-dioxane/propylene carbonate Promotor: crotyl chloride, T = 80 °C, p(ethylene) = 30 bar, Y = 22%])
+  cond(277, [条件：], bold: true)
+  cond(299, [批次：], bold: true)
+  cond(322, [TMS：聚乙二醇/甲苯　促进剂：肉桂基氯，T = 70°C，p(乙烯) = 10 bar，X = 95%，S = 98%])
+  cond(343, [连续：], bold: true)
+  cond(365, [TMS：1,4-二氧六环/碳酸丙烯酯　促进剂：巴豆基氯，T = 80 °C，p(乙烯) = 30 bar，Y = 22%])
 })

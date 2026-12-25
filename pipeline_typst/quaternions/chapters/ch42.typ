@@ -17,8 +17,8 @@ $ E: y^2 + a_1 x y + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6, $
 
 设 $Hom(E,E')$ 表示在 $F$ 上定义的从 $E$ 到 $E'$ 的同源所组成的集合；如果需要允许在更大的域上定义的同源，我们也相应扩张椭圆曲线的定义域。于是，$Hom(E,E')$ 是一个无挠 $Z$-模，其秩至多为四。令 $End(E) := Hom(E,E)$ 为 $E$ 的自同态环，并令 $End(E)_Q := End(E) tensor_Z Q$ 为自同态代数。
 
-*42.1.3.* 对于每个非零同源 $phi: E arrow.r E'$，存在一个对偶同源 $phi^v e e: E' arrow.r E$，使得 $phi^v e e compose phi$ 和 $phi compose phi^v e e$ 分别等于次数 $deg phi in Z_(>0)$ 的乘法映射作用于 $E$ 和 $E'$。特别地，对偶映射 $v e e$ 是 $End(E)$ 上的一个标准对合，并且是正的（见 8.4.1）；因此，$Q$-代数 $End(E)_Q := End(E) tensor_Z Q$ 是一个除环。特别地，对于所有非零 $phi in End(E)$，有
-#eqn("42.1.4")[$phi^(-1) = frac(1, deg phi) phi^v e e$]
+*42.1.3.* 对于每个非零同源 $phi: E arrow.r E'$，存在一个对偶同源 $phi^vee: E' arrow.r E$，使得 $phi^vee compose phi$ 和 $phi compose phi^vee$ 分别等于次数 $deg phi in Z_(>0)$ 的乘法映射作用于 $E$ 和 $E'$。特别地，对偶映射 $vee$ 是 $End(E)$ 上的一个标准对合，并且是正的（见 8.4.1）；因此，$Q$-代数 $End(E)_Q := End(E) tensor_Z Q$ 是一个除环。特别地，对于所有非零 $phi in End(E)$，有
+#eqn("42.1.4")[$phi^(-1) = frac(1, deg phi) phi^vee$]
 
 从现在起，设 $E$ 为定义在 $F$ 上的椭圆曲线。
 
@@ -40,7 +40,7 @@ $ E: y^2 + a_1 x y + a_3 y = x^3 + a_2 x^2 + a_4 x + a_6, $
 
 若 $F$ 是有限域，则这些条件还等价于
 
-(iv) $op("trd")(phi) = phi + phi^v e e equiv 0 (mod p)$，其中 $phi: E arrow.r E$ 是 Frobenius 自同态。]
+(iv) $op("trd")(phi) = phi + phi^vee equiv 0 (mod p)$，其中 $phi: E arrow.r E$ 是 Frobenius 自同态。]
 
 *证明.* 见 Silverman [Sil2009, V.3.1]。□
 
@@ -111,8 +111,8 @@ $ Hom_(F_q)(T_l(E), T_l(E')) = Hom(Z_l^2, Z_l^2) tilde.eq M_2(Z_l); $
 此外，$Hom_(F_q)(E,E') = Hom(E,E')$，且
 $ r k_Z Hom(E,E') = 4. $
 
-最后，我们可以与 $O$ 的自同态进行前复合，因此 $Hom(E,E')$ 是一个带有 $O$ 右作用的无挠 $Z$-模。取非零元 $psi in Hom(E,E')$，令 $psi^v e e: E' arrow.r E$ 为对偶同源。则
-$ I := psi^v e e Hom(E,E') subset.eq O $
+最后，我们可以与 $O$ 的自同态进行前复合，因此 $Hom(E,E')$ 是一个带有 $O$ 右作用的无挠 $Z$-模。取非零元 $psi in Hom(E,E')$，令 $psi^vee: E' arrow.r E$ 为对偶同源。则
+$ I := psi^vee Hom(E,E') subset.eq O $
 是一个整右 $O$-理想；由于根据定理 42.1.9，$O$ 是极大序，右 $O$-理想 $I$ 必然可逆（见 23.1.1），于是 $Hom(E,E')$ 作为右 $O$-模也具有可逆性。作为左 $End(E')$-模同样如此，并且这两个作用彼此交换。□
 
 == 42.2　超奇异同源
@@ -124,7 +124,7 @@ $ I := psi^v e e Hom(E,E') subset.eq O $
 *42.2.1.* 设 $I subset.eq cal(O)$ 是非零整左 $cal(O)$-理想。由于 $cal(O)$ 是极大序，由命题 16.1.2，$I$ 必定局部主（特别地，可逆）。
 
 我们定义 $E[I] subset.eq E$ 为概形意义下的交：
-#eqn("42.2.2")[$E[I] := b i g c a p_(alpha in I) E[alpha]$]
+#eqn("42.2.2")[$E[I] := inter.big_(alpha in I) E[alpha]$]
 其中 $E[alpha] = "ker" alpha$，视为 $bb(F)$ 上的群概形。
 
 相应地，存在一个同源 $phi_I: E arrow.r E_I$，其中 $E_I = E/E[I]$。
@@ -158,7 +158,7 @@ $psi mapsto psi phi_I$
 
 #lem("42.2.9")[环同态
 $ iota: "End"(E_I) arrow.r B$
-$ iota(beta) = phi_I^(-1) beta phi_I = frac(1, "deg" phi_I)(phi_I^v e e beta phi_I)$
+$ iota(beta) = phi_I^(-1) beta phi_I = frac(1, "deg" phi_I)(phi_I^vee beta phi_I)$
 是单射，并且 $iota("End"(E_I)) = cal(O)_R(I)$。]
 
 *证明.* (42.2.10) 中的等式由 (42.1.4) 得到证明。这个引理的内容由前一个引理 42.2.7 中的识别推出，只需传递结构：对 $beta in "End"(E_I)$，令其通过前复合起作用，并考虑下图：
@@ -205,7 +205,7 @@ $ I(H) := {alpha in cal(O) : alpha(P) = 0 " 对所有 " P in H} subset.eq cal(O)
 $"deg" beta = beta overline(beta) = "nrd"(beta) = "nrd"(I)$
 是 $beta$ 的（约化）特征多项式的常数项。
 
-现在回到一般情形。首先证明 $"deg" phi_I mid "deg" phi_I'$。令 $cal(O)' := cal(O)_R(I) = cal(O)_L(I^(-1))$。由习题 17.5，存在 $alpha in B^times$，使得 $I' := I^(-1) alpha subset.eq cal(O)'$ 与 $I^(-1)$ 属于同一个右 $cal(O)'$-理想类，并且 $"nrd"(I')$ 与 $"deg" phi_I$ 互素。因此
+现在回到一般情形。首先证明 $"deg" phi_I divides "deg" phi_I'$。令 $cal(O)' := cal(O)_R(I) = cal(O)_L(I^(-1))$。由习题 17.5，存在 $alpha in B^times$，使得 $I' := I^(-1) alpha subset.eq cal(O)'$ 与 $I^(-1)$ 属于同一个右 $cal(O)'$-理想类，并且 $"nrd"(I')$ 与 $"deg" phi_I$ 互素。因此
 $I I' = cal(O) alpha subset.eq cal(O)$
 是一个相容乘积，且 $alpha in cal(O)$。由上一段可知
 
@@ -213,16 +213,16 @@ $I I' = cal(O) alpha subset.eq cal(O)$
 
 $"deg" phi_(I I') = "nrd"(I I') = "nrd"(I) "nrd"(I')$。
 
-映射 $phi_(I I')$ 经由 $phi_I$ 分解，所以 $"deg" phi_I mid "deg" phi_(I I')$。由于 $"nrd"(I')$ 与 $"deg" phi_I$ 互素，我们得到 $"deg" phi_I mid "nrd"(I)$。
+映射 $phi_(I I')$ 经由 $phi_I$ 分解，所以 $"deg" phi_I divides "deg" phi_(I I')$。由于 $"nrd"(I')$ 与 $"deg" phi_I$ 互素，我们得到 $"deg" phi_I divides "nrd"(I)$。
 
-重复这一论证，也有 $"deg" phi_(I') mid "nrd"(I')$。合并两者可得 (a)。我们有
-#eqn("42.2.17")[$("deg" phi_I)("deg" phi_(I')) mid "nrd"(I) "nrd"(I') = "deg" phi_(I I')$]
+重复这一论证，也有 $"deg" phi_(I') divides "nrd"(I')$。合并两者可得 (a)。我们有
+#eqn("42.2.17")[$("deg" phi_I)("deg" phi_(I')) divides "nrd"(I) "nrd"(I') = "deg" phi_(I I')$]
 而
-#eqn("42.2.18")[$"deg" phi_(I I') = r k E[I I'] mid (r k E[I])(r k E[I']) = ("deg" phi_I)("deg" phi_(I'))$]
+#eqn("42.2.18")[$"deg" phi_(I I') = r k E[I I'] divides (r k E[I])(r k E[I']) = ("deg" phi_I)("deg" phi_(I'))$]
 结合 (42.2.17)–(42.2.18)，可知等号成立，因此 $"deg" phi_I = "nrd"(I)$。
 
 现在证明 (b)。令 $J = I(E[I])$。由于 $I E[I] = {0}$，有 $I subset.eq J$；因此 $E[I] supset.eq E[J]$。同时，
-#eqn("42.2.19")[$E[J] = b i g c a p_(alpha in J) E[alpha] = b i g c a p_(alpha in cal(O), alpha E[I] = {0}) E[alpha] supset.eq b i g c a p_(alpha in I) E[alpha] = E[I]$]
+#eqn("42.2.19")[$E[J] = inter.big_(alpha in J) E[alpha] = inter.big_(alpha in cal(O), alpha E[I] = {0}) E[alpha] supset.eq inter.big_(alpha in I) E[alpha] = E[I]$]
 所以两者相等，且 $E[I] = E[J]$。因此 $"deg" phi_I = "deg" phi_J$。由 (a)，
 #eqn("42.2.20")[$"nrd"(I) = "deg" phi_I = "deg" phi_J = "nrd"(J)$]
 
@@ -239,27 +239,27 @@ $"Hom"(E_I,E) times "Hom"(E_(I'),E_I) arrow.r "Hom"(E_(I'),E)$
 是双射，并且还给出如下双射：
 #eqn("42.2.23")[$"Hom"(E_(I'),E_I) arrow.r (I' : I)_R = I^(-1)I'$]$psi mapsto phi_I^(-1) psi phi_(I')$]】【。
 
-*证明.* 由引理 42.2.7，有 $op("Hom")(E_I,E) phi_I=I$。由命题 42.2.16，有 $m=deg(phi_I)=op("nrd")(I)$。左理想 $I s u b s e t.eq O$ 可逆，故 $m=op("nrd")(I)in I I^(-1)$，于是存在有限多个 $alpha_i,beta_i i n o p("Hom")(E_I,E)$，使得
-#eqn("42.2.24")[$[m]=sum_i (alpha_i p h i_I)(beta_i p h i_I)^v e e
-  = sum_i (alpha_i p h i_I)(phi_I^v e e b e t a_i^v e e)
-  = sum_i alpha_i[m]beta_i^v e e$]
+*证明.* 由引理 42.2.7，有 $op("Hom")(E_I,E) phi_I=I$。由命题 42.2.16，有 $m=deg(phi_I)=op("nrd")(I)$。左理想 $I subset.eq O$ 可逆，故 $m=op("nrd")(I)in I I^(-1)$，于是存在有限多个 $alpha_i,beta_i i n o p("Hom")(E_I,E)$，使得
+#eqn("42.2.24")[$[m]=sum_i (alpha_i phi_I)(beta_i phi_I)^vee
+  = sum_i (alpha_i phi_I)(phi_I^vee beta_i^vee)
+  = sum_i alpha_i[m]beta_i^vee$]
 因此
-#eqn("42.2.25")[$[1]=sum_i alpha_i b e t a_i^v e e in op("End")(E)$]
-对于 $p s i i n o p("Hom")(E_(I'),E)$，在式 (42.2.25) 后复合得到
-#eqn("42.2.26")[$psi=sum_i alpha_i(beta_i^v e e p s i)
+#eqn("42.2.25")[$[1]=sum_i alpha_i beta_i^vee in op("End")(E)$]
+对于 $psi i n o p("Hom")(E_(I'),E)$，在式 (42.2.25) 后复合得到
+#eqn("42.2.26")[$psi=sum_i alpha_i(beta_i^vee psi)
   in op("Hom")(E_I,E)op("Hom")(E_(I'),E_I)$]
 所以自然的单射是双射。这给出
-#eqn("42.2.27")[$I p h i_I^(-1)op("Hom")(E_(I'),E_I)phi_(I')=I'$]
+#eqn("42.2.27")[$I phi_I^(-1)op("Hom")(E_(I'),E_I)phi_(I')=I'$]
 从而得到双射 (42.2.23)；关于它与冒号理想的关系，使用习题 16.11。□
 
 == 42.3　范畴的等价
 
-现在我们证明，从超奇异椭圆曲线到右理想的对应是一个范畴等价。回忆 $F$ 是特征为素数 $p=o p e r a t o r n a m e{char}(F)$ 的代数闭域。
+现在我们证明，从超奇异椭圆曲线到右理想的对应是一个范畴等价。回忆 $F$ 是特征为素数 $p=op{char}(F)$ 的代数闭域。
 
 *42.3.1.* 设 $E_0$ 是定义在 $F:=F^"al p"$ 上的超奇异椭圆曲线；它将作为一个基对象。令 $O_0:=op("End")(E_0)$，并令 $B_0:=O_0tensor Q$。
 
 #thm("42.3.2")[
-  对应 $E m a p s t o o p("Hom")(E,E_0)$ 是函子的，并且在下列两个范畴之间给出一个等价：
+  对应 $E mapsto o p("Hom")(E,E_0)$ 是函子的，并且在下列两个范畴之间给出一个等价：
   
   在同源映射之下的 $F$ 上的超奇异椭圆曲线范畴；
   
@@ -272,13 +272,13 @@ $"Hom"(E_I,E) times "Hom"(E_(I'),E_I) arrow.r "Hom"(E_(I'),E)$
   这样写时，函子 $op("Hom")(-,E_0)$ 是逆变的。同样可以取 $op("Hom")(E_0,-)$，从而得到一个带有右 $O_0$-模的协变函子；利用标准对合，可以看出这两种表述包含相同的内容。
 ]
 
-*证明.* 首先，我们需要证明 $op("Hom")(-,E_0)$ 是一个函子。由引理 42.1.11，对象上的对应 $E m a p s t o o p("Hom")(E,E_0)$ 是有意义的。在态射上，对于一个同源映射 $phi:E t o E'$，我们赋予它
-#eqn("42.3.4")[$phi^*:o p e r a t o r n a m e{Hom}(E',E_0) arrow.r op("Hom")(E,E_0)$]\
-  $psi mapsto p s i p h i$
+*证明.* 首先，我们需要证明 $op("Hom")(-,E_0)$ 是一个函子。由引理 42.1.11，对象上的对应 $E mapsto o p("Hom")(E,E_0)$ 是有意义的。在态射上，对于一个同源映射 $phi:E t o E'$，我们赋予它
+#eqn("42.3.4")[$phi^*:op{Hom}(E',E_0) arrow.r op("Hom")(E,E_0)$]\
+  $psi mapsto psi phi$
 
 映射 $phi^*$ 是左 $O_0$-模同态，因为它与 $O_0=op("End")(E)$ 的后复合相容，所以 $op("Hom")(-,E_0)$ 是函子的。
 
-其次，我们断言 $op("Hom")(-,E_0)$ 是本质满的。设 $I$ 是一个可逆左 $O_0$-模。张量上 $Q$ 后，我们得到一个嵌入 $I_0h o o k a r r o w I_0tensor Q s i m e q B_0$，因此在左 $O_0$-模同构的意义下，不妨设 $I s u b s e t.eq B_0$。再乘以一个整数，我们可以设 $I s u b s e t.eq O_0$ 是一个左 $O_0$-理想。令 $E_I=E/E[I]$。由引理 42.2.7，作为左 $O_0$-模，有
+其次，我们断言 $op("Hom")(-,E_0)$ 是本质满的。设 $I$ 是一个可逆左 $O_0$-模。张量上 $Q$ 后，我们得到一个嵌入 $I_0h o o k arrow.r I_0tensor Q simeq B_0$，因此在左 $O_0$-模同构的意义下，不妨设 $I subset.eq B_0$。再乘以一个整数，我们可以设 $I subset.eq O_0$ 是一个左 $O_0$-理想。令 $E_I=E/E[I]$。由引理 42.2.7，作为左 $O_0$-模，有
 $op("Hom")(E_I,E_0)simeq I$，这正是所需的结论。
 
 最后，我们证明 $op("Hom")(-,E_0)$ 是完全忠实的，即映射
@@ -286,12 +286,12 @@ $op("Hom")(E_I,E_0)simeq I$，这正是所需的结论。
   op("Hom")(op("Hom")(E',E_0),op("Hom")(E,E_0))$]\
   $phi mapsto phi^*$
 
-是双射；前者取同源映射，后者取左 $O_0$-模同态。由推论 42.2.21，存在一个左 $O_0$-理想 $I$，使得 $E s i m e q E_(0,I)$；应用这个同构后，不妨设 $E=E_(0,I)$。于是由引理 42.2.7，有
+是双射；前者取同源映射，后者取左 $O_0$-模同态。由推论 42.2.21，存在一个左 $O_0$-理想 $I$，使得 $E simeq E_(0,I)$；应用这个同构后，不妨设 $E=E_(0,I)$。于是由引理 42.2.7，有
 $I=op("Hom")(E_(0,I),E_0)phi_(0,I)$。
 对 $E'$ 和 $I'$ 重复这一过程。作出这些识别后，我们就归约到引理 42.2.22 的情形（其中素数的位置交换了）：映射
 #eqn("42.3.6")[$op("Hom")(E_(0,I),E_(0,I'))
   arrow.r (I':I)_R=I'^(-1)I$]\
-  $psi mapsto phi_(0,I')^(-1)p s i p h i_(0,I)$
+  $psi mapsto phi_(0,I')^(-1)psi phi_(0,I)$
 
 确实是双射。□
 
@@ -300,7 +300,7 @@ $I=op("Hom")(E_(0,I),E_0)phi_(0,I)$。
 ]
 
 #cor("42.3.7", title: [德林对应])[
-  在 $F$ 上的超奇异椭圆曲线的同构类与左类集 $op("Cls")_L O_0$ 之间存在一个双射。在此双射下，若 $E a r r o w[I]$，则
+  在 $F$ 上的超奇异椭圆曲线的同构类与左类集 $op("Cls")_L O_0$ 之间存在一个双射。在此双射下，若 $E arrow.r[I]$，则
   $op("End")(E)simeq O_R(I)$ 且 $op("Aut")(E)simeq O_R(I)^times$。
 ]
 
@@ -342,7 +342,7 @@ $E_1:y^2=x^3-x$ 的自同态环，其中 $j(E_1)=1728equiv 3 (mod 23)$；类似�
 $E_2:y^2=x(x-1)(x+2)$，其中 $j(E_2)=19$；以及
 $E_3:y^2=x^3+1$，其中 $j(E_3)=0$。我们有 $2w_i=\#"Aut"(E_i)$，即 $2w_i$ 是 $E_i$ 的自同构群的阶。而 $p$-勃兰特图就是这三个定义在 $F_(23)$ 上的超奇异椭圆曲线之间的 $p$-同源映射图。
 
-*42.3.13.* 最后，也是最重要的，在上述对应中，勃兰特矩阵 $T(n)$ 的元素具有计数同源映射的意义。当 $n$ 与 $p$ 互素时，元素 $T(n)_(i j)$ 等于满足 $E_i/H s i m e q E_j$ 的子群 $H l e E_i(F)$ 的数量。这个陈述正是引理 42.2.22 的翻译。Gross [Gro87] 在 $op("disc")(B)=p$ 的特殊情形下，给出了前一章结果的一个优美且基本自包含的介绍。
+*42.3.13.* 最后，也是最重要的，在上述对应中，勃兰特矩阵 $T(n)$ 的元素具有计数同源映射的意义。当 $n$ 与 $p$ 互素时，元素 $T(n)_(i j)$ 等于满足 $E_i/H simeq E_j$ 的子群 $H l e E_i(F)$ 的数量。这个陈述正是引理 42.2.22 的翻译。Gross [Gro87] 在 $op("disc")(B)=p$ 的特殊情形下，给出了前一章结果的一个优美且基本自包含的介绍。
 
 #rem("42.3.14")[
   通过超奇异椭圆曲线的途径还以另一种方式与前文相连：Serre [Ser96] 在给 Tate 的一封信中给出了模 $p$ 模形式的另一种处理方法：在超奇异椭圆曲线上取经典模形式的值，然后将其与模 $p$ 的四元数模形式联系起来。
@@ -364,13 +364,13 @@ $op("End")(E)simeq O_R(I)$ 给出，其中 $[I]i n o p("Cls")_L O_0$。由引理
 是集合的满射。连接理想恰好是这个映射的纤维；由推论 42.3.7 的双射，满足 $op("End")(E)simeq O$ 的超奇异椭圆曲线集合，与该映射在 $O$ 的同构类上的纤维之间存在一个双射。
 
 现在我们来计数这些纤维。回忆定理 18.1.3 中 $D=p$ 的情形及其后面的文字（交换左与右）：这些纤维由商群
-$op("PIdl") O b a c k s l a s h o p("Idl") O$
+$op("PIdl") O without o p("Idl") O$
 给出，其中分子是所有可逆分式双边 $O$-理想，分母是这些理想中的主理想组成的子群。存在一个满射
-$op("Pic")(O)t o o p("PIdl") O b a c k s l a s h o p("Idl") O$，并且
-$op("Pic")(O)simeq bb(Z)/2bb(Z)$，它由唯一的约化范数为 $p$ 的极大双边理想 $P$ 生成。$P$ 在该商群中的类是平凡的，当且仅当 $P=O p i$ 是主理想。
+$op("Pic")(O)t o o p("PIdl") O without o p("Idl") O$，并且
+$op("Pic")(O)simeq bb(Z)/2bb(Z)$，它由唯一的约化范数为 $p$ 的极大双边理想 $P$ 生成。$P$ 在该商群中的类是平凡的，当且仅当 $P=O pi$ 是主理想。
 
 最后回忆 42.2.4：弗罗贝尼乌斯映射是映射
-$E t o E_P s i m e q E^(p)$。因此，$P$ 是主理想，当且仅当
+$E t o E_P simeq E^(p)$。因此，$P$ 是主理想，当且仅当
 $E^(p)simeq E$；这又当且仅当
 $j(E)=j(E^(p))=j(E)^p$；也即当且仅当 $j(E)in F_p$。□
 
@@ -378,18 +378,18 @@ $j(E)=j(E^(p))=j(E)^p$；也即当且仅当 $j(E)in F_p$。□
 
 *42.4.3.* 设 $E$ 是定义在 $F^"al p"$ 上的超奇异椭圆曲线。设 $omega$ 是 $E$ 上一个非零不变微分。则存在一个环同态
 #eqn("42.4.4")[$a:op("End")(E) arrow.r F^"al p"$]\
-  $phi mapsto a_phi, quad "其中" quad phi^*omega=a_p h i o m e g a$
+  $phi mapsto a_phi, quad "其中" quad phi^*omega=a_p h i omega$
 
 （见 Silverman [Sil2009, Corollary III.5.6]），且它与 $omega$ 的选择无关。
 
-鉴于 42.4.3，我们作出如下定义。令 $B$ 是一个判别式为 $op("disc")(B)=p$ 的有理数四元数代数；这样的代数在同构意义下唯一。令 $O s u b s e t.eq B$ 是 $B$ 中的一个极大序；于是 $op("discrd")(O)=p$。
+鉴于 42.4.3，我们作出如下定义。令 $B$ 是一个判别式为 $op("disc")(B)=p$ 的有理数四元数代数；这样的代数在同构意义下唯一。令 $O subset.eq B$ 是 $B$ 中的一个极大序；于是 $op("discrd")(O)=p$。
 
 #defn("42.4.5")[
   $O$ 的一个定向是一个环同态 $O t o F^"al p"$。
 ]
 
 *42.4.6.* 我们断言，$O$ 有两种可能的定向。事实上，$P=[O,O]$ 是交换子理想（参见习题 13.7），而一个定向会通过交换子理想分解。由于 $op("nrd")(P)=p$，局部化后，由定理 13.3.11(c) 有
-$O/P s i m e q O_p/P_p s i m e q F_(p^2)$。断言随即成立，因为存在两个嵌入
+$O/P simeq O_p/P_p simeq F_(p^2)$。断言随即成立，因为存在两个嵌入
 $F_(p^2)to F^"al p"$。
 
 *有向极大序的同构*这一概念显然。

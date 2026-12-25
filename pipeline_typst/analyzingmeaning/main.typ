@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 分析意义：语义学与语用学导论（第三版）
 // Paul R. Kroeger 著，坟头草译
 #import "template.typ": *

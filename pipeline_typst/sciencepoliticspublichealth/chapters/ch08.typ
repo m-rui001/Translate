@@ -171,7 +171,6 @@ De Leeuw 等人（2020）表明，“健康城市”是第一个追求共同目�
     draw.line(..((-3.35, 0), (-2.65, 1.05), (-2.0, 0), (-2.65, -1.05)), fill: rgb("#2f6fb0"), stroke: none)
     draw.line(..((-2.65, 1.05), (-1.95, 1.35), (-1.2, 0.2), (-2.0, 0)), fill: rgb("#c0392b"), stroke: none)
     draw.line(..((-2.65, -1.05), (-2.0, 0), (-1.2, -0.2), (-1.95, -1.35)), fill: rgb("#e1b23a"), stroke: none)
-    draw.line(..((-1.2, 0.2), (-1.95, 1.35), (-0.6, 1.35), (0, 0.45), (0, -1.35), (-1.2, -0.2)), fill: rgb("#4c9a52"), stroke: none)
     draw.content((-2.65, 0), text(fill: white, size: 8pt, weight: "bold")[研究], anchor: "center")
     draw.content((-1.8, 0.72), text(fill: white, size: 8pt, weight: "bold")[政策], anchor: "center")
     draw.content((-1.75, -0.72), rotc(-90deg, text(fill: white, size: 8pt, weight: "bold")[实践]), anchor: "center")

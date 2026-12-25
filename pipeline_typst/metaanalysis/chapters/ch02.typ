@@ -32,7 +32,7 @@
 + 下载并安装好 #emph[R] 之后，你就可以从 #link("https://rstudio.com/products/rstudio/download/")[R Studio 网站]下载"R Studio Desktop"。R Studio 也有一些需要购买许可证的版本，但我们的目的完全不需要这些。只需下载并安装免费版的 R Studio Desktop 即可。
 + 第一次打开 RStudio 时，界面看起来很可能与 图 2.1 中所示相差无几。RStudio 中有三个窗格。右上角是 #strong[Environment]（环境）窗格，其中显示我们在 #emph[R] 内部定义（即保存）的对象。右下角是 #strong[Files, Plots, Packages and Help]（文件、绘图、包和帮助）窗格。这个窗格有多种用途，例如显示电脑中的文件、展示图形和已安装的包，以及访问帮助页面。不过，RStudio 的核心在左侧，也就是 #strong[Console]（控制台）。所有 #emph[R] 代码都在控制台中输入并运行。
 
-#fig-block((image("../figures/ch02_ch02-0016_0_rstudio_1_col_sep.png", width: 100%),), [图 2.1　RStudio 中的窗格。])
+#fig-block((image("../figures/ch02_ch02-0016_0_rstudio_1_col_sep.svg", width: 100%),), [图 2.1　RStudio 中的窗格。])
 
 + RStudio 中还有第四个窗格，它在初始状态下通常不会显示，这就是 #strong[source]（源代码编辑器）窗格。点击菜单栏中的 #strong[File] \> #strong[New File] \> #strong[R Script] 即可打开 source 窗格。此时左上角会打开一个新窗格，其中包含一个空的 #emph[R] #strong[脚本]（script）。#emph[R] 脚本是将代码集中存放在一处的好方法；你还可以将其保存为扩展名为 “.R” 的文件（例如 #strong[myscript.R]）存储在电脑上。要运行 #emph[R] 脚本中的代码，先用光标拖选所有相关行，然后点击右侧的 “Run” 按钮。代码随后会被发送到控制台中进行求值。相应的快捷键是 Ctrl + R（Windows）或 Cmd + R（Mac）。
 
@@ -61,7 +61,7 @@
 
 只需将上面的代码输入控制台，然后按 Enter 键即可开始安装（见 图 2.1）。
 
-#fig-block((image("../figures/ch02_ch02-0031_0_rstudio_2_col.png", width: 75%),), [图 2.2　安装包。])
+#fig-block((image("../figures/ch02_ch02-0031_0_rstudio_2_col.svg", width: 75%),), [图 2.2　安装包。])
 
 #callout("boximportant", [重要提示])[
 不要忘记将包名放入#strong[引号]中（`""`），否则会出现错误信息。
@@ -142,7 +142,7 @@
 
 然后启动 RStudio，并在左下角的 #strong[Files] 窗格中打开您新建的文件夹。打开文件夹后，您刚保存在其中的 #emph[Excel] 文件应该会显示出来。接着，点击该窗格顶部的小齿轮图标，然后在弹出菜单中点击 #strong[Set as working directory]（设为工作目录），即可将此文件夹设置为工作目录。这样，当前打开的文件夹就会成为工作目录。
 
-#fig-block((image("../figures/ch02_ch02-0071_0_wd_col_sep.png", width: 100%),), [图 2.3　设置工作目录；数据集已加载到 R 环境中。])
+#fig-block((image("../figures/ch02_ch02-0071_0_wd_col_sep.svg", width: 100%),), [图 2.3　设置工作目录；数据集已加载到 R 环境中。])
 
 现在我们可以继续将数据导入 #emph[R] 了。在 #strong[Files] 窗格中，只需点击 #strong["SuicidePrevention.xlsx"] 文件，然后点击 #strong[Import Dataset...]。这时会弹出一个导入助手，同时还会加载数据预览。这一步有时比较耗时，因此如果愿意，可以跳过这一步，直接点击 #strong[Import]。
 
@@ -331,23 +331,18 @@ data \<- data.frame("Author" = c("Jones", "Goldman", "Townsend", "Martin", "Rose
 
 + 显示变量 `Author`。
 
-#v(-2.0mm)
 
 + 将 `subgroup` 转换为因子。
 
-#v(-2.0mm)
 
 + 选取 "Jones" 和 "Martin" 研究的全部数据。
 
-#v(-2.0mm)
 
 + 将研究 "Rose" 的名称改为 "Bloom"。
 
-#v(-2.0mm)
 
 + 用 `TE` 减去 `seTE`，创建一个新变量 `TE_seTE_diff`，并将结果保存在 `data` 中。
 
-#v(-2.0mm)
 
 + 使用管道依次完成以下操作：(1) 筛选出 `subgroup` 中为 "one" 或 "two" 的所有研究；(2) 选择变量 `TE_seTE_diff`；(3) 计算该变量的均值，然后对其应用 `exp` 函数。查阅 #emph[R] 文档，了解 `exp` 函数的作用。
 
@@ -355,16 +350,14 @@ data \<- data.frame("Author" = c("Jones", "Goldman", "Townsend", "Martin", "Rose
 
 #strong[这些问题的答案列于本书末尾的#link("https://bookdown.org/MathiasHarrer/Doing_Meta_Analysis_in_R/qanda.html#qanda2")[附录 A]中。]
 
-\</br\>
+== 2.7　小结 <summary>
 
-\#\# 小结
+#emph[R] 已成为当今世界上最强大、使用最频繁的统计编程语言之一。
 
-#emph[ #emph[R] 已成为当今世界上最强大、使用最频繁的统计编程语言之一。
+#emph[R] 并不是一个带有图形用户界面和预定义功能的计算机程序。它是一门完整的编程语言，世界各地的人们都可以为其贡献免费开放的扩展组件，即所谓的#strong[包]。
 
-] #emph[R] 并不是一个带有图形用户界面和预定义功能的计算机程序。它是一门完整的编程语言，世界各地的人们都可以为其贡献免费开放的扩展组件，即所谓的#strong[包]。
+R Studio 是一个计算机程序，它让我们能够以便捷的方式使用 #emph[R] 进行统计分析。
 
-#emph[ R Studio 是一个计算机程序，它让我们能够以便捷的方式使用 #emph[R] 进行统计分析。
+#emph[R] 的基本构建单元是函数。其中许多函数可以通过包导入，而这些包可以从互联网上安装。
 
-] #emph[R] 的基本构建单元是函数。其中许多函数可以通过包导入，而这些包可以从互联网上安装。
-
-\* 在 #emph[R] 中，函数可用于导入、处理、分析和保存数据。
+- 在 #emph[R] 中，函数可用于导入、处理、分析和保存数据。

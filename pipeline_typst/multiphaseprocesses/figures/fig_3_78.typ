@@ -67,7 +67,7 @@
     let t = i * 15
     draw.content(P(xbase + t * 3.667, y1 + 20), text(size: 11pt, fill: c-ink, str(t)), anchor: "center")
   }
-  draw.content(P((xbase + xbase + 330) / 2, y1 + 48), text(size: 12pt, fill: c-ink)[Time / min], anchor: "center")
+  draw.content(P((xbase + xbase + 330) / 2, y1 + 48), text(size: 12pt, fill: c-ink)[时间/分钟], anchor: "center")
   // y 主刻度 0.0,0.2,...,0.8；小刻度每 0.04
   for i in range(0, 24) {
     let v = i * 0.04
@@ -120,13 +120,13 @@
     legend-box(284, 252, 424, 322)
     draw.line(P(296, 271), P(322, 271), stroke: lw-curve(c-gray))
     m-circle(309, 271)
-    draw.content(P(332, 271), text(size: 10pt, fill: c-ink)[1-dodecene], anchor: "west")
+    draw.content(P(332, 271), text(size: 10pt, fill: c-ink)[1-十二烯], anchor: "west")
     draw.line(P(296, 290), P(322, 290), stroke: lw-curve(c-red))
     m-tri(309, 290)
-    draw.content(P(332, 290), text(size: 10pt, fill: c-ink)[iso-dodecenes], anchor: "west")
+    draw.content(P(332, 290), text(size: 10pt, fill: c-ink)[异十二烯], anchor: "west")
     draw.line(P(296, 309), P(322, 309), stroke: lw-curve(c-grn))
     m-square(309, 309)
-    draw.content(P(332, 309), text(size: 10pt, fill: c-ink)[n-aldehyde], anchor: "west")
+    draw.content(P(332, 309), text(size: 10pt, fill: c-ink)[正醛], anchor: "west")
 
     // 照片示意：反应釜内部（俯视圆环 + 搅拌桨）
     draw.rect(P(287, 28), P(429, 175), fill: rgb("#8a8c8e"), stroke: lw-axis)
@@ -162,13 +162,13 @@
     legend-box(745, 252, 888, 322)
     draw.line(P(757, 271), P(783, 271), stroke: lw-curve(c-gray))
     m-circle(770, 271)
-    draw.content(P(793, 271), text(size: 10pt, fill: c-ink)[1-dodecene], anchor: "west")
+    draw.content(P(793, 271), text(size: 10pt, fill: c-ink)[1-十二烯], anchor: "west")
     draw.line(P(757, 290), P(783, 290), stroke: lw-curve(c-red))
     m-tri(770, 290)
-    draw.content(P(793, 290), text(size: 10pt, fill: c-ink)[iso-dodecenes], anchor: "west")
+    draw.content(P(793, 290), text(size: 10pt, fill: c-ink)[异十二烯], anchor: "west")
     draw.line(P(757, 309), P(783, 309), stroke: lw-curve(c-grn))
     m-square(770, 309)
-    draw.content(P(793, 309), text(size: 10pt, fill: c-ink)[n-aldehyde], anchor: "west")
+    draw.content(P(793, 309), text(size: 10pt, fill: c-ink)[正醛], anchor: "west")
 
     // 照片示意：金属搅拌轴与桨（竖直圆柱 + 水平管 + 斜支管）
     draw.rect(P(751, 28), P(891, 175), fill: rgb("#d4d6d8"), stroke: lw-axis)
@@ -191,7 +191,7 @@
   // ==================== 下左 ====================
   {
     axes(84, 505, 428, 851, 90, 849, 337)
-    draw.content(P(27, 678), rotate(90deg, reflow: true, text(size: 13.5pt, fill: c-ink)[Saturation reaction mixture / -]), anchor: "center")
+    draw.content(P(27, 678), rotate(90deg, reflow: true, text(size: 13.5pt, fill: c-ink)[饱和反应混合物 / -]), anchor: "center")
     poly(bl_co, lw-curve(c-gray))
     poly(bl_h2, lw-curve(c-org))
     for (x, y) in bl_co_m { m-diamond(x, y, c-gray) }
@@ -208,7 +208,7 @@
   // ==================== 下右 ====================
   {
     axes(546, 505, 891, 851, 552, 849, 337)
-    draw.content(P(490, 678), rotate(90deg, reflow: true, text(size: 13.5pt, fill: c-ink)[Saturation reaction mixture / -]), anchor: "center")
+    draw.content(P(490, 678), rotate(90deg, reflow: true, text(size: 13.5pt, fill: c-ink)[饱和反应混合物 / -]), anchor: "center")
     poly(br_co, lw-curve(c-gray))
     poly(br_h2, lw-curve(c-org))
     for (x, y) in br_co_m { m-diamond(x, y, c-gray) }

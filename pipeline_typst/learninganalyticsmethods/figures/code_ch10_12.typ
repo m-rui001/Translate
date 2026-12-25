@@ -1,0 +1,8 @@
+// 原图：code/ch10_12.png（856×113px）。R 代码/输出截图重绘为矢量文本，逐行人工录入。
+// 代码行配色沿用原图（正文 #003a4f、函数 #4658ab、字符串 #20784d、数字 #ac0000、注释 #5e5e5e）；输出行为黑色。
+#set page(width: 308.16pt, height: 40.68pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 6.20pt)
+#place(top + left, dx: 1.80pt, dy: 0.54pt)[#box[#text(fill: black)[#text(fill: rgb("#003a4f"), "sessioned_data_wide")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#4658ab"), "dcast")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#4658ab"), "setDT")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "sessioned_data_trimmed")#text(fill: rgb("#003a4f"), "),")]]]
+#place(top + left, dx: 110.16pt, dy: 10.98pt)[#box[#text(fill: black)[#text(fill: rgb("#003a4f"), "user")#text(fill: rgb("#003a4f"), " + ")#text(fill: rgb("#003a4f"), "session_id")#text(fill: rgb("#003a4f"), " ~ ")#text(fill: rgb("#003a4f"), "sequence")#text(fill: rgb("#003a4f"), ",")]]]
+#place(top + left, dx: 110.16pt, dy: 20.34pt)[#box[#text(fill: black)[#text(fill: rgb("#003a4f"), "value.var")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"Action\"")#text(fill: rgb("#003a4f"), ")")]]]
+#place(top + left, dx: 1.80pt, dy: 30.06pt)[#box[#text(fill: black)[#text(fill: rgb("#003a4f"), "Seqobject")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#4658ab"), "seqdef")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "sessioned_data_wide")#text(fill: rgb("#003a4f"), "[,-")#text(fill: rgb("#4658ab"), "c")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#ac0000"), "1")#text(fill: rgb("#003a4f"), ":")#text(fill: rgb("#ac0000"), "2")#text(fill: rgb("#003a4f"), ")])")]]]

@@ -122,8 +122,8 @@
   // ===================================================================
   panel-box(12, 13, 184, 73)
   panel-box(498, 13, 731, 73)
-  txt([Theory], 98, 55, size: 13.5pt, anchor: "base")
-  txt([Application], 614.5, 55, size: 13.5pt, anchor: "base")
+  txt([理论], 98, 55, size: 13.5pt, anchor: "base")
+  txt([应用], 614.5, 55, size: 13.5pt, anchor: "base")
 
   // ===================================================================
   // 2. 三元相图
@@ -139,6 +139,12 @@
     (327, 267), (339, 288), (346, 315), (351, 350),
   )
   smooth-line(dome, stroke(paint: c-ink, thickness: 1.8 * pt-per-px, join: "round"))
+  // 三相区下边界：自左端蓝点向下弯过底部再回到右端橙点的细黑弧线（原图可见）
+  let lower-arc = (
+    (117, 350), (140, 364), (180, 374), (233.7, 377), (287, 374),
+    (327, 364), (351, 350),
+  )
+  smooth-line(lower-arc, stroke(paint: c-ink, thickness: 1.8 * pt-per-px, join: "round"))
   // 穹顶曲线上的两个小黑点（共沸/折点标记）
   draw.circle(P(139, 272.5), radius: 2.4 * u, fill: c-ink, stroke: none)
   draw.circle(P(330, 275.5), radius: 2.4 * u, fill: c-ink, stroke: none)
@@ -179,18 +185,18 @@
   let tl(body, x, y, size: 13.5pt, anchor: "base") = draw.content(
     P(x, y), anchor: anchor, text(size: size, fill: c-ink, body),
   )
-  tl([Feasible], 40, 171, size: 12pt, anchor: "base-west")
-  tl([operation], 40, 201, size: 12pt, anchor: "base-west")
-  tl([region], 40, 231, size: 12pt, anchor: "base-west")
+  tl([可行], 40, 171, size: 10pt, anchor: "base-west")
+  tl([操作], 40, 201, size: 10pt, anchor: "base-west")
+  tl([区域], 40, 231, size: 10pt, anchor: "base-west")
   // 指向区域 3 的注释箭头
   arrow(((113, 230), (195, 297)), head: 9, half: 26deg)
-  tl([1], 234, 181, size: 16pt)
-  tl([T,p = const.], 312, 167, size: 13.5pt, anchor: "base-west")
-  tl([$overline(2)$], 156, 303, size: 15pt)
-  tl([$overline(2)$], 313, 305, size: 15pt)
-  tl([3], 212, 303, size: 15pt)
-  tl([Feed], 236, 346, size: 15pt)
-  tl([2], 234, 393, size: 15pt)
+  tl([1], 234, 181, size: 11pt)
+  tl([T,p = const.], 312, 167, size: 10pt, anchor: "base-west")
+  tl([$overline(2)$], 156, 303, size: 10.5pt)
+  tl([$overline(2)$], 313, 305, size: 10.5pt)
+  tl([3], 212, 303, size: 10.5pt)
+  tl([进料], 236, 346, size: 10.5pt)
+  tl([2], 234, 393, size: 10.5pt)
 
   // ===================================================================
   // 3. 右上：可测/不可测图例与三相分层
@@ -217,33 +223,33 @@
   dbl-arrow(678, 259, 299)
 
   // 相名标注
-  txt([$phi^*_("Oil")$], 708, 195, size: 12.5pt)
-  txt([$phi^*_("Mix")$], 708, 242, size: 12.5pt)
-  txt([$phi^*_("Water")$], 708, 296, size: 12.5pt)
+  txt([$phi^*_("油相")$], 708, 195, size: 12.5pt)
+  txt([$phi^*_("混合相")$], 708, 242, size: 12.5pt)
+  txt([$phi^*_("水")$], 708, 296, size: 12.5pt)
 
   // 进料箭头与上方总组成标注
   arrow(((576, 235), (671, 235)), head: 10)
-  txt([Feed], 596, 264, size: 12.5pt)
-  txt([$alpha^+, gamma^+, Y^* <=> c^+_("tot",i)$], 475, 219, size: 10.5pt)
+  txt([进料], 596, 264, size: 12.5pt)
+  txt([$alpha^+, gamma^+, Y^* <=> c^+_("总计",i)$], 475, 219, size: 10.5pt)
 
   // 三个相浓度出口箭头与标注
   arrow(((897, 188), (944, 188)), head: 10)
   arrow(((897, 234), (944, 234)), head: 10)
   arrow(((897, 282), (944, 282)), head: 10)
-  txt([$c^+_("Oil",i)$], 952, 200, size: 13.5pt)
-  txt([$c^+_("Mix",i)$], 952, 245, size: 13.5pt)
-  txt([$c^+_("Water",i)$], 952, 297, size: 13.5pt)
+  txt([$c^+_("油相",i)$], 952, 200, size: 13.5pt)
+  txt([$c^+_("混合相",i)$], 952, 245, size: 13.5pt)
+  txt([$c^+_("水",i)$], 952, 297, size: 13.5pt)
 
   // 右侧两条要点
-  txt([▪ Exploit  thermodynamics of 3-ph region], 489, 356, size: 11.5pt)
-  txt([▪ Connect concentration to phase levels], 489, 379, size: 11.5pt)
+  txt([▪ 利用三相区域的热力学], 489, 356, size: 11.5pt)
+  txt([▪ 将浓度与相水平联系起来], 489, 379, size: 11.5pt)
 
   // ===================================================================
   // 4. Model approach 框与连接线
   // ===================================================================
   pl(((509, 383), (509, 428)), stroke: line-st)
   round-rect(398, 428, 614, 484, radius: 10, sw: 3)
-  txt([Model approach], 506, 466, size: 13.5pt, anchor: "base")
+  txt([模型方法], 506, 466, size: 13.5pt, anchor: "base")
   // 框下粗箭头
   pl(((509, 484), (509, 515)), stroke: stroke(paint: c-ink, thickness: 2.6 * pt-per-px))
   pl(((476, 486), (509, 516), (542, 486)), stroke: stroke(paint: c-ink, thickness: 2.6 * pt-per-px, join: "round"))
@@ -257,13 +263,13 @@
   panel-box(888, 525, 1048, 624)
 
   // 标题
-  txt([Measurements], 118.5, 551, size: 11pt, anchor: "base")
-  txt([Phase State], 401.5, 546, size: 11pt, anchor: "base")
-  txt([Soft-Sensor], 401.5, 565, size: 11pt, anchor: "base")
-  txt([Excess Phase], 685, 546, size: 11pt, anchor: "base")
-  txt([Model], 685, 565, size: 11pt, anchor: "base")
-  txt([Fully determined], 968, 546, size: 11pt, anchor: "base")
-  txt([system], 968, 565, size: 11pt, anchor: "base")
+  txt([测量值], 118.5, 551, size: 11pt, anchor: "base")
+  txt([相态], 401.5, 546, size: 11pt, anchor: "base")
+  txt([软测量], 401.5, 565, size: 11pt, anchor: "base")
+  txt([过量相], 685, 546, size: 11pt, anchor: "base")
+  txt([模型], 685, 565, size: 11pt, anchor: "base")
+  txt([已完全确定], 968, 546, size: 11pt, anchor: "base")
+  txt([系统], 968, 565, size: 11pt, anchor: "base")
 
   // 框内小图 1：摄像机 + 照片
   // 摄像机机身与两个胶片盘
@@ -324,19 +330,19 @@
   pl(((802, 583), (851, 583)), stroke: stroke(paint: c-ink, thickness: 2.6 * pt-per-px))
 
   // 各框下方要点
-  txt([▪ Offline experiments], 46, 655, size: 11pt)
-  txt([▪ Connect], 46, 676, size: 11pt)
-  txt([▪ Empirical model], 327, 655, size: 11pt)
-  txt([▪ Restricted to 3-ph], 327, 678, size: 11pt)
-  txt([region], 342, 700, size: 11pt)
-  txt([▪ Emp.cmc model], 612, 655, size: 11pt)
+  txt([▪ 离线实验], 46, 655, size: 11pt)
+  txt([▪ 连接], 46, 676, size: 11pt)
+  txt([▪ 经验模型], 327, 655, size: 11pt)
+  txt([▪ 限于三相], 327, 678, size: 11pt)
+  txt([区域], 342, 700, size: 11pt)
+  txt([▪ 经验临界胶束浓度模型], 612, 655, size: 11pt)
   txt([▪ LLE (UNIFAC)], 612, 678, size: 11pt)
-  txt([▪ Closed mass], 900, 652, size: 11pt)
-  txt([balances], 915, 675, size: 11pt)
-  txt([▪ Volume split], 900, 700, size: 11pt)
+  txt([▪ 封闭质量], 900, 652, size: 11pt)
+  txt([衡算], 915, 675, size: 11pt)
+  txt([▪ 体积分割], 900, 700, size: 11pt)
 
   // 底部三个公式
-  txt([$phi^*_("Phase") , T^* <=> c^+_("tot",i)$], 42, 730, size: 11.5pt)
-  txt([$c_i^("tot,+") = f(Y^*, phi^*_("Phase"), T^*)$], 330, 730, size: 11.5pt)
+  txt([$phi^*_("相") , T^* <=> c^+_("总计",i)$], 42, 730, size: 11.5pt)
+  txt([$c_i^("总,+") = f(Y^*, phi^*_("相"), T^*)$], 330, 730, size: 11.5pt)
   txt([$c_i^("Oil,Water,+") = f(Y^*, T^*)$], 618, 730, size: 11.5pt)
 })

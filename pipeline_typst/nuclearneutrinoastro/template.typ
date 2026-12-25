@@ -10,7 +10,7 @@
 
 // 带编号的行间公式：编号右对齐
 #let eqn(num, body) = block(width: 100%, above: 0.85em, below: 0.85em)[
-  #grid(columns: (1fr, 3.2em), align(center, body), align(right, text(size: 9.5pt, fill: luma(60))[#("(" + num + ")")]))
+  #grid(columns: (1fr, 3.2em), align(center + top, body), align(right + top, text(size: 9.5pt, fill: luma(60))[#("(" + num + ")")]))
 ]
 
 // 图题（居中，小字号）
@@ -76,6 +76,6 @@
   #body
 ]
 
-#let refitem(n, body) = block(width: 100%, above: 0.28em, below: 0.28em)[
+#let refitem(n, body) = block(width: 100%, above: 1.0em, below: 0.9em)[
   #grid(columns: (2.4em, 1fr), text(size: 9.2pt, fill: luma(40))[#("[" + str(n) + "]")], body)
 ]

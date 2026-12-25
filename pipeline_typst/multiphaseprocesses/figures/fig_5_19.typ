@@ -168,7 +168,7 @@
 
   // ---------------- 3) 表头文字 ----------------
   let hd(body) = text(size: 11pt, style: "italic", fill: c-ink, body)
-  draw.content(P(40.5, 22.5), anchor: "center", hd[Turn])
+  draw.content(P(40.5, 22.5), anchor: "center", hd[旋转])
   draw.content(P(40.5, 56.5), anchor: "center", hd[θ])
   for (ci, rxc) in col-c.enumerate() {
     draw.content(P(rxc, 22.5), anchor: "center", text(size: 11pt, fill: c-ink, str(ci + 1)))
@@ -179,12 +179,12 @@
 
   // ---------------- 4) 行标文字（两行：转数 + 条件） ----------------
   let row-labels = (
-    ("6-turn", "CF", 117.5, 141),
-    ("6-turn", "CFI", 213.5, 237),
-    ("6-turn", "CFR", 311.5, 335),
-    ("3-turn", "CF", 405, 428),
-    ("3-turn", "CFI", 490, 513),
-    ("3-turn", "CFR", 583, 606),
+    ("6转", "CF", 117.5, 141),
+    ("6转", "CFI", 213.5, 237),
+    ("6转", "CFR", 311.5, 335),
+    ("3转", "CF", 405, 428),
+    ("3转", "CFI", 490, 513),
+    ("3转", "CFR", 583, 606),
   )
   for (a, b, ya, yb) in row-labels {
     draw.content(P(40, ya), anchor: "center", text(size: 11pt, fill: c-ink, a))
@@ -195,6 +195,6 @@
   draw.content(
     P(449, 656),
     anchor: "center",
-    text(size: 11pt, fill: c-ink)[Normalized Intensity / Distribution of mass fraction],
+    text(size: 11pt, fill: c-ink)[归一化强度/质量分数分布],
   )
 })

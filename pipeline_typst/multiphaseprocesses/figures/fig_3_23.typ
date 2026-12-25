@@ -55,6 +55,13 @@
 // =====================================================================
 // 开始绘制
 // =====================================================================
+// 面板编号：带圈斜体衬线小写字母（与原图左上角一致）
+#let panel-tag(cx, cy, letter) = {
+  draw.circle(P(cx, cy), radius: 19 * u, fill: white, stroke: ink-st)
+  draw.content(P(cx, cy), anchor: "center",
+    text(font: "Times New Roman", size: 17pt, style: "italic", weight: "bold", fill: c-ink, letter))
+}
+
 #canvas({
   // 白色底板：铺满整页，固定画布边界
   draw.rect(P(0, 0), P(1000, 536), fill: white, stroke: none)
@@ -64,6 +71,7 @@
   // ===================================================================
   {
     // --- 坐标框 ---
+    panel-tag(36, 33, [a])
     draw.rect(P(81.5, 86.5), P(470.5, 446.5), stroke: ink-st, fill: none)
 
     // --- 横轴刻度（向外，即向下），主刻度对应 0.05（间距 70.6 px），次刻度 0.025 ---
@@ -92,7 +100,7 @@
     // --- 轴标题 ---
     draw.content(P(30, 280), anchor: "center", angle: 90deg,
       text(fill: c-ink, size: 10.5pt)[#text(style: "italic")[σ]#super[LLE] (mN/m)])
-    draw.content(P(268, 514), anchor: "center", text(fill: c-ink, size: 10.5pt)[#text(style: "italic")[x]#super[F]#sub[aldehyde]])
+    draw.content(P(268, 514), anchor: "center", text(fill: c-ink, size: 10.5pt)[#text(style: "italic")[x]#super[F]#sub[醛]])
 
     // --- 四条关联曲线 ---
     // decanal（红）：自 (108, 115) 下降至 (417, 371)
@@ -144,10 +152,10 @@
     // --- 曲线名称标注 ---
     // 原图 (a) 面板中的曲线名称使用无衬线字体
     draw.content(P(285, 157), anchor: "center", text(font: "Arial", fill: c-ink, size: 13pt)[DMF+decane+aldehyde])
-    draw.content(P(219, 209), anchor: "center", text(font: "Arial", fill: c-blue, size: 13pt)[dodecanal])
-    draw.content(P(338, 316), anchor: "center", text(font: "Arial", fill: c-red, size: 13pt)[decanal])
-    draw.content(P(128, 311), anchor: "center", text(font: "Arial", fill: c-ink, size: 13pt)[butanal])
-    draw.content(P(134, 417), anchor: "center", text(font: "Arial", fill: c-green, size: 13pt)[octanal])
+    draw.content(P(219, 209), anchor: "center", text(font: "Arial", fill: c-blue, size: 13pt)[十二醛])
+    draw.content(P(338, 316), anchor: "center", text(font: "Arial", fill: c-red, size: 13pt)[癸醛])
+    draw.content(P(128, 311), anchor: "center", text(font: "Arial", fill: c-ink, size: 13pt)[丁醛])
+    draw.content(P(134, 417), anchor: "center", text(font: "Arial", fill: c-green, size: 13pt)[辛醛])
   }
 
   // ===================================================================
@@ -155,6 +163,7 @@
   // ===================================================================
   {
     // --- 坐标框 ---
+    panel-tag(514, 33, [b])
     draw.rect(P(588.5, 86.5), P(981.5, 449.5), stroke: ink-st, fill: none)
 
     // --- 横轴刻度（向外，自 0 到 2.5，每 0.1 一格：15.42 px；0.5 为长刻度） ---
@@ -183,7 +192,7 @@
 
     // --- 轴标题 ---
     draw.content(P(531, 268), anchor: "center", angle: 90deg,
-      text(fill: c-ink, size: 10.5pt)[#text(style: "italic")[x]#sub[ald]])
+      text(fill: c-ink, size: 10.5pt)[#text(style: "italic")[x]#sub[醛]])
     draw.content(P(786, 511), anchor: "center", text(fill: c-ink, size: 10.5pt)[z (nm)])
 
     // --- 三条浓度分布曲线 ---
@@ -213,9 +222,9 @@
     ), c-ink)
 
     // --- 曲线名称标注 ---
-    draw.content(P(845, 203), anchor: "center", text(fill: c-red, size: 13pt)[dodecanal])
-    draw.content(P(866, 254), anchor: "center", text(fill: c-blue, size: 13pt)[octanal])
-    draw.content(P(730, 301), anchor: "center", text(fill: c-ink, size: 13pt)[butanal])
+    draw.content(P(845, 203), anchor: "center", text(fill: c-red, size: 13pt)[十二醛])
+    draw.content(P(866, 254), anchor: "center", text(fill: c-blue, size: 13pt)[辛醛])
+    draw.content(P(730, 301), anchor: "center", text(fill: c-ink, size: 13pt)[丁醛])
     draw.content(P(798, 419), anchor: "center", text(fill: c-ink, size: 13.5pt, weight: "bold")[DMF+decane+aldehyde])
   }
 })

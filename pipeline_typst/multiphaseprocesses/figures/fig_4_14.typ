@@ -58,7 +58,7 @@
 
   // --- 箭头上下方的反应条件（逐行按原位摆放） ---
   draw.content(P(410, 39), text(size: 10pt, weight: "bold")[[Rh]/4-DPBA], anchor: "center")
-  draw.content(P(410, 56), text(size: 10pt)[2-amino-4-picoline], anchor: "center")
+  draw.content(P(410, 56), text(size: 10pt)[2-氨基-4-甲基吡啶], anchor: "center")
   draw.content(P(410, 100), text(size: 10pt)[4,4'-dipyridyl/phenol], anchor: "center")
   draw.content(P(418, 118), text(size: 10pt)[150°C, 6 h], anchor: "center")
 

@@ -804,8 +804,8 @@ Point2f GetPixel2D() { return Get2D(); }
   column-gutter: 8pt,
   row-gutter: 8pt,
   align: bottom,
-  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Sampling_and_Reconstruction__checkerboard-ref.png", width: 100%)), align(center, text(size: 8pt)[(a) 参考图])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Sampling_and_Reconstruction__checkerboard-1spp-nojitter.png", width: 100%)), align(center, text(size: 8pt)[(b) 1 个均匀样本])),
-  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Sampling_and_Reconstruction__checkerboard-1spp-jitter.png", width: 100%)), align(center, text(size: 8pt)[(c) 1 个抖动样本])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Sampling_and_Reconstruction__checkerboard-4spp-jitter.png", width: 100%)), align(center, text(size: 8pt)[(d) 4 个抖动样本])),
+  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Sampling_and_Reconstruction__checkerboard-ref.png", width: 100%)), align(center, text(size: 8pt)[(a) 参考图])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Sampling_and_Reconstruction__checkerboard-1spp-nojitter.svg", width: 100%)), align(center, text(size: 8pt)[(b) 1 个均匀样本])),
+  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Sampling_and_Reconstruction__checkerboard-1spp-jitter.svg", width: 100%)), align(center, text(size: 8pt)[(c) 1 个抖动样本])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Sampling_and_Reconstruction__checkerboard-4spp-jitter.svg", width: 100%)), align(center, text(size: 8pt)[(d) 4 个抖动样本])),
 )
   ],
   caption: [图 8.25：使用棋盘纹理比较图像采样方法。这是一幅很难渲染好的图像，因为随着我们接近地平线，棋盘相对于像素间距的频率会趋于无穷大。(a) 参考图像，每个像素使用 256 个样本渲染，结果接近理想效果。(b) 每个像素使用一个样本且不进行抖动渲染的图像。请注意前景中棋盘格边缘的锯齿伪影。还要注意远处的伪影：棋盘函数在相邻样本之间经历了许多周期；正如前面介绍的信号处理理论所预期的那样，这些细节被错误地重新表现为较低频率的混叠。(c) 对图像样本进行抖动后的结果，仍然是每个像素只使用一个样本。第二幅图中的规则混叠已被较不令人反感的噪声伪影取代。(d) 每个像素使用四个抖动样本的结果仍不如参考图像，但明显优于前一个结果。],
@@ -2756,7 +2756,7 @@ Float Evaluate(Point2f p) const {
 
 Mitchell 滤波器所使用的一维函数是在范围 $[-2 , 2]$ 上定义的偶函数。该函数由定义在 $[0 , 1]$ 上的一个三次多项式与定义在 $[1 , 2]$ 上的另一个三次多项式连接而成。这个组合后的多项式还会关于 $x = 0$ 平面对称，从而得到完整的函数。这些多项式由 $b$ 和 $c$ 参数控制，并经过谨慎选择，以保证在 $x = 0$、$x = 1$ 和 $x = 2$ 处具有 $C^(0)$ 和 $C^(1)$ 连续性。这些多项式为
 
-#align(center)[$ mat(delim: #none, align: #left, , f (x); , = frac(1, 6) cases((12 - 9 b - 6 c) abs(x)^(3) + (-18 + 12 b + 6 c) abs(x)^(2) + (6 - 2 b) & abs(x) < 1, (-b - 6 c) abs(x)^(3) + (6 b + 30 c) abs(x)^(2) + (- 12 b - 48 c) abs(x) & 1 ≤ abs(x) < 2, + (8 b + 24 c), 0 & "否则" .)) $]
+#align(center)[$ mat(delim: #none, align: #left, , f (x); , = frac(1, 6) cases((12 - 9 b - 6 c) abs(x)^(3) + (-18 + 12 b + 6 c) abs(x)^(2) + (6 - 2 b) & abs(x) < 1, (-b - 6 c) abs(x)^(3) + (6 b + 30 c) abs(x)^(2) + (- 12 b - 48 c) abs(x) + (8 b + 24 c) & 1 ≤ abs(x) < 2, 0 & "否则" .)) $]
 
 #raw("Mitchell1D()") 对该函数求值。其实现很直接，因此这里不再给出。
 

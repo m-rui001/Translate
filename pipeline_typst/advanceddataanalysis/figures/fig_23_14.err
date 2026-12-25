@@ -1,0 +1,11 @@
+error: module `calc` does not contain `log10`
+   ┌─ \\?\E:\Translate\pipeline_typst\advanceddataanalysis\figures\fig_23_14.typ:11:26
+   │
+11 │ #let Y(v) = 600.0 - (calc.log10(v / 11500.0)) * 820.0
+   │                           ^^^^^
+
+  while calling `Y` at \\?\E:\Translate\pipeline_typst\advanceddataanalysis\figures\fig_23_14.typ:20:38
+    Y(q.at(1))
+  while calling `map` at \\?\E:\Translate\pipeline_typst\advanceddataanalysis\figures\fig_23_14.typ:20:11
+    gdp.map(q => P(X(q.at(0)), Y(q.at(1))))
+

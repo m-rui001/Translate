@@ -174,7 +174,7 @@
 
 这些更直观的入射与出射辐射亮度函数与式 (4.4) 中的单侧极限之间存在简单的关系：
 
-#align(center)[$ mat(delim: #none, align: #left, L_(upright(i)) (upright(p) , omega), = cases(L^(+) (upright(p) , - omega) , & omega ⋅ bold(n)_(upright(p)) > 0, L^(-) (upright(p) , - omega) , & omega ⋅ bold(n)_(upright(p)) < 0); L_(upright(o)) (upright(p) , omega), = cases(L^(+) (upright(p) , omega) , & omega ⋅ bold(n)_(upright(p)) > 0, L^(-) (upright(p) , omega) , & omega ⋅ bold(n)_(upright(p)) < 0 .)) $]
+#align(center)[$ mat(delim: #none, align: #left, L_(upright(i)) (upright(p) , omega), = cases(L^(+) (upright(p) , - omega) & omega ⋅ bold(n)_(upright(p)) > 0, L^(-) (upright(p) , - omega) & omega ⋅ bold(n)_(upright(p)) < 0); L_(upright(o)) (upright(p) , omega), = cases(L^(+) (upright(p) , omega) & omega ⋅ bold(n)_(upright(p)) > 0, L^(-) (upright(p) , omega) & omega ⋅ bold(n)_(upright(p)) < 0 .)) $]
 
 在本书中，我们将使用入射与出射辐射亮度函数的概念来解决边界处辐射亮度函数的歧义。
 

@@ -98,7 +98,10 @@
 
 其中第二个等号来自 (2.11) 和 (2.13)。另一方面，由对偶函数的定义 (2.3)，得到：
 
-#eqn("2.17", $ g(lambda^*, nu^*) := min_(x in cal(X)) L(x, lambda^*, nu^*) = min_(x in cal(X)) [f(x) + sum_(i=1)^m lambda_i^* f_i(x) + nu^*T (A x - b)] = f(x^*) + sum_(i=1)^m lambda_i^* f_i(x^*) + nu^*T (A x^* - b) = L(x^*, lambda^*, nu^*) $)
+#eqn("2.17", $ g(lambda^*, nu^*) &:= min_(x in cal(X)) L(x, lambda^*, nu^*) \
+  &= min_(x in cal(X)) [f(x) + sum_(i=1)^m lambda_i^* f_i(x) + nu^*T (A x - b)] \
+  &= f(x^*) + sum_(i=1)^m lambda_i^* f_i(x^*) + nu^*T (A x^* - b) \
+  &= L(x^*, lambda^*, nu^*) $)
 
 其中等号 (a) 来自无约束凸极小化中的条件 (2.10)，它表明 $x^*$ 是 $L(x, lambda^*, nu^*)$ 的极小化点。结合 (2.16)，得到：
 

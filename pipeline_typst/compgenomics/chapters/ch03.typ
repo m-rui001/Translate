@@ -9,7 +9,7 @@
 <how-to-summarize-collection-of-data-points-the-idea-behind-statistical-distributions>
 在生物学和许多其他领域中，数据是通过实验收集的。实验本身的性质以及生物学中的自然变异，使得每次测量时都不可能得到完全相同的测量值。例如，假设你正在测量某个基因（比如 PAX6）的基因表达值，并假定你在用某种方法（微阵列、rt-qPCR 等）对每个样本和细胞测量表达量。即使你的样本是均质的，由于实验中的技术偏差或样本中的自然变异，你也不会得到相同的表达值。相反，我们希望用其他方式来描述这组数据，以反映数据的一般性质。#ref(<fig-pax6ReplicatesChp3>) 展示了来自 PAX6 基因的 20 个表达值组成的样本。
 
-#figure(image("../figures/pax6ReplicatesChp3-1.png", width: 50.0%),
+#figure(image("../figures/pax6ReplicatesChp3-1.svg", width: 50.0%),
   caption: [     PAX6 基因在 20 次重复实验中的表达。   ]
 )
 <fig-pax6ReplicatesChp3>
@@ -18,7 +18,7 @@
 <describing-the-central-tendency-mean-and-median>
 如 #ref(<fig-pax6ReplicatesChp3>) 所示，该样本中的数据点围绕一个中心值分布，点图下方的直方图显示了每个区间中数据点的数量。另一个观察结果是，有些区间中的数据点比其他区间多。如果我们想概括所观察到的现象，可以尝试用一个典型的表达值来代表这组数据点，即一个能体现我们在点图和直方图上观察到的一般趋势的值。这个值有时被称为中心值或集中趋势，而计算这类值的方法有多种。在 #ref(<fig-pax6ReplicatesChp3>) 中，我们看到所有值都分布在 6.13（红线）附近，而这正是我们所说的这组表达值样本的均值。它可以用下面的公式 $overline(X) = sum_(i = 1)^n x_i \/ n$ 来计算，其中 $x_i$ 是某次实验的表达值，$n$ 是从这些实验中获得的表达值的个数。在 R 中，`mean()` 函数可以计算所给数值向量的均值。这被称为“样本均值”。实际上，可能的 PAX6 表达值远不止 20 个（前提是每个细胞都属于相同的细胞类型并处于相同的条件下）。如果我们有时间和经费去对所有细胞取样并测量 PAX6 的表达，我们将得到一组值，在统计学中这被称为“总体”。在我们的例子中，总体看起来就像 #ref(<fig-pax6MorereplicatesChp3>) 的左侧。我们用这 20 个数据点所做的，就是从这个总体中抽取了一个 PAX6 表达值样本，并计算了样本均值。
 
-#figure(image("../figures/pax6MorereplicatesChp3-1.png", width: 75.0%),
+#figure(image("../figures/pax6MorereplicatesChp3-1.svg", width: 75.0%),
   caption: [     在所有可用生物样本上测得的所有可能的 PAX6 基因表达值（左）。来自统计样本（即生物样本总体中的一个随机子集）的 PAX6 基因表达值（右）。   ]
 )
 <fig-pax6MorereplicatesChp3>
@@ -101,7 +101,7 @@ quantile(x)
 boxplot(x,horizontal = T)
 ```
 
-#figure(image("../figures/boxplot2Chp3-1.png", width: 50.0%),
+#figure(image("../figures/boxplot2Chp3-1.svg", width: 50.0%),
   caption: [     箱线图，显示从均值为 6、标准差为 0.7 的正态分布中抽取的一组点的第 25 百分位数、第 75 百分位数和中位数。   ]
 )
 <fig-boxplot2Chp3>
@@ -110,7 +110,7 @@ boxplot(x,horizontal = T)
 <frequently-used-statistical-distributions>
 分布具有概括其特征的参数（例如均值和方差），同时它们也是把统计实验的每种结果映射到其发生概率的函数。你会经常遇到的一种分布是正态分布或高斯分布。正态分布呈典型的“钟形曲线”，由均值和标准差刻画。服从正态分布的一组数据点大多靠近均值，但会围绕均值散布，散布程度由标准差参数控制。这意味着如果我们从正态分布中抽取数据点，更可能抽到靠近均值的数据点，偶尔抽到远离均值的数据点。事件离均值越近，其发生的概率就越高。正态分布各参数的影响可以在下图中观察到。
 
-#figure(image("../figures/normDistChp3-1.png", width: 50.0%),
+#figure(image("../figures/normDistChp3-1.svg", width: 50.0%),
   caption: [     正态分布的不同参数及其对分布形状的影响   ]
 )
 <fig-normDistChp3>
@@ -129,10 +129,12 @@ $ P \( x \) = frac(1, sigma sqrt(2 pi)) #h(0em) e^(- frac(\( x - mu \)^2, 2 sigm
 
 在下方的 #ref(<fig-zscore>) 中，我们展示了针对 $P \( X < = - 2 #h(0em) \| #h(0em) mu = 0 \, sigma = 2 \)$ 由上述计算得到的 Z 分数及相关概率。
 
-#figure(image("../figures/zscore-1.png", width: 50.0%),
+#block(breakable: false)[
+#figure(image("../figures/zscore-1.svg", width: 50.0%),
   caption: [     Z=-1 时的 Z 分数及相关概率   ]
 )
 <fig-zscore>
+]
 
 在 R 中，`*norm` 函数族（`rnorm`、`dnorm`、`qnorm` 和 `pnorm`）可用于处理正态分布，例如计算概率以及生成服从正态分布的随机数。下面我们展示其中的一些功能。
 
@@ -218,7 +220,7 @@ text(x=q[1],y=200,round(q[1],3),adj=c(1,0))
 text(x=q[2],y=200,round(q[2],3),adj=c(0,0))
 ```
 
-#figure(image("../figures/bootstrapChp3-1.png", width: 55.0%),
+#figure(image("../figures/bootstrapChp3-1.svg", width: 55.0%),
   caption: [     使用 1000 个 bootstrap 样本对样本均值进行精度估计。由 bootstrap 样本得到的置信区间用红色线条标出。   ]
 )
 <fig-bootstrapChp3>
@@ -251,7 +253,7 @@ mean(sample1)+qnorm(c(alpha/2,1-alpha/2))*sd/sqrt(n)
 
 CLT 的好处在于，只要样本量足够大，无论总体分布如何，从该总体中抽取的样本均值的分布总是服从正态分布。在 #ref(<fig-sampleMeanschp3>) 中，我们从双峰分布、指数分布和均匀分布中分别以样本量 $n = 10$、$30$ 和 $100$ 重复抽样 1000 次，得到的样本均值分布都服从正态分布。
 
-#figure(image("../figures/sampleMeanschp3-1.png", width: 55.0%),
+#figure(image("../figures/sampleMeanschp3-1.svg", width: 55.0%),
   caption: [     无论样本抽取自何种总体分布，样本均值都服从正态分布。   ]
 )
 <fig-sampleMeanschp3>
@@ -261,7 +263,7 @@ CLT 的好处在于，只要样本量足够大，无论总体分布如何，从�
 
 t 分布与标准正态分布相似，均值同样为 $0$，但其离散程度比正态分布更大，尤其是当样本量较小时；它有一个表示自由度的参数 $v$，在本例中为 $n - 1$。自由度就是数据点个数减去被估计参数的个数。这里我们从数据中估计均值，因此自由度为 $n - 1$。所得分布如 #ref(<fig-tdistChp3>) 所示。
 
-#figure(image("../figures/tdistChp3-1.png", width: 60.0%),
+#figure(image("../figures/tdistChp3-1.svg", width: 60.0%),
   caption: [     正态分布与具有不同自由度的 t 分布。随着自由度增大，t 分布越来越接近正态分布。   ]
 )
 <fig-tdistChp3>
@@ -300,7 +302,7 @@ text(x=quantile(exp.null[,1],0.95),y=200,"0.05",adj=c(1,0),col="red")
 text(x=org.diff,y=200,"org. diff.",adj=c(1,0),col="blue")
 ```
 
-#figure(image("../figures/randomTestchp3-1.png", width: 60.0%),
+#figure(image("../figures/randomTestchp3-1.svg", width: 60.0%),
   caption: [     通过随机化得到的均值差异的零分布。原始差异用蓝线标出。红线标出对应 P 值为 0.05 的值。   ]
 )
 <fig-randomTestchp3>
@@ -412,7 +414,7 @@ legend("bottomright",legend=c("q-value","FDR (BH)","Bonferroni"),
        fill=c("black","blue","red"))
 ```
 
-#figure(image("../figures/multtest-1.png", width: 60.0%),
+#figure(image("../figures/multtest-1.svg", width: 60.0%),
   caption: [     通过不同方法得到的校正后 P 值及其与原始 P 值的关系   ]
 )
 <fig-multtest>
@@ -471,7 +473,7 @@ hist(p.mod,col="cornflowerblue",border="white",main="",
 mtext(paste("signifcant tests:",sum(p.mod<0.05))  )
 ```
 
-#figure(image("../figures/modTtestChp3-1.png", width: 60.0%),
+#figure(image("../figures/modTtestChp3-1.svg", width: 60.0%),
   caption: [     由 t 检验和 moderated t 检验得到的 P 值分布   ]
 )
 <fig-modTtestChp3>
@@ -501,7 +503,7 @@ $ Y = beta_0 + beta_1 X + epsilon.alt $
 
 下面 #ref(<fig-histoneLmChp3>) 中的图展示了组蛋白修饰（组蛋白 H3 第 4 位赖氨酸的三甲基化形式，即 H3K4me3）与 100 个基因的基因表达之间的关系。蓝色直线是带有估计系数的模型（$hat(y) = hat(beta)_0 + hat(beta)_1 X$，其中 $hat(beta)_0$ 和 $hat(beta)_1$ 分别是 $beta_0$ 和 $beta_1$ 的估计值，$hat(y)$ 表示预测值）。红色线段表示每个数据点各自的误差，对应于上式中的 $epsilon.alt$。
 
-#figure(image("../figures/histoneLmChp3-1.png", width: 60.0%),
+#figure(image("../figures/histoneLmChp3-1.svg", width: 60.0%),
   caption: [     组蛋白修饰得分与基因表达之间的关系。组蛋白修饰 H3K4me3 的升高似乎与基因表达的增加相关。每个点代表一个基因   ]
 )
 <fig-histoneLmChp3>
@@ -512,7 +514,7 @@ $ Y = beta_0 + beta_1 X_1 + beta_2 X_2 + epsilon.alt $
 
 在这种情况下，我们将拟合一个平面而不是一条直线。不过，我们将在后面几节中描述的拟合过程用于我们的基因表达问题时并不会改变。我们可以再引入一种组蛋白修饰 H3K27me3。这样我们就得到一个含 2 个解释变量的线性模型，拟合出的平面将如 #ref(<fig-histoneLm2chp3>) 所示。基因表达值以位于拟合平面上方和下方的点来表示。线性回归及其利用其他分布的扩展形式（广义线性模型）是计算基因组学中统计检验的核心。我们将在 #ref(<sec-rnaseqanalysis>) 和 #ref(<sec-bsseq>) 中进一步了解回归如何用于计算基因组学的统计假设检验。
 
-#figure(image("../figures/histoneLm2chp3-1.png", width: 65.0%),
+#figure(image("../figures/histoneLm2chp3-1.svg", width: 65.0%),
   caption: [     基因表达与 H3K4me3 和 H3K27me3 组蛋白修饰的关联。   ]
 )
 <fig-histoneLm2chp3>
@@ -560,7 +562,7 @@ $ m i n sum \( y_i - \( beta_0 + beta_1 x_i \) \)^2 $
 
 这就是“梯度下降”算法的基础。借助偏导数，我们在代价函数上定义出一个“梯度”，并沿着该梯度进行多次迭代，直至收敛——也就是说，直到结果在设定的幅度标准内不再改善为止。该算法通常会收敛到最优的 $beta$ 值。在 #ref(<fig-3dcostfunc>) 中，我们展示了组蛋白修饰与基因表达数据集在不同 $beta_0$ 和 $beta_1$ 取值下的代价函数。算法会在该图上选取一个点，依据导数逐步移动，并收敛到代价函数“井”的底部。这类优化方法是我们稍后将在 #ref(<sec-unsupervisedLearning>) 和 #ref(<sec-supervisedLearning>) 中介绍的机器学习方法的核心。
 
-#figure(image("../figures/3dcostfunc-1.png", width: 55.0%),
+#figure(image("../figures/3dcostfunc-1.svg", width: 55.0%),
   caption: [     beta 值变化下线性回归的代价函数曲面。优化过程通过实施一种朝曲面最低点方向更新 beta 值的策略，试图找到该曲面中的最低点。   ]
 )
 <fig-3dcostfunc>
@@ -630,7 +632,7 @@ plot(x,y,pch=20,
 abline(mod1,col="blue")
 ```
 
-#figure(image("../figures/geneExpLinearModel-1.png", width: 60.0%),
+#figure(image("../figures/geneExpLinearModel-1.svg", width: 60.0%),
   caption: [     用线性回归建模基因表达与组蛋白修饰得分。   ]
 )
 <fig-geneExpLinearModel>
@@ -639,7 +641,7 @@ abline(mod1,col="blue")
 <how-to-estimate-the-error-of-the-coefficients>
 由于我们是用样本来估计系数的，因此这些系数并不精确；每抽取一个随机样本，它们都会有所变化。在 #ref(<fig-regCoeffRandomSamples>) 中，我们从总体中抽取多个样本并对每个样本拟合直线；每换一个样本，直线都会略有变化。我们将每个样本的数据点和拟合直线叠加绘制在一起。当我们抽取 200 个样本并对每个样本拟合直线时，各条拟合直线是可变的。而且，我们会得到 $beta$ 值的近似正态分布，它具有确定的均值和标准差，这个标准差被称为系数的标准误。
 
-#figure(image("../figures/regCoeffRandomSamples-1.png", width: 55.0%),
+#figure(image("../figures/regCoeffRandomSamples-1.svg", width: 55.0%),
   caption: [     回归系数随每个随机样本而变化。该图展示了使用数据点样本进行回归时回归系数的变异性。直方图描绘了 $b_0$ 和 $b_1$ 系数的这种变异性。   ]
 )
 <fig-regCoeffRandomSamples>
@@ -729,7 +731,7 @@ $ R^2 = 1 - frac(R S S, T S S) = frac(T S S - R S S, T S S) = 1 - frac(R S S, T 
 
 $ r_(x y) = frac(c o v \( X \, Y \), sigma_x sigma_y) = frac(sum_(i = 1)^n \( x_i - macron(x) \) \( y_i - macron(y) \), sqrt(sum_(i = 1)^n \( x_i - macron(x) \)^2 sum_(i = 1)^n \( y_i - macron(y) \)^2)) $ 在上式中，$c o v$ 是协方差；与相关系数类似，它同样是衡量两个变量共同变化程度的量。如果两个变量表现出相似的行为，它们的协方差通常为正值；如果行为相反，协方差则为负值。然而，这些取值是没有界限的。一种对协方差进行归一化的方式是将协方差除以 X 与 Y 的标准误的乘积。这样便将取值限定在 -1 和 1 之间，如前所述，这就是 Pearson 相关系数。以相似方式变化的变量对会得到正的系数，以相反方式变化的变量对会得到负的系数，而不具有线性关系的变量对的相关系数将为 $0$ 或接近 $0$。在 #ref(<fig-CorCovar>) 中，我们针对不同的散点图展示了 $R^2$、相关系数和协方差。
 
-#figure(image("../figures/CorCovar-1.png", width: 100.0%),
+#figure(image("../figures/CorCovar-1.svg", width: 100.0%),
   caption: [     不同散点图的相关系数与协方差。   ]
 )
 <fig-CorCovar>
@@ -793,7 +795,7 @@ require(mosaic)
 plotModel(mod2)
 ```
 
-#figure(image("../figures/LMcategorical-1.png", width: 50.0%),
+#figure(image("../figures/LMcategorical-1.svg", width: 50.0%),
   caption: [     以 0 和 1 编码的分类变量的线性模型。   ]
 )
 <fig-LMcategorical>

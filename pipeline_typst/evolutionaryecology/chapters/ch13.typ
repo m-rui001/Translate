@@ -1,6 +1,25 @@
 #import "../template.typ": *
 #import "../figures.typ": *
 
+// 基因型利他表：首列左对齐，数据列等宽居中；整表不可分页拆断
+#let genotype-table(rates) = block(breakable: false, above: 0.45em, below: 0.55em, {
+  set par(first-line-indent: 0pt)
+  table(
+    columns: (auto, 2.4em, 2.4em, 2.4em),
+    column-gutter: 0.9em,
+    inset: (x: 2pt, y: 3pt),
+    align: (left + horizon, center + horizon, center + horizon, center + horizon),
+    stroke: none,
+    table.hline(stroke: 0.5pt),
+    [基因型], [*AA*], [*Aa*], [*aa*],
+    table.hline(stroke: 0.5pt),
+    [频率], [$p^2$], [$2 p q$], [$q^2$],
+    [利他速率], [#rates.at(0)], [#rates.at(1)], [#rates.at(2)],
+    [$p_i$], [1], [1/2], [0],
+    table.hline(stroke: 0.5pt),
+  )
+})
+
 #chead(13, [亲缘选择])
 
 关于窝卵数、觅食和博弈论的几章很少谈到遗传学。它们使用了“表型冒险”，这是一种完全忽略遗传学来寻找进化平衡的方法（见 6.2 节）。本章讨论亲属之间的合作。在这种语境中，进化变化取决于遗传亲缘关系，我们的模型第一次需要明确处理遗传学。
@@ -83,15 +102,7 @@ $ Cov(b_i, p_i) = r(u - overline(p)) overline(b) $
 
 假设三种基因型以下列速率进行利他行为：
 
-#grid(
-  columns: (auto, auto, auto, auto), column-gutter: 1.8em, row-gutter: 0.35em,
-  align: center,
-  stroke: (x, y) => if y == 0 { (bottom: 0.5pt) } else { none },
-  [*基因型*], [*AA*], [*Aa*], [*aa*],
-  [频率], [$p^2$], [$2 p q$], [$q^2$],
-  [利他速率], [3], [2], [1],
-  [$p_i$], [1], [1/2], [0],
-)
+#genotype-table((3, 2, 1))
 
 这些数据对随机施惠者中等位基因 $A$ 的频率 $u$ 意味着什么？整个群体中 AA : Aa : aa 的比例是 $p^2 : 2 p q : q^2$。为得到施惠者中对应的比例，按利他速率加权，得到 $3 p^2 : 4 p q : q^2$。最后，用这些作为权重计算 $p_i$ 的加权平均：
 
@@ -101,19 +112,13 @@ $ u = frac(3 p^2 times 1 + 4 p q times 0.5 + q^2 times 0, 3 p^2 + 4 p q + q^2) =
 
 #exerline("13–1", [把这个公式输入 Maple，画出 $u - overline(p)$ 作为 $overline(p)$ 函数的图像。$u - overline(p)$ 总是正的、总是负的，还是有时正有时负？是否存在使 $u - overline(p) = 0$ 的点？用方程 13.4 解释你的结果。])
 
-#subhead("13.2.2", [例 2])
+#block(breakable: false, sticky: true)[
+  #subhead("13.2.2", [例 2])
 
-假设三种基因型以下列速率进行利他行为：
+  假设三种基因型以下列速率进行利他行为：
 
-#grid(
-  columns: (auto, auto, auto, auto), column-gutter: 1.8em, row-gutter: 0.35em,
-  align: center,
-  stroke: (x, y) => if y == 0 { (bottom: 0.5pt) } else { none },
-  [*基因型*], [*AA*], [*Aa*], [*aa*],
-  [频率], [$p^2$], [$2 p q$], [$q^2$],
-  [利他速率], [2], [3], [1],
-  [$p_i$], [1], [1/2], [0],
-)
+  #genotype-table((2, 3, 1))
+]
 
 那么，如果群体接近哈代–温伯格平衡（这一假设要求选择较弱），施惠者中 $A$ 的频率 $u$ 将近似为
 

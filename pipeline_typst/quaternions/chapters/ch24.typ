@@ -10,7 +10,7 @@
 设 $B$ 是判别式为 $D = disc B$ 的 $QQ$ 上四元数代数，且 $O subset.eq B$ 是一个序，其约化判别式为 $N = discrd(O)$。于是 $N = D M$，其中 $M in ZZ_(ge 1)$。
 
 *24.1.1. Gorenstein 序与 Bass 序.* 虽然艾希勒序可能不再具有其所有理想都可逆的性质，但我们仍可要求其对偶是可逆的。回忆定义 15.6.15，序的余微分是格
-$ codiff(O) = O^s h a r p $
+$ codiff(O) = O^sharp $
 它由迹配对在 $R$ 上的对偶得到。若 $codiff(O)$ 可逆，则称 $O$ 是 Gorenstein 的；等价地（推论 16.8.7），每个饱和的左或右分式 $O$-理想（即左或右序等于 $O$ 的格 $I subset.eq B$）都是可逆的。遗传序是 Gorenstein 的，因为对于遗传序，每个左或右分式 $O$-理想（不必饱和）都是可逆的。
 
 Gorenstein 性质是局部性质，因为可逆性是局部的。艾希勒序是 Gorenstein 的，但也存在不是艾希勒序的 Gorenstein 序。一个序是 Gorenstein 的，当且仅当与它相关的三元二次型是本原的，即其系数的最大公因数为 $1$；等价地，其取值生成 $ZZ$。
@@ -18,14 +18,14 @@ Gorenstein 性质是局部性质，因为可逆性是局部的。艾希勒序是
 若每个包含 $O$ 的超序 $O' supset.eq O$（包括 $O' = O$）都是 Gorenstein 的，则称 $O$ 是 Bass 序。Bass 序是 Gorenstein 的，但反之并不总成立。每个超序都是 Gorenstein 的这一事实，反映出 Bass 序具有良好的结构性质。最重要的是，一个 $ZZ_p$-序 $O$ 是 Bass 序，当且仅当它包含 $ZZ_p times ZZ_p$ 或某个二次扩张 $K supset.eq QQ_p$ 的整数环（这些序有时称为本原序；我们称其为基本序）。这个嵌入的子代数使得可以对该序进行显式计算，并在模形式的算术中有重要应用；我们将在本书最后一部分讨论这一主题。
 
 总之，有如下严格蕴含链：
-$ m a x i m a l arrow.r h e r e d i t a r y arrow.r E i c h l e r arrow.r B a s s arrow.r G o r e n s t e i n $ (24.1.2)
+$ m a xi m a l arrow.r h e r e d i t a r y arrow.r E i c h l e r arrow.r B a s s arrow.r op("Gor") e n s t e i n $ (24.1.2)
 
 对于序 $O subset.eq B$，上述每个蕴含一般都是严格的。
 
 给定一个序 $O$，定义其根理想化子为
-$ O^n a t u r a l = O_L(rad O) = O_R(rad O) 。$
-我们有 $O subset.eq O^n a t u r a l$，并且等号成立当且仅当 $O$ 是遗传序。迭代这一构造，得到一个自然附属于 $O$ 的超序列：
-$ O = O_0 subset O_1 = O^n a t u r a l subset dots subset O_s $ (24.1.3)
+$ O^natural = O_L(rad O) = O_R(rad O) 。$
+我们有 $O subset.eq O^natural$，并且等号成立当且仅当 $O$ 是遗传序。迭代这一构造，得到一个自然附属于 $O$ 的超序列：
+$ O = O_0 subset O_1 = O^natural subset dots subset O_s $ (24.1.3)
 其中 $O_s$ 是遗传序。对序的更精细分类包括对链 (24.1.3) 进行显式分解。
 
 还有最后一种序的分类方法，它很好地推广到非交换情形；这一方法归功于 Brzezinski。作为类比，我们回忆二次域中的序由导子刻画。设 $K = QQ(sqrt(d_K))$，令 $ZZ_K$ 为 $K$ 的整数环，并令 $d_K in ZZ$ 为 $ZZ_K$ 的判别式。$K$ 中的一个序 $S$ 具有形式
@@ -33,13 +33,13 @@ $ S = ZZ + f ZZ_K ，$
 其中 $f in ZZ_(ge 1)$ 是 $S$ 在其极大序中的导子，而 $S$ 的判别式为 $d = f^2 d_K$。即使在经典情形中，考察非基本判别式的二元二次型时，也会自然出现这些序。
 
 #prop("24.1.4")[
-设 $B$ 是 $QQ$ 上的四元数代数，且 $O subset.eq B$ 是一个序。则存在唯一的整数 $f(O) ge 1$ 以及 Gorenstein 序 $G o r(O)$，使得
-$ O = ZZ + f(O) G o r(O) 。$
+设 $B$ 是 $QQ$ 上的四元数代数，且 $O subset.eq B$ 是一个序。则存在唯一的整数 $f(O) ge 1$ 以及 Gorenstein 序 $op("Gor")(O)$，使得
+$ O = ZZ + f(O) op("Gor")(O) 。$
 
-两个序 $O, O'$ 同构，当且仅当 $f(O) = f(O')$ 且 $G o r(O) tilde.eq G o r(O')$。
+两个序 $O, O'$ 同构，当且仅当 $f(O) = f(O')$ 且 $op("Gor")(O) tilde.eq op("Gor")(O')$。
 ]
 
-序 $G o r(O)$ 称为 $O$ 的 Gorenstein 饱和，而我们称 $f(O)$ 为该序的 Gorenstein 导子（有时也称为 Brandt 不变量）：一个序是 Gorenstein 的，当且仅当 $f(O) = 1$。因此，这提供了大量非 Gorenstein 序。特别地，通过 Gorenstein 饱和这一操作，要分类所有序，只需分类 Gorenstein 序即可。
+序 $op("Gor")(O)$ 称为 $O$ 的 Gorenstein 饱和，而我们称 $f(O)$ 为该序的 Gorenstein 导子（有时也称为 Brandt 不变量）：一个序是 Gorenstein 的，当且仅当 $f(O) = 1$。因此，这提供了大量非 Gorenstein 序。特别地，通过 Gorenstein 饱和这一操作，要分类所有序，只需分类 Gorenstein 序即可。
 
 #rem("24.1.5")[
 驯服四元数序这片“动物园”的第一次尝试，是 Eichler [Eic36, Satz 12] 所作的；他分类了自己称为本原序（即我们所称的基本序）的序。后来 Brzezinski [Brz83a, §5] 将其推广，并澄清了某些方面 [Brz90, §1]。Lemurell [Lem2011] 对四元数序的相关事实作了很好的总结。
@@ -50,7 +50,7 @@ $ O = ZZ + f(O) G o r(O) 。$
 本节定义性质良好的 Gorenstein 序。关于 Gorenstein 环这一类的更多背景，见注 24.2.24。
 
 回忆余微分的定义（定义 15.6.15）：
-$ codiff(O) = O^s h a r p := { alpha in B : trd(alpha O) subset.eq R } subset.eq B 。$
+$ codiff(O) = O^sharp := { alpha in B : trd(alpha O) subset.eq R } subset.eq B 。$
 
 我们有 $codiff(O)$ 是一个双边饱和 $O$-理想，且 $O subset.eq codiff(O)$（引理 15.6.16），并且
 $ disc(O) = [codiff(O) : O]_R 。$
@@ -69,7 +69,7 @@ $(i)$ $O$ 是 Gorenstein 的；
 
 $(i i)$ $codiff(O)$ 作为 $O$-双模是投射的；
 
-$(i i i)$ $O^v e e = Hom_R(O, R)$ 作为 $O$-双模是投射的；以及
+$(i i i)$ $O^vee = Hom_R(O, R)$ 作为 $O$-双模是投射的；以及
 
 $(i v)$ 所有饱和的左或右分式 $O$-理想作为 $O$-理想都是可逆的。
 ]
@@ -89,18 +89,18 @@ $ nrd(codiff(O)) discrd(O) subset.eq R ，$
 ]
 
 *证明.* 参见命题 16.4.3 和 16.4.5：我们有
-$ [O : O^s h a r p]_R supset.eq N_(B|F)(O^s h a r p) = nrd(O^s h a r p)^2 ，$
-且等号成立当且仅当 $O^s h a r p$ 是局部主的。但是由引理 15.6.17，
-$ [O^s h a r p : O]_R = disc(O) = discrd(O)^2 ，$
+$ [O : O^sharp]_R supset.eq N_(B|F)(O^sharp) = nrd(O^sharp)^2 ，$
+且等号成立当且仅当 $O^sharp$ 是局部主的。但是由引理 15.6.17，
+$ [O^sharp : O]_R = disc(O) = discrd(O)^2 ，$
 合并这些等式即得结论。$square$
 
 下面的主要结果将 Gorenstein 条件与相应三元二次模的一个性质联系起来。设 $Q: M arrow.r L$ 是一个三元二次模。我们遵循 Gross–Lucianovic [GrLu2009, Propositions 6.1–6.2]，并考察奇 Clifford 双模。
 
 #prop("24.2.6")[
 左乘给出一个配对
-$ Clf^0(Q) times Clf^1(Q) arrow.r Clf^1(Q)/M tilde.eq w e d g e^3 M tensor L^v e e $
+$ Clf^0(Q) times Clf^1(Q) arrow.r Clf^1(Q)/M tilde.eq wedge^3 M tensor L^vee $
 它诱导出一个同构
-$ Hom_R(Clf^0(Q), w e d g e^3 M tensor L^v e e) arrow.r Clf^1(Q)^v e e $ (24.2.7)
+$ Hom_R(Clf^0(Q), wedge^3 M tensor L^vee) arrow.r Clf^1(Q)^vee $ (24.2.7)
 其中的同构是左 $Clf^0(Q)$-模的同构。
 ]
 
@@ -110,16 +110,16 @@ $ Hom_R(Clf^0(Q), w e d g e^3 M tensor L^v e e) arrow.r Clf^1(Q)^v e e $ (24.2.7
 若 $R$ 是 Dedekind 域，则为 $M$ 选取一个伪基后，可以写成
 $ M = a e_1 + b e_2 + c e_3 ，$
 其中 $a,b,c$ 是分式理想；不失一般性，可以取 $L = l$ 为一个分式理想。于是
-$ w e d g e^3 M = a b c(e_1 w e d g e e_2 w e d g e e_3) tilde.eq a b c $
+$ wedge^3 M = a b c(e_1 wedge e_2 wedge e_3) tilde.eq a b c $
 正是 $M$ 的 Steinitz 类，而
-$ w e d g e^3 M tensor L^v e e tilde.eq a b c l^(-1) $
+$ wedge^3 M tensor L^vee tilde.eq a b c l^(-1) $
 如 (22.5.10) 中所示。限制在这一情形仍然很有说明性。
 ]
 
 *证明.* 根据 Clifford 代数的构造，作为 $R$-模，我们有
-$ Clf^1(Q) tilde.eq M d i r e c t s u m w e d g e^3 M tensor L^v e e ，$
+$ Clf^1(Q) tilde.eq M plus.o.big wedge^3 M tensor L^vee ，$
 所以
-$ Clf^1(Q)/M tilde.eq w e d g e^3 M tensor L^v e e 。$
+$ Clf^1(Q)/M tilde.eq wedge^3 M tensor L^vee 。$
 $Clf(Q)$ 中的乘法诱导出一个配对，并且由 $Clf(Q)$ 中乘法的结合律，该配对诱导出一个 $Clf^0(Q)$-双模同态。为证明这个配对诱导出同构，我们可以在局部进行论证，并设 $M tilde.eq R^3$，其基为 $e_1,e_2,e_3$，且 $L tilde.eq R$；此时二次型为
 $ Q(x, y, z) = a x^2 + b y^2 + c z^2 + u y z + v x z + w x y 。$
 
@@ -147,7 +147,7 @@ $O$ 是 Gorenstein 的，当且仅当其相关的三元二次模 $Q = psi_O$ 是
 ]
 
 *证明.* 该陈述是局部的，因此可以设 $R$ 是极大理想为 $p$ 的局部整环，并且 $M tilde.eq R^3$、$L tilde.eq R$，从而
-$ w e d g e^3 M tensor L^v e e tilde.eq R 。$
+$ wedge^3 M tensor L^vee tilde.eq R 。$
 令 $J = Clf^1(Q)$ 为奇 Clifford 双模，并将其视为左 $O$-模。由命题 24.2.6（具体地说，由 (24.2.7)），我们有作为左 $O$-模的同构
 $ Clf^1(Q) tilde.eq Hom_R(O, R) 。$
 由命题 24.2.3 和 24.2.4（或者在右侧重复同样的论证），我们希望证明 $J$ 是主模。
@@ -172,7 +172,7 @@ $
 #cor("24.2.11")[设 $R$ 为戴德金整环。以下两类对象之间的对应：
 非退化本原三元二次模（按扭曲相似分类）与 $R$ 上的 Gorenstein 四元数序（按同构分类），
 $
-Q mapsto Cl_f^0(Q), quad O mapsto nrd^s h a r p(O),
+Q mapsto Cl_f^0(Q), quad O mapsto nrd^sharp(O),
 $
 给出互逆的、保持判别式的双射，并且关于 $R$ 也是函子性的。]
 
@@ -184,36 +184,36 @@ $
 
 因此，非 Gorenstein 序比比皆是：事实上，任何与非本原形式对应的序都可以。更一般地，我们如下构造一个规范关联的 Gorenstein 序，使给定序包含在其中。
 
-#prop("24.2.15")[存在唯一的理想 $f(O) subset.eq R$ 和唯一的 Gorenstein 序 $G o r(O) subset.eq B$，使得
+#prop("24.2.15")[存在唯一的理想 $f(O) subset.eq R$ 和唯一的 Gorenstein 序 $op("Gor")(O) subset.eq B$，使得
 $
-O = R + f(O) G o r(O).
+O = R + f(O) op("Gor")(O).
 $]
 
 事实上，
 $
-f(O) = discrd(O) nrd(O^s h a r p), quad
-G o r(O) = R + nrd(O^s h a r p)^(-1) O^s h a r p O^s h a r p.
+f(O) = discrd(O) nrd(O^sharp), quad
+op("Gor")(O) = R + nrd(O^sharp)^(-1) O^sharp O^sharp.
 $
 
-*24.2.16.* 式中的 $f(O)$ 称为导子，$G o r(O)$ 称为 $O$ 的 Gorenstein 饱和。
+*24.2.16.* 式中的 $f(O)$ 称为导子，$op("Gor")(O)$ 称为 $O$ 的 Gorenstein 饱和。
 
-#defn("24.2.17")[(24.2.16) 中的 $f(O) subset.eq R$ 称为导子，$G o r(O)$ 称为 $O$ 的 Gorenstein 饱和。]
+#defn("24.2.17")[(24.2.16) 中的 $f(O) subset.eq R$ 称为导子，$op("Gor")(O)$ 称为 $O$ 的 Gorenstein 饱和。]
 
-#rem("24.2.18")[Brzezinski [Brz83a] 用 $b(O)$ 代替 $f(O)$，并称之为勃兰特不变量。其他作者将 $G o r(O)$ 称为 Gorenstein 闭包，但这个术语可能会造成混淆：$G o r(O)$ 不一定是包含 $O$ 的最小 Gorenstein 序（见习题 24.11）。]
+#rem("24.2.18")[Brzezinski [Brz83a] 用 $b(O)$ 代替 $f(O)$，并称之为勃兰特不变量。其他作者将 $op("Gor")(O)$ 称为 Gorenstein 闭包，但这个术语可能会造成混淆：$op("Gor")(O)$ 不一定是包含 $O$ 的最小 Gorenstein 序（见习题 24.11）。]
 
-*24.2.19.* 设三元二次模 $Q: M to L$ 对应于一个四元数 $R$-序 $O$。对于非零理想 $a subset.eq R$，定义 $Q(a): M to a^(-1)L$ 为同一个 $Q$，但将其值视为取在 $a^(-1) s u p e r s e t e q L$ 中。我们断言，对所有 $R$-理想 $a$，在对应关系下有
+*24.2.19.* 设三元二次模 $Q: M to L$ 对应于一个四元数 $R$-序 $O$。对于非零理想 $a subset.eq R$，定义 $Q(a): M to a^(-1)L$ 为同一个 $Q$，但将其值视为取在 $a^(-1) supset e q L$ 中。我们断言，对所有 $R$-理想 $a$，在对应关系下有
 $
-Q(a): M to a^(-1)L quad l o n g a r r o w quad O(a) := R + a O.
+Q(a): M to a^(-1)L quad l o n g arrow.r quad O(a) := R + a O.
 $ (24.2.20)
 
 由偶克利福德代数的构造（22.2.3）可直接看出 $Cl_f^0(Q[a]) = R + a O$；例 22.3.24 中的描述（22.3.25）也能看出这一点。反过来，有
 $
-nrd^s h a r p(O(a)): (O(a)^s h a r p)^0 = a^(-1)(O^s h a r p)^0
+nrd^sharp(O(a)): (O(a)^sharp)^0 = a^(-1)(O^sharp)^0
   to discrd(O(a))^(-1) = a^(-3) discrd(O)^(-1),
 $
 现在再用 $a$ 扭曲，得到
 $
-a tensor nrd(O(a)^s h a r p): (O^s h a r p)^0 to a^(-1) discrd(O)^(-1).
+a tensor nrd(O(a)^sharp): (O^sharp)^0 to a^(-1) discrd(O)^(-1).
 $ (24.2.21)
 
 *证明命题 24.2.15.* 我们借助三元二次模进行论证：证明的要点是将可能非本原的形式替换成本原形式，依据的是定理 24.2.10。
@@ -222,27 +222,27 @@ $ (24.2.21)
 $
 f = f(O) := n l^(-1) subset.eq R.
 $
-令 $G o r(Q) = Q(f): M to n$，即通过限制陪域得到的本原三元二次模。由定理 24.2.10，$Cl_f^0(G o r(Q))$ 是 Gorenstein 序，并且由 (24.2.20) 得
+令 $op("Gor")(Q) = Q(f): M to n$，即通过限制陪域得到的本原三元二次模。由定理 24.2.10，$Cl_f^0(op("Gor")(Q))$ 是 Gorenstein 序，并且由 (24.2.20) 得
 $
-Cl_f^0(Q) = R + f(O) Cl_f^0(G o r(Q)).
+Cl_f^0(Q) = R + f(O) Cl_f^0(op("Gor")(Q)).
 $
-因此令 $G o r(O) := Cl_f^0(G o r(Q))$。唯一性直接由 (24.2.20) 得出：若 $O = R + a O'$ 且 $O'$ 是 Gorenstein 的，则 $Q(a^(-1)): M to a l$ 是本原的，并且 $Q(M) = n = a l$，故 $a = f(O)$，且 $O' = Cl_f^0(Q(a)) = G o r(O)$。
+因此令 $op("Gor")(O) := Cl_f^0(op("Gor")(Q))$。唯一性直接由 (24.2.20) 得出：若 $O = R + a O'$ 且 $O'$ 是 Gorenstein 的，则 $Q(a^(-1)): M to a l$ 是本原的，并且 $Q(M) = n = a l$，故 $a = f(O)$，且 $O' = Cl_f^0(Q(a)) = op("Gor")(O)$。
 
 为了证明其余结论，回顾推论 22.4.15，可得在所有情形下
 $
-O = R + discrd(O) O^s h a r p O^s h a r p.
+O = R + discrd(O) O^sharp O^sharp.
 $
 而 (24.2.21) 中
 $
-nrd(O(f^(-1))^s h a r p) tensor f^(-1): (O^s h a r p)^0 to f discrd(O)^(-1)
+nrd(O(f^(-1))^sharp) tensor f^(-1): (O^sharp)^0 to f discrd(O)^(-1)
 $
 的本原性等价于
 $
-nrd((O^s h a r p)^0) = f discrd(O)^(-1),
+nrd((O^sharp)^0) = f discrd(O)^(-1),
 $
-亦即 $f = discrd(O) nrd((O^s h a r p)^0)$。最后，$nrd(O^s h a r p) = nrd((O^s h a r p)^0)$ 由习题 22.10 证明。□
+亦即 $f = discrd(O) nrd((O^sharp)^0)$。最后，$nrd(O^sharp) = nrd((O^sharp)^0)$ 由习题 22.10 证明。□
 
-#lem("24.2.22")[设 $O' subset.eq B$ 是一个 $R$-序。那么，$O cong O'$ 作为 $R$-序，当且仅当 $G o r(O) cong G o r(O')$ 且 $f(O) = f(O')$。]
+#lem("24.2.22")[设 $O' subset.eq B$ 是一个 $R$-序。那么，$O cong O'$ 作为 $R$-序，当且仅当 $op("Gor")(O) cong op("Gor")(O')$ 且 $f(O) = f(O')$。]
 
 *证明.* 由命题 24.2.15 中的唯一性断言立即可得。□
 
@@ -269,10 +269,10 @@ Bass 的上述论文 [Bas63] 还促成了以他命名的一类序的研究，这
 #defn("24.3.2")[令 $J := rad O$。定义艾希勒符号如下：
 $
 (O | frak(p)) := cases(
-  a s t & "若 O / J 是四元数代数；",
-  1 & "若 O / J equiv k times k，此时称 O 为剩余分裂；",
-  0 & "若 O / J equiv k，此时称 O 为剩余分歧；",
-  -1 & "若 O / J 是 k 的可分二次域扩张，此时称 O 为剩余惰性。"
+  ast & "若 " O \/ J " 是四元数代数；",
+  1 & "若 " O \/ J tilde.eq k times k "，此时称 " O " 为剩余分裂；",
+  0 & "若 " O \/ J tilde.eq k "，此时称 " O " 为剩余分歧；",
+  -1 & "若 " O \/ J " 是 " k " 的可分二次域扩张，此时称 " O " 为剩余惰性。"
 )
 $
 为了排版方便，我们也将它写作 $(O | frak(p))$。艾希勒符号与其他类似二次符号的相似性是有意为之：由于符号的参数不同，不应将它与其他符号混淆。如果读者觉得这种符号复用令人不快，也可以使用符号 $epsilon_p(O)$。]
@@ -289,13 +289,13 @@ $ (24.3.4)
 
 设 $k$ 有限。对 $a in R$，定义广义克罗内克符号 $(a | frak(p))$：若 $F[x]/(x^2-a)$ 分歧、分裂（同构于 $F times F$）或惰性，则其值分别为 $0$、$1$、$-1$。若 $char k neq 2$，则它就是勒让德符号。于是有如下刻画（习题 24.4）：
 
-(a) $(O | frak(p)) = a s t$，当且仅当 $Delta(alpha) / frak(p)$ 对 $alpha in O$ 取遍 $-1, 0, 1$。
+(a) $(O | frak(p)) = ast$，当且仅当 $Delta(alpha) / frak(p)$ 对 $alpha in O$ 取遍 $-1, 0, 1$。
 
 (b) $(O | frak(p)) = epsilon$，当且仅当 $Delta(alpha) / frak(p)$ 对 $alpha in O$ 取值集合 $\{0, epsilon\}$。
 
 我们现在依次考察艾希勒符号的各种可能取值。
 
-*24.3.5.* 由维数考虑，$(O | p) = s t a r$ 当且仅当 $op("rad")(O) = p O$。若进一步 $\#k < infinity$，则 $(O | p) = s t a r$ 当且仅当 $O tilde.eq op("Mat")_2(R)$，因为此时 $k$ 上唯一的四元数代数是 $op("Mat")_2(k)$，而利用亨泽尔引理可以提升矩阵单位。
+*24.3.5.* 由维数考虑，$(O | p) = star$ 当且仅当 $op("rad")(O) = p O$。若进一步 $\#k < infinity$，则 $(O | p) = star$ 当且仅当 $O tilde.eq op("Mat")_2(R)$，因为此时 $k$ 上唯一的四元数代数是 $op("Mat")_2(k)$，而利用亨泽尔引理可以提升矩阵单位。
 
 引理 24.3.6。序 $O$ 是艾希勒序，当且仅当 $O$ 是极大序或剩余分裂。
 
@@ -303,7 +303,7 @@ $ (24.3.4)
 
 再给出另一种证明，权作消遣。我们有分解 $O = I_1 plus I_2 = O e_1 plus O e_2$。因此 $O = O_L(I_1) sect O_L(I_2)$。将标量扩张到 $F$，得到 $B = (I_1)_F plus (I_2)_F$；于是由维数可知 $(I_1)_F tilde.eq (I_2)_F tilde.eq F^2$，即 $B$ 的简单模，并且每个 $I_i$ 都同构于 $F^2$ 中的一个 $R$-格 $M_i$。因此 $O_L(I_i) tilde.eq op("End")_F(M_i) tilde.eq op("Mat")_2(R)$，且每个 $O_L(I_i)$ 都是极大序，所以 $O$ 是两个极大序的交。□
 
-*24.3.7.* Pizer [Piz76b] 研究了 $Q_p$ 上分歧四元数代数 $B$ 中的剩余惯性序，并作如下描述。令 $K = Q_(p^2)$ 为 $Q_p$ 的非分歧扩张，则 $K h o o k a r r o w.r B$。考虑左正则表示 $B arrow.r op("Mat")_2(K)$；其像为
+*24.3.7.* Pizer [Piz76b] 研究了 $Q_p$ 上分歧四元数代数 $B$ 中的剩余惯性序，并作如下描述。令 $K = Q_(p^2)$ 为 $Q_p$ 的非分歧扩张，则 $K arrow.r.hook.r B$。考虑左正则表示 $B arrow.r op("Mat")_2(K)$；其像为
 
 #eqn("24.3.8")[$mat(z, w; p overline(w), overline(z)), quad z, w in K$]
 
@@ -315,11 +315,11 @@ Pizer 对剩余惯性序进行了明确且算法化的研究 [Piz80a]，并将�
 
 *24.3.9.* 我们还可以从相伴三元二次型 $Q$ 的约化来解释艾希勒符号。
 
-我们有 $(O | p) = s t a r$ 当且仅当 $Q mod p$ 非退化，从而定义 $k$ 上的光滑二次曲线。
+我们有 $(O | p) = star$ 当且仅当 $Q mod p$ 非退化，从而定义 $k$ 上的光滑二次曲线。
 
 若 $(O | p) = 1$，则由引理 24.3.6，$O$ 是艾希勒序，而由 23.4.12，$Q mod p tilde.eq Q(x, y) = x y$，它是秩为 2 的退化二次型，截出 $k$ 上两条相交直线；反过来也成立。
 
-假设 $(O | p) = -1$。令 $i in O$ 生成二次扩张 $e l l = O / op("rad")(O)$，令 $K = F(i)$，并令 $S$ 为 $K$ 中 $R$ 的整闭包。那么 $K$ 是 $F$ 上的非分歧扩张，且 $p S$ 是 $S$ 的极大理想。现在，$S$-序 $O_S := O tensor_R S$ 满足 $O_S / op("rad")(O_S) tilde.eq e l l times e l l$，且 $(O_S | p S) = 1$。因此，$Q mod p$ 在 $e l l$ 上是秩为 2 的退化二次型，在 $k$ 上也如此；又因为我们不在前一种情形中，它由不可约二次多项式定义（即从 $e l l$ 到 $k$ 的范数型）。因此，$Q mod p$ 截出两条由 $e l l$ 定义、且在 $op("Gal")(e l l | k)$ 作用下互为共轭的直线。特别地，剩余惯性序是 Gorenstein 序。
+假设 $(O | p) = -1$。令 $i in O$ 生成二次扩张 $ell = O / op("rad")(O)$，令 $K = F(i)$，并令 $S$ 为 $K$ 中 $R$ 的整闭包。那么 $K$ 是 $F$ 上的非分歧扩张，且 $p S$ 是 $S$ 的极大理想。现在，$S$-序 $O_S := O tensor_R S$ 满足 $O_S / op("rad")(O_S) tilde.eq ell times ell$，且 $(O_S | p S) = 1$。因此，$Q mod p$ 在 $ell$ 上是秩为 2 的退化二次型，在 $k$ 上也如此；又因为我们不在前一种情形中，它由不可约二次多项式定义（即从 $ell$ 到 $k$ 的范数型）。因此，$Q mod p$ 截出两条由 $ell$ 定义、且在 $op("Gal")(ell | k)$ 作用下互为共轭的直线。特别地，剩余惯性序是 Gorenstein 序。
 
 剩下的可能性只有 $Q mod p$ 恒为零，或秩为 1（由一个线性因子的平方定义）；相应地，它们截出整个射影平面或一条重直线。这些情形对应于 $(O | p) = 0$。
 
@@ -331,17 +331,17 @@ $ Q(x, y, z) = pi^e x^2 + op("Nm")_(K | F)(z + y i) $
 
 剩余分歧序不具有如此简单的分类；我们将在接下来的几节中进一步研究它们。
 
-注 24.3.11。令 $R$ 为离散赋值环，令 $O$ 为 Gorenstein $R$-序，并令 $Q$ 为一个代表与 $O$ 相伴相似类的 $R$ 上三元二次型。那么 $Q$ 是本原的，因此定义了 $F = F r a c R$ 上二次曲线 $C subset.eq P^2$ 的一个整模型。根据判别式，该二次曲线具有良好约化，当且仅当 $O$ 是极大序。此外，我们通过直接计算看到，这条二次曲线具有最简单类型的坏约化——正则，且在 $k$ 上恰有一个节点——当且仅当 $O$ 是遗传序。这并非巧合：事实上，$C$ 正规当且仅当 $C$ 是 Bass。关于二次曲线整模型与四元数序之间关系的更多内容，参见 Brzezinski [Brz80]；其后续工作 [Brz85] 则表明，以遗传序为终点的递增 Bass 序列对应于一系列初等爆破变换。
+注 24.3.11。令 $R$ 为离散赋值环，令 $O$ 为 Gorenstein $R$-序，并令 $Q$ 为一个代表与 $O$ 相伴相似类的 $R$ 上三元二次型。那么 $Q$ 是本原的，因此定义了 $F = Frac R$ 上二次曲线 $C subset.eq P^2$ 的一个整模型。根据判别式，该二次曲线具有良好约化，当且仅当 $O$ 是极大序。此外，我们通过直接计算看到，这条二次曲线具有最简单类型的坏约化——正则，且在 $k$ 上恰有一个节点——当且仅当 $O$ 是遗传序。这并非巧合：事实上，$C$ 正规当且仅当 $C$ 是 Bass。关于二次曲线整模型与四元数序之间关系的更多内容，参见 Brzezinski [Brz80]；其后续工作 [Brz85] 则表明，以遗传序为终点的递增 Bass 序列对应于一系列初等爆破变换。
 
 研究艾希勒符号的另一个动机是它控制单位群的结构，如下所示。
 
 引理 24.3.12。令 $\#k = q$。则 $1 + p O subset.eq O^times$，并且
 
-$ [O^times : 1 + p O] = cases( q (q^2 - 1)(q^2 - q) & "if " (O | p) = s t a r, (q - 1)^2 q^2 & "if " (O | p) = 1, q^2 (q^2 - 1) & "if " (O | p) = -1, (q - 1) q^3 & "if " (O | p) = 0 ) $
+$ [O^times : 1 + p O] = cases( q (q^2 - 1)(q^2 - q) & "if " (O | p) = star, (q - 1)^2 q^2 & "if " (O | p) = 1, q^2 (q^2 - 1) & "if " (O | p) = -1, (q - 1) q^3 & "if " (O | p) = 0 ) $
 
 *证明.* 由于 $J subset.eq p O$，若 $mu in 1 + p O$，则 $mu - 1$ 是拓扑幂零元，故 $mu in O^times$。
 
-现在计算这些指数。若 $(O | p) = s t a r$，则我们要计算 $\#{op("GL")_2(k)} = (q^2 - 1)(q^2 - q)$。若 $(O | p) = 1$，则 $O / J tilde.eq k times k$ 且 $dim_k J / p O = 2$，所以指数为 $(q - 1)^2 q^2$。类似地，若 $(O | p) = -1$，则得到 $(q^2 - 1) q^2$。若 $(O | p) = 0$，则 $O / J tilde.eq k$，所以指数为 $(q - 1) q^3$。□
+现在计算这些指数。若 $(O | p) = star$，则我们要计算 $\#{op("GL")_2(k)} = (q^2 - 1)(q^2 - q)$。若 $(O | p) = 1$，则 $O / J tilde.eq k times k$ 且 $dim_k J / p O = 2$，所以指数为 $(q - 1)^2 q^2$。类似地，若 $(O | p) = -1$，则得到 $(q^2 - 1) q^2$。若 $(O | p) = 0$，则 $O / J tilde.eq k$，所以指数为 $(q - 1) q^3$。□
 
 我们以一个整体定义结束本节，因此现在恢复设定：$R$ 是戴德金整环。
 
@@ -351,7 +351,7 @@ $ (O / p) := (O_p / p R_p) $
 
 即完备化 $O_p$ 的艾希勒符号。
 
-若对所有素理想 $p$ 都有 $(O / p) in {s t a r, -1}$，则称 $O$ 是局部剩余惯性序。
+若对所有素理想 $p$ 都有 $(O / p) in {star, -1}$，则称 $O$ 是局部剩余惯性序。
 
 类似定义的局部剩余分裂序已有名称：它们就是非极大的艾希勒序。
 
@@ -363,27 +363,27 @@ $ (O / p) := (O_p / p R_p) $
 
 定义 24.4.1。$O$ 的根理想化子为
 
-$ O^n a t u r a l := O_L(op("rad")(O)) sect O_R(op("rad")(O)) $
+$ O^natural := O_L(op("rad")(O)) sect O_R(op("rad")(O)) $
 
-*24.4.2.* 由习题 20.2，$O_L(op("rad")(O)) = O_R(op("rad")(O)) = O^n a t u r a l$，所以这个对称定义可以用交集中的任意一个序来替代。
+*24.4.2.* 由习题 20.2，$O_L(op("rad")(O)) = O_R(op("rad")(O)) = O^natural$，所以这个对称定义可以用交集中的任意一个序来替代。
 
-*24.4.3.* 回忆一下我们研究极值序的动机 21.2.1：$O^n a t u r a l$ 根覆盖 $O$，且由命题 21.2.3，$O^n a t u r a l = O$ 当且仅当 $O$ 是极值序。由定理 21.5.1，$O$ 是极值序当且仅当 $O$ 是遗传序。反复应用这一过程，可得到一条典范关联的序链
+*24.4.3.* 回忆一下我们研究极值序的动机 21.2.1：$O^natural$ 根覆盖 $O$，且由命题 21.2.3，$O^natural = O$ 当且仅当 $O$ 是极值序。由定理 21.5.1，$O$ 是极值序当且仅当 $O$ 是遗传序。反复应用这一过程，可得到一条典范关联的序链
 
-#eqn("24.4.4")[$O = O_0 s u b s e t n e q O_1 = O^n a t u r a l s u b s e t n e q dot dot dot s u b s e t n e q O_r$]
+#eqn("24.4.4")[$O = O_0 subset.neq O_1 = O^natural subset.neq dot dot dot subset.neq O_r$]
 
 其终点 $O_r$ 是遗传序。（由 23.3.1 和命题 23.4.3(iv)，$O_r$ 要么是极大序，要么恰包含于两个可能的极大序中。）我们称 $O_r$ 为 $O$ 的遗传闭包。
 
-*24.4.5.* 假设 $(O | p) = 1$，即 $O$ 是艾希勒序（引理 24.3.6）。再假设 $O$ 的层为 $p^e$。由 (23.4.18)，$O^n a t u r a l$ 是层为 $p^(e - 2)$ 的艾希勒序——由推论 23.4.10 可知，它必然是某个层的艾希勒序。因此，链 (24.4.4) 的长度为 $floor(e / 2)$，且
+*24.4.5.* 假设 $(O | p) = 1$，即 $O$ 是艾希勒序（引理 24.3.6）。再假设 $O$ 的层为 $p^e$。由 (23.4.18)，$O^natural$ 是层为 $p^(e - 2)$ 的艾希勒序——由推论 23.4.10 可知，它必然是某个层的艾希勒序。因此，链 (24.4.4) 的长度为 $floor(e / 2)$，且
 
 $ dim_k(O_i / O_(i + 1)) = 2 $
 
-在布吕阿–蒂茨树上，艾希勒序对应于长度为 $e$ 的路径（见 23.5.16），而 $O^n a t u r a l$ 是删去两端顶点后得到的长度为 $e - 2$ 的路径。（如果需要，可以通过在每一步之间插入一个额外的艾希勒序来细化这条链。）
+在布吕阿–蒂茨树上，艾希勒序对应于长度为 $e$ 的路径（见 23.5.16），而 $O^natural$ 是删去两端顶点后得到的长度为 $e - 2$ 的路径。（如果需要，可以通过在每一步之间插入一个额外的艾希勒序来细化这条链。）
 
-*24.4.6.* 若 $O = R + p O'$，其中 $O'$ 是一个序，则由习题 24.5，$O^n a t u r a l = O'$。
+*24.4.6.* 若 $O = R + p O'$，其中 $O'$ 是一个序，则由习题 24.5，$O^natural = O'$。
 
-一般地，写成 $O = R + p^f G o r(O)$，其中 $p^f = f(O)$ 是 $O$ 的 Gorenstein 导子，而 $G o r(O)$ 是命题 24.2.15 中的 Gorenstein 饱和。那么根理想化子的链始于
+一般地，写成 $O = R + p^f op("Gor")(O)$，其中 $p^f = f(O)$ 是 $O$ 的 Gorenstein 导子，而 $op("Gor")(O)$ 是命题 24.2.15 中的 Gorenstein 饱和。那么根理想化子的链始于
 
-$ O s u b s e t n e q O_1 = R + p^(f - 1) G o r(O) s u b s e t n e q dot dot dot s u b s e t n e q O_f = G o r(O) $
+$ O subset.neq O_1 = R + p^(f - 1) op("Gor")(O) subset.neq dot dot dot subset.neq O_f = op("Gor")(O) $
 
 对每个 $i$，都有 $dim_k(O_i / O_(i + 1)) = 3$。
 
@@ -391,33 +391,33 @@ $ O s u b s e t n e q O_1 = R + p^(f - 1) G o r(O) s u b s e t n e q dot dot dot
 
 #prop("24.4.7")[令 $O$ 为剩余惯性 $R$-序。则有以下结论。
 
-(a) $op("rad")(O^n a t u r a l) sect O = op("rad")(O) = p O^n a t u r a l$。
+(a) $op("rad")(O^natural) sect O = op("rad")(O) = p O^natural$。
 
-(b) 假设 $O$ 不是极大序。那么 $O^n a t u r a l$ 是 $O$ 的唯一极小上序。此外，$O^n a t u r a l$ 是剩余惯性序，且 $[O^n a t u r a l : O]_R = p^2$。]
+(b) 假设 $O$ 不是极大序。那么 $O^natural$ 是 $O$ 的唯一极小上序。此外，$O^natural$ 是剩余惯性序，且 $[O^natural : O]_R = p^2$。]
 
-*证明.* 我们先证明 (a) 的第一部分，即 $op("rad")(O^n a t u r a l) sect O = op("rad")(O)$。如 21.2.1 所述，$O^n a t u r a l$ 是根覆盖，因此 $op("rad")(O) subset.eq op("rad")(O^n a t u r a l) sect O$。但如引理 21.2.4 的证明中所论证的，$op("rad")(O^n a t u r a l)$ 作为一个 $O'$-理想是拓扑幂零的，且当 $r$ 足够大时 $p^r O' subset.eq p O$，所以 $op("rad")(O^n a t u r a l) sect O$ 作为一个 $O$-理想是拓扑幂零的，从而 $op("rad")(O^n a t u r a l) sect O subset.eq op("rad")(O)$。
+*证明.* 我们先证明 (a) 的第一部分，即 $op("rad")(O^natural) sect O = op("rad")(O)$。如 21.2.1 所述，$O^natural$ 是根覆盖，因此 $op("rad")(O) subset.eq op("rad")(O^natural) sect O$。但如引理 21.2.4 的证明中所论证的，$op("rad")(O^natural)$ 作为一个 $O'$-理想是拓扑幂零的，且当 $r$ 足够大时 $p^r O' subset.eq p O$，所以 $op("rad")(O^natural) sect O$ 作为一个 $O$-理想是拓扑幂零的，从而 $op("rad")(O^natural) sect O subset.eq op("rad")(O)$。
 
 因此我们得到一个映射
 
-#eqn("24.4.8")[$O / op("rad")(O) arrow.r O^n a t u r a l / op("rad")(O^n a t u r a l)$]
+#eqn("24.4.8")[$O / op("rad")(O) arrow.r O^natural / op("rad")(O^natural)$]
 
-由于 $O / op("rad")(O)$ 是二次域，我们必须有 $(O^n a t u r a l | p) = s t a r, -1$；也就是说，$O^n a t u r a l$ 要么是极大序，要么是剩余惯性序——后一种情况下，(24.4.8) 是同构。
+由于 $O / op("rad")(O)$ 是二次域，我们必须有 $(O^natural | p) = star, -1$；也就是说，$O^natural$ 要么是极大序，要么是剩余惯性序——后一种情况下，(24.4.8) 是同构。
 
-令 $i in O$ 生成 $e l l = O / op("rad")(O)$ 作为 $k$ 的二次扩张。令 $K = F(i)$，并令 $S$ 为 $K$ 中 $R$ 的整闭包。那么 $K$ 是 $F$ 上（可分且）非分歧的。我们断言 $O_S = O tensor_R S$ 是剩余分裂的。事实上，有一个 $k$-代数同构
+令 $i in O$ 生成 $ell = O / op("rad")(O)$ 作为 $k$ 的二次扩张。令 $K = F(i)$，并令 $S$ 为 $K$ 中 $R$ 的整闭包。那么 $K$ 是 $F$ 上（可分且）非分歧的。我们断言 $O_S = O tensor_R S$ 是剩余分裂的。事实上，有一个 $k$-代数同构
 
-$ (O / p O) tensor_k e l l tilde.eq O_S / p O_S $
+$ (O / p O) tensor_k ell tilde.eq O_S / p O_S $
 
-又由于 $e l l$ 在 $k$ 上可分，有（习题 7.19）如下识别：
+又由于 $ell$ 在 $k$ 上可分，有（习题 7.19）如下识别：
 
-$ op("rad")((O / p O) tensor_k e l l) = op("rad")(O / p) tensor e l l $
+$ op("rad")((O / p O) tensor_k ell) = op("rad")(O / p) tensor ell $
 
 从而 $(op("rad")(O))_S = op("rad")(O_S)$，并且
 
-$ (O / op("rad")(O)) tensor_k e l l tilde.eq O_S / op("rad")(O_S) $
+$ (O / op("rad")(O)) tensor_k ell tilde.eq O_S / op("rad")(O_S) $
 
-但 $O / op("rad")(O) = e l l$，且 $e l l tensor_k e l l tilde.eq e l l times e l l$。这说明 $(O_S | p S) = 1$。
+但 $O / op("rad")(O) = ell$，且 $ell tensor_k ell tilde.eq ell times ell$。这说明 $(O_S | p S) = 1$。
 
-最后，由 (23.4.18)，(a) 中的 $op("rad")(O^n a t u r a l) sect O = p O^n a t u r a l$ 以及 (b) 中的 $[O^n a t u r a l : O]_R = p^2$ 对 $O_S$ 成立，因此对 $O$ 也成立。由命题 24.4.12 得到极小性。□
+最后，由 (23.4.18)，(a) 中的 $op("rad")(O^natural) sect O = p O^natural$ 以及 (b) 中的 $[O^natural : O]_R = p^2$ 对 $O_S$ 成立，因此对 $O$ 也成立。由命题 24.4.12 得到极小性。□
 
 *24.4.9.* 作为命题 24.4.7 的推论，若 $O$ 是一个约化不分裂的 $R$-序，且
 $op("discd")(O) = p^e$，则根理想正规化链
@@ -430,41 +430,41 @@ $B tilde.eq Mat_2(F)$，而 $e$ 为奇数当且仅当 $B$ 是除代数。
 
 #defn("24.4.10")[设 $I' subset.eq I$ 是 $B$ 中的左分式 $O$-理想。若对于每个左 $O$-模同态 $phi: I' arrow.r I$，都有 $phi(I') subset.eq I'$，则称 $I'$ 在 $I$ 中是（左）超特征的。]
 
-#lem("24.4.11")[映射 $O' arrow.r I' = (O')^s h a r p$ 给出了从包含 $O$ 的 $R$-上序 $O' supset.eq O$ 的集合到包含于 $O^s h a r p$ 中的右超特征 $R$-子格的集合之间的一个反包含双射。]
+#lem("24.4.11")[映射 $O' arrow.r I' = (O')^sharp$ 给出了从包含 $O$ 的 $R$-上序 $O' supset.eq O$ 的集合到包含于 $O^sharp$ 中的右超特征 $R$-子格的集合之间的一个反包含双射。]
 
 *证明.* 反包含性由引理 15.6.2(a) 得到。由引理 17.3.3 的证明，我们有一个自然同构
 $Hom_O(I', I) tilde.eq (I : I')_R$，它由右乘法给出。
 
-首先证明，若 $O' supset.eq O$，则 $(O')^s h a r p subset.eq O^s h a r p$ 是右超特征的；因此我们验证
-$(O^s h a r p : (O')^s h a r p)_R subset.eq (O')^s h a r p$。若 $(O')^s h a r p alpha subset.eq O^s h a r p$，则
+首先证明，若 $O' supset.eq O$，则 $(O')^sharp subset.eq O^sharp$ 是右超特征的；因此我们验证
+$(O^sharp : (O')^sharp)_R subset.eq (O')^sharp$。若 $(O')^sharp alpha subset.eq O^sharp$，则
 $
-((O')^s h a r p alpha)^s h a r p = alpha^(-1) O' supset.eq (O^s h a r p)^s h a r p = O
+((O')^sharp alpha)^sharp = alpha^(-1) O' supset.eq (O^sharp)^sharp = O
 $
 所以 $alpha O subset.eq O'$，从而
-$alpha = alpha dot 1 in O' = O_R((O')^s h a r p)$。
+$alpha = alpha dot 1 in O' = O_R((O')^sharp)$。
 
-反过来，给定 $I' subset.eq O^s h a r p$ 为超特征的格，有
-$alpha in (I')^s h a r p$
+反过来，给定 $I' subset.eq O^sharp$ 为超特征的格，有
+$alpha in (I')^sharp$
 当且仅当 $trd(I' alpha) subset.eq R$，当且仅当
 $alpha in (I' : O)_R = (I' : I') = O_R(I')$。
-因此 $(I')^s h a r p = O_R(I')$ 是一个 $R$-序。$square$
+因此 $(I')^sharp = O_R(I')$ 是一个 $R$-序。$square$
 
 #prop("24.4.12")[设 $R$ 是局部环，且 $O$ 是一个非极大的 Gorenstein $R$-序，并假设 $O$ 作为左 $O$-模是不可分解的。则存在唯一的极小 $R$-上序 $O' supset O$，且 $O' = O^round$。]
 
-*证明.* 由于 $O$ 是一个投射不可分解的 $O$-模，而 $O$ 是 Gorenstein 的，所以必有某个 $alpha in B^times$ 使得 $O^s h a r p = O alpha$。令 $J = rad O$。由推论 20.6.9，$J O^s h a r p$ 是 $O^s h a r p$ 的唯一 $O$-子模。若对某个 $beta in B^times$ 有 $J O^s h a r p beta = O^s h a r p$，则
+*证明.* 由于 $O$ 是一个投射不可分解的 $O$-模，而 $O$ 是 Gorenstein 的，所以必有某个 $alpha in B^times$ 使得 $O^sharp = O alpha$。令 $J = rad O$。由推论 20.6.9，$J O^sharp$ 是 $O^sharp$ 的唯一 $O$-子模。若对某个 $beta in B^times$ 有 $J O^sharp beta = O^sharp$，则
 $J = O alpha beta alpha^(-1)$，所以 $O_L(J) = O$，且 $O$ 是极值序；但不可分解的极值序已经是极大序，矛盾。
 
-因此，若 $J O^s h a r p beta subset.eq O^s h a r p$，则该包含是严格的；由极大性可知
-$J O^s h a r p beta subset.eq J O^s h a r p$；换言之，$J O^s h a r p$ 在 $O^s h a r p$ 中是超特征的。由引理 24.4.11 以及反包含性，我们得到
+因此，若 $J O^sharp beta subset.eq O^sharp$，则该包含是严格的；由极大性可知
+$J O^sharp beta subset.eq J O^sharp$；换言之，$J O^sharp$ 在 $O^sharp$ 中是超特征的。由引理 24.4.11 以及反包含性，我们得到
 $
-O' = (J O^s h a r p)^s h a r p = (J O alpha)^s h a r p = alpha^(-1) J^s h a r p
+O' = (J O^sharp)^sharp = (J O alpha)^sharp = alpha^(-1) J^sharp
 $
 是唯一的极小 $R$-上序，并且由命题 15.6.6，
-$O' = O_R(J^s h a r p) = O_L(J)$。$square$
+$O' = O_R(J^sharp) = O_L(J)$。$square$
 
 *24.4.13.* 设 $R$ 是局部环，且 $O$ 是一个 Gorenstein $R$-序。由引理 20.6.8，$O$ 不可分解这一条件等价于 $O / rad O$ 作为 $k$-代数是单的，即
 $((O | p)) ne 0$，或者等价地，$O$ 不是艾希勒序。我们已在 24.4.5 中讨论了艾希勒情形，因此进一步假设 $O$ 不是艾希勒序（特别地，它不是极大序）。那么由命题 24.4.12，$O^round supset.eq O$ 是 $O$ 上的极小 $R$-上序。若 $O^round$ 本身不是 Gorenstein 的，则我们可以考虑其 Gorenstein 饱和
-$G o r(O^round)$。这样，我们得到 $O$ 的一个规范的 Gorenstein 上序链。
+$op("Gor")(O^round)$。这样，我们得到 $O$ 的一个规范的 Gorenstein 上序链。
 
 == 24.5　Bass 序与基本序
 
@@ -504,7 +504,7 @@ Bass 序的另一重要来源是基本序。
 
 #defn("24.5.6")[若 $O$ 包含某个极大交换 $F$-子代数 $K subset.eq B$ 中的极大 $R$-序，则称 $O$ 是基本序。]
 
-#rem("24.5.7")[除四元数代数中的局部基本序外，Hijikata–Pizer–Shemanske [HPS89b] 还研究了整体序 $O$，其中当 $p in Ram(B)$ 时 $O_(p)$ 是基本序，而当 $p n o t i n Ram(B)$ 时 $O_(p)$ 是艾希勒序；他们将这类序称为特殊序。其他类型的局部基本序（约化分歧序，以及矩阵环中的约化不分裂序）由 Brzezinski [Brz90] 研究，Jun [Jun97] 也进一步开展了相关工作。嵌入的极大二次 $R$-代数 $S$ 的作用在于，我们可以计算其中的嵌入数（例如参见 Hijikata–Pizer–Shemanske [HPS89a] 的开创性工作），从而可以利用迹公式进行显式计算。
+#rem("24.5.7")[除四元数代数中的局部基本序外，Hijikata–Pizer–Shemanske [HPS89b] 还研究了整体序 $O$，其中当 $p in Ram(B)$ 时 $O_(p)$ 是基本序，而当 $p in.not Ram(B)$ 时 $O_(p)$ 是艾希勒序；他们将这类序称为特殊序。其他类型的局部基本序（约化分歧序，以及矩阵环中的约化不分裂序）由 Brzezinski [Brz90] 研究，Jun [Jun97] 也进一步开展了相关工作。嵌入的极大二次 $R$-代数 $S$ 的作用在于，我们可以计算其中的嵌入数（例如参见 Hijikata–Pizer–Shemanske [HPS89a] 的开创性工作），从而可以利用迹公式进行显式计算。
 
 其他作者使用“本原”一词而不是“基本”，但这很快会造成混淆，因为“本原”一词还用于三元二次型，而这两个概念并不相同。下面的命题表明，“基本”一词的含义是恰当的。]
 
@@ -542,7 +542,7 @@ $
 $a', b', c' = -pi, b/pi, c/pi$，因此
 $ord_p(b') = 0$，且 $ord_p(c') = ord_p(c) - 1$。交换 $i', j'$ 会交换 $a', b'$，于是我们回到了原来的情形，但 $ord_p(c)$ 减少了。利用归纳法，我们可以如此继续，直到 $ord_p(c) = 0$；此时 $R[j]$ 是非分歧扩张中的极大序，证明完成。$square$
 
-#prop("24.5.10")[设 $F = F r a c(R)$ 是一个数域。则对于 $R$-序 $O$，以下条件等价：
+#prop("24.5.10")[设 $F = Frac(R)$ 是一个数域。则对于 $R$-序 $O$，以下条件等价：
 
 (a) $O$ 是基本序；
 
@@ -593,16 +593,16 @@ $((O^round | p)) = -1$。对于 $((O | p)) = 0$ 的情形，我们应用 24.5.12
 
 == 习题
 
-除非另有说明，设 $R$ 是 Dedekind 整环，$F = F r a c R$，且 $O subset.eq B$ 是四元数代数 $B$ 中的一个 $R$-序。
+除非另有说明，设 $R$ 是 Dedekind 整环，$F = Frac R$，且 $O subset.eq B$ 是四元数代数 $B$ 中的一个 $R$-序。
 
-#exer("24.1")[证明每个艾希勒序 $O$ 都是 Gorenstein 序：直接计算并证明 $O^s h a r p$ 局部主。]
+#exer("24.1")[证明每个艾希勒序 $O$ 都是 Gorenstein 序：直接计算并证明 $O^sharp$ 局部主。]
 
 #exer("24.2")[证明 $codiff(O)$ 右可逆，当且仅当
-$codiff(O)(codiff(O)^2)^s h a r p = O$；
+$codiff(O)(codiff(O)^2)^sharp = O$；
 并证明 $codiff(O)$ 左可逆，当且仅当
-$(codiff(O)^2)^s h a r p codiff(O) = O$。
+$(codiff(O)^2)^sharp codiff(O) = O$。
 
-[提示：证明 $(codiff(O)^(-1))^s h a r p = codiff(O)^2$。]]
+[提示：证明 $(codiff(O)^(-1))^sharp = codiff(O)^2$。]]
 
 #exer("24.3")[▷设 $R$ 是局部环。证明若 $O$ 是一个 $R$-序且 $B$ 是除代数，则
 $frac(O,frak(p)) in {1,0}$.]
@@ -613,9 +613,9 @@ $frac(O,frak(p)) in {1,0}$.]
 
 (b) 对 $epsilon = -1,0,1$，证明 $frac(O,frak(p)) = epsilon$，当且仅当 $frac(Delta(alpha),frak(p))$ 对 $alpha in O$ 取值于 ${0,epsilon}$。]
 
-#exer("24.5")[▷设 $R$ 是局部环，并设 $O = R + frak(p)O'$，其中 $O'$ 是一个序。证明 $rad O = frak(p)O'$ 且 $O^n a t u r a l = O'$。[提示：仿照第 23.4.15 节论证。]]
+#exer("24.5")[▷设 $R$ 是局部环，并设 $O = R + frak(p)O'$，其中 $O'$ 是一个序。证明 $rad O = frak(p)O'$ 且 $O^natural = O'$。[提示：仿照第 23.4.15 节论证。]]
 
-#exer("24.6")[设 $Q: M arrow.r L$ 是一个三元二次模，且 $a$ 是一个分式理想。将扭曲记为 $a Q = Q tensor a: M tensor a arrow.r L tensor a^2$。证明存在双射 $Cl Q <arrow.r Cl a Q$，并由此得出双射 $Typ O <arrow.r Typ G o r(O)$，其中 $G o r(O)$ 是 Gorenstein 饱和。]
+#exer("24.6")[设 $Q: M arrow.r L$ 是一个三元二次模，且 $a$ 是一个分式理想。将扭曲记为 $a Q = Q tensor a: M tensor a arrow.r L tensor a^2$。证明存在双射 $Cl Q <arrow.r Cl a Q$，并由此得出双射 $Typ O <arrow.r Typ op("Gor")(O)$，其中 $op("Gor")(O)$ 是 Gorenstein 饱和。]
 
 #exer("24.7")[(a) 证明若 $discrd(O)$ 是无立方因子的（即不存在 $R$ 的素理想 $frak(p)$ 使得 $frak(p)^3 | discrd(O)$），则 $O$ 是巴斯序。
 
@@ -623,12 +623,12 @@ $frac(O,frak(p)) in {1,0}$.]
 
 #exer("24.8")[设 $O$ 是 Gorenstein 序且 $frac(O,frak(p)) = 1$。令 $O'$ 为 $O$ 的遗传闭包。证明 $N_(B^times)(O) le N_(B^times)(O')$；并进一步证明当 $O$ 剩余不分歧时等号成立。]
 
-#exer("24.9")[设 $R$ 是局部环，且 $O$ 是一个剩余分歧的四元数 $R$-序，它是 Gorenstein 序但不是巴斯序。令 $O^n a t u r a l$ 为包含 $O$ 的唯一极小序。证明 $f(O^n a t u r a l) = frak(p)$。[见 Brzezinski [Brz83a, Lemma 4.4]。]]
+#exer("24.9")[设 $R$ 是局部环，且 $O$ 是一个剩余分歧的四元数 $R$-序，它是 Gorenstein 序但不是巴斯序。令 $O^natural$ 为包含 $O$ 的唯一极小序。证明 $f(O^natural) = frak(p)$。[见 Brzezinski [Brz83a, Lemma 4.4]。]]
 
 #exer("24.10")[设 $R$ 是满足 $2 in R^times$ 的局部环，并令 $Q = chevron.l -1,b,c chevron.r: R^3 arrow.r R$，其中 $0 < ord_(frak(p))(b) < ord_(frak(p))(c)$。令 $O = Cl_f^0(Q)$ 为其偶克利福德代数。证明
 $frac(O,frak(p)) = frac(b,frak(p))$.]
 
-#exer("24.11")[设 $R$ 是局部环，令 $O = M_2(R)$，令 $O_1$ 是水平为 $frak(p)^e$ 的标准艾希勒序，令 $O_2 = R + frak(p)^e O$。证明 $O_2 s u b s e t n e q O_1 s u b s e t n e q O$，$G o r(O_2) = O$，但 $G o r(O_1) = O_1$；由此得出 Gorenstein 饱和不一定是最小的 Gorenstein 上序。]
+#exer("24.11")[设 $R$ 是局部环，令 $O = M_2(R)$，令 $O_1$ 是水平为 $frak(p)^e$ 的标准艾希勒序，令 $O_2 = R + frak(p)^e O$。证明 $O_2 subset.neq O_1 subset.neq O$，$op("Gor")(O_2) = O$，但 $op("Gor")(O_1) = O_1$；由此得出 Gorenstein 饱和不一定是最小的 Gorenstein 上序。]
 
 #exer("24.12")[设 $R$ 是局部环，令 $O$ 为水平 $frak(p)^e$ 的标准艾希勒序，其中 $e ge 2$。证明 $O$ 不包含任何作为整环的整闭二次 $R$-序（尽管 $O$ 包含 $R times R$）。]
 

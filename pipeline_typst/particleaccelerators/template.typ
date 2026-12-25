@@ -69,17 +69,17 @@
     ]
   }
   // 节标题（二级）
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.6em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent, it.body)
   ]
   // 小节标题（三级）
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it.body)
   ]
   // 四级标题
-  show heading.where(level: 4): it => block(above: 0.82em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.82em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.6pt, fill: accent2, weight: "bold", it.body)
   ]
@@ -99,8 +99,8 @@
   #set par(first-line-indent: 0pt)
   #grid(
     columns: (1fr, 3.4em),
-    align(center)[#body],
-    align(right, text(size: 9pt, fill: ink-soft)[#if num != "" [（#num）]]),
+    align(center + horizon)[#body],
+    align(right + horizon, text(size: 9pt, fill: ink-soft)[#if num != "" [（#num）]]),
   )
 ]
 

@@ -166,7 +166,7 @@
   panel-tag(33, 31, "a")
   // 轴标题
   draw.content(P(20, 239), rotate(-90deg, origin: center, reflow: false, text(size: 11pt, fill: c-ink)[T / °C]), anchor: "center")
-  draw.content(P(280, 457), text(size: 9.5pt, fill: c-ink)[W#sub[surfactant]], anchor: "center")
+  draw.content(P(280, 457), text(size: 9.5pt, fill: c-ink)[W#sub[表面活性剂]], anchor: "center")
   // 数据点
   for c in a-filled { square(c, filled: true) }
   for c in a-open { square(c, filled: false) }

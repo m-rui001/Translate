@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #import "figures.typ": *
@@ -14,7 +15,7 @@
   title: ("预应力混凝土结构中的", "钢绞线腐蚀"),
   orig: "Strand Corrosion in Prestressed Concrete Structures",
   tags: "预应力混凝土 · 钢绞线 · 腐蚀 · 结构耐久性",
-  authors: "Lei Wang　著",
+  authors: "王磊　著",
   authors_orig: "Springer Nature Singapore · 2023",
   pub: "Springer　·　2023",
   foot: "开放获取 · CC BY 4.0",

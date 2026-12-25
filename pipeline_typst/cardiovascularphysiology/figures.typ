@@ -769,13 +769,13 @@
 // ============================================================
 #let fig17body() = [
   #align(center)[
-    #image("figures/fig1.7a.jpg", width: 90%)
+    #image("figures/fig1.7a.svg", width: 90%)
     #v(-0.25em)
     #text(size: 8.4pt, fill: luma(55))[A　单形性室性心动过速]
   ]
   #v(0.35em)
   #align(center)[
-    #image("figures/fig1.7b.jpg", width: 90%)
+    #image("figures/fig1.7b.svg", width: 90%)
     #v(-0.25em)
     #text(size: 8.4pt, fill: luma(55))[B　多形性室性心动过速]
   ]

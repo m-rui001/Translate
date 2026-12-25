@@ -24,8 +24,8 @@
 #set page(width: W * 1cm, height: 535 * u * 1cm, margin: 0pt)
 #set text(font: ("Arial", "Noto Sans SC"), lang: "en", region: "us")
 
-// 原图像素坐标 → 画布坐标（cm，y 轴向上）
-#let P(x, y) = (x * u, if y < 809 { -(10000 + 809 - y) * u } else { -(y - 809) * u })
+// 原图像素坐标 → 画布坐标（cm，y 轴向上）；已裁掉 y<809 的前图 5.34 与英文图注
+#let P(x, y) = (x * u, -(y - 809) * u)
 
 // 颜色（取自原图）
 #let c-ink = rgb("#221F20")
@@ -59,171 +59,8 @@
 }
 
 #context canvas({
-  // 白色满幅底板，固定画布范围
-  draw.rect(P(0, 0), P(664, 1344), fill: white, stroke: none)
-
-  // ===================================================================
-  // 一、上图：流体元在热力学状态空间中的演化
-  // ===================================================================
-
-  // 黄色状态面：以 x₂ 轴（原点→(344,338)）为左边界，下边 y=492，
-  // 右上角 (644,338) 竖直至 (644,425)，右下切角斜至 (576,492)
-  draw.line(
-    P(64, 492), P(344, 338), P(644, 338), P(644, 425), P(576, 492), close: true,
-    fill: c-yellow, stroke: none,
-  )
-  // 连接 t=t₁ 流体元与放大圆插图的黄色喇叭形（蓝边）
-  draw.line(
-    P(254, 252), P(390, 194), P(460, 260), P(262, 306), close: true,
-    fill: c-yellow, stroke: stroke(paint: c-blue, thickness: 2.0pt),
-  )
-
-  // 虚线演化路径（灰色虚线，先画，被流体元遮住中段）
-  let dsh = stroke(paint: rgb("#8C8C8E"), thickness: 1.5pt, dash: (5pt, 3.5pt))
-  // t_f 底部 → 左下弯 → 从左侧穿入 t₁
-  let path1 = (
-    (198, 152), (168, 162), (140, 178), (120, 202), (110, 232), (110, 258),
-    (122, 278), (142, 288), (168, 290), (190, 290),
-  )
-  draw.line(..path1.map(p => P(p.at(0), p.at(1))), stroke: dsh)
-  // t₁ 右侧穿出 → 右行下弯 → 红点 → 左下至 t₀ 右上
-  let path2 = (
-    (262, 288), (300, 294), (342, 302), (374, 311), (400, 326), (412, 340),
-    (410, 358), (396, 376), (370, 388), (346, 402), (322, 414), (302, 420),
-  )
-  draw.line(..path2.map(p => P(p.at(0), p.at(1))), stroke: dsh)
-
-  // 右侧圆形放大插图（黄色圆 + 青蓝轮廓）
-  draw.circle(P(500, 139), radius: 124 * u, fill: c-yellow, stroke: stroke(paint: c-cyc, thickness: 2.2pt))
-  // 圆内灰色流体元
-  draw.line(
-    P(402, 152), P(406, 138), P(418, 126), P(432, 118), P(448, 114), P(460, 98),
-    P(474, 90), P(490, 88), P(510, 94), P(528, 104), P(540, 120), P(547, 142),
-    P(546, 162), P(540, 178), P(530, 192), P(522, 207), P(512, 220), P(498, 229),
-    P(478, 234), P(462, 229), P(448, 219), P(435, 207), P(422, 193), P(411, 175),
-    close: true, fill: c-dgray, stroke: none,
-  )
-  // 圆内蓝色局部面元（右上方）
-  draw.line(
-    P(467, 118), P(472, 105), P(482, 98), P(500, 96), P(520, 98), P(534, 108),
-    P(538, 126), P(532, 142), P(518, 152), P(500, 153), P(484, 148), P(472, 138),
-    close: true, fill: c-blue, stroke: none,
-  )
-
-  // 三条坐标轴（粗线 + 开口大箭头），交点 (54,497)
-  let ax = stroke(paint: c-ink, thickness: 2.6pt)
-  oa(54, 497, 54, 36, 42, 56, 66, 56, ax) // x₃ 轴（竖直向上）
-  oa(54, 497, 613, 497, 591, 487, 591, 507, ax) // x₁ 轴（水平向右）
-  oa(54, 497, 338, 340, 310, 352, 326, 362, ax) // x₂ 轴（斜向右上）
-
-  // 三个流体元（不规则圆润团块）
-  // t = t_f（灰）
-  draw.line(
-    P(193, 112), P(196, 90), P(208, 68), P(228, 60), P(247, 63), P(258, 82),
-    P(268, 95), P(275, 112), P(272, 132), P(258, 148), P(236, 153), P(216, 147),
-    P(203, 133), close: true, fill: c-dgray, stroke: stroke(paint: c-ink, thickness: 1.4pt),
-  )
-  // t = t₀（灰）
-  draw.line(
-    P(236, 430), P(238, 408), P(250, 398), P(268, 396), P(286, 401), P(304, 412),
-    P(316, 428), P(318, 448), P(308, 466), P(290, 478), P(268, 481), P(248, 472),
-    close: true, fill: c-dgray, stroke: stroke(paint: c-ink, thickness: 1.4pt),
-  )
-  // t = t₁（蓝）
-  draw.line(
-    P(185, 285), P(190, 262), P(205, 250), P(222, 247), P(238, 252), P(252, 262),
-    P(262, 278), P(268, 298), P(262, 318), P(246, 332), P(222, 338), P(202, 330),
-    P(188, 316), close: true, fill: c-blue, stroke: stroke(paint: c-ink, thickness: 1.4pt),
-  )
-
-  // 指向流体元的小黑箭头（每个流体元 3 支）
-  let sm = stroke(paint: c-ink, thickness: 1.8pt)
-  for (x0, y0, x1, y1) in (
-    (172, 45, 202, 73), (183, 170, 208, 147), (297, 157, 270, 130),   // 指向 t_f
-    (188, 222, 208, 255), (145, 320, 182, 303), (293, 337, 262, 308), // 指向 t₁
-    (185, 435, 225, 430), (203, 490, 233, 465), (358, 462, 322, 443), // 指向 t₀
-  ) {
-    sa(x0, y0, x1, y1, sm, hl: 15, hw: 7)
-  }
-
-  // ---- 圆内通量标注与箭头 ----
-  let sf = 12pt
-  draw.content(P(390, 133), anchor: "center", text(size: sf, style: "italic", fill: c-ink)[g])
-  draw.content(P(424, 72), anchor: "center", text(size: sf, style: "italic", fill: c-ink)[j#sub[A,α]])
-  draw.content(P(487, 52), anchor: "center", text(size: sf, style: "italic", fill: c-ink)[q̇#sub[A]])
-  draw.content(P(558, 73), anchor: "center", text(size: sf, style: "italic", fill: c-ink)[w#sub[t]])
-  draw.content(P(575, 127), anchor: "center", text(size: sf, style: "italic", fill: c-ink)[τ#sub[A]])
-  draw.content(P(573, 188), anchor: "center", text(size: sf, style: "italic", fill: c-ink)[ṁ#sub[A]])
-  draw.content(P(505, 191), anchor: "center", text(size: sf, style: "italic", fill: c-ink)[f#sub[V]])
-  draw.content(P(502, 133), anchor: "center", text(size: 11pt, style: "italic", fill: c-ink)[r#sub[V]])
-
-  // 外方向内指的黑色箭头（j_A,α、q̇_A、w_t、τ_A、ṁ_A）
-  let s2 = stroke(paint: c-ink, thickness: 1.8pt)
-  sa(448, 42, 466, 92, s2, hl: 15, hw: 8) // j_A,α
-  sa(515, 40, 499, 90, s2, hl: 15, hw: 8) // q̇_A
-  sa(579, 71, 545, 112, s2, hl: 15, hw: 8) // w_t
-  sa(606, 137, 557, 163, s2, hl: 15, hw: 8) // τ_A
-  sa(582, 215, 532, 195, s2, hl: 15, hw: 8) // ṁ_A
-  // 蓝色面元内的 4 支小箭头（自 r_V 向外）
-  let s3 = stroke(paint: c-ink, thickness: 1.5pt)
-  sa(497, 130, 480, 104, s3, hl: 9, hw: 5)
-  sa(502, 125, 522, 107, s3, hl: 9, hw: 5)
-  sa(487, 125, 474, 142, s3, hl: 9, hw: 5)
-  sa(520, 137, 530, 150, s3, hl: 9, hw: 5)
-
-  // 灰色流体元内部向下的大箭头（f_V）与圆点
-  draw.circle(P(479, 159), radius: 4.5 * u, fill: c-ink, stroke: none)
-  draw.line(P(479, 161), P(479, 219), stroke: stroke(paint: c-ink, thickness: 2.4pt))
-  draw.line(P(479, 224), P(466, 210), stroke: stroke(paint: c-ink, thickness: 2.4pt))
-  draw.line(P(479, 224), P(492, 210), stroke: stroke(paint: c-ink, thickness: 2.4pt))
-
-  // 放大插图引出线 + Surface Area 标签
-  draw.line(P(466, 208), P(512, 272), stroke: stroke(paint: c-ink, thickness: 1.4pt))
-  draw.content(P(545, 274), anchor: "west", text(size: 13.5pt, fill: c-ink)[Surface])
-  draw.content(P(545, 308), anchor: "west", text(size: 13.5pt, fill: c-ink)[Area])
-
-  // 红色状态速度点与红色箭头（指向右上方）
-  draw.line(P(376, 383), P(421, 349), stroke: stroke(paint: c-red, thickness: 2.4pt))
-  draw.line(P(421, 347), P(407, 354), stroke: stroke(paint: c-red, thickness: 2.4pt))
-  draw.line(P(421, 347), P(416, 362), stroke: stroke(paint: c-red, thickness: 2.4pt))
-  draw.circle(P(370, 388), radius: 5.5 * u, fill: c-red, stroke: none)
-  // 红框公式 ẋ := dx/dt
-  draw.rect(P(408, 378), P(496, 436), fill: white, stroke: stroke(paint: c-red, thickness: 2.2pt))
-  draw.content(P(452, 407), anchor: "center", text(size: 15pt, fill: c-red)[$dot(x) := frac(d x, d t)$])
-
-  // 坐标轴与时刻文字
-  draw.content(
-    P(25, 269), anchor: "center",
-    box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 12.5pt, style: "italic", fill: c-ink)[State Variable x#sub[3]])),
-  )
-  draw.content(
-    P(176, 419), anchor: "center",
-    box(inset: 0pt, rotate(-29deg, reflow: true, text(size: 12.5pt, style: "italic", fill: c-ink)[State Variable x#sub[2]])),
-  )
-  draw.content(P(450, 471), anchor: "center", text(size: 12.5pt, style: "italic", fill: c-ink)[State Variable x#sub[1]])
-  draw.content(P(230, 107), anchor: "center", text(size: 12.5pt, style: "italic", fill: c-ink)[t = t#sub[f]])
-  draw.content(P(226, 294), anchor: "center", text(size: 12.5pt, style: "italic", fill: c-ink)[t = t#sub[1]])
-  draw.content(P(282, 434), anchor: "center", text(size: 12.5pt, style: "italic", fill: c-ink)[t = t#sub[0]])
-
-  // ===================================================================
-  // 二、图注（6 行，左对齐，右端在页面右缘裁切）
-  // ===================================================================
-  let cap = 11.3pt
-  let lines = (
-    (562.0, [Schematic representation of a fluid element traver], true),
-    (595.5, [thermodynamic state space, from #text(style: "italic")[x(t#sub[0])] to #text(style: "italic")[x(t#sub[f])]. The path of the], false),
-    (628.0, [internal reaction flux #text(style: "italic")[r#sub[V]] and can be influenced by the volume fo], false),
-    (661.5, [over the surface #text(style: "italic")[j#sub[A,α]], the total mass flux #text(style: "italic")[ṁ#sub[A]], heat fluxes #text(style: "italic")[q̇#sub[A]], te], false),
-    (694.5, [#text(style: "italic")[τ#sub[A]], and the rate of geometrical change of the fluid element #text(style: "italic")[g]. P], false),
-    (725.0, [volume-related fluxes and all A indices represent surface-relat], false),
-  )
-  for (yc, txt, bold) in lines {
-    if bold {
-      draw.content(P(8, yc), anchor: "west", text(size: cap, fill: c-ink)[#text(weight: "bold")[Figure 5.34:] #txt])
-    } else {
-      draw.content(P(8, yc), anchor: "west", text(size: cap, fill: c-ink, txt))
-    }
-  }
+  // 白色满幅底板，固定画布范围（裁剪后页面 y 809–1344）
+  draw.rect(P(0, 809), P(664, 1344), fill: white, stroke: none)
 
   // ===================================================================
   // 三、下图：三联通量概念图（y 845–1328）
@@ -252,14 +89,14 @@
   }
   // 三条水平时间轴（带箭头）与 t 标签
   for yy in (973.5, 1144.5, 1272.5) {
-    oa(58, yy, 619, yy, 597, yy - 9, 597, yy + 9, axs)
-    draw.content(P(604, yy + 22), anchor: "center", text(size: 13pt, style: "italic", fill: c-ink)[t])
+    oa(58, yy, 630, yy, 607, yy - 9, 607, yy + 9, axs)
+    draw.content(P(619, yy + 22), anchor: "center", text(size: 8.35pt, style: "italic", fill: c-ink)[t])
   }
   // 纵轴标题（旋转）
-  draw.content(P(25, 912), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 13pt, fill: c-ink)[Mass Fluxes])))
-  draw.content(P(25, 1086), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 13pt, fill: c-ink)[Heat Fluxes])))
-  draw.content(P(26, 1222), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 12.5pt)[$frac(d sigma, d t)$])))
-  draw.content(P(40.5, 1273), anchor: "center", text(size: 12pt, fill: c-ink)[0])
+  draw.content(P(25, 912), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 8.35pt, fill: c-ink)[质量通量])))
+  draw.content(P(25, 1086), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 8.35pt, fill: c-ink)[热通量])))
+  draw.content(P(26, 1222), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 8.03pt)[$frac(d sigma, d t)$])))
+  draw.content(P(40.5, 1273), anchor: "center", text(size: 7.71pt, fill: c-ink)[0])
 
   // ---- 面板 1：质量通量 ----
   // 橙色峰（浅灰区，起于轴上 (71,972)，峰在 (110,881)）
@@ -280,7 +117,7 @@
 
   // DSR 反应器（白色胶囊 + 顶部 5 支向下进料箭头 + 左右进出箭头）
   draw.rect(P(309, 894), P(442, 935), radius: 20 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.6pt))
-  draw.content(P(376, 915), anchor: "center", text(size: 13pt, fill: c-ink)[DSR])
+  draw.content(P(376, 915), anchor: "center", text(size: 8.35pt, fill: c-ink)[DSR])
   let ar = stroke(paint: c-ink, thickness: 1.5pt)
   // 左右水平箭头（均向右）
   sa(267, 914, 305, 914, ar)
@@ -311,7 +148,7 @@
   draw.line(..bcl.map(p => P(p.at(0), p.at(1))), stroke: stroke(paint: c-blue, thickness: 3.0pt))
   // PFR 胶囊（位于零轴上方）
   draw.rect(P(133, 1211), P(267, 1253), radius: 21 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.6pt))
-  draw.content(P(200, 1232), anchor: "center", text(size: 13pt, fill: c-ink)[PFR])
+  draw.content(P(200, 1232), anchor: "center", text(size: 8.35pt, fill: c-ink)[PFR])
   sa(95, 1232, 129, 1232, ar)
   sa(271, 1232, 305, 1232, ar)
   // CSTR：平顶、圆底槽体 + 顶插搅拌轴与弧形桨叶
@@ -320,7 +157,7 @@
     P(500, 1228), P(469, 1228), P(457, 1222), P(449, 1212), P(445, 1200),
     close: true, fill: white, stroke: stroke(paint: c-ink, thickness: 1.6pt),
   )
-  draw.content(P(486, 1213), anchor: "center", text(size: 13pt, fill: c-ink)[CSTR])
+  draw.content(P(486, 1213), anchor: "center", text(size: 8.35pt, fill: c-ink)[CSTR])
   // 搅拌轴与弧形桨叶
   draw.line(P(485, 1152), P(485, 1198), stroke: stroke(paint: c-ink, thickness: 1.8pt))
   draw.line(

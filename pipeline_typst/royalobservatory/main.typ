@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
@@ -12,8 +13,8 @@
   zhsub: "1881–1939：变动世界中的天文学、天文学家与遗产",
   orig: "The Royal Observatory, Greenwich, 1881–1939: Astronomy, astronomers and heritage in a changing world",
   tags: "天文学史 · 格林尼治 · 天文台 · 文化遗产",
-  authors: "Lee T. Macdonald　著",
-  authors_orig: "UCL Press · 2026",
+  authors: "李·T. 麦克唐纳　著",
+  authors_orig: "Lee T. Macdonald · UCL Press · 2026",
   pub: "UCL Press　·　2026",
   foot: "开放获取 · CC BY 4.0",
 ))

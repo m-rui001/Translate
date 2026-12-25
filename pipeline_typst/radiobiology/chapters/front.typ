@@ -51,6 +51,8 @@
 
 #pagebreak(weak: true)
 
+#set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.55em)
+
 == 序二（前言）
 
 本书凝聚了 126 位站在放射生物学各前沿领域的国际专家的专业知识，旨在为读者带来该领域最新、最全面的进展。
@@ -123,14 +125,16 @@
 
 希望每位读者都能因从本书中获得的知识而感到充实，也希望本书成为放射生物学家值得信赖的伙伴。
 
-#align(right)[
-  #set par(first-line-indent: 0pt, leading: 0.75em, justify: false)
-  #text(size: 9.4pt)[Sarah Baatout 教授\
-  比利时核研究中心 SCK CEN 核医学应用研究所，莫尔，比利时\
-  根特大学（UGent），根特，比利时\
-  鲁汶天主教大学（KULeuven），鲁汶，比利时\
-  联合国原子辐射效应科学委员会（UNSCEAR），维也纳，奥地利\
-  欧洲辐射研究学会，布鲁塞尔，比利时]
+#block(breakable: false, width: 100%)[
+  #align(right)[
+    #set par(first-line-indent: 0pt, leading: 0.75em, justify: false)
+    #text(size: 9.4pt)[Sarah Baatout 教授\
+    比利时核研究中心 SCK CEN 核医学应用研究所，莫尔，比利时\
+    根特大学（UGent），根特，比利时\
+    鲁汶天主教大学（KULeuven），鲁汶，比利时\
+    联合国原子辐射效应科学委员会（UNSCEAR），维也纳，奥地利\
+    欧洲辐射研究学会，布鲁塞尔，比利时]
+  ]
 ]
 
 #pagebreak(weak: true)

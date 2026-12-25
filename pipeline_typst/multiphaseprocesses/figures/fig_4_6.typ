@@ -20,16 +20,16 @@
 #let W = 14
 #let u = W / 672
 #set page(width: W * 1cm, height: 320 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "en")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 5.01pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
 
 #let ink = rgb("#000000")
 #let bond = stroke(paint: ink, thickness: 1.25pt)
-#let t-main(body) = text(size: 12pt, fill: ink, body)
-#let t-label(body) = text(weight: "bold", size: 13.5pt, fill: ink, body)
-#let t-atom(body) = text(size: 15pt, fill: ink, body)
+#let t-main(body) = text(size: 6.01pt, fill: ink, body)
+#let t-label(body) = text(weight: "bold", size: 6.76pt, fill: ink, body)
+#let t-atom(body) = text(size: 7.52pt, fill: ink, body)
 
 // 用 CeTZ group scale 缩放 typed-smiles 分子（键长 cm ≈ 缩放系数）
 #let mol(smi, x, y, s, mirror: none, fs: 9pt) = draw.group({
@@ -54,7 +54,7 @@
   chain(((368, 63), (380, 70), (368, 77)))
 
   // 箭头上方条件：H2 / [Rh/L]
-  draw.content(P(332, 22), anchor: "center", text(size: 13pt, fill: ink)[H#sub[2]])
+  draw.content(P(332, 22), anchor: "center", text(size: 6.51pt, fill: ink)[H#sub[2]])
   draw.content(P(332, 48), anchor: "center", t-main("[Rh/L]"))
   // 箭头下方：溶剂与条件
   draw.content(P(343, 98), anchor: "center", t-main[H#sub[2]O/EtOH/heptane])
@@ -67,7 +67,7 @@
   // 2. 下方：聚合物负载配体（Ligand）结构式
   //    主链为连续锯齿链，三个重复单元用方括号 + 下标 3/2/50 标注
   // ---------------------------------------------------------------
-  draw.content(P(44, 212), anchor: "west", t-label[Ligand:])
+  draw.content(P(44, 212), anchor: "west", t-label[配体：])
 
   // 苯环（顶点上下朝向，三根交替内双键）
   let phenyl(cx, cy, r: 25) = {
@@ -93,16 +93,16 @@
     let dx = 9 * dir
     chain(((x + dx, 140), (x, 140), (x, 188), (x + dx, 188)))
   }
-  sym-brk(252, 1)
-  sym-brk(350, -1)
-  sym-brk(372, 1)
-  sym-brk(470, -1)
-  sym-brk(486, 1)
-  sym-brk(584, -1)
+  sym-brk(242, 1)
+  sym-brk(330, -1)
+  sym-brk(346, 1)
+  sym-brk(463, -1)
+  sym-brk(480, 1)
+  sym-brk(580, -1)
   // 重复次数（下标 3 / 2 / 50）
-  draw.content(P(363, 197), anchor: "center", text(size: 11pt, fill: ink)[3])
-  draw.content(P(478, 193), anchor: "center", text(size: 11pt, fill: ink)[2])
-  draw.content(P(600, 190), anchor: "center", text(size: 11pt, fill: ink)[50])
+  draw.content(P(338, 193), anchor: "center", text(size: 5.51pt, fill: ink)[3])
+  draw.content(P(470, 193), anchor: "center", text(size: 5.51pt, fill: ink)[2])
+  draw.content(P(592, 193), anchor: "center", text(size: 5.51pt, fill: ink)[50])
 
   // --- 单元 1 侧链：–CO–NH–CH2–CH2–PPh2（接在主链 (294,177) 处）---
   // C=O

@@ -39,11 +39,11 @@
     ],
   )
   show heading.where(level: 2): it => block(
-    above: 1.05em, below: 0.50em, sticky: true,
+    above: 1.05em, below: 0.8em, sticky: true,
     text(size: 13.2pt, it),
   )
   show heading.where(level: 3): it => block(
-    above: 0.85em, below: 0.40em, sticky: true,
+    above: 0.85em, below: 0.8em, sticky: true,
     text(size: 11.4pt, it),
   )
   show heading.where(level: 4): it => block(

@@ -1,4 +1,14 @@
 #import "../template.typ": *
+// 代码截图的矢量版位于 figures/code_chXX_YY.svg，宽度沿用 code/widths.typ 中的原始排版宽度
+#import "../code/widths.typ": codewidths
+#let codeimg(path, maxw: 100%) = {
+  let svg = if path.ends-with(".svg") { "../" + path } else { "../" + path.replace("code/", "figures/code_").replace(".png", ".svg") }
+  let key = if path.starts-with("figures/code_") { path.replace("figures/code_", "code/").replace(".svg", ".png") } else { path.replace(".svg", ".png") }
+  let w = codewidths.at(key)
+  block(width: 100%, above: 0.55em, below: 0.78em, breakable: false)[
+    #align(left, image(svg, width: w))
+  ]
+}
 
 #chead("12", [教育中用马尔可夫模型进行转移分析与过程挖掘的现代方法])
 
@@ -33,11 +43,11 @@
 
 基本 MM 假定转换概率随时间保持不变（该性质称为时间齐性）。这意味着，例如从低成就状态转换到高成就状态的概率在第九年和第二年相同。我们可以把转换概率汇集到一个转换矩阵（称为 A）中，它显示每对起始状态和目标状态之间所有可能的转换概率，如表 2 所示。例如，当学生在第 t 年成就低时，其在第 $t + 1$ 年成就低的概率为 40%，而转换到高成就的概率更高，为 60%，与年份 t 无关。注意每行概率之和必须为 1（或 100%）。
 
-#imgfig("1", [马尔可夫模型示意。节点 $Y_1$ 到 $Y_4$ 表示时间点 1 到 4 的状态，箭头表示状态之间的依赖], "figures/ch12_01.png", width: 80%)
+#imgfig("1", [马尔可夫模型示意。节点 $Y_1$ 到 $Y_4$ 表示时间点 1 到 4 的状态，箭头表示状态之间的依赖], "figures/ch12_01.svg", width: 80%)
 
-#imgtab("1", [四条学生成就示例序列，行为个体 A–D，列为第 1–10 年], "tables/ch12_01.png", width: 90%)
+#imgtab("1", [四条学生成就示例序列，行为个体 A–D，列为第 1–10 年], "figures/tab_ch12_01.svg", width: 90%)
 
-#imgtab("2", [转换矩阵，显示从一个状态（低或高成就）转换到另一个状态的概率。行表示起始状态，列表示目标状态], "tables/ch12_02.png", width: 72%)
+#imgtab("2", [转换矩阵，显示从一个状态（低或高成就）转换到另一个状态的概率。行表示起始状态，列表示目标状态], "figures/tab_ch12_02.svg", width: 72%)
 
 最后，我们需要定义序列起始状态的初始概率：
 
@@ -57,15 +67,15 @@
 
 这种概率建模方法的一个优点是，我们可以使用传统的模型选择方法（如基于似然的信息准则或交叉验证）选择最佳模型。例如，若亚群数事先未知（通常如此），我们可以比较具有不同聚类解的模型（例如不同簇数、不同协变量子集或不同初始概率集合所得的模型），并用例如贝叶斯信息准则（BIC）\[5\] 选择拟合最佳的模型。
 
-#imgtab("3", [两个转换矩阵，显示在两个簇（低成就和高成就）中从一个成就状态转换到另一个的概率。行与列分别表示起始状态和目标状态], "tables/ch12_03.png", width: 88%)
+#imgtab("3", [两个转换矩阵，显示在两个簇（低成就和高成就）中从一个成就状态转换到另一个的概率。行与列分别表示起始状态和目标状态], "figures/tab_ch12_03.svg", width: 88%)
 
 == 2.3　隐马尔可夫模型
 
 当感兴趣的状态无法直接测量或观测存在测量误差时，HMM 在若干情况下都有用。在 HMM 中，马尔可夫链在隐藏状态层面运作，隐藏状态随后以不同概率生成或发射观测状态。例如，把学生能力的发展视为隐藏状态，把学业成功视为观测状态。我们无法直接测量真实能力，但可以通过作为能力发射的考试分数来估计学生的进步。然而，考试分数在多大程度上代表学生的真实能力存在不确定性。例如，在某个时点观测到低考试分数并不一定意味着学生能力低；他们可能因其他原因（例如当时生病）考得低于预期。这种不确定性可以反映在发射概率中：例如在高能力状态下学生十次中有八次获得高考试分数、有 20% 概率获得低分数，而在低能力状态下学生十次中有九次获得低分数、有 10% 概率获得高分数。这些概率汇集在发射矩阵中，如表 4 所示。
 
-#imgtab("4", [发射矩阵，显示每个隐藏状态（低或高能力）发射每个观测状态（低或高考试分数）的概率], "tables/ch12_04.png", width: 72%)
+#imgtab("4", [发射矩阵，显示每个隐藏状态（低或高能力）发射每个观测状态（低或高考试分数）的概率], "figures/tab_ch12_04.svg", width: 72%)
 
-#imgfig("2", [HMM 示意。节点 $Z_1$ 到 $Z_4$ 表示时间点 1 到 4 的隐藏状态，节点 $Y_1$ 到 $Y_4$ 表示观测状态，箭头表示隐藏和/或观测状态之间的依赖], "figures/ch12_02.png", width: 86%)
+#imgfig("2", [HMM 示意。节点 $Z_1$ 到 $Z_4$ 表示时间点 1 到 4 的隐藏状态，节点 $Y_1$ 到 $Y_4$ 表示观测状态，箭头表示隐藏和/或观测状态之间的依赖], "figures/ch12_02.svg", width: 86%)
 
 同样，完整的 HMM 由一组参数定义：初始状态概率 $pi_s$、隐藏状态转换概率 $a_(r s)$ 以及观测状态的发射概率 $b_s(m)$。与 MM 的不同在于，在 HMM 中初始状态概率 $pi_s$ 定义从每个隐藏状态开始的概率；类似地，转换概率 $a_(r s)$ 定义从一个隐藏状态转换到另一个隐藏状态的概率。发射概率 $b_s(m)$（汇集在发射矩阵 B 中）定义给定当前隐藏状态 s（例如低或高能力）时观测到特定状态 m（例如低或高考试分数）的概率。
 
@@ -79,9 +89,9 @@
 
 在数学上，估计 MHMM 时我们首先固定簇数 K，并创建一个由 K 个子模型（HMM）组成的联合 HMM。隐藏状态数不必固定，可以因不同子模型而异，使某些簇的 HMM 有更多隐藏状态而其他簇较少（在本例中，由于停留者簇的转换矩阵是对角的，我们也可以把该簇分成两个单状态簇，一个对应低能力，另一个对应高能力）。这会增加模型选择的负担，因此为简单起见，通常为每个簇假定共同的隐藏状态数。无论如何，该联合模型的初始状态概率定义序列如何被分配到不同簇。我们使用全部数据估计该联合模型，并计算每个个体的簇归属概率。使用 HMM 混合的思想已以不同名称和轻微变化出现在文献中，例如 \[6\]、\[7\] 和 \[4\]。值得注意的是，MHMM 继承了 MMM 纳入协变量预测簇归属的能力。
 
-#imgtab("5", [两个转换矩阵，显示在两个簇（停留者和移动者）中从一个能力状态转换到另一个的概率。行与列分别表示起始状态和目标状态], "tables/ch12_05.png", width: 88%)
+#imgtab("5", [两个转换矩阵，显示在两个簇（停留者和移动者）中从一个能力状态转换到另一个的概率。行与列分别表示起始状态和目标状态], "figures/tab_ch12_05.svg", width: 88%)
 
-#imgtab("6", [两个发射矩阵，显示每个隐藏状态（低或高能力）发射每个观测状态（低或高考试分数）的概率], "tables/ch12_06.png", width: 88%)
+#imgtab("6", [两个发射矩阵，显示每个隐藏状态（低或高能力）发射每个观测状态（低或高考试分数）的概率], "figures/tab_ch12_06.svg", width: 88%)
 
 == 2.5　多通道序列
 
@@ -113,14 +123,14 @@
 - `tidyverse`：包含若干数据操作与整理基础包的集合 \[33\]。
 - `TraMineR`：如序列分析导论章所见，该包帮助从按时间排序的状态或事件构建、分析和可视化序列 \[34\]。
 
-#codeimg("code/ch12_01.png")
+#codeimg("figures/code_ch12_01.svg")
 
 此后，我们把示例分为两部分：第一部分主要关注传统上使用 `seqHMM` 包拟合各种复杂度的马尔可夫模型；后者从过程挖掘视角展示马尔可夫模型。第 4.1 节概述一般使用 `seqHMM` 的步骤，第 4.2 节展示 MM、HMM、MMM 和 MHMM 的应用，第 4.3 节利用前两节的大部分步骤和代码探索使用马尔可夫模型的过程挖掘。注意第 4.2 和 4.3 节使用不同的数据集；我们先导入第 4.2 节所需数据，把过程挖掘应用的数据导入推迟到后面的小节。
 
 基于此，我们首先使用 `rio` 包的 `import()` 函数导入序列数据。依据 \[35\] 对 MHMM 的描述，我们使用 `seqHMM` 包模拟了一个合成数据集（`simulated_data`），包含学生在一个完整学习项目不同课程中的协作角色（取自 \[36\]）。与原始数据一样，模拟基于双通道模型（协作与成就），但以下示例只使用协作序列，把多通道序列分析留给第 13 章 \[8\]。虽然在原始研究中没有，我们还为每名学生模拟了高中平均绩点（GPA，为简单起见分为三个水平），用于预测簇归属。使用这些数据，我们展示如何使用 `seqHMM` 包分析此类序列。我们从简单的 MM 开始，然后转到 HMM 及其混合。为使用 `seqHMM` 函数，我们需要使用 `TraMineR` 包的 `seqdef()` 函数把导入的数据转换为序列（关于创建 `stslist` 对象的更多信息见第 10 章 \[1\]）。随后，我们使用 `cpal()` 函数为字母表中的每个状态分配调色板，供后续可视化使用。最后，我们还可以单独提取协变量信息（`cov_data`）。
 
-#codeimg("code/ch12_02.png")
-#codeimg("code/ch12_03.png")
+#codeimg("figures/code_ch12_02.svg")
+#codeimg("figures/code_ch12_03.svg")
 
 == 4.1　估计步骤
 
@@ -148,37 +158,37 @@
 
 我们关注收集在 `roles_seq` 对象中的协作角色序列。`build_mm()` 函数只接受一个参数 `observations`，它应是由 `TraMineR` 包的 `seqdef()` 函数创建的 `stslist` 对象（如前所述）。我们可以如下构建 MM：
 
-#codeimg("code/ch12_04.png")
+#codeimg("figures/code_ch12_04.svg")
 
 对于 MM，`build_mm()` 函数估计初始概率和转换矩阵。注意 `build_mm()` 是唯一自动估计模型参数的构建函数。这之所以可能，是因为对 MM 而言估计是简单计算，而对其他类型模型估计过程更复杂。用户可以通过调用 `markov_model$initial_probs` 和 `markov_model$transition_probs` 访问估计参数，或使用模型的 `print` 方法查看：
 
-#codeimg("code/ch12_05.png")
-#codeimg("code/ch12_06.png")
+#codeimg("figures/code_ch12_05.svg")
+#codeimg("figures/code_ch12_06.svg")
 
 我们可以看到初始状态概率相对均匀，从 Leader 状态开始的概率略低。就转换概率而言，最显著的特征是很少直接从 Leader 状态转换到 Isolate，反之亦然（估计概率分别约为 5% 和 10%）。从 Leader 下降到 Mediator（43%）也比从 Mediator 提升到 Leader（25%）更常见。类似地，从 Mediator 移动到 Isolate 的概率仅为 19%，但从 Isolate 转换到 Mediator 的几率为 48%。
 
 我们还可以使用 `plot()` 方法绘制估计模型的图，默认把状态显示为饼图（对 MM，饼图只含一个状态），把转换概率显示为有向箭头，把初始概率显示在每个状态下方（见图 3）。
 
-#codeimg("code/ch12_07.png")
+#codeimg("figures/code_ch12_07.svg")
 
-#imgfig("3", [估计的马尔可夫模型：饼图及各状态作为带标签边的转换概率], "figures/ch12_03.png", width: 86%)
+#imgfig("3", [估计的马尔可夫模型：饼图及各状态作为带标签边的转换概率], "figures/ch12_03.svg", width: 86%)
 
 === 4.2.2　隐马尔可夫模型
 
 HMM 的结构由 `build_hmm()` 函数设定。与 `build_mm()` 不同，其他 `build_*()` 函数（如 `build_hmm()`）不直接估计模型参数。对 `build_hmm()`，除了 `observations`（`stslist`），还需要提供 `n_states` 参数，告诉模型构造多少个隐藏状态。再次使用协作角色序列，若想估计具有两个隐藏状态的 HMM，可以写：
 
-#codeimg("code/ch12_08.png")
+#codeimg("figures/code_ch12_08.svg")
 
 `set.seed()` 调用确保即使我们为模型初始参数使用随机值，也总是得到完全相同的初始模型，且隐藏状态顺序完全相同（便于复现）。现在我们准备使用 `fit_model()` 函数估计模型。要估计的 HMM 很简单，因此依赖默认值，并再次使用 `print()` 方法提供关于估计模型的信息：
 
-#codeimg("code/ch12_09.png")
-#codeimg("code/ch12_10.png")
+#codeimg("figures/code_ch12_09.svg")
+#codeimg("code/ch12_10.svg")
 
 估计的初始状态概率显示从隐藏状态 1 开始比从隐藏状态 2 开始更可能（66% 对 34%）。转换矩阵对角线上的高转换概率表明学生倾向于停留在当前所处的隐藏状态。隐藏状态之间的转换概率相对较低且不对称：从状态 1 移动到状态 2 比从状态 2 移动到状态 1 更可能。查看发射矩阵，我们看到状态 2 中学生的角色主要是 Leader 或 Mediator（发射概率为 50% 和 48%）。另一方面，状态 1 更多地捕捉学生处于孤立或至多表现为中等参与水平（中介者）的场合。我们也可以用 `seqHMM` 的 `plot()` 方法可视化（见图 4）：
 
-#codeimg("code/ch12_11.png")
+#codeimg("code/ch12_11.svg")
 
-#imgfig("4", [具有两个隐藏状态的 HMM（饼图），隐藏状态之间的转换显示为带标签的边], "figures/ch12_04.png", width: 86%)
+#imgfig("4", [具有两个隐藏状态的 HMM（饼图），隐藏状态之间的转换显示为带标签的边], "figures/ch12_04.svg", width: 86%)
 
 图主要显示相同的信息。为简化图，绘图方法默认把所有发射概率小于 5% 的状态合并为一个类别。该阈值可通过 `combine.slices` 参数更改（设置 `combine.slices = 0` 会绘制所有状态）。
 
@@ -186,44 +196,44 @@ HMM 的结构由 `build_hmm()` 函数设定。与 `build_mm()` 不同，其他 `
 
 在下面的例子中，我们演示估计一个三状态 HMM，其中初始状态概率和转换矩阵使用用户定义的起始值，而发射矩阵使用模拟起始值。使用 `simulate_emission_probs()` 模拟起始值时，需要定义隐藏状态数和观测符号数，即序列字母表的长度。
 
-#codeimg("code/ch12_12.png")
+#codeimg("figures/code_ch12_12.svg")
 
 我们的初始概率表明从第二隐藏状态开始比从第一和第三状态开始略更可能。此外，转换矩阵的起始值表明停留在隐藏状态 1 和 3 比停留在隐藏状态 2 更可能。不过，所有非零概率都只是建议值，将由 `fit_model()` 函数估计。现在我们使用随机起始值通过 EM 算法估计该模型 50 次：
 
-#codeimg("code/ch12_13.png")
+#codeimg("figures/code_ch12_13.svg")
 
 我们可以如下获得 EM 估计的信息：
 
-#codeimg("code/ch12_14.png")
-#codeimg("code/ch12_15.png")
+#codeimg("figures/code_ch12_14.svg")
+#codeimg("figures/code_ch12_15.svg")
 
 `loglik` 元素给出最终模型的对数似然。该值本身没有意义，但可用于比较具有相同数据和模型结构的 HMM（例如从不同起始值估计同一模型时）。`iterations` 和 `change` 参数给出最后一轮 EM 估计的信息：在找到（局部）最优前使用了多少次迭代，以及最后一步对数似然的变化量。
 
 最有趣的元素是最后一个：`best_opt_restart` 显示最好估计轮次中 25 个（默认）的似然。我们建议始终检查这些，以确保最佳模型从不同的起始值被找到多次：这样我们可以相当确定找到了模型参数的实际最大似然估计（全局最优）。在本例中，25 个对数似然值全都相同，意味着很可能找到了所有三隐藏状态 HMM 中的最佳可能模型。
 
-#codeimg("code/ch12_16.png")
+#codeimg("figures/code_ch12_16.svg")
 
 解释图 5 的结果，我们看到第一隐藏状态代表大致相等数量的 Isolate 和 Mediator 角色，第二隐藏状态主要代表 Leader 和一些 Mediator 角色，第三隐藏状态主要代表 Mediator 角色和部分 Leader 角色。有趣的是，没有学生以 Mediator/Leader 开始，而另外两个状态中 Isolate/Mediator 更典型（三分之二）。从第一状态到第二状态以及反之都没有转换，而转换到第三状态的概率显著高于离开它的概率。换言之，模型似乎有两个不同的起始状态和一个目标状态。
 
-#imgfig("5", [具有三个隐藏状态的 HMM（饼图），隐藏状态之间的转换显示为带标签的边], "figures/ch12_05.png", width: 86%)
+#imgfig("5", [具有三个隐藏状态的 HMM（饼图），隐藏状态之间的转换显示为带标签的边], "figures/ch12_05.svg", width: 86%)
 
-#imgfig("6", [三隐藏状态 HMM 的观测和隐藏状态序列], "figures/ch12_06.png", width: 92%)
+#imgfig("6", [三隐藏状态 HMM 的观测和隐藏状态序列], "figures/ch12_06.svg", width: 92%)
 
 我们可以使用 `ssplot()` 函数可视化观测和/或隐藏状态序列。`ssplot()` 函数可接受 `stslist` 对象或 `mm`/`hmm` 类的模型对象（见图 6）。这里我们要绘制观测和隐藏状态的完整序列索引图（`type = "I"`，`plots = "both"`），并使用隐藏状态的多维缩放对序列排序（`sortv = "mds.hidden"`）。更多不同绘图选项见 `seqHMM` 手册和可视化 vignette。
 
-#codeimg("code/ch12_17.png")
+#codeimg("figures/code_ch12_17.svg")
 
 观察序列可以看到，尽管没有学生从隐藏状态 3 开始，大多数学生都转换到了那里。最终，大多数学生在中介和领导角色之间交替。三状态模型比二状态模型更好吗？如前所述，我们可以使用模型选择准则来检验。为确保三状态模型最佳，我们还估计一个四隐藏状态 HMM，然后使用贝叶斯信息准则比较三个模型。由于四状态模型更复杂，我们把 EM 算法的重新估计轮次增加到 100。
 
-#codeimg("code/ch12_18.png")
-#codeimg("code/ch12_19.png")
+#codeimg("code/ch12_18.svg")
+#codeimg("code/ch12_19.svg")
 
 最佳模型在 101 轮随机起始值估计中只被找到 13 次。谨慎的研究者可能会选择更多估计轮次以增加确定性，但这里我们继续计算 BIC 值。
 
-#codeimg("code/ch12_20.png")
-#codeimg("code/ch12_21.png")
-#codeimg("code/ch12_22.png")
-#codeimg("code/ch12_23.png")
+#codeimg("code/ch12_20.svg")
+#codeimg("code/ch12_21.svg")
+#codeimg("figures/code_ch12_22.svg")
+#codeimg("figures/code_ch12_23.svg")
 
 一般而言，BIC 越低模型越好。我们看到三状态模型（`fit_hmm_2`）具有最低 BIC 值，因此三个簇是最佳选择（至少在 2–4 个隐藏状态的 HMM 中）。
 
@@ -231,114 +241,114 @@ HMM 的结构由 `build_hmm()` 函数设定。与 `build_mm()` 不同，其他 `
 
 MMM 可以用 `build_mmm()` 函数定义。与 HMM 类似，我们需要用 `n_clusters` 参数给出簇数（生成随机起始值），或手动以 `initial_probs` 和 `transition_probs` 给出起始值。这里使用随机起始值：
 
-#codeimg("code/ch12_24.png")
+#codeimg("figures/code_ch12_24.svg")
 
 同样，模型用 `fit_model()` 函数估计：
 
-#codeimg("code/ch12_25.png")
+#codeimg("figures/code_ch12_25.svg")
 
 每个簇的结果可以一次绘制一个（默认交互式），或在一张联合图中绘制。这里选择后者（见图 7），同时说明其他一些绘图选项：
 
-#codeimg("code/ch12_26.png")
+#codeimg("figures/code_ch12_26.svg")
 
-#imgfig("7", [具有三个簇的 MMM], "figures/ch12_07.png", width: 92%)
+#imgfig("7", [具有三个簇的 MMM], "figures/ch12_07.svg", width: 92%)
 
 下面的代码绘制每个簇的序列分布图（图 8）。在簇 1 中，向下流动概率低而向上流动概率高，因此该簇描述领导轨迹。在簇 2 中，最粗的箭头指向中介者和孤立者角色，因此该簇描述在协作中具有较不核心角色的轨迹。在簇 3 中，进入中介者角色的转换概率最高，但也有一些从中介者到领导者的转换，因此与簇 1 相比，该簇描述参与水平更中等的轨迹。在可视化最可能簇中的序列时更容易看到这种行为。图为交互式，因此需要在控制台按“Enter”生成每张图。或者，我们可以使用 `which.plots` 参数指定要绘制哪个簇。
 
-#imgfig("8", [用混合马尔可夫模型估计的最可能簇的状态分布图。(a) 簇 1。(b) 簇 2。(c) 簇 3], "figures/ch12_08.png", width: 92%)
+#imgfig("8", [用混合马尔可夫模型估计的最可能簇的状态分布图。(a) 簇 1。(b) 簇 2。(c) 簇 3], "figures/ch12_08.svg", width: 92%)
 
-#codeimg("code/ch12_27.png")
+#codeimg("figures/code_ch12_27.svg")
 
 我们可以向模型添加协变量来解释簇归属概率。为此，需要提供数据框（参数 `data`）和相应公式（参数 `formula`）。示例数据使用教程开头创建的数据框 `cov_data`，包含 `ID` 和 `GPA` 列，其中 `ID` 变量的顺序与序列数据 `roles_seq` 匹配（注意 `ID` 变量不用于模型构建，因此用户需确保两个矩阵按 `ID` 排序）。现在我们可以使用学生 GPA 水平信息作为簇归属的预测因子。
 
 从随机起始值对复杂模型进行数值估计可能导致收敛问题和其他估计问题（例如可能收到 EM 算法失败的警告）。为避免此类问题，给出有信息的起始值通常有帮助。该模型比无协变量的模型更复杂，从随机起始值估计会导致收敛问题（此处未显示）。为便于模型估计，我们使用先前 MMM 的结果作为有信息的起始值。这里还通过在公式中添加 0 去除公共截距，简化了后续协变量效应的解释（不是与参考类别比较，而是得到三个 GPA 类别各自的系数）。
 
-#codeimg("code/ch12_28.png")
+#codeimg("figures/code_ch12_28.svg")
 
 同样，模型用 `fit_model()` 函数估计。这里使用带 50 次随机起始值重启的 EM 算法：
 
-#codeimg("code/ch12_29.png")
-#codeimg("code/ch12_30.png")
+#codeimg("figures/code_ch12_29.svg")
+#codeimg("figures/code_ch12_30.svg")
 
 模型估计了 50 + 1 次（首先从我们提供的起始值，然后从 50 个随机值）。我们得到一个关于 EM 算法失败的警告，但有 50 轮估计成功。可以检查最佳模型从不同起始值被找到多次（确切地说是 37 次）：
 
-#codeimg("code/ch12_31.png")
-#codeimg("code/ch12_32.png")
+#codeimg("figures/code_ch12_31.svg")
+#codeimg("figures/code_ch12_32.svg")
 
 现在我们可以相当确定找到了最优模型，可以继续解释结果。各簇与此前发现的非常相似。我们可以给簇更信息丰富的标签，然后在图 9 中显示每个簇的状态分布图：
 
-#codeimg("code/ch12_33.png")
+#codeimg("figures/code_ch12_33.svg")
 
-#imgfig("9", [用带协变量的混合马尔可夫模型估计的最可能簇的状态分布图。(a) 主要领导者。(b) 孤立者/中介者。(c) 中介者/领导者], "figures/ch12_09.png", width: 92%)
+#imgfig("9", [用带协变量的混合马尔可夫模型估计的最可能簇的状态分布图。(a) 主要领导者。(b) 孤立者/中介者。(c) 中介者/领导者], "figures/ch12_09.svg", width: 92%)
 
 模型摘要显示协变量参数估计以及先验和后验簇归属概率的信息（分别指条件化于观测序列之前或之后的簇归属概率）：
 
-#codeimg("code/ch12_34.png")
-#codeimg("code/ch12_35.png")
+#codeimg("figures/code_ch12_34.svg")
+#codeimg("figures/code_ch12_35.svg")
 
 我们首先解释先验和后验簇归属概率信息，然后解释协变量效应。首先，先验簇概率的均值给出每个簇在整个学生总体中的可能性（Mediator 33%、Leader 24%、Isolate 43%）。其次，“Most probable clusters”显示如果每名学生被分类到其簇归属概率最高的簇时的组大小和比例。第三，分类表显示按最可能簇（行）的均值簇概率（列）。我们可以看到各簇相当清晰（簇归属确定性相当高），因为表中对角线的归属概率较大。分类不确定性最高的是 Mediator/leader 簇（在这些该簇归属概率最高的学生中，平均簇归属为 Mediator/leader 簇 83%、Mainly leader 簇 6%、Isolate/mediator 簇 11%），而 Mainly leader 簇最高（Mainly leader 簇 92%、Mediator/leader 簇 8%、Isolate/mediator 簇 0.1%）。
 
 “Covariate effects”部分显示协变量的参数估计。这些值的解释类似于多项逻辑回归，即可以解释效应的方向和不确定性——相对于参考簇 Mainly leader——但不能直接解释效应的大小（大小在对数几率尺度上）。我们可以看到，与 Mainly leader 簇相比，低 GPA 的个体更常归入 Isolate/mediator 簇和 Mediator/leader 簇（即标准误与参数估计相比很小），而高 GPA 的个体更少归入 Mediator/leader 簇，但归入 Isolate/mediator 簇的可能性没有更高或更低。对于像 GPA 这样的分类协变量，我们可以通过以下调用很容易地从估计中计算先验簇归属概率：
 
-#codeimg("code/ch12_36.png")
-#codeimg("code/ch12_37.png")
+#codeimg("figures/code_ch12_36.svg")
+#codeimg("figures/code_ch12_37.svg")
 
 该矩阵行显示协变量水平，列显示簇。在高 GPA 学生中，40%（0.40497）被分类为 Mainly leaders，39% 为 Isolate/mediators，21% 为 Mediator/leaders。中等 GPA 学生的分类相对均匀（25% Mainly leaders、37% Isolate/mediators、38% Mediator/leaders），而大多数低 GPA 学生被分类为 Isolate/mediators 或 Mediator/leaders（分别为 52% 和 40%）。
 
 摘要对象还计算每个学生的先验和后验簇归属。为简洁起见在此省略，但演示可以如下获得：
 
-#codeimg("code/ch12_38.png")
+#codeimg("figures/code_ch12_38.svg")
 
 === 4.2.4　混合隐马尔可夫模型
 
 最后，我们继续到最复杂的模型——MHMM。为定义 MHMM，我们使用 `build_mhmm()` 函数。同样，可以使用参数 `n_states`，现在它是一个向量，显示每个簇中的隐藏状态数（向量长度定义簇数）。我们首先估计一个具有三个簇、每个簇两个隐藏状态的 MHMM：
 
-#codeimg("code/ch12_39.png")
-#codeimg("code/ch12_40.png")
+#codeimg("figures/code_ch12_39.svg")
+#codeimg("figures/code_ch12_40.svg")
 
 此时我们得到一个关于 EM 算法失败的报错。这意味着算法未能从 `build_mhmm()` 函数生成的随机起始值中找到参数估计，需要调整代码。
 
 MHMM 参数的起始值可通过 `initial_probs`、`transition_probs` 和 `emission_probs` 参数给出。对于 MHMM，它们是向量和矩阵的列表，每个簇一个。我们对每个簇使用相同的隐藏状态数（两个）。我们自己定义转换和发射概率以及回归系数的初始值。还限制初始状态概率，使每个簇中每名学生都被迫从相同的（第一）隐藏状态开始。
 
-#codeimg("code/ch12_41.png")
-#codeimg("code/ch12_42.png")
+#codeimg("figures/code_ch12_41.svg")
+#codeimg("figures/code_ch12_42.svg")
 
 既然已构建 MHMM，我们可以估计其参数：
 
-#codeimg("code/ch12_43.png")
+#codeimg("figures/code_ch12_43.svg")
 
 现在可以检查对数似然值在 101 次估计中出现了多少次：
 
-#codeimg("code/ch12_44.png")
-#codeimg("code/ch12_45.png")
+#codeimg("figures/code_ch12_44.svg")
+#codeimg("figures/code_ch12_45.svg")
 
 最佳模型在 101 次中被找到 16 次，不过第二好模型的对数似然为 −3519.5，与最优模型（−3519.24）几乎无法区分。
 
 我们通过观察每个簇中的序列图开始解释模型（见图 10）。函数调用是交互式的；如前，如果只想绘制一个簇，可以使用 `which.plots` 参数：
 
-#codeimg("code/ch12_46.png")
+#codeimg("figures/code_ch12_46.svg")
 
 我们还可以可视化每个簇中的模型参数（见图 11）：
 
-#codeimg("code/ch12_47.png")
-#codeimg("code/ch12_48.png")
+#codeimg("figures/code_ch12_47.svg")
+#codeimg("figures/code_ch12_48.svg")
 
 基于这两张图，我们可确定簇 1 描述以领导者开始、然后转为在中介者和领导者之间交替的学生；簇 2 描述以孤立者和中介者角色交替开始、然后主要转为在中介者和领导者角色之间交替的学生；簇 3 描述以孤立者和中介者角色交替开始、之后在孤立者/中介者与中介者/领导者之间转换的学生。
 
-#codeimg("code/ch12_49.png")
+#codeimg("figures/code_ch12_49.svg")
 
 使用 `summary(fit_mhmm_2$model)` 可得到协变量的参数估计和标准误以及聚类信息：
 
-#codeimg("code/ch12_50.png")
-#codeimg("code/ch12_51.png")
-#codeimg("code/ch12_52.png")
+#codeimg("figures/code_ch12_50.svg")
+#codeimg("figures/code_ch12_51.svg")
+#codeimg("figures/code_ch12_52.svg")
 
 我们可以看到属于每个簇的先验概率差别很大：一半学生可描述为交替型，其余学生中向下转换更典型（31%）。根据分类表，向下转换簇相当清晰，而其他两个簇部分重叠（关于分类表解释的更多信息见 MMM 示例）。
 
 协变量效应表显示，与交替型簇相比，低 GPA 学生更不可能归入向上或向下转换簇，高 GPA 学生更不可能归入向上转换簇。同样，我们可以计算按 GPA 水平属于每个簇的概率：
 
-#codeimg("code/ch12_53.png")
-#codeimg("code/ch12_54.png")
+#codeimg("figures/code_ch12_53.svg")
+#codeimg("figures/code_ch12_54.svg")
 
 表显示，低 GPA 学生通常属于交替型簇（70% 概率），而高 GPA 学生主要归入向下转换簇（47%）或交替型簇（50%）。大多数中等 GPA 学生归入向上转换簇（39%），但交替型簇的概率几乎同样高（36%），向下转换簇也相当高（25%）。
 
@@ -354,33 +364,33 @@ MHMM 参数的起始值可通过 `initial_probs`、`transition_probs` 和 `emiss
 
 现在让我们逐步分析。下一段代码导入序列分析章节准备好的序列数据。数据属于一门学习分析课程，事件是学生动作的编码轨迹日志，如 Course view、Instructions、Practicals、Social 等。然后，我们使用 `TraMineR` 的 `seqdef()` 函数构建序列对象。
 
-#codeimg("code/ch12_55.png")
+#codeimg("figures/code_ch12_55.svg")
 
 在继续之前，建议可视化序列。图 12 显示按起始状态排序的序列索引图。数据比先前分析的协作角色和成就序列大得多；有 9478 个观测，字母表有 12 个状态。与先前示例不同，序列长度差异很大。因此，较短序列包含缺失值以填充数据框中的空单元格，但没有内部空隙。用 `seqdef` 函数创建序列对象时，`TraMineR` 允许区分真实缺失值（`NA`，真实状态未知）和用于把序列填充到等长的技术缺失值（`void`）。`seqHMM` 包能够处理这两种缺失值，并对其稍作不同对待，例如在计算隐藏状态最可能路径时。
 
-#imgfig("12", [学习管理系统日志的序列索引图], "figures/ch12_12.png", width: 86%)
+#imgfig("12", [学习管理系统日志的序列索引图], "figures/ch12_12.svg", width: 86%)
 
-#codeimg("code/ch12_56.png")
+#codeimg("figures/code_ch12_56.svg")
 
 可以通过估计和绘制转换概率进行简单转换分析。这可以使用 `TraMineR` 包完成。不过，这种简单方法有缺点，建议估计 MM 并利用其全部能力。下一段代码使用 `TraMineR` 包的 `seqtrate()` 函数估计完整数据集的转换概率（见表 7）。
 
-#codeimg("code/ch12_57.png")
+#codeimg("figures/code_ch12_57.svg")
 
-#imgtab("7", [转换概率], "tables/ch12_07.png", width: 86%)
+#imgtab("7", [转换概率], "figures/tab_ch12_07.svg", width: 86%)
 
 如前所述，我们将使用更适合大型过程模型的新绘图技术。下面使用 `qgraph` 包的 `qgraph()` 函数绘制转换概率（图 13）。我们使用一些参数改进过程模型可视化。首先，使用参数 `cut = 0.15` 使概率低于 0.15 的边以较细的粗细和较低的颜色强度显示，使图更易读、不那么拥挤，并突出重要的边。参数 `minimum = 0.05` 隐藏低于概率阈值 0.05 的小边。使用 `edge.labels = TRUE` 把转换概率显示为边标签。参数 `color` 通过 `cpal()` 函数从序列获取调色板，参数 `curveAll = TRUE` 确保图显示曲线边。“colorblind”主题确保所有人无论色觉能力都能看到颜色。最后，`mar` 调整图区域内的边距。
 
-#codeimg("code/ch12_58.png")
+#codeimg("figures/code_ch12_58.svg")
 
-#imgfig("13", [整体过程的过程图], "figures/ch12_13.png", width: 88%)
+#imgfig("13", [整体过程的过程图], "figures/ch12_13.svg", width: 88%)
 
 `seqtrate()` 函数只计算转换概率，不计算初始概率。虽然计算从每个状态开始的 proportion 并不难，但我们也可以估计一个简单的马尔可夫模型，用一条短命令完成同样的事情。我们按第 4.2 节使用 `build_mm()` 函数，回想 `build_mm()` 与 `build_hmm()`、`build_mmm()` 和 `build_mhmm()` 不同，是唯一自动估计模型参数的构建函数。
 
 绘图现在包括一个额外选项 `pie = overallmodel$initial_probs`，告诉 `qgraph` 使用拟合 MM 的初始概率作为图 14 中节点边缘饼图的大小。例如，Course view 周围的饼图约为半个圆，对应从 Course view 开始的初始概率 0.48。另请注意，除这些初始概率外，图的其他部分与通过 `seqtrate()` 生成的图相同。
 
-#imgfig("14", [带初始概率的整体过程过程图], "figures/ch12_14.png", width: 88%)
+#imgfig("14", [带初始概率的整体过程过程图], "figures/ch12_14.svg", width: 88%)
 
-#codeimg("code/ch12_59.png")
+#codeimg("figures/code_ch12_59.svg")
 
 绘制完整数据集的转换后，我们现在可以寻找转换模式，即数据中重复出现的典型转换模式（簇）。过程与之前相同。在下一个例子中，我们使用 `build_mmm()` 函数构建包含四个簇的模型作为演示。理想情况下，研究者应估计若干模型，并根据模型选择准则（如 BIC）值以及可解释性选择最佳模型。
 
@@ -388,38 +398,38 @@ MHMM 参数的起始值可通过 `initial_probs`、`transition_probs` 和 `emiss
 
 虽然理论上许多全局优化算法最终应该找到全局最优，但实践中无法保证在有限时间内找到。因此，如之前一样，实践中建议尝试不同全局/局部优化算法和/或具有不同初始值的 EM 算法，以更可能找到全局最优（进一步讨论见 \[4\]）。
 
-#codeimg("code/ch12_60.png")
-#codeimg("code/ch12_61.png")
-#codeimg("code/ch12_62.png")
+#codeimg("figures/code_ch12_60.svg")
+#codeimg("figures/code_ch12_61.svg")
+#codeimg("figures/code_ch12_62.svg")
 
 在绘制簇之前，让我们做一些清理。首先，获取每个簇的转换概率并赋给变量，便于操作和使用。同样，可以提取每个簇的初始概率。
 
-#codeimg("code/ch12_63.png")
+#codeimg("figures/code_ch12_63.svg")
 
 绘制过程图的方式与之前相同。不过，若需要比较簇，最好使用统一布局。可以使用 `averageLayout()` 函数计算平均布局，它接受四个簇的转换概率作为输入，并创建平均布局。另一种选择是使用前面例子中整体图的相同布局，可从绘图对象 `overallplot$layout` 获得。若想以与整体图相同的布局绘制对应每个簇的四张图，这很有帮助（见图 15）。
 
-#codeimg("code/ch12_64.png")
+#codeimg("figures/code_ch12_64.svg")
 
-#imgfig("15", [每个簇的过程图], "figures/ch12_15.png", width: 92%)
+#imgfig("15", [每个簇的过程图], "figures/ch12_15.svg", width: 92%)
 
-#codeimg("code/ch12_65.png")
-#codeimg("code/ch12_66.png")
+#codeimg("figures/code_ch12_65.svg")
+#codeimg("figures/code_ch12_66.svg")
 
 研究者往往感兴趣的是比较两个预先定义的固定组（例如高成就者和低成就者），而不是比较计算得到的簇。下一个例子比较基于成就水平划分的高成就者与低成就者。首先，需要为每个组创建单独的序列对象。我们通过筛选完成，也可以用其他方式，例如为每个组从头创建两条序列。下一步是分别对每组构建 MM。
 
-#codeimg("code/ch12_67.png")
+#codeimg("figures/code_ch12_67.svg")
 
 在绘制各组之前，如前面一样做一些清理。首先，获取每组的转换和初始概率，并计算平均布局。请注意，若将模型相互比较并需要统一框架，可以使用前面示例的布局。绘图方式与之前相同（见图 16）。
 
-#imgfig("16", [使用平均布局的高成就者和低成就者过程图], "figures/ch12_16.png", width: 92%)
+#imgfig("16", [使用平均布局的高成就者和低成就者过程图], "figures/ch12_16.svg", width: 92%)
 
-#codeimg("code/ch12_68.png")
+#codeimg("figures/code_ch12_68.svg")
 
 我们还可以绘制差异图（见图 17），即低成就者比高成就者做得少的地方。此时，红边为负（他们做得更少的转换），蓝边为正（他们比高成就者做得更多的转换）。如所见，差异并不那么大。事实上，比较高低成就者的许多文献使用更高的阈值，例如前 25% 对后 25%，甚至前 10% 对后 10%。
 
-#codeimg("code/ch12_69.png")
+#codeimg("figures/code_ch12_69.svg")
 
-#imgfig("17", [使用平均布局的高成就者与低成就者过程图之差], "figures/ch12_17.png", width: 88%)
+#imgfig("17", [使用平均布局的高成就者与低成就者过程图之差], "figures/ch12_17.svg", width: 88%)
 
 = 5　结论与延伸阅读
 

@@ -17,7 +17,7 @@
 #let W = 14
 #let u = W / 619
 #set page(width: W * 1cm, height: 512 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 11pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 7.31pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -48,28 +48,28 @@
 //   在 p = 4 bar 处的通量；color: 线色；kind: 标记形状
 // ---------------------------------------------------------------------
 #let series = (
-  (temp: "25 °C", vals: (3.3, 7.0, 10.4, 13.7), fit4: 13.7, pred4: 12.9, col: c-ink, kind: "square"),
-  (temp: "30 °C", vals: (3.7, 7.7, 11.5, 15.6), fit4: 15.6, pred4: 15.4, col: c-gray, kind: "diamond"),
-  (temp: "35 °C", vals: (4.4, 8.8, 13.2, 17.4), fit4: 17.4, pred4: 17.0, col: c-green, kind: "triangle"),
-  (temp: "40 °C", vals: (5.2, 10.2, 15.4, 20.3), fit4: 20.3, pred4: 21.2, col: c-blue, kind: "circle"),
-  (temp: "45 °C", vals: (5.9, 11.7, 17.7, 23.7), fit4: 23.7, pred4: 22.3, col: c-ink, kind: "cross"),
-  (temp: "50 °C", vals: (6.7, 13.3, 19.7, 26.0), fit4: 26.0, pred4: 27.8, col: c-orange, kind: "square"),
+  (temp: "25 °C", vals: (3.3, 7.0, 10.4, 13.7), fit4: 13.7, pred4: 12.9, col: c-ink, kind: "正方形"),
+  (temp: "30 °C", vals: (3.7, 7.7, 11.5, 15.6), fit4: 15.6, pred4: 15.4, col: c-gray, kind: "菱形"),
+  (temp: "35 °C", vals: (4.4, 8.8, 13.2, 17.4), fit4: 17.4, pred4: 17.0, col: c-green, kind: "三角形"),
+  (temp: "40 °C", vals: (5.2, 10.2, 15.4, 20.3), fit4: 20.3, pred4: 21.2, col: c-blue, kind: "圆圈"),
+  (temp: "45 °C", vals: (5.9, 11.7, 17.7, 23.7), fit4: 23.7, pred4: 22.3, col: c-ink, kind: "交叉"),
+  (temp: "50 °C", vals: (6.7, 13.3, 19.7, 26.0), fit4: 26.0, pred4: 27.8, col: c-orange, kind: "正方形"),
 )
 
 // 标记绘制（中心 x, y 为像素坐标）
 #let marker(x, y, kind, col) = {
-  if kind == "square" {
+  if kind == "正方形" {
     let r = 5.6
     draw.rect(P(x - r, y - r), P(x + r, y + r), fill: col, stroke: mark-stroke)
-  } else if kind == "diamond" {
+  } else if kind == "菱形" {
     let r = 6.8
     draw.line(P(x, y - r), P(x + r, y), P(x, y + r), P(x - r, y), close: true, fill: c-gray, stroke: mark-stroke)
-  } else if kind == "triangle" {
+  } else if kind == "三角形" {
     let r = 7.2
     draw.line(P(x, y - r), P(x + r * 0.9, y + r * 0.75), P(x - r * 0.9, y + r * 0.75), close: true, fill: c-green, stroke: mark-stroke)
-  } else if kind == "circle" {
+  } else if kind == "圆圈" {
     draw.circle(P(x, y), radius: 5.6 * u, fill: col, stroke: mark-stroke)
-  } else if kind == "cross" {
+  } else if kind == "交叉" {
     let r = 5.6
     let st = stroke(paint: c-ink, thickness: 1.6pt)
     draw.line(P(x - r, y - r), P(x + r, y + r), stroke: st)
@@ -124,25 +124,25 @@
   // 横轴 0–5
   for p in range(0, 6) {
     draw.line(P(X(p), 419), P(X(p), 419 + 6), stroke: frame-stroke)
-    draw.content(P(X(p), 444), text(size: 11pt, fill: c-ink, [#p]), anchor: "center")
+    draw.content(P(X(p), 444), text(size: 7.31pt, fill: c-ink, [#p]), anchor: "center")
   }
   // 纵轴 0–30（间隔 5）
   for k in range(0, 7) {
     let v = k * 5
     draw.line(P(111, Y(v)), P(111 - 6, Y(v)), stroke: frame-stroke)
-    draw.content(P(88, Y(v)), text(size: 11pt, fill: c-ink, [#v]), anchor: "east")
+    draw.content(P(88, Y(v)), text(size: 7.31pt, fill: c-ink, [#v]), anchor: "east")
   }
   // 横轴标题
   draw.content(
     P((111 + 602) / 2, 483),
-    text(size: 12.5pt, weight: "bold", fill: c-ink, [Pressure p [bar]]),
+    text(size: 8.3pt, weight: "bold", fill: c-ink, [Pressure p [bar]]),
     anchor: "center",
   )
   // 纵轴标题（旋转 -90°）
   draw.content(
     P(31, (24 + 419) / 2),
     text(
-      size: 12.5pt,
+      size: 8.3pt,
       weight: "bold",
       fill: c-ink,
       rotate(-90deg, reflow: true, [Flux [Lm#super[-2]h#super[-1]]]),
@@ -158,10 +158,10 @@
     fill: white,
     stroke: stroke(paint: c-ink, thickness: 1.5pt),
   )
-  draw.content(P(147, 59), text(size: 10.5pt, fill: c-ink, [experimental: data points]), anchor: "west")
-  draw.content(P(147, 81), text(size: 10.5pt, fill: c-ink, [model fit:]), anchor: "west")
+  draw.content(P(147, 59), text(size: 6.97pt, fill: c-ink, [实验：数据点]), anchor: "west")
+  draw.content(P(147, 81), text(size: 6.97pt, fill: c-ink, [模型拟合：]), anchor: "west")
   draw.line(P(319, 81), P(365, 81), stroke: stroke(paint: c-ink, thickness: 1.6pt))
-  draw.content(P(147, 103), text(size: 10.5pt, fill: c-ink, [model prediction:]), anchor: "west")
+  draw.content(P(147, 103), text(size: 6.97pt, fill: c-ink, [模型预测：]), anchor: "west")
   draw.line(
     P(319, 103),
     P(365, 103),
@@ -180,11 +180,11 @@
     let s = series.at(i)
     let yy = 272 + i * 25
     marker(503, yy, s.kind, s.col)
-    if s.kind == "cross" {
+    if s.kind == "交叉" {
       // 图例中 45 °C 的符号略小，避免压到文字
-      draw.content(P(520, yy), text(size: 10.5pt, fill: c-ink, [#s.temp]), anchor: "west")
+      draw.content(P(520, yy), text(size: 6.97pt, fill: c-ink, [#s.temp]), anchor: "west")
     } else {
-      draw.content(P(520, yy), text(size: 10.5pt, fill: c-ink, [#s.temp]), anchor: "west")
+      draw.content(P(520, yy), text(size: 6.97pt, fill: c-ink, [#s.temp]), anchor: "west")
     }
   }
 })

@@ -1,20 +1,9 @@
-#import "./coverkit.typ": cover-page-kit
+#show "…": it => text(font: "Noto Serif SC", it)
+#import "cover_b2.typ": b2cover-page
 #import "template.typ": *
 #show: book
 
-#cover-page-kit((
-  layout: "split", motif: "network", seed: 8,
-  bg: rgb("#f4f1e8"), deep: rgb("#152b45"), ink: rgb("#f8f4e8"), subink: rgb("#6c6b63"), accent: rgb("#ddb060"), accent2: rgb("#ecd09c"), accent_ink: rgb("#9a6a22"), bodyink: rgb("#16283c"), m1: rgb("#1e3c5e"), m2: rgb("#b57b2e"), m3: rgb("#f4f1e8"),
-  size: 38pt,
-  series: "SPRINGER · MEDICINE",
-  title: ("患者安全与", "临床风险管理教科书"),
-  orig: "Textbook of Patient Safety and Clinical Risk Management",
-  tags: "患者安全 · 临床风险 · 医疗质量 · 开放获取",
-  authors: "利亚姆·唐纳森 等　编",
-  authors_orig: "Liam Donaldson, Walter Ricciardi, Susan Sheridan, Riccardo Tartaglia (Eds.)",
-  pub: "Springer　·　2021",
-  foot: "开放获取 · CC BY 4.0",
-))
+#b2cover-page()
 #title-page()
 
 #set page(numbering: "i")

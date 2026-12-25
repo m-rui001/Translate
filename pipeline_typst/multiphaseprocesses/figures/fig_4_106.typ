@@ -76,7 +76,7 @@
   // ================= 面板 (a) =================
   tag(32, 32, "a")
   axes(88, 523, 1, (0, 10, 20, 30), ("0", "10", "20", "30"))
-  draw.content(P(305, 561), text(size: 11.5pt)[Volume fraction water φ#sub[w] [vol%]], anchor: "center")
+  draw.content(P(305, 561), text(size: 11.5pt)[Volume fraction water φ#sub[w] [体积%]], anchor: "center")
 
   // 数据点
   // x = 0：w/o 菱形
@@ -105,7 +105,7 @@
 
   // 图例框（左上）
   roundbox(95, 95, 238, 248)
-  let legend-a = ("water", "1-dodecene", "HDK H20", "hydrogen", "T = 90°C")
+  let legend-a = ("水", "1-十二烯", "HDK H20", "氢", "T = 90°C")
   for (i, line) in legend-a.enumerate() {
     draw.content(P(108, 122 + i * 26), text(size: 10.5pt, line), anchor: "west")
   }
@@ -122,7 +122,7 @@
   draw.content(P(263, 137), text(size: 10pt)[40], anchor: "center")
   draw.content(P(292, 137), text(size: 10pt)[30], anchor: "center")
   draw.content(P(326, 137), text(size: 10pt)[15], anchor: "center")
-  draw.content(P(395, 112), text(size: 10pt)[system], anchor: "center")
+  draw.content(P(395, 112), text(size: 10pt)[系统], anchor: "center")
   draw.content(P(481, 109), text(size: 10pt)[n], anchor: "center")
   draw.content(P(481, 137), text(size: 10pt)[[min#super[-1]]], anchor: "center")
   // 行：w/o
@@ -141,7 +141,7 @@
   // ================= 面板 (b) =================
   tag(545, 32, "b")
   axes(621, 1036, 1, (0, 0.5, 1.0), ("0.0%", "0.5%", "1.0%"))
-  draw.content(P(828, 561), text(size: 11.5pt)[Particle mass fraction w [wt%]], anchor: "center")
+  draw.content(P(828, 561), text(size: 11.5pt)[Particle mass fraction w [重量%]], anchor: "center")
 
   // 数据点：x=0 菱形
   diamond(622, 323, r: 9, fill: green)
@@ -158,7 +158,7 @@
 
   // 图例框（左上）
   roundbox(645, 95, 773, 248)
-  let legend-b = ("water", "1-dodecene", "HDK H20", "hydrogen", "T = 90°C", [n = 1000 min#super[−1]])
+  let legend-b = ("水", "1-十二烯", "HDK H20", "氢", "T = 90°C", [n = 1000 min#super[−1]])
   for (i, line) in legend-b.enumerate() {
     draw.content(P(656, 119 + i * 22), text(size: 9pt, line), anchor: "west")
   }
@@ -172,7 +172,7 @@
   draw.content(P(919, 112), text(size: 10pt)[PE], anchor: "center")
   draw.content(P(919, 131), text(size: 9.5pt)[[30 bar]], anchor: "center")
   draw.content(P(1000, 106), text(size: 10pt)[φ#sub[w]], anchor: "center")
-  draw.content(P(1000, 131), text(size: 9.5pt)[[vol%]], anchor: "center")
+  draw.content(P(1000, 131), text(size: 9.5pt)[[体积%]], anchor: "center")
   // 行：25 / 20 / 10
   diamond(823, 178, r: 8, fill: blue)
   sq(919, 178, r: 7, fill: blue)

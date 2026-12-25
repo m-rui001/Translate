@@ -1,0 +1,52 @@
+// 图 14.2 共地阻抗耦合模型：Z_source、Z_line、Z_load 与公共地阻抗 Zg 上的电压 Vg
+#import "./_kit.typ": *
+#fig(315, 179, 10.0, u => {
+  let bc = rgb("#1f4e9c")
+  // 上方回路
+  ln(u, (66, 130), (66, 74), stroke: 0.9pt + ink)
+  ln(u, (66, 74), (100, 74), stroke: 0.9pt + ink)
+  rect(u, 100, 62, 176, 86, fill: white, stroke: 0.9pt + ink)
+  txt(u, 138, 56, "$Z_\"source\"$", size: 8pt)
+  ln(u, (176, 74), (186, 74), stroke: 0.9pt + ink)
+  circ(u, 190, 74, 3, fill: ink)
+  ln(u, (194, 74), (242, 74), stroke: 0.9pt + ink)
+  rect(u, 242, 62, 320, 86, fill: white, stroke: 0.9pt + ink)
+  txt(u, 281, 56, "$Z_\"line\"$", size: 8pt)
+  ln(u, (320, 74), (338, 74), stroke: 0.9pt + ink)
+  circ(u, 342, 74, 3, fill: ink)
+  ln(u, (346, 74), (400, 74), stroke: 0.9pt + ink)
+  ln(u, (400, 74), (400, 92), stroke: 0.9pt + ink)
+  // 负载
+  rect(u, 386, 92, 414, 142, fill: white, stroke: 0.9pt + ink)
+  txt(u, 428, 120, "$Z_\"load\"$", size: 8pt, anchor: "left")
+  ln(u, (400, 142), (400, 158), stroke: 0.9pt + ink)
+  // 源（左）
+  circ(u, 66, 104, 18, stroke: 0.9pt + ink)
+  curve(u, ((58, 106), (62, 100), (69, 100), (73, 106)), stroke: 0.8pt + ink)
+  ln(u, (66, 122), (66, 136), stroke: 0.9pt + ink)
+  // 下方回路与地
+  ln(u, (66, 136), (66, 149), stroke: 0.9pt + ink)
+  circ(u, 66, 149, 3.2, fill: ink)
+  ln(u, (66, 149), (66, 160), stroke: 0.9pt + ink)
+  ln(u, (54, 160), (78, 160), stroke: 1.0pt + ink)
+  ln(u, (58, 165), (74, 165), stroke: 1.0pt + ink)
+  ln(u, (62, 170), (70, 170), stroke: 1.0pt + ink)
+  ln(u, (66, 149), (126, 149), stroke: 0.9pt + ink)
+  circ(u, 130, 149, 3, fill: ink)
+  ln(u, (134, 149), (184, 149), stroke: 0.9pt + ink)
+  // Zg 蓝色框
+  rect(u, 184, 137, 268, 161, fill: white, stroke: 1.6pt + bc)
+  txt(u, 226, 174, "$Z_g$", size: 8pt, fill: bc)
+  ln(u, (268, 149), (320, 149), stroke: 0.9pt + ink)
+  circ(u, 324, 149, 3, fill: ink)
+  ln(u, (328, 149), (400, 149), stroke: 0.9pt + ink)
+  ln(u, (400, 149), (400, 158), stroke: 0.9pt + ink)
+  circ(u, 400, 149, 3.2, fill: ink)
+  ln(u, (400, 158), (400, 160), stroke: 0.9pt + ink)
+  ln(u, (388, 160), (412, 160), stroke: 1.0pt + ink)
+  ln(u, (392, 165), (408, 165), stroke: 1.0pt + ink)
+  ln(u, (396, 170), (404, 170), stroke: 1.0pt + ink)
+  // Vg 蓝色箭头
+  ln(u, (274, 124), (192, 124), stroke: 1.4pt + bc, mark: (end: "stealth", scale: 0.5, fill: bc))
+  txt(u, 232, 112, "$V_g$", size: 8pt, fill: bc)
+})

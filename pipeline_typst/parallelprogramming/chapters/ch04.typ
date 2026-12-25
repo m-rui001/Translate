@@ -12,7 +12,7 @@ $ y_i = (x_(i-1) + x_i + x_(i+1))\/3, quad i = 1, dots, N-1. $
 
 我们经常谈论并行计算的“所有者计算”模型：每个处理器“拥有”某些数据项，并计算它们的值。计算中使用的值当然不必是本地数据，这正是通信需求的来源。
 
-#figbox("4.1", image("../figures/img/threepoint-interior.png", width: 78%), [三点平均的并行计算：内部点情形。])
+#figbox("4.1", image("../figures/threepoint-interior.svg", width: 78%), [三点平均的并行计算：内部点情形。])
 
 我们来考察处理器 $p$ 如何为它拥有的 $i$ 值计算 $y_i$。假设进程 $p$ 也存储这些相同下标对应的 $x_i$。现在，对许多 $i$ 值，它可以在本地计算
 
@@ -26,7 +26,7 @@ $ y_(i_p) = (x_(i_p - 1) + x_(i_p) + x_(i_p + 1))\/3 $
 
 左边的点 $x_(i_p - 1)$ 不在进程 $p$ 上（它存储在 $p-1$ 上），因此进程 $p$ 不能立刻使用它。
 
-#figbox("4.2", image("../figures/img/threepoint-msg.png", width: 78%), [三点平均的并行计算：边界点情形。])
+#figbox("4.2", image("../figures/threepoint-msg.svg", width: 78%), [三点平均的并行计算：边界点情形。])
 
 （图 4.2。）处理器 $p$ 尝试计算的最后一个下标也有类似情况：它涉及一个只存在于 $p+1$ 上的值。
 
@@ -225,7 +225,7 @@ MPI_Recv
 
 你可能会以为，发送调用把数据放到网络的某个地方，然后发送代码就可以在调用之后继续执行，如图 4.3 左侧所示。
 
-#figbox("4.3", image("../figures/img/send-ideal.png", width: 86%), [理想（左）与实际（右）的发送-接收交互。])
+#figbox("4.3", image("../figures/send-ideal.svg", width: 86%), [理想（左）与实际（右）的发送-接收交互。])
 
 但这个理想场景并不现实：它假设网络中的某处有足够缓冲区容纳所有在途消息。事实并非如此：数据驻留在发送者上，发送调用会一直阻塞，直到接收者收到全部数据。（小消息有例外，见下一节。）
 
@@ -392,9 +392,9 @@ if ( /* I am not the first processor */ )
 
 从某种意义上说，这段代码做了你期望的事：它能够终止（而不是永远挂起在死锁上），并以正确的方式交换数据。不过，现在的执行出现了意外的*串行化*：任何时刻只有一个处理器在活动，因此本应并行的操作变成了串行操作。如图 4.4 所示。
 
-#figbox("4.4", image("../figures/img/linear-serial.png", width: 86%), [简单发送-接收代码的跟踪图。])
+#figbox("4.4", image("../figures/linear-serial.svg", width: 86%), [简单发送-接收代码的跟踪图。])
 
-#figbox("4.5", image("../figures/img/halo1d.png", width: 88%), [左右通信的 halo 区域。])
+#figbox("4.5", image("../figures/halo1d.svg", width: 88%), [左右通信的 halo 区域。])
 
 如果实现这个方案，就会遇到称为“halo 区域”的现象：进程需要一些缓冲区空间来存储来自左边和/或右边的数据。如图 4.5 所示。
 
@@ -499,9 +499,9 @@ sendrecv(from=predecessor,to=successor);
 
 这个调用便于在两个处理器之间交换数据：双方都把对方同时指定为目标和源。不过，目标与源之间不必存在这种关系：可以按某种顺序从某前驱接收，同时按该顺序向某后继发送；见图 4.6。
 
-#figbox("4.6", image("../figures/img/sendrecv-right.png", width: 82%), [一次 MPI Sendrecv 调用。])
+#figbox("4.6", image("../figures/sendrecv-right.svg", width: 82%), [一次 MPI Sendrecv 调用。])
 
-#figbox("4.7", image("../figures/img/sendrecv-steps.png", width: 82%), [用两步 send/recv 完成三点组合。])
+#figbox("4.7", image("../figures/sendrecv-steps.svg", width: 82%), [用两步 send/recv 完成三点组合。])
 
 上面的三点组合方案需要把数据同时向左和向右移动，因此需要两次 `MPI_Sendrecv` 调用；见图 4.7。
 
@@ -516,7 +516,7 @@ sendrecv(from=predecessor,to=successor);
 
 下面的练习让你用 send-receive 调用实现一个排序算法#footnote[有一个 `MPI_Compare_and_swap` 调用，不要用它。]。
 
-#figbox("4.8", image("../figures/img/swapsort1.png", width: 82%), [4 个元素上的奇偶转置排序。])
+#figbox("4.8", image("../figures/swapsort1.svg", width: 82%), [4 个元素上的奇偶转置排序。])
 
 #exercise-box("4.9", [
   一个非常简单的排序算法是交换排序（或奇偶转置排序）：成对的处理器比较数据，必要时交换。基本步骤称为比较-交换：一对处理器各自把数据发给对方，一个保留较小值，另一个保留较大值。为简单起见，本题给每个处理器一个数。
@@ -526,7 +526,7 @@ sendrecv(from=predecessor,to=successor);
   用 `MPI_Sendrecv` 实现这个算法。（必要时对边界情况使用 `MPI_PROC_NULL`。）用收集调用在排序过程开始和结束时打印分布式数组的全局状态。
 ])
 
-#figbox("4.9", image("../figures/img/swapsort2.png", width: 82%), [4 个进程、每个保存 2 个元素的奇偶转置排序。])
+#figbox("4.9", image("../figures/swapsort2.svg", width: 82%), [4 个进程、每个保存 2 个元素的奇偶转置排序。])
 
 #remark-box([不能像第 3.3.2 节那样对缓冲区使用 `MPI_IN_PLACE`。替代做法是使用 `MPI_Sendrecv_replace`，它只有一个缓冲区，同时用作发送和接收缓冲区。当然，这要求发送和接收的消息都能装入这个缓冲区。])
 
@@ -558,7 +558,7 @@ $ y_i = x_(i-1) + x_i + x_(i+1), quad i = 1, dots, N-1 $
 
 不过，在某些情况下，不可能、不高效或不方便这样确定地安排发送和接收调用。
 
-#figbox("4.10", image("../figures/img/graphsend.png", width: 80%), [发送/接收模式不平衡的处理器。])
+#figbox("4.10", image("../figures/graphsend.svg", width: 80%), [发送/接收模式不平衡的处理器。])
 
 图 4.10 说明了这种情况：处理器组织成一般图模式，每个处理器的发送和接收数量不必匹配。
 
@@ -568,7 +568,7 @@ $ y_i = x_(i-1) + x_i + x_(i+1), quad i = 1, dots, N-1 $
 
 上一节看到，如果想避免死锁和性能问题，阻塞通信会让编程变得棘手。这些例程的主要优点是你能完全控制数据的位置：如果发送调用返回，数据就已经成功被接收，发送缓冲区可以另作他用或释放。
 
-#figbox("4.11", image("../figures/img/send-nonblocking.png", width: 86%), [非阻塞发送。])
+#figbox("4.11", image("../figures/send-nonblocking.svg", width: 86%), [非阻塞发送。])
 
 相比之下，非阻塞调用 `MPI_Isend` 和 `MPI_Irecv`（其中 `I` 代表 *immediate* 或 *incomplete*）不等待对应操作：它们实际上告诉运行时系统“这里有一些数据，请按如下方式发送”，或者“这里有一些缓冲区空间，请期待这样那样的数据到来”。如图 4.11 所示。
 
@@ -690,7 +690,7 @@ MPI_Waitall(2*nprocs,requests,MPI_STATUSES_IGNORE);
 
 作为示例，我们用非阻塞执行和 `MPI_Waitall` 来实现习题 4.4 及其跟踪图 4.4。图 4.12 给出了这个代码变体的跟踪图。
 
-#figbox("4.12", image("../figures/img/linear-nonblock.png", width: 86%), [相邻处理器之间非阻塞发送的跟踪图。])
+#figbox("4.12", image("../figures/linear-nonblock.svg", width: 86%), [相邻处理器之间非阻塞发送的跟踪图。])
 
 #exercise-box("4.11", [
   重做习题 4.6，考虑把阻塞调用替换为非阻塞调用。`MPI_Isend`/`MPI_Irecv` 调用与对应的 `MPI_Wait` 之间可以相隔多远？（本练习的骨架代码见 `bucketpipenonblock`。）

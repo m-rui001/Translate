@@ -15,15 +15,15 @@
       #it
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.0em, below: 0.5em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set text(size: 12.6pt, weight: "bold")
     #it
   ]
-  show heading.where(level: 3): it => block(above: 0.8em, below: 0.35em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.8em, below: 0.8em, width: 100%)[
     #set text(size: 11pt, weight: "bold")
     #it
   ]
-  show heading.where(level: 4): it => block(above: 0.7em, below: 0.3em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.7em, below: 0.8em, width: 100%)[
     #set text(size: 10.5pt, weight: "bold")
     #it
   ]

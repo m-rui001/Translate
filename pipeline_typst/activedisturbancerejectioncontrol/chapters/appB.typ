@@ -13,9 +13,9 @@
 
 为帮助用户更轻松地上手 ADRC 模块，提供了三个模型示例：水箱系统的水位控制（见图 B.1.2）、DC-DC 升压变换器的电压控制，以及无刷直流电机（BLDC）的转速控制。我们有一点提醒：那里展示的 ADRC 相对 PID 控制器的性能优势，至少部分应归因于后者的整定与实现细节，而后者仍有改进空间。
 
-#fig("B.1.1", [Simulink Control Design 中“Active Disturbance Rejection Control”模块的符号与参数], image("../figures/figB1.1.png", width: 100%))
+#fig("B.1.1", [Simulink Control Design 中“Active Disturbance Rejection Control”模块的符号与参数], image("../figures/figB1.1.svg", width: 100%))
 
-#fig("B.1.2", [Simulink Control Design 所提供示例之一：水箱模型的控制。对于直接从第 2 章读到这里的读者，这是一个把 ADRC 应用于类似图 2.1 引言示例的非线性对象的探索机会。请注意这是一个简化场景，采用连续时间控制器，省略了死区、测量噪声与控制信号限幅等实际因素（第 9 章讨论），这意味着你将能达到一种控制器性能——无论采用何种控制器类型——在真实装置中很可能无法复现], image("../figures/figB1.2.png", width: 100%))
+#fig("B.1.2", [Simulink Control Design 所提供示例之一：水箱模型的控制。对于直接从第 2 章读到这里的读者，这是一个把 ADRC 应用于类似图 2.1 引言示例的非线性对象的探索机会。请注意这是一个简化场景，采用连续时间控制器，省略了死区、测量噪声与控制信号限幅等实际因素（第 9 章讨论），这意味着你将能达到一种控制器性能——无论采用何种控制器类型——在真实装置中很可能无法复现], image("../figures/figB1.2.svg", width: 100%))
 
 #h2[B.2 Simulink 的 ADRC Toolbox]
 自 2021 年起，Krzysztof Łakomy 等人创建的 Simulink 版“Active Disturbance Rejection Control (ADRC) Toolbox”提供了基于误差 ADRC 的实现。它只提供一个控制器模块，如图 B.2.1 所示，但可通过若干参数与选项定制，包括把参数值作为额外输入信号馈入模块。其最重要的特性与功能为：
@@ -23,7 +23,7 @@
 - *带宽参数化：* 控制器与观测器均采用带宽参数化整定。与 B.1 节中的 ADRC 模块一样，观测器带宽参数化为绝对值（频率），而非本书采用的相对期望闭环带宽的因子。
 - *控制信号限幅与更多附加功能：* 可配置控制器输出的非对称幅值限制。作为无扰启用控制器（“抗尖峰”）的方案，可让其输出延迟激活，给观测器时间进入稳态——这就是 9.2 节讨论的跟踪方法。
 
-#fig("B.2.1", [ADRC Toolbox for Simulink 中 ADRC 控制器模块的符号与重要参数，该模块提供连续时间基于误差 ADRC 的状态空间实现], image("../figures/figB2.1.png", width: 100%))
+#fig("B.2.1", [ADRC Toolbox for Simulink 中 ADRC 控制器模块的符号与重要参数，该模块提供连续时间基于误差 ADRC 的状态空间实现], image("../figures/figB2.1.svg", width: 100%))
 
 ADRC Toolbox 包含若干示例，其中一些还可方便地与 PID 控制器结果比较：DC-DC 降压变换器的电压控制、直流电机的速度控制、耦合水箱的液位控制，以及 11.1 节所述 TCLab 套件的温度控制。
 
@@ -39,4 +39,4 @@ ADRC Toolbox 包含若干示例，其中一些还可方便地与 PID 控制器�
 
 图 B.3.1 给出该模块集提供的所有模块概览，并显示其中一个模块的参数掩膜及所实现框图。从参数掩膜可看出本书“烹饪配方”所述设计与部署 ADRC 的典型工作流程要素：对象建模、控制器与观测器整定、实现以及附加功能（采样间隔与输出限制）。这些模块的内部实现与本书附录 A 总结的框图接近。
 
-#fig("B.3.1", [作为本书补充材料发布的 Linear ADRC Blockset 概览、其中一个模块（离散时间状态空间变体）的参数掩膜，以及后者实现内部一览], image("../figures/figB3.1.png", width: 100%))
+#fig("B.3.1", [作为本书补充材料发布的 Linear ADRC Blockset 概览、其中一个模块（离散时间状态空间变体）的参数掩膜，以及后者实现内部一览], image("../figures/figB3.1.svg", width: 100%))

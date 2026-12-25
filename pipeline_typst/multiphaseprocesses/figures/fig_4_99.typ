@@ -16,7 +16,7 @@
 #let H = 565
 #let u = 20 / W // 画布宽 20 cm
 #set page(width: 20cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 13pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 8.31pt, lang: "zh", region: "cn")
 
 // 原图像素 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -152,40 +152,40 @@
   // 刻度标签
   for (k, lab) in ("2", "3", "4", "5").enumerate() {
     draw.content(P(axl(k), 505),
-      text(size: 14pt, fill: c-ink, math.equation(block: false, $10^(#lab)$)), anchor: "center")
+      text(size: 8.95pt, fill: c-ink, math.equation(block: false, $10^(#lab)$)), anchor: "center")
   }
-  draw.content(P(92, ay(100)), text(size: 14pt, fill: c-ink)[100], anchor: "east")
-  draw.content(P(92, ay(10)), text(size: 14pt, fill: c-ink)[10], anchor: "east")
-  draw.content(P(92, ay(1)), text(size: 14pt, fill: c-ink)[1], anchor: "east")
+  draw.content(P(92, ay(100)), text(size: 8.95pt, fill: c-ink)[100], anchor: "east")
+  draw.content(P(92, ay(10)), text(size: 8.95pt, fill: c-ink)[10], anchor: "east")
+  draw.content(P(92, ay(1)), text(size: 8.95pt, fill: c-ink)[1], anchor: "east")
 
   // 面板编号 (a)
   draw.circle(P(32, 29), radius: 18 * u, stroke: stroke(paint: c-ink, thickness: 1.8pt))
   draw.content(P(32, 29),
-    text(size: 16pt, weight: "bold", style: "italic", fill: c-ink)[a], anchor: "center")
+    text(size: 10.22pt, weight: "bold", style: "italic", fill: c-ink)[a], anchor: "center")
 
   // 轴标题
   draw.content(P(35, 287), angle: 90deg,
-    text(size: 15pt, fill: c-ink)[Sauter mean diameter #emph[d]#sub[3,2] [μm]])
+    text(size: 9.59pt, fill: c-ink)[Sauter mean diameter #emph[d]#sub[3,2] [μm]])
   draw.content(P(300, 540),
-    text(size: 15pt, fill: c-ink)[
+    text(size: 9.59pt, fill: c-ink)[
       Energy dissipation rate #math.equation(block: false, $epsilon$) [Wkg#super[−1]]
     ], anchor: "center")
 
   // 图例框（左下角）
   draw.rect(P(117, 405), P(258, 466), radius: 10 * u, fill: white, stroke: st-box)
   circ(134, 424)
-  draw.content(P(148, 424), text(size: 12pt, fill: c-ink)[S25N-18G], anchor: "west")
+  draw.content(P(148, 424), text(size: 7.67pt, fill: c-ink)[S25N-18G], anchor: "west")
   squ(134, 446)
-  draw.content(P(148, 446), text(size: 12pt, fill: c-ink)[S25N-10G], anchor: "west")
+  draw.content(P(148, 446), text(size: 7.67pt, fill: c-ink)[S25N-10G], anchor: "west")
 
   // 关联式圆角框（右上）
   draw.rect(P(338, 146), P(468, 206), radius: 10 * u, fill: white, stroke: st-box)
   draw.content(P(402, 165),
-    text(size: 15pt, fill: c-ink)[
+    text(size: 9.59pt, fill: c-ink)[
       #emph[d]#sub[3,2] ∼ #math.equation(block: false, $epsilon^(-0.45)$)
     ], anchor: "center")
   draw.content(P(402, 190),
-    text(size: 15pt, fill: c-ink)[R#super[2] = 0.85], anchor: "center")
+    text(size: 9.59pt, fill: c-ink)[R#super[2] = 0.85], anchor: "center")
 
   // ================================================================
   // (b) 右图：d_3,2 vs 尖端速度/间隙宽度
@@ -211,32 +211,32 @@
 
   // 刻度标签
   draw.content(P(bx0, 505),
-    text(size: 14pt, fill: c-ink, math.equation(block: false, $10^4$)), anchor: "center")
+    text(size: 8.95pt, fill: c-ink, math.equation(block: false, $10^4$)), anchor: "center")
   draw.content(P(bx1, 505),
-    text(size: 14pt, fill: c-ink, math.equation(block: false, $10^5$)), anchor: "center")
-  draw.content(P(623, ay(100)), text(size: 14pt, fill: c-ink)[100], anchor: "east")
-  draw.content(P(623, ay(10)), text(size: 14pt, fill: c-ink)[10], anchor: "east")
-  draw.content(P(623, ay(1)), text(size: 14pt, fill: c-ink)[1], anchor: "east")
+    text(size: 8.95pt, fill: c-ink, math.equation(block: false, $10^5$)), anchor: "center")
+  draw.content(P(623, ay(100)), text(size: 8.95pt, fill: c-ink)[100], anchor: "east")
+  draw.content(P(623, ay(10)), text(size: 8.95pt, fill: c-ink)[10], anchor: "east")
+  draw.content(P(623, ay(1)), text(size: 8.95pt, fill: c-ink)[1], anchor: "east")
 
   // 面板编号 (b)
   draw.circle(P(545, 29), radius: 18 * u, stroke: stroke(paint: c-ink, thickness: 1.8pt))
   draw.content(P(545, 29),
-    text(size: 16pt, weight: "bold", style: "italic", fill: c-ink)[b], anchor: "center")
+    text(size: 10.22pt, weight: "bold", style: "italic", fill: c-ink)[b], anchor: "center")
 
   // 轴标题
   draw.content(P(550, 287), angle: 90deg,
-    text(size: 15pt, fill: c-ink)[Sauter mean diameter #emph[d]#sub[3,2] [μm]])
+    text(size: 9.59pt, fill: c-ink)[Sauter mean diameter #emph[d]#sub[3,2] [μm]])
   draw.content(P(831, 540),
-    text(size: 15pt, fill: c-ink)[
-      Tip speed #emph[w]#sub[tip] / gap width [s#super[−1]]
+    text(size: 9.59pt, fill: c-ink)[
+      Tip speed #emph[w]#sub[尖端] / gap width [s#super[−1]]
     ], anchor: "center")
 
   // 关联式圆角框（右上）
   draw.rect(P(836, 158), P(1010, 242), radius: 12 * u, fill: white, stroke: st-box)
   draw.content(P(922, 181),
-    text(size: 12pt, fill: c-ink)[
-      #emph[d]#sub[3,2] ∼ (#emph[w]#sub[tip]/#emph[d]#sub[gap])#super[−1.67]
+    text(size: 7.67pt, fill: c-ink)[
+      #emph[d]#sub[3,2] ∼ (#emph[w]#sub[尖端]/#emph[d]#sub[间隙])#super[−1.67]
     ], anchor: "center")
   draw.content(P(922, 222),
-    text(size: 15pt, fill: c-ink)[R#super[2] = 0.95], anchor: "center")
+    text(size: 9.59pt, fill: c-ink)[R#super[2] = 0.95], anchor: "center")
 })

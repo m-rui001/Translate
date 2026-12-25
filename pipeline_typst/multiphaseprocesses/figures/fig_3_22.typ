@@ -16,7 +16,7 @@
 
 #let u = 24 / 908
 #set page(width: 24cm, height: (1168 - 704) * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 8.05pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
 #let P(x, y) = (x * u, -(y - 704) * u)
@@ -74,7 +74,7 @@
     draw.line(P(x, 423), P(x, if major { 431 } else { 427 }), stroke: axis-stroke)
     if major {
       let lab = ("0.0", "0.5", "1.0", "1.5", "2.0", "2.5", "3.0", "3.5", "4.0").at(calc.quo(i, 2))
-      draw.content(P(x, 450), text(font: "Times New Roman", size: 15pt)[#lab], anchor: "center")
+      draw.content(P(x, 450), text(font: "Times New Roman", size: 10.06pt)[#lab], anchor: "center")
     }
   }
   // y 轴刻度与标签（主刻度 100，次刻度 50）
@@ -83,12 +83,12 @@
     let major = calc.even(i)
     draw.line(P(114, y), P(if major { 105 } else { 109 }, y), stroke: axis-stroke)
     if major {
-      draw.content(P(96, y), text(font: "Times New Roman", size: 15pt)[#{ i * 50 }], anchor: "east")
+      draw.content(P(96, y), text(font: "Times New Roman", size: 10.06pt)[#{ i * 50 }], anchor: "east")
     }
   }
   // 轴标题
-  draw.content(P(24, 222), rotate(-90deg, origin: center, reflow: true)[#text(size: 15pt)[ρ_i / kg m⁻³]], anchor: "center")
-  draw.content(P(345, 482), text(font: "Times New Roman", size: 16pt)[z/nm], anchor: "center")
+  draw.content(P(24, 222), rotate(-90deg, origin: center, reflow: true)[#text(size: 10.06pt)[ρ_i / kg m⁻³]], anchor: "center")
+  draw.content(P(345, 482), text(font: "Times New Roman", size: 10.74pt)[z/nm], anchor: "center")
 
   // --- 蓝色实线：DMF 富集相中的 DMF 密度（沿底部接近 0 的平坦细线） ---
   draw.line(P(tx(0), ty(8)), P(tx(4), ty(8)), stroke: stroke(paint: c-blue, thickness: 1.3pt))
@@ -133,11 +133,11 @@
 // ---------------------------------------------------------------------
 #let caption() = {
   let cap-font = ("Arial", "Noto Sans SC")
-  let body(it) = text(font: cap-font, size: 16.5pt, fill: c-ink, it)
+  let body(it) = text(font: cap-font, size: 11.07pt, fill: c-ink, it)
   // 题注左边界约 x=14，四行文字的基线中心分别在 y≈548、582、612、646
-  draw.content(P(14, 548), body[#text(weight: "bold")[Figure 3.21:] Modeled density profiles across the interface phases for n-heptane + DMF], anchor: "west")
-  draw.content(P(14, 585), body[in the DMF-rich region #h(2pt) $x_(n-"heptane")^F = 0.015$ (solid lines) and in the n-heptane-rich region], anchor: "west")
-  draw.content(P(14, 621), body[$>x_(n-"heptane")^F = 0.978$ (broken line) at 298.15 K, where the blue lines represent DMF and], anchor: "west")
+  draw.content(P(14, 548), body[#text(weight: "bold")[图3.21：] Modeled density profiles across the interface phases for n-heptane + DMF], anchor: "west")
+  draw.content(P(14, 585), body[in the DMF-rich region #h(2pt) $x_(n-"庚烷")^F = 0.015$ (solid lines) and in the n-heptane-rich region], anchor: "west")
+  draw.content(P(14, 621), body[$>x_(n-"庚烷")^F = 0.978$ (broken line) at 298.15 K, where the blue lines represent DMF and], anchor: "west")
   draw.content(P(14, 658), body[the black line represents n-heptane [217].], anchor: "west")
 }
 
@@ -158,7 +158,7 @@
     draw.line(P(x, 1083), P(x, 1083 - len), stroke: axis-stroke)
     if major {
       let lab = ("0.0", "0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "1.0").at(calc.quo(i, 2))
-      draw.content(P(x, 1112), text(font: "Times New Roman", size: 16pt)[#lab], anchor: "center")
+      draw.content(P(x, 1112), text(font: "Times New Roman", size: 10.74pt)[#lab], anchor: "center")
     }
   }
   // y 轴刻度（左右两侧、向内，等距 5 格）
@@ -168,8 +168,8 @@
     draw.line(P(554, y), P(543, y), stroke: axis-stroke)
   }
   // 轴标题
-  draw.content(P(42, 895), rotate(-90deg, origin: center, reflow: true)[#text(size: 16pt)[p]], anchor: "center")
-  draw.content(P(322, 1146), text(font: "Times New Roman", size: 17pt)[$x_A$], anchor: "center")
+  draw.content(P(42, 895), rotate(-90deg, origin: center, reflow: true)[#text(size: 10.74pt)[p]], anchor: "center")
+  draw.content(P(322, 1146), text(font: "Times New Roman", size: 11.41pt)[$x_A$], anchor: "center")
 
   // --- 泡点线（左支）：自左下角 (50, 1008) 上凸上升至 L¹ (237, 798) ---
   {
@@ -201,15 +201,15 @@
   draw.line(P(407, 804), P(407, 1083), stroke: stroke(paint: c-ink, thickness: 1.4pt, dash: (8pt, 6pt)))
 
   // --- 特征点标注 ---
-  draw.content(P(241, 787), anchor: "south", text(font: "Times New Roman", size: 16.5pt)[L#super[1]])
-  draw.content(P(407, 787), anchor: "south", text(font: "Times New Roman", size: 16.5pt)[V])
-  draw.content(P(449, 787), anchor: "south", text(font: "Times New Roman", size: 16.5pt)[L#super[2]])
+  draw.content(P(241, 787), anchor: "south", text(font: "Times New Roman", size: 11.07pt)[L#super[1]])
+  draw.content(P(407, 787), anchor: "south", text(font: "Times New Roman", size: 11.07pt)[V])
+  draw.content(P(449, 787), anchor: "south", text(font: "Times New Roman", size: 11.07pt)[L#super[2]])
 
   // --- 相区说明文字（左右两栏）---
-  draw.content(P(302, 1002), text(font: "Times New Roman", size: 16.5pt)[$x_A \/ y_A < 1$], anchor: "center")
-  draw.content(P(490, 1002), text(font: "Times New Roman", size: 16.5pt)[$x_A \/ y_A > 1$], anchor: "center")
-  draw.content(P(302, 1038), text(font: "Times New Roman", size: 16pt)[A accumulates], anchor: "center")
-  draw.content(P(490, 1038), text(font: "Times New Roman", size: 16pt)[B accumulates], anchor: "center")
+  draw.content(P(302, 1002), text(font: "Times New Roman", size: 11.07pt)[$x_A \/ y_A < 1$], anchor: "center")
+  draw.content(P(490, 1002), text(font: "Times New Roman", size: 11.07pt)[$x_A \/ y_A > 1$], anchor: "center")
+  draw.content(P(302, 1038), text(font: "Times New Roman", size: 10.74pt)[A积累], anchor: "center")
+  draw.content(P(490, 1038), text(font: "Times New Roman", size: 10.74pt)[B积累], anchor: "center")
 }
 
 // =====================================================================

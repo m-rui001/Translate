@@ -160,7 +160,7 @@
     draw.content(P(80, Y(t)), anchor: "east", [#text(size: 10.5pt, str(t))])
   }
   // 坐标轴标题
-  draw.content(P(437, 704), [#text(size: 12.5pt)[Surfactant concentration γ [wt%]]])
+  draw.content(P(437, 704), [#text(size: 12.5pt)[Surfactant concentration γ [重量%]]])
   draw.content(P(26, 330), rotate(-90deg, reflow: true)[#text(size: 12.5pt)[Temperature [°C]]])
 
   // ===================================================================
@@ -172,7 +172,7 @@
   draw.line(P(268, 180), P(303, 180), stroke: dotted-ink)
   // 文字（T 带下标）
   draw.content(P(250, 45), [#text(size: 11.5pt)[T#sub[u]]])
-  draw.content(P(256, 113), [#text(size: 11.5pt)[T#sub[opt]]])
+  draw.content(P(256, 113), [#text(size: 11.5pt)[T#sub[优化]]])
   draw.content(P(248, 181), [#text(size: 11.5pt)[T#sub[l]]])
 
   // ===================================================================
@@ -190,8 +190,8 @@
   draw.content(P(594, 404), [#text(size: 12.5pt)[1]])
 
   // “Operation region” 文字与指向操作区边界的箭头
-  draw.content(P(635, 258), [#text(size: 12.5pt)[Operation]])
-  draw.content(P(635, 286), [#text(size: 12.5pt)[region]])
+  draw.content(P(635, 258), [#text(size: 12.5pt)[操作]])
+  draw.content(P(635, 286), [#text(size: 12.5pt)[区域]])
   draw.line(P(580, 291), P(468, 369), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   draw.line(P(474, 360), P(466, 370), P(479, 373), stroke: stroke(paint: c-ink, thickness: 0.9pt))
 
@@ -215,7 +215,7 @@
   draw.rect(P(109, 502), P(553, 618), radius: 10 * u, fill: white, stroke: frame-stroke)
   draw.line(P(116, 534.5), P(547, 534.5), stroke: frame-stroke)
   // 表头
-  draw.content(P(229, 520), [#text(size: 11pt)[Sensitivity T#sub[opt]]])
+  draw.content(P(229, 520), [#text(size: 11pt)[Sensitivity T#sub[优化]]])
   draw.content(P(404, 520), [#text(size: 11pt)[Sensitivity T#sub[u]–T#sub[l]]])
   // 三行数据：参数符号 | Topt 灵敏度 | Tu−Tl 灵敏度
   let rows = (

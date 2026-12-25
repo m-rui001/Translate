@@ -79,9 +79,9 @@
 // 空心标记（白底遮线 + 同色描边），像素尺寸与位置由 cx, cy 给出
 #let marker-px(kind, cx, cy, col, r: 5.2) = {
   let st = stroke(paint: col, thickness: lw-mark)
-  if kind == "circle" {
+  if kind == "圆圈" {
     draw.circle(P(cx, cy), radius: r * u, fill: white, stroke: st)
-  } else if kind == "square" {
+  } else if kind == "正方形" {
     let h = r * 0.86
     draw.rect(P(cx - h, cy - h), P(cx + h, cy + h), fill: white, stroke: st)
   } else {
@@ -93,7 +93,7 @@
       ((-r, 0), (r * 0.8, r * 0.95), (r * 0.8, -r * 0.95))
     } else if kind == "rtri" {
       ((r, 0), (-r * 0.8, r * 0.95), (-r * 0.8, -r * 0.95))
-    } else if kind == "diamond" {
+    } else if kind == "菱形" {
       ((0, -r), (r, 0), (0, r), (-r, 0))
     } else { // hex：尖顶正六边形
       ((0, -r), (r * 0.866, -r * 0.5), (r * 0.866, r * 0.5), (0, r), (-r * 0.866, r * 0.5), (-r * 0.866, -r * 0.5))
@@ -139,7 +139,7 @@
   draw.content(P(lx, 38), anchor: "center", text(fill: c-ink, size: 11pt, style: "italic", weight: "bold", letter))
   draw.content(P(x0 + 1, 37), anchor: "west", text(fill: c-ink, size: 9.2pt, title))
   // 横轴标题
-  draw.content(P((x0 + x1) / 2, 364), anchor: "center", text(fill: c-ink, size: 9.5pt)[Time / min])
+  draw.content(P((x0 + x1) / 2, 364), anchor: "center", text(fill: c-ink, size: 9.5pt)[时间/分钟])
 }
 
 // =====================================================================
@@ -149,7 +149,7 @@
 #let ta = (10, 20, 40, 60, 90, 120, 180, 240, 300)
 #let a-data = (
   // 1-decene（灰○）
-  ("circle", c-gray, (0, .05), ((10, .045), (20, .040), (40, .033), (60, .028), (90, .024), (120, .020), (180, .017), (240, .014), (300, .010))),
+  ("圆圈", c-gray, (0, .05), ((10, .045), (20, .040), (40, .033), (60, .028), (90, .024), (120, .020), (180, .017), (240, .014), (300, .010))),
   // 2-decene（红△）
   ("utri", c-red, (0, .24), ((10, .228), (20, .213), (40, .195), (60, .178), (90, .160), (120, .143), (180, .126), (240, .112), (300, .100))),
   // 3-decene（蓝▽）
@@ -161,33 +161,33 @@
   // decane（橙⬡）
   ("hex", c-orange, (0, .006), ((10, .008), (20, .010), (40, .012), (60, .014), (90, .016), (120, .018), (180, .020), (240, .022), (300, .026))),
   // undecanal（绿□）
-  ("square", c-green, (0, .015), ((10, .025), (20, .045), (40, .073), (60, .098), (90, .122), (120, .157), (180, .228), (240, .266), (300, .312))),
+  ("正方形", c-green, (0, .015), ((10, .025), (20, .045), (40, .073), (60, .098), (90, .122), (120, .157), (180, .228), (240, .266), (300, .312))),
   // iso-aldehydes（灰◇）
-  ("diamond", c-gray, (0, .006), ((10, .006), (20, .006), (40, .006), (60, .006), (90, .006), (120, .006), (180, .005), (240, .005), (300, .005))),
+  ("菱形", c-gray, (0, .006), ((10, .006), (20, .006), (40, .006), (60, .006), (90, .006), (120, .006), (180, .005), (240, .005), (300, .005))),
 )
 
 // 面板 (b) 105 °C, 21 bar：采样 10,40,60,90,120,180,240,300 min
 #let b-data = (
-  ("circle", c-gray, (0, .010), ((10, .008), (40, .008), (60, .008), (90, .007), (120, .007), (180, .006), (240, .006), (300, .006))),
+  ("圆圈", c-gray, (0, .010), ((10, .008), (40, .008), (60, .008), (90, .007), (120, .007), (180, .006), (240, .006), (300, .006))),
   ("utri", c-red, (0, .245), ((10, .236), (40, .207), (60, .195), (90, .182), (120, .169), (180, .155), (240, .140), (300, .128))),
   ("dtri", c-blue, (0, .205), ((10, .200), (40, .198), (60, .195), (90, .190), (120, .188), (180, .182), (240, .178), (300, .172))),
   ("ltri", c-lgray, (0, .282), ((10, .280), (40, .276), (60, .270), (90, .266), (120, .262), (180, .256), (240, .244), (300, .224))),
   ("rtri", c-black, (0, .134), ((10, .134), (40, .134), (60, .134), (90, .132), (120, .130), (180, .128), (240, .124), (300, .120))),
   ("hex", c-orange, (0, .052), ((10, .052), (40, .051), (60, .050), (90, .050), (120, .052), (180, .055), (240, .059), (300, .065))),
-  ("square", c-green, (0, .040), ((10, .048), (40, .073), (60, .090), (90, .111), (120, .128), (180, .148), (240, .164), (300, .186))),
-  ("diamond", c-gray, (0, .004), ((10, .004), (40, .004), (60, .004), (90, .004), (120, .004), (180, .004), (240, .004), (300, .004))),
+  ("正方形", c-green, (0, .040), ((10, .048), (40, .073), (60, .090), (90, .111), (120, .128), (180, .148), (240, .164), (300, .186))),
+  ("菱形", c-gray, (0, .004), ((10, .004), (40, .004), (60, .004), (90, .004), (120, .004), (180, .004), (240, .004), (300, .004))),
 )
 
 // 面板 (c) 135 °C, 5 bar：采样 10,25,50,75,100,150,200,250,300 min
 #let c-data = (
-  ("circle", c-gray, (0, .007), ((10, .007), (25, .006), (50, .005), (75, .005), (100, .005), (150, .005), (200, .005), (250, .005), (300, .005))),
+  ("圆圈", c-gray, (0, .007), ((10, .007), (25, .006), (50, .005), (75, .005), (100, .005), (150, .005), (200, .005), (250, .005), (300, .005))),
   ("utri", c-red, (0, .215), ((10, .210), (25, .200), (50, .180), (75, .160), (100, .142), (150, .112), (200, .095), (250, .082), (300, .070))),
   ("dtri", c-blue, (0, .205), ((10, .203), (25, .198), (50, .175), (75, .160), (100, .145), (150, .128), (200, .113), (250, .100), (300, .088))),
   ("ltri", c-lgray, (0, .256), ((10, .253), (25, .249), (50, .235), (75, .224), (100, .211), (150, .190), (200, .169), (250, .144), (300, .111))),
   ("rtri", c-black, (0, .136), ((10, .135), (25, .134), (50, .132), (75, .130), (100, .128), (150, .118), (200, .105), (250, .092), (300, .080))),
   ("hex", c-orange, (0, .010), ((10, .012), (25, .015), (50, .020), (75, .028), (100, .035), (150, .045), (200, .055), (250, .065), (300, .085))),
-  ("square", c-green, (0, .012), ((10, .020), (25, .080), (50, .140), (75, .210), (100, .280), (150, .370), (200, .440), (250, .500), (300, .533))),
-  ("diamond", c-gray, (0, .004), ((10, .004), (25, .005), (50, .006), (75, .006), (100, .006), (150, .006), (200, .005), (250, .005), (300, .005))),
+  ("正方形", c-green, (0, .012), ((10, .020), (25, .080), (50, .140), (75, .210), (100, .280), (150, .370), (200, .440), (250, .500), (300, .533))),
+  ("菱形", c-gray, (0, .004), ((10, .004), (25, .005), (50, .006), (75, .006), (100, .006), (150, .006), (200, .005), (250, .005), (300, .005))),
 )
 
 #let all-data = (a-data, b-data, c-data)
@@ -197,9 +197,9 @@
   draw.rect(P(0, 0), P(1046, 480), fill: white, stroke: none)
 
   // --- 三个面板 ---
-  panel-base(0, "a", "105 °C, 5 bar")
-  panel-base(1, "b", "105 °C, 21 bar")
-  panel-base(2, "c", "135 °C, 5 bar")
+  panel-base(0, "a", "105℃，5 bar")
+  panel-base(1, "b", "105℃，21 bar")
+  panel-base(2, "c", "135℃，5 bar")
 
   for pi in range(0, 3) {
     // 曲线（Mod）：首点之前补一个 (0, 初值) 使曲线从纵轴起步
@@ -225,36 +225,36 @@
   // 表头 Exp / Mod（4 列）
   let cols = (86, 316, 554, 773)
   for xh in cols {
-    draw.content(P(xh, 407), anchor: "west", text(fill: c-ink, size: 9.2pt, weight: "bold")[Exp])
-    draw.content(P(xh + 52, 407), anchor: "west", text(fill: c-ink, size: 9.2pt, weight: "bold")[Mod])
+    draw.content(P(xh, 407), anchor: "west", text(fill: c-ink, size: 9.2pt, weight: "bold")[实验])
+    draw.content(P(xh + 52, 407), anchor: "west", text(fill: c-ink, size: 9.2pt, weight: "bold")[模型])
   }
   // 每列两行：标记 + 线 + 名称
   // 列 1：1-decene / 2-decene
-  marker-px("circle", 107, 430, c-gray, r: 8.5)
+  marker-px("圆圈", 107, 430, c-gray, r: 8.5)
   marker-px("utri", 107, 452, c-red, r: 8.5)
   draw.line(P(143, 430), P(192, 430), stroke: stroke(paint: c-gray, thickness: 1.1pt))
   draw.line(P(143, 452), P(192, 452), stroke: stroke(paint: c-red, thickness: 1.1pt))
-  draw.content(P(205, 431), anchor: "west", text(fill: c-ink, size: 9pt)[1-decene])
-  draw.content(P(205, 453), anchor: "west", text(fill: c-ink, size: 9pt)[2-decene])
+  draw.content(P(205, 431), anchor: "west", text(fill: c-ink, size: 9pt)[1-癸烯])
+  draw.content(P(205, 453), anchor: "west", text(fill: c-ink, size: 9pt)[2-癸烯])
   // 列 2：3-decene / 4-decene
   marker-px("dtri", 337, 430, c-blue, r: 8.5)
   marker-px("ltri", 337, 452, c-lgray, r: 8.5)
   draw.line(P(373, 430), P(422, 430), stroke: stroke(paint: c-blue, thickness: 1.1pt))
   draw.line(P(373, 452), P(422, 452), stroke: stroke(paint: c-lgray, thickness: 1.1pt))
-  draw.content(P(435, 431), anchor: "west", text(fill: c-ink, size: 9pt)[3-decene])
-  draw.content(P(435, 453), anchor: "west", text(fill: c-ink, size: 9pt)[4-decene])
+  draw.content(P(435, 431), anchor: "west", text(fill: c-ink, size: 9pt)[3-癸烯])
+  draw.content(P(435, 453), anchor: "west", text(fill: c-ink, size: 9pt)[4-癸烯])
   // 列 3：5-decene / decane
   marker-px("rtri", 575, 430, c-black, r: 8.5)
   marker-px("hex", 575, 452, c-orange, r: 8.5)
   draw.line(P(611, 430), P(660, 430), stroke: stroke(paint: c-black, thickness: 1.1pt))
   draw.line(P(611, 452), P(660, 452), stroke: stroke(paint: c-orange, thickness: 1.1pt))
-  draw.content(P(672, 431), anchor: "west", text(fill: c-ink, size: 9pt)[5-decene])
-  draw.content(P(672, 453), anchor: "west", text(fill: c-ink, size: 9pt)[decane])
+  draw.content(P(672, 431), anchor: "west", text(fill: c-ink, size: 9pt)[5-癸烯])
+  draw.content(P(672, 453), anchor: "west", text(fill: c-ink, size: 9pt)[癸烷])
   // 列 4：undecanal / iso-aldehydes
-  marker-px("square", 793, 430, c-green, r: 8.5)
-  marker-px("diamond", 793, 452, c-gray, r: 8.5)
+  marker-px("正方形", 793, 430, c-green, r: 8.5)
+  marker-px("菱形", 793, 452, c-gray, r: 8.5)
   draw.line(P(830, 430), P(879, 430), stroke: stroke(paint: c-green, thickness: 1.1pt))
   draw.line(P(830, 452), P(879, 452), stroke: stroke(paint: c-gray, thickness: 1.1pt))
-  draw.content(P(891, 431), anchor: "west", text(fill: c-ink, size: 9pt)[undecanal])
-  draw.content(P(891, 453), anchor: "west", text(fill: c-ink, size: 9pt)[iso-aldehydes])
+  draw.content(P(891, 431), anchor: "west", text(fill: c-ink, size: 9pt)[十一醛])
+  draw.content(P(891, 453), anchor: "west", text(fill: c-ink, size: 9pt)[异醛])
 })

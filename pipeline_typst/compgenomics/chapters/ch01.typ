@@ -13,7 +13,7 @@
 <what-is-a-genome>
 一个生物体的完整 DNA 序列包含全部遗传信息，被称为基因组。基因组包含构建和维持一个生物体所需的全部信息。基因组的大小和结构各不相同。我们的基因组并不只是一段裸露的 DNA。在真核细胞中，DNA 缠绕在蛋白质（组蛋白）上，形成核小体等更高层次的结构，进而构成染色质和染色体（见 #ref(<fig-chromatinChr>)）。
 
-#figure(image("../figures/chromatinChr.png", width: 60.0%),
+#figure(image("../figures/chromatinChr.svg", width: 60.0%),
   caption: [     动物的染色体结构。   ]
 )
 <fig-chromatinChr>
@@ -37,7 +37,7 @@
 <how-are-genes-controlled-transcriptional-and-post-transcriptional-regulation>
 为了回答这个问题，我们需要更深入地探究通过中心法则引入的转录概念。信息传递过程中的第一步——产生 DNA 序列某一部分的 RNA 拷贝——被称为转录。这项任务由 RNA 聚合酶完成。依赖于 RNA 聚合酶的转录起始之所以能够实现，是因为 DNA 序列中存在一个特定区域——核心启动子。核心启动子是促进转录的 DNA 区域，位于转录起始位点的上游。在真核生物中，一些被称为通用转录因子的蛋白质会识别并结合核心启动子，形成前起始复合物。RNA 聚合酶识别这些复合物并启动 RNA 的合成；聚合酶沿着模板 DNA 移动，生成 RNA 拷贝 \(Hager et al. 2009)。mRNA 产生之后，通常会被剪接体进行剪接。其中被称为“内含子”的区段会被切除，而被称为“外显子”的区段则被保留下来。随后，剩余的 mRNA 被翻译成蛋白质。哪些外显子会成为最终成熟转录本的一部分同样可以受到调控，并由此产生蛋白质结构和功能的多样性（参见 #ref(<fig-TransSplice>)）。
 
-#figure(image("../figures/TransSplice.png", width: 70.0%),
+#figure(image("../figures/TransSplice.svg", width: 70.0%),
   caption: [     转录之后可进行剪接，从而产生不同的转录本异构体。由于合成蛋白质所需的信息编码在转录本中，这反过来又会产生不同的蛋白质异构体。同一基因转录本上的差异可以产生不同的蛋白质异构体。   ]
 )
 <fig-TransSplice>
@@ -52,7 +52,7 @@
 
 正如我们所提到的，DNA 有两条链。基因可以位于其中任何一条链上，而转录方向将取决于此。在 #ref(<fig-RealGene>) 中，你可以看到内含子（连接方框的线）上的箭头指示着基因的方向。
 
-#figure(image("../figures/RealGene.png", width: 80.0%),
+#figure(image("../figures/RealGene.svg", width: 80.0%),
   caption: [     A) UCSC 浏览器中基因的表示形式。方框表示外显子，线条表示内含子。B) NCBI GenBank 数据库中显示的 FATE1 基因的部分序列。   ]
 )
 <fig-RealGene>
@@ -71,7 +71,7 @@
 <regulation-by-transcription-factors-through-regulatory-regions>
 转录因子是一类能够识别特定 DNA 基序并结合到调控区上的蛋白质，它们可以调节与该调控区相关联的基因的转录速率（示意图见 #ref(<fig-regSummary>)）。这些因子会结合到 #ref(<fig-regSummary>) 中总结的多种调控区上，它们的协同作用共同控制着转录速率。除了结合偏好之外，它们的浓度以及协同或竞争性转录因子的可用性也会影响转录速率。
 
-#figure(image("../figures/regulationSummary.png", width: 70.0%),
+#figure(image("../figures/regulationSummary.svg", width: 70.0%),
   caption: [     动物基因组中调控区的表示   ]
 )
 <fig-regSummary>
@@ -248,7 +248,7 @@ DNA 甲基化还与一类关键的核心及近端启动子元件有关：CpG 岛
 - 富集：在这一步中，你对感兴趣的事件进行富集，例如蛋白质结合位点。在某些情况下（如全基因组 DNA 测序），则不需要富集步骤，你只需获取基因组 DNA 片段并对其进行测序即可。
 - 定量：在这一步中，你对富集后的材料进行定量。根据实验方案的不同，你可能还需要对对照组进行定量，对照组中应当没有富集信号或仅有背景水平的富集。
 
-#figure(image("../figures/HTassays.png", width: 70.0%),
+#figure(image("../figures/HTassays.svg", width: 70.0%),
   caption: [     基因组生物学中高通量实验的常见步骤。   ]
 )
 <fig-HTassays>
@@ -263,7 +263,7 @@ DNA 甲基化还与一类关键的核心及近端启动子元件有关：CpG 岛
 <high-throughput-sequencing-data>
 如果有可用的参考基因组，读段会被比对到基因组上，并根据文库制备方案采用不同的分析策略。测序文库由准备好待测序的 RNA 或 DNA 片段组成。文库制备主要取决于所关注的实验。目前有多种文库制备方案，旨在对来自基因组的不同信号进行定量。#ref(<fig-HTseq>)中展示了针对不同文库制备方案的一些潜在分析策略以及读段比对结果的处理输出。例如，我们可能想对基因表达进行定量。一种称为 RNA 测序（RNA-seq）的实验方案会富集来自蛋白编码基因的 RNA 片段。比对完成后，我们可以计算覆盖度图谱，即沿基因组每个碱基位置的读段计数。这些信息可以存储在文本文件或专门的文件格式中，供后续分析或可视化使用。我们也可以只统计与每个基因的外显子重叠的读段数量，并记录每个基因的读段计数以供进一步分析。这实际上会产生一个包含基因名称和不同样本读段计数的表格。正如我们将在后续章节中看到的，这是 RNA-seq 数据统计建模的关键信息。此外，我们还可以将读段叠放在一起，统计读段中某一碱基位置与基因组上对应碱基不匹配的次数。读段比对软件允许错配的存在，因此我们会看到含有错配的读段。这些信息可用于识别 SNP，并可以再次以表格形式存储，包括位置信息、错配类型以及支持该错配的读段数量。原始算法比单纯统计错配要复杂一些，但总体思路是一样的；它们的不同之处在于试图通过过滤来最小化假阳性率，从而避免将每一个错配都记录为 SNP。
 
-#figure(image("../figures/HTseq.png", width: 80.0%),
+#figure(image("../figures/HTseq.svg", width: 80.0%),
   caption: [     高通量测序小结   ]
 )
 <fig-HTseq>

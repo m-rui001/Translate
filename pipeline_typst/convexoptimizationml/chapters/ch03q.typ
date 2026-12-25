@@ -13,7 +13,7 @@
 #prob("10.2", "Wasserstein GAN")[考虑一阶 Wasserstein 距离：]
 #eqs("3.243", $ W(Q_Y, Q_(hat(Y))) := min_(Q_(Y, hat(Y))) EE[norm(Y - hat(Y))] $)
 #pit([], [其中 $Q_Y$ 和 $Q_(hat(Y))$ 表示真实与伪造样本的经验分布，定义为：])
-#eqs("3.244", $ Q_Y(z) = cases(1/m, & "若" z in cal(Y), 0, & "若" z in hat(cal(Y)) without cal(Y)), quad Q_(hat(Y))(hat(z)) = cases(1/m, & "若" hat(z) in hat(cal(Y)), 0, & "若" hat(z) in cal(Y) without hat(cal(Y)).) $)
+#eqs("3.244", $ Q_Y(z) = cases(1/m & "若" z in cal(Y), 0 & "若" z in hat(cal(Y)) without cal(Y)), quad Q_(hat(Y))(hat(z)) = cases(1/m & "若" hat(z) in hat(cal(Y)), 0 & "若" hat(z) in cal(Y) without hat(cal(Y)).) $)
 #pit([], [这里 $Q_(Y, hat(Y))$ 应尊重 $Q_Y$ 和 $Q_(hat(Y))$ 的边际分布。令 $overline(cal(Y)) := cal(Y) union hat(cal(Y))$。])
 #li([(a)], [证明 (3.243) 的对偶问题可推导为：])
 #eqs("3.245", $ max_(nu, mu) [sum_(z in overline(cal(Y))) Q_Y(z) nu(z) + sum_(hat(z) in overline(cal(Y))) Q_(hat(Y))(hat(z)) mu(hat(z))] : quad nu(z) + mu(hat(z)) <= norm(z - hat(z)) quad forall z, hat(z) in overline(cal(Y)). $)

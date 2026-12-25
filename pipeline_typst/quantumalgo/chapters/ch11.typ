@@ -142,7 +142,7 @@ $F_G$ 正是将 $G$ 的左、右正则表示都分解为其不可约分量的变
 
 #eqn("11.23")[$ hat(R)(x) := F_G R(x) F_G^dagger $]
 
-#eqn("11.24")[$ = ⨁_(sigma in hat(G)) I_(d_sigma) ⊗ sigma(x)^* $]。
+#eqn("11.24")[$ = ⨁_(sigma in hat(G)) I_(d_sigma) ⊗ sigma(x)^*. $]
 
 这一恒等式在分析量子傅里叶变换对隐藏子群问题的应用时将会很有用。
 

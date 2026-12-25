@@ -15,7 +15,7 @@
 // 画布比例：706 : 560，宽 12 cm
 #let u = 12 / 706
 #set page(width: 12cm, height: 560 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.96pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -108,22 +108,22 @@
     let v = k * 20
     let (_, y) = D(0, v)
     draw.line(P(X0, y), P(X0 + 6, y), stroke: axis-stroke)
-    draw.content(P(X0 - 12, y), text(size: 10.5pt, weight: "bold", fill: c-ink, str(v)), anchor: "east")
+    draw.content(P(X0 - 12, y), text(size: 6.26pt, weight: "bold", fill: c-ink, str(v)), anchor: "east")
   }
   // 横轴：0..25，步长 5
   for k in range(0, 6) {
     let it = k * 5
     let (x, _) = D(it, 0)
     draw.line(P(x, Y1), P(x, Y1 - 6), stroke: axis-stroke)
-    draw.content(P(x, Y1 + 18), text(size: 10.5pt, weight: "bold", fill: c-ink, str(it)), anchor: "north")
+    draw.content(P(x, Y1 + 18), text(size: 6.26pt, weight: "bold", fill: c-ink, str(it)), anchor: "north")
   }
   // 轴名
   draw.content(
     P(26.5, 246),
-    rotate(-90deg, reflow: true, text(size: 12.5pt, weight: "bold", fill: c-ink, "Yield [%]")),
+    rotate(-90deg, reflow: true, text(size: 7.46pt, weight: "bold", fill: c-ink, "产率 [%]")),
     anchor: "center",
   )
-  draw.content(P(393.5, 523), text(size: 12.5pt, weight: "bold", fill: c-ink, "Iterations"), anchor: "north")
+  draw.content(P(393.5, 523), text(size: 7.46pt, weight: "bold", fill: c-ink, "迭代"), anchor: "north")
 }
 
 // ---------------------------------------------------------------------
@@ -138,11 +138,11 @@
     let dy = 6.5 * calc.sin(a)
     draw.line(P(424 - dx, 288 - dy), P(424 + dx, 288 + dy), stroke: stroke(paint: c-red, thickness: 1.35pt))
   }
-  draw.content(P(457, 288), text(size: 10.5pt, fill: c-ink, "Standard ODoE"), anchor: "west")
+  draw.content(P(457, 288), text(size: 6.26pt, fill: c-ink, "标准ODoE"), anchor: "west")
   // 第 2 项：黑色空心方块 + 两行文字
   draw.rect(P(421 - 4.6, 329 - 4.6), P(421 + 4.6, 329 + 4.6), fill: none, stroke: stroke(paint: c-ink, thickness: 1.2pt))
-  draw.content(P(457, 317), text(size: 10.5pt, fill: c-ink, "ODoE weighted with"), anchor: "west")
-  draw.content(P(457, 347), text(size: 10.5pt, fill: c-ink, "local sensitivities"), anchor: "west")
+  draw.content(P(457, 317), text(size: 6.26pt, fill: c-ink, "ODoE加权方式为"), anchor: "west")
+  draw.content(P(457, 347), text(size: 6.26pt, fill: c-ink, "局部敏感性"), anchor: "west")
   // 第 3 项：青色线段 + 空心菱形 + 两行文字
   draw.line(P(397, 390), P(452, 390), stroke: stroke(paint: c-cyan, thickness: 1.15pt))
   draw.line(
@@ -154,8 +154,8 @@
     fill: none,
     stroke: stroke(paint: c-cyan, thickness: 1.3pt),
   )
-  draw.content(P(457, 382), text(size: 10.5pt, fill: c-ink, "ODoE weighted with"), anchor: "west")
-  draw.content(P(457, 412), text(size: 10.5pt, fill: c-ink, "global sensitivities"), anchor: "west")
+  draw.content(P(457, 382), text(size: 6.26pt, fill: c-ink, "ODoE加权方式为"), anchor: "west")
+  draw.content(P(457, 412), text(size: 6.26pt, fill: c-ink, "全局灵敏度"), anchor: "west")
 }
 
 // ---------------------------------------------------------------------

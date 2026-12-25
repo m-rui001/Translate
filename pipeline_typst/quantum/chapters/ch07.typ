@@ -5,7 +5,6 @@
 继 Shor 算法之后，第二重要的量子算法是 Grover 搜索算法~\[132\]。 它提供的不是指数级加速，而仅仅是平方级加速，但它比 Shor 算法的应用范围广泛得多。
 
 == 问题描述
-： \
 对于 $N = 2^n$，我们给定一个任意的 $x in { 0 \, 1 }^N$。 目标是找到一个 $i$ 使得 $x_i = 1$ （如果不存在这样的 $i$，则输出"无解"）。我们将 $x$ 中的解的数量记为~$t$（即 $t$ 是 $x$ 的汉明重量）。
 
 这个问题可以看作是在 $N$ 个槽位的无序数据库或搜索空间中进行搜索这一问题的简化，该空间由一个 $N$ 位的字符串建模。 在经典情形下，随机算法需要 $Theta \( N \)$ 次查询才能解决该搜索问题。 Grover 算法通过 $O \( sqrt(N) \)$ 次查询和 $O \( sqrt(N) log N \)$ 次其他门操作来解决它（门操作的数量可以进一步减少，参见 习题 7.9）。
@@ -43,14 +42,14 @@ Grover 算法从 $n$ 位的状态 $\| 0^n chevron.r$ 开始， 对每个量子�
 
 接下来的两次反射 (a) 和 (b) 将角度又增加了 $2 theta$，以此类推。 更一般地，在 $k$ 次 (a) 和 (b) 的应用后，我们的状态变为 $ sin \( \( 2 k + 1 \) theta \) \| G chevron.r + cos \( \( 2 k + 1 \) theta \) \| B chevron.r . $ 如果我们现在进行测量，那么看到解的概率为 $P_k = sin \( \( 2 k + 1 \) theta \)^2$。 我们希望 $P_k$ 尽可能接近 1。 注意，如果我们能选择 $tilde(k) = frac(pi, 4 theta) - 1 \/ 2$， 那么 $\( 2 tilde(k) + 1 \) theta = pi \/ 2$，因此 $P_(tilde(k)) = sin \( pi \/ 2 \)^2 = 1$。 一个可行的例子是 $t = N \/ 4$， 因为此时 $theta = pi \/ 6$ 且 $tilde(k) = 1$。
 
-遗憾的是，$tilde(k) = frac(pi, 4 theta) - 1 \/ 2$ 通常不是整数，而我们只能进行整数次 Grover 迭代。 然而，如果我们选择 $k$ 为最接近 $tilde(k)$ 的整数，那么我们的最终状态仍将接近 $\| G chevron.r$，且失败概率仍很小（假设 $t lt.double N$）： $ 1 - P_k & = & cos \( \( 2 k + 1 \) theta \)^2 = cos \( \( 2 tilde(k) + 1 \) theta + 2 \( k - tilde(k) \) theta \)^2\
- & = & cos \( pi \/ 2 + 2 \( k - tilde(k) \) theta \)^2 = sin \( 2 \( k - tilde(k) \) theta \)^2 lt.eq sin \( theta \)^2 = t / N \, $ 其中我们使用了 $\| k - tilde(k) \| lt.eq 1 \/ 2$。 由于 $theta = arcsin sqrt(t \/ N) gt.eq sqrt(t \/ N)$，查询次数为 $k lt.eq frac(pi, 4 theta) lt.eq pi / 4 sqrt(N / t)$。
+遗憾的是，$tilde(k) = frac(pi, 4 theta) - 1 \/ 2$ 通常不是整数，而我们只能进行整数次 Grover 迭代。 然而，如果我们选择 $k$ 为最接近 $tilde(k)$ 的整数，那么我们的最终状态仍将接近 $\| G chevron.r$，且失败概率仍很小（假设 $t lt.double N$）： $ 1 - P_k &= cos \( \( 2 k + 1 \) theta \)^2 = cos \( \( 2 tilde(k) + 1 \) theta + 2 \( k - tilde(k) \) theta \)^2\
+ &= cos \( pi \/ 2 + 2 \( k - tilde(k) \) theta \)^2 = sin \( 2 \( k - tilde(k) \) theta \)^2 lt.eq sin \( theta \)^2 = t / N \, $ 其中我们使用了 $\| k - tilde(k) \| lt.eq 1 \/ 2$。 由于 $theta = arcsin sqrt(t \/ N) gt.eq sqrt(t \/ N)$，查询次数为 $k lt.eq frac(pi, 4 theta) lt.eq pi / 4 sqrt(N / t)$。
 
-#strong[代数论证：] 对于那些不喜欢几何的人，这里有一个替代的（但等价的）代数论证。 令 $a_k$ 表示 $k$ 次 Grover 迭代后 $t$ 个 1 位索引的振幅，$b_k$ 表示 0 位索引的振幅。 最初，对于均匀叠加态 $\| U chevron.r$，我们有 $a_0 = b_0 = 1 \/ sqrt(N)$。 利用 $H^(⊗ n) R_0 H^(⊗ n) = 2 / N J - I$， 其中 $J$ 是 $N times N$ 全 1 矩阵，我们得到以下递归关系： $ a_(k + 1) & = & frac(N - 2 t, N) a_k + frac(2 \( N - t \), N) b_k\
-b_(k + 1) & = & frac(- 2 t, N) a_k + frac(N - 2 t, N) b_k $ 由 Boyer 等人~\[64\] 给出的以下公式为 $a_k$ 和 $b_k$ 提供了闭式解（可以通过将它们代入递归式中进行验证）。
+#strong[代数论证：] 对于那些不喜欢几何的人，这里有一个替代的（但等价的）代数论证。 令 $a_k$ 表示 $k$ 次 Grover 迭代后 $t$ 个 1 位索引的振幅，$b_k$ 表示 0 位索引的振幅。 最初，对于均匀叠加态 $\| U chevron.r$，我们有 $a_0 = b_0 = 1 \/ sqrt(N)$。 利用 $H^(⊗ n) R_0 H^(⊗ n) = 2 / N J - I$， 其中 $J$ 是 $N times N$ 全 1 矩阵，我们得到以下递归关系： $ a_(k + 1) &= frac(N - 2 t, N) a_k + frac(2 \( N - t \), N) b_k\
+b_(k + 1) &= frac(- 2 t, N) a_k + frac(N - 2 t, N) b_k $ 由 Boyer 等人~\[64\] 给出的以下公式为 $a_k$ 和 $b_k$ 提供了闭式解（可以通过将它们代入递归式中进行验证）。
 
-设 $theta = arcsin sqrt(t \/ N)$ 如前所述，定义 $ a_k & = & 1 / sqrt(t) sin \( \( 2 k + 1 \) theta \)\
-b_k & = & 1 / sqrt(N - t) cos \( \( 2 k + 1 \) theta \) $ 相应地，在 $k$ 次迭代后，成功概率（$t$ 个 1 位位置的振幅平方和）与几何分析中的相同： $ P_k = t dot.op a_k^2 = \( sin \( \( 2 k + 1 \) theta \) \)^2 . $ 因此，我们得到了一个有界误差的量子搜索算法，其查询次数为 $O \( sqrt(N \/ t) \)$，#emph[假设我们已知 $t$]。我们现在列出（不附带完整证明）Grover 算法的一些有用变体：
+设 $theta = arcsin sqrt(t \/ N)$ 如前所述，定义 $ a_k &= 1 / sqrt(t) sin \( \( 2 k + 1 \) theta \)\
+b_k &= 1 / sqrt(N - t) cos \( \( 2 k + 1 \) theta \) $ 相应地，在 $k$ 次迭代后，成功概率（$t$ 个 1 位位置的振幅平方和）与几何分析中的相同： $ P_k = t dot.op a_k^2 = \( sin \( \( 2 k + 1 \) theta \) \)^2 . $ 因此，我们得到了一个有界误差的量子搜索算法，其查询次数为 $O \( sqrt(N \/ t) \)$，#emph[假设我们已知 $t$]。我们现在列出（不附带完整证明）Grover 算法的一些有用变体：
 
 - 如果我们精确知道 $t$，那么可以调整算法，使其 #emph[精确地]以好状态结束。粗略地说，你可以使角度 $theta$ 稍微变小，从而使 $tilde(k) = pi \/ 4 theta - 1 \/ 2$ 成为一个整数（参见 习题 7.5）。
 

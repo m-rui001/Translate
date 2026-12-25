@@ -17,7 +17,7 @@
 #heading(level: 3)[33.1.1　JULIA 集]
 Julia 集例子来自探究二次函数 f(Z)=Z²+C 迭代序列的收敛性:填充 Julia 集由复\/四元数中使序列 $f^n(Z)$ 有有限极限的点 Z 组成$(f^n$ 表示 f 复合 n 次)。改变 C 得不同 Julia 集;以复平面为定义域得传统二维 Julia 集图;Norton \[15\] 把这类分形推广到四维,以四元数 Q 为定义域,称四维 Julia 集或四元数 Julia 集。让实部为 0 即可渲染四元数 Julia 集的三维切片,即限制到 {ai+bj+ck+d∈Q | d=0}。可视化二维 Julia 集可检查复平面上点是否发散,只需计算 $f^n(Z)$ 并看模增长多快;对图像像素应用该测试即得二维 Julia 集图像。图 33-1 中橙色区域为 f(Z)=Z²+C 迭代有有限极限的 Julia 集,圆周点示意方形点的迭代(轨道);蓝色序列发散,绿色收敛。此方法渲染四元数 Julia 集三维切片效率低,但关注分形"表面"时,光线追踪更合适。分形光线追踪可追溯到 Hart 等 \[11\],用距离估计量(见 \[15\])加速;最近 Quilez \[17\] 用像素着色器实时可视化三维切片,技术类似 \[11\]。受其启发,我们用 DXR 着色器渲染四元数 Julia 集三维切片;图 33-2 为被三维平面切割的一个切片。
 
-#fig([图 33-1], [与映射 f(Z)=Z²+C 相关的二维 Julia 集(橙色),……], image("../figures/ch33_fig01.png", width: 11.98cm))
+#fig([图 33-1], [与映射 f(Z)=Z²+C 相关的二维 Julia 集(橙色),……], image("../figures/ch33_fig01.svg", width: 11.98cm))
 #fig([图 33-2], [被三维平面切割的四元数 Julia 集三维切片。限制在平面上的图像像二维 Julia 集(用本章着色器渲染)。], image("../figures/ch33_fig02.png", width: 11.98cm))
 #heading(level: 3)[33.1.2　MANDELBULB]
 与多项式 $f(Z)=Z^k+C$ 相关的 Mandelbrot 集是使序列 $f^n(0)($零元素轨道)有有限极限的点 C 集合,因此它是 Julia 集定义中常数 C 的接口:每个 Mandelbrot 点对应一个 Julia 集。
@@ -28,20 +28,20 @@ Mandelbulb 常用来三维表示 Mandelbrot 集,由 White \[21\] 与 Nylander \[
 #heading(level: 2)[33.2　距离函数]
 本节给出复分形距离函数的近似,沿用 Quilez \[19\] 的定义与记号,作非严格但直观讨论。距离函数 d 可用于渲染其零水平集 {P∈R³ | d(P)=0} 定义的对象;著名技术是球体
 
-#fig([图 33-4], [用不同距离函数近似做球体追踪:非常接近的近似(左)、小于距离的函数(中)、大于距离的函数(右);中与右在性能和……上有问题。], image("../figures/ch33_fig04.png", width: 11.98cm))
+#fig([图 33-4], [用不同距离函数近似做球体追踪:非常接近的近似(左)、小于距离的函数(中)、大于距离的函数(右);中与右在性能和……上有问题。], image("../figures/ch33_fig04.svg", width: 11.98cm))
 #note([分别为正确性与……])
 追踪 \[10, 11\]:设 P0、v 为射线起点与方向,通过迭代 $P_(n+1)=P_(n)+v max{d(P_(n)),ε}$ 逼近射线与 d 零水平集的交。图 33-4 用同一零水平集的几种近似演示该算法;近期工作 \[2, 8\] 改进了原算法。设 $f(Z)=Z^k+C,$目标是定义到使 $f^n(Z)$ 有极限的点集的距离。Böttcher 映射 $ϕ_C(Z)=lim_(n →∞)(f^n(Z))^(k^(-n))$ 用于推导距离函数,它是对底空间的一种形变。直观说明:若 $f^n(Z)$ 发散,则 $|f^n(Z)|→∞,n$ 足够大时 $f^n(Z)$ 远离分形且主导 C,可忽略 C 得 $f^(n+1)(Z)≈(f^n(Z))^k,$此时 $f_(0)(Z)=Z^k,$逆推 $(f^n(Z))^(k^(-n))=Z,$因此发散时 $ϕ_0(Z)=Z$。由该性质,远离分形时 Böttcher 映射近似恒等 $lim_(Z →∞)ϕ_C(Z)=Z$。例如图 33-5 展示 f(Z)=Z²+C 的 Julia 集:远离区域(蓝框)形变小,靠近区域(绿框)形变大。
 
 #fig([图 33-5], [Julia 集的 Böttcher 映射。蓝框为形变小、$ϕ_C(Z) ≈ Z$ 的区域;绿框为靠近 Julia 集、……], image("../figures/ch33_fig05.png", width: 11.98cm))
-#align(center, image("../figures/ch33_eq06.png", width: 10.99cm))
+#align(center, image("../figures/ch33_eq06.svg", width: 10.99cm))
 #note([变形更强;彩色点可忽略(灰点为 C,其余为动力系统不动点;图像用 Iñigo Quilez 的 Shadertoy Complex Dynamics 着色器生成 \[18\])。])
 基于 Böttcher 映射寻找近似距离的函数,定义
 
 #fig([图 33-6], [基于距离函数近似的球体追踪迭代渲染:式 33.3(左)与 33.2(右)。], image("../figures/ch33_fig07.png", width: 11.98cm))
 图 33-7 点 P(绿点)处梯度近似(绿箭头)。灰点为四面体顶点 $P+h v_(i),$蓝色虚线向量为 $v_(i),$其加权平均
 
-#fig([图 33-7], [点 $P$ 处梯度的四面体近似。], image("../figures/ch33_fig08.png", width: 11.98cm))
-#align(center, image("../figures/ch33_eq09.png", width: 7.37cm))
+#fig([图 33-7], [点 $P$ 处梯度的四面体近似。], image("../figures/ch33_fig08.svg", width: 11.98cm))
+#align(center, image("../figures/ch33_eq09.svg", width: 7.37cm))
 着色分形点 Z 需法向量近似。因 d(Z)=G(Z)\/|∇G(Z)| 近似距离函数,其梯度给出法线。可解析求梯度 ∇d=(∇G|∇G|−G∇|∇G|)\/|∇G|² (33.6),限制在分形上因 G=0 得 ∇d=∇G\/|∇G|。为方便我们采用简单数值方法:高效数值计算 f:R³→R 的梯度。设 v0=(1,−1,−1),v1=(−1,−1,1),v2=(−1,1,−1),v3=(1,1,1) 为四面体顶点(立方体 \[−1,1\]³ 顶点子集),梯度近似为
 
 图 33-7 直观示出式 33.7。令 $m:=Σ_(i) v_(i) f(P+h v_(i)),$用 $Σ_(i) v_(i)=0$ 改写为 $m=Σ_(i) v_(i)(f(P+h v_(i))− f(P));$以 $(f(P+h v_(i))− f(P))\/h$ 近似方向导数 $∂_(v_(i))f(P)=v_(i) · ∇ f(P),$得 $m ≈ h Σ_(i) v_(i) v_(i) · ∇ f(P)$。考察 m 的 x 分量(其余类似$):m_(x)/h ≈Σ_(i) (v_(i))_x v_(i) · ∇ f(P)=(4,0,0) · ∇ f(P) (33.8),$其中第二等号用点积线性性,易验证 $Σ_(i) (v_(i))_x v_(i)=(4,0,0),$于是 m\/(4h)≈∇f(P),即式 33.7。
@@ -66,7 +66,7 @@ Mandelbulb 常用来三维表示 Mandelbrot 集,由 White \[21\] 与 Nylander \[
        }
     }
 ```
-#align(center, image("../figures/ch33_eq10.png", width: 12.34cm))
+#align(center, image("../figures/ch33_eq10.svg", width: 12.34cm))
 
 
 #heading(level: 2)[33.3　实现]
@@ -139,7 +139,7 @@ IntersectionJuliaTest() 返回是否相交,并输出 resT 与 normal;它调用�
        for (int i = 0; i < 200; i++)
        {
           dz2 *= 9.0 * QuatLength2(QSquare(z));
-          $z = "QuatCube"(z) + "kc"; // f(z)=z^3+c$
+          z = "QuatCube"(z) + "kc"; // f(z)=z^3+c
           m2 = QuatLength2(z);
           if (m2 > 256.0) break;
           n += 1.0;

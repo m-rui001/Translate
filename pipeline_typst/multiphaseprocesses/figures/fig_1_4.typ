@@ -16,7 +16,7 @@
 // 画布：按原图 792:604 比例，宽 20 cm
 #let u = 20 / 792
 #set page(width: 20cm, height: 604 * u * 1cm, margin: 0pt, background: rect(width: 100%, height: 100%, fill: white))
-#set text(font: ("Noto Sans SC", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Noto Sans SC", "Noto Sans SC"), size: 6.52pt, lang: "zh", region: "cn")
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -150,20 +150,20 @@
   // -------------------------------------------------------------------
   // 1. 相图外框与坐标标注
   // -------------------------------------------------------------------
-  draw.rect(P(45, 12), P(775, 513), stroke: stroke(paint: c-ink, thickness: 1.5pt), fill: none)
-  // 约～CMC 竖直虚线（自液体区域向下延伸到横轴）
+  draw.rect(P(53, 12), P(778, 519), stroke: stroke(paint: c-ink, thickness: 1.5pt), fill: none)
+  // 约～CMC 竖直虚线（自鱼形两相区左端尖点 (89,270) 向下延伸到横轴）
   draw.line(
-    P(45, 252), P(45, 505),
+    P(89, 270), P(89, 519),
     stroke: (paint: c-ink, thickness: 1.6pt, dash: (4pt, 4pt)),
   )
   // 纵轴标题“温度 T”（原图为水平小字）
-  draw.content(P(27, 268), box(inset: 0pt, text(size: 6.5pt, fill: c-ink, [温度 T])))
+  draw.content(P(27, 268), box(inset: 0pt, text(size: 4.24pt, fill: c-ink, [温度 T])))
   // 微乳液示意图左侧的“水”标注
-  draw.content(P(114, 279), box(inset: 0pt, text(size: 7pt, fill: c-ink, [水])))
+  draw.content(P(114, 279), box(inset: 0pt, text(size: 4.57pt, fill: c-ink, [水])))
   // 横轴左端标注“哟~ CMC”
-  draw.content(P(48, 548), box(inset: 0pt, text(size: 18pt, fill: c-ink, [哟\~ CMC])), anchor: "west")
+  draw.content(P(48, 548), box(inset: 0pt, text(size: 11.74pt, fill: c-ink, [哟\~ CMC])), anchor: "west")
   // 横轴标题“表面活性剂质量分数”
-  draw.content(P(372, 582), box(inset: 0pt, text(size: 18pt, fill: c-ink, [表面活性剂质量分数])))
+  draw.content(P(372, 582), box(inset: 0pt, text(size: 11.74pt, fill: c-ink, [表面活性剂质量分数])))
 
   // -------------------------------------------------------------------
   // 2. 鱼形两相区边界（两段透镜形曲线 + 尾部两条分叉曲线）
@@ -207,7 +207,7 @@
     draw.circle(P(px, py), radius: 4.5 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.2pt))
   }
   // 油相标签“oil”
-  draw.content(P(200, 282), box(inset: 0pt, text(fill: c-ink, size: 12pt, weight: "regular", [oil])))
+  draw.content(P(200, 282), box(inset: 0pt, text(fill: c-ink, size: 7.83pt, weight: "regular", [油])))
   // 右下角的一小簇表面活性剂尾巴（示意微乳液与连续相之间的界面）
   for k in range(7) {
     let ox = 224 + k * 4
@@ -234,9 +234,10 @@
   photo-tube(483, 36, 219, 53)
 
   // 5.2 中左试管 3：油相–微乳液–水相三层
+  // 微乳液带原图为“黄底 + 密排蓝色液滴点阵”（平均呈橄榄绿），故底色调回黄色
   tube(262, 192, 357, 52, 16, (
     (192, 266, c-yellow, false),
-    (266, 302, rgb("#58A8C8"), true),
+    (266, 302, c-yellow, true),
     (302, 357, c-blue, false),
   ))
   photo-tube(323, 195, 352, 46)
@@ -257,12 +258,12 @@
   // -------------------------------------------------------------------
   // 6. 编号标注（3、1、上 2̄、下 2̲）
   // -------------------------------------------------------------------
-  draw.content(P(247, 230), box(inset: 0pt, text(size: 17pt, fill: c-ink, weight: "regular", [3])))
-  draw.content(P(623, 263), box(inset: 0pt, text(size: 16pt, fill: c-ink, weight: "regular", [1])))
+  draw.content(P(247, 230), box(inset: 0pt, text(size: 11.09pt, fill: c-ink, weight: "regular", [3])))
+  draw.content(P(623, 263), box(inset: 0pt, text(size: 10.44pt, fill: c-ink, weight: "regular", [1])))
   // 上方的“2̄”：数字 2 + 上划线
-  draw.content(P(399, 159), box(inset: 0pt, text(size: 16pt, fill: c-ink, [2])))
+  draw.content(P(399, 159), box(inset: 0pt, text(size: 10.44pt, fill: c-ink, [2])))
   draw.line(P(393, 146), P(405, 146), stroke: stroke(paint: c-ink, thickness: 1.5pt))
   // 下方的“2̲”：数字 2 + 下划线（原图如此）
-  draw.content(P(426, 400), box(inset: 0pt, text(size: 16pt, fill: c-ink, [2])))
+  draw.content(P(426, 400), box(inset: 0pt, text(size: 10.44pt, fill: c-ink, [2])))
   draw.line(P(420, 412), P(432, 412), stroke: stroke(paint: c-ink, thickness: 1.5pt))
 })

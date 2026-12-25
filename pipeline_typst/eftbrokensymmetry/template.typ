@@ -8,7 +8,7 @@
 // 带编号的行间公式：编号右对齐
 #let eqn(num, body) = block(width: 100%, above: 0.72em, below: 0.72em)[
   #set par(first-line-indent: 0em, justify: false)
-  #grid(columns: (1fr, 3.2em), align(center, body), align(right, text(size: 9.4pt, fill: luma(60))[#("(" + num + ")")]))
+  #grid(columns: (1fr, 3.2em), align(center + horizon, body), align(right + horizon, text(size: 9.4pt, fill: luma(60))[#("(" + num + ")")]))
 ]
 
 // 无编号行间公式
@@ -73,7 +73,7 @@
 #let ref(n, body) = grid(columns: (1.9em, 1fr), column-gutter: 0.4em, align(right, text(size: 9.2pt)[#n.]), text(size: 9.2pt, body))
 
 // 小标题（不计入目录）
-#let subhead(body) = block(above: 0.9em, below: 0.4em)[
+#let subhead(body) = block(above: 0.9em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(weight: "bold", fill: c-accent, body)
 ]
@@ -98,15 +98,15 @@
       #align(center, text(size: 19pt, weight: "bold", it.body))
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.5em)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 13.2pt, weight: "bold", fill: c-accent, it.body)
   ]
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.38em)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 11.3pt, weight: "bold", fill: rgb("#233d5c"), it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.75em, below: 0.3em)[
+  show heading.where(level: 4): it => block(above: 0.75em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 10.5pt, weight: "bold", fill: luma(45), it.body)
   ]

@@ -14,9 +14,9 @@
 本节先作介绍和概述（在 $bb(Q)$ 上进行）。设 $O subset B$ 是一个序。令 $Cls(O)$ 为 $O$ 的右类集，其中记录了 $B$ 中可逆右 $O$-理想的同构类。令 $h := \#Cls(O)$ 为 $O$ 的（右）类数，并令 $I_1, dots, I_h subset B$ 表示 $Cls(O)$ 中各个不同的类。
 
 令 $n in bb(Z)_(ge 1)$。我们定义一个元素在 $bb(Z)$ 中且条目为非负整数的 $h times h$ 矩阵 $T(n) in M_h(bb(Z))$，称为 $n$-勃兰特矩阵，定义如下：
-#eqn("41.1.1")[$T(n)_(i j) := c a r d({J subset I_j : "nrd"(J) = n "nrd"(I_j) " and " [J] = [I_i]}) backslash = c a r d({J subset I_j : [I_j : J] = n^2 " and " [J] = [I_i]}).$]
+#eqn("41.1.1")[$T(n)_(i j) := op("card")({J subset I_j : "nrd"(J) = n "nrd"(I_j) " and " [J] = [I_i]}) backslash = op("card")({J subset I_j : [I_j : J] = n^2 " and " [J] = [I_i]}).$]
 
-这里有意让 $T(n)$ 的记号与第40.5节定义的海克算子重名（继续读下去就会明白原因！）。勃兰特矩阵 $T(n)$ 依赖于 $O$，但为简洁起见，我们不把这一依赖写进记号中。在勃兰特矩阵 $T(n)$ 的第 $j$ 列中，我们考察 $I_j$ 中指标为 $n^2$ 的子理想，并在第 $i j$ 个条目中按照它们所属的类 $[I_i]$ 计数。当 $n = p$ 为素数且 $p n o t i n N = "disc"(O)$ 时，这样的理想恰有 $p + 1$ 个，因此 $T(p)$ 每一列的条目之和都等于 $p + 1$。
+这里有意让 $T(n)$ 的记号与第40.5节定义的海克算子重名（继续读下去就会明白原因！）。勃兰特矩阵 $T(n)$ 依赖于 $O$，但为简洁起见，我们不把这一依赖写进记号中。在勃兰特矩阵 $T(n)$ 的第 $j$ 列中，我们考察 $I_j$ 中指标为 $n^2$ 的子理想，并在第 $i j$ 个条目中按照它们所属的类 $[I_i]$ 计数。当 $n = p$ 为素数且 $p in.not N = "disc"(O)$ 时，这样的理想恰有 $p + 1$ 个，因此 $T(p)$ 每一列的条目之和都等于 $p + 1$。
 
 #ex("41.1.2")[继续例 17.6.3。我们有判别式为 $23$ 的四元数代数 $B = (-1, -23)_(bb(Q))$，以及一个具有三个理想类 $[I_1], [I_2], [I_3]$ 的极大序 $O$。在式 (17.6.5) 中，我们找到了 $I_1 = O$ 中的三个理想：其中两个属于类 $[I_2]$，第三个是主理想，属于类 $[I_1]$。因此，矩阵的第一列为 $(1, 2, 0)^t$。进一步计算可得
 $ T(2) = mat(1, 1, 0; 2, 1, 3; 0, 1, 0). $
@@ -25,14 +25,14 @@ $ T(2) = mat(1, 1, 0; 2, 1, 3; 0, 1, 0). $
 $ T(3) = mat(0, 1, 3; 2, 3, 0; 2, 0, 1), quad T(101) = mat(30, 28, 24; 56, 54, 60; 16, 20, 18). $]
 
 *41.1.3.* 还有第二种定义勃兰特矩阵的方法，它在计算上更有效，利用的是二次型的表示数。令 $q_i = "nrd"(I_i)$，令 $O_i = O_L(I_i)$，并令 $w_i = \#O_i^times / {±1} < infinity$。那么
-$ T(n)_(i j) = frac(1, 2w_i) c a r d({alpha in I_j I_i^(-1) : "nrd"(alpha) q_i / q_j = n}). $
+$ T(n)_(i j) = frac(1, 2w_i) op("card")({alpha in I_j I_i^(-1) : "nrd"(alpha) q_i / q_j = n}). $
 
 事实上，$alpha I_i = J subset I_j$ 且 $"nrd"(J) = n "nrd"(I_j)$，当且仅当 $alpha in I_j I_i^(-1) = (I_j : I_i)_L$ 且 $"nrd"(alpha) q_i = n q_j$；并且 $alpha$ 在右乘 $mu in O_i^times$ 的意义下确定。现在
 #eqn("41.1.4")[$Q_(i j) : I_j I_i^(-1) arrow.r bb(Z) backslash Q_(i j)(alpha) = "nrd"(alpha) frac(q_i, q_j)$]
 是一个正定二次型，因此只需枚举格点！
 
 #ex("41.1.5")[回到我们的例子，有
-$ T(n)_(i i) = frac(1, 2w_i) c a r d({gamma in O_i : "nrd"(gamma) = n}). $
+$ T(n)_(i i) = frac(1, 2w_i) op("card")({gamma in O_i : "nrd"(gamma) = n}). $
 当 $i = 1$ 时，$w_1 = 2$。令 $gamma = t + x alpha + y beta + z alpha beta$，其中 $t, x, y, z in bb(Z)$。根据式 (17.6.6)，
 $ "nrd"(gamma) = t^2 + t y + x^2 + x z + 6y^2 + 6z^2, $
 所以 $T(p)_(11)$ 计数的是这个正定四元二次型表示 $n$ 的表示数的一半。]
@@ -49,7 +49,7 @@ $n$-勃兰特图是一个有向图，其顶点为 $Cls(O)$；对于每个 $n$-�
 
 #fig("41.1.8")[判别式为 $23$ 的 $2$-勃兰特图]
 
-*41.1.9.* 当 $n = p$ 为素数时，$p$-勃兰特图还有另一种理解方式。考虑这样一个有向图：顶点是约化范数为 $p$ 的幂的可逆右 $O$-理想；若 $J$ 是 $I$ 的一个 $p$-邻居，就从 $I$ 向 $J$ 画一条有向边。若 $p n o t i n N$，则这个图是一棵 $(p + 1)$-正则有向树，也就是说，从每个顶点出发都有 $p + 1$ 条有向边。属于同一理想类的关系在这个图上诱导出一个等价关系，而商图就是 $p$-勃兰特图。
+*41.1.9.* 当 $n = p$ 为素数时，$p$-勃兰特图还有另一种理解方式。考虑这样一个有向图：顶点是约化范数为 $p$ 的幂的可逆右 $O$-理想；若 $J$ 是 $I$ 的一个 $p$-邻居，就从 $I$ 向 $J$ 画一条有向边。若 $p in.not N$，则这个图是一棵 $(p + 1)$-正则有向树，也就是说，从每个顶点出发都有 $p + 1$ 条有向边。属于同一理想类的关系在这个图上诱导出一个等价关系，而商图就是 $p$-勃兰特图。
 
 把矩阵 $T(n)$ 看作某个空间上的算子会很有帮助，因此我们定义勃兰特模 $M_2(O)$：它是以 $Cls(O)$ 为基的 $bb(C)$-向量空间，并赋予其右侧的勃兰特矩阵 $T(n)$（其中 $n in bb(Z)_(ge 0)$）作用。
 
@@ -61,7 +61,7 @@ $ chevron.l [I_i], [I_j] chevron.r = cases(frac(1, w_i) & "若 " i = j, 0 & "否
 
 自伴性的证明包含在等式 $w_i T(n)_(i j) = w_j T(n)_(j i)$ 中；这个等式来自标准对合所诱导的一个双射。
 
-因此，矩阵 $T(n)$ 是半单的（可对角化），且 $M_2(O)$ 有一组同时由这些矩阵的特征向量构成的基，我们称之为特征基。行向量 $e = (1, 1, dots, 1)$ 总是一个特征向量（由列和可知）；当 $p n o t i n N$ 时，其特征值为 $a_p(e) = p + 1$。
+因此，矩阵 $T(n)$ 是半单的（可对角化），且 $M_2(O)$ 有一组同时由这些矩阵的特征向量构成的基，我们称之为特征基。行向量 $e = (1, 1, dots, 1)$ 总是一个特征向量（由列和可知）；当 $p in.not N$ 时，其特征值为 $a_p(e) = p + 1$。
 
 #ex("41.1.11")[我们来验证例 17.6.3 中的 $T(2)T(3) = T(3)T(2)$。并且 $w_1, w_2, w_3 = 2, 1, 3$，于是可以验证
 $ mat(2, 0, 0; 0, 1, 0; 0, 0, 3) T(2) = mat(2, 2, 0; 2, 1, 3; 0, 3, 0) $
@@ -78,7 +78,7 @@ $ Theta_(i j)(q) := sum_(n=0)^infinity T(n)_(i j) q^n = frac(1, 2w_i) sum_(gamma
 勃兰特矩阵的条目（算术量）竟会成为全纯模形式的傅里叶系数（几何量、解析量），这件事始终令人惊叹。
 
 #ex("41.1.12")[最后一次回到我们的例子。权为 $2$、级为 $Gamma_0(23)$ 的模形式空间 $M_2(Gamma_0(23))$ 有特征基 $e_(23), f_+, f_-$，其中
-$ e_(23)(z) = frac(11, 12) + sum_(n=1)^infinity sigma^a s t(n) q^n, quad sigma^a s t(n) = sum_(d | n, 23 n o t i n d) d, $
+$ e_(23)(z) = frac(11, 12) + sum_(n=1)^infinity sigma^ast(n) q^n, quad sigma^ast(n) = sum_(d | n, 23 in.not d) d, $
 而
 $ f_±(z) := q + frac(-1 ± sqrt(5), 2) q^2 ± sqrt(5) q^3 + dots $
 是与例 41.1.11 中的特征基相对应的尖点形式。]
@@ -86,7 +86,7 @@ $ f_±(z) := q + frac(-1 ± sqrt(5), 2) q^2 ± sqrt(5) q^3 + dots $
 勃兰特矩阵的一个主要应用，是将海克算子的迹用算术数据表示，如下所示。
 
 #thm("41.1.13")[设 $B$ 是判别式为 $D$ 的 $bb(Q)$ 上定定四元数代数，且 $O subset.eq B$ 是一个极大序。对于负的基本判别式 $d$，定义
-$ h_D(d) := frac(h(d), w_d) product_(p mid D) (1 - (d/p)) ，$
+$ h_D(d) := frac(h(d), w_d) product_(p divides D) (1 - (d/p)) ，$
 其中 $h(d)$ 是虚二次域 $bb(Q)(sqrt(d))$ 的类数，$w_d$ 是其中单位根的数目，而 $(d/p)$ 是克罗内克符号。对于满足 $d' = d f^2$ 且 $d$ 为基本判别式的负判别式 $d'$，定义 $h_D(d') = h_D(d)$。则与 $O$ 关联的第 $n$ 个勃兰特矩阵的迹为
 $ tr T(n) = sum_(t in bb(Z), t^2 < 4n) h_D(t^2 - 4n) + cases( frac(varphi(D),12) & "若" n "是平方数", 0 & "否则") ，$
 其中 $varphi$ 是欧拉函数。]
@@ -203,7 +203,7 @@ $ Cls O arrow.l.r B^times backslash B^times / O^times $
 (a) 在 $T(n)$ 的每一列中，所有元素之和
 $ sum_i T(n)_(i j) $
 都是常数；如果 $n$ 与 $N$ 互素，则该常数等于
-$ sum_(d mid n) N(d) ，$
+$ sum_(d divides n) N(d) ，$
 其中
 $ N(a) = |R/a| $
 是绝对范数。
@@ -211,7 +211,7 @@ $ N(a) = |R/a| $
 (b) 如果 $m,n$ 互素，则
 #eqn("41.3.2")[$ T(m n) = T(m) T(n) = T(n) T(m). $]]
 
-*证明.* 首先证明 (a)。各序 $O_j$ 在局部上同构，因此由格的局部—整体字典（定理 9.4.9），具有给定约化范数的可逆右 $O_j$-理想的数目与 $j$ 无关，这给出了第一个陈述。对于第二个陈述，在 $n$ 与 $N$ 互素的假设下，对所有 $p mid n$，我们有
+*证明.* 首先证明 (a)。各序 $O_j$ 在局部上同构，因此由格的局部—整体字典（定理 9.4.9），具有给定约化范数的可逆右 $O_j$-理想的数目与 $j$ 无关，这给出了第一个陈述。对于第二个陈述，在 $n$ 与 $N$ 互素的假设下，对所有 $p divides n$，我们有
 $ O_p tilde.eq M_2(R_p) ，$
 而我们在研究 ζ 函数时已经计数过右理想：由命题 26.3.9，这些计数是可乘的；并且由引理 26.4.1(b)，约化范数为 $p^e$ 的理想数目是
 $ 1 + q + dots + q^e ，$
@@ -223,64 +223,64 @@ $ 1 + q + dots + q^e ，$
 $ T(m n) = T(m) T(n) 。$
 交换 $m$ 与 $n$ 的角色后重复这一论证，即得结论。$square$
 
-对与 $N$ 互素的素数幂，我们有一个关于 $m a t h f r a k p$-Brandt 矩阵的递推公式，不过它稍显复杂：当乘积是双边理想时，唯一分解会失效，因此必须计入这一额外项。为此，我们需要追踪 $R$ 的右理想在理想类集合上的乘法作用。
+对与 $N$ 互素的素数幂，我们有一个关于 $@ F R A K _ p @$-Brandt 矩阵的递推公式，不过它稍显复杂：当乘积是双边理想时，唯一分解会失效，因此必须计入这一额外项。为此，我们需要追踪 $R$ 的右理想在理想类集合上的乘法作用。
 
-*41.3.4.* 对理想 $m a t h f r a k a subset.eq R$，令 $P(m a t h f r a k a) in M_h(ZZ)$ 为置换矩阵，其作用为 $I_i mapsto m a t h f r a k a I_i$。换言之，若 $[m a t h f r a k a I_j] = [I_i]$，则在第 $(i,j)$ 个位置放置 $1$（其余位置为 $0$）。矩阵 $P(m a t h f r a k a)$ 只依赖于类 $[m a t h f r a k a] in Cl R$；特别地，若 $m a t h f r a k a$ 是主理想，则 $P(m a t h f r a k a)$ 是单位矩阵。因此我们有同态
-$P: Cl R arrow.r GL_h(ZZ), quad [m a t h f r a k a] mapsto P(m a t h f r a k a).$
+*41.3.4.* 对理想 $@ F R A K _ a @ subset.eq R$，令 $P(@ F R A K _ a @) in M_h(ZZ)$ 为置换矩阵，其作用为 $I_i mapsto @ F R A K _ a @ I_i$。换言之，若 $[@ F R A K _ a @ I_j] = [I_i]$，则在第 $(i,j)$ 个位置放置 $1$（其余位置为 $0$）。矩阵 $P(@ F R A K _ a @)$ 只依赖于类 $[@ F R A K _ a @] in Cl R$；特别地，若 $@ F R A K _ a @$ 是主理想，则 $P(@ F R A K _ a @)$ 是单位矩阵。因此我们有同态
+$P: Cl R arrow.r GL_h(ZZ), quad [@ F R A K _ a @] mapsto P(@ F R A K _ a @).$
 
 我们有
-$P(m a t h f r a k a m a t h f r a k b) = P(m a t h f r a k a)P(m a t h f r a k b) = P(m a t h f r a k b)P(m a t h f r a k a),$
-特别地，$P(m a t h f r a k a)P(m a t h f r a k a^(-1)) = 1$，且像 $P(Cl R) subset.eq GL_h(ZZ)$ 是一个阿贝尔子群；然而，这个映射不一定是单射。此外，对所有 $m a t h f r a k a,m a t h f r a k n$，由乘以 $m a t h f r a k a$ 的交换性可得
-#eqn("41.3.5")[$P(m a t h f r a k a)T(m a t h f r a k n) = T(m a t h f r a k n)P(m a t h f r a k a).$]
+$P(@ F R A K _ a @ @ F R A K _ b @) = P(@ F R A K _ a @)P(@ F R A K _ b @) = P(@ F R A K _ b @)P(@ F R A K _ a @),$
+特别地，$P(@ F R A K _ a @)P(@ F R A K _ a @^(-1)) = 1$，且像 $P(Cl R) subset.eq GL_h(ZZ)$ 是一个阿贝尔子群；然而，这个映射不一定是单射。此外，对所有 $@ F R A K _ a @,@ F R A K _ n @$，由乘以 $@ F R A K _ a @$ 的交换性可得
+#eqn("41.3.5")[$P(@ F R A K _ a @)T(@ F R A K _ n @) = T(@ F R A K _ n @)P(@ F R A K _ a @).$]
 
-如 26.4.3 中所述，若一个整右 $O$-理想 $I$ 不能写成 $I = m a t h f r a k a I'$，其中 $I'$ 为整理想且 $m a t h f r a k a subset R$，则称 $I$ 是本原的。
+如 26.4.3 中所述，若一个整右 $O$-理想 $I$ 不能写成 $I = @ F R A K _ a @ I'$，其中 $I'$ 为整理想且 $@ F R A K _ a @ subset R$，则称 $I$ 是本原的。
 
-#prop("41.3.6")[设 $m a t h f r a k p nmid N$ 为素理想。则对 $r,s in ZZ_(ge 0)$，
-#eqn("41.3.7")[$T(m a t h f r a k p^r)T(m a t h f r a k p^s) = sum_(i=0)^(min(r,s)) N(m a t h f r a k p)^i T(m a t h f r a k p^(r+s-2i))P(m a t h f r a k p)^i.$]
+#prop("41.3.6")[设 $@ F R A K _ p @ nmid N$ 为素理想。则对 $r,s in ZZ_(ge 0)$，
+#eqn("41.3.7")[$T(@ F R A K _ p @^r)T(@ F R A K _ p @^s) = sum_(i=0)^(min(r,s)) N(@ F R A K _ p @)^i T(@ F R A K _ p @^(r+s-2i))P(@ F R A K _ p @)^i.$]
 特别地，对所有 $r ge 0$，
-#eqn("41.3.8")[$T(m a t h f r a k p^(r+2)) = T(m a t h f r a k p^(r+1))T(m a t h f r a k p) - N(m a t h f r a k p)T(m a t h f r a k p^r)P(m a t h f r a k p).$]]
+#eqn("41.3.8")[$T(@ F R A K _ p @^(r+2)) = T(@ F R A K _ p @^(r+1))T(@ F R A K _ p @) - N(@ F R A K _ p @)T(@ F R A K _ p @^r)P(@ F R A K _ p @).$]]
 
-*证明.* 当 $s=0$ 时，矩阵 $T(1)$ 是单位矩阵，结论成立。接下来考虑 $s=1$ 的情形，然后再用归纳法。考察乘积 $T(m a t h f r a k p^r)T(m a t h f r a k p)$，其第 $i j$ 个元素
-$(T(m a t h f r a k p^r)T(m a t h f r a k p))_(i j) = sum_(k=1)^h T(m a t h f r a k p^r)_(i k)T(m a t h f r a k p)_(k j)$
-计数的是相容的右理想乘积 $J'_r J'$ 的数目，其中 $J'_r$ 是一个可逆的 $O_i,O_k$-理想，且 $nrd(J'_r)=m a t h f r a k p^r$；$J'$ 是一个可逆的 $O_k,O_j$-理想，且 $nrd(J')=m a t h f r a k p$。问题在于，当乘积是非本原的时，这些乘积未必彼此不同。若 $J'_r J'$ 是非本原的，则可将其改写为相容的乘积
-$J'_r J' = (J'_r (J')^(-1))J'J' = m a t h f r a k p(J'_r (J')^(-1)),$
-此时 $J'_(r-1) = m a t h f r a k p^(-1)J'_r J'$ 的约化范数为 $m a t h f r a k p^(r-1)$。反过来，这一过程也成立。
+*证明.* 当 $s=0$ 时，矩阵 $T(1)$ 是单位矩阵，结论成立。接下来考虑 $s=1$ 的情形，然后再用归纳法。考察乘积 $T(@ F R A K _ p @^r)T(@ F R A K _ p @)$，其第 $i j$ 个元素
+$(T(@ F R A K _ p @^r)T(@ F R A K _ p @))_(i j) = sum_(k=1)^h T(@ F R A K _ p @^r)_(i k)T(@ F R A K _ p @)_(k j)$
+计数的是相容的右理想乘积 $J'_r J'$ 的数目，其中 $J'_r$ 是一个可逆的 $O_i,O_k$-理想，且 $nrd(J'_r)=@ F R A K _ p @^r$；$J'$ 是一个可逆的 $O_k,O_j$-理想，且 $nrd(J')=@ F R A K _ p @$。问题在于，当乘积是非本原的时，这些乘积未必彼此不同。若 $J'_r J'$ 是非本原的，则可将其改写为相容的乘积
+$J'_r J' = (J'_r (J')^(-1))J'J' = @ F R A K _ p @(J'_r (J')^(-1)),$
+此时 $J'_(r-1) = @ F R A K _ p @^(-1)J'_r J'$ 的约化范数为 $@ F R A K _ p @^(r-1)$。反过来，这一过程也成立。
 
-暂且容忍一下这套略显烦琐的记号，定义 $T_(p r i m)(m a t h f r a k p^(r+1))$ 和 $T_(i m p r i m)(m a t h f r a k p^(r+1))$，分别为计数本原类和非本原类的 $m a t h f r a k p$-Brandt 矩阵。于是
-#eqn("41.3.9")[$T(m a t h f r a k p^(r+1)) = T_(p r i m)(m a t h f r a k p^(r+1)) + T_(i m p r i m)(m a t h f r a k p^(r+1)).$]
-乘以 $m a t h f r a k p$ 后，有
-#eqn("41.3.10")[$T_(i m p r i m)(m a t h f r a k p^(r+1)) = T(m a t h f r a k p^(r-1))P(m a t h f r a k p).$]
-约化范数为 $m a t h f r a k p$ 的右 $O$-理想有 $N(m a t h f r a k p)+1$ 个，由上一段可得
-#eqn("41.3.11")[$T(m a t h f r a k p^r)T(m a t h f r a k p)
-&= T_(p r i m)(m a t h f r a k p^(r+1)) + (N(m a t h f r a k p)+1)T_(i m p r i m)(m a t h f r a k p^(r+1)) \
-&= T(m a t h f r a k p^(r+1)) + N(m a t h f r a k p)T_(i m p r i m)(m a t h f r a k p^(r+1)) \
-&= T(m a t h f r a k p^(r+1)) + N(m a t h f r a k p)T(m a t h f r a k p^(r-1))P(m a t h f r a k p).$]
+暂且容忍一下这套略显烦琐的记号，定义 $T_(p r i m)(@ F R A K _ p @^(r+1))$ 和 $T_(i m p r i m)(@ F R A K _ p @^(r+1))$，分别为计数本原类和非本原类的 $@ F R A K _ p @$-Brandt 矩阵。于是
+#eqn("41.3.9")[$T(@ F R A K _ p @^(r+1)) = T_(p r i m)(@ F R A K _ p @^(r+1)) + T_(i m p r i m)(@ F R A K _ p @^(r+1)).$]
+乘以 $@ F R A K _ p @$ 后，有
+#eqn("41.3.10")[$T_(i m p r i m)(@ F R A K _ p @^(r+1)) = T(@ F R A K _ p @^(r-1))P(@ F R A K _ p @).$]
+约化范数为 $@ F R A K _ p @$ 的右 $O$-理想有 $N(@ F R A K _ p @)+1$ 个，由上一段可得
+#eqn("41.3.11")[$T(@ F R A K _ p @^r)T(@ F R A K _ p @)
+&= T_(p r i m)(@ F R A K _ p @^(r+1)) + (N(@ F R A K _ p @)+1)T_(i m p r i m)(@ F R A K _ p @^(r+1)) \
+&= T(@ F R A K _ p @^(r+1)) + N(@ F R A K _ p @)T_(i m p r i m)(@ F R A K _ p @^(r+1)) \
+&= T(@ F R A K _ p @^(r+1)) + N(@ F R A K _ p @)T(@ F R A K _ p @^(r-1))P(@ F R A K _ p @).$]
 这证明了 $s=1$ 时的结论；整理并平移指标，即得 (41.3.8)。
 
 现在对 $s$ 作归纳（过程虽然不太优美，但无碍）。由 (41.3.8) 及归纳假设，
-#eqn("41.3.12")[$T(m a t h f r a k p^r)T(m a t h f r a k p^(s+1))
-&= T(m a t h f r a k p^r)T(m a t h f r a k p^s)T(m a t h f r a k p)
- - N(m a t h f r a k p)T(m a t h f r a k p^r)T(m a t h f r a k p^(s-1))P(m a t h f r a k p) \
-&= sum_(i=0)^s N(m a t h f r a k p)^i T(m a t h f r a k p^(r+s-2i))P(m a t h f r a k p)^i T(m a t h f r a k p) \
-&quad - sum_(i=0)^(s-1) N(m a t h f r a k p)^(i+1)T(m a t h f r a k p^(r+s-1-2i))P(m a t h f r a k p)^(i+1).$]
-对第一项中的每个 $T(m a t h f r a k p^m)T(m a t h f r a k p)$ 应用 (41.3.11)，并利用 $P(m a t h f r a k p)$ 与所有 $T(m a t h f r a k n)$ 交换，抵消相邻项后得到
-#eqn("41.3.13")[$T(m a t h f r a k p^r)T(m a t h f r a k p^(s+1)) = sum_(i=0)^(min(r,s+1)) N(m a t h f r a k p)^i T(m a t h f r a k p^(r+s+1-2i))P(m a t h f r a k p)^i,$]
+#eqn("41.3.12")[$T(@ F R A K _ p @^r)T(@ F R A K _ p @^(s+1))
+&= T(@ F R A K _ p @^r)T(@ F R A K _ p @^s)T(@ F R A K _ p @)
+ - N(@ F R A K _ p @)T(@ F R A K _ p @^r)T(@ F R A K _ p @^(s-1))P(@ F R A K _ p @) \
+&= sum_(i=0)^s N(@ F R A K _ p @)^i T(@ F R A K _ p @^(r+s-2i))P(@ F R A K _ p @)^i T(@ F R A K _ p @) \
+&quad - sum_(i=0)^(s-1) N(@ F R A K _ p @)^(i+1)T(@ F R A K _ p @^(r+s-1-2i))P(@ F R A K _ p @)^(i+1).$]
+对第一项中的每个 $T(@ F R A K _ p @^m)T(@ F R A K _ p @)$ 应用 (41.3.11)，并利用 $P(@ F R A K _ p @)$ 与所有 $T(@ F R A K _ n @)$ 交换，抵消相邻项后得到
+#eqn("41.3.13")[$T(@ F R A K _ p @^r)T(@ F R A K _ p @^(s+1)) = sum_(i=0)^(min(r,s+1)) N(@ F R A K _ p @)^i T(@ F R A K _ p @^(r+s+1-2i))P(@ F R A K _ p @)^i,$]
 结论得证。□
 
-#defn("41.3.14")[海克代数 $T(O)$ 是由与 $N$ 互素的矩阵 $T(m a t h f r a k n)$ 在 $M_h(ZZ)$ 中生成的子环。]
+#defn("41.3.14")[海克代数 $T(O)$ 是由与 $N$ 互素的矩阵 $T(@ F R A K _ n @)$ 在 $M_h(ZZ)$ 中生成的子环。]
 
 #cor("41.3.15")[$T(O)$ 是一个交换的 $ZZ$-代数。]
 
-*证明.* 根据命题 41.3.1(b)，只需证明对所有 $r,s ge 0$ 都有 $T(m a t h f r a k p^r)T(m a t h f r a k p^s)=T(m a t h f r a k p^s)T(m a t h f r a k p^r)$；由命题 41.3.6，这成立，因为 (41.3.7) 右端在交换 $r,s$ 后不变。□
+*证明.* 根据命题 41.3.1(b)，只需证明对所有 $r,s ge 0$ 都有 $T(@ F R A K _ p @^r)T(@ F R A K _ p @^s)=T(@ F R A K _ p @^s)T(@ F R A K _ p @^r)$；由命题 41.3.6，这成立，因为 (41.3.7) 右端在交换 $r,s$ 后不变。□
 
-#ex("41.3.16")[令 $F = QQ(sqrt(10))$，且 $R = ZZ_F = ZZ[sqrt(10)]$ 为其整数环。此时类群 $Cl R tilde.eq ZZ slash 2ZZ$ 非平凡，由理想类 $m a t h f r a k p_2 = (2,sqrt(10))$ 表示；窄类群 $Cl^+ R tilde.eq Cl R$ 也没有更大，因为基本单位 $3+sqrt(10)$ 的范数为 $-1$。
+#ex("41.3.16")[令 $F = QQ(sqrt(10))$，且 $R = ZZ_F = ZZ[sqrt(10)]$ 为其整数环。此时类群 $Cl R tilde.eq ZZ slash 2ZZ$ 非平凡，由理想类 $@ F R A K _ p @_2 = (2,sqrt(10))$ 表示；窄类群 $Cl^+ R tilde.eq Cl R$ 也没有更大，因为基本单位 $3+sqrt(10)$ 的范数为 $-1$。
 
 令 $B = (-1,-1 | F)$。由于 $2$ 在 $F$ 中不分裂，分歧位集合 $Ram B$ 就是 $F$ 的实位。一个极大序为
-$O = R oplus m a t h f r a k p_2^(-1)(1+i) oplus m a t h f r a k p_2^(-1)(1+j) oplus R(1+i+j+i j)/2.$
+$O = R oplus @ F R A K _ p @_2^(-1)(1+i) oplus @ F R A K _ p @_2^(-1)(1+j) oplus R(1+i+j+i j)/2.$
 我们得到 $\#{Cls O} = 4$，并且
-$T(m a t h f r a k p_2) = mat(0, 0, 0, 1; 0, 0, 3, 2; 0, 2, 0, 0; 3, 1, 0, 0).$
-在此情形下，矩阵 $P(m a t h f r a k p_2)$ 是单位矩阵；例如，$m a t h f r a k p_2 O = (1+i)O$。因此
-$T(m a t h f r a k p_2^2) = T(2R) = T(m a t h f r a k p_2)^2 - 2 = mat(1, 1, 0, 0; 6, 6, 0, 0; 0, 0, 4, 4; 0, 0, 3, 3).$]
+$T(@ F R A K _ p @_2) = mat(0, 0, 0, 1; 0, 0, 3, 2; 0, 2, 0, 0; 3, 1, 0, 0).$
+在此情形下，矩阵 $P(@ F R A K _ p @_2)$ 是单位矩阵；例如，$@ F R A K _ p @_2 O = (1+i)O$。因此
+$T(@ F R A K _ p @_2^2) = T(2R) = T(@ F R A K _ p @_2)^2 - 2 = mat(1, 1, 0, 0; 6, 6, 0, 0; 0, 0, 4, 4; 0, 0, 3, 3).$]
 
 == 41.4　半单性
 
@@ -289,39 +289,39 @@ $T(m a t h f r a k p_2^2) = T(2R) = T(m a t h f r a k p_2)^2 - 2 = mat(1, 1, 0, 
 *41.4.1.* 对 $[I] in Cls O$，定义 $w_[I] := [O_(L(I))^times : R^times]$；这是良定义的，因为换用另一个代表元会得到一个同构（共轭）的序。
 
 令 $1_[I]$ 为 $[I] in Cls O$ 的特征函数；则当 $[I] in Cls O$ 变化时，$1_[I]$ 构成 $M_2(O)$ 的一组基。定义双线性形式
-#eqn("41.4.2")[$l a n g l e , r a n g l e : M_2(O) times M_2(O) arrow.r ZZ \
-l a n g l e 1_[I],1_[J] r a n g l e := w_[I] delta_[I],[J],$]
+#eqn("41.4.2")[$chevron.l , chevron.r : M_2(O) times M_2(O) arrow.r ZZ \
+chevron.l 1_[I],1_[J] chevron.r := w_[I] delta_[I],[J],$]
 其中 $delta_[I],[J]$ 在 $[I]=[J]$ 时为 $1$，否则为 $0$，并将其线性延拓。在特征函数基下，这个配对的矩阵是对角矩阵 $d i a g(w_i)_i$，其中 $w_i=[O_i^times:R^times]$。该配对是对称且非退化的。
 
 内积 (41.4.2) 定义了一个伴随映射 $T mapsto T^*$。
 
 #prop("41.4.3")[
-#eqn("41.4.4")[$P(m a t h f r a k n)^* = P(m a t h f r a k n^(-1)),$]
-#eqn("41.4.5")[$T(m a t h f r a k n)^* = P(m a t h f r a k n^(-1))T(m a t h f r a k n).$]
-海克算子 $T(m a t h f r a k n)$ 关于内积 (41.4.2) 是正规算子；当 $m a t h f r a k n$ 在 $Cl^+ R$ 中为平凡类时，$T(m a t h f r a k n)$ 是自伴的。]
+#eqn("41.4.4")[$P(@ F R A K _ n @)^* = P(@ F R A K _ n @^(-1)),$]
+#eqn("41.4.5")[$T(@ F R A K _ n @)^* = P(@ F R A K _ n @^(-1))T(@ F R A K _ n @).$]
+海克算子 $T(@ F R A K _ n @)$ 关于内积 (41.4.2) 是正规算子；当 $@ F R A K _ n @$ 在 $Cl^+ R$ 中为平凡类时，$T(@ F R A K _ n @)$ 是自伴的。]
 
-*证明.* 我们对 Brandt 矩阵证明此命题。令 $W=d i a g(w_i)_i$ 定义 $ZZ^h$ 上的内积，其中 Brandt 矩阵从右作用于行向量。于是内积为 $l a n g l e x,y r a n g l e=x W y^t$，相应地，伴随满足 $l a n g l e x T,y r a n g l e=l a n g l e x,T^*y r a n g l e$，从而
+*证明.* 我们对 Brandt 矩阵证明此命题。令 $W=d i a g(w_i)_i$ 定义 $ZZ^h$ 上的内积，其中 Brandt 矩阵从右作用于行向量。于是内积为 $chevron.l x,y chevron.r=x W y^t$，相应地，伴随满足 $chevron.l x T,y chevron.r=chevron.l x,T^*y chevron.r$，从而
 #eqn("41.4.6")[$T^* = W^(-1)T^t W.$]
 
-置换矩阵的转置是其逆矩阵，且 $O_L(m a t h f r a k n I_i)=O_L(I_i)$，所以相应的单位群相同，故
-#eqn("41.4.7")[$P(m a t h f r a k n)^* = P(m a t h f r a k n)^(-1) = P(m a t h f r a k n^(-1)),$]
+置换矩阵的转置是其逆矩阵，且 $O_L(@ F R A K _ n @ I_i)=O_L(I_i)$，所以相应的单位群相同，故
+#eqn("41.4.7")[$P(@ F R A K _ n @)^* = P(@ F R A K _ n @)^(-1) = P(@ F R A K _ n @^(-1)),$]
 这就给出了 (41.4.4)。
 
 对于 Brandt 矩阵，参见引理 41.2.7(a)，可得
-$T(m a t h f r a k n)_(i j) = 1/w_i backslash \#\{alpha in I_j I_i^(-1) : nrd(alpha)R = m a t h f r a k n_(i j)\}/R^times,$
-其中 $m a t h f r a k n_(i j) = m a t h f r a k n\,nrd(I_j)/nrd(I_i)$。令
-$Theta(m a t h f r a k n)_(i j) = \{alpha in I_j I_i^(-1) : nrd(alpha)R = m a t h f r a k n_(i j)\}/R^times.$
+$T(@ F R A K _ n @)_(i j) = 1/w_i backslash \#\{alpha in I_j I_i^(-1) : nrd(alpha)R = @ F R A K _ n @_(i j)\}/R^times,$
+其中 $@ F R A K _ n @_(i j) = @ F R A K _ n @\,nrd(I_j)/nrd(I_i)$。令
+$Theta(@ F R A K _ n @)_(i j) = \{alpha in I_j I_i^(-1) : nrd(alpha)R = @ F R A K _ n @_(i j)\}/R^times.$
 由 (41.4.6)，
-$W T(m a t h f r a k n) = (Theta(m a t h f r a k n)_(i j))_(i,j) =: Theta(m a t h f r a k n).$
+$W T(@ F R A K _ n @) = (Theta(@ F R A K _ n @)_(i j))_(i,j) =: Theta(@ F R A K _ n @).$
 
-我们将 $Theta(m a t h f r a k n)$ 的定义扩展到所有分式理想 $m a t h f r a k n$。对每个 $i$，取 $i'$ 使得 $[m a t h f r a k n^(-1)I_i]=[I_(i')]$，于是 $m a t h f r a k n^(-1)I_i = beta_i I_(i')$；相应的作用由置换映射 $P(m a t h f r a k n^(-1))$ 给出。映射
-#eqn("41.4.8")[$Theta(m a t h f r a k n)_(i j) arrow.r Theta(m a t h f r a k n)_(j i'), quad alpha mapsto (alpha beta_i)^(-1) = beta_i^(-1)alpha^(-1)$]
+我们将 $Theta(@ F R A K _ n @)$ 的定义扩展到所有分式理想 $@ F R A K _ n @$。对每个 $i$，取 $i'$ 使得 $[@ F R A K _ n @^(-1)I_i]=[I_(i')]$，于是 $@ F R A K _ n @^(-1)I_i = beta_i I_(i')$；相应的作用由置换映射 $P(@ F R A K _ n @^(-1))$ 给出。映射
+#eqn("41.4.8")[$Theta(@ F R A K _ n @)_(i j) arrow.r Theta(@ F R A K _ n @)_(j i'), quad alpha mapsto (alpha beta_i)^(-1) = beta_i^(-1)alpha^(-1)$]
 是良定义的双射。
 
 事实上，若 $alpha in I_j I_i^(-1)$，则
 #eqn("41.4.9")[$alpha in I_j I_i^(-1) = I_i^(-1)I_j = (nrd(I_j)/nrd(I_i))I_i I_j^(-1),$]
 因为对可逆的 $R$-格 $I$，有 $I bar(I)=nrd(I)$，所以
-$alpha^(-1) in m a t h f r a k n^(-1)I_i I_j^(-1) = beta_i I_(i')I_j^(-1)"。"$
+$alpha^(-1) in @ F R A K _ n @^(-1)I_i I_j^(-1) = beta_i I_(i')I_j^(-1)"。"$
 
 因此，$beta_i^(-1) alpha^(-1) in I_(i') I_j^(-1)$，如所声称的那样。又因 $op("nrd")(alpha)=n_(i j)$，有 $op("nrd")(alpha^(-1))=n_(j i)^(-1)$，故 $op("nrd")(beta_i^(-1) alpha^(-1))=n_(j i')$。反向运行这一论证可得到逆映射，从而得出该映射是双射。
 
@@ -347,12 +347,12 @@ $W_T(n)=Theta(n)=P(n^(-1))Theta(n)^t=P(n^(-1))W_T(n)^* $
 
 我们还回顾
 
-$m a s s(Cls O):=sum_(i=1)^h 1/w_i$
+$op("mass")(Cls O):=sum_(i=1)^h 1/w_i$
 
 并且，艾希勒质量公式（主定理 26.1.5）给出了该质量关于相关算术不变量的显式公式。
 
 #thm("41.5.2", title: [迹公式])[$n$ 不是窄主时，$tr T(n)=0$。若 $n=n R$ 是窄主的，其中 $n in F^times_(>0)$，则
-$tr T(n)=1/2 sum_((u,t,S)) (h(S)/w_S)m(S,O;O^times)+cases(m a s s(Cls O) & n=c^2R, c in F^times, 0 & "否则")$
+$tr T(n)=1/2 sum_((u,t,S)) (h(S)/w_S)m(S,O;O^times)+cases(op("mass")(Cls O) & (n=c^2R, c in F^times), 0 & "否则")$
 其中 $w_S:=[S^times:R^times]$，求和遍及有限多个三元组 $(u,t,S)$，满足：
 - $u$ 属于 $R^times_(>0)/R^(times 2)$ 的一组代表元；
 - $t in R$ 且 $t^2-4u n in F^times$ 的全负部分；
@@ -370,7 +370,7 @@ $tr T(n)=1/2 sum_((u,t,S)) (h(S)/w_S)m(S,O;O^times)+cases(m a s s(Cls O) & n=c^2
 
 若 $t^2=4u n$（等价于 $alpha=t/2 in F$），则 $n=n R=c^2R$，其中 $c=plus.minus t/2$；反过来，若对某个 $c in F^times$ 有 $n=n R=c^2R$，则存在唯一的代表元 $u in R^times_(>0)/R^(times 2)$ 使得 $u n=c^2$。因此，当且仅当 $n=c^2R$ 是主理想的平方时，这一项对和的贡献为 $(1/2)(2)=1$。
 
-对于其余项，我们有 $alpha n o t i n F$，且 $R[alpha] cong R[x]/(x^2-t x+u n)$ 是一个整环。嵌入 $R[alpha] arrow.r O_i$ 不一定是最优的，但它仍对应于一个唯一的上序 $S supset.eq R[alpha]$ 到 $O_i$ 的最优嵌入，反之亦然。我们按单位来计数：$mu in O_i^times$ 的共轭作用当且仅当 $mu in S^times$ 时中心化该嵌入。因此，令 $w_S:=[S^times:R^times]$，有
+对于其余项，我们有 $alpha in.not F$，且 $R[alpha] cong R[x]/(x^2-t x+u n)$ 是一个整环。嵌入 $R[alpha] arrow.r O_i$ 不一定是最优的，但它仍对应于一个唯一的上序 $S supset.eq R[alpha]$ 到 $O_i$ 的最优嵌入，反之亦然。我们按单位来计数：$mu in O_i^times$ 的共轭作用当且仅当 $mu in S^times$ 时中心化该嵌入。因此，令 $w_S:=[S^times:R^times]$，有
 $|{alpha in O_i : trd(alpha)=t, nrd(alpha)=u n}|=sum_(S supset.eq R[x]/(x^2-t x+u n)) (w_i/w_S)m(S,O_i;O_i^times)$。
 
 将这些代入 (41.5.4)，得到
@@ -383,7 +383,7 @@ $|{alpha in O_i : trd(alpha)=t, nrd(alpha)=u n}|=sum_(S supset.eq R[x]/(x^2-t x+
 
 其中，若 $n$ 是主理想的平方则 $delta=1$，否则 $delta=0$。现在代入 (41.5.1) 以及质量的定义，定理即得证。 □
 
-#cor("41.5.7")[$\# Cls O=m a s s(Cls O)+1/2 sum_((u,t,S)) (h(S)/w_S)m(S,O;O^times)$]
+#cor("41.5.7")[$\# Cls O=op("mass")(Cls O)+1/2 sum_((u,t,S)) (h(S)/w_S)m(S,O;O^times)$]
 其中求和遍及满足 $n=1$ 的 $(u,t,S)$。
 
 *证明.* 对 $n=R$，$T(1)$ 是单位矩阵，所以 $tr T(1)=\# Cls O$。 □
@@ -398,8 +398,8 @@ $h_O(S):=h(S)/w_S m(S,O;O^times)$
 #eqn("41.5.10")[$tr T(n)=1/2 sum_(t in Z, d=t^2-4n<0) h_O(d)$]
 仍然假设 $n$ 不是平方。
 取 $n=1$，如推论 41.5.7 所示（并加回质量项），得到
-#eqn("41.5.11")[$\# Cls O=m a s s(Cls O)+1/2 sum_(t in Z, t^2<4) h_O(t^2-4)$]
-$=m a s s(Cls O)+1/2 h_O(-4)+2h_O(-3)$。
+#eqn("41.5.11")[$\# Cls O=op("mass")(Cls O)+1/2 sum_(t in Z, t^2<4) h_O(t^2-4)$]
+$=op("mass")(Cls O)+1/2 h_O(-4)+2h_O(-3)$。
 对艾希勒序 $O$，代入后便恢复艾希勒类数公式（定理 30.1.5）。]
 
 #ex("41.5.12")[作为例 41.5.8 的示例，我们计算赫尔维茨序的 $tr T(3)$。计算得到以下表格：
@@ -438,7 +438,7 @@ $tr T(3)=(1/2)(0+2/3)+(2+1+2/3)=4$。
 
 #exer("41.1")[按照式 (41.2.8)，将勃兰特矩阵的定义扩展到零理想 $n = (0)$ 的情形：对 $i,j = 1, dots, h$，定义
 $T((0))_(i,j) = 1/w_i$。
-由此推出 $tr(T((0))) = m a s s(Cls(O))$。]
+由此推出 $tr(T((0))) = op("mass")(Cls(O))$。]
 
 #exer("41.2")[证明推论 41.5.7 与主定理 30.8.6 一致。[提示：按 $q := [S^times : R^times]$ 分组；注意在 $S supset R[x]/(x^2 - t x + u)$ 中必有 $[S^times : R^times] ge 2$，且每个这样的 $S$ 都包含 $q - 1$ 个形如 $R[x]/(x^2 - t x + u)$ 的序。]]
 
@@ -447,7 +447,7 @@ $T(n)_(i,j) = frac(1,w_(i,1)) \# {alpha in I_j I_i^(-1) : nrd(alpha) = n n_(i,j)
 其中 $w_(i,1) := \# O_(i,1)$。]
 
 #exer("41.4")[假设 $R = bb(Z)$、$F = bb(Q)$、$disc(B) = p$ 为素数，且 $O$ 是极大序。证明
-$tr(T(p)) = cases(1 & "if " p = 2, 3, h_O(-4p) & "if " p > 3.)$
+$tr(T(p)) = cases(1 & "if " p in {2, 3}, h_O(-4p) & "if " p > 3.)$
 其中
 $h_O(-4p) = cases(frac(h(-4p), 2) & "if " p equiv 1 (mod 4), h(-p) & "if " p equiv 7 (mod 8), 2 h(-p) & "if " p equiv 3 (mod 8) " and " p > 3.)$
 这说明了 $B$ 中有多少个极大序在同构意义下满足每个双边理想都是主理想？]
@@ -467,13 +467,13 @@ $T(2) = mat(1, 3; 2, 0)$。
 
 (d) 暂停一下，证明 $O_2 := O_L(I_2)$ 满足 $\# O_2^times = 6$，且其相关联的三元二次型为 $x^2 - x y - x z + y^2 + y z + 4 z^2$。
 
-(e) $M_2(O)$ 对海克算子代数有两个特征子空间：一个由模形式 $e$ 张成，且对所有 $p n o t d i v i d e s 11$ 都有 $T(p)(e) = (p + 1)e$；另一个由模形式 $f$ 张成，且 $T(2)(f) = -2 f$。
+(e) $M_2(O)$ 对海克算子代数有两个特征子空间：一个由模形式 $e$ 张成，且对所有 $p nmid 11$ 都有 $T(p)(e) = (p + 1)e$；另一个由模形式 $f$ 张成，且 $T(2)(f) = -2 f$。
 
 (f) 通过计算类数，验证当 $tr(T(2)) = 1$ 时的迹公式 (41.5.9)。
 
 [在 $S_2(Gamma_0(11))$ 中存在唯一的归一化权为 $2$、级为 $11$ 的尖点形式 $f$，满足
-$f(q) = q p r o d_(n=1)^infinity (1 - q^n)^2 (1 - q^(11n))^2 = q - 2q^2 - q^3 + dots = sum_(n=1)^infinity a_n q^n$；
-它与这里的 $f$ 相匹配，即对所有 $11 n o t d i v i d e s n$，均有 $T(n) f = a_n f$。]]
+$f(q) = q product_(n=1)^infinity (1 - q^n)^2 (1 - q^(11n))^2 = q - 2q^2 - q^3 + dots = sum_(n=1)^infinity a_n q^n$；
+它与这里的 $f$ 相匹配，即对所有 $11 nmid n$，均有 $T(n) f = a_n f$。]]
 
 #exer("41.8")[令 $O(3,5)$ 为约化判别式为 $15$、级为 $5$ 的艾希勒序（位于约化判别式为 $5$ 的四元数代数 $B$ 中）；类似地，令 $O(5,3)$ 为级为 $3$、约化判别式为 $15$ 的艾希勒序。
 

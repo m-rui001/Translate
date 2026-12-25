@@ -14,7 +14,7 @@
 
 实向量空间 $RR^n$ 上的范数 $norm(dot)$ 是*多面体范数*，如果其单位球是多面体：
 
-#dmath[$ B = {x in RR^n mid norm(x) <= 1}. $]
+#dmath[$ B = {x in RR^n divides norm(x) <= 1}. $]
 
 更确切地说，$B$ 是中心对称凸多胞形。反过来，$RR^n$ 中每个中心对称凸多胞形 $B$ 都在 $RR^n$ 上定义一种多面体范数。利用单位球，我们可以把优化问题 (5.1) 改述为：
 
@@ -28,7 +28,7 @@
 
 我们从一般多面体范数开始讨论，即允许单位球 $B$ 为 $RR^n$ 中任意 $n$ 维中心对称多胞形。和之前一样，使用欧几里得内积 $⟨dot, dot⟩$。回忆多胞形 $B$ 的子集 $F$ 称为*面*，如果存在向量 $v in RR^n \\ {0}$ 使得
 
-#dmath[$ F = { x in B mid ⟨x, v⟩ >= ⟨y, v⟩ "对所有" y in B }. $]
+#dmath[$ F = { x in B divides ⟨x, v⟩ >= ⟨y, v⟩ "对所有" y in B }. $]
 
 称面 $F$ 使线性泛函 $ell (x) := ⟨x, v⟩$ 取极大值。向量 $v$ 是 $F$ 的一个法向量。$B$ 的边界由维数从 0 到 $n-1$ 的面组成。维数最大的面称为*面（facet）*。所有面按包含关系排序构成一个偏序集，称为 $B$ 的*面偏序集*。关于多胞形的入门，见 Ziegler 的著作 [182]。一个重要的组合不变量是 $f$-向量。
 
@@ -38,7 +38,7 @@
 
 单位球 $B$ 的对偶也是中心对称多胞形，即集合
 
-#dmath[$ B^* = { v in RR^n mid ⟨x, v⟩ <= 1 "对所有" x in B }. $]
+#dmath[$ B^* = { v in RR^n divides ⟨x, v⟩ <= 1 "对所有" x in B }. $]
 
 由对偶多胞形 $B^*$ 定义的范数 $norm(dot)^*$ 与由 $B$ 给出的范数 $norm(dot)$ 对偶。$B^*$ 的 $f$-向量是 $B$ 的 $f$-向量的逆序。更确切地说，有
 
@@ -67,7 +67,7 @@
 ]
 
 #proof[
-  我们定义 $lambda^*$ 为 (5.2) 的最优值。由构造，它也是 (5.3) 的最优值。一般位置假设确保仿射空间 $u + L_F$ 与实簇 $X$ 横截相交，且 $x^*$ 是该交的光滑点。一般性假设确保 $(u + lambda^* B) inter X = {x^*}$ 是单点集。因此最优点 $x^*$ 唯一，并且它也是线性泛函 $ell_F$ 在簇 $(u + L_F) inter X$ 上的极小化点。按假设，该线性函数相对于簇是一般的，所以临界点数目有限，且函数值互不相同。 ∎
+  我们定义 $lambda^*$ 为 (5.2) 的最优值。由构造，它也是 (5.3) 的最优值。一般位置假设确保仿射空间 $u + L_F$ 与实簇 $X$ 横截相交，且 $x^*$ 是该交的光滑点。一般性假设确保 $(u + lambda^* B) inter X = {x^*}$ 是单点集。因此最优点 $x^*$ 唯一，并且它也是线性泛函 $ell_F$ 在簇 $(u + L_F) inter X$ 上的极小化点。按假设，该线性函数相对于簇是一般的，所以临界点数目有限，且函数值互不相同。 
 ]
 
 引理 5.4 引出距离极小化问题 (5.1) 的如下策略：对 $B$ 的有限多个面 $F$ 中的每一个，求解 $X$ 上的线性规划 (5.3)，并由这批有限数据确定从 $u$ 到 $X$ 的距离。这分为三个子任务：组合预处理、数值优化，以及（可选的）代数后处理。我们在算法 1–3 中给出这些步骤的高层描述。
@@ -118,7 +118,7 @@
 ]
 
 #proof[
-  该结果出现在 [44, 定理 5.1] 中。一般线性型在 $RR^n$ 中交 $L inter X$ 上的临界点数目是对偶簇 $(L inter X)^∨$ 的次数。该次数与极度 $delta_i (X)$ 一致。 ∎
+  该结果出现在 [44, 定理 5.1] 中。一般线性型在 $RR^n$ 中交 $L inter X$ 上的临界点数目是对偶簇 $(L inter X)^∨$ 的次数。该次数与极度 $delta_i (X)$ 一致。 
 ]
 
 定理 5.5 用 $X$ 上的优化直接解释了每个极度 $delta_i (X)$。这种解释可用来作为极度的定义。一些读者可能比第 4 章中的定义更喜欢它。
@@ -130,7 +130,7 @@
 ]
 
 #proof[
-  临界点总数为 $alpha_0 · f_0 (B) + ··· + alpha_(n-1) · f_(n-1) (B)$，其中 $alpha_j$ 是对 $j$ 维面，(5.3) 的临界点数目。固定一个 $j$ 维面 $F$。仿射线性空间 $L := u + L_F$ 在 $RR^n$ 中的余维为 $n-j-1$。因为假设 $X$ 处于一般位置，$L$ 相对于 $X$ 是一般的，并且存在一般线性泛函 $ell$ 在 $B$ 上于 $F$ 处取极大值。因此可以应用定理 5.5，我们得到 (5.3) 的临界点数目为 $alpha_j = delta_(n-j) (X)$。 ∎
+  临界点总数为 $alpha_0 · f_0 (B) + ··· + alpha_(n-1) · f_(n-1) (B)$，其中 $alpha_j$ 是对 $j$ 维面，(5.3) 的临界点数目。固定一个 $j$ 维面 $F$。仿射线性空间 $L := u + L_F$ 在 $RR^n$ 中的余维为 $n-j-1$。因为假设 $X$ 处于一般位置，$L$ 相对于 $X$ 是一般的，并且存在一般线性泛函 $ell$ 在 $B$ 上于 $F$ 处取极大值。因此可以应用定理 5.5，我们得到 (5.3) 的临界点数目为 $alpha_j = delta_(n-j) (X)$。 
 ]
 
 我们在第 2 章学到，簇 $X$ 的极度 $delta_i (X)$ 决定其 ED 度，从而决定 $X$ 的欧几里得距离极小化的代数复杂性。推论 5.6 强调，这不仅适用于欧几里得距离，也适用于多面体范数的类似问题。定理 5.5 的两个极端情形是 $i = 1$ 与 $i = n$。在顶点处接触（$i = n$）只可能在 $X$ 为超曲面时发生，此时 $delta_n (X) = op("degree")(X)$。在面处接触（$i = 1$）可对任意维数的簇发生，只要对偶簇 $X^∨$ 是超曲面。此时 $delta_1 (X) = op("degree")(X^∨)$。
@@ -161,7 +161,7 @@
 
 现在给出相关定义。有限集 $[n] = {1, 2, ..., n}$ 上的概率分布是 $(n-1)$ 维概率单纯形中的点 $nu$：
 
-#dmath[$ Delta_(n-1) := { (nu_1, ..., nu_n) in RR_(>= 0)^n mid nu_1 + ··· + nu_n = 1 }. $]
+#dmath[$ Delta_(n-1) := { (nu_1, ..., nu_n) in RR_(>= 0)^n divides nu_1 + ··· + nu_n = 1 }. $]
 
 我们将借助 Wasserstein 距离把这个单纯形变成度量空间。为定义这一概念，首先把有限状态空间 $[n]$ 变成有限度量空间。$[n]$ 上的度量由固定一个元素非负的对称 $n times n$ 矩阵 $d = (d_(i j))$ 给出。这些元素满足 $d_(i i) = 0$ 以及对一切 $i, j, k$ 有 $d_(i k) <= d_(i j) + d_(j k)$。
 
@@ -182,12 +182,12 @@
 #defn("5.11")[
   有限度量空间 $([n], d)$ 的 *Lipschitz 多胞形*等于
 
-  #eqn("5.6")[$ P_d = { z in RR^n \/ RR bold(1) mid abs(z_i - z_j) <= d_(i j) quad "对所有" 1 <= i < j <= n }. $]
+  #eqn("5.6")[$ P_d = { z in RR^n \/ RR bold(1) divides abs(z_i - z_j) <= d_(i j) quad "对所有" 1 <= i < j <= n }. $]
 ]
 
 注意 $dim(P_d) <= n-1$。Lipschitz 多胞形在热带几何中很突出（见 [133, 第 7 章]），那里称为*多面热带体*（polytropes）。多面热带体是 $RR^n \/ RR bold(1)$ 的子集，它在经典意义与热带意义下都是凸的。对偶多胞形 $P_d^*$ 位于与直线 $RR bold(1)$ 垂直的超平面中。我们称 $P_d^*$ 为*根多胞形*，因为其顶点除缩放外是 Lie 型 $A_(n-1)$ 根系中的元素 $e_i - e_j$。根多胞形等于
 
-#eqn("5.7")[$ P_d^* = { x in RR^n mid max_(z in P_d) ⟨x, z⟩ <= 1 } = op("conv"){ 1/d_(i j) (e_i - e_j) mid 1 <= i, j <= n }. $]
+#eqn("5.7")[$ P_d^* = { x in RR^n divides max_(z in P_d) ⟨x, z⟩ <= 1 } = op("conv"){ 1/d_(i j) (e_i - e_j) divides 1 <= i, j <= n }. $]
 
 这是中心对称多胞形，因为度量 $d$ 满足 $d_(i j) = d_(j i)$。
 
@@ -196,7 +196,7 @@
 ]
 
 #proof[
-  固定单位球为 $P_d^*$ 的多面体范数。在该范数下 $mu$ 与 $nu$ 之间的距离是使 $mu in nu + lambda P_d^*$ 的最小实数 $lambda$，等价地，$1/lambda (mu - nu) in P_d^*$。由对偶多胞形的定义，这个最小 $lambda$ 是 $⟨mu - nu, z⟩$ 在单位球的对偶 $(P_d^*)^*$ 中所有点 $z$ 上的最大值。但这个对偶正是 Lipschitz 多胞形，因为对多胞形有双对偶 $(P_d^*)^* = P_d$。因此 $mu$ 与 $nu$ 之间的距离等于 $W_d (mu, nu)$，即 (5.5) 的最优值。 ∎
+  固定单位球为 $P_d^*$ 的多面体范数。在该范数下 $mu$ 与 $nu$ 之间的距离是使 $mu in nu + lambda P_d^*$ 的最小实数 $lambda$，等价地，$1/lambda (mu - nu) in P_d^*$。由对偶多胞形的定义，这个最小 $lambda$ 是 $⟨mu - nu, z⟩$ 在单位球的对偶 $(P_d^*)^*$ 中所有点 $z$ 上的最大值。但这个对偶正是 Lipschitz 多胞形，因为对多胞形有双对偶 $(P_d^*)^* = P_d$。因此 $mu$ 与 $nu$ 之间的距离等于 $W_d (mu, nu)$，即 (5.5) 的最优值。 
 ]
 
 #ex("5.13")[
@@ -206,12 +206,12 @@
 
   四面体 $Delta_3$ 上的诱导度量由 Lipschitz 多胞形
 
-  #dmath[$ P_d = { (x_1, x_2, x_3, x_4) in RR^4 \/ RR bold(1) mid abs(x_1 - x_2) <= 1, abs(x_1 - x_3) <= 1, abs(x_2 - x_4) <= 1, abs(x_3 - x_4) <= 1 } $]
+  #dmath[$ P_d = { (x_1, x_2, x_3, x_4) in RR^4 \/ RR bold(1) divides abs(x_1 - x_2) <= 1, abs(x_1 - x_3) <= 1, abs(x_2 - x_4) <= 1, abs(x_3 - x_4) <= 1 } $]
   #dmath[$ = op("conv"){ plus.minus (1, 0, 0, -1), plus.minus (1/2, -1/2, -1/2, 1/2), plus.minus (0, 1, -1, 0) } $]
 
   给出。注意这个三维多胞形是八面体。因此其对偶是立方体：
 
-  #dmath[$ P_d^* = { (y_1, y_2, y_3, y_4) in (RR bold(1))^perp mid abs(y_1 - y_4) <= 1, abs(y_2 - y_3) <= 1, abs(y_2 + y_3) <= 1 } $]
+  #dmath[$ P_d^* = { (y_1, y_2, y_3, y_4) in (RR bold(1))^perp divides abs(y_1 - y_4) <= 1, abs(y_2 - y_3) <= 1, abs(y_2 + y_3) <= 1 } $]
   #dmath[$ = op("conv"){ plus.minus (1, -1, 0, 0), plus.minus (1, 0, -1, 0), plus.minus (0, 1, 0, -1), plus.minus (0, 0, 1, -1) }. $]
 
   这是四面体 $Delta_3$ 上由 $d$ 诱导的 Wasserstein 度量的单位球。图 5.1 图示了关于该度量从一点到曲面的距离。 ⋄
@@ -247,14 +247,14 @@
     set text(size: 8.8pt)
     [
     $ W_d (mu, cal(M)) = cases(
-      2 sqrt(mu_1)(1 - sqrt(mu_1)) - mu_2 - mu_3 & "若" mu_1 >= mu_4, sqrt(mu_1) >= mu_1 + mu_2, sqrt(mu_1) >= mu_1 + mu_3,
-      2 sqrt(mu_2)(1 - sqrt(mu_2)) - mu_1 - mu_4 & "若" mu_2 >= mu_3, sqrt(mu_2) >= mu_1 + mu_2, sqrt(mu_2) >= mu_2 + mu_4,
-      2 sqrt(mu_3)(1 - sqrt(mu_3)) - mu_1 - mu_4 & "若" mu_3 >= mu_2, sqrt(mu_3) >= mu_1 + mu_3, sqrt(mu_3) >= mu_3 + mu_4,
-      2 sqrt(mu_4)(1 - sqrt(mu_4)) - mu_2 - mu_3 & "若" mu_4 >= mu_1, sqrt(mu_4) >= mu_2 + mu_4, sqrt(mu_4) >= mu_3 + mu_4,
-      abs(mu_1 mu_4 - mu_2 mu_3)\/(mu_1 + mu_2) & "若" mu_1 >= mu_4, mu_2 >= mu_3, mu_1 + mu_2 >= sqrt(mu_1), mu_1 + mu_2 >= sqrt(mu_2),
-      abs(mu_1 mu_4 - mu_2 mu_3)\/(mu_1 + mu_3) & "若" mu_1 >= mu_4, mu_3 >= mu_2, mu_1 + mu_3 >= sqrt(mu_1), mu_1 + mu_3 >= sqrt(mu_3),
-      abs(mu_1 mu_4 - mu_2 mu_3)\/(mu_2 + mu_4) & "若" mu_4 >= mu_1, mu_2 >= mu_3, mu_2 + mu_4 >= sqrt(mu_4), mu_2 + mu_4 >= sqrt(mu_2),
-      abs(mu_1 mu_4 - mu_2 mu_3)\/(mu_3 + mu_4) & "若" mu_4 >= mu_1, mu_3 >= mu_2, mu_3 + mu_4 >= sqrt(mu_4), mu_3 + mu_4 >= sqrt(mu_3),
+      2 sqrt(mu_1)(1 - sqrt(mu_1)) - mu_2 - mu_3 & "若" (mu_1 >= mu_4, sqrt(mu_1) >= mu_1 + mu_2, sqrt(mu_1) >= mu_1 + mu_3),
+      2 sqrt(mu_2)(1 - sqrt(mu_2)) - mu_1 - mu_4 & "若" (mu_2 >= mu_3, sqrt(mu_2) >= mu_1 + mu_2, sqrt(mu_2) >= mu_2 + mu_4),
+      2 sqrt(mu_3)(1 - sqrt(mu_3)) - mu_1 - mu_4 & "若" (mu_3 >= mu_2, sqrt(mu_3) >= mu_1 + mu_3, sqrt(mu_3) >= mu_3 + mu_4),
+      2 sqrt(mu_4)(1 - sqrt(mu_4)) - mu_2 - mu_3 & "若" (mu_4 >= mu_1, sqrt(mu_4) >= mu_2 + mu_4, sqrt(mu_4) >= mu_3 + mu_4),
+      abs(mu_1 mu_4 - mu_2 mu_3)\/(mu_1 + mu_2) & "若" (mu_1 >= mu_4, mu_2 >= mu_3, mu_1 + mu_2 >= sqrt(mu_1), mu_1 + mu_2 >= sqrt(mu_2)),
+      abs(mu_1 mu_4 - mu_2 mu_3)\/(mu_1 + mu_3) & "若" (mu_1 >= mu_4, mu_3 >= mu_2, mu_1 + mu_3 >= sqrt(mu_1), mu_1 + mu_3 >= sqrt(mu_3)),
+      abs(mu_1 mu_4 - mu_2 mu_3)\/(mu_2 + mu_4) & "若" (mu_4 >= mu_1, mu_2 >= mu_3, mu_2 + mu_4 >= sqrt(mu_4), mu_2 + mu_4 >= sqrt(mu_2)),
+      abs(mu_1 mu_4 - mu_2 mu_3)\/(mu_3 + mu_4) & "若" (mu_4 >= mu_1, mu_3 >= mu_2, mu_3 + mu_4 >= sqrt(mu_4), mu_3 + mu_4 >= sqrt(mu_3)),
     ). $
 
   解函数 $Delta_3 -> cal(M)$、$mu |-> nu^* (mu)$ 由下述公式给出（采用相同的情形区分）：
@@ -274,11 +274,11 @@
 
   分隔各种情形的边界由曲面
 
-  #dmath[$ {mu in Delta_3 mid mu_1 - mu_4 = 0, mu_1 + mu_2 >= sqrt(mu_1), mu_1 + mu_3 >= sqrt(mu_1)} $]
+  #dmath[$ {mu in Delta_3 divides mu_1 - mu_4 = 0, mu_1 + mu_2 >= sqrt(mu_1), mu_1 + mu_3 >= sqrt(mu_1)} $]
 
   以及
 
-  #dmath[$ {mu in Delta_3 mid mu_2 - mu_3 = 0, mu_1 + mu_2 >= sqrt(mu_2), mu_2 + mu_4 >= sqrt(mu_2)} $]
+  #dmath[$ {mu in Delta_3 divides mu_2 - mu_3 = 0, mu_1 + mu_2 >= sqrt(mu_2), mu_2 + mu_4 >= sqrt(mu_2)} $]
 
   给出。
 ]
@@ -289,15 +289,15 @@
 
 #bullist((
   [任意有限集 $[n]$ 上的离散度量，其中对不同的 $i, j$ 有 $d_(i j) = 1$。],
-  [ $[m_1] times ··· times [m_k]$ 上的 $L_0$-度量，其中 $d_(i j) = abs({l mid i_l != j_l})$。这里 $i = (i_1, ..., i_k)$ 与 $j = (j_1, ..., j_k)$ 是该笛卡尔积中的元素。],
+  [ $[m_1] times ··· times [m_k]$ 上的 $L_0$-度量，其中 $d_(i j) = abs({l divides i_l != j_l})$。这里 $i = (i_1, ..., i_k)$ 与 $j = (j_1, ..., j_k)$ 是该笛卡尔积中的元素。],
   [ $[m_1] times ··· times [m_k]$ 上的 $L_1$-度量，其中 $d_(i j) = sum_(l=1)^k abs(i_l - j_l)$。],
 ))
 
-#fig("5.2", [定理 5.14 的最优值函数对四面体的细分（左）。红色曲面由四片组成，它们与蓝色曲面一起分隔定理 5.14 中的八种情形。红色曲面与其相交的棱之间围成四个凸区域。这些区域代表定理 5.14 的前四种情形。其余四个区域各由两片红色曲面与两片蓝色曲面界定，对应后四种情形。这四个区域中的每一个又被模型分成两半。我们的可视化没有画出这一点。两侧由行列式 $mu_1 mu_4 - mu_2 mu_3$ 的符号决定。两个蓝色曲面（右）标出具有多个最优解的点 $mu in Delta_3$。], image("../figures/fig-5-2.png", width: 80%))
+#fig("5.2", [定理 5.14 的最优值函数对四面体的细分（左）。红色曲面由四片组成，它们与蓝色曲面一起分隔定理 5.14 中的八种情形。红色曲面与其相交的棱之间围成四个凸区域。这些区域代表定理 5.14 的前四种情形。其余四个区域各由两片红色曲面与两片蓝色曲面界定，对应后四种情形。这四个区域中的每一个又被模型分成两半。我们的可视化没有画出这一点。两侧由行列式 $mu_1 mu_4 - mu_2 mu_3$ 的符号决定。两个蓝色曲面（右）标出具有多个最优解的点 $mu in Delta_3$。], image("../figures/fig-5-2.svg", width: 80%))
 
 对后两种度量，相关独立性模型的状态数分别为 $n = m_1 ··· m_k$。上述三个度量都是*图度量*。这意味着存在顶点集为 $[n]$ 的无向简单图 $G$，使得 $d_(i j)$ 是 $G$ 中从 $i$ 到 $j$ 的最短路长度。相应的 Wasserstein 球称为*对称棱多胞形*。这些多胞形的组合学在 [44, 第 4 节] 中研究。
 
-对任意 $mu in Delta_(n-1)$，现在求到模型 $cal(M)$ 的 Wasserstein 距离 $W_d (mu, cal(M))$。回忆命题 5.12：Wasserstein 度量的单位球是根多胞形 $P_d^* = op("conv"){1/d_(i j) (e_i - e_j) mid 1 <= i, j <= n}$。和之前一样，为计算 $W_d (mu, cal(M))$，我们遍历单位球 $B = P_d^*$ 的面，并求解引理 5.4 中的优化问题。也就是说，对多胞形 $B$ 的一个固定面 $F$，求解：
+对任意 $mu in Delta_(n-1)$，现在求到模型 $cal(M)$ 的 Wasserstein 距离 $W_d (mu, cal(M))$。回忆命题 5.12：Wasserstein 度量的单位球是根多胞形 $P_d^* = op("conv"){1/d_(i j) (e_i - e_j) divides 1 <= i, j <= n}$。和之前一样，为计算 $W_d (mu, cal(M))$，我们遍历单位球 $B = P_d^*$ 的面，并求解引理 5.4 中的优化问题。也就是说，对多胞形 $B$ 的一个固定面 $F$，求解：
 
 #eqn("5.11")[$ "Minimize" quad ell_F = ell_F (nu) quad "subject to" quad nu in (mu + L_F) inter cal(M), $]
 
@@ -305,7 +305,7 @@
 
 设 $cal(F)$ 是满足如下条件的对 $(i, j)$ 的集合：点 $1/d_(i j) (e_i - e_j)$ 是 $B$ 的顶点且位于 $F$ 中。面 $F$ 张成的线性空间为
 
-#dmath[$ L_F = { sum_((i, j) in cal(F)) lambda_(i j) (e_i - e_j) mid lambda_(i j) in RR }. $]
+#dmath[$ L_F = { sum_((i, j) in cal(F)) lambda_(i j) (e_i - e_j) divides lambda_(i j) in RR }. $]
 
 用此记号，(5.11) 的决策变量是 $(i, j) in cal(F)$ 对应的乘子 $lambda_(i j)$。该问题的代数复杂性由极度给出（定理 5.5）。组合复杂性由 Wasserstein 球 $B = P_d^*$ 的面结构支配。二者在推论 5.6 中结合。
 
@@ -356,7 +356,7 @@ Segre–Veronese 簇 $cal(M)$ 的 Chern 类计算最初出现在 Luca Sodomaco �
 
   #eqn("5.12")[$ delta_(j+1) (cal(M)) = sum_(i=0)^(bold(m)-j) (-1)^i binom(bold(m) + 1 - i, j + 1) (bold(m) - i)! sum_(alpha in cal(A)) product_(l=1)^k (binom(m_l, alpha_l) r_l^(m_l - 1 - alpha_l))/((m_l - 1 - alpha_l)!) , $]
 
-  其中 $cal(A) = {alpha in NN^k mid alpha_1 + ··· + alpha_k = i "且" alpha_i <= m_i - 1 "对" i = 1, ..., k}$。
+  其中 $cal(A) = {alpha in NN^k divides alpha_1 + ··· + alpha_k = i "且" alpha_i <= m_i - 1 "对" i = 1, ..., k}$。
 ]
 
 下面从二元情形开始，对若干特殊情形考察该公式。
@@ -402,7 +402,7 @@ Segre–Veronese 簇 $cal(M)$ 的 Chern 类计算最初出现在 Luca Sodomaco �
 ]
 
 #proof[
-  (5.11) 的临界点由一个依赖参数 $(mu, ell, L)$ 的多项式方程组的解给出。由定理 5.5，一般参数的临界点数目是极度 $delta_i (cal(M))$。参数延拓定理（定理 3.18）蕴涵：从一般参数过渡到特殊参数时，解的数目只能下降。 ∎
+  (5.11) 的临界点由一个依赖参数 $(mu, ell, L)$ 的多项式方程组的解给出。由定理 5.5，一般参数的临界点数目是极度 $delta_i (cal(M))$。参数延拓定理（定理 3.18）蕴涵：从一般参数过渡到特殊参数时，解的数目只能下降。 
 ]
 
 #ex("5.22")[

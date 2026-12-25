@@ -1,5 +1,6 @@
 // ============================================================
 #import "@preview/chemformula:0.1.3": ch as chem
+#import "../_b2coverkit.typ": b2cover
 
 //  《大气模拟舱实用指南》（A Practical Guide to Atmospheric Simulation Chambers）中文译本版式
 //  Jean-François Doussin 等编，Springer Cham 2023，CC BY 4.0
@@ -268,15 +269,15 @@
       #line(length: 100%, stroke: 1.0pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.05em, below: 0.5em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.05em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.3pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.32em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.5pt, fill: luma(40), it)
   ]
@@ -294,44 +295,31 @@
 }
 
 // ---------- 封面 / 扉页 / 版权 ----------
-#let cover_page() = page(margin: 2.2cm)[
-  #set par(first-line-indent: 0pt, justify: false)
-  #set text(font: sans)
-  #v(1.1cm)
-  #align(center)[
-    #text(size: 9.8pt, fill: accent2, weight: "bold", tracking: 1.2pt)[A PRACTICAL GUIDE TO ATMOSPHERIC SIMULATION CHAMBERS]
-    #v(0.7cm)
-    #text(size: 32pt, weight: "bold", fill: accent)[大气模拟舱实用指南]
-    #v(0.25cm)
-    #text(size: 13.5pt, fill: luma(55))[实验设计、物理化学表征与数据分析]
-    #v(0.55cm)
-    #line(length: 46%, stroke: 1.1pt + accent)
-    #v(0.5cm)
-    #text(size: 12pt, fill: luma(60))[A Practical Guide to Atmospheric]
-    #v(0.1cm)
-    #text(size: 12pt, fill: luma(60))[Simulation Chambers]
-  ]
-  #v(0.7cm)
-  #align(center)[
-    #image("figures/fig1_3.png", width: 92%, height: 9.2cm, fit: "cover")
-  ]
-  #v(0.75cm)
-  #align(center)[
-    #text(size: 11.5pt)[Jean-François Doussin · Hendrik Fuchs · Astrid Kiendler-Scharr]\
-    #v(0.08cm)
-    #text(size: 11.5pt)[Paul Seakins · John Wenger　编]\
-    #v(0.38cm)
-    #text(size: 11.5pt, fill: luma(55))[坟头草　译]
-  ]
-  #v(1fr)
-  #align(center)[
-    #set text(size: 8.6pt, fill: luma(90))
-    #set par(leading: 0.7em)
-    © 2023 The Editor(s) and The Author(s)，开放获取出版，CC BY 4.0 许可。\
-    原著由 Springer Nature Switzerland AG 出版，ISBN 978-3-031-22276-4。\
-    中文译本：坟头草译。DOI: 10.1007/978-3-031-22277-1
-  ]
-]
+#let chamber-art(w, c1, c2, c3) = box(width: w, height: 8.2cm, clip: true, image("figures/fig1_3.png", width: 100%, height: 100%, fit: "cover"))
+
+#let cover_page() = b2cover((
+  layout: "paper",
+  art-fn: chamber-art,
+  motif: "waves",
+  title-font: "serif",
+  panel: rgb("#145a73"),
+  panel2: rgb("#2e7f8f"),
+  accent: rgb("#d99a4e"),
+  accent2: rgb("#8fd0d4"),
+  bg: rgb("#f4f7f7"),
+  ink: rgb("#16313f"),
+  title: ("大气模拟舱实用指南",),
+  sub: ("实验设计、物理化学表征与数据分析",),
+  orig: "A Practical Guide to Atmospheric Simulation Chambers",
+  author: ("让-弗朗索瓦·杜桑　亨德里克·富克斯　阿斯特丽德·金德勒—沙尔", "保罗·西金斯　约翰·温格　编"),
+  author-en: ("Jean-François Doussin · Hendrik Fuchs · Astrid Kiendler-Scharr · Paul Seakins · John Wenger",),
+  kicker: "SPRINGER CHAM · EUROCHAMP COMMUNITY · 2023 · CC BY 4.0",
+  edition: "第 1 版",
+  footer: (
+    "原书 A Practical Guide to Atmospheric Simulation Chambers · Springer Cham（2023）· CC BY 4.0",
+    "中文全译本 · 坟头草 译",
+  ),
+))
 
 #let title_page() = page(margin: 2.4cm)[
   #set par(first-line-indent: 0pt, justify: false)

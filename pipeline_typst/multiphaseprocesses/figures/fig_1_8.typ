@@ -14,7 +14,7 @@
 #let W = 16.5
 #let u = W / 1061
 #set page(width: W * 1cm, height: 447 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 4.92pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -54,7 +54,7 @@
 #let scale-bar(bx, by, bw, bh, line0, line1, ly) = {
   draw.rect(P(bx, by), P(bx + bw, by + bh), radius: 3 * u, fill: rgb("#2B2B2B").transparentize(15%), stroke: none)
   draw.content(P((bx + bx + bw) / 2, by + 24), anchor: "center",
-    text(fill: white, size: 12pt, weight: "bold")[100 µm])
+    text(fill: white, size: 7.38pt, weight: "bold")[100 µm])
   draw.line(P(line0, ly), P(line1, ly), stroke: stroke(paint: white, thickness: 2.6pt))
 }
 

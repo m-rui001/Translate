@@ -1,0 +1,41 @@
+// ch06_22：使用 position_dodge 并排显示的活动水平填充条形图
+// 原图 803×594 px；以下全部为手写 CeTZ 矢量绘制（像素坐标 P 换算，y 轴向下）。
+#import "/figures/la_plot.typ": *
+#let W = 803
+#let H = 594
+#let u = 13.3cm / W          // 与原书 78% 版心宽度一致
+#let P(x, y) = (x * u, -y * u)
+#set page(width: W * u, height: H * u, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, fill: INK)
+#context canvas({
+  draw.rect((0, 0), (W * u, -H * u), fill: white, stroke: none)
+  R(P, 7, 7, 14, 102, fill: rgb("#F0F3F5"), stroke: none)
+  L(P, 183, 203, 586, 203, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 183, 256, 586, 256, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 183, 308, 586, 308, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 183, 361, 586, 361, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 183, 414, 586, 414, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 183, 466, 586, 466, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 183, 519, 586, 519, stroke: 1pt + rgb("#EBEBEB"))
+  R(P, 210, 204, 264, 518, fill: rgb("#F6E22C"), stroke: none)
+  R(P, 266, 320, 319, 518, fill: rgb("#22908B"), stroke: none)
+  R(P, 321, 352, 374, 518, fill: rgb("#450353"), stroke: none)
+  R(P, 395, 373, 448, 518, fill: rgb("#F6E22C"), stroke: none)
+  R(P, 450, 267, 503, 518, fill: rgb("#22908B"), stroke: none)
+  R(P, 505, 236, 558, 518, fill: rgb("#450353"), stroke: none)
+  T(P, 171, 203, "30", size: 8.45pt, anchor: "east")
+  T(P, 171, 308, "20", size: 8.45pt, anchor: "east")
+  T(P, 171, 414, "10", size: 8.45pt, anchor: "east")
+  T(P, 171, 519, "0", size: 8.45pt, anchor: "east")
+  T(P, 136, 361, "计数", size: 10.1pt, rot: -90deg)
+  T(P, 292, 541, "低成就者", size: 9.39pt)
+  T(P, 477, 541, "高成就者", size: 9.39pt)
+  T(P, 384, 576, "成就组", size: 10.1pt)
+  T(P, 620, 308, "活动组", size: 9.63pt, anchor: "west")
+  R(P, 621, 329, 653, 361, fill: rgb("#F6E22C"), stroke: none)
+  T(P, 665, 346, "低活动", size: 8.69pt, anchor: "west")
+  R(P, 621, 364, 653, 396, fill: rgb("#22908B"), stroke: none)
+  T(P, 665, 381, "中等活动", size: 8.69pt, anchor: "west")
+  R(P, 621, 399, 653, 431, fill: rgb("#450353"), stroke: none)
+  T(P, 665, 416, "高活动", size: 8.69pt, anchor: "west")
+})

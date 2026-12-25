@@ -468,17 +468,17 @@
   for p in ((-2.75, -0.05), (-2.1, 0.3), (-1.55, 0.64)) { circle(p, radius: 0.085, fill: bl, stroke: none) }
   content((-2.55, -2.15), text(size: 6pt, fill: luma(50))[灰：未标注　绿 / 橙：少量已标注])
   // 右图：最终决策边界
-  rect((0.15, -1.9), (4.95, 1.85), fill: rgb("#fbfcfd"), stroke: 0.5pt + luma(200), radius: 4pt)
-  content((2.55, 1.55), text(size: 7pt, weight: "bold", fill: c-accent)[(b) 最终决策边界])
+  rect((0.15, -1.9), (4.95, 2.15), fill: rgb("#fbfcfd"), stroke: 0.5pt + luma(200), radius: 4pt)
+  content((2.55, 1.9), text(size: 7pt, weight: "bold", fill: c-accent)[(b) 最终决策边界])
   // 邻近传播区域
-  rect((1.0, 0.25), (3.55, 1.52), fill: rgb("#e3f1f8"), stroke: 0.6pt + rgb("#a6cde0"), radius: 4pt)
-  content((2.28, 1.36), text(size: 6pt, fill: c-accent2)[邻近传播（半监督假设）])
+  rect((1.0, 0.45), (3.55, 1.72), fill: rgb("#e3f1f8"), stroke: 0.6pt + rgb("#a6cde0"), radius: 4pt)
+  content((2.28, 1.56), text(size: 6pt, fill: c-accent2)[邻近传播（半监督假设）])
   // 右图散点
   let pts-r = ((0.55,0.65),(0.8,0.95),(1.0,0.55),(1.35,0.9),(1.7,0.6),(2.05,0.85),(2.4,0.55),(2.75,0.85),(3.1,0.6),(3.5,0.9),(3.85,0.55),(4.35,0.85),(0.45,-0.05),(0.95,-0.3),(1.4,-0.1),(1.75,-0.5),(2.1,-0.15),(2.45,-0.55),(2.8,-0.2),(3.2,-0.55),(3.6,-0.25),(3.95,-0.65),(4.4,-0.35),(1.05,-0.9),(1.6,-1.0),(2.3,-0.95),(2.95,-1.0),(3.55,-1.1),(4.2,-1.0),)
   for p in pts-r { circle(p, radius: 0.07, fill: gray, stroke: none) }
   // 已标注聚类与传播圈
-  for (cx, cy) in ((1.35, 0.72), (2.1, 0.67), (2.85, 0.64)) {
-    circle((cx, cy), radius: 0.46, fill: none, stroke: 1pt + gr)
+  for (cx, cy) in ((1.35, 0.97), (2.1, 0.93), (2.85, 0.92)) {
+    circle((cx, cy), radius: 0.44, fill: none, stroke: 1pt + gr)
     for (dx, dy) in ((-0.12, 0.08), (0.1, -0.05), (-0.02, -0.15)) {
       circle((cx + dx, cy + dy), radius: 0.07, fill: gr, stroke: none)
     }

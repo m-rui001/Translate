@@ -191,87 +191,59 @@ def Int2.mul : Int2 → Int2 → Int2
 ```lean
 instance Int2.Field : Field Int2 :=
   { Int2.AddGroup with
-    one             := Int2.one
-    mul             := Int2.mul
-    inv             := fun a ↦ a
-    add_comm        :=
-      by
-         intro a b
-         cases a <;>
-           cases b <;>
-           rfl
-    exists_pair_ne :=
-      by
-         apply Exists.intro Int2.zero
-         apply Exists.intro Int2.one
-         simp
-    zero_mul        :=
-      by
-         intro a
-         rfl
-    mul_zero        :=
-      by
-         intro a
-         cases a <;>
-           rfl
-    one_mul         :=
-      by
-         intro a
-         rfl
-    mul_one         :=
-      by
-         intro a
-         cases a <;>
-           rfl
-    mul_inv_cancel :=
-      by
-         intro a h
-         cases a
-         · apply False.elim
-           apply h
-           rfl
-         · rfl
-    inv_zero        := by rfl
-    mul_assoc       :=
-      by
-         intro a b c
-         cases a <;>
-         cases b <;>
-         cases c <;>
-         rfl
-    mul_comm        :=
-      by
-         intro a b
-         cases a <;>
-           cases b <;>
-           rfl
-    left_distrib    :=
-      by
-         intro a b c
-         cases a <;>
-           cases b <;>
-           rfl
-    right_distrib :=
-      by
-         intro a b c
-         cases a <;>
-           cases b <;>
-           cases c <;>
-           rfl
-    nnqsmul         := _
-    nnqsmul_def     :=
-      by
-         intro a b
-         rfl
-    qsmul           := _
-    qsmul_def :=
-      by
-         intro a b
-         rfl
-    nnratCast_def :=
-      by
-         intro q
-         rfl }
+    one := Int2.one
+    mul := Int2.mul
+    inv := fun a ↦ a
+    add_comm := by
+      intro a b
+      cases a <;> cases b <;> rfl
+    exists_pair_ne := by
+      apply Exists.intro Int2.zero
+      apply Exists.intro Int2.one
+      simp
+    zero_mul := by
+      intro a
+      rfl
+    mul_zero := by
+      intro a
+      cases a <;> rfl
+    one_mul := by
+      intro a
+      rfl
+    mul_one := by
+      intro a
+      cases a <;> rfl
+    mul_inv_cancel := by
+      intro a h
+      cases a
+      · apply False.elim
+        apply h
+        rfl
+      · rfl
+    inv_zero := by rfl
+    mul_assoc := by
+      intro a b c
+      cases a <;> cases b <;> cases c <;> rfl
+    mul_comm := by
+      intro a b
+      cases a <;> cases b <;> rfl
+    left_distrib := by
+      intro a b c
+      cases a <;> cases b <;> rfl
+    right_distrib := by
+      intro a b c
+      cases a <;> cases b <;> cases c <;> rfl
+    nnqsmul := _
+    nnqsmul_def := by
+      intro a b
+      rfl
+    qsmul := _
+    qsmul_def := by
+      intro a b
+      rfl
+    nnratCast_def := by
+      intro q
+      rfl }
 ```
 
 有了这个类型类实例化，我们现在可以使用记号 $1$、$*$、$\/$ 等等：

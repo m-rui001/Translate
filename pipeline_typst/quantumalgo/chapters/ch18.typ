@@ -227,13 +227,13 @@ $ |V⟩=1/sqrt(N) sum_j |j⟩ $
 但由柯西—施瓦茨不等式，
 
 #eqn("18.45")[$ |⟨V|w⟩|^2=|⟨V|Pi_(V setminus M)|w⟩|^2 $]
-]
 
 #eqn("18.46")[$ <= ||Pi_(V without M) |V⟩|| dot |||w⟩||$]
 
 #eqn("18.47")[$ = (N - |M|)/N $]
 
 #eqn("18.48")[$ <= 1 - epsilon $]
+]
 
 其中
 $ Pi_(V without M) = sum_(j in.not M) |j⟩⟨j|. $

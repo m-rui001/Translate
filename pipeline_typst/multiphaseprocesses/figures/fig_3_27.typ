@@ -84,7 +84,7 @@
     box(
       width: 24pt,
       height: 135pt,
-      align(center + horizon, rotate(-90deg, origin: center, box(width: 140pt, text(size: 12pt)[10#super[3] ρ#super[ads] [Å#super[-3]]]))),
+      align(center + horizon, rotate(-90deg, origin: center, box(width: 140pt, text(size: 12pt)[10#super[3] ρ#super[吸附] [Å#super[-3]]]))),
     ),
     anchor: "center",
   )
@@ -141,7 +141,7 @@
   curve(a-b-lower, blue-curve)
 
   // 面板 (a) 文字
-  draw.content(P(235, 180), text(size: 12pt)[hexane + 3-methyl pentane], anchor: "center")
+  draw.content(P(235, 180), text(size: 12pt)[己烷 + 3-甲基戊烷], anchor: "center")
   draw.content(P(270, 290), text(size: 11pt)[T = 273 K], anchor: "center")
   draw.content(P(400, 342), text(size: 11pt)[T = 298 K], anchor: "center")
 
@@ -185,7 +185,7 @@
   curve(b-b-lower, blue-curve)
 
   // 面板 (b) 文字
-  draw.content(P(760, 180), text(size: 12pt)[n-hexane + 2,3 dimethyl butane], anchor: "center")
+  draw.content(P(760, 180), text(size: 12pt)[正己烷 + 2,3-二甲基丁烷], anchor: "center")
   draw.content(P(815, 237), text(size: 11pt)[T = 273 K], anchor: "center")
   draw.content(P(835, 392), text(size: 11pt)[T = 298 K], anchor: "center")
 })

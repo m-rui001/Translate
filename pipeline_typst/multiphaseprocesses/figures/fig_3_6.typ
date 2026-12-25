@@ -14,7 +14,7 @@
 #let H = 454
 #let u = 19 / W // 19 cm 宽
 #set page(width: 19cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.3pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
 #let P(x, y) = (x * u, -y * u)
@@ -103,9 +103,9 @@
 
   // 面板编号（圆圈内斜体粗字母）
   draw.circle(P(69, 34), radius: 16 * u, fill: none, stroke: stroke(paint: c-ink, thickness: 1.1pt))
-  draw.content(P(69, 34), text(size: 12pt, style: "italic", weight: "bold")[a], anchor: "center")
+  draw.content(P(69, 34), text(size: 7.55pt, style: "italic", weight: "bold")[a], anchor: "center")
   draw.circle(P(572, 34), radius: 16 * u, fill: none, stroke: stroke(paint: c-ink, thickness: 1.1pt))
-  draw.content(P(572, 34), text(size: 12pt, style: "italic", weight: "bold")[b], anchor: "center")
+  draw.content(P(572, 34), text(size: 7.55pt, style: "italic", weight: "bold")[b], anchor: "center")
 
   // ======================= 面板 (a) =======================
   // 绘图区：x 65~426（T=20~100 °C，4.5125 px/°C）
@@ -130,7 +130,7 @@
   }
   for k in range(0, 5) {
     let T = 20 + k * 20
-    draw.content(P(tx(T), ay1 + 25), text(size: 14pt)[#str(T)], anchor: "center")
+    draw.content(P(tx(T), ay1 + 25), text(size: 8.81pt)[#str(T)], anchor: "center")
   }
   // y 轴对数刻度：主刻度（10^-1~10^-4）标数字，次刻度（2~9）短刻度
   for k in range(1, 5) {
@@ -139,7 +139,7 @@
     draw.line(P(ax1, y), P(ax1 - 7, y), stroke: tick-stroke)
     draw.content(
       P(ax0 - 9, y),
-      text(size: 13.5pt)[10#super[#str(-k)]],
+      text(size: 8.5pt)[10#super[#str(-k)]],
       anchor: "east",
     )
   }
@@ -153,8 +153,8 @@
     }
   }
   // 轴标签
-  draw.content(P(37, 111), text(size: 14pt)[x], anchor: "center")
-  draw.content(P(245, 414), text(size: 14pt)[T / °C], anchor: "center")
+  draw.content(P(37, 111), text(size: 8.81pt)[x], anchor: "center")
+  draw.content(P(245, 414), text(size: 8.81pt)[T / °C], anchor: "center")
 
   // 两条黑色拟合直线
   draw.line(P(93, 160), P(402, 153), stroke: stroke(paint: c-ink, thickness: 1.3pt))
@@ -194,7 +194,7 @@
   }
   let xlabs = ("0", "0.2", "0.4", "0.6", "0.8", "1")
   for k in range(0, 6) {
-    draw.content(P(bx(k / 5), by1 + 25), text(size: 14pt)[#xlabs.at(k)], anchor: "center")
+    draw.content(P(bx(k / 5), by1 + 25), text(size: 8.81pt)[#xlabs.at(k)], anchor: "center")
   }
   // y 轴刻度：每 150 小刻度，每 300 大刻度并标数字
   for k in range(0, 11) {
@@ -205,11 +205,11 @@
     draw.line(P(bx1, y), P(bx1 - len, y), stroke: tick-stroke)
   }
   for k in range(0, 6) {
-    draw.content(P(bx0 - 10, hy(k * 300) - 1 + 3.4 * k), text(size: 13.5pt)[#str(k * 300)], anchor: "east")
+    draw.content(P(bx0 - 10, hy(k * 300) - 1 + 3.4 * k), text(size: 8.5pt)[#str(k * 300)], anchor: "east")
   }
   // 轴标签
-  draw.content(P(510, 72), text(size: 13pt)[h#super[E] / J/mol], anchor: "center")
-  draw.content(P(737, 426), text(size: 14pt)[x#sub[n-dodecane]], anchor: "center")
+  draw.content(P(510, 72), text(size: 8.18pt)[h#super[E] / J/mol], anchor: "center")
+  draw.content(P(737, 426), text(size: 8.81pt)[x#sub[正十二烷]], anchor: "center")
 
   // 四条过量焓曲线（均自 (0,0) 出发、在 x≈0.5 达峰、回到 (1,0)）
   let c4 = (
@@ -281,8 +281,8 @@
   ) { mk-square(x, y, c-gry) }
 
   // ---- 系列标签（C4、C6、C8、C10） ----
-  draw.content(P(682, 111), text(size: 11.5pt)[C#sub[4]], anchor: "center")
-  draw.content(P(714, 150), text(size: 11.5pt)[C#sub[6]], anchor: "center")
-  draw.content(P(738, 180), text(size: 11.5pt)[C#sub[8]], anchor: "center")
-  draw.content(P(771, 241), text(size: 11.5pt)[C#sub[10]], anchor: "center")
+  draw.content(P(682, 111), text(size: 7.24pt)[C#sub[4]], anchor: "center")
+  draw.content(P(714, 150), text(size: 7.24pt)[C#sub[6]], anchor: "center")
+  draw.content(P(738, 180), text(size: 7.24pt)[C#sub[8]], anchor: "center")
+  draw.content(P(771, 241), text(size: 7.24pt)[C#sub[10]], anchor: "center")
 })

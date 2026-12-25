@@ -2,6 +2,25 @@
 #import "../tables.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
 
+// ---- 插图辅助（CeTZ 坐标 y 轴向上）----
+#let _arrow(a, b, bend: 0, both: false, stroke: 0.55pt) = {
+  let marks = if both { (start: "stealth", end: "stealth") } else { (end: "stealth") }
+  if bend == 0 {
+    draw.line(a, b, mark: marks, stroke: stroke)
+  } else {
+    let dx = b.at(0) - a.at(0)
+    let dy = b.at(1) - a.at(1)
+    let L = calc.sqrt(dx * dx + dy * dy)
+    let nx = -dy / L
+    let ny = dx / L
+    let m = ((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2)
+    let c = (m.at(0) + nx * bend * 2, m.at(1) + ny * bend * 2)
+    let c1 = (a.at(0) + 2 / 3 * (c.at(0) - a.at(0)), a.at(1) + 2 / 3 * (c.at(1) - a.at(1)))
+    let c2 = (b.at(0) + 2 / 3 * (c.at(0) - b.at(0)), b.at(1) + 2 / 3 * (c.at(1) - b.at(1)))
+    draw.bezier(a, b, c1, c2, mark: marks, stroke: stroke)
+  }
+}
+
 = 一致性高级专题
 
 在第 7 章和第 8 章中，我们是在足以解释监听与目录协议基本问题的最简系统模型背景下介绍这些协议的。本章从几个方向扩展对缓存一致性的讨论。第 9.1 节讨论为更复杂系统模型设计一致性协议所涉及的问题；第 9.2 节描述同时适用于监听与目录协议的优化；第 9.3 节解释如何确保一致性协议保持活性（即避免死锁、活锁与饥饿）；第 9.4 节介绍令牌一致性协议 [12]，这一类协议同时涵盖监听与目录协议；第 9.5 节简要讨论一致性的未来。
@@ -36,24 +55,26 @@
 #fig([9.1], [物理寻址缓存与虚拟寻址缓存。])[
   #canvas({
     import draw: *
-    content((0.4, 4.3), anchor: "west", text(size: 7.4pt)[(a) 虚拟寻址缓存])
-    circle((1.2, 3.4), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-    content((1.2, 3.4), anchor: "center", text(size: 7pt)[核])
-    rect((4.2, 2.9), (5.8, 3.9), fill: white, stroke: 0.5pt + luma(90))
-    content((5.0, 3.4), anchor: "center", text(size: 7pt)[缓存])
-    line((1.65, 3.4), (4.15, 3.4), mark: (end: "stealth"), stroke: 0.5pt)
-    content((2.9, 3.65), anchor: "center", text(size: 6.8pt)[虚拟地址])
-    content((0.4, 1.75), anchor: "west", text(size: 7.4pt)[(b) 物理寻址缓存])
-    circle((1.2, 0.85), radius: 0.4, fill: white, stroke: 0.5pt + luma(90))
-    content((1.2, 0.85), anchor: "center", text(size: 7pt)[核])
-    rect((3.1, 0.35), (4.7, 1.35), fill: white, stroke: 0.5pt + luma(90))
-    content((3.9, 0.85), anchor: "center", text(size: 7pt)[TLB])
-    rect((6.6, 0.35), (8.2, 1.35), fill: white, stroke: 0.5pt + luma(90))
-    content((7.4, 0.85), anchor: "center", text(size: 7pt)[缓存])
-    line((1.65, 0.85), (3.05, 0.85), mark: (end: "stealth"), stroke: 0.5pt)
-    content((2.35, 1.1), anchor: "center", text(size: 6.6pt)[虚拟地址])
-    line((4.75, 0.85), (6.55, 0.85), mark: (end: "stealth"), stroke: 0.5pt)
-    content((5.65, 1.1), anchor: "center", text(size: 6.6pt)[物理地址])
+    // (a) 虚拟寻址缓存：核直接用虚拟地址访问缓存
+    circle((1.5, 3.7), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((1.5, 3.7), anchor: "center", text(size: 7pt)[核])
+    rect((5.2, 3.05), (7.2, 4.35), fill: white, stroke: 0.6pt + luma(40))
+    content((6.2, 3.7), anchor: "center", text(size: 7pt)[缓存])
+    _arrow((1.95, 3.7), (5.15, 3.7), stroke: 0.55pt)
+    content((3.55, 4.02), anchor: "center", text(size: 6.8pt, style: "italic")[虚拟地址])
+    content((4.3, 2.5), anchor: "center", text(size: 7.2pt)[(a) 虚拟寻址缓存])
+    // (b) 物理寻址缓存：虚拟地址先经 TLB 翻译为物理地址，再访问缓存
+    circle((1.5, 1.0), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((1.5, 1.0), anchor: "center", text(size: 7pt)[核])
+    rect((4.2, 0.35), (6.0, 1.65), fill: white, stroke: 0.6pt + luma(40))
+    content((5.1, 1.0), anchor: "center", text(size: 7pt)[TLB])
+    rect((8.6, 0.35), (10.6, 1.65), fill: white, stroke: 0.6pt + luma(40))
+    content((9.6, 1.0), anchor: "center", text(size: 7pt)[缓存])
+    _arrow((1.95, 1.0), (4.15, 1.0), stroke: 0.55pt)
+    content((3.05, 1.32), anchor: "center", text(size: 6.6pt, style: "italic")[虚拟地址])
+    _arrow((6.05, 1.0), (8.55, 1.0), stroke: 0.55pt)
+    content((7.3, 1.32), anchor: "center", text(size: 6.6pt, style: "italic")[物理地址])
+    content((4.3, -0.15), anchor: "center", text(size: 7.2pt)[(b) 物理寻址缓存])
   })
 ]
 
@@ -96,28 +117,35 @@ DMA 也可以在没有硬件缓存一致性的情况下工作，要求操作系�
 #fig([9.2], [含多个多核芯片的系统。])[
   #canvas({
     import draw: *
-    for x in (0.4, 7.8) {
-      rect((x, 1.4), (x + 6.4, 6.6), fill: luma(238), stroke: 0.5pt + luma(120))
-      content((x + 3.2, 6.25), anchor: "center", text(size: 7.6pt)[多核芯片])
-      for dx in (1.2, 4.0) {
-        circle((x + dx, 5.5), radius: 0.38, fill: white, stroke: 0.5pt + luma(90))
-        content((x + dx, 5.5), anchor: "center", text(size: 6.8pt)[核])
-        rect((x + dx - 0.55, 4.4), (x + dx + 0.55, 4.9), fill: white, stroke: 0.5pt + luma(90))
-        content((x + dx, 4.65), anchor: "center", text(size: 6.8pt)[L1])
-        rect((x + dx - 0.55, 3.45), (x + dx + 0.55, 3.95), fill: white, stroke: 0.5pt + luma(90))
-        content((x + dx, 3.7), anchor: "center", text(size: 6.8pt)[L2])
-        line((x + dx, 5.05), (x + dx, 4.95), stroke: 0.5pt)
-        line((x + dx, 4.35), (x + dx, 4.0), stroke: 0.5pt)
+    // 两个多核芯片及其片外内存
+    for (x0, memx) in ((1.8, 0.15), (8.5, 14.25)) {
+      rect((x0, 1.0), (x0 + 5.6, 5.9), fill: luma(242), stroke: 0.6pt + luma(70))
+      content((x0 + 2.8, 5.55), anchor: "center", text(size: 7.4pt)[多核芯片])
+      for dx in (1.5, 4.3) {
+        circle((x0 + dx, 4.6), radius: 0.38, fill: white, stroke: 0.6pt + luma(40))
+        content((x0 + dx, 4.6), anchor: "center", text(size: 6.6pt)[核])
+        rect((x0 + dx - 0.55, 3.4), (x0 + dx + 0.55, 3.95), fill: white, stroke: 0.6pt + luma(40))
+        content((x0 + dx, 3.675), anchor: "center", text(size: 6.8pt)[L1])
+        rect((x0 + dx - 0.55, 2.35), (x0 + dx + 0.55, 2.9), fill: white, stroke: 0.6pt + luma(40))
+        content((x0 + dx, 2.625), anchor: "center", text(size: 6.8pt)[L2])
       }
-      rect((x + 1.5, 2.15), (x + 4.9, 2.75), fill: white, stroke: 0.5pt + luma(90))
-      content((x + 3.2, 2.45), anchor: "center", text(size: 7pt)[LLC])
-      rect((x + 0.3, 1.6), (x + 1.5, 2.2), fill: white, stroke: 0.5pt + luma(90))
-      content((x + 0.9, 1.9), anchor: "center", text(size: 6.6pt)[内存])
-      rect((x + 5.1, 1.6), (x + 6.1, 2.2), fill: white, stroke: 0.5pt + luma(90))
-      content((x + 5.6, 1.9), anchor: "center", text(size: 6.6pt)[内存])
+      rect((x0 + 1.25, 1.3), (x0 + 4.95, 1.9), fill: white, stroke: 0.6pt + luma(40))
+      content((x0 + 3.1, 1.6), anchor: "center", text(size: 7pt)[LLC])
+      // 片外内存与该芯片的 LLC 双向相连
+      rect((memx, 1.25), (memx + 1.3, 2.05), fill: white, stroke: 0.6pt + luma(40))
+      content((memx + 0.65, 1.65), anchor: "center", text(size: 6.6pt)[内存])
+      let lx = if memx < 1 { x0 + 1.25 } else { x0 + 4.95 }
+      let mx = if memx < 1 { memx + 1.32 } else { memx - 0.02 }
+      line((mx, 1.72), (lx, 1.72), mark: (end: "stealth"), stroke: 0.55pt)
+      line((lx, 1.45), (mx, 1.45), mark: (end: "stealth"), stroke: 0.55pt)
     }
-    rect((0.8, 0.35), (14.0, 0.9), fill: luma(230), stroke: 0.5pt + luma(90))
-    content((7.4, 0.62), anchor: "center", text(size: 7.4pt)[芯片间互连网络])
+    // 芯片间互连网络（与两芯片 LLC 双向相连）
+    circle((7.95, 0.1), radius: (6.4, 0.45), fill: white, stroke: 0.6pt + luma(40))
+    content((7.95, 0.1), anchor: "center", text(size: 7.2pt)[芯片间互连网络])
+    for x in (4.9, 11.6) {
+      line((x - 0.15, 0.96), (x - 0.15, 0.55), mark: (end: "stealth"), stroke: 0.55pt)
+      line((x + 0.15, 0.55), (x + 0.15, 0.96), mark: (end: "stealth"), stroke: 0.55pt)
+    }
   })
 ]
 
@@ -176,22 +204,25 @@ LLC 也可以用于两种目的，采用混合方案。在混合方法中，体�
 #fig([9.3], [循环资源依赖导致的死锁示例。圆形是节点，方形是资源。终止于资源的弧表示对该资源的请求；始于资源的弧表示该资源的持有者。])[
   #canvas({
     import draw: *
-    circle((2.2, 3.2), radius: 0.42, fill: white, stroke: 0.5pt + luma(90))
-    content((2.2, 3.2), anchor: "center", text(size: 7pt)[A])
-    rect((6.0, 2.8), (6.9, 3.6), fill: luma(230), stroke: 0.5pt + luma(90))
-    content((6.45, 3.2), anchor: "center", text(size: 7pt)[X])
-    circle((6.0, 1.0), radius: 0.42, fill: white, stroke: 0.5pt + luma(90))
-    content((6.0, 1.0), anchor: "center", text(size: 7pt)[B])
-    rect((2.2, 0.6), (3.1, 1.4), fill: luma(230), stroke: 0.5pt + luma(90))
-    content((2.65, 1.0), anchor: "center", text(size: 7pt)[Y])
-    line((2.65, 3.0), (5.7, 3.2), mark: (end: "stealth"), stroke: 0.5pt)
-    content((4.2, 3.45), anchor: "center", text(size: 6.6pt)[A 请求 X])
-    line((5.7, 1.05), (3.2, 1.0), mark: (end: "stealth"), stroke: 0.5pt)
-    content((4.4, 0.65), anchor: "center", text(size: 6.6pt)[B 请求 Y])
-    line((2.65, 1.5), (4.8, 2.15), stroke: 0.5pt)
-    content((3.2, 2.2), anchor: "center", text(size: 6.4pt)[A 持有 Y])
-    line((6.45, 2.7), (5.2, 1.5), mark: (end: "stealth"), stroke: 0.5pt)
-    content((6.4, 2.15), anchor: "center", text(size: 6.4pt)[B 持有 X])
+    // 节点 A、B（圆形）与资源 X、Y（方形）
+    circle((1.8, 3.6), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((1.8, 3.6), anchor: "center", text(size: 7pt)[A])
+    rect((4.35, 3.12), (5.25, 4.02), fill: luma(235), stroke: 0.6pt + luma(40))
+    content((4.8, 3.57), anchor: "center", text(size: 7pt)[X])
+    circle((4.8, 0.95), radius: 0.42, fill: white, stroke: 0.6pt + luma(40))
+    content((4.8, 0.95), anchor: "center", text(size: 7pt)[B])
+    rect((1.35, 0.5), (2.25, 1.4), fill: luma(235), stroke: 0.6pt + luma(40))
+    content((1.8, 0.95), anchor: "center", text(size: 7pt)[Y])
+    // 请求（终止于资源）：A 请求 X，B 请求 Y
+    _arrow((2.23, 3.58), (4.33, 3.58), stroke: 0.55pt)
+    content((3.28, 3.86), anchor: "center", text(size: 6.6pt, style: "italic")[A 请求 X])
+    _arrow((4.37, 0.95), (2.27, 0.95), stroke: 0.55pt)
+    content((3.32, 0.64), anchor: "center", text(size: 6.6pt, style: "italic")[B 请求 Y])
+    // 持有（始于资源）：X 被 B 持有，Y 被 A 持有
+    _arrow((4.8, 3.03), (4.8, 1.38), stroke: 0.55pt)
+    content((4.95, 2.2), anchor: "west", text(size: 6.6pt, style: "italic")[B 持有 X])
+    _arrow((1.8, 1.42), (1.8, 3.17), stroke: 0.55pt)
+    content((1.95, 2.2), anchor: "west", text(size: 6.6pt, style: "italic")[A 持有 Y])
   })
 ]
 
@@ -214,20 +245,91 @@ LLC 也可以用于两种目的，采用混合方案。在混合方法中，体�
 #fig([9.4], [虚拟网络。])[
   #canvas({
     import draw: *
-    content((0.4, 5.0), anchor: "west", text(size: 6.6pt)[(a) 一个网络])
-    line((0.8, 4.0), (5.8, 4.0), stroke: 0.5pt)
-    content((1.6, 4.3), anchor: "center", text(size: 6pt)[B 的应答])
-    content((3.8, 4.3), anchor: "center", text(size: 6pt)[A 的请求])
-    content((2.0, 3.7), anchor: "center", text(size: 6pt)[核 C2])
-    content((5.0, 3.7), anchor: "center", text(size: 6pt)[核 C1])
-    content((3.2, 3.7), anchor: "center", text(size: 6pt)[请求 B])
-    content((0.4, 2.6), anchor: "west", text(size: 6.6pt)[(b) 两个物理网络])
-    content((1.2, 1.9), anchor: "center", text(size: 6pt)[核 C2 / C1])
-    line((3.0, 2.1), (9.0, 2.1), stroke: 0.5pt)
-    line((3.0, 1.3), (9.0, 1.3), stroke: 0.5pt)
-    content((6.0, 2.35), anchor: "center", text(size: 6pt)[请求：A 的请求、B 的请求])
-    content((6.0, 0.95), anchor: "center", text(size: 6pt)[应答：B 的应答、A 的应答])
-    content((0.4, 0.4), anchor: "west", text(size: 6.6pt)[(c) 两个虚拟网络（请求网络与应答网络）])
+    // 队列：输出端封闭（有竖线），输入端开放；双消息队列中间有分隔竖线
+    let q(x0, x1, y0, y1, out: "right", l1: none, l2: none) = {
+      line((x0, y1), (x1, y1), stroke: 0.55pt)
+      line((x0, y0), (x1, y0), stroke: 0.55pt)
+      let mid = (x0 + x1) / 2
+      if out == "right" { line((x1, y0), (x1, y1), stroke: 0.55pt) } else { line((x0, y0), (x0, y1), stroke: 0.55pt) }
+      if l2 != none {
+        line((mid, y0), (mid, y1), stroke: 0.55pt)
+        let xa = x0 + (x1 - x0) * 0.27
+        let xb = x0 + (x1 - x0) * 0.74
+        content((xa, (y0 + y1) / 2), anchor: "center", text(size: 6.4pt, l1))
+        content((xb, (y0 + y1) / 2), anchor: "center", text(size: 6.4pt, l2))
+      } else {
+        content((mid, (y0 + y1) / 2), anchor: "center", text(size: 6.4pt, l1))
+      }
+    }
+    // 外框
+    rect((0.15, 0.12), (14.85, 12.35), fill: none, stroke: 0.7pt + luma(20))
+
+    // ===== (a) 一个网络 =====
+    circle((5.3, 10.35), radius: 0.44, fill: white, stroke: 0.6pt + luma(40))
+    content((5.3, 10.35), anchor: "center", text(size: 6.6pt)[核 C1])
+    circle((2.0, 8.35), radius: 0.44, fill: white, stroke: 0.6pt + luma(40))
+    content((2.0, 8.35), anchor: "center", text(size: 6.6pt)[核 C2])
+    q(1.1, 4.0, 9.95, 10.95, out: "right", l1: [B 的\ 应答], l2: [A 的\ 请求])
+    _arrow((4.05, 10.45), (4.78, 10.4), stroke: 0.55pt)
+    q(3.3, 6.4, 7.55, 8.55, out: "left", l1: [B 的\ 请求], l2: [A 的\ 应答])
+    _arrow((3.25, 8.05), (2.52, 8.3), stroke: 0.55pt)
+    // C2 的输出绕到左上队列的输入端
+    line((1.55, 8.35), (0.75, 8.35), (0.75, 10.45), (1.05, 10.45), stroke: 0.55pt)
+    _arrow((0.95, 10.45), (1.12, 10.45), stroke: 0.55pt)
+    // C1 的输出绕到右下队列的输入端
+    line((5.78, 10.35), (6.7, 10.35), (6.7, 8.05), (6.45, 8.05), stroke: 0.55pt)
+    _arrow((6.5, 8.05), (6.38, 8.05), stroke: 0.55pt)
+    content((2.55, 6.75), anchor: "center", text(size: 7pt)[(a) 一个网络])
+
+    // ===== (b) 两个物理网络 =====
+    circle((11.2, 10.55), radius: 0.44, fill: white, stroke: 0.6pt + luma(40))
+    content((11.2, 10.55), anchor: "center", text(size: 6.6pt)[核 C1])
+    circle((9.4, 8.25), radius: 0.44, fill: white, stroke: 0.6pt + luma(40))
+    content((9.4, 8.25), anchor: "center", text(size: 6.6pt)[核 C2])
+    q(7.6, 9.0, 10.35, 11.35, out: "right", l1: [A 的\ 请求])
+    q(7.6, 9.0, 9.2, 10.2, out: "right", l1: [B 的\ 应答])
+    _arrow((9.05, 10.85), (10.72, 10.65), stroke: 0.55pt)
+    _arrow((9.05, 9.7), (10.8, 10.35), stroke: 0.55pt)
+    line((8.95, 8.25), (7.0, 8.25), (7.0, 10.85), (7.35, 10.85), stroke: 0.55pt)
+    _arrow((7.4, 10.85), (7.58, 10.85), stroke: 0.55pt)
+    line((7.0, 9.7), (7.35, 9.7), stroke: 0.55pt)
+    _arrow((7.4, 9.7), (7.58, 9.7), stroke: 0.55pt)
+    q(10.9, 12.5, 7.6, 8.5, out: "left", l1: [B 的\ 请求])
+    q(10.9, 12.5, 6.35, 7.25, out: "left", l1: [A 的\ 应答])
+    _arrow((10.85, 8.05), (9.85, 8.25), stroke: 0.55pt)
+    _arrow((10.85, 6.8), (9.88, 8.12), stroke: 0.55pt)
+    line((11.68, 10.55), (13.7, 10.55), (13.7, 8.05), (12.55, 8.05), stroke: 0.55pt)
+    _arrow((12.6, 8.05), (12.48, 8.05), stroke: 0.55pt)
+    line((13.7, 6.8), (12.55, 6.8), stroke: 0.55pt)
+    _arrow((12.6, 6.8), (12.48, 6.8), stroke: 0.55pt)
+    content((9.15, 5.85), anchor: "center", text(size: 7pt)[(b) 两个物理网络])
+
+    // ===== (c) 两个虚拟网络 =====
+    circle((11.2, 4.5), radius: 0.44, fill: white, stroke: 0.6pt + luma(40))
+    content((11.2, 4.5), anchor: "center", text(size: 6.6pt)[核 C1])
+    circle((8.0, 2.85), radius: 0.44, fill: white, stroke: 0.6pt + luma(40))
+    content((8.0, 2.85), anchor: "center", text(size: 6.6pt)[核 C2])
+    q(4.4, 6.8, 4.45, 5.35, out: "right", l1: [A 的\ 请求])
+    q(4.4, 6.8, 3.35, 4.25, out: "right", l1: [B 的\ 应答])
+    _arrow((6.85, 4.9), (10.73, 4.6), stroke: 0.55pt)
+    _arrow((6.85, 3.8), (10.75, 4.3), stroke: 0.55pt)
+    // C2 的输出在左侧分叉为请求、应答两条虚拟网络
+    line((7.54, 2.85), (2.4, 2.85), (2.4, 4.35), stroke: 0.55pt)
+    _arrow((2.4, 4.35), (4.36, 4.9), bend: -0.15, stroke: 0.55pt)
+    _arrow((2.4, 4.35), (4.36, 3.8), bend: 0.15, stroke: 0.55pt)
+    content((3.4, 5.12), anchor: "center", text(size: 6.4pt, style: "italic")[请求])
+    content((3.4, 3.58), anchor: "center", text(size: 6.4pt, style: "italic")[应答])
+    q(9.6, 11.9, 1.7, 2.65, out: "left", l1: [B 的\ 请求])
+    q(9.6, 11.9, 0.6, 1.55, out: "left", l1: [A 的\ 应答])
+    _arrow((9.55, 2.18), (8.47, 2.77), stroke: 0.55pt)
+    _arrow((9.55, 1.08), (8.48, 2.62), stroke: 0.55pt)
+    // C1 的输出在右侧分叉为请求、应答两条虚拟网络
+    line((11.64, 4.5), (12.95, 4.5), (12.95, 1.72), stroke: 0.55pt)
+    _arrow((12.95, 1.72), (11.96, 2.2), bend: 0.15, stroke: 0.55pt)
+    _arrow((12.95, 1.72), (11.96, 1.1), bend: -0.15, stroke: 0.55pt)
+    content((12.5, 2.55), anchor: "center", text(size: 6.4pt, style: "italic")[请求])
+    content((12.45, 0.85), anchor: "center", text(size: 6.4pt, style: "italic")[应答])
+    content((8.0, 0.25), anchor: "center", text(size: 7pt)[(c) 两个虚拟网络])
   })
 ]
 

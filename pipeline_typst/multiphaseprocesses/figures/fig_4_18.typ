@@ -20,7 +20,7 @@
 #let W = 14
 #let u = W / 602
 #set page(width: W * 1cm, height: 283 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 4.22pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标
 #let P(x, y) = (x * u, -y * u)
@@ -72,7 +72,7 @@
   // ===================================================================
   mol("C=CCC{R}", 70, 57, name: "olef", rot: 20deg)
   bracket-atom("mol-olef.olef.atom-2", [7])
-  txt(77, 104, 18, [1-olefine], weight: "bold")
+  txt(77, 104, 18, [1-烯烃], weight: "bold")
 
   // ===================================================================
   // 2. 反应箭头 + 试剂
@@ -88,7 +88,7 @@
   // ===================================================================
   mol("O=CCCCC{R}", 318, 45, name: "lin", rot: 20deg, mirror: "vertical")
   bracket-atom("mol-lin.lin.atom-4", [7])
-  txt(338, 104, 18, [linear aldehyde], weight: "bold")
+  txt(338, 104, 18, [直链醛], weight: "bold")
 
   // 加号
   txt(426, 51, 22, [+])
@@ -98,7 +98,7 @@
   // ===================================================================
   mol("O=CC(CC{R})C", 532, 45, name: "br", rot: 20deg, mirror: "vertical")
   bracket-atom("mol-br.br.atom-3", [7])
-  txt(511, 106, 18, [branched aldehyde], weight: "bold")
+  txt(511, 106, 18, [支链醛], weight: "bold")
 
   // ===================================================================
   // 5. 左侧中部：可逆平衡双箭头（左箭向上，右箭向下）
@@ -119,13 +119,13 @@
   draw.content(P(58, 238), anchor: "center", text(size: lw(14), fill: c-ink)[x])
   // 第二组括号：跨过双键右侧的 CH2（atom-4）
   bracket-atom("mol-iso.iso.atom-4", [7-x])
-  txt(77, 265, 18, [isomers], weight: "bold")
+  txt(77, 265, 18, [异构体], weight: "bold")
 
   // ===================================================================
   // 7. 右下：R 取代基说明（两行，左对齐）
   // ===================================================================
   draw.content(P(262, 236), anchor: "west",
-    text(size: lw(18), fill: c-ink)[R = CN (investigated by Carpentier 2013)])
+    text(size: lw(18), fill: c-ink)[R = CN（Carpentier 2013 研究）])
   draw.content(P(262, 258), anchor: "west",
-    text(size: lw(18), fill: c-ink)[R = COOMe (investigated by Behr 2016)])
+    text(size: lw(18), fill: c-ink)[R = COOMe（Behr 2016 研究）])
 })

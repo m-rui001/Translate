@@ -1,0 +1,5 @@
+// 原图：code/ch10_21.png（815×30px）。R 代码/输出截图重绘为矢量文本，逐行人工录入。
+// 代码行配色沿用原图（正文 #003a4f、函数 #4658ab、字符串 #20784d、数字 #ac0000、注释 #5e5e5e）；输出行为黑色。
+#set page(width: 293.40pt, height: 10.80pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 6.20pt)
+#place(top + left, dx: 1.80pt, dy: 0.54pt)[#box[#text(fill: black)[#text(fill: rgb("#4658ab"), "seqplot")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "Seqobject")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#003a4f"), "type")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"d\"")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#003a4f"), "border")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#667320"), "NA")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#003a4f"), "tlim")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#ac0000"), "0")#text(fill: rgb("#003a4f"), ":")#text(fill: rgb("#ac0000"), "49")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#003a4f"), "sortv")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"from.start\"")#text(fill: rgb("#003a4f"), ")")]]]

@@ -113,7 +113,7 @@
   draw.rect(P(0, 0), P(1062, 523), fill: white, stroke: none)
 
   // ------------------- 表头行（y 12.5 ~ 53） -------------------
-  ctext(120, 33, [Particle type], weight: "bold")
+  ctext(120, 33, [粒子类型], weight: "bold")
   ctext(361.5, 33, [HDK#super[®]H18], weight: "bold")
   ctext(632.5, 33, [HDK#super[®]H2000], weight: "bold")
   ctext(909, 33, [HDK#super[®]H20], weight: "bold")
@@ -137,8 +137,8 @@
 
   // ------------------- 第二行：AFM 层与 RMS 粗糙度（y 275 ~ 510） -------------------
   // 左列原图保留三行文字（下半部分在原图中被裁切到基线处）
-  ctext(87.5, 296, [AFM scan of])
-  ctext(87.5, 324, [particle layer])
+  ctext(87.5, 296, [AFM扫描])
+  ctext(87.5, 324, [颗粒层])
   ctext(87.5, 489, [RMS roughness [nm]])
 
   // 三幅 AFM 高度图（2 μm × 2 μm 扫描；矢量示意近似：暖色热图底 + 云斑模拟起伏）

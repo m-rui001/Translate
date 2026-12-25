@@ -314,7 +314,7 @@ curve((n.tail/400) * ppareto(x, threshold = x0, exponent = wealth.pareto$exponen
    lower.tail = FALSE), add = TRUE, lty = "dashed", from = x0, to = 2 * max(wealth))
 ```
 
-#fig("6.2", [美国最富有的 400 位个人净资产的上累积分布函数（或称“生存函数”）（2000 年数据）。实线表示这 400 人中净资产$W$等于或超过给定值$w,""$ Pr ($W >=w"".$ 的比例。（注意两个坐标轴均为对数刻度。）虚线是帕累托分布的极大似然估计，取$x_0$ = \$9$× 10^8.$（该阈值是用 Clauset et al. 2009 的方法选取的。）由于处于阈值及以上水平的个体有 302 人，帕累托的累积分布函数必须乘以因子 (302\/400) 加以缩减。], image("figures/fig_6_2.png", width: 86%))
+#fig("6.2", [美国最富有的 400 位个人净资产的上累积分布函数（或称“生存函数”）（2000 年数据）。实线表示这 400 人中净资产$W$等于或超过给定值$w,""$ Pr ($W >=w"".$ 的比例。（注意两个坐标轴均为对数刻度。）虚线是帕累托分布的极大似然估计，取$x_0$ = \$9$× 10^8.$（该阈值是用 Clauset et al. 2009 的方法选取的。）由于处于阈值及以上水平的个体有 302 人，帕累托的累积分布函数必须乘以因子 (302\/400) 加以缩减。], image("figures/fig_6_2.svg", width: 86%))
 
 ```r
 sim.wealth <- function() {
@@ -574,7 +574,7 @@ rug(geyser$duration, side = 1)
 points(geyser$duration, geyser$waiting)
 ```
 
-#fig("6.4", [Old Faithful 间歇泉数据的核回归曲线（中间的黑色实线），以及 95% 置信带（其余黑色曲线）、800 条自助法曲线（细灰线）和数据点。注意，数据越少的地方置信带越宽。提醒：运行该自助法在我的计算机上花了 4 分钟。], image("figures/fig_6_4.png", width: 86%))
+#fig("6.4", [Old Faithful 间歇泉数据的核回归曲线（中间的黑色实线），以及 95% 置信带（其余黑色曲线）、800 条自助法曲线（细灰线）和数据点。注意，数据越少的地方置信带越宽。提醒：运行该自助法在我的计算机上花了 4 分钟。], image("figures/fig_6_4.svg", width: 86%))
 
 ```r
 resample.residuals.penn <- function() {

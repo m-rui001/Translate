@@ -1,0 +1,42 @@
+// ch06_32：各成就组活动量的箱线图
+// 原图 582×370 px；以下全部为手写 CeTZ 矢量绘制（像素坐标 P 换算，y 轴向下）。
+#import "/figures/la_plot.typ": *
+#let W = 582
+#let H = 370
+#let u = 13.3cm / W          // 与原书 78% 版心宽度一致
+#let P(x, y) = (x * u, -y * u)
+#set page(width: W * u, height: H * u, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, fill: INK)
+#context canvas({
+  draw.rect((0, 0), (W * u, -H * u), fill: white, stroke: none)
+  L(P, 64, 16, 575, 16, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 48, 575, 48, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 79, 575, 79, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 111, 575, 111, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 143, 575, 143, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 175, 575, 175, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 206, 575, 206, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 238, 575, 238, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 270, 575, 270, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 64, 301, 575, 301, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 203, 10, 203, 315, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 435, 10, 435, 315, stroke: 1pt + rgb("#EBEBEB"))
+  T(P, 55, 16, "2500", size: 7.77pt, anchor: "east")
+  T(P, 55, 80, "2000", size: 7.77pt, anchor: "east")
+  T(P, 55, 143, "1500", size: 7.77pt, anchor: "east")
+  T(P, 55, 206, "1000", size: 7.77pt, anchor: "east")
+  T(P, 55, 270, "500", size: 7.77pt, anchor: "east")
+  T(P, 14, 165, "事件数", size: 9.07pt, rot: -90deg)
+  T(P, 203, 336, "低成就者", size: 9.72pt)
+  T(P, 436, 336, "高成就者", size: 9.72pt)
+  T(P, 319, 354, "成就组", size: 11.01pt)
+  L(P, 203, 236, 203, 174, stroke: 1.6pt + rgb("#131413"))
+  L(P, 203, 282, 203, 308, stroke: 1.6pt + rgb("#131413"))
+  R(P, 116, 236, 290, 282, fill: white, stroke: 1.6pt + rgb("#131413"))
+  L(P, 116, 268, 290, 268, stroke: 3pt + rgb("#131413"))
+  L(P, 436, 207, 436, 150, stroke: 1.6pt + rgb("#131413"))
+  L(P, 436, 266, 436, 287, stroke: 1.6pt + rgb("#131413"))
+  R(P, 349, 207, 523, 266, fill: white, stroke: 1.6pt + rgb("#131413"))
+  D(P, u, 436.0, 18.0, 4.0, fill: INK, stroke: none)
+  L(P, 349, 240, 523, 240, stroke: 3pt + rgb("#131413"))
+})

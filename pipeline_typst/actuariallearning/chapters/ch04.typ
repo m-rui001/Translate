@@ -19,11 +19,11 @@
 
 定理4.1的证明。我们计算
 
-#dmath($ bb(E) [(A \( bold(Y)_n \) - Y)^2] & = & bb(E) [(A \( bold(Y)_n \) - bb(E) \[ Y \] + bb(E) \[ Y \] - Y)^2]\
- & = & bb(E) [(A \( bold(Y)_n \) - bb(E) \[ Y \])^2] + bb(E) [(bb(E) \[ Y \] - Y)^2]\
- &  & quad + 2 med bb(E) [(A \( bold(Y)_n \) - bb(E) \[ Y \]) (bb(E) \[ Y \] - Y)]\
- & = & bb(E) [(bb(E) [Y] - bb(E) [A \( bold(Y)_n \)] + bb(E) [A \( bold(Y)_n \)] - A \( bold(Y)_n \))^2] + upright("Var") \( Y \)\
- & = & (bb(E) [Y] - bb(E) [A \( bold(Y)_n \)])^2 + upright("Var") \( A \( bold(Y)_n \) \) + upright("Var") \( Y \) \, $)
+#dmath($ bb(E) [(A \( bold(Y)_n \) - Y)^2] &= bb(E) [(A \( bold(Y)_n \) - bb(E) \[ Y \] + bb(E) \[ Y \] - Y)^2]\
+ &= bb(E) [(A \( bold(Y)_n \) - bb(E) \[ Y \])^2] + bb(E) [(bb(E) \[ Y \] - Y)^2]\
+ &quad + 2 bb(E) [(A \( bold(Y)_n \) - bb(E) \[ Y \]) (bb(E) \[ Y \] - Y)]\
+ &= bb(E) [(bb(E) [Y] - bb(E) [A \( bold(Y)_n \)] + bb(E) [A \( bold(Y)_n \)] - A \( bold(Y)_n \))^2] + upright("Var") \( Y \)\
+ &= (bb(E) [Y] - bb(E) [A \( bold(Y)_n \)])^2 + upright("Var") \( A \( bold(Y)_n \) \) + upright("Var") \( Y \) \, $)
 
 其中在倒数第二行我们利用了 Y#sub[n]; 与 Y 之间的独立性。证毕。□
 
@@ -82,9 +82,9 @@ MSEP (4.1) 称为期望泛化损失（GL）。若以 Y#sub[n]; 为条件，则�
 
 注意，这一预测器$hat(Y)$用于预测未观测的（新）随机变量 Y，并且它本身作为（独立的）过去观测 Y#sub[n]; 的函数，也是一个随机变量。我们计算该模型中的 MSEP。利用定理4.1，我们得到
 
-#eqn("4.6", $ bb(E)_theta [(Y - hat(mu)^(upright("MLE")))^2] & = & (bb(E)_theta [Y] - bb(E)_theta [hat(mu)^(upright("MLE"))])^2 + upright("Var")_theta (hat(mu)^(upright("MLE"))) + upright("Var")_theta \( Y \)\
- & = & (kappa' \( theta \) - kappa' \( theta \))^2 + frac(phi kappa'' \( theta \), sum_(i = 1)^n v_i) + frac(phi kappa'' \( theta \), v) \
- & = & frac(\( kappa'' \( theta \) \)^2, cal(I) \( theta \)) + frac(phi kappa'' \( theta \), v) \, $)
+#eqn("4.6", $ bb(E)_theta [(Y - hat(mu)^(upright("MLE")))^2] &= (bb(E)_theta [Y] - bb(E)_theta [hat(mu)^(upright("MLE"))])^2 + upright("Var")_theta (hat(mu)^(upright("MLE"))) + upright("Var")_theta \( Y \)\
+ &= (kappa' \( theta \) - kappa' \( theta \))^2 + frac(phi kappa'' \( theta \), sum_(i = 1)^n v_i) + frac(phi kappa'' \( theta \), v) \
+ &= frac(\( kappa'' \( theta \) \)^2, cal(I) \( theta \)) + frac(phi kappa'' \( theta \), v) \, $)
 
 Fisher 信息$cal(I) \( theta \)$见 (3.25)。在该计算中，我们使用了如下事实：MLE $hat(mu)^(upright("MLE"))$是 μ = κ′(θ) 的 UMVU，并且 Y#sub[n]; 和 Y 来自具有相同典范参数的同一 EDF。因此，只剩下估计方差和过程方差；此外，随着$sum_(i = 1)^n v_i arrow.r oo$，估计方差渐近消失。$square.filled.medium$
 
@@ -105,8 +105,8 @@ Fisher 信息$cal(I) \( theta \)$见 (3.25)。在该计算中，我们使用了�
 后者由于 κ 的严格凸性和陡峭性而总是存在。由于 MLE $hat(mu)_i^(upright("MLE")) = Y_i$最大化对数似然，对任意$mu in cal(M)$我们得到不等式
 
 #eqn("4.7", $ 0 & lt.eq & 2 med #scale(x: 180%, y: 180%)[\(] upright("log") f (Y_i \; h (Y_i) \, v_i \/ phi) - upright("log") f (Y_i \; h \( mu \) \, v_i \/ phi) #scale(x: 180%, y: 180%)[\)]\
- & = & 2 med v_i / phi med #scale(x: 180%, y: 180%)[\(] Y_i h (Y_i) - kappa (h (Y_i)) - Y_i h (mu) + kappa (h (mu)) #scale(x: 180%, y: 180%)[\)] \
- & = & v_i / phi med frak(d) (Y_i \, mu) . $)
+ &= 2 med v_i / phi med #scale(x: 180%, y: 180%)[\(] Y_i h (Y_i) - kappa (h (Y_i)) - Y_i h (mu) + kappa (h (mu)) #scale(x: 180%, y: 180%)[\)] \
+ &= v_i / phi med frak(d) (Y_i \, mu) . $)
 
 函数$\( y \, mu \) mapsto frak(d) \( y \, mu \) gt.eq 0$是(2.25)中引入的单位偏差，并延拓至$frak(C)$；当且仅当 y = μ 时它为零，见引理2.22。后者也是 EDF 中 MLE 唯一这一事实的直接推论。
 
@@ -137,8 +137,8 @@ Fisher 信息$cal(I) \( theta \)$见 (3.25)。在该计算中，我们使用了�
 我们将其与第 2.3 节讨论的 KL 散度联系起来。在公式 (2.26) 中，我们已经表明单位偏差等于 KL 散度（仅相差因子 2 的缩放），因此，等价地，MLE 旨在最小化所有观测 Y#sub[n]; 上的平均 KL 散度
 #dmath($ hat(theta)^(upright("MLE")) = arg min_(tilde(theta) in Theta) 1 / n sum_(i = 1)^n D_(K L) (f \( dot.op \; h \( Y_i \) \, v_i \/ phi \) mid(parallel) f \( dot.op \; tilde(theta) \, v_i \/ phi \)) \, $)
 通过找到某个位于观测$hat(theta)_1^(upright("MLE")) = h \( Y_1 \) \, dots.h \, hat(theta)_n^(upright("MLE")) = h \( Y_n \)$“中间”的最优参数$hat(theta)^(upright("MLE"))$。由此我们得到，见 (2.27)，
-#eqn("4.11", $ product_(i = 1)^n f (Y_i \; tilde(theta) \, v_i \/ phi) & = & [product_(i = 1)^n f (Y_i \; h (Y_i) \, v_i \/ phi)] e^(- 1 / 2 sum_(i = 1)^n v_i / phi frak(d) (Y_i \, kappa' \( tilde(theta) \))) \
- & prop & exp {- sum_(i = 1)^n D_(upright("KL")) #scale(x: 180%, y: 180%)[\(] f \( dot.op \; h \( Y_i \) \, v_i \/ phi \) #scale(x: 180%, y: 180%)[\|] #scale(x: 180%, y: 180%)[\|] f \( dot.op \; tilde(theta) \, v_i \/ phi \) #scale(x: 180%, y: 180%)[\)]} \, $)
+#eqn("4.11", $ product_(i = 1)^n f (Y_i \; tilde(theta) \, v_i \/ phi) &= [product_(i = 1)^n f (Y_i \; h (Y_i) \, v_i \/ phi)] e^(- 1 / 2 sum_(i = 1)^n v_i / phi frak(d) (Y_i \, kappa' \( tilde(theta) \))) \
+&quad prop exp {- sum_(i = 1)^n D_("KL") \( f \( dot.op \; h \( Y_i \) \, v_i \/ phi \) \| f \( dot.op \; tilde(theta) \, v_i \/ phi \) \)} \, $)
 其中 ∝ 强调我们舍去所有不涉及$tilde(theta)$的项。这描述了通过在其有效域 Θ 上改变典范参数$tilde(theta)$所引起的联合似然变化。(4.11) 的第一行体现了最小化加权平方损失的思想，但高斯平方被单位偏差$frak(d)$所替代。(4.11) 的第二行体现了第 2.3 节所考虑的信息几何思想，其中我们试图找到一个典范参数$tilde(theta)$，使其与由 h(Y#sub[1];)、…、h(Y#sub[n];) 参数化的 n 个个体模型具有较小的 KL 散度，因此，MLE $hat(theta)^(upright("MLE"))$相对于 KL 散度在整组（独立）观测 Y#sub[1];、…、Y#sub[n]; 上提供了最优平衡。
 ],
 [
@@ -159,13 +159,13 @@ Fisher 信息$cal(I) \( theta \)$见 (3.25)。在该计算中，我们使用了�
 
 #overview[期望偏差 GL 的定义如下：]
 
-#eqn("4.13", $ &  & bb(E)_theta [frak(d) (Y \, hat(mu)^(upright("MLE")) \( bold(Y)_n \))]\
- &  & = bb(E)_theta [frak(d) (Y \, mu)] + 2 thin bb(E)_theta [Y h \( mu \) - kappa (h \( mu \)) - Y h \( hat(mu)^(upright("MLE")) \( bold(Y)_n \) \) + kappa (h \( hat(mu)^(upright("MLE")) \( bold(Y)_n \) \))]\
- &  & = bb(E)_theta [frak(d) (Y \, mu)] + cal(E) (mu \, hat(mu)^(upright("MLE")) \( bold(Y)_n \)) \, $)
+#eqn("4.13", $ bb(E)_theta [frak(d) (Y \, hat(mu)^(upright("MLE")) \( bold(Y)_n \))] &= bb(E)_theta [frak(d) (Y \, mu)] \
+&quad + 2 thin bb(E)_theta [Y h \( mu \) - kappa (h \( mu \)) - Y h \( hat(mu)^(upright("MLE")) \( bold(Y)_n \) \) + kappa (h \( hat(mu)^(upright("MLE")) \( bold(Y)_n \) \))] \
+&= bb(E)_theta [frak(d) (Y \, mu)] + cal(E) (mu \, hat(mu)^(upright("MLE")) \( bold(Y)_n \)) \, $)
 
 #overview[最后一个恒等式利用了 Y#sub[n]; 与 Y 之间的独立性，并使用估计风险函数]
 
-#eqn("4.14", $ cal(E) (mu \, hat(mu)^(upright("MLE")) \( bold(Y)_n \)) & = & bb(E)_theta [frak(d) (mu \, hat(mu)^(upright("MLE")) \( bold(Y)_n \))] med > med 0 \, $)
+#eqn("4.14", $ cal(E) (mu \, hat(mu)^(upright("MLE")) \( bold(Y)_n \)) &= bb(E)_theta [frak(d) (mu \, hat(mu)^(upright("MLE")) \( bold(Y)_n \))] med > med 0 \, $)
 
 我们利用累积量函数的陡峭性$frak(C) = overline(upright("conv")) \( frak(T) \) = overline(cal(M))$以及引理 2.22 来得到估计风险函数的严格正性。因此，对于估计风险函数$cal(E)$，我们在单位偏差中将 Y 替换为 μ，而期望$bb(E)_theta$仅对观测 Y#sub[n]; 计算。这看起来是对 MSEP 的一个非常令人信服的推广，然而，需要确保 (4.13) 中的所有项都存在。
 
@@ -187,18 +187,18 @@ $bb(E)_theta \[ frak(d) \( Y \, mu \) \]$扮演定理 4.1 中纯过程方差（�
 ],
 [
 与 (4.3) 类似，给定 Y#sub[n];，我们也可以考虑偏差泛化损失。在 Y#sub[n]; 与 Y 相互独立的条件下，我们有偏差泛化损失
-#eqn("4.15", $ bb(E)_theta [frak(d) (Y \, A \( bold(Y)_n \))\| bold(Y)_n] & = & bb(E)_theta [frak(d) (Y \, mu)\| bold(Y)_n] + frak(d) \( mu \, A \( bold(Y)_n \) \) \
- & gt.eq & bb(E)_theta [frak(d) (Y \, mu)] . $)
+#eqn("4.15", $ bb(E)_theta [frak(d) (Y \, A \( bold(Y)_n \))\| bold(Y)_n] &= bb(E)_theta [frak(d) (Y \, mu)\| bold(Y)_n] + frak(d) \( mu \, A \( bold(Y)_n \) \) \
+ &>= bb(E)_theta [frak(d) (Y \, mu)] . $)
 因此，这里我们直接比较 A(Y#sub[n];) 与真实参数 μ。
 ]
 ,))
 
 例 4.9（高斯情形下的估计风险函数）。我们考虑高斯情形，其累积量函数为 κ(θ) = θ#super[2];∕2，典范连接为 h(μ) = μ。在高斯情形中，对于平方可积预测变量 A(Y#sub[n];)，估计风险函数由下式给出
 
-#dmath($ cal(E) (mu \, A \( bold(Y)_n \)) & = & bb(E)_theta [frak(d) (mu \, A \( bold(Y)_n \))]\
- & = & 2 #scale(x: 180%, y: 180%)[\(] mu h \( mu \) - kappa (h \( mu \)) - mu bb(E)_theta [h \( A \( bold(Y)_n \) \)] + bb(E)_theta [kappa (h \( A \( bold(Y)_n \) \))] #scale(x: 180%, y: 180%)[\)]\
- & = & mu^2 - 2 mu bb(E)_theta [A \( bold(Y)_n \)] + bb(E)_theta [\( A \( bold(Y)_n \) \)^2]\
- & = & (mu - bb(E)_theta [A \( bold(Y)_n \)])^2 + upright("Var")_theta \( A \( bold(Y)_n \) \) . $)
+#dmath($ cal(E) (mu \, A \( bold(Y)_n \)) &= bb(E)_theta [frak(d) (mu \, A \( bold(Y)_n \))]\
+ &= 2 #scale(x: 180%, y: 180%)[\(] mu h \( mu \) - kappa (h \( mu \)) - mu bb(E)_theta [h \( A \( bold(Y)_n \) \)] + bb(E)_theta [kappa (h \( A \( bold(Y)_n \) \))] #scale(x: 180%, y: 180%)[\)]\
+ &= mu^2 - 2 mu bb(E)_theta [A \( bold(Y)_n \)] + bb(E)_theta [\( A \( bold(Y)_n \) \)^2]\
+ &= (mu - bb(E)_theta [A \( bold(Y)_n \)])^2 + upright("Var")_theta \( A \( bold(Y)_n \) \) . $)
 
 这些恰好是偏差的平方与估计方差，见 (4.1)。因此，在高斯情形中，预测均方误差（MSEP）与期望偏差泛化损失一致。此外，假设 A(Y#sub[n];) 对 μ 无偏，则向 A(Y#sub[n];) 添加确定性偏差$c in bb(R)$会增大估计风险函数。我们强调后者，因为这是一个应具备的重要性质，并参考下一个例 4.10 来给出该性质不再成立的例子。$square.filled.medium$
 
@@ -216,8 +216,8 @@ $bb(E)_theta \[ frak(d) \( Y \, mu \) \]$扮演定理 4.1 中纯过程方差（�
 
 考虑关于偏差 c 的导数在 0 处的取值，我们在最后一行使用 Jensen 不等式，
 
-#eqn("4.17", $ frac(partial, partial c) cal(E) (mu \, A \( bold(Y)_n \) + c)\| zws_(c = 0) & = & 2 #scale(x: 300%, y: 300%)[\(] - mu bb(E)_theta [frac(1, A \( bold(Y)_n \) + c)] + 1 #scale(x: 300%, y: 300%)[\)]\| zws_(c = 0)\
- & = & - 2 mu bb(E)_theta [frac(1, A \( bold(Y)_n \))] + 2\
+#eqn("4.17", $ frac(partial, partial c) cal(E) (mu \, A \( bold(Y)_n \) + c)\| zws_(c = 0) &= 2 #scale(x: 300%, y: 300%)[\(] - mu bb(E)_theta [frac(1, A \( bold(Y)_n \) + c)] + 1 #scale(x: 300%, y: 300%)[\)]\| zws_(c = 0)\
+ &= - 2 mu bb(E)_theta [frac(1, A \( bold(Y)_n \))] + 2\
  & < & - 2 mu frac(1, bb(E)_theta [A \( bold(Y)_n \)]) + 2 med = med 0 . $)
 
 因此，如果我们向（非确定性的）无偏预测变量 A(Y#sub[n];) 添加一个小偏差，估计风险反而会变小。这一问题已在 Denuit 等\[97\] 中提出。当然，这是一个非常不利的性质，并且与例 4.9 中的高斯情形相当不同。它本质上是由参数估计基于有限样本这一事实所驱动，这意味着对于有限样本估计 A(Y#sub[n];)，(4.17) 中是严格不等式。本示例的一个结论是：如果我们使用期望偏差泛化损失进行预测评估，就需要坚持使用无偏预测变量。这将对于更复杂的回归模型变得尤为重要，见下文第 7.4.2 节。
@@ -277,8 +277,8 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[单�
 
 若我们关注具有幂方差函数 V(μ) = μ#super[p]; 的 Tweedie 分布，见表 2.1，则对 p ∈{0}∪ (1, 2) ∪ (2, ∞) 可得到单位偏差的统一表达式
 
-#eqn("4.18", $ frak(d) \( y \, mu \) & = & 2 (y frac(y^(1 - p) - mu^(1 - p), 1 - p) - frac(y^(2 - p) - mu^(2 - p), 2 - p)) \
- & = & 2 (frac(y^(2 - p), \( 1 - p \) \( 2 - p \)) - frac(y mu^(1 - p), 1 - p) + frac(mu^(2 - p), 2 - p)) . $)
+#eqn("4.18", $ frak(d) \( y \, mu \) &= 2 (y frac(y^(1 - p) - mu^(1 - p), 1 - p) - frac(y^(2 - p) - mu^(2 - p), 2 - p)) \
+ &= 2 (frac(y^(2 - p), \( 1 - p \) \( 2 - p \)) - frac(y mu^(1 - p), 1 - p) + frac(mu^(2 - p), 2 - p)) . $)
 
 对于其余幂方差情形，我们有：p = 1 对应泊松情形，p = 2 给出伽马情形；p \< 0 的情形不具有陡峭的累积量函数，而且对于 p ∈ (0, 1) 不存在 EDF 模型，见定理 2.18。
 
@@ -358,9 +358,9 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[单�
 
 其中 μ = μ(θ) = κ′(θ) 是所选 EDF 的均值。选择单位偏差作为损失函数，对任意行动$a in bb(A)$，我们得到，见 (4.13)，
 
-#dmath($ bb(E)_theta [frak(d) (Y \, a)] & = & bb(E)_theta [frak(d) (Y \, mu)] + 2 thin bb(E)_theta [Y h \( mu \) - kappa (h \( mu \)) - Y h \( a \) + kappa (h \( a \))]\
- & = & bb(E)_theta [frak(d) (Y \, mu)] + 2 (mu h \( mu \) - kappa (h \( mu \)) - mu h \( a \) + kappa (h \( a \)))\
- & = & bb(E)_theta [frak(d) (Y \, mu)] + frak(d) (mu \, a) . $)
+#dmath($ bb(E)_theta [frak(d) (Y \, a)] &= bb(E)_theta [frak(d) (Y \, mu)] + 2 thin bb(E)_theta [Y h \( mu \) - kappa (h \( mu \)) - Y h \( a \) + kappa (h \( a \))]\
+ &= bb(E)_theta [frak(d) (Y \, mu)] + 2 (mu h \( mu \) - kappa (h \( mu \)) - mu h \( a \) + kappa (h \( a \)))\
+ &= bb(E)_theta [frak(d) (Y \, mu)] + frak(d) (mu \, a) . $)
 
 该式在 a = μ 时取得最小值，这证明了单位偏差相对于所选 EDF 对均值泛函$frak(A) : F_theta mapsto frak(A) \( F_theta \) = mu \( theta \)$是严格相合的。利用定理 4.16，评分规则
 
@@ -491,7 +491,7 @@ Denuit 等\[97\] 证明了以下命题。命题 4.23（Denuit 等\[97\] 的命�
 
 我们解决 (4.33) 中给出的估计偏差 GL 的第一个问题。我们在假设 Y#sub[n]; 与 Y 独立的情况下进行这一工作。为了估计 (4.33)，我们需要 Y 的观测。然而，通常没有该随机变量的可用观测，因为它只会在未来被观测到。出于这个原因，人们将过去的观测同时用于模型拟合和 GL 分析。为了以适当方式进行这种分析，一般范式是将整个数据划分为两个不相交的数据集，即所谓的学习数据集$cal(L) = { Y_1 \, dots.h \, Y_n }$和测试数据集$cal(T) = { Y_1^dagger \, dots.h \, Y_T^dagger }$。如果我们假设$cal(L) union cal(T)$中的所有观测独立，那么我们从学习数据集$cal(L)$中得到一个合适的观测 Y#sub[n];，可用于模型拟合。测试样本$cal(T)$随后可以扮演未观测随机变量 Y 的角色（按假设与 Y#sub[n]; 独立）。注意，$cal(L)$仅用于模型拟合，而$cal(T)$仅用于偏差 GL 评估，见图 4.1。
 
-// 图 4.1 CeTZ 重绘：将整个数据集按 1:4 划分为测试集 T 与学习集 L（原图见 figures/fig_ch04_4_1.png）
+// 图 4.1 CeTZ 重绘：将整个数据集按 1:4 划分为测试集 T 与学习集 L（原图见 figures/fig_ch04_4_1.svg）
 #let cetz-partition() = canvas({
   import draw: *
   let w = 3.5
@@ -551,8 +551,8 @@ Denuit 等\[97\] 证明了以下命题。命题 4.23（Denuit 等\[97\] 的命�
 
 其基于除观测 Y#sub[i]; 之外的所有数据。现在使用该观测进行样本外分析，并对所有 1 ≤ i ≤ n 取平均，得到留一交叉验证损失
 
-#eqn("4.34", $ hat(frak(D))^(upright("loo")) & = & 1 / n sum_(i = 1)^n v_i / phi med frak(d) (Y_i \, hat(mu)^(\( - i \))) med = med 1 / n sum_(i = 1)^n frak(D) (cal(T)_i \, hat(mu)^(\( - i \))) \
- & = & 2 / n sum_(i = 1)^n v_i / phi #scale(x: 180%, y: 180%)[\(] Y_i h (Y_i) - kappa (h (Y_i)) - Y_i h (hat(mu)^(\( - i \))) + kappa (h (hat(mu)^(\( - i \)))) #scale(x: 180%, y: 180%)[\)] \, $)
+#eqn("4.34", $ hat(frak(D))^(upright("loo")) &= 1 / n sum_(i = 1)^n v_i / phi med frak(d) (Y_i \, hat(mu)^(\( - i \))) med = med 1 / n sum_(i = 1)^n frak(D) (cal(T)_i \, hat(mu)^(\( - i \))) \
+ &= 2 / n sum_(i = 1)^n v_i / phi #scale(x: 180%, y: 180%)[\(] Y_i h (Y_i) - kappa (h (Y_i)) - Y_i h (hat(mu)^(\( - i \))) + kappa (h (hat(mu)^(\( - i \)))) #scale(x: 180%, y: 180%)[\)] \, $)
 
 其中$frak(D) \( cal(T)_i \, hat(mu)^(\( - i \)) \)$是在$cal(T)_i = { Y_i }$上使用预测器$hat(mu)^(\( - i \))$得到的（样本外）交叉验证损失。此留一交叉验证损失$hat(frak(D))^(upright("loo"))$现被用作样本外偏差损失$frak(D) \( cal(T) \, hat(mu)_(cal(L))^(upright("MLE")) \)$的估计。留一交叉验证使用全部数据$cal(D)$进行学习和测试，即数据$cal(D)$被划分为用于（部分）学习的学习集$cal(L)_(\( - i \))$和用于样本外泛化分析的测试集$cal(T)_i = { Y_i }$。对所有实例 1 ≤ i ≤ n 都这样做，样本外损失由所得平均交叉验证损失估计。这种平均不仅使我们能够按照定义4.24的精神将(4.34)理解为条件样本外损失；(4.34)中的外层经验平均还使其适用于根据(4.32)的期望偏差GL估计。
 
@@ -570,7 +570,7 @@ Denuit 等\[97\] 证明了以下命题。命题 4.23（Denuit 等\[97\] 的命�
 
 其基于除$cal(T)_k$之外的全部数据。
 
-// 图 4.2 CeTZ 重绘：K = 5 折交叉验证的 5 列划分示意（原图见 figures/fig_ch04_4_2.png）
+// 图 4.2 CeTZ 重绘：K = 5 折交叉验证的 5 列划分示意（原图见 figures/fig_ch04_4_2.svg）
 #let cetz-kfold() = canvas({
   import draw: *
   let n = 5
@@ -604,8 +604,8 @@ Denuit 等\[97\] 证明了以下命题。命题 4.23（Denuit 等\[97\] 的命�
 
 这些观测现用于进行（样本外）交叉验证分析，并对所有 1 ≤ k ≤ K 取平均，得到 K 折交叉验证（CV）损失。
 
-#eqn("4.35", $ hat(frak(D))^(upright("CV")) & = & 1 / K sum_(k = 1)^K frak(D) (cal(T)_k \, hat(mu)^(\[ - k \]))\
- & = & 1 / K sum_(k = 1)^K frac(1, \| cal(T)_k \|) sum_(Y_i in cal(T)_k) v_i / phi med frak(d) (Y_i \, hat(mu)^(\[ - k \])) \
+#eqn("4.35", $ hat(frak(D))^(upright("CV")) &= 1 / K sum_(k = 1)^K frak(D) (cal(T)_k \, hat(mu)^(\[ - k \]))\
+ &= 1 / K sum_(k = 1)^K frac(1, \| cal(T)_k \|) sum_(Y_i in cal(T)_k) v_i / phi med frak(d) (Y_i \, hat(mu)^(\[ - k \])) \
  & approx & 1 / n sum_(k = 1)^K sum_(Y_i in cal(T)_k) v_i / phi med frak(d) (Y_i \, hat(mu)^(\[ - k \])) . $)
 
 最后一步是一种近似，因为若 n 不是 K 的倍数，并非所有$cal(T)_k$都可能具有完全相同的样本量。我们不仅能够按照定义4.24的精神将(4.35)理解为条件样本外损失估计；(4.35)中的外层经验平均还使其适用于根据(4.32)的期望偏差GL估计。该经验偏差GL的方差由下式给出（若存在）
@@ -638,8 +638,8 @@ Denuit 等\[97\] 证明了以下命题。命题 4.23（Denuit 等\[97\] 的命�
 
 例4.27（样本外偏差损失估计）。我们考虑一个使用泊松EDF模型的索赔次数示例。所使用的索赔次数N#sub[i];和风险暴露v#sub[i]; \> 0来自第 13.1 节清单13.2中给出的法国机动车保险数据。我们用泊松EDF模型对索赔频率Y#sub[i]; = N#sub[i];∕v#sub[i];建模，该模型对所有1 ≤ i ≤ n具有累积量函数$kappa \( theta \) = exp { theta }$和离散参数φ = 1。期望频率由$mu = bb(E)_theta \[ Y_i \] = kappa' \( theta \)$给出。此外，我们假设所有索赔次数N#sub[i];（1 ≤ i ≤ n）相互独立。这为我们提供了观测值的泊松偏差损失函数，见例4.12，
 
-#dmath($ frak(D) \( bold(Y)_n \, mu \) med = med 1 / n sum_(i = 1)^n v_i frak(d) \( Y_i \, mu \) & = & 1 / n sum_(i = 1)^n 2 v_i (mu - Y_i - Y_i upright("log") (mu / Y_i))\
- & = & 1 / n sum_(i = 1)^n 2 (v_i mu - N_i - N_i upright("log") (frac(v_i mu, N_i))) med gt.eq med 0 \, $)
+#dmath($ frak(D) \( bold(Y)_n \, mu \) med = med 1 / n sum_(i = 1)^n v_i frak(d) \( Y_i \, mu \) &= 1 / n sum_(i = 1)^n 2 v_i (mu - Y_i - Y_i upright("log") (mu / Y_i))\
+ &= 1 / n sum_(i = 1)^n 2 (v_i mu - N_i - N_i upright("log") (frac(v_i mu, N_i))) med gt.eq med 0 \, $)
 
 其中，对于Y#sub[i]; = 0，我们设定$frak(d) \( Y_i = 0 \, mu \) = 2 mu$。最小化关于μ的泊松偏差损失函数$frak(D) \( bold(Y)_n \, mu \)$，分别得到μ和θ = h(μ)的MLE。它由下式给出，见(3.24)，
 

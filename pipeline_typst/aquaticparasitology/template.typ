@@ -151,8 +151,8 @@
   #grid(
     columns: (1fr, auto),
     column-gutter: 0.6em,
-    align(center, body),
-    align(right)[#text(size: 9.6pt)[(#num)]],
+    align(center + horizon, body),
+    align(right + horizon)[#text(size: 9.6pt)[(#num)]],
   )
 ]
 
@@ -224,19 +224,19 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.30em, below: 0.62em)[
+  show heading.where(level: 2): it => block(above: 1.30em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.48em)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.40em)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.7pt, fill: accent2, it)
   ]
-  show heading.where(level: 5): it => block(above: 0.8em, below: 0.35em)[
+  show heading.where(level: 5): it => block(above: 0.8em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.3pt, style: "italic", it)
   ]

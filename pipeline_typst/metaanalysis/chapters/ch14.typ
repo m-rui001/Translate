@@ -1,5 +1,6 @@
 #import "../template.typ": *
 
+#[
 
 = 第四部分　实用工具
 
@@ -100,7 +101,7 @@ $ "Power" &= 1-β \ &= 1-Φ(c_(α)-z)+Φ(-c_(α)-z) \ &= 1-Φ(1.96-z)+Φ(-1.96-z
 
 #r-code("library(dmetar)\npower.analysis(d = 0.2, \n               k = 10, \n               n1 = 25, \n               n2 = 25, \n               p = 0.05)")
 
-#fig-block((image("../figures/ch14_ch14-0053_0_unnamed-chunk-464-1.png", width: 55%),), [图 14.1　元分析功效分析曲线])
+#fig-block((image("../figures/ch14_ch14-0053_0_unnamed-chunk-464-1.svg", width: 55%),), [图 14.1　元分析功效分析曲线])
 
 
 == 14.2　随机效应模型
@@ -145,7 +146,7 @@ $ σ^*_(θ) = sqrt(2× frac(σ^2_(θ), K)) $ <eq-pow8>
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch14_ch14-0075_0_power-1.png", width: 55%),), [图 14.2　随机效应荟萃分析的功效（每项研究中$n$=50）。颜色越深表示研究间的异质性越高。])
+#fig-block((image("../figures/ch14_ch14-0075_0_power-1.svg", width: 55%),), [图 14.2　随机效应荟萃分析的功效（每项研究中$n$=50）。颜色越深表示研究间的异质性越高。])
 
 
 == 14.3　亚组分析 <power-subgroup>
@@ -166,8 +167,9 @@ $ σ^*_(θ) = sqrt(2× frac(σ^2_(θ), K)) $ <eq-pow8>
 
 #r-code("power.analysis.subgroup(TE1 = 0.30, TE2 = 0.66, \n                        seTE1 = 0.13, seTE2 = 0.14)")
 
-#fig-block((image("../figures/ch14_ch14-0085_0_unnamed-chunk-467-1.png", width: 55%),), [图 14.3　亚组分析功效曲线])
+#fig-block((image("../figures/ch14_ch14-0085_0_unnamed-chunk-467-1.svg", width: 55%),), [图 14.3　亚组分析功效曲线])
 
 在输出中，我们可以看到我们的假想子组检验的功效 (47%) 是不够的。输出还告诉我们，在其他条件相同的情况下，效应大小差异需要至少为 0.54 才能达到足够的功效。
 
 #align(right)[#text(fill: accent)[■]]
+]

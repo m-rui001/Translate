@@ -1,0 +1,18 @@
+error: unclosed delimiter
+   ┌─ \\?\E:\Translate\pipeline_typst\advanceddataanalysis\figures\fig_23_15.typ:13:15
+   │
+13 │ #context canvas(length: 1cm, {
+   │                ^
+
+error: unclosed delimiter
+   ┌─ \\?\E:\Translate\pipeline_typst\advanceddataanalysis\figures\fig_23_15.typ:13:29
+   │
+13 │ #context canvas(length: 1cm, {
+   │                              ^
+
+error: unclosed delimiter
+   ┌─ \\?\E:\Translate\pipeline_typst\advanceddataanalysis\figures\fig_23_15.typ:20:11
+   │
+20 │   let fl = $FLU
+   │            ^
+

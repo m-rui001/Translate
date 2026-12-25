@@ -1,0 +1,6 @@
+// 原图：code/ch13_24.png（532×33px）；人工逐行录入的 R 代码/控制台输出。
+// 页面按原图尺寸 × 0.36pt/px 还原；行距 25.0px、字号 11.2pt；RStudio 配色。
+#set page(width: 191.52pt, height: 11.88pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 11.23pt, lang: "en")
+#let tk(s, col: rgb("#003a4f")) = text(fill: col)[#raw(s)]
+#place(top + left, dx: 1.80pt, dy: -1.17pt)[#tk("mhmm_fit", col: rgb("#003a4f"))#tk("$", col: rgb("#5e5e5e"))#tk("em_results", col: rgb("#003a4f"))#tk("$", col: rgb("#5e5e5e"))#tk("best_opt_restart", col: rgb("#003a4f"))]

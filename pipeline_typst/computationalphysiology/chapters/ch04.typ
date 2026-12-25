@@ -87,50 +87,62 @@
 通过改变胎心率并在胎儿心脏中诱导三个递进缺血阶段，共生成九组 5 s 记录的仿真。为减少总计算时间，执行了一次仅母体心脏活动的仿真，用于为全部九种情况获取纯胎儿信号。
 
 #figblock("4.1", [孕妇躯干模型可视化，显示电极位置及计算得到的腹部导联。], {
-  align(center, box(width: 84%, canvas({
+  align(center, box(width: 76%, canvas({
     import draw: *
-    // 躯干轮廓
-    let torso = ((-2.2, 4.6), (-2.7, 4.2), (-2.9, 3.3), (-2.6, 2.3), (-2.2, 1.2), (-2.5, 0.1), (-2.9, -1.2), (-2.8, -3.0), (-1.9, -3.55), (0, -3.7), (1.9, -3.55), (2.8, -3.0), (2.9, -1.2), (2.5, 0.1), (2.2, 1.2), (2.6, 2.3), (2.9, 3.3), (2.7, 4.2), (2.2, 4.6), (1.0, 4.95), (0, 5.05), (-1.0, 4.95), (-2.2, 4.6))
-    line(..torso, close: true, fill: rgb("#f6e6dc"), stroke: 0.9pt + rgb("#a9846c"))
+    // 平滑的孕妇躯干轮廓
+    let torso = (
+      (0, 4.9), (1.05, 4.78), (1.9, 4.45), (2.45, 3.85),
+      (2.65, 2.8), (2.35, 1.75), (2.15, 0.75), (2.35, -0.35),
+      (2.75, -1.45), (2.7, -2.6), (2.1, -3.35), (1.0, -3.72),
+      (0, -3.85), (-1.0, -3.72), (-2.1, -3.35), (-2.7, -2.6),
+      (-2.75, -1.45), (-2.35, -0.35), (-2.15, 0.75), (-2.35, 1.75),
+      (-2.65, 2.8), (-2.45, 3.85), (-1.9, 4.45), (-1.05, 4.78)
+    )
+    catmull(..torso, close: true, fill: rgb("#f6ece5"), stroke: 0.9pt + rgb("#a98772"))
     // 母体心脏
-    circle((-1.05, 2.65), radius: 0.45, fill: rgb("#d98b8b"), stroke: 0.6pt + rgb("#8f3f3f"))
-    content((-1.05, 2.65), text(size: 5.8pt, fill: white, {[母体]}))
+    circle((-1.0, 2.7), radius: 0.4, fill: rgb("#d98b8b"), stroke: 0.7pt + rgb("#8f3f3f"))
+    content((-1.0, 2.7), text(size: 7.2pt, weight: "bold", fill: white)[母体])
     // 子宫与胎儿
-    circle((0.15, -0.55), radius: 1.55, fill: rgb("#e8d5ec").transparentize(20%), stroke: 0.7pt + rgb("#8a5f9a"))
-    content((1.05, -1.6), text(size: 6.2pt, fill: rgb("#6b4a78"), {[子宫]}))
-    circle((0.3, -0.75), radius: 0.55, fill: rgb("#e7b1a4"), stroke: 0.6pt + rgb("#9c5a4c"))
-    content((0.3, -0.75), text(size: 5.8pt, fill: white, {[胎儿]}))
-    // 电极：肢体导联（红）
-    for (x, y, lab) in ((-2.45, 3.25, "RA"), (2.45, 3.25, "LA"), (-2.45, -2.85, "RL"), (2.45, -2.85, "LL")) {
-      circle((x, y), radius: 0.18, fill: rgb("#c0392b"), stroke: 0.4pt + white)
-      content((x + (if lab == "RA" or lab == "RL" { -0.5 } else { 0.5 }), y), text(size: 6.2pt, {[#lab]}))
+    circle((0.05, -0.65), radius: (1.45, 1.55), fill: rgb("#ece0f0"), stroke: 0.8pt + rgb("#8a5f9a"))
+    content((0.05, 0.55), text(size: 7.4pt, fill: rgb("#6b4a78"))[子宫])
+    circle((0.2, -0.65), radius: 0.5, fill: rgb("#e7b1a4"), stroke: 0.7pt + rgb("#9c5a4c"))
+    content((0.2, -0.65), text(size: 7.2pt, weight: "bold", fill: white)[胎儿])
+    // 红/蓝电极配色
+    let red = rgb("#c0392b")
+    let blue = rgb("#2c6f9f")
+    let red-lab = rgb("#7b2d23")
+    let blue-lab = rgb("#1d4e73")
+    // 肢体导联
+    for (x, y, lab) in ((-2.25, 3.3, "RA"), (2.25, 3.3, "LA"), (-2.3, -2.75, "RL"), (2.3, -2.75, "LL")) {
+      circle((x, y), radius: 0.19, fill: red, stroke: 0.5pt + white)
+      let left = x < 0
+      content((x + if left { -0.34 } else { 0.34 }, y), text(size: 7.8pt, weight: "bold", fill: red-lab)[#lab], anchor: if left { "east" } else { "west" })
     }
-    // 胸导联 V1-V6（红）
-    let vx = (-1.95, -1.35, -0.75, 0.25, 0.95, 1.65)
-    let vy = (1.3, 1.45, 1.6, 1.6, 1.45, 1.3)
+    // 胸导联 V1–V6
+    let vx = (-1.9, -1.25, -0.6, 0.3, 0.95, 1.6)
+    let vy = (1.3, 1.42, 1.54, 1.54, 1.42, 1.3)
     for k in range(6) {
-      circle((vx.at(k), vy.at(k)), radius: 0.16, fill: rgb("#c0392b"), stroke: 0.4pt + white)
-      content((vx.at(k), vy.at(k) + 0.3), text(size: 5.4pt, {[V#(k + 1)]}))
+      circle((vx.at(k), vy.at(k)), radius: 0.17, fill: red, stroke: 0.5pt + white)
+      content((vx.at(k), vy.at(k) + 0.34), text(size: 7.2pt, weight: "bold", fill: red-lab)[V#(k + 1)])
     }
-    // 腹部导联（蓝）
-    for (x, y, lab) in ((-1.35, -1.3, "A41"), (0.15, -1.7, "A52"), (1.55, -1.15, "A63")) {
-      circle((x, y), radius: 0.17, fill: rgb("#2c6f9f"), stroke: 0.4pt + white)
-      content((x + (if lab == "A41" { -0.62 } else if lab == "A63" { 0.62 } else { 0 }), y - 0.38), text(size: 6.0pt, {[#lab]}))
+    // 腹部导联
+    for (x, y, lab, lx, ly, anc) in (
+      (-1.7, -1.55, "A41", -2.06, -1.55, "east"),
+      (0.1, -2.35, "A52", 0.1, -2.72, "north"),
+      (1.7, -1.55, "A63", 2.06, -1.55, "west")
+    ) {
+      circle((x, y), radius: 0.17, fill: blue, stroke: 0.5pt + white)
+      content((lx, ly), text(size: 7.2pt, weight: "bold", fill: blue-lab)[#lab], anchor: anc)
     }
     // 图例
-    rect((4.05, 2.1), (6.35, 3.7), fill: rgb("#fbf8f4"), stroke: 0.5pt + luma(170), radius: 2pt)
-    circle((4.28, 3.32), radius: 0.12, fill: rgb("#c0392b"))
-    content((5.32, 3.32), text(size: 6.2pt, {[肢体/胸导联]}))
-    circle((4.28, 2.88), radius: 0.12, fill: rgb("#2c6f9f"))
-    content((5.32, 2.88), text(size: 6.2pt, {[腹部导联]}))
-    content((5.2, 2.42), text(size: 6.0pt, {[A41、A52、A63]}))
-    content((0, -4.25), text(size: 6.8pt, fill: luma(65), {[孕妇躯干电极示意（简化重绘）：标准 12 导联 $+$ 3 个腹部导联]}))
+    rect((4.0, 2.3), (6.45, 3.8), fill: rgb("#fbf8f4"), stroke: 0.6pt + luma(165), radius: 2pt)
+    circle((4.3, 3.45), radius: 0.12, fill: red, stroke: 0.4pt + white)
+    content((4.62, 3.45), text(size: 7.6pt)[肢体/胸导联], anchor: "west")
+    circle((4.3, 2.98), radius: 0.12, fill: blue, stroke: 0.4pt + white)
+    content((4.62, 2.98), text(size: 7.6pt)[腹部导联], anchor: "west")
+    content((4.3, 2.6), text(size: 7.0pt, fill: luma(80))[A41、A52、A63], anchor: "west")
   })))
 })
-
-=== 4.2.4　ECG 信号分析
-
-由于 NI-fECG 是包含多个时间对齐来源（导联）的复杂信号，我们将无监督机器学习分析应用于降维空间，以确定是否能够区分 NI-fECG 中的健康和缺血病例。采用改编自 Jimenez-Perez 等人 [49] 工作的分析流水线，我们首先使用一个描记深度学习网络 [50] 来识别不同仿真 NI-fECG 所有导联中的 QRS 波群、T 波和 ST 段。其次，对数据集应用 MKL 生成降维空间。最后，我们进行聚类分析，对每个聚类进行表征，以确定该方法的判别能力。
 
 ==== 4.2.4.1　信号描记
 
@@ -150,9 +162,9 @@
 
 从每次仿真构建 15 导联 ECG，包含标准 12 导联 ECG 数据以及 3 个额外腹部导联：A41、A52 和 A63（图 4.2）。通过从每个导联中减去已知的母体贡献，构建理想 NI-fECG。然而，我们模型的实际原始信号中来自母体心脏的贡献远多于胎儿心脏，甚至掩盖了 ST 段和 T 波的显著变化。应用一种简单的线性方法抑制母体心脏信号，使得 NI-fECG 信号中的缺血变化能够被可视化，尽管该方法仍未能重现理想信号（图 4.3）。
 
-#figimg("4.2", [健康胎儿（心率 $130$ bpm）的 15 导联仿真心电图。注意，即使对腹部导联 A41、A52 和 A63，胎儿成分也受到母体心跳的强烈掩盖。箭头指示每次胎儿心跳的开始。], "figures/ch4_fig4_2.png", width: 96%)
+#figimg("4.2", [健康胎儿（心率 $130$ bpm）的 15 导联仿真心电图。注意，即使对腹部导联 A41、A52 和 A63，胎儿成分也受到母体心跳的强烈掩盖。箭头指示每次胎儿心跳的开始。], "figures/ch4_fig4_2.svg", width: 96%)
 
-#figimg("4.3", [健康、中度缺血和重度缺血胎儿心跳示例（$130$ bpm）。母体心跳分别通过理想方式（左）和简单线性抑制技术（右）去除。箭头指示每次胎儿心跳的开始。], "figures/ch4_fig4_3.png", width: 96%)
+#figimg("4.3", [健康、中度缺血和重度缺血胎儿心跳示例（$130$ bpm）。母体心跳分别通过理想方式（左）和简单线性抑制技术（右）去除。箭头指示每次胎儿心跳的开始。], "figures/ch4_fig4_3.svg", width: 96%)
 
 === 4.3.2　信号分析
 
@@ -162,8 +174,8 @@
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch4_fig4_4_left.png", sub: [左：理想分离的 NI-fECG。]),
-    panel("figures/ch4_fig4_4_right.png", sub: [右：含母体与胎儿活动的原始 NI-fECG。]),
+    panel("figures/ch4_fig4_4_left.svg", sub: [左：理想分离的 NI-fECG。]),
+    panel("figures/ch4_fig4_4_right.svg", sub: [右：含母体与胎儿活动的原始 NI-fECG。]),
   )
 })
 
@@ -177,8 +189,8 @@
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch4_fig4_5_left.png", sub: [左：仅胎儿心脏活动的理想腹部 ECG（4 个聚类）。]),
-    panel("figures/ch4_fig4_5_right.png", sub: [右：母体抑制后的原始腹部 ECG（3 个聚类）。]),
+    panel("figures/ch4_fig4_5_left.svg", sub: [左：仅胎儿心脏活动的理想腹部 ECG（4 个聚类）。]),
+    panel("figures/ch4_fig4_5_right.svg", sub: [右：母体抑制后的原始腹部 ECG（3 个聚类）。]),
   )
 })
 
@@ -186,8 +198,8 @@
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch4_fig4_6_left.png", sub: [左：仅胎儿心脏活动。]),
-    panel("figures/ch4_fig4_6_right.png", sub: [右：应用母体抑制方法后。]),
+    panel("figures/ch4_fig4_6_left.svg", sub: [左：仅胎儿心脏活动。]),
+    panel("figures/ch4_fig4_6_right.svg", sub: [右：应用母体抑制方法后。]),
   )
 })
 

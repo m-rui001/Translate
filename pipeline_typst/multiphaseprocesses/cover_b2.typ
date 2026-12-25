@@ -3,6 +3,7 @@
 #let b2cover-page() = b2cover((
   layout: "dark",
   motif: "molecule",
+  motif-y: 12.0cm,
   title-font: "sans",
   panel: rgb("#172b3a"),
   panel2: rgb("#234056"),

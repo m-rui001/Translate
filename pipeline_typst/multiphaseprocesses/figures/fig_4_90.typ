@@ -135,8 +135,8 @@
   }
 
   // ---------------- 顶部“Start Reaction”标注 ----------------
-  draw.content(P(207, 30), text(fill: c-ink, size: 11pt)[Start], anchor: "center")
-  draw.content(P(208, 56), text(fill: c-ink, size: 11pt)[Reaction], anchor: "center")
+  draw.content(P(207, 30), text(fill: c-ink, size: 11pt)[启动], anchor: "center")
+  draw.content(P(208, 56), text(fill: c-ink, size: 11pt)[反应], anchor: "center")
   draw.line(P(205, 68), P(205, 80), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   draw.line(P(201, 74), P(205, 80), P(209, 74), stroke: stroke(paint: c-ink, thickness: 0.9pt))
 
@@ -215,5 +215,5 @@
   draw.content(P(466, 41), s-label[TDC], anchor: "center")
   // 红色菱形 + S^{n/iso}
   diamond(501, 41, 8.5, 11.0, c-red)
-  draw.content(P(539, 41), s-label[n/iso], anchor: "center")
+  draw.content(P(539, 41), s-label[正/异], anchor: "center")
 })

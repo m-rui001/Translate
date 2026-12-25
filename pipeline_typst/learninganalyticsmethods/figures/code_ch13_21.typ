@@ -1,0 +1,15 @@
+// 原图：code/ch13_21.png（804×333px）；人工逐行录入的 R 代码/控制台输出。
+// 页面按原图尺寸 × 0.36pt/px 还原；行距 33.0px、字号 11.1pt；RStudio 配色。
+#set page(width: 289.44pt, height: 119.88pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 11.09pt, lang: "en")
+#let tk(s, col: rgb("#003a4f")) = text(fill: col)[#raw(s)]
+#place(top + left, dx: 2.16pt, dy: -1.14pt)[#tk("ssp_k <- ", col: rgb("#003a4f"))#tk("list", col: rgb("#4658ab"))#tk("()", col: rgb("#003a4f"))]
+#place(top + left, dx: 2.16pt, dy: 10.74pt)[#tk("for", col: rgb("#4658ab"))#tk("(k in ", col: rgb("#003a4f"))#tk("1", col: rgb("#cc0000"))#tk(":", col: rgb("#003a4f"))#tk("6", col: rgb("#cc0000"))#tk(") {", col: rgb("#003a4f"))]
+#place(top + left, dx: 12.60pt, dy: 22.62pt)[#tk("ssp_k[[k]] <- ", col: rgb("#003a4f"))#tk("ssp", col: rgb("#4658ab"))#tk("(", col: rgb("#003a4f"))#tk("list", col: rgb("#4658ab"))#tk("(eng_seq[Cuts ", col: rgb("#003a4f"))#tk("==", col: rgb("#5e5e5e"))#tk(" k,],", col: rgb("#003a4f"))]
+#place(top + left, dx: 132.84pt, dy: 34.50pt)[#tk("ach_seq[Cuts ", col: rgb("#003a4f"))#tk("==", col: rgb("#5e5e5e"))#tk(" k,]),", col: rgb("#003a4f"))]
+#place(top + left, dx: 106.56pt, dy: 46.38pt)[#tk("type", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("\"d\"", col: rgb("#20784d"))#tk(", ", col: rgb("#003a4f"))#tk("border", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("NA", col: rgb("#8f5803"))#tk(",", col: rgb("#003a4f"))]
+#place(top + left, dx: 106.56pt, dy: 58.26pt)[#tk("with.legend", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("FALSE", col: rgb("#8f5803"))#tk(",", col: rgb("#003a4f"))]
+#place(top + left, dx: 106.56pt, dy: 70.14pt)[#tk("title", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("levels", col: rgb("#4658ab"))#tk("(Groups)[k])", col: rgb("#003a4f"))]
+#place(top + left, dx: 2.16pt, dy: 82.02pt)[#tk("}", col: rgb("#003a4f"))]
+#place(top + left, dx: 1.80pt, dy: 93.90pt)[#tk("gridplot", col: rgb("#4658ab"))#tk("(ssp_k, ", col: rgb("#003a4f"))#tk("ncol", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("3", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("byrow", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("TRUE", col: rgb("#8f5803"))#tk(",", col: rgb("#003a4f"))]
+#place(top + left, dx: 48.96pt, dy: 105.78pt)[#tk("row.prop", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("c", col: rgb("#4658ab"))#tk("(", col: rgb("#003a4f"))#tk("0.4", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("0.4", col: rgb("#cc0000"))#tk(", ", col: rgb("#003a4f"))#tk("0.2", col: rgb("#cc0000"))#tk("), ", col: rgb("#003a4f"))#tk("cex.legend", col: rgb("#667320"))#tk(" ", col: rgb("#003a4f"))#tk("=", col: rgb("#5e5e5e"))#tk(" ", col: rgb("#003a4f"))#tk("0.8", col: rgb("#cc0000"))#tk(")", col: rgb("#003a4f"))]

@@ -15,7 +15,7 @@
 // 画布尺寸按原图比例：509 : 82，宽 14 cm
 #let u = 14 / 509
 #set page(width: 14cm, height: 82 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 3.21pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -86,8 +86,8 @@
   draw.line(P(0, bar-y0), P(509, bar-y0), stroke: stroke(paint: rgb("#CCCCCD"), thickness: L(1.5)))
 
   // --- 4. 顶部两个反应名称 ---
-  draw.content(P(15, 22), anchor: "west", text(size: L(20), fill: c-ink)[Isomerization])
-  draw.content(P(342, 23), anchor: "west", text(size: L(20), fill: c-ink)[Hydroformylation])
+  draw.content(P(15, 22), anchor: "west", text(size: L(20), fill: c-ink)[异构化])
+  draw.content(P(342, 23), anchor: "west", text(size: L(20), fill: c-ink)[加氢甲酰化])
 
   // --- 5. 红色块内文字 ---
   // 齐聚物链长条件 n+m=6

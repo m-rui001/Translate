@@ -132,9 +132,9 @@
     // 图例
     legend-box(172, 77, 299, 125)
     leg-line(183, 213, 93, stroke(paint: c-ink, thickness: 1.3pt))
-    draw.content(P(222, 93), text(size: 8.5pt, fill: c-ink)[1-decene], anchor: "west")
+    draw.content(P(222, 93), text(size: 8.5pt, fill: c-ink)[1-癸烯], anchor: "west")
     leg-line(183, 213, 112, stroke(paint: c-red, thickness: 1.3pt))
-    draw.content(P(222, 112), text(size: 8.5pt, fill: c-ink)[iso-decenes], anchor: "west")
+    draw.content(P(222, 112), text(size: 8.5pt, fill: c-ink)[异癸烯], anchor: "west")
   }
 
   // ===================================================================
@@ -161,9 +161,9 @@
     poly(b_black, stroke(paint: c-ink, thickness: 1.4pt))
     legend-box(508, 77, 636, 125)
     leg-line(519, 549, 93, stroke(paint: c-ink, thickness: 1.3pt))
-    draw.content(P(558, 93), text(size: 8.5pt, fill: c-ink)[1-decene], anchor: "west")
+    draw.content(P(558, 93), text(size: 8.5pt, fill: c-ink)[1-癸烯], anchor: "west")
     leg-line(519, 549, 112, stroke(paint: c-red, thickness: 1.3pt))
-    draw.content(P(558, 112), text(size: 8.5pt, fill: c-ink)[iso-decenes], anchor: "west")
+    draw.content(P(558, 112), text(size: 8.5pt, fill: c-ink)[异癸烯], anchor: "west")
   }
 
   // ===================================================================
@@ -344,9 +344,9 @@
   {
     // 图例
     draw.rect(P(168, 786), P(252, 810), fill: c-ink, stroke: none)
-    draw.content(P(265, 798), text(size: 9.5pt, fill: c-ink)[sensitive], anchor: "west")
+    draw.content(P(265, 798), text(size: 9.5pt, fill: c-ink)[灵敏的], anchor: "west")
     draw.rect(P(168, 828), P(252, 852), fill: white, stroke: stroke(paint: c-ink, thickness: 1.1pt))
-    draw.content(P(265, 840), text(size: 9.5pt, fill: c-ink)[insensitive], anchor: "west")
+    draw.content(P(265, 840), text(size: 9.5pt, fill: c-ink)[不敏感的], anchor: "west")
 
     // 坐标轴：上边线 y=870，左右竖线，底端短刻度
     draw.line(P(161, 870), P(398, 870), stroke: lw-axis)
@@ -409,7 +409,7 @@
     for t in (0, 30, 60, 90) {
       draw.content(P(161 + t / 90 * 237, 1126), text(size: 9.5pt, fill: c-ink, str(t)), anchor: "center")
     }
-    draw.content(P(280, 1154), text(size: 10pt, fill: c-ink)[Time / min], anchor: "center")
+    draw.content(P(280, 1154), text(size: 10pt, fill: c-ink)[时间/分钟], anchor: "center")
   }
 
   // ===================================================================
@@ -427,16 +427,16 @@
   // y 轴标题（旋转 90°）
   draw.content(P(27, 182), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[Concentration / mol L#super[-1]]), anchor: "center")
   draw.content(P(363, 182), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[Concentration / mol L#super[-1]]), anchor: "center")
-  draw.content(P(27, 540), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[Norm. sensitivity / -]), anchor: "center")
-  draw.content(P(363, 540), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[Norm. sensitivity / -]), anchor: "center")
-  draw.content(P(711, 182), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[Condition number $kappa_j$ / -]), anchor: "center")
-  draw.content(P(711, 540), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[Rank(FIM) / -]), anchor: "center")
+  draw.content(P(27, 540), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[归一化灵敏度 / -]), anchor: "center")
+  draw.content(P(363, 540), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[归一化灵敏度 / -]), anchor: "center")
+  draw.content(P(711, 182), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[条件数 $kappa_j$ / -]), anchor: "center")
+  draw.content(P(711, 540), rotate(90deg, reflow: true, text(size: 10pt, fill: c-ink)[秩(FIM) / -]), anchor: "center")
 
   // x 轴标题
-  draw.content(P(190, 366), text(size: 10pt, fill: c-ink)[Time / min], anchor: "center")
-  draw.content(P(526, 366), text(size: 10pt, fill: c-ink)[Time / min], anchor: "center")
-  draw.content(P(190, 720), text(size: 10pt, fill: c-ink)[Time / min], anchor: "center")
-  draw.content(P(526, 720), text(size: 10pt, fill: c-ink)[Time / min], anchor: "center")
-  draw.content(P(872, 366), text(size: 10pt, fill: c-ink)[Time / min], anchor: "center")
-  draw.content(P(872, 719), text(size: 10pt, fill: c-ink)[Time / min], anchor: "center")
+  draw.content(P(190, 366), text(size: 10pt, fill: c-ink)[时间/分钟], anchor: "center")
+  draw.content(P(526, 366), text(size: 10pt, fill: c-ink)[时间/分钟], anchor: "center")
+  draw.content(P(190, 720), text(size: 10pt, fill: c-ink)[时间/分钟], anchor: "center")
+  draw.content(P(526, 720), text(size: 10pt, fill: c-ink)[时间/分钟], anchor: "center")
+  draw.content(P(872, 366), text(size: 10pt, fill: c-ink)[时间/分钟], anchor: "center")
+  draw.content(P(872, 719), text(size: 10pt, fill: c-ink)[时间/分钟], anchor: "center")
 })

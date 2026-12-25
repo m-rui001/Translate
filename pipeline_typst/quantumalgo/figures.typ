@@ -447,7 +447,7 @@
     let x = w * i / N
     line((x, 0), (x, 0))
     circle((x, 0), radius: 0.05, fill: luma(20), stroke: none)
-    content((x, -0.45), text(size: 6pt, if i == 0 { [入口] } else if i == N { [出口] } else if i == 1 { [col 0] } else if i == 2 { [col 1] } else if i == N - 2 { [col 2n] } else if i == N - 1 { [col 2n+1] } else { [$dots$] }), anchor: "center")
+    content((x, -0.45), text(size: 6pt, if i == 0 { [入口] } else if i == N { [出口] } else if i == 1 { [列 0] } else if i == 2 { [列 1] } else if i == N - 2 { [列 2n] } else if i == N - 1 { [列 2n+1] } else { [$dots$] }), anchor: "center")
     if i < N {
       line((x + 0.05, 0), (w * (i + 1) / N - 0.05, 0), stroke: (paint: luma(90), thickness: 0.45pt))
       if i in (1, 2, N - 2) {

@@ -16,7 +16,7 @@
 // 画布：原图比例 692 : 557，宽 13.5 cm
 #let u = 13.5 / 692
 #set page(width: 13.5cm, height: 557 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.64pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -39,7 +39,7 @@
 #let Xp(p) = X0 + p / 1.5 * (X1 - X0)
 
 // 文字（居中/任意锚点，可旋转）
-#let txt(x, y, body, size: 12.5pt, anchor: "center", rot: 0deg) = {
+#let txt(x, y, body, size: 7.05pt, anchor: "center", rot: 0deg) = {
   let t = box(text(size: size, fill: c-ink, body))
   if rot == 0deg {
     draw.content(P(x, y), t, anchor: anchor)
@@ -88,7 +88,7 @@
     let major = calc.rem(i, 5) == 0
     draw.line(P(X0, y), P(X0 + if major { 10 } else { 5 }, y), stroke: tick-stroke)
     if major {
-      txt(X0 - 12, y, str(int(v)), size: 12.5pt, anchor: "east")
+      txt(X0 - 12, y, str(int(v)), size: 7.05pt, anchor: "east")
     }
   }
 
@@ -99,22 +99,22 @@
     let major = calc.rem(i, 5) == 0
     draw.line(P(x, Y1), P(x, Y1 - if major { 10 } else { 5 }), stroke: tick-stroke)
   }
-  txt(112, 496, [0.0%], size: 12.5pt)
-  txt(293, 496, [0.5%], size: 12.5pt)
-  txt(474, 496, [1.0%], size: 12.5pt)
-  txt(654, 496, [1.5%], size: 12.5pt)
+  txt(112, 496, [0.0%], size: 7.05pt)
+  txt(293, 496, [0.5%], size: 7.05pt)
+  txt(474, 496, [1.0%], size: 7.05pt)
+  txt(654, 496, [1.5%], size: 7.05pt)
 
   // 上横轴：0.00 – 0.25 的 6 个主刻度（向内）
   let top-ticks = ((102, "0.00", 123), (207, "0.05", 213), (311, "0.10", 316), (416, "0.15", 418), (519, "0.20", 525), (625, "0.25", 630))
   for (x, s, lx) in top-ticks {
     draw.line(P(x, Y0), P(x, Y0 + 10), stroke: tick-stroke)
-    txt(lx, 67, text(s), size: 12.5pt)
+    txt(lx, 67, text(s), size: 7.05pt)
   }
 
   // 轴标题
-  txt(370, 29, [surface concentration Γ [g m#super[-2]]], size: 13pt)
-  txt(368, 534, [particle mass fraction w [wt%]], size: 13pt)
-  txt(39, 278, [mass flow rate N#super[̇] [10#super[-5] mol s#super[-1]]], size: 13pt, rot: -90deg)
+  txt(370, 29, [surface concentration Γ [g m#super[-2]]], size: 7.33pt)
+  txt(368, 534, [particle mass fraction w [重量%]], size: 7.33pt)
+  txt(39, 278, [mass flow rate N#super[̇] [10#super[-5] mol s#super[-1]]], size: 7.33pt, rot: -90deg)
 
   // ===================================================================
   // 三、数据点（黑色菱形），坐标由原图量取
@@ -137,12 +137,12 @@
       stroke: stroke(paint: c-ink, thickness: 1.3pt),
     )
     // 各行左对齐于 x = 193
-    txt(193, 252, [1-dodecene, water], size: 13pt, anchor: "west")
-    txt(193, 282, [HDK H20], size: 13pt, anchor: "west")
-    txt(193, 316, [N#sub[BZCl]/N#sub[NaOH] ≈ 0.1], size: 13pt, anchor: "west")
-    txt(193, 343, [φ= 3.75vol%], size: 13pt, anchor: "west")
-    txt(193, 374, [n = 700 min#super[-1]], size: 13pt, anchor: "west")
-    txt(193, 405, [T = 293 K], size: 13pt, anchor: "west")
-    txt(193, 436, [Conversion= 50%], size: 13pt, anchor: "west")
+    txt(193, 252, [1-十二烯、水], size: 7.33pt, anchor: "west")
+    txt(193, 282, [HDK H20], size: 7.33pt, anchor: "west")
+    txt(193, 316, [N#sub[BZCl]/N#sub[NaOH] ≈ 0.1], size: 7.33pt, anchor: "west")
+    txt(193, 343, [φ= 3.75vol%], size: 7.33pt, anchor: "west")
+    txt(193, 374, [n = 700 min#super[-1]], size: 7.33pt, anchor: "west")
+    txt(193, 405, [T = 293 K], size: 7.33pt, anchor: "west")
+    txt(193, 436, [转化率 = 50%], size: 7.33pt, anchor: "west")
   }
 })

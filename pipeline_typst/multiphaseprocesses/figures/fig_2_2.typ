@@ -14,7 +14,7 @@
 // 画布：按原图 688:332 比例，宽 18 cm
 #let u = 18 / 688
 #set page(width: 18cm, height: 332 * u * 1cm, margin: 0pt, background: rect(width: 100%, height: 100%, fill: white))
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 4.83pt, lang: "zh", region: "cn")
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -44,13 +44,13 @@
 // ---------------------------------------------------------------------
 // 通用搅拌釜几何参数（以釜中心 x = cx 定位）
 // ---------------------------------------------------------------------
-#let half-w   = 65   // 釜体内半宽（cx-65 ~ cx+65）
-#let dome-top = 88    // 拱顶顶点 y
-#let side-top = 130   // 直壁与拱顶的连接处 y
-#let side-bot = 235   // 直壁下端 y（以下为半椭圆釜底）
-#let bot-ry   = 30    // 釜底半椭圆垂直半径 → 釜底最低点 y = 265
-#let jacket-w = 9     // 夹套厚度（px）
-#let jacket-y = 176   // 夹套上端 y
+#let half-w   = 68   // 釜体内半宽（原图左右壁 x≈22/158、527/664 → 半宽约 68）
+#let dome-top = 82    // 拱顶顶点 y（原图约 80）
+#let side-top = 122   // 直壁与拱顶的连接处 y
+#let side-bot = 232   // 直壁下端 y（以下为半椭圆釜底）
+#let bot-ry   = 39    // 釜底半椭圆垂直半径 → 釜底最低点 y = 271（原图约 272）
+#let jacket-w = 10    // 夹套厚度（px，原图带内宽约 10 px）
+#let jacket-y = 178   // 夹套上端 y（原图约 178）
 
 // 釜体轮廓：拱顶半椭圆 + 半椭圆釜底
 #let tank-body(cx) = {
@@ -69,20 +69,30 @@
   )
 }
 
-// 夹套：外轮廓（比釜体大一圈，仅包住下部）+ 内部点状纹理
+// 夹套：彩色实心环带 + 黑色外轮廓 + 带内浅色点状纹理（原图左右两釜的夹套均如此）
 #let jacket(cx, col) = {
   let hw = half-w + jacket-w
   let ry = bot-ry + jacket-w
-  let jstroke = stroke(paint: col, thickness: 2.4pt)
-  // 夹套两侧壁
-  draw.line(P(cx - hw, jacket-y), P(cx - hw, side-bot), stroke: jstroke)
-  draw.line(P(cx + hw, jacket-y), P(cx + hw, side-bot), stroke: jstroke)
-  // 夹套底部半椭圆
+  let jstroke = stroke(paint: c-ink, thickness: 2.2pt)
+  // 1) 环带填充：外轮廓多边形（含顶部横边），再把釜体内部涂白
+  let outer = ((cx - hw, jacket-y),) + arc-pts(cx, side-bot, hw, ry, 180, 360) + ((cx + hw, jacket-y),)
+  draw.line(..to-pts(outer), close: true, fill: col, stroke: none)
+  let inner = ((cx - half-w, jacket-y),) + arc-pts(cx, side-bot, half-w, bot-ry, 180, 360) + ((cx + half-w, jacket-y),)
+  draw.line(..to-pts(inner), close: true, fill: white, stroke: none)
+  // 2) 黑色外轮廓：两条侧壁 + 底部半椭圆 + 顶部左右短封口
   draw.line(
-    ..to-pts(arc-pts(cx, side-bot, hw, ry, 180, 360)),
-    stroke: jstroke, fill: none,
+    P(cx - hw, jacket-y), P(cx - hw, side-bot),
+    stroke: stroke(paint: c-ink, thickness: 2.2pt),
   )
-  // 底部弧上的点状纹理（夹套内介质）
+  draw.line(
+    P(cx + hw, jacket-y), P(cx + hw, side-bot),
+    stroke: stroke(paint: c-ink, thickness: 2.2pt),
+  )
+  draw.line(..to-pts(arc-pts(cx, side-bot, hw, ry, 180, 360)), stroke: jstroke, fill: none)
+  draw.line(P(cx - hw, jacket-y), P(cx - half-w, jacket-y), stroke: jstroke)
+  draw.line(P(cx + hw, jacket-y), P(cx + half-w, jacket-y), stroke: jstroke)
+  // 3) 带内浅色点状纹理（原图为夹套介质点充填）
+  let dot-col = if col == c-blue { rgb("#BFE9F7") } else { rgb("#F9B9BD") }
   let rx = hw - jacket-w / 2
   let ryy = ry - jacket-w / 2
   let n = 56
@@ -90,13 +100,12 @@
     let ang = (180 + (i / (n - 1)) * 180) * 1deg
     let px = cx + rx * calc.cos(ang)
     let py = side-bot - ryy * calc.sin(ang)
-    draw.circle(P(px, py), radius: 1.15 * u, fill: col, stroke: none)
+    draw.circle(P(px, py), radius: 1.3 * u, fill: dot-col, stroke: none)
   }
-  // 两侧壁上的点状纹理（密排，模拟原图夹套内的点充填）
   for k in range(9) {
-    let py = jacket-y + 6 + k * 6
-    draw.circle(P(cx - hw + jacket-w / 2, py), radius: 1.15 * u, fill: col, stroke: none)
-    draw.circle(P(cx + hw - jacket-w / 2, py), radius: 1.15 * u, fill: col, stroke: none)
+    let py = jacket-y + 5 + k * 6
+    draw.circle(P(cx - hw + jacket-w / 2, py), radius: 1.3 * u, fill: dot-col, stroke: none)
+    draw.circle(P(cx + hw - jacket-w / 2, py), radius: 1.3 * u, fill: dot-col, stroke: none)
   }
 }
 
@@ -143,8 +152,8 @@
   tank-body(cxL)
   agitator(cxL)
   level-mark(cxL, 169)
-  // 温度标签 T0
-  draw.content(P(cxL, 297), box(inset: 0pt, text(weight: "bold", size: 15pt, fill: c-ink, [T#sub[0]])))
+  // 温度标签 T0（原图中心 y≈304）
+  draw.content(P(91, 304), box(inset: 0pt, text(weight: "bold", size: 8.05pt, fill: c-ink, [T#sub[0]])))
 
   // -------------------------------------------------------------------
   // 中段：温度开关符号
@@ -172,17 +181,18 @@
     )
   }
   // 中文标注“温度开关”
-  draw.content(P(252, 220), box(inset: 0pt, text(weight: "bold", size: 15pt, fill: c-ink, [温度开关])))
+  draw.content(P(252, 220), box(inset: 0pt, text(weight: "bold", size: 8.05pt, fill: c-ink, [温度开关])))
 
   // -------------------------------------------------------------------
   // 右侧釜：T1 > T0，加热后均一绿色单相，红色热夹套
   // -------------------------------------------------------------------
-  let cxR = 587
-  liquid(cxR, 177, c-green) // 绿色单相自 y=177 至釜底（液面与左釜齐平）
+  let cxR = 595
+  // 夹套先画（内含白色内腔），再画绿色液相，避免被夹套填充覆盖
   jacket(cxR, c-red)
+  liquid(cxR, 177, c-green) // 绿色单相自 y=177 至釜底（液面与左釜齐平）
   tank-body(cxR)
   agitator(cxR)
   level-mark(cxR, 169)
-  // 温度标签 T1>T0
-  draw.content(P(cxR, 292), box(inset: 0pt, text(weight: "bold", size: 15pt, fill: c-ink, [T#sub[1]>T#sub[0]])))
+  // 温度标签 T1>T0（原图中心 x≈601、y≈304）
+  draw.content(P(601, 304), box(inset: 0pt, text(weight: "bold", size: 8.05pt, fill: c-ink, [T#sub[1]>T#sub[0]])))
 })

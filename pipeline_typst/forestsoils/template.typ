@@ -217,15 +217,14 @@
   #body
 ]
 
-#let ref-entry(body) = block(above: 0.12em, below: 0.12em, width: 100%)[
-  #set par(first-line-indent: 0pt, hanging-indent: 1.25em, leading: 0.70em, spacing: 0.35em, justify: true)
+#let ref-entry(body) = block(above: 1.0em, below: 0.9em, width: 100%)[
   #set text(size: 8.9pt)
-  #body
+  #par(first-line-indent: (amount: 1.25em, all: false), hanging-indent: 1.25em, leading: 0.82em, spacing: 0.35em, justify: true)[#body]
 ]
 
 #let chapter-title(title) = heading(level: 1, outlined: true, bookmarked: true)[#title]
 
-#let li(body) = block(above: 0.16em, below: 0.16em, width: 100%)[
+#let li(body) = block(above: 0.5em, below: 0.5em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.82em, spacing: 0.55em)
   #grid(columns: (1.1em, 1fr), column-gutter: 0.25em, align: (left + top, left + top), [#h(0.12em)•], [#body])
 ]
@@ -268,15 +267,15 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.58em)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.98em, below: 0.45em)[
+  show heading.where(level: 3): it => block(above: 0.98em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.38em)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.7pt, fill: accent2, it)
   ]

@@ -39,7 +39,7 @@
 ]
 
 #ex("9.3")[
-  在例 9.1 中，输入空间与输出空间都由 $M = N = {A in RR^(2 times 2) mid det(A) != 0}$ 给出。计算问题是矩阵求逆，所以相关函数为 $phi (A) = A^(-1)$。 ⋄
+  在例 9.1 中，输入空间与输出空间都由 $M = N = {A in RR^(2 times 2) divides det(A) != 0}$ 给出。计算问题是矩阵求逆，所以相关函数为 $phi (A) = A^(-1)$。 ⋄
 ]
 
 设 $(M, d_M)$ 与 $(N, d_N)$ 是度量空间。下述定义归功于 Rice [152]。
@@ -67,11 +67,11 @@
 
   在数值分析中，相对误差比绝对误差更重要，因为浮点运算引入相对误差（例如见 [89] 或 [173, 第 91 页]）。现代体系结构针对浮点数计算作了优化。浮点数系统 $cal(F)$ 是实数 $RR$ 的子集，由四个整数 $beta, t, e_min, e_max$ 指定，其中 $beta$ 称为*基数*，$t$ 称为*精度*，$[e_min, e_max]$ 称为*指数范围*。于是
 
-  #dmath[$ cal(F) := { plus.minus beta^e sum_(i=1)^t d_i beta^(-i) mid 0 <= d_i <= beta - 1, e_min <= e <= e_max }. $]
+  #dmath[$ cal(F) := { plus.minus beta^e sum_(i=1)^t d_i beta^(-i) divides 0 <= d_i <= beta - 1, e_min <= e <= e_max }. $]
 
   量 $u = 1/2 beta^(1-t)$ 称为 $cal(F)$ 的*相对精度*。
 
-  $cal(F)$ 的范围是集合 $cal(G) := {x in RR mid beta^(e_min - 1) <= abs(x) <= beta^(e_max) (1 - beta^(-1))}$。注意 $cal(F) subset cal(G)$。考虑舍入函数 $op("fl") : RR -> cal(F)$、$x |-> argmin_(y in cal(F)) abs(x - y)$。可以证明，每个 $x in cal(G)$ 对某个满足 $abs(delta) <= u$ 的 $delta$ 有 $op("fl")(x) = x(1 + delta) in cal(F)$。这是关键性质。它告诉我们，$cal(G)$ 中每个数都可以由 $cal(F)$ 中一个数按相对精度 $u$ 逼近。也就是说，下述不等式成立：
+  $cal(F)$ 的范围是集合 $cal(G) := {x in RR divides beta^(e_min - 1) <= abs(x) <= beta^(e_max) (1 - beta^(-1))}$。注意 $cal(F) subset cal(G)$。考虑舍入函数 $op("fl") : RR -> cal(F)$、$x |-> argmin_(y in cal(F)) abs(x - y)$。可以证明，每个 $x in cal(G)$ 对某个满足 $abs(delta) <= u$ 的 $delta$ 有 $op("fl")(x) = x(1 + delta) in cal(F)$。这是关键性质。它告诉我们，$cal(G)$ 中每个数都可以由 $cal(F)$ 中一个数按相对精度 $u$ 逼近。也就是说，下述不等式成立：
 
   #eqn("9.1")[$ op("RelError")(x, op("fl")(x)) = norm(delta) <= u quad "对所有" x in cal(G). $]
 
@@ -152,7 +152,7 @@
 
 #dmath[$ op("inv") : cal(D) -> cal(D), quad A |-> A^(-1), $]
 
-其中 $cal(D) = {A in RR^(n times n) mid det(A) != 0}$。我们将证明矩阵求逆条件数的下述刻画。对任意 $A in cal(D)$，最小奇异值 $sigma_n$ 是正实数。
+其中 $cal(D) = {A in RR^(n times n) divides det(A) != 0}$。我们将证明矩阵求逆条件数的下述刻画。对任意 $A in cal(D)$，最小奇异值 $sigma_n$ 是正实数。
 
 #thm("9.9")[
   矩阵求逆在 $A in cal(D)$ 处的条件数为
@@ -175,7 +175,7 @@
 
   #dmath[$ max_(norm(R) = 1) norm(A^(-1) R A^(-1))^2 = max_(norm(R) = 1) norm(D^(-1) R D^(-1))^2 = max_(sum_(i, j) r_(i, j)^2 = 1) sum_(i, j) r_(i, j)^2/(sigma_i^2 sigma_j^2). $]
 
-  当 $r_(n,n) = 1$ 且所有其他 $r_(i,j)$ 为零时，最后一项取最大值。我们得出 $kappa [op("inv")](A) = max_(norm(R)=1) norm(D_A op("inv")(R)) = sigma_n^-2 = norm(A^(-1))_op^2$。 ∎
+  当 $r_(n,n) = 1$ 且所有其他 $r_(i,j)$ 为零时，最后一项取最大值。我们得出 $kappa [op("inv")](A) = max_(norm(R)=1) norm(D_A op("inv")(R)) = sigma_n^-2 = norm(A^(-1))_op^2$。 
 ]
 
 #ex("9.10")[
@@ -184,7 +184,7 @@
 
 Eckart–Young 定理（定理 2.9）给出定理 9.9 中 Turing 条件数 $kappa [op("inv")](A)$ 的度量解释。方阵 $A$ 的最小奇异值 $sigma_n$ 等于 $A$ 到奇异矩阵簇的欧几里得距离。该簇是由行列式定义的超曲面：
 
-#dmath[$ Sigma := {A in RR^(n times n) mid det(A) = 0}. $]
+#dmath[$ Sigma := {A in RR^(n times n) divides det(A) = 0}. $]
 
 Turing 条件数是 $A$ 到超曲面 $Sigma$ 距离平方的倒数：
 
@@ -219,14 +219,14 @@ g = sub((gens O)_0_0, QQ[a_0..a_3, b_0..b_3][eps])")
   图 9.1 显示 $g(a, epsilon)$ 在水平 $epsilon = 0.5$ 及仿射片 $a_0 = 1$ 中的零点集。我们注意到，若 $op("dist")(A, Sigma) = epsilon · norm(A)$，则 $epsilon = sin alpha$，其中 $alpha$ 是直线 $RR · A$ 与某条满足 $B in Sigma$ 的直线 $RR · B$ 之间的最小夹角。此时 $epsilon^(-1)$ 也称为*锥条件数*（见 [35, 第 20、21 章]）。 ⋄
 ]
 
-#fig("9.1", [图中显示行列式超曲面 $Sigma = {det(A) = 0} subset RR^(2 times 2)$（中间的红蓝曲面）以及由 $op("dist")(A, Sigma) = epsilon · norm(A)$（$epsilon = 0.5$）定义的超曲面（外侧两片绿黄曲面的并）。图绘制在 $A$ 的左上元素固定为一的仿射片中。], image("../figures/fig-9-1.png", width: 56%))
+#fig("9.1", [图中显示行列式超曲面 $Sigma = {det(A) = 0} subset RR^(2 times 2)$（中间的红蓝曲面）以及由 $op("dist")(A, Sigma) = epsilon · norm(A)$（$epsilon = 0.5$）定义的超曲面（外侧两片绿黄曲面的并）。图绘制在 $A$ 的左上元素固定为一的仿射片中。], image("../figures/fig-9-1.svg", width: 56%))
 
-在本节余下部分，我们给出 Eckart–Young 定理的证明。为此回到矩形矩阵，记 $X_r := {A in RR^(m times n) mid op("rank")(A) <= r}$ 为秩至多为 $r$ 的实矩阵簇。回忆 $op("Sing")(X_r) = X_(r-1)$。首先计算 $X_r$ 在光滑点处的法空间。引理 9.12 可视为例 2.22 的变体，但以更接地气的方式呈现。
+在本节余下部分，我们给出 Eckart–Young 定理的证明。为此回到矩形矩阵，记 $X_r := {A in RR^(m times n) divides op("rank")(A) <= r}$ 为秩至多为 $r$ 的实矩阵簇。回忆 $op("Sing")(X_r) = X_(r-1)$。首先计算 $X_r$ 在光滑点处的法空间。引理 9.12 可视为例 2.22 的变体，但以更接地气的方式呈现。
 
 #lem("9.12")[
   固定秩为 $r$ 的 $A in X_r$。假设 $A = R S^top$，其中 $R in RR^(m times r)$ 与 $S in RR^(n times r)$ 的秩为 $r$。$X_r$ 在 $A$ 处的法空间维数为 $(m-r)(n-r)$，它等于
 
-  #dmath[$ N_A X_r = op("span"){ u v^top mid u^top R = 0 "且" S^top v = 0 }. $]
+  #dmath[$ N_A X_r = op("span"){ u v^top divides u^top R = 0 "且" S^top v = 0 }. $]
 ]
 
 #proof[
@@ -234,7 +234,7 @@ g = sub((gens O)_0_0, QQ[a_0..a_3, b_0..b_3][eps])")
 
   #eqn("9.6")[$ (partial)/(partial t) gamma(t) |_(t=0) = ( (partial)/(partial t) R(t) |_(t=0) ) S^top + R ( (partial)/(partial t) S(t) |_(t=0) )^top. $]
 
-  令 $cal(V) := { R P^top mid P in RR^(n times r) }$，$cal(W) := { Q S^top mid Q in RR^(m times r) }$。式 (9.6) 表明 $X_r$ 在 $A$ 处的切空间是 $T_A X_r = cal(V) + cal(W)$。（给学生的旁注：$cal(V) inter cal(W)$ 是什么？）我们注意到 $cal(V)$ 由所有满足如下条件的矩阵 $L in RR^(m times n)$ 组成：对所有满足 $u^top R = 0$ 的 $u$ 以及任意 $x in RR^n$，有 $u^top L x = 0$。由于 $u^top L x = op("Trace")(L^top u x^top)$，这表明 $cal(V)$ 的法空间由形如 $u x^top$ 的矩阵张成。类似地，$cal(W)$ 的法空间由 $y v^top$ 张成，其中 $S^top v = 0$ 且 $y in RR^m$ 任意。因此，$T_A X_r = cal(V) + cal(W)$ 的法空间由所有上述 $u v^top$ 张成。 ∎
+  令 $cal(V) := { R P^top divides P in RR^(n times r) }$，$cal(W) := { Q S^top divides Q in RR^(m times r) }$。式 (9.6) 表明 $X_r$ 在 $A$ 处的切空间是 $T_A X_r = cal(V) + cal(W)$。（给学生的旁注：$cal(V) inter cal(W)$ 是什么？）我们注意到 $cal(V)$ 由所有满足如下条件的矩阵 $L in RR^(m times n)$ 组成：对所有满足 $u^top R = 0$ 的 $u$ 以及任意 $x in RR^n$，有 $u^top L x = 0$。由于 $u^top L x = op("Trace")(L^top u x^top)$，这表明 $cal(V)$ 的法空间由形如 $u x^top$ 的矩阵张成。类似地，$cal(W)$ 的法空间由 $y v^top$ 张成，其中 $S^top v = 0$ 且 $y in RR^m$ 任意。因此，$T_A X_r = cal(V) + cal(W)$ 的法空间由所有上述 $u v^top$ 张成。 
 ]
 
 #cor("9.13")[
@@ -254,7 +254,7 @@ g = sub((gens O)_0_0, QQ[a_0..a_3, b_0..b_3][eps])")
 
   #eqn("9.7")[$ A = [I_r U'] mat(D', 0; 0, D'') [I_r V']^top. $]
 
-  这就是 $m times n$ 矩阵 $A$ 所需的奇异值分解。 ∎
+  这就是 $m times n$ 矩阵 $A$ 所需的奇异值分解。 
 ]
 
 #rem("9.14")[
@@ -275,7 +275,7 @@ g = sub((gens O)_0_0, QQ[a_0..a_3, b_0..b_3][eps])")
 
 为此，首先需要引入多项式空间与零点空间上的度量。由于 $a$ 局部定义，可以把射影空间 $PP_RR^n$ 替换为 $n$-球面 $S^n subset RR^(n+1)$。后者携带从环境空间继承的自然度量。事实上，可以用球面上的 Riemann 度量在 $PP_RR^n$ 上定义度量，使其成为 Riemann 流形（该方法在 12.3 节对复射影空间展开）。这样，$PP_RR^n$ 变成弯曲的，而仿射空间是平坦的。
 
-对 $H_d$，使用 *Bombieri–Weyl 度量*。令 $cal(A) := {alpha in NN^(n+1) mid alpha_0 + ··· + alpha_n = d}$。$H_d$ 中两个齐次多项式 $f = sum_(alpha in cal(A)) f_alpha x^alpha$ 与 $g = sum_(alpha in cal(A)) g_alpha x^alpha$ 之间的 Bombieri–Weyl 内积由公式
+对 $H_d$，使用 *Bombieri–Weyl 度量*。令 $cal(A) := {alpha in NN^(n+1) divides alpha_0 + ··· + alpha_n = d}$。$H_d$ 中两个齐次多项式 $f = sum_(alpha in cal(A)) f_alpha x^alpha$ 与 $g = sum_(alpha in cal(A)) g_alpha x^alpha$ 之间的 Bombieri–Weyl 内积由公式
 
 #eqn("9.8")[$ ⟨f, g⟩_"BW" := sum_(alpha in cal(A)) (alpha_0! ··· alpha_n!)/(d!) f_alpha · g_alpha $]
 
@@ -311,7 +311,7 @@ Bombieri–Weyl 范数为 $norm(F)_"BW" := sqrt(⟨F, F⟩_"BW")$，相应距离
 
 该公式是 (9.2) 的多变量版本。由定理 9.6，$a$ 的条件数为 $kappa [a](F) = max_(norm(dot(F))_"BW" = 1) norm((J_F (a)|_(T_a S^n))^(-1) dot(F)(a))$。利用 Bombieri–Weyl 度量的正交不变性计算该最大值。固定 $U in O(n+1)$ 使得 $a = U e_0$，其中 $e_0 = (1, 0, ..., 0) in S^n$。对所有 $dot(F) in cal(H)_bold(d)$ 有 $norm(dot(F))_"BW" = norm(dot(F) compose U)_"BW"$。这蕴涵 $kappa [a](F)$ 也可通过在所有满足 $norm(dot(F))_"BW" = 1$ 的 $dot(F) in cal(H)_bold(d)$ 上极大化 $norm((J_F (a)|_(T_a S^n))^(-1) dot(F)(e_0))$ 得到。写作 $dot(F)(x) = x_0^d · b + G(x)$，其中 $b in RR^n$，$G$ 只含 $x_0$ 的次数小于 $d$ 的幂。则 $dot(F)(e_0) = b$，所以 $norm(dot(F)(e_0)) = norm(b) = sqrt(1 - norm(G)_"BW"^2)$。
 
-  这利用 $x_0^d · b$ 与 $G$ 对 Bombieri–Weyl 内积正交的事实。因此我们证明 ${dot(F)(a) mid norm(dot(F))_"BW" = 1}$ 是 $RR^(n+1)$ 中的单位球。于是，
+  这利用 $x_0^d · b$ 与 $G$ 对 Bombieri–Weyl 内积正交的事实。因此我们证明 ${dot(F)(a) divides norm(dot(F))_"BW" = 1}$ 是 $RR^(n+1)$ 中的单位球。于是，
 
   #eqn("9.9")[$ kappa [a](F) = norm((J_F (a)|_(T_a S^n))^(-1))_op. $]
 ]
@@ -323,7 +323,7 @@ Bombieri–Weyl 范数为 $norm(F)_"BW" := sqrt(⟨F, F⟩_"BW")$，相应距离
 ]
 
 #proof[
-  矩阵 $J_F (a) P_a$ 表示线性映射 $J_F (a)|_(T_a S^n)$。因此二者有相同奇异值。 ∎
+  矩阵 $J_F (a) P_a$ 表示线性映射 $J_F (a)|_(T_a S^n)$。因此二者有相同奇异值。 
 ]
 
 #ex("9.17", title: [再访一元多项式])[
@@ -337,7 +337,7 @@ Bombieri–Weyl 范数为 $norm(F)_"BW" := sqrt(⟨F, F⟩_"BW")$，相应距离
 现在回到一般情形 $m <= n$，即允许方程数少于未知数。
 
 #prop("9.18")[
-  对 $x in PP_RR^n$，记 $Sigma (x) := {F in cal(H)_bold(d) mid F(x) = 0 "且" op("rank") J_F (x) < m}$，并令 $D = op("diag")(d_1, ..., d_m)$。从 $F$ 到判别式 $Sigma (x)$ 的距离等于
+  对 $x in PP_RR^n$，记 $Sigma (x) := {F in cal(H)_bold(d) divides F(x) = 0 "且" op("rank") J_F (x) < m}$，并令 $D = op("diag")(d_1, ..., d_m)$。从 $F$ 到判别式 $Sigma (x)$ 的距离等于
 
   #dmath[$ op("dist")_"BW" (F, Sigma (x)) = sqrt(norm(F(x))^2 + sigma_m (D^(-1\/2) J_F (x) P_x)^2). $]
 
@@ -357,12 +357,12 @@ Bombieri–Weyl 范数为 $norm(F)_"BW" := sqrt(⟨F, F⟩_"BW")$，相应距离
 
   #dmath[$ op("dist")_"BW"(F, Sigma (x)) = sqrt(norm(b)^2 + sigma_m (D^(-1\/2) B)^2) = sqrt(norm(F(x))^2 + sigma_m (D^(-1\/2) J_F (x) P_x)^2). $]
 
-  这里使用了奇异值在右乘正交矩阵 $U^top$ 下不变的事实。 ∎
+  这里使用了奇异值在右乘正交矩阵 $U^top$ 下不变的事实。 
 ]
 
 命题 9.18 可视为一个条件数定理。若 $m = n$ 且 $a$ 是 $F$ 的零点，则 (9.10) 中的条件数公式等于到 $Sigma (a)$ 的倒数距离，差一个对角矩阵 $D$ 的缩放因子。簇 $Sigma (a)$ 扮演判别式的角色，但它仍依赖于点 $a$。真正的判别式定义为
 
-#eqn("9.11")[$ Sigma := {F in cal(H)_bold(d) mid "存在" x in PP_RR^n "使得" F(x) = 0 "且" op("rank") J_F (x) < m}. $]
+#eqn("9.11")[$ Sigma := {F in cal(H)_bold(d) divides "存在" x in PP_RR^n "使得" F(x) = 0 "且" op("rank") J_F (x) < m}. $]
 
 它是局部判别式 $Sigma (a)$ 的并，其中 $a$ 遍历 $PP^n$。注意 $Sigma$ 是判别式，因为我们要求 $x$ 是实点。下一节把 $Sigma$ 替换为其 Zariski 闭包。这是允许 $x$ 为复点所得的簇。
 
@@ -381,7 +381,7 @@ Bombieri–Weyl 范数为 $norm(F)_"BW" := sqrt(⟨F, F⟩_"BW")$，相应距离
 
   #dmath[$ op("dist")_"BW" (F, Sigma) = min_(x in S^n) op("dist")_"BW" (F, Sigma (x)). $]
 
-  最小值可取到，因为 $S^n$ 紧。命题 9.18 即给出断言。 ∎
+  最小值可取到，因为 $S^n$ 紧。命题 9.18 即给出断言。 
 ]
 
 #rem("9.20")[
@@ -432,7 +432,7 @@ BKK 定理 [19] 告诉我们，$(CC^*)^n$ 中解的数目等于混合体积 $op(
 
 系统 (9.13) 的判别式是在我们的方程于 $(CC^*)^n$ 中有重根时为零的不可约多项式 $Delta (c)$。这里 $c = (c_(i, a))$ 表示所有系数的向量。判别式 $Delta$ 除缩放外唯一。关于 $Delta$ 的许多细节（包括更精确的定义）参见 [42]。这里的目标是求解判别式超曲面
 
-#eqn("9.14")[$ Sigma = { c in RR^N mid Delta (c) = 0 } $]
+#eqn("9.14")[$ Sigma = { c in RR^N divides Delta (c) = 0 } $]
 
 的欧几里得距离问题。
 
@@ -500,7 +500,7 @@ BKK 定理 [19] 告诉我们，$(CC^*)^n$ 中解的数目等于混合体积 $op(
 
 现在转向一般情形 $n > 1$。环面簇 $X$ 的维数为 $2n-1$，它与 $cal(A)_1, cal(A)_2, ..., cal(A)_n$ 的 *Cayley 构型*关联。为定义它，引入新变量 $y_1, y_2, ..., y_n$。把多项式系统 $F = (f_1, ..., f_n)$ 编码为单个多项式 $psi (x, y) = sum_(i=1)^n sum_(a in cal(A)_i) c_(i, a) y_i x^a$。环面簇 $X = X_(cal(A))$ 由所有单项式 $y_i x^a$ 参数化，其中 $i = 1, ..., n$，$a in cal(A)_i$。
 
-考虑超曲面 $Omega := {(x, y) in (CC^*)^(2n) mid psi (x, y) = 0}$。判别式 $Sigma$ 是系数向量 $c = (c_(i, a))$ 空间中的超曲面，它由所有使 $Omega$ 有奇点的 $c$ 组成。因此环面簇 $X$ 与判别式 $Sigma$ 对偶。$X$ 与 $Sigma$ 的公共环境空间中的点 $u$ 与具有具体数值系数的多项式系统 (9.13) 等同。从这样的系统到判别式 $Sigma$ 的距离可按 (9.16) 所述计算。把讨论总结如下：
+考虑超曲面 $Omega := {(x, y) in (CC^*)^(2n) divides psi (x, y) = 0}$。判别式 $Sigma$ 是系数向量 $c = (c_(i, a))$ 空间中的超曲面，它由所有使 $Omega$ 有奇点的 $c$ 组成。因此环面簇 $X$ 与判别式 $Sigma$ 对偶。$X$ 与 $Sigma$ 的公共环境空间中的点 $u$ 与具有具体数值系数的多项式系统 (9.13) 等同。从这样的系统到判别式 $Sigma$ 的距离可按 (9.16) 所述计算。把讨论总结如下：
 
 #thm("9.26")[
   从多项式系统 $u$ 到判别式 $Sigma$ 的欧几里得距离等于所有关于 $u$ 的距离临界点 $x$ 在环面簇 $X$ 中的最小范数 $norm(x)$。

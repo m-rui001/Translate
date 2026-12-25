@@ -14,7 +14,7 @@
 #let H = 245
 #let u = 12 / W // 画布宽 12 cm
 #set page(width: 12cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 22pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.95pt, lang: "zh", region: "cn")
 
 // 原图像素 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -103,11 +103,11 @@
   }
   // 刻度数字（8、6、4）
   for L in (8, 6, 4) {
-    draw.content(P(ax-x - 13, ty(L)), text(size: 17pt, fill: c-ink)[#L], anchor: "east")
+    draw.content(P(ax-x - 13, ty(L)), text(size: 5.37pt, fill: c-ink)[#L], anchor: "east")
   }
 
   // ================= 纵轴标题 =================
   // "Γ / g/100g"：逆时针旋转 90°，位于纵轴左侧中部
   draw.content(P(24, 177), angle: 90deg,
-    text(size: 19pt, fill: c-ink)[Γ / g/100g])
+    text(size: 6pt, fill: c-ink)[Γ / g/100g])
 })

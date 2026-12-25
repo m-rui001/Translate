@@ -1,5 +1,7 @@
 #import "../template.typ": *
 // 第 1 章　改善患者安全的指南与安全实践
+#set par(leading: 0.82em, spacing: 0.68em)
+
 = 第一部分　导论
 
 == 第 1 章　改善患者安全的指南与安全实践
@@ -151,5 +153,6 @@
   ("3.", [为应对当今多病共存时代不断变化的医疗卫生部门所带来的挑战，导师、研究者、照护者和患者应共同努力，解决当前临床指南的局限。]),
 ))
 
+#set par(leading: 0.85em, spacing: 0.8em)
 #pagebreak(weak: true)
 #include "refs/ref01.typ"

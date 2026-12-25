@@ -348,7 +348,7 @@ Rößler（2009）考虑了一类一般的多维弱 2.0 阶随机龙格–库塔
 ])
 
 算法 8.17 中的增量由双伊藤积分给出（与强随机龙格–库塔情形完全相同），但在弱格式中可使用如下近似（参见例如 Kloeden 和 Platen，1999；Rößler，2009）：
-#eqn("8.104", $ hat(beta)_k^((i,j)) = cases(1/2 (hat(beta)_k^((i)) hat(beta)_k^((j)) + sqrt(Delta t) hat(u)_k^((i))), "若" i < j, 1/2 (hat(beta)_k^((i)) hat(beta)_k^((j)) - sqrt(Delta t) hat(u)_k^((j))), "若" i > j, 1/2 [(hat(beta)_k^((i)))^2 - Delta t], "若" i = j), $)
+#eqn("8.104", $ hat(beta)_k^((i,j)) = cases(1/2 (hat(beta)_k^((i)) hat(beta)_k^((j)) + sqrt(Delta t) hat(u)_k^((i))) & "若" i < j, 1/2 (hat(beta)_k^((i)) hat(beta)_k^((j)) - sqrt(Delta t) hat(u)_k^((j))) & "若" i > j, 1/2 [(hat(beta)_k^((i)))^2 - Delta t] & "若" i = j), $)
 对 $i, j = 1, 2, dots.c, s$。这里只需要 $2 s - 1$ 个独立随机变量，不再遇到强随机龙格–库塔格式中的交叉项积分问题。例如可取 $hat(beta)_k^((i))$ 为独立三点分布随机变量：
 #eqn("8.105", $ P(hat(beta)_k^((i)) = plus.minus sqrt(3 Delta t)) = 1/6 quad "与" quad P(hat(beta)_k^((i)) = 0) = 2/3, $)
 支撑变量 $hat(u)_k^((i))$ 为独立两点分布随机变量：

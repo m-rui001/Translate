@@ -45,9 +45,10 @@
 #let port-v(x, y) = draw.line(P(x, y - 4.5), P(x, y + 4.5), stroke: line-stroke)
 #let port-h(x, y) = draw.line(P(x - 4.5, y), P(x + 4.5, y), stroke: line-stroke)
 
-// 箭头：给定尖端 (x, y) 与指向单位向量 (dx, dy)，向两侧张开 35°、长 9 px 的两翼
+// 箭头：给定尖端 (x, y) 与指向单位向量 (dx, dy)，向两侧张开 35°、长 13 px 的两翼
+// 注意：Typst 的 calc.atan2(x, y) 参数顺序是 (x, y)，不是常见的 (y, x)
 #let arrow-head(x, y, dx, dy, len: 13) = {
-  let ang = calc.atan2(dy, dx)
+  let ang = calc.atan2(dx, dy)
   for s in (-1, 1) {
     let a = ang + s * 35deg + 180deg
     draw.line(P(x, y), P(x + len * calc.cos(a), y + len * calc.sin(a)), stroke: line-stroke)
@@ -191,7 +192,7 @@
   lbl(680.5, 56.5, "差异")
   lbl(682.5, 75.5, "方程", big: true)
   lbl(678, 136.5, "等式形式")
-  lbl(706, 154, "of Process", big: true)
+  lbl(706, 154, "进程数", big: true)
   lbl(689.5, 174, "模型")
   lbl(692.5, 225.5, "部分", big: true)
   lbl(681.5, 244, "差速器", big: true)

@@ -16,7 +16,7 @@
 // 画布按原图比例 1062 : 543，宽 18 cm
 #let u = 18 / 1062
 #set page(width: 18cm, height: 543 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7.43pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -74,8 +74,8 @@
     error-bar(cx, y1, y2)
   }
   for (cx, cy, y1, y2) in pts {
-    if kind == "square" { square(cx, cy, filled: filled) }
-    else if kind == "circle" { circle(cx, cy, filled: filled) }
+    if kind == "正方形" { square(cx, cy, filled: filled) }
+    else if kind == "圆圈" { circle(cx, cy, filled: filled) }
     else { triangle(cx, cy, filled: filled) }
   }
 }
@@ -128,12 +128,12 @@
   }
 
   // 数据：先画误差棒再画标记（误差棒被标记遮住中段）
-  draw-series(sq-f, "square", filled: true)
-  draw-series(ci-f, "circle", filled: true)
-  draw-series(tr-f, "triangle", filled: true)
-  draw-series(sq-o, "square", filled: false)
-  draw-series(ci-o, "circle", filled: false)
-  draw-series(tr-o, "triangle", filled: false)
+  draw-series(sq-f, "正方形", filled: true)
+  draw-series(ci-f, "圆圈", filled: true)
+  draw-series(tr-f, "三角形", filled: true)
+  draw-series(sq-o, "正方形", filled: false)
+  draw-series(ci-o, "圆圈", filled: false)
+  draw-series(tr-o, "三角形", filled: false)
 
   // 坐标框
   draw.rect(P(x0, ytop), P(x1, ybot), fill: none, stroke: frame-st)
@@ -161,7 +161,7 @@
   }
 
   // 刻度文字
-  let tlab(body, x, y, anchor) = draw.content(P(x, y), anchor: anchor, text(size: 13pt, fill: c-ink, body))
+  let tlab(body, x, y, anchor) = draw.content(P(x, y), anchor: anchor, text(size: 8.05pt, fill: c-ink, body))
   tlab([1], 118, 30, "base-east")
   tlab([0.1], 118, 167, "base-east")
   tlab([0.01], 118, 304, "base-east")
@@ -170,11 +170,11 @@
   tlab([100,000], 634, 475, "base")
 
   // 轴标题
-  draw.content(P(398, 532), anchor: "base", text(size: 14.5pt, fill: c-ink)[Tip speed $w_("tip")$ / gap width [s#super[-1]]])
+  draw.content(P(398, 532), anchor: "base", text(size: 8.98pt, fill: c-ink)[Tip speed $w_("尖端")$ / gap width [s#super[-1]]])
   draw.content(
     P(31, 259),
     anchor: "center",
-    rotate(-90deg, reflow: true, text(size: 14.5pt, fill: c-ink)[Dynamic viscosity $eta$ [Pa s]]),
+    rotate(-90deg, reflow: true, text(size: 8.98pt, fill: c-ink)[Dynamic viscosity $eta$ [Pa s]]),
   )
 
   // ===================================================================
@@ -193,22 +193,22 @@
   // 左列：符号 + 剪切速率（6 行）
   let legend-row(cy, kind, filled, label) = {
     let mx = 733
-    if kind == "square" { square(mx, cy, filled: filled) }
-    else if kind == "circle" { circle(mx, cy, filled: filled) }
+    if kind == "正方形" { square(mx, cy, filled: filled) }
+    else if kind == "圆圈" { circle(mx, cy, filled: filled) }
     else { triangle(mx, cy, filled: filled) }
-    draw.content(P(752, cy + 5), anchor: "base-west", text(size: 13pt, fill: c-ink, label))
+    draw.content(P(752, cy + 5), anchor: "base-west", text(size: 8.05pt, fill: c-ink, label))
   }
-  legend-row(212, "square", true, [10 1/s])
-  legend-row(248, "circle", true, [100 1/s])
-  legend-row(284, "triangle", true, [1000 1/s])
-  legend-row(320, "square", false, [10 1/s])
-  legend-row(356, "circle", false, [100 1/s])
-  legend-row(394, "triangle", false, [1000 1/s])
+  legend-row(212, "正方形", true, [10 1/s])
+  legend-row(248, "圆圈", true, [100 1/s])
+  legend-row(284, "三角形", true, [1000 1/s])
+  legend-row(320, "正方形", false, [10 1/s])
+  legend-row(356, "圆圈", false, [100 1/s])
+  legend-row(394, "三角形", false, [1000 1/s])
 
   // 右列：膜型号（两行，居中）
   let model(cy1, cy2, line2) = {
-    draw.content(P(969, cy1), anchor: "base", text(size: 13pt, fill: c-ink)[S25N-])
-    draw.content(P(969, cy2), anchor: "base", text(size: 13pt, fill: c-ink, line2))
+    draw.content(P(969, cy1), anchor: "base", text(size: 8.05pt, fill: c-ink)[S25N-])
+    draw.content(P(969, cy2), anchor: "base", text(size: 8.05pt, fill: c-ink, line2))
   }
   model(248, 279, [10G])
   model(345, 376, [18G])

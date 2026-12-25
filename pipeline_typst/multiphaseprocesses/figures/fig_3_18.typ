@@ -13,7 +13,7 @@
 #let H = 544
 #let u = 17 / W // 17 cm 宽
 #set page(width: 17cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.1pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
 #let P(x, y) = (x * u, -y * u)
@@ -121,40 +121,40 @@
   // 刻度数字文本（0.0 ~ 1.0，步长 0.2）
   let vals = ("0.0", "0.2", "0.4", "0.6", "0.8", "1.0")
   // 左边：Hexadecane 分数（0.0 在顶点，1.0 在左下角），沿边旋转 −60°
-  draw.content(P(ax - 24, ay - 26), text(size: 16pt)[0.0], anchor: "center")
+  draw.content(P(ax - 24, ay - 26), text(size: 8.87pt)[0.0], anchor: "center")
   for k in range(1, 6) {
     let f = k / 5
     // 左边上 Hexadecane 分数 = 1 − t，故取 t = 1 − f
     let p = tri-pt(1 - f, 0)
     draw.content(
       P(p.at(0) - 30, p.at(1) - 18),
-      text(size: 16pt)[#vals.at(k)],
+      text(size: 8.87pt)[#vals.at(k)],
       anchor: "center",
     )
   }
   // 右边：1.0 在顶点，0.0 在右下角
-  draw.content(P(ax + 34, ay - 2), text(size: 16pt)[1.0], anchor: "center")
+  draw.content(P(ax + 34, ay - 2), text(size: 8.87pt)[1.0], anchor: "center")
   for k in range(1, 6) {
     let f = 1 - k / 5
     let p = tri-pt(f, 1 - f)
     draw.content(
       P(p.at(0) + 34, p.at(1) - 2),
-      text(size: 16pt)[#vals.at(5 - k)],
+      text(size: 8.87pt)[#vals.at(5 - k)],
       anchor: "center",
     )
   }
   for k in range(0, 6) {
     let f = k / 5
     let bx = lx + f * (rx - lx)
-    draw.content(P(bx, by + 27), text(size: 16pt)[#vals.at(k)], anchor: "center")
+    draw.content(P(bx, by + 27), text(size: 8.87pt)[#vals.at(k)], anchor: "center")
   }
   // 三边轴标题（w / g g⁻¹）
-  draw.content(P(232, 214), rotate(-60deg, text(size: 17pt)[w / g g#super[−1]]), anchor: "center")
-  draw.content(P(590, 212), rotate(60deg, text(size: 17pt)[w / g g#super[−1]]), anchor: "center")
-  draw.content(P(405, 518), text(size: 17pt)[w / g g#super[−1]], anchor: "center")
+  draw.content(P(232, 214), rotate(-60deg, text(size: 9.43pt)[w / g g#super[−1]]), anchor: "center")
+  draw.content(P(590, 212), rotate(60deg, text(size: 9.43pt)[w / g g#super[−1]]), anchor: "center")
+  draw.content(P(405, 518), text(size: 9.43pt)[w / g g#super[−1]], anchor: "center")
   // 两个底角组分名
-  draw.content(P(86, 492), text(size: 18pt)[Hexadecane], anchor: "center")
-  draw.content(P(704, 492), text(size: 18pt)[Ethanol], anchor: "center")
+  draw.content(P(86, 492), text(size: 9.98pt)[十六烷], anchor: "center")
+  draw.content(P(704, 492), text(size: 9.98pt)[乙醇], anchor: "center")
 
   // ---------- 双节线（binodal curve）：左端在左边沿附近，右端落向右下 ----------
   let binodal = (

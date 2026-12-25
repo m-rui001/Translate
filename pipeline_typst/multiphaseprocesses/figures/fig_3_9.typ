@@ -151,10 +151,10 @@
   }
 
   // 区域与条件标签
-  draw.content(P(355, 107), text(size: 8.5pt)[Winsor II], anchor: "center")
-  draw.content(P(205, 200), text(size: 8.5pt)[Winsor III], anchor: "center")
+  draw.content(P(355, 107), text(size: 8.5pt)[温莎 II], anchor: "center")
+  draw.content(P(205, 200), text(size: 8.5pt)[温莎 III], anchor: "center")
   draw.content(P(474, 268), text(size: 8.5pt)[Winsor IV], anchor: "center")
-  draw.content(P(335, 327), text(size: 8.5pt)[Winsor I], anchor: "center")
+  draw.content(P(335, 327), text(size: 8.5pt)[温莎 I], anchor: "center")
   draw.content(P(142, 380), text(size: 9.5pt)[α=0.5], anchor: "center")
 
   // ======================= 面板 (b) =======================
@@ -200,7 +200,7 @@
   }
 
   // 轴标题
-  draw.content(P(651, 215), rotate(-60deg, text(size: 12pt)[w#sub[1-dodecene]]), anchor: "center")
+  draw.content(P(651, 215), rotate(-60deg, text(size: 12pt)[w#sub[1-十二烯]]), anchor: "center")
   draw.content(P(995, 224), rotate(60deg, text(size: 12pt)[w#sub[C#sub[12]E#sub[8]]]), anchor: "center")
   draw.content(P(820, 454), text(size: 12pt)[w#sub[H#sub[2]O]], anchor: "center")
 

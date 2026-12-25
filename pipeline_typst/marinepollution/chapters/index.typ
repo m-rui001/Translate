@@ -1,5 +1,9 @@
 #import "../template.typ": *
 
+#[
+#set text(size: 8.8pt)
+#set par(leading: 0.62em, spacing: 0.3em, first-line-indent: 0em)
+
 = 索引
 澳大利亚 106 奥地利 162
 
@@ -200,4 +204,5 @@ Z
 超细颗粒 292 石莼 87 水下噪音 265
 
 锌 (Zn) 9, 16, 103, 237
+]
 

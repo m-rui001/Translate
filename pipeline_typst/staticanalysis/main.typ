@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《静态分析导论：抽象解释视角》中文译本 —— 主文件
 //  Xavier Rival, Kwangkeun Yi · MIT Press, 2020

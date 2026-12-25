@@ -91,6 +91,7 @@
 // ---------- 致谢 ----------
 #pagebreak()
 #set page(header: none, numbering: "i", number-align: center, margin: (x: 24mm, y: 24mm))
+#counter(page).update(1)
 #block(above: 0.2em, below: 0.9em)[
   #set par(first-line-indent: 0pt)
   #text(font: ("Noto Sans SC", "Times New Roman"), size: 18pt, weight: "bold", fill: accent)[致谢]

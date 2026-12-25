@@ -16,7 +16,7 @@
 #let u = 12 / W
 #set page(width: 12cm, height: H * u * 1cm, margin: 0pt)
 // 原图使用无衬线字体（Helvetica/Arial）
-#set text(font: ("Arial", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 3.96pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -148,10 +148,10 @@
   // ---- 文字 ----
   // 标题：基线置于绘图区上方居中位置
   draw.content(P(235.5, 24), anchor: "center",
-    text(size: 19.3pt, fill: c-ink, "cmc for Oil Phase w tridecanal"))
+    text(size: 6.36pt, fill: c-ink, "含十三醛的油相的cmc"))
   // 纵轴刻度标签：右对齐于纵轴左侧 21 px 的竖线上
   for (v, yy) in y-ticks {
     draw.content(P(57, yy + 3.5), anchor: "east",
-      text(size: 19pt, fill: c-ink, v))
+      text(size: 6.26pt, fill: c-ink, v))
   }
 })

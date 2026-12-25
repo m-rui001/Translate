@@ -45,7 +45,7 @@
   }
   show heading.where(level: 2): it => block(
     above: 1.4em,
-    below: 0.75em,
+    below: 0.8em,
   )[
     #set text(size: 14pt, weight: "bold")
     #set par(first-line-indent: 0em, justify: false)
@@ -53,7 +53,7 @@
   ]
   show heading.where(level: 3): it => block(
     above: 1.1em,
-    below: 0.55em,
+    below: 0.8em,
   )[
     #set text(size: 11.5pt, weight: "bold")
     #set par(first-line-indent: 0em, justify: false)

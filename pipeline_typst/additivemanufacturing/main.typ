@@ -1,11 +1,13 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "template.typ": *
 #import "captions.typ": *
+#import "cover_b2.typ": cover-page-b2
 
 #show: book
 
 // 封面、扉页与丛书页不编页码
 #set page(numbering: none, footer: none)
-#cover-page()
+#cover-page-b2()
 #title-page()
 #series-page()
 

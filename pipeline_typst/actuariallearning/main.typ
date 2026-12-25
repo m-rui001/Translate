@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 精算学习与应用的统计基础
 // Mario V. Wüthrich, Michael Merz 著，坟头草 译
 #import "template.typ": *

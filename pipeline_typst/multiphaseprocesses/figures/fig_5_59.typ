@@ -166,9 +166,9 @@
 
 // 三条轴的标题（沿边旋转，与边平行）
 #let ternary-axis-titles() = {
-  draw.content(P(90, 222), text(size: 12pt, fill: c-ink)[mole % dodecane], anchor: "center", angle: 58deg)
-  draw.content(P(452, 230), text(size: 12pt, fill: c-ink)[mole % n-undecanal], anchor: "center", angle: -58deg)
-  draw.content(P(258, 524), text(size: 12pt, fill: c-ink)[mole % DMF], anchor: "center")
+  draw.content(P(90, 222), text(size: 12pt, fill: c-ink)[十二烷摩尔%], anchor: "center", angle: 58deg)
+  draw.content(P(452, 230), text(size: 12pt, fill: c-ink)[摩尔% 正十一醛], anchor: "center", angle: -58deg)
+  draw.content(P(258, 524), text(size: 12pt, fill: c-ink)[摩尔% DMF], anchor: "center")
 }
 
 // ---------------------------------------------------------------------
@@ -278,10 +278,10 @@
   )
   // 第一行：sample data（小实心点）
   draw.circle(P(729, 82), radius: 2.2 * u, fill: c-ink, stroke: none)
-  draw.content(P(742, 82), text(size: 11.5pt, fill: c-ink)[sample data], anchor: "west")
+  draw.content(P(742, 82), text(size: 11.5pt, fill: c-ink)[样品数据], anchor: "west")
   // 第二行：surrogate model（空心圆）
   draw.circle(P(730, 108), radius: 4.5 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 0.9pt))
-  draw.content(P(742, 108), text(size: 11.5pt, fill: c-ink)[surrogate model], anchor: "west")
+  draw.content(P(742, 108), text(size: 11.5pt, fill: c-ink)[代理模型], anchor: "west")
 }
 
 // =====================================================================

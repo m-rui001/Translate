@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 深度学习理论原理（The Principles of Deep Learning Theory）中文译本
 // Typst 0.15+ 主文件

@@ -23,9 +23,9 @@
 
 // 数据点图元
 #let marker(kind, x, y, col, size: 13) = {
-  if kind == "circle" {
+  if kind == "圆圈" {
     draw.circle(P(x, y), radius: size / 2 * u, fill: col, stroke: stroke(paint: rgb("#555555"), thickness: lw(1.2)))
-  } else if kind == "diamond" {
+  } else if kind == "菱形" {
     let r = size / 2 * 1.25
     draw.line(P(x, y - r), P(x + r, y), P(x, y + r), P(x - r, y), close: true, fill: col, stroke: stroke(paint: rgb("#555555"), thickness: lw(1.2)))
   } else {
@@ -87,20 +87,20 @@
   let ya(v) = 358 - v / 0.6 * 334
   // 95 °C：青色圆点；105 °C：红色菱形
   for (n, v) in ((449, 0.011), (548, 0.023), (653, 0.090), (757, 0.310)) {
-    marker("circle", xa(n), ya(v), cyan)
+    marker("圆圈", xa(n), ya(v), cyan)
   }
   for (n, v) in ((449, 0.012), (548, 0.031), (653, 0.100), (757, 0.330)) {
-    marker("diamond", xa(n), ya(v), red)
+    marker("菱形", xa(n), ya(v), red)
   }
   // 图例框
   draw.rect(P(103, 34), P(254, 238), radius: 8 * u, fill: white, stroke: stroke(paint: ink, thickness: lw(2.2)))
-  let lines-bold = ("1-dodecene", "Decane", "DMF", "syngas", "p = 19 bar")
+  let lines-bold = ("1-十二烯", "癸烷", "DMF", "合成气", "p = 19 bar")
   for (i, t) in lines-bold.enumerate() {
     draw.content(P(119, 52 + i * 22), text(size: 9.5pt, t), anchor: "west")
   }
-  marker("circle", 126, 190, cyan, size: 12)
+  marker("圆圈", 126, 190, cyan, size: 12)
   draw.content(P(142, 190), text(size: 9.5pt)[95 °C], anchor: "west")
-  marker("diamond", 126, 221, red, size: 12)
+  marker("菱形", 126, 221, red, size: 12)
   draw.content(P(142, 221), text(size: 9.5pt)[105 °C], anchor: "west")
 
   // ================= (b) 右图 =================
@@ -115,7 +115,7 @@
       draw.line(P(xx - 5, yb(v - e)), P(xx + 5, yb(v - e)), stroke: stroke(paint: rgb("#333333"), thickness: lw(1.4)))
       draw.line(P(xx - 5, yb(v + e)), P(xx + 5, yb(v + e)), stroke: stroke(paint: rgb("#333333"), thickness: lw(1.4)))
     }
-    marker("circle", xx, yb(v), grey)
+    marker("圆圈", xx, yb(v), grey)
   }
   // 30 bar：红色菱形（带误差棒）
   for (n, v, e) in ((511, 0.014, 0.0), (612, 0.104, 0.015), (808, 0.395, 0.015), (1007, 0.526, 0.020)) {
@@ -125,15 +125,15 @@
       draw.line(P(xx - 5, yb(v - e)), P(xx + 5, yb(v - e)), stroke: stroke(paint: rgb("#333333"), thickness: lw(1.4)))
       draw.line(P(xx - 5, yb(v + e)), P(xx + 5, yb(v + e)), stroke: stroke(paint: rgb("#333333"), thickness: lw(1.4)))
     }
-    marker("diamond", xx, yb(v), red)
+    marker("菱形", xx, yb(v), red)
   }
   // 图例框
   draw.rect(P(609, 30), P(750, 196), radius: 8 * u, fill: white, stroke: stroke(paint: ink, thickness: lw(2.2)))
-  for (i, t) in ("Methanol", "dodecane", "hydrogen", "T = 90°C").enumerate() {
+  for (i, t) in ("甲醇", "十二烷", "氢", "T = 90°C").enumerate() {
     draw.content(P(626, 48 + i * 22), text(size: 9.5pt, t), anchor: "west")
   }
-  marker("circle", 630, 151, grey, size: 12)
+  marker("圆圈", 630, 151, grey, size: 12)
   draw.content(P(645, 151), text(size: 9.5pt)[15 bar], anchor: "west")
-  marker("diamond", 630, 180, red, size: 12)
+  marker("菱形", 630, 180, red, size: 12)
   draw.content(P(645, 180), text(size: 9.5pt)[30 bar], anchor: "west")
 })

@@ -1,6 +1,9 @@
 #import "../style.typ": *
 #import "@preview/cetz:0.5.3": canvas, draw
 
+// 程序顺序/内存顺序记号的统一下标写法
+#let _op(s) = text(size: 6pt, baseline: -0.3em, style: "italic", s)
+
 // 顺序执行图公共组件：rows 为（"L"/"R"，标签）列表，自上而下即内存顺序
 #let _tso_exec(rows, outcome: none, note: none, header: false, y0: 4.15, dy: 0.85) = {
   canvas({
@@ -14,18 +17,18 @@
     line((xm, ytop), (xm, 0.15), mark: (end: "stealth"), stroke: 1.0pt)
     line((x2, ytop), (x2, 0.15), mark: (end: "stealth"), stroke: 0.5pt)
     if header {
-      content((x1, ytop + 0.3), anchor: "center", text(size: 7.6pt)[核 C1 的程序顺序 ($<_(italic(p))$)])
-      content((xm, ytop + 0.3), anchor: "center", text(size: 7.6pt)[内存顺序 ($<_(italic(m))$)])
-      content((x2, ytop + 0.3), anchor: "center", text(size: 7.6pt)[核 C2 的程序顺序 ($<_(italic(p))$)])
+      content((x1, ytop + 0.3), anchor: "center", text(size: 7.6pt)[核 C1 的程序顺序 (<#_op[p])])
+      content((xm, ytop + 0.3), anchor: "center", text(size: 7.6pt)[内存顺序 (<#_op[m])])
+      content((x2, ytop + 0.3), anchor: "center", text(size: 7.6pt)[核 C2 的程序顺序 (<#_op[p])])
     }
     let y = y0
     for (side, lab) in rows {
       if side == "L" {
         content((3.35, y + 0.25), anchor: "center", text(size: 7.2pt)[#raw(lab)])
-        line((x1 + 0.06, y), (xm - 0.08, y), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x1 + 0.06, y), (xm - 0.08, y), mark: (end: "stealth"), stroke: (paint: luma(50), thickness: 0.5pt, dash: "dashed"))
       } else {
         content((9.25, y + 0.25), anchor: "center", text(size: 7.2pt)[#raw(lab)])
-        line((x2 - 0.06, y), (xm + 0.08, y), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x2 - 0.06, y), (xm + 0.08, y), mark: (end: "stealth"), stroke: (paint: luma(50), thickness: 0.5pt, dash: "dashed"))
       }
       y -= dy
     }
@@ -194,15 +197,16 @@ TSO 确实允许一些不直观的执行结果。表 4.3 给出了表 4.1 程序
         line((xm, 4.55), (xm, 0.15), mark: (end: "stealth"), stroke: 1.0pt)
         line((x2, 4.55), (x2, 0.15), mark: (end: "stealth"), stroke: 0.5pt)
         // S1/L1：左侧存储被延迟到加载之后进入内存顺序（TSO 允许存储→加载重排）
+        let dash4 = (paint: luma(50), thickness: 0.5pt, dash: "dashed")
         content((3.35, 4.4), anchor: "center", text(size: 7.2pt)[#raw("S1: x = NEW; /* NEW */")])
-        line((x1 + 0.06, 4.05), (4.7, 4.05), (xm - 0.08, 1.7), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x1 + 0.06, 4.05), (4.7, 4.05), (xm - 0.08, 1.7), mark: (end: "stealth"), stroke: dash4)
         content((3.35, 3.52), anchor: "center", text(size: 7.2pt)[#raw("L1: r1 = y; /* 0 */")])
-        line((x1 + 0.06, 3.2), (xm - 0.08, 3.2), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x1 + 0.06, 3.2), (xm - 0.08, 3.2), mark: (end: "stealth"), stroke: dash4)
         // S2/L2：右侧同理
         content((9.25, 4.4), anchor: "center", text(size: 7.2pt)[#raw("S2: y = NEW; /* NEW */")])
-        line((x2 - 0.06, 4.05), (7.9, 4.05), (xm + 0.08, 1.5), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x2 - 0.06, 4.05), (7.9, 4.05), (xm + 0.08, 1.5), mark: (end: "stealth"), stroke: dash4)
         content((9.25, 3.22), anchor: "center", text(size: 7.2pt)[#raw("L2: r2 = x; /* 0 */")])
-        line((x2 - 0.06, 2.9), (xm + 0.08, 2.9), mark: (end: "stealth"), stroke: 0.5pt)
+        line((x2 - 0.06, 2.9), (xm + 0.08, 2.9), mark: (end: "stealth"), stroke: dash4)
         // 结果
         content((9.25, 0.82), anchor: "center", text(size: 7.6pt)[结果：$(r_1, r_2) = (0, 0)$])
       })
@@ -229,28 +233,29 @@ TSO 确实允许一些不直观的执行结果。表 4.3 给出了表 4.1 程序
     line((x1, 4.75), (x1, 0.15), mark: (end: "stealth"), stroke: 0.5pt)
     line((xm, 4.75), (xm, 0.15), mark: (end: "stealth"), stroke: 1.0pt)
     line((x2, 4.75), (x2, 0.15), mark: (end: "stealth"), stroke: 0.5pt)
-    content((x1, 5.05), anchor: "center", text(size: 7.6pt)[核 C1 的程序顺序 ($<_(italic(p))$)])
-    content((xm, 5.05), anchor: "center", text(size: 7.6pt)[内存顺序 ($<_(italic(m))$)])
-    content((x2, 5.05), anchor: "center", text(size: 7.6pt)[核 C2 的程序顺序 ($<_(italic(p))$)])
+    let dash43 = (paint: luma(50), thickness: 0.5pt, dash: "dashed")
+    content((x1, 5.05), anchor: "center", text(size: 7.6pt)[核 C1 的程序顺序 (<#_op[p])])
+    content((xm, 5.05), anchor: "center", text(size: 7.6pt)[内存顺序 (<#_op[m])])
+    content((x2, 5.05), anchor: "center", text(size: 7.6pt)[核 C2 的程序顺序 (<#_op[p])])
     // 左侧：S1 被延迟；L1/L2 直接进入内存顺序
     content((3.35, 4.4), anchor: "center", text(size: 7.2pt)[#raw("S1: x = NEW; /* NEW */")])
-    line((x1 + 0.06, 4.15), (4.55, 4.15), (xm - 0.08, 1.68), mark: (end: "stealth"), stroke: 0.5pt)
+    line((x1 + 0.06, 4.15), (4.55, 4.15), (xm - 0.08, 2.2), mark: (end: "stealth"), stroke: dash43)
     content((3.12, 3.57), anchor: "center", text(size: 7.2pt)[#raw("L1: r1 = x; /* NEW */")])
-    line((x1 + 0.06, 3.32), (xm - 0.08, 3.32), mark: (end: "stealth"), stroke: 0.5pt)
+    line((x1 + 0.06, 3.32), (xm - 0.08, 3.32), mark: (end: "stealth"), stroke: dash43)
     content((3.35, 2.77), anchor: "center", text(size: 7.2pt)[#raw("L2: r2 = y; /* 0 */")])
-    line((x1 + 0.06, 2.52), (xm - 0.08, 2.52), mark: (end: "stealth"), stroke: 0.5pt)
+    line((x1 + 0.06, 2.52), (xm - 0.08, 2.52), mark: (end: "stealth"), stroke: dash43)
     // 右侧：S2 被延迟；L3/L4 直接进入内存顺序
     content((9.25, 4.4), anchor: "center", text(size: 7.2pt)[#raw("S2: y = NEW; /* NEW */")])
-    line((x2 - 0.06, 4.15), (8.05, 4.15), (xm + 0.08, 1.55), mark: (end: "stealth"), stroke: 0.5pt)
+    line((x2 - 0.06, 4.15), (8.05, 4.15), (xm + 0.08, 2.25), mark: (end: "stealth"), stroke: dash43)
     content((9.62, 3.37), anchor: "center", text(size: 7.2pt)[#raw("L3: r3 = y; /* NEW */")])
-    line((x2 - 0.06, 3.12), (xm + 0.08, 3.12), mark: (end: "stealth"), stroke: 0.5pt)
+    line((x2 - 0.06, 3.12), (xm + 0.08, 3.12), mark: (end: "stealth"), stroke: dash43)
     content((9.5, 2.57), anchor: "center", text(size: 7.2pt)[#raw("L4: r4 = x; /* 0 */")])
-    line((x2 - 0.06, 2.32), (xm + 0.08, 2.32), mark: (end: "stealth"), stroke: 0.5pt)
-    // 写缓冲区旁路点与标注
-    circle((4.95, 3.32), radius: 0.08, fill: black, stroke: none)
-    content((5.55, 3.64), anchor: "center", text(size: 7pt)[旁路])
-    circle((7.65, 3.12), radius: 0.08, fill: black, stroke: none)
-    content((7.0, 3.44), anchor: "center", text(size: 7pt)[旁路])
+    line((x2 - 0.06, 2.32), (xm + 0.08, 2.32), mark: (end: "stealth"), stroke: dash43)
+    // 写缓冲区旁路点（位于被延迟的存储斜线与另一行加载线的交点）与标注
+    circle((5.26, 3.32), radius: 0.08, fill: black, stroke: none)
+    content((5.62, 3.62), anchor: "center", text(size: 7pt)[旁路])
+    circle((7.14, 3.12), radius: 0.08, fill: black, stroke: none)
+    content((6.72, 3.42), anchor: "center", text(size: 7pt)[旁路])
     // 结果
     content((9.25, 0.95), anchor: "center", text(size: 7.6pt)[结果：$(r_2, r_4) = (0, 0)$])
     content((9.25, 0.5), anchor: "center", text(size: 7.6pt)[且 $(r_1, r_3) = ("NEW", "NEW")$])
@@ -319,8 +324,8 @@ Sewell 等人 [15] 支持 x86 等价于 TSO 的观点，该工作在 CACM 中有
         line((x + 0.08, 4.5), (x + 0.08, 3.62), mark: (end: "stealth"), stroke: 0.5pt)
         content((x - 0.28, 4.1), anchor: "east", text(size: 6.8pt)[加载])
         // FIFO 写缓冲区
-        rect((x + 0.28, 3.85), (x + 0.74, 4.35), fill: white, stroke: 0.5pt + luma(90))
-        content((x + 0.86, 4.15), anchor: "west", text(size: 6.8pt)[存储])
+        rect((x + 0.12, 3.82), (x + 0.56, 4.35), fill: white, stroke: 0.5pt + luma(90))
+        content((x + 0.68, 4.08), anchor: "west", text(size: 6.8pt)[存储])
       }
       content((5.1, 4.9), anchor: "center", text(size: 8pt)[…])
       // 开关拱形、标签、选择指针与连线
@@ -349,8 +354,8 @@ Sewell 等人 [15] 支持 x86 等价于 TSO 的观点，该工作在 CACM 中有
         line((x - 0.12, 3.62), (x - 0.12, 4.5), mark: (end: "stealth"), stroke: 0.5pt)
         line((x + 0.08, 4.5), (x + 0.08, 3.62), mark: (end: "stealth"), stroke: 0.5pt)
         content((x - 0.28, 4.1), anchor: "east", text(size: 6.8pt)[加载])
-        rect((x + 0.28, 3.85), (x + 0.74, 4.35), fill: white, stroke: 0.5pt + luma(90))
-        content((x + 0.86, 4.15), anchor: "west", text(size: 6.8pt)[存储])
+        rect((x + 0.12, 3.82), (x + 0.56, 4.35), fill: white, stroke: 0.5pt + luma(90))
+        content((x + 0.68, 4.08), anchor: "west", text(size: 6.8pt)[存储])
       }
       content((5.1, 4.9), anchor: "center", text(size: 8pt)[…])
       // 缓存一致内存系统
@@ -446,21 +451,20 @@ Goodman [7] 公开讨论了处理器一致性（processor consistency，PC）的
 
 #fig([4.5], [比较内存一致性模型。])[
   #set par(first-line-indent: 0em)
+  // 维恩图几何按原书比例：全集框 5.4×4.3，两模型大圆大幅相交，
+  // TSO 圆位于交集上部、SC 圆内切于 TSO 顶部。
   #let _venn() = canvas({
     import draw: *
-    // 全集框
-    rect((0.0, 0.0), (5.4, 3.6), fill: none, stroke: 0.5pt + luma(120))
-    // MC1 与 MC2 两个相交圆
-    circle((1.85, 2.05), radius: 1.2, stroke: 0.5pt)
-    circle((3.55, 2.05), radius: 1.2, stroke: 0.5pt)
-    // TSO 圆及其内部的 SC 圆
-    circle((2.7, 2.05), radius: 0.72, stroke: 0.5pt)
-    circle((2.7, 2.42), radius: 0.34, stroke: 0.5pt)
-    content((0.12, 2.05), anchor: "west", text(size: 7.6pt)[MC1])
-    content((5.28, 2.05), anchor: "east", text(size: 7.6pt)[MC2])
-    content((2.7, 2.42), anchor: "center", text(size: 7.2pt)[SC])
-    content((2.7, 1.72), anchor: "center", text(size: 7.4pt)[TSO])
-    content((2.7, 0.38), anchor: "center", text(size: 7.6pt)[ALL])
+    rect((0.0, 0.0), (5.4, 4.3), fill: none, stroke: 0.5pt + luma(120))
+    circle((2.61, 2.20), radius: 1.51, stroke: 0.5pt)
+    circle((3.35, 2.20), radius: 1.51, stroke: 0.5pt)
+    circle((3.02, 2.63), radius: 0.946, stroke: 0.5pt)
+    circle((3.02, 3.25), radius: 0.443, stroke: 0.5pt)
+    content((1.42, 2.20), anchor: "center", text(size: 7.6pt)[MC1])
+    content((4.52, 2.20), anchor: "center", text(size: 7.6pt)[MC2])
+    content((3.02, 3.25), anchor: "center", text(size: 7.2pt)[SC])
+    content((3.02, 2.28), anchor: "center", text(size: 7.4pt)[TSO])
+    content((2.97, 0.95), anchor: "center", text(size: 7.6pt)[ALL])
   })
   #align(center)[
     #grid(

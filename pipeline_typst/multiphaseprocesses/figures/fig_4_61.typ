@@ -5,7 +5,7 @@
 // 上排：图 4.60 1-十二烯/水/Marilpal 体系相图
 //   (a) 相图：表面活性剂浓度 — 温度，标出 3φ 三相区、2φ 乳状液区与 1φ 单相区；
 //   (b) 三相区边界温度随乙氧基化度（EO）的变化，附两相/三相微观结构示意插图；
-//   下附英文图注 "Figure 4.60: … [214]."。
+//   下附英文图注 "图 4.60：……[214]。"。
 // 下排：
 //   (a) 初始氢甲酰化速率随表面活性剂浓度的变化（含误差棒与趋势线）；
 //   (b) 不同温度（95/90/85/80 °C）下 TOF 随 EO 的变化。
@@ -61,13 +61,13 @@
 // 数据标记
 #let mark(px, py, kind, col: c-ink, sz: 5.5, fill: none) = {
   let st = stroke(paint: col, thickness: 1.2pt)
-  if kind == "circle" {
+  if kind == "圆圈" {
     draw.circle(P(px, py), radius: sz * u, fill: if fill == none { col } else { fill }, stroke: if fill == none { none } else { st })
-  } else if kind == "square" {
+  } else if kind == "正方形" {
     draw.rect(P(px - sz * 0.9, py - sz * 0.9), P(px + sz * 0.9, py + sz * 0.9), fill: if fill == none { col } else { fill }, stroke: if fill == none { none } else { st })
-  } else if kind == "triup" {
+  } else if kind == "上三角" {
     draw.line(P(px - sz, py + sz * 0.8), P(px + sz, py + sz * 0.8), P(px, py - sz), close: true, fill: col, stroke: none)
-  } else if kind == "tridown" {
+  } else if kind == "下三角" {
     draw.line(P(px - sz, py - sz * 0.8), P(px + sz, py - sz * 0.8), P(px, py + sz), close: true, fill: col, stroke: none)
   }
 }
@@ -96,7 +96,7 @@
   // 次刻度：x 每 1 wt%，y 每 1
   for i in range(0, 31) { draw.line(P(XC(i), 1117), P(XC(i), 1112), stroke: thin) }
   for i in range(0, 31) { draw.line(P(58, YC(i)), P(63, YC(i)), stroke: thin) }
-  T(290, 1158, sz: 14pt)[Surfactant concentration [wt%]]
+  T(290, 1158, sz: 14pt)[Surfactant concentration [重量%]]
   draw.content(P(26, 946), rotate(-90deg, reflow: true, text(size: 14pt, fill: c-ink)[Initial rate of hydroformylation [mol L#super[−1] s#super[−1]]]), anchor: "center")
 
   let pts = ((1, 1.16), (2, 3.13), (4, 7.7), (5, 8.86), (6, 9.22), (7, 11.73), (10, 15.13), (15, 22.29), (20, 21.13), (25, 24.26), (30, 23.55))
@@ -110,7 +110,7 @@
     draw.line(P(px, YC(p.at(1) - e)), P(px, YC(p.at(1) + e)), stroke: thin)
     draw.line(P(px - 5, YC(p.at(1) + e)), P(px + 5, YC(p.at(1) + e)), stroke: thin)
     draw.line(P(px - 5, YC(p.at(1) - e)), P(px + 5, YC(p.at(1) - e)), stroke: thin)
-    mark(px, py, "square", sz: 4.8)
+    mark(px, py, "正方形", sz: 4.8)
   }
 
   // ===================================================================
@@ -126,7 +126,7 @@
   // 次刻度：x 每 0.5，y 每 10
   for i in range(0, 9) { draw.line(P(XD(5 + 0.5 * i), 1111), P(XD(5 + 0.5 * i), 1106), stroke: thin) }
   for i in range(0, 41) { draw.line(P(589, YD(10 * i)), P(594, YD(10 * i)), stroke: thin) }
-  T(820, 1158, sz: 14pt)[Degree of Ethoxylation (EO)]
+  T(820, 1158, sz: 14pt)[乙氧基化度 (EO)]
   draw.content(P(555, 946), rotate(-90deg, reflow: true, text(size: 14pt, fill: c-ink)[TOF [h#super[−1]]]), anchor: "center")
 
   // 四组数据点（EO = 5..9）
@@ -140,15 +140,15 @@
   line-series(((XD(5), YD(135)), (XD(9), YD(170))), col: c-blue, st: 1.4pt)
   line-series(((XD(5), YD(115)), (XD(9), YD(98))), col: c-green, st: 1.4pt)
   for i in range(0, 5) {
-    mark(XD(5 + i), YD(s95.at(i)), "square", col: c-ink, sz: 5)
-    mark(XD(5 + i), YD(s90.at(i)), "circle", col: c-red, sz: 5)
-    mark(XD(5 + i), YD(s85.at(i)), "triup", col: c-blue, sz: 5.5)
-    mark(XD(5 + i), YD(s80.at(i)), "tridown", col: c-green, sz: 5.5)
+    mark(XD(5 + i), YD(s95.at(i)), "正方形", col: c-ink, sz: 5)
+    mark(XD(5 + i), YD(s90.at(i)), "圆圈", col: c-red, sz: 5)
+    mark(XD(5 + i), YD(s85.at(i)), "上三角", col: c-blue, sz: 5.5)
+    mark(XD(5 + i), YD(s80.at(i)), "下三角", col: c-green, sz: 5.5)
   }
 
   // 图例
   draw.rect(P(617, 790), P(748, 872), radius: 6 * u, fill: white, stroke: thin)
-  let entries = (("square", c-ink, [95 °C]), ("circle", c-red, [90 °C]), ("triup", c-blue, [85 °C]), ("tridown", c-green, [80 °C]))
+  let entries = (("正方形", c-ink, [95 °C]), ("圆圈", c-red, [90 °C]), ("上三角", c-blue, [85 °C]), ("下三角", c-green, [80 °C]))
   for (i, (kind, col, lab)) in entries.enumerate() {
     let cy = 801 + i * 20
     draw.line(P(628, cy), P(660, cy), stroke: stroke(paint: col, thickness: 1.2pt))

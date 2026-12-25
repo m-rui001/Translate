@@ -285,10 +285,10 @@
   draw.line(P(435, 51), P(420, 43), stroke: dim)
   draw.line(P(435, 51), P(420, 59), stroke: dim)
   // Cycle i 文字（i 斜体）
-  draw.content(P(362.5, 31), anchor: "center", text(size: 14.5pt, fill: c-ink)[Cycle #text(style: "italic")[i]])
+  draw.content(P(362.5, 31), anchor: "center", text(size: 8.73pt, fill: c-ink)[Cycle #text(style: "italic")[i]])
 
   // Preparation Time 文字与标注线
-  draw.content(P(187, 106), anchor: "center", text(size: 14.5pt, fill: c-ink)[Preparation Time])
+  draw.content(P(187, 106), anchor: "center", text(size: 8.73pt, fill: c-ink)[准备时间])
   draw.line(P(95, 122.5), P(337, 122.5), stroke: dim)
   // 左端指向右的箭头（尖端在 290.5）
   draw.line(P(290.5, 122.5), P(276, 114), stroke: dim)
@@ -298,7 +298,7 @@
   draw.line(P(337, 122.5), P(351, 131), stroke: dim)
 
   // Time Horizon 文字与双箭头（y = 516.5，x 44.5 ↔ 632.5，两端竖短线）
-  draw.content(P(340.5, 502), anchor: "center", text(size: 14.5pt, fill: c-ink)[Time Horizon])
+  draw.content(P(340.5, 502), anchor: "center", text(size: 8.73pt, fill: c-ink)[时间范围])
   draw.line(P(44.5, 516.5), P(632.5, 516.5), stroke: dim)
   draw.line(P(44.5, 500), P(44.5, 530), stroke: dim)
   draw.line(P(632.5, 500), P(632.5, 530), stroke: dim)
@@ -351,9 +351,9 @@
   // 图例框（右上）：Substrate（蓝实线）/ Product（橙虚线）
   draw.rect(P(501, 25), P(691, 97), radius: 9 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 0.9pt))
   draw.line(P(512, 52), P(569, 52), stroke: stroke(paint: c-blue, thickness: 1.6pt))
-  draw.content(P(583, 52), anchor: "west", text(size: 14pt, fill: c-ink)[Substrate])
+  draw.content(P(583, 52), anchor: "west", text(size: 8.43pt, fill: c-ink)[基材])
   draw.line(P(512, 82), P(569, 82), stroke: stroke(paint: c-yellow, thickness: 1.5pt, dash: (4.5pt, 2.6pt)))
-  draw.content(P(583, 82), anchor: "west", text(size: 14pt, fill: c-ink)[Product])
+  draw.content(P(583, 82), anchor: "west", text(size: 8.43pt, fill: c-ink)[产品])
 
   // ===================================================================
   // 二、图注（两行，右端在页面右缘裁切）
@@ -361,14 +361,14 @@
   draw.content(
     P(10, 583),
     anchor: "west",
-    text(size: 11.8pt, fill: c-ink)[
-      #text(weight: "bold")[Figure 5.46:] Operational cycles of the SBR in the RSBR-CSTR-tande
+    text(size: 7.11pt, fill: c-ink)[
+      #text(weight: "bold")[图5.46：] Operational cycles of the SBR in the RSBR-CSTR-tande
     ],
   )
   draw.content(
     P(10, 616),
     anchor: "west",
-    text(size: 11.8pt, fill: c-ink)[time for emptying and filling of the reactor vessel (taken with perm],
+    text(size: 7.11pt, fill: c-ink)[反应器容器的排空和加注时间（使用……测量）],
   )
 
   // ===================================================================
@@ -407,19 +407,19 @@
   }
   // 刻度数字
   for i in range(0, 5) {
-    draw.content(P(x-ticks.at(i), 1140), anchor: "center", text(size: 13pt, fill: c-ink, str(i * 10)))
+    draw.content(P(x-ticks.at(i), 1140), anchor: "center", text(size: 7.83pt, fill: c-ink, str(i * 10)))
   }
   let ylabs = ("0.00", "0.02", "0.04", "0.06", "0.08", "0.10", "0.12")
   for i in range(0, 7) {
-    draw.content(P(112, y-ticks.at(i)), anchor: "east", text(size: 13pt, fill: c-ink, ylabs.at(6 - i)))
+    draw.content(P(112, y-ticks.at(i)), anchor: "east", text(size: 7.83pt, fill: c-ink, ylabs.at(6 - i)))
   }
 
   // 坐标轴标题
-  draw.content(P(405, 1173), anchor: "center", text(size: 13.5pt, style: "italic", fill: c-ink)[t / h])
+  draw.content(P(405, 1173), anchor: "center", text(size: 8.13pt, style: "italic", fill: c-ink)[t / h])
   draw.content(
     P(27.5, 909),
     anchor: "center",
-    box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 13.5pt, style: "italic", fill: c-ink)[n#sub[i] /mol])),
+    box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 8.13pt, style: "italic", fill: c-ink)[n#sub[i] /mol])),
   )
 
   // 四条曲线：先画细实线/虚线，再画粗黄色曲线（原图叠放顺序）
@@ -427,7 +427,7 @@
   let pts-red = cv-red.map(p => P(p.at(0), p.at(1)))
   let pts-green = cv-green.map(p => P(p.at(0), p.at(1)))
   let pts-yellow = cv-yellow.map(p => P(p.at(0), p.at(1)))
-  draw.line(..pts-blue, stroke: stroke(paint: c-blue, thickness: 1.0pt, dash: (2.0pt, 1.9pt)))
+  draw.line(..pts-blue, stroke: stroke(paint: c-blue, thickness: 1.1pt, dash: (3.2pt, 2.0pt)))
   draw.line(..pts-red, stroke: stroke(paint: c-red, thickness: 0.85pt))
   draw.line(..pts-green, stroke: stroke(paint: c-green, thickness: 0.85pt))
   draw.line(..pts-yellow, stroke: stroke(paint: c-yellow, thickness: 1.35pt))
@@ -435,11 +435,11 @@
   // 图例框（置于绘图区上部中央，覆盖曲线）
   draw.rect(P(344, 710), P(665, 779), radius: 9 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 0.9pt))
   draw.line(P(352, 727), P(398, 727), stroke: stroke(paint: c-blue, thickness: 1.5pt, dash: (4pt, 2.5pt)))
-  draw.content(P(417, 727), anchor: "west", text(size: 13pt, fill: c-ink)[#text(style: "italic")[i]C12en])
+  draw.content(P(417, 727), anchor: "west", text(size: 7.83pt, fill: c-ink)[#text(style: "italic")[i]C12en])
   draw.line(P(522, 727), P(568, 727), stroke: stroke(paint: c-green, thickness: 1.5pt))
-  draw.content(P(583, 727), anchor: "west", text(size: 13pt, fill: c-ink)[#text(style: "italic")[i]C13al])
+  draw.content(P(583, 727), anchor: "west", text(size: 7.83pt, fill: c-ink)[#text(style: "italic")[i]C13al])
   draw.line(P(352, 757.5), P(398, 757.5), stroke: stroke(paint: c-yellow, thickness: 1.5pt))
-  draw.content(P(417, 757.5), anchor: "west", text(size: 13pt, fill: c-ink)[#text(style: "italic")[n]C13al])
+  draw.content(P(417, 757.5), anchor: "west", text(size: 7.83pt, fill: c-ink)[#text(style: "italic")[n]C13al])
   draw.line(P(522, 757.5), P(568, 757.5), stroke: stroke(paint: c-red, thickness: 1.5pt))
-  draw.content(P(583, 757.5), anchor: "west", text(size: 13pt, fill: c-ink)[#text(style: "italic")[n]C12an])
+  draw.content(P(583, 757.5), anchor: "west", text(size: 7.83pt, fill: c-ink)[#text(style: "italic")[n]C12an])
 })

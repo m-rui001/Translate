@@ -452,7 +452,7 @@ Ivanov, Maxim, Mart Kals, Marina Kacevska, Andres Metspalu, Magnus Ingelman-Sund
 
 ] <ref-Ivanov2013-se>
 #block(above: 0.85em, below: 0.85em)[
-James, G., D. Witten, T. Hastie, and R. Tibshirani. 2013. #emph[An Introduction to Statistical Learning: With Applications in r]. Springer Texts in Statistics. Springer New York. #link("https://books.google.de/books?id=qcI\\_AAAAQBAJ").
+James, G., D. Witten, T. Hastie, and R. Tibshirani. 2013. #emph[An Introduction to Statistical Learning: With Applications in r]. Springer Texts in Statistics. Springer New York. #link("https://books.google.de/books?id=qcI_AAAAQBAJ").
 
 ] <ref-james2013introduction>
 #block(above: 0.85em, below: 0.85em)[

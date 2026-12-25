@@ -1,9 +1,9 @@
 #import "../template.typ": *
 == 第 21 章　纠缠辅助经典通信
 
-We have learned that shared entanglement is often helpful in quantum #idxterm("纠缠辅助的经典通信") communication. This is certainly true for the case of a noiseless qubit channel. Without shared entanglement, the most classical information that a sender can reliably transmit over a noiseless qubit channel is just one classical bit (recall 习题 4.2.2 and #idxterm("霍列沃界")the Holevo bound in 习题 11.9.2). With shared entanglement, they can achieve the super-dense coding resource inequality from 第 7 章:
+我们已经知道，共享纠缠在量子 #idxterm("纠缠辅助的经典通信")通信中往往很有帮助。对于无噪量子比特信道的情形，这当然是正确的。在没有共享纠缠的情况下，发送方通过无噪量子比特信道能够可靠传输的经典信息至多只是一个经典比特（回忆习题 4.2.2 以及习题 11.9.2 中的 #idxterm("霍列沃界")霍列沃界）。有了共享纠缠，他们可以实现第 7 章中的超密集编码资源不等式：
 #eqn("21.1",[$ [q arrow.r q] + [q q] gt.eq 2 [c arrow.r c] . $])
- That is, using one noiseless qubit channel and one shared noiseless ebit, the sender can reliably transmit two classical bits.
+ 也就是说，使用一个无噪量子比特信道和一个共享的无噪 ebit，发送方可以可靠地传输两个经典比特。
 
 一个自然值得我们考虑的问题是，共享纠缠是否能在噪声量子信道上帮助传输经典信息$cal(N)$。作为第一个简化假设，我们让爱丽丝和鲍勃能够获得无限供应的纠缠，不管他们希望以何种形式使用，并且我们希望知道爱丽丝在这样的纠缠辅助量子信道上可以可靠地向鲍勃传输多少经典信息。也就是说，我们希望确定以下资源不等式中经典通信的最高可达速率$med C$
 #eqn("21.2",[$ ⟨cal(N)⟩ + oo [q q] gt.eq C [c arrow.r c] . $])
@@ -34,7 +34,7 @@ We have learned that shared entanglement is often helpful in quantum #idxterm("�
 。Alice通过$n$的独立使用将系统$A^(' n)$传输出去. 嘈杂信道 $cal(N)_(A' arrow.r B)$，导致以下状态：
 #eqn("21.5",[$ cal(N)_(A^(' n) arrow.r B^n) \( cal(E)_(T_A arrow.r A^(' n))^m \( Psi_(T_A T_B) \) \) \, $])
 ，其中 $cal(N)_(A^(' n) arrow.r B^n) ≡ \( cal(N)_(A' arrow.r B) \)^(⊗ n)$。 Bob 接收系统 $B^n$，并将其与他持有的纠缠部分 $T_B$ 结合，随后对信道输出 $B^n$ 和他持有的纠缠部分 $T_B$ 执行 POVM ${ Lambda_(B^n T_B)^m }$，以检测 Alice 传输的消息 $m$。图 21.1 展示了这种纠缠辅助经典通信的一般协议。
-#fig("21.1", [用于纠缠辅助经典通信的最通用协议。爱丽丝将编码器应用于她的经典信息 $M$ 和她持有的纠缠份额 $T_A$，然后将编码后的系统 $A^(' n)$ 输入到多次信道使用中。鲍勃接收信道的输出，将其与他持有的纠缠份额结合，并执行一些解码操作来估计爱丽丝传输的信息。])[#image("/figures/F11206.png", width: 90%)]
+#fig("21.1", [用于纠缠辅助经典通信的最通用协议。爱丽丝将编码器应用于她的经典信息 $M$ 和她持有的纠缠份额 $T_A$，然后将编码后的系统 $A^(' n)$ 输入到多次信道使用中。鲍勃接收信道的输出，将其与他持有的纠缠份额结合，并执行一些解码操作来估计爱丽丝传输的信息。])[#image("/figures/F11206.svg", width: 90%)]
 
 
 设 $M'$ 表示对应于 Bob 的解码 POVM 输出的随机变量（这表示 Bob 对消息的估计）。Bob 正确解码 Alice 消息的概率是 
@@ -62,7 +62,7 @@ We have learned that shared entanglement is often helpful in quantum #idxterm("�
  回想习题 3.7.11 中提到的状态集合 ${\| Phi^(x \, z) chevron.r_(A B)}_(x \, z = 0)^(d - 1)$ 形成了一个完整的正交归一基：
 #eqn("21.12",[$ chevron.l Phi^(x_1 \, z_1) \| Phi^(x_2 \, z_2) chevron.r_(A B) = delta_(x_1 \, x_2) delta_(z_1 \, z_2) \, ∑_(x \, z = 0)^(d - 1) \| Phi^(x \, z) chevron.r chevron.l Phi^(x \, z) \|_(A B) = I_(A B) . $])
  设 $pi_(A B)$ 表示 Alice 和 Bob 系统上的最大混合态：$pi_(A B) ≡ I_(A B) \/ d^2$，并设 $pi_A$ 和 $pi_B$ 分别表示 Alice 和 Bob 系统上的最大混合态：$pi_A ≡ I_A \/ d$ 和 $pi_B ≡ I_B \/ d$。注意 $pi_(A B) = pi_A ⊗ pi_B$。
-#fig("21.2", [一个简单的方案，受超密编码启发，使爱丽丝和鲍勃能够利用共享纠缠和嘈杂信道，在鲍勃的接收端建立一个集合。])[#image("/figures/F11207.png", width: 100%)]
+#fig("21.2", [一个简单的方案，受超密编码启发，使爱丽丝和鲍勃能够利用共享纠缠和嘈杂信道，在鲍勃的接收端建立一个集合。])[#image("/figures/F11207.svg", width: 100%)]
 
 
 我们现在考虑一个简单的策略，该策略受到超密编码和定理 20.3.1 中 HSW 编码方案的启发，Alice 和 Bob 可以使用该策略进行纠缠辅助的经典通信。也就是说，我们展示了如何通过类似超密编码的策略在 Bob 的接收端产生一个特定的集合，然后我们可以应用 HSW 编码定理，从而确定存在一个良好的纠缠辅助经典通信编码。假设 Alice 和 Bob 拥有一个最大纠缠的 qudit 态 $\|Phi⟩_(A B)$。Alice 随机均匀地选择两个符号 $x$ 和 $z$，每个符号在 ${0 \, dots.h \, d - 1}$ 中。她将算符 $X \( x \) Z \( z \)$ 作用于最大纠缠态的她那一部分 $\|Phi⟩_(A B)$，所得状态为 $\| Phi^(x \, z) chevron.r_(A B)$。然后她通过嘈杂通道 $cal(N)_(A arrow.r B')$ 发送她的系统 $A$，而 Bob 从信道接收输出 $B'$。整个系统上的噪声信道是 $cal(N)_(A arrow.r B') ⊗ "id"_B$，Bob 接收到的集合如下：
@@ -223,7 +223,7 @@ We have learned that shared entanglement is often helpful in quantum #idxterm("�
 
 
 在爱丽丝通过信道传输了她的纠缠辅助量子码字之后，鲍勃的任务是确定爱丽丝传输了哪个信息 $m$，他应该使用某个依赖于码选择随机性的 POVM ${Lambda^m}$ 来完成。图 21.3 描述了该协议。
-#fig("21.3", [(a) 爱丽丝与鲍勃共享许多份纯双分量状态$\|phi⟩^(⊗ n)$。她根据形式如（21.38）中的某个酉变换$m$来编码信息。她通过量子信道的多次使用传输其共享的纠缠辅助量子码字，而鲍勃的任务是确定她传输了哪条信息。(b) 爱丽丝在其共享的纠缠$\|phi⟩^(⊗ n)$上的局部作用即对其部分$A^n$进行酉变换$U \( s \( m \) \)$，等同于她在鲍勃的共享部分$B^n$上非局部地作用$U^T \( s \( m \) \)$。这是因为（21.38）中酉变换的特殊结构所致。])[#image("/figures/F11208.png", width: 100%)]
+#fig("21.3", [(a) 爱丽丝与鲍勃共享许多份纯双分量状态$\|phi⟩^(⊗ n)$。她根据形式如（21.38）中的某个酉变换$m$来编码信息。她通过量子信道的多次使用传输其共享的纠缠辅助量子码字，而鲍勃的任务是确定她传输了哪条信息。(b) 爱丽丝在其共享的纠缠$\|phi⟩^(⊗ n)$上的局部作用即对其部分$A^n$进行酉变换$U \( s \( m \) \)$，等同于她在鲍勃的共享部分$B^n$上非局部地作用$U^T \( s \( m \) \)$。这是因为（21.38）中酉变换的特殊结构所致。])[#image("/figures/F11208.svg", width: 100%)]
 
 
 此时，我们希望利用第 16 章的#idxterm("打包引理")打包引理，以建立 Bob 的可靠解码 POVM 的存在性。回想一下，打包引理需要四个对象，并且这四个对象应满足（16.11）–（16.14）中的四个不等式。第一个需要的对象是一个集合，Alice 和 Bob 可以从中随机选择编码，在我们的案例中，该集合是
@@ -482,7 +482,7 @@ lt.eq 2^(- n [H \( B' \)_rho + H \( B \)_rho - eta \( n \, delta \) - c delta]) 
 #proofblock[我们定义对量子反馈信道的自由访问意味着存在一个连接接收方 Bob 与发送方 Alice 的任意大维度的无噪声量子信道。界 LHS $gt.eq$ RHS 是成立的，因为 Bob 可以使用量子反馈信道与 Alice 建立任意大量的纠缠。然后他们只需执行第 21.4 节中的协议即可实现纠缠辅助经典信道容量。
 
 左边界 LHS $lt.eq$ 右边界 RHS 不那么明显，它需要与定理 21.5.1 的证明不同的证明。我们首先需要确定在量子反馈信道辅助下进行经典通信的最一般协议。图 21.4 描绘了这样的一个协议。
-#fig("21.4", [三轮使用量子反馈信道进行经典通信的最通用协议。])[#image("/figures/F11209.png", width: 100%)]
+#fig("21.4", [三轮使用量子反馈信道进行经典通信的最通用协议。])[#image("/figures/F11209.svg", width: 100%)]
  协议开始于 Alice 准备一个经典寄存器 $M$，其中含有一个要发送的均匀随机消息，该消息与某个系统 $A'_0$ 相关联。Bob 利用量子反馈信道向 Alice 发送一个量子系统 $X_0$，该系统与某个量子系统 $B'_1$ 相关联。Alice 执行编码 $cal(E)_(A'_0 X_0 arrow.r A'_1 A_1)^1$。Alice 将系统 $A_1$ 通过信道的第一次使用 $cal(N)$ 发送出去。Bob 现在应用解码信道 $cal(D)_(B_1 B'_1 arrow.r X_1 B'_2)^1$。Alice 的下一次编码发生，整个过程重复。最后 鲍勃的解码信道输出一个经典系统$M'$，其中包含鲍勃对爱丽丝传输信息的估计。在应用第$n$个信道$cal(N)_(A_n arrow.r B_n)$之后，寄存器$M B_n B'_n$的状态具有以下形式：
 #eqn("21.125",[$ omega_(M B_n B'_n)^((n)) ≡ cal(N)_(A_n arrow.r B_n) \( rho_(M B'_n A_n)^((n)) \) \, $])
 ，其中$rho_(M B'_n A_n)^((n))$是在应用第$n$个编码信道后寄存器$M B'_n A_n$的状态。设$psi_(R^((n)) M B'_n A_n)^((n))$是$rho_(M B'_n A_n)^((n))$的一个纯化，并且设
@@ -541,7 +541,7 @@ lt.eq 2^(- n [H \( B' \)_rho + H \( B \)_rho - eta \( n \, delta \) - c delta]) 
 本节展示了如何计算量子擦除信道和振幅阻尼信道的纠缠辅助经典容量，同时将量子去极化信道和去相位信道的容量留作练习。对于这三种信道（擦除、去极化和去相位），类似超密编码的策略足以实现信道容量。该策略包括爱丽丝对与鲍勃共享的纠缠比特进行局部旋转，通过噪声信道发送其中一半，然后鲍勃在贝尔基底上进行测量以确定爱丽丝发送的内容。该过程在爱丽丝和鲍勃之间引入了一个经典信道，其容量等于原量子信道的纠缠辅助容量（对于去极化、去相位和擦除信道的情况）。对于振幅阻尼 对于该信道，这种类似超密集编码的策略无法达到容量——通常情况下，Bob需要对所有信道输出进行大规模的集体测量，才能确定Alice的消息。
 
 图 21.5 绘制了这四个信道在纠缠辅助下的容量随噪声参数变化的情况。如预期，去极化信道的表现最差，因为它是一个“最坏情况”信道——它要么传输量子态，要么将其替换为完全随机的量子态。擦除信道的容量则是一条线性下降到零的直线——这是因为接收方可以轻松确定他从信道接收到信号的比例。去相干信道最终会变成一个完全经典的信道，对于这种信道，纠缠无法将容量提高到每次使用信道超过一比特。最后，也许最有趣的曲线是幅度阻尼信道的曲线。当噪声参数小于 $1 \/ 2$ 时，该信道的容量是凸的；而当噪声参数较大时则是凹的。 当它大于 $1 \/ 2$.
-#fig("21.5", [振幅阻尼信道、擦除信道、退极化信道和去相位信道的纠缠辅助经典容量，作为每个信道噪声参数的函数。])[#image("/figures/F11210.png", width: 80%)]
+#fig("21.5", [振幅阻尼信道、擦除信道、退极化信道和去相位信道的纠缠辅助经典容量，作为每个信道噪声参数的函数。])[#image("/figures/F11210.svg", width: 80%)]
  时
 
 

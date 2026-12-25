@@ -225,15 +225,15 @@
       #line(length: 100%, stroke: 1.0pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.1em, below: 0.5em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.1em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.3pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.32em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.5pt, fill: luma(40), it)
   ]

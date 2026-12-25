@@ -249,6 +249,7 @@ Legendre-Fenchel 变换， 又称凸共轭， 是把一个函数 $f$ 变换为�
 #v(0.4em)
 #align(center)[#align(center)[#table(
     columns: 6,
+    inset: (x: 6pt, y: 9pt),
     align: (left,center,center,center,center,center,),
     table.header([函数], [范数], [定义域], [共轭], [对偶范数], [对偶定义域],),
     table.hline(),

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "template.typ": *
 #import "cetz_dags.typ": *
 #show: book
@@ -25,7 +26,10 @@
 #include "chapters/ch11.typ"
 #include "chapters/ch12.typ"
 #include "chapters/ch13.typ"
-#include "chapters/ch14.typ"
+#[
+  #set par(leading: 0.84em, spacing: 0.7em)
+  #include "chapters/ch14.typ"
+]
 #include "chapters/ch15.typ"
 #include "chapters/ch16.typ"
 #include "chapters/ch17.typ"

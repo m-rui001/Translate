@@ -199,7 +199,7 @@
 
   // ============ 面板 (a) ============
   panel-badge(105, 30, "a")
-  draw.content(P(267, 53), anchor: "center", name-text("n-undecanal"))
+  draw.content(P(267, 53), anchor: "center", name-text("正十一醛"))
   draw-triangle(tri-a)
   draw-ticks(tri-a)
   corner-ones(tri-a)
@@ -212,28 +212,31 @@
   // 标记：左端（底左顶点附近）3 组，右端 3 组；橙三角与青菱形交替出现
   // 原图中橙三角绘制在青菱形之上，故先画菱形再画三角形
   // 左簇
-  diamond(105, 382)
-  diamond(117, 374.5)
-  diamond(137, 367.5)
-  triangle-mk(110.5, 383.5)
+  diamond(105, 382.5)
+  diamond(116.5, 374.5)
+  diamond(137, 368)
+  triangle-mk(112, 383)
   triangle-mk(122, 378)
-  triangle-mk(151.5, 362)
+  triangle-mk(122, 369)
+  triangle-mk(151, 363)
   // 右簇
-  diamond(359, 341.5)
-  diamond(395.5, 362.5)
-  diamond(410.6, 375)
-  triangle-mk(342.5, 344.5)
-  triangle-mk(382.5, 364.5)
-  triangle-mk(397.5, 375.5)
+  diamond(359, 342)
+  diamond(384, 356)
+  diamond(396, 363)
+  diamond(411, 375)
+  triangle-mk(342, 346)
+  triangle-mk(384, 365)
+  triangle-mk(397, 377)
+  triangle-mk(400, 372)
 
   // 轴名称
-  draw.content(P(67, 426), anchor: "center", name-text("n-dodecane"))
+  draw.content(P(67, 426), anchor: "center", name-text("正十二烷"))
   draw.content(P(268.5, 427), anchor: "center", name-text("w"))
-  draw.content(P(494, 426), anchor: "center", name-text("methanol"))
+  draw.content(P(494, 426), anchor: "center", name-text("甲醇"))
 
   // ============ 面板 (b) ============
   panel-badge(645, 30, "b")
-  draw.content(P(813.5, 53), anchor: "center", name-text("water"))
+  draw.content(P(813.5, 53), anchor: "center", name-text("水"))
   draw-triangle(tri-b)
   draw-ticks(tri-b)
   corner-ones(tri-b)
@@ -245,18 +248,18 @@
 
   // 绿色星形标记：底左顶点 2 个重叠星，沿右斜边分布的若干星，底右上方落点 1 个
   for (x, y) in (
-    (645, 389), (654, 389), // 底左顶点处的重叠星
-    (835, 132), (858, 172), // 右斜边上段
-    (884, 222), (891, 231), // 中段紧邻的两颗
-    (905, 256), (915, 277), // 中段
-    (945, 343), (955, 354), // 右下角弯折处两颗
-    (958, 389), // 落到底边上的星
+    (645, 389), (650, 389), // 底左顶点处的重叠星
+    (835, 133), (858, 176), // 右斜边上段
+    (887, 225), (892, 233), // 中段紧邻的两颗
+    (908, 261), (919, 281), // 中段
+    (945, 345), (955, 353), // 右下角弯折处两颗
+    (960, 389), // 落到底边上的星
   ) {
     star(x, y)
   }
 
   // 轴名称
-  draw.content(P(641, 426), anchor: "center", name-text("n-dodecane"))
+  draw.content(P(641, 426), anchor: "center", name-text("正十二烷"))
   draw.content(P(810, 427), anchor: "center", name-text("w"))
-  draw.content(P(999, 426), anchor: "center", name-text("methanol"))
+  draw.content(P(999, 426), anchor: "center", name-text("甲醇"))
 })

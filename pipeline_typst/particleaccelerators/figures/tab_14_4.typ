@@ -1,0 +1,5 @@
+// tab_14_4  ZGOUBI 输入/输出清单（等宽文本矢量重排）
+#set page(width: 15.00cm, height: 8.33cm, margin: 0.08cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 8.25pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#raw(block: true, "A 1 meter long solenoid.\n'MARKER'  opticalLmntsProbSolenoA_S\n'OBJET'\n1000.\n!OBJETstyleKOBJ=2\n1 .\n0.1  0. 0.1 0. 0. 1. 'o'                 !Initial coordinates Yo,To,Zo,Po,Xo,Do\n\n'SOLENOID'\n200                          ! Log particle data to zgoubi.plt, every other 1oo steps\n100.      62.8318530718      ! length (cm);radius (cm); field (kG);[MODL=1] default\n100. 100.             ! Extent of integration regions upstream and downstream of coil\n.01\n0. 0. 0.\n'FAISCEAU'\nREBELOTE'                                              !Used torepeatthesequence\n10 0.1 0                                                            !Repeat lo times\n1\nSOLENOID 111.:20.                           !Varyparameter 11 (=Ro)underSOLENOID\n'MARKER'  opticalLmntsProbSolenoA_E\n'END'")

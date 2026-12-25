@@ -89,8 +89,8 @@ $T_c^pi Q(x, a) = bb(E)_pi[ R + gamma max_(a' in cal(A)) Q(X', a') 1_(X' != x) +
 设 $(x, a, r, x')$ 是根据样本转移模型抽取的。通过代入得到的更新规则为
 
 $Q(x, a) arrow.l cases(
-  (1 - alpha) Q(x, a) + alpha (r + gamma max_(a' in cal(A)) Q(x', a')), "若" x' != x,
-  (1 - alpha) Q(x, a) + alpha (r + gamma Q(x, a)), "否则"
+  (1 - alpha) Q(x, a) + alpha (r + gamma max_(a' in cal(A)) Q(x', a')) & "若" x' != x,
+  (1 - alpha) Q(x, a) + alpha (r + gamma Q(x, a)) & "否则"
 ) .$
 
 与 Q-learning（第 3.7 节）相比，一致性更新规则会增大每个状态下的动作差距，即其算子的定点 $Q_c^\*$ 满足：对所有 $(x, a) in cal(X) times cal(A)$，
@@ -158,7 +158,7 @@ $
 eta(x) = sum_(i=1)^m p_i(x) delta_(theta_i).
 $
 
-式 (6.9) 中的样本目标，是先对一个 $m$ 分类分布 $eta(x')$ 进行推前变换，再进行分类投影。正如我们在第 3.6 节所展示的，对这类变换后分布的投影，可以简洁地用一组系数 $(zeta_(i,j)(r) : i,j in {1, dots, m})$ 表示。根据定义分类投影的三角核与半三角核 $(h_i)_(i=1)^m$（见第 5.6 节），这些系数为
+式 (6.9) 中的样本目标，是先对一个 $m$ 分类分布 $eta(x')$ 进行推前变换，再进行分类投影。#footnote[虽然构造样本目标时不需要动作 $a$，但为保持一致，我们仍将其包含在内。]正如我们在第 3.6 节所展示的，对这类变换后分布的投影，可以简洁地用一组系数 $(zeta_(i,j)(r) : i,j in {1, dots, m})$ 表示。根据定义分类投影的三角核与半三角核 $(h_i)_(i=1)^m$（见第 5.6 节），这些系数为
 
 #eqn("6.10")[$ zeta_(i,j)(r) = h_i ς_(m-1)(r + gamma theta_j - theta_i). $]
 
@@ -167,8 +167,6 @@ $
 $
 p_i(x) arrow.l (1 - alpha) p_i(x) + alpha sum_(j=1)^m zeta_(i,j)(r) p_j(x').
 $
-
-#footnote[虽然构造样本目标时不需要动作 $a$，但为保持一致，我们仍将其包含在内。]
 
 我们的推导表明，只要一开始就有合适的算子，用随机变量替代它们的实现值，就能直接得到一种增量算法。在许多情况下，这比我们在第 3 章最初采用的逐步推导过程更简单。由于随机样本目标是投影贝尔曼算子的无偏估计，因此证明它收敛到不动点 $hat(eta)_(pi c)$ 也更简单；事实上，在本章后半部分，我们将运用同样的技术分析时序差分学习和 CTD。
 
@@ -367,11 +365,7 @@ $U_(k+1)(X_k) = (1 - alpha_k) U_k(X_k) + alpha_hat(k)(O)(U_k, X_k, Y_k)$
 
 这里，$X_k$ 是时刻 $k$ 的源状态（可能是随机的），$hat(O)(U_k, X_k, Y_k)$ 是样本目标，而 $alpha_k$ 是步长（也可能是随机的）。与第 6.2 节中一样，样本经验 $Y_k$ 描述了用于构造样本目标的一组随机变量：例如，一条样本轨迹，或一个样本转移 $ (X_k, A_k, R_k, X'_k) $。
 
-在这一模板下，估计 $U_k$ 描述了算法所维护的变量集合，并构成算法的“预测”。更具体地说，
-
-#footnote[在此语境下，我们甚至允许步长 $alpha_k$ 是随机的。]
-
-#footnote[从否定的角度来说，可能存在一些 $X_0, R_0, X'_0, X_1, dots$ 的实现，使得序列 $ (V_k)_(k >= 0) $ 不收敛；但这类实现构成的集合概率为零。]
+在这一模板下，估计 $U_k$ 描述了算法所维护的变量集合，并构成算法的“预测”。更具体地说，#footnote[在此语境下，我们甚至允许步长 $alpha_k$ 是随机的。]#footnote[从否定的角度来说，可能存在一些 $X_0, R_0, X'_0, X_1, dots$ 的实现，使得序列 $ (V_k)_(k >= 0) $ 不收敛；但这类实现构成的集合概率为零。]
 
 它是一个由状态索引的 $m$ 维实值向量集合，记作
 
@@ -586,7 +580,7 @@ $ lr(|| O U ||)_infinity <= beta lr(|| U ||)_infinity + D = beta lr(|| U ||)_inf
 
 其次，我们按如下方式构造一列界 $(bar(B)_k)_(k >= 0)$，使其与迭代序列 $(U_k)_(k >= 0)$ 相关。引入 $1 + epsilon = psi^(-1)$，即上面压缩因子 $psi$ 的倒数，会使后续推导更加方便。令 $bar(B)_0 = max(bar(B), lr(|| U_0 ||)_infinity)$，并递归定义
 
-$ bar(B)_(k+1) = cases(bar(B)_k, "若" lr(|| U_(k+1) ||)_infinity <= (1 + epsilon) bar(B)_k, min{(1 + epsilon)^l bar(B)_0 : l in bb(N)^+, lr(|| U_(k+1) ||)_infinity <= (1 + epsilon)^l bar(B)_0}, "否则"). $
+$ bar(B)_(k+1) = cases(bar(B)_k & "若" lr(|| U_(k+1) ||)_infinity <= (1 + epsilon) bar(B)_k, min{(1 + epsilon)^l bar(B)_0 : l in bb(N)^+, lr(|| U_(k+1) ||)_infinity <= (1 + epsilon)^l bar(B)_0} & "否则"). $
 
 因此，$(bar(B)_k)_(k >= 0)$ 为 $(lr(|| U_k ||)_infinity)_(k >= 0)$ 构成了一种较宽松的“上包络”：只有当某个范数至少超过前一界 $bar(B)_k$ 的 $(1 + epsilon)$ 倍时，这个上界才会更新。注意，$(lr(|| U_k ||)_infinity)_(k >= 0)$ 无界，当且仅当 $bar(B)_k -> oo$。
 
@@ -1037,8 +1031,8 @@ $
 
 $
 V(x) arrow.l cases(
-  (1 - alpha_k) V(x) + alpha_k (r + gamma V(x')), & "若" x' != x,
-  (1 - alpha_k) V(x) + alpha_k r, & "若" x' = x
+  (1 - alpha_k) V(x) + alpha_k (r + gamma V(x')) & "若" x' != x,
+  (1 - alpha_k) V(x) + alpha_k r & "若" x' = x
 )
 $
 
@@ -1057,8 +1051,8 @@ $
 $
 alpha_(k+1) =
 cases(
-  1 / (N_k(X_k) + 1), & "若" u_k(X_k) >= k / 2,
-  1, & "否则。"
+  1 / (N_k(X_k) + 1) & "若" u_k(X_k) >= k / 2,
+  1 & "否则。"
 )
 $
 

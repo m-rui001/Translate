@@ -42,13 +42,13 @@
   // ================= 上排：七个步骤框 =================
   // 各框 x 范围（宽约 112 px），y 范围 12–114
   let bxs = ((12, 125), (167, 278), (321, 432), (475, 586), (628, 740), (782, 894), (936, 1048))
-  step(bxs.at(0).at(0), bxs.at(0).at(1), 12, 114, c-dark, text(size: 9pt)[Step 1\ System &\ Goals])
-  step(bxs.at(1).at(0), bxs.at(1).at(1), 12, 114, c-grey, text(size: 9pt)[Step 2\ Influence\ identification])
-  step(bxs.at(2).at(0), bxs.at(2).at(1), 12, 114, c-grey, text(size: 9pt)[Step 3\ Prescreening\ of the system])
-  step(bxs.at(3).at(0), bxs.at(3).at(1), 12, 114, c-grey, text(size: 9pt)[Step 4a\ Unit design\ for plant\ operation])
-  step(bxs.at(4).at(0), bxs.at(4).at(1), 12, 114, c-grey, text(size: 9pt)[Step 4b\ Controllabi-\ lity Analysis])
-  step(bxs.at(5).at(0), bxs.at(5).at(1), 12, 114, c-grey, text(size: 9pt)[Step 5\ Full system\ mapping])
-  step(bxs.at(6).at(0), bxs.at(6).at(1), 12, 114, c-grey, text(size: 9pt)[Step 6\ Equipment\ dimensioning])
+  step(bxs.at(0).at(0), bxs.at(0).at(1), 12, 114, c-dark, text(size: 9pt)[第 1 步\系统和\目标])
+  step(bxs.at(1).at(0), bxs.at(1).at(1), 12, 114, c-grey, text(size: 9pt)[第2步\影响\识别])
+  step(bxs.at(2).at(0), bxs.at(2).at(1), 12, 114, c-grey, text(size: 9pt)[第 3 步\系统\预筛查])
+  step(bxs.at(3).at(0), bxs.at(3).at(1), 12, 114, c-grey, text(size: 9pt)[第4a步\单元设计\用于工厂\设计])
+  step(bxs.at(4).at(0), bxs.at(4).at(1), 12, 114, c-grey, text(size: 9pt)[第4b步\可控性\性分析])
+  step(bxs.at(5).at(0), bxs.at(5).at(1), 12, 114, c-grey, text(size: 9pt)[第 5 步\全系统\映射])
+  step(bxs.at(6).at(0), bxs.at(6).at(1), 12, 114, c-grey, text(size: 9pt)[第 6 步\设备\尺寸确定])
 
   // 框间箭头（y = 64）
   for i in range(0, 6) {
@@ -64,32 +64,32 @@
   draw.rect(P(13, 188), P(1048, 372), radius: 9 * u, fill: c-grey, stroke: none)
 
   // 标题
-  draw.content(P(25, 207), text(size: 9.5pt)[Definition of system requirements / system specifications and choice of component system], anchor: "west")
+  draw.content(P(25, 207), text(size: 9.5pt)[系统要求/系统规格的定义和组件系统的选择], anchor: "west")
 
   // --- 第一栏：系统要求（目标） ---
-  draw.content(P(80, 243), text(size: 9.5pt, style: "italic")[System requirements (Goals)], anchor: "west")
-  let col1 = ("solubilization", "component distribution", "desired throughput,", "max. residence time,", "separation quality")
+  draw.content(P(80, 243), text(size: 9.5pt, style: "italic")[系统要求（目标）], anchor: "west")
+  let col1 = ("增溶作用", "组分分布", "期望的吞吐量，", "最大停留时间，", "分离质量")
   for (i, t) in col1.enumerate() {
     bullet(101, 261 + i * 20)
     draw.content(P(110, 261 + i * 20), text(size: 9.5pt, t), anchor: "west")
   }
 
   // --- 第二栏：系统限制 ---
-  draw.content(P(421, 243), text(size: 9.5pt, style: "italic")[System limitations], anchor: "west")
+  draw.content(P(421, 243), text(size: 9.5pt, style: "italic")[系统限制], anchor: "west")
   bullet(523, 261)
-  draw.content(P(532, 261), text(size: 9.5pt)[available equipment], anchor: "west")
+  draw.content(P(532, 261), text(size: 9.5pt)[可用设备], anchor: "west")
   bullet(523, 281)
-  draw.content(P(532, 281), text(size: 9.5pt)[available sensors], anchor: "west")
+  draw.content(P(532, 281), text(size: 9.5pt)[可用传感器], anchor: "west")
   bullet(523, 301)
-  draw.content(P(532, 301), text(size: 9.5pt)[limitations on temperature], anchor: "west")
-  draw.content(P(542, 321), text(size: 9.5pt, "/ pressure"), anchor: "west")
+  draw.content(P(532, 301), text(size: 9.5pt)[温度限制], anchor: "west")
+  draw.content(P(542, 321), text(size: 9.5pt, "/压力"), anchor: "west")
 
   // --- 第三栏：组分体系 ---
-  draw.content(P(736, 243), text(size: 9.5pt, style: "italic")[Component System], anchor: "west")
+  draw.content(P(736, 243), text(size: 9.5pt, style: "italic")[组件系统], anchor: "west")
   bullet(841, 261)
-  draw.content(P(850, 261), text(size: 9.5pt)[systematic choice of], anchor: "west")
-  draw.content(P(850, 281), text(size: 9.5pt)[surfactants], anchor: "west")
+  draw.content(P(850, 261), text(size: 9.5pt)[系统性选择], anchor: "west")
+  draw.content(P(850, 281), text(size: 9.5pt)[表面活性剂], anchor: "west")
   bullet(841, 301)
-  draw.content(P(850, 301), text(size: 9.5pt)[possible reaction], anchor: "west")
-  draw.content(P(850, 321), text(size: 9.5pt)[byproducts], anchor: "west")
+  draw.content(P(850, 301), text(size: 9.5pt)[可能的反应], anchor: "west")
+  draw.content(P(850, 321), text(size: 9.5pt)[副产品], anchor: "west")
 })

@@ -1,0 +1,41 @@
+// 图 6.2  平面向量及其在不同参考系中的分量
+// 原图 888×545
+#import "_kit.typ": *
+#fig(888, 545, wcm: 12, h => {
+  let (P, txt, arr, ln) = (h.P, h.txt, h.arr, h.ln)
+  let blue = rgb("#1c4f9c")
+  let red = rgb("#d61f1f")
+  // 左下：两套坐标轴
+  let o = (0, 430)
+  arr(o, (10, 302), col: blue, t: 2pt, scale: 0.5)
+  arr(o, (116, 414), col: blue, t: 2pt, scale: 0.5)
+  arr(o, (98, 304), col: red, t: 2pt, scale: 0.5)
+  arr(o, (104, 510), col: red, t: 2pt, scale: 0.5)
+  txt(28, 286, [$Y^s$], size: 12pt, fill: blue)
+  txt(152, 448, [$X^s$], size: 12pt, fill: blue)
+  txt(118, 296, [$Y^T$], size: 12pt, fill: red)
+  txt(96, 528, [$X^T$], size: 12pt, fill: red)
+  // 向量 c（长度 √2）
+  let c0 = (310, 268)
+  let c1 = (460, 120)
+  arr(c0, c1, col: ink, t: 2pt, scale: 0.5)
+  txt(332, 152, [$arrow(c)$], size: 12pt)
+  txt(342, 114, [1.4142], size: 11pt, fill: red)
+  ln(c0, (462, 268), stroke: st(blue, 1.3pt, dash: "dashed"))
+  ln(c1, (462, 268), stroke: st(blue, 1.3pt, dash: "dashed"))
+  txt(458, 190, [1], size: 11pt, fill: blue)
+  txt(392, 296, [1], size: 11pt, fill: blue)
+  // 向量 d
+  let d0 = (690, 455)
+  let d1 = (858, 8)
+  arr(d0, d1, col: ink, t: 2pt, scale: 0.5)
+  txt(676, 268, [$arrow(d)$], size: 12pt)
+  txt(566, 118, [2.8284], size: 11pt, fill: red)
+  ln((540, 302), d1, stroke: st(red, 1.3pt, dash: "dashed"))
+  ln(d0, (540, 302), stroke: st(red, 1.3pt, dash: "dashed"))
+  txt(518, 426, [-1.4142], size: 11pt, fill: red)
+  ln((862, 8), (862, 462), stroke: st(blue, 1.3pt, dash: "dashed"))
+  ln(d0, (862, 462), stroke: st(blue, 1.3pt, dash: "dashed"))
+  txt(872, 232, [3], size: 11pt, fill: blue)
+  txt(736, 478, [1], size: 11pt, fill: blue)
+})

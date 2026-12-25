@@ -40,7 +40,7 @@
   import draw: *
   // (a) SOC 作为独立的健康决定因素
   content((2.4, 8.6), text(size: 8.2pt, weight: "bold", fill: _fg-deep)[(a) 独立决定因素], anchor: "center")
-  _fg-box(0.2, 5.6, 2.2, 6.5, [GRRs], size: 7.6pt)
+  _fg-box(0.2, 5.6, 2.2, 6.5, [GRR], size: 7.6pt)
   _fg-box(2.7, 5.6, 4.7, 6.5, [SOC], size: 7.6pt)
   _fg-box(1.4, 4.0, 3.5, 4.9, [健康结果], size: 7.6pt)
   _fg-arrow((1.2, 5.55), (1.8, 4.95))
@@ -49,7 +49,7 @@
   content((2.5, 6.95), text(size: 7pt, fill: luma(70))[相关（虚线）], anchor: "center")
   // (b) 中介：GRR→SOC→健康
   content((7.5, 8.6), text(size: 8.2pt, weight: "bold", fill: _fg-deep)[(b) 中介模型], anchor: "center")
-  _fg-box(5.2, 5.6, 7.3, 6.5, [GRRs], size: 7.6pt)
+  _fg-box(5.2, 5.6, 7.3, 6.5, [GRR], size: 7.6pt)
   _fg-box(7.7, 5.6, 9.8, 6.5, [SOC], size: 7.6pt)
   _fg-box(6.6, 4.0, 8.7, 4.9, [健康结果], size: 7.6pt)
   _fg-arrow((7.35, 6.05), (7.65, 6.05))
@@ -58,7 +58,7 @@
   content((6.45, 5.22), text(size: 7pt, fill: luma(70))[直接效应], anchor: "center")
   // (c) 调节：SOC 调节 GRR 与健康的关系
   content((12.55, 8.6), text(size: 8.2pt, weight: "bold", fill: _fg-deep)[(c) 调节模型], anchor: "center")
-  _fg-box(10.3, 5.6, 12.4, 6.5, [GRRs], size: 7.6pt)
+  _fg-box(10.3, 5.6, 12.4, 6.5, [GRR], size: 7.6pt)
   _fg-box(12.8, 5.6, 14.9, 6.5, [健康结果], size: 7.6pt)
   _fg-arrow((12.45, 6.05), (12.75, 6.05))
   _fg-box(11.25, 7.15, 13.35, 8.0, [SOC（调节变量）], bg: _fg-sand, scol: _fg-amber, size: 7.3pt)

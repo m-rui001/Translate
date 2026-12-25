@@ -77,9 +77,9 @@
     draw.content(P(486, y), anchor: "west", text(size: 8.5pt, fill: c-red, str(365 + k * 5)))
   }
   // 轴标题
-  draw.content(P(24, 134), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 9.5pt, weight: "bold", fill: c-ink)[Molar Fraction / mol/mol])))
-  draw.content(P(532, 134), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 9pt, weight: "bold", fill: c-red)[Temperature / K])))
-  draw.content(P(274.5, 285), anchor: "center", text(size: 9.5pt, weight: "bold", fill: c-ink)[Reaction Time / min])
+  draw.content(P(24, 134), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 9.5pt, weight: "bold", fill: c-ink)[摩尔分数/mol/mol])))
+  draw.content(P(532, 134), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 9pt, weight: "bold", fill: c-red)[温度/K])))
+  draw.content(P(274.5, 285), anchor: "center", text(size: 9.5pt, weight: "bold", fill: c-ink)[反应时间/分钟])
   // 区域文字
   draw.content(P(118, 117), anchor: "center", text(size: 10pt, fill: c-ink)[HCTR])
   draw.content(P(342, 121), anchor: "center", text(size: 10pt, fill: c-ink)[CSTR])
@@ -118,9 +118,9 @@
     draw.line(P(977, yt), P(971, yt), stroke: stroke(paint: c-red, thickness: 0.9pt))
     draw.content(P(984, yt), anchor: "west", text(size: 8.5pt, fill: c-red, str(365 + k * 5)))
   }
-  draw.content(P(568, 134), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 9.5pt, weight: "bold", fill: c-ink)[Molar Fraction / mol/mol])))
-  draw.content(P(1037, 134), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 9pt, weight: "bold", fill: c-red)[Temperature / K])))
-  draw.content(P(793.5, 285), anchor: "center", text(size: 9.5pt, weight: "bold", fill: c-ink)[Batch-Reaction Time / min])
+  draw.content(P(568, 134), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 9.5pt, weight: "bold", fill: c-ink)[摩尔分数/mol/mol])))
+  draw.content(P(1037, 134), anchor: "center", box(inset: 0pt, rotate(-90deg, reflow: true, text(size: 9pt, weight: "bold", fill: c-red)[温度/K])))
+  draw.content(P(793.5, 285), anchor: "center", text(size: 9.5pt, weight: "bold", fill: c-ink)[分批反应时间/分钟])
 
   // 转换曲线：以 (时间 min, 摩尔分数) 给出锚点，转为像素坐标
   let fx(pts) = pts.map(p => (X(p.at(0)), yfrac(p.at(1))))
@@ -142,9 +142,9 @@
 
   // 右图图例（右上：Trajectory / Control；左下：四条 X 曲线）
   draw.line(P(862, 52), P(890, 52), stroke: stroke(paint: c-red, thickness: 1.8pt))
-  draw.content(P(897, 52), anchor: "west", text(size: 10.5pt, fill: c-ink)[Trajectory])
+  draw.content(P(897, 52), anchor: "west", text(size: 10.5pt, fill: c-ink)[轨迹])
   draw.line(P(862, 72), P(890, 72), stroke: stroke(paint: c-red, thickness: 1.8pt, dash: (4pt, 2.2pt)))
-  draw.content(P(897, 72), anchor: "west", text(size: 10.5pt, fill: c-ink)[Control])
+  draw.content(P(897, 72), anchor: "west", text(size: 10.5pt, fill: c-ink)[控制])
 
   let leg = (
     (186, c-blue, none, [X#sub[CO,Trajectory]]),

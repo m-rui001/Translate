@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // ============================================================
 //  《多臂赌博机算法》（Bandit Algorithms）中文译本 —— 主文件
@@ -53,7 +54,7 @@
   })
 }
 
-#show heading.where(level: 2): it => block(above: 1.15em, below: 0.62em, {
+#show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, {
   set text(font: ("Noto Sans SC", "Microsoft YaHei"), weight: "bold", fill: accent, size: 13.2pt)
   if it.numbering != none {
     text(fill: accent)[#counter(heading).display("1.1")] + h(0.6em) + it.body
@@ -62,7 +63,7 @@
   }
 })
 
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.48em, {
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, {
   set text(font: ("Noto Sans SC", "Microsoft YaHei"), weight: "bold", fill: rgb("#2b5f8a"), size: 11pt)
   if it.numbering != none {
     text(fill: rgb("#2b5f8a"))[#counter(heading).display("1.1.1")] + h(0.55em) + it.body

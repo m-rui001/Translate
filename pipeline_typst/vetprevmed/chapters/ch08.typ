@@ -21,7 +21,7 @@
 
 #subhead[通过牙齿判断猫犬年龄]
 
-#figimg("8-1", [通过牙齿判断猫犬年龄的颅骨示意（原图标题为“How to Determine a Cat's or Dog's Age”，原载 *Animal Sheltering* “HOW TO”系列；来源：https://www.goldenacresdogs.com/dog-teeth-by-age.html）。], "/figures/ch08_skull.png", width: 55%)
+#figimg("8-1", [通过牙齿判断猫犬年龄的颅骨示意（原图标题为“How to Determine a Cat's or Dog's Age”，原载 *Animal Sheltering* “HOW TO”系列；来源：https://www.goldenacresdogs.com/dog-teeth-by-age.html）。], "/figures/ch08_skull.svg", width: 55%)
 
 #figimg("8-2", [犬滞留乳牙（照片由 Gary Goldstein 与 Kevin Stepaniuk 博士提供）。], "/figures/ch08_retained_teeth.png", width: 30%)
 

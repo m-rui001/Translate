@@ -1,5 +1,8 @@
 #import "template.typ": *
 
+#[
+#set par(spacing: 0.62em)
+
 = 附录 B Drake
 
 Drake 是本书使用的主要软件工具箱，而它实际上很大程度上正是源于 MIT
@@ -90,3 +93,4 @@ jupyter notebook
 遇到问题，请遵循#link("https://drake.mit.edu/getting_help.html")[这里]的建议。如果使用
 manipulation
 仓库遇到问题，可以#link("https://github.com/RussTedrake/manipulation/issues")[在这里]查看已知问题（并可能提交新问题）。
+]

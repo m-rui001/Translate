@@ -13,7 +13,7 @@
 // 画布：原图 530 : 771，宽 15 cm
 #let u = 15 / 530
 #set page(width: 15cm, height: 771 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.74pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -59,21 +59,21 @@
     // --- x 轴刻度与数字（0, 10, 20, 30） ---
     for p in (0, 10, 20, 30) {
       draw.line(P(tX(p), 361), P(tX(p), 354), stroke: tick-stroke)
-      draw.content(P(tX(p), 381), text(size: 14pt, fill: c-ink, str(p)), anchor: "center")
+      draw.content(P(tX(p), 381), text(size: 8.93pt, fill: c-ink, str(p)), anchor: "center")
     }
     // --- y 轴刻度与数字（0, 2, 4, 6, 8） ---
     for g in (0, 2, 4, 6, 8) {
       draw.line(P(81, tY(g)), P(88, tY(g)), stroke: tick-stroke)
-      draw.content(P(66, tY(g) + 1), text(size: 14pt, fill: c-ink, str(g)), anchor: "east")
+      draw.content(P(66, tY(g) + 1), text(size: 8.93pt, fill: c-ink, str(g)), anchor: "east")
     }
 
     // --- 轴标题 ---
     draw.content(
       P(27, 178),
-      rotate(-90deg, reflow: true, text(size: 18pt, fill: c-ink)[Γ / g/100g]),
+      rotate(-90deg, reflow: true, text(size: 11.48pt, fill: c-ink)[Γ / g/100g]),
       anchor: "center",
     )
-    draw.content(P(300, 420), text(size: 18pt, fill: c-ink)[P / kPa], anchor: "center")
+    draw.content(P(300, 420), text(size: 11.48pt, fill: c-ink)[P / kPa], anchor: "center")
 
     // --- 三条等温线（像素坐标平滑折线） ---
     // T = 423 K（黑）
@@ -128,7 +128,7 @@
     // --- 图例（三行：方块 + 温度说明） ---
     let legend-row(y, col, label) = {
       draw.rect(P(333, y - 4.5), P(342, y + 4.5), fill: col, stroke: none)
-      draw.content(P(350, y + 1), text(size: 17pt, fill: c-ink)[#label], anchor: "west")
+      draw.content(P(350, y + 1), text(size: 10.84pt, fill: c-ink)[#label], anchor: "west")
     }
     legend-row(279, c-black, [T= 423 K])
     legend-row(302, c-red, [T= 473 K])
@@ -147,7 +147,7 @@
       draw.line(P(111, y), P(118, y), stroke: tick-stroke)
       draw.content(
         P(101, y + 1),
-        text(size: 17pt, fill: c-ink)[#rho],
+        text(size: 10.84pt, fill: c-ink)[#rho],
         anchor: "east",
       )
     }
@@ -159,7 +159,7 @@
     // --- y 轴标题（竖排：10^3 ρ_ads [Å^-3]） ---
     draw.content(
       P(28, 681),
-      rotate(-90deg, reflow: true, text(size: 18pt, fill: c-ink)[10#super[3] ρ#sub[ads] [Å#super[−3]]]),
+      rotate(-90deg, reflow: true, text(size: 11.48pt, fill: c-ink)[10#super[3] ρ#sub[吸附] [Å#super[−3]]]),
       anchor: "center",
     )
 

@@ -118,14 +118,14 @@
     stroke: (paint: c-blk, thickness: 1.2pt),
   )
   let tx = 768
-  draw.content(P(tx, 28), anchor: "west", text(size: 10.5pt)[Reaction Conditions])
+  draw.content(P(tx, 28), anchor: "west", text(size: 10.5pt)[反应条件])
   draw.content(P(tx, 52), anchor: "west", text(size: 10.5pt)[T#sub[R] = 95 °C])
   draw.content(P(tx, 76), anchor: "west", text(size: 10.5pt)[p#sub[R] = 15 bar])
-  draw.content(P(tx, 121), anchor: "west", text(size: 10.5pt)[Composition])
+  draw.content(P(tx, 121), anchor: "west", text(size: 10.5pt)[组成])
   draw.content(P(tx, 146), anchor: "west", text(size: 10.5pt)[α = 0.5])
   draw.content(P(tx, 171), anchor: "west", text(size: 10.5pt)[γ = 0.08])
-  draw.content(P(tx, 196), anchor: "west", text(size: 10.5pt)[[Rh] = 298 · 10#super[−4] [wt%]])
-  draw.content(P(tx, 221), anchor: "west", text(size: 10.5pt)[[SX] = 4500 · 10#super[−4] [wt%]])
+  draw.content(P(tx, 196), anchor: "west", text(size: 10.5pt)[[Rh] = 298 · 10#super[−4] [重量%]])
+  draw.content(P(tx, 221), anchor: "west", text(size: 10.5pt)[[SX] = 4500 · 10#super[−4] [重量%]])
 
   // ---- 五、坐标轴、刻度与标签 ----------------------------------------
   draw.line(P(56, 18), P(56, 263), stroke: (paint: c-blk, thickness: 1.3pt))

@@ -1,0 +1,5 @@
+// tab_7_3  ZGOUBI 输入/输出清单（等宽文本矢量重排）
+#set page(width: 15.00cm, height: 5.46cm, margin: 0.08cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 9.29pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#raw(block: true, "cell timeof    cumulated      cumulated\nflight,        phase          time of flight, kinetic energy\nturn#          tauCell        (unused)       oclock          Ekin/Mev\n1.0000000E+QQ  6.55958718E-02 Q.00000000E+0  6.55958718E-02 2.00000001E-02\n3.44520453E+00 6.55978931E-02 0.00000000E+0  1.31193765E-01 4.89040906E-02\n5.89040905E+00 6.56008024E-02 0.00000000E+0  1.96794567E-01 9.05178122E-02\n8.33561357E+00 6.56046001E-02 Q.QQQQQQQQE+QQ 2.62399167E-01 1.44839474E-01\n...............\n6.21301131E+01 6.59122230E-02 0.00000000E+00 1.70845545E+00 4.54511888E+00\n6.45753177E+01 6.59363393E-02 Q.0000Q00QE+0Q 1.77439179E+00 4.89008111E+00\n6.70205222E+01 6.59613305E-02 Q.QQQQQQQQE+Q  1.84035312E+00 5.24755827E+00\n6.94657267E+01 6.59871956E-02 Q.QQQQQQQQE+Q  1.90634032E+00 5.61753613E+00\n.19109312E+01  6.60139336E-02                1.97235425E+00 6.QQQQQQQQE+QQ")

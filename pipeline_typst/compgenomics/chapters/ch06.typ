@@ -5,7 +5,7 @@
 <sec-genomicIntervals>
 在计算基因组学中，相当多的时间都花在对基因组的不同特征进行重叠操作上。每种特征都可以用染色体坐标系中的一个基因组区间来表示。此外，每个区间都可以携带不同类型的信息。例如，一个区间可以表示外显子坐标或某个转录因子的结合位点。另一方面，你也可以拥有碱基对分辨率的、覆盖全基因组的连续分数，例如读段覆盖度；也可以拥有仅与特定碱基相关联的分数，例如 CpG 甲基化的情况（见 #ref(<fig-gintsum>) ）。通常，你需要将感兴趣的区间与基因组的其他特征进行重叠，而后者同样以区间的形式表示。例如，你可能想将转录因子结合位点与 CpG 岛或启动子进行重叠，以量化有多大比例的结合位点与你的目标区域重叠。将高通量测序实验中比对得到的读段与外显子、启动子和增强子等基因组特征进行重叠，也可以归入基因组区间操作的范畴。你还可以想出无数种其他方式，它们都涉及对基因组上两组不同特征进行重叠。本章旨在展示如何进行涉及基因组区间操作的分析。
 
-#figure(image("../figures/genomeIntervalSummary.png", width: 75.0%),
+#figure(image("../figures/genomeIntervalSummary.svg", width: 75.0%),
   caption: [     携带不同类型信息的基因组区间汇总。   ]
 )
 <fig-gintsum>
@@ -368,7 +368,7 @@ hist(log10(dist2plot),xlab="log10(dist to nearest TSS)",
      main="Distances")
 ```
 
-#figure(image("../figures/findNearest-1.png", width: 50.0%),
+#figure(image("../figures/findNearest-1.svg", width: 50.0%),
   caption: [     CpG 岛到最近 TSS 的距离直方图。   ]
 )
 <fig-findNearest>
@@ -410,7 +410,7 @@ alns <- readGAlignments(bamfilePath, param=param)
 
 在 R/Bioconductor 中，连续数据还可以用一种压缩格式来表示，称为 Rle 向量（run-length encoded vector，游程编码向量）。与普通向量相比，它在内存方面表现更佳，因为连续重复的值在 Rle 向量中只需表示为一个值（见 #ref(<fig-Rle>)）。
 
-#figure(image("../figures/Rle_demo.png", width: 100.0%),
+#figure(image("../figures/Rle_demo.svg", width: 100.0%),
   caption: [     Rle 编码示意图。   ]
 )
 <fig-Rle>
@@ -573,7 +573,7 @@ myViews[[1]]
 plot(myViews[[1]][[5]],type="l")
 ```
 
-#figure(image("../figures/getViews-1.png", width: 50.0%),
+#figure(image("../figures/getViews-1.svg", width: 50.0%),
   caption: [     通过 Views() 函数从 RleList 中提取的覆盖度向量被绘制为折线图。   ]
 )
 <fig-getViews>
@@ -606,7 +606,7 @@ head(
 <genomic-intervals-with-more-information-summarizedexperiment-class>
 如前所见，基因组区间主要可以保存在一个 `GRanges` 对象中。它还可以包含与每个区间关联的额外列，你可以在其中保存诸如读段计数或与该区间相关的其他得分等信息。然而，基因组数据往往具有多个层次。使用 `GRanges` 时，你可以拥有一个与区间关联的表格，但如果有很多个表格，而且每个表格都有与之关联的元数据，该怎么办？此外，行和列还可能带有行名或列名无法容纳的额外注释。对于这些情况，`SummarizedExperiment` 类是理想的选择。它可以保存与每个基因组区间关联的多层次表格数据，以及与行和列关联的元数据，或与每个表格关联的元数据。例如，与 `SummarizedExperiment` 对象关联的基因组区间可以是基因位置，而每个表格数据结构可以是时间进程实验中的 RNA-seq 读段计数。每个表格可以代表实验所处的不同条件。`SummarizedExperiment` 类的结构在下图（#ref(<fig-SumExpOv>) ）中做了概述。
 
-#figure(image("../figures/Summarized.Experiment.png", width: 100.0%),
+#figure(image("../figures/Summarized.Experiment.svg", width: 100.0%),
   caption: [     SummarizedExperiment 类及其函数概览。改编自 SummarizedExperiment 包的 vignette 文档。   ]
 )
 <fig-SumExpOv>
@@ -795,7 +795,7 @@ track.list=list(cpgi.track,gene.track,cov.track)
 plotTracks(track.list,from=27698681,to=28083310,chromsome="chr21")
 ```
 
-#figure(image("../figures/GvizExchp6-1.png", width: 50.0%),
+#figure(image("../figures/GvizExchp6-1.svg", width: 50.0%),
   caption: [     使用 Gviz 函数可视化的基因组数据 track。   ]
 )
 <fig-GvizExchp6>
@@ -832,7 +832,7 @@ plotMeta(sm, profile.names = "H3K4me3", xcoords = c(-500,500),
          xlab="bases around TSS")
 ```
 
-#figure(image("../figures/metaRegionchp6-1.png", width: 50.0%),
+#figure(image("../figures/metaRegionchp6-1.svg", width: 50.0%),
   caption: [     使用 genomation 绘制的 meta-region 图。   ]
 )
 <fig-metaRegionchp6>
@@ -846,7 +846,7 @@ heatMatrix(sm,order=TRUE,xcoords = c(-500,500),
            xlab="bases around TSS")
 ```
 
-#figure(image("../figures/heatmatrix1Chp6-1.png", width: 50.0%),
+#figure(image("../figures/heatmatrix1Chp6-1.svg", width: 50.0%),
   caption: [     TSS 周围 H3K4me2 富集程度的热图。   ]
 )
 <fig-heatmatrix1Chp6>
@@ -866,7 +866,7 @@ sml=ScoreMatrixList(c(H3K4me3=H3K4me3File,
 plotMeta(sml)
 ```
 
-#figure(image("../figures/heatmatrixlistchp6-1.png", width: 50.0%),
+#figure(image("../figures/heatmatrixlistchp6-1.svg", width: 50.0%),
   caption: [     DNAse 与 H3K4me3 ChIP-seq 的平均 profile。   ]
 )
 <fig-heatmatrixlistchp6>
@@ -882,7 +882,7 @@ multiHeatMatrix(sml,order=TRUE,xcoords = c(-500,500),
                 clustfun=function(x) kmeans(x, centers=3)$cluster)
 ```
 
-#figure(image("../figures/multiHeatMatrix-1.png", width: 40.0%),
+#figure(image("../figures/multiHeatMatrix-1.svg", width: 40.0%),
   caption: [     H3K4me3 与 DNAse 数据的热图。   ]
 )
 <fig-multiHeatMatrix>
@@ -900,7 +900,7 @@ p <- autoplot(seqinfo(ideoCyto$hg19), layout = "karyogram")
 p
 ```
 
-#figure(image("../figures/karyo1-1.png", width: 50.0%),
+#figure(image("../figures/karyo1-1.svg", width: 50.0%),
   caption: [     核型图示例。   ]
 )
 <fig-karyo1>
@@ -920,7 +920,7 @@ cpgi.gr=genomation::readGeneric(CpGiFile,
 p + layout_karyogram(cpgi.gr)
 ```
 
-#figure(image("../figures/karyo2-1.png", width: 50.0%),
+#figure(image("../figures/karyo2-1.svg", width: 50.0%),
   caption: [     人类基因组上 CpG 岛的核型图。   ]
 )
 <fig-karyo2>
@@ -934,7 +934,7 @@ p + layout_karyogram(cpgi.gr, aes(x= start, y = obsExp),
                      size=0.1,rect.height=1)
 ```
 
-#figure(image("../figures/karyoCpG-1.png", width: 50.0%),
+#figure(image("../figures/karyoCpG-1.svg", width: 50.0%),
   caption: [     人类基因组上 CpG 岛及其观测/期望得分的核型图。   ]
 )
 <fig-karyoCpG>
@@ -961,7 +961,7 @@ p <- p + layout_circle(as(seqinfo(ideoCyto$hg19),"GRanges"),
 p
 ```
 
-#figure(image("../figures/circosCpG-1.png", width: 50.0%),
+#figure(image("../figures/circosCpG-1.svg", width: 50.0%),
   caption: [     CpG 岛得分的 circos 图。   ]
 )
 <fig-circosCpG>

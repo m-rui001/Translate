@@ -1,7 +1,7 @@
 #import "../_b2coverkit.typ": b2cover
 
 #let b2cover-page() = b2cover((
-  layout: "band",
+  layout: "dark",
   motif: "curve",
   title-font: "sans",
   panel: rgb("#1c2f4a"),

@@ -45,10 +45,10 @@
   [海洋], [Maritrema novaezealandensis], [吸虫], [鸟类], [8], [否], [Keeney et al. (2008)],
   [海洋], [Maritrema novaezealandensis], [吸虫], [鸟类], [470], [否], [Keeney et al. (2009)],
   [海洋], [Philophthalmus attenuatus], [吸虫], [鸟类], [470], [否], [Keeney et al. (2009)],
-  [海洋], [Anisakis simplex], [线虫], [Mammal], [3340], [是], [Cipriani et al. (2022)],
-  [海洋], [Anisakis simplex], [线虫], [Mammal], [2320], [否], [Ramilo et al. (2023)],
-  [海洋], [Anisakis simplex], [线虫], [Mammal], [1500], [是], [Mattiucci et al. (2018)],
-  [海洋], [Anisakis pegreffii], [线虫], [Mammal], [2200], [是], [Cipriani et al. (2022)],
-  [海洋], [Anisakis pegreffii], [线虫], [Mammal], [1900], [是], [Ding et al. (2022)],
-  [海洋], [Anisakis physeteris], [线虫], [Mammal], [1200], [是], [Cipriani et al. (2022)]
+  [海洋], [Anisakis simplex], [线虫], [哺乳动物], [3340], [是], [Cipriani et al. (2022)],
+  [海洋], [Anisakis simplex], [线虫], [哺乳动物], [2320], [否], [Ramilo et al. (2023)],
+  [海洋], [Anisakis simplex], [线虫], [哺乳动物], [1500], [是], [Mattiucci et al. (2018)],
+  [海洋], [Anisakis pegreffii], [线虫], [哺乳动物], [2200], [是], [Cipriani et al. (2022)],
+  [海洋], [Anisakis pegreffii], [线虫], [哺乳动物], [1900], [是], [Ding et al. (2022)],
+  [海洋], [Anisakis physeteris], [线虫], [哺乳动物], [1200], [是], [Cipriani et al. (2022)]
 ))

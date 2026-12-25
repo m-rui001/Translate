@@ -98,7 +98,7 @@
   #eqn("4.11")[$ T^mu_nu = delta^mu_nu cal(L) - (partial cal(L))/(partial(partial_mu psi^i)) partial_nu psi^i . $]
   这是熟悉的经典能量–动量（EM）张量。（整体符号不寻常，是这里所用约定的结果。）众所周知，这个 EM 张量具有一些不令人满意的特征，激发了许多“改进”，其历史与诺特定理本身一样悠久。作为说明，考虑由标量场 $phi$ 与矢量场 $A_mu$ 定义的相对论性理论：
   #eqn("4.12")[$ cal(L)[phi, A] = A^mu partial_mu phi - 1/2 A_mu A^mu . $]
-  该理论的经典 EM 张量为 $T^(mu nu) = g^(mu nu) cal(L) - A^mu partial^nu phi$；我用平直闵可夫斯基度规 $g^(mu nu)$ 升起了第二个指标。这个 EM 张量明显不对称，这是含非标量场的理论共有的普遍特征。这相当令人困扰，哪怕仅仅因为（4.12）实际上是伪装下的自由无质量标量理论。确实，利用矢量场的 EoM $A_mu = partial_mu phi$，就把拉格朗日量变为 $cal(L)[phi] = (1\/2)(partial_mu phi)^2$。
+  该理论经典的能量–动量张量为 $T^(mu nu) = g^(mu nu) cal(L) - A^mu partial^nu phi$；我用平直闵可夫斯基度规 $g^(mu nu)$ 升起了第二个指标。这个能量–动量张量明显不对称，这是含非标量场的理论共有的普遍特征。这相当令人困扰，哪怕仅仅因为（4.12）实际上是伪装下的自由无质量标量理论。确实，利用矢量场的 EoM $A_mu = partial_mu phi$，就把拉格朗日量变为 $cal(L)[phi] = (1\/2)(partial_mu phi)^2$。
   
   解决这个问题的一种办法是注意到，天真的局域平移 $delta_nu A_mu(x) = -epsilon(x) partial_nu A_mu(x)$ 与 $A_mu$ 的 EoM 不相容。在局域平移下，$A_mu$ 应当像协变矢量场那样变换。因此让我们尝试
   #eqn("4.13")[$ delta_nu phi(x) = -epsilon(x) partial_nu phi(x) , quad delta_nu A_mu(x) = -epsilon(x) partial_nu A_mu(x) - A_nu(x) partial_mu epsilon(x) . $]
@@ -200,7 +200,7 @@
   #eqn("4.29")[$ \{n^i(bold(x)), n^j(bold(y))\} = 1/M epsilon^(i j k) n^k(bold(x)) delta^d(bold(x) - bold(y)) , $]
   反映角动量的李代数。这是相空间辛结构在很大程度上仅由对称性固定的系统的一个突出例子。其他例子可见 [15]。
   
-  对任何是 $n^i$ 局域泛函的哈密顿量， ensuing EoM 为 $dot(n)^i = \{n^i, H\}$。利用链式法则，它可以写成简洁的矢量形式#footnote[这里稍微滥用记号。我同时用粗斜体表示生活在任意 $d$ 的 $RR^d$ 中的空间矢量，以及生活在 $S^2 subset RR^3$ 上的自旋矢量。]：
+  对任何是 $n^i$ 局域泛函的哈密顿量，由此得到的 EoM 为 $dot(n)^i = \{n^i, H\}$。利用链式法则，它可以写成简洁的矢量形式#footnote[这里稍微滥用记号。我同时用粗斜体表示生活在任意 $d$ 的 $RR^d$ 中的空间矢量，以及生活在 $S^2 subset RR^3$ 上的自旋矢量。]：
   #eqn("4.30")[$ dot(bold(n))(bold(x)) = 1/M (delta H)/(delta bold(n)(bold(x))) times bold(n)(bold(x)) , $]
   称为朗道–栗弗席兹方程。哈密顿量的具体形式取决于物理系统。对各向同性铁磁体，最简单的选择是在 $bold(n)(bold(x))$ 的梯度上二次，正如朗道相变理论所建议的：
   #eqn("4.31")[$ H = integral d^d x (rho_s)/2 delta_(i j) nabla n^i(bold(x)) dot nabla n^j(bold(x)) . $]

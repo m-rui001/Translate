@@ -83,9 +83,9 @@
   }
 
   // -------------------------------------------------------------------
-  // 2. 阶段分界竖虚线：t = 15、25、33、45 h
+  // 2. 阶段分界竖虚线：t = 15、25、33、41、45 h（原图 41 h 处另有一条）
   // -------------------------------------------------------------------
-  for t in (15, 25, 33, 45) {
+  for t in (15, 25, 33, 41, 45) {
     draw.line(P(TX(t), T), P(TX(t), B), stroke: dashed-grey)
   }
 
@@ -142,7 +142,7 @@
   )
   draw.content(
     P(561, 47),
-    text(size: 14pt, weight: "bold")[Iterative Optimization],
+    text(size: 14pt, weight: "bold")[迭代优化],
     anchor: "center",
   )
 
@@ -170,7 +170,7 @@
   }
   draw.content(
     P(918, 189),
-    text(size: 11pt, fill: c-red)[molar fraction of Carbon monoxide],
+    text(size: 11pt, fill: c-red)[一氧化碳的摩尔分数],
     anchor: "center", angle: 90deg,
   )
 

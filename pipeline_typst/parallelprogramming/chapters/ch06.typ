@@ -527,7 +527,7 @@ namespace mpl {
 
 连续类型描述一个由预定义类型或先前定义类型的元素组成的数组。发送一个连续类型的元素与发送组成类型的多个元素没有区别。
 
-#figbox("6.1", image("../figures/img/data-contiguous.png", width: 82%), [由组成类型元素构成的连续数据类型。])
+#figbox("6.1", image("../figures/data-contiguous.svg", width: 82%), [由组成类型元素构成的连续数据类型。])
 
 如图 6.1 所示。
 
@@ -596,13 +596,13 @@ mpl::vector_layout<int> type2(8,type1);
 
 向量类型描述一系列大小相同的块，块之间以恒定步长间隔。
 
-#figbox("6.2", image("../figures/img/data-vector.png", width: 82%), [由组成类型的带步长元素块构成的向量数据类型。])
+#figbox("6.2", image("../figures/data-vector.svg", width: 82%), [由组成类型的带步长元素块构成的向量数据类型。])
 
 如图 6.2 所示。
 
 向量数据类型给出了第一个非平凡的例子，说明数据类型在*发送者和接收者上可以不同*。如果发送者发送 `b` 个长度各为 `l` 的块，接收者可以把它们作为 `bl` 个连续元素接收——无论是作为连续数据类型，还是作为预定义类型的连续缓冲区；见图 6.3。接收者不知道发送者上数据类型的步长。
 
-#figbox("6.3", image("../figures/img/data-vector-to-contiguous.png", width: 82%), [以向量数据类型发送，并以预定义或连续方式接收。])
+#figbox("6.3", image("../figures/data-vector-to-contiguous.svg", width: 82%), [以向量数据类型发送，并以预定义或连续方式接收。])
 
 在这个例子中，只在发送者上创建向量类型，以发送数组的带步长子集；接收者以连续块接收数据。
 
@@ -695,7 +695,7 @@ if (procno==sender) {
 
 图 6.4 指出了一种不规则数据的来源：
 
-#figbox("6.4", image("../figures/img/blasmatrix.png", width: 82%), [列主序存储中矩阵的一行和一列的内存布局。])
+#figbox("6.4", image("../figures/blasmatrix.svg", width: 82%), [列主序存储中矩阵的一行和一列的内存布局。])
 
 对于列主序存储的矩阵，一列存储在连续内存中；但这种矩阵的一行不连续，其元素之间相隔的步长等于列长度。
 
@@ -757,7 +757,7 @@ columntosend = 2
 ```
 ])
 
-#figbox("6.5", image("../figures/img/stridesend.png", width: 82%), [从进程 0 向所有其他进程发送带步长的数据。])
+#figbox("6.5", image("../figures/stridesend.svg", width: 82%), [从进程 0 向所有其他进程发送带步长的数据。])
 
 #exercise-box("6.4", [
   让处理器 0 拥有一个长度为 $10P$ 的数组 $x$，其中 $P$ 是处理器数。元素 $0, P, 2P, dots, 9P$ 应发送给处理器 0，$1, P+1, 2P+1, dots$ 发送给处理器 1，依此类推。
@@ -891,7 +891,7 @@ Received F order:
 
 用 `MPI_Type_indexed` 构造的索引数据类型可以从单一数据类型的数组中发送任意位置上的元素。需要提供一个索引位置数组，以及一个块长度数组，每个索引对应一个单独的块长度。发送的元素总数是各块长度之和。
 
-#figbox("6.6", image("../figures/img/data-indexed.png", width: 82%), [MPI 索引数据类型的元素。])
+#figbox("6.6", image("../figures/data-indexed.svg", width: 82%), [MPI 索引数据类型的元素。])
 
 下面的例子选取素数下标位置上的元素。
 
@@ -1020,7 +1020,7 @@ int MPI_Type_create_hindexed
 
 用 `MPI_Type_create_struct` 创建的结构类型可以包含多种数据类型。（例程 `MPI_Type_struct` 在 MPI 3 中已弃用。）
 
-#figbox("6.7", image("../figures/img/data-struct.png", width: 82%), [MPI 结构数据类型的元素。])
+#figbox("6.7", image("../figures/data-struct.svg", width: 82%), [MPI 结构数据类型的元素。])
 
 规范包含一个 `count` 参数，指定单个结构中有多少个块。例如，
 
@@ -1401,7 +1401,7 @@ size of size_t = 8
 
 *数据类型 extent* 用 `MPI_Type_get_extent` 测量，严格来说是从类型的第一个数据项到最后一个数据项的距离，即包含类型中的间隙。它以字节为单位，因此输出参数类型是 `MPI_Aint`。
 
-#figbox("6.8", image("../figures/img/extentvector.png", width: 82%), [向量数据类型的 extent。])
+#figbox("6.8", image("../figures/extentvector.svg", width: 82%), [向量数据类型的 extent。])
 
 在下面的例子中（另见图 6.8），我们测量向量类型的 extent。注意 extent 不是步长乘以块数，因为那会计算一个“尾部间隙”。
 
@@ -1428,7 +1428,7 @@ assert( typesize==size_of_struct );
 
 #remark-box([例程 `MPI_Type_get_extent` 取代了已弃用的函数 `MPI_Type_extent`、`MPI_Type_lb`、`MPI_Type_ub`。])
 
-#figbox("6.9", image("../figures/img/subarraytrueextent.png", width: 82%), [子数组数据类型的真实下界与 extent。])
+#figbox("6.9", image("../figures/subarraytrueextent.svg", width: 82%), [子数组数据类型的真实下界与 extent。])
 
 *子数组数据类型*不一定从缓冲区的第一个元素开始，因此 extent 夸大了实际涉及的数据量。事实上，下界为 0，而 extent 等于取子数组的那个块的大小。例程 `MPI_Type_get_true_extent` 返回下界（数据从哪里开始）以及从该点算起的 extent。如图 6.9 所示。
 
@@ -1517,7 +1517,7 @@ MPI_Type_vector( 2*count,bs,stride,oldtype,&two_n_type );
 
 两者有区别，如图 6.10 所示：上面的图说明发送计数为 2 的结果，下面图说明期望的效果。
 
-#figbox("6.10", image("../figures/img/extentpad.png", width: 82%), [两个向量的连续类型，在调整 extent 前后。])
+#figbox("6.10", image("../figures/extentpad.svg", width: 82%), [两个向量的连续类型，在调整 extent 前后。])
 
 为了说明如何通过调整 extent 解决这个问题，看一个具体例子，考虑从一个包含连续整数的缓冲区发送多个派生类型：
 
@@ -1601,7 +1601,7 @@ gather 4 elements from 3 procs:
  0 3 6 9 1 4 7 10 2 5 8 11
 ```
 
-#figbox("6.11", image("../figures/img/stridegather.png", width: 82%), [收集带步长类型的放置位置。])
+#figbox("6.11", image("../figures/stridegather.svg", width: 82%), [收集带步长类型的放置位置。])
 
 使用带步长的类型仍然把数据首尾相接，但现在收集缓冲区中出现未写入的间隙：
 
@@ -1617,7 +1617,7 @@ MPI_Gather( mydata,localsize,MPI_INT,
  0 1879048192 1100361260 3 3 0 6 0 0 9 1 198654
 ```
 
-#figbox("6.12", image("../figures/img/stride-extent.png", width: 82%), [调整 extent 后的交错收集。])
+#figbox("6.12", image("../figures/stride-extent.svg", width: 82%), [调整 extent 后的交错收集。])
 
 技巧是用 `MPI_Type_create_resized` 让类型的 extent 只有一个 int 长：
 
@@ -1707,7 +1707,7 @@ MPI_Recv(target,count,paddedblock,the_other,0,comm,&recv_status);
 
 转置数据是 FFT 等操作的重要组成部分。我们分步展开。参见图 6.13。
 
-#figbox("6.13", image("../figures/img/transposetype.png", width: 82%), [转置一维分布数组。])
+#figbox("6.13", image("../figures/transposetype.svg", width: 82%), [转置一维分布数组。])
 
 源数据可以描述为如下向量类型：
 

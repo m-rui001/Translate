@@ -15,7 +15,7 @@
 #fig([图 18-1], [用 WebRays 实现的单向路径追踪器渲染的航天站场景(追踪深度 4)。], image("../figures/ch18_fig01.png", width: 11.98cm))
 WebRays 填补此空白,力求对底层图形(或计算)API 做尽量薄的抽象。沿用现代光追引擎设计,WebRays 提供易用且显式的 API,以轻量加速结构支持 Web 应用的射线\/三角形求交;它不打算实现特定图像合成管线,而是提供光追支持框架,既可作实现多种渲染管线\/算法的核心 API,也可作为补充工具与光栅图形方案和谐共存并增强之(图 18-1)。这通过与独立求交过程及标准着色器内单次光追函数调用的双向访问实现。API 原型已成功用于 Rayground 平台 \[7\]:Rayground 是开放跨平台在线集成开发沙盒与教育资源,用于快速原型与交互演示光追算法,提供类似标准 GPU 光追管线的编程体验,可在浏览器中自定义基本光追阶段。
 
-#fig([图 18-2], [波前与巨核光线追踪概念模型。左:光线追踪由简单并行步骤组成;除求交外所有阶段均可在主机或设备侧执行。右:单一整体内核负责整个追踪过程。], image("../figures/zh_ch18_fig02.png", width: 11.98cm))
+#fig([图 18-2], [波前与巨核光线追踪概念模型。左:光线追踪由简单并行步骤组成;除求交外所有阶段均可在主机或设备侧执行。右:单一整体内核负责整个追踪过程。], image("../figures/zh_ch18_fig02.svg", width: 11.98cm))
 本章介绍系统架构与编程接口设计,并以代码片段给出代表性示例。
 
 #heading(level: 2)[18.2　框架架构]
@@ -49,7 +49,7 @@ WebGL 2.0 设备侧计算用片元着色器实现;内存分配与共享须经标
 #heading(level: 2)[18.3　用 WEBRAYS 编程]
 基本控制流:setup、init、update、execute,由执行模型与算法决定:；Setup:应用获取 WebRays 主机 API 函数句柄(18.3.1)。；Init:依据场景几何创建 ADS(18.3.2);波前求交还需分配并填充射线与求交缓冲(18.3.3)。
 
-#fig([图 18-3], [上:波前与巨核光追的基本 WebRays 应用控制流,黑色为两管线共有步骤;下:WebRays API 暴露的基本函数摘要及其与各应用阶段的映射。], image("../figures/ch18_fig03.png", width: 11.98cm))
+#fig([图 18-3], [上:波前与巨核光追的基本 WebRays 应用控制流,黑色为两管线共有步骤;下:WebRays API 暴露的基本函数摘要及其与各应用阶段的映射。], image("../figures/ch18_fig03.svg", width: 11.98cm))
 #block(width: 100%, above: 0.4em, below: 0.5em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.35em, justify: true)
   #grid(columns: (1.1em, 1fr), column-gutter: 0.15em, row-gutter: 0.35em, align: (left + top, left + top),
@@ -191,7 +191,7 @@ API 期望的 ads 即加速结构创建时主机侧创建的句柄;origins 与 d
 本节说明如何用 WebRays 实现若干基础与现代图像合成光追应用,展示其通用设计与高性能可用于纯光追(18.4.1、18.4.2)与混合渲染(18.4.3)。图 18-4 给出多设备实验计时,让读者感受预期性能。完整示例源码见本书配套仓库,从极简到中等复杂,帮助开发者入门;另简要介绍基于 WebRays 的交互式光追算法创作平台 Rayground(18.4.4)。
 
 #fig([图 18-4], [多种桌面与笔记本 GPU 设备的预期性能。计时为各用例总帧时间(毫秒),含着色、求交与后处理;场景以原生 1024×768 渲染。], image("../figures/ch18_fig04.png", width: 11.98cm))
-#align(center, image("../figures/ch18_eq05.png", width: 8.88cm))
+#align(center, image("../figures/ch18_eq05.svg", width: 8.88cm))
 #heading(level: 3)[18.4.1　环境光遮蔽]
 环境光遮蔽是非物理精确光照技术,因相对简单高效在游戏业很流行。用光追可在法线周围半球随机采样着色点的可见性来估计。以下片元着色器演示 WebRays 可见性查询:`sample_count` 为重要性采样方向数,dmax 为近场范围;着色点位置与法线来自 18.3.6 节光线投射示例,也可通过前向光栅化等其他方式得到。Fireplace 场景近场 1.5 m 的结果见图 18-5 左。
 

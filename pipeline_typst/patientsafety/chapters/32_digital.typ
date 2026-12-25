@@ -53,7 +53,7 @@
     let linec = rgb("#8fb3bd")
     // 中心圆：提高可用性的获益
     draw.circle((0, 0), radius: 1.9, fill: c-soft, stroke: 1.2pt + c-main)
-    draw.content((0, 0), align(center, text(size: 8.4pt, weight: "bold", fill: c-main-d)[提高可用性\\
+    draw.content((0, 0), align(center, text(size: 8.4pt, weight: "bold", fill: c-main-d)[提高可用性#linebreak()
       水平的获益]), anchor: "center")
     // 各受益群体节点
     let node(x, y, label, items, dx0, dy0, dx1, dy1) = {
@@ -62,11 +62,11 @@
         frame: "rect", padding: (x: 6pt, y: 5pt), fill: boxc, stroke: 0.6pt + linec)
       draw.line((x + dx0, y + dy0), (x + dx1, y + dy1), stroke: (paint: linec, thickness: 1.1pt))
     }
-    node(0, 4.6, [制造商], [✓ 销售增加\\ ✓ 客户忠诚度\\ ✓ 设备寿命延长], 0, -0.75, 0, -1.45)
-    node(-6.0, 0.9, [客户], [✓ 生产率提高\\ ✓ 员工满意度改善\\ ✓ 培训和支持减少], 2.3, -0.45, 3.4, -0.45)
-    node(6.0, 0.9, [患者], [✓ 用户差错率降低\\ ✓ 损伤减少\\ ✓ 死亡事件减少], -2.3, -0.45, -3.4, -0.45)
-    node(-4.7, -4.4, [卫生专业人员], [✓ 易学性\\ ✓ 易用性\\ ✓ 操作时间缩短], 2.0, 0.55, 1.2, 1.25)
-    node(4.7, -4.4, [非专业照护者], [✓ 照护者工作负荷降低\\ ✓ 照护者差错率降低\\ ✓ 支持请求减少], -2.0, 0.55, -1.2, 1.25)
+    node(0, 4.6, [制造商], [✓ 销售增加#linebreak() ✓ 客户忠诚度#linebreak() ✓ 设备寿命延长], 0, -0.75, 0, -1.45)
+    node(-6.0, 0.9, [客户], [✓ 生产率提高#linebreak() ✓ 员工满意度改善#linebreak() ✓ 培训和支持减少], 2.3, -0.45, 3.4, -0.45)
+    node(6.0, 0.9, [患者], [✓ 用户差错率降低#linebreak() ✓ 损伤减少#linebreak() ✓ 死亡事件减少], -2.3, -0.45, -3.4, -0.45)
+    node(-4.7, -4.4, [卫生专业人员], [✓ 易学性#linebreak() ✓ 易用性#linebreak() ✓ 操作时间缩短], 2.0, 0.55, 1.2, 1.25)
+    node(4.7, -4.4, [非专业照护者], [✓ 照护者工作负荷降低#linebreak() ✓ 照护者差错率降低#linebreak() ✓ 支持请求减少], -2.0, 0.55, -1.2, 1.25)
   })
 }, width: 98%)
 
@@ -120,7 +120,7 @@
     let pts = ((0, 4.0), (3.13, 2.5), (4.1, -0.89), (1.84, -3.6), (-1.84, -3.6), (-4.1, -0.89), (-3.13, 2.5))
     let labels = ([市场与用户分析], [用户需求], [概念设计], [测试与原型], [实施], [现场试验], [产品发布])
     // 中心标题
-    draw.content((0, 0), align(center, text(size: 10pt, weight: "bold", fill: c-main-d)[以用户为中心的\\ 设计（UCD）]), anchor: "center")
+    draw.content((0, 0), align(center, text(size: 10pt, weight: "bold", fill: c-main-d)[以用户为中心的#linebreak() 设计（UCD）]), anchor: "center")
     draw.circle((0, 0), radius: 1.55, stroke: (paint: c-line, thickness: 0.7pt, dash: "dashed"))
     // 环形箭头
     for i in range(7) {

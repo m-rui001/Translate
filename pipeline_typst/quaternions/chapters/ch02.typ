@@ -102,7 +102,7 @@ j mapsto mat(0, b; 1, 0),$
 ${mat(t + x sqrt(a), b(y + z sqrt(a)); y - z sqrt(a), t - x sqrt(a)) : t,x,y,z in F} subset.eq M_2(F(sqrt(a)))$
 是一个维数为 $4$ 的 $F$-向量子空间，并且在乘法下封闭；矩阵 $lambda(i),lambda(j)$ 满足定义关系 (2.2.2)。]
 
-*2.3.4.* 若 $a n o t i n F^(times 2)$，则 $K = F(sqrt(a)) supset.eq F$ 是 $F$ 的二次扩张。令 $Gal(K | F) = Aut_F(K) tilde.eq ZZ/2ZZ$ 为 $K$ 关于 $F$ 的伽罗瓦群，并令 $sigma in Gal(K | F)$ 为非平凡元素。于是我们可以将 (2.3.2) 中的像 $lambda(B)$ 改写为
+*2.3.4.* 若 $a in.not F^(times 2)$，则 $K = F(sqrt(a)) supset.eq F$ 是 $F$ 的二次扩张。令 $Gal(K | F) = Aut_F(K) tilde.eq ZZ/2ZZ$ 为 $K$ 关于 $F$ 的伽罗瓦群，并令 $sigma in Gal(K | F)$ 为非平凡元素。于是我们可以将 (2.3.2) 中的像 $lambda(B)$ 改写为
 
 #eqn("2.3.5")[$lambda(B) = {mat(u, b v; sigma(v), sigma(u)) : u,v in K} subset.eq M_2(K).$]
 
@@ -121,7 +121,7 @@ j mapsto mat(0, b; 1, 0).$]
 $
 K := F[i] = F plus F i tilde.eq F[x] slash (x^2 - a)
 $
-为由 $i$ 生成的（交换）$F$-代数。先假设 $K$ 是一个域（即 $a n o t i n F^(times 2)$）：于是 $K tilde.eq F(sqrt(a))$ 是 $F$ 的一个二次域扩张。代数 $B$ 具有右 $K$-向量空间的结构，维数为 $2$，基为 $1,j$；明确地，对于所有 $alpha in B$，
+为由 $i$ 生成的（交换）$F$-代数。先假设 $K$ 是一个域（即 $a in.not F^(times 2)$）：于是 $K tilde.eq F(sqrt(a))$ 是 $F$ 的一个二次域扩张。代数 $B$ 具有右 $K$-向量空间的结构，维数为 $2$，基为 $1,j$；明确地，对于所有 $alpha in B$，
 $
 alpha = t + x i + y j + z i j
   = (t + x i) + j(y - z i) in K plus j K,
@@ -417,7 +417,7 @@ i, j mapsto mat(sqrt(a), 0; 0, -sqrt(a)), mat(0, sqrt(b); sqrt(b), 0)$]
 
 $(i)$ $t = 0$；以及
 
-$(i i)$ $alpha n o t i n F$ 且 $alpha^2 in F$。
+$(i i)$ $alpha in.not F$ 且 $alpha^2 in F$。
 
 [因此，“纯四元数”的概念并不依附于某一特定基。]]
 

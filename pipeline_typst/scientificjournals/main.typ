@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // 《科学期刊史：皇家学会的出版事业 1665—2015》
 // 原作者：Aileen Fyfe, Noah Moxham, Julie McDougall-Waters, Camilla Mørk Røstvik

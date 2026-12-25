@@ -152,12 +152,15 @@
   #canvas(length: 1cm, {
     // 左侧：嵌套的补贴定义层级
     let cols = (rgb("#1f4e5f"), rgb("#2f7183"), rgb("#5c9bb0"), rgb("#9cc5d2"))
+    // 自外向内依次对应第 4、3、2、1 类（外层最宽泛，最内层最窄）
     for i in range(0, 4) {
       let r = 2.55 - i * 0.55
       let cx = -4.6
       let cy = 0.35
       draw.circle((cx, cy), radius: (r * 0.62, r), fill: cols.at(i), stroke: (paint: white, thickness: 0.8pt))
-      draw.content((cx, cy + r * 0.65), text(size: 8pt, fill: white, weight: "bold")[#str(i + 1)], anchor: "center")
+      // 编号放在本层顶部环带中央，避免被内层椭圆覆盖
+      let ty = if i < 3 { cy + r - 0.27 } else { cy + 0.52 }
+      draw.content((cx, ty), text(size: 8.5pt, fill: white, weight: "bold")[#str(4 - i)], anchor: "center")
     }
     draw.content((-4.6, 0.35), text(font: ("Noto Sans SC", "Times New Roman"), size: 6.6pt, fill: white)[核心], anchor: "center")
     // 右侧：四层定义要素

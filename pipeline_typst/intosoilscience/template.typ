@@ -205,7 +205,7 @@
 
 #let kt(body) = block(
   above: 1.1em, below: 0.9em, width: 100%, inset: (x: 0.75em, y: 0.55em),
-  fill: box-bg, stroke: (left: 2.2pt + accent2), radius: 2pt,
+  fill: box-bg, stroke: (left: 2.2pt + accent2), radius: 2pt, breakable: false,
 )[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.80em, spacing: 0.4em)
   #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 10.2pt, weight: "bold", fill: accent)[本章要点]
@@ -333,15 +333,15 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.52em)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 12.8pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.2pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.35em)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.5pt, fill: accent2, it)
   ]

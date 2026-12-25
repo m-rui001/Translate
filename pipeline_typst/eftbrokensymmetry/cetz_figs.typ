@@ -634,19 +634,31 @@
 
 #let fig_10_3() = canvas({
   import draw: *
-  // 8 条外线分别接在左右两个团块上,中间单传播子(因子化通道)
-  circle((-1.3, 0.1), radius: 0.65, stroke: 0.7pt + rgb("#1f4e79"), fill: rgb("#eef3f8"))
-  circle((1.3, 0.1), radius: 0.65, stroke: 0.7pt + rgb("#b04a2f"), fill: rgb("#f8efe8"))
-  line((0.0, 0.1), (0.0, 0.1), stroke: 0.7pt)
-  line((-0.65, 0.1), (0.65, 0.1), stroke: 0.8pt + luma(80))
-  let labs = ("p_1", "p_2", "p_3", "p_5", "p_6", "p_7")
-  let pts = ((-2.3, 0.9), (-2.3, 0.3), (-2.3, -0.3), (2.3, 0.9), (2.3, 0.3), (2.3, -0.3))
-  for (k, p) in pts.enumerate() {
-    let q = if k < 3 { (-1.75, 0.1) } else { (1.75, 0.1) }
-    line(p, q, stroke: 0.6pt)
-    content((p.at(0) + if k < 3 {-0.28} else {0.34}, p.at(1) + 0.08), text(size: 7pt, labs.at(k)))
+  // 两个三粒子团块通过单传播子相连（因子化通道）；共 4+4 条外线
+  let cL = (-1.3, 0.1)
+  let cR = (1.3, 0.1)
+  let rb = 0.65
+  let ro = 1.42
+  circle(cL, radius: rb, stroke: 0.7pt + rgb("#1f4e79"), fill: rgb("#eef3f8"))
+  circle(cR, radius: rb, stroke: 0.7pt + rgb("#b04a2f"), fill: rgb("#f8efe8"))
+  line((cL.at(0) + rb, cL.at(1)), (cR.at(0) - rb, cR.at(1)), stroke: 0.8pt + luma(80))
+  let left-labs = ([$p_1$], [$p_2$], [$p_3$], [$p_4$])
+  let right-labs = ([$p_5$], [$p_6$], [$p_7$], [$p_8$])
+  for (k, a) in (125deg, 152deg, 208deg, 235deg).enumerate() {
+    let u = (calc.cos(a), calc.sin(a))
+    let q = (cL.at(0) + rb * u.at(0), cL.at(1) + rb * u.at(1))
+    let p = (cL.at(0) + ro * u.at(0), cL.at(1) + ro * u.at(1))
+    line(p, q, stroke: 0.65pt + luma(45))
+    content((p.at(0) - 0.12, p.at(1)), text(size: 8pt, left-labs.at(k)), anchor: "east")
   }
-  content((0.0, -0.8), text(size: 8pt)[因子化通道 $I$])
+  for (k, a) in (55deg, 28deg, -28deg, -55deg).enumerate() {
+    let u = (calc.cos(a), calc.sin(a))
+    let q = (cR.at(0) + rb * u.at(0), cR.at(1) + rb * u.at(1))
+    let p = (cR.at(0) + ro * u.at(0), cR.at(1) + ro * u.at(1))
+    line(p, q, stroke: 0.65pt + luma(45))
+    content((p.at(0) + 0.12, p.at(1)), text(size: 8pt, right-labs.at(k)), anchor: "west")
+  }
+  content((0.0, -0.92), text(size: 8.4pt)[因子化通道 $I$])
 })
 
 #let fig_15_1() = canvas({

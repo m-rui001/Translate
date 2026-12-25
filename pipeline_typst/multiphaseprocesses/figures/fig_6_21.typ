@@ -112,22 +112,22 @@
   // ---------------- 框内文字 ----------------
   // 顶部框：中文“精准”加粗，其余为常规英文
   draw.content(P(637.5, 42), text(size: 12pt, weight: "bold", fill: c-ink)[精准], anchor: "center")
-  lines(637.5, 68, 26, ([thermodynamic], [models, Surrogate], [modeling]))
+  lines(637.5, 68, 26, ([热力学], [模型、代理模型], [建模]))
 
   // 超结构优化框
-  lines(637.5, 342, 24.5, ([Superstructure], [optimization under], [uncertainties]))
+  lines(637.5, 342, 24.5, ([超结构], [在……下的优化], [不确定性]))
 
   // 参数估计框
-  lines(463, 593, 26, ([参数], [estimation]))
+  lines(463, 593, 26, ([参数], [估算]))
 
   // 灵敏度分析框
-  draw.content(P(807.5, 598), text(size: 12pt, fill: c-ink)[Sensitivitiy analysis], anchor: "center")
+  draw.content(P(807.5, 598), text(size: 12pt, fill: c-ink)[敏感性分析], anchor: "center")
 
   // 新实验实施框
-  lines(463, 833, 25.5, ([Performance of new], [experiments]))
+  lines(463, 833, 25.5, ([新...的性能], [实验]))
 
   // 修正的最优实验设计框
-  lines(805, 819, 25.5, ([Modified optimal], [design of], [experiments]))
+  lines(805, 819, 25.5, ([修正后的最优], [……的设计], [实验]))
 
   // ---------------- 主流程箭头 ----------------
   // 顶部框 ↔ 超结构优化框：左列向上、右列向下
@@ -135,31 +135,31 @@
   open-arrow(678, 155, 678, 305)
 
   // 双向说明文字（左右各一条）
-  draw.content(P(462, 219), text(size: 12pt, fill: c-ink)[Promising set of solvents], anchor: "center")
-  draw.content(P(805, 219), text(size: 12pt, fill: c-ink)[Promising set of solvents], anchor: "center")
+  draw.content(P(462, 219), text(size: 12pt, fill: c-ink)[有前景的溶剂组合], anchor: "center")
+  draw.content(P(805, 219), text(size: 12pt, fill: c-ink)[有前景的溶剂组合], anchor: "center")
 
   // 超结构优化 → 最优工艺（粗箭头 + 右侧文字）
   thick-arrow(752, 371, 950)
-  lines(980, 360, 26, ([Optimal], [process]))
+  lines(980, 360, 26, ([最优], [过程]))
 
   // 粗箭头上方说明
   lines(880, 277, 25.5, (
-    [Same optimal design for all],
-    [realizations of the uncertain],
-    [parameters],
+    [对所有都采用相同的最优设计],
+    [不确定性的实现],
+    [参数],
   ))
 
   // 左侧说明：两行参数说明 + 两行加粗热力学不确定性
-  lines(333, 388, 24, ([Model parameters, confidence], [intervals]), fill: c-gray, size: 12pt)
-  lines(333, 443, 25, ([Thermodynamic uncertainty], [as constant factors]), weight: "bold")
+  lines(333, 388, 24, ([模型参数、置信度], [间隔]), fill: c-gray, size: 12pt)
+  lines(333, 443, 25, ([热力学不确定性], [作为常数因子]), weight: "bold")
   // 由热力学不确定性斜向右上指向优化框的箭头
   open-arrow(461, 520, 525, 450)
 
   // 左下：预筛选条件（加粗、左对齐，贴合原图左边界）与粗箭头
-  for (i, body) in ([Feasible reaction,], [Screening experiments,]).enumerate() {
+  for (i, body) in ([可行反应，], [筛选实验，]).enumerate() {
     draw.content(P(8, 561 + i * 25), text(weight: "bold", size: 12pt, fill: c-ink, body), anchor: "west")
   }
-  for (i, body) in ([Pre-selection of solvents,], [UNIFAC-DO, COSMO]).enumerate() {
+  for (i, body) in ([溶剂的预选，], [UNIFAC-DO, COSMO]).enumerate() {
     draw.content(P(8, 616 + i * 25), text(weight: "bold", size: 12pt, fill: c-ink, body), anchor: "west")
   }
   thick-arrow(242, 598, 340)
@@ -168,28 +168,28 @@
   // 超结构优化 → 灵敏度分析：灰色斜箭头 + 标签
   draw.line(P(738, 445), P(806, 512), stroke: gray-stroke)
   draw.line(P(790, 512), P(806, 512), P(806, 494), stroke: gray-stroke)
-  draw.content(P(910, 461), text(size: 10.5pt, fill: c-gray)[Optimal design parameters], anchor: "center")
+  draw.content(P(910, 461), text(size: 10.5pt, fill: c-gray)[最优设计参数], anchor: "center")
 
   // 参数估计 → 新实验：灰色斜箭头（指向左上）+ 标签
   draw.line(P(525, 745), P(458, 680), stroke: gray-stroke)
   draw.line(P(458, 698), P(458, 680), P(477, 680), stroke: gray-stroke)
-  draw.content(P(369, 718), text(size: 10.5pt, fill: c-gray)[New measurements], anchor: "center")
+  draw.content(P(369, 718), text(size: 10.5pt, fill: c-gray)[新测量], anchor: "center")
 
   // 灵敏度分析 → 修正的实验设计：灰色斜箭头（指向左下）+ 三行标签
   draw.line(P(806, 680), P(741, 745), stroke: gray-stroke)
   draw.line(P(741, 728), P(741, 745), P(760, 745), stroke: gray-stroke)
   lines(945, 697, 24.5, (
-    [Sensitivities of the cost],
-    [function with respect to],
-    [the uncertain parameters],
+    [成本敏感性],
+    [关于……的函数],
+    [不确定参数],
   ), fill: c-gray, size: 10.5pt)
 
   // 修正的实验设计 → 新实验：灰色水平箭头（向左）+ 三行标签
   draw.line(P(682, 840), P(585, 840), stroke: gray-stroke)
   draw.line(P(601, 832), P(585, 840), P(601, 848), stroke: gray-stroke)
   lines(641, 888, 24, (
-    [Optimal],
-    [experimental],
-    [conditions],
+    [最优],
+    [实验的],
+    [条件],
   ), fill: c-gray, size: 10.5pt)
 })

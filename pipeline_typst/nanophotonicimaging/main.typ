@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "@preview/cetz:0.5.3"
 #import "template.typ": *
 

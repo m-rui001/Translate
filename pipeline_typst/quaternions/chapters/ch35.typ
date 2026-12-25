@@ -33,7 +33,7 @@ $ omega = (-1 + sqrt( -3))/2, quad -omega^2 = (1 + sqrt(-3))/2, quad infinity. $
 #fig("35.1.4")[将 $H^2$ 铺成 $SL_2(ZZ)$ 基本域的镶嵌]
 
 由高斯–博内公式 33.6.8（或习题 35.1），
-$ a r e a(◊) = pi - 2 pi/3 = pi/3. $ <equation>35.1.5</equation>
+$ op("area")(◊) = pi - 2 pi/3 = pi/3. $ <equation>35.1.5</equation>
 
 元素 $S,T$ 在该三角形的边上的作用如图 35.1.6 所示。
 
@@ -45,7 +45,7 @@ $ a r e a(◊) = pi - 2 pi/3 = pi/3. $ <equation>35.1.5</equation>
 
 下面三个引理描述集合 $◊$ 与 $Gamma$ 的关系。
 
-#lem("35.1.8")[对于所有 $z in H^2$，存在一个词 $gamma in l a n g l e S, T r a n g l e$，使得 $gamma z in ◊$。]
+#lem("35.1.8")[对于所有 $z in H^2$，存在一个词 $gamma in chevron.l S, T chevron.r$，使得 $gamma z in ◊$。]
 
 *证明.* 实际上，我们可以用算法确定这样的词。首先平移 $z$，使得 $abs(R e z) le 1/2$。如果 $abs(z) ge 1$，则已经完成；否则，如果 $abs(z) < 1$，那么
 $ I m(-1/z) = frac(I m z, abs(z)^2) > I m z. $ <equation>35.1.9</equation>
@@ -62,7 +62,7 @@ $ K = { z' in H^2 : abs(R e(z')) le 1/2 and I m z le I m z' le 1 } $
 
 证明中展示的过程称为约化算法。
 
-#lem("35.1.10")[令 $z,z' in ◊$，并假设 $z in i n t(◊)$ 位于 $◊$ 的内部。如果 $z' = gamma z$，其中 $gamma in Gamma$，那么 $gamma = 1$ 且 $z = z'$。]
+#lem("35.1.10")[令 $z,z' in ◊$，并假设 $z in op("int")(◊)$ 位于 $◊$ 的内部。如果 $z' = gamma z$，其中 $gamma in Gamma$，那么 $gamma = 1$ 且 $z = z'$。]
 
 *证明.* 设
 $ z' = gamma z, quad gamma = mat(a, b; c, d) in Gamma. $
@@ -81,16 +81,16 @@ $ z' = gamma z = z plus.minus b, $
 $ (c R e z + d)^2 le 1 - (I m z)^2 le 1 - 3/4 = 1/4 $
 以及 $abs(R e z) < 1/2$ 一起推出 $d = 0$；但此时
 $ abs(c z+d) = abs(z) le 1, $
-而由于 $z in i n t(◊)$，我们有 $abs(z) > 1$，矛盾。
+而由于 $z in op("int")(◊)$，我们有 $abs(z) > 1$，矛盾。
 
 如果 $I m z' < I m z$，则交换 $z,z'$ 的角色，并且 (35.1.11) 中是不等号严格成立；用同样的论证以及较弱的不等式 $abs(R e z) le 1/2$，我们得到 $abs(z) < 1$，矛盾。□
 
 #lem("35.1.12")[元素 $S,T$ 生成
 $ Gamma = PSL_2(ZZ). $]
 
-*证明.* 令 $z = 2i in i n t(◊)$。取 $gamma in Gamma$，并令 $z' = gamma z$。由引理 35.1.8，存在一个由 $S,T$ 构成的词 $gamma'$，使得 $gamma' z' in ◊$。由引理 35.1.10，有
+*证明.* 令 $z = 2i in op("int")(◊)$。取 $gamma in Gamma$，并令 $z' = gamma z$。由引理 35.1.8，存在一个由 $S,T$ 构成的词 $gamma'$，使得 $gamma' z' in ◊$。由引理 35.1.10，有
 $ gamma' z' = (gamma' gamma)z = z, $
-所以 $gamma' gamma = 1$，从而 $gamma = gamma' in l a n g l e S,T r a n g l e$。□
+所以 $gamma' gamma = 1$，从而 $gamma = gamma' in chevron.l S,T chevron.r$。□
 
 尽管我们始终在 $PSL_2(ZZ)$ 中工作，但由引理 35.1.12 可知，矩阵 $S,T$ 也生成 $SL_2(ZZ)$，因为 $S^2 = -1$。关于引理 35.1.12 的另一种证明，见习题 35.3。
 
@@ -100,12 +100,12 @@ $ gamma' z' = (gamma' gamma)z = z, $
 
 *35.1.14.* 如果 $z in ◊$ 且 $Stab_Gamma(z) ne {1}$，我们断言以下三种情形之一成立：
 
-(a) $z = i$，且 $Stab_Gamma(i) = l a n g l e S r a n g l e tilde.eq ZZ slash 2ZZ$；
+(a) $z = i$，且 $Stab_Gamma(i) = chevron.l S chevron.r tilde.eq ZZ slash 2ZZ$；
 
-(b) $z = omega$，且 $Stab_Gamma(omega) = l a n g l e S T r a n g l e tilde.eq ZZ slash 3ZZ$；或
+(b) $z = omega$，且 $Stab_Gamma(omega) = chevron.l S T chevron.r tilde.eq ZZ slash 3ZZ$；或
 
 (c) $z = -omega^2$，且
-$ Stab_Gamma(-omega^2) = l a n g l e T S r a n g l e = T Stab_Gamma(omega) T^(-1). $
+$ Stab_Gamma(-omega^2) = chevron.l T S chevron.r = T Stab_Gamma(omega) T^(-1). $
 
 事实上，设 $gamma z = z$，其中
 $ gamma = mat(a, b; c, d) in Gamma, quad gamma ne 1. $
@@ -143,7 +143,7 @@ $X = Gamma backslash H^2_* tilde.eq P^1(bb(C))$，
 另一种方法是如下赋予 $X$ 紧黎曼曲面的结构。令 $z_0 in ◊ union {infinity}$。若 $z_0 = infinity$，则取图 $z mapsto e^(2 pi i z)$。否则，令 $e = \# "Stab"_Gamma(z_0) < infinity$，令 $w = (z - z_0)/(z - overline(z_0))$ 为如 (33.7.3) 中的局部坐标，并在 $z_0$ 处取图 $z mapsto w^e$。
 
 #lem("35.1.17")[关于 $S,T$ 的每一个关系，均可由 $S^2 = (S T)^3 = 1$ 通过 $Gamma$ 中的共轭得到，因此 $Gamma$ 有表示
-$Gamma tilde.eq l a n g l e S, T mid S^2 = (S T)^3 = 1 r a n g l e$。
+$Gamma tilde.eq chevron.l S, T divides S^2 = (S T)^3 = 1 chevron.r$。
 
 因此，$Gamma = "PSL"_2(bb(Z))$ 是 $bb(Z)/2bb(Z)$ 与 $bb(Z)/3bb(Z)$ 的自由积。]
 
@@ -212,7 +212,7 @@ $z_Q = frac(-b + sqrt(abs(d)) i, 2a) in H^2$。
 
 于是对 $gamma in Gamma$，有 $z_(Q gamma) = gamma^(-1)(z_Q)$。因此，根据上一节的约化理论，我们可以将 $Q$ 在等价意义下替换为一个满足 $z_Q in ◊$ 的型。
 
-如果进一步要求 $-1/2 le "Re"(z) < 1/2$，且当 $abs(z) = 1$ 时要求 "Re"(z) < 0$"，"$ 则这个代表元是唯一的，如图 35.2.1 所示。
+如果进一步要求 $-1/2 le "Re"(z) < 1/2$，且当 $abs(z) = 1$ 时要求 $"Re"(z) < 0$，则这个代表元是唯一的，如图 35.2.1 所示。
 
 #fig("35.2.1")[在 ◊ 中选取唯一代表元]
 
@@ -259,23 +259,23 @@ $\# Pic(S) < infinity$。
 
 *35.3.1.* 一个（复）格 $Lambda subset bb(C)$ 是子群 $Lambda = bb(Z) z_1 + bb(Z) z_2$，其中 $z_1, z_2$ 在 $bb(R)$ 上线性无关；元素 $z_1, z_2$ 构成 $Lambda$ 的一组基。
 
-若存在 $u in bb(C)^times$ 使得 $Lambda' = u L a m b d a$，则称两个格 $Lambda, Lambda'$ 相似，记作 $Lambda s i m Lambda'$。设 $Lambda = bb(Z) z_1 + bb(Z) z_2$ 是一个格。不妨设（交换 $z_1, z_2$）$op("Im")(z_2/z_1) > 0$，此时称 $z_1, z_2$ 为一组定向基。于是存在相似关系
-$ Lambda s i m frac(1, z_1)Lambda = bb(Z) + bb(Z)tau $
+若存在 $u in bb(C)^times$ 使得 $Lambda' = u L a m b d a$，则称两个格 $Lambda, Lambda'$ 相似，记作 $Lambda tilde Lambda'$。设 $Lambda = bb(Z) z_1 + bb(Z) z_2$ 是一个格。不妨设（交换 $z_1, z_2$）$op("Im")(z_2/z_1) > 0$，此时称 $z_1, z_2$ 为一组定向基。于是存在相似关系
+$ Lambda tilde frac(1, z_1)Lambda = bb(Z) + bb(Z)tau $
 其中 $tau = z_2/z_1 in H^2$。
 
-#lem("35.3.2")[设 $Lambda = bb(Z) + bb(Z)tau$ 和 $Lambda' = bb(Z) + bb(Z)tau'$ 是格，其中 $tau, tau' in H^2$。则 $Lambda s i m Lambda'$ 当且仅当 $G a m m a t a u = G a m m a t a u'$。]
+#lem("35.3.2")[设 $Lambda = bb(Z) + bb(Z)tau$ 和 $Lambda' = bb(Z) + bb(Z)tau'$ 是格，其中 $tau, tau' in H^2$。则 $Lambda tilde Lambda'$ 当且仅当 $G a m m a tau = G a m m a tau'$。]
 
-*证明.* 由于 $tau, tau' in H^2$，基 $1, tau$ 和 $1, tau'$ 都是定向的。我们有 $Lambda = bb(Z) + bb(Z)tau s i m bb(Z) + bb(Z)tau' = Lambda'$，当且仅当存在可逆换基矩阵 $g = mat(a,b;c,d) in op("GL")_2(bb(Z))$ 及 $u in bb(C)^times$，使得
+*证明.* 由于 $tau, tau' in H^2$，基 $1, tau$ 和 $1, tau'$ 都是定向的。我们有 $Lambda = bb(Z) + bb(Z)tau tilde bb(Z) + bb(Z)tau' = Lambda'$，当且仅当存在可逆换基矩阵 $g = mat(a,b;c,d) in op("GL")_2(bb(Z))$ 及 $u in bb(C)^times$，使得
 $ u mat(a,b;c,d) mat(tau;1) = mat(tau';1) $
-也就是说，$u(a t a u + b) = tau'$ 且 $u(c t a u + d) = 1$。消去 $u$，等价地得到
+也就是说，$u(a tau + b) = tau'$ 且 $u(c tau + d) = 1$。消去 $u$，等价地得到
 $ tau' = frac(a tau + b, c tau + d). $
 因此 $g in op("SL")_2(bb(Z))$；又由于 $g$ 作为 $Gamma = op("PSL")_2(bb(Z))$ 的元素是确定的，结论成立。$square$
 
 *35.3.3.* 由引理 35.3.2，存在双射
-#eqn("35.3.4")[$Y = Gamma backslash H^2 arrow.r {tilde.eq} \{ Lambda subset bb(C) : Lambda " 是格" \}/s i m, quad G a m m a t a u mapsto [bb(Z) + bb(Z)tau];$]
+#eqn("35.3.4")[$Y = Gamma backslash H^2 arrow.r {tilde.eq} \{ Lambda subset bb(C) : Lambda " 是格" \}/tilde, quad G a m m a tau mapsto [bb(Z) + bb(Z)tau];$]
 也就是说，$Y = Gamma backslash H^2$ 参数化相似意义下的复格。
 
-对于一个格 $Lambda$，我们关联复环面 $bb(C)/Lambda$（秩为 $1$）；两个这样的环面 $bb(C)/Lambda$ 和 $bb(C)/Lambda'$ 作为黎曼曲面同构，当且仅当 $Lambda s i m Lambda'$。因此，空间 $Y$ 也参数化复环面。
+对于一个格 $Lambda$，我们关联复环面 $bb(C)/Lambda$（秩为 $1$）；两个这样的环面 $bb(C)/Lambda$ 和 $bb(C)/Lambda'$ 作为黎曼曲面同构，当且仅当 $Lambda tilde Lambda'$。因此，空间 $Y$ 也参数化复环面。
 
 我们将在第 40.1 节回到这一解释。
 
@@ -320,7 +320,7 @@ $ mat(1,2;0,1) quad "和" quad mat(1,0;2,1) $
 
 （事实上，稍后我们将从更一般的结构结果得知，$Gamma(2)$ 自由地由这两个元素生成，因此它同构于由两个生成元生成的自由群。）
 
-作用 $Gamma(2) c u r v e a r r o w H^2$ 是自由的：由 35.1.14，若 $gamma z = z$，其中 $z in H^2$ 且 $gamma in Gamma(2) le Gamma(1)$，则 $gamma$ 在 $Gamma(1)$ 中共轭于 $S$ 或 $S T$；但 $Gamma(2) t r i a n g l e e q Gamma(1)$ 是正规子群，因此不妨设 $S = mat(0,-1;1,0)$ 或 $S T = mat(0,-1;1,1)$ 属于 $Gamma(2)$，这便产生矛盾。
+作用 $Gamma(2) arrow.r.curve H^2$ 是自由的：由 35.1.14，若 $gamma z = z$，其中 $z in H^2$ 且 $gamma in Gamma(2) le Gamma(1)$，则 $gamma$ 在 $Gamma(1)$ 中共轭于 $S$ 或 $S T$；但 $Gamma(2) t r i a n g l e e q Gamma(1)$ 是正规子群，因此不妨设 $S = mat(0,-1;1,0)$ 或 $S T = mat(0,-1;1,1)$ 属于 $Gamma(2)$，这便产生矛盾。
 
 令 $Y(2) := Gamma(2) backslash H^2$。将基本集拼接起来，得到一个同胚
 $ Y(2) tilde.eq bb(P)^1(bb(C)) w i t h o u t \{0,1,infinity\}. $
@@ -330,7 +330,7 @@ $diamond$ 在 $op("bd") H^2$ 上的极限点是 $-1, 0, 1, infinity$，其中 $-
 我们有一个自然的全纯投影映射
 #eqn("35.4.12")[$X(2) = Gamma(2) backslash H^(2*) arrow.r X(1) = Gamma(1) backslash H^(2*);$]
 由 (35.4.9)，群 $op("GL")_2(bb(F)_2)$ 通过自同构作用于 $X(2)$：
-$ op("GL")_2(bb(F)_2) c u r v e a r r o w X(2) arrow.r X(2), quad gamma(Gamma(2)z) = Gamma(2)gamma z, $
+$ op("GL")_2(bb(F)_2) arrow.r.curve X(2) arrow.r X(2), quad gamma(Gamma(2)z) = Gamma(2)gamma z, $
 其中 $gamma in Gamma(1)$ 是一个提升，因此映射 (35.4.12) 是通过 $op("GL")_2(bb(F)_2)$ 取商得到的。
 
 最后，同余条件 (35.4.6) 表明 $Gamma_0(2) = Gamma_1(2)$ 在 $Gamma(2)$ 中的指数为 $2$，其商由 $T$ 生成；通过识别上方 $diamond$ 中的两个理想三角形，我们得到一个基本集。
@@ -374,7 +374,7 @@ $W A = mat(1, b'; 0, 1)$
 
 [这个论证见 Fine [Fin89, Theorem 3.2.1]。]]
 
-#exer("35.6")[证明交换子子群 $Gamma^p r i m e$ 是 $Gamma=op("PSL")_2(bb(Z))$ 的正规子群（该子群由交换子 $gamma delta gamma^(-1) delta^(-1)$（$gamma,delta in Gamma$）生成），其指数为 $6$，且 $Gamma/Gamma^p r i m e tilde.eq bb(Z)/6bb(Z)$。]
+#exer("35.6")[证明交换子子群 $Gamma^prime$ 是 $Gamma=op("PSL")_2(bb(Z))$ 的正规子群（该子群由交换子 $gamma delta gamma^(-1) delta^(-1)$（$gamma,delta in Gamma$）生成），其指数为 $6$，且 $Gamma/Gamma^prime tilde.eq bb(Z)/6bb(Z)$。]
 
 #exer("35.7")[计算类数 $h(d)$，并求判别式 $d=-71$ 的约化（正定）二元二次型集合。]
 

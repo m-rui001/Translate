@@ -11,7 +11,7 @@
 
 脑由大脑、小脑和脑干组成。大脑是脑最突出的区域，分为左、右两个半球。两个半球有许多相同的功能，例如各自感知身体一侧的触觉；但某些功能（如语言）表现出偏侧化，即主要由脑的一侧控制。人类大脑半球有许多褶皱以增加脑的表面积。隆起的嵴称为脑回，凹槽称为脑沟。大的脑沟常称为裂。
 
-#figimg("18.1", [脑各部分的外部侧视图。大脑是脑最大的部分，其表面组织成称为脑回的褶皱和称为脑沟的凹槽。小脑位于大脑的后方（后侧）和下方（下侧）。脑干将脑与脊髓连接起来，并从脑的腹侧伸出。], "figures/FoN_OER_18-1_External-Brain-Regions.png")
+#figimg("18.1", [脑各部分的外部侧视图。大脑是脑最大的部分，其表面组织成称为脑回的褶皱和称为脑沟的凹槽。小脑位于大脑的后方（后侧）和下方（下侧）。脑干将脑与脊髓连接起来，并从脑的腹侧伸出。], "figures/FoN_OER_18-1_External-Brain-Regions.svg")
 
 #keypoint[脑的四个叶各自负责特定功能。]
 
@@ -19,7 +19,7 @@
 
 大脑半球分为四个叶。额叶最靠吻侧，位于脑的前部，负责高级执行功能，如注意、批判性思维和冲动控制。额叶是最后完全发育的脑区，直到个体二十多岁才完成发育。额叶也是初级运动皮层的所在地，该区域负责执行随意运动。初级运动皮层位于中央前回。
 
-#figimg("18.2", [额叶位于脑的前部。它包括中央前回，即初级运动皮层的所在地。], "figures/FoN_OER_18-2_Frontal-Lobe.png")
+#figimg("18.2", [额叶位于脑的前部。它包括中央前回，即初级运动皮层的所在地。], "figures/FoN_OER_18-2_Frontal-Lobe.svg")
 
 可使用 #link("https://www.brainfacts.org/3d-brain#intro=false&focus=Brain-cerebral_hemisphere-frontal_lobe")[BrainFacts.org 3D 脑模型] 查看额叶。
 
@@ -27,7 +27,7 @@
 
 中央沟位于额叶的尾侧，将额叶与顶叶分开。顶叶对处理感觉信息很重要。初级躯体感觉皮层位于顶叶的中央后回，负责触觉和痛觉的感知。顶叶还执行高级视觉处理。
 
-#figimg("18.3", [顶叶位于脑的顶部。它包括中央后回，即初级躯体感觉皮层的所在地。中央沟将顶叶与额叶分开。], "figures/FoN_OER_18-3_Parietal-Lobe.png")
+#figimg("18.3", [顶叶位于脑的顶部。它包括中央后回，即初级躯体感觉皮层的所在地。中央沟将顶叶与额叶分开。], "figures/FoN_OER_18-3_Parietal-Lobe.svg")
 
 可使用 #link("https://www.brainfacts.org/3d-brain#intro=false&focus=Brain-cerebral_hemisphere-pareital_lobe")[BrainFacts.org 3D 脑模型] 查看顶叶。
 
@@ -35,7 +35,7 @@
 
 颞叶位于脑的侧面，由外侧裂与额叶和顶叶分开。与顶叶一样，颞叶在感觉处理中发挥作用，特别是听觉、嗅觉和高级视觉处理。颞叶对言语和记忆也很重要。在大脑皮层下方、颞叶深处，有海马和杏仁核，这是边缘系统的两个区域；边缘系统是一个对情绪和记忆很重要的回路。
 
-#figimg("18.4", [颞叶位于脑的侧面。外侧裂将颞叶与额叶和顶叶分开。], "figures/FoN_OER_18-4_Temporal-Lobe.png")
+#figimg("18.4", [颞叶位于脑的侧面。外侧裂将颞叶与额叶和顶叶分开。], "figures/FoN_OER_18-4_Temporal-Lobe.svg")
 
 可使用 #link("https://www.brainfacts.org/3d-brain#intro=false&focus=Brain-cerebral_hemisphere-temporal_lobe")[BrainFacts.org 3D 脑模型] 查看颞叶。
 
@@ -43,7 +43,7 @@
 
 最后是枕叶，它是最靠尾侧的叶，位于脑的后部。枕叶的主要功能是处理视觉信息。
 
-#figimg("18.5", [枕叶位于脑的后部。], "figures/FoN_OER_18-5_Occipital-Lobe.png")
+#figimg("18.5", [枕叶位于脑的后部。], "figures/FoN_OER_18-5_Occipital-Lobe.svg")
 
 可使用 #link("https://www.brainfacts.org/3d-brain#intro=false&focus=Brain-cerebral_hemisphere-occipital_lobe")[BrainFacts.org 3D 脑模型] 查看枕叶。
 
@@ -55,7 +55,7 @@
 
 脊髓是中枢神经系统的一部分，但不属于脑，负责接收来自身体的感觉信息并向身体发送运动信息。不随意运动反射也是脊髓的功能，这表明脊髓可以独立于脑处理信息。
 
-#figimg("18.6", [小脑、脑干和脊髓位于大脑下方。], "figures/FoN_OER_18-6_Hindbrain.png")
+#figimg("18.6", [小脑、脑干和脊髓位于大脑下方。], "figures/FoN_OER_18-6_Hindbrain.svg")
 
 可使用 #link("https://www.brainfacts.org/3d-brain#intro=false&focus=Brain-brain_stem")[BrainFacts.org 3D 脑模型] 查看脑干。
 
@@ -67,17 +67,17 @@
 
 从上方观察脑，可以看到左、右大脑半球的左右对称，二者由大脑纵裂分开。可以看到额叶、顶叶和枕叶。与侧视图类似，中央沟将额叶与顶叶分开。中央前回是初级运动皮层的所在地，位于中央沟的吻侧；而中央后回是初级躯体感觉皮层的所在地，位于中央沟的尾侧。
 
-#figimg("18.7", [左、右大脑半球由大脑纵裂分开。在此视图中可以看到四个叶中的三个：额叶、顶叶和枕叶。], "figures/FoN_OER_18-7_Dorsal-Surface-of-Brain.png")
+#figimg("18.7", [左、右大脑半球由大脑纵裂分开。在此视图中可以看到四个叶中的三个：额叶、顶叶和枕叶。], "figures/FoN_OER_18-7_Dorsal-Surface-of-Brain.svg")
 
 === 腹侧观
 
 在脑的底部，可以看到额叶、颞叶以及小脑。与背侧观一样，大脑纵裂将大脑分为右、左半球。脑干的组成部分——脑桥和延髓——将大脑与脊髓连接起来。
 
-#figimg("18.8", [观察脑底部时，可以看到额叶、颞叶、小脑、脑桥、延髓、脊髓和大脑纵裂。], "figures/FoN_OER_18-8_Ventral-Surface-of-the-Brain.png")
+#figimg("18.8", [观察脑底部时，可以看到额叶、颞叶、小脑、脑桥、延髓、脊髓和大脑纵裂。], "figures/FoN_OER_18-8_Ventral-Surface-of-the-Brain.svg")
 
 在脑的腹侧表面还可以看到脑神经。嗅束通向外侧的嗅球，嗅球与嗅神经相连。视束在视交叉处跨越中线，然后视神经投射到视网膜。其他脑神经在脑干水平进出脑。下丘脑位于脑桥的吻侧，乳头体从下丘脑突出。
 
-#figimg("18.9", [在脑底部可以看到脑神经、视交叉和嗅束。在中央还可以看到下丘脑和乳头体。], "figures/FoN_OER_18-9_Ventral-Surface-Cranial-Nerves.png")
+#figimg("18.9", [在脑底部可以看到脑神经、视交叉和嗅束。在中央还可以看到下丘脑和乳头体。], "figures/FoN_OER_18-9_Ventral-Surface-Cranial-Nerves.svg")
 
 === 小结
 

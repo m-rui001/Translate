@@ -152,6 +152,17 @@ $ d(v) = dist_T(s,v) = dist_G(s,v). $
 
 在树中考虑 5.7 节的算法。假设树 $T$ 有 6 个节点，编号为 1 到 6，并且已经选出节点 1 为领导者。也已经构造以领导者为根的 BFS 树，在这个例子中就是原树 $T$。你想知道在最坏情况下运行剩余算法需要多长时间，即让令牌在树 $T$ 中游走并让波在整个树中传播。你的任务是构造树 $T$ 的最坏情况例子，使过程耗时尽可能长（即最大化最后一个节点得知它到某个其他节点距离的时间）。
 
+#block(breakable: true)[
+#set par(leading: 0.80em, spacing: 0.55em)
+#let ex(num, title: none, body) = block(
+  width: 100%, above: 0.55em, below: 0.55em, breakable: true,
+  stroke: (left: 1.5pt + rgb("#b5651d")),
+  inset: (left: 10pt, right: 4pt, y: 3.5pt),
+  [
+    #text(weight: "bold", fill: rgb("#8b4513"))[练习 #num#if title != none [（#title）]]
+    #body
+  ]
+)
 == 练习
 
 #ex("5.1", title: "先前的算法")[
@@ -192,6 +203,7 @@ $ d(v) = dist_T(s,v) = dist_G(s,v). $
 
 #ex("5.7", title: "APSP 的下界")[
   假设输入图连通。证明在 $CONGEST$ 模型中不存在用 $o(|V|) + O(diam(G))$ 轮求解 APSP 问题的算法。换句话说，证明即使图的直径很小，求解 APSP 仍然需要 $Omega(|V|)$ 轮。
+]
 ]
 
 == 文献注记

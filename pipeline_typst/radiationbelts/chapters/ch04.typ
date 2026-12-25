@@ -27,7 +27,7 @@
   )
 })
 
-#fig("4.1", "figures/fig4_1.png", [对辐射带电子最重要的波模在赤道附近出现区域的示意图。注意不同波模的出现情况随磁层活动以及驱动波的自由能可用性而变化；例如，合唱波和 EMIC 波在所有地方时都可观测到，只是频率低于此处所示区域。更详细的经验图在第 5 章给出。])
+#fig("4.1", "figures/fig4_1.svg", [对辐射带电子最重要的波模在赤道附近出现区域的示意图。注意不同波模的出现情况随磁层活动以及驱动波的自由能可用性而变化；例如，合唱波和 EMIC 波在所有地方时都可观测到，只是频率低于此处所示区域。更详细的经验图在第 5 章给出。])
 
 在辐射带语境中，最重要的 ULF 波频率位于 Pc1、Pc4 和 Pc5 脉动范围内。Pc4 和 Pc5 波是全球尺度的磁流体力学波（第 4.4 节）。它们在辐射带电子的径向扩散和输运中作用特别重要（第 6 章）。Pc1 范围包括电磁离子回旋（EMIC）波，也称为阿尔芬离子回旋波，其频率低于局地离子回旋频率但高于 Pc4 和 Pc5 波。EMIC 波的色散方程可通过求解冷等离子体色散方程（第 4.3 节）得到，不过确定其增长率和衰减率需要基于 Vlasov 理论的计算。EMIC 波在环电流以及超相对论辐射带电子的损失中起重要作用。
 
@@ -115,7 +115,7 @@ Landau 阻尼不限于静电波。正如第 6 章将讨论的，它在电磁波�
 
 === 4.2.3　Landau 阻尼的物理解释
 
-#fig("4.2", "figures/fig4_2.png", [在麦克斯韦等离子体中 $partial f\/partial v < 0$，在相速度 $v_"ph"$ 附近被 Langmuir 波加速的粒子多于向波损失能量的粒子。因此波被阻尼，电子群被加热。], width: 62%)
+#fig("4.2", "figures/fig4_2.svg", [在麦克斯韦等离子体中 $partial f\/partial v < 0$，在相速度 $v_"ph"$ 附近被 Langmuir 波加速的粒子多于向波损失能量的粒子。因此波被阻尼，电子群被加热。], width: 62%)
 
 Landau 的解一直受到怀疑，直到 20 世纪 60 年代在实验室实验中被实验验证（Malmberg and Wharton 1964）。问题在于 Vlasov 方程守恒熵，而 Landau 解似乎并非如此。Langmuir 波的电场与电子相互作用，加速那些速度略小于波相速度的电子，减速那些运动稍快的电子。在麦克斯韦分布中 $partial f\/partial v < 0$，意味着在相速度附近较慢的电子比较快的电子多（图 4.2）。形象地说，波迫使相速度附近的粒子沿分布函数的斜坡“滑下”，直到粒子群足够热，把振荡阻尼到可观测水平以下。因此，存在从波到粒子的净能量传递。
 
@@ -149,7 +149,8 @@ $ (dif f_(alpha 1)(bold(r)', bold(v)', t'))/(dif t') &= (partial f_(alpha 1)(bol
 &= -q_alpha/m_alpha (bold(E)_1 (bold(r)', t') + bold(v)' times bold(B)_1 (bold(r)', t')) dot (partial f_(alpha 0)(bold(r)', bold(v)'))/(partial bold(v)') . $
 ]
 边界条件（4.21）意味着在 $t' = t$ 时 $f_(alpha 1)(bold(r)', bold(v)', t') = f_(alpha 1)(bold(r), bold(v), t)$。因此，（4.22）在 $t' = t$ 时的解就是 Vlasov 方程的解。这个做法的要点在于（4.22）可以通过直接积分计算，因为其左边是全微分。形式解为
-#eqn("4.23")[$ f_(alpha 1)(bold(r), bold(v), t) = -q_alpha/m_alpha integral_(-infinity)^t (bold(E)_1 (bold(r)', t') + bold(v)' times bold(B)_1 (bold(r)', t')) dot (partial f_(alpha 0)(bold(r)', bold(v)'))/(partial bold(v)') dif t' + f_(alpha 1)(bold(r)'(-infinity), bold(v)'(-infinity), t'(-infinity)) . $]
+#eqn("4.23")[$ f_(alpha 1)(bold(r), bold(v), t) &= -q_alpha/m_alpha integral_(-infinity)^t (bold(E)_1 (bold(r)', t') + bold(v)' times bold(B)_1 (bold(r)', t')) dot (partial f_(alpha 0)(bold(r)', bold(v)'))/(partial bold(v)') dif t' \
+&+ f_(alpha 1)(bold(r)'(-infinity), bold(v)'(-infinity), t'(-infinity)) . $]
 该步骤可以这样解释：分布函数的扰动 $f_(alpha 1)$ 是通过沿 $(bold(r), bold(v))$ 空间中的路径从 $-infinity$ 到 $t$ 积分 Vlasov 方程得到的，该路径在每个时刻都与带电粒子在背景场 $bold(E)_0$ 和 $bold(B)_0$ 中的轨道重合。当然，这要求积分每一步对背景轨道的偏离都很小。因此，该方法限于线性扰动。
 
 由 $f_(alpha 1)$ 可以计算 $n_(alpha 1)(bold(r), t)$ 和 $bold(V)_(alpha 1)(bold(r), t)$，并把它们代入麦克斯韦方程：
@@ -177,7 +178,9 @@ $ (dif f_(alpha 1)(bold(r)', bold(v)', t'))/(dif t') &= (partial f_(alpha 1)(bol
 传播限于高于 $omega_(p e)$ 的频率。
 
 下面加入均匀背景磁场 $bold(B)_0 = B_0 bold(e)_z$，但保持背景电场 $bold(E)_0$ 为零。假设背景粒子分布函数是回旋对称的，但可以是各向异性的 $f_(alpha 0) = f_(alpha 0)(v_perp^2, v_parallel)$。即使在这个非常对称的位形中，推导介电张量也是繁琐的过程。Bernstein（1958）首先给出的冗长计算得到介电张量的形式
-#eqn("4.34")[$ bold(K)(omega, bold(k)) = (1 - sum_alpha (omega_(p alpha)^2)/(omega^2)) bold(I) - sum_alpha sum_(n = -infinity)^infinity (2 pi omega_(p alpha)^2)/(n_(alpha 0) omega^2) times integral_0^infinity integral_(-infinity)^infinity v_perp dif v_perp dif v_parallel ((k_parallel (partial f_(alpha 0))/(partial v_parallel) + (n omega_(c alpha))/v_perp (partial f_(alpha 0))/(partial v_perp)) bold(S)_(n alpha)(v_parallel, v_perp))/(k_parallel v_parallel + n omega_(c alpha) - omega) . $]
+#eqn("4.34")[$ bold(K)(omega, bold(k)) &= (1 - sum_alpha (omega_(p alpha)^2)/(omega^2)) bold(I) \
+&- sum_alpha sum_(n = -infinity)^infinity (2 pi omega_(p alpha)^2)/(n_(alpha 0) omega^2) times integral_0^infinity integral_(-infinity)^infinity v_perp dif v_perp dif v_parallel \
+&quad times ((k_parallel (partial f_(alpha 0))/(partial v_parallel) + (n omega_(c alpha))/v_perp (partial f_(alpha 0))/(partial v_perp)) bold(S)_(n alpha)(v_parallel, v_perp))/(k_parallel v_parallel + n omega_(c alpha) - omega) . $]
 $bold(I)$ 是单位张量，张量 $bold(S)_(n alpha)$ 为
 #eqn("4.35")[$ bold(S)_(n alpha)(v_parallel, v_perp) = mat(delim: "[",
 (n^2 omega_(c alpha)^2)/(k_perp^2) J_n^2, (i n v_perp omega_(c alpha))/(k_perp) J_n J'_n, (n v_parallel omega_(c alpha))/(k_perp) J_n^2;
@@ -238,7 +241,7 @@ $bold(I)$ 是单位张量，张量 $bold(S)_(n alpha)$ 为
 
 增长率/阻尼率 $omega_i$ 在色散曲面上从一点到另一点变化，解在曲面的某些区域可能被强烈阻尼。取决于局地等离子体参数和粒子群的特征，可能存在驱动不稳定性的自由能，导致色散方程的增长解。这些将在第 5 章用实际例子讨论。
 
-#fig("4.3", "figures/fig4_3.png", [包含平行传播右旋哨声模和垂直传播 X 模的色散曲面。纵轴上的频率对局地质子回旋频率归一化，平行和垂直波数对质子回旋半径归一化。（图鸣谢：Yann Pfau-Kempf）], width: 60%)
+#fig("4.3", "figures/fig4_3.svg", [包含平行传播右旋哨声模和垂直传播 X 模的色散曲面。纵轴上的频率对局地质子回旋频率归一化，平行和垂直波数对质子回旋半径归一化。（图鸣谢：Yann Pfau-Kempf）], width: 60%)
 
 == 4.3　冷等离子体波
 
@@ -318,7 +321,7 @@ $ n^2 -> c^2/v_A^2 $
 
 随着 $k$ 增大，L 模和 R 模的相速度变得不同。由于线偏振波可以表示为左旋和右旋偏振分量之和，这导致线偏振波偏振的法拉第旋转。
 
-#fig("4.4", "figures/fig4_4.png", [高等离子体密度近似下的平行传播，这在辐射带中是很好的近似。红线表示 R 模，蓝线表示 L 模。截止位于色散曲线与频率轴相交处（$k = 0$），共振位于 $k -> infinity$ 的极限处], width: 62%)
+#fig("4.4", "figures/fig4_4.svg", [高等离子体密度近似下的平行传播，这在辐射带中是很好的近似。红线表示 R 模，蓝线表示 L 模。截止位于色散曲线与频率轴相交处（$k = 0$），共振位于 $k -> infinity$ 的极限处], width: 62%)
 
 #boxhead[电磁离子回旋波]
 
@@ -339,7 +342,7 @@ $ n^2 -> c^2/v_A^2 $
 
 大气中某处总是有雷暴，因此在基于地面的 VLF 接收机记录中连续观测到闪电产生的哨声。为避免混淆、有时也包括误解，最好把“哨声”（whistler）一词专用于下降音调的闪电产生信号，而把此频率范围内所有右旋偏振波统称为“哨声模波”。例如，已知会影响辐射带的海军通信发射机的人造 VLF 信号并不会发出哨声，因为它们从一开始就是窄带信号。同样，在辐射带物理中最重要的哨声模合唱（第 5.2 节）和等离子体层嘶声（第 5.3 节）波也不同于闪电产生的哨声。例如，合唱由上升音调组成，反映的是内磁层中的局地非线性物理，而不是长距离传播。
 
-#fig("4.6", "figures/fig4_6.png", [冷等离子体近似中垂直传播波的示意图。红色曲线是 O 模，与非磁化冷等离子体中的电磁波相同。X 模有三个不同分支，其中最低的分支在辐射带语境中最重要], width: 60%)
+#fig("4.6", "figures/fig4_6.svg", [冷等离子体近似中垂直传播波的示意图。红色曲线是 O 模，与非磁化冷等离子体中的电磁波相同。X 模有三个不同分支，其中最低的分支在辐射带语境中最重要], width: 60%)
 
 === 4.3.3　垂直传播（$theta = pi\/2$）
 

@@ -15,7 +15,7 @@
   #canvas({
     import draw: *
     // 多核处理器芯片外框
-    rect((0.5, 2.55), (14.3, 8.55), fill: luma(238), stroke: 0.5pt + luma(120))
+    rect((0.5, 2.55), (14.3, 9.95), fill: luma(238), stroke: 0.5pt + luma(120))
     content((14.0, 2.95), anchor: "east", text(size: 8pt)[多核处理器芯片])
     // 两个核
     for cx in (2.6, 9.6) {
@@ -29,14 +29,13 @@
       content((cx, 7.4), anchor: "center", text(size: 7.6pt, align(center)[缓存\ 控制器]))
       rect((cx + 1.8, 6.9), (cx + 4.0, 7.9), fill: white, stroke: 0.6pt + luma(90))
       content((cx + 2.9, 7.4), anchor: "center", text(size: 7.6pt, align(center)[私有\ 数据缓存]))
-      line((cx + 0.86, 7.58), (cx + 1.74, 7.58), mark: (end: "stealth"), stroke: 0.6pt)
-      line((cx + 1.74, 7.24), (cx + 0.86, 7.24), mark: (end: "stealth"), stroke: 0.6pt)
+      line((cx + 0.84, 7.4), (cx + 1.76, 7.4), mark: (start: "stealth", end: "stealth"), stroke: 0.6pt)
       // 缓存控制器到互连网络的双向箭头
       line((cx - 0.15, 6.86), (cx - 0.15, 6.36), mark: (end: "stealth"), stroke: 0.6pt)
       line((cx + 0.15, 6.36), (cx + 0.15, 6.86), mark: (end: "stealth"), stroke: 0.6pt)
     }
-    // 两个私有数据缓存之间的虚线
-    line((6.7, 7.4), (8.7, 7.4), stroke: (paint: luma(120), thickness: 0.5pt, dash: "dashed"))
+    // 左侧私有数据缓存与右侧缓存控制器之间的虚线（原图止于右侧控制器左边）
+    line((6.62, 7.4), (8.78, 7.4), stroke: (paint: luma(120), thickness: 0.5pt, dash: "dashed"))
     // 互连网络
     circle((7.4, 5.85), radius: (6.4, 0.48), fill: white, stroke: 0.6pt + luma(90))
     content((7.4, 5.85), anchor: "center", text(size: 8pt)[互连网络])
@@ -45,8 +44,7 @@
     content((3.0, 3.7), anchor: "center", text(size: 7.4pt, align(center)[LLC/内存\ 控制器]))
     rect((5.4, 3.1), (8.0, 4.3), fill: white, stroke: 0.6pt + luma(90))
     content((6.7, 3.7), anchor: "center", text(size: 7.4pt, align(center)[最后一级\ 缓存 (LLC)]))
-    line((4.26, 3.86), (5.34, 3.86), mark: (end: "stealth"), stroke: 0.6pt)
-    line((5.34, 3.54), (4.26, 3.54), mark: (end: "stealth"), stroke: 0.6pt)
+    line((4.26, 3.7), (5.34, 3.7), mark: (start: "stealth", end: "stealth"), stroke: 0.6pt)
     // 互连网络与 LLC/内存控制器之间的双向箭头
     line((2.85, 5.43), (2.85, 4.36), mark: (end: "stealth"), stroke: 0.6pt)
     line((3.15, 4.36), (3.15, 5.43), mark: (end: "stealth"), stroke: 0.6pt)
@@ -62,39 +60,37 @@
 #fig([2.2], [流水线—一致性接口。])[
   #canvas({
     import draw: *
-    // 上方外框：流水线
-    rect((0.3, 4.4), (13.0, 7.6), fill: white, stroke: 0.6pt + luma(100))
-    content((0.5, 7.36), anchor: "west", text(size: 8pt)[流水线])
-    // 三个流水线核
-    for cx in (1.6, 6.2, 11.0) {
-      circle((cx, 6.3), radius: 0.75, fill: white, stroke: 0.6pt + luma(90))
-      content((cx, 6.3), anchor: "center", text(size: 8pt, align(center)[核\ 流水线]))
+    let dash = (paint: luma(100), thickness: 0.6pt, dash: "dashed")
+    // 外层虚线框与流水线/一致性分界线（原图为整框加一条水平虚线）
+    rect((0.25, 0.25), (13.05, 7.55), fill: white, stroke: dash)
+    line((0.25, 4.05), (13.05, 4.05), stroke: dash)
+    content((0.45, 4.24), anchor: "west", text(size: 8pt)[流水线])
+    content((0.45, 3.72), anchor: "west", text(size: 8pt)[缓存一致性])
+    // 三个流水线核（整体与外框、LLC、主存居中对齐）
+    for cx in (1.35, 6.65, 11.95) {
+      circle((cx, 6.1), radius: 0.78, fill: white, stroke: 0.6pt + luma(90))
+      content((cx, 6.1), anchor: "center", text(size: 8pt, align(center)[核\ 流水线]))
     }
-    content((3.1, 6.3), anchor: "center", text(size: 9pt)[…])
-    content((8.6, 6.3), anchor: "center", text(size: 9pt)[…])
+    content((4.0, 6.1), anchor: "center", text(size: 9pt)[…])
+    content((9.3, 6.1), anchor: "center", text(size: 9pt)[…])
+    // 请求/响应箭头：从中间核流水线底部直通私有缓存顶部
+    line((6.36, 5.34), (6.36, 3.42), mark: (end: "stealth"), stroke: 0.6pt)
+    line((6.94, 3.42), (6.94, 5.34), mark: (end: "stealth"), stroke: 0.6pt)
     // 接口消息：请求位于向下箭头左侧，响应位于向上箭头右侧
-    content((5.65, 5.28), anchor: "east", text(size: 8pt)[#raw("read-request(...)")])
-    content((5.65, 4.86), anchor: "east", text(size: 8pt)[#raw("write-request(...)")])
-    content((7.65, 5.28), anchor: "west", text(size: 8pt)[#raw("read-response(...)")])
-    content((7.65, 4.86), anchor: "west", text(size: 8pt)[#raw("write-response(...)")])
-    // 下方外框：缓存一致性
-    rect((0.3, 0.25), (13.0, 4.15), fill: white, stroke: 0.6pt + luma(100))
-    content((0.5, 3.92), anchor: "west", text(size: 8pt)[缓存一致性])
-    // 请求/响应箭头：跨越两个外框之间的间隔，止于私有缓存上方
-    line((5.9, 4.32), (5.9, 3.3), mark: (end: "stealth"), stroke: 0.6pt)
-    line((7.4, 3.3), (7.4, 4.32), mark: (end: "stealth"), stroke: 0.6pt)
+    content((6.22, 4.82), anchor: "east", text(size: 8pt)[#raw("read-request(...)")])
+    content((6.22, 4.35), anchor: "east", text(size: 8pt)[#raw("write-request(...)")])
+    content((7.08, 4.82), anchor: "west", text(size: 8pt)[#raw("read-response(...)")])
+    content((7.08, 4.35), anchor: "west", text(size: 8pt)[#raw("write-response(...)")])
     // 私有缓存
-    for cx in (1.6, 6.2, 11.0) {
-      rect((cx - 0.8, 2.55), (cx + 0.8, 3.25), fill: white, stroke: 0.6pt + luma(90))
-      content((cx, 2.9), anchor: "center", text(size: 7.6pt, align(center)[私有\ 缓存]))
+    for cx in (1.35, 6.65, 11.95) {
+      rect((cx - 0.75, 2.72), (cx + 0.75, 3.42), fill: white, stroke: 0.6pt + luma(90))
+      content((cx, 3.07), anchor: "center", text(size: 7.6pt, align(center)[私有\ 缓存]))
     }
     // LLC 与主存
-    rect((0.8, 1.65), (11.8, 2.25), fill: white, stroke: 0.6pt + luma(90))
-    content((6.3, 1.95), anchor: "center", text(size: 8pt)[LLC])
-    rect((0.8, 0.55), (11.8, 1.2), fill: luma(232), stroke: 0.6pt + luma(90))
-    content((6.3, 0.875), anchor: "center", text(size: 8pt)[主存])
-    // 中间私有缓存连到 LLC
-    line((6.2, 2.53), (6.2, 2.27), stroke: 0.6pt)
+    rect((0.5, 1.85), (12.8, 2.4), fill: white, stroke: 0.6pt + luma(90))
+    content((6.65, 2.125), anchor: "center", text(size: 8pt)[LLC])
+    rect((0.5, 0.7), (12.8, 1.4), fill: luma(232), stroke: 0.6pt + luma(90))
+    content((6.65, 1.05), anchor: "center", text(size: 8pt)[主存])
   })
 ]
 
@@ -110,10 +106,10 @@
   #canvas({
     import draw: *
     // 时间轴与分界竖线
-    line((0.3, 2.15), (12.7, 2.15), mark: (end: "stealth"), stroke: 0.6pt)
-    content((12.6, 2.35), anchor: "east", text(size: 8pt)[时间])
+    line((0.3, 2.15), (11.95, 2.15), mark: (end: "stealth"), stroke: 0.6pt)
+    content((12.12, 2.15), anchor: "west", text(size: 8pt)[时间])
     for x in (0.3, 3.5, 5.6, 8.9) {
-      line((x, 2.15), (x, 1.35), stroke: 0.6pt + luma(120))
+      line((x, 2.72), (x, 1.42), stroke: 0.6pt + luma(120))
     }
     // 四个纪元的标注
     content((1.9, 1.85), anchor: "center", text(size: 8pt, align(center)[只读\ 核 2 与核 5]))

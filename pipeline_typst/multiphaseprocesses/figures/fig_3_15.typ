@@ -13,7 +13,7 @@
 #let H = 431
 #let u = 14 / W // 画布宽 14 cm
 #set page(width: 14cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 18pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7.31pt, lang: "zh", region: "cn")
 
 // 原图像素 → 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -144,21 +144,21 @@
   // 横轴：0.0 ~ 1.0
   for (k, lab) in ("0.0", "0.2", "0.4", "0.6", "0.8", "1.0").enumerate() {
     let px = xl + k * 2 * (xr - xl) / 10
-    draw.content(P(px, 362), text(size: 18pt, fill: c-ink)[#lab], anchor: "center")
+    draw.content(P(px, 362), text(size: 7.31pt, fill: c-ink)[#lab], anchor: "center")
   }
   // 纵轴：260 ~ 340
   for T in (260, 280, 300, 320, 340) {
-    draw.content(P(94, ty(T)), text(size: 18pt, fill: c-ink)[#T], anchor: "east")
+    draw.content(P(94, ty(T)), text(size: 7.31pt, fill: c-ink)[#T], anchor: "east")
   }
 
   // ================= 轴标题 =================
   // 纵轴：Temperature / K（逆时针旋转 90°）
   draw.content(P(26, 182), angle: 90deg,
-    text(size: 20pt, fill: c-ink)[Temperature / K])
+    text(size: 8.12pt, fill: c-ink)[温度/K])
 
   // 横轴：w_Ethanol / g g^-1
   draw.content(P(342, 402),
-    text(size: 20pt, fill: c-ink)[
-      #emph[w]#sub[Ethanol] / g g#super[−1]
+    text(size: 8.12pt, fill: c-ink)[
+      #emph[w]#sub[乙醇] / g g#super[−1]
     ], anchor: "center")
 })

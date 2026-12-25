@@ -199,15 +199,15 @@
     stroke: stroke(paint: col, thickness: lw(1.4)))
   let cx = (x0 + x1) / 2
   let cy = y0 + 11
-  if kind == "alkane" {
+  if kind == "烷烃" {
     mol("CCC{R}", cx - 4, cy, 0.24, fs: 5pt, bw: 1.3pt)
-  } else if kind == "iso-alkene" {
+  } else if kind == "异烯烃" {
     mol("C/C=C\\{R}", cx - 4, cy, 0.24, fs: 5pt, bw: 1.3pt)
-  } else if kind == "2-alkene" {
+  } else if kind == "2-烯烃" {
     mol("C/C=C/{R}", cx - 4, cy, 0.24, fs: 5pt, bw: 1.3pt)
-  } else if kind == "aldehyde" {
+  } else if kind == "醛" {
     mol("{H}C(=O)CCC{R}", cx, cy + 1, 0.18, fs: 5pt, bw: 1.3pt)
-  } else if kind == "isoaldehyde" {
+  } else if kind == "异醛" {
     mol("{H}C(=O)C(C)C{R}", cx, cy + 1, 0.18, fs: 5pt, bw: 1.3pt)
   }
   T((x0 + x1) / 2, y1 - 8, name, size: 7.5pt)
@@ -229,8 +229,8 @@
   // (a) 顶部反应总览
   // ===================================================================
   circ(28, 27, "a")
-  T(246, 38, [Isomerization], size: 12pt)
-  T(545, 38, [Hydroformylation], size: 12pt)
+  T(246, 38, [异构化], size: 12pt)
+  T(545, 38, [加氢甲酰化], size: 12pt)
 
   // 灰色矩形（烯烃底物，位于红/绿块之间）
   draw.rect(P(289, 56), P(432, 145), fill: rgb("#DCDCDA"), stroke: stroke(paint: rgb("#808080"), thickness: lw(1.2)))
@@ -286,14 +286,14 @@
     P(412, 186), P(424, 172), P(600, 172), P(612, 168), P(612, 158),
     stroke: stroke(paint: ink, thickness: lw(1.6)),
   )
-  T(305, 217, [Isomerizing], size: 10.5pt)
-  T(478, 217, [Hydroformylation], size: 10.5pt)
+  T(305, 217, [异构化], size: 10.5pt)
+  T(478, 217, [加氢甲酰化], size: 10.5pt)
 
   // ===================================================================
   // (b) 气相组成
   // ===================================================================
   circ(36, 240, "b")
-  T(495, 260, [Gas Composition], size: 14pt, weight: "bold")
+  T(495, 260, [气体成分], size: 14pt, weight: "bold")
   // 彩色点线（黄 → 蓝 → 绿），y=303
   for k in range(0, 56) {
     let x = 36 + k * 16
@@ -310,10 +310,10 @@
   // 微缩循环 1：Isomerization
   // ===================================================================
   // 2-alkene 红框
-  small-box(88, 395, 183, 440, [2-alkene], red, "2-alkene")
+  small-box(88, 395, 183, 440, [2-烯烃], red, "2-烯烃")
   species(52, 458, "1", s: 0.62)
   T(20, 480, [1], size: 9pt, weight: "bold")
-  T(88, 497, [1-alkene], size: 7pt)
+  T(88, 497, [1-烯烃], size: 7pt)
   species(52, 568, "2", s: 0.62)
   T(20, 586, [2], size: 9pt, weight: "bold")
   species(122, 610, "3", s: 0.62, iso: true)
@@ -333,12 +333,12 @@
   // ===================================================================
   // 微缩循环 2：Isomerization + Hydrogenation
   // ===================================================================
-  T(14, 682, [Isomerization], size: 13pt, weight: "bold", anchor: "west")
-  small-box(272, 672, 340, 710, [alkane], orange, "alkane")
-  small-box(423, 664, 492, 700, [iso-alkene], red, "iso-alkene")
+  T(14, 682, [异构化], size: 13pt, weight: "bold", anchor: "west")
+  small-box(272, 672, 340, 710, [烷烃], orange, "烷烃")
+  small-box(423, 664, 492, 700, [异烯烃], red, "异烯烃")
   species(380, 716, "1", s: 0.72)
   T(362, 758, [1], size: 9pt, weight: "bold")
-  T(426, 738, [1-alkene], size: 7pt)
+  T(426, 738, [1-烯烃], size: 7pt)
   species(380, 834, "2", s: 0.72)
   T(364, 872, [2], size: 9pt, weight: "bold")
   species(455, 868, "3", s: 0.7, iso: true)
@@ -367,13 +367,13 @@
   // ===================================================================
   // 微缩循环 3：完整循环
   // ===================================================================
-  T(155, 940, [Isomerization], size: 13pt, weight: "bold", anchor: "west")
-  T(155, 972, [Hydrogenation], size: 13pt, weight: "bold", anchor: "west")
+  T(155, 940, [异构化], size: 13pt, weight: "bold", anchor: "west")
+  T(155, 972, [加氢], size: 13pt, weight: "bold", anchor: "west")
 
-  small-box(505, 950, 608, 995, [n-aldehyde], dgreen, "aldehyde")
-  small-box(645, 950, 752, 995, [iso-aldehyde], gray, "isoaldehyde")
-  small-box(500, 1118, 568, 1155, [alkane], orange, "alkane")
-  small-box(653, 1118, 737, 1155, [iso-alkene], red, "iso-alkene")
+  small-box(505, 950, 608, 995, [正醛], dgreen, "醛")
+  small-box(645, 950, 752, 995, [异醛], gray, "异醛")
+  small-box(500, 1118, 568, 1155, [烷烃], orange, "烷烃")
+  small-box(653, 1118, 737, 1155, [异烯烃], red, "异烯烃")
 
   species(380, 1055, "6", s: 1.0)
   T(345, 1090, [6n], size: 9pt, weight: "bold")
@@ -399,7 +399,7 @@
   T(678, 1340, [3i], size: 9pt, weight: "bold")
   species(635, 1150, "1", s: 1.0)
   T(615, 1192, [1], size: 9pt, weight: "bold")
-  T(690, 1180, [1-alkene], size: 7pt)
+  T(690, 1180, [1-烯烃], size: 7pt)
   species(635, 1265, "2", s: 1.0)
   T(618, 1325, [2], size: 9pt, weight: "bold")
   T(372, 1202, [HYD], size: 10pt, weight: "bold")
@@ -435,13 +435,13 @@
   // ===================================================================
   // 底部标题与 Complexity 点线箭头
   // ===================================================================
-  T(155, 1334, [Isomerization], size: 13pt, weight: "bold", anchor: "west")
-  T(155, 1366, [Hydrogenation], size: 13pt, weight: "bold", anchor: "west")
-  T(155, 1398, [Hydroformylation], size: 13pt, weight: "bold", anchor: "west")
+  T(155, 1334, [异构化], size: 13pt, weight: "bold", anchor: "west")
+  T(155, 1366, [加氢], size: 13pt, weight: "bold", anchor: "west")
+  T(155, 1398, [加氢甲酰化], size: 13pt, weight: "bold", anchor: "west")
 
   for k in range(0, 58) {
     draw.circle(P(14 + k * 16, 1455), radius: 4.8 * u, fill: ink, stroke: none)
   }
   draw.line(P(925, 1438), P(955, 1455), P(925, 1472), stroke: stroke(paint: ink, thickness: lw(5)))
-  T(495, 1484, [Complexity], size: 14pt, weight: "bold")
+  T(495, 1484, [复杂性], size: 14pt, weight: "bold")
 })

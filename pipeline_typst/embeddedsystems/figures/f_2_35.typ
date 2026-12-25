@@ -1,0 +1,40 @@
+// 图 2.35 System 中的处理器与路由器连接（C1、C2、C3）
+#import "@preview/cetz:0.5.3": canvas, draw
+#import "../figkit.typ": *
+#set page(width: 14cm, height: 14cm * 211 / 686, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 7pt, lang: "en")
+
+#canvas({
+  let (u, P, fs, bg, rect, ell, circ, ln, pl, arr, arc, txt, box, axis_h, axis_v, double_v, curve) = kit(686, 211, wcm: 14)
+  bg()
+  rect(8, 8, 678, 202, fill: white, stroke: ink, lw: 0.8)
+  txt(24, 32, [System], px: 18, anchor: "west")
+  rect(22, 78, 130, 112, fill: white, stroke: ink, lw: 0.7)
+  txt(76, 95, [Processor A], px: 15)
+  rect(152, 78, 230, 112, fill: white, stroke: ink, lw: 0.7)
+  txt(191, 95, [Router], px: 15)
+  rect(258, 78, 366, 112, fill: white, stroke: ink, lw: 0.7)
+  txt(312, 95, [Processor B], px: 15)
+  rect(392, 78, 502, 112, fill: white, stroke: ink, lw: 0.7)
+  txt(447, 95, [Processor C], px: 15)
+  // A -> Router (C1)
+  arr(76, 112, 76, 132, lw: 0.7, scale: 0.3)
+  pl(((76, 132), (180, 132)), lw: 0.7)
+  arr(178, 132, 184, 132, lw: 0.7, scale: 0.3)
+  arr(191, 132, 191, 114, lw: 0.7, scale: 0.3)
+  txt(120, 148, [C1], px: 14)
+  // Router -> B (C2)
+  arr(191, 112, 191, 128, lw: 0.7, scale: 0.3)
+  pl(((191, 128), (312, 128)), lw: 0.7)
+  arr(310, 128, 316, 128, lw: 0.7, scale: 0.3)
+  arr(312, 128, 312, 114, lw: 0.7, scale: 0.3)
+  txt(250, 148, [C2], px: 14)
+  // B / C 之间的 C3 回环
+  arr(312, 112, 312, 160, lw: 0.7, scale: 0.3)
+  pl(((312, 160), (447, 160), (447, 125)), lw: 0.7)
+  arr(447, 127, 447, 114, lw: 0.7, scale: 0.3)
+  // C 回 A
+  pl(((447, 78), (447, 60), (76, 60), (76, 76)), lw: 0.7)
+  arr(76, 74, 76, 78, lw: 0.7, scale: 0.3)
+  txt(180, 172, [C3], px: 14)
+})

@@ -13,12 +13,12 @@
 $ ζ_F(s) := sum_(a subset.eq R) 1 / N(a)^s $
 为 $F$ 的戴德金 ζ 函数，其中 $N(a) = [R : a] in bb(Z)_(>0)$。设 $B$ 是判别式为 $D$ 的全定四元数代数。设 $O subset.eq B$ 是一个 $R$-序，其约化判别式为 $d i s c r_d(O) = N$。
 
-对满足 $m a t h f r a k p | N$ 且 $N(m a t h f r a k p) = q$ 的素理想 $m a t h f r a k p$，令 $(O | m a t h f r a k p) in {-1, 0, 1}$ 为艾希勒符号（定义 24.3.2），并令
-#eqn("26.1.2")[$lambda(O, m a t h f r a k p) := frac(1 - N(m a t h f r a k p)^(-2), 1 - N(m a t h f r a k p)^(-1))
+对满足 $@ F R A K _ p @ | N$ 且 $N(@ F R A K _ p @) = q$ 的素理想 $@ F R A K _ p @$，令 $(O | @ F R A K _ p @) in {-1, 0, 1}$ 为艾希勒符号（定义 24.3.2），并令
+#eqn("26.1.2")[$lambda(O, @ F R A K _ p @) := frac(1 - N(@ F R A K _ p @)^(-2), 1 - N(@ F R A K _ p @)^(-1))
 = cases(
-  1 + 1/q & "若 " (O | m a t h f r a k p) = 1,
-  1 - 1/q & "若 " (O | m a t h f r a k p) = -1,
-  1 - 1/q^2 & "若 " (O | m a t h f r a k p) = 0.
+  1 + 1/q & "若 " (O | @ F R A K _ p @) = 1,
+  1 - 1/q & "若 " (O | @ F R A K _ p @) = -1,
+  1 - 1/q^2 & "若 " (O | @ F R A K _ p @) = 0.
 )$]
 
 *26.1.3.* 我们在引理 17.7.13 中看到，对每个定定序 $O$，约化范数为 $1$ 的单位群 $O^1$ 是有限群；我们将在引理 26.5.1 中看到，群 $O^times / R^times$ 也有限。对一个右 $O$-理想 $J$，$J$ 的自同构群（作为右 $O$-模）由满足 $mu J = J$ 的元素 $mu in B^times$ 所给出的右乘映射组成；也就是说，$mu in O_L(J)^times$。
@@ -26,10 +26,10 @@ $ ζ_F(s) := sum_(a subset.eq R) 1 / N(a)^s $
 从艾希勒质量公式中已经可以看出（这也是数学中的一个普遍原则），按自同构群阶的倒数加权，往往能得到对对象更好的计数。因此，我们按 $[O_L(J)^times : R^times]^-1$ 对右理想类 $[J]$ 加权，并作如下加权类数定义。
 
 #defn("26.1.4")[定义 $Cls O$ 的质量为
-$ m a s s(Cls O) = sum_([J] in Cls O) [O_L(J)^times : R^times]^-1 $.]
+$ op("mass")(Cls O) = sum_([J] in Cls O) [O_L(J)^times : R^times]^-1 $.]
 
 #thm("26.1.5", title: [艾希勒质量公式])[采用 26.1.1 中的记号，有
-#eqn("26.1.6")[$m a s s(Cls O) = frac(2 ζ_F(2), (2 pi)^(2n)) d_F^(3/2) h_F N(N) product_(m a t h f r a k p | N) lambda(O, m a t h f r a k p).$]]
+#eqn("26.1.6")[$op("mass")(Cls O) = frac(2 ζ_F(2), (2 pi)^(2n)) d_F^(3/2) h_F N(N) product_(@ F R A K _ p @ | N) lambda(O, @ F R A K _ p @).$]]
 
 *26.1.7.* 戴德金 ζ 函数的函数方程将 $s$ 与 $1-s$ 联系起来，因此式 (26.1.6) 也可写为
 #eqn("26.1.8")[$frac(2 ζ_F(2), (2 pi)^(2n)) d_F^(3/2) = frac(abs(ζ_F(-1)), 2^(n-1)).$]
@@ -42,21 +42,21 @@ $ m a s s(Cls O) = sum_([J] in Cls O) [O_L(J)^times : R^times]^-1 $.]
 现在我们将式 (26.1.6) 在艾希勒序的情形下写得更具体一些。
 
 *26.1.11.* 设 $O$ 是水平为 $M$ 的艾希勒序，因此 $N = D M$，且 $D, M$ 互素。则
-$ (O | m a t h f r a k p) = cases(
-  -1 & "若 " m a t h f r a k p | D,
-  1 & "若 " m a t h f r a k p | M,
-  * & "若 " m a t h f r a k p n o t i n N.
+$ (O | @ F R A K _ p @) = cases(
+  -1 & "若 " @ F R A K _ p @ | D,
+  1 & "若 " @ F R A K _ p @ | M,
+  * & "若 " @ F R A K _ p @ in.not N.
 ) $
 据此，我们定义广义欧拉 $phi$ 函数和戴德金 $psi$ 函数：
-$ phi(D) := product_(m a t h f r a k p | D) (N(m a t h f r a k p) - 1) = N(D) product_(m a t h f r a k p | D) (1 - 1/N(m a t h f r a k p)) $
+$ phi(D) := product_(@ F R A K _ p @ | D) (N(@ F R A K _ p @) - 1) = N(D) product_(@ F R A K _ p @ | D) (1 - 1/N(@ F R A K _ p @)) $
 以及
-$ psi(M) := product_(m a t h f r a k p^e || M) N(m a t h f r a k p)^(e-1)(N(m a t h f r a k p) + 1) = N(M) product_(m a t h f r a k p | M) (1 + 1/N(m a t h f r a k p)) 。$
+$ psi(M) := product_(@ F R A K _ p @^e || M) N(@ F R A K _ p @)^(e-1)(N(@ F R A K _ p @) + 1) = N(M) product_(@ F R A K _ p @ | M) (1 + 1/N(@ F R A K _ p @)) 。$
 （回忆一下，$D$ 是无平方因子的；对任意 $D$，自然地有 $phi(D) = \#(R/D)^times$。）$psi$ 函数计算一个单位指数：见引理 26.6.7。
 
 艾希勒序的艾希勒质量公式（主定理 26.1.5）如下。
 
 #thm("26.1.12", title: [艾希勒质量公式，艾希勒序])[采用 26.1.11 中的记号，有
-#eqn("26.1.13")[$m a s s(Cls O) = frac(2 ζ_F(2), (2 pi)^(2n)) d_F^(3/2) h_F phi(D) psi(M).$]]
+#eqn("26.1.13")[$op("mass")(Cls O) = frac(2 ζ_F(2), (2 pi)^(2n)) d_F^(3/2) h_F phi(D) psi(M).$]]
 
 #rem("26.1.14")[艾希勒在全实数域的一般情形下，运用本章的技巧证明了极大序的艾希勒质量公式 (26.1.13) [Eic38b, Satz 1]；之后又将其推广到平方自由水平 $N$ 的情形（即遗传序）[Eic56a, §4]。布热津斯基 [Brz90, (4.6)] 将其推广为 $bb(Q)$ 上的一般公式；科尔纳 [Kör87, Theorem 1] 则运用伊代尔方法给出推广。]
 
@@ -73,7 +73,7 @@ $ ζ_F(s) := sum_(a subset.eq R) 1 / N(a)^s $
 其中求和遍及 $R$ 的所有非零理想，且 $N(a) = \#(R/a) = [R : a]$ 是绝对范数；这里 $N(a) = Nm(a)$，范数取自 $F$ 到 $bb(Q)$，并取正生成元。
 
 *26.2.1.* 戴德金 ζ 函数在 $R e(s) > 1$ 时收敛，并具有欧拉乘积
-#eqn("26.2.2")[$ζ_F(s) = product_(m a t h f r a k p) (1 - 1/N(m a t h f r a k p)^s)^(-1)$]
+#eqn("26.2.2")[$ζ_F(s) = product_(@ F R A K _ p @) (1 - 1/N(@ F R A K _ p @)^s)^(-1)$]
 其中乘积遍及 $R$ 的所有非零素理想；在证明删去有限项后的乘积收敛之后，这一结论形式上由理想的唯一分解推出。
 
 戴德金 ζ 函数具有与黎曼 ζ 函数类似的性质；后者是 $F = bb(Q)$ 时的特例。特别地，我们可以用类似于 25.2.1 的方式将 $ζ_F(s)$ 延拓到 $R e(s) > 0$。对 $a in bb(C)$，记 $ζ_F^*(a)$ 为 $ζ_F$ 在 $s = a$ 处的洛朗级数展开的首项系数。
@@ -112,19 +112,19 @@ $ N(t x) = t^n N(x) quad "对所有" x in X, t in bb(R)_(>0) $
 是一个有界子集，其体积为 $vol(X_(le 1))$。设 $Lambda subset.eq bb(R)^n$ 是 $bb(R)^n$ 中一个（满秩）$bb(Z)$-格，并令
 $ zeta_(Lambda,X)(s) := sum_(lambda in X sect Lambda) 1 / N(lambda)^s 。$
 那么当 $op("Re")(s) > 1$ 时，$zeta_(Lambda,X)(s)$ 收敛，并在 $s = 1$ 处有一个简单极点，其留数为
-$ zeta_(Lambda,X)^*(1) = lim_(s arrow.r 1) (s - 1) zeta_(Lambda,X)(s) = vol(X_(le 1)) / c o v o l(Lambda) 。$]
+$ zeta_(Lambda,X)^*(1) = lim_(s arrow.r 1) (s - 1) zeta_(Lambda,X)(s) = vol(X_(le 1)) / op("covol")(Lambda) 。$]
 
 *证明.* 见 Borevich–Shafarevich [BS66, 第5章，第1.1节，定理1]。□
 
 *26.2.14.* 为了将定理 26.2.12 应用于 $zeta_(F,[b])(s)$，我们嵌入 $F arrow.r F_R tilde.eq bb(R)^r times bb(C)^c$，并在 $F_R$ 上赋予内积
 #eqn("26.2.15")[$chevron.l x, y chevron.r = sum_(i=1)^r x_i y_i + sum_(j=1)^c 2 op("Re")(x_(r+j) y_(r+j))$]
-其中 $x = (x_i)_i$、$y = (y_i)_i in F_R$。这个内积通过重新缩放复坐标，改变了通常的内积；由 $chevron.l , chevron.r$ 诱导的体积形式 $vol$ 是 $bb(R)^r times bb(C)^c$ 上标准勒贝格体积的 $2^c$ 倍。按照这一约定，我们有 $chevron.l x, 1 chevron.r = Tr_(F|bb(Q))(x)$ 且 $c o v o l(R) = sqrt(abs(d_F))$。
+其中 $x = (x_i)_i$、$y = (y_i)_i in F_R$。这个内积通过重新缩放复坐标，改变了通常的内积；由 $chevron.l , chevron.r$ 诱导的体积形式 $vol$ 是 $bb(R)^r times bb(C)^c$ 上标准勒贝格体积的 $2^c$ 倍。按照这一约定，我们有 $chevron.l x, 1 chevron.r = Tr_(F|bb(Q))(x)$ 且 $op("covol")(R) = sqrt(abs(d_F))$。
 
 接着，取 $Lambda$ 为 $b^(-1)$ 的像，并取 $X$ 为单位群 $R^times$ 作用的一个锥基本域。绝对范数 $N(x) = abs(Nm_(F|bb(Q))(x))$ 满足所需的齐次性条件，且 $X_(le 1)$ 有界，因此由定理 26.2.12 得
-#eqn("26.2.16")[$zeta_(F,[b])^*(1) = 1 / N(b) cdot vol(X_(le 1)) / c o v o l(Lambda)$]。
+#eqn("26.2.16")[$zeta_(F,[b])^*(1) = 1 / N(b) cdot vol(X_(le 1)) / op("covol")(Lambda)$]。
 
 我们有
-#eqn("26.2.17")[$c o v o l(Lambda) = c o v o l(R) / N(b) = sqrt(abs(d_F)) / N(b)$]。
+#eqn("26.2.17")[$op("covol")(Lambda) = op("covol")(R) / N(b) = sqrt(abs(d_F)) / N(b)$]。
 
 计算 $vol(X_(le 1))$ 还需要多做一些工作。
 
@@ -170,11 +170,11 @@ $ zeta_(Lambda,X)^*(1) = lim_(s arrow.r 1) (s - 1) zeta_(Lambda,X)(s) = vol(X_(l
 
 *证明.* 我们使用格的局部—整体对应，并定义 $J subset.eq B$ 为满足下式的唯一格：
 #eqn("26.3.7")[$J_(p) := cases(
-  O_(p) & p n o t i n m n,
+  O_(p) & p in.not m n,
   I_(p) & p in m,
   O_(p) & p in n
 )$]
-由于这些性质局部成立，我们有 $O_R(J) = O$ 且 $nrd(J) = m$。整性和可逆性都是局部性质；因为它们对 $I$ 成立，所以对 $J$ 也成立。最后，我们计算得：对所有 $p n o t i n n$，$(I J^(-1))_(p) = O_(p)$；而对所有 $p in n$，$(I J^(-1))_(p) = I_(p)$。因此 $I J^(-1)$ 局部整，故为整格。$J$ 的唯一性可直接验证（习题 26.4）。□
+由于这些性质局部成立，我们有 $O_R(J) = O$ 且 $nrd(J) = m$。整性和可逆性都是局部性质；因为它们对 $I$ 成立，所以对 $J$ 也成立。最后，我们计算得：对所有 $p in.not n$，$(I J^(-1))_(p) = O_(p)$；而对所有 $p in n$，$(I J^(-1))_(p) = I_(p)$。因此 $I J^(-1)$ 局部整，故为整格。$J$ 的唯一性可直接验证（习题 26.4）。□
 
 *26.3.8.* 考虑引理 26.3.6 中的情形。令 $I' = I J^(-1)$。于是 $I = I'J$，并且 $I'$ 是整的、可逆的（段落 16.5.3），且与 $J$ 相容。由于 $nrd(I') = n$，我们已将 $I$ “分解”了。
 
@@ -321,7 +321,7 @@ o v e r s e t(nrd)(arrow.r) R^times/R^(times 2).$]
 #defn("26.5.3")[
 定义 $O$ 的质量为
 $
-m a s s(Cls O) := sum_([J] in Cls O) 1/w_J,
+op("mass")(Cls O) := sum_([J] in Cls O) 1/w_J,
 $
 其中 $w_J=[O_(L(J))^times:R^times] in bb(Z)_(ge 1)$。
 ]
@@ -329,7 +329,7 @@ $
 #thm("26.5.4", title: [艾希勒质量公式])[
 设 $O$ 是全定四元数代数 $B$ 中的一个极大序，且 $B$ 的判别式为 $D$。则
 $
-m a s s(Cls O) = (2 zeta_F(2) h_F d_F^(3/2) phi(D))/(2pi)^(2n),
+op("mass")(Cls O) = (2 zeta_F(2) h_F d_F^(3/2) phi(D))/(2pi)^(2n),
 $
 其中 $phi(D)=product_(p|D)(N(p)-1)$。
 ]
@@ -651,21 +651,21 @@ $xi(s) := pi^(-s/2) zeta(s) Gamma(s/2)$，
 #eqn("26.8.6")[$zeta_F(1-s) = zeta_F(s) frac(|d_F|^(s - 1/2), 4^c pi^n) frac(Gamma(s/2)^r Gamma(s)^c, Gamma((1-s)/2)^r Gamma(1-s)^c)$]
 
 *26.8.7.* 利用函数方程 (26.8.6)，我们可以重写式 (26.2.4)，得到更简洁的表达式
-#eqn("26.8.8")[$zeta_F^a s t(0) := lim_(s arrow.r 0) s^(-(r+c-1)) zeta_F(s) = frac(h_F "Reg"_F, w_F)$]
+#eqn("26.8.8")[$zeta_F^ast(0) := lim_(s arrow.r 0) s^(-(r+c-1)) zeta_F(s) = frac(h_F "Reg"_F, w_F)$]
 特别地，根据狄利克雷单位定理，$zeta_F$ 在 $s = 0$ 处有一个 $r + c - 1$ 阶的零点；这正是 $R$ 的单位群的秩。
 
 用完备的戴德金 ζ 函数表示，我们发现 $xi_F(s)$ 延拓为 $bb(C) setminus {0, 1}$ 上的解析函数，在 $s = 0, 1$ 处有简单极点，其留数为
-#eqn("26.8.9")[$xi_F^a s t(0) = xi_F^a s t(1) = frac(2^(r+c) h_F "Reg"_F, w_F)$]
+#eqn("26.8.9")[$xi_F^ast(0) = xi_F^ast(1) = frac(2^(r+c) h_F "Reg"_F, w_F)$]
 
-#ex("26.8.10")[当 $F$ 是虚二次域时（$r = 0$ 且 $c = 1$），我们有 $"Reg"_F = 1$ 以及 $zeta_F^a s t(0) = zeta_F(0)$，所以 $h_F / w_F = zeta_F(0)$；特别地，当 $|d_F| > 4$ 时，$h_F = 2 zeta_F(0)$。]
+#ex("26.8.10")[当 $F$ 是虚二次域时（$r = 0$ 且 $c = 1$），我们有 $"Reg"_F = 1$ 以及 $zeta_F^ast(0) = zeta_F(0)$，所以 $h_F / w_F = zeta_F(0)$；特别地，当 $|d_F| > 4$ 时，$h_F = 2 zeta_F(0)$。]
 
 现在转向四元数的推广。
 
 *26.8.11.* 定理 26.4.9 中 $zeta_B(s)$ 的分解，结合 $zeta_F(s)$ 的函数方程，蕴含了 $zeta_B(s)$ 的函数方程。这个函数方程最适合用完备的 ζ 函数来表述。回忆
-$ zeta_B(s) = zeta_F(2s) zeta_F(2s - 1) p r o d_(frak(p) | D) (1 - "Nm"(frak(p))^(1 - 2s)) 。$
+$ zeta_B(s) = zeta_F(2s) zeta_F(2s - 1) product_(frak(p) | D) (1 - "Nm"(frak(p))^(1 - 2s)) 。$
 
 正如函数 $zeta_F$ 完备化为具有简单函数方程的 $xi_F$ 一样，我们类似地将 $zeta_B$ 完备化为
-#eqn("26.8.12")[$xi_B(s) := xi_F(2s) xi_F(2s - 1) p r o d_(frak(p) | D) ("Nm"(frak(p))^s (1 - "Nm"(frak(p))^(1 - 2s))) p r o d_(v in Omega) (2s - 1)$]
+#eqn("26.8.12")[$xi_B(s) := xi_F(2s) xi_F(2s - 1) product_(frak(p) | D) ("Nm"(frak(p))^s (1 - "Nm"(frak(p))^(1 - 2s))) product_(v in Omega) (2s - 1)$]
 其中 $Omega subset.eq "Ram" B$ 是 $B$ 中分歧的实位所组成的集合。定义 (26.8.12) 的动机在于函数方程的简洁性；另见下文注 26.8.15。
 
 写成另一种形式，
@@ -696,8 +696,8 @@ $ (2s - 1) Gamma_R(2s - 1) = 2 (s - 1/2) pi^(-(2s-1)/2) Gamma(s - 1/2) = (2 pi) 
 
 
 对于
-$ e l l(s) = q^s (1-q^(1-2s)) = q^s - q^(1-s) $
-且 $q > 0$，我们有 $e l l(1-s) = -e l l(s)$，所以取 $q = "Nm"(frak(p))$ 即可处理 $frak(p) | D$ 的因子。最后，$2(1-s)-1 = -(2s-1)$ 处理了 $v in Omega$ 的因子，故 (b) 得证。□
+$ ell(s) = q^s (1-q^(1-2s)) = q^s - q^(1-s) $
+且 $q > 0$，我们有 $ell(1-s) = -ell(s)$，所以取 $q = "Nm"(frak(p))$ 即可处理 $frak(p) | D$ 的因子。最后，$2(1-s)-1 = -(2s-1)$ 处理了 $v in Omega$ 的因子，故 (b) 得证。□
 
 命题 26.8.16 展示了 $B$ 的代数性质如何对应于 $xi_B$ 的解析性质。更深入的研究最终将揭示如下基本结果。
 
@@ -756,11 +756,11 @@ z^2 - a (y/a)^2 - b (x/b)^2 + c = 0,
 $
 所以 $Q(z, y/a, x/b, 1) = 0$。
 
-最后，当 $n ge 5$ 时，我们作类似于定理 14.3.3 证明结尾处的论证：我们遵循 Lam [Lam2005, Theorem VI.3.8] 和 Milne [Milne-CFT, Theorem VIII.3.5(b)]，但从略。写成 $Q = Q_1 o r t h o g o n a l.sum Q_2$，其中 $Q_1 = chevron.l a, b chevron.r$，且 $dim_F V_2 ge 3$。选取一个三元子型并考察其四元数代数，可找到有限集 $T subset.eq P l F$，使得对所有 $v n o t i n T$，$Q_2$ 在 $v$ 处迷向。对每个 $v in T$，取 $Q(z_v) = 0$，并令 $c_v = Q_1(z_v) = -Q_2(z_v)$。选取足够接近的 $x, y in F^times$，使得 $z = Q_1(x)$ 满足对所有 $v in T$，$z c_v in F_v^(times 2)$。型
+最后，当 $n ge 5$ 时，我们作类似于定理 14.3.3 证明结尾处的论证：我们遵循 Lam [Lam2005, Theorem VI.3.8] 和 Milne [Milne-CFT, Theorem VIII.3.5(b)]，但从略。写成 $Q = Q_1 o r t h o g o n a l.sum Q_2$，其中 $Q_1 = chevron.l a, b chevron.r$，且 $dim_F V_2 ge 3$。选取一个三元子型并考察其四元数代数，可找到有限集 $T subset.eq P l F$，使得对所有 $v in.not T$，$Q_2$ 在 $v$ 处迷向。对每个 $v in T$，取 $Q(z_v) = 0$，并令 $c_v = Q_1(z_v) = -Q_2(z_v)$。选取足够接近的 $x, y in F^times$，使得 $z = Q_1(x)$ 满足对所有 $v in T$，$z c_v in F_v^(times 2)$。型
 $
 Q' = chevron.l c chevron.r o r t h o g o n a l.sum Q_2
 $
-含有 $n - 1$ 个变量，并且对所有 $v$ 都是迷向的：对 $v in T$，这是特意安排的；而对 $v n o t i n T$，$Q_2$ 已在 $v$ 处迷向。由关于 $n$ 的归纳假设，我们得到 $Q'$ 是迷向的；将其对角化，可写成 $Q = chevron.l d chevron.r o r t h o g o n a l.sum Q'$，于是 $Q$ 是迷向的。□
+含有 $n - 1$ 个变量，并且对所有 $v$ 都是迷向的：对 $v in T$，这是特意安排的；而对 $v in.not T$，$Q_2$ 已在 $v$ 处迷向。由关于 $n$ 的归纳假设，我们得到 $Q'$ 是迷向的；将其对角化，可写成 $Q = chevron.l d chevron.r o r t h o g o n a l.sum Q'$，于是 $Q$ 是迷向的。□
 
 #cor("26.8.25")[设 $Q,Q'$ 是 $F$ 上具有相同变量数的二次型。那么，$Q tilde.eq Q'$ 当且仅当对所有位 $v in P l F$，都有 $Q_v tilde.eq Q'_v$。]
 
@@ -787,7 +787,7 @@ $]
 
 #exer("26.2")[令
 $
-Gamma(s) := integral_0^infinity x^s e^(-x) d i f x
+Gamma(s) := integral_0^infinity x^s e^(-x) dif x
 $
 为复 $m a t h i t{Gamma}$ 函数，定义域为 $R e(s) > 0$。验证 $Gamma(s)$ 的下列基本性质。
 
@@ -805,20 +805,20 @@ $
 $
 vol((V / R^times)_(le 1))
 = frac(2^c, w_F)
-integral_(V_(le 1) / mu(R^times)) d i f x d i f z,
+integral_(V_(le 1) / mu(R^times)) dif x dif z,
 $
 其中 $x_i,z_j$ 是 $R^r times C^c$ 上多重指标记号中的标准坐标。
 
 (b) 令 $rho_j, theta_j$ 是 $C^c$ 上的极坐标，并将 $V$ 的定义域限制为 $V^+$，其中对所有 $i$ 都有 $x_i > 0$。令 $W^+$ 为 $V^+$ 在 $x,rho$ 坐标平面上的投影，并令 $x_(r+j) = rho_j^2$。证明
 $
-integral_(V_(le 1) / mu(R^times)) d i f x d i f z
-= 2^r pi^c integral_(W^+_(le 1) / mu(R^times)) d i f x.
+integral_(V_(le 1) / mu(R^times)) dif x dif z
+= 2^r pi^c integral_(W^+_(le 1) / mu(R^times)) dif x.
 $
 
 (c) 作变量代换 $u_i = log x_i$，得到
 $
-integral_(W^+_(le 1) / R^times) d i f x
-= integral_P d i f u,
+integral_(W^+_(le 1) / R^times) dif x
+= integral_P dif u,
 $
 其中 $P$ 是 $R^times$ 的加性（对数）作用的基本平行四边形。推出
 $

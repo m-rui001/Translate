@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "template.typ": *
 #import "figures.typ": *
 #import "cover_b2.typ": b2cover-page

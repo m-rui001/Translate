@@ -59,11 +59,11 @@
   text(size: 13pt, weight: "bold", it.body))
 #show heading.where(level: 3): it => block(above: 0.9em, below: 0.4em,
   text(size: 11.2pt, weight: "bold", it.body))
-#show heading.where(level: 4): it => block(above: 0.75em, below: 0.3em,
+#show heading.where(level: 4): it => block(above: 0.75em, below: 0.8em,
   text(size: 10.5pt, weight: "bold", it.body))
 
 // ---------- 带编号的行间公式 ----------
-#let eqn(num, body) = block(width: 100%, above: 0.72em, below: 0.72em, breakable: false,
+#let eqn(num, body) = block(width: 100%, above: 0.72em, below: 0.8em, breakable: false,
   grid(columns: (1fr, auto), align(center, body),
        align(right + horizon, if num != none and num != "" { text(size: 9.4pt, fill: luma(60))[(#num)] })))
 

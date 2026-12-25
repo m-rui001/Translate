@@ -14,7 +14,7 @@
 #thm("25.1.1", title: [艾希勒质量公式（有理数域上的极大序）])[
 设 $B$ 是一个判别式为 $D$ 的 $bb(Q)$ 上定定四元数代数，且 $cal(O) subset B$ 是一个极大序。则
 $sum_([J] in "Cls" cal(O)) 1/w_J = phi(D)/12,$
-其中 $w_J := \#cal(O)_L(J)^times/{plus.minus 1}$，且 $phi(D) := \# (bb(Z)/D bb(Z))^times = p r o d_(p|D)(p-1)$ 是欧拉 φ 函数。
+其中 $w_J := \#cal(O)_L(J)^times/{plus.minus 1}$，且 $phi(D) := \# (bb(Z)/D bb(Z))^times = product_(p|D)(p-1)$ 是欧拉 φ 函数。
 ]
 
 == 25.2　▷虚二次域类数公式
@@ -28,7 +28,7 @@ $sum_([J] in "Cls" cal(O)) 1/w_J = phi(D)/12,$
 *25.2.1.* 在 $bb(Q)$ 上，我们定义黎曼 ζ 函数
 #eqn("25.2.2")[$zeta(s) := sum_(n=1)^infinity 1/n^s$]
 作为这类函数的原型；由比较判别法，该级数在 $R e s > 1$ 时收敛。由唯一分解可得欧拉乘积
-#eqn("25.2.3")[$zeta(s) = p r o d_p (1 - 1/p^s)^(-1)$]
+#eqn("25.2.3")[$zeta(s) = product_p (1 - 1/p^s)^(-1)$]
 其中乘积遍历所有素数 $p$。利用级数
 $zeta_2(s) = sum_(n=1)^infinity (-1)^n/n^s$
 在 $R e s > 0$ 时收敛这一事实，可以将函数 $zeta(s)$ 亚纯延拓到右半平面 $R e s > 0$，并且
@@ -38,10 +38,10 @@ $zeta(s) = zeta_2(s)/(2^(1-s)-1)$。
 当 $R e s > 0$ 时，右端有意义，可能的极点除外；这些极点满足 $2^(1-s) = 1$。
 
 当 $s > 1$ 为实数时，我们有
-$integral_1^infinity 1/x^s d i f x le zeta(s) le 1 + integral_1^infinity 1/x^s d i f x = 1 + 1/(s-1) = s/(s-1)$，
+$integral_1^infinity 1/x^s dif x le zeta(s) le 1 + integral_1^infinity 1/x^s dif x = 1 + 1/(s-1) = s/(s-1)$，
 所以
 $1 le (s-1)zeta(s) le s$；
-因此，当 $s$ 从上方趋近 1 时，$lim_(s d o w n a r r o w 1)(s-1)zeta(s) = 1$，故 $zeta(s)$ 在 $s=1$ 处有一个留数为
+因此，当 $s$ 从上方趋近 1 时，$lim_(s d o w n arrow.r 1)(s-1)zeta(s) = 1$，故 $zeta(s)$ 在 $s=1$ 处有一个留数为
 #eqn("25.2.4")[$r e s_(s=1) zeta(s) = 1.$]
 
 *25.2.5.* 对二次域 $K$，仿照式 (25.2.2)，我们定义戴德金 ζ 函数为
@@ -51,7 +51,7 @@ $1 le (s-1)zeta(s) le s$；
 我们还可以把戴德金 ζ 函数写成狄利克雷级数
 #eqn("25.2.7")[$zeta_K(s) = sum_(n=1)^infinity a_n/n^s$]
 其中 $a_n := \#{a subset.eq bb(Z)_K : N(a) = n}$ 是 $bb(Z)_K$ 中范数为 $n ge 1$ 的理想个数。由理想的唯一分解，我们再次得到欧拉乘积展开
-#eqn("25.2.8")[$zeta_K(s) = p r o d_(p subset bb(Z)_K) (1 - 1/N(p)^s)^(-1),$]
+#eqn("25.2.8")[$zeta_K(s) = product_(p subset bb(Z)_K) (1 - 1/N(p)^s)^(-1),$]
 其中乘积遍历所有非零素理想 $p subset bb(Z)_K$。
 
 为了引入一个涉及类数的公式，我们按理想类对式 (25.2.6) 中的理想分组：对 $[b] in Cl(K)$，定义部分 ζ 函数
@@ -79,7 +79,7 @@ $
 更准确地说，有以下引理。
 
 #lem("25.2.11")[
-设 $Lambda subset bb(C)$ 是一个满足 $a r e a(bb(C)/Lambda)=A$ 的格。则存在常数 $C$，使得对所有 $x>1$，
+设 $Lambda subset bb(C)$ 是一个满足 $op("area")(bb(C)/Lambda)=A$ 的格。则存在常数 $C$，使得对所有 $x>1$，
 $
 abs(\# {lambda in Lambda : |lambda| le x} - pi x^2/A) le C x.
 $
@@ -97,7 +97,7 @@ $
 
 如果用 $zeta(s)$ 消去 $s=1$ 处的极点，这个公式可以略微简化，如下所示。与狄利克雷级数中一样，我们可以合并式 (25.2.8) 中的项，得到
 $
-zeta_K(s) = p r o d_(p) p r o d_(p_0|p) (1 - 1/N(p_0)^s)^(-1) = p r o d_p L_p(p^(-s))^(-1)
+zeta_K(s) = product_(p) product_(p_0|p) (1 - 1/N(p_0)^s)^(-1) = product_p L_p(p^(-s))^(-1)
 $
 其中
 $
@@ -184,7 +184,7 @@ $ N(I) := [cal(O) : I] = \#(cal(O)/I) in bb(Z)_(>0). $
 
 特别地，由于 $zeta(s)$ 在 $s = 1$ 处有留数为 $1$ 的简单极点，且 $zeta(2) = pi^2/6$（习题 25.1），
 
-#eqn("25.3.7")[$r e s_(s=1) zeta_B(s) = lim_(s d o w n a r r o w 1) (s - 1) zeta_B(s) = (pi^2/12) product_(p | D) (1 - 1/p).$]
+#eqn("25.3.7")[$r e s_(s=1) zeta_B(s) = lim_(s d o w n arrow.r 1) (s - 1) zeta_B(s) = (pi^2/12) product_(p | D) (1 - 1/p).$]
 
 （我们也可以类似地消去 $zeta_B(s)$ 的极点，从而为 $B$ 定义一个在 $op("Re") s > 0$ 内全纯的 $L$ 函数。）
 
@@ -214,7 +214,7 @@ $ r e s_(s=1) zeta_(B,[J])(s) = pi^2/(w_J D). $]
 
 *证明.* 根据一个更一般的结果（定理 26.2.12，将在下一节证明，并用于证明解析类数公式本身），我们将证明
 
-#eqn("25.3.12")[$r e s_(s=1) zeta_(B,[J])(s) = 1/(2 w_J N(J)) dot (vol((bb(R)^4)_(le 1))/c o v o l(J)),$]
+#eqn("25.3.12")[$r e s_(s=1) zeta_(B,[J])(s) = 1/(2 w_J N(J)) dot (vol((bb(R)^4)_(le 1))/op("covol")(J)),$]
 
 其中由式 (25.3.10)，
 
@@ -222,7 +222,7 @@ $ vol((bb(R)^4)_(le 1)) = vol({x in bb(R)^4 : |x| le 1}) = pi^2/2 $
 
 并且
 
-$ c o v o l(J) = c o v o l(cal(O))/N(J) = (D/4)/N(J). $
+$ op("covol")(J) = op("covol")(cal(O))/N(J) = (D/4)/N(J). $
 
 合并这些事实，得到
 
@@ -248,14 +248,14 @@ $ c o v o l(J) = c o v o l(cal(O))/N(J) = (D/4)/N(J). $
 设 $cal(O) subset.eq B$ 是判别式为 $D$ 的定定四元数代数 $B$ 中、等级为 $M$ 的艾希勒序。则
 $ sum_( [J] in Cls cal(O)) 1/w_J = frac(varphi(D) psi(M), 12) $
 其中
-$ psi(M) = p r o d_(p^e || M) (p^e + p^(e-1)) = M p r o d_(p | M) (1 + 1/p). $
+$ psi(M) = product_(p^e || M) (p^e + p^(e-1)) = M product_(p | M) (1 + 1/p). $
 
 最一般的公式用艾希勒符号（见第 24.3 节）表示。回顾两个重要情形：若 $p | N = discrd(cal(O))$，则当 $cal(O)_p$ 是除代数 $B_p$ 中的极大序时，$(cal(O) | p) = -1$；当 $cal(O)_p$ 是艾希勒序时，$(cal(O) | p) = 1$。
 ]
 
 #thm("25.3.19", title: [主定理：艾希勒质量公式，$bb(Q)$ 上的一般情形])[
 设 $B$ 是 $bb(Q)$ 上的定定四元数代数，且 $cal(O) subset.eq B$ 是满足 $discrd(cal(O)) = N$ 的一个序。则
-$ sum_([J] in Cls cal(O)) 1/w_J = frac(N, 12) p r o d_(p | N) lambda(cal(O), p) $
+$ sum_([J] in Cls cal(O)) 1/w_J = frac(N, 12) product_(p | N) lambda(cal(O), p) $
 其中
 $ lambda(cal(O), p) = frac(1 - p^(-2), 1 - (cal(O) | p)/p). $
 因此，当 $(cal(O) | p) = 1$ 时，$lambda(cal(O), p) = 1 + 1/p$；当 $(cal(O) | p) = -1$ 时，$lambda(cal(O), p) = 1 - 1/p$；当 $(cal(O) | p) = 0$ 时，$lambda(cal(O), p) = 1 - 1/p^2$. #eqn("25.3.20")[$lambda(cal(O), p) = cases(1 + 1/p & "若" (cal(O) | p) = 1, 1 - 1/p & "若" (cal(O) | p) = -1, 1 - 1/p^2 & "若" (cal(O) | p) = 0)$]
@@ -288,7 +288,7 @@ $ lambda(cal(O), p) = frac(1 - p^(-2), 1 - (cal(O) | p)/p). $
 #tabcap("25.4.4")[$bb(Z)$ 上类数为 $1$ 的定定四元数序]
 
 *定理 25.4.3 的证明.* 设 $Cls cal(O)$ 的元素个数为 $1$。应用质量公式（主定理 25.3.19）。注意在全部三种情形下都有 $lambda(cal(O), p) ge 1 - 1/p$，因此
-#eqn("25.4.5")[$1 ge 1/w = frac(N, 12) p r o d_(p | N) lambda(cal(O), p) ge frac(N, 12) p r o d_(p | N) (1 - 1/p) = frac(varphi(N), 12).$]
+#eqn("25.4.5")[$1 ge 1/w = frac(N, 12) product_(p | N) lambda(cal(O), p) ge frac(N, 12) product_(p | N) (1 - 1/p) = frac(varphi(N), 12).$]
 
 于是 $varphi(N) le 12$。由初等数论可知，这意味着
 $2 le N le 16 quad "或" quad N = 18, 20, 21, 22, 24, 26, 28, 30, 36, 42.$
@@ -299,7 +299,7 @@ $D in {2, 3, 5, 7, 11, 13, 30, 42},$
 
 由习题 17.3，若 $cal(O) subset.eq cal(O)'$，则存在自然满射 $Cls cal(O) arrow.r Cls cal(O)'$；换言之，一个序的类数至少与它的任意上序的类数一样大。因此，对于 $B$ 中的一个极大序 $cal(O)'$，必须有 $Cls cal(O)'$ 的元素个数为 $1$；由定理 25.4.1，这就将我们所考虑的情形缩减为 $D = 2, 3, 5, 7, 13$。由于 $Cls cal(O)'$ 的元素个数为 $1$，极大序 $cal(O)'$ 在共轭意义下唯一。因此，固定一个这样的极大序 $cal(O)'$ 的同构类代表后，不妨设 $cal(O) subset.eq cal(O)'$。但此时指数 $[cal(O)' : cal(O)] = M = D/N$ 已明确给定，而指数有界的子序只有有限多个；对每一个这样的子序，都可以用类似第 17.6 节例子的方法计算类集代表。（我们还可以进一步判断每种情形所需的艾希勒符号取值和单位序。）□
 
-同样，人们也关注型数为 $1$ 的定定四元数序 $cal(O)$：这类序具有“同构的局部到整体原理适用”这一性质，即若对所有素数 $p$ 都有 $cal(O)'_p tilde.eq cal(O)_p$，则 $cal(O)' tilde.eq cal(O)$。若一个序的类数为 $1$，则由引理 17.4.13 可知它的型数也为 $1$；但也可能有 $Typ cal(O)$ 的元素个数为 $1$，而 $Cls cal(O)$ 的元素个数大于 $1$。由于一个序与其 Gorenstein 饱和序的型数相同，即 $Typ cal(O) = Typ G o r(cal(O))$，分类具有此性质的 Gorenstein 序便已足够。
+同样，人们也关注型数为 $1$ 的定定四元数序 $cal(O)$：这类序具有“同构的局部到整体原理适用”这一性质，即若对所有素数 $p$ 都有 $cal(O)'_p tilde.eq cal(O)_p$，则 $cal(O)' tilde.eq cal(O)$。若一个序的类数为 $1$，则由引理 17.4.13 可知它的型数也为 $1$；但也可能有 $Typ cal(O)$ 的元素个数为 $1$，而 $Cls cal(O)$ 的元素个数大于 $1$。由于一个序与其 Gorenstein 饱和序的型数相同，即 $Typ cal(O) = Typ op("Gor")(cal(O))$，分类具有此性质的 Gorenstein 序便已足够。
 
 由三元型与四元数序之间的双射可知，这等价于枚举类数为 $1$ 的本原三元二次型的属。该列表由 Jagy–Kaplansky–Schiemann [JKS97] 编制（早期工作归功于 Watson [Wats75]），并由 Lorch–Kirschmer [LK2013] 独立验证。
 

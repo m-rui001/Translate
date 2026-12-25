@@ -18,7 +18,7 @@
 #let u = W / 554
 #set page(width: W * 1cm, height: 430 * u * 1cm, margin: 0pt)
 // 原图为无衬线字体（Arial/Helvetica）
-#set text(font: ("Arial", "Noto Sans SC"), size: 9.5pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.45pt, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -107,25 +107,25 @@
   // 横轴：400、600、800、1000
   for n in (400, 600, 800, 1000) {
     draw.line(P(X(n), 344), P(X(n), 344 + 5), stroke: frame-stroke)
-    draw.content(P(X(n), 370), text(size: 10pt, fill: c-ink, [#n]), anchor: "center")
+    draw.content(P(X(n), 370), text(size: 5.74pt, fill: c-ink, [#n]), anchor: "center")
   }
   // 纵轴：0%–12%（间隔 2%）
   for k in range(0, 7) {
     let v = k * 2
     draw.line(P(115, Y(v)), P(115 - 5, Y(v)), stroke: frame-stroke)
-    draw.content(P(83, Y(v)), text(size: 10pt, fill: c-ink, [#v%]), anchor: "east")
+    draw.content(P(83, Y(v)), text(size: 5.74pt, fill: c-ink, [#v%]), anchor: "east")
   }
   // 横轴标题
   draw.content(
     P((115 + 512) / 2, 411),
-    text(size: 11pt, weight: "bold", fill: c-ink, [Stirring frequency n [rpm]]),
+    text(size: 6.31pt, weight: "bold", fill: c-ink, [Stirring frequency n [rpm]]),
     anchor: "center",
   )
   // 纵轴标题（旋转 -90°，自下而上阅读）
   draw.content(
     P(36, (23 + 344) / 2),
     text(
-      size: 11pt,
+      size: 6.31pt,
       weight: "bold",
       fill: c-ink,
       rotate(-90deg, reflow: true, [Gas hold-up φ[%]]),
@@ -151,14 +151,14 @@
     fill: c-blue,
     stroke: mark-stroke,
   )
-  draw.content(P(160, 43.5), text(size: 10pt, fill: c-ink, [water(exp.)]), anchor: "west")
+  draw.content(P(160, 43.5), text(size: 5.74pt, fill: c-ink, [水（实验）]), anchor: "west")
   // 第 2 行：water(corr.)（虚线）
   draw.line(P(126, 67), P(153, 67), stroke: dashed-line)
-  draw.content(P(160, 67), text(size: 10pt, fill: c-ink, [water(corr.)]), anchor: "west")
+  draw.content(P(160, 67), text(size: 5.74pt, fill: c-ink, [水（校正）]), anchor: "west")
   // 第 3 行：1-dodecene (exp.)（橙色圆点）
   draw.circle(P(138, 91), radius: 5.6 * u, fill: c-orange, stroke: mark-stroke)
-  draw.content(P(160, 91), text(size: 10pt, fill: c-ink, [1-dodecene (exp.)]), anchor: "west")
+  draw.content(P(160, 91), text(size: 5.74pt, fill: c-ink, [1-十二碳烯（实验）]), anchor: "west")
   // 第 4 行：dodecane(corr.)（实线）
   draw.line(P(126, 113), P(153, 113), stroke: solid-line)
-  draw.content(P(160, 113), text(size: 10pt, fill: c-ink, [dodecane(corr.)]), anchor: "west")
+  draw.content(P(160, 113), text(size: 5.74pt, fill: c-ink, [十二烷（更正）]), anchor: "west")
 })

@@ -237,7 +237,7 @@ contourplot(fhat$dens ~ fhat$eval$Var1 * fhat$eval$Var2, cuts = 20, xlab = "popg
    ylab = "inv", labels = list(cex = 0.5))
 ```
 
-#fig("14.1", [对数人口增长率（`popgro`）和投资率（`inv`）的联合分布的高斯核估计。注意，`npudens`接受一个公式，但$∼.$的左侧没有因变量。对于由`np`库生成的对象，可以给绘图函数传入参数`plot.behavior`——默认值为`plot`，但如果将其设为`data`（如此处），它会计算绘图所需的所有信息，并返回一组单独的对象，这些对象可以在其他函数中绘制。（值`plot-data`两者都做。）更多内容参见`help(npplot)`。], image("figures/fig_14_1.png", width: 86%))
+#fig("14.1", [对数人口增长率（`popgro`）和投资率（`inv`）的联合分布的高斯核估计。注意，`npudens`接受一个公式，但$∼.$的左侧没有因变量。对于由`np`库生成的对象，可以给绘图函数传入参数`plot.behavior`——默认值为`plot`，但如果将其设为`data`（如此处），它会计算绘图所需的所有信息，并返回一组单独的对象，这些对象可以在其他函数中绘制。（值`plot-data`两者都做。）更多内容参见`help(npplot)`。], image("figures/fig_14_1.svg", width: 86%))
 
 == 14.5 条件密度估计
 
@@ -288,7 +288,7 @@ wireframe(fhat ~ plotting.grid$year * plotting.grid$popgro, scales = list(arrows
    xlab = "year", ylab = "popgro", zlab = "pdf")
 ```
 
-#fig("14.2", [对数人口增长率的条件密度随时间的变化。], image("figures/fig_14_2.png", width: 86%))
+#fig("14.2", [对数人口增长率的条件密度随时间的变化。], image("figures/fig_14_2.svg", width: 86%))
 
 ```r
 pop.cdens.o <- npcdens(popgro ~ year + factor(oecd), data = oecdpanel)
@@ -299,7 +299,7 @@ wireframe(fhat ~ oecd.grid$year * oecd.grid$popgro | oecd.grid$oecd, scales = li
    xlab = "year", ylab = "popgro", zlab = "pdf")
 ```
 
-#fig("14.3", [给定年份和 OECD 成员身份时人口增长率的条件密度。左图为非 OECD 国家，右图为 OECD 国家。], image("figures/fig_14_3.png", width: 86%))
+#fig("14.3", [给定年份和 OECD 成员身份时人口增长率的条件密度。左图为非 OECD 国家，右图为 OECD 国家。], image("figures/fig_14_3.svg", width: 86%))
 
 == 14.6 再谈期望对数似然比
 
@@ -409,7 +409,7 @@ signif(colMeans(rpopinv(200)), 3)
 popinv2 <- npudens(~exp(popgro) + exp(inv), data = oecdpanel)
 ```
 
-#fig("14.4", [未取对数的人口增长率与投资率的高斯核密度估计。（绘图代码从略——你能重新画出这幅图吗？）], image("figures/fig_14_4.png", width: 86%))
+#fig("14.4", [未取对数的人口增长率与投资率的高斯核密度估计。（绘图代码从略——你能重新画出这幅图吗？）], image("figures/fig_14_4.svg", width: 86%))
 
 仅用 200 个样本就得到如此令人满意的结果，看来这个模拟器是有效的。现在我们就来使用它：
 
@@ -467,7 +467,7 @@ plot(density(YoverX), xlab = "Y/X", ylab = "Probability density", main = "")
 rug(YoverX, side = 1)
 ```
 
-#fig("14.5", [由联合密度估计 `popinv2` 隐含的 $Y/X$ 的分布。], image("figures/fig_14_5.png", width: 86%))
+#fig("14.5", [由联合密度估计 `popinv2` 隐含的 $Y/X$ 的分布。], image("figures/fig_14_5.svg", width: 86%))
 
 ```r
 plot(0, xlab = "Y/X", ylab = "Probability density", type = "n", xlim = c(-1, 10),
@@ -481,7 +481,7 @@ one.plot <- function() {
 invisible(replicate(50, one.plot()))
 ```
 
-#fig("14.6", [通过“叠加绘图”展示 $Y/X$ 分布的抽样变异性。每条线都是一个来自规模为 2000 的估计样本的分布，如图 14.5 所示；这里把 50 条线叠画在一起。带的厚度表明在任意给定的 $Y/X.$ 值处各次模拟之间的变异大小。（把初始 `plot` 的 `type` 设为 `n`，即“null”，会创建绘图窗口、坐标轴、图例等，但实际上不绘制任何内容。）], image("figures/fig_14_6.png", width: 86%))
+#fig("14.6", [通过“叠加绘图”展示 $Y/X$ 分布的抽样变异性。每条线都是一个来自规模为 2000 的估计样本的分布，如图 14.5 所示；这里把 50 条线叠画在一起。带的厚度表明在任意给定的 $Y/X.$ 值处各次模拟之间的变异大小。（把初始 `plot` 的 `type` 设为 `n`，即“null”，会创建绘图窗口、坐标轴、图例等，但实际上不绘制任何内容。）], image("figures/fig_14_6.svg", width: 86%))
 
 == 14.8 延伸阅读
 

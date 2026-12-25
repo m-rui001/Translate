@@ -15,7 +15,7 @@
 // 画布：原图 477×590，宽 12 cm
 #let u = 12 / 477
 #set page(width: 12cm, height: 590 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "SimSun"), size: 11pt, fill: black, lang: "zh", region: "cn")
+#set text(font: ("Arial", "SimSun"), size: 5.96pt, fill: black, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -32,7 +32,7 @@
 #let dash = stroke(paint: c-ink, thickness: 1.3pt, dash: (5pt, 4pt))
 
 // 粗体编号工具
-#let num(x, y, body, size: 16pt) = draw.content(
+#let num(x, y, body, size: 8.67pt) = draw.content(
   P(x, y), text(size: size, weight: "bold", fill: c-ink, body), anchor: "center",
 )
 
@@ -103,7 +103,7 @@
   draw.line(P(410, 131.5), P(463, 131.5), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   // 液位符号与编号
   level-mark(425, 122)
-  num(436, 159, [3b], size: 17pt)
+  num(436, 159, [3b], size: 9.21pt)
 
   // ===================================================================
   // 3. 柱底出口、阀门 6、循环泵 2
@@ -126,7 +126,7 @@
     P(290, 571), P(287, 574),
     stroke: stroke(paint: c-ink, thickness: 1.1pt),
   )
-  num(306, 552, [6], size: 18pt)
+  num(306, 552, [6], size: 9.76pt)
 
   // 循环泵 2：圆 (382,487) 半径 16，内有 “<” 形阀芯与上下接管
   draw.line(P(360, 478), P(387, 478), stroke: lw1)
@@ -141,7 +141,7 @@
   // 相机：机身 (71,288)-(120,321)，镜头 (120,293)-(137,316)
   draw.rect(P(71, 288), P(120, 321), fill: white, stroke: lw1)
   draw.rect(P(120, 293), P(137, 316), fill: white, stroke: lw1)
-  num(95, 304, [7], size: 15pt)
+  num(95, 304, [7], size: 8.13pt)
   // 相机到 PC 的竖直虚线
   draw.line(P(95, 321), P(95, 426), stroke: dash)
 
@@ -154,7 +154,7 @@
   // 显示器：外框 (50,426)-(140,488)，内屏 (59,431)-(133,483)
   draw.rect(P(50, 426), P(140, 488), fill: white, stroke: lw1)
   draw.rect(P(59, 431), P(133, 483), fill: white, stroke: lw1)
-  draw.content(P(96, 462), text(size: 15pt, weight: "bold")[PC], anchor: "center")
+  draw.content(P(96, 462), text(size: 8.13pt, weight: "bold")[PC], anchor: "center")
   // 支架与底座
   draw.line(P(92, 488), P(92, 501), stroke: lw1)
   draw.line(P(104, 488), P(104, 501), stroke: lw1)
@@ -177,16 +177,16 @@
   draw.line(P(85, 554), P(139, 554), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   // 液位符号与编号
   level-mark(97, 541)
-  num(112, 581, [3a], size: 17pt)
+  num(112, 581, [3a], size: 9.21pt)
 
   // ===================================================================
   // 6. 右侧编号 8 与圆圈内叉号符号（位于产品罐下方、柱体右侧）
   // ===================================================================
-  num(435, 274, [8], size: 16pt)
+  num(435, 274, [8], size: 8.67pt)
   draw.circle(P(434, 305), radius: 15 * u, fill: none, stroke: lw1)
   draw.line(P(423.4, 294.4), P(444.6, 315.6), stroke: lw1)
   draw.line(P(423.4, 315.6), P(444.6, 294.4), stroke: lw1)
 
   // 图底被原图裁切的“4a”标注（仅露出上部）
-  num(217, 595, [4a], size: 16pt)
+  num(217, 595, [4a], size: 8.67pt)
 })

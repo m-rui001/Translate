@@ -1,0 +1,5 @@
+// tab_4_1  ZGOUBI 输入/输出清单（等宽文本矢量重排）
+#set page(width: 15.00cm, height: 18.09cm, margin: 0.08cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 7.87pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#raw(block: true, "CLOTRON\n\n'OBJET'\n1249.382414\n2\n1 1\n204.11710978.915858372.@.@.1.             .0.\n1\n'PARTICUL'\nPROTON\n\n'CYCLOTRON'\n2\n45.0  276.  1.0\n0..@.9921227751.4590015.5800.-0.4763763282.27602517e-03-4.8195589e-063.94715806e-09\n18.3000E+00  1.  28. -2.0\n81.10243583.1291507-3.142871543.0858059-1.43545.24047436@.@.0.\n11.0  3.5 35.E-3  0.E-4 3.E-8 0. 0. 0.\n18.3000E+00  1.  28. -2.0\n8 0.70490173 4.1601305 -4.3309575 3.540416 -1.3472703 @.18261076 @. 0. 0.\n-8.5  2.  12.E-3 75.E-6 0.    0. 0. 0.\n0. -1\n0.  0.  0.  0.  0.  0.  0.\n0.      0.   0.  0.  0.\n2  10.\n0.4\n2 0.  0. 0.\n\n'FIT2'\n2\n1 31 0 [-300.,100]\n1 35 0 [.1,3.]\n2\n3.1 1 2 #End 0. 1. 0\n3.1 1 3 #End 0. 1. 0\n'FAISCEAU'\n\n'FAISTORE'\norbits.fai\n1\n\n'REBELOTE'\n14 0.2\n\nOBJET 30 221.@65356:383.7131468\n\n'SYSTEM\n1\ngnuplot <./gnuplot_orbits.gnu\n\"END'")

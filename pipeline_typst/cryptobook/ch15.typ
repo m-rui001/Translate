@@ -1373,7 +1373,7 @@ $ F_"eq" : upright("ID") times (upright("ID") times M) arrow.r (M union {upright
 
 其中
 
-#eqn("15.34")[$ F_"eq"(upright("id")', (upright("id"), m)) = cases(m quad "若" upright("id") = upright("id")', upright(bot) quad "否则") $]
+#eqn("15.34")[$ F_"eq"(upright("id")', (upright("id"), m)) = cases(m & quad "若" upright("id") = upright("id")', upright(bot) & quad "否则") $]
 
 这里对每个 $upright("id")' in upright("ID")$ 都有一个功能性密钥 $upright("sk")_(upright("id")')$。对于密文 $c arrow.l.r arrow.r E(upright("mpk"), (upright("id"), m))$，只要 $upright("id") = upright("id")'$，该密钥就输出 $m$。这刻画了 $upright("sk")_(upright("id")')$ 必须正确解密为身份 $upright("id")'$ 加密的密文这一要求。当 $upright("id") eq.not upright("id")'$ 时，功能性输出 $upright(bot)$，因此解密算法可以输出任何东西。所以，IBE 实现了“相等”功能性。]
 
@@ -1490,7 +1490,7 @@ $ F : P times (X times M) arrow.r (M union {upright(bot)}) $
 
 定义为
 
-$ F(P, (x, m)) := cases(m quad "若" P(x) = 1, upright(bot) quad "否则") $
+$ F(P, (x, m)) := cases(m & quad "若" P(x) = 1, upright(bot) & quad "否则") $
 
 我们将在看几个例子之后定义空功能性密钥 $upright("sk")_epsilon $。如果一个 ABE 方案作为功能性 $F$ 的函数加密方案是安全的，则称该 ABE 方案是安全的。
 
@@ -1543,7 +1543,7 @@ IBE 系统是相等谓词族的 ABE，即 $P_"eq" := {P_(upright("id")')}$，其
 
 一个有趣的两输入 MIFE 称为揭示顺序加密（order revealing encryption），其消息空间为 $M := {0, 1, dots.h, 2^n}$，功能性实现“小于”关系：
 
-$ F("lt", m_1, m_2) := cases(1 quad "若" m_1 < m_2, 0 quad "否则") $
+$ F("lt", m_1, m_2) := cases(1 & quad "若" m_1 < m_2, 0 & quad "否则") $
 
 功能性密钥 $upright("sk")_"lt"$ 可以作用于两个密文 $c_1 arrow.l.r arrow.r E(upright("mpk"), m_1)$ 和 $c_2 arrow.l.r arrow.r E(upright("mpk"), m_2)$，方法是运行 $D(upright("sk")_"lt", c_1, c_2)$。其结果揭示 $m_1$ 与 $m_2$ 的相对大小关系，而不揭示关于 $m_1$ 和 $m_2$ 的其他任何信息。这一功能性在秘密钥函数加密的语境中是有意义的，并且潜在地可用于在加密的数据库索引上执行二分搜索。遗憾的是，已有结果表明它在实践中效果不佳，因为它泄露了关于底层数据的过多信息（例如参见 [59]）。
 

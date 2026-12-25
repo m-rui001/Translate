@@ -1,7 +1,7 @@
 #import "../template.typ": *
 == 第 24 章　量子通信
 
-The #idxterm("量子容量定理") quantum capacity theorem is one of the most important theorems in quantum Shannon theory. It is a fundamentally “ quantum” theorem in that it demonstrates that a fundamentally quantum information quantity, the coherent information, is an achievable rate for quantum communication over a quantum channel. The fact that the coherent information does not have a strong analog in classical Shannon theory truly separates the quantum and classical theories of information.
+#idxterm("量子容量定理")量子容量定理是量子香农理论中最重要的定理之一。它是一个根本意义上的“量子”定理，因为它表明一个本质的量子信息量——相干信息——是量子信道量子通信的一个可达速率。相干信息在经典香农理论中没有强有力的对应物，这一事实真正将量子信息论与经典信息论区分开来。
 
 无克隆定理 #idxterm("不可克隆定理")（第 3.5.4 节）提供了量子容量定理背后的直觉。任何量子通信协议的目标都是让 Alice 与接收者 Bob 建立量子关联。我们现在已经很清楚，每一个量子通道都有一个等距扩展，因此我们可以考虑另一个接收者，即环境 Eve，她位于更大幺正演化的第二输出端口。如果 Eve 能够了解到 Alice 尝试传送给 Bob 的量子信息的任何内容，那么 Bob 将无法获取这些信息——否则，他们将违反无克隆定理。因此，Alice 应该找出通道输入的某个子空间，在该子空间中她可以放置她的量子信息，使得只有 Bob 能够访问，而 Eve 无法访问。这个子空间的维度是
 
@@ -11,11 +11,9 @@ The #idxterm("量子容量定理") quantum capacity theorem is one of the most i
 
 对于一般量子信道的量子容量，我们所拥有的最佳表征是正规化相干信息。事实证明，对于#idxterm("可降解信道")可退化信道类来说，正规化并非必要，这意味着我们对这些信道的量子数据传输能力有完整的理解。然而，如果一个信道不可退化，可能会有一些令人吃惊的结果，这些结果表明我们对一般情况下的量子数据传输理解是不完整的。首先，对于去极化信道，相干信息可以严格超加。这意味着，实现量子容量的最佳策略不一定是熟悉的方法，即从单个信道实例生成随机量子码。
 
-This result is also in marked contrast with the “ classical” strategies that achieve the unassisted and entanglement-assisted classical capacities of the depolarizing channel. Second, perhaps the most surprising result in quantum Shannon theory is that it is possible to “ superactivate” #idxterm("超激活") the quantum capacity. That is, suppose that two channels on their own have zero capacity for transmitting quantum information (for the phenomenon to occur, these channels are specific channels). Then it is possible for the joint channel (the tensor product of the individual channels) to have a non-zero quantum capacity, in spite of them being individually useless for quantum data transmission. This latter result implies that we are rather distant from having a complete quantum theory of information, in spite of the
+这一结果也与实现去极化信道无辅助与纠缠辅助经典容量的“经典”策略形成鲜明对比。其次，或许量子香农理论中最令人惊讶的结果是，可以对量子容量进行“超激活”#idxterm("超激活")。也就是说，假设两个信道自身传输量子信息的容量均为零（要出现这种现象，这些信道是特定信道）。那么，尽管它们各自对量子数据传输都无用，但联合信道（各信道的张量积）却可能具有非零的量子容量。这后一结果表明，尽管本书回顾了许多成功案例，我们距离拥有完整的量子信息理论仍相当遥远。
 
-本书回顾了许多成功案例。
-
-We structure this chapter as follows. We first overview the information-processing task relevant for quantum communication. Next, we discuss the no-cloning intuition for quantum capacity in some more detail, presenting the specific example of a quantum erasure channel. 第 24.3 节 states the quantum capacity theorem, and the following two sections prove the direct coding and converse theorems corresponding to it. 第 24.7 节 computes the quantum capacity of two #idxterm("可降解信道")degradable channels: the quantum erasure channel and the amplitude damping channel. We then discuss superadditivity of coherent information and superactivation of quantum capacity in 第 24.8 节. Finally, we prove the existence of an entanglement distillation protocol, whose proof bears some similarities to the proof of the direct coding part of the quantum capacity theorem.
+本章结构如下。我们首先概述与量子通信相关的信息处理任务。接着，我们更详细地讨论量子容量的不可克隆直觉，给出量子擦除信道的具体例子。第 24.3 节陈述量子容量定理，随后两节证明相应的直接编码与逆定理。第 24.7 节计算两个 #idxterm("可降解信道")可降解信道的量子容量：量子擦除信道和振幅阻尼信道。然后我们在第 24.8 节讨论相干信息的超可加性与量子容量的超激活。最后，我们证明纠缠蒸馏协议的存在性，其证明与量子容量定理直接编码部分的证明有某些相似之处。
 
 
 
@@ -32,7 +30,7 @@ We structure this chapter as follows. We first overview the information-processi
 
 
 如果存在一个 $(n \, Q - delta \, epsilon)$ 量子通信编码对于所有 $epsilon ∈ \( 0 \, 1 \)$、$delta > 0$ 以及足够大的 $n$，则 $Q$ 的传输率对 $cal(N)$ 是可实现的。量子容量 $C_Q \( cal(N) \)$ 定义为 $cal(N)$ 的所有可实现传输率的上确界。
-#fig("24.1", [用于纠缠传输的信息处理任务。爱丽丝试图通过对她的系统进行编码并通过多次独立使用的嘈杂量子信道传输编码后的量子数据，来保持与一些不可访问的参考系统的纠缠。鲍勃对他接收到的系统进行解码，如果该协议对纠缠传输有效，那么协议结束时的状态将接近爱丽丝与参考系统最初共享的状态。])[#image("/figures/F12436.png", width: 90%)]
+#fig("24.1", [用于纠缠传输的信息处理任务。爱丽丝试图通过对她的系统进行编码并通过多次独立使用的嘈杂量子信道传输编码后的量子数据，来保持与一些不可访问的参考系统的纠缠。鲍勃对他接收到的系统进行解码，如果该协议对纠缠传输有效，那么协议结束时的状态将接近爱丽丝与参考系统最初共享的状态。])[#image("/figures/F12436.svg", width: 90%)]
 
 
 上述量子通信的概念涵盖了其他量子信息处理任务，如混合态传输、纯态传输和纠缠生成。如果 Alice 能够保持与参考系统的纠缠，她可以传输任何混合态或纯态。此外，如果她能够保持与参考系统的纠缠，她也可以与 Bob 生成纠缠——她只需要在本地创建一个纠缠态，并将上述协议应用到纠缠态的其中一个系统上。
@@ -215,7 +213,7 @@ k' ∈ cal(K)) ∑_(l \, m) ∑_(k ∈ cal(K)) 1 / sqrt(lr(|cal(K)|)) alpha_(l \
 ，从而在参考系统和鲍勃的系统$B_1$上得到所需的状态：
 #eqn("24.56",[$ ∑_(l \, m ∈ cal(M)) alpha_(l \, m) \|l⟩_R \|m⟩_(B_1) . $])
 。上述协议中积累的所有误差都是一些有限的和 $epsilon$ 项，并且多次应用三角不等式意味着在大区块长度的渐近极限下，实际状态接近所需状态。图 24.2 描述了量子通信该协议的所有步骤。
-#fig("24.2", [量子通信协议中的所有步骤。爱丽丝和鲍勃的目标是在确保伊芙的状态与爱丽丝试图传达给鲍勃的信息无关的前提下，尽可能多地传递量子信息。图中描绘了爱丽丝和鲍勃执行的一系列受控幺正操作，以及最终的测量和经典通信，这使得爱丽丝能够以相干信息速率向鲍勃进行量子通信。])[#image("/figures/F12437.png", width: 90%)]
+#fig("24.2", [量子通信协议中的所有步骤。爱丽丝和鲍勃的目标是在确保伊芙的状态与爱丽丝试图传达给鲍勃的信息无关的前提下，尽可能多地传递量子信息。图中描绘了爱丽丝和鲍勃执行的一系列受控幺正操作，以及最终的测量和经典通信，这使得爱丽丝能够以相干信息速率向鲍勃进行量子通信。])[#image("/figures/F12437.svg", width: 90%)]
 
 
 我们现在论证经典通信并非必要——存在一种不需要使用此前向经典信道的方案。在回顾上述协议并浏览图 24.2 后，我们意识到爱丽丝的编码器是以下形式的量子仪器：
@@ -305,9 +303,9 @@ k' ∈ cal(K)) ∑_(l \, m) ∑_(k ∈ cal(K)) 1 / sqrt(lr(|cal(K)|)) alpha_(l \
 
 关于对合定理，我们有一些评论。首先，我们看到经典通信不能提高量子容量，因为相干信息是凸的。即使没有经典通信，我们也可以得到量子容量的相同上界。其次，对于量子通信，考虑等距编码器是足够的——也就是说，没有必要在编码器中利用一般的噪声CPTP映射。从直觉上讲，这是有道理的，因为如果噪声编码能在无噪声的量子数据传输中有帮助，那似乎很奇怪。我们在（24.78）中的增强态以及随后的发展显示了这一点（再次因为相干信息是凸的）。
 
-We can significantly strengthen the statement of the quantum capacity theorem for the class of #idxterm("可降解信道")degradable quantum channels because the following equality holds for them:
+对于 #idxterm("可降解信道")可降解量子信道这一类信道，我们可以显著加强量子容量定理的表述，因为它们满足以下等式：
 #eqn("24.84",[$ Q \( cal(N)^(⊗ n) \) = n Q \( cal(N) \) . $])
- This inequality follows from the additivity of coherent information for degradable channels (定理 13.5.1). Also, the task of optimizing the coherent information for these channels is straightforward because it is a concave function of the input density operator (定理 13.5.2) and the set of density operators is convex.
+ 这一不等式由可降解信道的相干信息可加性（定理 13.5.1）得出。此外，对这些信道优化相干信息也很直接，因为它是输入密度算子的凹函数（定理 13.5.2），而密度算子集合是凸的。
 
 
 
@@ -315,7 +313,7 @@ We can significantly strengthen the statement of the quantum capacity theorem fo
 
 
 
-We now describe a well-known class of quantum #idxterm("稳定器码") error-correcting codes known as the stabilizer codes, and we prove that a randomly chosen stabilizer code achieves a quantum communication rate known as the hashing bound of a Pauli channel (the hashing bound is equal to the coherent information of a Pauli channel when sending one share of a Bell state through it). The proof of this theorem is different from our proof above that the coherent information rate is achievable, and we consider it instructive to see this other approach for the special case of stabilizer codes used for protecting quantum information sent over many independent instances of a Pauli channel. Before delving into the proof, we first briefly introduce the simple repetition code and the more general stabilizer quantum codes.
+现在我们描述一类著名的量子 #idxterm("稳定器码")纠错码——稳定子码，并证明随机选取的稳定子码可以达到一个称为泡利信道哈希界的量子通信速率（当一个贝尔态的一份通过该信道发送时，哈希界等于该泡利信道的相干信息）。这个定理的证明与我们在上面证明相干信息速率可达的证明不同；对于稳定子码用于保护通过许多独立泡利信道实例发送的量子信息这一特殊情形，我们认为看到这种另类方法很有启发。在深入证明之前，我们先简要介绍简单的重复码以及更一般的稳定子量子码。
 
 
 
@@ -341,7 +339,7 @@ We now describe a well-known class of quantum #idxterm("稳定器码") error-cor
 
 
 
-==== 24.6.2　Stabilizer Codes
+==== 24.6.2　稳定子码
 
 
 
@@ -588,7 +586,7 @@ We now describe a well-known class of quantum #idxterm("稳定器码") error-cor
  我们关注该信道输入和输出为量子比特的情况。去极化信道是一个不可退化量子信道的例子。#footnote[Smith 和 Smolin（2007）给出了判断信道是否可退化的明确条件。] 因此，我们可能会预期它在量子容量方面表现出一些奇怪的行为。事实上，已知当信道变得非常嘈杂时，其相干信息严格地是超加性的：
 #eqn("24.153",[$ 5 Q \( cal(N)^(upright("D")) \) < Q \( \( cal(N)^(upright("D")) \)^(⊗ 5) \) . $])
  我们如何证明这一结果是正确的呢？首先，我们可以计算该信道在一次信道使用下的相干信息。可以 证明最大纠缠态 $Phi_(A A')$ 对于所有相干信息非负的值最大化了信道相干信息 $Q \( cal(N)^(upright("D")) \)$。要看出这一点，可以考虑到去极化信道是单位协变的，因此对于任意单位算符 $U$ 和任意量子比特输入密度算符 $rho$，都有 $cal(N)^(upright("D")) \( U rho U^dagger \) = U cal(N)^(upright("D")) \( rho \) U^dagger$。因此，为了优化 $cal(N)^(upright("D"))$ 的相干信息，仅需考虑形式为 $sqrt(mu) \| 00 chevron.r_(A A') + sqrt(1 - mu) \| 11 chevron.r_(A A')$ 的态，其中 $mu ∈ [0 \, 1]$。对所有此类态进行数值优化得到图 24.3 的图示，显示最大纠缠态（$mu = 1 \/ 2$）对于所有相干信息非负的去极化参数值 $p$ 是最优的，而对于其它值，具有 $mu = 0$ 的积态是最优的。
-#fig("24.3", [该图绘制了去极化信道的最大相干信息（虚线）与去极化参数$p ∈ [0 \, 1]$的关系。它还绘制了优化相干信息取值的状态的值$mu ∈ [0 \, 1]$（实线）与去极化参数$p$的关系，考虑形式为$sqrt(mu) \| 00 chevron.r_(A A') + sqrt(1 - mu) \| 11 chevron.r_(A A')$的状态。图中表明，对于所有相干信息大于零的值，最大值在$mu = 1 \/ 2$（最大纠缠态）处取得，其他情况下则为$mu = 0$。])[#image("/figures/F12438.png", width: 80%)]
+#fig("24.3", [该图绘制了去极化信道的最大相干信息（虚线）与去极化参数$p ∈ [0 \, 1]$的关系。它还绘制了优化相干信息取值的状态的值$mu ∈ [0 \, 1]$（实线）与去极化参数$p$的关系，考虑形式为$sqrt(mu) \| 00 chevron.r_(A A') + sqrt(1 - mu) \| 11 chevron.r_(A A')$的状态。图中表明，对于所有相干信息大于零的值，最大值在$mu = 1 \/ 2$（最大纠缠态）处取得，其他情况下则为$mu = 0$。])[#image("/figures/F12438.svg", width: 80%)]
  因此，我们可以按如下方式计算相干信息：
 #eqn("24.154",[$ Q \( cal(N)^(upright("D")) \) = H \( B \)_Phi - H \( A B \)_(cal(N)^(upright("D")) \( Phi \)) = 1 - H \( A B \)_(cal(N)^(upright("D")) \( Phi \)) \, $])
  其中 $H \( B \)_Phi = 1$ 是因为在输入到信道的是最大纠缠态的一个部分时，Bob 系统上的输出状态是最大混合态。为了计算 $H \( A B \)_(cal(N)^(upright("D")) \( Phi \))$，注意 $A B$ 上的状态是 
@@ -612,7 +610,7 @@ arrow.r 1 / sqrt(2) (\| 000000 chevron.r_(A A_1 A_2 A_3 A_4 A_5) + \| 111111 che
 ，并计算以下关于将系统$A_1 dots.h.c A_5$通过信道后的状态所得的相干信息：
 #eqn("24.161",[$ 1 / 5 I \( A chevron.r B_1 B_2 B_3 B_4 B_5 \) . $])
 （我们将上述相干信息按五进行归一化，以便公平比较实现该速率的编码和实现（24.159）中速率的编码。）我们知道，通过将量子容量定理的直接部分应用于信道$\( cal(N)^(upright("D")) \)^(⊗ 5)$，可以实现（24.161）中的速率，从操作上看，这一策略相当于将随机量子码与五量子比特重复码进行级联。值得注意的结果是，当信道变得非常嘈杂时，这种级联策略可以超过单次拷贝相干信息。 图 24.4 表明，即使单拷贝相干信息在（24.159）中消失，串联策略仍具有正的相干信息。这证明了相干信息的超加性。
-#fig("24.4", [图中绘制了（24.159）（两图底部曲线）和（24.161）（两图中顶部曲线）中相干信息与去极化噪声参数$p$的关系。左图为线性刻度，右图为对数尺度。左图的显著特征是，当信道无噪声时，上曲线的量子数据率为1，下曲线的量子数据率为1/5（后者速率适用于五量子比重复码）。当$p$接近0.25时，两种数据率都会变小，但右图显示，即使随机编码策略的速率为零，重复码串接策略仍能获得正的相干信息。这是一个通道的示例，对于 相干信息可以是超加性的。])[#image("/figures/F12439.png", width: 90%)]
+#fig("24.4", [图中绘制了（24.159）（两图底部曲线）和（24.161）（两图中顶部曲线）中相干信息与去极化噪声参数$p$的关系。左图为线性刻度，右图为对数尺度。左图的显著特征是，当信道无噪声时，上曲线的量子数据率为1，下曲线的量子数据率为1/5（后者速率适用于五量子比重复码）。当$p$接近0.25时，两种数据率都会变小，但右图显示，即使随机编码策略的速率为零，重复码串接策略仍能获得正的相干信息。这是一个通道的示例，对于 相干信息可以是超加性的。])[#image("/figures/F12439.svg", width: 90%)]
 
 
 为什么会出现这种现象？最简单（尽管可能并不完全令人满意）的解释是，它源于一种被称为_简并_的现象。考虑一个用重复码编码的量子比特$alpha \| 0 chevron.r + beta \| 1 chevron.r$：
@@ -629,7 +627,7 @@ arrow.r 1 / sqrt(2) (\| 000000 chevron.r_(A A_1 A_2 A_3 A_4 A_5) + \| 111111 che
 
 
 
-Perhaps the#idxterm("超激活") most startling result in quantum communication is a phenomenon known as #emph("superactivation"). Suppose that Alice is connected to Bob by a quantum channel $cal(N)_1$ with zero capacity for transmitting quantum data. Also, suppose that there is some other zero quantum capacity channel $cal(N)_2$ connecting them. Intuitively, we would expect that Alice should not be able to transmit quantum data reliably over the tensor-product channel $cal(N)_1 ⊗ cal(N)_2$. That is, using these channels in parallel seems like it should not give any advantage over using the individual channels alone if they are both individually useless for quantum data transmission (this is the intuition that we have whenever a capacity formula is additive). But two examples of zero-capacity channels are
+也许量子通信中 #idxterm("超激活")最令人吃惊的结果是一种称为#emph("超激活")（superactivation）的现象。假设 Alice 通过一个传输量子数据容量为零的量子信道 $cal(N)_1$ 与 Bob 相连。再假设还有另一个连接他们的零量子容量信道 $cal(N)_2$。直观上，我们会期望 Alice 不能通过张量积信道 $cal(N)_1 ⊗ cal(N)_2$ 可靠地传输量子数据。也就是说，如果这两个信道各自对量子数据传输都无用，并行使用它们似乎不应比单独使用任一信道更有优势（这正是每当容量公式可加时我们所持有的直觉）。但有两个零容量信道的例子
 
 已知它们可以彼此_超级激活_，使得联合通道具有非零的量子容量。这如何可能？
 

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 超越媒介边界（第一卷）：多模态媒介间的跨媒介关系
 // Lars Elleström 编，坟头草 译
 #import "template.typ": *

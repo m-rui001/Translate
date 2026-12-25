@@ -118,7 +118,7 @@
 
 #eqn("3.19")[$ (partial u)/(partial x) + 1/c_0 (partial u)/(partial t) = beta/c_0^2 u (partial u)/(partial t), quad u = f(t - x/c_0 + beta x u/c_0^2). $]
 
-为估计这些近似引入的误差，把式（3.19）的第二式写成 $hat(u) = f(hat(t))$ 的形式，注意 $hat(t) = t - x/c_0 + beta x u/c_0^2$ 是式（3.14）中精确宗量的近似。对精确解（3.14）的宗量先作二项式展开，再作泰勒级数展开，对理想气体得到 $u = f(hat(t)) - (beta^2 x/c_0^3) f'(hat(t)) f(hat(t)) + dots.c$，其中 $f' = dif f / dif hat(t)$。对于空气中的平面波（$beta = 1.2$），源条件为 $f(t) = u_0 sin omega t$，在激波形成点处的相对误差 $|hat(u) - u|/u_0$ 正比于 $u_0$，当 $u_0/c_0 = 10^(-2)$（相对 20 $mu$ Pa 为 154 dB）时小于 0.5%。在这一阶近似下——即略去相对量级为 $(u_0/c_0)^2$ 的项——对任意流体，用 $tilde(beta)$ 的未扰动值 $beta = 1 + B/2A$ 来代替它是自洽的。
+为估计这些近似引入的误差，把式（3.19）的第二式写成 $hat(u) = f(hat(t))$ 的形式，注意 $hat(t) = t - x/c_0 + beta x u/c_0^2$ 是式（3.14）中精确宗量的近似。对精确解（3.14）的宗量先作二项式展开，再作泰勒级数展开，对理想气体得到 $u = f(hat(t)) - (beta^2 x/c_0^3) f'(hat(t)) f(hat(t)) + dots.c$，其中 $f' = dif f / dif hat(t)$。对于空气中的平面波（$beta = 1.2$），源条件为 $f(t) = u_0 sin omega t$，在激波形成点处的相对误差 $frac(|hat(u) - u|, u_0)$ 正比于 $u_0$，当 $u_0/c_0 = 10^(-2)$（相对 20 $mu$ Pa 为 154 dB）时小于 0.5%。在这一阶近似下——即略去相对量级为 $(u_0/c_0)^2$ 的项——对任意流体，用 $tilde(beta)$ 的未扰动值 $beta = 1 + B/2A$ 来代替它是自洽的。
 
 === 3.3.2 非平面波
 
@@ -168,7 +168,7 @@ $ bold(u) = bold(u)_("ac") + bold(u)_("vor") + bold(u)_("ent") $ #eqn("3.27")[$ 
 
 这些线性化模式在当前讨论中的意义在于：在弱热黏性极限 $eta l t.l t 1$（假定 $P r$ 为一阶量级）下，非声学模式由扩散方程支配，其长度尺度为 $eta^(1/2)$ 乘以声波波长的量级。具体而言，可以证明，在声波入射的边界附近，式（3.27）右端各项的大小之间的关系为
 
-#eqn("3.28")[$ cases( |bold(u)_("vor")| / |bold(u)_("ac")|  tilde.op  e^(-x/l_("vor")), |bold(u)_("ent")| / |bold(u)_("ac")|  tilde.op  [(gamma - 1)/P r^(1/2)] eta^(1/2) e^(-x/l_("ent")) ) $]
+#eqn("3.28")[$ cases( frac(|bold(u)_("vor")|, |bold(u)_("ac")|) tilde.op e^(-x/l_("vor")), frac(|bold(u)_("ent")|, |bold(u)_("ac")|) tilde.op [(gamma - 1)/P r^(1/2)] eta^(1/2) e^(-x/l_("ent")) ) $]
 
 其中 $x$ 表示到边界的距离，边界层厚度 $l_("vor")$ 和 $l_("ent")$ 定义为
 
@@ -196,7 +196,7 @@ $ (bold(u) dot nabla) bold(u) = 1/2 nabla u^2 - bold(u) times nabla times bold(u
 
 #eqn("3.31")[$ rho_0 (partial bold(u))/(partial t) + nabla p = (mu_B + 4/3 mu) nabla^2 bold(u) - 1/2 rho_0 nabla u^2 - rho' (partial bold(u))/(partial t) + (mu_B + 1/3 mu) nabla times nabla times bold(u) + rho_0 bold(u) times nabla times bold(u) $]
 
-现在考虑右端的第四项和第五项。用线性理论近似这两项中的涡量场#footnote[对于声流计算，这样做并不成立——见式（3.32）之后的评注。]，由式（3.27）可得 $nabla times bold(u) arrow nabla times bold(u)_("vor")$。于是式（3.28）的第一式表明，式（3.31）右端的第四项和第五项随离开边界呈指数衰减，最终与相应的第一项和第二项相比变得很小，而后两者由声学模式的贡献主导。为确定这发生在何处，令 $l_("vor")$ 和 $k^(-1)$ 分别表征涡量模式和声学模式的长度尺度，且 $k l_("vor") l t.l t 1$，并定义 $E = e^(-x/l_("vor"))$。考虑到式（3.28）和（3.29），可以发现第四项相对于第一项的大小为 $|nabla times nabla times bold(u)_("vor")| / |nabla^2 bold(u)_("ac")| tilde E/eta$，第五项相对于第二项的大小为 $|bold(u)_("ac") times nabla times bold(u)_("vor")| / |nabla u_("ac")^2| tilde E/eta^(1/2)$。因此，当 $E/eta l t.l t 1$ 时，第四项和第五项均可舍弃——例如，当 $eta tilde 10^(-6)$ 时，$x/l_("vor") g t 20$ 即满足条件。以下我们假定 $E/eta l t.l t 1$，这使我们能把式（3.31）写成
+现在考虑右端的第四项和第五项。用线性理论近似这两项中的涡量场#footnote[对于声流计算，这样做并不成立——见式（3.32）之后的评注。]，由式（3.27）可得 $nabla times bold(u) arrow nabla times bold(u)_("vor")$。于是式（3.28）的第一式表明，式（3.31）右端的第四项和第五项随离开边界呈指数衰减，最终与相应的第一项和第二项相比变得很小，而后两者由声学模式的贡献主导。为确定这发生在何处，令 $l_("vor")$ 和 $k^(-1)$ 分别表征涡量模式和声学模式的长度尺度，且 $k l_("vor") l t.l t 1$，并定义 $E = e^(-x/l_("vor"))$。考虑到式（3.28）和（3.29），可以发现第四项相对于第一项的大小为 $frac(|nabla times nabla times bold(u)_("vor")|, |nabla^2 bold(u)_("ac")|) tilde E/eta$，第五项相对于第二项的大小为 $frac(|bold(u)_("ac") times nabla times bold(u)_("vor")|, |nabla u_("ac")^2|) tilde E/eta^(1/2)$。因此，当 $E/eta l t.l t 1$ 时，第四项和第五项均可舍弃——例如，当 $eta tilde 10^(-6)$ 时，$x/l_("vor") g t 20$ 即满足条件。以下我们假定 $E/eta l t.l t 1$，这使我们能把式（3.31）写成
 
 #eqn("3.32")[$ rho_0 (partial bold(u))/(partial t) + nabla p = (mu_B + 4/3 mu) nabla^2 bold(u) - 1/2 rho_0 nabla u^2 - rho' (partial bold(u))/(partial t) $]
 

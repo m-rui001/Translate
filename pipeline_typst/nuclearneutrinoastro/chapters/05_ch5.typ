@@ -532,7 +532,7 @@ $tr(tilde(T) tilde(T)^ast) = r^2$
 
 在复数情形下，合并所有 $r^2$ 的因子后，得到 $(r^2)^(p(gamma+q)+eta-1/2)$。于是，式（5.69）中的积分化为：
 
-#eqn("5.74")[$ integral_(tilde(X)) |det(tilde(X) tilde(X)^ast)|^gamma [tr(tilde(X) tilde(X))]^eta \ &quad times exp(-a (tr(tilde(X) tilde(X)^ast))^delta - b (tr(tilde(X) tilde(X)^ast))^(-rho)) upright(d) tilde(X) \ &= (2 tilde(Gamma)_p(gamma+q))/(Gamma(p(gamma+q))) integral_r (r^2)^(p(gamma+q)+eta-1/2) exp(-a (r^2)^delta - b (r^2)^(-rho)) upright(d)r \ &= (tilde(Gamma)_p(gamma+q))/(Gamma(p(gamma+q))) integral_(u=0)^infinity u^(p(gamma+q)+eta-1) exp(-a u^delta - b u^(-rho)) upright(d)u. $]
+#eqn("5.74")[$ & integral_(tilde(X)) |det(tilde(X) tilde(X)^ast)|^gamma [tr(tilde(X) tilde(X))]^eta \ &quad times exp(-a (tr(tilde(X) tilde(X)^ast))^delta - b (tr(tilde(X) tilde(X)^ast))^(-rho)) upright(d) tilde(X) \ &= (2 tilde(Gamma)_p(gamma+q))/(Gamma(p(gamma+q))) integral_r (r^2)^(p(gamma+q)+eta-1/2) exp(-a (r^2)^delta - b (r^2)^(-rho)) upright(d)r \ &= (tilde(Gamma)_p(gamma+q))/(Gamma(p(gamma+q))) integral_(u=0)^infinity u^(p(gamma+q)+eta-1) exp(-a u^delta - b u^(-rho)) upright(d)u. $]
 
 这是复数情形下该积分的最一般形式。关于 $u$ 的积分可使用 5.1–5.3 节中的方法求解。
 
@@ -653,7 +653,7 @@ $f_1(tilde(X)_1) = (1)/(tilde(Gamma)_p(alpha)) |det(tilde(X)_1)|^gamma |det(I-ti
 
 并令其他情况下 $f_1(tilde(X)_1) = 0$，且令 $f_2(tilde(X)_2) = f(tilde(X)_2)$，其中 $f$ 是任意函数。于是，
 
-#eqn("5.92")[$ g(tilde(U)) = (1)/(tilde(Gamma)_p(alpha)) integral_(tilde(V)) |det(tilde(V))|^(-p) |det(tilde(V)^(-1/2) tilde(U) tilde(V)^(-1/2))|^gamma \ &quad times |det(I - tilde(V)^(-1/2) tilde(U) tilde(V)^(-1/2))|^(alpha-p) f(tilde(V)) upright(d)tilde(V) $]
+#eqn("5.92")[$ & g(tilde(U)) = (1)/(tilde(Gamma)_p(alpha)) integral_(tilde(V)) |det(tilde(V))|^(-p) |det(tilde(V)^(-1/2) tilde(U) tilde(V)^(-1/2))|^gamma \ &quad times |det(I - tilde(V)^(-1/2) tilde(U) tilde(V)^(-1/2))|^(alpha-p) f(tilde(V)) upright(d)tilde(V) $]
 
 #eqn("5.93")[$ = (|det(tilde(U))|^gamma)/(tilde(Gamma)_p(alpha)) integral_(tilde(V)-tilde(U)>O) |det(tilde(V))|^(-gamma-alpha) |det(tilde(V)-tilde(U))|^(alpha-p) f(tilde(V)) upright(d)tilde(V) $]
 

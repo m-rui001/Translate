@@ -15,7 +15,7 @@
   line((0, 0), (w, 0), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
   line((0, 0), (0, h), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
   content((w - 0.15, -0.42), text(size: 9pt, {xlab}))
-  content((-0.42, h - 0.15), text(size: 9pt, {ylab}))
+  content((-0.12, h - 0.15), anchor: "east", text(size: 9pt, {ylab}))
   content((-0.28, -0.38), text(size: 8pt, {$0$}))
 }
 
@@ -31,6 +31,89 @@
   line((0.25, y2(0.25)), (8.0, y2(8.0)), stroke: 1.1pt + c2)
   content((7.9, y1(7.9) + 0.45), text(size: 8.6pt, fill: c1, {l1}))
   content((7.9, y2(7.9) + 0.45), text(size: 8.6pt, fill: c2, {l2}))
+})
+
+// 图 5.23：互动的例子（后动者获益超过先动者）
+// 横轴 A、纵轴 a，范围 0–2；实线为最佳反应函数，虚线为无差异曲线。
+#let plot523() = canvas({
+  import draw: *
+  let ox = 0.95
+  let oy = 1.72
+  let S = 5.8
+  let u = S / 2
+  let purple = rgb("#9b3d92")
+  let p(A, a) = (ox + A * u, oy + a * u)
+
+  // 网格
+  for i in range(0, 21) {
+    let v = i / 10
+    line(p(v, 0), p(v, 2), stroke: 0.25pt + luma(236))
+    line(p(0, v), p(2, v), stroke: 0.25pt + luma(236))
+  }
+
+  // 坐标轴与刻度（0、1、2）
+  line(p(0, 0), (ox + S + 0.24, oy), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
+  line(p(0, 0), (ox, oy + S + 0.24), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink)))
+  for v in (0, 1, 2) {
+    line((ox + v * u, oy), (ox + v * u, oy - 0.1), stroke: 0.7pt + ink)
+    line((ox, oy + v * u), (ox - 0.1, oy + v * u), stroke: 0.7pt + ink)
+    content((ox + v * u, oy - 0.33), text(size: 8pt, str(v)))
+    content((ox - 0.25, oy + v * u), text(size: 8pt, str(v)))
+  }
+  content((ox + S + 0.42, oy), text(size: 9pt, {$A$}))
+  content((ox - 0.02, oy + S + 0.42), text(size: 9pt, {$a$}))
+
+  // Upper 的无差异曲线：U = 1 + 2A + a + aA − 1.5A²
+  let upper-a(U, A) = (U - 1 - 2 * A + 1.5 * A * A) / (1 + A)
+  for (U, A0) in ((3.5, 0.132), (3.595, 0.158)) {
+    let pts = ()
+    for k in range(0, 81) {
+      let A = A0 + (2 - A0) * k / 80
+      pts.push(p(A, upper-a(U, A)))
+    }
+    line(..pts, stroke: (paint: orange, thickness: 0.8pt, dash: "dashed"))
+  }
+
+  // Lower 的无差异曲线（与 Upper 对称）：u = 1 + 2a + A + aA − 1.5a²
+  let lower-A(u0, a) = (u0 - 1 - 2 * a + 1.5 * a * a) / (1 + a)
+  for (u0, a0) in ((3.5, 0.132), (4.085, 0.306)) {
+    let pts = ()
+    for k in range(0, 81) {
+      let a = a0 + (2 - a0) * k / 80
+      pts.push(p(lower-A(u0, a), a))
+    }
+    line(..pts, stroke: (paint: blue, thickness: 0.8pt, dash: "dashed"))
+  }
+
+  // 最佳反应函数：a*(A) = 2/3 + A/3，A*(a) = 2/3 + a/3
+  line(p(0, 2 / 3), p(2, 4 / 3), stroke: 1.15pt + blue)
+  line(p(2 / 3, 0), p(4 / 3, 2), stroke: 1.15pt + orange)
+
+  // 纳什均衡 N 与先动者解 (A^F, a^F)
+  let AF = 1.285
+  let aF = 2 / 3 + AF / 3
+  circle(p(1, 1), radius: 0.075, fill: green, stroke: none)
+  circle(p(AF, aF), radius: 0.075, fill: purple, stroke: none)
+
+  // 标签（避开曲线与坐标轴）
+  content(p(1.35, 2.23), text(size: 8.6pt, fill: orange, {$A^*(a)$}))
+  content(p(1.72, 1.61), text(size: 8.6pt, fill: blue, {$a^*(A)$}))
+  content(p(1.13, 0.80), text(size: 8.4pt, fill: green, {$N$}))
+  content(p(1.72, 0.70), text(size: 8.2pt, fill: purple, {$(A^F, a^F)$}))
+
+  // 图例：颜色区分玩家，实线/虚线区分最佳反应与无差异曲线
+  let ly1 = 0.86
+  let ly2 = 0.46
+  let lx1 = 0.95
+  let lx2 = 4.10
+  line((lx1, ly1), (lx1 + 0.42, ly1), stroke: 1.15pt + blue)
+  content((lx1 + 0.5, ly1), anchor: "west", text(size: 7.2pt, fill: ink)[Lower 最佳反应])
+  line((lx1, ly2), (lx1 + 0.42, ly2), stroke: (paint: blue, thickness: 0.8pt, dash: "dashed"))
+  content((lx1 + 0.5, ly2), anchor: "west", text(size: 7.2pt, fill: ink)[Lower 无差异曲线])
+  line((lx2, ly1), (lx2 + 0.42, ly1), stroke: 1.15pt + orange)
+  content((lx2 + 0.5, ly1), anchor: "west", text(size: 7.2pt, fill: ink)[Upper 最佳反应])
+  line((lx2, ly2), (lx2 + 0.42, ly2), stroke: (paint: orange, thickness: 0.8pt, dash: "dashed"))
+  content((lx2 + 0.5, ly2), anchor: "west", text(size: 7.2pt, fill: ink)[Upper 无差异曲线])
 })
 
 // 一条下降、一条上升（市场/最佳反应）
@@ -71,7 +154,7 @@
   line((x0, 0), (x0, y0), stroke: (paint: gray, thickness: 0.45pt, dash: "dashed"))
   line((0, y0), (x0, y0), stroke: (paint: gray, thickness: 0.45pt, dash: "dashed"))
   content((6.35, 1.1), text(size: 8.4pt, fill: orange, {[预算约束]}))
-  content((5.2, 6.4), text(size: 8.4pt, fill: blue, {[无差异曲线]}))
+  content((1.6, 5.9), text(size: 8.4pt, fill: blue, {[无差异曲线]}))
   if labels.len() > 0 {
     content((3.7, 2.25), text(size: 8.4pt, fill: red, {labels.at(0)}))
   }

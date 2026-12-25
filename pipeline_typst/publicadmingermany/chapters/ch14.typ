@@ -163,7 +163,7 @@
 #tab-block(14.3, [联邦、州与地方政府之间的税收收入分配], [
   #set text(size: 8.4pt)
   #block(breakable: false)[
-  #grid(columns: (1fr, auto, auto, auto, auto), column-gutter: 0.6em, row-gutter: 0.35em, align: (left, right, right, right, right),
+  #grid(columns: (auto, auto, 1fr, 1fr, 1fr), column-gutter: 0.5em, row-gutter: 0.35em, align: (left, right, right, right, right),
     [税收], [2018 年收入（十亿欧元）], [联邦], [各州], [地方政府],
     [工资税与核定所得税], [268.6], [42.5%], [42.5%], [15%],
     [企业所得税、资本利得税], [33.4], [50%], [50%], [–],

@@ -1,0 +1,41 @@
+// ch06_27：带颜色（青绿 #6BD2C6）、线宽与自定义轴标签的每日事件数折线图
+// 原图 829×632 px；以下全部为手写 CeTZ 矢量绘制（像素坐标 P 换算，y 轴向下）。
+#import "/figures/la_plot.typ": *
+#let W = 829
+#let H = 632
+#let u = 13.3cm / W          // 与原书 78% 版心宽度一致
+#let P(x, y) = (x * u, -y * u)
+#set page(width: W * u, height: H * u, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, fill: INK)
+#context canvas({
+  draw.rect((0, 0), (W * u, -H * u), fill: white, stroke: none)
+  R(P, 6, 7, 14, 134, fill: rgb("#F0F3F5"), stroke: none)
+  L(P, 192, 217, 821, 217, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 254, 821, 254, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 291, 821, 291, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 327, 821, 327, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 364, 821, 364, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 400, 821, 400, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 437, 821, 437, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 473, 821, 473, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 510, 821, 510, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 192, 546, 821, 546, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 196, 213, 196, 574, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 292, 213, 292, 574, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 387, 213, 387, 574, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 483, 213, 483, 574, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 566, 213, 566, 574, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 650, 213, 650, 574, stroke: 1pt + rgb("#EBEBEB"))
+  L(P, 745, 213, 745, 574, stroke: 1pt + rgb("#EBEBEB"))
+  POLY(P, ((218.5, 539.6), (230.5, 506.5), (242.1, 538.6), (254.1, 556.1), (266.2, 389.2), (284.2, 455.4), (302.3, 391.7), (314.3, 342.0), (332.4, 503.5), (350.0, 519.5), (362.0, 528.6), (374.0, 490.4), (392.1, 412.7), (410.2, 455.4), (422.2, 377.6), (434.3, 469.4), (446.3, 485.9), (457.8, 502.0), (469.9, 408.7), (481.9, 378.1), (494.0, 419.3), (506.0, 467.9), (518.0, 388.2), (530.1, 369.6), (542.1, 360.6), (553.7, 302.4), (565.7, 402.2), (577.7, 319.0), (589.8, 368.1), (601.8, 355.1), (613.9, 414.2), (625.9, 358.1), (638.0, 233.7), (650.0, 295.4), (662.0, 440.8), (673.6, 454.3), (685.6, 439.3), (703.7, 551.6), (721.8, 462.4), (733.8, 522.5), (745.8, 546.1), (757.9, 521.5), (769.4, 563.6), (781.5, 540.1), (793.5, 560.6),), fill: none, stroke: 5.2pt + rgb("#6BD2C6"), close: false)
+  T(P, 181, 217, "5000", size: 8.64pt, anchor: "east")
+  T(P, 181, 291, "4000", size: 8.64pt, anchor: "east")
+  T(P, 181, 364, "3000", size: 8.64pt, anchor: "east")
+  T(P, 181, 437, "2000", size: 8.64pt, anchor: "east")
+  T(P, 181, 510, "1000", size: 8.64pt, anchor: "east")
+  T(P, 129, 385, "事件数", size: 10.92pt, rot: -90deg)
+  T(P, 292, 591, "Sep 15", size: 8.64pt)
+  T(P, 481, 591, "Oct 01", size: 8.64pt)
+  T(P, 650, 591, "Oct 15", size: 8.64pt)
+  T(P, 502, 609, "日期", size: 10.92pt)
+})

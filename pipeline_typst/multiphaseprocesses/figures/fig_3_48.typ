@@ -108,7 +108,7 @@
   // 速率方程：r_p = ((λ⁺−λ⁻) c_cat,𝒱) / (c 𝒮)
   draw.content(
     P(330, 138),
-    text(size: 11.7pt, fill: c-ink)[$r_p = ((lambda^+ - lambda^-) c_("cat",cal(V)))/(c cal(S))$],
+    text(size: 11.7pt, fill: c-ink)[$r_p = ((lambda^+ - lambda^-) c_("催化剂",cal(V)))/(c cal(S))$],
     anchor: "center",
   )
 
@@ -117,8 +117,8 @@
   // ===================================================================
   panel-letter(491, 34, [b])
   // ---- 文字标签 ----
-  draw.content(P(608, 76), text(size: 10pt, fill: c-ink)[Cat], anchor: "center")
-  draw.content(P(548, 142), text(size: 10pt, fill: c-ink)[Lig], anchor: "center")
+  draw.content(P(608, 76), text(size: 10pt, fill: c-ink)[催化剂], anchor: "center")
+  draw.content(P(548, 142), text(size: 10pt, fill: c-ink)[配体], anchor: "center")
   draw.content(P(612, 205), text(size: 11pt, fill: c-ink)[$X_0$], anchor: "center")
   // ---- Cat → X_0 的竖直双线箭头 ----
   ln(608.5, 98, 608.5, 173)
@@ -142,15 +142,15 @@
   // ---- 右侧 5 行推导方程 ----
   let eq(body) = text(size: 10.5pt, fill: c-ink, body)
   // (1) K_cat 定义与变形
-  draw.content(P(868, 50), eq[$K_("cat") = (c_0 c_("lig"))/c_("cat") ⇔ c_("cat") = (c_0 c_("lig"))/K_("cat")$], anchor: "center")
+  draw.content(P(868, 50), eq[$K_("催化剂") = (c_0 c_("配体"))/c_("催化剂") ⇔ c_("催化剂") = (c_0 c_("配体"))/K_("催化剂")$], anchor: "center")
   // (2) 催化剂总浓度守恒
-  draw.content(P(885, 108), eq[$c_("cat","tot") = c_("cat",cal(V)) + c_("cat") = c_("cat",cal(V)) + (c_0 c_("lig"))/K_("cat")$], anchor: "center")
+  draw.content(P(885, 108), eq[$c_("催化剂","总计") = c_("催化剂",cal(V)) + c_("催化剂") = c_("催化剂",cal(V)) + (c_0 c_("配体"))/K_("催化剂")$], anchor: "center")
   // (3) 分配系数与 c_0 的关系
-  draw.content(P(873, 165), eq[$(c_0)/c_("cat",cal(V)) = (D_00)/(c cal(S)) ⇔ c_0 = (D_00)/(c cal(S)) c_("cat",cal(V))$], anchor: "center")
+  draw.content(P(873, 165), eq[$(c_0)/c_("催化剂",cal(V)) = (D_00)/(c cal(S)) ⇔ c_0 = (D_00)/(c cal(S)) c_("催化剂",cal(V))$], anchor: "center")
   // (4) c_cat,𝒱 的表达式
-  draw.content(P(837, 232), eq[$c_("cat",cal(V)) = c_("cat","tot") / ((1 + (c_("lig"))/K_("cat") (D_00)/(c cal(S))))$], anchor: "center")
+  draw.content(P(837, 232), eq[$c_("催化剂",cal(V)) = c_("催化剂","总计") / ((1 + (c_("配体"))/K_("催化剂") (D_00)/(c cal(S))))$], anchor: "center")
   // (5) 代入速率方程
-  draw.content(P(838, 317), eq[$arrow.r.double r_p = ((lambda^+ - lambda^-) c_("cat","tot"))/(c cal(S) + (D_00 c_("lig"))/K_("cat"))$], anchor: "center")
+  draw.content(P(838, 317), eq[$arrow.r.double r_p = ((lambda^+ - lambda^-) c_("催化剂","总计"))/(c cal(S) + (D_00 c_("配体"))/K_("催化剂"))$], anchor: "center")
 
   // ===================================================================
   // (c) 左下：非竞争性抑制循环
@@ -166,7 +166,7 @@
   draw.content(P(124, 428), text(size: 11pt, fill: c-ink)[$X_0$], anchor: "center")
   draw.content(P(252, 525), text(size: 11pt, fill: c-ink)[$X_j$], anchor: "center")
   draw.content(P(368, 531), text(size: 11pt, fill: c-ink)[S], anchor: "center")
-  draw.content(P(293, 489), text(size: 11pt, fill: c-ink)[Inh], anchor: "center")
+  draw.content(P(293, 489), text(size: 11pt, fill: c-ink)[抑制剂], anchor: "center")
   // ---- X_j ⇌ S 的可逆反应双线（单向鱼叉箭头）----
   // 上行线：自 X_j 右侧向右，右端带上翘的单翼箭头
   ln(264, 528, 339, 528)
@@ -182,10 +182,10 @@
   // 自 Inh 向下汇入反应线的弧线（末端直接并入上方鱼叉箭头尖端，不另加箭头）
   poly(((311, 505), (314, 514), (321, 522), (331, 526), (340, 528)))
   // ---- 说明文字与速率方程 ----
-  draw.content(P(187, 642), text(size: 10.5pt, fill: c-ink)[noncompetitive inhibition], anchor: "center")
+  draw.content(P(187, 642), text(size: 10.5pt, fill: c-ink)[非竞争性抑制], anchor: "center")
   draw.content(
     P(493, 520),
-    text(size: 11.7pt, fill: c-ink)[$r_p = ((lambda^+ - lambda^-) c_("cat","tot"))/(c cal(S) + D_(j j) c_("inh") K_("inh"))$],
+    text(size: 11.7pt, fill: c-ink)[$r_p = ((lambda^+ - lambda^-) c_("催化剂","总计"))/(c cal(S) + D_(j j) c_("抑制剂") K_("抑制剂"))$],
     anchor: "center",
   )
 })

@@ -107,8 +107,8 @@
 )
 
 // ---------- 参考文献条目 ----------
-#let ref-entry(body) = block(above: 0.28em, below: 0.28em, width: 100%)[
-  #par(first-line-indent: 0pt, hanging-indent: 1.4em, leading: 0.74em, justify: false)[#body]
+#let ref-entry(body) = block(above: 1.0em, below: 0.9em, width: 100%)[
+  #par(first-line-indent: 0pt, hanging-indent: 1.4em, leading: 0.82em, justify: false)[#body]
 ]
 
 #let refsub(title) = block(above: 0.95em, below: 0.42em)[
@@ -181,11 +181,11 @@
       #line(length: 100%, stroke: 1.0pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.05em, below: 0.5em)[
+  show heading.where(level: 2): it => block(above: 1.05em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 12.6pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.85em, below: 0.38em)[
+  show heading.where(level: 3): it => block(above: 0.85em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11pt, fill: accent2, it)
   ]

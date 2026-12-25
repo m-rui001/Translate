@@ -173,7 +173,7 @@
 
   // 9) 上图文字标注
   // 标题
-  draw.content(P(550, 52), anchor: "center", text(size: 11.5pt, fill: c-ink, "Iterative Optimization"))
+  draw.content(P(550, 52), anchor: "center", text(size: 11.5pt, fill: c-ink, "迭代优化"))
   // 左轴刻度（青蓝）
   for (s, y) in (("110", 25), ("105", 76.5), ("100", 128.5), ("95", 179.5), ("90", 231), ("85", 282.5), ("80", 334)) {
     draw.content(P(82, y), anchor: "east", text(size: 11pt, fill: c-cyan, s))
@@ -187,20 +187,20 @@
     draw.content(P(x, 347), anchor: "center", text(size: 11pt, fill: c-ink, s))
   }
   // 轴标题
-  draw.content(P(25, 180), anchor: "center", text(size: 11.5pt, fill: c-cyan, "Temperature [°C]"), angle: -90deg)
-  draw.content(P(917, 186.5), anchor: "center", text(size: 11.5pt, fill: c-red, "molar fraction of carbon monoxide"), angle: -90deg)
-  draw.content(P(469.5, 382), anchor: "center", text(size: 11.5pt, fill: c-ink, "Time [h]"))
+  draw.content(P(25, 180), anchor: "center", text(size: 11.5pt, fill: c-cyan, "温度 [°C]"), angle: -90deg)
+  draw.content(P(917, 186.5), anchor: "center", text(size: 11.5pt, fill: c-red, "一氧化碳的摩尔分数"), angle: -90deg)
+  draw.content(P(469.5, 382), anchor: "center", text(size: 11.5pt, fill: c-ink, "时间 [h]"))
 
   // ===================================================================
   // 二、原图图注（位于两图之间）
   // ===================================================================
   draw.content(
     P(14, 451), anchor: "west",
-    text(size: 11pt, weight: "bold", fill: c-black, "Figure 5.75: Experimental result: Inputs for the hydroformylation process computed by the"),
+    text(size: 11pt, weight: "bold", fill: c-black, "图5.75：实验结果：由……计算的加氢甲酰化过程输入"),
   )
   draw.content(
     P(14, 478), anchor: "west",
-    text(size: 11pt, weight: "bold", fill: c-black, "RTO scheme [68]."),
+    text(size: 11pt, weight: "bold", fill: c-black, "RTO方案 [68]。"),
   )
 
   // ===================================================================
@@ -251,16 +251,16 @@
   harrow(917.5, 618, 1, 10, 8)
 
   // 8) Process optimum / Model optimum 文字与向下箭头
-  draw.content(P(118, 603), anchor: "west", text(size: 11.5pt, fill: c-ink, "Process optimum"))
+  draw.content(P(118, 603), anchor: "west", text(size: 11.5pt, fill: c-ink, "工艺最佳值"))
   draw.line(P(182, 622), P(182, 655), stroke: arrow-stroke)
   varrow(182, 659, 1, 8, 6)
 
-  draw.content(P(100, 775), anchor: "west", text(size: 11.5pt, fill: c-ink, "Model optimum"))
+  draw.content(P(100, 775), anchor: "west", text(size: 11.5pt, fill: c-ink, "模型最优值"))
   draw.line(P(182, 794), P(182, 828), stroke: arrow-stroke)
   varrow(182, 832, 1, 8, 6)
 
   // 9) 下图文字标注
-  draw.content(P(600, 604), anchor: "center", text(size: 11.5pt, fill: c-ink, "Iterative Optimization"))
+  draw.content(P(600, 604), anchor: "center", text(size: 11.5pt, fill: c-ink, "迭代优化"))
   // y 轴刻度 72–78（右对齐于 x=74）
   for (s, y) in (("78", 572), ("77", 628), ("76", 685), ("75", 741), ("74", 798), ("73", 855), ("72", 911.5)) {
     draw.content(P(74, y), anchor: "east", text(size: 11pt, fill: c-ink, s))
@@ -270,6 +270,6 @@
     draw.content(P(x, 930), anchor: "center", text(size: 11pt, fill: c-ink, s))
   }
   // 轴标题
-  draw.content(P(27, 741), anchor: "center", text(size: 11.5pt, fill: c-ink, "Yield of Tridecanal [%]"), angle: -90deg)
-  draw.content(P(469, 963), anchor: "center", text(size: 11.5pt, fill: c-ink, "Time [h]"))
+  draw.content(P(27, 741), anchor: "center", text(size: 11.5pt, fill: c-ink, "十三醛的产率 [%]"), angle: -90deg)
+  draw.content(P(469, 963), anchor: "center", text(size: 11.5pt, fill: c-ink, "时间 [h]"))
 })

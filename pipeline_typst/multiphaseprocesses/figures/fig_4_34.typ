@@ -108,9 +108,9 @@
   draw.rect(P(411, 304), P(1362, 537), radius: 4 * u / L, stroke: dash-st, fill: none)
 
   // 区域标题（加粗）
-  at(145, 550, [Hydroformylation], size: 9pt, weight: "bold")
-  at(1245, 322, [Reductive Amination], size: 9pt, weight: "bold")
-  at(1205, 565, [Hydroaminomethylation], size: 9pt, weight: "bold")
+  at(145, 550, [加氢甲酰化], size: 9pt, weight: "bold")
+  at(1245, 322, [还原胺化], size: 9pt, weight: "bold")
+  at(1205, 565, [加氢氨基甲基化], size: 9pt, weight: "bold")
   // 取代基说明
   at(88, 594, [R: -C#sub[7]H#sub[15]], size: 9pt, weight: "bold")
 
@@ -118,22 +118,22 @@
   // 1-decene (1) 白色圆角框与结构（R–CH₂–CH=CH₂）
   // ===================================================================
   draw.rect(P(98, 372), P(244, 530), radius: 10 * u / L, fill: white, stroke: bd-st)
-  at(170, 498, text(size: 9pt, weight: "bold", [1-decene (1)]))
+  at(170, 498, text(size: 9pt, weight: "bold", [1-癸烯 (1)]))
   mol("{R}CC=C", 165, 432, fs: 10pt)
 
   // ===================================================================
   // 三个绿色产物框及其结构
   // ===================================================================
   // --- l-aldehydes (l-2)：R–(CH₂)₃–CHO ---
-  green-box(435, 371, 630, 528, [l-aldehydes], [(l-2)])
+  green-box(435, 371, 630, 528, [直链醛], [(l-2)])
   mol("{R}CCCC=O", 520, 412, fs: 10pt)
 
   // --- l-enamines (l-3)：R–(CH₂)₂–CH=CH–NEt₂ ---
-  green-box(787, 371, 995, 528, [l-enamines], [(l-3)])
+  green-box(787, 371, 995, 528, [直链烯胺], [(l-3)])
   mol("{R}CCC=C{NEt_2}", 880, 418, fs: 10pt)
 
   // --- l-amines (l-4)：R–(CH₂)₄–NEt₂ ---
-  green-box(1149, 371, 1359, 528, [l-amines], [(l-4)])
+  green-box(1149, 371, 1359, 528, [直链胺], [(l-4)])
   mol("{R}CCCC{NEt_2}", 1240, 410, fs: 10pt)
 
   // ===================================================================
@@ -158,16 +158,16 @@
   // ===================================================================
   // iso-alkenes iso-(1)：R–CH=CH–（异构体混合物，SMILES 末端为 CH₂）
   mol("{R}C=CC", 72, 92, fs: 10pt)
-  at(52, 152, [iso-alkenes], size: 9pt, weight: "bold", style: "italic")
+  at(52, 152, [异烯烃], size: 9pt, weight: "bold", style: "italic")
   at(52, 176, [iso-(1)], size: 9pt, weight: "bold", style: "italic")
 
   // alkane (5)：R–(CH₂)₃–CH₃
   mol("{R}CCC", 290, 98, fs: 10pt)
-  at(280, 160, [alkane (5)], size: 9pt, weight: "bold")
+  at(280, 160, [烷烃 (5)], size: 9pt, weight: "bold")
 
   // alcohols (6)：R–CH₂–CH(CH₃)–CH₂OH
   mol("{R}CC(C)CO", 508, 108, fs: 10pt)
-  at(522, 160, [alcohols (6)], size: 9pt, weight: "bold")
+  at(522, 160, [醇（6）], size: 9pt, weight: "bold")
 
   // 指向左上支路的三个小箭头
   sarr(110, 258, 68, 198)
@@ -185,7 +185,7 @@
   at(908, 260, [-Et#sub[2]NH], size: 9pt)
   // 结构：R–(CH₂)₂–C(CHO)=CH–(CH₂)₃–R
   mol("O=CC(CC{R})=CCCC{R}", 838, 84, fs: 10pt, rotation: 240deg)
-  at(862, 196, [aldol condensates (7)], size: 9pt, weight: "bold")
+  at(862, 196, [醛醇缩合物 (7)], size: 9pt, weight: "bold")
 
   // ===================================================================
   // 右下支路：iso-aldehydes / iso-enamines / iso-amines（方括号框）
@@ -203,7 +203,7 @@
   ln(632, 725, 620, 725)
   ln(632, 884, 620, 884)
   mol("{R}CC(C)C=O", 535, 820, fs: 10pt)
-  at(515, 856, [iso-aldehydes], size: 9pt, weight: "bold", style: "italic")
+  at(515, 856, [异醛], size: 9pt, weight: "bold", style: "italic")
   at(515, 880, [(iso-2)], size: 9pt, weight: "bold")
 
   // iso-aldehydes ⇄ iso-enamines
@@ -220,7 +220,7 @@
   ln(980, 725, 968, 725)
   ln(980, 884, 968, 884)
   mol("{R}CC(C)=C{NEt_2}", 890, 820, fs: 10pt)
-  at(872, 856, [iso-enamines], size: 9pt, weight: "bold", style: "italic")
+  at(872, 856, [异烯胺], size: 9pt, weight: "bold", style: "italic")
   at(872, 880, [(iso-3)], size: 9pt, weight: "bold")
 
   // iso-enamines → iso-amines
@@ -230,7 +230,7 @@
 
   // iso-amines (iso-4)：R–CH₂–CH(CH₃)–CH₂–NEt₂
   mol("{R}CC(C)C{NEt_2}", 1250, 824, fs: 10pt)
-  at(1240, 856, [iso-amines], size: 9pt, weight: "bold", style: "italic")
+  at(1240, 856, [异胺], size: 9pt, weight: "bold", style: "italic")
   at(1240, 880, [(iso-4)], size: 9pt, weight: "bold")
 
   // ===================================================================
@@ -239,5 +239,5 @@
   draw.rect(P(970, 15), P(1345, 225), radius: 8 * u / L, fill: white, stroke: bd-st)
   // 2,7-二磺酸钠-4,5-双(二苯膦基)-9,9-二甲基呫吨（PPh₂ / NaO₃S 用标签）
   mol("CC1(C)c2cc({NaO_3S})cc({PPh_2})c2Oc2c1cc({SO_3Na})cc2{PPh_2}", 1145, 122, fs: 10pt, zoom: 1.35, rotation: 180deg)
-  at(1160, 198, [L: SulfoXantphos], size: 9pt, weight: "bold")
+  at(1160, 198, [L：SulfoXantphos], size: 9pt, weight: "bold")
 })))

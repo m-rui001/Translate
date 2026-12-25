@@ -45,11 +45,11 @@
       ]
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.3em, below: 0.7em)[
+  show heading.where(level: 2): it => block(above: 1.3em, below: 0.8em)[
     #set par(first-line-indent: 0em, justify: false)
     #text(size: 13.5pt, fill: rgb("#1a3c6e"))[#it]
   ]
-  show heading.where(level: 3): it => block(above: 1.1em, below: 0.5em)[
+  show heading.where(level: 3): it => block(above: 1.1em, below: 0.8em)[
     #set par(first-line-indent: 0em, justify: false)
     #text(size: 11.5pt, fill: rgb("#233d5c"))[#it]
   ]

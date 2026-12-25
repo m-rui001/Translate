@@ -43,7 +43,7 @@ Vaalma 等人 \[7\] 比较了 SIB 与 LIB 的成本，以 11.5 kWh、7 kW 电池
 该研究结果见表 14.1。比较各 LIB 可见，将正极材料从 LMO 换成 NCM(622) 可使电芯材料总成本大幅降低。对于当前 SIB 的示例 NMO–sHC，其电芯材料成本相对于所研究的三种 LIB 显著增加。更具体地说，与天然或人造石墨相比，使用 sHC 时负极成本增加，这是因为其密度较低（sHC 为 1.50 g cm⁻³，石墨为 2.24 g cm⁻³），从而导致电解质成本增加。此外，由于 sHC 的能量密度较低（sHC 和石墨分别为 300 mAh g⁻¹ 和 360 mAh g⁻¹），需要更多活性材料才能达到电池的目标能量，因此负极成本也会增加。最后，sHC 的活性材料价格（15 美元 kg⁻¹）高于天然石墨（10 美元 kg⁻¹）。另一方面，对于更先进的 SIB，计算表明 ASC–PHC 和 FSC–aPHC 的成本大幅下降，原因是其所用负极材料具有更高容量（sHC 为 300 mAh g⁻¹，PHC 为 700 mAh g⁻¹，aPHC 为 900 mAh g⁻¹），尤其是尽管平均工作电位相对于硬碳提高了约 0.2 V，仍具有更高的体积能量密度。同样，所需电解质用量减少也带来了成本的大幅下降。因此，开发具有更高体积能量密度的正、负极材料非常重要，因为这同时会显著降低导电碳、粘结剂的成本，尤其是电解质的成本。
 
 #tabcap("14.1")[模型钠离子电池与锂离子电池的成本比较，假设条件为 11.5 kWh、7 kW 电池 \[7\]]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 7.6pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(

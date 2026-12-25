@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《面向长期价值的企业金融》中文译本
 //  Corporate Finance for Long-Term Value

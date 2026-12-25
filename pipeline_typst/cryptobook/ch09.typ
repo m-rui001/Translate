@@ -788,13 +788,17 @@ $c := E_(upright(M t E)) ( ( k_(upright(e)) \, k_(upright(m)) ) \, thin m )$。$
 字节的整数倍。这就意味着，在 CBC 加密的过程中，有一个完整的 $16$
 字节填充分组被添加到了消息后，且这个填充分组的最后一个字节的值是
 $15$。因此，密文看起来就像下面这样：
-$ c quad = quad underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ 0 ] quad $]), upright("IV")) #h(-1em) underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ 1 ] quad $]) #h(0em) #h(0em) #h(0em) dots.h.c quad, m thin upright("的加密")) underbrace(quad #box(stroke: black, inset: 3pt, [$ #h(0em) c [ ell - 1 ] #h(0em) $]), upright("加密标签")) #h(-1em) underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ ell ] quad $]), upright("加密填充")) $
+$ c quad = quad
+  underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ 0 ] quad $]), upright("IV")) #h(0.45em)
+  underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ 1 ] quad $]) #h(0.35em) dots.h.c, m thin upright("的加密")) #h(0.45em)
+  underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ ell - 1 ] quad $]), upright("加密标签")) #h(0.45em)
+  underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ ell ] quad $]), upright("加密填充")) $
 
 我们首先证明，对手能够学到一些关于 $m [ 0 ]$（$m$ 的第一个 $16$
 字节分组）的知识。这将打破 $cal(E)_(upright(M t E))$
 的语义安全性。攻击者用 $c [ 1 ]$ 替换 $c$
 的最后一个分组，以准备一个选择密文查询 $hat(c)$。也就是说：
-#eqn("9.9")[$ hat(c) quad := quad #box(stroke: black, inset: 3pt, [$ quad c [ 0 ] quad $]) #box(stroke: black, inset: 3pt, [$ quad c [ 1 ] quad $]) quad dots.h.c quad #box(stroke: black, inset: 3pt, [$ #h(0em) c [ ell - 1 ] #h(0em) $]) #h(-1em) underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ 1 ] quad $]), upright("加密填充？")) $]
+#eqn("9.9")[$ hat(c) quad := quad #box(stroke: black, inset: 3pt, [$ quad c [ 0 ] quad $]) #h(0.35em) #box(stroke: black, inset: 3pt, [$ quad c [ 1 ] quad $]) quad dots.h.c quad #box(stroke: black, inset: 3pt, [$ quad c [ ell - 1 ] quad $]) #h(0.45em) underbrace(#box(stroke: black, inset: 3pt, [$ quad c [ 1 ] quad $]), upright("加密填充？")) $]
 根据 CBC 解密的定义，解密 $hat(c)$ 的最后一个分组可以得到 $16$
 字节的明文分组：
 $ v := D (k_(upright(e)) \, c [ 1 ]) xor c [ ell - 1 ] = m [ 0 ] xor c [ 0 ] xor c [ ell - 1 ] $

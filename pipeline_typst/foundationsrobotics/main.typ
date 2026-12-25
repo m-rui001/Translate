@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 机器人学基础 —— 中文 Typst 书稿主文件
 #import "template.typ": *
 #import "cover.typ": cover

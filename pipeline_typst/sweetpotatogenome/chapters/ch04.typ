@@ -31,7 +31,7 @@ DNA 分子标记的演进及其按第一、二、三代平台的划分，基于�
 
 尽管甘薯研究由一个规模较小的研究者群体支撑，但所使用的分子标记的多样性涵盖了第一、二、三代标记平台内的多种方法（图 4.1 和图 4.2）。这凸显了甘薯作为全球性和经济上重要作物的重要性，以及人们对其多倍体演化、驯化及其与其他野生二倍体番薯属物种（即牵牛花类）关系的兴趣。这些研究兴趣跨越数十年，并早于分子标记技术的出现。
 
-#fig-block("4.2", "figures/fig4-2.png", [1992 至 2024 年使用各种分子标记类型对 _Ipomoea_ spp. 及其作物野生近缘种发表研究的频次（Jarret et al. 1992；Reyes and Collins 1992；Connolly et al. 1994；Zhang et al. 2000；Veasey et al. 2008；Li et al. 2010；Shirasawa et al. 2017；Wadl et al. 2018；Bararyenya et al. 2020；Yamakawa et al. 2021；Yan et al. 2022）以及标记平台所依赖的里程碑技术（Tiselius 1937；Southern 1975；Saiki et al. 1985；Ronaghi et al. 1996）], width: 93%)
+#fig-block("4.2", "figures/fig4-2.svg", [1992 至 2024 年使用各种分子标记类型对 _Ipomoea_ spp. 及其作物野生近缘种发表研究的频次（Jarret et al. 1992；Reyes and Collins 1992；Connolly et al. 1994；Zhang et al. 2000；Veasey et al. 2008；Li et al. 2010；Shirasawa et al. 2017；Wadl et al. 2018；Bararyenya et al. 2020；Yamakawa et al. 2021；Yan et al. 2022）以及标记平台所依赖的里程碑技术（Tiselius 1937；Southern 1975；Saiki et al. 1985；Ronaghi et al. 1996）], width: 93%)
 
 == 甘薯中部署的第一代分子标记平台
 
@@ -47,6 +47,7 @@ DNA 分子标记的演进及其按第一、二、三代平台的划分，基于�
 
 RAPD 标记在 1994 至 2020 年主要用于多样性研究，而 AFLP 标记在 2000 至 2014 年用于遗传多样性和连锁分析（遗传图谱构建和 QTL 分析）。因此，RAPD 和 AFLP 标记现已不再报道用于甘薯研究。另一方面，SSR 标记自 2008 年首次使用以来一直沿用至今。SSR 在遗传分析中的应用包括遗传多样性分析、系统发育分析、遗传连锁分析、标记—性状关联和基因组预测。首次鉴定和开发 SSR 位点的工作基于 EST 来源的 SSR 标记。一项旨在开发全基因组 SSR 标记的研究显示，在 181,615 条 EST 中共从 7163 条独特 EST 中鉴定出 8294 个 SSR，即占所评估 EST 的 3.9%（Wang et al. 2011）。二核苷酸重复是最主要的重复类型（41.2%），其中 AG/CT 占重复的 26.9%。其他高频重复包括 AAG/CTT、AT/TA、CCG/CGG 和 AAT/ATT，分别占 SSR 重复的 13.5%、10.6%、5.8% 和 4.5%。据此只设计了 1060 对高质量 SSR 引物。验证后，816 对引物产生可重复且强的扩增产物，分别有 195 个和 342 个 SSR 标记在 2 个和 8 个栽培甘薯无性系之间表现出多态性。来自 SSR 的中等密度标记数据限制了其在需要全基因组数据的分析中的应用。SSR 的共显性以及易用性（即简单的 PCR 检测并能在琼脂糖凝胶上分辨部分多态性）使其成为热门选择。
 
+#block(breakable: false)[
 #table-block("4.1", [使用第二代分子标记进行甘薯各种遗传分析的代表性文献], table(
   columns: (auto, 1.1fr, 1.25fr, 1.5fr),
   stroke: 0.5pt + luma(150),
@@ -61,6 +62,7 @@ RAPD 标记在 1994 至 2020 年主要用于多样性研究，而 AFLP 标记在
 #block(width: 92%, above: -0.4em, below: 0.9em)[
   #set par(first-line-indent: 0pt, leading: 0.72em)
   #text(size: 8.4pt, fill: luma(70))[注：标记平台的性能基于其在甘薯及其野生近缘种中的使用情况；每种标记类型的性能按性能指标顺序列出。]
+]
 ]
 
 === 第二代标记在甘薯与作物野生近缘种关系及遗传多样性研究中的应用

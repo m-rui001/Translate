@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 配置、分配与政策：微观经济学笔记、习题与解答
 // 原作者：Samuel Bowles, Weikai Chen

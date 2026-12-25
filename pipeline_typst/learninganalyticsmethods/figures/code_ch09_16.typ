@@ -1,0 +1,27 @@
+// 原图：code/ch09_16.png（822×778px）。R 代码/输出截图重绘为矢量文本，逐行人工录入。
+// 代码行配色沿用原图（正文 #003a4f、函数 #4658ab、字符串 #20784d、数字 #ac0000、注释 #5e5e5e）；输出行为黑色。
+#set page(width: 295.92pt, height: 280.08pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 6.20pt)
+#place(top + left, dx: 2.88pt, dy: 0.18pt)[#box[#text(font: "Courier New", fill: black, "# add mixing probabilities corresponding to profiles")]]
+#place(top + left, dx: 2.52pt, dy: 11.34pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "means")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#003a4f"), "means")#text(fill: rgb("#003a4f"), " |>")]]]
+#place(top + left, dx: 13.68pt, dy: 23.22pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "add_column")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "MixPro")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "mod")#text(fill: rgb("#5e5e5e"), "$")#text(fill: rgb("#003a4f"), "parameters")#text(fill: rgb("#5e5e5e"), "$")#text(fill: rgb("#003a4f"), "pro")#text(fill: rgb("#003a4f"), "[")#text(fill: rgb("#003a4f"), "means")#text(fill: rgb("#5e5e5e"), "$")#text(fill: rgb("#003a4f"), "Profile")#text(fill: rgb("#003a4f"), "])")]]]
+#place(top + left, dx: 2.52pt, dy: 37.98pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "means")]]]
+#place(top + left, dx: 2.16pt, dy: 55.62pt)[#box[#text(font: "Courier New", fill: black, "# A tibble: 9 x 4")]]
+#place(top + left, dx: 12.24pt, dy: 67.86pt)[#box[#text(font: "Courier New", fill: black, "Profile Variable     Mean MixPro")]]
+#place(top + left, dx: 12.60pt, dy: 79.74pt)[#box[#text(font: "Courier New", fill: black, "<fct>   <fct>       <dbl>  <dbl>")]]
+#place(top + left, dx: 2.88pt, dy: 91.62pt)[#box[#text(font: "Courier New", fill: black, "1 1       BehvEngmnt   3.70  0.290")]]
+#place(top + left, dx: 2.16pt, dy: 103.50pt)[#box[#text(font: "Courier New", fill: black, "2 1       CognEngmnt   2.29  0.290")]]
+#place(top + left, dx: 2.16pt, dy: 115.38pt)[#box[#text(font: "Courier New", fill: black, "3 1       EmotEngmnt   2.74  0.290")]]
+#place(top + left, dx: 2.16pt, dy: 127.62pt)[#box[#text(font: "Courier New", fill: black, "4 2       BehvEngmnt   4.71  0.162")]]
+#place(top + left, dx: 2.16pt, dy: 139.50pt)[#box[#text(font: "Courier New", fill: black, "5 2       CognEngmnt   3.70  0.162")]]
+#place(top + left, dx: 2.16pt, dy: 151.38pt)[#box[#text(font: "Courier New", fill: black, "6 2       EmotEngmnt   4.73  0.162")]]
+#place(top + left, dx: 2.16pt, dy: 163.62pt)[#box[#text(font: "Courier New", fill: black, "7 3       BehvEngmnt   4.26  0.548")]]
+#place(top + left, dx: 2.16pt, dy: 175.50pt)[#box[#text(font: "Courier New", fill: black, "8 3       CognEngmnt   3.02  0.548")]]
+#place(top + left, dx: 2.16pt, dy: 187.38pt)[#box[#text(font: "Courier New", fill: black, "9 3       EmotEngmnt   3.74  0.548")]]
+#place(top + left, dx: 2.88pt, dy: 210.78pt)[#box[#text(font: "Courier New", fill: black, "# plot the mixing probabilities by latent profile")]]
+#place(top + left, dx: 2.88pt, dy: 220.14pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "ggplot")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "means")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#4658ab"), "aes")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "x")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "Variable")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#003a4f"), "y")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "Mean")#text(fill: rgb("#003a4f"), ",")]]]
+#place(top + left, dx: 82.80pt, dy: 230.58pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "group")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "Profile")#text(fill: rgb("#003a4f"), ",")]]]
+#place(top + left, dx: 83.16pt, dy: 240.66pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "shape")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "Profile")#text(fill: rgb("#003a4f"), ",")]]]
+#place(top + left, dx: 83.16pt, dy: 250.02pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "color")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "Profile")#text(fill: rgb("#003a4f"), ")) +")]]]
+#place(top + left, dx: 11.88pt, dy: 259.74pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "geom_point")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#4658ab"), "aes")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "size")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "MixPro")#text(fill: rgb("#003a4f"), ")) +")]]]
+#place(top + left, dx: 11.88pt, dy: 270.18pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "geom_line")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "linewidth")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#ac0000"), "0.5")#text(fill: rgb("#003a4f"), ") +")]]]

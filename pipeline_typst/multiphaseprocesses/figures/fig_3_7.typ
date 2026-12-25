@@ -2,7 +2,7 @@
 // 图 3.7 —— 癸烷（decane）/ 丁醇（butanol）/ DMF 三元液液平衡相图
 // 原图：pipeline_typst/multiphaseprocesses/figures/fig_3_7.png（581×551 px）
 //
-// 等边三元相图：三条边刻度 0.1，灰色虚线网格；绿色闭合双节线（binodal），
+// 等边三元相图：三条边刻度 0.1，浅灰实线网格；绿色闭合双节线（binodal），
 // 两条黑色系线（tie lines）连接两相端点，灰色三角形为实验数据点。
 // 坐标沿用原图像素（左上原点，y 向下），由 P(x,y) 换算到厘米画布。
 // =====================================================================
@@ -12,7 +12,7 @@
 #let H = 551
 #let u = 14 / W // 14 cm 宽
 #set page(width: 14cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 6.06pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
 #let P(x, y) = (x * u, -y * u)
@@ -21,9 +21,9 @@
 // 配色（取自原图）
 // ---------------------------------------------------------------------
 #let c-ink   = rgb("#1A1A1A")
-#let c-grid  = rgb("#BFC1C3") // 灰色虚线网格
+#let c-grid  = rgb("#BFC1C3") // 浅灰实线网格
 #let c-green = rgb("#7DC242") // 双节线（绿色）
-#let c-mk    = rgb("#C4C5C7") // 三角形数据点填充
+#let c-mk    = rgb("#BBBDC0") // 三角形数据点填充（取自原图实测）
 #let c-white = white
 
 // ---------------------------------------------------------------------
@@ -76,25 +76,6 @@
   )
 }
 
-// 虚线：沿两点连线按 dash/gap 画短段
-#let dashed(p0, p1, col, th: 0.8pt, dash: 9, gap: 6) = {
-  let dx = p1.at(0) - p0.at(0)
-  let dy = p1.at(1) - p0.at(1)
-  let len = calc.sqrt(dx * dx + dy * dy)
-  let n = int(len / (dash + gap)) + 1
-  for i in range(n) {
-    let t0 = i * (dash + gap) / len
-    let t1 = calc.min((i * (dash + gap) + dash) / len, 1)
-    if t0 < 1 {
-      draw.line(
-        P(p0.at(0) + dx * t0, p0.at(1) + dy * t0),
-        P(p0.at(0) + dx * t1, p0.at(1) + dy * t1),
-        stroke: stroke(paint: col, thickness: th),
-      )
-    }
-  }
-}
-
 // =====================================================================
 // 开始绘制
 // =====================================================================
@@ -102,15 +83,16 @@
   // 白色底板，固定画布边界
   draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
 
-  // ---------- 灰色虚线网格（步长 0.1，三方向） ----------
+  // ---------- 浅灰实线网格（步长 0.1，三方向；原图为连续细实线） ----------
   for k in range(1, 10) {
     let f = k / 10
+    let gs = stroke(paint: c-grid, thickness: 0.8pt)
     // t = f（平行于底边）
-    dashed(tri(f, 0), tri(f, 1 - f), c-grid)
+    draw.line(P(..tri(f, 0)), P(..tri(f, 1 - f)), stroke: gs)
     // r = f（平行于左边）
-    dashed(tri(0, f), tri(1 - f, f), c-grid)
+    draw.line(P(..tri(0, f)), P(..tri(1 - f, f)), stroke: gs)
     // t + r = 1 - f（平行于右边）
-    dashed(tri(0, 1 - f), tri(1 - f, 0), c-grid)
+    draw.line(P(..tri(0, 1 - f)), P(..tri(1 - f, 0)), stroke: gs)
   }
 
   // ---------- 三角形边框 ----------
@@ -136,27 +118,27 @@
     let f = k / 5
     // 左边：decane 分数（0.0 在顶点，1.0 在左下角）
     let pl = tri(1 - f, 0)
-    draw.content(P(pl.at(0) - 22, pl.at(1) - 22), text(size: 14pt)[#vals.at(k)], anchor: "center")
+    draw.content(P(pl.at(0) - 22, pl.at(1) - 22), text(size: 8.48pt)[#vals.at(k)], anchor: "center")
     // 右边：butanol 分数（1.0 在顶点，0.0 在右下角）
     let pr = tri(1 - f, f)
-    draw.content(P(pr.at(0) + 22, pr.at(1) - 8), text(size: 14pt)[#vals.at(5 - k)], anchor: "center")
+    draw.content(P(pr.at(0) + 22, pr.at(1) - 8), text(size: 8.48pt)[#vals.at(5 - k)], anchor: "center")
     // 底边：DMF 分数（0.0 在左下，1.0 在右下）
     let pb = tri(0, f)
-    draw.content(P(pb.at(0), ly_ + 20), text(size: 14pt)[#vals.at(k)], anchor: "center")
+    draw.content(P(pb.at(0), ly_ + 20), text(size: 8.48pt)[#vals.at(k)], anchor: "center")
   }
 
   // ---------- 轴标题 ----------
   draw.content(
     P(97, 228),
-    rotate(-60deg, text(size: 14.5pt)[x#sub[decane]]),
+    rotate(-60deg, text(size: 8.79pt)[x#sub[癸烷]]),
     anchor: "center",
   )
   draw.content(
     P(466, 228),
-    rotate(60deg, text(size: 14.5pt)[x#sub[butanol]]),
+    rotate(60deg, text(size: 8.79pt)[x#sub[丁醇]]),
     anchor: "center",
   )
-  draw.content(P(283, 518), text(size: 14.5pt)[x#sub[DMF]], anchor: "center")
+  draw.content(P(283, 518), text(size: 8.79pt)[x#sub[DMF]], anchor: "center")
 
   // ---------- 绿色双节线：一条闭合包络（大环） ----------
   // 说明：上支自左端 (133,403) 经顶部 (275,325) 向右下延伸至 (498,448)；

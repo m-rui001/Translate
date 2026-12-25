@@ -1,0 +1,8 @@
+// 原图：code/ch10_28.png（864×92px）。R 代码/输出截图重绘为矢量文本，逐行人工录入。
+// 代码行配色沿用原图（正文 #003a4f、函数 #4658ab、字符串 #20784d、数字 #ac0000、注释 #5e5e5e）；输出行为黑色。
+#set page(width: 311.04pt, height: 33.12pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 6.20pt)
+#place(top + left, dx: 1.80pt, dy: 0.18pt)[#box[#text(fill: black)[#text(fill: rgb("#003a4f"), "dissimilarities_tested")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#003a4f"), "dissimEUCLID")]]]
+#place(top + left, dx: 1.80pt, dy: 9.54pt)[#box[#text(fill: black)[#text(fill: rgb("#003a4f"), "Clustered")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#4658ab"), "hclust")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#4658ab"), "as.dist")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "dissimilarities_tested")#text(fill: rgb("#003a4f"), "), ")#text(fill: rgb("#003a4f"), "method")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"ward.D2\"")#text(fill: rgb("#003a4f"), ")")]]]
+#place(top + left, dx: 1.80pt, dy: 19.26pt)[#box[#text(fill: black)[#text(fill: rgb("#003a4f"), "Clustered_range")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#4658ab"), "as.clustrange")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "Clustered")#text(fill: rgb("#003a4f"), ", ")#text(fill: rgb("#003a4f"), "diss")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "dissimilarities_tested")#text(fill: rgb("#003a4f"), ",")]]]
+#place(top + left, dx: 141.48pt, dy: 29.34pt)[#box[#text(fill: black)[#text(fill: rgb("#003a4f"), "ncluster")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#ac0000"), "10")#text(fill: rgb("#003a4f"), ")")]]]

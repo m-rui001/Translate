@@ -77,7 +77,7 @@ GDAL 驱动程序支持从在线资源读取，只需在以 `https://` 开头的
 
 #codeblock("o <- read_sf(\"data/ms.osm\", \"lines\")\np <- read_sf(\"data/ms.osm\", \"multipolygons\")\nst_bbox(c(xmin = 7.595, ymin = 51.969, \n          xmax = 7.598, ymax = 51.970), crs = 'OGC:CRS84') |>\n    st_as_sfc() |>\n    plot(axes = TRUE, lwd = 2, lty = 2, cex.axis = .5)\nplot(o[,1], lwd = 2, add = TRUE)\nplot(st_geometry(p), border = NA, col = '#88888888', add = TRUE)", size: 7.3pt)
 
-#figr("9.1", [OpenStreetMap 矢量数据], "figures/fig_9_1.png", width: 90%)
+#figr("9.1", [OpenStreetMap 矢量数据], "figures/fig_9_1.svg", width: 90%)
 
 结果如图 9.1 所示。Overpass API 为 OpenStreetMap 数据提供了更通用、更强大的查询功能。
 
@@ -129,7 +129,7 @@ GDAL 驱动程序支持从在线资源读取，只需在以 `https://` 开头的
 
 #codeblock("plot(p)\n# downsample set to 18", size: 7.3pt)
 
-#figr("9.2", [降采样后的 Sentinel-2 场景 10 m 波段], "figures/fig_9_2.png", width: 74%)
+#figr("9.2", [降采样后的 Sentinel-2 场景 10 m 波段], "figures/fig_9_2.svg", width: 74%)
 
 降采样和分块是为空间稠密图像实现的，但尚未为稠密时间序列或其他稠密维度实现。例如，`plot(p)` 的输出（图 9.2）只获取绘图设备上可见的像元，而不是每个波段中可用的 $10980 times 10980$ 个像元。采用的降采样比率为
 

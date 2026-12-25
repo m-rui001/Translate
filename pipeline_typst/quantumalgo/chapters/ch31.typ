@@ -122,10 +122,6 @@ $ |m^perp⟩=(|S⟩-a|m⟩)/sqrt(1-a^2), quad a:=⟨S|m⟩=1/sqrt(N) $
   ) $
 ]
 
-#eqn("31.14")[
-$ H = mat((1-f)(1-a^2), -(1-f)a sqrt(1-a^2); -(1-f)a sqrt(1-a^2), 1-(1-f)(1-a^2)) $
-]
-
 #eqn("31.15")[
 $ H = 1/2 I - (1-f)a sqrt(1-a^2) sigma_x + ((1-f)(1-a^2)-1/2) sigma_z . $
 ]

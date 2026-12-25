@@ -132,8 +132,8 @@
   // 1f. 绿色主流程：反应炉右壁 → 混合/换热图标 → 薄膜分离单元
   arrow(((368, 205), (405, 205)), c-green, w: 3.2, hl: 14, hw: 8)
   arrow(((443, 205), (481, 205)), c-green, w: 3.2, hl: 14, hw: 8)
-  // 1g. 橙色产品箭头：分离框右侧 → 右缘
-  arrow(((799, 205), (902, 205)), c-orange, w: 2.6, hl: 15, hw: 8)
+  // 1g. 橙色产品箭头：分离框右侧(x=782) → 右缘
+  arrow(((782, 205), (902, 205)), c-orange, w: 2.6, hl: 15, hw: 8)
 
   // -------------------------------------------------------------------
   // 2. 反应炉（圆角矩形，黄色连续相 + 蓝色催化剂液滴床）
@@ -145,8 +145,8 @@
     fill: c-yellow,
     stroke: stroke(paint: c-ink, thickness: 1.9pt),
   )
-  // 液滴床：左/右留边 ~9 px，上/下留边 ~8 px
-  droplet-bed(200, 152, 355, 256, dia: 15.5, dx: 21.5, dy: 18.5)
+  // 液滴床：原图液滴直径约 11 px，约 8 行 × 8 列（共 60+ 个），左/右留边 ~9 px
+  droplet-bed(200, 152, 355, 256, dia: 11, dx: 20.8, dy: 13.8)
 
   // -------------------------------------------------------------------
   // 3. 混合/换热图标（圆 + 内部折线“W” + 两根竖直导管）
@@ -182,11 +182,11 @@
     fill: c-yellow,
     stroke: stroke(paint: c-ink, thickness: 1.9pt),
   )
-  // 膜面上的 4 个液滴（位置取自原图）
-  droplet(494.5, 185.5, r: 7.5)
-  droplet(524.5, 184, r: 7.5)
-  droplet(509.5, 199.5, r: 7.5)
-  droplet(492.5, 207.5, r: 7.5)
+  // 膜面上的 4 个液滴（位置取自原图，直径约 11 px）
+  droplet(494.5, 185.5, r: 6)
+  droplet(524.5, 184, r: 6)
+  droplet(509.5, 199.5, r: 6)
+  droplet(492.5, 207.5, r: 6)
   // 斜向虚线：从左下到右上，表示薄膜分离界面（4 段短划）
   let (mx0, my0) = (488, 229)
   let (mx1, my1) = (564, 178)
@@ -204,9 +204,10 @@
   // -------------------------------------------------------------------
   // 5. 右侧分离/处理框（白底黑框圆角矩形 + 四行左对齐文字）
   // -------------------------------------------------------------------
+  // 原图分离框右边界在 x=782（原稿 799 过宽，会压到右侧“产品”文字）
   draw.rect(
     P(613, 138),
-    P(799, 267),
+    P(782, 267),
     radius: 13 * u,
     fill: white,
     stroke: stroke(paint: c-ink, thickness: 2.2pt),
@@ -230,9 +231,9 @@
   // 薄膜单元名（位于其下方偏左）
   draw.content(P(488, 252), text(size: 10pt, fill: c-ink)[薄膜], anchor: "center")
   draw.content(P(488, 278), text(size: 10pt, fill: c-ink)[分离], anchor: "center")
-  // 右侧产品名（两行）
-  draw.content(P(832, 157), text(size: 10pt, fill: c-ink)[产品], anchor: "center")
-  draw.content(P(832, 186), text(size: 10pt, fill: c-ink)[醛香调], anchor: "center")
+  // 右侧产品名（两行，位于分离框外右侧，原图中心 x≈820）
+  draw.content(P(820, 157), text(size: 10pt, fill: c-ink)[产品], anchor: "center")
+  draw.content(P(820, 186), text(size: 10pt, fill: c-ink)[醛香调], anchor: "center")
   // 底部橙色回流线说明
   draw.content(P(362, 328), text(size: 9.5pt, fill: c-ink)[未转化烯烃], anchor: "center")
 })

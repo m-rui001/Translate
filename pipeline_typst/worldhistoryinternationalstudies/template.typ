@@ -60,12 +60,12 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.3em, below: 0.5em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.3em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 13.8pt, fill: c-dark, it.body)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.05em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.05em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 11.4pt, fill: c-green, it.body)
   ]
@@ -104,7 +104,7 @@
 #let subsec(num, title) = heading(level: 3, numbering: none, outlined: true, bookmarked: true, [#num　#title])
 #let subsec-t(title) = heading(level: 3, numbering: none, outlined: true, bookmarked: true, title)
 
-#let byline(author) = align(center, block(above: 0.15em, below: 0.75em, width: 100%)[
+#let byline(author) = align(center, block(above: 0.15em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.66em)
   #text(size: 10.6pt, fill: luma(70), font: ("Noto Sans SC", "Times New Roman"))[#author]
 ])

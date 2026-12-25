@@ -10,7 +10,7 @@
 
 就像 1930 年代至 1940 年代的回旋加速器、电子感应加速器、微加速器、弱聚焦同步加速器（至今仍在使用）其概念和设计原理基本上没有改变一样，今天组合功能交替梯度 (AG) 偶极子的间隙轮廓、磁轭和电流线圈几何形状基本上仍然与 1950 年获得专利的一样（图 9.1）\[1\]。
 
-#fig("9.1", [用于离子和电子聚焦系统的弯曲磁极轮廓 \[1\]。假设曲率中心向左，左侧（相应右侧）轮廓散焦（相应聚焦），中间轮廓的折射率为零], "figures/fig_9_0.jpg", width: 86%)
+#fig("9.1", [用于离子和电子聚焦系统的弯曲磁极轮廓 \[1\]。假设曲率中心向左，左侧（相应右侧）轮廓散焦（相应聚焦），中间轮廓的折射率为零], "figures/fig_9_0.svg", width: 86%)
 
 #fig("9.2", [顶部：AGS 组合功能主偶极子。双曲线轮廓极是可见的，部分被励磁线圈隐藏。底部：周长 809 m 的 AGS 同步加速器，由 240 个此类偶极子组成 \[2\]], "figures/fig_9_1.jpg", width: 86%)
 
@@ -26,7 +26,7 @@
 
 #fig("9.5", [在布鲁克海文国家实验室的 RHIC 隧道中 \[2\]。 255 GeV 偏振质子束和重离子对撞机的两个环平行运行超过 3.8 公里，并在 STAR 和 SPHENIX 两个实验处相交], "figures/fig_9_4.jpg", width: 86%)
 
-#fig("9.6", [离子快速循环医疗同步加速器（iRCMS）\[9\]，一种用于治疗癌症肿瘤的离子束 RCS], "figures/fig_9_5.jpg", width: 86%)
+#fig("9.6", [离子快速循环医疗同步加速器（iRCMS）\[9\]，一种用于治疗癌症肿瘤的离子束 RCS], "figures/fig_9_5.svg", width: 86%)
 
 AG聚焦至今仍在使用，例如在强子治疗应用（图9.6）、光源晶格\[10\]和其他高能对撞机设计\[11\]中，因为它具有紧凑的优点。另一方面，分离功能光学元件的灵活性使其更受欢迎：它允许在复杂的环设计中引入模块化功能，例如色散抑制部分、低β或插入装置部分、长直管等。通过引入纵向场梯度弯曲系统来最小化平衡束流发射率，低发射率、高亮度光源晶格的聚焦变得更加复杂\[12\]。
 
@@ -44,11 +44,11 @@ $)
 
 ，使得在半个电压重复周期（即$t : 0 arrow.r pi / omega$）的间隔内，磁场从注入阈值增加到最高刚性时的最大值$B ( t ) : B_0 arrow.r B_0 + hat(B)$。后者决定了可达到的最高能量：$hat(E) = p c / beta = q hat(B) rho c / beta$。谐振磁体循环的重复率可以达到几十赫兹，这种技术被称为快速循环同步加速器（RCS）。无论如何，在这两种情况下，B 都会施加其定律和其他参数，包括加速周期，特别是 RF 频率，将遵循 B(t)。
 
-#fig("9.7", [康奈尔快循环同步加速器，CESR存储环5 GeV注入器\[13\]], "figures/fig_9_6.jpg", width: 86%)
+#fig("9.7", [康奈尔快循环同步加速器，CESR存储环5 GeV注入器\[13\]], "figures/fig_9_6.svg", width: 86%)
 
 RCS环的实例包括康奈尔12 GeV、60 Hz电子AG同步加速器\[14\]（图9.7），于1967年投入使用，具有7 GeV束流，当时的世界纪录，半个世纪后仍在运行，作为康奈尔5 GeV存储环（CESR/CHESS）的注入器\[15\]； Fermilab 8 GeV、60 Hz 助推器，为产生中微子束提供质子；日本 30 GeV 500 kW 质子束 J-PARC 设施。离子治疗应用中也考虑了快速循环（图 9.6）。
 
-#fig("9.8", [RHIC 复合体（左）\[2\]，由 4 个强聚焦离子同步加速器级联组成：AGS 及其助推器，以及周长 3.8 公里的相交 RHIC 环，正在朝着 EIC 项目（右）\[16\] 方向发展，该项目将添加 2 个电子同步加速器：一个 18 GeV 存储环及其 RCS 注入器], "figures/fig_9_7.jpg", width: 86%)
+#fig("9.8", [RHIC 复合体（左）\[2\]，由 4 个强聚焦离子同步加速器级联组成：AGS 及其助推器，以及周长 3.8 公里的相交 RHIC 环，正在朝着 EIC 项目（右）\[16\] 方向发展，该项目将添加 2 个电子同步加速器：一个 18 GeV 存储环及其 RCS 注入器], "figures/fig_9_7.svg", width: 86%)
 
 总结这些预备知识，让我们提一下核（NP）和粒子（HEP）物理研究实验室等加速器设施中的巨头：到目前为止，强聚焦同步加速器恰好是构建它们的基石。欧洲核子研究组织大型强子对撞机综合体就是如此。这在图 9.8 中也很明显，它显示了 RHIC 重离子对撞机复合体及其计划的演变，即电子离​​子对撞机 \[17\]#footnote[束流偏振研究已在所有五个 EIC 同步加速器中使用 ZGOUBI。];。下一个对撞机可能是直线加速器，它是在 SLAC 的 SLC \[18\]，这是 TESLA \[19\]、NLC \[20\] 等项目的计划。 NP 和 HEP 的兴趣将决定研究工具：用于 μ 子对撞机 \[21\]、FCC-ee、-hh 和其他 -eh \[8\] 的更大同步加速器环，或用于 ILC \[22\] 或 ReLic $upright("e")^(+) upright("e")^(-)$ 对撞机 \[23\] 的高梯度直线加速器。或者新的加速方法和技术？
 
@@ -62,7 +62,7 @@ $)
 
 远大于弱聚焦结构，其特点是$0 < n < 1$。
 
-#fig("9.9", [水平聚焦镜头（视场指数$n gt.double 0$，红色实线轨迹）垂直散焦（$n lt.double 0$，蓝色虚线轨迹），反之亦然。这对两个平面施加交替梯度，以便序列全局聚焦], "figures/fig_9_8.jpg", width: 86%)
+#fig("9.9", [水平聚焦镜头（视场指数$n gt.double 0$，红色实线轨迹）垂直散焦（$n lt.double 0$，蓝色虚线轨迹），反之亦然。这对两个平面施加交替梯度，以便序列全局聚焦], "figures/fig_9_8.svg", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[9.2.1　强聚焦光学元件]
 
@@ -86,9 +86,9 @@ $)
 
 A 是一个常数，通常高达 $tilde.op 10$ T/m，参见式（9.3）。极轮廓向内（朝向曲率中心，水平聚焦偶极子，垂直散焦）或向外（垂直聚焦偶极子，水平散焦）打开，图9.11。
 
-#fig("9.10", [杆轮廓的对称物化，位于 $plus.minus V$。没有什么可以阻止在 $V_1$ 和 $- V_2$ 电势上实现极点，并且极点之间具有相同的结果场], "figures/fig_9_9.jpg", width: 86%)
+#fig("9.10", [杆轮廓的对称物化，位于 $plus.minus V$。没有什么可以阻止在 $V_1$ 和 $- V_2$ 电势上实现极点，并且极点之间具有相同的结果场], "figures/fig_9_9.svg", width: 86%)
 
-#fig("9.11", [组合功能偶极子中的束流聚焦。曲率中心位于左侧。极剖面遵循等电位$V = A x y$。顶部：磁极轮廓向曲率中心$arrow.r$ 展开，偶极子水平会聚（垂直发散：电流 I 从页面出来，力 $arrow(F)$ 来自场 $arrow(B)$）。底部：极轮廓向曲率中心闭合$arrow.r$偶极子水平发散，垂直会聚], "figures/fig_9_10.jpg", width: 86%)
+#fig("9.11", [组合功能偶极子中的束流聚焦。曲率中心位于左侧。极剖面遵循等电位$V = A x y$。顶部：磁极轮廓向曲率中心$arrow.r$ 展开，偶极子水平会聚（垂直发散：电流 I 从页面出来，力 $arrow(F)$ 来自场 $arrow(B)$）。底部：极轮廓向曲率中心闭合$arrow.r$偶极子水平发散，垂直会聚], "figures/fig_9_10.svg", width: 86%)
 
 在弯曲 AG 偶极子中，恒定场线是圆弧；该场沿着中平面中的弧引导参考粒子。中平面场可以表示为以下形式
 
@@ -120,7 +120,7 @@ $)
 
 等势（极剖面）是等边双曲线，由直立四极透镜中的方程 $G x y =$ 常数（下左图）和 $pi / 4$ 斜四极透镜中的 $G ( x^2 - y^2 ) =$ 常数（右图）组成。结果场写入
 
-#codefig("figures/fig_9_11.jpg", width: 90%)
+#codefig("figures/fig_9_11.svg", width: 90%)
 
 直立四极透镜用于聚焦，倾斜四极透镜用于补偿或引入横向耦合。聚焦强度
 
@@ -134,7 +134,7 @@ $)
 
 等电位满足 $H ( 3 x^2 y - y^3 ) =$ 直立六极杆中的常数（左），$H ( x^3 - 3 x y^2 ) =$ $pi / 6$ 倾斜六极杆中的常数（右），以及结果场
 
-#codefig("figures/fig_9_12.jpg", width: 90%)
+#codefig("figures/fig_9_12.svg", width: 90%)
 
 直立六极子引入了垂直场分量$B_y prop x^2$，它们用于校正光学像差，修改波数的动量依赖性$nu_x thin nu_y$，以及共振提取等束流操纵。斜六极镜引入了径向场分量$B_x prop y^2$，它们用于校正光学像差。
 
@@ -142,7 +142,7 @@ $)
 
 等势极剖面满足 $O ( x^3 y - x y^3 ) =$ 直立八极杆中的常数（左），$O ( x^4 - 6 x^2 y^2 + y^4 ) =$ $pi / 8$ 倾斜八极杆中的常数（右），产生磁场
 
-#codefig("figures/fig_9_13.jpg", width: 90%)
+#codefig("figures/fig_9_13.svg", width: 90%)
 
 直立八极子用于引入垂直场分量$B_y prop x^3$；斜八极子引入了垂直场分量$B_y prop y^3$。八极杆用于校正像差，或修改波数的振幅依赖性。
 
@@ -195,9 +195,9 @@ $)
 
 即相空间椭圆的表面是运动常数。由于贝塔函数的强调制（图 9.13），其形状和方向（图 9.12）沿周期发生变化，远远超过以弱电子感应加速器调制为特征的弱聚焦晶格：$alpha_u ( s ) approx 0$ 和 $beta_u ( s ) approx$ 常数（图 8.9 和 8.10）。
 
-#fig("9.12", [Courant-Snyder 不变量和沿不变量的逐圈简谐运动，在某些方位角 s 处观察到。椭圆的长宽比取决于观测方位角s，但其面积$epsilon_(upright("u"))$不变], "figures/fig_9_14.jpg", width: 86%)
+#fig("9.12", [Courant-Snyder 不变量和沿不变量的逐圈简谐运动，在某些方位角 s 处观察到。椭圆的长宽比取决于观测方位角s，但其面积$epsilon_(upright("u"))$不变], "figures/fig_9_14.svg", width: 86%)
 
-#fig("9.13", [SATURNE 2 同步加速器（4 周期 FODO 晶胞晶格）周围的光学函数], "figures/fig_9_15.jpg", width: 86%)
+#fig("9.13", [SATURNE 2 同步加速器（4 周期 FODO 晶胞晶格）周围的光学函数], "figures/fig_9_15.svg", width: 86%)
 
 束流包络由极值给出，
 
@@ -304,7 +304,7 @@ $)
 
 若贝塔振荡运动与激励同步，即共振，$omega = Omega$，则式（9.21）的特解为
 
-#codefig("figures/fig_9_16.jpg", width: 90%)
+#codefig("figures/fig_9_16.svg", width: 90%)
 
 振荡运动的幅度随着时间的推移以$| S t / 2 Omega |$ 的速率快速增长。
 
@@ -391,7 +391,7 @@ $diamond.stroked.small$ $frac(d^2 x, d s^2) + K_x ( s ) x = O ( s ) x^3$：八�
 
 如果 x(s) 是稳定解，则$lambda x ( s )$ 可能不再是这样。如果 x(s) 足够小，则在线性和非线性力的作用下，运动是准线性且稳定的。然而，增加运动幅度有时会导致运动不稳定。在 $( x thin x' )$ 相空间中，稳定区域由分界线界定。在后者之外，运动本质上是不稳定的，或者容易达到超出加速器横向可接受范围的幅度（图 9.14）。
 
-#fig("9.14", [接近第三个整数共振的水平运动。在三角形分界线内运动是稳定的。在三角形之外，运动达到很大的幅度。静电隔膜提取运动过程中跳至隔膜右侧（进入提取通道）的颗粒], "figures/fig_9_17.jpg", width: 86%)
+#fig("9.14", [接近第三个整数共振的水平运动。在三角形分界线内运动是稳定的。在三角形之外，运动达到很大的幅度。静电隔膜提取运动过程中跳至隔膜右侧（进入提取通道）的颗粒], "figures/fig_9_17.svg", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[9.2.4　加速与同步运动]
 
@@ -431,7 +431,7 @@ $Delta W$ 由场定律强加，以确保同步粒子动量始终满足
 p_s ( t ) = q B ( t ) rho
 $)
 
-#fig("9.15", [在存在射频的情况下，粒子在同步相位附近振荡。在此示意图中，上方过渡], "figures/fig_9_18.jpg", width: 86%)
+#fig("9.15", [在存在射频的情况下，粒子在同步相位附近振荡。在此示意图中，上方过渡], "figures/fig_9_18.svg", width: 86%)
 
 #heading(level: 4, outlined: true, bookmarked: true)[相位稳定性]
 
@@ -519,9 +519,9 @@ $)
 
 其对$phi.alt_s$ 的依赖性如图 9.17 所示。固定铲斗模式，即$sin phi.alt_s = 0$，接受度最高。后者在加速铲斗模式下减小为$phi.alt_s arrow.r pi / 2$（图9.16）。
 
-#fig("9.16", [$( phi.alt thin d p / p )$ 相空间中的纵向运动分界线，以及一些稳定的无界运动。 SATURNE 2 的情况，注入能量为 50 MeV。从左到右依次为：$phi.alt_s = 0$（固定铲斗）、$phi.alt_s = 15 thin 30 thin$、$60^compose$。小运动以$phi.alt_s$为中心，其同步加速器调谐满足式（9.30）。动量接受度（分界线高度）满足式（9.36），分别为$plus.minus std.math.accent(Delta p, ̂) / p approx 0.00496 thin 0.00392 thin 0.00290$和0.00107], "figures/fig_9_19.jpg", width: 86%)
+#fig("9.16", [$( phi.alt thin d p / p )$ 相空间中的纵向运动分界线，以及一些稳定的无界运动。 SATURNE 2 的情况，注入能量为 50 MeV。从左到右依次为：$phi.alt_s = 0$（固定铲斗）、$phi.alt_s = 15 thin 30 thin$、$60^compose$。小运动以$phi.alt_s$为中心，其同步加速器调谐满足式（9.30）。动量接受度（分界线高度）满足式（9.36），分别为$plus.minus std.math.accent(Delta p, ̂) / p approx 0.00496 thin 0.00392 thin 0.00290$和0.00107], "figures/fig_9_19.svg", width: 86%)
 
-#fig("9.17", [铲斗动量范围$#scale(x: 120%, y: 120%)[(]$标准化为$1 / beta_s sqrt(frac(q hat(V), pi h eta E_s)) #scale(x: 120%, y: 120%)[)]$对同步相位$phi.alt_s$的依赖性。其值在 $sqrt(2) arrow.r 0$ 中为 $sin phi.alt_s : thin 0 arrow.r 1$], "figures/fig_9_20.jpg", width: 86%)
+#fig("9.17", [铲斗动量范围$#scale(x: 120%, y: 120%)[(]$标准化为$1 / beta_s sqrt(frac(q hat(V), pi h eta E_s)) #scale(x: 120%, y: 120%)[)]$对同步相位$phi.alt_s$的依赖性。其值在 $sqrt(2) arrow.r 0$ 中为 $sin phi.alt_s : thin 0 arrow.r 1$], "figures/fig_9_20.svg", width: 86%)
 
 #heading(level: 5, outlined: true, bookmarked: true)[同步振荡的绝热阻尼]
 
@@ -653,9 +653,9 @@ $)
 
 在前 LEP 中发现了使用来自高能电子束的可见光 SR 的示例，它是在专用的 4 偶极微型扭摆器中产生的。高能电子环的临界频率远高于可见光范围。在这种情况下，可见SR可以根据低频SR来处理\[38\]，这种方法可以扩展到SR干扰的分析处理\[37\]。这里回顾了基础理论材料。在练习中使用它来交叉检查射线追踪的坡印廷计算（使用式（8.36））。
 
-#fig("9.18", [左：坡印廷矢量的$E_sigma ( tau )$和$E_pi ( t )$电脉冲分量的典型形状，由2.5 GeV电子在$rho = 53.6$米圆形轨迹上$l = 20$厘米长偶极子发射，如在实验室观察到。 $E_(sigma thin thin pi) ( tau )$是通过磁铁对电子运动进行逐步积分而获得的，这提供了计算式（8.36）的成分，考虑了延迟时间$t = tau - r ( t ) / c$（式（8.37）。右：辐射的$sigma$组件的光谱亮度允许舒适可见光范围内的束流诊断条件 ($ℏ omega tilde.op 0.5$ eV)], "figures/fig_9_21.jpg", width: 86%)
+#fig("9.18", [左：坡印廷矢量的$E_sigma ( tau )$和$E_pi ( t )$电脉冲分量的典型形状，由2.5 GeV电子在$rho = 53.6$米圆形轨迹上$l = 20$厘米长偶极子发射，如在实验室观察到。 $E_(sigma thin thin pi) ( tau )$是通过磁铁对电子运动进行逐步积分而获得的，这提供了计算式（8.36）的成分，考虑了延迟时间$t = tau - r ( t ) / c$（式（8.37）。右：辐射的$sigma$组件的光谱亮度允许舒适可见光范围内的束流诊断条件 ($ℏ omega tilde.op 0.5$ eV)], "figures/fig_9_21.svg", width: 86%)
 
-#fig("9.19", [干扰频谱，LEP 4-偶极微型扭摆器的情况\[39\]。与单偶极子情况相比（图 9.18），$sigma$ 分量的光谱亮度在光谱的低能端抵消], "figures/fig_9_22.jpg", width: 86%)
+#fig("9.19", [干扰频谱，LEP 4-偶极微型扭摆器的情况\[39\]。与单偶极子情况相比（图 9.18），$sigma$ 分量的光谱亮度在光谱的低能端抵消], "figures/fig_9_22.svg", width: 86%)
 
 #heading(level: 4, outlined: true, bookmarked: true)[低频SR]
 
@@ -745,7 +745,7 @@ $)
 
 SATURNE 2 是一个缺少偶极子的 FODO 晶格。其参数如表9.2所示。
 
-#fig("9.20", [SATURNE 2同步加速器及其实验区，包括质谱仪SPES I至SPES IV，是典型的核物理加速器设施。偏振离子源 Dioné 和 Hypérion 位于左上方，后面是 20 MeV 直线加速器。在 20 世纪 80 年代初期，添加了同步加速器助推器 MIMAS，以实现更高的极化离子性能], "figures/fig_9_23.jpg", width: 86%)
+#fig("9.20", [SATURNE 2同步加速器及其实验区，包括质谱仪SPES I至SPES IV，是典型的核物理加速器设施。偏振离子源 Dioné 和 Hypérion 位于左上方，后面是 20 MeV 直线加速器。在 20 世纪 80 年代初期，添加了同步加速器助推器 MIMAS，以实现更高的极化离子性能], "figures/fig_9_23.svg", width: 86%)
 
 #tabcap("9.2")[SATURNE 2 分离函数 FODO 晶格的参数。 $rho_0$为主偶极子参考轨道的半径]
 #block(width: 100%, above: 0.3em, below: 0.8em)[
@@ -889,15 +889,15 @@ $)
   )
 ]
 
-#tabimg("9.4", [聚焦（左）和散焦（右）组合功能偶极子的仿真输入数据文件。它们分别定义段 F\_BEND\_S:F\_BEND\_E 和 D\_BEND\_S:D\_BEND\_E，供 INCLUDE 命令在进一步的输入数据文件中使用。这些文件可以按原样运行：FIT 将以磁体上的闭合轨道为中心，通过 SCALING 下的临时系数考虑磁场标度], "figures/tab_9_3.jpg", width: 90%)
+#tabimg("9.4", [聚焦（左）和散焦（右）组合功能偶极子的仿真输入数据文件。它们分别定义段 F\_BEND\_S:F\_BEND\_E 和 D\_BEND\_S:D\_BEND\_E，供 INCLUDE 命令在进一步的输入数据文件中使用。这些文件可以按原样运行：FIT 将以磁体上的闭合轨道为中心，通过 SCALING 下的临时系数考虑磁场标度], "figures/tab_9_3.svg", width: 90%)
 
-#tabimg("9.5", [聚焦（左）和散焦（右）双透镜峰的定义，供进一步的 INCLUDE 命令使用], "figures/tab_9_4.jpg", width: 90%)
+#tabimg("9.5", [聚焦（左）和散焦（右）双透镜峰的定义，供进一步的 INCLUDE 命令使用], "figures/tab_9_4.svg", width: 90%)
 
-#tabimg("9.6", [FODO 单元的模拟输入数据文件], "figures/tab_9_5.jpg", width: 90%)
+#tabimg("9.6", [FODO 单元的模拟输入数据文件], "figures/tab_9_5.svg", width: 90%)
 
-#tabimg("9.7", [超级单元的模拟输入数据文件], "figures/tab_9_6.jpg", width: 80.7%)
+#tabimg("9.7", [超级单元的模拟输入数据文件], "figures/tab_9_6.svg", width: 80.7%)
 
-#tabimg("9.8", [康奈尔 RCS 环仿真输入数据文件], "figures/tab_9_7.jpg", width: 90%)
+#tabimg("9.8", [康奈尔 RCS 环仿真输入数据文件], "figures/tab_9_7.svg", width: 90%)
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -969,9 +969,9 @@ $)
   )
 ]
 
-#fig("9.21", [同步辐射电场脉冲，其中$phi.alt$如图所示的弯曲平面角度，$psi$与弯曲平面的角度。该示意图定义了观察方向$phi.alt = 0$], "figures/fig_9_24.jpg", width: 86%)
+#fig("9.21", [同步辐射电场脉冲，其中$phi.alt$如图所示的弯曲平面角度，$psi$与弯曲平面的角度。该示意图定义了观察方向$phi.alt = 0$], "figures/fig_9_24.svg", width: 86%)
 
-#fig("9.22", [两个偶极子具有相同的符号。该示意图定义了观察方向$phi.alt = 0$], "figures/fig_9_25.jpg", width: 86%)
+#fig("9.22", [两个偶极子具有相同的符号。该示意图定义了观察方向$phi.alt = 0$], "figures/fig_9_25.svg", width: 86%)
 
 #heading(level: 2, outlined: true, bookmarked: true)[9.4　本章习题解答：强聚焦同步加速器]
 
@@ -981,17 +981,17 @@ $)
 
 $bullet$ 使用 BEND 对主偶极子进行仿真，如表 9.9 所示，仿真包括使用 FIT 找到参考轨道，并给出输运矩阵。理论传输矩阵式（14.7）可用于检查后者。
 
-#tabimg("9.9", [仿真输入数据文件 saturneBEND.inc：计算 SATURNE 2 偶极子的输运矩阵。它通过利用 FIT 进行参数调整，通过施加对称定位和零进出参考轨道坐标来实现这一点。该文件定义 SATURNE 2 序列段 satBEND\_S 到 satBEND\_E，以便在后续 INCLUDE 语句中使用], "figures/tab_9_8.jpg", width: 90%)
+#tabimg("9.9", [仿真输入数据文件 saturneBEND.inc：计算 SATURNE 2 偶极子的输运矩阵。它通过利用 FIT 进行参数调整，通过施加对称定位和零进出参考轨道坐标来实现这一点。该文件定义 SATURNE 2 序列段 satBEND\_S 到 satBEND\_E，以便在后续 INCLUDE 语句中使用], "figures/tab_9_8.svg", width: 90%)
 
 查看ZGOUBI.res的执行列表，发现通过BEND进行逐步射线追踪所使用的参数（摘录）：
 
-#codefig("figures/fig_9_26.jpg", width: 90%)
+#codefig("figures/fig_9_26.svg", width: 90%)
 
-#codefig("figures/fig_9_27.jpg", width: 90%)
+#codefig("figures/fig_9_27.svg", width: 90%)
 
 $bullet$ BEND 的传输矩阵位于 ZGOUBI.res 执行列表底部 MATRIX 下：
 
-#codefig("figures/fig_9_28.jpg", width: 90%)
+#codefig("figures/fig_9_28.svg", width: 90%)
 
 相比之下，例如从 式（14.7） 可以得到合理的一致
 
@@ -1007,19 +1007,19 @@ $)
 
 $bullet$ 弯曲处的磁场是使用表 9.10 的输入数据文件产生的，该文件求助于 OPTIONS\[CONSTY ON\]。如图9.23所示。 BEND 在笛卡尔坐标系中定义，其轴是直线，因此 OPTIONS\[CONSTY\] 与该轴保持恒定距离，从而产生直线轨迹。使用 DIPOLE 会产生圆形轨迹，距 RM 半径参考弧的距离恒定，因为 DIPOLE 是在极坐标系中定义的。
 
-#tabimg("9.10", [模拟输入数据文件，用于在直轴和偏离中平面 5 厘米的 BEND 上产生磁场。获得相同结果的另一种可能性是，不使用 OPTIONS\[CONSTY\]，而是发射具有较大相对刚度 D 的两个粒子，因此它们会直线运动], "figures/tab_9_9.jpg", width: 90%)
+#tabimg("9.10", [模拟输入数据文件，用于在直轴和偏离中平面 5 厘米的 BEND 上产生磁场。获得相同结果的另一种可能性是，不使用 OPTIONS\[CONSTY\]，而是发射具有较大相对刚度 D 的两个粒子，因此它们会直线运动], "figures/tab_9_9.svg", width: 90%)
 
-#fig("9.23", [弯曲处、中平面内 5 厘米处的磁场。在后一种情况下，变化的场会导致衰减区域出现过冲。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6, 32\] $B_Z$ 与 s； 7 绘制], "figures/fig_9_29.jpg", width: 86%)
+#fig("9.23", [弯曲处、中平面内 5 厘米处的磁场。在后一种情况下，变化的场会导致衰减区域出现过冲。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6, 32\] $B_Z$ 与 s； 7 绘制], "figures/fig_9_29.svg", width: 86%)
 
 $bullet$ SATURNE 单元由半弧（表 9.11）和 FODO 单元（表 9.12）构成。单元模拟如下，表 9.13，环是 4 单元组件，表 9.14。
 
-#tabimg("9.11", [模拟输入数据文件：半SATURNE 2弧，从QF中心到QF中心；计算其传输矩阵。此输入数据文件 saturneHalfArc.inc 定义弧序列段 sat\_HalfArc\_S 到 sat\_HalfArc\_E，以便在后续 INCLUDE 语句中使用。这里没有使用 PUH、HDEF、HKIC 以及 PUV、VDEF、VKIC 标记和薄透镜，它们是为后续使用 SVDOC 的 SVD 轨道校正模拟提供的], "figures/tab_9_10.jpg", width: 90%)
+#tabimg("9.11", [模拟输入数据文件：半SATURNE 2弧，从QF中心到QF中心；计算其传输矩阵。此输入数据文件 saturneHalfArc.inc 定义弧序列段 sat\_HalfArc\_S 到 sat\_HalfArc\_E，以便在后续 INCLUDE 语句中使用。这里没有使用 PUH、HDEF、HKIC 以及 PUV、VDEF、VKIC 标记和薄透镜，它们是为后续使用 SVDOC 的 SVD 轨道校正模拟提供的], "figures/tab_9_10.svg", width: 90%)
 
-#tabimg("9.12", [仿真输入数据文件：SATURNE 2 FODO cell，从QF中心到QF中心；计算其传输矩阵。此输入数据文件 saturneFODO.inc 定义 FODO 序列段 sat\_HalfArc\_S 到 sat\_HalfArc\_E，以便在后续 INCLUDE 语句中使用。这里没有使用 PUH、HDEF、HKIC 以及 PUV、VDEF、VKIC 标记和薄透镜，它们是为后续使用 SVDOC 的 SVD 轨道校正模拟提供的], "figures/tab_9_11.jpg", width: 90%)
+#tabimg("9.12", [仿真输入数据文件：SATURNE 2 FODO cell，从QF中心到QF中心；计算其传输矩阵。此输入数据文件 saturneFODO.inc 定义 FODO 序列段 sat\_HalfArc\_S 到 sat\_HalfArc\_E，以便在后续 INCLUDE 语句中使用。这里没有使用 PUH、HDEF、HKIC 以及 PUV、VDEF、VKIC 标记和薄透镜，它们是为后续使用 SVDOC 的 SVD 轨道校正模拟提供的], "figures/tab_9_11.svg", width: 90%)
 
 为确定沿环的光学函数而执行的 TWISS 命令（表 9.14）具有在 ZGOUBI.res 执行中记录的优点，随着光学函数沿序列的传播，列出各个光学元件的传输矩阵。查阅 ZGOUBI.res 可以找到聚焦四极透镜的例子：
 
-#codefig("figures/fig_9_30.jpg", width: 90%)
+#codefig("figures/fig_9_30.svg", width: 90%)
 
 与式（14.27）与$L = 46.723$ cm、$K = 0.763695 thin upright("m")^(- 1)$ 获得的传输系数值可以观察到一致，即，
 
@@ -1032,13 +1032,13 @@ $)
 
 使用表 9.13 的输入数据文件计算环的光学函数，如图 9.24 所示。
 
-#tabimg("9.13", [仿真输入数据文件：SATURNE 2 单元，由两个半弧和一个 FODO 单元组成；使用 TWISS 计算其光学函数。 gnuplot 脚本 gnuplot\_TWISS.gnu 是从 \[pathTo\]/branches/ZGOUBI-code/toolbox/gnuplotFiles/gnuplot\_Zfai/ 库复制的，该库是 ZGOUBI SourceForge 包的一部分], "figures/tab_9_12.jpg", width: 90%)
+#tabimg("9.13", [仿真输入数据文件：SATURNE 2 单元，由两个半弧和一个 FODO 单元组成；使用 TWISS 计算其光学函数。 gnuplot 脚本 gnuplot\_TWISS.gnu 是从 \[pathTo\]/branches/ZGOUBI-code/toolbox/gnuplotFiles/gnuplot\_Zfai/ 库复制的，该库是 ZGOUBI SourceForge 包的一部分], "figures/tab_9_12.svg", width: 90%)
 
-#fig("9.24", [准零闭合轨道，以及 SATURNE 2 中的光学函数，来自 TWISS 命令（表 9.14）], "figures/fig_9_31.jpg", width: 86%)
+#fig("9.24", [准零闭合轨道，以及 SATURNE 2 中的光学函数，来自 TWISS 命令（表 9.14）], "figures/fig_9_31.svg", width: 86%)
 
 束流矩阵和光学参数（调谐、动量压缩等）可在环模拟产生的 ZGOUBI.res 执行列表中找到（表 9.14），即：
 
-#codefig("figures/fig_9_32.jpg", width: 90%)
+#codefig("figures/fig_9_32.svg", width: 90%)
 
 (b) 六维束加速。电子感应加速器阻尼。
 
@@ -1069,13 +1069,11 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
   )
 ]
 
-#codefig("figures/fig_9_33.jpg", width: 90%)
+#tabimg("9.14", [仿真输入数据文件：SATURNE 2环，由4个cell组成；使用 TWISS 计算其光学函数；对 gnuplot 脚本的系统调用可以将它们绘制出来], "figures/tab_9_13.svg", width: 86.0%)
 
-#tabimg("9.14", [仿真输入数据文件：SATURNE 2环，由4个cell组成；使用 TWISS 计算其光学函数；对 gnuplot 脚本的系统调用可以将它们绘制出来], "figures/tab_9_13.jpg", width: 86.0%)
+#tabimg("9.15", [仿真输入数据文件：SATURNE 2 环中从 50 MeV 加速到 3 GeV。为了节省 CPU 时间和大量日志文件 ZGOUBI.plt，OPTIONS\[.plt 0\] 确保不同磁体（表 9.9、9.11 和 9.12）中的任何 $I L eq.not 0$ 值都被 $I L = 0$ 覆盖。该模拟包含 30 个粒子，使用 3 GHz 时钟 CPU 大约需要 6 分钟。 gnuplot 脚本 gnuplot\_Zfai\_YZD.vs.turn\_multiplot.gnu 是从 \[pathTo\]/branches/ZGOUBI-code/toolbox/gnuplotFiles/gnuplot\_Zfai/ 库复制的，该库是 ZGOUBI SourceForge 包的一部分 注意：此文件以及它所依赖的所有 INCLUDE 文件都可以在 ZGOUBI SourceForge 存储库中找到https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/synchrotron\_strongFocusing/SaturneII/accelerationCycle], "figures/tab_9_14.svg", width: 88.8%)
 
-#tabimg("9.15", [仿真输入数据文件：SATURNE 2 环中从 50 MeV 加速到 3 GeV。为了节省 CPU 时间和大量日志文件 ZGOUBI.plt，OPTIONS\[.plt 0\] 确保不同磁体（表 9.9、9.11 和 9.12）中的任何 $I L eq.not 0$ 值都被 $I L = 0$ 覆盖。该模拟包含 30 个粒子，使用 3 GHz 时钟 CPU 大约需要 6 分钟。 gnuplot 脚本 gnuplot\_Zfai\_YZD.vs.turn\_multiplot.gnu 是从 \[pathTo\]/branches/ZGOUBI-code/toolbox/gnuplotFiles/gnuplot\_Zfai/ 库复制的，该库是 ZGOUBI SourceForge 包的一部分 注意：此文件以及它所依赖的所有 INCLUDE 文件都可以在 ZGOUBI SourceForge 存储库中找到https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/synchrotron\_strongFocusing/SaturneII/accelerationCycle], "figures/tab_9_14.jpg", width: 88.8%)
-
-#fig("9.25", [超过$E : 50 thin upright("MeV") arrow.r 3 thin upright("GeV")$ 的加速度：阻尼 Y、Z 运动和$D - 1 = delta p / p$，作为转弯的函数。从 ZGOUBI.fai 读取逐段数据], "figures/fig_9_34.jpg", width: 86%)
+#fig("9.25", [超过$E : 50 thin upright("MeV") arrow.r 3 thin upright("GeV")$ 的加速度：阻尼 Y、Z 运动和$D - 1 = delta p / p$，作为转弯的函数。从 ZGOUBI.fai 读取逐段数据], "figures/fig_9_33.svg", width: 86%)
 
 跟踪假设在表 9.16 中进行了概括，结果显示在图 9.16 (第 9.2.4 节) 中。近轴同步加速器调谐和桶高度，表 9.17，可以分别对照 式（9.30）、9.36 进行检查。
 
@@ -1132,13 +1130,13 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
 
 – $nu_Y = 3 + 2 / 3$ 的情况：
 
-#codefig("figures/fig_9_35.jpg", width: 90%)
+#codefig("figures/fig_9_34.svg", width: 90%)
 
 – $nu_Y = 3 + 3 / 4$ 的情况：
 
-#codefig("figures/fig_9_36.jpg", width: 90%)
+#codefig("figures/fig_9_35.svg", width: 90%)
 
-#tabimg("9.18", [模拟输入数据文件：找到聚焦和散焦四极透镜系列设置，水平调谐值$nu_Y = 3 + 2 / 3$（或$nu_Y = 3 + 3 / 4$）。 INCLUDE 文件 saturneCell.inc 在 练习 9.1\-a 中定义], "figures/tab_9_17.jpg", width: 90%)
+#tabimg("9.18", [模拟输入数据文件：找到聚焦和散焦四极透镜系列设置，水平调谐值$nu_Y = 3 + 2 / 3$（或$nu_Y = 3 + 3 / 4$）。 INCLUDE 文件 saturneCell.inc 在 练习 9.1\-a 中定义], "figures/tab_9_17.svg", width: 90%)
 
 最后，使用表 9.19 中给出的输入数据文件生成固定能量下的非线性水平相空间肖像，该文件本质上是 9.15 中文件表的副本，并进行了以下修改：
 
@@ -1158,9 +1156,9 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
 
 得到的相空间肖像如图 9.26 所示。
 
-#tabimg("9.19", [模拟输入数据文件：生成固定能量的非线性相空间。使用表 9.15 的输入数据文件，并进行一些修改。特别是，QUADRUPO 系列和 MULTIPOL 系列 SCALING 系数根据之前的 FIT 结果进行更新], "figures/tab_9_18.jpg", width: 83.1%)
+#tabimg("9.19", [模拟输入数据文件：生成固定能量的非线性相空间。使用表 9.15 的输入数据文件，并进行一些修改。特别是，QUADRUPO 系列和 MULTIPOL 系列 SCALING 系数根据之前的 FIT 结果进行更新], "figures/tab_9_18.svg", width: 83.1%)
 
-#fig("9.26", [第三整数和第四整数共振相空间肖像，大约$10^4$ 圈。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2,3\] 对于 T 与 Y； 7 绘制], "figures/fig_9_37.jpg", width: 86%)
+#fig("9.26", [第三整数和第四整数共振相空间肖像，大约$10^4$ 圈。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2,3\] 对于 T 与 Y； 7 绘制], "figures/fig_9_36.svg", width: 86%)
 
 #exer("9.3", [SVD 轨道修正])
 
@@ -1170,7 +1168,7 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
 
 两种不同 SVDOC 运行的结果，其中一个涉及 24 个 PU 和 24 个校正器，另一个涉及 24 个 PU 和 12 个校正器，如图 9.27 所示。
 
-#tabimg("9.20", [仿真输入数据文件：SATURNE 2 环中的 SVD 轨道修正，使用 SVDOC。使用saturneCell.inc文件（表9.13），其中包括（见表9.11和9.12）12个PUH和12个PUV； 12 HKIC 及 12VKIC（更正者）； 12 HDEF 和 12 VDEF（激发轨道缺陷）。例如，评论 24 个 PU $times$ 12 个校正器系统的所有其他校正器], "figures/tab_9_19.jpg", width: 84.5%)
+#tabimg("9.20", [仿真输入数据文件：SATURNE 2 环中的 SVD 轨道修正，使用 SVDOC。使用saturneCell.inc文件（表9.13），其中包括（见表9.11和9.12）12个PUH和12个PUV； 12 HKIC 及 12VKIC（更正者）； 12 HDEF 和 12 VDEF（激发轨道缺陷）。例如，评论 24 个 PU $times$ 12 个校正器系统的所有其他校正器], "figures/tab_9_19.svg", width: 84.5%)
 
 注意：运行 SVDOC 问题还会生成原始文件 ZGOUBI.SVD.out.dat 的副本，并使用 SVDOC 找到的校正器值进行更新（类似地，FIT 会在 ZGOUBI.FIT.out.dat 中生成原始问题的副本，并使用 FIT 找到的变量值进行更新）。该文件 ZGOUBI.SVD.out.dat 可以按原样运行，并将产生与图 9.27 相同的结果（确保它包含 FAISTORE\[ZGOUBI.fai PU\*\] 指令，以保存所有 PUH 和 PUV 处的粒子数据），或 FAISTORE\[ZGOUBI.fai all\] 指令，以保存所有光学元件处的粒子数据）。
 
@@ -1198,13 +1196,13 @@ MCOBJET 下的周期束流参数取自问题 (a) 中 TWISS 运行产生的束流
 
 结果可在执行列表 ZGOUBI.res 的 TWISS 下找到。它们也记录在 ZGOUBI.TWISS.out 标头中：
 
-#fig("9.27", [在 PU 处观测到的缺陷闭合轨道，以及使用 SVDOC 获得的校正轨道，H 和 V 情况。这些数据是从 SVDOC 过程输出文件 ZGOUBI.SVDOrbits.out 中读取的。左：同一位置有 24 个缺陷（QF 和 QD 四极透镜）和 24 个校正器的情况。右：移除所有其他校正器，只留下 12 个用于轨道校正的情况], "figures/fig_9_38.jpg", width: 86%)
+#fig("9.27", [在 PU 处观测到的缺陷闭合轨道，以及使用 SVDOC 获得的校正轨道，H 和 V 情况。这些数据是从 SVDOC 过程输出文件 ZGOUBI.SVDOrbits.out 中读取的。左：同一位置有 24 个缺陷（QF 和 QD 四极透镜）和 24 个校正器的情况。右：移除所有其他校正器，只留下 12 个用于轨道校正的情况], "figures/fig_9_37.svg", width: 86%)
 
-#codefig("figures/fig_9_39.jpg", width: 90%)
+#codefig("figures/fig_9_38.svg", width: 90%)
 
 TWISS 将光学函数记录在 ZGOUBI.TWISS.out 中。使用来自 SourceForge 存储库 \[49\] 的 gnuplot 脚本来绘制它们，图 9.28。
 
-#fig("9.28", [准零闭合轨道，以及康奈尔 RCS 中的光学函数，来自 TWISS 命令（表 9.8）], "figures/fig_9_40.jpg", width: 86%)
+#fig("9.28", [准零闭合轨道，以及康奈尔 RCS 中的光学函数，来自 TWISS 命令（表 9.8）], "figures/fig_9_39.svg", width: 86%)
 
 (b) 一个加速循环，没有辐射能量损失。
 
@@ -1220,25 +1218,25 @@ $)
 
 预期粒子运动如图 9.29 所示。
 
-#tabimg("9.21", [Cornell RCS 加速循环的仿真输入数据文件，从 320 MeV 到 $tilde.op$8 GeV], "figures/tab_9_20.jpg", width: 90%)
+#tabimg("9.21", [Cornell RCS 加速循环的仿真输入数据文件，从 320 MeV 到 $tilde.op$8 GeV], "figures/tab_9_20.svg", width: 90%)
 
-#fig("9.29", [横向和纵向相空间，从 0.32 GeV 到 7.2 GeV 2,300 圈，忽略 SR。运动阻尼在三相空间中很明显], "figures/fig_9_41.jpg", width: 86%)
+#fig("9.29", [横向和纵向相空间，从 0.32 GeV 到 7.2 GeV 2,300 圈，忽略 SR。运动阻尼在三相空间中很明显], "figures/fig_9_40.svg", width: 86%)
 
 (c, d) 模拟具有辐射损失​​和自旋的加速循环。
 
 这里提供了指示：详细的模拟留给读者。进一步的导引，包括方法和数据及其结果，可以在\[46\]中找到。
 
-#fig("9.30", [康奈尔 RCS 加速过程中的粒子运动，从注入能量 0.32 GeV 到高达 8 GeV \[46\]。径向运动具有抗阻尼功能], "figures/fig_9_42.jpg", width: 86%)
+#fig("9.30", [康奈尔 RCS 加速过程中的粒子运动，从注入能量 0.32 GeV 到高达 8 GeV \[46\]。径向运动具有抗阻尼功能], "figures/fig_9_41.svg", width: 86%)
 
 使用表 9.21 中的输入数据文件：按指示注释和取消注释，以便从忽略 SR 变为考虑它。预期的典型粒子动力学结果如图 9.30 所示。
 
 通过在组合函数偶极子中引入随机梯度缺陷可以激发非系统自旋共振。这是通过在 INCLUDE 之前添加 ERRORS 命令来实现的，如下所示：
 
-#codefig("figures/fig_9_43.jpg", width: 90%)
+#codefig("figures/fig_9_42.svg", width: 90%)
 
 随机缺陷的幅度，$10^(- 2)$ 相对值，在此可以更改以控制共振的强度。
 
-#fig("9.31", [康奈尔 RCS 中的去极化共振交叉，在几个电子的情况下，在不变量$beta gamma epsilon_y / pi = 100 thin mu$m 上发射\[46\]。该晶格包含误差：1.2 mm rms 垂直闭合轨道、$plus.minus 1$% 中的梯度缺陷 dK1/K1 和 $plus.minus 0.02^compose$ 中的 $K_0$ 滚动，在所有主弯曲中都是随机均匀的], "figures/fig_9_44.jpg", width: 86%)
+#fig("9.31", [康奈尔 RCS 中的去极化共振交叉，在几个电子的情况下，在不变量$beta gamma epsilon_y / pi = 100 thin mu$m 上发射\[46\]。该晶格包含误差：1.2 mm rms 垂直闭合轨道、$plus.minus 1$% 中的梯度缺陷 dK1/K1 和 $plus.minus 0.02^compose$ 中的 $K_0$ 滚动，在所有主弯曲中都是随机均匀的], "figures/fig_9_43.svg", width: 86%)
 
 跟踪预计会在与共振线谱重合的$a gamma$ 位置显示平均偏振下降。后者可以使用式（9.53）（使用$a equiv G = 1.159652 times 10^(- 3)$）计算。从问题 (a) 中生成的 ZGOUBI.TWISS.out 文件中读取所需的光学函数和四极透镜强度。在当前的简化晶格中，第一个强去极化共振位于$a gamma = nu_Z = 13.82$。 图 9.31 显示了加速期间共振交叉的模拟，这是典型的预期结果。
 
@@ -1260,15 +1258,15 @@ JINST 文章“使用逐步射线追踪方法模拟环中的辐射阻尼”\[48\
 
 输入数据文件如表 9.22 所示。如此获得的轨迹如图 9.32 所示。
 
-#tabimg("9.22", [一对偶极子的仿真输入数据文件。初始电子入射为$alpha / 2$，因此观察方向$phi.alt = psi = 0$与偶极子中心的轨迹弧相切], "figures/tab_9_21.jpg", width: 90%)
+#tabimg("9.22", [一对偶极子的仿真输入数据文件。初始电子入射为$alpha / 2$，因此观察方向$phi.alt = psi = 0$与偶极子中心的轨迹弧相切], "figures/tab_9_21.svg", width: 90%)
 
-#fig("9.32", [电子轨迹穿过一对符号相反的偶极子。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\] 对于 Y 与 s； 7 绘制], "figures/fig_9_45.jpg", width: 86%)
+#fig("9.32", [电子轨迹穿过一对符号相反的偶极子。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\] 对于 Y 与 s； 7 绘制], "figures/fig_9_44.svg", width: 86%)
 
 (a) 单偶极子。电场脉冲，光谱亮度。
 
 使用表 9.22 数据文件，解释单个偶极子辐射的一种方法是在其中一个或另一个中设置 MULTIPOL\[IL$=$2\]。或者在第一个偶极子后面插入 END（或法语 FIN）。
 
-#fig("9.33", [单偶极子电脉冲$E_sigma ( tau )$及其频谱。 $E_pi ( tau ) equiv 0$ 位于弯曲平面内。使用zpop获得的图：菜单8； 16日将开通ZGOUBI.plt； 2/\[1,E\] 对于粒子 1，电子； 5 表示电脉冲或 6 表示频谱], "figures/fig_9_46.jpg", width: 86%)
+#fig("9.33", [单偶极子电脉冲$E_sigma ( tau )$及其频谱。 $E_pi ( tau ) equiv 0$ 位于弯曲平面内。使用zpop获得的图：菜单8； 16日将开通ZGOUBI.plt； 2/\[1,E\] 对于粒子 1，电子； 5 表示电脉冲或 6 表示频谱], "figures/fig_9_45.svg", width: 86%)
 
 在观测时间内来自第一个偶极子的电场脉冲$E_sigma ( phi.alt = psi = 0 thin t )$ 如图 9.33 所示。它的符号与第二个偶极子相反。 $E_pi ( t ) = 0$ 位于弯曲平面内。
 
@@ -1280,9 +1278,9 @@ JINST 文章“使用逐步射线追踪方法模拟环中的辐射阻尼”\[48\
 
 $phi.alt = 0 thin psi = 0.2$ mrad 方向观测辐射情况：结果如图 9.35 所示。
 
-#fig("9.34", [$phi.alt = 0 thin psi = 0$方向观测到的偶极子双峰电脉冲（左）及其干扰谱-单偶极子谱叠加对比（右）。使用zpop获得的图：菜单8； 16日将开通ZGOUBI.plt； 2/\[1,E\] 对于粒子 1，电子； 5 表示电脉冲或 6 表示频谱], "figures/fig_9_47.jpg", width: 86%)
+#fig("9.34", [$phi.alt = 0 thin psi = 0$方向观测到的偶极子双峰电脉冲（左）及其干扰谱-单偶极子谱叠加对比（右）。使用zpop获得的图：菜单8； 16日将开通ZGOUBI.plt； 2/\[1,E\] 对于粒子 1，电子； 5 表示电脉冲或 6 表示频谱], "figures/fig_9_46.svg", width: 86%)
 
-#fig("9.35", [左：观察时间中偶极子双峰的电脉冲分量 $E_sigma ( tau )$ 和 $E_pi ( tau )$，方向为 $phi.alt = 0 thin psi = 0.2$ mrad。右：它们的干涉光谱], "figures/fig_9_48.jpg", width: 86%)
+#fig("9.35", [左：观察时间中偶极子双峰的电脉冲分量 $E_sigma ( tau )$ 和 $E_pi ( tau )$，方向为 $phi.alt = 0 thin psi = 0.2$ mrad。右：它们的干涉光谱], "figures/fig_9_47.svg", width: 86%)
 
 (b) 干扰。同号偶极子。
 
@@ -1290,9 +1288,9 @@ $phi.alt = 0 thin psi = 0.2$ mrad 方向观测辐射情况：结果如图 9.35 �
 
 $phi.alt = 0 thin psi = 0.2$ mrad 方向上产生的电脉冲和频谱如图 9.37 所示。
 
-#fig("9.36", [电子轨迹穿过一对同号偶极子。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6, 2\] 对于 Y 与 s； 7 绘制], "figures/fig_9_49.jpg", width: 86%)
+#fig("9.36", [电子轨迹穿过一对同号偶极子。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6, 2\] 对于 Y 与 s； 7 绘制], "figures/fig_9_48.svg", width: 86%)
 
-#fig("9.37", [左：来自同号偶极子双峰的电脉冲分量 $E_sigma ( tau )$ 和 $E_pi ( tau )$，在观测时间内，方向为 $phi.alt = 0 thin psi = 0.2$ mrad。右：它们的干涉光谱。这是边缘辐射的一个例子，干扰是来自上游偶极子下游端和下游偶极子上游端的脉冲之间的干扰], "figures/fig_9_50.jpg", width: 86%)
+#fig("9.37", [左：来自同号偶极子双峰的电脉冲分量 $E_sigma ( tau )$ 和 $E_pi ( tau )$，在观测时间内，方向为 $phi.alt = 0 thin psi = 0.2$ mrad。右：它们的干涉光谱。这是边缘辐射的一个例子，干扰是来自上游偶极子下游端和下游偶极子上游端的脉冲之间的干扰], "figures/fig_9_49.svg", width: 86%)
 
 #exer("9.7", [SATURNE 2 中的去极化共振])
 
@@ -1316,15 +1314,15 @@ $phi.alt = 0 thin psi = 0.2$ mrad 方向上产生的电脉冲和频谱如图 9.3
 
 表 9.23 中给出了产生的共振交叉输入数据文件。
 
-#tabimg("9.23", [模拟输入数据文件：通过$G gamma = 7 - nu_Z$ 自旋共振加速。为了避免耗时记录到 ZGOUBI.plt，OPTIONS\[.plt=0\] 在所有磁铁中强制使用 $I L = 0$], "figures/tab_9_22.jpg", width: 75.8%)
+#tabimg("9.23", [模拟输入数据文件：通过$G gamma = 7 - nu_Z$ 自旋共振加速。为了避免耗时记录到 ZGOUBI.plt，OPTIONS\[.plt=0\] 在所有磁铁中强制使用 $I L = 0$], "figures/tab_9_22.svg", width: 75.8%)
 
 跟踪结果如图 9.38 和 9.39 所示。自旋运动在$d p / p eq.not 0$（图9.40）三种情况下具有多重共振交叉，这是同步加速器运动的效应。
 
-#fig("9.38", [通过$G gamma = 7 - nu_Z$ 自旋共振加速：Y、Z 粒子运动和$D - 1 = delta p / p$，作为转动的函数。从 ZGOUBI.fai 读取逐段数据], "figures/fig_9_51.jpg", width: 86%)
+#fig("9.38", [通过$G gamma = 7 - nu_Z$ 自旋共振加速：Y、Z 粒子运动和$D - 1 = delta p / p$，作为转动的函数。从 ZGOUBI.fai 读取逐段数据], "figures/fig_9_50.svg", width: 86%)
 
-#fig("9.39", [通过$G gamma = 7 - nu_Z$自旋共振进行自旋运动。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[39,23\] $S_Z$ 与回合； 7 绘制], "figures/fig_9_52.jpg", width: 86%)
+#fig("9.39", [通过$G gamma = 7 - nu_Z$自旋共振进行自旋运动。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[39,23\] $S_Z$ 与回合； 7 绘制], "figures/fig_9_51.svg", width: 86%)
 
-#fig("9.40", [由于能量振荡而产生多重共振交叉。自旋共振位于$G gamma = 7 - nu_Z approx 3.39$，即$E approx 836$ MeV（水平线）], "figures/fig_9_53.jpg", width: 86%)
+#fig("9.40", [由于能量振荡而产生多重共振交叉。自旋共振位于$G gamma = 7 - nu_Z approx 3.39$，即$E approx 836$ MeV（水平线）], "figures/fig_9_53.svg", width: 86%)
 
 #block(width: 100%, above: 0.8em, below: 0.4em)[
   #set par(first-line-indent: 0pt, leading: 0.7em)

@@ -520,7 +520,7 @@
     draw.content(P(770, yy), anchor: "west", text(size: 8.5pt, fill: c-ink, txt))
   }
   mini-pfd(878, 408, 1000, 492)
-  draw.content(P(928, 499), anchor: "center", text(size: 6.5pt, style: "italic", fill: c-ink)[TAC#sub[col] = f(x)])
+  draw.content(P(928, 499), anchor: "center", text(size: 6.5pt, style: "italic", fill: c-ink)[TAC#sub[列] = f(x)])
   // 列向量公式（手工排布，避免矩阵括号过大挤出面板）
   draw.content(P(930, 512), anchor: "center", text(size: 5.5pt, fill: c-ink, $x^I$))
   draw.content(P(930, 523), anchor: "center", text(size: 5.5pt, fill: c-ink, $x^(II)$))

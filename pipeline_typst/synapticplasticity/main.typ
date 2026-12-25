@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // ============================================================
 //  《突触可塑性：神经生物学、神经解剖学与临床神经科学》

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 分布式共识与区块链基础（ Foundations of Distributed Consensus and Blockchains ）
 // 原作者：Elaine Shi（2020 年预印草稿）；中文翻译：坟头草
@@ -27,8 +28,8 @@
     align(center, text(size: 19pt, weight: "bold", it.body))
   })
 }
-#show heading.where(level: 2): it => block(above: 1.15em, below: 0.65em, text(size: 13.5pt, weight: "bold")[#counter(heading).display()　#it.body])
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.5em, text(size: 11.5pt, weight: "bold")[#counter(heading).display()　#it.body])
+#show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, text(size: 13.5pt, weight: "bold")[#counter(heading).display()　#it.body])
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, text(size: 11.5pt, weight: "bold")[#counter(heading).display()　#it.body])
 
 // 参考文献不使用章节编号
 #show heading.where(level: 1, outlined: false): it => block(above: 1.5em, below: 1.4em, align(center, text(size: 18pt, weight: "bold", it.body)))

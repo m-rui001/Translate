@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 文化损失的经济学：北美原住民社群的伤害与韧性
 // 原作者：Mukesh Eswaran

@@ -878,7 +878,7 @@ Cahill et al. (2003) 首次尝试将这一方法用于德语，使用的是 TiGe
 
 #ex(30)[
   #align(center)[
-    #fs(
+    #scale(84%, fs(
       ("XCOMP.PRED", fs(
         ("SPEC", fs(("POSS", fs(("PRED", "PRO"))))),
         ("PRED", "WELT")
@@ -895,7 +895,7 @@ Cahill et al. (2003) 首次尝试将这一方法用于德语，使用的是 TiGe
         ("COORD-FORM", "UND")
       )),
       ("PRED", "IST")
-    )
+    ))
   ]
 ]
 

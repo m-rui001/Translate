@@ -243,8 +243,8 @@
 }
 
 #let ref-entry(body) = {
-  block(above: 0.24em, below: 0.24em, width: 100%)[
-    #set par(first-line-indent: 0pt, hanging-indent: 1.6em, justify: true, leading: 0.72em)
+  block(above: 1.0em, below: 0.9em, width: 100%)[
+    #set par(first-line-indent: 0pt, hanging-indent: 1.6em, justify: true, leading: 0.82em)
     #set text(font: ("Times New Roman", "Noto Serif SC"), size: 9.1pt)
     #body
   ]
@@ -280,12 +280,12 @@
     #set text(size: 19.5pt, fill: accent)
     #it
   ]
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 12.6pt, fill: accent2)
     #it
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 11.1pt, fill: accent2, style: "italic")
     #it

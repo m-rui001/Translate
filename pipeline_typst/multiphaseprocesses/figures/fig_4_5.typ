@@ -4,7 +4,7 @@
 //
 // 左侧：实验点（Exp.，带误差棒）与 van't Riet (1979)、Smith et al. (1977)、
 //        Baczkiewicz & Michalski (1988) 关联式曲线；曲线自 n≈450 rpm 起绘制。
-// 右侧：p = 30 bar, T = 90 °C 条件下的图例表格（灰分隔线、白底圆角框）。
+// 右侧：p = 30 bar, T = 90°C 条件下的图例表格（灰分隔线、白底圆角框）。
 // 坐标、曲线、数据点与误差棒均按原图像素实测。
 // =====================================================================
 #import "@preview/cetz:0.5.3": canvas, draw
@@ -103,7 +103,7 @@
     draw.content(P(xx - 2.5, 379), anchor: "center", text(size: 8.2pt, lab))
   }
   // y 主刻度：0.0..0.6，步长 0.1（刻度在框内侧，无次刻度）
-  for (k, lab) in ((0, "0.0"), (1, "0.1"), (2, "0.2"), (3, "0.3"), (4, "0.4"), (5, "0.5"), (6, "0.6")) {
+  for (k, lab) in ((0, "0,0"), (1, "0,1"), (2, "0,2"), (3, "0,3"), (4, "0,4"), (5, "0,5"), (6, "0,6")) {
     let yy = Y(k * 0.1)
     if k > 0 and k < 6 { draw.line(P(93, yy), P(99, yy), stroke: (paint: c-blk, thickness: 1pt)) }
     draw.content(P(72, yy + 0.5), anchor: "east", text(size: 8.2pt, lab))
@@ -139,7 +139,7 @@
   // ---- 五、轴标题 ----------------------------------------------------
   draw.content(P(306, 416), anchor: "center", text(size: 10.2pt)[Stirring frequency n [rpm]])
   draw.content(P(25, 196), anchor: "center",
-    text(size: 9.7pt, rotate(-90deg, reflow: true)[Vol. mass transfer coefficient k#sub[L] a [s#super[−1]]]))
+    text(size: 9.7pt, rotate(-90deg, reflow: true)[Vol. mass transfer coefficient k#sub[L]a [s#super[−1]]]))
 
   // ---- 六、右侧图例表格 ----------------------------------------------
   // 白底圆角框 + 灰色分隔线（横 3 条、竖 1 条）
@@ -149,38 +149,38 @@
   }
   draw.line(P(646.5, 57), P(646.5, 355), stroke: (paint: c-gry, thickness: 1pt))
   // 表头
-  draw.content(P(549, 42), anchor: "west", text(size: 10.3pt)[p = 30 bar, T = 90 °C])
+  draw.content(P(549, 42), anchor: "west", text(size: 10.3pt)[p = 30 bar, T = 90°C])
   // 左列：体系名
-  draw.content(P(587, 100), anchor: "center", text(size: 10pt)[water])
-  draw.content(P(587, 191), anchor: "center", text(size: 10pt)[dodecane])
+  draw.content(P(587, 100), anchor: "center", text(size: 10pt)[水])
+  draw.content(P(587, 191), anchor: "center", text(size: 10pt)[十二烷])
   draw.content(P(587, 289), anchor: "center", text(size: 10pt)[TMS])
-  draw.content(P(585, 317), anchor: "center", text(size: 10pt)[(systeml)])
+  draw.content(P(585, 317), anchor: "center", text(size: 10pt)[(systemI)])
 
   // 右列：图标 + 文字（图标 x=664..704，标记中心 684，文字左沿 719.5）
   let tx = 719.5
   let lt = 10pt
   // water
   diamond(684, 76, c-blu, r: 7.5)
-  draw.content(P(tx, 75), anchor: "west", text(size: lt)[Exp.])
+  draw.content(P(tx, 75), anchor: "west", text(size: lt)[实验])
   draw.line(P(664, 104), P(704, 104), stroke: (paint: c-blu, thickness: 1.5pt))
-  draw.content(P(tx, 104), anchor: "west", text(size: lt)[van't Riet, 1979])
+  draw.content(P(tx, 104), anchor: "west", text(size: lt)[van't Riet，1979年])
   draw.line(P(664, 131), P(704, 131), stroke: (paint: c-blu, thickness: 1.5pt, dash: (8pt, 3.4pt)))
-  draw.content(P(tx, 131), anchor: "west", text(size: lt)[Smith et al., 1977])
+  draw.content(P(tx, 131), anchor: "west", text(size: lt)[Smith 等人，1977年])
   // dodecane
   circle(683.5, 166, c-yel, r: 7)
-  draw.content(P(tx, 166), anchor: "west", text(size: lt)[Exp.])
+  draw.content(P(tx, 166), anchor: "west", text(size: lt)[实验])
   draw.line(P(664, 193.5), P(704, 193.5), stroke: (paint: c-yel, thickness: 1.5pt))
-  draw.content(P(tx, 194), anchor: "west", text(size: lt)[van't Riet, 1979])
+  draw.content(P(tx, 194), anchor: "west", text(size: lt)[van't Riet，1979年])
   draw.line(P(664, 222), P(704, 222), stroke: (paint: c-yel, thickness: 1.5pt, dash: (8pt, 3.4pt)))
-  draw.content(P(tx, 222), anchor: "west", text(size: lt)[Smith et al., 1977])
+  draw.content(P(tx, 222), anchor: "west", text(size: lt)[Smith 等人，1977年])
   // TMS
   square(682, 257, c-grn, r: 6.5)
-  draw.content(P(tx, 258), anchor: "west", text(size: lt)[Exp.])
+  draw.content(P(tx, 258), anchor: "west", text(size: lt)[实验])
   draw.line(P(664, 286.5), P(704, 286.5), stroke: (paint: c-grn, thickness: 1.5pt))
-  draw.content(P(tx, 286), anchor: "west", text(size: lt)[van't Riet, 1979])
+  draw.content(P(tx, 286), anchor: "west", text(size: lt)[van't Riet，1979年])
   draw.line(P(664, 313.5), P(704, 313.5), stroke: (paint: c-grn, thickness: 1.5pt, dash: (8pt, 3.4pt)))
-  draw.content(P(tx, 314), anchor: "west", text(size: lt)[Smith et al., 1977])
+  draw.content(P(tx, 314), anchor: "west", text(size: lt)[Smith 等人，1977年])
   // 黑色关联式
   draw.line(P(664, 341), P(704, 341), stroke: (paint: c-blk, thickness: 1.7pt))
-  draw.content(P(tx, 341), anchor: "west", text(size: lt)[Baczkiewicz and Michalski, 1988])
+  draw.content(P(tx, 341), anchor: "west", text(size: lt)[Baczkiewicz和Michalski，1988年])
 })

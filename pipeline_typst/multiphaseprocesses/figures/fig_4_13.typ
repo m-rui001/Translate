@@ -72,7 +72,8 @@
     bond-stroke: mol-stroke,
   )
 
-  // --- 加号 ---
+  // --- 两个加号：第一个位于两种调聚物之间，第二个位于 “other telomers” 之前 ---
+  draw.content(P(482, 104), text(size: 13pt, fill: c-ink)[+], anchor: "center")
   draw.content(P(744, 102), text(size: 13pt, fill: c-ink)[+], anchor: "center")
 
   // --- 产物 2：尾-头调聚物（tail-to-head telomer） ---
@@ -83,13 +84,13 @@
   )
 
   // --- 说明文字（按原图位置） ---
-  lab(55, 204, [β-myrcene])
+  lab(55, 204, [β-月桂烯])
   lab(55, 228, [X = 91%])
-  lab(335, 204, [tail-to-tail])
-  lab(335, 233, [telomer])
-  lab(335, 253, [(tt-telomer)])
+  lab(335, 204, [尾-尾])
+  lab(335, 233, [调聚物])
+  lab(335, 253, [（尾-尾调聚物）])
   lab(335, 272, [S = 93%])
-  lab(602, 204, [tail-to-head telomer])
-  lab(800, 91, [other])
-  lab(800, 111, [telomers])
+  lab(602, 204, [尾-头调聚物])
+  lab(800, 91, [其他])
+  lab(800, 111, [调聚物])
 })

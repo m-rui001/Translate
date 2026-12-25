@@ -35,6 +35,15 @@
 // 基础图元
 // ---------------------------------------------------------------------
 
+// 半椭圆弧采样（角度 y 向上为正；0..180 为上半弧，180..360 为下半弧）
+#let half-arc(cx, cy, rx, ry, from, to, n: 36) = {
+  range(n + 1).map(i => {
+    let a = (from + (to - from) * i / n) * 1deg
+    (cx + rx * calc.cos(a), cy - ry * calc.sin(a))
+  })
+}
+#let to-pts(pts) = pts.map(p => P(p.at(0), p.at(1)))
+
 // 搅拌桨（“蝴蝶”双叶片）：中心 (cx, cy)，每片叶片长 L、外缘半高 h
 #let impeller(cx, cy, L: 21, h: 10) = {
   let blade(sign) = {
@@ -83,14 +92,14 @@
 //   xc：中心 x；hw：半宽；yt：直壁顶（圆顶起点）；yb：直壁底（圆底起点）；ry：圆顶/圆底半径
 //   liquid：液体列表，每项 (颜色, 上边界 y)（自上而下），最底层贴合圆底；
 //   jacket：是否画红色夹套；stir-y：搅拌桨中心高度
-#let vessel(xc, hw, yt, yb, ry, liquid, jacket: false, stir-y: 252) = {
-  let ryb = 26 // 圆底垂直半径
+#let vessel(xc, hw, yt, yb, ry, liquid, jacket: false, stir-y: 252, stir: true) = {
+  let ryb = 26 // 圆底垂直半径（原图釜底最低点约 y=298）
   // --- 红色加热夹套（画在釜体之下，露出釜底与下半段侧壁外侧） ---
   if jacket {
     let jh = 10 // 夹套壁厚
     // 夹套外形：左壁 (xc-hw-jh, 232) 向下绕过釜底到右壁，再回到 232
     let out-pts = ()
-    out-pts.push(P(xc - hw - jh, 232))
+    out-pts.push(P(xc - hw - jh, 227))
     // 左下四分之一椭圆（外扩 jh）
     for i in range(0, 19) {
       let th = (180 + i * 5) * 1deg
@@ -100,27 +109,27 @@
       let th = (-90 + i * 5) * 1deg
       out-pts.push(P(xc + (hw + jh) * calc.cos(th), yb + (ryb + jh) * (-calc.sin(th))))
     }
-    out-pts.push(P(xc + hw + jh, 232))
+    out-pts.push(P(xc + hw + jh, 227))
     draw.line(..out-pts, close: true, fill: c-red, stroke: stroke(paint: c-ink, thickness: 1pt))
     // 夹套上的白色交叉网格（示意换热夹套的盘管/格栅）
     let n = 0
     let x = xc - hw - jh + 6
     while x < xc + hw + jh {
       // 仅在夹套区域内画竖线（粗略限制在釜体轮廓外侧）
-      draw.line(P(x, 233), P(x, yb + ryb + jh - 2), stroke: stroke(paint: c-hatch, thickness: 0.5pt))
+      draw.line(P(x, 228), P(x, yb + ryb + jh - 2), stroke: stroke(paint: c-hatch, thickness: 0.5pt))
       x += 7
       n += 1
     }
     // 水平网格线
-    let y = 236
+    let y = 231
     while y < yb + ryb + jh {
       draw.line(P(xc - hw - jh + 1, y), P(xc + hw + jh - 1, y), stroke: stroke(paint: c-hatch, thickness: 0.5pt))
       y += 7
     }
     // 用釜体白色底盖住夹套内缘的网格（下面会再绘液体覆盖）
     draw.rect(P(xc - hw, yt), P(xc + hw, yb), fill: white, stroke: none)
-    draw.arc(P(xc + hw, yt), start: 0deg, stop: 180deg, radius: (hw * u, ry * u), fill: white, stroke: none)
-    draw.arc(P(xc - hw, yb), start: 180deg, stop: 360deg, radius: (hw * u, ryb * u), fill: white, stroke: none)
+    draw.line(..to-pts(half-arc(xc, yt, hw, ry, 0, 180)), fill: white, stroke: none, close: true)
+    draw.line(..to-pts(half-arc(xc, yb, hw, ryb, 180, 360)), fill: white, stroke: none, close: true)
   }
   // --- 釜内各液层（自上而下） ---
   // 最上层以上的空间保持白色
@@ -129,31 +138,34 @@
     draw.rect(P(xc - hw, ytop), P(xc + hw, ybot), fill: col, stroke: none)
     if i + 1 == liquid.len() {
       // 最底层接圆底半椭圆
-      draw.arc(P(xc - hw, yb), start: 180deg, stop: 360deg, radius: (hw * u, ryb * u), fill: col, stroke: none)
+      draw.line(..to-pts(half-arc(xc, yb, hw, ryb, 180, 360)), fill: col, stroke: none, close: true)
     }
   }
-  // --- 釜体轮廓：顶圆顶 + 两侧直壁 + 底圆底 ---
+  // --- 釜体轮廓：顶圆顶 + 两侧直壁 + 底圆底（用椭圆采样，避免 CeTZ arc 起点/半径造成的压扁） ---
   let s = stroke(paint: c-ink, thickness: lw)
-  draw.arc(P(xc + hw, yt), start: 0deg, stop: 180deg, radius: (hw * u, ry * u), stroke: s)
+  draw.line(..to-pts(half-arc(xc, yt, hw, ry, 0, 180)), stroke: s)
   draw.line(P(xc - hw, yt), P(xc - hw, yb), stroke: s)
   draw.line(P(xc + hw, yt), P(xc + hw, yb), stroke: s)
-  draw.arc(P(xc - hw, yb), start: 180deg, stop: 360deg, radius: (hw * u, ryb * u), stroke: s)
-  // --- 搅拌轴 + 桨叶 ---
-  draw.line(P(xc, 113), P(xc, stir-y), stroke: stroke(paint: c-ink, thickness: 1.1pt))
-  impeller(xc, stir-y)
+  draw.line(..to-pts(half-arc(xc, yb, hw, ryb, 180, 360)), stroke: s)
+  // --- 搅拌轴 + 桨叶（分层槽原图无搅拌器，用 stir: false 关闭） ---
+  if stir {
+    draw.line(P(xc, 113), P(xc, stir-y), stroke: stroke(paint: c-ink, thickness: 1.1pt))
+    impeller(xc, stir-y)
+  }
 }
 
 // 点阵两相区：在矩形内画细密的“黄色底 + 绿色十字点”纹理，表示分散的两相区
 #let checker(x0, x1, y0, y1) = {
-  draw.rect(P(x0, y0), P(x1, y1), fill: rgb("#8AAFC0"), stroke: none)
-  let dx = 3
-  let dy = 3
+  // 原图两相区为黄底上密排青绿色点阵（平均色偏青绿，非纯黄）
+  draw.rect(P(x0, y0), P(x1, y1), fill: rgb("#F5C63C"), stroke: none)
+  let dx = 4
+  let dy = 4
   let row = 0
   let y = y0 + 1
   while y < y1 {
     let x = x0 + 1 + (if calc.odd(row) { dx / 2 } else { 0 })
     while x < x1 {
-      draw.circle(P(x, y), radius: 1.7 * u, fill: rgb("#B9C83F"), stroke: none)
+      draw.circle(P(x, y), radius: 1.75 * u, fill: rgb("#4CAFC0"), stroke: none)
       x += dx
     }
     y += dy
@@ -186,7 +198,7 @@
   // --- 左：第一釜（基体材料 + 萃取剂加入） ---
   {
     let xc = 172.75
-    vessel(xc, 59.25, 172, 272, 32, ((c-blue, 199),), jacket: true)
+    vessel(xc, 59.25, 174, 272, 30, ((c-blue, 199),), jacket: true)
     // 液位标记
     level-mark(219, 196)
     // 加料漏斗与搅拌轴（轴自漏斗底部向下）
@@ -202,15 +214,15 @@
     draw.line(P(270, 100), P(295, 100), stroke: ds)
     draw.line(P(295, 100), P(295, 128), stroke: ds)
     down-tip(295, 137)
-    draw.content(P(225, 82), text(size: 10.5pt, fill: c-ink)[萃取剂], anchor: "west")
+    draw.content(P(214, 90), text(size: 10.5pt, fill: c-ink)[萃取剂], anchor: "west")
   }
   // --- 中：第二釜（萃取柱，绿色点阵两相区） ---
   {
     let xc = 329
-    vessel(xc, 39.5, 172, 272, 32, (), stir-y: 254)
+    vessel(xc, 39.5, 174, 272, 30, (), stir-y: 254)
     // 点阵两相区（y 197..272 矩形 + 圆底部分用近似矩形截断到圆弧）
     checker(290, 368.5, 197, 272)
-    draw.arc(P(289.5, 272), start: 180deg, stop: 360deg, radius: (39.5 * u, 26 * u), fill: rgb("#8FC6A0"), stroke: none)
+    draw.line(..to-pts(half-arc(329.25, 272, 39.5, 26, 180, 360)), fill: rgb("#F5C63C"), stroke: none, close: true)
     // 圆底内的点阵
     let row = 0
     let y = 273
@@ -219,7 +231,7 @@
       let hw = 39.5 * calc.sqrt(calc.max(0, 1 - t * t))
       let x = 329.5 - hw + 1 + (if calc.odd(row) { 2 } else { 0 })
       while x < 329.5 + hw - 1 {
-        draw.circle(P(x, y), radius: 1.35 * u, fill: rgb("#BECB4A"), stroke: none)
+        draw.circle(P(x, y), radius: 1.75 * u, fill: rgb("#4CAFC0"), stroke: none)
         x += 4
       }
       y += 4
@@ -228,10 +240,10 @@
     // 釜体轮廓重绘（覆盖点阵边缘）
     let xc2 = 329
     let s = stroke(paint: c-ink, thickness: lw)
-    draw.arc(P(xc2 + 39.5, 172), start: 0deg, stop: 180deg, radius: (39.5 * u, 32 * u), stroke: s)
-    draw.line(P(xc2 - 39.5, 172), P(xc2 - 39.5, 272), stroke: s)
-    draw.line(P(xc2 + 39.5, 172), P(xc2 + 39.5, 272), stroke: s)
-    draw.arc(P(xc2 - 39.5, 272), start: 180deg, stop: 360deg, radius: (39.5 * u, 26 * u), stroke: s)
+    draw.line(..to-pts(half-arc(xc2, 174, 39.5, 30, 0, 180)), stroke: s)
+    draw.line(P(xc2 - 39.5, 174), P(xc2 - 39.5, 272), stroke: s)
+    draw.line(P(xc2 + 39.5, 174), P(xc2 + 39.5, 272), stroke: s)
+    draw.line(..to-pts(half-arc(xc2, 272, 39.5, 26, 180, 360)), stroke: s)
     // 搅拌轴与桨叶
     draw.line(P(xc, 113), P(xc, 254), stroke: stroke(paint: c-ink, thickness: 1.1pt))
     impeller(xc, 254)
@@ -249,12 +261,13 @@
   // --- 右：第三容器（分层槽：上黄下蓝） ---
   {
     let xc = 467
-    vessel(xc, 39.5, 172, 272, 32, ((c-yellow, 197), (c-blue, 255)), stir-y: 254)
+    // 分层槽无搅拌器（原图仅两液相与液位标记）
+    vessel(xc, 39.5, 174, 272, 30, ((c-yellow, 197), (c-blue, 255)), stir: false)
     level-mark(495, 195)
     level-mark(495, 254)
-    // 输出箭头与“抽取”
-    right-arrow(507, 591, 197)
-    draw.content(P(518, 228), text(size: 10.5pt, fill: c-ink)[抽取], anchor: "west")
+    // 输出箭头与“抽取”（原图箭头止于 x≈560，文字 y 中心≈223）
+    right-arrow(507, 560, 197)
+    draw.content(P(515, 223), text(size: 10.5pt, fill: c-ink)[抽取], anchor: "west")
   }
   // 底部回流线
   recycle-line(467, 173, 337, 310)
@@ -271,7 +284,7 @@
   // --- 第一釜：绿色热变形溶剂 ---
   {
     let xc = 750.25
-    vessel(xc, 59.75, 172, 272, 32, ((c-green, 199),), jacket: true)
+    vessel(xc, 59.75, 174, 272, 30, ((c-green, 199),), jacket: true)
     level-mark(794, 196)
     funnel(738)
     draw.line(P(605, 113), P(719, 113), stroke: stroke(paint: c-ink, thickness: 1.1pt))
@@ -283,16 +296,17 @@
     draw.line(P(800, 100), P(870, 100), stroke: ds)
     draw.line(P(782, 100), P(782, 128), stroke: ds)
     down-tip(782, 137)
-    draw.content(P(800, 82), text(size: 10.5pt, fill: c-ink)[萃取剂], anchor: "west")
+    draw.content(P(800, 90), text(size: 10.5pt, fill: c-ink)[萃取剂], anchor: "west")
   }
   // --- 第三容器（分层槽） ---
   {
     let xc = 907.5
-    vessel(xc, 39.5, 172, 272, 32, ((c-yellow, 197), (c-blue, 255)), stir-y: 254)
+    // 分层槽无搅拌器（原图仅两液相与液位标记）
+    vessel(xc, 39.5, 174, 272, 30, ((c-yellow, 197), (c-blue, 255)), stir: false)
     level-mark(934, 195)
     level-mark(934, 254)
-    right-arrow(947, 1032, 197)
-    draw.content(P(958, 228), text(size: 10.5pt, fill: c-ink)[抽取], anchor: "west")
+    right-arrow(947, 1001, 197)
+    draw.content(P(956, 223), text(size: 10.5pt, fill: c-ink)[抽取], anchor: "west")
   }
   // 釜一 → 分层槽 的折线箭头
   {

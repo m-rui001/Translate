@@ -214,9 +214,9 @@ $ (a_1^2 + dots + a_n^2)(b_1^2 + dots + b_n^2) = c_1^2 + dots + c_n^2 $
 == 习题
 
 #exer("1.1")[
-  Hamilton 希望找到一个乘法 $s t a r: bb(R)^3 times bb(R)^3 arrow.r bb(R)^3$，使其保持长度：
+  Hamilton 希望找到一个乘法 $star: bb(R)^3 times bb(R)^3 arrow.r bb(R)^3$，使其保持长度：
   $
-    norm(v)^2 dot norm(w)^2 = norm(v s t a r w)^2
+    norm(v)^2 dot norm(w)^2 = norm(v star w)^2
   $
   其中 $v,w in bb(R)^3$。将其按坐标展开，这样的乘法将意味着：三个平方和的乘积在 $bb(R)$ 中仍然是三个平方和。（四个平方和满足这样的规律，见式 (1.1.6)。）证明，三个平方和的这样的公式不可能作为 $bb(Z)$ 上 6 个变量的多项式环中的恒等式成立。[提示：找出一个自然数，它是两个三个平方和的乘积，却不是三个平方和。]
 ]

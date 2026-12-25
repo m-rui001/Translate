@@ -141,7 +141,7 @@
 })
 
 // ---------- 表 ----------
-#let tab(num, cap, body) = block(width: 100%, above: 10pt, below: 12pt, breakable: false, {
+#let tab(num, cap, body, brk: false) = block(width: 100%, above: 10pt, below: 12pt, breakable: brk, {
   block(width: 88%, {
     set par(first-line-indent: 0pt, justify: true, leading: 0.72em)
     set text(size: 9pt, weight: "bold")

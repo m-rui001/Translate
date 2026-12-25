@@ -512,7 +512,7 @@ void SurfaceInteraction::SkipIntersection(RayDifferential *ray,
   column-gutter: 8pt,
   row-gutter: 8pt,
   align: bottom,
-  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Textures_and_Materials__spheres-raydiffs.jpg", width: 100%)), align(center, text(size: 8pt)[(a) 使用光线微分])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Textures_and_Materials__spheres-no-raydiffs.jpg", width: 100%)), align(center, text(size: 8pt)[(b) 不使用光线微分])),
+  stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Textures_and_Materials__spheres-raydiffs.svg", width: 100%)), align(center, text(size: 8pt)[(a) 使用光线微分])), stack(dir: ttb, spacing: 4pt, align(center, image("/figures/Textures_and_Materials__spheres-no-raydiffs.svg", width: 100%)), align(center, text(size: 8pt)[(b) 不使用光线微分])),
 )
   ],
   caption: [图 10.7：(a) 对反射光线和折射光线追踪光线微分，可以确保球体中看到的图像贴图纹理得到滤波以避免走样。左边的球是玻璃，同时呈现反射和折射；右边的球是镜子，只呈现反射。注意两个球上的纹理都得到了良好的滤波。(b) 展示了不使用光线微分时出现的走样伪影。],

@@ -1,0 +1,40 @@
+// 图 4.47　171 个系统的开发与维护工作量比值（按系统指数排序，对数纵轴）
+#import "kit_es.typ": *
+
+#let W = 764
+#let H = 751
+#escanvas(W, H, 10cm, (P, u) => {
+  draw.line(P(140, 655), P(739, 655), stroke: (paint: black, thickness: 0.6pt))
+  draw.line(P(140, 655), P(140, 18), stroke: (paint: black, thickness: 0.6pt))
+  draw.line(P(140.0, 655), P(140.0, 649), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 140.0, 663, "0", size: 8.5, anchor: "north")
+  draw.line(P(329.5, 655), P(329.5, 649), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 329.5, 663, "50", size: 8.5, anchor: "north")
+  draw.line(P(519.0, 655), P(519.0, 649), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 519.0, 663, "100", size: 8.5, anchor: "north")
+  draw.line(P(709.0, 655), P(709.0, 649), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 709.0, 663, "150", size: 8.5, anchor: "north")
+  draw.line(P(140, 42.0), P(146, 42.0), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 42.0, "50.00", size: 8.5, anchor: "east")
+  draw.line(P(140, 123.5), P(146, 123.5), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 123.5, "20.00", size: 8.5, anchor: "east")
+  draw.line(P(140, 184.5), P(146, 184.5), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 184.5, "10.00", size: 8.5, anchor: "east")
+  draw.line(P(140, 246.5), P(146, 246.5), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 246.5, "5.00", size: 8.5, anchor: "east")
+  draw.line(P(140, 327.5), P(146, 327.5), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 327.5, "2.00", size: 8.5, anchor: "east")
+  draw.line(P(140, 389.5), P(146, 389.5), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 389.5, "1.00", size: 8.5, anchor: "east")
+  draw.line(P(140, 450.5), P(146, 450.5), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 450.5, "0.50", size: 8.5, anchor: "east")
+  draw.line(P(140, 532.0), P(146, 532.0), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 532.0, "0.20", size: 8.5, anchor: "east")
+  draw.line(P(140, 593.5), P(146, 593.5), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 593.5, "0.10", size: 8.5, anchor: "east")
+  draw.line(P(140, 655.0), P(146, 655.0), stroke: (paint: black, thickness: 0.6pt))
+  T(P, 134, 655.0, "0.05", size: 8.5, anchor: "east")
+  T(P, 430, 700, "系统指数", size: 11, anchor: "north", fill: black)
+  TY(P, 52, 340, "开发/维护", size: 11)
+  for p in ((147.0, 24.9), (151.1, 37.9), (154.8, 55.6), (160.7, 74.5), (168.6, 99.7), (236.7, 221.2), (729.4, 589.6), (734.1, 607.1)) { mark(P, p.at(0), p.at(1), kind: "plus", color: rgb("#d06040"), size: 6, width: 1.8) }
+})

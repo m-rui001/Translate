@@ -178,17 +178,17 @@
     ]
   }
   // 三级：节标题
-  show heading.where(level: 3): it => block(above: 1.25em, below: 0.62em)[
+  show heading.where(level: 3): it => block(above: 1.25em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent, it.body)
   ]
   // 四级：小节标题
-  show heading.where(level: 4): it => block(above: 1.0em, below: 0.48em)[
+  show heading.where(level: 4): it => block(above: 1.0em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it.body)
   ]
   // 五级：更小一级的小节标题
-  show heading.where(level: 5): it => block(above: 0.85em, below: 0.4em)[
+  show heading.where(level: 5): it => block(above: 0.85em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.6pt, fill: accent2, it.body)
   ]

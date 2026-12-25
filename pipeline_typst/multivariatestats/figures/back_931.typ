@@ -1,0 +1,23 @@
+// 附录页面 back_931：由原书扫描页重排的矢量页面（Typst 文本 + 绝对坐标，中文注释）
+// 画布 14.0cm × 17.28cm；坐标为原图像素按 833px→14cm 换算。
+#set page(width: 14.0cm, height: 17.28cm, margin: 0pt, fill: white)
+#set text(font: ("Times New Roman", "Noto Serif SC"), size: 7.5pt, lang: "en", fill: rgb("#111111"))
+#let u = 1cm * 14.0 / 833.0
+#place(top + left, dx: 73.0 * u, dy: 22.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "Tim Wirtz, G. Akemann, Thomas Guhr, M. Kieburg and R. Wegner (2015): The smallest"))
+#place(top + left, dx: 91.0 * u, dy: 44.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "eigenvalue distribution in the real Wishart-Laguerre ensemble with even topology. Jour-"))
+#place(top + left, dx: 92.0 * u, dy: 68.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "nal of Physics A: Mathematical and Theoretical, 48.https:/doi.org/10.1098/1751-8113/"))
+#place(top + left, dx: 91.0 * u, dy: 91.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "48/24/245202."))
+#place(top + left, dx: 73.0 * u, dy: 123.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "Soonyu Yu, Jaena Ryu and Kyoohong Park (2014): A derivation of anti-Wishart distribu-"))
+#place(top + left, dx: 91.0 * u, dy: 148.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "tion.Journal of Multivariate Analysis, 131, 121-125."))
+#place(top + left, dx: 73.0 * u, dy: 180.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "Alberto Zanella, Marco Chiani and Moe Z. Win (2009): On the marginal distribution of"))
+#place(top + left, dx: 91.0 * u, dy: 203.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "the eigenvalues of Wishart matrices. IEEE Transactions on Communications, 57, 1050-"))
+#place(top + left, dx: 88.0 * u, dy: 220.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "1060."))
+#place(top + left, dx: 70.0 * u, dy: 255.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "Lorenzo Zaninetti (2020): New probability distributions in astrophysics: III. The trun-"))
+#place(top + left, dx: 90.0 * u, dy: 279.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "cated Max well-Boltzmann distributions. International Journal of Astronomy and Astro-"))
+#place(top + left, dx: 90.0 * u, dy: 300.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "physics, 10, 191-202."))
+#place(top + left, dx: 72.0 * u, dy: 336.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "Lorenzo Zaninetti (2021): New probability distributions in astrophysics: V. The truncated"))
+#place(top + left, dx: 92.0 * u, dy: 359.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "Weibull distribution. International Journal of Astronomy and Astrophysics, 11, 133-"))
+#place(top + left, dx: 89.0 * u, dy: 380.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "149."))
+#place(top + left, dx: 71.0 * u, dy: 412.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "Xingfu Zhang, Hyukjun Gweon and Serge B. Provost (2020): Threshold moving ap-"))
+#place(top + left, dx: 90.0 * u, dy: 436.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "proaches for addressing the class imbalance problem and their application to multi-label"))
+#place(top + left, dx: 91.0 * u, dy: 461.0 * u - 0.045cm, text(size: 7.5pt, weight: "regular", style: "normal", fill: rgb("#111111"), "classification, pp.72-77.ICAIP2020, https:/doi.org/10.1145/3441250.3441274"))

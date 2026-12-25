@@ -24,15 +24,13 @@
 #let P(x, y) = (x * u, -y * u)
 
 #let c-ink = rgb("#000000")
-#let ar-st = stroke(paint: c-ink, thickness: 1.1pt)
+#let ar-st = stroke(paint: c-ink, thickness: 0.9pt)
 
 // 反应箭头：水平直线 + 实心箭头头部
 #let rxn-arrow(x0, x1, y) = {
-  draw.line(P(x0, y), P(x1 - 8, y), stroke: ar-st)
-  draw.line(
-    P(x1, y), P(x1 - 14, y - 7), P(x1 - 14, y + 7),
-    close: true, fill: c-ink, stroke: none,
-  )
+  // 原图采用开放 V 形箭头（细线），不是实心三角箭头
+  draw.line(P(x0, y), P(x1, y), stroke: ar-st)
+  draw.line(P(x1 - 13, y - 6), P(x1, y), P(x1 - 13, y + 6), stroke: ar-st)
 }
 
 // 居中文字（px 为原图像素位置；size 为字号）
@@ -67,15 +65,15 @@
   // ===================================================================
   // 第 1 行：Cross-Coupling
   // ===================================================================
-  atom(53, 55, text(size: 12pt, weight: "bold", [Cross-]))
-  atom(53, 82, text(size: 12pt, weight: "bold", [Coupling]))
+  atom(53, 55, text(size: 12pt, weight: "bold", [交叉-]))
+  atom(53, 82, text(size: 12pt, weight: "bold", [偶联]))
 
   // --- 原料 1：1-(2-碘苯基)-3-苯基脲 ---
   // SMILES: O=C(Nc1ccccc1)Nc1ccccc1I
   mol("O=C(Nc1ccccc1)Nc1ccccc1I", 264, 59, s-mol, font-size: 8.5pt, rotation: 90deg)
 
   // 加号
-  atom(360, 64, text(size: 14pt, weight: "bold", [+]))
+  atom(360, 64, text(size: 12pt)[+])
 
   // --- 原料 2：特戊腈 (CH₃)₃C–CN ---
   // SMILES: CC(C)(C){NC}，氰基以自定义标签 NC 显示
@@ -83,7 +81,7 @@
 
   // --- 反应箭头与条件 ---
   rxn-arrow(498, 660, 60)
-  atom(577, 46, text(size: 10pt, weight: "bold", [[Pd]]))
+  atom(577, 46, text(size: 10pt)[[Pd]])
   atom(584, 83, [DMF/decane], size: 9pt)
   atom(584, 108, [18h], size: 9pt)
   atom(869, 33, text(size: 11pt, weight: "bold", [Y = 82%]))
@@ -95,14 +93,14 @@
   // ===================================================================
   // 第 2 行：Click-Reaction
   // ===================================================================
-  atom(38, 224, text(size: 12pt, weight: "bold", [Click-]))
-  atom(52, 249, text(size: 12pt, weight: "bold", [Reaction]))
+  atom(38, 224, text(size: 12pt, weight: "bold", [点击-]))
+  atom(52, 249, text(size: 12pt, weight: "bold", [反应]))
 
   // --- 原料 1：苯乙炔 ---
   // SMILES: C#Cc1ccccc1
-  mol("C#Cc1ccccc1", 321, 247, 0.36, font-size: 8.5pt, rotation: 0deg)
+  mol("C#Cc1ccccc1", 321, 247, 0.36, font-size: 8.5pt, rotation: 30deg)
 
-  atom(362, 230, text(size: 14pt, weight: "bold", [+]))
+  atom(362, 230, text(size: 12pt)[+])
 
   // --- 原料 2：对叠氮甲基溴苯 ---
   // SMILES: Brc1ccc(C{N_3})cc1（末端叠氮基以 N₃ 标签显示）
@@ -110,7 +108,7 @@
 
   // --- 反应箭头与条件 ---
   rxn-arrow(498, 660, 240)
-  atom(584, 227, text(size: 10pt, weight: "bold", [[Cu]]))
+  atom(584, 227, text(size: 10pt)[[Cu]])
   atom(584, 262, [DMF/decane], size: 9pt)
   atom(584, 285, [10 h], size: 9pt)
   atom(833, 240, text(size: 11pt, weight: "bold", [Y = 88%]))
@@ -123,13 +121,13 @@
   // 第 3 行：Heck reaction
   // ===================================================================
   atom(36, 399, text(size: 12pt, weight: "bold", [Heck]))
-  atom(50, 424, text(size: 12pt, weight: "bold", [reaction]))
+  atom(50, 424, text(size: 12pt, weight: "bold", [反应]))
 
   // --- 原料 1：6-氯-2-[(E)-2-(3-(1-羟基烯丙基)苯基)乙烯基]喹啉 ---
   // SMILES: C=CC(O)c1cccc(/C=C/c2ccc3cc(Cl)ccc3n2)c1
   mol("C=CC(O)c1cccc(/C=C/c2ccc3cc(Cl)ccc3n2)c1", 226, 414, 0.35, font-size: 8.5pt, rotation: 90deg, mirror: "vertical")
 
-  atom(370, 415, text(size: 14pt, weight: "bold", [+]))
+  atom(370, 415, text(size: 12pt)[+])
 
   // --- 原料 2：2-碘苯甲酸甲酯 ---
   // SMILES: {>OMe}C(=O)c1ccccc1I（甲酯以 OMe 标签显示）
@@ -137,7 +135,7 @@
 
   // --- 反应箭头与条件 ---
   rxn-arrow(498, 660, 409)
-  atom(577, 388, text(size: 10pt, weight: "bold", [[Pd]]))
+  atom(577, 388, text(size: 10pt)[[Pd]])
   atom(579, 429, [NEt#sub[3], DMF/decane], size: 9pt)
   atom(562, 448, [6 h], size: 9pt)
   atom(805, 480, text(size: 11pt, weight: "bold", [Y = 82%]))

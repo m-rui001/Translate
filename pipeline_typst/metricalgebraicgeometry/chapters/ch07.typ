@@ -15,7 +15,7 @@
 ]
 
 #proof[
-  引言段中定义中轴的那句话可以用多项式不等式以及“至少存在两个点”中的存在量词表达。由 Tarski 量词消去定理，$op("Med")(X)$ 存在无量词公式。因此中轴是半代数的。 ∎
+  引言段中定义中轴的那句话可以用多项式不等式以及“至少存在两个点”中的存在量词表达。由 Tarski 量词消去定理，$op("Med")(X)$ 存在无量词公式。因此中轴是半代数的。 
 ]
 
 可达性 $tau (X)$ 定义为所有使 $X$ 的指数映射限制在长度小于 $epsilon$ 的法向量上是微分同胚的 $epsilon$ 的上确界。这蕴涵：所有到 $X$ 的距离小于 $tau (X)$ 的点 $u in RR^n$ 在 $X$ 上有唯一最近点。因此，$X$ 与其到中轴的距离必然至少为 $tau (X)$。这表明可达性与中轴紧密联系。下一定理使这一联系更精确。命题 7.2 可用作奇异簇可达性的定义。可达性的另一种刻画将在定理 7.8 中给出。
@@ -25,11 +25,11 @@
 ]
 
 #proof[
-  指数映射 $phi_epsilon : N_epsilon X -> op("Tube")(X, epsilon)$ 在 (6.12) 中由公式 $(x, v) |-> x + v$ 定义。假设 $epsilon < tau (X)$。则 $phi_epsilon$ 是微分同胚，且管状邻域 $op("Tube")(X, epsilon)$ 与中轴 $op("Med")(X)$ 不相交，否则 $phi_epsilon$ 不可能单射。因此，$X$ 到 $op("Med")(X)$ 的距离至少为 $tau (X)$。为证明反向不等式，设 $epsilon > 0$ 小于 $X$ 到 $op("Med")(X)$ 的距离。固定 $op("Tube")(X, epsilon)$ 中一点 $u$。$op("Med")(X)$ 的欧几里得闭包不包含 $u$。因此，在 $u$ 的开邻域 $U subset op("Tube")(X, epsilon)$ 中，各点在 $X$ 上有唯一最近点。这定义光滑映射 $U -> X$、$u |-> x(u)$。则映射 $psi_u : U -> N_epsilon X$、$u |-> (x(u), u - x(u))$ 光滑，且其逆 $psi_u^(-1) = phi_epsilon |_(psi_u (U))$ 光滑。通过对 $op("Tube")(X, epsilon)$ 的单位分解（例如见 [121, 第 2 章]），可以由局部逆 $psi_u$ 得到 $phi_epsilon$ 的全局光滑逆。因此 $phi_epsilon$ 是微分同胚，且 $epsilon < tau (X)$。 ∎
+  指数映射 $phi_epsilon : N_epsilon X -> op("Tube")(X, epsilon)$ 在 (6.12) 中由公式 $(x, v) |-> x + v$ 定义。假设 $epsilon < tau (X)$。则 $phi_epsilon$ 是微分同胚，且管状邻域 $op("Tube")(X, epsilon)$ 与中轴 $op("Med")(X)$ 不相交，否则 $phi_epsilon$ 不可能单射。因此，$X$ 到 $op("Med")(X)$ 的距离至少为 $tau (X)$。为证明反向不等式，设 $epsilon > 0$ 小于 $X$ 到 $op("Med")(X)$ 的距离。固定 $op("Tube")(X, epsilon)$ 中一点 $u$。$op("Med")(X)$ 的欧几里得闭包不包含 $u$。因此，在 $u$ 的开邻域 $U subset op("Tube")(X, epsilon)$ 中，各点在 $X$ 上有唯一最近点。这定义光滑映射 $U -> X$、$u |-> x(u)$。则映射 $psi_u : U -> N_epsilon X$、$u |-> (x(u), u - x(u))$ 光滑，且其逆 $psi_u^(-1) = phi_epsilon |_(psi_u (U))$ 光滑。通过对 $op("Tube")(X, epsilon)$ 的单位分解（例如见 [121, 第 2 章]），可以由局部逆 $psi_u$ 得到 $phi_epsilon$ 的全局光滑逆。因此 $phi_epsilon$ 是微分同胚，且 $epsilon < tau (X)$。 
 ]
 
 #ex("7.3")[
-  例 7.4 中抛物线 $X$ 的可达性为 $tau (X) = 1/2$。它实现为 $(0, 0) in X$ 与 $(0, 1/2)$ 之间的距离，而后者是 $op("Med")(X) = {(0, u_2) in RR^2 mid u_2 > 1/2}$ 的欧几里得闭包中的点。 ⋄
+  例 7.4 中抛物线 $X$ 的可达性为 $tau (X) = 1/2$。它实现为 $(0, 0) in X$ 与 $(0, 1/2)$ 之间的距离，而后者是 $op("Med")(X) = {(0, u_2) in RR^2 divides u_2 > 1/2}$ 的欧几里得闭包中的点。 ⋄
 ]
 
 我们定义*代数中轴*为中轴的 Zariski 闭包。用符号表示，
@@ -78,7 +78,7 @@ bottlenecks = solve([f; g; det([N df]); det([N dg])])")
   由定理 7.6，有 $1/2 (d^4 - 5d^2 + 4d) = 96$ 个复瓶颈。计算表明其中 36 个瓶颈是实的。它们在图 7.1 中标出。这里注意，一个点可以出现在多于一个瓶颈中。 ⋄
 ]
 
-#fig("7.1", [Trott 曲线 (2.7) 的瓶颈显示为带黄色端点的灰色法线。], image("../figures/fig-7-1.png", width: 60%))
+#fig("7.1", [Trott 曲线 (2.7) 的瓶颈显示为带黄色端点的灰色法线。], image("../figures/fig-7-1.svg", width: 60%))
 
 瓶颈的*宽度*为 $b(x, y) := 1/2 norm(x - y)$。记簇 $X$ 的最小瓶颈宽度为
 
@@ -109,7 +109,7 @@ bottlenecks = solve([f; g; det([N df]); det([N dg])])")
 
   例如见 [72, 引理 2.11] 以及注记 7.9。
 
-  设 $a$ 是从 $u$ 出发、指向顶点为 $x, y, u$ 的三角形内部的单位向量，使得 $⟨u - x, a⟩ < 0$ 且 $⟨u - y, a⟩ < 0$。这里有一个示意：从 $u$ 沿 $a$ 方向看，向量 $a$ 指向边 $x y$ 一侧。$d_x(u)$ 与 $d_y(u)$ 沿方向 $a$ 的偏导数满足 $(partial d_x)/(partial a) < 0$ 且 $(partial d_y)/(partial a) < 0$。当从 $u$ 沿方向 $a$ 移动时，从 $u$ 到 $X$ 的两个局部距离都减小。因此存在 $sigma < epsilon$ 使得 $phi_sigma$ 不是单射。于是 $tau (X) <= sigma < epsilon$，与 (7.1) 矛盾，故 $x, y, u$ 不能构成三角形。 ∎
+  设 $a$ 是从 $u$ 出发、指向顶点为 $x, y, u$ 的三角形内部的单位向量，使得 $⟨u - x, a⟩ < 0$ 且 $⟨u - y, a⟩ < 0$。这里有一个示意：从 $u$ 沿 $a$ 方向看，向量 $a$ 指向边 $x y$ 一侧。$d_x(u)$ 与 $d_y(u)$ 沿方向 $a$ 的偏导数满足 $(partial d_x)/(partial a) < 0$ 且 $(partial d_y)/(partial a) < 0$。当从 $u$ 沿方向 $a$ 移动时，从 $u$ 到 $X$ 的两个局部距离都减小。因此存在 $sigma < epsilon$ 使得 $phi_sigma$ 不是单射。于是 $tau (X) <= sigma < epsilon$，与 (7.1) 矛盾，故 $x, y, u$ 不能构成三角形。 
 ]
 
 #rem("7.9")[
@@ -120,7 +120,7 @@ bottlenecks = solve([f; g; det([N df]); det([N dg])])")
 
 本节基于 Horobeţ 与 Weinstein 的文章 [92]。固定 $RR^n$ 中不可约簇 $X$，并把 $X$ 与其在 $CC^n$ 中的 Zariski 闭包等同。$X$ 的 *ED 对应* $E_X$ 是满足如下条件的点对 $(x, u) in op("Reg")(X) times RR^n$ 所成集合的 Zariski 闭包：$x$ 是关于 $u$ 的 ED 临界点。回忆定理 2.23：
 
-#dmath[$ E_X = { (x, x + h) mid x in op("Reg")(X), (x, h) in N_X } subset.eq X times CC^n. $]
+#dmath[$ E_X = { (x, x + h) divides x in op("Reg")(X), (x, h) in N_X } subset.eq X times CC^n. $]
 
 投影 $E_X -> CC^n$ 的分支轨迹称为 *ED 判别式*或渐屈线。对平面曲线，这与 1.3 节中渐屈线的定义一致。把给定簇 $X$ 的 ED 判别式记为 $Sigma_X subset CC^n$。
 
@@ -129,7 +129,7 @@ bottlenecks = solve([f; g; det([N df]); det([N dg])])")
 #defn("7.10")[
   $X$ 的*偏移对应*是簇
 
-  #dmath[$ OC_X = (E_X times CC) inter { (x, u, epsilon) in CC^n times CC^n times CC mid x in S(u, epsilon) }. $]
+  #dmath[$ OC_X = (E_X times CC) inter { (x, u, epsilon) in CC^n times CC^n times CC divides x in S(u, epsilon) }. $]
 
   因此，$OC_X$ 是满足如下条件的三元组 $(x, u, epsilon)$ 所成集合的复 Zariski 闭包：$x$ 是关于 $u$ 的 ED 临界点，且 $epsilon^2$ 是（在 $RR$ 上）$x$ 与 $u$ 之间的欧几里得距离平方。
 ]
@@ -147,11 +147,11 @@ bottlenecks = solve([f; g; det([N df]); det([N dg])])")
 ]
 
 #proof[
-  ED 对应 $E_X$ 是 $op("Reg")(X)$ 上秩为 $codim(X)$ 的向量丛的 Zariski 闭包，这表明 $dim E_X = n$。由于 $X$ 不可约，$E_X$ 也不可约。偏移对应 $OC_X$ 是 $E_X times CC$（它同样不可约）与一个超曲面的交。这蕴涵 $dim OC_X = n$。由于 $X$ 的 ED 度有限，投影 $pi_2$ 一般具有有限纤维，这蕴涵 $dim op("Off")_X = n$。 ∎
+  ED 对应 $E_X$ 是 $op("Reg")(X)$ 上秩为 $codim(X)$ 的向量丛的 Zariski 闭包，这表明 $dim E_X = n$。由于 $X$ 不可约，$E_X$ 也不可约。偏移对应 $OC_X$ 是 $E_X times CC$（它同样不可约）与一个超曲面的交。这蕴涵 $dim OC_X = n$。由于 $X$ 的 ED 度有限，投影 $pi_2$ 一般具有有限纤维，这蕴涵 $dim op("Off")_X = n$。 
 ]
 
 #rem("7.13")[
-  对固定半径 $r > 0$，水平集 $op("Off")_(X, r) subset CC^n$ 是偏移超曲面 $op("Off")_X$ 与 $CC^n times CC$ 中超平面 $epsilon = r$ 的交。图 7.3 分别显示抛物线偏移曲面在 $r = 0.5$ 与 $r = 1.25$ 时的水平集。$op("Off")_(X, r)$ 的实轨迹总包含管状邻域 $op("Tube")(X, r)$ 的边界，即 $partial op("Tube")(X, r) = {u in RR^n mid d(u, X) = r}$。事实上，对任意 $u in partial op("Tube")(X, r)$，存在最近点 $x in X$ 满足 $norm(x - u) = r$。特别地，$x$ 是关于 $u$ 的 ED 临界点，且 $(x, u, r) in OC_X$，即 $u in op("Off")_(X, r)$。对图 7.3 中的抛物线，$op("Off")_(X, 0.5)$ 的实轨迹等于 $partial op("Tube")(X, 0.5)$。另一方面，$partial op("Tube")(X, 1.25)$ 严格包含在 $op("Off")_(X, 1.25)$ 的实部中。在这个例子中，当半径 $r$ 越过可达性 $tau (X) = 0.5$ 时发生这种定性行为的变化。
+  对固定半径 $r > 0$，水平集 $op("Off")_(X, r) subset CC^n$ 是偏移超曲面 $op("Off")_X$ 与 $CC^n times CC$ 中超平面 $epsilon = r$ 的交。图 7.3 分别显示抛物线偏移曲面在 $r = 0.5$ 与 $r = 1.25$ 时的水平集。$op("Off")_(X, r)$ 的实轨迹总包含管状邻域 $op("Tube")(X, r)$ 的边界，即 $partial op("Tube")(X, r) = {u in RR^n divides d(u, X) = r}$。事实上，对任意 $u in partial op("Tube")(X, r)$，存在最近点 $x in X$ 满足 $norm(x - u) = r$。特别地，$x$ 是关于 $u$ 的 ED 临界点，且 $(x, u, r) in OC_X$，即 $u in op("Off")_(X, r)$。对图 7.3 中的抛物线，$op("Off")_(X, 0.5)$ 的实轨迹等于 $partial op("Tube")(X, 0.5)$。另一方面，$partial op("Tube")(X, 1.25)$ 严格包含在 $op("Off")_(X, 1.25)$ 的实部中。在这个例子中，当半径 $r$ 越过可达性 $tau (X) = 0.5$ 时发生这种定性行为的变化。
 ]
 
 由引理 7.12，$op("Off")_X$ 是多项式 $g_X (u, epsilon)$ 的零点集；即
@@ -160,7 +160,7 @@ bottlenecks = solve([f; g; det([N df]); det([N dg])])")
 
 称 $g_X$ 为*偏移多项式*。它也称为 ED 多项式；见 [141]。
 
-#fig("7.2", [抛物线的偏移超曲面 $op("Off")_X$ 是 $RR^3$ 中的曲面。由于偏移多项式 $g(u, epsilon)$ 中只出现 $epsilon$ 的偶次幂，该曲面关于 $epsilon$ 轴对称。抛物线本身在水平 $epsilon = 0$ 处可见。], image("../figures/fig-7-2.png", width: 54%))
+#fig("7.2", [抛物线的偏移超曲面 $op("Off")_X$ 是 $RR^3$ 中的曲面。由于偏移多项式 $g(u, epsilon)$ 中只出现 $epsilon$ 的偶次幂，该曲面关于 $epsilon$ 轴对称。抛物线本身在水平 $epsilon = 0$ 处可见。], image("../figures/fig-7-2.svg", width: 54%))
 
 #ex("7.14")[
   我们用 Macaulay2 [73] 计算抛物线的偏移多项式：
@@ -182,7 +182,7 @@ g = sub((gens O)_0_0, QQ[x1, x2, u1, u2][eps])")
   图 7.2 显示偏移曲面 $g(u, epsilon) = 0$ 的实部，它位于环境空间 $RR^3 = RR^2 times RR subset CC^2 times CC$ 中。 ⋄
 ]
 
-#fig("7.3", [抛物线的偏移超曲面 $op("Off")_X$ 与平面 $epsilon = 1.25$（左）及 $epsilon = 0.5$（右）相交。], image("../figures/fig-7-3.png", width: 92%))
+#fig("7.3", [抛物线的偏移超曲面 $op("Off")_X$ 与平面 $epsilon = 1.25$（左）及 $epsilon = 0.5$（右）相交。], image("../figures/fig-7-3.svg", width: 92%))
 
 下面考察偏移多项式的一些性质。
 
@@ -193,7 +193,7 @@ g = sub((gens O)_0_0, QQ[x1, x2, u1, u2][eps])")
 ]
 
 #proof[
-  观察到投影 $op("Off")_X -> CC^n$、$(u, epsilon) |-> u$ 是支配的，因为 $CC^n$ 的一般点在 $X$ 上有 ED 临界点。取一般 $u in CC^n$。则 $g_X (u, epsilon) = 0$ 当且仅当存在 $x in X$ 使得 $(x, u) in E_X$ 且 $epsilon^2 = norm(x - u)^2$。因此 $epsilon = plus.minus sqrt(norm(u - x)^2)$，其中 $x$ 遍历关于 $u$ 的所有 ED 临界点。特别地，这表明一元多项式函数 $epsilon |-> g_X (u, epsilon)$ 对一般 $u$ 有 $2 · op("EDdegree")(X)$ 个零点。 ∎
+  观察到投影 $op("Off")_X -> CC^n$、$(u, epsilon) |-> u$ 是支配的，因为 $CC^n$ 的一般点在 $X$ 上有 ED 临界点。取一般 $u in CC^n$。则 $g_X (u, epsilon) = 0$ 当且仅当存在 $x in X$ 使得 $(x, u) in E_X$ 且 $epsilon^2 = norm(x - u)^2$。因此 $epsilon = plus.minus sqrt(norm(u - x)^2)$，其中 $x$ 遍历关于 $u$ 的所有 ED 临界点。特别地，这表明一元多项式函数 $epsilon |-> g_X (u, epsilon)$ 对一般 $u$ 有 $2 · op("EDdegree")(X)$ 个零点。 
 ]
 
 #ex("7.16")[
@@ -220,7 +220,7 @@ g = sub((gens O)_0_0, QQ[x1, x2, u1, u2][eps])")
   #dmath[$ Delta_X^op("Off") := V(delta_X) subset CC^n. $]
 ]
 
-#fig("7.4", [抛物线 $X = V(x_2 - x_1^2)$ 的偏移判别式有三个实分支：抛物线本身（蓝色）、代数中轴 $M_X$（红色竖线）以及 ED 判别式或渐屈线 $Sigma_X$（黄色三次曲线）。], image("../figures/fig-7-4.png", width: 52%))
+#fig("7.4", [抛物线 $X = V(x_2 - x_1^2)$ 的偏移判别式有三个实分支：抛物线本身（蓝色）、代数中轴 $M_X$（红色竖线）以及 ED 判别式或渐屈线 $Sigma_X$（黄色三次曲线）。], image("../figures/fig-7-4.svg", width: 52%))
 
 #ex("7.19")[
   例 7.14 中抛物线的偏移多项式的判别式为
@@ -231,12 +231,12 @@ g = sub((gens O)_0_0, QQ[x1, x2, u1, u2][eps])")
 
   #dmath[$ delta_1 (u) = -27 u_1^2 + 2(2 u_2 - 1)^3 quad "且" quad delta_2 (u) = 16 u_1^2 + (4 u_2 - 1)^2. $]
 
-  因子 $delta_2 (u)$ 没有实零点，而 $u_1^2 - u_2$ 是 $X$ 的多项式。其他因子 $u_1$ 与 $delta_1 (u)$ 的实零点轨迹如图 7.4 所示。抛物线的中轴为 $op("Med")(X) = {(0, u_2) mid u_2 > 1/2}$，$u_1 = 0$ 是 $op("Med")(X)$ 的 Zariski 闭包。簇 $delta_1 (u) = 0$ 是抛物线的 ED 判别式或渐屈线，也称为半三次抛物线。在渐屈线上方，每个点 $u in RR^2$ 在 $X$ 上有三个实 ED 临界点；在渐屈线下方有一个实 ED 临界点与两个复 ED 临界点。 ⋄
+  因子 $delta_2 (u)$ 没有实零点，而 $u_1^2 - u_2$ 是 $X$ 的多项式。其他因子 $u_1$ 与 $delta_1 (u)$ 的实零点轨迹如图 7.4 所示。抛物线的中轴为 $op("Med")(X) = {(0, u_2) divides u_2 > 1/2}$，$u_1 = 0$ 是 $op("Med")(X)$ 的 Zariski 闭包。簇 $delta_1 (u) = 0$ 是抛物线的 ED 判别式或渐屈线，也称为半三次抛物线。在渐屈线上方，每个点 $u in RR^2$ 在 $X$ 上有三个实 ED 临界点；在渐屈线下方有一个实 ED 临界点与两个复 ED 临界点。 ⋄
 ]
 
 上一例中的判别式 $Delta_X^op("Off")$ 有三个不可约分支：簇 $X$、其代数中轴以及其渐屈线。我们按照 [92] 证明这是一般事实。为此，定义簇 $X$ 的*平分线超曲面* $op("Bis")_X$。若记 $op("Bl")_X subset CC^n times CC$ 为投影 $pi_2 : OC_X -> CC^n times CC$ 的分支轨迹，则平分线超曲面是由该分支轨迹产生的所有点 $u$ 的集合：
 
-#dmath[$ op("Bis")_X := { u mid (u, epsilon) in op("Bl")_X }. $]
+#dmath[$ op("Bis")_X := { u divides (u, epsilon) in op("Bl")_X }. $]
 
 #thm("7.20")[
   偏移判别式有如下分解：
@@ -251,7 +251,7 @@ g = sub((gens O)_0_0, QQ[x1, x2, u1, u2][eps])")
 
   #eqn("7.2")[$ x_1 != x_2 quad "且" quad norm(x_1 - u)^2 = norm(x_2 - u)^2. $]
 
-  第一种情形由 ED 判别式 $Sigma_X$ 负责，第二种情形是平分线超曲面 $op("Bis")_X$。按定义，中轴 $op("Med")(X)$ 包含在 $op("Bis")_X$ 中，因此也有包含关系 $M_X subset.eq op("Bis")_X$。由于来自 $g_X (u, epsilon)$ 零点的 $epsilon$ 成有符号对出现（参见命题 7.15），我们看到 $X times {0}$ 被投影 $pi_2$ 二重覆盖。这蕴涵 $X subset.eq op("Bis")_X$。$op("Bis")_X$ 中不在 $X union M_X$ 里的其他分支由具有 (7.2) 型 ED 临界点的非实点 $u$ 组成。 ∎
+  第一种情形由 ED 判别式 $Sigma_X$ 负责，第二种情形是平分线超曲面 $op("Bis")_X$。按定义，中轴 $op("Med")(X)$ 包含在 $op("Bis")_X$ 中，因此也有包含关系 $M_X subset.eq op("Bis")_X$。由于来自 $g_X (u, epsilon)$ 零点的 $epsilon$ 成有符号对出现（参见命题 7.15），我们看到 $X times {0}$ 被投影 $pi_2$ 二重覆盖。这蕴涵 $X subset.eq op("Bis")_X$。$op("Bis")_X$ 中不在 $X union M_X$ 里的其他分支由具有 (7.2) 型 ED 临界点的非实点 $u$ 组成。 
 ]
 
 现在假设 $u_0 in RR^n \\ Delta_X^op("Off")$ 是偏移判别式外的实点。利用注记 7.9，我们可以在 $u_0$ 附近局部工作，由偏移多项式计算单位法向量场。首先选择 $epsilon_0$ 使得 $(u_0, epsilon_0) in RR^n times RR$ 是 $g_X$ 的实零点。然后，通过在 $u_0$ 的小邻域中变动 $u$，得到函数 $u |-> epsilon (u)$。该函数由方程 $g_X (u, epsilon) = 0$ 隐式定义。
@@ -295,7 +295,7 @@ g = sub((gens O)_0_0, QQ[x1, x2, u1, u2][eps])")
 
   #dmath[$ (d^2 epsilon)/(d u^2)(x + s(u - x), s epsilon) = (d)/(d x)(d epsilon)/(d u)(x + s(u - x), s epsilon) - s epsilon · (d^2 epsilon)/(d u^2) · mat(L_(nabla epsilon), 0; 0, 0)(x + s(u - x), s epsilon). $]
 
-  若把该方程两边从左乘 $t^top$、从右乘 $t$，然后取极限 $s -> 0$，则公式 (7.5) 蕴涵右端趋于 $op("II")_(u - x) (t)$。这证明了第 (b) 项。 ∎
+  若把该方程两边从左乘 $t^top$、从右乘 $t$，然后取极限 $s -> 0$，则公式 (7.5) 蕴涵右端趋于 $op("II")_(u - x) (t)$。这证明了第 (b) 项。 
 ]
 
 #ex("7.22")[

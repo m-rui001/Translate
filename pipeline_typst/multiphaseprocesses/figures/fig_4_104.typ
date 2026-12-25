@@ -4,11 +4,11 @@
 //
 // 结构：
 //   (a) 双横轴、单纵轴流变曲线图：
-//       下横轴 = 颗粒质量分数 w [wt%]（0.0%–3.0%），
+//       下横轴 = 颗粒质量分数 w [重量%]（0.0%–3.0%），
 //       上横轴 = 表面浓度 Γ [g m⁻²]（1.0–6.0，与 w 线性对应），
 //       左纵轴 = 弹性/黏性模量 E′、E″ 与膨胀黏弹性 E* [mN m⁻¹]；
 //       三组数据：黑方块 E*、空心菱形 E′、灰圆 E″；
-//       灰底区域标注 "multilayer"，其分界线即 w = 0.5 wt%（Γ = 1.0 g m⁻²）。
+//       灰底区域标注 "多层"，其分界线即 w = 0.5 wt%（Γ = 1.0 g m⁻²）。
 //   (b) 装置与样品示意（上：液滴/水界面图；中：实验条件文本框与图例；
 //       右：水相中颗粒层界面的电子显微照片的矢量示意）。
 // 坐标沿用原图像素（左上原点，y 向下），由 P(x, y) 换算为 cm。
@@ -35,7 +35,7 @@
 // ------------------------- 坐标系映射（像素） -------------------------
 // 主图框：x ∈ [135, 515]，y ∈ [103, 433]
 // 左纵轴 E [mN/m]：0 在 y=433，140 在 y=103 → y(E) = 433 − 2.3571 E
-// 下横轴 w [wt%]：0 在 x=135，3.0 在 x=515 → x(w) = 135 + 126.667 w
+// 下横轴 w [重量%]：0 在 x=135，3.0 在 x=515 → x(w) = 135 + 126.667 w
 // 上横轴 Γ [g/m²]：0 在 x=134.5，1.0 在 x=189 → x = 134.5 + 54.6 Γ
 #let x-frame-l = 135
 #let x-frame-r = 515
@@ -124,7 +124,7 @@
 
   // --- 轴标题 ---
   draw.content(P(338, 55), text(size: 11pt, fill: c-ink)[surface concentration Γ [g m#super[−2]]], anchor: "center")
-  draw.content(P(330, 470), text(size: 11pt, fill: c-ink)[particle mass fraction #emph[w] [wt%]], anchor: "center")
+  draw.content(P(330, 470), text(size: 11pt, fill: c-ink)[particle mass fraction #emph[w] [重量%]], anchor: "center")
   // 左侧两条旋转纵轴标题
   draw.content(
     P(25, 268), text(size: 11pt, fill: c-ink)[elastic/viscous modulus E′, E″ [mN m#super[−1]]],
@@ -148,13 +148,13 @@
     dia(cx, cy)
   }
 
-  // --- "multilayer" 双向箭头（y ≈ 244，x 198→512） ---
+  // --- "多层" 双向箭头（y ≈ 244，x 198→512） ---
   draw.line(P(198, 244), P(512, 244), stroke: stroke(paint: c-ink, thickness: 2.2pt))
   // 左箭头（开口 V 形）
   draw.line(P(207, 235), P(198, 244), P(207, 253), stroke: stroke(paint: c-ink, thickness: 2.2pt))
   // 右箭头
   draw.line(P(503, 235), P(512, 244), P(503, 253), stroke: stroke(paint: c-ink, thickness: 2.2pt))
-  draw.content(P(340, 216), text(size: 11pt, fill: c-ink)[multilayer], anchor: "center")
+  draw.content(P(340, 216), text(size: 11pt, fill: c-ink)[多层], anchor: "center")
 
   // --- 面板标号 (a) ---
   draw.circle(P(29, 27), radius: 15 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.8pt))
@@ -184,8 +184,8 @@
   draw.line(..ellipse-pts(652, 169, 93, 43), close: true, fill: none, stroke: stroke(paint: c-pink, thickness: 0.8pt))
   draw.line(..ellipse-pts(652, 169, 85, 35), close: true, fill: white, stroke: none)
   // 液滴内部两行文字
-  draw.content(P(652, 154), text(size: 11pt, fill: c-ink)[1-dodecene], anchor: "center")
-  draw.content(P(652, 182), text(size: 11pt, fill: c-ink)[\+ particles], anchor: "center")
+  draw.content(P(652, 154), text(size: 11pt, fill: c-ink)[1-十二烯], anchor: "center")
+  draw.content(P(652, 182), text(size: 11pt, fill: c-ink)[\+ 颗粒], anchor: "center")
 
   // --- 中部：实验条件文本框 ---
   draw.rect(
@@ -194,11 +194,11 @@
   )
   // 条件文字（左对齐，x = 562）
   let cond(x, y, body) = draw.content(P(x, y), text(size: 10pt, fill: c-ink, body), anchor: "west")
-  cond(560, 262, [1-dodecene, water,])
+  cond(560, 262, [1-十二烯、水、])
   cond(560, 287, [HDK H20])
   cond(560, 312, [#emph[n] = 13000 min#super[−1]])
-  cond(560, 337, [freq. = 0.1 Hz])
-  cond(560, 362, [ampl. = 3.8%])
+  cond(560, 337, [频率 = 0.1 Hz])
+  cond(560, 362, [振幅 = 3.8%])
   cond(560, 387, [T = 293 K])
   // 分隔线
   draw.line(P(550, 407), P(752, 407), stroke: stroke(paint: rgb("#7A7A7A"), thickness: 1.2pt))
@@ -206,9 +206,9 @@
   sq(566, 421, s: 14)
   draw.content(P(582, 421), text(size: 10pt, fill: c-ink)[E#sym.ast viscoelasticity], anchor: "west")
   dia(566, 448, r: 8)
-  draw.content(P(582, 448), text(size: 10pt, fill: c-ink)[E′ elast. modulus], anchor: "west")
+  draw.content(P(582, 448), text(size: 10pt, fill: c-ink)[E′弹性模量], anchor: "west")
   cir(566, 474, r: 7.5)
-  draw.content(P(582, 474), text(size: 10pt, fill: c-ink)[E″ visc. modulus], anchor: "west")
+  draw.content(P(582, 474), text(size: 10pt, fill: c-ink)[E″粘性模量], anchor: "west")
 
   // --- 右部：显微照片矢量示意（圆角矩形框，x 767–1036, y 102–370） ---
   // 底色：左上中灰 → 右下近黑的对角渐变（模拟水相背景）

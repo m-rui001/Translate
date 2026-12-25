@@ -1,0 +1,5 @@
+// tab_4_13  ZGOUBI 输入/输出清单（等宽文本矢量重排）
+#set page(width: 15.00cm, height: 11.22cm, margin: 0.08cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 6.94pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#raw(block: true, "Track       through resonance.\n'OBJET'\n64.62444403717985                        !Reference Brho (\"BORo\"in the users'guide)-> 2ookeV proton\n2\n1 1\n13.1650@.2.@.@.1.m           ! Closed orbit coord. at BR=64.624444o kG.cm for f=o.9, isochronous B(R)\n1\n'PARTICUL\nHELION\n'SPNTRK'\n3\n'FAISTORE\nzgoubi.fai\n1\n'INCLUDE'\n1\n2* ./fieldMap90deg_f9.inc[#S_AVFMag_90d_f9:#E_AVFMag_90d_f9]\n'CAVITE'   GAP1\n3\n0.00  0.\n20e3  +1.57079632679                                     ! Peak voltage;,relative phase of lst cavity\n'INCLUDE'\n\n2*/fieldMap9@deg_f9.inc[#S_AVFMag_90d_f9:#E_AVFMag_90d_f9]\n'CAVITE'   GAP2\n3\n0.00  0.\n20e3  +1.57079632679                                     !Peak voltage;,relative phase of 2nd cavity\n'REBELOTE'\n3999 1.1 99\n'SYSTEM'\n!1SYSTEMcommandfollows\n/usr/bin/gnuplot < ././gnuplot_MATRIX_Qxy.gnu\nEND'")

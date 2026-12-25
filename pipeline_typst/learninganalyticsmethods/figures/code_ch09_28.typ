@@ -1,0 +1,10 @@
+// 原图：code/ch09_28.png（883×301px）。R 代码/输出截图重绘为矢量文本，逐行人工录入。
+// 代码行配色沿用原图（正文 #003a4f、函数 #4658ab、字符串 #20784d、数字 #ac0000、注释 #5e5e5e）；输出行为黑色。
+#set page(width: 317.88pt, height: 108.36pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 7.69pt)
+#place(top + left, dx: 2.88pt, dy: 0.18pt)[#box[#text(font: "Courier New", fill: black, "[1] 0.6890602")]]
+#place(top + left, dx: 1.80pt, dy: 27.18pt)[#box[#text(font: "Courier New", fill: black, "# Case-specific entropy contributions:")]]
+#place(top + left, dx: 1.80pt, dy: 38.70pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "Ei")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#ac0000"), "1")#text(fill: rgb("#003a4f"), " + ")#text(fill: rgb("#4658ab"), "rowSums")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "probs")#text(fill: rgb("#003a4f"), " * ")#text(fill: rgb("#4658ab"), "log")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "probs")#text(fill: rgb("#003a4f"), "))/")#text(fill: rgb("#4658ab"), "log")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "K")#text(fill: rgb("#003a4f"), ")")]]]
+#place(top + left, dx: 2.16pt, dy: 50.58pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "sum")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "Ei")#text(fill: rgb("#003a4f"), ")/")#text(fill: rgb("#003a4f"), "n")]]]
+#place(top + left, dx: 2.88pt, dy: 72.90pt)[#box[#text(font: "Courier New", fill: black, "[1] 0.6890602")]]
+#place(top + left, dx: 1.80pt, dy: 98.10pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "df_entropy")#text(fill: rgb("#003a4f"), " <- ")#text(fill: rgb("#4658ab"), "data.frame")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "clusters")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#4658ab"), "as.factor")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "clusters")#text(fill: rgb("#003a4f"), "), ")#text(fill: rgb("#003a4f"), "entropy")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#003a4f"), "Ei")#text(fill: rgb("#003a4f"), ")")]]]

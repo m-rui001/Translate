@@ -19,7 +19,7 @@
 // 画布：原图 554×513，宽 14 cm（保持原图宽高比）
 #let u = 14 / 554
 #set page(width: 14cm, height: 513 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 15pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 8.48pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -56,23 +56,15 @@
   let uy = dy / len
   let px = -uy // 单位法向量（用于展开箭头两翼）
   let py = ux
-  // 线身（收于箭头底部，避免线头穿出箭尖）
-  draw.line(
-    P(x0, y0),
-    P(x1 - ux * head * 0.85, y1 - uy * head * 0.85),
-    stroke: line-stroke,
-  )
-  // 实心三角箭头
+  // 线身（直达箭尖）
+  draw.line(P(x0, y0), P(x1, y1), stroke: line-stroke)
+  // 开放式 V 形箭头（原图箭头为细线两翼，非实心三角形）
   let bx = x1 - ux * head
   let by = y1 - uy * head
-  let hw = head * 0.36 // 箭头半宽
+  let hw = head * 0.42 // 箭头半宽
   draw.line(
-    P(x1, y1),
-    P(bx + px * hw, by + py * hw),
-    P(bx - px * hw, by - py * hw),
-    close: true,
-    fill: c-ink,
-    stroke: none,
+    P(bx + px * hw, by + py * hw), P(x1, y1), P(bx - px * hw, by - py * hw),
+    stroke: line-stroke,
   )
 }
 
@@ -150,7 +142,7 @@
 
   // 底部深灰框文字（第二行在原图下边缘处被裁切，此处同样只露出上半部）
   label(277, 476, [制高])
-  label(277, 506, [涂层])
+  label(277, 501, [涂层])
 
   // -------------------------------------------------------------------
   // 3. 连接箭头（逐条对应原图）

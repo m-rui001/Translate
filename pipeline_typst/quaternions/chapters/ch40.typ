@@ -119,23 +119,23 @@ $ G_k(z) = zeta(k) E_k(z). $
 
 #eqn("40.2.2")[$f(gamma z) = (c z+d)^k f(z) quad "对所有 " gamma = mat(a,b;c,d) in Gamma$]]
 
-*40.2.3.* 若 $f$ 是权 $k$ 不变的，且 $f^p r i m e$ 是权 $k^p r i m e$ 不变的，则 $f f^p r i m e$ 是权 $k+k^p r i m e$ 不变的；若进一步 $k^p r i m e=k$，则 $f+f^p r i m e$ 是权 $k$ 不变的。因此，权 $k$ 不变函数的集合具有 $bb(C)$-向量空间结构。
+*40.2.3.* 若 $f$ 是权 $k$ 不变的，且 $f^prime$ 是权 $k^prime$ 不变的，则 $f f^prime$ 是权 $k+k^prime$ 不变的；若进一步 $k^prime=k$，则 $f+f^prime$ 是权 $k$ 不变的。因此，权 $k$ 不变函数的集合具有 $bb(C)$-向量空间结构。
 
 *40.2.4.* 关于 $Gamma$ 的权 $k$ 不变性可以在 $Gamma$ 的一组提升到 $op("SL")_2(bb(Z))$ 的生成元上检验，具体如下。对 $gamma = mat(a,b;c,d) in op("SL")_2(bb(R))$，定义 $j(gamma; z) = c z+d$。则式 (40.2.2) 可改写为 $f(gamma z) = j(gamma; z)^k f(z)$。
 
-对 $gamma^p r i m e in Gamma$，我们计算得 $j$ 满足余循环关系
+对 $gamma^prime in Gamma$，我们计算得 $j$ 满足余循环关系
 
-#eqn("40.2.5")[$j(gamma gamma^p r i m e; z) = j(gamma; gamma^p r i m e z)j(gamma^p r i m e; z)$]
+#eqn("40.2.5")[$j(gamma gamma^prime; z) = j(gamma; gamma^prime z)j(gamma^prime; z)$]
 
-因为若 $gamma^p r i m e = mat(a^p r i m e,b^p r i m e;c^p r i m e,d^p r i m e)$，则
+因为若 $gamma^prime = mat(a^prime,b^prime;c^prime,d^prime)$，则
 
-#eqn("40.2.6")[$j(gamma; gamma^p r i m e z) = c frac(a^p r i m e z+b^p r i m e, c^p r i m e z+d^p r i m e) + d = frac((c a^p r i m e+d c^p r i m e)z+(c b^p r i m e+d d^p r i m e), c^p r i m e z+d^p r i m e)$]
+#eqn("40.2.6")[$j(gamma; gamma^prime z) = c frac(a^prime z+b^prime, c^prime z+d^prime) + d = frac((c a^prime+d c^prime)z+(c b^prime+d d^prime), c^prime z+d^prime)$]
 
-因此，若映射 $f$ 满足 $f(gamma z) = j(gamma; z)^k f(z)$ 和 $f(gamma^p r i m e z) = j(gamma^p r i m e; z)^k f(z)$，则
+因此，若映射 $f$ 满足 $f(gamma z) = j(gamma; z)^k f(z)$ 和 $f(gamma^prime z) = j(gamma^prime; z)^k f(z)$，则
 
-#eqn("40.2.7")[$f(gamma(gamma^p r i m e z)) = j(gamma; gamma^p r i m e z)^k f(gamma^p r i m e z)
-= j(gamma; gamma^p r i m e z)^k j(gamma^p r i m e; z)^k f(z) \
-= j(gamma gamma^p r i m e; z)^k f(z).$]
+#eqn("40.2.7")[$f(gamma(gamma^prime z)) = j(gamma; gamma^prime z)^k f(gamma^prime z)
+= j(gamma; gamma^prime z)^k j(gamma^prime; z)^k f(z) \
+= j(gamma gamma^prime; z)^k f(z).$]
 
 由于 $op("PSL")_2(bb(Z))$ 由 $S,T$ 生成，由式 (40.2.7) 可知，映射 $f$ 关于 $op("PSL")_2(bb(Z))$ 权 $k$ 不变，当且仅当对所有 $z in H^2$，以下两个等式成立：
 
@@ -292,9 +292,9 @@ $Y = Gamma backslash bb(H) arrow.r bb(C)$。]
 #rem("40.3.10")[如今，$j(z)$ 的定义已成为标准，但它涉及一些选择。在某些情况下（包括推广到阿贝尔曲面的情形，见 43.5.7），记住艾森斯坦级数本身的取值会更方便，具体如下。对 $z in bb(H)$，我们关联一对 $(E_4(z), E_6(z)) in bb(C)^2$；若 $gamma in Gamma$ 且 $z' = gamma z$，则
 $(E_4(z'), E_6(z')) = (delta^4 E_4(z), delta^6 E_6(z))$，
 其中 $delta = j(gamma; z) in bb(C)^times$。因此，我们定义带权射影 $(4, 6)$-空间为
-$P(4, 6)(bb(C)) := (bb(C)^2 setminus {(0, 0)}) / s i m$，
+$P(4, 6)(bb(C)) := (bb(C)^2 setminus {(0, 0)}) / tilde$，
 其中
-$(E_4, E_6) s i m (delta^4 E_4, delta^6 E_6)$
+$(E_4, E_6) tilde (delta^4 E_4, delta^6 E_6)$
 对 $delta in bb(C)^times$ 成立。我们将等价类记作 $(E_4 : E_6) in P(4, 6)(bb(C))$。映射
 $j : P(4, 6)(bb(C)) arrow.r P^1(bb(C))$
 由
@@ -385,7 +385,7 @@ $T(n) : M_k(Gamma) arrow.r M_k(Gamma)$，
 相应地，若 $f(z) = sum_(n=0)^infinity a_n q^n$，则 $(T(n)f)(z) = sum_(m=0)^infinity b_m q^m$，其中
 #eqn("40.5.8")[$b_m = sum_(d|gcd(m,n), d>0) d^(k-1) a_(m n/d^2)$]
 因此，特别地，当 $n=p$ 为素数时，
-#eqn("40.5.9")[$b_m = cases(a_(pm) + p^(k-1) a_(m/p) & "若 " p|m, a_(pm) & "若 " p n o t i n m)$]
+#eqn("40.5.9")[$b_m = cases(a_(pm) + p^(k-1) a_(m/p) & "若 " p|m, a_(pm) & "若 " p in.not m)$]
 
 应用 (40.5.9) 可知，若 $f in M_k(Gamma)$ 且 $f(infinity)=0$（等价地，$a_0=0$），则 $T(n)f$ 也满足这一条件。对函数 $f[gamma]_k$（其中 $gamma in PSL_2(bb(Z))$）重复此论证（如 (40.2.14)），便得出算子 $T(n)$ 作用于尖点形式空间 $S_k(Gamma) subset.eq M_k(Gamma)$。
 
@@ -469,7 +469,7 @@ $G_(2,4)(z)=G_2(z)-4G_2(4z)$。
 $E_(2,2)(z):=-3/pi^2 G_(2,2)(z)=1+24 sum_(n=1)^infinity sigma^(2)(n)q^n$，
 $E_(2,4)(z):=-1/pi^2 G_(2,4)(z)=1+8 sum_(n=1)^infinity sigma^(4)(n)q^n$，
 其中
-$sigma^(m)(n)=sum_(d|n, m n o t i n d) d$。
+$sigma^(m)(n)=sum_(d|n, m in.not d) d$。
 
 (f) 比较前几个系数，证明
 $Theta_Q(z)=E_(2,4)(z)$。

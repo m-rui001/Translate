@@ -126,8 +126,8 @@
   // 轴标题
   draw.content(P(312, 399), anchor: "center", axis-title([Inverse specific transfer area 1/a [m]]))
   // 纵轴标题分两行（与原图一致）
-  draw.content(P(20, 190), anchor: "center", rot-text(axis-title([Inverse effective reaction]), -90deg))
-  draw.content(P(40, 190), anchor: "center", rot-text(axis-title([rate 1/$k_("eff")$ [s]]), -90deg))
+  draw.content(P(20, 190), anchor: "center", rot-text(axis-title([逆向有效反应]), -90deg))
+  draw.content(P(40, 190), anchor: "center", rot-text(axis-title([rate 1/$k_("效应")$ [s]]), -90deg))
 
   // 图例（圆角框，位于绘图区右下角）
   draw.rect(P(415, 167), P(507, 352), radius: 9 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.3pt))
@@ -182,20 +182,20 @@
   // 轴标题
   draw.content(P(822, 409), anchor: "center", axis-title([Surfactant concentration c#sub("M24/70") [mg L#super[-1]]]))
   // 纵轴标题分两行（与原图一致）
-  draw.content(P(540, 190), anchor: "center", rot-text(axis-title([Mass transfer coefficient]), -90deg))
+  draw.content(P(540, 190), anchor: "center", rot-text(axis-title([质量传递系数]), -90deg))
   draw.content(P(560, 190), anchor: "center", rot-text(axis-title([$k_L times 10^(-6)$ [m s#super[-1]]]), -90deg))
   // 参考线说明（k_L 上方）与 CMC 竖排文字
-  draw.content(P(930, 47), anchor: "center", text(size: 11pt, fill: c-ink, [$k_L$ without surfactant]))
+  draw.content(P(930, 47), anchor: "center", text(size: 11pt, fill: c-ink, [$k_L$（无表面活性剂）]))
   draw.content(P(818, 105), anchor: "center", rot-text(text(size: 10.6pt, fill: rgb("#555555"), "CMC"), -90deg))
 
   // 体系说明方框（左下）
   draw.rect(P(621, 161), P(814, 354), radius: 12 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.3pt))
   let lines = (
-    ("water /1-dodecene", 185),
+    ("水/1-十二碳烯", 185),
     ("NaOH", 209),
-    ("benzoyl chloride", 232),
+    ("苯甲酰氯", 232),
     ([n#sub("NaOH")/n#sub("BzCl") = 10], 262),
-    ([φ#sub("org") = 1 - 3 %], 287),
+    ([φ#sub("有机相") = 1 - 3 %], 287),
     ([T = 25 °C], 310),
     ("n = 900 rpm", 335),
   )

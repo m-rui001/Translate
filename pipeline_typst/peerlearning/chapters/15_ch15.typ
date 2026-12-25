@@ -235,11 +235,11 @@ Alqassab 等人（2018）的培训包括关于同伴评价的一般讨论、关�
 
 最显著结果是学生感知的高变异性。每个量表（总体印象程度较小）的标准差与范围都很宽：一些学生认为培训价值很小（某些方面仅评 10%），另一些则对培训有非常积极的感知（90 或 100%）。
 
-#figimg(15.3, [总体印象分量表的箱线图], "figures/p341_0_x1153.png", width: 26%)
-#figimg(15.4, [满意度分量表的箱线图], "figures/p342_0_x1157.png", width: 26%)
-#figimg(15.5, [感知实用性分量表的箱线图], "figures/p342_1_x1158.png", width: 26%)
-#figimg(15.6, [感知学习分量表的箱线图], "figures/p343_0_x1162.png", width: 26%)
-#figimg(15.7, [行为改变分量表的箱线图], "figures/p343_1_x1163.png", width: 26%)
+#figimg(15.3, [总体印象分量表的箱线图], "figures/p341_0_x1153.svg", width: 26%)
+#figimg(15.4, [满意度分量表的箱线图], "figures/p342_0_x1157.svg", width: 26%)
+#figimg(15.5, [感知实用性分量表的箱线图], "figures/p342_1_x1158.svg", width: 26%)
+#figimg(15.6, [感知学习分量表的箱线图], "figures/p343_0_x1162.svg", width: 26%)
+#figimg(15.7, [行为改变分量表的箱线图], "figures/p343_1_x1163.svg", width: 26%)
 
 #tableblock(15.2)[各分量表的题项示例、题项数与 Cronbach's α][
 #set text(size: 8pt)

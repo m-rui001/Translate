@@ -44,7 +44,7 @@ LDR-FLIP 输入 LDR 参考图与测试图,输出误差图与池化值(以不同�
 
 #fig([图 19-4], [算法 A、B 的参考与测试图,绿色为 A 的困难区,蓝色为 B 的;白色矩形内两者均表现良好。所有图均以 c=0.2 做曝光补偿并], image("../figures/ch19_fig04.png", width: 11.98cm))
 #note([经色调映射用于显示。])
-#fig([图 19-5], [上:算法 A(左)与 B(右)的 HDR-FLIP 误差图加权直方图;下:两直方图重叠。], image("../figures/ch19_fig05.png", width: 12.14cm))
+#fig([图 19-5], [上:算法 A(左)与 B(右)的 HDR-FLIP 误差图加权直方图;下:两直方图重叠。], image("../figures/ch19_fig05.svg", width: 12.14cm))
 #fig([图 19-6], [算法 A 与 B 的 HDR-FLIP 误差图与曝光图。自动计算的起止曝光显示于右下色图。], image("../figures/ch19_fig06.png", width: 12.05cm))
 #fig([图 19-7], [用于计算图 19-6 的 11 张 LDR 图及 LDR-FLIP 图之六。可见某些区域在低\/中曝光误差更大,另一些在高曝光误差最大。], image("../figures/ch19_fig07.png", width: 11.98cm))
 #note([如图 19-6 曝光图所示。])

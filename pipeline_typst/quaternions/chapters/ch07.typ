@@ -268,7 +268,7 @@ B tilde.eq M_(n_1)(D_1) times dots.h.c M_(n_r)(D_r).
 $
 这样的分解在对整数 $n_1,dots,n_r$ 作置换，并对除环 $D_1,dots,D_r$ 作同构的意义下是唯一的。]
 
-*证明.* 若 $B tilde.eq p r o d_i M_(n_i)(D_i)$，则由例 7.2.9，每个因子 $M_(n_i)(D_i)$ 都是简单 $F$-代数；因此由推论 7.3.8，$B$ 是半单的。
+*证明.* 若 $B tilde.eq product_i M_(n_i)(D_i)$，则由例 7.2.9，每个因子 $M_(n_i)(D_i)$ 都是简单 $F$-代数；因此由推论 7.3.8，$B$ 是半单的。
 
 现在设 $B$ 是半单的。则作为左 $B$-模，可以将 $B$ 写成简单 $B$-模的直和，并按同构类型分组：
 $
@@ -276,7 +276,7 @@ B tilde.eq I_1^(oplus n_1) oplus dots.h.c I_r^(oplus n_r).
 $
 由 7.2.14，$op("End")_B(B) tilde.eq B^(op)$。由舒尔引理，
 $
-op("End")_B(B) tilde.eq p r o d_i op("End")_B(I_i^(oplus n_i));
+op("End")_B(B) tilde.eq product_i op("End")_B(I_i^(oplus n_i));
 $
 
 由式 (7.2.16)，
@@ -770,15 +770,15 @@ e'_1, dots, e'_n
 $
 是另一组 $F$-基，并令 $xi'$ 为相应的普适元素。将 $e_i$ 用基 $e'_i$ 表示，可写成
 $
-xi = sum_(i=1)^n e l l_i(x) e'_i"，"
+xi = sum_(i=1)^n ell_i(x) e'_i"，"
 $
-其中 $e l l_i(x) in F[x]$ 是线性形式；此外，写成
+其中 $ell_i(x) in F[x]$ 是线性形式；此外，写成
 $
 alpha = sum_i a'_i e'_i
 $
-时，有 $e l l_i(a) = a'_i$。
+时，有 $ell_i(a) = a'_i$。
 
-映射 $x_i mapsto e l l_i(x)$ 延拓为 $F[x]$ 的一个 $F$-代数自同构 $phi$（用逆变换重复此构造并复合即可），并且对所有 $c(x) in F[x]$，有
+映射 $x_i mapsto ell_i(x)$ 延拓为 $F[x]$ 的一个 $F$-代数自同构 $phi$（用逆变换重复此构造并复合即可），并且对所有 $c(x) in F[x]$，有
 $
 phi(c)(a) = c(a')"。"
 $
@@ -805,7 +805,7 @@ K(x_1, dots, x_n) subset.eq F(x_1, dots, x_n)"，"
 $
 由最小性可得
 $
-m_(B tensor_F K)(xi; T) mid m_B(xi; T)"。"
+m_(B tensor_F K)(xi; T) divides m_B(xi; T)"。"
 $
 
 反过来，令
@@ -826,7 +826,7 @@ $
 $
 中由 $xi$ 生成的子代数。因此
 $
-m_B(xi; T) mid m_(B tensor_F K)(xi; T)"，"
+m_B(xi; T) divides m_(B tensor_F K)(xi; T)"，"
 $
 从而二者相等。□
 
@@ -1068,7 +1068,7 @@ $
 
 #exer("7.30")[▷设 $B$ 是 $F$ 上的四元数代数。本题证明交换子子群
 $
-[B^times, B^times] = l a n g l e alpha beta alpha^(-1) beta^(-1) : alpha, beta in B^times r a n g l e
+[B^times, B^times] = chevron.l alpha beta alpha^(-1) beta^(-1) : alpha, beta in B^times chevron.r
 $
 恰好是
 $

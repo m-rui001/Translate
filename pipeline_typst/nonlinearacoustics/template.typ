@@ -102,11 +102,11 @@
   ],
 )
 #show heading.where(level: 2): it => block(
-  above: 1.15em, below: 0.55em, sticky: true,
+  above: 1.15em, below: 0.8em, sticky: true,
   text(size: 13.5pt, it),
 )
 #show heading.where(level: 3): it => block(
-  above: 0.95em, below: 0.45em, sticky: true,
+  above: 0.95em, below: 0.8em, sticky: true,
   text(size: 11.6pt, it),
 )
 #show heading.where(level: 4): it => block(

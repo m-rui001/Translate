@@ -198,7 +198,7 @@
   draw.content(
     P(96, 1048),
     anchor: "center",
-    box(inset: 0pt, rotate(-60deg, reflow: true, text(size: txl, fill: c-ink, style: "italic")[x#sub[1-dodecene] [-]])),
+    box(inset: 0pt, rotate(-60deg, reflow: true, text(size: txl, fill: c-ink, style: "italic")[x#sub[1-十二烯] [-]])),
   )
   draw.content(
     P(449, 1048),
@@ -208,7 +208,7 @@
   draw.content(
     P(271.5, 1347.5),
     anchor: "center",
-    text(size: txl, fill: c-ink, style: "italic")[x#sub[n-decane] [-]],
+    text(size: txl, fill: c-ink, style: "italic")[x#sub[正癸烷] [-]],
   )
 
   // ---- 六条双结点曲线（像素折线，自原图逐行实测） ----
@@ -265,11 +265,11 @@
   // ---- 图例框（右上） ----
   draw.rect(P(542, 812), P(874, 1026), radius: 10 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 0.9pt))
   let leg = (
-    (835, c-blue, true, [298.15 K Surrogate]),
+    (835, c-blue, true, [298.15 K 代理模型]),
     (868, c-blue, false, [298.15 K PC-SAFT]),
-    (902.5, c-red, true, [333.15 K Surrogate]),
+    (902.5, c-red, true, [333.15 K 代理模型]),
     (936.5, c-red, false, [333.15 K PC-SAFT]),
-    (972, c-green, true, [343.15 K Surrogate]),
+    (972, c-green, true, [343.15 K 代理模型]),
     (1006.5, c-green, false, [343.15 K PC-SAFT]),
   )
   for (ly, col, dashed, lab) in leg {

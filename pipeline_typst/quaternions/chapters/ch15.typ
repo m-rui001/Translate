@@ -56,7 +56,7 @@ $discrd(O) = disc(B)$，
 
 关于判别式的进一步参考，见 Reiner [Rei2003, §10, §14]。
 
-设 $R$ 是一个诺特整环，且 $F = F r a c(R)$。设 $B$ 是 $F$ 上的半单代数，满足 $dim_F B = n$。对于元素 $alpha_1, dots, alpha_n in B$，定义
+设 $R$ 是一个诺特整环，且 $F = Frac(R)$。设 $B$ 是 $F$ 上的半单代数，满足 $dim_F B = n$。对于元素 $alpha_1, dots, alpha_n in B$，定义
 #eqn("15.2.1")[$d(alpha_1, dots, alpha_n) := det(op("trd")(alpha_i alpha_j))_(i,j=1,dots,n)$]
 
 设 $I subset.eq B$ 是一个 $R$-格。
@@ -75,7 +75,7 @@ $ d(alpha_1, dots, alpha_n) in R ，$
 *注 15.2.4.* 在 $bb(Z)$ 上工作时，通常将判别式定义为作为理想的判别式的正生成元；在这两种定义之间转换不会引起混淆。
 
 尽管定义 15.2.2 看起来可能不太简洁，但它在交换情形和非交换情形中同样有效。立即可见，如果 $O subset.eq O'$ 是 $R$-序，则
-$disc(O') mid disc(O)$。
+$disc(O') divides disc(O)$。
 
 函数 $d$ 在换基下具有很好的变换性质，具体如下。
 
@@ -103,7 +103,7 @@ $M in Mat_n(R)$，所以 $det(M) in R$。由引理 15.2.5，
 $ d(beta_1, dots, beta_n) in d(alpha_1, dots, alpha_n) R 。$$□$
 
 *15.2.8.* 更一般地，若 $I$ 是完全可分解的，即
-$ I = a_1 alpha_1 d i r e c t s u m dots d i r e c t s u m a_n alpha_n $
+$ I = a_1 alpha_1 plus.o.big dots plus.o.big a_n alpha_n $
 如 (9.3.7) 中所示，则由式 (15.2.6) 得
 $ disc(I) = (a_1 dots a_n)^2 d(alpha_1, dots, alpha_n) 。$
 
@@ -129,7 +129,7 @@ $disc(phi(I)) = disc(I)$
 #ex("15.2.10")[
 设 $char(F) ne 2$。令
 $ B := (a, b | F) ，$其中 $a, b in R$。令
-$ O := R d i r e c t s u m R i d i r e c t s u m R j d i r e c t s u m R i j $
+$ O := R plus.o.big R i plus.o.big R j plus.o.big R i j $
 为标准序。则 $disc(O)$ 是由下式生成的主 $R$-理想：
 #eqn("15.2.10")[$d(1, i, j, i j)
  = det(mat(2, 0, 0, 0; 0, 2a, 0, 0; 0, 0, 2b, 0; 0, 0, 0, -2a b))
@@ -144,7 +144,7 @@ $disc(O) = R$（习题 15.2）。
 *15.2.12.* 设
 $ B := (K, b | F) $
 是 $F$ 上的四元数代数，其中 $b in R$，并设 $S$ 是 $K$ 中的一个 $R$-序。令
-$ O := S d i r e c t s u m S j ；$
+$ O := S plus.o.big S j ；$
 根据习题 10.7，$O$ 是 $B$ 中的一个 $R$-序。由习题 15.4，
 $ disc(O) = b^2 disc(S)^2 。$
 
@@ -155,7 +155,7 @@ $ B tilde.eq (K, pi | F) ，$
 其中 $K supset.eq F$ 是 $F$ 的一个非分歧可分二次扩张。$K$ 的赋值环 $S$ 满足
 $disc(S) = R$，
 因此 $B$ 的赋值环
-$ O = S d i r e c t s u m S j $
+$ O = S plus.o.big S j $
 具有判别式
 $disc(O) = m a t h f r a k(p)^2$。
 
@@ -192,8 +192,8 @@ $ disc(I) = [J : I]^2_R disc(J). $
 $ disc(I) = [J : I]^2_R disc(J) = disc(J) $
 可得 $[J : I]_R = R$，于是由命题 9.6.8 得 $J = I$。$square$
 
-#rem("15.2.16")[我们对半单代数定义判别式，使其能够用约化迹表示。将约化迹替换为代数迹 $Tr_(B m i d F)$，这个定义可以推广到任意有限维 $F$-代数 $B$。若 $B$ 是维数为 $n^2$ 的中心单 $F$-代数，则
-$ n "trd" = Tr_(B m i d F) ；$
+#rem("15.2.16")[我们对半单代数定义判别式，使其能够用约化迹表示。将约化迹替换为代数迹 $Tr_(B divides F)$，这个定义可以推广到任意有限维 $F$-代数 $B$。若 $B$ 是维数为 $n^2$ 的中心单 $F$-代数，则
+$ n "trd" = Tr_(B divides F) ；$
 因此，当 $n in F^times$ 时，可以从这一更一般的定义恢复我们在此处所定义的判别式；但若 $n = 0 in F$，则用代数迹计算出的 $B$ 的判别式将为零。]
 
 == 15.3　二次型
@@ -202,15 +202,15 @@ $ n "trd" = Tr_(B m i d F) ；$
 
 设 $Q: M arrow.r L$ 是 $R$ 上的二次模（定义 9.7.3），其中 $r k M = n$，并令其对应的双线性映射为 $T: M times M arrow.r L$。
 
-*15.3.1.* 设 $x_1, dots, x_n in M$ 且 $f in L^v e e := Hom_R(L, R)$。若 $n$ 为偶数，定义
+*15.3.1.* 设 $x_1, dots, x_n in M$ 且 $f in L^vee := Hom_R(L, R)$。若 $n$ 为偶数，定义
 #eqn("15.3.2")[$d(x_1, dots, x_n; f) := det((f(T(x_i, x_j)))_(i,j=1,dots,n)).$]
 若 $n$ 为奇数，则按照第 6.3.4 节中特化普遍行列式的方式，定义
 #eqn("15.3.3")[$d(x_1, dots, x_n; f) := det^(1/2)((f(T(x_i, x_j)))_(i,j=1,dots,n)).$]
 于是，$Q$ 的判别式是由集合
-#eqn("15.3.4")[${ d(x_1, dots, x_n; f) : x_1, dots, x_n in M, f in L^v e e }$]
+#eqn("15.3.4")[${ d(x_1, dots, x_n; f) : x_1, dots, x_n in M, f in L^vee }$]
 生成的理想 $disc(Q) subset.eq R$。
 
-*15.3.5.* 若 $M, L$ 是自由模，分别以 $x_1, dots, x_n$ 与 $e$ 为 $R$-基，那么令 $f in L^v e e$ 为 $e$ 的对偶元，即 $f(e) = 1$，则
+*15.3.5.* 若 $M, L$ 是自由模，分别以 $x_1, dots, x_n$ 与 $e$ 为 $R$-基，那么令 $f in L^vee$ 为 $e$ 的对偶元，即 $f(e) = 1$，则
 $ disc(Q) = d(x_1, dots, x_n; f) R. $
 特别地，由于 $M, L$ 是投射模，因而在 $R$ 上局部自由，所以 $Q$ 的判别式是局部自由的，从而是一个投射 $R$-理想。
 
@@ -218,7 +218,7 @@ $ disc(Q) = d(x_1, dots, x_n; f) R. $
 
 *证明.* 设二次模 $Q: M arrow.r L$ 与 $Q': M' arrow.r L'$ 通过同构
 $g: M tilde.eq M'$ 与 $h: L tilde.eq L'$ 在 $R$ 上相似。只需在局部验证不变性。因此，不妨设这些模都是自由的；取基
-$M = b i g o p l u s_(i=1)^n R x_i$ 与 $M' = b i g o p l u s_(i=1)^n R x'_i$，其中 $x'_i = g(x_i)$，并取 $L = R e$、$L' = R e'$，其中 $e' = h(e)$。令 $f, f'$ 分别为 $e, e'$ 的对偶元；将 $Q$ 与 $Q'$ 分别复合以 $f, f'$ 后，不妨设 $L = L' = R$ 且 $h$ 为恒等映射。
+$M = plus.o.big_(i=1)^n R x_i$ 与 $M' = plus.o.big_(i=1)^n R x'_i$，其中 $x'_i = g(x_i)$，并取 $L = R e$、$L' = R e'$，其中 $e' = h(e)$。令 $f, f'$ 分别为 $e, e'$ 的对偶元；将 $Q$ 与 $Q'$ 分别复合以 $f, f'$ 后，不妨设 $L = L' = R$ 且 $h$ 为恒等映射。
 
 于是对于所有 $x in M$，都有 $Q'(g(x)) = Q(x)$，因此对应的双线性型 $T, T'$ 也满足同样的关系。但是
 $ d(x'_1, dots, x'_n) = d(x_1, dots, x_n) ，$
@@ -331,9 +331,9 @@ $disc(O) = [O' : O]^2_R disc(O'),$
 
 *证明.* 代数 $B$ 至少有一个 $R$-序 $O$，它可以取为某个格的左序或右序（10.2.5）。若 $O$ 不是极大的，则由引理 15.5.1，存在一个序 $O' supset O$，满足
 $disc(O') supset disc(O)$。若 $O'$ 是极大的，则结论成立；否则可以继续这一过程，得到序列
-$O = O_1 s u b s e t n e q O_2 s u b s e t n e q dots$
+$O = O_1 subset.neq O_2 subset.neq dots$
 以及 $R$ 的理想的升链
-$disc(O_1) s u b s e t n e q disc(O_2) s u b s e t n e q dots$。
+$disc(O_1) subset.neq disc(O_2) subset.neq dots$。
 但由于 $R$ 是诺特环，后一个升链在有限步之后必然稳定；于是由引理 15.2.15，最终得到的序是极大的。$square$
 
 利用判别式作为指标的度量，我们也可以类似地判断序何时为极大序。我们回忆 10.4.3，极大性的性质是局部的，因此先考察局部矩阵情形。
@@ -370,11 +370,11 @@ $op("discrd")(O) = product_(p in op("Ram")(B) setminus S) p = op("disc")_R(B)$
 
 当 $p = 2$ 时，$B = (-1, -1 | bb(Q))$，取 $O subset.eq B$ 为赫尔维茨序。
 
-当 $p equiv 3 (mod 4)$ 时，我们取 $B = (-p, -1 | bb(Q))$。由 15.2.12，序 $O := bb(Z) l a n g l e (1+i)/2, j r a n g l e = S oplus S j$，其中 $S := bb(Z)[(1+i)/2]$，满足 $op("discrd")(O) = p$，故由定理 15.5.5，$O$ 是极大序。
+当 $p equiv 3 (mod 4)$ 时，我们取 $B = (-p, -1 | bb(Q))$。由 15.2.12，序 $O := bb(Z) chevron.l (1+i)/2, j chevron.r = S oplus S j$，其中 $S := bb(Z)[(1+i)/2]$，满足 $op("discrd")(O) = p$，故由定理 15.5.5，$O$ 是极大序。
 
 当 $p equiv 1 (mod 4)$ 时，我们有 $B = (-p, -q | bb(Q))$，其中 $q equiv 3 (mod 4)$ 是素数且 $(q/p) = -1$；由二次互反律，$(-p/q) = 1$。此时，取 $c in bb(Z)$ 使得 $c^2 equiv -p (mod q)$。那么
 $O := bb(Z) oplus bb(Z)(1+i)/2 oplus bb(Z)j oplus bb(Z)(c+i)j/q$
-是一个极大序：直接验证可知 $O$ 对乘法封闭（特别是，基元素都是整的），并且 $op("disc")(O) = p$。序 $bb(Z) l a n g l e i, (1+j)/2 r a n g l e subset.eq O$ 的约化判别式较大，为 $p q$，因此第四个元素需要分母 $q$。
+是一个极大序：直接验证可知 $O$ 对乘法封闭（特别是，基元素都是整的），并且 $op("disc")(O) = p$。序 $bb(Z) chevron.l i, (1+j)/2 chevron.r subset.eq O$ 的约化判别式较大，为 $p q$，因此第四个元素需要分母 $q$。
 
 关于 $bb(Z)$ 上极大序的显式构造，进一步讨论见 Ibukiyama [Ibu82, pp. 181–182] 或 Pizer [Piz80a, Proposition 5.2]。关于更一般的构造，见习题 15.5。]
 
@@ -385,51 +385,51 @@ $O := bb(Z) oplus bb(Z)(1+i)/2 oplus bb(Z)j oplus bb(Z)(c+i)j/q$
 我们继续假设 $R$ 是一个整环且 $F = op("Frac")(R)$。设 $B$ 是一个 $F$-代数，且 $n := dim_F B < infinity$。由于迹配对将在下文中发挥重要作用，我们始终假设 $B$ 作为 $F$-代数是可分的（特别是半单的），并带有约化迹 $op("trd")$。设 $I, J$ 是 $B$ 中的 $R$-格。
 
 #defn("15.6.1")[称 $I$ 的对偶（相对于 $R$ 和 $op("trd")$）为
-$ I^s h a r p := { alpha in B : op("trd")(alpha I) subset.eq R} = { alpha in B : op("trd")(I alpha) subset.eq R} $.]
+$ I^sharp := { alpha in B : op("trd")(alpha I) subset.eq R} = { alpha in B : op("trd")(I alpha) subset.eq R} $.]
 
 对偶的一些性质显然成立。
 
-#lem("15.6.2")[（a）若 $I subset.eq J$，则 $I^s h a r p supset.eq J^s h a r p$。
+#lem("15.6.2")[（a）若 $I subset.eq J$，则 $I^sharp supset.eq J^sharp$。
 
-（b）对所有 $beta in B^times$，都有 $(beta I)^s h a r p = I^s h a r p beta^(-1)$。
+（b）对所有 $beta in B^times$，都有 $(beta I)^sharp = I^sharp beta^(-1)$。
 
-（c）若 $p subset.eq R$ 是素理想，则 $(I_(p))^s h a r p = (I^s h a r p)_(p)$，对完备化也有同样结论。]
+（c）若 $p subset.eq R$ 是素理想，则 $(I_(p))^sharp = (I^sharp)_(p)$，对完备化也有同样结论。]
 
 *证明.* （a）和（b）见习题 15.15。（c）的证明同样直接。□
 
-*15.6.3.* 假设 $I$ 在 $R$ 上是自由的，基为 $alpha_1, dots, alpha_n$。由于 $B$ 上的迹配对非退化（定理 7.9.4），存在 $B$ 中相对于约化迹 $op("trd")$ 与 $alpha_i$ 对偶的基 $alpha_1^s h a r p, dots, alpha_n^s h a r p$，使得 $op("trd")(alpha_i^s h a r p alpha_j)$ 在 $i ne j$ 时为 $0$，在 $i = j$ 时为 $1$。于是 $I^s h a r p$ 在 $R$ 上自由，基为 $alpha_1^s h a r p, dots, alpha_n^s h a r p$：若 $beta = b_1 alpha_1^s h a r p + dots + b_n alpha_n^s h a r p$，其中 $b_1, dots, b_n in F$，则 $beta in I^s h a r p$ 当且仅当对所有 $i$ 都有 $op("trd")(alpha_i beta) = b_i in R$。
+*15.6.3.* 假设 $I$ 在 $R$ 上是自由的，基为 $alpha_1, dots, alpha_n$。由于 $B$ 上的迹配对非退化（定理 7.9.4），存在 $B$ 中相对于约化迹 $op("trd")$ 与 $alpha_i$ 对偶的基 $alpha_1^sharp, dots, alpha_n^sharp$，使得 $op("trd")(alpha_i^sharp alpha_j)$ 在 $i ne j$ 时为 $0$，在 $i = j$ 时为 $1$。于是 $I^sharp$ 在 $R$ 上自由，基为 $alpha_1^sharp, dots, alpha_n^sharp$：若 $beta = b_1 alpha_1^sharp + dots + b_n alpha_n^sharp$，其中 $b_1, dots, b_n in F$，则 $beta in I^sharp$ 当且仅当对所有 $i$ 都有 $op("trd")(alpha_i beta) = b_i in R$。
 
-#lem("15.6.4")[$I^s h a r p$ 是 $B$ 中的一个 $R$-格。]
+#lem("15.6.4")[$I^sharp$ 是 $B$ 中的一个 $R$-格。]
 
-*证明.* 取 $alpha_1, dots, alpha_n in I$ 为 $B$ 的一个 $F$-基，并令 $J = sum_(i=1)^n R alpha_i subset.eq I$。存在非零的 $r in R$ 使得 $r I subset.eq J$，故 $J subset.eq I subset.eq r^(-1)J$。令 $alpha_1^s h a r p, dots, alpha_n^s h a r p in B$ 为 15.6.3 中所述的对偶基。于是 $J^s h a r p = sum_(i=1)^n R alpha_i^s h a r p$ 是一个 $R$-格，进而由引理 15.6.2（a）–（b），有 $r J^s h a r p subset.eq I^s h a r p subset.eq J^s h a r p$；由于 $R$ 是诺特环，$I^s h a r p$ 是一个 $R$-格。□
+*证明.* 取 $alpha_1, dots, alpha_n in I$ 为 $B$ 的一个 $F$-基，并令 $J = sum_(i=1)^n R alpha_i subset.eq I$。存在非零的 $r in R$ 使得 $r I subset.eq J$，故 $J subset.eq I subset.eq r^(-1)J$。令 $alpha_1^sharp, dots, alpha_n^sharp in B$ 为 15.6.3 中所述的对偶基。于是 $J^sharp = sum_(i=1)^n R alpha_i^sharp$ 是一个 $R$-格，进而由引理 15.6.2（a）–（b），有 $r J^sharp subset.eq I^sharp subset.eq J^sharp$；由于 $R$ 是诺特环，$I^sharp$ 是一个 $R$-格。□
 
 从现在起，我们假设 $R$ 是戴德金整环；特别地，此时 $I$ 作为 $R$-模是投射的。
 
-#lem("15.6.5")[自然包含映射 $I arrow.r (I^s h a r p)^s h a r p subset.eq B$ 是等式。]
+#lem("15.6.5")[自然包含映射 $I arrow.r (I^sharp)^sharp subset.eq B$ 是等式。]
 
-*证明.* 若 $alpha in I$ 且 $beta in I^s h a r p$，则 $op("trd")(alpha beta) subset.eq R$，故 $alpha in (I^s h a r p)^s h a r p$。为证明该映射是等式，我们在局部进行论证，因此可假设 $I$ 在 $R$ 上自由，基为 $alpha_i$；于是应用两次 15.6.3，$(I^s h a r p)^s h a r p$ 的基为 $(alpha_i^s h a r p)^s h a r p = alpha_i$，等式成立。□
+*证明.* 若 $alpha in I$ 且 $beta in I^sharp$，则 $op("trd")(alpha beta) subset.eq R$，故 $alpha in (I^sharp)^sharp$。为证明该映射是等式，我们在局部进行论证，因此可假设 $I$ 在 $R$ 上自由，基为 $alpha_i$；于是应用两次 15.6.3，$(I^sharp)^sharp$ 的基为 $(alpha_i^sharp)^sharp = alpha_i$，等式成立。□
 
-#prop("15.6.6")[$O_R(I) = O_L(I^s h a r p)$ 且 $O_L(I) = O_R(I^s h a r p)$。]
+#prop("15.6.6")[$O_R(I) = O_L(I^sharp)$ 且 $O_L(I) = O_R(I^sharp)$。]
 
-*证明.* 先证明包含关系（$subset.eq$）。取 $alpha in O_R(I)$；于是 $I alpha subset.eq I$，故 $I^s h a r p I alpha subset.eq I^s h a r p I$，并且
-$op("trd")(alpha I^s h a r p I) = op("trd")(I^s h a r p I alpha) subset.eq op("trd")(I^s h a r p I) subset.eq R$
-因此 $alpha I^s h a r p subset.eq I^s h a r p$，且 $alpha in O_L(I^s h a r p)$。于是由引理 15.6.5，
-$O_R(I) subset.eq O_L(I^s h a r p) subset.eq O_R((I^s h a r p)^s h a r p) = O_R(I)$，
+*证明.* 先证明包含关系（$subset.eq$）。取 $alpha in O_R(I)$；于是 $I alpha subset.eq I$，故 $I^sharp I alpha subset.eq I^sharp I$，并且
+$op("trd")(alpha I^sharp I) = op("trd")(I^sharp I alpha) subset.eq op("trd")(I^sharp I) subset.eq R$
+因此 $alpha I^sharp subset.eq I^sharp$，且 $alpha in O_L(I^sharp)$。于是由引理 15.6.5，
+$O_R(I) subset.eq O_L(I^sharp) subset.eq O_R((I^sharp)^sharp) = O_R(I)$，
 故两者相等。另一侧的证明类似。□
 
 下面的引理解释了“对偶”这一名称。
 
 #prop("15.6.7")[设 $op("trd")(I) = a subset.eq F$。映射
-#eqn("15.6.8")[$I^s h a r p tilde.eq op("Hom")_R(I, a), quad beta mapsto (alpha mapsto op("trd")(alpha beta))$]
+#eqn("15.6.8")[$I^sharp tilde.eq op("Hom")_R(I, a), quad beta mapsto (alpha mapsto op("trd")(alpha beta))$]
 是 $R$ 上的 $O_R(I), O_L(I)$-双模同构。]
 
-*证明.* 对 $beta in I$，定义 $phi_beta : I arrow.r a$ 为 $phi_beta(alpha) = op("trd")(alpha beta)$，其中 $alpha in I$。式 (15.6.8) 中的映射 $beta mapsto phi_beta in op("Hom")_R(I, a)$ 是一个 $R$-模同态。此外，它是 $O_R(I), O_L(I)$-双模映射：若 $gamma in O_L(I)$，则由引理 15.6.6，$gamma in O_R(I^s h a r p)$，其诱导映射满足
+*证明.* 对 $beta in I$，定义 $phi_beta : I arrow.r a$ 为 $phi_beta(alpha) = op("trd")(alpha beta)$，其中 $alpha in I$。式 (15.6.8) 中的映射 $beta mapsto phi_beta in op("Hom")_R(I, a)$ 是一个 $R$-模同态。此外，它是 $O_R(I), O_L(I)$-双模映射：若 $gamma in O_L(I)$，则由引理 15.6.6，$gamma in O_R(I^sharp)$，其诱导映射满足
 $phi_(beta gamma)(alpha) = op("trd")(alpha beta gamma) = op("trd")(gamma alpha beta) = phi_beta(gamma alpha) = (gamma phi_beta)(alpha)$
 同理可证另一侧。
 
 最后，我们证明映射 (15.6.8) 也是同构。将标量扩张到 $F$，迹配对给出 $F$-向量空间同构
 $op("Hom")_R(I, a) tensor_R F tilde.eq op("Hom")_F(B, F) tilde.eq B$
-因为配对非退化（$B$ 可分）。因此该映射立即是单射；它也是满射，因为若 $phi in op("Hom")_R(I, a)$，则对某个 $beta in B$ 有 $phi = phi_beta$，但这时对所有 $alpha in I$，$phi(alpha) = op("trd")(alpha beta) in R$，故由定义 $beta in I^s h a r p$。□
+因为配对非退化（$B$ 可分）。因此该映射立即是单射；它也是满射，因为若 $phi in op("Hom")_R(I, a)$，则对某个 $beta in B$ 有 $phi = phi_beta$，但这时对所有 $alpha in I$，$phi(alpha) = op("trd")(alpha beta) in R$，故由定义 $beta in I^sharp$。□
 
 #rem("15.6.10")[命题 15.6.7 的内容是，虽然总能构造模对偶，但迹配对具体地将这个模对偶实现为一个格。（命题中我们称其为双模，是因为 $op("Hom")_R(I, a)$ 并未附带 $B$ 中 $R$-格的结构。）这种模对偶性以及 $I$ 在 $R$ 上是投射模这一事实，可用于给出引理 15.6.5 的另一种证明。]
 
@@ -442,22 +442,22 @@ $ (I : J)_R := { alpha in B : J alpha subset.eq I} $.]
 
 注意，$(I : I)_L = O_L(I)$ 是 $I$ 的左序（右侧也类似）。与引理 10.2.7 相同的证明表明，$(I : J)_L$ 和 $(I : J)_R$ 都是 $R$-格。
 
-#lem("15.6.12")[$(I J)^s h a r p = (I^s h a r p : J)_R = (J^s h a r p : I)_L$。]
+#lem("15.6.12")[$(I J)^sharp = (I^sharp : J)_R = (J^sharp : I)_L$。]
 
-*证明.* $beta in (I J)^s h a r p$ 当且仅当 $op("trd")(beta I J) subset.eq R$，当且仅当对所有 $alpha in I$ 都有 $beta alpha in J^s h a r p$，当且仅当 $beta in (J^s h a r p : I)_L$。考虑 $op("trd")(I J beta)$ 可得另一侧的类似证明。□
+*证明.* $beta in (I J)^sharp$ 当且仅当 $op("trd")(beta I J) subset.eq R$，当且仅当对所有 $alpha in I$ 都有 $beta alpha in J^sharp$，当且仅当 $beta in (J^sharp : I)_L$。考虑 $op("trd")(I J beta)$ 可得另一侧的类似证明。□
 
-#cor("15.6.13")[$O_L(I) = (I I^s h a r p)^s h a r p$ 且 $O_R(I) = (I^s h a r p I)^s h a r p$。]
+#cor("15.6.13")[$O_L(I) = (I I^sharp)^sharp$ 且 $O_R(I) = (I^sharp I)^sharp$。]
 
 *证明.* 结合引理 15.6.5 和 15.6.12，
-$O_L(I) = (I : I)_L = ((I^s h a r p)^s h a r p : I)_L = (I I^s h a r p)^s h a r p$
+$O_L(I) = (I : I)_L = ((I^sharp)^sharp : I)_L = (I I^sharp)^sharp$
 右侧同理。□
 
-#defn("15.6.14")[$I$ 的层级是分式理想 $op("lvl")(I) = op("nrd")(I^s h a r p) subset.eq F$。]
+#defn("15.6.14")[$I$ 的层级是分式理想 $op("lvl")(I) = op("nrd")(I^sharp) subset.eq F$。]
 
 现在我们将上述对偶性与判别式联系起来。
 
 #defn("15.6.15")[$O$ 的逆微分理想为
-$op("codiff")(O) := O^s h a r p$.]
+$op("codiff")(O) := O^sharp$.]
 
 #lem("15.6.16")[$O_L(op("codiff")(O)) = O_R(op("codiff")(O)) = O$ 且 $O subset.eq op("codiff")(O)$。]
 
@@ -467,9 +467,9 @@ $op("codiff")(O) := O^s h a r p$.]
 
 #lem("15.6.17")[$op("disc")(O) = [op("codiff")(O) : O]_R$。]
 
-*证明.* 对素理想 $p subset.eq R$，有 $op("disc")(O)_(p) = op("disc")(O_(p))$ 且 $[O^s h a r p_(p) : O_(p)]_(R_(p)) = ([O^s h a r p : O]_R)_(p)$，因此为证明等式，我们可以在局部论证。由于 $O_(p)$ 在 $R_(p)$ 上自由，可归结为 $O$ 在 $R$ 上自由的情形；设 $O = sum_(i=1)^n R alpha_i$。如 15.6.3 中所述，令 $alpha_1^s h a r p, dots, alpha_n^s h a r p in B$ 为对偶基，则 $O^s h a r p = sum_(i=1)^n R alpha_i^s h a r p$。
+*证明.* 对素理想 $p subset.eq R$，有 $op("disc")(O)_(p) = op("disc")(O_(p))$ 且 $[O^sharp_(p) : O_(p)]_(R_(p)) = ([O^sharp : O]_R)_(p)$，因此为证明等式，我们可以在局部论证。由于 $O_(p)$ 在 $R_(p)$ 上自由，可归结为 $O$ 在 $R$ 上自由的情形；设 $O = sum_(i=1)^n R alpha_i$。如 15.6.3 中所述，令 $alpha_1^sharp, dots, alpha_n^sharp in B$ 为对偶基，则 $O^sharp = sum_(i=1)^n R alpha_i^sharp$。
 
-理想 $op("disc")(O)$ 由 $d(alpha_1, dots, alpha_n) = det(op("trd")(alpha_i alpha_j))_(i,j)$ 生成；与此同时，$R$-指数 $[O^s h a r p : O]_R$ 由从 $alpha_i^s h a r p$ 到 $alpha_i$ 的换基矩阵 $delta$ 的行列式生成。但 $delta$ 正是矩阵 $(op("trd")(alpha_i alpha_j))_(i,j)$（习题 15.14），结论即得。□
+理想 $op("disc")(O)$ 由 $d(alpha_1, dots, alpha_n) = det(op("trd")(alpha_i alpha_j))_(i,j)$ 生成；与此同时，$R$-指数 $[O^sharp : O]_R$ 由从 $alpha_i^sharp$ 到 $alpha_i$ 的换基矩阵 $delta$ 的行列式生成。但 $delta$ 正是矩阵 $(op("trd")(alpha_i alpha_j))_(i,j)$（习题 15.14），结论即得。□
 
 #rem("15.6.18")[在某些情况下，使用一个测量判别式的整理想更为方便；因此，我们不使用逆微分理想，而改用微分理想：我们将需要取某种逆。我们将在下一章研究这一点：见第 16.8 节。]
 
@@ -483,24 +483,24 @@ $op("codiff")(O) := O^s h a r p$.]
 
 #exer("15.3")[设 $R$ 为整体环，因而 $F$ 为整体域；设 $B$ 是 $F$ 上的四元数代数，且 $O subset.eq B$ 是一个 $R$-序。证明对所有素理想 $p subset.eq R$，有 $O_p tilde.eq M_n(R_p)$ 当且仅当 $p nmid op("disc")(O)$。]
 
-#exer("15.4")[设 $B:=(K,b mid F)$ 是域 $F$ 上的四元数代数，其中 $b in F^times$。设 $S subset.eq K$ 是一个 $R$-序，且 $d:=op("disc")(S)$；设 $m a t h f r a k b subset.eq K$ 是一个分式 $S$-理想（它可以是可逆理想，也可以不是），并令 $O:=S oplus m a t h f r a k b j$。
+#exer("15.4")[设 $B:=(K,b divides F)$ 是域 $F$ 上的四元数代数，其中 $b in F^times$。设 $S subset.eq K$ 是一个 $R$-序，且 $d:=op("disc")(S)$；设 $@ F R A K _ b @ subset.eq K$ 是一个分式 $S$-理想（它可以是可逆理想，也可以不是），并令 $O:=S oplus @ F R A K _ b @ j$。
 
-(a) 证明 $O$ 是一个 $R$-序，当且仅当 $N_(K|F)(m a t h f r a k b) subset.eq b^(-1)R$。
+(a) 证明 $O$ 是一个 $R$-序，当且仅当 $N_(K|F)(@ F R A K _ b @) subset.eq b^(-1)R$。
 
-(b) 计算并证明 $op("discrd")(O)=d\,N_(K|F)(m a t h f r a k b)\,b$。]
+(b) 计算并证明 $op("discrd")(O)=d\,N_(K|F)(@ F R A K _ b @)\,b$。]
 
-#exer("15.5")[本题考虑在最简单的情形——在 $m a t h b b Q$ 上——以交叉积构造极大序，继续习题 14.9。设 $B:=(q^diamond,b mid m a t h b b Q)$ 是判别式为 $D$ 的四元数代数，其中 $b in m a t h b b Z$ 为平方自由整数且 $D mid b$；$q$ 是奇素数，$q^diamond=pm q equiv 1 p m o d 4$，若 $B$ 是不定的则取负号。
+#exer("15.5")[本题考虑在最简单的情形——在 $@ B B _ Q @$ 上——以交叉积构造极大序，继续习题 14.9。设 $B:=(q^diamond,b divides @ B B _ Q @)$ 是判别式为 $D$ 的四元数代数，其中 $b in @ B B _ Z @$ 为平方自由整数且 $D divides b$；$q$ 是奇素数，$q^diamond=pm q equiv 1 p m o d 4$，若 $B$ 是不定的则取负号。
 
-令 $K:=m a t h b b Q(sqrt(q^diamond))$ 为判别式 $q^diamond$ 的二次域。令 $S subset.eq K$ 为 $K$ 的整数环，故 $op("disc")(S)=q^diamond$。
+令 $K:=@ B B _ Q @(sqrt(q^diamond))$ 为判别式 $q^diamond$ 的二次域。令 $S subset.eq K$ 为 $K$ 的整数环，故 $op("disc")(S)=q^diamond$。
 
-(a) 证明对所有奇素数 $p mid (b/D)$，都有 $(q^diamond/p)=1$。由此推出存在理想 $m a t h f r a k b subset.eq S$，使得 $N m a t h f r a k b=b/D$。
+(a) 证明对所有奇素数 $p divides (b/D)$，都有 $(q^diamond/p)=1$。由此推出存在理想 $@ F R A K _ b @ subset.eq S$，使得 $N @ F R A K _ b @=b/D$。
 
-(b) 令 $m a t h f r a k q subset.eq S$ 为 $q$ 上方唯一的素理想，并令
-$ O:=S oplus (m a t h f r a k q m a t h f r a k b)^(-1)j. $
+(b) 令 $@ F R A K _ q @ subset.eq S$ 为 $q$ 上方唯一的素理想，并令
+$ O:=S oplus (@ F R A K _ q @ @ F R A K _ b @)^(-1)j. $
 证明 $O$ 是 $B$ 中的一个极大序。
 
-(c) 设 $c in m a t h b b Z$ 满足 $c^2 equiv q^diamond p m o d(4b/D)$。证明 (b) 中的序 $O$ 可写为
-$ O=m a t h b b Z oplus m a t h b b Z f r a c(1+i, 2) oplus m a t h b b Z j oplus m a t h b b Z f r a c(D(c+i)j, 2b q). $]
+(c) 设 $c in @ B B _ Z @$ 满足 $c^2 equiv q^diamond p m o d(4b/D)$。证明 (b) 中的序 $O$ 可写为
+$ O=@ B B _ Z @ oplus @ B B _ Z @ f r a c(1+i, 2) oplus @ B B _ Z @ j oplus @ B B _ Z @ f r a c(D(c+i)j, 2b q). $]
 
 #exer("15.6")[设 $B$ 是维数为 $n$ 的可分 $F$-代数。证明 $alpha_1,dots,alpha_n in B$ 在 $F$ 上线性无关，当且仅当 $d(alpha_1,dots,alpha_n) ne 0$。]
 
@@ -511,9 +511,9 @@ $ \{d(1,alpha_1,dots,alpha_(n-1)):alpha_1,dots,alpha_(n-1) in O\}. $]
 $ op("disc")(I otimes_R S)=op("disc")(I)otimes_R S=op("disc")(I)S. $]
 
 #exer("15.9")[设 $op("char") F ne 2$，且 $B$ 是 $F$ 上的四元数代数。设 $alpha,beta in B$ 满足 $F(alpha) c a p F(beta)=F$。回忆判别式型 $Delta$（习题 4.3），并令
-$ s:=op("trd")(a l p h a b e t a)-frac(op("trd")(alpha)op("trd")(beta), 2). $
+$ s:=op("trd")(alpha beta)-frac(op("trd")(alpha)op("trd")(beta), 2). $
 证明
-$ d(1,alpha,beta,a l p h a b e t a)=-(s^2-4Delta(alpha)Delta(beta))^2=-Delta(a l p h a b e t a)^2. $
+$ d(1,alpha,beta,alpha beta)=-(s^2-4Delta(alpha)Delta(beta))^2=-Delta(alpha beta)^2. $
 
 [提示：注意到 $s$ 的不变性，将问题化归到 $op("trd")(alpha)=op("trd")(beta)=0$ 的情形。]]
 
@@ -535,13 +535,13 @@ $ m(e_(12),e_(21),e_(22))^2=d(1,e_(12),e_(21),e_(22)). $
 (b) 一般情形下，取 $B$ 的一个分裂域，将问题化归到 (a)。]
 
 #exer("15.12")[设 $R=R(S)$ 是一个整体环，且 $2 in R^times$。设 $K sup F$ 是二次域扩张，且 $S subset.eq K$ 是一个 $R$-序。令 $op("Ram")(K)$ 为 $F$ 中在 $K$ 中分歧的位所成的集合。仿照定理 15.5.5，证明 $S$ 是极大序，当且仅当其判别式为
-$ op("disc")_R(S)=p r o d_(p in op("Ram")(K)setminus S,backslash p subset.eq R)p. $]
+$ op("disc")_R(S)=product_(p in op("Ram")(K)setminus S,backslash p subset.eq R)p. $]
 
 #exer("15.13")[设 $B$ 是带标准对合的有限维 $F$-代数。对 $alpha_i in B$，比较
-$ det(op("trd")(alpha_i a l p h a_j))_(i,j) quad"与"quad det(op("trd")(alpha_i o v e r l i n e(alpha_j)))_(i,j), $
+$ det(op("trd")(alpha_i alpha_j))_(i,j) quad"与"quad det(op("trd")(alpha_i overline(alpha_j)))_(i,j), $
 并证明以其中任一配对定义 $B$ 中序 $O$ 的判别式，所得结果相同。]
 
-#exer("15.14")[▷ 设 $B$ 是维数为 $n$ 的半单 $F$-代数；设 $I$ 是一个自由 $R$-格，基为 $alpha_1,dots,alpha_n$；令 $alpha_1^\#,dots,alpha_n^\#$ 为对偶基，即 $op("trd")(alpha_i^\#alpha_j)$ 在 $i=j$ 时为 $1$，否则为 $0$。证明从 $\{alpha_i^\#\}_i$ 到 $\{alpha_i\}_i$ 的换基矩阵为 $(op("trd")(alpha_i a l p h a_j))_(i,j)$。]
+#exer("15.14")[▷ 设 $B$ 是维数为 $n$ 的半单 $F$-代数；设 $I$ 是一个自由 $R$-格，基为 $alpha_1,dots,alpha_n$；令 $alpha_1^\#,dots,alpha_n^\#$ 为对偶基，即 $op("trd")(alpha_i^\#alpha_j)$ 在 $i=j$ 时为 $1$，否则为 $0$。证明从 $\{alpha_i^\#\}_i$ 到 $\{alpha_i\}_i$ 的换基矩阵为 $(op("trd")(alpha_i alpha_j))_(i,j)$。]
 
 #exer("15.15")[设 $I subset.eq B$ 是可分代数 $B$ 中的一个 $R$-格。
 
@@ -559,7 +559,7 @@ $ O:=mat(R,R;pi^e R,R), quad quad e ge 0. $
 
 (b) 证明 $O$ 是阿祖玛代数，当且仅当对 $R$ 的每个极大理想 $m$，$O/m O$ 都是域 $R/m$ 上的中心单代数。
 
-(c) 假设 $B$ 是四元数代数。证明四元数序 $O$ 是阿祖玛代数，当且仅当 $op("disc")(O)=R$。由此推出，局部域的赋值环 $R$ 上唯一的阿祖玛四元数代数是 $M_2(R)$，而 $m a t h b b Z$ 上唯一的阿祖玛四元数代数是 $M_2(m a t h b b Z)$。
+(c) 假设 $B$ 是四元数代数。证明四元数序 $O$ 是阿祖玛代数，当且仅当 $op("disc")(O)=R$。由此推出，局部域的赋值环 $R$ 上唯一的阿祖玛四元数代数是 $M_2(R)$，而 $@ B B _ Z @$ 上唯一的阿祖玛四元数代数是 $M_2(@ B B _ Z @)$。
 
 [参见 Auslander 和 Goldman [AG60]，或 Milne [Milne80, §IV.1]。]]
 

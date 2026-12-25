@@ -54,7 +54,7 @@
       #it
     ]
   }
-  show figure: set block(breakable: false)
+  show figure: set block(breakable: false, above: 0.85em, below: 1.35em)
   show table: set block(breakable: false)
   show figure.caption: it => block(width: 88%, align(left)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.72em, spacing: 0.35em)
@@ -163,6 +163,7 @@
 // ===== 专题框 =====
 #let boxp(title, body) = block(
   width: 100%,
+  breakable: false,
   stroke: (left: 2.4pt + rgb("#3b6ea5")),
   fill: rgb("#eef3f8"),
   inset: (x: 0.85em, y: 0.6em),
@@ -195,13 +196,13 @@
 // ===== 参考文献 =====
 #let reflist(..items) = {
   let arr = items.pos()
-  set par(first-line-indent: 0pt, justify: false, leading: 0.68em, spacing: 0.26em)
-  set text(size: 8.6pt)
-  block(above: 0.3em, below: 0.8em)[
+  set par(first-line-indent: 0pt, justify: false, leading: 0.8em, spacing: 0.45em)
+  set text(size: 8.8pt)
+  block(above: 0.4em, below: 0.9em)[
     #grid(
       columns: (auto, 1fr),
       column-gutter: 0.45em,
-      row-gutter: 0.24em,
+      row-gutter: 0.78em,
       align: (right + top, left + top),
       ..arr.flatten(),
     )

@@ -121,11 +121,11 @@
   if show-circle {
     // 以斜边为直径的半圆
     set-style(stroke: (paint: accent, thickness: 0.95pt), fill: none)
-    arc((L / 2, 0), start: 0deg, stop: 180deg, radius: L / 2)
+    arc((L / 2, 0), start: 0deg, stop: 180deg, radius: L / 2, anchor: "origin")
     set-style(stroke: (paint: accent, thickness: 0.55pt, dash: ("dot", 2pt)))
     line((L / 2, 0), (a, h))
     set-style(stroke: none)
-    content((L / 2 + 0.18, h / 2 + 0.05), [$R = (a+b)\/2$], anchor: "west")
+    content((L / 2, h + 0.36), [$R = (a+b)\/2$])
   }
   set-style(stroke: none)
   content((a * 0.48, -0.25), [$a$])
@@ -165,7 +165,7 @@
   })
   // 旋转提示弧
   set-style(stroke: (paint: accent, thickness: 0.7pt))
-  arc((0.72, 1.30), start: 200deg, stop: 340deg, radius: 0.28, mark: (end: "stealth", scale: 0.4))
+  arc((0.72, 1.30), start: 200deg, stop: 340deg, radius: 0.28, mark: (end: "stealth", scale: 0.4), anchor: "origin")
 })
 
 // ---------- 4.2.2 外接圆示例 ----------
@@ -261,13 +261,13 @@
   set-style(stroke: none)
   content((x, -0.25), [$x$])
   content((0.18, 1.0), [$1$])
-  content((X * 0.84, 1.0), [$1\/(1+t)$], anchor: "west")
+  content((1.52, 0.80), [$1\/(1+t)$], anchor: "west")
   if mode == "trapezoid" {
     set-style(stroke: (paint: accent, thickness: 0.6pt, dash: ("dot", 1.8pt)))
     line((x, -0.1), (x, fx))
     line((0, fx), (x, fx))
     set-style(stroke: none)
-    content((x + 0.14, fx + 0.25), [$1\/(1+x)$], anchor: "west")
+    content((x + 0.10, fx - 0.20), [$1\/(1+x)$], anchor: "west")
   }
 })
 
@@ -448,7 +448,7 @@
   line(A, B, C, close: true)
   // 弧
   set-style(stroke: (paint: accent, thickness: 1.1pt))
-  arc(A, start: a0, stop: a1, radius: r)
+  arc(A, start: a0, stop: a1, radius: r, anchor: "origin")
   set-style(stroke: (paint: soft, thickness: 0.5pt, dash: ("dot", 1.8pt)))
   line(A, (A.at(0) + r * calc.cos(a0), A.at(1) + r * calc.sin(a0)))
   line(A, (A.at(0) + r * calc.cos(a1), A.at(1) + r * calc.sin(a1)))

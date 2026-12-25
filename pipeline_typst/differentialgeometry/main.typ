@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《微分几何：从弹性曲线到 Willmore 曲面》中文译本 —— 主文件
 //  Ulrich Pinkall, Oliver Gross, Birkhäuser 2024

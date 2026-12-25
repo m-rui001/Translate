@@ -199,7 +199,7 @@ library(pheatmap)
 pheatmap(tpm[selectedGenes,], scale = 'row', show_rownames = FALSE)
 ```
 
-#figure(image("../figures/tpmhierClust1-1.png", width: 50.0%),
+#figure(image("../figures/tpmhierClust1-1.svg", width: 50.0%),
   caption: [     将变异程度最高的基因进行聚类并以热图形式可视化。   ]
 )
 <fig-tpmhierClust1>
@@ -214,7 +214,7 @@ pheatmap(tpm[selectedGenes,], scale = 'row',
          annotation_col = colData)
 ```
 
-#figure(image("../figures/tpmhierclust2-1.png", width: 60.0%),
+#figure(image("../figures/tpmhierclust2-1.svg", width: 60.0%),
   caption: [     以带样本注释的热图形式对样本进行聚类。   ]
 )
 <fig-tpmhierclust2>
@@ -238,7 +238,7 @@ pcaResults <- prcomp(M)
 autoplot(pcaResults, data = colData, colour = 'group')
 ```
 
-#figure(image("../figures/pca1-1.png", width: 55.0%),
+#figure(image("../figures/pca1-1.svg", width: 55.0%),
   caption: [     基于 TPM 计数的样本 PCA 图。   ]
 )
 <fig-pca1>
@@ -301,7 +301,7 @@ corrplot(correlationMatrix, order = 'hclust',
          number.cex = 0.7) 
 ```
 
-#figure(image("../figures/corrplot3-1.png", width: 55.0%),
+#figure(image("../figures/corrplot3-1.svg", width: 55.0%),
   caption: [     按层次聚类排序的样本相关性图。   ]
 )
 <fig-corrplot3>
@@ -318,7 +318,7 @@ pheatmap(correlationMatrix,
          cutree_cols = 2)
 ```
 
-#figure(image("../figures/corrplot4-1.png", width: 55.0%),
+#figure(image("../figures/corrplot4-1.svg", width: 55.0%),
   caption: [     以热图形式展示的样本两两相关性。   ]
 )
 <fig-corrplot4>
@@ -463,7 +463,7 @@ library(DESeq2)
 DESeq2::plotMA(object = dds, ylim = c(-5, 5))
 ```
 
-#figure(image("../figures/DEmaplot-1.png", width: 55.0%),
+#figure(image("../figures/DEmaplot-1.svg", width: 55.0%),
   caption: [     差异表达结果的 MA 图。   ]
 )
 <fig-DEmaplot>
@@ -478,7 +478,7 @@ ggplot(data = as.data.frame(DEresults), aes(x = pvalue)) +
   geom_histogram(bins = 100)
 ```
 
-#figure(image("../figures/DEpvaldist-1.png", width: 55.0%),
+#figure(image("../figures/DEpvaldist-1.svg", width: 55.0%),
   caption: [     多重检验校正前基因的 p 值分布。   ]
 )
 <fig-DEpvaldist>
@@ -501,7 +501,7 @@ plotPCA(countsNormalized[selectedGenes,],
         xlim = c(-0.5, 0.5), ylim = c(-0.5, 0.6))
 ```
 
-#figure(image("../figures/DEpca-1.png", width: 55.0%),
+#figure(image("../figures/DEpca-1.svg", width: 55.0%),
   caption: [     基于变异程度最高的前 500 个基因的主成分分析图。   ]
 )
 <fig-DEpca>
@@ -514,7 +514,7 @@ DESeq2::plotPCA(rld, ntop = 500, intgroup = 'group') +
   ylim(-50, 50) + theme_bw()
 ```
 
-#figure(image("../figures/DErldnorm-1.png", width: 55.0%),
+#figure(image("../figures/DErldnorm-1.svg", width: 55.0%),
   caption: [     变异程度最高的前 500 个基因的 PCA 图。   ]
 )
 <fig-DErldnorm>
@@ -537,7 +537,7 @@ plotRLE(DESeq2::counts(dds, normalized = TRUE),
         main = 'Normalized Counts')
 ```
 
-#figure(image("../figures/DErleplot-1.png", width: 55.0%),
+#figure(image("../figures/DErleplot-1.svg", width: 55.0%),
   caption: [     基于原始计数矩阵和归一化计数矩阵的相对表达量对数图   ]
 )
 <fig-DErleplot>
@@ -686,7 +686,7 @@ pheatmap(log2(M+1),
          cutree_rows = 2)
 ```
 
-#figure(image("../figures/gseaPost3-1.png", width: 55.0%),
+#figure(image("../figures/gseaPost3-1.svg", width: 55.0%),
   caption: [     最靠前的 GO 条目所对应基因的表达值热图。   ]
 )
 <fig-gseaPost3>
@@ -733,7 +733,7 @@ pheatmap(tpm[selectedGenes,],
              show_rownames = FALSE)
 ```
 
-#figure(image("../figures/batcheffects2-1.png", width: 55.0%),
+#figure(image("../figures/batcheffects2-1.svg", width: 55.0%),
   caption: [     可视化实验中的批次效应。   ]
 )
 <fig-batcheffects2>
@@ -799,7 +799,7 @@ pheatmap(tpm[selectedGenes,],
              show_rownames = FALSE)
 ```
 
-#figure(image("../figures/ruvdiagnose1-1.png", width: 55.0%),
+#figure(image("../figures/ruvdiagnose1-1.svg", width: 55.0%),
   caption: [     用于观察的诊断图。   ]
 )
 <fig-ruvdiagnose1>
@@ -827,7 +827,7 @@ plotPCA(set, col = as.numeric(colData$group), adj = 0.5,
         ylim = c(-0.7, 0.5), xlim = c(-0.5, 0.5))
 ```
 
-#figure(image("../figures/ruvdiagnose2p1-1.png", width: 55.0%),
+#figure(image("../figures/ruvdiagnose2p1-1.svg", width: 55.0%),
   caption: [     基于原始计数表的诊断性 RLE 图和 PCA 图。   ]
 )
 <fig-ruvdiagnose2p1>
@@ -840,7 +840,7 @@ plotPCA(tpm, col=as.numeric(colData$group), adj = 0.5,
         ylim = c(-0.3, 1), xlim = c(-0.5, 0.5))
 ```
 
-#figure(image("../figures/ruvdiagnose2p2-1.png", width: 55.0%),
+#figure(image("../figures/ruvdiagnose2p2-1.svg", width: 55.0%),
   caption: [     基于 TPM 归一化计数表的诊断性 RLE 图和 PCA 图。   ]
 )
 <fig-ruvdiagnose2p2>
@@ -883,7 +883,7 @@ for(k in 1:4) {
 }
 ```
 
-#figure(image("../figures/ruvgf1-1.png", width: 55.0%),
+#figure(image("../figures/ruvgf1-1.svg", width: 55.0%),
   caption: [     在不同协变量数（k）下 RUVg 归一化数据的 PCA 图。   ]
 )
 <fig-ruvgf1>
@@ -908,7 +908,7 @@ plotRLE(set_g, outline=FALSE, ylim=c(-4, 4),
         col=as.numeric(colData$group), main = 'with RUVg')
 ```
 
-#figure(image("../figures/ruvgf2-1.png", width: 55.0%),
+#figure(image("../figures/ruvgf2-1.svg", width: 55.0%),
   caption: [     用 RLE 图观察 RUVg 的效果。   ]
 )
 <fig-ruvgf2>
@@ -925,7 +925,7 @@ plotPCA(set_g, col=as.numeric(colData$group), adj = 0.5,
         ylim = c(-1, 0.5), xlim = c(-0.5, 0.5))
 ```
 
-#figure(image("../figures/ruvgf3-1.png", width: 55.0%),
+#figure(image("../figures/ruvgf3-1.svg", width: 55.0%),
   caption: [     用 PCA 图观察 RUVg 的效果。   ]
 )
 <fig-ruvgf3>
@@ -952,7 +952,7 @@ for(k in 1:4) {
 }
 ```
 
-#figure(image("../figures/ruvsf1-1.png", width: 55.0%),
+#figure(image("../figures/ruvsf1-1.svg", width: 55.0%),
   caption: [     对经 RUVs 归一化的数据在不同协变量数目（k）下的 PCA 图。   ]
 )
 <fig-ruvsf1>
@@ -979,7 +979,7 @@ plotRLE(set_s, outline=FALSE, ylim=c(-4, 4),
         main = 'with RUVs')
 ```
 
-#figure(image("../figures/ruvsf2-1.png", width: 55.0%),
+#figure(image("../figures/ruvsf2-1.svg", width: 55.0%),
   caption: [     用 RLE 图观察 RUVs 的效果。   ]
 )
 <fig-ruvsf2>
@@ -996,7 +996,7 @@ plotPCA(set_s, col=as.numeric(colData$group),
         ylim = c(-0.75, 0.75), xlim = c(-0.75, 0.75))
 ```
 
-#figure(image("../figures/ruvsf3-1.png", width: 55.0%),
+#figure(image("../figures/ruvsf3-1.svg", width: 55.0%),
   caption: [     用 PCA 图观察 RUVs 的效果。   ]
 )
 <fig-ruvsf3>
@@ -1016,7 +1016,7 @@ plotPCA(set_s, col=as.numeric(colData$group),
         ylim = c(-0.75, 0.75), xlim = c(-0.75, 0.75))
 ```
 
-#figure(image("../figures/ruvcompare-1.png", width: 90.0%),
+#figure(image("../figures/ruvcompare-1.svg", width: 90.0%),
   caption: [     用 PCA 图观察各 RUV 函数处理前后的效果。   ]
 )
 <fig-ruvcompare>
@@ -1037,7 +1037,7 @@ pheatmap(normCountData[selectedGenes,],
          scale = 'row')
 ```
 
-#figure(image("../figures/ruvpost-1.png", width: 55.0%),
+#figure(image("../figures/ruvpost-1.svg", width: 55.0%),
   caption: [     使用经 RUVs（k = 2）归一化的变异程度最高的 500 个基因对样本进行聚类。   ]
 )
 <fig-ruvpost>

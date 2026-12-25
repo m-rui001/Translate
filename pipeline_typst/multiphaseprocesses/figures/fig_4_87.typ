@@ -4,7 +4,7 @@
 //
 // 内容：
 //   * 横轴 Operation Time（00:00–21:00+，每 3 h 一个刻度），
-//     纵轴 Mass fraction w [wt%]（0–60，每 10 一个刻度，含浅灰网格线）；
+//     纵轴 Mass fraction w [重量%]（0–60，每 10 一个刻度，含浅灰网格线）；
 //   * 六组数据：V:1-dodecene / V:tridecanal（小点 + 带端帽误差棒）、
 //     GC:1-dodecene / GC:iso-dodecene / GC:tridecanal / GC:dodecane（大圆点）；
 //     其中 V 系列为气相色谱取样点（每 ~0.12 h 一点），GC 系列为不同时刻的
@@ -99,8 +99,8 @@
   }
 
   // 轴标题
-  draw.content(P(24, 282), anchor: "center", text(size: 11pt, fill: c-ink, rotate(-90deg, reflow: true)[Mass fraction w [wt%]]))
-  draw.content(P(572, 571), anchor: "center", text(size: 13.5pt, fill: c-ink)[Operation Time])
+  draw.content(P(24, 282), anchor: "center", text(size: 11pt, fill: c-ink, rotate(-90deg, reflow: true)[Mass fraction w [重量%]]))
+  draw.content(P(572, 571), anchor: "center", text(size: 13.5pt, fill: c-ink)[运行时间])
 
   // ------------------- V 系列：误差棒 + 小点 -------------------
   v-series(red-pts, c-red)
@@ -126,25 +126,25 @@
   draw.content(P(808, 355), anchor: "center", text(size: 11pt, fill: c-ink)[400 g/h])
 
   // ------------------- 催化剂活化标注 + 下箭头 -------------------
-  draw.content(P(708, 293), anchor: "center", text(size: 11pt, fill: c-ink)[Catalyst])
-  draw.content(P(712, 318), anchor: "center", text(size: 11pt, fill: c-ink)[Activation])
+  draw.content(P(708, 293), anchor: "center", text(size: 11pt, fill: c-ink)[催化剂])
+  draw.content(P(712, 318), anchor: "center", text(size: 11pt, fill: c-ink)[活化])
   draw.line(P(709, 330), P(709, 362), stroke: 1.2pt + c-ink)
   draw.line(P(709, 363), P(700, 350), stroke: 1.2pt + c-ink)
   draw.line(P(709, 363), P(718, 350), stroke: 1.2pt + c-ink)
 
   // ------------------- 图例 -------------------
-  // 小点 + 文字
-  draw.circle(P(25, 21), radius: 3.2 * u, fill: c-ink, stroke: none)
-  draw.content(P(42, 21), anchor: "west", text(size: 11pt, fill: c-ink)[V:1–dodecene])
+  // 小点 + 文字（原图图例文字较小，10pt 可避免相邻条目相碰）
+  draw.circle(P(32.5, 21), radius: 3.2 * u, fill: c-ink, stroke: none)
+  draw.content(P(42, 21), anchor: "west", text(size: 10pt, fill: c-ink)[V:1–dodecene])
   draw.circle(P(192.5, 21), radius: 3.2 * u, fill: c-red, stroke: none)
-  draw.content(P(202, 21), anchor: "west", text(size: 11pt, fill: c-ink)[V:tridecanal])
+  draw.content(P(202, 21), anchor: "west", text(size: 10pt, fill: c-ink)[V：十三醛])
   // 大圆点 + 文字
   draw.circle(P(348.5, 21), radius: 8.5 * u, fill: c-ink, stroke: none)
-  draw.content(P(362, 21), anchor: "west", text(size: 11pt, fill: c-ink)[GC:1–dodecene])
+  draw.content(P(362, 21), anchor: "west", text(size: 10pt, fill: c-ink)[GC:1–dodecene])
   draw.circle(P(531.5, 21), radius: 8.5 * u, fill: c-grey, stroke: none)
-  draw.content(P(548, 21), anchor: "west", text(size: 11pt, fill: c-ink)[GC:iso–dodecene])
+  draw.content(P(548, 21), anchor: "west", text(size: 10pt, fill: c-ink)[GC：异十二烯])
   draw.circle(P(731.5, 21), radius: 8.5 * u, fill: c-red, stroke: none)
-  draw.content(P(746, 21), anchor: "west", text(size: 11pt, fill: c-ink)[GC:tridecanal])
+  draw.content(P(746, 21), anchor: "west", text(size: 10pt, fill: c-ink)[GC：十三醛])
   draw.circle(P(899.5, 21), radius: 9 * u, fill: c-orange, stroke: none)
-  draw.content(P(916, 21), anchor: "west", text(size: 11pt, fill: c-ink)[GC:dodecane])
+  draw.content(P(916, 21), anchor: "west", text(size: 10pt, fill: c-ink)[GC：十二烷])
 })

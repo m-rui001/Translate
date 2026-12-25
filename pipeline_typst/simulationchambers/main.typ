@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "template.typ": *
 
 #let toc_page() = page(margin: (x: 2.2cm, top: 2.2cm, bottom: 2.1cm))[

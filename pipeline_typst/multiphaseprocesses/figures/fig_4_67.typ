@@ -20,7 +20,7 @@
 #let px-cm = 14 / 713
 #let L = bond-px * px-cm
 #set page(width: 14cm, height: 138 * px-cm * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.59pt, lang: "en")
 
 // 原图像素坐标（左上原点，y 向下）→ 画布单位（1 单位 = 1 个键长 = L cm）
 #let P(x, y) = (x / bond-px, -y / bond-px)
@@ -45,9 +45,9 @@
   draw.line(P(445, 61.5), P(436, 55.5), stroke: 1.1pt)
   draw.line(P(445, 61.5), P(436, 67.5), stroke: 1.1pt)
   // 箭头上方：[Rh], H₂
-  draw.content(P(348, 42), text(size: 10pt)[[Rh], H#sub[2]], anchor: "center")
+  draw.content(P(348, 42), text(size: 6.59pt)[[Rh], H#sub[2]], anchor: "center")
   // 箭头下方：water, surfactant
-  draw.content(P(350, 78), text(size: 10pt)[water, surfactant], anchor: "center")
+  draw.content(P(350, 78), text(size: 6.59pt)[水、表面活性剂], anchor: "center")
 
   // --- 三、右侧产物：甲基丁二酸二酯 RO-C(=O)-CH(CH₃)-CH₂-C(=O)-OR ---
   // (!sC) 为波浪键（构型未定），对应原图手性碳上的波浪竖键

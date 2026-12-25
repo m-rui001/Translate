@@ -12,7 +12,7 @@
 
 氢可用于许多不同部门，包括交通运输、居民家庭、商业与贸易、化学与重工业以及电力部门（图4.1）。因此，氢越来越被视为实现完全脱碳能源系统所必需的一种极具前景的能源载体（Robinius et al. 2017a；Henning and Palzer 2013；Knor et al. 2014）。为简要概述氢的应用及相关市场潜力，将描述能源系统不同部门中预期的氢利用。当前全球7400万吨氢需求中，超过99%来自重工业和化学工业部门（SRI 2007；IEA 2019）。因此，氢如今已在该部门发挥至关重要的作用。
 
-#fig-image("4.1", [氢在能源系统中的潜在作用概述（Robinius et al. 2017b）], "/figures/fig_04_4_1.png", w: 88%)
+#fig-image("4.1", [氢在能源系统中的潜在作用概述（Robinius et al. 2017b）], "/figures/fig_04_4_1.svg", w: 88%)
 
 #heading(level: 4, outlined: true, bookmarked: true)[2.1 交通运输]
 
@@ -60,15 +60,15 @@ Leibowicz（2018）通过考察该部门的历史动态，特别是跨系统的�
 
 目前，从碳氢化合物中制取氢气最广泛采用的方案是蒸汽甲烷重整（SMR）、部分氧化和气化（灰氢）（SRI 2007）。SMR包括天然气与水蒸气的高产率吸热反应，可实现高纯度氢气生产（Gupta 2008）。碳氢化合物的部分氧化原料效率和氢气纯度较低，但可利用更多种类的燃料，包括石油残渣（Gupta 2008）。气化的原料效率和氢气纯度最低；然而，它允许使用更广泛可得的燃料，如煤（褐氢）和生物质（Gupta 2008）\[43\]。在CO2减排政策背景下，这些工艺可后续加装CCS（蓝氢）加以扩展，从而减少制氢的CO2足迹，预计这将成为通向广泛低排放制氢的关键桥梁技术（IEA 2019）。在避免CO2排放的同时提供氢气的另一种可能是甲烷热解（绿松石氢），其利用高温下甲烷非催化热裂解为氢和碳。然而，尽管应用前景可期，但由于技术成熟度（TRL）较低，预计甲烷热解在未来10–20年内尚不能实现商业化（Geres et al. 2019）。为客观看待该技术的发展现状，最新试点项目旨在达到最高12 kgH2\/h的生产能力（ARENA 2019），这大约相当于一台容量为600 kWel的电解槽在满负荷下运行时的产量。
 
-#fig-image("4.3", [天然气制氢方法比较（Geres et al. 2019; ARENA 2019; Monolith Materials 2018; Parkinson et al. 2019; Sarsfield-Hall and Unger 2019; Eikaas 2019; Machhammer et al. 2016; Abánades et al. 2013）], "/figures/fig_04_4_3.png", w: 88%)
+#fig-image("4.3", [天然气制氢方法比较（Geres et al. 2019; ARENA 2019; Monolith Materials 2018; Parkinson et al. 2019; Sarsfield-Hall and Unger 2019; Eikaas 2019; Machhammer et al. 2016; Abánades et al. 2013）], "/figures/fig_04_4_3.svg", w: 88%)
 
 在一年中的所有时段。图4.3概述了从天然气制取低CO2强度氢气最有前景的生产选项。
 
 或者，随着发电脱碳不断扩大（绿氢和黄氢），通过电解可以从水中制取氢气。目前讨论的主要电解工艺包括碱性电解（AEL）、聚合物电解质膜电解（PEMEL）和固体氧化物电解（SOEL）。AEL是最成熟的技术，已实现数兆瓦级工业规模应用，并占当前氢气产量的4%（SRI 2007）。由于其典型应用是制氯而非与可变可再生能源集成，AEL在运行范围方面存在重要限制，要求最低负荷为20%，且工作点之间的动态响应相对较慢（‹30 s）（Schmidt et al. 2017a; Brinner et al. 2018）。或者，PEMEL具有更宽的运行范围（0%–150%），工作点之间的动态运行响应‹2 s，因而能够将PEMEL与太阳能光伏和风电等高度间歇性电源耦合（ITM Power 2018; Bayer et al. 2016; Kopp et al. 2017）\[55–57\]。另一种选择是SOEL，其在高温下运行（700–1000 °C，以ZrO2陶瓷作为电解质），效率可高于其他电解槽系统（Brinner et al. 2018）。然而，高运行温度还增大了热惯性，并因此影响到电解池的可行尺寸，这对更大规模部署SOEL以及与可变可再生能源技术集成构成重大挑战。此外，当前SOEL还必须克服一些重要缺陷，例如
 
-#fig-image("4.4", [电解制氢方法比较（Wulf et al. 2018a; Brinner et al. 2018; Schmidt et al. 2017b; Saba et al. 2018; Glenk and Reichelstein 2019; Smolinka et al. 2018）], "/figures/fig_04_4_4.png", w: 88%)
+#fig-image("4.4", [电解制氢方法比较（Wulf et al. 2018a; Brinner et al. 2018; Schmidt et al. 2017b; Saba et al. 2018; Glenk and Reichelstein 2019; Smolinka et al. 2018）], "/figures/fig_04_4_4.svg", w: 88%)
 
-#fig-image("4.5", [制氢成本与强度（改编自文献：Parkinson et al. 2019; Heuser et al. 2019）], "/figures/fig_04_4_5.png", w: 88%)
+#fig-image("4.5", [制氢成本与强度（改编自文献：Parkinson et al. 2019; Heuser et al. 2019）], "/figures/fig_04_4_5.svg", w: 88%)
 
 寿命短和材料退化（Schmidt et al. 2017a）。图4.4概述了电解制氢技术最重要的特征。
 
@@ -78,7 +78,7 @@ Leibowicz（2018）通过考察该部门的历史动态，特别是跨系统的�
 
 风能和太阳能光伏等可再生能源的季节性变化需要长期储存解决方案，以应对间歇性发电。可再生能源集成的长期储存需求可以通过氢来满足。储氢可通过储存纯氢或使用氢载体来实现（Reuß et al. 2017）。纯氢可以压缩态或液态储存在专用钢制容器中，或者，压缩氢可以储存在地下设施中。地下储存的高储存容量和相对较低成本使其成为应对可再生能源季节性变化的特别有吸引力的解决方案。相比之下，气态和液态储存方案更适合作为加氢站的缓冲系统。自20世纪60年代以来，工业设施中地下储存的应用已经证明了GWh级地下储氢的技术可行性（Crotogino et al. 2010）。然而，尽管欧洲和其他一些地区潜力巨大，但盐穴和多孔岩所需岩层的地质限制降低了全球地下储氢的可用性（而且压缩空气、CO2和氢气本身等多种介质可能会竞争地下储存空间）。或者，氢可以以合成燃料的形式储存，或利用专用能量载体进行储存。虽然使用合成燃料可以利用现有基础设施，但其缺点包括转化过程中的高能量损失以及从空气中分离CO2的成本，因为预计将使能源
 
-#fig-image("4.6", [储氢特性（Wulf et al. 2018a; FCH JU 2016; Brinner et al. 2018; Reuß et al. 2017; Hua et al. 2014; Acht 2013; Yang and Odgen 2007）], "/figures/fig_04_4_6.png", w: 88%)
+#fig-image("4.6", [储氢特性（Wulf et al. 2018a; FCH JU 2016; Brinner et al. 2018; Reuß et al. 2017; Hua et al. 2014; Acht 2013; Yang and Odgen 2007）], "/figures/fig_04_4_6.svg", w: 88%)
 
 系统到2050年脱碳。氢化物和液态有机能量载体等专用能量载体可在低压下提供有利的能量密度特性，从而缓解潜在的氢风险（Reuß et al. 2017）。然而，这些技术在高效释能方面也存在缺点，并且仍需在日常运行中得到验证，以证明其商业化就绪程度（图4.6）。
 
@@ -98,7 +98,7 @@ Leibowicz（2018）通过考察该部门的历史动态，特别是跨系统的�
 
 氢气管道通常被认为是中长距离输送大量氢气时最具成本效益且环境上最有利的方式（Wulf et al. 2018a; Tlili et al. 2020; Emonts et al. 2019）。这使其对输送网络和工业场地连接特别有吸引力。目前，欧洲和美国已有若干向工业场地供氢的保温氢气管道网络，总长3000 km。管道利用率低的风险以及
 
-#fig-image("4.7", [氢气输送方式的特点（Wulf et al. 2018a; FCH JU 2016; Brinner et al. 2018; Reuß et al. 2017; Hua et al. 2014; Tractebel and Hinicio 2017; Krieg 2012）], "/figures/fig_04_4_7.png", w: 88%)
+#fig-image("4.7", [氢气输送方式的特点（Wulf et al. 2018a; FCH JU 2016; Brinner et al. 2018; Reuß et al. 2017; Hua et al. 2014; Tractebel and Hinicio 2017; Krieg 2012）], "/figures/fig_04_4_7.svg", w: 88%)
 
 #fig-image("4.8", [管道投资成本概览（Robinius et al. 2017a; Fernleitungsnetzbetreiber 2017; Krieg 2012; Cerniauskas et al. 2019a; Mischner et al. 2011）], "/figures/fig_04_4_8.png", w: 88%)
 
@@ -154,7 +154,7 @@ Roche et al.（2010）回顾了用于研究公众对新型运输技术态度的�
 
 Zimmer（2013a）针对德国的一项代表性调查表明，约83%的人口愿意为更环保的替代方案多支付约5000欧元。将这项研究的结果转化为TCO，更环保的出行方式可以超过基于化石燃料的运输的TCO，但在德国案例中仅能高出约5000欧元。图4.9展示了关于运输WTP研究的一些进一步结果。它表明，WTP可能因地点（国家）和其他特征（如环境关切、加注时间以及
 
-#fig-image("4.9", [不同用户维度支付意愿的研究结果（Hackbarth and Madlener 2016；Tanaka et al. 2014；Hidrue et al. 2011；Hoen and Koetse 2014；Parsons et al. 2014；Jensen et al. 2013；Potoglou and Kanaroglou 2007）], "/figures/fig_04_4_9.png", w: 88%)
+#fig-image("4.9", [不同用户维度支付意愿的研究结果（Hackbarth and Madlener 2016；Tanaka et al. 2014；Hidrue et al. 2011；Hoen and Koetse 2014；Parsons et al. 2014；Jensen et al. 2013；Potoglou and Kanaroglou 2007）], "/figures/fig_04_4_9.svg", w: 88%)
 
 续驶里程）而有很大差异。根据结果，消费者愿意为二氧化碳排放更低的替代燃料汽车支付更多。FCEV和纯电动汽车（BEV）都可能满足这些要求。然而，与BEV相比，FCEV能够通过仅需几分钟的更快加注过程，为客户提供更高的使用灵活性，并带来数百公里的续驶里程。尽管大多数日常平均出行距离远低于BEV的续驶里程，但这种灵活性仍然是车辆购买的重要标准。图4.9表明，这直接转化为更高的WTP。
 

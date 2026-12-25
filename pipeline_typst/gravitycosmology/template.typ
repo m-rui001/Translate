@@ -43,11 +43,11 @@
       #align(center)[#text(size: 18pt, weight: "bold", it.body)]
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, weight: "bold", fill: c-accent, it.body)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.2pt, weight: "bold", fill: c-head2, it.body)
   ]
@@ -67,8 +67,8 @@
 // 带编号的行间公式：编号右对齐，正文居中，公式内取消首行缩进
 #let eqn(num, body) = block(width: 100%, above: 0.7em, below: 0.7em, breakable: false)[
   #set par(first-line-indent: 0pt, justify: false)
-  #grid(inset: (x: 0pt, y: 0pt), columns: (1fr, 3.0em), align(center, body),
-    align(right, text(size: 9.2pt, fill: luma(70))[#("(" + str(num) + ")")]))
+  #grid(inset: (x: 0pt, y: 0pt), columns: (1fr, 3.0em), align(center + horizon, body),
+    align(right + horizon, text(size: 9.2pt, fill: luma(70))[#("(" + str(num) + ")")]))
 ]
 
 // 图注：约 88% 宽块、两端对齐、行距 0.72em，禁止逐行居中
@@ -120,7 +120,7 @@
   #body
 ]
 
-#let refitem(n, body) = block(width: 100%, above: 0.18em, below: 0.18em)[
+#let refitem(n, body) = block(width: 100%, above: 1.0em, below: 0.9em)[
   #set par(first-line-indent: 0pt, justify: false)
   #grid(columns: (2.5em, 1fr), column-gutter: 0.35em,
     text(size: 9.3pt, fill: luma(35))[#("[" + str(n) + "]")],

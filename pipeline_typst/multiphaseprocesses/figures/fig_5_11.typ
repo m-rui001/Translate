@@ -197,7 +197,7 @@
   draw.content(P(15, 291), text(size: 5pt, fill: rgb("#444444"))[Z], anchor: "east")
 
   // 8) 色标（竖直，蓝底 → 红顶）与标题、刻度
-  draw.content(P(418, 84), text(size: 8pt, fill: c-ink)[U Magnitude], anchor: "center")
+  draw.content(P(418, 84), text(size: 8pt, fill: c-ink)[U 振幅], anchor: "center")
   let cb-x0 = 392
   let cb-x1 = 401
   let cb-y0 = 114
@@ -274,7 +274,7 @@
   }
 
   // 5) 坐标轴标题
-  draw.content(P(782, 326), text(size: 8pt, fill: c-ink)[Reynolds number], anchor: "center")
+  draw.content(P(782, 326), text(size: 8pt, fill: c-ink)[雷诺数], anchor: "center")
   draw.content(P(522, 153), rotate(-90deg, reflow: true, text(size: 8.2pt, fill: c-ink)[Power number [Po]]), anchor: "center")
 
   // 6) 图例框（右上角圆角方框）
@@ -283,8 +283,8 @@
   tri-down(879, 182, r: 6.2)
   diamond(879, 211, r: 5.8)
   tri-up(879, 236, r: 6.2)
-  // 图例文字字号按原图字宽校准（原图 "literature" 宽约 63 px、右缘均在 x≤961 以内）
-  for (y, lab) in ((157, "literature"), (182, "Tet_SM"), (211, "Hex_SM"), (236, "Hex_MRF")) {
+  // 图例文字字号按原图字宽校准（原图 "文献" 宽约 63 px、右缘均在 x≤961 以内）
+  for (y, lab) in ((157, "文献"), (182, "Tet_SM"), (211, "Hex_SM"), (236, "Hex_MRF")) {
     draw.content(P(896, y), text(size: 7.2pt, fill: c-ink, lab), anchor: "west")
   }
 })

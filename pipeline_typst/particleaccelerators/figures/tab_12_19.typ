@@ -1,0 +1,5 @@
+// tab_12_19  ZGOUBI 输入/输出清单（等宽文本矢量重排）
+#set page(width: 15.00cm, height: 5.42cm, margin: 0.08cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 7.88pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#raw(block: true, "# dBY/dZ and dBZ/dY:\nplot'zgoubi.impdev.out'u($7):($16/Brho)wlpps.4 tit\"dB_Y/dz,)\nzgoubi.impdev.out'u($7):($18/Brho)wlp ps.4tit'dB_z/dY\"\n\n#dEZ/dxanddEX/dZ:\nplot'zgoubi.impdev.outu($7):(s38o/Brho)wlpps.4tit'dE_z/d_x',l\nzgoubi.impdev.outu($7):($376/Brho)wlpps.4tit'dE_x/dz\n\n#d2BZ/dX2andd2BX/dXdZ:\nplot'zgoubi.impdev.out'u($41o==1    ？$7:2/0):22w1pps.31c1titd^2B_z/dx^2              Y=1'\n'zgoubi.impdev.out' u ($410 ==1   $7 : 2/0):22 w lp ps .3 1c 1 tit               Z=1' ,\n'zgoubi.impdev.out' u ($41o ==2    $7                                            Y=1’ ,\\\n'zgoubi.impdev.out'u （$410       $7 : 2/0):26 w lp ps .3 1c   tit               Z=1',\n'zgoubi.impdev.out'u ($410 ==2   $7 : 2/0):38 w lp ps .3 1c   tit \"d^2B_X/dXdz  Y=1' ,\\\nzgoubi.impdev.out    ($410 ==2   $7 : 2/0):38 w 1p ps .3 1c   tit               Z=1’,")

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 《气候变化：地球科学视角》
 // 原作者：Kristen St. John, Lawrence Krissek（编）
@@ -36,15 +37,15 @@
     #align(center, text(size: 18.5pt, weight: "bold", fill: luma(20), it.body))
   ]
 }
-#show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em)[
+#show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em)[
   #set par(first-line-indent: 0pt)
   #text(size: 13pt, weight: "bold", fill: c-accent, it.body)
 ]
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.4em)[
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
   #set par(first-line-indent: 0pt)
   #text(size: 11.2pt, weight: "bold", fill: rgb("#264b6b"), it.body)
 ]
-#show heading.where(level: 4): it => block(above: 0.8em, below: 0.3em)[
+#show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em)[
   #set par(first-line-indent: 0pt)
   #text(size: 10.4pt, weight: "bold", fill: luma(40), it.body)
 ]

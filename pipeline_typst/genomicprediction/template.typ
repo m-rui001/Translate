@@ -75,22 +75,22 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.62em, sticky: true)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 13.2pt, weight: "bold", fill: accent)[#it.body]
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.05em, below: 0.48em, sticky: true)[
+  show heading.where(level: 3): it => block(above: 1.05em, below: 0.8em, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 11.5pt, weight: "bold", fill: accent2)[#it.body]
   ]
   // 四级标题
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.38em, sticky: true)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 10.8pt, weight: "bold", fill: accent2)[#it.body]
   ]
   // 五级标题
-  show heading.where(level: 5): it => block(above: 0.8em, below: 0.32em, sticky: true)[
+  show heading.where(level: 5): it => block(above: 0.8em, below: 0.8em, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false)
     #text(size: 10.4pt, weight: "bold", style: "italic", fill: accent2)[#it.body]
   ]

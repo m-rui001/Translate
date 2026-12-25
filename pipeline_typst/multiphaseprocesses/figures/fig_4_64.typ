@@ -56,7 +56,7 @@
   draw.rect(P(0, 0), P(W, H), fill: c-bg, stroke: none, radius: 8 * u)
 
   // 顶部标题
-  draw.content(P(22, 30), text(size: 9.8pt, fill: c-ink)[Step 3: Prescreening of the system], anchor: "west")
+  draw.content(P(22, 30), text(size: 9.8pt, fill: c-ink)[第 3 步：系统预筛查], anchor: "west")
 
   // ---------- 左侧阶段标签 ----------
   box(18, 50, 138, 112, [Investigation #linebreak() Stage 1], rad: 10, font: 9.6pt)
@@ -65,17 +65,17 @@
   box(18, 710, 140, 772, [Prescreening #linebreak() conclusions], rad: 10, font: 9.2pt)
 
   // ---------- 主干流程框 ----------
-  box(205, 55, 985, 110, [Shake & Wait experiments], rad: 10)
+  box(205, 55, 985, 110, [摇晃和等待实验], rad: 10)
   box(205, 145, 985, 200, [Separation kinetics & Phase equilibrium \~ f(T,c#sub[i], ...)], rad: 10)
-  box(205, 220, 985, 272, [Feasibility Analysis: Phase equilibria, dynamics, and component distribution], rad: 10)
+  box(205, 220, 985, 272, [可行性分析：相平衡、动力学和组分分布], rad: 10)
 
   // 主干箭头
   arrow((595, 110), (595, 145))
   arrow((595, 200), (595, 220))
 
   // 分支虚线标签
-  box(215, 290, 345, 325, [Feasible], fill: white, st: dash, rad: 8, font: 10pt)
-  box(655, 290, 785, 325, [Infeasible], fill: white, st: dash, rad: 8, font: 10pt)
+  box(215, 290, 345, 325, [可行], fill: white, st: dash, rad: 8, font: 10pt)
+  box(655, 290, 785, 325, [不可行], fill: white, st: dash, rad: 8, font: 10pt)
   draw.line(P(280, 272), P(280, 290), stroke: est)
   draw.line(P(720, 272), P(720, 290), stroke: est)
 
@@ -121,7 +121,7 @@
   // ---------- 底部结论要点 ----------
   let L(y, body) = draw.content(P(270, y), text(size: 8.8pt, fill: c-ink, body), anchor: "west")
   L(708, [Preliminary region of interest  e.g. T#sub[min,max], c#sub[i,min,max], τ#sub[min], τ = f(T,ci),])
-  L(735, [Relevance ranking of influence parameter])
-  L(762, [Flow and geometrical restrictions])
-  L(789, [Additional applied means (fields, substances, etc.)])
+  L(735, [影响参数的相关性排名])
+  L(762, [流量和几何限制])
+  L(789, [其他应用手段（场、物质等）])
 })

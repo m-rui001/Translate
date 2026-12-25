@@ -16,7 +16,7 @@
 
 被闪电击中了怎么办？”，那么你也许具备成为哲学家的潜质。
 
-#fig("19.1", [“相关不等于因果，但它确实会意味深长地挑起眉毛，偷偷摸摸地打手势，同时用口型说着‘看那边’” （图像与文字版权归 Randall Munroe 所有，此处依据知识共享署名-非商业性使用许可使用；见`http://xkcd.com/552/`。）], image("figures/fig_19_1.png", width: 86%))
+#fig("19.1", [“相关不等于因果，但它确实会意味深长地挑起眉毛，偷偷摸摸地打手势，同时用口型说着‘看那边’” （图像与文字版权归 Randall Munroe 所有，此处依据知识共享署名-非商业性使用许可使用；见`http://xkcd.com/552/`。）], image("figures/fig_19_1.svg", width: 86%))
 
 都是复杂随机过程的产物。决定一个变量取值的机制，与决定其他变量取值的机制相互交织。当我们通过条件化进行概率预测时——无论我们预测的是 $bb(E) [Y |X]$ =$x""$，还是 Pr ($Y |X$ =$x""$，抑或某种更复杂的东西——我们只是在筛选这些机制的输出，挑出它们恰好将 $X$ 设为取值 $x,""$ 的情形，并观察随之而来的结果。
 
@@ -100,13 +100,7 @@ $× p$(Cancer$""|""$Asbestos$"",""$ Tar in lungs)
 //chrisblattman.com/2010/06/01/does-brushing-your-teeth-lower-cardiovascular-disease/).
 ```
 
-#deq(none)[$"Health" ∖ "nconsciousness" \ "Frequency" o f "toohbrushing"$]
-
-牙龈疾病锻炼频率
-
-#deq(none)[$"Inflammatory" ∖ "nimmune" "response" "Amount" o f "fat" "and" ∖ "nred" "meat" ∈ "diet" \ "Heart" "disease"$]
-
-#fig("19.2", [图模型，展示连接刷牙与不得心脏病的假设路径。], image("figures/fig_19_2.png", width: 86%))
+#fig("19.2", [图模型，展示连接刷牙与不得心脏病的假设路径。], image("figures/fig_19_2.svg", width: 86%))
 
 有向无环图所蕴含的条件独立关系与数据所支持的条件独立关系。如果我们想发现可能的因果结构，就必须考察哪些结构蕴含了数据所支持的条件独立性。
 
@@ -114,13 +108,7 @@ $× p$(Cancer$""|""$Asbestos$"",""$ Tar in lungs)
 
 关于图因果模型的两本奠基性著作是 Spirtes et al. (2001) 和 Pearl (2009b)。两者都非常出色，我以最强烈的措辞推荐它们；但如果只能读一本，我会推荐 Spirtes et al. (2001)。另一方面，如果你完全不想读整本书，那么 Pearl (2009a) 篇幅短得多，涵盖了其中的要点。（而且它在网上的免费版本。）Morgan 和 Winship (2007, 2015) 的教科书在数学上要求低得多，因此在概念上也不那么完备，但它确实以清晰、简明的方式并辅以大量例子解释了关键思想。#footnote[该教科书还讨论了另一种反事实形式体系，主要归功于 Donald B. Rubin 及其合作者。虽然 Rubin 在因果推断方面做出了非常杰出的工作，但他的形式体系比图模型难以操作得多，而表达能力却并不更强。（Pearl (2009a) 对这一点有令人信服的讨论，Richardson 和 Robins (2013) 则给出了一个全面的证明：反事实形式体系中一切可表达的内容，也都可以用适当扩充的图模型来表达。）因此我在这里略去了 Rubin 形式体系，但 Morgan 和 Winship (2007, 第 2 章)、Rubin 的论文集 (Rubin, 2006) 以及 Imbens 和 Rubin (2015) 中都有很好的介绍（不过，请先阅读 Shalizi 2016，再考虑把最后一本书中的任何真实数据例子当作值得模仿的范例）。] Lauritzen (1996) 对
 
-#deq(none)[$"Health" ∖ "nconsciousness" \ "Frequency" o f "toohbrushing"$]
-
-牙龈疾病锻炼频率
-
-#deq(none)[$"Inflammatory" ∖ "nimmune" "response" "Amount" o f "fat" "and" ∖ "nred" "meat" ∈ "diet" \ "Heart" "disease"$]
-
-#fig("19.3", [前面的图模型，经“手术式”修改以反映对刷牙的操纵（$d o""$。], image("figures/fig_19_3.png", width: 86%))
+#fig("19.3", [前面的图模型，经“手术式”修改以反映对刷牙的操纵（$d o""$。], image("figures/fig_19_3.svg", width: 86%))
 
 对 d-分离（以及许多其他内容）的数学上严格的处理，但淡化了因果性。
 

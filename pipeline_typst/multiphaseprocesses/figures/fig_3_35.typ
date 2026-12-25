@@ -13,7 +13,7 @@
 // 画布：原图 617 : 495，宽 16 cm
 #let u = 16 / 617
 #set page(width: 16cm, height: 495 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.37pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -62,7 +62,7 @@
     if calc.even(i) { draw.line(P(X(T), 12), P(X(T), 19), stroke: tick-stroke) }
   }
   for T in (280, 300, 320, 340) {
-    draw.content(P(X(T), 432), text(size: 14pt, fill: c-ink, str(T)), anchor: "center")
+    draw.content(P(X(T), 432), text(size: 8.35pt, fill: c-ink, str(T)), anchor: "center")
   }
 
   // --- y 轴刻度（主刻度 2，小刻度 1） ---
@@ -72,16 +72,16 @@
     if calc.even(s) { draw.line(P(586, Y(s)), P(578, Y(s)), stroke: tick-stroke) }
   }
   for s in (46, 48, 50, 52, 54) {
-    draw.content(P(72, Y(s) + 1), text(size: 14pt, fill: c-ink, str(s)), anchor: "east")
+    draw.content(P(72, Y(s) + 1), text(size: 8.35pt, fill: c-ink, str(s)), anchor: "east")
   }
 
   // --- 轴标题 ---
   draw.content(
     P(14, 212),
-    rotate(90deg, reflow: true, text(size: 15pt, fill: c-ink)[#emph[σ]#super[LL] [mN/m]]),
+    rotate(90deg, reflow: true, text(size: 8.95pt, fill: c-ink)[#emph[σ]#super[LL] [mN/m]]),
     anchor: "center",
   )
-  draw.content(P(337, 470), text(size: 15pt, fill: c-ink)[T / K], anchor: "center")
+  draw.content(P(337, 470), text(size: 8.95pt, fill: c-ink)[T / K], anchor: "center")
 
   // --- 拟合实线：T = 280 K 处 σ ≈ 53.49，斜率 -0.0847 mN/(m·K) ---
   draw.line(P(X(280), Y(53.49)), P(X(340), Y(48.43)), stroke: fit-stroke)

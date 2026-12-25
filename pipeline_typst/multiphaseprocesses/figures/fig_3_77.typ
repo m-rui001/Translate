@@ -49,11 +49,11 @@
   draw.line(..pts.map(p => P(p.at(0), p.at(1))), stroke: stroke(paint: col, thickness: 1.4pt, join: "round"))
   for p in pts {
     let (x, y) = p
-    if kind == "circle" {
+    if kind == "圆圈" {
       draw.circle(P(x, y), radius: sz * u, fill: white, stroke: stroke(paint: col, thickness: 1.6pt))
-    } else if kind == "triangle" {
+    } else if kind == "三角形" {
       draw.line(P(x - sz, y + sz * 0.85), P(x + sz, y + sz * 0.85), P(x, y - sz), close: true, fill: white, stroke: stroke(paint: col, thickness: 1.6pt))
-    } else if kind == "square" {
+    } else if kind == "正方形" {
       draw.rect(P(x - sz * 0.85, y - sz * 0.85), P(x + sz * 0.85, y + sz * 0.85), fill: white, stroke: stroke(paint: col, thickness: 1.6pt))
     } else {
       draw.line(P(x, y - sz), P(x + sz, y), P(x, y + sz), P(x - sz, y), close: true, fill: white, stroke: stroke(paint: col, thickness: 1.6pt))
@@ -96,11 +96,11 @@
     let cx2 = x0 + 56
     draw.line(P(cx - 14, cy), P(cx2, cy), stroke: stroke(paint: col, thickness: 1.4pt))
     let s = 7
-    if kind == "circle" {
+    if kind == "圆圈" {
       draw.circle(P((cx + cx2) / 2, cy), radius: s * u, fill: white, stroke: stroke(paint: col, thickness: 1.7pt))
-    } else if kind == "triangle" {
+    } else if kind == "三角形" {
       draw.line(P((cx + cx2) / 2 - s, cy + s * 0.85), P((cx + cx2) / 2 + s, cy + s * 0.85), P((cx + cx2) / 2, cy - s), close: true, fill: white, stroke: stroke(paint: col, thickness: 1.7pt))
-    } else if kind == "square" {
+    } else if kind == "正方形" {
       draw.rect(P((cx + cx2) / 2 - s, cy - s), P((cx + cx2) / 2 + s, cy + s), fill: white, stroke: stroke(paint: col, thickness: 1.7pt))
     } else {
       draw.line(P((cx + cx2) / 2, cy - s * 1.2), P((cx + cx2) / 2 + s * 1.2, cy), P((cx + cx2) / 2, cy + s * 1.2), P((cx + cx2) / 2 - s * 1.2, cy), close: true, fill: white, stroke: stroke(paint: col, thickness: 1.7pt))
@@ -134,12 +134,12 @@
   panel-tag(27, 30, [a])
   // 坐标框：x 0..90 → 93..473，y 0..0.9（0.0 在 480，0.2 在 394.3 … 0.8 在 137.4）
   frame(85, 83, 482, 480, ymaj: ((0.0, 480), (0.2, 394), (0.4, 309), (0.6, 223), (0.8, 137)))
-  series(93, 480, 4.222, 428.6, times, a-gray, "circle", c-gray, sz: 7)
-  series(93, 480, 4.222, 428.6, times, a-red, "triangle", c-red, sz: 7.5)
-  series(93, 480, 4.222, 428.6, times, a-green, "square", c-green, sz: 6.5)
-  T(283, 524, sz: 15pt)[Time / min]
+  series(93, 480, 4.222, 428.6, times, a-gray, "圆圈", c-gray, sz: 7)
+  series(93, 480, 4.222, 428.6, times, a-red, "三角形", c-red, sz: 7.5)
+  series(93, 480, 4.222, 428.6, times, a-green, "正方形", c-green, sz: 6.5)
+  T(283, 524, sz: 15pt)[时间/分钟]
   draw.content(P(30, 300), rotate(-90deg, reflow: true, text(size: 15pt, fill: c-ink)[Concentration / mol L#super[−1]]), anchor: "center")
-  legend(322, 355, 504, 439, (("circle", c-gray, [1-dodecene]), ("triangle", c-red, [iso-dodecenes]), ("square", c-green, [n-aldehyde])))
+  legend(322, 355, 504, 439, (("圆圈", c-gray, [1-十二烯]), ("三角形", c-red, [异十二烯]), ("正方形", c-green, [正醛])))
 
   // 视窗照片（矢量重绘）：金属圆筒内腔
   draw.rect(P(320, 30), P(487, 196), fill: rgb("#3D3F42"), stroke: stroke(paint: c-ink, thickness: 1.4pt))
@@ -155,12 +155,12 @@
   // ===================================================================
   panel-tag(575, 30, [b])
   frame(617, 83, 1013, 480, ymaj: ((0.0, 480), (0.2, 394), (0.4, 309), (0.6, 223), (0.8, 137)))
-  series(625, 480, 4.222, 428.6, times, b-gray, "circle", c-gray, sz: 7)
-  series(625, 480, 4.222, 428.6, times, b-red, "triangle", c-red, sz: 7.5)
-  series(625, 480, 4.222, 428.6, times, b-green, "square", c-green, sz: 6.5)
-  T(815, 524, sz: 15pt)[Time / min]
+  series(625, 480, 4.222, 428.6, times, b-gray, "圆圈", c-gray, sz: 7)
+  series(625, 480, 4.222, 428.6, times, b-red, "三角形", c-red, sz: 7.5)
+  series(625, 480, 4.222, 428.6, times, b-green, "正方形", c-green, sz: 6.5)
+  T(815, 524, sz: 15pt)[时间/分钟]
   draw.content(P(565, 300), rotate(-90deg, reflow: true, text(size: 15pt, fill: c-ink)[Concentration / mol L#super[−1]]), anchor: "center")
-  legend(852, 355, 1028, 439, (("circle", c-gray, [1-dodecene]), ("triangle", c-red, [iso-dodecenes]), ("square", c-green, [n-aldehyde])))
+  legend(852, 355, 1028, 439, (("圆圈", c-gray, [1-十二烯]), ("三角形", c-red, [异十二烯]), ("正方形", c-green, [正醛])))
 
   // 视窗照片（矢量重绘）：搅拌桨与液面
   draw.rect(P(854, 30), P(1021, 196), fill: rgb("#D9D2C2"), stroke: stroke(paint: c-ink, thickness: 1.4pt))
@@ -184,11 +184,11 @@
     draw.line(P(85, py), P(92, py), stroke: thin)
     draw.line(P(482, py), P(475, py), stroke: thin)
   }
-  series(93, 977, 4.222, 378, times, c-co, "diamond", c-gray, sz: 7)
-  series(93, 977, 4.222, 378, times, c-h2, "diamond", c-orange, sz: 7)
-  T(283, 1021, sz: 15pt)[Time / min]
-  draw.content(P(30, 778), rotate(-90deg, reflow: true, text(size: 15pt, fill: c-ink)[Saturation reaction mixture / –]), anchor: "center")
-  legend(552, 706, 668, 793, (("diamond", c-gray, [CO]), ("diamond", c-orange, [H#sub[2]])))
+  series(93, 977, 4.222, 378, times, c-co, "菱形", c-gray, sz: 7)
+  series(93, 977, 4.222, 378, times, c-h2, "菱形", c-orange, sz: 7)
+  T(283, 1021, sz: 15pt)[时间/分钟]
+  draw.content(P(30, 778), rotate(-90deg, reflow: true, text(size: 15pt, fill: c-ink)[饱和反应混合物 / –]), anchor: "center")
+  legend(552, 706, 668, 793, (("菱形", c-gray, [CO]), ("菱形", c-orange, [H#sub[2]])))
 
   // ===================================================================
   // 分图 d：CO / H2 饱和度（右列下方）
@@ -200,9 +200,9 @@
     draw.line(P(617, py), P(624, py), stroke: thin)
     draw.line(P(1013, py), P(1006, py), stroke: thin)
   }
-  series(625, 977, 4.222, 378, times, d-co, "diamond", c-gray, sz: 7)
-  series(625, 977, 4.222, 378, times, d-h2, "diamond", c-orange, sz: 7)
-  T(815, 1021, sz: 15pt)[Time / min]
-  draw.content(P(565, 778), rotate(-90deg, reflow: true, text(size: 15pt, fill: c-ink)[Saturation reaction mixture / –]), anchor: "center")
-  legend(868, 706, 984, 793, (("diamond", c-gray, [CO]), ("diamond", c-orange, [H#sub[2]])))
+  series(625, 977, 4.222, 378, times, d-co, "菱形", c-gray, sz: 7)
+  series(625, 977, 4.222, 378, times, d-h2, "菱形", c-orange, sz: 7)
+  T(815, 1021, sz: 15pt)[时间/分钟]
+  draw.content(P(565, 778), rotate(-90deg, reflow: true, text(size: 15pt, fill: c-ink)[饱和反应混合物 / –]), anchor: "center")
+  legend(868, 706, 984, 793, (("菱形", c-gray, [CO]), ("菱形", c-orange, [H#sub[2]])))
 })

@@ -7,7 +7,7 @@
 
 // 带编号的行间公式：编号右对齐
 #let eqn(num, body) = block(width: 100%, above: 0.85em, below: 0.85em)[
-  #grid(columns: (1fr, 3.4em), align(center, body), align(right, text(size: 9pt, fill: luma(60))[#("(" + num + ")")]))
+  #grid(columns: (1fr, 3.4em), align(center + horizon, body), align(right + horizon, text(size: 9pt, fill: luma(60))[#("(" + num + ")")]))
 ]
 
 // 原始插图（裁剪自原书）：图片居中，中文图注置于下方
@@ -65,8 +65,8 @@
 ]
 
 // 参考文献条目：编号 + 悬挂缩进
-#let refitem(n, body) = block(width: 100%, above: 0.32em, below: 0.32em)[
-  #set par(first-line-indent: 0em, justify: true, leading: 0.62em)
+#let refitem(n, body) = block(width: 100%, above: 1.0em, below: 0.9em)[
+  #set par(first-line-indent: 0em, justify: true, leading: 0.82em)
   #text(size: 8.8pt)[
     #grid(columns: (2.1em, 1fr), align(left)[[#n]], body)
   ]

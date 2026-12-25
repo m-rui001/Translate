@@ -85,30 +85,41 @@
   }
 }
 
+// 椭圆弧助手：CeTZ 的 draw.arc 以弧线起点（而非圆心）定位。
+// 圆心 (cx, cy)、半轴 rx/ry、起始角 a0（像素 y 向下）→ 起点 = 圆心 + (rx cos a0, -ry sin a0)。
+#let ell-arc(cx, cy, rx, ry, a0, a1, st) = {
+  draw.arc(
+    P(cx + rx * calc.cos(a0), cy - ry * calc.sin(a0)),
+    start: a0,
+    stop: a1,
+    radius: (rx * u, ry * u),
+    stroke: st,
+  )
+}
+
 // 流线纹理：在圆盘上叠加若干浅色细螺旋弧（示意流线）
 #let streamlines(cx, cy, r) = {
   for k in range(0, 7) {
     let ang = k * 360deg / 7
     let rr = r * (0.35 + 0.09 * k)
-    draw.arc(P(cx, cy), start: ang, stop: ang + 130deg,
-      radius: (rr * u, rr * 0.86 * u),
-      stroke: (paint: rgb("#FFFFFF").transparentize(72%), thickness: 0.45pt))
+    ell-arc(cx, cy, rr, rr * 0.86, ang, ang + 130deg,
+      (paint: rgb("#FFFFFF").transparentize(72%), thickness: 0.45pt))
   }
 }
 
 // 三维盘管：若干水平椭圆线圈叠加（外深色描边 + 内浅色 + 高光）
 #let coil-loop(cx, cy, rx, ry, tube) = {
   // 外层深色管壁
-  draw.arc(P(cx, cy), start: 0deg, stop: 180deg, radius: (rx * u, ry * u),
-    stroke: (paint: c-coil-dk, thickness: tube * u, cap: "round"))
-  draw.arc(P(cx, cy), start: 180deg, stop: 360deg, radius: (rx * u, ry * u),
-    stroke: (paint: c-coil-dk, thickness: tube * u, cap: "round"))
+  ell-arc(cx, cy, rx, ry, 0deg, 180deg,
+    (paint: c-coil-dk, thickness: tube * u, cap: "round"))
+  ell-arc(cx, cy, rx, ry, 180deg, 360deg,
+    (paint: c-coil-dk, thickness: tube * u, cap: "round"))
   // 内层管体
-  draw.arc(P(cx, cy), start: 10deg, stop: 170deg, radius: ((rx - tube * 0.35) * u, (ry - tube * 0.35) * u),
-    stroke: (paint: c-coil, thickness: tube * 0.72 * u, cap: "round"))
+  ell-arc(cx, cy, rx - tube * 0.35, ry - tube * 0.35, 10deg, 170deg,
+    (paint: c-coil, thickness: tube * 0.72 * u, cap: "round"))
   // 上缘高光
-  draw.arc(P(cx, cy), start: 55deg, stop: 125deg, radius: ((rx - tube * 0.4) * u, (ry - tube * 0.4) * u),
-    stroke: (paint: c-coil-hi.transparentize(35%), thickness: tube * 0.28 * u, cap: "round"))
+  ell-arc(cx, cy, rx - tube * 0.4, ry - tube * 0.4, 55deg, 125deg,
+    (paint: c-coil-hi.transparentize(35%), thickness: tube * 0.28 * u, cap: "round"))
 }
 
 // 三维盘管整体：n 圈，自下而上（或自上而下）等距排列，并可带有端部圆管口
@@ -133,19 +144,19 @@
   // ===================================================================
   // 左侧行标题
   // ===================================================================
-  ctext(150, 155, [Optimal coiled \ configuration], size: 11pt)
-  ctext(150, 293, [Streamlines], size: 11pt)
-  ctext(150, 404, [Vorticity contours], size: 11pt)
+  ctext(150, 155, [最优盘管\配置], size: 11pt)
+  ctext(150, 293, [流线], size: 11pt)
+  ctext(150, 404, [涡度等值线], size: 11pt)
   ctext(150, 497, [Vorticity ζ#sub[z] (1/s)], size: 11pt)
-  ctext(150, 550, [Mass fraction (Out)], size: 11pt)
-  ctext(150, 767, [Pressure drop per unit \ length ΔP/L (Pa/m)], size: 11pt)
+  ctext(150, 550, [质量分数（出）], size: 11pt)
+  ctext(150, 767, [单位长度的压降\长度 ΔP/L (Pa/m)], size: 11pt)
 
   // ===================================================================
   // 列标题
   // ===================================================================
-  ctext(421, 34, [First individual \ in Pareto front], size: 10pt)
-  ctext(672, 36, [Selected global \ optimum], size: 10pt)
-  ctext(936, 36, [Last individual \ in Pareto front], size: 10pt)
+  ctext(421, 34, [第一个个体\在帕累托前沿中], size: 10pt)
+  ctext(672, 36, [选定的全局\最优值], size: 10pt)
+  ctext(936, 36, [最后一个个体\在帕累托前沿中], size: 10pt)
 
   // ===================================================================
   // 第 1 行：三维盘管构型
@@ -158,10 +169,10 @@
   draw.circle(P(474, 196), radius: 10 * u, fill: c-coil, stroke: (paint: c-coil-dk, thickness: 1.2pt))
   draw.circle(P(474, 196), radius: 5 * u, fill: c-coil-dk.transparentize(20%), stroke: none)
   // 顶部弯管连接
-  draw.arc(P(382, 106), start: 180deg, stop: 360deg, radius: (40 * u, 14 * u),
-    stroke: (paint: c-coil-dk, thickness: 17 * u, cap: "round"))
-  draw.arc(P(382, 106), start: 190deg, stop: 350deg, radius: (38 * u, 12 * u),
-    stroke: (paint: c-coil, thickness: 11 * u, cap: "round"))
+  ell-arc(382, 106, 40, 14, 180deg, 360deg,
+    (paint: c-coil-dk, thickness: 17 * u, cap: "round"))
+  ell-arc(382, 106, 38, 12, 190deg, 350deg,
+    (paint: c-coil, thickness: 11 * u, cap: "round"))
 
   // --- 列 2：细长竖直盘管（约 11 圈小线圈） ---
   coil(689, 204, 11, 11.5, 22, 7, 9)
@@ -215,22 +226,22 @@
   // --- 列 1：绿色底上两个明显的黄/蓝螺旋涡（S 形） ---
   draw.circle(P(421, 607), radius: 50 * u, fill: rgb("#8CCB52"), stroke: none)
   // 上部蓝色涡臂
-  draw.arc(P(412, 596), start: 30deg, stop: 300deg, radius: (20 * u, 10 * u),
-    stroke: (paint: rgb("#39A8D8"), thickness: 6 * u, cap: "round"))
-  draw.arc(P(412, 596), start: 40deg, stop: 210deg, radius: (11 * u, 6 * u),
-    stroke: (paint: rgb("#8CD0E8"), thickness: 4 * u, cap: "round"))
+  ell-arc(412, 596, 20, 10, 30deg, 300deg,
+    (paint: rgb("#39A8D8"), thickness: 6 * u, cap: "round"))
+  ell-arc(412, 596, 11, 6, 40deg, 210deg,
+    (paint: rgb("#8CD0E8"), thickness: 4 * u, cap: "round"))
   // 下部黄色涡臂
-  draw.arc(P(430, 620), start: 20deg, stop: 290deg, radius: (20 * u, 10 * u),
-    stroke: (paint: rgb("#F2D94A"), thickness: 6 * u, cap: "round"))
-  draw.arc(P(430, 620), start: 60deg, stop: 230deg, radius: (11 * u, 6 * u),
-    stroke: (paint: rgb("#F7EA7A"), thickness: 4 * u, cap: "round"))
+  ell-arc(430, 620, 20, 10, 20deg, 290deg,
+    (paint: rgb("#F2D94A"), thickness: 6 * u, cap: "round"))
+  ell-arc(430, 620, 11, 6, 60deg, 230deg,
+    (paint: rgb("#F7EA7A"), thickness: 4 * u, cap: "round"))
 
   // --- 列 2：几乎均匀的绿色，仅残留微弱涡纹 ---
   draw.circle(P(672, 607), radius: 49 * u, fill: rgb("#8CCB52"), stroke: none)
-  draw.arc(P(663, 596), start: 30deg, stop: 260deg, radius: (20 * u, 9 * u),
-    stroke: (paint: rgb("#6EC5A8"), thickness: 5 * u, cap: "round"))
-  draw.arc(P(680, 620), start: 40deg, stop: 250deg, radius: (17 * u, 8 * u),
-    stroke: (paint: rgb("#CDE066"), thickness: 5 * u, cap: "round"))
+  ell-arc(663, 596, 20, 9, 30deg, 260deg,
+    (paint: rgb("#6EC5A8"), thickness: 5 * u, cap: "round"))
+  ell-arc(680, 620, 17, 8, 40deg, 250deg,
+    (paint: rgb("#CDE066"), thickness: 5 * u, cap: "round"))
 
   // --- 列 3：完全均匀的绿色（高度混合） ---
   draw.circle(P(936, 607), radius: 49 * u, fill: rgb("#8CCB52"), stroke: none)

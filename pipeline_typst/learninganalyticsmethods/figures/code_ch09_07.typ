@@ -1,0 +1,12 @@
+// 原图：code/ch09_07.png（604×244px）。R 代码/输出截图重绘为矢量文本，逐行人工录入。
+// 代码行配色沿用原图（正文 #003a4f、函数 #4658ab、字符串 #20784d、数字 #ac0000、注释 #5e5e5e）；输出行为黑色。
+#set page(width: 217.44pt, height: 87.84pt, margin: 0pt, fill: white)
+#set text(font: "DejaVu Sans Mono", size: 6.20pt)
+#place(top + left, dx: 1.80pt, dy: 0.54pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "x")#text(fill: rgb("#003a4f"), " |> ")#text(fill: rgb("#4658ab"), "pivot_longer")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "cols")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#4658ab"), "colnames")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "x")#text(fill: rgb("#003a4f"), "),")]]]
+#place(top + left, dx: 95.76pt, dy: 13.14pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "names_to")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"Variable\"")#text(fill: rgb("#003a4f"), ",")]]]
+#place(top + left, dx: 95.76pt, dy: 24.66pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "values_to")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#20784d"), "\"Value\"")#text(fill: rgb("#003a4f"), ") |>")]]]
+#place(top + left, dx: 12.24pt, dy: 36.54pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "group_by")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "Variable")#text(fill: rgb("#003a4f"), ") |>")]]]
+#place(top + left, dx: 12.60pt, dy: 48.42pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#4658ab"), "summarize")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "N")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#4658ab"), "n")#text(fill: rgb("#003a4f"), "(),")]]]
+#place(top + left, dx: 64.80pt, dy: 60.66pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "Nunq")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#4658ab"), "n_distinct")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "Value")#text(fill: rgb("#003a4f"), "),")]]]
+#place(top + left, dx: 64.44pt, dy: 72.54pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "Mean")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#4658ab"), "mean")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "Value")#text(fill: rgb("#003a4f"), "),")]]]
+#place(top + left, dx: 64.80pt, dy: 84.42pt)[#box[#text(font: "Courier New")[#text(fill: rgb("#003a4f"), "SD")#text(fill: rgb("#003a4f"), " = ")#text(fill: rgb("#4658ab"), "sd")#text(fill: rgb("#003a4f"), "(")#text(fill: rgb("#003a4f"), "Value")#text(fill: rgb("#003a4f"), "),")]]]

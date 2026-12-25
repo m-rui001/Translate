@@ -87,7 +87,8 @@
   let ay1 = 96
 
   // 面板编号
-  draw.content(P(28, 26), text(size: 13pt, style: "italic", weight: "bold")[(a)], anchor: "center")
+  draw.circle(P(28, 26), radius: 19 * u, fill: white, stroke: stroke(paint: rgb("#111111"), thickness: 1.2pt))
+  draw.content(P(28, 26), text(font: "Times New Roman", size: 16pt, style: "italic", weight: "bold")[a], anchor: "center")
 
   // 坐标轴
   axes(ax0, ay0, ax1 + 6, ay1 - 8)
@@ -151,7 +152,8 @@
   let by0 = 447
   let by1 = 88
 
-  draw.content(P(547, 26), text(size: 13pt, style: "italic", weight: "bold")[(b)], anchor: "center")
+  draw.circle(P(547, 26), radius: 19 * u, fill: white, stroke: stroke(paint: rgb("#111111"), thickness: 1.2pt))
+  draw.content(P(547, 26), text(font: "Times New Roman", size: 16pt, style: "italic", weight: "bold")[b], anchor: "center")
   axes(bx0, by0, 1050, by1)
 
   // x 轴刻度与数字（0.0 ~ 0.6）

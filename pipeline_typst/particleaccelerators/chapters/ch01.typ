@@ -33,7 +33,7 @@ ZGOUBI 的初始版本是由 CEA-Saclay 的 D. Garetta 和 J. C. Faivre 在 1970
 
 这些系列的作者在 20 世纪 80 年代初从当时正在完成 GANIL SPEG 谱仪设计的 Saby Valéro 和 André Tkatchenko \[7\] 那里继承了 SATURNE 的 ZGOUBI，用于谱仪设计和自旋动力学研究。在接下来的几年中，ZGOUBI 的多样化利用促进了加速器组件分析模型的发展，如今拥有超过 60 个光学元件和大约 50 个监控和命令关键字的库 \[1，参见关键字词汇表\]。
 
-#fig("1.1", [ZGOUBI 在 SourceForge 中的下载量 \[8\]，2007 年至 2022 年期间下载量超过 4,500 次，来自美国、中国、法国、德国、印度等 67 个国家，到秘鲁、孟加拉国、越南], "figures/fig_1_0.jpg", width: 86%)
+#fig("1.1", [ZGOUBI 在 SourceForge 中的下载量 \[8\]，2007 年至 2022 年期间下载量超过 4,500 次，来自美国、中国、法国、德国、印度等 67 个国家，到秘鲁、孟加拉国、越南], "figures/fig_1_0.svg", width: 86%)
 
 2007 年 9 月，它在 SourceForge 上发布，https:\//SourceForge.net/projects/ZGOUBI/，自此以来，它已经从许多国家/地区获得了大量下载（图 1.1）。 SourceForge 软件包包括 ZGOUBI，以及辅助数据处理/图形伴侣 zpop（但有时会被放弃，转而使用 gnuplot 和 awk 工具）。 SourceForge 分支 https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/ 提供了大约 300 个模拟，涵盖了半个世纪的 ZGOUBI 使用情况：
 
@@ -70,7 +70,7 @@ ZGOUBI 中的束流光学问题包含在 ASCII 输入数据文件中，其默认
 
 ZGOUBI 中的光学序列是一系列关键字，其中大多数后面跟着一行或多行数值数据（例如，对于光学元件：长度、场值、积分步长、可能的边缘场参数等），如下所示：
 
-#codefig("figures/fig_1_1.jpg", width: 90%)
+#codefig("figures/fig_1_1.svg", width: 90%)
 
 光学序列以标题行开始。进而：
 
@@ -170,9 +170,9 @@ $)
 
 $delta p$ 和 $delta s$ 分别是与参考粒子相比的动量和路径长度偏移。这些坐标在 Serret-Frénet 坐标系或移动坐标系中定义，如图 1.2 所示。
 
-#fig("1.2", [沿参考线移动框架$( M_0 wide s thin x thin y )$。 $M_0$，距某个原点的路径距离 s 处，是参考粒子位置], "figures/fig_1_2.jpg", width: 86%)
+#fig("1.2", [沿参考线移动框架$( M_0 wide s thin x thin y )$。 $M_0$，距某个原点的路径距离 s 处，是参考粒子位置], "figures/fig_1_2.svg", width: 86%)
 
-#fig("1.3", [ZGOUBI 中的 Y、T、Z、P 坐标\[1, 第 1.1 节\]。参考曲线：笛卡尔坐标系中定义的光学元件中的直轴；圆柱框架中定义的圆弧。 OX：运动方向，与参考点相切； OY：与OX正常； OZ：与（X，Y）平面正交； $bold("W")$：速度$bold("v")$在（X，Y）平面上的投影； T：$bold("W")$与X轴的夹角； P: $bold("W")$ 和 $bold("v")$ 之间的角度], "figures/fig_1_3.jpg", width: 86%)
+#fig("1.3", [ZGOUBI 中的 Y、T、Z、P 坐标\[1, 第 1.1 节\]。参考曲线：笛卡尔坐标系中定义的光学元件中的直轴；圆柱框架中定义的圆弧。 OX：运动方向，与参考点相切； OY：与OX正常； OZ：与（X，Y）平面正交； $bold("W")$：速度$bold("v")$在（X，Y）平面上的投影； T：$bold("W")$与X轴的夹角； P: $bold("W")$ 和 $bold("v")$ 之间的角度], "figures/fig_1_3.svg", width: 86%)
 
 练习中改为使用ZGOUBI坐标，即
 
@@ -182,13 +182,13 @@ $)
 
 横坐标如图1.3所示。 S 是路径长度，D 是粒子的相对刚度，相对于 ZGOUBI 输入数据文件中指定为初始对象定义的一部分的参考刚度。事实上，为了让 ZGOUBI 求解粒子和自旋运动的微分方程，总是需要定义一个初始对象，即要进行射线追踪的粒子的初始坐标集，可能还有它们的自旋。
 
-#fig("1.4", [位置向量$bold("R")$ 和归一化速度向量（$bold("u") = bold("v") / v$）。 $Delta s$ 推动将粒子从位置 $M_0$ 移动到位置 $M_1$], "figures/fig_1_4.jpg", width: 86%)
+#fig("1.4", [位置向量$bold("R")$ 和归一化速度向量（$bold("u") = bold("v") / v$）。 $Delta s$ 推动将粒子从位置 $M_0$ 移动到位置 $M_1$], "figures/fig_1_4.svg", width: 86%)
 
 一个重要的附加参数是积分步骤。 图1.4显示了ZGOUBI坐标系中粒子的位置和速度向量，以及从位置$M_0$到位置$M_1$的$Delta s$推动。该推送是使用 $Delta s$ \[1, 第 1.2 节\] 中的泰勒展开来执行的。当应用于洛伦兹力方程或 Thomas-BMT 自旋方程时，积分步长是对积分器精度的可用控制之一。它还控制事件模拟的准确性，例如光子发射、飞行衰变等。
 
 传统坐标符号和 ZGOUBI 坐标符号有时可以同时使用，例如在练习中引用或诉诸正文中的方程时。这大概是在没有歧义的情况下。
 
-#fig("1.5", [光学元件中的笛卡尔和圆柱参考系], "figures/fig_1_5.jpg", width: 86%)
+#fig("1.5", [光学元件中的笛卡尔和圆柱参考系], "figures/fig_1_5.svg", width: 86%)
 
 光学元件参考系
 

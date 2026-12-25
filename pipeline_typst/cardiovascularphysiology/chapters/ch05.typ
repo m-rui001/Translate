@@ -95,13 +95,13 @@ S1 和 S2 发生于心脏瓣膜关闭时；病理情况下，瓣膜在心室射�
     align: (x, y) => if y == 0 { center + horizon } else if x == 3 { center + horizon } else { left + top },
     fill: (x, y) => if y == 0 { luma(236) } else { none },
     text(weight: "bold")[分类], text(weight: "bold")[描述], text(weight: "bold")[可能病因], text(weight: "bold")[示意图],
-    [收缩早期], [掩盖 S1，在收缩期持续不定时间，但不延续至 S2], [小型室间隔缺损], [#image("../figures/fig5.5a.jpg", width: 100%)],
-    [收缩中期], [始于 S1 之后，止于 A2 或 P2 之前；S1 和 S2 均可闻及], [主动脉瓣狭窄], [#image("../figures/fig5.5b.jpg", width: 100%)],
-    [全收缩期（泛收缩期）], [始于 S1，延续至 A2 或 P2，掩盖 S1 和 S2], [室间隔缺损或房室瓣反流], [#image("../figures/fig5.5c.jpg", width: 100%)],
-    [收缩晚期], [始于 S1 之后，掩盖 A2 或 P2], [二尖瓣脱垂], [#image("../figures/fig5.5d.jpg", width: 100%)],
-    [舒张早期], [始于 A2 或 P2，向舒张期延续不定时间], [主动脉瓣反流], [#image("../figures/fig5.5e.jpg", width: 100%)],
-    [舒张中期], [始于 S2 之后，止于 S1 之前], [房间隔缺损], [#image("../figures/fig5.5f.jpg", width: 100%)],
-    [舒张晚期], [始于 S2 后较长时间，延续至 S1 的二尖瓣成分或三尖瓣成分], [二尖瓣狭窄], [#image("../figures/fig5.5g.jpg", width: 100%)],
+    [收缩早期], [掩盖 S1，在收缩期持续不定时间，但不延续至 S2], [小型室间隔缺损], [#image("../figures/fig5.5a.svg", width: 100%)],
+    [收缩中期], [始于 S1 之后，止于 A2 或 P2 之前；S1 和 S2 均可闻及], [主动脉瓣狭窄], [#image("../figures/fig5.5b.svg", width: 100%)],
+    [全收缩期（泛收缩期）], [始于 S1，延续至 A2 或 P2，掩盖 S1 和 S2], [室间隔缺损或房室瓣反流], [#image("../figures/fig5.5c.svg", width: 100%)],
+    [收缩晚期], [始于 S1 之后，掩盖 A2 或 P2], [二尖瓣脱垂], [#image("../figures/fig5.5d.svg", width: 100%)],
+    [舒张早期], [始于 A2 或 P2，向舒张期延续不定时间], [主动脉瓣反流], [#image("../figures/fig5.5e.svg", width: 100%)],
+    [舒张中期], [始于 S2 之后，止于 S1 之前], [房间隔缺损], [#image("../figures/fig5.5f.svg", width: 100%)],
+    [舒张晚期], [始于 S2 后较长时间，延续至 S1 的二尖瓣成分或三尖瓣成分], [二尖瓣狭窄], [#image("../figures/fig5.5g.svg", width: 100%)],
   )
   v(0.25em)
   text(size: 8pt, fill: luma(60))[示意图图例：M1＝二尖瓣关闭；T1＝三尖瓣关闭；A2＝主动脉瓣关闭；P2＝肺动脉瓣关闭。]

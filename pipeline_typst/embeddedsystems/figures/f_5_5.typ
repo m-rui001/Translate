@@ -1,0 +1,51 @@
+// 图 5.5 最坏执行时间分析流程（CFG、静态分析、路径求解与可视化）
+#import "@preview/cetz:0.5.3": canvas, draw
+#import "../figkit.typ": *
+#set page(width: 14cm, height: 14cm * 637 / 1024, margin: 0pt)
+#set text(font: ("Arial", "Noto Sans SC"), size: 7pt, lang: "en")
+
+#canvas({
+  let (u, P, fs, bg, rect, ell, circ, ln, pl, arr, arc, txt, box, axis_h, axis_v, double_v, curve) = kit(1024, 637, wcm: 14)
+  bg()
+  let bl = rgb("#dbe8f7")
+  let yl = rgb("#fdf3c8")
+  // 顶部流程
+  box(340, 8, 520, 42, [Executable program], px: 19, fill: yl, radius: 0.15cm)
+  box(340, 62, 520, 96, [CFG builder], px: 19, fill: bl)
+  box(340, 116, 520, 150, [Loop transformation], px: 19, fill: bl)
+  box(340, 170, 520, 204, [CFG file], px: 19, fill: bl)
+  arr(430, 42, 430, 60, lw: 0.8, scale: 0.3)
+  arr(430, 96, 430, 114, lw: 0.8, scale: 0.3)
+  arr(430, 150, 430, 168, lw: 0.8, scale: 0.3)
+  // 左侧静态分析
+  rect(20, 240, 470, 470, fill: rgb("#f4f4f4"), stroke: ink, lw: 0.9)
+  txt(60, 266, [Static Analyses], px: 20)
+  box(60, 290, 240, 326, [Value Analyzer], px: 18, fill: bl)
+  box(60, 380, 300, 416, [Cache/pipeline analyzer], px: 17, fill: bl)
+  box(300, 290, 440, 326, [AIP file], px: 18, fill: bl)
+  box(300, 380, 440, 416, [PER file], px: 18, fill: bl)
+  arr(240, 308, 298, 308, lw: 0.8, scale: 0.3)
+  arr(300, 398, 302, 398, lw: 0.8, scale: 0.3)
+  // 右侧路径分析
+  rect(520, 240, 1004, 470, fill: rgb("#f4f4f4"), stroke: ink, lw: 0.9)
+  txt(560, 266, [Path Analyses], px: 20)
+  box(560, 290, 760, 326, [ILP-generator], px: 18, fill: bl)
+  box(560, 356, 760, 392, [ILP-solver], px: 18, fill: bl)
+  box(560, 422, 760, 458, [Evaluation], px: 18, fill: bl)
+  box(800, 290, 980, 326, [Loop bounds], px: 18, fill: yl)
+  box(800, 422, 980, 458, [WCET visualization], px: 18, fill: yl)
+  arr(660, 326, 660, 354, lw: 0.8, scale: 0.3)
+  arr(660, 392, 660, 420, lw: 0.8, scale: 0.3)
+  arr(760, 308, 798, 308, lw: 0.8, scale: 0.3)
+  arr(760, 440, 798, 440, lw: 0.8, scale: 0.3)
+  // 跨区连接
+  arr(430, 204, 430, 238, lw: 0.8, scale: 0.3)
+  pl(((440, 308), (558, 308)), lw: 0.8)
+  arr(556, 308, 562, 308, lw: 0.8, scale: 0.3)
+  pl(((440, 398), (540, 398), (540, 374), (558, 374)), lw: 0.8)
+  arr(556, 374, 562, 374, lw: 0.8, scale: 0.3)
+  arr(430, 470, 430, 540, lw: 0.8, scale: 0.3, dash: (3pt, 2pt))
+  pl(((540, 398), (540, 440)), lw: 0.8)
+  arr(540, 438, 540, 442, lw: 0.8, scale: 0.3)
+  pl(((540, 440), (560, 440)), lw: 0.8)
+})

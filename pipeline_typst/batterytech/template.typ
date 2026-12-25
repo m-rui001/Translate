@@ -10,7 +10,7 @@
 
 // 带编号的独立公式：居中公式 + 右侧编号
 #let eqn(num, body) = block(width: 100%, above: 0.85em, below: 0.85em)[
-  #grid(columns: (1fr, 3.0em), align(center, body), align(right, text(size: 9.5pt, fill: luma(60))[#("(" + num + ")")]))
+  #grid(columns: (1fr, 3.0em), align(center + horizon, body), align(right + horizon, text(size: 9.5pt, fill: luma(60))[#("(" + num + ")")]))
 ]
 
 // 无编号独立公式
@@ -43,7 +43,7 @@
 ]
 
 // 表题（置于表格上方）
-#let tabcap(num, cap) = block(width: 100%, above: 0.9em, below: 0.28em)[
+#let tabcap(num, cap) = block(width: 100%, sticky: true, above: 0.9em, below: 0.28em)[
   #set par(first-line-indent: 0em, justify: false)
   #align(center)[
     #block(width: 94%)[
@@ -77,8 +77,8 @@
 ]
 
 // 参考文献条目（悬挂缩进）
-#let refitem(num, body) = block(width: 100%, above: 0em, below: 0.30em, breakable: true)[
-  #set par(first-line-indent: 0em, hanging-indent: 1.9em, justify: false, leading: 0.62em)
+#let refitem(num, body) = block(width: 100%, above: 1.0em, below: 0.9em, breakable: true)[
+  #set par(first-line-indent: 0em, hanging-indent: 1.9em, justify: false, leading: 0.82em)
   #set text(size: 8.7pt)
   [#num. #body]
 ]

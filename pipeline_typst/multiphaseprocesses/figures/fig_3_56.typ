@@ -203,21 +203,21 @@
   // 图例框：正构醛 n-aldehyde
   draw.rect(P(165, 138), P(292, 205), radius: 7 * u, fill: white, stroke: stroke(paint: rgb("#82B95A"), thickness: 1.3pt))
   mol("[H]C(=O)CC{R}", 230, 157, 0.27, fs: 6pt, bw: 1.3pt)
-  draw.content(P(172, 196), anchor: "west", text(fill: c-ink, size: 8.2pt)[n-aldehyde])
+  draw.content(P(172, 196), anchor: "west", text(fill: c-ink, size: 8.2pt)[正醛])
   // 时间坐标标注、向上箭头与 1-alkene 双箭头
   draw.line(P(290, 214), P(290, 152), stroke: stroke(paint: c-ink, thickness: 1.3pt))
   draw.line(P(290, 152), P(284, 165), stroke: stroke(paint: c-ink, thickness: 1.3pt))
   draw.line(P(290, 152), P(296, 165), stroke: stroke(paint: c-ink, thickness: 1.3pt))
   draw.content(P(300, 205), anchor: "west", text(fill: c-ink, size: 9pt, weight: "bold")[5.5])
   draw.content(P(300, 381), anchor: "west", text(fill: c-ink, size: 9pt, weight: "bold")[4.0])
-  draw.content(P(348, 160), anchor: "center", text(fill: c-ink, size: 9.5pt)[Time / h])
+  draw.content(P(348, 160), anchor: "center", text(fill: c-ink, size: 9.5pt)[时间/h])
   // 水平双箭头（4.0 h 处）+ 1-alkene
   draw.line(P(330, 386), P(420, 386), stroke: stroke(paint: c-ink, thickness: 1.1pt))
   draw.line(P(330, 386), P(343, 380), stroke: stroke(paint: c-ink, thickness: 1.1pt))
   draw.line(P(330, 386), P(343, 392), stroke: stroke(paint: c-ink, thickness: 1.1pt))
   draw.line(P(420, 386), P(407, 380), stroke: stroke(paint: c-ink, thickness: 1.1pt))
   draw.line(P(420, 386), P(407, 392), stroke: stroke(paint: c-ink, thickness: 1.1pt))
-  draw.content(P(375, 366), anchor: "center", text(fill: c-ink, size: 8.6pt)[1-alkene])
+  draw.content(P(375, 366), anchor: "center", text(fill: c-ink, size: 8.6pt)[1-烯烃])
 
   // ================= 面板 (b) =================
   draw.rect(P(BX0, YT), P(BX1, YB), fill: white, stroke: none)
@@ -238,7 +238,7 @@
   // 图例框：1-alkene
   draw.rect(P(568, 138), P(690, 205), radius: 7 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.2pt))
   mol("C=C{R}", 630, 157, 0.29, fs: 6pt, bw: 1.3pt)
-  draw.content(P(575, 196), anchor: "west", text(fill: c-ink, size: 8.2pt)[1-alkene])
+  draw.content(P(575, 196), anchor: "west", text(fill: c-ink, size: 8.2pt)[1-烯烃])
   // 时间标注：向上箭头 + 5.5 / 4.0
   draw.line(P(424, 214), P(424, 152), stroke: stroke(paint: c-ink, thickness: 1.3pt))
   draw.line(P(424, 152), P(418, 165), stroke: stroke(paint: c-ink, thickness: 1.3pt))
@@ -279,15 +279,15 @@
   draw.circle(P(812, 151), radius: 4.2 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.1pt))
   draw.content(P(824, 152), anchor: "west", text(fill: c-ink, size: 8.2pt)[TOF])
   draw.line(P(801, 170), P(826, 170), stroke: stroke(paint: c-ink, thickness: 1.4pt))
-  draw.content(P(830, 171), anchor: "west", text(fill: c-ink, size: 8.2pt)[Linear fit])
+  draw.content(P(830, 171), anchor: "west", text(fill: c-ink, size: 8.2pt)[线性拟合])
   // R² 标注
   draw.content(P(912, 408), anchor: "center", text(fill: c-ink, size: 10pt)[R² = 0.992])
   // 面板字母 c
   draw.circle(P(748, 32), radius: 14 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.2pt))
   draw.content(P(748, 33), anchor: "center", text(fill: c-ink, size: 11pt, style: "italic", weight: "bold", "c"))
   // 坐标轴标题
-  draw.content(P((CX0 + CX1) / 2, 565), anchor: "center", text(fill: c-ink, size: 10pt)[Norm. substrate])
-  draw.content(P((CX0 + CX1) / 2, 590), anchor: "center", text(fill: c-ink, size: 10pt)[concentration / -])
+  draw.content(P((CX0 + CX1) / 2, 565), anchor: "center", text(fill: c-ink, size: 10pt)[归一化底物])
+  draw.content(P((CX0 + CX1) / 2, 590), anchor: "center", text(fill: c-ink, size: 10pt)[浓度 / -])
   draw.content(P(716, 300), anchor: "center",
     text(fill: c-ink, size: 10pt, rotate(-90deg, reflow: true)[Turnover frequency / h#super[-1]]))
 })

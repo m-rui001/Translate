@@ -362,8 +362,7 @@
   }
   // 大箭头环形（用粗线近似）
   let c = (5.3, 2.75)
-  line((1.75, 2.0), (3.0, 2.35), stroke: 3.5pt + rgb("#2e5fa3"), mark: (end: (symbol: ">", fill: rgb("#2e5fa3"), scale: 1.2)))
-  line((3.2, 2.4), (4.2, 2.1), stroke: 2pt + rgb("#8fb3e0"))
+  line((2.22, 2.0), (2.52, 1.95), stroke: 3.0pt + rgb("#2e5fa3"), mark: (end: (symbol: ">", fill: rgb("#2e5fa3"), scale: 1.2)))
   // 方框
   bx(0.3, 1.9, 1.9, 0.75, [刺激])
   bx(2.55, 1.25, 2.0, 0.85, [自动\联想])
@@ -375,11 +374,10 @@
   line((4.55, 1.65), (5.35, 2.2), stroke: 3pt + rgb("#2e5fa3"), mark: (end: (symbol: ">", fill: rgb("#2e5fa3"), scale: 1.1)))
   line((6.3, 2.9), (6.3, 3.98), stroke: 3pt + rgb("#2e5fa3"), mark: (end: (symbol: ">", fill: rgb("#2e5fa3"), scale: 1.1)))
   line((5.15, 4.47), (4.55, 4.47), stroke: 3pt + rgb("#2e5fa3"), mark: (end: (symbol: ">", fill: rgb("#2e5fa3"), scale: 1.1)))
-  line((2.3, 4.47), (1.65, 4.1), stroke: 2.4pt + rgb("#8fb3e0"), mark: (end: (symbol: ">", fill: rgb("#8fb3e0"), scale: 1.0)))
-  line((1.65, 3.85), (1.65, 3.25), stroke: 2.4pt + rgb("#8fb3e0"), mark: (end: (symbol: ">", fill: rgb("#8fb3e0"), scale: 1.0)))
-  line((1.95, 3.1), (2.5, 2.65), stroke: 2.4pt + rgb("#8fb3e0"), mark: (end: (symbol: ">", fill: rgb("#8fb3e0"), scale: 1.0)))
+  line((2.3, 4.47), (1.65, 4.1), stroke: 2.4pt + rgb("#8fb3e0"))
+  line((1.65, 4.1), (1.65, 2.68), stroke: 2.4pt + rgb("#8fb3e0"), mark: (end: (symbol: ">", fill: rgb("#8fb3e0"), scale: 1.0)))
   // 行为箭头
-  line((7.3, 3.35), (8.15, 3.55), stroke: 2.6pt + rgb("#8fb3e0"), mark: (end: (symbol: ">", fill: rgb("#8fb3e0"), scale: 1.0)))
+  line((7.25, 2.9), (8.16, 3.55), stroke: 2.6pt + rgb("#8fb3e0"), mark: (end: (symbol: ">", fill: rgb("#8fb3e0"), scale: 1.0)))
 })
 
 // 图 5.1 发表数量趋势
@@ -405,7 +403,9 @@
   content((x0 + W / 2, y0 - 0.65), size: 7.6pt, weight: "bold", [发表年份])
   content((x0 - 0.78, y0 + H / 2), size: 7.4pt, weight: "bold", angle: 90deg, [发表总数（×10#super[3]）])
   // 图例
-  line((x0 + 1.4, y0 + H + 0.15), (x0 + 1.85, y0 + H + 0.15), stroke: 1pt + black, mark: (start: (symbol: ">", fill: black, scale: 0.45)))
+  line((x0 + 1.4, y0 + H + 0.15), (x0 + 1.85, y0 + H + 0.15), stroke: 1pt + black)
+  line((x0 + 1.55, y0 + H + 0.09), (x0 + 1.63, y0 + H + 0.22), stroke: 0.7pt + black)
+  line((x0 + 1.63, y0 + H + 0.22), (x0 + 1.73, y0 + H + 0.09), stroke: 0.7pt + black)
   content((x0 + 1.95, y0 + H + 0.15), anchor: "west", size: 7.4pt, [#text(weight: "bold")[身体活动]])
   line((x0 + 4.0, y0 + H + 0.15), (x0 + 4.45, y0 + H + 0.15), stroke: 1pt + black, mark: (start: (symbol: "[]", fill: white, stroke: black, scale: 0.5), end: (symbol: "[]", fill: white, stroke: black, scale: 0.5)))
   content((x0 + 4.55, y0 + H + 0.15), anchor: "west", size: 7.4pt, [#text(weight: "bold")[久坐]])
@@ -601,7 +601,7 @@
   for i in range(n) {
     let x = x0 + 0.15 + (W - 0.4) * i / (n - 1)
     line((x, y0), (x, y0 - 0.08), stroke: 0.5pt + black)
-    content((x, y0 - 0.12), anchor: "north", size: 5.8pt, angle: 50deg, labs.at(i))
+    content((x, y0 - 0.12), anchor: "north", size: 5.6pt, angle: 66deg, labs.at(i))
   }
   // 数据
   let vals = (1, 1, 1.5, 2.1, 2.8, 3.0, 2.5, -0.5, -1.3, -2.0, -2.8, -3.3, -3.4, 4.0)
@@ -643,7 +643,7 @@
   let pts = range(n).map(k => (xs.at(k), y0 + vals.at(k) * 0.5))
   for k in range(n) {
     line((xs.at(k), y0), (xs.at(k), y0 - 0.08), stroke: 0.5pt + black)
-    content((xs.at(k), y0 - 0.12), anchor: "north", size: 5.5pt, angle: 50deg, labs.at(k))
+    content((xs.at(k), y0 - 0.12), anchor: "north", size: 5.5pt, angle: 66deg, labs.at(k))
   }
   for k in range(n - 1) { line(pts.at(k), pts.at(k + 1), stroke: 1.2pt + black) }
   for p in pts { circle(p, radius: 0.07, fill: white, stroke: 0.8pt + black) }
@@ -669,7 +669,7 @@
   let pts = range(n).map(k => (xs.at(k), y0 + vals.at(k) * 0.5))
   for k in range(n) {
     line((xs.at(k), y0), (xs.at(k), y0 - 0.08), stroke: 0.5pt + black)
-    content((xs.at(k), y0 - 0.12), anchor: "north", size: 5.8pt, angle: 50deg, labs.at(k))
+    content((xs.at(k), y0 - 0.12), anchor: "north", size: 5.6pt, angle: 66deg, labs.at(k))
   }
   for k in range(n - 1) { line(pts.at(k), pts.at(k + 1), stroke: 1.2pt + black) }
   for p in pts { circle(p, radius: 0.07, fill: white, stroke: 0.8pt + black) }

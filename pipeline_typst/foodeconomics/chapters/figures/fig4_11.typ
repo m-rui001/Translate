@@ -1,0 +1,90 @@
+// 图 4.11 外部收益：生产外部收益与消费外部收益的社会最适量
+#import "@preview/cetz:0.5.3": canvas, draw
+#import "_kit.typ": kit, ink, gray, lgray, gridc
+#let W = 1168
+#let H = 520
+#let wcm = 16.0
+#let (u, P, rect, circle, ln, arr, pl, curve, dot, txt) = kit(W, H, wcm: wcm)
+#let fs(px) = px * (wcm / 2.54 * 72 / W) * 1pt
+#set page(width: wcm * 1cm, height: H * u * 1cm, margin: 0pt)
+#set text(font: ("Arial"), lang: "en")
+#let soft = rgb("#9a9a9a")
+#let g8 = rgb("#8f8f8f")
+
+#context canvas({
+  draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
+  txt(30, 8, [外部收益是生产或消费活动带来的非有意正向副作用], size: fs(21), anchor: "north-west")
+  txt(38, 52, [The marginal external benefit of each unit produced or consumed is the effect on others of that unintended help. \ These diagrams shown the total social marginal cost of production, or the social marginal benefit of consumption, accounting \ for that benefit to show what would be the socially optimal quantity (Q\*). In this version each unit causes a constant amount \ of gain, leading to social curves that parallel the market curves, and there is no trade so a single quantity in the market.], size: fs(20), anchor: "north-west")
+
+  // ============ 左：生产外部收益 ============
+  txt(82, 162, [生产的外部收益], size: fs(21), weight: "bold", anchor: "north-west")
+  txt(92, 184, [（例如在农场摊位和农贸市场销售）], size: fs(18), anchor: "north-west")
+  txt(32, 202, [X 的 \ 价格], size: fs(19), anchor: "north-west")
+  ln((108, 212), (108, 440), col: ink, t: 3pt)
+  ln((108, 440), (420, 440), col: ink, t: 3pt)
+  // 阴影三角 A 与灰色区域
+  pl(((108, 300), (130, 420), (205, 330), (150, 300)), fill: rgb("#d4d4d4"), stroke: none, close: true)
+  for k in range(0, 6) { ln((115 + k * 12, 415 - k * 12), (160 + k * 12, 345 - k * 12), col: gray, t: 1.4pt) }
+  // 曲线：需求、市场化供给、社会边际成本
+  ln((112, 222), (345, 430), col: ink, t: 3pt)
+  ln((110, 425), (300, 220), col: gray, t: 3pt)
+  ln((145, 425), (370, 250), col: ink, t: 3pt, dash: (10pt, 7pt))
+  ln((92, 295), (218, 295), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  ln((92, 320), (182, 320), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  ln((92, 350), (218, 350), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  ln((182, 312), (182, 440), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  ln((218, 340), (218, 440), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  circle(218, 340, 11, fill: white, stroke: (paint: ink, thickness: 2.6pt))
+  dot(182, 320, r: 11, fill: ink)
+  txt(20, 285, [MC at Q\*], size: fs(19))
+  txt(48, 312, [P], size: fs(19))
+  txt(18, 342, [Q∗ 处的 WTP], size: fs(19))
+  txt(205, 332, [C], size: fs(20), weight: "bold")
+  txt(185, 300, [B], size: fs(20), weight: "bold")
+  txt(122, 352, [A], size: fs(20), weight: "bold")
+  txt(172, 447, [Q], size: fs(20))
+  txt(208, 447, [$Q^*$], size: fs(20))
+  txt(240, 450, [X 的数量], size: fs(20), anchor: "north-west")
+  arr((160, 370), (140, 410), col: ink, t: 2.6pt, scale: 0.45)
+  arr((265, 330), (265, 270), col: gray, t: 2.6pt, scale: 0.45)
+  txt(150, 208, [市场供给 = MC], size: fs(19), fill: soft, anchor: "north-west")
+  txt(235, 240, [边际外部收益（MEB）], size: fs(20), weight: "bold", style: "italic", anchor: "north-west")
+  txt(243, 262, [这些服务给他人带来的], size: fs(19), weight: "bold", style: "italic", anchor: "north-west")
+  txt(232, 288, [扣除给他人收益后的 \ 生产边际社会成本 \ （MSC=MC−MEB）], size: fs(19), anchor: "north-west")
+  txt(210, 370, [市场需求 = WTP], size: fs(19), fill: soft, anchor: "north-west")
+
+  // ============ 右：消费外部收益 ============
+  txt(592, 162, [消费的外部收益], size: fs(21), weight: "bold", anchor: "north-west")
+  txt(600, 184, [（例如在农场摊位和农贸市场购买）], size: fs(18), anchor: "north-west")
+  ln((620, 225), (620, 440), col: ink, t: 3pt)
+  ln((620, 440), (950, 440), col: ink, t: 3pt)
+  pl(((622, 240), (750, 300), (750, 350), (622, 300)), fill: rgb("#d4d4d4"), stroke: none, close: true)
+  for k in range(0, 7) { ln((635 + k * 14, 305 - k * 6), (695 + k * 14, 250 - k * 6), col: gray, t: 1.4pt) }
+  ln((620, 235), (850, 430), col: ink, t: 3pt)
+  ln((620, 425), (840, 250), col: gray, t: 3pt)
+  ln((620, 225), (865, 380), col: ink, t: 3pt, dash: (10pt, 7pt))
+  ln((620, 220), (885, 340), col: ink, t: 2.4pt, dash: (2pt, 4pt))
+  ln((605, 320), (752, 320), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  ln((605, 345), (790, 345), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  ln((605, 370), (752, 370), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  ln((750, 300), (750, 440), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  ln((785, 340), (785, 440), col: ink, t: 2.0pt, dash: (2pt, 4pt))
+  circle(785, 328, 11, fill: white, stroke: (paint: ink, thickness: 2.6pt))
+  dot(750, 338, r: 11, fill: ink)
+  txt(600, 290, [P], size: fs(19))
+  txt(565, 312, [MC at Q\*], size: fs(19))
+  txt(600, 338, [P], size: fs(19))
+  txt(562, 362, [Q∗ 处的 WTP], size: fs(19))
+  txt(770, 345, [C], size: fs(20), weight: "bold")
+  txt(755, 315, [B], size: fs(20), weight: "bold")
+  txt(675, 315, [A], size: fs(20), weight: "bold")
+  txt(742, 447, [Q], size: fs(20))
+  txt(772, 447, [$Q^*$], size: fs(20))
+  txt(805, 450, [X 的数量], size: fs(20), anchor: "north-west")
+  arr((680, 350), (660, 390), col: ink, t: 2.6pt, scale: 0.45)
+  arr((815, 370), (815, 300), col: ink, t: 2.6pt, scale: 0.45)
+  txt(745, 258, [供给 = MC], size: fs(20), fill: soft, anchor: "north-west")
+  txt(785, 345, [消费也帮助他人时的边际社会收益 \ （MSB=WTP+MEB）], size: fs(19), anchor: "north-west")
+  txt(750, 395, [给他人带来的边际外部收益（MEB）], size: fs(20), weight: "bold", style: "italic", anchor: "north-west")
+  txt(750, 415, [需求 = WTP], size: fs(19), fill: soft, anchor: "north-west")
+})

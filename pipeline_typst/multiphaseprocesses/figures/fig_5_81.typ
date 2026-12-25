@@ -141,10 +141,10 @@
   }
 
   // ================= 左侧 6 个步骤框 =================
-  step-box(133, 188, ([第1步:], [状态估计], [on horizon 1]))
+  step-box(133, 188, ([第1步:], [状态估计], [在时域 1 上]))
   step-box(228, 284, ([步骤2:], [模拟], [of [t2, t3]]))
   step-box(298, 378, ([步骤3:], [计算最佳], [轨迹 1], [[t3, t4]]))
-  step-box(444, 500, ([步骤4:], [状态估计], [on horizon 2]))
+  step-box(444, 500, ([步骤4:], [状态估计], [在时域 2 上]))
   step-box(540, 596, ([步骤5:], [模拟], [[t3, t4]]))
   step-box(610, 675, ([第6步:], [计算最佳], [轨迹 [t,ts]]))
 
@@ -191,7 +191,7 @@
   vdash(617, 150, 260)
   vdash(633, 150, 260)
   draw.rect(P(619, 217), P(631, 250), fill: c-dblue, stroke: st-thin)
-  draw.content(P(638, 232), anchor: "west", text(size: 8.5pt, fill: c-ink)[Sim 1])
+  draw.content(P(638, 232), anchor: "west", text(size: 8.5pt, fill: c-ink)[模拟 1])
 
   // --- 模拟轨迹 1（浅蓝虚线块 + 两端红圈） ---
   draw.rect(P(521, 262), P(690, 295), fill: c-lblue, stroke: st-dash)
@@ -216,7 +216,7 @@
     (780, 296), (804, 296), (804, 346), (828, 346), (828, 322), (850, 322),
     (850, 340), (869, 340),
   ))
-  draw.content(P(778, 305), anchor: "center", text(size: 9pt, fill: c-ink)[优化轨迹 1])
+  draw.content(P(800, 305), anchor: "center", text(size: 9pt, fill: c-ink)[优化轨迹 1])
 
   // ================= 区间 2（下半部分） =================
   // --- 灰色测量值块 2 ---
@@ -277,17 +277,17 @@
   draw.content(P(953, 606), anchor: "center", text(size: 9pt, fill: c-ink)[最佳轨迹 2])
 
   // ================= 右上角标题与图例 =================
-  draw.content(P(602, 24), anchor: "west", text(size: 10pt, fill: c-ink)[来自上一页的控件])
-  draw.content(P(602, 45), anchor: "west", text(size: 10pt, fill: c-ink)[优化轨迹])
+  draw.content(P(712, 24), anchor: "west", text(size: 10pt, fill: c-ink)[来自上一页的控件])
+  draw.content(P(712, 45), anchor: "west", text(size: 10pt, fill: c-ink)[优化轨迹])
 
   // 图例框 1：虚线框（测量或计算数据）
   draw.rect(P(900, 30), P(1040, 86), radius: 8 * u, fill: c-white, stroke: st-dash)
-  draw.content(P(970, 48), anchor: "center", text(size: 8pt, fill: c-ink)[Measured or])
+  draw.content(P(970, 48), anchor: "center", text(size: 8pt, fill: c-ink)[已测量或])
   draw.content(P(970, 68), anchor: "center", text(size: 8pt, fill: c-ink)[计算数据])
 
   // 图例框 2：实线框（优化计算块）
   draw.rect(P(905, 104), P(1035, 154), radius: 8 * u, fill: c-white, stroke: stroke(paint: c-ink, thickness: 1.8pt))
-  draw.content(P(970, 119), anchor: "center", text(size: 8pt, fill: c-ink)[Calculation])
+  draw.content(P(970, 119), anchor: "center", text(size: 8pt, fill: c-ink)[计算])
   draw.content(P(970, 139), anchor: "center", text(size: 8pt, fill: c-ink)[块])
 
   // 缩写说明

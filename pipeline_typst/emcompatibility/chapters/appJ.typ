@@ -18,7 +18,7 @@
 
 监管合规标志（RCM，图 J.1）是澳大利亚和新西兰的合规标志。到 2016 年 3 月底，RCM 取代了原称为 A-Tick（电信设备要求）和 C-Tick（EMC 要求）的合规标志。
 
-#fig("J.1", [监管合规标志（RCM）。澳大利亚和新西兰的强制性合规标志], image("../figures/figJ.1.png", width: 18%))
+#fig("J.1", [监管合规标志（RCM）。澳大利亚和新西兰的强制性合规标志], image("../figures/figJ.1.svg", width: 18%))
 
 #blist((
   [适用国家：澳大利亚、新西兰。],
@@ -41,7 +41,7 @@ ANATEL 标签（图 J.2）是巴西无线电和电信设备的强制标签。它
   [FFFFF 标识产品制造商（5 位数字字符）。],
 ))
 
-#fig("J.2", [ANATEL 标签是巴西无线电和电信设备的强制标签], image("../figures/figJ.2.png", width: 16%))
+#fig("J.2", [ANATEL 标签是巴西无线电和电信设备的强制标签], image("../figures/figJ.2.svg", width: 16%))
 
 #blist((
   [适用国家：巴西。],
@@ -58,7 +58,7 @@ ANATEL 标签（图 J.2）是巴西无线电和电信设备的强制标签。它
 
 创新、科学与经济发展部（ISED）认证号由 ISED 的 CEB 分配的公司号（CN）后接唯一产品号（UPN）组成。例如 IC: CN-UPN。CN 只能从 ISED 的认证与工程局（CEB）获得。注册号（图 J.3）可以电子形式（设备显示屏上）或物理形式出现在产品标签上。如果 FCC 测试报告不足 1 年，ISED 会接受 [27]。
 
-#fig("J.3", [Apple iPhone 6s 的 ISED 标签], image("../figures/figJ.3.png", width: 28%))
+#fig("J.3", [Apple iPhone 6s 的 ISED 标签], image("../figures/figJ.3.svg", width: 28%))
 
 #blist((
   [适用国家：加拿大。],
@@ -74,7 +74,7 @@ ANATEL 标签（图 J.2）是巴西无线电和电信设备的强制标签。它
 
 中国强制性产品认证标志（CCC）是在中国市场销售产品的强制标志（图 J.4）。
 
-#fig("J.4", [中国强制性产品认证标志（CCC）], image("../figures/figJ.4.png", width: 16%))
+#fig("J.4", [中国强制性产品认证标志（CCC）], image("../figures/figJ.4.svg", width: 16%))
 
 #blist((
   [适用国家：中国。],
@@ -89,7 +89,7 @@ ANATEL 标签（图 J.2）是巴西无线电和电信设备的强制标签。它
 
 欧亚符合性（EAC）标志（图 J.5）是欧亚经济联盟（EAEU，前欧亚关税同盟 EACU）的产品符合性标志。
 
-#fig("J.5", [欧亚符合性标志（EAC）], image("../figures/figJ.5.png", width: 16%))
+#fig("J.5", [欧亚符合性标志（EAC）], image("../figures/figJ.5.svg", width: 16%))
 
 #blist((
   [适用国家：亚美尼亚、白俄罗斯、哈萨克斯坦、吉尔吉斯斯坦和俄罗斯（欧亚经济联盟）[41]。],
@@ -106,7 +106,7 @@ ANATEL 标签（图 J.2）是巴西无线电和电信设备的强制标签。它
 
 Conformité Européenne（CE）标志（图 J.6）是欧盟的产品符合性标志 [11]。
 
-#fig("J.6", [CE 符合性标志], image("../figures/figJ.6.png", width: 16%))
+#fig("J.6", [CE 符合性标志], image("../figures/figJ.6.svg", width: 16%))
 
 #blist((
   [适用国家：欧洲经济区（EEA）：28 个欧盟成员国、挪威、冰岛和列支敦士登（所谓 EEA-EFTA 国家），以及瑞士和土耳其。],
@@ -134,7 +134,7 @@ Conformité Européenne（CE）标志（图 J.6）是欧盟的产品符合性标
   [EMC 标准：欧洲标准，包括协调标准，通常完全或部分基于国际 ISO 或 IEC 标准，以字母 EN 开头（European Norm）。EN EMC 标准由 CENELEC、CEN 和 ETSI 制定。图 J.7 给出一些 IEC/CISPR 标准及对应 EN 标准。],
 ))
 
-#fig("J.7", [一些 IEC/CISPR 标准及其对应 EN 标准], image("../figures/figJ.7.png", width: 62%))
+#fig("J.7", [一些 IEC/CISPR 标准及其对应 EN 标准], image("../figures/figJ.7.svg", width: 62%))
 
 欧盟内 EMC 标准和产品合规的一个重要概念是符合性推定。证明符合协调标准（通过欧盟官方公报 OJEU 发布 [2]）的产品受益于对适用立法相应基本要求（指令和条例）的符合性推定 [40]。协调标准是应欧盟委员会请求为应用欧盟协调立法而采纳的欧洲标准。
 
@@ -157,7 +157,7 @@ Conformité Européenne（CE）标志（图 J.6）是欧盟的产品符合性标
 
 印度标准协会（ISI）标志（图 J.8）是印度的产品符合性标志，电信工程中心（TEC）标志对电信设备是强制的。
 
-#fig("J.8", [左：电信工程中心（TEC）标志。右：印度标准协会（ISI）标志], image("../figures/figJ.8.png", width: 40%))
+#fig("J.8", [左：电信工程中心（TEC）标志。右：印度标准协会（ISI）标志], image("../figures/figJ.8.svg", width: 40%))
 
 #blist((
   [适用国家：印度。],
@@ -176,7 +176,7 @@ PSE A 类标签（菱形）是日本特定产品的符合性标志。PSE B 类�
 
 干扰自愿控制委员会（VCCI）标志是基于 CISPR 建议的自愿性日本信息技术设备（ITE）符合性标志（图 J.9）。
 
-#fig("J.9", [日本特定电气用品材料（A 类，菱形）、非特定电气用品材料（B 类，圆形）合规标签及干扰自愿控制委员会（VCCI）标志], image("../figures/figJ.9.png", width: 14%))
+#fig("J.9", [日本特定电气用品材料（A 类，菱形）、非特定电气用品材料（B 类，圆形）合规标签及干扰自愿控制委员会（VCCI）标志], image("../figures/figJ.9.svg", width: 14%))
 
 #blist((
   [适用国家：日本。],
@@ -191,7 +191,7 @@ PSE A 类标签（菱形）是日本特定产品的符合性标志。PSE B 类�
 
 韩国认证（KC）标志（图 J.10）是大韩民国（韩国）的产品符合性标志。
 
-#fig("J.10", [韩国认证（KC）标志], image("../figures/figJ.10.png", width: 12%))
+#fig("J.10", [韩国认证（KC）标志], image("../figures/figJ.10.svg", width: 12%))
 
 #blist((
   [适用国家：大韩民国（韩国）。],
@@ -206,7 +206,7 @@ PSE A 类标签（菱形）是日本特定产品的符合性标志。PSE B 类�
 
 CH 标志是瑞士符合性标志。瑞士也接受带 CE 标志的产品（依据欧洲共同体与瑞士联邦关于符合性评估相互承认的协定 [6]）（图 J.11）。
 
-#fig("J.11", [瑞士符合性（CH）标志], image("../figures/figJ.11.png", width: 14%))
+#fig("J.11", [瑞士符合性（CH）标志], image("../figures/figJ.11.svg", width: 14%))
 
 #blist((
   [适用国家：瑞士。],
@@ -223,7 +223,7 @@ CH 标志是瑞士符合性标志。瑞士也接受带 CE 标志的产品（依�
 
 商品检验标志（图 J.12），也称标准检验局（BSMI）标志或产品安全标志，是台湾信息技术设备（ITE）、音视频设备、电器和无线产品的产品符合性标志。
 
-#fig("J.12", [BSMI 标志是台湾的符合性标志], image("../figures/figJ.12.png", width: 18%))
+#fig("J.12", [BSMI 标志是台湾的符合性标志], image("../figures/figJ.12.svg", width: 18%))
 
 #blist((
   [适用国家/地区：台湾。],
@@ -244,7 +244,7 @@ TSE 标志是土耳其电子产品的符合性标志（图 J.13），表明产�
 
 TSEK 标志（符合 TSE 标准的符合性证书）是在没有相关土耳其标准且产品未获 CE 认证时的土耳其符合性标志。此类产品须符合土耳其标准学会基于土耳其和/或其他国家条件接受的技术条件。
 
-#fig("J.13", [TSE 标志是土耳其符合性标志], image("../figures/figJ.13.png", width: 18%))
+#fig("J.13", [TSE 标志是土耳其符合性标志], image("../figures/figJ.13.svg", width: 18%))
 
 #blist((
   [适用国家：土耳其。],
@@ -263,7 +263,7 @@ TSEK 标志（符合 TSE 标准的符合性证书）是在没有相关土耳其�
 
 从 2023 年 1 月 1 日起，大多数情况下 UKCA 标志必须直接贴在产品上 [20]。在此之前仍可使用 CE 标志。但 CE 标志在英国本土只在英国和欧盟规则保持相同的领域有效。若欧盟修改规则且您基于新规则给产品贴 CE 标志，即使在 2022 年 12 月 31 日之前，也不能用 CE 标志在英国本土销售 [20]。
 
-#fig("J.14", [英国符合性标志（UKCA 标志）是大不列颠的强制符合性标志], image("../figures/figJ.14.png", width: 18%))
+#fig("J.14", [英国符合性标志（UKCA 标志）是大不列颠的强制符合性标志], image("../figures/figJ.14.svg", width: 18%))
 
 #blist((
   [适用国家：大不列颠（英格兰、苏格兰和威尔士）。北爱尔兰要求 CE 标志 [20]。],
@@ -280,7 +280,7 @@ TSEK 标志（符合 TSE 标准的符合性证书）是在没有相关土耳其�
 
 联邦通信委员会（FCC）标志（图 J.15）是美利坚合众国的产品符合性标志。
 
-#fig("J.15", [联邦通信委员会（FCC）标志], image("../figures/figJ.15.png", width: 18%))
+#fig("J.15", [联邦通信委员会（FCC）标志], image("../figures/figJ.15.svg", width: 18%))
 
 #blist((
   [适用国家：美利坚合众国（USA）。],

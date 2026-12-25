@@ -170,10 +170,10 @@
   }
 
   // ---------------- 8) 坐标轴标题与最优雷诺数标注 ----------------
-  draw.content(P(567.5, 733.5), text(size: 10.3pt, fill: c-ink)[Reynolds number, Re], anchor: "center")
+  draw.content(P(567.5, 733.5), text(size: 10.3pt, fill: c-ink)[雷诺数，Re], anchor: "center")
   draw.content(
     P(22, 343.5),
-    rotate(-90deg, reflow: true, text(size: 10.7pt, fill: c-ink)[Mixing coefficient, Mc]),
+    rotate(-90deg, reflow: true, text(size: 10.7pt, fill: c-ink)[混合系数，Mc]),
     anchor: "center",
   )
   // 两条标注文字分别跨在各自竖虚线两侧（原图实测：中心 x≈458 / 734，y≈628）

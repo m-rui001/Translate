@@ -43,7 +43,7 @@ $ "JOIN"(v) = limits(⊔)_(w in "pred"(v)) ⟦w⟧ $
 
 注意 $"JOIN"(v)$ 是程序所有约束变量 $⟦v_1⟧, ..., ⟦v_n⟧$ 的函数。例如，对于下面的 CFG，有 $"JOIN"(⟦a = c+2⟧) = ⟦c = b⟧ ⊔ ⟦c = -5⟧$。
 
-#fig(image("figures/ch5_cfg_sign.png", width: 26%), caption: [计算 JOIN(v) 的示例控制流图。])
+#fig(image("figures/ch5_cfg_sign.svg", width: 26%), caption: [计算 JOIN(v) 的示例控制流图。])
 
 这个分析中最有趣的约束规则是赋值语句（即形如 $X = E$ 的节点 $v$）的规则：
 
@@ -58,7 +58,7 @@ $ "eval"(sigma, E_1 op E_2) = hat("op")( "eval"(sigma, E_1), "eval"(sigma, E_2) 
 
 函数 $"sign"$ 给出整数常量的符号，而 $hat("op")$ 是对给定运算符的抽象求值 #footnote[与第 4.4 节不同，为避免混淆，我们现在用带帽记号区分具体运算符及其抽象对应物。]，由下表定义：
 
-#fig(image("figures/ch5_sign_tables.png", width: 72%), caption: [抽象符号运算的运算表。])
+#fig(image("figures/ch5_sign_tables.svg", width: 72%), caption: [抽象符号运算的运算表。])
 
 变量声明建模如下（回忆新声明的局部变量未初始化，因此可以具有任意值）：
 
@@ -110,7 +110,7 @@ if (input) {
 
 它的 CFG 如下，节点为 ${v_1, ..., v_8}$：
 
-#fig(image("figures/ch5_cfg_example.png", width: 42%), caption: [示例程序的控制流图。])
+#fig(image("figures/ch5_cfg_example.svg", width: 42%), caption: [示例程序的控制流图。])
 
 #ex(5.6)[为该示例程序生成方程组，然后用第 4.4 节的不动点算法求解方程。（注意最小上界运算正是对 $v_8$ 处信息合并建模所需要的！）]
 
@@ -358,7 +358,7 @@ $ "State" = (cal(P)({x, y, z}), subset.eq) $
 
 相应的 CFG 如下：
 
-#fig(image("figures/ch5_cfg_live.png", width: 80%), caption: [活跃变量分析的示例控制流图。])
+#fig(image("figures/ch5_cfg_live.svg", width: 80%), caption: [活跃变量分析的示例控制流图。])
 
 对每个 CFG 节点 $v$，我们引入约束变量 $⟦v⟧$，表示在该节点*之前*的程序点活跃的程序变量子集。分析是保守的，因为计算出的集合可能太大。我们使用辅助定义
 
@@ -497,11 +497,11 @@ $ "State" = (cal(P)({a+b, a*b, y>a+b, a+1}), ⊇) $
 
 它看起来如下：
 
-#fig(image("figures/ch5_lattice_avail.png", width: 68%), caption: [可用表达式分析的状态格（按 ⊇ 排序）。])
+#fig(image("figures/ch5_lattice_avail.svg", width: 68%), caption: [可用表达式分析的状态格（按 ⊇ 排序）。])
 
 我们格的顶元素是 $emptyset$，对应于“没有表达式已知可用”这一平凡信息。上述程序的 CFG 如下：
 
-#fig(image("figures/ch5_cfg_avail.png", width: 26%), caption: [可用表达式分析的示例程序控制流图。])
+#fig(image("figures/ch5_cfg_avail.svg", width: 26%), caption: [可用表达式分析的示例程序控制流图。])
 
 与数据流分析中通常一样，对每个 CFG 节点 $v$，我们引入取值范围为 $"State"$ 的约束变量 $⟦v⟧$。我们的意图是它包含保证在该节点之后的程序点总是可用的表达式子集。例如，表达式 `a+b` 在循环的条件处可用，但在循环内最后的赋值处不可用。我们的分析是保守的，意思是计算出的集合可能太小，但绝不会太大。
 
@@ -666,7 +666,7 @@ $ ⟦v⟧ = "JOIN"(v) $
 
 这个分析可用于构造*定值-使用图*（def-use graph），它像 CFG，但边从定值（即赋值）指向可能的使用。下面是示例程序的定值-使用图：
 
-#fig(image("figures/ch5_defuse.png", width: 46%), caption: [示例程序的定值–使用图。])
+#fig(image("figures/ch5_defuse.svg", width: 46%), caption: [示例程序的定值–使用图。])
 
 定值-使用图是对程序的进一步抽象，也是死代码消除和代码移动等广泛使用的优化的基础。
 

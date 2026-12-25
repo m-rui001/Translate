@@ -37,7 +37,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/SnowMapSmallest_web.png", width: 72%))
+  #align(center, image("../figures/ch05/SnowMapSmallest_web.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.1　John Snow 的霍乱病例地图：每栋房屋处的小条形图显示了确诊病例的聚类情况。]]
 ]
@@ -85,7 +85,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/ClusteringA.png", width: 72%))
+  #align(center, image("../figures/ch05/ClusteringA.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.4　我们按照聚类算法所采取的步骤来分解其中的各种选择：从一个“观测 × 特征”的矩形数据表 $X$ 出发，我们选定一种观测与观测之间的距离度量并计算距离矩阵，这里用三角形示意。这些距离被用来构建聚类。左侧示意的是凝聚式方法，它们构建层次聚类树；右侧示意的是划分式方法，它们把数据分割成若干子集。这两类方法都需要做出一个选择：聚类的数目 $k$。对于 $k$-均值这类划分式方法，这个选择必须在开始时就确定；而对于层次聚类，则可以推迟到分析的最后再决定。]]
 ]
@@ -119,7 +119,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/FourDistances_a.png", width: 72%))
+  #align(center, image("../figures/ch05/FourDistances_a.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.5　欧氏距离的等距离等高线图。任一条曲线上的各点到中心点的距离都相同。]]
 ]
@@ -127,7 +127,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/FourDistances_b.png", width: 72%))
+  #align(center, image("../figures/ch05/FourDistances_b.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.6　某种马氏距离的等距离等高线图。]]
 ]
@@ -135,7 +135,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/FourDistances_c.png", width: 72%))
+  #align(center, image("../figures/ch05/FourDistances_c.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.7　曼哈顿距离或 L1 距离的等距离等高线图。]]
 ]
@@ -143,7 +143,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/FourDistances_d.png", width: 72%))
+  #align(center, image("../figures/ch05/FourDistances_d.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.8　最大距离的等距离等高线图。]]
 ]
@@ -223,7 +223,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-Mahalanobis-1.png", width: 62%))
+  #align(center, image("../figures/ch05/fig-Mahalanobis-1.svg", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.9　使用马氏距离（Mahalanobis distance）来衡量一个新数据点（红色）与两个聚类中心之间距离的示例。]]
 ]
@@ -249,7 +249,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/DistanceTriangle.png", height: 13cm))
+  #align(center, image("../figures/ch05/DistanceTriangle.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.10　下三角距离矩阵可以用各种 R 包中的上百个不同函数来计算（#strong[#link("https://cran.r-project.org/web/packages/vegan/")[vegan];]; 中的 #raw("vegdist");、#strong[#link("https://cran.r-project.org/web/packages/cluster/")[cluster];]; 中的 #raw("daisy");、#strong[#link("https://cran.r-project.org/web/packages/gstudio/")[gstudio];]; 中的 #raw("genetic_distance");、#strong[#link("https://cran.r-project.org/web/packages/ape/")[ape];]; 中的 #raw("dist.dna");、#strong[#link("https://cran.r-project.org/web/packages/amap/")[amap];]; 中的 #raw("Dist");、#strong[#link("https://cran.r-project.org/web/packages/ecodist/")[ecodist];]; 中的 #raw("distance");、#strong[#link("https://cran.r-project.org/web/packages/distory/")[distory];]; 中的 #raw("dist.multiPhylo");、#strong[#link("https://cran.r-project.org/web/packages/gdistance/")[gdistance];]; 中的 #raw("shortestPath");，以及 #strong[#link("https://cran.r-project.org/web/packages/ade4/")[ade4];]; 中的 #raw("dudi.dist"); 和 #raw("dist.genet");）。]]
 ]
@@ -372,7 +372,7 @@ as.dist(mutC)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/birds_and_dinosaurs.png", height: 13cm))
+  #align(center, image("../figures/ch05/birds_and_dinosaurs.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.11　计算共表型距离的一个示例（xkcd）。]]
 ]
@@ -412,9 +412,9 @@ CRAN 的各个包中有多种实现可用于计算 Haversine 距离，即在一�
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch05/fig-clust-kmeansastep1-1.png", width: 100%),
-    image("../figures/ch05/fig-clust-kmeansastep1-2.png", width: 100%),
-    image("../figures/ch05/fig-clust-kmeansastep1-3.png", width: 100%)))
+    image("../figures/ch05/fig-clust-kmeansastep1-1.svg", width: 100%),
+    image("../figures/ch05/fig-clust-kmeansastep1-2.svg", width: 100%),
+    image("../figures/ch05/fig-clust-kmeansastep1-3.svg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.12　$k$-均值算法的一次运行示例。(a) 中显示了初始随机选取的中心（黑色圆点）和分组（颜色）。各点根据其到中心的距离被分配到相应的组。在每次迭代（b）和（c）中，组的中心被重新定义，各点被重新分配到聚类中心。]]
 ]
@@ -476,7 +476,7 @@ plotClusters(ce, whichClusters = "workflow", axisLine = -1)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-quiltclust-1-1.png", width: 72%))
+  #align(center, image("../figures/ch05/fig-quiltclust-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.13　不同纳入基因数目和不同簇数 $k$ 下聚类结果（按行）的比较。热图的每一列对应一个细胞，颜色表示簇的分配情况。]]
 ]
@@ -543,7 +543,7 @@ flowPlot(fcsB, plotParameters = colnames(fcsB)[2:3], logy = TRUE)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-ObviousClusters-1.png", width: 52%))
+  #align(center, image("../figures/ch05/fig-ObviousClusters-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.14　在两个维度上呈现出明显聚类的细胞测量数据。]]
 ]
@@ -601,8 +601,8 @@ densityplot(~`CD3all`, fcsBT)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch05/fig-plotTransformations-1.png", height: 6cm),
-    image("../figures/ch05/fig-plotTransformations-2.png", height: 6cm)))
+    image("../figures/ch05/fig-plotTransformations-1.svg", height: 6cm),
+    image("../figures/ch05/fig-plotTransformations-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.15　面板 (a) 显示了 CD3all 变量的直方图：细胞聚集在 0 附近，只有少数较大的值。在 (b) 中可以看到，经过 asinh 变换后，细胞聚集成簇，并分为两组（两种类型）。]]
 ]
@@ -645,7 +645,7 @@ plot(fp)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-flowCD3CD56-1-1.png", width: 52%))
+  #align(center, image("../figures/ch05/fig-flowCD3CD56-1-1.svg", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.16　变换之后，使用 #raw("kmeans"); 对这些细胞进行了聚类。]]
 ]
@@ -662,7 +662,7 @@ contour(fcsBT[, c(40, 19)], add = TRUE)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-groupcontourCD3CD56-1.png", width: 62%))
+  #align(center, image("../figures/ch05/fig-groupcontourCD3CD56-1.svg", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.17　与图 5.16 类似，使用等高线。]]
 ]
@@ -725,8 +725,8 @@ ggplot(mc5df, aes(x=CD3all, y=CD20, col=cluster))+geom_density2d()
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch05/fig-dbscanfcs5-1.png", height: 6cm),
-    image("../figures/ch05/fig-dbscanfcs5-2.png", height: 6cm)))
+    image("../figures/ch05/fig-dbscanfcs5-1.svg", height: 6cm),
+    image("../figures/ch05/fig-dbscanfcs5-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.18　这两幅图展示了使用五个标志物、通过 #raw("dbscan"); 进行聚类的结果。这里我们只展示数据在 CD4-CD8 和 C3all-CD20 平面上的投影。]]
 ]
@@ -805,7 +805,7 @@ dbscan 的基本构件是密度可达这一概念：如果点 $q$ 与点 $p$ 的
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/LinnaeusClass-01.png", width: 72%))
+  #align(center, image("../figures/ch05/LinnaeusClass-01.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.19　Linnus 分类体系的一个片段，它依据特征相似性对生物进行聚类。]]
 ]
@@ -819,7 +819,7 @@ dbscan 的基本构件是密度可达这一概念：如果点 $q$ 与点 $p$ 的
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/SameTree-01.png", width: 72%))
+  #align(center, image("../figures/ch05/SameTree-01.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.20　#strong[同一个];层次聚类树的三种表示。]]
 ]
@@ -833,7 +833,7 @@ dbscan 的基本构件是密度可达这一概念：如果点 $q$ 与点 $p$ 的
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/ClusterStepChoiceSingle1b.png", height: 13cm))
+  #align(center, image("../figures/ch05/ClusterStepChoiceSingle1b.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.21　在单连接（single linkage）方法中，组 $C_1$ 与 $C_2$ 之间的距离定义为两组中相距最近的两点之间的距离。]]
 ]
@@ -856,7 +856,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/ClusterStepChoiceComplete1b.png", height: 13cm))
+  #align(center, image("../figures/ch05/ClusterStepChoiceComplete1b.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.22　在完全连接法中，组 $C_1$ 与 $C_2$ 之间的距离定义为来自两组的点对之间的最大距离。]]
 ]
@@ -882,7 +882,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/BetweenWithinb.png", height: 13cm))
+  #align(center, image("../figures/ch05/BetweenWithinb.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.23　Ward 法最大化组间平方和（红色边），同时最小化组内平方和（黑色边）。]]
 ]
@@ -909,7 +909,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/CalderHand.png", width: 72%))
+  #align(center, image("../figures/ch05/CalderHand.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.24　层次聚类的输出具有类似于悬挂饰品的性质：各个分支可以绕其悬挂点自由旋转。]]
 ]
@@ -936,9 +936,9 @@ $
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch05/single14heatmap.png", height: 6cm),
-    image("../figures/ch05/average14heatmap.png", height: 6cm),
-    image("../figures/ch05/complete14heatmap.png", height: 6cm)))
+    image("../figures/ch05/single14heatmap.svg", height: 6cm),
+    image("../figures/ch05/average14heatmap.svg", height: 6cm),
+    image("../figures/ch05/complete14heatmap.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.25　采用不同聚合方式绘制的三幅层次聚类图。注意 (a) 中单连锁呈现出的梳状结构。平均连锁 (b) 和完全连锁 (c) 的树仅在内部边长度上有所差异。]]
 ]
@@ -946,7 +946,7 @@ $
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/apeclust14.png", width: 72%))
+  #align(center, image("../figures/ch05/apeclust14.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.26　这棵树可以有很多种不同的画法。这里叶子呈现出的排列顺序是 $( 8 \, 11 \, 9 \, 10 \, 7 \, 5 \, 6 \, 1 \, 4 \, 2 \, 3 )$。]]
 ]
@@ -1044,7 +1044,7 @@ ggplot(simdat, aes(x = x, y = y, col = class)) + geom_point() + coord_fixed()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-simdat-1-1.png", width: 40%))
+  #align(center, image("../figures/ch05/fig-simdat-1-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.27　按类别标签着色的 #raw("simdat"); 数据。这里我们知道标签，因为数据是我们自己生成的——通常情况下我们是不知道标签的。]]
 ]
@@ -1067,7 +1067,7 @@ ggplot(wss, aes(x = k, y = value)) + geom_col()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-WSS-1.png", width: 40%))
+  #align(center, image("../figures/ch05/fig-WSS-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.28　WSS 统计量随 $k$ 变化的条形图表明，最后一次大幅下降出现在 $k = 4$ 之前。这表明对这些数据而言，最佳选择是 $k = 4$。]]
 ]
@@ -1116,7 +1116,7 @@ ggplot(CH, aes(x = k, y = value)) + geom_line() + geom_point() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-CHIndex-1-1.png", width: 72%))
+  #align(center, image("../figures/ch05/fig-CHIndex-1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.29　在 #raw("simdat"); 数据上，针对不同的 $k$ 取值计算的 Calinski-Harabasz 指数，即组间方差与组内方差之比。]]
 ]
@@ -1132,7 +1132,7 @@ ggplot(CH, aes(x = k, y = value)) + geom_line() + geom_point() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/roulette.png", width: 45%))
+  #align(center, image("../figures/ch05/roulette.svg", width: 45%))
 ]
 
 
@@ -1205,7 +1205,7 @@ plot_gap(gss)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-GapStat-1-1.png", height: 13cm))
+  #align(center, image("../figures/ch05/fig-GapStat-1-1.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.30　gap 统计量，见问题 5.15。]]
 ]
@@ -1267,7 +1267,7 @@ table(pData(x)[names(cl), "sampleGroup"], cl)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-gapHiiragi-1-1.png", width: 62%))
+  #align(center, image("../figures/ch05/fig-gapHiiragi-1-1.svg", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.31　#strong[#link("https://bioconductor.org/packages/Hiiragi2013/")[Hiiragi2013];]; 数据的 gap 统计量。]]
 ]
@@ -1288,8 +1288,8 @@ table(pData(x)[names(cl), "sampleGroup"], cl)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch05/BootstrapClusterNew.png", width: 100%),
-    image("../figures/ch05/BootstrapCluster2New.png", width: 100%)))
+    image("../figures/ch05/BootstrapClusterNew.svg", width: 100%),
+    image("../figures/ch05/BootstrapCluster2New.svg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.32　来自同一分布 $F$ 的不同样本会导致不同的聚类结果。在 (a) 中，我们看到的是真实的抽样变异性。自助法通过以经验分布函数 $hat(F)_n$ 抽取子样本来模拟这种抽样变异性，如 (b) 所示。]]
 ]
@@ -1367,7 +1367,7 @@ gridExtra::grid.arrange(p1, p2, widths = c(2.4,4.0))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-figClue1-1.png", width: 72%))
+  #align(center, image("../figures/ch05/fig-figClue1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.33　用 E3.25 和 E3.5 样本进行的聚类稳定性分析。左：#raw("B"); 次聚类与一致性结果的簇一致程度的蜂群图；$1$ 表示完全一致，值越低表示一致程度越低。右：一致性聚类的隶属概率。对于 E3.25，概率较为分散，表明各次聚类之间常常不一致；而对于 E3.5，分布呈双峰，只有一个样本归属不明确。]]
 ]
@@ -1403,7 +1403,7 @@ ggplot(twogr, aes(x = x, y = y, colour = seq,fill = seq)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-seqradius-1.png", width: 40%))
+  #align(center, image("../figures/ch05/fig-seqradius-1.svg", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.34　尽管两组的噪声分布方差相同，但两组表观上的半径却差别很大。#raw("seq2"); 中的 $10^5$ 个实例出现错误的机会远多于 #raw("seq1");，后者只有 $10^3$ 个。由此可见，频率在对数据进行聚类时十分重要。]]
 ]
@@ -1467,7 +1467,7 @@ ggplot(dfseqs, aes(x = k, y = diameter)) + geom_point()+geom_smooth()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-diameter-1.png", width: 72%))
+  #align(center, image("../figures/ch05/fig-diameter-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.35　一组序列的直径随序列数目的变化。]]
 ]
@@ -1518,7 +1518,7 @@ vcd::distplot(simseq10K, "poisson")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-seqradiusex-1.png", height: 13cm))
+  #align(center, image("../figures/ch05/fig-seqradiusex-1.svg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.36　#raw("distplot"); 数据的 #raw("simseq10K");。]]
 ]
@@ -1562,7 +1562,7 @@ In chunk 'fig-rerrorprofile1': Warning: Removed 164 rows containing missing valu
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch05/fig-rerrorprofile1-1.png", width: 72%))
+  #align(center, image("../figures/ch05/fig-rerrorprofile1-1.svg", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.37　#raw("plotErrors(ddF)"); 给出的正向转换错误率。该图展示了各类核苷酸转换的频率随质量值变化的情况。]]
 ]
@@ -1751,8 +1751,8 @@ plot(sil, col=c("red","green","blue","purple"), main="Silhouette")
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch05/fig-kmeanspital1-1.png", height: 6cm),
-    image("../figures/ch05/fig-kmeanspital1-2.png", height: 6cm)))
+    image("../figures/ch05/fig-kmeanspital1-1.svg", height: 6cm),
+    image("../figures/ch05/fig-kmeanspital1-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.38　非凸形状聚类的示例。在 (a) 中，我们展示了使用 $k = 2$ 的 $k$ 均值聚类的结果。在 (b) 中，是 #raw("dbscan"); 的输出。颜色表示算法在相应设置下找到的三个聚类。]]
 ]
@@ -1812,8 +1812,8 @@ plotQualityProfile(fnRs[1:2]) + ggtitle("Reverse")
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch05/fig-profile-1-1.png", height: 6cm),
-    image("../figures/ch05/fig-profile-1-2.png", height: 6cm)))
+    image("../figures/ch05/fig-profile-1-1.svg", height: 6cm),
+    image("../figures/ch05/fig-profile-1-2.svg", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 5.39　质量分数。线条表示按位置的汇总统计量：绿色为均值，橙色为中位数，橙色虚线为第 25 和第 75 分位数。]]
 ]

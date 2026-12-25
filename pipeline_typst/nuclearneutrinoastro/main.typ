@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《核与中微子天体物理学中的现代问题》
 // 原作者：Arak M. Mathai, Hans J. Haubold
 // 原书：Modern Problems in Nuclear and Neutrino Astrophysics, 2nd ed., Springer 2026, CC BY 4.0
@@ -41,11 +42,11 @@
     ]
   ]
 }
-#show heading.where(level: 2): it => block(above: 1.25em, below: 0.6em)[
+#show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 13pt, weight: "bold", fill: c-accent, it.body)
 ]
-#show heading.where(level: 3): it => block(above: 1.0em, below: 0.45em)[
+#show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 11.3pt, weight: "bold", fill: rgb("#233d5c"), it.body)
 ]

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
@@ -12,8 +13,8 @@
   zhsub: "基于 R 的应用",
   orig: "Spatial Data Science: With Applications in R",
   tags: "空间数据 · R · 地理信息 · 空间统计",
-  authors: "Edzer Pebesma　Roger Bivand　著",
-  authors_orig: "Routledge · 2023",
+  authors: "埃德泽·佩贝斯马　罗杰·比万德　著",
+  authors_orig: "Edzer Pebesma · Roger Bivand · Routledge · 2023",
   pub: "Routledge　·　2023",
   foot: "中文全译本",
 ))

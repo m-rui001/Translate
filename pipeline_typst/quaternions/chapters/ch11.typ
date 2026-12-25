@@ -33,7 +33,7 @@ $ op("trd")(alpha) in 2bb(Z) 。$
 
 *证明.* 由习题 11.1，格 $O$ 是一个序。
 
-设 $O' s u p s e t n e q bb(Z) chevron.l i, j chevron.r$，并令
+设 $O' supset n e q bb(Z) chevron.l i, j chevron.r$，并令
 $ alpha = t + x i + y j + z k in O' $
 其中 $t,x,y,z in bb(Q)$。则
 $ op("trd")(alpha) = 2t in bb(Z) ，$
@@ -48,7 +48,7 @@ $ O[1/2] = bb(Z) chevron.l i, j chevron.r[1/2] ，$
 对于每个奇素数 $p$，都有
 $ O_(p) = bb(Z) chevron.l i, j chevron.r_(p) ，$
 而
-$ O_(2) s u p s e t n e q bb(Z) chevron.l i, j chevron.r_(2) 。$
+$ O_(2) supset n e q bb(Z) chevron.l i, j chevron.r_(2) 。$
 
 == 11.2　▷赫尔维茨单位
 
@@ -144,11 +144,11 @@ $2T = O^times$；
 子群
 $Q_8 n o r m a l 2T$
 是正规子群（因为它是特征子群，由 $O$ 中所有阶整除 $4$ 的元素组成），因此可以写成
-$2T = Q_8 s e m i d i r e c t product chevron.l omega chevron.r$，
+$2T = Q_8 s e divides i r e c t product chevron.l omega chevron.r$，
 其中
 $chevron.l omega chevron.r tilde.eq bb(Z)/3bb(Z)$
 通过共轭作用于 $Q_8$，循环地旋转元素 $i,j,k$。最后，群 $2T$ 有如下表示（习题 11.6）：
-#eqn("11.2.8")[$2T tilde.eq chevron.l r, s, t mid r^2 = s^3 = t^3 = r s t = -1 chevron.r$]
+#eqn("11.2.8")[$2T tilde.eq chevron.l r, s, t divides r^2 = s^3 = t^3 = r s t = -1 chevron.r$]
 其中
 $ r = i ，$
 $ s = omega = (-1 + i + j + k)/2 ，$
@@ -269,7 +269,7 @@ $I mod p subset O/p O$，满足
 $dim_(bb(F)_p)(I mod p) = 2$。令
 $ I = { alpha in O : alpha mod p in I mod p } $
 为映射 $O arrow.r O/p O$ 下 $I mod p$ 的原像。于是
-$p O s u b s e t n e q I s u b s e t n e q O$。因此 $I subset O$ 是一个右理想，并且 $I ne O$。但由命题 11.3.4，$I = beta O$ 是右主理想。
+$p O subset.neq I subset.neq O$。因此 $I subset O$ 是一个右理想，并且 $I ne O$。但由命题 11.3.4，$I = beta O$ 是右主理想。
 
 我们断言 $nrd(beta) = p$。由于 $p in I$，存在 $mu in O$ 使得
 $p = beta mu$，从而
@@ -312,7 +312,7 @@ $nrd(alpha)=p$。由 $pi in I=alpha O$，得到 $pi=alpha beta$，其中 $beta i
 $nrd(pi)=nrd(alpha)=p$。□
 
 #defn("11.4.7")[元素 $alpha in O$ 称为本原的，如果对于所有 $n in ZZ_(ge 2)$，都有
-$alpha n o t i n n O$。]
+$alpha in.not n O$。]
 
 #thm("11.4.8", title: [康威–史密斯])[设 $alpha in O$ 是本原元素，并令 $a=nrd(alpha)$。将
 $a = p_1 p_2 dots p_r$ 分解为素数之积。则存在
@@ -415,7 +415,7 @@ $
 群 $2O$ 有如下 Coxeter 表示：
 
 $
-2O tilde.eq l a n g l e r, s, t mid r^2 = s^3 = t^4 = r s t = -1 r a n g l e
+2O tilde.eq chevron.l r, s, t divides r^2 = s^3 = t^4 = r s t = -1 chevron.r
 $
 
 （其中 $-1$ 是中心元素，且 $(-1)^2 = 1$）。也可记作 $2O tilde.eq S_4$。
@@ -446,7 +446,7 @@ $
 的共轭与幂给出；该元素绕一个面旋转。群 $2I$ 可表示为
 
 $
-2I tilde.eq l a n g l e r, s, t mid r^2 = s^3 = t^5 = r s t = -1 r a n g l e,
+2I tilde.eq chevron.l r, s, t divides r^2 = s^3 = t^5 = r s t = -1 chevron.r,
 $
 
 并且有 $2I tilde.eq A_5 tilde.eq op("SL")_2(bb(F)_5)$。现在令 $F = bb(Q)(sqrt(5))$ 且 $R = bb(Z)[tau]$，由 $2I$ 生成的 $R$-代数是极大序
@@ -510,11 +510,11 @@ $
 $
 omega^3 = j^2 = -1, quad j omega = omega^(-1)j;
 $
-换言之，$cal(O)^times tilde.eq C_3 r t i m e s C_4$，即阶为 $3$ 的循环群 $C_3$ 与阶为 $4$ 的循环群 $C_4$ 的半直积，其中 $C_4$ 的生成元通过取逆作用于 $C_3$。由于 $i^2 = -1$ 是中心元素，我们也有正合列
+换言之，$cal(O)^times tilde.eq C_3 r times C_4$，即阶为 $3$ 的循环群 $C_3$ 与阶为 $4$ 的循环群 $C_4$ 的半直积，其中 $C_4$ 的生成元通过取逆作用于 $C_3$。由于 $i^2 = -1$ 是中心元素，我们也有正合列
 $
 1 arrow.r C_6 arrow.r cal(O)^times arrow.r C_2 arrow.r 1,
 $
-其中 $C_6 cong l a n g l e omega r a n g l e$，而 $C_2 cong l a n g l e j r a n g l e/{plus.minus 1}$。这个群也称为阶为 $12$ 的二元二面体群或二循环群，记作 $2D_6$。
+其中 $C_6 cong chevron.l omega chevron.r$，而 $C_2 cong chevron.l j chevron.r/{plus.minus 1}$。这个群也称为阶为 $12$ 的二元二面体群或二循环群，记作 $2D_6$。
 
 *11.5.13.* 最后，假设 $cal(O)^times/{plus.minus 1}$ 是例外群。这些群都包含一个二面体群，因此 11.5.11 中的论证仍适用：我们看到的唯一新群是由赫尔维茨单位得到的（半）四面体群（第11.2节）。这里还有另一种证明：$S_4$ 含有一个 $4$ 阶元素，而 $A_5$ 含有一个 $5$ 阶元素；它们在 $cal(O)^times$ 中分别提升为 $8$ 阶、$10$ 阶元素，这是不可能的。
 
@@ -617,6 +617,6 @@ $pi = mat(1,0;a,p), quad a=0,1,dots,p-1$。
 
 #exer("11.14")[在本题中，我们考虑一个计算问题，适合具有一定数论算法背景的读者（参见 Cohen [Coh93]）。
 
-(a) 证明可以在关于 $log p$ 的概率多项式时间内找到 $x,y,z in bb(Z)$，使得 $x^2+y^2+z^2=pm$，其中 $p n o t i n m$。
+(a) 证明可以在关于 $log p$ 的概率多项式时间内找到 $x,y,z in bb(Z)$，使得 $x^2+y^2+z^2=pm$，其中 $p in.not m$。
 
 (b) 描述将右欧几里得算法应用于 $alpha=xi+y j+z k$ 和 $p$，从而得到满足 $nrd(pi)=p$ 的 $pi in cal(O)$ 的过程。仿照引理 11.2.9 进行调整，找到满足 $x^2+y^2+z^2=p$ 的整数解 $x,y,z in bb(Z)$。估计该算法的运行时间。]

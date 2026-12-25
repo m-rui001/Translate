@@ -14,7 +14,7 @@
 #let W = 12
 #let u = W / 657
 #set page(width: W * 1cm, height: 109 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.37pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -25,9 +25,9 @@
 // 化学键线宽（原图约 1.6 px）
 #let bond-stroke = stroke(paint: c-ink, thickness: 0.95pt)
 // 原子标签（R、O、OH 等，约 17 px 字高）
-#let atom-text(body) = text(size: 13pt, fill: c-ink, body)
+#let atom-text(body) = text(size: 5.82pt, fill: c-ink, body)
 // 反应条件文字（约 13 px 字高）
-#let cond-text(body) = text(size: 11pt, fill: c-ink, body)
+#let cond-text(body) = text(size: 4.92pt, fill: c-ink, body)
 
 #canvas({
   // 白色背景，固定画布边界
@@ -56,7 +56,7 @@
   // 箭头上方：催化剂与反应气体
   draw.content(P(296, 44), cond-text[\[Pd\], CO, H#sub[2]O], anchor: "center")
   // 箭头下方：溶剂/表面活性剂
-  draw.content(P(310, 83), cond-text[water, surfactant], anchor: "center")
+  draw.content(P(310, 83), cond-text[水、表面活性剂], anchor: "center")
 
   // =================================================================
   // 右侧：产物  R–CH2–CH2–COOH（羧酸）

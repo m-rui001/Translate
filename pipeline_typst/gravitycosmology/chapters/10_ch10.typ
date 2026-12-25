@@ -156,8 +156,8 @@ $cal(R)_(n, A)$ 称为复制流形，见图 1 左图。在 $Z(1)$ 流形中旋�
 
 对于诱导 $δ L$ 的坐标变换选择，我们也可以遵循 [46] 选择标度变换。
 
-#figimg("2", [计算 (24) 中 $δ log Z(n)$ 的围道。], "figures/ch10_fig2.png", width: 42%)
-#figimg("3", [从复制流形上的 $ζ$（左）到 $frac(ζ - x_1, x_2 - ζ)$（中）再到轨形即正则复平面上的 $z$（右）的坐标变换 (25)。表示轨形的“披萨片”此处按 $n = 6$ 绘制。], "figures/ch10_fig3.png", width: 80%)
+#figimg("2", [计算 (24) 中 $δ log Z(n)$ 的围道。], "figures/ch10_fig2.svg", width: 42%)
+#figimg("3", [从复制流形上的 $ζ$（左）到 $frac(ζ - x_1, x_2 - ζ)$（中）再到轨形即正则复平面上的 $z$（右）的坐标变换 (25)。表示轨形的“披萨片”此处按 $n = 6$ 绘制。], "figures/ch10_fig3.svg", width: 80%)
 
 ==== 1.2.2　复制的靶空间
 
@@ -202,7 +202,7 @@ $cal(R)_(n, A)$ 称为复制流形，见图 1 左图。在 $Z(1)$ 流形中旋�
 
 公式 (33) 可直接应用于图 4 所示 $z$ 柱面上的区间情形。
 
-#figimg("4", [左：柱面 $φ = Σ$ 上区间 $z_1 = bar(z)_1 = u$、$z_2 = bar(z)_2 = v$ 的有限尺寸公式 $S_A = (c/3) log((Σ/π) sin(π(v - u)\/Σ))$ 由 (33) 取 $f(z) = exp(2 π i z \/ Σ)$ 得到，它把平面的 $f$ 坐标与紧致 $φ = upright("Re") z$ 的 $z$ 柱面坐标联系起来。右：柱面 $τ = β$ 上同区间的有限温度公式 $S_A = (c/3) log((β/π) sinh(π(v - u)\/β))$ 由 (33) 取 $f(z) = exp(2 π z \/ β)$ 得到，它把平面的 $f$ 坐标与紧致 $τ = upright("Im") z$ 的 $z$ 柱面坐标联系起来。], "figures/ch10_fig4.png", width: 84%)
+#figimg("4", [左：柱面 $φ = Σ$ 上区间 $z_1 = bar(z)_1 = u$、$z_2 = bar(z)_2 = v$ 的有限尺寸公式 $S_A = (c/3) log((Σ/π) sin(π(v - u)\/Σ))$ 由 (33) 取 $f(z) = exp(2 π i z \/ Σ)$ 得到，它把平面的 $f$ 坐标与紧致 $φ = upright("Re") z$ 的 $z$ 柱面坐标联系起来。右：柱面 $τ = β$ 上同区间的有限温度公式 $S_A = (c/3) log((β/π) sinh(π(v - u)\/β))$ 由 (33) 取 $f(z) = exp(2 π z \/ β)$ 得到，它把平面的 $f$ 坐标与紧致 $τ = upright("Im") z$ 的 $z$ 柱面坐标联系起来。], "figures/ch10_fig4.svg", width: 84%)
 
 === 1.3　与热熵的关系
 
@@ -230,7 +230,7 @@ $cal(R)_(n, A)$ 称为复制流形，见图 1 左图。在 $Z(1)$ 流形中旋�
 
 #figcetz("5", [制备态，其中区域 $A$ 为红色，补区域 $overline(A)$ 为绿色，在 $ζ$、$w$ 与 $z$ 几何之间的共形映射下分别如 a、b、c 所示。], cetz-fig10-5(), width: 88%)
 
-#figimg("6", [图 5 中态在 $ζ$、$w$ 与 $z$ 几何之间共形映射下的约化密度矩阵 $ρ_A$，分别如 a、b、c 所示。括号中为读出矩阵元 $(ρ_A)_(φ φ') = chevron.l φ | ρ_A | φ' chevron.r$ 的场构型。], "figures/ch10_fig6.png", width: 86%)
+#figimg("6", [图 5 中态在 $ζ$、$w$ 与 $z$ 几何之间共形映射下的约化密度矩阵 $ρ_A$，分别如 a、b、c 所示。括号中为读出矩阵元 $(ρ_A)_(φ φ') = chevron.l φ | ρ_A | φ' chevron.r$ 的场构型。], "figures/ch10_fig6.svg", width: 86%)
 
 在柱面图像中，$S_A$ 现在等于宽 $β$ 条带的热熵 $S_"thermal"$，由热力学公式 $S_"thermal" = β E + log Z(β)$（用能量与自由能表示）或
 
@@ -254,7 +254,7 @@ $L_z$ 是图 5c 柱面的完整（发散）长度 $A$，由 $β\/π log(L\/ε)$ 
 
 这来自 $Z(n) equiv Z(n β) = (π c)/(6 n β) L_z + "const" n β L_z$ 中平凡的 $n$ 依赖。柱面上热复制技巧的平凡性，结合 $S_A$ 共形不变的论证，表明区间纠缠 $S_A$ 的复制推导（特别是 $n$ 的解析延拓问题）以及其全息解释（第 2.2 节）应是良定义的。
 
-#figimg("7", [$Z(1)$ 与 $Z(n)$。], "figures/ch10_fig7.png", width: 58%)
+#figimg("7", [$Z(1)$ 与 $Z(n)$。], "figures/ch10_fig7.svg", width: 58%)
 
 环面图像中的复制流形确实在原点 $ε arrow.r 0$ 处有锥奇点，锥超额为 $2 π (n - 1)$。区域 $A$ 的长度可通过标度变换 $x^μ arrow.r x'^μ = (1 - 2 δ ε) x^μ$ 变化，从而式 (22) 中的 $Z(n)$ 必须满足
 
@@ -337,7 +337,7 @@ $L_z$ 是图 5c 柱面的完整（发散）长度 $A$，由 $β\/π log(L\/ε)$ 
 
 #figcetz("8", [a Minkowski 时空、b 扩展 Schwarzschild 黑洞、c 扩展 AdS-Schwarzschild 或 BTZ 黑洞的 Penrose 图，由 $(t, x)$ 坐标全范围覆盖。黑洞情形中 $(t, x)$ 是 Kruskal 坐标。叠加的是 TFD 态的 Euclidean 制备，它提供 Hartle-Hawking 态。该态随后可在 Lorentz 时间中进一步演化。对分别处于 Rindler 楔、（单侧）Schwarzschild 几何与（单侧）BTZ 几何（均以浅蓝标记）中的观测者，态呈现热性。覆盖这些区域的（Lorentz）时间坐标 $t_S$ 被 Wick 旋转 $t_S = i τ$ 为热场双态构造的周期坐标 $τ$。], cetz-fig10-8(), width: 88%)
 
-#figimg("9", [区域 $A$ 以红色表示，其纠缠 $S_A$ 由 (62) 给出。], "figures/ch10_fig9.png", width: 44%)
+#figimg("9", [区域 $A$ 以红色表示，其纠缠 $S_A$ 由 (62) 给出。], "figures/ch10_fig9.svg", width: 44%)
 
 *Eq. (33) 的一个应用*
 
@@ -448,7 +448,7 @@ $Z_"CFT"(n)$ 的若干化身（整数 $n > 1$）在上一章讨论过：作为�
 
 这就是空间区域 $A$ 全息纠缠的 Ryu-Takayanagi（RT）公式。它还包含一个同调条件，已在 [39] 中关于 LM 推导讨论过。
 
-#figimg("10", [a 体复制流形 $M_n$（此处按 $n = 4$ 绘制），它在共形边界 $partial M_n$ 上约化为图 7b 的柱面复制流形（抑制 CFT 类空方向），对应 (40) 的密度矩阵 $ρ_A = exp(-β H_τ)$。边界中不可缩圆在体中 $Σ$ 处变为可缩。b 更一般非 U(1) 对称情形 $ρ_A = P exp(∫_0^β d τ H(τ))$ 的体复制流形 $M_n$。], "figures/ch10_fig10.png", width: 82%)
+#figimg("10", [a 体复制流形 $M_n$（此处按 $n = 4$ 绘制），它在共形边界 $partial M_n$ 上约化为图 7b 的柱面复制流形（抑制 CFT 类空方向），对应 (40) 的密度矩阵 $ρ_A = exp(-β H_τ)$。边界中不可缩圆在体中 $Σ$ 处变为可缩。b 更一般非 U(1) 对称情形 $ρ_A = P exp(∫_0^β d τ H(τ))$ 的体复制流形 $M_n$。], "figures/ch10_fig10.svg", width: 82%)
 
 对一般含时态，面积应按 HRT 公式 [47] 取极值。该协变处方的推导在 [28] 中给出。涉及 Wald 熵 [48,75] 的高阶导数引力推广在 [29] 中导出。
 
@@ -519,12 +519,12 @@ BTZ 弦时空 (82) 只是三维 AdS 的另一种（即双曲）切片。到 Poin
 
 对图 15 中每个 Euclidean 体图像，图 16 给出相应 Lorentz 图像。在 Lorentz 号差中，Poincaré 坐标 $(Z, t, x)$ 覆盖 AdS-Poincaré 视界内的 AdS 区域。该视界在图 6a Minkowski 时空 Penrose 图的类空边界处与 AdS 边界相交，BTZ 弦坐标描述每个 Rindler 楔的体对偶。
 
-#figimg("13", [a 图 7a 的热 CFT 配分函数通过 AdS/CFT 等于 AdS 引力黑弦解的热配分函数 $Z_"grav"(β)$，由相应实心柱面表示。b 实心柱面的 $(r, τ)$ 切片画成雪茄，U(1) 不动点在 $r = r_+$，或 Poincaré 圆盘 $d s^2 = 4 d w d bar(w) \/ (1 - w bar(w))^2$，$w = (r - r_+)\/(r + r_+) exp(i r_+ τ)$。], "figures/ch10_fig13.png", width: 84%)
+#figimg("13", [a 图 7a 的热 CFT 配分函数通过 AdS/CFT 等于 AdS 引力黑弦解的热配分函数 $Z_"grav"(β)$，由相应实心柱面表示。b 实心柱面的 $(r, τ)$ 切片画成雪茄，U(1) 不动点在 $r = r_+$，或 Poincaré 圆盘 $d s^2 = 4 d w d bar(w) \/ (1 - w bar(w))^2$，$w = (r - r_+)\/(r + r_+) exp(i r_+ τ)$。], "figures/ch10_fig13.svg", width: 84%)
 
-#figimg("14", [双曲坐标中 $"AdS"_3$ 的 Poincaré 圆盘等时切片，显示常数 $r$ 线（实）与常数 $x_z$ 线（虚线）。BTZ 弦度规 (82) 覆盖圆盘的一半。], "figures/ch10_fig14.png", width: 46%)
+#figimg("14", [双曲坐标中 $"AdS"_3$ 的 Poincaré 圆盘等时切片，显示常数 $r$ 线（实）与常数 $x_z$ 线（虚线）。BTZ 弦度规 (82) 覆盖圆盘的一半。], "figures/ch10_fig14.svg", width: 46%)
 
-#figimg("15", [图 5 中二维 CFT 设置在 Euclidean 号差中的 AdS（a 与 b）与 BTZ 弦对偶（c）。它们通过边界共形映射或体坐标变换相联系。CFT 区域 $A$ 为红色，补区域 $overline(A)$ 为绿色，RT 曲面 $r = r_+$ 为蓝色。], "figures/ch10_fig15.png", width: 86%)
-#figimg("16", [图 5 中二维 CFT 设置在 Lorentz 号差中的 AdS（a 与 b）与 BTZ 弦对偶（c）。AdS-Poincaré 坐标 $(t, x)$ 覆盖 Poincaré 视界内柱面区域。$A$（红）的纠缠楔（浅蓝阴影）映射到 BTZ 弦几何的视界外区域。最右图中为展示方便紧致化了空间坐标，因为这样最清楚显示 U(1) 情形中 RT 处方背后 Bekenstein-Hawking 熵灵感变得明确。不过此图中坐标 $x_z$ 仍应视为从 $-oo$ 到 $oo$，无限多次覆盖柱面，因此图 c 中视界面积仍然发散。], "figures/ch10_fig16.png", width: 86%)
+#figimg("15", [图 5 中二维 CFT 设置在 Euclidean 号差中的 AdS（a 与 b）与 BTZ 弦对偶（c）。它们通过边界共形映射或体坐标变换相联系。CFT 区域 $A$ 为红色，补区域 $overline(A)$ 为绿色，RT 曲面 $r = r_+$ 为蓝色。], "figures/ch10_fig15.svg", width: 86%)
+#figimg("16", [图 5 中二维 CFT 设置在 Lorentz 号差中的 AdS（a 与 b）与 BTZ 弦对偶（c）。AdS-Poincaré 坐标 $(t, x)$ 覆盖 Poincaré 视界内柱面区域。$A$（红）的纠缠楔（浅蓝阴影）映射到 BTZ 弦几何的视界外区域。最右图中为展示方便紧致化了空间坐标，因为这样最清楚显示 U(1) 情形中 RT 处方背后 Bekenstein-Hawking 熵灵感变得明确。不过此图中坐标 $x_z$ 仍应视为从 $-oo$ 到 $oo$，无限多次覆盖柱面，因此图 c 中视界面积仍然发散。], "figures/ch10_fig16.svg", width: 86%)
 
 === 2.3　由 CFT 纠缠得到引力运动方程
 

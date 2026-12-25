@@ -39,12 +39,12 @@
     "异构计算",
     "形式化模型"
   ],
-  "pages": 152,
+  "pages": 151,
   "cjk_chars": 119859,
   "word_count": 139713,
   "format": "A4 PDF",
   "edition_note": "中文全译本",
   "publication_date": "2026-12-19",
   "compiled_at": "2026-12-19",
-  "pdf": "out/内存一致性与缓存一致性引论（坟头草译）.pdf"
+  "pdf": "out/内存一致性与缓存一致性引论（第二版）（坟头草译）.pdf"
 }

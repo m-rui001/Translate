@@ -29,7 +29,7 @@
 
 首先，我们必须了解治疗“网络”的含义。想象一下，我们从一些随机对照试验$i$中提取了数据，该试验将治疗 A 的效果与另一种情况 B（例如等待名单对照组）的效果进行了比较。我们可以用图形方式说明这种比较：
 
-#fig-block((image("../figures/ch12_ch12-0013_0_graph1_col_sep.png", width: 75%),), [图 12.1　网络元分析：两两比较证据网络图])
+#fig-block((image("../figures/ch12_ch12-0013_0_graph1_col_sep.svg", width: 75%),), [图 12.1　网络元分析：两两比较证据网络图])
 
 这种治疗比较的视觉表示称为#strong[图]。图是用于建模不同对象如何相互关联的结构，并且有一个完整的数学子领域，#strong[图论]，专门讨论这个主题。
 
@@ -37,7 +37,7 @@
 
 现在，假设我们还从另一项研究$j$中获得了数据。该试验也使用了对照条件 B。但是本研究没有使用 A，而是使用了另一种治疗 C。在研究 $j$ 中，治疗 C 也与 B 进行了比较。我们可以将此信息添加到我们的图表中：
 
-#fig-block((image("../figures/ch12_ch12-0017_0_graph2_col_sep.png", width: 75%),), [图 12.2　网络元分析：直接比较证据结构图])
+#fig-block((image("../figures/ch12_ch12-0017_0_graph2_col_sep.svg", width: 75%),), [图 12.2　网络元分析：直接比较证据结构图])
 
 这创建了我们的第一个小型网络。可以清楚地看到，该图现在包含两个效应大小估计：$hat(θ)_(i",A,B")$，A 与 B 之间的比较，以及 $hat(θ)_(j",C,B")$，C 与 B 之间的比较。由于这两种效应大小都是在“真实”试验中直接观察到的，因此我们将此类信息称为“直接证据”。因此，我们用 $hat(θ)^("direct")_("B,A")$ 和 $hat(θ)^("direct")_("B,C")$ 表示这些效应大小。条件 B 在这种表示法中排在第一位，因为我们确定它是我们的#strong[参考]组。我们选择B作为参考条件，因为两项试验都使用它作为对照组。
 
@@ -45,7 +45,7 @@
 
 但是，A 和 C 之间存在间接连接。这种连接之所以存在，是因为 B 作为两个条件之间的联系或#strong[桥梁]：A$→$B$→$C。因此，A和C之间的关系有#strong[间接证据]，可以从网络结构中得出：
 
-#fig-block((image("../figures/ch12_ch12-0021_0_graph3_col_sep.png", width: 75%),), [图 12.3　网络元分析：治疗措施比较关系图])
+#fig-block((image("../figures/ch12_ch12-0021_0_graph3_col_sep.svg", width: 75%),), [图 12.3　网络元分析：治疗措施比较关系图])
 
 使用来自直接观察到的边缘的信息，我们可以计算A和C之间#strong[间接]观察到的比较的效果。我们将这种不可观察的间接效应大小表示为$hat(θ)^("indirect")_("A,C")$。效果估计可以使用以下公式 @dias2018network[第 1 章]#h(0pt):
 
@@ -103,13 +103,13 @@ $ θ_("A,B")^("indirect") = θ_("A,B")^("direct") $ <eq-nw3>
 
 #v(4.0mm)
 
-#fig-block((image("../figures/ch12_ch12-0050_0_graph4_col_sep.png", width: 75%),), [图 12.4　网络元分析：完整证据网络图])
+#fig-block((image("../figures/ch12_ch12-0050_0_graph4_col_sep.svg", width: 75%),), [图 12.4　网络元分析：完整证据网络图])
 
 然而，随着我们网络中处理数量$S$的增加，（直接和间接）成对比较$C$的数量我们必须估计猛增：
 
 #v(4.0mm)
 
-#fig-block((image("../figures/ch12_ch12-0053_0_unnamed-chunk-351-1.png", width: 45%),), [图 12.5　统计图形])
+#fig-block((image("../figures/ch12_ch12-0053_0_unnamed-chunk-351-1.svg", width: 45%),), [图 12.5　统计图形])
 
 #v(4.0mm)
 
@@ -291,7 +291,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 #r-code("# Replace with full name (see treat1.long and treat2.long)\nlong.labels <- c(\"Care As Usual\", \"Group\", \n                 \"Guided Self-Help\", \n                 \"Individual\", \"Telephone\", \n                 \"Unguided Self-Help\", \n                 \"Waitlist\")\n\nnetgraph(m.netmeta, \n         labels = long.labels)")
 
-#fig-block((image("../figures/ch12_ch12-0146_0_unnamed-chunk-363-1.png", width: 55%),), [图 12.6　R 输出图形])
+#fig-block((image("../figures/ch12_ch12-0146_0_unnamed-chunk-363-1.svg", width: 55%),), [图 12.6　R 输出图形])
 
 该网络图传输多种信息。首先，我们看到网络中比较的整体结构。这使我们能够更好地了解原始数据中哪些治疗方法是相互比较的。
 
@@ -322,7 +322,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 #r-code("library(dmetar)\n\nd.evidence <- direct.evidence.plot(m.netmeta)\nplot(d.evidence)")
 
-#fig-block((image("../figures/ch12_ch12-0162_0_unnamed-chunk-367-1.png", width: 75%),), [图 12.7　R 输出图形])
+#fig-block((image("../figures/ch12_ch12-0162_0_unnamed-chunk-367-1.svg", width: 75%),), [图 12.7　R 输出图形])
 
 #v(2.0mm)
 
@@ -372,7 +372,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 #r-code("forest(m.netmeta, \n       reference.group = \"cau\",\n       sortvar = TE,\n       xlim = c(-1.3, 0.5),\n       smlab = paste(\"Therapy Formats vs. Care As Usual \\n\",\n                     \"(Depressive Symptoms)\"),\n       drop.reference.group = TRUE,\n       label.left = \"Favors Intervention\",\n       label.right = \"Favors Care As Usual\",\n       labels = long.labels)")
 
-#fig-block((image("../figures/ch12_ch12-0185_0_unnamed-chunk-373-1.png", width: 80%),), [图 12.8　森林图])
+#fig-block((image("../figures/ch12_ch12-0185_0_unnamed-chunk-373-1.svg", width: 80%),), [图 12.8　森林图])
 
 #v(4.0mm)
 
@@ -390,7 +390,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 #r-code("netheat(m.netmeta)")
 
-#fig-block((image("../figures/ch12_ch12-0193_0_heat_fixed_col_sep.png", width: 60%),), [图 12.9　固定效应模型下各治疗排序概率热图])
+#fig-block((image("../figures/ch12_ch12-0193_0_heat_fixed_col_sep.svg", width: 60%),), [图 12.9　固定效应模型下各治疗排序概率热图])
 
 该函数生成二次热图，其中行中的每个设计与其他设计（列中）进行比较。重要的是，行和列表示特定的#strong[设计]，而不是我们网络中的个体治疗#strong[比较]。因此，该图还具有我们多组研究中使用的设计的行和列，该研究比较了引导自助、个体治疗和等待名单。净热图有两个重要特征@schwarzer2015meta[第 8 章]#h(0pt)：
 
@@ -403,7 +403,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 #r-code("netheat(m.netmeta, random = TRUE)")
 
-#fig-block((image("../figures/ch12_ch12-0200_0_heat_random_col_sep.png", width: 60%),), [图 12.10　随机效应模型下各治疗排序概率热图])
+#fig-block((image("../figures/ch12_ch12-0200_0_heat_random_col_sep.svg", width: 60%),), [图 12.10　随机效应模型下各治疗排序概率热图])
 
 我们发现这会大大减少我们网络中的不一致性。现在没有带有深红色背景的字段，这表明一旦使用随机效应模型，我们模型的整体一致性就会大大提高。
 
@@ -424,7 +424,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 #r-code("netsplit(m.netmeta) %>% forest()")
 
-#fig-block((image("../figures/ch12_ch12-0209_0_unnamed-chunk-379-1.png", width: 79%),), [图 12.11　节点拆分一致性检验森林图])
+#fig-block((image("../figures/ch12_ch12-0209_0_unnamed-chunk-379-1.svg", width: 79%),), [图 12.11　节点拆分一致性检验森林图])
 
 
 ==== 比较调整漏斗图
@@ -448,7 +448,7 @@ $ "d.f." = ( sum^K_(k=1)p_k-1 )- (n-1) $ <eq-nw7>
 
 #r-code("funnel(m.netmeta, \n      order = c(\"wlc\", \"cau\", \"ind\", \"grp\", # from old to new\n                \"tel\", \"ush\", \"gsh\"), \n      pch = c(1:4, 5, 6, 8, 15:19, 21:24), \n      col = c(\"blue\", \"red\", \"purple\", \"forestgreen\", \"grey\", \n              \"green\", \"black\", \"brown\", \"orange\", \"pink\", \n              \"khaki\", \"plum\", \"aquamarine\", \"sandybrown\", \n              \"coral\", \"gold4\"), \n      linreg = TRUE)")
 
-#fig-block((image("../figures/ch12_ch12-0222_0_unnamed-chunk-381-1.png", width: 78%),), [图 12.12　漏斗图])
+#fig-block((image("../figures/ch12_ch12-0222_0_unnamed-chunk-381-1.svg", width: 78%),), [图 12.12　漏斗图])
 
 如果我们的假设成立，我们可以预期小样本（因此标准误差较高）的研究在图中的零线周围不对称分布。这是因为将一种新疗法与旧疗法进行比较但发现新疗法并不更好的小型研究不太可能发表。因此，它们在漏斗的一侧系统性地缺失。
 
@@ -501,7 +501,7 @@ $ P(bold(θ) | bold(Y) ) ∝ P( bold(Y) | bold(θ) )× P( bold(θ)) $ <eq-bayes>
 
 这是我们之前描述的三个分布的可视化，以及它们在具体示例中的外观：
 
-#fig-block((image("../figures/ch12_ch12-0247_0_prior_col_sep.png", width: 93%),), [图 12.13　网络元分析参数的先验分布图])
+#fig-block((image("../figures/ch12_ch12-0247_0_prior_col_sep.svg", width: 93%),), [图 12.13　网络元分析参数的先验分布图])
 
 贝叶斯方法的另一个优点是参数不必遵循钟形曲线分布，就像我们可视化中的分布一样。还可以对其他类型（更复杂）的分布进行建模。然而，贝叶斯推理的缺点是，从我们收集的数据生成（联合）分布的计算成本可能非常高。特殊的#strong[马尔可夫链蒙特卡罗]模拟程序，例如#strong[吉布斯采样算法]，已被开发用于生成后验分布。马尔可夫链蒙特卡罗也用在#strong[gemtc]包中来运行我们的贝叶斯网络元分析模型@van2012automating#h(0pt)。
 
@@ -620,7 +620,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #r-code("plot(network, \n     use.description = TRUE) # Use full treatment names")
 
-#fig-block((image("../figures/ch12_ch12-0303_0_unnamed-chunk-393-1.png", width: 55%),), [图 12.14　证据网络图])
+#fig-block((image("../figures/ch12_ch12-0303_0_unnamed-chunk-393-1.svg", width: 55%),), [图 12.14　证据网络图])
 
 #v(2.0mm)
 
@@ -632,7 +632,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #r-code("library(igraph)\nset.seed(12345) # set seed for reproducibility\n\nplot(network, \n     use.description = TRUE,            # Use full treatment names\n     vertex.color = \"white\",            # node color\n     vertex.label.color = \"gray10\",     # treatment label color\n     vertex.shape = \"sphere\",           # shape of the node\n     vertex.label.family = \"Helvetica\", # label font\n     vertex.size = 20,                  # size of the node\n     vertex.label.dist = 2,             # distance label-node center\n     vertex.label.cex = 1.5,            # node label size\n     edge.curved = 0.2,                 # edge curvature\n     layout = layout.fruchterman.reingold)")
 
-#fig-block((image("../figures/ch12_ch12-0309_0_unnamed-chunk-395-1.png", width: 55%),), [图 12.15　证据网络图])
+#fig-block((image("../figures/ch12_ch12-0309_0_unnamed-chunk-395-1.svg", width: 55%),), [图 12.15　证据网络图])
 
 
 ==== 模型编译
@@ -674,7 +674,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #r-code("plot(mcmc1)\nplot(mcmc2)")
 
-#fig-block((image("../figures/ch12_ch12-0329_0_unnamed-chunk-399-1.png", width: 100%), image("../figures/ch12_ch12-0329_1_unnamed-chunk-399-2.png", width: 100%),), [图 12.16　MCMC 后验密度图], cols: 2)
+#fig-block((image("../figures/ch12_ch12-0329_0_unnamed-chunk-399-1.svg", width: 100%), image("../figures/ch12_ch12-0329_1_unnamed-chunk-399-2.svg", width: 100%),), [图 12.16　MCMC 后验密度图], cols: 2)
 
 当比较 `mcmc1` 中较早和较晚的迭代时，我们发现时间序列的整体趋势存在轻微的不连续性。当从图的前半部分移动到后半部分时，四个不同链（四条线）的估计在其过程中略有不同。另一方面，在 `mcmc2` 图中，我们看到更快速的上下变化，但没有真正的长期趋势。这首先表明`mcmc2`中的设置更合适#footnote[为了可靠，估计参数的马尔可夫链在模拟过程中应该达到#strong[平稳性]，这意味着所有线随机分散在一个共同的、稳定的平均值周围。当达到这一点时，迹线图中的链通常类似于“肥毛毛毛虫”@lunn2012bugs[第 4.4.1 章]#h(0pt).]。
 
@@ -682,7 +682,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch12_ch12-0333_0_unnamed-chunk-400-1.png", width: 100%), image("../figures/ch12_ch12-0333_1_unnamed-chunk-400-2.png", width: 100%),), [图 12.17　MCMC 后验密度图], cols: 2)
+#fig-block((image("../figures/ch12_ch12-0333_0_unnamed-chunk-400-1.svg", width: 100%), image("../figures/ch12_ch12-0333_1_unnamed-chunk-400-2.svg", width: 100%),), [图 12.17　MCMC 后验密度图], cols: 2)
 
 评估收敛性的另一个非常有用的方法是#strong[盖尔曼-鲁宾图]。该图显示了所谓的#strong[潜在规模减少因子] (PSRF)，它将每个链内的变化与链之间的变化进行比较，以及两者如何随着时间的推移而发展。在收敛的情况下，PRSF应该随着迭代次数的增加而逐渐缩小到0，并且最终至少应该低于1.05。
 
@@ -692,7 +692,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #r-code("gelman.plot(mcmc1)\ngelman.plot(mcmc2)")
 
-#fig-block((image("../figures/ch12_ch12-0338_0_unnamed-chunk-402-1.png", width: 100%), image("../figures/ch12_ch12-0338_1_unnamed-chunk-402-2.png", width: 100%),), [图 12.18　Gelman–Rubin 收敛诊断图], cols: 2)
+#fig-block((image("../figures/ch12_ch12-0338_0_unnamed-chunk-402-1.svg", width: 100%), image("../figures/ch12_ch12-0338_1_unnamed-chunk-402-2.svg", width: 100%),), [图 12.18　Gelman–Rubin 收敛诊断图], cols: 2)
 
 我们还可以使用以下代码直接访问模型的 #strong[总体] PSRF：
 
@@ -731,7 +731,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #r-code("plot(summary(nodesplit))")
 
-#fig-block((image("../figures/ch12_ch12-0358_0_nodesplit_forest_sep.png", width: 90%),), [图 12.19　节点拆分一致性检验森林图])
+#fig-block((image("../figures/ch12_ch12-0358_0_nodesplit_forest_sep.svg", width: 90%),), [图 12.19　节点拆分一致性检验森林图])
 
 
 ==== 生成网络元分析结果
@@ -744,7 +744,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #r-code("rank <- rank.probability(mcmc2, preferredDirection = -1)\nplot(rank, beside=TRUE)")
 
-#fig-block((image("../figures/ch12_ch12-0364_0_unnamed-chunk-411-1.png", width: 65%),), [图 12.20　治疗排序概率图])
+#fig-block((image("../figures/ch12_ch12-0364_0_unnamed-chunk-411-1.svg", width: 65%),), [图 12.20　治疗排序概率图])
 
 在此图中，我们看到个体治疗 (ind) 可能是我们网络中的最佳治疗选择，因为它的第一个条形（表示第一等级）是最大的。这一发现与频率分析的结果一致，我们发现了相同的模式。
 
@@ -752,7 +752,7 @@ $ mat(delim: "[", hat(θ)_(k",A,E"); hat(θ)_(k",B,E"); hat(θ)_(k",C,E"); hat(�
 
 #r-code("forest(relative.effect(mcmc2, t1 = \"cau\"), \n       use.description = TRUE, # Use long treatment names\n       xlim = c(-1.5, 0.5))")
 
-#fig-block((image("../figures/ch12_ch12-0368_0_unnamed-chunk-413-1.png", width: 80%),), [图 12.21　森林图])
+#fig-block((image("../figures/ch12_ch12-0368_0_unnamed-chunk-413-1.svg", width: 80%),), [图 12.21　森林图])
 
 在频率论网络元分析一章中，我们已经将 P 分数作为衡量网络中哪种治疗方法可能最有效的指标。与 P 分数相当的是 #strong[Surface Under the Cumulative Ranking] (SUCRA) 分数，可以这样计算 @salanti2011graphical#h(0pt):
 
@@ -780,7 +780,7 @@ $ "SUCRA"_j = frac(sum_(b=1)^(a-1)"cum"_(j b), a-1) $ <eq-nw16>
 
 #r-code("plot(sucra)")
 
-#fig-block((image("../figures/ch12_ch12-0383_0_unnamed-chunk-417-1.png", width: 50%),), [图 12.22　SUCRA 累积排序概率曲线])
+#fig-block((image("../figures/ch12_ch12-0383_0_unnamed-chunk-417-1.svg", width: 50%),), [图 12.22　SUCRA 累积排序概率曲线])
 
 查看每种治疗的 SUCRA 值，我们再次发现个体治疗可能是最佳选择，其次是电话治疗和引导自助。
 
@@ -837,9 +837,9 @@ $ "SUCRA"_j = frac(sum_(b=1)^(a-1)"cum"_(j b), a-1) $ <eq-nw16>
 
 #r-code("forest(relative.effect(mcmc3, t1 = \"cau\", covariate = 1),\n       use.description = TRUE, xlim = c(-1.5, 1))\ntitle(\"High Risk of Bias\")\n        \nforest(relative.effect(mcmc3, t1 = \"cau\", covariate = 0),\n       use.description = TRUE, xlim = c(-1.5, 1))\ntitle(\"Low Risk of Bias\")")
 
-#fig-block((image("../figures/ch12_ch12-0413_0_unnamed-chunk-427-1.png", width: 80%),), [图 12.23　森林图])
+#fig-block((image("../figures/ch12_ch12-0413_0_unnamed-chunk-427-1.svg", width: 80%),), [图 12.23　森林图])
 
-#fig-block((image("../figures/ch12_ch12-0414_0_unnamed-chunk-428-1.png", width: 80%),), [图 12.24　森林图])
+#fig-block((image("../figures/ch12_ch12-0414_0_unnamed-chunk-428-1.svg", width: 80%),), [图 12.24　森林图])
 
 比较森林图，我们可以看到有一个模式。基于高风险偏倚研究的治疗效果通常更高（即更负面）。这与拟合模型中预测器$b$的估计一致。
 
@@ -873,27 +873,21 @@ $ "SUCRA"_j = frac(sum_(b=1)^(a-1)"cum"_(j b), a-1) $ <eq-nw16>
 
 + 网络荟萃分析何时有用？与标准荟萃分析相比，它们的优势是什么？
 
-#v(-2.0mm)
 
 + 治疗网络中的直接证据和间接证据有什么区别？如何利用直接证据产生间接证据？
 
-#v(-2.0mm)
 
 + 网络元分析中传递性假设背后的主要思想是什么？
 
-#v(-2.0mm)
 
 + 传递性和一致性之间有什么关系？
 
-#v(-2.0mm)
 
 + 说出两种可用于进行网络荟萃分析的建模方法。其中一个比另一个更好吗？
 
-#v(-2.0mm)
 
 + 当我们对一项研究（即多臂研究）进行多次比较时，这会导致什么问题？
 
-#v(-2.0mm)
 
 + 在解读不同治疗的P-或SUCRA评分时我们必须牢记什么？
 

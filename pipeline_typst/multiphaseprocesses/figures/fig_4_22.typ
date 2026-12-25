@@ -29,7 +29,7 @@
 #let u = W / 673
 #set page(width: W * 1cm, height: 278 * u * 1cm, margin: 0pt)
 #let c-ink = rgb("#1A1A1A")
-#set text(font: ("Arial", "Noto Sans SC"), size: 9pt, fill: c-ink, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 5.3pt, fill: c-ink, lang: "en")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -61,7 +61,7 @@
   molecule("C1COCCN1", 167, 142, bond: 0.53, fs: 8.6pt, rot: 120deg)
 
   // 加号
-  draw.content(P(112, 150), text(size: 12pt, weight: "bold")[+], anchor: "center")
+  draw.content(P(112, 150), text(size: 7.06pt, weight: "bold")[+], anchor: "center")
 
   // ===================================================================
   // 3) 反应箭头与条件
@@ -70,11 +70,11 @@
   draw.line(P(334, 144), P(322, 137), stroke: 1.5pt)
   draw.line(P(334, 144), P(322, 151), stroke: 1.5pt)
   // 箭头上方：催化剂 [Pd]
-  draw.content(P(280, 123), text(size: 9.5pt)[[Pd]], anchor: "center")
+  draw.content(P(280, 123), text(size: 5.59pt)[[Pd]], anchor: "center")
   // 箭头下方三行：溶剂、温度、时间
-  draw.content(P(275, 163), text(size: 9.5pt)[DMF/#text(style: "italic")[n]-heptane], anchor: "center")
-  draw.content(P(275, 186), text(size: 9.5pt)[T = 110°C], anchor: "center")
-  draw.content(P(275, 207), text(size: 9.5pt)[t = 6 h], anchor: "center")
+  draw.content(P(275, 163), text(size: 5.59pt)[DMF/#text(style: "italic")[n]-heptane], anchor: "center")
+  draw.content(P(275, 186), text(size: 5.59pt)[T = 110°C], anchor: "center")
+  draw.content(P(275, 207), text(size: 5.59pt)[t = 6 h], anchor: "center")
 
   // ===================================================================
   // 4) 产物一：吗啉基在链端的 1,4-加成物（双键旁为波浪键）
@@ -82,7 +82,7 @@
   molecule("C!sC=C(CN1CCOCC1)CCC=C(C)C", 418, 104, bond: 0.40, fs: 8.2pt, rot: 180deg)
 
   // 产物之间的加号
-  draw.content(P(497, 135), text(size: 12pt, weight: "bold")[+], anchor: "center")
+  draw.content(P(497, 135), text(size: 7.06pt, weight: "bold")[+], anchor: "center")
 
   // ===================================================================
   // 5) 产物二：吗啉基在链中段的 1,4-加成物（双键旁为波浪键）
@@ -92,9 +92,9 @@
   // ===================================================================
   // 6) 底部说明文字
   // ===================================================================
-  draw.content(P(76, 235), text(size: 9.5pt, weight: "bold")[β-myrcene], anchor: "center")
-  draw.content(P(65, 256), text(size: 9.5pt, weight: "bold")[X = 82%], anchor: "center")
-  draw.content(P(187, 237), text(size: 9.5pt, weight: "bold")[morpholine], anchor: "center")
-  draw.content(P(418, 235), text(size: 9.5pt, weight: "bold")[1,4-adducts], anchor: "center")
-  draw.content(P(430, 256), text(size: 9.5pt, weight: "bold")[Y = 80%], anchor: "center")
+  draw.content(P(76, 235), text(size: 5.59pt, weight: "bold")[β-月桂烯], anchor: "center")
+  draw.content(P(65, 256), text(size: 5.59pt, weight: "bold")[X = 82%], anchor: "center")
+  draw.content(P(187, 237), text(size: 5.59pt, weight: "bold")[吗啉], anchor: "center")
+  draw.content(P(418, 235), text(size: 5.59pt, weight: "bold")[1,4-加成物], anchor: "center")
+  draw.content(P(430, 256), text(size: 5.59pt, weight: "bold")[Y = 80%], anchor: "center")
 })

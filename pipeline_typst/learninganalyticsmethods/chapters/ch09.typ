@@ -191,19 +191,19 @@ Bootstrap \[39\] 是一种通用、适用广泛且强大的技术，用于获得
 
 我们首先加载分析所需的包。特别指出，此处使用 `mclust` 6.0.0 版本，这是撰写时最新的发布版。
 
-#codeimg("code/ch09_02.png")
-#codeimg("code/ch09_03.png")
+#codeimg("figures/code_ch09_02.svg")
+#codeimg("figures/code_ch09_03.svg")
 
 然后，我们从在线逗号分隔值（CSV）文件读取数据集，接着进行一些数据清理和格式化，为后续分析准备数据。注意要读取的 CSV 文件不是标准格式，因此必须使用可选参数 `sep = ";"` 显式设置分隔符字段。
 
-#codeimg("code/ch09_04.png")
-#codeimg("code/ch09_05.png")
-#codeimg("code/ch09_06.png")
+#codeimg("figures/code_ch09_04.svg")
+#codeimg("figures/code_ch09_05.svg")
+#codeimg("figures/code_ch09_06.svg")
 
 数据集的汇总统计表可按如下方式获得：
 
-#codeimg("code/ch09_07.png")
-#codeimg("code/ch09_08.png")
+#codeimg("figures/code_ch09_07.svg")
+#codeimg("figures/code_ch09_08.svg")
 
 == 5.2　模型估计与模型选择
 
@@ -211,9 +211,9 @@ Bootstrap \[39\] 是一种通用、适用广泛且强大的技术，用于获得
 
 如前所述，鉴于数据的特点——相对于观测数而言只含少量唯一值——使用先验进行正则化。我们调用上述默认先验，汇总三个最佳模型的 BIC 值，并可视化所有拟合模型的 BIC 值。
 
-#codeimg("code/ch09_09.png")
-#codeimg("code/ch09_10.png")
-#codeimg("code/ch09_11.png")
+#codeimg("code/ch09_09.svg")
+#codeimg("code/ch09_10.svg")
+#codeimg("code/ch09_11.svg")
 
 所选模型是三分量 GMM，具有体积和形状可变、方向轴对齐的对角协方差矩阵，记为 (VVI,3)。因此，各簇内变量相互独立（图 1）。
 
@@ -221,81 +221,81 @@ Bootstrap \[39\] 是一种通用、适用广泛且强大的技术，用于获得
 
 最优模型的拟合通过以下方式获得：
 
-#codeimg("code/ch09_12.png")
+#codeimg("code/ch09_12.svg")
 
-#imgfig("1", [使用默认先验估计的 GMM 的 BIC 轨迹], "figures/ch09_01.png", width: 92%)
+#imgfig("1", [使用默认先验估计的 GMM 的 BIC 轨迹], "figures/ch09_01.svg", width: 92%)
 
-#codeimg("code/ch09_13.png")
+#codeimg("code/ch09_13.svg")
 
 所示输出报告了拟合的一些基本信息，如最大化对数似然（log-likelihood）、观测数（n）、估计参数数（df）、BIC 准则（BIC），以及基于 MAP 分类的聚类表。后者表明各簇在大小上也有差异。`summary()` 函数调用中的可选参数 `parameters = TRUE` 还会额外打印估计参数。注意 VVI 模型允许方差在各成分间变化，同时把所有协方差参数固定为零。
 
 按如下方式可以绘制显示估计模型所提供的分类的图：
 
-#codeimg("code/ch09_14.png")
+#codeimg("code/ch09_14.svg")
 
-#imgfig("2", [投入特征的散点图矩阵，数据点按所识别簇标记并着色，椭圆对应估计簇协方差的投影], "figures/ch09_02.png", width: 92%)
+#imgfig("2", [投入特征的散点图矩阵，数据点按所识别簇标记并着色，椭圆对应估计簇协方差的投影], "figures/ch09_02.svg", width: 92%)
 
 估计模型识别出三个大小不同的簇。第三组（以绿色实心三角形显示）占观测的 50% 以上，而第一组（以蓝色实心点显示）和第二组（以红色空心方块显示）分别约占 29% 和 16%。最小的簇也是投入分数最高的组（图 2）。
 
 三个已识别簇的不同投入行为可以用估计均值的潜在剖面图来展示，点的大小正比于估计的混合概率（见图 3）：
 
-#codeimg("code/ch09_15.png")
+#codeimg("code/ch09_15.svg")
 
-#imgfig("3", [潜在剖面图，显示估计均值，点的大小正比于估计混合概率], "figures/ch09_03.png", width: 86%)
+#imgfig("3", [潜在剖面图，显示估计均值，点的大小正比于估计混合概率], "figures/ch09_03.svg", width: 86%)
 
-#codeimg("code/ch09_16.png")
-#codeimg("code/ch09_17.png")
+#codeimg("code/ch09_16.svg")
+#codeimg("code/ch09_17.svg")
 
 最小的簇（剖面 2）在所有三个变量上具有最高的投入分数。最大的簇（剖面 3）三项分数都较低，而剖面 1 又都比剖面 3 更低。所有三个剖面在认知投入属性上的平均分最低。对于剖面 2，行为投入和情绪投入分数相当；而对于其他两个剖面，该属性的平均分低于行为投入属性的平均分。综合来看，我们可以把剖面 1、3、2 分别刻画为“低”“中”“高”投入剖面。
 
 为了更全面地理解上一张图所呈现的结果，纳入潜在剖面估计均值的不确定性度量将是有益的。这可以通过使用前述 `MclustBootstrap()` 函数进行重抽样来实现：
 
-#codeimg("code/ch09_18.png")
+#codeimg("code/ch09_18.svg")
 
 混合权重的 bootstrap 分布可以用以下代码通过直方图可视化：
 
-#codeimg("code/ch09_19.png")
+#codeimg("code/ch09_19.svg")
 
 而成分均值的 bootstrap 分布可以用以下代码绘制：
 
-#codeimg("code/ch09_20.png")
+#codeimg("code/ch09_20.svg")
 
 所得图见图 4 和图 5，其中 GMM 估计以垂直虚线显示，水平线段表示 95% 置信水平下的百分位置信区间。
 
 基于重抽样的 bootstrap 分布的数值输出由下式给出：
 
-#codeimg("code/ch09_21.png")
+#codeimg("code/ch09_21.svg")
 
-#imgfig("4", [GMM 混合权重的 bootstrap 分布], "figures/ch09_04.png", width: 88%)
+#imgfig("4", [GMM 混合权重的 bootstrap 分布], "figures/ch09_04.svg", width: 88%)
 
-#imgfig("5", [GMM 成分均值的 bootstrap 分布], "figures/ch09_05.png", width: 88%)
+#imgfig("5", [GMM 成分均值的 bootstrap 分布], "figures/ch09_05.svg", width: 88%)
 
-#codeimg("code/ch09_22.png")
-#codeimg("code/ch09_23.png")
+#codeimg("code/ch09_22.svg")
+#codeimg("code/ch09_23.svg")
 
 然后，上述信息可用于绘制潜在剖面均值，并附以表示为垂直条的 95% 置信区间，如图 6 所示。对于“低”投入剖面，认知和情绪投入属性的置信区间明显更宽。
 
-#codeimg("code/ch09_24.png")
+#codeimg("code/ch09_24.svg")
 
-#imgfig("6", [潜在剖面图，显示估计均值及 95% bootstrap 置信区间], "figures/ch09_06.png", width: 86%)
+#imgfig("6", [潜在剖面图，显示估计均值及 95% bootstrap 置信区间], "figures/ch09_06.svg", width: 86%)
 
-#codeimg("code/ch09_25.png")
+#codeimg("code/ch09_25.svg")
 
 最后，通过以下方式获得估计划分的熵、每个潜在成分的平均熵以及平均后验概率：
 
-#codeimg("code/ch09_26.png")
-#codeimg("code/ch09_27.png")
-#codeimg("code/ch09_28.png")
-#codeimg("code/ch09_29.png")
-#codeimg("code/ch09_30.png")
-#codeimg("code/ch09_31.png")
-#codeimg("code/ch09_32.png")
+#codeimg("code/ch09_26.svg")
+#codeimg("code/ch09_27.svg")
+#codeimg("code/ch09_28.svg")
+#codeimg("code/ch09_29.svg")
+#codeimg("code/ch09_30.svg")
+#codeimg("code/ch09_31.svg")
+#codeimg("code/ch09_32.svg")
 
 我们指出，如图 7 和图 8 所示，就表明簇分离相当良好而言，所有熵和 AvePP 量都令人满意。
 
-#imgfig("7", [按簇的熵贡献与总熵（虚线）], "figures/ch09_07.png", width: 86%)
+#imgfig("7", [按簇的熵贡献与总熵（虚线）], "figures/ch09_07.svg", width: 86%)
 
-#imgfig("8", [按簇的平均后验概率], "figures/ch09_08.png", width: 86%)
+#imgfig("8", [按簇的平均后验概率], "figures/ch09_08.svg", width: 86%)
 
 = 6　讨论
 

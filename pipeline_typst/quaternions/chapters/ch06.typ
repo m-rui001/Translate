@@ -104,7 +104,7 @@ $delta(Q(e'_1),T(e'_1,e'_2),dots,Q(e'_n))
 =delta(Q(e_1),T(e_1,e_2),dots,Q(e_n)) det(t_(i j))^2$
 （可在一般情形下验证！），故 $op("disc")(Q)$ 定义良好。此外，当 $char F ne 2$ 时，此定义与定义 4.3.3 一致。
 
-#ex("6.3.5")[例如，对 $a in F$，有 $op("disc")(l a n g l e a r a n g l e)=a$；若
+#ex("6.3.5")[例如，对 $a in F$，有 $op("disc")(chevron.l a chevron.r)=a$；若
 $Q(x,y,z)=a x^2+b y^2+c z^2+u y z+v x z+w x y$
 其中 $a,b,c,u,v,w in F$，则在任意特征下都有
 $op("disc")(Q)=4a b c+u v w-a u^2-b v^2-c w^2$。]
@@ -153,7 +153,7 @@ $nrd tilde.eq [1,a] o p p l u s [b,a b],$
 
 若 $dim_F B=2$，则 $B=K$ 有唯一的标准对合（引理 3.4.2）。由 6.1.4 可知，该对合非退化，当且仅当 $K$ 可分。
 
-现在假设 $dim_F B>2$。由于 $B$ 有非退化标准对合，存在元素 $i in B$ 使得 $T(i,1)=trd(i) ne 0$。由于 $trd(F)={0}$，有 $i n o t i n F$。将 $i$ 适当缩放，可设 $trd(i)=1$，于是 $i^2=i+a$，其中 $a in F$，且 $nrd|_(F+F i)=[1,a]$。（我们已经开始了引理 6.3.7 的证明；在这个特殊情形下，$1,i$ 是规范化基的一部分。）
+现在假设 $dim_F B>2$。由于 $B$ 有非退化标准对合，存在元素 $i in B$ 使得 $T(i,1)=trd(i) ne 0$。由于 $trd(F)={0}$，有 $i in.not F$。将 $i$ 适当缩放，可设 $trd(i)=1$，于是 $i^2=i+a$，其中 $a in F$，且 $nrd|_(F+F i)=[1,a]$。（我们已经开始了引理 6.3.7 的证明；在这个特殊情形下，$1,i$ 是规范化基的一部分。）
 
 由非退化性，存在 $j in {1,i}^perp$ 使得 $nrd(j)=b ne 0$。于是 $trd(j)=0$，所以 $j=bar(j)$ 且 $j^2=b in F^times$。此外，
 $0=trd(i j)=i j+j i=i j+j(i+1),$

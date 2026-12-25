@@ -51,21 +51,21 @@ show heading.where(level: 1): it => {
 }
 show heading.where(level: 2): it => block(
   above: 1.35em,
-  below: 0.72em,
+  below: 0.8em,
 )[
   #set text(size: 14pt, weight: "bold")
   #it.body
 ]
 show heading.where(level: 3): it => block(
   above: 1.05em,
-  below: 0.5em,
+  below: 0.8em,
 )[
   #set text(size: 11.5pt, weight: "bold")
   #it.body
 ]
 show heading.where(level: 4): it => block(
   above: 0.9em,
-  below: 0.4em,
+  below: 0.8em,
 )[
   #set text(size: 10.5pt, weight: "bold")
   #it.body
@@ -106,11 +106,11 @@ show outline.entry.where(level: 1): it => {
   width: 100%,
   stroke: (left: 1.4pt + rgb("#7a8f66")),
   fill: rgb("#f8faf5"),
-  inset: (left: 12pt, right: 9pt, y: 8pt),
-  above: 1em,
-  below: 1em,
+  inset: (left: 12pt, right: 9pt, y: 6pt),
+  above: 0.7em,
+  below: 0.7em,
 )[
-  #set par(first-line-indent: (amount: 2em, all: true), leading: 0.64em, justify: true)
+  #set par(first-line-indent: (amount: 2em, all: true), leading: 0.6em, justify: true)
   #block(above: 0.15em, below: 0.5em)[
     #set par(first-line-indent: 0em)
     #text(weight: "bold", fill: rgb("#465d33"))[习题#if title != none [：#title]]
@@ -196,11 +196,11 @@ show outline.entry.where(level: 1): it => {
 
 // 参考文献条目
 #let ref-entry(num, body) = block(
-  above: 0.45em,
-  below: 0.45em,
+  above: 1.0em,
+  below: 0.9em,
   width: 100%,
 )[
-  #set par(justify: false, first-line-indent: 0em, leading: 0.52em)
+  #set par(justify: false, first-line-indent: 0em, leading: 0.82em)
   #set text(size: 8.5pt)
   #grid(
     columns: (2.2em, 1fr),

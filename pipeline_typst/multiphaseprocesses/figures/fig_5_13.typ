@@ -154,10 +154,10 @@
   draw.line(P(186, 186), P(262, 186), stroke: lead-st)
   draw.line(P(148, 251), P(262, 251), stroke: lead-st)
   let lab(body) = text(size: 9.5pt, fill: c-ink, body)
-  draw.content(P(273, 86), anchor: "west", lab[Organic phase])
-  draw.content(P(273, 149), anchor: "west", lab[Stirrer])
-  draw.content(P(273, 186), anchor: "west", lab[Endoscope])
-  draw.content(P(272, 251), anchor: "west", lab[Aqueous phase])
+  draw.content(P(273, 86), anchor: "west", lab[有机相])
+  draw.content(P(273, 149), anchor: "west", lab[搅拌器])
+  draw.content(P(273, 186), anchor: "west", lab[内窥镜])
+  draw.content(P(272, 251), anchor: "west", lab[水相])
 
   // =================== 二、界面高度–时间曲线图 ===================
   // 1) 灰色网格线（x 每 10 s、y 每 20 mm）
@@ -212,16 +212,16 @@
   draw.content(P(754, 354), text(size: 8.5pt, fill: c-ink)[Time [s]], anchor: "center")
 
   // 6) 相界面标注（粗体）
-  draw.content(P(859, 79), text(size: 8.2pt, weight: "bold", fill: c-ink)[organic], anchor: "center")
-  draw.content(P(859, 268), text(size: 8.2pt, weight: "bold", fill: c-ink)[aqueous], anchor: "center")
+  draw.content(P(859, 79), text(size: 8.2pt, weight: "bold", fill: c-ink)[有机], anchor: "center")
+  draw.content(P(859, 268), text(size: 8.2pt, weight: "bold", fill: c-ink)[水相], anchor: "center")
 
   // 7) 图例框（右上角圆角方框）
   draw.rect(P(943, 43), P(1041, 132), radius: 8 * u, fill: white, stroke: stroke(paint: c-ink, thickness: 1.2pt))
   for (y, col, lab) in (
-    (57, c-red, "case 1"),
-    (78, c-green, "case 2"),
-    (99, c-blue, "case 3"),
-    (118.5, c-yel2, "case 4"),
+    (57, c-red, "情形 1"),
+    (78, c-green, "情形 2"),
+    (99, c-blue, "情形 3"),
+    (118.5, c-yel2, "情形 4"),
   ) {
     draw.line(P(950, y), P(977, y), stroke: stroke(paint: col, thickness: 1.6pt))
     draw.content(P(985, y), text(size: 8pt, fill: c-ink, lab), anchor: "west")

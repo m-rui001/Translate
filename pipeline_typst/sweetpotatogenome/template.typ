@@ -161,15 +161,15 @@
       #line(length: 100%, stroke: 1.1pt + accent2)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.35em, below: 0.68em)[
+  show heading.where(level: 2): it => block(above: 1.35em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 1.05em, below: 0.5em)[
+  show heading.where(level: 3): it => block(above: 1.05em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.4pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.4em)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.7pt, fill: accent2, it)
   ]

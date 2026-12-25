@@ -83,7 +83,7 @@
           for (dx, dy) in ((-0.8, 4.45), (-0.3, 4.67), (0.3, 4.67), (0.8, 4.45)) {
             circle((dx, dy), radius: 0.16, fill: accent, stroke: none)
           }
-          content((0, 4.55), text(size: 7.5pt, fill: accent)[共享内存线程], anchor: "south")
+          content((0, 4.15), text(size: 7.5pt, fill: accent)[共享内存线程], anchor: "north")
         })
       ]
     ])
@@ -323,15 +323,15 @@
     #set par(first-line-indent: 0pt)
     #text(size: 19pt, fill: accent, it)
   ]
-  show heading.where(level: 2): it => block(above: 1.15em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 12.8pt, fill: accent2, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11pt, fill: accent2, it)
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.2pt, fill: ink-soft, it)
   ]

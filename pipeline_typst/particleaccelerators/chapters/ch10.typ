@@ -88,7 +88,7 @@ $)
 
 ，其中$2 pi / N$周期性颤振因子$cal(F) ( R thin theta )$描述了沿轨道的场的方位角调制（与AVF回旋加速器的建模类似，参见第 4 章、式（4.4）、4.5和4.11）。
 
-#fig("10.4", [聚焦和散焦 FFAG 部门], "figures/fig_10_3.jpg", width: 86%)
+#fig("10.4", [聚焦和散焦 FFAG 部门], "figures/fig_10_3.svg", width: 86%)
 
 轨道
 
@@ -110,7 +110,7 @@ $)
 p #h(-0.17em) f = upright(m a g n e t i c l e n g t h) / upright(o r b i t l e n g t h) = cal(L) / cal(C) = frac(N times A, 2 pi)
 $)
 
-#fig("10.5", [径向（直 EFB）或螺旋（虚线；螺旋角 $zeta$）FFAG 扇形偶极子的几何参数。 O 是环的中心，EFB 形成扇形角 A。$R$ 半径弧是一条恒定场线 (式（10.5）)。闭合轨道大约沿着 $rho$ 半径弧。两个弧共享相同的线], "figures/fig_10_4.jpg", width: 86%)
+#fig("10.5", [径向（直 EFB）或螺旋（虚线；螺旋角 $zeta$）FFAG 扇形偶极子的几何参数。 O 是环的中心，EFB 形成扇形角 A。$R$ 半径弧是一条恒定场线 (式（10.5）)。闭合轨道大约沿着 $rho$ 半径弧。两个弧共享相同的线], "figures/fig_10_4.svg", width: 86%)
 
 一般来说，必须对闭合轨道进行数值计算，寻找一段时间内动量相关的闭合解。它们在半径为$R ( p )$（式（10.8））的平均圆形路径附近具有小幅度扇形，因此数值搜索的初始半径值可以取为$R approx R ( p )$，而在正确选择原点的情况下，入射dR/ds为零。
 
@@ -202,9 +202,9 @@ $)
 
 标度 FFAG 光学元件具有较大的动态横向接受能力 \[25\]，请参见图 10.8 中 KEK FFAG 环的情况。
 
-#fig("10.7", [左：测量的垂直磁场 $B_Z ( X )$，沿着 $upright("R") =$ 恒定弧跨越径向扇区偶极子三重态的一半 \[23\]。 X 坐标沿着垂直于三元组垂直对称平面（$upright("X") = 0$ 平面）的轴。高原上的场准确地遵循$R^k$标度定律（式（10.5），较低（较大）能量下的较低（较大）场，较大（较低）偶极间隙。右：不同能量（质子）下沿细胞周期轨道的场，来自 KEK FFAG 偶极三重态单元的 OPERA 场图 \[24\]], "figures/fig_10_6.jpg", width: 86%)
+#fig("10.7", [左：测量的垂直磁场 $B_Z ( X )$，沿着 $upright("R") =$ 恒定弧跨越径向扇区偶极子三重态的一半 \[23\]。 X 坐标沿着垂直于三元组垂直对称平面（$upright("X") = 0$ 平面）的轴。高原上的场准确地遵循$R^k$标度定律（式（10.5），较低（较大）能量下的较低（较大）场，较大（较低）偶极间隙。右：不同能量（质子）下沿细胞周期轨道的场，来自 KEK FFAG 偶极三重态单元的 OPERA 场图 \[24\]], "figures/fig_10_6.svg", width: 86%)
 
-#fig("10.8", [各种能量下的径向运动 1,000 转稳定性极限。左侧 10 MeV 稳定性不变量内的小椭圆适用于注入能量下的标称 $epsilon_R = 0.04 pi$cm 束流。稳定极限（$nu_R$）和近轴（$nu_r$，括号之间）的单细胞径向波数给出了振幅失谐的概念\[24\]], "figures/fig_10_7.jpg", width: 86%)
+#fig("10.8", [各种能量下的径向运动 1,000 转稳定性极限。左侧 10 MeV 稳定性不变量内的小椭圆适用于注入能量下的标称 $epsilon_R = 0.04 pi$cm 束流。稳定极限（$nu_R$）和近轴（$nu_r$，括号之间）的单细胞径向波数给出了振幅失谐的概念\[24\]], "figures/fig_10_7.svg", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[10.2.2　螺旋扇形]
 
@@ -212,7 +212,7 @@ $)
 
 #fig("10.9", [FFAG 的第二个（三个中的）电子模型，由 MURA 小组设计的螺旋扇形，于 1957 年运行 \[5\]], "figures/fig_10_8.jpg", width: 86%)
 
-#fig("10.10", [左：RACCAM 质子治疗标度 FFAG 环设计，包括可变能量 H$""^(-)$ 回旋加速器注射器。右图：其螺旋偶极子半磁轭的方案，显示了具有可变宽度倒角的间隙成形极片和 EFB 场夹，这两个特征导致准恒定轴向波数 \[26\]。 EFB 具有恒定的螺旋角 $zeta = 53.7^compose$], "figures/fig_10_9.jpg", width: 86%)
+#fig("10.10", [左：RACCAM 质子治疗标度 FFAG 环设计，包括可变能量 H$""^(-)$ 回旋加速器注射器。右图：其螺旋偶极子半磁轭的方案，显示了具有可变宽度倒角的间隙成形极片和 EFB 场夹，这两个特征导致准恒定轴向波数 \[26\]。 EFB 具有恒定的螺旋角 $zeta = 53.7^compose$], "figures/fig_10_9.svg", width: 86%)
 
 #tabcap("10.2")[RACCAM质子治疗螺旋扇形标度FFAG环的设计参数。一些参数值随不同的操作能量而变化：此处给出的值涉及提取能量范围 70 至 180 MeV]
 #block(width: 100%, above: 0.3em, below: 0.8em)[
@@ -248,7 +248,7 @@ $)
 
 质子螺旋扇形标度 FFAG 的典型设计如图 10.10 所示：可变能量和多重提取环，旨在癌症肿瘤治疗 \[26, 27\]。 表 10.2 总结了偶极磁体和环的参数。该环由 10 个螺旋扇形单元组成。螺旋偶极子中磁场的径向依赖性满足式（10.5），并且由遵循式（10.6）的间隙形状得出。偶极子可以在提取半径上操作高达 2 T，相当于 230 MeV 提取能量 \[22, 28\]。霍尔探针场测量结果如图 10.11 所示，以及来自 OPERA 计算的场，两者的一致性在几个百分点之内。
 
-#fig("10.11", [左：测量的垂直磁场 $B_Z ( theta )$，沿 $upright("R") =$ 恒定弧穿过 RACCAM 螺旋扇形偶极子 \[28\]。高原上的场满足$R^k$标度定律（式（10.5），较低（较大）能量下的较低（较大）场，较大（较低）偶极子间隙。右：沿穿过偶极子的闭合轨道的场，来自 OPERA 场图计算], "figures/fig_10_10.jpg", width: 86%)
+#fig("10.11", [左：测量的垂直磁场 $B_Z ( theta )$，沿 $upright("R") =$ 恒定弧穿过 RACCAM 螺旋扇形偶极子 \[28\]。高原上的场满足$R^k$标度定律（式（10.5），较低（较大）能量下的较低（较大）场，较大（较低）偶极子间隙。右：沿穿过偶极子的闭合轨道的场，来自 OPERA 场图计算], "figures/fig_10_10.svg", width: 86%)
 
 恒定楔角
 
@@ -274,7 +274,7 @@ $)
 
 螺旋扇形标度 FFAG 光学元件具有较大的动态横向接受能力。作为该特性的说明，RACCAM 螺旋扇形 FFAG 环（图 10.10）的径向动力学承受能力如图 10.12 所示。后者是通过根据 EFB 几何结构和场的 $R^k$ 依赖性构建的理论场模型中的射线追踪获得的，而方位角依赖性是使用 式（10.7） 和 Enge 风格衰减（式（14.11） \[27\]）建模的。
 
-#fig("10.12", [在不同能量下，螺旋扇区 FFAG 中的大稳定性极限（1,000 转）。左：径向运动；外部不变量是纯径向运动，它们是几个$10^3 thin pi$mm mrad，内部不变量是小幅度轴向运动存在时的稳定性极限，动态承受能力降低到$approx 10^3 thin pi$mm mrad，这是非线性耦合的影响。右：15 MeV 情况（内部，椭圆形分布）和 180 MeV 情况（外部分布）；动态接受度分别约为 $600 thin pi$mm mrad 和 $2000 thin pi$mm mrad], "figures/fig_10_11.jpg", width: 86%)
+#fig("10.12", [在不同能量下，螺旋扇区 FFAG 中的大稳定性极限（1,000 转）。左：径向运动；外部不变量是纯径向运动，它们是几个$10^3 thin pi$mm mrad，内部不变量是小幅度轴向运动存在时的稳定性极限，动态承受能力降低到$approx 10^3 thin pi$mm mrad，这是非线性耦合的影响。右：15 MeV 情况（内部，椭圆形分布）和 180 MeV 情况（外部分布）；动态接受度分别约为 $600 thin pi$mm mrad 和 $2000 thin pi$mm mrad], "figures/fig_10_11.svg", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[10.2.3　纵向运动与加速]
 
@@ -337,9 +337,9 @@ $)
 
 即加速运动的横向发射率根据$epsilon_(r m s) prop 1 / beta gamma$ 衰减（如果减速则增加）。
 
-#fig("10.13", [在标度 FFAG 中模拟质子束从 1.4 到 2.2 GeV 的蛇形加速（和减速）\[32\]], "figures/fig_10_12.jpg", width: 86%)
+#fig("10.13", [在标度 FFAG 中模拟质子束从 1.4 到 2.2 GeV 的蛇形加速（和减速）\[32\]], "figures/fig_10_12.svg", width: 86%)
 
-#fig("10.14", [μ子束的快速固定桶加速，从 10 GeV 到 20 GeV], "figures/fig_10_13.jpg", width: 86%)
+#fig("10.14", [μ子束的快速固定桶加速，从 10 GeV 到 20 GeV], "figures/fig_10_13.svg", width: 86%)
 
 加速快
 
@@ -357,9 +357,9 @@ $)
 
 2000 年初在 KEK 运行的 150 MeV 径向扇区 FFAG（图 10.6）是这一系列演习的模拟对象。其参数在表 10.1 中给出，单元几何形状如图 10.15 所示，环几何形状和一些轨道（本练习的结果）如图 10.16 所示。
 
-#fig("10.15", [$30^compose$ DFD 单元的几何形状。环的中心位于O。F和D是偶极子三重态的聚焦和散焦扇区，分别为$10.24^compose$和$3.43^compose$。阴影 $4.75^compose$“E”区域代表两个偶极子三重态之间间隔的一半，即 $approx 200$ G 杂散场区域 \[24, 35\]], "figures/fig_10_14.jpg", width: 86%)
+#fig("10.15", [$30^compose$ DFD 单元的几何形状。环的中心位于O。F和D是偶极子三重态的聚焦和散焦扇区，分别为$10.24^compose$和$3.43^compose$。阴影 $4.75^compose$“E”区域代表两个偶极子三重态之间间隔的一半，即 $approx 200$ G 杂散场区域 \[24, 35\]], "figures/fig_10_14.svg", width: 86%)
 
-#fig("10.16", [KEK 150 MeV FFAG 环的模拟，以及使用关键字 FFAG 获得的一些闭合轨道。使用gnuplot获得的图表：从ZGOUBI.dat获取的几何数据，从ZGOUBI.plt读取的轨道坐标\[31\]], "figures/fig_10_15.jpg", width: 86%)
+#fig("10.16", [KEK 150 MeV FFAG 环的模拟，以及使用关键字 FFAG 获得的一些闭合轨道。使用gnuplot获得的图表：从ZGOUBI.dat获取的几何数据，从ZGOUBI.plt读取的轨道坐标\[31\]], "figures/fig_10_15.svg", width: 86%)
 
 #exer("10.1", [径向扇形偶极子三重态中的场])
 
@@ -460,9 +460,9 @@ FFAG 关键字基于式（10.7）和 14.15，提供运动逐步积分期间粒�
 
 本系列练习基于图 10.10 的 180 MeV 螺旋扇形 FFAG 设计。表 10.2 \[22, 26–28\] 给出了值得关注的参数。细胞几何形状如图 10.17 所示。
 
-#fig("10.17", [RACCAM 螺旋扇形偶极子和$2 pi / 10$ 单元的草图。 O 是环的中心，EFB 形成扇形角 A。参考轨道不是圆形，沿着 $2 pi / N$ 弧上的轨迹，弯曲半径不是恒定的 - 恒定场线是圆弧，以 O 为中心], "figures/fig_10_16.jpg", width: 86%)
+#fig("10.17", [RACCAM 螺旋扇形偶极子和$2 pi / 10$ 单元的草图。 O 是环的中心，EFB 形成扇形角 A。参考轨道不是圆形，沿着 $2 pi / N$ 弧上的轨迹，弯曲半径不是恒定的 - 恒定场线是圆弧，以 O 为中心], "figures/fig_10_16.svg", width: 86%)
 
-#fig("10.18", [RACCAM FFAG 环的模拟，包括一些轨道，使用关键字 FFAG-SPI。使用 gnuplot 获得的图表、从 ZGOUBI.dat 获取的几何数据以及从 ZGOUBI.plt 读取的粒子数据], "figures/fig_10_17.jpg", width: 86%)
+#fig("10.18", [RACCAM FFAG 环的模拟，包括一些轨道，使用关键字 FFAG-SPI。使用 gnuplot 获得的图表、从 ZGOUBI.dat 获取的几何数据以及从 ZGOUBI.plt 读取的粒子数据], "figures/fig_10_17.svg", width: 86%)
 
 #exer("10.6", [螺旋扇形偶极子中的场])
 
@@ -672,7 +672,7 @@ FFAG-SPI 关键字基于式（10.15），在粒子位置处的螺旋扇形偶极
 
 表 10.4 中给出了输入数据文件，包括导引注释。 FFAG 下的几何和现场数据来自表 10.1，可能根据后续问题的目的略有不同。
 
-#tabimg("10.4", [仿真输入数据文件 SFFAGCell.inc：150 MeV KEK FFAG 偶极三重晶胞，$30^compose$ 扇区。 FFAG 关键字允许在 $A T = 30^compose$ 角扇区中定义最多 5 个独立偶极子，目前的 DFD 三元组只需要三个。 OPTIONS\[CONSTY ON\] 允许对一组恒定半径上的轨迹进行射线追踪。该文件还定义了\#S\_SFFAG150Cell 到\#E\_SFFAG150Cell 段，以便在后续练习中的 INCLUDE 中使用。这里的步长值$X P A S = 3.0079078598$cm用于场图制作，更改为$tilde.op$1cm用于多圈跟踪注意：此文件可在ZGOUBI SourceForge存储库中找到https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/FFAG\_scaling/radialSectorTriplet\_KEK/accelerationCycle], "figures/tab_10_3.jpg", width: 90%)
+#tabimg("10.4", [仿真输入数据文件 SFFAGCell.inc：150 MeV KEK FFAG 偶极三重晶胞，$30^compose$ 扇区。 FFAG 关键字允许在 $A T = 30^compose$ 角扇区中定义最多 5 个独立偶极子，目前的 DFD 三元组只需要三个。 OPTIONS\[CONSTY ON\] 允许对一组恒定半径上的轨迹进行射线追踪。该文件还定义了\#S\_SFFAG150Cell 到\#E\_SFFAG150Cell 段，以便在后续练习中的 INCLUDE 中使用。这里的步长值$X P A S = 3.0079078598$cm用于场图制作，更改为$tilde.op$1cm用于多圈跟踪注意：此文件可在ZGOUBI SourceForge存储库中找到https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/FFAG\_scaling/radialSectorTriplet\_KEK/accelerationCycle], "figures/tab_10_3.svg", width: 90%)
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -703,7 +703,7 @@ $)
 
 注意：虽然就当前问题 (b) 而言不是必需的，但考虑到下一个问题，该网格划分已被定制为均匀的，并且完全覆盖$30^compose$ 扇区。
 
-#fig("10.19", [使用 FFAG 关键字（式（10.7））提供的分析场模型，在由 OBJET\[$delta Y$\] 粒子采样和步长 FFAG\[XPAS\] 定义的均匀 2D 极网格划分（右）上生成 KEK 150 MeV DFD 偶极子三重态的 2D 中平面场（左） （$Delta theta$采样）], "figures/fig_10_18.jpg", width: 86%)
+#fig("10.19", [使用 FFAG 关键字（式（10.7））提供的分析场模型，在由 OBJET\[$delta Y$\] 粒子采样和步长 FFAG\[XPAS\] 定义的均匀 2D 极网格划分（右）上生成 KEK 150 MeV DFD 偶极子三重态的 2D 中平面场（左） （$Delta theta$采样）], "figures/fig_10_18.svg", width: 86%)
 
 沿偶极子轨迹经历的磁场矢量是逐步积分过程中记录在 ZGOUBI.plt 中的粒子数据的一部分，这是标志 FFAG\[IL$=$2\]（表 10.4）的影响。从 ZGOUBI.plt 读取的$B_Z ( R thin theta )$数据图如图 10.19 所示。
 
@@ -724,7 +724,7 @@ $)
 
 由此，在射线追踪过程中得到均匀分布的$( R_(upright("i,j")) thin theta_(upright("i,j")) )$粒子位置； ZGOUBI.plt 中记录的逐步粒子数据包括坐标和场值$B_Z ( R_(upright("i,j")) thin theta_(upright("i,j")) thin Z = 0 )$，它们被读取并重新写入具有正确格式的 ASCII 文件中，以便 TOSCA 处理和跟踪。适当的格式可以在\[33，表1\]中找到。
 
-#tabimg("10.5", [模拟数据文件，用于查找一系列不同动量的闭合轨道。 INCLUDE 获取表 10.4 中定义的 FFAG 偶极三重态段], "figures/tab_10_4.jpg", width: 90%)
+#tabimg("10.5", [模拟数据文件，用于查找一系列不同动量的闭合轨道。 INCLUDE 获取表 10.4 中定义的 FFAG 偶极三重态段], "figures/tab_10_4.svg", width: 90%)
 
 问题 3.1、4.1 及其解答可用于解决本问题的细节。这个就留给读者了。
 
@@ -788,9 +788,9 @@ $)
 
 gnuplot 脚本可以绘制扇形$| R ( theta ) - R | / R$。 $R ( theta )$是从ZGOUBI.plt（其中第10列）读取的，如(b)所示。平均轨道半径$R = cal(C) / 2 pi$的值可以使用式（10.11）和$p = q B rho = q times D times B O R O$来制定，其中D和BORO均从ZGOUBI.plt中读取（分别为第2和40列\[33，第 8.3 节\]）。
 
-#fig("10.20", [左：轨道扇形穿过 FFAG 关键字模拟中包含的 AT=30$""^compose$ 角范围，适用于 12-200 MeV 范围内的 10 种不同质子能量（从底部，半径较小，到顶部，半径较大）。右：沿着这些轨道经历的场，随着半径的增加而增加], "figures/fig_10_19.jpg", width: 86%)
+#fig("10.20", [左：轨道扇形穿过 FFAG 关键字模拟中包含的 AT=30$""^compose$ 角范围，适用于 12-200 MeV 范围内的 10 种不同质子能量（从底部，半径较小，到顶部，半径较大）。右：沿着这些轨道经历的场，随着半径的增加而增加], "figures/fig_10_19.svg", width: 86%)
 
-#fig("10.21", [十个闭合轨道，从 12 到 200 MeV，围绕 12 单元径向扇区 FFAG 环。使用 gnuplot 获得的图表，所有必要的数据均从 ZGOUBI.plt 读取], "figures/fig_10_20.jpg", width: 86%)
+#fig("10.21", [十个闭合轨道，从 12 到 200 MeV，围绕 12 单元径向扇区 FFAG 环。使用 gnuplot 获得的图表，所有必要的数据均从 ZGOUBI.plt 读取], "figures/fig_10_20.svg", width: 86%)
 
 #exer("10.3", [零色品])
 
@@ -807,11 +807,11 @@ gnuplot 脚本可以绘制扇形$| R ( theta ) - R | / R$。 $R ( theta )$是从
 
 MATRIX 用于计算波数，REBELOTE\[K$=$0;IOPT$=$1\] 用于以不同的动量重复，输入数据文件如表 10.6 所示。
 
-#fig("10.22", [左：DFD三重态聚焦偶极子的曲率半径$rho ( theta )$，能量范围$12 < E < 200$ MeV内的十个闭合轨道。右：$R / rho ( theta )$位于聚焦偶极子的中心区域；变化是$approx plus.minus 0.1 / 4.75 approx plus.minus 2 %$], "figures/fig_10_21.jpg", width: 86%)
+#fig("10.22", [左：DFD三重态聚焦偶极子的曲率半径$rho ( theta )$，能量范围$12 < E < 200$ MeV内的十个闭合轨道。右：$R / rho ( theta )$位于聚焦偶极子的中心区域；变化是$approx plus.minus 0.1 / 4.75 approx plus.minus 2 %$], "figures/fig_10_21.svg", width: 86%)
 
-#fig("10.23", [平均闭轨道半径$R = cal(C) / 2 pi$ 对相对动量的依赖性，从 12 到 200 MeV。标记来自一圈射线追踪。实线来自理论，用于比较，在$k = 7.6$（表10.1）和参考动量$p_(upright("ref")) = 551.3$ MeV/c（150 MeV，半径$R_0 = 5.4$ m）采用式（10.8）之后。它们的区别仅在于$approx 1 %$], "figures/fig_10_22.jpg", width: 86%)
+#fig("10.23", [平均闭轨道半径$R = cal(C) / 2 pi$ 对相对动量的依赖性，从 12 到 200 MeV。标记来自一圈射线追踪。实线来自理论，用于比较，在$k = 7.6$（表10.1）和参考动量$p_(upright("ref")) = 551.3$ MeV/c（150 MeV，半径$R_0 = 5.4$ m）采用式（10.8）之后。它们的区别仅在于$approx 1 %$], "figures/fig_10_22.svg", width: 86%)
 
-#tabimg("10.6", [模拟输入数据文件：计算 DFD 单元的一阶传输矩阵，用于一系列动量。在矩阵计算之前，通过 FIT 找到闭合轨道。接下来，REBELOTE 重复以获得新的动量值。 INCLUDE 获取表 10.4 的偶极子三重态段], "figures/tab_10_5.jpg", width: 90%)
+#tabimg("10.6", [模拟输入数据文件：计算 DFD 单元的一阶传输矩阵，用于一系列动量。在矩阵计算之前，通过 FIT 找到闭合轨道。接下来，REBELOTE 重复以获得新的动量值。 INCLUDE 获取表 10.4 的偶极子三重态段], "figures/tab_10_5.svg", width: 90%)
 
 OBJET\[KOBJ$=$5\] 通过 MATRIX 定义了一组 13 个粒子，具有用于矩阵计算的适当初始坐标采样。在矩阵计算之前，通过 FIT 找到动量相关的闭合轨道。 REBELOTE 然后改变 OBJET 中的相对动量 D，并重复该序列。命令 MATRIX\[PRINT\] 将传输系数与从周期性假设 (MATRIX\[IFOC$=$11\]) 获得的波束矩阵和调谐一起记录到 ZGOUBI.MATRIX.out 中，即通过识别 (第 14.5.2 节)
 
@@ -821,7 +821,7 @@ $)
 
 结果如图 10.24 所示。径向调谐 $nu_R$ 是恒定的，正如由标度定律（动量无关指数，式（10.3））产生的零色品所预期的那样。轴向调谐 $nu_Z$ 的情况并非如此，这是由于边缘场范围对轴向聚焦的一阶效应（参见第 14.4.1 节）：条纹范围随轨道半径而变化，与“间隙成形”假设中的间隙高度相关（式（10.6）；半径越大/能量越大，间隙越小）。
 
-#fig("10.24", [径向 ($nu_R$) 和轴向 ($nu_Z$) 调谐（左侧垂直刻度），作为相对动量的函数（$p / p_(upright("ref")) = 1$ 对于 150 MeV）。惩罚值（分散的方块，右侧垂直刻度）监控 FIT 运行：小的惩罚表示 FIT 的收敛。左：间隙高度随半径减小的情况（相当于边缘范围减小）：$g ( R ) = g_0 (R_0 / R)^3$。右：间隙高度随半径线性增加的情况（相当于条纹范围线性增加）：$g ( R ) = g_0 (R / R_0)$。 $nu_Z$ 现在在动量范围内大致恒定], "figures/fig_10_23.jpg", width: 86%)
+#fig("10.24", [径向 ($nu_R$) 和轴向 ($nu_Z$) 调谐（左侧垂直刻度），作为相对动量的函数（$p / p_(upright("ref")) = 1$ 对于 150 MeV）。惩罚值（分散的方块，右侧垂直刻度）监控 FIT 运行：小的惩罚表示 FIT 的收敛。左：间隙高度随半径减小的情况（相当于边缘范围减小）：$g ( R ) = g_0 (R_0 / R)^3$。右：间隙高度随半径线性增加的情况（相当于条纹范围线性增加）：$g ( R ) = g_0 (R / R_0)$。 $nu_Z$ 现在在动量范围内大致恒定], "figures/fig_10_23.svg", width: 86%)
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -885,9 +885,9 @@ TWISS 关键字与 OBJET\[KOBJ$=$5\] 同时使用，计算包括色品在内的�
 
 预计动量压缩满足 $alpha = frac(Delta cal(C), cal(C)) / frac(Delta p, p) = 1 / ( 1 + k )$ (式（10.18）。在本设计中，三重态的所有三个偶极子中$k = 7.6$ (表 10.4)，产生 $alpha = 0.11628$。该近似值在高时有效射线追踪产生$alpha = 0.11620$（表10.7）的能量，但数值积分产生$alpha = 0.42528$的低能情况并非如此。这种差异可能是由于较小轨道半径（与边缘场范围相比更短的磁体）的较大颤动造成的，进一步的研究留给读者。
 
-#tabimg("10.7", [仿真输入数据文件：TWISS命令，获取束流矩阵、动量压缩、色品等。初始参考坐标在OBJET下为12 MeV； 150 MeV 的参考坐标（替代之前的坐标）已作为注释添加。 TWISS 是一个隐式 do-loop，它分 3 个阶段进行：首先计算动量粒子的调子，然后计算 $plus.minus delta p / p$ 非动量粒子；在每个阶段，FIT 确保参考粒子（11 组中的第一个粒子）位于闭合轨道上], "figures/tab_10_6.jpg", width: 90%)
+#tabimg("10.7", [仿真输入数据文件：TWISS命令，获取束流矩阵、动量压缩、色品等。初始参考坐标在OBJET下为12 MeV； 150 MeV 的参考坐标（替代之前的坐标）已作为注释添加。 TWISS 是一个隐式 do-loop，它分 3 个阶段进行：首先计算动量粒子的调子，然后计算 $plus.minus delta p / p$ 非动量粒子；在每个阶段，FIT 确保参考粒子（11 组中的第一个粒子）位于闭合轨道上], "figures/tab_10_6.svg", width: 90%)
 
-#tabimg("10.8", [ZGOUBI.res 执行列表中 TWISS 计算的结果，包括波束矩阵、曲调、动量压缩、色品], "figures/tab_10_7.jpg", width: 90%)
+#tabimg("10.8", [ZGOUBI.res 执行列表中 TWISS 计算的结果，包括波束矩阵、曲调、动量压缩、色品], "figures/tab_10_7.svg", width: 90%)
 
 #exer("10.4", [运动包络。])
 
@@ -910,11 +910,11 @@ TWISS 关键字与 OBJET\[KOBJ$=$5\] 同时使用，计算包括色品在内的�
 
 保留第一种方法，这里。在 FFAG 下设置 IL$=$2，以便在 ZGOUBI.plt 中逐步记录粒子数据。图 10.25 给出了 12 和 150 MeV 下束流穿过单元的轨迹图。
 
-#fig("10.25", [穿过 FFAG 三重态单元的径向（左）和轴向（右）束流轨迹；顶行：12 MeV，底行：150 MeV。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[8, 2\] 选择 Y（半径）与 X（方位角）\[或 2/\[8, 4\] 选择 Z（轴坐标）\]； 7 绘制], "figures/fig_10_24.jpg", width: 86%)
+#fig("10.25", [穿过 FFAG 三重态单元的径向（左）和轴向（右）束流轨迹；顶行：12 MeV，底行：150 MeV。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[8, 2\] 选择 Y（半径）与 X（方位角）\[或 2/\[8, 4\] 选择 Z（轴坐标）\]； 7 绘制], "figures/fig_10_24.svg", width: 86%)
 
 粒子轨迹由在径向和轴向平面上的小不变值（椭圆）上取得的初始坐标得出，即 $epsilon_Y / pi = epsilon_Z / pi = 0.1$ mm（表 10.9）。椭圆上初始坐标的定义使用关键字 OBJET\[KOBJ$=$8\]。椭圆参数$alpha_(Y thin Z)$、$beta_(Y thin Z)$取自之前练习的 TWISS 结果（表 10.8）。
 
-#tabimg("10.9", [仿真输入数据文件：适当的OBJET，使用KOBJ$=$8，通过初始参考轨道坐标和库朗不变值定义束], "figures/tab_10_8.jpg", width: 90%)
+#tabimg("10.9", [仿真输入数据文件：适当的OBJET，使用KOBJ$=$8，通过初始参考轨道坐标和库朗不变值定义束], "figures/tab_10_8.svg", width: 90%)
 
 请注意，相当大的初始不变量值（$0.1 pi$mm）导致两个运动轻微耦合（存在非零轴向运动），初始椭圆不变量在传播过程中并未严格保留，一些拖尾显示，请参见下一个问题。
 
@@ -937,7 +937,7 @@ $)
 
 多圈跟踪表明，0.1 毫米的运动不变量足够大，以至于 (i) 它们因场非线性而扭曲（与近轴运动情况下的椭圆相比），以及 (ii) Y 和 Z 运动具有非线性耦合。如图 10.26 所示，它显示了在 $epsilon_Y / pi = epsilon_Z / pi = 0.1$ mm 椭圆和 $epsilon_Y / pi = epsilon_Z / pi = 1 thin mu$m 椭圆上获取初始坐标的两种情况下的相空间运动。在第一种情况下，运动不是椭圆形的，而在第二种情况下，近轴条件下，相空间肖像是椭圆形，没有可见的耦合（在两个平面上都是薄椭圆形）。
 
-#fig("10.26", [多圈跟踪：径向（左）和轴向（右）相空间运动，在 FFAG 三联体单元的末端（漂移中间）观察到；顶行：12 MeV，底行：150 MeV。中心准椭圆运动为$epsilon_Y / pi = epsilon_Z / pi = 1 thin mu$m，外部运动（扭曲和耦合）为$epsilon_Y / pi = epsilon_Z / pi = 0.1$mm。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2, 3\] 选择 T 与 Y（或 2/\[4, 5\] 选择 P 与 Z）； 7 绘制], "figures/fig_10_25.jpg", width: 86%)
+#fig("10.26", [多圈跟踪：径向（左）和轴向（右）相空间运动，在 FFAG 三联体单元的末端（漂移中间）观察到；顶行：12 MeV，底行：150 MeV。中心准椭圆运动为$epsilon_Y / pi = epsilon_Z / pi = 1 thin mu$m，外部运动（扭曲和耦合）为$epsilon_Y / pi = epsilon_Z / pi = 0.1$mm。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2, 3\] 选择 T 与 Y（或 2/\[4, 5\] 选择 P 与 Z）； 7 绘制], "figures/fig_10_25.svg", width: 86%)
 
 #exer("10.5", [FFAG 环中的加速循环，使用 RF 程序。])
 
@@ -956,7 +956,7 @@ $)
 
 典型的事先检查：最好首先通过生成和检查一些闭合轨道或一圈波束矩阵来验证用于加速的输入数据文件。表 10.10 给出了该目标的输入数据文件。表 10.11 给出了由此获得的 ZGOUBI.res 执行列表的摘录，它们显示了预期半径分别为 $Y_0 = 440.5$ cm (10 MeV) 和 $Y_0 = 526.9$ cm (200 MeV) 的周期轨道，以及预期束流矩阵（与表 10.8 相比）。
 
-#tabimg("10.10", [模拟输入数据文件：检查加速设置的文件。该数据文件源自表 10.12 中的加速度输入文件，提供 10 MeV 和 200 MeV 的周期性矩阵计算，结合 OBJET\[KOBJ$=$5\]（以允许通过 MATRIX 进行计算）、FIT（查找轨道）和 REBELOTE（重复以获得额外动量）], "figures/tab_10_9.jpg", width: 90%)
+#tabimg("10.10", [模拟输入数据文件：检查加速设置的文件。该数据文件源自表 10.12 中的加速度输入文件，提供 10 MeV 和 200 MeV 的周期性矩阵计算，结合 OBJET\[KOBJ$=$5\]（以允许通过 MATRIX 进行计算）、FIT（查找轨道）和 REBELOTE（重复以获得额外动量）], "figures/tab_10_9.svg", width: 90%)
 
 经过这些初步检查，得出了 10 至 200 MeV 加速的输入数据文件集，表 10.12。请注意 INCLUDE 下的“12 \*”，表示 12 个单元格。该单元是一个两侧都有半漂移的偶极三重态，如表 10.4 所示，但要确保以下三个参数的值：
 
@@ -983,9 +983,9 @@ $)
 
 结果是场和导数 \[33、第 1.2 节 和 1.2.1\] 使用$3 times 3$ 节点飞行网格技术计算（即“2”代表，“10”代表网格尺寸，取等于$Delta s / 10$），而在之前的练习中，给定KIRD$=$0，场和导数是根据（硬编码）分析表达式计算的 \[33，B 部分，FFAG\] \[35\]。
 
-#tabimg("10.11", [输出文件：检查加速设置的文件。该表显示了 ZGOUBI.res 执行列表的摘录，遵循表 10.10 中的输入数据文件，即 10 MeV 的闭合轨道、矩阵和调谐（相对动量 D$=$0.2491，顶部）和 200 MeV（D$=$1.1689，底部）部分）。粒子 1 是用于计算传输矩阵的参考粒子，从中推导出束流矩阵], "figures/tab_10_10.jpg", width: 90%)
+#tabimg("10.11", [输出文件：检查加速设置的文件。该表显示了 ZGOUBI.res 执行列表的摘录，遵循表 10.10 中的输入数据文件，即 10 MeV 的闭合轨道、矩阵和调谐（相对动量 D$=$0.2491，顶部）和 200 MeV（D$=$1.1689，底部）部分）。粒子 1 是用于计算传输矩阵的参考粒子，从中推导出束流矩阵], "figures/tab_10_10.svg", width: 90%)
 
-#tabimg("10.12", [模拟输入数据文件：使用 ZGOUBI.freqLaw.In RF 程序文件将质子从 10 MeV 加速到约 200 MeV。注意：在这种非线性场中，步长必须在厘米范围内才能实现多圈精度（确保将 INCLUDE 文件 SFFAGCell.inc，表 10.4 中的“1.”（cm）替换为“3.0079078598”）。注意：此文件及其所使用的所有 INCLUDE 文件均可在 ZGOUBI SourceForge 存储库中找到，网址为 https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/FFAG\_scaling/radialSectorTriplet\_KEK/accelerationCycle], "figures/tab_10_11.jpg", width: 90%)
+#tabimg("10.12", [模拟输入数据文件：使用 ZGOUBI.freqLaw.In RF 程序文件将质子从 10 MeV 加速到约 200 MeV。注意：在这种非线性场中，步长必须在厘米范围内才能实现多圈精度（确保将 INCLUDE 文件 SFFAGCell.inc，表 10.4 中的“1.”（cm）替换为“3.0079078598”）。注意：此文件及其所使用的所有 INCLUDE 文件均可在 ZGOUBI SourceForge 存储库中找到，网址为 https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/FFAG\_scaling/radialSectorTriplet\_KEK/accelerationCycle], "figures/tab_10_11.svg", width: 90%)
 
 设置加速度，现在：
 
@@ -1017,9 +1017,9 @@ $)
   )
 ]
 
-#tabimg("10.13", [仿真输入数据文件：在10-200 MeV范围内搜索几十个能量的闭合轨道，用于制作ZGOUBI.freqLaw.In RF程序文件], "figures/tab_10_12.jpg", width: 90%)
+#tabimg("10.13", [仿真输入数据文件：在10-200 MeV范围内搜索几十个能量的闭合轨道，用于制作ZGOUBI.freqLaw.In RF程序文件], "figures/tab_10_12.svg", width: 90%)
 
-#tabimg("10.14", [RF程序文件ZGOUBI.freqLaw.In的顶部和底部部分，由ZGOUBI在使用CAVITE\[IOPT$=$6\]时读取。 ZGOUBI 实际上只需要匝数（第 1 列）和旋转时间（根据单元格上的累积飞行时间计算得出）（第 4 列）], "figures/tab_10_13.jpg", width: 90%)
+#tabimg("10.14", [RF程序文件ZGOUBI.freqLaw.In的顶部和底部部分，由ZGOUBI在使用CAVITE\[IOPT$=$6\]时读取。 ZGOUBI 实际上只需要匝数（第 1 列）和旋转时间（根据单元格上的累积飞行时间计算得出）（第 4 列）], "figures/tab_10_13.svg", width: 90%)
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -1034,7 +1034,7 @@ $)
 
 加速度仿真文件如表10.12。纵向和横向运动样本如图 10.27 所示。在这些模拟中，积分步长为$Delta s = 1$ cm。以 KIRD$=$0 代替（参见上面的注释），其余所有不变，将导致边际差异。
 
-#fig("10.27", [加速度从 10 到 200 MeV。顶行：在加速周期内，RF 相位（左）和相对动量（右）与匝数的函数关系。底行：垂直偏移（左）和垂直角度（右）。运动阻尼由式（10.22）给出，即Z阻尼$prop sqrt(R / p)$、P阻尼$prop 1 / sqrt(R p)$和归一化不变量$p epsilon_Z =$常数], "figures/fig_10_26.jpg", width: 86%)
+#fig("10.27", [加速度从 10 到 200 MeV。顶行：在加速周期内，RF 相位（左）和相对动量（右）与匝数的函数关系。底行：垂直偏移（左）和垂直角度（右）。运动阻尼由式（10.22）给出，即Z阻尼$prop sqrt(R / p)$、P阻尼$prop 1 / sqrt(R p)$和归一化不变量$p epsilon_Z =$常数], "figures/fig_10_26.svg", width: 86%)
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -1049,7 +1049,7 @@ $)
 
 此处使用 MCOBJET\[KOBJ$=$3\]，用随机横坐标填充初始高斯分布。 MCOBJET 中所需的周期光学函数取自 10.11 中的 10 MeV 束流矩阵，即表 $alpha_x = alpha_y = 0$、$beta_x = 0.7268$ m、$beta_x = 4.4988$ m。这产生
 
-#codefig("figures/fig_10_27.jpg", width: 90%)
+#codefig("figures/fig_10_27.svg", width: 90%)
 
 替换表 10.12 中的 OBJET。
 
@@ -1057,9 +1057,9 @@ $)
 
 这一系列练习涉及图 10.10 中所示的 180 MeV 螺旋扇形质子治疗 FFAG 设计，以及使用 FFAG-SPI 进行的模拟。表 10.2 \[22, 26–28\] 给出了环及其单元偶极子的设计参数。细胞几何形状如图 10.28 所示，穿过一对细胞的轨道如图 10.29 所示。请注意偶极子两侧都存在场钳，这些可以通过在主偶极子附近添加狭窄的负场螺旋扇区来在 FFAG-SPI 中进行模拟 \[27\]。
 
-#fig("10.28", [RACCAM 螺旋扇形偶极子和$2 pi / 10$ 单元的草图。 O 是环的中心，EFB 形成扇形角 A。请注意，参考轨道不是严格的圆形，沿着 $2 pi / N$ 弧上的轨迹，弯曲半径不是恒定的（恒定场线是 R 半径弧，以 O 为中心）。可以看到场夹（虚线）位于偶极子的两侧], "figures/fig_10_28.jpg", width: 86%)
+#fig("10.28", [RACCAM 螺旋扇形偶极子和$2 pi / 10$ 单元的草图。 O 是环的中心，EFB 形成扇形角 A。请注意，参考轨道不是严格的圆形，沿着 $2 pi / N$ 弧上的轨迹，弯曲半径不是恒定的（恒定场线是 R 半径弧，以 O 为中心）。可以看到场夹（虚线）位于偶极子的两侧], "figures/fig_10_28.svg", width: 86%)
 
-#fig("10.29", [ZGOUBI 中 RACCAM FFAG 环的一对单元的模拟，包括一些轨道，使用关键字 FFAG-SPI。仿真包括偶极子两侧的场钳], "figures/fig_10_29.jpg", width: 86%)
+#fig("10.29", [ZGOUBI 中 RACCAM FFAG 环的一对单元的模拟，包括一些轨道，使用关键字 FFAG-SPI。仿真包括偶极子两侧的场钳], "figures/fig_10_29.svg", width: 86%)
 
 #exer("10.6", [生成二维场地图。使用托斯卡。])
 
@@ -1092,9 +1092,9 @@ $)
 
 ，半径为 $R_0 = 346.031$ cm，扇形开口为 $A T = 45.83662^compose$。 AT 包括超出周期的 $36^compose$ 角范围的额外范围，以避免切断场尾部。在此过程中，FFAG-SPI KPOS 参数的角度 TE 和 TS 用于重新建立$36^compose$ 周期性。这会在$N_r times N_theta = 29 times 81$节点二维网格划分上生成中平面场$B_Z ( R thin theta )$，如图10.30所示。请注意，如果需要 3D 地图，则可以在 OBJET 中添加 $Z_0$ 采样，因为 CONSTY 还会强制 Z 为其初始值 $Z_0$。
 
-#tabimg("10.15", [仿真输入数据文件 RACCAMCell.inc：RACCAM $36^compose$ 单元，由螺旋扇形偶极子组成。 FFAG-SPI 关键字允许在 AT 角扇区中定义最多 5 个独立偶极子；在本例中仅定义了一个，以便在单个偶极子中生成场（注意：由于 FFAG-SPI 可以容纳 5 个偶极子，因此可以通过在主偶极子的每一侧添加反向场窄扇区来模拟场钳）。 OPTIONS\[CONSTY ON\] 允许通过光线跟踪一组具有恒定半径的轨迹来生成场图。当前文件还定义了序列段\#S\_RACCAMCell 到\#E\_RACCAMCell，以供后续练习中的 INCLUDE 使用], "figures/tab_10_14.jpg", width: 90%)
+#tabimg("10.15", [仿真输入数据文件 RACCAMCell.inc：RACCAM $36^compose$ 单元，由螺旋扇形偶极子组成。 FFAG-SPI 关键字允许在 AT 角扇区中定义最多 5 个独立偶极子；在本例中仅定义了一个，以便在单个偶极子中生成场（注意：由于 FFAG-SPI 可以容纳 5 个偶极子，因此可以通过在主偶极子的每一侧添加反向场窄扇区来模拟场钳）。 OPTIONS\[CONSTY ON\] 允许通过光线跟踪一组具有恒定半径的轨迹来生成场图。当前文件还定义了序列段\#S\_RACCAMCell 到\#E\_RACCAMCell，以供后续练习中的 INCLUDE 使用], "figures/tab_10_14.svg", width: 90%)
 
-#fig("10.30", [使用 FFAG-SPI 理论模型：实验室框架中 RACCAM 螺旋扇形偶极子中的中面磁场（$X = R cos theta$ 和 $Y = R sin theta$）。网格划分几何结构是通过对 29 个粒子进行射线追踪而获得的，这些粒子被迫在半径上均匀分布的圆形轨迹上，并具有恒定的角积分步长。 FFAG-SPI采用式（10.15）的螺旋扇形解析场模型], "figures/fig_10_30.jpg", width: 86%)
+#fig("10.30", [使用 FFAG-SPI 理论模型：实验室框架中 RACCAM 螺旋扇形偶极子中的中面磁场（$X = R cos theta$ 和 $Y = R sin theta$）。网格划分几何结构是通过对 29 个粒子进行射线追踪而获得的，这些粒子被迫在半径上均匀分布的圆形轨迹上，并具有恒定的角积分步长。 FFAG-SPI采用式（10.15）的螺旋扇形解析场模型], "figures/fig_10_30.svg", width: 86%)
 
 使用 TOSCA。
 
@@ -1121,11 +1121,9 @@ CYCLOTRON 模拟可以在 ZGOUBI SourceForge 存储库中找到，输入数据�
 
 https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/cyclotron/PSI/usingCYCLOTRON。
 
-#tabimg("10.16", [模拟输入数据文件：找到一组不同动量的闭合轨道。 INCLUDE 是表 10.15 中的 FFAG-SPI 螺旋偶极子段，位于 LABEL1 $\# S \_ R A C C A M C e l l$ 和 $\# E \_ R A C C A M C e l l$ 内。 REBELOTE do-loop 完成后，SYSTEM 将在临时文件夹 ./tempo 中启动后续的 ZGOUBI 作业，plotOrbits.dat], "figures/tab_10_15.jpg", width: 85.6%)
+#tabimg("10.16", [模拟输入数据文件：找到一组不同动量的闭合轨道。 INCLUDE 是表 10.15 中的 FFAG-SPI 螺旋偶极子段，位于 LABEL1 $\# S \_ R A C C A M C e l l$ 和 $\# E \_ R A C C A M C e l l$ 内。 REBELOTE do-loop 完成后，SYSTEM 将在临时文件夹 ./tempo 中启动后续的 ZGOUBI 作业，plotOrbits.dat], "figures/tab_10_15.svg", width: 85.6%)
 
-#exer("10.7", [周期轨道。])
-
-轨道，扇形
+#exer("10.7", [轨道，扇形])
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -1158,9 +1156,9 @@ SYSTEM 下接下来的两个 gnuplot 命令启动绘图，结果如图 10.31 所
 
 围绕环的轨道图可以从之前的射线追踪中获得，例如使用 gnuplot 中的循环以 $36^compose$ 为步长增加极角，从 ZGOUBI.plt 读取整个单元格的粒子数据；如图10.32所示。
 
-#fig("10.31", [穿过 RACCAM FFAG 螺旋扇形偶极子的周期性轨道和场。左：FFAG-SPI 模拟中轨道扇形穿过 AT$=$45.83$""^compose$ 弧度范围（一个单元为 36$""^compose$），不同质子能量范围为 15–180 MeV。右：沿着这些轨道经历的场，随着能量的增加而增加], "figures/fig_10_31.jpg", width: 86%)
+#fig("10.31", [穿过 RACCAM FFAG 螺旋扇形偶极子的周期性轨道和场。左：FFAG-SPI 模拟中轨道扇形穿过 AT$=$45.83$""^compose$ 弧度范围（一个单元为 36$""^compose$），不同质子能量范围为 15–180 MeV。右：沿着这些轨道经历的场，随着能量的增加而增加], "figures/fig_10_31.svg", width: 86%)
 
-#fig("10.32", [围绕 10 单元螺旋扇形 RACCAM 环的 15 个闭合轨道，范围为 15 至 180 MeV], "figures/fig_10_32.jpg", width: 86%)
+#fig("10.32", [围绕 10 单元螺旋扇形 RACCAM 环的 15 个闭合轨道，范围为 15 至 180 MeV], "figures/fig_10_32.svg", width: 86%)
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -1186,7 +1184,7 @@ SYSTEM 下接下来的两个 gnuplot 命令启动绘图，结果如图 10.31 所
   )
 ]
 
-#fig("10.33", [平均闭轨道半径$R = cal(C) / 2 pi$ 对相对动量的依赖性。标记来自一圈射线追踪。实线来自理论，用于比较，在对 $k = 5$（表 10.2）采用式（10.8）和参考动量$p_(upright("ref")) = 608.422$ MeV/c（180 MeV，半径$R_0 = 3.46031$ m）之后。它们的不同之处在于 $approx 1 %$], "figures/fig_10_33.jpg", width: 86%)
+#fig("10.33", [平均闭轨道半径$R = cal(C) / 2 pi$ 对相对动量的依赖性。标记来自一圈射线追踪。实线来自理论，用于比较，在对 $k = 5$（表 10.2）采用式（10.8）和参考动量$p_(upright("ref")) = 608.422$ MeV/c（180 MeV，半径$R_0 = 3.46031$ m）之后。它们的不同之处在于 $approx 1 %$], "figures/fig_10_33.svg", width: 86%)
 
 #exer("10.8", [曲调的动量依赖性。])
 
@@ -1205,9 +1203,9 @@ SYSTEM 下接下来的两个 gnuplot 命令启动绘图，结果如图 10.31 所
 
 表 10.17 中的输入数据文件计算一系列不同动量的单元$[ T_(i j) ] ( p )$ 的动量相关传输矩阵。
 
-#tabimg("10.17", [模拟输入数据文件：计算一系列动量的单元一阶传输矩阵。在矩阵计算之前，通过 FIT 或 FIT2 找到闭合轨道。 INCLUDE 是表 10.15 中的 FFAG-SPI 螺旋偶极子段，位于 LABEL1 $\# S \_ R A C C A M C e l l$ 和 $\# E \_ R A C C A M C e l l$ 内], "figures/tab_10_16.jpg", width: 90%)
+#tabimg("10.17", [模拟输入数据文件：计算一系列动量的单元一阶传输矩阵。在矩阵计算之前，通过 FIT 或 FIT2 找到闭合轨道。 INCLUDE 是表 10.15 中的 FFAG-SPI 螺旋偶极子段，位于 LABEL1 $\# S \_ R A C C A M C e l l$ 和 $\# E \_ R A C C A M C e l l$ 内], "figures/tab_10_16.svg", width: 90%)
 
-#fig("10.34", [径向 ($nu_R$) 和轴向 ($nu_Z$) 调谐，作为相对动量的函数（$p / p_(upright("ref")) = 1$ 对于 180 MeV）。惩罚值（分散的方块，右侧垂直刻度）监控 FIT 运行，它们必须很小才能确认 FIT 的收敛。左：随着半径缓慢增加间隙高度（从而增加边缘范围）的情况：$g ( R ) = g_0 (R_0 / R)^(- 0.52)$。右：间隙高度随半径线性增加（因此条纹范围线性增加）的情况：$g ( R ) = g_0 (R / R_0)$，$nu_Z$ 现在是常数], "figures/fig_10_34.jpg", width: 86%)
+#fig("10.34", [径向 ($nu_R$) 和轴向 ($nu_Z$) 调谐，作为相对动量的函数（$p / p_(upright("ref")) = 1$ 对于 180 MeV）。惩罚值（分散的方块，右侧垂直刻度）监控 FIT 运行，它们必须很小才能确认 FIT 的收敛。左：随着半径缓慢增加间隙高度（从而增加边缘范围）的情况：$g ( R ) = g_0 (R_0 / R)^(- 0.52)$。右：间隙高度随半径线性增加（因此条纹范围线性增加）的情况：$g ( R ) = g_0 (R / R_0)$，$nu_Z$ 现在是常数], "figures/fig_10_34.svg", width: 86%)
 
 OBJET\[KOBJ$=$5\] 通过 MATRIX 定义了一组具有适当初始坐标的 13 个粒子，用于矩阵计算。在矩阵计算之前，通过 FIT 找到动量相关的闭合轨道。 REBELOTE 改变 OBJET 中的相对动量 D，并重复该过程。 MATRIX\[PRINT\]将传输系数与从周期性假设（通过MATRIX\[IFOC$=$10+1 period\]指定）获得的波束矩阵和调谐一起记录到ZGOUBI.MATRIX.out，即从识别（第 14.5.2 节）
 
@@ -1274,9 +1272,9 @@ TWISS 关键字与 OBJET\[KOBJ$=$5\] 同时使用，计算包括色品在内的�
 
 动量压缩预计满足$alpha = frac(Delta cal(C), cal(C)) / frac(Delta p, p) = 1 / ( 1 + k )$。在当前设计$k = 5$中，产生$alpha = 0.1666$。这种近似在高能量下是可以接受的，计算出$alpha = 0.1666$（表10.19），相当接近$1 / ( 1 + k )$，但是在低能下数值积分产生$alpha = 0.60$则不可接受。这种差异可能是由于较小轨道半径（与边缘场范围相比磁体较短）处较大的颤振造成的，进一步的研究留给读者。
 
-#tabimg("10.18", [仿真输入数据文件：TWISS 命令，获取周期束流矩阵、动量压缩、色品等。OBJET 下的初始参考坐标为 15 MeV。 TWISS 分 3 个阶段进行：首先计算动量粒子的音调，然后计算 $plus.minus delta p / p$ 非动量粒子；在每个阶段，FIT 确保参考粒子（11 组中的第一个粒子）位于闭合轨道上。 INCLUDE 使用表 10.15 中定义的 \#S\_RACCAMCell 到 \#E\_RACCAMCell 段], "figures/tab_10_17.jpg", width: 90%)
+#tabimg("10.18", [仿真输入数据文件：TWISS 命令，获取周期束流矩阵、动量压缩、色品等。OBJET 下的初始参考坐标为 15 MeV。 TWISS 分 3 个阶段进行：首先计算动量粒子的音调，然后计算 $plus.minus delta p / p$ 非动量粒子；在每个阶段，FIT 确保参考粒子（11 组中的第一个粒子）位于闭合轨道上。 INCLUDE 使用表 10.15 中定义的 \#S\_RACCAMCell 到 \#E\_RACCAMCell 段], "figures/tab_10_17.svg", width: 90%)
 
-#tabimg("10.19", [ZGOUBI.res 执行列表中 TWISS 计算的结果，包括束流矩阵、曲调、动量压缩因子和近零色品], "figures/tab_10_18.jpg", width: 90%)
+#tabimg("10.19", [ZGOUBI.res 执行列表中 TWISS 计算的结果，包括束流矩阵、曲调、动量压缩因子和近零色品], "figures/tab_10_18.svg", width: 90%)
 
 #exer("10.9", [束流包络，光学功能])
 
@@ -1292,9 +1290,9 @@ $)
 
 传输矩阵$T ( s arrow.l s_0 )$可以在射线追踪过程中从ZGOUBI.plt中存储的粒子坐标逐步计算出来。 ZGOUBI 工具箱中的一个工具 betaFromPlt \[36\] 就可以做到这一点，它需要使用 13 粒子 OBJET\[KOBJ$=$5\]，并使用 FFAG-SPI\[IL$=$2\] 或等效的 OPTIONS\[.plt 2\] 在 ZGOUBI.plt 中记录逐步粒子数据。这个方法在其他各种练习中都有使用，可以参考。
 
-#tabimg("10.20", [模拟输入数据文件：射线追踪两个具有不同动量的粒子穿过一个单元，超过 110 次。初始径向和轴向坐标取于 $epsilon_(Y thin Z) / pi = 10^(- 8)$ m 不变量。 INCLUDE 使用表 10.15 中定义的段 \[\#S\_RACCAMCell:\#E\_RACCAMCell\]], "figures/tab_10_19.jpg", width: 90%)
+#tabimg("10.20", [模拟输入数据文件：射线追踪两个具有不同动量的粒子穿过一个单元，超过 110 次。初始径向和轴向坐标取于 $epsilon_(Y thin Z) / pi = 10^(- 8)$ m 不变量。 INCLUDE 使用表 10.15 中定义的段 \[\#S\_RACCAMCell:\#E\_RACCAMCell\]], "figures/tab_10_19.svg", width: 90%)
 
-#fig("10.35", [左：两个粒子的轴向偏移 Z(s)，一个为 15 MeV，另一个为 180 MeV，超过 110 个穿过 45.83$""^compose$ 弧（FFAG-SPI 中场区域 AT 的范围，而周期为 36$""^compose$）。两个粒子均采用轴向不变量 $epsilon_Z / pi = 10^(- 8)$ m。该多通道图生成束流包络：粒子偏移的极值。右：$Z ( s )^2 / epsilon_Z$的图表，其极值代表贝塔函数幅度$beta_Z ( s )$。使用zpop获得的图表，左：菜单7； 1/1 打开ZGOUBI.plt； 2/\[8,4\] 选择 Z 与 X（方位角）； 7 绘图；右：菜单7：3/14 将轴坐标更改为$Z^2 "/"$constant], "figures/fig_10_35.jpg", width: 86%)
+#fig("10.35", [左：两个粒子的轴向偏移 Z(s)，一个为 15 MeV，另一个为 180 MeV，超过 110 个穿过 45.83$""^compose$ 弧（FFAG-SPI 中场区域 AT 的范围，而周期为 36$""^compose$）。两个粒子均采用轴向不变量 $epsilon_Z / pi = 10^(- 8)$ m。该多通道图生成束流包络：粒子偏移的极值。右：$Z ( s )^2 / epsilon_Z$的图表，其极值代表贝塔函数幅度$beta_Z ( s )$。使用zpop获得的图表，左：菜单7； 1/1 打开ZGOUBI.plt； 2/\[8,4\] 选择 Z 与 X（方位角）； 7 绘图；右：菜单7：3/14 将轴坐标更改为$Z^2 "/"$constant], "figures/fig_10_35.svg", width: 86%)
 
 #exer("10.10", [周期稳定域])
 
@@ -1317,7 +1315,7 @@ $)
 
 得到$( k thin zeta )$ 和$( nu_R thin nu_Z )$ 稳定性图，如图 10.36 所示。相关性主要是$nu_R$随k增加以及$nu_Z$随$zeta$增加，然而这两个量并未完全解耦，增加k（分别为$zeta$）对$nu_Z$（分别为$nu_R$）。
 
-#fig("10.36", [k 和$zeta$ 的扫描。左：$( k thin zeta )$稳定域，右：对应的$( nu_R thin nu_Z )$稳定域。在这两个图中，都显示了一个特定的工作点$( k thin zeta ) = ( 4.415 thin 50.36 )$以供说明（与这些练习中的工作点$( k thin zeta ) = ( 5 thin 53.7 )$不同）。这次扫描还使用了矩阵代码，结果明显不同，此处显示它们以供比较], "figures/fig_10_36.jpg", width: 86%)
+#fig("10.36", [k 和$zeta$ 的扫描。左：$( k thin zeta )$稳定域，右：对应的$( nu_R thin nu_Z )$稳定域。在这两个图中，都显示了一个特定的工作点$( k thin zeta ) = ( 4.415 thin 50.36 )$以供说明（与这些练习中的工作点$( k thin zeta ) = ( 5 thin 53.7 )$不同）。这次扫描还使用了矩阵代码，结果明显不同，此处显示它们以供比较], "figures/fig_10_36.svg", width: 86%)
 
 #exer("10.11", [运动稳定性极限])
 
@@ -1339,7 +1337,7 @@ $)
 
 这将产生如图 10.12 所示的水平和垂直相空间肖像。
 
-#tabimg("10.21", [模拟输入数据文件：跟踪一个粒子，1000 圈。向上推 $Y_0$ 可找到稳定性极限。如果需要，使用完整的环（10 个单元）可以引入非系统错误（例如，使用 ERRORS 关键字的随机场或定位错误）。如果仅对系统误差或非线性感兴趣，则使用单个单元], "figures/tab_10_20.jpg", width: 90%)
+#tabimg("10.21", [模拟输入数据文件：跟踪一个粒子，1000 圈。向上推 $Y_0$ 可找到稳定性极限。如果需要，使用完整的环（10 个单元）可以引入非系统错误（例如，使用 ERRORS 关键字的随机场或定位错误）。如果仅对系统误差或非线性感兴趣，则使用单个单元], "figures/tab_10_20.svg", width: 90%)
 
 #exer("10.12", [动态孔径扫描])
 
@@ -1359,7 +1357,7 @@ DA 扫描是通过重复之前的（练习 10.11）稳定性极限搜索获得�
 
 ZGOUBI 工具箱中可用的外部程序 searchDA \[38\] 可以做到这一点。练习结果如图 10.37 所示。
 
-#fig("10.37", [(Y,Z) 空间中的动态孔径，分别为 15、57 和 180 MeV。这里的原点 x $=$ 0 位于关注动量的闭合轨道上], "figures/fig_10_37.jpg", width: 86%)
+#fig("10.37", [(Y,Z) 空间中的动态孔径，分别为 15、57 和 180 MeV。这里的原点 x $=$ 0 位于关注动量的闭合轨道上], "figures/fig_10_37.svg", width: 86%)
 
 #exer("10.13", [加速度，横向 Betatron 阻尼])
 
@@ -1398,7 +1396,7 @@ ZGOUBI 工具箱中可用的外部程序 searchDA \[38\] 可以做到这一点�
 
 生成的径向和轴向相空间如图 10.38 所示。电子感应加速器阻尼满足式（10.22）、10.23。几何标度的同位旋转在轴向相空间图中很明显。
 
-#fig("10.38", [加速度从 15 到 180 MeV。径向和轴向相空间。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2, 3\] 选择 T（角度）与 Y（半径）\[或 2/\[4, 5\]，选择 P 与 Z\]； 7 绘制], "figures/fig_10_38.jpg", width: 86%)
+#fig("10.38", [加速度从 15 到 180 MeV。径向和轴向相空间。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2, 3\] 选择 T（角度）与 Y（半径）\[或 2/\[4, 5\]，选择 P 与 Z\]； 7 绘制], "figures/fig_10_38.svg", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[10.4.3　FFAG 加速方法]
 

@@ -144,7 +144,7 @@
 
 #fig(28, [本图显示种群中多个个体的序列，突出单核苷酸多态性（SNP）如何定义不同单倍型。每一行代表一条个体序列，特定位置上的变异被标出。所示 SNP 为 C/T、A/C 和 G/A，它们区分了不同单倍型。例如，第一条和第四条序列共享同一单倍型，由第 1 位的 C、第 2 位的 A 和第 3 位的 G 界定；而第二条和第三条序列代表另一单倍型，在相同位置为 T、C、A。鼠类矢量插图由 Gwilz 绘制（CC BY-SA 4.0）。], cetz-haplotype(), w: 98%)
 
-#fig(29, [蓝贻贝（*Mytilus edulis*）的单倍型网络，显示新英格兰海岸遗传变异的分布。每种颜色代表一个不同种群，每个圆圈代表一个特定单倍型。连线代表一个突变步长，连线上的数字代表额外的突变步长，虚线代表超过 60 个突变步长。SPC（康涅狄格州 Stonington Point）、PMA（马萨诸塞州普利茅斯）、MEC（缅因州）、PRI（罗德岛州 Point Judith）、GGM（缅因州—站点 2）、SMA（马萨诸塞州 Sandwich）。（网络由惠顿学院生物学专业学生 Megan Kelleher 与 Madison Faulkingham 构建：“新英格兰海岸蓝贻贝的遗传连通性——2024 年春季 BIO 317L，惠顿学院”。）], image("../figures/fig29_haplotype_network.png", width: 84%), w: 84%)
+#fig(29, [蓝贻贝（*Mytilus edulis*）的单倍型网络，显示新英格兰海岸遗传变异的分布。每种颜色代表一个不同种群，每个圆圈代表一个特定单倍型。连线代表一个突变步长，连线上的数字代表额外的突变步长，虚线代表超过 60 个突变步长。SPC（康涅狄格州 Stonington Point）、PMA（马萨诸塞州普利茅斯）、MEC（缅因州）、PRI（罗德岛州 Point Judith）、GGM（缅因州—站点 2）、SMA（马萨诸塞州 Sandwich）。（网络由惠顿学院生物学专业学生 Megan Kelleher 与 Madison Faulkingham 构建：“新英格兰海岸蓝贻贝的遗传连通性——2024 年春季 BIO 317L，惠顿学院”。）], image("../figures/fig29_haplotype_network.svg", width: 84%), w: 84%)
 
 #medattrib([
   haplotype © Andrew Davinack，CC BY（署名）许可；重绘示意图。

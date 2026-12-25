@@ -49,7 +49,7 @@
   tetra-projection()
   // 顶键与右下键之间的夹角
   set-style(stroke: (paint: accent, thickness: 0.8pt))
-  arc((0, 0), start: -28deg, stop: 90deg, radius: 0.42)
+  arc((0, 0), start: -28deg, stop: 90deg, radius: 0.42, anchor: "origin")
   set-style(stroke: none)
   content((0.28, 0.36), [$theta$])
 })
@@ -67,7 +67,7 @@
   content((-0.6, 0.94), [$H$], anchor: "east")
   content((-0.6, -0.94), [$H$], anchor: "east")
   set-style(stroke: (paint: accent, thickness: 0.8pt))
-  arc(c, start: 0deg, stop: 120deg, radius: 0.38)
+  arc(c, start: 0deg, stop: 120deg, radius: 0.38, anchor: "origin")
   set-style(stroke: none)
   content((0.22, 0.32), [$theta$])
 })
@@ -158,7 +158,7 @@
   tetra-projection()
   // 标出顶键与右下键的夹角
   set-style(stroke: (paint: accent, thickness: 0.85pt))
-  arc((0, 0), start: -28deg, stop: 90deg, radius: 0.55)
+  arc((0, 0), start: -28deg, stop: 90deg, radius: 0.55, anchor: "origin")
   set-style(stroke: none)
   content((0.46, 0.44), [$109.47 degree$], anchor: "west")
 })

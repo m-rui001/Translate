@@ -224,74 +224,108 @@
 #let fig_8_11() = canvas({
   import draw: *
   let cb = rgb("#dbe5f1"); let sb = rgb("#8faadc")
-  let cyl(x, y, lab, w: 1.15, h: 0.95) = {
-    draw.rect((x - w/2, y - h/2), (x + w/2, y + h/2), fill: rgb("#fdf0e3"), stroke: rgb("#e69138"), radius: 0.04)
-    draw.circle((x, y + h/2), radius: (w/2, 0.13), fill: rgb("#fce5cd"), stroke: rgb("#e69138"))
-    draw.content((x, y - 0.05), text(font: _font, size: 5.8pt, lab), anchor: "center")
+  let amber-st = rgb("#e69138")
+  let amber-fill = rgb("#fdf0e3")
+  let font = ("Times New Roman", "Noto Sans SC")
+
+  // 圆柱形数据存储
+  let cyl(x, y, lab, w: 1.35, h: 1.02) = {
+    draw.rect((x - w/2, y - h/2), (x + w/2, y + h/2), fill: amber-fill, stroke: amber-st, radius: 0.05)
+    draw.circle((x, y + h/2), radius: (w/2, 0.14), fill: rgb("#fce5cd"), stroke: amber-st)
+    draw.content((x, y - 0.04), anchor: "center", text(font: font, size: 6.2pt, fill: _ink, lab))
   }
-  let cont(x, y) = {
+  // 底部小机架图标
+  let rack(x, y) = {
     for k in range(3) {
-      draw.rect((x - 0.35 + k*0.22, y), (x - 0.19 + k*0.22, y + 0.26), fill: white, stroke: _ink, radius: 0.02)
+      draw.rect((x, y), (x + 0.46, y + 0.24), fill: white, stroke: _ink, radius: 0.02)
+      for j in range(3) {
+        draw.line((x + 0.06 + j * 0.12, y + 0.05), (x + 0.06 + j * 0.12, y + 0.19), stroke: (paint: _ink, thickness: 0.5pt))
+      }
     }
-    draw.line((x - 0.42, y + 0.30), (x + 0.38, y + 0.30), stroke: (paint: _ink, thickness: 1pt))
   }
-  // 外层 Onyxia 与 kubernetes
-  draw.rect((0.2, 1.7), (13.8, 7.5), stroke: _st, radius: 0.35)
-  draw.content((10.0, 7.15), text(font: ("Times New Roman", "Noto Serif SC"), size: 8pt, weight: "bold")[Onyxia – SSP Cloud Datalab], anchor: "center")
-  draw.rect((1.5, 3.9), (13.4, 6.9), stroke: _st, radius: 0.15)
-  draw.content((2.3, 6.45), text(font: ("Times New Roman", "Noto Serif SC"), size: 7.6pt, weight: "bold")[kubernetes], anchor: "center")
-  // 上部数据区域
-  draw.rect((3.0, 4.5), (8.8, 6.6), stroke: _st, radius: 0.15)
-  cyl(4.1, 5.75, [训练数据])
+
+  // ---------- 外层：Onyxia - SSP Cloud Datalab ----------
+  draw.rect((0.3, 0.35), (14.1, 8.72), stroke: _st, radius: 0.3)
+  draw.content((11.9, 8.44), anchor: "center", text(font: font, size: 8.6pt, weight: "bold", fill: _ink)[Onyxia – SSP Cloud Datalab])
+
+  // ---------- Kubernetes 区域 ----------
+  draw.content((0.55, 6.95), anchor: "west", text(font: font, size: 7.4pt, weight: "bold", fill: _ink)[kubernetes])
+  draw.rect((2.15, 4.45), (13.35, 8.22), stroke: _st, radius: 0.16)
+
+  // 训练数据 / MLflow 子区域
+  draw.rect((2.75, 4.82), (6.90, 8.02), stroke: _st, radius: 0.14)
+  cyl(4.55, 7.42, [训练数据], w: 1.35, h: 1.00)
   // 存储桶
-  draw.rect((5.1, 6.05), (5.55, 6.35), fill: rgb("#c0392b"), stroke: rgb("#922b21"), radius: 0.05)
-  draw.content((5.32, 5.65), text(font: _font, size: 5.6pt)[存储桶], anchor: "center")
-  cyl(6.9, 5.75, [仪表板\ 数据])
-  cyl(8.1, 5.75, [测试数据])
-  // MLflow
-  draw.rect((3.1, 4.55), (5.7, 5.45), stroke: _st, radius: 0.12)
-  _box(3.45, 5.1, 0.66, 0.52, [模型\ 生产], fill: rgb("#fdf0e3"), size: 5.0pt, stroke: rgb("#e69138"))
-  _box(4.12, 5.1, 0.66, 0.52, [模型\ 暂存], fill: rgb("#fdf0e3"), size: 5.0pt, stroke: rgb("#e69138"))
-  _box(4.79, 5.1, 0.66, 0.52, [模型\ 开发], fill: rgb("#fdf0e3"), size: 5.0pt, stroke: rgb("#e69138"))
-  draw.content((4.4, 4.7), text(font: _font, size: 5.4pt)[记录与版本管理], anchor: "center")
-  draw.content((3.35, 4.55), text(font: ("Times New Roman", "Noto Serif SC"), size: 6.6pt, weight: "bold")[MLflow], anchor: "west")
-  // 数据到模型
-  _ar(3.95, 5.28, 3.8, 5.35)
-  _ar(4.1, 5.28, 4.1, 5.38)
-  _ar(4.25, 5.28, 4.45, 5.35)
-  draw.content((4.55, 5.38), text(font: _font, size: 5.2pt)[训练], anchor: "center")
-  // 底部四个容器组
-  draw.rect((0.75, 2.35), (3.45, 3.75), stroke: _st, radius: 0.15)
-  _box(2.1, 3.15, 1.35, 0.5, [API REST], fill: cb, stroke: sb, size: 6.4pt)
-  cont(1.25, 2.5)
-  draw.rect((4.0, 2.35), (6.7, 3.75), stroke: _st, radius: 0.15)
-  _box(5.35, 3.15, 1.35, 0.5, [Python], fill: cb, stroke: sb, size: 6.4pt)
-  cont(4.5, 2.5)
-  draw.rect((7.3, 2.35), (10.0, 3.75), stroke: _st, radius: 0.15)
-  draw.content((8.65, 3.62), text(font: ("Times New Roman", "Noto Serif SC"), size: 6.4pt, weight: "bold")[Quarto], anchor: "center")
-  _box(8.65, 3.1, 1.35, 0.5, [仪表板], fill: cb, stroke: sb, size: 6.4pt)
-  cont(7.85, 2.5)
-  draw.rect((10.6, 2.35), (13.3, 3.75), stroke: _st, radius: 0.15)
-  draw.content((11.95, 3.62), text(font: ("Times New Roman", "Noto Serif SC"), size: 6.2pt, weight: "bold")[Label Studio], anchor: "center")
-  _box(11.95, 3.1, 1.35, 0.5, [标注\ 仪表板], fill: cb, stroke: sb, size: 5.6pt)
-  cont(11.15, 2.5)
-  // 模型→API（预测）
-  _ar(3.45, 5.05, 2.2, 3.45)
-  draw.content((2.35, 4.45), text(font: _font, size: 5.2pt, fill: luma(60))[预测], anchor: "center")
-  // 数据→仪表板/标注
-  _ar(6.6, 5.3, 8.35, 3.3)
-  _ar(6.9, 5.3, 8.65, 3.38)
-  _ar(8.1, 5.3, 11.6, 3.4)
-  _ar(8.1, 5.3, 11.95, 3.4)
-  // 客户端与标注员
-  _box(5.2, 0.95, 1.6, 0.62, [客户端], fill: rgb("#f8d7d4"), stroke: rgb("#d99694"), size: 7pt)
-  _box(10.6, 0.95, 1.9, 0.62, [数据标注员], fill: rgb("#f8d7d4"), stroke: rgb("#d99694"), size: 7pt)
-  // 查询 / 响应
-  _ar(5.0, 0.75, 1.7, 2.35)
-  _ar(1.7, 2.35, 4.7, 0.75)
-  draw.content((3.1, 1.45), text(font: _font, size: 5.4pt, fill: luma(60))[查询], anchor: "center")
-  draw.content((3.2, 0.75), text(font: _font, size: 5.4pt, fill: luma(60))[响应], anchor: "center")
-  _ar(9.4, 1.2, 8.65, 2.35)
-  draw.content((8.9, 1.55), text(font: _font, size: 5.4pt, fill: luma(60))[查询], anchor: "center")
-  _ar(10.8, 1.25, 11.95, 2.35)
-}, padding: 0.2)
+  draw.rect((6.12, 7.28), (6.58, 7.70), fill: rgb("#c0392b"), stroke: rgb("#922b21"), radius: 0.06)
+  draw.line((6.12, 7.62), (6.58, 7.62), stroke: (paint: rgb("#922b21"), thickness: 0.7pt))
+  draw.content((6.35, 7.05), anchor: "center", text(font: _font, size: 5.8pt, fill: _ink)[存储桶])
+
+  // MLflow 容器
+  draw.rect((2.92, 4.92), (6.75, 6.25), stroke: _st, radius: 0.12)
+  _box(3.62, 5.70, 0.84, 0.62, [模型\ 生产], fill: amber-fill, size: 5.8pt, stroke: amber-st)
+  _box(4.84, 5.70, 0.84, 0.62, [模型\ 暂存], fill: amber-fill, size: 5.8pt, stroke: amber-st)
+  _box(6.06, 5.70, 0.84, 0.62, [模型\ 开发], fill: amber-fill, size: 5.8pt, stroke: amber-st)
+  draw.content((4.84, 5.20), anchor: "center", text(font: _font, size: 5.6pt, fill: _ink)[记录与版本管理])
+  draw.content((4.50, 4.70), anchor: "center", text(font: font, size: 7.2pt, weight: "bold", fill: _ink)[MLflow])
+  // 训练数据 → 三个模型框
+  _ar(4.20, 6.90, 3.62, 6.05)
+  _ar(4.55, 6.90, 4.84, 6.05)
+  _ar(4.90, 6.90, 6.06, 6.05)
+  draw.content((5.05, 6.65), anchor: "center", text(font: _font, size: 5.5pt, fill: luma(60))[训练])
+  // 模型 → 记录与版本管理（短箭头）
+  _ar(3.62, 5.38, 4.55, 5.28)
+  _ar(4.84, 5.38, 4.84, 5.28)
+  _ar(6.06, 5.38, 5.13, 5.28)
+
+  // 仪表板数据 / 测试数据
+  cyl(8.90, 7.42, [仪表板\ 数据], w: 1.45, h: 1.00)
+  cyl(11.65, 7.42, [测试数据], w: 1.45, h: 1.00)
+
+  // ---------- 底部四个应用面板 ----------
+  // API REST
+  draw.rect((0.65, 1.62), (3.45, 3.52), stroke: _st, radius: 0.15)
+  _box(2.08, 2.86, 1.55, 0.56, [API REST], fill: cb, stroke: sb, size: 6.8pt)
+  rack(1.05, 1.95)
+  // Python
+  draw.rect((3.95, 1.62), (6.75, 3.52), stroke: _st, radius: 0.15)
+  _box(5.42, 2.86, 1.45, 0.56, [Python], fill: cb, stroke: sb, size: 6.8pt)
+  rack(4.35, 1.95)
+  // Quarto
+  draw.rect((7.25, 1.62), (10.05, 3.52), stroke: _st, radius: 0.15)
+  draw.content((7.42, 3.32), anchor: "west", text(font: font, size: 6.8pt, weight: "bold", fill: _ink)[Quarto])
+  _box(8.65, 2.82, 1.45, 0.56, [仪表板], fill: cb, stroke: sb, size: 6.8pt)
+  rack(7.65, 1.95)
+  // Label Studio
+  draw.rect((10.55, 1.62), (13.45, 3.52), stroke: _st, radius: 0.15)
+  draw.content((10.70, 3.32), anchor: "west", text(font: font, size: 6.6pt, weight: "bold", fill: _ink)[Label Studio])
+  _box(12.00, 2.82, 1.55, 0.66, [标注\ 仪表板], fill: cb, stroke: sb, size: 5.9pt)
+  rack(10.95, 1.95)
+
+  // ---------- 客户端与数据标注员 ----------
+  _box(5.48, 0.95, 1.80, 0.68, [客户端], fill: rgb("#f8d7d4"), stroke: rgb("#d99694"), size: 7.0pt)
+  _box(10.90, 0.95, 2.15, 0.68, [数据标注员], fill: rgb("#f8d7d4"), stroke: rgb("#d99694"), size: 7.0pt)
+
+  // ---------- 连线 ----------
+  let lab(x, y, body) = {
+    draw.rect((x - 0.34, y - 0.14), (x + 0.34, y + 0.14), fill: white, stroke: none)
+    draw.content((x, y), anchor: "center", text(font: _font, size: 5.8pt, fill: luma(55), body))
+  }
+  // MLflow → API REST：预测
+  _ar(3.05, 5.35, 2.20, 3.25)
+  lab(1.62, 4.15, [预测])
+  // 仪表板数据 → Quarto 仪表板
+  _ar(8.85, 6.82, 8.95, 3.16)
+  // 测试数据 → Quarto 仪表板、Label Studio 标注仪表板
+  _ar(11.45, 6.82, 9.20, 3.16)
+  _ar(11.80, 6.82, 12.25, 3.20)
+  // 客户端：查询 / 响应
+  _ar(4.78, 1.30, 1.95, 1.58)
+  _ar(2.45, 1.58, 5.18, 1.30)
+  lab(3.95, 1.62, [查询])
+  lab(2.80, 1.14, [响应])
+  // 客户端 → Quarto：查询
+  _ar(6.25, 1.34, 8.20, 1.62)
+  lab(7.16, 1.23, [查询])
+  // 数据标注员 → Label Studio
+  _ar(10.90, 1.32, 11.85, 1.62)
+}, padding: 0.15)

@@ -61,13 +61,13 @@ $ H = -sum_(j=1)^n J_j sigma_z(j) sigma_z(j+1) - sum_(j=1)^n h_j sigma_x(j). $
 
 #eqn("32.10")[$ tilde(sigma)_± := R (sigma_x ∓ i sigma_y)/2 R $]
 
-#eqn("32.11")[$ = |∓⟩⟨±| $]
+#eqn("32.11")[$ = #sym.bar.v#box[∓]chevron.r chevron.l#box[$plus.minus$]#sym.bar.v $]
 
 这里
 
 #eqn("32.12")[$ R := 1/sqrt(2) mat(1, 1; 1, -1) $]
 
-是阿达玛变换，而 $|±⟩ := (|0⟩ ± |1⟩)/sqrt(2)$ 是 $sigma_x$ 的特征向量。
+是阿达玛变换，而 $#sym.bar.v#box[$plus.minus$]chevron.r := (|0⟩ ± |1⟩) \/ sqrt(2)$ 是 $sigma_x$ 的特征向量。
 
 为了看出 $a_j$ 对应于费米子湮灭算子，我们注意到 $a_j$ 和
 
@@ -87,15 +87,11 @@ $ H = -sum_(j=1)^n J_j sigma_z(j) sigma_z(j+1) - sum_(j=1)^n h_j sigma_x(j). $
 
 另一方面，当 $j=k$ 时，我们有
 
-#eqn("32.17")[$ {a_j,a_j} = {tilde(sigma)_-^(j),tilde(sigma)_-^(j)} = 0 $]
+#eqn("32.17")[$ {a_j,a_j} = {tilde(sigma)_-^(j), tilde(sigma)_-^(j)} = 2(#sym.bar.v#box[+]chevron.r chevron.l#box[−]#sym.bar.v #sym.bar.v#box[+]chevron.r chevron.l#box[−]#sym.bar.v)^(j) = 0 $]
 
 以及
 
-#eqn("32.18")[$ {a_j,a_j^dagger} = {tilde(sigma)_-^(j),tilde(sigma)_+^(j)} = 1. $]
-
-#eqn("32.17")[$ {a_j,a_j}={tilde(sigma)_-^(j),tilde(sigma)_-^(j)}=2(|+⟩⟨−| |+⟩⟨−|)^(j)=0 $]
-
-#eqn("32.18")[$ {a_j,a_j^dagger}={tilde(sigma)_-^(j),tilde(sigma)_+^(j)}=(|+⟩⟨−| |−⟩⟨+| + |−⟩⟨+| |+⟩⟨−|)^(j)=1. $]
+#eqn("32.18")[$ {a_j,a_j^dagger} = {tilde(sigma)_-^(j), tilde(sigma)_+^(j)} = (#sym.bar.v#box[+]chevron.r chevron.l#box[−]#sym.bar.v #sym.bar.v#box[−]chevron.r chevron.l#box[+]#sym.bar.v + #sym.bar.v#box[−]chevron.r chevron.l#box[+]#sym.bar.v #sym.bar.v#box[+]chevron.r chevron.l#box[−]#sym.bar.v)^(j) = 1. $]
 
 由此，我们得到费米子的反对易关系
 
@@ -158,7 +154,7 @@ $ H = -sum_(j=1)^n J_j sigma_z(j) sigma_z(j+1) - sum_(j=1)^n h_j sigma_x(j). $
 
 #eqn("32.33")[
   $ J'_i:=cases(
-    J_i & i=1,2,dots,n-1,
+    J_i & i in {1, dots, n-1},
     -G J_n & i=n
   ) $
 ]
@@ -363,8 +359,6 @@ $ mat(
 因此
 
 #eqn("32.60")[$ Delta(s) = 2 sqrt((3s-2)^2 + (2pi^2 s(1-s))/n^2 + O(1/n^4)). $]
-
-#eqn("32.60")[$ Delta(s)^2 = frac(12 pi^2, n^2) ((2-3s)^2+s^2(1-s)) + O(1/n^4). $]
 
 令 $frac(d Delta(s)^2, d s)=0$，可知最小值出现在 $s=2/3+O(1/n^2)$ 处，此时最小能隙为
 

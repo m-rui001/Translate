@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 度量代数几何
 // Metric Algebraic Geometry
 // Paul Breiding, Kathlén Kohn, Bernd Sturmfels

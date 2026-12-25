@@ -20,7 +20,7 @@ $ X = f(E_1, ..., E_n); $
 
 在 CFG 中，我们用两个节点表示每个函数调用语句：一个*调用节点*表示从调用者到 $f$ 入口的连接，以及一个*调用后节点*，表示从 $f$ 出口返回后执行恢复的位置：
 
-#fig(image("figures/ch8_call_nodes.png", width: 20%), caption: [函数调用对应的调用节点与调用后节点。])
+#fig(image("figures/ch8_call_nodes.svg", width: 20%), caption: [函数调用对应的调用节点与调用后节点。])
 
 接下来，我们把每个返回语句
 
@@ -30,13 +30,13 @@ return E;
 
 表示为一个使用名为 `result` 的特殊变量的赋值：
 
-#fig(image("figures/ch8_result_node.png", width: 18%), caption: [返回语句建模为对 result 的赋值。])
+#fig(image("figures/ch8_result_node.svg", width: 18%), caption: [返回语句建模为对 result 的赋值。])
 
 如第 2.5 节所述，可以构造 CFG 使得每个函数总是有一个唯一条目节点和一个唯一出口节点。
 
 现在我们可以如下把调用者和被调用者粘合在一起：
 
-#fig(image("figures/ch8_glue.png", width: 72%), caption: [调用者与被调用者 CFG 的粘合。])
+#fig(image("figures/ch8_glue.svg", width: 72%), caption: [调用者与被调用者 CFG 的粘合。])
 
 调用节点与其调用后节点之间的连接由一条特殊边表示（不在 `succ` 和 `pred` 中），我们需要它来传播调用者局部变量的抽象值。
 

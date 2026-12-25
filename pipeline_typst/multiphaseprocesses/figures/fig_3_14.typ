@@ -85,12 +85,12 @@
   box(532, 420, 864, 529)
 
   // --- 框内文字 ---
-  box-text(114, 64, ([Experiments with], [Linear Molecules]))
-  box-text(439, 64, ([Molecular], [Architecture]))
-  box-text(114, 276, ([Model], [Parameters]))
-  box-text(439, 276, ([Architecture], [Parameters]))
-  box-text(278, 474, ([Model], [Framework], [LCT+CALM]))
-  box-text(698, 474, ([Prediction of Thermodynamic], [Properties of Branched], [Molecules]))
+  box-text(114, 64, ([实验对象：], [线性分子]))
+  box-text(439, 64, ([分子], [结构]))
+  box-text(114, 276, ([模型], [参数]))
+  box-text(439, 276, ([结构], [参数]))
+  box-text(278, 474, ([模型], [框架], [LCT+CALM]))
+  box-text(698, 474, ([热力学预测], [支链的性质], [分子]))
 
   // --- 五支箭头 ---
   // 上排两框 → 中排两框（竖直向下）

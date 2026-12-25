@@ -116,7 +116,7 @@ a b c Q = chevron.l a^2b c, a b^2c, a b c^2 chevron.r cong chevron.l b c, a c, a
 $
 而 $disc(chevron.l b c, a c, a b chevron.r) = (a b c)^2 = 1 in F^times/(F^times)^2$。因此该映射是满射。
 
-最后证明该映射是单射。设 $Q, Q'$ 是判别式为 $1$ 的二次型，因此 $det T, det T' in F^(times 2)$。设 $Q s i m Q'$，即对某个 $f : V arrow.r V'$ 和 $u in F^times$，有 $Q'(f(x)) = u Q(x)$；我们证明实际上 $Q cong Q'$，即二者等距。由习题 4.10，$det T' = u^3 det T$，并且 $u = c^2 in F^(times 2)$。因此
+最后证明该映射是单射。设 $Q, Q'$ 是判别式为 $1$ 的二次型，因此 $det T, det T' in F^(times 2)$。设 $Q tilde Q'$，即对某个 $f : V arrow.r V'$ 和 $u in F^times$，有 $Q'(f(x)) = u Q(x)$；我们证明实际上 $Q cong Q'$，即二者等距。由习题 4.10，$det T' = u^3 det T$，并且 $u = c^2 in F^(times 2)$。因此
 $
 Q'(c^(-1)f(x)) = c^(-2)Q'(f(x)) = u^(-1)Q'(f(x)) = Q(x)
 $
@@ -171,7 +171,7 @@ $x cdot y = x otimes y in V^(otimes (d+e))$
 
 #ex("5.3.5")[若 $Q: F arrow.r F$ 是二次型 $Q(x) = a x^2$，其中 $a in F$，则 $Cl_f(F) tilde.eq F[x]/(x^2 - a)$（习题 5.6）。]
 
-#ex("5.3.6")[在极端情形 $Q = 0$ 恒成立时，$Cl_f Q tilde.eq sum_(d=0)^infinity w e d g e^d V$，并可典范地识别为 $V$ 上的外代数。]
+#ex("5.3.6")[在极端情形 $Q = 0$ 恒成立时，$Cl_f Q tilde.eq sum_(d=0)^infinity wedge^d V$，并可典范地识别为 $V$ 上的外代数。]
 
 *5.3.7.* 设 $x, y in V$。则在 $Cl_f Q$ 中有
 
@@ -185,10 +185,10 @@ $x cdot y = x otimes y in V^(otimes (d+e))$
 
 通常将 $e_(i_1) otimes cdots otimes e_(i_d)$ 简写为 $e_(i_1) cdots e_(i_d)$。
 
-#ex("5.3.11")[若 $Q tilde.eq l a n g l e a_1, dots, a_n r a n g l e$ 在基 $e_i$ 下为对角形式，则
+#ex("5.3.11")[若 $Q tilde.eq chevron.l a_1, dots, a_n chevron.r$ 在基 $e_i$ 下为对角形式，则
 $(e_(i_1) cdots e_(i_d))^2 = (-1)^(d(d-1)/2) a_(i_1) cdots a_(i_d)$.]
 
-#ex("5.3.12")[设 $char F ne 2$，并令 $Q: F^2 arrow.r F$ 为二次型 $Q(x) = l a n g l e a,b r a n g l e$。根据 5.3.9 直接计算可得
+#ex("5.3.12")[设 $char F ne 2$，并令 $Q: F^2 arrow.r F$ 为二次型 $Q(x) = chevron.l a,b chevron.r$。根据 5.3.9 直接计算可得
 #eqn("5.3.13")[$Cl_f Q = F plus F e_1 plus F e_2 plus F e_1e_2$]
 其中乘法满足 $e_1^2 = a$、$e_2^2 = b$ 以及 $e_2e_1 = -e_1e_2$。也就是说，令 $i := e_1$、$j := e_2$，当 $a,b ne 0$ 时，我们识别出 $Cl_f Q tilde.eq frac((a,b),F)$。]
 
@@ -196,7 +196,7 @@ $(e_(i_1) cdots e_(i_d))^2 = (-1)^(d(d-1)/2) a_(i_1) cdots a_(i_d)$.]
 
 #lem("5.3.14")[映射 $iota: V arrow.r Cl_f Q$ 是单射，且 $dim_F Cl_f(Q) = 2^n$。]
 
-*证明.* 由引理 4.3.1，可为 $V$ 选取一个基 $e_1, dots, e_n$，使得 $Q tilde.eq l a n g l e a_1, dots, a_n r a n g l e$ 为对角形式。令 $A$ 为以符号 $z_(i_1) cdots z_(i_d)$（其中 $1 le i_1 < i_2 < cdots < i_d le n$）为基的 $F$-向量空间。仿照关系 (2.2.2) 的讨论，可直接验证 $A$ 上存在唯一的结合乘法，使得 $z_i^2 = a_i$ 且 $z_j z_i = -z_i z_j$。（或者，这也可以视为一个分次张量积；见习题 5.21。）定义映射 $iota_A: V arrow.r A$，令 $e_i mapsto z_i$。则
+*证明.* 由引理 4.3.1，可为 $V$ 选取一个基 $e_1, dots, e_n$，使得 $Q tilde.eq chevron.l a_1, dots, a_n chevron.r$ 为对角形式。令 $A$ 为以符号 $z_(i_1) cdots z_(i_d)$（其中 $1 le i_1 < i_2 < cdots < i_d le n$）为基的 $F$-向量空间。仿照关系 (2.2.2) 的讨论，可直接验证 $A$ 上存在唯一的结合乘法，使得 $z_i^2 = a_i$ 且 $z_j z_i = -z_i z_j$。（或者，这也可以视为一个分次张量积；见习题 5.21。）定义映射 $iota_A: V arrow.r A$，令 $e_i mapsto z_i$。则
 
 $iota_A(x)^2 = iota_A(sum_i x_i e_i)^2 = a_1 x_1^2 + dots + a_n x_n^2 = Q(x),$
 
@@ -314,7 +314,7 @@ $mat(0, 1; 1, 0)$，
 并且 $H$ 具有标准化形式 $H tilde.eq chevron.l 1, -1 chevron.r$。
 
 #lem("5.4.2")[设 $Q$ 非退化。则 $Q$ 是迷向的，当且仅当存在等距分解
-$Q tilde.eq H d i s j o i n t.sum Q'$
+$Q tilde.eq H d i s j o op("int").sum Q'$
 其中 $Q'$ 非退化，而 $H$ 是一个双曲平面。]
 
 *证明.* 对于蕴含关系 $(arrow.l.r)$，两个基向量中的任意一个都是迷向向量。对于蕴含关系 $(arrow.r)$，取 $x in V$ 为迷向向量，即 $x ne 0$ 且满足 $Q(x) = 0$。由于 $Q$ 非退化，存在 $y in V$ 使得 $T(x, y) ne 0$；重新缩放 $y$，可设 $T(x, y) = 1$。若 $T(y, y) = 2 Q(y, y) ne 0$，则作替换
@@ -322,24 +322,24 @@ $y arrow.l y - (2 x)/(T(y, y))$，
 便得到 $T(y, y) = 0$。因此，$Q$ 限制在 $F x + F y$ 上的二次型与 $H$ 等距，特别地，它是非退化的。于是令
 $V' := (F x + F y)^(perp)$
 且 $Q' := Q|_(V')$，便有
-$V tilde.eq (F x + F y) d i s j o i n t.sum V'$
+$V tilde.eq (F x + F y) d i s j o op("int").sum V'$
 以及
-$Q tilde.eq H d i s j o i n t.sum Q'$。 $square$
+$Q tilde.eq H d i s j o op("int").sum Q'$。 $square$
 
 #lem("5.4.3")[设 $Q$ 非退化且 $a in F^times$。则下列条件等价：
 
 (1) $Q$ 表示 $a$；
 
 (2) 对某个非退化二次型 $Q'$，有
-$Q tilde.eq chevron.l a chevron.r d i s j o i n t.sum Q'$；
+$Q tilde.eq chevron.l a chevron.r d i s j o op("int").sum Q'$；
 
-(3) $chevron.l -a chevron.r d i s j o i n t.sum Q$ 是迷向的。]
+(3) $chevron.l -a chevron.r d i s j o op("int").sum Q$ 是迷向的。]
 
 *证明.* 对于 $(1) arrow.r (2)$，取 $Q' = Q|_W$，其中
 $W = {v}^(perp) subset V$ 且 $Q(v) = a$。对于 $(2) arrow.r (3)$，注意到
-$chevron.l -a chevron.r d i s j o i n t.sum Q tilde.eq chevron.l a, -a chevron.r d i s j o i n t.sum Q'$
+$chevron.l -a chevron.r d i s j o op("int").sum Q tilde.eq chevron.l a, -a chevron.r d i s j o op("int").sum Q'$
 是迷向的。对于 $(3) arrow.r (1)$，设
-$(chevron.l -a chevron.r d i s j o i n t.sum Q)(v) = 0$，
+$(chevron.l -a chevron.r d i s j o op("int").sum Q)(v) = 0$，
 于是对某个 $x in F$ 有 $Q(v) = a x^2$。若 $x = 0$，则 $Q$ 是迷向的，由引理 5.4.2，$Q$ 表示 $a$；若 $x ne 0$，则由齐次性
 $Q(v / x) = a$，
 故 $Q$ 再次表示 $a$。 $square$
@@ -382,7 +382,7 @@ $nrd(alpha beta) = nrd(alpha) nrd(beta) = 0$，
 $trd(alpha beta) ne 0$。
 因此，$nrd$ 在 $F alpha d i r e c t.sum F beta$ 上的限制是非退化且迷向的。由引理 5.4.2，$B_0$ 存在一组基，使得
 
-$nrd|_(B_0) tilde.eq chevron.l 1, -1 chevron.r d i s j o i n t.sum chevron.l c chevron.r = chevron.l 1, -1, c chevron.r$；
+$nrd|_(B_0) tilde.eq chevron.l 1, -1 chevron.r d i s j o op("int").sum chevron.l c chevron.r = chevron.l 1, -1, c chevron.r$；
 
 但由 5.2.2，
 
@@ -401,13 +401,13 @@ $a (y / (a z))^2 + b (x / (b z))^2 = 1$。
 
 接下来证明 (5) 蕴含 (6)。若 $a in F^(times 2)$，则 $K tilde.eq F times F$，并且
 $Nm_(K|F)(K^times) = F^times$，故 $b in Nm_(K|F)(K^times)$。
-若 $a n o t i n F^(times 2)$，给定
+若 $a in.not F^(times 2)$，给定
 $a x^2 + b y^2 = 1$，
 必有 $y ne 0$，于是
 
 $-a ((1 - x sqrt(a))/y) = Nm_(K|F)((1 - x sqrt(a))/y) = b$。
 
-在 (6) 与 (6') 的等价性中，当 $a n o t i n F^(times 2)$ 时，两个陈述相同；当 $a in F^(times 2)$ 时，二者都自动成立。
+在 (6) 与 (6') 的等价性中，当 $a in.not F^(times 2)$ 时，两个陈述相同；当 $a in F^(times 2)$ 时，二者都自动成立。
 
 最后证明 (6) 蕴含 (3)。若
 $b = x^2 - a y^2 in Nm_(K|F)(K^times)$，
@@ -474,7 +474,7 @@ $trd(gamma) = c^(-1) trd(alpha beta) = 0$，
 $B = ((a, b) | F)$，
 则或者 $a in F^(times 2)$ 且
 $B tilde.eq ((1, b) | F) tilde.eq M_2(F)$
-是分裂的，或者 $a n o t i n F^(times 2)$ 且
+是分裂的，或者 $a in.not F^(times 2)$ 且
 $K = F(sqrt(a))$ 分裂 $B$。]
 
 #ex("5.4.10")[设 $p$ 为奇素数，且 $a$ 是模 $p$ 的二次非剩余。我们断言
@@ -666,8 +666,8 @@ $B^times "/" F^times tilde.eq SO(Q)(F)$，
 
 *5.6.14.* 设 $zeta,zeta'$ 分别是二次空间 $V,V'$ 上的定向，并设
 $dim V = dim V' = n = 2m$ 为偶数。则从 $V$ 到 $V'$ 的相似 $(f,u)$ 诱导一个 $F$-线性映射
-$u^(-m) w e d g e^n f: w e d g e^n(V) arrow.r w e d g e^n(V')$，
-如果映射 $u^(-m) w e d g e^n f$ 保持定向，我们就称 $(f,u)$ 是定向的。定义
+$u^(-m) wedge^n f: wedge^n(V) arrow.r wedge^n(V')$，
+如果映射 $u^(-m) wedge^n f$ 保持定向，我们就称 $(f,u)$ 是定向的。定义
 $G S O(Q)(F) := { (f,u) in G O(Q)(F) : (f,u) " 是定向的" }$，
 便恢复了 4.5.4 中的同一群。如果 $n$ 为奇数，我们约定每个相似都是定向的，并令
 $G S O(Q)(F) := G O(Q)(F)$。
@@ -687,7 +687,7 @@ $G S O(Q)(F) := G O(Q)(F)$。
 #exer("5.4")[利用主定理 5.4.4(vi)，再给出一个证明：当 $q$ 为奇数时，有限域 $F=bb(F)_q$ 上不存在除四元数代数 $B$。]
 
 #exer("5.5")[
-(a) 证明对所有奇素数 $p$，二次型 $Q(x,y,z)=x^2+y^2+z^2$ 在 $bb(F)_p$ 上是迷向的。由此推出 $(-1,-1 mid bb(F)_p) tilde.eq op("Mat")_2(bb(F)_p)$。[提示：计数平方数与非平方数。]
+(a) 证明对所有奇素数 $p$，二次型 $Q(x,y,z)=x^2+y^2+z^2$ 在 $bb(F)_p$ 上是迷向的。由此推出 $(-1,-1 divides bb(F)_p) tilde.eq op("Mat")_2(bb(F)_p)$。[提示：计数平方数与非平方数。]
 
 (b) 更一般地，证明奇数阶有限域 $bb(F)_q$ 上的每个三元二次型都是迷向的。[提示：归结为寻找方程 $y^2=f(x)$ 的解，其中 $f$ 是二次多项式。]利用主定理 5.4.4(iv)，再给出一个证明：$bb(F)_q$ 上不存在除四元数代数 $B$。
 
@@ -696,17 +696,17 @@ $G S O(Q)(F) := G O(Q)(F)$。
 #exer("5.6")[设 $Q: F arrow.r F$ 是二次型 $Q(x)=a x^2$，其中 $a in F$。证明
 $Cl^f(F) tilde.eq F[x]/(x^2-a)$.]
 
-#exer("5.7")[证明 $(-1,26 mid bb(Q))=1$，即 $(-1,26 mid bb(Q)) tilde.eq op("Mat")_2(bb(Q))$。]
+#exer("5.7")[证明 $(-1,26 divides bb(Q))=1$，即 $(-1,26 divides bb(Q)) tilde.eq op("Mat")_2(bb(Q))$。]
 
-#exer("5.8")[设 $p$ 为素数。证明 $(-1,p mid bb(Q)) tilde.eq op("Mat")_2(bb(Q))$ 当且仅当 $p=2$ 或 $p equiv 1 (mod 4)$。]
+#exer("5.8")[设 $p$ 为素数。证明 $(-1,p divides bb(Q)) tilde.eq op("Mat")_2(bb(Q))$ 当且仅当 $p=2$ 或 $p equiv 1 (mod 4)$。]
 
 #exer("5.9")[证明
-$(-2,-3 mid bb(Q)) tilde.eq (-1,-1 mid bb(Q))$，
+$(-2,-3 divides bb(Q)) tilde.eq (-1,-1 divides bb(Q))$，
 但
-$(-2,-5 mid bb(Q)) n e u i v (-1,-1 mid bb(Q))$。]
+$(-2,-5 divides bb(Q)) n e u i v (-1,-1 divides bb(Q))$。]
 
 #exer("5.10")[
-设 $B=(a,b mid F)$ 是 $F$ 上的四元数代数。如下给出主定理 5.4.4 中蕴含 (iv) $arrow.r$ (i) 的一个构造性（算法）证明。设 $epsilon=xi+y j+z i j in B$ 满足
+设 $B=(a,b divides F)$ 是 $F$ 上的四元数代数。如下给出主定理 5.4.4 中蕴含 (iv) $arrow.r$ (i) 的一个构造性（算法）证明。设 $epsilon=xi+y j+z i j in B$ 满足
 $nrd(epsilon)=-a x^2-b y^2+a b z^2=-epsilon^2=0$。
 
 (a) 证明存在 $k in {i,j,i j}$ 使得 $trd(epsilon k)=s ne 0$。
@@ -738,11 +738,11 @@ $j':=k+(-t k+n+1)epsilon'$。
 $(sigma(a),sigma(b))_F=(a,b)_F$。]
 
 #exer("5.16")[设 $a,b,b' in F^times$。证明存在一个 $F$-线性同构
-$phi:(a,b mid F) arrow.r (a,b' mid F)$，且 $phi(i)=i'$，当且仅当 $b/b' in Nm_(K|F)(K^times)$，其中 $K=F(sqrt(a))$。[更一般的情形见推论 7.7.6。]]
+$phi:(a,b divides F) arrow.r (a,b' divides F)$，且 $phi(i)=i'$，当且仅当 $b/b' in Nm_(K|F)(K^times)$，其中 $K=F(sqrt(a))$。[更一般的情形见推论 7.7.6。]]
 
 #exer("5.17")[设 $a in bb(Q)^times setminus bb(Q)^(times 2)$。证明对于 $b in bb(Q)^times$，圆锥曲线 $x^2-a y^2=b z^2$ 有无穷多个不同的同构类。]
 
-#exer("5.18")[设 $K=F(a,b)$，其中 $a,b$ 是代数独立的超越元素。证明泛四元数代数 $(a,b mid K)$ 是除代数。[提示：证明相应的三元二次型是各向异性的。]]
+#exer("5.18")[设 $K=F(a,b)$，其中 $a,b$ 是代数独立的超越元素。证明泛四元数代数 $(a,b divides K)$ 是除代数。[提示：证明相应的三元二次型是各向异性的。]]
 
 #exer("5.19")[▷ 对一般奇数 $n$，如下证明引理 5.6.1。
 

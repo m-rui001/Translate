@@ -67,10 +67,12 @@
 
 现在我们将描述一个"跟踪"该状态的哈密顿量 $H$，它会对偏离状态序列 $\| psi_0 chevron.r \, dots.h \, \| psi_T chevron.r$ 的每一步给予"惩罚"，同时也会对最终测量中的 0 输出给予惩罚。 除了 $U$ 作用的寄存器外，我们还将增加另一个由 $log \( T + 1 \)$ 个量子比特组成的寄存器，其作用类似于"时钟"，范围从 $0$ 到 $T$（为简化起见，假设 $T + 1$ 是 2 的幂）。 我们将前 $s + w \( n \)$ 个量子比特的下标设为 ${ 1 \, dots.h \, s + w \( n \) }$ 中的整数，并将时钟寄存器的下标设为 '$C$'。
 
-定义 $ H_("初始") & = & sum_(i = 1)^s \| 1 chevron.r chevron.l 1 \|_i ⊗ \| 0 chevron.r chevron.l 0 \|_C\
-H_t & = & 1 / 2 (I ⊗ \( \| t - 1 chevron.r chevron.l t - 1 \|_C + \| t chevron.r chevron.l t \|_C \) - U_t ⊗ \| t chevron.r chevron.l t - 1 \|_C - U_t^(*) ⊗ \| t - 1 chevron.r chevron.l t \|_C) \, "对" t in \[ T \]\
-H_("终止") & = & \| 0 chevron.r chevron.l 0 \|_1 ⊗ \| T chevron.r chevron.l T \|_C\
-H & = & H_("初始") + sum_(t = 1)^T H_t + H_("终止") . $ $H$ 中的项数为 $m = s + T + 1$。 该哈密顿量 $H$ 背后的思想是：$H_("初始")$ 检查当且仅当时钟寄存器为 0 时，$s$ 个工作空间量子比特是否全为 0（如果这些工作空间量子比特中有 1，则给予"能量惩罚"）；$H_t$ 检查 $U_t$ 是否在第 $t$ 步被正确应用（因子 $1 \/ 2$ 是为了确保 $H_t prec.curly.eq 1$）；$H_("终止")$ 检查最终状态中的输出量子比特是否为 1（如果为 0，则给予惩罚）。 由于时钟寄存器使用 $ceil.l log \( T + 1 \) ceil.r$ 个比特，且每个门 $U_t$ 最多作用于 2 个量子比特，因此 $H$ 的局部性为 $k = ceil.l log \( T + 1 \) ceil.r + 2 = O \( log n \)$。我们稍后会将其归约到一个常数。
+定义 $ H_("初始") = sum_(i = 1)^s \| 1 chevron.r chevron.l 1 \|_i ⊗ \| 0 chevron.r chevron.l 0 \|_C\
+H_t = 1 / 2 \(I ⊗ \( \| t - 1 chevron.r chevron.l t - 1 \|_C + \| t chevron.r chevron.l t \|_C \)\
+quad - U_t ⊗ \| t chevron.r chevron.l t - 1 \|_C\
+quad - U_t^(*) ⊗ \| t - 1 chevron.r chevron.l t \|_C\) \, "对" t in \[ T \]\
+H_("终止") = \| 0 chevron.r chevron.l 0 \|_1 ⊗ \| T chevron.r chevron.l T \|_C\
+H = H_("初始") + sum_(t = 1)^T H_t + H_("终止") . $ $H$ 中的项数为 $m = s + T + 1$。 该哈密顿量 $H$ 背后的思想是：$H_("初始")$ 检查当且仅当时钟寄存器为 0 时，$s$ 个工作空间量子比特是否全为 0（如果这些工作空间量子比特中有 1，则给予"能量惩罚"）；$H_t$ 检查 $U_t$ 是否在第 $t$ 步被正确应用（因子 $1 \/ 2$ 是为了确保 $H_t prec.curly.eq 1$）；$H_("终止")$ 检查最终状态中的输出量子比特是否为 1（如果为 0，则给予惩罚）。 由于时钟寄存器使用 $ceil.l log \( T + 1 \) ceil.r$ 个比特，且每个门 $U_t$ 最多作用于 2 个量子比特，因此 $H$ 的局部性为 $k = ceil.l log \( T + 1 \) ceil.r + 2 = O \( log n \)$。我们稍后会将其归约到一个常数。
 
 === 完备性与可靠性
 现在我们希望通过考虑上述哈密顿量 $H$ 的最小特征值 $lambda_min$ 来证明我们可以区分 $x in L_1$ 和 $x in L_0$。 首先，对于
@@ -96,11 +98,12 @@ H & = & H_("初始") + sum_(t = 1)^T H_t + H_("终止") . $ $H$ 中的项数为 
  & gt.eq frac(1, 2 T \( T + 1 \)) (sum_(t = 1)^T ∥\| phi.alt_t chevron.r - U_t \| phi.alt_(t - 1) chevron.r∥)^2 gt.eq frac(1, 2 T \( T + 1 \)) = b . $ 因此，如果 $x in L_0$，则 $lambda_min = min_(\| psi' chevron.r) chevron.l psi' \| H \| psi' chevron.r gt.eq b$。如果 $x in L_1$，则历史状态证明了 $lambda_min lt.eq a = 1 \/ \( 4 T \( T + 1 \) \)$。 我们还有 $b - a = a = 1 \/ \( 4 T \( T + 1 \) \) gt.eq 1 \/ upright("poly") \( n \)$，符合要求。
 
 === 降低局部性
-上述 $H$ 的构造（以历史状态作为 $x in L_1$ 的见证）归功于 Kitaev \[165\]，他受到了 Feynman \[117\] 早期时钟构造的启发（我们的可靠性证明与 Kitaev 的略有不同）。他还证明了通过将时钟表示为 #emph[一元]，可以将局部性从 $O \( log n \)$ 降低到 5：$t = 0$ 现在表示为 $\| 0^T chevron.r_C$，$t = 1$ 表示为 $\| 10^(T - 1) chevron.r_C$，$t = 2$ 表示为 $\| 110^(T - 2) chevron.r_C$，等等。这现在需要 $T$ 个量子比特来表示时钟，而不是 $ceil.l log \( T + 1 \) ceil.r$。将时钟的第 $t$ 个量子比特记为 '$C_t$'，对于 $t in \[ T \]$，$H$ 中的先前项现在变为 $ H_("初始") & = & sum_(i = 1)^s \| 1 chevron.r chevron.l 1 \|_i ⊗ \| 0 chevron.r chevron.l 0 \|_(C_1)\
-H_t & = & 1 / 2 \(I ⊗ \| 100 chevron.r chevron.l 100 \|_(C_(t - 1) \, C_t \, C_(t + 1)) + I ⊗ \| 110 chevron.r chevron.l 110 \|_(C_(t - 1) \, C_t \, C_(t + 1)) +\
- &  & med med - U_t ⊗ \| 110 chevron.r chevron.l 100 \|_(C_(t - 1) \, C_t \, C_(t + 1)) - U_t^(*) ⊗ \| 100 chevron.r chevron.l 110 \|_(C_(t - 1) \, C_t \, C_(t + 1))\)\
-H_("终止") & = & \| 0 chevron.r chevron.l 0 \|_1 ⊗ \| 1 chevron.r chevron.l 1 \|_(C_T)\
- $ （$H_1$ 和 $H_T$ 的形式与上述 $H_t$~略有不同，因为时钟寄存器分别从那里开始和结束。） 我们还添加了以下内容，以惩罚不符合一元数"1 后跟 0"格式的 $T$-比特时钟寄存器： $ H_("时钟") & = & sum_(t = 1)^(T - 1) \| 01 chevron.r chevron.l 01 \|_(C_t \, C_(t + 1)) . $ 注意，哈密顿量中的项现在最多只"接触"5 个量子比特：特别是，每个 $H_t$ 接触 1 或 2 个量子比特用于门 $U_t$，以及 3 个时钟量子比特。 这表明 $k$-局部哈密顿量问题对于 $k gt.eq 5$ 是 #strong[QMA]-完备的。 随后，Kempe、Kitaev 和 Regev \[156\] 证明了 $k$-局部哈密顿量问题对于 $k = 2$ 已经是 #strong[QMA]-完备的（与 $2$-SAT 不同，后者属于 #strong[P]）。
+上述 $H$ 的构造（以历史状态作为 $x in L_1$ 的见证）归功于 Kitaev \[165\]，他受到了 Feynman \[117\] 早期时钟构造的启发（我们的可靠性证明与 Kitaev 的略有不同）。他还证明了通过将时钟表示为 #emph[一元]，可以将局部性从 $O \( log n \)$ 降低到 5：$t = 0$ 现在表示为 $\| 0^T chevron.r_C$，$t = 1$ 表示为 $\| 10^(T - 1) chevron.r_C$，$t = 2$ 表示为 $\| 110^(T - 2) chevron.r_C$，等等。这现在需要 $T$ 个量子比特来表示时钟，而不是 $ceil.l log \( T + 1 \) ceil.r$。将时钟的第 $t$ 个量子比特记为 '$C_t$'，对于 $t in \[ T \]$，$H$ 中的先前项现在变为 $ H_("初始") = sum_(i = 1)^s \| 1 chevron.r chevron.l 1 \|_i ⊗ \| 0 chevron.r chevron.l 0 \|_(C_1)\
+H_t = 1 / 2 \(I ⊗ \| 100 chevron.r chevron.l 100 \|_(C_(t - 1) \, C_t \, C_(t + 1)) + I ⊗ \| 110 chevron.r chevron.l 110 \|_(C_(t - 1) \, C_t \, C_(t + 1))\
+quad - U_t ⊗ \| 110 chevron.r chevron.l 100 \|_(C_(t - 1) \, C_t \, C_(t + 1))\
+quad - U_t^(*) ⊗ \| 100 chevron.r chevron.l 110 \|_(C_(t - 1) \, C_t \, C_(t + 1))\)\
+H_("终止") = \| 0 chevron.r chevron.l 0 \|_1 ⊗ \| 1 chevron.r chevron.l 1 \|_(C_T)
+ $ （$H_1$ 和 $H_T$ 的形式与上述 $H_t$~略有不同，因为时钟寄存器分别从那里开始和结束。） 我们还添加了以下内容，以惩罚不符合一元数"1 后跟 0"格式的 $T$-比特时钟寄存器： $ H_("时钟") &= sum_(t = 1)^(T - 1) \| 01 chevron.r chevron.l 01 \|_(C_t \, C_(t + 1)) . $ 注意，哈密顿量中的项现在最多只"接触"5 个量子比特：特别是，每个 $H_t$ 接触 1 或 2 个量子比特用于门 $U_t$，以及 3 个时钟量子比特。 这表明 $k$-局部哈密顿量问题对于 $k gt.eq 5$ 是 #strong[QMA]-完备的。 随后，Kempe、Kitaev 和 Regev \[156\] 证明了 $k$-局部哈密顿量问题对于 $k = 2$ 已经是 #strong[QMA]-完备的（与 $2$-SAT 不同，后者属于 #strong[P]）。
 
 所有这些结果都假设了一个多项式级小的间隙 $b - a$。 直观上，如果 $a$ 和 $b$ 之间的间隙变大，局部哈密顿量问题会变得更容易，因为 1-实例和 0-实例相距更远，应该更容易区分。人们可能会问，如果 $b - a gt.eq Omega \( m \)$ 而非 $gt.eq 1 \/ upright("poly") \( n \)$，$k$-局部哈密顿量问题是否仍然是 #strong[QMA]-完备的。由于与 第 14.2 节 末尾提到的 MAX-2-SAT 的联系，我们知道它对于所有 $k gt.eq 2$ 至少是 #strong[NP]-困难的，但它是否也是 #strong[QMA]-困难的，是哈密顿复杂性领域中一个长期未决的问题 \[124\]，被称为"量子 PCP 猜想" \[7\]。
 

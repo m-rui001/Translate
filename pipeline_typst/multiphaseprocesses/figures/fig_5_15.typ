@@ -258,10 +258,10 @@
 
   // 图例（右上角，无边框）
   for (y, lab, col, dashed) in (
-    (374, "Buoyancy-driven", rgb(40, 80, 160), false),
-    (393, "Grimes", rgb(230, 30, 35), false),
-    (412, "Constant", rgb(90, 175, 85), false),
-    (431, "Observed range", rgb("#8A8A8A"), true),
+    (374, "浮力驱动", rgb(40, 80, 160), false),
+    (393, "格莱姆斯", rgb(230, 30, 35), false),
+    (412, "持续的", rgb(90, 175, 85), false),
+    (431, "观测范围", rgb("#8A8A8A"), true),
   ) {
     let st = if dashed { stroke(paint: col, thickness: 1.1pt, dash: (4pt, 2.5pt)) } else { stroke(paint: col, thickness: 1.7pt) }
     draw.line(P(560, y), P(590, y), stroke: st)

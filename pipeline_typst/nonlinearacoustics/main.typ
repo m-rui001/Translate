@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《非线性声学》（Nonlinear Acoustics，第三版）中译本
 #import "template.typ": *
 #import "cover_b2.typ": b2cover-page

@@ -73,16 +73,16 @@
     ]
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.12em, below: 0.6em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.12em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent, it.body)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.3pt, fill: accent2, it.body)
   ]
-  show heading.where(level: 4): it => block(above: 0.8em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.8em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 10.5pt, fill: accent2, weight: "bold", it.body)
   ]
@@ -91,7 +91,10 @@
   set page(header: context {
     let p = counter(page).get().first()
     if p > 1 {
-      let chs = query(heading.where(level: 1).before(here()))
+      let cur-page = here().page()
+      let onpage = query(heading.where(level: 1)).filter(h => h.location().page() == cur-page)
+      let before = query(heading.where(level: 1).before(here()))
+      let chs = if onpage.len() > 0 { onpage } else { before }
       let name = if chs.len() > 0 { chs.last().body } else { [应用随机微分方程] }
       set text(font: ("Times New Roman", "Noto Serif SC"), size: 7.8pt, fill: ink-soft)
       grid(
@@ -127,8 +130,8 @@
   #set text(size: 9.5pt)
   #grid(
     columns: (1fr, 3.4em),
-    align(center)[#body],
-    align(right, text(size: 9pt, fill: ink-soft)[(#num)]),
+    align(center + horizon)[#body],
+    align(right + horizon, text(size: 9pt, fill: ink-soft)[(#num)]),
   )
 ]
 
@@ -224,9 +227,9 @@
 
 // ---------- 参考文献 ----------
 #let refitem(key, body) = block(
-  width: 100%, above: 0.25em, below: 0.25em,
+  width: 100%, above: 1.0em, below: 0.9em,
 )[
-  #set par(first-line-indent: 0pt, hanging-indent: 1.6em, justify: false, leading: 0.72em)
+  #set par(first-line-indent: 0pt, hanging-indent: 1.6em, justify: false, leading: 0.82em)
   #set text(size: 9.2pt)
   #grid(columns: (auto, 1fr), column-gutter: 0.45em, align: (left + top, left + top),
     label(key), body)

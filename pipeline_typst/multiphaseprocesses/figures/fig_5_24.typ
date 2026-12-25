@@ -11,7 +11,7 @@
 // 画布尺寸按原图比例 472 : 185，宽 14 cm
 #let u = 14 / 472
 #set page(width: 14cm, height: 185 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 4.92pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -100,7 +100,7 @@
   draw.line(P(ax, 13), P(ax + 3.5, 20), stroke: stroke(paint: c-ink, thickness: 1.3pt), cap: "round")
 
   // 纵轴标签 y（斜体）
-  draw.content(P(20, 32), text(style: "italic", size: 14pt, fill: c-ink, "y"))
+  draw.content(P(20, 32), text(style: "italic", size: 6.26pt, fill: c-ink, "y"))
 
   // 平滑曲线
   smooth-curve(curve-pts)

@@ -16,7 +16,7 @@
 #let W = 16
 #let u = W / 704
 #set page(width: W * 1cm, height: 482 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 10pt, lang: "en")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.19pt, lang: "en")
 
 #let P(x, y) = (x * u, -y * u)
 #let c-ink = rgb("#231F20")
@@ -113,7 +113,7 @@
   draw.rect(P(0, 0), P(704, 482), fill: white, stroke: none)
 
   // ------------------- 顶部：温度箭头 -------------------
-  draw.content(P(349, 20), anchor: "center", text(size: 13.5pt, fill: c-ink)[Temperature])
+  draw.content(P(349, 20), anchor: "center", text(size: 8.35pt, fill: c-ink)[温度])
   draw.line(P(253, 43), P(435, 43), stroke: 1pt + c-ink)
   draw.line(P(442, 43), P(430, 36), stroke: 1pt + c-ink)
   draw.line(P(442, 43), P(430, 50), stroke: 1pt + c-ink)
@@ -124,21 +124,21 @@
   let sym = (
     (75, "2", (69, 81), "under"),
     (214.5, "2/3", (196, 210), "under"),
-    (358, "3 ph", none, none),
+    (358, "3相", none, none),
     (491, "3/2", (497, 509), "over"),
     (613.5, "2", (608, 619), "over"),
   )
   for (cx, s, bar, pos) in sym {
-    draw.content(P(cx, 78), anchor: "center", text(size: 13.5pt, fill: c-ink, s))
+    draw.content(P(cx, 78), anchor: "center", text(size: 8.35pt, fill: c-ink, s))
     if bar != none {
       let ly = if pos == "under" { 91 } else { 66 }
       draw.line(P(bar.at(0), ly), P(bar.at(1), ly), stroke: (paint: c-ink, thickness: 1.3pt))
     }
   }
   // 第二行：区域/过渡
-  let names = ((73, "Region"), (206, "Transition"), (345.5, "Region"), (485, "Transition"), (611, "Region"))
+  let names = ((73, "地区"), (206, "过渡"), (345.5, "地区"), (485, "过渡"), (611, "地区"))
   for (cx, s) in names {
-    draw.content(P(cx, 108), anchor: "center", text(size: 13.5pt, fill: c-ink, s))
+    draw.content(P(cx, 108), anchor: "center", text(size: 8.35pt, fill: c-ink, s))
   }
   // 标签下方横线
   draw.line(P(14, 127), P(684, 127), stroke: 0.9pt + c-ink)
@@ -159,12 +159,12 @@
   // ------------------- 底部图例 -------------------
   // Oil phase（黄）
   draw.rect(P(14, 423), P(50, 460), fill: c-yel, stroke: none)
-  draw.content(P(65, 431), anchor: "west", text(size: 13.5pt, fill: c-ink)[Oil])
-  draw.content(P(65, 458), anchor: "west", text(size: 13.5pt, fill: c-ink)[phase])
+  draw.content(P(65, 431), anchor: "west", text(size: 8.35pt, fill: c-ink)[油相])
+  draw.content(P(65, 458), anchor: "west", text(size: 8.35pt, fill: c-ink)[相])
   // Emulsion phase（灰）
   draw.rect(P(173, 423), P(209, 460), fill: c-grey, stroke: none)
-  draw.content(P(224, 431), anchor: "west", text(size: 13.5pt, fill: c-ink)[Emulsion])
-  draw.content(P(224, 458), anchor: "west", text(size: 13.5pt, fill: c-ink)[phase])
+  draw.content(P(224, 431), anchor: "west", text(size: 8.35pt, fill: c-ink)[乳液])
+  draw.content(P(224, 458), anchor: "west", text(size: 8.35pt, fill: c-ink)[相])
   // Dense surf. layer（层纹图标）
   draw.rect(P(355, 432), P(391, 452), fill: c-w, stroke: 0.5pt + rgb("#9A9C9F"))
   for row in (437, 442, 447) {
@@ -173,10 +173,10 @@
       draw.line(P(xx, row), P(xx + 3, row), stroke: (paint: rgb("#9A9C9F"), thickness: 0.6pt))
     }
   }
-  draw.content(P(400, 431), anchor: "west", text(size: 13.5pt, fill: c-ink)[Dense surf.])
-  draw.content(P(400, 458), anchor: "west", text(size: 13.5pt, fill: c-ink)[layer])
+  draw.content(P(400, 431), anchor: "west", text(size: 8.35pt, fill: c-ink)[致密表面])
+  draw.content(P(400, 458), anchor: "west", text(size: 8.35pt, fill: c-ink)[层])
   // Water phase（蓝）
   draw.rect(P(576, 423), P(612, 460), fill: c-blue, stroke: none)
-  draw.content(P(627, 431), anchor: "west", text(size: 13.5pt, fill: c-ink)[Water])
-  draw.content(P(627, 458), anchor: "west", text(size: 13.5pt, fill: c-ink)[phase])
+  draw.content(P(627, 431), anchor: "west", text(size: 8.35pt, fill: c-ink)[水])
+  draw.content(P(627, 458), anchor: "west", text(size: 8.35pt, fill: c-ink)[相])
 })

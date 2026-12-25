@@ -50,7 +50,7 @@
 
 *基本几何。* 对任意 $a, b in RR^n$，令
 
-#align(center, math.equation(block: true, numbering: none, $∠(a, b) = cases(arccos(⟨a, b⟩ \/ (norm(a) norm(b))) &"若" a != 0, b != 0, 0 &"否则",)$))
+#align(center, math.equation(block: true, numbering: none, $∠(a, b) = cases(arccos(⟨a, b⟩ \/ (norm(a) norm(b))) &"若" (a != 0, b != 0), 0 &"否则",)$))
 
 表示它们之间的夹角。球面三角不等式指出，任意非零 $a, b, c in RR^n$ 满足
 

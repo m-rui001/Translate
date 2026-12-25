@@ -87,7 +87,7 @@
 
   show heading.where(level: 4): it => block(
     above: 1.2em,
-    below: 0.6em,
+    below: 0.8em,
     breakable: false,
     {
       set text(font: "Noto Sans SC", size: 11.8pt, weight: "bold", fill: rgb("#2b2b2b"))
@@ -97,7 +97,7 @@
 
   show heading.where(level: 5): it => block(
     above: 1.0em,
-    below: 0.5em,
+    below: 0.8em,
     breakable: false,
     {
       set text(font: "Noto Sans SC", size: 11pt, weight: "bold", fill: rgb("#2b2b2b"))
@@ -198,8 +198,8 @@
 )
 
 #let ref-item(n, body) = block(
-  above: 0.28em,
-  below: 0.28em,
+  above: 0.18em,
+  below: 0.18em,
   breakable: true,
   {
     set text(size: 9.6pt, font: ("Times New Roman", "Noto Serif SC"))

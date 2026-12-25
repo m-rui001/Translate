@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // 概率编程导论（An Introduction to Probabilistic Programming）中文译本
 // Typst 0.15.1

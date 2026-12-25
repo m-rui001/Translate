@@ -1,0 +1,5 @@
+// tab_12_28  ZGOUBI 输入/输出清单（等宽文本矢量重排）
+#set page(width: 15.00cm, height: 23.17cm, margin: 0.08cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 12.00pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#raw(block: true, "FoDoCell_picollect.inc\n'MARKER'   #S_muonFODOCell\n'DRIFT'    DRF\n18.66435 split 3 2\n'MULTIPOL' QF\n20 .Quad\n40. 10. 0.  3.00591 0. 0. 0. 0. 0. 0. 0. 0.\n0.0 1.00 0.000.00  0.00\n1122 6.2671-1.49823.5882-2.1209    1.723\n0.01.00 0.00 0.00 0.00 0.00 0. 0. 0. 0.\n.1122 6.2671 -1.4982 3.5882 -2.1209 1.723\n0. 0. 0. 0. 0. 0. 0. 0. 0. 0.\nQuad  Q3\n1 0. 0. 0.\n'DRIFT'    DRF37\n37.3287 split 3 2\n\"MULTIPOL' QD\n20 .Quad\n40. 10. 0. -3.00591 0. 0. 0. 0. 0. 0. 0. 0.\n0.0  0.01.000.000.000.000.000.0.       0. 0.\n.1122 6.2671 -1.4982 3.5882 -2.1209 1.723\n0.01.000.000.00 0.000.000.0.      0. 0.\n.1122 6.2671 -1.4982 3.5882 -2.1209 1.723\n0. 0. 0. 0. 0. 0. 0. 0. 0. 0.\nQuad  Q3\n0. 0. 0.\n'DRIFT'    DRF\n18.66435 split 3 2\n\"MARKER'   #E_muonFODOCell\n\"END'")

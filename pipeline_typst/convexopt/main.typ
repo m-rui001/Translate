@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 大规模凸优化：基于单调算子的算法与分析
 // 原作者：Ernest K. Ryu & Wotao Yin（Large-Scale Convex Optimization: Algorithms and Analyses via Monotone Operators, 2023）
@@ -34,8 +35,8 @@
     align(center, text(size: 19pt, weight: "bold", it.body))
   })
 }
-#show heading.where(level: 2): it => block(above: 1.15em, below: 0.65em, text(size: 13.5pt, weight: "bold")[#counter(heading).display()　#it.body])
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.5em, text(size: 11.5pt, weight: "bold")[#counter(heading).display()　#it.body])
+#show heading.where(level: 2): it => block(above: 1.15em, below: 0.8em, text(size: 13.5pt, weight: "bold")[#counter(heading).display()　#it.body])
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, text(size: 11.5pt, weight: "bold")[#counter(heading).display()　#it.body])
 
 // 不带编号的一级标题（前言、附录、参考文献等）
 #show heading.where(level: 1, outlined: true, numbering: none): it => block(

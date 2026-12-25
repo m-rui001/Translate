@@ -48,7 +48,7 @@ BTC/USD 存在显著波动性，这种数字货币的急剧价格波动大大超
 
 其中 $t = 1, 2, dots, n$，$j = 1, 2, dots, M$，$r_(t, j)$ 是对数价格 $p_(t, j)$ 的差（$r_(t, j) = p_(t, j) - p_(t, j-1)$）。Poloniex 是一个活跃交易所，一年中每天每分钟都在运行。我们使用东部标准时间定义交易日，并以数据计算 BTC/USD 在 775 天的已实现波动率。RV 数据在整个样本期内的演变如图 1 所示。
 
-#fig("1", [Poloniex 上的 BTC/USD 价格、已实现方差和交易量], fitimg("figures/ch13_fig1.png", width: 88%) )
+#fig("1", [Poloniex 上的 BTC/USD 价格、已实现方差和交易量], fitimg("figures/ch13_fig1.svg", width: 88%) )
 
 在本节中，我们介绍一些在波动率建模中流行的 HAR 型策略。Corsi \[11\] 的标准 HAR 模型假设提前 $h$ 步的日 $"RV"_(t + h)$ 可以建模为#footnote[使用对数变换已实现方差在文献中是标准做法，其动机是避免施加正约束，并考虑如下回归的残差具有与过程水平相关的异方差性，如 Patton 和 Sheppard \[34\] 所述。替代方法是对 RV 实施加权最小二乘（WLS），这不适合我们使用最小二乘模型平均方法的目的。]：
 
@@ -74,7 +74,7 @@ BTC/USD 存在显著波动性，这种数字货币的急剧价格波动大大超
 
 第二，通过基于 $Z_t$ 统计量 \[22\] 将 RV 分解为连续样本路径和跳跃成分，Andersen 等人 \[4\] 通过显式纳入上述两类波动率成分扩展 HAR-J 模型。$Z_t$ 统计量分别识别“显著”跳跃 $"CJ"_t$ 和连续样本路径成分 $"CSP"_t$：
 
-#eqn(none, $mat("CSP"_t & equiv & bb(I)(Z_t lt.eq Phi_alpha) dot.op "RV"_t + bb(I)(Z_t > Phi_alpha) dot.op "BPV"_t, "CJ"_t & = & bb(I)(Z_t > Phi_alpha) dot.op ("RV"_t - "BPV"_t) .)$)
+#eqn(none, $mat("CSP"_t & equiv & bb(I)(Z_t lt.eq Phi_alpha) dot.op "RV"_t + bb(I)(Z_t > Phi_alpha) dot.op "BPV"_t, "CJ"_t &= bb(I)(Z_t > Phi_alpha) dot.op ("RV"_t - "BPV"_t) .)$)
 
 其中 $Z_t$ 是 \[22\] 中定义的比率统计量，$Phi_alpha$ 是显著性水平为 $alpha$ 的标准高斯分布的累积分布函数（CDF）。然后以与 $"RV"^((l))$ 相同的方式构建 $"CSP"_t$ 和 $"CJ"_t$ 的日度、周度和月度平均成分。连续 HAR-J 即 HAR-CJ 的模型设定为
 
@@ -96,7 +96,7 @@ BTC/USD 存在显著波动性，这种数字货币的急剧价格波动大大超
 
 #eqn("8", $"RV"_(t + h) = beta_0 + beta_d^j "SJ"_t + beta_d^(b p v) "BPV"_t + beta_w "RV"_t^((5)) + beta_m "RV"_t^((22)) + e_(t + h)$)
 
-#eqn("9", $mat("RV"_(t + h) & = & beta_0 + beta_d^(j -) "SJ"_t^(-) + beta_d^(j +) "SJ"_t^(+) + beta_d^(b p v) "BPV"_t + beta_w "RV"_t^((5)) + beta_m "RV"_t^((22)) + e_(t + h) .)$)
+#eqn("9", $mat("RV"_(t + h) &= beta_0 + beta_d^(j -) "SJ"_t^(-) + beta_d^(j +) "SJ"_t^(+) + beta_d^(b p v) "BPV"_t + beta_w "RV"_t^((5)) + beta_m "RV"_t^((22)) + e_(t + h) .)$)
 
 其中 $"SJ"_t = "RS"_t^(+) - "RS"_t^(-)$，$"SJ"_t^(+) = "SJ"_t dot.op bb(I)("SJ"_t > 0)$，$"SJ"_t^(-) = "SJ"_t dot.op bb(I)("SJ"_t < 0)$。HAR-SJ-II 模型扩展 HAR-SJ-I 模型，具有更大灵活性，允许正跳跃变差的效应以非系统性方式不同于负跳跃变差的效应。
 
@@ -216,7 +216,7 @@ Suykens 和 Vandewalle \[38\] 提出对经典 SVR 的修改，消除超参数 *�
 
 数据时间安排在使用分钟级 USSI 度量预测日比特币 RV 时提出了严重挑战。由于 USSI 按分钟级构建，我们使用 Lehrer 等人 \[28\] 的异质混合数据抽样（H-MIDAS）方法将分钟级 USSI 转换为匹配比特币 RV 的日采样频率。#footnote[我们在附录中提供该策略的完整细节。实践中，我们需要在选择滞后指数 $bold(l) = [l_1, dots, l_p]$ 并在估计前确定权重集 $cal(W)$。在本研究中，我们设置 $cal(W) equiv {bold(w) in bb(R)^p : sum_(j = 1)^p w_j = 1}$ 并使用 OLS 估计 $hat(beta bold(w))$。我们如主要练习一样考虑 $h = 1, 2, 4, 7$。对于滞后指数，我们考虑 $bold(l) = [1 : 5 : 1440]$，因为每天有 1440 分钟。]这允许我们通过阶跃函数将 USSI 变量的 1,172,747 个分钟级观测转换为 775 个不同预测范围的日观测，以允许不同高频观测的异质效应。该阶跃函数对时间序列中的小时水平产生不同权重，可以捕捉用户情感内容在一天中的相对重要性，因为用户类型的变化可能与 BTC 波动率有关。我们的应用中用于 H-MIDAS 变换的估计权重如图 2 所示。
 
-#fig("2", [不同滞后指数下高频观测的权重。(a) $h = 1$ 的 H-MIDAS 权重。(b) $h = 2$ 的 H-MIDAS 权重。(c) $h = 4$ 的 H-MIDAS 权重。(d) $h = 7$ 的 H-MIDAS 权重], fitimg("figures/ch13_fig2.png", width: 90%) )
+#fig("2", [不同滞后指数下高频观测的权重。(a) $h = 1$ 的 H-MIDAS 权重。(b) $h = 2$ 的 H-MIDAS 权重。(c) $h = 4$ 的 H-MIDAS 权重。(d) $h = 7$ 的 H-MIDAS 权重], fitimg("figures/ch13_fig2.svg", width: 90%) )
 
 最后，表 1 呈现 RV 数据的汇总统计以及来自 Jarque–Bera 正态性检验和增广 Dickey–Fuller（ADF）单位根检验的 $p$ 值。我们考虑前半样本、后半样本和全样本。每个序列在整个样本期间都表现出巨大变异性和大范围。此外，在 5% 水平上没有一个序列是正态分布或非平稳的。
 
@@ -290,11 +290,11 @@ Suykens 和 Vandewalle \[38\] 提出对经典 SVR 的修改，消除超参数 *�
 为检验 BAG 和 RF 方法的改进是否统计显著，我们执行改进的 Giacomini–White 检验 \[18\]，原假设为列方法在 MAFE 方面与行方法表现同样好。表 4 给出 $h = 1, 2, 4, 7$ 对应的 $p$ 值。我们看到 BAG#super[∗] 和 RF#super[∗] 相对于所有其他策略的预测准确性收益在统计上显著，尽管 BAG#super[∗] 和 RF#super[∗] 之间的结果在统计上无法区分。
 
 #tab("4", [Giacomini–White 检验结果], block(width: 100%, {
-  fitimg("figures/ch13_tab4_1.png", width: 66%)
+  fitimg("figures/ch13_tab4_1.svg", width: 66%)
   v(0.2em)
-  fitimg("figures/ch13_tab4_2.png", width: 66%)
+  fitimg("figures/ch13_tab4_2.svg", width: 66%)
   v(0.2em)
-  fitimg("figures/ch13_tab4_3.png", width: 66%)
+  fitimg("figures/ch13_tab4_3.svg", width: 66%)
 v(0.3em)
   set par(first-line-indent: 0pt, leading: 0.68em)
   set text(size: 7.4pt)
@@ -310,9 +310,9 @@ v(0.3em)
 在主练习中，我们设置窗口长度 $"WL" = 400$。在本节中，我们还尝试了其他窗口长度 $"WL" = 300$ 和 500。表 5 显示所有估计器在各种窗口长度下的预测表现。在所有情况下，BAG#super[∗] 和 RF#super[∗] 产生最小的 MSFE、MAFE 和 SDFE 以及最大的伪 $R^2$。我们在表 6 中检验预测准确性改进的统计显著性。检验 BAG#super[∗] 和 RF#super[∗] 与其他策略的小 $p$ 值表明预测准确性改进在 5% 水平上统计显著。
 
 #tab("6", [不同窗口长度的 Giacomini–White 检验结果（$h = 1$）], block(width: 100%, {
-  fitimg("figures/ch13_tab6_1.png", width: 100%)
+  fitimg("figures/ch13_tab6_1.svg", width: 100%)
   v(0.2em)
-  fitimg("figures/ch13_tab6_2.png", width: 100%)
+  fitimg("figures/ch13_tab6_2.svg", width: 100%)
 v(0.3em)
   set par(first-line-indent: 0pt, leading: 0.68em)
   set text(size: 7.4pt)
@@ -324,9 +324,9 @@ v(0.3em)
 在本节中，我们将整个样本期一分为二：第一个子时期从 2015 年 5 月 20 日到 2016 年 7 月 29 日，第二个子时期从 2016 年 7 月 30 日到 2017 年 8 月 20 日。我们在表 7 的面板 A 和 B 中分别对两个子样本以 $"WL" = 200$ 开展类似样本外分析。我们还在表 8 中检验统计显著性。先前的结论在子样本下基本保持不变。
 
 #tab("8", [不同样本期的 Giacomini–White 检验结果（$h = 1$）], block(width: 100%, {
-  fitimg("figures/ch13_tab8_1.png", width: 100%)
+  fitimg("figures/ch13_tab8_1.svg", width: 100%)
   v(0.2em)
-  fitimg("figures/ch13_tab8_2.png", width: 100%)
+  fitimg("figures/ch13_tab8_2.svg", width: 100%)
 v(0.3em)
   set par(first-line-indent: 0pt, leading: 0.68em)
   set text(size: 7.4pt)
@@ -340,7 +340,7 @@ v(0.3em)
 结果呈现在表 9 和表 10 中。所考虑调参参数的变化通常对预测表现具有边际影响，尽管第二组调参参数的结果略差于默认设置下的结果。最后，社交媒体情感数据在每项练习中对改善样本外表现都发挥关键作用。
 
 #tab("10", [不同调参参数的 Giacomini–White 检验结果（$h = 1$）], block(width: 100%, {
-  fitimg("figures/ch13_tab10_1.png", width: 100%)
+  fitimg("figures/ch13_tab10_1.svg", width: 100%)
 v(0.3em)
   set par(first-line-indent: 0pt, leading: 0.68em)
   set text(size: 7.4pt)
@@ -376,7 +376,7 @@ v(0.3em)
 最后，我们使用 GW 检验正式探讨表 13 中面板之间是否存在预测准确性差异。对于每个估计器，我们以粗体呈现在不同协变量组下的 $p$ 值。每个 $p$ 值都超过 5%，这支持我们的发现：主流资产 RV 数据不会像纳入社交媒体数据那样急剧改进预测。
 
 #tab("13", [Giacomini–White 检验结果], block(width: 100%, {
-  fitimg("figures/ch13_tab13_1.png", width: 100%)
+  fitimg("figures/ch13_tab13_1.svg", width: 100%)
 v(0.3em)
   set par(first-line-indent: 0pt, leading: 0.68em)
   set text(size: 7.4pt)

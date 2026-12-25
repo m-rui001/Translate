@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 贝叶斯认知模型：逆向工程心智（MIT Press, 2024）
 // Thomas L. Griffiths、Nick Chater、Joshua B. Tenenbaum 编，坟头草译
 #import "template.typ": *
@@ -23,8 +24,14 @@
 #include "chapters/ch08.typ"
 #include "chapters/ch09.typ"
 #include "chapters/ch10.typ"
-#include "chapters/ch11.typ"
-#include "chapters/ch12.typ"
+#[
+  #set par(spacing: 0.7em)
+  #include "chapters/ch11.typ"
+]
+#[
+  #set par(leading: 0.86em, spacing: 0.55em)
+  #include "chapters/ch12.typ"
+]
 #include "chapters/ch13.typ"
 #include "chapters/ch14.typ"
 #include "chapters/ch15.typ"
@@ -33,7 +40,10 @@
 #include "chapters/ch18.typ"
 #include "chapters/ch19.typ"
 #include "chapters/ch20.typ"
-#include "chapters/ch21.typ"
+#[
+  #set par(spacing: 0.7em)
+  #include "chapters/ch21.typ"
+]
 #include "chapters/ch22.typ"
 
 #include "chapters/conclusion.typ"

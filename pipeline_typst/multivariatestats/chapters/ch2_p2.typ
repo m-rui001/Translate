@@ -92,7 +92,7 @@
 #thm("2.2.3")[设实标量 $x_j ~ N_1 (mu_j, sigma_j^2)$，$j = 1, dots, k$，独立分布。令
 #ceq($ X = mat(x_1; dots.v; x_k), quad Y = mat(y_1; dots.v; y_k) = Sigma^(-1/2) X, quad EE(Y) = Sigma^(-1/2) mu, quad mu = mat(mu_1; dots.v; mu_k). $)
 则对任何 $k times k$ 对称矩阵 $A = A'$，
-#ceq($ X' A X = Y' Sigma^(1/2) A Sigma^(1/2) Y ~ cases(chi_r^2 & mu = O, chi_k^2 (lambda) & mu != O, quad lambda = 1/2 mu' Sigma^(-1/2) A Sigma^(-1/2) mu) $)
+#ceq($ X' A X = Y' Sigma^(1/2) A Sigma^(1/2) Y ~ cases(chi_r^2 & mu = O, chi_k^2 (lambda) & mu != O) quad lambda = 1/2 mu' Sigma^(-1/2) A Sigma^(-1/2) mu $)
 当且仅当 $A = A Sigma A$ 且 $A$ 的秩为 $r$。]
 
 把变量平移不改变独立性。考虑两个二次型 $X' A X$ 与 $X' B X$，$A = A'$，$B = B'$。则 $X' A X = Y' Sigma^(1/2) A Sigma^(1/2) Y$，$X' B X = Y' Sigma^(1/2) B Sigma^(1/2) Y$，于是有如下结果。

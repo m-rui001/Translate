@@ -77,7 +77,7 @@ $I=Mat_n(R) beta$，于是 $O_R(I)$ 是极大序（16.2.3）。□
 
 回到四元数代数的情形，我们有下述命题 17.2.2 的推论。
 
-#cor("17.2.3")[设 $R$ 是一个戴德金整环，且 $B$ 是分式域为 $F=F r a c R$ 的四元数代数。设 $I subset.eq B$ 是一个 $R$-格，且 $O_L(I)$ 或 $O_R(I)$ 中至少有一个是极大序。则 $I$ 局部主，并且 $O_L(I)$ 与 $O_R(I)$ 都是极大序。
+#cor("17.2.3")[设 $R$ 是一个戴德金整环，且 $B$ 是分式域为 $F=Frac R$ 的四元数代数。设 $I subset.eq B$ 是一个 $R$-格，且 $O_L(I)$ 或 $O_R(I)$ 中至少有一个是极大序。则 $I$ 局部主，并且 $O_L(I)$ 与 $O_R(I)$ 都是极大序。
 
 ]
 
@@ -87,7 +87,7 @@ $B_p tilde.eq Mat_2(F_p)$，此时可以应用引理 17.2.2，得到 $I_p$ 是�
 == 17.3　格的类
 
 在本章其余部分，设 $R$ 是一个戴德金整环，分式域为
-$F=F r a c R$，并且 $B$ 是一个简单 $F$-代数。
+$F=Frac R$，并且 $B$ 是一个简单 $F$-代数。
 
 #defn("17.3.1")[设 $I,J subset.eq B$ 是 $R$-格。我们称 $I,J$ 属于同一右类，并记作 $I tilde.eq_R J$，如果存在 $alpha in B^times$ 使得 $alpha I=J$。]
 
@@ -195,18 +195,18 @@ $[
 "Cls"_R O tilde.eq "Cls"_R O', quad [I]_R mapsto [I J]_R,
 quad [I' J^(-1)]_R arrow [I']_R
 ]$
-"互为逆双射。特别地，若" $O' in "Gen" O$"，则"
-$\# "Cls"_R O = \# "Cls"_R O'$"。"]
+互为逆双射。特别地，若 $O' in "Gen" O$，则
+$\# "Cls"_R O = \# "Cls"_R O'$。]
 
-*"证明".* "按定义，"$J$ "是可逆的，且" $O_L(J) = O$"、"$O_R(J) = O'$"。因此，映射" $I mapsto I J$ "在可逆右" $O$-"理想集合与可逆右" $O'$-"理想集合之间诱导出一个双射"（"引理" 16.5.11）"，其逆映射为" $I' mapsto I' J^(-1)$"，并且这些乘积中的每一个都相容。由于它与" $B$ "中的左乘相容，即对于所有" $alpha in B^times$ "都有" $(alpha I)J = alpha(I J)$"，故该映射诱导出双射"
-$"Cls" O tilde.eq "Cls" O'$"。"$quad square$
+*证明.* 按定义，$J$ 是可逆的，且 $O_L(J) = O$、$O_R(J) = O'$。因此，映射 $I mapsto I J$ 在可逆右 $O$-理想集合与可逆右 $O'$-理想集合之间诱导出一个双射（引理 16.5.11），其逆映射为 $I' mapsto I' J^(-1)$，并且这些乘积中的每一个都相容。由于它与 $B$ 中的左乘相容，即对于所有 $alpha in B^times$ 都有 $(alpha I)J = alpha(I J)$，故该映射诱导出双射
+$"Cls" O tilde.eq "Cls" O'$。$quad square$
 
-#rem("17.4.12")["引理" 17.4.11 "中的等价是莫里塔等价的一种形式：见注" 7.2.20"。"]
+#rem("17.4.12")[引理 17.4.11 中的等价是莫里塔等价的一种形式：见注 7.2.20。]
 
-"引理" 17.4.11 "表明，右类集的基数在属" $"Gen" O$ "上是良定义的；当然，型集的基数在该属上也是良定义的"（"因为它就是同构类的数目"）"。"
+引理 17.4.11 表明，右类集的基数在属 $"Gen" O$ 上是良定义的；当然，型集的基数在该属上也是良定义的（因为它就是同构类的数目）。
 
 #lem("17.4.13")[
-"映射"
+映射
 $[
 "Cls"_R O arrow.r "Typ" O, quad [I]_R mapsto O_L(I) "的类"
 ]$
@@ -274,13 +274,13 @@ $ N(I) le frac(8 discrd(cal(O)), pi^2) $
 
 具体而言，我们作如下识别：
 #eqn("17.5.7")[$B_infinity tilde.eq bb(R)^4, quad t + x i + y j + z i j mapsto (sqrt(2)t, x sqrt(abs(a)), y sqrt(abs(b)), z sqrt(abs(a b)))$]
-在此识别下，对于 $alpha in B$，有 $2 op("nrd")(alpha) = norm(alpha)^2$，并且 $c o v o l(cal(O)) = discrd(cal(O))$（习题 17.7）。
+在此识别下，对于 $alpha in B$，有 $2 op("nrd")(alpha) = norm(alpha)^2$，并且 $op("covol")(cal(O)) = discrd(cal(O))$（习题 17.7）。
 
 设 $J subset.eq B$ 是一个可逆右分式 $cal(O)$-理想。为找到满足 $[I] = [J]$ 且为整理想的 $I$，我们寻找一个较小的 $alpha in J^(-1)$，使得 $I = alpha J subset.eq cal(O)$。作为体积的量度，通过计算陪集并应用定义 (16.4.9)，得到
-#eqn("17.5.8")[$c o v o l(J^(-1)) = [cal(O) : J^(-1)]_(bb(Z)) c o v o l(cal(O)) = N(J^(-1)) discrd(cal(O)).$]
-取 $c > 0$ 满足 $c^4 = (32/pi^2)c o v o l(J^(-1))$，并令
+#eqn("17.5.8")[$op("covol")(J^(-1)) = [cal(O) : J^(-1)]_(bb(Z)) op("covol")(cal(O)) = N(J^(-1)) discrd(cal(O)).$]
+取 $c > 0$ 满足 $c^4 = (32/pi^2)op("covol")(J^(-1))$，并令
 $ X = {x in bb(R)^4 : norm(x) le c}. $
-则 $X$ 是闭、凸且对称的，并且 $vol(X) = pi^2 c^4/2 = 16 c o v o l(J^(-1))$。由闵可夫斯基定理（定理 17.5.5），存在 $0 ne alpha in J^(-1) sect X$，且
+则 $X$ 是闭、凸且对称的，并且 $vol(X) = pi^2 c^4/2 = 16 op("covol")(J^(-1))$。由闵可夫斯基定理（定理 17.5.5），存在 $0 ne alpha in J^(-1) sect X$，且
 #eqn("17.5.9")[$N(alpha J) = Nm_(B|bb(Q))(alpha)N(J) = op("nrd")(alpha)^2N(J) = frac(1,4)norm(alpha)^4N(J) le frac(1,4)c^4N(J) = frac(8 discrd(cal(O)), pi^2).$]
 由于 $alpha$ 非零且 $B$ 是除代数，故 $alpha in B^times$。又因 $alpha in J^(-1)$，整右分式 $cal(O)$-理想 $I = alpha J subset.eq cal(O)$ 正是所求。
 
@@ -297,7 +297,7 @@ $ alpha = mat(p^u, 0; c, p^v), quad u,v in bb(Z)_(ge 0), quad u+v=e, quad c in b
 
 #ex("17.6.3")[设 $B = (-1,-23)/(bb(Q))$，并令
 $ cal(O) = bb(Z) + bb(Z)i + bb(Z) frac(1+j,2) + bb(Z) frac(i(1+j),2). $
-我们有 $discrd(cal(O)) = disc B = 23$，故 $cal(O)$ 是极大序；且 $beta = (1+j)/2$ 满足 $beta^2 - beta + 6 = 0$。为方便起见，令 $alpha = i$，于是 $cal(O) = bb(Z) l a n g l e alpha,beta r a n g l e$。因此
+我们有 $discrd(cal(O)) = disc B = 23$，故 $cal(O)$ 是极大序；且 $beta = (1+j)/2$ 满足 $beta^2 - beta + 6 = 0$。为方便起见，令 $alpha = i$，于是 $cal(O) = bb(Z) chevron.l alpha,beta chevron.r$。因此
 #eqn("17.6.4")[$alpha beta + beta alpha = alpha.$]
 
 由命题 17.5.6，只需计算满足 $op("nrd")(I)^2 = N(I) le 8(23)/pi^2 le 18.7$ 的可逆右 $cal(O)$-理想 $I subset.eq cal(O)$，所以 $op("nrd")(I) le 4$。当 $op("nrd")(I)=1$ 时，只可能有 $I=cal(O)$，其类 $[I_1]=[cal(O)]$。令 $cal(O)_1=cal(O)$。
@@ -349,7 +349,7 @@ $ Typ cal(O) = {[cal(O)_1],[cal(O)_2],[cal(O)_3]}. $
 #eqn("17.7.7")[$B arrow.r B_infinity = B tensor_(bb(Q)) bb(R) tilde.eq B tensor_F F_infinity tilde.eq F_infinity^4.$]
 在这四个分量中分别应用 (17.7.5)，嵌入 (17.7.7) 便给出识别 $B_infinity tilde.eq (bb(R)^n)^4 tilde.eq bb(R)^(4n)$。
 
-$R l a n g l e i,j,k r a n g l e=R+R i+R j+R k$ 在 $B_infinity$ 中离散，正是因为 $R$ 在 $F$ 中离散。于是，$R$-序 $cal(O)$ 也在 $B_infinity$ 中离散，因为 $[cal(O):R l a n g l e i,j,k r a n g l e]_(bb(Z)) < infinity$。因此，$cal(O)$ 在 $bb(R)^(4n)$ 中具有欧几里得格的结构。
+$R chevron.l i,j,k chevron.r=R+R i+R j+R k$ 在 $B_infinity$ 中离散，正是因为 $R$ 在 $F$ 中离散。于是，$R$-序 $cal(O)$ 也在 $B_infinity$ 中离散，因为 $[cal(O):R chevron.l i,j,k chevron.r]_(bb(Z)) < infinity$。因此，$cal(O)$ 在 $bb(R)^(4n)$ 中具有欧几里得格的结构。
 
 上一节中，实向量空间 $B_infinity$ 在约化范数下是欧几里得空间。一般而言，情况不必如此。相反，我们寻找一个正定二次型 $Q:B_infinity arrow.r bb(R)$，使其按如下意义控制约化范数：要求对于所有 $alpha in B subset.eq B_infinity$，
 #eqn("17.7.8")[$|Nm_(F/bb(Q))(op("nrd")(alpha))| le Q(alpha)^n.$]
@@ -417,14 +417,14 @@ $N(I) le C N(op("discrd")(O))$。]
 
 设 $O$ 是 $B$ 中的一个 $R$-序，且 $J$ 是一个可逆右分式 $O$-理想。如同在（17.5.8）中，计数陪集得到
 
-#eqn("17.7.21")[$c o v o l(J^(-1)) = N(J)^(-1) c o v o l(O).$]
+#eqn("17.7.21")[$op("covol")(J^(-1)) = N(J)^(-1) op("covol")(O).$]
 
 令
 
-#eqn("17.7.22")[$c := (2^(4n) c o v o l(J^(-1)) / vol(X))^(1/(4n)).$]
+#eqn("17.7.22")[$c := (2^(4n) op("covol")(J^(-1)) / vol(X))^(1/(4n)).$]
 
 则
-$vol(c X) = c^(4n) vol(X) = 2^(4n) c o v o l(J^(-1))$。
+$vol(c X) = c^(4n) vol(X) = 2^(4n) op("covol")(J^(-1))$。
 由闵可夫斯基定理，存在
 $0 ne alpha in J^(-1) sect c X$，
 因而 $Q(alpha) le c^2$。由（17.7.18），
@@ -435,20 +435,20 @@ $abs(Nm_(F slash Q)(op("nrd")(alpha))) le 1/n Q(alpha)^n le c^(2n).$
 
 $N(alpha J) = abs(Nm_(F slash Q)(op("nrd")(alpha)))^(2) N(J)$
 $ le c^(4n) N(J)$
-$ = (2^(4n) N(J)^(-1) c o v o l(O) / vol(X)) N(J)$
-#eqn("17.7.23")[$= 2^(4n) c o v o l(O) / vol(X)$ \ $ = C N(op("discrd")(O)).$]
+$ = (2^(4n) N(J)^(-1) op("covol")(O) / vol(X)) N(J)$
+#eqn("17.7.23")[$= 2^(4n) op("covol")(O) / vol(X)$ \ $ = C N(op("discrd")(O)).$]
 
 其中
 
-#eqn("17.7.24")[$C := 2^(4n) / (n^(2n) vol(X)) * c o v o l(O) / N(op("discrd")(O)).$]
+#eqn("17.7.24")[$C := 2^(4n) / (n^(2n) vol(X)) * op("covol")(O) / N(op("discrd")(O)).$]
 
 比值
-$c o v o l(O) / N(op("discrd")(O))$
+$op("covol")(O) / N(op("discrd")(O))$
 是与 $O$ 无关的常数：若 $O'$ 是另一个 $R$-序，则
 
-$N(op("discrd")(O')) / c o v o l(O')$
-$ = [O : O']_Z N(op("discrd")(O)) / ([O : O']_Z c o v o l(O))$
-$ = N(op("discrd")(O)) / c o v o l(O).$
+$N(op("discrd")(O')) / op("covol")(O')$
+$ = [O : O']_Z N(op("discrd")(O)) / ([O : O']_Z op("covol")(O))$
+$ = N(op("discrd")(O)) / op("covol")(O).$
 
 由于 $alpha$ 非零且 $B$ 是除代数，我们得到 $alpha in B^times$；又因为 $alpha in J^(-1)$，所以理想 $I = alpha J$ 即为所需。$square$
 
@@ -466,7 +466,7 @@ $C O subset.eq I subset.eq O$。
 
 *主定理 17.7.1 的证明.* 合并命题 17.7.19、17.7.2 中的约化以及引理 17.7.26。$square$
 
-#rem("17.7.27")[有限性陈述（主定理 17.7.1）可以推广为 Jordan–Zassenhaus 的以下定理。设 $R$ 是 Dedekind 整环，$F = F r a c(R)$ 是一个整体域，$O subset.eq B$ 是有限维半单代数 $B$ 中的一个 $R$-序，且 $V$ 是一个左 $B$-模。满足 $O subset.eq O_L(I)$ 的 $I subset.eq B$ 的同构类只有有限多个。令 $V = B$ 为一个四元数代数时，就得到主定理 17.7.1。证明见 Reiner [Rei2003, Theorem 26.4]；另见 Curtis–Reiner [CR81, §24] 的讨论。]
+#rem("17.7.27")[有限性陈述（主定理 17.7.1）可以推广为 Jordan–Zassenhaus 的以下定理。设 $R$ 是 Dedekind 整环，$F = Frac(R)$ 是一个整体域，$O subset.eq B$ 是有限维半单代数 $B$ 中的一个 $R$-序，且 $V$ 是一个左 $B$-模。满足 $O subset.eq O_L(I)$ 的 $I subset.eq B$ 的同构类只有有限多个。令 $V = B$ 为一个四元数代数时，就得到主定理 17.7.1。证明见 Reiner [Rei2003, Theorem 26.4]；另见 Curtis–Reiner [CR81, §24] 的讨论。]
 
 == 17.8　艾希勒定理
 
@@ -567,7 +567,7 @@ $ alpha in O setminus frak(p)O $
 使得
 $ O' = alpha^(-1) O alpha ，$
 其中唯一性取模于左乘 $O^times$；并证明
-$ I=O a l p h a $
+$ I=O alpha $
 是连接 $O,O'$ 的具有最小约化范数的唯一整理想。［提示：
 $ N_(GL_2(F))(M_2(R)) = F^times GL_2(R) 。$］
 
@@ -590,9 +590,9 @@ $alpha in (O : I)_R$，
 ▷ 设 $B$ 是 $m a t h b b(Q)$ 上的定四元数代数，且 $O subset B$ 是一个序。
 
 (a) 设 $B_infinity = B tensor_(m a t h b b(Q)) m a t h b b(R)$。证明 $nrd$ 是 $B_infinity$ 上的欧几里得范数，并且 $O$ 在 $B_infinity$ 中离散，且
-$ c o v o l(O) = 4 sqrt(discrd(O)) 。$
+$ op("covol")(O) = 4 sqrt(discrd(O)) 。$
 ［因此最好改用 $sqrt(2) nrd$，这样便可严格得到
-$ c o v o l(O) = discrd(O) 。$］
+$ op("covol")(O) = discrd(O) 。$］
 
 (b) 设 $K_1,K_2 subset.eq B$ 是包含于 $B$ 中的二次域，且
 $ K_1 sect K_2 = m a t h b b(Q) 。$
@@ -621,17 +621,17 @@ $ a = a R 。$
 $ nrd(alpha) = pi_1 pi_2 dots pi_r in R ，$
 其中 $pi_i in R$ 是两两不相伴的非零素元（等价地，$pi_i R$ 是两两不同的非零素理想）。
 
-(a) 证明存在 $v a r p i_1,v a r p i_2,dots,v a r p i_r in O$，使得
-$ alpha = v a r p i_1 v a r p i_2 dots v a r p i_r $
+(a) 证明存在 $pi.alt_1,pi.alt_2,dots,pi.alt_r in O$，使得
+$ alpha = pi.alt_1 pi.alt_2 dots pi.alt_r $
 且对所有 $i=1,dots,r$，有
-$ nrd(v a r p i_i)R = pi_i R 。$
+$ nrd(pi.alt_i)R = pi_i R 。$
 
 (b) 证明任何其他这样的分解都具有如下形式：
-$ alpha = (v a r p i_1 gamma_1)(gamma_1^(-1) v a r p i_2 gamma_2) dots (gamma_(r-1)^(-1) v a r p i_r) ，$
+$ alpha = (pi.alt_1 gamma_1)(gamma_1^(-1) pi.alt_2 gamma_2) dots (gamma_(r-1)^(-1) pi.alt_r) ，$
 其中 $gamma_1,dots,gamma_r in O^times$。
 
-(c) 假设 $nrd(O^times)=R^times$。细化 (a)，证明可以得到更强的结论：存在 $v a r p i_i$，使得对所有 $i$，
-$ nrd(v a r p i_i) = pi_i 。$
+(c) 假设 $nrd(O^times)=R^times$。细化 (a)，证明可以得到更强的结论：存在 $pi.alt_i$，使得对所有 $i$，
+$ nrd(pi.alt_i) = pi_i 。$
 
 ［这推广了定理 11.4.8。］
 ]

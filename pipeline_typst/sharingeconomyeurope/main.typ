@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
@@ -15,7 +16,10 @@
   zhsub: "发展、实践与矛盾",
   orig: "The Sharing Economy in Europe: Developments, Practices, and Contradictions",
   tags: "共享经济 · 平台经济 · 欧洲 · 劳动",
-  authors: "Vida Česnuitytė 等　编",
+  authors: [
+    维达·切斯努伊蒂特　安杰伊·克利姆丘克\
+    克里斯蒂娜·米格尔　加布里埃拉·阿夫拉姆　编
+  ],
   authors_orig: "Česnuitytė · Klimczuk · Miguel · Avram (Eds.)",
   pub: "Palgrave Macmillan　·　2022",
   foot: "开放获取 · CC BY 4.0",

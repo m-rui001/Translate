@@ -15,7 +15,7 @@
 #let H = 447
 #let u = 12 / W
 #set page(width: 12cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 14pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.45pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -49,15 +49,15 @@
 // 每条尾链的参数：方向角（度，屏幕坐标，0°向右、90°向下）、长度、波数、初相
 // 方向大体沿圆环径向向外；长度与相位略作变化以贴近原图不规则的手绘感。
 #let tail-specs = (
-  (-91.2, 112, 4.0, 0.4), (-68.0, 105, 3.8, 3.0), (-42.0, 100, 4.2, 0.2), (-21.5, 100, 3.8, 4.6),
-  (0.7, 105, 4.2, 3.4), (22.0, 100, 3.8, 0.1), (42.7, 95, 4.2, 4.0), (67.5, 95, 3.8, 0.6),
-  (88.8, 85, 3.2, 3.6), (112.8, 95, 3.8, 4.2), (137.5, 100, 4.2, 0.3), (157.7, 100, 3.8, 3.2),
-  (179.4, 105, 4.2, 0.5), (-158.0, 95, 3.8, 4.6), (-139.0, 100, 4.2, 0.1), (-114.0, 105, 4.0, 3.6),
+  (-91.2, 112, 3.0, 0.4), (-68.0, 105, 2.8, 3.0), (-42.0, 100, 3.2, 0.2), (-21.5, 100, 2.9, 4.6),
+  (0.7, 105, 3.2, 3.4), (22.0, 100, 2.9, 0.1), (42.7, 95, 3.2, 4.0), (67.5, 95, 2.9, 0.6),
+  (88.8, 88, 2.2, 3.6), (112.8, 95, 2.9, 4.2), (137.5, 100, 3.2, 0.3), (157.7, 100, 2.9, 3.2),
+  (179.4, 105, 3.2, 0.5), (-158.0, 95, 2.9, 4.6), (-139.0, 100, 3.2, 0.1), (-114.0, 105, 3.0, 3.6),
 )
 
 // 生成一条波浪尾链：沿径向从半径 head-gap 向外延伸 len（px），
 // 叠加垂直方向的振幅 amp、波数 waves 的正弦摆动。
-#let tail(cx, cy, ang, len, waves, phase, amp: 11) = {
+#let tail(cx, cy, ang, len, waves, phase, amp: 9.5) = {
   let a = ang * 1deg
   let dir = (calc.cos(a), calc.sin(a))     // 径向单位向量（屏幕坐标，y 向下）
   let perp = (-dir.at(1), dir.at(0))        // 垂直方向单位向量
@@ -109,11 +109,12 @@
   }
 
   // ============ 底部粗黑圆弧（球面下边界） ============
-  // 圆心 (265, 328)、半径 129 px，取 17.6°～162.4° 一段（屏幕角度，y 向下；底部略超出画布，与原图一致）
+  // 圆心 (268, 320)、半径 112 px，取 12°～168° 一段（屏幕角度，y 向下）；
+  // 弧底 y=432，完整落在 447 高的画布内，与原图连续可见的底部弧线一致。
   let arc-pts = ()
   for i in range(0, 41) {
-    let th = (17.6 + i * (144.8 / 40)) * 1deg
-    arc-pts.push(P(265 + 129 * calc.cos(th), 328 + 129 * calc.sin(th)))
+    let th = (12 + i * (156 / 40)) * 1deg
+    arc-pts.push(P(268 + 112 * calc.cos(th), 320 + 112 * calc.sin(th)))
   }
   draw.line(..arc-pts, stroke: stroke(paint: c-ink, thickness: 4.4pt, cap: "round", join: "round"))
 
@@ -153,18 +154,20 @@
   }
 
   // ============ NAD⁺ / NADH 循环细箭头 ============
-  // 上弧：自右（NADH 上方）向左上越过（中部略高于 ADH 椭圆下缘），箭头指向左下（NAD⁺）
-  curve3((352, 268), (300, 220), (240, 220), (222, 260))
-  arrow-head(222, 260, -0.42, 0.91)
-  // 下弧：自左（NAD⁺ 下方）向下绕过（中部贴近 FDH 椭圆上缘），箭头指向右上（NADH）
-  curve3((214, 292), (248, 344), (292, 344), (326, 288))
-  arrow-head(326, 288, 0.60, -0.80)
+  // 上弧：自右（NADH 左上方）向左上越过，中部从 ADH 椭圆下缘下方经过（不穿椭圆），
+  // 箭头停在 NAD⁺ 正上方，指向左下（与原图箭头位置一致）
+  curve3((348, 298), (305, 264), (258, 240), (228, 246))
+  arrow-head(228, 246, -0.97, 0.24)
+  // 下弧：自左（NAD⁺ 下方）向下绕过（中部贴近 FDH 椭圆上缘），
+  // 箭头指向右上，终点停在 NADH 左下方，避免压住文字
+  curve3((214, 300), (242, 348), (300, 354), (344, 302))
+  arrow-head(344, 302, 0.62, -0.78)
 
   // ============ 文字 ============
-  draw.content(P(100, 39), anchor: "center", text(size: 14.4pt, fill: c-ink, "alcohol"))
-  draw.content(P(427.5, 26), anchor: "center", text(size: 14.4pt, fill: c-ink, "ketone"))
-  draw.content(P(269.6, 202), anchor: "center", text(size: 13.6pt, fill: c-ink, "ADH"))
-  draw.content(P(268.7, 351), anchor: "center", text(size: 13.6pt, fill: c-ink, "FDH"))
-  draw.content(P(216, 278), anchor: "center", text(size: 13.6pt, fill: c-ink, [NAD#super[+]]))
-  draw.content(P(362, 278), anchor: "center", text(size: 13.6pt, fill: c-ink, "NADH"))
+  draw.content(P(100, 39), anchor: "center", text(size: 6.63pt, fill: c-ink, "醇"))
+  draw.content(P(427.5, 26), anchor: "center", text(size: 6.63pt, fill: c-ink, "酮"))
+  draw.content(P(269.6, 202), anchor: "center", text(size: 6.26pt, fill: c-ink, "ADH"))
+  draw.content(P(268.7, 351), anchor: "center", text(size: 6.26pt, fill: c-ink, "FDH"))
+  draw.content(P(216, 278), anchor: "center", text(size: 6.26pt, fill: c-ink, [NAD#super[+]]))
+  draw.content(P(362, 278), anchor: "center", text(size: 6.26pt, fill: c-ink, "NADH"))
 })

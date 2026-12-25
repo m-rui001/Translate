@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 分子生态学与进化：导论
 // 原作者：Drew Davinack（Wheaton College OpenPress，2024）
 // 中文翻译：坟头草

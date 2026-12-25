@@ -35,13 +35,20 @@
 // 带编号的行间公式
 #let eqn(num, body) = block(width: 100%, above: 0.75em, below: 0.75em)[
   #set par(first-line-indent: 0pt)
-  #grid(columns: (1fr, 2.8em), align(center, body), align(right, text(size: 9.3pt, fill: luma(70))[#("(" + num + ")")]))
+  #grid(columns: (1fr, 2.8em), align(center + horizon, body), align(right + horizon, text(size: 9.3pt, fill: luma(70))[#("(" + num + ")")]))
 ]
 
+// 限高插图：只给宽度时高瘦图会溢出页脚；按最大高度等比缩放
+#let fitimg(src, width: 82%, maxh: 522pt) = layout(size => {
+  let w = width * size.width
+  let nat = measure(image(src, width: w))
+  if nat.height > maxh { align(center, image(src, height: maxh)) } else { align(center, image(src, width: w)) }
+})
+
 // 位图插图（数据图、照片、地图）：紧边界裁切后的原图 + 中文图注
-#let fig(num, cap, path, width: 82%, capw: 88%) = block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
+#let fig(num, cap, path, width: 82%, capw: 88%, maxh: 522pt) = block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image(path, width: width))
+  #align(center, fitimg(path, width: width, maxh: maxh))
   #v(0.28em)
   #caption-block("图", num, cap, width: capw)
 ]
@@ -138,7 +145,7 @@
 }
 
 // 小节内小结/答题式小标题
-#let subhead(body) = block(above: 0.85em, below: 0.35em)[
+#let subhead(body) = block(above: 0.85em, below: 0.8em)[
   #set par(first-line-indent: 0pt)
   #text(weight: "bold", size: 10.4pt, fill: c-accent2, body)
 ]

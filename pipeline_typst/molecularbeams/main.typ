@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《物理与化学中的分子束：从奥托·斯特恩的开创性探索到当代成就》
 // 原书：Molecular Beams in Physics and Chemistry: From Otto Stern's Pioneering Exploits to Present-Day Feats
 // 编者：Bretislav Friedrich, Horst Schmidt-Böcking

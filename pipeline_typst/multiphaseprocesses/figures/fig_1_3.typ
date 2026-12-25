@@ -13,7 +13,7 @@
 // 画布比例：800 × 326 px，宽 18 cm
 #let u = 18 / 800
 #set page(width: 18cm, height: 326 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7.38pt, lang: "zh", region: "cn")
 
 // 原图像素坐标（左上原点，y 向下）→ 画布坐标（cm，y 向上）
 #let P(x, y) = (x * u, -y * u)
@@ -120,8 +120,8 @@
   // 底边两端说明
   label(72, 277, 6pt, [极地数据集标签])
   label(266, 278, 12.5pt, [极性])
-  label(70, 305, 13.5pt, [component])
-  label(300, 305, 13.5pt, [component])
+  label(70, 305, 13.5pt, [组分])
+  label(300, 305, 13.5pt, [组分])
 
   // ---------------- 右图 ----------------
   triangle(right-apex-x)
@@ -133,8 +133,8 @@
   // 底边两端说明
   label(501, 277, 6pt, [极地数据集标签])
   label(697, 278, 12.5pt, [极性])
-  label(499, 305, 13.5pt, [component])
-  label(729, 305, 13.5pt, [component])
+  label(499, 305, 13.5pt, [组分])
+  label(729, 305, 13.5pt, [组分])
 
   // ---------------- 中间：温度更改 →
   label(353.5, 117, 11.5pt, [温度])

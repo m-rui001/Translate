@@ -39,7 +39,7 @@
 
 
 
-=== 12.2　Schatten Norms and Complex Interpolation
+=== 12.2　Schatten 范数与复插值
 
 
 
@@ -47,7 +47,7 @@
 
 
 
-==== 12.2.1　Schatten 规范与对偶
+==== 12.2.1　Schatten 范数与对偶
 
 
 
@@ -83,9 +83,9 @@
 #eqn("12.8",[$ frac(d f \( z \), d z)\|_(z = z_0) = lim_(z arrow.r z_0) frac(f \( z \) - f \( z_0 \), z - z_0) . $])
 。 为了这个极限存在，它必须对于在复平面上接近$z_0$的所有可能方向都是相同的，这一要求划分了实函数可微性与复函数可微性之间的实质性区别。复可微性与#idxterm("全纯函数")实可微性共享若干性质：它是线性的，并遵守乘法法则、除法法则和链式法则。如果$f$在开集$U$的每一点$z_0$都复可微，则我们说$f$在$U$上是_全纯的_。
 
-There is a connection between real differentiability and complex #idxterm("柯西-黎曼方程") differentiability, given by the Cauchy–Riemann equations. Let $f \( x + i y \) = u \( x \, y \) + i v \( x \, y \)$ where $x \, y ∈ bb(R)$ and $u \, v : bb(R) arrow.r bb(R)$. If $f$ is holomorphic, then $u$ and $v$ have first partial derivatives with respect to $x$ and $y$ and satisfy the Cauchy–Riemann equations:
+实可微性与复可微性通过 #idxterm("柯西-黎曼方程")柯西–黎曼方程相联系。令 $f \( x + i y \) = u \( x \, y \) + i v \( x \, y \)$，其中 $x \, y ∈ bb(R)$ 且 $u \, v : bb(R) arrow.r bb(R)$。若 $f$ 全纯，则 $u$ 和 $v$ 关于 $x$、$y$ 的一阶偏导数存在，并满足柯西–黎曼方程：
 #eqn("12.9",[$ frac(partial u, partial x) = frac(partial v, partial y) \, frac(partial u, partial y) = - frac(partial v, partial x) . $])
- The converse is not always true. However, if the first partial derivatives of $u$ and $v$ are continuous and satisfy the Cauchy–Riemann equations, then $f$ is holomorphic. An important holomorphic function for our purposes is given in the following exercise:
+ 反之不一定成立。然而，若 $u$ 和 $v$ 的一阶偏导数连续且满足柯西–黎曼方程，则 $f$ 全纯。对我们的目的而言，一个重要的全纯函数由下面的习题给出：
 
 
 #exer("12.2.2")[ 请核实$f \( z \) = a^z = e^([ln a] z)$， 其中 $a > 0$ 和 $z ∈ bb(C)$ 是 在 中处的全纯函数 复杂平面。（提示：使用那个$e^z = e^x [cos \( y \) + i sin \( y \)]$ 对 $z = x + i y$ 和 $x \, y ∈ bb(R)$ 的解释。） ]
@@ -106,7 +106,7 @@ There is a connection between real differentiability and complex #idxterm("柯�
 ]
  设$f : overline(S) arrow.r bb(C)$在$overline(S)$上有界，在$S$上全纯，并且在$partial overline(S)$上连续。则$lr(|f|)$的上确界在$partial overline(S)$上取得。也就是说，$sup_(z ∈ overline(S)) lr(|f \( z \)|) = sup_(z ∈ partial overline(S)) lr(|f \( z \)|)$。
 
-The maximum modulus principle on a strip implies a result known as the #idxterm("哈达玛三线定理") Hadamard three-lines theorem:
+带域上的最大模原理蕴含所谓 #idxterm("哈达玛三线定理")哈达玛三线定理：
 
 
 #thmbox("定理", "12.2.1", [Hadamard 三线定理])[设 $f : overline(S) arrow.r bb(C)$ 是一个在 $overline(S)$ 上有界、在 $S$ 上全纯且在边界 $partial overline(S)$ 上连续的函数。设 $theta ∈ (0 \, 1)$ 和 $M \( theta \) ≡ sup_(t ∈ bb(R)) lr(|f \( theta + i t \)|)$。 那么 $ln M \( theta \)$ 在 $[0 \, 1]$ 上是一个凸函数，这意味着 
@@ -704,7 +704,7 @@ gt.eq - log [F \( rho \, \( cal(R)_(sigma \, cal(N)) compose cal(N) \) \( rho \)
 
 
 
-==== 12.6.5　Holevo Bound
+==== 12.6.5　Holevo 界
 
 
 

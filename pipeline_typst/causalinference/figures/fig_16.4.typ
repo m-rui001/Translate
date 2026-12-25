@@ -1,0 +1,20 @@
+#import "/figures/vg_kit.typ": *
+// 本图由 CeTZ 手工绘制，坐标基于原图像素比例。
+#raw-page(3931, 3341, 12, (draw, P, base, u) => {
+  let Q(x, y) = P(1000 + x * 2850, 3020 - y * 2920)
+  draw.line(P(1000, 3020), P(3860, 3020), stroke: (paint: luma(25), thickness: 1.3pt))
+  draw.line(P(1000, 0), P(1000, 3020), stroke: (paint: luma(25), thickness: 1.3pt))
+  draw.line(P(820, 3020), P(1180, 3020), stroke: (paint: luma(25), thickness: 1.0pt))
+  draw.content(P(700, 3020), text(size: base*1.15pt, $0$), anchor: "center")
+  draw.line(P(820, 100), P(1180, 100), stroke: (paint: luma(25), thickness: 1.0pt))
+  draw.content(P(700, 100), text(size: base*1.15pt, $1$), anchor: "center")
+  draw.content(P(340, 1450), text(size: base*1.4pt, $A^z$), anchor: "center")
+  draw.line(P(1969, 2750), P(1969, 3090), stroke: (paint: luma(25), thickness: 1.0pt))
+  draw.content(P(1969, 3300), text(size: base*1.15pt, $z=0$), anchor: "center")
+  draw.line(P(3366, 2750), P(3366, 3090), stroke: (paint: luma(25), thickness: 1.0pt))
+  draw.content(P(3366, 3300), text(size: base*1.15pt, $z=1$), anchor: "center")
+  draw.line(P(1969, 100), P(3366, 100), stroke: (paint: luma(25), thickness: 4.0pt))
+  draw.circle(P(1969, 100), radius: base*0.72*u, fill: luma(25), stroke: none)
+  draw.circle(P(3366, 100), radius: base*0.72*u, fill: luma(25), stroke: none)
+  draw.content(P(2425, 1414), text(size: base*1.25pt, "总是接受者"), anchor: "center")
+})

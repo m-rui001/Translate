@@ -66,6 +66,7 @@
 我还要感谢 Owen Holland，他的 CRONOS 项目开启了我对人与机器意识的研究；感谢本书的审稿人，他们提出了许多有益的建议。我深深感激我的父母 Alejandro 和 Penny Gamez，他们一直给予我极大的支持和鼓励。
 
 // 目录
+#show outline: set text(size: 9.6pt)
 #outline(title: [目录], depth: 2)
 
 // 插图目录

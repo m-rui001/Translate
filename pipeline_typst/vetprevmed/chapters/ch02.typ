@@ -171,7 +171,7 @@
     text(size: 10pt, weight: "bold", fill: c-main-d)[局部性反应],
   )
   v(0.1em)
-  align(center, image("/figures/ch02_reactions.png", width: 86%))
+  align(center, image("/figures/ch02_reactions.svg", width: 86%))
 })
 
 局部性疫苗不良反应包括注射部位疼痛、注射部位脱毛或毛色改变，以及肿胀。接种后不久出现、无痛且触感柔软的肿胀，通常是良性的炎症部位，会在数周至数月内消退。如果疫苗不慎注射到神经附近，可能会引起疼痛。由于化学成分不同，有些疫苗注射时比其他疫苗引起更多疼痛。

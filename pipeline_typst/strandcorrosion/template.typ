@@ -117,7 +117,7 @@
   )
 ]
 
-#let refs-heading() = block(above: 1.1em, below: 0.45em)[
+#let refs-heading() = block(above: 1.1em, below: 0.8em)[
   #text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", size: 12pt, fill: accent2)[参考文献]
 ]
 
@@ -158,11 +158,11 @@
       #line(length: 100%, stroke: 1.1pt + accent)
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.08em, below: 0.5em)[
+  show heading.where(level: 2): it => block(above: 1.08em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, fill: accent, it)
   ]
-  show heading.where(level: 3): it => block(above: 0.9em, below: 0.38em)[
+  show heading.where(level: 3): it => block(above: 0.9em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.2pt, fill: accent2, it)
   ]
@@ -220,7 +220,7 @@
   #align(left)[
     #set text(size: 10.3pt)
     #set par(leading: 0.85em)
-    #strong[著者]：Lei Wang（长沙理工大学）\
+    #strong[著者]：王磊（长沙理工大学）\
     #strong[译者]：坟头草\
     #strong[原著出版]：Springer Nature Singapore，2023 年\
     #strong[ISBN]：978-981-99-2056-3（印刷版）；978-981-99-2054-9（电子版）\

@@ -56,16 +56,20 @@
   draw.line(P(bx - half * uy, by + half * ux), P(x1, y1), P(bx + half * uy, by - half * ux), stroke: st)
 }
 
-// 换热器/再沸器圆符号：圆内折线 “Σ”
+// 换热器/再沸器圆符号：圆内折线 “Σ”（原图三处圆符号——塔顶/塔底换热器、
+// 倾析器左侧盘管、釜底加热盘管——均为同一 Σ 形符号，尺寸按半径缩放）
 #let hx(cx, cy, r: 12) = {
+  let s = r * 0.62   // Σ 半宽
+  let h = r * 0.52   // Σ 半高
   draw.circle(P(cx, cy), radius: r * u, fill: white, stroke: lw)
-  draw.line(P(cx - 5, cy - 6), P(cx + 5, cy - 6), P(cx, cy), P(cx + 5, cy + 6), P(cx - 5, cy + 6), stroke: lw)
+  draw.line(P(cx - s, cy - h), P(cx + s, cy - h), P(cx, cy), P(cx + s, cy + h), P(cx - s, cy + h), stroke: lw)
 }
 
-// 输送泵圆符号：圆内 “>” 形（指向右）
-#let pump(cx, cy, r: 12.5) = {
+// 输送泵圆符号：圆内 “>” 形（指向右，三角形顶点贴近圆周）
+#let pump(cx, cy, r: 14) = {
   draw.circle(P(cx, cy), radius: r * u, fill: white, stroke: lw)
-  draw.line(P(cx - 7, cy - 6), P(cx + 5, cy), P(cx - 7, cy + 6), close: true, fill: none, stroke: lw)
+  draw.line(P(cx - r * 0.55, cy - r * 0.62), P(cx + r * 0.66, cy), P(cx - r * 0.55, cy + r * 0.62),
+    close: true, fill: none, stroke: lw)
 }
 
 // 倒三角形液位/出料符号（小三角 + 竖线），仅用于局部细节可省略
@@ -74,16 +78,17 @@
 // 顶部：反应器（立式搅拌釜）工具
 // body-x：釜体中心 x；y0：釜顶 y；y1：釜底 y
 // ---------------------------------------------------------------------
-#let vessel(cx, y0, y1, rx: 43, ry: 28) = {
-  // 顶部椭圆拱
-  draw.arc(P(cx + rx, y0), start: 0deg, stop: 180deg, radius: (rx * u, ry * u), fill: white, stroke: lw)
+#let vessel(cx, y0, y1, rx: 52, ry: 32, rbot: 50) = {
+  // 顶部椭圆拱（圆心 (cx+rx, y0)，自右端经顶部到左端）
+  draw.arc(P(cx + rx, y0), start: 0deg, stop: 180deg, radius: (rx * u, ry * u), fill: none, stroke: lw)
   // 两侧直壁
   draw.line(P(cx - rx, y0), P(cx - rx, y1), stroke: lw)
   draw.line(P(cx + rx, y0), P(cx + rx, y1), stroke: lw)
-  // 底部半圆
-  draw.arc(P(cx - rx, y1), start: 180deg, stop: 360deg, radius: (rx * u, rx * u), fill: white, stroke: lw)
-  // 液面横线
-  draw.line(P(cx - rx + 2, y0 + 50), P(cx + rx - 2, y0 + 50), stroke: lw)
+  // 底部半椭圆（半径 rx × rbot）
+  draw.arc(P(cx - rx, y1), start: 180deg, stop: 360deg, radius: (rx * u, rbot * u), fill: none, stroke: lw)
+  // 液面横线（原图为长横线 + 下方短横线两道）
+  draw.line(P(cx - rx + 2, 222), P(cx + rx - 2, 222), stroke: lw)
+  draw.line(P(cx - 24, 226), P(cx + 31, 226), stroke: lw)
 }
 
 #canvas({
@@ -104,26 +109,25 @@
   // 前层（CSTR，浅灰）
   draw.rect(P(300, 58), P(478, 375), radius: 10 * u, fill: c-g1, stroke: none)
 
-  // 前层中的搅拌釜
-  vessel(398, 190, 290, rx: 55, ry: 36)
-  // 夹套（U 形）：两侧竖线 + 底部浅弧
-  draw.line(P(336, 245), P(336, 300), stroke: lw)
-  draw.line(P(460, 245), P(460, 300), stroke: lw)
-  draw.arc(P(336, 300), start: 180deg, stop: 360deg, radius: (62 * u, 28 * u), stroke: lw)
+  // 前层中的搅拌釜（按原图量取：中心 x=394，直壁 y=195..285，顶拱 ry=32，底弧 rbot=50）
+  vessel(394, 195, 285, rx: 52, ry: 32, rbot: 50)
+  // 夹套（U 形）：两侧竖线 + 底部弧
+  draw.line(P(335, 245), P(335, 300), stroke: lw)
+  draw.line(P(453, 245), P(453, 300), stroke: lw)
+  draw.arc(P(334, 300), start: 180deg, stop: 360deg, radius: (60 * u, 38 * u), stroke: lw)
   // 搅拌轴与桨
-  draw.line(P(398, 120), P(398, 300), stroke: lw)
+  draw.line(P(394, 116), P(394, 265), stroke: lw)
   // 电机：小矩形 + 两条横线
-  draw.rect(P(384, 76), P(412, 122), radius: 4 * u, fill: white, stroke: lw)
-  draw.line(P(376, 86), P(420, 86), stroke: lw)
-  draw.line(P(376, 112), P(420, 112), stroke: lw)
-  // 桨叶（两个小椭圆）
-  draw.circle(P(386, 292), radius: (9 * u, 5 * u), fill: white, stroke: lw)
-  draw.circle(P(410, 292), radius: (9 * u, 5 * u), fill: white, stroke: lw)
-  // 釜底排料小圆（内部，带折线）
-  draw.circle(P(364, 322), radius: 10 * u, fill: white, stroke: lw)
-  draw.line(P(360, 317), P(366, 322), P(360, 327), stroke: lw)
-  // 釜内斜管（右侧出口）
-  draw.line(P(452, 225), P(478, 225), stroke: lw)
+  draw.rect(P(380, 84), P(410, 116), radius: 3 * u, fill: white, stroke: lw)
+  draw.line(P(372, 92), P(418, 92), stroke: lw)
+  draw.line(P(372, 108), P(418, 108), stroke: lw)
+  // 桨叶：原图为白色对顶双三角（领结形），非两个椭圆
+  draw.line(P(376, 251), P(394, 265), P(376, 279), close: true, fill: white, stroke: lw)
+  draw.line(P(412, 251), P(394, 265), P(412, 279), close: true, fill: white, stroke: lw)
+  // 釜底加热盘管小圆（Σ 符号 + 两条竖管接回釜底）
+  draw.line(P(341, 311), P(341, 282), stroke: lw)
+  draw.line(P(353, 311), P(353, 282), stroke: lw)
+  hx(347, 325, r: 14)
 
   // 三层名称
   draw.content(P(400, 361), text(size: 10pt)[CSTR], anchor: "center")
@@ -133,30 +137,30 @@
   // -------------------------------------------------------------------
   // 2. 左侧进料：箭头形标签框 + 泵/阀 + 汇合管
   // -------------------------------------------------------------------
-  // 箭头标签框：右端尖头，左端燕尾凹口
-  let feed(x0, x1, yt, yb, ym, txt, two: false) = {
+  // 箭头标签框：右端尖头，左端燕尾凹口（原图字高约 20px ≈ 10pt）
+  let feed(x0, x1, yt, yb, ym, txt) = {
     draw.line(
       P(x0, yt), P(x1 - 12, yt), P(x1, ym), P(x1 - 12, yb),
       P(x0, yb), P(x0 + 13, ym), close: true,
       fill: white, stroke: lw,
     )
-    draw.content(P((x0 + x1) / 2, ym), text(size: 12pt, txt), anchor: "center")
+    draw.content(P((x0 + x1) / 2, ym), text(size: 10pt, txt), anchor: "center")
   }
   feed(14, 132, 137, 168, 152, [CO/H#sub[2]])
   feed(14, 132, 176, 205, 190, [溶剂A])
   feed(14, 132, 211, 239, 225, [化学试剂])
-  draw.line(P(14, 246), P(120, 246), P(132, 264), P(120, 283), P(14, 283), P(27, 264), close: true, fill: white, stroke: lw)
-  draw.content(P(72, 256), text(size: 12pt)[溶剂B], anchor: "center")
-  draw.content(P(72, 276), text(size: 12pt)[产品], anchor: "center")
+  // 第四支：原图此箭头框明显加高（y≈246..284），上下容纳“溶剂B”“产品”两行
+  feed(14, 132, 246, 284, 262, [溶剂B])
+  draw.content(P(72, 275), text(size: 10pt)[产品], anchor: "center")
 
-  // CO/H2 管线：截止阀 + 直接进入反应器
+  // CO/H2 管线：截止阀 → 右行至反应器顶拱正上方 → 向下箭头进入釜顶
   oarrow(132, 152, 140, 152, len: 6, half: 4)
   // 阀门（两个对顶小三角 + 上方执行机构小方块）
   draw.line(P(142, 146), P(142, 158), P(153, 152), close: true, fill: white, stroke: lw)
   draw.line(P(164, 146), P(164, 158), P(153, 152), close: true, fill: white, stroke: lw)
   draw.rect(P(150, 138), P(157, 145), fill: white, stroke: lw)
-  draw.line(P(164, 152), P(340, 152), stroke: lw)
-  oarrow(328, 152, 342, 152, len: 9, half: 5)
+  draw.line(P(164, 152), P(365, 152), P(365, 166), stroke: lw)
+  oarrow(365, 155, 365, 170, len: 9, half: 5)
 
   // 其余三股进料：各经一台泵，再汇入总管
   for (y, cy) in ((190, 188), (225, 223), (264, 257)) {
@@ -165,63 +169,70 @@
     draw.circle(P(163, cy), radius: 13 * u, fill: white, stroke: lw)
     draw.line(P(157, cy - 8), P(169, cy), P(157, cy + 8), close: true, fill: none, stroke: lw)
   }
-  // 汇合总管：三条管线折向 x=250 的竖直总管，再进入反应器
+  // 汇合管：三股进料折向 x=250 的短竖管，汇合后进入反应器左侧
   draw.line(P(176, 188), P(230, 188), P(230, 212), P(250, 212), stroke: lw)
   draw.line(P(176, 223), P(250, 223), stroke: lw)
   draw.line(P(176, 257), P(230, 257), P(230, 238), P(250, 238), stroke: lw)
-  draw.line(P(250, 150), P(250, 260), stroke: lw)
-  draw.line(P(250, 225), P(300, 225), stroke: lw)
-  oarrow(288, 225, 302, 225, len: 9, half: 5)
-  // 总管上的小 V 形标记（原图的汇合点符号）
-  draw.line(P(242, 208), P(250, 216), P(258, 208), stroke: lw)
-  draw.line(P(242, 242), P(250, 234), P(258, 242), stroke: lw)
-  draw.line(P(269, 218), P(277, 225), P(269, 232), stroke: lw)
+  draw.line(P(250, 212), P(250, 238), stroke: lw)
+  draw.line(P(250, 225), P(338, 225), stroke: lw)
+  oarrow(322, 225, 340, 225, len: 9, half: 5)
+  // 汇合点 X 形标记（原图为两短斜线交叉），主线 x=290 处另有带竖线的 X 标记
+  let xmark(cx, cy, s: 8) = {
+    draw.line(P(cx - s, cy - s), P(cx + s, cy + s), stroke: lw)
+    draw.line(P(cx - s, cy + s), P(cx + s, cy - s), stroke: lw)
+  }
+  xmark(250, 212)
+  xmark(250, 238)
+  xmark(290, 225)
+  draw.line(P(290, 215), P(290, 235), stroke: lw)
 
   // -------------------------------------------------------------------
-  // 3. 顶部回收线（反应物/副产物回收）
+  // 3. 顶部回收线（反应物/副产物回收）与左侧长竖管
   // -------------------------------------------------------------------
-  draw.line(P(398, 58), P(398, 36), P(635, 36), stroke: lw)
+  // 原图：顶部横管自 x=258 的竖管顶端起，经泵至 x=990，再向下接柱顶换热器
+  draw.line(P(258, 36), P(635, 36), stroke: lw)
   pump(648, 36, r: 12)
-  draw.line(P(661, 36), P(990, 36), stroke: lw)
-  draw.content(P(790, 22), text(size: 12pt)[反应物/副产物回收], anchor: "center")
+  draw.line(P(662, 36), P(990, 36), stroke: lw)
+  draw.content(P(790, 20), text(size: 11pt)[反应物/副产物回收], anchor: "center")
   // 回收线接至精馏柱顶部换热器
   draw.line(P(990, 36), P(990, 127), stroke: lw)
+  // 左侧长竖管（x=258）：从顶部横管一直延伸到底部催化剂循环管，
+  // 中途在 y=225 与进料汇合管相交（原图如此）
+  draw.line(P(258, 36), P(258, 441), stroke: lw)
 
   // -------------------------------------------------------------------
   // 4. 底部催化剂循环线
   // -------------------------------------------------------------------
-  draw.line(P(364, 332), P(364, 440), P(398, 440), stroke: lw)
-  draw.line(P(398, 332), P(398, 428), stroke: lw)
-  pump(410, 440, r: 12)
-  draw.line(P(423, 440), P(606, 440), P(606, 392), stroke: lw)
-  draw.content(P(502, 458), text(size: 12pt)[催化剂循环], anchor: "center")
-  // 循环线回到反应器左侧管（原图为一条回路）
-  draw.line(P(264, 440), P(258, 440), P(258, 290), stroke: lw)
-  draw.line(P(258, 440), P(398, 440), stroke: lw)
+  // 釜底出口（x=394）向下接底部横管，经泵右行，再沿 x=605 竖管上接倾析器底部
+  draw.line(P(394, 335), P(394, 441), stroke: lw)
+  draw.line(P(258, 441), P(398, 441), stroke: lw)
+  pump(410, 441, r: 12)
+  draw.line(P(422, 441), P(605, 441), P(605, 300), stroke: lw)
+  draw.content(P(502, 461), text(size: 11pt)[催化剂循环], anchor: "center")
 
   // -------------------------------------------------------------------
   // 5. 倾析器（三级分层）
   // -------------------------------------------------------------------
   draw.rect(P(580, 212), P(700, 305), fill: white, stroke: lw)
-  // 内部三层界面与斜线填充（示意）
-  for y in (232, 262) {
+  // 原图内部由两条水平界面线（y≈241、267）分成三层：
+  // 中层与下层各画三条居中的水平短线（上长下短，示意液相分层）
+  for y in (241, 267) {
     draw.line(P(582, y), P(698, y), stroke: lw)
   }
-  // 每层内的短斜线（表示液相）
-  for (y, n) in ((228, 9), (255, 10), (288, 9)) {
-    for i in range(0, n) {
-      let x = 592 + i * 11
-      draw.line(P(x, y), P(x + 8, y + 3), stroke: stroke(paint: c-line, thickness: 0.7pt))
+  for (yc, lens) in ((245, (70, 50, 28)), (274, (70, 50, 28))) {
+    for (j, len) in lens.enumerate() {
+      let y = yc + j * 3
+      draw.line(P(640 - len / 2, y), P(640 + len / 2, y), stroke: stroke(paint: c-line, thickness: 0.9pt))
     }
   }
-  // 倾析器入口（自反应器侧引出）
-  draw.line(P(478, 188), P(580, 188), P(580, 230), stroke: lw)
-  // 倾析器左侧小换热/循环符号
-  draw.circle(P(548, 280), radius: 11 * u, fill: white, stroke: lw)
-  draw.line(P(543, 280), P(553, 280), stroke: lw)
-  draw.line(P(548, 275), P(548, 285), stroke: lw)
-  draw.line(P(559, 280), P(580, 280), stroke: lw)
-  draw.content(P(648, 318), text(size: 11.5pt)[倾析器], anchor: "center")
+  // 倾析器入口（自反应器上部右侧引出，水平右行至 x=605 后向下箭头入顶）
+  draw.line(P(446, 182), P(605, 182), P(605, 206), stroke: lw)
+  oarrow(605, 192, 605, 212, len: 9, half: 5)
+  // 倾析器左侧盘管符号（Σ 圆 + 两条水平短管接入倾析器）
+  hx(548, 278, r: 13)
+  draw.line(P(561, 270), P(580, 270), stroke: lw)
+  draw.line(P(561, 286), P(580, 286), stroke: lw)
+  draw.content(P(643, 328), text(size: 11pt)[倾析器], anchor: "center")
 
   // 倾析器出口 → 蜻蜓点水小罐
   draw.line(P(700, 255), P(734, 255), stroke: lw)
@@ -253,25 +264,27 @@
   draw.line(P(908, 200), P(834, 312), stroke: lw)
   draw.content(P(858, 122), text(size: 12pt)[柱], anchor: "center")
 
-  // 柱顶管线 → 冷凝器（圆内 Σ）
+  // 柱顶管线 → 冷凝器（圆内 Σ，圆右侧两根水平管接至 x=1000 竖管）
   draw.line(P(871, 141), P(871, 127), P(934, 127), stroke: lw)
   hx(947, 127, r: 12)
-  draw.line(P(959, 127), P(1000, 127), P(1000, 160), P(912, 160), stroke: lw)
+  draw.line(P(959, 119), P(1000, 119), P(1000, 160), P(912, 160), stroke: lw)
+  draw.line(P(959, 135), P(1000, 135), stroke: lw)
   oarrow(922, 160, 908, 160, len: 8, half: 4)
 
-  // 柱底再沸器
+  // 柱底再沸器（圆左侧两根水平管接入塔体，右侧两根短管）
   hx(947, 340, r: 12)
-  draw.line(P(935, 340), P(912, 340), stroke: lw)
+  draw.line(P(935, 332), P(912, 332), stroke: lw)
+  draw.line(P(935, 348), P(912, 348), stroke: lw)
   oarrow(923, 340, 908, 340, len: 8, half: 4)
-  draw.line(P(959, 336), P(978, 336), stroke: lw)
-  draw.line(P(959, 344), P(978, 344), stroke: lw)
+  draw.line(P(959, 332), P(978, 332), stroke: lw)
+  draw.line(P(959, 348), P(978, 348), stroke: lw)
 
   // 塔底产物管线与再沸器底部支管
   draw.line(P(871, 367), P(871, 378), P(1000, 378), stroke: lw)
   oarrow(990, 378, 1004, 378, len: 9, half: 5)
   draw.line(P(947, 378), P(947, 352), stroke: lw)
   oarrow(947, 366, 947, 352, len: 7, half: 4)
-  draw.content(P(985, 406), text(size: 13pt)[产物], anchor: "center")
+  draw.content(P(985, 406), text(size: 11pt)[产物], anchor: "center")
 
   // ===================================================================
   // 第二部分：产率曲线图
@@ -343,9 +356,10 @@
     P(cx, cy - r), P(cx + r, cy), P(cx, cy + r), P(cx - r, cy),
     close: true, fill: col, stroke: none,
   )
-  diamond(551, 828, c-yellow, r: 8) // 最优 CSTR 工艺
-  diamond(1012, 587, c-green, r: 8) // 最优 PFR+CSTR 工艺
-  diamond(1003, 607, c-cyan, r: 8) // 最优 SBR+CSTR 工艺
+  diamond(551, 828, c-yellow, r: 8) // 最优 CSTR 工艺（原图 (551,828)）
+  // 原图右端两个最优菱形几乎重叠：绿菱形略偏左下、青菱形压在其右上
+  diamond(1002, 610, c-green, r: 8) // 最优 PFR+CSTR 工艺
+  diamond(1005, 605, c-cyan, r: 8) // 最优 SBR+CSTR 工艺
 
   // -------------------------------------------------------------------
   // 图例（左下角）
@@ -371,108 +385,133 @@
   // -------------------------------------------------------------------
   // 图内四个反应器组合小示意图（线稿，简化绘制）
   // -------------------------------------------------------------------
-  // 小反应釜通用画法（cx 中心，yt 釜顶，yb 釜底，半宽 rx）
-  let mini-vessel(cx, yt, yb, rx: 24, motor: true) = {
-    let ry = rx * 0.5
-    draw.arc(P(cx + rx, yt + ry), start: 0deg, stop: 180deg, radius: (rx * u, ry * u), fill: white, stroke: lw)
-    draw.line(P(cx - rx, yt + ry), P(cx - rx, yb), stroke: lw)
-    draw.line(P(cx + rx, yt + ry), P(cx + rx, yb), stroke: lw)
-    draw.arc(P(cx - rx, yb), start: 180deg, stop: 360deg, radius: (rx * u, rx * u), fill: white, stroke: lw)
-    // 液面线
-    draw.line(P(cx - rx + 2, yt + 24), P(cx + rx - 2, yt + 24), stroke: lw)
-    // 夹套
-    draw.line(P(cx - rx - 5, yb - 26), P(cx - rx - 5, yb + 3), stroke: lw)
-    draw.line(P(cx + rx + 5, yb - 26), P(cx + rx + 5, yb + 3), stroke: lw)
-    draw.line(P(cx - rx - 5, yb + 3), P(cx - rx, yb + 3), stroke: lw)
-    draw.line(P(cx + rx + 5, yb + 3), P(cx + rx, yb + 3), stroke: lw)
-    // 搅拌轴
-    if motor {
-      draw.line(P(cx, yt - 18), P(cx, yb + 8), stroke: lw)
-      draw.rect(P(cx - 8, yt - 48), P(cx + 8, yt - 14), radius: 2 * u, fill: white, stroke: lw)
-      draw.line(P(cx - 14, yt - 42), P(cx + 14, yt - 42), stroke: lw)
-      draw.line(P(cx - 14, yt - 22), P(cx + 14, yt - 22), stroke: lw)
+  // 小反应釜通用画法（原图线稿：浅碟形顶/底 + 两根短液面线 + U 形搅拌桨 +
+  // U 形夹套 + 顶部电机；yt=顶拱起拱线 y，yb=直壁底端 y）
+  let mini-vessel(cx, yt, yb, rx: 28, ry: 16, rbot: 16, liq: 0, mot: 0, jacket: true) = {
+    // 顶拱、直壁、底封头
+    draw.arc(P(cx + rx, yt), start: 0deg, stop: 180deg, radius: (rx * u, ry * u), fill: white, stroke: lw)
+    draw.line(P(cx - rx, yt), P(cx - rx, yb), stroke: lw)
+    draw.line(P(cx + rx, yt), P(cx + rx, yb), stroke: lw)
+    draw.arc(P(cx - rx, yb), start: 180deg, stop: 360deg, radius: (rx * u, rbot * u), fill: white, stroke: lw)
+    // 夹套（外圈 U 形）
+    if jacket {
+      draw.line(P(cx - rx - 6, liq - 2), P(cx - rx - 6, yb), stroke: lw)
+      draw.line(P(cx + rx + 6, liq - 2), P(cx + rx + 6, yb), stroke: lw)
+      draw.arc(P(cx - rx - 6, yb), start: 180deg, stop: 360deg, radius: ((rx + 6) * u, (rbot + 4) * u), stroke: lw)
     }
-    // 桨
-    draw.line(P(cx - 10, yb - 2), P(cx + 10, yb - 2), stroke: lw)
-    draw.line(P(cx - 8, yb - 8), P(cx + 8, yb + 4), stroke: lw)
+    // 两根短液面线
+    draw.line(P(cx - rx * 0.55, liq), P(cx + rx * 0.55, liq), stroke: lw)
+    draw.line(P(cx - rx * 0.4, liq + 4), P(cx + rx * 0.4, liq + 4), stroke: lw)
+    // U 形搅拌桨（左右竖边 + 斜底）
+    draw.line(
+      P(cx - rx * 0.46, liq + 10), P(cx - rx * 0.46, yb - 2), P(cx, yb + 6),
+      P(cx + rx * 0.46, yb - 2), P(cx + rx * 0.46, liq + 10), stroke: lw,
+    )
+    // 搅拌轴 + 电机（mot 为电机矩形顶边 y）
+    draw.line(P(cx, mot + 22), P(cx, yb + 2), stroke: lw)
+    draw.rect(P(cx - 8, mot), P(cx + 8, mot + 22), radius: 2 * u, fill: white, stroke: lw)
+    draw.line(P(cx - 16, mot + 5), P(cx + 16, mot + 5), stroke: lw)
+    draw.line(P(cx - 16, mot + 16), P(cx + 16, mot + 16), stroke: lw)
+  }
+  // 小胶囊罐（原图串联小罐：圆角胶囊 + 短液面线）
+  let mini-capsule(x0, x1, y0, y1) = {
+    let r = (x1 - x0) / 2
+    draw.rect(P(x0, y0 + r), P(x1, y1 - r), fill: white, stroke: lw)
+    draw.arc(P(x0 + r, y0 + r), start: 0deg, stop: 180deg, radius: (r * u, r * u), fill: white, stroke: lw)
+    draw.arc(P(x0 + r, y1 - r), start: 180deg, stop: 360deg, radius: (r * u, r * u), fill: white, stroke: lw)
+    // 盖住直壁与圆弧接缝
+    draw.line(P(x0, y0 + r + 1.5), P(x0, y1 - r - 1.5), stroke: lw)
+    draw.line(P(x1, y0 + r + 1.5), P(x1, y1 - r - 1.5), stroke: lw)
+    draw.line(P(x0 + 3, (y0 + y1) / 2), P(x1 - 3, (y0 + y1) / 2), stroke: lw)
+    draw.line(P(x0 + 3, (y0 + y1) / 2 + 4), P(x1 - 3, (y0 + y1) / 2 + 4), stroke: lw)
   }
 
-  // (1) 持续（单釜，位置按原图：x≈393..457，y≈773..850）
-  mini-vessel(425, 775, 822, rx: 30)
-  // 顶部进料与左侧回流折线
-  draw.line(P(390, 745), P(390, 812), stroke: lw)
-  oarrow(380, 812, 395, 812, len: 7, half: 4)
-  draw.line(P(400, 748), P(400, 772), stroke: lw)
-  oarrow(400, 748, 400, 774, len: 7, half: 4)
-  // 底部小泵与出料
-  draw.circle(P(363, 830), radius: 10 * u, fill: white, stroke: lw)
-  draw.line(P(358, 826), P(365, 830), P(358, 834), stroke: lw)
-  draw.line(P(373, 830), P(395, 830), stroke: lw)
-  draw.line(P(455, 815), P(510, 815), stroke: lw)
-  oarrow(500, 815, 514, 815, len: 8, half: 4)
-  draw.content(P(395, 880), text(size: 11pt)[持续], anchor: "center")
+  // (1) 持续：左侧单釜（原图 x≈390..455，y≈775..852）
+  mini-vessel(422, 793, 835, rx: 32, ry: 18, rbot: 17, liq: 801, mot: 717)
+  // 顶部回流折线：自 (397,745) 左折至 x=373 再下落，箭头向右入釜
+  draw.line(P(397, 745), P(373, 745), P(373, 801), stroke: lw)
+  oarrow(373, 807, 389, 807, len: 8, half: 4)
+  // 釜顶向下进料箭头（x=397）
+  draw.line(P(397, 758), P(397, 768), stroke: lw)
+  oarrow(397, 760, 397, 777, len: 8, half: 4)
+  // 釜底盘管：Σ 圆 + 两条水平短管
+  hx(365, 838, r: 9)
+  draw.line(P(374, 832), P(390, 832), stroke: lw)
+  draw.line(P(374, 843), P(390, 843), stroke: lw)
+  // 出料
+  draw.line(P(454, 807), P(492, 807), stroke: lw)
+  oarrow(478, 807, 494, 807, len: 9, half: 4)
+  draw.content(P(390, 881), text(size: 8.5pt)[持续], anchor: "center")
 
-  // (2) 分批-连续（小釜 + 大釜 + 小釜 + 大釜，x≈647..910，y≈705..795）
-  mini-vessel(660, 732, 762, rx: 13, motor: false)
-  mini-vessel(733, 705, 765, rx: 33)
-  mini-vessel(803, 732, 762, rx: 13, motor: false)
-  mini-vessel(878, 705, 765, rx: 33)
-  // 顶部进料箭头
-  draw.line(P(720, 690), P(720, 703), stroke: lw)
-  oarrow(720, 690, 720, 704, len: 6, half: 3)
-  draw.line(P(868, 690), P(868, 703), stroke: lw)
-  oarrow(868, 690, 868, 704, len: 6, half: 3)
-  // 串联连接
-  draw.line(P(632, 745), P(646, 745), stroke: lw)
-  oarrow(636, 745, 647, 745, len: 6, half: 3)
-  oarrow(673, 745, 700, 745, len: 6, half: 3)
-  oarrow(766, 745, 790, 745, len: 6, half: 3)
-  oarrow(816, 745, 845, 745, len: 6, half: 3)
-  oarrow(911, 745, 930, 745, len: 6, half: 3)
-  // 大釜底部小泵
-  for (pxp, pxe) in ((676, 700), (827, 845)) {
-    draw.circle(P(pxp, 790), radius: 9 * u, fill: white, stroke: lw)
-    draw.line(P(pxp - 4, 786), P(pxp + 2, 790), P(pxp - 4, 794), stroke: lw)
-    draw.line(P(pxp + 9, 790), P(pxe, 790), stroke: lw)
-    oarrow(pxe - 8, 790, pxe + 2, 790, len: 6, half: 3)
+  // (2) 分批-连续：胶囊 + 大釜 + 胶囊 + 大釜（x≈624..948，y≈660..797）
+  mini-capsule(648, 668, 740, 778)
+  mini-capsule(793, 813, 740, 778)
+  mini-vessel(731, 735, 770, rx: 28, ry: 16, rbot: 27, liq: 751, mot: 660)
+  mini-vessel(875, 735, 770, rx: 28, ry: 16, rbot: 27, liq: 751, mot: 660)
+  // 第一个胶囊顶部折线接第一台大釜的向下进料箭头；第二台大釜仅一根向下箭头
+  draw.line(P(658, 740), P(658, 698), P(707, 698), P(707, 716), stroke: lw)
+  oarrow(707, 706, 707, 733, len: 10, half: 4)
+  draw.line(P(858, 716), P(858, 724), stroke: lw)
+  oarrow(858, 706, 858, 733, len: 10, half: 4)
+  // 主流程线 y=757：实线/虚线交替（原图胶囊前后为虚线段）
+  draw.line(P(624, 757), P(642, 757), stroke: lw)
+  oarrow(632, 757, 648, 757, len: 8, half: 4)
+  draw.line(P(668, 757), P(700, 757), stroke: dash)
+  oarrow(692, 757, 704, 757, len: 7, half: 3, st: lw)
+  draw.line(P(759, 757), P(786, 757), stroke: lw)
+  oarrow(779, 757, 793, 757, len: 8, half: 4)
+  draw.line(P(813, 757), P(844, 757), stroke: dash)
+  oarrow(838, 757, 849, 757, len: 7, half: 3, st: lw)
+  draw.line(P(903, 757), P(940, 757), stroke: lw)
+  oarrow(932, 757, 948, 757, len: 9, half: 4)
+  // 大釜底部 Σ 盘管 + 两条水平短管
+  hx(675, 783, r: 12)
+  draw.line(P(687, 776), P(703, 776), stroke: lw)
+  draw.line(P(687, 790), P(703, 790), stroke: lw)
+  hx(828, 783, r: 12)
+  draw.line(P(840, 776), P(846, 776), stroke: lw)
+  draw.line(P(840, 790), P(846, 790), stroke: lw)
+  draw.content(P(782, 698), text(size: 8pt)[分批-连续], anchor: "center")
+
+  // (3) 持续：盘管 + 单釜（原图 x≈777..1012）
+  // 盘管：竖直往复折线（约 10 个峰，x=786..820，y=856..952）
+  let coil-pts = ()
+  for i in range(0, 11) {
+    let yy = 856 + i * 9.6
+    coil-pts.push((if calc.odd(i) { 820 } else { 786 }, yy))
   }
-  draw.content(P(790, 692), text(size: 11pt)[分批-连续], anchor: "center")
-
-  // (3) 持续（盘管 + 单釜，原图 x≈782..990）
-  // 盘管：竖直往复折线
-  draw.line(
-    P(782, 850), P(822, 862), P(782, 874), P(822, 886), P(782, 898), P(822, 910),
-    P(782, 922), P(822, 934), P(782, 946), P(822, 958),
-    stroke: lw,
-  )
-  draw.line(P(744, 838), P(782, 838), stroke: lw)
-  draw.line(P(782, 838), P(782, 850), stroke: lw)
-  // 盘管出口上升接入反应釜左侧
-  draw.line(P(822, 850), P(890, 850), P(890, 895), stroke: lw)
-  oarrow(890, 895, 920, 895, len: 7, half: 4)
-  draw.line(P(822, 958), P(860, 958), stroke: lw)
-  oarrow(850, 958, 862, 958, len: 7, half: 4)
-  // 底部小泵
-  draw.circle(P(880, 970), radius: 9 * u, fill: white, stroke: lw)
-  draw.line(P(876, 966), P(882, 970), P(876, 974), stroke: lw)
-  draw.line(P(889, 970), P(920, 970), stroke: lw)
+  draw.line(..coil-pts.map(q => P(q.at(0), q.at(1))), stroke: lw)
+  // 盘管上端 → 右行 → 下折 → 右箭头进入反应釜左侧
+  draw.line(P(820, 856), P(873, 856), P(873, 908), stroke: lw)
+  oarrow(873, 908, 916, 908, len: 9, half: 4)
+  // 左上进料：自 (827,833) 左折至 x=777，向下（箭头）再右行（箭头）入盘管下端
+  draw.line(P(827, 833), P(777, 833), P(777, 940), stroke: lw)
+  oarrow(777, 936, 777, 952, len: 8, half: 4)
+  draw.line(P(777, 948), P(798, 948), stroke: lw)
+  oarrow(791, 948, 806, 948, len: 8, half: 4)
+  // 盘管出口侧 Σ 小泵（x=888，y=933）与两条水平短管
+  hx(888, 933, r: 11)
+  draw.line(P(899, 927), P(918, 927), stroke: lw)
+  draw.line(P(899, 940), P(918, 940), stroke: lw)
   // 反应釜
-  mini-vessel(955, 860, 918, rx: 34)
-  draw.line(P(989, 900), P(1010, 900), stroke: lw)
-  oarrow(1000, 900, 1014, 900, len: 8, half: 4)
-  draw.content(P(860, 988), text(size: 11pt)[持续], anchor: "center")
+  mini-vessel(947, 892, 940, rx: 26, ry: 14, rbot: 16, liq: 903, mot: 818)
+  // 釜顶向下进料箭头
+  draw.line(P(923, 862), P(923, 868), stroke: lw)
+  oarrow(923, 860, 923, 879, len: 8, half: 4)
+  // 出料
+  draw.line(P(973, 908), P(1006, 908), stroke: lw)
+  oarrow(998, 908, 1014, 908, len: 9, half: 4)
+  draw.content(P(856, 982), text(size: 8.5pt)[持续], anchor: "center")
 
   // -------------------------------------------------------------------
   // 虚线与反应器示意图、曲线之间的指向关系
   // -------------------------------------------------------------------
-  // 黄点 ↔ 左侧持续单釜 / 分批-连续示意
+  // 黄点 ↔ 左侧持续单釜（两条虚线分别指向釜顶回流管与釜左侧）
   draw.line(P(551, 828), P(480, 800), stroke: dash)
   draw.line(P(551, 828), P(520, 745), stroke: dash)
-  // 分批-连续 ↔ 曲线高位最优点
-  draw.line(P(900, 712), P(969, 601), stroke: dash)
-  draw.line(P(880, 700), P(1012, 587), stroke: dash)
-  // 右端最优点 ↔ 右下持续反应器示意
-  draw.line(P(1000, 800), P(970, 850), stroke: dash)
-  draw.line(P(970, 850), P(930, 890), stroke: dash)
-  draw.line(P(1017, 900), P(990, 920), stroke: dash)
+  // 分批-连续 ↔ 右端重叠的最优菱形（绿/青两工艺）
+  draw.line(P(900, 700), P(994, 616), stroke: dash)
+  draw.line(P(875, 700), P(990, 628), stroke: dash)
+  // 右端最优点 ↔ 右下持续（盘管+釜）示意顶部
+  draw.line(P(1000, 618), P(980, 848), stroke: dash)
 })

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 《数据科学基础》中文译本 · 主文件
 // 编译：typst compile main.typ "../../out/数据科学基础（坟头草译）.pdf"
 #import "template.typ": *

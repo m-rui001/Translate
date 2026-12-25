@@ -143,14 +143,14 @@
   let lx = 237 * u
   let (_, l1) = P(237, 62.5)
   draw.circle((lx, l1), radius: 8.5 * u, fill: c-blue, stroke: stroke(paint: c-ink, thickness: 1.8pt))
-  draw.content(P(256, 62.5), box(inset: 0pt, text(size: 14pt, fill: c-ink, [Water @ T=25°C])), anchor: "west")
+  draw.content(P(256, 62.5), box(inset: 0pt, text(size: 14pt, fill: c-ink, [水，T = 25°C])), anchor: "west")
   // 第二项：蓝菱形 — Water @ T=40°C
   let (_, l2) = P(237, 100)
   let s = 10.5 * u
   draw.line((lx, l2 - s), (lx + s, l2), (lx, l2 + s), (lx - s, l2), close: true, fill: c-blue, stroke: stroke(paint: c-ink, thickness: 1.8pt))
-  draw.content(P(256, 100), box(inset: 0pt, text(size: 14pt, fill: c-ink, [Water @ T=40°C])), anchor: "west")
+  draw.content(P(256, 100), box(inset: 0pt, text(size: 14pt, fill: c-ink, [水，T = 40°C])), anchor: "west")
   // 第三项：橙三角（顶点向上）— n-dodecane @ T=90°C
   let (_, l3) = P(237, 139.5)
   draw.line((lx, l3 + 8.3 * u), (lx - 9 * u, l3 - 6.7 * u), (lx + 9 * u, l3 - 6.7 * u), close: true, fill: c-orange, stroke: stroke(paint: c-ink, thickness: 1.8pt))
-  draw.content(P(256, 139.5), box(inset: 0pt, text(size: 14pt, fill: c-ink, [n-dodecane @ T=90°C])), anchor: "west")
+  draw.content(P(256, 139.5), box(inset: 0pt, text(size: 14pt, fill: c-ink, [正十二烷，T = 90°C])), anchor: "west")
 })

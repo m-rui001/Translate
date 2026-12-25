@@ -155,9 +155,9 @@
 
 #tab("5.1", [大团队科学研究联盟示例。Coles 等 (2022a)。], {
   set text(size: 8.4pt)
-  set par(first-line-indent: 0pt, justify: true, leading: 0.66em, spacing: 0.25em)
+  set par(first-line-indent: 0pt, justify: false, leading: 0.66em, spacing: 0.25em)
   table(
-    columns: (0.78fr, 1.18fr, 1.22fr, 1.32fr),
+    columns: (0.85fr, 1.16fr, 1.20fr, 1.30fr),
     stroke: (x, y) => if y == 0 { (top: 0.7pt + luma(70), bottom: 0.6pt + luma(70)) } else { (bottom: 0.35pt + luma(200)) },
     inset: 4pt,
     align: left + top,

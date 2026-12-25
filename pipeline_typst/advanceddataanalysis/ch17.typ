@@ -171,7 +171,7 @@ curve(log(x),from=0.4,to=2.1)
 segments(0.5,log(0.5),2,log(2),lty=2)
 ```
 
-#fig("17.1", [对数是一个凹函数，即连接任意两点的曲线位于连接这两点的直线之上。因此，对数的平均值小于平均值的对数。], image("figures/fig_17_1.png", width: 86%))
+#fig("17.1", [对数是一个凹函数，即连接任意两点的曲线位于连接这两点的直线之上。因此，对数的平均值小于平均值的对数。], image("figures/fig_17_1.svg", width: 86%))
 
 这个下界相当紧。至于紧性，假设我们令 $q(h) =p(h|d;theta).$ 对于 $q,""$ 的这个特殊选择，称其为 $q$ˆ，
 
@@ -261,7 +261,7 @@ plot(hist(snoq,breaks=101),col="grey",border="grey",freq=FALSE,
 lines(density(snoq),lty="dashed")
 ```
 
-#fig("17.2", [Snoqualmie Falls 湿润天降水量的直方图（灰色）。虚线是核密度估计，它并不完全令人满意。（例如，它给负降水量赋予了不可忽略的概率。）], image("figures/fig_17_2.png", width: 86%))
+#fig("17.2", [Snoqualmie Falls 湿润天降水量的直方图（灰色）。虚线是核密度估计，它并不完全令人满意。（例如，它给负降水量赋予了不可忽略的概率。）], image("figures/fig_17_2.svg", width: 86%))
 
 的确如此。此外，若迭代次数超过最大迭代次数，算法也会停止，即使尚未收敛；默认值为 1000，为保险起见，这里我把它调低到了 100。结果如何呢？
 
@@ -315,7 +315,7 @@ lines(density(snoq),lty=2)
 invisible(sapply(1:2,plot.gaussian.clusters,mixture=snoq.k2))
 ```
 
-#fig("17.3", [与前一图相同，另外加上了用 EM 算法对数据拟合的两高斯混合的各簇（虚线）。这些曲线已按各簇的混合权重缩放。你能把两个簇的密度之和也添加到图中吗？], image("figures/fig_17_3.png", width: 86%))
+#fig("17.3", [与前一图相同，另外加上了用 EM 算法对数据拟合的两高斯混合的各簇（虚线）。这些曲线已按各簇的混合权重缩放。你能把两个簇的密度之和也添加到图中吗？], image("figures/fig_17_3.svg", width: 86%))
 
 对于更多簇的情形也类似。稍作 R 试验，就得到一个计算高斯混合 CDF 的函数：
 
@@ -497,14 +497,14 @@ plot(tcdfs,ecdfs,xlab="Theoretical CDF",ylab="Empirical CDF",xlim=c(0,1),
 abline(0,1)
 ```
 
-#fig("17.4", [两簇高斯混合模型的校准图。对每一个不同的降水量取值 $x,""$，横轴为混合模型预测有 $""<=x$ 降水量的天数比例，纵轴为实际有降水的天数比例 $""<=x.$], image("figures/fig_17_4.png", width: 86%))
+#fig("17.4", [两簇高斯混合模型的校准图。对每一个不同的降水量取值 $x,""$，横轴为混合模型预测有 $""<=x$ 降水量的天数比例，纵轴为实际有降水的天数比例 $""<=x.$], image("figures/fig_17_4.svg", width: 86%))
 
 ```r
 plot(x=1:10, y=loglikes,xlab="Number of mixture clusters",
     ylab="Log-likelihood on testing data")
 ```
 
-#fig("17.5", [不同规模的混合模型的对数似然：在随机选取的一半数据上拟合（训练），在另一半数据上评估（测试）。], image("figures/fig_17_5.png", width: 86%))
+#fig("17.5", [不同规模的混合模型的对数似然：在随机选取的一半数据上拟合（训练），在另一半数据上评估（测试）。], image("figures/fig_17_5.svg", width: 86%))
 
 ```r
 snoq.k9 <- normalmixEM(snoq,k=9,maxit=400,epsilon=1e-2)
@@ -514,7 +514,7 @@ lines(density(snoq),lty=2)
 invisible(sapply(1:9,plot.gaussian.clusters,mixture=snoq.k9))
 ```
 
-#fig("17.6", [同图 17.3，但使用九簇高斯混合模型。], image("figures/fig_17_6.png", width: 86%))
+#fig("17.6", [同图 17.3，但使用九簇高斯混合模型。], image("figures/fig_17_6.svg", width: 86%))
 
 ```r
 distinct.snoq <- sort(unique(snoq))
@@ -525,7 +525,7 @@ plot(tcdfs,ecdfs,xlab="Theoretical CDF",ylab="Empirical CDF",xlim=c(0,1),
 abline(0,1)
 ```
 
-#fig("17.7", [九簇高斯混合模型的校准图。], image("figures/fig_17_7.png", width: 86%))
+#fig("17.7", [九簇高斯混合模型的校准图。], image("figures/fig_17_7.svg", width: 86%))
 
 ```r
 plot(0,xlim=range(snoq.k9$mu),ylim=range(snoq.k9$sigma),type="n",
@@ -534,7 +534,7 @@ points(x=snoq.k9$mu,y=snoq.k9$sigma,pch=as.character(1:9),
       cex=sqrt(0.5+5*snoq.k9$lambda))
 ```
 
-#fig("17.8", [九模高斯混合模型各簇的特征。横轴为簇均值，纵轴为其标准差。代表每个簇的数字的面积与该簇的混合权重成正比。], image("figures/fig_17_8.png", width: 86%))
+#fig("17.8", [九模高斯混合模型各簇的特征。横轴为簇均值，纵轴为其标准差。代表每个簇的数字的面积与该簇的混合权重成正比。], image("figures/fig_17_8.svg", width: 86%))
 
 ```r
 plot(density(snoq),lty=2,ylim=c(0,0.04),
@@ -544,7 +544,7 @@ plot(density(snoq),lty=2,ylim=c(0,0.04),
 curve(dnormalmix(x,snoq.k9),add=TRUE)
 ```
 
-#fig("17.9", [虚线：核密度估计。实线：九高斯混合模型。注意，与核密度估计不同，混合模型给负降水量分配的概率可以忽略不计。], image("figures/fig_17_9.png", width: 86%))
+#fig("17.9", [虚线：核密度估计。实线：九高斯混合模型。注意，与核密度估计不同，混合模型给负降水量分配的概率可以忽略不计。], image("figures/fig_17_9.svg", width: 86%))
 
 ```r
 plot(x=snoqualmie.classes$day, y=snoqualmie.classes$class,
@@ -554,14 +554,14 @@ plot(x=snoqualmie.classes$day, y=snoqualmie.classes$class,
 axis(1,at=1+(0:11)*30)
 ```
 
-#fig("17.10", [按九簇混合模型分类的日期图。横轴：一年中的日期，编号从 1 到 366（以处理闰年）。纵轴：根据当天最可能的类别，该日的预期降水量。], image("figures/fig_17_10.png", width: 86%))
+#fig("17.10", [按九簇混合模型分类的日期图。横轴：一年中的日期，编号从 1 到 366（以处理闰年）。纵轴：根据当天最可能的类别，该日的预期降水量。], image("figures/fig_17_10.svg", width: 86%))
 
 ```r
 snoq.boot <- boot.comp(snoq,max.comp=10,mix.type="normalmix",
                     maxit=400,epsilon=1e-2)
 ```
 
-#fig("17.11", [由 `boot.comp()` 生成的直方图。红色竖线标出观测到的对数似然差。], image("figures/fig_17_11.png", width: 86%))
+#fig("17.11", [由 `boot.comp()` 生成的直方图。红色竖线标出观测到的对数似然差。], image("figures/fig_17_11.svg", width: 86%))
 
 == 17.5 进一步阅读
 

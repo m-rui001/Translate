@@ -91,7 +91,7 @@
     "C{(CH_2)_(7)}/C=C\\C{(CH_2)_(7)}C(=O){MeO}",
     origin: P(101, 155), color: false, scale: s * 1.15, font-size: 8pt, mirror: "horizontal",
   )
-  txt(98, 220, 18, [methyl oleate], weight: "bold")
+  txt(98, 220, 18, [油酸甲酯], weight: "bold")
   txt(95, 241, 17, [X = 65-76%])
 
   // --- 反应箭头、条件与溶剂 ---
@@ -100,15 +100,15 @@
     text(size: 10pt, fill: c-ink)[
       #text(weight: "bold")[MeOH]/#text(style: "italic")[n]-dodecane
     ])
-  txt(300, 225, 17, [120°C, 30 bar CO,])
-  txt(300, 247, 17, [16 h, 3 runs])
+  txt(300, 225, 17, [120°C，30 bar CO，])
+  txt(300, 247, 17, [16 h，3次运行])
 
   // --- 直链二酯产物：MeO–C(=O)–(CH₂)₁₇–C(=O)–OMe ---
   smiles-cetz(
     "{MeO}C(=O){(CH_2)_(17)}C({OMe})=O",
     origin: P(437, 158), color: false, scale: s, font-size: 8pt,
   )
-  txt(466, 220, 18, [linear product], weight: "bold")
+  txt(466, 220, 18, [直链产物], weight: "bold")
 
   // 加号
   txt(554, 172, 19, [+])
@@ -118,7 +118,7 @@
     "{MeO}C(=O)C(C){(CH_2)_(15)}C(=O){OMe}",
     origin: P(642, 152), color: false, scale: s, font-size: 8pt,
   )
-  txt(644, 220, 18, [iso product], weight: "bold")
+  txt(644, 220, 18, [异构体产物], weight: "bold")
 
   // 加号
   txt(735, 172, 19, [+])
@@ -128,7 +128,7 @@
     "{MeO}C(=O){(CH_2)_(15-x)}C(C({OMe})=O){(CH_2)_(x)}C",
     origin: P(832, 152), color: false, scale: s, font-size: 8pt, mirror: "vertical",
   )
-  txt(824, 220, 18, [branched products], weight: "bold")
+  txt(824, 220, 18, [支链产物], weight: "bold")
   txt(830, 241, 17, [Y = 50%])
   txt(959, 155, 17, [x = 1 to 15])
 })

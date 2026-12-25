@@ -9,7 +9,7 @@
 <fasta-and-fastq-formats>
 高通量测序读段通常由测序机构以称为 "FASTQ" 或 "fastq" 的文本文件格式输出。这种格式依赖于一种更早出现的、名为 FASTA 的格式。FASTA 格式是一种以文本形式表示核苷酸或蛋白质序列的格式（示例见 #ref(<fig-fasta>)）。
 
-#figure(image("../figures/fastaPic.png", width: 80.0%),
+#figure(image("../figures/fastaPic.svg", width: 80.0%),
   caption: [     一个展示 PAX6 基因前半部分的示例 fasta 文件。   ]
 )
 <fig-fasta>
@@ -18,7 +18,7 @@ FASTA 文件的第一行通常以 "\>"（大于号）符号开头。这一行称
 
 FASTA 格式的一个扩展是 FASTQ 格式。这种格式旨在处理测序仪输出的碱基质量指标。在该格式中，序列和质量分数都用单个 ASCII 字符表示。该格式为每条序列使用四行，这四行在测序流程输出的文本文件中依次堆叠。每 4 行代表一条读段。#ref(<fig-fastq>) 展示了这四行内容，并对每一行作了简要说明。
 
-#figure(image("../figures/fastqPic.png", width: 80.0%),
+#figure(image("../figures/fastqPic.svg", width: 80.0%),
   caption: [     FASTQ 格式及该格式中每一行的简要说明。   ]
 )
 <fig-fastq>
@@ -47,7 +47,7 @@ qcRes=rqc(path = folder, pattern = ".fastq.gz", openBrowser=FALSE)
 rqcCycleQualityBoxPlot(qcRes)
 ```
 
-#figure(image("../figures/CycleQualityBoxPlot-1.png", width: 80.0%),
+#figure(image("../figures/CycleQualityBoxPlot-1.svg", width: 80.0%),
   caption: [     每个碱基的序列质量箱线图。   ]
 )
 <fig-CycleQualityBoxPlot>
@@ -64,7 +64,7 @@ rqcCycleQualityBoxPlot(qcRes)
 rqcCycleBaseCallsLinePlot(qcRes)
 ```
 
-#figure(image("../figures/baseCallFreq-1.png", width: 80.0%),
+#figure(image("../figures/baseCallFreq-1.svg", width: 80.0%),
   caption: [     不同 FASTQ 文件中每个位置上核苷酸碱基的百分比。   ]
 )
 <fig-baseCallFreq>
@@ -81,7 +81,7 @@ rqcCycleBaseCallsLinePlot(qcRes)
 rqcReadFrequencyPlot(qcRes)
 ```
 
-#figure(image("../figures/ReadFrequencyPlot-1.png", width: 60.0%),
+#figure(image("../figures/ReadFrequencyPlot-1.svg", width: 60.0%),
   caption: [     FASTQ 文件中不同重复水平的百分比。在本例中，所有文库中的大多数读段只有一个拷贝。   ]
 )
 <fig-ReadFrequencyPlot>
@@ -264,6 +264,9 @@ proj <- qAlign(sampleFile, genomeFile)
 <further-processing-of-aligned-reads>
 比对之后，可能还需要一些进一步的处理。不过，这些步骤通常取决于具体的测序方案。例如，对于通过亚硫酸氢盐测序获得的甲基化数据，需要统计 C-\>T 错配。对于基因表达定量，则需要统计与转录本重叠的读段。这些进一步的处理任务要么由专门的比对相关软件完成，某些情况下也可以在 R 中完成。我们将在后续章节的相关内容中解释这些进一步的处理步骤。
 
+#set par(leading: 0.5em, spacing: 0.24em)
+#set list(spacing: 0em)
+#show raw.where(block: true): set block(above: 0.1em, below: 0.1em)
 == 习题
 <exercises>
 在这组习题中，我们将使用 `QuasR` 软件包中的 `chip_1_1.fq.bz2` 和 `chip_2_1.fq.bz2` 文件。你可以按如下方式访问包含这些文件的文件夹：

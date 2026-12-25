@@ -6,6 +6,7 @@
 // 中文翻译：坟头草
 // ============================================================
 #import "@preview/cetz:0.5.3": canvas, draw
+#import "../_b2coverkit.typ": b2cover
 
 // ---------------- 配色 ----------------
 #let c-main = rgb("#1c4f6e")
@@ -54,19 +55,19 @@
     ]
   }
   // 二级标题：节 / 参考文献
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.48em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.58em)
     #text(size: 13.8pt, fill: c-main-d, it.body)
     #v(0.18em)
     #line(length: 100%, stroke: 0.55pt + c-line)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 0.95em, below: 0.36em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 11.7pt, fill: c-main, it.body)
   ]
   // 四级标题：小小节
-  show heading.where(level: 4): it => block(above: 0.75em, below: 0.3em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.75em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.64em)
     #text(size: 10.8pt, fill: c-main-d, it.body)
   ]
@@ -245,62 +246,24 @@
 ]
 
 // ---------------- 封面 / 扉页 / 目录 ----------------
-#let cover-page() = page(margin: 0cm, numbering: none, header: none)[
-  #set text(font: ("Times New Roman", "Noto Serif SC"))
-  #place(top + left, rect(width: 100%, height: 100%, fill: rgb("#eef4f7"), stroke: none))
-  #place(top + left, rect(width: 100%, height: 13.4cm, fill: c-main-d, stroke: none))
-  #place(top + left, rect(width: 100%, height: 0.38cm, fill: c-accent, stroke: none))
-  // 大脑/电磁场示意装饰
-  #place(top + left, dx: 10.4cm, dy: 1.15cm, canvas({
-    import draw: *
-    // 头部轮廓
-    arc((2.9, 1.9), start: 100deg, stop: 460deg, radius: 1.55, stroke: (paint: rgb("#7fc1b4"), thickness: 1.1pt))
-    // 电场线
-    for i in range(5) {
-      let y = 0.45 + i * 0.55
-      line((0.2, y), (4.9, y - 0.25), stroke: (paint: rgb("#5fb3a6"), thickness: 0.6pt, dash: "dashed"))
-    }
-    // 电极点
-    for p in ((1.15, 1.05), (1.4, 2.9), (3.7, 0.85), (4.3, 2.7)) {
-      circle(p, radius: 0.09, fill: rgb("#f2c078"), stroke: none)
-    }
-  }))
-  #place(top + left, dx: 1.9cm, dy: 1.5cm, box(width: 14cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.42em)
-    #text(size: 8.6pt, fill: rgb("#cfe3e9"), font: "Times New Roman")[
-      COMPUTATIONAL HUMAN MODELS · EMBC 2019 & BRAIN INITIATIVE 2019
-    ]
-  ])
-  #place(top + left, dx: 1.9cm, dy: 3.65cm, box(width: 15cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.46em)
-    #text(size: 35pt, weight: "bold", fill: white, font: ("Noto Serif SC", "Times New Roman"))[大脑与人体建模 2020]
-    #v(0.5em)
-    #text(size: 17.5pt, fill: rgb("#d6e9ee"), font: ("Noto Serif SC", "Times New Roman"))[计算人体模型]
-    #v(0.65em)
-    #text(size: 10.2pt, fill: rgb("#a9cfd8"), font: "Times New Roman", style: "italic")[
-      Brain and Human Body Modeling 2020
-    ]
-    #v(0.18em)
-    #text(size: 9.2pt, fill: rgb("#a9cfd8"), font: "Times New Roman")[
-      Computational Human Models Presented at EMBC 2019 and the BRAIN Initiative 2019 Meeting
-    ]
-    #v(0.8em)
-    #line(length: 26%, stroke: 1.2pt + rgb("#7fc1b4"))
-  ])
-  #place(top + left, dx: 1.9cm, dy: 14.05cm, box(width: 16cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
-    #text(size: 11.5pt, weight: "bold", fill: c-main-d)[Sergey N. Makarov　Gregory M. Noetscher　Aapo Nummenmaa　编]
-    #v(0.9em)
-    #text(size: 13pt, fill: c-accent, weight: "bold")[坟头草　译]
-  ])
-  #place(bottom + left, dx: 1.9cm, dy: -1.45cm, box(width: 16.5cm)[
-    #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
-    #text(size: 8.2pt, fill: luma(90))[
-      原著由 Springer 于 2021 年出版（CC BY 4.0 开放获取）\
-      原作：S. N. Makarov et al. (eds.), Brain and Human Body Modeling 2020, DOI: 10.1007/978-3-030-45623-8
-    ]
-  ])
-]
+#let cover-page() = b2cover((
+  layout: "dark",
+  motif: "brain",
+  title-font: "serif",
+  panel: rgb("#0f2f3c"),
+  panel2: rgb("#184a59"),
+  accent: rgb("#e3b45f"),
+  accent2: rgb("#75cdbf"),
+  kicker: "COMPUTATIONAL HUMAN MODELS · EMBC 2019 & BRAIN INITIATIVE 2019",
+  edition: "SPRINGER · 2021",
+  title: ("大脑与人体建模", "2020"),
+  sub: ("计算人体模型",),
+  orig: "Brain and Human Body Modeling 2020: Computational Human Models Presented at EMBC 2019 and the BRAIN Initiative 2019 Meeting",
+  author: ("Sergey N. Makarov · Gregory M. Noetscher · Aapo Nummenmaa　编",),
+  author-en: ("Springer · Cham · 2021",),
+  footer: ("原著：S. N. Makarov 等（编）, Brain and Human Body Modeling 2020, Springer 2021 · CC BY 4.0", "中文全译本 · 坟头草 译 · 开放获取"),
+  tags: ("计算人体模型", "脑刺激", "肿瘤治疗电场", "生物电磁建模"),
+))
 
 #let imprint-page() = page(numbering: none, header: none)[
   #set par(first-line-indent: 0pt, justify: false)

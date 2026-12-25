@@ -23,10 +23,10 @@
 
 // 四个方框的水平范围 x0..x1（实测像素），纵向统一 y = 13..104
 #let boxes = (
-  (64, 272, ("Operation window", "determination")),
-  (311, 519, ("Miscibility", "investigations")),
-  (558, 766, ("Separation", "considerations")),
-  (806, 1014, ("Economic", "assessment")),
+  (64, 272, ("操作窗口", "测定")),
+  (311, 519, ("混溶性", "调查")),
+  (558, 766, ("分离", "考虑因素")),
+  (806, 1014, ("经济的", "评估")),
 )
 #let box-y0 = 13
 #let box-y1 = 104

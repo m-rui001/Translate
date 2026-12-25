@@ -13,9 +13,9 @@
   show heading: set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold")
   // 部分扉页标题（第 1 级）
   show heading.where(level: 1): it => {
-    set par(first-line-indent: 0pt, justify: false)
-    block(above: 0em, below: 0em, text(size: 21pt, it.body))
-  }
+  set par(first-line-indent: 0pt, justify: false)
+  block(above: 0.8em, below: 0em, text(size: 21pt, it.body))
+}
   // 章标题（第 2 级）
   show heading.where(level: 2): it => {
     set par(first-line-indent: 0pt, justify: false)
@@ -52,12 +52,12 @@
   v(5.0cm)
   align(center)[
     #text(font: ("Times New Roman", "Noto Sans SC"), size: 11pt,
-          fill: rgb("#5c6b78"), weight: "bold", tracking: 1.2pt)[PART #num]
-    #v(0.35em)
-    #heading(level: 1, outlined: true, bookmarked: true, numbering: none)[第 #num 部分　#zh]
-    #v(0.7em)
-    #line(length: 3.0cm, stroke: 0.6pt + rgb("#8a9aa5"))
-    #v(0.7em)
+fill: rgb("#5c6b78"), weight: "bold", tracking: 1.2pt)[PART #num]
+#v(0.15em)
+#heading(level: 1, outlined: true, bookmarked: true, numbering: none)[第 #num 部分 #zh]
+#v(0.7em)
+#line(length: 3.0cm, stroke: 0.6pt + rgb("#8a9aa5"))
+#v(0.7em)
     #text(font: ("Times New Roman", "Noto Serif SC"), size: 10.8pt,
           fill: rgb("#5c6b78"))[#en]
   ]

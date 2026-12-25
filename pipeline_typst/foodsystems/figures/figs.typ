@@ -157,40 +157,80 @@
 // ---------------- 图 5：财政政策对食物系统的影响 ----------------
 #let fig5() = canvas(length: 1cm, {
   import draw: *
-  _txt((7.6, 10.35), [财政政策对食物系统的影响], size: 9.6pt, weight: "bold", fill: f-green)
+  // 按固定行距逐行排版，避免 Typst 默认段距把文字撑出框
+  let pt-cm = 0.03528
+  let stack(x0, y0, x1, y1, lines, size: 6.4pt, fill: f-ink) = {
+    let step = size.pt() * 1.32 * pt-cm
+    let cx = (x0 + x1) / 2
+    let cy = (y0 + y1) / 2
+    let top = cy + (lines.len() - 1) * step / 2
+    for (i, t) in lines.enumerate() {
+      _txt((cx, top - i * step), t, size: size, fill: fill)
+    }
+  }
+  _txt((7.6, 11.45), [财政政策对食物系统的影响], size: 9.6pt, weight: "bold", fill: f-green)
+
   // 第一层：财政支持
-  draw.rect((0.25, 8.55), (14.95, 9.85), fill: f-amber-l, stroke: 0.6pt + f-amber, radius: 0.1)
-  _txt((7.6, 9.55), [财政支持], size: 8.4pt, weight: "bold", fill: f-amber)
-  _box(0.4, 8.58, 4.6, 9.38, text(size: 6.4pt)[价格激励#linebreak()边境措施（进口限制、#linebreak() 出口补贴等）#linebreak() 市场价格支持], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
-  _box(4.95, 8.58, 9.1, 9.38, text(size: 6.4pt)[对生产者补贴#linebreak()产出补贴 · 投入补贴#linebreak()生产要素补贴], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
-  _box(9.45, 8.58, 14.8, 9.38, text(size: 6.4pt)[对消费者补贴#linebreak()食品补贴 · 直接转移支付#linebreak()现金转移], fill: white, stroke: 0.5pt + f-amber, size: 6.4pt)
-  // 箭头向下
-  for x in (2.5, 7.0, 11.5) { _arrow((x, 8.55), (x, 7.95), color: f-amber) }
+  draw.rect((0.25, 9.50), (14.95, 11.08), fill: f-amber-l, stroke: 0.6pt + f-amber, radius: 0.1)
+  _txt((7.6, 10.84), [财政支持], size: 8.2pt, weight: "bold", fill: f-amber)
+  for (x0, x1, lines) in (
+    (0.4, 4.6, ([价格激励], [边境措施（进口限制、], [出口补贴等）], [市场价格支持])),
+    (4.95, 9.1, ([对生产者补贴], [产出补贴 · 投入补贴], [生产要素补贴])),
+    (9.45, 14.8, ([对消费者补贴], [食品补贴 · 直接转移支付], [现金转移])),
+  ) {
+    draw.rect((x0, 9.58), (x1, 10.56), fill: white, stroke: 0.5pt + f-amber, radius: 0.08)
+    stack(x0, 9.58, x1, 10.56, lines, size: 6.0pt)
+  }
+
+  // 第一层 → 第二层
+  for x in (2.5, 7.0, 11.5) { _arrow((x, 9.50), (x, 8.72), color: f-amber) }
+
   // 第二层：市场、投入与生产
-  _box(0.4, 7.05, 4.6, 7.85, text(size: 6.8pt)[市场#linebreak()农产品价格与贸易], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.8pt)
-  _box(4.95, 7.05, 9.1, 7.85, text(size: 6.6pt)[投入品的类型与使用#linebreak()种子 · 肥料 · 农药#linebreak()能源], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.6pt)
-  _box(9.45, 7.05, 14.8, 7.85, text(size: 6.6pt)[生产实践#linebreak()作物 · 林业#linebreak()渔业 · 水产养殖], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 6.6pt)
-  for (x1, x2) in ((2.5, 2.5), (7.0, 7.0), (11.5, 11.5)) { _arrow((x1, 7.05), (x2, 6.55), color: f-blue) }
+  for (x0, x1, lines, sz) in (
+    (0.4, 4.6, ([市场], [农产品价格与贸易]), 7.4pt),
+    (4.95, 9.1, ([投入品的类型与使用], [种子 · 肥料 · 农药], [能源]), 6.4pt),
+    (9.45, 14.8, ([生产实践], [作物 · 林业], [渔业 · 水产养殖]), 6.4pt),
+  ) {
+    draw.rect((x0, 7.68), (x1, 8.72), fill: f-blue-l, stroke: 0.6pt + f-blue, radius: 0.08)
+    stack(x0, 7.68, x1, 8.72, lines, size: sz)
+  }
+
+  // 第二层 → 第三层
+  for x in (2.5, 7.0, 11.5) { _arrow((x, 7.68), (x, 6.90), color: f-blue) }
+
   // 第三层：供应链
-  _box(0.4, 5.55, 3.55, 6.35, text(size: 7.6pt)[食物可得性#linebreak()与多样性], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
-  _box(4.0, 5.55, 7.15, 6.35, text(size: 7.6pt)[食品加工#linebreak()与制造], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
-  _box(7.6, 5.55, 10.75, 6.35, text(size: 7.6pt)[食品购买#linebreak()与消费], fill: f-green-l, stroke: 0.6pt + f-green, size: 7.6pt)
-  _box(11.3, 5.55, 14.8, 6.35, text(size: 7.6pt)[对不健康食品征税#linebreak()减少购买与消费], fill: f-red-l, stroke: 0.6pt + f-red, size: 7.6pt)
-  _arrow((4.0, 5.95), (3.55, 5.95), color: f-green)
-  _arrow((7.6, 5.95), (7.15, 5.95), color: f-green)
-  _arrow((11.3, 5.95), (10.75, 5.95), color: f-red)
-  _arrow((2.0, 5.55), (2.0, 5.0), color: f-green)
-  _arrow((5.6, 5.55), (5.6, 5.0), color: f-green)
-  _arrow((9.2, 5.55), (9.2, 5.0), color: f-green)
-  // 第四层：膳食质量
-  _txt((7.6, 4.72), [膳 食 质 量], size: 8.8pt, weight: "bold", fill: f-ink)
-  _box(0.4, 3.25, 5.0, 4.2, text(size: 8.2pt)[收入#linebreak()可负担性与购买力], fill: f-amber-l, stroke: 0.6pt + f-amber, size: 8.2pt)
-  _box(5.25, 3.25, 9.85, 4.2, text(size: 8.2pt)[环境#linebreak()土地、水与生物多样性], fill: f-green-l, stroke: 0.6pt + f-green, size: 8.2pt)
-  _box(10.1, 3.25, 14.8, 4.2, text(size: 8.2pt)[健康#linebreak()营养状况与疾病风险], fill: f-blue-l, stroke: 0.6pt + f-blue, size: 8.2pt)
-  for x in (2.7, 7.55, 12.45) { _arrow((x, 5.0), (x, 4.2), color: f-gray) }
-  draw.line((0.4, 2.72), (14.8, 2.72), stroke: (paint: f-green, thickness: 0.9pt))
-  _txt((7.6, 2.35), [反馈：膳食质量与健康结果反过来影响消费、生产与政策], size: 7.2pt, fill: f-green)
-  _txt((7.6, 1.85), [根据 FAO、UNEP 与 UNDP（2021 年）], size: 7pt, fill: f-gray)
+  for (x0, x1, lines, col, sz) in (
+    (0.4, 3.55, ([食物可得性], [与多样性]), f-green, 7.6pt),
+    (4.0, 7.15, ([食品加工], [与制造]), f-green, 7.6pt),
+    (7.6, 10.75, ([食品购买], [与消费]), f-green, 7.6pt),
+    (11.3, 14.8, ([对不健康食品征税], [减少购买与消费]), f-red, 7.2pt),
+  ) {
+    draw.rect((x0, 5.80), (x1, 6.90), fill: if col == f-red { f-red-l } else { f-green-l }, stroke: 0.6pt + col, radius: 0.08)
+    stack(x0, 5.80, x1, 6.90, lines, size: sz)
+  }
+  _arrow((4.0, 6.35), (3.55, 6.35), color: f-green)
+  _arrow((7.6, 6.35), (7.15, 6.35), color: f-green)
+  _arrow((11.3, 6.35), (10.75, 6.35), color: f-red)
+
+  // 第三层 → 膳食质量（两段短箭头，中间放标题）
+  for x in (2.7, 7.55, 12.45) { _arrow((x, 5.80), (x, 5.48), color: f-gray) }
+  _txt((7.6, 5.20), [膳 食 质 量], size: 8.8pt, weight: "bold", fill: f-ink)
+  for x in (2.7, 7.55, 12.45) { _arrow((x, 4.96), (x, 4.62), color: f-gray) }
+
+  // 第四层：膳食质量的决定因素
+  for (x0, x1, lines, col) in (
+    (0.4, 5.0, ([收入], [可负担性与购买力]), f-amber),
+    (5.25, 9.85, ([环境], [土地、水与生物多样性]), f-green),
+    (10.1, 14.8, ([健康], [营养状况与疾病风险]), f-blue),
+  ) {
+    draw.rect((x0, 3.52), (x1, 4.62), fill: if col == f-amber { f-amber-l } else if col == f-green { f-green-l } else { f-blue-l }, stroke: 0.6pt + col, radius: 0.08)
+    stack(x0, 3.52, x1, 4.62, lines, size: 8.0pt)
+  }
+
+  // 底部反馈与来源
+  draw.line((0.4, 2.95), (14.8, 2.95), stroke: (paint: f-green, thickness: 0.9pt))
+  _txt((7.6, 2.50), [反馈：膳食质量与健康结果反过来影响消费、生产与政策], size: 7.2pt, fill: f-green)
+  _txt((7.6, 2.00), [根据 FAO、UNEP 与 UNDP（2021 年）], size: 7pt, fill: f-gray)
 })
 
 // ---------------- 图 6：营销的制定与传播及相关利益方 ----------------
@@ -722,22 +762,30 @@
 #let fig24() = canvas(length: 1cm, {
   import draw: *
   _txt((7.6, 6.95), [已释放或正在试验生物强化作物的国家（示意砖块地图）], size: 9.2pt, weight: "bold", fill: f-green)
+  // 每格第三项统一为「文字行数组」，逐行按固定行距排版（避免默认段距把文字挤出格）
   let items = (
-    ([摩洛哥], [VA Sp（T）], rgb("#d9ead3")), ([突尼斯], [—], rgb("#f2f2f2")), ([利比亚], [—], rgb("#f2f2f2")),
-    ([埃及], [Fe PM（R）], rgb("#d9ead3")), ([巴勒斯坦], [—], rgb("#f2f2f2")), ([约旦], [—], rgb("#f2f2f2")),
-    ([黎巴嫩], [—], rgb("#f2f2f2")), ([叙利亚], [—], rgb("#f2f2f2")), ([伊拉克], [—], rgb("#f2f2f2")), ([伊朗], [Zn W（R）], rgb("#d9ead3")),
-    ([阿富汗], [—], rgb("#f2f2f2")), ([巴基斯坦], [Zn W（R/T）#linebreak() VA M（R）#linebreak() VA SP（T）], rgb("#d9ead3")),
-    ([科威特], [—], rgb("#f2f2f2")), ([巴林], [—], rgb("#f2f2f2")), ([卡塔尔], [—], rgb("#f2f2f2")),
-    ([沙特阿拉伯], [Zn W（T）#linebreak() VA M（T）], rgb("#d9ead3")), ([阿联酋], [—], rgb("#f2f2f2")), ([阿曼], [—], rgb("#f2f2f2")),
-    ([也门], [—], rgb("#f2f2f2")), ([苏丹], [—], rgb("#f2f2f2")), ([索马里], [—], rgb("#f2f2f2")), ([吉布提], [—], rgb("#f2f2f2")),
+    ([摩洛哥], ([VA Sp（T）],), rgb("#d9ead3")), ([突尼斯], ([—],), rgb("#f2f2f2")), ([利比亚], ([—],), rgb("#f2f2f2")),
+    ([埃及], ([Fe PM（R）],), rgb("#d9ead3")), ([巴勒斯坦], ([—],), rgb("#f2f2f2")), ([约旦], ([—],), rgb("#f2f2f2")),
+    ([黎巴嫩], ([—],), rgb("#f2f2f2")), ([叙利亚], ([—],), rgb("#f2f2f2")), ([伊拉克], ([—],), rgb("#f2f2f2")), ([伊朗], ([Zn W（R）],), rgb("#d9ead3")),
+    ([阿富汗], ([—],), rgb("#f2f2f2")), ([巴基斯坦], ([Zn W（R/T）], [VA M（R）], [VA SP（T）]), rgb("#d9ead3")),
+    ([科威特], ([—],), rgb("#f2f2f2")), ([巴林], ([—],), rgb("#f2f2f2")), ([卡塔尔], ([—],), rgb("#f2f2f2")),
+    ([沙特阿拉伯], ([Zn W（T）], [VA M（T）]), rgb("#d9ead3")), ([阿联酋], ([—],), rgb("#f2f2f2")), ([阿曼], ([—],), rgb("#f2f2f2")),
+    ([也门], ([—],), rgb("#f2f2f2")), ([苏丹], ([—],), rgb("#f2f2f2")), ([索马里], ([—],), rgb("#f2f2f2")), ([吉布提], ([—],), rgb("#f2f2f2")),
   )
   let cols = 6
+  let step = 5.7 * 1.32 * 0.03528 // 每行 5.7pt、1.32 倍行距换算为 cm
   for (i, it) in items.enumerate() {
     let r = calc.floor(i / cols); let c = calc.rem(i, cols)
     let x = 0.25 + c * 2.48; let y = 5.35 - r * 1.32
     draw.rect((x, y), (x + 2.3, y + 1.15), fill: it.at(2), stroke: 0.5pt + f-gray, radius: 0.05)
-    draw.content((x + 1.15, y + 0.82), text(size: 6.4pt, weight: "bold", it.at(0)), anchor: "center")
-    draw.content((x + 1.15, y + 0.38), text(size: 5.7pt, fill: f-green-d, it.at(1)), anchor: "center")
+    // 国名固定在格子顶部
+    draw.content((x + 1.15, y + 0.95), text(size: 6.0pt, weight: "bold", it.at(0)), anchor: "center")
+    // 缩写行从国名下方依次排开，三行时也不会压到国名或底边
+    let lines = it.at(1)
+    let top = y + 0.68
+    for (j, ln) in lines.enumerate() {
+      draw.content((x + 1.15, top - j * step), text(size: 5.5pt, fill: f-green-d, ln), anchor: "center")
+    }
   }
   // 图例
   _txt((0.4, 1.0), [缩写：Zn W = 锌强化小麦；Zn Fe L = 锌铁强化扁豆；Fe PM = 铁强化珍珠粟；VA M = 维生素 A 原强化玉米；], size: 5.9pt, anchor: "west", fill: f-gray)

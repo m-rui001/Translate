@@ -322,7 +322,7 @@ $ v(bold(z), overline(bold(y))_(<= t), bold(c)) &= op("Pr") (y_(upright("anchor"
 
 形式化地，令中间步骤 $overline(bold(y))_(t)$ 为生成的代码块或形式逻辑，$E$ 表示形式执行环境，验证分数可定义为
 
-$ v(bold(x), overline(bold(y))_(<t), overline(bold(y))_(t)) &= cases(1, & "若 " E(overline(bold(y))_(t)) " 返回正确结果，", 0, & "否则。") $
+$ v(bold(x), overline(bold(y))_(<t), overline(bold(y))_(t)) &= cases(1 & "若 " E(overline(bold(y))_(t)) " 返回正确结果，", 0 & "否则。") $
 
 该方法有明显优势：消除验证器幻觉导致的“假阳性”。此外执行失败时形式系统通常产生错误消息，可将该错误消息反馈给 LLM，帮助模型理解出错原因并在下次尝试中纠正逻辑。
 

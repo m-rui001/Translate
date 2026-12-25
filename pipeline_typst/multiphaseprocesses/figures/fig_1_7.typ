@@ -154,7 +154,8 @@
       draw.line(
         P(b + k * ymin, ymin),
         P(b + k * ymax, ymax),
-        stroke: stroke(paint: c-yellow, thickness: L(6.3)),
+        // 原图黄色条纹水平宽约 4.5 px（垂直于线方向 6.3 px 偏粗），改细以匹配原图
+        stroke: stroke(paint: c-yellow, thickness: L(4.4)),
       )
     }
     b += 13
@@ -167,9 +168,9 @@
 #let mixer() = {
   let (cx, cy, r) = (405, 208, 19)
   draw.circle(P(cx, cy), radius: r * u, fill: none, stroke: stroke(paint: c-ink, thickness: L(3)))
-  // 两根竖管 + 中间倒 V 形折流
-  draw.line(P(396, 187), P(396, 214), stroke: stroke(paint: c-ink, thickness: L(3)))
-  draw.line(P(414, 187), P(414, 214), stroke: stroke(paint: c-ink, thickness: L(3)))
+  // 两根竖管（原图上端高出圆顶约 11 px，止于 y≈176）+ 中间倒 V 形折流
+  draw.line(P(396, 176), P(396, 214), stroke: stroke(paint: c-ink, thickness: L(3)))
+  draw.line(P(414, 176), P(414, 214), stroke: stroke(paint: c-ink, thickness: L(3)))
   draw.line(P(396, 214), P(405, 202), P(414, 214), stroke: stroke(paint: c-ink, thickness: L(3)))
 }
 

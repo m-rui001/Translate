@@ -268,7 +268,7 @@
   barr((188, 54), (232, 48), (268, 52))
   barr((212, 70), (243, 64), (252, 43), size: 6.5)
   at(232, 36, [COD], size: 8.5pt)
-  at(200, 96, [Sulfo-], size: 8.5pt)
+  at(200, 96, [磺基-], size: 8.5pt)
   at(207, 110, [Xantphos], size: 8.5pt)
 
   // ---------------- 顶中：Rh(P∩P)(acac) 配合物 ----------------
@@ -301,7 +301,7 @@
   ln(341, 236, 361, 238, st: thin-stroke)
   at(334, 266, [CO], size: 8pt)
   ln(332, 245, 333, 257, st: thin-stroke)
-  at(484, 232, [dicarbonyl complex], size: 9pt)
+  at(484, 232, [二羰基络合物], size: 9pt)
 
   // 双羰基 ⇄ 单羰基平衡（可逆 CO 解离）
   ln(333, 357, 333, 290)
@@ -323,12 +323,12 @@
   p-arc(310, 396, 421, 297, 408)
   at(340, 434, [CO], size: 8pt)
   ln(340, 415, 340, 425, st: thin-stroke)
-  at(239, 361, [monocarbonyl], size: 9pt)
-  at(239, 379, [complex], size: 9pt)
+  at(239, 361, [单羰基], size: 9pt)
+  at(239, 379, [复合物], size: 9pt)
   at(302, 463, text(size: 9pt, weight: "bold", [0]))
 
   // ---------------- 烯胺底物 R²(R³)N–CH=CH–CH₂–R¹ ----------------
-  at(474, 341, [enamine], size: 9pt)
+  at(474, 341, [烯胺], size: 9pt)
   at(469, 379, [N], size: 8.5pt)
   at(447, 365, [R#sub[2]], size: 7.5pt)
   at(490, 364, [R#sub[3]], size: 7.5pt)
@@ -343,7 +343,7 @@
   at(514, 397, [R#sub[1]], size: 7.5pt)
 
   // ---------------- 胺产品 R²(R³)N–CH₂–CH₂–CH₂–R¹ ----------------
-  at(78, 407, [amine], size: 9pt)
+  at(78, 407, [胺], size: 9pt)
   at(95, 430, [N], size: 8.5pt)
   at(68, 418, [R#sub[2]], size: 7.5pt)
   at(116, 418, [R#sub[3]], size: 7.5pt)
@@ -436,26 +436,26 @@
   head((536, 519), (512, 500), size: 7.5)
   draw.bezier(P(492, 456), P(481, 406), P(507, 432), stroke: ln-stroke)
   head((480, 402), (488, 416), size: 6.5)
-  at(430, 492, [(1) coordination], size: 9pt)
+  at(430, 492, [(1) 配位], size: 9pt)
   // (2) 插入
   draw.bezier(P(525, 632), P(406, 782), P(512, 750), stroke: ln-stroke)
   head((402, 784), (430, 774), size: 7.5)
-  at(440, 660, [(2) insertion], size: 9pt)
+  at(440, 660, [(2) 插入], size: 9pt)
   // (3) 氧化加成（H₂ 并入主弧）
   draw.bezier(P(275, 775), P(166, 641), P(205, 715), stroke: ln-stroke)
   head((163, 636), (184, 660), size: 7.5)
   draw.bezier(P(185, 750), P(192, 705), P(179, 728), stroke: ln-stroke)
   head((194, 699), (186, 714), size: 6.5)
   at(180, 768, [H#sub[2]], size: 8pt)
-  at(248, 658, [(3) oxidative], size: 9pt)
+  at(248, 658, [(3) 氧化性], size: 9pt)
   at(238, 680, [addition of H#sub[2]], size: 9pt)
   // (4) 还原消除：指向单羰基配合物 0 与胺产品
   draw.bezier(P(140, 545), P(273, 399), P(162, 455), stroke: ln-stroke)
   head((277, 398), (250, 413), size: 7.5)
   draw.bezier(P(158, 515), P(148, 465), P(149, 498), stroke: ln-stroke)
   head((147, 459), (149, 478), size: 6.5)
-  at(240, 492, [(4) reductive], size: 9pt)
-  at(241, 511, [elimination], size: 9pt)
+  at(240, 492, [(4) 还原性], size: 9pt)
+  at(241, 511, [消除], size: 9pt)
 
   // ===================================================================
   // (b) 上方动力学曲线图（不同温度）
@@ -498,7 +498,7 @@
     text(size: 9.5pt, rotate(-90deg, reflow: true, [Concentration / mol L#super[−1]])),
     anchor: "center",
   )
-  at((bx0 + bx1) / 2, by1 + 38, [Time / min], size: 9.5pt)
+  at((bx0 + bx1) / 2, by1 + 38, [时间/分钟], size: 9.5pt)
 
   // 模型曲线函数（单调衰减 / 单调上升）
   let dec1(t) = 0.50 * calc.exp(-0.050 * t)   // 125 °C 1-decene
@@ -533,8 +533,8 @@
 
   // ---------------- (b) 图例（右上角圆角框） ----------------
   draw.rect(P(838, 30), P(1040, 140), radius: 7 * u, stroke: stroke(paint: c-ink, thickness: 0.9pt), fill: white)
-  at(882, 45, text(size: 8pt, weight: "bold", [Exp]))
-  at(922, 45, text(size: 8pt, weight: "bold", [Mod]))
+  at(882, 45, text(size: 8pt, weight: "bold", [实验]))
+  at(922, 45, text(size: 8pt, weight: "bold", [模型]))
   let rows = (
     (60, "100 °C", "100"),
     (74, "", "100n"),
@@ -567,7 +567,7 @@
     } else {
       draw.line(P(x0, yy), P(x1, yy), stroke: st)
     }
-    draw.content(P(918, yy), text(size: 7.8pt, if is-n { [n-amine] } else { [1-decene] }), anchor: "west")
+    draw.content(P(918, yy), text(size: 7.8pt, if is-n { [正胺] } else { [1-癸烯] }), anchor: "west")
   }
 
   // ===================================================================
@@ -607,7 +607,7 @@
     text(size: 9.5pt, rotate(-90deg, reflow: true, [Concentration / mol L#super[−1]])),
     anchor: "center",
   )
-  at((cx0 + cx1) / 2, cy1 + 38, [Time / min], size: 9.5pt)
+  at((cx0 + cx1) / 2, cy1 + 38, [时间/分钟], size: 9.5pt)
 
   // 模型函数
   let cdec1(t) = 0.51 * calc.exp(-0.065 * t)    // 1:1 1-decene（实线）
@@ -629,23 +629,23 @@
   // ---------------- (c) 图例（图内右下角圆角框） ----------------
   draw.rect(P(820, 606), P(994, 694), radius: 7 * u, stroke: stroke(paint: c-ink, thickness: 0.9pt), fill: white)
   at(862, 620, text(size: 8pt, weight: "bold", [CO:H#sub[2]]))
-  at(922, 620, text(size: 8pt, weight: "bold", [Exp]))
-  at(954, 620, text(size: 8pt, weight: "bold", [Mod]))
+  at(922, 620, text(size: 8pt, weight: "bold", [实验]))
+  at(954, 620, text(size: 8pt, weight: "bold", [模型]))
   // 1:2 两行（点线，灰半边圆 / 青蓝空心星）
   at(836, 638, text(size: 8pt, weight: "bold", [1:2]))
   pt-circle(878, 638, c-gray, filled: false, half: true)
   draw.line(P(892, 638), P(914, 638), stroke: dotted(c-gray))
-  draw.content(P(920, 638), text(size: 7.8pt, [1-decene]), anchor: "west")
+  draw.content(P(920, 638), text(size: 7.8pt, [1-癸烯]), anchor: "west")
   pt-star(878, 652, c-cyan, filled: false, r: 4.2)
   draw.line(P(892, 652), P(914, 652), stroke: dotted(c-cyan))
-  draw.content(P(920, 652), text(size: 7.8pt, [n-amine]), anchor: "west")
+  draw.content(P(920, 652), text(size: 7.8pt, [正胺]), anchor: "west")
   // 1:1 两行（实线，灰实心圆 / 青蓝实心星）
   at(836, 670, text(size: 8pt, weight: "bold", [1:1]))
   pt-circle(878, 670, c-gray, filled: true)
   draw.line(P(892, 670), P(914, 670), stroke: solid(c-gray))
-  draw.content(P(920, 670), text(size: 7.8pt, [1-decene]), anchor: "west")
+  draw.content(P(920, 670), text(size: 7.8pt, [1-癸烯]), anchor: "west")
   pt-star(878, 684, c-cyan, filled: true, r: 4.2)
   draw.line(P(892, 684), P(914, 684), stroke: solid(c-cyan))
-  draw.content(P(920, 684), text(size: 7.8pt, [n-amine]), anchor: "west")
+  draw.content(P(920, 684), text(size: 7.8pt, [正胺]), anchor: "west")
 })
 

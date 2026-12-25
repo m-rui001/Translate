@@ -33,7 +33,7 @@
 
 定理突出了简单遗憾与累积遗憾之间的一些重要区别。若 $nu$ 固定且 $n$ 趋于无穷，则简单遗憾以指数速度收敛到零。另一方面，若 $n$ 固定且 $nu$ 被允许变化，则我们处于最坏情况情形。定理 33.1 可用于在该情形下通过选择 $Delta = 2 sqrt((k log(k))/(n))$ 推导出上界，经短暂的代数运算可知，对于 $n >= k$，存在一个普适常数 $C > 0$，使得
 #eqn("(33.2)", $ R_"simple"^n (U E, nu) <= C sqrt(k log(k)/n) quad "for all" quad nu in cal(E)_k^"SG" (1) $)
-在习题 33.1 中，我们要求你使用第 15 章的技巧证明：对所有策略，存在一个赌博机 $nu in cal(E)_k^N (1)$，使得 $R_"simple"^n (pi, nu) >= C sqrt(k/n)$，其中 $C > 0$ 是某个普适常数。事实上，式 (33.2) 中对 $k$ 的对数依赖对均匀探索是紧的（习题 33.2），但存在另一种策略使简单遗憾达到上述下界，仅差常数因子。实现这一点有多种方法，但最直接的方法是通过从旨在最小化累积遗憾的算法进行约化得到。
+在习⁠题 33.1 中，我们要求你使用第 15 章的技巧证明：对所有策略，存在一个赌博机 $nu in cal(E)_k^N (1)$，使得 $R_"simple"^n (pi, nu) >= C sqrt(k/n)$，其中 $C > 0$ 是某个普适常数。事实上，式 (33.2) 中对 $k$ 的对数依赖对均匀探索是紧的（习⁠题 33.2），但存在另一种策略使简单遗憾达到上述下界，仅差常数因子。实现这一点有多种方法，但最直接的方法是通过从旨在最小化累积遗憾的算法进行约化得到。
 
 #prop("33.2")[
 设 $pi = (pi_t)_(t=1)^n$ 为一策略，并定义
@@ -59,7 +59,7 @@
 将前述结果与定理 9.1 结合即可。
 ]
 
-命题 33.2 使我们产生了这样的希望：为最小化累积遗憾而设计的策略，其简单遗憾也可能表现良好。事实上，这在最坏情况意义下是成立的，这得到了习题 33.1 和命题 33.2 的证实。然而，当用于“简单”实例时，为最小化累积遗憾而设计的策略是浪费的。这是因为这些策略花费大部分时间玩最优臂，并且只把次优臂玩到最低限度，以确保它们不成为最优臂。在纯探索中，这导致了一种高度次优的策略，其简单遗憾渐近为多项式，而根据定理 33.1，简单遗憾应当以指数速度下降。关于累积遗憾最小化算法的次优性，以及指向文献的指针，请见本章末注记 2 的更多细节。
+命题 33.2 使我们产生了这样的希望：为最小化累积遗憾而设计的策略，其简单遗憾也可能表现良好。事实上，这在最坏情况意义下是成立的，这得到了习⁠题 33.1 和命题 33.2 的证实。然而，当用于“简单”实例时，为最小化累积遗憾而设计的策略是浪费的。这是因为这些策略花费大部分时间玩最优臂，并且只把次优臂玩到最低限度，以确保它们不成为最优臂。在纯探索中，这导致了一种高度次优的策略，其简单遗憾渐近为多项式，而根据定理 33.1，简单遗憾应当以指数速度下降。关于累积遗憾最小化算法的次优性，以及指向文献的指针，请见本章末注记 2 的更多细节。
 
 #heading(level: 2)[固定置信度下的最佳臂识别]
 
@@ -72,7 +72,7 @@
 
 固定置信度最佳臂识别的目标，是找到一个可靠的学习者，使得 $E_(nu, pi)[tau]$ 在环境 $nu in cal(E)$ 上被最小化。由于这是一个多目标准则，单独存在某个最优学习者事先并无理由相信。然而，学习者必须满足式 (33.3) 的条件，恰好扮演着第 16 章渐近下界中一致性假设的角色，从而允许一种实例依赖的渐近最优性意义。有限时域下的情形更为复杂，如注记 7 所述。
 
-#remark[若 $cal(E)$ 足够丰富，且 $nu$ 有多个最优臂，则没有任何可靠的学习者能以正概率在有限时间内停止。原因在于，无法拒绝“一个最优臂比另一个稍微更好”的假设。你将在习题 33.10 中研究这一点。还要注意，在我们的定义中，$1_(\{tau = t\})$ 是 $A_1, X_1, dots, A_t, X_t$ 的确定性函数。若允许 $tau$ 或 $psi$ 还依赖于某种外生随机源，随后的所有结论都不会改变。]
+#remark[若 $cal(E)$ 足够丰富，且 $nu$ 有多个最优臂，则没有任何可靠的学习者能以正概率在有限时间内停止。原因在于，无法拒绝“一个最优臂比另一个稍微更好”的假设。你将在习⁠题 33.10 中研究这一点。还要注意，在我们的定义中，$1_(\{tau = t\})$ 是 $A_1, X_1, dots, A_t, X_t$ 的确定性函数。若允许 $tau$ 或 $psi$ 还依赖于某种外生随机源，随后的所有结论都不会改变。]
 
 #heading(level: 3)[下界]
 
@@ -85,7 +85,7 @@
 当 $c^*(nu)^(-1) = 0$ 时，$c^*(nu) = infinity$。]
 #proof[第一个结果在 $E_(nu pi) [tau] = infinity$ 时显然成立。其余情况下，设 $E_(nu pi) [tau] < infinity$，这蕴含 $P_(nu pi) (tau = infinity) = 0$。接着任取 $nu' in cal(E)_"alt"(nu)$，并定义事件 $E = \{tau < infinity "且" psi in.not i^*(nu')\} in F_tau$。于是，
 #eqn("(33.5)", $ 2 delta >= P_(nu pi)(E^c) + P_(nu' pi)(E) >= 1/2 exp( - sum_(i=1)^k E_(nu pi) [T_i(tau)] D(nu_i, nu_i') ) $)
-其中第一不等式来自可靠性的定义，最后一个不等式来自 Bretagnolle–Huber 不等式（定理 14.2）以及引理 15.1 的停时版本（见习题 15.7）。第二不等式成立，因为 $P_(nu pi)(tau = infinity) = 0$ 且 $i^*(nu) inter i^*(nu') = emptyset$，并且
+其中第一不等式来自可靠性的定义，最后一个不等式来自 Bretagnolle–Huber 不等式（定理 14.2）以及引理 15.1 的停时版本（见习⁠题 15.7）。第二不等式成立，因为 $P_(nu pi)(tau = infinity) = 0$ 且 $i^*(nu) inter i^*(nu') = emptyset$，并且
 #ceq($ E^c = \{tau = infinity\} union \{tau < infinity "且" psi in i^*(nu')\} subset.eq \{tau = infinity\} union \{tau < infinity "且" psi in.not i^*(nu)\} . $)
 整理式 (33.5) 得到
 #eqn("(33.6)", $ sum_(i=1)^k E_(nu pi) [T_i(tau)] D(nu_i, nu_i') >= log (1/(4 delta)) $)，
@@ -117,9 +117,9 @@
 
 在这种情况下，我们观察到 $alpha_1^*(nu) = alpha_2^*(nu) = 1/2$。
 
-(d) 设 $sigma^2 in (0, infinity)^k$ 固定，且 $cal(E) = \{ (N(mu_i, sigma_i^2))_(i=1)^k : mu in RR^k \}$。习题 33.4 要求你验证：当 $k = 2$ 时，
+(d) 设 $sigma^2 in (0, infinity)^k$ 固定，且 $cal(E) = \{ (N(mu_i, sigma_i^2))_(i=1)^k : mu in RR^k \}$。习⁠题 33.4 要求你验证：当 $k = 2$ 时，
 #eqn("(33.8)", $ c^*(nu) = (2(sigma_1 + sigma_2)^2)/(Delta_2^2) , $)
-这毫不意外地表明，任一臂的方差增大时问题都会变得更难。在习题 33.4 中，你将证明当 $k >= 2$ 时，
+这毫不意外地表明，任一臂的方差增大时问题都会变得更难。在习⁠题 33.4 中，你将证明当 $k >= 2$ 时，
 #ceq($ (2 sigma_(i^*)^2)/(Delta_min^2) + sum_(i != i^*) (2 sigma_i^2)/(Delta_i^2) <= c^*(nu) <= (2 sigma_(i^*)^2)/(Delta_min^2) + sum_(i != i^*) (2 sigma_i^2)/(Delta_i^2) + 2 sqrt( (2 sigma_(i^*)^2)/(Delta_min^2) sum_(i != i^*) (2 sigma_i^2)/(Delta_i^2) ) , $)
 其中 $Delta_min = min_(i != i^*) Delta_i$ 是最小的次优间隙。这一界准确地捕捉了如下直觉：每个次优臂都必须被抽取足够多次，才能与最优臂区分开；而最优臂也必须被观测足够多次，才能与次优臂区分开。当 $k = 2$ 时，这个界小于式 (33.8) 给出的 $c^*(nu)$ 的值，表明在这种情况下仍有改进空间。
 
@@ -175,7 +175,7 @@
 
 由于 $f$ 在 $[k, infinity)$ 上严格递减，且 $f(k) = 1$、$lim_(x -> infinity) f(x) = 0$，因此 $f^(-1)(delta)$ 是良定义的。事实上，$f^(-1)$ 存在用 Lambert $W$ 函数表示的闭式解。由 $f$ 的形式可验证 $lim_(delta -> 0) f^(-1)(delta) / log(1/delta) = 1$，等价地写作 $f^(-1)(delta) = (1 + o(1)) log(1/delta)$。
 
-$beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) approx 2k log t + log(1/delta)$。通过用迭代对数定律的界替代引理 33.8，可将其改进为约为 $k log log(t) + log(1/delta)$。下面，我们概述定理 33.6 的证明。更完整的梗概见习题 33.6。
+$beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) approx 2k log t + log(1/delta)$。通过用迭代对数定律的界替代引理 33.8，可将其改进为约为 $k log log(t) + log(1/delta)$。下面，我们概述定理 33.6 的证明。更完整的梗概见习⁠题 33.6。
 
 *定理 33.6 的证明梗概*：引理 33.7 表明 $(pi, tau)$ 是可靠的。剩下要控制停时的期望。直觉是直接的。随着样本不断收集，我们期望 $hat(alpha)(t) approx alpha^*(nu)$ 且 $hat(mu) approx mu$，并且
 
@@ -194,7 +194,7 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 #lem("33.8")[设 $(X_t)_(t=1)^infinity$ 为均值为 $mu$、单位方差的独立高斯随机变量序列，记 $hat(mu)_n = (1/n) sum_(t=1)^n X_t$。则
 #ceq($ PP(exists n in NN^+ : n/2 (hat(mu)_n - mu)^2 >= log(1/delta) + log(n(n + 1))) <= delta . $)]
 
-正如我们早些时候所指出的，$log(n(n + 1))$ 项可以改进为约 $log log(n)$。你可以使用剥离技巧（第 9 章）或混合方法（习题 20.9）来做到这一点。由于 $(X_t)$ 是高斯变量，你也可以使用切线近似和 Bachelier–Lévy 公式（习题 9.4）。
+正如我们早些时候所指出的，$log(n(n + 1))$ 项可以改进为约 $log log(n)$。你可以使用剥离技巧（第 9 章）或混合方法（习⁠题 20.9）来做到这一点。由于 $(X_t)$ 是高斯变量，你也可以使用切线近似和 Bachelier–Lévy 公式（习⁠题 9.4）。
 
 #prop("33.9")[设 $g : NN -> RR$ 为递增函数，对每个 $i in [k]$，记 $S_(i 1), S_(i 2), dots$ 为随机变量的无穷序列，满足对所有 $delta in (0, 1)$，
 #ceq($ PP(exists s in NN : S_(i s) >= g(s) + log(1/delta)) <= delta . $)
@@ -204,7 +204,7 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 #proof[
 对每个 $i in [k]$，令 $W_i = max \{ w in [0, 1] : S_(i s) < g(s) + log(1/w), "对所有" s in NN \}$，其中约定 $log(1/0) = infinity$。注意 $W_i$ 是良定义的。则对任意 $s in NN^k$，
 #ceq($ sum_(i=1)^k S_(i s_i) <= sum_(i=1)^k g(s_i) + sum_(i=1)^k log(1/W_i) <= k g(1/k sum_(i=1)^k s_i) + sum_(i=1)^k log(1/W_i) . $)
-由假设，$(W_i)_(i=1)^k$ 相互独立，且对所有 $x in [0, 1]$ 满足 $PP(W_i <= x) <= x$。利用习题 5.16 的结果即可完成证明。
+由假设，$(W_i)_(i=1)^k$ 相互独立，且对所有 $x in [0, 1]$ 满足 $PP(W_i <= x) <= x$。利用习⁠题 5.16 的结果即可完成证明。
 ]
 
 #heading(level: 2)[预算约束下的最佳臂识别]
@@ -216,7 +216,7 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 #thm("33.10")[若 $nu in cal(E)_"SG"^k (1)$ 具有均值向量 $mu = mu(nu)$ 且 $mu_1 >= dots >= mu_k$，且 $pi$ 为序贯折半，则
 #ceq($ PP_(nu pi)(Delta_(A_(n+1)) > 0) <= 3 log_2(k) exp(- n / (16 H_2(mu) log_2(k))) $)，其中 $H_2(mu) = max_(i : Delta_i > 0) i/(Delta_i^2)$。]
 
-均值排序上的假设仅用于 $H_2$ 的简洁定义，否则 $H_2$ 需要通过对臂的置换来定义。算法本身完全对称。在习题 33.8 中，我们将引导你完成定理 33.10 的证明。
+均值排序上的假设仅用于 $H_2$ 的简洁定义，否则 $H_2$ 需要通过对臂的置换来定义。算法本身完全对称。在习⁠题 33.8 中，我们将引导你完成定理 33.10 的证明。
 
 量 $H_2(mu)$ 看起来有些不寻常，但它自然地出现在分析中。它与一个更为熟悉的量相关联，如下所示。定义 $H_1(mu) = sum_(i=1)^k min\{1/Delta_i^2, 1/Delta_min^2\}$。则
 
@@ -234,7 +234,7 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 #algoline("9:")[返回 $A_(L+1)$ 中的臂作为 $A_(n+1)$]
 ])
 
-此外，两个不等式本质上都紧（习题 33.7）。让我们看看定理 33.10 中的界与均匀探索（uniform exploration，与算法 20 相同）相比如何。与定理 33.1 的证明类似，均匀探索选择次优臂的概率可由定理 5.3 和引理 5.4 轻松控制：
+此外，两个不等式本质上都紧（习⁠题 33.7）。让我们看看定理 33.10 中的界与均匀探索（uniform exploration，与算法 20 相同）相比如何。与定理 33.1 的证明类似，均匀探索选择次优臂的概率可由定理 5.3 和引理 5.4 轻松控制：
 
 #ceq($ PP_(nu, U E)(Delta_(A_(n+1)) > 0) <= sum_(i: Delta_i > 0) PP(hat(mu)_i(n) >= hat(mu)_1(n)) <= sum_(i: Delta_i > 0) exp(- floor(n/k) Delta_i^2 / 4) $)
 
@@ -244,7 +244,7 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 
 #noteitem("1", [本章研究的问题属于随机优化（stochastic optimisation）文献，其中简单遗憾（simple 遗憾）被称为期望次优性（expected suboptimality）。纯探索有许多变体。在本章开头的例子中，一名医学研究人员可能想要获得关于不同处理之间差异的最可靠的信息。这属于纯信息寻求问题，即统计学中关于最优实验设计的范畴，我们之前已经遇到过这类问题。])
 
-#noteitem("2", [我们曾提到，对累积遗憾具有对数级性能的算法并不适合纯探索。设策略 $pi$ 在 $cal(E) = cal(E)_N^k$ 上具有渐近最优的累积遗憾，即对所有 $nu in cal(E)$，都有 $lim_(n -> infinity) E_(nu pi)[T_i(n)]/log(n) = 2/Delta_i(nu)$。你将在习题 33.5 中证明：对任意 $epsilon > 0$，存在 $nu in cal(E)$ 使最优臂唯一，且
+#noteitem("2", [我们曾提到，对累积遗憾具有对数级性能的算法并不适合纯探索。设策略 $pi$ 在 $cal(E) = cal(E)_N^k$ 上具有渐近最优的累积遗憾，即对所有 $nu in cal(E)$，都有 $lim_(n -> infinity) E_(nu pi)[T_i(n)]/log(n) = 2/Delta_i(nu)$。你将在习⁠题 33.5 中证明：对任意 $epsilon > 0$，存在 $nu in cal(E)$ 使最优臂唯一，且
 #ceq($ lim inf_(n -> infinity) (- log(PP_(nu pi)(A_(n+1) in.not i^*(nu)))) / log(n) <= 1 + epsilon . $)
 这表明，对累积遗憾最小化的渐近最优策略在最佳臂识别方面的表现是：其选择次优臂的概率仅随 $n$ 多项式衰减。无论如何选择 $A_(n+1)$，此结论均成立。])
 
@@ -256,11 +256,11 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 
 #noteitem("6", [定理 33.5 中所给界的等价形式为
 #ceq($ E_(nu pi)[tau] >= min \{ sum_(i=1)^k alpha_i : alpha_1, dots, alpha_k >= 0, inf_(nu' in cal(E)_"alt"(nu)) sum_(i=1)^k alpha_i D(nu_i, nu_i') >= log(4/delta) \} . $)
-此形式由式 (33.6) 立即得到，只需注意到 $E_(nu pi)[tau] = sum_i E_(nu pi)[T_i(tau)]$。定理中的版本更受青睐，因为它是一个闭式表达式。习题 33.3 要求你探究两种形式之间的关系。])
+此形式由式 (33.6) 立即得到，只需注意到 $E_(nu pi)[tau] = sum_i E_(nu pi)[T_i(tau)]$。定理中的版本更受青睐，因为它是一个闭式表达式。习⁠题 33.3 要求你探究两种形式之间的关系。])
 
 #noteitem("7", [Track-and-stop 算法中的强制探索足以达到渐近最优。我们对证明对任意阈值 $C t^p$（$p in (0, 1)$）均成立这一事实感到不安。$sqrt(t)$ 并无任何本质性的意义。我们目前不知道一种有原则的方式来调节强制的探索量，或者是否存在更好的针对最佳臂识别的算法设计。理想情况下，应当提供与定理 33.5 给出的有限时间下界相匹配的有限时间上界。这在多大程度上可行，看起来仍是一个公开问题。])
 
-#noteitem("8", [$beta_t(delta)$ 的选择显著影响 track-and-stop 的实际性能。我们认为此处给出的分析大体是紧的，唯一可改进之处是引理 33.8 中给出的朴素集中不等式，可以用迭代对数定律的有限时间版本来改进（例如参见习题 20.9）。])
+#noteitem("8", [$beta_t(delta)$ 的选择显著影响 track-and-stop 的实际性能。我们认为此处给出的分析大体是紧的，唯一可改进之处是引理 33.8 中给出的朴素集中不等式，可以用迭代对数定律的有限时间版本来改进（例如参见习⁠题 20.9）。])
 
 #noteitem("9", [纯探索中或许最实用的设定尚未受到任何关注，即针对简单遗憾的依赖于实例的上下界。更好的做法是能够理解 $Delta_(A_(n+1))$ 的分布。])
 
@@ -272,11 +272,11 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 
 纯探索问题的变体也在统计学的一个分支“排序与选择”（ranking and selection）中被研究。排序与选择方面最早的文献可以追溯到至少 1950 年代。一篇给出这一文献一个小角落瞥见的相对较新的论文是 Chan 与 Lai [2006] 的。我们引用这篇论文的原因在于它对本章尤为相关。用我们的术语说，Chan 与 Lai 考虑的是参数化设定下的 PAC 设定，即支撑各臂的分布属于某个已知的指数族分布。类似于此处考虑的 track-and-stop 程序的一个程序，被证明在置信参数趋近于 1 时既可靠又渐近最优。我们也喜欢 Goldsman [1983] 从模拟优化（simulation optimisation）视角对 1980 年代之前文献的简短易读综述。
 
-与此相关的设定主要在运筹学社区研究，称为序数优化（ordinal optimisation）。在其最简单的形式中，序数优化关心的是找到在 $k$ 个臂中回报（pay-offs）最高的那个臂。Ho et al. [1992] 在随机模拟优化文献中定义了这一问题，强调找不到一个“优良臂”（good arms）的概率随每个臂观测数 $n$ 指数衰减，与估计最优臂价值的误差缓慢 $n^(-1/2)$ 衰减形成对比，而这一文献称之为基数优化（cardinal optimisation）。鉴于本章结果，这不应太令人意外。这一文献中的一个有趣转折是，错误概率无需依赖于 $k$（见习题 33.9）。当然，代价是简单遗憾（simple 遗憾）一般不受控制。在某种意义上，序数优化是最优臂识别（best-arm identification）的自然推广。因此，它也会导致当真正目标是使简单遗憾很小时，算法选择并非最合适的结果。基于贝叶斯推理，Chen et al. [2000] 给出了高斯最佳臂识别问题中样本的渐近最优分配的启发式表达式。他们把求最优分配的问题称为“最优计算预算分配”（optimal computing budget allocation, OCBA）问题。他们的工作可视为第 33.2 节结果的先驱。Glynn 和 Juneja [2015] 进一步给出了这一文献的指针，同时把它连接到 赌博机 文献。
+与此相关的设定主要在运筹学社区研究，称为序数优化（ordinal optimisation）。在其最简单的形式中，序数优化关心的是找到在 $k$ 个臂中回报（pay-offs）最高的那个臂。Ho et al. [1992] 在随机模拟优化文献中定义了这一问题，强调找不到一个“优良臂”（good arms）的概率随每个臂观测数 $n$ 指数衰减，与估计最优臂价值的误差缓慢 $n^(-1/2)$ 衰减形成对比，而这一文献称之为基数优化（cardinal optimisation）。鉴于本章结果，这不应太令人意外。这一文献中的一个有趣转折是，错误概率无需依赖于 $k$（见习⁠题 33.9）。当然，代价是简单遗憾（simple 遗憾）一般不受控制。在某种意义上，序数优化是最优臂识别（best-arm identification）的自然推广。因此，它也会导致当真正目标是使简单遗憾很小时，算法选择并非最合适的结果。基于贝叶斯推理，Chen et al. [2000] 给出了高斯最佳臂识别问题中样本的渐近最优分配的启发式表达式。他们把求最优分配的问题称为“最优计算预算分配”（optimal computing budget allocation, OCBA）问题。他们的工作可视为第 33.2 节结果的先驱。Glynn 和 Juneja [2015] 进一步给出了这一文献的指针，同时把它连接到 赌博机 文献。
 
 最优臂识别也曾在对抗设定（adversarial setting）[Jamieson and Talwalkar, 2016, Li et al., 2018, Abbasi-Yadkori et al., 2018] 中被考虑。另一个相关设定称为最大臂赌博机问题（max-armed 赌博机 problem），其中目标是在 $n$ 轮内获得可能的最大单次奖励 [Cicirello and Smith, 2005, Streeter and Smith, 2006a,b, Carpentier and Valko, 2014, Achab et al., 2017]。
 
-#heading(level: 2)[习题]
+#heading(level: 2)[习⁠题]
 
 #exer("33.1", [简单遗憾下界])[证明存在普适常数 $C > 0$，使得对所有 $n >= k > 1$ 和所有策略 $pi$，存在 $nu in cal(E)_N^k$，满足 $Delta(nu) in [0, 1]^k$，且 $R_n^"simple"(pi, nu) >= C sqrt(k/n)$。]
 
@@ -303,7 +303,7 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 #ceq($ R_n(pi, nu) <= C sum_(i : Delta_i (nu) > 0) (Delta_i (nu) + log(n)/Delta_i (nu)) $)”,
 会发生什么？]
 
-#exer("33.6", [（track-and-stop 的分析）])[在此习题中，你将完成定理 33.6 的证明。设 $nu$ 具有唯一最优臂。取 $cal(E)$ 为度规为 $d(nu_1, nu_2) = ||mu(nu_1) - mu(nu_2)||_infinity$ 的度量空间。取 $epsilon > 0$ 为一个小常数，并定义随机时刻
+#exer("33.6", [（track-and-stop 的分析）])[在此习⁠题中，你将完成定理 33.6 的证明。设 $nu$ 具有唯一最优臂。取 $cal(E)$ 为度规为 $d(nu_1, nu_2) = ||mu(nu_1) - mu(nu_2)||_infinity$ 的度量空间。取 $epsilon > 0$ 为一个小常数，并定义随机时刻
 #ceq($ tau_nu (epsilon) = 1 + max \{ t : d(hat(nu)_t, nu) >= epsilon \} $)
 #ceq($ tau_alpha (epsilon) = 1 + max \{ t : ||alpha^*(nu) - alpha^*(hat(nu)_t)||_infinity >= epsilon \} $)
 #ceq($ tau_T (epsilon) = 1 + max \{ t : ||T(t)/t - alpha_i^*(nu)||_infinity >= epsilon \} $)
@@ -322,7 +322,7 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 ]
 
 #exer("33.8", [顺序折半的分析])[
-本习题的目的是证明定理 33.10。不失一般性，假设 $mu = mu(nu)$ 满足 $mu_1 >= mu_2 >= dots >= mu_k$。给定一个集合 $A subset.eq [k]$，令
+本习⁠题的目的是证明定理 33.10。不失一般性，假设 $mu = mu(nu)$ 满足 $mu_1 >= mu_2 >= dots >= mu_k$。给定一个集合 $A subset.eq [k]$，令
 #ceq($ op("TopM")(A, m) = \{ i in [k] : sum_(j <= i) 1_(j in A) <= m \} $)
 为 $A$ 中的前 $m$ 个臂。为了简化问题，你还可以假设 $k$ 是 2 的幂，使得 $|A_ell| = k 2^(1-ell)$ 且 $T_ell = n 2^(ell-1) / log_2(k)$。
 (a) 证明 $|A_(L+1)| = 1$。
@@ -339,11 +339,11 @@ $beta_t(delta)$ 的一个候选可从证明中提取，并满足 $beta_t(delta) 
 
 #exer("33.9")[令 $PP$ 为可测集 $cal(X)$ 上的分布，$mu : cal(X) -> [0, 1]$ 为可测函数，$alpha, delta in (0, 1)$，并定义 $mu_alpha^* = inf\{y : PP(mu(X) < y) >= 1 - alpha\}$。证明：若 $n >= log(1/delta) / log(1/(1 - alpha))$，则对独立的 $X_1, dots, X_n tilde.op PP$，以概率 $1 - delta$ 成立 $max_(i in [n]) mu(X_i) >= mu_alpha^*$。]
 
-#exer("33.10", [多个最优臂与可靠性])[本习题全程设 $k > 1$。(a) 令 $cal(E) = cal(E)_N^k(1)$。证明：对任意可靠对 $(pi, tau)$ 以及 $nu in cal(E)$，若 $|i^*(nu)| > 1$，则 $PP_(nu pi)(tau = infinity) = 1$。(b) 将上一部分换成 $cal(E) = cal(E)_B^k$ 重做。(c) 描述一个无结构类 $k$ 臂随机赌博机 $cal(E)$ 及 $nu in cal(E)$，使得 $|i^*(nu)| > 1$，且存在可靠对 $(pi, tau)$，满足 $PP_(nu pi)(tau = infinity) = 0$。]
+#exer("33.10", [多个最优臂与可靠性])[本习⁠题全程设 $k > 1$。(a) 令 $cal(E) = cal(E)_N^k(1)$。证明：对任意可靠对 $(pi, tau)$ 以及 $nu in cal(E)$，若 $|i^*(nu)| > 1$，则 $PP_(nu pi)(tau = infinity) = 1$。(b) 将上一部分换成 $cal(E) = cal(E)_B^k$ 重做。(c) 描述一个无结构类 $k$ 臂随机赌博机 $cal(E)$ 及 $nu in cal(E)$，使得 $|i^*(nu)| > 1$，且存在可靠对 $(pi, tau)$，满足 $PP_(nu pi)(tau = infinity) = 0$。]
 
-#exer("33.11", [近似正确算法（Probably approximately correct algorithms）])[本习题讨论设计 $(epsilon, delta)$-PAC 算法。(a) 对每个 $epsilon > 0$ 和 $delta in (0, 1)$ 以及臂数 $k > 1$，设计策略 $pi$ 与停时 $tau$，使对所有 $nu in cal(E)$，
+#exer("33.11", [近似正确算法（Probably approximately correct algorithms）])[本习⁠题讨论设计 $(epsilon, delta)$-PAC 算法。(a) 对每个 $epsilon > 0$ 和 $delta in (0, 1)$ 以及臂数 $k > 1$，设计策略 $pi$ 与停时 $tau$，使对所有 $nu in cal(E)$，
 #ceq($ PP_(nu pi)(Delta_(A_tau) >= epsilon) <= delta quad "且" quad E_(nu pi)[tau] <= C k / epsilon^2 log(k/delta) $)，
 其中 $C > 0$ 为普适常数。(b) 事实上，对 $k$ 的对数依赖可以被消除。设计策略 $pi$ 与停时 $tau$，使对所有 $nu in cal(E)$，
 #ceq($ PP_(nu pi)(Delta_(A_tau) >= epsilon) <= delta quad "且" quad E_(nu pi)[tau] <= C k / epsilon^2 log(1/delta) $)。(c) 证明一个下界，表明部分 (b) 中的界在最坏情况下（至多差常数因子）是紧的。]
 
-提示：上述习题的部分 (b) 是一个具有挑战性的问题。最简单的做法是使用一个按阶段进行的消除算法：在每个阶段结束时，按其经验估计排在后一半的臂被消除。细节见 Even-Dar 等人 [2002] 的论文。
+提示：上述习⁠题的部分 (b) 是一个具有挑战性的问题。最简单的做法是使用一个按阶段进行的消除算法：在每个阶段结束时，按其经验估计排在后一半的臂被消除。细节见 Even-Dar 等人 [2002] 的论文。

@@ -4085,3 +4085,79 @@ legacy（pf_*/jb_*/cent_* 等旧流程中间文件，不参与任何现行 EPUB 
 
 终态：128 EPUB，verify_epub / typo_check / clean_check 0 问题，qa_gate in-scope clean。
 待逐句通读：以上新四册尚未逐句过，存量待读清单见 2026-11-27 七轮。
+
+## 2026-12-25 质量教训：同类问题必须全库排查
+
+用户指出 **「不是提出哪里就只做哪里；修完还要想类似问题其他地方有没有」**。
+
+本轮把这条落成固定动作（后续每次收到具体缺陷都先做同类扫描）：
+
+- **照片被 CeTz 重画**：用户先指森林昆虫学图 10.3、皇家天文台图 1.5。除修这两处外，
+  全库审计「图注是照片/肖像/显微照/文物照 + 当前引用 `.svg` + 同目录有原栅格」，
+  共把 **30 本书 305 幅**照片类图切回原始 `.jpg/.png`（PH1 148、PH2 69、PH3 88），
+  纯折线图/示意图仍保留 CeTz。
+- **水生寄生虫学图内英文与遮挡**：用户先指图 13.2 环标截断/重叠、图 2.13 企鹅生活史。
+  除修这两图外，把全书 **160 幅图全部重绘并本地化**（分 4 组：ch2–5 43、ch6–8 44、
+  ch9–14 28、ch15–23 43），拉丁学名/阶段码/单位保留，同时修边缘裁切、标注重叠与
+  `draw.bezier` 参数错序。
+- **underactuated 接触坐标**：用户先指图 12.4 三维切平面网格不像原图；同步重画了
+  图 12.3 的三个二维子图（圆/穹顶斜排线、间隙箭头、n/t/d1/d2），二者都按原图几何核对。
+- **其它同类扩散**：memoryconsistency 用户点 4 幅图，实际全审 64 幅（修 2.1/2.2、
+  3.1/3.7、7.11/7.12、8.3/8.7/8.12–8.16、9.1–9.4、10.1–10.3/10.5 等）；
+  multiphaseprocesses 用户点个别图，实际全审 322 幅、修 78 幅；封面问题同时检查了
+  `_b2coverkit.typ` 的 motif 与标题/色条间距（核与中微子重设计、多相下移）。
+- **视觉 QA 不是只跑脚本**：188 本书切 340 张标注接触表，分 16 个视觉子 agent 逐页查看、
+  放大复核并修复（报告 `work/scratch/qa_visual/report_01..16.md`）；机械扫描只作补充。
+
+规则：**每个被指出的缺陷，都要按“根本原因/外观特征”归类，全库/全书扫一遍；
+先回答“别处有没有”，再收尾。**
+
+## 2026-12-25 第二轮：图内英文/裁切/封面/表格 swarm 清理
+
+用户连续指出多本「问题多」的书，并明确要求 **swarm it（不要等他逐张截图）**。确认的共同根因：
+早期从原始 raster 自动转 CeTz 的图大量保留英文标签、字号按像素直译导致重叠/裁切、多面板图例
+和坐标轴互相压住；章节又有时仍引用旧 PNG 而是不是修好的 SVG；封面套用模板时标题/作者/装饰
+错位；表格从 OCR 文本直译导致多列挤压。
+
+- **图内本地化 + 版面**：15 个并行 subagent 扫约 40 本书。重点：
+  - `strandcorrosion`：全 9 章图本地化；修图 2.7/3.20/6.1/6.4/6.8/6.9/9.2/9.3/9.4 等；PNG 图用中文
+    覆盖或重绘；作者统一为 `王磊`；修正 ch04 图内容与图题错配、ch08/09 重复表。
+  - `isotopeseconomicgeology`：ch08/ch10/ch11/ch12/ch14 大批 auto-redraw 重写；图 8.2 按
+    Ohmoto 250 °C Δ34S/Δ13C–pH–fO2 相图重绘；保留 VSMOW/CHUR/LA-ICPMS 等。
+  - `internationalenergyeconomics`：172 个 CeTz 图批量中文化 + 版面修复；图 33.1 重绘中文散点；
+    封面改为 `globe` motif。
+  - `micropharmimmuno` / `marinepollution` / `metricalgebraicgeometry`：剩余英文与重叠清理；
+    marine 表 1.2/2.4–2.6 重排；Trott 曲线/渐屈线用精确 contour+曲率中心计算生成（非手描点）。
+  - `radiobiology`：ch7–12 大量图本地化/缩放；15 幅 PNG 原位中文覆盖 + 图 10.8 重绘；修 7.12
+    重复图题；封面作者改为 `萨拉·巴图特`。
+  - `goodresearchpractice`：全 f*.typ 中文化；修 f13_3 裁切、f13_7 圆半径单位、f14_2 字面 \n；
+    图 18.6 PDCA 重绘。
+  - 其余：`brainbodymodeling` 封面；`cellmolecular`/`multiphaseprocesses` 各 270/260 图；
+    `particleaccelerators`/`archaeologyiran` 全图 + 地图；`evidencesoftware`/`understandingacoustics`、
+    `heattransfer`/`foundationsneuroscience`/`uncertaintyengineering`、`creepmetallicmaterials`/
+    `advanceddataanalysis`/`actuariallearning`/`cryptobook`、`learninganalyticsmethods`/`raytracinggems2`/
+    `humangenome`、`nonlinearacoustics`/`animalbioacoustics`/`metaanalysis`/`epigenetics`、
+    `bioinspiredinformation`/`foundationsrobotics`/`climatechange`/`macro`、`plastonconcept`/
+    `percolationpython`/`cardiovascularphysiology`/`molecularbeams` 等。
+  - 章节引用映射：`animalbioacoustics` 24 处、`archaeologyiran` 20 处、`climatechange` 5 处等从
+    `.png/.jpg` 切到已本地化 `.svg`；`particleaccelerators` ch09 9.25–9.40 图题↔文件错配已重排。
+- **封面审计**：单独一路检查 25 个 `cover_b2`/模板封面，把 6 本旧模板封面升级为 b2cover；修
+  nanophotonicimaging 正弦波、`_b2coverkit.typ` orbit 杂弧；清 `sheepvet`/`uncertaintyengineering`/
+  `vetprevmed` 等英文作者残留；`brainbodymodeling`、`internationalenergyeconomics` 重设计。
+- **表格/列表根因**：`marinepollution` 表 1.2/2.4–2.6 改多行断页表（`tbll`），不再硬塞原 OCR
+  多列；`metaanalysis` 去掉章节 `#v(-2mm)` 和过紧 list spacing，修全篇列表叠行。
+- **Lean 4 逻辑验证**：书上 `fix`/`assume` 是 LoVelib 记法，不是 OCR；`logicalverification/ch04.typ`
+  的 `rw [←hxt]` 证明项本身有效，但中文说明把方向写反（应“把目标中的 t 重写为 x”），已改并实测
+  `lean` 4.24.0-rc1 通过；`rw [hxt] at hpx` 是等价写法。
+- 收尾：`build_all_parallel.py` 全 188 本重建 0 failures；`book_meta.py sync --all` 刷新 PDF 元数据与
+  `out/metadata`；GitHub 与 Hugging Face dataset 同步。
+
+规则（补充）：**修图同时检查 chapter 引用是否仍指向旧 PNG/JPG；图题↔文件名↔图内容必须抽查；
+能重画的线图用 CeTz + 中文，照片/显微照保留原栅格；封面与表格也按同一根因全库扫。**
+
+## 2026-12-25 第二轮补完：全 188 本图内文字/版面总扫
+
+- 第一轮 40 本后，对剩余约 145 本再分 15 组全库扫图源：把可编辑 `.typ` 图中的英文可见标签译为中文、修正重叠/裁切/图例与多面板排版；含 `emcompatibility` 251 图、`marinemammalacoustics` 175 图、`compgenomics` 163 图、`bayesiancognition` 112 图、`biostats` 161 图、`corporatefinance` 165 图等。
+- 针对用户新指出的 `micropharmimmuno` 图 2.68/2.86/2.88、`aioceanography` 图 21/22、`transhagiography` 引文 OCR/翻译腔单独修复并目检。
+- 最终 `build_all_parallel.py`：**DONE 188 books, 0 failures**；`book_meta.py sync --all` rc=0，PDF 元数据与 `out/metadata` 刷新。
+- 限制：仅栅格 PNG/JPG/扫描页内英文不可在 `.typ` 层修复；部分 300+ 图大书仍保留少量专名/缩写与极小字号。

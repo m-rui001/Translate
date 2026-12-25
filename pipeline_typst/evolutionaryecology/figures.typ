@@ -46,21 +46,21 @@
 })
 
 // ---------- 图 3.2：x^2 及其切线 ----------
-#let fig-3-2() = image("figures/fig_3_2.png", width: 58%)
+#let fig-3-2() = image("figures/fig_3_2.svg", width: 58%)
 
 // ---------- 图 3.3：花园面积 ----------
-#let fig-3-3() = image("figures/fig_3_3.png", width: 56%)
+#let fig-3-3() = image("figures/fig_3_3.svg", width: 56%)
 
 // ---------- 图 3.4：适应度与导数 ----------
-#let fig-3-4() = image("figures/fig_3_4.png", width: 56%)
+#let fig-3-4() = image("figures/fig_3_4.svg", width: 56%)
 
 // ---------- 图 3.5：两种递增形状 ----------
-#let fig-3-5() = image("figures/fig_3_5.png", width: 76%)
+#let fig-3-5() = image("figures/fig_3_5.svg", width: 76%)
 
 // ---------- 图 4.1–4.3 ----------
-#let fig-4-1() = image("figures/fig_4_1.png", width: 58%)
-#let fig-4-2() = image("figures/fig_4_2.png", width: 68%)
-#let fig-4-3() = image("figures/fig_4_3.png", width: 58%)
+#let fig-4-1() = image("figures/fig_4_1.svg", width: 58%)
+#let fig-4-2() = image("figures/fig_4_2.svg", width: 68%)
+#let fig-4-3() = image("figures/fig_4_3.svg", width: 58%)
 
 // ---------- 图 6.1：Smith–Fretwell 模型（CeTZ 重绘） ----------
 #let fig-6-1() = canvas(length: 1.2cm, {
@@ -82,13 +82,13 @@
 })
 
 // ---------- 图 6.2、6.3 ----------
-#let fig-6-2() = image("figures/fig_6_2.png", width: 78%)
-#let fig-6-3() = image("figures/fig_6_3.png", width: 62%)
+#let fig-6-2() = image("figures/fig_6_2.svg", width: 78%)
+#let fig-6-3() = image("figures/fig_6_3.svg", width: 62%)
 
 // ---------- 图 7.1–7.4 ----------
-#let fig-7-1() = image("figures/fig_7_1.png", width: 68%)
-#let fig-7-2() = image("figures/fig_7_2.png", width: 92%)
-#let fig-7-3() = image("figures/fig_7_3.png", width: 92%)
+#let fig-7-1() = image("figures/fig_7_1.svg", width: 68%)
+#let fig-7-2() = image("figures/fig_7_2.svg", width: 92%)
+#let fig-7-3() = image("figures/fig_7_3.svg", width: 92%)
 #let fig-7-4() = canvas(length: 1.2cm, {
   draw.line((0, 0), (7.2, 0), stroke: 0.9pt, mark: (end: "stealth", scale: 0.45))
   draw.line((0, 0), (0, 5.4), stroke: 0.9pt, mark: (end: "stealth", scale: 0.45))
@@ -109,12 +109,12 @@
 })
 
 // ---------- 图 8.1–8.7 ----------
-#let fig-8-1() = image("figures/fig_8_1.png", width: 82%)
-#let fig-8-2() = image("figures/fig_8_2.png", width: 82%)
-#let fig-8-3() = image("figures/fig_8_3.png", width: 58%)
+#let fig-8-1() = image("figures/fig_8_1.svg", width: 82%)
+#let fig-8-2() = image("figures/fig_8_2.svg", width: 82%)
+#let fig-8-3() = image("figures/fig_8_3.svg", width: 58%)
 #let fig-8-5() = image("figures/fig_8_5.png", width: 46%)
-#let fig-8-6() = image("figures/fig_8_6.png", width: 84%)
-#let fig-8-7() = image("figures/fig_8_7.png", width: 56%)
+#let fig-8-6() = image("figures/fig_8_6.svg", width: 84%)
+#let fig-8-7() = image("figures/fig_8_7.svg", width: 42%)
 
 // ---------- 图 8.4：成对相互作用（CeTZ 重绘，三个面板） ----------
 #let fig-8-4() = canvas(length: 1.2cm, {
@@ -204,26 +204,26 @@
   draw.line((X(0.56), 0.12), (X(0.66), 0.12), stroke: dashed-stroke)
   draw.content((X(0.69), 0.12), text(size: 7.8pt, fill: ink)[$R_X(y)$ 虚线], anchor: "west")
 })
-#let fig-9-3() = image("figures/fig_9_3.png", width: 56%)
+#let fig-9-3() = image("figures/fig_9_3.svg", width: 56%)
 
 // ---------- 图 10.1 ----------
-#let fig-10-1() = image("figures/fig_10_1.png", width: 84%)
+#let fig-10-1() = image("figures/fig_10_1.svg", width: 84%)
 
 // ---------- 图 11.1–11.3 ----------
-#let fig-11-1() = image("figures/fig_11_1.png", width: 64%)
-#let fig-11-2() = image("figures/fig_11_2.png", width: 52%)
-#let fig-11-3() = image("figures/fig_11_3.png", width: 58%)
+#let fig-11-1() = image("figures/fig_11_1.svg", width: 64%)
+#let fig-11-2() = image("figures/fig_11_2.svg", width: 52%)
+#let fig-11-3() = image("figures/fig_11_3.svg", width: 58%)
 
 // ---------- 图 13.1 ----------
-#let fig-13-1() = image("figures/fig_13_1.png", width: 62%)
+#let fig-13-1() = image("figures/fig_13_1.svg", width: 62%)
 
 // ---------- 图 14.1、14.2 ----------
-#let fig-14-1() = image("figures/fig_14_1.png", width: 56%)
-#let fig-14-2() = image("figures/fig_14_2.png", width: 66%)
+#let fig-14-1() = image("figures/fig_14_1.svg", width: 56%)
+#let fig-14-2() = image("figures/fig_14_2.svg", width: 66%)
 
 // ---------- 图 15.1 ----------
-#let fig-15-1() = image("figures/fig_15_1.png", width: 94%)
+#let fig-15-1() = image("figures/fig_15_1.svg", width: 94%)
 
 // ---------- 附录 D.1、E.1 ----------
-#let fig-D-1() = image("figures/fig_D_1.png", width: 82%)
-#let fig-E-1() = image("figures/fig_E_1.png", width: 54%)
+#let fig-D-1() = image("figures/fig_D_1.svg", width: 82%)
+#let fig-E-1() = image("figures/fig_E_1.svg", width: 45%)

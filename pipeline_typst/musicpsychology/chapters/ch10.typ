@@ -99,14 +99,14 @@ Papandopulo 的《第四钢琴练习曲》（Allegro Vivace）（1956），3/8 �
 进行多元回归分析以调查正式结构、钢琴家对乐曲的分割、技术困难与基本 PCs 对四个学习阶段练习量的影响（表 10.2）。
 
 #let t102 = tbl-block([表 10.2　四个学习阶段的多元回归分析结果], {
-  set text(size: 6.9pt)
+  set text(size: 7.4pt)
   set par(first-line-indent: 0pt, leading: 0.6em)
   let b(s) = text(weight: "bold", s)
   let pred = (
-    ("正式结构", none, none, none),
+    ("正式结构", none, none, none, none, none, none, none, none, none, none, none, none),
     ("　段落开始", ".33***", ".06", ".23**", ".38***", ".07", ".17*", ".28**", ".13*", ".11", ".33***", ".15", ".02"),
     ("　段落结束", ".03", ".07", ".40***", "−.02", "−.04", ".28***", ".08", ".04", ".13", "−.03", ".02", ".25**"),
-    ("钢琴家自身分割", none, none, none),
+    ("钢琴家自身分割", none, none, none, none, none, none, none, none, none, none, none, none),
     ("　段落开始", ".68***", ".23***", ".26***", ".49***", ".10", ".11", ".67***", ".18**", ".14", ".50***", ".17*", ".05"),
     ("　段落结束", "−.02", ".12", ".15*", "−.02", "−.01", ".12", "−.01", "−.04", ".03", "−.01", "−.02", ".19*"),
     ("技术困难", ".03", ".14*", ".08", ".05", ".10", ".03", ".01", "−.02", ".07", "−.02", ".19*", "−.08"),
@@ -117,7 +117,7 @@ Papandopulo 的《第四钢琴练习曲》（Allegro Vivace）（1956），3/8 �
     ("p", "< .001", "< .001", "< .001", "< .001", "< .01", "< .01", "< .001", "< .001", "ns", "< .001", "< .01", "< .05"),
   )
   table(
-    columns: (6.4em,) + (3.35em,) * 12,
+    columns: (9.2em,) + (3.9em,) * 12,
     stroke: (x, y) => (top: if y == 0 or y == 1 or y == 2 or y == 5 or y == 6 or y == 8 or y == 10 { 0.55pt + luma(90) } else if y == 18 { 0.8pt + luma(60) } else { none }, bottom: if y == 18 { 0.8pt + luma(60) } else { none }),
     align: (left, center, center, center, center, center, center, center, center, center, center, center, center),
     inset: (x: 2pt, y: 2.3pt),

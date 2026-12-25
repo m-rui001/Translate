@@ -86,9 +86,9 @@ XLE-Web#box[#footnote[https://clarino.uib.no/iness/xle-web]] 是 XLE 的一个�
 XLE 提供打包的 f-结构，而 XLE-Web 同时为 c-结构和 f-结构提供打包表征。打包表征把全部分析呈现在一个图中，并在选择点处放置索引。图 1 中间是一个打包的 c-结构，它有一个选择点，分裂成标记为 a1 和 a2 的子树。相应的选择也可以在图右侧所示的打包 f-结构中看到。尽管消歧后的 f-结构会在外层或 obj 内部二者之一带有附加语，但在打包 f-结构中两个功能都出现，并分别标记为 a1 和 a2。
 
 #figblock(1, [带辨别项以及打包 c-结构和 f-结构的分析：*He saw the girl with binoculars*], [
-  #grid(columns: (4.15cm, 8.25cm, 4.35cm), column-gutter: 0.14cm, align: top)[
+  #grid(columns: (4.15cm, 8.25cm, 4.35cm), column-gutter: 0.14cm, align: top,
     // 左：辨别项
-    #smallfig(size: 5.4pt)[
+    [#smallfig(size: 5.4pt)[
       #align(center)[#uih(size: 7.2pt)[辨别项]]
       #v(0.15em)
       已选解：2 / 2
@@ -116,9 +116,9 @@ XLE 提供打包的 f-结构，而 XLE-Web 同时为 c-结构和 f-结构提供�
         [12], [#ulink[girl || with binoculars]], [1], [compl (1)],
         [], [NPadj -> NPzero PP], [1], [compl (1)],
       )
-    ]
+    ]],
     // 中：打包 c-结构
-    #align(center)[
+    [#align(center)[
       #canvas(length: 1cm, {
         let L = ctlab
         let E = ctedge
@@ -180,9 +180,9 @@ XLE 提供打包的 f-结构，而 XLE-Web 同时为 c-结构和 f-结构提供�
       })
       #v(0.1em)
       #text(size: 6.6pt, fill: luma(80))[c-结构]
-    ]
+    ]],
     // 右：打包 f-结构
-    #align(center)[
+    [#align(center)[
       #canvas(length: 1cm, {
         let L = ctlab
         L(0.5, 0.25, "PRED", size: 5.6pt, fill: luma(15))
@@ -228,8 +228,8 @@ XLE 提供打包的 f-结构，而 XLE-Web 同时为 c-结构和 f-结构提供�
       })
       #v(0.1em)
       #text(size: 6.6pt, fill: luma(80))[f-结构（打包）]
-    ]
-  ]
+    ]],
+  )
 ])
 
 一个辨别项可以通过点击它来选择，或通过点击 compl（complement，补项）来排除。#box[#footnote[辨别项左侧的数字是锚点，当同一个词或短语在句子中出现多次时需要用到。在 c-结构辨别项中，锚点标识子串中第一个字符的位置。在 f-结构辨别项中，锚点标识投射出辨别项中 pred 值的那些词的第一个字符的位置。辨别项（或其补项）右侧的数字表示在选择该辨别项（或其补项）之后将剩余的解答数量。]] 点击某个辨别项或其补项后，它会被显示为粗体；再次点击这个粗体辨别项可以撤销选择，从而将其重置。由于图 1 中的句子只有两种分析，只要选择或排除任意一个辨别项，就可以选出预期分析。图 2 显示了点击第一个 f-结构辨别项、选择 *with binoculars* 为动词 *see* 的附加语这一分析后的效果，此时已完全消歧。尚未被选择、并且由于不再区分任何剩余分析而不再与消歧相关的辨别项不会显示。这对效率很重要，因为消歧器随后需要考虑的辨别项更少。

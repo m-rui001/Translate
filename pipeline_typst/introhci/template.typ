@@ -77,11 +77,7 @@
 // ===== 部分扉页 =====
 #let partpage(part, zh, en) = {
   pagebreak(weak: true)
-  v(4.4cm)
-  align(center)[
-    #text(font: ("Noto Sans SC", "Times New Roman"), size: 11.5pt, weight: "bold", fill: rgb("#8a6a35"), tracking: 0.12em)[#part]
-  ]
-  v(0.4cm)
+  v(5.0cm)
   align(center)[
     #heading(level: 1, outlined: true, bookmarked: true)[#part　#zh]
   ]

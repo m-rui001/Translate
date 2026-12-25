@@ -174,7 +174,7 @@
   // ---------------- 坐标轴标题 ----------------
   draw.content(
     P((fx0 + fx1) / 2, 449),
-    axis-text[particle mass fraction w [wt%]],
+    axis-text[particle mass fraction w [重量%]],
     anchor: "center",
   )
   draw.content(
@@ -255,16 +255,16 @@
   // 1) 绿色三角 + without SX
   draw.line(P(300, 57), P(292, 71), P(308, 71), close: true,
     fill: c-green, stroke: stroke(paint: c-green, thickness: 0.7pt))
-  draw.content(P(327, 65), legend-text[without SX], anchor: "west")
+  draw.content(P(327, 65), legend-text[不含SX], anchor: "west")
   // 2) 绿色实线 + 拟合公式
   draw.line(P(282, 89), P(319, 89), stroke: fit-stroke)
   draw.content(P(327, 89), legend-text[fit: d#sub[PE]=const./c#sub[p] (without SX)], anchor: "west")
   // 3) 绿色虚线 + 六方密堆积预测
   draw.line(P(282, 113), P(319, 113), stroke: pred-stroke)
-  draw.content(P(327, 113), legend-text[prediction hexagonal packing], anchor: "west")
+  draw.content(P(327, 113), legend-text[预测六方密堆积], anchor: "west")
   // 4) 蓝色圆点 + with SX
   draw.circle(P(300, 137), radius: 5.2 * u, fill: c-blue, stroke: none)
-  draw.content(P(327, 137), legend-text[with SX], anchor: "west")
+  draw.content(P(327, 137), legend-text[带 SX], anchor: "west")
   // 5) 蓝色实线 + 拟合公式
   draw.line(P(282, 162), P(319, 162), stroke: blue-stroke)
   draw.content(P(327, 162), legend-text[fit: d#sub[PE]=const./c#sub[p] (with SX)], anchor: "west")
@@ -273,12 +273,12 @@
   // 右侧：两幅 SEM 照片示意
   // =================================================================
   // 上：without SX（标题上部被原图边缘裁掉，此处保留同样效果）
-  draw.content(P(725, 0), sem-title[without SX], anchor: "center")
+  draw.content(P(725, 0), sem-title[不含SX], anchor: "center")
   sem-panel(623, 16, 827, 220, 15, 13, 7.0, 11, 0)
   scale-bar(749, 179, 827, 218, 788, 204)
 
   // 下：with SX（颗粒团聚、含明显空隙）
-  draw.content(P(725, 244), sem-title[with SX], anchor: "center")
+  draw.content(P(725, 244), sem-title[带 SX], anchor: "center")
   sem-panel(623, 263, 827, 467, 17.5, 15.5, 7.6, 29, 0.16)
   scale-bar(751, 428, 827, 466, 789, 452)
 })

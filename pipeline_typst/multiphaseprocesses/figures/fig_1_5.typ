@@ -31,7 +31,7 @@
 #let c-blue   = rgb("#0EAEE5") // 水相（蓝色）
 #let c-gray   = rgb("#939597") // 颗粒 / 壳层圆点
 #let c-ink    = rgb("#1A1A1A") // 文字与轮廓
-#let c-curve  = rgb("#808080") // 曲线线色（中灰）
+#let c-curve  = rgb("#6D6E70") // 曲线线色（中灰）
 
 // 常用线宽
 #let lw-thin   = 0.7pt   // 颗粒轮廓
@@ -185,25 +185,25 @@
 }
 
 // 钟形曲线 + 横坐标轴（接触角）
+// 说明：原图横轴即外框底边 y=465，不再另画一条 y=490 的轴线；刻度数字紧贴框底下方。
 #let curve-plot() = {
-  // 横轴：y=490，x 从 0°（x=52）到 180°（x=588）
-  draw.line(P(52, 490), P(588, 490), stroke: stroke(paint: c-ink, thickness: 1.4pt))
-  // 钟形曲线：以 x=322（90°）为对称轴，峰顶 y=120，向两侧按指数衰减到 y≈488
-  //   形状函数 drop(dx) = 368 * exp(-(|dx|/85)^1.15)，与逐点量取的曲线吻合
+  // 钟形曲线：以 x=322（90°）为对称轴，峰顶 y=122，渐近线 = 框底 y=465。
+  //   逐点量取后拟合：y = 122 + 350*(1-exp(-(dx/73.5)^1.248))，
+  //   两端自 x≈90 / x≈560 起贴近框底（与原图可见的两端一致），并夹紧到 y≤464。
   let pts = ()
   for i in range(0, 91) {
-    let x = 56 + (588 - 56) * i / 90
+    let x = 90 + (560 - 90) * i / 90
     let dx = calc.abs(x - 322)
-    let y = 120 + 368 * (1 - calc.exp(-calc.pow(dx / 85, 1.15)))
-    pts.push(P(x, y))
+    let y = 122 + 350 * (1 - calc.exp(-calc.pow(dx / 73.5, 1.248)))
+    pts.push(P(x, calc.min(y, 464)))
   }
   draw.line(..pts, stroke: stroke(paint: c-curve, thickness: 1.6pt))
-  // 刻度与标签：0、90、180，以及轴标题“接触角”
-  for (x, t) in ((52, "0"), (320, "90"), (588, "180")) {
-    draw.line(P(x, 490), P(x, 496), stroke: stroke(paint: c-ink, thickness: 1.2pt))
-    draw.content(P(x, 512), text(size: 12pt, fill: c-ink, t), anchor: "center")
+  // 刻度与标签：0、90、180（原图刻度数字位于 y≈481..497，紧贴框底）
+  for (x, t) in ((53, "0"), (318, "90"), (590, "180")) {
+    draw.content(P(x, 489), text(size: 13pt, fill: c-ink, t), anchor: "center")
   }
-  draw.content(P(322, 534), text(size: 12pt, fill: c-ink)[接触角], anchor: "center")
+  // 横轴标题“接触角”位于 90 刻度左侧（原图中心 x≈255, y≈525）
+  draw.content(P(255, 525), text(size: 12pt, fill: c-ink)[接触角], anchor: "center")
 }
 
 // ---------------------------------------------------------------------

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 民粹主义与反垄断：民粹政府对竞争法体系的影响
 // Maciej Bernatt 著，坟头草 译
 #import "template.typ": *

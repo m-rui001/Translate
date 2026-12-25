@@ -44,7 +44,7 @@ SVM 的数学最初是为分类二元输出而发展的,因此这种应用更流
 
 的 $bold(X)$ 点将位于超平面的另一侧。这意味着我们可以将超平面视为一种将 $p$ 维空间分成两半的机制。只需计算(9.2)左端的符号,就可以确定一个点位于超平面的哪一侧(James et al. 2013)。图 9.2 显示了二维空间中的超平面。
 
-#figx("figures/ch09_9_Fig2.png", "9.2", [显示超平面 $1 + 2 X_1 + 3 X_2 = 0$。蓝色区域是满足 $1 + 2 X_1 + 3 X_2 > 0$ 的点集,红色区域是满足 $1 + 2 X_1 + 3 X_2 < 0$ 的点集(James et al. 2013)], width: 12.06cm)
+#figx("figures/ch09_9_Fig2.svg", "9.2", [显示超平面 $1 + 2 X_1 + 3 X_2 = 0$。蓝色区域是满足 $1 + 2 X_1 + 3 X_2 > 0$ 的点集,红色区域是满足 $1 + 2 X_1 + 3 X_2 < 0$ 的点集(James et al. 2013)], width: 12.06cm)
 
 == 9.3　最大间隔分类器
 
@@ -248,7 +248,8 @@ Wolfe 对偶的最后版本可以通过在对偶版本中替换 $x = y = alpha$ 
 
 利用等式约束,我们可以消去一个变量,例如 $alpha_3$,并将目标函数简化为
 
-#eqn(none)[$ underbrace("maximize" med, bold(alpha)) L (bold(alpha)) = - 1 / 2 (1.25 alpha_1^2 + 1.5 alpha_1 alpha_2 + 2.5 alpha_1 (alpha_1 + alpha_2) + 1.25 alpha_2^2 + 1.5 alpha_2 (alpha_1 + alpha_2) + 1.25 (alpha_1 + alpha_2)^2) + 2 alpha_1 + 2 alpha_2 $]
+#eqn(none)[$ underbrace("maximize" med, bold(alpha)) L (bold(alpha)) = - 1 / 2 (1.25 alpha_1^2 + 1.5 alpha_1 alpha_2 + 2.5 alpha_1 (alpha_1 + alpha_2) + 1.25 alpha_2^2 + 1.5 alpha_2 (alpha_1 + alpha_2) + 1.25 (alpha_1 + alpha_2)^2) \
+  + 2 alpha_1 + 2 alpha_2 $]
 
 #eqn(none)[$ underbrace("maximize" med, bold(alpha)) L (bold(alpha)) = - 1 / 2 (5 alpha_1^2 + 8 alpha_1 alpha_2 + 4 alpha_2^2) + 2 alpha_1 + 2 alpha_2 $]
 
@@ -260,7 +261,9 @@ Wolfe 对偶的最后版本可以通过在对偶版本中替换 $x = y = alpha$ 
 
 接下来我们计算截距 $beta_0 = 1 / N_S sum_(i in S) (y_i - sum_(j in S) alpha_j y_j (bold(x)_i dot bold(x)_j))$,但首先计算
 
-#eqn(none)[$ bold(y)^(*) - bold(X)^(*) bold(X)^(* upright(bold(T))) bold(Z)^(*) = mat(delim: "[", - 1;  1) - mat(delim: "[", - 0.5, 1;  - 0.5, - 1) mat(delim: "[", - 0.5, - 0.5;  1, - 1) mat(delim: "[", - 0.5;  0.5) = mat(delim: "[", - 1;  1) - mat(delim: "[", 1.25, - 0.75;  - 0.75, 1.25) mat(delim: "[", - 0.5;  0.5) = mat(delim: "[", - 1;  1) - mat(delim: "[", - 1;  1) = mat(delim: "[", 0;  0) $]
+#eqn(none)[$ bold(y)^(*) - bold(X)^(*) bold(X)^(* upright(bold(T))) bold(Z)^(*) = mat(delim: "[", - 1;  1) - mat(delim: "[", - 0.5, 1;  - 0.5, - 1) mat(delim: "[", - 0.5, - 0.5;  1, - 1) mat(delim: "[", - 0.5;  0.5) \
+  = mat(delim: "[", - 1;  1) - mat(delim: "[", 1.25, - 0.75;  - 0.75, 1.25) mat(delim: "[", - 0.5;  0.5) \
+  = mat(delim: "[", - 1;  1) - mat(delim: "[", - 1;  1) = mat(delim: "[", 0;  0) $]
 
 $bold(y)^(*)$ 等于 $bold(y)$ 但去掉那些 Lagrange 乘子 $(alpha_i)$ 等于零的行。$bold(X)^(*)$ 等于 $bold(X)$ 但去掉那些 $alpha_i$ 等于零的行,$bold(Z)^(*)$ 等于 $bold(Z)$ 但去掉那些 $alpha_i$ 等于零的行。$N_S = 2$,因为只有一个 $alpha_i$ 等于零,这就是观测 1。因此,$beta_0$ 为
 
@@ -730,7 +733,7 @@ n=dim(Data.Final)[1]
 
 支持向量回归(SVR)受用于二元响应变量的支持向量机算法启发。该算法的主要思想是只使用绝对值小于某个常数(称为 ε-敏感度)的残差,即对数据拟合宽度为 ε 的管道,如图 9.10 所示。
 
-#figx("figures/ch09_9_Fig10.png", "9.10", [ε-不敏感回归带。蓝色实线表示估计的回归曲线 $f(bold(x))$], width: 15.03cm)
+#figx("figures/ch09_9_Fig10.svg", "9.10", [ε-不敏感回归带。蓝色实线表示估计的回归曲线 $f(bold(x))$], width: 15.03cm)
 
 与二元分类类似,定义两组点:落在管道内的点,它们与预测函数的距离为 ε 且因此不受惩罚;以及落在管道外的点,它们根据与预测函数的距离受到惩罚,其方式类似于 SVM 在分类中使用的惩罚。由于支持向量回归(SVR)背后的思想与 SVM 非常相似,即寻找一个在核诱导特征空间中拟合良好的超平面,利用原始特征获得良好的泛化性能。因此,本书不详细介绍 SVR 理论,感兴趣的读者可参阅以下文献:Burges(1998); Awad and Khanna(2015)。此外,对于预测连续结局,SVR 的性能是否优于任何类型的回归机器尚无共识。因此,下面我们说明 e1071 库中 SVR 的实现。
 

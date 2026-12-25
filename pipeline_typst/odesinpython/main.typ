@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《用 Python 求解常微分方程》中文译本 —— 主文件
 //  原作者：Joakim Sundnes（Springer, 2024, CC BY 4.0）

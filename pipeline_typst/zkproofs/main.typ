@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 // 证明、论证与零知识 —— 中文 Typst 书稿主文件
 // Justin Thaler, Proofs, Arguments, and Zero-Knowledge (2023 draft)

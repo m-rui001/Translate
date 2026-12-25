@@ -12,7 +12,7 @@
 // 画布：原图 1057 : 649，宽 22 cm
 #let u = 22 / 1057
 #set page(width: 22cm, height: 649 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "SimSun"), size: 10pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -58,14 +58,14 @@
 
 // 阀门（竖放）：两个对顶三角 + 手轮
 #let valve-v(cx, cy, col: white) = {
-  draw.line(P(cx - 13, cy - 9), P(cx + 13, cy - 9), P(cx, cy), close: true, fill: col, stroke: thin)
-  draw.line(P(cx - 13, cy + 9), P(cx + 13, cy + 9), P(cx, cy), close: true, fill: col, stroke: thin)
+  draw.line(P(cx - 11, cy - 15), P(cx + 11, cy - 15), P(cx, cy), close: true, fill: col, stroke: thin)
+  draw.line(P(cx - 11, cy + 15), P(cx + 11, cy + 15), P(cx, cy), close: true, fill: col, stroke: thin)
 }
 
 // 阀门（横放）
 #let valve-h(cx, cy, col: white) = {
-  draw.line(P(cx - 13, cy - 9), P(cx - 13, cy + 9), P(cx, cy), close: true, fill: col, stroke: thin)
-  draw.line(P(cx + 13, cy - 9), P(cx + 13, cy + 9), P(cx, cy), close: true, fill: col, stroke: thin)
+  draw.line(P(cx - 16, cy - 11), P(cx - 16, cy + 11), P(cx, cy), close: true, fill: col, stroke: thin)
+  draw.line(P(cx + 16, cy - 11), P(cx + 16, cy + 11), P(cx, cy), close: true, fill: col, stroke: thin)
 }
 
 // 分图编号
@@ -150,21 +150,21 @@
   // 真空泵：圆 + 倒三角 + 左上排气箭头
   draw.circle(P(383, 172), radius: 29 * u, fill: white, stroke: ln)
   draw.line(P(363, 148), P(403, 148), P(383, 196), close: true, fill: white, stroke: thin)
-  T(401, 134, sz: 12pt)[真空]
-  T(402, 164, sz: 12pt)[泵]
+  T(422, 134, sz: 12pt)[真空]
+  T(424, 158, sz: 12pt)[泵]
   draw.line(P(383, 143), P(383, 119), P(340, 119), stroke: thin)
   draw.line(P(346, 111), P(334, 119), P(346, 127), stroke: thin)
 
-  // V1 三通阀：中心圆 + 上/下/右三个三角
-  draw.line(P(383, 201), P(383, 224), stroke: thin)
-  draw.line(P(368, 224), P(398, 224), P(383, 241), close: true, fill: white, stroke: thin)
-  draw.line(P(368, 262), P(398, 262), P(383, 241), close: true, fill: white, stroke: thin)
-  draw.line(P(400, 226), P(400, 256), P(383, 241), close: true, fill: white, stroke: thin)
-  draw.circle(P(383, 241), radius: 11 * u, fill: white, stroke: thin)
+  // V1 三通阀：中心小圆 + 上/下/右三个三角 + 下方上指箭头
+  draw.line(P(383, 201), P(383, 227), stroke: thin)
+  draw.line(P(373, 228), P(393, 228), P(383, 240), close: true, fill: white, stroke: thin)
+  draw.line(P(373, 258), P(393, 258), P(383, 247), close: true, fill: white, stroke: thin)
+  draw.line(P(400, 233), P(400, 252), P(388, 243), close: true, fill: white, stroke: thin)
+  draw.circle(P(383, 243), radius: 8 * u, fill: white, stroke: thin)
   T(356, 242, sz: 12pt)[V1]
-  // 下方进入 V1 的箭头
-  draw.line(P(376, 272), P(383, 260), P(390, 272), stroke: thin)
-  draw.line(P(383, 262), P(383, 296), P(329, 296), stroke: thin)
+  // 下方：惰性气体由下向上进入（箭头尖指向阀底）
+  draw.line(P(375, 271), P(383, 260), P(391, 271), stroke: thin)
+  draw.line(P(383, 271), P(383, 296), P(329, 296), stroke: thin)
   T(365, 316, sz: 12pt)[惰性气体]
   T(346, 339, sz: 12pt)[供应]
 
@@ -176,10 +176,12 @@
   valve-h(468, 207)
   draw.line(P(484, 207), P(519, 207), stroke: thin)
   draw.line(P(415, 277), P(452, 277), stroke: thin)
-  // V3 三通阀（横放 + 中心圆 + 下三角）
-  valve-h(468, 277)
-  draw.circle(P(468, 277), radius: 9 * u, fill: white, stroke: thin)
-  draw.line(P(456, 286), P(480, 286), P(468, 301), close: true, fill: white, stroke: thin)
+  // V3 三通阀（横向双三角 + 中心小圆 + 下三角 + 接球罐竖管）
+  draw.line(P(452, 265), P(452, 287), P(462, 276), close: true, fill: white, stroke: thin)
+  draw.line(P(484, 265), P(484, 287), P(474, 276), close: true, fill: white, stroke: thin)
+  draw.circle(P(468, 276), radius: 7 * u, fill: white, stroke: thin)
+  draw.line(P(459, 294), P(478, 294), P(468, 283), close: true, fill: white, stroke: thin)
+  draw.line(P(468, 294), P(470, 324), stroke: thin)
   draw.line(P(484, 277), P(519, 277), stroke: thin)
   // 反应气体入口（箭头在管线上指向左）
   draw.line(P(519, 243), P(604, 243), stroke: thin)
@@ -190,18 +192,17 @@
   T(465, 255, sz: 12pt)[V3]
 
   // bomb 球罐
-  draw.line(P(470, 410), P(470, 326), stroke: none)
-  box(449, 326, 492, 410, fill: white, st: ln, rad: 11)
-  draw.content(P(470, 368), rotate(-90deg, reflow: true, text(size: 10pt, fill: c-ink)[bomb]), anchor: "center")
+    box(453, 324, 488, 410, fill: white, st: ln, rad: 9)
+  draw.content(P(470, 368), rotate(-90deg, reflow: true, text(size: 10pt, fill: c-ink)[反应弹]), anchor: "center")
 
-  // V4 与基体材料瓶
-  draw.line(P(492, 321), P(508, 321), stroke: thin)
-  valve-h(523, 321)
-  draw.line(P(538, 321), P(575, 321), P(575, 330), P(584, 330), stroke: thin)
+  // V4 与基体材料瓶（管线自球罐顶部右侧引出）
+  draw.line(P(487, 328), P(507, 328), stroke: thin)
+  valve-h(523, 328)
+  draw.line(P(539, 328), P(575, 328), P(575, 330), P(584, 330), stroke: thin)
   draw.rect(P(584, 328), P(590, 341), fill: white, stroke: ln)
   draw.rect(P(579, 341), P(591, 371), radius: 4 * u, fill: white, stroke: ln)
-  T(525, 303, sz: 12pt)[V4]
-  T(564, 389, sz: 10pt)[基体材料]
+  T(525, 310, sz: 12pt)[V4]
+  T(548, 389, sz: 10pt)[基体材料]
 
   // V5
   draw.line(P(470, 410), P(470, 435), stroke: thin)

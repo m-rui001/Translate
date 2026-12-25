@@ -16,7 +16,7 @@
 // 画布：原图 524×434，宽 13 cm（缩放回原图宽时正文约 9–11 pt，清晰可读）
 #let u = 13 / 524
 #set page(width: 13cm, height: 434 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 4.85pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -33,9 +33,9 @@
 #let line-stroke = stroke(paint: c-line, thickness: lw)
 
 // 文字样式
-#let title-text(body) = text(weight: "bold", size: 21pt, fill: c-ink, font: ("Arial", "Noto Sans SC"), body)
-#let body-text(body)  = text(size: 15pt, fill: c-ink, body)
-#let label-text(body) = text(size: 14pt, fill: c-ink, body)
+#let title-text(body) = text(weight: "bold", size: 10.18pt, fill: c-ink, font: ("Arial", "Noto Sans SC"), body)
+#let body-text(body)  = text(size: 7.27pt, fill: c-ink, body)
+#let label-text(body) = text(size: 6.78pt, fill: c-ink, body)
 
 // ---------------------------------------------------------------------
 // 几何常量（原图像素）
@@ -169,19 +169,18 @@
   }
 
   // --- 5. 三个研究领域名称（位于立柱中部的留白区）---
-  // 左侧：高级 / 阶段 / 系统（逐行居中于 x≈42）
-  text-lines(42, (241, 265, 291), ("center", "center", "center"), 14pt, (
-    [高级], [阶段], [系统],
-  ))
-  // 中间：……的催化作用 / 生物基 / 原材料（居中于柱轴 x≈253）
-  text-lines(252, (241, 265, 291), ("center", "center", "center"), 14pt, (
-    [……的催化作用], [生物基], [原材料],
-  ))
-  // 右侧：高效过 / 过程 / 发育（前两行偏右居中于 x≈430，末行居中于 x≈404）
-  text-lines(430, (241, 265), ("center", "center"), 14pt, (
-    [高效过], [过程],
-  ))
-  draw.content(P(404, 291), label-text[发育], anchor: "center")
+  // 左侧：高级 / 阶段 / 系统（原图三行并非同一轴线：阶段右移，逐行按原图中心 x 定位）
+  draw.content(P(36, 243), label-text[高级], anchor: "center")
+  draw.content(P(55, 268), label-text[阶段], anchor: "center")
+  draw.content(P(44, 292), label-text[系统], anchor: "center")
+  // 中间：……的催化作用 / 生物基 / 原材料（原图后两行明显偏左，逐行按原图中心 x 定位）
+  draw.content(P(258, 243), label-text[……的催化作用], anchor: "center")
+  draw.content(P(233, 268), label-text[生物基], anchor: "center")
+  draw.content(P(213, 292), label-text[原材料], anchor: "center")
+  // 右侧：高效过 / 过程 / 发育（原图逐行中心 x≈429 / 422 / 396）
+  draw.content(P(429, 243), label-text[高效过], anchor: "center")
+  draw.content(P(422, 268), label-text[过程], anchor: "center")
+  draw.content(P(396, 292), label-text[发育], anchor: "center")
 
   // --- 6. 基座：化学物理基础与工艺系统技术（圆角矩形 + 左对齐两行文字）---
   round-rect(base-x0, base-y0, base-x1, base-y1, base-r)

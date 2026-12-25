@@ -27,7 +27,7 @@ RFB 的主要优势在于其独特的架构，可实现功率与能量的解耦�
 对活性材料的合理设计应能调控氧化还原电位、溶解度、化学与电化学稳定性、反应动力学、重量比容量，甚至跨膜渗透速率。为此，选择活性位点的官能团、引入极性基团以及确定分子量和活性位点数目均可用于调节性能。理想的电解质尚未出现，只能接受折中方案。AORFB 中最重要的实例要么基于醌类，要么基于紫精类负极电解液（表 11.1）。
 
 #tabcap("11.1")[各种 AORFB 参数的比较]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 8.4pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(
@@ -110,7 +110,7 @@ Li、Na、K、Mg 和 Al-MABs 的电池电压高于 2 V，因此需要使用非�
 表 11.2 中列出的所有 MABs 都具有很高的理论比能量密度，约为当今锂离子电池的 2 至 10 倍。在非水系 MABs 中，Li–O₂电池的数值最高，理论上可高达 3.5 kW kg⁻¹。在水系 MABs 中，Zn–O₂最具前景，可达 1.1 kW kg⁻¹。
 
 #tabcap("11.2")[不同 MABs 的电池反应、金属及放电产物密度、标称电池电压、理论比容量、理论比能量和能量密度。能量密度值分别依据金属密度（第一个值）和放电产物密度（第二个值）计算]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 7.6pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(

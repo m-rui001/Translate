@@ -59,7 +59,7 @@ s-LCA 方法的类型（类型 I 或类型 II）强烈影响所收集数据的�
 为综述该主题的具体文献，已在主要科学文献检索平台（如 Scopus、Web of Science）上以“社会生命周期评价”或“SLCA”以及“电池”为关键词进行了检索。共找到 8 篇文献（表 17.1），大多发表于 2019 年以来。其中仅 3 篇专门且仅聚焦社会影响评估 \[20–22\]，其余论文均开展多维评估，考虑更多可持续性维度，因而结合了更多方法，部分研究采用多准则决策（MCDM）方法 \[23–26\]。在所综述的研究中，3 篇专门分析电池生产的可持续性 \[21, 23, 24\]，3 篇聚焦纯电动汽车（BEV）的生产 \[20, 25, 26\]，2 篇致力于采矿阶段评估 \[22, 27\]。事实上，所综述论文普遍认为，重大风险源于原材料开采 \[21, 22, 27\]。
 
 #tabcap("17.1")[电池社会生命周期评价综述]
-#block(width: 100%, breakable: true, above: 0.15em, below: 0.35em)[
+#block(width: 100%, breakable: false, above: 0.15em, below: 0.35em)[
   #set text(size: 7.2pt)
   #set par(first-line-indent: 0em, justify: false, leading: 0.56em, spacing: 0.4em)
 #table(

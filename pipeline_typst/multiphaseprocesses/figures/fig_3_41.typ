@@ -31,7 +31,7 @@
     draw.translate(P(x, y))
     draw.scale(s)
     draw.rotate(rot)
-    smiles-cetz(smiles, origin: (0, 0), color: false, font-size: fs, bond-stroke: 0.3pt, ..extra)
+    smiles-cetz(smiles, origin: (0, 0), color: false, font-size: fs, bond-stroke: 0.8pt, ..extra)
   })
 }
 
@@ -45,7 +45,7 @@
 #let c-edge  = rgb("#939598") // 色块轮廓灰
 #let c-ink   = rgb("#231F20") // 分子骨架与文字
 
-#let edge-st = stroke(paint: c-edge, thickness: 1.5pt)
+#let edge-st = stroke(paint: c-edge, thickness: 1.0pt)
 #let chem-st = stroke(paint: c-ink, thickness: 1.3pt)
 
 // 半圆形凸耳（实心圆 + 只画外凸一侧的圆弧轮廓）
@@ -98,26 +98,22 @@
   // -------------------------------------------------------------------
   // 一、顶部三段的名称
   // -------------------------------------------------------------------
-  draw.content(P(40, 21), anchor: "west", text(fill: c-ink, size: 10.5pt)[Isomerization])
-  draw.content(P(367, 21), anchor: "west", text(fill: c-ink, size: 10.5pt)[Hydroformylation])
-  draw.content(P(711, 21), anchor: "west", text(fill: c-ink, size: 10.5pt)[Reductive Amination])
+  draw.content(P(40, 21), anchor: "west", text(fill: c-ink, size: 10.5pt)[异构化])
+  draw.content(P(367, 21), anchor: "west", text(fill: c-ink, size: 10.5pt)[加氢甲酰化])
+  draw.content(P(711, 21), anchor: "west", text(fill: c-ink, size: 10.5pt)[还原胺化])
 
   // -------------------------------------------------------------------
   // 二、主反应条带（四个咬合的圆角色块，y=42~141）
   // -------------------------------------------------------------------
-  // 蓝色色块（最右段，先画以便绿色凸耳覆盖其左缘）
-  draw.rect(P(540, 42), P(1044, 141), radius: 6 * u, fill: c-blue, stroke: edge-st)
-  // 红色色块（最左段）
-  draw.rect(P(13, 42), P(185, 141), radius: 6 * u, fill: c-red, stroke: edge-st)
-  // 灰色色块
-  draw.rect(P(192, 42), P(336, 141), radius: 6 * u, fill: c-gray, stroke: edge-st)
-  // 灰色色块左端的凸耳（伸入红块）
-  lobe(191, 92, 26, "left", c-gray)
-  // 绿色色块
-  draw.rect(P(339, 42), P(534, 141), radius: 6 * u, fill: c-green, stroke: edge-st)
-  // 绿色色块左端凸耳（伸入灰块）与右端凸耳（伸入蓝块）
-  lobe(332, 92, 26, "left", c-green)
-  lobe(541, 92, 26, "right", c-green)
+  // 四个直角矩形色块（原图为带灰色描边的拼图式色块，非圆角）
+  draw.rect(P(535, 42), P(1042, 141), fill: c-blue, stroke: edge-st)
+  draw.rect(P(189, 42), P(333, 141), fill: c-gray, stroke: edge-st)
+  draw.rect(P(15, 42), P(184, 141), fill: c-red, stroke: edge-st)
+  draw.rect(P(338, 42), P(531, 141), fill: c-green, stroke: edge-st)
+  // 拼图凸耳：红块向右凸入灰块、绿块向左凸入灰块、绿块向右凸入蓝块
+  lobe(189, 92, 28, "right", c-red)
+  lobe(334, 92, 28, "left", c-green)
+  lobe(536, 92, 28, "right", c-green)
 
   // -------------------------------------------------------------------
   // 三、各段内的分子骨架式与反应条件
@@ -137,12 +133,12 @@
   draw.content(P(110, 118), anchor: "center", text(fill: c-ink, size: 10.5pt)[m])
   // 催化剂 [Rh] 与双向平衡箭头
   draw.content(P(178, 82), anchor: "center", text(fill: c-ink, size: 10.5pt)[[Rh]])
-  arrow-h(98, 154, 207, 1, size: 9)
-  arrow-h(104, 207, 150, -1, size: 9)
+  arrow-h(96, 154, 208, 1, size: 9)
+  arrow-h(102, 208, 150, -1, size: 9)
 
   // ===== 3.2 灰色段：端烯中间体 1-癸烯 CH2=CH-(CH2)7-CH3 =====
   // SMILES = C=CCCCCCCCC（10 个碳）
-  mol("C=CCCCCCCCC", 266, 94, s: 0.24, fs: 6.5pt)
+  mol("C=CCCCCCCCC", 266, 94, s: 0.21, fs: 6.5pt)
   // 重复单元括号 (…)_7 叠放在链中段
   paren(268, 79, 109, 4.5, "left")
   paren(285, 79, 109, 4.5, "right")
@@ -242,12 +238,12 @@
     P(293, 177.5), P(524, 177.5), P(532, 172), P(532, 150),
     stroke: br,
   )
-  draw.content(P(287, 214), anchor: "center", text(fill: c-ink, size: 12pt)[Isomerizing Hydroformylation])
+  draw.content(P(287, 214), anchor: "center", text(fill: c-ink, size: 12pt)[异构化加氢甲酰化])
   // 第二层：三段总反应 → “Hydroaminomethylation”（x=187~1044）
   draw.line(
     P(187, 213), P(187, 258), P(193, 263.5), P(599, 263.5), P(617.5, 282),
     P(636, 263.5), P(1038, 263.5), P(1044, 258), P(1044, 235),
     stroke: br,
   )
-  draw.content(P(627, 294), anchor: "center", text(fill: c-ink, size: 12pt)[Hydroaminomethylation])
+  draw.content(P(627, 294), anchor: "center", text(fill: c-ink, size: 12pt)[加氢氨基甲基化])
 })

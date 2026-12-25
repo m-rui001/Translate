@@ -13,7 +13,7 @@
 #let H = 545
 #let u = 17 / W
 #set page(width: 17cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 12pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 8.19pt, lang: "zh", region: "cn")
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -76,23 +76,23 @@
     if long and i > 0 and i < 100 {
       draw.content(
         P(312, yy + 2),
-        rotate(90deg, text(size: 5pt, fill: rgb("#3E4142"))[#str(i)]),
+        rotate(90deg, text(size: 3.41pt, fill: rgb("#3E4142"))[#str(i)]),
         anchor: "center",
       )
     }
   }
-  draw.content(P(312, 470), rotate(90deg, text(size: 5pt, fill: rgb("#3E4142"))[cm]), anchor: "center")
+  draw.content(P(312, 470), rotate(90deg, text(size: 3.41pt, fill: rgb("#3E4142"))[cm]), anchor: "center")
 
   // ---------- 左上角条件文本框 ----------
   draw.rect(P(24, 30), P(250, 240), fill: white, stroke: none, radius: 8 * u)
-  let L(y, body) = draw.content(P(36, y), text(size: 14pt, fill: c-ink, body), anchor: "west")
+  let L(y, body) = draw.content(P(36, y), text(size: 9.55pt, fill: c-ink, body), anchor: "west")
   L(50, [water/1-dodecene])
   L(76, [Marlipal24/70])
   L(101, [PADA])
   L(132, [α = 0.5])
   L(158, [γ = 0.075])
   L(184, [T = 85 °C])
-  L(212, [T#sub[sep] = 240 min.])
+  L(212, [T#sub[分离] = 240 min.])
 
   // ---------- 右侧括弧与相标签 ----------
   let brx = 512
@@ -115,8 +115,8 @@
     draw.line(P(brx, y), P(brx + 9, y), stroke: stroke(paint: c-ink, thickness: 1.2pt))
   }
   // 四相名称
-  draw.content(P(545, 190), text(size: 13pt)[org. phase], anchor: "west")
-  draw.content(P(545, 310), text(size: 13pt)[bic. phase], anchor: "west")
-  draw.content(P(545, 388), text(size: 13pt)[high viscous layer], anchor: "west")
-  draw.content(P(545, 427), text(size: 13pt)[aq. phase], anchor: "west")
+  draw.content(P(545, 190), text(size: 8.87pt)[有机相], anchor: "west")
+  draw.content(P(545, 310), text(size: 8.87pt)[双连续相], anchor: "west")
+  draw.content(P(545, 388), text(size: 8.87pt)[高粘度层], anchor: "west")
+  draw.content(P(545, 427), text(size: 8.87pt)[水相], anchor: "west")
 })

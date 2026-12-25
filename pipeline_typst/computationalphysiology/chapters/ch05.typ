@@ -115,9 +115,9 @@ GA 优化使用 MATLAB 的全局优化工具箱进行 [12, 13]。图 5.1 概述�
 
 所有在群体中变化的参数的详细汇总见表 5.1，包括通过 GA 优化的 9 个参数，以及标准差取自独立数据源的另外 13 个参数。最终群体通过对数正态变异生成，使用优化后的参数标准差以及 $"Frac"_"high"$（由 GA 确定），如第 5.2.4 节所述。图 5.3 给出了所有结果指标的实验分布与模拟指标分布的比较。
 
-#figimg("5.2", [敏感性分析。上图显示 2 倍参数缩放的结果，下图显示 0.5 倍参数缩放的结果。], "figures/ch5_fig5_2.png", width: 58%)
+#figimg("5.2", [敏感性分析。上图显示 2 倍参数缩放的结果，下图显示 0.5 倍参数缩放的结果。], "figures/ch5_fig5_2.svg", width: 58%)
 
-#figimg("5.3", [实验与模拟群体分布的结果指标概率密度直方图 [蓝色：实验分布（$n = 180$）；红色：优化后的模拟分布（$n = 750$）；紫色：重叠部分]。], "figures/ch5_fig5_3.png", width: 92%)
+#figimg("5.3", [实验与模拟群体分布的结果指标概率密度直方图 [蓝色：实验分布（$n = 180$）；红色：优化后的模拟分布（$n = 750$）；紫色：重叠部分]。], "figures/ch5_fig5_3.svg", width: 92%)
 
 #tab("5.1", [为创建最终群体而在模型中变化的参数及其相应均值（$mu$）与标准差（$sigma$）；由 GA 优化的参数以粗体显示。], table(
   columns: (auto, auto, auto, auto),
@@ -161,12 +161,12 @@ GA 优化使用 MATLAB 的全局优化工具箱进行 [12, 13]。图 5.1 概述�
     columns: (1fr, 1fr),
     column-gutter: 10pt,
     row-gutter: 6pt,
-    panel("figures/ch5_fig5_4_1.png", sub: [(a) $t = 50.00$ s 后均质胰岛中的膜电位。]),
-    panel("figures/ch5_fig5_4_2.png", sub: [(b) $t = 50.00$ s 后异质胰岛中的膜电位。]),
-    panel("figures/ch5_fig5_4_3.png", sub: [(c) $t = 50.16$ s 后均质胰岛中的膜电位。]),
-    panel("figures/ch5_fig5_4_4.png", sub: [(d) $t = 50.16$ s 后异质胰岛中的膜电位。]),
-    panel("figures/ch5_fig5_4_5.png", sub: [(e) $t = 50.18$ s 后均质胰岛中的膜电位。]),
-    panel("figures/ch5_fig5_4_6.png", sub: [(f) $t = 50.18$ s 后异质胰岛中的膜电位。]),
+    panel("figures/ch5_fig5_4_1.svg", sub: [(a) $t = 50.00$ s 后均质胰岛中的膜电位。]),
+    panel("figures/ch5_fig5_4_2.svg", sub: [(b) $t = 50.00$ s 后异质胰岛中的膜电位。]),
+    panel("figures/ch5_fig5_4_3.svg", sub: [(c) $t = 50.16$ s 后均质胰岛中的膜电位。]),
+    panel("figures/ch5_fig5_4_4.svg", sub: [(d) $t = 50.16$ s 后异质胰岛中的膜电位。]),
+    panel("figures/ch5_fig5_4_5.svg", sub: [(e) $t = 50.18$ s 后均质胰岛中的膜电位。]),
+    panel("figures/ch5_fig5_4_6.svg", sub: [(f) $t = 50.18$ s 后异质胰岛中的膜电位。]),
   )
 })
 
@@ -175,12 +175,12 @@ GA 优化使用 MATLAB 的全局优化工具箱进行 [12, 13]。图 5.1 概述�
     columns: (1fr, 1fr),
     column-gutter: 10pt,
     row-gutter: 6pt,
-    panel("figures/ch5_fig5_5_a.png", sub: [(a) 均质胰岛网络中一个 β 细胞的膜电位时间过程。]),
-    panel("figures/ch5_fig5_5_b.png", sub: [(b) 异质胰岛网络中六个相邻 β 细胞的膜电位时间过程。]),
+    panel("figures/ch5_fig5_5_a.svg", sub: [(a) 均质胰岛网络中一个 β 细胞的膜电位时间过程。]),
+    panel("figures/ch5_fig5_5_b.svg", sub: [(b) 异质胰岛网络中六个相邻 β 细胞的膜电位时间过程。]),
   )
   v(0.35em)
   align(center, box(width: 55%)[
-    #panel("figures/ch5_fig5_5_c.png", sub: [(c) 胰岛网络细胞间接触的子集，显示细胞 141 的相邻细胞。])
+    #panel("figures/ch5_fig5_5_c.svg", sub: [(c) 胰岛网络细胞间接触的子集，显示细胞 141 的相邻细胞。])
   ])
 })
 

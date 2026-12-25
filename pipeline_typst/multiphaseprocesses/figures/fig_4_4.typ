@@ -14,7 +14,7 @@
 #let H = 538
 #let u = 14 / W
 #set page(width: 14cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 14pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.69pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -30,11 +30,11 @@
 #let axis-stroke = stroke(paint: c-ink, thickness: 1.1pt)
 #let grid-stroke = stroke(paint: c-grid, thickness: 0.9pt)
 #let mark-stroke = stroke(paint: c-ink, thickness: 0.9pt)
-#let tick-text(body) = text(size: 15.3pt, fill: c-ink, body)
-#let axis-title(body) = text(size: 14.9pt, fill: c-ink, weight: "bold", body)
-#let legend-text(body) = text(size: 15.8pt, fill: c-ink, body)
-#let legend-head(body) = text(size: 11.5pt, fill: c-ink, body)
-#let legend-sub(body) = text(size: 8.6pt, fill: c-ink, body)
+#let tick-text(body) = text(size: 7.31pt, fill: c-ink, body)
+#let axis-title(body) = text(size: 7.12pt, fill: c-ink, weight: "bold", body)
+#let legend-text(body) = text(size: 7.55pt, fill: c-ink, body)
+#let legend-head(body) = text(size: 5.49pt, fill: c-ink, body)
+#let legend-sub(body) = text(size: 4.11pt, fill: c-ink, body)
 
 // ---------------------------------------------------------------------
 // 坐标换算：绘图区（原图像素）
@@ -93,7 +93,7 @@
   let x0 = 419
   let x1 = 540
   draw.line(P(x0, y), P(x1, y), stroke: stroke(paint: col, thickness: 1.5pt))
-  if kind == "diamond" { diamond-mk(445, y, col, r: 7.6) } else { circle-mk(512.5, y, col, r: 7.4) }
+  if kind == "菱形" { diamond-mk(445, y, col, r: 7.6) } else { circle-mk(512.5, y, col, r: 7.4) }
 }
 
 // ---------------------------------------------------------------------
@@ -131,8 +131,8 @@
     draw.content(P(96, Y(k * 20)), anchor: "east", tick-text(str(k * 20)))
   }
   // 轴标题（粗体；纵轴标题竖排）
-  draw.content(P(383, 508), anchor: "center", axis-title("Stirring frequency n [rpm]"))
-  draw.content(P(27, 234), anchor: "center", rot-text(axis-title("Specific transfer area a [m⁻¹]"), -90deg))
+  draw.content(P(383, 508), anchor: "center", axis-title("搅拌频率 n [rpm]"))
+  draw.content(P(27, 234), anchor: "center", rot-text(axis-title("比转移面积 a [m⁻1]"), -90deg))
 
   // ---- 图例：圆角框 + 表格线 + 文字与符号 ----
   draw.rect(P(416, 139.5), P(647, 424), radius: 11 * u, fill: white,
@@ -143,24 +143,24 @@
   draw.line(P(546.5, 314.5), P(546.5, 422), stroke: stroke(paint: c-ink, thickness: 0.9pt))
 
   // 体系列表（左对齐 x=433）
-  draw.content(P(433, 166), anchor: "west", legend-text("1-dodecene"))
-  draw.content(P(433, 200), anchor: "west", legend-text("decane"))
+  draw.content(P(433, 166), anchor: "west", legend-text("1-十二烯"))
+  draw.content(P(433, 200), anchor: "west", legend-text("癸烷"))
   draw.content(P(433, 232), anchor: "west", legend-text("DMF"))
-  draw.content(P(433, 268), anchor: "west", legend-text("syngas"))
+  draw.content(P(433, 268), anchor: "west", legend-text("合成气"))
   draw.content(P(434, 298), anchor: "west", legend-text("p = 19 bar"))
 
   // 表头：a_react | a_abs | T（下标用较小字号）
   draw.content(P(422, 336), anchor: "west",
-    legend-head([a#sub("react")]))
+    legend-head([a#sub("反应")]))
   draw.content(P(490, 336), anchor: "west",
-    legend-head([a#sub("abs")]))
-  draw.content(P(593, 332), anchor: "center", text(size: 12.5pt, fill: c-ink, "T"))
+    legend-head([a#sub("吸光度")]))
+  draw.content(P(593, 332), anchor: "center", text(size: 5.97pt, fill: c-ink, "T"))
 
   // 两行温度符号
-  legend-sym(368.5, c-blue, "diamond")
-  legend-sym(368.5, c-blue, "circle")
+  legend-sym(368.5, c-blue, "菱形")
+  legend-sym(368.5, c-blue, "圆圈")
   draw.content(P(597, 365), anchor: "center", legend-text("95 °C"))
-  legend-sym(404.5, c-red, "diamond")
-  legend-sym(404.5, c-red, "circle")
+  legend-sym(404.5, c-red, "菱形")
+  legend-sym(404.5, c-red, "圆圈")
   draw.content(P(590, 404), anchor: "center", legend-text("105 °C"))
 })

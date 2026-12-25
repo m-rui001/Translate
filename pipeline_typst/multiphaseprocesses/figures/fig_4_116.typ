@@ -50,17 +50,17 @@
   draw.rect(P(307, yconv(15)), P(353, 310), fill: rgb("#6E6E6E"), stroke: stroke(paint: ink, thickness: lw(1.4)))
   draw.rect(P(316, ysel(57)), P(345, 310), fill: rgb("#BBBBBB"), stroke: stroke(paint: ink, thickness: lw(1.4)))
   // 横轴标签
-  draw.content(P(172, 334), text(size: 11pt, weight: "bold")[run 1], anchor: "center")
-  draw.content(P(330, 334), text(size: 11pt, weight: "bold")[run 2], anchor: "center")
+  draw.content(P(172, 334), text(size: 11pt, weight: "bold")[运行1], anchor: "center")
+  draw.content(P(330, 334), text(size: 11pt, weight: "bold")[运行 2], anchor: "center")
   // 轴标题
-  rot-y(40, 188, text(size: 11pt)[Conversion [wt%]])
+  rot-y(40, 188, text(size: 11pt)[Conversion [重量%]])
   rot-y(464, 188, text(size: 10pt)[Selectivity for aldehydes [%]])
   // 图例框
   draw.rect(P(101, 72), P(322, 111), radius: 5 * u, fill: white, stroke: stroke(paint: ink, thickness: lw(1.8)))
   draw.rect(P(108, 79), P(127, 91), fill: rgb("#6E6E6E"), stroke: stroke(paint: ink, thickness: lw(1.2)))
-  draw.content(P(132, 85), text(size: 9pt)[conversion], anchor: "west")
+  draw.content(P(132, 85), text(size: 9pt)[转化率], anchor: "west")
   draw.rect(P(108, 94), P(127, 106), fill: rgb("#BBBBBB"), stroke: stroke(paint: ink, thickness: lw(1.2)))
-  draw.content(P(132, 100), text(size: 8.5pt)[selectivity for aldehydes], anchor: "west")
+  draw.content(P(132, 100), text(size: 8.5pt)[对醛的选择性], anchor: "west")
 
   // ================= (b) 粒径散点 =================
   tag(516, 26, "b")
@@ -86,10 +86,10 @@
   rot-y(516, 190, text(size: 10.5pt)[Sauter mean diameter [µm]])
   // 横轴四组文字标签（多行）
   let xlabs = (
-    (601, ("before", "run 1")),
-    (685, ("after", "run 1 /", "before", "filtration")),
-    (763, ("after", "filtration")),
-    (848, ("after", "run 2")),
+    (601, ("前", "运行1")),
+    (685, ("后", "运行1 /", "前", "过滤")),
+    (763, ("后", "过滤")),
+    (848, ("后", "运行 2")),
   )
   for (x, lines) in xlabs {
     for (i, line) in lines.enumerate() {

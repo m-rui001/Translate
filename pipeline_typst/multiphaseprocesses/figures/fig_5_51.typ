@@ -68,11 +68,11 @@
   // 右上馏出液箭头
   draw.line(P(top-x0, 58), P(top-x1 - 10, 58), stroke: stroke(paint: c-gray, thickness: 1.4pt))
   draw.line(P(top-x1 - 10, 50), P(top-x1, 58), P(top-x1 - 10, 66), stroke: stroke(paint: c-gray, thickness: 1.4pt))
-  draw.content(P((top-x0 + top-x1) / 2 - 4, 33), text(size: 11pt)[#text(style: "italic")[x]#sub("A")#super(text(size: 8pt)[Dist])], anchor: "center")
+  draw.content(P((top-x0 + top-x1) / 2 - 4, 33), text(size: 11pt)[#text(style: "italic")[x]#sub("A")#super(text(size: 8pt)[馏出物])], anchor: "center")
   // 右下釜液箭头
   draw.line(P(bot-x0, 381), P(bot-x1 - 10, 381), stroke: stroke(paint: c-gray, thickness: 1.4pt))
   draw.line(P(bot-x1 - 10, 373), P(bot-x1, 381), P(bot-x1 - 10, 389), stroke: stroke(paint: c-gray, thickness: 1.4pt))
-  draw.content(P((bot-x0 + bot-x1) / 2 - 2, 356), text(size: 11pt)[#text(style: "italic")[x]#sub("A")#super(text(size: 8pt)[Bot])], anchor: "center")
+  draw.content(P((bot-x0 + bot-x1) / 2 - 2, 356), text(size: 11pt)[#text(style: "italic")[x]#sub("A")#super(text(size: 8pt)[底])], anchor: "center")
 }
 
 // =====================================================================

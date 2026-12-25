@@ -186,11 +186,11 @@
     #set par(first-line-indent: 0pt)
     #text(size: 19pt, fill: accent, it)
   ]
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.6em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13pt, fill: accent2, it)
   ]
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.45em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.2pt, fill: accent2, it)
   ]

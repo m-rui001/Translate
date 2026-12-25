@@ -11,7 +11,7 @@
 
 #codeblock("library(sf)\nlibrary(rnaturalearth)\nw <- ne_countries(scale = \"medium\", returnclass = \"sf\")\nsuppressWarnings(st_crs(w) <- st_crs('OGC:CRS84'))\nlayout(matrix(1:2, 1, 2), c(2,1))\npar(mar = rep(0, 4))\nplot(st_geometry(w))\n\n# sphere:\nold <- options(s2_oriented = TRUE) # don't change orientation from here on\ncountries <- s2::s2_data_countries() |> st_as_sfc()\nglobe <- st_as_sfc(\"POLYGON FULL\", crs = st_crs(countries))\noceans <- st_difference(globe, st_union(countries))\nvisible <- st_buffer(st_as_sfc(\"POINT(-30 -10)\", crs = st_crs(countries)), 9800000) # visible half\nvisible_ocean <- st_intersection(visible, oceans)\nvisible_countries <- st_intersection(visible, countries)\nst_transform(visible_ocean, \"+proj=ortho +lat_0=-10 +lon_0=-30\") |>\n    plot(col = 'lightblue')\nst_transform(visible_countries, \"+proj=ortho +lat_0=-10 +lon_0=-30\") |>\n    plot(col = NA, add = TRUE)\noptions(old)", size: 7.0pt)
 
-#figr("8.1", [地球国界；左：把经度/纬度线性映射到 $x$ 和 $y$（等距圆柱/普拉特卡雷投影）；右：从无穷远处看到的样子（正射投影）], "figures/fig_8_1.png", width: 96%)
+#figr("8.1", [地球国界；左：把经度/纬度线性映射到 $x$ 和 $y$（等距圆柱/普拉特卡雷投影）；右：从无穷远处看到的样子（正射投影）], "figures/fig_8_1.svg", width: 96%)
 
 图 8.1 的左图通过以下方式获得：
 
@@ -35,7 +35,7 @@
 
 #codeblock("par(mfrow = c(1, 2), mar = c(2.2, 2.2, 0.3, 0.5))\nplot(DE, axes = TRUE)\nplot(DE.eqc, axes = TRUE)", size: 7.3pt)
 
-#figr("8.2", [等矩形投影中的德国：坐标轴单位为度（左），以及等距圆柱投影中单位为米（右）], "figures/fig_8_2.png", width: 83%)
+#figr("8.2", [等矩形投影中的德国：坐标轴单位为度（左），以及等距圆柱投影中单位为米（右）], "figures/fig_8_2.svg", width: 83%)
 
 === 8.1.1　什么样的投影适合我的数据？
 
@@ -91,7 +91,7 @@
 
 #codeblock("library(sf)\nnc <- read_sf(system.file(\"gpkg/nc.gpkg\", package = \"sf\"))\nplot(nc[\"BIR74\"], reset = FALSE, key.pos = 4)\nplot(st_buffer(nc[1,1], units::set_units(10, km)), col = 'NA', \n     border = 'red', lwd = 2, add = TRUE)", size: 7.3pt)
 
-#figr("8.3", [用图例标注基础图], "figures/fig_8_3.png", width: 90%)
+#figr("8.3", [用图例标注基础图], "figures/fig_8_3.svg", width: 90%)
 
 如图 8.3 所示。当显示#emph[单个] stars 图层时，可以用同样方式标注 `stars` 图。对具有多个立方体切片的 `stars` 分面图进行标注，可以添加一个“hook”函数，它会在每个显示的切片上调用，如
 
@@ -145,7 +145,7 @@ Claus Wilke 的一条推文线程对此作了说明。
 
 #codeblock("library(tmap)\n# \n# Attaching package: 'tmap'\n# The following object is masked from 'package:datasets':\n# \n#     rivers\nsystem.file(\"gpkg/nc.gpkg\", package = \"sf\") |>\n    read_sf() |>\n    st_transform('EPSG:32119') -> nc.32119\ntm_shape(nc.32119) + tm_polygons(c(\"SID74\", \"SID79\"), title=\"SIDS\") + \n    tm_layout(legend.outside=TRUE, panel.labels=c(\"1974-78\", \"1979-84\")) + \n    tm_facets(free.scales=FALSE)\n# \n# ── tmap v3 code detected ───────────────────────────────────────────\n# [v3->v4] `tm_polygons()`: migrate the argument(s) related to the\n# legend of the visual variable `fill` namely 'title' to 'fill.legend\n# = tm_legend(<HERE>)'\n# tm_facets(): the argument free.scales is deprecated. Specify this via the layer functions (e.g. fill.free in tm_polygons)", size: 6.8pt)
 
-#figr("8.6", [#strong[tmap]：使用带有两个属性名的 `tm_polygons()`], "figures/fig_8_6.png", width: 83%)
+#figr("8.6", [#strong[tmap]：使用带有两个属性名的 `tm_polygons()`], "figures/fig_8_6.svg", width: 83%)
 
 也可以从由 `pivot_longer` 得到的长表形式使用 `+ tm_polygons("SID") + tm_facets(by = "name")`。
 
@@ -153,7 +153,7 @@ Claus Wilke 的一条推文线程对此作了说明。
 
 #codeblock("tm_shape(r) + tm_raster()", size: 7.3pt)
 
-#figr("8.7", [使用 tmap 的简单栅格图], "figures/fig_8_7.png", width: 83%)
+#figr("8.7", [使用 tmap 的简单栅格图], "figures/fig_8_7.svg", width: 83%)
 
 如图 8.7 所示。#strong[tmap] 使用的更多示例在第 14—16 章给出。
 

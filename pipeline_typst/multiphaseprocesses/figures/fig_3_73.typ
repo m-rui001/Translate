@@ -4,7 +4,7 @@
 // 原图：pipeline_typst/multiphaseprocesses/figures/fig_3_73.png（1046×479 px）
 // 内容：左侧为实验点（20 °C 灰菱形、90 °C 蓝菱形，带误差棒）与 8 条
 //       文献关联式曲线（不同线型/灰度）；右侧圆角框为图例，标题
-//       "water, p = 30 bar"，表头 "Exp." 与 "Correlations (T = 90 °C)"。
+//       "水，p = 30 bar"，表头 "实验" 与 "关联式（T = 90 °C）"。
 // 坐标：沿用原图像素坐标（左上原点，y 向下），P(x, y) 换算到画布 cm。
 // =====================================================================
 #import "@preview/cetz:0.5.0": canvas, draw
@@ -142,14 +142,14 @@
   draw.rect(P(lx0, ly0), P(lx1, ly1), radius: 13 * u, fill: c-bg,
     stroke: (paint: c-ink, thickness: 1.6pt))
   // 标题行：water, p = 30 bar
-  draw.content(P(553, 95), anchor: "west", text(size: 10.5pt, fill: c-ink)[water, p = 30 bar])
+  draw.content(P(553, 95), anchor: "west", text(size: 10.5pt, fill: c-ink)[水，p = 30 bar])
   // 分隔横线（标题下、表头下）与列分隔竖线
   draw.line(P(lx0, 130), P(lx1, 130), stroke: (paint: rgb("#9A9C9E"), thickness: 1.0pt))
   draw.line(P(lx0, 167), P(lx1, 167), stroke: (paint: rgb("#9A9C9E"), thickness: 1.0pt))
   draw.line(P(653, 130), P(653, ly1), stroke: (paint: rgb("#9A9C9E"), thickness: 1.0pt))
   // 表头
-  draw.content(P(592, 148), anchor: "center", text(size: 10.5pt, fill: c-ink)[Exp.])
-  draw.content(P(863, 148), anchor: "center", text(size: 10.5pt, fill: c-ink)[Correlations (T = 90 °C)])
+  draw.content(P(592, 148), anchor: "center", text(size: 10.5pt, fill: c-ink)[实验])
+  draw.content(P(863, 148), anchor: "center", text(size: 10.5pt, fill: c-ink)[关联式（T = 90 °C）])
 
   // 左侧 Exp. 列：两个菱形图例
   let diamond(cx, cy, col) = {
@@ -164,14 +164,14 @@
 
   // 右侧 Correlations 列：8 行（线型示例 + 文献名）
   let legend-rows = (
-    (190, 0, [van't Riet, 1979 (water + ions)]),
-    (216, 1, [Smith et al., 1977 (non-coalescing)]),
-    (242, 2, [Linek et al., 1991]),
-    (268, 3, [Bakker et al., 1994]),
-    (294, 4, [Smith, 1977 (coalescing)]),
-    (320, 5, [Van't Riet et al., 1979 (water)]),
-    (346, 6, [Joshi and Sharma, 1977]),
-    (372, 7, [Gagnon et al., 1998]),
+    (190, 0, [van't Riet，1979年（水 + 离子）]),
+    (216, 1, [Smith 等人，1977年（非聚并）]),
+    (242, 2, [Linek 等人，1991年]),
+    (268, 3, [Bakker 等人，1994 年]),
+    (294, 4, [Smith，1977年（聚并）]),
+    (320, 5, [Van't Riet 等人，1979 年（水）]),
+    (346, 6, [Joshi和Sharma，1977年]),
+    (372, 7, [Gagnon 等人，1998年]),
   )
   for row in legend-rows {
     let (yc, si, lab) = row

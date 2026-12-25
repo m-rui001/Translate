@@ -1,0 +1,8 @@
+// tab_11_3  ZGOUBI 输入/输出清单（双栏等宽文本矢量重排）
+#set page(width: 15.00cm, height: 9.06cm, margin: 0.08cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 6.03pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#grid(columns: (0.3100fr, 0.6900fr), column-gutter: 0.12cm,
+  raw(block: true, "! EMMA2Cells+CAV.inc.\n'MARKER'    #S_2cells-withCAV\n'INCLUDE'\n1\n2*./EMMACell.inc[#S_cell:#E_cell]\n'CAVITE'\n7\n0.00    1.51750e9\n68e3    0.\n\"MARKER'   #CAV\n'MARKER'    #E_2cells-withCAV\n\"END'"),
+  raw(block: true, "MARKER                                           EMMARing21CAVITE_S                                     tion purposes.\n! EMMA ring with 21 CAVITEs. serpentine acceleration/deceleration.\n'MCOBJET\"\n51.71103865921708                                                      ! 15MeV.\n3\n300\n3 3 3 3 2 2\n-0.55038013e-2 41.86602e-3  0.0  0.0  0.0  0.677214420       ! 1o. Mev kinetic.\n1.627.235199                      !CorrelationtomomentumQe-6llyviaDxand\n-1.318 0.233834  Qe-6                   ! Dx' is weak, ignored in this MCoBJET.\n-5.    3.        2E-4  -.4  .40001                 ! Generate a thin s-dp disk.\n123456 234567 345678\n\"PARTICUL'\nPOSITRON\n\n! This CAVITE with zero v\"CAVITE's to intilize particles' phase\n7\n0.0  1.51730e9\n0.\n\n'FAISTORE'\n!Particle coordzgoubi.faie, are logged in zgoubi.fai.\n\n\n\"INCLUDE'\n\n21 *./EMMA2Cells+CAV.inc[#S_2cells-withCAV:#E_2cells-withCAV]\n\n'REBELOTE\n16 0.2 99                                                ! 16 additional turns.\n\"MARKER'  EMMARing21CAVITE_E                       ! Just for edition purposes.\n\"END'"),
+)

@@ -28,7 +28,7 @@
 #eqn("A.1.2", $ dot(hat(bold(x)))(t) = bold(A) dot hat(bold(x))(t) + bold(b) dot u_"lim"(t) + bold(l) dot (y(t) - bold(c)^T dot hat(bold(x))(t)) quad "其中" quad bold(l) = mat(l_1, dots, l_(N+1))^T. $)
 再次注意控制器输出为 $u(t)$，而观测器接收 $u_"lim"(t)$，即任意用户自定义控制信号限制块的输出。由带宽参数化得到的控制器与观测器增益 $bold(k)^T$ 与 $bold(l)$ 见表 A.1.1；观测器矩阵 $bold(A)$ 与向量 $bold(b)$、$bold(c)^T$ 见表 A.1.2。
 
-#fig("A.1.1", [连续时间状态空间 ADRC，带外部用户自定义控制信号限幅器], image("../figures/figA1.1.png", width: 82%))
+#fig("A.1.1", [连续时间状态空间 ADRC，带外部用户自定义控制信号限幅器], image("../figures/figA1.1.svg", width: 82%))
 
 #tab("A.1.1", [连续时间 ADRC 状态空间形式：由带宽参数化得到的控制器与观测器增益。整定参数为 $omega_"CL"$（期望闭环带宽）与 $k_"ESO"$（相对闭环动态的观测器带宽因子）], atbl(([阶次], [控制器增益], [观测器增益]), (
   ([一阶], [$k_1 = omega_"CL"$], [$l_1 = 2 k_"ESO" omega_"CL"$ #linebreak() $l_2 = k_"ESO"^2 omega_"CL"^2$]),
@@ -46,7 +46,7 @@
 连续时间 ADRC 的传递函数形式可用两个传递函数给出，如图 A.2.1 所示：反馈控制器 $C_"FB"(s)$（带超前/滞后环节的积分器）与不可实现的预滤波器 $C_"PF"^"NR"(s)$，得到如下控制律：
 #eqn("A.2.1", $ u(s) = C_"FB"(s) dot (C_"PF"^"NR"(s) dot r(s) - y(s)). $)
 
-#fig("A.2.1", [连续时间 ADRC 传递函数形式的控制回路，由反馈控制器 $C_"FB"(s)$ 与不可实现预滤波器 $C_"PF"^"NR"(s)$ 组成], image("../figures/figA2.1.png", width: 80%))
+#fig("A.2.1", [连续时间 ADRC 传递函数形式的控制回路，由反馈控制器 $C_"FB"(s)$ 与不可实现预滤波器 $C_"PF"^"NR"(s)$ 组成], image("../figures/figA2.1.svg", width: 80%))
 
 对一阶与二阶 ADRC，这些传递函数见表 A.2.1。相应系数在表 A.2.2 与 A.2.3 中同时以带宽参数化整定参数和控制器/观测器增益给出，便于从任意控制器/观测器整定的状态空间形式转换。
 
@@ -80,7 +80,7 @@
 连续时间 ADRC 的可实现传递函数形式可用三个传递函数，得到如下控制律，如图 A.3.1 所示：
 #eqn("A.3.1", $ u(s) = C_"FB"(s) dot [C_"PF"(s) dot r(s) - y(s)] + C_"FF"(s) dot r(s). $)
 
-#fig("A.3.1", [连续时间 ADRC 可实现传递函数形式，由反馈控制器 $C_"FB"(s)$、预滤波器 $C_"PF"(s)$ 与前馈 $C_"FF"(s)$ 组成], image("../figures/figA3.1.png", width: 82%))
+#fig("A.3.1", [连续时间 ADRC 可实现传递函数形式，由反馈控制器 $C_"FB"(s)$、预滤波器 $C_"PF"(s)$ 与前馈 $C_"FF"(s)$ 组成], image("../figures/figA3.1.svg", width: 82%))
 
 与附录 A.2 的不可实现形式相比，增加了具有高通滤波器特性的新前馈块 $C_"FF"(s)$，使预滤波器 $C_"PF"(s)$ 可实现。对一阶与二阶 ADRC，这些传递函数见表 A.3.1。注意相应系数与不可实现形式相同，即表 A.2.2 与 A.2.3 的值同样适用。
 
@@ -97,13 +97,13 @@
 #eqn("A.4.1", $ u(t) = 1/b_0 dot mat(bold(k)^T, 1) dot hat(bold(x))(t), $)
 #eqn("A.4.2", $ dot(hat(bold(x)))(t) = bold(A) dot hat(bold(x))(t) - bold(b) dot u_"lim"(t) + bold(l) dot (e(t) - bold(c)^T dot hat(bold(x))(t)). $)
 
-#fig("A.4.1", [连续时间基于误差 ADRC，带外部控制信号限幅], image("../figures/figA4.1.png", width: 76%))
+#fig("A.4.1", [连续时间基于误差 ADRC，带外部控制信号限幅], image("../figures/figA4.1.svg", width: 76%))
 
 #h3[A.4.2 传递函数形式]
 （A.4.3）中基于误差 ADRC 的传递函数形式只包含反馈控制器，见图 A.4.2；它与附录 A.2 中基于输出 ADRC 的 $C_"FB"(s)$ 相同。对一阶与二阶情形，传递函数可相应取表 A.2.1，系数取表 A.2.2 与 A.2.3。因此，去掉预滤波器（以及可实现情形中的前馈）传递函数即可把基于输出 ADRC 转为基于误差 ADRC。
 #eqn("A.4.3", $ u(s) = C_"FB"(s) dot e(s). $)
 
-#fig("A.4.2", [连续时间基于误差 ADRC 传递函数形式], image("../figures/figA4.2.png", width: 66%))
+#fig("A.4.2", [连续时间基于误差 ADRC 传递函数形式], image("../figures/figA4.2.svg", width: 66%))
 
 #h2[A.5 离散时间 ADRC，状态空间形式]
 离散时间状态空间 ADRC 如图 A.5.1 所示，由零阶保持离散化及优选采用的所谓当前观测器方法得到。控制律为
@@ -192,7 +192,7 @@ ADRC 的一个重要优点是：把 $u_"lim"(k)$ 而非 $u(k)$ 用作观测器�
 ), width-col: (auto, 1fr, 1fr), size: 8.2pt))
 其中 $dagger$ 的矩阵 $bold(A)_"ESO"$ 与向量 $bold(b)_"ESO"$、$bold(k)^T$、$bold(l)$ 见表 A.5.1 与 A.5.2。
 
-#fig("A.7.2", [基于图 A.7.1 双反馈传递函数形式的一阶与二阶离散时间 ADRC 最小占用形式。由表 A.7.1 可见 $C_("FB" y)(z)$ 与 $C_("FB" u)(z)$ 共享相同分母。因此这里所示的转置直接 II 型实现利用叠加，使乘法与存储变量数最少。系数见表 A.7.2 与 A.7.3], image("../figures/fig8.9.png", width: 92%))
+#fig("A.7.2", [基于图 A.7.1 双反馈传递函数形式的一阶与二阶离散时间 ADRC 最小占用形式。由表 A.7.1 可见 $C_("FB" y)(z)$ 与 $C_("FB" u)(z)$ 共享相同分母。因此这里所示的转置直接 II 型实现利用叠加，使乘法与存储变量数最少。系数见表 A.7.2 与 A.7.3], image("../figures/fig8.9.svg", width: 92%))
 
 #tab("A.7.2", [离散时间 ADRC 双反馈传递函数形式：一阶情形的系数。“一般项”指已有离散时间状态空间控制器/观测器整定，见附录 A.5。带宽参数化使用 $z_"CL" = e^(-omega_"CL" T_s)$（闭环）与 $z_"ESO" = e^(-k_"ESO" omega_"CL" T_s)$（观测器）处的离散时间极点配置，基于整定参数 $omega_"CL"$ 与 $k_"ESO"$。公共参数为 $T_s$ 与 $b_0$], atbl(([系数], [一般项], [带宽参数化]), (
   ([$alpha_1$], [$l_1 + T_s l_2 - 2$], [$-2 z_"ESO"$]),
@@ -240,4 +240,4 @@ $C_("FB" y)(z)$ 与 $C_("FB" u)(z)$ 详见表 A.7.1，一阶与二阶系数见�
 
 #fig("A.8.3", [离散时间基于误差 ADRC 双反馈传递函数形式], fig-8-12())
 
-#fig("A.8.4", [基于图 A.8.3 形式的一阶与二阶离散时间基于误差 ADRC 最小占用形式。系数见表 A.7.2 与 A.7.3], image("../figures/fig8.13.png", width: 92%))
+#fig("A.8.4", [基于图 A.8.3 形式的一阶与二阶离散时间基于误差 ADRC 最小占用形式。系数见表 A.7.2 与 A.7.3], image("../figures/fig8.13.svg", width: 92%))

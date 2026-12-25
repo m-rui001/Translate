@@ -53,19 +53,19 @@
     ]
   }
   // 二级标题：节（如 3.1）
-  show heading.where(level: 2): it => block(above: 1.3em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.3em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
     #text(size: 14.2pt, fill: c-main-d, it.body)
     #v(0.2em)
     #line(length: 100%, stroke: 0.6pt + c-line)
   ]
   // 三级标题：小节
-  show heading.where(level: 3): it => block(above: 1.05em, below: 0.42em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.05em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.6em)
     #text(size: 12.1pt, fill: c-main, it.body)
   ]
   // 四级标题：更小节
-  show heading.where(level: 4): it => block(above: 0.9em, below: 0.32em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.9em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 11pt, fill: c-accent, it.body)
   ]
@@ -165,7 +165,7 @@
   #set text(size: 9.7pt)
   #body
 ]
-#let boxheading(body) = block(above: 0.1em, below: 0.55em, width: 100%)[
+#let boxheading(body) = block(above: 0.1em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
   #text(size: 13pt, weight: "bold", fill: c-main-d, body)
   #v(0.18em)
@@ -213,8 +213,8 @@
   #set text(size: 8.0pt)
   #text(weight: "bold", fill: c-main-d)[图 #num：]#body
 ]
-#let refitem(n, body) = block(width: 100%, above: 0.22em, below: 0.22em, breakable: false)[
-  #set par(first-line-indent: 0pt, justify: false, leading: 0.69em)
+#let refitem(n, body) = block(width: 100%, above: 1.0em, below: 0.9em, breakable: false)[
+  #set par(first-line-indent: 0pt, justify: false, leading: 0.82em)
   #set text(size: 8.2pt)
   #grid(columns: (1.9em, 1fr), column-gutter: 0.35em, align: (right + top, left + top),
     text(fill: c-main-d)[#n.],

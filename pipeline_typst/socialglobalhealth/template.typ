@@ -32,11 +32,8 @@
       }
     },
     footer: context {
-      let p = counter(page).get().first()
-      if p > 1 {
-        set text(size: 8.2pt, fill: luma(110), font: ("Times New Roman", "Noto Sans SC"))
-        align(center, counter(page).display())
-      }
+      set text(size: 8.2pt, fill: luma(110), font: ("Times New Roman", "Noto Sans SC"))
+      align(center, counter(page).display())
     },
   )
   set text(font: ("Times New Roman", "Noto Serif SC"), size: 10.4pt,
@@ -71,14 +68,14 @@
     ]
   }
   // 三级标题：节
-  show heading.where(level: 3): it => block(above: 1.35em, below: 0.5em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.35em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.62em)
     #text(size: 12.8pt, weight: "bold", fill: c-main, it.body)
     #v(0.12em)
     #line(length: 100%, stroke: 0.55pt + c-line)
   ]
   // 四级标题：小节
-  show heading.where(level: 4): it => block(above: 1.0em, below: 0.35em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.66em)
     #text(size: 11.2pt, weight: "bold", fill: c-accent, it.body)
   ]
@@ -299,7 +296,7 @@
 ]
 
 // 书名页（附内容简介）
-#let title-page() = page(numbering: none)[
+#let title-page() = page(numbering: none, header: none, footer: none)[
   #set par(first-line-indent: 0pt, justify: false)
   #v(1.6cm)
   #align(center)[
@@ -336,7 +333,7 @@
 ]
 
 // 版权页
-#let copyright-page() = page(numbering: none)[
+#let copyright-page() = page(numbering: none, header: none, footer: none)[
   #set par(first-line-indent: 0pt, justify: true, leading: 0.8em)
   #v(10.2cm)
   #block(width: 80%)[
@@ -349,7 +346,7 @@
 ]
 
 // 献词页
-#let dedication-page() = page(numbering: none)[
+#let dedication-page() = page(numbering: none, header: none, footer: none)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.9em)
   #v(6.5cm)
   #align(center)[

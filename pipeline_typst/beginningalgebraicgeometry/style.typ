@@ -58,10 +58,10 @@
       align(center, text(size: 17.5pt, weight: "bold", it.body)))
   }
   // 二级标题：节
-  show heading.where(level: 2): it => block(above: 1.0em, below: 0.58em, sticky: true,
+  show heading.where(level: 2): it => block(above: 1.0em, below: 0.8em, sticky: true,
     text(size: 12.8pt, weight: "bold", fill: rgb("#1f3a5f"), it.body))
   // 三级标题
-  show heading.where(level: 3): it => block(above: 0.85em, below: 0.42em, sticky: true,
+  show heading.where(level: 3): it => block(above: 0.85em, below: 0.8em, sticky: true,
     text(size: 11.1pt, weight: "bold", it.body))
 
   show link: set text(fill: rgb("#1f4e79"))

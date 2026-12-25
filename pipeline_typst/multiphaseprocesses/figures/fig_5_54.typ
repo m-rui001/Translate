@@ -13,7 +13,7 @@
 
 #let u = 16 / 851
 #set page(width: 16cm, height: 467 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 5.11pt, lang: "zh", region: "cn")
 
 #let P(x, y) = (x * u, -y * u)
 
@@ -67,7 +67,7 @@
 }
 
 // 斜体粗体数学符号
-#let sym(body, size: 14pt) = text(font: ("Times New Roman",), style: "italic", weight: "bold", size: size, fill: c-ink, body)
+#let sym(body, size: 7.16pt) = text(font: ("Times New Roman",), style: "italic", weight: "bold", size: size, fill: c-ink, body)
 
 #canvas({
   // 固定画布边界
@@ -144,20 +144,20 @@
   // 柱顶 0、x_i、1 标注
   // ===================================================================
   // 左柱
-  draw.content(P(128, 42), anchor: "center", sym("0", size: 15pt))
+  draw.content(P(128, 42), anchor: "center", sym("0", size: 7.67pt))
   draw.content(P(212, 42), anchor: "center", {
-    sym("x", size: 15pt)
-    text(font: ("Times New Roman",), style: "italic", size: 9.5pt, fill: c-ink)[#sub[i]]
+    sym("x", size: 7.67pt)
+    text(font: ("Times New Roman",), style: "italic", size: 4.86pt, fill: c-ink)[#sub[i]]
   })
-  draw.content(P(306, 42), anchor: "center", sym("1", size: 15pt))
+  draw.content(P(306, 42), anchor: "center", sym("1", size: 7.67pt))
   // 右柱
-  draw.content(P(564, 42), anchor: "center", sym("0", size: 15pt))
+  draw.content(P(564, 42), anchor: "center", sym("0", size: 7.67pt))
   // x̄_i：x 上加横线
   draw.content(P(648, 40), anchor: "center", {
-    sym("x̄", size: 15pt)
-    text(font: ("Times New Roman",), style: "italic", size: 9.5pt, fill: c-ink)[#sub[i]]
+    sym("x̄", size: 7.67pt)
+    text(font: ("Times New Roman",), style: "italic", size: 4.86pt, fill: c-ink)[#sub[i]]
   })
-  draw.content(P(741, 42), anchor: "center", sym("1", size: 15pt))
+  draw.content(P(741, 42), anchor: "center", sym("1", size: 7.67pt))
 
   // ===================================================================
   // 流股箭头与文字
@@ -165,45 +165,45 @@
   // 左柱 Feed（左侧水平箭头）
   arrow-right(13, 90, 205)
   draw.content(P(45, 160), anchor: "center", {
-    sym("x", size: 14pt)
-    text(size: 9pt, fill: c-ink, weight: "bold")[#super[Feed]]
+    sym("x", size: 7.16pt)
+    text(size: 4.6pt, fill: c-ink, weight: "bold")[#super[进料]]
   })
   // 左柱 Dist（右上）
   arrow-right(326, 400, 55)
   draw.content(P(355, 25), anchor: "center", {
-    sym("x", size: 14pt)
-    text(size: 9pt, fill: c-ink, weight: "bold")[#super[Dist]]
+    sym("x", size: 7.16pt)
+    text(size: 4.6pt, fill: c-ink, weight: "bold")[#super[馏出物]]
   })
   // 左柱 Bot（右下）
   arrow-right(327, 401, 407)
   draw.content(P(355, 374), anchor: "center", {
-    sym("x", size: 14pt)
-    text(size: 9pt, fill: c-ink, weight: "bold")[#super[Bot]]
+    sym("x", size: 7.16pt)
+    text(size: 4.6pt, fill: c-ink, weight: "bold")[#super[底]]
   })
 
   // 右柱 Feed
   arrow-right(466, 544, 205)
   draw.content(P(487, 160), anchor: "center", {
-    sym("x", size: 14pt)
-    text(size: 9pt, fill: c-ink, weight: "bold")[#super[Feed]]
+    sym("x", size: 7.16pt)
+    text(size: 4.6pt, fill: c-ink, weight: "bold")[#super[进料]]
   })
   // 右柱 Dist
   arrow-right(762, 837, 55)
   draw.content(P(789, 25), anchor: "center", {
-    sym("x", size: 14pt)
-    text(size: 9pt, fill: c-ink, weight: "bold")[#super[Dist]]
+    sym("x", size: 7.16pt)
+    text(size: 4.6pt, fill: c-ink, weight: "bold")[#super[馏出物]]
   })
   // 右柱 Bot
   arrow-right(762, 837, 407)
   draw.content(P(789, 374), anchor: "center", {
-    sym("x", size: 14pt)
-    text(size: 9pt, fill: c-ink, weight: "bold")[#super[Bot]]
+    sym("x", size: 7.16pt)
+    text(size: 4.6pt, fill: c-ink, weight: "bold")[#super[底]]
   })
 
   // ===================================================================
   // 中间变换：x̄ = A x 与粗黑箭头
   // ===================================================================
-  draw.content(P(405, 228), anchor: "center", sym("x̄=Ax", size: 16pt))
+  draw.content(P(405, 228), anchor: "center", sym("x̄=Ax", size: 8.18pt))
   // 粗黑箭头向右
   draw.line(P(372, 248), P(445, 248), stroke: (paint: c-ink, thickness: 2.8pt))
   draw.line(P(436, 240), P(446, 248), P(436, 256), stroke: (paint: c-ink, thickness: 2.8pt))

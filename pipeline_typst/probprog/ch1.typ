@@ -106,7 +106,7 @@ $p \( Y \, X \) = p \( Y \| X \) p \( X \)$，其中 $X$ 也称为隐变量。
 #figure(
   align(center)[#table(
     columns: 2,
-    align: (center,center,),
+    align: (left + horizon, left + horizon),
     table.header([$X$], [$Y$],),
     table.hline(),
     [场景描述], [图像],

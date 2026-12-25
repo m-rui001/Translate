@@ -85,9 +85,9 @@ k ≥ 2 的情形给出向量值典范参数 θ。k = 1 的情形给出单参数
 
 将$T \( Y \) in bb(R)^k$的第 j 个分量记为 T#sub[j];(Y)。对于 1 ≤ j, l ≤ k，我们有
 
-#dmath($ bb(E)_(bold(theta)) [T_j \( Y \) T_l \( Y \)] & = & frac(partial^2, partial r_j partial r_l) M_(T \( Y \)) \( bold(r) \)\| zws_(bold(r) = 0)\
- & = & exp {kappa \( bold(theta) + bold(r) \) - kappa \( bold(theta) \)} (frac(partial^2, partial r_j partial r_l) kappa \( bold(theta) + bold(r) \) + frac(partial, partial r_j) kappa \( bold(theta) + bold(r) \) frac(partial, partial r_l) kappa \( bold(theta) + bold(r) \))\| zws_(bold(r) = 0)\
- & = & (frac(partial^2, partial theta_j partial theta_l) kappa \( bold(theta) \) + frac(partial, partial theta_j) kappa \( bold(theta) \) frac(partial, partial theta_l) kappa \( bold(theta) \)) . $)
+#dmath($ bb(E)_(bold(theta)) [T_j \( Y \) T_l \( Y \)] &= frac(partial^2, partial r_j partial r_l) M_(T \( Y \)) \( bold(r) \)\| zws_(bold(r) = 0)\
+ &= exp {kappa \( bold(theta) + bold(r) \) - kappa \( bold(theta) \)} (frac(partial^2, partial r_j partial r_l) kappa \( bold(theta) + bold(r) \) + frac(partial, partial r_j) kappa \( bold(theta) + bold(r) \) frac(partial, partial r_l) kappa \( bold(theta) + bold(r) \))\| zws_(bold(r) = 0)\
+ &= (frac(partial^2, partial theta_j partial theta_l) kappa \( bold(theta) \) + frac(partial, partial theta_j) kappa \( bold(theta) \) frac(partial, partial theta_l) kappa \( bold(theta) \)) . $)
 
 这意味着协方差
 
@@ -194,8 +194,8 @@ mu = kappa' \( theta \) = alpha frac(e^theta, 1 - e^theta) \, &  & theta = h \( 
 
 对于有效域 Θ = (−∞, 0)、对偶参数空间$cal(M) = \( 0 \, oo \)$以及 Y = T(Y) 的支撑$frak(T) = bb(N)_0$。作出这些选择后，我们有
 
-#dmath($ d F \( y \; theta \) & = & binom(y + alpha - 1, y) exp {theta y + alpha upright("log") \( 1 - e^theta \)} d nu \( y \)\
- & = & binom(y + alpha - 1, y) p^y (1 - p)^alpha d nu \( y \) \, $)
+#dmath($ d F \( y \; theta \) &= binom(y + alpha - 1, y) exp {theta y + alpha upright("log") \( 1 - e^theta \)} d nu \( y \)\
+ &= binom(y + alpha - 1, y) p^y (1 - p)^alpha d nu \( y \) \, $)
 
 其中 p = e#super[θ];。参数 α \> 0 被视为冗余参数，否则我们将脱离 EF 框架。我们首先得到两个矩
 
@@ -293,7 +293,7 @@ mu = kappa' \( theta \) = alpha frac(e^theta, 1 - e^theta) \, &  & theta = h \( 
 
 图 2.1 给出了形状参数 α ∈{1∕2, 1, 3∕2, 2} 和尺度参数 β ∈{1∕2, 1, 3∕2, 2} 的伽马密度示例，其中 α = β 均给出相同的均值$mu = bb(E)_theta \[ Y \] = alpha \/ beta = 1$。关键观察是，这些伽马密度可以有两种不同形状：当 α ≤ 1 时呈严格递减形状，当 α \> 1 时为单峰密度，众数位于 (α − 1)∕β。
 
-#fig("2.1", [形状参数 α ∈{1∕2, 1, 3∕2, 2} 和尺度参数 β ∈{1∕2, 1, 3∕2, 2} 的伽马密度，均给出相同的均值 μ = α∕β = 1], [#image("../figures/fig_ch02_2_1.png", width: 76%)])
+#fig("2.1", [形状参数 α ∈{1∕2, 1, 3∕2, 2} 和尺度参数 β ∈{1∕2, 1, 3∕2, 2} 的伽马密度，均给出相同的均值 μ = α∕β = 1], [#image("../figures/fig_ch02_2_1.svg", width: 76%)])
 
 ==== 作为向量值参数 EF 的逆高斯分布
 
@@ -327,8 +327,8 @@ mu = kappa' \( theta \) = frac(alpha, \( - 2 theta \)^(1 \/ 2)) \, &  & theta = 
 
 对于 θ ∈ (−∞, 0)，对偶参数空间为$cal(M) = \( 0 \, oo \)$，支撑为$frak(T) = \( 0 \, oo \)$。作出这些选择后，我们得到 β = (−2θ)#super[1∕2]; \> 0 的逆高斯模型
 
-#dmath($ d F \( y \; theta \) & = & exp { a \( y \) } exp {- frac(1, 2 y) (\( - 2 theta \) y^2 - 2 alpha \( - 2 theta \)^(1 \/ 2) y)} d nu \( y \)\
- & = & frac(alpha, \( 2 pi y^3 \)^(1 \/ 2)) exp {- frac(alpha^2, 2 y) (1 - beta / alpha y)^2} d nu \( y \) . $)
+#dmath($ d F \( y \; theta \) &= exp { a \( y \) } exp {- frac(1, 2 y) (\( - 2 theta \) y^2 - 2 alpha \( - 2 theta \)^(1 \/ 2) y)} d nu \( y \)\
+ &= frac(alpha, \( 2 pi y^3 \)^(1 \/ 2)) exp {- frac(alpha^2, 2 y) (1 - beta / alpha y)^2} d nu \( y \) . $)
 
 这为我们提供了均值和方差
 
@@ -340,7 +340,7 @@ mu = kappa' \( theta \) = frac(alpha, \( - 2 theta \)^(1 \/ 2)) \, &  & theta = 
 
 图 2.2 给出了参数选择 α = β ∈{1∕2, 1, 3∕2, 2} 时的逆高斯密度示例，这些参数选择均给出相同的均值$mu = bb(E)_theta \[ Y \] = alpha \/ beta = 1$。
 
-#fig("2.2", [参数 α = β ∈{1∕2, 1, 3∕2, 2} 的逆高斯密度，均给出相同的均值 μ = α∕β = 1], [#image("../figures/fig_ch02_2_2.png", width: 76%)])
+#fig("2.2", [参数 α = β ∈{1∕2, 1, 3∕2, 2} 的逆高斯密度，均给出相同的均值 μ = α∕β = 1], [#image("../figures/fig_ch02_2_2.svg", width: 76%)])
 
 ==== 作为向量值参数指数族（EF）的广义逆高斯分布
 
@@ -419,8 +419,8 @@ mu = kappa' \( theta \) = frac(alpha, \( - 2 theta \)^(1 \/ 2)) \, &  & theta = 
 
 其有效域 Θ 由 (2.11) 定义，即在 ω = 1 时。这使我们能够考虑分布函数
 
-#eqn("2.13", $ d F \( x \; theta \, omega \) & = & f \( x \; theta \, omega \) d nu_omega \( x \) med = med exp #scale(x: 180%, y: 180%)[{] theta x - omega kappa \( theta \) + a_omega \( x \) #scale(x: 180%, y: 180%)[}] d nu_omega \( x \)\
- & = & exp #scale(x: 180%, y: 180%)[{] omega (theta y - kappa \( theta \)) + a_omega \( omega y \) #scale(x: 180%, y: 180%)[}] d nu_omega \( omega y \) \, $)
+#eqn("2.13", $ d F \( x \; theta \, omega \) &= f \( x \; theta \, omega \) d nu_omega \( x \) med = med exp #scale(x: 180%, y: 180%)[{] theta x - omega kappa \( theta \) + a_omega \( x \) #scale(x: 180%, y: 180%)[}] d nu_omega \( x \)\
+ &= exp #scale(x: 180%, y: 180%)[{] omega (theta y - kappa \( theta \)) + a_omega \( omega y \) #scale(x: 180%, y: 180%)[}] d nu_omega \( omega y \) \, $)
 
 在第三个等式中，我们作了变量替换 x↦y = x∕ω。通过根据所选 σ-有限测度的具体结构，对函数 a#sub[ω];(ω ⋅) 和 σ-有限测度 ν#sub[ω];(ω ⋅) 稍作不同的重新参数化，我们得到以下单参数指数离散族。
 
@@ -516,7 +516,7 @@ mu = kappa' \( theta \) = - 1 \/ theta \, &  & theta = h \( mu \) = - 1 \/ mu \,
 
 对于有效域 Θ = (−∞, 0) 和对偶参数空间$cal(M) = \( 0 \, oo \)$。在这些选择下，我们有
 
-#dmath($ f \( y \; theta \, alpha \) & = & frac(alpha^alpha, Gamma \( alpha \)) y^(alpha - 1) exp {alpha (y theta + upright("log") \( - theta \))} med = med frac(\( - theta alpha \)^alpha, Gamma \( alpha \)) y^(alpha - 1) exp {- \( - theta alpha \) y} . $)
+#dmath($ f \( y \; theta \, alpha \) &= frac(alpha^alpha, Gamma \( alpha \)) y^(alpha - 1) exp {alpha (y theta + upright("log") \( - theta \))} med = med frac(\( - theta alpha \)^alpha, Gamma \( alpha \)) y^(alpha - 1) exp {- \( - theta alpha \) y} . $)
 
 这与 (2.6) 类似，具有形状参数 α \> 0 和尺度参数 β = −θ \> 0。均值和方差由下式给出
 
@@ -537,9 +537,9 @@ mu = kappa' \( theta \) = frac(1, \( - 2 theta \)^(1 \/ 2)) \, &  & theta = h \(
 
 对于 θ ∈ (−∞, 0) 以及对偶参数空间$cal(M) = \( 0 \, oo \)$。在这些选择下，我们有
 
-#dmath($ f \( y \; theta \, alpha \) d y & = & frac(alpha^(1 \/ 2), \( 2 pi y^3 \)^(1 \/ 2)) exp {alpha (theta y + \( - 2 theta \)^(1 \/ 2)) - frac(alpha, 2 y)} d y\
- & = & frac(alpha^(1 \/ 2), \( 2 pi y^3 \)^(1 \/ 2)) exp {- frac(alpha, 2 y) (1 - \( - 2 theta \)^(1 \/ 2) y)^2} d y\
- & = & frac(alpha, \( 2 pi x^3 \)^(1 \/ 2)) exp {- frac(alpha^2, 2 x) (1 - frac(\( - 2 theta \)^(1 \/ 2), alpha) x)^2} d x \, $)
+#dmath($ f \( y \; theta \, alpha \) d y &= frac(alpha^(1 \/ 2), \( 2 pi y^3 \)^(1 \/ 2)) exp {alpha (theta y + \( - 2 theta \)^(1 \/ 2)) - frac(alpha, 2 y)} d y\
+ &= frac(alpha^(1 \/ 2), \( 2 pi y^3 \)^(1 \/ 2)) exp {- frac(alpha, 2 y) (1 - \( - 2 theta \)^(1 \/ 2) y)^2} d y\
+ &= frac(alpha, \( 2 pi x^3 \)^(1 \/ 2)) exp {- frac(alpha^2, 2 x) (1 - frac(\( - 2 theta \)^(1 \/ 2), alpha) x)^2} d x \, $)
 
 其中在最后一步作了变量替换 y↦x = αy。这正是 (2.8)。均值和方差由下式给出
 
@@ -575,9 +575,9 @@ Tweedie 的 CP 模型通过选择 σ-有限测度 ν#sub[1]; 为 (0, ∞) 上的
 
 #overview[Tweedie 的 CP 随机变量 Y 的前两阶矩由下式给出]
 
-#eqn("2.18", $ mu & = & bb(E)_theta [Y] = kappa'_p \( theta \) = (\( 1 - p \) theta)^(frac(1, 1 - p)) med in med cal(M) = \( 0 \, oo \) \, $)
+#eqn("2.18", $ mu &= bb(E)_theta [Y] = kappa'_p \( theta \) = (\( 1 - p \) theta)^(frac(1, 1 - p)) med in med cal(M) = \( 0 \, oo \) \, $)
 
-#eqn("2.19", $ upright("Var")_theta (Y) & = & phi / v kappa_p^('') \( theta \) = phi / v (\( 1 - p \) theta)^(frac(p, 1 - p)) = phi / v mu^p > 0 . $)
+#eqn("2.19", $ upright("Var")_theta (Y) &= phi / v kappa_p^('') \( theta \) = phi / v (\( 1 - p \) theta)^(frac(p, 1 - p)) = phi / v mu^p > 0 . $)
 
 #overview[参数 p ∈ (1, 2) 决定了 Poisson 情形 p = 1 与 gamma 情形 p = 2 之间的幂方差函数 V (μ) = μ#super[p];，参见第 2.2.2 节。]
 
@@ -715,7 +715,7 @@ Pareto 分布的缺点是，由于阈值 M 处存在不连续，它不能在$bb(
 
 这表明，为获得相同的渐近尾部行为，我们应对 Pareto 分布和 Lomax 分布选择相同的阈值 M \> 0，这也量化了两个生存函数之间的收敛速率。图 2.3 通过选取尾指数 β = 2 和阈值 M = 1′000′000 的双对数图说明了这一收敛。
 
-#fig("2.3", [尾指数 β = 2、阈值 M = 1′000′000 的 Pareto 分布与 Lomax 分布的双对数图], [#image("../figures/fig_ch02_2_3.png", width: 76%)])
+#fig("2.3", [尾指数 β = 2、阈值 M = 1′000′000 的 Pareto 分布与 Lomax 分布的双对数图], [#image("../figures/fig_ch02_2_3.svg", width: 76%)])
 
 为完整起见，我们给出 Pareto 分布的密度
 
@@ -764,12 +764,12 @@ KL 散度的解释是：有一个由分布 f(⋅;θ#sub[0];) 刻画的数据模�
 
 更高阶项由所谓的 Amari–Chentsov 张量得到，见 Amari \[10\] 以及 Ay 等\[16\] 中的第 4.2 节。在信息几何中，人们研究由 Fisher 信息在有效域 Θ 上诱导的（可能退化的）黎曼度量；我们参见 Nielsen \[285\] 中的第 3.7 节。
 
-引理 2.21。考虑关于给定 σ-有限测度 ν 的两个密度 p 和 q。我们有 D#sub[KL];(p||q) ≥ 0，且 D#sub[KL];(p||q) = 0 当且仅当 p = q，ν-a.s.
+引理 2.21。考虑关于给定 σ-有限测度 ν 的两个密度 p 和 q。我们有 $D_("KL")(p \| q) >= 0$，且 $D_("KL")(p \| q) = 0$ 当且仅当 p = q，ν-a.s.
 
-证明。假设 Y ∼ pdν，则利用 Jensen 不等式，我们可以将 KL 散度改写为
+证明。假设 $Y tilde p d nu$，则利用 Jensen 不等式，我们可以将 KL 散度改写为
 
-#eqn("2.24", $ D_(upright(K L)) \( p \| \| q \) & = & integral p \( y \) upright("log") (frac(p \( y \), q \( y \))) d nu \( y \) med = med - bb(E)_p [upright("log") (frac(q \( Y \), p \( Y \)))]\
- & gt.eq & - upright("log") bb(E)_p [frac(q \( Y \), p \( Y \))] med = med - upright("log") integral q \( y \) d nu \( y \) med gt.eq med 0 . $)
+#eqn("2.24", $ D_("KL") \( p \| q \) &= integral p(y) log (frac(p(y), q(y))) d nu(y) = - bb(E)_p [log (frac(q(Y), p(Y)))] \
+ &>= - log bb(E)_p [frac(q(Y), p(Y))] = - log integral q(y) d nu(y) >= 0 . $)
 
 等号成立当且仅当 p = q，ν-a.s.。(2.24) 的最后一个不等式考虑到 q 不一定需要是关于 ν 的密度，即我们也可以有$integral q \( y \) d nu \( y \) < 1$。□
 
@@ -779,8 +779,8 @@ KL 散度的解释是：有一个由分布 f(⋅;θ#sub[0];) 刻画的数据模�
 
 假设我们在单参数线性 EDF 内工作，即 T(y) = y。使用典范连接 h，我们由均值参数$mu in cal(M)$得到典范参数$theta = h \( mu \) in bold(Theta) subset.eq bb(R)$。若用观测值 Y（假定$Y in cal(M)$）替换（通常未知的）均值参数 μ，便得到与该观测值恰好校准的特定模型。这为我们提供了 θ 的典范参数估计$hat(theta)_Y = h \( Y \)$。现在，我们可以度量从由 θ 表示的任意模型到校准至观测值的模型$hat(theta)_Y = h \( Y \)$的 KL 散度。该 KL 散度由下式给出（我们使用 (2.21)，并令 ω = v∕φ = 1）
 
-#dmath($ D_(upright(K L)) (f \( dot.op \; h \( Y \) \, 1 \)\| \| f \( dot.op \; theta \, 1 \)) & = & integral_(bb(R)) f \( y \; hat(theta)_Y \, 1 \) upright("log") (frac(f \( y \; hat(theta)_Y \, 1 \), f \( y \; theta \, 1 \))) d nu \( y \)\
- & = & (h \( Y \) - theta) Y - kappa \( h \( Y \) \) + kappa \( theta \) med gt.eq med 0 . $)
+#dmath($ D_(upright(K L)) (f \( dot.op \; h \( Y \) \, 1 \)\| \| f \( dot.op \; theta \, 1 \)) &= integral_(bb(R)) f \( y \; hat(theta)_Y \, 1 \) upright("log") (frac(f \( y \; hat(theta)_Y \, 1 \), f \( y \; theta \, 1 \))) d nu \( y \)\
+ &= (h \( Y \) - theta) Y - kappa \( h \( Y \) \) + kappa \( theta \) med gt.eq med 0 . $)
 
 后一对象是所选 EDF 的单位偏差（相差因子 2）。它在预测建模中起着关键作用。
 
@@ -792,8 +792,8 @@ KL 散度的解释是：有一个由分布 f(⋅;θ#sub[0];) 刻画的数据模�
 
 该单位偏差$frak(d)$由 KL 散度得到，它是两个对数似然函数之差（的两倍），其中一个使用典范参数 h(y)，另一个具有任意典范参数。即，对于 μ = κ′(θ)，
 
-#eqn("2.26", $ frak(d) \( y \, mu \) & = & 2 med D_(upright(K L)) \( f \( dot.op \; h \( y \) \, 1 \) \| \| f \( dot.op \; theta \, 1 \) \) \
- & = & 2 med phi / v med (upright("log") f \( y \; h \( y \) \, v \/ phi \) - upright("log") f \( y \; theta \, v \/ phi \)) \, $)
+#eqn("2.26", $ frak(d) \( y \, mu \) &= 2 med D_(upright(K L)) \( f \( dot.op \; h \( y \) \, 1 \) \| \| f \( dot.op \; theta \, 1 \) \) \
+ &= 2 med phi / v med (upright("log") f \( y \; h \( y \) \, v \/ phi \) - upright("log") f \( y \; theta \, v \/ phi \)) \, $)
 
 对于一般的$omega = v \/ phi in cal(W)$。后者可改写为
 
@@ -842,16 +842,16 @@ KL 散度的解释是：有一个由分布 f(⋅;θ#sub[0];) 刻画的数据模�
 
 若观测到 Y \> 0，我们得到由典范参数$hat(theta)_Y = h \( Y \) = upright("log") \( Y \)$描述的模型。这给出单位偏差，见 (2.26)，
 
-#dmath($ frak(d) \( Y \, mu \) & = & 2 D_(upright(K L)) \( f \( dot.op \; h \( Y \) \, 1 \) \| \| f \( dot.op \; theta \, 1 \) \)\
- & = & 2 (e^theta - Y - \( theta - upright("log") \( Y \) \) Y)\
- & = & 2 (mu - Y - Y upright("log") (mu / Y)) med gt.eq med 0 \, $)
+#dmath($ frak(d) \( Y \, mu \) &= 2 D_(upright(K L)) \( f \( dot.op \; h \( Y \) \, 1 \) \| \| f \( dot.op \; theta \, 1 \) \)\
+ &= 2 (e^theta - Y - \( theta - upright("log") \( Y \) \) Y)\
+ &= 2 (mu - Y - Y upright("log") (mu / Y)) med gt.eq med 0 \, $)
 
 其中$mu = kappa' \( theta \) = exp { theta }$。该泊松单位偏差通常用于模型拟合和预测评估，例如见 (5.28)。$square.filled.medium$
 
 例 2.25（伽马模型）。第二个例子考虑向量值参数的 EF 例子。我们考虑累积量函数 κ(θ) = log Γ(θ#sub[2];) − θ#sub[2];log(−θ#sub[1];)；这给出伽马模型，见第 2.1.3 节。对于从模型 θ#sub[1]; 到模型 θ#sub[0]; 的 KL 散度，我们得到
 
-#dmath($ D_(upright(K L)) \( f \( dot.op \; bold(theta)_0 \) \| \| f \( dot.op \; bold(theta)_1 \) \) & = & (theta_(0 \, 2) - theta_(1 \, 2)) frac(Gamma' \( theta_(0 \, 2) \), Gamma \( theta_(0 \, 2) \)) - upright("log") (frac(Gamma \( theta_(0 \, 2) \), Gamma \( theta_(1 \, 2) \)))\
- &  & + med theta_(1 \, 2) upright("log") (frac(- theta_(0 \, 1), - theta_(1 \, 1))) + theta_(0 \, 2) (frac(- theta_(1 \, 1), - theta_(0 \, 1)) - 1) med gt.eq med 0 . $)
+#dmath($ D_(upright(K L)) \( f \( dot.op \; bold(theta)_0 \) \| \| f \( dot.op \; bold(theta)_1 \) \) &= (theta_(0 \, 2) - theta_(1 \, 2)) frac(Gamma' \( theta_(0 \, 2) \), Gamma \( theta_(0 \, 2) \)) - upright("log") (frac(Gamma \( theta_(0 \, 2) \), Gamma \( theta_(1 \, 2) \)))\
+&quad + theta_(1 \, 2) upright("log") (frac(- theta_(0 \, 1), - theta_(1 \, 1))) + theta_(0 \, 2) (frac(- theta_(1 \, 1), - theta_(0 \, 1)) - 1) >= 0 . $)
 
 Fisher 信息矩阵由下式给出
 

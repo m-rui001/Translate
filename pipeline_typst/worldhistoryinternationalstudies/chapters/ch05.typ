@@ -9,7 +9,7 @@
 
 一想到奴隶制，许多人想到的是在北美种植园采摘棉花的被奴役者，并且把它当作过去的事。尽管跨大西洋奴隶贸易在19世纪结束，奴隶制仍以多种形式继续存在。同样，奴隶制并非始于欧洲人强行把约1200万至1300万被奴役的非洲人运往美洲；奴隶劳动也不只发生在种植园，还发生在城市与家庭中。此外，被奴役的非洲人也来到了亚洲，被奴役的亚洲人也为欧洲人劳作，17、18世纪北非船只袭击欧洲城市，掳走男人作桨帆船奴隶、女人作妾室。#footnote[N. I. Matar, ‘Wives, Captive Husbands, and Turks: The First Women Petitioners in Caroline England’, _Explorations in Renaissance Culture_, Vol. 23, No. 1 (1997), pp. 111-128; R. C. Davis, ‘Counting European Slaves on the Barbary Coast’, _Past and Present_, Vol. 172 (2001), pp. 87-124; S. Arasaratnam, ‘Slave Trade in the Indian Ocean in the Seventeenth Century’, in K. S. Mathew (ed.), _Mariners, Merchants and Oceans: Studies in Maritime History_ (New Delhi: Manohar, 1995).]所谓强制劳动随中世纪欧洲黑死病（约1346—1353年）而消亡，只是一个神话；农奴制在整个欧洲大陆继续存在，直到1781年才在奥地利帝国废除，在俄国则迟至1861年才废除。至于跨大西洋奴隶贸易，与流行看法相反，被奴役的非洲人最大的份额并非运往北美，而是运往拉丁美洲与加勒比地区（见图5.1）。本章聚焦拉丁美洲的奴隶制与被奴役的非洲人，不是因为它是一个例外，而是因为它是一扇观察人类历史中恒常现象的大窗。本章的主要论点是：不平等一直是社会的长期特征，而种族主义问题则是特定时间与地点的产物。
 
-#figimg("5.1", [跨大西洋奴隶贸易的规模与流向：从非洲各地到美洲各地。], "figures/fig5.1.jpg", width: 76%)
+#figimg("5.1", [跨大西洋奴隶贸易的规模与流向：从非洲各地到美洲各地。], "figures/fig5.1.svg", width: 76%)
 
 #sec([史学史])
 

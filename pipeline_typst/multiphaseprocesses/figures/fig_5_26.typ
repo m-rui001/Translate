@@ -41,7 +41,8 @@
 
 // 箭头（开放式两翼）：尖端 (x, y)，方向 (dx, dy)
 #let arrow-head(x, y, dx, dy) = {
-  let ang = calc.atan2(dy, dx)
+  // Typst 的 calc.atan2(x, y) 先收 x 再收 y，不能按 atan2(y, x) 的习惯传参
+  let ang = calc.atan2(dx, dy)
   for s in (-1, 1) {
     let a = ang + s * 32deg + 180deg
     draw.line(P(x, y), P(x + arrow-len * calc.cos(a), y + arrow-len * calc.sin(a)), stroke: line-stroke)
@@ -77,16 +78,16 @@
   arrow-head(45, 54.5, 1, 0)
 
   // ============ 步骤方框 ============
-  step-box(45, 13, 262, 96, ("current design",))
-  step-box(428, 13, 645, 96, ("NSS subsets",))
+  step-box(45, 13, 262, 96, ("当前设计",))
+  step-box(428, 13, 645, 96, ("NSS子集",))
   step-box(831, 13, 1047, 96, ([$hat(y)^((0)), hat(y)^((-m))$],))
-  step-box(428, 114, 644, 197, ("new candidate", "inputs"))
-  step-box(205, 211, 422, 294, ([distance $d$ to], ("current samples")))
-  step-box(648, 211, 864, 294, ("prediction", [variance $sigma^2$]))
-  step-box(384, 323, 688, 406, ("select candidates", [with max. $eta$]))
+  step-box(428, 114, 644, 197, ("新候选物", "输入"))
+  step-box(205, 211, 422, 294, ([到……的距离 $d$], ("当前样本")))
+  step-box(648, 211, 864, 294, ("预测", [variance $sigma^2$]))
+  step-box(384, 323, 688, 406, ("选择候选物", [with max. $eta$]))
 
   // ============ 连线旁的文字说明 ============
-  draw.content(P(346, 39), anchor: "center", text(fill: c-ink, "divide into"))
-  draw.content(P(741, 39), anchor: "center", text(fill: c-ink, "train models"))
-  draw.content(P(187, 342), anchor: "center", text(fill: c-ink, "calculate outputs and add"))
+  draw.content(P(346, 39), anchor: "center", text(fill: c-ink, "分成"))
+  draw.content(P(741, 39), anchor: "center", text(fill: c-ink, "训练模型"))
+  draw.content(P(187, 342), anchor: "center", text(fill: c-ink, "计算产出并相加"))
 })

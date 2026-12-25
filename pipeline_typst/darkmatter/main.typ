@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "_b1_cover.typ": b1-cover
 // 《暗物质导论：证据、候选者与实验搜寻》
 // 原作者：Laura Baudis
@@ -43,11 +44,11 @@
     ]
   ]
 }
-#show heading.where(level: 2): it => block(above: 1.2em, below: 0.55em)[
+#show heading.where(level: 2): it => block(above: 1.2em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 13pt, weight: "bold", fill: c-accent, it.body)
 ]
-#show heading.where(level: 3): it => block(above: 0.95em, below: 0.4em)[
+#show heading.where(level: 3): it => block(above: 0.95em, below: 0.8em)[
   #set par(first-line-indent: 0em)
   #text(size: 11.3pt, weight: "bold", fill: rgb("#233d5c"), it.body)
 ]

@@ -161,7 +161,7 @@
   for y in ys { wire(y, -0.35, 5.45) }
   // 左侧 n 个量子比特的大括号（简化为竖线加折角）
   line((0.0, 1.05), (-0.18, 1.05), (-0.18, 2.95), (0.0, 2.95), stroke: (paint: luma(20), thickness: 0.65pt))
-  content((-0.48, 2.0), [$n$], anchor: "east")
+  content((-0.78, 2.0), [$n$], anchor: "east")
   for y in ys { content((-0.25, y), [$|0⟩$], anchor: "east") }
   for y in ys { gate-box(0.45, y, 0.52, 0.46, [$H$], size: 8pt) }
   // Grover 迭代 G 方框
@@ -210,8 +210,8 @@
   line((6.5, ys), (7.17, ys + 0.87), stroke: (paint: luma(20), thickness: 0.8pt), mark: (end: ">"))
   arc((6.5, ys), start: 15deg, stop: 52deg, radius: 0.6, stroke: (thickness: 0.5pt))
   content((7.62, ys + 0.92), [$cal(G)|U⟩$], anchor: "west")
-  content((6.72, ys + 0.25), [$|U⟩$], anchor: "east")
-  content((6.75, ys + 0.42), [$theta$], anchor: "start")
+  content((7.25, ys - 0.16), [$|U⟩$], anchor: "west")
+  content((7.01, ys + 0.40), [$theta$], anchor: "west")
 })
 
 // ---------- 图 10.1：1/x 的低次多项式逼近 ----------

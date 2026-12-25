@@ -228,8 +228,8 @@
 }
 
 #let ref-entry(body) = {
-  block(above: 0.24em, below: 0.24em, width: 100%)[
-    #set par(first-line-indent: 0pt, hanging-indent: 1.4em, justify: true, leading: 0.72em)
+  block(above: 1.0em, below: 0.9em, width: 100%)[
+    #set par(first-line-indent: 0pt, hanging-indent: 1.4em, justify: true, leading: 0.82em)
     #set text(font: ("Times New Roman", "Noto Serif SC"), size: 9.1pt)
     #body
   ]
@@ -265,22 +265,22 @@
     #set text(size: 18pt, fill: accent)
     #it
   ]
-  show heading.where(level: 2): it => block(above: 0.2em, below: 0.55em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 0.2em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 17pt, fill: accent)
     #it
   ]
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.4em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 12.2pt, fill: accent2)
     #it
   ]
-  show heading.where(level: 4): it => block(above: 0.85em, below: 0.3em, width: 100%)[
+  show heading.where(level: 4): it => block(above: 0.85em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 10.9pt, fill: luma(30))
     #it
   ]
-  show heading.where(level: 5): it => block(above: 0.75em, below: 0.25em, width: 100%)[
+  show heading.where(level: 5): it => block(above: 0.75em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #set text(size: 10.4pt, fill: luma(40), style: "italic")
     #it

@@ -56,7 +56,7 @@ YCB 数据集 [48]
 
 #link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/clutter/falling_things.ipynb")[Colab 笔记本]
 
-#figure(image("figures/ycb_clutter.png", width: 70.0%),
+#figure(image("figures/ycb_clutter.svg", width: 70.0%),
   caption: [
     三维 YCB 杂物料箱。
   ]
@@ -133,7 +133,7 @@ collision 两种几何角色都发布到 Meshcat（参见 Drake
 
 #link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/robot/inspector.ipynb")[Colab 笔记本]
 
-#figure(image("figures/ur3e_collision_geo.png", width: 50.0%),
+#figure(image("figures/ur3e_collision_geo.svg", width: 50.0%),
   caption: [
     可视化 UR3e 的视觉几何与碰撞几何。
   ]
@@ -200,7 +200,7 @@ $x$ 和 $y$
 接触力和接触坐标系在哪里？如果我们只使用盒对盒几何，那么在“面对面”接触期间，接触力位置的选择不是唯一的；在三维中更是如此（三维中三个力就足够了）。让我们暂时假设接触引擎确定了两个接触点------盒子的两个角各一个。（为了在使用点接触模型时帮助接触引擎做出鲁棒的选取，我们有时实际上#link("data/foam_brick_contact_geometry.html")[会用小球的碰撞几何标注盒子的八个角]；使用流体弹性接触时则不需要这样做。）我在下面的草图中把坐标系标为
 $C_1$ 和 $C_2$。
 
-#figure(image("figures/brick_on_half_plane.jpg"),
+#figure(image("figures/brick_on_half_plane.svg"),
   caption: [
     半平面上的泡沫积木受力示意。
   ]
@@ -278,7 +278,7 @@ x-y
 
 如果拿上一个例子，但把桌子相对重力倾斜一个角度，那么水平力就开始变得重要了。在过方程之前，先检查一下你的直觉：在这种构型中，两个角上的力的大小会保持不变吗？还是低处的角会受到更大的接触力？
 
-#figure(image("figures/brick_incline.jpg"),
+#figure(image("figures/brick_incline.svg"),
   caption: [
     倾斜半平面上的积木受力示意。
   ]
@@ -550,7 +550,7 @@ $ upright("cost") = - sum_i \( n_(G_x)^i \)^2 \, $
 
 其中 $n_(G_x)^i$ 是裁剪点云中第 $i$ 个点表达在夹爪坐标系中的 $x$ 分量。
 
-#figure(image("figures/grasp_candidate_evaluation.png", width: 80.0%),
+#figure(image("figures/grasp_candidate_evaluation.svg", width: 80.0%),
   caption: [
     候选抓取评价示意。
   ]
@@ -835,7 +835,7 @@ MathematicalProgram
 
 符号如下图所示。顺序节点表示为方框中的箭头，回退节点表示为方框中的问号，动作在方框内，条件在椭圆内。
 
-#figure(image("figures/behaviorTree_symbols.png", width: 70.0%),
+#figure(image("figures/behaviorTree_symbols.svg", width: 70.0%),
   caption: [
     行为树符号。
   ]
@@ -843,7 +843,7 @@ MathematicalProgram
 
 让我们在一个简单任务中应用对行为树的理解：机器人的目标是找到球、拿起球放入料箱。我们可以用高层行为树描述这个任务：
 
-#figure(image("figures/behaviorTree_highLevel.png", width: 80.0%),
+#figure(image("figures/behaviorTree_highLevel.svg", width: 80.0%),
   caption: [
     行为树高层结构。
   ]
@@ -852,7 +852,7 @@ MathematicalProgram
 请自己确认这棵小行为树确实刻画了任务！我们可以再深入一层，展开“Pick
 Ball”行为：
 
-#figure(image("figures/behaviorTree_pick.png", width: 80.0%),
+#figure(image("figures/behaviorTree_pick.svg", width: 80.0%),
   caption: [
     展开拾取球的行为。
   ]
@@ -867,7 +867,7 @@ Grasped?”返回真；如果球没抓住，就执行动作“Grasp Ball”。
 
 我们还可以进一步展开行为树，给出完整行为：
 
-#figure(image("figures/behaviorTree_detail.png", width: 99.0%),
+#figure(image("figures/behaviorTree_detail.svg", width: 99.0%),
   caption: [
     拾取任务的详细行为树。
   ]
@@ -879,7 +879,7 @@ Grasped?”返回真；如果球没抓住，就执行动作“Grasp Ball”。
   Bin”时，一个粗鲁的人把球从机器人手中打落。球滚到机器人还能看到、但相当远的位置。按照行为树的逻辑，哪个条件会失败，因此会执行哪个动作？
 + 数学上建模计算的另一种方式是有限状态机（FSM）。有限状态机由状态、转换和事件组成。我们可以用有限状态机编码拾取任务的行为树，如下图所示：
 
-#figure(image("figures/fsm_blanked.png", width: 99.0%),
+#figure(image("figures/fsm_blanked.svg", width: 99.0%),
   caption: [
     待填写的有限状态机。
   ]
@@ -909,7 +909,7 @@ Grasped?”返回真；如果球没抓住，就执行动作“Grasp Ball”。
   使用这些条件、动作和我们的两种控制流节点（顺序与回退），请画出捕获料箱拾取任务行为的行为树。为了帮你开始，下面给出了一棵“草稿”行为树，但它在多处有错误（例如某些分支可能缺失，某些控制流节点/动作/条件类型可能不对等）：
 ]
 
-#figure(image("figures/behaviorTreeBroken.png", width: 80.0%),
+#figure(image("figures/behaviorTreeBroken.svg", width: 80.0%),
   caption: [
     有错误的行为树草稿。
   ]

@@ -16,7 +16,7 @@ $M = R x_1 plus.dot R x_n$
 ，其中 $x_1, dots, x_n$ 是 $V$ 作为 $F$-向量空间的一组基。
 
 在 $M$ 与 $V$ 之间还存在中间结构：我们不再允许所有的分母（即分式域中的所有分母），而只允许某些分母；这些就是 $M$ 的局部化。为明确起见，设 $R = bb(Z)$，于是 $M tilde.eq bb(Z)^n$；我们把 $bb(Z)$-格简称为格。对于素数 $p$，定义远离 $p$ 的 $bb(Z)$ 的局部化为
-$ Z_(p) := { a/b in bb(Q) : p n o t i n b } subset bb(Q). $
+$ Z_(p) := { a/b in bb(Q) : p in.not b } subset bb(Q). $
 
 在这个局部化中，我们可以集中研究格在素数 $p$ 处集中的那些方面。扩张标量，
 $ M_(p) := M bb(Z)_(p) subset.eq V $
@@ -138,8 +138,8 @@ $ M = N d i r e c t.sum a x 。$
 
 #thm("9.3.9", title: [不变因子])[
 设 $R$ 是戴德金整环，且 $M, N subset.eq V$ 是 $R$-格。则 $M,N$ 存在公共伪基 $x_1, dots, x_n$；也就是说，存在 $V$ 的一组基 $x_1, dots, x_n$ 以及分式理想 $a_1, dots, a_n$ 和 $b_1, dots, b_n$，使得
-$ M = a_1 x_1 d i r e c t s u m dots d i r e c t s u m a_n x_n $
-$ N = b_1 x_1 d i r e c t s u m dots d i r e c t s u m b_n x_n 。$
+$ M = a_1 x_1 plus.o.big dots plus.o.big a_n x_n $
+$ N = b_1 x_1 plus.o.big dots plus.o.big b_n x_n 。$
 
 此外，令 $d_i := b_i a_i^(-1)$，则还可以令 $d_1 | dots | d_n$，并且这样的 $d_i$ 是唯一的。
 ]
@@ -149,7 +149,7 @@ $ N = b_1 x_1 d i r e c t s u m dots d i r e c t s u m b_n x_n 。$
 *9.3.10.* 设 $M subset.eq V$ 是一个 $R$-格，具有如 (9.3.7) 中的伪基。则类 $[a_1 dots a_n] in Cl R$ 是良定义的（习题 9.7），称为 $M$ 的斯泰因尼茨类。
 
 事实上，如果在定理 9.3.6 中不要求 $x_j in F y_1 + dots + F y_i$（$j = 1, dots, n$），那么我们可以找到一个满足 $a_1 = dots = a_(n-1) = R$ 的 $M$ 的伪基，即
-$ M = R x_1 d i r e c t s u m dots d i r e c t s u m R x_(n-1) d i r e c t s u m a x_n $
+$ M = R x_1 plus.o.big dots plus.o.big R x_(n-1) plus.o.big a x_n $
 其中 $[a]$ 是 $M$ 的斯泰因尼茨类。
 
 == 9.4　局部化
@@ -157,7 +157,7 @@ $ M = R x_1 d i r e c t s u m dots d i r e c t s u m R x_(n-1) d i r e c t s u m
 整环的性质在很大程度上由其局部化所控制，因此，通过考察格、序和代数的局部化（以及稍后考察的完备化），通常可以理解它们的结构。
 
 对于素理想 $p subset.eq R$，记
-#eqn("9.4.1")[$R_(p) := { r/s in F : s n o t i n p } subset.eq F$]
+#eqn("9.4.1")[$R_(p) := { r/s in F : s in.not p } subset.eq F$]
 为 $R$ 在 $p$ 处的局部化。（我们将较简单的下标记号保留给完备化，完备化将在第 9.5 节定义。）
 
 #ex("9.4.2")[
@@ -249,7 +249,7 @@ $ r M subset.eq N subset.eq r^(-1) M ，$
 $ (N_(p))_p mapsto sect_p N_(p) $
 是 $N mapsto (N_(p))_p$ 的逆映射。反过来，给定一个集合 $(N_(p))_p$，对于一个非零素理想 $p$，有
 $ (sect_q N_q)_(p) = N_(p) $
-因为 $(R_(q))_(p) = F$，所以当 $q n o t i n p$ 时，$(N_q)_(p) = V$。$quad □$
+因为 $(R_(q))_(p) = F$，所以当 $q in.not p$ 时，$(N_q)_(p) = V$。$quad □$
 
 == 9.5　完备化
 
@@ -283,9 +283,9 @@ $ M_p mapsto M_p sect V $
 ]
 
 *证明.* 设 $M subset.eq V$ 是一个 $R$-格。由 9.4.5，$M tilde.eq R^n$ 是一个自由的 $R$-模；取一组基
-$ M = R x_1 d i r e c t s u m dots d i r e c t s u m R x_n 。$
+$ M = R x_1 plus.o.big dots plus.o.big R x_n 。$
 于是
-$ M_p = M tensor_R R_p tilde.eq R_p x_1 d i r e c t s u m dots d i r e c t s u m R_p x_n 。$
+$ M_p = M tensor_R R_p tilde.eq R_p x_1 plus.o.big dots plus.o.big R_p x_n 。$
 令 $M' := M_p sect V subset.eq V_p$。则 $x' in M'$ 当且仅当
 $ x' = a_1 x_1 + dots + a_n x_n $
 且 $a_i in R_p sect F = R$，所以确实有 $M' = M$。
@@ -293,7 +293,7 @@ $ x' = a_1 x_1 + dots + a_n x_n $
 反过来，设 $M_p subset.eq V_p$，并令 $M' := M_p sect V$。则
 $ (M')_p subset.eq M_p ，$
 我们证明相反的包含关系。首先作一些准备。设 $y_1, dots, y_n$ 是 $V$ 的一组 $F$-基，并令
-$ N = R y_1 d i r e c t s u m dots d i r e c t s u m R y_n 。$
+$ N = R y_1 plus.o.big dots plus.o.big R y_n 。$
 由引理 9.3.5，存在非零的 $r in R_p$ 使得
 $ r N_p subset.eq M_p subset.eq r^(-1) N_p 。$
 取 $s in R$ 使其赋值与 $r$ 相同，则 $r/s in R_p^times$，所以实际上可以假设 $r in R$。重新缩放基向量 $y_i$，并将 $r^2$ 替换为 $r$，我们可以假设
@@ -302,7 +302,7 @@ $ (r N)_p = r N_p subset.eq M_p subset.eq N_p 。$
 $ r N_p = r N tensor_R R_p subset.eq (M')_p 。$
 
 令 $(r) = p^e$，并在每个坐标上应用 (9.5.2)，得到同构
-$ phi: N/r N tilde.eq N_p/r N_p ，$
+$ phi: N \/ r N tilde.eq N_p \/ r N_p ，$
 它由自然包含映射 $N arrow.r N_p$ 诱导。现在证明所需的包含关系。设 $y in M_p$。取 $x in N subset.eq V$，使得
 $ phi(x + r N) = y + r N_p 。$
 提升到 $N_p$ 后，我们发现存在
@@ -477,7 +477,7 @@ $ v: R arrow.r bb(Z)_(ge 0) union {infinity} $
 
 #defn("9.8.1")[若二次型 $Q$ 满足以下条件之一，则称其为原子型：
 (i) 对某个 $a in R^times$，有 $Q tilde.eq chevron.l a chevron.r$；
-(ii) $2 n o t i n R^times$，且 $Q tilde.eq [a,b,c]$，其中 $a,b,c in R$ 满足
+(ii) $2 in.not R^times$，且 $Q tilde.eq [a,b,c]$，其中 $a,b,c in R$ 满足
 $v(b)<v(2a) le v(2c)$ 且 $v(a)v(b)=0$。
 在情形 (ii) 中，必有 $v(2)>0$ 且 $v(b^2-4a c)=2v(b)$。]
 
@@ -499,7 +499,7 @@ $Q tilde.eq pi^(e_1) Q_1 oplus dots oplus pi^(e_n) Q_n$
 
 == 习题
 
-设 $R$ 是诺特整环，分式域为 $F:=F r a c R$。
+设 $R$ 是诺特整环，分式域为 $F:=Frac R$。
 
 #exer("9.1")[设 $V$ 是有限维 $F$-向量空间，且 $M,N subset.eq V$ 是 $R$-格。证明 $M+N$ 和 $M sect N$ 都是 $R$-格。]
 
@@ -519,7 +519,7 @@ $ann_R M := {r in R : r x=0 " for all " x in M}$
 
 #exer("9.7")[设 $R$ 是戴德金整环。设 $V$ 是有限维 $F$-向量空间，且 $M subset.eq V$ 是一个 $R$-格。给定 (9.3.7) 中的伪基 $M=a_1x_1 oplus dots oplus a_n x_n$，令 $[a_1 dots a_n] in Cl R$。证明这个类（Steinitz 类，见 9.3.10）对 $M$ 是良定义的，即不依赖于伪基的选取。]
 
-▷ #exer("9.8")[设 $R$ 是 DVR，极大理想为 $m$。证明若 $s n o t i n m$，则 $1/s in R_m$，因此有从整环到其局部化再到其完备化的自然包含
+▷ #exer("9.8")[设 $R$ 是 DVR，极大理想为 $m$。证明若 $s in.not m$，则 $1/s in R_m$，因此有从整环到其局部化再到其完备化的自然包含
 $R arrow.r R_(m) arrow.r R_m$
 并且对所有 $e ge 1$，这些包含诱导同构
 $R/p^e arrow.r R_(p)/p^e R_(p) tilde.eq R_p/p^e R_p$。]

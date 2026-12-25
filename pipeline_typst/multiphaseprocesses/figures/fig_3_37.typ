@@ -12,7 +12,7 @@
 #let H = 561
 #let u = 15 / W // 15 cm 宽
 #set page(width: 15cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 10pt, lang: "zh", region: "cn")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 5.8pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm）
 #let P(x, y) = (x * u, -y * u)
@@ -132,18 +132,18 @@
   // ---------- 刻度数字 ----------
   for k in range(0, 5) {
     let T = 280 + k * 20
-    draw.content(P(tx(T), y1 + 27), text(size: 13.5pt)[#str(T)], anchor: "center")
+    draw.content(P(tx(T), y1 + 27), text(size: 7.83pt)[#str(T)], anchor: "center")
   }
   for k in range(1, 8) {
-    draw.content(P(x0 - 11, vy(k)), text(size: 13.5pt)[#str(k)], anchor: "east")
+    draw.content(P(x0 - 11, vy(k)), text(size: 7.83pt)[#str(k)], anchor: "east")
   }
   // 轴标签
   draw.content(
     P(38, 255),
-    rotate(-90deg, text(size: 14.5pt)[10#super[4] χ#sub[CMC]]),
+    rotate(-90deg, text(size: 8.41pt)[10#super[4] χ#sub[CMC]]),
     anchor: "center",
   )
-  draw.content(P(380, 532), text(size: 14.5pt)[T / K], anchor: "center")
+  draw.content(P(380, 532), text(size: 8.41pt)[T / K], anchor: "center")
 
   // ---------- 三条拟合曲线 ----------
   // 红色曲线：自框顶 (T≈279.5, 7.5) 单调下降，在 T≈344 达极小（≈2.29）后微升

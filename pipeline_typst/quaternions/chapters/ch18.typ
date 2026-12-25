@@ -23,7 +23,7 @@ $I J subset P implies I subset P " or " J subset P,$
 
 完成与交换情形的类比后，我们得到以下定理。
 
-#thm("18.1.2")[设 $R$ 是分式域为 $F = F r a c R$ 的戴德金整环，设 $B$ 是一个简单 $F$-代数，且 $O subset B$ 是一个极大 $R$-序。那么有以下结论。
+#thm("18.1.2")[设 $R$ 是分式域为 $F = Frac R$ 的戴德金整环，设 $B$ 是一个简单 $F$-代数，且 $O subset B$ 是一个极大 $R$-序。那么有以下结论。
 
 (a) 若 $I subset B$ 是一个 $R$-格，且 $O_L(I) = O$ 或 $O_R(I) = O$，则 $I$ 可逆，并且 $O_L(I)$ 与 $O_R(I)$ 都是极大 $R$-序。
 
@@ -64,7 +64,7 @@ $Cls O arrow.r Typ O, quad [I]_R mapsto O_L(I) " 的类"$
 
 == 18.2　素理想
 
-在本章中，始终设 $R$ 是分式域为 $F = F r a c R$ 的戴德金整环，$B$ 是一个有限维简单 $F$-代数，且 $O subset B$ 是一个 $R$-序。
+在本章中，始终设 $R$ 是分式域为 $F = Frac R$ 的戴德金整环，$B$ 是一个有限维简单 $F$-代数，且 $O subset B$ 是一个 $R$-序。
 
 *18.2.1.* 设 $I subset O$ 是一个非零双边理想。由注 16.2.10 可知，$I$ 自动是一个 $R$-格：$I F subset B$ 是 $B$ 的双边理想，因此由于 $B$ 是简单的且 $I ne {0}$，必有 $I F = B$。
 
@@ -89,7 +89,7 @@ $I J subset P implies I subset P " or " J subset P,$
 
 (b) 若 $P subset O$ 是一个非零素双边 $O$-理想，则 $p = P c a p R$ 是 $R$ 的非零素理想，并且 $O/P$ 是域 $R/p$ 上的有限维简单代数。]
 
-*证明.* 我们遵循 Reiner [Rei2003, 定理 22.3]。(a) 中的蕴含方向 $(R i g h t a r r o w)$ 由引理 18.2.6 得出。反过来，设 $P$ 是一个非零素双边 $O$-理想，并令 $p = P c a p R$。我们证明 $p$ 是非零素理想。由 18.2.1，$P$ 是一个 $R$-格，所以 $p ne {0}$；由于 $1 n o t i n P$，有 $p ne R$，故 $p$ 是非平凡理想。若 $a,b in R$，且 $a b in p$，则 $(a O)(b O) subset P$；由于 $P$ 是素理想，$a O subset P$ 或 $b O subset P$，因此 $a in p$ 或 $b in p$。
+*证明.* 我们遵循 Reiner [Rei2003, 定理 22.3]。(a) 中的蕴含方向 $(arrow.r.double)$ 由引理 18.2.6 得出。反过来，设 $P$ 是一个非零素双边 $O$-理想，并令 $p = P c a p R$。我们证明 $p$ 是非零素理想。由 18.2.1，$P$ 是一个 $R$-格，所以 $p ne {0}$；由于 $1 in.not P$，有 $p ne R$，故 $p$ 是非平凡理想。若 $a,b in R$，且 $a b in p$，则 $(a O)(b O) subset P$；由于 $P$ 是素理想，$a O subset P$ 或 $b O subset P$，因此 $a in p$ 或 $b in p$。
 
 现在令 $J/P = rad(O/P)$，即 $O/P$ 的雅各布森根（见第 7.4 节）。由引理 7.4.8，理想 $J/P$ 是幂零的；由 (18.2.5)，可得 $J/P = {0}$。因此由引理 7.4.2，$O/P$ 是半单的，进而由韦德伯恩–阿廷定理（主定理 7.3.10），它是若干简单 $R/p$-代数的乘积。但 $O/P$ 的简单分量是彼此相消的双边理想；再次由 (18.2.5)，只能有一个分量，因此 $O/P$ 是简单的。于是 $O/P$ 没有非平凡理想，且 $P$ 是极大理想。□
 
@@ -107,14 +107,14 @@ $I J subset P implies I subset P " or " J subset P,$
 
 我们先在序的一般情形下考察可逆性，然后再讨论极大序。Auslander–Goldman [AG60] 建立了简单代数上戴德金整环的极大序的一般理论。该理论的一项重要成果是这类序的分类：它们是除代数中的极大序上某个有限生成投射模的自同态环。关于极大序的相当一般的处理，参见 Reiner 的著作 [Rei2003]；特别是这里介绍的理想理论也见 Reiner [Rei2003, §§22–23]。
 
-#lem("18.3.1")[设 $J$ 是一个双边 $O$-理想，不要求它可逆。若 $J s u b s e t n e q O$，则 $J^(-1) s u p s e t n e q O$。]
+#lem("18.3.1")[设 $J$ 是一个双边 $O$-理想，不要求它可逆。若 $J subset.neq O$，则 $J^(-1) supset n e q O$。]
 
-*证明.* $R$-格 $J^(-1)$ 满足 $J^(-1) s u p e r s e t.eq O$ 且 $O_L(J^(-1)) subset.eq O_R(J)=O$；交换左右后同样成立。
+*证明.* $R$-格 $J^(-1)$ 满足 $J^(-1) supset.eq O$ 且 $O_L(J^(-1)) subset.eq O_R(J)=O$；交换左右后同样成立。
 
 我们遵循 Reiner [Rei2003, Lemma 23.4] 的论证（他称该证明“令人费解”）。为导出矛盾，假设 $J^(-1)=O$。由于 $J subset O$，存在包含 $J$ 的极大双边 $O$-理想 $M$。于是 $M^(-1) subset.eq J^(-1)=O$。由引理 18.2.6，$M$ 是素理想。取非零的 $a in R sect J^(-1)$。由引理 18.2.8，$a O$ 包含若干素双边 $O$-理想的乘积，因此
-$ M s u p e r s e t.eq a O s u p e r s e t.eq P_1 P_2 dots P_r, $
+$ M supset.eq a O supset.eq P_1 P_2 dots P_r, $
 其中每个 $P_i$ 都是素理想。不妨设 $r in ZZ_(>0)$ 在具有此性质的情形中是最小的。由于 $P_1 dots P_r subset.eq M$ 且 $M$ 是素理想，必有 $P_i subset.eq M$，由命题 18.2.7 得 $P_i=M$。于是
-$ M s u p e r s e t.eq a O s u p e r s e t.eq J_1 M J_2, $
+$ M supset.eq a O supset.eq J_1 M J_2, $
 其中 $J_1,J_2$ 是双边 $O$-理想。由 $a^(-1)J_1 M J_2 subset.eq O$，得到 $J_1(a^(-1)M J_2)J_1 subset.eq J_1$，所以根据定义，
 $ a^(-1)M J_2 J_1 subset.eq O_L(J_1)=O. $
 因此 $M(a^(-1)J_2J_1)M subset.eq M$，且 $a^(-1)J_2J_1 subset.eq M^(-1) subset.eq O$，从而 $J_2J_1 subset.eq a O$。这说明 $a O$ 包含 $r-1$ 个素双边 $O$-理想的乘积 $J_2J_1$，与 $r$ 的最小性矛盾。□
@@ -130,12 +130,12 @@ $ J I=I I^(-1)I subset.eq I, $
 所以 $J subset.eq O_L(I)=O$，且 $J$ 是双边 $O$-理想。我们有
 $ J J^(-1)=I I^(-1)J^(-1) subset.eq O, $
 从而 $I^(-1)J^(-1) subset.eq I^(-1)$，因此 $J^(-1) subset.eq O_R(I^(-1))$。此外，
-#eqn("18.3.3")[$O_R(I^(-1)) s u p e r s e t.eq O_L(I)=O;$]
+#eqn("18.3.3")[$O_R(I^(-1)) supset.eq O_L(I)=O;$]
 但 $O$ 是极大序，所以式 (18.3.3) 中的等号成立，从而 $J^(-1) subset.eq O$。另一方面 $O subset.eq J^(-1)$，故 $J^(-1)=O$。若 $J subset O$，则由引理 18.3.1 得到矛盾；所以 $J=O$，证明完成。□
 
 把这些结果结合起来，我们得到以下定理。
 
-#thm("18.3.4")[设 $R$ 是 Dedekind 整环，$F=F r a c R$，$B$ 是一个单 $F$-代数，且 $O subset.eq B$ 是极大 $R$-序。则：
+#thm("18.3.4")[设 $R$ 是 Dedekind 整环，$F=Frac R$，$B$ 是一个单 $F$-代数，且 $O subset.eq B$ 是极大 $R$-序。则：
 
 (a) 双边理想的乘法是交换的：若 $I,J$ 是双边 $O$-理想，则 $I J=J I$。
 
@@ -167,7 +167,7 @@ $
 #eqn("18.3.7")[${P r i m e "双边" O-"理想"} arrow {R "的素理想"}, quad P mapsto P sect R$]
 
 此外，若 $R$ 是整体环，则存在正合列
-#eqn("18.3.8")[$0 arrow.r Idl(R) arrow.r Idl(O) arrow.r.long b i g o p l u s_(p mid D) ZZ slash 2ZZ arrow.r 0, \
+#eqn("18.3.8")[$0 arrow.r Idl(R) arrow.r Idl(O) arrow.r.long plus.o.big_(p divides D) ZZ slash 2ZZ arrow.r 0, \
 a mapsto O a O,$]
 其中 $D=disc_R(B)$。
 
@@ -229,8 +229,8 @@ $ Pic_R(O) tilde.eq Pic_R(O'), $
 
 本节剩下的任务是考察 $Pic_R(O)$ 的结构；为此，我们假设 $B$ 是 $F$ 上的四元数代数。
 
-*18.4.8.* 假设 $O$ 是极大 $R$-序，且 $F=F r a c R$ 是整体域。对式 (18.3.8) 的前两项除以 $PIdl(R)$，得到正合列
-#eqn("18.4.9")[$0 arrow.r Cl_R arrow.r Pic_R(O) arrow.r.long b i g o p l u s_(p mid D) ZZ slash 2ZZ arrow.r 0.$]
+*18.4.8.* 假设 $O$ 是极大 $R$-序，且 $F=Frac R$ 是整体域。对式 (18.3.8) 的前两项除以 $PIdl(R)$，得到正合列
+#eqn("18.4.9")[$0 arrow.r Cl_R arrow.r Pic_R(O) arrow.r.long plus.o.big_(p divides D) ZZ slash 2ZZ arrow.r 0.$]
 
 尽管该序列未必分裂，但它确实表明，极大序 $O$ 的皮卡群与类群 $Cl_R$ 相差不远；其差异恰好由在 $B$ 中分歧的素理想所度量。
 
@@ -240,18 +240,18 @@ $ Pic_R(O) tilde.eq Pic_R(O'), $
 
 *证明.* 若 $O$ 是极大序，则将式 (18.4.9) 与 $Cl_R$ 的有限性，以及只有有限多个素理想 $p$ 整除判别式 $D$ 这一事实结合起来即可。
 
-现在设 $O$ 是一个 $R$-序。取一个包含 $O$ 的极大 $R$-序 $O' s u p e r s e t.eq O$。我们按照习题 17.3 的方法定义集合映射：
+现在设 $O$ 是一个 $R$-序。取一个包含 $O$ 的极大 $R$-序 $O' supset.eq O$。我们按照习题 17.3 的方法定义集合映射：
 $ Pic_R(O) arrow.r Pic_R(O'), quad [I] mapsto [O'I O']. $
 
 按 $F^times$ 的倍数取类是定义良好的，并且
-$I'=O'I O' s u p e r s e t.eq I$
+$I'=O'I O' supset.eq I$
 是一个 $R$-格，其左右序都包含 $O'$；但由于 $O'$ 是极大序，这两个序都等于 $O'$，而 $I'$ 是可逆的。
 
 由第一段以及 $op("Pic")_R(O')$ 的有限性可知，经过缩放后，我们可以假设 $I'$ 只有有限多个可能性。但存在非零的 $r i n R$ 使得 $r O'subset.eq O$，于是
 $
-I'=O'I O'subset.eq (r^(-1)O)I(r^(-1)O)=r^(-2)I s u b s e t.eq r^(-2)I',
+I'=O'I O'subset.eq (r^(-1)O)I(r^(-1)O)=r^(-2)I subset.eq r^(-2)I',
 $
-从而 $r^2I'subset.eq I s u b s e t.eq I'$；由于 $I'/r^2I'$ 是有限群，这就说明 $I$ 只有有限多个可能性。$square$
+从而 $r^2I'subset.eq I subset.eq I'$；由于 $I'/r^2I'$ 是有限群，这就说明 $I$ 只有有限多个可能性。$square$
 
 #rem("18.4.11")[皮卡群的研究具有相当一般性。Fröhlich [Frö73] 对此作了详细研究；另见 Curtis–Reiner [CR87, §55]。]
 
@@ -261,7 +261,7 @@ $
 
 令 $op("PIdl")(O)l e q o p("Idl")(O)$ 为主双边分式 $O$-理想所成的子群（由 16.5.4，它们都是可逆的）。令
 $
-N_(B^times)(O)=\{a l p h a i n B^times:alpha^(-1)O a l p h a=O\}
+N_(B^times)(O)=\{alpha i n B^times:alpha^(-1)O alpha=O\}
 $
 为 $B^times$ 中 $O$ 的正规化子。
 
@@ -271,12 +271,12 @@ $
 $
 其中映射为
 $
-alpha mapsto O a l p h a O.
+alpha mapsto O alpha O.
 $
 ]
 
-*证明.* 当且仅当 $alpha O=O a l p h a$ 时，$a l p h a i n N_(B^times)(O)$；而这又当且仅当 $O a l p h a O$ 是主双边分式 $O$-理想，见习题 16.17。因此，这给出了一个满射群同态
-$N_(B^times)(O) arrow.r op("PIdl")(O)$。其核是满足 $alpha O=O$ 的 $a l p h a i n B^times$ 所成的集合，而这个正规子群恰好是 $O^times$。$square$
+*证明.* 当且仅当 $alpha O=O alpha$ 时，$alpha i n N_(B^times)(O)$；而这又当且仅当 $O alpha O$ 是主双边分式 $O$-理想，见习题 16.17。因此，这给出了一个满射群同态
+$N_(B^times)(O) arrow.r op("PIdl")(O)$。其核是满足 $alpha O=O$ 的 $alpha i n B^times$ 所成的集合，而这个正规子群恰好是 $O^times$。$square$
 
 #prop("18.5.3")[存在群同构
 $
@@ -284,7 +284,7 @@ N_(B^times)(O)/(F^times O^times) arrow.r op("PIdl")(O)/op("PIdl")(R),
 $
 其中
 $
-alpha F^times O^times mapsto "class of " O a l p h a O.
+alpha F^times O^times mapsto "class of " O alpha O.
 $
 
 若 $op("PIdl")(O) t r i n o r m a l op("Idl")(O)$ 为正规子群，则同构 (18.5.4) 诱导出自然正合序列
@@ -294,7 +294,7 @@ arrow.r op("Idl")(O)/op("PIdl")(O) arrow.r 0,
 $
 其中
 $
-alpha F^times O^times mapsto "class of " O a l p h a O.
+alpha F^times O^times mapsto "class of " O alpha O.
 $
 ]
 
@@ -302,7 +302,7 @@ $
 $
 N_(B^times)(O)/O^times tilde.eq op("PIdl")(O).
 $
-在此映射下，$F^t i m e s l e q N_(B^times)(O)$ 的像由形如 $O a O$（其中 $a i n F^times$）的双边理想组成；我们有
+在此映射下，$F^times l e q N_(B^times)(O)$ 的像由形如 $O a O$（其中 $a i n F^times$）的双边理想组成；我们有
 $
 O a O=O
 $
@@ -358,17 +358,17 @@ quad quad
 [I] mapsto "class of " O_L(I).
 $
 
-重新使用我们的记号，设 $B$ 是中心单 $F$-代数，且 $O s u b s e t B$ 是一个 $R$-序。
+重新使用我们的记号，设 $B$ 是中心单 $F$-代数，且 $O subset B$ 是一个 $R$-序。
 
-#prop("18.5.10")[映射 $I m a p s t o[I]$ 诱导出双射
+#prop("18.5.10")[映射 $I mapsto[I]$ 诱导出双射
 $
-op("PIdl")(O)b a c k s l a s h o p("Idl")(O)
+op("PIdl")(O)without o p("Idl")(O)
 arrow.r
 \{[I]i n o p("Cls")(O):O_L(I) tilde.eq O\}.
 $
 ]
 
-*证明.* 设 $O'$ 是与 $O$ 同型的一个序。由于 (17.4.14) 是满射，存在 $[I]i n o p("Cls")(O)$ 使得 $O_L(I) tilde.eq O'$。我们可以自由地用一个同构的序替换 $O'$，所以不妨设 $O_L(I)=O'$。对于所有满足 $O_L(I') tilde.eq O'$ 的 $[I']i n o p("Cls")(O)$（即遍历该纤维），由于当 $a l p h a i n B^times$ 时
+*证明.* 设 $O'$ 是与 $O$ 同型的一个序。由于 (17.4.14) 是满射，存在 $[I]i n o p("Cls")(O)$ 使得 $O_L(I) tilde.eq O'$。我们可以自由地用一个同构的序替换 $O'$，所以不妨设 $O_L(I)=O'$。对于所有满足 $O_L(I') tilde.eq O'$ 的 $[I']i n o p("Cls")(O)$（即遍历该纤维），由于当 $alpha i n B^times$ 时
 $
 O_L(alpha I')=alpha O'alpha^(-1),
 $
@@ -376,7 +376,7 @@ $
 
 于是我们定义映射
 $
-op("PIdl")(O')b a c k s l a s h o p("Idl")(O')
+op("PIdl")(O')without o p("Idl")(O')
 arrow.r
 \{[I']i n o p("Cls")(O):O_L(I')=O'\},
 quad quad
@@ -421,7 +421,7 @@ $
 
 *证明.* 第一个等式由引理 17.4.13 和命题 18.5.10，计算各纤维的大小而得。第二个等式代入 (18.5.8)，并使用 18.4.7。$square$
 
-#cor("18.5.13")[设 $O_i$ 是 $op("Typ")(O)$ 的代表元。对于每个 $i$，取一个连接 $O_i,O$-理想 $I_i$，并令 $J_(i,j)$ 为 $op("PIdl")(O_i)b a c k s l a s h o p("Idl")(O_i)$ 的代表元。则集合
+#cor("18.5.13")[设 $O_i$ 是 $op("Typ")(O)$ 的代表元。对于每个 $i$，取一个连接 $O_i,O$-理想 $I_i$，并令 $J_(i,j)$ 为 $op("PIdl")(O_i)without o p("Idl")(O_i)$ 的代表元。则集合
 $
 \{J_(i,j)I_i\}_(i,j)
 $
@@ -431,13 +431,13 @@ $
 
 #rem("18.5.14")[当 $op("PIdl")(O) t r i n o r m a l op("Idl")(O)$ 时，在命题 18.5.10 中，我们将类集 $op("Cls")(O)$ 写成阿贝尔群的不交并。这个双射不是规范的，这是因为我们选择了一个连接理想；因此，不作任何选择时，我们只能得到在群
 $
-op("PIdl")(O')b a c k s l a s h o p("Idl")(O')
+op("PIdl")(O')without o p("Idl")(O')
 $
 作用下的主齐空间（即挠子）的不交并。]
 
 == 习题
 
-除非另有说明，设 $R$ 是分式域为 $F=op("Frac")(R)$ 的戴德金整环，设 $B$ 是有限维单 $F$-代数，且 $O s u b s e t.eq B$ 是一个 $R$-序。
+除非另有说明，设 $R$ 是分式域为 $F=op("Frac")(R)$ 的戴德金整环，设 $B$ 是有限维单 $F$-代数，且 $O subset.eq B$ 是一个 $R$-序。
 
 #exer("18.1")[证明下列命题等价：
 
@@ -448,13 +448,13 @@ $
 O_L(I)=O_R(I)=O;
 $
 
-(c) 对所有满足 $I s u b s e t.eq O$ 的双边 $O$-理想 $I$，都有
+(c) 对所有满足 $I subset.eq O$ 的双边 $O$-理想 $I$，都有
 $
 O_L(I)=O_R(I)=O$。]
 
 #exer("18.2")[证明零理想是 $O$ 的素理想。]
 
-#exer("18.3")[设 $J s u b s e t.eq O$ 是环论意义下的非零双边 $O$-理想，即 $J$ 是一个在 $O$ 的左、右乘法下均封闭的加法子群。证明 $J$ 是一个 $R$-格。]
+#exer("18.3")[设 $J subset.eq O$ 是环论意义下的非零双边 $O$-理想，即 $J$ 是一个在 $O$ 的左、右乘法下均封闭的加法子群。证明 $J$ 是一个 $R$-格。]
 
 #exer("18.4")[设 $R$ 是一个 DVR，极大理想为 $frak(p)$，并设
 $
@@ -524,39 +524,39 @@ op("PGL")_n(k) arrow.r op("Idl")(O).
 $
 推出 $op("Idl")(O)$ 不是阿贝尔群。]
 
-#exer("18.8")[证明定理 18.3.4 对 $B$ 为半单 $F$-代数的情形仍成立（但仍假设 $O s u b s e t.eq B$ 为极大序）。【提示：将 $B$ 分解为单 $F$-代数的乘积。】]
+#exer("18.8")[证明定理 18.3.4 对 $B$ 为半单 $F$-代数的情形仍成立（但仍假设 $O subset.eq B$ 为极大序）。【提示：将 $B$ 分解为单 $F$-代数的乘积。】]
 
 #exer("18.9")[设 $O$ 为极大序，且
 $
-P_1,dots,P_r s u b s e t.eq O
+P_1,dots,P_r subset.eq O
 $
 是互异的素双边理想。令
 $
-I:=p r o d_(i=1)^r P_i^(e_i),
+I:=product_(i=1)^r P_i^(e_i),
 quad quad
-J:=p r o d_(i=1)^r P_i^(f_i),
+J:=product_(i=1)^r P_i^(f_i),
 $
 其中 $e_i,f_i i n bb(Z)$。
 
-(a) 证明 $I s u b s e t.eq O$ 当且仅当对所有 $i=1,dots,r$ 都有 $e_i g e q 0$；在此情形存在环同构
+(a) 证明 $I subset.eq O$ 当且仅当对所有 $i=1,dots,r$ 都有 $e_i g e q 0$；在此情形存在环同构
 $
-O/I tilde.eq p r o d_(i=1)^r O/P_i^(e_i).
+O/I tilde.eq product_(i=1)^r O/P_i^(e_i).
 $
 
-(b) 证明 $I s u p s e t.eq J$ 当且仅当对所有 $i$ 都有 $e_i l e q f_i$。
+(b) 证明 $I supset.eq J$ 当且仅当对所有 $i$ 都有 $e_i l e q f_i$。
 
 (c) 证明
 $
-I+J=p r o d_(i=1)^r P_i^(min(e_i,f_i))
+I+J=product_(i=1)^r P_i^(min(e_i,f_i))
 $
 且
 $
-I c a p J=p r o d_(i=1)^r P_i^(max(e_i,f_i)).
+I c a p J=product_(i=1)^r P_i^(max(e_i,f_i)).
 $]
 
-#exer("18.10")[▷ 证明引理 18.4.4：证明分式双边 $O$-理想 $I,J s u b s e t.eq B$ 作为 $R$-上的 $O$-双模同构，当且仅当存在 $a i n F^times$ 使得 $J=a I$。【提示：参见引理 19.5.1。】]
+#exer("18.10")[▷ 证明引理 18.4.4：证明分式双边 $O$-理想 $I,J subset.eq B$ 作为 $R$-上的 $O$-双模同构，当且仅当存在 $a i n F^times$ 使得 $J=a I$。【提示：参见引理 19.5.1。】]
 
-#exer("18.11")[设 $K s u p s e t.eq F$ 是有限可分扩张，且 $S$ 是 $R$ 在 $K$ 中的整闭包。证明映射
+#exer("18.11")[设 $K supset.eq F$ 是有限可分扩张，且 $S$ 是 $R$ 在 $K$ 中的整闭包。证明映射
 $
 I mapsto I tensor_R S
 $

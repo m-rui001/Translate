@@ -37,15 +37,15 @@
       #text(size: 18pt, fill: rgb("#1a3c6e"))[#it]
     ]
   }
-  show heading.where(level: 2): it => block(above: 1.35em, below: 0.75em)[
+  show heading.where(level: 2): it => block(above: 1.35em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 14pt, fill: rgb("#1a3c6e"))[#it]
   ]
-  show heading.where(level: 3): it => block(above: 1.15em, below: 0.6em)[
+  show heading.where(level: 3): it => block(above: 1.15em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 12pt, fill: rgb("#233d5c"))[#it]
   ]
-  show heading.where(level: 4): it => block(above: 0.95em, below: 0.45em)[
+  show heading.where(level: 4): it => block(above: 0.95em, below: 0.8em)[
     #set par(first-line-indent: 0em)
     #text(size: 10.8pt, fill: rgb("#233d5c"))[#it]
   ]

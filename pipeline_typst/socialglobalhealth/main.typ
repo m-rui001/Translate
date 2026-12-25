@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 #show: book
@@ -10,8 +11,8 @@
   title: ("全球公共卫生的", "社会科学视角"),
   orig: "Social Science Perspectives on Global Public Health",
   tags: "全球健康 · 公共卫生 · 社会科学 · 卫生政策",
-  authors: "Vincent La Placa　Julia Morgan　编",
-  authors_orig: "Routledge · 2023",
+  authors: "文森特·拉普拉卡　朱莉娅·摩根　编",
+  authors_orig: "Vincent La Placa · Julia Morgan · Routledge · 2023",
   pub: "Routledge　·　2023",
   foot: "中文全译本",
 ))

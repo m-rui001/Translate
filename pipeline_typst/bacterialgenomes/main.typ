@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "template.typ": *
 #show: book
 
@@ -20,6 +21,7 @@
   #text(font: ("Noto Sans SC", "Microsoft YaHei"), size: 18pt, weight: "bold", fill: accent)[插图与表格目录]
 ]
 #v(0.5em)
+#show outline.entry: set par(first-line-indent: 0pt, justify: false, leading: 0.68em, spacing: 0.25em)
 #outline(title: none, target: figure.where(kind: image), depth: 1, indent: 0pt)
 #v(1.0em)
 #outline(title: [*表格*], target: figure.where(kind: table), depth: 1, indent: 0pt)

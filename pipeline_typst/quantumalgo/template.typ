@@ -55,12 +55,12 @@
     ]
   }
   // 节标题
-  show heading.where(level: 3): it => block(above: 1.25em, below: 0.68em)[
+  show heading.where(level: 3): it => block(above: 1.25em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 14pt, fill: accent, it)
   ]
   // 小节标题
-  show heading.where(level: 4): it => block(above: 1.0em, below: 0.5em)[
+  show heading.where(level: 4): it => block(above: 1.0em, below: 0.8em)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.5pt, fill: rgb("#24496f"), it)
   ]
@@ -145,8 +145,8 @@
 )[
   #grid(
     columns: (1fr, 3.2em),
-    align(center)[#body],
-    align(right, text(size: 9pt, fill: ink-soft)[(#num)]),
+    align(center + horizon)[#body],
+    align(right + horizon, text(size: 9pt, fill: ink-soft)[(#num)]),
   )
 ]
 
@@ -238,7 +238,7 @@
 
 #let cols = math.upright("cols")
 
-#let subseteq = math.upright("subseteq")
+#let subseteq = sym.subset.eq
 
 #let Aut = math.upright("Aut")
 
@@ -291,7 +291,7 @@
 
 #let STD = math.upright("STD")
 
-#let setminus = math.upright("setminus")
+#let setminus = sym.without
 
 #let ll = math.upright("ll")
 
@@ -339,7 +339,7 @@
 
 #let Ac = math.upright("Ac")
 
-#let hbar = math.upright("hbar")
+#let hbar = sym.planck
 
 #let iHt = math.upright("iHt")
 

@@ -156,7 +156,7 @@
 }
 
 // ---------- 图 3.1：旧金山湾区捷运（BART）官方线路图 ----------
-#let fig-3-1() = image("figures/fig3-1.jpg", width: 82%)
+#let fig-3-1() = image("figures/fig3-1.svg", width: 82%)
 
 // ---------- 图 5.1：输入与输出处桥接的模型描述 ----------
 #let fig-5-1() = canvas(length: 1cm, {

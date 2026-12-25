@@ -69,11 +69,11 @@
   draw.line(P(546, 62), P(534, 56), stroke: 1.6pt)
   draw.line(P(546, 62), P(534, 68), stroke: 1.6pt)
   // 箭头上方条件
-  draw.content(P(441, 20), text(size: 12pt, weight: "bold")[1,4-diazabicyclo octane], anchor: "center")
+  draw.content(P(441, 20), text(size: 12pt, weight: "bold")[1,4-二氮杂双环辛烷], anchor: "center")
   draw.content(P(441, 44), text(size: 12pt, weight: "bold")[Cs#sub[2]CO#sub[3]], anchor: "center")
   // 箭头下方条件
   draw.content(P(441, 91), text(size: 12pt, weight: "bold")[cyclohexane/MeCN], anchor: "center")
-  draw.content(P(441, 116), text(size: 12pt, weight: "bold")[24 h, reflux], anchor: "center")
+  draw.content(P(441, 116), text(size: 12pt, weight: "bold")[24 h，回流], anchor: "center")
 
   // ===================================================================
   // 4. 右侧产物：反式-2,3-二取代环丙烷（虚线楔键 / 实线楔键）

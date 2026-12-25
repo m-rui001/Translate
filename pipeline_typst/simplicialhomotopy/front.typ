@@ -73,6 +73,8 @@
 
 // ---------- 前言 ----------
 #pagebreak(weak: true)
+#set page(numbering: "i")
+#counter(page).update(1)
 #heading(level: 1, numbering: none, outlined: true, bookmarked: true)[前言]
 #v(-0.3em)
 #block(below: 1.0em)[
@@ -181,3 +183,6 @@
 本书的核心是发展单纯对象与树状对象的同伦理论。希望学习 Joyal 模型结构但已熟悉单纯集与模型范畴基础的读者，可以直接从第 8 章读起，并在需要时回查第 5 章。树状集的同伦理论在第 9 章中展开，树状空间的同伦理论在第 12 章中展开。第 13 章解释如何用树状空间来模拟操作子与无穷操作子上的代数。最后的第 14 章最终解释树状对象如何作为操作子的模型。
 
 #toc-page()
+#pagebreak(weak: true)
+#counter(page).update(1)
+#set page(numbering: "1")

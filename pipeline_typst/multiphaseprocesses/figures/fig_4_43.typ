@@ -17,7 +17,7 @@
 #let c-ink = rgb("#221F20") // 原图文字/线条的近黑色
 #let c-green = rgb("#89C763") // 漏斗的绿色
 #let c-gray = rgb("#555555") // 轴线的深灰
-#set text(font: ("Arial", "Noto Sans SC"), size: 9.5pt, fill: c-ink, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 6.37pt, fill: c-ink, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -79,20 +79,20 @@
     draw.line(P(x, 58), P(x, y), stroke: stem-stroke)
     draw.circle(P(x, y), radius: 6.2 * u, fill: c-ink, stroke: none)
     // 竖线上方的示例数量（加粗）
-    draw.content(P(x, 34), [ #text(weight: "bold", size: 10pt, label) ])
+    draw.content(P(x, 34), [ #text(weight: "bold", size: 6.71pt, label) ])
   }
 
   // -------------------------------------------------------------------
   // 5) 文本标签
   // -------------------------------------------------------------------
   // 各阶段的名称（居中对齐，位于横轴上方）
-  draw.content(P(209, 316), align(center, [#text(size: 12pt)[Homogeneous #linebreak() Catalysis in #linebreak() TMS]]))
-  draw.content(P(434, 304), align(center, [#text(size: 12pt)[Catalyst #linebreak() Recycling]]))
-  draw.content(P(662, 304), align(center, [#text(size: 12pt)[Continuous #linebreak() Operation]]))
-  draw.content(P(886, 304), align(center, [#text(size: 12pt)[Industrial #linebreak() Application]]))
+  draw.content(P(209, 316), align(center, [#text(size: 8.05pt)[Homogeneous #linebreak() Catalysis in #linebreak() TMS]]))
+  draw.content(P(434, 304), align(center, [#text(size: 8.05pt)[Catalyst #linebreak() Recycling]]))
+  draw.content(P(662, 304), align(center, [#text(size: 8.05pt)[Continuous #linebreak() Operation]]))
+  draw.content(P(886, 304), align(center, [#text(size: 8.05pt)[Industrial #linebreak() Application]]))
 
   // 横轴标题
-  draw.content(P(522, 403), [#text(weight: "bold", size: 14.5pt)[Technological Progress in TMS]])
+  draw.content(P(522, 403), [#text(weight: "bold", size: 9.73pt)[TMS 的技术进步]])
   // 纵轴标题（逆时针旋转 90°）
-  draw.content(P(28, 206), rotate(-90deg, reflow: true)[#text(weight: "bold", size: 14.5pt)[Number of examples]])
+  draw.content(P(28, 206), rotate(-90deg, reflow: true)[#text(weight: "bold", size: 9.73pt)[示例数量]])
 })

@@ -198,7 +198,7 @@ ILU 类型有很多选项，如 `PCFactorSetLevels`（选项 `pc_factor_levels`�
 块 Jacobi 预条件器渐近上只能把系统求解加速到与子域数相关的因子，但实践中可能很有价值。
 - `PCASM`：加性 Schwarz 方法。每个进程基于局部变量及与邻近进程的一（或几）层连接，局部求解稍大的系统。实际上进程在重叠子域上求解系统。该预条件器可渐近把迭代次数降到 $O(1)$，但要求子域精确求解，实践中可能并非如此。
 
-#figbox("34.1", image("../figures/img/bjacobi.png", width: 80%), [块 Jacobi 与加性 Schwarz 预条件器示意：左为域和子域，右为对应子矩阵])
+#figbox("34.1", image("../figures/bjacobi.svg", width: 80%), [块 Jacobi 与加性 Schwarz 预条件器示意：左为域和子域，右为对应子矩阵])
 
 图34.1从矩阵和子域两方面说明这些预条件器。
 

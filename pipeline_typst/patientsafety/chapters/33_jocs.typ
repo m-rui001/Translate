@@ -17,8 +17,8 @@
       box(width: w * 1cm, height: h * 1cm, align(center + horizon, text(size: sz, fill: ink, t))),
       anchor: "center", frame: "rect", fill: fill, stroke: 0.8pt + c-main-d, padding: 4pt)
     // 顶部两大模块
-    bc(-3.6, 2.2, 6.0, 3.2, [*无过错补偿*\\ 申请（脑瘫报告）→ 审查 → 支付\\ 不论是否存在过失均予审查], fill: c-soft)
-    bc(3.6, 2.2, 6.0, 3.2, [*调查／预防*\\ 分娩机构：病历、出生记录、实验室数据等\\ 家庭：提出问题\\ 形成报告（20—30 页）], fill: c-soft)
+    bc(-3.6, 2.2, 6.0, 3.2, [*无过错补偿*#linebreak() 申请（脑瘫报告）→ 审查 → 支付#linebreak() 不论是否存在过失均予审查], fill: c-soft)
+    bc(3.6, 2.2, 6.0, 3.2, [*调查／预防*#linebreak() 分娩机构：病历、出生记录、实验室数据等#linebreak() 家庭：提出问题#linebreak() 形成报告（20—30 页）], fill: c-soft)
     // 中间向下箭头
     draw.line((0, 0.35), (0, -0.45), stroke: 2.6pt + c-main-d, mark: (end: "stealth", scale: 0.75, fill: c-main-d))
     // 底部目标条
@@ -52,10 +52,10 @@
       anchor: "center", frame: "rect", fill: fill, stroke: 0.8pt + c-main-d, padding: 4pt)
     let ar(x1, y1, x2, y2, col: c-main-d) = draw.line((x1, y1), (x2, y2), stroke: 1.15pt + col, mark: (end: "stealth", scale: 0.55, fill: col))
     // 四个主体
-    bc(-5.0, 0, 2.6, 1.7, [公共\\ 保险支付方], fill: c-soft)
-    bc(-1.7, 0, 2.6, 1.7, [孕妇\\ ／婴儿], fill: c-soft)
-    bc(1.7, 0, 2.7, 1.7, [分娩\\ 机构], fill: c-soft)
-    bc(5.0, 0, 2.6, 1.7, [赔偿\\ 保险公司], fill: c-soft)
+    bc(-5.0, 0, 2.6, 1.7, [公共#linebreak() 保险支付方], fill: c-soft)
+    bc(-1.7, 0, 2.6, 1.7, [孕妇#linebreak() ／婴儿], fill: c-soft)
+    bc(1.7, 0, 2.7, 1.7, [分娩#linebreak() 机构], fill: c-soft)
+    bc(5.0, 0, 2.6, 1.7, [赔偿#linebreak() 保险公司], fill: c-soft)
     // 横向流向
     ar(-3.65, 0.15, -3.05, 0.15)
     ar(-0.35, 0.15, 0.25, 0.15)
@@ -124,18 +124,18 @@ JQ 已配备七个小组委员会作为工作组制作调查报告。每个小�
       anchor: "center", frame: "rect", fill: fill, stroke: 0.8pt + c-main-d, padding: 4pt)
     let ar(x1, y1, x2, y2) = draw.line((x1, y1), (x2, y2), stroke: 1.0pt + c-main-d, mark: (end: "stealth", scale: 0.5, fill: c-main-d))
     // 左侧输入
-    bc(-5.2, 2.0, 3.2, 2.2, [分娩机构\\ 病历、实验室数据等\\ 机构资源数据], fill: c-soft)
-    bc(-5.2, -2.1, 3.2, 1.7, [监护人提问\\ 关于分娩、脑瘫等], fill: c-soft)
+    bc(-5.2, 2.0, 3.2, 2.2, [分娩机构#linebreak() 病历、实验室数据等#linebreak() 机构资源数据], fill: c-soft)
+    bc(-5.2, -2.1, 3.2, 1.7, [监护人提问#linebreak() 关于分娩、脑瘫等], fill: c-soft)
     // 中央确认与调查委员会
-    bc(-1.2, 2.0, 2.4, 2.2, [确认临床\\ 过程“事实”])
+    bc(-1.2, 2.0, 2.4, 2.2, [确认临床#linebreak() 过程“事实”])
     ar(-3.55, 2.0, -2.45, 2.0)
     ar(-5.2, -1.2, -5.2, 0.85)
     draw.line((-5.2, 0.85), (-1.2, 0.85), stroke: 1.0pt + c-main-d, mark: (end: "stealth", scale: 0.5, fill: c-main-d))
     draw.line((-0.2, 0.85), (1.0, 0.85), stroke: 1.0pt + c-main-d, mark: (end: "stealth", scale: 0.5, fill: c-main-d))
-    bc(3.0, 2.0, 3.6, 2.2, [调查委员会\\ 7 个小组委员会\\ 记录 A—G → 草案 → 最终报告], fill: c-accent-l)
+    bc(3.0, 2.0, 3.6, 2.2, [调查委员会#linebreak() 7 个小组委员会#linebreak() 记录 A—G → 草案 → 最终报告], fill: c-accent-l)
     // 右侧交付与公开
     ar(4.85, 2.0, 5.55, 2.0)
-    bc(5.2, -1.5, 3.2, 2.2, [交付分娩机构与家庭\\ 匿名公开于网站\\ 供科学研究使用], fill: white)
+    bc(5.2, -1.5, 3.2, 2.2, [交付分娩机构与家庭#linebreak() 匿名公开于网站#linebreak() 供科学研究使用], fill: white)
     // 底部技术支持
     ar(3.0, 0.85, 3.0, -0.35)
     draw.content((1.2, -2.6), box(width: 9.6cm, text(size: 7.4pt, fill: ink)[*技术协助秘书处（助产士、产科医生、技术员）*]), anchor: "center")
@@ -209,10 +209,10 @@ JOCS-CP 根据 LDP 框架启动调查程序，前提是调查报告将被分娩�
       box(width: w * 1cm, height: h * 1cm, align(center + horizon, text(size: sz, fill: ink, t))),
       anchor: "center", frame: "rect", fill: fill, stroke: 0.8pt + c-main-d, padding: 4pt)
     let ar(x1, y1, x2, y2) = draw.line((x1, y1), (x2, y2), stroke: 1.1pt + c-main-d, mark: (end: "stealth", scale: 0.55, fill: c-main-d))
-    bc(-4.0, 1.7, 5.6, 2.8, [*调查委员会*\\ 个案报告\\ 原因 / 评价 / 预防措施], fill: c-soft)
-    bc(4.0, 1.7, 5.6, 2.8, [*预防委员会*\\ 汇总个案报告\\ 汇总分析 / 主题分析 / 预防措施建议], fill: c-accent-l)
+    bc(-4.0, 1.7, 5.6, 2.8, [*调查委员会*#linebreak() 个案报告#linebreak() 原因 / 评价 / 预防措施], fill: c-soft)
+    bc(4.0, 1.7, 5.6, 2.8, [*预防委员会*#linebreak() 汇总个案报告#linebreak() 汇总分析 / 主题分析 / 预防措施建议], fill: c-accent-l)
     ar(-1.15, 1.7, 1.15, 1.7)
-    bc(0, -1.5, 13.2, 2.2, [*预防措施与分发*\\ A）调查报告：交付家庭与分娩机构 B）摘要报告：发布于网站\\ C）去除标识报告：经内部程序仅供研究使用\\ D）交付分娩机构、学术团体、政府等并公开上网], fill: white)
+    bc(0, -1.5, 13.2, 2.2, [*预防措施与分发*#linebreak() A）调查报告：交付家庭与分娩机构 B）摘要报告：发布于网站#linebreak() C）去除标识报告：经内部程序仅供研究使用#linebreak() D）交付分娩机构、学术团体、政府等并公开上网], fill: white)
     ar(-4.0, 0.25, -4.0, -0.35)
     ar(4.0, 0.25, 4.0, -0.35)
   })

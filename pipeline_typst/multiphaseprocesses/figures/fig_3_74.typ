@@ -15,7 +15,7 @@
 // 画布：原图 1025×687，宽 16 cm（宽高比保持不变）
 #let u = 16 / 1025
 #set page(width: 16cm, height: 687 * u * 1cm, margin: 0pt)
-#set text(font: ("Calibri", "Noto Sans SC"), size: 9pt, fill: black, lang: "zh", region: "cn")
+#set text(font: ("Calibri", "Noto Sans SC"), size: 6.01pt, fill: black, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -49,11 +49,11 @@
 
 // 右对齐的纵轴刻度数字
 #let ytick-label(y, txt) = draw.content(
-  P(x0 - 14, y), text(size: 9.5pt, txt), anchor: "east",
+  P(x0 - 14, y), text(size: 6.35pt, txt), anchor: "east",
 )
 // 居中的横轴刻度数字
 #let xtick-label(x, txt) = draw.content(
-  P(x, 608), text(size: 9.5pt, txt), anchor: "center",
+  P(x, 608), text(size: 6.35pt, txt), anchor: "center",
 )
 
 // 数据点形状 -----------------------------------------------------------
@@ -119,12 +119,12 @@
   // -------------------------------------------------------------------
   draw.content(
     P((x0 + x1) / 2, 654),
-    text(size: 14pt, weight: "bold")[Volume fraction oil φ#sub[d] [vol%]],
+    text(size: 9.35pt, weight: "bold")[Volume fraction oil φ#sub[d] [体积%]],
     anchor: "center",
   )
   draw.content(
     P(33, (y0 + y1) / 2),
-    text(size: 14pt, weight: "bold")[Vol. mass transfer coefficient k#sub[L]a [s#super[−1]]],
+    text(size: 9.35pt, weight: "bold")[Vol. mass transfer coefficient k#sub[L]a [s#super[−1]]],
     anchor: "center",
     angle: 90deg,
   )
@@ -138,7 +138,7 @@
   )
   draw.content(
     P(516, 240),
-    text(size: 14pt, weight: "bold")[phase inversion],
+    text(size: 9.35pt, weight: "bold")[相转化],
     anchor: "center",
     angle: 90deg,
   )
@@ -182,16 +182,16 @@
   rrect(770, 53, 1012, 270, 9)
   let cond-left = 806
   for (i, line) in (
-    "1-dodecene",
-    "water",
-    "hydrogen",
+    "1-十二烯",
+    "水",
+    "氢",
     "n = 1000 rpm",
     "p = 40 bar",
     "T = 90 ° C",
   ).enumerate() {
     draw.content(
       P(cond-left, 84 + i * 35.5),
-      text(size: 12.5pt, line),
+      text(size: 8.35pt, line),
       anchor: "west",
     )
   }
@@ -205,14 +205,14 @@
   let rows = (435, 471, 506, 541)
   // 水
   diamond(lx, rows.at(0), c-cyan, r: 8)
-  draw.content(P(tx, rows.at(0)), text(size: 12.5pt)[water], anchor: "west")
+  draw.content(P(tx, rows.at(0)), text(size: 8.35pt)[水], anchor: "west")
   // o/w 乳状液
   diamond(lx, rows.at(1), c-green, r: 8)
-  draw.content(P(tx, rows.at(1)), text(size: 12.5pt)[o/w emulsion], anchor: "west")
+  draw.content(P(tx, rows.at(1)), text(size: 8.35pt)[水包油型乳液], anchor: "west")
   // w/o 乳状液
   dot(lx, rows.at(2), c-red, r: 8)
-  draw.content(P(tx, rows.at(2)), text(size: 12.5pt)[w/o emulsion], anchor: "west")
+  draw.content(P(tx, rows.at(2)), text(size: 8.35pt)[油包水型乳液], anchor: "west")
   // 1-十二烯
   dot(lx, rows.at(3), c-orange, r: 8)
-  draw.content(P(tx, rows.at(3)), text(size: 12.5pt)[1-dodecene], anchor: "west")
+  draw.content(P(tx, rows.at(3)), text(size: 8.35pt)[1-十二烯], anchor: "west")
 })

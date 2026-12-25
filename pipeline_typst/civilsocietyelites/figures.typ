@@ -61,16 +61,16 @@
   draw.line((0.95, ypos(1)), (1.4, ypos(1)), stroke: 0.8pt + c1)
   draw.content((0.9, ypos(8) + 0.55), anchor: "east", text(size: 7.4pt, fill: c8, weight: "bold", "环境"))
   draw.line((0.95, ypos(8) + 0.55), (1.4, ypos(8) + 0.55), stroke: 0.8pt + c8)
-  // 右侧标签
+  // 右侧标签（显式微调纵坐标，避免中文标签互相重叠）
   let right = (
-    (1, "卫生", c2), (2, "人道主义援助与减贫", c5), (3, "儿童、母亲与妇女", c1),
-    (4, "环境", c8), (5, "宗教、文化与慈善", rgb("#b07aa1")), (5.5, "体育与休闲", c3),
-    (6, "教育与启蒙", c6), (6.9, "国防与国家", rgb("#8a9a4a")),
-    (7.8, "犯罪预防与康复", c7), (8.6, "住房", c4),
+    (1, "卫生", c2, 0.0), (2, "人道主义援助与减贫", c5, 0.0), (3, "儿童、母亲与妇女", c1, 0.0),
+    (4, "环境", c8, -0.32), (4, "宗教、文化与慈善", rgb("#b07aa1"), 0.36),
+    (5, "体育与休闲", c3, -0.18), (6, "国防与国家", rgb("#8a9a4a"), 0.0),
+    (7, "教育与启蒙", c6, 0.0), (8, "住房", c4, 0.31), (8, "犯罪预防与康复", c7, -0.29),
   )
   for rr in right {
-    let (r, txt, col) = rr
-    let yy = if r > 8 { ypos(8) + 0.6 } else if r > 6.2 { ypos(7) + 0.55 } else if r > 5.2 { ypos(6) + 0.6 } else { ypos(r) }
+    let (r, txt, col, dy) = rr
+    let yy = ypos(r) + dy
     draw.line((13.95, yy), (14.3, yy), stroke: 0.8pt + col)
     draw.content((14.4, yy), anchor: "west", text(size: 7.4pt, fill: col, weight: "bold", txt))
   }
@@ -186,16 +186,16 @@
 #let fig25() = canvas({
   // 每条：名称、颜色、三列（名次，数值）
   let items = (
-    ("国家", rgb("#b07aa1"), ((1, "11.9 %"), (1, "14.9 %"), (1, "15.4 %"))),
-    ("企业", rgb("#d98b8b"), ((2, "7.5 %"), (3, "12.2 %"), (3, "12.6 %"))),
-    ("企业协会", rgb("#c39a3d"), ((3, "6 %"), (4, "11 %"), (5, "9.1 %"))),
-    ("利益集团", rgb("#8fbf6a"), ((4, "3 %"), (6, "9.4 %"), (6, "8.4 %"))),
-    ("科学与教育", rgb("#8e7cc3"), ((4.6, ""), (5, "7.7 %"), (5, "7.7 %"))),
-    ("法律", rgb("#4fa3a5"), ((5.4, "1.5 %"), (6.6, "7.2 %"), (8, "4.9 %"))),
-    ("政治", rgb("#4a90d9"), ((5.9, ""), (7, "2.2 %"), (5, "7.7 %"))),
-    ("文化/媒体", rgb("#8a9a4a"), ((0, ""), (2, "none"), (2, "12.6 %"))),
-    ("军事", rgb("#6aa0c8"), ((0, ""), (0, ""), (9, "1.4 %"))),
-    ("工会", rgb("#e08aa8"), ((0, ""), (0, ""), (9.5, "0.7 %"))),
+    ("国家", rgb("#b07aa1"), ((1, "11.9 %"), (1, "14.9 %"), (1, "15.4 %")), 0.0),
+    ("企业", rgb("#d98b8b"), ((2, "7.5 %"), (3, "12.2 %"), (3, "12.6 %")), 0.0),
+    ("企业协会", rgb("#c39a3d"), ((3, "6 %"), (4, "11 %"), (5, "9.1 %")), 0.38),
+    ("利益集团", rgb("#8fbf6a"), ((4, "3 %"), (6, "9.4 %"), (6, "8.4 %")), 0.0),
+    ("科学与教育", rgb("#8e7cc3"), ((4.6, ""), (5, "7.7 %"), (5, "7.7 %")), 0.0),
+    ("法律", rgb("#4fa3a5"), ((5.4, "1.5 %"), (6.6, "7.2 %"), (8, "4.9 %")), 0.0),
+    ("政治", rgb("#4a90d9"), ((5.9, ""), (7, "2.2 %"), (5, "7.7 %")), -0.38),
+    ("文化/媒体", rgb("#8a9a4a"), ((0, ""), (2, "none"), (2, "12.6 %")), 0.0),
+    ("军事", rgb("#6aa0c8"), ((0, ""), (0, ""), (9, "1.4 %")), 0.08),
+    ("工会", rgb("#e08aa8"), ((0, ""), (0, ""), (9.5, "0.7 %")), -0.2),
   )
   let xs = (4.2, 7.9, 11.6)
   let ypos(r) = 10.4 - r * 0.87
@@ -218,17 +218,18 @@
     if b.at(0) > 0 { draw.line((xs.at(1), ypos(b.at(0))), (xs.at(2), ypos(c.at(0))), stroke: 1pt + col) }
   }
   for it in items {
-    let (name, col, vals) = it
-    // 左侧标签
+    let (name, col, vals, dy) = it
+    // 左侧标签（放在数值框左侧，避免被框遮挡）
     let r0 = vals.at(0).at(0)
     if r0 > 0 {
-      draw.content((3.9, ypos(r0)), anchor: "east", text(size: 7pt, fill: col, weight: "bold", name))
-      draw.line((3.95, ypos(r0)), (xs.at(0) - 0.9, ypos(r0)), stroke: 0.7pt + col)
+      draw.content((3.0, ypos(r0)), anchor: "east", text(size: 7pt, fill: col, weight: "bold", name))
+      draw.line((3.05, ypos(r0)), (xs.at(0) - 0.87, ypos(r0)), stroke: 0.7pt + col)
     }
     let r2 = vals.at(2).at(0)
     if r2 > 0 {
-      draw.content((12.0, ypos(r2)), anchor: "west", text(size: 7pt, fill: col, weight: "bold", name))
-      draw.line((xs.at(2) + 0.9, ypos(r2)), (11.95, ypos(r2)), stroke: 0.7pt + col)
+      let yl = ypos(r2) + dy
+      draw.content((12.76, yl), anchor: "west", text(size: 7pt, fill: col, weight: "bold", name))
+      draw.line((xs.at(2) + 0.87, ypos(r2)), (12.7, yl), stroke: 0.7pt + col)
     }
     for (ci, v) in vals.enumerate() {
       if v.at(0) > 0 and v.at(1) != "" and v.at(1) != "none" {

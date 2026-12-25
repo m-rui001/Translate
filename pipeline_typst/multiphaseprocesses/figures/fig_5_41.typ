@@ -18,7 +18,7 @@
 // 画布：原图比例 1049 : 546，宽 16 cm
 #let u = 16 / 1049
 #set page(width: 16cm, height: 546 * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -208,8 +208,8 @@
   label(534, 298, [L2], size: 9pt)
   label(538, 322, [D], size: 9.5pt)
   draw.content(P(516, 224), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=1 bar], anchor: "west")
-  label(555, 142, [天然气], size: 9pt)
-  label(541, 165, [回收], size: 9pt)
+  label(552, 149, [天然气], size: 9pt)
+  label(536, 172, [回收], size: 9pt)
 
   // ===================================================================
   // 四、塔顶 305 → CP305 → 306，回流至混合器；塔底 303 → P303 → 304，回流至混合器
@@ -235,8 +235,8 @@
   line((268, 381), (63, 381))
   arrow((63, 381), (63, 285), len: 7)
   label(155, 366, [304])
-  label(483, 404, text(weight: "bold")[催化剂], size: 9pt)
-  label(483, 434, text(weight: "bold")[回收], size: 9pt)
+  label(468, 398, text(weight: "bold")[催化剂], size: 9pt)
+  label(466, 423, text(weight: "bold")[回收], size: 9pt)
 
   // ===================================================================
   // 五、顶部溶剂回收回路：402 → P401 → 401 → 阀 406 → 406；405 下行至 C1
@@ -253,11 +253,11 @@
   draw.line(P(804, 34), P(812, 42), stroke: stroke(paint: c-ink, thickness: 0.9pt))
   arrow((815, 38), (870, 38))
   label(845, 25, [406])
-  label(744, 66, text(weight: "bold")[溶剂], size: 9pt)
-  label(744, 87, text(weight: "bold")[回收], size: 9pt)
-  // 405：阀底 → 下 → 左进入 C1 右侧
-  arrow((818, 224), (818, 50), len: 7) // 405 上行箭头指入阀底
-  arrow((818, 224), (730, 224), len: 7) // 405 向左进入 C1
+  label(743, 62, text(weight: "bold")[溶剂], size: 9pt)
+  label(743, 84, text(weight: "bold")[回收], size: 9pt)
+  // 405：阀底 → 下 → 左进入 C1 右侧（原图竖管在 x=812）
+  arrow((812, 224), (812, 50), len: 7) // 405 上行箭头指入阀底
+  arrow((812, 224), (732, 224), len: 7) // 405 向左进入 C1
   label(838, 160, [405])
 
   // ===================================================================
@@ -273,22 +273,22 @@
   // ===================================================================
   // 七、第一溶剂醇塔 C1（P = 0.1 bar）：塔顶 601 → H405 → 回塔；底部 403 → H403 → P403 → 404
   // ===================================================================
-  vessel(684, 215, 728, 337, r: 12)
-  label(701, 318, [C1], size: 9.5pt)
+  vessel(686, 215, 732, 337, r: 14)
+  label(696, 324, [C1], size: 9.5pt)
   // 601：C1 顶 → 上 → 右 → 下经 H405
-  line((706, 215), (706, 153))
-  line((706, 153), (755, 153))
-  arrow((755, 153), (755, 183), len: 7)
+  line((709, 215), (709, 153))
+  line((709, 153), (750, 153))
+  arrow((750, 153), (750, 169), len: 7)
   label(737, 140, [601])
-  hx(755, 194, r: 12.5, vertical: true)
-  label(770, 190, [H405], anchor: "west")
-  line((755, 204), (755, 224))
-  draw.content(P(732, 238), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=0.1 bar], anchor: "west")
-  // 塔旁竖排标注"溶剂 / 醇 / 柱"
-  label(750, 257, [溶剂], size: 9pt)
-  label(742, 279, [醇], size: 9pt)
-  label(750, 300, [柱], size: 9pt)
-  draw.content(P(735, 317), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=0.15 bar], anchor: "west")
+  hx(750, 186, r: 15, vertical: true)
+  label(770, 182, [H405], anchor: "west")
+  line((750, 201), (750, 224))
+  draw.content(P(736, 220), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=0.1 bar], anchor: "west")
+  // 塔旁竖排标注"溶剂 / 醇 / 柱"（塔右壁 x=732，右侧留白处自上而下排列）
+  label(756, 255, [溶剂], size: 9pt)
+  label(752, 273, [醇], size: 9pt)
+  label(756, 291, [柱], size: 9pt)
+  draw.content(P(728, 309), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=0.15 bar], anchor: "west")
   // 403：C1 底 → 下（经 H403 支路在 x=755）→ 右 → P403
   line((706, 337), (706, 396))
   // H403 支路：C1 右侧 y = 327 → x = 755 → 向下经 H403 → 汇入 403
@@ -299,10 +299,10 @@
   line((755, 371), (755, 396))
   label(680, 385, [403])
   // 403 汇合后向右进 P403，再经 404 入 C2
-  arrow((706, 396), (794, 396), len: 7)
-  pump(813.5, 396, r: 19.5, dir: 1)
-  label(813, 438, [P403])
-  arrow((833, 396), (896, 396))
+  arrow((706, 396), (783, 396), len: 7)
+  pump(803.5, 396, r: 19.5, dir: 1)
+  label(803, 432, [P403])
+  arrow((823, 396), (894, 396))
   label(858, 418, [404])
 
   // ===================================================================
@@ -321,10 +321,10 @@
   arrow((964, 343), (1026, 343), len: 7) // 504 向右采出
   arrow((958, 343), (938, 343), len: 7) // 回流进入 C2 右侧
   label(1002, 331, [504])
-  draw.content(P(941, 364), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=0.15 bar], anchor: "west")
-  label(977, 383, [N/iso], size: 9pt)
-  label(963, 402, [栏], size: 9pt)
-  draw.content(P(943, 430), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=0.225 bar], anchor: "west")
+  draw.content(P(941, 345), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=0.15 bar], anchor: "west")
+  label(958, 366, [N/iso], size: 9pt)
+  label(955, 386, [栏], size: 9pt)
+  draw.content(P(942, 409), text(size: 8.5pt, weight: "bold", fill: c-ink)[P=0.225 bar], anchor: "west")
   // 底部 503 回路：C2 右下 → H503 → 503 向右
   line((937, 448), (960, 448))
   arrow((958, 448), (938, 448), len: 6)

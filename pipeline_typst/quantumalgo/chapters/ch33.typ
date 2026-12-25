@@ -182,14 +182,15 @@ $ Delta(s) >= 2s(1-cos(pi/(k+1)))=Omega(1/k^2) $
 对于 $s > s^*$，基态满足 $cos p >= cos(pi/(k+2))$（如上所述）。对于第一激发态，我们将证明，式 (33.22) 的解不仅位于最右侧极点的左边，而且它与该极点之间的距离至少是该极点到 $cos p=1$ 的距离的一个常数比例。特别地，对于任意常数 $a>0$，都有
 
 #eqn("33.24")[
-$ frac(U_(k+1)(1-(1+a)(1-cos(pi/(k+1)))), U_k(1-(1+a)(1-cos(pi/(k+1))))) = frac(sin((k+2)cos^(-1)((1+a)cos(pi/(k+1))-a)), sin((k+1)cos^(-1)((1+a)cos(pi/(k+1))-a))) <= 1+pi sqrt(1+a)cot(pi sqrt(1+a)) $
+$ frac(U_(k+1)(1-(1+a)(1-cos(pi/(k+1)))), U_k(1-(1+a)(1-cos(pi/(k+1))))) = frac(sin((k+2)cos^(-1)((1+a)cos(pi/(k+1))-a)), sin((k+1)cos^(-1)((1+a)cos(pi/(k+1))-a))) \
+  <= 1+pi sqrt(1+a)cot(pi sqrt(1+a)) $
 ]
 
 #eqn("33.25")[
 $ = 1 + frac(pi sqrt(1+a) cot(pi sqrt(1+a)), k) + O(1/k^2) $
 ]
 
-其中第二行由泰勒展开得到。相比之下，
+其中式 (33.25) 由泰勒展开得到。相比之下，
 
 #eqn("33.26")[
 $ frac(k+2, k+1) = 1 + frac(1, k) + O(1/k^2). $

@@ -32,8 +32,8 @@
 
 #tableblock("4.2", [主动脉瓣与二尖瓣钙沉积的部位及其病理后果。], {
   datatable(([瓣膜], [钙沉积部位], [大体病理], [后果]), (
-    ([主动脉瓣], [瓣叶], [#align(center)[#image("../figures/fig4.2a.jpg", width: 30%)]], [狭窄]),
-    ([二尖瓣], [瓣环], [#align(center)[#image("../figures/fig4.2b.jpg", width: 30%)]], [#cell-list(([狭窄], [反流], [心律失常]))]),
+    ([主动脉瓣], [瓣叶], [#align(center)[#image("../figures/fig4.2a.svg", width: 30%)]], [狭窄]),
+    ([二尖瓣], [瓣环], [#align(center)[#image("../figures/fig4.2b.svg", width: 30%)]], [#cell-list(([狭窄], [反流], [心律失常]))]),
   ), widths: (0.18fr, 0.22fr, 0.34fr, 0.26fr))
 })
 

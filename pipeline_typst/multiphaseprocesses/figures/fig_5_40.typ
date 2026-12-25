@@ -8,7 +8,7 @@
 //     四个角部循环小箭头、顶部/底部气体出入箭头)；
 //  2) 右侧气-液分离罐(gas / organic / IL 三层)与溶剂-醛分离单元；
 //  3) 进料、合成气/烯烃进料、IL 循环、烯烃与溶剂循环管线；
-//  4) 图题文字 "Figure 5.39: …"；
+//  4) 图题文字 "图 5.39：……"；
 //  5) 下方 1-C8en → n-C9al → n-C9ol 与异构支路 i-C8en → i-C9al → i-C9ol 的
 //     反应网络(r1~r5，箭头上下标注 CO、H2 与反应编号)。
 // =====================================================================
@@ -102,9 +102,9 @@
   // 1) 顶部分段括号与标签
   // ------------------------------------------------------------------
   let segs = (
-    (158, 267, 212, [segment 1]),
-    (270, 468, 369, [segment 2]),
-    (476, 620, 548, [segment 3]),
+    (158, 267, 212, [区段 1]),
+    (270, 468, 369, [区段 2]),
+    (476, 620, 548, [区段 3]),
   )
   for (x0, x1, xm, lab) in segs {
     draw.line(
@@ -135,12 +135,12 @@
   // 主进料线 y=182：x=14..159，箭头进入反应器
   draw.line(P(14, 182), P(147, 182), stroke: line-st)
   draw.line(P(147, 176), P(160, 182), P(147, 188), stroke: line-st)
-  draw.content(P(30, 172), text(size: 9.6pt)[feed], anchor: "center")
+  draw.content(P(30, 172), text(size: 9.6pt)[进料], anchor: "center")
   // 顶部标签
-  draw.content(P(760, 81), text(size: 9.6pt)[alkene and solvent recycle], anchor: "center")
+  draw.content(P(760, 81), text(size: 9.6pt)[烯烃和溶剂回收], anchor: "center")
   // 底部标签
-  draw.content(P(142, 252), text(size: 9.6pt)[syngas], anchor: "center")
-  draw.content(P(142, 270), text(size: 9.6pt)[alkene], anchor: "center")
+  draw.content(P(142, 252), text(size: 9.6pt)[合成气], anchor: "center")
+  draw.content(P(142, 270), text(size: 9.6pt)[烯烃], anchor: "center")
 
   // ------------------------------------------------------------------
   // 3) 主反应器(水平多室，上下蓝色气体通道)
@@ -223,8 +223,8 @@
   draw.line(P(bx0, 197), P(bx1, 197), stroke: line-st)
   // 外框圆角
   draw.rect(P(bx0, by0), P(bx1, by1), fill: none, stroke: line-st, radius: 8 * u)
-  draw.content(P(723, 160), text(size: 9.6pt)[gas], anchor: "center")
-  draw.content(P(723, 187), text(size: 9.6pt)[organic], anchor: "center")
+  draw.content(P(723, 160), text(size: 9.6pt)[气体], anchor: "center")
+  draw.content(P(723, 187), text(size: 9.6pt)[有机], anchor: "center")
   draw.content(P(723, 216), text(size: 9.6pt)[IL], anchor: "center")
 
   // 分离罐 -> 溶剂-醛分离单元箭头
@@ -239,16 +239,16 @@
   let sy0 = 138
   let sy1 = 214
   draw.rect(P(sx0, sy0), P(sx1, sy1), fill: white, stroke: line-st, radius: 10 * u)
-  draw.content(P(891, 159), text(size: 9.6pt)[solvent-], anchor: "center")
-  draw.content(P(891, 181), text(size: 9.6pt)[aldehyde], anchor: "center")
-  draw.content(P(891, 203), text(size: 9.6pt)[separation], anchor: "center")
+  draw.content(P(891, 159), text(size: 9.6pt)[溶剂-], anchor: "center")
+  draw.content(P(891, 181), text(size: 9.6pt)[醛], anchor: "center")
+  draw.content(P(891, 203), text(size: 9.6pt)[分离], anchor: "center")
   // 底部出口箭头与产物标签
   draw.line(P(891, sy1), P(891, 238), stroke: line-st)
   draw.line(P(885, 234), P(891, 248), P(897, 234), stroke: line-st)
-  draw.content(P(891, 278), text(size: 9.6pt)[aldehydes], anchor: "center")
-  draw.content(P(891, 300), text(size: 9.6pt)[#("+ alcohols")], anchor: "center")
+  draw.content(P(891, 278), text(size: 9.6pt)[醛], anchor: "center")
+  draw.content(P(891, 300), text(size: 9.6pt)[#("+ 醇类")], anchor: "center")
   // IL 循环标签
-  draw.content(P(672, 278), text(size: 9.6pt)[IL recycle], anchor: "center")
+  draw.content(P(672, 278), text(size: 9.6pt)[离子液体循环], anchor: "center")
 
   // ------------------------------------------------------------------
   // 6) 图题(Figure 5.39: 加粗，后接正文两行)
@@ -256,9 +256,9 @@
   draw.content(
     P(10, 365),
     {
-      text(font: "Times New Roman", size: 13.5pt, weight: "bold")[Figure 5.39:]
+      text(font: "Times New Roman", size: 13.5pt, weight: "bold")[图5.39：]
       h(0.35em)
-      text(font: "Times New Roman", size: 13.5pt)[Technical approximation of the optimal reactor unit for the hydroformylation of]
+      text(font: "Times New Roman", size: 13.5pt)[用于以下物质加氢甲酰化的最佳反应器单元的技术近似值：]
     },
     anchor: "west",
   )

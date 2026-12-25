@@ -4,7 +4,7 @@
 //
 // 左：转化率/选择性随反应时间 t [h] 的变化（0~4 h），
 //     Reference、1h Stop、2h Stop 三条黑色曲线及两条红色转化率/选择性曲线；
-// 右：转化率与选择性随表面活性剂浓度 γ [wt%]（0~30 wt%）的变化。
+// 右：转化率与选择性随表面活性剂浓度 γ [重量%]（0~30 wt%）的变化。
 // =====================================================================
 #import "@preview/cetz:0.5.0": canvas, draw
 
@@ -113,15 +113,15 @@
   // 图例条目
   draw.line(P(101, 24), P(140, 24), stroke: ast)
   draw.circle(P(121, 24), radius: 2.4 * u, fill: c-ink, stroke: none)
-  draw.content(P(147, 24), text(size: 8.2pt)[Reference], anchor: "west")
+  draw.content(P(147, 24), text(size: 8.2pt)[参考], anchor: "west")
   draw.line(P(263, 24), P(276, 24), stroke: stroke(paint: c-ink, thickness: 1.5pt, dash: (7pt, 3pt)))
   draw.line(P(303, 24), P(314, 24), stroke: stroke(paint: c-ink, thickness: 1.5pt, dash: (7pt, 3pt)))
   draw.rect(P(286, 21), P(292, 27), fill: c-ink, stroke: none)
-  draw.content(P(318, 24), text(size: 8.2pt)[1h Stop], anchor: "west")
+  draw.content(P(318, 24), text(size: 8.2pt)[1小时停止], anchor: "west")
   draw.line(P(406, 24), P(419, 24), stroke: stroke(paint: c-ink, thickness: 1.5pt, dash: (9pt, 3pt, 2pt, 3pt)))
   draw.line(P(446, 24), P(458, 24), stroke: stroke(paint: c-ink, thickness: 1.5pt, dash: (9pt, 3pt, 2pt, 3pt)))
   draw.rect(P(431, 21), P(437, 27), fill: c-ink, stroke: none)
-  draw.content(P(462, 24), text(size: 8.2pt)[2h Stop], anchor: "west")
+  draw.content(P(462, 24), text(size: 8.2pt)[2h 停止], anchor: "west")
 
   // ===================== 右面板坐标框 =====================
   // 浅灰网格线（原图横向 20/40/60/80、纵向 5–25 wt%）
@@ -143,7 +143,7 @@
     draw.content(P(671, ry(v)), text(size: 8.2pt)[#str(v)], anchor: "east")
   }
   draw.content(P(636, 147), text(size: 10.5pt, rotate(-90deg, reflow: true)[\[%\]]), anchor: "center")
-  draw.content(P(858, 302), text(size: 11.5pt)[Surfactant concentration γ [wt%]], anchor: "center")
+  draw.content(P(858, 302), text(size: 11.5pt)[Surfactant concentration γ [重量%]], anchor: "center")
 
   // 右面板数据
   // 数值按原图右轴刻度（0→y=247.5、100→y=45，含网格线 20/40/60/80）读数
@@ -159,7 +159,7 @@
   draw.rect(P(842, 196), P(1030, 244), fill: white, stroke: ast, radius: 8 * u)
   draw.line(P(854, 211), P(892, 211), stroke: ast)
   draw.rect(P(870, 208), P(876, 214), fill: c-ink, stroke: none)
-  draw.content(P(898, 211), text(size: 8.2pt)[Conversion], anchor: "west")
+  draw.content(P(898, 211), text(size: 8.2pt)[转化率], anchor: "west")
   draw.line(P(854, 231), P(892, 231), stroke: stroke(paint: c-red, thickness: 1.5pt))
   dia(873, 231, c-red, r: 4.2)
   draw.content(P(898, 231), text(size: 8.2pt)[Selectivity#sub[TDC]], anchor: "west")

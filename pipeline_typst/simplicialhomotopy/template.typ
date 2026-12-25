@@ -185,11 +185,11 @@
     #set par(first-line-indent: 0pt)
     #text(size: 20pt, fill: accent, it)
   ]
-  show heading.where(level: 2): it => block(above: 1.25em, below: 0.6em, width: 100%)[
+  show heading.where(level: 2): it => block(above: 1.25em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 13.2pt, fill: accent2, it)
   ]
-  show heading.where(level: 3): it => block(above: 1.0em, below: 0.45em, width: 100%)[
+  show heading.where(level: 3): it => block(above: 1.0em, below: 0.8em, width: 100%)[
     #set par(first-line-indent: 0pt)
     #text(size: 11.2pt, fill: accent2, it)
   ]
@@ -215,7 +215,6 @@
 // ---------- 目录 ----------
 #let toc-page() = {
   page(numbering: "i")[
-    #counter(page).update(1)
     #set par(first-line-indent: 0pt)
     #set text(size: 10pt)
     #block(above: 0.3em, below: 1.1em)[

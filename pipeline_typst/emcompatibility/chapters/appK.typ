@@ -67,9 +67,9 @@ CISPR 11 与 CISPR 14：电磁炉属于 CISPR 14-1 和 CISPR 14-2 范围。微�
   [并非所有 ISM 频段全球统一。有些仅适用于特定地区（见图 K.1 和 K.2）。],
 ))
 
-#fig("K.1", [ITU 划分的 ISM 频段 [15]], image("../figures/figK.1.png", width: 70%))
+#fig("K.1", [ITU 划分的 ISM 频段 [15]], image("../figures/figK.1.svg", width: 70%))
 
-#fig("K.2", [ITU 划分的 ISM 频段 [2]], image("../figures/figK.2.png", width: 68%))
+#fig("K.2", [ITU 划分的 ISM 频段 [2]], image("../figures/figK.2.svg", width: 68%))
 
 #h3[K.2.2　CISPR 11：第 1 组、第 2 组]
 
@@ -89,7 +89,7 @@ CISPR 11 定义了两类 ISM 设备 [14]（表 K.1）：
   [#strong[B 类（较低发射限值，住宅）。] B 类设备适用于住宅区及类似区域，并连接到公共市电。],
 ))
 
-#tab("K.1", [CISPR 11 组与类], image("../figures/tabK.1.png", width: 92%))
+#tab("K.1", [CISPR 11 组与类], image("../figures/tabK.1.svg", width: 92%))
 
 #h3[K.2.4　CISPR 11：测试装置]
 
@@ -110,9 +110,9 @@ CISPR 11 定义了两类 ISM 设备 [14]（表 K.1）：
 
 与 EUT 典型应用一致，应通过改变设备配置使骚扰电平最大化。
 
-#fig("K.3", [桌面 EUT 辐射骚扰典型测量装置示例。测量布置应代表正常安装实践，并以转台垂直轴为中心 [14]], image("../figures/figK.3.png", width: 70%))
+#fig("K.3", [桌面 EUT 辐射骚扰典型测量装置示例。测量布置应代表正常安装实践，并以转台垂直轴为中心 [14]], image("../figures/figK.3.svg", width: 70%))
 
-#fig("K.4", [适用于传导和辐射骚扰测量的落地设备典型统一测试装置示例。CISPR 16-2-3 和 CISPR 16-2-1 给出了 EUT 及相关外围设备典型布置的更多示例 [14]], image("../figures/figK.4.png", width: 66%))
+#fig("K.4", [适用于传导和辐射骚扰测量的落地设备典型统一测试装置示例。CISPR 16-2-3 和 CISPR 16-2-1 给出了 EUT 及相关外围设备典型布置的更多示例 [14]], image("../figures/figK.4.svg", width: 66%))
 
 #h3[K.2.5　CISPR 11：测试限值]
 
@@ -146,7 +146,7 @@ CISPR 11 第 2 组 [14]：
 
 #fig("K.6", [测试场所第 1 组直流端口 CISPR 11 CE 电压限值 [14]], image("../figures/figK.6.png", width: 62%))
 
-#fig("K.7", [测试场所第 1 组直流端口 CISPR 11 CE 电流限值 [14]], image("../figures/figK.7.png", width: 60%))
+#fig("K.7", [测试场所第 1 组直流端口 CISPR 11 CE 电流限值 [14]], image("../figures/figK.7.svg", width: 60%))
 
 #fig("K.8", [测试场所第 1 组 CISPR 11 RE 限值 [14]], image("../figures/figK.8.png", width: 62%))
 
@@ -170,13 +170,13 @@ CISPR 11 第 2 组 [14]：
   [30 MHz 至 1000 MHz：电场辐射——第 2 组 A 类限值（图 K.13）。],
 ))
 
-#fig("K.10", [现场第 1 组 CISPR 11 磁场 RE 限值 [14]], image("../figures/figK.10.png", width: 62%))
+#fig("K.10", [现场第 1 组 CISPR 11 磁场 RE 限值 [14]], image("../figures/figK.10.svg", width: 62%))
 
-#fig("K.11", [现场第 1 组 CISPR 11 电场 RE 限值 [14]], image("../figures/figK.11.png", width: 62%))
+#fig("K.11", [现场第 1 组 CISPR 11 电场 RE 限值 [14]], image("../figures/figK.11.svg", width: 62%))
 
-#fig("K.12", [现场第 2 组 CISPR 11 磁场 RE 限值 [14]], image("../figures/figK.12.png", width: 62%))
+#fig("K.12", [现场第 2 组 CISPR 11 磁场 RE 限值 [14]], image("../figures/figK.12.svg", width: 62%))
 
-#fig("K.13", [现场第 2 组 CISPR 11 电场 RE 限值 [14]], image("../figures/figK.13.png", width: 62%))
+#fig("K.13", [现场第 2 组 CISPR 11 电场 RE 限值 [14]], image("../figures/figK.13.svg", width: 62%))
 
 #h2[K.3　射频发射：CISPR 32]
 
@@ -216,15 +216,15 @@ CISPR 32 规定了传导和辐射发射限值，见以下图片。A 类设备（
   [1 GHz 以上辐射发射限值（图 K.18）],
 ))
 
-#fig("K.14", [市电端口 CISPR 32 CE 限值 [3]], image("../figures/figK.14.png", width: 62%))
+#fig("K.14", [市电端口 CISPR 32 CE 限值 [3]], image("../figures/figK.14.svg", width: 62%))
 
-#fig("K.15", [电信/LAN 端口 CISPR 32 CE 电压限值 [3]], image("../figures/figK.15.png", width: 62%))
+#fig("K.15", [电信/LAN 端口 CISPR 32 CE 电压限值 [3]], image("../figures/figK.15.svg", width: 62%))
 
-#fig("K.16", [电信/LAN 端口 CISPR 32 CE 电流限值 [3]], image("../figures/figK.16.png", width: 62%))
+#fig("K.16", [电信/LAN 端口 CISPR 32 CE 电流限值 [3]], image("../figures/figK.16.svg", width: 62%))
 
-#fig("K.17", [1 GHz 以下 CISPR 32 RE 限值 [3]], image("../figures/figK.17.png", width: 62%))
+#fig("K.17", [1 GHz 以下 CISPR 32 RE 限值 [3]], image("../figures/figK.17.svg", width: 62%))
 
-#fig("K.18", [1 GHz 以上 CISPR 32 RE 限值 [3]], image("../figures/figK.18.png", width: 62%))
+#fig("K.18", [1 GHz 以上 CISPR 32 RE 限值 [3]], image("../figures/figK.18.svg", width: 62%))
 
 #h2[K.4　谐波电流：IEC 61000-3-2]
 
@@ -234,7 +234,7 @@ IEC 61000-3-2（谐波电流发射限值——每相输入电流 ≤16 A）是�
 
 图 K.19 给出带调光控制的照明设备电流曲线示例。电流曲线显示相移和谐波失真。
 
-#fig("K.19", [公共市电电流失真示例 [5]], image("../figures/figK.19.png", width: 62%))
+#fig("K.19", [公共市电电流失真示例 [5]], image("../figures/figK.19.svg", width: 62%))
 
 #h3[K.4.1　IEC 61000-3-2：适用范围]
 
@@ -261,7 +261,7 @@ IEC 61000-3-2 适用于：
 
 图 K.20 给出单相测量电路示例。测量设备应符合 IEC 61000-4-7：S = 电源；G = 电源开路电压；M = 测量设备；EUT = 被测设备；U = 测试电压；$I_h$ = 线路电流 $h$ 次谐波分量；$Z_M$ = 测量设备输入阻抗；$Z_S$ = 电源内部阻抗。
 
-#fig("K.20", [谐波电流测试装置], image("../figures/figK.20.png", width: 46%))
+#fig("K.20", [谐波电流测试装置], image("../figures/figK.20.svg", width: 46%))
 
 #h3[K.4.4　IEC 61000-3-2：限值]
 
@@ -282,20 +282,20 @@ IEC 61000-3-2 根据设备类别定义不同限值：
   [B 类：B 类设备限值为 A 类限值乘以因子 1.5。],
 ))
 
-#tab("K.2", [IEC 61000-3-2 A 类限值 [5]], image("../figures/tabK.2.png", width: 76%))
+#tab("K.2", [IEC 61000-3-2 A 类限值 [5]], image("../figures/tabK.2.svg", width: 76%))
 
 #blist((
   [C 类：额定功率 $>= 5$ W 且 $<= 25$ W：谐波电流不得超过 D 类功率相关限值（表 K.4 第 2 列）。三次谐波电流（以基波电流百分比表示）不得超过 86%，五次谐波不得超过 61%。此外，输入电流波形应使得：相对于基波供电电压任意过零点，在 $60 degree$ 或之前达到 5% 电流阈值，在 $65 degree$ 或之前达到峰值，在 $90 degree$ 之前不低于 5% 电流阈值。电流阈值为测量窗口内出现的最高绝对峰值 5%，相角测量在包含该绝对峰值的周期进行。频率高于 9 kHz 的电流分量不应影响此评估（可使用类似于 IEC 61000-4-7:2002 描述的滤波器）。THD（公式见上）不得超过 70%。三次谐波电流（以基波电流百分比表示）不得超过 35%，五次不超过 25%，七次不超过 30%，九次和十一次不超过 20%，二次不超过 5%。],
   [C 类：额定功率 $> 25$ W：对于带内置相位控制调光的白炽灯灯具且额定功率大于 25 W，输入电流谐波不得超过 A 类设备限值。对于任何其他额定功率大于 25 W 的照明设备，输入电流谐波不得超过表 K.3 中 C 类规定的相对限值。],
 ))
 
-#tab("K.3", [IEC 61000-3-2 C 类限值 [5]], image("../figures/tabK.3.png", width: 78%))
+#tab("K.3", [IEC 61000-3-2 C 类限值 [5]], image("../figures/tabK.3.svg", width: 78%))
 
 #blist((
   [D 类：D 类设备限值见表 K.4。],
 ))
 
-#tab("K.4", [IEC 61000-3-2 D 类限值 [5]], image("../figures/tabK.4.png", width: 96%))
+#tab("K.4", [IEC 61000-3-2 D 类限值 [5]], image("../figures/tabK.4.svg", width: 96%))
 
 #h2[K.5　闪烁：IEC 61000-3-3]
 
@@ -321,7 +321,7 @@ $Z_"ref"$ [Ω] 是国际商定的低压供电网络参考源阻抗。
 
 测试装置由以下部分组成 [6]（图 K.21）：G = 电压源；EUT = 被测设备；M = 测量设备；S = 含参考阻抗 $Z_"ref"$ [Ω] 和电压发生器输出阻抗的电源：$R_A = 0.24 thin Omega$、$j X_A = 0.15 thin Omega$（50 Hz）；$R_N = 0.16 thin Omega$、$j X_N = 0.10 thin Omega$（50 Hz）。
 
-#fig("K.21", [闪烁测试装置 [6]], image("../figures/figK.21.png", width: 48%))
+#fig("K.21", [闪烁测试装置 [6]], image("../figures/figK.21.svg", width: 48%))
 
 #h3[K.5.3　IEC 61000-3-3：限值]
 
@@ -351,9 +351,9 @@ IEC 61000-3-3 限值如下：
   [$d_"max"$：最大相对电压变化（两个半周期之间）不得超过：无附加条件时 4%；对于以下设备为 6%：手动开关；每天自动开关超过两次且配备不小于几十秒的延迟重启，或供电中断后手动重启。],
 ))
 
-#fig("K.22", [闪烁电压波动术语 [6]], image("../figures/figK.22.png", width: 56%))
+#fig("K.22", [闪烁电压波动术语 [6]], image("../figures/figK.22.svg", width: 56%))
 
-#fig("K.23", [矩形和等间隔电压变化的闪烁 $P_"st" = 1$ 曲线 [6]。曲线背后的概念：若 EUT 的性能位于 $P_"st" = 1$ 曲线下方，则认为对供电网络的骚扰在短期内可接受。备注：每分钟 1200 次电压波动导致 10 Hz 闪烁], image("../figures/figK.23.png", width: 56%))
+#fig("K.23", [矩形和等间隔电压变化的闪烁 $P_"st" = 1$ 曲线 [6]。曲线背后的概念：若 EUT 的性能位于 $P_"st" = 1$ 曲线下方，则认为对供电网络的骚扰在短期内可接受。备注：每分钟 1200 次电压波动导致 10 Hz 闪烁], image("../figures/figK.23.svg", width: 56%))
 
 #blist((
   [$d_"max"$ 继续：对于以下设备为 7%：使用时有人值守；每天自动或拟自动开启不超过两次，且供电中断后必须配备不小于几十秒的延迟重启（或手动重启）。],
@@ -375,23 +375,23 @@ IEC 61000-4-2 规定对来自操作人员和相邻物体的静电放电的抗扰
 
 ESD 发生器模拟人体放电。ESD 发生器选择的储能电容为 150 pF，代表人体的电容。此外，330 Ω 放电电阻代表手持金属物体（如钥匙或工具）时人体的源电阻。图 K.26 给出 ESD 发生器简化电路。空气放电测试时，用于接触放电的放电开关应闭合。
 
-#fig("K.24", [ESD 桌面设备测试装置 [8]], image("../figures/figK.24.png", width: 54%))
+#fig("K.24", [ESD 桌面设备测试装置 [8]], image("../figures/figK.24.svg", width: 54%))
 
-#fig("K.25", [ESD 桌面设备测试装置 [8]], image("../figures/figK.25.png", width: 50%))
+#fig("K.25", [ESD 桌面设备测试装置 [8]], image("../figures/figK.25.svg", width: 50%))
 
-#fig("K.26", [ESD 测试发生器 [8]], image("../figures/figK.26.png", width: 58%))
+#fig("K.26", [ESD 测试发生器 [8]], image("../figures/figK.26.svg", width: 58%))
 
 #h3[K.6.2　IEC 61000-4-2：测试等级]
 
 电压等级逐渐增加，直到达到所选最大严酷度等级。对 EUT（图 K.27）和耦合平面的放电对每种极性以至少 1 s 间隔进行（表 K.5 和 K.6）。表 K.7 有助于根据特定相对湿度水平和所涉及材料确定应用哪个测试等级。测试等级在相应产品（族）EMC 标准或通用 EMC 标准中规定。
 
-#fig("K.27", [ESD 放电电流波形 [8]], image("../figures/figK.27.png", width: 46%))
+#fig("K.27", [ESD 放电电流波形 [8]], image("../figures/figK.27.svg", width: 46%))
 
-#tab("K.5", [ESD 放电电流波形参数 [8]], image("../figures/tabK.5.png", width: 92%))
+#tab("K.5", [ESD 放电电流波形参数 [8]], image("../figures/tabK.5.svg", width: 92%))
 
-#tab("K.6", [ESD 测试电压等级 [8]], image("../figures/tabK.6.png", width: 62%))
+#tab("K.6", [ESD 测试电压等级 [8]], image("../figures/tabK.6.svg", width: 62%))
 
-#tab("K.7", [ESD 抗扰度测试等级选择说明 [8]], image("../figures/tabK.7.png", width: 92%))
+#tab("K.7", [ESD 抗扰度测试等级选择说明 [8]], image("../figures/tabK.7.svg", width: 92%))
 
 #h2[K.7　射频辐射抗扰度：IEC 61000-4-3]
 
@@ -415,7 +415,7 @@ IEC 61000-4-3 的目的是建立通用参考，以评估电气和电子设备暴
   [记录功率水平的设备。用于记录产生所需场强所需的功率水平。],
 ))
 
-#fig("K.28", [IEC 61000-4-3 RF 抗扰度测试装置 [9]], image("../figures/figK.28.png", width: 48%))
+#fig("K.28", [IEC 61000-4-3 RF 抗扰度测试装置 [9]], image("../figures/figK.28.svg", width: 48%))
 
 #h3[K.7.2　IEC 61000-4-3：测试等级]
 
@@ -435,7 +435,7 @@ IEC 61000-4-3 并不建议整个频率范围适用单一测试等级，而是应
   [X 类：X 为开放等级，可在产品标准或设备规格中协商规定。],
 ))
 
-#tab("K.8", [IEC 61000-4-3 RF 抗扰度测试等级 [9]], image("../figures/tabK.8.png", width: 70%))
+#tab("K.8", [IEC 61000-4-3 RF 抗扰度测试等级 [9]], image("../figures/tabK.8.svg", width: 70%))
 
 #h2[K.8　EFT：IEC 61000-4-4]
 
@@ -451,17 +451,17 @@ IEC 61000-4-4 的目的是建立通用且可重现的参考，以评估以下端
 
 群脉冲发生器输出信号由周期群脉冲包组成（每包 75 个脉冲）。群脉冲周期为 300 ms，重复周期为 10 µs（100 kHz）或 200 µs（5 kHz）（图 K.31）。
 
-#fig("K.29", [IEC 61000-4-4 EFT/群脉冲测试装置 [10]], image("../figures/figK.29.png", width: 46%))
+#fig("K.29", [IEC 61000-4-4 EFT/群脉冲测试装置 [10]], image("../figures/figK.29.svg", width: 46%))
 
-#fig("K.30", [EFT 电压群脉冲测试发生器 [10]], image("../figures/figK.30.png", width: 56%))
+#fig("K.30", [EFT 电压群脉冲测试发生器 [10]], image("../figures/figK.30.svg", width: 56%))
 
-#fig("K.31", [EFT 群脉冲脉冲包 [10]], image("../figures/figK.31.png", width: 58%))
+#fig("K.31", [EFT 群脉冲脉冲包 [10]], image("../figures/figK.31.svg", width: 58%))
 
 #h3[K.8.2　IEC 61000-4-4：测试等级]
 
 使用 5 kHz 重复频率是传统做法（表 K.9），但 100 kHz 更接近现实。产品委员会应确定哪些频率与特定产品或产品类型相关。例如某些产品中功率端口和信号端口可能没有明确区别，此时由产品委员会为测试目的作出决定。
 
-#tab("K.9", [IEC 61000-4-4 EFT（群脉冲）电压测试等级 [10]], image("../figures/tabK.9.png", width: 92%))
+#tab("K.9", [IEC 61000-4-4 EFT（群脉冲）电压测试等级 [10]], image("../figures/tabK.9.svg", width: 92%))
 
 上述测试等级对应的电磁环境类别 [10]：
 
@@ -494,9 +494,9 @@ IEC 61000-4-5 规定两种浪涌脉冲发生器：
 
 1.2/50 µs 和 10/700 µs 混合浪涌发生器的简化电路见图 K.32 和 K.33。有效输出阻抗：1.2/50 µs 发生器为 $2 thin Omega plus.minus 10%$，10/700 µs 发生器为 $40 thin Omega plus.minus 10%$。元件说明：$R_C$ 充电电阻；$C_C$ 储能电容；$R_S$ 脉冲持续时间整形电阻；$R_m$ 阻抗匹配电阻；$L_r$ 上升时间形成电感（1.2/50 µs）；$C_s$ 脉冲持续时间整形电容（0.2 µF，仅 10/700 µs）；$S_2$ 开关（连接外部匹配电阻时闭合，仅 10/700 µs）。
 
-#fig("K.32", [1.2/50 µs 浪涌电压测试发生器 [13]], image("../figures/figK.32.png", width: 62%))
+#fig("K.32", [1.2/50 µs 浪涌电压测试发生器 [13]], image("../figures/figK.32.svg", width: 62%))
 
-#fig("K.33", [10/700 µs 浪涌电压测试发生器 [13]], image("../figures/figK.33.png", width: 52%))
+#fig("K.33", [10/700 µs 浪涌电压测试发生器 [13]], image("../figures/figK.33.svg", width: 52%))
 
 浪涌发生器输出（或源）阻抗的选择取决于：电缆/导体类型（交流电源线、直流电源线、信号线等）；电缆和线路长度；建筑物内外条件；测试电压耦合方式（线间或线与地之间）。
 
@@ -510,9 +510,9 @@ IEC 61000-4-5 规定两种浪涌脉冲发生器：
 
 图 K.34 和 K.35 给出 1.2/50 µs 发生器和 10/700 µs 发生器开路电压与短路电流波形。
 
-#fig("K.34", [1.2/50 µs 浪涌发生器波形。(a) 开路电压波形 [13]。(b) 短路电流波形 [13]], image("../figures/figK.34.png", width: 42%))
+#fig("K.34", [1.2/50 µs 浪涌发生器波形。(a) 开路电压波形 [13]。(b) 短路电流波形 [13]], image("../figures/figK.34.svg", width: 42%))
 
-#fig("K.35", [10/700 µs 浪涌发生器波形。(a) 开路电压波形 [13]。(b) 短路电流波形 [13]], image("../figures/figK.35.png", width: 40%))
+#fig("K.35", [10/700 µs 浪涌发生器波形。(a) 开路电压波形 [13]。(b) 短路电流波形 [13]], image("../figures/figK.35.svg", width: 40%))
 
 #h3[K.9.2　IEC 61000-4-5：测试等级]
 
@@ -528,9 +528,9 @@ IEC 61000-4-5 规定两种浪涌脉冲发生器：
   [X 级：产品规格中规定的特殊条件。],
 ))
 
-#tab("K.10", [IEC 61000-4-5 浪涌电压测试等级 [13]], image("../figures/tabK.10.png", width: 68%))
+#tab("K.10", [IEC 61000-4-5 浪涌电压测试等级 [13]], image("../figures/tabK.10.svg", width: 68%))
 
-#tab("K.11", [IEC 61000-4-5 浪涌测试最大电流 [13]], image("../figures/tabK.11.png", width: 92%))
+#tab("K.11", [IEC 61000-4-5 浪涌测试最大电流 [13]], image("../figures/tabK.11.svg", width: 92%))
 
 #h2[K.10　射频传导抗扰度：IEC 61000-4-6]
 
@@ -555,9 +555,9 @@ IEC 61000-4-6 测试方法使 EUT 暴露于包含电场和磁场的骚扰源，�
   [去耦网络。去耦网络通常包含多个电感以在关注频率范围建立高共模阻抗，这取决于所用铁氧体材料。150 kHz 时电感必须至少 280 µH。有效电阻必须保持高：26 MHz 及以下 $>= 260 thin Omega$，26 MHz 以上 $>= 150 thin Omega$。],
 ))
 
-#fig("K.36", [IEC 61000-4-6 传导 RF 抗扰度测试装置 [11]], image("../figures/figK.36.png", width: 68%))
+#fig("K.36", [IEC 61000-4-6 传导 RF 抗扰度测试装置 [11]], image("../figures/figK.36.svg", width: 68%))
 
-#fig("K.37", [IEC 61000-4-6 RF 信号测试发生器 [11]], image("../figures/figK.37.png", width: 72%))
+#fig("K.37", [IEC 61000-4-6 RF 信号测试发生器 [11]], image("../figures/figK.37.svg", width: 72%))
 
 #h3[K.10.2　IEC 61000-4-6：测试等级]
 
@@ -570,7 +570,7 @@ EUT 承受 150 kHz 至 80 MHz 的 1 V、3 V 或 10 V 电动势（EMF）（表 K.
   [X 类：开放式抗扰度测试等级，可在相应产品标准或设备规格中商定并记录。],
 ))
 
-#tab("K.12", [IEC 61000-4-6 传导 RF 抗扰度测试等级 [11]], image("../figures/tabK.12.png", width: 76%))
+#tab("K.12", [IEC 61000-4-6 传导 RF 抗扰度测试等级 [11]], image("../figures/tabK.12.svg", width: 76%))
 
 #h2[K.11　磁场抗扰度：IEC 61000-4-8]
 
@@ -600,15 +600,15 @@ IEC 61000-4-8 适用于在不同地点使用的设备 [12]：住宅和商业场�
 
 测试在三个正交方向进行（通过把天线旋转 90°）。EUT 必须放在接地参考平面上方 10 cm 绝缘支架（例如干木）上。图 K.39 给出一些示例测试装置。
 
-#fig("K.38", [IEC 61000-4-8 测试发生器 [12]], image("../figures/figK.38.png", width: 44%))
+#fig("K.38", [IEC 61000-4-8 测试发生器 [12]], image("../figures/figK.38.svg", width: 44%))
 
-#fig("K.39", [IEC 61000-4-8 磁场抗扰度测试装置。(a) 小 EUT [12]。(b) 大 EUT [12]], image("../figures/figK.39.png", width: 42%))
+#fig("K.39", [IEC 61000-4-8 磁场抗扰度测试装置。(a) 小 EUT [12]。(b) 大 EUT [12]], image("../figures/figK.39.svg", width: 42%))
 
 #h3[K.11.3　IEC 61000-4-8：测试等级]
 
 特定产品所需抗扰度测试等级在相应 EMC 产品标准、EMC 族标准或通用 EMC 标准中规定（表 K.13）。抗扰度测试等级以 [A/m] 规定。自由空间中 1 A/m 磁场强度对应 1.26 µT 磁通密度。测试等级选择取决于 EUT 预期运行环境。因此应根据 EUT 在典型运行环境中可能遇到的磁场强度选择合适测试等级。设备可运行的环境分为五类：
 
-#tab("K.13", [IEC 61000-4-8 磁场抗扰度测试等级 [12]], image("../figures/tabK.13.png", width: 74%))
+#tab("K.13", [IEC 61000-4-8 磁场抗扰度测试等级 [12]], image("../figures/tabK.13.svg", width: 74%))
 
 #blist((
   [1 类：可使用电子束敏感设备的环境水平。例如含 CRT 显示器或电子显微镜的环境。],
@@ -630,7 +630,7 @@ IEC/EN 61000-4-11 EMC 标准是关于电压跌落、短时中断和电压变化�
 
 电压跌落或短时中断通常由公共市电网络故障引起。电压变化通常是连接到公共市电的负载变化的结果。
 
-#fig("K.40", [IEC 61000-4-11 测试装置示例 [7]], image("../figures/figK.40.png", width: 56%))
+#fig("K.40", [IEC 61000-4-11 测试装置示例 [7]], image("../figures/figK.40.svg", width: 56%))
 
 #h3[K.12.1　IEC 61000-4-11：适用范围]
 
@@ -654,15 +654,15 @@ IEC 61000-4-11 中的测试电平电压相对于设备额定电压（$U_T$）规
 
 电压跌落和中断测试等级见下表。表 K.14 和 K.15 中首选测试等级和持续时间考虑了眼 IEC 61000-2-8 信息。电压变化测试等级仅可选，因此此处不述。图 K.41、K.42 和 K.43 给出电压跌落和短时中断示例图。
 
-#tab("K.14", [IEC 61000-4-11 交流电压跌落测试等级 [7]], image("../figures/tabK.14.png", width: 92%))
+#tab("K.14", [IEC 61000-4-11 交流电压跌落测试等级 [7]], image("../figures/tabK.14.svg", width: 92%))
 
-#tab("K.15", [IEC 61000-4-11 交流电压中断测试等级 [7]], image("../figures/tabK.15.png", width: 92%))
+#tab("K.15", [IEC 61000-4-11 交流电压中断测试等级 [7]], image("../figures/tabK.15.svg", width: 92%))
 
-#fig("K.41", [IEC 61000-4-11 70% 电压跌落持续 25 个周期], image("../figures/figK.41.png", width: 56%))
+#fig("K.41", [IEC 61000-4-11 70% 电压跌落持续 25 个周期], image("../figures/figK.41.svg", width: 56%))
 
-#fig("K.42", [IEC 61000-4-11 40% 电压跌落 RMS], image("../figures/figK.42.png", width: 56%))
+#fig("K.42", [IEC 61000-4-11 40% 电压跌落 RMS], image("../figures/figK.42.svg", width: 56%))
 
-#fig("K.43", [IEC 61000-4-11 短时电压中断], image("../figures/figK.43.png", width: 56%))
+#fig("K.43", [IEC 61000-4-11 短时电压中断], image("../figures/figK.43.svg", width: 56%))
 
 #h2[K.13　住宅环境通用抗扰度水平：IEC 61000-6-1]
 

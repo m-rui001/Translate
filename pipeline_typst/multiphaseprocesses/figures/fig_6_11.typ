@@ -482,7 +482,7 @@
   big-arrow(645, 630, 690, 630, w: 26, h: 20, color: c-bar)
   big-arrow(645, 737, 690, 737, w: 26, h: 20, color: c-bar)
   // 代理模型公式 1
-  draw.content(P(742, 630), anchor: "center", text(size: 11pt, style: "italic", fill: c-ink)[TAC#sub[col] = f(x)])
+  draw.content(P(742, 630), anchor: "center", text(size: 11pt, style: "italic", fill: c-ink)[TAC#sub[列] = f(x)])
   // 代理模型公式 2（矩阵）
   draw.content(
     P(736, 738),
@@ -627,9 +627,9 @@
   draw.line(P(860, 982), P(860, 990), stroke: pf)
   draw.line(P(860, 992), P(856, 986), stroke: pf)
   draw.line(P(860, 992), P(864, 986), stroke: pf)
-  draw.content(P(882, 997), anchor: "center", text(size: 9.5pt, fill: c-ink)[Purge])
+  draw.content(P(882, 997), anchor: "center", text(size: 9.5pt, fill: c-ink)[吹扫])
   draw.line(P(918, 990), P(918, 995), stroke: pf)
   draw.line(P(918, 997), P(914, 991), stroke: pf)
   draw.line(P(918, 997), P(922, 991), stroke: pf)
-  draw.content(P(956, 997), anchor: "center", text(size: 9.5pt, fill: c-ink)[Product])
+  draw.content(P(956, 997), anchor: "center", text(size: 9.5pt, fill: c-ink)[产品])
 })

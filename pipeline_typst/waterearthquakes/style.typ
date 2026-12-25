@@ -25,7 +25,7 @@
     grid(
       columns: (1fr, auto),
       align(left, text(size: 8pt, name)),
-      align(right, text(size: 8pt, counter(page).display("1"))),
+      align(right, text(size: 8pt, counter(page).display())),
     )
     v(-2.5pt)
     line(length: 100%, stroke: 0.4pt + rule-gray)
@@ -48,7 +48,7 @@
     width: 170mm,
     height: 240mm,
     margin: (inside: 21mm, outside: 17mm, top: 20mm, bottom: 19mm),
-    numbering: "1",
+    numbering: none,
     header: running-header(),
   )
 
@@ -66,7 +66,7 @@
     })
   }
   // 二级标题
-  show heading.where(level: 2): it => block(above: 1.05em, below: 0.55em, {
+  show heading.where(level: 2): it => block(above: 1.05em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: accent, size: 13pt)
     if it.numbering != none {
       text(fill: accent)[#counter(heading).display("1.1")] + h(0.55em) + it.body
@@ -75,7 +75,7 @@
     }
   })
   // 三级标题
-  show heading.where(level: 3): it => block(above: 0.85em, below: 0.45em, {
+  show heading.where(level: 3): it => block(above: 0.85em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: rgb("#2b5f8a"), size: 11pt)
     if it.numbering != none {
       text(fill: rgb("#2b5f8a"))[#counter(heading).display("1.1.1")] + h(0.5em) + it.body
@@ -83,7 +83,7 @@
       it.body
     }
   })
-  show heading.where(level: 4): it => block(above: 0.7em, below: 0.35em, {
+  show heading.where(level: 4): it => block(above: 0.7em, below: 0.8em, {
     set text(font: ("Noto Sans SC", "Times New Roman"), weight: "bold", fill: rgb("#2b5f8a"), size: 10.2pt)
     it.body
   })

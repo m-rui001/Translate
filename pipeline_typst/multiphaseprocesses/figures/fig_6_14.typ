@@ -170,13 +170,19 @@
     let t = i / 7
     let px = AX + t * E1X
     let py = AY + t * E1Y + 13
-    draw.content(Q(px - 4, py), text(size: 7.5pt, txt), anchor: "center")
+    if i == 7 {
+      // 末端 “120” 右对齐，给压力轴起点的 “20” 留出空隙（原图两数分开）
+      draw.content(Q(px - 3, py), text(size: 7.5pt, txt), anchor: "east")
+    } else {
+      draw.content(Q(px - 4, py), text(size: 7.5pt, txt), anchor: "center")
+    }
   }
   // 压力刻度：20、26、28、30（沿 B→C 边外侧）
   for (i, txt) in ("20", "26", "28", "30").enumerate() {
     let t = i / 3
-    let px = AX + E1X + t * E2X + 8
-    let py = AY + E1Y + t * E2Y + 8
+    // 下移 14px，避免与竖轴底部的 0.3 刻度数字相压
+    let px = AX + E1X + t * E2X + 5
+    let py = AY + E1Y + t * E2Y + 15
     draw.content(Q(px, py), text(size: 7.5pt, txt), anchor: "west")
   }
   // 竖轴刻度：0.3~1.0（位于 C 棱右侧）
@@ -190,7 +196,8 @@
   draw.content(Q(110, 308), text(size: 18pt)[温度/℃], anchor: "center")
   draw.content(Q(296, 288), text(size: 18pt)[压力], anchor: "center")
   draw.content(Q(333, 124), text(size: 8.5pt)[转变], anchor: "center")
-  draw.content(Q(320, 196), text(size: 8.5pt)[bar], anchor: "center", angle: -45deg)
+  // 原图“bar”位于压力轴 28 刻度外侧下方（斜排），不得压住竖轴刻度数字
+  draw.content(Q(294, 253), text(size: 8.5pt)[bar], anchor: "center", angle: -45deg)
 }
 
 #canvas({
@@ -207,8 +214,9 @@
   panel(350)
   // 第三幅：蓝色高值区（右上角、中部、左下）
   panel(700, blue: (
-    (0.62, 0.85, 0.55, 1.0),
-    (0.35, 0.52, 0.42, 0.62),
-    (0.22, 0.38, 0.12, 0.26),
+    (0.64, 0.86, 0.78, 1.0),   // 右上角（脊顶）小片
+    (0.34, 0.54, 0.42, 0.70),  // 中部大块
+    (0.34, 0.54, 0.10, 0.26),  // 中下部块
+    (0.05, 0.18, 0.04, 0.14),  // 左下角贴边小块
   ))
 })

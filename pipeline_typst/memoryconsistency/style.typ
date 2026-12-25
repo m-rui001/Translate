@@ -67,7 +67,7 @@
 
 // 参考文献列表
 #let refs-list(body) = block(width: 100%)[
-  #set par(first-line-indent: 0em, leading: 0.62em, hanging-indent: 1.6em, justify: false)
+  #set par(first-line-indent: 0em, leading: 0.58em, spacing: 0.18em, hanging-indent: 1.6em, justify: false)
   #set text(size: 9.2pt)
   #body
 ]

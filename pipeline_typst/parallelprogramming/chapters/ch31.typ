@@ -15,7 +15,7 @@ PETSc 基于 SPMD 模型，所有对象表现得像并行存在、分布在所�
 
 例如，若有 $N$ 个分量的向量或 $N$ 行的矩阵，并有 $P$ 个进程，当 $P$ 整除 $N$ 时每个进程得到 $N/P$ 个分量或行；不能整除时余数分散到各进程。
 
-#figure(image("../figures/img/veclayout.png", width: 72%))
+#figure(image("../figures/veclayout.svg", width: 72%))
 
 分布方式是按连续块：10 个进程和 1000 个分量的向量中，进程 0 得到范围 $0...99$，进程 1 得到 $100...199$，等等。这个简单方案适合许多情形，但 PETSc 也有更复杂负载均衡设施。
 
@@ -380,7 +380,7 @@ PETSc 矩阵有多种类型，稀疏和稠密最重要。另一种可能是操�
 
 分布式矩阵按块行划分：每个进程存储一个块行，即连续的一组矩阵行，并存储该块行中所有元素。
 
-#figbox("31.1", image("../figures/img/parallel-matrix.png", width: 78%), [按块行划分矩阵])
+#figbox("31.1", image("../figures/parallel-matrix.svg", width: 78%), [按块行划分矩阵])
 
 要使矩阵向量乘积可执行，输入和输出向量需要按矩阵一致地划分。
 
@@ -412,7 +412,7 @@ MatSeqAIJSetPreallocation(A,PETSC_NULLPTR,rowlengths);
 
 对分布式矩阵，需要相对于矩阵块结构指定该上界。如图31.2所示，矩阵有对角部分和非对角部分。
 
-#figbox("31.2", image("../figures/img/petscmat.png", width: 78%), [矩阵的对角部分与非对角部分])
+#figbox("31.2", image("../figures/petscmat.svg", width: 78%), [矩阵的对角部分与非对角部分])
 
 对角部分描述耦合本进程上输入输出向量元素的矩阵元素。非对角部分包含与本进程之外元素相乘的矩阵元素，用于计算确实位于本进程的元素。
 

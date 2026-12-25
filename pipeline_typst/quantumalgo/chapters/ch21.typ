@@ -77,7 +77,7 @@ $O_x=(I⊗F_(ZZ_d))hat(O)_x(I⊗F_(ZZ_d)^dagger)$，
 
 考虑一个布尔函数 $f : {0,1}^n -> {0,1}$。如果对所有 $x in {0,1}^n$ 都有 $p(x)=f(x)$，我们就称多项式 $p in RR[x_1,dots,x_n]$ 表示 $f$。令 $deg(f)$ 表示表示 $f$ 的任意多项式的最低次数，则有 $Q_0(f) >= deg(f)/2$。
 
-为了处理有界误差算法，我们引入近似次数的概念。如果对所有 $x in {0,1}^n$ 都有 $|p(x)-f(x)| <= epsilon$，我们就称多项式 $p$ epsilon-表示 $f$。$f$ 的 epsilon-近似次数记作 $tilde(deg)_epsilon(f)$，它是 epsilon-表示 $f$ 的任意多项式的最低次数。显然，$Q_epsilon(f) >= tilde(deg)_epsilon(f)/2$。由于有界误差查询复杂度并不强烈依赖于具体的误差概率 $epsilon$，例如可以定义
+为了处理有界误差算法，我们引入近似次数的概念。如果对所有 $x in {0,1}^n$ 都有 $|p(x)-f(x)| <= epsilon$，我们就称多项式 $p$ $epsilon$-表示 $f$。$f$ 的 $epsilon$-近似次数记作 $tilde(deg)_epsilon(f)$，它是 $epsilon$-表示 $f$ 的任意多项式的最低次数。显然，$Q_epsilon(f) >= tilde(deg)_epsilon(f)/2$。由于有界误差查询复杂度并不强烈依赖于具体的误差概率 $epsilon$，例如可以定义
 $ tilde(deg)(f) := tilde(deg)_(1/3)(f). $
 
 现在，要给一个布尔函数的量子查询复杂度建立下界，只需给出其近似次数的下界。

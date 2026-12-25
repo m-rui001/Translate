@@ -1,0 +1,40 @@
+// 控制台输出转录：fig_ch05_x11（R 的 glm 摘要输出，30 行）
+// 原图 1456×1031，顶部横线 (1, 72, 1454)，底部横线 (1023, 72, 1454)。
+#import "/fig_code_kit.typ": codefig
+
+#codefig(
+  1456, 1031, 72,
+  (1, 72, 1454), (1023, 72, 1454),
+  (
+    "Call:",
+    "glm(formula = ClaimAmount/ClaimNb ~ OwnerAge + I(OwnerAge^2) +",
+    "   AreaGLM + RiskClass + VehAge + I(VehAge^2) + Gender + BonusClass,",
+    "   family = Gamma(link = \"log\"), data = mcdata0, weights = ClaimNb)",
+    "",
+    "Deviance Residuals:",
+    "   Min       1Q   Median       3Q      Max",
+    "-3.3683  -1.4585  -0.5979   0.4354   3.4763",
+    "",
+    "Coefficients:",
+    "           Estimate Std. Error t value Pr(>|t|)",
+    "(Intercept)    8.9737854  0.5532821  16.219  < 2e-16  ***",
+    "OwnerAge       0.1072781  0.0280862   3.820 0.000147  ***",
+    "I(OwnerAge^2) -0.0014508  0.0003489  -4.158 3.65e-05  ***",
+    "AreaGLM       -0.0768512  0.0368284  -2.087 0.037303  *",
+    "RiskClass      0.0615575  0.0327553   1.879 0.060651  .",
+    "VehAge        -0.2051148  0.0296184  -6.925 1.05e-11  ***",
+    "I(VehAge^2)    0.0062649  0.0015946   3.929 9.45e-05  ***",
+    "GenderMale     0.1085538  0.1673443   0.649 0.516772",
+    "BonusClass     0.0089004  0.0225371   0.395 0.693029",
+    "---",
+    "Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1",
+    "",
+    "(Dispersion parameter for Gamma family taken to be 1.536577)",
+    "",
+    "   Null deviance: 1368.0  on 655  degrees of freedom",
+    "Residual deviance: 1126.5  on 647  degrees of freedom",
+    "AIC: 14922",
+    "",
+    "Number of Fisher Scoring iterations: 11",
+  ),
+)

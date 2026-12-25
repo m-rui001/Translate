@@ -235,8 +235,8 @@
   draw.line(..pts, stroke: 1.05pt + _red)
   draw.line((lbar, 0.25), (lbar, 4.15), stroke: (paint: _ink, thickness: 0.6pt, dash: "dotted"))
   draw.line((0, 0.57), (lbar, 0.57), stroke: (paint: _ink, thickness: 0.5pt, dash: "dotted"))
-  draw.content((lbar, -0.38), text(size: 8pt)[$bar(L)$])
-  draw.content((0.2, 0.9), text(size: 8pt)[$bar(e)$])
+  draw.content((lbar, -0.38), text(size: 8pt)[$overline(L)$])
+  draw.content((0.2, 0.9), text(size: 8pt)[$overline(e)$])
   draw.content((0.75, 4.25), text(size: 8pt, _green)[$L^D$])
   draw.content((3.85, 4.25), text(size: 8pt, _red)[$"NSC"$])
   // 均衡点 E（NSC 与 LD 的交点）

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // ============================================================
 //  《代尔夫特计算基础（第二版）》中文译本 —— 主文件
 //  Stefan Hugtenburg & Neil Yorke-Smith

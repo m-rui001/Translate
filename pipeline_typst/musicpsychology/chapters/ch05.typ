@@ -82,7 +82,7 @@ Howard 提出了一种追踪儿童与音乐相关想象的方式（Sungurtekin, 
   set text(size: 8.8pt)
   set par(first-line-indent: 0pt, leading: 0.68em)
   table(
-    columns: (2.7em, 1fr),
+    columns: (auto, 1fr),
     stroke: (x, y) => (top: if y > 0 { 0.45pt + luma(130) } else { 0.8pt + luma(60) }, bottom: if y == wrows.len() * 3 - 1 { 0.8pt + luma(60) } else { none }),
     align: (left + top, left + top),
     inset: (x: 4pt, y: 2.6pt),

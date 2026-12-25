@@ -126,7 +126,7 @@ Carron 及同事（1998）定义群体凝聚力为涌现状态“反映群体追
 
 #tab("26.1", [群体凝聚力之外涌现状态示例。], block(width: 100%, {
   set text(size: 7.6pt)
-  set par(first-line-indent: 0pt, leading: 0.64em, spacing: 0.35em)
+  set par(first-line-indent: 0pt, justify: false, leading: 0.64em, spacing: 0.35em)
   table(
     columns: (0.14fr, 0.22fr, 0.18fr, 0.16fr, 0.3fr),
     align: (left + top, left + top, left + top, left + top, left + top),

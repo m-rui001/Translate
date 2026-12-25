@@ -74,7 +74,7 @@
   draw.rect(P(301, 145), P(496, 206), radius: 6 * u, fill: white, stroke: (paint: c-blk, thickness: 1.2pt))
   seq(((310, 162), (363, 162)), c-blk, thick: 1.8pt)
   m-square(337, 162, c-blk, h: 4.5)
-  draw.content(P(376, 162), anchor: "west", text(size: 10pt)[Conversion])
+  draw.content(P(376, 162), anchor: "west", text(size: 10pt)[转化率])
   seq(((310, 187), (363, 187)), c-red, thick: 1.8pt)
   m-diamond(337, 187, c-red, h: 5)
   draw.content(P(376, 187), anchor: "west", text(size: 10pt)[Selectivity#sub[TDC]])
@@ -91,7 +91,7 @@
   // 纵轴标题（旋转 -90°）
   draw.content(P(20, 175), anchor: "center", text(size: 10pt, rotate(-90deg, reflow: true)[[%]]))
   // 横轴标题
-  draw.content(P(300, 346), anchor: "center", text(size: 11pt)[Ligand: Metal Ratio [mol mol-1]])
+  draw.content(P(300, 346), anchor: "center", text(size: 11pt)[Ligand: Metal Ratio [mol·mol⁻¹]])
 
   // ===================================================================
   // 二、右面板：反应时间 → 1-十二碳烯转化率
@@ -130,7 +130,7 @@
   // 行 2：灰色菱形 + 3
   seq(((884, 231), (948, 231)), c-gray, thick: 1.8pt)
   m-diamond(915, 231, c-gray, h: 5.5)
-  draw.content(P(954, 231), anchor: "west", text(size: 10pt)[3 region])
+  draw.content(P(954, 231), anchor: "west", text(size: 10pt)[3区域])
   // 行 3：蓝色圆点 + 2（上划线）
   seq(((884, 256), (948, 256)), c-blu, thick: 1.8pt)
   m-circle(915, 256, c-blu, r: 4.5)

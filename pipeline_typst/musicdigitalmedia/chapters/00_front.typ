@@ -5,7 +5,7 @@
 #block(width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.74em, spacing: 0.55em)
   #set text(size: 9.4pt)
-  #grid(columns: (3.4em, 1fr), column-gutter: 0.6em, row-gutter: 0.5em,
+  #grid(columns: (auto, 1fr), column-gutter: 0.6em, row-gutter: 0.5em,
     [6.1a、6.1b、6.1c], [马克·费尔（Mark Fell）为其专辑《多稳态》（_Multistability_，2010）制作的 Max patch 的三种可视化呈现。鸣谢：马克·费尔与乔·斯内普。],
     [6.2], [阿尔（Al）复制进其 patch 的 gen~ karplus-strong 示例抽象内部 Max 代码的两个视图。鸣谢：乔·斯内普。],
     [6.3], [在 MacBook Pro（OS X，2014）上运行的阿尔的 karplusgen_with superfreq Max patch 照片。田野调查图像。鸣谢：乔·斯内普。],

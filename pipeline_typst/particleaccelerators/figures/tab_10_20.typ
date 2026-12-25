@@ -1,0 +1,5 @@
+// tab_10_20  Zgoubi 输入/输出清单（等宽文本矢量重排，OCR 布局重建）
+#set page(width: 15.00cm, height: 4.12cm, margin: 0.1cm)
+#set text(font: ("DejaVu Sans Mono", "Consolas", "Courier New"), size: 6.27pt, fill: black)
+#set par(leading: 0.85em, first-line-indent: 0pt, justify: false)
+#raw(block: true, "Track one particle\n\"OBJET'\n2029.47926                                                                 !Rigidityof18oMeVproton\n21\n284.894   30.516@.@.0.0.276852600      .0.              !Reference trajectory(number 1 in the 1l-set)\n11\nINCLUDE                                                   !Includethe3odegreesector dipoletriplet\n                                                                            ! withindedicatedLABELls,\n1@*-/RACCAMCell.inc[#S_RACCAMCell:#E_RACCAMCel1]                           !1o cells,acompletering\nREBELOTE'                   !Repeat sequence 999 times;'o.3':log count every other 1oopass tovideo\n9990.399                                                      !'gg':ignoreOBJETat subsequent passes\n\"END'")

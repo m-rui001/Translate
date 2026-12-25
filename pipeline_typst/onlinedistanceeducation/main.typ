@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 #import "../coverkit.typ": cover-page-kit
 #import "template.typ": *
 
@@ -78,7 +79,7 @@
 #block(width: 100%, {
   set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.5em)
   set text(size: 9.6pt)
-  grid(columns: (1fr, auto), column-gutter: 12pt,
+  grid(columns: (1fr, auto), column-gutter: 12pt, row-gutter: 0.45em,
     [图 5.1　英国高等教育学会（Advance HE）将就业能力融入高等教育的框架], context counter(page).at(<fig-5-1>).first(),
     [图 6.1　利益相关者显著性模型], context counter(page).at(<fig-6-1>).first(),
     [图 12.1　项目评估的重点], context counter(page).at(<fig-12-1>).first(),
@@ -91,7 +92,7 @@
 #block(width: 100%, {
   set par(first-line-indent: 0pt, leading: 0.78em, spacing: 0.42em)
   set text(size: 9.6pt)
-  grid(columns: (1fr, auto), column-gutter: 12pt,
+  grid(columns: (1fr, auto), column-gutter: 12pt, row-gutter: 0.38em,
     [表 5.1　远程学生预期的职业转换与就业能力需求], context counter(page).at(<tab-5-1>).first(),
     [表 6.1　在线学习是否具有战略性？], context counter(page).at(<tab-6-1>).first(),
     [表 8.1　布鲁姆分类学], context counter(page).at(<tab-8-1>).first(),

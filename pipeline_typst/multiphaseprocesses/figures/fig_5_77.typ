@@ -17,7 +17,7 @@
 // 画布尺寸按原图比例：1013 : 469，宽 24 cm
 #let u = 24 / 1013
 #set page(width: 24cm, height: 469 * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 17pt, fill: rgb("#221F20"), lang: "zh", region: "cn")
+#set text(font: ("Arial", "Noto Sans SC"), size: 10.74pt, fill: rgb("#221F20"), lang: "zh", region: "cn")
 
 // 原图像素坐标 → 画布坐标（cm，y 轴向上）
 #let P(x, y) = (x * u, -y * u)
@@ -156,20 +156,20 @@
   // --- 文字标注 ---
   // 左侧各层纵轴的变量名（数学斜体）
   // y^d：原图顶部被裁切，仅露出下半部分，这里贴近页顶摆放再现裁切效果
-  draw.content(P(16, 7), text(size: 20pt, $y^d$), anchor: "center")
-  draw.content(P(25, 146), text(size: 20pt, $x$), anchor: "center")
-  draw.content(P(27, 291), text(size: 20pt, $u$), anchor: "center")
+  draw.content(P(16, 7), text(size: 12.63pt, $y^d$), anchor: "center")
+  draw.content(P(25, 146), text(size: 12.63pt, $x$), anchor: "center")
+  draw.content(P(27, 291), text(size: 12.63pt, $u$), anchor: "center")
   // 时间轴变量名
-  draw.content(P(972, 440), text(size: 20pt, $t$), anchor: "center")
+  draw.content(P(972, 440), text(size: 12.63pt, $t$), anchor: "center")
   // 顶部两段被裁切的标题（只露出字脚，紧贴页顶）
-  draw.content(P(272.5, 0), text(size: 17pt)[measured & estimated], anchor: "north")
-  draw.content(P(528, 0), text(size: 17pt)[simulated], anchor: "north")
+  draw.content(P(272.5, 0), text(size: 10.74pt)[已测量和已估算], anchor: "north")
+  draw.content(P(528, 0), text(size: 10.74pt)[模拟的], anchor: "north")
   // 原图顶部把这两段标题裁掉了大半（仅露出字脚）：用两块白色矩形遮住文字上部再现裁切效果，
   // 遮挡范围避开 x=455 与 x=599 两条竖向虚线的顶端
   draw.rect(P(135, 0), P(449, 8), fill: white, stroke: none)
   draw.rect(P(461, 0), P(595, 8), fill: white, stroke: none)
   // 中层右侧：优化目标线说明
-  draw.content(P(805.5, 176), text(size: 17pt)[target for optimization], anchor: "center")
+  draw.content(P(805.5, 176), text(size: 10.74pt)[优化目标], anchor: "center")
   // 底层右侧：最优控制动作说明
-  draw.content(P(817, 320), text(size: 17pt)[optimal control actions], anchor: "center")
+  draw.content(P(817, 320), text(size: 10.74pt)[最优控制措施], anchor: "center")
 })

@@ -1,3 +1,4 @@
+#show "…": it => text(font: "Noto Serif SC", it)
 // 进化生态学中的模型
 // 原作者：Alan R. Rogers
 // 中文翻译：坟头草

@@ -45,21 +45,21 @@ show heading.where(level: 1): it => {
 }
 show heading.where(level: 2): it => block(
   above: 1.35em,
-  below: 0.72em,
+  below: 0.8em,
 )[
   #set text(size: 14pt, weight: "bold")
   #it.body
 ]
 show heading.where(level: 3): it => block(
   above: 1.05em,
-  below: 0.5em,
+  below: 0.8em,
 )[
   #set text(size: 11.5pt, weight: "bold")
   #it.body
 ]
 show heading.where(level: 4): it => block(
   above: 0.9em,
-  below: 0.4em,
+  below: 0.8em,
 )[
   #set text(size: 10.5pt, weight: "bold")
   #it.body
