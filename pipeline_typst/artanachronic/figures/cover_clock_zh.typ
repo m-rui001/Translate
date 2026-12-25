@@ -71,7 +71,6 @@
   txt(425, 402, [冷漠], size: 12pt)
   txt(390, 470, [敬畏], size: 12pt)
   txt(332, 500, [疲惫], size: 12pt)
-  txt(368, 502, [e], size: 10pt, style: "italic")
   txt(265, 466, [怀旧], size: 12pt)
   txt(196, 400, [狂喜], size: 12pt)
   txt(120, 312, [恐惧], size: 12pt)
