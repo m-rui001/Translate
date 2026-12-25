@@ -5,7 +5,7 @@
 // =====================================================================
 #import "@preview/cetz:0.5.3": canvas, draw
 
-#let W = 16
+#let W = 17
 #let u = W / 1087
 #let H = 261
 #let P(x, y) = (x * u, -y * u)
@@ -21,10 +21,10 @@
   draw.line(P(370, 46), P(370, 8), P(884, 8), P(884, 46), stroke: 1pt + black, mark: (both: ">", fill: black, scale: 0.4))
   draw.content(P(627, 18), text(size: 9pt)[随机顺序的 $n$-back / $k$-drive 任务], anchor: "center")
   // 主阶段框（六边形箭头块）：上排
-  let hex(x1, y1, x2, y2, t, fs: 9pt) = {
+  let hex(x1, y1, x2, y2, t, fs: 9pt, ty: 87) = {
     let a = 12
     draw.line(P(x1, y1), P(x2 - a, y1), P(x2, (y1 + y2) / 2), P(x2 - a, y2), P(x1, y2), close: true, fill: white, stroke: 0.8pt + black)
-    draw.content(P((x1 + x2) / 2, (y1 + y2) / 2), text(size: fs, t), anchor: "center")
+    draw.content(P((x1 + x2) / 2, ty), text(size: fs, t), anchor: "center")
   }
   let seg(x1, y1, x2, y2, t, fs: 7.5pt, fill: white) = {
     let a = 10
@@ -33,11 +33,11 @@
   }
   // 上排阶段
   hex(28, 46, 152, 128, [基线])
-  hex(152, 46, 346, 128, [视觉 $n$-back])
-  hex(346, 46, 568, 128, [视听 $n$-back])
+  hex(152, 46, 346, 128, [视觉（单）$n$-back], ty: 68, fs: 8pt)
+  hex(346, 46, 568, 128, [视听（双）$n$-back], ty: 68, fs: 8pt)
   hex(568, 46, 668, 128, [静息])
-  hex(668, 46, 792, 128, [单 $k$-drive])
-  hex(792, 46, 1018, 128, [双 $k$-drive])
+  hex(668, 46, 792, 128, [单#linebreak()$k$-drive], fs: 8.5pt)
+  hex(792, 46, 1018, 128, [双#linebreak()$k$-drive], fs: 8.5pt)
   // 顶部技术小图示：n-back 黑块序列（8 个）
   for i in range(8) {
     let x = 162 + i * 9.5
@@ -56,20 +56,20 @@
     draw.rect(P(x + offs.at(i), 81), P(x + offs.at(i) + 4, 85), fill: white, stroke: none)
   }
   // 下排 block 序列
-  let xs = ((28, 152, [静息]), (152, 190, [教程]), (190, 232, [1-back]), (232, 288, [2-back]), (288, 344, [3-back]), (344, 406, [NASA]),
-    (406, 444, [1-back]), (444, 486, [2-back]), (486, 548, [3-back]), (548, 608, [NASA]), (668, 720, [1-drive]), (720, 790, [2-drive]), (790, 862, [3-drive]), (862, 932, [NASA]))
+  let xs = ((28, 152, [静息]), (152, 204, [教程]), (204, 256, [1-back]), (256, 308, [2-back]), (308, 360, [3-back]), (360, 412, [NASA]),
+    (412, 464, [1-back]), (464, 516, [2-back]), (516, 568, [3-back]), (568, 620, [NASA]), (668, 742, [1-drive]), (742, 812, [2-drive]), (812, 882, [3-drive]), (882, 944, [NASA]))
   for s in xs {
-    seg(s.at(0), 128, s.at(1), 166, s.at(2), fs: 6.8pt)
+    seg(s.at(0), 128, s.at(1), 166, s.at(2), fs: 5.6pt)
   }
   // k-drive 阶段小图示：方向盘/踏板图标（圆形）
-  let icons = ((704, 176, red), (790, 176, purple), (806, 176, red), (883, 176, purple), (899, 176, red), (915, 176, purple))
+  let icons = ((704, 176, red), (758, 176, red), (774, 176, purple), (828, 176, red), (844, 176, purple), (860, 176, red))
   for (x, y, c) in icons {
     draw.circle(P(x, y + 6), radius: 8 * u, fill: yellow, stroke: 0.8pt + black)
     draw.circle(P(x, y + 6), radius: 4 * u, fill: c, stroke: 0.6pt + black)
   }
   // 底部流程条
-  let bx = ((430, 482, [介绍]), (482, 528, [训练]), (528, 590, [结果]), (590, 696, [测试]), (696, 742, [NASA]))
+  let bx = ((430, 492, [介绍]), (492, 552, [训练]), (552, 612, [结果]), (612, 696, [测试]), (696, 756, [NASA]))
   for s in bx {
-    seg(s.at(0), 206, s.at(1), 236, s.at(2), fs: 7.5pt)
+    seg(s.at(0), 206, s.at(1), 236, s.at(2), fs: 7.2pt)
   }
 })

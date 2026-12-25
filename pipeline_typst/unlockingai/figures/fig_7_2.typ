@@ -62,15 +62,12 @@
   tie(452, 318, 512, 480)
   draw.content(P(545, 480), text(size: 12pt)[新界], anchor: "west")
   // 最优点标签
-  tie(573, 298, 664, 212)
-  draw.content(P(672, 204), text(size: 12pt)[Optimal Solution], anchor: "west")
-  draw.content(P(672, 230), text(size: 12pt)[and Optimal Bound], anchor: "west")
-  // 剩余潜力标注
-  draw.line(P(322, 258), P(322, 360), stroke: 0.8pt + luma(100))
-  draw.line(P(250, 355), P(720, 176), stroke: 0.8pt + luma(100))
-  draw.line(P(322, 310), P(360, 310), stroke: 0.8pt + luma(100))
-  draw.line(P(250, 355), P(322, 310), stroke: 0.8pt + luma(100))
-  draw.content(P(74, 372), text(size: 12pt)[Remaining], anchor: "west")
-  draw.content(P(74, 398), text(size: 12pt)[Potential in], anchor: "west")
-  draw.content(P(74, 424), text(size: 12pt)[the System], anchor: "west")
+  tie(573, 298, 652, 218)
+  draw.content(P(660, 205), text(size: 12pt)[最优解与最优界], anchor: "west")
+  // 剩余潜力标注：两曲线之间的竖直括号
+  draw.line(P(322, 232), P(322, 392), stroke: 0.8pt + luma(100))
+  draw.line(P(314, 232), P(330, 232), stroke: 0.8pt + luma(100))
+  draw.line(P(314, 392), P(330, 392), stroke: 0.8pt + luma(100))
+  draw.content(P(24, 356), text(size: 11pt)[系统剩余], anchor: "west")
+  draw.content(P(24, 382), text(size: 11pt)[优化潜力], anchor: "west")
 })

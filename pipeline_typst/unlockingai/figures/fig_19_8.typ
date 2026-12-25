@@ -18,12 +18,12 @@
 #let green = rgb("#2f9a3a")
 
 // 时间轴：0..47 分钟（对应 05:38–06:35），像素 x 40..930
-#let X(t) = 40 + t / 47 * 890
+#let X(t) = 70 + t / 130 * 880
 
 #canvas({
   draw.rect(P(0, 0), P(1032, 546), fill: white, stroke: none)
   // 时间刻度
-  let ticks = ((0, [05:45]), (13, [06:00]), (26, [06:15]), (39, [06:30]))
+  let ticks = ((0, [05:45]), (43.3, [06:00]), (86.7, [06:15]), (124.5, [06:30]))
   for (t, lab) in ticks {
     for yy in (0, 184, 356) {
       draw.line(P(X(t), 22 + yy), P(X(t), 126 + yy), stroke: (paint: luma(190), thickness: 0.4pt, dash: "dotted"))
@@ -84,9 +84,9 @@
   for (t, v) in bat { bp.push(P(X(t), By(v))) }
   draw.line(..bp, stroke: 1.5pt + green)
   for v in (0, 10, 20, 30) {
-    draw.content(P(30, By(v)), text(size: 7pt)[#v], anchor: "east")
+    draw.content(P(60, By(v)), text(size: 7pt)[#v], anchor: "east")
   }
-  draw.rect(P(40, 356), P(930, 484), fill: none, stroke: 0.6pt + luma(80))
-  draw.content(P(10, (356 + 484) / 2), text(size: 9pt)[#rotate(-90deg)[电池电量 %]], anchor: "center")
+  draw.rect(P(70, 356), P(950, 484), fill: none, stroke: 0.6pt + luma(80))
+  draw.content(P(14, (356 + 484) / 2), text(size: 9pt)[#rotate(-90deg)[电池电量 %]], anchor: "center")
   draw.content(P(485, 528), text(size: 10pt)[时间], anchor: "center")
 })
