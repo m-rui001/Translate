@@ -37,7 +37,7 @@
   draw.line(P(360, 118), P(360, 146), stroke: 0.9pt + black, mark: (end: ">", fill: black, scale: 0.45))
   draw.line(P(360, 218), P(360, 246), stroke: 0.9pt + black, mark: (end: ">", fill: black, scale: 0.45))
   draw.content(P(378, 132), text(size: 8pt)[动作 $a_t$], anchor: "west")
-  draw.content(P(342, 234), text(size: 8pt)[状态 $s_(t+1)$、奖励 $r_t$], anchor: "east")
+  draw.content(P(212, 282), text(size: 8pt)[状态 $s_(t+1)$、奖励 $r_t$], anchor: "center")
 
   // 中心虚线圆（白底盖住横向虚线）
   draw.circle(P(360, 182), radius: 34 * u, fill: white, stroke: (paint: luma(120), thickness: 0.7pt, dash: "dashed"))
