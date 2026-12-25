@@ -761,7 +761,7 @@ $ tilde(W)_r^(-1) = mat(1, a_1, a_2, dots, a_(n-1); 0, 1, a_1, dots, a_(n-2); do
 
 $ frac(d^2 x, d t^2) = u, quad frac(d^2 theta, d t^2) = -theta + u,$
 
-其中 $x$ 为小车位置，$ theta $ 为摆角。角度 $ theta = theta_0$（$ theta _0 != 0$）能否被维持？
+其中 $x$ 为小车位置，$theta$ 为摆角。角度 $ theta = theta_0$（$ theta _0 != 0$）能否被维持？
 
 *7.9*（特征值配置）考虑系统
 

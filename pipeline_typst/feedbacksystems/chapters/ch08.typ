@@ -475,7 +475,7 @@ $frac(d xi, d t) = A xi + B u + F v, quad y = C xi + w,$
 
 $L = P C^T R_w^(-1) = mat(37.0; -46.9; 185; -31.6),$
 
-其中 $A P + P A^T - P C^T R_w^(-1)C P + R_v = 0$。估计器的性能如图 8.10a 所示。可以看到，虽然估计器大致跟踪了系统状态，但状态估计中存在明显的超调，且即使在 2 秒之后 $ theta $ 的估计仍有显著误差，这可能导致闭环系统中的不良性能。为改善估计器的性能，我们探讨增加一个新输出测量的影响。假设不仅测量输出位置 $x$，还测量飞行器的姿态角 $ theta $。输出变为
+其中 $A P + P A^T - P C^T R_w^(-1)C P + R_v = 0$。估计器的性能如图 8.10a 所示。可以看到，虽然估计器大致跟踪了系统状态，但状态估计中存在明显的超调，且即使在 2 秒之后 $theta$ 的估计仍有显著误差，这可能导致闭环系统中的不良性能。为改善估计器的性能，我们探讨增加一个新输出测量的影响。假设不仅测量输出位置 $x$，还测量飞行器的姿态角 $theta$。输出变为
 
 $y = mat(1, 0, 0, 0; 0, 1, 0, 0) xi + mat(w_1; w_2),$
 
@@ -551,7 +551,7 @@ $dot(x) = v cos theta, quad dot(y) = v sin theta, quad dot(theta) = (v/b) tan de
 
 #eqn("8.35")[$ dot(x) = v cos theta, quad dot(x) = dot(v) cos theta - v dot(theta) sin theta, quad dot(y) = v sin theta, quad dot(y) = dot(v) sin theta + v dot(theta) cos theta, quad dot(theta) = (v/b) tan delta. $]
 
-这组五个方程包含五个未知量（$theta$、$ dot ( theta )$、$v$、$ dot (v)$ 和 $ delta $），给定路径变量 $x(t)$、$y(t)$ 及其时间导数后，可利用三角学和线性代数求解。由此可知，对于任意路径 $x(t)$、$y(t)$，我们都能为系统计算出一条可行的状态轨迹。（系统的这一特殊性质称为微分平坦性，下文将作更详细的描述。）为了找到一条从初始状态 $(x_0, y_0, theta _0)$ 到时刻 $T$ 的终端状态 $(x_f, y_f, theta _f)$ 的轨迹，我们寻找满足以下条件的路径 $x(t)$、$y(t)$：
+这组五个方程包含五个未知量（$theta$、$ dot ( theta )$、$v$、$ dot (v)$ 和 $delta$），给定路径变量 $x(t)$、$y(t)$ 及其时间导数后，可利用三角学和线性代数求解。由此可知，对于任意路径 $x(t)$、$y(t)$，我们都能为系统计算出一条可行的状态轨迹。（系统的这一特殊性质称为微分平坦性，下文将作更详细的描述。）为了找到一条从初始状态 $(x_0, y_0, theta _0)$ 到时刻 $T$ 的终端状态 $(x_f, y_f, theta _f)$ 的轨迹，我们寻找满足以下条件的路径 $x(t)$、$y(t)$：
 
 #eqn("8.36")[$ &x(0) = x_0, quad x(T) = x_f, quad y(0) = y_0, quad y(T) = y_f, \
   &dot(x)(0) sin theta_0 - dot(y)(0) cos theta_0 = 0, quad dot(x)(T) sin theta_f - dot(y)(T) cos theta_f = 0, \

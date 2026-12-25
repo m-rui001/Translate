@@ -555,11 +555,11 @@ $dot(V) = w^T (P A + A^T P) w + tilde(F)^T(w) P w + w^T P tilde(F)(w) = -w^T w +
 
 #eqn("5.21")[$ (dif x)/(dif t) = F(x) $]
 
-的解轨迹为 $x(t; a)$，即方程 (5.21) 从 $t_0 = 0$ 时刻的 $a$ 出发在时刻 $t$ 的解。轨迹 $x(t; a)$ 的 $ omega $ 极限集是所有满足如下条件的点 $z in RR^n$ 的集合：存在一个严格递增的时间序列 $t_n$，使得当 $n arrow.r infinity $ 时 $x(t_n; a) arrow.r z$。若对所有 $b in M$，都有 $x(t; b) in M$ 对所有 $t >= 0$ 成立，则称集合 $M subset RR^n$ 为不变集。可以证明，每条轨迹的 $ omega $ 极限集是闭的且不变的。
+的解轨迹为 $x(t; a)$，即方程 (5.21) 从 $t_0 = 0$ 时刻的 $a$ 出发在时刻 $t$ 的解。轨迹 $x(t; a)$ 的 $omega$ 极限集是所有满足如下条件的点 $z in RR^n$ 的集合：存在一个严格递增的时间序列 $t_n$，使得当 $n arrow.r infinity $ 时 $x(t_n; a) arrow.r z$。若对所有 $b in M$，都有 $x(t; b) in M$ 对所有 $t >= 0$ 成立，则称集合 $M subset RR^n$ 为不变集。可以证明，每条轨迹的 $omega$ 极限集是闭的且不变的。
 
 现在可以陈述 Krasovski–Lasalle 原理。
 
-*定理 5.4（Krasovski–Lasalle 原理）.* 设 $V : RR^n arrow.r RR$ 是局部正定函数，使得在紧集 $ Omega _r = {x in RR^n : V(x) <= r}$ 上有 $dot(V)(x) <= 0$。定义 $S = {x in Omega _r : dot(V)(x) = 0}$。当 $t arrow.r infinity $ 时，轨迹趋向于 $S$ 内最大的不变集；即其 $ omega $ 极限集包含在 $S$ 中最大的不变集内。特别地，若 $S$ 中除 $x = 0$ 外不包含任何不变集，则 $0$ 是渐近稳定的。
+*定理 5.4（Krasovski–Lasalle 原理）.* 设 $V : RR^n arrow.r RR$ 是局部正定函数，使得在紧集 $ Omega _r = {x in RR^n : V(x) <= r}$ 上有 $dot(V)(x) <= 0$。定义 $S = {x in Omega _r : dot(V)(x) = 0}$。当 $t arrow.r infinity $ 时，轨迹趋向于 $S$ 内最大的不变集；即其 $omega$ 极限集包含在 $S$ 中最大的不变集内。特别地，若 $S$ 中除 $x = 0$ 外不包含任何不变集，则 $0$ 是渐近稳定的。
 
 证明见 [186] 和 [196]。Lyapunov 函数常用于设计镇定控制器，下面的例子对此进行了说明，同时也展示了如何应用 Krasovski–Lasalle 原理。
 
@@ -591,7 +591,7 @@ $ S = {(x_1, x_2) in Omega _r : x_2 = 0} $
 
 并可计算 $S$ 内最大的不变集。为使轨迹保持在 $S$ 中，必须有 $x_2 = 0$ 对所有 $t$ 成立，从而 $dot(x)_2(t) = 0$ 也成立。利用系统 (5.22) 的动力学可知，$x_2(t) = 0$ 且 $dot(x)_2(t) = 0$ 意味着 $x_1(t) = 0$ 也成立。因此 $S$ 内最大的不变集为 $(x_1, x_2) = 0$，从而可以利用 Krasovski–Lasalle 原理断定原点是局部渐近稳定的。闭环系统的相图如图 5.17b 所示。
 
-在分析和相图中，我们将摆角 $ theta = x_1$ 视为实数。实际上，$ theta $ 是一个角度，$ theta = 2 pi $ 与 $ theta = 0$ 等价。因此，系统的动力学实际上在一个流形（光滑曲面）上演化，如图 5.17c 所示。流形上非线性动力系统的分析更为复杂，但采用了此处介绍的许多相同的基本思想。∇
+在分析和相图中，我们将摆角 $ theta = x_1$ 视为实数。实际上，$theta$ 是一个角度，$theta = 2 pi$ 与 $ theta = 0$ 等价。因此，系统的动力学实际上在一个流形（光滑曲面）上演化，如图 5.17c 所示。流形上非线性动力系统的分析更为复杂，但采用了此处介绍的许多相同的基本思想。∇
 
 == 5.5 参数性与非局部行为
 
@@ -743,7 +743,7 @@ $ (dif x_1)/(dif t) = x_2, quad quad (dif x_2)/(dif t) = sin x_1 + u cos x_1, $
 
 其中 $x_1$ 是摆的角度（顺时针方向），$x_2$ 是其角速度（见例 5.14）。定性讨论开环系统的行为，以及引入反馈 $u = -2 sin(x)$ 后行为如何变化。（提示：使用相图。）
 
-*5.8*（摆的摆动上升） 考虑例 5.4 中讨论的倒立摆，其描述为 $dot.double( theta ) = sin theta + u cos theta $，其中 $ theta $ 是摆与竖直方向之间的夹角，控制信号 $u$ 是支点的加速度。利用能量函数
+*5.8*（摆的摆动上升） 考虑例 5.4 中讨论的倒立摆，其描述为 $dot.double( theta ) = sin theta + u cos theta $，其中 $theta$ 是摆与竖直方向之间的夹角，控制信号 $u$ 是支点的加速度。利用能量函数
 
 $ V( theta, dot( theta )) = cos theta - 1 + (1/2)dot( theta )^2, $
 

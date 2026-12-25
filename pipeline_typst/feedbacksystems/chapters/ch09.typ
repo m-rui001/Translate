@@ -454,7 +454,7 @@ $G_1 y = G_1 (u - G_2 y) => (1 + G_1 G_2) y = G_1 u => y = (G_1)/(1 + G_1 G_2) u
 
 $e = F r - y.$
 
-信号 $y$ 是 $w$ 与 $ eta $ 之和，其中 $ eta $ 是过程 $P(s)$ 的输出：
+信号 $y$ 是 $w$ 与 $eta$ 之和，其中 $eta$ 是过程 $P(s)$ 的输出：
 
 $y = w + eta, quad eta = P(v + u), quad u = C e.$
 
@@ -929,7 +929,7 @@ $ G_(y v) = frac(P, 1 + P C), quad G_(y w) = frac(1, 1 + P C). $
 
 *9.11* （矢量推力飞行器）考虑例 3.12 所述的矢量推力飞行器的横向动力学。证明该动力学可用以下方框图描述：
 
-利用该方框图计算从 $u_1$ 到 $ theta $ 和 $x$ 的传递函数，并证明它们满足
+利用该方框图计算从 $u_1$ 到 $theta$ 和 $x$ 的传递函数，并证明它们满足
 
 $ H_( theta u_1) = frac(r J s^2 - m g r, J s^2), quad H_(x u_1) = frac(1, J s^2 (m s^2 + c s)). $
 
@@ -949,13 +949,13 @@ $ m_b dot.double(q)_b = F, quad m_w dot.double(q)_w = -F + k_t (q_r - q_w), $
 
 $ frac(d^n y, d t^n) + a_1 frac(d^(n-1) y, d t^(n-1)) + dots + a_n y = b_1 frac(d^(n-1) u, d t^(n-1)) + b_2 frac(d^(n-2) u, d t^(n-2)) + dots + b_n u. $
 
-(a) 令 $ lambda $ 为特征方程
+(a) 令 $lambda$ 为特征方程
 
 $ s^n + a_1 s^(n-1) + dots + a_n = 0 $
 
 的一个根。证明若 $u(t) = 0$，则该微分方程有解 $y(t) = e^( lambda t)$。
 
-(b) 令 $ kappa $ 为多项式
+(b) 令 $kappa$ 为多项式
 
 $ b(s) = b_1 s^(n-1) + b_2 s^(n-2) + dots + b_n $
 

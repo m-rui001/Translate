@@ -209,9 +209,7 @@
   }
   // 青色分界线：上方 Known，下方 Unknown
   draw.line(P(1150, 115), P(885, 752), stroke: (paint: rgb(124, 224, 222), thickness: 2.2pt))
-  T(1042, 138, [已知], size: 7.6pt, ang: 14deg)
-  T(1102, 160, [与], size: 7.6pt, ang: 14deg)
-  T(1170, 184, [未知], size: 7.6pt, ang: 14deg)
+  T(1090, 160, [已知与未知], size: 8.4pt, ang: 14deg)
   // 寄生虫描记（5 种）
   flatworm(1075, 233, -35, 62, 27)                  // 吸虫
   worm_line(((1000, 322), (1040, 300), (1080, 330), (1055, 365), (1010, 352), (1045, 330), (1095, 345), (1125, 360)), w: 4pt)  // 盘曲线虫
@@ -263,8 +261,8 @@
   draw.line(..((872, 1476), (885, 1508), (898, 1476)).map(p => P(p.at(0), p.at(1))), stroke: ax)
   draw.line(P(885, 950), P(1252, 1326), stroke: ax)
   draw.line(..((1230, 1320), (1258, 1334), (1240, 1306)).map(p => P(p.at(0), p.at(1))), stroke: ax)
-  T(848, 1210, [时间], size: 11pt, ang: 90deg)
-  T(1102, 1128, [空间], size: 11pt, ang: 45deg)
+  T(848, 1210, [时间], size: 12.5pt, ang: 90deg)
+  T(1102, 1128, [空间], size: 12.5pt, ang: 45deg)
   // 两条锯齿状下降曲线
   let purple = (paint: rgb(61, 90, 130), thickness: 2.4pt)
   let magenta = (paint: rgb(212, 106, 160), thickness: 2.4pt)
@@ -304,10 +302,10 @@
   let dash = (paint: ink, thickness: 1.8pt, dash: (array: (6pt, 4pt), phase: 0pt))
   draw.line(P(543, 1335), P(613, 1212), stroke: dash)
   draw.line(P(692, 1440), P(760, 1270), stroke: dash)
-  T(620, 1200, [CV], size: 7.5pt)
-  T(766, 1258, [CV], size: 7.5pt)
+  T(620, 1200, [CV], size: 9pt)
+  T(766, 1258, [CV], size: 9pt)
   // Optimum 与峰顶小箭头
-  T(733, 1216, [最适], size: 8pt, ang: -14deg)
+  T(733, 1216, [最适], size: 9pt, ang: -14deg)
   draw.line(P(684, 1262), P(680, 1232), stroke: (paint: ink, thickness: 1.8pt))
   draw.line(..((673, 1240), (680, 1228), (690, 1240)).map(p => P(p.at(0), p.at(1))), stroke: (paint: ink, thickness: 1.8pt))
   // x 轴上的白色小箭头
@@ -327,13 +325,13 @@
 
   // ============ 8. Raunkiaeran（左下绿扇区） ============
   // 生活史对策标签
-  T(155, 950, [附着], size: 7.6pt, ang: 25deg)
-  T(480, 890, [扩散], size: 7.6pt)
-  T(672, 940, [存活], size: 7.6pt)
-  T(468, 1000, [定殖], size: 7.6pt, ang: 10deg)
-  T(610, 1138, [持续], size: 7.6pt, ang: 28deg)
-  T(215, 1170, [摄食], size: 7.6pt)
-  T(435, 1378, [繁殖], size: 7.6pt)
+  T(155, 950, [附着], size: 8.6pt, ang: 25deg)
+  T(480, 890, [扩散], size: 8.6pt)
+  T(672, 940, [存活], size: 8.6pt)
+  T(480, 952, [定殖], size: 8.6pt, ang: 10deg)
+  T(610, 1138, [持续], size: 8.6pt, ang: 28deg)
+  T(175, 1182, [摄食], size: 8.6pt)
+  T(415, 1392, [繁殖], size: 8.6pt)
   // 从共同起点发散出的彩色箭头
   let arrow(x0, y0, x1, y1, col, w: 3.2pt) = {
     let a = calc.atan2(y1 - y0, x1 - x0)
@@ -415,7 +413,11 @@
   )
   for (nm, ang) in names {
     let (tx, ty) = pol(ang, R_MID)
-    T(tx, ty, nm, size: 7.4pt, fill: white, ang: 90deg - ang * 1deg)
+    // 切线方向排版，但统一翻正到可读方向（下半环不再倒置）
+    let rot = 90deg - ang * 1deg
+    if rot > 90deg { rot -= 180deg }
+    if rot < -90deg { rot += 180deg }
+    T(tx, ty, nm, size: 8.3pt, fill: white, ang: rot)
   }
 
   // ============ 11. 中心白色圆与 8 支向外箭头 ============
