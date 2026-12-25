@@ -39,13 +39,13 @@
   for (qx, qy) in ((0.03, 198), (0.06, 202), (0.085, 204), (0.1, 206), (0.12, 209),) {
     marker(X1(qx), Y1(qy), shape: "o", r: 3.4, col: rgb("#1f4e9c"), fill: none, t: 1.30pt)
   }
-  txt(140, 140, [Cu-OFP], size: 7.1pt, fill: ink, anchor: "center")
-  txt(140, 170, [125°C, 1×$10^(-4)$ 1/s], size: 6.8pt, fill: ink, anchor: "center")
+  txt(230, 52, [Cu-OFP], size: 7.1pt, fill: ink, anchor: "center")
+  txt(230, 74, [125°C, 1×$10^(-4)$ 1/s], size: 6.8pt, fill: ink, anchor: "center")
   txt(250, 556, [应变], size: 8.3pt, fill: ink, anchor: "center")
   txt(22, 270, [应力，MPa], size: 8.3pt, fill: ink, anchor: "center", angle: -90deg)
-  txt(250, 565, [a], size: 8.3pt, fill: ink, anchor: "center")
+  txt(250, 592, [a], size: 8.3pt, fill: ink, anchor: "center")
   // 图例
-  legend(k, 190, 340, 415, 480, (("dot", rgb("#d62728"), [位错模型]), ("dash", rgb("#b050a0"), [稳态应力]), ("o", rgb("#1f4e9c"), [实验]),), size: 5.0pt)
+  legend(k, 190, 330, 415, 480, (("dot", rgb("#d62728"), [位错模型]), ("dash", rgb("#b050a0"), [稳态应力]), ("o", rgb("#1f4e9c"), [实验]),), size: 6.5pt)
   let X2(v) = lmap(v, 0, 0.15, 570, 910)
   let Y2(v) = lmap(v, 0, 14, 500, 40)
   // 坐标框与刻度
@@ -67,12 +67,12 @@
   pl(c2_1.map(q => (X2(q.at(0)), Y2(q.at(1)))), stroke: st(rgb("#1f4e9c"), 1.5pt, dash: "dashed"))
   let c2_2 = ((0, 8), (0.03, 10), (0.06, 11.5), (0.09, 12.5), (0.12, 13.2), (0.15, 13.7))
   pl(c2_2.map(q => (X2(q.at(0)), Y2(q.at(1)))), stroke: st(rgb("#1f4e9c"), 1.5pt, dash: "dotted"))
-  txt(650, 300, [Cu-OFP], size: 7.1pt, fill: ink, anchor: "center")
-  txt(650, 330, [125°C, 1×$10^(-4)$ 1/s], size: 6.8pt, fill: ink, anchor: "center")
-  txt(650, 420, [$times 10^(14)$], size: 7.1pt, fill: ink, anchor: "center")
+  txt(690, 270, [Cu-OFP], size: 7.1pt, fill: ink, anchor: "center")
+  txt(690, 300, [125°C, 1×$10^(-4)$ 1/s], size: 6.8pt, fill: ink, anchor: "center")
+  txt(598, 56, [$times 10^(14)$], size: 7.1pt, fill: ink, anchor: "center")
   txt(740, 556, [应变], size: 8.3pt, fill: ink, anchor: "center")
   txt(510, 270, [位错密度，1/m²], size: 8.3pt, fill: ink, anchor: "center", angle: -90deg)
-  txt(740, 565, [b], size: 8.3pt, fill: ink, anchor: "center")
+  txt(740, 592, [b], size: 8.3pt, fill: ink, anchor: "center")
   // 图例
-  legend(k, 740, 380, 905, 480, (("dash", rgb("#1f4e9c"), [平衡壁]), ("dot", rgb("#1f4e9c"), [非平衡壁]),), size: 5.0pt)
+  legend(k, 740, 385, 905, 470, (("dash", rgb("#1f4e9c"), [平衡壁]), ("dot", rgb("#1f4e9c"), [非平衡壁]),), size: 6.5pt)
 })

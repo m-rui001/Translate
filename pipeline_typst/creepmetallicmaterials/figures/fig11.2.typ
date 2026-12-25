@@ -51,5 +51,5 @@
   txt(470, 686, [至裂纹萌生的循环数], size: 12.8pt, fill: ink, anchor: "center")
   txt(28, 340, [总（塑性+弹性）应变范围，%], size: 12.8pt, fill: ink, anchor: "center", angle: -90deg)
   // 图例
-  legend(k, 570, 55, 850, 310, (("o", rgb("#d62728"), [总]), ("x", rgb("#1f4e9c"), [塑性]), ("+", rgb("#b050a0"), [弹性])), size: 11.8pt)
+  legend(k, 300, 528, 560, 624, (("o", rgb("#d62728"), [总]), ("x", rgb("#1f4e9c"), [塑性]), ("+", rgb("#b050a0"), [弹性])), size: 9.2pt)
 })

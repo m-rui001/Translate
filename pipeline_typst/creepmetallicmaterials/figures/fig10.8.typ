@@ -6,11 +6,11 @@
 #import "@preview/cetz:0.5.3": canvas, draw
 #import "_kit.typ": kit, paxes, legend, ink, st, mblue, dred, green, orange, purple, brown, pink
 
-#let W = 886
+#let W = 1235
 #let H = 685
-#let k = kit(W, H, wcm: 12.6)
+#let k = kit(W, H, wcm: 15.5)
 #let (P, rect, circle, ln, arr, pl, curve, txt, marker, lmap, lgmap) = (k.P, k.rect, k.circle, k.ln, k.arr, k.pl, k.curve, k.txt, k.marker, k.lmap, k.lgmap)
-#set page(width: 12.6cm, height: 685 * k.u * 1cm, margin: 0pt)
+#set page(width: 15.5cm, height: 685 * k.u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 8pt, lang: "zh", region: "cn")
 
 #context canvas({
@@ -60,7 +60,7 @@
   for (qx, qy) in ((500, 0.28), (800, 0.5), (900, 0.6), (1000, 0.75), (1500, 1.1),) {
     marker(X1(qx), Y1(qy), shape: "+", r: 7.1, col: rgb("#2e7d32"), fill: none, t: 2.34pt)
   }
-  txt(80, 255, [304 Laha], size: 8.0pt, fill: rgb("#d62728"), anchor: "center")
+  txt(108, 250, [304 Laha], size: 8.0pt, fill: rgb("#d62728"), anchor: "west")
   txt(170, 395, [321], size: 8.0pt, fill: ink, anchor: "center")
   txt(450, 285, [304Nb], size: 8.0pt, fill: rgb("#b050a0"), anchor: "center")
   txt(200, 465, [347], size: 8.0pt, fill: rgb("#1f4e9c"), anchor: "center")
@@ -68,5 +68,5 @@
   txt(480, 655, [蠕变时间，h], size: 11.8pt, fill: ink, anchor: "center")
   txt(30, 320, [空洞半径，$mu$m], size: 11.8pt, fill: ink, anchor: "center", angle: -90deg)
   // 图例
-  legend(k, 105, 40, 490, 350, (("o", rgb("#d62728"), [实验 TP304 Laha]), ("+", rgb("#b050a0"), [实验 TP304Nb Laha]), ("+", rgb("#111111"), [实验 TP304Ti Arzate]), ("*", rgb("#2e7d32"), [实验 TP347 277MPa Needham]), ("s", rgb("#1f4e9c"), [实验 TP347 308MPa Needham]), ("line", rgb("#d62728"), [模型 TP304 Laha]), ("dot", rgb("#b050a0"), [模型 TP304Nb Laha]), ("dash", rgb("#111111"), [模型 TP321 Arzate]), ("dash", rgb("#2e7d32"), [模型 TP347 277MPa Needham]), ("line", rgb("#1f4e9c"), [模型 TP347 308MPa Needham])), size: 6.2pt)
+  legend(k, 882, 35, 1225, 600, (("o", rgb("#d62728"), [实验 TP304 Laha]), ("+", rgb("#b050a0"), [实验 TP304Nb Laha]), ("+", rgb("#111111"), [实验 TP304Ti Arzate]), ("*", rgb("#2e7d32"), [实验 TP347 277MPa Needham]), ("s", rgb("#1f4e9c"), [实验 TP347 308MPa Needham]), ("line", rgb("#d62728"), [模型 TP304 Laha]), ("dot", rgb("#b050a0"), [模型 TP304Nb Laha]), ("dash", rgb("#111111"), [模型 TP321 Arzate]), ("dash", rgb("#2e7d32"), [模型 TP347 277MPa Needham]), ("line", rgb("#1f4e9c"), [模型 TP347 308MPa Needham])), size: 7.8pt)
 })

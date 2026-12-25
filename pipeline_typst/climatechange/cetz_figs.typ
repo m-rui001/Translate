@@ -38,15 +38,15 @@
   content((8.75, 9.2), text(size: 6.8pt, fill: ink)[极端事件])
 
   // 左侧橙色框：气候过程驱动因素
-  rect((0.35, 6.0), (4.05, 8.45), fill: orange, stroke: 0.8pt + orangeedge, radius: 2pt)
-  content((2.2, 8.05), text(size: 7.6pt, weight: "bold", fill: ink)[气候过程驱动因素])
-  // 两个重叠椭圆表示排放与浓度
-  circle((2.2, 6.75), radius: 0.78, fill: rgb("#6c6250"), stroke: none)
-  circle((2.2, 6.32), radius: 0.9, fill: rgb("#a5874f"), stroke: none)
-  content((2.2, 6.82), text(size: 6.2pt, fill: white)[浓度])
-  content((2.2, 6.38), text(size: 6.2pt, fill: white)[排放])
-  content((0.95, 7.3), text(size: 6.0pt, fill: ink)[温室气体])
-  content((3.5, 7.3), text(size: 6.0pt, fill: ink)[气溶胶])
+  rect((0.35, 5.55), (4.05, 8.45), fill: orange, stroke: 0.8pt + orangeedge, radius: 2pt)
+  content((2.2, 8.08), text(size: 7.6pt, weight: "bold", fill: ink)[气候过程驱动因素])
+  content((0.95, 7.58), text(size: 6.0pt, fill: ink)[温室气体])
+  content((3.45, 7.58), text(size: 6.0pt, fill: ink)[气溶胶])
+  // 两个重叠圆表示排放与浓度（完整置于框内）
+  circle((2.2, 6.78), radius: 0.50, fill: rgb("#6c6250"), stroke: none)
+  circle((2.2, 6.25), radius: 0.62, fill: rgb("#a5874f"), stroke: none)
+  content((2.2, 6.80), text(size: 5.8pt, fill: white)[浓度])
+  content((2.2, 6.25), text(size: 5.8pt, fill: white)[排放])
 
   // 右侧绿色框：影响与脆弱性
   rect((10.15, 6.0), (13.85, 8.45), fill: green, stroke: 0.8pt + greenedge, radius: 2pt)
@@ -80,17 +80,17 @@
   // 驱动因素 → 气候变化
   line((3.9, 7.75), (4.68, 8.85), stroke: 3.2pt + arrowc, mark: mk)
   // 气候变化 → 影响与脆弱性
-  line((9.85, 9.35), (10.25, 7.75), stroke: 3.2pt + arrowc, mark: mk)
+  line((9.85, 9.35), (10.15, 7.95), stroke: 3.2pt + arrowc, mark: mk)
   // 气候变化 → 驱动因素（反馈）
   line((4.95, 8.90), (4.12, 8.32), stroke: 2.2pt + arrowc, mark: mk)
   // 影响与脆弱性 → 气候变化（反馈）
-  line((11.4, 8.15), (9.9, 9.35), stroke: 2.2pt + arrowc, mark: mk)
+  line((11.4, 8.45), (9.9, 9.35), stroke: 2.2pt + arrowc, mark: mk)
   // 社会经济发展 → 驱动因素
-  line((4.3, 3.0), (2.2, 5.85), stroke: 3.0pt + arrowc, mark: mk)
+  line((4.3, 3.0), (2.2, 5.55), stroke: 3.0pt + arrowc, mark: mk)
   // 影响与脆弱性 → 社会经济发展
   line((11.3, 5.9), (8.9, 3.9), stroke: 3.0pt + arrowc, mark: mk)
   // 减缓 → 驱动因素
-  line((1.6, 1.35), (1.6, 5.62), stroke: 3.2pt + arrowc, mark: mk)
+  line((1.6, 1.35), (1.6, 5.55), stroke: 3.2pt + arrowc, mark: mk)
   // 影响与脆弱性 → 适应
   line((12.4, 5.9), (12.4, 1.35), stroke: 3.2pt + arrowc, mark: mk)
   // 社会经济发展 ↔ 减缓 / 适应

@@ -6,11 +6,11 @@
 #import "@preview/cetz:0.5.3": canvas, draw
 #import "_kit.typ": kit, paxes, legend, ink, st, mblue, dred, green, orange, purple, brown, pink
 
-#let W = 1358
-#let H = 695
+#let W = 1400
+#let H = 870
 #let k = kit(W, H, wcm: 14.2)
 #let (P, rect, circle, ln, arr, pl, curve, txt, marker, lmap, lgmap) = (k.P, k.rect, k.circle, k.ln, k.arr, k.pl, k.curve, k.txt, k.marker, k.lmap, k.lgmap)
-#set page(width: 14.2cm, height: 695 * k.u * 1cm, margin: 0pt)
+#set page(width: 14.2cm, height: 870 * k.u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 8pt, lang: "zh", region: "cn")
 
 #context canvas({
@@ -59,11 +59,10 @@
   }
   txt(350, 105, [1Cr0.5Mo], size: 7.5pt, fill: ink, anchor: "center")
   txt(350, 140, [535°C], size: 7.5pt, fill: ink, anchor: "center")
-  txt(350, 616, [至裂纹萌生的循环数], size: 8.3pt, fill: ink, anchor: "center")
-  txt(22, 300, [弹性应变范围，%], size: 8.3pt, fill: ink, anchor: "center", angle: -90deg)
-  txt(350, 650, [a], size: 8.3pt, fill: ink, anchor: "center")
+  txt(350, 606, [至裂纹萌生的循环数], size: 8.3pt, fill: ink, anchor: "center")
+  txt(14, 300, [弹性应变范围，%], size: 8.3pt, fill: ink, anchor: "center", angle: -90deg)
+  txt(350, 636, [a], size: 8.3pt, fill: ink, anchor: "center")
   // 图例
-  legend(k, 450, 300, 610, 550, (("o", rgb("#d62728"), [CC]), ("x", rgb("#1f4e9c"), [预蠕变 560°C]), ("+", rgb("#b050a0"), [预蠕变 600°C]), ("d", rgb("#111111"), [保载时间 5 min]), ("s", rgb("#1f4e9c"), [保载时间 5 min])), size: 5.0pt)
   let X2(v) = lgmap(v, 250, 4500, 830, 1370)
   let Y2(v) = lgmap(v, 0.4, 2.6, 560, 45)
   // 坐标框与刻度
@@ -108,9 +107,11 @@
   }
   txt(1200, 300, [1Cr0.5Mo], size: 7.5pt, fill: ink, anchor: "center")
   txt(1200, 335, [535°C], size: 7.5pt, fill: ink, anchor: "center")
-  txt(1100, 616, [至裂纹萌生的循环数], size: 8.3pt, fill: ink, anchor: "center")
-  txt(770, 300, [塑性应变范围，%], size: 8.3pt, fill: ink, anchor: "center", angle: -90deg)
-  txt(1100, 650, [b], size: 8.3pt, fill: ink, anchor: "center")
+  txt(1100, 606, [至裂纹萌生的循环数], size: 8.3pt, fill: ink, anchor: "center")
+  txt(758, 300, [塑性应变范围，%], size: 8.3pt, fill: ink, anchor: "center", angle: -90deg)
+  txt(1100, 636, [b], size: 8.3pt, fill: ink, anchor: "center")
   // 图例
-  legend(k, 1070, 60, 1360, 240, (("o", rgb("#d62728"), [CC]), ("x", rgb("#1f4e9c"), [预蠕变 560°C]), ("+", rgb("#b050a0"), [预蠕变 600°C]), ("d", rgb("#111111"), [保载时间 5 min]), ("s", rgb("#1f4e9c"), [保载时间 5 min])), size: 5.0pt)
+  // 图例统一置于各面板下方，避免遮挡数据
+  legend(k, 80, 662, 620, 847, (("o", rgb("#d62728"), [CC]), ("x", rgb("#1f4e9c"), [预蠕变 560°C]), ("+", rgb("#b050a0"), [预蠕变 600°C]), ("d", rgb("#111111"), [保载时间 5 min]), ("s", rgb("#1f4e9c"), [保载时间 5 min])), size: 7.5pt)
+  legend(k, 830, 662, 1370, 847, (("o", rgb("#d62728"), [CC]), ("x", rgb("#1f4e9c"), [预蠕变 560°C]), ("+", rgb("#b050a0"), [预蠕变 600°C]), ("d", rgb("#111111"), [保载时间 5 min]), ("s", rgb("#1f4e9c"), [保载时间 5 min])), size: 7.5pt)
 })

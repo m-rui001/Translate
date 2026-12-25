@@ -6,17 +6,17 @@
 #import "@preview/cetz:0.5.3": canvas, draw
 #import "_kit.typ": kit, paxes, legend, ink, st, mblue, dred, green, orange, purple, brown, pink
 
-#let W = 886
+#let W = 1250
 #let H = 703
-#let k = kit(W, H, wcm: 12.6)
+#let k = kit(W, H, wcm: 15.5)
 #let (P, rect, circle, ln, arr, pl, curve, txt, marker, lmap, lgmap) = (k.P, k.rect, k.circle, k.ln, k.arr, k.pl, k.curve, k.txt, k.marker, k.lmap, k.lgmap)
-#set page(width: 12.6cm, height: 703 * k.u * 1cm, margin: 0pt)
+#set page(width: 15.5cm, height: 703 * k.u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 8pt, lang: "zh", region: "cn")
 
 #context canvas({
   draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
   let X1(v) = lmap(v, 0.5, 16, 95, 860)
-  let Y1(v) = lmap(v, 0.0002, 0.3, 600, 35)
+  let Y1(v) = lgmap(v, 0.0002, 0.3, 600, 35)
   // 坐标框与刻度
   ln((95, 35), (860, 35), stroke: st(ink, 0.75pt))
   ln((860, 35), (860, 600), stroke: st(ink, 0.75pt))
@@ -27,7 +27,7 @@
     ln((px, 600), (px, 600 + 6), stroke: st(ink, 0.75pt))
     txt(px, 600 + 18, lab, size: 10.0pt)
   }
-  for (v, lab) in ((0.001, [$10^(-3)$]), (0.01, [$10^(-2)$]), (0.1, [$10^(-1)$]),) {
+  for (v, lab) in ((0.001, [0.001]), (0.01, [0.01]), (0.1, [0.1]),) {
     let py = Y1(v)
     ln((95, py), (95 - 6, py), stroke: st(ink, 0.75pt))
     txt(95 - 10, py, lab, size: 10.0pt, anchor: "east")
@@ -61,5 +61,5 @@
   txt(480, 665, [蠕变应变，%], size: 11.8pt, fill: ink, anchor: "center")
   txt(24, 320, [单位晶界面积空洞数，1/$mu$m²], size: 11.2pt, fill: ink, anchor: "center", angle: -90deg)
   // 图例
-  legend(k, 390, 330, 850, 590, (("o", rgb("#20a0a0"), [304 Laha 2010 750°C]), ("x", rgb("#20a0a0"), [304Nb Laha 2010 750°C]), ("+", rgb("#20a0a0"), [304Ti Laha 2010 750°C]), ("*", rgb("#d62728"), [347 Needham 550°C]), ("s", rgb("#111111"), [347 Needham 650°C]), ("d", rgb("#1f4e9c"), [TP304 Hong 727°C]), ("line", rgb("#20a0a0"), [模型 TP304XX Laha]), ("dot", rgb("#d62728"), [模型 347 Needham 550°C]), ("dash", rgb("#111111"), [模型 347 Needham 650°C]), ("dash", rgb("#1f4e9c"), [模型 TP304 Hong 727°C])), size: 7.1pt)
+  legend(k, 882, 35, 1222, 600, (("o", rgb("#20a0a0"), [304 Laha 2010 750°C]), ("x", rgb("#20a0a0"), [304Nb Laha 2010 750°C]), ("+", rgb("#20a0a0"), [304Ti Laha 2010 750°C]), ("*", rgb("#d62728"), [347 Needham 550°C]), ("s", rgb("#111111"), [347 Needham 650°C]), ("d", rgb("#1f4e9c"), [TP304 Hong 727°C]), ("line", rgb("#20a0a0"), [模型 TP304XX Laha]), ("dot", rgb("#d62728"), [模型 347 Needham 550°C]), ("dash", rgb("#111111"), [模型 347 Needham 650°C]), ("dash", rgb("#1f4e9c"), [模型 TP304 Hong 727°C])), size: 8.0pt)
 })
