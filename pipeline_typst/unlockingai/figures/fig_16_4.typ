@@ -6,11 +6,11 @@
 #import "@preview/cetz:0.5.3": canvas, draw
 
 #let W = 13
-#let u = W / 790
-#let H = 497
+#let u = W / 960
+#let H = 552
 #let P(x, y) = (x * u, -y * u)
 #set page(width: W * 1cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 7pt, lang: "zh")
+#set text(font: ("Times New Roman", "Noto Sans SC"), size: 7pt, lang: "zh")
 #let red = rgb("#e22a2a")
 #let blue = rgb("#2a4ae2")
 
@@ -19,7 +19,7 @@
 #let Y(km) = 452 - km / 9 * 438
 
 #canvas({
-  draw.rect(P(0, 0), P(790, 497), fill: white, stroke: none)
+  draw.rect(P(0, 0), P(960, 552), fill: white, stroke: none)
   // 网格
   for m in (0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0) {
     draw.line(P(X(m), Y(0)), P(X(m), Y(9)), stroke: (paint: luma(150), thickness: 0.4pt, dash: "dotted"))
@@ -52,11 +52,11 @@
   draw.line(P(X(0), Y(0)), P(X(0), Y(9)), stroke: 0.8pt + black)
   draw.line(P(X(0), Y(0)), P(X(3), Y(0)), stroke: 0.8pt + black)
   for (m, t) in ((0, [01:00:00]), (0.5, [01:00:30]), (1.0, [01:01:00]), (1.5, [01:01:30]), (2.0, [01:02:00]), (2.5, [01:02:30]), (3.0, [01:03:00])) {
-    draw.line(P(X(m), Y(0)), P(X(m), Y(0) + 6 * u), stroke: 0.6pt + black)
-    draw.content(P(X(m), Y(0) + 14 * u), text(size: 8pt)[#t], anchor: "center")
+    draw.line(P(X(m), Y(0)), P(X(m), Y(0) + 6), stroke: 0.6pt + black)
+    draw.content(P(X(m), Y(0) + 24), text(size: 6pt)[#t], anchor: "center")
   }
-  draw.content(P(18, (Y(0) + Y(9)) / 2), text(size: 9pt)[#rotate(-90deg)[Mileage \[km\]]], anchor: "center")
-  draw.content(P(X(1.5), 478), text(size: 9pt)[Simulation Duration [hh:mm:ss]], anchor: "center")
+  draw.content(P(20, (Y(0) + Y(9)) / 2), text(size: 9pt)[#rotate(-90deg)[里程 [km]]], anchor: "center")
+  draw.content(P(X(1.5), 500), text(size: 9pt)[仿真时长 [时:分:秒]], anchor: "center")
   // 右缘站名
   draw.content(P(X(3) + 8, Y(9.0)), text(size: 7pt)[货运航站楼], anchor: "west")
   draw.content(P(X(3) + 8, Y(8.0)), text(size: 7pt)[国际航站楼], anchor: "west")
@@ -65,8 +65,8 @@
   draw.content(P(X(3) + 8, Y(1.0)), text(size: 7pt)[公园街], anchor: "west")
   draw.content(P(X(3) + 8, Y(0.0)), text(size: 7pt)[哥伦布大道], anchor: "west")
   // 图例
-  draw.line(P(30, 489), P(60, 489), stroke: 1.4pt + red)
-  draw.content(P(64, 489), text(size: 7pt)[货运航站楼－哥伦布大道], anchor: "west")
-  draw.line(P(220, 489), P(250, 489), stroke: 1.4pt + blue)
-  draw.content(P(254, 489), text(size: 7pt)[哥伦布大道－货运航站楼], anchor: "west")
+  draw.line(P(30, 528), P(60, 528), stroke: 1.4pt + red)
+  draw.content(P(64, 528), text(size: 7pt)[货运航站楼－哥伦布大道], anchor: "west")
+  draw.line(P(320, 528), P(350, 528), stroke: 1.4pt + blue)
+  draw.content(P(354, 528), text(size: 7pt)[哥伦布大道－货运航站楼], anchor: "west")
 })
