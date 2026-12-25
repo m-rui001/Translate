@@ -7,10 +7,10 @@
 #text(size: 9pt)[本索引条目按原书字母顺序排列，页码均为原书页码。函数名与代码标识符保留原文。]
 
 #let idxcol(entries) = {
-  set par(first-line-indent: 0pt, leading: 0.68em, spacing: 0.3em)
+  set par(first-line-indent: 0pt, leading: 0.9em, spacing: 0.45em)
   set text(size: 8.4pt)
   for e in entries {
-    block(above: 0.16em, below: 0.16em, width: 100%)[#e]
+    block(above: 0.28em, below: 0.28em, width: 100%)[#e]
   }
 }
 
