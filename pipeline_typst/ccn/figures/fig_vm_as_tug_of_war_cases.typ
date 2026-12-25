@@ -23,11 +23,11 @@
   ln((88, oy + 72), (312, oy + 72), stroke: st(ink, 2.0pt))
   // 膜电位位置（蓝/红字）
   dash((175, oy + 40), (175, oy + 140), d: (2pt, 2pt))
-  txt(mpx, oy + 62, [Vm], size: 10pt, fill: rgb("#3030d0"))
+  txt(mpx, oy + 62, [$V_m$], size: 10pt, fill: rgb("#3030d0"))
   // 刻度
-  ln((88, oy + 44), (88, oy + 96), stroke: st(ink, 0.7pt)); txt(88, oy + 112, [E_i], size: 8pt); txt(72, oy + 132, [g_i], size: 8pt)
-  ln((310, oy + 44), (310, oy + 96), stroke: st(ink, 0.7pt)); txt(310, oy + 112, [E_e], size: 8pt); txt(328, oy + 132, [g_e], size: 8pt)
-  txt(175, oy + 124, [θ], size: 9pt)
+  ln((88, oy + 44), (88, oy + 96), stroke: st(ink, 0.7pt)); txt(88, oy + 112, [$E_i$], size: 8pt); txt(72, oy + 132, [$g_i$], size: 8pt)
+  ln((310, oy + 44), (310, oy + 96), stroke: st(ink, 0.7pt)); txt(310, oy + 112, [$E_e$], size: 8pt); txt(328, oy + 132, [$g_e$], size: 8pt)
+  txt(175, oy + 124, [$theta$], size: 9pt)
 }
 #context canvas({
   draw.rect(P(0,0), P(530,493), fill: white, stroke: none)
