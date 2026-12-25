@@ -1,17 +1,10 @@
 // 图 4.28　A 领先与 B 领先区域示意（含原页面公式片段）
 #import "kit_es.typ": *
 
-#let W = 1191
+#let W = 600
 #let H = 668
-#escanvas(W, H, 13cm, (P, u) => {
-  // 左侧公式/正文（原书页面裁切残留的英文与公式，逐行照排）
-  T(P, 20, 25, [它提供更大的收益], size: 11, anchor: "west")
-  T(P, 20, 115, [其中：$n_A (t)$ 和 $n_B (t)$ 是], size: 11, anchor: "west")
-  T(P, 20, 225, [$> (a_R - b_R) / r$], size: 11, anchor: "west")
-  T(P, 20, 300, [相同的客户数，], size: 11, anchor: "west")
-  T(P, 20, 380, [$frac(s(a_R - b_R), s(a_R - b_R) + r (b_S - a_S))$ 以及], size: 11, anchor: "west")
-  T(P, 20, 480, [$- a_S)$], size: 11, anchor: "west")
-  // 右侧：A 领先 / B 领先 区域与随机游走曲线
+#escanvas(W, H, 12.5cm, (P, u) => {
+  // A 领先 / B 领先 区域与随机游走曲线
   draw.line(P(586, 35), P(586, 640), stroke: (paint: rgb("#b0b0b0"), thickness: 1.4pt))
   draw.line(P(588, 340), P(985, 340), stroke: (paint: rgb("#b0b0b0"), thickness: 1.8pt))
   draw.line(P(588, 133), P(1140, 133), stroke: (paint: rgb("#00e8e8"), thickness: 1.2pt))
@@ -27,4 +20,4 @@
   T(P, 1045, 470, [$frac(a_R - b_R, r)$], size: 9.75, anchor: "center")
   T(P, 665, 625, "B 领先", size: 10.38, anchor: "center", fill: black)
   TY(P, 488, 360, "采用数", size: 9.75)
-})
+}, ox: 550)

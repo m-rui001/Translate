@@ -4,13 +4,13 @@
 #let _l(x) = if type(x) == length { x } else { x * 1pt }
 
 // ===== 画布骨架：固定白色满幅底板，避免 CeTZ 自动裁切导致坐标漂移 =====
-#let escanvas(w, h, width, body) = {
+#let escanvas(w, h, width, body, ox: 0) = {
   let u = width / w
-  let P(x, y) = (x * u, -y * u)
+  let P(x, y) = ((x - ox) * u, -y * u)
   set page(width: width, height: h * u, margin: 0pt)
   set text(font: ("Times New Roman", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
   context canvas({
-    draw.rect(P(0, 0), P(w, h), fill: white, stroke: none)
+    draw.rect(P(ox, 0), P(ox + w, h), fill: white, stroke: none)
     body(P, u)
   })
 }
