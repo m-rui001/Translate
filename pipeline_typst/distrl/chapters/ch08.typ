@@ -1,4 +1,5 @@
 #import "/template.typ": fig, eqn, cetzfig, note
+#import "@preview/cetz:0.5.0": canvas, draw
 
 = 统计泛函
 <ch:8>
@@ -370,7 +371,33 @@ $ nu_theta = 1/n sum_(i=1)^n delta_(theta_i) $
 
 == 与分布动态规划的关系
 
-#fig("8.3", [将 SFDP 算法解释为分布动态规划算法。沿图中从 $eta$ 到 $eta'$ 的路径，对应于动态规划实现一个投影贝尔曼算子；从 $s$ 到 $s'$ 的路径则对应于统计泛函动态规划（SFDP）。], w: 72%)
+#let fig83-sfdp = canvas({
+  import draw: *
+  let ink = rgb("#1f3550")
+  let arrow(a, b) = draw.line(a, b, stroke: 0.9pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.75)))
+  let lab(p, body) = draw.content(p, text(size: 13pt, fill: ink, body), anchor: "center")
+  // 节点
+  lab((0, 0), [$s$])
+  lab((2.4, 2.6), [$eta$])
+  lab((4.9, 2.6), [$tilde(eta)$])
+  lab((7.4, 2.6), [$eta'$])
+  lab((4.9, 0), [$s'$])
+  // 插补：s -> η 与 s' -> η'
+  arrow((0.28, 0.16), (2.08, 2.30))
+  lab((0.95, 1.55), [$iota$])
+  arrow((5.18, 0.16), (7.08, 2.30))
+  lab((6.45, 1.45), [$iota$])
+  // 分布贝尔曼算子：η -> η̃
+  arrow((2.78, 2.6), (4.50, 2.6))
+  lab((3.64, 3.02), [$T^pi$])
+  // 投影：η̃ -> η'
+  arrow((5.30, 2.6), (7.02, 2.6))
+  lab((6.16, 3.02), [$Pi_F$])
+  // 草图：η̃ -> s'
+  arrow((4.9, 2.28), (4.9, 0.38))
+  lab((5.22, 1.38), [$psi$])
+})
+#cetzfig("8.3", [将 SFDP 算法解释为分布动态规划算法。沿图中从 $eta$ 到 $eta'$ 的路径，对应于动态规划实现一个投影贝尔曼算子；从 $s$ 到 $s'$ 的路径则对应于统计泛函动态规划（SFDP）。], fig83-sfdp)
 
 
 根据这种对应关系，我们可以建立贝尔曼闭性与第 5 章中提出的无扩散投影概念之间的联系。

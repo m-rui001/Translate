@@ -772,11 +772,7 @@ $gamma bb(E)[U_k(X',B',A') | X=x, B=b, A=a]$
 
 $= gamma bb(E)[bb(E)[[B' - sum_(t=0)^k gamma^t R_t]_+ | X_0=X', B_0=B', A_0=A'] | X=x, B=b, A=a)]$
 
-$= gamma bb(E)[bb(E)[[B' - sum_(t=0)^k gamma^t R_t]_+ | X_0=X', B_0=B', A_0=A'] | X=x, B=b, A=a)]$
-
 $= bb(E)[bb(E)[[b - R - sum_(t=0)^k gamma^(t+1) R_t]_+ | X_1=X', B_1=B', A_1=A'] | X=x, B=b, A=a)]$
-
-$= bb(E)[bb(E)[[b - sum_(t=0)^(k+1) gamma^t R_t]_+ | X_0=x, B_0=b, A_0=a] | X=x, B=b, A=a)]$
 
 $= bb(E)[[b - sum_(t=0)^(k+1) gamma^t R_t]_+ | X_0=x, B_0=b, A_0=a].$
 
