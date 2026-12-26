@@ -38,7 +38,7 @@
   *过度开发：* 不可持续的狩猎、捕捞和伐木使物种种群枯竭，导致局部灭绝。
 ])
 
-#fig(31, [过度捕捞的鱼类种群。], image("../figures/fig31_fish_stocks.svg", width: 72%), w: 72%)
+#fig(31, [过度捕捞的鱼类种群。], image("../figures/fig31_fish_stocks.png", width: 72%), w: 72%)
 
 #olist(start: 3, [
   *入侵物种：* 人类活动引入的非本地物种常常竞争排斥、捕食本地物种或向其传播疾病，导致本地物种衰退。
@@ -56,7 +56,7 @@
   *气候变化：* 气候变化导致的温度、降水格局和极端天气事件迅速变化，挑战物种适应能力，造成种群下降。
 ])
 
-#fig(34, [1880 年以来全球海洋累积海平面变化图，综合长期验潮仪测量与近期卫星测量。], image("../figures/fig34_sea_level.svg", width: 80%), w: 80%)
+#fig(34, [1880 年以来全球海洋累积海平面变化图，综合长期验潮仪测量与近期卫星测量。], image("../figures/fig34_sea_level.jpg", width: 80%), w: 80%)
 
 #medattrib([
   After the Rainforest © Rod Waddington，CC BY-SA（署名—相同方式共享）许可。

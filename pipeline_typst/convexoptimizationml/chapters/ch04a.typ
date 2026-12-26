@@ -16,17 +16,17 @@
 
 可以根据机器操作系统选择 Anaconda 安装程序之一，三个版本见图 A.1。安装过程中可能遇到一些错误。一个常出现的错误与“non-ascii character”有关。要解决该错误，应确保 Anaconda 目标文件夹路径名不包含任何非 ASCII 字符（如韩文）。另一个可能看到的错误信息与访问指定路径的权限有关。为避免该问题，在“以管理员身份运行”模式下运行 Anaconda 安装程序；右键单击下载的执行文件即可看到该模式。
 
-#fig("A.1", [三个版本的 Anaconda 安装程序。], image("../figures/fig-A.1.svg", width: 62%))
+#fig("A.1", [三个版本的 Anaconda 安装程序。], image("../figures/fig-A.1.png", width: 62%))
 
 为启动 Jupyter notebook，可以使用 Anaconda Prompt（Windows）或终端（Mac 和 Linux）。工作方式很简单：在提示符中输入 `jupyter notebook` 然后按 Enter。随后会弹出 Jupyter notebook 窗口。如果窗口没有自动出现，可以复制并粘贴 URL（图 A.2 中箭头所示）到 Web 浏览器中手动打开。如果正常工作，应能看到图 A.3 所示窗口。
 
 #fig("A.2", [如何在 Anaconda Prompt 中启动 Jupyter notebook。], image("../figures/fig-A.2.png", width: 55%))
 
-#fig("A.3", [成功启动的 Jupyter notebook 的 Web 浏览器界面。], image("../figures/fig-A.3.svg", width: 62%))
+#fig("A.3", [成功启动的 Jupyter notebook 的 Web 浏览器界面。], image("../figures/fig-A.3.png", width: 62%))
 
 创建新 notebook 文件也很简单：首先导航到想保存 notebook 文件的文件夹；然后点击右上角的 New 标签（蓝色框标出），再点击 Python 3 标签（红色框标出）。标签位置见图 A.4。
 
-#fig("A.4", [如何在 Web 浏览器中创建 Jupyter notebook 文件。], image("../figures/fig-A.4.svg", width: 60%))
+#fig("A.4", [如何在 Web 浏览器中创建 Jupyter notebook 文件。], image("../figures/fig-A.4.png", width: 60%))
 
 #fig("A.5", [内核（Kernel）是运行代码的计算引擎。Kernel 标签下有若干相关功能。], image("../figures/fig-A.5.png", width: 45%))
 
@@ -98,8 +98,8 @@ Python 中有两个突出的数据结构组件：（i）列表；（ii）集合�
 
 #code("import matplotlib.pyplot as plt\nx_value = [x for x in range(10)]\ny_value = [y for y in range(10, 20)]\nplt.plot(x_value, y_value)\nplt.xlabel('x')\nplt.ylabel('y')\nplt.show() # 在 jupyter notebook 中无需调用 show()")
 
-#fig("A.7", [通过 matplotlib.pyplot 绘制简单函数。], image("../figures/fig-A.7.svg", width: 55%))
+#fig("A.7", [通过 matplotlib.pyplot 绘制简单函数。], image("../figures/fig-A.7.png", width: 55%))
 
 #code("x = [x for x in range(10)]\ny_1 = [3*y for y in range(10)]\ny_2 = [2*y for y in range(10)]\nplt.plot(x, y_1)\nplt.plot(x, y_2)\nplt.xlabel('x')\nplt.ylabel('y')\nplt.legend(['y=3x', 'y=2x'])")
 
-#fig("A.8", [多个函数与图例。], image("../figures/fig-A.8.svg", width: 55%))
+#fig("A.8", [多个函数与图例。], image("../figures/fig-A.8.png", width: 55%))

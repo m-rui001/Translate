@@ -47,7 +47,7 @@
 
 除此之外,Cochrane 综述还提出所谓逻辑模型——或项目理论(Pawson & Tilley, 1997)——以说明 HPS 如何影响健康和教育结果的机制(图 29.1)。
 
-#figimg("29.1", [HPS 对健康和学习结果影响的逻辑模型(经许可转载自 Langford et al., (2014)。版权所有 © 2014 The Cochrane Collaboration。由 John Wiley & Sons, Ltd. 出版。保留所有权利)], "fig_29_1.svg", width: 88%)
+#figimg("29.1", [HPS 对健康和学习结果影响的逻辑模型(经许可转载自 Langford et al., (2014)。版权所有 © 2014 The Cochrane Collaboration。由 John Wiley & Sons, Ltd. 出版。保留所有权利)], "fig_29_1.png", width: 88%)
 
 学校场所的健康促进是一个植根于《渥太华宪章》(WHO, 1986)的广泛创新概念。渥太华宪章的原则和行动领域,如建立健康政策、创造支持性环境和赋权个人,与健康生成取向明显相关(Eriksson & Lindström, 2008)。
 
@@ -101,7 +101,7 @@ Lindström 与 Eriksson(2010)把健康生成定义为伞概念,在其下聚集�
 
 从图 29.2 可得出结论,连贯感在学校场所相关研究中仍很少使用。仅识别出 954 篇标题含连贯感的出版物,但福祉为 7,066,自我效能为 41,837,生活质量为 51,997,健康素养为 9,637。
 
-#figimg("29.2", [在学校场所(school、student、education)使用连贯感、福祉、自我效能、生活质量和健康素养的研究数量。研究按每个关键词计数], "fig_29_2.svg", width: 86%)
+#figimg("29.2", [在学校场所(school、student、education)使用连贯感、福祉、自我效能、生活质量和健康素养的研究数量。研究按每个关键词计数], "fig_29_2.png", width: 86%)
 
 #sec[学校、连贯感与年轻人健康之间的关系]
 

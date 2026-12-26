@@ -161,7 +161,7 @@ CDS 在全国儿童健康发展研究中独特因纳入儿童时间使用日记�
 
 随 CDS 和 TAS 添加 PSID 研究套件，研究者有全面全国代表性前瞻数据库年幼儿童及其家庭研究儿童健康发展动态过程。嵌入 PSID 情境,CDS 和 TAS 提供独特框架考虑长期家庭背景因素如何影响儿童健康发展。如图 1 所示，这些补充价值随样本儿童年龄增长形成自己经济独立住户加入 Core PSID 受访者继续增加。表 4 总结原 CDS、TAS 和新 CDS 关键特征。
 
-#fig("figures/ch24_fig1.svg", [*图 1*　来自 CDS-TAS-Core PSID 的生命历程数据], img-width: 92%)
+#fig("figures/ch24_fig1.png", [*图 1*　来自 CDS-TAS-Core PSID 的生命历程数据], img-width: 92%)
 
 #tab([表 4　原 CDS、TAS 和新 CDS 关键特征总结])[
   #set text(size: 7.1pt)

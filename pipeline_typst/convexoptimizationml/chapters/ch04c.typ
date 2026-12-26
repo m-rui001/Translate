@@ -14,13 +14,13 @@ TensorFlow 2 提供完全支持 Keras 的包，因此需要高于 19.0 的 pip �
 
 没有任何错误即可使用。若遇到任何错误，可参阅安装指南：`https://www.tensorflow.org/install`。
 
-#fig("C.1", [手写数字分类。], image("../figures/fig-C.1.svg", width: 45%))
+#fig("C.1", [手写数字分类。], image("../figures/fig-C.1.png", width: 45%))
 
 #lead2([一个简单的关注任务])[为说明如何使用 Keras，我们聚焦一个简单任务：手写数字分类，其目标是从手写图像中识别数字。样例图像见图 C.1，图中展示了一张数字 2 的图像被正确识别。]
 
 #lead2([准备与处理数据])[有一个与数字分类任务相关的流行数据集，即 MNIST（Modified National Institute of Standards and Technology）数据集。它包含 $m = 60,000$ 张训练图像和 $m_"test" = 10,000$ 张测试图像。每张图像，比如 $x^((i))$，由 $28 times 28$ 个像素组成，每个像素表示从 0（白）到 1（黑）的灰度级；还附带相应标签，比如 $y^((i))$，取 10 类之一 $y^((i)) in \{0, 1, ..., 9\}$。见图 C.2。]
 
-#fig("C.2", [MNIST 数据集：输入图像为 28×28 像素，每个像素表示从 0（白色）到 1（黑色）的强度；每个大小为 1 的标签取 0 到 9 的 10 类之一。], image("../figures/fig-C.2.svg", width: 40%))
+#fig("C.2", [MNIST 数据集：输入图像为 28×28 像素，每个像素表示从 0（白色）到 1（黑色）的强度；每个大小为 1 的标签取 0 到 9 的 10 类之一。], image("../figures/fig-C.2.png", width: 40%))
 
 Keras 的一大好处是此类流行数据集（包括 MNIST）存储在子库 `keras.datasets` 中。而且训练和测试数据集已经以适当比例划分好，因此无需担心如何划分。导入 MNIST 只需编写：
 
@@ -32,7 +32,7 @@ Keras 的一大好处是此类流行数据集（包括 MNIST）存储在子库 `
 
 #code("import matplotlib.pyplot as plt\nplt.imshow(X_train[0], cmap = 'gray_r')\nplt.colorbar()\nplt.title('{}'.format(y_train[0], fontsize=30))")
 
-#fig("C.3", [MNIST 数据集中的样例图像。], image("../figures/fig-C.3.svg", width: 42%))
+#fig("C.3", [MNIST 数据集中的样例图像。], image("../figures/fig-C.3.png", width: 42%))
 
 输出见图 C.3。这里选项 `cmap = 'gray_r'` 用于启用白色背景和黑色字符；使用 `cmap = 'gray'` 得到翻转版本，即黑色背景白色字符。`colorbar()` 函数在右侧显示颜色条，如图 C.3 所示。
 
@@ -42,11 +42,11 @@ Keras 的一大好处是此类流行数据集（包括 MNIST）存储在子库 `
 
 输出见图 C.4。
 
-#fig("C.4", [在单张图中绘制多个图像样本。], image("../figures/fig-C.4.svg", width: 55%))
+#fig("C.4", [在单张图中绘制多个图像样本。], image("../figures/fig-C.4.png", width: 55%))
 
 #lead2([构建神经网络模型])[下面采用我们在 3.3 和 3.4 节学习的两层神经网络，具体引入一个含 500 个神经元的隐藏层。网络架构示意见图 C.5。正如 3.4 节所学，隐藏层采用 ReLU 激活，输出层采用 softmax 激活。]
 
-#fig("C.5", [两层全连接神经网络，其中输入大小为 $28 times 28 = 784$，隐藏神经元数为 500，类别数为 10。隐藏层采用 ReLU 激活，输出层采用 softmax 激活。], image("../figures/fig-C.5.svg", width: 60%))
+#fig("C.5", [两层全连接神经网络，其中输入大小为 $28 times 28 = 784$，隐藏神经元数为 500，类别数为 10。隐藏层采用 ReLU 激活，输出层采用 softmax 激活。], image("../figures/fig-C.5.png", width: 60%))
 
 Keras 包含两个主要包：
 
@@ -87,7 +87,7 @@ Keras 包含两个主要包：
 
 #code("plt.plot(history.history['acc'])\nplt.title('model accuracy')\nplt.xlabel('epoch')\nplt.ylabel('accuracy')")
 
-#fig("C.6", [准确率随轮数变化。], image("../figures/fig-C.6.svg", width: 52%))
+#fig("C.6", [准确率随轮数变化。], image("../figures/fig-C.6.png", width: 52%))
 
 #lead2([测试训练好的模型])[为测试，首先需要从模型输出进行预测。为此使用 `predict()` 函数：]
 

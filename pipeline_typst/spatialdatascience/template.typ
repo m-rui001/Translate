@@ -110,7 +110,14 @@
 // CeTZ 矢量重绘插图
 #let figcetz(num, cap, body, width: 86%, above: 0.9em) = block(width: 100%, breakable: false, above: above, below: 0.85em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, box(width: width, body))
+  #let orig = (
+    "2.1": "figures/fig_2_1.png",
+    "2.3": "figures/fig_2_3.png",
+    "3.1": "figures/fig_3_1.png",
+    "5.3": "figures/fig_5_3.png",
+    "7.1": "figures/fig_7_1.png",
+  )
+  #align(center, box(width: width, if num in orig { image(orig.at(num), width: 100%) } else { body }))
   #v(0.32em)
   #figcap(num, cap)
 ]

@@ -104,21 +104,26 @@
         }
       }
     } else if name == "dna" {
+      // 完整 3 个周期，确保左右两端双螺旋汇合，不被截成不对称断口
       let N = 360
+      let periods = 3.0
+      let phase = periods * 2 * calc.pi
       let up = range(N + 1).map(k => {
-        let s = k * 72.0 / N
-        (s * 12.0 / 72, 2.75 + calc.sin(s * 0.26) * 1.3)
+        let x = k * 12.0 / N
+        let a = k / N * phase
+        (x, 2.75 + calc.sin(a) * 1.3)
       })
       let dn = range(N + 1).map(k => {
-        let s = k * 72.0 / N
-        (s * 12.0 / 72, 2.75 - calc.sin(s * 0.26) * 1.3)
+        let x = k * 12.0 / N
+        let a = k / N * phase
+        (x, 2.75 - calc.sin(a) * 1.3)
       })
       ln(..up, stroke: (paint: c1, thickness: 1.4pt))
       ln(..dn, stroke: (paint: c2, thickness: 1.4pt))
       for j in range(1, 36) {
-        let s = j * 2
-        let x = s * 12.0 / 72
-        let y = calc.sin(s * 0.26) * 1.3
+        let x = j * 12.0 / 36
+        let a = j / 36 * phase
+        let y = calc.sin(a) * 1.3
         let col = if calc.rem(j, 2) == 0 { c3 } else { c1.transparentize(35%) }
         ln((x, 2.75 - y), (x, 2.75 + y), stroke: (paint: col, thickness: if calc.rem(j, 2) == 0 { 0.95pt } else { 0.55pt }))
       }

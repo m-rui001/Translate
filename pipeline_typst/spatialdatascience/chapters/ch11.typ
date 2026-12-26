@@ -25,7 +25,7 @@
 
 #codeblock("par(mfrow = c(1, 2), mar = c(2.1, 2.1, 0.1, 0.5), xaxs = \"i\", yaxs = \"i\")\nplot(w1, axes = TRUE, col = 'grey')\nplot(xy, add = TRUE)\nplot(w2, axes = TRUE, col = 'grey')\nplot(xy, add = TRUE, cex = .5)", size: 7.3pt)
 
-#figr("11.1", [取决于观测窗口（灰色），同一点模式可以表现为完全空间随机（左）或聚集（右）], "figures/fig_11_1.svg", width: 96%)
+#figr("11.1", [取决于观测窗口（灰色），同一点模式可以表现为完全空间随机（左）或聚集（右）], "figures/fig_11_1.png", width: 96%)
 
 #strong[spatstat] 中的点模式是类别为 `ppp` 的对象，包含点和观测窗口（类别为 `owin` 的对象）。我们可以由点创建 `ppp`：
 
@@ -39,7 +39,7 @@
 
 #codeblock("par(mfrow = c(1, 2), mar = rep(0, 4))\nq1 <- quadratcount(pp1, nx=3, ny=3)\nq2 <- quadratcount(pp2, nx=3, ny=3)\nplot(q1, main = \"\")\nplot(xy, add = TRUE)\nplot(q2, main = \"\")\nplot(xy, add = TRUE)", size: 7.3pt)
 
-#figr("11.2", [两个点模式的 3 × 3 样方计数], "figures/fig_11_2.svg", width: 90%)
+#figr("11.2", [两个点模式的 3 × 3 样方计数], "figures/fig_11_2.png", width: 90%)
 
 并对这些计数进行 $chi^2$ 检验：
 
@@ -75,7 +75,7 @@
 
 #codeblock("plot(m, se = FALSE)", size: 7.3pt)
 
-#figr("11.4", [ppm 模型的预测密度], "figures/fig_11_4.svg", width: 74%)
+#figr("11.4", [ppm 模型的预测密度], "figures/fig_11_4.png", width: 74%)
 
 该模型还具有 `predict` 方法，返回一个 `im` 对象，可以通过以下方式转换为 `stars` 对象：
 
@@ -123,7 +123,7 @@
 
 #codeblock("par(mar = rep(0, 4))\nplot(w2)\nplot(th, add = TRUE)", size: 7.3pt)
 
-#figr("11.5", [参数 mu = 3、scale = 0.05 的 Thomas 过程], "figures/fig_11_5.svg", width: 66%)
+#figr("11.5", [参数 mu = 3、scale = 0.05 的 Thomas 过程], "figures/fig_11_5.png", width: 66%)
 
 通过 `?rThomas` 获得的帮助函数详细说明了参数 `kappa`、`mu` 和 `scale` 的含义。模拟点过程意味着给定强度，而不是样本量。以这种方式在观测窗口内得到的样本量是一个随机变量。
 
@@ -133,7 +133,7 @@
 
 #codeblock("par(mar = rep(0, 4), mfrow = c(1, 2))\nlibrary(s2)\ng <- as_s2_geography(TRUE) # Earth\nco <- s2_data_countries()\noc <- s2_difference(g, s2_union_agg(co)) # oceans\nb <- s2_buffer_cells(as_s2_geography(\"POINT(-30 -10)\"), 9800000) # visible half\ni <- s2_intersection(b, oc) # visible ocean\nco <- s2_intersection(b, co)\northo = st_crs(\"+proj=ortho +lat_0=-10 +lon_0=-30\")\n# background:\nst_transform(st_as_sfc(i), ortho) |> plot(col = 'lightblue')\nst_transform(st_as_sfc(co), ortho) |> plot(col = NA, add = TRUE, border = 'grey')\n# sampling randomly from globe:\nsf_use_s2(FALSE) |> suppressMessages()\nif (packageVersion(\"sf\") >= \"1.0.16\") {\n  globe = st_as_stars() |> st_bbox() # st_sample only needs bbox\n} else {\n  globe = st_as_stars() |> st_bbox() |> st_as_sfc()\n}\npts <- st_sample(globe, 1000, exact = FALSE) |> suppressMessages()\nsf_use_s2(TRUE) |> suppressMessages()\ns2_intersection(pts, i) |> st_as_sfc() -> pts\n# add:\nst_transform(pts, ortho) |> plot(add = TRUE, pch = 3, cex = .5)\n# right: background:\nst_transform(st_as_sfc(i), ortho) |> plot(col = 'lightblue')\nst_transform(st_as_sfc(co), ortho) |> plot(col = NA, add = TRUE, border = 'grey')\n# Fibonacci:\nsf_use_s2(FALSE) |> suppressMessages()\nst_sample(globe, 1000, type = \"Fibonacci\", exact = FALSE) |> suppressMessages() -> pts\nsf_use_s2(TRUE) |> suppressMessages()\npts |> s2_intersection(i) |> st_as_sfc() -> pts\nst_transform(pts, ortho) |> plot(add = TRUE, pch = 3, cex = .5)", size: 7.3pt)
 
-#figr("11.6", [在球面上海洋区域采样的点：随机（左）和近似规则（Fibonacci；右），以正射投影显示], "figures/fig_11_6.svg", width: 90%)
+#figr("11.6", [在球面上海洋区域采样的点：随机（左）和近似规则（Fibonacci；右），以正射投影显示], "figures/fig_11_6.png", width: 90%)
 
 == 11.6　练习
 

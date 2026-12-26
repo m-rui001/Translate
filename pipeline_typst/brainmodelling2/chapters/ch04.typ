@@ -21,30 +21,45 @@
 
 #figcetz("4.1", [脑实质（$Omega_p$，粉色）与充满 CSF 的空间（$Omega_f$，蓝色）。中央的圆形充满 CSF 的空间表示脑室系统，它通过一条狭窄开口与颅内蛛网膜下腔相连。两个区域的界面记为 $Sigma$。此外，颅骨处的边界 $Gamma_"skull"$、脊髓处的 $Gamma_"SC"$ 与脊髓 SAS 处的 $Gamma_"SAS"$ 也已标出。], canvas({
   import draw: *
-  // 颅骨外轮廓（内部填充为蛛网膜下腔的 CSF 空间）
-  circle((0, 0), radius: (5.15, 3.15), fill: rgb("#d8e7f3"), stroke: 1.3pt + rgb("#33506a"))
-  // 脑实质
-  circle((0, -0.08), radius: (4.4, 2.5), fill: rgb("#f6d3da"), stroke: 0.9pt + rgb("#a46270"))
-  // 中央脑室
-  circle((0, 0.15), radius: 0.78, fill: rgb("#d8e7f3"), stroke: 0.9pt + rgb("#33506a"))
-  // 导水管：连接脑室与下方蛛网膜下腔的窄通道
-  line((-0.08, 0.15), (-0.08, -3.15), stroke: 0.13cm + rgb("#d8e7f3"))
-  line((-0.21, 0.15), (-0.21, -3.15), stroke: 0.5pt + rgb("#33506a"))
-  line((0.05, 0.15), (0.05, -3.15), stroke: 0.5pt + rgb("#33506a"))
-  // 图内中文与符号标注
-  content((0, 0.15), text(size: 8.5pt, fill: rgb("#23465f"), {[$bold("脑室")$]}))
-  content((0.82, -1.95), text(size: 8pt, fill: rgb("#23465f"), {[导水管]}))
-  content((-2.9, 1.55), text(size: 9pt, fill: rgb("#23465f"), {[脑脊液空间 $Omega_f$]}))
-  content((2.35, 1.0), text(size: 9pt, fill: rgb("#7a3b48"), {[脑实质 $Omega_p$]}))
-  content((4.55, 0.35), text(size: 11pt, {[$Sigma$]}))
-  content((0, 3.62), text(size: 8.5pt, {[颅骨边界 $Gamma_"skull"$]}))
-  content((-3.6, -3.72), text(size: 9pt, {[$Gamma_"SC"$]}))
-  content((2.6, -3.72), text(size: 9pt, {[$Gamma_"SAS"$]}))
-  // 指向边界的细引线
-  line((3.3, 0.25), (3.92, 0.45), stroke: 0.5pt + luma(80))
-  line((-2.1, -3.1), (-2.6, -3.45), stroke: 0.5pt + luma(80))
-  line((1.8, -3.2), (2.15, -3.45), stroke: 0.5pt + luma(80))
-}), width: 82%)
+  let c-skull = rgb("#33506a")
+  let c-brain = rgb("#a46270")
+  let c-csf = rgb("#d8e7f3")
+  let c-paren = rgb("#f6d3da")
+  let c-ink = rgb("#23465f")
+  // 颅骨外边界，内部为外周 CSF 空间
+  circle((0, 0.1), radius: (5.15, 3.2), fill: c-csf, stroke: 1.3pt + c-skull)
+  // 脑实质区域
+  circle((-0.15, -0.12), radius: (4.25, 2.45), fill: c-paren, stroke: 0.9pt + c-brain)
+  // 中央脑室（含 CSF 的圆形腔）
+  circle((0, 0.35), radius: (0.72, 0.56), fill: c-csf, stroke: 0.9pt + c-skull)
+  // 导水管：自脑室下行，在脑实质下缘开口于蛛网膜下腔
+  let y-mouth = -2.55
+  line((0, 0.05), (0, y-mouth), stroke: 0.24cm + c-csf)
+  line((-0.12, -0.12), (-0.11, y-mouth), stroke: 0.6pt + c-skull)
+  line((0.12, -0.12), (0.11, y-mouth), stroke: 0.6pt + c-skull)
+  // 脑室下缘补描，形成清晰的导水管开口
+  line((-0.16, -0.15), (-0.08, -0.21), stroke: 0.9pt + c-skull)
+  line((0.08, -0.21), (0.16, -0.15), stroke: 0.9pt + c-skull)
+  // 区域标注（放在各自区域内）
+  content((-1.7, 2.8), text(size: 8.6pt, fill: c-ink, {[脑脊液空间 $Omega_f$]}))
+  content((2.05, 0.85), text(size: 8.8pt, fill: rgb("#7a3b48"), {[脑实质 $Omega_p$]}))
+  content((0, 0.38), text(size: 8pt, fill: c-ink, {[$bold("脑室")$]}))
+  // 导水管标注与引线
+  content((0.95, -1.8), text(size: 8pt, fill: c-ink, {[导水管]}))
+  line((0.18, -1.78), (0.52, -1.78), stroke: 0.5pt + luma(80))
+  // 界面 Σ、法向 n
+  content((4.55, 0.95), text(size: 10pt, fill: c-ink, {[$Sigma$]}))
+  line((3.88, 0.62), (4.32, 0.82), stroke: 0.5pt + luma(80))
+  line((4.55, 0.12), (3.55, 0.12), stroke: (paint: c-ink, thickness: 0.8pt), mark: (end: "stealth", fill: c-ink, scale: 0.55))
+  content((4.05, 0.42), text(size: 8.6pt, fill: c-ink, {[$bold(n)$]}))
+  // 边界标注与引线
+  content((0, 3.72), text(size: 8.3pt, fill: c-ink, {[颅骨边界 $Gamma_"skull"$]}))
+  line((0, 3.54), (0, 3.33), stroke: 0.5pt + luma(80))
+  content((-2.8, -3.78), text(size: 8.8pt, fill: c-ink, {[$Gamma_"SC"$]}))
+  line((-2.5, -3.58), (-2.15, -2.95), stroke: 0.5pt + luma(80))
+  content((2.45, -3.78), text(size: 8.8pt, fill: c-ink, {[$Gamma_"SAS"$]}))
+  line((2.15, -3.58), (1.75, -3.0), stroke: 0.5pt + luma(80))
+}), width: 84%)
 
 === 4.1.1　作为孔隙弹性介质的脑实质
 

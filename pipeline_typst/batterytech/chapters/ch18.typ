@@ -72,22 +72,22 @@ PROMETHEE II 中没有确定权重的特定方法，通常使用其他方法完�
   table.header(table.cell(fill: luma(236))[#align(center)[#strong[偏好函数]]], table.cell(fill: luma(236))[#align(center)[#strong[阈值]]], table.cell(fill: luma(236))[#align(center)[#strong[图形表示]]]),
   table.cell(fill: luma(236))[#align(center)[#strong[I 型 – 常规型]]],
   [无],
-  [#image("/figures/tab18_1_1.svg", width: 100%)],
+  [#image("/figures/tab18_1_1.png", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[II 型 – U 型]]],
   [q – 无差异],
-  [#image("/figures/tab18_1_2.svg", width: 100%)],
+  [#image("/figures/tab18_1_2.png", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[III 型 – V 型]]],
   [p – 偏好],
-  [#image("/figures/tab18_1_3.svg", width: 100%)],
+  [#image("/figures/tab18_1_3.png", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[IV 型 – 水平型]]],
   [q, p],
-  [#image("/figures/tab18_1_4.svg", width: 100%)],
+  [#image("/figures/tab18_1_4.png", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[V 型 – 含无差异的 V 型（线性）]]],
   [q, p],
-  [#image("/figures/tab18_1_5.svg", width: 100%)],
+  [#image("/figures/tab18_1_5.png", width: 100%)],
   table.cell(fill: luma(236))[#align(center)[#strong[VI 型 – 高斯型]]],
   [S – 高斯阈值],
-  [#image("/figures/tab18_1_6.svg", width: 100%)]
+  [#image("/figures/tab18_1_6.png", width: 100%)]
 )
 ]
 
@@ -152,7 +152,7 @@ MCDA 软件通过提供不同方法来支持用户的决策过程。现有多种
 
 MCDA KIT 工具是一个独立的 Java 桌面应用程序，其目标是教授并演示多种可用 MCDA 方法，并在实际运行环境中应用 MCDA。前者体现为灵活的设计，便于快速轻松地集成新方法，目前已形成较全面的方法集合。后者则带来清晰且用户友好的图形界面，以多种方式显示分析和结果。MCDA KIT 工具提供多种交互功能来编辑和分析 MCDA 任务。图 18.1 展示了一些较常见的交互操作，从左上角开始依次为排序柱状图、归一化、报告、稳定性分析、数值和直接赋权。
 
-#figimg("18.1", [MCDA KIT 工具截图], "/figures/fig18.1.svg", width: 16.2cm)
+#figimg("18.1", [MCDA KIT 工具截图], "/figures/fig18.1.png", width: 16.2cm)
 
 该工具采用模块化且高度通用的设计，允许组合和比较 MCDA 过程中的不同方法。已为各项任务实现了多种不同算法。权重可通过直接赋权、SMART、SWING 和 AHP（层次分析法）确定。归一化可采用多种方法，从简单的线性 min-max 函数到 Softmax 或分段线性等非线性方法。目前，聚合方法可从 WSM（加权和）、WPM（加权积）、一些投票方法、VIKOR、TOPSIS 或 PROMETHEE 中选择。按设计，可轻松添加其他算法，从而随时间扩展方法集合。
 
@@ -741,7 +741,7 @@ MCDA基于全面的自下而上筛选方法，采用三项不同标准：（1）
 
 在图18.2中，展示了在三项所考虑标准等权重时，使用PROMETHEE II方法得到的材料净流量。所得净流量越高，备选方案从可持续性角度看表现越好。在图18.2a中，备选方案从左到右按其CAM编号排序（见表18.5），而在图18.2b中，备选方案从左到右按其净流量（即排序）排列。排序中可观察到一些趋势。排名第一的是聚阴离子型SIB CAM（编号49、46、45、47），其中编号45和46对应普鲁士蓝类似物（PBAs），编号49和47对应含Si和含S的SIB。大多数LIB层状氧化物材料（CAM编号1–7）表现为负净流量（排名第32位及以后）。只有LIB CAM LFP（CAM编号30）具有正净流量。含钴或钒的CAM排名较低，而含Mn的CAM排名较优。结果的详细概览可参见Baumann等\[6\]。需要注意的是，改变能量密度可能对结果产生很大影响。此外，单体电池层面的性能可能非常不同，因此需在进一步评估中详细分析。
 
-#figimg("18.2", [在标准等权重下使用PROMETHEE得到的CAM净流量与排序，按材料编号（#strong[a]）和排序（#strong[b]）排列], "/figures/fig18.2.svg", width: 9.82cm)
+#figimg("18.2", [在标准等权重下使用PROMETHEE得到的CAM净流量与排序，按材料编号（#strong[a]）和排序（#strong[b]）排列], "/figures/fig18.2.png", width: 9.82cm)
 
 === 18.6.10 敏感性分析
 

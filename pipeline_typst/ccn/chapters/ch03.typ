@@ -17,7 +17,7 @@
 == 新皮层的生物学
 
 #figure(
-  image("/figures/fig_cortex_bio_neurtypes.svg", width: 60%),
+  image("/figures/fig_cortex_bio_neurtypes.png", width: 60%),
   caption: [新皮层的神经成分。（A）展示兴奋性锥体神经元，约占神经元的 85%，通过较长距离的轴突投射（有些可以横跨整个大脑）传递大部分信息内容。（B）展示抑制性中间神经元，它们的连接模式要局部得多，占其余 15% 的神经元。引自 Crick & Asanuma（1986）。],
 ) <fig-cortex-bio-neurtypes>
 
@@ -33,7 +33,7 @@
 新皮层具有特征性的 6 层结构（@fig-cortex-bio-layers），这存在于皮层的所有区域（@fig-cortex-bio-arealayers）。然而，具有不同功能的不同皮层区域，其 6 层中每一层的厚度不同，这为这些层的功能提供了重要线索，总结于 @fig-cortical-layers-in-hid-out。皮层中连接解剖模式也是重要信息来源，由此产生以下功能图景：
 
 #figure(
-  image("/figures/fig_cortex_bio_arealayers.svg", width: 60%),
+  image("/figures/fig_cortex_bio_arealayers.png", width: 60%),
   caption: [不同皮层分层的厚度随皮层位置而变化——这是这些分层（以及皮层区域）功能的重要线索。A）展示初级视觉皮层（同 @fig-cortex-bio-layers），它突出了输入层 4。B）展示加工视觉信息的纹外皮层，它突出了浅层 2/3。C）展示初级运动皮层，它突出了深层 5/6。D）展示前额叶皮层（“执行功能”），它具有所有层的均匀混合。引自 Shepherd（1990）。],
 ) <fig-cortex-bio-arealayers>
 
@@ -64,7 +64,7 @@
 每个皮层区域在同一区域内的神经元之间也有广泛的*侧向*连接，它遵循与反馈投射相同的一般模式，不同之处在于它也终止于第 4 层。这些侧向连接的功能角色与反馈投射非常相似——实质上它们代表“自我反馈”。
 
 #figure(
-  image("/figures/fig_cortex_bidir_cons_map.svg", width: 68%),
+  image("/figures/fig_cortex_bidir_cons_map.png", width: 68%),
   caption: [皮层区域之间的连接矩阵，显示当一个给定区域向另一个区域发送前馈投射时，它通常也接收来自同一区域的反馈投射。因此，皮层连接主要是*双向的*。引自 Sporns & Zwi（2004）。],
 ) <fig-cortex-bidir-cons-map>
 
@@ -75,7 +75,7 @@
 == 归类与分布式表征
 
 #figure(
-  image("/figures/fig_category_hierarch_dist_reps.svg", width: 100%),
+  image("/figures/fig_category_hierarch_dist_reps.png", width: 100%),
   caption: [处理人脸输入刺激的层级类别表征序列示意图。每一层的表征都是分布式的（多个神经检测器活跃）。在最低层，是基本特征检测器（朝向边缘）。接下来，它们被组合成线条交点，然后是更复杂的视觉特征。在下一层识别个体人脸（即使在这里，多个面孔单元也按与人脸相似程度成比例的分级方式活跃）。最后，在最高层是重要的功能性“语义”类别，它们为人们可能采取的行动提供了良好的基础——能够发展出这样的高层类别对智能行为至关重要。],
 ) <fig-category-hierarch-dist-reps-3>
 
@@ -103,17 +103,17 @@
 === 分布式表征
 
 #figure(
-  image("/figures/fig_dist_rep_vis_bio.svg", width: 40%),
+  image("/figures/fig_dist_rep_vis_bio.png", width: 40%),
   caption: [作为相似度函数的分级响应。这是分布式表征的一个方面，此处展示的是猴子视觉皮层中的一个神经元——该神经元对不同输入刺激以分级方式响应，响应程度与它们和最能激活它的东西的相似度成正比（就目前通过呈现大量不同输入图像样本所知）。由于这种分级响应在皮层中无处不在，因此任何给定输入都会激活许多不同的神经元检测器。引自 Tanaka（1996）。],
 ) <fig-dist-rep-vis-bio>
 
 #figure(
-  image("/figures/fig_tanaka03_topo_maps.svg", width: 40%),
+  image("/figures/fig_tanaka03_topo_maps.png", width: 40%),
   caption: [猴子颞下（IT）皮层不同区域映射的不同形状的分布式表征。每个形状激活分布在 IT 皮层各处的大量不同神经元，这些神经元在有些地方部分重叠。引自 Tanaka（2003）。],
 ) <fig-tanaka03-topo-maps>
 
 #figure(
-  image("/figures/fig_tanaka03_topo.svg", width: 40%),
+  image("/figures/fig_tanaka03_topo.png", width: 40%),
   caption: [猴子 IT 皮层中拓扑组织的形状表征示意图，引自 Tanaka（2003）——IT 的每个小区域对不同的刺激形状作出最佳响应，相邻区域往往具有相似但不完全相同的表征。],
 ) <fig-tanaka03-topo>
 
@@ -133,7 +133,7 @@
 === 粗编码
 
 #figure(
-  image("/figures/fig_coarse_coding.svg", width: 40%),
+  image("/figures/fig_coarse_coding.png", width: 40%),
   caption: [粗编码，它是神经元以分级方式响应的分布式表征的一个实例。这个例子基于眼睛的颜色编码：只使用 3 种对不同光频率调谐的光感受器（红、绿、蓝）来覆盖整个可见光谱。与拥有更多、更窄且离散地调谐到光谱不同频率的感受器相比，这是一种非常高效的表示。],
 ) <fig-coarse-coding>
 
@@ -159,14 +159,14 @@
 兴奋通过新皮层多层的叉前馈流动能让我们有智能，但相反方向的*反馈*兴奋流才是让我们*稳健*、*灵活*和*自适应*的原因。没有这条反馈通路，系统只能根据前馈、自下而上信息流中恰好最强地驱动系统的东西来响应。但我们的第一印象往往是错的，或者至少是不完整的。在引言中“寻找朋友”的例子里，我们通过扫视人群可能得不到足够详细的信息来驱动对那个人的适当表征。自上而下的激活流能帮助我们聚焦于可以发现的相关知觉信息（比如红外套）。当这些信息与扫视人群时进入的自下而上信息相互作用时，我们的大脑会突然收敛到正确答案：我的朋友在那儿，穿着红外套！
 
 #figure(
-  image("/figures/fig_attractor.svg", width: 50%),
+  image("/figures/fig_attractor.png", width: 50%),
   caption: [用“重力井”说明吸引子动力学。在科学博物馆里那些熟悉地把硬币吸进去的重力井中，吸引子状态就是井底的孔，硬币最终必然落到那里。同样的动力学可以在双向连接网络中更抽象的情形中运作。例如，本图中的 x 轴和 y 轴可以代表两个不同神经元的活动，吸引子状态表示网络连接偏好神经元 x 高度活跃、而神经元 y 弱活跃。吸引域表示无论这两个神经元从何种激活配置出发，它们都会最终落入同一个总体吸引子状态。],
 ) <fig-attractor>
 
 在给定有噪声、微弱或其他含糊的输入时，收敛到良好内部表征的总体过程可以用*吸引子动力学*来概括（@fig-attractor）。吸引子来自_动力系统_理论的概念，表示动力系统倾向于被吸引过去的稳定配置。吸引子动力学的一个熟悉例子是科学博物馆里常见的硬币重力井。你把硬币从装置顶部的一个槽滚下，它就会沿着倒扣的钟形“重力井”边缘滚出去。它不断绕着井的中心孔旋转，但每一圈都使它更接近中间的“吸引子”状态。无论你把硬币从哪里开始，它总是被吸入同一个最终状态。这就是吸引子背后的关键思想：许多不同输入全都被吸入同一个最终状态。如果吸引子动力学成功，那么这个最终状态应该是对输入模式的正确归类。
 
 #figure(
-  image("/figures/fig_dalmatian.svg", width: 50%),
+  image("/figures/fig_dalmatian.png", width: 50%),
   caption: [一个著名的图像例子：它高度含糊，但如果提供适当的高层线索，比如“斑点狗”，我们就能看出发生了什么。这种自上而下的知识帮助解决自下而上歧义的过程，是双向加工的一个绝佳例子。],
 ) <fig-dalmatian>
 
@@ -206,7 +206,7 @@
 === 前馈与反馈抑制
 
 #figure(
-  image("/figures/fig_inhib_types.svg", width: 50%),
+  image("/figures/fig_inhib_types.png", width: 50%),
   caption: [前馈与反馈抑制。反馈抑制通过直接响应兴奋性神经元的实际活动水平来起作用（很像空调对过多热量作出反应）。前馈抑制通过测量兴奋性神经元从输入区域获得的兴奋性输入水平，来预期它们的兴奋水平。两种类型的平衡效果最好。],
 ) <fig-inhib-types>
 

@@ -73,7 +73,7 @@
 
 #codeblock("nc <- read_sf(system.file(\"gpkg/nc.gpkg\", package = \"sf\"))\n# encode quadrant by two logicals:\nnc$lng <- st_coordinates(st_centroid(st_geometry(nc)))[,1] > -79\nnc$lat <- st_coordinates(st_centroid(st_geometry(nc)))[,2] > 35.5\nnc.grp <- aggregate(nc[\"SID74\"], list(nc$lng, nc$lat), sum)\nnc.grp[\"SID74\"] |> st_transform('EPSG:32119') |>\n  plot(graticule = TRUE, axes = TRUE)", size: 7.3pt)
 
-#figr("5.1", [SID74 总发病数聚合到四个区域], "figures/fig_5_1.svg", width: 90%)
+#figr("5.1", [SID74 总发病数聚合到四个区域], "figures/fig_5_1.png", width: 90%)
 
 从技术上讲，绘制拼合的县多边形不是问题，但在该情形下会错误地暗示各组总和与单个县相关，而不是与分组后的县相关。
 
@@ -81,7 +81,7 @@
 
 #codeblock("nc <- st_transform(nc, 2264)\ngr <- st_sf(\n   label = apply(expand.grid(1:10, LETTERS[10:1])[,2:1], 1, paste0, collapse = \" \"),\n   geom = st_make_grid(nc))\nplot(st_geometry(nc), reset = FALSE, border = 'grey')\nplot(st_geometry(gr), add = TRUE)", size: 7.3pt)
 
-#figr("5.2", [叠加在北卡罗来纳州各县上的目标块示例], "figures/fig_5_2.svg", width: 83%)
+#figr("5.2", [叠加在北卡罗来纳州各县上的目标块示例], "figures/fig_5_2.png", width: 83%)
 
 当我们需要一个#emph[不是]一组记录几何的并集的新区域的聚合值，并且使用空间谓词时，单条记录可能匹配到多个组。如果取图 5.2 中的矩形作为目标区域，并为每个矩形求与其#emph[相交]的各县的疾病病例数之和，这些和会大得多：
 

@@ -165,7 +165,7 @@ legend("topright",legend=c(expression(n^{-1}),
   lty=c("solid","dashed","dotted"))
 ```
 
-#fig("8.1", [参数模型（$O(n^(-1))"",""$ 一维非参数回归或可加模型（$O(n^(-4/5))"",""$ 和 100 维非参数回归（$O(n^(-1/26))"".$）的均方误差收敛速率示意图。注意横轴而不是纵轴采用对数刻度。], image("figures/fig_8_1.svg", width: 86%))
+#fig("8.1", [参数模型（$O(n^(-1))"",""$ 一维非参数回归或可加模型（$O(n^(-4/5))"",""$ 和 100 维非参数回归（$O(n^(-1/26))"".$）的均方误差收敛速率示意图。注意横轴而不是纵轴采用对数刻度。], image("figures/fig_8_1.png", width: 86%))
 
 == 8.4 示例：再访加州房价
 
@@ -337,7 +337,7 @@ abline(a = 0, b = 1, lty = "dashed")
 points(calif$Median_house_value, exp(preds.lm$fit), pch = 16, cex = 0.1)
 ```
 
-#fig("8.2", [实际的房价中位数（横轴）与线性模型的预测值（黑点）的对比，外加正负两个预测标准误（灰色竖条）。虚线表示实际价格与预测价格相等的位置。这里 `predict` 同时给出每个点的拟合值以及该预测的标准误。（若不提供 `newdata` 参数，`predict` 默认使用估计 `calif.lm` 时所用的数据，而这正是我们想要的。）预测值经过指数化处理，以便与原始数值可比（也因为用美元比用对数美元更容易理解）。], image("figures/fig_8_2.svg", width: 86%))
+#fig("8.2", [实际的房价中位数（横轴）与线性模型的预测值（黑点）的对比，外加正负两个预测标准误（灰色竖条）。虚线表示实际价格与预测价格相等的位置。这里 `predict` 同时给出每个点的拟合值以及该预测的标准误。（若不提供 `newdata` 参数，`predict` 默认使用估计 `calif.lm` 时所用的数据，而这正是我们想要的。）预测值经过指数化处理，以便与原始数值可比（也因为用美元比用对数美元更容易理解）。], image("figures/fig_8_2.png", width: 86%))
 
 ```r
 plot(calif$Median_house_value, exp(preds.gam$fit), type = "n", xlab = "Actual price ($)",
@@ -348,27 +348,27 @@ abline(a = 0, b = 1, lty = "dashed")
 points(calif$Median_house_value, exp(preds.gam$fit), pch = 16, cex = 0.1)
 ```
 
-#fig("8.3", [可加模型下实际价格与预测价格的对比，同图 8.2。注意，`gam()` 返回的模型的 `sig2` 属性是回归曲面周围噪声方差的估计（$sigma^2"".$], image("figures/fig_8_3.svg", width: 86%))
+#fig("8.3", [可加模型下实际价格与预测价格的对比，同图 8.2。注意，`gam()` 返回的模型的 `sig2` 属性是回归曲面周围噪声方差的估计（$sigma^2"".$], image("figures/fig_8_3.png", width: 86%))
 
-#fig("8.4", [可加模型估计出的偏响应函数，阴影区域表示 $± 2$ 个标准误。横轴上的刻度线标出了输入变量的观测值（即 #strong[地毯图]）；注意，观测值较少的地方误差条更宽。若设置 `pages=0`（默认值），则会生成八幅独立的图，并提示用户逐幅查看。设置 `scale=0` 则让每幅图拥有各自的纵轴刻度；默认做法是强制它们共用同一刻度。最后请注意，这里的纵轴是对数刻度。], image("figures/fig_8_4.svg", width: 86%))
+#fig("8.4", [可加模型估计出的偏响应函数，阴影区域表示 $± 2$ 个标准误。横轴上的刻度线标出了输入变量的观测值（即 #strong[地毯图]）；注意，观测值较少的地方误差条更宽。若设置 `pages=0`（默认值），则会生成八幅独立的图，并提示用户逐幅查看。设置 `scale=0` 则让每幅图拥有各自的纵轴刻度；默认做法是强制它们共用同一刻度。最后请注意，这里的纵轴是对数刻度。], image("figures/fig_8_4.png", width: 86%))
 
 ```r
 plot(calif.gam2, scale = 0, se = 2, shade = TRUE, resid = TRUE, pages = 1)
 ```
 
-#fig("8.5", [`addfit2` 的偏响应函数与偏残差，同图 8.4。经度与纬度的联合平滑结果见后续各图，此处它是一团无法辨认的乱麻。此处使用的绘图选项见 `help(plot.gam)`。], image("figures/fig_8_5.svg", width: 86%))
+#fig("8.5", [`addfit2` 的偏响应函数与偏残差，同图 8.4。经度与纬度的联合平滑结果见后续各图，此处它是一团无法辨认的乱麻。此处使用的绘图选项见 `help(plot.gam)`。], image("figures/fig_8_5.png", width: 86%))
 
 ```r
 plot(calif.gam2, select = 10, phi = 60, pers = TRUE, ticktype = "detailed", cex.axis = 0.5)
 ```
 
-#fig("8.6", [经度与纬度联合平滑的结果。], image("figures/fig_8_6.svg", width: 86%))
+#fig("8.6", [经度与纬度联合平滑的结果。], image("figures/fig_8_6.png", width: 86%))
 
 ```r
 plot(calif.gam2, select = 10, se = FALSE)
 ```
 
-#fig("8.7", [经度与纬度联合平滑的结果。设置 `se=TRUE`（默认值）会以多种颜色为等高线添加标准误。再次注意，这些数值是对数单位。], image("figures/fig_8_7.svg", width: 86%))
+#fig("8.7", [经度与纬度联合平滑的结果。设置 `se=TRUE`（默认值）会以多种颜色为等高线添加标准误。再次注意，这些数值是对数单位。], image("figures/fig_8_7.png", width: 86%))
 
 ```r
 par(mfrow = c(2, 2))
@@ -383,9 +383,9 @@ graymapper(exp(preds.gam2$fit), breaks = calif.breaks, legend.loc = NULL, pch = 
 par(mfrow = c(1, 1))
 ```
 
-#fig("8.8", [实际价格（左上），以及线性模型（右上）、纯可加模型（左下）和含经纬度交互作用的可加模型（右下）所预测价格的地图。分类依据是实际价格的十分位数。], image("figures/fig_8_8.svg", width: 86%))
+#fig("8.8", [实际价格（左上），以及线性模型（右上）、纯可加模型（左下）和含经纬度交互作用的可加模型（右下）所预测价格的地图。分类依据是实际价格的十分位数。], image("figures/fig_8_8.png", width: 86%))
 
-#fig("8.9", [实际住房价值（左上），以及三个模型的残差。（所有残差均采用相同的颜色编码绘制。）注意，线性模型和不含空间交互作用的可加模型都会系统性地错误估计城市地区的房价。含空间交互作用的模型在使误差呈随机散布方面表现好得多，但也远非完美。——你会如何绘制回归误差大小的地图？], image("figures/fig_8_9.svg", width: 86%))
+#fig("8.9", [实际住房价值（左上），以及三个模型的残差。（所有残差均采用相同的颜色编码绘制。）注意，线性模型和不含空间交互作用的可加模型都会系统性地错误估计城市地区的房价。含空间交互作用的模型在使误差呈随机散布方面表现好得多，但也远非完美。——你会如何绘制回归误差大小的地图？], image("figures/fig_8_9.png", width: 86%))
 
 == 8.5 交互作用项与展开
 

@@ -17,7 +17,7 @@
 
 基于安东诺夫斯基关于工作健康促进因素的写作(1987a),他为工作背景具体化和简化原始健康生成模型(图 31.1):职业资源是广义抵抗资源的一部分,允许_连贯工作体验_,帮助建立员工连贯感。连贯感随后影响个体感知、评价和应对工作生活中的应激源(所谓_工作要求_)及其诱发的紧张的方式。例如,高连贯感员工可能把他/她的工作环境要求感知和评价为挑战而非威胁。此外,该员工将确信有资源可应对要求,也更可能选择适当应对策略。成功应对将决定个体在健康连续体上的位置。成功应对经验也可帮助建立未来连贯感。最后,良好健康是建立和维持广义抵抗资源和职业资源的条件,正如应激源可减少广义抵抗资源。这种互惠机制——图 31.1 中虚线所示——也在增益和损失螺旋研究中得到实证支持(参见 Hakanen et al., 2008; Salanova et al., 2011)。
 
-#figimg("31.1", [安东诺夫斯基原始健康生成模型为工作背景的简化具体化(1987a)], "fig_31_1.svg", width: 86%)
+#figimg("31.1", [安东诺夫斯基原始健康生成模型为工作背景的简化具体化(1987a)], "fig_31_1.png", width: 86%)
 
 #sec[文化背景]
 
@@ -65,7 +65,7 @@ JD-R 模型已在实证上显示资源激发个人成长和发展。人利用资
 
 通过健康生成透镜看 JD-R 模型,健康损害过程可标为通向不良健康的"致病路径",动机过程可标为通向积极健康的"健康生成路径"(见图 31.2)。EUHPID 模型已假定这种双路径或分析视角(Bauer et al., 2006),把安东诺夫斯基概念化的安适—疾病健康连续体分成积极和消极健康两个正交因素。如心理健康和疾病研究所示(参见 Keyes, 2007),积极和消极健康状态共享共同方差,却可被视为两个相互关联但独立的因素。从这些模型结合中,先出现更广泛的组织健康发展(OHD)模型(Bauer & Jenny, 2012),后出现 JD-R 健康模型(Brauchli et al., 2015)。
 
-#figimg("31.2", [包括连贯感作为中介和/或调节因素的 JD-R 健康模型(*粗体*=原始健康生成路径)(Bauer and Jenny;改编自 Brauchli et al. (2015)。图中作了一些修改。https://doi.org/10.1155/2015/959621,依 Creative Commons Attribution License 条款许可(https://creativecommons.org/licenses/by/3.0/))], "fig_31_2.svg", width: 86%)
+#figimg("31.2", [包括连贯感作为中介和/或调节因素的 JD-R 健康模型(*粗体*=原始健康生成路径)(Bauer and Jenny;改编自 Brauchli et al. (2015)。图中作了一些修改。https://doi.org/10.1155/2015/959621,依 Creative Commons Attribution License 条款许可(https://creativecommons.org/licenses/by/3.0/))], "fig_31_2.png", width: 86%)
 
 JD-R 健康模型的_致病路径_描述工作要求导致损失和恶化,产生消极健康的过程。_消极健康_在该模型中定义为_身体、心理和社会再生产受损_,传统上与医学分类系统相联系的结果。例子有肌肉骨骼障碍、焦虑状态、抑郁心境以及社会疏离和排斥。_健康生成路径_描述职业资源导致成长和发展从而产生积极健康的过程。_积极健康_被定义为_身体、心理和社会充实_。例子有充满活力的体能、喜悦和幸福以及嵌入和谐关系——关于积极福祉概念细节,参见 Carol Ryff(2018)和 Martin Seligman(2011)著作以及本章关于有意义感与工作的部分。
 
@@ -89,7 +89,7 @@ JD-R 健康模型的_致病路径_描述工作要求导致损失和恶化,产生
 
 "可理解性"描述工作处境被感知为有结构、一致和清晰的程度,"可管理性"描述员工感知有足够资源可应对工作场所要求的程度,"有意义感"描述工作处境被视为值得承诺和投入的程度。基于安东诺夫斯基著作《解开健康之谜》(1987b)德文版,从他的连贯感描述中提取形容词并添加匹配对应词。这一程序产生一个九条目问卷,已翻译为挪威语、芬兰语、法语、意大利语、西班牙语、荷兰语、日语、中文和英语(见图 31.3)。它已应用于调查呼叫中心倦怠和投入(Van der Westhuizen & Bezuidenhout, 2017)或养老院员工组织承诺(Grødal et al., 2019)的研究,也在若干进行中的干预研究中应用。
 
-#figimg("31.3", [Work-SOC 量表英文版(转载自 Vogt K., et al. (2013)。https://doi.org/10.4102/sajip.v39i1.1111,依 Creative Commons Attribution License 条款许可(https://creativecommons.org/licenses/by/4.0/))], "fig_31_3.svg", width: 82%)
+#figimg("31.3", [Work-SOC 量表英文版(转载自 Vogt K., et al. (2013)。https://doi.org/10.4102/sajip.v39i1.1111,依 Creative Commons Attribution License 条款许可(https://creativecommons.org/licenses/by/4.0/))], "fig_31_3.png", width: 82%)
 
 第一项验证研究(Bauer et al., 2015)包括来自异质公司 1000 多名员工,显示九条目问卷有良好内部一致性(Cronbach alpha = 0.83),并识别量表三因子结构,子维度为可理解性、可管理性和有意义感,alpha 从 0.72 到 0.84。第二项研究使用 3000 多名员工大数据集,可显示 Work-SOC 受当前工作处境的职业资源和工作要求影响(Vogt et al., 2013)。研究还显示 Work-SOC 作为职业资源与工作投入之间以及工作要求与耗竭之间关系的部分中介,如上所论。此外,多组分析显示量表结构在性别、不同年龄组、教育水平、工作职位和工作年限上不变,提供其稳健性证据。因此,观察到的 Work-SOC 变化(如干预后)可归因于 Work-SOC 值的实际变化,而非构念结构或测量变化。由此得出结论:Work-SOC 量表可作为评估工作健康生成质量的实用工具,并以简单可靠方式使其可见。进一步验证研究产生类似结果,同时显示可理解性和可管理感因子并不总是容易区分(Grødal et al., 2018; Van der Westhuizen & Ramasodi, 2016)。
 
@@ -112,7 +112,7 @@ JD-R 健康模型的_致病路径_描述工作要求导致损失和恶化,产生
 
 安东诺夫斯基没有详述不同工作场所的健康促进,而是留给未来研究者和实践者把他的思想转化到特定工作—生活背景。自我调谐概念从对茁壮成长的挪威社区健康护士工作投入本质的深入质性探索发展而来,探讨工作投入如何维持和促进(Vinje, 2007; Vinje & Mittelmark, 2006)。该概念已在乌干达护士(Bakibinga et al., 2012)以及挪威市政卫生服务中护士和其他卫生工作者工作生活中进一步探讨(Vinje & Ausland, 2013)。尽管安东诺夫斯基(1987a)强调需要正确负荷平衡以在工作中良好管理,有意义感似乎是他论证中的关键议题。上述研究正是如此:"意义"在生活和工作中的概念似乎在卫生工作者工作投入体验中至关重要,它帮助发展工作投入构念,其中寻找意义、体验意义和坚持意义具有驱动力量(Vinje, 2007)。因此,自我照护的自我调谐模型(图 31.4)把工作投入描绘为更大图景的一部分,涉及两个不同过程:健康生成过程和致病过程。
 
-#figimg("31.4", [自我照护的自我调谐模型(首次发表于:Deflecting the path to burnout among community health nurses: How the effective practice of self-tuning renews job engagement, H. F. Vinje & M. B. Mittelmark, International Journal of Mental Health Promotion, 版权 © 2006 The Clifford Beers Foundation,经 Taylor & Francis Ltd 许可重印,http://www.tandfonline.com 代表 The Clifford Beers Foundation。模型自该出版物以来由作者稍作修订。保留所有权利)], "fig_31_4.svg", width: 86%)
+#figimg("31.4", [自我照护的自我调谐模型(首次发表于:Deflecting the path to burnout among community health nurses: How the effective practice of self-tuning renews job engagement, H. F. Vinje & M. B. Mittelmark, International Journal of Mental Health Promotion, 版权 © 2006 The Clifford Beers Foundation,经 Taylor & Francis Ltd 许可重印,http://www.tandfonline.com 代表 The Clifford Beers Foundation。模型自该出版物以来由作者稍作修订。保留所有权利)], "fig_31_4.png", width: 86%)
 
 尽管"召唤"对这些研究的挪威参与者是高度世俗现象(Vinje, 2007),对乌干达参与者则是明确宗教现象(Bakibinga et al., 2012),本研究表明护士具有高水平伦理标准,召唤感是其生活核心方面。倾听并回应召唤的能力帮助个体在工作方面优先排序和选择。因此,工作投入的动机因素是_召唤感_和_召唤/职业匹配_。研究提示,为促进工作投入,承认价值重要性以及个人、职业和工作场所之间可能的价值冲突至关重要,无论在职业选择之前还是工作生活中持续如此(Vinje & Mittelmark, 2008)。由内省、敏感和反思产生的召唤/职业匹配激发工作投入,产生对个体大部分感觉深层满足且_有意义_的工作处境,导致_工作热情_和_活力_。_保护_这些工作相关福祉体验的愿望增强这一健康生成过程。
 

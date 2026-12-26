@@ -23,7 +23,7 @@
 
 #codeblock("ggplot() + geom_sf(data = de) + \n    geom_sf(data = no2.sf, mapping = aes(col = NO2))", size: 7.3pt)
 
-#figr("12.1", [2017 年德国农村背景站点的空气 $"NO"_2$ 平均浓度], "figures/fig_12_1.svg", width: 66%)
+#figr("12.1", [2017 年德国农村背景站点的空气 $"NO"_2$ 平均浓度], "figures/fig_12_1.png", width: 66%)
 
 如果我们想插值，首先需要决定在哪里插值。这通常在覆盖关注区域的规则格网上进行。从对象 `de` 中的国家轮廓开始，我们可以通过以下方式在德国创建一个规则的 10 km × 10 km 格网：
 
@@ -61,7 +61,7 @@ $ hat(z)(s_0) = frac(sum_(i=1)^n w_i z(s_i), sum_(i=1)^n w_i) $
 
 #codeblock("plot(v, plot.numbers = TRUE, xlab = \"distance h [m]\",\n     ylab = expression(gamma(h)),\n     xlim = c(0, 1.055 * max(v$dist)))", size: 7.3pt)
 
-#figr("12.3", [样本变异函数图], "figures/fig_12_3.svg", width: 83%)
+#figr("12.3", [样本变异函数图], "figures/fig_12_3.png", width: 83%)
 
 函数 `variogram` 为最大距离（`cutoff`：包围盒对角线长度的三分之一）和（恒定）区间宽度（`width`：cutoff 除以 15）选择默认值。这些默认值可以通过以下方式更改：
 
@@ -71,7 +71,7 @@ $ hat(z)(s_0) = frac(sum_(i=1)^n w_i z(s_i), sum_(i=1)^n w_i) $
 
 #codeblock("plot(v0, plot.numbers = TRUE, xlab = \"distance h [m]\",\n     ylab = expression(gamma(h)),\n     xlim = c(0, 1.055 * max(v0$dist)))", size: 7.3pt)
 
-#figr("12.4", [调整 cutoff 和滞后宽度后的样本变异函数图], "figures/fig_12_4.svg", width: 83%)
+#figr("12.4", [调整 cutoff 和滞后宽度后的样本变异函数图], "figures/fig_12_4.png", width: 83%)
 
 注意公式 `NO2~1` 用于从数据文件中选择关注变量（`NO2`），并指定均值模型：`~1` 指定仅截距（未知常数均值）模型。
 
@@ -87,7 +87,7 @@ $ hat(z)(s_0) = frac(sum_(i=1)^n w_i z(s_i), sum_(i=1)^n w_i) $
 
 #codeblock("fit.variogram_ml <- function(formula, data, init, ...) {\n  stopifnot(nrow(init) <= 2, inherits(data, \"sf\"), inherits(formula, \"formula\"),\n    inherits(init, \"variogramModel\"))\n  if (nrow(init) == 2)\n    stopifnot(\"Nug\" %in% init$model)\n\n  # convert from parameter vector to \"variogramModel\" class:\n  # x is c(sill, range) or: c(sill, range, nugget)\n  get_model <- function(x, model, min_range = 1e-10) {\n    sill <- x[1]\n    range <- max(x[2], min_range)\n    nugget <- if (length(x) == 3)\n            x[3]\n      else\n            0.\n    m <- vgm(sill, model, range, nugget)\n  }\n\n  # with A <- chol(Q), solve Q x = b for x:\n  ch_solve <- function(A, b) {\n    backsolve(A, forwardsolve(A, b, upper.tri = TRUE, transpose = TRUE))\n  }\n\n  # negative log likelihood, excluding the constant:\n  nll <- function(x, d, res, model, ...) {\n    m <- get_model(x, model, ...)\n    Q <- variogramLine(m, dist_vector = d, covariance = TRUE)\n    Qc <- chol(Q)\n    det <- 2 * sum(log(diag(Qc)))\n    det + t(res) %*% ch_solve(Qc, res)\n  }\n\n  # distance matrix, for optim stability rescaled to [0,1] range\n  d <- st_distance(data) |> units::drop_units()\n  max_d <- max(d)\n  d <- d / max_d\n  # residuals y - X beta: scale to sd 1\n  res <- residuals(lm(formula, data))\n  v <- var(res)\n  res <- res/sqrt(v)\n  if (nrow(init) == 2) {\n    o.init <- c(init$psill[2], init$range[2], init$psill[0])\n    model <- as.character(init$model[2])\n  } else {\n    o.init <- c(init$psill[1], init$range[1])\n    model <- as.character(init$model[1])\n  }\n  o.init[2] <- o.init[2] / max_d # scale to [0,1]\n  o.init[-2] <- o.init[-2] / v   # scale to sd 1\n  o <- optim(o.init, nll, d = d, res = res, model = model, \n            lower = rep(0, length(o.init)), method = \"L-BFGS-B\", ...)$par\n  o[2] <- o[2] * max_d # scale back to distance units\n  o[-2] <- o[-2] * v # scale back to variance v\n  get_model(o, model)\n}\n# use WLS fit model v.m for initial parameters:\nv.ml <- fit.variogram_ml(NO2~1, no2.sf, v.m)\n# plot(v, v.ml, plot.numbers = TRUE)\n# plot(v, v.m, plot.numbers = TRUE) ## draws a single model; draw 2 models in single plot:\npar(xaxs = \"i\", yaxs = \"i\")\nplot(gamma ~ dist, v, \n     xlim = c(0, 1.075 * max(v$dist)), ylim = c(0, 1.05 * max(v$gamma)),\n     xlab = \"distance h [m]\", ylab = expression(gamma(h)))\nlines(variogramLine(v.m, 1.075 * max(v$dist)), lty = 1, col = 'blue')\nlines(variogramLine(v.ml, 1.075 * max(v$dist)), lty = 2, col = 'blue')\ntext(v$dist, v$gamma, v$np, pos = 4)", size: 7.3pt)
 
-#figr("12.5", [样本变异函数（圆点）及使用加权最小二乘（实线）和最大似然估计（虚线）拟合的模型], "figures/fig_12_5.svg", width: 90%)
+#figr("12.5", [样本变异函数（圆点）及使用加权最小二乘（实线）和最大似然估计（虚线）拟合的模型], "figures/fig_12_5.png", width: 90%)
 
 所绘直线的拟合通过加权最小二乘完成，最小化
 
@@ -205,7 +205,7 @@ $ Z(s) = sum_(j=0)^p beta_j X_j (s) + e(s) $
 
 #codeblock("plot(NO2 ~ sqrt(pop_dens), no2.sf)\nabline(lm(NO2 ~ sqrt(pop_dens), no2.sf))", size: 7.3pt)
 
-#figr("12.11", [2017 年年均 $"NO"_2$ 浓度与人口密度的散点图，针对农村背景空气质量站], "figures/fig_12_11.svg", width: 83%)
+#figr("12.11", [2017 年年均 $"NO"_2$ 浓度与人口密度的散点图，针对农村背景空气质量站], "figures/fig_12_11.png", width: 83%)
 
 在新模型下进行预测涉及首先对残差变异函数建模：
 
@@ -213,7 +213,7 @@ $ Z(s) = sum_(j=0)^p beta_j X_j (s) + e(s) $
 
 #codeblock("plot(vr, vr.m, plot.numbers = TRUE)", size: 7.3pt)
 
-#figr("12.12", [减去人口密度趋势后的残差变异函数], "figures/fig_12_12.svg", width: 83%)
+#figr("12.12", [减去人口密度趋势后的残差变异函数], "figures/fig_12_12.png", width: 83%)
 
 如图 12.12 所示。随后，通过以下方式进行克里金预测（图 12.13）：
 

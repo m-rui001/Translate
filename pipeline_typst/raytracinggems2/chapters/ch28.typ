@@ -17,7 +17,7 @@
 #heading(level: 2)[28.2　替身]
 替身模仿其他对象的重要视觉特征，但绘制更快 \[7\]；树木替身常用单张纹理公告板。虽有公告板云 \[3\]、八面体替身 \[13\] 等更复杂策略，但若可行，常因渲染成本极低而偏好此表示。
 
-#fig([图 28-1], [公告板的重要属性与关系。$O$ 为射线起点，$bold(d)$ 为方向，$C$ 为宽 $w$、高 $h$ 的公告板中心，$P$ 为射线/公告板交点；紫色数字表示纹理坐标。], image("../figures/ch28_fig01.svg", width: 11.98cm))
+#fig([图 28-1], [公告板的重要属性与关系。$O$ 为射线起点，$bold(d)$ 为方向，$C$ 为宽 $w$、高 $h$ 的公告板中心，$P$ 为射线/公告板交点；紫色数字表示纹理坐标。], image("../figures/ch28_fig01.png", width: 11.98cm))
 
 #heading(level: 3)[28.2.1　实现]
 用中心 $C$、宽 $w$、高 $h$ 及可选轴对齐定义替身公告板。对起点 $O$、方向 $bold(d)$ 的射线，公告板切空间（图 28-1a）为
@@ -56,7 +56,7 @@
 #heading(level: 3)[28.2.2　反射与折射瑕疵]
 命中反射表面后，追踪器从交点投射反射射线。若用上节公式计算公告板平面，每条反射射线因起点不同而得到不同平面（图 28-2 左），导致反射公告板看起来弯曲（图 28-3a）。修正方法是把反射射线起点选为公共起点（图 28-2 右）。相交着色器只能访问射线描述，不能访问射线载荷，因此反射射线应从公共反射起点投射，并相应调整 `Ray.TMin`（清单 28-1）。
 
-#fig([图 28-2], [反射后的公告板平面：左为使用反射射线起点，右为修正后的射线起点，$C$ 为公告板中心。], image("../figures/zh_ch28_fig02.svg", width: 11.98cm))
+#fig([图 28-2], [反射后的公告板平面：左为使用反射射线起点，右为修正后的射线起点，$C$ 为公告板中心。], image("../figures/zh_ch28_fig02.png", width: 11.98cm))
 #fig([图 28-3], [未做与做了起点修正的树木公告板。左对图在镜子中反射，右对图置于玻璃板后。], image("../figures/ch28_fig03.png", width: 11.98cm))
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
@@ -70,7 +70,7 @@ newRay.TMin = t;
 ```
 修正后反射更合理（图 28-3b）。除按清单计算交点外，建议采用 Wächter 等 \[15\] 的技术避免浮点自相交：更精确地计算新射线起点，并沿表面法线方向偏移。
 
-#fig([图 28-4], [折射后的公告板行为。(a) 从新射线起点投射时公告板平面的变化；(b) 折射射线不再共享公共起点，示出起点修正技术。], image("../figures/ch28_fig04.svg", width: 11.98cm))
+#fig([图 28-4], [折射后的公告板行为。(a) 从新射线起点投射时公告板平面的变化；(b) 折射射线不再共享公共起点，示出起点修正技术。], image("../figures/ch28_fig04.png", width: 11.98cm))
 
 折射与透射存在类似问题。无折射率的透射可保持原射线起点，仅更新 `Ray.TMin`，不必从交点投射新射线（图 28-4a）。折射更复杂：折射射线不共享起点（图 28-4b）。我们建议把各射线起点投影到垂直于交平面的射线（浅绿色）上；对平面折射，所有起点会大致相似。设需沿负折射方向移动原点 $t'$（第一次折射）、$t''$（第二次折射），由三角与 Snell 定律得
 #eqn("28.8", [ $ t' = t_1 / n, quad t'' = t_1 + t_2 / n . $ ])
@@ -152,8 +152,8 @@ float CalcBillboardAlpha(Payload p, float rayTMin, float rayTMax) {
 #eqn("28.14", [ $ tau((partial P)/(partial x)) = mat(2, tau((partial P)/(partial u_t)), tau((partial P)/(partial v_t))) (u_t' , v_t')^T, quad u_t' = (partial u_t)/(partial x), quad v_t' = (partial v_t)/(partial x) . $ ])
 解此系统即可得 $partial u_t \/ partial x$ 与 $partial v_t \/ partial x$。
 
-#fig([图 28-7], [球形公告板，$Z_"far"$ 为到第一个不透明物体的距离。], image("../figures/ch28_fig08.svg", width: 11.98cm))
-#fig([图 28-8], [粒子纹理与可能的自相交。], image("../figures/ch28_fig09.svg", width: 11.98cm))
+#fig([图 28-7], [球形公告板，$Z_"far"$ 为到第一个不透明物体的距离。], image("../figures/ch28_fig08.png", width: 11.98cm))
+#fig([图 28-8], [粒子纹理与可能的自相交。], image("../figures/ch28_fig09.png", width: 11.98cm))
 
 相交着色器报告与球的最前交点：
 
@@ -240,7 +240,7 @@ void anyHit(BillboardPayload p, BillboardIntersectionAttributes){
 #heading(level: 2)[28.5　结论]
 我们给出把各类公告板适配光线追踪并缓解瑕疵的简单方法。28.2 节的起点修正处理公告板靠近反射/半透明物体时的瑕疵。该修正对替身可忽略（通常很小），但渲染半透明物体后的公告板粒子时意义重大（图 28-6a 的圆形瑕疵）。软粒子技术防止与其他几何硬切割，但对比函数会导致粒子与半透明物体相交时仍有瑕疵（图 28-6c）。最后给出球公告板适配：虽混合多粒子需变通，最终结果良好，切割半透明物体时无明显瑕疵（图 28-6d）。未来希望用能处理更广材质的技术替代加权混合 OIT。原型用 Falcor \[1\] 编写，代码见本书源码网站，完整工程与场景见 https://github.com/kopaka1822/Falcor/tree/billboards。
 
-#fig([图 28-9], [(a) 当前场景设置；(b) 朴素射线起点的公告板渲染；(c) 我们的起点修正；(d) 参考四边形渲染。], image("../figures/ch28_fig12.svg", width: 11.99cm))
+#fig([图 28-9], [(a) 当前场景设置；(b) 朴素射线起点的公告板渲染；(c) 我们的起点修正；(d) 参考四边形渲染。], image("../figures/ch28_fig12.png", width: 11.99cm))
 
 #heading(level: 2)[致谢]
 感谢栏目编辑 Cem Yuksel 的指导，以及建议用折射率改进射线起点修正。

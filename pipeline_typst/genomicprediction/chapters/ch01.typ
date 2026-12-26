@@ -216,19 +216,19 @@ table(columns: (0.55fr, 0.55fr, 0.74fr),
 
 #eqn(none)[$ bold(E) = mat(delim: "[", 7, 9, 4, 3, 6;  9, 5, 9, 8, 11;  3, 2, 11, 9, 6) $]
 
-#figx("figures/ch01_1_Figa.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figa.png", "1.a", [], width: 16.30cm)
 
 要访问某一行的全部取值，例如矩阵 $bold(E)$ 的第一行，可以使用：
 
-#figx("figures/ch01_1_Figb.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figb.png", "1.a", [], width: 16.30cm)
 
 而要访问某一列的全部取值，例如矩阵 $bold(E)$ 的第一列，可以使用：
 
-#figx("figures/ch01_1_Figc.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figc.png", "1.a", [], width: 16.30cm)
 
 要访问某个特定元素，例如矩阵 $bold(E)$ 的第 3 行第 2 列，可以这样指定：
 
-#figx("figures/ch01_1_Figd.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figd.png", "1.a", [], width: 16.30cm)
 
 仅由一行组成的矩阵称为向量。例如，一个含有五个元素的向量可以表示为
 
@@ -238,11 +238,11 @@ table(columns: (0.55fr, 0.55fr, 0.74fr),
 
 在 R 中创建向量时，使用 `c(...)` 命令，它接收以逗号分隔的数据。例如，名为 $bold(e)$ 的向量可以用以下命令创建：
 
-#figx("figures/ch01_1_Fige.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Fige.png", "1.a", [], width: 16.30cm)
 
 要访问特定索引，只需在方括号中指定取值，例如向量 $bold(e)$ 的索引 3。
 
-#figx("figures/ch01_1_Figf.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figf.png", "1.a", [], width: 16.30cm)
 
 下面我们给出一些常见矩阵类型的定义和例子。首先介绍方阵，即行数与列数相同的矩阵。下面给出一个 $3 times 3$ 的矩阵 $bold(B)$。
 
@@ -252,7 +252,7 @@ table(columns: (0.55fr, 0.55fr, 0.74fr),
 
 要在 R 中创建这类矩阵，只需使用 `matrix(...)` 命令，并在 `ncol` 和 `nrow` 参数中指定维度，如下面的命令所示：
 
-#figx("figures/ch01_1_Figg.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figg.png", "1.a", [], width: 16.30cm)
 
 接下来我们定义对角矩阵：它是所有非对角元素均为零的方阵。例如，提取上述矩阵 $bold(B)$ 的对角元素，可以构成如下对角矩阵：
 
@@ -262,11 +262,11 @@ table(columns: (0.55fr, 0.55fr, 0.74fr),
 
 在 R 中，有命令 `diag(x = 1, ncol, nrow)` 可用于创建对角矩阵；但如果想提取矩阵 $bold(B)$ 的对角线，可以按如下方式提取：
 
-#figx("figures/ch01_1_Figh.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figh.png", "1.a", [], width: 16.30cm)
 
 如果我们想创建单位矩阵，只需指定矩阵的大小。例如，要创建一个 $5 times 5$ 的单位矩阵，可以使用以下命令：
 
-#figx("figures/ch01_1_Figi.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figi.png", "1.a", [], width: 16.30cm)
 
 对角线上方元素全为 0 的方阵称为下三角矩阵；当对角线下方元素全为 0 时，称为上三角矩阵。在下面的例子中，矩阵 $bold(F)$ 说明了一个下三角矩阵，矩阵 $bold(G)$ 说明了一个上三角矩阵。
 
@@ -286,9 +286,9 @@ table(columns: (0.55fr, 0.55fr, 0.74fr),
 
 在 R 中，要得到矩阵 $bold(H)$ 的转置，使用命令 `t(...)`：
 
-#figx("figures/ch01_1_Figl.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figl.png", "1.a", [], width: 16.30cm)
 
-#figx("figures/ch01_1_Figm.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figm.png", "1.a", [], width: 16.30cm)
 
 两个矩阵只有在行数和列数相同时才能相加或相减。为了演示加法过程，我们使用以下矩阵：
 
@@ -304,11 +304,11 @@ table(columns: (0.55fr, 0.55fr, 0.74fr),
 
 在 R 中进行矩阵加减法，只需使用加号或减号运算符，并满足两个矩阵维数相同的条件。接下来我们用 R 命令复现前面两个加法和减法示例：
 
-#figx("figures/ch01_1_Fign.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Fign.png", "1.a", [], width: 16.30cm)
 
 而矩阵的减法为：
 
-#figx("figures/ch01_1_Figo.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figo.png", "1.a", [], width: 16.30cm)
 
 两个矩阵只有在第一个矩阵的列数等于第二个矩阵的行数时才能相乘。所得矩阵的行数等于第一个矩阵的行数，列数等于第二个矩阵的列数。由于 $bold(O) = bold(P) bold(Q)$，于是
 
@@ -335,7 +335,7 @@ table(columns: (0.55fr, 0.55fr, 0.74fr),
 
 在 R 中，要在满足上述要求的前提下相乘两个矩阵，必须使用运算符 `%*%`。
 
-#figx("figures/ch01_1_Figp.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figp.png", "1.a", [], width: 16.30cm)
 
 矩阵的逆通常记为 $bold(R)^(-1)$，当它与原矩阵相乘时，结果为单位矩阵，即 $bold(R)^(-1) bold(R) = bold(I)$，其中 $bold(I)$ 是单位矩阵。只有方阵才可逆。
 
@@ -359,7 +359,7 @@ table(columns: (0.55fr, 0.55fr, 0.74fr),
 
 #figx("figures/ch01_1_Figq.png", "1.a", [], width: 16.30cm)
 
-#figx("figures/ch01_1_Figr.svg", "1.a", [], width: 16.30cm)
+#figx("figures/ch01_1_Figr.png", "1.a", [], width: 16.30cm)
 
 == 1.5　统计数据类型
 

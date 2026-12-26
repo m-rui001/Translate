@@ -219,7 +219,7 @@ g = sub((gens O)_0_0, QQ[a_0..a_3, b_0..b_3][eps])")
   图 9.1 显示 $g(a, epsilon)$ 在水平 $epsilon = 0.5$ 及仿射片 $a_0 = 1$ 中的零点集。我们注意到，若 $op("dist")(A, Sigma) = epsilon · norm(A)$，则 $epsilon = sin alpha$，其中 $alpha$ 是直线 $RR · A$ 与某条满足 $B in Sigma$ 的直线 $RR · B$ 之间的最小夹角。此时 $epsilon^(-1)$ 也称为*锥条件数*（见 [35, 第 20、21 章]）。 ⋄
 ]
 
-#fig("9.1", [图中显示行列式超曲面 $Sigma = {det(A) = 0} subset RR^(2 times 2)$（中间的红蓝曲面）以及由 $op("dist")(A, Sigma) = epsilon · norm(A)$（$epsilon = 0.5$）定义的超曲面（外侧两片绿黄曲面的并）。图绘制在 $A$ 的左上元素固定为一的仿射片中。], image("../figures/fig-9-1.svg", width: 56%))
+#fig("9.1", [图中显示行列式超曲面 $Sigma = {det(A) = 0} subset RR^(2 times 2)$（中间的红蓝曲面）以及由 $op("dist")(A, Sigma) = epsilon · norm(A)$（$epsilon = 0.5$）定义的超曲面（外侧两片绿黄曲面的并）。图绘制在 $A$ 的左上元素固定为一的仿射片中。], image("../figures/fig-9-1.png", width: 56%))
 
 在本节余下部分，我们给出 Eckart–Young 定理的证明。为此回到矩形矩阵，记 $X_r := {A in RR^(m times n) divides op("rank")(A) <= r}$ 为秩至多为 $r$ 的实矩阵簇。回忆 $op("Sing")(X_r) = X_(r-1)$。首先计算 $X_r$ 在光滑点处的法空间。引理 9.12 可视为例 2.22 的变体，但以更接地气的方式呈现。
 

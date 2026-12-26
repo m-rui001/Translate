@@ -158,7 +158,7 @@ curve(x/(1 + x^2), col = "grey", lwd = 3, add = TRUE)
 par(mfrow = c(1, 1))
 ```
 
-#fig("24.1", [协方差、方差及其比值随 $theta,""$ 变化的图，其中 $sigma^2$ = 1。圆点表示模拟值（每次对 10 条与数据等长的实现取平均），灰色曲线表示精确计算结果。], image("figures/fig_24_1.svg", width: 86%))
+#fig("24.1", [协方差、方差及其比值随 $theta,""$ 变化的图，其中 $sigma^2$ = 1。圆点表示模拟值（每次对 10 条与数据等长的实现取平均），灰色曲线表示精确计算结果。], image("figures/fig_24_1.png", width: 86%))
 
 ```r
 sim.var <- function(n, theta, sigma2, s = 1) {

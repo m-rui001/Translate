@@ -82,7 +82,15 @@
 // CeTZ 重绘图：居中图形 + 88% 宽中文图注
 #let figcetz(num, cap, body, width: 80%) = block(width: 100%, breakable: false, above: 0.95em, below: 0.95em)[
   #set par(first-line-indent: 0em, justify: false)
-  #align(center, block(width: width, body))
+  #let orig = (
+    "1.2": "figures/fig1.2.png",
+    "1.3": "figures/fig1.3.png",
+    "2.1": "figures/fig2.1.png",
+    "5.5": "figures/fig5.5.png",
+    "7.1": "figures/fig7.1.png",
+    "8.3": "figures/fig8.3.png",
+  )
+  #align(center, block(width: width, if num in orig { image(orig.at(num), width: 100%) } else { body }))
   #v(0.28em)
   #align(center, block(width: 88%)[
     #set par(first-line-indent: 0em, justify: true, leading: 0.72em)

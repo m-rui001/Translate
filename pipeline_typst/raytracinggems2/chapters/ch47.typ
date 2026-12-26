@@ -46,20 +46,20 @@ Shirley 等 \[29\] 描述不同光源形状采样策略;为减需考虑的光源
 
 Q2VKPT 中每着色点有一(可能很长)相关发射体列表,由加载时为每级几何簇(BSP 节点)构建的潜在可见集(PVS)生成,附近动态光运行时追加。关卡相关光列表构建是游戏开发者已知问题(基于邻近启发并行网格\/簇剔除、PVS 等)。为缩短相关光索引列表 J,把 K 个相关光源贡献分成 S 部分,每部分遍历 K\/S 索引 $J_s$:
 
-#align(center, image("../figures/ch47_eq02.svg", width: 3.00cm))
+#align(center, image("../figures/ch47_eq02.png", width: 3.00cm))
 由此构造 MC 估计器 $F_s$:先随机选子集 $J_s$,再只从该子集采光索引 l:
 
 
 #heading(level: 3)[47.4.1　实用跨步式子集]
 Q2VKPT 用最大长度 R 的固定大小子集,把 K 个相关光索引列表分成 S=⌈K\/R⌉ 个子集。若 J 小则只有一个子集,采样最优。为让长子集保持代表性,用跨步选择(图 47-2):以变化起始偏移 s 取每第 S 个光:
 
-#fig([图 47-2], [光源采样对每着色点从完整光列表的跨步"代表"子集做重要性采样,实现近似乘积重要性采样。], image("../figures/ch47_fig03.svg", width: 11.98cm))
+#fig([图 47-2], [光源采样对每着色点从完整光列表的跨步"代表"子集做重要性采样,实现近似乘积重要性采样。], image("../figures/ch47_fig03.png", width: 11.98cm))
 理由:Q2VKPT 光几何来自关卡层次空间划分,空间共位发射体常内存共位,故跨步子集仍能反映其空间分布;而用一个偏移 s 选子集可享低差异随机变量之利:同一随机变量先选 S 个子集之一,再重映射区间以复用其值采样子集内光源;若每光源映射一个随机变量区间(按贡献比例),噪声呈现低差异点的规整抖动图案。
 
 #heading(level: 3)[47.4.2　最坏情况方差分析]
 $F_s$ 值可与理想估计器 F\* 比较(对所有相关光按 $"PDF" p(Y|L_(l))P(l|J)$ 做重要性采样):
 
-#align(center, image("../figures/ch47_eq04.svg", width: 12.34cm))
+#align(center, image("../figures/ch47_eq04.png", width: 12.34cm))
 
 #heading(level: 3)[47.4.3　两次扫描算法]
 清单 47-1 为直接实现伪代码(图 47-2):光列表连接为数组 `light_pointers`;着色点 x 的 PVS 簇给索引范围 $["light"_("list", "begin"),"light"_("list", "end"));"light"_("contrib")$ 预测光源贡献(47.4.5)。先把 K 个光按步长 S 分成 $R="MAX"_("SUBSET", "LENGTH")$ 的代表子集,每 S 个光进同一子集;随机选起始偏移 $"subset"_("offset")$ 选子集;第一循环计算子集各光保守贡献权重存 $"is"_("weights")$ 并求和得归一化常数;之后随机阈值按贡献比例选一光,第二循环重迭代存权重直到前缀权重达阈值;最后算采样概率,乘发射体采点 PDF 得最终光源采样 PDF。
@@ -70,7 +70,7 @@ $F_s$ 值可与理想估计器 F\* 比较(对所有相关光按 $"PDF" p(Y|L_(l)
 ```
 
 ```
-#align(center, image("../figures/ch47_eq05.svg", width: 4.46cm))
+#align(center, image("../figures/ch47_eq05.png", width: 4.46cm))
 ```
    S = light_list_end–light_list_begin
             MAX_SUBSET_LEN
@@ -122,7 +122,7 @@ $F_s$ 值可与理想估计器 F\* 比较(对所有相关光按 $"PDF" p(Y|L_(l)
 ```
 
 ```
-#align(center, image("../figures/ch47_eq06.svg", width: 4.47cm))
+#align(center, image("../figures/ch47_eq06.png", width: 4.47cm))
 ```
   S = light_list_end–light_list_begin
           MAX_SUBSET_LEN
@@ -226,7 +226,7 @@ MIS \[31\] 启发式决定信任哪种采样技术:每个贡献 f(y) 的样本�
 ```
 
 ```
-#align(center, image("../figures/ch47_eq14.svg", width: 4.47cm))
+#align(center, image("../figures/ch47_eq14.png", width: 4.47cm))
 ```
   S = light_list_end–light_list_begin
           MAX_SUBSET_LEN

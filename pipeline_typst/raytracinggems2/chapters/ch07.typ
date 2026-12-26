@@ -83,7 +83,7 @@
   // Compute ray cone parameters for a particular UV coordinate set.
   float4 vUVGrads = UVDerivsFromRayCone(...);
 ```
-#fig([图 7-1], [示例应用程序生成的对比图像。], image("../figures/ch07_fig01.svg", width: 12.47cm))
+#fig([图 7-1], [示例应用程序生成的对比图像。], image("../figures/ch07_fig01.png", width: 12.47cm))
 ```
 
     // Then for each texture to be sampled on that
@@ -100,8 +100,8 @@
 
 ……第二，Texture2D.Sample() 与 Texture2D.SampleGrad() 内部的 mip 层索引，很可能与着色器中手写的实现不同，也可能因硬件厂商而异。这略微降低了以 Texture2D.Sample() 作为 mipmapping 结果绝对参考的价值：例如一种实现可能略微偏向更高细节的 mipmap，另一种则可能偏向相反方向；这些差异还可能因数据访问模式与缓存机制而影响性能。表 7-1 的比较数据来自以实例化在单次绘制调用中把一个简单静态带纹理三维立方体绘制 1000 次：所有实例相同并相互叠加，采用大于等于深度测试，以最大化像素着色器调用次数。这一点很重要，因为否则性能差异太小，在典型渲染场景中很容易淹没在噪声里。像素着色器使用双线性采样器、mipmap 采用点过滤，采样 6 张不同的 2048 × 2048 32 位（ARGB8888）纹理。每张纹理在不同 mip 中颜色不同，以便统计各 mip 采样的像素数。表中比较三种纹理采样方式：标准 Texture2D.Sample()（本测试以像素着色器运行，故可用）、原始光线锥计算加 Texture2D.SampleLevel()（通过模拟主光线），以及使用带梯度的光线锥采样（Texture2D.SampleGrad()）。时间是在 RTX 3080 GPU 上测得的完整场景渲染时间。表中的“Mip”列表示纹理各 mip 层产生的像素数；每一行像素总数相同，但各 mip 间的分布随技术而异。请注意每个像素采样纹理 6 次、再乘以 1000 次运行，因此实际纹理采样数为表中数字乘以 6000。
 
-#fig([图 7-2], [性能测试生成的图像。被采样纹理的尺寸为 2048 × 2048。], image("../figures/ch07_fig02.svg", width: 11.98cm))
-#align(center, image("../figures/ch07_eq03.svg", width: 9.42cm))
+#fig([图 7-2], [性能测试生成的图像。被采样纹理的尺寸为 2048 × 2048。], image("../figures/ch07_fig02.png", width: 11.98cm))
+#align(center, image("../figures/ch07_eq03.png", width: 9.42cm))
 表 7-1 与图 7-2 展示了三种技术的差异。显然光线锥相比直接的 Texture2D.Sample() 指令代价很大。不过有趣的是，梯度方法虽在此特定测试设置下总体似乎略微偏向细节较少的 mipmap，却比原始光线锥方法带来了性能损失。验证生成的着色器反汇编时，梯度方法采样纹理确实只产生原始光线锥一半的指令数；这把性能差异指向了测试 GPU 上 Texture2D.SampleGrad() 指令本身的成本。该测试场景也未能体现算术指令节省的好处，因为它完全受纹理采样限制。请记住该测试作了高度夸张：典型场景通常不会有 1000 层重复绘制。典型场景中原始光线锥与梯度方法之间的性能差异可能完全看不出来，但简化代码与使用 Texture2D.SampleGrad() 采样本身带来的便利就是不错的收益。
 
 #heading(level: 2)[7.4　示例代码]

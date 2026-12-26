@@ -402,13 +402,13 @@ upright("subject to") quad & q_0 = q_(s t a r t)\
 其中最后一行是避碰约束，要求每个采样点都在 $ell_1$
 球（我为红色盒子几何形状选的方便模型）#emph[外部]。或者，我们可以写一个稍微高级的约束，维持每个#strong[线段]都在障碍物外（而不只是顶点）。下面是这个优化问题的一些可能解：
 
-#figure(image("figures/redbox_shortest_path.svg"),
+#figure(image("figures/redbox_shortest_path.png"),
   caption: [
     红色盒子周围的最短路径：全局最优（左）与局部最优（右）。
   ]
 )
 
-#figure(image("figures/redbox_shortest_path_local_minima.svg"),
+#figure(image("figures/redbox_shortest_path_local_minima.png"),
   caption: [
     红色盒子周围最短路径的局部极小值。
   ]
@@ -899,7 +899,7 @@ $ accent(upright(bold(q)), ⃛) \( t \) = upright(bold(r))''' \( s \) dot(s)^3 \
   相当笨拙的路径。有一个障碍物（红色），$q_(s t a r t)$ 和 $q_(g o a l)$
   用蓝色标出（免责声明：此图是手动生成的，用作说明示例）。
 
-#figure(image("figures/shortcutting.svg", width: 80.0%),
+#figure(image("figures/shortcutting.png", width: 80.0%),
   caption: [
     捷径化示例。
   ]
@@ -916,7 +916,7 @@ $q_(n e a r)$ 沿 $q_(s a m p l e)$ 方向的 RRT 扩展步。当标准 RRT
 $q_(s t a r t)$ 到树中每个节点的最短路径，$q_(n e w)$
 的父节点应该是什么？
 
-#figure(image("figures/rrtstar_step.svg", width: 60.0%),
+#figure(image("figures/rrtstar_step.png", width: 60.0%),
   caption: [
     RRT\* 重连步骤示意。
   ]

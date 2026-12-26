@@ -546,7 +546,7 @@ abline(a=0,b=1)
 
 于是，Lasso 估计量的图形表示与岭回归类似（见图 3.6）。嵌套的椭球对应 $"RSS"(bold(beta))$ 的等高线，绿色区域是 $t = 3^2$ 时的约束区域，它包含 Lasso 解。实际上，Lasso 解是等高线第一次接触正方形的点，而这个点有时位于一个角上，从而使某些系数为零。由于岭回归中没有角点，这种情况很少发生（Tibshirani 1996）。
 
-#figx("figures/ch03_3_Fig6.svg", "3.6", [带约束 $sum_(j = 1)^p |beta_j| < 3^2$ 的 OLS Lasso 解图示。绿色区域包含 Lasso 解], width: 10.14cm)
+#figx("figures/ch03_3_Fig6.png", "3.6", [带约束 $sum_(j = 1)^p |beta_j| < 3^2$ 的 OLS Lasso 解图示。绿色区域包含 Lasso 解], width: 10.14cm)
 
 Lasso 估计也可以从贝叶斯视角推导。假定残差向量像岭回归情形一样服从 $N_n(bold(0), sigma^2 bold(I)_n)$，并假定 $bold(beta)_(0 s)$ 的先验独立同分布于均值为 0、方差为 $sigma_beta^2$ 的 Laplace 分布，同时为 $mu$ 采用“平坦”先验，且 $sigma^2$ 和 $sigma_beta^2$ 已知，则 $beta$ 的后验分布为
 

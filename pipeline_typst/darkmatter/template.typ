@@ -23,7 +23,15 @@
 ]
 
 #let figimg(num, body, width: 80%) = figbox(num, body, image("figures/fig_" + num.replace(".", "_") + ".png", width: width), width: width)
-#let figcetz(num, cap, drawing, width: 78%) = figbox(num, cap, drawing, width: width)
+#let figcetz(num, cap, drawing, width: 78%) = {
+  let orig = (
+    "3.1": "figures/fig_3_1.png",
+    "5.10": "figures/fig_5_10.png",
+    "6.1": "figures/fig_6_1.png",
+    "6.6": "figures/fig_6_6.png",
+  )
+  figbox(num, cap, if num in orig { image(orig.at(num), width: 76%) } else { drawing }, width: width)
+}
 
 // 表题（置于表格上方）
 #let tabcap(num, cap) = block(width: 100%, above: 0.85em, below: 0.25em)[

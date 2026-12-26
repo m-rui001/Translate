@@ -15,7 +15,11 @@
 // CeTZ 重绘插图：图注格式与原图一致
 #let figcetz(num, cap, body, width: 78%) = block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0em, justify: false)
-  #align(center, box(width: width, body))
+  #let orig = (
+    "4.1": "figures/fig4.1.png",
+    "12.11": "figures/fig12.11.png",
+  )
+  #align(center, box(width: width, if num in orig { image(orig.at(num), width: 100%) } else { body }))
   #v(0.25em)
   #align(center)[
     #block(width: 92%)[

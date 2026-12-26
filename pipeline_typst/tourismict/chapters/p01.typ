@@ -7,6 +7,7 @@
   [EHL 酒店管理学院（HES-SO 瑞士西部应用科学与艺术大学），瑞士洛桑；贝鲁特美国大学，黎巴嫩贝鲁特],
   [技术赋能参与者对参与者的体验共创，为参与其中的各方创造价值。本研究呈现了一款旨在促进黎巴嫩乡村技术赋能关系的移动应用的初步影响。结果表明，技术有潜力对主方与客方产生积极影响，在旅行的各个阶段促进关系建立，并带来社会经济发展与变革性体验。事实上，本文表明，在技术支持之下建立和巩固的关系，有望在个人、社区与企业层面产生效应。],
   [电子旅游 · 电子旅游促进发展（eT4D）· 社区旅游 · 变革性体验 · 主客关系],
+  group: ("全文论文", "Full Papers"),
   lbl: "p01",
 )
 #srcnote[原文信息：收入 B. Ferrer-Rosell 等（编）《ENTER 2023》，Springer Proceedings in Business and Economics，2023 年，第 3—14 页。https://doi.org/10.1007/978-3-031-25752-0\_1 。作者邮箱：alessandro.inversini\@ehl.ch；maxie.muller\@eh.ch；ntsalma\@aub.edu.lb。]

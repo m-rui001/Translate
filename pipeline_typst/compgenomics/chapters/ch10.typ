@@ -139,7 +139,7 @@ head(myobj[[1]])
 getMethylationStats(myobj[[2]],plot=TRUE,both.strands=FALSE)
 ```
 
-#figure(image("../figures/methStats-1.svg", width: 55.0%),
+#figure(image("../figures/methStats-1.png", width: 55.0%),
   caption: [     数据集中所有 CpG 甲基化值的直方图。   ]
 )
 <fig-methStats>
@@ -150,7 +150,7 @@ getMethylationStats(myobj[[2]],plot=TRUE,both.strands=FALSE)
 getCoverageStats(myobj[[2]],plot=TRUE,both.strands=FALSE)
 ```
 
-#figure(image("../figures/coverageStats-1.svg", width: 55.0%),
+#figure(image("../figures/coverageStats-1.png", width: 55.0%),
   caption: [     每个 CpG 的 log10 读段计数直方图。   ]
 )
 <fig-coverageStats>
@@ -236,7 +236,7 @@ head(meth[mds>20,])
 hist(mds,col="cornflowerblue",xlab="Std. dev. per CpG")
 ```
 
-#figure(image("../figures/methVar-1.svg", width: 55.0%),
+#figure(image("../figures/methVar-1.png", width: 55.0%),
   caption: [     每个 CpG 标准差的直方图。   ]
 )
 <fig-methVar>
@@ -277,7 +277,7 @@ nrow(sub.meth)
 clusterSamples(meth, dist="correlation", method="ward", plot=TRUE)
 ```
 
-#figure(image("../figures/clusterMethPlot-1.svg"),
+#figure(image("../figures/clusterMethPlot-1.png"),
   caption: [     使用相关距离和 Ward 方法进行层次聚类得到的样本树状图。   ]
 )
 <fig-clusterMethPlot>
@@ -306,7 +306,7 @@ hc = clusterSamples(meth, dist="correlation", method="ward", plot=FALSE)
 PCASamples(meth, screeplot=TRUE)
 ```
 
-#figure(image("../figures/pcaMethScree-1.svg", width: 55.0%),
+#figure(image("../figures/pcaMethScree-1.png", width: 55.0%),
   caption: [     主成分解释方差的碎石图。   ]
 )
 <fig-pcaMethScree>
@@ -317,7 +317,7 @@ PCASamples(meth, screeplot=TRUE)
 pc=PCASamples(meth,obj.return = TRUE, adj.lim=c(1,1))
 ```
 
-#figure(image("../figures/pcaMethScatter-1.svg", width: 55.0%),
+#figure(image("../figures/pcaMethScatter-1.png", width: 55.0%),
   caption: [     绘制在主成分上的样本。   ]
 )
 <fig-pcaMethScatter>
@@ -463,7 +463,7 @@ res=methSeg(mbw,minSeg=10,G=1:4,
             join.neighbours = TRUE)
 ```
 
-#figure(image("../figures/segDiag-1.svg", width: 90.0%),
+#figure(image("../figures/segDiag-1.png", width: 90.0%),
   caption: [     不同图中所展示的分割特征。左上：每个区段类别中每个区段的平均甲基化值。中上：以箱线图展示的每个区段类别中各区段的长度。右上：每个区段类别中的区段数量。左下：区段甲基化值的分布。右下：不同区段类别数对应的 BIC   ]
 )
 <fig-segDiag>
@@ -479,7 +479,7 @@ plot(res$seg.mean,
      xlab="methylation proportion")
 ```
 
-#figure(image("../figures/segplot-1.svg", width: 55.0%),
+#figure(image("../figures/segplot-1.png", width: 55.0%),
   caption: [     区段平均甲基化值与区段长度的散点图。每个点都是由 #emph[methSeg()] 函数识别出的一个区段。   ]
 )
 <fig-segplot>

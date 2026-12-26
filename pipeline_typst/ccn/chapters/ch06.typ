@@ -21,7 +21,7 @@
 本节的目标是了解恰好足够的生物学，以总体感受信息如何流经视觉系统，以及系统不同部分如何运作的基本事实。这将为后续模型提供背景，那些模型对每个信息加工步骤提供更完整的图景。
 
 #figure(
-  image("/figures/fig_vis_optic_path.svg", width: 40%),
+  image("/figures/fig_vis_optic_path.png", width: 40%),
   caption: [从视网膜经丘脑外侧膝状体（LGN）到初级视觉皮层（V1）的早期视觉加工通路，展示来自不同视野（左 vs. 右）的信息如何被路由到对侧半球。],
 ) <fig-vis-optic-path>
 
@@ -31,7 +31,7 @@
 ) <fig-on-off-rfields-edge>
 
 #figure(
-  image("/figures/fig_v1_simple_dog_edge.svg", width: 30%),
+  image("/figures/fig_v1_simple_dog_edge.png", width: 30%),
   caption: [一个 V1 简单细胞通过接收沿边缘排列的一行 LGN 给光中心细胞来检测图像中有朝向的对比边缘。LGN 细胞会由于所接收的差异兴奋与抑制（见上一图）而发放，然后激活接收它们的 V1 神经元。],
 ) <fig-v1-simple-dog-edge>
 
@@ -57,14 +57,14 @@
 在听觉通路中，耳蜗膜扮演着类似视网膜的角色，它也具有按声音频率的拓扑组织，产生大致相当于把声音做傅里叶变换为声谱图的效果。这个基本声音信号随后在听觉通路中加工，以提取随时间的相关声音模式，与视觉中发生的方式非常相似。
 
 #figure(
-  image("/figures/fig_markov_et_al_cort_hier.svg", width: 50%),
+  image("/figures/fig_markov_et_al_cort_hier.png", width: 50%),
   caption: [Felleman 与 Van Essen（1991）视觉加工通路解剖连接图的更新简化版，从初级视觉皮层（V1）开始向上。蓝色阴影区域构成腹侧_什么_通路，绿色阴影为背侧_哪里_通路。引自 Markov 等（2014）。],
 ) <fig-markov-cort-hier-6>
 
 越过初级视觉皮层向上，知觉系统极好地例证了层级组织神经检测器层的威力，正如我们在_网络_一章中讨论的。@fig-markov-cort-hier-6 展示了从 V1 向上所有主要视觉区的解剖连接模式 @MarkovVezoliChameauEtAl14 @FellemanVanEssen91。连接的具体模式允许提取出如图所示的层级结构，尽管严格层级之外也有许多相互连接。
 
 #figure(
-  image("/figures/fig_vis_system_bio.svg", width: 50%),
+  image("/figures/fig_vis_system_bio.png", width: 50%),
   caption: [基于经典 Ungerleider 与 Mishkin（1982）框架的视觉加工中_什么_ vs. _哪里_（腹侧 vs. 背侧）通路的划分。],
 ) <fig-vis-system-bio-6>
 
@@ -87,7 +87,7 @@
 == 初级视觉皮层中的朝向边缘检测器
 
 #figure(
-  image("/figures/fig_v1_orientation_tuning_data.svg", width: 50%),
+  image("/figures/fig_v1_orientation_tuning_data.jpg", width: 50%),
   caption: [单个 V1 神经元对不同朝向条形刺激的朝向调谐——这个神经元表现出对垂直朝向刺激的偏好。],
 ) <fig-v1-orientation-tuning-data>
 
@@ -118,19 +118,19 @@
 物体识别是视觉加工腹侧“什么”通路的定义性功能：识别你正在看的是什么。下颞叶（IT）皮层中的神经元可以在很大的视觉空间区域上检测整个物体，例如面孔、汽车等等。这种*空间不变性*（神经响应在空间位置上保持相同或不变）对于在现实世界中有效行动至关重要——物体可能出现在各种不同位置，无论它们出现在哪里我们都需要认出它们。实现这一结果是一个非常具有挑战性的过程，长期以来一直难住人工智能（AI）研究者——在 20 世纪 60 年代 AI 早期，人们乐观地认为物体识别可以作为暑期研究项目解决，50 年后我们取得了很大进展，但从人们仍然比我们的模型好得多这个意义上说，它仍未解决。尽管近年来取得了相当大进展，并且有人声称当前模型实际上超过了人类物体识别能力，但情况仍然是人类视觉知觉在真正看到世界底层 3D 结构方面做得好得多，而当前 AI 模型通常只是做更基于纹理编码层面的模式判别。这使它们容易犯人类绝不会犯的归类错误。无论如何，因为我们的大脑一直毫不费力地做物体识别，我们并不真正体会这个问题有多难。
 
 #figure(
-  image("/figures/fig_objrec_difficulty.svg", width: 40%),
+  image("/figures/fig_objrec_difficulty.png", width: 40%),
   caption: [为什么物体识别很难：应该被归为同一类（即具有相同输出标签）的东西在不同位置、大小等出现时，其视网膜输入特征往往没有重叠；而应该被归为不同类的东西在同一位置出现时往往有很高的重叠。因此，自下而上的相似性结构与期望的输出相似性结构直接相对立，使问题非常困难。],
 ) <fig-objrec-difficulty>
 
 物体识别如此困难的原因是，同一物体在不同位置（大小、旋转、颜色等）的视觉输入之间可能完全没有重叠，而不同物体在同一位置之间可能有很高的重叠（@fig-objrec-difficulty）。因此，你不能依赖自下而上的视觉相似性结构——相反它往往直接违背对这些刺激的期望输出归类。正如我们在_学习_一章中看到的，这种情况下成功的学习需要误差驱动学习，因为自组织学习倾向于被输入相似性结构强烈驱动。
 
 #figure(
-  image("/figures/fig_invar_trans.svg", width: 50%),
+  image("/figures/fig_invar_trans.png", width: 50%),
   caption: [多层级加工如何产生不变物体识别的示意图，物体可以在输入的任何位置被识别。每个加工层次逐步增加其所检测特征复杂性和空间不变性。逐步这样做使系统能够适当地把特征及其关系绑在一起，同时逐渐建立总体空间不变性。],
 ) <fig-invar-trans>
 
 #figure(
-  image("/figures/fig_category_hierarch_dist_reps.svg", width: 100%),
+  image("/figures/fig_category_hierarch_dist_reps.png", width: 100%),
   caption: [表示腹侧视觉通路各区域出现的特征复杂度递增层级的另一种方式。V1 有基本特征检测器（有朝向边缘）。接下来，它们在 V2 中被组合成线条交点，随后在 V4 中形成更复杂的视觉特征。个体面孔在下一层 IT 中被识别（即使在这里，多个面孔单元也按与人脸相似程度成比例的分级方式活跃）。最后，在最高层是重要的功能性“语义”类别，它们为人们可能采取的行动提供了良好基础——能够发展出这样的高层类别对智能行为至关重要——这一层对应 IT 更靠前的区域。],
 ) <fig-category-hierarch-dist-reps-6>
 
@@ -143,12 +143,12 @@
 这些模型的关键洞见是，把这两个问题分解成逐步的层级步骤，使系统能解决两个问题而不会让一个给另一个造成麻烦。例如，如果你有一个简单的完全不变的竖线检测器，对任何位置的竖线都响应，那么就不可能知道这条竖线与其它输入特征有什么空间关系，而这种关系信息对于区分不同物体至关重要（例如 T 和 L 仅在于两个线条元素的关系不同）。所以你不能先一次性解决不变性问题，然后在此基础上解决模式判别问题。它们必须以逐步交错的方式解决。类似地，试图在视觉输入的每个可能位置识别高度复杂的物体模式，然后再对位置做空间不变性整合，是完全不切实际的。要区分的不同物体太多了，而且你不得不在每个不同视觉位置重新学习它们。更实际的做法是逐步建立一个越来越不变的视觉特征“部件库”，这样你只在层级顶部附近学习复杂物体，此时已经是空间不变的，因此只需要学习一次。
 
 #figure(
-  image("/figures/fig_kobatake_tanaka_94_invariance.svg", width: 50%),
+  image("/figures/fig_kobatake_tanaka_94_invariance.png", width: 50%),
   caption: [猕猴 V2、V4 和 IT 神经响应特性总结。Smax / MAX 列展示对简单视觉输入的响应（Smax）与对测试的任何视觉输入图像的最大响应（MAX）的比较。另一列展示视觉感受野的总体大小，神经元在其上对视觉特征表现出相对不变的响应。对于 V2，几乎所有神经元对简单刺激响应最大，且感受野大小最小。对于 V4，只有 50% 的神经元以简单响应为最大响应，且感受野大小比 V2 增大。后部 IT 在两个维度上都（略微）增加，而前部 IT 几乎完全表现出复杂特征响应和显著更大的感受野。这些复杂性和不变性（感受野大小）的逐步增加，恰好正如上一图所示不变物体识别的逐步计算解决方案所预测的。引自 Kobatake & Tanaka（1994）。],
 ) <fig-kobatake-tanaka-94-invariance>
 
 #figure(
-  image("/figures/fig_kobatake_tanaka_94_v2_v4_it.svg", width: 50%),
+  image("/figures/fig_kobatake_tanaka_94_v2_v4_it.png", width: 50%),
   caption: [从 V2、V4 和 IT 神经元中诱发出最大响应的复杂刺激，为这些神经元能检测何种复杂特征提供了一些提示。大多数 V2 神经元对简单刺激（有朝向边缘，未显示）响应最大。引自 Kobatake & Tanaka（1994）。],
 ) <fig-kobatake-tanaka-94-v2-v4-it>
 
@@ -157,7 +157,7 @@
 === 物体识别的探索
 
 #figure(
-  image("/figures/fig_objrec_objs.svg", width: 30%),
+  image("/figures/fig_objrec_objs.png", width: 30%),
   caption: [用于物体识别模拟的由水平和垂直线元素组成的 20 个物体集合。通过使用受限的视觉特征元素集合，我们可以更容易理解模型如何工作，也测试对新物体的泛化（物体 18 和 19 最初未训练，随后只在相对较少的位置训练——在那里学习能很好地泛化到其他位置）。],
 ) <fig-objrec-objs>
 
@@ -177,17 +177,17 @@
 === 半侧空间忽视
 
 #figure(
-  image("/figures/fig_neglect_drawings.svg", width: 30%),
+  image("/figures/fig_neglect_drawings.png", width: 30%),
   caption: [半侧空间忽视患者绘制的给定目标物体，显示对图画左侧的严重忽视。],
 ) <fig-neglect-drawings>
 
 #figure(
-  image("/figures/fig_neglect_portrait.svg", width: 30%),
+  image("/figures/fig_neglect_portrait.jpg", width: 30%),
   caption: [一位半侧空间忽视艺术家的自画像演变，显示忽视随时间逐渐改善。],
 ) <fig-neglect-portrait>
 
 #figure(
-  image("/figures/fig_neglect_line_bisect.svg", width: 50%),
+  image("/figures/fig_neglect_line_bisect.png", width: 50%),
   caption: [半侧空间忽视患者的线段平分任务结果。注意这里的忽视似乎在两个不同空间尺度上运作：对整个线段集合，以及在每一条线段内部。],
 ) <fig-neglect-line-bisect>
 
@@ -196,7 +196,7 @@
 === Posner 空间线索任务
 
 #figure(
-  image("/figures/fig_posner_task.svg", width: 50%),
+  image("/figures/fig_posner_task.png", width: 50%),
   caption: [Posner 空间线索任务，广泛用于探索空间注意效应。向参与者展示一个有两个方框和中央注视十字的显示——在一些试次中，其中一个方框被线索化（例如线条短暂变粗），然后目标出现在其中一个方框里（或在捕捉试次中根本不出现）。参与者只需在第一次检测到目标时按键。有效线索比无效线索反应时更快，表明空间注意被吸引到那一侧空间。半侧空间忽视患者对出现在被忽视空间一侧的目标表现出减速，尤其是当线索无效时。],
 ) <fig-posner-task>
 
@@ -210,12 +210,12 @@
 如 @fig-posner-graph 所示，半侧空间忽视患者在无效线索情况下的反应时增加不成比例，特别是当线索呈现给完好视野（通常是右侧）而目标出现在左侧时。Posner 把这一数据解释为这些患者难以解除注意，依据的是他的空间线索任务框箭头模型（@fig-posner-disengage-mech）。
 
 #figure(
-  image("/figures/fig_posner_disengage_mech.svg", width: 20%),
+  image("/figures/fig_posner_disengage_mech.png", width: 20%),
   caption: [Posner 空间线索任务的框箭头模型。他提出空间忽视缺陷可归因于解除机制受损。然而，例如这无法解释双侧顶叶损伤的效应。],
 ) <fig-posner-disengage-mech>
 
 #figure(
-  image("/figures/fig_spat_attn_lateral.svg", width: 30%),
+  image("/figures/fig_spat_attn_lateral.png", width: 30%),
   caption: [空间与物体识别通路的相互作用，可以用空间对早期物体识别加工的影响，以及对 V1 表征的自上而下影响，来解释 Posner 空间注意效应。],
 ) <fig-spat-attn-lateral>
 

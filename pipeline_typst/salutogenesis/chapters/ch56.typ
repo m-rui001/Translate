@@ -30,7 +30,7 @@ Aaron Antonovsky(1990)写"SOC 重要决定因素在于给定历史时期所生�
 
 数字生活从信息知识传播技术(IKCT)指数增长出现,允许发展 IKCT 中介健康促进工具。增长因计算机革命和万维网(WWW)民主化从严格军事到公共目的,诞生重要一般抵抗资源。模式驱动互联网。模式导致趋势对个人需要较不敏感。这些基于算法趋势机器学习增加用户缺乏控制。因此该生活世界三领域直接影​​响可理解性、可管理性和有意义感。这提示把健康生成健康模型向左扩展,放大社会文化历史背景(图 56.2)。因此可在两极点(模式 vs. 定制)紧张中至少发现三阶段:信息_解释_、信息_转化_、信息_处理_,然后激活任何 DGW 健康促进行动(图 56.1)。
 
-#figimg("56.2", [健康生成健康模型(来源:改编自 Antonovsky(1979, pp. 184–185)。经 © Avishai Antonovsky, 1979 许可发表。保留所有权利)], "fig_56_2.svg", width: 88%)
+#figimg("56.2", [健康生成健康模型(来源:改编自 Antonovsky(1979, pp. 184–185)。经 © Avishai Antonovsky, 1979 许可发表。保留所有权利)], "fig_56_2.png", width: 88%)
 
 #sec[数字生活世界作为 GRRs 来源]
 
@@ -102,7 +102,7 @@ Aaron Antonovsky(1990)写"SOC 重要决定因素在于给定历史时期所生�
 
 使用健康生成戒烟例子见 www.parar.net(Saboga-Nunes, 2012)。SRR 按缩写 "Renasceres"(Saboga-Nunes et al., 2016)(从重生复兴视角)十步骤过程组织——每步带参与者通过不同阶段向目标发挥自我实现重要作用(图 56.3)。
 
-#figimg("56.3", [基于 AI 策略 organogram(步骤 1:韧性)旨在支持戒烟(parar.net)。www.PARAR.net © 保留所有权利], "fig_56_3.svg", width: 86%)
+#figimg("56.3", [基于 AI 策略 organogram(步骤 1:韧性)旨在支持戒烟(parar.net)。www.PARAR.net © 保留所有权利], "fig_56_3.png", width: 86%)
 
 十步骤(resiliency、exercise、nutrition、agua、sun、confidence、equilibrium、rest、empowerment 与 sense of coherence)组织两组:(1) 戒烟意识促进者;(2) 防复吸阶段(图 56.3)。
 

@@ -58,7 +58,6 @@
   }
   // 二级标题：论文题名
   show heading.where(level: 2): it => {
-    pagebreak(weak: true)
     block(above: 0.35cm, below: 0.75em, width: 100%)[
       #set par(first-line-indent: 0pt, justify: true, leading: 0.62em)
       #text(size: 15.2pt, fill: c-main-d, it.body)
@@ -104,7 +103,7 @@
   level: 1, numbering: none, outlined: true, bookmarked: true,
   [#num　#title],
 )
-#let group-label(zh, en) = block(above: 0.15em, below: 0.9em, width: 100%)[
+#let group-label(zh, en) = block(above: 0.1em, below: 0.8em, width: 100%)[
   #set par(first-line-indent: 0pt, justify: false, leading: 0.55em)
   #text(size: 10.2pt, weight: "bold", fill: c-accent)[#zh]
   #h(0.45em)
@@ -116,7 +115,11 @@
   #set par(first-line-indent: 0pt, justify: false, leading: 0.66em)
   #text(size: 11.6pt, fill: luma(80), font: ("Times New Roman",), style: "italic", body)
 ]
-#let paper-head(title, authors, affils, abstract, keywords, lbl: none) = {
+#let paper-head(title, authors, affils, abstract, keywords, group: none, lbl: none) = {
+  pagebreak(weak: true)
+  if group != none {
+    group-label(group.at(0), group.at(1))
+  }
   if lbl != none {
     [#heading(level: 2, numbering: none, outlined: true, bookmarked: true, title) #label(lbl)]
   } else {

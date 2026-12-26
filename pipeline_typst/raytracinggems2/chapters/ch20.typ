@@ -12,7 +12,7 @@
 #heading(level: 2)[20.1　直接光照估计]
 聚焦路径追踪器中的直接光照问题，内容深受 Veach 博士论文 \[4\] 启发。问题陈述为：给定带法线 n 与材质的表面点 P，我们想估计沿方向 ωo 反射的直接光照。我们用代码说明所有概念，所估计的直接光积分为 $"Lr"(P, ω_o) = ∫_(Ω) "Le"(r(P, ω_i), –ω_i) f(P, ω_o, ω_i)(n  ·  ω_i) d ω_i$，　(20.1)　其中 r 是向场景发射光线并取第一个可见表面的光线追踪函数（若有），Le 是表面点的发射颜色，f 是描述表面如何反射光线的双向反射分布（BRDF）；积分在法线周围半球 Ω 上所有入射方向 ωi 上（光源来自的方向）。这里“估计”是蒙特卡洛意义上的：我们希望能对多个此类估计取平均以得到更好估计。初步的路径追踪器很可能采用两种直接光照处理技术之一：材质采样或光源采样。我们分别介绍并讨论其优缺点。虽然示例只谈发射表面，但同样适用于天空穹顶或天窗。
 
-#align(center, image("../figures/ch20_eq01.svg", width: 5.21cm))
+#align(center, image("../figures/ch20_eq01.png", width: 5.21cm))
 
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
@@ -262,7 +262,7 @@ The function sample_lights_pdf in Listing 20-7 says at what probability the
     return result;
   }
 ```
-#fig([图 20-4], [用光源采样(左)与 MIS(右)的路径追踪。], image("../figures/ch20_fig05.svg", width: 11.98cm))
+#fig([图 20-4], [用光源采样(左)与 MIS(右)的路径追踪。], image("../figures/ch20_fig05.png", width: 11.98cm))
 本章讨论了用 MIS 处理直接光照，但它也可组合多种弹射光照方式，或平衡不同体积光照技术。只要你有多种各有优劣但能良好协作的技术，它就是可用的工具！Veach 博士论文 \[4\] 很好地解释了这些概念。Kondapaneni 等人 \[1\] 证明若允许负 MIS 权重可改进平衡启发式；Shirley 等人 \[3\] 展示如何为多种单光源设计更好的光源采样策略；Moreau 与 Clarberg \[2\] 给出了支持多光源场景的系统。
 
 #heading(level: 2)[致谢]

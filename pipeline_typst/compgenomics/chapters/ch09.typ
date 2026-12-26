@@ -45,7 +45,7 @@ ChIP-seq 是“染色质免疫沉淀后测序”（chromatin immunoprecipitation
 
 + DNA 片段测序
 
-#figure(image("../figures/Chip-Seq_Protocol_Extended.svg", width: 50.0%),
+#figure(image("../figures/Chip-Seq_Protocol_Extended.png", width: 50.0%),
   caption: [     ChIP-seq 实验流程的主要实验步骤。   ]
 )
 <fig-ChIP-seq-Protocol-plot>
@@ -297,7 +297,7 @@ Heatmap(
 )
 ```
 
-#figure(image("../figures/sample-clustering-complex-heatmap-1.svg", width: 50.0%),
+#figure(image("../figures/sample-clustering-complex-heatmap-1.png", width: 50.0%),
   caption: [     利用 Pearson 相关系数展示 ChIP-seq 样本相似性的热图。   ]
 )
 <fig-sample-clustering-complex-heatmap>
@@ -422,7 +422,7 @@ plotTracks(
 )
 ```
 
-#figure(image("../figures/genome-browser-gviz-show-1.svg", width: 50.0%),
+#figure(image("../figures/genome-browser-gviz-show-1.png", width: 50.0%),
   caption: [     使用 Gviz 将 ChIP-seq 信号可视化为浏览器 track。   ]
 )
 <fig-genome-browser-gviz-show>
@@ -518,7 +518,7 @@ ggplot(data = cc, aes(fragment_size, cross_correlation)) +
     ylab('Jaccard similarity') 
 ```
 
-#figure(image("../figures/correlation-plot-1.svg", width: 50.0%),
+#figure(image("../figures/correlation-plot-1.png", width: 50.0%),
   caption: [     该图显示了 + 链与 $-$ 链上 ChIP-seq 信号之间的相关系数。分布的峰值标示出片段大小   ]
 )
 <fig-correlation-plot>
@@ -615,7 +615,7 @@ ggplot(
   ggtitle('CTCF Replicate 1')
 ```
 
-#figure(image("../figures/gc-plot-1.svg", width: 50.0%),
+#figure(image("../figures/gc-plot-1.png", width: 50.0%),
   caption: [     ChIP-seq 实验中的 GC 含量丰度。   ]
 )
 <fig-gc-plot>
@@ -660,7 +660,7 @@ ggplot(data = gcd, aes(GC, log10(cpm+1))) +
   ggtitle('CTCF Replicates 1 and 2')
 ```
 
-#figure(image("../figures/gc-tidy-plot-1.svg", width: 50.0%),
+#figure(image("../figures/gc-tidy-plot-1.png", width: 50.0%),
   caption: [     两个 CTCF 生物学重复之间 GC 含量与信号丰度的比较   ]
 )
 <fig-gc-tidy-plot>
@@ -673,7 +673,7 @@ ggplot(data = gcd, aes(GC, log10(cpm+1))) +
 <hierarchical-annotation-of-genomic-features>
 相互重叠的基因组特征（一个基因的转录起始位点可能位于另一个基因的内含子中）会给读段注释带来歧义。如果一个读段与不止一个功能类别重叠，我们就无法确定应将它归入哪一类。为了解决多重归属问题，我们需要构建一套注释规则。一种启发式解决方案是将基因组注释组织成一个体现优先级的层次结构。然后，对每个读段，我们查看它与哪些功能类别重叠；如果它同时落在多个类别中，就将其归入层次结构中位于最上层的类别。举例来说，假设我们有 4 个基因组类别：1）TSS（转录起始位点）、2）外显子、3）内含子和 4）基因间区，并按如下层次排序：#strong[TSS -\> exon -\> intron -\> intergenic]。这意味着如果一个读段同时与 TSS 和内含子重叠，它将被注释为 TSS。这种方法如 #ref(<fig-Figure-Hierarchical-Annotation>) 所示。
 
-#figure(image("../figures/Hierarchical_Annotation.svg", width: 50.0%),
+#figure(image("../figures/Hierarchical_Annotation.png", width: 50.0%),
   caption: [     分层注释的原理。目标区域被注释为其所重叠的类别中优先级最高的那一类。在本例中，我们的区域与一个 TSS、一个外显子以及一个基因间区重叠。由于 TSS 优先级最高，因此该区域被注释为 TSS。   ]
 )
 <fig-Figure-Hierarchical-Annotation>
@@ -904,7 +904,7 @@ ggplot(data = annot_reads_df,
     ggtitle('Percentage of reads in annotation')
 ```
 
-#figure(image("../figures/read-annotation-plot-1.svg", width: 50.0%),
+#figure(image("../figures/read-annotation-plot-1.png", width: 50.0%),
   caption: [     读段在基因组功能注释类别中的分布。   ]
 )
 <fig-read-annotation-plot>
@@ -1071,7 +1071,7 @@ plotTracks(
 )
 ```
 
-#figure(image("../figures/chip-type-plot-gviz-1.svg", width: 50.0%),
+#figure(image("../figures/chip-type-plot-gviz-1.png", width: 50.0%),
   caption: [     URB1 基因周围的 ChIP-seq 信号。   ]
 )
 <fig-chip-type-plot-gviz>
@@ -1148,7 +1148,7 @@ ggplot(
     ggtitle('ChIP versus Input')
 ```
 
-#figure(image("../figures/peak-calling-sharp-plot-1.svg", width: 50.0%),
+#figure(image("../figures/peak-calling-sharp-plot-1.png", width: 50.0%),
   caption: [     ChIP 与 Input 实验 CPM 值的比较。好的 ChIP 实验应当始终显示出富集。   ]
 )
 <fig-peak-calling-sharp-plot>
@@ -1302,7 +1302,7 @@ ggplot(
   scale_color_manual(values=c('gray','red'))
 ```
 
-#figure(image("../figures/peak-calling-sharp-peak-calling-plot-1.svg", width: 50.0%),
+#figure(image("../figures/peak-calling-sharp-peak-calling-plot-1.png", width: 50.0%),
   caption: [     ChIP 与 input 样本之间信号的比较。红色标注的点对应于识别出的 peak。   ]
 )
 <fig-peak-calling-sharp-peak-calling-plot>
@@ -1400,7 +1400,7 @@ plotTracks(
 )
 ```
 
-#figure(image("../figures/peak-calling-signal-profile-plot-1.svg", width: 50.0%),
+#figure(image("../figures/peak-calling-signal-profile-plot-1.png", width: 50.0%),
   caption: [     peak 中心附近的 ChIP 与 Input 信号谱。   ]
 )
 <fig-peak-calling-signal-profile-plot>
@@ -1528,7 +1528,7 @@ plotTracks(
 )
 ```
 
-#figure(image("../figures/peak-calling-broad-gviz-1.svg", width: 50.0%),
+#figure(image("../figures/peak-calling-broad-gviz-1.png", width: 50.0%),
   caption: [     在一个识别出的宽峰上对 H3K36me3 ChIP 信号进行可视化。   ]
 )
 <fig-peak-calling-broad-gviz>
@@ -1620,7 +1620,7 @@ ggplot(
     scale_fill_manual(values=c('gray','red'))
 ```
 
-#figure(image("../figures/peak-quality-counts-plot-1.svg", width: 50.0%),
+#figure(image("../figures/peak-quality-counts-plot-1.png", width: 50.0%),
   caption: [     ChIP 读段位于所识别 peak 内的百分比。百分比越高表明 ChIP 质量越好。   ]
 )
 <fig-peak-quality-counts-plot>
@@ -1707,7 +1707,7 @@ ctcf_motif  = motifs[[1]]
 
 PWM 扫描原理。用 PWM 矩阵扫描一段基因组序列。该矩阵用于衡量转录因子结合每个位置上各核苷酸的可能性。这里我们考察的是我们的转录因子结合序列 ACACT 的可能性。该序列的得分为 -3.6。PWM 可获得的最大得分为 7.2，最小得分为 -5.6。经过最小-最大重标定后，-3.6 对应 15% 的得分，因此 ACACT 不被视为命中。PWM 扫描原理。用 PWM 矩阵扫描一段基因组序列。该矩阵用于衡量转录因子结合每个位置上各核苷酸的可能性。这里我们考察的是我们的转录因子结合序列 ACACT 的可能性。该序列的得分为 -3.6。PWM 可获得的最大得分为 7.2，最小得分为 -5.6。经过最小-最大重标定后，-3.6 对应 15% 的得分，因此 ACACT 不被视为命中。
 
-#figure(image("../figures/PWMScanning.svg", width: 50.0%),
+#figure(image("../figures/PWMScanning.png", width: 50.0%),
   caption: [     PWM 扫描原理。用 PWM 矩阵扫描一段基因组序列。该矩阵用于衡量转录因子结合每个位置上各核苷酸的可能性。这里我们考察的是我们的转录因子结合序列 ACACT 的可能性。该序列的得分为 -3.6。PWM 可获得的最大得分为 7.2，最小得分为 -5.6。经过最小-最大重标定后，-3.6 对应 15% 的得分，因此 ACACT 不被视为命中。   ]
 )
 <fig-FigurePWMScanning>
@@ -1722,7 +1722,7 @@ $ I C = l o g_2 \( n \) + sum_(k = 1)^n p_(i \, k) log_2 \( p_(i \, k) \) $ 上�
 
 我们可以通过将字母按其在 PFM 中的概率加权来将该矩阵可视化。这种方法如 #ref(<fig-peak-quality-seqLogo-plot>) 左侧所示。此外，我们还可以计算每一列的信息含量来对概率进行加权。这意味着含有出现频率很高的字母的列会更高。这种方法如 #ref(<fig-peak-quality-seqLogo-plot>) 右侧所示。下面我们将使用 `seqLogo` 包，按照上文描述的两种不同方式来可视化 CTCF 基序。
 
-#figure(image("../figures/CTCF_Motif.svg", width: 70.0%),
+#figure(image("../figures/CTCF_Motif.png", width: 70.0%),
   caption: [     以序列 logo 形式可视化的 CTCF 序列基序。Y 轴范围从 0 到 2，对应于基序中每个碱基对整个基序的信息贡献量。字母越大，表示在指定位置上恰好只观察到某一种特定碱基的概率越大。   ]
 )
 <fig-peak-quality-seqLogo-plot>
@@ -1812,7 +1812,7 @@ ggplot(
   ggtitle('Percentage of CTCF peaks with the CTCF motif')
 ```
 
-#figure(image("../figures/peak-quality-scan-dist-plot-1.svg", width: 50.0%),
+#figure(image("../figures/peak-quality-scan-dist-plot-1.png", width: 50.0%),
   caption: [     含有该基序的 peak 百分比。百分比越高表明 ChIP 实验质量越好，峰识别流程也越好。   ]
 )
 <fig-peak-quality-scan-dist-plot>
@@ -1861,7 +1861,7 @@ ggplot(data=hits, aes(position)) +
     plot.title = element_text(hjust = 0.5))
 ```
 
-#figure(image("../figures/chip-quality-motifloc-plot-1.svg", width: 50.0%),
+#figure(image("../figures/chip-quality-motifloc-plot-1.png", width: 50.0%),
   caption: [     转录因子序列基序相对于所定义结合位点的定位情况。   ]
 )
 <fig-chip-quality-motifloc-plot>
@@ -1988,7 +1988,7 @@ ggplot(data = annot_peaks_df,
   ylab('Frequency')
 ```
 
-#figure(image("../figures/peak-annotation-plot-1.svg", width: 50.0%),
+#figure(image("../figures/peak-annotation-plot-1.png", width: 50.0%),
   caption: [     转录因子或组蛋白修饰在功能基因组特征中的富集。   ]
 )
 <fig-peak-annotation-plot>
@@ -2054,7 +2054,7 @@ novel_motifs = GADEM(
 plot(novel_motifs[1])
 ```
 
-#figure(image("../figures/motif-discovery-logo-1.svg", width: 50.0%),
+#figure(image("../figures/motif-discovery-logo-1.png", width: 50.0%),
   caption: [     前 500 个 CTCF peak 中富集程度最高的基序。   ]
 )
 <fig-motif-discovery-logo>

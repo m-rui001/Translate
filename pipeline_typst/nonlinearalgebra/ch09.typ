@@ -68,7 +68,7 @@ $n times n times dots.c times n$ 张量 $T = (t_(i_1 i_2 dots.c i_d))$ 称为*�
 
 #example[格式为 $3 times 3 times 3$ 的张量 $T$ 有 $27$ 个元素；若 $T$ 是对称张量，则至多有 $10$ 个不同元素，即三个变量中相联三次多项式的每个系数。该多项式定义射影平面 $PP^2$ 中的三次曲线，如图 9.1 所示。]
 
-#figimg("9.1", [对称 $3 times 3 times 3$ 张量表示 $PP^2$ 中的一条三次曲线。对称张量分解把 $T$ 写成线性形式幂之和。], "figures/img/fig9_1.svg", width: 50%)
+#figimg("9.1", [对称 $3 times 3 times 3$ 张量表示 $PP^2$ 中的一条三次曲线。对称张量分解把 $T$ 写成线性形式幂之和。], "figures/img/fig9_1.png", width: 50%)
 
 对称张量分解把 $T$ 写成线性形式的幂之和：
 #eqn("9.8", $ T = sum_(j = 1)^r lambda_j v_j^(⊗ d) = sum_(j = 1)^r lambda_j (v_(1 j) x_1 + v_(2 j) x_2 + dots.c + v_(n j) x_n)^d, $)

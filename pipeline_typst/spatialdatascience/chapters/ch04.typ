@@ -63,7 +63,7 @@
 
 #codeblock("# maps:\npar(mfrow = c(2,2))\npar(mar = c(1,1.2,1,1))\nm <- st_as_sf(map(fill=TRUE, plot=FALSE))\nm <- m[m$ID == \"Antarctica\", ]\nplot(st_geometry(m), asp = 2)\ntitle(\"a (not valid)\")\n# ne:\nlibrary(rnaturalearth)\nne <- ne_countries(returnclass = \"sf\")\nne <- ne[ne$region_un == \"Antarctica\", \"region_un\"]\nplot(st_geometry(ne), asp = 2)\ntitle(\"b (valid)\")\n# 3031\nm |>\n  st_geometry() |>\n  st_transform(3031) |>\n  plot()\ntitle(\"c (valid)\")\nne |>\n  st_geometry() |>\n  st_transform(3031) |>\n  plot()\ntitle(\"d (not valid)\")", size: 7.3pt)
 
-#figr("4.1", [南极洲多边形：(a, c) #emph[不]经过 `POINT(-180 -90)`；(b, d) 经过 `POINT(-180 -90)` 和 `POINT(180 -90)`], "figures/fig_4_1.svg", width: 83%)
+#figr("4.1", [南极洲多边形：(a, c) #emph[不]经过 `POINT(-180 -90)`；(b, d) 经过 `POINT(-180 -90)` 和 `POINT(180 -90)`], "figures/fig_4_1.png", width: 83%)
 
 == 4.5　练习
 

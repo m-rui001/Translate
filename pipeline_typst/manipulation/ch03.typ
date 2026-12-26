@@ -864,7 +864,7 @@ slerp 的细节。
 $z = x + y i$。要把这个向量旋转 $theta$，就乘以
 $e^(i theta) = cos \( theta \) + i sin \( theta \)$。
 
-#figure(image("figures/slerp.svg", width: 50.0%),
+#figure(image("figures/slerp.png", width: 50.0%),
   caption: [
     二维复平面上的旋转插值示意。
   ]
@@ -959,7 +959,7 @@ $""^A p ""^C = f \( q \)$ 和平移雅可比 $J \( q \)$。你只需在
   平面中画出关节速度的单位圆。这个圆通过平移雅可比映射为末端执行器速度空间中的椭圆。换句话说，这可视化了平移雅可比把关节速度空间映射到末端执行器速度空间。末端执行器速度空间中的椭圆称为#emph[可操作性椭球]。可操作性椭球直观地刻画了机器人在各个方向上移动末端执行器的能力。例如，椭球越接近圆，末端执行器就越容易沿任意方向运动。当机器人处于奇异点时，它无法在某些方向产生末端执行器速度。回想你在习题
   3.5 中探索的奇异点，在其中一个奇异点处，可操作性椭球会坍缩成什么形状？
 
-#figure(image("figures/manipulability.svg", width: 80.0%),
+#figure(image("figures/manipulability.png", width: 80.0%),
   caption: [
     平面两连杆机械臂两种不同姿态下的可操作性椭球。改编自
     [16]。
@@ -1046,7 +1046,7 @@ upright("s.t.") quad & x - y lt.eq 6 ? $
 
 #exercise-box(title: "运动坐标系的空间速度")[
 
-#figure(image("figures/spatial_velocity_moving_frame.svg", width: 80.0%),
+#figure(image("figures/spatial_velocity_moving_frame.png", width: 80.0%),
   caption: [
     一个具有单运动关节的机械臂。坐标系 A 是机器人基座，坐标系 B
     位于末端执行器上。

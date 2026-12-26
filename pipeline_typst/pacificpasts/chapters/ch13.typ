@@ -61,9 +61,9 @@
 
 芋螺贝壳上的图案与马西姆的当代图案相互呼应，但它们也有一些元素与当代科林伍德湾的图案相呼应，而后者的视觉审美并不局限于单一类型。
 
-#figimg("13.4", [女子树皮布的登记标签，由阿博特牧师收集。], "figures/fig13_4.svg", source: [来源：© 大英博物馆董事会（The Trustees of the British Museum）（Oc1901,0723.44）。依据知识共享署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）授权使用。], width: 85%)
+#figimg("13.4", [女子树皮布的登记标签，由阿博特牧师收集。], "figures/fig13_4.jpg", source: [来源：© 大英博物馆董事会（The Trustees of the British Museum）（Oc1901,0723.44）。依据知识共享署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）授权使用。], width: 85%)
 
-#figimg("13.5", [男子树皮缠腰布的登记标签，由阿博特牧师（Rev. Abbott）收集。], "figures/fig13_5.svg", source: [来源：© 大英博物馆董事会（The Trustees of the British Museum）（Oc. 1901, 0723.35）。依据知识共享署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）授权使用。], width: 85%)
+#figimg("13.5", [男子树皮缠腰布的登记标签，由阿博特牧师（Rev. Abbott）收集。], "figures/fig13_5.jpg", source: [来源：© 大英博物馆董事会（The Trustees of the British Museum）（Oc. 1901, 0723.35）。依据知识共享署名—非商业性使用—相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）授权使用。], width: 85%)
 
 #sec[母题、联系与流动]
 

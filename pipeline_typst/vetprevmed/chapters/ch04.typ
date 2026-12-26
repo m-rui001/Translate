@@ -151,7 +151,7 @@
   [使用正确清洁和维护的注射器。],
 )
 
-#figimg("4-2", [牛的注射部位：疫苗最好在颈部皮下或肌内注射，而不要在臀部注射。原图标题为“Injection sites”，来源：https://www.ag.ndsu.edu/bqa/documents/injections。], "/figures/ch04_cattle_sites.svg", width: 56%)
+#figimg("4-2", [牛的注射部位：疫苗最好在颈部皮下或肌内注射，而不要在臀部注射。原图标题为“Injection sites”，来源：https://www.ag.ndsu.edu/bqa/documents/injections。], "/figures/ch04_cattle_sites.png", width: 56%)
 
 #tbl-title[表 4-4　牛疫苗注射途径与针头规格]
 
@@ -243,7 +243,7 @@ PI3 病毒感染上呼吸道黏膜，通过气溶胶（打喷嚏和咳嗽）和�
   set par(first-line-indent: 0pt, justify: false)
   grid(columns: (1.15fr, 1fr), column-gutter: 0.8em, align: (center + horizon, center + horizon),
     box(width: 100%, image("/figures/ch04_sheep_vacc.png", width: 100%)),
-    box(width: 100%, image("/figures/ch04_sheep_sites.svg", width: 86%)),
+    box(width: 100%, image("/figures/ch04_sheep_sites.png", width: 86%)),
   )
 })
 

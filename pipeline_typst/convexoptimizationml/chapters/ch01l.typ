@@ -125,7 +125,7 @@ $y^T y <= t$ 是 SOC 约束吗？新引入的约束 $y^T y <= t$ 是 SOC 约束�
 
 其中 $Phi(dot)$ 表示标准高斯分布（即均值为零、方差为 1）的累积分布函数（CDF）：$Phi(x) := PP(t <= x)$，其中 $t ~ cal(N)(0, 1)$；CDF 的示意图见图 1.32。
 
-#fig("1.32", [标准高斯分布 $cal(N)(0, 1)$ 的累积分布函数（CDF）$Phi(x)$。], image("../figures/fig-1.32.svg", width: 58%))
+#fig("1.32", [标准高斯分布 $cal(N)(0, 1)$ 的累积分布函数（CDF）$Phi(x)$。], image("../figures/fig-1.32.png", width: 58%))
 
 将 (1.190) 代入 (1.188)，得到：
 

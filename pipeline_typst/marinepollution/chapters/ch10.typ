@@ -43,7 +43,7 @@ ERICA 欧洲项目 电离污染物的环境风险：评估和管理 EW 豁免废
 
 许多测量辐射和放射性的单位（表 10.1）是以该领域的先驱科学家威廉·伦琴（Wilhelm Roentgen，1845-1923）命名的，
 
-#fig("10.1", image("../figures/fig10.1.svg"), [α 辐射（氦核）、β 辐射（高能电子）和伽马射线（以波形式运动的光子）的穿透力。图片：J.奥克斯])
+#fig("10.1", image("../figures/fig10.1.png"), [α 辐射（氦核）、β 辐射（高能电子）和伽马射线（以波形式运动的光子）的穿透力。图片：J.奥克斯])
 
 #tbl("10.1", [辐射和放射性的单位], block[
   #set par(first-line-indent: 0pt, leading: 0.68em, spacing: 0.3em)
@@ -108,7 +108,7 @@ $ (1/2)^n = 1 / 2^4.14 = 1/18 $
 
 $ 150 "克" times 1/18 = 8.33 "克" $
 
-#fig("10.2", block(width: 88%, height: 6.9cm, clip: true, align(center, image("../figures/fig10.2.svg", width: 100%))), [专栏 10.1：半衰期为 22.2 年的 Pb-210 的放射性衰变])
+#fig("10.2", block(width: 88%, height: 6.9cm, clip: true, align(center, image("../figures/fig10.2.png", width: 100%))), [专栏 10.1：半衰期为 22.2 年的 Pb-210 的放射性衰变])
 
 == 10.3 放射性源
 

@@ -8,6 +8,7 @@
   [大学，坎特伯雷 CT1 1QU，英国 mujde.bideci\@canterbury.ac.uk 2 创意艺术大学，Epsom KT18 5BE，英国 caglar.bideci\@uca.ac.uk],
   [本研究的重点是虚拟现实应用程序如何在文化遗产旅游期间唤起旅行者的怀旧感觉。虽然对旅游体验的广泛研究揭示了影响旅游体验的不同外在和内在动力，但本研究旨在探索 VR 用户在考古目的地体验到的复古感觉。尽管虚拟现实等沉浸式技术的采用率不断上升，但采用 VR 研究的游客体验差距仍然存在。在这项研究中，采用定性方法来分析访问希腊奥林匹亚考古遗址并使用“回到过去的奥林匹亚”VR 应用程序的 VR 用户的在线评论。结果表明，怀旧感、存在感、学习参与度和服务体验是此类文化遗产目的地游客 VR 体验的重要决定因素。],
   [遗产旅游·旅游体验·虚拟现实],
+  group: ("短文", "Short Papers"),
   lbl: "p33",
 )
 #srcnote[原文信息：收入 B. Ferrer-Rosell 等（编）《ENTER 2023》，Springer Proceedings in Business and Economics，2023。]

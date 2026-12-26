@@ -16,7 +16,7 @@
 
 矢量是有向线段，具有两个性质：方向与大小。图 C.1 给出直角坐标系中矢量 $arrow(A)$ 及其投影矢量 $arrow(A)_x$、$arrow(A)_y$、$arrow(A)_z$，单位矢量为 $arrow(a)_x$、$arrow(a)_y$、$arrow(a)_z$ [1]。
 
-#fig("C.1", [直角坐标系中的单个矢量], image("../figures/figC.1.svg", width: 42%))
+#fig("C.1", [直角坐标系中的单个矢量], image("../figures/figC.1.png", width: 42%))
 
 #h2[C.2　矢量之和]
 
@@ -24,13 +24,13 @@
 
 #eqn("C.1", $ arrow(A) + arrow(B) = arrow(B) + arrow(A) $)
 
-#fig("C.2", [两个矢量之和], image("../figures/figC.2.svg", width: 48%))
+#fig("C.2", [两个矢量之和], image("../figures/figC.2.png", width: 48%))
 
 #h2[C.3　矢量与标量相乘]
 
 矢量 $arrow(A)$ 与标量 $k$（标量只有大小没有方向）相乘时，矢量 $arrow(A)$ 改变其大小。此外，若标量为负，矢量 $arrow(A)$ 还改变方向（方向反转，见图 C.3）[1]。
 
-#fig("C.3", [矢量与标量相乘], image("../figures/figC.3.svg", width: 60%))
+#fig("C.3", [矢量与标量相乘], image("../figures/figC.3.png", width: 60%))
 
 #h2[C.4　矢量点积]
 
@@ -48,7 +48,7 @@
 
 矢量点积的结果是标量（图 C.4）。标量积可解释为矢量大小 $|arrow(A)|$ 与矢量 $arrow(B)$ 在 $arrow(A)$ 上投影大小之积，或可解释为矢量大小 $|arrow(B)|$ 与矢量 $arrow(A)$ 在 $arrow(B)$ 上投影大小之积。
 
-#fig("C.4", [用于点积的投影], image("../figures/figC.4.svg", width: 44%))
+#fig("C.4", [用于点积的投影], image("../figures/figC.4.png", width: 44%))
 
 #h2[C.5　矢量叉积]
 
@@ -67,7 +67,7 @@
 
 矢量叉积 $arrow(A) × arrow(B)$ 的方向由右手定则确定（图 C.5）：拇指指向叉积的第一个矢量方向，食指指向叉积的第二个矢量方向，最后中指指向叉积 $arrow(a)_n$ 的方向。对于 $arrow(Z) = arrow(X) × arrow(Y)$ 的右手定则见图 C.6。
 
-#fig("C.5", [两个矢量的叉积], image("../figures/figC.5.svg", width: 38%))
+#fig("C.5", [两个矢量的叉积], image("../figures/figC.5.png", width: 38%))
 
 #fig("C.6", [以 200 瑞士法郎纸币示意的右手定则 [2]], image("../figures/figC.6.png", width: 70%))
 

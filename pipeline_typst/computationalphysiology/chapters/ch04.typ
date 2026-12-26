@@ -162,9 +162,9 @@
 
 从每次仿真构建 15 导联 ECG，包含标准 12 导联 ECG 数据以及 3 个额外腹部导联：A41、A52 和 A63（图 4.2）。通过从每个导联中减去已知的母体贡献，构建理想 NI-fECG。然而，我们模型的实际原始信号中来自母体心脏的贡献远多于胎儿心脏，甚至掩盖了 ST 段和 T 波的显著变化。应用一种简单的线性方法抑制母体心脏信号，使得 NI-fECG 信号中的缺血变化能够被可视化，尽管该方法仍未能重现理想信号（图 4.3）。
 
-#figimg("4.2", [健康胎儿（心率 $130$ bpm）的 15 导联仿真心电图。注意，即使对腹部导联 A41、A52 和 A63，胎儿成分也受到母体心跳的强烈掩盖。箭头指示每次胎儿心跳的开始。], "figures/ch4_fig4_2.svg", width: 96%)
+#figimg("4.2", [健康胎儿（心率 $130$ bpm）的 15 导联仿真心电图。注意，即使对腹部导联 A41、A52 和 A63，胎儿成分也受到母体心跳的强烈掩盖。箭头指示每次胎儿心跳的开始。], "figures/ch4_fig4_2.png", width: 96%)
 
-#figimg("4.3", [健康、中度缺血和重度缺血胎儿心跳示例（$130$ bpm）。母体心跳分别通过理想方式（左）和简单线性抑制技术（右）去除。箭头指示每次胎儿心跳的开始。], "figures/ch4_fig4_3.svg", width: 96%)
+#figimg("4.3", [健康、中度缺血和重度缺血胎儿心跳示例（$130$ bpm）。母体心跳分别通过理想方式（左）和简单线性抑制技术（右）去除。箭头指示每次胎儿心跳的开始。], "figures/ch4_fig4_3.png", width: 96%)
 
 === 4.3.2　信号分析
 
@@ -174,8 +174,8 @@
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch4_fig4_4_left.svg", sub: [左：理想分离的 NI-fECG。]),
-    panel("figures/ch4_fig4_4_right.svg", sub: [右：含母体与胎儿活动的原始 NI-fECG。]),
+    panel("figures/ch4_fig4_4_left.png", sub: [左：理想分离的 NI-fECG。]),
+    panel("figures/ch4_fig4_4_right.png", sub: [右：含母体与胎儿活动的原始 NI-fECG。]),
   )
 })
 
@@ -189,8 +189,8 @@
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch4_fig4_5_left.svg", sub: [左：仅胎儿心脏活动的理想腹部 ECG（4 个聚类）。]),
-    panel("figures/ch4_fig4_5_right.svg", sub: [右：母体抑制后的原始腹部 ECG（3 个聚类）。]),
+    panel("figures/ch4_fig4_5_left.png", sub: [左：仅胎儿心脏活动的理想腹部 ECG（4 个聚类）。]),
+    panel("figures/ch4_fig4_5_right.png", sub: [右：母体抑制后的原始腹部 ECG（3 个聚类）。]),
   )
 })
 
@@ -198,8 +198,8 @@
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch4_fig4_6_left.svg", sub: [左：仅胎儿心脏活动。]),
-    panel("figures/ch4_fig4_6_right.svg", sub: [右：应用母体抑制方法后。]),
+    panel("figures/ch4_fig4_6_left.png", sub: [左：仅胎儿心脏活动。]),
+    panel("figures/ch4_fig4_6_right.png", sub: [右：应用母体抑制方法后。]),
   )
 })
 

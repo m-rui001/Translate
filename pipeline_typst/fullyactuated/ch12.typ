@@ -634,7 +634,7 @@ quad & + 10^(- 2) lr(|\( delta_2 - 2 delta_1 \) (1 + dot.double(x)^2) x^2|) ∥z
 quad lt.eq quad & rho \( dot.double(x) \, dot(z) \) ∥x^(\( 0 tilde.op 3 \))∥ + sigma \( x \, dot.double(x) \) ∥z^(\( 0 tilde.op 1 \))∥ \,\
 quad & 0 lt.eq delta_1 lt.eq 2 \, thin - 1 lt.eq delta_2 lt.eq 2 . $)
 
-#fig("figures/fig_12_1.svg", [图 12.1　例 12.1 的仿真结果])
+#fig("figures/fig_12_1.jpg", [图 12.1　例 12.1 的仿真结果])
 
 其中
 
@@ -727,7 +727,7 @@ f_2 (dot.op) &= - (0.2 + 0.1 tanh^2 x_2) dot(x)_2 \
 
 系统的仿真得以进行，结果示于图 12.2。
 
-#fig("figures/fig_12_2.svg", [图 12.2　例 12.2 的仿真结果])
+#fig("figures/fig_12_2.jpg", [图 12.2　例 12.2 的仿真结果])
 
 == 12.6 注记与参考文献
 

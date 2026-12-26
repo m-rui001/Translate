@@ -12,7 +12,7 @@
 #heading(level: 2)[13.1　引言]
 我们的目标是最大化光谱体积渲染与三刺激颜色空间渲染的相似度。体积由系数 σt = σs + σa ∈ \[0, ∞\] 参数化，其中 σt 为衰减（也称消光），σs 为散射，σa 为吸收系数。波长 λ 的光沿光线到达距离 ℓ 处的量称为透射率 T。不失一般性考虑均匀介质，其透射率由 Beer–Lambert 定律描述：$T(ℓ, λ) = e^(–ℓ · σ_t(λ))$。　(13.1)　显然，若不同波长的 σt 不同，由于透射率的非线性，色度会随距离变化。在 RGB 颜色空间渲染时，衰减系数是三元组 σt = (σr, σg, σb)。
 
-#fig([图 13-1], [(a) 黄光体积衰减 σt = (1, 10, ∞)；(b) 单色黄光源的光谱体积渲染。在 (a) 中红光吸收最少，导致随距离产生色偏。], image("../figures/ch13_fig01.svg", width: 13.38cm))
+#fig([图 13-1], [(a) 黄光体积衰减 σt = (1, 10, ∞)；(b) 单色黄光源的光谱体积渲染。在 (a) 中红光吸收最少，导致随距离产生色偏。], image("../figures/ch13_fig01.png", width: 13.38cm))
 例如图 13-1a 所示；图 13-1b 给出单色黄光源的光谱渲染示例：最左侧感知颜色与图 13-1a 相同，但向右没有色偏。此外我们希望解满足线性 m(σt) = m(σs) + m(σa)，其中 m(x) 为 RGB 到光谱颜色的映射；若不满足，虽仍可只转换其中两个值再推出第三个，但切换参数化时行为较难预测。渲染非均匀体积的另一个问题是数据量巨大：把三刺激值转换成光谱通常需要更多内存来表示；还可能存在程序化数据，需要即时计算转换。因此方案应能直接快速转换颜色，无须昂贵优化。
 
 #heading(level: 3)[13.1.1　已知方案]
@@ -52,7 +52,7 @@
 
 #fig([图 13-2], [RGB 给定体积系数时 RGB 渲染与光谱渲染的对比。使用盒状光谱的提议方法（下）比平滑光谱（上）更接近 RGB 参考。], image("../figures/ch13_fig03.png", width: 11.99cm))
 #fig([图 13-3], [sRGB 颜色空间中若干衰减系数的透射率……], image("../figures/ch13_fig04.png", width: 11.99cm))
-#align(center, image("../figures/ch13_eq05.svg", width: 11.26cm))
+#align(center, image("../figures/ch13_eq05.png", width: 11.26cm))
 #heading(level: 2)[参考文献]
 #refentry("[1]", [Fairman, H. S., Brill, M. H., and Hemmendinger, H. How the CIE 1931 color-matching functions were derived from Wright-Guild data. Color Research & Application, 22(1):11–23, 1997. DOI: 10.1002\/(SICI)1520-6378(199702)22:1\<11::AID-COL4\>3.0.CO;2-7.])
 #refentry("[2]", [Jakob, W. and Hanika, J. A low-dimensional function space for efficient spectral upsampling. Computer Graphics Forum, 38(2):147–155, 2019. DOI: 10.1111\/cgf.13626.])

@@ -186,32 +186,32 @@
 #let proc-tree(kind: "hello") = canvas(length: 1cm, {
   import draw: *
   // 源码框
-  rect((-5.9, 2.7), (-2.6, 4.95), fill: luma(250), stroke: 1.1pt + luma(25), radius: 0.03)
+  rect((-6.05, 3.0), (-2.25, 4.95), fill: luma(250), stroke: 1.1pt + luma(25), radius: 0.03)
   let lines = if kind == "hello" {
     ("int main() {", "  ...", "  printf(\"Hello world!\\n\");", "  ...", "}")
   } else {
     ("int main() {", "  ...", "  MPI_Comm_rank(comm,&rank);", "  printf(\"%d\\n\",rank);", "  ...", "}")
   }
   for (i, t) in lines.enumerate() {
-    content((-5.75, 4.7 - i * 0.36), flabel(t, size: 7.1pt))
+    content((-5.90, 4.7 - i * 0.36), anchor: "west", flabel(t, size: 7.1pt))
   }
-  content((-4.25, 5.15), flabel("同一份源代码", size: 7.2pt, fill: luma(85)))
+  content((-4.15, 5.15), flabel("同一份源代码", size: 7.2pt, fill: luma(85)))
   // 可执行文件
   rect((-0.6, 3.95), (1.0, 4.5), fill: white, stroke: 1pt + luma(25))
   content((0.2, 4.22), flabel("a.out", size: 8pt))
-  line((-2.6, 4.22), (-0.6, 4.22), stroke: (paint: luma(25), thickness: 1.2pt), mark: (end: "stealth", fill: luma(25), scale: 0.6))
-  // 分叉线
-  line((0.2, 3.95), (0.2, 3.35), stroke: 1.1pt + luma(25))
-  line((-4.45, 3.35), (4.85, 3.35), stroke: 1.1pt + luma(25))
+  line((-2.25, 4.22), (-0.6, 4.22), stroke: (paint: luma(25), thickness: 1.2pt), mark: (end: "stealth", fill: luma(25), scale: 0.6))
+  // 分叉线（置于源码框下方，避免穿过源码框）
+  line((0.2, 3.95), (0.2, 2.55), stroke: 1.1pt + luma(25))
+  line((-4.45, 2.55), (4.85, 2.55), stroke: 1.1pt + luma(25))
   let xs = (-4.45, -1.35, 1.75, 4.85)
   for (i, x) in xs.enumerate() {
-    line((x, 3.35), (x, 2.35), stroke: (paint: luma(25), thickness: 1.1pt), mark: (end: "stealth", fill: luma(25), scale: 0.55))
-    server(x - 0.55, 0.65, w: 1.1, h: 1.55, label: "进程 " + str(i), sub: "proc" + str(i))
+    line((x, 2.55), (x, 2.23), stroke: (paint: luma(25), thickness: 1.1pt), mark: (end: "stealth", fill: luma(25), scale: 0.55))
+    server(x - 0.55, 0.4, w: 1.1, h: 1.55, label: "进程 " + str(i), sub: "proc" + str(i))
     // 每个进程代码框
     rect((x - 0.95, -2.15), (x + 0.95, -0.35), fill: luma(250), stroke: 0.7pt + luma(35))
     let cl = if kind == "hello" { ("int main() {", " ...", " printf(\"Hello", "   world!\\n\");", "}") } else { ("int main() {", " ...", " MPI_Comm_rank", "  (comm,&rank);", " printf(\"%d\\n\",rank);") }
     for (j, t) in cl.enumerate() {
-      content((x - 0.82, -0.6 - j * 0.3), flabel(t, size: 6.1pt))
+      content((x - 0.82, -0.6 - j * 0.3), anchor: "west", flabel(t, size: 6.1pt))
     }
     if kind == "rank" {
       content((x, -2.45), flabel("输出：" + str(i), size: 7pt))

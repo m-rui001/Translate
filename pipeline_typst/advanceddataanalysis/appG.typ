@@ -22,7 +22,7 @@ x = matrix(c(exp(-0.2 * (-(1:300)/10)) * cos(-(1:300)/10), exp(-0.2 * (-(1:300)/
 plot(x)
 ```
 
-#fig("G.1", [被约束在一个光滑一维区域（即对数螺线）上的二维数据，在极坐标下为 $r$ =$e^(-0.2theta)$。], image("figures/fig_G_1.svg", width: 86%))
+#fig("G.1", [被约束在一个光滑一维区域（即对数螺线）上的二维数据，在极坐标下为 $r$ =$e^(-0.2theta)$。], image("figures/fig_G_1.png", width: 86%))
 
 1. 只处理不太非线性的结构。2. 以某种方式把非线性结构分解为线性子空间。3. 将最小化失真的特征值问题加以推广。
 
@@ -35,7 +35,7 @@ plot(x, xlab = expression(x[1]), ylab = expression(x[2]))
 points(approx.all, pch = 4)
 ```
 
-#fig("G.2", [螺旋形数据（圆圈）及其一维 PCA 近似（叉号）的重绘图。], image("figures/fig_G_2.svg", width: 86%))
+#fig("G.2", [螺旋形数据（圆圈）及其一维 PCA 近似（叉号）的重绘图。], image("figures/fig_G_2.png", width: 86%))
 
 我们可以对它们使用 PCA 之类的方法，只要我们记住所看到的只是一个近似，就不会错得太离谱。但从根本上说，这是很弱的。(2) 是希望我们能以某种方式从这个弱方法中构建出一个强方法；碰巧我们确实可以，它叫作局部线性嵌入（及其变体）。最后一个是扩散映射。
 
@@ -43,7 +43,7 @@ points(approx.all, pch = 4)
 plot(fit.all$x[, 1], ylab = "Score on first principal component")
 ```
 
-#fig("G.3", [螺旋数据点在其第一主成分上的投影。], image("figures/fig_G_3.svg", width: 86%))
+#fig("G.3", [螺旋数据点在其第一主成分上的投影。], image("figures/fig_G_3.png", width: 86%))
 
 == G.2 局部线性与流形
 
@@ -57,7 +57,7 @@ points(x[270:280, ])
 points(pca.approx, pch = 4)
 ```
 
-#fig("G.4", [螺旋数据（圆圈）的一部分，及其一维 PCA 近似（叉号）。], image("figures/fig_G_4.svg", width: 86%))
+#fig("G.4", [螺旋数据（圆圈）的一部分，及其一维 PCA 近似（叉号）。], image("figures/fig_G_4.png", width: 86%))
 
 直线，而是真实曲线与直线之间系统性的不匹配——一种无论我们从螺旋线上获得多少数据都不会消失的偏差。偏差的大小取决于我们使用的区域有多大，以及曲线切线方向在该区域内的变化程度——即平均#strong[曲率]。通过在曲率高时使用小区域、曲率低时使用大区域，我们可以保持任意所需的近似程度。
 
@@ -592,7 +592,7 @@ all.equal(lle(x, 1, 2), spiral.lle)
 plot(coords.from.weights(wts, 1), ylab = "Coordinate on manifold")
 ```
 
-#fig("G.5", [用局部线性嵌入为螺旋数据估计的流形上的坐标。注意它沿螺旋线单调递增，正如理应如此。], image("figures/fig_G_5.svg", width: 86%))
+#fig("G.5", [用局部线性嵌入为螺旋数据估计的流形上的坐标。注意它沿螺旋线单调递增，正如理应如此。], image("figures/fig_G_5.png", width: 86%))
 
 == G.5 延伸阅读
 
@@ -602,7 +602,7 @@ plot(coords.from.weights(wts, 1), ylab = "Coordinate on manifold")
 plot(x, col = rainbow(300, end = 5/6)[cut(spiral.lle, 300, labels = FALSE)])
 ```
 
-#fig("G.6", [原始螺旋数据，但颜色根据 LLE 找到的内在坐标沿光谱平滑推进。], image("figures/fig_G_6.svg", width: 86%))
+#fig("G.6", [原始螺旋数据，但颜色根据 LLE 找到的内在坐标沿光谱平滑推进。], image("figures/fig_G_6.png", width: 86%))
 
 == 习题
 

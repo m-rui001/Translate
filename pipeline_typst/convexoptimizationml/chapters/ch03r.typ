@@ -23,7 +23,7 @@
 #li([(c)], [构造一个公平分类器的优化，试图同时最小化预测准确率和上一步得到的近似 $I(Z; tilde(Y))$。用记号 $lambda$ 表示平衡预测准确率与公平约束的正则化因子。并画出尊重所构造优化的分类器-判别器架构。])
 
 #prob("11.3", "基于 MI 的公平分类器的 TensorFlow 实现")[考虑我们在 3.13 和 3.14 节学习的基于 MI 的公平分类器。本题要求你构建一个预测有先前犯罪记录个体再犯分数的简单公平分类器。见图 3.55。分类器（生成器）和判别器采用非常简单的单层神经网络，输出层使用逻辑激活。]
-#fig("3.55", [从 $x = (x_1, x_2)$ 预测再犯分数 $hat(y)$。这里 $x_1$ 表示先前犯罪记录数；$x_2$ 表示犯罪类型：轻罪或重罪；$z$ 是白人（$z = 0$）与黑人（$z = 1$）之间的种族类型。], image("../figures/fig-3.55.svg", width: 55%))
+#fig("3.55", [从 $x = (x_1, x_2)$ 预测再犯分数 $hat(y)$。这里 $x_1$ 表示先前犯罪记录数；$x_2$ 表示犯罪类型：轻罪或重罪；$z$ 是白人（$z = 0$）与黑人（$z = 1$）之间的种族类型。], image("../figures/fig-3.55.png", width: 55%))
 #li([(a)], [（不公平数据集合成）解释如下代码中不公平数据集如何生成：])
 #code("import numpy as np\nn_samples = 2000\np = 0.8\n# numbers of positive and negative examples\nn_Y1 = int(n_samples*0.5)\nn_Y0 = n_samples - n_Y1\n# generate positive samples\nY1 = np.ones(n_Y1)\nX1 = np.random.normal(loc=[1,1],scale=0.5, size=(n_Y1,2))\nZ1 = np.random.binomial(1,p,size=(n_Y1,))\n# generate negative samples\nY0 = np.zeros(n_Y0)\nX0 = np.random.normal(loc=[-1,-1],scale=0.5, size=(n_Y0,2))\nZ0 = np.random.binomial(1,1-p,size=(n_Y0,))\n# merge\nY = np.concatenate((Y1,Y0))\nX = np.concatenate((X1,X0))\nZ = np.concatenate((Z1,Z0))\nY = Y.astype(np.float32)\nX = X.astype(np.float32)\nZ = Z.astype(np.float32)\n# shuffle and split into train & test data\nshuffle = np.random.permutation(n_samples)\nX_train = X[shuffle][:int(n_samples*0.8)]\nY_train = Y[shuffle][:int(n_samples*0.8)]\nZ_train = Z[shuffle][:int(n_samples*0.8)]\nX_test = X[shuffle][int(n_samples*0.8):]\nY_test = X[shuffle][int(n_samples*0.8):]\nZ_test = X[shuffle][int(n_samples*0.8):]")
 #li([(b)], [（数据可视化）使用如下代码或其他方式，在 (a) 中生成的整个数据点中绘制随机抽取的数据点（比如 200 个随机点）。])

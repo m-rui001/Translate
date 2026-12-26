@@ -248,7 +248,7 @@ Sætra 等人（2023）将神经元活动建模为一种刺激：在输入区内
 
 我们按照“方法”一节所述对系统进行校准。图 1.2 展示了模型校准后、在没有刺激的情况下对基础模型 MC1 运行 30 s 仿真时系统的时空动力学。
 
-#figimg("1.2", [无刺激条件下模型配置 1（MC1）校准后的系统动力学。此仿真中水通透性设为零。左侧两列：校准后的空间动力学，在仿真结束时（$t = 30$ s）测量；右侧两列：在 $L = 1.50 dot 10^(-4)$ m 处测量的时间演化。], "figures/ch1_fig1_2.svg", width: 96%)
+#figimg("1.2", [无刺激条件下模型配置 1（MC1）校准后的系统动力学。此仿真中水通透性设为零。左侧两列：校准后的空间动力学，在仿真结束时（$t = 30$ s）测量；右侧两列：在 $L = 1.50 dot 10^(-4)$ m 处测量的时间演化。], "figures/ch1_fig1_2.png", width: 96%)
 
 当不施加刺激时，我们预期离子浓度在时间和空间上保持恒定，这正是我们在 MC1 中观察到的情况（图 1.2 C–D）。我们预期系统对其他物理量也会在空间和时间上表现出相同的行为，例如跨膜静水压差的变化（图 1.2 G）、膜电位（图 1.2 H）以及区室体积分数（图 1.2 E–F）。对于所有模型设置，预期结果都是相同的；不过这里仅展示 MC1 的结果，因为其他模型配置在校准后表现相同。
 
@@ -294,14 +294,14 @@ Sætra 等人（2023）将神经元活动建模为一种刺激：在输入区内
     columns: (1fr, 1fr),
     column-gutter: 10pt,
     row-gutter: 6pt,
-    panel("figures/ch1_fig1_3_a.svg", sub: [(a) ICS 中 $"Na"^+$ 浓度的变化。]),
-    panel("figures/ch1_fig1_3_b.svg", sub: [(b) ECS 中 $"Na"^+$ 浓度的变化。]),
-    panel("figures/ch1_fig1_3_c.svg", sub: [(c) ICS 中 $"K"^+$ 浓度的变化。]),
-    panel("figures/ch1_fig1_3_d.svg", sub: [(d) ECS 中 $"K"^+$ 浓度的变化。]),
-    panel("figures/ch1_fig1_3_e.svg", sub: [(e) ICS 中 $"Cl"^-$ 浓度的变化。]),
-    panel("figures/ch1_fig1_3_f.svg", sub: [(f) ECS 中 $"Cl"^-$ 浓度的变化。]),
-    panel("figures/ch1_fig1_3_g.svg", sub: [(g) ICS 中 $"HCO"_3^-$ 浓度的变化。]),
-    panel("figures/ch1_fig1_3_h.svg", sub: [(h) ECS 中 $"HCO"_3^-$ 浓度的变化。]),
+    panel("figures/ch1_fig1_3_a.png", sub: [(a) ICS 中 $"Na"^+$ 浓度的变化。]),
+    panel("figures/ch1_fig1_3_b.png", sub: [(b) ECS 中 $"Na"^+$ 浓度的变化。]),
+    panel("figures/ch1_fig1_3_c.png", sub: [(c) ICS 中 $"K"^+$ 浓度的变化。]),
+    panel("figures/ch1_fig1_3_d.png", sub: [(d) ECS 中 $"K"^+$ 浓度的变化。]),
+    panel("figures/ch1_fig1_3_e.png", sub: [(e) ICS 中 $"Cl"^-$ 浓度的变化。]),
+    panel("figures/ch1_fig1_3_f.png", sub: [(f) ECS 中 $"Cl"^-$ 浓度的变化。]),
+    panel("figures/ch1_fig1_3_g.png", sub: [(g) ICS 中 $"HCO"_3^-$ 浓度的变化。]),
+    panel("figures/ch1_fig1_3_h.png", sub: [(h) ECS 中 $"HCO"_3^-$ 浓度的变化。]),
   )
 })
 
@@ -312,14 +312,14 @@ Sætra 等人（2023）将神经元活动建模为一种刺激：在输入区内
     columns: (1fr, 1fr),
     column-gutter: 10pt,
     row-gutter: 6pt,
-    panel("figures/ch1_fig1_4_a.svg", sub: [(a) ICS 中 $"Na"^+$ 浓度的变化。]),
-    panel("figures/ch1_fig1_4_b.svg", sub: [(b) ECS 中 $"Na"^+$ 浓度的变化。]),
-    panel("figures/ch1_fig1_4_c.svg", sub: [(c) ICS 中 $"K"^+$ 浓度的变化。]),
-    panel("figures/ch1_fig1_4_d.svg", sub: [(d) ECS 中 $"K"^+$ 浓度的变化。]),
-    panel("figures/ch1_fig1_4_e.svg", sub: [(e) ICS 中 $"Cl"^-$ 浓度的变化。]),
-    panel("figures/ch1_fig1_4_f.svg", sub: [(f) ECS 中 $"Cl"^-$ 浓度的变化。]),
-    panel("figures/ch1_fig1_4_g.svg", sub: [(g) ICS 中 $"HCO"_3^-$ 浓度的变化。]),
-    panel("figures/ch1_fig1_4_h.svg", sub: [(h) ECS 中 $"HCO"_3^-$ 浓度的变化。]),
+    panel("figures/ch1_fig1_4_a.png", sub: [(a) ICS 中 $"Na"^+$ 浓度的变化。]),
+    panel("figures/ch1_fig1_4_b.png", sub: [(b) ECS 中 $"Na"^+$ 浓度的变化。]),
+    panel("figures/ch1_fig1_4_c.png", sub: [(c) ICS 中 $"K"^+$ 浓度的变化。]),
+    panel("figures/ch1_fig1_4_d.png", sub: [(d) ECS 中 $"K"^+$ 浓度的变化。]),
+    panel("figures/ch1_fig1_4_e.png", sub: [(e) ICS 中 $"Cl"^-$ 浓度的变化。]),
+    panel("figures/ch1_fig1_4_f.png", sub: [(f) ECS 中 $"Cl"^-$ 浓度的变化。]),
+    panel("figures/ch1_fig1_4_g.png", sub: [(g) ICS 中 $"HCO"_3^-$ 浓度的变化。]),
+    panel("figures/ch1_fig1_4_h.png", sub: [(h) ECS 中 $"HCO"_3^-$ 浓度的变化。]),
   )
 })
 
@@ -331,8 +331,8 @@ Sætra 等人（2023）将神经元活动建模为一种刺激：在输入区内
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch1_fig1_5_a.svg", sub: [(a) 有刺激时 ICS 体积分数变化的时间演化，在 $L = 1.50 dot 10^(-4)$ m 处测量。]),
-    panel("figures/ch1_fig1_5_b.svg", sub: [(b) 有刺激时 ECS 体积分数变化的时间演化，在 $L = 1.50 dot 10^(-4)$ m 处测量。]),
+    panel("figures/ch1_fig1_5_a.png", sub: [(a) 有刺激时 ICS 体积分数变化的时间演化，在 $L = 1.50 dot 10^(-4)$ m 处测量。]),
+    panel("figures/ch1_fig1_5_b.png", sub: [(b) 有刺激时 ECS 体积分数变化的时间演化，在 $L = 1.50 dot 10^(-4)$ m 处测量。]),
   )
 })
 
@@ -342,8 +342,8 @@ Sætra 等人（2023）将神经元活动建模为一种刺激：在输入区内
   grid(
     columns: (1fr, 1fr),
     column-gutter: 10pt,
-    panel("figures/ch1_fig1_6_a.svg", sub: [(a) ICS 中总容量加权流体速度的空间分布，在刺激结束时（$t = 20$ s）测量。]),
-    panel("figures/ch1_fig1_6_b.svg", sub: [(b) ECS 中总容量加权流体速度的空间分布，在刺激结束时（$t = 20$ s）测量。]),
+    panel("figures/ch1_fig1_6_a.png", sub: [(a) ICS 中总容量加权流体速度的空间分布，在刺激结束时（$t = 20$ s）测量。]),
+    panel("figures/ch1_fig1_6_b.png", sub: [(b) ECS 中总容量加权流体速度的空间分布，在刺激结束时（$t = 20$ s）测量。]),
   )
 })
 
@@ -363,7 +363,7 @@ Sætra 等人（2023）将神经元活动建模为一种刺激：在输入区内
 
 图 1.7 还给出了 MC1 与 MC3 的 ICS 流体速度的渗透分量与静水压力分量。比较最大速度最高的模型 MC3 与最大速度最低的模型 MC1 的 ICS 流体速度的渗透分量和静水压力分量，可以看出 MC3 中更高的总 ICS 速度源于渗透贡献与静水贡献之比。
 
-#figimg("1.7", [MC1 与 MC3 的细胞内流体速度中容量加权的渗透分量与静水压力分量的比较。], "figures/ch1_fig1_7.svg", width: 66%)
+#figimg("1.7", [MC1 与 MC3 的细胞内流体速度中容量加权的渗透分量与静水压力分量的比较。], "figures/ch1_fig1_7.png", width: 66%)
 
 == 1.4　讨论
 

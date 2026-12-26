@@ -861,7 +861,7 @@ l_3 (z^((0 tilde.op 2)) \, u \, t) & = (1 + 3 / 5 (hat(y)^(1 / 3) - 5 / 3 hat(y)
 
 值得注意的是，$u$ 可以通过 $hat(u)$ 的反函数求得，并且给出
 
-#fig("figures/fig_8_1.svg", [图 8.1　状态响应与控制信号])
+#fig("figures/fig_8_1.jpg", [图 8.1　状态响应与控制信号])
 
 #eq0($ u (z^(0 tilde.op 2)) = hat(m)^(1 / 3) + hat(m)^(- 1 / 3) (0.233 thin 33 sin (0.5 z_x) + 2.333 thin 3) \, $)
 
@@ -1068,7 +1068,7 @@ L_3 (z^((0 tilde.op 5)) \, zeta) & = (1 + zeta z^2) cosh (x_3) \, $)
 
 #eq0($ A_(0 tilde.op 5) = \[ 1.44 #h(0em) #h(0em) 9 #h(0em) #h(0em) 22.4 #h(0em) #h(0em) 28.55 #h(0em) #h(0em) 19.71 #h(0em) #h(0em) 7 \] . $)
 
-#fig("figures/fig_8_3.svg", [图 8.3　状态响应与控制信号])
+#fig("figures/fig_8_3.jpg", [图 8.3　状态响应与控制信号])
 
 选择原系统 (8.128) 的初始状态值为
 

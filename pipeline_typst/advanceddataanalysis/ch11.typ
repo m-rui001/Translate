@@ -63,7 +63,7 @@ plot.logistic.sim(x, beta.0 = -2.5, beta = c(-5, 5))
 plot.logistic.sim(x, beta.0 = -250, beta = c(-500, 500))
 ```
 
-#fig("11.1", [缩放逻辑回归参数的效果。各图中 $x_1$ 和 $x_2$ 的取值相同（两个坐标均为 $"Unif"(-1, 1)$ 分布），但 $+$/$-$ 标签是由不同逻辑回归随机生成的：左上图中 $beta_0 = 0.1$，$beta = (-0.2, 0.2)$；右上图中 $beta_0 = -0.5$，$beta = (-1, 1)$；左下图中 $beta_0 = -2.5$，$beta = (-5, 5)$；右下图中 $beta_0 = 2.5 × 10^2$，$beta = (-5 × 10^2, 5 × 10^2)$。注意，当各参数按恒定比例增大时，$Y$ 与 $x$ 之间的关系趋于确定性，且两类之间呈现线性边界。（我们保留了一组随机二元响应以备后用，命名为富有想象力的 `y.1`。）], image("figures/fig_11_1.svg", width: 86%))
+#fig("11.1", [缩放逻辑回归参数的效果。各图中 $x_1$ 和 $x_2$ 的取值相同（两个坐标均为 $"Unif"(-1, 1)$ 分布），但 $+$/$-$ 标签是由不同逻辑回归随机生成的：左上图中 $beta_0 = 0.1$，$beta = (-0.2, 0.2)$；右上图中 $beta_0 = -0.5$，$beta = (-1, 1)$；左下图中 $beta_0 = -2.5$，$beta = (-5, 5)$；右下图中 $beta_0 = 2.5 × 10^2$，$beta = (-5 × 10^2, 5 × 10^2)$。注意，当各参数按恒定比例增大时，$Y$ 与 $x$ 之间的关系趋于确定性，且两类之间呈现线性边界。（我们保留了一组随机二元响应以备后用，命名为富有想象力的 `y.1`。）], image("figures/fig_11_1.png", width: 86%))
 
 ```r
 sim.logistic <- function(x, beta.0, beta, bind = FALSE) {
@@ -359,7 +359,7 @@ delta.deviance.sim <- function(df, mdl) {
 plot(gam.1, residuals = TRUE, pages = 0)
 ```
 
-#fig("11.2", [对由逻辑回归模拟的数据拟合广义可加模型（GAM）时估计出的偏响应函数。注意纵轴是对数几率（logit）尺度。], image("figures/fig_11_2.svg", width: 86%))
+#fig("11.2", [对由逻辑回归模拟的数据拟合广义可加模型（GAM）时估计出的偏响应函数。注意纵轴是对数几率（logit）尺度。], image("figures/fig_11_2.png", width: 86%))
 
 ```r
    GLM.dev <- glm(y ~ x1 + x2, data = sim.df, family = "binomial")$deviance
@@ -387,7 +387,7 @@ hist(delta.dev, main = "", xlab = "Amount by which GAM fits better than logistic
 abline(v = delta.dev.observed, col = "grey", lwd = 4)
 ```
 
-#fig("11.3", [在由逻辑回归生成的数据上，GAM 与逻辑回归之间偏差之差的抽样分布。灰色竖线标出了观测到的偏差之差。], image("figures/fig_11_3.svg", width: 86%))
+#fig("11.3", [在由逻辑回归生成的数据上，GAM 与逻辑回归之间偏差之差的抽样分布。灰色竖线标出了观测到的偏差之差。], image("figures/fig_11_3.png", width: 86%))
 
 ```r
 snoqualmie <- scan("http://www.stat.washington.edu/peter/book.data/set1", skip = 1)
@@ -415,7 +415,7 @@ hist(snoqualmie, n = 50, probability = TRUE, xlab = "Precipitation (1/100 inch)"
 rug(snoqualmie, col = "grey")
 ```
 
-#fig("11.5", [Snoqualmie Falls 每日降水量的直方图], image("figures/fig_11_5.svg", width: 86%))
+#fig("11.5", [Snoqualmie Falls 每日降水量的直方图], image("figures/fig_11_5.png", width: 86%))
 
 ```r
 plot(tomorrow ~ today, data = snoq, xlab = "Precipitation today (1/100 inch)", ylab = "Precipitation
@@ -424,7 +424,7 @@ rug(snoq$today, side = 1, col = "grey")
 rug(snoq$tomorrow, side = 2, col = "grey")
 ```
 
-#fig("11.6", [散点图，展示相邻两天降水量之间的关系。注意，无降水的一天可以跟在降水量为任意数值的一天之后，但当起始日降水很少或没有降水时，无降水日似乎更为常见。], image("figures/fig_11_6.svg", width: 86%))
+#fig("11.6", [散点图，展示相邻两天降水量之间的关系。注意，无降水的一天可以跟在降水量为任意数值的一天之后，但当起始日降水很少或没有降水时，无降水日似乎更为常见。], image("figures/fig_11_6.png", width: 86%))
 
 这些事实表明，“无降水”是一类特殊事件，本身就值得预测（而不是仅仅把它当作降水量恰好为零的情形），因此我们将尝试用逻辑回归来做到这一点。具体而言，输入变量$X_i$将是第$i^(t h)$天的降水量，响应变量$Y_i$将是表示第$i + 1$天是否有任何降水的指示变量——也就是说，若$X_(i+1) >$ 0，则$Y_i$ = 1；而若$X_(i+1)$ = 0，则$Y_i$ = 0。根据图 11.6 以及常识，我们预计$X$的系数应为正。#footnote[这并不试图对明天是否会有降水以及降水量有多少进行建模。如果我们能把这一部分做对，就可以把那个单独做成一个模型。] 
 
@@ -478,7 +478,7 @@ pred.bands <- function(mdl, data, col = "black", mult = 1.96) {
 pred.bands(snoq.logistic, data.plot)
 ```
 
-#fig("11.7", [数据（圆点），以及逻辑回归模型的预测概率（实线）和近似的 95% 置信区间（虚线）。注意，先在 logit 尺度上计算预测的标准误，再进行变换，比直接在概率尺度上求标准误的做法更好。], image("figures/fig_11_7.svg", width: 86%))
+#fig("11.7", [数据（圆点），以及逻辑回归模型的预测概率（实线）和近似的 95% 置信区间（虚线）。注意，先在 logit 尺度上计算预测的标准误，再进行变换，比直接在概率尺度上求标准误的做法更好。], image("figures/fig_11_7.png", width: 86%))
 
 效果如何？我们可以先把它与对数据的一种简单非参数平滑做比较，得到初步印象。记住，当 $Y$ 为二元变量时，Pr ($Y$ = 1$""|X$ =$x""$ = $bb(E) [Y |X]$ =$x"",""$，因此我们可以用平滑样条来估计 $bb(E) [Y |X]$ =$x""$（图 11.8）。作为模型这并不太好——它忽略了响应变量是二元事件而我们试图估计的是一个概率这一事实，也忽略了 $Y$ 的方差因此依赖于其均值等等——但至少有启发意义。
 
@@ -531,7 +531,7 @@ snoq.spline <- smooth.spline(x = snoq$today, y = (snoq$tomorrow > 0))
 lines(snoq.spline, col = "red")
 ```
 
-#fig("11.8", [同图 11.7，另加一条平滑样条（红色）。], image("figures/fig_11_8.svg", width: 86%))
+#fig("11.8", [同图 11.7，另加一条平滑样条（红色）。], image("figures/fig_11_8.png", width: 86%))
 
 在我的计算机上运行一次大约需要 0$.6$ 秒。
 
@@ -639,7 +639,7 @@ snoq.gam <- gam((tomorrow > 0) ~ s(today), data = snoq, family = binomial)
 pred.bands(snoq.gam, data.plot, "blue")
 ```
 
-#fig("11.9", [同图 11.8，但增加了一条广义可加模型曲线（蓝线）及其置信限（蓝色虚线）。], image("figures/fig_11_9.svg", width: 86%))
+#fig("11.9", [同图 11.8，但增加了一条广义可加模型曲线（蓝线）及其置信限（蓝色虚线）。], image("figures/fig_11_9.png", width: 86%))
 
 ```r
 plot((tomorrow > 0) ~ today, data = snoq, xlab = "Precipitation today (1/100 inch)",
@@ -651,7 +651,7 @@ pred.bands(snoq2.logistic, data.plot)
 pred.bands(snoq2.gam, data.plot, "blue")
 ```
 
-#fig("11.10", [同图 11.9，但允许两个模型使用一个指示今天完全无雨的哑变量（$X$ = 0）。], image("figures/fig_11_10.svg", width: 86%))
+#fig("11.10", [同图 11.9，但允许两个模型使用一个指示今天完全无雨的哑变量（$X$ = 0）。], image("figures/fig_11_10.png", width: 86%))
 
 ```r
 plot(frequency ~ ave.prob, data = f.vs.p, xlim = c(0, 1), ylim = c(0, 1), xlab = "Predicted probabil
@@ -662,7 +662,7 @@ segments(x0 = f.vs.p$ave.prob, y0 = f.vs.p$ave.prob - 1.96 * f.vs.p$se, y1 = f.v
    1.96 * f.vs.p$se)
 ```
 
-#fig("11.11", [修改后的逻辑回归模型 `snoq2.logistic` 的校准图。各点表示每个预测概率水平上降水的实际频率。竖线是在给定预测概率和观测数的情况下，该频率的（近似）95% 抽样区间。], image("figures/fig_11_11.svg", width: 86%))
+#fig("11.11", [修改后的逻辑回归模型 `snoq2.logistic` 的校准图。各点表示每个预测概率水平上降水的实际频率。竖线是在给定预测概率和观测数的情况下，该频率的（近似）95% 抽样区间。], image("figures/fig_11_11.png", width: 86%))
 
 == 11.8 多于两类的逻辑回归
 

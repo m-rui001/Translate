@@ -37,7 +37,7 @@ face f, and texture coordinates uv; sNone denotes a miss.
 #heading(level: 2)[32.3　射线\/AABB 求交]
 32.3　光线\/AABB 求交
 
-#fig([图 32-2], [坐标系间的光线变换（蓝色与紫色箭头）。模型空间光线由 OBB 逆矩阵 $M_("OBB")^(-1)$ 映射到 AABB 空间，实际求交测试在那里进行。], image("../figures/ch32_fig02.svg", width: 11.98cm))
+#fig([图 32-2], [坐标系间的光线变换（蓝色与紫色箭头）。模型空间光线由 OBB 逆矩阵 $M_("OBB")^(-1)$ 映射到 AABB 空间，实际求交测试在那里进行。], image("../figures/ch32_fig02.png", width: 11.98cm))
 每三个平面共享 Pmin 或 Pmax，法线沿 ±X、±Y、±Z 轴，因此式 32.1 的点积只作用于法线的非零坐标轴。例如对 n = +X：(Pmin – O) · \[1,0,0\] \/ (d · \[1,0,0\]) = (Pmin.x – O.x) \/ d.x。　(32.2)　于是六个平面的交可向量化为 tmin = (Pmin – O)\/d，tmax = (Pmax – O)\/d。　(32.3)　SIMD 硬件适合加速用于光线\/AABB 求交的平板算法 \[1, 9\]。给定 tmin 与 tmax，相对每对平行平面的 t 被排序为两组：一组 sc 含离光线更近的平面，另一组 sf 含更远的平面，最后检查 sc 与 sf 是否重叠。当最近与最远 t 集合不重叠（即 t0 \< t1）时有交点。算法概括为：sc = min(tmin, tmax)，sf = max(tmin, tmax)，　(32.4)　t0 = max(max(sc.x, sc.y), sc.z)，t1 = min(min(sf.x, sf.y), sf.z)，
 
 #block(above: 0.6em, below: 0.25em)[#set par(first-line-indent: 0pt, justify: false)
@@ -78,7 +78,7 @@ face f, and texture coordinates uv; sNone denotes a miss.
 
 用 $M_("OBB")^(-1)$ 把射线变换到 AABB 空间；把标准 AABB 空间定义为单位立方体……
 
-#align(center, image("../figures/ch32_eq03.svg", width: 9.19cm))
+#align(center, image("../figures/ch32_eq03.png", width: 9.19cm))
 该方法按特征向量基旋转顶点，再在该参考系中计算顶点 AABB。可确信由此得到紧致贴合的 OBB，但未必是最小盒配置 \[2\]。作为统计方法，PCA 依赖几何体的空间模式确定 OBB 轴：特征向量基跟随顶点密度。若网格中有相当比例顶点近似对齐，创建 OBB 时旋转部分会以该对角线为基，可通过忽略凸包外顶点来缓解。矩阵 $M_("OBB")$ 编码单位 AABB 到网格局部 OBB 的变换，故 $M_("OBB")^(-1)$ 把模型空间光线变换到单位 AABB 空间（图 32-2）。该矩阵还可编码进一步变换：给定模型实例矩阵 $M_("inst")$，可用 $M_("AABB") = M_("OBB")^(-1) M_("inst")^(-1)$ 把世界空间光线变换到单位 AABB 空间：$O ′′ = M_("AABB") O$，$d ′′ = M_("AABB") d$。　(32.7)　最后把新光线 P′′(t) = O′′ + t d′′ 代入光线\/AABB 算法：intersectRayAABB(O′′, d′′, \[–0.5, –0.5, –0.5\], \[0.5, 0.5, 0.5\])。　(32.8)
 
 网格中近似对齐顶点的部分,创建 OBB 时旋转部分……
@@ -117,7 +117,7 @@ face f, and texture coordinates uv; sNone denotes a miss.
 我们提出一种基于光线变换的便捷光线\/OBB 求交方法。它构建在光线追踪硬件已有的光线\/AABB 算法上，只增加两次矩阵\/向量乘法成本，很适合基于实例的交互式图形管线：鲁棒快速，并有进一步优化 BVH 的潜力（图 32-3）。Wald 等人 \[8\] 用非常类似的方法给出了 GPU 加速 OBB 遍历的创造性实现。然而……
 
 #fig([图 32-3], [不同模型用 AABB（左）与 OBB（右）时光线 BVH 遍历成本热图。渐变色表示光线投射过程中光线与包围体之间的求交查询次数，直到光线击中树底部的几何体。], image("../figures/ch32_fig04.png", width: 11.98cm))
-#fig([图 32-4], [我们的实现支持剪切、非均匀缩放与镜像。], image("../figures/ch32_fig05.svg", width: 12.47cm))
+#fig([图 32-4], [我们的实现支持剪切、非均匀缩放与镜像。], image("../figures/ch32_fig05.png", width: 12.47cm))
 #note([两类 BVH 的表面积启发(SAH)比可用于论证较小 SAH 的 BVH 遍历成本更低。])
 ……Majercik 等人 \[4\] 给出了类似方法的当前最先进实现。两种方法都为未来硬件 OBB BVH 构建器迈进一步。此外，该方法不妨碍下一代图形技术对矩阵的创造性使用：它支持剪切、镜像、非均匀缩放等广泛变换，以及利用齐次坐标缩放（图 32-4）。我们在 Shadertoy \[5\] 提供了基于式 32.6 方法从网格构建 OBB 的实现代码，也提供光线\/AABB 求交（清单 32-2）、光线\/OBB 求交（清单 32-3）及求交数据结构实现。
 

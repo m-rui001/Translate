@@ -25,7 +25,7 @@ $ [l_1, h_1] ⊑ [l_2, h_2] <==> l_2 <= l_1 and h_1 <= h_2 $
 
 这个格如下所示：
 
-#fig(image("figures/ch6_interval_lattice.svg", width: 66%), caption: [区间抽象域的格结构。])
+#fig(image("figures/ch6_interval_lattice.png", width: 66%), caption: [区间抽象域的格结构。])
 
 这个格不具有限高度，因为它包含例如下面的无限链：
 

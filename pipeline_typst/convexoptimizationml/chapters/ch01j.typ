@@ -65,8 +65,8 @@ lambda_ = np.logspace(-2,3,51)")
 
 #prob("3.7", "正则化 CT 的实现")[我们实现题 3.6 中建立的正则化 CT。假设从不同角度向感兴趣的二维图像投影许多 X 射线束，如图 1.29 所示。]
 #pit([], [令 $m$ 为投影的 X 射线束数量。我们用 $n_1$ 个水平网格和 $n_2$ 个垂直网格离散化二维图像，使网格总数 $n$ 为 $n_1 n_2$。应用该方法得到测量矩阵 $A in RR^(m times n)$ 和测量向量 $b in RR^m$。这些数据由以下文件给出：（i）“CT_data1.csv”（对应图像 1）；（ii）“CT_data2.csv”（对应图像 2）。它们位于：\ #link("http://csuh.kaist.ac.kr/convex_book/PS3/CT_data1.csv")[http://csuh.kaist.ac.kr/convex_book/PS3/CT_data1.csv] 和 \ #link("http://csuh.kaist.ac.kr/convex_book/PS3/CT_data2.csv")[http://csuh.kaist.ac.kr/convex_book/PS3/CT_data2.csv]。])
-#fig("1.28", [二维物体离散矩阵的向量化。], image("../figures/fig-1.28.svg", width: 62%))
-#fig("1.29", [从不同角度向感兴趣的二维图像投影多束 X 射线。], image("../figures/fig-1.29.svg", width: 64%))
+#fig("1.28", [二维物体离散矩阵的向量化。], image("../figures/fig-1.28.png", width: 62%))
+#fig("1.29", [从不同角度向感兴趣的二维图像投影多束 X 射线。], image("../figures/fig-1.29.png", width: 64%))
 #pit([(a)], [$m$、$n_1$、$n_2$ 和 $n$ 分别是多少？])
 #pit([(b)], [对图像 1，考虑题 3.3 中建立的正则化最小二乘问题。对正则化因子 $lambda in \{0, 1, 100\}$，求解问题以估计密度向量 $d$，并将其可视化。可视化时可以使用如下 Python 脚本：])
 #code("import numpy as np

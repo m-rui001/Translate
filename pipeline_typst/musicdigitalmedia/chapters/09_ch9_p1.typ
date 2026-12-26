@@ -34,7 +34,7 @@ IC 揭示超链接模式中明显社会中介第二方面关乎这些超链接�
 
 中介方面：除刺激话语中介，微声音互联网资源产生一系列社会中介
 
-#figimg("9.1", [原始 .microsound 链接页截图（1999）。图像由 Eloy Anzola、John Saylor、Paulo Moaut、Kim Cascone 与 .microsound 社群惠允。鸣谢：Christopher Haworth。], "figures/ch9_fig1.svg", width: 88%)
+#figimg("9.1", [原始 .microsound 链接页截图（1999）。图像由 Eloy Anzola、John Saylor、Paulo Moaut、Kim Cascone 与 .microsound 社群惠允。鸣谢：Christopher Haworth。], "figures/ch9_fig1.png", width: 88%)
 
 穿越博恩第一、第二与第四平面。MP3 项目页支持分布式创造实践——音乐实践（第一平面）微观社会性的在线时间迁移版。.microsound 邮件列表集合（第二平面）音乐想象社群，音乐人批评家粉丝共享体裁热情同时协商身份条款。但邮件列表也构成初生第四平面组织形式，由版主卡斯科内、约翰·塞勒、保罗·穆阿特监督，协调那些被视为体裁核心实践哲学作品声音。在这一蓬勃在线环境并通过这些话语社会中介，微声音成为体裁，同时被批评文献体（Cascone 2000; Demers 2010; Hofer 2014）、源自计算机物质性的一组乐器风格规律、聚焦声音作为“材料”的形式主义美学进一步定义（Hofer 2014）。
 
@@ -46,4 +46,4 @@ IC 地图（图 9.2）起始链接来自原始 1999 .microsound 签名艺术家�
 
 同样重要 IC 地图显示微声音与相邻媒介艺术——视听艺术、新媒介艺术、画廊声音艺术——联系增长，指向微声音艺术家蓬勃跨媒介实践。若微声音与晚期现代主义艺术审美概念亲属关系已被注意（Demers 2010, 79; Hofer 2014, 300），IC 地图出现东京现代美术馆与（现关闭）弗吉尼亚 Artisphere 表明自体裁涌现这些连接更具体。受全球声音艺术知名度提升及池田 Fennesz 等艺术家日益名声帮助，这些链接证明微声音成功侵入全球艺术世界。
 
-#figimg("9.2", [微声音的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig2.svg", width: 90%)
+#figimg("9.2", [微声音的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig2.png", width: 90%)

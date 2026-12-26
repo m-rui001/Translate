@@ -32,7 +32,7 @@ while (input) {
 
 它的 CFG 如下，其中圆点表示具有关联约束变量的程序点。
 
-#fig(image("figures/ch12_cfg.svg", width: 24%), caption: [示例程序的控制流图及程序点。])
+#fig(image("figures/ch12_cfg.png", width: 24%), caption: [示例程序的控制流图及程序点。])
 
 我们感兴趣的解把约束变量 $⟦x = 0⟧_c$ 映射到 $x$ 为零的单个状态，把 $⟦x = x + 2⟧_c$ 映射到 $x$ 为正偶数的所有状态集合，其他程序点类似。
 
@@ -403,7 +403,7 @@ $ alpha(⟦P⟧_c) ⊑ ⟦P⟧ $
 
 换言之，可靠性意味着分析结果过近似程序语义的抽象。对于符号分析，该性质可以如下图示：
 
-#fig(image("figures/ch12_soundness1.svg", width: 60%), caption: [可靠性：分析结果过近似程序语义的示意。])
+#fig(image("figures/ch12_soundness1.png", width: 60%), caption: [可靠性：分析结果过近似程序语义的示意。])
 
 对于第 12.1 节考虑的简单 TIP 示例程序，可靠性性质确实满足（这里仅展示紧接 `c = a - b` 语句之后程序点的信息）：
 
@@ -416,7 +416,7 @@ $ ⟦P⟧_c ⊑ gamma(⟦P⟧) $
 
 对于符号分析，它使用具体化函数 $gamma_c : "State"^n -> cal(P)("ConcreteState")^n$，该性质可以如下图示：
 
-#fig(image("figures/ch12_soundness2.svg", width: 60%), caption: [可靠性：分析结果的具体化过近似程序语义的示意。])
+#fig(image("figures/ch12_soundness2.png", width: 60%), caption: [可靠性：分析结果的具体化过近似程序语义的示意。])
 
 #ex(12.30)[证明如果 $alpha$ 和 $gamma$ 构成伽罗瓦连接，则上面陈述的两种可靠性定义是等价的。（提示：见练习 12.17。）]
 
@@ -506,7 +506,7 @@ $ alpha' compose "cg" ⊑ "ag" compose alpha $
 
 作为符号分析的例子，$"eval"$ 是 $"ceval"$ 的可靠抽象意味着 $alpha_a compose "ceval" ⊑ "eval" compose alpha_b$（对固定表达式），可以如下图示：
 
-#fig(image("figures/ch12_eval_sound.svg", width: 62%), caption: [表达式求值可靠性关系的示意。])
+#fig(image("figures/ch12_eval_sound.png", width: 62%), caption: [表达式求值可靠性关系的示意。])
 
 直观上，当从具体状态集合出发，如果我们先抽象状态再用 $"eval"$ 抽象地求值，得到的抽象值过近似先具体地用 $"ceval"$ 求值再抽象值所得的结果。
 
@@ -548,7 +548,7 @@ $ "af" = alpha compose "cf" compose gamma $
 
 则称 $"af"$ 是 $"cf"$ 的*最优* #footnote[在抽象解释文献中，有时用术语“best”代替“optimal”。] 抽象（也可写作：对所有 $b in L_2$，$"af"(b) = alpha("cf"(gamma(b)))$）。使用符号分析例子中的格和抽象/具体化函数，该性质可以如下图示。
 
-#fig(image("figures/ch12_optimal.svg", width: 62%), caption: [最优抽象 af = α∘cf∘γ 的示意。])
+#fig(image("figures/ch12_optimal.png", width: 62%), caption: [最优抽象 af = α∘cf∘γ 的示意。])
 
 （与第 189 页可靠性的图示比较。）要看出 $alpha compose "cf" compose gamma$ 确实是 $"cf"$ 的最精确的、作为可靠抽象的单调函数，假定 $g : L_2 -> L_2$ 是 $"cf"$ 的某个可靠抽象单调函数，即对所有 $a in L_1$ 有 $alpha("cf"(a)) ⊑ g(alpha(a))$。则对所有 $a' in L_2$，$alpha("cf"(gamma(a'))) ⊑ g(alpha(gamma(a'))) ⊑ g(a')$。最后一个不等式成立是因为 $alpha compose gamma$ 是缩减的且 $g$ 单调。因此 $alpha compose "cf" compose gamma ⊑ g$，意味着 $alpha compose "cf" compose gamma$ 是最精确的此类函数。
 

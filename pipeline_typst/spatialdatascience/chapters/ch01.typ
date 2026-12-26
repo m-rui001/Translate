@@ -73,7 +73,7 @@
 
 #codeblock("plot(st_rasterize(nc[\"BIR74\"], dx = 0.1), col = sf.colors(), breaks = \"equal\")", size: 7.3pt)
 
-#figr("1.5", [将 1974—1978 年各县出生计数栅格化后得到的地图（与图 1.1 对应）], "figures/fig_1_5.svg", width: 83%)
+#figr("1.5", [将 1974—1978 年各县出生计数栅格化后得到的地图（与图 1.1 对应）], "figures/fig_1_5.png", width: 83%)
 
 矢量到栅格的转换可以像图 1.5 所示那样简单地栅格化多边形。其他更一般的、可能涉及统计建模的矢量到栅格转换包括：
 
@@ -85,7 +85,7 @@
 
 #codeblock("x <- 1:5\ny <- 1:4\nd <- st_dimensions(x = x, y = y, .raster = c(\"x\", \"y\"))\nm <- matrix(runif(20),5,4)\nr1 <- st_as_stars(r = m, dimensions = d)\n\nr <- attr(d, \"raster\")\nr$affine <- c(0.2, -0.2)\nattr(d, \"raster\") = r\nr2 <- st_as_stars(r = m, dimensions = d)\n\nr <- attr(d, \"raster\")\nr$affine <- c(0.1, -0.3)\nattr(d, \"raster\") = r\nr3 = st_as_stars(r = m, dimensions = d)\n\nx <- c(1, 2, 3.5, 5, 6)\ny <- c(1, 1.5, 3, 3.5)\nd <- st_dimensions(x = x, y = y, .raster = c(\"x\", \"y\"))\nr4 <- st_as_stars(r = m, dimensions = d)\n\ngrd <- st_make_grid(cellsize = c(10,10), offset = c(-130,10), n = c(8,5), crs = st_crs('OGC:CRS84'))\nr5 <- st_transform(grd, \"+proj=laea +lon_0=-70 +lat_0=35\")\n\npar(mfrow = c(2,3), mar = c(0.1, 1, 1.1, 1))\nr1 <- st_make_grid(cellsize = c(1,1), n = c(5,4), offset = c(0,0))\nplot(r1, main = \"regular\")\nplot(st_geometry(st_as_sf(r2)), main = \"rotated\")\nplot(st_geometry(st_as_sf(r3)), main = \"sheared\")\nplot(st_geometry(st_as_sf(r4, as_points = FALSE)), main = \"rectilinear\")\nplot(st_geometry((r5)), main = \"curvilinear\")", size: 7.0pt)
 
-#figr("1.6", [各种栅格几何类型], "figures/fig_1_6.svg", width: 83%)
+#figr("1.6", [各种栅格几何类型], "figures/fig_1_6.png", width: 83%)
 
 像图 1.6 所示的规则栅格具有恒定的（不一定为正方形的）像元尺寸，其坐标轴与 $x$ 轴和 $y$ 轴（东向和北向）对齐。其他栅格类型包括：坐标轴不再与 $x$ 和 $y$ 对齐（#emph[旋转]），坐标轴不再垂直（#emph[剪切]），或者像元尺寸沿某一维度变化（#emph[直线型/非均匀]）。最后，#emph[曲线型]栅格的像元尺寸和/或方向属性不再与其他栅格维度独立。
 
@@ -113,7 +113,7 @@
 
 尽管本书主要使用 R 及其扩展包来做空间数据科学，但其中许多包使用了并非专为 R 开发的软件库。例如，R 包 #strong[sf] 对其他 R 包和系统库的依赖关系如图 1.7 所示。
 
-#figr("1.7", [#strong[sf] 及其依赖关系；实线箭头表示强依赖，虚线箭头表示弱依赖], "figures/fig_1_7.svg", width: 83%)
+#figr("1.7", [#strong[sf] 及其依赖关系；实线箭头表示强依赖，虚线箭头表示弱依赖], "figures/fig_1_7.png", width: 83%)
 
 所使用的 C 或 C++ 库（GDAL、GEOS、PROJ、liblwgeom、s2geometry、NetCDF、udunits2）都由庞大的（空间）数据科学社区开发、维护和使用，而这些社区大多不同于 R 社区。通过使用这些库，R 用户与这些其他社区共享了对所从事工作的理解。由于 R、Python 和 Julia 为这些软件提供了交互式接口，许多用户比基于这些库的其他软件用户更接近这些库。本书第一部分描述这些库中实现的许多概念，这对一般的空间数据科学都很有意义。
 

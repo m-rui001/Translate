@@ -210,7 +210,9 @@
 })
 
 #let cetz-fig(id) = {
-  if id == "2.4" { fig-2-4() }
+  let orig = ("2.4", "2.5", "3.1", "3.6", "6.4")
+  if id in orig { "figures/fig_" + id.replace(".", "_") + ".png" }
+  else if id == "2.4" { fig-2-4() }
   else if id == "2.5" { fig-2-5() }
   else if id == "3.1" { fig-3-1() }
   else if id == "3.6" { fig-3-6() }

@@ -676,9 +676,9 @@ eta & = (dot(z)_2 - z_2^2) (e^(2 z_2) + dot(z)_2 upright(e)^(z_2)) . $)
 
 #eqn("3.76", $ u = - L^(- 1) (z_2) (A_(0 tilde.op 1) z_(1 tilde.op 2)^(\( 0 tilde.op 1 \)) + h (z_(1 tilde.op 2)^(\( 0 tilde.op 1 \))) - v) \, $)
 
-#fig("figures/fig_3_2.svg", [图 3.2　例 1：状态响应和控制信号，解耦设计])
+#fig("figures/fig_3_2.jpg", [图 3.2　例 1：状态响应和控制信号，解耦设计])
 
-#fig("figures/fig_3_3.svg", [图 3.3　例 1：原始状态响应，解耦设计])
+#fig("figures/fig_3_3.jpg", [图 3.3　例 1：原始状态响应，解耦设计])
 
 这导致以下闭环系统：
 
@@ -724,9 +724,9 @@ eta & = (dot(z)_2 - z_2^2) (e^(2 z_2) + dot(z)_2 upright(e)^(z_2)) . $)
 
 #eq0( $ cases(dot(x)_3 = x_3^2, dot(x)_4 = - x_4 .) $)
 
-#fig("figures/fig_3_4.svg", [图 3.4　例 1：状态响应与控制信号，耦合设计])
+#fig("figures/fig_3_4.jpg", [图 3.4　例 1：状态响应与控制信号，耦合设计])
 
-#fig("figures/fig_3_5.svg", [图 3.5　例 1：原始状态响应，耦合设计])
+#fig("figures/fig_3_5.jpg", [图 3.5　例 1：原始状态响应，耦合设计])
 
 因此，非交互控制方法失效。即使采用修改后的设计，仍存在稳定零动态。而在我们上述设计中，实现了系统的全局指数镇定。此外，得到一个线性时不变闭环系统，其四个极点均可任意配置。
 
@@ -833,9 +833,9 @@ eta & = (dot(z)_2 - z_2^2) (e^(2 z_2) + dot(z)_2 upright(e)^(z_2)) . $)
 
 #eqn("3.93", $ y_1 (0) = y_2 (0) = 0.1 \, thin thin dot(y)_1 (0) = dot(y)_2 (0) = 0.2 \, thin thin dot.double(y)_2 (0) = 0.3 \, $)
 
-#fig("figures/fig_3_6.svg", [图 3.6　例 2：状态响应，解耦设计])
+#fig("figures/fig_3_6.jpg", [图 3.6　例 2：状态响应，解耦设计])
 
-#fig("figures/fig_3_7.svg", [图 3.7　例 2：原始状态响应，解耦设计])
+#fig("figures/fig_3_7.jpg", [图 3.7　例 2：原始状态响应，解耦设计])
 
 相应的仿真结果如图 3.6、3.7 和 3.8 所示。
 
@@ -851,7 +851,7 @@ eta & = (dot(z)_2 - z_2^2) (e^(2 z_2) + dot(z)_2 upright(e)^(z_2)) . $)
 
 #eq0($ y_k^((mu_k)) |_(k = 1 tilde.op 2) = A_E y_k^((0 tilde.op mu_k - 1)) |_(k = 1 tilde.op 2) \, $)
 
-#fig("figures/fig_3_8.svg", [图 3.8　例 2：控制信号，解耦设计])
+#fig("figures/fig_3_8.jpg", [图 3.8　例 2：控制信号，解耦设计])
 
 其可改写为如下状态空间形式：
 
@@ -872,11 +872,11 @@ B_(c E) & = upright("diag") (mat(delim: "[", 0; 1) \, mat(delim: "[", 0; 0; 1)) 
 
 当闭环系统的初始值，即 $y_1^((0 tilde.op 1)) (0)$ 和 $y_2^((0 tilde.op 2)) (0)$ 取为与 (3.93) 中相同，对系统进行仿真，结果如图 3.9、3.10 和 3.11 所示。
 
-#fig("figures/fig_3_9.svg", [图 3.9　例 2：状态响应，耦合设计])
+#fig("figures/fig_3_9.jpg", [图 3.9　例 2：状态响应，耦合设计])
 
-#fig("figures/fig_3_10.svg", [图 3.10　例 2：原始状态响应，耦合设计])
+#fig("figures/fig_3_10.jpg", [图 3.10　例 2：原始状态响应，耦合设计])
 
-#fig("figures/fig_3_11.svg", [图 3.11　例 2：控制信号，耦合设计])
+#fig("figures/fig_3_11.jpg", [图 3.11　例 2：控制信号，耦合设计])
 
 == 3.6 注记与参考文献
 

@@ -18,7 +18,7 @@ $V approx 3 thin "kV/mm"$
 
 图 M.1 表明，海平面空气击穿电压约为 5 kV/mm，5000 m 高度约为 3 kV/mm。为避免意外电压击穿，通常假设空气击穿电压为 3 kV/mm。
 
-#fig("M.1", [帕邢原始曲线显示空气击穿电压与压力的关系 [1]], image("../figures/figM.1.svg", width: 64%))
+#fig("M.1", [帕邢原始曲线显示空气击穿电压与压力的关系 [1]], image("../figures/figM.1.png", width: 64%))
 
 #h2[M.2　方波谐波幅度]
 
@@ -35,7 +35,7 @@ $V approx 3 thin "kV/mm"$
 
 $n = "奇次谐波"$（1、3、5……），对于理想方波信号，偶次谐波幅度为 0 V。
 
-#fig("M.2", [理想方波及其前七次谐波], image("../figures/figM.2.svg", width: 56%))
+#fig("M.2", [理想方波及其前七次谐波], image("../figures/figM.2.png", width: 56%))
 
 #h2[M.3　达到期望电场强度的天线输入功率]
 
@@ -87,7 +87,7 @@ $R_"in" > 1 thin "G"Omega$，$C_"in" approx 5 thin "pF"$
 
 集成 CMOS 电路的输入电容 $C_"in"$ [F] 常与驱动器输出附近的外部输出电阻 $R_"ext"$ [Ω] 组合使用，以控制数字信号的上升和下降时间（见图 M.3）。
 
-#fig("M.3", [$R_"out"$ [Ω] 用于控制电压瞬态], image("../figures/figM.3.svg", width: 56%))
+#fig("M.3", [$R_"out"$ [Ω] 用于控制电压瞬态], image("../figures/figM.3.png", width: 56%))
 
 #h2[M.10　小环路中差模电流产生的电场]
 

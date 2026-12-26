@@ -188,7 +188,7 @@ AMP 可通过多种方式诱导微生物细胞损伤，包括损伤膜、破坏 
 
 凝集素激活途径与经典途径相似，但它由甘露糖结合凝集素（一种急性期蛋白）与微生物表面碳水化合物的结合触发。与其他急性期蛋白一样，凝集素由肝细胞产生，通常在感染期间响应身体接收到的炎症信号而上调（图 1.7）。
 
-#figimg("1.7", [图示三条补体激活途径的不同触发因素，但三者最终都导致补体蛋白 C3 的激活，产生 C3a 和 C3b。后者与靶细胞表面结合，然后与其他补体蛋白协同将 C5 裂解为 C5a 和 C5b。C5b 也与细胞表面结合，然后招募 C6 至 C9；这些分子形成称为膜攻击复合物（MAC）的环状结构，穿透入侵病原体的细胞膜，使其膨胀破裂], "figures/1.7.svg", width: 16.2cm)
+#figimg("1.7", [图示三条补体激活途径的不同触发因素，但三者最终都导致补体蛋白 C3 的激活，产生 C3a 和 C3b。后者与靶细胞表面结合，然后与其他补体蛋白协同将 C5 裂解为 C5a 和 C5b。C5b 也与细胞表面结合，然后招募 C6 至 C9；这些分子形成称为膜攻击复合物（MAC）的环状结构，穿透入侵病原体的细胞膜，使其膨胀破裂], "figures/1.7.jpg", width: 16.2cm)
 
 尽管每条补体激活途径的启动方式不同，但它们都提供相同的保护性结果：调理作用、炎症、趋化和细胞溶解。调理作用一词指化学物质（称为调理素）包被病原体，使吞噬细胞更容易识别、吞噬并破坏它。来自补体级联反应的调理素包括 C1q、C3b 和 C4b。其他重要的调理素包括甘露糖结合蛋白和抗体。补体片段 C3a 和 C5a 是已充分表征的过敏毒素，具有强效促炎功能。过敏毒素激活肥大细胞，引起脱颗粒并释放炎症化学信号，包括引起血管扩张和血管通透性增加的介质。C5a 也是中性粒细胞和其他白细胞最强的趋化因子之一，这些细胞防御将在下一节讨论。
 
@@ -210,7 +210,7 @@ AMP 可通过多种方式诱导微生物细胞损伤，包括损伤膜、破坏 
   table.cell(fill: c-soft, [#tcell([自泌], size: 8.4pt, head: true)]), table.cell(fill: c-soft, [#tcell([旁泌], size: 8.4pt, head: true)]), table.cell(fill: c-soft, [#tcell([内分泌], size: 8.4pt, head: true)]),
   ),
   table.cell([#tcell([同一细胞分泌并接收细胞因子信号。], size: 8.4pt, head: false)]), table.cell([#tcell([细胞因子信号分泌至邻近细胞。], size: 8.4pt, head: false)]), table.cell([#tcell([细胞因子信号分泌至循环系统；行进至远处细胞。], size: 8.4pt, head: false)]),
-  table.cell([#tcell([#box(image("../figures/table-1.5-part-1-198x300.svg", height: 1.72cm))], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.5-part-2-259x300.svg", height: 1.72cm))], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.5-part-3-274x300.svg", height: 1.72cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([#box(image("../figures/table-1.5-part-1-198x300.jpeg", height: 1.72cm))], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.5-part-2-259x300.jpeg", height: 1.72cm))], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.5-part-3-274x300.jpeg", height: 1.72cm))], size: 8.4pt, head: false)]),
 ))
 
 三类重要的细胞因子是白细胞介素、趋化因子和干扰素。白细胞介素最初被认为仅由白细胞产生并仅刺激白细胞，其名称即由此而来。尽管白细胞介素参与调节免疫系统的几乎每一项功能，但它们在体内的作用并不限于免疫。白细胞介素也由与免疫防御无关的多种细胞产生并刺激这些细胞。
@@ -219,7 +219,7 @@ AMP 可通过多种方式诱导微生物细胞损伤，包括损伤膜、破坏 
 
 干扰素是一组多样的免疫信号分子，在防御病毒方面尤为重要。I 型干扰素（干扰素-α 和干扰素-β）由受病毒感染的细胞产生并释放。这些干扰素刺激邻近细胞停止产生 mRNA、破坏已产生的 RNA 并减少蛋白质合成。这些细胞变化抑制病毒复制和成熟病毒的产生，减缓病毒扩散。I 型干扰素还刺激参与病毒清除的各种免疫细胞，更积极地攻击病毒感染细胞。II 型干扰素（干扰素-γ）是免疫细胞的重要激活剂（图 1.8）。
 
-#figimg("1.8", [干扰素是受病毒感染的细胞释放的细胞因子。干扰素-α 和干扰素-β 向未感染的邻近细胞发出信号，抑制 mRNA 合成、破坏 RNA 并减少蛋白质合成（上箭头）。干扰素-α 和干扰素-β 还促进受病毒感染细胞的凋亡（中箭头）。干扰素-γ 警告邻近免疫细胞发起攻击（下箭头）。尽管干扰素不能治愈释放它们的细胞或其他受感染细胞（这些细胞很快会死亡），但它们的释放可能防止更多细胞被感染，从而遏制感染], "figures/1.8.svg", width: 10.7cm)
+#figimg("1.8", [干扰素是受病毒感染的细胞释放的细胞因子。干扰素-α 和干扰素-β 向未感染的邻近细胞发出信号，抑制 mRNA 合成、破坏 RNA 并减少蛋白质合成（上箭头）。干扰素-α 和干扰素-β 还促进受病毒感染细胞的凋亡（中箭头）。干扰素-γ 警告邻近免疫细胞发起攻击（下箭头）。尽管干扰素不能治愈释放它们的细胞或其他受感染细胞（这些细胞很快会死亡），但它们的释放可能防止更多细胞被感染，从而遏制感染], "figures/1.8.jpg", width: 10.7cm)
 
 === 诱发炎症的介质
 
@@ -277,7 +277,7 @@ AMP 可通过多种方式诱导微生物细胞损伤，包括损伤膜、破坏 
 
 从数量上看，绝大多数 HSC 变为红细胞。少得多的数量变为白细胞和血小板。白细胞可进一步分为粒细胞（特征为细胞质中可见大量颗粒）和无粒细胞（缺乏颗粒）。表 1.7 概述了各种类型的有形成分，包括其相对数量、主要功能和寿命。
 
-#figimg("1.9", [血液的所有有形成分均由骨髓中造血干细胞分化产生], "figures/1.9.svg", width: 12.9cm)
+#figimg("1.9", [血液的所有有形成分均由骨髓中造血干细胞分化产生], "figures/1.9.jpg", width: 12.9cm)
 
 #tabwrap(table(
   columns: (0.07fr, 0.16fr, 0.08fr, 0.14fr, 0.18fr, 0.20fr, 0.17fr,),
@@ -288,15 +288,15 @@ AMP 可通过多种方式诱导微生物细胞损伤，包括损伤膜、破坏 
   table.cell(colspan: 7, stroke: none, inset: (bottom: 3pt))[#align(center)[#tabcap("1.7", [血液有形成分包括红细胞、白细胞和血小板。])]],
   table.cell(fill: c-soft, [#tcell([有形成分], size: 7.2pt, head: true)]), table.cell(fill: c-soft, [#tcell([主要亚型], size: 7.2pt, head: true)]), table.cell(fill: c-soft, [#tcell([占白细胞总数（%）], size: 7.2pt, head: true)]), table.cell(fill: c-soft, [#tcell([每微升（#emph[μ]L）数量和均值（范围）], size: 7.2pt, head: true)]), table.cell(fill: c-soft, [#tcell([标准血涂片中的外观], size: 7.2pt, head: true)]), table.cell(fill: c-soft, [#tcell([功能概要], size: 7.2pt, head: true)]), table.cell(fill: c-soft, [#tcell([备注], size: 7.2pt, head: true)]),
   ),
-  table.cell([#tcell([#emph[红细胞（红血球）]#linebreak()#box(image("../figures/table-1.7-part-1.svg", height: 1.10cm))], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([520 万#linebreak()（440–600 万）], size: 7.2pt, head: false)]), table.cell([#tcell([扁平双凹圆盘；无细胞核；淡红色], size: 7.2pt, head: false)]), table.cell([#tcell([在组织和肺之间运输氧和部分二氧化碳], size: 7.2pt, head: false)]), table.cell([#tcell([寿命约 120 天], size: 7.2pt, head: false)]),
+  table.cell([#tcell([#emph[红细胞（红血球）]#linebreak()#box(image("../figures/table-1.7-part-1.png", height: 1.10cm))], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([520 万#linebreak()（440–600 万）], size: 7.2pt, head: false)]), table.cell([#tcell([扁平双凹圆盘；无细胞核；淡红色], size: 7.2pt, head: false)]), table.cell([#tcell([在组织和肺之间运输氧和部分二氧化碳], size: 7.2pt, head: false)]), table.cell([#tcell([寿命约 120 天], size: 7.2pt, head: false)]),
   table.cell(rowspan: 8, [#tcell([#emph[白细胞（白血球）]], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([7000#linebreak()（5000–10,000）], size: 7.2pt, head: false)]), table.cell([#tcell([明显的深染细胞核], size: 7.2pt, head: false)]), table.cell([#tcell([均参与身体防御功能], size: 7.2pt, head: false)]), table.cell([#tcell([离开毛细血管进入组织；寿命通常数小时或数天], size: 7.2pt, head: false)]),
   table.cell([#tcell([#emph[粒细胞，包括中性粒细胞、嗜酸性粒细胞和嗜碱性粒细胞]], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([4360#linebreak()（1800–9950）], size: 7.2pt, head: false)]), table.cell([#tcell([细胞质中颗粒丰富，细胞核通常分叶], size: 7.2pt, head: false)]), table.cell([#tcell([对疾病的非特异性（先天）抵抗力], size: 7.2pt, head: false)]), table.cell([#tcell([根据细胞质中膜结合颗粒分类], size: 7.2pt, head: false)]),
   table.cell([#tcell([中性粒细胞#linebreak()#box(image("../figures/table-1.7-part-2.png", height: 1.06cm))], size: 7.2pt, head: false)]), table.cell([#tcell([50–70], size: 7.2pt, head: false)]), table.cell([#tcell([4150#linebreak()（1800–7300）], size: 7.2pt, head: false)]), table.cell([#tcell([细胞核叶数随年龄增加；淡紫色颗粒], size: 7.2pt, head: false)]), table.cell([#tcell([吞噬性；对细菌特别有效；从颗粒释放细胞毒性化学物质], size: 7.2pt, head: false)]), table.cell([#tcell([最常见的白细胞；寿命数分钟至数天], size: 7.2pt, head: false)]),
-  table.cell([#tcell([嗜酸性粒细胞#linebreak()#box(image("../figures/table-1.7-part-3.svg", height: 1.21cm))], size: 7.2pt, head: false)]), table.cell([#tcell([1–3], size: 7.2pt, head: false)]), table.cell([#tcell([165#linebreak()（0–700）], size: 7.2pt, head: false)]), table.cell([#tcell([细胞核一般为双叶；明亮的红橙色颗粒], size: 7.2pt, head: false)]), table.cell([#tcell([吞噬细胞；对免疫复合物特别活跃；释放降解酶、毒性蛋白和抗组胺物质；对抗寄生虫感染], size: 7.2pt, head: false)]), table.cell([#tcell([寿命数分钟至数天], size: 7.2pt, head: false)]),
-  table.cell([#tcell([嗜碱性粒细胞#linebreak()#box(image("../figures/table-1.7-part-4.svg", height: 1.12cm))], size: 7.2pt, head: false)]), table.cell([#tcell([\<1], size: 7.2pt, head: false)]), table.cell([#tcell([44#linebreak()（0–150）], size: 7.2pt, head: false)]), table.cell([#tcell([细胞核一般为双叶，但因存在致密沉重的深紫色颗粒而难以看见], size: 7.2pt, head: false)]), table.cell([#tcell([促炎], size: 7.2pt, head: false)]), table.cell([#tcell([最少见的白细胞；寿命未知], size: 7.2pt, head: false)]),
+  table.cell([#tcell([嗜酸性粒细胞#linebreak()#box(image("../figures/table-1.7-part-3.png", height: 1.21cm))], size: 7.2pt, head: false)]), table.cell([#tcell([1–3], size: 7.2pt, head: false)]), table.cell([#tcell([165#linebreak()（0–700）], size: 7.2pt, head: false)]), table.cell([#tcell([细胞核一般为双叶；明亮的红橙色颗粒], size: 7.2pt, head: false)]), table.cell([#tcell([吞噬细胞；对免疫复合物特别活跃；释放降解酶、毒性蛋白和抗组胺物质；对抗寄生虫感染], size: 7.2pt, head: false)]), table.cell([#tcell([寿命数分钟至数天], size: 7.2pt, head: false)]),
+  table.cell([#tcell([嗜碱性粒细胞#linebreak()#box(image("../figures/table-1.7-part-4.png", height: 1.12cm))], size: 7.2pt, head: false)]), table.cell([#tcell([\<1], size: 7.2pt, head: false)]), table.cell([#tcell([44#linebreak()（0–150）], size: 7.2pt, head: false)]), table.cell([#tcell([细胞核一般为双叶，但因存在致密沉重的深紫色颗粒而难以看见], size: 7.2pt, head: false)]), table.cell([#tcell([促炎], size: 7.2pt, head: false)]), table.cell([#tcell([最少见的白细胞；寿命未知], size: 7.2pt, head: false)]),
   table.cell([#tcell([#emph[无粒细胞，包括淋巴细胞和单核细胞]], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([2640#linebreak()（1700–4950）], size: 7.2pt, head: false)]), table.cell([#tcell([细胞质中缺乏丰富颗粒；细胞核形状简单，可呈凹陷状], size: 7.2pt, head: false)]), table.cell([#tcell([身体防御], size: 7.2pt, head: false)]), table.cell([#tcell([该群由来自不同谱系的两种主要细胞类型组成], size: 7.2pt, head: false)]),
-  table.cell([#tcell([淋巴细胞#linebreak()#box(image("../figures/table-1.7-part-5.svg", height: 2.30cm))], size: 7.2pt, head: false)]), table.cell([#tcell([20–40], size: 7.2pt, head: false)]), table.cell([#tcell([2185#linebreak()（1500–4000）], size: 7.2pt, head: false)]), table.cell([#tcell([球形细胞，具有单个常较大的细胞核，占据细胞体积的大部分；染为紫色；可见大（自然杀伤细胞）和小（B 和 T 细胞）两种变体], size: 7.2pt, head: false)]), table.cell([#tcell([主要为特异性（适应性）免疫：T 细胞直接攻击其他细胞（细胞免疫）；B 细胞释放抗体（体液免疫）；自然杀伤细胞类似 T 细胞但非特异性], size: 7.2pt, head: false)]), table.cell([#tcell([初始细胞起源于骨髓，但次级产生发生于淋巴组织；有几种不同亚型；记忆细胞在暴露于病原体后形成，并在随后暴露时迅速增加；寿命多年], size: 7.2pt, head: false)]),
-  table.cell([#tcell([单核细胞#linebreak()#box(image("../figures/table-1.7-part-6.svg", height: 1.60cm))], size: 7.2pt, head: false)]), table.cell([#tcell([1–6], size: 7.2pt, head: false)]), table.cell([#tcell([455#linebreak()（200–950）], size: 7.2pt, head: false)]), table.cell([#tcell([最大的白细胞；具有凹陷或马蹄形细胞核], size: 7.2pt, head: false)]), table.cell([#tcell([非常有效的吞噬细胞，可吞入病原体或衰老细胞；也作为抗原呈递细胞（APC）或免疫系统的其他成分], size: 7.2pt, head: false)]), table.cell([#tcell([在红骨髓中产生；离开循环后称为巨噬细胞和树突状细胞], size: 7.2pt, head: false)]),
+  table.cell([#tcell([淋巴细胞#linebreak()#box(image("../figures/table-1.7-part-5.png", height: 2.30cm))], size: 7.2pt, head: false)]), table.cell([#tcell([20–40], size: 7.2pt, head: false)]), table.cell([#tcell([2185#linebreak()（1500–4000）], size: 7.2pt, head: false)]), table.cell([#tcell([球形细胞，具有单个常较大的细胞核，占据细胞体积的大部分；染为紫色；可见大（自然杀伤细胞）和小（B 和 T 细胞）两种变体], size: 7.2pt, head: false)]), table.cell([#tcell([主要为特异性（适应性）免疫：T 细胞直接攻击其他细胞（细胞免疫）；B 细胞释放抗体（体液免疫）；自然杀伤细胞类似 T 细胞但非特异性], size: 7.2pt, head: false)]), table.cell([#tcell([初始细胞起源于骨髓，但次级产生发生于淋巴组织；有几种不同亚型；记忆细胞在暴露于病原体后形成，并在随后暴露时迅速增加；寿命多年], size: 7.2pt, head: false)]),
+  table.cell([#tcell([单核细胞#linebreak()#box(image("../figures/table-1.7-part-6.png", height: 1.60cm))], size: 7.2pt, head: false)]), table.cell([#tcell([1–6], size: 7.2pt, head: false)]), table.cell([#tcell([455#linebreak()（200–950）], size: 7.2pt, head: false)]), table.cell([#tcell([最大的白细胞；具有凹陷或马蹄形细胞核], size: 7.2pt, head: false)]), table.cell([#tcell([非常有效的吞噬细胞，可吞入病原体或衰老细胞；也作为抗原呈递细胞（APC）或免疫系统的其他成分], size: 7.2pt, head: false)]), table.cell([#tcell([在红骨髓中产生；离开循环后称为巨噬细胞和树突状细胞], size: 7.2pt, head: false)]),
   table.cell([#tcell([#emph[血小板]#linebreak()#box(image("../figures/table-1.7-part-7.png", height: 0.95cm))], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([], size: 7.2pt, head: false)]), table.cell([#tcell([350,000#linebreak()（150,000–500,000）], size: 7.2pt, head: false)]), table.cell([#tcell([由质膜包围并含颗粒的细胞碎片；染为紫色], size: 7.2pt, head: false)]), table.cell([#tcell([止血；释放生长因子用于组织修复和愈合], size: 7.2pt, head: false)]), table.cell([#tcell([由留在红骨髓中的巨核细胞形成并释出血小板进入循环], size: 7.2pt, head: false)]),
 ))
 
@@ -336,7 +336,7 @@ AMP 可通过多种方式诱导微生物细胞损伤，包括损伤膜、破坏 
 
 大多数淋巴细胞主要参与特异性适应性免疫应答。例外是自然杀伤（NK）细胞；这些单核淋巴细胞利用非特异性机制识别并摧毁以某种方式异常的细胞。癌细胞和受病毒感染的细胞是被 NK 细胞靶向的细胞异常的两个例子。识别此类细胞涉及一个复杂过程：识别靶细胞表面的抑制性和激活性分子标志。构主要组织相容性复合体（MHC）的分子标志由健康细胞表达，作为“自身”的标志。NK 细胞能够识别健康细胞表面的正常 MHC 标志，这些 MHC 标志作为抑制性信号阻止 NK 细胞活化。然而，癌细胞和病毒感染细胞主动减少或消除其表面 MHC 标志的表达。当这些 MHC 标志减少或缺失时，NK 细胞将其解释为异常和处于困境的细胞。这是 NK 细胞活化过程的一部分（图 1.12）。NK 细胞也通过与靶细胞上的激活性分子结合而被激活。这些激活性分子包括“改变的自身”或“非自身”分子。当 NK 细胞识别到细胞表面抑制性正常 MHC 分子减少且激活性分子增加时，NK 细胞将被激活以清除处于困境的细胞。
 
-#figimg("1.12", [健康细胞上主要组织相容性细胞（MHC）受体的存在抑制自然杀伤（NK）细胞。癌细胞和病毒感染细胞 MHC 表达降低、激活性分子表达增加。当 NK 细胞识别到 MHC 减少和激活性分子增加时，将杀死异常细胞], "figures/1.12.svg", width: 10.4cm)
+#figimg("1.12", [健康细胞上主要组织相容性细胞（MHC）受体的存在抑制自然杀伤（NK）细胞。癌细胞和病毒感染细胞 MHC 表达降低、激活性分子表达增加。当 NK 细胞识别到 MHC 减少和激活性分子增加时，将杀死异常细胞], "figures/1.12.jpg", width: 10.4cm)
 
 一旦细胞被识别为靶标，NK 细胞可使用几种不同机制杀死靶细胞。例如，它可表达细胞毒性膜蛋白和细胞因子，刺激靶细胞发生凋亡（受控的细胞自杀）。NK 细胞还可利用穿孔素介导的细胞毒性诱导靶细胞凋亡。该机制依赖从 NK 细胞细胞质颗粒释放的两种毒素：穿孔素，一种在靶细胞上形成孔道的蛋白；以及颗粒酶，通过孔道进入靶细胞细胞质的蛋白酶，在那里触发蛋白激活级联导致凋亡。NK 细胞与异常靶细胞结合，释放其破坏性载荷，然后与靶细胞脱离。当靶细胞发生凋亡时，NK 细胞合成更多穿孔素和蛋白酶用于下一个靶标。
 
@@ -391,7 +391,7 @@ NK 细胞将这些毒性化合物储存在细胞质颗粒中。染色后，颗�
 
 除提供病原体识别的第一步外，巨噬细胞上 PAMP 与 PRR 之间的相互作用还提供激活吞噬细胞的胞内信号，使其从休眠的戒备状态和缓慢增殖转变为高度活跃、增殖、产生/分泌细胞因子并增强胞内杀伤的状态。巨噬细胞上的 PRR 还响应受损或应激细胞的化学求救信号。这使巨噬细胞的应答超出抗感染保护，在损伤或其他疾病引发的炎症应答中发挥更广泛的作用。
 
-#figimg("1.16", [吞噬细胞含有能够识别各种病原体相关分子模式（PAMP）的模式识别受体（PRR）。这些 PRR 可见于质膜或内部吞噬体中。当 PRR 识别 PAMP 时，它向细胞核发送信号，激活参与吞噬作用、细胞增殖、抗病毒干扰素和促炎细胞因子的产生与分泌以及增强胞内杀伤的基因], "figures/1.16.svg", width: 13.7cm)
+#figimg("1.16", [吞噬细胞含有能够识别各种病原体相关分子模式（PAMP）的模式识别受体（PRR）。这些 PRR 可见于质膜或内部吞噬体中。当 PRR 识别 PAMP 时，它向细胞核发送信号，激活参与吞噬作用、细胞增殖、抗病毒干扰素和促炎细胞因子的产生与分泌以及增强胞内杀伤的基因], "figures/1.16.jpg", width: 13.7cm)
 
 === 病原体降解
 
@@ -403,7 +403,7 @@ NK 细胞将这些毒性化合物储存在细胞质颗粒中。染色后，颗�
 
 == 1.7　炎症与发热
 
-#figimg("1.17", [吞噬作用的阶段包括病原体的吞入、吞噬体的形成、吞噬溶酶体中病原体颗粒的消化以及未消化物质排出细胞], "figures/1.17.svg", width: 11.0cm)
+#figimg("1.17", [吞噬作用的阶段包括病原体的吞入、吞噬体的形成、吞噬溶酶体中病原体颗粒的消化以及未消化物质排出细胞], "figures/1.17.jpg", width: 11.0cm)
 
 炎症应答（炎症）由化学介质和细胞应答的级联触发，可在细胞受损和应激时或病原体成功突破先天免疫系统物理屏障时发生。尽管炎症通常与损伤或疾病的不良后果相关，但它是一个必要过程，因为它能招募清除病原体、移除受损和死亡细胞并启动修复机制所需的细胞防御。然而，过度炎症可导致局部组织损伤，严重时甚至可能致命。
 
@@ -449,7 +449,7 @@ NK 细胞将这些毒性化合物储存在细胞质颗粒中。染色后，颗�
 
 B 细胞在骨髓中成熟，负责产生称为抗体或免疫球蛋白的糖蛋白。抗体参与身体对细胞外环境中病原体和毒素的防御。涉及 B 细胞和抗体产生的适应性特异性免疫机制称为体液免疫。T 细胞的成熟发生在胸腺。T 细胞作为先天免疫和适应性免疫应答的中央协调者发挥作用。它们还负责破坏感染胞内病原体的细胞。T 细胞对胞内病原体的靶向和破坏称为细胞介导免疫或细胞免疫。
 
-#figimg("1.21", [该图展示初次和再次暴露于抗原后与抗体产生相关的初次和再次免疫应答。注意再次应答更快，并提供浓度高得多的抗体], "figures/1.21.svg", width: 13.4cm)
+#figimg("1.21", [该图展示初次和再次暴露于抗原后与抗体产生相关的初次和再次免疫应答。注意再次应答更快，并提供浓度高得多的抗体], "figures/1.21.jpg", width: 13.4cm)
 
 === 抗原
 
@@ -463,11 +463,11 @@ B 细胞在骨髓中成熟，负责产生称为抗体或免疫球蛋白的糖蛋
 
 抗原三维复杂性如此重要的一个原因是，抗体和 T 细胞并不识别和相互作用于整个抗原，而是与抗原表面较小的暴露区域——称为表位——相互作用。单个抗原可具有几个不同的表位（图 1.22），不同抗体可与同一抗原上的不同表位结合（图 1.23）。例如，细菌鞭毛是大型复杂蛋白结构，可具有数百甚至数千个具有独特三维结构的表位。此外，不同细菌物种（甚至同一物种的不同菌株）的鞭毛含有独特表位，只能被特异性抗体结合。
 
-#figimg("1.22", [抗原是与免疫系统成分反应的大分子。给定抗原可含有若干可被免疫细胞识别的基序], "figures/1.22.svg", width: 9.8cm)
+#figimg("1.22", [抗原是与免疫系统成分反应的大分子。给定抗原可含有若干可被免疫细胞识别的基序], "figures/1.22.jpg", width: 9.8cm)
 
 抗原的大小是其抗原潜力的另一个重要因素。鞭毛等大型抗原结构具有多个表位，而有些分子本身太小而不具抗原性。这类分子称为半抗原，本质上是游离表位，不属于较大抗原复杂三维结构的一部分。半抗原要具有抗原性，必须首先附着于较大的载体分子（通常是蛋白质）以产生偶联抗原。响应偶联抗原产生的半抗原特异性抗体随后能够与未偶联的游离半抗原分子相互作用。尚未知半抗原与任何特定病原体相关，但它们负责某些过敏反应。例如，半抗原漆酚——存在于引起毒藤的植物油中的分子——引起可导致严重皮疹（称为接触性皮炎）的免疫应答。同样，半抗原青霉素可引起对青霉素类药物的过敏反应。
 
-#figimg("1.23", [典型蛋白抗原具有多个表位，表现为三种不同抗体能够与同一抗原的不同表位结合], "figures/1.23.svg", width: 11.9cm)
+#figimg("1.23", [典型蛋白抗原具有多个表位，表现为三种不同抗体能够与同一抗原的不同表位结合], "figures/1.23.jpg", width: 11.9cm)
 
 === 抗体
 
@@ -502,7 +502,7 @@ Y 形抗体分子的两个“臂”称为 Fab 区（抗原结合片段）。Fab 
   table.cell(colspan: 6, stroke: none, inset: (bottom: 3pt))[#align(center)[#tabcap("1.9", [五类免疫球蛋白（Ig）])]],
   table.cell(fill: c-soft, [#tcell([特性], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([IgG 单体], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([IgM 五聚体], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([分泌型 IgA 二聚体], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([IgD 单体], size: 7.6pt, head: true)]), table.cell(fill: c-soft, [#tcell([IgE 单体], size: 7.6pt, head: true)]),
   ),
-  table.cell([#tcell([结构], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-5.svg", height: 0.86cm))], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-2.svg", height: 0.86cm))], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-3.svg", height: 0.86cm))], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-5.svg", height: 0.86cm))], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-5.svg", height: 0.86cm))], size: 7.6pt, head: false)]),
+  table.cell([#tcell([结构], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-5.jpeg", height: 0.86cm))], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-2.jpeg", height: 0.86cm))], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-3.jpeg", height: 0.86cm))], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-5.jpeg", height: 0.86cm))], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-1.9-part-5.jpeg", height: 0.86cm))], size: 7.6pt, head: false)]),
   table.cell([#tcell([重链], size: 7.6pt, head: false)]), table.cell([#tcell([γ], size: 7.6pt, head: false)]), table.cell([#tcell([μ], size: 7.6pt, head: false)]), table.cell([#tcell([α], size: 7.6pt, head: false)]), table.cell([#tcell([δ], size: 7.6pt, head: false)]), table.cell([#tcell([ε], size: 7.6pt, head: false)]),
   table.cell([#tcell([抗原结合位点数目], size: 7.6pt, head: false)]), table.cell([#tcell([2], size: 7.6pt, head: false)]), table.cell([#tcell([10], size: 7.6pt, head: false)]), table.cell([#tcell([4], size: 7.6pt, head: false)]), table.cell([#tcell([2], size: 7.6pt, head: false)]), table.cell([#tcell([2], size: 7.6pt, head: false)]),
   table.cell([#tcell([分子量（道尔顿）], size: 7.6pt, head: false)]), table.cell([#tcell([150,000], size: 7.6pt, head: false)]), table.cell([#tcell([900,000], size: 7.6pt, head: false)]), table.cell([#tcell([385,000], size: 7.6pt, head: false)]), table.cell([#tcell([180,000], size: 7.6pt, head: false)]), table.cell([#tcell([200,000], size: 7.6pt, head: false)]),
@@ -519,21 +519,21 @@ Y 形抗体分子的两个“臂”称为 Fab 区（抗原结合片段）。Fab 
 
 中和涉及某些抗体（IgG、IgM 或 IgA）与病原体或毒素表面的表位结合，阻止其附着于细胞。例如，分泌型 IgA 可与特定病原体结合并阻断其与肠黏膜细胞的初始附着。同样，特异性抗体可与某些毒素结合，阻断其附着于靶细胞，从而中和其毒性作用。病毒也可通过相同机制被中和并阻止其感染细胞（图 1.25）。
 
-#figimg("1.25", [中和涉及特异性抗体与细菌、病毒和毒素上的抗原结合，阻止它们附着于靶细胞], "figures/1.25.svg", width: 16.2cm)
+#figimg("1.25", [中和涉及特异性抗体与细菌、病毒和毒素上的抗原结合，阻止它们附着于靶细胞], "figures/1.25.jpg", width: 16.2cm)
 
-#figimg("1.26", [抗体作为调理素，通过标记病原体供巨噬细胞、树突状细胞和中性粒细胞破坏来抑制感染。这些吞噬细胞利用 Fc 受体与 IgG 调理的病原体结合，并在吞噬前启动附着第一步], "figures/1.26.svg", width: 10.2cm)
+#figimg("1.26", [抗体作为调理素，通过标记病原体供巨噬细胞、树突状细胞和中性粒细胞破坏来抑制感染。这些吞噬细胞利用 Fc 受体与 IgG 调理的病原体结合，并在吞噬前启动附着第一步], "figures/1.26.jpg", width: 10.2cm)
 
 如第 1.4 节所述，调理作用是分子（如补体因子、C 反应蛋白和血清淀粉样蛋白 A）包被病原体，以协助吞噬细胞结合并促进吞噬。IgG 抗体也是极好的调理素，其 Fab 位点与病原体表面的特定表位结合。巨噬细胞、树突状细胞和中性粒细胞等吞噬细胞表面具有识别并结合 IgG 分子 Fc 部分的受体；因此，IgG 帮助此类吞噬细胞附着并吞噬它们已结合的病原体（图 1.26）。
 
 凝集或聚集涉及抗体交联病原体以形成大聚集体（图 1.27）。IgG 有两个 Fab 抗原结合位点，可与两个独立的病原体细胞结合，将它们聚集在一起。当涉及多个 IgG 抗体时，可形成大聚集体；这些聚集体更容易被肾和脾从血液中滤出，也更容易被吞噬细胞摄入并破坏。IgM 的五聚体结构每个分子提供十个 Fab 结合位点，使其成为凝集最高效的抗体。
 
-#figimg("1.27", [抗体（尤其是 IgM 抗体）通过同时与两个或多个细菌上的表位结合来凝集细菌。当存在多个病原体和抗体时，抗体的结合位点与不同病原体结合形成聚集体], "figures/1.27.svg", width: 12.1cm)
+#figimg("1.27", [抗体（尤其是 IgM 抗体）通过同时与两个或多个细菌上的表位结合来凝集细菌。当存在多个病原体和抗体时，抗体的结合位点与不同病原体结合形成聚集体], "figures/1.27.jpg", width: 12.1cm)
 
 抗体的另一个重要功能是激活补体级联反应。补体系统是先天防御的重要组成部分，促进炎症应答、将吞噬细胞招募至感染部位、通过调理作用增强吞噬，并通过膜攻击复合物（MAC）杀死革兰阴性细菌病原体。补体激活可通过三种不同途径发生（见图 1.7），但最有效的是经典途径，它需要 IgG 或 IgM 抗体首先与病原体细胞表面结合，从而招募并激活 C1 复合物。
 
 抗体的另一个重要功能是抗体依赖性细胞介导的细胞毒性（ADCC），它增强对太大而无法被吞噬的病原体的杀伤。该过程在自然杀伤（NK）细胞中表征最充分，如图 1.28 所示，但也可涉及巨噬细胞和嗜酸性粒细胞。当 IgG 抗体的 Fab 区与大型病原体结合时发生 ADCC；效应细胞（如 NK 细胞）上的 Fc 受体随后与抗体的 Fc 区结合，使它们与靶病原体紧密接近。效应细胞随后分泌强效细胞毒素（如穿孔素和颗粒酶）杀死病原体。
 
-#figimg("1.28", [在该 ADCC 示例中，抗体与太大而无法被吞噬的大型病原细胞结合，然后与自然杀伤细胞膜上的 Fc 受体结合。这种相互作用使 NK 细胞与病原体紧密接近，通过释放致命的胞外细胞毒素杀死病原体], "figures/1.28.svg", width: 16.2cm)
+#figimg("1.28", [在该 ADCC 示例中，抗体与太大而无法被吞噬的大型病原细胞结合，然后与自然杀伤细胞膜上的 Fc 受体结合。这种相互作用使 NK 细胞与病原体紧密接近，通过释放致命的胞外细胞毒素杀死病原体], "figures/1.28.jpg", width: 16.2cm)
 
 == 1.9　主要组织相容性复合体与抗原呈递细胞
 
@@ -547,7 +547,7 @@ Y 形抗体分子的两个“臂”称为 Fab 区（抗原结合片段）。Fab 
 
 两类 MHC 分子都是跨膜糖蛋白，在细胞质膜上组装为二聚体，但其结构差异很大。MHC I 分子由较长的 α 蛋白链与较小的 β2 微球蛋白偶联组成，只有 α 链跨细胞质膜。MHC I 分子的 α 链折叠成三个独立结构域：α1、α2 和 α3。MHC II 分子由两条长度大致相近的蛋白链（α 链和 β 链）组成。MHC II 分子的两条链都具有跨质膜的部分，每条链折叠成两个独立结构域：α1 和 α2，以及 β1 和 β2。为向 T 细胞呈递异常或非自身抗原，MHC 分子在 MHC I 或 MHC II 二聚体顶部（或最外侧）附近具有一个作为抗原结合位点的裂隙。对于 MHC I，抗原结合裂隙由 α1 和 α2 结构域形成；而对于 MHC II，裂隙由 α1 和 β1 结构域形成（图 1.32）。
 
-#figimg("1.29", [MHC I 存在于所有有核体细胞上，MHC II 存在于巨噬细胞、树突状细胞和 B 细胞上（连同 MHC I）。MHC I 的抗原结合裂隙由 α1 和 α2 结构域形成。MHC II 的抗原结合裂隙由 α1 和 β1 结构域形成], "figures/1.29.svg", width: 16.2cm)
+#figimg("1.29", [MHC I 存在于所有有核体细胞上，MHC II 存在于巨噬细胞、树突状细胞和 B 细胞上（连同 MHC I）。MHC I 的抗原结合裂隙由 α1 和 α2 结构域形成。MHC II 的抗原结合裂隙由 α1 和 β1 结构域形成], "figures/1.29.jpg", width: 16.2cm)
 
 === 抗原呈递细胞（APC）
 
@@ -557,7 +557,7 @@ Y 形抗体分子的两个“臂”称为 Fab 区（抗原结合片段）。Fab 
 
 ==== 利用 MHC II 分子呈递抗原
 
-#figimg("1.30", [树突状细胞吞噬细菌细胞并将其带入吞噬体。溶酶体与吞噬体融合形成吞噬溶酶体，其中的抗菌化学物质和酶降解细菌细胞。蛋白酶加工细菌抗原，最具抗原性的表位被选出并与 MHC II 分子一起呈递在细胞表面。T 细胞识别所呈递的抗原从而被激活], "figures/1.30.svg", width: 15cm)
+#figimg("1.30", [树突状细胞吞噬细菌细胞并将其带入吞噬体。溶酶体与吞噬体融合形成吞噬溶酶体，其中的抗菌化学物质和酶降解细菌细胞。蛋白酶加工细菌抗原，最具抗原性的表位被选出并与 MHC II 分子一起呈递在细胞表面。T 细胞识别所呈递的抗原从而被激活], "figures/1.30.jpg", width: 15cm)
 
 MHC II 分子仅存在于 APC 表面。巨噬细胞和树突状细胞使用相似机制加工抗原及其表位并与 MHC II 结合呈递；B 细胞使用略有不同的机制，将在第 1.11 节进一步描述。现在，我们将关注该过程与树突状细胞有关的步骤。
 
@@ -622,7 +622,7 @@ T 细胞的类别还可通过其活化时相互作用的特定 MHC 分子和 APC
 
 对于辅助性 T 细胞和细胞毒性 T 细胞，激活都是一个复杂过程，需要多种分子的相互作用和细胞因子的暴露。T 细胞受体（TCR）参与激活过程中病原体表位识别的第一步。
 
-#figimg("1.34", [T 细胞受体跨越细胞质膜，并将可变结合区伸入细胞外间隙，以结合与 MHC I 或 MHC II 分子相关的加工抗原], "figures/1.34.svg", width: 10.7cm)
+#figimg("1.34", [T 细胞受体跨越细胞质膜，并将可变结合区伸入细胞外间隙，以结合与 MHC I 或 MHC II 分子相关的加工抗原], "figures/1.34.jpg", width: 10.7cm)
 
 TCR 与抗体 IgD 和 IgM（B 细胞膜表面的抗原受体）来自同一受体家族，因此具有共同的结构元件。与抗体相似，TCR 具有可变区和恒定区，可变区提供抗原结合位点（图 1.34）。然而，TCR 的结构比免疫球蛋白分子更小、更简单（图 1.24）。免疫球蛋白有四条肽链和 Y 形结构，而 TCR 仅由两条肽链（α 链和 β 链）组成，二者都跨越 T 细胞的细胞质膜。
 
@@ -634,7 +634,7 @@ TCR 具有表位特异性，据估计需要 2500 万个具有独特表位结合 
 
 辅助性 T 细胞只能被呈递与 MHC II 结合的加工外来表位的 APC 激活。激活过程第一步是 TCR 识别 MHC II 抗原结合裂隙内呈递的特定外来表位。第二步涉及辅助性 T 细胞上的 CD4 与 MHC II 分子上独立于抗原结合裂隙的区域相互作用。第二种相互作用锚定 MHC II-TCR 复合物，确保辅助性 T 细胞同时识别 APC 的外来（“非自身”）表位和“自身”抗原；两种识别都是细胞活化所必需的。第三步，APC 和 T 细胞分泌细胞因子激活辅助性 T 细胞。活化的辅助性 T 细胞随后增殖，通过有丝分裂产生克隆化初始辅助性 T 细胞，并分化为具有不同功能亚型（图 1.35）。
 
-#figimg("1.35", [该图展示抗原呈递细胞激活初始（未活化）辅助性 T 细胞，以及活化的 T 细胞随后增殖并分化为不同亚型], "figures/1.35.svg", width: 13.1cm)
+#figimg("1.35", [该图展示抗原呈递细胞激活初始（未活化）辅助性 T 细胞，以及活化的 T 细胞随后增殖并分化为不同亚型], "figures/1.35.jpg", width: 13.1cm)
 
 活化的辅助性 T 细胞可分化为四种不同亚型之一，总结于表 1.11。分化过程由 APC 分泌的细胞因子指导。取决于哪些 APC 分泌的细胞因子与活化的辅助性 T 细胞相互作用，该细胞可分化为 T 辅助 1（TH1）细胞、T 辅助 2（TH2）细胞或记忆辅助性 T 细胞。这两类辅助性 T 细胞是相对短寿命的效应细胞，即它们执行即时免疫应答的各种功能。相比之下，记忆辅助性 T 细胞相对长寿；它们被编程为“记住”特定抗原或表位，以便对随后暴露发动快速、强力的再次应答。
 
@@ -670,7 +670,7 @@ TH2 细胞通过分泌激活 B 细胞并指导 B 细胞分化和抗体产生的�
 
 一旦活化，细胞毒性 T 细胞即作为细胞免疫的效应细胞，通过非常类似于 NK 细胞的机制识别并杀死感染胞内病原体的细胞。然而，NK 细胞识别细胞应激或异常的非特异性信号，而细胞毒性 T 细胞通过呈递与 MHC I 相关的病原体特异性表位来识别受感染细胞。一旦识别受感染细胞，细胞毒性 T 细胞的 TCR 与表位结合并释放穿孔素和颗粒酶摧毁受感染细胞（图 1.36）。穿孔素是在靶细胞中形成孔道的蛋白，颗粒酶是进入孔道并诱导凋亡的蛋白酶。这种程序性细胞死亡机制是破坏和移除受感染细胞的一种受控而高效的方式，不会将内部病原体释放出来感染邻近细胞（如受感染细胞被简单裂解时可能发生的那样）。
 
-#figimg("1.36", [该图展示受感染体细胞上抗原呈递的 MHC I 分子激活初始（未活化）细胞毒性 T 细胞（CTL）。一旦活化，CTL 释放穿孔素和颗粒酶侵入受感染细胞并诱导受控细胞死亡，即凋亡], "figures/1.36.svg", width: 16.2cm)
+#figimg("1.36", [该图展示受感染体细胞上抗原呈递的 MHC I 分子激活初始（未活化）细胞毒性 T 细胞（CTL）。一旦活化，CTL 释放穿孔素和颗粒酶侵入受感染细胞并诱导受控细胞死亡，即凋亡], "figures/1.36.jpg", width: 16.2cm)
 
 === 超抗原与 T 细胞失调性活化
 
@@ -678,7 +678,7 @@ TH2 细胞通过分泌激活 B 细胞并指导 B 细胞分化和抗体产生的�
 
 超抗原激活 T 细胞的机制涉及其同时与 APC 的 MHC II 分子和 TCR β 链可变区结合。这种结合发生在 MHC II 抗原结合裂隙之外，因此超抗原无需特异性外来表位识别即可桥连并激活 MHC II 和 TCR（图 1.37）。结果是细胞因子过度、失控释放，常称为细胞因子风暴，刺激过度炎症应答。这可导致危险的血压下降、休克、多器官衰竭，并可能死亡。
 
-#figimg("1.37", [（a）该图中的巨噬细胞呈递与 T 细胞 TCR 不匹配的外来表位。由于 T 细胞不识别该表位，因此不被激活。（b）该图中的巨噬细胞呈递不被 T 细胞 TCR 识别的超抗原，但超抗原仍能桥连并结合 MHC II 和 TCR 分子。这种非特异性、失控的 T 细胞活化导致细胞因子过度释放，激活其他 T 细胞并引起过度炎症], "figures/1.37.svg", width: 16.2cm)
+#figimg("1.37", [（a）该图中的巨噬细胞呈递与 T 细胞 TCR 不匹配的外来表位。由于 T 细胞不识别该表位，因此不被激活。（b）该图中的巨噬细胞呈递不被 T 细胞 TCR 识别的超抗原，但超抗原仍能桥连并结合 MHC II 和 TCR 分子。这种非特异性、失控的 T 细胞活化导致细胞因子过度释放，激活其他 T 细胞并引起过度炎症], "figures/1.37.jpg", width: 16.2cm)
 
 == 1.11　B 淋巴细胞与体液免疫
 
@@ -692,7 +692,7 @@ B 细胞成熟的第一步是评估其抗原结合受体的功能。这通过阳
 
 === B 细胞受体
 
-#figimg("1.38", [B 细胞受体嵌于 B 细胞膜中。单个细胞上所有受体的可变区结合相同的特定抗原], "figures/1.38.svg", width: 10.6cm)
+#figimg("1.38", [B 细胞受体嵌于 B 细胞膜中。单个细胞上所有受体的可变区结合相同的特定抗原], "figures/1.38.jpg", width: 10.6cm)
 
 与 T 细胞一样，B 细胞具有多种特异性的抗原特异性受体。尽管 B 细胞依赖 T 细胞以实现最佳功能，但 B 细胞可在没有 T 细胞帮助的情况下被激活。初始成熟 B 细胞的 B 细胞受体（BCR）是膜结合单体形式的 IgD 和 IgM。它们有两条相同的重链和两条相同的轻链，通过二硫键连接成基本 Y 形（图 1.38）。Y 形分子的躯干即两条重链的恒定区，跨越 B 细胞膜。暴露于 B 细胞外侧的两个抗原结合位点参与结合特定病原体表位以启动激活过程。据估计，每个初始成熟 B 细胞膜上有多达 100,000 个 BCR，且每个 BCR 具有相同的表位结合特异性。
 
@@ -706,7 +706,7 @@ B 细胞的活化根据抗原的分子类别通过不同机制发生。蛋白质
 
 没有辅助性 T 细胞协同的 B 细胞活化称为 T 细胞非依赖性活化，发生于 BCR 与 T 非依赖性抗原相互作用时。T 非依赖性抗原（如多糖荚膜、脂多糖）在其结构内具有重复的表位单位，这种重复使多个 BCR 交联，提供活化的第一信号（图 1.39）。由于不涉及 T 细胞，第二信号必须来自其他来源，如 Toll 样受体与 PAMP 的相互作用或与补体系统因子的相互作用。
 
-#figimg("1.39", [T 非依赖性抗原具有重复表位，可在没有 T 细胞参与的情况下诱导 B 细胞识别和活化。B 细胞活化还需要第二信号，如 TLR 与 PAMP 的相互作用（未示出）。一旦活化，B 细胞增殖并分化为分泌抗体的浆细胞], "figures/1.39.svg", width: 16.2cm)
+#figimg("1.39", [T 非依赖性抗原具有重复表位，可在没有 T 细胞参与的情况下诱导 B 细胞识别和活化。B 细胞活化还需要第二信号，如 TLR 与 PAMP 的相互作用（未示出）。一旦活化，B 细胞增殖并分化为分泌抗体的浆细胞], "figures/1.39.jpg", width: 16.2cm)
 
 一旦 B 细胞被激活，它即发生克隆增殖，子细胞分化为浆细胞。浆细胞是分泌大量抗体的抗体工厂。分化后，表面 BCR 消失，浆细胞分泌与 BCR 具有相同抗原特异性的五聚体 IgM 分子（图 1.39）。
 
@@ -718,7 +718,7 @@ B 细胞的 T 细胞依赖性活化比 T 细胞非依赖性活化更复杂，但
 
 一旦通过连锁识别被激活，TH2 细胞产生并分泌细胞因子激活 B 细胞并引起增殖为克隆子细胞。经过数轮增殖后，TH2 细胞提供的额外细胞因子刺激活化的 B 细胞克隆分化为记忆 B 细胞（将对随后暴露于同一蛋白表位快速作出应答）和浆细胞（失去膜 BCR 并最初分泌五聚体 IgM）（图 1.40）。
 
-#figimg("1.40", [在 B 细胞的 T 细胞依赖性活化中，B 细胞识别并内化抗原并将其呈递给针对同一抗原特异性的辅助性 T 细胞。辅助性 T 细胞与 B 细胞呈递的抗原相互作用，激活 T 细胞并刺激释放细胞因子，进而激活 B 细胞。B 细胞的活化触发增殖并分化为 B 细胞和浆细胞], "figures/1.40.svg", width: 10.2cm)
+#figimg("1.40", [在 B 细胞的 T 细胞依赖性活化中，B 细胞识别并内化抗原并将其呈递给针对同一抗原特异性的辅助性 T 细胞。辅助性 T 细胞与 B 细胞呈递的抗原相互作用，激活 T 细胞并刺激释放细胞因子，进而激活 B 细胞。B 细胞的活化触发增殖并分化为 B 细胞和浆细胞], "figures/1.40.jpg", width: 10.2cm)
 
 在最初分泌 IgM 后，TH2 细胞分泌的细胞因子刺激浆细胞从产生 IgM 转换为产生 IgG、IgA 或 IgE。这一过程称为类别转换或同种型转换，使由同一活化 B 细胞克隆而来的浆细胞产生多种具有相同表位特异性的抗体类别。类别转换通过编码恒定区（决定抗体类别）的基因片段重排实现。可变区不变，因此新类别抗体保留原有表位特异性。
 
@@ -728,7 +728,7 @@ B 细胞的 T 细胞依赖性活化在与适应性免疫相关的初次应答和
 
 在初次应答期间，一些克隆化 B 细胞分化为记忆 B 细胞，被编程为对随后暴露作出应答。再次应答比初次应答发生得更快、更有力。滞后期缩短至仅数天，IgG 的产生显著高于初次应答所观察到的水平（图 1.41）。此外，再次应答期间产生的抗体更有效，并以更高亲和力与靶表位结合。再次应答期间产生的浆细胞比初次应答期间产生的存活更久，因此特异性抗体水平在更长时间内保持升高。
 
-#figimg("1.41", [与初次应答相比，再次抗体应答发生更快，产生的抗体水平更高且更持久。再次应答主要涉及 IgG], "figures/1.41.svg", width: 16.2cm)
+#figimg("1.41", [与初次应答相比，再次抗体应答发生更快，产生的抗体水平更高且更持久。再次应答主要涉及 IgG], "figures/1.41.jpg", width: 16.2cm)
 
 == 1.12　疫苗
 
@@ -930,7 +930,7 @@ I 型超敏反应的迟发相反应可在早期相后 4–12 小时发生，由�
 
 血浆中与个体自身 RBC 上不存在的血型抗原交叉反应的 IgM 抗体称为同种血凝素（图 1.45）。同种血凝素在出生后最初几周内产生，并持续终生。这些抗体是针对来自食物和微生物的环境抗原暴露而产生的。A 型血的人 RBC 表面有 A 抗原，并会产生针对与 B 抗原碳水化合物成分相似的环境抗原的抗 B 抗体。B 型血的人 RBC 表面有 B 抗原，并会产生针对与 A 抗原碳水化合物成分相似的环境抗原的抗 A 抗体。O 型血的人 RBC 上缺乏 A 和 B 抗原，因此产生抗 A 和抗 B 抗体。相反，AB 型血的人 RBC 上有 A 和 B 抗原，因此缺乏抗 A 和抗 B 抗体。
 
-#figimg("1.45", [血型], "figures/1.46.svg", width: 16.2cm)
+#figimg("1.45", [血型], "figures/1.46.jpg", width: 16.2cm)
 
 患者可能因缺乏足够 RBC（贫血）或由于创伤或疾病经历显著血容量丢失而需要输血。尽管输血是为了帮助患者，但患者必须接受 ABO 血型匹配的输血。ABO 血型不相容的输血可导致强烈且可能致命的 II 型超敏细胞毒性应答，称为溶血性输血反应（HTR）（图 1.46）。
 
@@ -1097,7 +1097,7 @@ AAD 的症状包括虚弱、恶心、食欲下降、体重减轻、色素沉着�
 
 ==== 重症肌无力
 
-#figimg("1.55", [重症肌无力和肌肉收缩受损。（a）神经递质乙酰胆碱的正常释放刺激肌肉收缩。（b）在重症肌无力中，自身抗体阻断肌肉细胞上的乙酰胆碱受体（AChR），导致瘫痪], "figures/1.56.svg", width: 14.5cm)
+#figimg("1.55", [重症肌无力和肌肉收缩受损。（a）神经递质乙酰胆碱的正常释放刺激肌肉收缩。（b）在重症肌无力中，自身抗体阻断肌肉细胞上的乙酰胆碱受体（AChR），导致瘫痪], "figures/1.56.jpg", width: 14.5cm)
 
 针对神经肌肉接头突触间隙中乙酰胆碱受体（AChR）的自身抗体导致重症肌无力（图 1.55）。抗 AChR 抗体是高亲和力 IgG，其合成需要活化的 CD4 T 细胞与 B 细胞相互作用并刺激 B 细胞。一旦产生，抗 AChR 抗体通过至少三种机制影响神经肌肉传递：
 

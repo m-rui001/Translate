@@ -210,7 +210,7 @@ $ R = mat(delim: "[", a, - b; b, a) . $
 使用这种参数化，约束 $R R^T = I$ 与行列式约束是同一回事；它们都要求
 $a^2 + b^2 = 1$。
 
-#figure(image("figures/wahba2d.svg", width: 80.0%),
+#figure(image("figures/wahba2d.png", width: 80.0%),
   caption: [
     二维纯旋转配准的目标函数与旋转约束。
   ]
@@ -498,7 +498,7 @@ CPD 的许多鲁棒性优点，又有 ICP 这类算法的性能。
 解，并在估计对应关系与估计位姿之间交替。还有另一类重要算法试图同时求解两者。这使优化问题非凸，暗示它们仍会像迭代算法那样受局部极小值困扰。但许多作者认为，用非线性求解器的求解时间可以与迭代算法相当（例如
 [39]）。
 
-#figure(image("figures/robust_kernels.svg", width: 80.0%),
+#figure(image("figures/robust_kernels.png", width: 80.0%),
   caption: [
     用于鲁棒配准的各种目标函数。#link("https://www.geogebra.org/calculator/hcgacefe")[点击这里查看交互版本]。
   ]
@@ -765,7 +765,7 @@ zws^W p^(s_2) & = \( 5 \, 10 \) $
 
 可画成：
 
-#figure(image("figures/scene_triangle.svg", width: 50.0%),
+#figure(image("figures/scene_triangle.png", width: 50.0%),
   caption: [
     场景三角形点集。
   ]
@@ -779,7 +779,7 @@ zws^O p^(m_2) & = \( 2 \, 0 \) $
 
 可画成：
 
-#figure(image("figures/model_triangle.svg", width: 50.0%),
+#figure(image("figures/model_triangle.png", width: 50.0%),
   caption: [
     模型三角形点集。
   ]
@@ -806,7 +806,7 @@ $R^O = mat(delim: "[", 1, 0; 0, 1)$。不过，我们仍然需要求解 $X^O$
 有许多局部极小值。但这些局部极小值是什么？我们能否说明初始猜测要错到什么程度才会到达其中一个局部极小值？尽管对一般几何的分析可能变得复杂，我们先分析一个简单的平面两点
 ICP 的例子。
 
-#figure(image("figures/icp_correspondence.svg", width: 90.0%),
+#figure(image("figures/icp_correspondence.png", width: 90.0%),
   caption: [
     平面两点 ICP 模型与场景点。
   ]
@@ -867,7 +867,7 @@ ICP 对离群点的鲁棒性。问题有两部分，每部分有三个小问。
 + 考虑下图所示的情形。模型点为黑色并标记为 $b_i$，场景点为红色并标记为
   $r_j$。
 
-#figure(image("figures/icp_trimmed.svg", width: 60.0%),
+#figure(image("figures/icp_trimmed.png", width: 60.0%),
   caption: [
     ICP 修剪离群点示意。
   ]
@@ -886,7 +886,7 @@ Hausdorff
 2）对手选模型点，于是你选离该模型点最近的场景点。哪一个对离群点更鲁棒？让我们通过一个二维例子来探讨。同样，模型点为黑色并标记为
 $b_i$，场景点为红色并标记为 $r_j$。
 
-#figure(image("figures/icp_hausdorff.svg", width: 50.0%),
+#figure(image("figures/icp_hausdorff.png", width: 50.0%),
   caption: [
     Hausdorff 距离随离群点变化示意。
   ]
@@ -924,7 +924,7 @@ $p$ 到该集合边界的最小距离，其符号取决于点 $p$
 1，且位于盒子内部。盒子周长上的点有符号距离值
 0。盒子外部的点有符号距离值 $+ d$，其中 $d$ 是该点到盒子周长的最小距离。
 
-#figure(image("figures/sdf_box.svg", width: 25.0%),
+#figure(image("figures/sdf_box.png", width: 25.0%),
   caption: [
     二维盒子及其有符号距离。
   ]
@@ -974,7 +974,7 @@ SDF 称为穿透约束 SDF（Penetration-Constraint-SDF）。
   算法认为，对关节体的每个连杆，我们有一个“局部” SDF。局部 SDF
   给出连杆坐标系中点到连杆的有符号距离值。因为我们是在连杆坐标系中操作……
 
-#figure(image("figures/planar_two_link_sdf.svg", width: 65.0%),
+#figure(image("figures/planar_two_link_sdf.png", width: 65.0%),
   caption: [
     平面两连杆机械臂的局部 SDF 示意。
   ]

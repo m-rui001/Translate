@@ -27,7 +27,7 @@
 
 分界线东侧的情况则截然不同。在所罗门群岛泰莫图省（Temotu Province）的岛屿上，几乎每一处调查过的避风海湾和潟湖都很快发现了拉皮塔陶器。与所罗门群岛东部一样，大量工作投入于文化序列的建立，包括道格拉斯·延在圣克鲁斯岛（恩德岛，Nendö）的工作，帕特里克·基尔希（Patrick Kirch）和保罗·罗森达尔（Paul Rosendahl）在阿努塔（Anuta）的工作，以及吉姆·艾伦（Jim Allen）对圣克鲁斯岛格拉西奥萨湾（Graciosa Bay）门达尼亚定居点的研究。格林则专注于发掘里夫群岛和圣克鲁斯岛南海岸的大型拉皮塔遗址。在里夫群岛内农博（Nenumbo，遗址编号 SE-RF-2；图 33.3）开展的面状发掘，揭示了第一座拉皮塔房屋，并出土了大量源自俾斯麦群岛产源的黑曜石（Sheppard and Green 1991）——这种黑曜石在泰莫图的所有拉皮塔遗址中均有发现，表明当地与俾斯麦群岛之间存在着持续的直接接触。其他外来材料，包括用于制作一件大型锛（图 33.4）的变质火山岩，以及来自所罗门群岛东部的燧石，则提示了与西部的其他联系。内农博遗址出土了首批大规模的拉皮塔陶器组合之一，其中包括首次发现的完整人面纹样（图 33.5），它可能代表一位拉皮塔祖先。由于木炭保存状况不佳，这些遗址的测年十分困难。不过，它们提供的年代序列表明，人类进入远大洋洲始于距今 3200 年（3200 BP）之后。
 
-#figimg("33.4", [锛，内农博（遗址 SE-RF-2）。], "figures/fig33_4.svg", source: [来源：奥克兰大学人类学照片档案（Anthropology Photo Archive, University of Auckland）。], width: 85%)
+#figimg("33.4", [锛，内农博（遗址 SE-RF-2）。], "figures/fig33_4.jpg", source: [来源：奥克兰大学人类学照片档案（Anthropology Photo Archive, University of Auckland）。], width: 85%)
 #figimg("33.5", [人形纹饰（遗址 SE-RF-2）。], "figures/fig33_5.jpg", source: [来源：奥克兰大学人类学照片档案（Anthropology Photo Archive, University of Auckland）。], width: 85%)
 
 在泰莫图发现早期拉皮塔居址的成果，促使该项目在第二阶段（1977–79）对该地区展开进一步研究（Yen 1982）。这包括格林在里夫群岛对拉皮塔及后拉皮塔遗址的补充发掘，在圣克鲁斯岛（帕特里克·麦科伊（Patrick McCoy）和保罗·克莱格霍恩（Paul Cleghorn））、瓦尼科罗岛（Kirch）、班克斯群岛（Ward；另见本卷利斯特等人第 32 章）和阿努塔（Kirch）的进一步田野工作，以及在蒂科皮亚岛（Kirch and Yen）和达夫群岛（Foss Leach and Janet Davidson）开展的大量工作。后两个项目产生了重要的专著，并为这些波利尼西亚外岛（Polynesian Outliers）建立了相当完善的文化史（Kirch and Yen 1982; Leach and Davison 2008）。

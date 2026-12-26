@@ -230,7 +230,7 @@ plot(geyser$duration, geyser$waiting, xlab = "duration", ylab = "waiting")
 abline(fit.ols)
 ```
 
-#fig("5.1", [`geyser` 数据集的数据，以及 OLS 回归直线。], image("figures/fig_5_1.svg", width: 86%))
+#fig("5.1", [`geyser` 数据集的数据，以及 OLS 回归直线。], image("figures/fig_5_1.png", width: 86%))
 
 图 5.1 展示了数据以及 OLS 回归直线。它看起来并不怎么好，但如果有人坚称这是定量火山学的辉煌成就，你该如何证明他们错了呢？
 
@@ -267,7 +267,7 @@ hist(geyser$waiting, freq = FALSE, xlab = "waiting", main = "", sub = "", col = 
 lines(hist(rgeyser()$waiting, plot = FALSE), freq = FALSE, lty = "dashed")
 ```
 
-#fig("5.2", [喷发间隔等待时间的真实密度（灰色条形、实线）与模拟 OLS 模型所得的密度（虚线）。], image("figures/fig_5_2.svg", width: 86%))
+#fig("5.2", [喷发间隔等待时间的真实密度（灰色条形、实线）与模拟 OLS 模型所得的密度（虚线）。], image("figures/fig_5_2.png", width: 86%))
 
 ```r
 plot(geyser$duration, geyser$waiting, xlab = "duration", ylab = "waiting")
@@ -275,7 +275,7 @@ abline(fit.ols)
 points(rgeyser(), pch = 20, cex = 0.5)
 ```
 
-#fig("5.3", [与图 5.1 相同，外加一次对 OLS 模型进行模拟的实现（小黑点）。], image("figures/fig_5_3.svg", width: 86%))
+#fig("5.3", [与图 5.1 相同，外加一次对 OLS 模型进行模拟的实现（小黑点）。], image("figures/fig_5_3.png", width: 86%))
 
 === 5.4.3 敏感性分析
 

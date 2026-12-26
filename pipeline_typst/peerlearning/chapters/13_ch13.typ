@@ -58,9 +58,9 @@
 
 研究设计与其目标群体形成独特组合，使我们能看到向同伴给予反馈如何用于较少见情境（如在线探究环境），以及可学到哪些可推广到更一般使用的经验，从而增进对反馈给予过程的知识与理解。
 
-#figimg(13.1, [Concept Mapper 工具视图（涵盖研究 3 主题）], "figures/p298_x1005.svg", width: 62%)
-#figimg(13.2, [在线实验室“垂直温度梯度”视图（用于研究 4）。图片由 The Concord Consortium 提供，依 CC-BY 4.0 许可（https://concord.org/）], "figures/p299_x1009.svg", width: 84%)
-#figimg(13.3, [反馈工具视图], "figures/p300_x1013.svg", width: 70%)
+#figimg(13.1, [Concept Mapper 工具视图（涵盖研究 3 主题）], "figures/p298_x1005.jpeg", width: 62%)
+#figimg(13.2, [在线实验室“垂直温度梯度”视图（用于研究 4）。图片由 The Concord Consortium 提供，依 CC-BY 4.0 许可（https://concord.org/）], "figures/p299_x1009.jpeg", width: 84%)
+#figimg(13.3, [反馈工具视图], "figures/p300_x1013.jpeg", width: 70%)
 
 == 结果与实践建议
 

@@ -19,7 +19,13 @@
 // CeTZ 重绘图：居中图形 + 图注
 #let figcetz(num, cap, body, width: 96%) = block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0em, justify: false)
-  #align(center, body)
+  #let orig = (
+    "1.1": "figures/fig1.1.png",
+    "11.1": "figures/fig11.1.png",
+    "15.1": "figures/fig15.1.png",
+    "16.2": "figures/fig16.2.png",
+  )
+  #align(center, if num in orig { image(orig.at(num), width: 86%) } else { body })
   #v(0.28em)
   #align(center)[
     #block(width: 92%)[

@@ -178,7 +178,15 @@
   above: 0.85em, below: 0.95em, breakable: false, width: 100%,
 )[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center)[#body]
+  #let orig = (
+    "2.1": "figures/fig_2_1.png",
+    "4.4": "figures/fig_4_4.png",
+    "14.4": "figures/fig_14_4.png",
+    "16.1": "figures/fig_16_1.png",
+    "21.3": "figures/fig_21_3.png",
+  )
+  #let shown = if num in orig { image(orig.at(num), width: 13cm) } else { body }
+  #align(center)[#shown]
   #v(0.28em)
   #block(width: 94%)[
     #set par(first-line-indent: 0pt, justify: true, leading: 0.68em, spacing: 0.4em)

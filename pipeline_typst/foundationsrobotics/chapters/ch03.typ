@@ -19,7 +19,7 @@
 
 #block(breakable: false, width: 100%)[
 #tabcap("3.1", [设计思维模型比较（Kueh & Thom, 2018）])
-#block(breakable: false, width: 100%, above: 0.4em, below: 0.9em)[#align(center)[#image("../figures/472420_1_En_3_Tab1_HTML.svg", width: 84%)]]
+#block(breakable: false, width: 100%, above: 0.4em, below: 0.9em)[#align(center)[#image("../figures/472420_1_En_3_Tab1_HTML.png", width: 84%)]]
 ]
 
 值得指出的是，没有一种设计思维模型代表线性过程。设计思维模型中总会加入“循环图标”（见图 3.1），这意味着可以在这些状态之间来回切换，产生新内容、加以分析、再切换，且常常重新开始整个过程。我们的思维模式在设计阶段与心理状态之间转换：发散思维与收敛思维，以及分析与综合（Brown, 2008, 2009）。无论设计实践采用哪种模型，设计过程中的每一步都通向一个创造性解决方案，用以应对已知的或未知的问题。本章以双钻模型（图 3.1）为例，展示从信息提取到决策制定的过程。

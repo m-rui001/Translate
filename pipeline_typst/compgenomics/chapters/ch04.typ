@@ -31,7 +31,7 @@
 
 乍看之下，从表格中可能看不出这一点，但如果我们为每位患者绘制基因表达谱（如 #ref(<fig-expPlot>) 所示），就会发现患者 1 和患者 2 的表达谱彼此之间比患者 3 或患者 4 更为相似。
 
-#figure(image("../figures/expPlot-1.svg", width: 50.0%),
+#figure(image("../figures/expPlot-1.png", width: 50.0%),
   caption: [     不同患者的基因表达值。某些患者的基因表达值彼此相似。   ]
 )
 <fig-expPlot>
@@ -135,7 +135,7 @@ hc=hclust(d,method="complete")
 plot(hc)
 ```
 
-#figure(image("../figures/toyClust-1.svg", width: 50.0%),
+#figure(image("../figures/toyClust-1.png", width: 50.0%),
   caption: [     距离矩阵的系统树图   ]
 )
 <fig-toyClust>
@@ -167,7 +167,7 @@ pheatmap(mat,show_rownames=FALSE,show_colnames=FALSE,
          clustering_distance_cols="euclidean")
 ```
 
-#figure(image("../figures/heatmap1-1.svg", width: 50.0%),
+#figure(image("../figures/heatmap1-1.png", width: 50.0%),
   caption: [     白血病患者基因表达值的热图。每一列代表一位患者。各列依据基因表达进行聚类，并按疾病类型（ALL、AML、CLL、CML 或非白血病）以颜色编码   ]
 )
 <fig-heatmap1>
@@ -184,7 +184,7 @@ plot(hcl,labels = FALSE, hang= -1)
 rect.hclust(hcl, h = 80, border = "red")
 ```
 
-#figure(image("../figures/hclustNcut-1.svg", width: 50.0%),
+#figure(image("../figures/hclustNcut-1.png", width: 50.0%),
   caption: [     通过层次聚类得到的白血病患者树状图。矩形显示了在 `height=80` 处切割树时我们将得到的聚类。   ]
 )
 <fig-hclustNcut>
@@ -289,7 +289,7 @@ legend("bottomright",
        border=NA,box.col=NA)
 ```
 
-#figure(image("../figures/kmeansmds-1.svg", width: 50.0%),
+#figure(image("../figures/kmeansmds-1.png", width: 50.0%),
   caption: [     在多维标度图上展示 k-means 聚类的成员归属   ]
 )
 <fig-kmeansmds>
@@ -317,7 +317,7 @@ pamclu=cluster::pam(t(mat),k=5)
 plot(silhouette(pamclu),main=NULL)
 ```
 
-#figure(image("../figures/sill-1.svg", width: 50.0%),
+#figure(image("../figures/sill-1.png", width: 50.0%),
   caption: [     使用 `k=5` 的 k-medoids 聚类轮廓系数   ]
 )
 <fig-sill>
@@ -332,7 +332,7 @@ plot(2:7,Ks,xlab="k",ylab="av. silhouette",type="b",
      pch=19)
 ```
 
-#figure(image("../figures/sillav-1.svg", width: 40.0%),
+#figure(image("../figures/sillav-1.png", width: 40.0%),
   caption: [     `k` 取 2 到 7 之间各值时 k-medoids 聚类的平均轮廓系数   ]
 )
 <fig-sillav>
@@ -363,7 +363,7 @@ pam.gap= clusGap(t(mat), FUN = pam1, K.max = 8,B=50)
 plot(pam.gap, main = "Gap statistic for the 'Leukemia' data")
 ```
 
-#figure(image("../figures/clusGap-1.svg", width: 50.0%),
+#figure(image("../figures/clusGap-1.png", width: 50.0%),
   caption: [     使用 k-medoids（pam）算法对白血病数据集聚类的 gap 统计量。   ]
 )
 <fig-clusGap>
@@ -406,7 +406,7 @@ plot(mat[rownames(mat)=="ENSG00000100504",],
      xlab="PYGL (ENSG00000100504)")
 ```
 
-#figure(image("../figures/scatterb4PCA-1.svg", width: 60.0%),
+#figure(image("../figures/scatterb4PCA-1.png", width: 60.0%),
   caption: [     白血病患者中 CD33 和 PYGL 基因的表达值。   ]
 )
 <fig-scatterb4PCA>
@@ -460,7 +460,7 @@ arrows(x0=0, y0=0, x1 = 0,
          y1 = -1,col="gray",lwd=3)
 ```
 
-#figure(image("../figures/pcaRot-1.svg", width: 60.0%),
+#figure(image("../figures/pcaRot-1.png", width: 60.0%),
   caption: [     PCA 的几何解释：找到指向方差最大方向的特征向量。特征向量可以用作新的坐标系。   ]
 )
 <fig-pcaRot>
@@ -481,7 +481,7 @@ eigen(cov.mat) # obtain eigen decomposition for eigen values and vectors
 <singular-value-decomposition-and-principal-component-analysis>
 计算 PCA 更常用的方法是通过所谓的奇异值分解（SVD）。这带来了对 PCA 的另一种解释，称为“潜因子”或“潜成分”解释。稍后我们会更清楚地说明“潜因子”的含义。SVD 是一种矩阵分解算法，它将输入矩阵 $X$ 分解为如下三个矩阵：$upright(X) = U S V^T$。本质上，许多矩阵都可以分解为多个矩阵的乘积，本章稍后还会介绍其他技术。奇异值分解如 #ref(<fig-SVDcartoon>) 所示。$U$ 是以特征阵列（eigenarrays）为列的矩阵，其维度与输入矩阵相同；在其他地方你可能会看到这些列被称为特征测定（eigenassays）。$S$ 是对角线上包含奇异值的矩阵。奇异值也被称为特征值，其平方与每个特征向量所解释的变异成正比。最后，矩阵 $V^T$ 的行包含特征向量。其解释仍然与之前相同。从几何上看，特征向量指向数据中方差最大的方向，它们彼此不相关，或在几何上相互正交。这些解释与我们之前所做的完全一致。唯一的细微差别是，分解似乎输出的是 $V^T$，它只是矩阵 $V$ 的转置。不过，R 中的 SVD 算法通常返回矩阵 $V$。如果你想要特征向量，只需使用矩阵 $V$ 的列或 $V^T$ 的行即可。
 
-#figure(image("../figures/SVDcartoon.svg", width: 60.0%),
+#figure(image("../figures/SVDcartoon.png", width: 60.0%),
   caption: [     用图解释奇异值分解（SVD）。   ]
 )
 <fig-SVDcartoon>
@@ -505,7 +505,7 @@ pr=prcomp(t(mat),center=TRUE,scale=TRUE) # apply PCA on transposed matrix
 plot(pr$x[,1],pr$x[,2],col=as.factor(annotation_col$LeukemiaType))
 ```
 
-#figure(image("../figures/svd-1.svg", width: 65.0%),
+#figure(image("../figures/svd-1.png", width: 65.0%),
   caption: [     对矩阵及其转置进行 SVD   ]
 )
 <fig-svd>
@@ -516,14 +516,14 @@ plot(pr$x[,1],pr$x[,2],col=as.factor(annotation_col$LeukemiaType))
 <eigenvectors-as-latent-factorsvariables>
 最后，我们可以通过 SVD 引入 PCA 的潜因子解释。如前所述，特征向量也可以被解释为由多个基因共享的表达程序，例如在测量取自不同时间点的样本的基因表达时的细胞周期表达程序。在这种解释下，表达程序的线性组合构成了基因的表达谱。线性组合就是将表达程序乘以一个权重再相加。我们的 $U S V^T$ 矩阵乘法可以被重新整理以得到这样的理解：我们可以将特征数组 $U$ 与对角特征值矩阵 $S$ 相乘，得到一个称为 $W$ 的 m×n 权重矩阵，即 $W = U S$，然后我们可以把等式改写为权重矩阵与特征向量矩阵的乘积 $X = W V^T$，如 #ref(<fig-SVDasWeigths>) 所示。
 
-#figure(image("../figures/SVDasWeights.svg", width: 70.0%),
+#figure(image("../figures/SVDasWeights.png", width: 70.0%),
   caption: [     重组为 m×n 权重矩阵与特征向量乘积的奇异值分解（SVD）   ]
 )
 <fig-SVDasWeigths>
 
 经过这一简单变换后，事情就很清楚了：如果特征向量代表表达程序，那么它们的线性组合就构成了单个基因的表达谱。举例来说，我们可以展示前两个特征向量以一定权重线性组合，能够近似基因表达矩阵中某个假设基因的表达谱。#ref(<fig-SVDlatentExample>) 展示了特征向量 1 和特征向量 2 以 $W$ 矩阵中的某些权重组合后，可以近似我们示例基因的基因表达模式。
 
-#figure(image("../figures/SVDlatentExample.svg", width: 55.0%),
+#figure(image("../figures/SVDlatentExample.png", width: 55.0%),
   caption: [     一个基因的基因表达可以被视为特征向量的线性组合。   ]
 )
 <fig-SVDlatentExample>
@@ -538,7 +538,7 @@ plot(pr$x[,1],pr$x[,2],col=as.factor(annotation_col$LeukemiaType))
 <independent-component-analysis-ica>
 我们首先从独立成分分析（ICA）开始，它是 PCA 的扩展。ICA 算法将给定矩阵 $X$ 分解如下：$X = S A$ \(Hyvärinen 2013)。$A$ 的行可以类似地解释为特征基因（eigengenes），$S$ 的列可以解释为特征数组。这些成分在文献中有时被称为元基因（metagenes）和元样本（metasamples）。传统上，$S$ 被称为源矩阵，$A$ 被称为混合矩阵。ICA 是为解决一个称为“盲源分离”的问题而发展起来的。在这个问题中，多个麦克风录制来自多种乐器的声音，任务是分离出各原始乐器的声音，因为每个麦克风录制的都是声音的组合。从这个角度看，矩阵 $S$ 包含原始信号（来自不同乐器的声音），$A$ 中的权重标识了它们的线性组合，而 $A$ 与 $S$ 的乘积构成了矩阵 $X$，即来自不同麦克风的观测信号。带着这种解释，如果我们的兴趣严格在于代表隐藏表达程序的表达模式，我们会看到基因×样本矩阵被转置为样本×基因矩阵，这样 $S$ 的列就代表这些表达模式，这里称为“元基因”，希望它们能代表不同的表达程序（#ref(<fig-ICAcartoon>)）。
 
-#figure(image("../figures/ICAcartoon.svg", width: 55.0%),
+#figure(image("../figures/ICAcartoon.png", width: 55.0%),
   caption: [     独立成分分析（ICA）   ]
 )
 <fig-ICAcartoon>
@@ -553,7 +553,7 @@ ica.res=fastICA(t(mat),n.comp=2) # apply ICA
 plot(ica.res$S[,1],ica.res$S[,2],col=as.factor(annotation_col$LeukemiaType))
 ```
 
-#figure(image("../figures/fastICAex-1.svg", width: 50.0%),
+#figure(image("../figures/fastICAex-1.png", width: 50.0%),
   caption: [     经 ICA 降维后每位患者白血病基因表达值的展示。   ]
 )
 <fig-fastICAex>
@@ -562,7 +562,7 @@ plot(ica.res$S[,1],ica.res$S[,2],col=as.factor(annotation_col$LeukemiaType))
 <non-negative-matrix-factorization-nmf>
 非负矩阵分解算法是一系列旨在将矩阵 $X$ 分解为矩阵 $W$ 与 $H$ 的乘积 $X = W H$ 的算法（#ref(<fig-NMFcartoon>)）\(Lee and Seung 2001)。其约束条件是 $W$ 和 $H$ 必须包含非负值，$X$ 也必须如此。这非常适合基因表达等不可能出现负值的数据集。这也意味着组分或潜在因子具有可加性。这与如下观点一致：一个基因在多个样本间的表达模式是多个元基因（metagene）的加权和。与 ICA 和 SVD/PCA 不同，元基因之间绝不能以相减的方式组合。从这个意义上说，元基因所捕获的表达程序是以加法方式组合的。
 
-#figure(image("../figures/NMFcartoon.svg", width: 70.0%),
+#figure(image("../figures/NMFcartoon.png", width: 70.0%),
   caption: [     非负矩阵分解小结   ]
 )
 <fig-NMFcartoon>
@@ -581,7 +581,7 @@ h <- coef(res)  # get H
 plot(h[1,],h[3,],col=as.factor(annotation_col$LeukemiaType),pch=19)
 ```
 
-#figure(image("../figures/nmfCode-1.svg", width: 60.0%),
+#figure(image("../figures/nmfCode-1.png", width: 60.0%),
   caption: [     经 NMF 降维后，每位患者的白血病基因表达值。图中使用的是组分 1 和组分 3。   ]
 )
 <fig-nmfCode>
@@ -643,7 +643,7 @@ plot(isomds$points,pch=19,col=as.factor(annotation_col$LeukemiaType),
      main="isotonic MDS")
 ```
 
-#figure(image("../figures/mds2-1.svg", width: 60.0%),
+#figure(image("../figures/mds2-1.png", width: 60.0%),
   caption: [     经经典 MDS 和等距 MDS 降维后，每位白血病患者在各降维维度上的基因表达值。   ]
 )
 <fig-mds2>
@@ -688,7 +688,7 @@ legend("bottomleft",
        border=NA,box.col=NA)
 ```
 
-#figure(image("../figures/tsne-1.svg", width: 60.0%),
+#figure(image("../figures/tsne-1.png", width: 60.0%),
   caption: [     白血病表达数据集的 t-SNE   ]
 )
 <fig-tsne>

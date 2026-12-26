@@ -147,7 +147,7 @@
 
 #codeblock("library(sf)\npolygon <- po <- st_polygon(list(rbind(c(0,0), c(1,0), c(1,1), c(0,1), c(0,0))))\np0 <- st_polygon(list(rbind(c(-1,-1), c(2,-1), c(2,2), c(-1,2), c(-1,-1))))\nline <- li <- st_linestring(rbind(c(.5, -.5), c(.5, 0.5)))\ns <- st_sfc(po, li)\n\npar(mfrow = c(3,3))\npar(mar = c(1,1,1,1))\n\n# \"1020F1102\"\n# 1: 1\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"I(pol)\",intersect(),\"I(line) = 1\")))\nlines(rbind(c(.5,0), c(.5,.495)), col = 'red', lwd = 2)\npoints(0.5, 0.5, pch = 1)\n\n# 2: 0\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"I(pol)\",intersect(),\"B(line) = 0\")))\npoints(0.5, 0.5, col = 'red', pch = 16)\n\n# 3: 2\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"I(pol)\",intersect(),\"E(line) = 2\")))\nplot(po, col = '#ff8888', add = TRUE)\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', add = TRUE)\n\n# 4: 0\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"B(pol)\",intersect(),\"I(line) = 0\")))\npoints(.5, 0, col = 'red', pch = 16)\n\n# 5: F\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"B(pol)\",intersect(),\"B(line) = F\")))\n\n# 6: 1\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"B(pol)\",intersect(),\"E(line) = 1\")))\nplot(po, border = 'red', col = NA, add = TRUE, lwd = 2)\n\n# 7: 1\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"E(pol)\",intersect(),\"I(line) = 1\")))\nlines(rbind(c(.5, -.5), c(.5, 0)), col = 'red', lwd = 2)\n\n# 8: 0\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"E(pol)\",intersect(),\"B(line) = 0\")))\npoints(.5, -.5, col = 'red', pch = 16)\n\n# 9: 2\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', main = expression(paste(\"E(pol)\",intersect(),\"E(line) = 2\")))\nplot(p0 / po, col = '#ff8888', add = TRUE)\nplot(s, col = c(NA, 'darkgreen'), border = 'blue', add = TRUE)", size: 6.8pt)
 
-#figr("3.2", [DE-9IM：多边形（行）与线串（列）的内部、边界和外部之间的交集，用红色标出], "figures/fig_3_2.svg", width: 74%)
+#figr("3.2", [DE-9IM：多边形（行）与线串（列）的内部、边界和外部之间的交集，用红色标出], "figures/fig_3_2.png", width: 74%)
 
 图 3.2 展示了多边形与线串的 I、B、E 分量之间的交集，以红色标出；子图标题给出这些交集的维度（0、1、2 或 F）。多边形与线几何之间的关系是这些维度的串联：
 
@@ -196,7 +196,7 @@
 
 #codeblock("par(mar = rep(0,4), mfrow = c(1, 3))\nset.seed(133331)\nmp <- st_multipoint(matrix(runif(20), 10))\nplot(mp, cex = 2)\nplot(st_convex_hull(mp), add = TRUE, col = NA, border = 'red')\nbox()\nplot(mp, cex = 2)\nplot(st_voronoi(mp), add = TRUE, col = NA, border = 'red')\nbox()\nplot(mp, cex = 2)\nplot(st_triangulate(mp), add = TRUE, col = NA, border = 'darkgreen')\nbox()", size: 7.3pt)
 
-#figr("3.3", [对一组点：左为凸包（红色）；中为 Voronoi 多边形；右为 Delaunay 三角剖分], "figures/fig_3_3.svg", width: 83%)
+#figr("3.3", [对一组点：左为凸包（红色）；中为 Voronoi 多边形；右为 Delaunay 三角剖分], "figures/fig_3_3.png", width: 83%)
 
 === 3.2.6　二元变换器
 
@@ -215,7 +215,7 @@ n 元 `intersection` 和 `difference` 接受单个参数，但（顺序地）作
 
 #codeblock("par(mar = rep(.1, 4), mfrow = c(1, 2))\nsq <- function(pt, sz = 1) st_polygon(list(rbind(c(pt - sz), \n  c(pt[1] + sz, pt[2] - sz), c(pt + sz), c(pt[1] - sz, pt[2] + sz), c(pt - sz))))\nx <- st_sf(box = 1:3, st_sfc(sq(c(0, 0)), sq(c(1.7, -0.5)), sq(c(0.5, 1))))\nplot(st_geometry(x), col = NA, border = sf.colors(3, categorical = TRUE), lwd = 3)\nplot(st_intersection(st_geometry(x)), col = sf.colors(7, categorical=TRUE, alpha = .5))", size: 7.3pt)
 
-#figr("3.4", [左：三个重叠的正方形——如何识别三个正方形全部重叠的小方框？右：唯一且互不重叠的 n 元交集], "figures/fig_3_4.svg", width: 96%)
+#figr("3.4", [左：三个重叠的正方形——如何识别三个正方形全部重叠的小方框？右：唯一且互不重叠的 n 元交集], "figures/fig_3_4.png", width: 96%)
 
 类似地，可以通过构造差集 $\{s_1, s_2 - s_1, s_3 - s_2 - s_1, ...\}$，从集合 $\{s_1, s_2, s_3, ...\}$ 计算 n 元#emph[差集]。图 3.5 展示了原始集合（左）以及将其顺序反转后的集合（右），以说明这里的结果依赖于输入几何的顺序。同样，得到的几何互不重叠。
 
@@ -261,7 +261,7 @@ $ d_i = d_0 + [i times delta, (i+1) times delta) $
 
 #codeblock("library(stars) |> suppressPackageStartupMessages()\npar(mar = rep(1, 4))\nls <- st_sf(a = 2, st_sfc(st_linestring(rbind(c(0.1, 0), c(1, .9)))))\ngrd <- st_as_stars(st_bbox(ls), nx = 10, ny = 10, xlim = c(0, 1.0), ylim = c(0, 1),\n   values = -1)\nr <- st_rasterize(ls, grd, options = \"ALL_TOUCHED=TRUE\")\nr[r == -1] <- NA\nplot(st_geometry(st_as_sf(grd)), border = 'orange', col = NA, \n     reset = FALSE, key.pos = NULL)\nplot(r, axes = FALSE, add = TRUE, breaks = \"equal\", main = NA) # ALL_TOUCHED=FALSE;\nplot(ls, add = TRUE, col = \"red\", lwd = 2)", size: 7.3pt)
 
-#figr("3.6", [栅格化伪影：由于只有左上角属于栅格像元，只有接触红线且位于对角线以下的像元被栅格化], "figures/fig_3_6.svg", width: 66%)
+#figr("3.6", [栅格化伪影：由于只有左上角属于栅格像元，只有接触红线且位于对角线以下的像元被栅格化], "figures/fig_3_6.png", width: 66%)
 
 用左闭右开区间对时间维度进行镶嵌非常常见，它反映了 R 中 #strong[xts] 等时间序列软件所隐含的假设：时间戳表示时间区间的起点。不同模型可以组合：可以使用简单要素多边形对空间进行镶嵌，并与时间的规则镶嵌相结合，从而覆盖一个时空#emph[矢量数据立方体]。栅格与矢量数据立方体将在第 6 章讨论。
 

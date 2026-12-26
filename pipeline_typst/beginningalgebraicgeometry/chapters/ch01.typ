@@ -46,7 +46,7 @@ $ f(a_1, dots, a_n) = 0, $
 $ f = y - x^2 in RR[x, y], $
 则 $f$ 在点 $(0, 0)$ 处消失，也在点 $(1, 1)$、点 $(2, 4)$、点 $(-1, 1)$ 等处消失。$AA_R^2$ 中使 $f = y - x^2$ 消失的所有点构成的集合形成熟悉的抛物线。这是我们第一次品尝代数几何：一个代数对象（即环 $RR[x, y]$ 中的元素 $y - x^2$）引导我们得到一个几何对象（抛物线）。
 
-#fig("1.1", [抛物线 $y = x^2$ 的实数点集], image("../figures/fig-13.svg", width: 33%))
+#fig("1.1", [抛物线 $y = x^2$ 的实数点集], image("../figures/fig-13.png", width: 33%))
 
 更一般地，可以研究 $AA^n$ 中使一个（可能无限的）多项式集合的每个元素都消失的点集。
 
@@ -62,9 +62,9 @@ $ f = y - x^2 in RR[x, y], $
 ])
 
 #fig("1.2", [三条平面曲线：$V(x^2+y^2-1)$、$V(y^2-x^3-x^2)$ 与 $V(y^2-(x+1)^3)$], figrow((
-  image("../figures/fig-14.svg", width: 100%),
-  image("../figures/fig-15.svg", width: 100%),
-  image("../figures/fig-16.svg", width: 100%),
+  image("../figures/fig-14.png", width: 100%),
+  image("../figures/fig-15.png", width: 100%),
+  image("../figures/fig-16.png", width: 100%),
 )))
 
 #ex("1.4", title: [$AA_R^3$ 中的曲面], [

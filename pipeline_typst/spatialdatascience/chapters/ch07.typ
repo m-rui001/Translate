@@ -77,7 +77,7 @@ R 包 #strong[sf]（Pebesma 2018）旨在继承并取代 R 包 #strong[sp]、#st
 
 #codeblock("plot(st_geometry(nc7))\nplot(st_geometry(nc5), add = TRUE, border = \"brown\")\ncc = st_coordinates(st_centroid(st_geometry(nc7)))\ntext(cc, labels = 1:nrow(nc7), col = \"blue\")", size: 7.3pt)
 
-#figr("7.2", [北卡罗来纳州前七个县], "figures/fig_7_2.svg", width: 96%)
+#figr("7.2", [北卡罗来纳州前七个县], "figures/fig_7_2.png", width: 96%)
 
 图 7.2 展示了如何理解前五个县与前七个县的交集。我们可以把稀疏逻辑矩阵转换为稠密矩阵：
 
@@ -123,7 +123,7 @@ R 包 #strong[sf]（Pebesma 2018）旨在继承并取代 R 包 #strong[sp]、#st
 
 #codeblock("og <- st_geometry(orange)\nbuf50 <- st_buffer(og, units::set_units(50, km))\nall <- c(buf50, st_geometry(o50))\nplot(st_geometry(o50), lwd = 2, extent = all)\nplot(og, col = 'orange', add = TRUE)\nplot(buf50, add = TRUE, col = NA, border = 'brown')\nplot(st_geometry(nc), add = TRUE, border = 'grey')", size: 7.3pt)
 
-#figr("7.3", [Orange 县（橙色）、50 km 半径内的县（黑色）、Orange 县周围 50 km 缓冲区（棕色）以及其余县（灰色）], "figures/fig_7_3.svg", width: 90%)
+#figr("7.3", [Orange 县（橙色）、50 km 半径内的县（黑色）、Orange 县周围 50 km 缓冲区（棕色）以及其余县（灰色）], "figures/fig_7_3.png", width: 90%)
 
 == 7.2　空间连接
 
@@ -159,7 +159,7 @@ R 包 #strong[sf]（Pebesma 2018）旨在继承并取代 R 包 #strong[sp]、#st
 
 #codeblock("par(mfrow = c(1, 2))\npar(mar = c(2.1, 2.1, 1.2, .5))\northo <- st_crs(\"+proj=ortho +lon_0=50 +lat_0=45\")\npol |> st_transform(ortho) |> plot(axes = TRUE, graticule = TRUE, \n                                   main = 's2geometry')\npt |> st_transform(ortho) |> plot(add = TRUE, pch = 16, col = 'red')\n# second plot:\nplot(pol, axes = TRUE, graticule = TRUE, main = 'GEOS')\nplot(pt, add = TRUE, pch = 16, col = 'red')", size: 7.3pt)
 
-#figr("7.5", [相交取决于我们使用测地线/大圆弧（左：s2）还是笛卡尔坐标（右）], "figures/fig_7_5.svg", width: 83%)
+#figr("7.5", [相交取决于我们使用测地线/大圆弧（左：s2）还是笛卡尔坐标（右）], "figures/fig_7_5.png", width: 83%)
 
 如果希望 #strong[sf] 把大地坐标当作笛卡尔坐标使用，可以关闭 #strong[s2]：
 
@@ -247,7 +247,7 @@ R 包 #strong[sf]（Pebesma 2018）旨在继承并取代 R 包 #strong[sp]、#st
 
 #codeblock("plot(r[b][,,,1], reset = FALSE)\nplot(b, border = 'brown', lwd = 2, col = NA, add = TRUE)", size: 7.3pt)
 
-#figr("7.6", [Landsat 7 影像的中心圆形区域（波段 1）], "figures/fig_7_6.svg", width: 74%)
+#figr("7.6", [Landsat 7 影像的中心圆形区域（波段 1）], "figures/fig_7_6.png", width: 74%)
 
 其中我们看到空间对象外部的像元被赋予 `NA` 值。该对象仍然具有相对于 `r` 的 `offset` 和 `delta` 值的维度索引；我们可以用以下方式把这些索引重置为新的 `offset`：
 
@@ -411,7 +411,7 @@ GDAL 库通常附带若干可执行二进制程序，即用于数据转换和处
 
 #codeblock("de_nuts1 <- read_sf(\"data/de_nuts1.gpkg\")\nst_as_sf(st_apply(aq, 1, mean, na.rm = TRUE)) |>\n    plot(reset = FALSE, pch = 16, extent = de_nuts1)\nst_union(de_nuts1) |> plot(add = TRUE)", size: 7.3pt)
 
-#figr("7.12", [$"PM"_(10)$ 监测站位置，显示均值], "figures/fig_7_12.svg", width: 74%)
+#figr("7.12", [$"PM"_(10)$ 监测站位置，显示均值], "figures/fig_7_12.png", width: 74%)
 
 我们可以把这些站点时间序列聚合为区域均值，主要作为简单练习。为此，我们使用 `stars` 对象的 `aggregate` 方法：
 
@@ -427,7 +427,7 @@ GDAL 库通常附带若干可执行二进制程序，即用于数据转换和处
 
 #codeblock("library(xts) |> suppressPackageStartupMessages()\nplot(as.xts(a)[,4], main = de_nuts1$NAME_1[4])", size: 7.3pt)
 
-#figr("7.14", [单个州的区域平均 $"PM"_(10)$ 时间序列], "figures/fig_7_14.svg", width: 83%)
+#figr("7.14", [单个州的区域平均 $"PM"_(10)$ 时间序列], "figures/fig_7_14.png", width: 83%)
 
 === 7.5.2　示例：布里斯托尔起止点数据立方体
 
@@ -435,7 +435,7 @@ GDAL 库通常附带若干可执行二进制程序，即用于数据转换和处
 
 #codeblock("library(spDataLarge)\nplot(st_geometry(bristol_zones), axes = TRUE, graticule = TRUE)\nplot(st_geometry(bristol_zones)[33], col = 'red', add = TRUE)", size: 7.3pt)
 
-#figr("7.15", [英国布里斯托尔的起止点数据分区，其中 33 号区（E02003043）标为红色], "figures/fig_7_15.svg", width: 90%)
+#figr("7.15", [英国布里斯托尔的起止点数据分区，其中 33 号区（E02003043）标为红色], "figures/fig_7_15.png", width: 90%)
 
 OD 计数存储在表 `bristol_od` 中，非零 OD 对作为记录，交通方式作为变量：
 
@@ -475,7 +475,7 @@ OD 计数存储在表 `bristol_od` 中，非零 OD 对作为记录，交通方�
 
 #codeblock("plot(adrop(odm[,,33]) + 1, logz = TRUE)", size: 7.3pt)
 
-#figr("7.16", [按交通方式切片的 33 号终点区 OD 矩阵], "figures/fig_7_16.svg", width: 83%)
+#figr("7.16", [按交通方式切片的 33 号终点区 OD 矩阵], "figures/fig_7_16.png", width: 83%)
 
 结果如图 7.16 所示。这样取子集时，由于第一个参数为空，我们取所有属性（只有一个：N）；取所有起点区域（第二个参数为空）；取 33 号终点区（第三个参数）；以及所有交通方式（第四个参数为空或缺失）。
 
@@ -509,7 +509,7 @@ OD 计数存储在表 `bristol_od` 中，非零 OD 对作为记录，交通方�
 
 #codeblock("x <- (c(o, d, along = list(od = c(\"origin\", \"destination\"))))\nplot(x, logz = TRUE)", size: 7.3pt)
 
-#figr("7.17", [按起点（左）或终点（右）求和的总通勤量], "figures/fig_7_17.svg", width: 83%)
+#figr("7.17", [按起点（左）或终点（右）求和的总通勤量], "figures/fig_7_17.png", width: 83%)
 
 结果如图 7.17 所示。
 
@@ -517,7 +517,7 @@ OD 计数存储在表 `bristol_od` 中，非零 OD 对作为记录，交通方�
 
 #codeblock("library(units)\na <- set_units(st_area(st_as_sf(o)), km^2)\no$sum_km <- o$sum / a\nd$sum_km <- d$sum / a\nod <- c(o[\"sum_km\"], d[\"sum_km\"], along = \n        list(od = c(\"origin\", \"destination\")))\nplot(od, logz = TRUE)", size: 7.3pt)
 
-#figr("7.18", [按起点区域面积（左）或终点区域面积（右）统计的每平方千米总通勤量], "figures/fig_7_18.svg", width: 83%)
+#figr("7.18", [按起点区域面积（左）或终点区域面积（右）统计的每平方千米总通勤量], "figures/fig_7_18.png", width: 83%)
 
 如图 7.18 所示。对这些总量进行归一化的另一种方式是除以人口规模。
 
@@ -545,7 +545,7 @@ OD 计数存储在表 `bristol_od` 中，非零 OD 对作为记录，交通方�
 
 #codeblock("file <- system.file(\"gpkg/nc.gpkg\", package=\"sf\")\nread_sf(file) |> \n    st_geometry() |>\n    st_as_stars() |>\n    plot(key.pos = 4)", size: 7.3pt)
 
-#figr("7.19", [使用 `st_as_stars` 栅格化矢量几何], "figures/fig_7_19.svg", width: 90%)
+#figr("7.19", [使用 `st_as_stars` 栅格化矢量几何], "figures/fig_7_19.png", width: 90%)
 
 这里，`st_as_stars` 可以通过参数控制像元大小、像元数量和/或范围。对于中心点位于几何外部的像元返回值 0，对于中心点位于几何内部或边界上的像元返回值 1。栅格化已有要素使用 `st_rasterize` 完成，如图 1.5 中也展示了这一点：
 
@@ -555,7 +555,7 @@ OD 计数存储在表 `bristol_od` 中，非零 OD 对作为记录，交通方�
 
 #codeblock("read_sf(file) |>\n    st_cast(\"MULTILINESTRING\") |>\n    select(CNTY_ID) |>\n    st_rasterize() |>\n    plot(key.pos = 4)", size: 7.3pt)
 
-#figr("7.20", [栅格化北卡罗来纳州各县边界], "figures/fig_7_20.svg", width: 90%)
+#figr("7.20", [栅格化北卡罗来纳州各县边界], "figures/fig_7_20.png", width: 90%)
 
 == 7.7　坐标变换与转换
 

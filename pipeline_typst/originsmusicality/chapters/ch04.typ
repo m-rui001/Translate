@@ -124,8 +124,8 @@ Huron（2001）表明，大多数西方声部进行规则（如何创作复调�
 
 #fig-multi(
   (
-    image("../figures/fig4_3a.svg", width: 46%),
-    image("../figures/fig4_3b.svg", width: 60%),
+    image("../figures/fig4_3a.png", width: 46%),
+    image("../figures/fig4_3b.png", width: 60%),
   ),
   num: "4.3",
   caption: [音高的高声部优势效应（面板 A 与 B）与时间的低声部优势效应（面板 C 与 D）。],

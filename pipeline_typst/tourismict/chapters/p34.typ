@@ -58,7 +58,7 @@ C.-H。陈等人。
 
 #psub(0.053, [(0.767)])
 
-#figimg(1, [PLS结构模型], "figures/p34_f1.svg", width: 94%)
+#figimg(1, [PLS结构模型], "figures/p34_f1.png", width: 94%)
 
 #psec(5, [讨论与结论])
 

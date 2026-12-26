@@ -53,7 +53,7 @@ $g_(upright(Y M)) = 1$ 和 $mu_(upright(R)) = 1$。此外，因子
 $alpha_(upright(Y M)) mu_(upright(R))^(\( 4 - D \)) \/ \( 4 pi \)^(\( D - 2 \) \/ 2)$
 也将被省略，因为它们同样可以在计算结束时恢复。
 
-#fig-box("3.1", "/figures/ch3_loopamps_01_cn.svg", [示例环形拓扑图。(a) 三角形；(b) 盒图；(c) 两圈双盒图。])
+#fig-box("3.1", "/figures/ch3_loopamps_01_cn.png", [示例环形拓扑图。(a) 三角形；(b) 盒图；(c) 两圈双盒图。])
 
 在单圈层次上，所有拓扑都具有 $n$ 边形的形式，并带有一个可能的分子函数
 $N$，

@@ -24,7 +24,7 @@
 
 在测试水生生物对化学刺激的行为响应时，少数类似装置已成为领域标准，包括双通道和多通道选择水槽以及 Y 型管或 T 型管（图 10.1）。选择水槽（图 10.1a）设计为使两种或更多水源流经中央选择区而不混合（Jutfelt et al. 2017）。为实现层流，水源必须具有相似温度和密度，否则会在选择区内混合。生物可在选择区自由移动，常可沿水槽一侧臂上移；通过生物在水源中停留时间长短可推断其偏好或回避。
 
-#fig("10.1", "figures/fig10_1.svg", [历史上用于测试海洋生物化学感受行为的仪器示意图。（a）双通道选择水槽；（b）Y 型管。])
+#fig("10.1", "figures/fig10_1.png", [历史上用于测试海洋生物化学感受行为的仪器示意图。（a）双通道选择水槽；（b）Y 型管。])
 
 Y 型和 T 型管（图 10.1b）工作原理与选择水槽类似，但有轻微而重要的差异。Y 型和 T 型管通常有两个臂，两个独立水源从中流入选择区（Davenport 1950）；但与双通道和多通道选择水槽不同，水会在整个选择区混合。在此类实验装置中，可通过生物游入某一臂并在其中停留时间多于另一臂或初始选择区来推断偏好。回避行为通常难以用这些方法测试，因为个体必须首先朝向不利线索移动才能到达无刺激的臂。
 
@@ -42,7 +42,7 @@ Y 型和 T 型管（图 10.1b）工作原理与选择水槽类似，但有轻微
 
 在毛蚴和尾蚴阶段，复殖吸虫仅有很短时间定位新宿主。通常未暴露于任何化学刺激时，此阶段主动物种会不规则游动或保持相对静止（Niewiadomska and Pojmańska 2011; Haas 2003）。然而，暴露于多种化学刺激可在毛蚴和尾蚴阶段引发各种响应。总体而言，毛蚴阶段个体被多种小分子有机化合物吸引，其中许多与螺组织和黏液相关（Haas 2003）。当暴露于中间软体动物宿主的化学引诱物时，许多毛蚴表现出化学动态响应（chemokinetic response），表现为随机转向和折返游动增加（图 10.2）。这包括曼氏血吸虫 *Schistosoma mansoni*（Haberl et al. 1995）、埃及血吸虫 *S. haematobium*（Haberl et al. 1995）、*Trichobilharzia ocellata*（Haas et al. 1995a; Hertel et al. 2006）、肝片吸虫 *Fasciola hepatica*（Haas et al. 1995a）和 *Echinostoma caproni*（Haberl et al. 2000）的毛蚴。化学分级分离确定 *S. mansoni*、*S. haematobium*、*T. ocellata*、*F. hepatica* 和 *E. caproni* 仅对称为“引诱毛蚴糖复合物”（MAGs）的可溶性大分子响应（Kalbe et al. 1997; Haberl et al. 2000; Haas 2003）。此外，宿主特异性化学刺激响应似乎随物种甚至某些情况下随物种毒株而异。*T. ocellata*、*T. franki*、*F. hepatica* 和埃及 *S. mansoni* 毒株暴露于其特定宿主螺条件水时表现化学动态响应；相反，*E. caproni* 和巴西 *S. mansoni* 毒株对宿主和非宿主螺条件水均表现化学动态响应（Kalbe et al. 1997; Haberl et al. 2000; Kock 2001; Hassan et al. 2003）。较罕见的，一些物种如日本血吸虫 *S. japonicum* 和 *Hypoderaeum conoideum* 能表现化学趋向响应，可识别化学引诱物方向并朝向线索源移动（Haas et al. 1995a, b）（图 10.2）。
 
-#fig("10.2", "figures/fig10_2.svg", [复殖吸虫毛蚴和尾蚴阶段使用的化学感应定向机制。化学趋向性指朝向较高化学信号浓度的定向响应；化学动态性指暴露于化学信号时启动或增强“搜索行为”［图来自 Haas（2003）］。])
+#fig("10.2", "figures/fig10_2.png", [复殖吸虫毛蚴和尾蚴阶段使用的化学感应定向机制。化学趋向性指朝向较高化学信号浓度的定向响应；化学动态性指暴露于化学信号时启动或增强“搜索行为”［图来自 Haas（2003）］。])
 
 虽然若干物种尾蚴在定位第二中间宿主或终宿主时依赖随机机会，许多其他物种似乎对化学刺激作出响应。对感染第二中间宿主（即另一螺）的尾蚴已观察到化学感受：*Echinostoma revolutum* 和 *Pseudechinoparyphium echinatum* 尾蚴对来自宿主的氨基酸、尿素和氨表现化学动态响应（Haas et al. 1995b; Körner and Haas 1998），而 *S. mansoni* 暴露于人皮肤表面提取物时表现类似响应（Brachs and Haas 2008）。*Hypoderaeum conoideum* 对肽表现化学趋向响应（Haas et al. 1995b）。然而化学定向似乎在感染哺乳动物、鸟类和鱼类等移动较快宿主的尾蚴中较不常见；对这些物种，化学刺激更常用于诱导和促进附着与穿透。*S. mansoni* 和 *S. haematobium* 暴露于 L-精氨酸时表现附着响应，暴露于脂肪酸时表现穿透响应。类似的脂肪酸相关穿透响应见于若干其他物种，包括 *S. spindale*、*S. japonicum*、*Orientobilharzia turkestanica*、*T. ocellata*、*Austrobilharzia variglandis*、*Diplostomum spathaceum* 和 *Acanthostomum brauni*。*O. turkestanica* 暴露于皮肤表面提取物时表现附着响应；*T. ocellata* 对神经酰胺和胆固醇响应，*A. brauni* 对含唾液酸的糖蛋白响应，*Opisthorchis viverrini* 对糖胺聚糖响应（Haas 2003 及其中参考文献）。
 
@@ -74,7 +74,7 @@ Y 型和 T 型管（图 10.1b）工作原理与选择水槽类似，但有轻微
 
 在其宿主寻找行为中，化学线索似乎很重要。在无任何化学刺激时，*L. salmonis* 以节省能量的方式游泳，仅维持深度（Heuch et al. 1995）。一旦检测到宿主线索，个体表现出宿主搜索行为，包括绕圈或螺旋游动并朝向线索源游动（Genna 2002; Bailey et al. 2006）。化学线索可能在较大尺度上引导 *L. salmonis* 趋向鲑鱼群，并在更小尺度上定向和激活搜索行为（Mordue Luntz and Birkett 2009）。此外，当在 Y 型管中于成体前处女雌性化学线索和对照海水之间选择时，成体雄性在含雌性信号的水中停留时间显著更长（Ingvarsdóttir et al. 2002a）（图 10.3）。
 
-#fig("10.3", "figures/fig10_3.svg", [*Lepeophtheirus salmonis* 在 Y 型管中代表性行为示意图。（a）未暴露于化学信号时相关的低活动；（b）和（c）暴露于化学刺激时的高活动；此外（c）表示对化学刺激的强定向响应［改编自 Ingvarsdóttir et al.（2002a）］。])
+#fig("10.3", "figures/fig10_3.png", [*Lepeophtheirus salmonis* 在 Y 型管中代表性行为示意图。（a）未暴露于化学信号时相关的低活动；（b）和（c）暴露于化学刺激时的高活动；此外（c）表示对化学刺激的强定向响应［改编自 Ingvarsdóttir et al.（2002a）］。])
 
 电子显微镜和电生理记录有助于表明，*L. salmonis* 的嗅觉受体与许多其他节肢动物一样位于触角，特别是第一触角（Hull 1997; Ingvarsdóttir et al. 2002b）。电生理记录和行为试验还表明，除被宿主化学线索条件水吸引外，*L. salmonis* 还对非极性低分子量化合物（异佛尔酮；6-甲基-5-庚烯-2-酮）、低分子量水溶性化合物（Ingvarsdóttir et al. 2002b; Fields et al. 2007）以及源自 *Salmo salar* 的抗菌肽（cathelicidin-2）（Núñez-Acuña et al. 2018）响应。此外，在 Y 型管中暴露于非宿主 *Scophthalmus maximus* 来源的化合物（4-甲基喹唑啉；2-氨基苯乙酮）时，*L. salmonis* 不被吸引（Bailey et al. 2006）。
 
@@ -101,7 +101,7 @@ Gnathiid 等足类全球分布于从极地到热带海洋、从潮间带到深�
 
 在加勒比东北部，主要为夜行性的 gnathiid 物种 *Gnathia marleyi*（Farquharson et al. 2012）能仅利用化学线索定位鱼饵诱捕器中的宿主（Sikkel et al. 2011; Vondriska et al. 2020），且化学上更“渗漏”的受伤鱼比未受伤鱼更有吸引力（Jenkins et al. 2018）。仅释放化学线索的 gnathiid 诱捕器可吸引与同时释放视觉和化学线索的诱捕器相似数量的 gnathiids（Sikkel et al. 2011）；然而仅释放视觉线索而不释放化学线索的诱捕器吸引的 gnathiids 少于同时释放视觉和化学线索者（Sikkel et al. 2011），进一步支持化学线索在宿主寻找中比视觉更重要的观点。实验室实验也见类似结果：在双通道选择水槽中，*G. marleyi* 在常见宿主 *Haemulon flavolineatum* 化学线索条件水中的时间显著多于对照海水（Vondriska et al. 2020）。比较多种熟悉宿主物种（*H. flavolineatum*、*Lutjanus synagris*、*Holocentrus rufus* 和 *Stegastes diencaeus*）时，无论存在哪种宿主物种线索，*G. marleyi* 在水槽各水源中停留时间相似，提示利用不同宿主共有的化合物（Vondriska et al. 2020）（图 10.4）。
 
-#fig("10.4", "figures/fig10_4.svg", [*Gnathia marleyi* 在双通道选择水槽中暴露于宿主鱼化学线索时的行为响应示意图。*Gnathia marleyi* 对常见宿主 *Haemulon flavolineatum* 的化学线索有强烈趋向。在类似水槽试验中未表现对一种宿主优于另一种的偏好［改编自 Vondriska et al.（2020）］。])
+#fig("10.4", "figures/fig10_4.png", [*Gnathia marleyi* 在双通道选择水槽中暴露于宿主鱼化学线索时的行为响应示意图。*Gnathia marleyi* 对常见宿主 *Haemulon flavolineatum* 的化学线索有强烈趋向。在类似水槽试验中未表现对一种宿主优于另一种的偏好［改编自 Vondriska et al.（2020）］。])
 
 *Caecognathia* sp. 是日本琉球群岛附近水域常见的一种未描述 gnathiid 物种。这些 gnathiids 在定位同种个体交配时似乎至少部分依赖化学线索。雌性 *Caecognathia* sp. 变态到成体繁殖阶段所需时间显著长于雄性（Hayashi et al. 2020）。在实验室试验中，已摄食的末龄幼体 *Caecognathia* sp. 被完全发育雄性化学线索条件滤纸吸引（Hayashi et al. 2020）。此外，成体雌性对其他雌性线索无类似趋向，提示雌性聚集是由于被雄性吸引而非彼此吸引（Hayashi et al. 2020）。
 
@@ -115,7 +115,7 @@ Pinnotheridae 科是一类小型软体蟹，寄生于众多无脊椎动物，主
 
 几乎所有七鳃鳗在溪流中繁殖，寄生性七鳃鳗常可被其宿主鱼带离这些溪流很远（Johnson et al. 2014）。为重新定位这些溪流，源自溪流中幼虫的化学信号似乎至关重要（Buchinger et al. 2015; Fissette et al. 2021）（图 10.5）。暴露于幼虫化学物质可定向并促进搜索相关行为（如扫掠式游泳运动），见于繁殖年龄七鳃鳗（Vrieze et al. 2011; Fissette et al. 2021）。通过实验室和野外实验已鉴定若干潜在重要化学线索化合物，包括 petromyzonol 硫酸盐（PZS）（Bjerselius et al. 2000; Vrieze and Sorensen 2001）、allocholic acid（ACA）（Bjerselius et al. 2000; Vrieze and Sorensen 2001）、petromyzonamine 二硫酸盐（PADS）（Fine and Sorensen 2008）和 petromyzosterol 二硫酸盐（PSDS）（Fine and Sorensen 2008）。虽然这些化学线索化合物已被证明吸引七鳃鳗到溪流，但未能吸引其上溯（Meckley et al. 2014）。对于上溯游动行为，似乎另一组完全不同的化合物重要，包括 (−)- 和 (+)- petromyric acid A（PMA）（Li et al. 2018）。
 
-#fig("10.5", "figures/fig10_5.svg", [繁殖期海七鳃鳗迁徙线索、警报线索和交配信息素各种假设功能示意图［改编自 Buchinger et al.（2015）］。])
+#fig("10.5", "figures/fig10_5.png", [繁殖期海七鳃鳗迁徙线索、警报线索和交配信息素各种假设功能示意图［改编自 Buchinger et al.（2015）］。])
 
 == 10.7　结论与未来方向
 

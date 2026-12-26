@@ -49,7 +49,7 @@
 
 因此 $lambda(u_1, t_1) + (1 - lambda)(u_2, t_2) in S$。这就完成了证明。 #h(1fr) ∎
 
-#fig("2.7", [集合 $S = \{(u, t) in RR^2 : exists x " s.t. " f_1(x) <= u, f(x) <= t\}$ 包含点 $(0, p^*)$ 以及任意满足 $t' >= p^*$ 的点 $(0, t')$。此外，当 $u > 0$ 时，$S$ 中的最小 $t$ 小于或等于 $p^*$；当 $u < 0$ 时，最小 $t$ 大于或等于 $p^*$。], image("../figures/fig-2.7.svg", width: 58%))
+#fig("2.7", [集合 $S = \{(u, t) in RR^2 : exists x " s.t. " f_1(x) <= u, f(x) <= t\}$ 包含点 $(0, p^*)$ 以及任意满足 $t' >= p^*$ 的点 $(0, t')$。此外，当 $u > 0$ 时，$S$ 中的最小 $t$ 小于或等于 $p^*$；当 $u < 0$ 时，最小 $t$ 大于或等于 $p^*$。], image("../figures/fig-2.7.png", width: 58%))
 
 现在利用分离超平面定理，可以论证存在 $mat(delim: "[", lambda; mu) in RR^2 \\ \{0\}$ 使得
 
@@ -71,7 +71,7 @@
 
 类似地，可以证明 $lambda >= 0$。 #h(1fr) ∎
 
-#fig("2.8", [存在一个超平面（本例中为直线）穿过集合 $S = \{(u, t) in RR^2 : exists x " s.t. " f_1(x) <= u, f(x) <= t\}$ 中的 $(0, p^*)$。], image("../figures/fig-2.8.svg", width: 58%))
+#fig("2.8", [存在一个超平面（本例中为直线）穿过集合 $S = \{(u, t) in RR^2 : exists x " s.t. " f_1(x) <= u, f(x) <= t\}$ 中的 $(0, p^*)$。], image("../figures/fig-2.8.png", width: 58%))
 
 回到证明的主线。与等式约束情形一样，事实表明：
 

@@ -23,7 +23,7 @@
 == 突触可塑性的生物学
 
 #figure(
-  image("/figures/fig_ltpd_synapse.svg", width: 50%),
+  image("/figures/fig_ltpd_synapse.png", width: 50%),
   caption: [允许钙离子（$"Ca"^(++)$）通过 NMDA 通道进入突触后细胞、诱导突触可塑性的关键步骤。1. 突触后膜电位（$V_m$）必须升高（来自跨突触后神经元突触的 AMPA 受体兴奋性输入，以及突触后神经元发放时沿树突向下回传的动作电位）。2. 升高的 $V_m$ 使镁离子（Mg+）从 NMDA 通道开口处被排出，从而解除阻断。3. 突触前神经元发放动作电位，释放谷氨酸。4. 谷氨酸与 NMDA 受体结合，使其打开，允许 $"Ca"^(++)$ 进入（只有按步骤 2 也解除阻断时才能进入）。5. 突触后棘中的 $"Ca"^(++)$ 浓度驱动第二信使系统（由 X 表示），导致 AMPA 受体效能改变，从而改变突触权重。$"Ca"^(++)$ 也可以从电压门控钙通道（VGCC）进入，它们只依赖突触后 $V_m$ 水平而不依赖发送活动——对 $"Ca"^(++)$ 水平的贡献较弱。],
 ) <fig-ltpd-synapse>
 
@@ -46,7 +46,7 @@ $"Ca"^(++)$ 也可以通过*电压门控钙通道（VGCC）*进入突触后细�
 *代谢型谷氨酸受体（mGlu）*也在突触可塑性中起重要作用。这些受体不允许离子跨膜流动（即它们不是_离子型_的），而是当神经递质与之结合时直接触发化学反应。这些化学反应随后可以调节由 $"Ca"^(++)$ 引发的 AMPA 受体变化。
 
 #figure(
-  image("/figures/fig_ltp_ltd_ca2+.svg", width: 30%),
+  image("/figures/fig_ltp_ltd_ca2+.png", width: 30%),
   caption: [突触可塑性方向（LTP = 增强，LTD = 减弱）作为突触后棘中 $"Ca"^(++)$ 浓度（在数百毫秒上累积）的函数。低水平 $"Ca"^(++)$ 导致 LTD，而较高水平驱动 LTP。由 theta 值指示的阈值水平表示函数改变符号的级别。],
 ) <fig-ltp-ltd-ca2>
 
@@ -73,7 +73,7 @@ $ Delta w = x y $
 === 锋电位时间依赖可塑性
 
 #figure(
-  image("/figures/fig_stdp_bipoo98.svg", width: 60%),
+  image("/figures/fig_stdp_bipoo98.png", width: 60%),
   caption: [以突触前和突触后神经元发放的时间偏移展示的锋电位时间依赖可塑性。如果突触后神经元在突触前神经元之后发放（$Delta t > 0$，右侧），则权重上升；否则（$Delta t < 0$，左侧）权重下降。这与信息从突触前到突触后的因果流相符。然而，更复杂的锋电位序列会冲淡这种精确时间关系，产生更一般的类赫布学习。引自 Bi 和 Poo（1998）。],
 ) <fig-stdp-bipoo98>
 
@@ -94,7 +94,7 @@ $ Delta w = x y $
 === XCAL dWt 函数
 
 #figure(
-  image("/figures/fig_xcal_dwt_fun.svg", width: 30%),
+  image("/figures/fig_xcal_dwt_fun.png", width: 30%),
   caption: [XCAL dWt 函数，展示突触权重变化（dWt）的方向和幅度作为发送神经元（x）短期平均活动乘以接收神经元（y）活动的函数。这个量是突触后 $"Ca"^(++)$ 水平的简单数学近似，反映了 NMDA 通道对发送与接收神经活动的双重依赖。该函数直接从详细的生物物理 Urakubo、Honda、Froemke 和 Kuroda（2008）模型中提取，通过把分段线性函数拟合到在广泛发送和接收发放模式下从该模型涌现出的突触权重变化行为上。],
 ) <fig-xcal-dwt-fun>
 
@@ -115,7 +115,7 @@ $ f_"xcal"(x y, theta_p) = cases(x y - theta_p & "若" x y > theta_p theta_d, -x
 == 自组织学习：长时间尺度与 BCM 模型
 
 #figure(
-  image("/figures/fig_bcm_function.svg", width: 40%),
+  image("/figures/fig_bcm_function.png", width: 40%),
   caption: [BCM 学习函数的形状。注意其在定性形状上与 XCAL dWt 函数（@fig-xcal-dwt-fun）以及作为 $"Ca"^(++)$ 函数的突触可塑性（@fig-ltp-ltd-ca2）的相似性。],
 ) <fig-bcm-function>
 
@@ -132,7 +132,7 @@ $ theta = ⟨y^2⟩ $
 @fig-bcm-function 展示了这个函数的样子——一种应该正变得越来越熟悉的形状。事实上，BCM 学习函数预见了作为 $"Ca"^(++)$ 函数的突触可塑性的定性性质（@fig-ltp-ltd-ca2），这是理论预见力一个惊人的实例。此外，BCM 研究者已经表明它能很好地解释各种行为学习现象，比可比的赫布学习机制拟合得更好 @CooperIntratorBlaisEtAl04 @KirkwoodRioultBear96（@fig-kirkwood-et-al-96-bcm-thresh）。关于这种浮动阈值背后机制（包括 NMDA 受体对 Ca++ 通透性的修改）的综述，见 @ScottFrank23。
 
 #figure(
-  image("/figures/fig_kirkwood_et_al_96_bcm_thresh.svg", width: 50%),
+  image("/figures/fig_kirkwood_et_al_96_bcm_thresh.png", width: 50%),
   caption: [来自暗饲养（实心圆）和正常饲养（空心圆）大鼠的突触可塑性数据，表明暗饲养大鼠似乎具有更低的 LTP 阈值，与 BCM 浮动阈值一致。这些动物中的神经元总体活动大概少得多，因此它们的阈值下移，使它们相对于 LTD 更可能表现出 LTP。引自 Kirkwood、Rioult 和 Bear（1996）。],
 ) <fig-kirkwood-et-al-96-bcm-thresh>
 
@@ -243,7 +243,7 @@ $ Delta w approx x (y_s - y_m) $
 由于其明确的时间性，除了上面定义的明确时间安排之外，还有几种其他有趣的方式来思考这条学习规则在做什么。再次重申，这条规则说结果_紧接在_之前的期望之后到来——这是让它向短期（最即时）平均突触活动学习，而不是向稍微更长的中期平均（包含紧邻当前之前的时间）学习的直接结果。
 
 #figure(
-  image("/figures/fig_attractor_cal.svg", width: 50%),
+  image("/figures/fig_attractor_cal.png", width: 50%),
   caption: [对比吸引子学习（CAL）原理图示，它是 XCAL 误差驱动学习机制背后的核心思想。网络依据稳定初期（减相，或中期时间框架激活平均 $⟨x y⟩_m$）与稳定后期（加相，或短期时间框架激活平均 $⟨x y⟩_s$）之间的对比来学习。后期整合了网络中更多的总体约束，因此代表比早期“更好”的当前情境总体解释或表征，所以让后期相对于更早阶段充当“训练信号”是合理的。],
 ) <fig-attractor-cal>
 
@@ -264,7 +264,7 @@ $ Delta w approx x (y_s - y_m) $
 反向传播学习函数背后的关键思想是，输出层中出现的误差信号可以_反向传播_到更早的隐藏层，以驱动这些较早层中的学习，从而解决网络面临的总体问题（即确保网络能在输出层产生正确的期望或答案）。这对于使整个系统解决困难问题必不可少——正如我们在网络一章中讨论的，许多智力来自多层级的级联归类步骤——要让所有这些中间步骤都聚焦于相关类别，误差信号需要跨这些层传播并塑造所有层中的学习。
 
 #figure(
-  image("/figures/fig_bidir_backprop_intuition.svg", width: 50%),
+  image("/figures/fig_bidir_backprop_intuition.png", width: 50%),
   caption: [双向连接如何使学习信号从网络其他部分反向传播的直觉——当网络任何部分出现期望与结果之间的差异时，网络其他部分的神经元通过双向连接“感受”到这种差异。所有神经元都经历期望和结果对自身激活的影响，因此当它们根据这两个时间点之间的差异学习时（较晚训练较早），它们学习的是自己对结果—期望误差的影响，基于这一差异的权重变化最终将最小化整个网络的总体误差。离误差来源越近的神经元学得最多，误差随离该来源的距离而减小。],
 ) <fig-bidir-backprop-intuition>
 
@@ -327,7 +327,7 @@ $ hat(w) = 1/(1 + (w/(theta (1 - w)))^(-gamma)) $
 === 究竟何时出现应当驱动学习的结果？
 
 #figure(
-  image("/figures/fig_expect_outcome_errs.svg", width: 75%),
+  image("/figures/fig_expect_outcome_errs.png", width: 75%),
   caption: [产生期望与结果之间对比的不同情境。a）最简单的情况是明确的教师/父母输入——时间 t 的视觉输入（例如一个物体）驱动言语输出（例如物体名称），然后教师纠正（或确认）输出。b）同一情景可以在没有实际产生言语输出的情况下进行——而只是对别人可能会说什么的期望，它可以与实际所说的相比较以得出有用的误差信号。c）是许多期望可能产生的具体情况：一个运动动作（例如把食物从高脚椅上推下去）驱动对与该动作相关的视觉结果的期望，然后这些结果发生（令调皮的婴儿似乎无穷无尽地高兴）。d）涉及对你实际刚看到的东西做出“期望”——重建或生成输入（也称为生成模型或自编码器）——在这种情况下输入本身充当自己的训练信号。],
 ) <fig-expect-outcome-errs>
 
@@ -342,7 +342,7 @@ $ hat(w) = 1/(1 + (w/(theta (1 - w)))^(-gamma)) $
 == Leabra 框架
 
 #figure(
-  image("/figures/fig_leabra_mechs_xcal.svg", width: 50%),
+  image("/figures/fig_leabra_mechs_xcal.png", width: 50%),
   caption: [本文所用 Leabra 框架中所有机制的总结，汇总了前三章内容。],
 ) <fig-leabra-mechs-xcal>
 
@@ -371,7 +371,7 @@ $ hat(w) = 1/(1 + (w/(theta (1 - w)))^(-gamma)) $
 === 学习的详细生物学
 
 #figure(
-  image("/figures/fig_urakubo_et_al_model.svg", width: 100%),
+  image("/figures/fig_urakubo_et_al_model.png", width: 100%),
   caption: [突触可塑性所涉全部步骤示意图，包括由 $"Ca"^(++)$ 结合驱动的激酶，以及它们对突触中 AMPA 受体表达的影响。引自 Urakubo 等，2008。],
 ) <fig-urakubo-et-al-model>
 
@@ -409,7 +409,7 @@ $ f_"xcal"(x y, theta_p) = cases(x y - theta_p & "若" x y > theta_p theta_d, -x
 本小节详细论述赫布学习及其流行变体。
 
 #figure(
-  image("/figures/fig_hebb_demo_blank.svg", width: 75%),
+  image("/figures/fig_hebb_demo_blank.png", width: 75%),
   caption: [跨 4 个时间步（t=0 到 3）的简单赫布学习演示。网络底行有 3 个输入单元，最后一个以与另外两个“不相关”的方式发放。它们都以权重 w = 0.1 开始。接收活动只是发送激活乘以权重的线性总和：第一个时间步 $y = sum x w = 0.1$。学习是简单赫布学习：$Delta w = x y$。当你填写剩余的激活、权重和权重变化时，你会发现两个相关的输入单元主导接收单元激活，因此它们的活动最终相关，使其权重总是增加。第三个单元有时上升有时下降，随时间没有净增加。因此，赫布学习发现输入中的相关性。],
 ) <fig-hebb-demo-blank>
 
@@ -530,7 +530,7 @@ $ Delta w = x^- (y^+ - y^-) $
 但两层网络的计算能力非常有限。正如我们在_网络_一章讨论的，你确实需要那些隐藏层来形成更高层次的重新归类输入的方式，以解决具有挑战性的问题（你将在本章的模拟探索中直接看到这一点）。正如我们下面进一步讨论的，delta 规则和两层网络的局限在一篇由 @MinskyPapert69 撰写的非常关键的论文中被强调，这篇论文使神经网络模型领域的研究几乎停滞了近 20 年。
 
 #figure(
-  image("/figures/fig_bp_compute_delta.svg", width: 70%),
+  image("/figures/fig_bp_compute_delta.png", width: 70%),
   caption: [三层网络中反向传播计算的图示。首先，前馈激活传递产生跨网络单元的一连串激活模式，从输入级联到隐藏再到输出。然后，“delta”值沿相同权重_反向_传播。隐藏层中的 delta 和被拆分出来，以便与下一图所示的 GeneRec 算法比较。],
 ) <fig-bp-compute-delta>
 

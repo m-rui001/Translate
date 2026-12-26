@@ -78,7 +78,7 @@ bottlenecks = solve([f; g; det([N df]); det([N dg])])")
   由定理 7.6，有 $1/2 (d^4 - 5d^2 + 4d) = 96$ 个复瓶颈。计算表明其中 36 个瓶颈是实的。它们在图 7.1 中标出。这里注意，一个点可以出现在多于一个瓶颈中。 ⋄
 ]
 
-#fig("7.1", [Trott 曲线 (2.7) 的瓶颈显示为带黄色端点的灰色法线。], image("../figures/fig-7-1.svg", width: 60%))
+#fig("7.1", [Trott 曲线 (2.7) 的瓶颈显示为带黄色端点的灰色法线。], image("../figures/fig-7-1.png", width: 60%))
 
 瓶颈的*宽度*为 $b(x, y) := 1/2 norm(x - y)$。记簇 $X$ 的最小瓶颈宽度为
 
@@ -160,7 +160,7 @@ bottlenecks = solve([f; g; det([N df]); det([N dg])])")
 
 称 $g_X$ 为*偏移多项式*。它也称为 ED 多项式；见 [141]。
 
-#fig("7.2", [抛物线的偏移超曲面 $op("Off")_X$ 是 $RR^3$ 中的曲面。由于偏移多项式 $g(u, epsilon)$ 中只出现 $epsilon$ 的偶次幂，该曲面关于 $epsilon$ 轴对称。抛物线本身在水平 $epsilon = 0$ 处可见。], image("../figures/fig-7-2.svg", width: 54%))
+#fig("7.2", [抛物线的偏移超曲面 $op("Off")_X$ 是 $RR^3$ 中的曲面。由于偏移多项式 $g(u, epsilon)$ 中只出现 $epsilon$ 的偶次幂，该曲面关于 $epsilon$ 轴对称。抛物线本身在水平 $epsilon = 0$ 处可见。], image("../figures/fig-7-2.png", width: 54%))
 
 #ex("7.14")[
   我们用 Macaulay2 [73] 计算抛物线的偏移多项式：
@@ -182,7 +182,7 @@ g = sub((gens O)_0_0, QQ[x1, x2, u1, u2][eps])")
   图 7.2 显示偏移曲面 $g(u, epsilon) = 0$ 的实部，它位于环境空间 $RR^3 = RR^2 times RR subset CC^2 times CC$ 中。 ⋄
 ]
 
-#fig("7.3", [抛物线的偏移超曲面 $op("Off")_X$ 与平面 $epsilon = 1.25$（左）及 $epsilon = 0.5$（右）相交。], image("../figures/fig-7-3.svg", width: 92%))
+#fig("7.3", [抛物线的偏移超曲面 $op("Off")_X$ 与平面 $epsilon = 1.25$（左）及 $epsilon = 0.5$（右）相交。], image("../figures/fig-7-3.png", width: 92%))
 
 下面考察偏移多项式的一些性质。
 
@@ -220,7 +220,7 @@ g = sub((gens O)_0_0, QQ[x1, x2, u1, u2][eps])")
   #dmath[$ Delta_X^op("Off") := V(delta_X) subset CC^n. $]
 ]
 
-#fig("7.4", [抛物线 $X = V(x_2 - x_1^2)$ 的偏移判别式有三个实分支：抛物线本身（蓝色）、代数中轴 $M_X$（红色竖线）以及 ED 判别式或渐屈线 $Sigma_X$（黄色三次曲线）。], image("../figures/fig-7-4.svg", width: 52%))
+#fig("7.4", [抛物线 $X = V(x_2 - x_1^2)$ 的偏移判别式有三个实分支：抛物线本身（蓝色）、代数中轴 $M_X$（红色竖线）以及 ED 判别式或渐屈线 $Sigma_X$（黄色三次曲线）。], image("../figures/fig-7-4.png", width: 52%))
 
 #ex("7.19")[
   例 7.14 中抛物线的偏移多项式的判别式为

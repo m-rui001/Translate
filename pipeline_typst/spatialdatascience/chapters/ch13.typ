@@ -97,7 +97,7 @@ Bivand, Pebesma, and Gómez-Rubio（2013）对其作了进一步说明和讨论�
 
 #codeblock("v1 <- plot(v.st)\nv2 <- plot(v.st, map = FALSE, legend = list())\nprint(v1, split = c(1,1,2,1), more = TRUE)\nprint(v2, split = c(2,1,2,1), more = FALSE)", size: 7.3pt)
 
-#figr("13.1", [2017 年德国农村背景站点逐小时 $"NO"_2$ 浓度的时空样本变异函数；右图中颜色对应时间滞后（黄色表示更晚）；距离单位为 m], "figures/fig_13_1.svg", width: 83%)
+#figr("13.1", [2017 年德国农村背景站点逐小时 $"NO"_2$ 浓度的时空样本变异函数；右图中颜色对应时间滞后（黄色表示更晚）；距离单位为 m], "figures/fig_13_1.png", width: 83%)
 
 对这个样本变异函数，我们可以拟合变异函数模型。这里尝试的一个相对灵活的模型是乘积和模型（Gräler, Pebesma, and Heuvelink 2016），通过以下方式拟合：
 
@@ -129,7 +129,7 @@ Gräler, Pebesma, and Heuvelink（2016）给出了关于拟合策略和时空变
 
 #codeblock("plot(as.xts(new_ts[2]))", size: 7.3pt)
 
-#figr("13.4", [两个点的时空预测时间序列图], "figures/fig_13_4.svg", width: 83%)
+#figr("13.4", [两个点的时空预测时间序列图], "figures/fig_13_4.png", width: 83%)
 
 或者，我们可以为一组在 2017 年均匀分布的时间戳栅格地图创建时空预测，通过以下方式创建：
 

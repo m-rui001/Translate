@@ -189,13 +189,13 @@ Gómez-Rubio（2020）给出的稀疏 Leroux 表示可以按以下方式构造�
 
 #codeblock("library(tmap, warn.conflicts=FALSE)\ntmap4 <- packageVersion(\"tmap\") >= \"3.99\"\nif (tmap4) {\n    tm_shape(boston_93) +\n    tm_polygons(fill = c(\"MLM_re\", \"HGLM_re\", \"INLA_re\", \"BX_re\"),\n        fill.legend = tm_legend(\"IID\", frame=FALSE, item.r = 0),\n        fill.free = FALSE, lwd = 0.01,\n        fill.scale = tm_scale(midpoint = 0, values = \"brewer.rd_yl_gn\")) +\n    tm_facets_wrap(columns = 2, rows = 2) + \n    tm_layout(panel.labels = c(\"lmer\", \"hglm\", \"inla\", \"bayesx\"))\n} else {\ntm_shape(boston_93) +\n  tm_fill(c(\"MLM_re\", \"HGLM_re\", \"INLA_re\", \"BX_re\"),\n          midpoint = 0, title = \"IID\") +\n  tm_facets(free.scales = FALSE) +\n  tm_borders(lwd = 0.3, alpha = 0.4) + \n  tm_layout(panel.labels = c(\"lmer\", \"hglm\", \"inla\", \"bayesx\"))\n}", size: 7.3pt)
 
-#figr("16.1", [使用 #strong[lme4]、#strong[hglm]、#strong[INLA] 和 #strong[R2BayesX] 估计的空气污染模型输出区层 IID 随机效应；响应 `log(median)` 的范围为 2.1893], "figures/fig_16_1.svg", width: 83%)
+#figr("16.1", [使用 #strong[lme4]、#strong[hglm]、#strong[INLA] 和 #strong[R2BayesX] 估计的空气污染模型输出区层 IID 随机效应；响应 `log(median)` 的范围为 2.1893], "figures/fig_16_1.png", width: 83%)
 
 图 16.2 显示，空间结构化随机效应也彼此非常相似；在考虑随机效应项取值范围的条件下，`"SAR"` 空间平滑可能比 `"CAR"` 平滑略更平滑。
 
 #codeblock("if (tmap4) {\n    tm_shape(boston_93) +\n    tm_polygons(fill = c(\"HGLM_ss\", \"INLA_lr\", \"INLA_ss\", \"BX_ss\", \n            \"GAM_ss\"),\n        fill.legend = tm_legend(\"SSRE\", frame=FALSE, item.r = 0),\n        fill.free = FALSE, lwd = 0.1,\n        fill.scale = tm_scale(midpoint = 0, values = \"brewer.rd_yl_gn\")) +\n    tm_facets_wrap(columns = 3, rows = 2) + \n    tm_layout(panel.labels = c(\"hglm CAR\", \"inla Leroux\",\n             \"inla ICAR\", \"bayesx ICAR\", \"gam ICAR\"))\n} else {\ntm_shape(boston_93) +\n  tm_fill(c(\"HGLM_ss\", \"INLA_lr\", \"INLA_ss\", \"BX_ss\", \n            \"GAM_ss\"), midpoint = 0, title = \"SSRE\") +\n  tm_facets(free.scales = FALSE) + \n  tm_borders(lwd = 0.3, alpha = 0.4) +\n  tm_layout(panel.labels = c(\"hglm CAR\", \"inla Leroux\",\n             \"inla ICAR\", \"bayesx ICAR\", \"gam ICAR\"))\n}", size: 7.3pt)
 
-#figr("16.2", [使用 #strong[hglm]、#strong[HSAR]、#strong[INLA]、#strong[R2BayesX] 和 #strong[mgcv] 估计的空气污染模型输出区层空间结构化随机效应], "figures/fig_16_2.svg", width: 83%)
+#figr("16.2", [使用 #strong[hglm]、#strong[HSAR]、#strong[INLA]、#strong[R2BayesX] 和 #strong[mgcv] 估计的空气污染模型输出区层空间结构化随机效应], "figures/fig_16_2.png", width: 83%)
 
 尽管仍非常需要更全面地比较包括多层能力的空间回归模型拟合函数，但近年来已经取得了很大进展。Vranckx, Neyens, and Faes（2019）最近对疾病制图空间回归作了比较综述，通常设置在由期望计数作为偏移的泊松回归框架中。Bivand and Gómez-Rubio（2021）中比较了使用空间权重矩阵估计空间生存模型的方法与空间 probit 模型。
 

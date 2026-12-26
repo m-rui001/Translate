@@ -808,9 +808,9 @@ dot(theta)_1 (0) & = dot.double(theta)_1 (0) = dot(theta)_2 (0) = dot.double(the
 
 考虑上述两个输出方程，我们得到如下全驱系统：
 
-#fig("figures/fig_4_2.svg", [图 4.2　被调角度])
+#fig("figures/fig_4_2.png", [图 4.2　被调角度])
 
-#fig("figures/fig_4_3.svg", [图 4.3　控制输入])
+#fig("figures/fig_4_3.jpg", [图 4.3　控制输入])
 
 #eqn("4.141", $ cases(accent(theta, ⃛) = f (theta^((0 tilde.op 2))) + B (theta_2) u + E_(0 tilde.op 1) d^((0 tilde.op 1)), y_r = C_r theta^((0 tilde.op 2)) + E_r d^((0 tilde.op 1)) (t), y_m = C_m theta^((0 tilde.op 2))) $)
 
@@ -886,7 +886,7 @@ L_d & = mat(delim: "[", 0, 0, 0, 0, 50, 0; 0, 0, 0, 0, - 510, 0) . $)
 
 根据定理 4.3，控制律最终设计为
 
-#fig("figures/fig_4_4.svg", [图 4.4　调节后的角度])
+#fig("figures/fig_4_4.jpg", [图 4.4　调节后的角度])
 
 #eqn("4.158", $ cases(mat(delim: "[", dot(hat(theta))^((0 tilde.op 2)); dot(hat(d))^((0 tilde.op 1))) = mat(delim: "[", Phi (0_(0 tilde.op 2)), B_c E_(0 tilde.op 1); 0, Phi (S_(0 tilde.op 1))) mat(delim: "[", hat(theta)^((0 tilde.op 2)); hat(d)^((0 tilde.op 1))) + mat(delim: "[", B_c; 0) v, med med med med med med med med med med med med med med med med med med med med med med med med med + mat(delim: "[", L_x; L_d) (hat(theta)^((0 tilde.op 2)) - theta^((0 tilde.op 2))), v = mat(delim: "[", - K_(0 tilde.op 2) thin, Gamma + K_(0 tilde.op 2) Pi) mat(delim: "[", hat(theta)^((0 tilde.op 2)); hat(d)^((0 tilde.op 1))), u = - B^(- 1) (theta_2) (f (theta^((0 tilde.op 2))) - v)) $)
 
@@ -898,7 +898,7 @@ L_d & = mat(delim: "[", 0, 0, 0, 0, 50, 0; 0, 0, 0, 0, - 510, 0) . $)
 
 其他系统初始值取为零，对系统进行仿真，结果如图 4.4 和 4.5 所示。可以清楚地看到，尽管存在较大的正弦扰动，$theta_2 (t)$ 仍以相当高的精度趋近于零。控制输入的幅值相对较大，因为它们需要承担补偿系统中强非线性的负担。
 
-#fig("figures/fig_4_5.svg", [图 4.5　控制输入])
+#fig("figures/fig_4_5.jpg", [图 4.5　控制输入])
 
 == 4.5 注记与参考文献
 

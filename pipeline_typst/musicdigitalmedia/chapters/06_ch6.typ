@@ -83,7 +83,7 @@ Max 设计回应 Born（1995）对 IRCAM 80 年代中期研究文化民族志照
 >
 #quote-block[过一会儿 Al 回到触控板。他又试 phasor~ 对象几个值，先 5hz 再 510hz，然后画 patchcord 到 gen~ karplus-strong 对象两个输入：驱动弦物理模型衰减与阻尼时间的输入。突然变化：我们听到持续转变的纹理，不可预测地延续，与弹跳调制的互动不再区别于其时值与延音变化。Al 立即在最左 * 15. 对象与喂给 p freq 1 抽象的 float#super[24] 对象之间画另一 patchcord。声音音高中心开始上升，在中频响亮达峰。Al 即时反应，把工作室监听音量调低。他对最右 * 15. 对象与喂给 p freq 2 的 float 重复过程。这次变化较不明显，Al 提高 phasor~ 对象速率。他暂停。]
 
-#figimg("6.2", [阿尔复制进其 patch 的 gen~ karplus-strong 示例抽象内部 Max 代码的两个视图。鸣谢：乔·斯内普。], "figures/fig6_2.svg", width: 82%)
+#figimg("6.2", [阿尔复制进其 patch 的 gen~ karplus-strong 示例抽象内部 Max 代码的两个视图。鸣谢：乔·斯内普。], "figures/fig6_2.png", width: 82%)
 
 从肩后看 Al 屏幕［图 6.3］使两件事明显：他探索代码复制作为快速产生音乐复杂性的手段，#super[25] 以及他 patch 相对视觉无序，体现在许多重叠 patchcord。
 

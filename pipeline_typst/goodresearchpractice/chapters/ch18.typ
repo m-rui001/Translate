@@ -135,7 +135,7 @@
 
 以下是一些已被证明广受好评的提示、技巧和实践示例：
 
-#figimg("18.3", [以“情感联系至关重要”为核心、与质量标准相关的情绪联结要素示意。], "figures/f18_3.svg", width: 78%)
+#figimg("18.3", [以“情感联系至关重要”为核心、与质量标准相关的情绪联结要素示意。], "figures/f18_3.png", width: 78%)
 
 情感联结至关重要
 
@@ -177,7 +177,7 @@
 
 变革从来不是一段轻松的旅程，了解变革管理原则将有助于实现最终目标。网络上有很多关于变革管理的实用资料，例如 Kotter 的八步变革模型（https://www.mindtools.com/pages/article/newPPM\_82.htm），它阐述了成功改变一个组织所需的艰苦努力。其他有用的参考资料包括 RQA（Research Quality Association，研究质量协会）的小册子《研究中的质量：非受监管研究的工作指南》（可通过 RQA 网站购买：https://www.therqa.com/resources/publications/booklets/quality-in-research-book let/）以及可免费下载的 RQA 质量体系指南（https://www.therqa.com/resources/publications/booklets/Quality\_Systems\_Guide/）。精心规划和奠定适当的基础是关键。同样重要的是营造紧迫感和进行有效沟通（真实的例子、讲故事）。取得一些速赢将有助于借势推进并提高热情。
 
-#figimg("18.5", [大型组织中质量解决方案设计阶段的治理模型示例：质量部门作为质量任务力量的“解决方案”提供者，与科研社区中的质量倡导者（质量冠军）协作。], "figures/f18_5.svg", width: 82%)
+#figimg("18.5", [大型组织中质量解决方案设计阶段的治理模型示例：质量部门作为质量任务力量的“解决方案”提供者，与科研社区中的质量倡导者（质量冠军）协作。], "figures/f18_5.png", width: 82%)
 
 ——保持简单
 

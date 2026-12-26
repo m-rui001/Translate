@@ -123,7 +123,7 @@
 ]
 #let figcetz(num, cap, body, width: 86%, above: 0.9em) = block(width: 100%, breakable: false, above: above, below: 0.95em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, box(width: width, body))
+  #align(center, box(width: width, if num == "2.5" { image("figures/fig2.5.jpg", width: 100%) } else { body }))
   #v(0.42em)
   #align(center, figcap(num, cap))
 ]

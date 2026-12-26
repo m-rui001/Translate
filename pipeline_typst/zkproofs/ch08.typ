@@ -77,7 +77,7 @@ MIP 模型由 Ben-Or、Goldwasser、Kilian 和 Wigderson [58] 引入。在定义
 
 本节余下部分描述的 2 证明者 MIP 是 Blumberg 等人 [85] 给出的一个协议的改进版，他们将其称为 Clover。它将若干新想法与 [50] 的原始 MIP = NEXP 证明中的技术，以及 GKR 协议 [129] 及其由 Cormode、Mitzenmacher 和 Thaler [103] 给出的改进相结合。
 
-#zfig("figures/fig8.1.svg", [图 8.1：最左边的图描绘了域 $bb(F)$（大小为 16）上的一个算术电路 $C$，无公共输入 $x$，非确定性输入为 $w = (w_1, w_2, w_3, w_4, w_5) in bb(F)^5$。中间的图描绘了 $C$ 的一个正确转录 $W$，其产生输出 $y = 4$。最右边的图是将 $W$ 视为从 ${0, 1}^4$ 到 $bb(F)$ 的函数时的求值表。], width: 80%)
+#zfig("figures/fig8.1.png", [图 8.1：最左边的图描绘了域 $bb(F)$（大小为 16）上的一个算术电路 $C$，无公共输入 $x$，非确定性输入为 $w = (w_1, w_2, w_3, w_4, w_5) in bb(F)^5$。中间的图描绘了 $C$ 的一个正确转录 $W$，其产生输出 $y = 4$。最右边的图是将 $W$ 视为从 ${0, 1}^4$ 到 $bb(F)$ 的函数时的求值表。], width: 80%)
 
 === 8.2.1 协议概述
 
@@ -268,7 +268,7 @@ R1CS-SAT 问题可以看作是算术 Circuit-SAT 问题在下述意义上的推�
 
 $ (sum_(b in {0,1}^(log_2 n)) tilde(f)_A (a, b) dot Z(b)) dot (sum_(b in {0,1}^(log_2 n)) tilde(f)_B (a, b) dot Z(b)) - (sum_(b in {0,1}^(log_2 n)) tilde(f)_C (a, b) dot Z(b)) = 0. $ #h(1fr) (8.4)
 
-#zfig("figures/fig8.2.svg", [图 8.2：一个算术电路及一个等价的 R1CS 实例。知道满足 $C(w) = y$ 的见证 $w$ 等价于知道一个满足该 R1CS 约束的向量 $z$。该 R1CS 实例同时以矩阵形式给出，并且为了便于阅读，也以约束列表的形式给出。], width: 80%)
+#zfig("figures/fig8.2.png", [图 8.2：一个算术电路及一个等价的 R1CS 实例。知道满足 $C(w) = y$ 的见证 $w$ 等价于知道一个满足该 R1CS 约束的向量 $z$。该 R1CS 实例同时以矩阵形式给出，并且为了便于阅读，也以约束列表的形式给出。], width: 80%)
 
 等价地，
 

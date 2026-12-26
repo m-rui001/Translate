@@ -117,7 +117,7 @@ print 方法显示邻居对象的摘要结构：
 
 #codeblock("opar <- par(mar = c(0,0,0,0)+0.5)\npol_pres15 |> \n    st_geometry() |> \n    plot(border = \"grey\", lwd = 0.5)\nnb_soi |> plot(coords = coords, add = TRUE, \n               points = FALSE, lwd = 0.5)\nnb_tri |> \n    diffnb(nb_soi) |> \n    plot(coords = coords, col = \"orange\", add = TRUE,\n         points = FALSE, lwd = 0.5)\n# Warning in diffnb(nb_tri, nb_soi): neighbour object has 1567\n# sub-graphs\npar(opar)", size: 7.3pt)
 
-#figr("14.2", [三角剖分邻居（橙色 + 黑色）和影响球邻居（黑色）；影响球邻居中，当城市市镇被占主导的农村市镇包围时出现明显空洞（见图 14.1）], "figures/fig_14_2.svg", width: 74%)
+#figr("14.2", [三角剖分邻居（橙色 + 黑色）和影响球邻居（黑色）；影响球邻居中，当城市市镇被占主导的农村市镇包围时出现明显空洞（见图 14.1）], "figures/fig_14_2.png", width: 74%)
 
 == 14.4　基于距离的邻居
 
@@ -283,7 +283,7 @@ print 方法显示邻居对象的摘要结构：
 
 #codeblock("pol_pres15$sps1 <- sps[,mr]\nif (!tmap4) {\n  tm1 <- tm_shape(pol_pres15) +\n          tm_fill(\"sps1\", title = \"Shortest path\\ncount\")\n} else {\n  tm1 <- tm_shape(pol_pres15) +\n      tm_fill(\"sps1\",\n          fill.scale = tm_scale(values = \"brewer.yl_or_br\"),\n          fill.legend = tm_legend(\"Shortest path\\ncount\", item.r = 0,\n              frame = FALSE, position = tm_pos_in(\"left\", \"bottom\")))\n}\ncoords[mr] |> \n    st_distance(coords) |> \n    c() |> \n    (function(x) x/1000)() |> \n    units::set_units(NULL) -> pol_pres15$dist_52\nlibrary(ggplot2)\ng1 <- ggplot(pol_pres15, aes(x = sps1, y = dist_52)) +\n        geom_point() +\n        xlab(\"Shortest path count\") +\n        ylab(\"km distance\")\ngridExtra::grid.arrange(tmap_grob(tm1), g1, nrow=1)", size: 7.3pt)
 
-#figr("14.3", [Lutowiska 最短路径与距离的关系；左图：从 Lutowiska 出发的最短路径计数；右图：从 Lutowiska 到其他观测的最短路径与其他观测到 Lutowiska 的距离之图], "figures/fig_14_3.svg", width: 83%)
+#figr("14.3", [Lutowiska 最短路径与距离的关系；左图：从 Lutowiska 出发的最短路径计数；右图：从 Lutowiska 到其他观测的最短路径与其他观测到 Lutowiska 的距离之图], "figures/fig_14_3.png", width: 83%)
 
 == 14.7　练习
 

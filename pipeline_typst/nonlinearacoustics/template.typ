@@ -5,14 +5,6 @@
 // ============================================================
 
 #import "figure_map.typ": fig-files, tab-files
-#import "cetz_figs.typ": *
-
-#let cetz-figs = (
-  "4.3": fig-cetz-4-3,
-  "4.8": fig-cetz-4-8,
-  "12.1": fig-cetz-12-1,
-  "14.1": fig-cetz-14-1,
-)
 
 #let c-accent = rgb("#1b3a5b")
 #let c-soft = rgb("#eef2f7")
@@ -39,9 +31,7 @@
   let entry = fig-files.at(num, default: none)
   block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
     #set par(first-line-indent: 0em, justify: false)
-    #if num in cetz-figs {
-      align(center, cetz-figs.at(num)())
-    } else if entry != none {
+    #if entry != none {
       align(center, image(entry.at(0), width: entry.at(1) * 100%))
     } else {
       align(center)[#text(fill: red)[[缺图 #num]]]

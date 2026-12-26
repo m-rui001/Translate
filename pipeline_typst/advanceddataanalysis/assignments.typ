@@ -3127,7 +3127,7 @@ preformpreletprebodyregularpre
 
 deltaformdeltaletdeltabodydelt
 
-#fig("19.1", [第一个有向无环图。], image("figures/fig_19_1.svg", width: 86%))
+#fig("19.1", [第一个有向无环图。], image("figures/fig_19_1.png", width: 86%))
 
 ```r
 ## [1] 80
@@ -3141,7 +3141,7 @@ preformprerelatpreclasfregularprenum
 
 deltaformdeltarelatdeltaclasfdeltanumb
 
-#fig("19.2", [第二个有向无环图。], image("figures/fig_19_2.svg", width: 86%))
+#fig("19.2", [第二个有向无环图。], image("figures/fig_19_2.png", width: 86%))
 
 `id`受试者编号
 
@@ -3415,7 +3415,7 @@ tethnicityk, systemk, schoolidk, lunch1. When estimating the effect of
 
 你是如何判断的？
 
-#fig("21.2", [同一组变量的另一种 DAG。], image("figures/fig_21_2.svg", width: 86%))
+#fig("21.2", [同一组变量的另一种 DAG。], image("figures/fig_21_2.png", width: 86%))
 
 
 == 作业 22　条件化的利与用
@@ -3470,9 +3470,9 @@ $U ∼N(0, 1), X$ = $alpha_1 U$ +$epsilon, Z$ = $"betaX"$ +$eta, Y$ = $"gammaZ"$
 
 $X$ 对 $Y .$ 效应的前门准则调整进行比较
 
-#fig("22.1", [习题 2 的有向无环图（DAG）。], image("figures/fig_22_1.svg", width: 86%))
+#fig("22.1", [习题 2 的有向无环图（DAG）。], image("figures/fig_22_1.png", width: 86%))
 
-#fig("22.2", [习题 3 和习题 4 的有向无环图（DAG）。], image("figures/fig_22_2.svg", width: 86%))
+#fig("22.2", [习题 3 和习题 4 的有向无环图（DAG）。], image("figures/fig_22_2.png", width: 86%))
 
 
 == 作业 23　什么让工会强大？

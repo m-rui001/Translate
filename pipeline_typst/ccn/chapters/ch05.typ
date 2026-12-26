@@ -33,7 +33,7 @@
 - *基底神经节*——这是一组皮层下区域，在_运动控制与强化学习_一章以及_执行功能_一章中起关键作用。它帮助对是否执行皮层“提议”的特定行动做出最终“执行”决定，以及是否更新前额叶皮层中的认知计划。它做出这些选择的策略是根据先前的强化/惩罚历史学习得到的。
 
 #figure(
-  image("/figures/fig_location_terms.svg", width: 50%),
+  image("/figures/fig_location_terms.png", width: 50%),
   caption: [用于指称大脑不同部位的术语——除了外侧和内侧之外，每个概念都给出了三个不同的同义术语。],
 ) <fig-location-terms>
 
@@ -95,17 +95,17 @@
 == 知觉与注意：什么 vs. 哪里
 
 #figure(
-  image("/figures/fig_category_hierarch_dist_reps.svg", width: 100%),
+  image("/figures/fig_category_hierarch_dist_reps.png", width: 100%),
   caption: [复杂度递增的视觉检测器层级实现精细的知觉归类，高层能够识别数千个不同物体、人等等。],
 ) <fig-category-hierarch-dist-reps-5>
 
 #figure(
-  image("/figures/fig_markov_et_al_cort_hier.svg", width: 50%),
+  image("/figures/fig_markov_et_al_cort_hier.png", width: 50%),
   caption: [Felleman 与 Van Essen（1991）视觉加工通路解剖连接图的更新简化版，从初级视觉皮层（V1）开始向上。蓝色阴影区域构成腹侧_什么_通路，绿色阴影为背侧_哪里_通路。引自 Markov 等（2014）。],
 ) <fig-markov-cort-hier-5>
 
 #figure(
-  image("/figures/fig_vis_system_bio.svg", width: 50%),
+  image("/figures/fig_vis_system_bio.png", width: 50%),
   caption: [基于经典 Ungerleider 与 Mishkin（1982）框架的视觉加工中_什么_ vs. _哪里_（腹侧 vs. 背侧）通路的划分。],
 ) <fig-vis-system-bio-5>
 
@@ -130,7 +130,7 @@
 当你想到记忆时，大概会想到“我昨晚晚饭吃了什么？”和“我怎么才能更好地记住别人的名字？”这类事。然而这些只代表记忆的一类。事实上，记忆在神经网络中无处不在——每个突触都有储存记忆的能力，而任何给定“记忆”都需要数百万个此类突触的协调行动来编码和提取。记忆有许多分类法，但真正你只需要知道一种，它与此处提供的脑功能组织相同。记忆嵌入每个脑区，而那种记忆的性质与那个区域的功能紧密相连。运动皮层学习运动记忆。顶叶皮层学习诸如运动技能之类的东西——如何击棒球（提示：眼睛盯着球——顶叶皮层需要视觉输入！）。
 
 #figure(
-  image("/figures/fig_hippo_mem_formation.svg", width: 75%),
+  image("/figures/fig_hippo_mem_formation.png", width: 75%),
   caption: [海马体位于皮层层级“顶部”，可以编码来自大脑各处的信息，把它们绑定成情景记忆。],
 ) <fig-hippo-mem-formation-5>
 
@@ -155,7 +155,7 @@
 == 执行功能：前额叶皮层与基底神经节
 
 #figure(
-  image("/figures/fig_cortical_fun_org_tins_acc_ofc.svg", width: 60%),
+  image("/figures/fig_cortical_fun_org_tins_acc_ofc.png", width: 60%),
   caption: [后部皮层的_什么_ vs. _如何_区分可以带入前额叶皮层，以理解 PFC 腹侧和背侧区域的独特作用。],
 ) <fig-cortical-fun-org-5>
 

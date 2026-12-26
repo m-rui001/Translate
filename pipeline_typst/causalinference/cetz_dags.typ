@@ -7,7 +7,17 @@
 // CeTZ 重绘图的外框与图题
 #let cetz-fig(num, body) = block(width: 100%, breakable: false, above: 0.9em, below: 0.9em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, scale(122%, reflow: true, body))
+  #let orig = (
+    "1.1": "figures/fig_1.1.jpeg",
+    "6.1": "figures/fig_6.1.jpeg",
+    "7.1": "figures/fig_7.1.jpeg",
+    "7.2": "figures/fig_7.2.jpeg",
+    "7.3": "figures/fig_7.3.jpeg",
+    "8.1": "figures/fig_8.1.jpeg",
+    "16.1": "figures/fig_16.1.jpeg",
+  )
+  #let shown = if num in orig { image(orig.at(num), width: 92%) } else { scale(122%, reflow: true, body) }
+  #align(center, shown)
   #v(0.35em)
   #align(center)[
     #set par(first-line-indent: 0pt, justify: false, leading: 0.7em)

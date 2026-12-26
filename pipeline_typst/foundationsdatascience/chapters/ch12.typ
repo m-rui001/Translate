@@ -429,7 +429,7 @@ $i =1 | x_i^prime y_i^prime | <=$ 1。应用杨氏不等式得 $| x_i^prime y_i^
 
 见图12.1。因此，
 
-#figimg("12.1", [用积分近似求和], "/figures/ch12_fig12_1.svg", width: 86%)
+#figimg("12.1", [用积分近似求和], "/figures/ch12_fig12_1.png", width: 86%)
 
 #eqn($ integral_(x=2)^(n+1) frac(1, x^2) d x <= sum_(i=2)^n frac(1, i^2) = frac(1, 4) + frac(1, 9) + dots.c + frac(1, n^2) <= integral_(x=1)^n frac(1, x^2) d x $)
 
@@ -1727,7 +1727,7 @@ $Psi(t)$ 与傅里叶变换密切相关，其性质本质上是相同的。特�
 关于 $lambda$ 的偏导数确立了 $g(x) = c$。我们将 $x$ 中的约束优化问题转化为以 $x$ 和 $lambda$ 为变量的无约束问题。
 
 
-#figimg("12.3", [在椭圆内寻找 $f(x, y)$ 的最小值时，该路径先朝向 $f(x, y)$ 的最小值前进，直到碰到椭圆边界，然后沿椭圆边界行进，直到边界的切线与 $f(x, y)$ 的等高线方向相同。], "/figures/ch12_fig12_3.svg", width: 62%)
+#figimg("12.3", [在椭圆内寻找 $f(x, y)$ 的最小值时，该路径先朝向 $f(x, y)$ 的最小值前进，直到碰到椭圆边界，然后沿椭圆边界行进，直到边界的切线与 $f(x, y)$ 的等高线方向相同。], "/figures/ch12_fig12_3.png", width: 62%)
 
 #heading(level: 3)[12.9.2　有限域]
 
@@ -1776,7 +1776,7 @@ $x^13 + x^12 + x^10 + x^9 + x^7 + x^6 + x^5$ 除以 $x^8 + x^4 + x^3 + x + 1$ �
 
 中值定理表明，若 $f(x)$ 在区间 $[a, b]$ 上连续且可微，则存在 $c, a <= c <= b$ 使得 $f^prime(c)$ = $frac(f(b) - f(a), b - a)$。也就是说，在 $a$ 与 $b$ 之间的某一点，$f$ 的导数等于从 $f(a)$ 到 $f(b)$ 的直线的斜率。见图12.4。
 
-#figimg("12.4", [中值定理示意图。], "/figures/ch12_fig12_4.svg", width: 86%)
+#figimg("12.4", [中值定理示意图。], "/figures/ch12_fig12_4.png", width: 86%)
 
 中值定理的一个应用是函数的泰勒展开。$f(x)$ 在原点的泰勒展开为
 
@@ -1806,7 +1806,7 @@ $x^13 + x^12 + x^10 + x^9 + x^7 + x^6 + x^5$ 除以 $x^8 + x^4 + x^3 + x + 1$ �
 
 #eqn($ f(x) = f(0) + f^prime(0) x + frac(1, 2) x^2 f prime prime(d). $)
 
-#figimg("12.2", [对于凸函数 $f , f$], "/figures/ch12_fig12_2.svg", width: 86%)
+#figimg("12.2", [对于凸函数 $f , f$], "/figures/ch12_fig12_2.png", width: 86%)
 
 
 #heading(level: 2)[12.10　习题]

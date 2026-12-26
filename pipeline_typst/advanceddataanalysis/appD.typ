@@ -227,7 +227,7 @@ abline(0,beta.true,col="grey")
 abline(lm(y~x),lty=2)
 ```
 
-#fig("D.1", [约束回归的示例。圆点为数据点，灰线为真实回归线，虚线为过原点、对斜率不加约束的普通最小二乘拟合。], image("figures/fig_D_1.svg", width: 86%))
+#fig("D.1", [约束回归的示例。圆点为数据点，灰线为真实回归线，虚线为过原点、对斜率不加约束的普通最小二乘拟合。], image("figures/fig_D_1.png", width: 86%))
 
 问题的解
 
@@ -239,7 +239,7 @@ curve(Vectorize(demo.mse)(x),from=0,to=10,xlab=expression(beta),ylab="MSE")
 rug(x=beta.true,side=1,col="grey")
 ```
 
-#fig("D.2", [均方误差作为 $beta$ 的函数。灰色刻度线标出真实的 $beta = 4$；曲线的最小值位于 $hat(beta) = 3.95$ 处。], image("figures/fig_D_2.svg", width: 86%))
+#fig("D.2", [均方误差作为 $beta$ 的函数。灰色刻度线标出真实的 $beta = 4$；曲线的最小值位于 $hat(beta) = 3.95$ 处。], image("figures/fig_D_2.png", width: 86%))
 
 对 $beta$ 求导，得
 
@@ -262,7 +262,7 @@ curve(lambda.from.c(x),from=0,to=20,xlab="c",ylab=expression(lambda))
 abline(h=0, lty="dotted")
 ```
 
-#fig("D.3", [根据式 D.29 和图 D.1 中的数据，$lambda$ 作为约束水平 $c$ 的函数。], image("figures/fig_D_3.svg", width: 86%))
+#fig("D.3", [根据式 D.29 和图 D.1 中的数据，$lambda$ 作为约束水平 $c$ 的函数。], image("figures/fig_D_3.png", width: 86%))
 
 称为岭回归（Hoerl and Kennard, 1970），它给出的估计量为
 
@@ -284,7 +284,7 @@ curve(beta.from.lambda(x)^2,from=0,to=6,
 par(mfrow=c(1,1))
 ```
 
-#fig("D.4", [左：作为惩罚强度 $lambda$ 的函数的回归斜率的惩罚估计。右：惩罚后回归斜率的平方。], image("figures/fig_D_4.svg", width: 86%))
+#fig("D.4", [左：作为惩罚强度 $lambda$ 的函数的回归斜率的惩罚估计。右：惩罚后回归斜率的平方。], image("figures/fig_D_4.png", width: 86%))
 
 == D.4 R 中的优化
 

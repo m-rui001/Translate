@@ -25,7 +25,7 @@ PFC 在高层认知控制中重要性的证据来自与 PFC 损伤相关的_环�
 == 支持稳健主动维持的 PFC/BG 与多巴胺生物学
 
 #figure(
-  image("/figures/fig_pbwm_architecture_bio.svg", width: 60%),
+  image("/figures/fig_pbwm_architecture_bio.png", width: 60%),
   caption: [PFC、BG 和 SNc 时相性多巴胺信号相对于感觉输入与运动输出之间基本回路的功能关系和连接示意图。PFC 对后部皮层加工通路提供自上而下的情境和控制，以确保行为适合任务和情境。BG 对 PFC 施加去抑制门控影响，在稳健维持与迅速更新之间切换。SNc（黑质致密部）表现出时相性多巴胺（DA）发放以驱动 BG 回路的学习和调节，从而响应任务需求（外部奖赏信号）训练 BG 门控信号。],
 ) <fig-pbwm-architecture-bio>
 
@@ -45,14 +45,14 @@ PFC 在高层认知控制中重要性的证据来自与 PFC 损伤相关的_环�
 === PFC 中的稳健主动维持
 
 #figure(
-  image("/figures/fig_SommerWurtz00_fig2.svg", width: 60%),
+  image("/figures/fig_SommerWurtz00_fig2.png", width: 60%),
   caption: [持续延迟期活动的一个例子（面板 B）。在延迟扫视任务中记录在额叶眼动区（FEF）的单个细胞的发放率直方图（背景点）和曲线。目标刺激只在试次开始时短暂出现（面板 A，Targ，Mem.）。这个细胞在延迟期间保持其活动，以便其他细胞能在试次结束时产生正确的扫视（面板 D、E）。改编自 @SommerWurtz00，图 2。],
 ) <fig-SommerWurtz00-fig2>
 
 PFC 神经元在延迟期间表现出持续主动发放的能力（最初由 @FusterAlexander71 @KubotaNiki71 发现）展示在 @fig-SommerWurtz00-fig2 面板 B（“具有延迟信号的神经元”）中，背景是引言中描述的延迟扫视任务。PFC 神经元的其他子集也表现出其他发放模式，例如对视觉输入的瞬态响应（面板 C）和启动运动（面板 D）。PFC 中神经响应模式的这种分化具有重要的功能含义，我们在后面描述的 PBWM 模型中加以捕捉。
 
 #figure(
-  image("/figures/fig_pfc_trc_reverb_loops.svg", width: 50%),
+  image("/figures/fig_pfc_trc_reverb_loops.png", width: 50%),
   caption: [两种类型的混响回路可以支持皮层组织中主动维持的表征：1）同一 PFC 条纹内锥体神经元之间的皮层—皮层互连（水平蓝色箭头）；2）PFC 与丘脑 relay 细胞（TRC）之间的丘脑—皮层连接（垂直蓝色箭头）。两者都使用相互支持的递归兴奋加上内在维持电流（NMDAR；mGluR）。],
 ) <fig-pfc-trc-reverb-loops>
 
@@ -86,7 +86,7 @@ PFC 神经元在延迟期间表现出持续主动发放的能力（最初由 @Fu
 在最宽泛的层面上，PFC 区域可以沿内侧 vs. 外侧以及背侧 vs. 腹侧这两条主轴划分。一般来说，外侧 PFC 区域与更靠后的皮层中的感觉和运动区互连，被认为在控制这些区域中的加工方面起作用。相反，内侧 PFC 区域与相关情感和动机功能的皮层下脑区互连更强。在功能上我们可以把外侧区域刻画为对“冷”认知控制重要，而内侧区域对“热”情绪和动机加工重要（@fig-cortical-fun-9）。然而，这种区分并不像听起来那样截然分明，因为即使外侧区域也受动机变量和基于所维持认知信息在多大程度上预测任务成功的 BG/多巴胺门控信号（一种奖赏形式）的调节。
 
 #figure(
-  image("/figures/fig_cortical_fun_org_tins_acc_ofc.svg", width: 50%),
+  image("/figures/fig_cortical_fun_org_tins_acc_ofc.png", width: 50%),
   caption: [后部皮层的_什么_ vs. _如何_区分可以带入前额叶皮层，以理解 PFC 腹侧和背侧区域的独特作用。引自 @OReilly10。],
 ) <fig-cortical-fun-9>
 
@@ -99,7 +99,7 @@ PFC 神经元在延迟期间表现出持续主动发放的能力（最初由 @Fu
 我们现在转向也许用于测试执行功能的研究最多的单一任务，_Stroop 任务_，以首次描述基本现象的 John Ridley Stroop 命名 @Stroop35。这个任务的计算模型最初由 @CohenDunbarMcClelland90 发展，已被应用（加上适当更改标签）于极其广泛的不同现象。因此，这个看似简单的任务和模型捕捉了执行功能最关键的方面。
 
 #figure(
-  image("/figures/fig_stroop.svg", width: 10%),
+  image("/figures/fig_stroop.png", width: 10%),
   caption: [Stroop 任务要求阅读词语或命名此类刺激的墨水颜色。当词语与墨水颜色冲突时，词语获胜，因为阅读练习得多得多。需要自上而下偏置（执行控制）来为较弱的墨水颜色命名通路提供兴奋性支持，从而克服词语阅读的主导地位。],
 ) <fig-stroop>
 
@@ -108,7 +108,7 @@ PFC 神经元在延迟期间表现出持续主动发放的能力（最初由 @Fu
 Cohen 等（1990）的 Stroop 模型展示了维持的 PFC 任务表征如何能提供强自上而下偏置，在更强的词语阅读通路面前支持较弱的颜色加工通道。他们能够简单地把词语阅读与颜色命名的差异确立为对每项任务所提供训练量的函数。我们的模拟重现了这些相同的核心特征。
 
 #figure(
-  image("/figures/fig_stroop_data.svg", width: 55%),
+  image("/figures/fig_stroop_data.png", width: 55%),
   caption: [神经完好被试在 Stroop 任务上的典型数据，显示在冲突（不一致）颜色命名条件下表现差异化地变慢。PFC 损伤相对于其他条件产生差异化损害，表明 PFC 正在提供自上而下兴奋性偏置以支持颜色命名。],
 ) <fig-stroop-data>
 
@@ -129,7 +129,7 @@ Stroop 模型有助于阐明*抑制*在执行功能中的作用。许多人把 S
 === 基底神经节与动态门控
 
 #figure(
-  image("/figures/fig_bg_gating_science.svg", width: 75%),
+  image("/figures/fig_bg_gating_science.png", width: 75%),
   caption: [基底神经节（BG）如何调节 PFC 中的主动维持。（A）在没有 BG 活动的默认状态，或纹状体中 NoGo（间接）通路发放时，PFC 继续以活跃状态维持信息。SNr（黑质网状部）或 GPi（苍白球内侧部）表现出紧张性（持续）活动，抑制丘脑神经元，从而关闭丘脑—皮层回路。（B）Go（直接）通路发放触发更新 PFC 条纹以编码新信息（例如行为相关的新刺激输入）。这是通过抑制 SNr/GPi 神经元实现的，从而打开丘脑—皮层回路，导致 PFC 中激活爆发，驱动更新到新的神经发放模式，包括新的内在维持电流，后者将继续维持这个新模式。这种机制与通过在并行回路中 BG 与前/运动区相互作用来门控运动动作的机制相同（见运动章）。引自 @OReilly06。],
 ) <fig-bg-gating-science>
 
@@ -144,7 +144,7 @@ Stroop 模型有助于阐明*抑制*在执行功能中的作用。许多人把 S
 == PBWM 计算模型
 
 #figure(
-  image("/figures/fig_pbwm_architecture_mnt_out.svg", width: 60%),
+  image("/figures/fig_pbwm_architecture_mnt_out.png", width: 60%),
   caption: [PBWM 模型的组成部分，基于 PFC（任务相关信息的稳健主动维持）、基底神经节（BG，PFC 主动维持的动态门控）和 PVLV（训练 BG 门控的时相性多巴胺信号）的生物学连接和功能。每个专门化工作在相互作用中，在足够学习经验之后，产生一个有能力的总体执行功能系统。],
 ) <fig-pbwm-architecture-mnt-out>
 
@@ -159,7 +159,7 @@ PVLV 时相性多巴胺系统驱动 BG Go 和 NoGo 神经元的学习，正 DA �
 === 输出门控
 
 #figure(
-  image("/figures/fig_mnt2out.svg", width: 75%),
+  image("/figures/fig_mnt2out.png", width: 75%),
   caption: [说明维持专门化条纹与对应输出专门化条纹之间分工的示意图。A——维持条纹（左）处于维持模式，显示皮层—丘脑—皮层混响活动（红）。来自该条纹的信息通过第 Vb 层锥体细胞投射到对应输出条纹的丘脑 relay 细胞，但 BG 门因紧张性 SNr/GPi 抑制而关闭，所以什么也不发生（灰）。B——由于 Go 信号产生的对 SNr/GPi 输出的去抑制（绿），输出门打开，触发丘脑 relay 细胞爆发发放，进而激活对应皮层条纹表征以产生适当输出。来自输出条纹第 Vb 层锥体细胞的投射随后激活皮层和皮层下行动/输出区，完成从维持到输出的交接。MD = 丘脑内侧背核；VP/VL = 丘脑腹后或腹外侧（运动）核。],
 ) <fig-mnt2out>
 

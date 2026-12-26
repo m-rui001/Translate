@@ -8,7 +8,7 @@
 
 到 1960 年代，群体遗传学大部分基本理论已经发展，但测量遗传变异的分子技术极其有限。因此群体遗传学很大程度上是一个理论领域#footnote[1963 年 Dick Lewontin 哀叹缺乏数据时群体遗传学的处境：“1963 年的理论群体遗传学家的命运在许多方面是最不幸的。因为他受雇，而且过去三十年一直受雇，用越来越细的珠宝匠红粉打磨数学生物学的这三座巨大纪念碑……到 1932 年底，Haldane、Fisher 和 Wright 已经说过关于群体遗传变化理论的一切真正根本重要的东西；主要是由于人类无限制造出越来越少东西的能力，我们其余的人才没有失业。”]。对于突变、重组、迁徙和漂变；负选择、正选择和平衡选择的相对重要性知之甚少。
 
-#fig("2.114", fitimg("figures/fig2.114.svg", width: 66%), [人类中的酶多态性（1966）。如图所示的凝胶电泳首次使调查遗传变异成为可能。竖直泳道显示磷酸葡萄糖变位酶两个等位基因的条带模式：泳道 1、2 为纯合子；杂合子是两个模式的混合：2-1。左侧为实验数据，右侧为条带模式示意。等位基因在人类群体中报告频率分别为 0.75 和 0.25。], source: "Harry Harris（1966）图 68，经许可使用")
+#fig("2.114", fitimg("figures/fig2.114.png", width: 66%), [人类中的酶多态性（1966）。如图所示的凝胶电泳首次使调查遗传变异成为可能。竖直泳道显示磷酸葡萄糖变位酶两个等位基因的条带模式：泳道 1、2 为纯合子；杂合子是两个模式的混合：2-1。左侧为实验数据，右侧为条带模式示意。等位基因在人类群体中报告频率分别为 0.75 和 0.25。], source: "Harry Harris（1966）图 68，经许可使用")
 
 凝胶电泳的发明开始改变这一点，该技术使在凝胶上测量蛋白质变异成为可能#footnote[电泳简史：Charlesworth B, Charlesworth D, Coyne JA, Langley CH. Hubby and Lewontin on protein variation in natural populations: when molecular genetics came to the rescue of population genetics. *Genetics*. 2016;203(4):1497-503。]。第一批例子来自 1966 年的人类和果蝇#footnote[Harris H. *Proceedings of the Royal Society B*. 1966;164(995):298-310；Hubby JL, Lewontin RC. *Genetics*. 1966;54(2):577；Lewontin RC, Hubby JL. *Genetics*. 1966;54(2):595。]。这些最早研究之后是一阵广泛生物的凝胶电泳研究——多到被戏称为“找到并磨碎”（find 'em and grind 'em）方法#footnote[Charlesworth 等（2016）。]。
 
@@ -18,7 +18,7 @@
 
 一个互补洞见来自物种间蛋白质差异的新数据。到 1960 年代中期越来越清楚，蛋白质倾向在进化时间中稳定积累氨基酸替换。Zuckerkandl 和 Pauling 在 1965 年称之为*分子钟*#footnote[Zuckerkandl E, Pauling L. Molecules as documents of evolutionary history. *Journal of Theoretical Biology*. 1965;8(2):357-66；Kumar S. Molecular clocks: four decades of evolution. *Nature Reviews Genetics*. 2005;6(8):654-62。]。Richard Dickerson 1971 年发表了一个生动说明#footnote[Dickerson RE. The structure of cytochrome c and the rates of molecular evolution. *Journal of Molecular Evolution*. 1971;1:26-45。]：
 
-#fig("2.115", fitimg("figures/fig2.115.svg", width: 72%), [分子钟的最早证明之一（1971）。x 轴显示根据化石记录估计的物种对分化时间；y 轴显示三种蛋白质中氨基酸差异比例。分析重要在于显示蛋白质差异随进化时间大致线性积累，但不同蛋白质速率不同。], source: "Graham Coop《Population and Quantitative Genetics》图 5.3，CC BY 3.0；基于 Dickerson（1971）")
+#fig("2.115", fitimg("figures/fig2.115.png", width: 72%), [分子钟的最早证明之一（1971）。x 轴显示根据化石记录估计的物种对分化时间；y 轴显示三种蛋白质中氨基酸差异比例。分析重要在于显示蛋白质差异随进化时间大致线性积累，但不同蛋白质速率不同。], source: "Graham Coop《Population and Quantitative Genetics》图 5.3，CC BY 3.0；基于 Dickerson（1971）")
 
 当然这些蛋白质变化可能全是适应性的，但即使在 1960 年代也有理由怀疑。上面显示的细胞色素 C 基因广泛存在于真核生物中，在线粒体电子传递系统中发挥保守作用。King 和 Jukes（1968）指出比较不同物种细胞色素 C 蛋白的实验检测不到功能差异。他们假设观察到的替换主要位于无功能影响的位置，并通过中性漂变固定#footnote[King JL, Jukes TH. Non-Darwinian Evolution: Most evolutionary change in proteins may be due to neutral mutations and genetic drift. *Science*. 1969;164(3881):788-98。]。他们的提议与蛋白质进化的适应模型形成鲜明对比，后者可能预期大多数替换有功能。
 
@@ -80,7 +80,7 @@ $ d_n / d_s = lambda. quad (2.98) $
 
 确实大多数基因如此，如这张显示哺乳动物 $d_n\/d_s$ 值分布的图所示#footnote[该估计方法受比对质量、碱基组成、突变率变异等影响；现代估计常用 PAML、HyPhy 等软件。]：
 
-#fig("2.117", fitimg("figures/fig2.117.svg", width: 66%), [$d_n\/d_s$ 在人类基因中的分布。图中显示人类谱系中测量的基因估计 $d_n\/d_s$ 直方图。竖线表示均值。$d_n\/d_s$ 在人类–小鼠–猪共同祖先以来的人类谱系上测量。], source: "Frank Jørgenson 等（2005）图 5，CC BY 2.0")
+#fig("2.117", fitimg("figures/fig2.117.png", width: 66%), [$d_n\/d_s$ 在人类基因中的分布。图中显示人类谱系中测量的基因估计 $d_n\/d_s$ 直方图。竖线表示均值。$d_n\/d_s$ 在人类–小鼠–猪共同祖先以来的人类谱系上测量。], source: "Frank Jørgenson 等（2005）图 5，CC BY 2.0")
 
 该研究报告全基因组平均约 $d_n\/d_s = 0.14$，我们可以解释为约 14% 氨基酸替换有效中性。
 
@@ -146,7 +146,7 @@ John McDonald 和 Martin Kreitman 1991 年论文提出通过对比物种内变�
 
 假设针对有害变异的选择足够强，我们不预期看到有害变异作为多态，当然也不会作为固定差异。在此场景中，我们预期非同义与同义之比在多态和固定差异中相同（即 $lambda$）（面板 A）：
 
-#fig("2.119", fitimg("figures/fig2.119.svg", width: 74%), [MK 检验概览。A. 基线模型（中性 + 强有害）中非同义:同义变异期望比在固定和多态类别相同。B. 带正选择模型中，固定差异中非同义位点比例更大。])
+#fig("2.119", fitimg("figures/fig2.119.png", width: 74%), [MK 检验概览。A. 基线模型（中性 + 强有害）中非同义:同义变异期望比在固定和多态类别相同。B. 带正选择模型中，固定差异中非同义位点比例更大。])
 
 但如果一些非同义位点受正选择，那么它们倾向非常快地在群体中清除（面板 B）。因为它们清除很快，很少正好现在处于清除中，更可能是固定差异#footnote[你可以看 图 2.95 看到受选择变异固定比中性变异快得多。]。因此我们预期正选择变异增加固定差异中非同义变异比例。
 
@@ -177,7 +177,7 @@ John McDonald 和 Martin Kreitman 1991 年论文提出通过对比物种内变�
 
 我们的故事开始于 McDonald–Kreitman 检验发展差不多同时，当时来自果蝇的一个观察对中性理论提出重要新挑战。David Begun 和 Chip Aquadro 1992 年论文显示果蝇基因组重组率低的区域倾向低遗传多样性#footnote[Begun DJ, Aquadro CF. Levels of naturally occurring DNA polymorphism correlate with recombination rates in D. melanogaster. *Nature*. 1992;356(6369):519-20。]。
 
-#fig("2.120", fitimg("figures/fig2.120.svg", width: 62%), [果蝇中重组率与遗传多样性关系经典图（1992）。x 轴显示局部重组率度量；y 轴是成对平均杂合度 $pi$；每个数据点不同测序位点。零假设斜率 0 被拒绝，p = 0.0007。], source: "David Begun 和 Charles Aquadro（1992）图 1，经许可使用")
+#fig("2.120", fitimg("figures/fig2.120.png", width: 62%), [果蝇中重组率与遗传多样性关系经典图（1992）。x 轴显示局部重组率度量；y 轴是成对平均杂合度 $pi$；每个数据点不同测序位点。零假设斜率 0 被拒绝，p = 0.0007。], source: "David Begun 和 Charles Aquadro（1992）图 1，经许可使用")
 
 类似模式也在人类中看到（侧面板）#footnote[人类中 LD 和重组率与多样性的关系见 Cai JJ, et al. *Genome Research*. 2009；以及 Hellmann I, et al. *Genome Research*. 2005。]。
 
@@ -185,7 +185,7 @@ Begun 和 Aquadro 提出这个观察是广泛遗传搭便车伴随选择性清�
 
 窗口大小与 $r times 2 log(2N)\/s$ 成反比，其中 $r$ 局部重组率，$N$ 群体大小，$s$ 选择系数。这很直观：当 $r$ 高时，重组比 $r$ 低时更有效拆散清除单倍型。
 
-#fig("2.121", fitimg("figures/fig2.121.svg", width: 62%), [人类遗传多样性在低重组区域也降低。黑点为遗传多样性（$theta times 10^(-3)$）分箱平均随局部重组率变化。橙点为全基因组滑动窗口原始数据。], source: "James Cai 等（2009）图 1B，CC BY 4")
+#fig("2.121", fitimg("figures/fig2.121.png", width: 62%), [人类遗传多样性在低重组区域也降低。黑点为遗传多样性（$theta times 10^(-3)$）分箱平均随局部重组率变化。橙点为全基因组滑动窗口原始数据。], source: "James Cai 等（2009）图 1B，CC BY 4")
 
 Begun 和 Aquadro 假设清除随机散布在基因组。当他们测序低重组率位点时，它更可能落在近期清除窗口内（因而低多样性），而不是高重组率位点。他们结论：“搭便车似乎发生在果蝇基因组很大比例中，可能构成遗传变异水平的主要约束。”
 
@@ -195,7 +195,7 @@ Begun 和 Aquadro 假设清除随机散布在基因组。当他们测序低重�
 
 一种有帮助的思考方式是：在任意给定位点，今天群体中存在的该位点拷贝主要来自过去不携带有害变异的拷贝。因此有害突变可被认为降低了连锁区域内有效群体大小。
 
-#fig("2.122", fitimg("figures/fig2.122.svg", width: 66%), [背景选择。任意时间一部分染色体携带有害变异（红突变）。这些染色体适合度低，长期对未来群体贡献不大。与有害变异连锁的中性变异最终会被选择移除。同时新有害变异不断由突变产生。])
+#fig("2.122", fitimg("figures/fig2.122.png", width: 66%), [背景选择。任意时间一部分染色体携带有害变异（红突变）。这些染色体适合度低，长期对未来群体贡献不大。与有害变异连锁的中性变异最终会被选择移除。同时新有害变异不断由突变产生。])
 
 为建模，先看无重组区域背景选择#footnote[无重组情形下公式由 Charlesworth 等（1993）推导。]。定义 $f$ 为携带有害变异的染色体总比例。简单模型#footnote[该模型假设选择系数大，$h s >> 1\/N$，且每个有害突变在选择清除前平均存在 $1\/(h s)$ 代；推导见 Charlesworth 等（1993）。]提示平衡时
 
@@ -215,7 +215,7 @@ $ EE[pi] = pi_0 (1 - (L mu) / (h s (1 + r/(h s))^2)). quad (2.102) $
 
 最后部分 $(L mu)\/(h s (1 + r\/(h s))^2)$ 表示背景选择导致的变异比例降低。其形式直观：背景选择影响随有害突变率 $L mu$ 增加，随重组距离 $r$ 减小。与选择强度关系更复杂#footnote[函数 $1\/(1+r\/(h s))^2$ 对 $h s$ 非单调；$h s$ 极小时分母变大？实际推导在 $h s >> 1\/N$ 范围。]。
 
-#fig("2.123", fitimg("figures/fig2.123.svg", width: 60%), [中性位点遗传多样性被连锁功能元件的背景选择降低。每个功能元件以因子 $(1 - L_i mu\/(h s (1 + r_i\/(h s))^2))$ 降低期望多样性。])
+#fig("2.123", fitimg("figures/fig2.123.png", width: 60%), [中性位点遗传多样性被连锁功能元件的背景选择降低。每个功能元件以因子 $(1 - L_i mu\/(h s (1 + r_i\/(h s))^2))$ 降低期望多样性。])
 
 接下来，一个位点经历的背景选择总强度取决于所有连锁功能基因座（例如所有编码外显子、保守基因调控元件等）的累积贡献。$pi$ 的总降低是每个功能元件贡献的乘积：
 
@@ -231,7 +231,7 @@ $ B = (EE[pi]) / pi_0. quad (2.104) $
 
 下图显示 McVicker 分析的更新版#footnote[David Murphy 等（2021）更新了分析，使用更多样个人类数据和改进重组图。]。如你所见，背景选择模型对人类遗传多样性景观提供了惊人好的预测：
 
-#fig("2.124", fitimg("figures/fig2.124.svg", width: 84%), [从背景选择模型预测的人类遗传多样性。1 号染色体遗传多样性以青绿绘制；背景选择模型预测为橙色。数据为约鲁巴人（来自尼日利亚）。y 轴为遗传多样性 $pi$ 除以全基因组平均。数据以兆碱基窗口绘制。图中心缺口是由于着丝粒附近重复区域。], source: "David Murphy 等（2021）图 2，CC BY 4")
+#fig("2.124", fitimg("figures/fig2.124.png", width: 84%), [从背景选择模型预测的人类遗传多样性。1 号染色体遗传多样性以青绿绘制；背景选择模型预测为橙色。数据为约鲁巴人（来自尼日利亚）。y 轴为遗传多样性 $pi$ 除以全基因组平均。数据以兆碱基窗口绘制。图中心缺口是由于着丝粒附近重复区域。], source: "David Murphy 等（2021）图 2，CC BY 4")
 
 这实际上相当显著，模型解释了全基因组（兆碱基尺度）遗传多样性的大部分变异，强调连锁选择在塑造遗传变异中的重要性。
 
@@ -243,7 +243,7 @@ $ B = (EE[pi]) / pi_0. quad (2.104) $
 
 但相反，非同义替换周围遗传多样性完全可以由背景选择模型预测。下图显示所有非同义替换周围平均遗传多样性以及背景选择预测。图中心有下降，但这只是因为非同义位点一般位于有许多功能序列的区域——如你所见数据与背景选择模型极其相似：
 
-#fig("2.125", fitimg("figures/fig2.125.svg", width: 80%), [非同义替换处平均遗传多样性水平及与背景选择预测比较。非同义替换处遗传多样性（青绿）被背景选择模型（橙）准确预测。非同义位点处紧密拟合反对频繁硬清除驱动非同义替换。], source: "David Murphy 等（2021）图 3，CC BY 4")
+#fig("2.125", fitimg("figures/fig2.125.png", width: 80%), [非同义替换处平均遗传多样性水平及与背景选择预测比较。非同义替换处遗传多样性（青绿）被背景选择模型（橙）准确预测。非同义位点处紧密拟合反对频繁硬清除驱动非同义替换。], source: "David Murphy 等（2021）图 3，CC BY 4")
 
 该分析若有高达 10% 非同义变异以强选择（$s = 1%$）清除，本应有能力检测信号#footnote[Murphy 等（2021）模拟评估了统计功效。]，尽管对软清除检测力较弱。相反这种分析在果蝇中确实显示清晰信号，那里选择性清除似乎常见得多#footnote[果蝇中硬清除更常见，与更大的有效群体大小和更强选择一致。]。
 

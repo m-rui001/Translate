@@ -835,7 +835,7 @@ MathematicalProgram
 
 符号如下图所示。顺序节点表示为方框中的箭头，回退节点表示为方框中的问号，动作在方框内，条件在椭圆内。
 
-#figure(image("figures/behaviorTree_symbols.svg", width: 70.0%),
+#figure(image("figures/behaviorTree_symbols.png", width: 70.0%),
   caption: [
     行为树符号。
   ]
@@ -843,7 +843,7 @@ MathematicalProgram
 
 让我们在一个简单任务中应用对行为树的理解：机器人的目标是找到球、拿起球放入料箱。我们可以用高层行为树描述这个任务：
 
-#figure(image("figures/behaviorTree_highLevel.svg", width: 80.0%),
+#figure(image("figures/behaviorTree_highLevel.png", width: 80.0%),
   caption: [
     行为树高层结构。
   ]
@@ -852,7 +852,7 @@ MathematicalProgram
 请自己确认这棵小行为树确实刻画了任务！我们可以再深入一层，展开“Pick
 Ball”行为：
 
-#figure(image("figures/behaviorTree_pick.svg", width: 80.0%),
+#figure(image("figures/behaviorTree_pick.png", width: 80.0%),
   caption: [
     展开拾取球的行为。
   ]
@@ -867,7 +867,7 @@ Grasped?”返回真；如果球没抓住，就执行动作“Grasp Ball”。
 
 我们还可以进一步展开行为树，给出完整行为：
 
-#figure(image("figures/behaviorTree_detail.svg", width: 99.0%),
+#figure(image("figures/behaviorTree_detail.png", width: 99.0%),
   caption: [
     拾取任务的详细行为树。
   ]
@@ -909,7 +909,7 @@ Grasped?”返回真；如果球没抓住，就执行动作“Grasp Ball”。
   使用这些条件、动作和我们的两种控制流节点（顺序与回退），请画出捕获料箱拾取任务行为的行为树。为了帮你开始，下面给出了一棵“草稿”行为树，但它在多处有错误（例如某些分支可能缺失，某些控制流节点/动作/条件类型可能不对等）：
 ]
 
-#figure(image("figures/behaviorTreeBroken.svg", width: 80.0%),
+#figure(image("figures/behaviorTreeBroken.png", width: 80.0%),
   caption: [
     有错误的行为树草稿。
   ]

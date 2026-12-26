@@ -92,7 +92,7 @@
   $ psi_(40), quad psi_(42), quad psi_(44), quad psi_(46), quad psi_(48), quad psi_(4,10), quad psi_(4,12), quad psi_(4,14) $
 ))
 
-#figimg("11.1", [与Haar小波相关联的尺度函数集合。], "/figures/ch11_fig11_1.svg", width: 86%)
+#figimg("11.1", [与Haar小波相关联的尺度函数集合。], "/figures/ch11_fig11_1.png", width: 86%)
 
 要逼近一个只有有限支撑的函数，请选择尺度向量 $phi(x)$，使其尺度等于待表示函数的支撑尺度。接着，对某个固定的 $j$ 值，用一组尺度函数 $phi(2^j x - k), k = 0, 1, dots.c$ 来逼近该函数。$j$ 的值由所需逼近精度决定。基本上，$x$ 轴已被划分成大小为 $2^(-j)$ 的区间，并且在每个区间内该函数由一个固定值逼近。正是函数上的这一逼近被表达为基函数的线性组合。
 
@@ -117,7 +117,7 @@
 &quad - 2 mat(delim: "[", 1; 1; -1; -1; 0; 0; 0; 0) - 2 mat(delim: "[", 0; 0; 0; 0; 1; 1; -1; -1) + mat(delim: "[", 1; -1; 0; 0; 0; 0; 0; 0) \
 &quad - 2 mat(delim: "[", 0; 0; 1; -1; 0; 0; 0; 0) - mat(delim: "[", 0; 0; 0; 0; 1; -1; 0; 0) - mat(delim: "[", 0; 0; 0; 0; 0; 0; 1; -1). $)
 
-#figimg("11.2", [函数平均树], "/figures/ch11_fig11_2.svg", width: 46%)
+#figimg("11.2", [函数平均树], "/figures/ch11_fig11_2.png", width: 46%)
 
 #heading(level: 2)[11.3　小波系统]
 
@@ -169,7 +169,7 @@
 
 若某个矩阵的特征向量为单位向量，则该迭代计算过程的收敛速度很快。
 
-#figimg("11.3", [Daubechies 尺度函数及相应小波], "/figures/ch11_fig11_3.svg", width: 76%)
+#figimg("11.3", [Daubechies 尺度函数及相应小波], "/figures/ch11_fig11_3.png", width: 76%)
 
 求解伸缩方程的另一种方法
 

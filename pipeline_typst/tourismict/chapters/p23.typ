@@ -46,7 +46,7 @@ Tourism destination marketers aim to align the perceived destination image of th
 
 L. Nixon last number (in 18th position) which is the value for the visual class of water, followed by the third number which is the visual class of beach.然而，巴厘岛的目的地品牌与其他目的地品牌相比如何呢？可以对向量进行数学比较和操作。余弦相似度是一种常见的算法选择，用于测量两个向量之间的角度。两个向量之间的角度越接近，它们的特征（值）分布就越相似。表 3 显示了四个选定目的地对（新奥尔良、纽约、马尔代夫、波拉波拉岛）之间的余弦相似度。两个最相似的目的地是马尔代夫和波拉波拉岛 (0.99)，最不相似的目的地是新奥尔良和波拉波拉岛 (0.2)。表 3. 所选目的地对之间的余弦相似度。 NORL NYC MAL BOR NORL X 0.79 0.25 0.2 NYC 0.79 X 0.51 0.47 MAL 0.25 0.51 X 0.99 BOR 0.2 0.47 0.99 X To have a visualisation of all nine destinations according to their overall destination brand, we need to do dimensionality reduction. We use the t-Distributed Stochastic Neighbor Embedding (t-SNE) which approximates the distances between multidimensional objects inside a lower dimensional space.使用 sklearn Python 库，我们将代表目的地品牌的 18 维向量减少为二维，并将它们绘制在散点图上（图 1，由 matplotlib、mpl\_toolkits 和 pylab Python 库创建。t-SNE 算法，困惑度 = 5）。虽然维度的减少掩盖了不同目的地的个别特征（视觉类别）或多或少相似的复杂性，但可以看出马尔代夫和波拉波拉岛在 2D 空间的一个角落彼此最接近，而纽约和新奥尔良在对角形成一对。这两对是彼此距离最远的两对，即最不相似，这符合我们的余弦相似度测量（表 3）。这种可视化显示了数据中的潜在特征，即目的地品牌中以前未知的相似性。例如，马拉喀什和巴厘岛彼此接近，通过矢量减法来找出差异，表明住宿和娱乐在其品牌中都有相似的存在。为了探索特定品牌属性的目的地，我们可以选择视觉类别的子集。我们使用三个类的集合，因为三维数据比其他维度更容易可视化和理解： • 海滩、树木和水的三个维度代表“海滨”品牌。 • 娱乐、美食、商店市场三个维度代表“旅游服务”品牌。 • 历史建筑、现代建筑、道路交通三个维度代表“城市”品牌。
 
-#figimg(1, [目的地品牌向量的 2D 可视化。], "figures/p23_f1.svg", width: 94%)
+#figimg(1, [目的地品牌向量的 2D 可视化。], "figures/p23_f1.png", width: 94%)
 
 图 2（由 matplotlib、mpl\_toolkits 和 pylab Python 库创建）显示了目的地的海滨品牌。我们清楚地看到波拉波拉岛和马尔代夫拥有最强的品牌（在右手边一个在另一个之上）。巴厘岛和杜布罗夫尼克与水的品牌联系同样强烈，但与海滩的联系较弱。其余目的地的海滨品牌效应较弱，只有纽约和迪拜与水的联系略高于其他目的地。
 
@@ -54,7 +54,7 @@ L. Nixon last number (in 18th position) which is the value for the visual class 
 
 L. Nixon 图 3. “旅游服务”品牌的目的地品牌向量 3D 图 图 4 显示了目的地的城市品牌。马尔代夫、波拉波拉岛和马拉喀什的城市品牌最少。新奥尔良、纽约和迪拜是与现代建筑和道路/交通有着密切联系的最城市化的目的地。巴黎与历史建筑的联系最为紧密。有趣的是，杜布罗夫尼克和巴厘岛的品牌暗示着低度城市化，但有一个强大的维度：杜布罗夫尼克的历史建筑和巴厘岛的道路和交通。后者表明，虽然巴厘岛也是一个“海滨”目的地，但它比马尔代夫和波拉波拉岛更具城市形象。
 
-#figimg(4, [“城市”品牌目的地品牌向量的 3D 图], "figures/p23_f4.svg", width: 94%)
+#figimg(4, [“城市”品牌目的地品牌向量的 3D 图], "figures/p23_f4.png", width: 94%)
 
 #psec(5, [讨论])
 

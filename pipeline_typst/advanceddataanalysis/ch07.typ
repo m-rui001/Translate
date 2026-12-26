@@ -123,7 +123,7 @@ lines(smooth.spline(sp.today, sp.tomorrow, spar = 1.1), col = "red")
 lines(smooth.spline(sp.today, sp.tomorrow, spar = 0.5), col = "red", lty = 2)
 ```
 
-#fig("7.2", [S&P 500 对数收益率数据（灰色圆点），以及 OLS 线性回归（深灰色线）、由交叉验证选出的样条（黑色实线，$lambda = 0.0127"",""$ 一些更平滑的样条（蓝色，$lambda = 0.178$ 和 727）和一些较不平滑的样条（红色，$lambda = 2.88 × 10^(-4)$ 和 1$.06 × 10^(-8)"".$ 不方便的是，`smooth.spline` 不允许我们直接控制 $lambda$，而是控制它的一个略微复杂但基本上是指数形式的变换，称为 `spar`。（细节见 `help(smooth.spline)`。）等价的 $lambda$ 可以从返回值中提取，例如 `smooth.spline(sp.today,sp.tomorrow,spar=2)$lambda`。], image("figures/fig_7_2.svg", width: 86%))
+#fig("7.2", [S&P 500 对数收益率数据（灰色圆点），以及 OLS 线性回归（深灰色线）、由交叉验证选出的样条（黑色实线，$lambda = 0.0127"",""$ 一些更平滑的样条（蓝色，$lambda = 0.178$ 和 727）和一些较不平滑的样条（红色，$lambda = 2.88 × 10^(-4)$ 和 1$.06 × 10^(-8)"".$ 不方便的是，`smooth.spline` 不允许我们直接控制 $lambda$，而是控制它的一个略微复杂但基本上是指数形式的变换，称为 `spar`。（细节见 `help(smooth.spline)`。）等价的 $lambda$ 可以从返回值中提取，例如 `smooth.spline(sp.today,sp.tomorrow,spar=2)$lambda`。], image("figures/fig_7_2.png", width: 86%))
 
 === 7.2.1 样条的置信带
 
@@ -181,7 +181,7 @@ lines(x = sp.cis$x, y = sp.cis$lower.ci)
 lines(x = sp.cis$x, y = sp.cis$upper.ci)
 ```
 
-#fig("7.3", [S & P 500 数据平滑样条的自助法逐点置信带，如图 7.2 所示。围绕主样条估计的 95% 置信限基于对散点图中数据点的 1000 次自助法重抽样。], image("figures/fig_7_3.svg", width: 86%))
+#fig("7.3", [S & P 500 数据平滑样条的自助法逐点置信带，如图 7.2 所示。围绕主样条估计的 95% 置信限基于对散点图中数据点的 1000 次自助法重抽样。], image("figures/fig_7_3.png", width: 86%))
 
 == 7.3 基函数与自由度
 

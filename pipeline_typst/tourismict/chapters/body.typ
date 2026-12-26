@@ -8,14 +8,12 @@
   #set par(first-line-indent: 0pt, justify: true, leading: 0.76em)
   #text(size: 9.6pt, fill: luma(70))[本部分收录 6 篇全文论文与 6 篇短文，关注智能技术、服务机器人、增强现实、移动眼动追踪、数字支付与酒店技术采纳等议题。]
 ]
-#group-label([全文论文], [Full Papers])
 #include "p01.typ"
 #include "p02.typ"
 #include "p03.typ"
 #include "p04.typ"
 #include "p05.typ"
 #include "p06.typ"
-#group-label([短文], [Short Papers])
 #include "p07.typ"
 #include "p08.typ"
 #include "p09.typ"
@@ -30,10 +28,8 @@
   #set par(first-line-indent: 0pt, justify: true, leading: 0.76em)
   #text(size: 9.6pt, fill: luma(70))[本部分收录 2 篇全文论文与 6 篇短文，研究旅行相关内容分享意愿、短视频与乡村旅游推广、TikTok 音频互动、酒店社交媒体视觉传播、美食旅行视频博客、可持续目的地体验、住宿选择与游客流权重等议题。]
 ]
-#group-label([全文论文], [Full Papers])
 #include "p13.typ"
 #include "p14.typ"
-#group-label([短文], [Short Papers])
 #include "p15.typ"
 #include "p16.typ"
 #include "p17.typ"
@@ -48,7 +44,6 @@
   #set par(first-line-indent: 0pt, justify: true, leading: 0.76em)
   #text(size: 9.6pt, fill: luma(70))[本部分收录 4 篇全文论文，围绕目的地网络治理、游客个人信息披露意愿、Instagram 目的地视觉品牌以及非洲目的地后疫情品牌策略展开研究。]
 ]
-#group-label([全文论文], [Full Papers])
 #include "p21.typ"
 #include "p22.typ"
 #include "p23.typ"
@@ -61,10 +56,8 @@
   #set par(first-line-indent: 0pt, justify: true, leading: 0.76em)
   #text(size: 9.6pt, fill: luma(70))[本部分收录 2 篇全文论文与 3 篇短文，涉及基于用户生成内容的游客到达量估计、旅游与酒店业人工智能伦理研究、GAMA 游客流仿真、在线评论评估方法比较以及增强现实旅游推荐系统。]
 ]
-#group-label([全文论文], [Full Papers])
 #include "p25.typ"
 #include "p26.typ"
-#group-label([短文], [Short Papers])
 #include "p27.typ"
 #include "p28.typ"
 #include "p29.typ"
@@ -76,11 +69,9 @@
   #set par(first-line-indent: 0pt, justify: true, leading: 0.76em)
   #text(size: 9.6pt, fill: luma(70))[本部分收录 3 篇全文论文与 5 篇短文，探讨芬兰目的地管理组织的游戏化与创新接受、2030 年旅游体验情景、元宇宙与旅游转型，以及虚拟现实、人工智能生成内容、增强现实与智能建筑在旅游营销和遗产体验中的应用。]
 ]
-#group-label([全文论文], [Full Papers])
 #include "p30.typ"
 #include "p31.typ"
 #include "p32.typ"
-#group-label([短文], [Short Papers])
 #include "p33.typ"
 #include "p34.typ"
 #include "p35.typ"
@@ -94,7 +85,6 @@
   #set par(first-line-indent: 0pt, justify: true, leading: 0.76em)
   #text(size: 9.6pt, fill: luma(70))[本部分收录 4 篇短文，研究游客对酒店管理方回应的信任、算法管理下酒店从业者的离职意愿、可持续旅游的智能体建模，以及“超老龄”国家老年人对数字文化旅游的感知。]
 ]
-#group-label([短文], [Short Papers])
 #include "p38.typ"
 #include "p39.typ"
 #include "p40.typ"

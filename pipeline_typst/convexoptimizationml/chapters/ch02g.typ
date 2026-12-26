@@ -86,7 +86,7 @@
 #pit([], [然后交替梯度下降使我们能够找到驻点，比如 $(tilde(lambda), tilde(nu))$：])
 #eqn("2.136", $ nabla_lambda L_"app"(tilde(lambda), tilde(nu)) = 0; quad quad nabla_nu L_"app"(tilde(lambda), tilde(nu)) = 0. $)
 
-#fig("2.11", [不同 $mu$ 下对数障碍函数的形状。], image("../figures/fig-2.11.svg", width: 58%))
+#fig("2.11", [不同 $mu$ 下对数障碍函数的形状。], image("../figures/fig-2.11.png", width: 58%))
 
 #lead2([内点法的性能])[记住内点法的性能取决于对数障碍 (2.133) 中出现的控制参数 $mu$。为看清它如何依赖，考虑驻点 $(tilde(lambda), tilde(nu))$。则在该点处对偶函数的值应当大于或等于 $d^*$，因为对偶问题是最大化问题。因此得到：]
 

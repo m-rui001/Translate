@@ -37,7 +37,7 @@
 == 语言的生物学
 
 #figure(
-  image("/figures/fig_aphasia_areas.svg", width: 55%),
+  image("/figures/fig_aphasia_areas.png", width: 55%),
   caption: [与两种最著名失语症（由于这些区域损伤引起的言语缺陷）相关的脑区。Broca 失语症与句法受损但语义完好相关，而 Wernicke 失语症相反。鉴于它们各自在大脑中的位置：颞叶皮层负责语义，额叶皮层负责句法，这是合理的。],
 ) <fig-aphasia-areas>
 
@@ -60,17 +60,17 @@ Wernicke 区在颞叶皮层中的位置是合理的，因为我们知道颞叶�
 === 发音器官与语音学
 
 #figure(
-  image("/figures/fig_vocal_tract.svg", width: 40%),
+  image("/figures/fig_vocal_tract.png", width: 40%),
   caption: [声道不同组成部分，它们对产生人们能发出的各种语音很重要。],
 ) <fig-vocal-tract>
 
 #figure(
-  image("/figures/fig_ipa_chart_vowels_ipa_pmsp.svg", width: 75%),
+  image("/figures/fig_ipa_chart_vowels_ipa_pmsp.png", width: 75%),
   caption: [左图：元音的国际音标（IPA），作为舌头位置（前 vs. 后，在图中水平组织）和嘴唇形状（图中垂直轴）的函数——这两个维度定义了一个元音空间。右图：使用 PMSP 和我们模拟中元音标签的 IPA 元音空间版本——这些都是标准罗马字母，因此在计算机程序中更容易操作。只使用英语中存在的子集。],
 ) <fig-ipa-chart-vowels-ipa-pmsp>
 
 #figure(
-  image("/figures/fig_ipa_chart_consonants_simple.svg", width: 100%),
+  image("/figures/fig_ipa_chart_consonants_simple.png", width: 100%),
   caption: [辅音的国际音标（IPA），按气流受限制的位置（部位，在表中水平组织）和受限制的方式（爆破音、擦音等，垂直组织）定义。],
 ) <fig-ipa-chart-consonants-simple>
 
@@ -83,7 +83,7 @@ Wernicke 区在颞叶皮层中的位置是合理的，因为我们知道颞叶�
 == 词共现中的潜在语义
 
 #figure(
-  image("/figures/fig_distrib_sem.svg", width: 40%),
+  image("/figures/fig_distrib_sem.png", width: 40%),
   caption: [具体词的分布式语义，其中词义的不同方面编码在特定领域脑区（例如雷声在听觉区，天鹅绒的触感在体感区）。图改编自 Allport，1985。],
 ) <fig-distrib-sem>
 
@@ -120,7 +120,7 @@ LSA 通过记录词语在语义相关文本块（通常是段落）内相互共�
 任何系统要想有机会产生正确的英语发音，就必须能够考虑给定字母在词中周围的一系列情境，一直到整个词本身。一个早期有影响的在神经网络中模拟拼写—声音的取向 @SeidenbergMcClelland89 使用所谓_Wickel 特征_表征（以 Wayne Wickelgren 命名），其中书面字母以三个一组编码。例如，词“think”会编码为 _thi_、_hin_ 和 _ink_。这有利于捕捉情境，但有点僵硬，不允许单个字母本身有相当多的规律性（大多时候，_m_ 就是 _m_）。结果，这个模型对非词的泛化不太好，因为非词中字母出现在与训练所用真实词不同的伙伴中。随后 @PlautMcClellandSeidenbergEtAl96 的模型（下文称 _PMSP_）通过手工编码的单个字母单元和有用多字母情境（例如一个 _th_ 单元）组合来表征输入词语，实现了良好的非词泛化。
 
 #figure(
-  image("/figures/fig_reading_model.svg", width: 45%),
+  image("/figures/fig_reading_model.png", width: 45%),
   caption: [词语阅读作为空间不变物体识别过程。词语出现在输入的不同位置，上一层（相当于物体识别模型中的 V4 层）提取更复杂的字母组合，同时发展出更不变的表征，在多个不同位置整合单个字母或多字母特征。IT 层表征随后具有完全空间不变的词语表征（作为整合单个字母和字母组的分布式表征），然后提供到语音输出的良好映射。],
 ) <fig-reading-model>
 
@@ -170,7 +170,7 @@ LSA 通过记录词语在语义相关文本块（通常是段落）内相互共�
 == 三角模型中的阅读与失读症
 
 #figure(
-  image("/figures/fig_lang_paths.svg", width: 40%),
+  image("/figures/fig_lang_paths.png", width: 40%),
   caption: [阅读通路三角模型：视觉词语输入（正字法）可以直接通过到语音的投射（直接通路）产生词语的言语输出，或间接通过编码词义的语义投射产生。这个模型中没有单一的词语“词典”——词语表征反而分布在这些不同通路上。不同通路的损伤可以解释获得性失读症的性质。],
 ) <fig-lang-paths>
 
@@ -189,7 +189,7 @@ LSA 通过记录词语在语义相关文本块（通常是段落）内相互共�
 === 探索
 
 #figure(
-  image("/figures/fig_dyslex_sem_clust.svg", width: 50%),
+  image("/figures/fig_dyslex_sem_clust.png", width: 50%),
   caption: [阅读与失读症简单三角模型中词语语义相似性聚类图。语义接近的词（例如同一终端簇内）在模拟的深层失读症中有时会相互混淆。],
 ) <fig-dyslex-sem-clust>
 
@@ -198,7 +198,7 @@ LSA 通过记录词语在语义相关文本块（通常是段落）内相互共�
 == 句子完形中的句法与语义
 
 #figure(
-  image("/figures/fig_lang_phrase_stru.svg", width: 50%),
+  image("/figures/fig_lang_phrase_stru.png", width: 50%),
   caption: [基本句子的句法图。S = 句子；NP = 名词短语；Art = 冠词；N = 名词；VP = 动词短语；V = 动词。],
 ) <fig-lang-phrase-stru>
 
@@ -267,7 +267,7 @@ _flies_ 一词可以是动词也可以是名词，取决于语义情境。进一
 - 冲突：_The adult drank iced-tea in the kitchen._（客厅）（iced-tea 总是在客厅喝）
 
 #figure(
-  image("/figures/fig_sg_net_deepleabra.svg", width: 50%),
+  image("/figures/fig_sg_net_deepleabra.png", width: 50%),
   caption: [句子完形模型，在 DeepLeabra 框架中实现，该框架用深层（D 后缀）时间情境表征进行预测学习，这些表征像标准 SRN（简单递归网络）中的情境层一样运作。一次向输入呈现一个词，被编码进完形层。完形深层情境层（`GestaltD`）有效地维持来自前一时间步的完形副本，使跨句子中词语的信息整合成为可能。通过查询语义角色来探测这个完形，训练基于能否产生正确的填充者输出。],
 ) <fig-sg-net-deepleabra>
 

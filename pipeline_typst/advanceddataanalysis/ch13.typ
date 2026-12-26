@@ -18,7 +18,7 @@
 
 #margin-note[（待办：笔记取自另一门课程，需整合进来。）]
 
-#fig("13.1", [2008 年县级层面结果的分类树], image("figures/fig_13_1.svg", width: 86%))
+#fig("13.1", [2008 年县级层面结果的分类树], image("figures/fig_13_1.png", width: 86%))
 
 民主党初选（截至 4 月 16 日），由 Amanada Cox 为《纽约
 
@@ -88,7 +88,7 @@ plot(treefit)
 text(treefit, cex = 0.75)
 ```
 
-#fig("13.2", [根据地理坐标预测加州房价的回归树。在每个内部节点处，我们提出相应的问题，若答案为“是”则走向左子节点，若为“否”则走向右子节点。注意叶节点上标注的是对数价格；遗憾的是，绘图函数不够灵活，无法对标签施加变换。], image("figures/fig_13_2.svg", width: 86%))
+#fig("13.2", [根据地理坐标预测加州房价的回归树。在每个内部节点处，我们提出相应的问题，若答案为“是”则走向左子节点，若为“否”则走向右子节点。注意叶节点上标注的是对数价格；遗憾的是，绘图函数不够灵活，无法对标签施加变换。], image("figures/fig_13_2.png", width: 86%))
 
 而且能更好地拟合实际价格（均方根误差 $"NaN""".$ 更有趣的是，它并不是把第一次划分得到的大单元格均匀地再分割；有些新单元格非常小，有些则相当大。大都市区得到的细节远比莫哈韦沙漠多。
 
@@ -100,11 +100,11 @@ plot(calif$Longitude, calif$Latitude, col = grey(10:2/11)[cut.prices], pch = 20,
 partition.tree(treefit, ordvars = c("Longitude", "Latitude"), add = TRUE)
 ```
 
-#fig("13.3", [实际房价中位数地图（按十分位数着色，颜色越深价格越高），以及 `treefit` 树的划分。], image("figures/fig_13_3.svg", width: 86%))
+#fig("13.3", [实际房价中位数地图（按十分位数着色，颜色越深价格越高），以及 `treefit` 树的划分。], image("figures/fig_13_3.png", width: 86%))
 
 当然，地理坐标本身并没有什么神奇之处，只不过它们能画出漂亮的图而已。我们可以把所有预测变量都纳入模型
 
-#fig("13.4", [与图 13.2 类似，但允许在误差缩减更小时进行分裂（`mindev=0.001` 而非默认值 `mindev=0.01`）。这张图几乎无法看清，这是有意为之的。], image("figures/fig_13_4.svg", width: 86%))
+#fig("13.4", [与图 13.2 类似，但允许在误差缩减更小时进行分裂（`mindev=0.001` 而非默认值 `mindev=0.01`）。这张图几乎无法看清，这是有意为之的。], image("figures/fig_13_4.png", width: 86%))
 
 ```r
 treefit3 <- tree(log(MedianHouseValue) ~ ., data = calif)
@@ -120,7 +120,7 @@ plot(calif$Longitude, calif$Latitude, col = grey(10:2/11)[cut.prices], pch = 20,
 partition.tree(treefit2, ordvars = c("Longitude", "Latitude"), add = TRUE, cex = 0.3)
 ```
 
-#fig("13.5", [`treefit2` 的划分。注意城市周围的高度细节，与覆盖农村地区的粗糙得多的单元格形成对比——农村地区价格变化不那么剧烈。], image("figures/fig_13_5.svg", width: 86%))
+#fig("13.5", [`treefit2` 的划分。注意城市周围的高度细节，与覆盖农村地区的粗糙得多的单元格形成对比——农村地区价格变化不那么剧烈。], image("figures/fig_13_5.png", width: 86%))
 
 === 13.2.2 回归树的拟合
 
@@ -133,7 +133,7 @@ plot(treefit3)
 text(treefit3, cex = 0.5, digits = 3)
 ```
 
-#fig("13.6", [将所有其他变量作为（潜在）预测变量纳入时，对数价格的回归树。注意这棵树忽略了许多变量。], image("figures/fig_13_6.svg", width: 86%))
+#fig("13.6", [将所有其他变量作为（潜在）预测变量纳入时，对数价格的回归树。注意这棵树忽略了许多变量。], image("figures/fig_13_6.png", width: 86%))
 
 变量的信息最大化。既然我们做的是回归，我们真正希望的是条件均值$bb(E) [Y |X]$ =$x""$在划分的每个单元格内关于$x$近似为常数，而相邻单元格的期望值彼此不同。（划分中相距很远的两个单元格具有相近的平均值是没有问题的。）直接做到这一点太难了，所以我们采用贪心搜索。我们首先找出关于预测变量所能提出的一个二元问题，使它给我们带来的关于平均值的信息最大化
 
@@ -143,7 +143,7 @@ plot(calif$Longitude, calif$Latitude, col = grey(10:2/11)[cut.predictions], pch 
    xlab = "Longitude", ylab = "Latitude")
 ```
 
-#fig("13.7", [`treefit3` 模型的预测价格。颜色标度与前面的图相同（图中圆点表示实际价格）。], image("figures/fig_13_7.svg", width: 86%))
+#fig("13.7", [`treefit3` 模型的预测价格。颜色标度与前面的图相同（图中圆点表示实际价格）。], image("figures/fig_13_7.png", width: 86%))
 
 $Y ;""$ 的值，这就得到了我们的根节点和两个子节点。#footnote[把植物学和家谱学的比喻混用来描述树虽然难看，但我找不到别的办法。4] 在每个子节点上，我们重复最初的步骤，问哪个问题能在给定树中当前位置的条件下，给我们带来关于 $Y ,""$ 平均值的最大信息。我们递归地重复这一过程。
 
@@ -231,7 +231,7 @@ treefit2.cv <- cv.tree(treefit2)
 plot(treefit2.cv)
 ```
 
-#fig("13.8", [`treefit2` 模型逐次剪枝后的规模（横轴）与交叉验证平方误差和（纵轴）。（横轴上方的刻度对应“代价\/复杂度”惩罚。其思想是剪枝在某个 $lambda,""$ 值下最小化（总误差）+$lambda$（复杂度），该刻度显示的正是这个值。这里复杂度就取为树的叶节点数，即其规模（不过有时也使用其他复杂度度量）。$lambda$ 于是充当拉格朗日乘子（$§$D.3.2），对树的复杂度施加约束。详见 Ripley (1996, $§7.2,""$ pp. 221–226)。）], image("figures/fig_13_8.svg", width: 86%))
+#fig("13.8", [`treefit2` 模型逐次剪枝后的规模（横轴）与交叉验证平方误差和（纵轴）。（横轴上方的刻度对应“代价\/复杂度”惩罚。其思想是剪枝在某个 $lambda,""$ 值下最小化（总误差）+$lambda$（复杂度），该刻度显示的正是这个值。这里复杂度就取为树的叶节点数，即其规模（不过有时也使用其他复杂度度量）。$lambda$ 于是充当拉格朗日乘子（$§$D.3.2），对树的复杂度施加约束。详见 Ripley (1996, $§7.2,""$ pp. 221–226)。）], image("figures/fig_13_8.png", width: 86%))
 
 ```r
 opt.trees <- which(treefit2.cv$dev == min(treefit2.cv$dev))
@@ -241,7 +241,7 @@ plot(treefit2.pruned)
 text(treefit2.pruned, cex = 0.75)
 ```
 
-#fig("13.9", [经十折交叉验证剪枝后的 `treefit2`。], image("figures/fig_13_9.svg", width: 86%))
+#fig("13.9", [经十折交叉验证剪枝后的 `treefit2`。], image("figures/fig_13_9.png", width: 86%))
 
 ```r
 plot(calif$Longitude, calif$Latitude, col = grey(10:2/11)[cut.prices], pch = 20,
@@ -250,7 +250,7 @@ partition.tree(treefit2.pruned, ordvars = c("Longitude", "Latitude"), add = TRUE
    cex = 0.3)
 ```
 
-#fig("13.10", [`treefit2.pruned` 对加州的划分。请与图 13.5 比较。], image("figures/fig_13_10.svg", width: 86%))
+#fig("13.10", [`treefit2.pruned` 对加州的划分。请与图 13.5 比较。], image("figures/fig_13_10.png", width: 86%))
 
 == 13.3 分类树
 

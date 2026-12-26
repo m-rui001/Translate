@@ -1,4 +1,5 @@
 // 作者索引
+#pagebreak(weak: true)
 #heading(level: 2, numbering: none, outlined: true, bookmarked: true)[作者索引]
 
 #block(width: 100%)[

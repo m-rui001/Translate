@@ -19,7 +19,7 @@
   block(width: 100%, breakable: false, above: 0.8em, below: 0.95em)[
     #set par(first-line-indent: 0pt, justify: false)
     #align(center, box(width: w, height: h)[
-      #place(top + left, image("figures/map_arab.svg", width: 100%))
+      #place(top + left, image("figures/map_arab.png", width: 100%))
       #place(top + left, dx: 2.42cm, dy: 5.60cm, box(
         width: 4.52cm, height: 3.34cm, fill: white, stroke: 1.0pt + luma(35), inset: (x: 5pt, y: 4pt),
       )[

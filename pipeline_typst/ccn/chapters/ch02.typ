@@ -25,7 +25,7 @@ _数学警告：_ 本章和学习一章（第 4 章）是全书仅有的两章�
 == 作为检测器的神经元的基本生物学
 
 #figure(
-  image("/figures/fig_neuron_as_detect.svg", width: 50%),
+  image("/figures/fig_neuron_as_detect.png", width: 50%),
   caption: [作为检测器的神经元及其对应的生物结构。],
 ) <fig-neuron-as-detect>
 
@@ -50,7 +50,7 @@ _数学警告：_ 本章和学习一章（第 4 章）是全书仅有的两章�
 === 生物学细节
 
 #figure(
-  image("/figures/fig_cortical_neuron.svg", width: 19%),
+  image("/figures/fig_cortical_neuron.png", width: 19%),
   caption: [皮层锥体神经元的描迹。],
 ) <fig-cortical-neuron>
 
@@ -62,7 +62,7 @@ _数学警告：_ 本章和学习一章（第 4 章）是全书仅有的两章�
 ) <fig-synapse-em>
 
 #figure(
-  image("/figures/fig_synapse.svg", width: 40%),
+  image("/figures/fig_synapse.png", width: 40%),
   caption: [突触示意图，展示突触前终末扣把神经递质（NT）释放到突触间隙中。NT 与突触后受体结合，使离子通道打开（例如兴奋性 AMPA 通道允许钠离子 $"Na"^+$ 通过），从而激活接收神经元。像 mGluR 这样的代谢型受体并不像离子型受体那样打开让离子流过，而是触发第二信使级联反应，影响突触后细胞的学习和其他过程。],
 ) <fig-synapse>
 
@@ -80,7 +80,7 @@ _数学警告：_ 本章和学习一章（第 4 章）是全书仅有的两章�
 == 整合的动力学：兴奋对抗抑制与漏
 
 #figure(
-  image("/figures/fig_vm_as_tug_of_war.svg", width: 75%),
+  image("/figures/fig_vm_as_tug_of_war.png", width: 75%),
   caption: [神经元是抑制与兴奋之间的拔河战场——双方的相对强度决定膜电位 Vm，而膜电位必须越过阈值才能从神经元输出动作电位。],
 ) <fig-vm-as-tug-of-war>
 
@@ -105,7 +105,7 @@ _数学警告：_ 本章和学习一章（第 4 章）是全书仅有的两章�
 - $g_e$——*兴奋性电导*——这是兴奋性输入的总强度，反映开放的兴奋性离子通道比例（这些通道通过*钠离子* $"Na"^+$——我们最深的思想也不过是盐水在流动）。
 
 #figure(
-  image("/figures/fig_vm_as_tug_of_war_cases.svg", width: 75%),
+  image("/figures/fig_vm_as_tug_of_war_cases.png", width: 75%),
   caption: [拔河情形中的具体案例。],
 ) <fig-vm-as-tug-of-war-cases>
 
@@ -263,7 +263,7 @@ if (Vm > Theta) then: y = 1; Vm = Vm_r; else y = 0
 为了实际计算速率编码输出，我们需要一个方程，给出在相同输入水平下与发放神经元发出的锋电位数量相匹配的实数值。有趣的是，你不能用膜电位 $V_m$ 作为该方程的输入——它与发放速率_没有_一一对应的关系！也就是说，当我们运行发放模型并测量不同兴奋性和抑制性输入组合下的实际发放速率，然后把它对输入值所产生的平衡 $V_m$ 值（不发生任何发放时）作图时，每个 $V_m$ 值都对应多个发放速率值——仅知道 $V_m$ 无法预测正确的发放速率（@fig-adex-vm-vs-hz）。
 
 #figure(
-  image("/figures/fig_neuron_rate_code_approx.svg", width: 50%),
+  image("/figures/fig_neuron_rate_code_approx.png", width: 50%),
   caption: [速率编码近似（rate 线）在不同兴奋性输入水平（*GBarE*）下对实际发放速率（*Spike* 线）的拟合质量。该速率编码近似基于“gelin”（在 Ge 上线性）模型，把 $G_e$ 与 $g_e^Theta$ 比较，使用 Noisy XX1 S 形函数，并纳入 AdEx 模型中的发放速率适应。],
 ) <fig-neuron-rate-code-approx>
 
@@ -292,7 +292,7 @@ $ y = f(g_e - g_e^Theta) $
 - *平滑性*——函数不应有任何突然的跳变（尖锐边缘），使神经元的行为平滑连续。
 
 #figure(
-  image("/figures/fig_nxx1_fun.svg", width: 50%),
+  image("/figures/fig_nxx1_fun.png", width: 50%),
   caption: [X 除以 X 加 1（XX1）函数（Noise = 0）与含噪版本 Noisy-XX1（NXX1）函数（Noise = 0.005）。],
 ) <fig-nxx1-fun>
 
@@ -420,7 +420,7 @@ $ y(t) = y(t-1) + d t_(v m) (y^*(x) - y(t-1)) $
 - *钙（$"Ca"^(++)$）*，带_两个_净正电荷。
 
 #figure(
-  image("/figures/fig_electricity.svg", width: 30%),
+  image("/figures/fig_electricity.png", width: 30%),
   caption: [电学基本原理：当正负带电离子不平衡时，这些离子会流动以抵消这种不平衡。离子的流动称为电流 *I*，由电位（不平衡程度）*V* 驱动，电导 *G*（例如两个腔室之间开口的大小）决定离子流动有多快。],
 ) <fig-electricity>
 
@@ -433,7 +433,7 @@ $ I = G V $
 （即电流 = 电导乘以电位）。
 
 #figure(
-  image("/figures/fig_diffusion.svg", width: 30%),
+  image("/figures/fig_diffusion.png", width: 30%),
   caption: [扩散是神经元中起作用的另一种主要力量——它使每种离子各自在空间中（即腔室两侧）均匀平衡其浓度。浓度不平衡随后可以引起离子流动，产生电流，就像电势力一样。],
 ) <fig-diffusion>
 
@@ -444,7 +444,7 @@ $ I = G V $
 正是扩散力与电学力之间的这一关键差异，使不同离子具有不同的驱动电位，从而对神经元施加不同的影响。
 
 #figure(
-  image("/figures/fig_ions.svg", width: 50%),
+  image("/figures/fig_ions.png", width: 50%),
   caption: [主要离子及其在神经元内外相对浓度（由圆圈大小表示）。这些相对浓度差异导致不同离子具有不同的驱动电位，从而决定它们对神经元的净效应（是把它“向上”拉以兴奋，还是“向下”拉以抑制）。],
 ) <fig-ions>
 
@@ -741,7 +741,7 @@ $ P(h|d) = (f(h,d))/(f(h,d) + f(overline(h),d)) $
 因此，所得概率只是检测假设 $h$ 的支持强度与_零假设_ $overline(h)$ 的支持强度之比的函数。这个比值函数可能让一些心理学家感到熟悉，它就是多年来在数理心理学模型中使用的*Luce 选择比*。
 
 #figure(
-  image("/figures/fig_vert_line_detector_probs.svg", width: 75%),
+  image("/figures/fig_vert_line_detector_probs.png", width: 75%),
   caption: [用于计算概率的简单示例数据，以线条检测器为例——只需把给定条件为真的情况数加起来，再除以总情况数（24）：*a* $P(h=1) = 12/24 = 0.5$。*b* $P(d=1 1 0) = 3/24 = 0.125$。*c* $P(h=1, d=1 1 0) = 2/24 = 0.0833$。],
 ) <fig-vert-line-detector-probs>
 

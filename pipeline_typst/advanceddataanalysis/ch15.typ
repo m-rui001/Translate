@@ -67,7 +67,7 @@ segments(x0 = demo.x[, 1], y0 = demo.x[, 2], x1 = projections[, 1], y1 = project
    2], col = "grey")
 ```
 
-#fig("15.1", [将数据点 $arrow(x)$（黑点）投影到空间中一条任意直线（蓝色虚线）上的示意图，该直线由沿其方向的一个单位向量 $w$ 表示（也是蓝色，但为实线）。蓝点是投影到蓝色直线上的结果，($arrow(x) · arrow(w)""arrow(w)$；灰线是向量残差，$x -(arrow(x) · arrow(w))arrow(w).$ 这些并不是把数据向量的某个分量对另一个分量做回归所得的残差。], image("figures/fig_15_1.svg", width: 86%))
+#fig("15.1", [将数据点 $arrow(x)$（黑点）投影到空间中一条任意直线（蓝色虚线）上的示意图，该直线由沿其方向的一个单位向量 $w$ 表示（也是蓝色，但为实线）。蓝点是投影到蓝色直线上的结果，($arrow(x) · arrow(w)""arrow(w)$；灰线是向量残差，$x -(arrow(x) · arrow(w))arrow(w).$ 这些并不是把数据向量的某个分量对另一个分量做回归所得的残差。], image("figures/fig_15_1.png", width: 86%))
 
 最小化均方残差。要使均方误差变小，我们必须使第二个求和项变大，也就是说，我们要最大化
 
@@ -245,20 +245,20 @@ round(cars04.pca$rotation[, 1:2], 2)
 biplot(cars04.pca, cex = 0.4)
 ```
 
-#fig("15.2", [2004 年汽车数据的“双标图”。横轴表示在第一主成分上的投影，纵轴表示在第二主成分上的投影。车名标注在各车在主成分上的投影位置处（使用上方和右侧的坐标刻度）。红色箭头表示原始变量在主成分上的投影（使用下方和左侧的坐标刻度）。], image("figures/fig_15_2.svg", width: 86%))
+#fig("15.2", [2004 年汽车数据的“双标图”。横轴表示在第一主成分上的投影，纵轴表示在第二主成分上的投影。车名标注在各车在主成分上的投影位置处（使用上方和右侧的坐标刻度）。红色箭头表示原始变量在主成分上的投影（使用下方和左侧的坐标刻度）。], image("figures/fig_15_2.png", width: 86%))
 
 ```r
 plot(cars04.pca, type = "l", main = "")
 ```
 
-#fig("15.3", [2004 年汽车数据的碎石图（scree plot）：各主成分的特征值按降序排列。每个特征值就是沿该主成分方向的方差。经验做法是不断增加主成分个数，直到图形趋于平缓，或越过某个“肘部”——在本例中，这可能是 2 或 3 个主成分。], image("figures/fig_15_3.svg", width: 86%))
+#fig("15.3", [2004 年汽车数据的碎石图（scree plot）：各主成分的特征值按降序排列。每个特征值就是沿该主成分方向的方差。经验做法是不断增加主成分个数，直到图形趋于平缓，或越过某个“肘部”——在本例中，这可能是 2 或 3 个主成分。], image("figures/fig_15_3.png", width: 86%))
 
 ```r
 biplot(state.pca, cex = c(0.5, 0.75))
 plot(state.pca, type = "l")
 ```
 
-#fig("15.4", [`state.x77` 的主成分分析的双标图和碎石图。], image("figures/fig_15_4.svg", width: 86%))
+#fig("15.4", [`state.x77` 的主成分分析的双标图和碎石图。], image("figures/fig_15_4.png", width: 86%))
 
 === 15.3 例 2：约 1977 年的美国
 
@@ -311,7 +311,7 @@ plot.states_scaled(state.pca$x[, 1], min.size = 0.3, max.size = 1.5, xlab = "lon
    ylab = "latitude")
 ```
 
-#fig("15.5", [美国各州按其地理位置绘制，符号大小随该州在第一主成分上的投影而变化。这表明该主成分所代表的或许可以称为“南方性”。], image("figures/fig_15_5.svg", width: 86%))
+#fig("15.5", [美国各州按其地理位置绘制，符号大小随该州在第一主成分上的投影而变化。这表明该主成分所代表的或许可以称为“南方性”。], image("figures/fig_15_5.png", width: 86%))
 
 == 15.4 潜在语义分析
 
@@ -432,7 +432,7 @@ plot(nyt.pca$x[, 1:2], pch = ifelse(nyt.frame[, "class.labels"] == "music", "m",
    "a"), col = ifelse(nyt.frame[, "class.labels"] == "music", "blue", "red"))
 ```
 
-#fig("15.6", [《时代》报道在前两个主成分上的投影。音乐类报道用蓝色“m”标记，艺术类报道用红色“a”标记。], image("figures/fig_15_6.svg", width: 86%))
+#fig("15.6", [《时代》报道在前两个主成分上的投影。音乐类报道用蓝色“m”标记，艺术类报道用红色“a”标记。], image("figures/fig_15_6.png", width: 86%))
 
 == 15.5 用于可视化的 PCA
 

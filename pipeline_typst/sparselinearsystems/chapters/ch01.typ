@@ -75,15 +75,15 @@ $ M^(-1) A x = M^(-1) b, $
 // ---------- 图 1.1 ----------
 #fig("1.1", [结构工程问题中稀疏矩阵非零元的位置（左）及其 Cholesky 因子 $L$ 的 $L + L^T$ 中非零元的位置（右）。],
   grid(columns: (1fr, 1fr), column-gutter: 10pt, align: center + bottom,
-    image("../figures/fig1_1a.svg", width: 78%),
-    image("../figures/fig1_1b.svg", width: 78%),
+    image("../figures/fig1_1a.png", width: 78%),
+    image("../figures/fig1_1b.png", width: 78%),
   ))
 
 // ---------- 图 1.2 ----------
 #fig("1.2", [图 1.1 中矩阵经对称置换后非零元的位置（左）及其置换矩阵的 Cholesky 因子 $overline(L)$ 的 $overline(L) + overline(L)^T$ 中非零元的位置（右）。],
   grid(columns: (1fr, 1fr), column-gutter: 10pt, align: center + bottom,
-    image("../figures/fig1_2a.svg", width: 78%),
-    image("../figures/fig1_2b.svg", width: 78%),
+    image("../figures/fig1_2a.png", width: 78%),
+    image("../figures/fig1_2b.png", width: 78%),
   ))
 
 == 1.2　基本术语与概念

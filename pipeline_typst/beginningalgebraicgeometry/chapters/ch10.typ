@@ -525,7 +525,7 @@ $ V_P(f) = V_P(x_0^d f, dots, x_n^d f). $
   的子集给出，读者被鼓励在练习 10.4.4 中探讨。
 ]
 
-#fig("10.2", [例 10.31 中的双直纹曲面 $V_A(z_(11) - z_(01) z_(10)) subset.eq AA^3$，它是 $PP^1 times PP^1$ 的仿射限制], image("../figures/fig-69.svg", width: 32%))
+#fig("10.2", [例 10.31 中的双直纹曲面 $V_A(z_(11) - z_(01) z_(10)) subset.eq AA^3$，它是 $PP^1 times PP^1$ 的仿射限制], image("../figures/fig-69.png", width: 32%))
 
 把乘积 $X times Y$ 实现为射影簇之后，现在可以讨论进出 $X times Y$ 的正则映射。下一个结果涉及从乘积出发的正则映射的两个最重要例子：两个投影映射。
 
