@@ -806,31 +806,6 @@
   t(7.0, 0.3, [两者相互抗衡：牵张感受器放电增强 → 舒适；化学感受器驱动增强 → 空气饥渴], size: 8.4pt, fill: gray)
 })
 
-// ============================================================
-// 图 18.6 焦虑加重空气饥渴的恶性循环
-// ============================================================
-#let cycle-fig(labels, arrow-notes: (), title-note: "") = canvas({
-  import draw: *
-  let pos = ((6.9, 5.3), (11.0, 1.75), (2.8, 1.75))
-  let fills = (rgb("#fbefed"), rgb("#eef6ef"), rgb("#eef4f6"))
-  let strokes = (wallc, green, accent)
-  for i in range(3) {
-    boxr(pos.at(i).at(0) - 1.65, pos.at(i).at(1) - 0.55, pos.at(i).at(0) + 1.65, pos.at(i).at(1) + 0.55, labels.at(i), fill: fills.at(i), stroke: strokes.at(i), size: 8.6pt)
-  }
-  // 顺时针箭头（三条弧形近似折线）
-  arr((8.55, 4.95), (10.4, 3.1), col: gray, thick: 1.2pt)
-  arr((10.3, 1.0), (8.6, 1.65), col: gray, thick: 1.2pt)
-  arr((2.9, 2.45), (5.3, 4.85), col: gray, thick: 1.2pt)
-  if arrow-notes.len() > 0 {
-    t(10.75, 3.55, arrow-notes.at(0), size: 7.8pt, fill: gray, anchor: "west")
-    t(4.0, 0.85, arrow-notes.at(1), size: 7.8pt, fill: gray)
-    t(3.1, 4.85, arrow-notes.at(2), size: 7.8pt, fill: gray, anchor: "east")
-  }
-  if title-note != "" {
-    t(6.9, 0.1, title-note, size: 8.4pt, fill: gray)
-  }
-})
-
 #let fig-18-5() = canvas({
   import draw: *
   // 脑轮廓与标题分开，避免标题压在轮廓或说明框上

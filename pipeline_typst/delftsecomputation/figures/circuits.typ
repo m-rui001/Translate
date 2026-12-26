@@ -54,10 +54,3 @@
 #let junction(x, y, r: 0.045) = {
   draw.circle((x, y), radius: r, fill: black, stroke: none)
 }
-
-// 端口标签
-#let pin(x, y, label, side: "left", size: 9pt) = {
-  let dx = if side == "left" { -0.16 } else { 0.16 }
-  let align = if side == "left" { right } else { left }
-  draw.content((x + dx, y), text(size: size, label), anchor: if side == "left" { "east" } else { "west" })
-}

@@ -388,17 +388,3 @@
   #show raw: set text(font: ("Consolas", "Noto Sans SC"), size: size)
   #raw(code, lang: "java", block: true)
 ]
-
-// ---------- 主题页（封面装饰用） ----------
-#let mp-panel(a: "p", b: "q", width: 5.6cm) = canvas({
-  import draw: *
-  let w = width / 1cm
-  let h = 5.1
-  rect((0, 0), (w, h), radius: 0.08, fill: white, stroke: (paint: accent, thickness: 1.1pt))
-  content((w / 2, h - 0.82), text(size: 24pt, weight: "bold", fill: accent, {[#a]}))
-  content((w / 2, h - 1.78), text(size: 18pt, {text(size: 18pt, fill: accent)[→]}))
-  content((w * 0.76, h - 0.82), text(size: 24pt, weight: "bold", fill: accent, {[#b]}))
-  content((w / 2, 2.55), text(size: 24pt, weight: "bold", fill: accent, {[#a]}))
-  line((0.85, 2.05), (w - 0.85, 2.05), stroke: 1.05pt + accent)
-  content((w / 2, 1.35), text(size: 24pt, weight: "bold", fill: accent, {[#b]}))
-}, length: 1cm)
