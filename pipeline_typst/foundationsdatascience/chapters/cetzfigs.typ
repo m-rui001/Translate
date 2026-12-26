@@ -78,23 +78,23 @@
 // 图 10.2　压缩感知中的矩阵—向量乘法 $A x = b$
 #let cetz-10-2 = canvas({
   import draw: *
-  // 矩阵 A
-  rect((0, -0.6), (1.55, 1.2), fill: rgb("#eef4f7"), stroke: (paint: rgb("#1f3a56"), thickness: 0.8pt))
-  content((0.78, 0.3), text(size: 12pt, {[$A$]}))
-  content((0.78, 0.88), text(size: 8.4pt, fill: rgb("#5a6b7a"), {[$n$ 行]}))
-  content((0.78, -0.88), text(size: 8.4pt, fill: rgb("#5a6b7a"), {[$d$ 列]}))
-  content((1.95, 0.3), text(size: 11pt, {[$times$]}))
-  // 向量 x
-  rect((2.35, 0.3), (2.85, 2.05), fill: rgb("#eaf4f2"), stroke: (paint: rgb("#2c7f78"), thickness: 0.75pt))
-  content((2.6, 1.18), text(size: 10pt, {[$x$]}))
-  content((2.6, 2.35), text(size: 8.4pt, fill: rgb("#345e5a"), {[$d$ 维]}))
-  content((3.25, 0.3), text(size: 11pt, {[$=$]}))
-  // 结果向量 b
-  rect((3.6, 0.3), (4.05, 1.55), fill: rgb("#fbf4e8"), stroke: (paint: rgb("#b06a1f"), thickness: 0.75pt))
-  content((3.82, 0.92), text(size: 10pt, {[$b$]}))
-  content((3.82, 1.85), text(size: 8.4pt, fill: rgb("#7a4812"), {[$n$ 维]}))
+  // 矩阵 A：n 行 d 列，且 n < d，因此画成宽矩阵
+  rect((0, 0), (2.0, 1.25), fill: rgb("#eef4f7"), stroke: (paint: rgb("#1f3a56"), thickness: 0.8pt))
+  content((1.0, 0.55), text(size: 12pt, {[$A$]}))
+  content((1.0, 0.98), text(size: 8.4pt, fill: rgb("#5a6b7a"), {[$n$ 行]}))
+  content((1.0, -0.32), text(size: 8.4pt, fill: rgb("#5a6b7a"), {[$d$ 列]}))
+  content((2.38, 0.62), text(size: 11pt, {[$times$]}))
+  // 稀疏向量 x（d 维）
+  rect((2.72, 0), (3.27, 2.05), fill: rgb("#eaf4f2"), stroke: (paint: rgb("#2c7f78"), thickness: 0.75pt))
+  content((2.995, 1.02), text(size: 10pt, {[$x$]}))
+  content((2.995, 2.32), text(size: 8.4pt, fill: rgb("#345e5a"), {[$d$ 维]}))
+  content((3.67, 0.62), text(size: 11pt, {[$=$]}))
+  // 观测向量 b（n 维）
+  rect((4.02, 0), (4.57, 1.35), fill: rgb("#fbf4e8"), stroke: (paint: rgb("#b06a1f"), thickness: 0.75pt))
+  content((4.295, 0.675), text(size: 10pt, {[$b$]}))
+  content((4.295, 1.62), text(size: 8.4pt, fill: rgb("#7a4812"), {[$n$ 维]}))
   // 中文说明
-  content((0.78, -1.38), text(size: 7.6pt, fill: rgb("#5a6b7a"), {[观测矩阵]}))
-  content((2.55, -1.38), text(size: 7.6pt, fill: rgb("#345e5a"), {[稀疏信号]}))
-  content((4.15, -1.38), text(size: 7.6pt, fill: rgb("#7a4812"), {[观测值]}))
+  content((1.0, -0.95), text(size: 7.6pt, fill: rgb("#5a6b7a"), {[观测矩阵]}))
+  content((2.995, -0.95), text(size: 7.6pt, fill: rgb("#345e5a"), {[稀疏信号]}))
+  content((4.295, -0.95), text(size: 7.6pt, fill: rgb("#7a4812"), {[观测值]}))
 })
