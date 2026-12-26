@@ -785,20 +785,25 @@
 // ============================================================
 #let fig-18-4() = canvas({
   import draw: *
-  line((1.0, 4.2), (12.8, 4.2), stroke: 2pt + luma(100))
-  line((6.9, 4.2), (6.9, 6.2), stroke: 1pt + luma(100))
-  circle((6.9, 4.2), radius: 0.14, fill: luma(100))
-  boxr(0.6, 5.6, 5.8, 6.9, [肺牵张感受器放电（舒适）], fill: rgb("#eef4f6"), stroke: accent, size: 8.8pt)
-  boxr(8.0, 5.6, 13.2, 6.9, [高碳酸血症 · 低氧（空气饥渴）], fill: rgb("#fbefed"), stroke: wallc, size: 8.8pt)
-  polyline(((2.4, 5.6), (2.4, 4.75), (4.0, 4.45)), col: accent, thick: 1pt)
-  polyline(((11.6, 5.6), (11.6, 3.55), (9.6, 3.85)), col: wallc, thick: 1pt)
-  rect((0.9, 2.7), (5.6, 3.6), fill: rgb("#eef6ef"), stroke: green)
-  t(3.25, 3.15, [舒适], size: 9.6pt, fill: green)
-  t(9.7, 2.55, [空气饥渴逐渐加重], size: 8.8pt, fill: wallc)
-  for i in range(3) {
-    rect((7.4 + i * 1.45, 1.55), (8.35 + i * 1.45, 2.45), fill: rgb("#fbefed"), stroke: wallc)
-  }
-  t(6.9, 0.65, [两者相互抗衡：牵张感受器放电增强 → 舒适；化学感受器驱动增强 → 空气饥渴], size: 8.4pt, fill: gray)
+  // 天平：右端（化学感受器驱动）略低，表示空气饥渴占上风
+  let beam-l = (1.7, 4.55)
+  let beam-r = (12.3, 4.15)
+  let fulcrum = (7.0, 4.35)
+  line(beam-l, beam-r, stroke: 2.2pt + luma(90))
+  circle(fulcrum, radius: 0.13, fill: luma(90))
+  line(fulcrum, (7.0, 3.85), stroke: 1.2pt + luma(90))
+  polyline(((6.55, 3.85), (7.45, 3.85), (7.0, 3.3)), col: luma(90), thick: 1.2pt)
+  // 左盘：肺牵张感受器
+  line(beam-l, (2.0, 3.85), stroke: 1.0pt + luma(110))
+  boxr(0.2, 2.55, 4.2, 3.85, [肺牵张感受器放电#linebreak()（舒适）], fill: rgb("#eef6ef"), stroke: green, size: 8.8pt)
+  // 右盘：化学感受器驱动
+  line(beam-r, (11.8, 2.25), stroke: 1.0pt + luma(110))
+  boxr(9.4, 0.95, 13.9, 2.25, [高碳酸血症 · 低氧#linebreak()（空气饥渴）], fill: rgb("#fbefed"), stroke: wallc, size: 8.8pt)
+  // 上方方向提示
+  t(3.2, 6.55, [肺牵张感受器活动 ↑　→　舒适], size: 8.4pt, fill: green)
+  t(10.9, 6.55, [化学感受器驱动 ↑　→　空气饥渴], size: 8.4pt, fill: wallc)
+  t(7.0, 6.55, [平衡], size: 8.4pt, fill: gray)
+  t(7.0, 0.3, [两者相互抗衡：牵张感受器放电增强 → 舒适；化学感受器驱动增强 → 空气饥渴], size: 8.4pt, fill: gray)
 })
 
 // ============================================================
@@ -828,21 +833,25 @@
 
 #let fig-18-5() = canvas({
   import draw: *
-  circle((6.3, 3.6), radius: (2.6, 1.9), fill: rgb("#f3f3f3"), stroke: luma(110), stroke-width: 1.1pt)
-  t(6.3, 5.0, [脑内与空气饥渴相关的区域], size: 9.2pt, fill: accent, weight: "bold")
-  circle((4.6, 3.9), radius: 0.42, fill: rgb("#fbefed"), stroke: wallc)
-  t(4.6, 3.9, [杏], size: 8pt)
-  circle((6.5, 4.15), radius: 0.42, fill: rgb("#eef4f6"), stroke: accent)
-  t(6.5, 4.15, [岛], size: 8pt)
-  circle((7.9, 3.35), radius: 0.42, fill: rgb("#eef6ef"), stroke: green)
-  t(7.9, 3.35, [扣], size: 8pt)
-  boxr(0.2, 4.7, 4.1, 6.5, [杏仁核#linebreak() 情绪记忆的生成#linebreak() “恐惧”网络的一部分], fill: rgb("#fbefed"), stroke: wallc, size: 8.2pt)
-  boxr(0.2, 2.35, 4.1, 4.15, [前岛叶#linebreak() 内感受意识#linebreak() 负性情绪体验], fill: rgb("#eef4f6"), stroke: accent, size: 8.2pt)
-  boxr(8.6, 2.35, 13.4, 4.35, [前扣带回#linebreak() 注意、动机与情绪反应#linebreak() 与前岛叶、杏仁核相连], fill: rgb("#eef6ef"), stroke: green, size: 8.2pt)
-  line((4.6, 4.7), (4.5, 4.3), stroke: 0.8pt + gray)
-  line((4.3, 3.3), (4.6, 3.6), stroke: 0.8pt + gray)
-  line((8.6, 3.35), (8.35, 3.35), stroke: 0.8pt + gray)
-  t(6.3, 0.85, [空气饥渴期间这三个区域持续激活，参与情绪、注意与内感受加工。], size: 8.4pt, fill: gray)
+  // 脑轮廓与标题分开，避免标题压在轮廓或说明框上
+  circle((6.9, 3.25), radius: (2.3, 1.65), fill: rgb("#f3f3f3"), stroke: luma(110), stroke-width: 1.1pt)
+  t(6.9, 5.55, [脑内与空气饥渴相关的区域], size: 9.2pt, fill: accent, weight: "bold")
+  // 三个核心区域
+  circle((5.5, 3.85), radius: 0.38, fill: rgb("#fbefed"), stroke: wallc)
+  t(5.5, 3.85, [杏], size: 8pt)
+  circle((6.9, 4.1), radius: 0.38, fill: rgb("#eef4f6"), stroke: accent)
+  t(6.9, 4.1, [岛], size: 8pt)
+  circle((8.1, 3.15), radius: 0.38, fill: rgb("#eef6ef"), stroke: green)
+  t(8.1, 3.15, [扣], size: 8pt)
+  // 说明框全部移到脑轮廓外侧
+  boxr(0.1, 4.35, 4.1, 6.15, [杏仁核#linebreak() 情绪记忆的生成#linebreak() “恐惧”网络的一部分], fill: rgb("#fbefed"), stroke: wallc, size: 8.2pt)
+  boxr(0.1, 1.75, 4.1, 3.55, [前岛叶#linebreak() 内感受意识#linebreak() 负性情绪体验], fill: rgb("#eef4f6"), stroke: accent, size: 8.2pt)
+  boxr(9.7, 2.55, 13.7, 4.55, [前扣带回#linebreak() 注意、动机与情绪反应#linebreak() 与前岛叶、杏仁核相连], fill: rgb("#eef6ef"), stroke: green, size: 8.2pt)
+  // 框与对应标注的连线
+  line((4.1, 5.1), (5.2, 4.0), stroke: 0.8pt + gray)
+  line((4.1, 2.7), (6.55, 3.95), stroke: 0.8pt + gray)
+  line((9.7, 3.55), (8.42, 3.2), stroke: 0.8pt + gray)
+  t(6.9, 0.75, [空气饥渴期间这三个区域持续激活，参与情绪、注意与内感受加工。], size: 8.4pt, fill: gray)
 })
 
 #let fig-18-6() = canvas({

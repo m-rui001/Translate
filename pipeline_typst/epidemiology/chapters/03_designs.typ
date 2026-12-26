@@ -232,9 +232,9 @@
 #figcetz("3.6", [时间性], canvas({
   import draw: *
   // 三个阶段背景带
-  draw.rect((0.0, 4.35), (16.2, 5.45), fill: rgb("#f2f4f5"), stroke: none)
-  draw.rect((0.0, 2.30), (16.2, 4.35), fill: rgb("#fbfcfc"), stroke: none)
-  draw.rect((0.0, 0.25), (16.2, 2.30), fill: rgb("#f2f6f7"), stroke: none)
+  draw.rect((-0.7, 4.35), (16.2, 5.45), fill: rgb("#f2f4f5"), stroke: none)
+  draw.rect((-0.7, 2.30), (16.2, 4.35), fill: rgb("#fbfcfc"), stroke: none)
+  draw.rect((-0.7, 0.25), (16.2, 2.30), fill: rgb("#f2f6f7"), stroke: none)
   draw.content((0.35, 5.15), box(width: 0.75cm, align(center, text(size: 7pt, weight: "bold", fill: luma(80))[过去])), anchor: "center")
   draw.content((0.35, 3.85), box(width: 0.75cm, align(center, text(size: 7pt, weight: "bold", fill: luma(80))[现在])), anchor: "center")
   draw.content((0.35, 1.75), box(width: 0.75cm, align(center, text(size: 7pt, weight: "bold", fill: luma(80))[未来])), anchor: "center")

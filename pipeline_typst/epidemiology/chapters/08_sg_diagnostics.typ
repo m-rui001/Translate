@@ -44,8 +44,8 @@
   // 坐标轴
   draw.line((x0, y0), (x0 + w, y0), stroke: 0.8pt + ink, mark: (end: "stealth", scale: 0.3, fill: ink))
   draw.line((x0, y0), (x0, y0 + h), stroke: 0.8pt + ink, mark: (end: "stealth", scale: 0.3, fill: ink))
-  let pts(mu) = range(0, 41).map(k => {
-    let x = k / 40 * 10
+  let pts(mu) = range(0, 201).map(k => {
+    let x = k / 200 * 10
     (x0 + x / 10 * w, y0 + gauss(mu, 0.85, x) * h * 0.86)
   })
   draw.line(..pts(3.2), stroke: 1.1pt + bluec)
