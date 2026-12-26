@@ -231,6 +231,7 @@
   ]
   set math.equation(numbering: none)
   show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif SC"))
+  show math.equation.where(block: true): it => block(above: 0.55em, below: 0.55em, it)
   // 页眉
   set page(header: context {
     let p = counter(page).get().first()

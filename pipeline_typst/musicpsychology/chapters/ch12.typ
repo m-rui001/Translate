@@ -131,44 +131,48 @@ Kemp（1996）在使用 Cattell 人格模型对音乐家人格进行系统研究
   let box2 = rgb("#e8dccd")
   let box3 = rgb("#ebe5dd")
   let lab(size: 7.1pt, body) = text(size: size, fill: ink, body)
-  let bx(x0, y0, x1, y1, fill, title, body, tsize: 7.6pt) = {
+  let bx(x0, y0, x1, y1, fill, title, lines: (), tsize: 7.6pt, bsize: 6.9pt) = {
     draw.rect((x0, y0), (x1, y1), fill: fill, stroke: none, radius: 0.04)
-    draw.content(((x0 + x1) / 2, y1 - 0.32), lab(size: tsize, title), anchor: "center")
-    if body != none { draw.content(((x0 + x1) / 2, (y0 + y1) / 2 - 0.12), lab(body), anchor: "center") }
+    if lines.len() == 0 {
+      draw.content(((x0 + x1) / 2, (y0 + y1) / 2), text(size: tsize + 0.4pt, fill: ink, weight: "bold", title), anchor: "center")
+    } else {
+      draw.content(((x0 + x1) / 2, y1 - 0.27), text(size: tsize, fill: ink, weight: "bold", title), anchor: "center")
+      for (i, line) in lines.enumerate() {
+        draw.content(((x0 + x1) / 2, y1 - 0.62 - i * 0.27), text(size: bsize, fill: ink, line), anchor: "center")
+      }
+    }
   }
   // 家庭环境
-  bx(2.55, 5.75, 4.55, 7.55, box1, [*家庭环境*], [社会经济地位#linebreak()音乐刺激#linebreak()文化—教育氛围])
+  bx(2.55, 6.0, 4.75, 7.7, box1, [家庭环境], lines: ([社会经济地位], [音乐刺激], [文化—教育氛围]))
   // 内在动机
-  bx(0.25, 3.15, 2.25, 4.95, box3, [*内在动机*], [好奇心#linebreak()成就动机#linebreak()抱负水平])
+  bx(0.2, 3.3, 2.2, 5.1, box3, [内在动机], lines: ([好奇心], [成就动机], [抱负水平]))
   // 价值观
-  bx(2.75, 3.35, 4.35, 4.95, box3, [*价值观*], [自我实现#linebreak()审美取向#linebreak()认知取向])
+  bx(2.65, 3.6, 4.35, 5.1, box3, [价值观], lines: ([自我实现], [审美取向], [认知取向]))
   // 人格特质
-  bx(5.05, 3.35, 6.95, 5.15, box1, [*人格特质*], [尽责性#linebreak()敏感性#linebreak()自信#linebreak()自我控制#linebreak()谦逊#linebreak()情绪稳定])
+  bx(5.05, 2.95, 7.15, 5.45, box1, [人格特质], lines: ([尽责性], [敏感性], [自信], [自我控制], [谦逊], [情绪稳定]))
   // 音乐能力 + 智力
-  bx(7.6, 3.35, 9.5, 4.65, box2, [*音乐能力*], none)
-  bx(7.6, 1.15, 9.5, 2.45, box2, [*智力*], none)
-  draw.line((8.55, 3.25), (8.55, 2.55), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.7), start: (symbol: ">", fill: ink, scale: 0.7)))
+  bx(7.65, 3.65, 9.55, 4.65, box2, [音乐能力], lines: ())
+  bx(7.65, 1.45, 9.55, 2.45, box2, [智力], lines: ())
+  draw.line((8.6, 3.55), (8.6, 2.55), stroke: 0.8pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.7), start: (symbol: ">", fill: ink, scale: 0.7)))
   // 成就
-  bx(5.15, 0.35, 7.15, 2.35, box1, [*成就*], [音乐成功指数#linebreak()音乐科目平均成绩#linebreak()一般科目平均成绩])
+  bx(4.85, 0.35, 7.35, 2.35, box1, [成就], lines: ([音乐成功指数], [音乐科目平均成绩], [一般科目平均成绩]))
   // 粗线：12%、5%、4%
-  draw.line((0.25, 3.35), (0.25, 1.35), (5.15, 1.35), stroke: 2.2pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 1.0)))
-  draw.content((0.9, 1.55), lab(size: 7.4pt)[12%], anchor: "center")
-  draw.line((9.5, 3.75), (9.9, 3.75), (9.9, 1.75), (7.15, 1.75), stroke: 2.2pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 1.0)))
-  draw.content((9.55, 1.95), lab(size: 7.4pt)[5%], anchor: "center")
-  draw.line((6.55, 3.35), (6.55, 2.35), stroke: 2.2pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 1.0)))
-  draw.content((6.8, 2.8), lab(size: 7.4pt)[4%], anchor: "west")
+  draw.line((0.2, 4.1), (0.2, 1.35), (4.85, 1.35), stroke: 2.2pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 1.0)))
+  draw.content((0.95, 1.58), lab(size: 7.4pt)[12%], anchor: "center")
+  draw.line((9.55, 4.15), (9.95, 4.15), (9.95, 0.95), (7.35, 0.95), stroke: 2.2pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 1.0)))
+  draw.content((9.62, 1.16), lab(size: 7.4pt)[5%], anchor: "center")
+  draw.line((6.55, 2.95), (6.55, 2.35), stroke: 2.2pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 1.0)))
+  draw.content((6.75, 2.68), lab(size: 7.4pt)[4%], anchor: "west")
   // 细线连接
   let thin(a, b) = draw.line(a, b, stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
-  thin((2.55, 4.25), (2.25, 4.25))
-  thin((4.55, 6.3), (7.35, 6.3))
-  draw.line((7.35, 6.3), (7.35, 1.95), (7.15, 1.95), stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
-  draw.line((3.15, 5.75), (3.15, 5.0), stroke: 0.55pt + ink)
-  draw.line((4.35, 4.15), (4.55, 4.15), stroke: 0.55pt + ink)
-  thin((5.05, 4.55), (4.35, 4.55))
-  thin((6.0, 3.35), (6.0, 2.35))
-  draw.line((2.25, 3.55), (2.25, 0.95), (5.15, 0.95), stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
-  draw.line((2.25, 3.85), (2.25, 0.65), (5.15, 0.65), stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
-  draw.line((7.35, 3.35), (7.35, 1.15), (7.15, 1.15), stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
+  thin((2.65, 4.45), (2.2, 4.45))
+  draw.line((4.75, 6.75), (7.45, 6.75), (7.45, 1.9), (7.35, 1.9), stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
+  draw.line((3.65, 6.0), (3.65, 5.1), stroke: 0.55pt + ink)
+  thin((5.05, 4.45), (4.35, 4.45))
+  thin((6.0, 2.95), (6.0, 2.35))
+  draw.line((2.2, 3.55), (2.2, 1.05), (4.85, 1.05), stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
+  draw.line((2.2, 3.85), (2.2, 0.75), (4.85, 0.75), stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
+  draw.line((7.45, 3.2), (7.45, 1.15), (7.35, 1.15), stroke: 0.55pt + ink, mark: (end: (symbol: ">", fill: ink, scale: 0.55)))
 }), [图 12.2　青少年期音乐成就因素的综合模式。图译自并改编自 Bogunović（2010，第 294 页）。注：粗线：回归分析解释方差百分比；细线：显着正相关。])
 
 #fig122
