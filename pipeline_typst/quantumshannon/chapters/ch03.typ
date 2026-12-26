@@ -1100,8 +1100,8 @@ exp {2 pi i (z_1 x_2 - x_1 z_2) \/ d} X \( x_2 \) Z \( z_2 \) X \( x_1 \) Z \( z
 #set par(first-line-indent: 0pt)
 #grid(columns: (auto, 1fr, 3.4em), column-gutter: 0.4em, row-gutter: 0.35em, align: (right + horizon, left + horizon, right + horizon),
   [$bb(E) [M_(Z \( 1 \))]$], [$= chevron.l psi \| M_(Z \( 1 \)) \| psi chevron.r$], text(size: 9.2pt)[(3.221)],
-  [$$], [$= ∑_(j' = 0)^(d - 1) chevron.l j' \| alpha_(j')^(*) ∑_(j = 0)^(d - 1) j \| j chevron.r chevron.l j \| ∑_(j^('') = 0)^(d - 1) alpha_(j^('')) \|j^('')⟩$], text(size: 9.2pt)[(3.222)],
-  [$$], [$= ∑_(j' \, j \, j^('') = 0)^(d - 1) j alpha_(j')^(*) alpha_(j^('')) ⟨j' \| j⟩ ⟨j \| j^('')⟩$], text(size: 9.2pt)[(3.223)],
+  [$$], [$= ∑_(j' = 0)^(d - 1) alpha_(j')^(*) chevron.l j' \| ∑_(j = 0)^(d - 1) j \| j chevron.r chevron.l j \| ∑_(j'' = 0)^(d - 1) alpha_(j'') \| j'' chevron.r$], text(size: 9.2pt)[(3.222)],
+  [$$], [$= ∑_(j' \, j \, j'' = 0)^(d - 1) j alpha_(j')^(*) alpha_(j'') ⟨j' \| j⟩ ⟨j \| j''⟩$], text(size: 9.2pt)[(3.223)],
   [$$], [$= ∑_(j = 0)^(d - 1) j lr(|alpha_j|)^2 .$], text(size: 9.2pt)[(3.224)]
 )
 ]

@@ -19,7 +19,7 @@
   set math.equation(numbering: none)
   show math.equation: set text(font: ("New Computer Modern Math", "Times New Roman"))
   show math.equation.where(block: true): it => scale(x: 85%, reflow: true, it)
-  show math.equation.where(block: false): set text(size: 9.0pt)
+  show math.equation.where(block: false): set text(size: 9.0pt, top-edge: "bounds", bottom-edge: "bounds")
   show footnote.entry: set text(size: 8.6pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.72em, spacing: 0.45em)
   show link: set text(fill: book-accent2)
