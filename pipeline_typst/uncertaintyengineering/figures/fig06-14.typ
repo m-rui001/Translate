@@ -10,7 +10,7 @@
 #let wcm = 15.0
 #let u = wcm / W
 #let P(x, y) = (x * u, -y * u)
-#set page(width: wcm * 1cm + 0.50 * 1cm, height: H * u * 1cm + 0.50 * 1cm, margin: 0.25cm)
+#set page(width: wcm * 1cm, height: H * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 6.5pt, lang: "zh", region: "cn")
 
 #let st(t, paint) = (paint: paint, thickness: t)

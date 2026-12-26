@@ -128,7 +128,7 @@
 
 碳酸氢根被泵出细胞，但若不加以干预，随着碳酸氢根负电荷的丧失，细胞内部将带过多正电荷。为维持电中性，碳酸氢根与氯离子交换；这一过程称为#strong[氯离子转移]。组织处碳酸氢盐的形成总结于图 16.9。
 
-#imgfig("16.9", [组织处碳酸氢盐的形成。CO#sub[2] 进入红细胞，在碳酸酐酶作用下与水生成碳酸并解离为 H#super[+] 和 HCO#sub[3]#super[−]；血红蛋白缓冲 H#super[+]，HCO#sub[3]#super[−] 与 Cl#super[−] 交换后被泵出细胞（氯离子转移）。], "figures/fig16.9.svg", width: 82%)
+#imgfig("16.9", [组织处碳酸氢盐的形成。CO#sub[2] 进入红细胞，在碳酸酐酶作用下与水生成碳酸并解离为 H#super[+] 和 HCO#sub[3]#super[−]；血红蛋白缓冲 H#super[+]，HCO#sub[3]#super[−] 与 Cl#super[−] 交换后被泵出细胞（氯离子转移）。], "figures/fig16.9.png", width: 82%)
 
 CO#sub[2] 现在以碳酸氢盐形式随血流向肺运输。在肺内，过程基本逆转。肺内 CO#sub[2] 分压低，因此随着 CO#sub[2] 向低肺泡 $P_("CO"_2)$ 离开，方程被推向左侧（式 16.6）。
 
@@ -136,7 +136,7 @@ CO#sub[2] 现在以碳酸氢盐形式随血流向肺运输。在肺内，过程�
 
 #align(center)[$arrow.l$]
 
-#imgfig("16.10", [肺内 CO#sub[2] 的重新形成。HCO#sub[3]#super[−] 与 Cl#super[−] 反向交换重新进入细胞；Hb 与 O#sub[2] 结合后释放质子，反应向左进行，重新生成 CO#sub[2] 并扩散入肺泡。], "figures/fig16.10.svg", width: 82%)
+#imgfig("16.10", [肺内 CO#sub[2] 的重新形成。HCO#sub[3]#super[−] 与 Cl#super[−] 反向交换重新进入细胞；Hb 与 O#sub[2] 结合后释放质子，反应向左进行，重新生成 CO#sub[2] 并扩散入肺泡。], "figures/fig16.10.png", width: 82%)
 
 肺内高碳酸氢盐和低 CO#sub[2] 迫使方程左移。
 

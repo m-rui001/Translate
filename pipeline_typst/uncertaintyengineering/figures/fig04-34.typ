@@ -85,9 +85,9 @@
   draw.content(P(410, 392), text(size: 10.5pt)[真实全尺寸], anchor: "center")
   draw.content(P(410, 416), text(size: 10.5pt)[部件], anchor: "center")
 
-  // 系数不确定性（左斜箭头）与模型不确定性（右斜箭头）
+  // 统计不确定性（左斜箭头）与模型不确定性（右斜箭头）
   draw.line(P(205, 345), P(268, 368), stroke: 0.9pt + c-ink)
-  draw.content(P(198, 355), text(size: 10.5pt, rotate(-38deg, reflow: true)[系数]), anchor: "center")
+  draw.content(P(198, 355), text(size: 10.5pt, rotate(-38deg, reflow: true)[统计]), anchor: "center")
   draw.content(P(222, 382), text(size: 10.5pt, rotate(-38deg, reflow: true)[不确定性]), anchor: "center")
   big-arrow(280, 345, 330, 302)
 
@@ -138,8 +138,8 @@
   draw.line(P(790, 480), P(849, 480), stroke: 0.8pt + c-ink)
   draw.line(P(790, 740), P(849, 740), stroke: 0.8pt + c-ink)
   draw.content(P(856, 588), text(size: 10.5pt)[$l$], anchor: "west")
-  // φD 标注与尺寸箭头
-  draw.content(P(816, 700), text(size: 10.5pt)[$phi D$], anchor: "west")
+  // φD 标注与尺寸箭头（与横向尺寸线同高）
+  draw.content(P(816, 668), text(size: 10.5pt)[$phi D$], anchor: "west")
   hdim(652, 698, 670)
   hdim(838, 792, 670)
   draw.content(P(680, 838), text(size: 10.5pt)[网络模型], anchor: "west")

@@ -32,16 +32,16 @@
   draw.line(P(x, y - r), P(x, y - r - 18), stroke: 1.2pt + c)
 }
 
-// 阀符号：上下两条弧 + 斜穿箭头
+// 阀符号：上下两条向中心收拢的弧（喉部在最窄处）+ 斜穿箭头
 #let valve(x, y, c: c-ink) = {
-  // 上弧（向上拱）
+  // 上弧：两端高于管轴，向中心下凹至管轴
   let top-pts = range(13).map(i => {
     let t = -1 + 2 * i / 12
-    (x + 42 * t, y - 10 - 14 * (1 - t * t))
+    (x + 42 * t, y - 25 + 25 * (1 - t * t))
   })
   let bot-pts = range(13).map(i => {
     let t = -1 + 2 * i / 12
-    (x + 42 * t, y + 10 + 14 * (1 - t * t))
+    (x + 42 * t, y + 26 - 26 * (1 - t * t))
   })
   draw.line(..top-pts.map(p => P(p.at(0), p.at(1))), stroke: 1.1pt + c)
   draw.line(..bot-pts.map(p => P(p.at(0), p.at(1))), stroke: 1.1pt + c)
@@ -104,6 +104,6 @@
   // 灰色泵与灰色阀
   pump(300, 420, 45, c: c-gray, fill-tri: false)
   valve(748, 420, c: c-gray)
-  draw.content(P(300, 378), text(size: 9.5pt)[泵流量 $Q_"pump" = ?$], anchor: "center")
-  draw.content(P(748, 378), text(size: 9.5pt)[阀流量 $Q_"valve" = ?$], anchor: "center")
+  draw.content(P(300, 346), text(size: 8.5pt)[泵流量 $Q_"pump" = ?$], anchor: "center")
+  draw.content(P(748, 346), text(size: 8.5pt)[阀流量 $Q_"valve" = ?$], anchor: "center")
 })

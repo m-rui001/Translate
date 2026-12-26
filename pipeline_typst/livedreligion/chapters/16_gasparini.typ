@@ -32,19 +32,19 @@ Contador de Argote 以及一个多世纪后的 William Henry Giles Kingston 都�
 
 #figimg(1, [帕诺亚斯遗址（摄影：V. Gasparini）。], "figures/ga_p332.jpg", width: 84%)
 
-#figimg(2, [帕诺亚斯圣所平面图（据 Alföldy 1997, 177, fig. 1）。], "figures/ga_p333.svg", width: 74%)
+#figimg(2, [帕诺亚斯圣所平面图（据 Alföldy 1997, 177, fig. 1）。], "figures/ga_p333.jpg", width: 74%)
 
 岩石 III 上存留特征（图 3）清楚表明必须区分不少于三个不同使用阶段。最早以凿出由渠道连接的“cupules”为特征。这一阶段属于一个刻划框，带不可复原符号（可能是几何象征）。第二阶段见到一条通道阶梯与五个斜边水池，它们似乎配有盖或罩。第三阶段，直接建在岩石上的一座矩形厅（4 × 4.50 米）由嵌入石头的矩形榫固定（这些槽其实是建筑存在的唯一存留证据），并纳入第一阶段的两个盆池（Alföldy 1997, 220–223；Rodríguez Colmenero 1999, 48–57）。
 
-#figimg(3, [较高神庙（III）平面图（据 Alföldy 1997, 220, fig. 11）。], "figures/ga_p334.svg", width: 68%)
+#figimg(3, [较高神庙（III）平面图（据 Alföldy 1997, 220, fig. 11）。], "figures/ga_p334.jpg", width: 68%)
 
 另一露头（也刻有一系列由渠道连接的“cupules”，后可能被一个小矩形斜边盆池替代或补充，原本由金属格栅覆盖）通向岩石 II 的第二纪念性建筑群（图 4）。这里也证明能侦测三个建造或使用阶段：第一阶段再次以小圆坑（由渠道连接）为特征；第二阶段带斜边水池；最后第三阶段带一座纪念性建筑（4.2 × 3.3 米），由楼梯、门与三个显然无铭文框服务（尽管不能排除在这些框上绘画而非铭刻文本的可能）。该建筑再次纳入早期阶段的至少两个深盆池（Alföldy 1997, 215–219；Rodríguez Colmenero 1999, 58–65）。
 
-#figimg(4, [中间神庙（II）平面图（据 Alföldy 1997, 218, fig. 9）。], "figures/ga_p335.svg", width: 72%)
+#figimg(4, [中间神庙（II）平面图（据 Alföldy 1997, 218, fig. 9）。], "figures/ga_p335.jpg", width: 72%)
 
 最后，岩石 Ia（图 5）呈现不规则水平平台，第三座纪念性建筑（5 × 4.5 米）建在其上，直接置于岩石并由榫固定。其内有五个方形或矩形斜边盆池（深 0.60–0.68 米），带盖用小缺口；第六个水池为圆形。面向建筑（在一座现代房屋一侧，其建造可能毁坏其他古代遗存），至少两个祭坛建在岩石顶上，另有两条楼梯痕迹（其中一条微型）与小渠道。沿古代建筑南侧还有进一步建筑群（岩石 I），此例有三个矩形水池与一个圆形水池（均深 0.34–0.49 米）。四个都有斜边、金属盖或格栅缺口与铭文（见下）（Alföldy 1997, 209–213；Rodríguez Colmenero 1999, 65–71）。
 
-#figimg(5, [较低神庙（Ia）平面图及铭文 CIL II 2395a–d 位置（据 Alföldy 1997, 199, fig. 7）。], "figures/ga_p336.svg", width: 74%)
+#figimg(5, [较低神庙（Ia）平面图及铭文 CIL II 2395a–d 位置（据 Alföldy 1997, 199, fig. 7）。], "figures/ga_p336.jpg", width: 74%)
 
 这些遗存当然激发无数幻想。其中许多，包括 Francisco Fernandes Pereira 认为水池用于储存贵重矿物的建议，可立即排除。Pereira 假说显然受该地区罗马采矿活动影响，甚至促使他发明帕诺亚斯名字的伪词源，从 *Penas Auri* 即“黄金岩石”衍生（Pereira 1836；参 Rodríguez Colmenero 1999, 19 n. 1，其中他被误名为 Ferreira）。在 Kingston 1845 年访问时为他导游的神父提到至少一些盆池发现骷髅，这当然提示遗址是某种墓地。#footnote[Kingston 1845, II, 351–352。]然而确定附近有罗马墓地（因而有村庄或至少别墅），由 Rodrigues de Aguiar 的《报告》#footnote[Rodrigues de Aguiar 1721，见 Freitas et al. 2012–2013, 185。]与多达六块拉丁铭文花岗岩墓葬石碑的发现（定年公元 2 或 3 世纪）证明。#footnote[关于这些石碑，见 Alfonso 1997, 179–180, n° 163；Rodríguez Colmenero 1999, 85–88；Guerra 2002；Alvar 2012, 142–143, n° 195；Santos, Pires and Sousa 2014, 210–212；Redentor 2016, 205。]鉴于此，我们不能排除晚古或中世纪把罗马凹坑重新用作墓穴的可能。#footnote[关于晚古与中世纪重新使用，见 Freitas et al. 2012–2013, 186；Redentor 2016, 207–208。]
 

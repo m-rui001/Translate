@@ -11,7 +11,7 @@
 
 复习一下：下丘脑位于丘脑下方，整合来自中枢神经系统许多区域的信息，并维持体内稳态。下丘脑对性腺激素和性行为的调控通过垂体释放激素来实现。
 
-#figimg("41.1", [垂体在正中矢状切面中显示为绿色，位于显示为蓝色的下丘脑下方。], "figures/HypothalamusPituitary-1024x462.svg")
+#figimg("41.1", [垂体在正中矢状切面中显示为绿色，位于显示为蓝色的下丘脑下方。], "figures/HypothalamusPituitary-1024x462.png")
 
 可使用 #link("https://www.brainfacts.org/3d-brain#intro=false&focus=Brain-limbic_system-hypothalamus")[BrainFacts.org 3D 脑模型] 查看下丘脑。
 

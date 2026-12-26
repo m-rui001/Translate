@@ -3373,7 +3373,7 @@ tethnicityk, systemk, schoolidk, lunch1. When estimating the effect of
 
 不需要控制？
 
-#fig("21.1", [用于所有题目（最后一题的部分内容除外）的图模型。箭头上的符号表示父节点与子节点之间关联（不一定是线性关联）的符号。], image("figures/fig_21_1.svg", width: 86%))
+#fig("21.1", [用于所有题目（最后一题的部分内容除外）的图模型。箭头上的符号表示父节点与子节点之间关联（不一定是线性关联）的符号。], image("figures/fig_21_1.png", width: 86%))
 
 2.（10 分）使用课程网站上的 `fake-smoke.csv` 数据，拟合一个
 

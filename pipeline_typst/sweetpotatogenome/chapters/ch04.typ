@@ -31,7 +31,7 @@ DNA 分子标记的演进及其按第一、二、三代平台的划分，基于�
 
 尽管甘薯研究由一个规模较小的研究者群体支撑，但所使用的分子标记的多样性涵盖了第一、二、三代标记平台内的多种方法（图 4.1 和图 4.2）。这凸显了甘薯作为全球性和经济上重要作物的重要性，以及人们对其多倍体演化、驯化及其与其他野生二倍体番薯属物种（即牵牛花类）关系的兴趣。这些研究兴趣跨越数十年，并早于分子标记技术的出现。
 
-#fig-block("4.2", "figures/fig4-2.svg", [1992 至 2024 年使用各种分子标记类型对 _Ipomoea_ spp. 及其作物野生近缘种发表研究的频次（Jarret et al. 1992；Reyes and Collins 1992；Connolly et al. 1994；Zhang et al. 2000；Veasey et al. 2008；Li et al. 2010；Shirasawa et al. 2017；Wadl et al. 2018；Bararyenya et al. 2020；Yamakawa et al. 2021；Yan et al. 2022）以及标记平台所依赖的里程碑技术（Tiselius 1937；Southern 1975；Saiki et al. 1985；Ronaghi et al. 1996）], width: 93%)
+#fig-block("4.2", "figures/fig4-2.png", [1992 至 2024 年使用各种分子标记类型对 _Ipomoea_ spp. 及其作物野生近缘种发表研究的频次（Jarret et al. 1992；Reyes and Collins 1992；Connolly et al. 1994；Zhang et al. 2000；Veasey et al. 2008；Li et al. 2010；Shirasawa et al. 2017；Wadl et al. 2018；Bararyenya et al. 2020；Yamakawa et al. 2021；Yan et al. 2022）以及标记平台所依赖的里程碑技术（Tiselius 1937；Southern 1975；Saiki et al. 1985；Ronaghi et al. 1996）], width: 93%)
 
 == 甘薯中部署的第一代分子标记平台
 

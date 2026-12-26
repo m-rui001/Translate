@@ -183,7 +183,7 @@ PFAS 包含一组化合物，每个化合物的分子结构均包含高度氟化
 
 PFAS 家族树中说明了由 4700 多个 PFAS 物质成员组成的结构相关化合物的范围图 13.4。
 
-#fig("13.4", image("../figures/fig13.4.svg"), [PFAS 家谱及示例。改编自王等。 （2017）M.莫蒂默。 PFCA = 全氟烷基羧酸； PFSA = 全氟烷磺酸； PFPA = 全氟烷基膦酸； PFPiAs = 全氟烷基次膦酸； PFECA 和 PFESA = 全氟醚羧酸和磺酸； PASF = 全氟烷磺酰氟])
+#fig("13.4", image("../figures/fig13.4.png"), [PFAS 家谱及示例。改编自王等。 （2017）M.莫蒂默。 PFCA = 全氟烷基羧酸； PFSA = 全氟烷磺酸； PFPA = 全氟烷基膦酸； PFPiAs = 全氟烷基次膦酸； PFECA 和 PFESA = 全氟醚羧酸和磺酸； PASF = 全氟烷磺酰氟])
 
 #boxhead[专栏 13.6　什么是全氟化碳 (PFC) 以及它们与全氟烷基物质和多氟烷基物质 (PFAS) 有何关系？缩写词 PFC 广泛用于两类相关但截然不同的物质：(1) 全氟化碳和 (2) 全氟化化学品。使用缩写词 PFC 来表示这两个组的组织的例子包括 USEPA、美国疾病控制和预防中心 (CDC) 以及联合国经济合作与发展组织 (OECD)。然而，美国环保署现在在其网站上声明，在提及全氟辛烷磺酸 (PFOS)、PFOA 以及全氟和多氟烷基中的其他物质时，它正尝试一致使用缩写词 PFAS 而不是 PFC (https:/​/www.epa.gov/pfas/what-are-pf-cs-and-how-do-they-relate-and-polyflualkyl-substances-pfass)。同样，美国有毒物质和疾病登记署 (ATSDR) 网站情况说明书也做出了类似评论 (ATSDR 2017)。]
 

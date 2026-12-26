@@ -50,7 +50,7 @@ DXR 把场景划分为由底层加速结构（BLAS）描述的图元或网格，
 
 贴花网格构建为轴对齐单位盒（边长 1），由 12 个三角形组成；三角形绕序须一致以便区分盒内侧与外侧。例如用顺时针绕序并使三角形面朝盒外，假定单位盒的 Z+ 轴为贴花投影方向；为该网格构建 BLAS。实例化贴花时，每个加入 TLAS 的实例都引用同一贴花 BLAS，用变换矩阵缩放、旋转和定位单位盒网格以匹配所需放置。贴花实例须携带用户定义掩码值，以便只追踪贴花而不击中 DXR 场景中其他实体（`D3D12_RAYTRACING_INSTANCE_DESC` 的 InstanceMask 成员）；InstanceID 字段应能映射到贴花 StructuredBuffer 索引，以便光线追踪返回后可访问贴花信息。回答点是否在贴花内：定义 DXR 光线查询从所问表面点出发，沿某方向（如 (0, 0, 1)），光线长度可设为场景中最大贴花盒的对角线；查询忽略正面，并用实例掩码只追踪贴花。包含该点的贴花会调用 closest-hit 着色器，通过光线载荷回传贴花索引。遗憾的是，直接依赖该设置返回结果可能误报：光线查询可能击中贴花盒内侧，即使该盒并不包含所问点（图 27-3）。因此须验证返回的贴花盒是否包含表面点；若不包含，继续追踪光线直到长度耗尽。也可用 any-hit 着色器做同样验证，使 closest-hit 结果总是有效：对光线击中的每个贴花盒内面调用 any-hit 着色器，仅当验证盒包含表面点时才报告命中。注意贴花不能在 BLAS 与 TLAS 使用 `D3D12_RAYTRACING_GEOMETRY_FLAG_OPAQUE` 与 `D3D12_RAYTRACING_INSTANCE_FLAG_FORCE_OPAQUE`，否则不会调用 any-hit 着色器。
 
-#fig([图 27-3], [贴花被错误识别为覆盖表面：从表面点发出的光线击中了贴花盒内面；仅此测试不足以得到正确包含答案。], image("../figures/ch27_fig03.svg", width: 11.98cm))
+#fig([图 27-3], [贴花被错误识别为覆盖表面：从表面点发出的光线击中了贴花盒内面；仅此测试不足以得到正确包含答案。], image("../figures/ch27_fig03.png", width: 11.98cm))
 #heading(level: 2)[用求交着色器判断点在体积内]
 另一种方式是用 DXR 求交着色器。如前所述，程序化（AABB）图元需要求交着色器；关键在于，对查询中与光线相交或包含光线的任何 AABB，DXR 都必须执行求交着色器。为此须对先前设置作两点关键改动：第一，场景 TLAS 改用程序化 BLAS 替代前述三角网格 BLAS，程序化 BLAS 的 AABB 范围设为 \[–0.5, –0.5, –0.5\]–\[0.5, 0.5, 0.5\]；这次程序化 BLAS 可使用 `D3D12_RAYTRACING_GEOMETRY_FLAG_OPAQUE`，InstanceMask 与 InstanceID 同前填写。第二，TLAS 中贴花实例条目的命中组须引用同时使用 closest-hit 与求交着色器的 ProceduralPrimitiveHitGroup。求交着色器实际不必做任何计算，因为贴花盒与程序化 BLAS AABB 完全一致：若求交着色器被调用，说明光线确实击中了贴花盒。因此求交代码只需 ReportHit(RayTCurrent(), 0, attr);。
 

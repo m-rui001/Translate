@@ -1,7 +1,7 @@
 // =====================================================================
 // 图 1.3 —— 产品生命周期循环：资源 → 工艺生产 → 产品或系统 → 使用 → 再利用
 // 原图：pipeline_typst/uncertaintyengineering/figures/fig01-03.png（931×397 px）
-// 画面：主干为带箭头形工序框的生命周期链；上方为“工艺品或系统设计”框；
+// 画面：主干为带箭头形工序框的生命周期链；上方为“产品或系统设计”框；
 // 黑色圆徽 A/B/C 标出设计、生产、使用阶段；虚线为“决策”界面；
 // 上下成对竖直箭头表示信息、能源与材料/物理产品的交换。
 // =====================================================================
@@ -46,7 +46,7 @@
 
   // 顶部设计框
   draw.rect(P(340, 70), P(490, 176), fill: white, stroke: 1.3pt + ink)
-  draw.content(P(415, 100), text(size: 10pt)[工艺品或], anchor: "center")
+  draw.content(P(415, 100), text(size: 10pt)[产品 或], anchor: "center")
   draw.content(P(415, 132), text(size: 10pt)[系统], anchor: "center")
   draw.content(P(415, 163), text(size: 10pt)[设计], anchor: "center")
   draw.content(P(410, 10), text(size: 10pt)[市场 &], anchor: "center")
@@ -60,7 +60,7 @@
   draw.rect(P(30, 252), P(175, 311), fill: white, stroke: 1.3pt + ink)
   draw.content(P(102, 282), text(size: 10pt)[资源], anchor: "center")
   chevron-box(190, 302, 322, 252, 311)
-  draw.content(P(237, 282), text(size: 10pt)[工艺生产], anchor: "center")
+  draw.content(P(237, 282), text(size: 10pt)[生产], anchor: "center")
   draw.rect(P(346, 252), P(492, 311), fill: white, stroke: 1.3pt + ink)
   draw.content(P(419, 270), text(size: 10pt)[产品 或], anchor: "center")
   draw.content(P(419, 297), text(size: 10pt)[系统], anchor: "center")

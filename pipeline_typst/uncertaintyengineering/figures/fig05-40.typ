@@ -47,7 +47,7 @@
   draw.rect(P(62, 46), P(322, 494), fill: none, stroke: (paint: black, thickness: 0.6pt, dash: "dashed"))
   txt(102, 68, [闭环压力机], size: 10.5pt, anchor: "west", style: "italic")
   txt(102, 92, [控制器], size: 10.5pt, anchor: "west", style: "italic")
-  draw.rect(P(390, 46), P(922, 502), fill: none, stroke: (paint: black, thickness: 0.6pt, dash: "dashed"))
+  draw.rect(P(390, 46), P(894, 502), fill: none, stroke: (paint: black, thickness: 0.6pt, dash: "dashed"))
   txt(402, 68, [压力机], size: 10.5pt, anchor: "west", style: "italic")
 
   // ---------- 控制器侧 ----------
@@ -77,14 +77,10 @@
   // p̂ 反馈到求和点
   draw.line(P(178, 400), P(131, 400), P(131, 162), stroke: st(0.8pt, black), mark: (end: "stealth", fill: black, scale: 0.42))
   txt(158, 374, [$p hat$], size: 10pt)
-  // q̂ 分支：编码器 → 逆运动学 / 观测器
-  draw.line(P(392, 165), P(340, 165), P(340, 242), stroke: st(0.8pt, black))
-  draw.circle(P(392, 165), radius: 3.5 * u, fill: black, stroke: none)
-  txt(366, 186, [$q hat$], size: 10pt)
-  draw.line(P(340, 242), P(251, 242), stroke: st(0.8pt, black))
-  arr((251, 242), (251, 204))
-  arr((251, 242), (251, 340))
-  txt(300, 232, [$q hat$], size: 10pt)
+  // q̂ 分支：自旋转编码器左边缘引出 → 逆运动学求和点 / 观测器
+  draw.line(P(420, 182), P(340, 182), P(340, 242), P(251, 242), stroke: st(0.8pt, black))
+  draw.circle(P(251, 242), radius: 3.5 * u, fill: black, stroke: none)
+  txt(300, 228, [$q hat$], size: 10pt)
 
   // ---------- 压机侧 ----------
   // 伺服驱动 + 旋转编码器（上下两框）
@@ -138,9 +134,9 @@
   // Λ_ram(q) 框
   blk(800, 322, 886, 360)
   txt(843, 342, [$Lambda_"ram" (q)$], size: 10pt, style: "italic")
-  // 反馈箭头：l 分支到两框（右侧）
-  draw.circle(P(890, 390), radius: 3 * u, fill: black, stroke: none)
-  draw.line(P(890, 390), P(886, 390), stroke: st(0.8pt, black), mark: (end: "stealth", fill: black, scale: 0.42))
+  // 反馈箭头：l 分支到 Λ_ram（右侧竖线上，紧贴方框右缘）
+  draw.circle(P(890, 342), radius: 3 * u, fill: black, stroke: none)
+  draw.line(P(890, 342), P(886, 342), stroke: st(0.8pt, black), mark: (end: "stealth", fill: black, scale: 0.42))
   // Λ 输出到求和点
   arr((800, 198), (720, 198))
   draw.line(P(720, 198), P(714, 198), stroke: st(0.8pt, black))

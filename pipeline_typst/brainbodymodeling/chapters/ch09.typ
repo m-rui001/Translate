@@ -41,7 +41,7 @@
 
 #figimg("3", [Yoon-Sun 模型的手臂在穿过刺激线圈中心的手臂纵向平面上感应的 E 场的方向、方位和强度。E 场的矢量视图叠加在强度分布图上], "figures/ch09_fig3.jpg", width: 84%)
 
-#figimg("4", [两层圆形 μCoil、四层圆形 μCoil 和 8 字形 μCoil 沿神经感应的 E 场的切向（左）和法向（右）分量], "figures/ch09_fig4.svg", width: 84%)
+#figimg("4", [两层圆形 μCoil、四层圆形 μCoil 和 8 字形 μCoil 沿神经感应的 E 场的切向（左）和法向（右）分量], "figures/ch09_fig4.jpg", width: 84%)
 
 === 3.3　周围神经刺激阈值的变化
 

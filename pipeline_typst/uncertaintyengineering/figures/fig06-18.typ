@@ -11,7 +11,7 @@
 #let wcm = 12.5
 #let u = wcm / W
 #let P(x, y) = (x * u, -y * u)
-#set page(width: wcm * 1cm + 0.83 * 1cm, height: H * u * 1cm + 0.83 * 1cm, margin: 0.42cm)
+#set page(width: wcm * 1cm, height: H * u * 1cm, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 6.5pt, lang: "zh", region: "cn")
 
 #let st(t, paint) = (paint: paint, thickness: t)
@@ -57,7 +57,7 @@
   draw.line(P(34, 470), P(652, 470), stroke: st(1pt, black), mark: (end: "stealth", fill: black, scale: 0.45))
   draw.line(P(34, 470), P(34, 10), stroke: st(1pt, black), mark: (end: "stealth", fill: black, scale: 0.45))
   txt(18, 220, [性能], size: 14pt, rot: 90deg)
-  txt(520, 508, [生产率], size: 14pt)
+  txt(600, 508, [生产率], size: 14pt)
 
   // ---------- 圆 2：2 自由度（右下） ----------
   draw.circle(P(476, 340), radius: 128 * u, fill: white, stroke: st(0.8pt, rgb("#888888")))

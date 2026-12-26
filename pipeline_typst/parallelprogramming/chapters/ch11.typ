@@ -252,7 +252,7 @@ hyperplane has dimension 2, type 2
 
 == 分布式图拓扑
 
-#figbox("11.1", image("../figures/graphcollective.svg", width: 72%), [每个节点有四个邻居的分布式图拓扑示意])
+#figbox("11.1", image("../figures/graphcollective.png", width: 72%), [每个节点有四个邻居的分布式图拓扑示意])
 
 在许多网格计算中（这里 grid 取其数学/FEM 意义），一个网格点会从周围网格点收集信息。在把网格合理分布到进程上时，这意味着每个进程从若干邻居进程收集信息。邻居数量取决于该进程。例如在二维网格中（假设计算使用五点模板），大多数进程与四个邻居通信；边缘进程与三个通信，角落进程与两个通信。
 
@@ -301,7 +301,7 @@ MPI 的图拓扑概念和邻域集合操作为表达这种通信结构提供了�
 
 作为例子，我们构建一个非对称图：顶点 $v_1,v_2$ 之间的边 $v_1 arrow.r v_2$ 不意味着边 $v_2 arrow.r v_1$。
 
-#figure(image("../figures/distgraph.svg", width: 70%))
+#figure(image("../figures/distgraph.png", width: 70%))
 
 这里收集源邻居的坐标：
 
@@ -387,7 +387,7 @@ dist_graph_communicator
 
 邻域集合操作与普通集合操作有相同的参数列表，但它们作用于图通信器。
 
-#figbox("11.2", image("../figures/rightgraph.svg", width: 72%), [用邻域集合操作求解 right-send 练习])
+#figbox("11.2", image("../figures/rightgraph.png", width: 72%), [用邻域集合操作求解 right-send 练习])
 
 #exercise-box("11.2", [
 重做练习4.3，用 `MPI_Dist_graph_create` 求解。从图11.2获取灵感。使用度数 1。（本练习骨架代码见 `rightgraph`。）

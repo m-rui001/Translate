@@ -167,7 +167,7 @@ Counter should be 100000, is 100000
 
 但这其实应当用 `reduction` 子句完成，效率高得多。
 
-#figbox("23.1", image("../figures/omp-idle.svg", width: 80%), [临界区引起的空闲时间])
+#figbox("23.1", image("../figures/omp-idle.png", width: 80%), [临界区引起的空闲时间])
 
 图23.1说明临界区如何引起空闲时间：线程必须在初始栅栏等待，直到轮到它进入临界区。实际上执行变成顺序的！
 

@@ -25,6 +25,9 @@
 #canvas({
   draw.rect(P(0, 0), P(997, 800), fill: white, stroke: none)
 
+  // --- 顶部细横线 ---
+  draw.line(P(0, 9), P(997, 9), stroke: 0.8pt + c-ink)
+
   // --- 输入 / 输出 ---
   row("", 27, 16, text(size: 11pt)[输入：模型 $M$、检验水平 $"TOL"$（如 5%）、检验次数 $n_"tests"$、计算复杂度与范围。])
   row("", 59, 16, text(size: 11pt)[输出：是否应拒绝 $M$？是（1）或否（0）。])
@@ -36,7 +39,7 @@
   row("04", 186, 82, text(size: 10.5pt)[用 $z_"ini"$ 求解 (4.18) 并得到最优 $omega$。])
   // 第 04 行下方的小字注释
   draw.content(
-    P(500, 236),
+    P(519, 228),
     text(size: 8.5pt)[在优化实验设置 $omega_0$ 下针对输入 $u_j$ 采集数据 $z$。],
     anchor: "center",
   )

@@ -20,7 +20,7 @@
 )
 // 坐标：x = 轮载标准差 0.045~0.065；y = 车身加速度标准差 0.34~0.44
 #let X(v) = 138 + (v - 0.045) / 0.02 * 500
-#let Y(v) = 440 - (v - 0.34) / 0.10 * 420
+#let Y(v) = 430 - (v - 0.34) / 0.10 * 410
 #let curve(tab, t: 1pt, col: black, dash: none, n: 40) = {
   let pts = ()
   for i in range(0, tab.len() - 1) {
@@ -42,19 +42,20 @@
   draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
 
   // ---------- 坐标轴 ----------
-  draw.line(P(138, 440), P(640, 440), stroke: st(1pt, black))
-  draw.line(P(138, 440), P(138, 8), stroke: st(1pt, black))
+  draw.line(P(138, 430), P(640, 430), stroke: st(1pt, black))
+  draw.line(P(138, 430), P(138, 12), stroke: st(1pt, black))
   for (v, label) in ((0.045, "0.045"), (0.05, "0.05"), (0.055, "0.055"), (0.06, "0.06"), (0.065, "0.065")) {
-    draw.line(P(X(v), 440), P(X(v), 449), stroke: st(0.8pt, black))
-    txt(X(v), 472, label, size: 12pt)
+    draw.line(P(X(v), 430), P(X(v), 439), stroke: st(0.8pt, black))
+    txt(X(v), 452, label, size: 12pt)
   }
   for (v, label) in ((0.34, "0.34"), (0.36, "0.36"), (0.38, "0.38"), (0.4, "0.4"), (0.42, "0.42"), (0.44, "0.44")) {
     draw.line(P(138, Y(v)), P(130, Y(v)), stroke: st(0.8pt, black))
     txt(96, Y(v), label, size: 12pt)
   }
-  txt(390, 450, [车轮载荷标准差 $sigma_("F"_W) / F_("W",0)$], size: 12pt, style: "italic")
-  // 纵轴标题
-  draw.content(P(42, 172), text(size: 12pt, style: "italic", rotate(-90deg, reflow: true)[车身加速度标准差]), anchor: "center", padding: 0pt)
+  // 横轴标题移到刻度标签下方
+  txt(390, 482, [车轮载荷标准差 $sigma_("F"_W) / F_("W",0)$], size: 11.5pt, style: "italic")
+  // 纵轴标题（含符号与单位）
+  draw.content(P(42, 220), text(size: 11.5pt, style: "italic", rotate(-90deg, reflow: true)[车身加速度标准差 $sigma_(dot(dot(z))_B)$（m/s#super[2]）]), anchor: "center", padding: 0pt)
 
   // ---------- 曲线 ----------
   // 带阻尼器（黑实线）
@@ -82,13 +83,15 @@
   draw.circle(P(X(0.0552), Y(0.351)), radius: 7 * u, fill: rgb("#9a9a9a"), stroke: none)
 
   // ---------- 文字标注与引线 ----------
-  txt(148, 34, [带阻尼器 FDVA], size: 13pt, style: "italic", anchor: "west")
-  draw.line(P(196, 50), P(160, 108), stroke: st(0.7pt, black))
+  txt(196, 36, [带阻尼器 FDVA], size: 13pt, style: "italic", anchor: "west")
+  draw.line(P(206, 52), P(171, 102), stroke: st(0.7pt, black))
   txt(298, 92, [无阻尼器 FDVA], size: 13pt, style: "italic", anchor: "west")
-  draw.line(P(282, 108), P(200, 178), stroke: st(0.7pt, black))
+  draw.line(P(288, 106), P(221, 198), stroke: st(0.7pt, black))
   txt(402, 172, [可调阻尼器], size: 13pt, style: "italic", anchor: "west")
-  draw.line(P(376, 186), P(230, 298), stroke: st(0.7pt, black))
-  txt(454, 246, [设计点 FDVA], size: 13pt, style: "italic", anchor: "west")
-  txt(454, 274, [参考车辆], size: 13pt, style: "italic", anchor: "west")
-  draw.line(P(410, 262), P(380, 362), stroke: st(0.7pt, black))
+  draw.line(P(386, 186), P(263, 246), stroke: st(0.7pt, black))
+  txt(454, 242, [设计点 FDVA], size: 13pt, style: "italic", anchor: "west")
+  txt(454, 270, [参考车辆], size: 13pt, style: "italic", anchor: "west")
+  // 两条引线分别指向黑色、灰色设计点
+  draw.line(P(444, 252), P(338, 378), stroke: st(0.7pt, black))
+  draw.line(P(444, 274), P(388, 378), stroke: st(0.7pt, black))
 })

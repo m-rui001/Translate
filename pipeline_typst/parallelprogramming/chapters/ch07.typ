@@ -281,7 +281,7 @@ mylibrary.communication_end()
 
 新通信器中进程的排名由“键”值决定：在子通信器中，键值最小的进程得到最低的 rank，依此类推。大多数情况下，没有理由使用不同于全局排名的相对排名，所以全局通信器的 `MPI_Comm_rank` 值是个好选择。相同键值之间的平局通过原始通信器中的 rank 来打破。因此，指定零作为键也会保留原来的进程顺序。
 
-#figbox("7.1", image("../figures/procgrid-bcast.svg", width: 70%), [子通信器中的行广播和列广播])
+#figbox("7.1", image("../figures/procgrid-bcast.png", width: 70%), [子通信器中的行广播和列广播])
 
 下面是一个通信器划分的例子。假设处理器组织成二维网格：
 
@@ -481,7 +481,7 @@ MPI_Comm comm_work;
 
 在不相交的通信器之间通信，当然可以通过一个与它们都有重叠的通信器来完成，但那会很复杂：因为“跨”通信发生在重叠通信器中，你必须把它的顺序转换到两个工作通信器的顺序。直接用那些通信器来表达消息会更容易，而这正是跨通信器所做的事情。
 
-#figbox("7.2", image("../figures/intercomm.svg", width: 75%), [跨通信器设置中的 rank 示意])
+#figbox("7.2", image("../figures/intercomm.png", width: 75%), [跨通信器设置中的 rank 示意])
 
 调用 `MPI_Intercomm_create` 涉及以下通信器：
 

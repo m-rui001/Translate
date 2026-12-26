@@ -1,7 +1,7 @@
 // =====================================================================
 // 图 4.20 —— 多阶段传感器冲突识别矩阵与各阶段传感器状态
 // 原图：pipeline_typst/uncertaintyengineering/figures/fig04-20.png（985×970 px）
-// 上部：冲突矩阵 C^(m)（Q1–Q3，数值用小数逗号），及其收缩/传递到后续阶段；
+  // 上部：冲突矩阵 C^(m)（Q1–Q3，数值用小数逗号），及其传递到后续阶段；
 // 中部：19 个传感器/模型名称 × 六个阶段 (I)–(VI) 的状态（白=无冲突，
 //   灰=含受冲突影响的传感器，黑=冲突），右侧 Rc/% 为冲突率；
 // 下部：各阶段方框编号 (I)…(VI)。
@@ -100,9 +100,7 @@
   // ======================= 阶段标题与“收缩”框 =======================
   draw.content(P(160, 225), text(size: 10pt)[$Q_1^("I")$], anchor: "center")
   draw.content(P(190, 225), text(size: 10pt)[$Q_2^("I")$], anchor: "center")
-  draw.content(P(225, 230), text(size: 11pt)[…], anchor: "center")
-  draw.rect(P(240, 200), P(337, 232), radius: 5 * u, fill: c-gray, stroke: 1.0pt + c-ink)
-  draw.content(P(288, 216), text(size: 10.5pt)[收缩], anchor: "center")
+  draw.content(P(225, 225), text(size: 11pt)[…], anchor: "center")
   draw.content(P(486, 225), text(size: 8.5pt)[$Q_1^("IV")$], anchor: "center")
   draw.content(P(523, 225), text(size: 8.5pt)[$Q_2^("IV")$], anchor: "center")
   draw.content(P(588, 225), text(size: 8.5pt)[$Q_1^("V")$], anchor: "center")

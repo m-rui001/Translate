@@ -20,7 +20,7 @@ $0=i_0<dots<i_(p_i)<i_(p_i+1)=n_i$，$0=j_0<dots<j_(p_j)<j_(p_j+1)=n_j$
 
 由公式50.1可见，处理器需要其网格部分每侧各一行点。图50.1说明。
 
-#figbox("50.1", image("../figures/graphics__jacobi-average.svg", width: 72%), [划分到处理器的网格，标出 ghost 区域])
+#figbox("50.1", image("../figures/graphics__jacobi-average.png", width: 72%), [划分到处理器的网格，标出 ghost 区域])
 
 围绕处理器自有部分的这些元素称为该处理器的晕轮或 ghost 区域。
 

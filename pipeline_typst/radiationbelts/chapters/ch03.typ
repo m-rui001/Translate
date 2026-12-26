@@ -244,7 +244,7 @@ $ integral f dif^3 bold(v) ; quad integral bold(v) f dif^3 bold(v) ; quad integr
 #eqn("3.60")[$ f(v) = n (m/(2 pi k_B T))^(3\/2) exp(-W/(k_B T)) $]
 到能量分布 $g(W)$ 的变换由下式给出：
 #eqn("3.61")[$ g(W) = 4 pi sqrt(2 W \/ m^3) f(v) . $]
-#fig("3.5", "figures/fig3_5.svg", [作为能量函数的麦克斯韦分布和 kappa 分布。$J$ 是第 3.5 节描述的全向微分粒子通量], width: 64%)
+#fig("3.5", "figures/fig3_5.png", [作为能量函数的麦克斯韦分布和 kappa 分布。$J$ 是第 3.5 节描述的全向微分粒子通量], width: 64%)
 
 == 3.5　作用积分与相空间密度
 

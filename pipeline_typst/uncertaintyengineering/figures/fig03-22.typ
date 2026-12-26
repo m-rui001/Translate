@@ -65,12 +65,12 @@
 
   // 标注
   draw.content(P(85, 72), text(size: 8.5pt)[固定支承], anchor: "center")
-  draw.content(P(345, 105), text(size: 8.5pt)[上桁架], anchor: "center")
-  draw.content(P(360, 150), text(size: 8.5pt)[四面体模块], anchor: "center")
-  draw.content(P(365, 195), text(size: 8.5pt)[导向元件], anchor: "center")
-  draw.content(P(365, 245), text(size: 8.5pt)[弹簧—阻尼器], anchor: "center")
-  draw.content(P(360, 290), text(size: 8.5pt)[下桁架], anchor: "center")
-  draw.content(P(360, 330), text(size: 8.5pt)[弹性支脚], anchor: "center")
+  draw.content(P(352, 105), text(size: 8.5pt)[上桁架], anchor: "center")
+  draw.content(P(372, 150), text(size: 8.5pt)[四面体模块], anchor: "center")
+  draw.content(P(370, 195), text(size: 8.5pt)[导向元件], anchor: "center")
+  draw.content(P(372, 245), text(size: 8.5pt)[弹簧—阻尼器], anchor: "center")
+  draw.content(P(366, 290), text(size: 8.5pt)[下桁架], anchor: "center")
+  draw.content(P(366, 330), text(size: 8.5pt)[弹性支脚], anchor: "center")
   draw.line(P(240, 250), P(320, 235), stroke: 0.7pt + ink)
   // 标尺 200 mm
   draw.line(P(60, 100), P(60, 270), stroke: 1.0pt + ink)
@@ -80,35 +80,35 @@
   draw.content(P(150, 410), text(size: 10.5pt)[(a)], anchor: "center")
 
   // ================= (b) 试验台架 =================
-  // 刚性台架框架
-  draw.rect(P(620, 120), P(920, 210), stroke: 1.3pt + ink)
-  draw.rect(P(640, 140), P(900, 190), stroke: 1.0pt + ink)
+  // 刚性台架框架（整体左移，为右侧文字标注留出空间）
+  draw.rect(P(555, 120), P(855, 210), stroke: 1.3pt + ink)
+  draw.rect(P(575, 140), P(835, 190), stroke: 1.0pt + ink)
   // 导向导轨（两根竖线）
-  draw.line(P(700, 90), P(700, 320), stroke: 1.2pt + ink)
-  draw.line(P(840, 90), P(840, 320), stroke: 1.2pt + ink)
+  draw.line(P(635, 80), P(635, 320), stroke: 1.2pt + ink)
+  draw.line(P(775, 80), P(775, 320), stroke: 1.2pt + ink)
   // 载荷框架
-  draw.line(P(660, 240), P(880, 240), stroke: 1.4pt + ink)
-  draw.rect(P(740, 225), P(800, 265), fill: g1, stroke: 1.0pt + ink)
+  draw.line(P(590, 240), P(835, 240), stroke: 1.4pt + ink)
+  draw.rect(P(675, 225), P(735, 265), fill: g1, stroke: 1.0pt + ink)
   // 振动基础
-  draw.rect(P(620, 320), P(920, 345), fill: g1, stroke: 1.0pt + ink)
+  draw.rect(P(555, 320), P(855, 345), fill: g1, stroke: 1.0pt + ink)
   // 底座支腿
-  draw.line(P(660, 345), P(660, 390), stroke: 1.2pt + ink)
-  draw.line(P(880, 345), P(880, 390), stroke: 1.2pt + ink)
-  draw.line(P(600, 390), P(940, 390), stroke: 1.1pt + ink)
+  draw.line(P(600, 345), P(600, 390), stroke: 1.2pt + ink)
+  draw.line(P(810, 345), P(810, 390), stroke: 1.2pt + ink)
+  draw.line(P(535, 390), P(875, 390), stroke: 1.1pt + ink)
 
-  // 标注
-  draw.content(P(560, 120), text(size: 8.5pt)[导向导轨], anchor: "center")
-  draw.line(P(600, 125), P(695, 145), stroke: 0.7pt + ink)
-  draw.content(P(950, 180), text(size: 8.5pt)[载荷框架], anchor: "center")
-  draw.line(P(925, 180), P(905, 180), stroke: 0.7pt + ink)
-  draw.content(P(950, 250), text(size: 8.5pt)[刚性试验台架], anchor: "center")
-  draw.line(P(905, 250), P(875, 250), stroke: 0.7pt + ink)
-  draw.content(P(950, 320), text(size: 8.5pt)[振动基础], anchor: "center")
-  draw.line(P(905, 330), P(915, 330), stroke: 0.7pt + ink)
+  // 标注（右侧文字左对齐，避免压住图形或越出页面）
+  draw.content(P(448, 72), text(size: 8.5pt)[导向导轨], anchor: "center")
+  draw.line(P(492, 78), P(632, 88), stroke: 0.7pt + ink)
+  draw.content(P(866, 170), text(size: 8.5pt)[刚性试验台架], anchor: "west")
+  draw.line(P(863, 170), P(857, 170), stroke: 0.7pt + ink)
+  draw.content(P(866, 240), text(size: 8.5pt)[载荷框架], anchor: "west")
+  draw.line(P(863, 240), P(838, 240), stroke: 0.7pt + ink)
+  draw.content(P(866, 330), text(size: 8.5pt)[振动基础], anchor: "west")
+  draw.line(P(863, 330), P(857, 330), stroke: 0.7pt + ink)
   // 标尺 500 mm
-  draw.line(P(575, 120), P(575, 345), stroke: 1.0pt + ink)
-  draw.line(P(570, 120), P(580, 120), stroke: 0.9pt + ink)
-  draw.line(P(570, 345), P(580, 345), stroke: 0.9pt + ink)
-  draw.content(P(550, 230), text(size: 8.5pt, rotate(-90deg, reflow: true)[500 mm]), anchor: "center")
-  draw.content(P(760, 410), text(size: 10.5pt)[(b)], anchor: "center")
+  draw.line(P(505, 120), P(505, 345), stroke: 1.0pt + ink)
+  draw.line(P(500, 120), P(510, 120), stroke: 0.9pt + ink)
+  draw.line(P(500, 345), P(510, 345), stroke: 0.9pt + ink)
+  draw.content(P(482, 232), text(size: 8.5pt, rotate(-90deg, reflow: true)[500 mm]), anchor: "center")
+  draw.content(P(705, 412), text(size: 10.5pt)[(b)], anchor: "center")
 })

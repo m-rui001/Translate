@@ -30,6 +30,40 @@
   }
 }
 
+// 多边形内斜剖面线：对每条 y = c − x 求与多边形边的交点，取内部区间
+#let hatch-poly(pts, step: 11) = {
+  let n = pts.len()
+  let ys = pts.map(p => p.at(1))
+  let xs = pts.map(p => p.at(0))
+  let cmin = calc.min(..xs) + calc.min(..ys)
+  let cmax = calc.max(..xs) + calc.max(..ys)
+  let c = cmin + 6
+  while c <= cmax {
+    let ts = ()
+    for i in range(n) {
+      let (x1, y1) = pts.at(i)
+      let (x2, y2) = pts.at(calc.rem(i + 1, n))
+      let r1 = x1 + y1 - c
+      let r2 = x2 + y2 - c
+      if (r1 <= 0 and r2 > 0) or (r1 > 0 and r2 <= 0) {
+        let t = r1 / (r1 - r2)
+        ts.push((x1 + t * (x2 - x1), y1 + t * (y2 - y1)))
+      }
+    }
+    ts = ts.sorted(key: p => p.at(0))
+    let k = 0
+    while k + 1 < ts.len() {
+      let a = ts.at(k)
+      let b = ts.at(k + 1)
+      if b.at(0) - a.at(0) > 0.5 {
+        draw.line(P(a.at(0), a.at(1)), P(b.at(0), b.at(1)), stroke: 1.0pt + c-ink)
+      }
+      k += 2
+    }
+    c += step
+  }
+}
+
 // 点划中心线
 #let centerline(x, y0, y1) = {
   draw.line(
@@ -116,41 +150,20 @@
   let y0 = 230
   let y1 = 308
   let by = 288
-  // 斜孔：上口中心 559，下口中心 552（向左倾斜）
-  let top-l = 534
-  let top-r = 583
+  // 斜孔：上口 538.5..586，下口 527.5..574（向左倾斜，按原图量取）
+  let top-l = 539
+  let top-r = 586
   let bot-l = 528
-  let bot-r = 576
-  // 白色孔区域
+  let bot-r = 574
+  // 孔洞区域留白
   draw.line(..((top-l, y0), (top-r, y0), (bot-r, by), (bot-l, by)).map(p => P(p.at(0), p.at(1))), close: true, fill: white, stroke: none)
-  // 剖面线（整体块减去孔区域，分左/右/底三块近似）
-  // 左侧区域：x0..(孔左边界)，按三角形斜边裁剪
-  let c = x0 + y0
-  while c <= x1 + y1 {
-    let xa = calc.max(x0, c - y1)
-    let xb = calc.min(x1, c - y0)
-    if xb > xa {
-      // 采样线段与孔区域的交，若中点在孔内则跳过
-      let xm = (xa + xb) / 2
-      let ym = c - xm
-      // 孔内判定：按深度线性插值的左右边界
-      let f = calc.max(0, calc.min(1, (ym - y0) / (by - y0)))
-      let l = top-l + (bot-l - top-l) * f
-      let r = top-r + (bot-r - top-r) * f
-      let in-hole = ym >= y0 and ym <= by and xm > l and xm < r
-      if not in-hole {
-        // 将线段裁剪到孔外（简单绘制整段并用两个白色多边形覆盖孔，下面统一覆盖）
-        draw.line(P(xa, ym), P(xb, c - xb), stroke: 1.0pt + c-ink)
-      }
-    }
-    c += 11
-  }
-  // 重画白色孔区域覆盖孔内剖面线，再画孔壁
-  draw.line(..((top-l, y0), (top-r, y0), (bot-r, by), (bot-l, by)).map(p => P(p.at(0), p.at(1))), close: true, fill: white, stroke: none)
+  // 剖面线：孔左侧、右侧与孔底以下三块，按多边形裁剪
+  hatch-poly(((x0, y0), (top-l, y0), (bot-l, by), (x0, by)))
+  hatch-poly(((top-r, y0), (x1, y0), (x1, by), (bot-r, by)))
+  hatch-poly(((x0, by), (x1, by), (x1, y1), (x0, y1)))
+  // 外框与孔壁
   draw.line(P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1), close: true, stroke: 1.1pt + c-ink, fill: none)
-  draw.line(P(top-l, y0), P(bot-l, by), stroke: 1.1pt + c-ink)
-  draw.line(P(top-r, y0), P(bot-r, by), stroke: 1.1pt + c-ink)
-  draw.line(P(bot-l, by), P(bot-r, by), stroke: 1.1pt + c-ink)
+  draw.line(P(top-l, y0), P(bot-l, by), P(bot-r, by), P(top-r, y0), stroke: 1.1pt + c-ink)
   // 主轴与倾斜中心线
   spindle(c3)
   centerline-seg(c3, 74, 552, 318)
@@ -161,6 +174,11 @@
   spindle(c4, tx: c4 + 9)
   workpiece(c4)
   centerline(c4, 74, 318)
+  // 偏置刀具的灰色点划轴线
+  draw.line(
+    P(c4 + 9, 112), P(c4 + 9, 214),
+    stroke: (paint: c-darkgray, thickness: 0.9pt, dash: (10pt, 4pt, 2pt, 4pt)),
+  )
   title2(770, "跳动", "误差")
 
   // ============ (c-2) 同步误差 ============
@@ -168,23 +186,27 @@
   spindle(c5)
   workpiece(c5)
   centerline(c5, 74, 318)
-  // 回转误差：围绕刀具的椭圆弧箭头
-  let erx = 38
-  let ery = 22
-  let pts = range(72).map(i => {
-    let a = 360deg * i / 72
-    (c5 + erx * calc.cos(a), 162 + ery * calc.sin(a))
+  // 回转误差：围绕刀具下端的大椭圆弧（底部开口，右端带切向箭头）
+  let ecy = 180
+  let erx = 78.5
+  let ery = 17
+  let a-end = 76deg
+  let a-start = 124deg
+  let pts = range(49).map(i => {
+    let a = a-start + (360deg + a-end - a-start) * i / 48
+    (c5 + 0.5 + erx * calc.cos(a), ecy + ery * calc.sin(a))
   })
-  draw.line(..pts.map(p => P(p.at(0), p.at(1))), close: true, stroke: 1.2pt + c-darkgray)
-  // 两个箭头头部（底部左右两侧）
-  let arrow-head(ax, ay, dx, dy) = {
-    draw.line(P(ax, ay), P(ax - dx * 8 + dy * 5, ay - dy * 8 - dx * 5), P(ax - dx * 8 - dy * 5, ay - dy * 8 + dx * 5), close: true, fill: c-darkgray, stroke: none)
-  }
-  arrow-head(c5 + erx * calc.cos(60deg), 162 + ery * calc.sin(60deg), 1, 1)
-  arrow-head(c5 - erx * calc.cos(60deg), 162 + ery * calc.sin(60deg), -1, 1)
-  // 轴向同步误差：刀具下端向下的粗箭头
-  draw.line(P(c5, 190), P(c5, 206), stroke: 2.2pt + c-darkgray)
-  draw.line(P(c5, 218), P(c5 - 8, 204), P(c5 + 8, 204), close: true, fill: c-darkgray, stroke: none)
+  draw.line(..pts.map(p => P(p.at(0), p.at(1))), stroke: 1.1pt + c-darkgray)
+  // 弧末端切向箭头（指向左）
+  let ax = c5 + 0.5 + erx * calc.cos(a-end)
+  let ay = ecy + ery * calc.sin(a-end)
+  draw.line(
+    P(ax - 13, ay + 2), P(ax + 2, ay - 5), P(ax + 2, ay + 6),
+    close: true, fill: c-darkgray, stroke: none,
+  )
+  // 轴向同步误差：刀具下端向下的灰色箭头
+  draw.line(P(c5 + 0.5, 190), P(c5 + 0.5, 209), stroke: 1.4pt + c-darkgray)
+  draw.line(P(c5 + 0.5, 221), P(c5 - 5.5, 207), P(c5 + 6.5, 207), close: true, fill: c-darkgray, stroke: none)
   title2(978, "同步", "误差")
 
   // ======================= 底部归组标记 =======================

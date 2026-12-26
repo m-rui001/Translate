@@ -55,7 +55,7 @@
 
 #eqn(none)[$ op("VP") arrow V op("NP") quad (0.75)  V arrow op("prodded") quad (0.2)  op("Det") arrow op("the") quad (1) $]
 
-#fig("figures/fig_16_2.svg", "16.2", [歧义与短语结构。（a）随机上下文无关短语结构语法的一个片段，可通过两种方式生成一个简单句子，即（b）和（c）。贝叶斯句法分析器应偏好概率较高的树。只看给定句法分析树时句子的条件概率：选项（b）和（c）的差别仅在于介词短语“with a telescope”（用望远镜）附着在动词上（修饰看东西的方式），还是附着在宾语名词短语“the boy”（那个男孩）上（也就是说，被看见的是那个带着望远镜的男孩）。树中不同的部分在右侧以高亮标出。在这里，较扁平的树结构少用了一条语法规则，并为该词语串赋予更高的条件概率，因此应当优先选择。图改编自 Chater and Manning (2006)。], w: 12.26cm)
+#fig("figures/fig_16_2.png", "16.2", [歧义与短语结构。（a）随机上下文无关短语结构语法的一个片段，可通过两种方式生成一个简单句子，即（b）和（c）。贝叶斯句法分析器应偏好概率较高的树。只看给定句法分析树时句子的条件概率：选项（b）和（c）的差别仅在于介词短语“with a telescope”（用望远镜）附着在动词上（修饰看东西的方式），还是附着在宾语名词短语“the boy”（那个男孩）上（也就是说，被看见的是那个带着望远镜的男孩）。树中不同的部分在右侧以高亮标出。在这里，较扁平的树结构少用了一条语法规则，并为该词语串赋予更高的条件概率，因此应当优先选择。图改编自 Chater and Manning (2006)。], w: 12.26cm)
 
 在这个简单语法中，生成 $op("NP") op("VP")$ 的概率为 $1$。接着，$op("NP")$ 以 $0.75$ 的概率生成 $V op("NP")$，或以 $0.25$ 的概率生成 $V op("NP") op("PP")$（即增加一个介词短语）。这里有一个关键的简化假设：各条规则相互独立地起作用——例如，无论某个 $op("NP")$ 在句子其余部分中扮演什么角色，它转换为 $V op("NP")$ 结构或 $V op("NP") op("PP")$ 结构的概率都相同。规则的应用过程会持续下去，直到生成一个词语串，例如“The girl saw the boy with the telescope”（女孩用望远镜看见了那个男孩）。这一整套过程为句法结构提供了一个生成式概率模型 $P_m$，并由此也为词语串提供模型（句法分析树 $t$ 指定一个词语串 $s$，使得 $P_m(s|t)=1$）。因此，某个特定词语串 $s$ 与句法分析树 $t$ 的联合概率 $P_m(t,s)$，就是该句法分析树中各条规则概率的乘积。于是，词语串的总概率 $P_m(s)$，就是所有生成该词语串的不同树 $t'$ 对应的这些概率之和：$sum_(t') P_m(t',s)$（这只是对这里给出的贝叶斯公式中的分母重新排列）。
 
@@ -141,7 +141,7 @@ Frank, Goldwater, Griffiths, and Tenenbaum（2010）比较了多种切分模型�
 
 #block(above: 0.55em, below: 0.75em, breakable: false, width: 100%)[
   #set par(first-line-indent: 0pt)
-  #align(center)[#image("../figures/fig_16_fsm_simple.svg", width: 5cm)]
+  #align(center)[#image("../figures/fig_16_fsm_simple.png", width: 5cm)]
 ]
 
 这台机器有两个状态，$0$ 和 $1$。当这个装置生成字符串时，必须从起始状态 $0$ 开始（起始状态左侧有一条指向它的箭头），然后沿着边前进，同时输出标记这些边的符号（“a”“b”和“c”）。例如，可以从状态 $0$ 开始，在状态 $1$ 循环三次，然后转回状态 $0$，从而输出字符串“accb”。从这个例子应该可以清楚地看出，这台机器所能生成的字符串长度没有上限。此外，所有字符串都遵循一种特定模式，而这种模式由机器的节点、边和标签决定。例如，这台机器不可能输出含有两个连续“a”或两个连续“b”的字符串，因为根据图中所示的边，每个“a”后面必须跟着“b”或“c”；每个“b”后面则必须紧接着一个“a”。
@@ -152,7 +152,7 @@ Frank, Goldwater, Griffiths, and Tenenbaum（2010）比较了多种切分模型�
 
 #block(above: 0.65em, below: 0.85em, breakable: false, width: 100%)[
   #set par(first-line-indent: 0pt)
-  #align(center)[#image("../figures/fig_16_fsm_verbs.svg", width: 14.2cm)]
+  #align(center)[#image("../figures/fig_16_fsm_verbs.png", width: 14.2cm)]
 ]
 
 沿着这张图行走，可以得到合乎英语语法的字符串；例如，我们可以说：“Judy does get given bread”，但不能说“Judy does have give bread”。
@@ -161,7 +161,7 @@ Frank, Goldwater, Griffiths, and Tenenbaum（2010）比较了多种切分模型�
 
 #block(above: 0.55em, below: 0.75em, breakable: false, width: 100%)[
   #set par(first-line-indent: 0pt)
-  #align(center)[#image("../figures/fig_16_fsm_prob.svg", width: 4.8cm)]
+  #align(center)[#image("../figures/fig_16_fsm_prob.png", width: 4.8cm)]
 ]
 
 这里，我们在每次转移上标注了概率。现在，当我们看到一个“a”时，接下来有三分之二的概率是“b”，否则就是“c”。此外，连续出现的“c”的数量将服从几何分布，因为状态 $1$ 有三分之一的概率生成“c”并返回状态 $1$。这种概率机器——我们在第 $5$ 章中将其作为_隐马尔可夫模型_（HMM）讨论过——适用于各种高效算法，可用于从字符串中学习并推断状态（Manning & Schütze, 1999）。反过来，这些能够指定字符串上特定类型概率分布的装置，也广泛应用于语言技术的各个领域，从语音识别到统计语言分析。
@@ -174,7 +174,7 @@ Chomsky (1956) 认为，语言中的某些结构，如_如果—那么_结构，
 
 #block(above: 0.65em, below: 0.85em, breakable: false, width: 100%)[
   #set par(first-line-indent: 0pt)
-  #align(center)[#image("../figures/fig_16_fsm_ifthen.svg", width: 8.4cm)]
+  #align(center)[#image("../figures/fig_16_fsm_ifthen.png", width: 8.4cm)]
 ]
 
 关于语言的心理语言学理论与语言学理论之间存在很大分歧：我们应该建立能够捕捉人们实际表现（在 $n > 2$ 时难以处理）的语言科学解释，还是应该解释人们“原则上”能够做到什么（例如，进行任意多层嵌套）？后一种观点的支持者通常认为，可以将对语言的抽象知识，与运用这些知识来帮助理解和生成句子的、有限且容易出错的心理处理操作区分开；而研究重点应当是这种抽象知识。相反，另一些人怀疑这种区分是否可能（或者认为，语言的抽象结构也许只是语言学家的理论便利，并没有对应的心理表征），因此优先对人们实际说出和理解的内容建模。

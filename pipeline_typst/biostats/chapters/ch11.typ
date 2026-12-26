@@ -5,7 +5,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/chap13-colorLabelscellbodies.svg", height: 8cm))
+  #align(center, image("../figures/ch11/chap13-colorLabelscellbodies.png", height: 8cm))
 ]
 
 
@@ -130,7 +130,7 @@ EBImage::display(1 - nuc, all = TRUE)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-image-oneminus-1.svg", height: 13cm))
+  #align(center, image("../figures/ch11/fig-image-oneminus-1.png", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.3　来自 #strong[#link("https://bioconductor.org/packages/EBImage/")[EBImage];]; 包的四个细胞核图像的平铺显示。]]
 ]
@@ -206,7 +206,7 @@ hist(mosq)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-mosqhist-1.svg", width: 52%))
+  #align(center, image("../figures/ch11/fig-mosqhist-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.4　#raw("mosq"); 中像素强度的直方图。注意其取值范围在 0 到 1 之间。]]
 ]
@@ -433,7 +433,7 @@ mosqexp = mosq ^ (1/3)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
     image("../figures/ch11/fig-manip1-1.jpeg", width: 100%),
     image("../figures/ch11/fig-manip1-2.jpeg", width: 100%),
-    image("../figures/ch11/fig-manip1-3.svg", width: 100%),
+    image("../figures/ch11/fig-manip1-3.jpeg", width: 100%),
     image("../figures/ch11/fig-manip1-4.jpeg", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.5　原始蚊子图像（a）及三种不同的图像变换：（b）减法、（c）乘法、（d）幂变换。]]
@@ -453,9 +453,9 @@ mosqtransp = transpose(mosq)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch11/fig-manip5-1.svg", width: 100%),
+    image("../figures/ch11/fig-manip5-1.png", width: 100%),
     image("../figures/ch11/fig-manip5-2.png", width: 100%),
-    image("../figures/ch11/fig-manip5-3.svg", width: 100%)))
+    image("../figures/ch11/fig-manip5-3.png", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.6　另外三种图像变换：（a）裁剪、（b）阈值化、（c）转置。]]
 ]
@@ -633,7 +633,7 @@ nucSmooth = filter2(getFrame(cells, 1), w)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-nucSmooth-1.svg", height: 13cm))
+  #align(center, image("../figures/ch11/fig-nucSmooth-1.png", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.9　#raw("nucSmooth");，即图像对象 #raw("cells"); 中 DNA 通道平滑后的版本（原始版本见图 11.8 最左侧的面板）。]]
 ]
@@ -659,7 +659,7 @@ tibble(w = w[(nrow(w)+1)/2, ]) |>
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-image-filter2-1.svg", width: 72%))
+  #align(center, image("../figures/ch11/fig-image-filter2-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.10　权重矩阵的中间一行，即 #raw("w[");26#raw(", ]");。]]
 ]
@@ -721,10 +721,10 @@ nucBadThresh = (nucBadlyIlluminated - localBackground > offset)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch11/fig-illumination-1.svg", height: 6cm),
-    image("../figures/ch11/fig-illumination-2.svg", height: 6cm),
-    image("../figures/ch11/fig-illumination-3.svg", height: 6cm),
-    image("../figures/ch11/fig-illumination-4.svg", height: 6cm)))
+    image("../figures/ch11/fig-illumination-1.png", height: 6cm),
+    image("../figures/ch11/fig-illumination-2.png", height: 6cm),
+    image("../figures/ch11/fig-illumination-3.png", height: 6cm),
+    image("../figures/ch11/fig-illumination-4.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.11　a：#raw("illuminationGradient");，一个在中心处取最大值、向四周衰减的函数，用于模拟图像中有时出现的光照不均。(b) #raw("nucBadlyIlluminated");，将 #raw("cellsSmooth"); 中的 DNA 通道与 #raw("illuminationGradient"); 相乘得到的图像。(c) #raw("localBackground");，使用带宽大于待检测目标的线性滤波器得到的结果。(d) #raw("nucBadThresh");，自适应阈值化的结果。尽管信号强度有所衰减，图像边缘处的细胞核仍被较好地识别出来。]]
 ]
@@ -860,11 +860,11 @@ nuclei = propagate(cellsSmooth[,,1], nucSeed, mask = nucMask)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch11/fig-morphop-1.svg", height: 6cm),
-    image("../figures/ch11/fig-morphop-2.svg", height: 6cm),
-    image("../figures/ch11/fig-morphop-3.svg", height: 6cm),
-    image("../figures/ch11/fig-morphop-4.svg", height: 6cm),
-    image("../figures/ch11/fig-morphop-5.svg", height: 6cm)))
+    image("../figures/ch11/fig-morphop-1.png", height: 6cm),
+    image("../figures/ch11/fig-morphop-2.png", height: 6cm),
+    image("../figures/ch11/fig-morphop-3.png", height: 6cm),
+    image("../figures/ch11/fig-morphop-4.png", height: 6cm),
+    image("../figures/ch11/fig-morphop-5.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.12　细胞核分割的各个步骤。从 (a) 到 (e)：#raw("nucThresh");、#raw("nucOpened");、#raw("nucSeed");、#raw("nucMask");、#raw("nuclei");。]]
 ]
@@ -885,7 +885,7 @@ voronoiPaint = paintObjects(voronoiExamp, 1 - nucOpened)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-voronoiPaint-1.svg", height: 13cm))
+  #align(center, image("../figures/ch11/fig-voronoiPaint-1.png", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.13　Voronoi 分割的示例，由灰色线条标示，以细胞核（黑色区域标示）作为种子。]]
 ]
@@ -984,7 +984,7 @@ $, text(size: 9pt)[(11.5)])]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-histcellbody-1-1.svg", width: 52%))
+  #align(center, image("../figures/ch11/fig-histcellbody-1-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.14　#raw("cellsSmooth"); 中肌动蛋白通道取对数后的直方图。]]
 ]
@@ -992,7 +992,7 @@ $, text(size: 9pt)[(11.5)])]
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-histcellbody-2-1.svg", width: 52%))
+  #align(center, image("../figures/ch11/fig-histcellbody-2-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.15　图 11.14 的局部放大。]]
 ]
@@ -1043,7 +1043,7 @@ abline(v = cellBg[c("loc", "thr"), 3], col = c("brown", "red"))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-histcellbody-3-1.svg", width: 52%))
+  #align(center, image("../figures/ch11/fig-histcellbody-3-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.16　与图 11.15 相同，但用竖线标出了 #raw("loc"); 和 #raw("thr");。]]
 ]
@@ -1083,11 +1083,11 @@ cellSegOnAll = paintObjects(cellbodies, tgt = nucSegOnAll,   col = "#ff0080")
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch11/fig-cellbodies-1.svg", height: 6cm),
-    image("../figures/ch11/fig-cellbodies-2.svg", height: 6cm),
-    image("../figures/ch11/fig-cellbodies-3.svg", height: 6cm),
-    image("../figures/ch11/fig-cellbodies-4.svg", height: 6cm),
-    image("../figures/ch11/fig-cellbodies-5.svg", height: 6cm)))
+    image("../figures/ch11/fig-cellbodies-1.png", height: 6cm),
+    image("../figures/ch11/fig-cellbodies-2.png", height: 6cm),
+    image("../figures/ch11/fig-cellbodies-3.png", height: 6cm),
+    image("../figures/ch11/fig-cellbodies-4.png", height: 6cm),
+    image("../figures/ch11/fig-cellbodies-5.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.17　细胞体分割的各个步骤。(a-d) 依次为：#raw("cytoplasmMask");、#raw("cellbodies");（蓝色：DAPI，红色：肌动蛋白，绿色：α-微管蛋白）、#raw("nucSegOnNuc");、#raw("nucSegOnAll");、#raw("cellSegOnAll");。]]
 ]
@@ -1117,7 +1117,7 @@ ggpairs(tibble(meanNucInt, meanActIntInNuc, meanActIntInCell))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-pairsint-1.svg", width: 72%))
+  #align(center, image("../figures/ch11/fig-pairsint-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.18　每个细胞强度描述符的两两散点图。]]
 ]
@@ -1213,7 +1213,7 @@ T 淋巴细胞通常被分为两个主要亚群，它们在功能和表型上都
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/testscan_1_2_RGB99-4525D.svg", height: 13cm))
+  #align(center, image("../figures/ch11/testscan_1_2_RGB99-4525D.jpg", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.20　一张染色后的淋巴结图像；该图像是 #raw("brcalymphnode"); 中空间数据的基础。]]
 ]
@@ -1277,7 +1277,7 @@ ggplot(filter(brcalymphnode, class %in% c("T_cells", "Tumor")),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-brcalntcells-1.svg", width: 72%))
+  #align(center, image("../figures/ch11/fig-brcalntcells-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.21　#raw("brcalymphnode"); 中 T 细胞和肿瘤细胞在 $x$ 和 $y$ 位置上的散点图。这些位置坐标是通过对图 11.20 的高分辨率版本运行分割算法得到的。T 细胞图中有些矩形区域明显为空，这可能是由于合成图像中相应的图像瓦片缺失，或者未被分析。]]
 ]
@@ -1335,7 +1335,7 @@ ggplot(as_tibble(cvxhull$bdry[[1]]), aes(x = x, y = y)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-convhull-1.svg", width: 52%))
+  #align(center, image("../figures/ch11/fig-convhull-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.22　描述 #raw("ln"); 中各点凸包的多边形。]]
 ]
@@ -1440,7 +1440,7 @@ plot(d)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-densityppp1-1.svg", width: 52%))
+  #align(center, image("../figures/ch11/fig-densityppp1-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.24　#raw("ppp"); 中标记为 #raw("Tumor"); 的细胞的强度估计。估计的支撑是我们前面指定的那个多边形（图 11.22）。]]
 ]
@@ -1464,7 +1464,7 @@ plot(d0)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-densityppp0-1.svg", width: 72%))
+  #align(center, image("../figures/ch11/fig-densityppp0-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.25　与图 11.24 相同，但没有做边缘校正。]]
 ]
@@ -1490,7 +1490,7 @@ plot(rr)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-relrisk-1.svg", width: 72%))
+  #align(center, image("../figures/ch11/fig-relrisk-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.26　在存在细胞的前提下，各细胞类别随空间变化的概率估计。]]
 ]
@@ -1545,7 +1545,7 @@ plot(gln, xlim = c(0, 10), lty = 1, col = brewer.pal(4, "Set1"))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-Gest-1.svg", width: 52%))
+  #align(center, image("../figures/ch11/fig-Gest-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.27　使用三种不同边缘效应校正方法得到的 $G$ 估计值（这里它们恰好几乎完全重合），以及齐次泊松过程的理论分布。]]
 ]
@@ -1631,7 +1631,7 @@ plot(Lln, lty = 1, col = brewer.pal(3, "Set1"))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-images-Lln-1.svg", height: 10cm))
+  #align(center, image("../figures/ch11/fig-images-Lln-1.png", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.28　T 细胞点格局的 $L_(upright("inhom"))$ 估计值，见式 11.10 和 11.11。]]
 ]
@@ -1672,8 +1672,8 @@ plot(pcfln, lty = 1, xlim = c(0, 10))
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch11/fig-images-pcf-1.svg", height: 6cm),
-    image("../figures/ch11/fig-images-pcf-2.svg", height: 6cm)))
+    image("../figures/ch11/fig-images-pcf-1.png", height: 6cm),
+    image("../figures/ch11/fig-images-pcf-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.29　T 细胞点格局的点对相关函数估计值，见式 11.12。]]
 ]
@@ -1701,7 +1701,7 @@ plot(pcfln2, lty = 1)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-samplingpcf-1.svg", width: 72%))
+  #align(center, image("../figures/ch11/fig-samplingpcf-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.30　问题 11.14 的答案：如图 11.29 下图所示，但采样更密集。]]
 ]
@@ -1797,10 +1797,10 @@ matrix_as_heatmap(r) + ggtitle("radius r")
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch11/fig-autocorr2d-1.svg", height: 6cm),
-    image("../figures/ch11/fig-autocorr2d-2.svg", height: 6cm),
-    image("../figures/ch11/fig-autocorr2d-3.svg", height: 6cm),
-    image("../figures/ch11/fig-autocorr2d-4.svg", height: 6cm)))
+    image("../figures/ch11/fig-autocorr2d-1.png", height: 6cm),
+    image("../figures/ch11/fig-autocorr2d-2.png", height: 6cm),
+    image("../figures/ch11/fig-autocorr2d-3.png", height: 6cm),
+    image("../figures/ch11/fig-autocorr2d-4.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.31　#raw("cells"); 图像三个颜色通道的自相关函数，以热图形式展示。中心处的峰对应于短距离上的信号相关性。图中还显示了径向坐标 #raw("r");。]]
 ]
@@ -1841,7 +1841,7 @@ lapply(names(ac), function(w)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch11/fig-autocorr1d-1.svg", width: 52%))
+  #align(center, image("../figures/ch11/fig-autocorr1d-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 11.32　#raw("cells"); 图像三个颜色通道的自相关函数，按半径聚合。]]
 ]

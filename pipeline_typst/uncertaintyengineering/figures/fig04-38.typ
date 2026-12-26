@@ -64,10 +64,10 @@
   }
 
   // --- 2. 两条概率密度曲线 ---
-  // 虚线曲线：中心 13.10，σ=0.235，峰高 1.66
-  draw.line(..bell(13.10, 0.235, 1.66).map(p => P(p.at(0), p.at(1))), stroke: (paint: c-ink, thickness: 1.2pt, dash: "dashed"))
-  // 实线曲线：中心 14.14，σ=0.235，峰高 1.66
-  draw.line(..bell(14.14, 0.235, 1.66).map(p => P(p.at(0), p.at(1))), stroke: 1.2pt + c-ink)
+  // 虚线曲线：原图峰值 x≈281 px（13.17），σ≈0.232，峰高 1.65
+  draw.line(..bell(13.17, 0.232, 1.65).map(p => P(p.at(0), p.at(1))), stroke: (paint: c-ink, thickness: 1.2pt, dash: "dashed"))
+  // 实线曲线：原图峰值 x≈447 px（14.20），σ≈0.232，峰高 1.65
+  draw.line(..bell(14.20, 0.232, 1.65).map(p => P(p.at(0), p.at(1))), stroke: 1.2pt + c-ink)
 
   // --- 3. 横轴上的样本点标记 × ---
   let marks = (13.05, 13.22, 13.51, 14.17, 14.28, 14.38, 14.50, 14.73, 16.31)
@@ -81,7 +81,7 @@
   // --- 4. 轴标题 ---
   // 纵轴：概率密度函数（旋转 -90°，自下而上）
   draw.content(
-    P(15, 320),
+    P(23, 320),
     text(size: 12pt, rotate(-90deg, reflow: true)[概率密度函数]),
     anchor: "center",
   )

@@ -211,9 +211,9 @@ bold(tau)_g \( upright(bold(q)) \) = & - g mat(delim: "[", \( m_1 + m_2 \) l_1 s
 
 我们将用 $upright(bold(n)) = frac(partial phi.alt, partial upright(bold(q)))$ 表示“接触法向”，并用 $upright(bold(t))_1$ 和 $upright(bold(t))_2$ 作为接触点切向的一组基（笛卡尔空间中的正交单位向量，投影到关节空间），它们都以关节坐标下的行向量表示。
 
-#ufig-box([#image("figures/contact_coordinates_2d.svg", width: 100%)], caption: [二维接触坐标。(a) 接触物体之间的有符号距离 $phi(bold(q))$；(b) 法向（$bold(n)$）与切向（$bold(t)$）接触向量——注意当 $bold(q)$ 是其中一个物体的 $x, y$ 位置时，这些向量可以画在二维平面中，但更一般地，它们存在于构型空间中；(c) 有时用 $d_1$ 与 $d_2$ 表示切向坐标会更有帮助；这在三维情形下会更清楚。])
+#ufig-box([#image("figures/contact_coordinates_2d.jpg", width: 100%)], caption: [二维接触坐标。(a) 接触物体之间的有符号距离 $phi(bold(q))$；(b) 法向（$bold(n)$）与切向（$bold(t)$）接触向量——注意当 $bold(q)$ 是其中一个物体的 $x, y$ 位置时，这些向量可以画在二维平面中，但更一般地，它们存在于构型空间中；(c) 有时用 $d_1$ 与 $d_2$ 表示切向坐标会更有帮助；这在三维情形下会更清楚。])
 
-#ufig-box([#image("figures/contact_coordinates_3d.svg", width: 100%)], caption: [三维接触坐标。])
+#ufig-box([#image("figures/contact_coordinates_3d.jpg", width: 100%)], caption: [三维接触坐标。])
 
 我们还会发现，把接触法向和切向向量组装成一个矩阵 $upright(bold(J))$ 很有用，我们称之为#emph[接触雅可比矩阵]：
 
@@ -227,11 +227,11 @@ bold(tau)_g \( upright(bold(q)) \) = & - g mat(delim: "[", \( m_1 + m_2 \) l_1 s
 
 大多数柔性接触模型在概念上都很直观：我们用刚性较大的弹簧（以及阻尼器\[322\]）来实现接触力，该力用于抵抗穿透（并粗略地建模碰撞和/或摩擦的能量耗散）。例如，对于法向力 $f_n$，我们可以使用简单的（分段）线性弹簧定律：
 
-#ufig-box([#image("figures/contact_spring.svg", width: 50%)], caption: [法向接触弹簧定律 $f_n$ 与穿透量 $phi(bold(q))$ 的关系示意。])
+#ufig-box([#image("figures/contact_spring.jpg", width: 50%)], caption: [法向接触弹簧定律 $f_n$ 与穿透量 $phi(bold(q))$ 的关系示意。])
 
 库仑摩擦由两个参数描述------$mu_(s t a t i c)$ 和 $mu_(d y n a m i c)$------即静摩擦系数和动摩擦系数。当接触切向速度（由 $upright(bold(t)) upright(bold(v))$ 给出）为零时，摩擦会产生任何必要的力来抵抗运动，直至阈值 $mu_(s t a t i c) f_n .$。但一旦超过该阈值，就会发生滑动（接触切向速度非零）；在滑动过程中，摩擦会产生一个恒定的阻力 $\| f_t \| = mu_(d y n a m i c) f_n$，方向与运动方向相反。这种行为并不是当前状态的简单函数，但我们可以用一个连续函数来近似它，如下图所示。
 
-#ufig-box([#image("figures/contact_stribeck.svg", width: 90%)], caption: [(左) 库仑摩擦模型。(右) 摩擦的连续分段线性近似（蓝色）与库仑摩擦的 Stribeck 近似（绿色）；横轴为接触切向速度，纵轴为摩擦系数。])
+#ufig-box([#image("figures/contact_stribeck.jpg", width: 90%)], caption: [(左) 库仑摩擦模型。(右) 摩擦的连续分段线性近似（蓝色）与库仑摩擦的 Stribeck 近似（绿色）；横轴为接触切向速度，纵轴为摩擦系数。])
 
 有了这两条定律，我们就可以把接触力表示为当前状态的相对简单的函数。然而，魔鬼藏在细节之中。这种方法有一些特性会导致数值不稳定。如果你曾在机器人仿真器中工作，看着你的机器人迈出一步后突然从地面弹飞、冲上天空，你就明白我的意思了。
 
@@ -336,7 +336,7 @@ upright(bold(J)) upright(bold(v))^(+) = upright("diag") \( - e \, 0 \, 0 \) upri
 
 #ueq($ m dot.double(q) = u + f . $)
 
-#ufig-box([#image("figures/lcp_brick_normal_force.svg", width: 40%)], caption: [带 LCP 法向接触力的砖块模型：物块位置 $q$、控制输入 $u$ 与法向接触力 $f$。])
+#ufig-box([#image("figures/lcp_brick_normal_force.jpg", width: 40%)], caption: [带 LCP 法向接触力的砖块模型：物块位置 $q$、控制输入 $u$ 与法向接触力 $f$。])
 
 $f$ 定义为强制满足非穿透约束所需的力；显然以下两点成立：$f gt.eq 0$ 和 $q dot.op f = 0$。$q dot.op f = 0$ 是“互补约束”，在这里可以读作“要么 q 为零，要么力为零”（或两者同时成立）；这就是我们的“无超距力”约束，它显然是非凸的。事实证明，满足这些约束再加上 $q gt.eq 0$，就足以完全确定 $f$。
 
@@ -354,7 +354,7 @@ q \[ n + 1 \] gt.eq 0 \, quad f \[ n \] gt.eq 0 \, quad q \[ n + 1 \] dot.op f \
 
 请花一点时间，确认这确实符合上面给出的 LCP 形式。
 
-#ufig-box([#image("figures/lcp_brick_sol_vectors.svg", width: 40%)], caption: [LCP 中速度更新 $q[n+1]$ 与法向力 $f[q]$ 的关系（解向量示意）。])
+#ufig-box([#image("figures/lcp_brick_sol_vectors.jpg", width: 40%)], caption: [LCP 中速度更新 $q[n+1]$ 与法向力 $f[q]$ 的关系（解向量示意）。])
 
 注意：请不要把这个可视化与 LCP 解空间（在二维或更高维中）更常见的“互补锥”可视化\[324\]相混淆。
 
@@ -378,7 +378,7 @@ upright("subject to") quad & 1 / h phi.alt \( upright(bold(q))' \) gt.eq 0 . $)
 #ubox("例", [时间步进 LCP：库仑摩擦])[
 我们可以用 LCP 求得带库仑摩擦的可行解，但这需要借助松弛变量做一些技巧性的处理。对于这个具体情形，我认为用一个很简单的例子来说明最好。让我们取之前的砖块，去掉墙和轮子（这样砖块与地面之间就存在摩擦了）。
 
-#ufig-box([#image("figures/lcp_brick_friction.svg", width: 40%)], caption: [带库仑摩擦的砖块模型：物块位置 $q$、控制输入 $u$ 与摩擦力 $f$。])
+#ufig-box([#image("figures/lcp_brick_friction.jpg", width: 40%)], caption: [带库仑摩擦的砖块模型：物块位置 $q$、控制输入 $u$ 与摩擦力 $f$。])
 
 动力学与我们之前的例子相同，
 
@@ -568,7 +568,7 @@ dot(upright(bold(p))) = & upright(bold(c))_H \( upright(bold(q)) \, upright(bold
 == B.5 习题
 
 #ubox("习题 1", [方块碰撞的时间步进 LCP 动力学])[
-#ufig-box([#image("figures/block_collision.svg", width: 70%)], caption: [方块碰撞场景的初始条件。])
+#ufig-box([#image("figures/block_collision.png", width: 70%)], caption: [方块碰撞场景的初始条件。])
 
 假设有一个宽度为 1 的物块 A 和一个宽度为 1 的物块 B，在无摩擦表面上相互作用。系统中单个物块的状态为 $arrow(x) = mat(delim: "[", q_x; dot(q)_x)$，表示相应物块的水平位置（位置点位于物块的几何中心）和水平速度。我们的初始条件为 $arrow(x)_0^(\( A \)) = mat(delim: "[", - 2; 3)$ 和 $arrow(x)_0^(\( B \)) = mat(delim: "[", 0; 0)$。换句话说，在时间步 $0$ 时，物块 A 正朝向位于原点处的静止物块 B 运动。
 

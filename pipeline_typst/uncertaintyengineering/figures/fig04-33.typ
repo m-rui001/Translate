@@ -21,9 +21,23 @@
 #canvas({
   draw.rect(P(0, 0), P(946, 401), fill: white, stroke: none)
 
-  // --- 1. 坐标轴 ---
-  draw.line(P(114, 32), P(114, 288), stroke: 1.1pt + c-ink)
-  draw.line(P(114, 288), P(938, 288), stroke: 1.1pt + c-ink)
+  // --- 1. 坐标轴（原图基线 y=284，纵轴自 y=31 起） ---
+  draw.line(P(114, 31), P(114, 284), stroke: 1.1pt + c-ink)
+  draw.line(P(114, 284), P(938, 284), stroke: 1.1pt + c-ink)
+  // 横轴对数次刻度（每十倍程 167.25 px）
+  for k in range(5) {
+    let x0 = 114 + k * 167.25
+    for m in range(2, 10) {
+      let xx = x0 + 167.25 * calc.log(m, base: 10)
+      if xx <= 936 {
+        draw.line(P(xx, 284), P(xx, 288), stroke: 0.6pt + c-ink)
+      }
+    }
+  }
+  // 纵轴次刻度（10^3..10^4 及其上方 2×10^4、3×10^4）
+  for yy in (233, 203, 181, 165, 151, 140, 130, 121, 62, 32) {
+    draw.line(P(110, yy), P(114, yy), stroke: 0.6pt + c-ink)
+  }
 
   // --- 2. 等值线 ---
   // 1.2（顶部，近水平）
@@ -37,8 +51,8 @@
   curve(((820, 125), (934, 125)))
   // 1.5 上支：从 (727,158) 向右缓升至 (934,150)
   curve(((727, 158), (750, 155), (790, 152), (850, 151), (880, 150), (934, 150)))
-  // 1.5 下支：斜向右下直到横轴 (838,288)
-  curve(((728, 197), (750, 215), (774, 233), (798, 252), (822, 271), (838, 288)))
+  // 1.5 下支：斜向右下直到横轴 (838,284)
+  curve(((728, 197), (750, 215), (774, 233), (798, 252), (822, 271), (838, 284)))
   // 1.6 上支：C 形钩线（自右边缘向左弯再向下）
   curve(((934, 175), (900, 176), (870, 179), (846, 184), (834, 189), (825, 196), (824, 205), (829, 214), (840, 224), (852, 235), (860, 247)))
   // 1.6 下段短斜线（标签下方至横轴）
@@ -58,26 +72,28 @@
   draw.rect(P(853, 273), P(891, 244), fill: white, stroke: none)
   draw.content(P(871, 258), text(size: 12pt)[1.6], anchor: "center")
 
-  // --- 4. 吸附平衡常数 K⁺ 与“降低的刚度”箭头 ---
-  draw.content(P(650, 173), text(size: 13pt)[$K^+$], anchor: "center")
+  // --- 4. 吸附平衡常数 K⁺ 与“降低的刚度”箭头（K⁺ 原图中心约 (650, 205)） ---
+  draw.content(P(650, 205), text(size: 13pt)[$K^+$], anchor: "center")
   // 向上箭头
   draw.line(P(148, 148), P(148, 98), stroke: 1.5pt + c-ink)
   draw.line(P(148, 86), P(140, 104), P(156, 104), close: true, fill: c-ink, stroke: none)
   draw.content(P(210, 113), text(size: 9pt)[降低的刚度], anchor: "center")
 
   // --- 5. 坐标轴标题与刻度标签 ---
-  // 纵轴刻度 10^3 / 10^4
-  draw.content(P(88, 288), text(size: 10pt)[$10^3$], anchor: "east")
-  draw.content(P(88, 125), text(size: 10pt)[$10^4$], anchor: "east")
+  // 纵轴刻度 10^3 / 10^4（原图 y=284 / y=113）
+  draw.line(P(108, 284), P(114, 284), stroke: 0.8pt + c-ink)
+  draw.line(P(108, 113), P(114, 113), stroke: 0.8pt + c-ink)
+  draw.content(P(100, 284), text(size: 10pt)[$10^3$], anchor: "east")
+  draw.content(P(100, 118), text(size: 10pt)[$10^4$], anchor: "east")
   // 纵轴标题（旋转 -90°）
   draw.content(
     P(18, 200),
     text(size: 12pt, rotate(-90deg, reflow: true)[吸附热 $|E A| \/ ("J/mol")$]),
     anchor: "center",
   )
-  // 横轴刻度
-  for (xx, lab) in ((114, $10^(-9)$), (283, $10^(-8)$), (452, $10^(-7)$), (621, $10^(-6)$), (790, $10^(-5)$)) {
-    draw.line(P(xx, 288), P(xx, 294), stroke: 0.9pt + c-ink)
+  // 横轴刻度（原图实测 x=114, 281, 448, 616, 783）
+  for (xx, lab) in ((114, $10^(-9)$), (281, $10^(-8)$), (448, $10^(-7)$), (616, $10^(-6)$), (783, $10^(-5)$)) {
+    draw.line(P(xx, 284), P(xx, 293), stroke: 0.9pt + c-ink)
     draw.content(P(xx, 306), text(size: 10pt)[#lab], anchor: "center")
   }
   // 横轴标题

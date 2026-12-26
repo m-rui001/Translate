@@ -70,9 +70,9 @@
   // ======================= (a) 单自由度系统 =======================
   // 质量块 m
   draw.rect(P(122, 41), P(317, 161), fill: white, stroke: 1.5pt + c-ink)
-  draw.content(P(212, 85), text(size: 12pt, style: "italic")[m], anchor: "center")
+  draw.content(P(218, 86), text(size: 12pt, style: "italic")[m], anchor: "center")
   // 质心黑点
-  draw.circle(P(212, 93), radius: 2.2 * u, fill: c-ink, stroke: none)
+  draw.circle(P(218, 100), radius: 2.2 * u, fill: c-ink, stroke: none)
 
   // 位移 z(t) 与固定参考地面（左上）
   ground(10, 65, 153)
@@ -116,8 +116,8 @@
 
   // ======================= (b) 隔离体受力图 =======================
   draw.rect(P(453, 41), P(650, 161), fill: white, stroke: 1.5pt + c-ink)
-  draw.content(P(552, 85), text(size: 12pt, style: "italic")[m], anchor: "center")
-  draw.circle(P(552, 93), radius: 2.2 * u, fill: c-ink, stroke: none)
+  draw.content(P(551, 86), text(size: 12pt, style: "italic")[m], anchor: "center")
+  draw.circle(P(552, 100), radius: 2.2 * u, fill: c-ink, stroke: none)
 
   // 三个力箭头：F_b、F_k 向上，F_a 向下
   varrow(499, 228, 170, lw: 1.5pt, head: 12)

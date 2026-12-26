@@ -43,7 +43,7 @@
 
 束束均匀化用于生物辐照 \[1\]、高功率中子靶标 \[2\]，预计可用于强子治疗 \[3\]、放射性废物处理和其他材料辐照 \[4, 5\]。根据应用，所需的横向束流尺寸可能在厘米（例如，放射生物学）到米范围（例如，核废料辐照）。横向均匀化是通过八极子（$B_y |_(y = 0) prop x^3$）实现的，并且可能通过添加更高的奇数阶分量来增强（$B_y |_(y = 0) prop x^5$：十二极子，...）\[6-8\]。该技术通常在所谓的扩束器中实施。
 
-#fig("12.1", [扩束器，包括两个非线性透镜 OH 和 OV，用于横向束流均匀化。四极透镜 Q4–Q7 控制该矩形的大小。四极透镜 Q1–Q3 控制非线性透镜处的包络。该图显示线性束流包络 $sqrt(beta_x epsilon_x / pi)$ 和 $sqrt(beta_y epsilon_y / pi)$], "figures/fig_12_0.svg", width: 86%)
+#fig("12.1", [扩束器，包括两个非线性透镜 OH 和 OV，用于横向束流均匀化。四极透镜 Q4–Q7 控制该矩形的大小。四极透镜 Q1–Q3 控制非线性透镜处的包络。该图显示线性束流包络 $sqrt(beta_x epsilon_x / pi)$ 和 $sqrt(beta_y epsilon_y / pi)$], "figures/fig_12_0.png", width: 86%)
 
 一种专为核废料辐照设计的二维束流扩展器，如图 12.1 \[5\] 所示。它使 700 MeV 质子束的横向密度均匀化，发射度为 $0.6 thin mu$m，在典型的 $1 times 1 thin upright("m")^2$ 区域上。四极透镜 Q1–Q7 确保束流聚焦在位于 $s = 37$ m 处的照射目标上。目标处矩形束流横截面的束流均匀化需要 \[7, 8\]
 
@@ -76,7 +76,7 @@ $)
 
 ，其中$lambda_1 ( s ) = r_l sqrt(beta ( s ) / beta_l) cos ( Delta phi.alt )$、$lambda_(2 p + 1) ( s ) = - K_(2 p + 1) L r_l^(2 p + 1) sqrt(beta ( s ) beta_l) sin ( Delta phi.alt )$、$Delta phi.alt = phi.alt ( s ) - phi.alt_l$是透镜的相位超前，$K_(2 p + 1) L ( p = 1 upright(" to ") n gt.eq 1 )$是透镜中存在的n个奇数阶非线性分量的综合强度。
 
-#fig("12.2", [横向密度映射的几何表示，从透镜上游的高斯密度（底部）到沿线一定距离 s 处的均匀密度（右上角；式（12.3），通过 式（12.2） 映射（左上角；$y ( s ) = lambda_1 ( s ) thin y'_l + lambda_3 ( s ) thin y'_l^3 + lambda_5 ( s ) thin y'_l^5$ 此处）\[8\]], "figures/fig_12_1.svg", width: 86%)
+#fig("12.2", [横向密度映射的几何表示，从透镜上游的高斯密度（底部）到沿线一定距离 s 处的均匀密度（右上角；式（12.3），通过 式（12.2） 映射（左上角；$y ( s ) = lambda_1 ( s ) thin y'_l + lambda_3 ( s ) thin y'_l^3 + lambda_5 ( s ) thin y'_l^5$ 此处）\[8\]], "figures/fig_12_1.png", width: 86%)
 
 密度均匀
 
@@ -122,7 +122,7 @@ $)
 
 图 12.3 显示了在生产线下游端$s = 37$ m（图 12.1）获得的典型二维均匀束流横截面。
 
-#fig("12.3", [二维均匀束流和投影密度], "figures/fig_12_2.svg", width: 86%)
+#fig("12.3", [二维均匀束流和投影密度], "figures/fig_12_2.png", width: 86%)
 
 非线性束流包络
 
@@ -142,7 +142,7 @@ $)
 
 可以数值求解。如此获得的典型非线性包络如图 12.4 所示。
 
-#fig("12.4", [该图显示了定义为$tau = 10^(- 7)$损耗边界的波束包络（式（12.10），水平\[x(s)，上曲线\]和垂直\[y(s)，下曲线\]。绘制了三种情况：线性包络（标记“1”）；八极杆在 OH 和 OV（“3”）的情况；八极+十二极在 OH 和 OV (“5”) \[8\]], "figures/fig_12_3.svg", width: 86%)
+#fig("12.4", [该图显示了定义为$tau = 10^(- 7)$损耗边界的波束包络（式（12.10），水平\[x(s)，上曲线\]和垂直\[y(s)，下曲线\]。绘制了三种情况：线性包络（标记“1”）；八极杆在 OH 和 OV（“3”）的情况；八极+十二极在 OH 和 OV (“5”) \[8\]], "figures/fig_12_3.png", width: 86%)
 
 以这种方式传输非线性包络的可能的数值过程如下：
 
@@ -160,15 +160,15 @@ $)
 
 该过程还提供了沿束流线任意 s 处的局部横向密度 g(y(s))，如图 12.5 所示。
 
-#fig("12.5", [横向水平束流密度分布 g(x)（使用 式（12.10） 在沿图 12.4 束流线的各种光学元件处使用式（12.10） 传输非线性包络的子产品，给定 OH 处的唯一八极分量 ($n = 1$) \[8\]], "figures/fig_12_4.svg", width: 86%)
+#fig("12.5", [横向水平束流密度分布 g(x)（使用 式（12.10） 在沿图 12.4 束流线的各种光学元件处使用式（12.10） 传输非线性包络的子产品，给定 OH 处的唯一八极分量 ($n = 1$) \[8\]], "figures/fig_12_4.png", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[12.2.2　纳米探针终聚焦消色差系统]
 
 磁静电四极透镜结合了叠加的电和磁四极透镜组件（图 12.6）\[9\]。
 
-#fig("12.6", [磁静电组合四极透镜原理图。导电极尖（实心圆圈）与磁极尖成 45$""^compose$，并且具有相同的极尖半径，此处], "figures/fig_12_5.svg", width: 86%)
+#fig("12.6", [磁静电组合四极透镜原理图。导电极尖（实心圆圈）与磁极尖成 45$""^compose$，并且具有相同的极尖半径，此处], "figures/fig_12_5.png", width: 86%)
 
-#fig("12.7", [纳米探针离子束最终聚焦二阶消色差透镜原理图。它由一对 $bold("E") thin bold("B")$ 四极透镜（图 12.6）组成，经过调整以确保两个横向平面上的焦距相同], "figures/fig_12_6.svg", width: 86%)
+#fig("12.7", [纳米探针离子束最终聚焦二阶消色差透镜原理图。它由一对 $bold("E") thin bold("B")$ 四极透镜（图 12.6）组成，经过调整以确保两个横向平面上的焦距相同], "figures/fig_12_6.png", width: 86%)
 
 它具有以下性质：在非相对论性束流的情况下，只要电场强度和磁场强度满足，就可以使其消色差到二阶
 
@@ -229,7 +229,7 @@ $)
   )
 ]
 
-#fig("12.8", [粒子 1 在 $M ( x_1 thin y_1 thin z_1 )$ 处的飞行中衰变。粒子 2 以角度 $theta thin phi.alt$ 发射], "figures/fig_12_7.svg", width: 86%)
+#fig("12.8", [粒子 1 在 $M ( x_1 thin y_1 thin z_1 )$ 处的飞行中衰变。粒子 2 以角度 $theta thin phi.alt$ 发射], "figures/fig_12_7.png", width: 86%)
 
 父介子束
 
@@ -264,9 +264,9 @@ $p_pi$\-未衰变π介子种群的密度随之而来，
 tilde(g)_(p_pi) ( p_pi )|_s = ( g_(p_pi) ( p_pi ) - g_(p_pi) ( p_pi )|_s ) = bold("1")_(Delta p_pi) ( p_pi ) thin exp (- eta s / p_pi)
 $)
 
-#fig("12.9", [左：沿 30 m 衰变通道的 π 介子束动量密度（式（12.14），假设初始动量密度均匀超过 \[100, 500\] MeV/c（式（12.15））。右：前者的 s 截面，沿收集通道的不同距离], "figures/fig_12_8.svg", width: 86%)
+#fig("12.9", [左：沿 30 m 衰变通道的 π 介子束动量密度（式（12.14），假设初始动量密度均匀超过 \[100, 500\] MeV/c（式（12.15））。右：前者的 s 截面，沿收集通道的不同距离], "figures/fig_12_8.png", width: 86%)
 
-#fig("12.10", [π 介子束在 60 m 飞行距离内的平均动量（式（12.18）], "figures/fig_12_9.svg", width: 86%)
+#fig("12.10", [π 介子束在 60 m 飞行距离内的平均动量（式（12.18）], "figures/fig_12_9.png", width: 86%)
 
 π 介子束平均动量的 s 依赖性如下，即（图 12.10）
 
@@ -284,13 +284,13 @@ $)
 
 其中（图12.11-右）$g_(theta^(*)) ( theta_mu^(*) ) = sin theta_mu^(*) thin / 2$$( theta_mu^(*) i n [ 0 thin pi ] )$为衰减角密度。在$p_mu$区间$g_(p_mu | p_pi) ( p_mu ) equiv 0$之外。固定$p_pi$处的μ子能量密度写入
 
-#fig("12.11", [左：密度 $g_(p_mu | p_pi) ( p_mu )$（式（12.19） 初始π介子动量 $p_pi = 100 thin 300$ 和 500 MeV/c。右：在变量变化中从 $g_(theta^(*)) ( theta_mu^(*) )$ 建立的几何表示$theta_mu^(*) arrow.r p_mu$], "figures/fig_12_10.svg", width: 86%)
+#fig("12.11", [左：密度 $g_(p_mu | p_pi) ( p_mu )$（式（12.19） 初始π介子动量 $p_pi = 100 thin 300$ 和 500 MeV/c。右：在变量变化中从 $g_(theta^(*)) ( theta_mu^(*) )$ 建立的几何表示$theta_mu^(*) arrow.r p_mu$], "figures/fig_12_10.png", width: 86%)
 
 #eqn("12.20", $
 g_(E_mu | p_pi) ( E_mu ) = frac(m_pi, 2 p_pi p_mu^(*)) upright("with ") E_mu i n [ gamma_pi ( E_mu^(*) - beta_pi p_mu^(*) ) thin gamma_pi ( E_mu^(*) + beta_pi p_mu^(*) ) ]
 $)
 
-#fig("12.12", [左：沿衰变通道的 μ 子动量密度（来自 式（12.21）\[13\] 中积分的分析基元）。右：前者的 s 截面，沿着收集通道的不同距离，来自积分的粗略数值计算], "figures/fig_12_11.svg", width: 86%)
+#fig("12.12", [左：沿衰变通道的 μ 子动量密度（来自 式（12.21）\[13\] 中积分的分析基元）。右：前者的 s 截面，沿着收集通道的不同距离，来自积分的粗略数值计算], "figures/fig_12_11.png", width: 86%)
 
 非零π介子束动量范围是通过将$p_pi$条件密度$g_(p_mu | p_pi) ( p_mu )$（式（12.19）乘以给定$p_pi$处的μ子密度， $g_(s thin p_pi) ( s thin p_pi )$ (式（12.14）。（为简单起见，下文中不考虑 μ 子衰变，这样做意味着考虑 s 相关的 μ 子生存附加因子。）这在积分形式下产生 s 处的 μ 子动量谱
 
@@ -312,7 +312,7 @@ $p_pi$\-任意 s 处 μ 子的条件时间密度 $g_(t_mu | p_pi) ( p_mu )$ 由$
 theta_mu^(*) arrow.r t_mu = s_pi / c beta_pi + ( s - s_pi ) / c beta_mu
 $)
 
-#fig("12.13", [Mu子束时间动能密度（式（12.22），任意单位）在$s = 30$ m，在$p_pi i n [ 200 thin 400 ]$ MeV/c的情况下], "figures/fig_12_12.svg", width: 86%)
+#fig("12.13", [Mu子束时间动能密度（式（12.22），任意单位）在$s = 30$ m，在$p_pi i n [ 200 thin 400 ]$ MeV/c的情况下], "figures/fig_12_12.png", width: 86%)
 
 由此得出积分形式下的时间-能量二维密度（图12.13）
 
@@ -336,25 +336,25 @@ $)
 
 中微子工厂的目标系统需要将入射质子驱动器MW束分布在多个目标上\[12\]。目标处产生的π介子束被喇叭系统聚焦到几米长的漏斗中，漏斗将它们沿着公共轴合并（图12.14）。接下来是一个直的π介子衰变/μ介子收集通道，它可以是FODO线或长螺线管。设计μ子收集通道的主要目标是最大化π介子和μ子传输。该漏斗$+$FODO 收集通道的总长度取决于 μ 子动量，$approx 30$ m 通常用于母介子束动量 $approx 200 tilde.op 400$ MeV/c（图 12.15）。
 
-#fig("12.14", [多目标 pion 和 muon 收集通道上游部分的漏斗部分 \[12\]。在顶部概要图中，轴两侧的框代表四极子（向上聚焦或向下散焦），横跨轴的框代表弯曲偶极子。 π介子产生目标位于左端，右侧是一条长μ介子收集通道（图12.15）。该图显示了束流质心的离轴轨迹和光学函数。使用MAD程序获得的图表\[14\]], "figures/fig_12_13.svg", width: 86%)
+#fig("12.14", [多目标 pion 和 muon 收集通道上游部分的漏斗部分 \[12\]。在顶部概要图中，轴两侧的框代表四极子（向上聚焦或向下散焦），横跨轴的框代表弯曲偶极子。 π介子产生目标位于左端，右侧是一条长μ介子收集通道（图12.15）。该图显示了束流质心的离轴轨迹和光学函数。使用MAD程序获得的图表\[14\]], "figures/fig_12_13.png", width: 86%)
 
-#fig("12.15", [μ子收集通道中的样本射线，包括上游 9 m 长的漏斗和下游 32 m 长的 FODO 线。左：父介子。右：衰变μ子。轨迹在粒子撞击真空管时结束。后者沿漏斗半径为 0.3 m，沿 FODO 线半径为 0.5 m], "figures/fig_12_14.svg", width: 86%)
+#fig("12.15", [μ子收集通道中的样本射线，包括上游 9 m 长的漏斗和下游 32 m 长的 FODO 线。左：父介子。右：衰变μ子。轨迹在粒子撞击真空管时结束。后者沿漏斗半径为 0.3 m，沿 FODO 线半径为 0.5 m], "figures/fig_12_14.png", width: 86%)
 
 作为示例，图 12.15 显示了样本母介子和衰变 μ 介子轨迹，在漏斗 + FODO 通道调谐为 300 MeV/c 且初始介子束密度在 x 和 y 坐标上呈抛物线形的情况下，总发射度$epsilon_x / pi = epsilon_y / pi = 0.01$ m，初始介子动量分布$p i n [ 200 thin 400 ]$ MeV/c，均匀。这些假设中的跟踪试验表明，沿着 0.3 m 孔径半径漏斗通道，π 介子损失是微乎其微的，μ 介子损失沿着 0.5 m 孔径半径 FODO 线也是微乎其微的。束线孔径的影响如图 12.16 所示。
 
-#fig("12.16", [π 介子、μ 介子或介子 + μ 介子束流的传输效率与沿 $pi + mu$ 收集通道的距离（相对于父介子总数，s=0 时），对于沿 FODO 线的 0.2、0.3、0.4 或 0.5 m 半径准直，并给定孔径半径$> 0.3$ m 沿着漏斗。 0.5 m 孔径半径 FODO 线在 s $=$ 30 m 处产生 85% 的透射率], "figures/fig_12_15.svg", width: 86%)
+#fig("12.16", [π 介子、μ 介子或介子 + μ 介子束流的传输效率与沿 $pi + mu$ 收集通道的距离（相对于父介子总数，s=0 时），对于沿 FODO 线的 0.2、0.3、0.4 或 0.5 m 半径准直，并给定孔径半径$> 0.3$ m 沿着漏斗。 0.5 m 孔径半径 FODO 线在 s $=$ 30 m 处产生 85% 的透射率], "figures/fig_12_15.png", width: 86%)
 
 后一个结果假设所有到达线末端 (s $=$ 30 m) 的 π 介子和 μ 子都被计数。实际上，下游线路（μ子聚束、加速器等）只允许这么多导纳，如图 12.17 所示：定义导纳，即 $epsilon_x / pi = 0.01 thin 0.02$，或 0.04 m，并计算最佳匹配椭圆，即施加椭圆表面 $epsilon_x$，波束参数$alpha_(x thin y)$和$beta_(x thin y)$是自由的，它们是通过与最佳传输的唯一标准匹配获得的，即椭圆边界内的最大计数。作为匹配过程的一部分，FODO 通道强度可以进行微调，以便匹配椭圆在线末端处于同轴状态。垂直相空间也受到类似的处理。
 
-#fig("12.17", [0.5 m 半径准直 FODO 通道末端的水平相空间 (s $=$ 30 m)。椭圆与 $pi + mu$ 束流最匹配，并施加发射度，即 $epsilon_x / pi = 0.01 thin 0.02$ 或 0.04 m。 FODO 通道强度经过微调，使波束椭圆居中], "figures/fig_12_16.svg", width: 86%)
+#fig("12.17", [0.5 m 半径准直 FODO 通道末端的水平相空间 (s $=$ 30 m)。椭圆与 $pi + mu$ 束流最匹配，并施加发射度，即 $epsilon_x / pi = 0.01 thin 0.02$ 或 0.04 m。 FODO 通道强度经过微调，使波束椭圆居中], "figures/fig_12_16.png", width: 86%)
 
 μ子束纵向发射率（图 12.13）也可能受到边界的影响，以考虑下游线的纵向导纳：施加椭圆的表面$epsilon_l$，其中心和束流参数$alpha_l$和$beta_l$是自由的，约束为通过椭圆边界的最大计数（图 12.18）。
 
-#fig("12.18", [FODO 通道末端的时间-能量相空间 (s $=$ 30 m)，以及四个不同导纳值 $epsilon_l = 0.1 thin 0.5 thin 1$ 和 $2 thin pi$eV.s 的最佳匹配椭圆], "figures/fig_12_17.svg", width: 86%)
+#fig("12.18", [FODO 通道末端的时间-能量相空间 (s $=$ 30 m)，以及四个不同导纳值 $epsilon_l = 0.1 thin 0.5 thin 1$ 和 $2 thin pi$eV.s 的最佳匹配椭圆], "figures/fig_12_17.png", width: 86%)
 
 结果可如图 12.19 所示，其中显示了传输效率与线路末端纵向验收值 $epsilon_l / pi$ (s $=$ 30 m) 的函数关系，给定 $epsilon_x / pi = epsilon_y / pi = 0.01$ m 或 0.04 m，或无限横向验收值。母介子已推出，具有 $p i n [ 200 thin 400 ]$ MeV/c、uniform 和 $epsilon_x / pi = epsilon_y / pi = 0.01$ m。 AG 通道的 FODO 部分具有 0.5 m 半径准直，束流线调谐至 240 MeV/c 以实现最佳传输。
 
-#fig("12.19", [s $=$ 30 m 处各种横向导纳的传输效率（相对于 s $=$ 0 处的母介子总数），作为 s 处纵向导纳 $epsilon_l / pi$ 的函数$=$ 30 m], "figures/fig_12_18.svg", width: 86%)
+#fig("12.19", [s $=$ 30 m 处各种横向导纳的传输效率（相对于 s $=$ 0 处的母介子总数），作为 s 处纵向导纳 $epsilon_l / pi$ 的函数$=$ 30 m], "figures/fig_12_18.png", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[12.2.4　低能自旋旋转器]
 
@@ -383,9 +383,9 @@ $)
 
 与$bold(" B")_parallel$ $bold(" B")$ 在速度方向上的投影以及$bold(" B")_perp = bold(" B") - bold(" B")_parallel$ 垂直于后者。电子的反常磁矩为$a = 1.15965 times 10^(- 3)$。
 
-#fig("12.20", [低能 ($tilde.op$150 keV) 束流线。光电枪下游的第一个维恩滤光片（VW，垂直）将偏振从纵向旋转为垂直。第二个维恩滤波器（HW，水平）在平面内旋转偏振以补偿 CEBAF 传输磁体的进动。螺线管 (SS) 确保额外的偏振旋转要求 \[15\]], "figures/fig_12_19.svg", width: 86%)
+#fig("12.20", [低能 ($tilde.op$150 keV) 束流线。光电枪下游的第一个维恩滤光片（VW，垂直）将偏振从纵向旋转为垂直。第二个维恩滤波器（HW，水平）在平面内旋转偏振以补偿 CEBAF 传输磁体的进动。螺线管 (SS) 确保额外的偏振旋转要求 \[15\]], "figures/fig_12_19.png", width: 86%)
 
-#fig("12.21", [所用参考系和纯$bold(" E")$场（点，红色）或纯$bold(" B")$场（虚线，蓝色）中电子运动的草图。在两者的共轭效应下，$E_Y = v B_Z$，电子轨迹沿X轴（绿色）], "figures/fig_12_20.svg", width: 86%)
+#fig("12.21", [所用参考系和纯$bold(" E")$场（点，红色）或纯$bold(" B")$场（虚线，蓝色）中电子运动的草图。在两者的共轭效应下，$E_Y = v B_Z$，电子轨迹沿X轴（绿色）], "figures/fig_12_20.png", width: 86%)
 
 考虑图12.21中定义的假设，取$bold(" E") upright("parallel") bold(" Y")$和$bold(" B") upright("parallel") bold(" Z")$。电子轨迹为直线的条件是
 
@@ -413,7 +413,7 @@ $)
 
 如图 12.22 所示，其中显示了$90^compose$ 自旋的 Y 旋转，从$bold(" S") upright("parallel") bold(" v")$ 到$bold(" S") upright("perp") bold(" v")$，沿着电子通过维恩滤波器$bold(" E") thin bold(" B")$ 的直线轨迹场。
 
-#fig("12.22", [$bold(" B")^upright("perp")$ 平面（图 12.21 中的 (X,Y) 平面）在直线电子轨迹上的自旋运动，从 s=0 处的纵向到 s 处的横向 $=$ 1.5 m], "figures/fig_12_21.svg", width: 86%)
+#fig("12.22", [$bold(" B")^upright("perp")$ 平面（图 12.21 中的 (X,Y) 平面）在直线电子轨迹上的自旋运动，从 s=0 处的纵向到 s 处的横向 $=$ 1.5 m], "figures/fig_12_21.png", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[12.2.5　同步辐射]
 
@@ -455,13 +455,13 @@ SR 及其在这些束流线型系统中的模拟已在前面的章节中讨论�
 
 首先建立了生产线的线性光学元件，包括水平和垂直非线性透镜的适当位置。然后为后者供电以使一个或两个平面中的横向束流密度均匀化。练习以探索均匀的丝带清扫技术结束。
 
-#fig("12.23", [G4 束流线外壳\[28\]。束流从左下角到右上角。当前模拟序列中的前四个四极透镜（Q21–Q24，表 12.1）位于线路的上游部分，Q21 位于房间左下角的屏蔽旁边], "figures/fig_12_22.svg", width: 69.3%)
+#fig("12.23", [G4 束流线外壳\[28\]。束流从左下角到右上角。当前模拟序列中的前四个四极透镜（Q21–Q24，表 12.1）位于线路的上游部分，Q21 位于房间左下角的屏蔽旁边], "figures/fig_12_22.png", width: 69.3%)
 
 #exer("12.1", [构建扩束器生产线])
 
 解答 12.1。
 
-#fig("12.24", [扩束器/束流均匀化线。沿线光学功能$beta_Y$和$beta_Z$，包括在目标处扫描$beta_Z$，距离为10至700 m。前四个四极透镜（轴上方或下方的框）是 GANIL G4 束流线的一部分。以下八个是扩展器系列延伸的一部分。最右边的两个扫描偶极子（跨轴的盒子）旨在允许均匀束斑扫过目标，位于 $s = 15.9$ m], "figures/fig_12_23.svg", width: 86%)
+#fig("12.24", [扩束器/束流均匀化线。沿线光学功能$beta_Y$和$beta_Z$，包括在目标处扫描$beta_Z$，距离为10至700 m。前四个四极透镜（轴上方或下方的框）是 GANIL G4 束流线的一部分。以下八个是扩展器系列延伸的一部分。最右边的两个扫描偶极子（跨轴的盒子）旨在允许均匀束斑扫过目标，位于 $s = 15.9$ m], "figures/fig_12_23.png", width: 86%)
 
 考虑图 12.24。该生产线的扩束器部分位于 G4 的 Q21-Q24 四极透镜部分之后。光学元件设置为在水平均匀化八极杆 OH 处创建垂直腰部和大$beta_x$，并在垂直均匀化八极杆 OV 处创建水平腰部和大$beta_y$。 OV 下游的四个四极透镜经过调整，可在目标处提供所需的方形图像尺寸，包括 $alpha_x = alpha_y = 0$。
 
@@ -588,7 +588,7 @@ $)
 
 重现图 12.25，使用 REBELOTE\[NRBLT $=$ 19\] 进行迭代，并使用 SCALING 来改变扩展器/均匀化四极透镜设置、BH 和 BV 场以及垂直八极杆场，历经 20 次迭代。
 
-#fig("12.25", [连续矩形扫描的模拟。这里显示了二十个步骤。矩形束流密度垂直方向均匀，水平方向高斯], "figures/fig_12_24.svg", width: 86%)
+#fig("12.25", [连续矩形扫描的模拟。这里显示了二十个步骤。矩形束流密度垂直方向均匀，水平方向高斯], "figures/fig_12_24.png", width: 86%)
 
 (b) 使用问题 12.3(a) 的结果，在目标处产生 2D 均匀 $6 times 6 upright(thin) upright("cm")^2$ 束斑。给出横截面图。
 
@@ -622,7 +622,7 @@ $)
 
 (c) 使用静电双透镜透镜重复 (a) 和 (b)。这需要使用 ELMULT 或 EBMULT。
 
-#fig("12.26", [纳米探针离子束QF-QD（聚焦-散焦）终聚焦二阶消色差透镜的原理方案。该方案包括练习中使用的设计长度和距离：从物体到第一个四极透镜入口 559 厘米，四极透镜之间 4.9 厘米，从第二个四极透镜出口到图像 25 厘米，四极透镜长度 10.2 厘米], "figures/fig_12_25.svg", width: 86%)
+#fig("12.26", [纳米探针离子束QF-QD（聚焦-散焦）终聚焦二阶消色差透镜的原理方案。该方案包括练习中使用的设计长度和距离：从物体到第一个四极透镜入口 559 厘米，四极透镜之间 4.9 厘米，从第二个四极透镜出口到图像 25 厘米，四极透镜长度 10.2 厘米], "figures/fig_12_25.png", width: 86%)
 
 #exer("12.6", [$arrow(E) thin arrow(B)$镜头，硬边型号])
 
@@ -892,7 +892,7 @@ $)
 upright("Strength K") thin [ upright("m")^(- 2) ] = frac(B_(upright("pole")) [ upright("kG") ] / upright("R")_0 upright("[cm]"), upright("B") rho upright("[kG cm]"))
 $)
 
-#tabimg("12.5", [仿真输入数据文件：扩展器/均匀化束流线G4\_beamLine.inc。均匀化八极子和 BEND 在此阶段关闭。该输入数据文件定义了两个段（使用 LABEL1）：一方面是 S\_G4 到 OH\_dwn，另一方面是 S\_G4 到 Target，以便在后续练习中的 INCLUDE 中使用。请注意，此文件可在 ZGOUBI SourceForge 存储库中找到：https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/expander/MATRIX\_O3/], "figures/tab_12_5.svg", width: 90%)
+#tabimg("12.5", [仿真输入数据文件：扩展器/均匀化束流线G4\_beamLine.inc。均匀化八极子和 BEND 在此阶段关闭。该输入数据文件定义了两个段（使用 LABEL1）：一方面是 S\_G4 到 OH\_dwn，另一方面是 S\_G4 到 Target，以便在后续练习中的 INCLUDE 中使用。请注意，此文件可在 ZGOUBI SourceForge 存储库中找到：https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/expander/MATRIX\_O3/], "figures/tab_12_5.png", width: 90%)
 
 (c) 运输系数。
 
@@ -904,13 +904,13 @@ $)
 
 表 12.5 的模拟输入数据文件用于沿线进行光线追迹并绘制粒子坐标。唯一需要的更改是将 OBJET 替换为以下 MCOBJET：
 
-#codefig("figures/fig_12_26.svg", width: 90%)
+#codefig("figures/fig_12_26.png", width: 90%)
 
 为了在射线追踪期间将粒子坐标记录到 ZGOUBI.plt 中，使用全局命令 OPTIONS\[IOPT $=$ 1, NBOP=1, .plt IL$=$ 2\] 将所有镜头中的 IL 设置为 2。正是出于这个原因，使用 DRIFT\[split, IL $=$ 2\] 在一些漂移中添加了 split 命令。图 12.27 给出了在水平面和垂直面中穿过该线的 80 条轨迹图。
 
-#tabimg("12.6", [表 12.5 的模拟文件结果。这些是 ZGOUBI.res 输出文件的摘录，因简短而被截断], "figures/tab_12_6.svg", width: 90%)
+#tabimg("12.6", [表 12.5 的模拟文件结果。这些是 ZGOUBI.res 输出文件的摘录，因简短而被截断], "figures/tab_12_6.png", width: 90%)
 
-#fig("12.27", [通过扩展器束流线的轨迹。左：水平面；右：垂直平面。注意不同的垂直比例。水平均匀化八极杆（OH）位于水平偏移大、垂直偏移小的位置，垂直八极杆（OV）则相反。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6, 2\] 选择 Y 与距离（或 2/\[6, 4\] 选择 Z）； 7 绘制。选项 3/10/10 会将轨迹绘制为连续线，而当前默认的 3/10/9 绘制点，不连接逐步数据], "figures/fig_12_27.svg", width: 86%)
+#fig("12.27", [通过扩展器束流线的轨迹。左：水平面；右：垂直平面。注意不同的垂直比例。水平均匀化八极杆（OH）位于水平偏移大、垂直偏移小的位置，垂直八极杆（OV）则相反。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6, 2\] 选择 Y 与距离（或 2/\[6, 4\] 选择 Z）； 7 绘制。选项 3/10/10 会将轨迹绘制为连续线，而当前默认的 3/10/9 绘制点，不连接逐步数据], "figures/fig_12_27.png", width: 86%)
 
 (b) 光学功能。
 
@@ -936,21 +936,21 @@ ZGOUBI 工具箱中的 gnuplot 脚本文件 gnuplot\_OPTICS.gnu \[31\]，可用�
 
 通过 SYSTEM 命令执行表 12.7 模拟文件所产生的图形如图 12.28 所示。
 
-#tabimg("12.7", [模拟输入数据文件：使用 OPTICS 计算沿扩展器/均匀化束流线的光学函数。该输入数据文件包括表 12.5 的 G4\_beamLine.inc 文件中的段 SYSTEM 下的第一个 gnuplot 脚本绘制了从 ZGOUBI.OPTICS.out 读取的光学函数（图 12.28）；第二个gnuplot脚本（在ZGOUBI工具箱中找到）利用betaFromPlt来传输光学函数，并绘制后者（图12.29）], "figures/tab_12_7.svg", width: 90%)
+#tabimg("12.7", [模拟输入数据文件：使用 OPTICS 计算沿扩展器/均匀化束流线的光学函数。该输入数据文件包括表 12.5 的 G4\_beamLine.inc 文件中的段 SYSTEM 下的第一个 gnuplot 脚本绘制了从 ZGOUBI.OPTICS.out 读取的光学函数（图 12.28）；第二个gnuplot脚本（在ZGOUBI工具箱中找到）利用betaFromPlt来传输光学函数，并绘制后者（图12.29）], "figures/tab_12_7.png", width: 90%)
 
-#fig("12.28", [左：沿扩展线的光学函数，目标处$beta_Z = 10$ m 的情况。右：一阶映射行列式与 1 仅有微弱差异 - 请注意，对 1 的差异的贡献是插值方法的有限精度 \[30，参见 1\]。 MATRIX\] 根据 13 个粒子样本的坐标计算传输系数], "figures/fig_12_28.svg", width: 86%)
+#fig("12.28", [左：沿扩展线的光学函数，目标处$beta_Z = 10$ m 的情况。右：一阶映射行列式与 1 仅有微弱差异 - 请注意，对 1 的差异的贡献是插值方法的有限精度 \[30，参见 1\]。 MATRIX\] 根据 13 个粒子样本的坐标计算传输系数], "figures/fig_12_28.png", width: 86%)
 
 \- 第二种方法
 
 输入模拟文件与第一种方法相同，表12.7。设置 OPTIONS\[.plt, IL $=$ 2\]，取消注释（如果有注释）拆分命令 DRIFT\[split, IL $=$ 2\] 在存在的各种漂移中，这将导致逐步数据记录在 ZGOUBI.plt 中。这允许使用 ZGOUBI 工具箱 \[32\] 中的后处理工具 betaFromPlt，从 ZGOUBI.plt 中读取的逐步数据计算光学函数。 SYSTEM 下的第二个 gnuplot 脚本（表 12.7）也在 ZGOUBI 工具箱 \[32\] 中找到，它执行两个任务，首先是对 betaFromPlt 的系统调用，然后绘制结果 betaFromPlt.out 的内容。结果图如图 12.29 所示。
 
-#fig("12.29", [沿扩展线的光学功能。在 ZGOUBI.plt 中读取跨光学元件的逐步粒子坐标，它们允许计算从原点 $s_0$ 到 s 的传输矩阵 $[ T_(i j) ] ( s arrow.l s_0 )$，从而允许传输束流矩阵 $sigma ( s ) = [ T_(i j) ] ( s arrow.l s_0 ) sigma ( s_0 ) std.math.accent([ T_(i j) ], ̃) ( s arrow.l s_0 )$], "figures/fig_12_29.svg", width: 86%)
+#fig("12.29", [沿扩展线的光学功能。在 ZGOUBI.plt 中读取跨光学元件的逐步粒子坐标，它们允许计算从原点 $s_0$ 到 s 的传输矩阵 $[ T_(i j) ] ( s arrow.l s_0 )$，从而允许传输束流矩阵 $sigma ( s ) = [ T_(i j) ] ( s arrow.l s_0 ) sigma ( s_0 ) std.math.accent([ T_(i j) ], ̃) ( s arrow.l s_0 )$], "figures/fig_12_29.png", width: 86%)
 
 目标处的束流矩阵
 
 这是 OPTICS\[all\] 的结果：沿着束流线在所有光学元件处释放束流矩阵。目标处的波束矩阵位于 ZGOUBI.res 执行列表的底部：
 
-#codefig("figures/fig_12_30.svg", width: 90%)
+#codefig("figures/fig_12_30.png", width: 90%)
 
 垂直贝塔函数在目标处取值$beta_Z = 9.997$ m，这决定了存在垂直八极杆（式（12.2））时矩形的垂直尺寸。可以观察到$alpha_Y = alpha_Z = 0$，线性设置（八极杆关闭）的束流椭圆是直立的。
 
@@ -964,7 +964,7 @@ $beta_Z = 100 thin 300 thin 500$ 的光学功能和目标处 700 m
 alpha_Y = alpha_Z = 0 wide beta_Y = 3 thin upright("m in all cases; ") beta_Z = 100 thin 300 thin 500 upright(" and ") 700 thin upright("m")
 $)
 
-#fig("12.30", [沿扩展器线的光学函数，对于$beta_Z = 100 thin 300 thin 500$ 和目标处 700 m，使用 ZGOUBI.plt 逐步射线追踪数据来计算束流矩阵传输 $sigma ( s ) = T ( s arrow.l s_0 ) sigma ( s_0 ) tilde(T) ( s arrow.l s_0 )$], "figures/fig_12_31.svg", width: 86%)
+#fig("12.30", [沿扩展器线的光学函数，对于$beta_Z = 100 thin 300 thin 500$ 和目标处 700 m，使用 ZGOUBI.plt 逐步射线追踪数据来计算束流矩阵传输 $sigma ( s ) = T ( s arrow.l s_0 ) sigma ( s_0 ) tilde(T) ( s arrow.l s_0 )$], "figures/fig_12_31.png", width: 86%)
 
 #exer("12.3", [横向均匀化；束流扫描])
 
@@ -1001,29 +1001,29 @@ $)
 
 表 12.9 中给出了该扫描模拟的输入数据文件。扫描结果图如图 12.25 所示。
 
-#tabimg("12.9", [模拟输入数据文件：在目标上扫描的矩形光斑（图12.25）。引入 SCALING 是为了允许根据五个不同时间的磁场值对从第 1 遍到第 20 遍的磁体中的磁场进行插值。通过次数指定为 REBELOTE\[NRBLT $=$ 19\]。包含的段 \[S\_G4:OH\_dwn\] 是从 G4\_beamLine.inc 文件（表 12.5）中获取的。从 QV 开始的所有四极透镜中的场以及 MULTIPOL\[LABEL1 $=$ OV\] 中的 B3（八极）分量均设置为 1，并使用 SCALING 标度到适当的值：这允许在 19 遍中的每一遍中改变这些值，以获得适当的图像尺寸和均匀的垂直密度。请注意，此文件以及 练习 12.4 中动画的 gnuplot 脚本可在 ZGOUBI SourceForge 存储库中找到，网址为 https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/expander/rectangleSweep/], "figures/tab_12_9.svg", width: 90%)
+#tabimg("12.9", [模拟输入数据文件：在目标上扫描的矩形光斑（图12.25）。引入 SCALING 是为了允许根据五个不同时间的磁场值对从第 1 遍到第 20 遍的磁体中的磁场进行插值。通过次数指定为 REBELOTE\[NRBLT $=$ 19\]。包含的段 \[S\_G4:OH\_dwn\] 是从 G4\_beamLine.inc 文件（表 12.5）中获取的。从 QV 开始的所有四极透镜中的场以及 MULTIPOL\[LABEL1 $=$ OV\] 中的 B3（八极）分量均设置为 1，并使用 SCALING 标度到适当的值：这允许在 19 遍中的每一遍中改变这些值，以获得适当的图像尺寸和均匀的垂直密度。请注意，此文件以及 练习 12.4 中动画的 gnuplot 脚本可在 ZGOUBI SourceForge 存储库中找到，网址为 https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/expander/rectangleSweep/], "figures/tab_12_9.png", width: 90%)
 
 (b) 二维均匀展开。
 
 必须重新计算 QV 和 QPL3 到 QPL0 透镜的正确设置，以获得$6 times 6 upright(thin) upright("cm")^2$ 方形束流横截面。特别是水平面和垂直面都必须满足式（12.4）。八极强度源自式（12.7）。这样获得的场值可以在模拟数据文件的 SCALING 下找到（表 12.10）。
 
-#tabimg("12.10", [仿真输入数据文件：目标处的均匀二维束流横截面（图 12.31）。标度用于设置各种磁铁的适当磁场值。包含的段 \[S\_G4:OH\_dwn\] 被抓取用于 G4\_beamLine.inc 文件（表 12.5）。 HISTO\[PRINT\] 命令将粒子密度直方图记录到 ZGOUBI.HISTO.out], "figures/tab_12_10.svg", width: 90%)
+#tabimg("12.10", [仿真输入数据文件：目标处的均匀二维束流横截面（图 12.31）。标度用于设置各种磁铁的适当磁场值。包含的段 \[S\_G4:OH\_dwn\] 被抓取用于 G4\_beamLine.inc 文件（表 12.5）。 HISTO\[PRINT\] 命令将粒子密度直方图记录到 ZGOUBI.HISTO.out], "figures/tab_12_10.png", width: 90%)
 
-#fig("12.31", [目标处的二维均匀束流横截面和投影直方图], "figures/fig_12_32.svg", width: 86%)
+#fig("12.31", [目标处的二维均匀束流横截面和投影直方图], "figures/fig_12_32.png", width: 86%)
 
 (c) 沿线的直方图
 
 使用 HISTO\[PRINT\] 获得沿线的横向束流密度图，这会将粒子密度直方图的日志记录到 ZGOUBI.HISTO.out。三个 HISTO 已插入到仿真数据文件中（表 12.10），使用 gnuplot 绘制它们的结果，作为仿真文件输入的一部分（SYSTEM 关键字），图 12.32。这些直方图也记录在 ZGOUBI.res 执行列表中，表 12.11。
 
-#fig("12.32", [QPL1入口(1)、QPL0入口(2)和出口(3)的水平束流密度直方图], "figures/fig_12_33.svg", width: 86%)
+#fig("12.32", [QPL1入口(1)、QPL0入口(2)和出口(3)的水平束流密度直方图], "figures/fig_12_33.png", width: 86%)
 
-#tabimg("12.11", [HISTO 关键字的结果，在 ZGOUBI.res 执行列表中。 QPL0出口处的直方图，这里], "figures/tab_12_11.svg", width: 90%)
+#tabimg("12.11", [HISTO 关键字的结果，在 ZGOUBI.res 执行列表中。 QPL0出口处的直方图，这里], "figures/tab_12_11.png", width: 90%)
 
 #exer("12.4", [动画：均匀束流横向扫描])
 
 图 12.25 中的冻结矩形扫描动画是通过绘制运行表 12.9 的扫描模拟生成的 ZGOUBI.fai 文件的内容获得的。一个可能的 gnuplot 脚本是：
 
-#codefig("figures/fig_12_34.svg", width: 90%)
+#codefig("figures/fig_12_34.png", width: 90%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[12.4.2　纳米探针 $bold("E") thin bold("B")$ 终聚焦双透镜消色差系统]
 
@@ -1033,23 +1033,23 @@ $)
 
 仿真输入数据文件如表 12.12 所示，遵循图 12.26 所示的方案。请注意在 OBJET 中使用 KOBJ $=$ 6，它创建了 61 条光线，因此允许通过 MATRIX 将传输系数计算为坐标中的二阶（使用 KOBJ $=$ 6.1 将创建 102 条光线并允许额外计算三阶传输系数）。
 
-#tabimg("12.12", [模拟输入数据文件：最终双透镜消色差透镜。 FIT 程序用于调整两个四极透镜中的场值，以确保 25 cm 的图像距离。一旦 FIT 完成，执行指针将按顺序继续执行，到达 MATRIX、DRIFT 以及随后可能出现的任何内容。请注意，此文件可在 ZGOUBI SourceForge 存储库中找到：https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/nanoProbeAchromat/animation/], "figures/tab_12_12.svg", width: 90%)
+#tabimg("12.12", [模拟输入数据文件：最终双透镜消色差透镜。 FIT 程序用于调整两个四极透镜中的场值，以确保 25 cm 的图像距离。一旦 FIT 完成，执行指针将按顺序继续执行，到达 MATRIX、DRIFT 以及随后可能出现的任何内容。请注意，此文件可在 ZGOUBI SourceForge 存储库中找到：https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/nanoProbeAchromat/animation/], "figures/tab_12_12.png", width: 90%)
 
 从 ZGOUBI.res 执行列表中，得到的一阶传输矩阵 $[ R_(i j) ]$ 如下：
 
-#codefig("figures/fig_12_35.svg", width: 90%)
+#codefig("figures/fig_12_35.png", width: 90%)
 
 可以验证$R_12 approx 0$和$R_34 approx 0$，位于四极双透镜峰下游25 cm处的图像的条件。这两个约束是通过 FIT 程序（表 12.12）通过改变四极子中的磁场来实现的。
 
 二阶横向几何系数似乎全部为空。非耦合色品系数$T_(1 - 2 thin 1 - 2 thin 6)$、$T_(3 - 4 thin 3 - 4 thin 6)$和$T_(1 - 4 thin 6 thin 6)$非零，即在ZGOUBI.res中：
 
-#codefig("figures/fig_12_36.svg", width: 90%)
+#codefig("figures/fig_12_36.png", width: 90%)
 
 图 12.33 显示了 61 条近轴光线的投影坐标，用于计算整个光学系统的二阶传输系数。表 12.13 中给出了用于此目的的 gnuplot 脚本。
 
-#fig("12.33", [用于计算二阶传输系数的 61 条近轴光线穿过光学系统从物体到像平面下游 20 厘米的投影坐标 Y(X) 和 Z(X)（X 是沿光轴的距离）。垂直条具体化了四极子和（最右边的条）近轴图像平面的位置], "figures/fig_12_37.svg", width: 86%)
+#fig("12.33", [用于计算二阶传输系数的 61 条近轴光线穿过光学系统从物体到像平面下游 20 厘米的投影坐标 Y(X) 和 Z(X)（X 是沿光轴的距离）。垂直条具体化了四极子和（最右边的条）近轴图像平面的位置], "figures/fig_12_37.png", width: 86%)
 
-#tabimg("12.13", [获取图12.33的gnuplot脚本：沿光学系统的近轴光线的投影坐标], "figures/tab_12_13.svg", width: 76.3%)
+#tabimg("12.13", [获取图12.33的gnuplot脚本：沿光学系统的近轴光线的投影坐标], "figures/tab_12_13.png", width: 76.3%)
 
 (b) 光学成像。腰部的位置。
 
@@ -1059,17 +1059,17 @@ $)
 
 IMAGE 和 IMAGEZ 关键字允许确认图像的位置，该位置似乎位于轴上 (Y $=$ Z $=$ 0)，并且分别对于水平和垂直图像，$Delta X = - 47 thin mu$m 和$Delta X = - 13 thin mu$m 位于设计位置上游，与距第二个四极透镜的预期 25 厘米距离相比存在微小差异。有关水平和垂直图像定位的其他信息可以分别在 ZGOUBI.res 执行列表中的 IMAGE 和 IMAGEZ 下找到，例如：
 
-#codefig("figures/fig_12_38.svg", width: 90%)
+#codefig("figures/fig_12_38.png", width: 90%)
 
-#tabimg("12.14", [模拟输入数据文件：规则磁性四极双峰的情况，从物体到图像的射线追踪，$5 times 10^3$ H+ 离子。图像处的坐标记录在 ZGOUBI.fai 中。表 12.12 中给出了包含的文件 Q12\_hardEdge.inc], "figures/tab_12_14.svg", width: 90%)
+#tabimg("12.14", [模拟输入数据文件：规则磁性四极双峰的情况，从物体到图像的射线追踪，$5 times 10^3$ H+ 离子。图像处的坐标记录在 ZGOUBI.fai 中。表 12.12 中给出了包含的文件 Q12\_hardEdge.inc], "figures/tab_12_14.png", width: 90%)
 
 图 12.35 显示了像平面上的水平和垂直相空间。由于束流动量分布，它们具有较宽的 Y 范围。
 
-#tabimg("12.15", [用于获取图 12.34 的 gnuplot 脚本：初始水平和垂直高斯分布，以及均匀动量分布。数据从 ZGOUBI.HISTO.out 读取，由 HISTO 命令生成（表 12.14）], "figures/tab_12_15.svg", width: 90%)
+#tabimg("12.15", [用于获取图 12.34 的 gnuplot 脚本：初始水平和垂直高斯分布，以及均匀动量分布。数据从 ZGOUBI.HISTO.out 读取，由 HISTO 命令生成（表 12.14）], "figures/tab_12_15.png", width: 90%)
 
-#fig("12.34", [从上到下：初始水平角和垂直角的高斯分布；根据表 12.14 中 MCOBJET\[KOBJ $=$ 1\] 定义的均匀动量分布], "figures/fig_12_39.svg", width: 60.3%)
+#fig("12.34", [从上到下：初始水平角和垂直角的高斯分布；根据表 12.14 中 MCOBJET\[KOBJ $=$ 1\] 定义的均匀动量分布], "figures/fig_12_39.png", width: 60.3%)
 
-#fig("12.35", [像平面上的水平（左）和垂直（右）相空间。 V形大范围肖像：常规磁性四极双透镜透镜的情况。 S形人像：$bold(" E") thin bold(" B")$双透镜透镜的情况，二阶色差已被取消，仅保留四极子典型的三阶几何像差。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2,3\]选择$Y thin Y'$坐标，2\[4/5\]选择$Z thin Z'$坐标； 7 绘制], "figures/fig_12_40.svg", width: 86%)
+#fig("12.35", [像平面上的水平（左）和垂直（右）相空间。 V形大范围肖像：常规磁性四极双透镜透镜的情况。 S形人像：$bold(" E") thin bold(" B")$双透镜透镜的情况，二阶色差已被取消，仅保留四极子典型的三阶几何像差。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2,3\]选择$Y thin Y'$坐标，2\[4/5\]选择$Z thin Z'$坐标； 7 绘制], "figures/fig_12_40.png", width: 86%)
 
 (c) 使用静电双透镜透镜。
 
@@ -1103,15 +1103,15 @@ $)
 
 从 ZGOUBI.res 执行列表中，得到的一阶传输矩阵 $[ R_(i j) ]$ 如下：
 
-#codefig("figures/fig_12_41.svg", width: 90%)
+#codefig("figures/fig_12_41.png", width: 90%)
 
 可以验证$R_12 = 0$和$R_34 = 0$，位于四极双透镜峰下游25cm处的图像的条件。
 
 ZGOUBI.res 执行列表中的二阶矩阵显示所有色品系数现在为零，
 
-#codefig("figures/fig_12_42.svg", width: 90%)
+#codefig("figures/fig_12_42.png", width: 90%)
 
-#tabimg("12.16", [仿真输入数据文件：最终的$bold(" E") thin bold(" B")$ 双透镜消色差透镜，在硬边四极场模型中。 FIT 程序调整两个四极透镜中的 E 和 B 场值，以确保精确的 25 cm 图像距离和零二阶色品系数], "figures/tab_12_16.svg", width: 90%)
+#tabimg("12.16", [仿真输入数据文件：最终的$bold(" E") thin bold(" B")$ 双透镜消色差透镜，在硬边四极场模型中。 FIT 程序调整两个四极透镜中的 E 和 B 场值，以确保精确的 25 cm 图像距离和零二阶色品系数], "figures/tab_12_16.png", width: 90%)
 
 (b) 点扩散函数。
 
@@ -1119,11 +1119,11 @@ ZGOUBI.res 执行列表中的二阶矩阵显示所有色品系数现在为零，
 
 输入数据文件与 练习 12.5 类似，但具有更新的 $phi.alt$ 和 $B$ 组件（表 12.17）。
 
-#tabimg("12.17", [模拟输入数据文件：消色差四极双透镜透镜的情况，从物体到图像的射线追踪，$5 times 10^3$ H+ 离子。图像处的坐标记录在 ZGOUBI.fai 中。 Q1 和 Q2 四极透镜中电势和 B 场设置的详细信息在表底部给出], "figures/tab_12_17.svg", width: 87.0%)
+#tabimg("12.17", [模拟输入数据文件：消色差四极双透镜透镜的情况，从物体到图像的射线追踪，$5 times 10^3$ H+ 离子。图像处的坐标记录在 ZGOUBI.fai 中。 Q1 和 Q2 四极透镜中电势和 B 场设置的详细信息在表底部给出], "figures/tab_12_17.png", width: 87.0%)
 
 图 12.35 显示了像平面处的水平和垂直相空间，它们已与磁性四极双峰情况产生的相空间叠加以进行比较。由于组合 $bold(" E") thin bold(" B")$ 场消除了二阶色差，前者的 Y 范围要窄得多。 IMAGE 和 IMAGEZ 关键字详细说明了较小的图像尺寸，分别是水平和垂直：
 
-#codefig("figures/fig_12_43.svg", width: 90%)
+#codefig("figures/fig_12_43.png", width: 90%)
 
 #exer("12.7", [$arrow(E) thin arrow(B)$ 镜头，带边缘场])
 
@@ -1135,31 +1135,31 @@ ZGOUBI.res 执行列表中的二阶矩阵显示所有色品系数现在为零，
 
 对应的输入文件如表12.18所示。这里再次一次性执行完整的 FIT（近轴像平面的定位，同时消除二阶色差），从早期匹配的硬边缘模型中获取起始场值。
 
-#tabimg("12.18", [模拟输入数据文件：最终双透镜消色差透镜，考虑 E 和 B 边缘场（$X_E = X_S = 9 thin upright("cm") thin lambda_E = lambda_S = 5$ cm，$E_2 = E_3 = 1$，对于 E 和 B 场，均为四极）。 FIT 过程调整四极透镜中的场值，同时确保 25 厘米图像距离和消除色差的约束 - 一旦 FIT 完成，就进行矩阵计算，以允许检查二阶色品系数，预期为空], "figures/tab_12_18.svg", width: 64.7%)
+#tabimg("12.18", [模拟输入数据文件：最终双透镜消色差透镜，考虑 E 和 B 边缘场（$X_E = X_S = 9 thin upright("cm") thin lambda_E = lambda_S = 5$ cm，$E_2 = E_3 = 1$，对于 E 和 B 场，均为四极）。 FIT 过程调整四极透镜中的场值，同时确保 25 厘米图像距离和消除色差的约束 - 一旦 FIT 完成，就进行矩阵计算，以允许检查二阶色品系数，预期为空], "figures/tab_12_18.png", width: 64.7%)
 
 图像中生成的一阶传输矩阵$[ R_(i j) ]$，可在 ZGOUBI.res 执行列表中的 MATRIX 下找到，如下所示：
 
-#codefig("figures/fig_12_44.svg", width: 90%)
+#codefig("figures/fig_12_44.png", width: 90%)
 
 可以验证$R_12 = 0$ 和$R_34 = 0$，位于四极双峰下游25 cm 处的图像的条件。
 
 ZGOUBI.res 执行列表中的二阶矩阵显示所有色品系数均为零：
 
-#codefig("figures/fig_12_45.svg", width: 90%)
+#codefig("figures/fig_12_45.png", width: 90%)
 
-#fig("12.36", [场分量，使用 EBMULT 进行模拟，包括边缘场], "figures/fig_12_46.svg", width: 53.2%)
+#fig("12.36", [场分量，使用 EBMULT 进行模拟，包括边缘场], "figures/fig_12_46.png", width: 53.2%)
 
 (b) EBMULT 的场和衍生品
 
 $bold(" E")_Z ( s )$ 和$bold(" B")_Z ( s )$ 场分量分别沿$( Y = 0 thin Z = 1 thin upright("cm") )$ 和$( Y = 1 thin upright("cm") thin Z = 0 )$ 线穿过双透镜峰，如图12.36 所示。出于这些图表的目的，使用 EBMULT\[IL = 2\] 将场记录在 ZGOUBI.plt 中。 （表 12.18）。为此跟踪两个粒子轨迹，使用 OPTIONS\[CONSTY ON\] 关键字强制直线：
 
-#codefig("figures/fig_12_47.svg", width: 90%)
+#codefig("figures/fig_12_47.png", width: 90%)
 
 请注意，强制直线轨迹通过光学元件的另一种方法是赋予粒子高刚性，例如 OBJET 下的$D approx 10^10$。
 
 使用选项 EBMULT\[IL = 7\]，在运动的逐步积分过程中，跨磁性四极透镜双峰的场导数 $d^(i + j + k) bold(" E") / d X^i d Y^j d Z^k$ 和 $frac(d^(i + j + k) bold(B), d X^i d Y^j d Z^k)$ 会记录在 ZGOUBI.impdev.out 中。其中一些导数如图 12.37 所示，是使用表 12.19 中给出的 gnuplot 脚本生成的。
 
-#fig("12.37", [场导数，使用 EBMULT 进行模拟，并包括边缘场。两个导数$partial B_Y / partial Z$和$partial B_Z / partial Y$在ZGOUBI中独立计算，它们确实叠加了，正如预期的那样；对于$partial E_Z / partial X$和$partial E_X / partial Z$，以及三个衍生物$partial^2 B_Z / partial X^2$、$partial^2 B_X / partial X d Z$和$partial^2 B_X / partial Z partial X$，也有相同的观察结果。标记之间的间隔是一个积分步骤], "figures/fig_12_48.svg", width: 53.3%)
+#fig("12.37", [场导数，使用 EBMULT 进行模拟，并包括边缘场。两个导数$partial B_Y / partial Z$和$partial B_Z / partial Y$在ZGOUBI中独立计算，它们确实叠加了，正如预期的那样；对于$partial E_Z / partial X$和$partial E_X / partial Z$，以及三个衍生物$partial^2 B_Z / partial X^2$、$partial^2 B_X / partial X d Z$和$partial^2 B_X / partial Z partial X$，也有相同的观察结果。标记之间的间隔是一个积分步骤], "figures/fig_12_48.png", width: 53.3%)
 
 #exer("12.8", [动画：点扩散函数的动态挤压])
 
@@ -1175,9 +1175,9 @@ $bold(" E")_Z ( s )$ 和$bold(" B")_Z ( s )$ 场分量分别沿$( Y = 0 thin Z =
 
 表 12.21 给出了模拟沿线横梁密度的输入数据文件。这是图 12.9 的母介子束情况，初始随机均匀$p_pi i n [ 100 thin 500 ]$ MeV/c。数据列表包括一系列无场漂移，旨在生成π介子动量密度的$s$依赖性。
 
-#tabimg("12.19", [生成图 12.37 的 gnuplot 脚本，$bold(" E") thin bold(" B")$ 四极双峰的场导数], "figures/tab_12_19.svg", width: 90%)
+#tabimg("12.19", [生成图 12.37 的 gnuplot 脚本，$bold(" E") thin bold(" B")$ 四极双峰的场导数], "figures/tab_12_19.png", width: 90%)
 
-#tabimg("12.20", [模拟输入数据文件：消色差四极双透镜透镜的情况，从物体到图像的射线追踪，$5 times 10^3$ H+ 离子。图像处的坐标记录在 ZGOUBI.fai 中。表底部给出了这些$bold(" E") thin bold(" B")$ Q1 和 Q2 四极透镜中电势和 B 场设置的详细信息。请注意，此文件及其扩展的 INCLUDE 以及动画的 gnuplot 脚本可在 ZGOUBI SourceForge 存储库中找到：https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/nanoProbeAchromat/animation/], "figures/tab_12_20.svg", width: 90%)
+#tabimg("12.20", [模拟输入数据文件：消色差四极双透镜透镜的情况，从物体到图像的射线追踪，$5 times 10^3$ H+ 离子。图像处的坐标记录在 ZGOUBI.fai 中。表底部给出了这些$bold(" E") thin bold(" B")$ Q1 和 Q2 四极透镜中电势和 B 场设置的详细信息。请注意，此文件及其扩展的 INCLUDE 以及动画的 gnuplot 脚本可在 ZGOUBI SourceForge 存储库中找到：https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/nanoProbeAchromat/animation/], "figures/tab_12_20.png", width: 90%)
 
 连续距离$s$ 处的非衰变π介子计数是从 HISTO\[PRINT\] 生成的 ZGOUBI.HISTO.out 文件中获得的，如图 12.39 所示。后者是使用表 12.22 中给出的 gnuplot 脚本生成的。 bin $[ p_pi thin p_pi + delta p_pi [$ 中的理论π介子计数写入 (式（12.17）
 
@@ -1195,9 +1195,9 @@ $)
 
 （与式（12.17）中的$tilde(g)_(p_pi) ( p ) |_s d p$。
 
-#fig("12.38", [点物体图像的一系列四个连续视图，从 E $=$ 0 的最大尺寸压缩到最小尺寸的图像，无色差且具有优化的 E 和 B 值。这些快照取自动画的 30 系列（表 12.20）], "figures/fig_12_49.svg", width: 86%)
+#fig("12.38", [点物体图像的一系列四个连续视图，从 E $=$ 0 的最大尺寸压缩到最小尺寸的图像，无色差且具有优化的 E 和 B 值。这些快照取自动画的 30 系列（表 12.20）], "figures/fig_12_49.png", width: 86%)
 
-#tabimg("12.21", [用于计算$tilde(g)_(p_pi) ( p_pi )|_s$密度的模拟输入数据文件（式（12.18）。轨道$10^4$超过40米的π介子。初始π介子动量分布是随机的，在$[ 100 thin 500 ]$ MeV/c中均匀分布], "figures/tab_12_21.svg", width: 90%)
+#tabimg("12.21", [用于计算$tilde(g)_(p_pi) ( p_pi )|_s$密度的模拟输入数据文件（式（12.18）。轨道$10^4$超过40米的π介子。初始π介子动量分布是随机的，在$[ 100 thin 500 ]$ MeV/c中均匀分布], "figures/tab_12_21.png", width: 90%)
 
 (b) 介子束动量
 
@@ -1217,23 +1217,23 @@ $)
 
 不同距离处的μ介子计数$s$是从HISTO\[PRINT\]生成的ZGOUBI.HISTO.out文件中获得的。结果如图 12.42 所示，是使用表 12.26 的 gnuplot 脚本生成的，与图 12.12 一致。
 
-#fig("12.39", [沿衰变通道连续 $s$ 的 π 介子 动量密度，来自叠加在理论曲线上的蒙特卡洛模拟（标记），式（12.32）（实线）。 $d p_pi = p_pi - p_(upright("ref"))$、$p_(upright("ref")) = 250$MeV/c], "figures/fig_12_50.svg", width: 86%)
+#fig("12.39", [沿衰变通道连续 $s$ 的 π 介子 动量密度，来自叠加在理论曲线上的蒙特卡洛模拟（标记），式（12.32）（实线）。 $d p_pi = p_pi - p_(upright("ref"))$、$p_(upright("ref")) = 250$MeV/c], "figures/fig_12_50.png", width: 86%)
 
-#tabimg("12.22", [$tilde(g)_(p_pi) ( p_pi )|_s$ pion 密度图的 gnuplot 脚本，从 ZGOUBI.HISTO.out 文件读取数据], "figures/tab_12_22.svg", width: 90%)
+#tabimg("12.22", [$tilde(g)_(p_pi) ( p_pi )|_s$ pion 密度图的 gnuplot 脚本，从 ZGOUBI.HISTO.out 文件读取数据], "figures/tab_12_22.png", width: 90%)
 
-#tabimg("12.23", [模拟输入数据文件：用于$macron(p)_pi ( s )$ 计算。跟踪 $10^3$ π介子随长度漂移的增加而变化。初始π介子动量分布是随机的，在 $[ 100 thin 500 ]$ MeV/c 中是均匀的], "figures/tab_12_23.svg", width: 90%)
+#tabimg("12.23", [模拟输入数据文件：用于$macron(p)_pi ( s )$ 计算。跟踪 $10^3$ π介子随长度漂移的增加而变化。初始π介子动量分布是随机的，在 $[ 100 thin 500 ]$ MeV/c 中是均匀的], "figures/tab_12_23.png", width: 90%)
 
-#fig("12.40", [蒙特卡罗模拟（标记）超过 60 m 飞行距离的π介子和介子束的平均动量。为了比较，叠加：来自式（12.18）的实线], "figures/fig_12_51.svg", width: 86%)
+#fig("12.40", [蒙特卡罗模拟（标记）超过 60 m 飞行距离的π介子和介子束的平均动量。为了比较，叠加：来自式（12.18）的实线], "figures/fig_12_51.png", width: 86%)
 
-#tabimg("12.24", [模拟输入数据文件：用于$g_(p_mu | p_pi) ( p_mu )$ 计算。在初始动量 $p_pi = 100 thin 250$ 和 $500$ MeV/c 的三种不同情况下，在一段距离 $s gt.double s_pi$ 上跟踪动量扩散为零的 $10^4$ 介子], "figures/tab_12_24.svg", width: 90%)
+#tabimg("12.24", [模拟输入数据文件：用于$g_(p_mu | p_pi) ( p_mu )$ 计算。在初始动量 $p_pi = 100 thin 250$ 和 $500$ MeV/c 的三种不同情况下，在一段距离 $s gt.double s_pi$ 上跟踪动量扩散为零的 $10^4$ 介子], "figures/tab_12_24.png", width: 90%)
 
-#tabimg("12.25", [用于绘制 μ 子密度图的 Gnuplot 脚本，$g_(p_mu | p_pi) ( p_mu )$，母束动量为 100、250 或 500 MeV/c 的情况，从 ZGOUBI.HISTO.out 文件读取数据], "figures/tab_12_25.svg", width: 90%)
+#tabimg("12.25", [用于绘制 μ 子密度图的 Gnuplot 脚本，$g_(p_mu | p_pi) ( p_mu )$，母束动量为 100、250 或 500 MeV/c 的情况，从 ZGOUBI.HISTO.out 文件读取数据], "figures/tab_12_25.png", width: 90%)
 
-#fig("12.41", [Mu 子动量密度 $g_(p_mu | p_pi) ( p_mu )$，对于 $p_pi = 100 thin 300$ 和 500 MeV/c，来自蒙特卡罗模拟], "figures/fig_12_52.svg", width: 86%)
+#fig("12.41", [Mu 子动量密度 $g_(p_mu | p_pi) ( p_mu )$，对于 $p_pi = 100 thin 300$ 和 500 MeV/c，来自蒙特卡罗模拟], "figures/fig_12_52.png", width: 86%)
 
-#tabimg("12.26", [用于计算$g_(p_mu) ( p_mu )|_s$的模拟输入数据文件。 $10^4$ 介子的衰变被追踪超过 80 米。初始π介子动量分布是随机的，在 $[ 100 thin 500 ]$ MeV/c 中是均匀的], "figures/tab_12_26.svg", width: 90%)
+#tabimg("12.26", [用于计算$g_(p_mu) ( p_mu )|_s$的模拟输入数据文件。 $10^4$ 介子的衰变被追踪超过 80 米。初始π介子动量分布是随机的，在 $[ 100 thin 500 ]$ MeV/c 中是均匀的], "figures/tab_12_26.png", width: 90%)
 
-#fig("12.42", [Mu 子动量密度。 $d p_mu = p_mu - p_(upright("ref"))$、$p_(upright("ref")) = 250 thin$MeV/c], "figures/fig_12_53.svg", width: 86%)
+#fig("12.42", [Mu 子动量密度。 $d p_mu = p_mu - p_(upright("ref"))$、$p_(upright("ref")) = 250 thin$MeV/c], "figures/fig_12_53.png", width: 86%)
 
 (c) μ子束动量，平均
 
@@ -1260,7 +1260,7 @@ $)
 
 $s = 40$ m 处的纵向簇群$g_(t_mu thin E_mu) ( t_mu thin E_mu ) |_s$ 图如图 12.43 所示，与图 12.13 一致。
 
-#fig("12.43", [μ 子 纵向相空间 $g_(t_mu thin E_mu) ( t_mu thin E_mu ) |_s$ 在 $s = 40$ m，来自蒙特卡洛模拟，以及沿轴的投影密度。 μ子束右侧的细弧是幸存的π介子束], "figures/fig_12_54.svg", width: 86%)
+#fig("12.43", [μ 子 纵向相空间 $g_(t_mu thin E_mu) ( t_mu thin E_mu ) |_s$ 在 $s = 40$ m，来自蒙特卡洛模拟，以及沿轴的投影密度。 μ子束右侧的细弧是幸存的π介子束], "figures/fig_12_54.png", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[12.4.4　π 介子漏斗与 μ 子 FODO 收集通道]
 
@@ -1270,33 +1270,33 @@ $s = 40$ m 处的纵向簇群$g_(t_mu thin E_mu) ( t_mu thin E_mu ) |_s$ 图如�
 
 完整收集通道、漏斗+FODO 线的模拟输入数据文件（如 12.3 中所述）如表 12.27 所示。数据包括 OBJET\[BORO $=$ 833.91, KOBJ $=$ 5\]，用于 MATRIX 计算传输系数。参考刚性BORO$=$833.91kG.cm对应于250MeVπ介子；然而，光轴（即漏斗中的偏心光轴，以及沿 FODO 通道中四极透镜中心的参考轴）对应于 $1.2 times 833.91$ kG.cm，或 300 MeV/c pion（因此，在 OBJET\[KOBJ 下，D=1.2 13 粒子组的相对动量） $=$ 5\]，表 12.27）。
 
-#tabimg("12.27", [束流线的模拟输入数据文件，包括上游π介子漏斗部分和下游μ子FODO收集通道。该序列包括 FODO 通道基本单元的 14 个副本，取自文件 FODOCell\_piCollect.inc（表 12.28），其中段 \[\#S\_muonFODOCell:\#E\_muonFODOCell\] 使用 LABEL1 定义。该文件在后续的 INCLUDE 中以opticalSequence.inc 的名称使用。对于可能的进一步数据分析或图表，请使用 OPTIONS\[.plt, IL $=$ 2\] 和/或 DRFIT\[split, IL $=$ 2\] 在 ZGOUBI.plt 中记录粒子数据，随着数值积分的进行逐步进行。请注意，此文件可在 ZGOUBI SourceForge 存储库中找到：https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/muonCollectChannel/], "figures/tab_12_27.svg", width: 90%)
+#tabimg("12.27", [束流线的模拟输入数据文件，包括上游π介子漏斗部分和下游μ子FODO收集通道。该序列包括 FODO 通道基本单元的 14 个副本，取自文件 FODOCell\_piCollect.inc（表 12.28），其中段 \[\#S\_muonFODOCell:\#E\_muonFODOCell\] 使用 LABEL1 定义。该文件在后续的 INCLUDE 中以opticalSequence.inc 的名称使用。对于可能的进一步数据分析或图表，请使用 OPTIONS\[.plt, IL $=$ 2\] 和/或 DRFIT\[split, IL $=$ 2\] 在 ZGOUBI.plt 中记录粒子数据，随着数值积分的进行逐步进行。请注意，此文件可在 ZGOUBI SourceForge 存储库中找到：https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/book/ZGOUBIMaterial/beamLines/muonCollectChannel/], "figures/tab_12_27.png", width: 90%)
 
-#fig("12.44", [沿 μ 子收集通道漏斗部分的参考 300 MeV/c（π 介子）轨迹。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6, 2\] 选择 $Y$ 与距离], "figures/fig_12_55.svg", width: 86%)
+#fig("12.44", [沿 μ 子收集通道漏斗部分的参考 300 MeV/c（π 介子）轨迹。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6, 2\] 选择 $Y$ 与距离], "figures/fig_12_55.png", width: 86%)
 
-#tabimg("12.28", [14 单元 μ 子收集通道的一个单元的模拟输入数据文件。这是表 12.27 中包含的 FODO 单元段 \[\#S\_muonFODOCell:\#E\_muonFODOCell\]], "figures/tab_12_28.svg", width: 76.3%)
+#tabimg("12.28", [14 单元 μ 子收集通道的一个单元的模拟输入数据文件。这是表 12.27 中包含的 FODO 单元段 \[\#S\_muonFODOCell:\#E\_muonFODOCell\]], "figures/tab_12_28.png", width: 76.3%)
 
 图12.44 显示了沿着漏斗部分的参考轨迹，它是零之外，沿着FODO 通道。从 ZGOUBI.res 执行列表中，行尾处生成的一阶传输矩阵 $[ R_(i j) ]$ (s $=$ 31.1291475 m) 如下：
 
-#codefig("figures/fig_12_56.svg", width: 90%)
+#codefig("figures/fig_12_56.png", width: 90%)
 
 (b) 光学函数，
 
-#tabimg("12.29", [沿漏斗+FODO 通道传输光学功能的模拟输入数据文件。该序列包括从 LABEL1 $=$ S\_NF\_Funnel 出现到 LABEL1 $=$ E\_NF\_FODO 出现的段，如表 12.27 中所定义。 SYSTEM 命令生成沿线的光学函数图（图 12.45）], "figures/tab_12_29.svg", width: 90%)
+#tabimg("12.29", [沿漏斗+FODO 通道传输光学功能的模拟输入数据文件。该序列包括从 LABEL1 $=$ S\_NF\_Funnel 出现到 LABEL1 $=$ E\_NF\_FODO 出现的段，如表 12.27 中所定义。 SYSTEM 命令生成沿线的光学函数图（图 12.45）], "figures/tab_12_29.png", width: 90%)
 
-#fig("12.45", [沿 μ 子收集通道的光学函数，参考刚度 833.91 kG.cm（300 MeV/c pions）。使用 gnuplot\_OPTICS.gnu 获得的图表 \[31\]], "figures/fig_12_57.svg", width: 86%)
+#fig("12.45", [沿 μ 子收集通道的光学函数，参考刚度 833.91 kG.cm（300 MeV/c pions）。使用 gnuplot\_OPTICS.gnu 获得的图表 \[31\]], "figures/fig_12_57.png", width: 86%)
 
 由表12.29的模拟数据文件计算并记录在ZGOUBI.OPTICS.out中。图 12.45 给出了一个图表，它求助于 gnuplot\_OPTICS.gnu，这是 ZGOUBI 工具箱 \[31\] 中的一个脚本。在从粒子轨迹推导传输系数和光学函数时，最好关注从 s=0 到当前 $s$ 的一阶传输矩阵 $T ( s arrow.l 0 )$ 的决定因素；正如预期的那样，它们如图 12.46 所示，与 1 略有不同。请注意，一阶系数是通过多项式插值计算的，其贡献于偏离值 1。
 
 漏斗末端和FODO 通道末端的光学函数值如表12.30 所示。
 
-#fig("12.46", [一阶传输矩阵 $T ( s arrow.l 0 )$ 的水平和垂直行列式的演化，从 s=0 沿线到当前横坐标 $s$。它们由 OPTICS 根据 OBJET\[KOBJ $=$ 5.1\] 生成的 13 个轨迹计算得出], "figures/fig_12_58.svg", width: 86%)
+#fig("12.46", [一阶传输矩阵 $T ( s arrow.l 0 )$ 的水平和垂直行列式的演化，从 s=0 沿线到当前横坐标 $s$。它们由 OPTICS 根据 OBJET\[KOBJ $=$ 5.1\] 生成的 13 个轨迹计算得出], "figures/fig_12_58.png", width: 86%)
 
-#tabimg("12.30", [ZGOUBI.res 执行列表中生产线起点、漏斗终点和 FODO 通道终点的光学功能], "figures/tab_12_30.svg", width: 90%)
+#tabimg("12.30", [ZGOUBI.res 执行列表中生产线起点、漏斗终点和 FODO 通道终点的光学功能], "figures/tab_12_30.png", width: 90%)
 
 (c) 相空间椭圆。如果粒子运动是近轴运动，则运动不变量仍为椭圆。然而，这里考虑较大的初始不变值：$epsilon_Y / pi = epsilon_Z / pi = 2.5$ mm，以及较大的动量偏移（跟踪 250 和 400 MeV/c，参考 300 MeV/c）。椭圆不变量沿线的扭曲是预期的。
 
-#tabimg("12.31", [模拟输入数据文件，用于沿漏斗 + FODO 通道传输一组 300 个水平或垂直不变量（在 OBJET 下）的粒子，由 $epsilon_Y / pi = epsilon_Z / pi = 2.5$ mm 和（表 12.4, 12.30）$alpha_Y = alpha_Z = 0$， $beta_Y = beta_Z = 4$米。该序列包括从 LABEL1 $=$ S\_NF\_Funnel 出现到 LABEL1 $=$ E\_NF\_FODO 出现的段，如表 12.27 中所定义。], "figures/tab_12_31.svg", width: 90%)
+#tabimg("12.31", [模拟输入数据文件，用于沿漏斗 + FODO 通道传输一组 300 个水平或垂直不变量（在 OBJET 下）的粒子，由 $epsilon_Y / pi = epsilon_Z / pi = 2.5$ mm 和（表 12.4, 12.30）$alpha_Y = alpha_Z = 0$， $beta_Y = beta_Z = 4$米。该序列包括从 LABEL1 $=$ S\_NF\_Funnel 出现到 LABEL1 $=$ E\_NF\_FODO 出现的段，如表 12.27 中所定义。], "figures/tab_12_31.png", width: 90%)
 
 OBJET\[KOBJ $=$ 8\] 用于生成适当的对象，即$epsilon_Y = 2.5 thin pi$ mm 不变量上的 300 个粒子。除了第一次通过 250 MeV/c 外，REBELOTE 还用于重复跟踪两次，分别为 D $=$ 1.2 和 1.6（300 和 400 MeV/c）。表 12.31 给出了模拟输入数据文件，μ 子收集通道末端的不变量结果如图 12.47 所示。
 
@@ -1308,9 +1308,9 @@ $10^4$ p 介子束及其子体衰变 μ 子沿漏斗+FODO 通道传输的模拟�
 
 沿线的 π 介子和 μ 介子轨迹样本如图 12.48 所示。
 
-#fig("12.47", [FODO 通道末端的 100 个粒子在 250、300 和 400 MeV/c 处的扭曲不变量上。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2, 3\] 选择  相空间或 2/\[4, 5\] 选择 $( Z thin P )$ 相空间], "figures/fig_12_59.svg", width: 86%)
+#fig("12.47", [FODO 通道末端的 100 个粒子在 250、300 和 400 MeV/c 处的扭曲不变量上。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[2, 3\] 选择  相空间或 2/\[4, 5\] 选择 $( Z thin P )$ 相空间], "figures/fig_12_59.png", width: 86%)
 
-#tabimg("12.32", [模拟输入数据文件，用于沿漏斗传输一堆 100 个 π 介子和衰变 μ 子，后面是 108 m FODO 通道。父粒子和子粒子分别在 PARTICUL 和 MCDESINT 下指定。 CHAMBR 定义了真空管开口。文件底部的 SYSTEM 命令使用 ZGOUBI 工具箱 \[33\] 中的 gnuplot 脚本 gnuplot\_Zplt\_sYZ.gnu 生成粒子沿线的 Y 和 Z 坐标图。], "figures/tab_12_32.svg", width: 90%)
+#tabimg("12.32", [模拟输入数据文件，用于沿漏斗传输一堆 100 个 π 介子和衰变 μ 子，后面是 108 m FODO 通道。父粒子和子粒子分别在 PARTICUL 和 MCDESINT 下指定。 CHAMBR 定义了真空管开口。文件底部的 SYSTEM 命令使用 ZGOUBI 工具箱 \[33\] 中的 gnuplot 脚本 gnuplot\_Zplt\_sYZ.gnu 生成粒子沿线的 Y 和 Z 坐标图。], "figures/tab_12_32.png", width: 90%)
 
 (b) 束密度。
 
@@ -1322,21 +1322,21 @@ $pi$、$mu$和$pi + mu$梁的平均动量演化如图12.49所示；理论曲线�
 
 起始、20 和 50 m 处的横向π介子束密度，以及 100m 处的横向介子束密度如图 12.50 所示。将理论密度叠加以进行比较。
 
-#fig("12.48", [$pi$ 和 $mu$ 粒子沿收集通道的水平和垂直轨迹。当粒子衰变或撞击真空管时，π介子轨道就会停止，真空管的横向孔径由 CHAMBR 定义。当粒子撞击管道时，μ子轨道停止], "figures/fig_12_60.svg", width: 86%)
+#fig("12.48", [$pi$ 和 $mu$ 粒子沿收集通道的水平和垂直轨迹。当粒子衰变或撞击真空管时，π介子轨道就会停止，真空管的横向孔径由 CHAMBR 定义。当粒子撞击管道时，μ子轨道停止], "figures/fig_12_60.png", width: 86%)
 
-#fig("12.49", [$pi$、$mu$ 和 $pi + mu$ 束流的平均束流动量（相对于 250 MeV/c）。点代表光学元件出口处幸存的介子。平滑曲线来自理论，假设无损耗传播。直方图（虚线）来自射线追踪，使用 zpop 获得，zpop 读取光学元件出口处的粒子数据，来自 ZGOUBI.fai], "figures/fig_12_61.svg", width: 86%)
+#fig("12.49", [$pi$、$mu$ 和 $pi + mu$ 束流的平均束流动量（相对于 250 MeV/c）。点代表光学元件出口处幸存的介子。平滑曲线来自理论，假设无损耗传播。直方图（虚线）来自射线追踪，使用 zpop 获得，zpop 读取光学元件出口处的粒子数据，来自 ZGOUBI.fai], "figures/fig_12_61.png", width: 86%)
 
-#fig("12.50", [漏斗入口处、20 和 50 m 处的 π 介子动量直方图，以及 100 m 处（三角形分布）μ 介子束的动量直方图。平滑曲线来自理论。直方图（虚线）来自射线追踪，使用 zpop：菜单 7 获得； 1/5 打开ZGOUBI.fai； 2/\[1,28\] 表示$p / p_(r e f)$的直方图； 7 绘制], "figures/fig_12_62.svg", width: 86%)
+#fig("12.50", [漏斗入口处、20 和 50 m 处的 π 介子动量直方图，以及 100 m 处（三角形分布）μ 介子束的动量直方图。平滑曲线来自理论。直方图（虚线）来自射线追踪，使用 zpop：菜单 7 获得； 1/5 打开ZGOUBI.fai； 2/\[1,28\] 表示$p / p_(r e f)$的直方图； 7 绘制], "figures/fig_12_62.png", width: 86%)
 
 (c) 相空间准直。
 
 与收集通道末端的最大接受度相对应的相空间椭圆参数（居中和形状）可以使用 COLLIMA\[IFORM $=$ 14–16\] 确定。在时间-能量相空间和椭圆表面 $epsilon_l = 0.5 thin pi$eV s（截止于 $1 sigma$）的情况下，COLLIMA 的形式为
 
-#codefig("figures/fig_12_63.svg", width: 90%)
+#codefig("figures/fig_12_63.png", width: 90%)
 
 它位于表 12.32 光学序列的末尾。 图 12.51 显示了如此确定的四个不同的椭圆，其表面为 $epsilon_l = 0.1 thin 0.5 thin 1$ 和 $2 thin pi$eV s。
 
-#fig("12.51", [时间-能量相空间中的最佳椭圆形状和定位，以实现 μ 子收集通道末端的最大接受度，适用于四种发射情况 $epsilon_l = 0.1 thin 0.5 thin 1$ 和 $2 thin pi$eV s], "figures/fig_12_64.svg", width: 86%)
+#fig("12.51", [时间-能量相空间中的最佳椭圆形状和定位，以实现 μ 子收集通道末端的最大接受度，适用于四种发射情况 $epsilon_l = 0.1 thin 0.5 thin 1$ 和 $2 thin pi$eV s], "figures/fig_12_64.png", width: 86%)
 
 (d) 传输最大化。
 
@@ -1363,17 +1363,17 @@ $)
 
 模拟输入文件如表 12.33 所示。它包括一个 FIT 程序，旨在第一个练习中，使用硬边场模型来确认理论 E 和 B 值。
 
-#tabimg("12.33", [仿真输入数据文件 WFSegment\_FIT.inc：$350$ keV 电子直线轨迹，连同$30^compose$ 自旋旋转，穿过 3 段维恩滤波器的一个 0.5 m 段。初始E和B值可以取自式（12.34），这里将它们大约加倍，其唯一目的是突出FIT程序的效果。该文件包括 FIT 之后的自旋矩阵计算，因此仅在 FIT 完成时发生。该文件定义了光学序列段\#S\_WFSegment 到\#E\_WFSegment，以便在后续练习中包含。注意 Enge 边缘场模型 \[30，WIENFILT\] 中的 $C_0 - C_5$ Enge 系数值，设置为后续练习中使用的值。由于衰减参数值$X_E = lambda_(E_E) = lambda_(B_E) = 0$和$X_S = lambda_(E_S) = lambda_(B_S) = 0$，场模型在这里是锋利的], "figures/tab_12_33.svg", width: 90%)
+#tabimg("12.33", [仿真输入数据文件 WFSegment\_FIT.inc：$350$ keV 电子直线轨迹，连同$30^compose$ 自旋旋转，穿过 3 段维恩滤波器的一个 0.5 m 段。初始E和B值可以取自式（12.34），这里将它们大约加倍，其唯一目的是突出FIT程序的效果。该文件包括 FIT 之后的自旋矩阵计算，因此仅在 FIT 完成时发生。该文件定义了光学序列段\#S\_WFSegment 到\#E\_WFSegment，以便在后续练习中包含。注意 Enge 边缘场模型 \[30，WIENFILT\] 中的 $C_0 - C_5$ Enge 系数值，设置为后续练习中使用的值。由于衰减参数值$X_E = lambda_(E_E) = lambda_(B_E) = 0$和$X_S = lambda_(E_S) = lambda_(B_S) = 0$，场模型在这里是锋利的], "figures/tab_12_33.png", width: 90%)
 
 FIT过程的结果在ZGOUBI.res执行列表中如下：
 
-#codefig("figures/fig_12_65.svg", width: 90%)
+#codefig("figures/fig_12_65.png", width: 90%)
 
 生成的“变量状态：最终”场值
 
 $E = - 982938$ V/m 和 $B = 0.00407378$ T 与理论值一致（式（12.34） 正如本硬降角模型中所预期的那样。$30^compose$ 自旋 Z 轴旋转图$bold(" B")^upright("perp")$ 平面沿$50$ cm 维恩滤波器段，如图 12.52 所示
 
-#fig("12.52", [在 $bold(" B")^upright("perp")$ 平面内的旋转运动，从 s $=$ 0 处的纵向到 $30^compose$ 到 s $=$ 50 cm 处的 X 轴。当场值约为最佳值的两倍时，细向量系列（红色）出现在任何 FIT 之前。粗向量系列（蓝色）位于 FIT 过程的最后一遍，此时场具有匹配值 E $=$ –982939 V/m 和 B $=$ 0.00407378 T。垂直条具体化了三个维恩滤波器段，此处仅跟踪第一个。], "figures/fig_12_66.svg", width: 86%)
+#fig("12.52", [在 $bold(" B")^upright("perp")$ 平面内的旋转运动，从 s $=$ 0 处的纵向到 $30^compose$ 到 s $=$ 50 cm 处的 X 轴。当场值约为最佳值的两倍时，细向量系列（红色）出现在任何 FIT 之前。粗向量系列（蓝色）位于 FIT 过程的最后一遍，此时场具有匹配值 E $=$ –982939 V/m 和 B $=$ 0.00407378 T。垂直条具体化了三个维恩滤波器段，此处仅跟踪第一个。], "figures/fig_12_66.png", width: 86%)
 
 (b) 自旋矩阵。
 
@@ -1381,7 +1381,7 @@ $E = - 982938$ V/m 和 $B = 0.00407378$ T 与理论值一致（式（12.34） �
 
 这样得到的维恩滤波器段末尾的自旋、自旋矩阵（如预期的 Z 旋转）和旋转进动角（$30^compose$，如预期）在 ZGOUBI.res 执行列表中如下：
 
-#codefig("figures/fig_12_67.svg", width: 90%)
+#codefig("figures/fig_12_67.png", width: 90%)
 
 #exer("12.14", [积分步长])
 
@@ -1389,11 +1389,11 @@ $E = - 982938$ V/m 和 $B = 0.00407378$ T 与理论值一致（式（12.34） �
 
 (a) 出口坐标的扰动。
 
-#tabimg("12.34", [仿真输入数据文件：使用 REBELOTE\[IOPT=1\] 进行积分步长扫描。这里的重点是一方面步长对电子最终位置和角度值的影响，另一方面对自旋旋转角度的影响。场设置为其理论值，$E_Y = - 982938.94$ V/m 和 $B_Z = 0.00407378127$ T], "figures/tab_12_34.svg", width: 90%)
+#tabimg("12.34", [仿真输入数据文件：使用 REBELOTE\[IOPT=1\] 进行积分步长扫描。这里的重点是一方面步长对电子最终位置和角度值的影响，另一方面对自旋旋转角度的影响。场设置为其理论值，$E_Y = - 982938.94$ V/m 和 $B_Z = 0.00407378127$ T], "figures/tab_12_34.png", width: 90%)
 
-#fig("12.53", [最终电子位置（方形标记）和角度（空心圆圈），左侧垂直轴，以及相对自旋旋转角度误差，右侧垂直轴，作为步长的函数。 $E_Y$ 和 $B_Z$ 保持恒定的理论值], "figures/fig_12_68.svg", width: 86%)
+#fig("12.53", [最终电子位置（方形标记）和角度（空心圆圈），左侧垂直轴，以及相对自旋旋转角度误差，右侧垂直轴，作为步长的函数。 $E_Y$ 和 $B_Z$ 保持恒定的理论值], "figures/fig_12_68.png", width: 86%)
 
-#tabimg("12.35", [用于$delta E / E$ 和$delta B / B$ 步长扫描的仿真输入数据文件。该文件使用表 12.33 中定义的光学序列段 \[WFSegment\_FIT\_S:\#E\_WFSegment\]。添加 REBELOTE\[IOPT=1\]，并更改 WIENFILT 中的步长值，NRBLT=20 步，范围为 $0.01 lt.eq Delta s lt.eq 10$ cm。对外部 gnuplot 脚本的 SYSTEM 调用会生成此扫描结果的图表], "figures/tab_12_35.svg", width: 90%)
+#tabimg("12.35", [用于$delta E / E$ 和$delta B / B$ 步长扫描的仿真输入数据文件。该文件使用表 12.33 中定义的光学序列段 \[WFSegment\_FIT\_S:\#E\_WFSegment\]。添加 REBELOTE\[IOPT=1\]，并更改 WIENFILT 中的步长值，NRBLT=20 步，范围为 $0.01 lt.eq Delta s lt.eq 10$ cm。对外部 gnuplot 脚本的 SYSTEM 调用会生成此扫描结果的图表], "figures/tab_12_35.png", width: 90%)
 
 用于探索步长对维恩滤波器出口处电子和自旋坐标的影响（保持场值不变）的输入数据文件如表 12.34 所示。 图12.53显示，对于$E_Y$和$B_Z$保持恒定（在其理论值），将步长变化到10 cm仅对维恩滤波器段出口处的电子位置和角度影响很小，而自旋旋转的相对误差$theta_s$仍然低于$10^(- 3)$ 如果步长保持在 8 厘米以下。
 
@@ -1421,11 +1421,11 @@ $Delta s$可以快速计算，方便统计试验：使用$Delta s = 1$cm，在3 
 
 静电电容和磁偶极间隙的不同值会导致不同的边缘场范围$lambda_E$ 和$lambda_B$，从而危害维恩滤波器规则$E_Y = v B_Z$。然而，在这种情况下，使用两个旋钮$delta E_Y$和$delta B_Z$，可以同时恢复维恩滤波器两端的零轨迹坐标和精确的30$""^compose$旋转。表 12.36 给出了模拟此过程的输入数据文件：它执行 $lambda_B / lambda_E$ 比率扫描，并使用 FIT 找到正确的重新调整场值。在此模拟中，$lambda_E = 5$ cm 是固定的，而$lambda_B$ 在 3 到 7 cm 之间变化。
 
-#fig("12.54", [积分步长扫描。该图显示，作为步长的函数，$E_Y$ 和 $B_Z$ 场相对于其理论值所需的变化，以获得精确的 30$""^compose$ 自旋旋转和直线轨迹], "figures/fig_12_69.svg", width: 86%)
+#fig("12.54", [积分步长扫描。该图显示，作为步长的函数，$E_Y$ 和 $B_Z$ 场相对于其理论值所需的变化，以获得精确的 30$""^compose$ 自旋旋转和直线轨迹], "figures/fig_12_69.png", width: 86%)
 
-#fig("12.55", [50 cm 维恩滤波器段上的场形状，同轴。对于此处的 $E_Y$ 和 $B_Z$ 组件来说也是如此，通过 $lambda_E = lambda_B = 5$ cm 获得。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,35\] 选择$E_Y$ 与距离，2/\[6, 32\] 选择$B_Z$ 与距离； 7 绘制], "figures/fig_12_70.svg", width: 86%)
+#fig("12.55", [50 cm 维恩滤波器段上的场形状，同轴。对于此处的 $E_Y$ 和 $B_Z$ 组件来说也是如此，通过 $lambda_E = lambda_B = 5$ cm 获得。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,35\] 选择$E_Y$ 与距离，2/\[6, 32\] 选择$B_Z$ 与距离； 7 绘制], "figures/fig_12_70.png", width: 86%)
 
-#fig("12.56", [存在边缘场时的积分步长扫描。该图显示，作为步长的函数，$E_Y$ 和 $B_Z$ 场相对于其理论值所需的变化，以获得精确的 30$""^compose$ 自旋旋转和直线轨迹。在本例中，Enge 模型标准化系数相等，$lambda_E = lambda_B = 5$ cm], "figures/fig_12_71.svg", width: 86%)
+#fig("12.56", [存在边缘场时的积分步长扫描。该图显示，作为步长的函数，$E_Y$ 和 $B_Z$ 场相对于其理论值所需的变化，以获得精确的 30$""^compose$ 自旋旋转和直线轨迹。在本例中，Enge 模型标准化系数相等，$lambda_E = lambda_B = 5$ cm], "figures/fig_12_71.png", width: 86%)
 
 该扫描的结果如图 12.57 所示，其中 $E_Y$ 和 $B_Z$ 所需的调整被绘制为比率 $lambda_B / lambda_E$ 的函数。 “惩罚”值监控 FIT 收敛，根据要求，结果为$< 10^(- 15) thin forall lambda_B / lambda_E$。
 
@@ -1433,25 +1433,25 @@ $Delta s$可以快速计算，方便统计试验：使用$Delta s = 1$cm，在3 
 
 在执行过程中，自旋数据一方面被记录到 ZGOUBI.res 列表中，另一方面作为命令的效果被记录到 ZGOUBI.SPNPRT.Out 中（表 12.36）
 
-#codefig("figures/fig_12_72.svg", width: 90%)
+#codefig("figures/fig_12_72.png", width: 90%)
 
 检查旋转角度的方法有多种。其中一个包含来自 ZGOUBI.res 执行列表的 Linux ‘grep’，即 SPNPRT 下的一行，它显示 $S_X$ 自旋坐标的自旋旋转角度（在 s $=$ 0 处，用自旋向量标识：$bold(" S") ( s = 0 ) equiv bold(" S")_X ( s = 0 )$），如下所示：
 
-#codefig("figures/fig_12_73.svg", width: 90%)
+#codefig("figures/fig_12_73.png", width: 90%)
 
-#tabimg("12.36", [模拟输入数据文件：$lambda_B / lambda_E$ 边缘场范围比的扫描。 FIT 找到 $E_Y$ 和 $B_Z$ 值，这些值恢复维恩滤波器两端的空轨迹坐标，以及 $30^compose$ 自旋旋转。解的准确性通过惩罚来量化，要求为$< 10^(- 15)$。此输入数据文件定义（使用 LABEL1）光学段 \#S\_WFSegment\_FF 到 \#S\_WFSegment\_FF，以便在后续练习中的 INCLUDE 命令中使用], "figures/tab_12_36.svg", width: 87.0%)
+#tabimg("12.36", [模拟输入数据文件：$lambda_B / lambda_E$ 边缘场范围比的扫描。 FIT 找到 $E_Y$ 和 $B_Z$ 值，这些值恢复维恩滤波器两端的空轨迹坐标，以及 $30^compose$ 自旋旋转。解的准确性通过惩罚来量化，要求为$< 10^(- 15)$。此输入数据文件定义（使用 LABEL1）光学段 \#S\_WFSegment\_FF 到 \#S\_WFSegment\_FF，以便在后续练习中的 INCLUDE 命令中使用], "figures/tab_12_36.png", width: 87.0%)
 
-#fig("12.57", [$E_Y$ 和 $B_Z$ 场的变化（相对于其硬边模型值），当 $lambda_B / lambda_E$ 比率变化时，需要恢复 (i) 精确的 30$""^compose$ 自旋旋转，(ii) 直线轨迹（此处，B 边缘场范围发生变化，而 E 边缘场范围保持恒定）。拟合“惩罚”量化了到这两个约束的距离，这里一直很小], "figures/fig_12_74.svg", width: 86%)
+#fig("12.57", [$E_Y$ 和 $B_Z$ 场的变化（相对于其硬边模型值），当 $lambda_B / lambda_E$ 比率变化时，需要恢复 (i) 精确的 30$""^compose$ 自旋旋转，(ii) 直线轨迹（此处，B 边缘场范围发生变化，而 E 边缘场范围保持恒定）。拟合“惩罚”量化了到这两个约束的距离，这里一直很小], "figures/fig_12_74.png", width: 86%)
 
-#fig("12.58", [对维恩滤波器上动量参考轨迹的扫描，具有不同的比率$lambda_B / lambda_E$。根据假设，前者在入口处的坐标为零，而由于 E 和 B 幅度的拟合结果，在出口处（与 $theta_s equiv 30^compose$ 一起）坐标为零。使用zpop获得的图表：菜单7； 1/1打开ZGOUBI.plt； 2/\[8, 2\] 选择 $Y$ 与 X； 7 绘制], "figures/fig_12_75.svg", width: 86%)
+#fig("12.58", [对维恩滤波器上动量参考轨迹的扫描，具有不同的比率$lambda_B / lambda_E$。根据假设，前者在入口处的坐标为零，而由于 E 和 B 幅度的拟合结果，在出口处（与 $theta_s equiv 30^compose$ 一起）坐标为零。使用zpop获得的图表：菜单7； 1/1打开ZGOUBI.plt； 2/\[8, 2\] 选择 $Y$ 与 X； 7 绘制], "figures/fig_12_75.png", width: 86%)
 
 结果是以下 38 行序列（根据 REBELOTE\[NRBLT $=$ 37\]，表 12.36）：
 
-#codefig("figures/fig_12_76.svg", width: 90%)
+#codefig("figures/fig_12_76.png", width: 90%)
 
 这些行中的第一个数字是 ZGOUBI.res 执行列表中的行号。自旋的旋转角度，从$bold(" S") ( s = 0 )$到$bold(" S") ( s = 50 thin upright("cm") )$是每行中的第13个数据，$30^compose$与FIT每次迭代的惩罚$< 10^(- 15)$的预期一致（图12.57）。第二种可能性是使用 ZGOUBI.SPNPRT.Out 数据，它们包括旋转坐标，可以从中计算旋转角度。实际上存在第三种可能性，即在数据文件中添加 FAISTORE\[FNAME=ZGOUBI.fai\]，代替 REBELOTE 之前的 SPNPRT：这会将粒子数据记录在 ZGOUBI.fai 中，其中包括自旋坐标。
 
-#tabimg("12.37", [模拟输入数据文件：通过维恩滤波器发射$10^4$ 电子束。包括边缘场], "figures/tab_12_37.svg", width: 90%)
+#tabimg("12.37", [模拟输入数据文件：通过维恩滤波器发射$10^4$ 电子束。包括边缘场], "figures/tab_12_37.png", width: 90%)
 
 #exer("12.16", [6D 偏振束的传输])
 
@@ -1459,11 +1459,11 @@ A $10^4$电子束，均方根发射度$beta gamma epsilon_Y = beta gamma epsilon
 
 维恩滤波器模型包括边缘场以及 E 和 B 衰减范围之间的 $lambda_E / lambda_B = 7 / 5$ 比率。将场调整为 $E_Y = - 979009.12$ V/m 和 $B_Z = 0.00406037568$ T（这实际上是表 12.36 的模拟文件的第一种情况，这些更新值取自其中）可确保出口处的参考轨迹坐标为零、平行于维恩滤波器主体中的 X 轴的直线轨迹以及 90$""^o$ 自旋旋转1.9 m 距离（考虑维恩滤波器有效长度 1.5 m 以及入口和出口场积分范围$X E = X S = 0.2$ m）（表 12.37）。
 
-#fig("12.59", [沿维恩滤波器采样垂直轨迹以及 $E_Y$ 和 $B_Z$ 场。使用zpop获得的图表：菜单7； 1/1打开ZGOUBI.plt； 2/\[6,4\] 选择 $Z$ 与距离（或 2/\[6,35\] 对于 $E_Y$ 与距离，或 2/\[6,32\] 选择 $B_Z$ 与距离）； 7 绘制], "figures/fig_12_77.svg", width: 56.7%)
+#fig("12.59", [沿维恩滤波器采样垂直轨迹以及 $E_Y$ 和 $B_Z$ 场。使用zpop获得的图表：菜单7； 1/1打开ZGOUBI.plt； 2/\[6,4\] 选择 $Z$ 与距离（或 2/\[6,35\] 对于 $E_Y$ 与距离，或 2/\[6,32\] 选择 $B_Z$ 与距离）； 7 绘制], "figures/fig_12_77.png", width: 56.7%)
 
 使用 zpop 获得的样本轨迹和场如图 12.59 所示。 3 段维恩滤波器下游端的相空间和投影密度（包括自旋）如图 12.60 所示。
 
-#fig("12.60", [3 段维恩滤波器出口处的水平相空间（顶部）和自旋角直方图（中），6D 束的情况，均方根发射度$beta gamma epsilon_Y = beta gamma epsilon_Z = 10 pi mu$m，高斯横向密度截断为 4 sigma，$plus.minus 10^(- 4)$ 中动量分布均匀。自旋角扩展（底部）源于水平发射度：在$10^(- 4)$动量扩展的影响下，自旋角扩展，以及$epsilon_Y = epsilon_Z = 0$，总计为$approx plus.minus 0.01$度], "figures/fig_12_78.svg", width: 55.6%)
+#fig("12.60", [3 段维恩滤波器出口处的水平相空间（顶部）和自旋角直方图（中），6D 束的情况，均方根发射度$beta gamma epsilon_Y = beta gamma epsilon_Z = 10 pi mu$m，高斯横向密度截断为 4 sigma，$plus.minus 10^(- 4)$ 中动量分布均匀。自旋角扩展（底部）源于水平发射度：在$10^(- 4)$动量扩展的影响下，自旋角扩展，以及$epsilon_Y = epsilon_Z = 0$，总计为$approx plus.minus 0.01$度], "figures/fig_12_78.png", width: 55.6%)
 
 #block(width: 100%, above: 0.8em, below: 0.4em)[
   #set par(first-line-indent: 0pt, leading: 0.7em)

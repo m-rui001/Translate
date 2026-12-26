@@ -5,7 +5,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/Darwin_Tree_1837_web.svg", height: 8cm))
+  #align(center, image("../figures/ch10/Darwin_Tree_1837_web.png", height: 8cm))
 ]
 
 
@@ -14,7 +14,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-chemo-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-chemo-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.1　一个表示蛋白质之间两两关系的小型蛋白质—蛋白质网络。]]
 ]
@@ -92,7 +92,7 @@ plot(g1, vertex.size = 25, edge.width = 5, vertex.color = "coral")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-igraphplot-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-igraphplot-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.2　一个节点已编号的小型无向图。]]
 ]
@@ -100,7 +100,7 @@ plot(g1, vertex.size = 25, edge.width = 5, vertex.color = "coral")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-adjmatrix-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-adjmatrix-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.3　图 10.2 所示图的邻接矩阵是一个由 $0$ 和 $1$ 组成的对称 $n times n$ 矩阵，其中 $n$ 是节点数。]]
 ]
@@ -196,7 +196,7 @@ IGRAPH 8d89996 UN-- 6 5 --
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/BipartiteTaxa.svg", width: 72%))
+  #align(center, image("../figures/ch10/BipartiteTaxa.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.4　这个#strong[二部];图把每个分类单元与其被观测到的地点连接起来。]]
 ]
@@ -267,7 +267,7 @@ Warbler finch             1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-finches-1-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-finches-1-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.5　#raw("finches"); 图。有许多方法可以改进布局，包括更好地考虑该图的二部图性质。]]
 ]
@@ -296,7 +296,7 @@ ggraph(g1, layout = "nicely") +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-ggnetworkong1-1-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-ggnetworkong1-1-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.6　一个 #strong[#link("https://cran.r-project.org/web/packages/ggraph/")[ggraph];]; 示例。]]
 ]
@@ -326,7 +326,7 @@ plot(T1MC, edge.arrow.size = 0.4, vertex.color = "purple",
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/MarkovACGT.svg", width: 72%))
+  #align(center, image("../figures/ch10/MarkovACGT.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.7　一个四状态马尔可夫链，箭头表示状态之间可能的转移。]]
 ]
@@ -378,7 +378,7 @@ ggraph(grs) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-completechemokine-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-completechemokine-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.8　#raw("Yu et al. ( 2012 )"); 利用分选 T 细胞的差异表达模式发现的受扰动的趋化因子子网络。注意右下角 CXCR3、CXCL13、CCL19、CSCR5 和 CCR7 这些基因呈现的团块状（clique-like）结构。]]
 ]
@@ -478,7 +478,7 @@ summary(countblue)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-histblue-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-histblue-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.9　我们可以看到，即使在 20000 次模拟中，也没有任何蓝色计数接近 25。我们可以拒绝“这一事件是偶然发生的”，并得出结论：蓝色是#strong[富集];的。]]
 ]
@@ -596,7 +596,7 @@ scores=scoreNodes(subnet, fb, fdr = 0.001)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-plotFITBum-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-plotFITBum-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.10　qq 图展示了 beta-均匀混合模型对数据的拟合质量。红色点的 x 坐标是来自 Beta 分布的理论分位数，y 坐标是观测到的分位数。蓝色线表明该模型拟合得很好。]]
 ]
@@ -604,7 +604,7 @@ scores=scoreNodes(subnet, fb, fdr = 0.001)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-histFITBum-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-histFITBum-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.11　p 值各混合成分的直方图，Beta 成分为红色，均匀成分为蓝色，$pi_0$ 是分配给原假设成分的混合比例，该成分的分布应当是均匀的。]]
 ]
@@ -644,7 +644,7 @@ plotModule(hotSub, layout = layout.davidson.harel, scores = scores,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-plotBioNet-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-plotBioNet-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.12　在 ABC 与 GCB 型 B 细胞淋巴瘤之间差异表达富集程度最高的子图。节点以红色和绿色着色：绿色表示在 ACB 中上调，红色表示在 GBC 中上调。节点的形状表示得分：矩形表示负得分，圆形表示正得分。]]
 ]
@@ -660,7 +660,7 @@ plotModule(hotSub, layout = layout.davidson.harel, scores = scores,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/SameTreePhyl.svg", height: 13cm))
+  #align(center, image("../figures/ch10/SameTreePhyl.png", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.13　作为数学对象，层次聚类树（第 5 章中研究过）与系统发育树是相同的。它们都是末端带有标签的#strong[有根二叉];树。]]
 ]
@@ -674,7 +674,7 @@ plotModule(hotSub, layout = layout.davidson.harel, scores = scores,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/hivtreeplos.svg", height: 13cm))
+  #align(center, image("../figures/ch10/hivtreeplos.png", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.14　这棵系统发育树描述了非洲不同 HIV/SIV 毒株的历史 #raw("( Wertheim and Worobey 2009 )");，\[图片来源\]。]]
 ]
@@ -809,7 +809,7 @@ ggtree(tree1, lwd = 2, color = "darkgreen", alpha = 0.8, right = TRUE) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-Atree1b-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-Atree1b-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.15　这就是我们用作 #emph[真实]; 参数的树。我们从根开始逐个生成核苷酸，并把它们“投掷”到树上。突变以与边长成比例的概率沿分支发生。]]
 ]
@@ -839,7 +839,7 @@ gheatmap(p, mat6df[, 1:60], offset = 0.01, colnames = FALSE)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-ggtreeAlignment-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-ggtreeAlignment-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.16　左边的树被用来按照 Jukes-Cantor 模型生成右边的序列。在根处生成的核苷酸频率相当不均衡，#raw("A"); 和 #raw("C"); 生成的频率较低。当序列沿树向下传递时会发生突变，而且突变更可能发生在较长的分支上。]]
 ]
@@ -871,7 +871,7 @@ gheatmap(p, mat6df[, 1:60], offset = 0.01, colnames = FALSE)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/Magnify.svg", width: 45%))
+  #align(center, image("../figures/ch10/Magnify.png", width: 45%))
 ]
 
 
@@ -883,7 +883,7 @@ gheatmap(p, mat6df[, 1:60], offset = 0.01, colnames = FALSE)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-igraphsteiner-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-igraphsteiner-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.17　一棵 Steiner 树，内部点用方块表示。构造经过外部点 1、2、5、6 的最短树的方法，是创建两个内部（“祖先”）点 3 和 4。]]
 ]
@@ -918,7 +918,7 @@ ggtree(tree.nj) + geom_tiplab(size = 7)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-njtree1-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-njtree1-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.18　用邻接法构建的树计算速度非常快，常被用作更昂贵的估计方法（如最大似然法或简约法）的初始值。]]
 ]
@@ -1235,7 +1235,7 @@ summary(hfdr_res)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/structssi-screenshot.svg", width: 72%))
+  #align(center, image("../figures/ch10/structssi-screenshot.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.19　一棵子树的屏幕截图，其中包含许多经分层检验程序判定为丰度存在差异的微生物。当前用户正将鼠标悬停在与微生物 GCGAG.33 相关联的节点上，这会使调整后的 p 值（0.029）显示出来。]]
 ]
@@ -1284,8 +1284,8 @@ left_join(tax, hfdr_res@p.vals[,-3]) |>
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch10/fig-graphs-MST-1.svg", width: 100%),
-    image("../figures/ch10/fig-graphs-MST-2.svg", width: 100%)))
+    image("../figures/ch10/fig-graphs-MST-1.png", width: 100%),
+    image("../figures/ch10/fig-graphs-MST-2.png", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.20　同一组六个顶点的两棵生成树。如果使用二维平面上各点之间的欧氏距离，那么蓝色的图就是最小生成树。]]
 ]
@@ -1311,7 +1311,7 @@ ggraph(gr09, layout="fr") +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-HIVMSTi-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-HIVMSTi-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.21　根据 2009 年采集的、来源国家已知的样本中 HIV 序列之间的 DNA 距离计算得到的最小生成树，数据发布于 #raw("HIVdb"); 数据库 #raw("( Rhee et al. 2003 )");。]]
 ]
@@ -1341,7 +1341,7 @@ ggraph(gr09, layout="fr") +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-graphs-networklabelrepel-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-graphs-networklabelrepel-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.22　问题 10.16 的解答。]]
 ]
@@ -1384,7 +1384,7 @@ ggraph(gr09, layout=layoutCoordinates) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-HIVmap-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-HIVmap-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.23　HIV 病例之间的最小生成树。病例的地理位置经过抖动处理以减少重叠。以 HIV 毒株之间的 DNA 序列距离作为无向最小生成树算法的输入。]]
 ]
@@ -1413,7 +1413,7 @@ MST 是一种简单的非参数检验的有用组成部分，可用于检测映�
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-WWtest-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-WWtest-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.24　在一维的两样本非参数 Wald-Wolfowitz 检验中，观察游程的数量可以判断两组是否具有相同的分布。]]
 ]
@@ -1455,7 +1455,7 @@ ggraph(net, layout="fr")+
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-mstplot-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-mstplot-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.25　基于 Jaccard 相异度的最小生成树，并用小鼠 ID 和窝别因子进行了注释]]
 ]
@@ -1492,7 +1492,7 @@ In chunk 'fig-mstJaccard': Warning: `qplot()` was deprecated in ggplot2 3.4.0.�
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-mstJaccard-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-mstJaccard-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.26　由基于 Jaccard 相似度的最小生成树所得网络中纯边数量的置换直方图。]]
 ]
@@ -1529,7 +1529,7 @@ ggraph(net, layout="fr") +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-ggnetworkplotJ-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-ggnetworkplotJ-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.27　通过对 Jaccard 相异度矩阵施加阈值构建的共现网络。颜色表示样本来自哪只小鼠；形状表示该小鼠属于哪一窝。]]
 ]
@@ -1567,7 +1567,7 @@ plot_permutations(gt)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-mstpermplotNest-1.svg", width: 52%))
+  #align(center, image("../figures/ch10/fig-mstpermplotNest-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.28　基于 Jaccard 相似度的最小生成树得到的置换直方图。]]
 ]
@@ -1608,7 +1608,7 @@ In chunk 'fig-knn-1-plot': Warning: `aes_string()` was deprecated in ggplot2 3.0
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-knn-1-plot-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-knn-1-plot-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.29　基于 Jaccard 相似度的最近邻图所得到的图。]]
 ]
@@ -1741,7 +1741,7 @@ ggplotadjacency = function(a) {
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/PSB_MC_s.svg", width: 72%))
+  #align(center, image("../figures/ch10/PSB_MC_s.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.30　这张图最初是为 #raw("DiGiulio et al. ( 2015 )"); 中的研究绘制的，其中节点表示阴道微生物组的状态，箭头表示状态之间以不同概率发生的转移。]]
 ]
@@ -1859,7 +1859,7 @@ par(default.par)
 #callout("note", [解答])[
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/ccnb1img.svg", width: 72%))
+  #align(center, image("../figures/ch10/ccnb1img.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.31　该网络是在 STRING 网站上创建的，以 CCNB1 基因为中心设定两步邻域，共表达水平 $gt.eq$ 0.900。]]
 ]
@@ -1933,7 +1933,7 @@ legend("topleft", c("Neighbors(CCNB1)", "CCNB1"),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch10/fig-heatmapCCNB1-1.svg", width: 72%))
+  #align(center, image("../figures/ch10/fig-heatmapCCNB1-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.32　这展示的是 CCNB1 网络的邻接关系——两步邻域、共表达水平 $gt.eq$ 0.900，由 R 生成（颜色越深越接近 1，我们忽略小于 0.9 的值）。]]
 ]
@@ -2002,8 +2002,8 @@ ggplot(permdf, aes(x = perm)) + geom_histogram(bins = 20) +
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch10/fig-knn-2-plot-1.svg", width: 100%),
-    image("../figures/ch10/fig-knn-2-plot-2.svg", width: 100%)))
+    image("../figures/ch10/fig-knn-2-plot-1.png", width: 100%),
+    image("../figures/ch10/fig-knn-2-plot-2.png", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 10.33　由采用 Jaccard 相似度的二近邻图得到的图 (a) 与置换直方图 (b)。]]
 ]

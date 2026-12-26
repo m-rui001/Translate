@@ -70,7 +70,7 @@ $)
 
 闭合轨道是固定的，如电子感应加速器中一样，并通过确保满足式（8.1） 的关系在加速过程中保持不变。在完美的环中，闭合轨道沿着弯曲磁体中的弧线并沿着漂移直线，如图 8.5 所示。粒子运动在 Serret-Frénet 框架 (O; s, x, y) 中定义，图 3.8。
 
-#fig("8.5", [一个四重对称结构，有四个长度为 2l 的漂移空间。参考动量$p_0$的轨道长度为$cal(C) = 2 pi rho_0 + 8 l$。 (O; s, x, y) 是沿着参考轨道的移动坐标系。动量轨道$p = p_0 + Delta p$（此处为$Delta p < 0$）与参考轨道的距离恒定为$Delta x = D_x frac(Delta p, p_0)$], "figures/fig_8_4.svg", width: 86%)
+#fig("8.5", [一个四重对称结构，有四个长度为 2l 的漂移空间。参考动量$p_0$的轨道长度为$cal(C) = 2 pi rho_0 + 8 l$。 (O; s, x, y) 是沿着参考轨道的移动坐标系。动量轨道$p = p_0 + Delta p$（此处为$Delta p < 0$）与参考轨道的距离恒定为$Delta x = D_x frac(Delta p, p_0)$], "figures/fig_8_4.png", width: 86%)
 
 #heading(level: 4, outlined: true, bookmarked: true)[横向聚焦]
 
@@ -88,9 +88,9 @@ $)
 
 这种条件可以通过锥形间隙（如图 SATURNE 1 偶极子，图 8.2）获得，从而产生径向和轴向聚焦（图 8.6 和 8.7）。请注意此处的符号约定，与回旋加速器使用的符号约定相反（式（3.11）。无论是否存在漂移，该条件都成立。添加漂移会定义两个半径，即，
 
-#fig("8.6", [几何聚焦：在聚焦指数为$n = 0$的扇形偶极子中，等动量的平行入射光线经历相同的曲率半径$rho$，因此它们的轨迹会聚，因为外部轨迹在场中具有较长的路径。索引值 n $=$ 1 消除了该效果：平行入射光线平行出射], "figures/fig_8_5.svg", width: 86%)
+#fig("8.6", [几何聚焦：在聚焦指数为$n = 0$的扇形偶极子中，等动量的平行入射光线经历相同的曲率半径$rho$，因此它们的轨迹会聚，因为外部轨迹在场中具有较长的路径。索引值 n $=$ 1 消除了该效果：平行入射光线平行出射], "figures/fig_8_5.png", width: 86%)
 
-#fig("8.7", [轴向运动稳定性需要正确塑造磁力线：$B_y$ 必须随半径减小。拉普拉斯力以速度将正电荷（位于 I 处）拉向页面外，朝向中平面。增加场梯度（n 更接近 1，间隙打开得更快）会增加聚焦], "figures/fig_8_6.svg", width: 86%)
+#fig("8.7", [轴向运动稳定性需要正确塑造磁力线：$B_y$ 必须随半径减小。拉普拉斯力以速度将正电荷（位于 I 处）拉向页面外，朝向中平面。增加场梯度（n 更接近 1，间隙打开得更快）会增加聚焦], "figures/fig_8_6.png", width: 86%)
 
 (i) 磁体曲率半径$rho_0$，
 
@@ -110,7 +110,7 @@ $)
 
 可以使用入口和出口楔角来保证横向聚焦，图8.8：打开磁扇区增加水平聚焦（并减少垂直聚焦）；关闭磁区会产生相反的效果（参见第 14.4.1 节）。
 
-#fig("8.8", [左：调焦楔（$epsilon < 0$）；打开该扇区会增加水平聚焦并减少垂直聚焦。右：散焦楔子 ($epsilon > 0$)，关闭扇区，具有相反的效果。这就是 ZGS 零梯度偶极子聚焦的起源], "figures/fig_8_7.svg", width: 86%)
+#fig("8.8", [左：调焦楔（$epsilon < 0$）；打开该扇区会增加水平聚焦并减少垂直聚焦。右：散焦楔子 ($epsilon > 0$)，关闭扇区，具有相反的效果。这就是 ZGS 零梯度偶极子聚焦的起源], "figures/fig_8_7.png", width: 86%)
 
 在楔子处，轨迹经历与到光轴的距离成比例的偏差，相当于
 
@@ -192,7 +192,7 @@ $)
 
 在周期结构的给定方位角 s 处，观察到的逐向运动位于该椭圆上（图 8.9）。椭圆的形状和方向通过$alpha_(upright("u")) ( s )$（s很小）和$beta_(upright("u")) ( s )$（弱调制）各自的局部值对观测方位角s有弱依赖性，并且其面积$epsilon_(upright("u"))$是一个不变量。 式（8.14）取$alpha_(upright("u")) ( s ) = 0$（椭圆直立处的观测方位角s）表明沿椭圆的运动是顺时针方向。请注意，在坐标系 $( u thin (alpha_(upright("u")) ( s ) u + beta_(upright("u")) ( s ) u') )$ 中，粒子在半径为 $epsilon_(upright("u")) / pi$ 的圆上移动。
 
-#fig("8.9", [在 ZGS 43 m 单元中经过一千次，在长漂移的中心观察到，其中$alpha_x ( s ) = 0$，实现了直立水平 Courant-Snyder 不变量。前五次经过已标记，运动按顺时针方向进行，细胞相位提前$0.21 times 2 pi$。椭圆的长宽比仅弱取决于 s，其面积（此处$epsilon_(upright("x")) = 100 pi thin mu$ m）是运动的不变量], "figures/fig_8_8.svg", width: 86%)
+#fig("8.9", [在 ZGS 43 m 单元中经过一千次，在长漂移的中心观察到，其中$alpha_x ( s ) = 0$，实现了直立水平 Courant-Snyder 不变量。前五次经过已标记，运动按顺时针方向进行，细胞相位提前$0.21 times 2 pi$。椭圆的长宽比仅弱取决于 s，其面积（此处$epsilon_(upright("x")) = 100 pi thin mu$ m）是运动的不变量], "figures/fig_8_8.png", width: 86%)
 
 N 周期环中的相位超前一圈（从椭圆上的一个位置到下一个位置，图 8.9）产生波数
 
@@ -243,7 +243,7 @@ $)
 hat(u) ( s ) = plus.minus sqrt(beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi)
 $)
 
-#fig("8.10", [沿着 ZGS 2 偶极子 43 m 单元的多圈粒子偏移（绝对值 |x(s)| 和 |y(s)|）。运动极值（$[beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi]^(1 / 2)$、式（8.22） 与包络相切，分别是水平（红色，穿过偶极子）和垂直（蓝色）。包络仅受到弱调制。它们具有细胞的对称性], "figures/fig_8_9.svg", width: 86%)
+#fig("8.10", [沿着 ZGS 2 偶极子 43 m 单元的多圈粒子偏移（绝对值 |x(s)| 和 |y(s)|）。运动极值（$[beta_(upright("u")) ( s ) epsilon_(upright("u")) / pi]^(1 / 2)$、式（8.22） 与包络相切，分别是水平（红色，穿过偶极子）和垂直（蓝色）。包络仅受到弱调制。它们具有细胞的对称性], "figures/fig_8_9.png", width: 86%)
 
 由于 $beta_(upright("u")) ( s )$ 是 S 周期的，因此包络 $hat(u) ( s + S ) = hat(u) ( s )$ 也是 S 周期的。在具有对称性的单元中，束流包络具有相同的对称性，如图 8.10 中的 ZGS 所示：相对于单元中心的对称性。包络极值位于$beta_(upright("u")) ( s )$极值处，即$d hat(u) ( s ) / d s prop beta'_(upright("u")) ( s ) = 0$或$alpha_(upright("u")) = 0$为$beta'_(upright("u")) = - 2 alpha_(upright("u"))$。
 
@@ -263,7 +263,7 @@ $)
 
 水平和垂直聚焦不是独立的（式（8.11）：如果$nu_x$ 增加，则$nu_y$ 减少，反之亦然。这是缺乏灵活性的问题，强聚焦通过提供两个允许单独调节的旋钮来克服。
 
-#fig("8.11", [曲调图中工作点的位置。 (A) 旋转对称场：$( nu_x thin nu_y )$ 在半径为 1 的圆上； (B) 索引为$0 < n < 1$且漂移空间为$( nu_x thin nu_y )$的扇形场位于半径为$sqrt(R / rho_0)$的圆上； (C) 聚焦能力强，AG指数$| n | gt.double 1$或分离功能：$nu_x$和$nu_y$较大，独立设置], "figures/fig_8_10.svg", width: 86%)
+#fig("8.11", [曲调图中工作点的位置。 (A) 旋转对称场：$( nu_x thin nu_y )$ 在半径为 1 的圆上； (B) 索引为$0 < n < 1$且漂移空间为$( nu_x thin nu_y )$的扇形场位于半径为$sqrt(R / rho_0)$的圆上； (C) 聚焦能力强，AG指数$| n | gt.double 1$或分离功能：$nu_x$和$nu_y$较大，独立设置], "figures/fig_8_10.png", width: 86%)
 
 偏离动量轨道；周期性色散
 
@@ -287,7 +287,7 @@ $)
 
 $D_x$ 是轨道的色散，一个与 s 无关的量：在轴对称结构中，无论是否包含漂移部分（图 8.5）（例如经典和 AVF 回旋加速器），比率 $Delta x thin / thin Delta p / p_0$ 与方位角 s 无关，即围绕环的色轨道相对于参考轨道是恒定的。
 
-#fig("8.12", [在径向指数为 $n eq.not 0$ 的扇形偶极子中，闭合轨道遵循恒定场弧。位于 $p_0 + Delta p$ 的闭合轨道遵循半径为 $rho_0 + Delta rho$、$Delta rho = Delta p / ( 1 - n ) q B_0$ 的圆弧], "figures/fig_8_11.svg", width: 86%)
+#fig("8.12", [在径向指数为 $n eq.not 0$ 的扇形偶极子中，闭合轨道遵循恒定场弧。位于 $p_0 + Delta p$ 的闭合轨道遵循半径为 $rho_0 + Delta rho$、$Delta rho = Delta p / ( 1 - n ) q B_0$ 的圆弧], "figures/fig_8_11.png", width: 86%)
 
 鉴于$n < 1$，
 
@@ -317,7 +317,7 @@ $)
 
 同步加速器中的磁场 B 在加速过程中发生变化（由磁体电源执行的函数），同时束团动量 p 发生变化（由加速腔执行的函数），从而使束流保持在设计轨道上。考虑到所涉及的能量，磁体供应遵循其定律 B(t)（图 8.13），并且腔体会尽力遵循该定律。通过尽可能确保加速电压$hat(V) ( t ) sin omega_(upright("rf")) t$与公转运动保持同步，
 
-#fig("8.13", [在脉冲同步加速器中循环 B(t)。忽略饱和度，斜坡期间的 B(t) 与磁体电源电流 I(t) 成正比。束流注入发生在 A 区域的低场处，而引出发生在高场平台的顶部能量处。 (AB)：场加速（加速）； (BC)：平顶； (CD)：场坡道下降； (DA’)：热弛豫。 (AA’)：重复周期； (1/AA’)：重复率；斜率：斜坡速度$dot(B) = d B / d t$ (T/s)], "figures/fig_8_12.svg", width: 86%)
+#fig("8.13", [在脉冲同步加速器中循环 B(t)。忽略饱和度，斜坡期间的 B(t) 与磁体电源电流 I(t) 成正比。束流注入发生在 A 区域的低场处，而引出发生在高场平台的顶部能量处。 (AB)：场加速（加速）； (BC)：平顶； (CD)：场坡道下降； (DA’)：热弛豫。 (AA’)：重复周期； (1/AA’)：重复率；斜率：斜坡速度$dot(B) = d B / d t$ (T/s)], "figures/fig_8_12.png", width: 86%)
 
 #eqblock($
 omega_(upright("rf")) = h omega_(upright("rev")) = h c / R frac(B ( t ), sqrt((frac(m_0 c, q rho))^2 + B^2 ( t )))
@@ -390,7 +390,7 @@ $)
 
 – 电子感应加速器振幅的修改。
 
-#fig("8.14", [贝塔振荡的绝热阻尼。在横向相空间中，由于 $Delta (frac(d u, d s))$，粒子运动不变量 $epsilon_u$ 减小], "figures/fig_8_13.svg", width: 86%)
+#fig("8.14", [贝塔振荡的绝热阻尼。在横向相空间中，由于 $Delta (frac(d u, d s))$，粒子运动不变量 $epsilon_u$ 减小], "figures/fig_8_13.png", width: 86%)
 
 协调运输
 
@@ -447,7 +447,7 @@ $)
 hat(V) > 2 pi R rho dot(B)
 $)
 
-#fig("8.15", [相位稳定机制示意图，本例中为$h = 3$。对于在 A、A'、A” 到达间隙时间之一处采取的同步相，会出现以下过渡相稳定性。超出过渡时，稳定相位于 B、B'、B' 位置之一], "figures/fig_8_14.svg", width: 86%)
+#fig("8.15", [相位稳定机制示意图，本例中为$h = 3$。对于在 A、A'、A” 到达间隙时间之一处采取的同步相，会出现以下过渡相稳定性。超出过渡时，稳定相位于 B、B'、B' 位置之一], "figures/fig_8_14.png", width: 86%)
 
 参照图8.15，同步相可置于振荡电压波峰的左侧（A、A’、A”…系列）或右侧（B、B’、B”…系列）。这两种可能性中的一种且只有一种，并且哪一种取决于光学晶格和粒子能量，确保一堆中的粒子保持分组在同步粒子附近。
 
@@ -524,9 +524,9 @@ $)
 
 作为示例，图 8.17 中给出了 GEC 70 MeV 同步加速器的结果：电场脉冲是使用式（8.36） 和 8.37 从逐步射线追踪获得的电子轨迹得出的。光谱亮度如下：式（8.38）和8.39。
 
-#fig("8.16", [加速粒子辐射电场定义中输入的坐标系和矢量（式（8.36）。这里使用ZGOUBI符号（图1.3）：（X，Y）：水平面；Z：垂直轴；$arrow(R) ( t )$是实验室坐标系（O，X，Y，Z）中的粒子位置。此外， $arrow(u)$ 是观察者的位置； $arrow(r) ( t ) = arrow(u) - arrow(R) ( t )$ 是粒子相对于观察者的位置； $arrow(n) ( t ) = arrow(r) ( t ) / | arrow(r) ( t ) |$ 是（归一化）观察方向； $arrow(beta) = ( 1 / c ) d arrow(R) / d t$ 是粒子的归一化速度矢量；], "figures/fig_8_15.svg", width: 86%)
+#fig("8.16", [加速粒子辐射电场定义中输入的坐标系和矢量（式（8.36）。这里使用ZGOUBI符号（图1.3）：（X，Y）：水平面；Z：垂直轴；$arrow(R) ( t )$是实验室坐标系（O，X，Y，Z）中的粒子位置。此外， $arrow(u)$ 是观察者的位置； $arrow(r) ( t ) = arrow(u) - arrow(R) ( t )$ 是粒子相对于观察者的位置； $arrow(n) ( t ) = arrow(r) ( t ) / | arrow(r) ( t ) |$ 是（归一化）观察方向； $arrow(beta) = ( 1 / c ) d arrow(R) / d t$ 是粒子的归一化速度矢量；], "figures/fig_8_15.png", width: 86%)
 
-#fig("8.17", [左：在GEC 70 MeV同步加速器中沿$phi.alt = 0 thin psi approx 0.1 / gamma$方向观察到的$E_(sigma thin pi) ( tau )$脉冲的典型形状（相比之下，在$phi.alt = psi = 0$、$E_sigma ( tau )$）略有不同，而$E_pi ( tau ) equiv 0$）。右：光谱亮度，峰值接近$ℏ omega_c = 2 gamma^3 c / 2 rho approx 2.7$ eV ($lambda_c = 0.47 thin mu$m)；在如此小的$psi approx 0.1 / gamma$下，$pi$辐射分量（蓝色曲线）与$sigma$分量（红色曲线）相比相当弱], "figures/fig_8_16.svg", width: 86%)
+#fig("8.17", [左：在GEC 70 MeV同步加速器中沿$phi.alt = 0 thin psi approx 0.1 / gamma$方向观察到的$E_(sigma thin pi) ( tau )$脉冲的典型形状（相比之下，在$phi.alt = psi = 0$、$E_sigma ( tau )$）略有不同，而$E_pi ( tau ) equiv 0$）。右：光谱亮度，峰值接近$ℏ omega_c = 2 gamma^3 c / 2 rho approx 2.7$ eV ($lambda_c = 0.47 thin mu$m)；在如此小的$psi approx 0.1 / gamma$下，$pi$辐射分量（蓝色曲线）与$sigma$分量（红色曲线）相比相当弱], "figures/fig_8_16.png", width: 86%)
 
 光谱亮度 \[29, 第 3.2.2 节\]
 
@@ -580,7 +580,7 @@ $)
 Delta tau_c = plus.minus 1 / omega_c (1 + gamma^2 psi^2)^(3 / 2) quad upright("with") quad omega_c = frac(3 gamma^3 c, 2 rho) upright(" the critical frequency")
 $)
 
-#fig("8.18", [实验室框架中的电子轨迹$cal(R)$（右）和$cal(R)'$ 中的电子轨迹平行于其速度（左）。辐射在$cal(R)'$中跨越$plus.minus p i / 2$角，被限制在$cal(R)$中开口$plus.minus Delta phi.alt_c approx plus.minus 1 / gamma$的前锥体中], "figures/fig_8_17.svg", width: 86%)
+#fig("8.18", [实验室框架中的电子轨迹$cal(R)$（右）和$cal(R)'$ 中的电子轨迹平行于其速度（左）。辐射在$cal(R)'$中跨越$plus.minus p i / 2$角，被限制在$cal(R)$中开口$plus.minus Delta phi.alt_c approx plus.minus 1 / gamma$的前锥体中], "figures/fig_8_17.png", width: 86%)
 
 考虑到$gamma^2$双多普勒频移收缩，$Delta tau_c$因此对应于轨迹弧长$l_c approx c Delta tau_c times gamma^2 approx rho / gamma$。从观察者的角度来看，在所有频谱上积分的 SR 功率大部分包含在 rms 开度角中 \[26, 第 5.5.2 节\]（图 8.18）
 
@@ -600,7 +600,7 @@ $)
 
 ZGS 中的场指数为零，横向聚焦由八个偶极子末端的楔角确保，这是唯一存在非零水平场分量的位置。后者很弱，因此去极化共振也很弱：“正如我们从表中看到的，\[从自旋态$psi_(upright(1 / 2))$到自旋态$psi_(upright(- 1 / 2))$\]的跃迁概率相当小，直到$gamma = 7.1$”\[17\]，即质子$G gamma = 12.73$、$p = 6.6$GeV/c。所引用的表格规定了跃迁概率$P_(upright(1 / 2 thin - 1 / 2)) < 0.042$，而超出该能量范围的共振特征为$P_(upright(1 / 2 thin - 1 / 2)) > 0.36$。在这些共振的影响下，束流去极化高达 6 GeV/c，如图 8.19 所示。
 
-#fig("8.19", [通过强固有共振 $G gamma_R = 7.2$ ($p = 3.65$ GeV/c) 和 8.8 (4.51 GeV/c)（黑色圆圈）在 ZGS \[33\] 处的偏振损耗。垂直调谐跳跃方法保留偏振（空心圆圈）], "figures/fig_8_18.svg", width: 86%)
+#fig("8.19", [通过强固有共振 $G gamma_R = 7.2$ ($p = 3.65$ GeV/c) 和 8.8 (4.51 GeV/c)（黑色圆圈）在 ZGS \[33\] 处的偏振损耗。垂直调谐跳跃方法保留偏振（空心圆圈）], "figures/fig_8_18.png", width: 86%)
 
 在使用梯度偶极子的同步加速器中，粒子在经历垂直贝塔振荡时会经历径向场$B_x ( y ) = - n B_0 / rho_0 y$ \[17,30,31\]。由于 n 很小，这些径向场分量很弱，它们对自旋运动的影响也很弱。
 
@@ -648,9 +648,9 @@ $)
 s ( theta ) = S_(upright(eta)) ( theta ) + j S_(upright(xi)) ( theta ) #h(2em) ( upright("and") S_y^2 = 1 - s^2 )
 $)
 
-#fig("8.20", [$s ( Delta ) = sqrt(1 - S_y^2 ( Delta ))$ 的图表。 $s = 1$ 在共振 ($Delta = 0$) 上，自旋矢量位于弯曲平面内。 $s = 1 / 2$ 距离 $G gamma_R$ $Delta = plus.minus sqrt(3) epsilon.alt_R$，自旋向量位于 $30^compose$ 到 y 轴], "figures/fig_8_19.svg", width: 86%)
+#fig("8.20", [$s ( Delta ) = sqrt(1 - S_y^2 ( Delta ))$ 的图表。 $s = 1$ 在共振 ($Delta = 0$) 上，自旋矢量位于弯曲平面内。 $s = 1 / 2$ 距离 $G gamma_R$ $Delta = plus.minus sqrt(3) epsilon.alt_R$，自旋向量位于 $30^compose$ 到 y 轴], "figures/fig_8_19.png", width: 86%)
 
-#fig("8.21", [接近整数共振，在任何方位角 $theta$ 绕环旋转 $arrow(S) ( m )$（m 是圈数，$arrow(S) ( m )$ 垂直开始，此处）绕固定轴以频率 $omega = sqrt(Delta^2 + | epsilon.alt_R |^2)$ 进动$arrow(n)_0 ( theta )$，其方向沿环变化。 $arrow(n)_0$ 沿$overline(arrow(S))$ 对齐，$arrow(S) ( m )$ 的平均值翻转], "figures/fig_8_20.svg", width: 75.3%)
+#fig("8.21", [接近整数共振，在任何方位角 $theta$ 绕环旋转 $arrow(S) ( m )$（m 是圈数，$arrow(S) ( m )$ 垂直开始，此处）绕固定轴以频率 $omega = sqrt(Delta^2 + | epsilon.alt_R |^2)$ 进动$arrow(n)_0 ( theta )$，其方向沿环变化。 $arrow(n)_0$ 沿$overline(arrow(S))$ 对齐，$arrow(S) ( m )$ 的平均值翻转], "figures/fig_8_20.png", width: 75.3%)
 
 在自旋运动平稳解的情况下，即围绕环的静止自旋进动轴（图8.21）\[31，第 3.6.1 节\]，s满足\[31\]（图8.20）
 
@@ -684,9 +684,9 @@ $)
 
 内在共振附近的情况有点复杂 \[31, 第 3.6.2 节\]，进动轴不是静止的，它绕其旋转进动，同时绕垂直方向进动，图 8.23。
 
-#fig("8.22", [偏振对共振距离的依赖性。例如 $| S_y | = 0.99$，$Delta = plus.minus 7 | epsilon.alt_R |$ 处有 1% 去极化。 $S_y = 0$，谐振完全去极化（$Delta = 0$），进动轴位于弯曲平面内], "figures/fig_8_21.svg", width: 86%)
+#fig("8.22", [偏振对共振距离的依赖性。例如 $| S_y | = 0.99$，$Delta = plus.minus 7 | epsilon.alt_R |$ 处有 1% 去极化。 $S_y = 0$，谐振完全去极化（$Delta = 0$），进动轴位于弯曲平面内], "figures/fig_8_21.png", width: 86%)
 
-#fig("8.23", [接近固有共振，以频率 $omega$ 绕轴 $arrow(n)$ 自旋 $arrow(S) ( m )$ 进动，轴本身以频率 $G gamma$ 绕垂直轴进动], "figures/fig_8_22.svg", width: 86%)
+#fig("8.23", [接近固有共振，以频率 $omega$ 绕轴 $arrow(n)$ 自旋 $arrow(S) ( m )$ 进动，轴本身以频率 $G gamma$ 绕垂直轴进动], "figures/fig_8_22.png", width: 86%)
 
 共振穿越
 
@@ -704,7 +704,7 @@ $)
 
 是每转能量增益$Delta E$ 的穿越速度。
 
-#fig("8.24", [自旋运动的垂直分量$S_y ( theta )$ 通过弱去极化共振（式（8.53））。垂直线位于共振位置，与轨道角原点重合], "figures/fig_8_23.svg", width: 86%)
+#fig("8.24", [自旋运动的垂直分量$S_y ( theta )$ 通过弱去极化共振（式（8.53））。垂直线位于共振位置，与轨道角原点重合], "figures/fig_8_23.png", width: 86%)
 
 通过弱共振进行自旋运动
 
@@ -767,7 +767,7 @@ $)
   )
 ]
 
-#fig("8.25", [SATURNE 1 的布局示意图，$2 pi / 4$ 轴对称结构，由 4 个径向场指数 90$""^compose$ 偶极子和 4 个漂移空间组成。模拟练习中的单元被视为$pi / 2$象限：半漂移/90$""^compose$\-偶极子/半漂移], "figures/fig_8_24.svg", width: 86%)
+#fig("8.25", [SATURNE 1 的布局示意图，$2 pi / 4$ 轴对称结构，由 4 个径向场指数 90$""^compose$ 偶极子和 4 个漂移空间组成。模拟练习中的单元被视为$pi / 2$象限：半漂移/90$""^compose$\-偶极子/半漂移], "figures/fig_8_24.png", width: 86%)
 
 (a) 使用 DIPOLE 在硬边模型中构建 SATURNE 1 90$""^compose$ 单元偶极子模型。使用表 8.1 和图 8.25 中给出的参数作为导引。为了进行束流监测，将偶极子分成两半 45$""^compose$。在 DIPOLE 中取 RM $=$ 841.93 cm 是明智的，因为这是定义径向指数的参考半径。采用厘米范围内的积分步长——足够小以确保数值收敛，尽可能大以实现更快的多圈射线追踪。
 
@@ -849,9 +849,9 @@ $)
 
 在ZGS隧道拍摄的照片如图8.4所示；环的布局示意图如图 8.26 所示，双偶极子单元的草图如图 8.27 所示。 表 8.2 详细列出了这些模拟中使用的同步加速器的参数。
 
-#fig("8.26", [ZGS \[33\]的示意性布局，一种$pi$周期性结构，由8个零折射率偶极子、4个长直段和4个短直段组成], "figures/fig_8_25.svg", width: 86%)
+#fig("8.26", [ZGS \[33\]的示意性布局，一种$pi$周期性结构，由8个零折射率偶极子、4个长直段和4个短直段组成], "figures/fig_8_25.png", width: 86%)
 
-#fig("8.27", [ZGS 单元布局草图。在定义磁体的入口面和出口面 (EFB) 时，束流从左向右传播。长直段 ($epsilon_1$) 和短直段 ($epsilon_2$) 的楔角不同], "figures/fig_8_26.svg", width: 86%)
+#fig("8.27", [ZGS 单元布局草图。在定义磁体的入口面和出口面 (EFB) 时，束流从左向右传播。长直段 ($epsilon_1$) 和短直段 ($epsilon_2$) 的楔角不同], "figures/fig_8_26.png", width: 86%)
 
 (a) 使用 DIPOLE 在硬边模型中构建 ZGS 45$""^compose$ 单元偶极子模型。使用表 8.2、图 8.26 和 8.27 中给出的参数作为导引。为了进行束流监测，将偶极子分成两半 22.5$""^compose$。将闭合轨道半径作为 DIPOLE 中的参考 RM $=$ 2076 cm：假设轨道在所有能量下都相同。#footnote[请注意，实际上 ZGS 中的参考轨道在加速过程中向外移动\[37\]。]; 采用厘米范围内的积分步长 — 小到足以确保数值收敛，尽可能大以实现快速多圈射线追踪。
 
@@ -978,7 +978,7 @@ GEC同步加速器中的70 MeV轨道半径为29.2厘米。
 
 DIPOLE 用于模拟 90$""^compose$ 单元偶极子，本练习中数据设置为硬边模型（对于包含边缘场的 DIPOLE 模型，请参考 ZGS 案例练习 8.2）。
 
-#fig("8.28", [使用 DIPOLE \[36\] 定义偶极磁铁的数据表示], "figures/fig_8_27.svg", width: 86%)
+#fig("8.28", [使用 DIPOLE \[36\] 定义偶极磁铁的数据表示], "figures/fig_8_27.png", width: 86%)
 
 有关 DIPOLE 数据的一些导引，参见图 8.28：
 
@@ -1007,9 +1007,9 @@ DIPOLE 用于模拟 90$""^compose$ 单元偶极子，本练习中数据设置为
  & ( E q . 14.6 ) quad mat(delim: "(", 0.545794, 11.15444, 0, 0, 0, 9.560222; 0.062944, 0.545794, 0, 0, 0, 1.324865; 0, 0, 0.346711, 10.19506, 0, 0; 0, 0, - 0.086295, 0.346711, 0, 0; 1.324865, 9.560222, 0, 0, 1, 5.17640; 0, 0, 0, 0, 0, 1)
 $)
 
-#tabimg("8.3", [仿真输入数据文件：SATURNE 1 90$""^compose$ DIPOLE 在硬边缘模型中被分成一对相邻的 45$""^compose$ 扇区。 FAISTORE 或（此处）FAISCEAU 插入后两者之间，用于束流监控。参考光轴具有相同的入口（RE）和出口（RS）位置以及零角（TE和TS），它与扇区内半径为$R = R M$的圆弧重合。此输入数据文件名为 SatI$\_$DIP.inc，定义单元序列段 S$\_$SatI$\_$DIP 到 E$\_$SatI$\_$DIP，用于 INCLUDE后续练习中的陈述。当前文件配备 OBJET\[KOBJ=5\] 和 MATRIX\[IFOC=0\] 计算偶极传输矩阵], "figures/tab_8_2.svg", width: 90%)
+#tabimg("8.3", [仿真输入数据文件：SATURNE 1 90$""^compose$ DIPOLE 在硬边缘模型中被分成一对相邻的 45$""^compose$ 扇区。 FAISTORE 或（此处）FAISCEAU 插入后两者之间，用于束流监控。参考光轴具有相同的入口（RE）和出口（RS）位置以及零角（TE和TS），它与扇区内半径为$R = R M$的圆弧重合。此输入数据文件名为 SatI$\_$DIP.inc，定义单元序列段 S$\_$SatI$\_$DIP 到 E$\_$SatI$\_$DIP，用于 INCLUDE后续练习中的陈述。当前文件配备 OBJET\[KOBJ=5\] 和 MATRIX\[IFOC=0\] 计算偶极传输矩阵], "figures/tab_8_2.png", width: 90%)
 
-#tabimg("8.4", [表 8.3 的 DIPOLE 模拟结果], "figures/tab_8_3.svg", width: 90%)
+#tabimg("8.4", [表 8.3 的 DIPOLE 模拟结果], "figures/tab_8_3.png", width: 90%)
 
 边缘领域介绍
 
@@ -1034,7 +1034,7 @@ SATURNE 环模拟使用硬边缘模型，但是，此时可能需要添加 DIPOL
 
 表 8.5 给出了原点位于漂移中间的单元，它包括分裂偶极子，两端添加了一对 2 m 半漂移（图 8.25）。
 
-#tabimg("8.5", [仿真输入数据文件：SATURNE 1 单元，由表 8.3 中的 INCLUDE-ing DIPOLE 和两个半漂移组装而成。该输入数据文件名为 SatI\_cell.inc，定义 SATURNE 1 细胞序列段 S\_SatI\_cell 到 E\_SatI\_cell，用于后续练习中的 INCLUDE 语句], "figures/tab_8_4.svg", width: 90%)
+#tabimg("8.5", [仿真输入数据文件：SATURNE 1 单元，由表 8.3 中的 INCLUDE-ing DIPOLE 和两个半漂移组装而成。该输入数据文件名为 SatI\_cell.inc，定义 SATURNE 1 细胞序列段 S\_SatI\_cell 到 E\_SatI\_cell，用于后续练习中的 INCLUDE 语句], "figures/tab_8_4.png", width: 90%)
 
 封闭轨道；色闭轨道
 
@@ -1058,23 +1058,23 @@ $)
 
 这会产生表 8.6 中给出的输入数据文件。运行此文件根据 FIT 过程生成以下坐标（摘自 ZGOUBI.res 执行列表）：
 
-#codefig("figures/fig_8_28.svg", width: 90%)
+#codefig("figures/fig_8_28.png", width: 90%)
 
 局部坐标 Y、T 和初始坐标 $Y_0$、$T_0$（在 OBJET 下定义）分别优于$5 thin mu$m、$0.5 thin mu$rad，确认了这些色品的周期性轨迹。围绕环的轨道坐标如图 8.29 所示。
 
-#tabimg("8.6", [仿真输入数据文件：首先通过一个单元找到$delta p / p = 0 thin plus.minus 10^(- 4)$处的三个周期轨道； FIT 完成后，完成 4 节单元转动], "figures/tab_8_5.svg", width: 90%)
+#tabimg("8.6", [仿真输入数据文件：首先通过一个单元找到$delta p / p = 0 thin plus.minus 10^(- 4)$处的三个周期轨道； FIT 完成后，完成 4 节单元转动], "figures/tab_8_5.png", width: 90%)
 
-#fig("8.29", [围绕环的轨道的径向坐标，动量，以及 $d p / p = plus.minus 10^(- 3)$。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\] 对于 Y 与距离 s； 7 绘制。表 8.6 给出了类似图表的 gnuplot 脚本], "figures/fig_8_29.svg", width: 86%)
+#fig("8.29", [围绕环的轨道的径向坐标，动量，以及 $d p / p = plus.minus 10^(- 3)$。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\] 对于 Y 与距离 s； 7 绘制。表 8.6 给出了类似图表的 gnuplot 脚本], "figures/fig_8_29.png", width: 86%)
 
 晶格参数
 
 TWISS 命令沿着序列（表 8.5）产生表 8.7 所示的周期波束矩阵结果； MATRIX\[IFOC=11\] 也会。它还生成一个 ZGOUBI.TWISS.out 文件，其中详细说明了沿序列（在光学元件的下游端）的光学功能。该文件的标题详细介绍了该结构的光学参数（表 8.8）。
 
-#tabimg("8.7", [运行表 8.5 SATURNE 1 单元的模拟输入数据文件获得的结果——摘自 ZGOUBI.res 执行列表], "figures/tab_8_6.svg", width: 90%)
+#tabimg("8.7", [运行表 8.5 SATURNE 1 单元的模拟输入数据文件获得的结果——摘自 ZGOUBI.res 执行列表], "figures/tab_8_6.png", width: 90%)
 
-#tabimg("8.8", [ZGOUBI.TWISS.out 列表的标题部分来自表 8.5 的 SATURNE 1 单元模拟。环波数是当前单元值Q1、Q2的4倍。沿光学序列的光学函数（贝塔函数和导数、轨道、相位超前等）遵循 ZGOUBI.TWISS.out 中的此标题], "figures/tab_8_7.svg", width: 90%)
+#tabimg("8.8", [ZGOUBI.TWISS.out 列表的标题部分来自表 8.5 的 SATURNE 1 单元模拟。环波数是当前单元值Q1、Q2的4倍。沿光学序列的光学函数（贝塔函数和导数、轨道、相位超前等）遵循 ZGOUBI.TWISS.out 中的此标题], "figures/tab_8_7.png", width: 90%)
 
-#fig("8.30", [沿 SATURNE 1 细胞的光学功能。它们是从原点（OBJET）的 beta 函数的传输中获得的，使用从 ZGOUBI.plt 中存储的逐步粒子坐标计算出的传输矩阵], "figures/fig_8_30.svg", width: 86%)
+#fig("8.30", [沿 SATURNE 1 细胞的光学功能。它们是从原点（OBJET）的 beta 函数的传输中获得的，使用从 ZGOUBI.plt 中存储的逐步粒子坐标计算出的传输矩阵], "figures/fig_8_30.png", width: 86%)
 
 移动单元格原点
 
@@ -1094,9 +1094,9 @@ $)
 
 表 8.9 给出了一个模拟，源自表 8.5：MATRIX\[IFOC=11\] 已被替换为 TWISS，REBELOTE do 循环重复更改 n。图 8.31 给出了扫描图，表 8.10 详细介绍了一些值。
 
-#tabimg("8.9", [模拟输入数据文件：调扫描，使用REBELOTE重复改变DIPOLE场索引n。束流矩阵和波数由 MATRIX 根据 OBJET\[KOBJ=5\] 生成的 13 个粒子样本的坐标计算得出], "figures/tab_8_8.svg", width: 90%)
+#tabimg("8.9", [模拟输入数据文件：调扫描，使用REBELOTE重复改变DIPOLE场索引n。束流矩阵和波数由 MATRIX 根据 OBJET\[KOBJ=5\] 生成的 13 个粒子样本的坐标计算得出], "figures/tab_8_8.png", width: 90%)
 
-#fig("8.31", [SATURNE 1 中$0.5 lt.eq n lt.eq 0.757$ 的波数和$sqrt(nu_Y^2 + nu_Z^2) approx sqrt(R / rho_0) = 1.141$ 的扫描。实线来自理论近似值（式（8.23），标记来自数值模拟], "figures/fig_8_31.svg", width: 86%)
+#fig("8.31", [SATURNE 1 中$0.5 lt.eq n lt.eq 0.757$ 的波数和$sqrt(nu_Y^2 + nu_Z^2) approx sqrt(R / rho_0) = 1.141$ 的扫描。实线来自理论近似值（式（8.23），标记来自数值模拟], "figures/fig_8_31.png", width: 86%)
 
 (c) 贝塔振荡运动的正弦近似。
 
@@ -1149,7 +1149,7 @@ $)
 
 与正弦近似的一致性如图 8.32 所示。
 
-#fig("8.32", [垂直贝塔振荡运动，围绕 SATURNE 1 环五圈，来自射线追踪（调制振荡）和正弦近似，叠加], "figures/fig_8_32.svg", width: 86%)
+#fig("8.32", [垂直贝塔振荡运动，围绕 SATURNE 1 环五圈，来自射线追踪（调制振荡）和正弦近似，叠加], "figures/fig_8_32.png", width: 86%)
 
 (d) 波束包络，周期椭圆。
 
@@ -1163,11 +1163,11 @@ $)
 
 在单元格的开头和结尾（$epsilon_u / pi = 10^(- 4)$，此处）。这允许检查初始椭圆参数（在 OBJET 下，表 8.11）是否是有效的周期性值，以及光线跟踪是否正确，即通过观察初始椭圆和最终椭圆是否重叠。
 
-#tabimg("8.11", [模拟输入数据文件：对 SATURNE 1 单元中的 60 个粒子进行射线追踪以生成束流包络。将粒子数据沿着 DIPOLE 和分割 DRIFT 存储在 ZGOUBI.plt 中。 INCLUDE 文件和段的定义见表 8.5], "figures/tab_8_10.svg", width: 90%)
+#tabimg("8.11", [模拟输入数据文件：对 SATURNE 1 单元中的 60 个粒子进行射线追踪以生成束流包络。将粒子数据沿着 DIPOLE 和分割 DRIFT 存储在 ZGOUBI.plt 中。 INCLUDE 文件和段的定义见表 8.5], "figures/tab_8_10.png", width: 90%)
 
-#fig("8.33", [左：通过绘制 SATURNE 1 单元上的坐标 Y(s)（较大偏移，红色，沿着漂移和偶极子）或 Z(s)（较小偏移，蓝色）生成的水平和垂直包络，60 个粒子均匀分布在公共 $10^(- 4) thin pi$m 不变量上，水平或垂直（而另一个不变量为零）。右：$Y^2 ( s ) / thin epsilon_Y / pi$和$Z^2 ( s ) / thin epsilon_Z / pi$的图；它们的极值分别与$beta_Y ( s )$和$beta_Z ( s )$一致。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\]（或\[6,4\]），Y 与 s（或 Z 与 s）； 7 绘图；选项 3/14 将 Y（或 Z）求平方并标准化为 $epsilon_(Y thin Z) / pi$], "figures/fig_8_33.svg", width: 86%)
+#fig("8.33", [左：通过绘制 SATURNE 1 单元上的坐标 Y(s)（较大偏移，红色，沿着漂移和偶极子）或 Z(s)（较小偏移，蓝色）生成的水平和垂直包络，60 个粒子均匀分布在公共 $10^(- 4) thin pi$m 不变量上，水平或垂直（而另一个不变量为零）。右：$Y^2 ( s ) / thin epsilon_Y / pi$和$Z^2 ( s ) / thin epsilon_Z / pi$的图；它们的极值分别与$beta_Y ( s )$和$beta_Z ( s )$一致。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\]（或\[6,4\]），Y 与 s（或 Z 与 s）； 7 绘图；选项 3/14 将 Y（或 Z）求平方并标准化为 $epsilon_(Y thin Z) / pi$], "figures/fig_8_33.png", width: 86%)
 
-#fig("8.34", [60 个均匀分布在共同周期不变量上的粒子（$epsilon_Y = 10^(- 4) pi$m 和 $epsilon_Z = 0$，左图，或相反的右图）已在细胞中被跟踪。初始和最终相空间坐标显示在这些图中：初始和最终椭圆叠加。图中给出的光学函数值来自均方根匹配，无论初始坐标还是最终坐标；他们确实同意 TWISS 结果（表 8.8）。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； T 与 Y（或 P 与 Z）为 2/\[2,3\]（或 \[4,5\]）； 7 绘制], "figures/fig_8_34.svg", width: 86%)
+#fig("8.34", [60 个均匀分布在共同周期不变量上的粒子（$epsilon_Y = 10^(- 4) pi$m 和 $epsilon_Z = 0$，左图，或相反的右图）已在细胞中被跟踪。初始和最终相空间坐标显示在这些图中：初始和最终椭圆叠加。图中给出的光学函数值来自均方根匹配，无论初始坐标还是最终坐标；他们确实同意 TWISS 结果（表 8.8）。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； T 与 Y（或 P 与 Z）为 2/\[2,3\]（或 \[4,5\]）； 7 绘制], "figures/fig_8_34.png", width: 86%)
 
 (e) 加速循环。辛性检查。
 
@@ -1193,7 +1193,7 @@ $)
 
 ，因为这里不需要包括同步加速器运动，甚至更好，对自旋问题（f）的预期这确保了恒定的去极化共振交叉速度，因此排除了任何多次交叉的可能性（关于该效果可以参考\[40\]）。
 
-#tabimg("8.12", [模拟输入数据文件：跟踪在同一垂直不变量上发射的 11 个粒子。 INCLUDE 添加 SATURNE 1 单元四次，后者在表 8.5 中定义], "figures/tab_8_11.svg", width: 90%)
+#tabimg("8.12", [模拟输入数据文件：跟踪在同一垂直不变量上发射的 11 个粒子。 INCLUDE 添加 SATURNE 1 单元四次，后者在表 8.5 中定义], "figures/tab_8_11.png", width: 90%)
 
 电子感应加速器阻尼
 
@@ -1203,15 +1203,15 @@ $)
 
 作为积分步长函数的非辛度如图 8.36 所示。初始运动被视为近轴，垂直运动被认为是因为它采用离中平面泰勒展开场\[36，偶极子部分\]，这是一项严格的测试，因为后者预计会进一步恶化洛伦兹方程积分方法（截断泰勒级数方法\[36，式（1.2.4）\]）固有的非辛性。
 
-#fig("8.35", [左：阻尼垂直运动，30,000 圈内从 3.6 MeV 到 3.004 GeV。右图：11 个粒子（方块）的初始坐标采用共同不变量 $epsilon_Z ( 0 ) = 10^(- 4) thin pi$m（在 3.6 MeV，$beta gamma = 0.0877$，因此$beta gamma epsilon_Z ( 0 ) = 8.77 times 10^(- 6) thin pi$m）； 30,000 圈（交叉）后的最终坐标似乎仍然是（偏差可忽略不计）在一个共同不变量上，其值为 $epsilon_Z ( f i n a l ) = 2.149 times 10^(- 6) thin pi$m，或 $beta gamma epsilon_Z ( f i n a l ) = 8.77 times 10^(- 6) thin pi$m（在 3.004 GeV，$beta gamma = 4.08045$），等于初始值$beta gamma epsilon_Z ( 0 )$], "figures/fig_8_35.svg", width: 86%)
+#fig("8.35", [左：阻尼垂直运动，30,000 圈内从 3.6 MeV 到 3.004 GeV。右图：11 个粒子（方块）的初始坐标采用共同不变量 $epsilon_Z ( 0 ) = 10^(- 4) thin pi$m（在 3.6 MeV，$beta gamma = 0.0877$，因此$beta gamma epsilon_Z ( 0 ) = 8.77 times 10^(- 6) thin pi$m）； 30,000 圈（交叉）后的最终坐标似乎仍然是（偏差可忽略不计）在一个共同不变量上，其值为 $epsilon_Z ( f i n a l ) = 2.149 times 10^(- 6) thin pi$m，或 $beta gamma epsilon_Z ( f i n a l ) = 8.77 times 10^(- 6) thin pi$m（在 3.004 GeV，$beta gamma = 4.08045$），等于初始值$beta gamma epsilon_Z ( 0 )$], "figures/fig_8_35.png", width: 86%)
 
-#fig("8.36", [归一化不变量的逐轮演化，$beta gamma epsilon_Z ( t u r n ) / beta gamma epsilon_Z ( 0 )$（初始$epsilon_Z ( 0 )$采用近轴），积分步长为 1、2 和 4 cm], "figures/fig_8_36.svg", width: 86%)
+#fig("8.36", [归一化不变量的逐轮演化，$beta gamma epsilon_Z ( t u r n ) / beta gamma epsilon_Z ( 0 )$（初始$epsilon_Z ( 0 )$采用近轴），积分步长为 1、2 和 4 cm], "figures/fig_8_36.png", width: 86%)
 
 波数的演变
 
 Fortran 工具unesFromFai\_iterate 可用于计算作为圈数或能量函数的曲调，它从 ZGOUBI.fai 读取逐圈粒子数据，并在如此多的圈（例如几十个，例如此处 100 个）、每隔这么多圈（此处为 300 个）上计算离散傅里叶变换 \[41\]。典型结果如图 8.37 所示，曲调具有预期值：$nu_Y = 0.7241$、$nu_Z = 0.8885$。采用 100 keV/转的加速率（即$hat(V) = 200$ kV 和$phi.alt_s = 150^compose$），以节省计算时间。使用选项 NTIM=$- 1$ 进行标度会导致磁场严格遵循 CAVITE 的动量增强。
 
-#fig("8.37", [水平分数环调谐（左垂直轴），$nu_Y approx 0.7241$，和垂直环调谐（右垂直轴），$nu_Z approx 0.8885$，作为匝数的函数，超过 30,000 转（$E : 0.0036 arrow.r 3$ GeV，速率为 100 keV/ 转）], "figures/fig_8_37.svg", width: 86%)
+#fig("8.37", [水平分数环调谐（左垂直轴），$nu_Y approx 0.7241$，和垂直环调谐（右垂直轴），$nu_Z approx 0.8885$，作为匝数的函数，超过 30,000 转（$E : 0.0036 arrow.r 3$ GeV，速率为 100 keV/ 转）], "figures/fig_8_37.png", width: 86%)
 
 (f) 穿过孤立的固有去极化共振。
 
@@ -1231,13 +1231,13 @@ Fortran 工具unesFromFai\_iterate 可用于计算作为圈数或能量函数的
   )
 ]
 
-#codefig("figures/fig_8_38.svg", width: 90%)
+#codefig("figures/fig_8_38.png", width: 90%)
 
 改变粒子不变值
 
 通过孤立共振的七个不同不变值$epsilon_Z / pi = 1 thin 2 thin 10 thin 20 thin 40 thin 80 thin 200 thin mu$m 的粒子自旋运动，在光学序列开始时观察到（FAISTORE\[b\_polarLand.fai\] 位置，表 8.12），如图 8.38 所示。
 
-#fig("8.38", [通过孤立共振 $G gamma_R = 4 - nu_Z$ 逐轮旋转运动，对于从（上到下）$1 thin mu$m 到 $200 thin mu$m 的 7 个不同的粒子不变量值，发生完全自旋翻转。使用zpop获得的图表：菜单7； 1/8 打开b\_polarLand.fai； 2/\[39,23\] $S_Z$ 与回合； 7 绘制], "figures/fig_8_39.svg", width: 86%)
+#fig("8.38", [通过孤立共振 $G gamma_R = 4 - nu_Z$ 逐轮旋转运动，对于从（上到下）$1 thin mu$m 到 $200 thin mu$m 的 7 个不同的粒子不变量值，发生完全自旋翻转。使用zpop获得的图表：菜单7； 1/8 打开b\_polarLand.fai； 2/\[39,23\] $S_Z$ 与回合； 7 绘制], "figures/fig_8_39.png", width: 86%)
 
 固有共振强度满足 $| epsilon.alt_R |^2 = A thin epsilon_Z$，A 为表征晶格的因子（参见第 9.2.7 节、式（9.53））。 另一方面，根据 Froissart-Stora 公式（式（8.51））可得
 
@@ -1302,7 +1302,7 @@ $)
   )
 ]
 
-#fig("8.39", [SATURNE 1 中的共振穿越，$S_Z ( G gamma )$ 的逐回合记录。 4 周期晶格中的系统共振 $G gamma = 4 k plus.minus nu_Z$（红色），以及 1 周期扰动光学晶格中的随机共振 $G gamma = k plus.minus nu_Z$（蓝色）。使用zpop获得的图表：菜单7； 1/8 打开b\_polarLand.fai； 2/\[59,23\] $S_Z$ 与 $G gamma$； 7 绘制], "figures/fig_8_40.svg", width: 86%)
+#fig("8.39", [SATURNE 1 中的共振穿越，$S_Z ( G gamma )$ 的逐回合记录。 4 周期晶格中的系统共振 $G gamma = 4 k plus.minus nu_Z$（红色），以及 1 周期扰动光学晶格中的随机共振 $G gamma = k plus.minus nu_Z$（蓝色）。使用zpop获得的图表：菜单7； 1/8 打开b\_polarLand.fai； 2/\[59,23\] $S_Z$ 与 $G gamma$； 7 绘制], "figures/fig_8_40.png", width: 86%)
 
 系统共振、随机共振
 
@@ -1336,9 +1336,9 @@ $)
 
 – 轨道角原点设定在$G gamma_R$位置，即1699转。
 
-#tabimg("8.15", [模拟输入数据文件：跟踪在垂直不变量$epsilon_y / pi = 10^(- 6) thin$m 上发射的粒子，水平运动无关，此处取零。 INCLUDE 添加 SATURNE 1 单元四次，后者在表 8.5 中定义], "figures/tab_8_14.svg", width: 90%)
+#tabimg("8.15", [模拟输入数据文件：跟踪在垂直不变量$epsilon_y / pi = 10^(- 6) thin$m 上发射的粒子，水平运动无关，此处取零。 INCLUDE 添加 SATURNE 1 单元四次，后者在表 8.5 中定义], "figures/tab_8_14.png", width: 90%)
 
-#fig("8.40", [通过孤立共振$G gamma_R = 4 - nu_Z$逐匝旋转运动，共振强度较弱的情况。调制曲线（蓝色）：来自射线追踪。平滑曲线（黑色）：菲涅尔积分模型], "figures/fig_8_41.svg", width: 86%)
+#fig("8.40", [通过孤立共振$G gamma_R = 4 - nu_Z$逐匝旋转运动，共振强度较弱的情况。调制曲线（蓝色）：来自射线追踪。平滑曲线（黑色）：菲涅尔积分模型], "figures/fig_8_41.png", width: 86%)
 
 (h) 共振附近的静止自旋运动。
 
@@ -1346,7 +1346,7 @@ $)
 
 – 使用 OBJET\[KOBJ=1\] 是因为它允许定义一组具有采样动量偏移的粒子，即：
 
-#codefig("figures/fig_8_42.svg", width: 90%)
+#codefig("figures/fig_8_42.png", width: 90%)
 
 – BORO 更改后，更接近$G gamma_R = 4 - nu_y approx 3.1115$，DIPOLE 场需要设置为 5.27284 kG，
 
@@ -1354,11 +1354,11 @@ $)
 
 图 8.41 显示了自旋垂直分量在绕特征向量$arrow(n)$进动时的逐轮演化\[43，第 3.6.2 节，图 3.3\]。
 
-#fig("8.41", [SATURNE 1 中以固定能量进动的自旋垂直分量的逐轮值，在序列开始时观察到，其中自旋开始垂直 ($S_Z = 1$)。到共振的距离越大（或越小），进动轴越接近垂直（或弯曲平面），振荡频率越大（或越小）$omega = sqrt(Delta^2 + | epsilon.alt_R |^2)$], "figures/fig_8_43.svg", width: 86%)
+#fig("8.41", [SATURNE 1 中以固定能量进动的自旋垂直分量的逐轮值，在序列开始时观察到，其中自旋开始垂直 ($S_Z = 1$)。到共振的距离越大（或越小），进动轴越接近垂直（或弯曲平面），振荡频率越大（或越小）$omega = sqrt(Delta^2 + | epsilon.alt_R |^2)$], "figures/fig_8_43.png", width: 86%)
 
 进动轴垂直分量的快速且足够准确的近似是 $⟨S_Z⟩ #h(-0.17em) |_(upright("period")) = 1 / 2 {m i n [S_Z ( theta )] + m a x [S_Z ( theta )]}$，它产生图 8.42 的 $⟨S_Z⟩ ( Delta )$ 图。
 
-#fig("8.42", [自旋进动轴的垂直分量（绝对值）作为$G gamma$ 的函数，位于共振附近。标记来自跟踪（656 个粒子），实线和$G gamma_R$ 和$nu_Z$ 的数值来自使用式（8.49） 的拟合], "figures/fig_8_44.svg", width: 86%)
+#fig("8.42", [自旋进动轴的垂直分量（绝对值）作为$G gamma$ 的函数，位于共振附近。标记来自跟踪（656 个粒子），实线和$G gamma_R$ 和$nu_Z$ 的数值来自使用式（8.49） 的拟合], "figures/fig_8_44.png", width: 86%)
 
 $⟨S_Z⟩$ 值的匹配 (式（8.49）
 
@@ -1402,11 +1402,11 @@ CAVITE 以 $q hat(V) sin ( phi.alt_s ) = 10$ keV/转（$hat(V) = 20 thin k V$、
 
 图 8.43 显示了在 200 个跟踪的粒子中选取的一些粒子的样本 $S_Z$ 自旋分量。 图 8.44 显示了$⟨S_Z⟩$，束的平均偏振（表 8.16 中给出的 gnuplot 脚本）。
 
-#fig("8.43", [一些粒子的垂直自旋分量从 3.6 MeV 加速到 3 GeV。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[39,23\] $S_Z$ 与回合； 7 绘制], "figures/fig_8_45.svg", width: 86%)
+#fig("8.43", [一些粒子的垂直自旋分量从 3.6 MeV 加速到 3 GeV。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[39,23\] $S_Z$ 与回合； 7 绘制], "figures/fig_8_45.png", width: 86%)
 
-#fig("8.44", [200 个粒子束的平均垂直自旋分量，从 3.6 MeV 加速到 3 GeV], "figures/fig_8_46.svg", width: 86%)
+#fig("8.44", [200 个粒子束的平均垂直自旋分量，从 3.6 MeV 加速到 3 GeV], "figures/fig_8_46.png", width: 86%)
 
-#tabimg("8.16", [一个 gnuplot 脚本，用于沿加速斜坡绘制 200 个粒子集的平均垂直自旋分量（图 8.44）。平均值是由 awk 脚本预先计算的，该脚本从 ZGOUBI.fai 读取必要的数据。], "figures/tab_8_15.svg", width: 90%)
+#tabimg("8.16", [一个 gnuplot 脚本，用于沿加速斜坡绘制 200 个粒子集的平均垂直自旋分量（图 8.44）。平均值是由 awk 脚本预先计算的，该脚本从 ZGOUBI.fai 读取必要的数据。], "figures/tab_8_15.png", width: 90%)
 
 可以使用式（8.58），根据 200 个粒子的上游和下游束极化的平均值，计算出三个交叉共振中任意一个的强度。可以使用不同的垂直发射率（在 MCOBJET 下）重复此跟踪模拟来执行对束的垂直发射率的依赖。
 
@@ -1438,7 +1438,7 @@ DIPOLE 用于模拟两个单元偶极子。在填写 DIPOLE 下的数据列表�
 
 为了构建单元，首先构建两个单元偶极子（它们是镜像对称的，因此构建一个，然后构建另一个），最好按以下步骤进行：
 
-#tabimg("8.17", [仿真输入数据文件：硬边模型中的 45$""^compose$ 扇形弯曲。参考轨迹具有相同的入口和出口位置以及相反的符号角。它与圆弧$R = R M$重合。 MATRIX 计算偶极子的传输矩阵（此表的底部），用于与边缘场模型进行比较], "figures/tab_8_16.svg", width: 90%)
+#tabimg("8.17", [仿真输入数据文件：硬边模型中的 45$""^compose$ 扇形弯曲。参考轨迹具有相同的入口和出口位置以及相反的符号角。它与圆弧$R = R M$重合。 MATRIX 计算偶极子的传输矩阵（此表的底部），用于与边缘场模型进行比较], "figures/tab_8_16.png", width: 90%)
 
 (i) 首先在硬边模型中构建一个 45$""^compose$ 扇区（表 8.17）。位于 DIPOLE 旁边的 FAISCEAU 结果表明，以半径 $R = R M$ 进入 DIPOLE 的轨迹，垂直于 EFB（因此，OBJET 中的 $Y_0 = 0$ 和 $T_0 = 0$）确实以 Y 退出$=$ 0 和 T $=$ 0。此阶段的数据验证可以通过比较用 MATRIX 计算的 DIPOLE 传输矩阵和理论期望（式（14.6）之后：
 
@@ -1448,11 +1448,11 @@ $)
 
 MATRIX 计算结果可以在表 8.18 中找到进行比较。
 
-#tabimg("8.18", [表 8.17 模拟文件结果], "figures/tab_8_17.svg", width: 90%)
+#tabimg("8.18", [表 8.17 模拟文件结果], "figures/tab_8_17.png", width: 90%)
 
 (ii) 接下来，添加边缘场，包括添加到 AT 的 5$""^compose$ 扩展（表 8.19）。在两端添加了长度为 $R M tan ( 5^compose ) = 181.62646548$ cm 的负漂移，以便恢复实际的 45$""^compose$ 扇区开口。 FIT 过程找到恢复精确轨道偏差所需的场值，因为轨道偏差在引入边缘场时会受到扰动。同样，FAISCEAU 允许检查 DIPOLE 数据的正确性：出口坐标为 Y $=$ 0 和 T $=$ 0；然而，在边缘场的影响下，穿过偶极子的路径发生了变化，因此其长度：s $=$ 1630.459 cm 与硬边缘情况相比略有不同（半径为$R M = 2076$ cm 的圆弧，长度为 1630.487 cm）
 
-#tabimg("8.19", [仿真输入数据文件：ZGS 45$""^compose$ 扇形弯曲，具有入口和出口 EFB 楔角和边缘场。参考轨迹具有相同的入口和出口位置以及相反的符号角。它靠近弧$R = R M$，但由于边缘场而与后者不严格重合。 MATRIX 计算偶极子的传输矩阵，以便与硬边缘模型进行比较。添加长度为 $R M tan ( 5^compose ) = 181.62646548$ cm 的负漂移以恢复硬边路径长度], "figures/tab_8_18.svg", width: 90%)
+#tabimg("8.19", [仿真输入数据文件：ZGS 45$""^compose$ 扇形弯曲，具有入口和出口 EFB 楔角和边缘场。参考轨迹具有相同的入口和出口位置以及相反的符号角。它靠近弧$R = R M$，但由于边缘场而与后者不严格重合。 MATRIX 计算偶极子的传输矩阵，以便与硬边缘模型进行比较。添加长度为 $R M tan ( 5^compose ) = 181.62646548$ cm 的负漂移以恢复硬边路径长度], "figures/tab_8_18.png", width: 90%)
 
 (iii) 接下来，添加 EFB 角度：扇区正在闭合（按照惯例楔角$epsilon_1 > 0$ 和$epsilon_2 > 0$），因此 DIPOLE 下的 EFB 倾斜角$theta$ 在入口处为正，在出口处为负（图 8.28）。为了达到正确的波数值（这将在下面讨论），楔角取为$epsilon_1 = 13^compose$和$epsilon_2 = 8^compose$。这些考虑导致以下结果：
 
@@ -1470,15 +1470,15 @@ $)
 
 (iv)，最后，将这个偶极子及其镜像对称组装在一个单元中（图 8.27 和表 8.20）。通过仅排列入口和出口楔角即可获得镜像对称。该单元在两端各有一个半长漂移，在偶极子之间有一个短漂移。为简化起见，三者均等长，均为 3.37 m。
 
-#tabimg("8.20", [仿真输入数据文件：ZGS 单元简化模型，通过将 8.19 中的 DIPOLE 及其表镜像对称组装起来，并添加漂移空间得到。该输入数据文件定义了ZGS单元序列段S\_ZGS\_cell至E\_ZGS\_cell。它还定义了偶极子段 S\_ZGS-DIP\_UP 至 E\_ZGS-DIP\_UP（单元的第一个偶极子）和 S\_ZGS-DIP\_DW 至 E\_ZGS-DIP\_DW（单元的第二个偶极子）。在进一步的 INCLUDE 语句中，该文件以 ZGS\_cell.inc 名称使用], "figures/tab_8_19.svg", width: 73.1%)
+#tabimg("8.20", [仿真输入数据文件：ZGS 单元简化模型，通过将 8.19 中的 DIPOLE 及其表镜像对称组装起来，并添加漂移空间得到。该输入数据文件定义了ZGS单元序列段S\_ZGS\_cell至E\_ZGS\_cell。它还定义了偶极子段 S\_ZGS-DIP\_UP 至 E\_ZGS-DIP\_UP（单元的第一个偶极子）和 S\_ZGS-DIP\_DW 至 E\_ZGS-DIP\_DW（单元的第二个偶极子）。在进一步的 INCLUDE 语句中，该文件以 ZGS\_cell.inc 名称使用], "figures/tab_8_19.png", width: 73.1%)
 
 晶格参数
 
 TWISS 命令沿序列（表 8.20）生成表 8.21 中所示的周期性束流矩阵结果。它还生成一个 ZGOUBI.TWISS.out 文件，其中详细说明了沿序列（在光学元件的下游端）的光学功能。该文件的标题详细说明了该结构的光学参数（表 8.22）。
 
-#tabimg("8.21", [运行表 8.20 的模拟输入数据文件获得的结果，ZGS 单元——摘自 ZGOUBI.res 执行列表], "figures/tab_8_20.svg", width: 90%)
+#tabimg("8.21", [运行表 8.20 的模拟输入数据文件获得的结果，ZGS 单元——摘自 ZGOUBI.res 执行列表], "figures/tab_8_20.png", width: 90%)
 
-#tabimg("8.22", [表 8.20 的 ZGS 单元模拟产生的 ZGOUBI.TWISS.out 文件摘录。请注意，环（4 周期）波数是下面单元格值 Q1、Q2 的 4 倍。沿着光学序列的光学函数（贝塔函数和导数、轨道、相位超前等）被列为标题后面的 ZGOUBI.TWISS.out 的一部分。该列表的顶部和底部部分如下所示], "figures/tab_8_21.svg", width: 90%)
+#tabimg("8.22", [表 8.20 的 ZGS 单元模拟产生的 ZGOUBI.TWISS.out 文件摘录。请注意，环（4 周期）波数是下面单元格值 Q1、Q2 的 4 倍。沿着光学序列的光学函数（贝塔函数和导数、轨道、相位超前等）被列为标题后面的 ZGOUBI.TWISS.out 的一部分。该列表的顶部和底部部分如下所示], "figures/tab_8_21.png", width: 90%)
 
 (b) ZGS 单元的 Betatron 功能。
 
@@ -1506,33 +1506,33 @@ $)
 
 位于单元格的开头和结尾（其中 x 代表 Y 或 Z，此处为 $epsilon_(upright("Y,Z")) / pi = 10^(- 4)$）。这允许检查初始椭圆参数（在 OBJET 下，表 8.23）是否是有效的周期性值，并且光线跟踪是否正确，即通过观察初始和最终椭圆是否重叠（图 8.46）。
 
-#tabimg("8.23", [模拟输入数据文件：穿过 ZGS 单元的射线追踪 60 个粒子以生成束流包络。将粒子数据沿着 DIPOLE 和分割 DRIFT 存储在 ZGOUBI.plt 中。 INCLUDE 文件和段的定义见表 8.20], "figures/tab_8_22.svg", width: 90%)
+#tabimg("8.23", [模拟输入数据文件：穿过 ZGS 单元的射线追踪 60 个粒子以生成束流包络。将粒子数据沿着 DIPOLE 和分割 DRIFT 存储在 ZGOUBI.plt 中。 INCLUDE 文件和段的定义见表 8.20], "figures/tab_8_22.png", width: 90%)
 
-#fig("8.45", [左：通过绘制 ZGS 单元上的坐标 Y(s)（粗线，红色，仅沿着漂移）或 Z(s)（细线，蓝色）生成的水平和垂直包络，60 个粒子均匀分布在公共 $10^(- 4) thin pi$m 不变量上，水平或垂直（而另一个不变量为零）。右：$Y^2 ( s ) / epsilon_Y$ 和$Z^2 ( s ) / epsilon_Z$ 的绘图：极值分别与$beta_Y ( s )$ 和$beta_Z ( s )$ 一致。极值分别为 $hat(beta)_Y = 32.5 thin$m 和 $hat(beta)_Z = 37.1 thin$m。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\]（或\[6,4\]），Y 与 s（或 Z 与 s）； 7 绘图；选项 3/14 将 Y（或 Z）求平方并标准化为 $epsilon_(Y thin Z) / pi$], "figures/fig_8_47.svg", width: 86%)
+#fig("8.45", [左：通过绘制 ZGS 单元上的坐标 Y(s)（粗线，红色，仅沿着漂移）或 Z(s)（细线，蓝色）生成的水平和垂直包络，60 个粒子均匀分布在公共 $10^(- 4) thin pi$m 不变量上，水平或垂直（而另一个不变量为零）。右：$Y^2 ( s ) / epsilon_Y$ 和$Z^2 ( s ) / epsilon_Z$ 的绘图：极值分别与$beta_Y ( s )$ 和$beta_Z ( s )$ 一致。极值分别为 $hat(beta)_Y = 32.5 thin$m 和 $hat(beta)_Z = 37.1 thin$m。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\]（或\[6,4\]），Y 与 s（或 Z 与 s）； 7 绘图；选项 3/14 将 Y（或 Z）求平方并标准化为 $epsilon_(Y thin Z) / pi$], "figures/fig_8_47.png", width: 86%)
 
 色散函数
 
-#fig("8.46", [60 个粒子均匀分布在一个共同的周期不变量上（其值为 $epsilon_Y = 10^(- 4) pi$m 和 $epsilon_Z = 0$，左图，或相反的右图），已从单元的开始到结束进行了跟踪。这些周期不变量的定义是假设周期椭圆参数由先前的 TWISS 确定，如表 8.22 所示；图中给出了坐标均方根匹配得出的值，并且与 TWISS 数据一致。图中显示了起始和结束不变量的良好叠加（起始和结束均方根匹配椭圆参数显示出可以忽略不计的差异），这证实了周期椭圆参数的正确值，即左图：单元的起始（十字）和结束（点）处的水平相空间；右图：单元的起点（十字）和终点（点）处的垂直相空间], "figures/fig_8_48.svg", width: 86%)
+#fig("8.46", [60 个粒子均匀分布在一个共同的周期不变量上（其值为 $epsilon_Y = 10^(- 4) pi$m 和 $epsilon_Z = 0$，左图，或相反的右图），已从单元的开始到结束进行了跟踪。这些周期不变量的定义是假设周期椭圆参数由先前的 TWISS 确定，如表 8.22 所示；图中给出了坐标均方根匹配得出的值，并且与 TWISS 数据一致。图中显示了起始和结束不变量的良好叠加（起始和结束均方根匹配椭圆参数显示出可以忽略不计的差异），这证实了周期椭圆参数的正确值，即左图：单元的起始（十字）和结束（点）处的水平相空间；右图：单元的起点（十字）和终点（点）处的垂直相空间], "figures/fig_8_48.png", width: 86%)
 
 对色闭轨道上的非动量粒子进行射线追踪可提供周期性色散函数。为此，可以使用表 8.23 的输入数据文件，只需将 OBJET 更改为以下内容：
 
-#codefig("figures/fig_8_49.svg", width: 90%)
+#codefig("figures/fig_8_49.png", width: 90%)
 
 偏移$Delta p / p = plus.minus 10^(- 3)$的彩色粒子的位置和角度是由周期色散$eta_Y = 36.85$ m及其导数$eta'_Y approx 0$（表8.22）得出，即$Y_0 = eta_Y thin Delta p / p = plus.minus 3.685$厘米和$T_0 = eta_Y thin Delta p / p = 0$。
 
 使用这个新 OBJET 运行表 8.23 模拟会在 FAISCEAU 处生成以下坐标，位于序列末尾（摘自 ZGOUBI.res 执行列表）：
 
-#codefig("figures/fig_8_50.svg", width: 90%)
+#codefig("figures/fig_8_50.png", width: 90%)
 
 局部坐标 Y、T（FAISCEAU 下，右侧）等于初始坐标 $Y_0$、$T_0$（OBJET 下，左侧），优于$5 thin mu$m、$0.5 thin mu$rad分别准确度（可以参考 ZGOUBI.fai 了解这些值的双精度），从而确认这些色品轨迹的周期性。 图 8.47 显示了通过两个偶极子的粒子轨迹。动量轨迹和非动量轨迹之间的差异如预期产生准常数 $eta_Y approx 36.8$ m，而 $eta'_Y approx 0$。
 
-#fig("8.47", [动量粒子（其在偶极体中的径向位置为 $R_0 approx 20.7628$ m，对应于该图中的 Y=0）和两个粒子在 DIPOLE 范围（即 $A T = 55^compose$ 范围，表 8.20）内的径向偏移图$d p / p = plus.minus 10^(- 3)$。 DIPOLE 端的发散部分位于 5$""^compose$ 边缘场区域。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\] 对于 Y 与距离； 7 绘制], "figures/fig_8_51.svg", width: 86%)
+#fig("8.47", [动量粒子（其在偶极体中的径向位置为 $R_0 approx 20.7628$ m，对应于该图中的 Y=0）和两个粒子在 DIPOLE 范围（即 $A T = 55^compose$ 范围，表 8.20）内的径向偏移图$d p / p = plus.minus 10^(- 3)$。 DIPOLE 端的发散部分位于 5$""^compose$ 边缘场区域。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,2\] 对于 Y 与距离； 7 绘制], "figures/fig_8_51.png", width: 86%)
 
 轨道差
 
 该方法可用于计算色散函数。这需要跟踪具有$plus.minus d p / p$动量偏移的粒子。 gnuplot 脚本可以计算并绘制轨道差，并标准化为 dp/p；结果是周期色散，如图 8.48 所示。
 
-#fig("8.48", [沿 ZGS 晶胞的色散函数，通过轨道差获得。不连续性是伪影，它们位于光学序列 DIPOLE 和 DRIFT 之间的重叠区域（表 8.23）], "figures/fig_8_52.svg", width: 86%)
+#fig("8.48", [沿 ZGS 晶胞的色散函数，通过轨道差获得。不连续性是伪影，它们位于光学序列 DIPOLE 和 DRIFT 之间的重叠区域（表 8.23）], "figures/fig_8_52.png", width: 86%)
 
 (c) 关于模型的一些验证。
 
@@ -1540,7 +1540,7 @@ $)
 
 表 8.23 的模拟文件用于对 5 个粒子进行射线追踪，OBJET 改为如下：
 
-#codefig("figures/fig_8_53.svg", width: 90%)
+#codefig("figures/fig_8_53.png", width: 90%)
 
 除了动量粒子（列表中的第二个）之外，该 OBJET 在 $Delta p / p = plus.minus 1 %$ 色轨道上定义了两个粒子（列表中的第一个和第三个），这是几十厘米的偏移，按要求大，如 $Delta x approx 38 times d p / p$。 OBJET 还定义了 2 个粒子，分别以 $Z_0 = 5$ cm 和 $Z_0 = 20$ cm 发射到细胞中。
 
@@ -1548,7 +1548,7 @@ $)
 
 沿第 5 个粒子轨迹的场具有超调（图 8.49），这是由于较大的垂直偏移（入口边缘场区域中的$Z approx 20$ cm）。它看起来很合理，但在该区域中场的高阶导数很大的情况下，它可能是一个伪影，这是由用于中平面场外推的截断泰勒级数方法产生的\[36，第 1.3.3 节\]。
 
-#fig("8.49", [沿着上游偶极子的 5 个不同轨迹的磁场，包括四个大的水平和垂直偏移情况，以及入口边缘场区域的放大], "figures/fig_8_54.svg", width: 86%)
+#fig("8.49", [沿着上游偶极子的 5 个不同轨迹的磁场，包括四个大的水平和垂直偏移情况，以及入口边缘场区域的放大], "figures/fig_8_54.png", width: 86%)
 
 (d) 贝塔振荡运动的正弦近似。
 
@@ -1580,7 +1580,7 @@ $)
 
 与正弦近似的一致性如图 8.50 所示。
 
-#fig("8.50", [垂直贝塔振荡运动，绕 ZGS 环五圈，来自射线追踪（连续线）和正弦近似，叠加（虚线）], "figures/fig_8_55.svg", width: 86%)
+#fig("8.50", [垂直贝塔振荡运动，绕 ZGS 环五圈，来自射线追踪（连续线）和正弦近似，叠加（虚线）], "figures/fig_8_55.png", width: 86%)
 
 (e) 加速循环。辛性检查。
 
@@ -1606,25 +1606,25 @@ $)
 
 ，因为这里不需要包括同步加速器运动，甚至更好，对自旋问题（f）的预期这确保了恒定的去极化共振交叉速度，因此排除了任何多次交叉的可能性（关于该效果可以参考\[40\]）。
 
-#tabimg("8.24", [模拟输入数据文件：跟踪在同一垂直不变量上发射的 11 个粒子，水平不变量为零。 INCLUDE 添加 ZGS 单元四次，后者在表 8.20 中定义。 MCOBJET 已注释，用于后续旋转跟踪练习], "figures/tab_8_23.svg", width: 90%)
+#tabimg("8.24", [模拟输入数据文件：跟踪在同一垂直不变量上发射的 11 个粒子，水平不变量为零。 INCLUDE 添加 ZGS 单元四次，后者在表 8.20 中定义。 MCOBJET 已注释，用于后续旋转跟踪练习], "figures/tab_8_23.png", width: 90%)
 
 电子感应加速器阻尼
 
 图 8.51 显示了各个粒子在加速范围内的阻尼垂直运动，以及 11 个粒子在椭圆不变量上的初始和最终分布。加速周期结束时与匹配椭圆的偏离 13 GeV（式（8.60） 与 $epsilon_Z / pi = 2.2244 times 10^(- 7)$ m）是微乎其微的。
 
-#fig("8.51", [左：阻尼垂直运动，从 50 MeV 到 13.05 GeV，65,001 圈。右图：11 个粒子（正方形）的初始坐标采用共同不变量 $epsilon_Z ( 0 ) = 10^(- 5) thin pi$m（在 50 MeV 时，$beta gamma = 0.33078$，因此为 $beta gamma epsilon_Z ( 0 ) = 0.33078 times 10^(- 5) thin pi$ m）； 65,000 圈（交叉）后的最终坐标似乎仍然（偏离可忽略不计）在值 $epsilon_Z ( f i n a l ) = 2.2244 times 10^(- 7) thin pi$ m 或 $beta gamma epsilon_Z ( f i n a l ) = 0.33076 times 10^(- 5) thin pi$ m（在 13 GeV，$beta gamma = 14.869842$）的常见不变量上，等于初始值], "figures/fig_8_56.svg", width: 86%)
+#fig("8.51", [左：阻尼垂直运动，从 50 MeV 到 13.05 GeV，65,001 圈。右图：11 个粒子（正方形）的初始坐标采用共同不变量 $epsilon_Z ( 0 ) = 10^(- 5) thin pi$m（在 50 MeV 时，$beta gamma = 0.33078$，因此为 $beta gamma epsilon_Z ( 0 ) = 0.33078 times 10^(- 5) thin pi$ m）； 65,000 圈（交叉）后的最终坐标似乎仍然（偏离可忽略不计）在值 $epsilon_Z ( f i n a l ) = 2.2244 times 10^(- 7) thin pi$ m 或 $beta gamma epsilon_Z ( f i n a l ) = 0.33076 times 10^(- 5) thin pi$ m（在 13 GeV，$beta gamma = 14.869842$）的常见不变量上，等于初始值], "figures/fig_8_56.png", width: 86%)
 
 数值积分的非辛度
 
 作为积分步长函数的非辛度如图 8.52 所示。初始运动被视为近轴，垂直运动被认为是因为它采用离中平面泰勒展开场\[36，偶极子部分\]，这是一项严格的测试，因为后者预计会进一步恶化洛伦兹方程积分方法（截断泰勒级数方法\[36，式（1.2.4）\]）固有的非辛性。
 
-#fig("8.52", [归一化不变量的逐轮演化，$beta gamma epsilon_Z ( t u r n ) / beta gamma epsilon_Z ( 0 )$（初始$epsilon_Z ( 0 )$采用近轴），积分步长为 1、2 和 4 cm], "figures/fig_8_57.svg", width: 86%)
+#fig("8.52", [归一化不变量的逐轮演化，$beta gamma epsilon_Z ( t u r n ) / beta gamma epsilon_Z ( 0 )$（初始$epsilon_Z ( 0 )$采用近轴），积分步长为 1、2 和 4 cm], "figures/fig_8_57.png", width: 86%)
 
 波数的演变
 
 Fortran 工具unesFromFai\_iterate 可用于将曲调计算为匝数或能量的函数，它从 ZGOUBI.fai 读取逐匝粒子数据，并在如此多的匝（例如几十个）上计算离散傅立叶变换，每隔这么多匝 \[41\]。典型结果如图 8.53 所示，曲调具有预期值：$nu_Y = 0.849$、$nu_Z = 0.771$。采用 200 keV/转的加速率（即$hat(V) = 400$ kV 和$phi.alt_s = 150^0$），以节省计算时间。请注意，逐向射线追踪允许确定沿加速周期的所有 $gamma$ 处的调谐值（因此例如发生共振的 $gamma$ 值，请参见 (f)）。无论如何，在这些模拟中，水平和垂直调谐在整个周期中基本上是恒定的：它是由楔角决定的，只要参考轨道不改变，楔角就不会充电。后者在这里成立，因为 SCALING\[NTIM=-1\] 导致磁场严格遵循 CAVITE 的动量增强。
 
-#fig("8.53", [水平环调谐（左垂直轴），$nu_Y approx 0.8494$，和垂直环调谐（右垂直轴），$nu_Z approx 0.77147$，作为匝数的函数，超过 65,000 转（$E : 0.05 arrow.r 13$ GeV，速率为 200 keV/转）。该图显示积分步长为 1、2 和 4 cm 的结果，基本收敛], "figures/fig_8_58.svg", width: 86%)
+#fig("8.53", [水平环调谐（左垂直轴），$nu_Y approx 0.8494$，和垂直环调谐（右垂直轴），$nu_Z approx 0.77147$，作为匝数的函数，超过 65,000 转（$E : 0.05 arrow.r 13$ GeV，速率为 200 keV/转）。该图显示积分步长为 1、2 和 4 cm 的结果，基本收敛], "figures/fig_8_58.png", width: 86%)
 
 (f) 穿过孤立的固有去极化共振。
 
@@ -1672,9 +1672,9 @@ $)
 
 图 8.54 显示了在 200 个跟踪的粒子中选取的一些粒子的样本 $S_Z$ 自旋分量。 图 8.55 显示了$⟨S_Z⟩$，束团的垂直偏振分量（表 8.16 中给出的 gnuplot 脚本）。
 
-#fig("8.54", [20 个粒子的单个垂直自旋分量在 ZGS 中以 200 keV/转的速率从 50 MeV 加速到 17.4 GeV。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[20,23\] $S_Z$ 与能量； 7 绘制], "figures/fig_8_59.svg", width: 86%)
+#fig("8.54", [20 个粒子的单个垂直自旋分量在 ZGS 中以 200 keV/转的速率从 50 MeV 加速到 17.4 GeV。使用zpop获得的图表：菜单7； 1/2 打开b\_ZGOUBI.fai； 2/\[20,23\] $S_Z$ 与能量； 7 绘制], "figures/fig_8_59.png", width: 86%)
 
-#fig("8.55", [200 个粒子束的偏振矢量的平均垂直分量，从 50 MeV 加速到 17.4 GeV。垂直线具体化了去极化共振的位置$G gamma_R = 4 k plus.minus nu_Z$。共振在 $G gamma_R = 8 k plus.minus nu_Z$ 处最强（如标签所示）], "figures/fig_8_60.svg", width: 86%)
+#fig("8.55", [200 个粒子束的偏振矢量的平均垂直分量，从 50 MeV 加速到 17.4 GeV。垂直线具体化了去极化共振的位置$G gamma_R = 4 k plus.minus nu_Z$。共振在 $G gamma_R = 8 k plus.minus nu_Z$ 处最强（如标签所示）], "figures/fig_8_60.png", width: 86%)
 
 #exer("8.3", [来自 GEC 70 MeV 同步加速器的可见光 SR])
 
@@ -1682,7 +1682,7 @@ $)
 
 临界能量为$omega_c / 2 pi = 3 gamma^3 c / ( 4 pi rho ) = 2.6635$ eV，临界波长为$lambda_c = 0.4655 thin mu$m，在可见光范围内。 GEC 玻璃真空室是透明的，这使得可以观察同步加速器光。
 
-#tabimg("8.25", [模拟输入数据文件：计算偶极场中 70 MeV 电子的 29.2 cm 半径轨迹], "figures/tab_8_24.svg", width: 90%)
+#tabimg("8.25", [模拟输入数据文件：计算偶极场中 70 MeV 电子的 29.2 cm 半径轨迹], "figures/tab_8_24.png", width: 90%)
 
 辐射的均方根角孔径为$tilde.op #h(-0.17em) 1 / gamma = 7.247$ rad。通过使用 22 厘米长的磁铁，通过与圆弧相切的方向观察捕获的锥体延伸超过 $Delta phi.alt = 22_([ upright("cm") ]) / ( rho / gamma ) approx plus.minus 52$ 倍 SR 角孔径$1 / gamma$，远远超出电脉冲的峰值区域。因此，这种截断只涉及脉冲的准零尾部区域（图8.17），其傅里叶变换可以认为足够准确。
 

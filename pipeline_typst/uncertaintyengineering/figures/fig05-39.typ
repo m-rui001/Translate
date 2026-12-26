@@ -27,8 +27,8 @@
   draw.line(P(x - d, y + d), P(x + d, y - d), stroke: st(1pt, rgb("#333333")))
 }
 // 位形简图
-#let mechanism(ox, oy, mirror: 1) = {
-  let pt(x, y) = (ox + mirror * x, oy + y)
+#let mechanism(ox, oy, mirror: 1, s: 0.73) = {
+  let pt(x, y) = (ox + mirror * x * s, oy + y * s)
   let A = pt(96, -18)
   let B = pt(120, 8)
   let C = pt(190, -4)
@@ -65,9 +65,10 @@
     draw.line(P(248, py), P(241, py), stroke: st(0.7pt, black))
     txt(228, py, if calc.fract(l) == 0 { str(int(l)) } else { str(l) }, size: 10.5pt)
   }
-  txt(478, 36, [×10#super[-3]], size: 11pt, style: "italic", anchor: "west")
-  txt(506, 496, [eccentric positions $phi_"ecc,i"$ in °], size: 12pt, style: "italic")
-  txt(182, 250, [柔度 $lambda_33$（mm/N）], size: 12pt, rot: 90deg, style: "italic")
+  txt(254, 32, [×10#super[-3]], size: 11pt, style: "italic", anchor: "west")
+  txt(506, 496, [偏心位置 $phi_"ecc,i"$（°）], size: 12pt, style: "italic")
+  // 纵轴标题：自下而上（逆时针 90°），与原图一致
+  txt(188, 250, [柔度 $lambda_33$（mm/N）], size: 12pt, rot: 270deg, style: "italic")
 
   // ---------- 图例 ----------
   draw.rect(P(524, 14), P(832, 106), fill: white, stroke: st(0.8pt, black))
@@ -125,10 +126,9 @@
   )
   for (p, l) in e1 { cross(X(p), Y(l)) }
 
-  // ---------- 右侧标注：bottom dead centre 与编号 1/2/3 ----------
-  txt(710, 302, [bottom], size: 11.5pt, style: "italic")
-  txt(736, 326, [死点], size: 11.5pt, style: "italic")
-  draw.line(P(748, 282), P(760, 252), stroke: st(1pt, black), mark: (end: "stealth", fill: black, scale: 0.45))
+  // ---------- 右侧标注：下止点与编号 1/2/3 ----------
+  txt(705, 316, [下止点], size: 11.5pt, style: "italic")
+  draw.line(P(738, 296), P(754, 260), stroke: st(1pt, black), mark: (end: "stealth", fill: black, scale: 0.45))
   // 编号框
   let tagbox(x0, y0, label) = draw.rect(P(x0, y0), P(x0 + 26, y0 + 34), fill: rgb("#f4f4f4"), stroke: st(0.7pt, rgb("#555555")))
   tagbox(784, 250, "3")
@@ -143,9 +143,9 @@
 
   // ---------- 左右位形插图 ----------
   draw.rect(P(8, 118), P(172, 262), fill: white, stroke: st(0.8pt, black))
-  mechanism(22, 190, mirror: 1)
+  mechanism(13, 190, mirror: 1)
   draw.line(P(172, 160), P(240, 44), stroke: st(0.7pt, rgb("#444444")))
   draw.rect(P(828, 118), P(985, 262), fill: white, stroke: st(0.8pt, black))
-  mechanism(840, 190, mirror: 1)
+  mechanism(833, 190, mirror: 1)
   draw.line(P(828, 160), P(756, 44), stroke: st(0.7pt, rgb("#444444")))
 })

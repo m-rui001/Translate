@@ -47,14 +47,14 @@
   // ---------- 顶部分段标注 ----------
   hbarrow(96, 390, 62)
   txt(238, 42, [开环控制], size: 11pt, style: "italic")
-  draw.line(P(392, 46), P(392, 76), stroke: st(1pt, black))
-  draw.line(P(392, 70), P(399, 70), stroke: st(1pt, black))
-  hbarrow(400, 470, 62)
-  txt(434, 16, [预紧力], size: 11pt, style: "italic")
-  txt(434, 38, [预], size: 11pt, style: "italic")
-  txt(434, 60, [控制], size: 11pt, style: "italic")
-  draw.line(P(472, 46), P(472, 76), stroke: st(1pt, black))
-  draw.line(P(466, 70), P(472, 70), stroke: st(1pt, black))
+  draw.line(P(392, 46), P(392, 82), stroke: st(1pt, black))
+  draw.line(P(392, 76), P(399, 76), stroke: st(1pt, black))
+  hbarrow(400, 470, 64)
+  // “预紧力预控制”分两行，避免与双箭头相压
+  txt(434, 30, [预紧力], size: 11pt, style: "italic")
+  txt(434, 52, [预控制], size: 11pt, style: "italic")
+  draw.line(P(472, 46), P(472, 82), stroke: st(1pt, black))
+  draw.line(P(466, 76), P(472, 76), stroke: st(1pt, black))
   hbarrow(478, 640, 62)
   txt(538, 16, [反馈], size: 11pt, style: "italic")
   txt(538, 38, [控制], size: 11pt, style: "italic")
@@ -102,8 +102,8 @@
     (1.2, 8.0), (1.3, 10.6), (1.45, 8.8), (1.7, 5.5), (2.1, 4.6),
     (2.3, 3.0), (2.6, 1.9), (2.8, 2.0), (3.0, 2.2), (3.2, 2.2), (3.5, 1.8))
   let pts = ()
-  for i in range(0, 700) {
-    let t = i / 195.0
+  for i in range(0, 140) {
+    let t = i / 38.0
     if t > 3.5 { break }
     let m = interp(t, mean-tab)
     let a = interp(t, amp-tab)
@@ -121,19 +121,19 @@
   draw.line(..mpts, stroke: (paint: rgb("#333333"), thickness: 0.55pt, dash: (2pt, 2pt)))
 
   // ---------- 控制器输出（进给速度） ----------
-  draw.content(P(10, 598), text(size: 11pt)[→ controller output (In-feed speed $v$)], anchor: "west", padding: 0pt)
-  // 分段灰色条：v1 (0~2.0s), v2 (2.0~2.5s), v3 (2.5~3.5s)，v2 段略高
-  draw.rect(P(90, 620), P(400, 670), fill: rgb("#8f8f8f"), stroke: none)
-  draw.rect(P(415, 610), P(480, 670), fill: rgb("#8f8f8f"), stroke: none)
-  draw.rect(P(487, 620), P(640, 670), fill: rgb("#8f8f8f"), stroke: none)
+  draw.content(P(10, 598), text(size: 11pt, style: "italic", lang: "zh", region: "cn")[→ 控制器输出（进给速度 $v$）], anchor: "west", padding: 0pt)
+  // 分段灰色条：v1 (0~2.0s), v2 (2.0~2.5s), v3 (2.5~3.5s)，v2 段略高；与竖直分隔线对齐
+  draw.rect(P(90, 620), P(X(2.0), 670), fill: rgb("#8f8f8f"), stroke: none)
+  draw.rect(P(X(2.0), 610), P(X(2.5), 670), fill: rgb("#8f8f8f"), stroke: none)
+  draw.rect(P(X(2.5), 620), P(640, 670), fill: rgb("#8f8f8f"), stroke: none)
   // t1 虚线（约 1.3 s）
   draw.line(P(X(1.32), 620), P(X(1.32), 670), stroke: st(0.7pt, rgb("#bbbbbb")))
-  txt(232, 648, [$v_1$], size: 11pt, fill: white)
-  txt(446, 644, [$v_2$], size: 11pt, fill: white)
-  txt(556, 648, [$v_3$], size: 11pt, fill: white)
+  txt((90 + X(2.0)) / 2, 648, [$v_1$], size: 11pt, fill: white)
+  txt((X(2.0) + X(2.5)) / 2, 644, [$v_2$], size: 11pt, fill: white)
+  txt((X(2.5) + 640) / 2, 648, [$v_3$], size: 11pt, fill: white)
   txt(X(1.32), 690, [$t_1$], size: 10pt, fill: rgb("#777777"))
   txt(X(2.0), 690, [$t_2$], size: 10pt)
   txt(X(2.5), 690, [$t_3$], size: 10pt)
-  vline(X(2.0), 620, 676, t: 0.7pt)
-  vline(X(2.5), 620, 676, t: 0.7pt)
+  vline(X(2.0), 610, 676, t: 0.8pt)
+  vline(X(2.5), 610, 676, t: 0.8pt)
 })

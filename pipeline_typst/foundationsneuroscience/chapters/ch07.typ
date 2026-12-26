@@ -15,50 +15,50 @@
 
 进行电压钳实验时，需要从神经元上取下一段轴突（包括细胞膜及其上的所有电压门控离子通道），放入模拟生理细胞外液的溶液中。膜两侧的离子浓度以及电化学梯度保持不变。
 
-#figimg("7.1", [电压钳实验标本制备。取下一段含有电压门控离子通道的轴突，放入生理细胞外液中，保持相同的离子浓度和电化学梯度，以研究通道功能。], "figures/FoN_OER_7-1_In-vitro-Axon.svg")
+#figimg("7.1", [电压钳实验标本制备。取下一段含有电压门控离子通道的轴突，放入生理细胞外液中，保持相同的离子浓度和电化学梯度，以研究通道功能。], "figures/FoN_OER_7-1_In-vitro-Axon.png")
 
 ==== 测量膜电位
 
 电压钳方法的第一步是测量轴突的膜电位。将记录电极插入轴突内，将参考电极置于细胞外液中。这两个电极之间的电压差就是轴突的膜电位。
 
-#figimg("7.2", [膜电位测量装置。轴突内的记录电极与细胞外液中的参考电极测量跨膜电压差，这是电压钳方法的第一步。], "figures/FoN_OER_7-2_Measure-Membrane-Potential.svg")
+#figimg("7.2", [膜电位测量装置。轴突内的记录电极与细胞外液中的参考电极测量跨膜电压差，这是电压钳方法的第一步。], "figures/FoN_OER_7-2_Measure-Membrane-Potential.png")
 
 ==== 钳制电压
 
 进行实验的研究者可以为细胞设定一个期望的膜电位。设备随后将期望膜电位与电极测得的实际膜电位进行比较。如果二者不同，就向细胞内注入电流，使测得的膜电位改变，直到与期望电位相等。
 
-#figimg("7.3", [电压钳控制系统。该四步过程使用三个电极测量膜电位、设定期望值、比较实际电位与期望电位，并注入校正电流以维持电压恒定。], "figures/FoN_OER_7-3_Clamping-voltage.svg")
+#figimg("7.3", [电压钳控制系统。该四步过程使用三个电极测量膜电位、设定期望值、比较实际电位与期望电位，并注入校正电流以维持电压恒定。], "figures/FoN_OER_7-3_Clamping-voltage.png")
 
 ==== 重复
 
 设备在整个实验期间持续进行这一循环：不断测量实际膜电位并与期望电位比较，再用电流纠正任何变化，从而将电位“钳制”在某一数值。
 
-#figimg("7.4", [持续的电压钳循环。系统在整个实验过程中反复测量、比较并校正膜电位，在离子通道活动时仍维持电压恒定。], "figures/FoN_OER_7-4_Voltage-Clamp-Cycle.svg")
+#figimg("7.4", [持续的电压钳循环。系统在整个实验过程中反复测量、比较并校正膜电位，在离子通道活动时仍维持电压恒定。], "figures/FoN_OER_7-4_Voltage-Clamp-Cycle.png")
 
 #example-box[电压钳实验示例][
   *静息状态*
 
   让我们通过一个例子来逐步理解这个系统。图中是一段浸泡在细胞外液中的轴突。测得的静息膜电位为 −65 mV。
 
-  #figimg("7.5", [基线膜电位测量。在开始电压钳操作前，离体轴突表现出 −65 mV 的典型静息膜电位。], "figures/FoN_OER_7-5_Voltage-Clamp-Example-At-Rest.svg", width: 68%)
+  #figimg("7.5", [基线膜电位测量。在开始电压钳操作前，离体轴突表现出 −65 mV 的典型静息膜电位。], "figures/FoN_OER_7-5_Voltage-Clamp-Example-At-Rest.png", width: 68%)
 
   *设定钳制膜电位值*
 
   在本实验中，期望的膜电位值为 0 mV。
 
-  #figimg("7.6", [设定目标膜电位。实验目标设为 0 mV，而轴突仍处于 −65 mV 的自然静息电位，准备启动电压钳。], "figures/FoN_OER_7-6_Setting-the-Target-Membrane-Potential-1.svg", width: 68%)
+  #figimg("7.6", [设定目标膜电位。实验目标设为 0 mV，而轴突仍处于 −65 mV 的自然静息电位，准备启动电压钳。], "figures/FoN_OER_7-6_Setting-the-Target-Membrane-Potential-1.png", width: 68%)
 
   *比较实际膜电位与设定膜电位*
 
   设备会判断细胞的实际膜电位不正确（−65 mV 与 0 mV 不一致），因此细胞必须去极化才能达到设定值。
 
-  #figimg("7.7", [电压比较与校正评估。系统检测到实际电位（−65 mV）比期望电位（0 mV）更负，并判断需要去极化。], "figures/FoN_OER_7-7_Voltage-Clamp-Example-Comparison.svg", width: 68%)
+  #figimg("7.7", [电压比较与校正评估。系统检测到实际电位（−65 mV）比期望电位（0 mV）更负，并判断需要去极化。], "figures/FoN_OER_7-7_Voltage-Clamp-Example-Comparison.png", width: 68%)
 
   *调节膜电位*
 
   要使轴突从静息膜电位移动到 0 mV，电流电极将向细胞内注入正电流，使细胞去极化，直到膜电位达到设定值。
 
-  #figimg("7.8", [主动电压钳制。注入正电流使轴突迅速从 −65 mV 去极化至 0 mV，并在整个实验中维持该电位。电压轨迹显示，尽管离子通道持续活动，膜电位仍得到成功控制。], "figures/FoN_OER_7-8_Voltage-Clamp-Example-Current.svg", width: 68%)
+  #figimg("7.8", [主动电压钳制。注入正电流使轴突迅速从 −65 mV 去极化至 0 mV，并在整个实验中维持该电位。电压轨迹显示，尽管离子通道持续活动，膜电位仍得到成功控制。], "figures/FoN_OER_7-8_Voltage-Clamp-Example-Current.png", width: 68%)
 ]
 
 === 电压钳期间离子通道继续工作

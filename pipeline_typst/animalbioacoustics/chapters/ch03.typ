@@ -133,7 +133,7 @@ Yegge (2012) 和 Thomas et al. (2016) 报道使用二重唱回放来恢复黄颊
 
 有时，超声波噪声或水下噪声可能存在而动物园或水族馆工作人员并不知情。我们中的一位（JAT，个人观察）提供了两个例子。在一项关于太平洋白
 
-#imgfig("3.11", [开阔大洋（美国夏威夷卡内奥赫湾）和水池中宽吻海豚回声定位咔嗒声的波形和频谱。水池中咔嗒声的频谱在40 kHz处具有较低频率峰值，声源级较低，为170–185 dB re 1 μPa m。经Springer Nature许可转载。Hearing by Whales and Dolphins，W. W. L. Au、A. N. Popper和R. R. Fay编，第364–408页，Echolocation in dolphins，W. W. L. Au；https://doi. org/10.1007/978-1-4612- 1150-1\_9。 \# Springer Nature, 2000。版权所有], "figures/fig_3_11.svg")
+#imgfig("3.11", [开阔大洋（美国夏威夷卡内奥赫湾）和水池中宽吻海豚回声定位咔嗒声的波形和频谱。水池中咔嗒声的频谱在40 kHz处具有较低频率峰值，声源级较低，为170–185 dB re 1 μPa m。经Springer Nature许可转载。Hearing by Whales and Dolphins，W. W. L. Au、A. N. Popper和R. R. Fay编，第364–408页，Echolocation in dolphins，W. W. L. Au；https://doi. org/10.1007/978-1-4612- 1150-1\_9。 \# Springer Nature, 2000。版权所有], "figures/fig_3_11.png")
 侧海豚（Lagenorhynchus obliquidens）的水下听觉研究中，Tremel et al.（1998）发现受试动物在不同日期一致地报告在两个不同的阈值处听到32 kHz信号。对水池中环境噪声的频谱分析揭示了32 kHz附近存在间歇性噪声。因此，在噪声存在的测试日，动物在该频率处的阈值远低于噪声不存在时的测试日。由于该噪声是超声波的，工作人员和研究人员都不知情。在Therrien et al.（2012）的另一项研究中，对宽吻海豚的24小时录音检测到水中几乎连续不断的敲击噪声。动物园工作人员不知道该噪声，潜水员检查水池后发现一个金属门铰链损坏并产生了敲击声。在这两个例子中，工作人员都不知道噪声的存在，而该噪声可能对动物造成困扰并干扰生物声学研究。
 
 研究人员应了解展览环境对动物声学行为的可能影响。例如，生活在高混响混凝土水池中的海豚比在野外进行回声定位的次数更少、幅度更低（图3.11）（Au 2000）。
@@ -257,9 +257,9 @@ Hafner et al. (1997) 指出，附带辅助数据的动物录音收藏是生物�
 ]
 #imgfig("3.3", [野外条件往往与受控实验室环境形成鲜明对比。在美国内华达州，正在努力将蝙蝠（汤氏大耳蝠，Corynorhinus townsendii）从金矿作业中排除（左上）。录音确保在因矿物开采而摧毁隧道系统之前将动物排除。确定了缓解地点（右上），这些地点设有大门并受到保护，供蝙蝠安全栖息。偶尔的采样通过活体捕捉（左下）和声学监测（右下）完成。除左下照片外，所有照片均由作者拍摄（左下：MNH 野外生物学家采集蝙蝠标本，摄影 Florante A. Cruz；https://www.wikiwand.com/en/UPLB\_Museum\_of\_Natural\_History；按 CC BY-SA 4.0 许可；https://creativecommons.org/licenses/by-sa/4.0/）。], "assets/figs/fig_3_3.png")
 #imgfig("3.7", [黍鲱（Sprattus sprattus）鱼群对声音暴露的响应。垂直线表示每个声音序列的开始和结束。(a) 一个中等大小黍鲱鱼群的回声图，在声音开始后突然中断，几秒后重新出现为一个更密集的鱼群，位置略微更靠近海床。(b) 一个中等大小的黍鲱鱼群在声音开始时中断，几秒后重新出现在略微更靠近海床的位置。(c) 一个大型黍鲱鱼群在声音开始时中断，并在更深处以较低密度重新出现。(d) 一个小型黍鲱鱼群因声音暴露而密度增加。引自 Hawkins 等 2014。© Acoustical Society of America, 2014。版权所有。], "assets/figs/fig_3_7.png")
-#imgfig("3.8", [使用两种不同鸟类鸣声的回放实验示意图。录音和扬声器应匹配原始信号的频率范围和电平。由G Pavan提供], "figures/fig_3_8.svg")
+#imgfig("3.8", [使用两种不同鸟类鸣声的回放实验示意图。录音和扬声器应匹配原始信号的频率范围和电平。由G Pavan提供], "figures/fig_3_8.png")
 #imgfig("3.9", [非动物产生的声音会对水生录音产生不利影响，除非研究有一套能够区分噪声与动物发声的系统。仅仅将水听器或标记附着在海洋哺乳动物身上，就可能因水流绕过附着物体而产生流动噪声], "assets/figs/fig_3_9.png")
-#imgfig("3.10", [避免噪声伪影的系泊方案：(a) 记录仪置于海床上，(b) 记录仪通过弹力绳和降落伞状浮标悬挂于浮体下方，(c) 记录仪通过悬链线悬挂（Erbe et al. 2019）。\# Erbe], "figures/fig_3_10_zh.svg")
+#imgfig("3.10", [避免噪声伪影的系泊方案：(a) 记录仪置于海床上，(b) 记录仪通过弹力绳和降落伞状浮标悬挂于浮体下方，(c) 记录仪通过悬链线悬挂（Erbe et al. 2019）。\# Erbe], "figures/fig_3_10_zh.png")
 #v(0.4em)
 #fnblock[A. Hawkins The Aquatic Noise Trust, Kincraig, Blairs, Aberdeen, UK]
 #fnblock[The Author(s) 2022 C. Erbe, J. A. Thomas (eds.), Exploring Animal Behavior Through Sound: Volume 1, https://doi.org/10.1007/978-3-030-97540-1\_3]

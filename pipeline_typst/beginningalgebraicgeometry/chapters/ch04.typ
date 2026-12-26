@@ -69,7 +69,7 @@ $ g(F_1(bold(a)), dots, F_n(bold(a))) = 0. $
   其中第二个等号来自 $(a_1, a_2) in X$，即 $a_2 - a_1^2 = 0$。
 ])
 
-#fig("4.1", [双曲抛物面 $Y = V(y_1 y_2 - y_3)$ 及多项式映射 $F$ 的像曲线], image("../figures/fig-31.svg", width: 34%))
+#fig("4.1", [双曲抛物面 $Y = V(y_1 y_2 - y_3)$ 及多项式映射 $F$ 的像曲线], image("../figures/fig-31.png", width: 34%))
 
 #sidenote[为了区分 $X$ 上与 $Y$ 上的坐标，我们常像上一个例子那样使用下标：$x_1, x_2, dots$ 用于 $X$，$y_1, y_2, dots$ 用于 $Y$。]
 

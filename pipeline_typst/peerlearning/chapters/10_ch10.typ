@@ -60,9 +60,9 @@
 
 #figimg(10.1, [“合作”技能分解与所开发量规示例], "figures/p230_x774.svg", width: 82%)
 #figimg(10.2, [学生视角下 Viewbrics 方法的形成性评价过程], "figures/p231_x778.svg", width: 78%)
-#figimg(10.3, [按量规中子技能回顾示范示例的视频片段], "figures/p232_x782.svg", width: 82%)
+#figimg(10.3, [按量规中子技能回顾示范示例的视频片段], "figures/p232_x782.jpeg", width: 82%)
 #figimg(10.4, [通过反思技能群内子技能进行自我评价], "figures/p233_x786.svg", width: 82%)
-#figimg(10.5, [为每个子技能的四级掌握描述评分], "figures/p233_x787.svg", width: 82%)
+#figimg(10.5, [为每个子技能的四级掌握描述评分], "figures/p233_x787.jpeg", width: 82%)
 #figimg(10.6, [表示学生表现分数的技能表现反馈轮盘], "figures/p234_x791.svg", width: 82%)
 #figimg(10.7, [仪表盘上的复杂技能成长可视化], "figures/p235_x795.jpeg", width: 82%)
 #figimg(10.8, [下次技能练习的学习目标描述], "figures/p235_x796.svg", width: 82%)

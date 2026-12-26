@@ -93,10 +93,10 @@
   // 横轴标题
   draw.content(P(338, 612), text(size: 12pt)[体积 V], anchor: "center")
   // 压力带说明
-  draw.content(P(108, 68), text(size: 12pt)[上限工作], anchor: "center")
-  draw.content(P(108, 99), text(size: 12pt)[压力 p1], anchor: "center")
-  draw.content(P(130, 321), text(size: 12pt)[平均工作], anchor: "center")
-  draw.content(P(130, 352), text(size: 12pt)[压力 p0], anchor: "center")
+  draw.content(P(143, 68), text(size: 12pt)[上限工作], anchor: "center")
+  draw.content(P(143, 99), text(size: 12pt)[压力 p1], anchor: "center")
+  draw.content(P(143, 321), text(size: 12pt)[平均工作], anchor: "center")
+  draw.content(P(143, 358), text(size: 12pt)[压力 p0], anchor: "center")
 
   // 过程功公式（绝对值积分）
   draw.content(

@@ -40,7 +40,7 @@
     txt(66, py, str(f), size: 11pt)
   }
   txt(395, 608, [集成力传感器（mV/V）], size: 12.5pt, style: "italic")
-  txt(26, 266, [参考力（kN）], size: 12.5pt, rot: 90deg, style: "italic")
+  txt(26, 266, [参考力（kN）], size: 12.5pt, rot: 270deg, style: "italic")
 
   // ---------- 图例 ----------
   draw.line(P(100, 26), P(150, 26), stroke: st(1pt, rgb("#c0c0c0")))

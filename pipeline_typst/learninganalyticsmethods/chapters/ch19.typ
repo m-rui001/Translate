@@ -51,7 +51,7 @@
 
 #codeimg("code/ch19_03.png")
 
-#imgtab("1", [数据预览], "figures/table_ch19_01.svg", width: 84%)
+#imgtab("1", [数据预览], "tables/ch19_01.png", width: 84%)
 
 #codeimg("code/ch19_04.png")
 
@@ -92,12 +92,12 @@
 
 不过，多数情况下我们需要自定义图。首先可能需要用参数 `title = "Both countries combined"` 添加标题。其次用参数 `vsize=9` 定义节点大小（可按喜好调整）。第三，通过设置 `edge.labels = TRUE` 选择显示边权重（即偏相关大小），这非常重要，因为它确切显示相关有多强。第四，可选择 `cut = 0.10`，强调高于阈值 0.10 的边，低于该阈值的边以较低颜色强度显示。虽然 `cut` 参数可选且依赖网络，但可用于强调重要的强相关并减少“杂乱”。另一个外观选项是用参数 `minimum = 0.05` 隐藏（但不移除）低于 0.05 的边。`cut` 和 `minimum` 都使网络易于阅读、解释且不那么拥挤。更多选项请查阅 `bootnet.plot()` 或 `qgraph()` 手册。最终结果见图 2。
 
-#imgfig("1", [使用默认设置的网络], "figures/ch19_01.svg", width: 80%)
+#imgfig("1", [使用默认设置的网络], "figures/ch19_01.png", width: 80%)
 
-#imgfig("2", [使用自定义设置的网络], "figures/ch19_02.svg", width: 80%)
+#imgfig("2", [使用自定义设置的网络], "figures/ch19_02.png", width: 80%)
 
-#codeimg("code/ch19_13.svg")
-#codeimg("code/ch19_14.svg")
+#codeimg("code/ch19_13.png")
+#codeimg("code/ch19_14.png")
 
 == 3.6　解释网络关系
 
@@ -105,29 +105,29 @@
 
 为计算可预测性，需要 `mgm` 包的 `mgm()` 函数估计模型。该函数唯一必需参数是每个变量的类型，这里指定为 `type = rep('g', 6)` 或 `c("g","g","g","g","g","g")`，意味着所有变量为高斯型。
 
-#codeimg("code/ch19_15.svg")
+#codeimg("code/ch19_15.png")
 
 每个变量的可预测性可通过查询所得对象获得，如代码所示。我们还可获得平均可预测性，看网络节点平均被其关系解释的程度。在图中使用可预测性可增强网络可读性并提供节点被当前网络解释程度的信息。我们通过把 `pie` 赋值为 $R^2$ 的值 `pie = predictAll$errors$R2` 来实现。还可以看到 RMSE（均方根误差），它使用 `predictAll$errors$RMSE` 衡量预测值与实际值的差异。
 
-#codeimg("code/ch19_16.svg")
-#codeimg("code/ch19_17.svg")
+#codeimg("code/ch19_16.png")
+#codeimg("code/ch19_17.png")
 
-#imgtab("2", [可预测性数据框], "figures/table_ch19_02.svg", width: 60%)
+#imgtab("2", [可预测性数据框], "tables/ch19_02.png", width: 60%)
 
-#codeimg("code/ch19_18.svg")
-#codeimg("code/ch19_19.svg")
-#codeimg("code/ch19_20.svg")
-#codeimg("code/ch19_21.svg")
+#codeimg("code/ch19_18.png")
+#codeimg("code/ch19_19.png")
+#codeimg("code/ch19_20.png")
+#codeimg("code/ch19_21.png")
 
 还可以创建可预测性数据框（表 2）。
 
-#codeimg("code/ch19_22.svg")
+#codeimg("code/ch19_22.png")
 
 如网络图（图 3）和数据框所示，最高可预测性属于胜任感、动机和自主性。我们还看到 SRL 和关系性可预测性低，因此被其连接解释得较少。
 
-#codeimg("code/ch19_23.svg")
+#codeimg("code/ch19_23.png")
 
-#imgfig("3", [节点中以饼图显示可预测性的网络], "figures/ch19_03.svg", width: 80%)
+#imgfig("3", [节点中以饼图显示可预测性的网络], "figures/ch19_03.png", width: 80%)
 
 == 3.7　网络推断
 
@@ -135,135 +135,135 @@
 
 度中心性是节点连接数，不论权重。强度中心性是所有连接绝对权重之和（正或负相关权重之和）。期望影响力类似，但它对原始值求和。例如，若一个节点有连接 0.3、−0.1 和 0.5，则度中心性为 3，强度中心性为 $0.3 + 0.1 + 0.5 = 0.9$，期望影响力中心性为 $0.3 - 0.1 + 0.5 = 0.7$。由于本例网络没有负边，强度与期望影响力中心性等价。要计算中心性度量，使用 `centralityPlot()` 函数并提供网络作为主参数，还需提供希望计算的中心性。该函数默认绘制中心性（图 4）。
 
-#imgfig("4", [中心性图], "figures/ch19_04.svg", width: 82%)
+#imgfig("4", [中心性图], "figures/ch19_04.png", width: 82%)
 
-#imgtab("3", [中心性表], "figures/table_ch19_03.svg", width: 78%)
+#imgtab("3", [中心性表], "tables/ch19_03.png", width: 78%)
 
-#codeimg("code/ch19_24.svg")
-#codeimg("code/ch19_25.svg")
+#codeimg("code/ch19_24.png")
+#codeimg("code/ch19_25.png")
 
 如果只需要数值，可使用 `centralityTable()` 函数获得中心性（表 3）。
 
-#codeimg("code/ch19_26.svg")
+#codeimg("code/ch19_26.png")
 
 计算若干类型中心性的另一种可能方式是使用 `NetworkToolbox` 包（表 4），它提供大量中心性，例如度、强度、接近、特征向量或杠杆中心性。`NetworkToolbox` 甚至有更多中心性度量供读者尝试；关于函数和用法更多信息见该包手册。不过，如上所述，这些中心性的解释不如强度或期望影响力那样清楚或直接。
 
-#imgtab("4", [用 NetworkToolbox 计算的中心性度量], "figures/table_ch19_04.svg", width: 78%)
+#imgtab("4", [用 NetworkToolbox 计算的中心性度量], "tables/ch19_04.png", width: 78%)
 
-#codeimg("code/ch19_27.svg")
+#codeimg("code/ch19_27.png")
 
 如上所述，除了正则化偏相关网络，还有若干其他估计选项。这里演示一些（图 5）；有兴趣的读者可参阅 `estimateNetwork()` 函数手册。首先，可以拟合简单地作为关联（即相关）网络的模型来探索不同变量之间的相关；关联网络除数据探索外不推荐，这里展示作比较。另一个非常有趣的估计方法是 `ggmModSelect()`，推荐用于节点数少的大型数据集。`ggmModSelect` 算法首先估计正则化网络作为起始基线网络，然后估计所有可能的未正则化网络，并基于最低 EBIC 准则选择最佳模型。这里展示的最后一个模型是相对重要性模型 `relimp`，它估计一个有向网络，边为线性回归模型中预测因子的相对重要性大小。你可能注意到 `ggmModSelect` 网络与上面估计的正则化网络相当相似，而相关网络非常密集；相对重要性网络是有向的，显示根据回归结果每个变量预期如何影响其他变量。
 
-#codeimg("code/ch19_28.svg")
+#codeimg("code/ch19_28.png")
 
-#imgfig("5", [若干估计选项的相关网络], "figures/ch19_05.svg", width: 92%)
+#imgfig("5", [若干估计选项的相关网络], "figures/ch19_05.png", width: 92%)
 
-#codeimg("code/ch19_29.svg")
-#codeimg("code/ch19_30.svg")
+#codeimg("code/ch19_29.png")
+#codeimg("code/ch19_30.png")
 
 == 3.8　比较网络
 
 展示了单一网络估计的基本步骤后，现在我们跨不同网络比较。心理网络提供严谨方法，使用稳健方法比较整个网络以及边权重和中心性。鉴于数据有两个国家，我们可以估计每个国家的两个网络并检验它们如何不同。首先，为比较需要像之前那样估计网络。下一节重复每个国家的估计步骤，从芬兰开始然后奥地利。首先，代码对每个网络执行假设检查的基本步骤；结果矩阵均非正定，goldbricker 算法不建议有高度相似节点需要减少。然后下一代码块估计两个正则化偏相关网络；如之前，我们估计两个网络的可预测性，结果显示总体上两个网络平均可预测性相似。
 
-#codeimg("code/ch19_31.svg")
-#codeimg("code/ch19_32.svg")
-#codeimg("code/ch19_33.svg")
-#codeimg("code/ch19_34.svg")
-#codeimg("code/ch19_35.svg")
-#codeimg("code/ch19_36.svg")
+#codeimg("code/ch19_31.png")
+#codeimg("code/ch19_32.png")
+#codeimg("code/ch19_33.png")
+#codeimg("code/ch19_34.png")
+#codeimg("code/ch19_35.png")
+#codeimg("code/ch19_36.png")
 
 现在网络已估计，我们像之前一样并排绘制网络（图 6）。始终最好有共同布局以便解释。可使用 `averageLayout()` 函数从两个网络生成平均布局（见下面代码第一行）；不过我们将使用第一个网络的布局 `LX` 以保持可比性。另请注意我们使用 `qgraph()` 函数，它与 `plot()` 非常相似但有更多选项和参数；两个小差别：在 `qgraph()` 中需要提供 `labels` 参数，否则 `qgraph()` 使用缩短标签；其次 `qgraph()` 需要估计网络或矩阵，为绘制差异网络我们相减两个矩阵 `finlandNetwork$graph-austriaNetwork$graph`（不是网络）。下面代码使用同一布局并排绘制三个网络，并计算简单差异网络。显然两个网络在若干互动上差异显著：芬兰在胜任感与情绪之间以及动机与关系性之间连接更强；而奥地利在动机与胜任感、动机与情绪以及胜任感与自主性、自主性与关系性之间连接更强。
 
-#imgfig("6", [国家网络及比较。边权重表示相关大小，颜色表示符号：蓝色为正，红色为负], "figures/ch19_06.svg", width: 92%)
+#imgfig("6", [国家网络及比较。边权重表示相关大小，颜色表示符号：蓝色为正，红色为负], "figures/ch19_06.png", width: 92%)
 
-#codeimg("code/ch19_37.svg")
+#codeimg("code/ch19_37.png")
 
 中心性的视觉比较可像之前一样进行（图 7）。这里把要比较的网络作为列表提供并指定中心性。结果显示，动机在奥地利网络中中心性值最高，意味着动机是预期驱动连通性的因素；在芬兰网络中，胜任感是驱动网络连通性的最中心变量。
 
-#imgfig("7", [国家间中心性比较图], "figures/ch19_07.svg", width: 84%)
+#imgfig("7", [国家间中心性比较图], "figures/ch19_07.png", width: 84%)
 
-#codeimg("code/ch19_38.svg")
-#codeimg("code/ch19_39.svg")
+#codeimg("code/ch19_38.png")
+#codeimg("code/ch19_39.png")
 
 不过，要严谨比较网络，需要统计检验告诉我们哪些边或中心性度量确实不同而非偶然。为此，NCT（Network Comparison Test 缩写）是一种有效方法，允许就网络结构、边和中心性作详细比较。NCT 使用置换生成大量网络（基于原网络）作为参考分布，然后比较原网络与置换网络。进行检验时提供网络和迭代次数（大量，建议至少 1000 次迭代）。此外，好的做法是指定 `test.edges = TRUE, edges = 'all'` 检验所有边，并指定 `test.centrality = TRUE` 检验中心性，因为默认不检验它们。代码和输出在下一代码块。要检查结果，可通过 `Compared$glstrinv.sep` 获得全局强度（所有边权重之和），芬兰为 2.148451，奥地利为 2.1725；全局强度差异 `Compared$glstrinv.real` 为 0.02404855，统计不显著（`Compared$glstrinv.pval = 0.735`）。网络间任何边的最大差异为 `Compared$nwinv.real` = 0.1713064；`Compared$einv.real` 返回差异矩阵（如上面计算的差异网络）；每条边的 Holm–Bonferroni 调整 p 值可通过 `Compared$einv.pvals` 获得。结果表明大多数边显著不同，除了例如 Relatedness–Emotion、Relatedness–SRL。类似地，中心性差异可用 `Compared$diffcen.real` 获得，p 值用 `Compared$diffcen.pval`，结果显示例如胜任感期望影响力中心性的差异不统计显著。
 
-#codeimg("code/ch19_40.svg")
-#codeimg("code/ch19_41.svg")
-#codeimg("code/ch19_42.svg")
-#codeimg("code/ch19_43.svg")
-#codeimg("code/ch19_44.svg")
-#codeimg("code/ch19_45.svg")
-#codeimg("code/ch19_46.svg")
-#codeimg("code/ch19_47.svg")
-#codeimg("code/ch19_48.svg")
-#codeimg("code/ch19_49.svg")
-#codeimg("code/ch19_50.svg")
-#codeimg("code/ch19_51.svg")
-#codeimg("code/ch19_52.svg")
-#codeimg("code/ch19_53.svg")
-#codeimg("code/ch19_54.svg")
-#codeimg("code/ch19_55.svg")
-#codeimg("code/ch19_56.svg")
+#codeimg("code/ch19_40.png")
+#codeimg("code/ch19_41.png")
+#codeimg("code/ch19_42.png")
+#codeimg("code/ch19_43.png")
+#codeimg("code/ch19_44.png")
+#codeimg("code/ch19_45.png")
+#codeimg("code/ch19_46.png")
+#codeimg("code/ch19_47.png")
+#codeimg("code/ch19_48.png")
+#codeimg("code/ch19_49.png")
+#codeimg("code/ch19_50.png")
+#codeimg("code/ch19_51.png")
+#codeimg("code/ch19_52.png")
+#codeimg("code/ch19_53.png")
+#codeimg("code/ch19_54.png")
+#codeimg("code/ch19_55.png")
+#codeimg("code/ch19_56.png")
 
 == 3.9　变异性网络
 
 变异性网络提供边权重在跨网络间如何变化的好指标（图 8），即变异范围（即个体差异程度）在所纳入人群中的体现。变异性低的边预期在网络间相似，反之亦然。下面代码创建两个矩阵，然后循环两个网络计算标准差。
 
-#codeimg("code/ch19_57.svg")
+#codeimg("code/ch19_57.png")
 
-#imgfig("8", [变异性图], "figures/ch19_08.svg", width: 80%)
+#imgfig("8", [变异性图], "figures/ch19_08.png", width: 80%)
 
-#codeimg("code/ch19_58.svg")
+#codeimg("code/ch19_58.png")
 
 然后绘制网络，其中边权重为所有边的标准差（图 8）。
 
-#codeimg("code/ch19_59.svg")
+#codeimg("code/ch19_59.png")
 
 与比较国家相同，我们可以跨性别比较；如下一代码块所示，我们估计了男性网络、女性网络和差异网络（图 9）。不过差异非常小，甚至微不足道。
 
-#codeimg("code/ch19_60.svg")
+#codeimg("code/ch19_60.png")
 
-#imgfig("9", [性别网络及比较], "figures/ch19_09.svg", width: 92%)
+#imgfig("9", [性别网络及比较], "figures/ch19_09.png", width: 92%)
 
-#codeimg("code/ch19_61.svg")
+#codeimg("code/ch19_61.png")
 
 下面执行网络比较检验，看到所有边差异的 p 值统计不显著。
 
-#codeimg("code/ch19_62.svg")
-#codeimg("code/ch19_63.svg")
-#codeimg("code/ch19_64.svg")
+#codeimg("code/ch19_62.png")
+#codeimg("code/ch19_63.png")
+#codeimg("code/ch19_64.png")
 
 == 3.10　稳健性与准确性评价
 
 评价估计网络稳定性和准确性最常用的程序是自助法，即基于原始数据创建大量（1000 或更多）自助网络。所得自助网络边权重随后用于创建置信区间以评估边的准确性。估计网络中的每个边权重与自助边的置信区间对比。上下界不跨零的边被认为统计显著，置信区间上界或下界跨过 0 线的边被认为不显著。
 
-#codeimg("code/ch19_65.svg")
+#codeimg("code/ch19_65.png")
 
-#imgfig("10", [边权重], "figures/ch19_10.svg", width: 84%)
+#imgfig("10", [边权重], "figures/ch19_10.png", width: 84%)
 
-#codeimg("code/ch19_66.svg")
+#codeimg("code/ch19_66.png")
 
 如图 10 所示，只有 autonomy–emotion 和 emotion–SRL 的边跨过 0 线，因此不显著。我们还可以绘制边差异图，检验边权重是否彼此不同（图 11）。如图所示，若任意两条边之差的 95% 自助置信区间跨过零线，则方块为灰色；若不跨过 0（显著），则方块为黑色。例如 autonomy–emotion 与 emotion–SRL 方块为灰色表示差异不显著，而 emotion–SRL 与 relatedness–SRL 的方块为黑色表示两条边统计显著不同。
 
-#codeimg("code/ch19_67.svg")
+#codeimg("code/ch19_67.png")
 
 中心性的准确性通过剔除案例检验评估。在剔除案例检验中，从数据中剔除若干比例的案例，并计算观测中心性度量与从取子集数据所得度量之间的相关。若剔除一小部分案例后相关明显下降，则该中心性度量不可靠。
 
-#codeimg("code/ch19_68.svg")
+#codeimg("code/ch19_68.png")
 
-#imgfig("11", [边之间的差异], "figures/ch19_11.svg", width: 84%)
+#imgfig("11", [边之间的差异], "figures/ch19_11.png", width: 84%)
 
-#codeimg("code/ch19_69.svg")
+#codeimg("code/ch19_69.png")
 
 相关稳定性系数是使用剔除案例检验判断中心性度量稳定性的指标，估计为保留样本 0.7 的最大下降比例。
 
-#codeimg("code/ch19_70.svg")
+#codeimg("code/ch19_70.png")
 
 若绘制结果（图 12），可以看到相关稳定性系数为 0.95，非常高，表明边的稳定性。
 
-#codeimg("code/ch19_71.svg")
+#codeimg("code/ch19_71.png")
 
-#imgfig("12", [平均相关稳定性系数], "figures/ch19_12.svg", width: 84%)
+#imgfig("12", [平均相关稳定性系数], "figures/ch19_12.png", width: 84%)
 
 == 3.11　讨论
 

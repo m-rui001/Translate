@@ -46,7 +46,7 @@
   // ============ (c) 右中：扰动强度 ============
   ax(545, 360, 858, 208)
   draw.content(P(520, 280), text(size: 14pt, rotate(-90deg, reflow: true)[扰动强度]), anchor: "center", padding: 0pt)
-  txt(816, 384, [时间], size: 14pt)
+  txt(816, 378, [时间], size: 13pt)
   // 阶跃曲线
   ln((545, 360), (602, 360), t: 1.4pt)
   ln((602, 360), (624, 288), t: 1.4pt)
@@ -56,8 +56,9 @@
   dia(600, 360)
   // 开始扰动 竖直点线
   draw.line(P(600, 300), P(600, 360), stroke: (paint: black, thickness: 0.7pt, dash: (2pt, 2pt)))
-  txt(586, 306, [开始], size: 13pt, rot: 90deg)
-  txt(586, 338, [扰动], size: 13pt, rot: 90deg)
+  // 两个竖排文字并排放在点线左侧，避免相互重叠
+  txt(562, 322, [开始], size: 9pt, rot: 90deg)
+  txt(586, 322, [扰动], size: 9pt, rot: 90deg)
   txt(760, 412, [(c)], size: 14pt)
 
   // 贯穿竖线（触发时刻）
@@ -86,12 +87,12 @@
   txt(384, 416, [$f_"min"$], size: 15pt, style: "italic")
   // 设计点竖线与标注
   ln((cx, 376), (cx, 555), t: 1pt)
-  txt(cx + 14, 348, [设计点], size: 11pt)
-  draw.line(P(cx - 50, 356), P(cx - 6, 380), stroke: st(0.6pt, black))
+  txt(cx + 28, 346, [设计点], size: 11pt)
+  draw.line(P(cx + 8, 368), P(cx, 378), stroke: st(0.6pt, black))
   // 适应后的系统性能 源于预防措施
-  txt(150, 292, [适应后的系统性能], size: 11pt)
-  txt(150, 318, [源于预防措施], size: 11pt)
-  draw.line(P(120, 344), P(170, 372), stroke: st(0.6pt, black))
+  txt(150, 270, [适应后的系统性能], size: 11pt)
+  txt(150, 296, [源于预防措施], size: 11pt)
+  draw.line(P(120, 322), P(192, 398), stroke: st(0.6pt, black))
   // 底部虚线
   draw.line(P(100, 522), P(400, 522), stroke: (paint: black, thickness: 0.8pt, dash: (9pt, 5pt)))
   // 辅助竖线（灰色曲线峰与黑色曲线两侧）
@@ -108,11 +109,12 @@
   let x3 = 760
   let x4 = 774
   // 灰
-  ln((530, 425), (x1, 425), t: 1.2pt)
-  ln((x1, 425), (x2, 468), t: 1.2pt)
-  ln((x2, 468), (x3, 468), t: 1.2pt)
-  ln((x3, 468), (x4, 425), t: 1.2pt)
-  ln((x4, 425), (822, 425), t: 1.2pt)
+  let gst = st(1.1pt, rgb("#9a9a9a"))
+  draw.line(P(530, 425), P(x1, 425), stroke: gst)
+  draw.line(P(x1, 425), P(x2, 468), stroke: gst)
+  draw.line(P(x2, 468), P(x3, 468), stroke: gst)
+  draw.line(P(x3, 468), P(x4, 425), stroke: gst)
+  draw.line(P(x4, 425), P(822, 425), stroke: gst)
   // 黑
   ln((530, 462), (x1, 462), t: 1.4pt)
   ln((x1, 462), (x2, 508), t: 1.4pt)
@@ -121,6 +123,6 @@
   ln((x4, 468), (822, 468), t: 1.4pt)
   // 虚线基准
   draw.line(P(530, 508), P(822, 508), stroke: (paint: black, thickness: 0.8pt, dash: (9pt, 5pt)))
-  txt(768, 444, [设定点], size: 14pt)
+  txt(782, 410, [设定点], size: 13pt)
   txt(700, 690, [(b)], size: 15pt)
 })

@@ -1,6 +1,6 @@
 #import "../template.typ": *
 
-#figimg("9.4", [催眠流行的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig4.svg", width: 90%)
+#figimg("9.4", [催眠流行的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig4.png", width: 90%)
 
 #figimg("9.5", [寒潮的 Issue Crawler 地图。鸣谢：Christopher Haworth。], "figures/ch9_fig5.svg", width: 90%)
 

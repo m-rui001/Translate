@@ -135,18 +135,14 @@
   link(637, 382, 637, 742, lw: 1.4pt)
   link(458, 535, 818, 528, lw: 1.5pt)
 
-  // ===================== 模型组边界（B1 实线 / B15 虚线） =====================
-  let b1 = (
-    (575, 62), (640, 45), (730, 35), (815, 42), (858, 72), (888, 115),
-    (905, 160), (890, 200), (845, 228), (805, 285), (740, 302), (675, 300),
-    (625, 268), (606, 210), (568, 150), (556, 95),
-  )
+  // ===================== 模型组 B15 / B11 虚线边界 =====================
+  // 原图只有一条闭合虚线包络，包住 ε^U_15、m、F_P1、m、ε^U_11、ε^U_1
   let b15 = (
-    (598, 70), (650, 48), (742, 38), (830, 50), (880, 88), (918, 128),
-    (926, 166), (898, 196), (845, 214), (795, 232), (760, 272), (742, 306),
-    (708, 312), (662, 292), (628, 242), (612, 190), (580, 140), (574, 96),
+    (636, 90), (645, 55), (690, 28), (760, 16), (840, 20), (900, 48),
+    (935, 90), (950, 135), (935, 175), (900, 190), (850, 200), (800, 215),
+    (780, 240), (765, 270), (752, 295), (730, 303), (706, 292), (688, 268),
+    (678, 240), (660, 210), (646, 165), (640, 125),
   )
-  draw.line(..smooth-closed(b1).map(p => P(p.at(0), p.at(1))), close: true, stroke: 0.8pt + c-ink)
   draw.line(
     ..smooth-closed(b15).map(p => P(p.at(0), p.at(1))), close: true,
     stroke: (paint: c-ink, thickness: 0.8pt, dash: (3pt, 2.5pt)),
@@ -183,14 +179,14 @@
   circle-node(632, 1000, 29, $F_("S6")$)
 
   // ===================== 顶部标注与引线 =====================
-  draw.content(P(640, 34), text(size: 11.5pt, style: "italic")[B15], anchor: "center")
-  draw.line(P(662, 44), P(690, 62), stroke: 0.9pt + c-ink)
-  draw.content(P(560, 68), text(size: 11.5pt, style: "italic")[B1], anchor: "center")
-  draw.line(P(585, 78), P(640, 120), stroke: 0.9pt + c-ink)
+  draw.content(P(616, 26), text(size: 11.5pt, style: "italic")[B15], anchor: "center")
+  draw.line(P(646, 36), P(726, 66), stroke: 0.9pt + c-ink)
+  draw.content(P(568, 72), text(size: 11.5pt, style: "italic")[B1], anchor: "center")
+  draw.line(P(592, 82), P(750, 166), stroke: 0.9pt + c-ink)
   draw.content(P(925, 20), text(size: 11.5pt, style: "italic")[FE1], anchor: "center")
-  draw.line(P(900, 28), P(860, 44), stroke: 0.9pt + c-ink)
-  draw.content(P(925, 48), text(size: 11.5pt, style: "italic")[B11], anchor: "center")
-  draw.line(P(905, 58), P(890, 100), stroke: 0.9pt + c-ink)
+  draw.line(P(900, 28), P(862, 30), stroke: 0.9pt + c-ink)
+  draw.content(P(938, 52), text(size: 11.5pt, style: "italic")[B11], anchor: "center")
+  draw.line(P(912, 64), P(866, 148), stroke: 0.9pt + c-ink)
 
   // ===================== 左侧图例 =====================
   let legend(cy, label, l1, l2: none) = {

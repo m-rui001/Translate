@@ -4,6 +4,7 @@
 //  Mastering Uncertainty in Mechanical Engineering, Springer, 2021 (CC BY 4.0)
 // ============================================================
 #import "figures.typ": figmap, figw
+#import "figures_restore.typ": restoremap
 
 #let accent = rgb("#1e4d7b")
 #let accent2 = rgb("#8a3b2a")
@@ -61,7 +62,7 @@
 ]
 
 #let fig(id, caption, width: none) = {
-  let path = "/" + figmap.at(id)
+  let path = "/" + if id in restoremap { restoremap.at(id) } else { figmap.at(id) }
   let w = if width != none { width } else { figw.at(id) }
   figblock(id, caption, image(path, width: w))
 }

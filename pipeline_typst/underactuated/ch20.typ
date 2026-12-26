@@ -99,7 +99,7 @@ frac(partial y, partial u) = 1 / u frac(partial u, partial x) $)
 
 这就引出了近似梯度下降，即“随机”梯度下降的问题。把代价地形看作一个李雅普诺夫函数（注：#super[†] 李雅普诺夫函数 $V \( alpha \) = g \( alpha \) - g \( alpha^(*) \)$ 常用于优化算法的收敛性/稳定性分析。），那么任何每一步都向下坡方向移动的更新最终都会到达最优点。更一般地，任何平均而言向下坡方向移动的更新最终都会到达某个极小值……而且，那些偶尔向上坡、但平均而言向下坡的“随机”梯度下降更新，有时甚至具有一些可取的性质，比如能跳出较小的局部极小值。下图给出了一些直观的图形解释；关于随机梯度方法的严格论述，可参见 \[271\]。
 
-#ufig-box([#image("figures/weight_perturbation_quadratic_a.svg", width: 90%)], caption: [二次代价函数的随机梯度下降。])
+#ufig-box([#image("figures/weight_perturbation_quadratic_a.jpg", width: 90%)], caption: [二次代价函数的随机梯度下降。])
 
 === 20.1.4 权重扰动算法
 

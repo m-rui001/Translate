@@ -67,7 +67,7 @@ Half-Cauchy 分布由两个参数控制。第一个是位置参数$x_0$，它指
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch13_ch13-0033_0_unnamed-chunk-432-1.svg", width: 55%),), [图 13.1　统计图形])
+#fig-block((image("../figures/ch13_ch13-0033_0_unnamed-chunk-432-1.png", width: 55%),), [图 13.1　统计图形])
 
 #v(2.0mm)
 
@@ -138,7 +138,7 @@ $hat(R)$ 值代表我们在讨论贝叶斯网络元分析 (Assessing Model Conve
 
 #r-code("pp_check(m.brm)")
 
-#fig-block((image("../figures/ch13_ch13-0068_0_ppcheck_sep.svg", width: 50%),), [图 13.2　贝叶斯模型的后验预测检验图])
+#fig-block((image("../figures/ch13_ch13-0068_0_ppcheck_sep.png", width: 50%),), [图 13.2　贝叶斯模型的后验预测检验图])
 
 
 === 13.3.3　解释结果
@@ -171,7 +171,7 @@ $hat(R)$ 值代表我们在讨论贝叶斯网络元分析 (Assessing Model Conve
 
 #r-code("ggplot(aes(x = smd), data = post.samples) +\n  geom_density(fill = \"lightblue\",                # set the color\n               color = \"lightblue\", alpha = 0.7) +  \n  geom_point(y = 0,                               # add point at mean\n             x = mean(post.samples$smd)) +\n  labs(x = expression(italic(SMD)),\n       y = element_blank()) +\n  theme_minimal()\n\nggplot(aes(x = tau), data = post.samples) +\n  geom_density(fill = \"lightgreen\",               # set the color\n               color = \"lightgreen\", alpha = 0.7) +  \n  geom_point(y = 0, \n             x = mean(post.samples$tau)) +        # add point at mean\n    labs(x = expression(tau),\n       y = element_blank()) +\n  theme_minimal()")
 
-#fig-block((image("../figures/ch13_ch13-0085_0_posterior1_sep.svg", width: 100%), image("../figures/ch13_ch13-0085_1_posterior2_sep.svg", width: 100%),), [图 13.3　模型参数的后验分布图（一）], cols: 2)
+#fig-block((image("../figures/ch13_ch13-0085_0_posterior1_sep.png", width: 100%), image("../figures/ch13_ch13-0085_1_posterior2_sep.png", width: 100%),), [图 13.3　模型参数的后验分布图（一）], cols: 2)
 
 我们看到后验分布遵循单峰且大致正态分布，在 $μ$ 和 $τ$ 的估计值附近达到峰值。
 
@@ -181,7 +181,7 @@ $hat(R)$ 值代表我们在讨论贝叶斯网络元分析 (Assessing Model Conve
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch13_ch13-0091_0_ecdf_sep.svg", width: 50%),), [图 13.4　后验分布的经验累积分布函数图])
+#fig-block((image("../figures/ch13_ch13-0091_0_ecdf_sep.png", width: 50%),), [图 13.4　后验分布的经验累积分布函数图])
 
 我们可以使用`ecdf`函数在#emph("R")中定义一个ECDF，然后检查我们的池效应小于0.30的概率。代码如下所示：
 
@@ -232,7 +232,7 @@ $hat(R)$ 值代表我们在讨论贝叶斯网络元分析 (Assessing Model Conve
 
 #v(4.0mm)
 
-#fig-block((image("../figures/ch13_ch13-0117_0_tidybayes_sep.svg", width: 80%),), [图 13.5　tidybayes 后验分布与区间图])
+#fig-block((image("../figures/ch13_ch13-0117_0_tidybayes_sep.png", width: 80%),), [图 13.5　tidybayes 后验分布与区间图])
 
 #callout("boximportant", [#strong[观察到的效应大小与基于模型的效应大小]])[
 #v(4.0mm)

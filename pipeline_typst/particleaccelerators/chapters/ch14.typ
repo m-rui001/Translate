@@ -24,13 +24,13 @@ ZGOUBI 的坐标命名法，以及光学元件和视场图中使用的笛卡尔�
 mat(delim: "|", X_f - X_i = L; Y_f - Y_i = L tan T; Z_f - Z_i = L tan P / cos T; upright("path length") d = L / (cos T cos P))
 $)
 
-#fig("14.1", [ZGOUBI (O;X,Y,Z) 坐标系中的 L 长巷道，原点位于巷道上游端。粒子从 $A ( Y_i thin Z_i )$ 飞向 $B ( Y_f thin Z_f )$，与 (X, Y) 平面成角度 P。其直线路径在 (X, Y) 平面中的投影 W 与 X 轴成角度 T], "figures/fig_14_0.svg", width: 86%)
+#fig("14.1", [ZGOUBI (O;X,Y,Z) 坐标系中的 L 长巷道，原点位于巷道上游端。粒子从 $A ( Y_i thin Z_i )$ 飞向 $B ( Y_f thin Z_f )$，与 (X, Y) 平面成角度 P。其直线路径在 (X, Y) 平面中的投影 W 与 X 轴成角度 T], "figures/fig_14_0.png", width: 86%)
 
 线性逼近
 
 写出线性近似中从初始位置到最终位置的坐标传输（其中z无差别地代表x或y，下标i代表初始坐标，f代表最终坐标）（图14.2）
 
-#fig("14.2", [长度为 $L = s_f - s_i$ 的漂移部分，以及 (s, z) 平面中直线轨迹的投影，与 s 轴成$z'$（代表$x'$ 或 $y'$）], "figures/fig_14_1.svg", width: 86%)
+#fig("14.2", [长度为 $L = s_f - s_i$ 的漂移部分，以及 (s, z) 平面中直线轨迹的投影，与 s 轴成$z'$（代表$x'$ 或 $y'$）], "figures/fig_14_1.png", width: 86%)
 
 #eqn("14.2", $
 mat(delim: "|", z_f = z_i + L thin z'_i; z'_f = z'_i; delta l_f - delta l_i = beta c delta t = L / gamma^2 frac(delta p, p); delta p_f / p = delta p_i / p; #none) #h(2em) upright("or, ") quad T_(upright("drift")) = mat(delim: "(", 1, L, 0, 0, 0, 0; 0, 1, 0, 0, 0, 0; 0, 0, 1, L, 0, 0; 0, 0, 0, 1, 0, 0; 0, 0, 0, 0, 1, L / gamma^2; 0, 0, 0, 0, 0, 1)
@@ -128,7 +128,7 @@ $)
 
 其中 d 是到场边界的距离，$lambda approx$ 间隙孔径是衰减的程度。后者通常与偶极子中的间隙孔径或多极子中的 $r_(upright(p o l e t i p)) / ( n - 1 )$ 相称（$n = 2 thin 3 thin dots.h$ 对于四极子、六极子...）。
 
-#fig("14.3", [纵向磁场形状因数$cal(G) ( X )$（标准化为 1），沿磁体参考轴获取。实线：来自式（14.11）和14.12；方形标记：测量的现场数据。 $X = 0$ 是场图框中的原点，$X_(upright("EFB")) = - 5.62$ cm 处的垂直虚线是 EFB 的位置], "figures/fig_14_2.svg", width: 86%)
+#fig("14.3", [纵向磁场形状因数$cal(G) ( X )$（标准化为 1），沿磁体参考轴获取。实线：来自式（14.11）和14.12；方形标记：测量的现场数据。 $X = 0$ 是场图框中的原点，$X_(upright("EFB")) = - 5.62$ cm 处的垂直虚线是 EFB 的位置], "figures/fig_14_2.png", width: 86%)
 
 作为说明，图 14.3 显示了与 BNL AGS 主磁体 \[8, 9\] 测量的端磁场相匹配的 F(d)，使用
 
@@ -175,7 +175,7 @@ $)
 
 这可能会产生直接影响，如图 14.4 所示，积分场不是输入数据 L 和 B 的预期值$B times L$，并且可能需要调整（增加）B 以恢复所需的$integral B thin d l$。
 
-#fig("14.4", [重叠入口场形状因数 $F_E ( d_E )$（在入口“EFB-E”处）和出口 $F_S ( d_S )$（在出口“EFB-S”处）的草图。所得到的外形尺寸$F = F_E times F_S$实际上在现场建模中得到考虑], "figures/fig_14_3.svg", width: 86%)
+#fig("14.4", [重叠入口场形状因数 $F_E ( d_E )$（在入口“EFB-E”处）和出口 $F_S ( d_S )$（在出口“EFB-S”处）的草图。所得到的外形尺寸$F = F_E times F_S$实际上在现场建模中得到考虑], "figures/fig_14_3.png", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[14.3.4　环形偏转器]
 
@@ -223,11 +223,11 @@ $)
 Delta y' = frac(1, B rho) integral B_x thin d s = - y frac(tan epsilon, rho_0)
 $)
 
-#fig("14.5", [左：调焦楔（按照惯例$upright(epsilon) < 0$）；打开该扇区会增加水平聚焦。右：散焦楔块（$upright(epsilon) > 0$）；关闭该扇区会降低水平聚焦。在垂直平面上效果相反，打开/关闭扇区会减少/增加垂直聚焦], "figures/fig_14_4.svg", width: 86%)
+#fig("14.5", [左：调焦楔（按照惯例$upright(epsilon) < 0$）；打开该扇区会增加水平聚焦。右：散焦楔块（$upright(epsilon) > 0$）；关闭该扇区会降低水平聚焦。在垂直平面上效果相反，打开/关闭扇区会减少/增加垂直聚焦], "figures/fig_14_4.png", width: 86%)
 
-#fig("14.6", [$B_y ( s )$ 偶极子 EFB 处的场衰减], "figures/fig_14_5.svg", width: 86%)
+#fig("14.6", [$B_y ( s )$ 偶极子 EFB 处的场衰减], "figures/fig_14_5.png", width: 86%)
 
-#fig("14.7", [离开中平面的场分量，位于偶极子末端的边缘场区域（$y > 0$，此处参见图 14.6）。 $bold(B)_parallel$平行于粒子速度没有影响。在$bold("v") times bold("B")_x$分力的作用下，$B_x$将带正电的粒子拉离中平面。检查$y < 0$区域给出了相同的结果：电荷被拉离中平面], "figures/fig_14_6.svg", width: 86%)
+#fig("14.7", [离开中平面的场分量，位于偶极子末端的边缘场区域（$y > 0$，此处参见图 14.6）。 $bold(B)_parallel$平行于粒子速度没有影响。在$bold("v") times bold("B")_x$分力的作用下，$B_x$将带正电的粒子拉离中平面。检查$y < 0$区域给出了相同的结果：电荷被拉离中平面], "figures/fig_14_6.png", width: 86%)
 
 对垂直踢的一阶修正 $psi$ 考虑了边缘场范围（这是水平踢的二阶效应）：
 
@@ -293,7 +293,7 @@ $)
 
 分别定义四极梯度和强度，后者相对于刚度$B rho$。如果$K > 0$，四极透镜水平聚焦和垂直散焦，如果$K < 0$则相反，如图14.9所示，它显示了具有相反符号的聚焦强度的双透镜四极透镜的效果。
 
-#fig("14.9", [粒子轨迹在斑头四极双峰上的水平和垂直投影。第一个四极透镜（QF）是水平聚焦（$K > 0$；因此垂直散焦），第二个四极透镜（QD）具有相反的符号（$K < 0$）和相反的效果], "figures/fig_14_8.svg", width: 86%)
+#fig("14.9", [粒子轨迹在斑头四极双峰上的水平和垂直投影。第一个四极透镜（QF）是水平聚焦（$K > 0$；因此垂直散焦），第二个四极透镜（QD）具有相反的符号（$K < 0$）和相反的效果], "figures/fig_14_8.png", width: 86%)
 
 线性逼近
 
@@ -323,7 +323,7 @@ $)
 
 假设螺线管磁铁具有纵轴 (OX)。在圆柱坐标系$( O wide X thin r thin phi.alt )$中，图14.10（r是径向坐标，角度$phi.alt$在X法线平面上取），$B_(upright(phi.alt)) ( X thin r thin phi.alt ) equiv 0$。取螺线管长度 L、平均线圈半径 $r_0$ 和渐近场 $B_0 = mu_0 N I / L$，其中 NI = 安培匝数，$mu_0 = 4 pi times 10^(- 7)$ H/m。渐近场值定义为
 
-#fig("14.10", [螺线管的草图以及用于定义它的数量], "figures/fig_14_9.svg", width: 86%)
+#fig("14.10", [螺线管的草图以及用于定义它的数量], "figures/fig_14_9.png", width: 86%)
 
 #eqn("14.29", $
 integral_(upright(- oo))^oo B_X ( X thin r < r_0 ) thin d X = mu_0 N I = B_0 L #h(2em) upright(i n d e p e n d e n t o f r)
@@ -366,7 +366,7 @@ $)
 k = 2 sqrt(r_0 r) / sqrt(( r_0 + r )^2 + cal(X)^2) wide c = 2 sqrt(r_0 r) / ( r_0 + r )
 $)
 
-#fig("14.11", [左：粒子轨迹在 $L = 1$ m 螺线管上的水平 (Y) 和垂直 (Z) 投影，线圈上游和下游额外 1 m 范围，以考虑扩展的场衰减。粒子以零入射角从横向位置 $Y = Z = 0.5$ mm 发射。 $0.001 lt.eq r_0 / L lt.eq 0.2$ 范围内的示例螺线管半径/长度值表明，仅对于最小的 $r_0 / L = 0.001$，轨迹才会以 $Y = Z = 0.5$ mm 结束并且准零入射角（较粗的 Y(X) 和 Z(X) 曲线），而较大的 $r_0 / L$ 会导致最终要偏移的 Y(X) 和 Z(X)。右：场$B_X ( X thin r )$沿着各种$r_0 / L$值的轨迹经历，急剧下降的情况是针对$r_0 / L = 0.001$], "figures/fig_14_10.svg", width: 86%)
+#fig("14.11", [左：粒子轨迹在 $L = 1$ m 螺线管上的水平 (Y) 和垂直 (Z) 投影，线圈上游和下游额外 1 m 范围，以考虑扩展的场衰减。粒子以零入射角从横向位置 $Y = Z = 0.5$ mm 发射。 $0.001 lt.eq r_0 / L lt.eq 0.2$ 范围内的示例螺线管半径/长度值表明，仅对于最小的 $r_0 / L = 0.001$，轨迹才会以 $Y = Z = 0.5$ mm 结束并且准零入射角（较粗的 Y(X) 和 Z(X) 曲线），而较大的 $r_0 / L$ 会导致最终要偏移的 Y(X) 和 Z(X)。右：场$B_X ( X thin r )$沿着各种$r_0 / L$值的轨迹经历，急剧下降的情况是针对$r_0 / L = 0.001$], "figures/fig_14_10.png", width: 86%)
 
 作为示例，图 14.11 显示了$L = 1$ m 螺线管的轨迹及其磁场衰减，以及在式（14.30） 的轴向模型中沿着该轨迹经历的磁场。在近轴近似中，螺距需要距离$l = 2 pi / K$，螺线管强度为$K = B_0 / B rho$，如果边缘场范围足够短（螺线管半径$r_0$足够小），这是这里满足的条件。
 
@@ -539,7 +539,7 @@ $)
 
 (b) 可能的一阶检查：OBJET\[KOBJ $=$ 5\], MATRIX\[IORD $=$ 1, IFOC $=$ 0\] 可用于根据射线计算传输矩阵。将它给出的内容与理论进行比较。
 
-#fig("14.12", [对称点对点聚焦，60$""^compose$ 或 180$""^compose$ 扇形偶极子的情况], "figures/fig_14_11.svg", width: 86%)
+#fig("14.12", [对称点对点聚焦，60$""^compose$ 或 180$""^compose$ 扇形偶极子的情况], "figures/fig_14_11.png", width: 86%)
 
 (c) 考虑具有平行间隙、均匀场的扇形偶极子。显示如图 14.12 所示的众所周知的点对点聚焦的几何特性。
 
@@ -569,7 +569,7 @@ $)
 
 (c) 制作$r_0 = 10$ cm、$L = 1$ m 螺线管的一维（轴上）场图（即，网格大小的 X 网格节点处的场图$B_(upright("X,i")) ( X_i )$） $X_(upright(i + 1)) - X_i$）。使用该场图和关键字 BREVOL 重现 (a) 中的轨迹（案例 $r_0 = 10$ cm）。根据网格大小，使用场图检查最终粒子坐标的收敛性。
 
-#tabimg("14.1", [输入数据文件：硬边场模型中带有索引的偶极子的定义。 \[\#S\_60dSectDip\_hardE:\#E\_60dSectDip\_hardE\] 段的定义，主要是为了可能进一步包含。在后续练习中，该文件将在名称 zoneDIP\_hardE.inc 下使用], "figures/tab_14_0.svg", width: 90%)
+#tabimg("14.1", [输入数据文件：硬边场模型中带有索引的偶极子的定义。 \[\#S\_60dSectDip\_hardE:\#E\_60dSectDip\_hardE\] 段的定义，主要是为了可能进一步包含。在后续练习中，该文件将在名称 zoneDIP\_hardE.inc 下使用], "figures/tab_14_0.png", width: 90%)
 
 #heading(level: 2, outlined: true, bookmarked: true)[14.7　本章习题解答：光学元件与关键词（补充）]
 
@@ -581,9 +581,9 @@ DIPOLE 输入数据。
 
 两者之间的主要区别在于场域 AT 的角度范围，以便允许包含边缘场范围，但还有更多差异，如下所示。
 
-#tabimg("14.2", [输入数据文件：软边缘场模型中带有索引的偶极子的定义。 Enge 模型中的场范围（式（14.11） 被视为$g = 5 thin$cm（用户指南符号中的$lambda_E = lambda_S = g$），因此由角度$upright("atan") ( g / R M ) = 5.71059^compose$ 对向，因此很好地包含在10$""^compose$ 角度孔径是自由的，这里采用的 30$""^compose$ 是任意的，它只是保留在硬边缘设置中给出的值（表 14.1）。此输入包括 \[\#S\_60dSectDip\_softE:\#E\_60dSectDip\_softE\] 段的定义。在随后的练习中使用名称sectorDIP\_softE.inc], "figures/tab_14_1.svg", width: 90%)
+#tabimg("14.2", [输入数据文件：软边缘场模型中带有索引的偶极子的定义。 Enge 模型中的场范围（式（14.11） 被视为$g = 5 thin$cm（用户指南符号中的$lambda_E = lambda_S = g$），因此由角度$upright("atan") ( g / R M ) = 5.71059^compose$ 对向，因此很好地包含在10$""^compose$ 角度孔径是自由的，这里采用的 30$""^compose$ 是任意的，它只是保留在硬边缘设置中给出的值（表 14.1）。此输入包括 \[\#S\_60dSectDip\_softE:\#E\_60dSectDip\_softE\] 段的定义。在随后的练习中使用名称sectorDIP\_softE.inc], "figures/tab_14_1.png", width: 90%)
 
-#fig("14.13", [用于定义带有索引的偶极磁体几何形状的参数，使用 DIPOLE \[13，参见 DIPOLE\]], "figures/fig_14_12.svg", width: 86%)
+#fig("14.13", [用于定义带有索引的偶极磁体几何形状的参数，使用 DIPOLE \[13，参见 DIPOLE\]], "figures/fig_14_12.png", width: 86%)
 
 硬边型号
 
@@ -629,7 +629,7 @@ $)
 T S = A T - ( A C E N T - omega^(-) ) > 0 thin #h(2em) R S = R M / cos T S
 $)
 
-#tabimg("14.3", [输入数据文件：使用 FIT 或 FIT2 查找闭合轨道，并将逐步数据记录在 ZGOUBI.plt 中。为参考粒子（刚度为 $B rho = 5_([ upright("kG") ]) times 50_(upright([ c m ]))$ kG cm 的粒子）和动量偏移为 $plus.minus delta p / p$ 的粒子找到了闭合轨道。 FIT 从硬边模型产生的初始 $Y_0$ 半径值开始，即 $Y_0 = B rho / B = 250_([ k G thin c m ]) / 5_([ k G ])$ 和 $plus.minus 0.1 %$。该文件沿着这些轨迹产生场，这是 DIPOLE\[IL $=$ 2\] 的效果。包含表 14.2 的 \[\#S\_60dSectDip\_softE:\#E\_60dSectDip\_softE\] 段；只需替换 \[\#S\_60dSectDip\_hardE:\#E\_60dSectDip\_hardE\]（如表 14.1 中定义）即可使用硬边缘模型], "figures/tab_14_2.svg", width: 90%)
+#tabimg("14.3", [输入数据文件：使用 FIT 或 FIT2 查找闭合轨道，并将逐步数据记录在 ZGOUBI.plt 中。为参考粒子（刚度为 $B rho = 5_([ upright("kG") ]) times 50_(upright([ c m ]))$ kG cm 的粒子）和动量偏移为 $plus.minus delta p / p$ 的粒子找到了闭合轨道。 FIT 从硬边模型产生的初始 $Y_0$ 半径值开始，即 $Y_0 = B rho / B = 250_([ k G thin c m ]) / 5_([ k G ])$ 和 $plus.minus 0.1 %$。该文件沿着这些轨迹产生场，这是 DIPOLE\[IL $=$ 2\] 的效果。包含表 14.2 的 \[\#S\_60dSectDip\_softE:\#E\_60dSectDip\_softE\] 段；只需替换 \[\#S\_60dSectDip\_hardE:\#E\_60dSectDip\_hardE\]（如表 14.1 中定义）即可使用硬边缘模型], "figures/tab_14_2.png", width: 90%)
 
 参考圆弧的半径 R，使得 $integral_(upright("arc")) B thin d s = B L$ 和 L 为硬边模型中的圆弧长度。对于 $plus.minus 0.1 %$ 动量偏移处的弧也是如此。 FIT 可用于此目的（表 14.3）。
 
@@ -645,7 +645,7 @@ $)
 
 – 添加 OBJET\[KOBJ $=$ 1, IMAX $=$ 41\]，以便生成使用 $T_0 i n [ - 20 thin 20 ]$ mrad 发射的 41 个粒子，如下所示：
 
-#codefig("figures/fig_14_13.svg", width: 90%)
+#codefig("figures/fig_14_13.png", width: 90%)
 
 #block(width: 100%, above: 0.35em, below: 0.55em)[
   #set par(first-line-indent: 0pt, leading: 0.8em, spacing: 0.45em)
@@ -662,11 +662,11 @@ $)
   )
 ]
 
-#fig("14.14", [$180^compose$ 均匀场偶极子焦点处的像差曲线：二阶（六极）像差，$Y prop T^2$，典型的弯曲非线性], "figures/fig_14_14.svg", width: 86%)
+#fig("14.14", [$180^compose$ 均匀场偶极子焦点处的像差曲线：二阶（六极）像差，$Y prop T^2$，典型的弯曲非线性], "figures/fig_14_14.png", width: 86%)
 
 在ZGOUBI.res的执行列表中可以发现：
 
-#codefig("figures/fig_14_15.svg", width: 90%)
+#codefig("figures/fig_14_15.png", width: 90%)
 
 这表明AUTOREF证实了预期：找到了腰部
 
@@ -687,7 +687,7 @@ QED。
 
 以下 gnuplot 脚本可用于打印图像平面上的水平相空间 T(Y)（图 14.14）
 
-#codefig("figures/fig_14_16.svg", width: 90%)
+#codefig("figures/fig_14_16.png", width: 90%)
 
 对于$alpha = 180^compose$ 偶极子，可以使用之前的输入数据文件，将 DIPOLE 角度更改为$A T = omega^(+) - omega^(-) = 180^compose$，例如$omega^(+) = - omega^(-) = 90^compose$。消除漂移以获得图 14.12 的$180^compose$ 扇区配置。
 
@@ -703,7 +703,7 @@ QED。
 
 这是逐步积分产生的值。
 
-#tabimg("14.4", [输入数据文件：双焦点四极透镜双透镜透镜], "figures/tab_14_3.svg", width: 84.4%)
+#tabimg("14.4", [输入数据文件：双焦点四极透镜双透镜透镜], "figures/tab_14_3.png", width: 84.4%)
 
 #exer("14.2", [四极双极])
 
@@ -715,13 +715,13 @@ QED。
 
 束流光学模型如表 14.5 所示。请注意 OBJET 中 KOBJ $=$ 2 的使用，它允许使用任意初始坐标创建任意数量的粒子（这里只有一个）。 REBELOTE\[IOPT $=$ 1\] 用于重复序列，改变 SOLENOID 下的参数 $R_0$。
 
-#tabimg("14.5", [输入数据文件：1 m 长螺线管，上游和下游边缘场范围均为 1 m。初始线圈半径为 $r_0 = 0.1$ cm，（由 REBELOTE）在 $1 lt.eq r_0 lt.eq 20$ cm 范围内进行扫描。对于每个$r_0$，发射一个粒子，初始位置为$Y = Z = 1$ mm，初始角度为$T = P = 0$], "figures/tab_14_4.svg", width: 90%)
+#tabimg("14.5", [输入数据文件：1 m 长螺线管，上游和下游边缘场范围均为 1 m。初始线圈半径为 $r_0 = 0.1$ cm，（由 REBELOTE）在 $1 lt.eq r_0 lt.eq 20$ cm 范围内进行扫描。对于每个$r_0$，发射一个粒子，初始位置为$Y = Z = 1$ mm，初始角度为$T = P = 0$], "figures/tab_14_4.png", width: 90%)
 
 (b) 为了进行比较，必须针对矩阵传输螺线管模型的理论长度 L 计算理论矩阵 (式（14.35）)。跟踪必须在螺线管的上游和下游延伸，其距离远大于螺线管直径（后者决定磁场下降范围，式（14.30）（表 14.7）。
 
-#tabimg("14.6", [输入数据文件：沿螺线管中心轴跟踪粒子，生成 3 m 长的一维场图，网格步长 5 cm], "figures/tab_14_5.svg", width: 90%)
+#tabimg("14.6", [输入数据文件：沿螺线管中心轴跟踪粒子，生成 3 m 长的一维场图，网格步长 5 cm], "figures/tab_14_5.png", width: 90%)
 
-#tabimg("14.7", [输入数据文件：跟踪螺线管中的粒子，与表 14.6 的输入数据文件类似，但使用场映射模型], "figures/tab_14_6.svg", width: 90%)
+#tabimg("14.7", [输入数据文件：跟踪螺线管中的粒子，与表 14.6 的输入数据文件类似，但使用场映射模型], "figures/tab_14_6.png", width: 90%)
 
 (c) 螺线管场的一维（轴上）场图$B_(X thin i) ( X_i )$，可以通过沿螺线管轴跟踪粒子来简单地生成。它必须在螺线管的上游和下游延伸，其距离远大于螺线管直径。积分步长就是网格尺寸，取厘米范围（$lt.tilde r_0$），这里是5厘米。中间阶段是必要的，其中包括从 ZGOUBI.plt 读取$X thin B_X ( X )$，并以适合关键字 BREVOL 使用的格式将其重写到专用 ASCII 文件中。
 

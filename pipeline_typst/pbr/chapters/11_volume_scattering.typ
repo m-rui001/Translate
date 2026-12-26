@@ -1090,7 +1090,7 @@ nextCrossingT[stepAxis] += deltaT[stepAxis];
 
 #figure(
   [
-#image("/figures/Volume_Scattering__pha11f20.svg", width: 455.0pt)
+#image("/figures/Volume_Scattering__pha11f20.png", width: 455.0pt)
   ],
   caption: [图 11.20：沿一条光线的消光系数与主控值。图中绘制了渲染图 11.8 图像时追踪的一条随机选取光线的这些量。主控网格分辨率为每边 256 个体素，这使得主控值能较好地拟合沿光线的实际消光系数。],
   numbering: none,

@@ -11,16 +11,16 @@
 #let u = wcm / W
 #let P(x, y) = (x * u, -y * u)
 #set page(width: wcm * 1cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Times New Roman", "Noto Serif SC"), size: 6.5pt, lang: "zh", region: "cn")
+#set text(font: ("Noto Sans SC", "Arial"), size: 11.5pt, lang: "zh", region: "cn")
 
 #let st(t, paint) = (paint: paint, thickness: t)
 #let txt(x, y, s, size: 7.5pt, anchor: "center", fill: black) = draw.content(
   P(x, y), text(size: size, fill: fill, lang: "zh", region: "cn")[#s], anchor: anchor, padding: 0pt,
 )
-// 多行文字
-#let block(x, y0, lines, dy: 32, size: 15.5pt) = {
-  for (i, s) in lines.enumerate() {
-    txt(x, y0 + i * dy, s, size: size)
+// 多行文字：按原图逐行实测的 (中心 x, 中心 y, 内容) 排布，行距约 27–34px
+#let block(lines, size: 11.5pt) = {
+  for (x, y, content) in lines {
+    txt(x, y, content, size: size)
   }
 }
 #let bandcol = rgb("#d9d9d9")
@@ -28,47 +28,53 @@
 #context canvas({
   draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
 
-  // 列边界
-  let xs = (50, 215, 405, 595, 785)
+  // 列边界（原图仅 4 条竖线：x=51/218/405/596，无右边框）
+  let xs = (51, 218, 405, 596)
   for x0 in xs {
-    draw.line(P(x0, 8), P(x0, 142), stroke: st(1pt, black))
-    draw.line(P(x0, 294), P(x0, 482), stroke: st(1pt, black))
+    draw.line(P(x0, 9), P(x0, 142), stroke: st(1pt, black))
+    draw.line(P(x0, 279), P(x0, 478), stroke: st(1pt, black))
   }
 
-  // 中间流程人字带
+  // 中间流程人字带（y 142–279；外轮廓为右端带尖角的长条，内部用三道“>”形折线分列）
   let y0 = 142
-  let y1 = 294
-  // 段1：矩形 + 右凸
-  let poly1 = ((50, y0), (215, y0), (242, (y0 + y1) / 2), (215, y1), (50, y1))
-  let poly2 = ((242, (y0 + y1) / 2), (215, y0), (405, y0), (432, (y0 + y1) / 2), (405, y1), (215, y1))
-  let poly3 = ((432, (y0 + y1) / 2), (405, y0), (595, y0), (622, (y0 + y1) / 2), (595, y1), (405, y1))
-  let poly4 = ((622, (y0 + y1) / 2), (595, y0), (785, y0), (812, (y0 + y1) / 2), (785, y1), (595, y1))
-  for pl in (poly1, poly2, poly3, poly4) {
-    let pts = ()
-    for (px, py) in pl { pts.push(P(px, py)) }
-    draw.line(..pts, close: true, fill: bandcol, stroke: st(1pt, black))
+  let y1 = 279
+  let ym = (y0 + y1) / 2
+  let band = ((50, y0), (786, y0), (813, ym), (786, y1), (50, y1))
+  let bpts = ()
+  for (px, py) in band { bpts.push(P(px, py)) }
+  draw.line(..bpts, close: true, fill: bandcol, stroke: st(1pt, black))
+  for x0 in (218, 405, 596) {
+    draw.line(P(x0, y0), P(x0 + 27, ym), P(x0, y1), stroke: st(1pt, black))
   }
 
-  // 行标签（竖排）
-  draw.content(P(18, 75), text(size: 16pt, rotate(90deg, reflow: true)[模型]), anchor: "center", padding: 0pt)
-  draw.content(P(18, 218), text(size: 16pt, rotate(90deg, reflow: true)[流程]), anchor: "center", padding: 0pt)
-  draw.content(P(18, 380), text(size: 16pt, rotate(90deg, reflow: true)[方法]), anchor: "center", padding: 0pt)
+  // 行标签（竖排：整体逆时针旋转 90°，自下而上读）
+  draw.content(P(22, 67), text(size: 12pt, rotate(-90deg, reflow: true)[模型]), anchor: "center", padding: 0pt)
+  draw.content(P(22, 209), text(size: 12pt, rotate(-90deg, reflow: true)[流程]), anchor: "center", padding: 0pt)
+  draw.content(P(22, 371), text(size: 12pt, rotate(-90deg, reflow: true)[方法]), anchor: "center", padding: 0pt)
 
   // 模型行文字
-  block(140, 40, ([目标分析], [模型], [生命周期], [模型]), dy: 28, size: 15.5pt)
-  block(300, 82, ([模型], [的], [技术], [过程]), dy: 26, size: 15.5pt)
-  block(500, 62, ([敏感性矩阵], [效应链], [模型]), dy: 30, size: 15.5pt)
-  block(696, 52, ([风险模型], [组合图], [评分模型]), dy: 30, size: 15.5pt)
+  block((
+    (134, 30.5, [目标分析]), (88, 58.5, [模型]), (101.5, 93.5, [生命周期]), (88, 121.5, [模型]),
+    (273, 66.5, [模型#h(8pt)的]), (270, 93, [技术]), (278, 121.5, [过程]),
+    (496, 58, [敏感性矩阵]), (471, 93, [效应链]), (443, 121.5, [模型]),
+    (654, 50.5, [风险模型]), (681.5, 85.5, [组合图]), (674, 121.5, [评分模型]),
+  ))
 
   // 流程行文字
-  block(140, 180, ([环境], [与目标], [分析]), dy: 34, size: 15.5pt)
-  block(322, 180, ([识别], [不确定性与], [原因]), dy: 34, size: 15.5pt)
-  block(510, 180, ([确定], [不确定性], [效应]), dy: 34, size: 15.5pt)
-  block(694, 166, ([评估], [不确定性], [与风险/], [决策]), dy: 30, size: 15.5pt)
+  block((
+    (136.5, 183, [环境]), (133.5, 214.5, [与目标]), (133.5, 244.5, [分析]),
+    (323.5, 183.5, [识别]), (324.5, 214, [不确定性与]), (323.5, 244.5, [原因]),
+    (514, 183, [确定]), (515.5, 214, [不确定性]), (514, 243.5, [效应]),
+    (705.5, 168.5, [评估]), (705.5, 198, [不确定性]), (709, 230, [与风险/]), (705.5, 260, [决策]),
+  ))
 
   // 方法行文字
-  block(140, 322, ([环境], [分析], [质量功能], [展开]), dy: 30, size: 15.5pt)
-  block(312, 308, ([危险 分析], [过程分析], [故障树], [分析]), dy: 30, size: 15.5pt)
-  block(505, 310, ([事件树], [分析], [蒙特 卡罗], [模拟], [敏感性], [分析]), dy: 27, size: 15.5pt)
-  block(694, 310, ([失效模式 与], [影响分析], [风险分析], [决策树], [分析]), dy: 31, size: 15.5pt)
+  block((
+    (120.5, 305.5, [环境]), (100, 332.5, [分析]), (134, 367.5, [质量功能]), (117, 396, [展开]),
+    (302, 305.5, [危险#h(19pt)分析]), (311, 340.5, [过程分析]), (269, 375.5, [故障树]), (267, 403.5, [分析]),
+    (463.5, 305.5, [事件树]), (454, 332.5, [分析]), (475, 367.5, [蒙特#h(9pt)卡罗]),
+    (463, 395.5, [模拟]), (462, 430, [敏感性]), (455, 458.5, [分析]),
+    (693.5, 305.5, [失效模式#h(15pt)与]), (681.5, 332.5, [影响分析]), (665.5, 367.5, [风险分析]),
+    (668.5, 403, [决策树]), (645, 430.5, [分析]),
+  ))
 })

@@ -128,7 +128,7 @@ Cornell大学鸟类学实验室的创始人Arthur Allen和Peter Kellogg于1929�
 #h2[1.3 麦克风的进展]
 19世纪中后期，Johann Philipp Reis 和 Elisha 曾有过若干早期尝试
 
-#imgfig("1.12", [左：碳精按钮麦克风图纸（1916年）。图片来源：https://commons.wikimedia.org/ wiki/File:Carbon\_button\_microphone\_1916.png；作者不详，公有领域，通过Wikimedia Commons获取。右：Sennheiser MKH416指向性], "figures/fig_1_12.svg")
+#imgfig("1.12", [左：碳精按钮麦克风图纸（1916年）。图片来源：https://commons.wikimedia.org/ wiki/File:Carbon\_button\_microphone\_1916.png；作者不详，公有领域，通过Wikimedia Commons获取。右：Sennheiser MKH416指向性], "figures/fig_1_12.png")
 Gray曾多次尝试开发麦克风的前身。Reis开发了声音发射器，其中包含一条金属条，该金属条搁置在膜片上，当膜片振动时，金属条上的金属点与电路之间产生间歇性接触。Elisha Gray开发了液体发射器，由一个与可移动导电杆相连的膜片组成，导电杆浸入酸性溶液中。1876年，Alexander Graham Bell发明了磁发射器，Edison和Berliner开发了松散填充碳粒麦克风（图1.12）。David Edward Hughes于1878年为其基于碳粒的麦克风系统创造了“麦克风”一词，按今天的标准来看其性能较差（由于高自噪声和失真）。然而，这是向前迈出的重要一步，为远距离语音通信或电话技术提供了使能技术（更多细节见Robjohns 2010）10 1886年，Thomas Alva Edison改进了碳粒麦克风并开发了碳精盒发射器。该发射器由一个填充有颗粒的腔室组成
 
 用于生物声学研究的麦克风；https://commons.wikimedia.org/wiki/File:Sennheiser\_MKH416.jpg，作者Galak76，CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/，来自Wikimedia Commons碳化无烟煤颗粒，这些颗粒被限制在两个电极之间。一个电极与铁膜片相连。Edison的发射器耐用、高效、结构简单且制造成本低。他的发射器成为世界各地数百万电话发射器的基础。
@@ -252,7 +252,7 @@ Kay Electric Company（后更名为 Kay Elemetrics）开发了 Sona-Graph™ 机
 20世纪70年代，一台使用柯达相纸（35毫米胶片尺寸）的相机被安装在一台先进的
 
 #imgfig("1.22", [L. Irby Davis使用早期Kay Electric Co. Sona-Graph声音频谱分析仪的照片（20世纪50年代末）。注意分析仪顶部滚筒上所缠纸张上的声谱图。由康奈尔鸟类学实验室提供], "assets/figs/fig_1_22.png")
-#imgfig("1.23", [Ken Norris制作的两幅声谱图，展示了Kay Sona-Graph 6061A频谱分析仪的宽带（上）和窄带（下）设置。注意输出上未打印x轴和y轴的数值。x轴为时间（秒），y轴为频率（赫兹）。由康奈尔鸟类学实验室提供], "figures/fig_1_23.svg")
+#imgfig("1.23", [Ken Norris制作的两幅声谱图，展示了Kay Sona-Graph 6061A频谱分析仪的宽带（上）和窄带（下）设置。注意输出上未打印x轴和y轴的数值。x轴为时间（秒），y轴为频率（赫兹）。由康奈尔鸟类学实验室提供], "figures/fig_1_23.png")
 oscilloscope capable of performing real-time FFT spectrum analysis (Hopkins et al. 1974)的屏幕上。随着声音的播放，屏幕上出现声谱图图像，相机实时拍摄所得图像。频率和时间的测量可以在显示声谱图的同时进行。相纸必须在暗室中冲洗，产生一卷约4米长的35毫米纸卷。该系统的一个优势是能够实时查看声音，这使科学家能够研究声音的模式。该系统产生的持久声谱图在40年后仍然可以使用（声图输出样本见Thomas and Kuechle 1982）。一旦热敏成像纸（类似于旧式传真机所用纸张）被开发出来，Kay、Unigon和其他公司便开发了实时声谱图成像设备，使用大卷（8英寸宽）热敏成像纸进行连续输出。为了进一步分析，必须用剪刀将片段剪下。然而，这些数据难以分析、存储和准备出版。频率和时间的测量可以在分析仪上显示图像时进行，但输出本身并不提供这些测量值。如果暴露在光线或热量下，硬拷贝会逐渐变褐，通常在几年后便无法使用。
 
 20世纪70年代中期，人们首次尝试使用通用计算机来分析声音，主要用于语音分析。这些尝试使用了快速傅里叶变换（Strong and Palmer 1975），这是一种将信号段分解为有限数量正弦波的算法，每个正弦波由频率、幅度和相位表征。该算法成功应用于人声和动物声音，以不同格式生成声谱图。随后几年计算机的速度和数据处理能力使得实现更复杂的数学信号处理算法成为可能（关于信号处理见第4章）。
@@ -261,7 +261,7 @@ oscilloscope capable of performing real-time FFT spectrum analysis (Hopkins et a
 
 大约同一时期，即1984年，洛克菲勒大学的一群声学家和
 
-#imgfig("1.25", [1985年基于HP1000主机的数字信号处理工作站生成的包络图和彩色声谱图照片。录音为巴巴里石鸡（Alectoris barbara）的鸣叫], "figures/fig_1_25.svg")
+#imgfig("1.25", [1985年基于HP1000主机的数字信号处理工作站生成的包络图和彩色声谱图照片。录音为巴巴里石鸡（Alectoris barbara）的鸣叫], "figures/fig_1_25.png")
 Engineering Design Inc.开发了一款名为Signal的软件程序。该软件为计算机开发，能够控制录音硬件并与之通信。该系统能够实时显示声谱图，提供记录信号的基本时频信息，并将数据以数字方式存储在计算机硬盘上。这些发展彻底改变了生物声学声音分析；然而，当时这些设备价格昂贵、定制制造，且存储容量非常小（1985年典型的可用存储为15英寸磁盘上的5 MB）。
 
 1985年，该声谱工作站经过升级，可在与AD转换器和图形工作站相连的大型计算机（HP 1000）上生成彩色声谱图（图1.25；Pavan 1992）。15 大约此时，第一批个人计算机（PC）出现，软件被重写以使用
@@ -396,9 +396,9 @@ Intel 8086/8087处理器和意大利生产的高质量Audiologic Duetto声卡实
   Open Access This chapter is licensed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/), which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license and indicate if changes were made.
 ]
 #imgfig("1.8", [(a) 便携式R-DAT录音机Sony TCD-D7（1992年）的照片，配有DAT磁带以及能够向PC传输数字数据的光纤。(b) MiniDisc录音机及光盘（1997年）], "assets/figs/fig_1_8.png")
-#imgfig("1.16", [测定水下声速的实验装置。图片来源：J. D. Colladon, Souvenirs et Memoires, Albert- Schuchardt, Geneva, 1893], "figures/fig_1_16.svg")
+#imgfig("1.16", [测定水下声速的实验装置。图片来源：J. D. Colladon, Souvenirs et Memoires, Albert- Schuchardt, Geneva, 1893], "figures/fig_1_16.png")
 #imgfig("1.17", [简单压电水听器（Aquarian Audio HC2a），采用PIP供电，连接至数字口袋录音机（SONY PCM-M10）], "assets/figs/fig_1_17.png")
-#imgfig("1.24", [一段2.4秒鸟鸣（Thekla lark）的黑白声谱图，于1981年通过拼接三份各800毫秒的打印输出制作而成；声谱图生成耗时2小时。x轴为时间（秒），y-], "figures/fig_1_24.svg")
+#imgfig("1.24", [一段2.4秒鸟鸣（Thekla lark）的黑白声谱图，于1981年通过拼接三份各800毫秒的打印输出制作而成；声谱图生成耗时2小时。x轴为时间（秒），y-], "figures/fig_1_24.png")
 #v(0.4em)
 #fnblock[H. Glotin 土伦大学，艾克斯-马赛大学，CNRS，LIS，DYNI，法国马赛 电子邮箱：glotin\@univ-tln.fr]
 #fnblock[作者 2022 C. Erbe, J. A. Thomas (编)，通过声音探索动物行为：第1卷，https://doi.org/10.1007/978-3-030-97540-1\_1]

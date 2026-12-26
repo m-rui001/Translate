@@ -42,7 +42,7 @@
 
 回旋加速器的概念可以追溯到 20 年代末 \[1\]，但直到 1930 年代初回旋加速器才首次投入运行 \[2\]。图 3.1 总结了其原理：在一对电极（“de”）上施加振荡电压，形成加速间隙并放置在电磁体的两极之间。在电压波加速阶段到达间隙的离子会经历能量提升；在dees内部没有体验到任何场。在每半转间隙处能量增加的作用下，它们在偶极子的准恒定场中螺旋出。
 
-#fig("3.1", [左：回旋加速器电磁铁，即此处用于 20 世纪 40 年代早期伯克利 184 英寸回旋加速器模型的模型 \[3\]。间隙中的磁场随着半径的增加而减小。右：共振加速运动示意图；一圈又一圈，加速的离子在准均匀场（上）中螺旋出（下）。双齿（或者变体，面对开槽电极的单齿）形成加速间隙。施加的固定频率振荡电压V(t)是旋转频率的谐波。离子在间隙处经历适当的电压相位，依次加速。隔膜电极允许束流提取], "figures/fig_3_0.svg", width: 86%)
+#fig("3.1", [左：回旋加速器电磁铁，即此处用于 20 世纪 40 年代早期伯克利 184 英寸回旋加速器模型的模型 \[3\]。间隙中的磁场随着半径的增加而减小。右：共振加速运动示意图；一圈又一圈，加速的离子在准均匀场（上）中螺旋出（下）。双齿（或者变体，面对开槽电极的单齿）形成加速间隙。施加的固定频率振荡电压V(t)是旋转频率的谐波。离子在间隙处经历适当的电压相位，依次加速。隔膜电极允许束流提取], "figures/fig_3_0.png", width: 86%)
 
 第一台回旋加速器于 1931 年在伯克利实现了将$H_2^(+)$ 氢离子加速至 80 keV \[2\]。该设备使用一个 D 型电极与一个开槽电极形成电压间隙，该整体安装在一个直径 5 英寸的真空室中，并放置在 1.3 特斯拉的电磁体磁场中。 $approx 12 thin$MHz 真空管振荡器提供 1 kV 间隙电压。
 
@@ -72,17 +72,17 @@
   )
 ]
 
-#fig("3.4", [多年来各种回旋加速器种类数量的演变\[9\]。从 20 世纪 50 年代开始，AVF 回旋加速器迅速取代了 20 世纪 30 年代的经典回旋加速器], "figures/fig_3_3.svg", width: 86%)
+#fig("3.4", [多年来各种回旋加速器种类数量的演变\[9\]。从 20 世纪 50 年代开始，AVF 回旋加速器迅速取代了 20 世纪 30 年代的经典回旋加速器], "figures/fig_3_3.png", width: 86%)
 
 随着磁体计算工具、计算机速度和束流动力学模拟的进步，AVF 回旋加速器的设计和构建本质上变得简单：它在所有能量领域总体上取代了经典回旋加速器（图 3.4）。
 
-#fig("3.5", [共振加速：在$h = 1$ 配置中，离子束在加速阶段，在时间 t 处穿过间隙 A 遇到振荡场 $bold("E")$；半圈后，在时间 $t + T_(upright("rev")) / 2$ 再次相遇，跨越间隙 A’ 的加速阶段，依此类推：磁场使束团反复通过间隙再循环。更高的谐波允许更多的束：当前配置中的下一个可能性是 h = 3，以及 3 个束，间隔 120$""^compose$，与$bold("E")$ 同步], "figures/fig_3_4.svg", width: 86%)
+#fig("3.5", [共振加速：在$h = 1$ 配置中，离子束在加速阶段，在时间 t 处穿过间隙 A 遇到振荡场 $bold("E")$；半圈后，在时间 $t + T_(upright("rev")) / 2$ 再次相遇，跨越间隙 A’ 的加速阶段，依此类推：磁场使束团反复通过间隙再循环。更高的谐波允许更多的束：当前配置中的下一个可能性是 h = 3，以及 3 个束，间隔 120$""^compose$，与$bold("E")$ 同步], "figures/fig_3_4.png", width: 86%)
 
 #heading(level: 2, outlined: true, bookmarked: true)[3.2　基本概念与公式]
 
 回旋加速器被认为是克服线性布局中长系列高静电电压电极的技术难度的一种手段，而是通过与振荡电压同步的单个加速间隙重复再循环（图3.5）。当加速团团在均匀磁场中呈螺旋状向外延伸时，速度随着轨道长度的增加而增加；最终结果是旋转周期$T_(upright("rev"))$随着能量的缓慢增加，然而，通过适当的固定$f_(upright("rf")) approx h / T_(upright("rev"))$，旋转运动和振荡电压可以保持足够接近的同步，$T_(upright("rev")) approx T_(upright("rf")) / h$，该束将在足够多的匝数上在加速阶段过渡电压间隙（图3.6）它获得了显着的能量提升。
 
-#fig("3.6", [在 RF 阶段到达双深度间隙$omega_(upright("rf")) t = phi.alt_A$ 或 $omega_(upright("rf")) t = phi.alt_B$ 的离子被加速。如果到达$omega_(upright("rf")) t = phi.alt_C$处的间隙，则会减速], "figures/fig_3_5.svg", width: 86%)
+#fig("3.6", [在 RF 阶段到达双深度间隙$omega_(upright("rf")) t = phi.alt_A$ 或 $omega_(upright("rf")) t = phi.alt_B$ 的离子被加速。如果到达$omega_(upright("rf")) t = phi.alt_C$处的间隙，则会减速], "figures/fig_3_5.png", width: 86%)
 
 轨道运动量：半径R、离子刚度BR、公转频率$f_(upright("rev"))$，满足
 
@@ -118,7 +118,7 @@ $)
 
 与 z 轴成$alpha$ 角度。解决
 
-#fig("3.7", [离子在垂直于均匀磁场$bold("B")$ 的平面中的圆周运动。轨道以$x_C = - v cos alpha / omega_(upright("rev"))$、$z_C = v sin alpha / omega_(upright("rev"))$为中心，半径为$v / omega_(upright("rev"))$], "figures/fig_3_6.svg", width: 86%)
+#fig("3.7", [离子在垂直于均匀磁场$bold("B")$ 的平面中的圆周运动。轨道以$x_C = - v cos alpha / omega_(upright("rev"))$、$z_C = v sin alpha / omega_(upright("rev"))$为中心，半径为$v / omega_(upright("rev"))$], "figures/fig_3_6.png", width: 86%)
 
 #eqn("3.4", $
 m dot(bold("v")) = q bold("v") times bold("B")
@@ -144,7 +144,7 @@ $)
 
 循环运动的稳定性——初始速度矢量定义了回旋偶极子中面的参考闭合轨道； $alpha$ 或 v 中的小扰动会在参考点附近产生新轨道。另一方面，轴向速度分量 $v_y$ 会导致离子随时间垂直、线性地偏离参考值，因为没有轴向恢复力。下一节将研究必要的场特性，以确保将循环运动限制在中平面参考轨道附近。
 
-#fig("3.8", [沿参考圆形轨道移动框架$( M_0 wide s thin x thin y )$。曲率$1 / R_0$沿轨道恒定，$( M_0 wide s thin x thin y )$可以视为等效于圆柱框架$( cal(C) wide theta thin R_0 thin y )$], "figures/fig_3_7.svg", width: 86%)
+#fig("3.8", [沿参考圆形轨道移动框架$( M_0 wide s thin x thin y )$。曲率$1 / R_0$沿轨道恒定，$( M_0 wide s thin x thin y )$可以视为等效于圆柱框架$( cal(C) wide theta thin R_0 thin y )$], "figures/fig_3_7.png", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[3.2.2　弱聚焦]
 
@@ -152,7 +152,7 @@ $)
 
 离子坐标定义在移动坐标系$( M_0 wide s thin x thin y )$（图3.8）中，该坐标系沿参考轨道（半径$R_0$）移动，原点$M_0$为参考离子在轨道上的位置； s 轴与后者相切，x 轴垂直于 s，y 轴垂直于弯曲平面。假定场的中平面对称，因此径向场分量 $B_R |_(y = 0) = 0$ 在所有 R 处（图 3.9）。
 
-#fig("3.9", [轴向运动稳定性需要正确塑造磁力线：$B_y$ 必须随半径减小。拉普拉斯力将正电荷以速度从页面 I 处拉向中平面。增加场梯度（k 更接近 -1，间隙打开更快）会增加聚焦], "figures/fig_3_8.svg", width: 86%)
+#fig("3.9", [轴向运动稳定性需要正确塑造磁力线：$B_y$ 必须随半径减小。拉普拉斯力将正电荷以速度从页面 I 处拉向中平面。增加场梯度（k 更接近 -1，间隙打开更快）会增加聚焦], "figures/fig_3_8.png", width: 86%)
 
 考虑小运动偏移$x ( t ) = r ( t ) - R_0 lt.double R_0$；引入场分量的泰勒展开，
 
@@ -189,7 +189,7 @@ $)
 
 径向稳定性：径向力会增加几何聚焦（$omega_R^2$、式（3.9）、图 3.10 中的曲率项“1”）。在弱递减场 B(R) 中，动量为 $p = m v$ 的离子在 $R_0$ 半径参考轨道附近运动，在运动框架中受到合力 $F_t = - q v B + m v^2 / r$（图 3.11），其中（向外）分量$f_c = m v^2 / r$ 随 r 减小的速率高于拉普拉斯（向内）分量 $f_B = - q v B ( r )$ 的减小速率。换句话说，径向稳定性要求 BR 随着 R 的增加而增加，$frac(partial B R, partial R) = B + R frac(partial B, partial R) > 0$，尤其是$R_0$，因此$1 + k > 0$。
 
-#fig("3.10", [几何聚焦：取k=0；从$r = R_0 plus.minus delta R$（实线，逆时针方向）开始的两条圆形轨迹围绕参考轨道$r = R_0$恰好经历一次振荡。负 k（三角形）用于轴向聚焦，会降低径向会聚；正 k（方形标记）会增加径向会聚并增加垂直发散], "figures/fig_3_9.svg", width: 86%)
+#fig("3.10", [几何聚焦：取k=0；从$r = R_0 plus.minus delta R$（实线，逆时针方向）开始的两条圆形轨迹围绕参考轨道$r = R_0$恰好经历一次振荡。负 k（三角形）用于轴向聚焦，会降低径向会聚；正 k（方形标记）会增加径向会聚并增加垂直发散], "figures/fig_3_9.png", width: 86%)
 
 轴向稳定性需要指向中间平面的恢复力。参考图 3.9，这意味着$F_y = - a times y$（具有正数），因此意味着$B_R < 0$，即$( r thin y eq.not 0 )$。这是通过设计一个随半径$frac(partial B_R, partial y) < 0$减小的引导场来实现的。参考式（3.11），这意味着$k < 0$。
 
@@ -205,7 +205,7 @@ $)
 Delta x' = integral frac(d^2 x, d s^2) d s approx frac(- x, R^2) integral d s = frac(- x cal(L), R^2) thin upright("thus") f = R^2 / cal(L)
 $)
 
-#fig("3.11", [径向运动稳定性。 $p = m v$处的轨迹弧表示：$k = 0$（细黑线）、$- 1 < k < 0$（粗蓝线）和$k = - 1$（同心虚线圆）的情况。 k 朝$- 1$ 方向减小会减少几何聚焦，增加轴向聚焦。拉普拉斯力和离心力的合力$F_t = - q v B + m v^2 / r$在I处为零，如果$F_t$在i处朝向I，即$q v B_i < m v^2 / R_i$，并且在e处也朝向I，即运动稳定。 $q v B_e > m v^2 / R_e$], "figures/fig_3_10.svg", width: 86%)
+#fig("3.11", [径向运动稳定性。 $p = m v$处的轨迹弧表示：$k = 0$（细黑线）、$- 1 < k < 0$（粗蓝线）和$k = - 1$（同心虚线圆）的情况。 k 朝$- 1$ 方向减小会减少几何聚焦，增加轴向聚焦。拉普拉斯力和离心力的合力$F_t = - q v B + m v^2 / r$在I处为零，如果$F_t$在i处朝向I，即$q v B_i < m v^2 / R_i$，并且在e处也朝向I，即运动稳定。 $q v B_e > m v^2 / R_e$], "figures/fig_3_10.png", width: 86%)
 
 等时性：轴向聚焦约束，B 随 R 减小，通过 $omega_(upright("rev")) prop B$ 有助于打破等时性（除了质量增加的影响）。
 
@@ -272,7 +272,7 @@ $)
 x ( s thin p_0 + Delta p ) = x ( s thin p_0 ) + Delta p frac(partial x, partial p)|_(s thin p_0) = x ( s thin p_0 ) + D frac(Delta p, p_0)
 $)
 
-#fig("3.12", [A 位置的平衡半径为$R_0$，动量为$p_0$，刚度为$B_0 R_0$。 B 处的平衡半径为 R，动量为 p，刚度为 BR], "figures/fig_3_11.svg", width: 86%)
+#fig("3.12", [A 位置的平衡半径为$R_0$，动量为$p_0$，刚度为$B_0 R_0$。 B 处的平衡半径为 R，动量为 p，刚度为 BR], "figures/fig_3_11.png", width: 86%)
 
 轨道和公转周期延长
 
@@ -300,7 +300,7 @@ $)
 
 顺便观察一下：给定回旋加速器尺寸（半径 R），$f_(upright("rf"))$ 和 h 设置加速范围的限制。旋转频率随着能量的增加而降低，并且与振荡电压$f_(upright("rf")) = h f_(upright("rev"))$同步的条件仅在$omega_(upright("rf")) = q B / m$的特定半径处满足（图3.13-左）。离子到达间隙时 RF 的异相$Delta phi.alt$ 逐圈累积，在第一阶段减小（朝向图 3.13 右侧的较低电压），然后增加回$phi.alt = pi / 2$，并进一步朝向$pi$。超过$phi.alt = pi$，射频电压正在减速。
 
-#fig("3.13", [左：某一点的同步条件草图（假设 h = 1）。右：加速周期内能量增益$Delta W = q hat(V) sin phi.alt$的同相跨度（式（3.2））], "figures/fig_3_12.svg", width: 86%)
+#fig("3.13", [左：某一点的同步条件草图（假设 h = 1）。右：加速周期内能量增益$Delta W = q hat(V) sin phi.alt$的同相跨度（式（3.2））], "figures/fig_3_12.png", width: 86%)
 
 两个间隙通道之间的 $omega_(upright("rev"))$ 常数，微分 $phi.alt ( t )$ （式（3.2） 产生 $dot(phi.alt) = omega_(upright("rf")) - omega_(upright("rev"))$。另一方面，在两个间隙通道之间，$Delta phi.alt = dot(phi.alt) Delta T = dot(phi.alt) T_(upright("rev")) / 2 = dot(phi.alt) frac(pi R, v)$，产生的相移
 
@@ -318,7 +318,7 @@ $)
 
 式（3.26） 如图 3.14 所示，用于注入$phi.alt_i$ 时的峰值电压和相位的各种值。 $M thin [ upright("eV/c")^2 ]$和$E thin [ upright("eV") ]$分别为静止质量和相对论能量，$q hat(V)$以电子伏特表示，下标i表示注入参数。
 
-#fig("3.14", [回旋加速器方程图（式（3.26），针对三种不同的加速电压：100、200 和 400 kV/间隙（分别为方形、圆形和三角形标记）。导致$- 1 < cos phi.alt ( E ) < 1$、$forall E$ 的唯一设置允许完全加速至最高能量。例如，$phi.alt_i = pi / 4$ 在注入时不起作用（上三条曲线） $phi.alt_i = 3 pi / 4$ 工作（下三条曲线），电压低至 100 kV/间隙。], "figures/fig_3_13.svg", width: 86%)
+#fig("3.14", [回旋加速器方程图（式（3.26），针对三种不同的加速电压：100、200 和 400 kV/间隙（分别为方形、圆形和三角形标记）。导致$- 1 < cos phi.alt ( E ) < 1$、$forall E$ 的唯一设置允许完全加速至最高能量。例如，$phi.alt_i = pi / 4$ 在注入时不起作用（上三条曲线） $phi.alt_i = 3 pi / 4$ 工作（下三条曲线），电压低至 100 kV/间隙。], "figures/fig_3_13.png", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[3.2.4　束流引出]
 
@@ -348,7 +348,7 @@ $)
 
 考虑在参考轨道附近注入回旋加速器中的离子束，并具有一些 $( x_0 thin x'_0 )$ 条件，并假设缓慢加速。当加速时，束团围绕平衡轨道进行振荡运动（式（3.16））。在提取隔膜处观察到，这种振荡调节束团到局部平衡轨道的距离，根据匝数向外或向内移动，从而调节加速匝之间的距离。可以利用这种效应，从而增加最后两匝之间的间隔，从而提高提取效率\[9\]。
 
-#fig("3.15", [连续匝之间的径向距离随着能量的增加而减小，与轨道半径成反比。这里的红色和蓝色部分表示加速差距], "figures/fig_3_14.svg", width: 86%)
+#fig("3.15", [连续匝之间的径向距离随着能量的增加而减小，与轨道半径成反比。这里的红色和蓝色部分表示加速差距], "figures/fig_3_14.png", width: 86%)
 
 #heading(level: 3, outlined: true, bookmarked: true)[3.2.5　自旋舞]
 
@@ -384,7 +384,7 @@ $)
 nu_(upright("sp")) = G gamma
 $)
 
-#fig("3.16", [恒定场中的自旋和速度矢量进动，分别从$bold("S")$到$bold("S")'$和$bold("v")$到$bold("v")'$。在移动坐标系中，沿圆弧$cal(L) = R alpha$的自旋进动为$G gamma alpha$，在实验室坐标系中，自旋进动为$( 1 + G gamma ) alpha$], "figures/fig_3_15.svg", width: 86%)
+#fig("3.16", [恒定场中的自旋和速度矢量进动，分别从$bold("S")$到$bold("S")'$和$bold("v")$到$bold("v")'$。在移动坐标系中，沿圆弧$cal(L) = R alpha$的自旋进动为$G gamma alpha$，在实验室坐标系中，自旋进动为$( 1 + G gamma ) alpha$], "figures/fig_3_15.png", width: 86%)
 
 #heading(level: 2, outlined: true, bookmarked: true)[3.3　练习]
 
@@ -400,7 +400,7 @@ $)
 
 工作假设：考虑中平面的二维$m ( R thin theta )$极网格划分（图3.17）。它在 (O; X, Y) 框架中定义，并覆盖几十度的角扇区。中平面场图是网格节点处的一组值$B_Z ( R thin theta )$。在射线追踪期间，TOSCA\[MOD.MOD1 = 22.1\] 从 2D 极坐标图 \[16\] 沿 3D 空间 $( R thin theta thin Z )$ 离子轨迹推断场。
 
-#fig("3.17", [极坐标二维场图原理，覆盖$180^compose$ 扇区（在右侧 dee 上方）。网格节点$m ( R thin theta )$径向距离$Delta R$，方位角$Delta theta$。该地图使用两次来覆盖此处绘制的 $360^compose$ 回旋加速器偶极子，同时允许在两个 de 之间插入加速间隙], "figures/fig_3_16.svg", width: 86%)
+#fig("3.17", [极坐标二维场图原理，覆盖$180^compose$ 扇区（在右侧 dee 上方）。网格节点$m ( R thin theta )$径向距离$Delta R$，方位角$Delta theta$。该地图使用两次来覆盖此处绘制的 $360^compose$ 回旋加速器偶极子，同时允许在两个 de 之间插入加速间隙], "figures/fig_3_16.png", width: 86%)
 
 (a) 构建$180^compose$ 中平面场$B_Z ( R thin theta )$ 的二维图，适合模拟回旋加速器中的场，如图 3.1 所示。使用以下两种方法之一：（i）编写独立程序，或（ii）使用ZGOUBI及其分析场模型DIPOLE，以及关键字OPTIONS\[CONSTY = ON\] \[16，参见。指数\]。
 
@@ -430,7 +430,7 @@ $)
 
 此练习类似于练习 3.1，但使用分析建模 DIPOLE，而不是场图。 DIPOLE 提供投影$m ( R thin theta thin Z = 0 )$ 离子位置（图 3.18）处的 Z 平行中平面场$bold("B") ( R thin theta thin Z = 0 ) equiv bold("B")_Z ( R thin theta thin Z = 0 )$，而粒子位置处的 通过外推获得。
 
-#fig("3.18", [DIPOLE 提供 m 处中位平面场的值 $B_Z ( m )$，即粒子位置 $M ( R thin theta thin Z )$ 在中位平面中的投影。 $bold("B") ( R thin theta thin Z )$ 通过外推得到], "figures/fig_3_17.svg", width: 86%)
+#fig("3.18", [DIPOLE 提供 m 处中位平面场的值 $B_Z ( m )$，即粒子位置 $M ( R thin theta thin Z )$ 在中位平面中的投影。 $bold("B") ( R thin theta thin Z )$ 通过外推得到], "figures/fig_3_17.png", width: 86%)
 
 (a) 模拟$180^compose$扇形偶极子； DIPOLE 需要参考半径 \[16, 式（6.3.19）–6.3.21\]，此处注明$R_0$；为了与其他练习保持一致，建议取$R_0 = 50$厘米。取恒定轴向磁场$B_Z = 5$ kG。
 
@@ -605,7 +605,7 @@ FAISTORE 可用于在 ZGOUBI.fai 样式输出文件中存储本地粒子数据�
 
 #heading(level: 2, outlined: true, bookmarked: true)[3.4　本章习题解答]
 
-#tabimg("3.1", [一个 Fortran 程序，可生成 $180^compose$ 中平面场图。该角度以及场幅度可以改变，可以添加场索引。该程序可以按原样编译和运行。它生成的场图记录在geneSectorMap.out中], "figures/tab_3_0.svg", width: 90%)
+#tabimg("3.1", [一个 Fortran 程序，可生成 $180^compose$ 中平面场图。该角度以及场幅度可以改变，可以添加场索引。该程序可以按原样编译和运行。它生成的场图记录在geneSectorMap.out中], "figures/tab_3_0.png", width: 90%)
 
 #exer("3.1", [回旋加速器偶极子建模：使用场图])
 
@@ -615,13 +615,13 @@ FAISTORE 可用于在 ZGOUBI.fai 样式输出文件中存储本地粒子数据�
 
 关于第二个选项：使用分析模型 DIPOLE 与关键字 OPTIONS\[CONSTY = ON\] 一起构建场映射，示例可以在 FFAG 章节练习（第 10 章）中找到。
 
-#fig("3.19", [TOSCA 使用的原理 2-D 场地图网格和 (O; X, Y) 坐标系。 A、B：(X、Y)平面内的笛卡尔网格，分别为9点和25点插值网格的情况；网格增量为$Delta X$和$Delta Y$。 C：极坐标网格和增量$Delta R$和$Delta alpha$（文中的$Delta theta$），以及沿半径为$R_M$的参考弧移动的(O; X, Y)框架。粒子位置处的场是根据最近的 $3 times 3$ 或 $5 times 5$ 节点处的值进行插值的], "figures/fig_3_18.svg", width: 86%)
+#fig("3.19", [TOSCA 使用的原理 2-D 场地图网格和 (O; X, Y) 坐标系。 A、B：(X、Y)平面内的笛卡尔网格，分别为9点和25点插值网格的情况；网格增量为$Delta X$和$Delta Y$。 C：极坐标网格和增量$Delta R$和$Delta alpha$（文中的$Delta theta$），以及沿半径为$R_M$的参考弧移动的(O; X, Y)框架。粒子位置处的场是根据最近的 $3 times 3$ 或 $5 times 5$ 节点处的值进行插值的], "figures/fig_3_18.png", width: 86%)
 
 保留极坐标网格（图 3.19），而不是笛卡尔网格，与回旋加速器磁体对称性一致。该程序可以编译（gfortran -ogeneSectorMapgeneSectorMap.f 将提供可执行文件geneSectorMap）并按原样运行。场图保存在名称geneSectorMap.out下，预期内容的摘录如表3.2所示。该名称出现在该模拟的 ZGOUBI 输入数据文件的 TOSCA 下（表 3.3）。 图 3.20 显示了 $180^compose$ 方位角范围内的场（使用 gnuplot 脚本，表 3.2 底部）。
 
-#tabimg("3.2", [场映射文件geneSectorMap.out 的前几行和最后几行。该文件以 8 行标题开头，其中第一行由 ZGOUBI 有效使用（以下 7 行未使用）并按顺序指示：地图网格的最小半径 Rmi、径向增量 dR、方位角增量 dA、轴向增量 dZ（在二维场地图的当前情况下为空且未使用），单位分别为 cm、cm、度、cm。附加的 7 行为用户提供有关在geneSectorMap.f 执行中使用的或由其产生的数值的各种指示。特别是第 5 行中的前 5 个数字数据将在 TOSCA 关键字下的 ZGOUBI 输入数据文件中报告。文件的其余部分由 8 列组成，前三列给出节点坐标，接下来的三列给出该节点的场分量值，最后两列是（方位角和径向）节点编号，在本例中从 (1, 1) 到 (315, 151)], "figures/tab_3_1.svg", width: 90%)
+#tabimg("3.2", [场映射文件geneSectorMap.out 的前几行和最后几行。该文件以 8 行标题开头，其中第一行由 ZGOUBI 有效使用（以下 7 行未使用）并按顺序指示：地图网格的最小半径 Rmi、径向增量 dR、方位角增量 dA、轴向增量 dZ（在二维场地图的当前情况下为空且未使用），单位分别为 cm、cm、度、cm。附加的 7 行为用户提供有关在geneSectorMap.f 执行中使用的或由其产生的数值的各种指示。特别是第 5 行中的前 5 个数字数据将在 TOSCA 关键字下的 ZGOUBI 输入数据文件中报告。文件的其余部分由 8 列组成，前三列给出节点坐标，接下来的三列给出该节点的场分量值，最后两列是（方位角和径向）节点编号，在本例中从 (1, 1) 到 (315, 151)], "figures/tab_3_1.png", width: 90%)
 
-#tabimg("3.3", [模拟输入数据文件FieldMapSector.inc：它被设置为允许通过计算以地图中心为中心的三个圆形轨迹来对场图geneSectorMap.out（由Fortran 程序geneSectorMap 生成，表3.1）进行初步测试。该文件还定义了标签之间的 INCLUDE 段（LABEL1 类型 \[16, 第 7.7 节\]）\#S\_halfDipole 和 \#E\_halfDipole], "figures/tab_3_2.svg", width: 90%)
+#tabimg("3.3", [模拟输入数据文件FieldMapSector.inc：它被设置为允许通过计算以地图中心为中心的三个圆形轨迹来对场图geneSectorMap.out（由Fortran 程序geneSectorMap 生成，表3.1）进行初步测试。该文件还定义了标签之间的 INCLUDE 段（LABEL1 类型 \[16, 第 7.7 节\]）\#S\_halfDipole 和 \#E\_halfDipole], "figures/tab_3_2.png", width: 90%)
 
 请注意以下事项：
 
@@ -651,11 +651,11 @@ $)
 
 由表 3.3 的数据文件得出的 dee 中的三个圆形轨迹如图 3.20 所示。检查 ZGOUBI.res 执行列表可以发现 FAISCEAU 下的 D、Y、T、Z、P、S 粒子坐标，在回旋加速器中转动一圈后，在 OBJET（左）和当前（右）处（不变，因为轨迹形成闭合轨道）：
 
-#codefig("figures/fig_3_19.svg", width: 90%)
+#codefig("figures/fig_3_19.png", width: 90%)
 
-#fig("3.20", [左：180 度扇区、76 厘米径向范围内的恒定磁场图。右图：使用该场图计算的三个圆形轨迹，分别为 0.12、0.2 和 5.52 MeV], "figures/fig_3_20.svg", width: 86%)
+#fig("3.20", [左：180 度扇区、76 厘米径向范围内的恒定磁场图。右图：使用该场图计算的三个圆形轨迹，分别为 0.12、0.2 和 5.52 MeV], "figures/fig_3_20.png", width: 86%)
 
-#tabimg("3.4", [模拟输入数据文件：寻找一系列不同动量下的回旋加速器闭合轨道的光学序列。 INCLUDE 将表 3.3 序列的 \#S\_halfDipole 插入到 \#E\_halfDipole TOSCA 段], "figures/tab_3_3.svg", width: 90%)
+#tabimg("3.4", [模拟输入数据文件：寻找一系列不同动量下的回旋加速器闭合轨道的光学序列。 INCLUDE 将表 3.3 序列的 \#S\_halfDipole 插入到 \#E\_halfDipole TOSCA 段], "figures/tab_3_3.png", width: 90%)
 
 (b) 中平面内的同心轨迹。
 
@@ -667,7 +667,7 @@ $)
 
 – REBELOTE，它重复序列的执行（REBELOTE 将执行指针发送回数据文件的顶部）以获得 REBELOTE 本身定义的新动量值（之前）。
 
-#fig("3.21", [回旋加速器中平面的圆形轨迹，以场图中心为中心。根据假设，最外层轨道位于 R = 80 cm，因此$B R = B_0 times R = 0.4$ T m，$E_k = 7.632$ MeV。这些逐步的$( R thin theta )$数据是从ZGOUBI.plt中读取的，ZGOUBI极坐标系命名法中的坐标（Y，X）（第 8.3 节\[16\]）], "figures/fig_3_21.svg", width: 86%)
+#fig("3.21", [回旋加速器中平面的圆形轨迹，以场图中心为中心。根据假设，最外层轨道位于 R = 80 cm，因此$B R = B_0 times R = 0.4$ T m，$E_k = 7.632$ MeV。这些逐步的$( R thin theta )$数据是从ZGOUBI.plt中读取的，ZGOUBI极坐标系命名法中的坐标（Y，X）（第 8.3 节\[16\]）], "figures/fig_3_21.png", width: 86%)
 
 为了计算并绘制轨迹（图 3.21），ZGOUBI 进行如下操作：搜索 \[10, 80\] cm 范围内一系列不同半径的轨道圆，使用 FIT 找到合适的动量。 REBELOTE 用于在一系列不同的 R 值上重复拟合；在重复之前，REBELOTE 修改 OBJET 中的初始粒子坐标 $Y_0$。由于 TOSCA 关键字下的 IL = 2，在 FIT 之前的第一遍以及 FIT 完成后的最后一遍，通过偶极场的逐步粒子数据被记录在 ZGOUBI.plt 中。这里的一个关键点是：ZGOUBI.plt（\[16\]，第 8.3 节）第 51 列中记录的标志 FITLST 在最后一次传递时被设置为 1（最后一次传递在 FIT 执行完成后并使用更新的 FIT 变量值）。
 
@@ -681,7 +681,7 @@ $)
 
 可以观察到旋转周期随着能量的缓慢增加，这是由于质量的增加。
 
-#fig("3.22", [轨道半径 R 和公转周期 $T_(upright("rev"))$ 的数值（标记）和理论（实线）值与动能（顶部刻度）和刚度（底部刻度）。这里的网格密度是$N_theta times N_R = 315 times 151$。积分步长为$Delta s = 1$ cm，因此确保收敛结果（到$Delta R / R$和$Delta T_(upright("rev")) / T_(upright("rev")) < 10^(- 6)$）], "figures/fig_3_22.svg", width: 86%)
+#fig("3.22", [轨道半径 R 和公转周期 $T_(upright("rev"))$ 的数值（标记）和理论（实线）值与动能（顶部刻度）和刚度（底部刻度）。这里的网格密度是$N_theta times N_R = 315 times 151$。积分步长为$Delta s = 1$ cm，因此确保收敛结果（到$Delta R / R$和$Delta T_(upright("rev")) / T_(upright("rev")) < 10^(- 6)$）], "figures/fig_3_22.png", width: 86%)
 
 请注意，这些结果针对步长而收敛，达到高精度（参见 (d)），因为其值足够小，即 $Delta s = 1$ cm。例如，这对应于图 3.21 中 120 keV、$R = 12.9$ cm 较小半径轨迹的 80 步来完成一转。
 
@@ -693,9 +693,9 @@ $)
 
 表 3.5 显示了在$60^compose$ 扇区被$N_theta times N_R = frac(60^compose, Delta theta) times frac(75 thin upright("cm"), Delta R) = 360^compose / 120^compose times frac(75 thin upright("cm"), 37.5 upright("cm")) = 3 times 3$ 节点覆盖的情况下，完整的 9 行 TOSCA 场图。现在需要六个扇区来覆盖完整的回旋加速器偶极子：ZGOUBI 输入数据需要相应更改，即声明 TOSCA（可能通过 INCLUDE）六次，而不是在 180$""^compose$ 扇区的情况下仅声明两次。
 
-#tabimg("3.5", [$60^compose$ 恒定场扇区的场映射。场映射已完成，节点数尽可能少为$N_theta times N_R = 3 times 3 = 9$。表头第一行是ZGOUBI使用的（后面7行不使用），即地图中半径的最小值、半径增量、方位角增量、垂直增量（此处为空，因为这是单张中平面地图）], "figures/tab_3_4.svg", width: 90%)
+#tabimg("3.5", [$60^compose$ 恒定场扇区的场映射。场映射已完成，节点数尽可能少为$N_theta times N_R = 3 times 3 = 9$。表头第一行是ZGOUBI使用的（后面7行不使用），即地图中半径的最小值、半径增量、方位角增量、垂直增量（此处为空，因为这是单张中平面地图）], "figures/tab_3_4.png", width: 90%)
 
-#fig("3.23", [收敛性与网格密度和步长的关系：轨道半径 R（左轴）和公转周期 $T_(upright("rev"))$（右轴）与动能（顶部比例）和刚度（底部比例）的关系图。实心标记用于$Delta s = 1$ cm 和$N_theta times N_R = 3 times 3$ 节点网格，大空心圆圈用于$Delta s = 10$ cm 和$N_theta times N_R = 106 times 151$ 节点网格。实线来自理论，显示在 $3 times 3$ 节点和 $Delta s = 1$ cm 情况下的收敛], "figures/fig_3_23.svg", width: 86%)
+#fig("3.23", [收敛性与网格密度和步长的关系：轨道半径 R（左轴）和公转周期 $T_(upright("rev"))$（右轴）与动能（顶部比例）和刚度（底部比例）的关系图。实心标记用于$Delta s = 1$ cm 和$N_theta times N_R = 3 times 3$ 节点网格，大空心圆圈用于$Delta s = 10$ cm 和$N_theta times N_R = 106 times 151$ 节点网格。实线来自理论，显示在 $3 times 3$ 节点和 $Delta s = 1$ cm 情况下的收敛], "figures/fig_3_23.png", width: 86%)
 
 预期结果：与 $N_theta times N_R = 106 times 151$ 相比，网格减少至$N_theta times N_R = 3 times 3$，但半径和飞行时间应保持不变。图 3.23 显示了两种情况，能量跨度为 $E_k : 0.12 arrow.r 5$ MeV（假设为质子）。没有网格密度影响的原因是场是恒定的。因此，基于泰勒级数的数值积分器中的场导数均为零\[16，第 1.2 节\]：在评估泰勒级数时仅留下$B_Z$，但是$B_Z$是恒定的。因此，当将离子推动$Delta s$步长时，R保持不变，并且累积路径长度（闭合轨道长度）和旋转时间（路径长度除以速度）最终保持不变。注意：在后续练习中，当引入径向场指数以引起垂直聚焦时，这种情况将不再出现。
 
@@ -739,7 +739,7 @@ $)
 
 设置 DIPOLE 下的输入数据列表（表 3.6）需要仔细检查图 3.24，其中详细介绍了 DIPOLE 所组成的场区域的全角开口等几何参数，AT；参考角 ACN，允许将有效场边界定位在$omega^(+)$ 和 $omega^(-)$；场和索引； $A C N - omega^(+)$（入口）和$A C N - omega^(-)$（出口）的边缘场区域；楔角等
 
-#tabimg("3.6", [仿真输入数据文件 60degSector.inc：使用 DIPOLE 对偶极磁体进行分析建模。该文件定义了标签（LABEL1 类型 \[16, 第 7.7 节\]）\#S\_60degSectorUnifB 和 \#E\_60degSectorUnifB，用于后续练习中的 INCLUDE。它还使用 REBELOTE 实现了回旋加速器轨道的 60 个样本动量扫描，从 200 keV 到 5 MeV], "figures/tab_3_5.svg", width: 87.2%)
+#tabimg("3.6", [仿真输入数据文件 60degSector.inc：使用 DIPOLE 对偶极磁体进行分析建模。该文件定义了标签（LABEL1 类型 \[16, 第 7.7 节\]）\#S\_60degSectorUnifB 和 \#E\_60degSectorUnifB，用于后续练习中的 INCLUDE。它还使用 REBELOTE 实现了回旋加速器轨道的 60 个样本动量扫描，从 200 keV 到 5 MeV], "figures/tab_3_5.png", width: 87.2%)
 
 为方便起见，此处使用 60 度扇区，详细信息见表 3.6（表 3.7 提供了 180 度扇区的定义，以便与现有的三扇区组件进行比较）。
 
@@ -759,15 +759,15 @@ $B_Z ( R thin theta )$ 的图表可以通过计算恒定半径轨道来生成，
 
 可以使用练习 3.1b（表 3.4）的光学序列，只需更改 INCLUDE 来说明 180$""^compose$ DIPOLE（而不是 TOSCA），即
 
-#codefig("figures/fig_3_24.svg", width: 90%)
+#codefig("figures/fig_3_24.png", width: 90%)
 
 其中 60degSector.inc 是表 3.6 的数据文件名
 
 \[\#S\_60degSectorUnifB:\#E\_60degSectorUnifB\] 是后者定义的 DIPOLE 段。请注意，该段代表 60$""^compose$ DIPOLE，因此它被包含 3 次。
 
-#fig("3.24", [用于定义带有索引的偶极磁体几何形状的参数，使用 DIPOLE。文中ACENT记为ACN\[16，图9\]], "figures/fig_3_25.svg", width: 86%)
+#fig("3.24", [用于定义带有索引的偶极磁体几何形状的参数，使用 DIPOLE。文中ACENT记为ACN\[16，图9\]], "figures/fig_3_25.png", width: 86%)
 
-#tabimg("3.7", [DIPOLE 扇区的$180^compose$版本，其中上述数量$A T = 60^compose$、$A C N = omega^(+) = - omega^(-) = 30^compose$已更改为$A T = 180^compose$， $A C N = omega^(+) = - omega^(-) = 90^compose$—在进一步练习中使用的名为 180 degSector.inc 的文件], "figures/tab_3_6.svg", width: 90%)
+#tabimg("3.7", [DIPOLE 扇区的$180^compose$版本，其中上述数量$A T = 60^compose$、$A C N = omega^(+) = - omega^(-) = 30^compose$已更改为$A T = 180^compose$， $A C N = omega^(+) = - omega^(-) = 90^compose$—在进一步练习中使用的名为 180 degSector.inc 的文件], "figures/tab_3_6.png", width: 90%)
 
 表 3.4 文件的修改版本中的附加关键字包括
 
@@ -785,7 +785,7 @@ $B_Z ( R thin theta )$ 的图表可以通过计算恒定半径轨道来生成，
 
 可以使用表 3.6 的模拟文件进行旋转周期的比较，该文件恰好设置为动量扫描并产生图 3.25，与图 3.22 进行比较：只要两种方法收敛，DIPOLE 和 TOSCA 都会产生相同的结果，从积分步长大小的角度来看（足够小），并且从场图网格密度角度来看 TOSCA（足够密集）。
 
-#fig("3.25", [与半径相关的旋转频率的扫描。使用回旋加速器偶极子的分析模型，具有均匀场（此时没有径向梯度）], "figures/fig_3_26.svg", width: 86%)
+#fig("3.25", [与半径相关的旋转频率的扫描。使用回旋加速器偶极子的分析模型，具有均匀场（此时没有径向梯度）], "figures/fig_3_26.png", width: 86%)
 
 (d) 数值收敛：积分步长； $frac(delta R, R) ( Delta s )$。
 
@@ -817,21 +817,21 @@ CPU 时间方面，一种或另一种方法可能更快，具体取决于问题�
 
 初始动能 20 keV 的质子在其闭合轨道半径 $R_0 = p / q B = 4.087013$ cm 上发射。由于存在位于序列末尾的 REBELOTE\[NPASS = 24\]，它加速超过 25 圈。能量范围 20 keV 至 5 MeV，加速率：每腔 0.1 MeV，每圈 0.2 MeV，确定圈数$upright("italic")("NPASS+1") = ( 5 - 0.02 ) / 0.2 approx 25$。加速轨迹在固定磁场中呈螺旋状向外延伸，如图3.26所示，从ZGOUBI.plt读取数据。
 
-#tabimg("3.8", [模拟输入数据文件：在双 Dee 回旋加速器中将质子从 20 keV 加速到 5 MeV，每间隙 100 kV，与 RF 相位无关（纵向运动被冻结 - 请参阅问题 (e) 处理 CAVITE\[IOPT = 7\] 以了解未冻结运动）。请注意，在两次 CAVITE 出现时，粒子数据均记录在 ZGOUBI.fai 中（在 FAISTORE 的影响下）。 INCLUDE 文件 FieldMapSector.inc 取自表 3.3], "figures/tab_3_7.svg", width: 90%)
+#tabimg("3.8", [模拟输入数据文件：在双 Dee 回旋加速器中将质子从 20 keV 加速到 5 MeV，每间隙 100 kV，与 RF 相位无关（纵向运动被冻结 - 请参阅问题 (e) 处理 CAVITE\[IOPT = 7\] 以了解未冻结运动）。请注意，在两次 CAVITE 出现时，粒子数据均记录在 ZGOUBI.fai 中（在 FAISTORE 的影响下）。 INCLUDE 文件 FieldMapSector.inc 取自表 3.3], "figures/tab_3_7.png", width: 90%)
 
-#fig("3.26", [质子的二十五圈螺旋轨迹在均匀的 0.5 T 场中以每圈 200 kV 的速度（100 kV 间隙电压）从 20 keV 加速到 5 MeV。垂直粗线体现了间隙，上半部分（红色）对应于序列（表 3.8）中第一次出现的 CAVITE，下半部分（蓝色）对应于 CAVITE 的第二次出现], "figures/fig_3_27.svg", width: 86%)
+#fig("3.26", [质子的二十五圈螺旋轨迹在均匀的 0.5 T 场中以每圈 200 kV 的速度（100 kV 间隙电压）从 20 keV 加速到 5 MeV。垂直粗线体现了间隙，上半部分（红色）对应于序列（表 3.8）中第一次出现的 CAVITE，下半部分（蓝色）对应于 CAVITE 的第二次出现], "figures/fig_3_27.png", width: 86%)
 
 (b) 动量和能量。
 
 质子动量 p 和总能量 E 作为动能的函数（从 ZGOUBI.fai 读取逐向粒子数据，由于 FAISTORE 进行了填充），以及理论预期，即$p ( E_k ) = sqrt(E_k ( E_k + 2 M) )$ 和 $E = E_k + M$。
 
-#fig("3.27", [左：质子动量 p（左轴）和总能量 E（右轴）的能量依赖性，右：质子归一化速度 $beta = v / c$。标记：来自射线追踪；实线：理论预期], "figures/fig_3_28.svg", width: 86%)
+#fig("3.27", [左：质子动量 p（左轴）和总能量 E（右轴）的能量依赖性，右：质子归一化速度 $beta = v / c$。标记：来自射线追踪；实线：理论预期], "figures/fig_3_28.png", width: 86%)
 
 (c) 速度。
 
 质子标准化速度$beta = v / c$ 作为射线追踪动能的函数，以及理论预期，即$beta ( E_k ) = p / ( E_k + M )$。
 
-#fig("3.28", [速度 $Delta beta / beta$（空心圆）、周长 $Delta cal(C) / cal(C)$（实心圆盘）和旋转时间 $Delta T / T$（三角形）的相对变化，作为能量的函数，来自射线追踪。还显示了后者的理论预期（实线），以供比较], "figures/fig_3_29.svg", width: 86%)
+#fig("3.28", [速度 $Delta beta / beta$（空心圆）、周长 $Delta cal(C) / cal(C)$（实心圆盘）和旋转时间 $Delta T / T$（三角形）的相对变化，作为能量的函数，来自射线追踪。还显示了后者的理论预期（实线），以供比较], "figures/fig_3_29.png", width: 86%)
 
 (d) 相对速度、轨道长度和飞行时间。
 
@@ -841,7 +841,7 @@ CPU 时间方面，一种或另一种方法可能更快，具体取决于问题�
 
 表 3.9 中给出了该模拟的输入数据文件。 RF 位于旋转频率的谐波 h = 3 上。它经过调整可确保加速高达 3 MeV。使用 CAVITE\[IOPT = 7\] 模拟两个 dees 之间的加速间隙：与之前的练习（使用 CAVITE\[IOPT = 3\]）相比，现在考虑了离子到达间隙时的 RF 相位。
 
-#tabimg("3.9", [模拟输入数据文件：使用谐波 3 RF 将双 Dee 回旋加速器中的质子从 20 keV 加速到 5 MeV。 INCLUDE 文件取自表 3.6], "figures/tab_3_8.svg", width: 90%)
+#tabimg("3.9", [模拟输入数据文件：使用谐波 3 RF 将双 Dee 回旋加速器中的质子从 20 keV 加速到 5 MeV。 INCLUDE 文件取自表 3.6], "figures/tab_3_8.png", width: 90%)
 
 重复问题 (b–d) 很简单，只需更改表 3.9 输入数据文件中需要更改的内容即可。
 
@@ -855,13 +855,13 @@ CPU 时间方面，一种或另一种方法可能更快，具体取决于问题�
 
 使用 SPNTRK 会产生以下结果（摘自 ZGOUBI.res 执行列表）：
 
-#tabimg("3.10", [模拟输入数据文件：在表3.6的回旋模拟中添加自旋。当前的输入文件包括其中定义的 60$""^compose$ 扇区 DIPOLE 的六个副本], "figures/tab_3_9.svg", width: 90%)
+#tabimg("3.10", [模拟输入数据文件：在表3.6的回旋模拟中添加自旋。当前的输入文件包括其中定义的 60$""^compose$ 扇区 DIPOLE 的六个副本], "figures/tab_3_9.png", width: 90%)
 
-#codefig("figures/fig_3_30.svg", width: 90%)
+#codefig("figures/fig_3_30.png", width: 90%)
 
 自旋坐标使用 SPNPRT 记录在 ZGOUBI.res 执行列表中。围绕回旋加速器的五次样本传递（REBELOTE 的四次迭代）在 ZGOUBI.res 中的 SPNPRT 下产生以下结果：
 
-#codefig("figures/fig_3_31.svg", width: 90%)
+#codefig("figures/fig_3_31.png", width: 90%)
 
 (b) 自旋进动。
 
@@ -869,19 +869,19 @@ CPU 时间方面，一种或另一种方法可能更快，具体取决于问题�
 
 图 3.29（使用表 3.10 中给出的 gnuplot 脚本获得）显示了自旋进动所产生的能量依赖性，$theta_(upright("sp")) ( E )$，及其与理论预期$theta_(upright("sp")) ( E ) = G E / M times 2 pi = G gamma times 2 pi$（质子旋磁异常$G = 1.792847$）的差异。
 
-#fig("3.29", [$G gamma$ 在移动框架（左轴）中，自旋进动角与围绕回旋加速器旋转的关系，以及两个积分步长 $Delta s = 0.5 upright("and") 1$ cm（右轴）与 $G gamma$ 的相对差异，标记来自射线追踪，实线用于引导眼睛], "figures/fig_3_32.svg", width: 86%)
+#fig("3.29", [$G gamma$ 在移动框架（左轴）中，自旋进动角与围绕回旋加速器旋转的关系，以及两个积分步长 $Delta s = 0.5 upright("and") 1$ cm（右轴）与 $G gamma$ 的相对差异，标记来自射线追踪，实线用于引导眼睛], "figures/fig_3_32.png", width: 86%)
 
 (c) 旋转调谐。
 
 两个质子以纵向初始自旋 $bold("S")_i upright("parallel")$ OX 轴注入，各自的能量为 12 keV 和 5.52 MeV，因此得到以下 OBJET（对表 3.10 数据略有修改）：
 
-#codefig("figures/fig_3_33.svg", width: 90%)
+#codefig("figures/fig_3_33.png", width: 90%)
 
 FAISCEAU 可以控制动量和轨迹半径匹配，这意味着 OBJET 处的坐标和 FAISCEAU 处的当前坐标相等。例如，检查 ZGOUBI.res 执行列表显示，经过 4 轮后：
 
-#codefig("figures/fig_3_34.svg", width: 90%)
+#codefig("figures/fig_3_34.png", width: 90%)
 
-#fig("3.30", [纵向自旋分量运动（左纵轴），在运动参考系中观察到，能量为 0.2 MeV 的情况，R = 12.924888 cm（左图），能量为 5.52 MeV 的情况，R = 67.998 cm（右图）。标记来自射线追踪，实线是理论期望（式（3.37）。右侧垂直轴（三角形标记；实线用于引导眼睛）显示两者之间的绝对差异。振荡如预期在 5.52 MeV 稍快一些：频率的比率是$gamma ( 5.52 thin upright("MeV") ) / gamma ( 0.2 thin upright("MeV") ) = 1.00566$], "figures/fig_3_35.svg", width: 86%)
+#fig("3.30", [纵向自旋分量运动（左纵轴），在运动参考系中观察到，能量为 0.2 MeV 的情况，R = 12.924888 cm（左图），能量为 5.52 MeV 的情况，R = 67.998 cm（右图）。标记来自射线追踪，实线是理论期望（式（3.37）。右侧垂直轴（三角形标记；实线用于引导眼睛）显示两者之间的绝对差异。振荡如预期在 5.52 MeV 稍快一些：频率的比率是$gamma ( 5.52 thin upright("MeV") ) / gamma ( 0.2 thin upright("MeV") ) = 1.00566$], "figures/fig_3_35.png", width: 86%)
 
 图 3.30 给出了光线追迹中旋转运动在纵轴上几圈的投影图，以及运动参数方程的纵向分量
 
@@ -898,9 +898,9 @@ $)
 
 将 FAISCEAU 和 SPNPRT 命令放在第一个偶极扇区之后，可以检查自旋进动及其与粒子旋转的关系，为简单起见，在第一次通过第一个扇区之后，如下所示。 FAISCEAU 和 SPNPRT（表 3.10）的产量分别为：
 
-#codefig("figures/fig_3_36.svg", width: 90%)
+#codefig("figures/fig_3_36.png", width: 90%)
 
-#codefig("figures/fig_3_37.svg", width: 90%)
+#codefig("figures/fig_3_37.png", width: 90%)
 
 SPNPRT 告诉我们，
 
@@ -926,7 +926,7 @@ SPNPRT 告诉我们，
 
 – 粒子在 (X,Y) 平面中的圆形轨迹：这是图 3.31 中 Z = 0 处的曲线，由逐步积分得到的一组点 ${ ( R cos ( - X ) thin R sin ( - X ) thin 0 ) }$。请注意，ZGOUBI.fai 中 X 为顺时针正数（与 DIPOLE 参数的定义一致，\[16\]中的图 9），因此“-X”为旋转角度；
 
-#tabimg("3.11", [模拟输入数据文件：自旋舞，绕均匀场回旋加速器旋转20圈。 INCLUDE 文件 60degSector.inc 取自表 3.6], "figures/tab_3_10.svg", width: 90%)
+#tabimg("3.11", [模拟输入数据文件：自旋舞，绕均匀场回旋加速器旋转20圈。 INCLUDE 文件 60degSector.inc 取自表 3.6], "figures/tab_3_10.png", width: 90%)
 
 – 自旋矢量：它的脚附着在粒子上（前一组点），而其尖端位于 ${ ( S_X cos ( - X ) - S_Y sin ( - X ) thin S_X sin ( - X ) + S_Y cos ( - X ) thin S_Z }$，$S_X thin S_Y thin S_Z$ 是从 ZGOUBI.fai 读取的移动坐标系中的自旋矢量分量。当进动轴平行于 Z 轴时，$S_Z$ 是恒定的。应用于$( S_X thin S_Y )$向量的$mat(delim: "(", cos ( - X ), - sin ( - X ); sin ( - X ), cos ( - X ))$旋转解释了从移动坐标系到实验室坐标系的变换；
 
@@ -934,7 +934,7 @@ SPNPRT 告诉我们，
 
 图 3.31 给出了质子绕环旋转约 2.5 圈的自旋舞蹈的冻结视图。
 
-#fig("3.31", [200 keV 质子围绕回旋加速器旋转 2.5 圈的自旋舞蹈（此处已冻结）。左边的圆圈，或者右边底部的闭合曲线，是质子的轨迹。摆线曲线表示自旋矢量尖端在运动坐标系中的运动], "figures/fig_3_38.svg", width: 86%)
+#fig("3.31", [200 keV 质子围绕回旋加速器旋转 2.5 圈的自旋舞蹈（此处已冻结）。左边的圆圈，或者右边底部的闭合曲线，是质子的轨迹。摆线曲线表示自旋矢量尖端在运动坐标系中的运动], "figures/fig_3_38.png", width: 86%)
 
 (e) 氘核
 
@@ -974,15 +974,15 @@ $)
 
 当离子绕环轨道运行时垂直自旋分量的振荡运动如图 3.32 所示。自旋指向上方，与开始时的垂直轴平行；在本例中，SPINR 反冲为 10 度。在 $G gamma = 2$，自旋在一个质子轨道之后总是发现自己回到 (Y, Z) 横向平面，这种同步性导致 SPINR 处的累积自旋倾斜值为 $N times 10$ 度（其中 N 为轨道数）。因此，经过 18 个质子轨道、36 个自旋进动后，自旋指向向下；完成一次振荡需要 36 个轨道，即 226.194 rad。如果 $G gamma$ 远离整数，则自旋会在圆锥体的范围内以有界幅度倾斜。
 
-#tabimg("3.12", [模拟输入数据文件：在 Thomas-BMT $2 pi G gamma$ Z 进动之上叠加旋转的逐向局部 10 度 X 旋转（使用 SPINR\[$phi.alt = 0 thin mu = 10$\]）。 INCLUDE 文件 60degSector.inc 取自表 3.6], "figures/tab_3_11.svg", width: 90%)
+#tabimg("3.12", [模拟输入数据文件：在 Thomas-BMT $2 pi G gamma$ Z 进动之上叠加旋转的逐向局部 10 度 X 旋转（使用 SPINR\[$phi.alt = 0 thin mu = 10$\]）。 INCLUDE 文件 60degSector.inc 取自表 3.6], "figures/tab_3_11.png", width: 90%)
 
-#fig("3.32", [$S_Z$ 运动与轨道角的关系，而离子在圆周上运行。 $S_Z$ 在一周内保持恒定，然后在 10 度 X 倾斜时经历不连续性，因此是阶跃函数。在 $G gamma = 2$ 处，需要 36 圈或 226.194 rad 才能完成振荡。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,23\] $S_Z$ 与 $theta$； 7 绘制], "figures/fig_3_39.svg", width: 86%)
+#fig("3.32", [$S_Z$ 运动与轨道角的关系，而离子在圆周上运行。 $S_Z$ 在一周内保持恒定，然后在 10 度 X 倾斜时经历不连续性，因此是阶跃函数。在 $G gamma = 2$ 处，需要 36 圈或 226.194 rad 才能完成振荡。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[6,23\] $S_Z$ 与 $theta$； 7 绘制], "figures/fig_3_39.png", width: 86%)
 
-#tabimg("3.13", [仿真输入数据文件：与表 3.12 类似，针对不同的$G gamma$ 值，即 1.79322、2 和 2.5。 SPINR 的旋转踢已更改为 20 度。关于 OBJET\[IEX\] 选项的使用：IEX = –9 允许禁止跟踪相关粒子，其余保持不变；这里至少需要有一个 IEX = 1 的粒子，才能正确运行 gnuplot 脚本。 INCLUDE 文件 60degSector.inc 取自表 3.6], "figures/tab_3_12.svg", width: 90%)
+#tabimg("3.13", [仿真输入数据文件：与表 3.12 类似，针对不同的$G gamma$ 值，即 1.79322、2 和 2.5。 SPINR 的旋转踢已更改为 20 度。关于 OBJET\[IEX\] 选项的使用：IEX = –9 允许禁止跟踪相关粒子，其余保持不变；这里至少需要有一个 IEX = 1 的粒子，才能正确运行 gnuplot 脚本。 INCLUDE 文件 60degSector.inc 取自表 3.6], "figures/tab_3_12.png", width: 90%)
 
 使用表 3.13 的模拟文件获得其他图表和详细信息。该文件模拟三种不同情况下的自旋运动，$G gamma = 1.79322$、$G gamma = 2$，整数，在回旋加速器周围的一个质子轨道上产生整数个自旋进动，以及$G gamma = 2.5$，半整数，在一个质子轨道上产生半整数个自旋进动。结果如图 3.33 所示，它逐步显示了投影在 (X,Y) 平面（水平）和球体上的自旋运动。在这种情况下，SPINR 的旋转踢为 20 度。如果$G gamma = 1.793229$，远非整数，$bold("S")$，最初垂直，与垂直轴保持一定角度，从一个圆踢到另一个圆，一圈又一圈；如果 $G gamma = 2$ 自旋向量在 SPINR 处的 (Y, Z) 平面上翻转 20$""^compose$，则一圈接着一圈；如果$G gamma = 2.5$，半整数，自旋矢量在绕回旋加速器的一个轨道上经历半整数进动，它在垂直和20$""^compose$ Z轴锥体的表面之间跳跃和交替。
 
-#fig("3.33", [顶行：旋转坐标与转弯；中间行：在正中平面中的投影（两个连续圆之间的线段通过 SPINR 实现了 X-kick 的位置）；底行：球体上的投影。 $G gamma = 1.793229$：远非整数，$bold("S")$ 仍处于缩小孔径的圆锥体内。 $G gamma = 2$：自旋矢量在向上和向下方向之间振荡，以 20 度为步长； SPINR 处的 X 进动需要 180/20 = 9 个轨道才能翻转自旋； $G gamma = 2.5$：经过一个轨道和半整数进动次数后，自旋矢量发现自己回到了 SPINR 位置的 (Y,Z) 平面；每次绕回旋加速器运行一圈后，它会在垂直和与垂直 20 度之间交替], "figures/fig_3_40.svg", width: 86%)
+#fig("3.33", [顶行：旋转坐标与转弯；中间行：在正中平面中的投影（两个连续圆之间的线段通过 SPINR 实现了 X-kick 的位置）；底行：球体上的投影。 $G gamma = 1.793229$：远非整数，$bold("S")$ 仍处于缩小孔径的圆锥体内。 $G gamma = 2$：自旋矢量在向上和向下方向之间振荡，以 20 度为步长； SPINR 处的 X 进动需要 180/20 = 9 个轨道才能翻转自旋； $G gamma = 2.5$：经过一个轨道和半整数进动次数后，自旋矢量发现自己回到了 SPINR 位置的 (Y,Z) 平面；每次绕回旋加速器运行一圈后，它会在垂直和与垂直 20 度之间交替], "figures/fig_3_40.png", width: 86%)
 
 #exer("3.6", [弱聚焦])
 
@@ -1000,13 +1000,13 @@ $)
 
 以$k = - 0.03$为例，场随 R 缓慢减小，以确保适当的垂直聚焦，同时对回旋加速器的径向范围产生边际影响。例如，使用该索引值，5 MeV 轨道的半径为 75.75467 cm（参见表 3.3 中的 OBJET）（沿轨道给出 $B = 0.3235$ T），而如果 k = 0，则 $R = 75.75467$ cm 是 6.8463 MeV 轨道半径($B = 0.3788$T)。
 
-#tabimg("3.14", [一个 Fortran 程序，可生成具有非零横向场 k 的 $60^compose$ 中平面场图。它生成的场图记录在geneSectorMapIndex.out中], "figures/tab_3_13.svg", width: 90%)
+#tabimg("3.14", [一个 Fortran 程序，可生成具有非零横向场 k 的 $60^compose$ 中平面场图。它生成的场图记录在geneSectorMapIndex.out中], "figures/tab_3_13.png", width: 90%)
 
 场映射是使用与练习 3.1类似的Fortran程序生成的（见表3.1），并作必要的修改，即引入参考半径$R_0$和场索引k。生成的程序如表 3.14 所示，可以编译并执行，得到的现场数据文件摘录如表 3.15 所示，图表$B_Z ( R thin theta )$ 如图 3.34 所示。对三种不同能量的轨道半径进行了评估，似乎与理论预期一致（图3.34-右）。与图3.20右图的比较显示了负折射率对轨道径向分布的影响，包括在5 MeV范围内半径增大了约20%。表 3.16 给出了查找这些轨迹的输入数据文件：
 
-#tabimg("3.15", [场映射文件geneSectorMapIndex.out 的前几行和最后几行。该文件以8行标题开头，其中第一个是ZGOUBI有效使用的，后面的7行只是注释], "figures/tab_3_14.svg", width: 90%)
+#tabimg("3.15", [场映射文件geneSectorMapIndex.out 的前几行和最后几行。该文件以8行标题开头，其中第一个是ZGOUBI有效使用的，后面的7行只是注释], "figures/tab_3_14.png", width: 90%)
 
-#fig("3.34", [左：60 度磁区的磁场图，具有径向索引，径向范围为 76 厘米。场从环中心（$( X_(upright("Lab")) thin Y_(upright("Lab")) ) = ( 0 thin 0 )$）开始减小。右：六分仪上的三个圆弧轨迹，从左到右分别为：0.02 MeV、0.2 MeV（参考半径上的能量）和5 MeV], "figures/fig_3_41.svg", width: 86%)
+#fig("3.34", [左：60 度磁区的磁场图，具有径向索引，径向范围为 76 厘米。场从环中心（$( X_(upright("Lab")) thin Y_(upright("Lab")) ) = ( 0 thin 0 )$）开始减小。右：六分仪上的三个圆弧轨迹，从左到右分别为：0.02 MeV、0.2 MeV（参考半径上的能量）和5 MeV], "figures/fig_3_41.png", width: 86%)
 
 – 文件定义了一个 INCLUDE 段，\#S\_60degSectorIndx 到 \#E\_60degSectorIndx，在后续练习中使用；
 
@@ -1014,9 +1014,9 @@ $)
 
 – 请注意，一旦 FIT 过程完成，ZGOUBI 将继续按顺序进行，因此通过场图对 3 个离子进行射线追踪，这次，在 TOSCA 下将 IL 设置为 2，以将逐步粒子数据记录在 ZGOUBI.plt 中。
 
-#tabimg("3.16", [模拟输入数据文件 FieldMapSectorIndex.inc：用于测试具有径向索引的场地图轨迹的文件。该文件还定义了 LABEL\_1s \#S\_60degSectorIndx 和 \#E\_60degSectorIndx 之间的 INCLUDE 段], "figures/tab_3_15.svg", width: 90%)
+#tabimg("3.16", [模拟输入数据文件 FieldMapSectorIndex.inc：用于测试具有径向索引的场地图轨迹的文件。该文件还定义了 LABEL\_1s \#S\_60degSectorIndx 和 \#E\_60degSectorIndx 之间的 INCLUDE 段], "figures/tab_3_15.png", width: 90%)
 
-#tabimg("3.17", [模拟输入数据文件：扫描轨道以获得动量依赖性。两个问题堆叠起来，按顺序执行：在第一阶段，FIT 找到一个闭合轨道，当 FIT 完成时，其坐标将记录在initialRs.fai 文件中，遵循 REBELOTE 重复的额外 20 个动量；在第二阶段，OBJET 从initialRs.fai 中获取 21 组离子坐标，并且这些离子在 6 个扇区（即一整圈）上进行射线追踪。 INCLUDE 文件 FieldMapSectorIndex.inc 取自表 3.16], "figures/tab_3_16.svg", width: 90%)
+#tabimg("3.17", [模拟输入数据文件：扫描轨道以获得动量依赖性。两个问题堆叠起来，按顺序执行：在第一阶段，FIT 找到一个闭合轨道，当 FIT 完成时，其坐标将记录在initialRs.fai 文件中，遵循 REBELOTE 重复的额外 20 个动量；在第二阶段，OBJET 从initialRs.fai 中获取 21 组离子坐标，并且这些离子在 6 个扇区（即一整圈）上进行射线追踪。 INCLUDE 文件 FieldMapSectorIndex.inc 取自表 3.16], "figures/tab_3_16.png", width: 90%)
 
 (b) 轨道刚度的 R 依赖性。
 
@@ -1028,15 +1028,15 @@ $k = - 0.03$、$R_0 = R ( E = 200 thin upright("keV") ) = 12.924888$ cm、$B_0 =
 upright("Rigidity ") B R ( R ) = B_0 (1 + frac(R - R_0, R_0) k) thin R
 $)
 
-#fig("3.35", [场指数 k = –0.03 的情况。左：一系列不同刚度的闭合轨道。右：射线追踪结果（标记）与理论（实线，式（3.39））的$B rho ( R )$比较], "figures/fig_3_42.svg", width: 86%)
+#fig("3.35", [场指数 k = –0.03 的情况。左：一系列不同刚度的闭合轨道。右：射线追踪结果（标记）与理论（实线，式（3.39））的$B rho ( R )$比较], "figures/fig_3_42.png", width: 86%)
 
-#tabimg("3.18", [仿真输入数据文件sectorWithIndex.inc：带索引偶极子的定义，分析场建模的情况，即此处k = –0.03 和参考半径$R_0 = 50$ cm。 \[\#S\_60degSectorWIdx:\#E\_60degSectorWIdx\] 段的定义], "figures/tab_3_17.svg", width: 90%)
+#tabimg("3.18", [仿真输入数据文件sectorWithIndex.inc：带索引偶极子的定义，分析场建模的情况，即此处k = –0.03 和参考半径$R_0 = 50$ cm。 \[\#S\_60degSectorWIdx:\#E\_60degSectorWIdx\] 段的定义], "figures/tab_3_17.png", width: 90%)
 
 (c) 近轴运动。
 
 此处考虑能量为 1 MeV 的质子。使用 DIPOLE \[16，查找索引\]而不是场映射，因此允许自由更改 k 索引值（使用 TOSCA 则需要在更改 k 时计算新的场映射）。
 
-#tabimg("3.19", [模拟输入数据文件：扫描轨道以获得动量依赖性；该文件实际上堆叠了两个按顺序执行的模拟；第二次模拟使用第一次模拟产生的数据，如下所示。文件的第一部分找到闭合轨道，它们取决于垂直偏移，并且由于场索引而不完全为零；当 FIT 完成时，如此找到的闭合轨道坐标将记录在initialRs.fai 中。文件的第二部分从 OBJET 的第二次出现开始，它从initialRs.fai 读取初始粒子坐标，并通过 120 个扇区偶极子的序列（即 20 圈）跟踪这些粒子。表 3.18 的 \[\#S\_60degSectorWIdx:\#E\_60degSectorWIdx\] 段已包含在此处], "figures/tab_3_18.svg", width: 90%)
+#tabimg("3.19", [模拟输入数据文件：扫描轨道以获得动量依赖性；该文件实际上堆叠了两个按顺序执行的模拟；第二次模拟使用第一次模拟产生的数据，如下所示。文件的第一部分找到闭合轨道，它们取决于垂直偏移，并且由于场索引而不完全为零；当 FIT 完成时，如此找到的闭合轨道坐标将记录在initialRs.fai 中。文件的第二部分从 OBJET 的第二次出现开始，它从initialRs.fai 读取初始粒子坐标，并通过 120 个扇区偶极子的序列（即 20 圈）跟踪这些粒子。表 3.18 的 \[\#S\_60degSectorWIdx:\#E\_60degSectorWIdx\] 段已包含在此处], "figures/tab_3_18.png", width: 90%)
 
 表 3.18 中给出了 60 度扇区的输入数据，本质上是表 3.6 的均匀偶极场情况的副本，其中添加了索引值$k = - 0.03$（DIPOLE 下的第 3 行）。绕回旋加速器多圈轨迹计算的输入数据序列如表 3.19 所示：第一级采用 FIT 寻轨，能量为 1 MeV；在随后的第二阶段中，4个质子的初始水平坐标位于闭合轨道上，并且其初始垂直起飞角不同，被跟踪超过120个扇区，即绕环20圈。
 
@@ -1048,15 +1048,15 @@ $)
 
 请注意，这种垂直振荡会导致沿轨迹的场调制（参见本练习的问题 (d)），从而导致径向振荡，即二阶 Y-Z 耦合效应（极弱），如图 3.37 所示。
 
-#fig("3.36", [围绕回旋加速器旋转几圈的垂直正弦运动，速度为 1 MeV。垂直起飞角为$P_0 = 0 thin 0.1 thin 0.2 thin 0.3$ mrad。左：k = –0.03，$nu_Z = sqrt(0.03) approx 0.173$ 每转振荡；右：当 k = –0.2 时，$nu_Z = sqrt(0.2) approx 0.447$ 每转振荡], "figures/fig_3_43.svg", width: 86%)
+#fig("3.36", [围绕回旋加速器旋转几圈的垂直正弦运动，速度为 1 MeV。垂直起飞角为$P_0 = 0 thin 0.1 thin 0.2 thin 0.3$ mrad。左：k = –0.03，$nu_Z = sqrt(0.03) approx 0.173$ 每转振荡；右：当 k = –0.2 时，$nu_Z = sqrt(0.2) approx 0.447$ 每转振荡], "figures/fig_3_43.png", width: 86%)
 
-#fig("3.37", [1 MeV 水平运动，绕回旋加速器旋转 20 圈，垂直起飞角度为 $P_0 = 0 thin 0.1 thin 0.2 thin 0.3$ mrad。左：k = –0.03，$nu_R = sqrt(1 + 0.03) approx 1.015$ 每转振荡；右：当 k = –0.2 时，$nu_R = sqrt(1 + 0.2) approx 1.095$ 每转振荡], "figures/fig_3_44.svg", width: 86%)
+#fig("3.37", [1 MeV 水平运动，绕回旋加速器旋转 20 圈，垂直起飞角度为 $P_0 = 0 thin 0.1 thin 0.2 thin 0.3$ mrad。左：k = –0.03，$nu_R = sqrt(1 + 0.03) approx 1.015$ 每转振荡；右：当 k = –0.2 时，$nu_R = sqrt(1 + 0.2) approx 1.095$ 每转振荡], "figures/fig_3_44.png", width: 86%)
 
 (d) 磁场。
 
 1 MeV 质子在四种不同起飞角$P_0$（图 3.36）下沿各自轨迹所经历的磁场，索引值为$k = - 0.03$，如图 3.38 所示。正如预期的那样，它基本上是恒定的。
 
-#fig("3.38", [1 MeV 质子沿着各自的轨迹，以四种不同的起飞角度$P_0$（图 3.36）所经历的磁场。外壳$k = - 0.03$。这些$B_Z ( s )$曲线的阶梯结构是由于场变化处于计算机截断相关精度的极限], "figures/fig_3_45.svg", width: 86%)
+#fig("3.38", [1 MeV 质子沿着各自的轨迹，以四种不同的起飞角度$P_0$（图 3.36）所经历的磁场。外壳$k = - 0.03$。这些$B_Z ( s )$曲线的阶梯结构是由于场变化处于计算机截断相关精度的极限], "figures/fig_3_45.png", width: 86%)
 
 #exer("3.7", [等时性丢失])
 
@@ -1064,9 +1064,9 @@ $)
 
 表 3.20 给出了为此模拟构建的新输入数据文件。
 
-#tabimg("3.20", [模拟输入数据文件：扫描旋转时间。表 3.18 的 \[\#S\_60degSectorWIdx:\#E\_60degSectorWIdx\] 段已包含在此处], "figures/tab_3_19.svg", width: 90%)
+#tabimg("3.20", [模拟输入数据文件：扫描旋转时间。表 3.18 的 \[\#S\_60degSectorWIdx:\#E\_60degSectorWIdx\] 段已包含在此处], "figures/tab_3_19.png", width: 90%)
 
-#fig("3.39", [旋转时间的扫描，从 0.02 到 1 MeV，及其对场指数 k 的依赖性。右纵轴仅涉及情况$k = 0$，其中旋转时间的变化很弱，并且仅由于质量增加（在$T_(upright("rev")) = 2 pi thin gamma m_0 / q B$中）。右图显示，与质量增加的影响（k = 0 曲线）相比，高达 5 MeV 的聚焦指数的贡献相对重要，即使 k = –0.03 很弱。标记来自射线追踪，实线来自理论], "figures/fig_3_46.svg", width: 86%)
+#fig("3.39", [旋转时间的扫描，从 0.02 到 1 MeV，及其对场指数 k 的依赖性。右纵轴仅涉及情况$k = 0$，其中旋转时间的变化很弱，并且仅由于质量增加（在$T_(upright("rev")) = 2 pi thin gamma m_0 / q B$中）。右图显示，与质量增加的影响（k = 0 曲线）相比，高达 5 MeV 的聚焦指数的贡献相对重要，即使 k = –0.03 很弱。标记来自射线追踪，实线来自理论], "figures/fig_3_46.png", width: 86%)
 
 该输入数据文件针对四个不同的 k 值运行，即在 DIPOLE 下（参见表 3.18），行“30. 5. –0.03 0. 0.”陆续变更为${upright(3) 0 . 5 . 0 0 . 0 . upright(3) 0 . 5 . - 0.5 0 . 0 . upright(3) 0 . 5 . - 0.95 0 . 0 .$。相应的 ZGOUBI.fai 文件保存在用于绘图的专用副本下，请参见表 3.20 底部的“gnuplot 脚本 gnuplot\_Zfai\_scanTrev.gnu”。
 
@@ -1080,9 +1080,9 @@ $)
 
 首先要检查质子能量为 200 keV 的 OBJET 中的初始轨道半径$Y_0$ 与 DIPOLE 中的参考半径$R_0$ 的值（式（3.35））是否一致。其理论值为$R_0 = B O R O / 5 [ k G ] = 12.924889$ cm，可以使用FIT进行闭合轨道寻找，也可以参考之前练习的解答，以检查与射线追踪结果的一致性。
 
-#tabimg("3.21", [输入数据文件 60DegSectorR200.inc：它将 DIPOLE 定义为由“LABEL\_1”类型标签 \[16，第 7.7 节\] \#S\_60DegSectorR200 和 \#E\_60DegSectorR200 之间组成的序列段。这里的 DIPOLE 具有索引 $k = - 0.03$，参考半径 $R_0 equiv R_0 ( E_k = 200 thin upright("keV") ) = 12.924888$ cm 和 $B_0 = B ( R_0 ) = 0.5$ T。请注意，(i) 该文件可以单独运行：它被设计为提供该 DIPOLE 的传输矩阵； (ii) 出于某些练习的目的，DIPOLE 下的 IL = 2（可选）会导致在每个积分步骤中打印 ZGOUBI.plt 中的粒子数据（这是以 CPU 时间和内存容量为代价的）], "figures/tab_3_20.svg", width: 90%)
+#tabimg("3.21", [输入数据文件 60DegSectorR200.inc：它将 DIPOLE 定义为由“LABEL\_1”类型标签 \[16，第 7.7 节\] \#S\_60DegSectorR200 和 \#E\_60DegSectorR200 之间组成的序列段。这里的 DIPOLE 具有索引 $k = - 0.03$，参考半径 $R_0 equiv R_0 ( E_k = 200 thin upright("keV") ) = 12.924888$ cm 和 $B_0 = B ( R_0 ) = 0.5$ T。请注意，(i) 该文件可以单独运行：它被设计为提供该 DIPOLE 的传输矩阵； (ii) 出于某些练习的目的，DIPOLE 下的 IL = 2（可选）会导致在每个积分步骤中打印 ZGOUBI.plt 中的粒子数据（这是以 CPU 时间和内存容量为代价的）], "figures/tab_3_20.png", width: 90%)
 
-#tabimg("3.22", [模拟输入数据文件：绕回旋加速器几圈的射线追踪，具有不同动量的三个粒子，以及 0.1 mrad 水平和垂直起飞角。 INCLUDE 段取自表 3.21], "figures/tab_3_21.svg", width: 90%)
+#tabimg("3.22", [模拟输入数据文件：绕回旋加速器几圈的射线追踪，具有不同动量的三个粒子，以及 0.1 mrad 水平和垂直起飞角。 INCLUDE 段取自表 3.21], "figures/tab_3_21.png", width: 90%)
 
 (b) 1 和 5 MeV 处的波数。
 
@@ -1098,13 +1098,13 @@ $)
 
 ，其中$Delta R$假设很小，$partial B / partial R = k B_E / R_E$是与能量无关的量，索引E表示在参考能量处获取的量。后一个属性如图 3.40 所示，是使用表 3.23 的输入数据文件生成的。
 
-#fig("3.40", [在 DIPOLE 场模型中（式（3.35），$frac(partial B, partial R)$ 是常数：该图显示了场的线性减小$B_Z ( R )$（式（3.38），从跨越 0.2-5 MeV 能量的轨道上的中位平面中循环的粒子的射线追踪获得）范围], "figures/fig_3_47.svg", width: 86%)
+#fig("3.40", [在 DIPOLE 场模型中（式（3.35），$frac(partial B, partial R)$ 是常数：该图显示了场的线性减小$B_Z ( R )$（式（3.38），从跨越 0.2-5 MeV 能量的轨道上的中位平面中循环的粒子的射线追踪获得）范围], "figures/fig_3_47.png", width: 86%)
 
 10 圈内产生的径向和轴向运动如图 3.41 所示，该图还说明了对于某个参考能量下的近轴运动，聚焦强度（或波数）和运动幅度的能量依赖性。
 
-#tabimg("3.23", [磁场扫描的模拟输入数据文件。 INCLUDE 段取自表 3.21], "figures/tab_3_22.svg", width: 90%)
+#tabimg("3.23", [磁场扫描的模拟输入数据文件。 INCLUDE 段取自表 3.21], "figures/tab_3_22.png", width: 90%)
 
-#fig("3.41", [分别绕 200 keV（最小振幅）、1 MeV（中间）和 5 MeV（最大振幅）闭合轨道的径向（左）和轴向（右）近轴运动（后者为圆形，位于正中平面，半径分别为 $R_(200 thin k e V) = 12.924888$ cm、$R_(1 thin M e V) = 30.107898$ cm 和$R_(5 thin M e V) = 75.754671$ 厘米）。该图中的横轴是$s / cal(C)_E$：能量E处闭合轨道圆周上的路径长度，纵轴是运动偏移], "figures/fig_3_48.svg", width: 86%)
+#fig("3.41", [分别绕 200 keV（最小振幅）、1 MeV（中间）和 5 MeV（最大振幅）闭合轨道的径向（左）和轴向（右）近轴运动（后者为圆形，位于正中平面，半径分别为 $R_(200 thin k e V) = 12.924888$ cm、$R_(1 thin M e V) = 30.107898$ cm 和$R_(5 thin M e V) = 75.754671$ 厘米）。该图中的横轴是$s / cal(C)_E$：能量E处闭合轨道圆周上的路径长度，纵轴是运动偏移], "figures/fig_3_48.png", width: 86%)
 
 波数的估计可以通过每次振荡圈数的倒数来获得，即
 
@@ -1160,7 +1160,7 @@ $)
   )
 ]
 
-#fig("3.42", [1 MeV 轨迹超过 20 圈的垂直偏移（左纵轴），以及与 式（3.17） 理论预期的差异（右纵轴）。该图显示了两条正弦曲线：一条分段曲线，较粗，来自数值积分；一条较细的曲线，叠加，来自 式（3.17）], "figures/fig_3_49.svg", width: 86%)
+#fig("3.42", [1 MeV 轨迹超过 20 圈的垂直偏移（左纵轴），以及与 式（3.17） 理论预期的差异（右纵轴）。该图显示了两条正弦曲线：一条分段曲线，较粗，来自数值积分；一条较细的曲线，叠加，来自 式（3.17）], "figures/fig_3_49.png", width: 86%)
 
 (d) 波数能量依赖性的扫描。
 
@@ -1176,11 +1176,11 @@ OBJET\[KOBJ = 5\] 生成 13 个具有近轴水平、垂直和纵向采样的粒�
 
 与图 3.13 类似，得到的 B(R) 曲线如图 3.44 所示，得到的 $Delta W ( phi.alt )$ 曲线如图 3.45 所示。
 
-#tabimg("3.26", [模拟输入数据文件：对于本次波数扫描，INCLUDE 段取自 3.21], "figures/tab_3_25.svg", width: 90%)
+#tabimg("3.26", [模拟输入数据文件：对于本次波数扫描，INCLUDE 段取自 3.21], "figures/tab_3_25.png", width: 90%)
 
-#fig("3.43", [水平和垂直波数能量依赖性的扫描。标记来自射线追踪，实线来自理论（式（3.18）。该图还显示射线追踪产生$nu_R^2 + nu_y^2 = 1 thin forall E$，正如预期的那样）], "figures/fig_3_50.svg", width: 86%)
+#fig("3.43", [水平和垂直波数能量依赖性的扫描。标记来自射线追踪，实线来自理论（式（3.18）。该图还显示射线追踪产生$nu_R^2 + nu_y^2 = 1 thin forall E$，正如预期的那样）], "figures/fig_3_50.png", width: 86%)
 
-#tabimg("3.27", [模拟输入数据文件：加速质子以获得 RF 相位的演化 表 3.18 的 \[\#S\_60degSectorWIdx:\#E\_60degSectorWIdx\] 段已包含在此处], "figures/tab_3_26.svg", width: 90%)
+#tabimg("3.27", [模拟输入数据文件：加速质子以获得 RF 相位的演化 表 3.18 的 \[\#S\_60degSectorWIdx:\#E\_60degSectorWIdx\] 段已包含在此处], "figures/tab_3_26.png", width: 90%)
 
 通过更改输入数据文件（表 3.27）中 REBELOTE 下的参数来执行更多轮次，在本例中从 42 更改为 75。作为 RF 相位函数的质子能量增益如图 3.46 所示。图 3.47 中的第一张图显示了其相对刚度的演变，即 D-1 作为距离的函数，其中 $D = B rho ( s ) / B O R O$ 和 BORO = 64.624444 kG cm 是 OBJET 下定义的参考刚度；第二张图显示了其轨道半径与距离的函数关系。
 
@@ -1210,13 +1210,13 @@ $)
 omega_(upright("rev")) / omega_(r f) approx 1 + 0.106578 thin #h(2em) f_(r f) approx 0.989454 omega_(upright("rev")) / 2 pi = 7.542209 thin upright("MHz")
 $)
 
-#fig("3.44", [磁场在加速度范围内的径向依赖性。参考半径 $R_0 = 0.5$ m 处的磁场为 0.5 T，斜率由索引 $k = - 0.03$ 得出。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[2,32\] $B_Z$ 与 Y； 7 绘制], "figures/fig_3_51.svg", width: 86%)
+#fig("3.44", [磁场在加速度范围内的径向依赖性。参考半径 $R_0 = 0.5$ m 处的磁场为 0.5 T，斜率由索引 $k = - 0.03$ 得出。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[2,32\] $B_Z$ 与 Y； 7 绘制], "figures/fig_3_51.png", width: 86%)
 
-#fig("3.45", [能量增益$Delta W = q hat(V) sin phi.alt$ 在 200 keV 至 5 MeV 加速范围内的相位跨度。左侧两个 $Delta W ( phi.alt )$ 分支（上面的 $Delta phi.alt < 0$ 和下面的 $Delta phi.alt > 0$）的垂直分离是人为的（表 3.27 的 gnuplot 脚本中的“–(\$6–50)/10000.”“技巧”），为了清楚起见，它们实际上是叠加的], "figures/fig_3_52.svg", width: 86%)
+#fig("3.45", [能量增益$Delta W = q hat(V) sin phi.alt$ 在 200 keV 至 5 MeV 加速范围内的相位跨度。左侧两个 $Delta W ( phi.alt )$ 分支（上面的 $Delta phi.alt < 0$ 和下面的 $Delta phi.alt > 0$）的垂直分离是人为的（表 3.27 的 gnuplot 脚本中的“–(\$6–50)/10000.”“技巧”），为了清楚起见，它们实际上是叠加的], "figures/fig_3_52.png", width: 86%)
 
-#fig("3.46", [能量增益$Delta W = q hat(V) sin phi.alt$ 在加速和减速周期内的相位跨度，从 200 keV 开始。左右两端$Delta W ( phi.alt )$分支的垂直分离是人为的], "figures/fig_3_53.svg", width: 86%)
+#fig("3.46", [能量增益$Delta W = q hat(V) sin phi.alt$ 在加速和减速周期内的相位跨度，从 200 keV 开始。左右两端$Delta W ( phi.alt )$分支的垂直分离是人为的], "figures/fig_3_53.png", width: 86%)
 
-#fig("3.47", [左：质子的相对刚度偏移作为绕环距离的函数，在累积相移的作用下加速超过一半路径，然后减速回到初始能量。右图：轨道半径随着方位角距离的变化先增大后减小], "figures/fig_3_54.svg", width: 86%)
+#fig("3.47", [左：质子的相对刚度偏移作为绕环距离的函数，在累积相移的作用下加速超过一半路径，然后减速回到初始能量。右图：轨道半径随着方位角距离的变化先增大后减小], "figures/fig_3_54.png", width: 86%)
 
 对应的输入数据文件如表3.28所示。 图 3.48 显示了两个粒子以每圈 400 kV 的速率加速的情况，一个粒子由 $phi.alt_i = pi / 2$ 间隙处的初始相产生，约 52 圈后达到 20 MeV，另一个粒子由$phi.alt_i = 3 pi / 4$ 初始相产生，约 64 圈后达到 20 MeV。在后一种情况下，$pi / 4$相移是由初始路径长度偏移引起的
 
@@ -1226,7 +1226,7 @@ $)
 
 如 OBJET 中指定（$beta c = 0.020648 c$ 是$E_i = 200$ keV 处的质子速度），产生 $delta phi.alt = omega_(upright("rf")) delta s thin / thin beta c = pi / 4$。图中的第三条曲线是针对 200 kV 电压和间隙$phi.alt = pi / 2$ 处的初始相位，在这种情况下，$cos ( phi.alt )$ 在约 4 MeV、32 圈处达到值 1，粒子开始减速。
 
-#tabimg("3.28", [仿真输入数据文件：回旋加速器方程（式（3.26））。这需要一个均匀场，因为表 3.6 的 \[\#S\_60degSectorUnifB:\#E\_60degSectorUnifB\] 段已包含在此处。注意 CAVITE 下的 PRINT 指令：它会导致在 ZGOUBI.CAVITE.out 中打印出 CAVITE 计算数据。射线追踪，包括可以绘制的 RF 相位和离子能量（下面的 gnuplot 脚本，由 SYSTEM 调用，图 3.48）。OBJET 下的第二个粒子在闭合轨道上发射，其在电压间隙处的初始相位为 $pi / 2$。第一个和第三个粒子在 OBJET 处以初始纵向位移 $delta s = minus.plus 10.26647$ cm 离开，结果为$pi / 4$ 和 $3 pi / 4$ 电压间隙处的初始相位], "figures/tab_3_27.svg", width: 90%)
+#tabimg("3.28", [仿真输入数据文件：回旋加速器方程（式（3.26））。这需要一个均匀场，因为表 3.6 的 \[\#S\_60degSectorUnifB:\#E\_60degSectorUnifB\] 段已包含在此处。注意 CAVITE 下的 PRINT 指令：它会导致在 ZGOUBI.CAVITE.out 中打印出 CAVITE 计算数据。射线追踪，包括可以绘制的 RF 相位和离子能量（下面的 gnuplot 脚本，由 SYSTEM 调用，图 3.48）。OBJET 下的第二个粒子在闭合轨道上发射，其在电压间隙处的初始相位为 $pi / 2$。第一个和第三个粒子在 OBJET 处以初始纵向位移 $delta s = minus.plus 10.26647$ cm 离开，结果为$pi / 4$ 和 $3 pi / 4$ 电压间隙处的初始相位], "figures/tab_3_27.png", width: 90%)
 
 (b) 能相关系。
 
@@ -1254,9 +1254,9 @@ $)
 
 更改 REBELOTE 下 NPASS 的值以获得不同的加速圈数，以及相应的 COLLIMA 定位数据。
 
-#fig("3.48", [质子能量与匝数的关系，(表 3.28) 电压 400 kV/匝的情况，两个质子分别具有初始相位 $pi / 2$ ($delta s = 0$) 和 $3 pi / 4$ ($delta s = 10.26647$) cm），使其达到 20 MeV 及以上。第三种情况，电压 200 kV/匝，初始阶段$pi / 2$ ($delta s = 0$)，最大能量为 4 MeV，并从那时开始减速。使用zpop获得的图表：菜单7； 1/5从ZGOUBI.fai读取； 2/\[39,2\] 对于 Y 与回合], "figures/fig_3_55.svg", width: 86%)
+#fig("3.48", [质子能量与匝数的关系，(表 3.28) 电压 400 kV/匝的情况，两个质子分别具有初始相位 $pi / 2$ ($delta s = 0$) 和 $3 pi / 4$ ($delta s = 10.26647$) cm），使其达到 20 MeV 及以上。第三种情况，电压 200 kV/匝，初始阶段$pi / 2$ ($delta s = 0$)，最大能量为 4 MeV，并从那时开始减速。使用zpop获得的图表：菜单7； 1/5从ZGOUBI.fai读取； 2/\[39,2\] 对于 Y 与回合], "figures/fig_3_55.png", width: 86%)
 
-#fig("3.49", [电压间隙到达相位的能量依赖性图，针对几个不同的间隙电压值$hat(V)$ 和初始相位$phi.alt_i$。标记来自射线追踪，针对$hat(V)$和$phi.alt_i$的各种值重复使用表3.28的输入数据文件。叠加实线来自理论（式（3.26）和图3.14）], "figures/fig_3_56.svg", width: 86%)
+#fig("3.49", [电压间隙到达相位的能量依赖性图，针对几个不同的间隙电压值$hat(V)$ 和初始相位$phi.alt_i$。标记来自射线追踪，针对$hat(V)$和$phi.alt_i$的各种值重复使用表3.28的输入数据文件。叠加实线来自理论（式（3.26）和图3.14）], "figures/fig_3_56.png", width: 86%)
 
 (c) 更改场指数。
 
@@ -1274,13 +1274,13 @@ $)
 
 可以使用之前练习中的材料来设置此模拟。这里还没有完全开发，给出了导引方针。
 
-#tabimg("3.29", [模拟输入数据文件：加速质子以检查$Delta R / R$ 在带有索引的偶极场中的演化。包含表 3.6 的 \#S\_180degSectorUnifB 到 \#E\_180degSectorUnifB 段], "figures/tab_3_28.svg", width: 90%)
+#tabimg("3.29", [模拟输入数据文件：加速质子以检查$Delta R / R$ 在带有索引的偶极场中的演化。包含表 3.6 的 \#S\_180degSectorUnifB 到 \#E\_180degSectorUnifB 段], "figures/tab_3_28.png", width: 90%)
 
-#fig("3.50", [左：在均匀场中以每转 200 keV 的速率加速轨道，从 20 keV 加速到 5.02 MeV，持续 26 圈。粗水平线（彩色）表示加速差距。右：根据射线追踪（标记）和理论（实线）得出的轨道间隔$Delta R$对半径的依赖关系；理论曲线假设 dE 小（绝热加速度，同心轨道），但 $Delta E = 200$ keV/turn 的情况并非如此], "figures/fig_3_57.svg", width: 86%)
+#fig("3.50", [左：在均匀场中以每转 200 keV 的速率加速轨道，从 20 keV 加速到 5.02 MeV，持续 26 圈。粗水平线（彩色）表示加速差距。右：根据射线追踪（标记）和理论（实线）得出的轨道间隔$Delta R$对半径的依赖关系；理论曲线假设 dE 小（绝热加速度，同心轨道），但 $Delta E = 200$ keV/turn 的情况并非如此], "figures/fig_3_57.png", width: 86%)
 
-#tabimg("3.30", [仿真输入数据文件：使用 FIT 在存在非零索引 k 的情况下查找 20 keV 注入半径 INCLUDE 段取自表 3.21], "figures/tab_3_29.svg", width: 90%)
+#tabimg("3.30", [仿真输入数据文件：使用 FIT 在存在非零索引 k 的情况下查找 20 keV 注入半径 INCLUDE 段取自表 3.21], "figures/tab_3_29.png", width: 90%)
 
-#tabimg("3.31", [模拟输入数据文件：加速质子以检查$Delta R / R$在带有索引的偶极场中的演化。包含表 3.21 的 \[\#S\_60DegSectorR200:\#E\_60DegSectorR200\] 段], "figures/tab_3_30.svg", width: 90%)
+#tabimg("3.31", [模拟输入数据文件：加速质子以检查$Delta R / R$在带有索引的偶极场中的演化。包含表 3.21 的 \[\#S\_60DegSectorR200:\#E\_60DegSectorR200\] 段], "figures/tab_3_30.png", width: 90%)
 
 考虑练习 3.10a的回旋加速器模拟假设，本练习的输入数据文件可以根据表3.28构建，并进行一些修改，即：
 
@@ -1288,7 +1288,7 @@ $)
 
 – DRIFT 之前是 CHANGREF，将当前参考系置于加速轨道的最终坐标 Y 和 T 上；后者必须通过事先的射线追踪来确定；
 
-#fig("3.51", [左：从 20 keV 到 5.02 MeV 的加速轨道，在具有指数的偶极子场中，以每转 200 keV 的速度运行 26 圈。粗水平线（彩色）表示加速差距。右：在第二个间隙处观察到的轨道间隔$Delta R$对半径的依赖关系], "figures/fig_3_58.svg", width: 86%)
+#fig("3.51", [左：从 20 keV 到 5.02 MeV 的加速轨道，在具有指数的偶极子场中，以每转 200 keV 的速度运行 26 圈。粗水平线（彩色）表示加速差距。右：在第二个间隙处观察到的轨道间隔$Delta R$对半径的依赖关系], "figures/fig_3_58.png", width: 86%)
 
 – 添加直方图（记录在 ZGOUBI.res 中），用于观察提取时束中横向和纵向粒子坐标密度。这会根据需要多次使用 HISTO。
 

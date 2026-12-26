@@ -166,7 +166,7 @@ GA 优化使用 MATLAB 的全局优化工具箱进行 [12, 13]。图 5.1 概述�
     panel("figures/ch5_fig5_4_3.svg", sub: [(c) $t = 50.16$ s 后均质胰岛中的膜电位。]),
     panel("figures/ch5_fig5_4_4.svg", sub: [(d) $t = 50.16$ s 后异质胰岛中的膜电位。]),
     panel("figures/ch5_fig5_4_5.svg", sub: [(e) $t = 50.18$ s 后均质胰岛中的膜电位。]),
-    panel("figures/ch5_fig5_4_6.svg", sub: [(f) $t = 50.18$ s 后异质胰岛中的膜电位。]),
+    panel("figures/ch5_fig5_4_6.png", sub: [(f) $t = 50.18$ s 后异质胰岛中的膜电位。]),
   )
 })
 

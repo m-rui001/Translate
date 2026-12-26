@@ -26,15 +26,15 @@
 
 6 种水獭曲目已被描述：欧亚水獭、海獭、北美水獭、小爪水獭、巨獭与新热带水獭。各曲目均有独特发声集合，强调与不同行为情境相关的声学特征与复杂性；曲目复杂性可能与社会性相关。群居巨獭有多达 22 种叫声，独居北美水獭与新热带水獭曲目较小，最多 9 种（表 6.1）。术语跨物种不一致，但各物种曲目共享若干类型相似性：单频 chirps、无调 hahs、谐波 screams、谐波/脉冲 growls。响亮高频 chirp 似在所有水獭中同源（欧亚水獭 whistles、海獭 squeaks、巨獭 adult/contact calls、小爪水獭 U3）。所有物种均含用力呼气产生的噪声/无调声，用于探究、警报与攻击情境（巨獭/新热带水獭 hah、海獭 hiss、北美/欧亚水獭 blow、小爪水獭 U1；图 6.3）。曲目还含近距离接触叫，如新热带水獭与欧亚水獭共享 twitter/chuckle，海獭与巨獭在友好近距离发 coos。低频、噪声与脉冲声见于攻击情境，如巨獭、新热带水獭与海獭的 growls（图 6.5）。部分叫声有调幅（巨獭与新热带水獭 screams、海獭 grunts）；所有物种多种谐波叫有调频。过渡与渐变见于北美水獭 squeaks、欧亚水獭组合声、海獭 growl/whine/squeal 及巨獭 hum/purr/coo/scream/high scream。非线性现象（确定性混沌、双音、次谐波）见于巨獭 adult/high screams（图 6.6）与新热带水獭 hahs/screams。巨獭部分声音末尾在更兴奋情境变得更粗硬，可能反映唤醒状态；巨獭 snorts 的共振峰与谐波声基频可视为体型诚实指标并可能个体独特。水獭发声个体发育知识有限：北美水獭 8 周龄内幼崽 whistle、欧亚水獭新生 twitter、巨獭幼崽 scream gurgle/squeak/distress call/high whistle 等幼体特有叫；巨獭 growl、北美水獭 whine/chirp/chatter 等从小类似成体。巨獭曲目在六种中最独特，可能因巨獭在鼬亚科演化树中更基部，反映系统发育距离及生态、形态与社会生物学差异。另有 7 种水獭发声未描述；广布种地理变异等仍有空白。
 
-#fig("6.2", "figures/fig_6_2.svg", [水獭单频 chirp 类叫声频谱图], width: 80%, maxh: 10.2cm)
+#fig("6.2", "figures/fig_6_2.png", [水獭单频 chirp 类叫声频谱图], width: 80%, maxh: 10.2cm)
 
-#fig("6.3", "figures/fig_6_3.svg", [水獭噪声/无调呼气声频谱图], width: 80%, maxh: 10.2cm)
+#fig("6.3", "figures/fig_6_3.png", [水獭噪声/无调呼气声频谱图], width: 80%, maxh: 10.2cm)
 
-#fig("6.4", "figures/fig_6_4.svg", [水獭近距离接触叫（twitter/chuckle/coo）频谱图], width: 80%, maxh: 10.2cm)
+#fig("6.4", "figures/fig_6_4.png", [水獭近距离接触叫（twitter/chuckle/coo）频谱图], width: 80%, maxh: 10.2cm)
 
-#fig("6.5", "figures/fig_6_5.svg", [水獭低频噪声与脉冲 growl 频谱图], width: 80%, maxh: 10.2cm)
+#fig("6.5", "figures/fig_6_5.png", [水獭低频噪声与脉冲 growl 频谱图], width: 80%, maxh: 10.2cm)
 
-#fig("6.6", "figures/fig_6_6.svg", [巨獭 scream 中非线性现象频谱图], width: 80%, maxh: 10.2cm)
+#fig("6.6", "figures/fig_6_6.png", [巨獭 scream 中非线性现象频谱图], width: 80%, maxh: 10.2cm)
 
 === 6.4.1　小爪水獭
 

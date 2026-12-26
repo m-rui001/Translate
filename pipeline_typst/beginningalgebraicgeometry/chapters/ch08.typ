@@ -60,7 +60,7 @@ $ X times Y subset.eq AA^(m+n). $
   在实数域上，这就是下图所描绘的圆柱面。
 ]
 
-#fig("8.1", [圆柱面 $X times Y = V(x^2 + y^2 - 1)$，其中 $X = V(x^2 + y^2 - 1) subset.eq AA^2$，$Y = AA^1$], image("../figures/fig-52.svg", width: 26%))
+#fig("8.1", [圆柱面 $X times Y = V(x^2 + y^2 - 1)$，其中 $X = V(x^2 + y^2 - 1) subset.eq AA^2$，$Y = AA^1$], image("../figures/fig-52.png", width: 26%))
 
 知道仿射簇的乘积仍是仿射簇，是研究乘积的重要第一步；但为了研究坐标环、维数与切空间，我们需要理解它们的消失理想。
 
@@ -160,7 +160,7 @@ $ I(X times Y) = ⟨f_1, dots, f_k, g_1, dots, g_ell⟩ subset.eq K[x_1, dots, x
   如下图所示。
 ]
 
-#fig("8.2", [可约乘积 $X times Y = V(x) union V(y) subset.eq AA^3$，其中 $X = V(x y) subset.eq AA^2$，$Y = AA^1$], image("../figures/fig-54.svg", width: 28%))
+#fig("8.2", [可约乘积 $X times Y = V(x) union V(y) subset.eq AA^3$，其中 $X = V(x y) subset.eq AA^2$，$Y = AA^1$], image("../figures/fig-54.png", width: 28%))
 
 虽然这个例子因 $Y$ 是整个仿射空间而显得相当简化，但它蕴含了命题 8.6 证明的核心：若 $Y$ 不可约，则 $X times Y$ 分解为两个仿射簇的并，只能来自 $X$ 的类似分解。
 

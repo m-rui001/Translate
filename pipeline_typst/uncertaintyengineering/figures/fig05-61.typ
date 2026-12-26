@@ -35,7 +35,7 @@
     draw.line(P(130, YQ(F)), P(121, YQ(F)), stroke: st(0.8pt, black))
     txt(94, YQ(F), str(F), size: 13pt)
   }
-  draw.content(P(312, 420), text(size: 12.5pt, style: "italic")[模态位移 $q_1$（mm）], anchor: "center", padding: 0pt)
+  draw.content(P(312, 398), text(size: 12.5pt, style: "italic")[模态位移 $q_1$（mm）], anchor: "center", padding: 0pt)
   draw.content(P(28, 180), text(size: 12.5pt, style: "italic", rotate(-90deg, reflow: true)[轴向载荷 $F_("x,max")$（N）]), anchor: "center", padding: 0pt)
 
   // 曲线族：多条灰色加载曲线（从 (0.02, 550) 起，指数趋近不同平台）
@@ -65,7 +65,7 @@
   // q1,max 竖虚线
   draw.line(P(XQ(0.5), 340), P(XQ(0.5), 28), stroke: (paint: black, thickness: 0.8pt, dash: (7pt, 4pt)))
   draw.content(P(XQ(0.5) - 6, 16), text(size: 13pt)[$q_(1,"max")$], anchor: "center", padding: 0pt)
-  txt(312, 414, [(a)], size: 13pt)
+  txt(312, 424, [(a)], size: 12pt)
 
   // ============ (b) 概率密度 ============
   let XF(F) = 600 + (F - 2500) / 1000 * 270
@@ -80,7 +80,7 @@
     draw.line(P(600, YP(p)), P(591, YP(p)), stroke: st(0.8pt, black))
     txt(572, YP(p), if p == 0 { "0" } else if p == 0.01 { "0.01" } else { "0.02" }, size: 13pt)
   }
-  draw.content(P(750, 420), text(size: 12.5pt, style: "italic")[轴向载荷 $F_("x,max")$（N）], anchor: "center", padding: 0pt)
+  draw.content(P(750, 398), text(size: 12.5pt, style: "italic")[轴向载荷 $F_("x,max")$（N）], anchor: "center", padding: 0pt)
   draw.content(P(522, 180), text(size: 12.5pt, style: "italic", rotate(-90deg, reflow: true)[概率密度 $p(F_("x,max"))$]), anchor: "center", padding: 0pt)
 
   // 灰色阴影区间（被动）
@@ -124,6 +124,7 @@
   draw.content(P(XF(2680) - 4, 16), text(size: 13pt)[$Sigma_(F_("x,max"),p)$], anchor: "center", padding: 0pt)
   draw.content(P(XF(3360) + 14, 16), text(size: 13pt)[$Sigma_(F_("x,max"),a)$], anchor: "center", padding: 0pt)
   draw.content(P(XF(2790), YP(0.0135)), text(size: 13pt)[$R_(F_("x,max"),p)$], anchor: "center", padding: 0pt)
-  draw.content(P(XF(3360), YP(0.0152)), text(size: 13pt)[$R_(F_("x,max"),a)$], anchor: "center", padding: 0pt)
-  txt(750, 414, [(b)], size: 13pt)
+  // 主动峰值标注上移，避免压在黑色峰线上
+  draw.content(P(XF(3335), YP(0.0188)), text(size: 13pt)[$R_(F_("x,max"),a)$], anchor: "center", padding: 0pt)
+  txt(750, 424, [(b)], size: 12pt)
 })

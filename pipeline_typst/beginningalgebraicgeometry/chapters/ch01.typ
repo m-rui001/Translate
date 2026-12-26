@@ -72,9 +72,9 @@ $ f = y - x^2 in RR[x, y], $
 ])
 
 #fig("1.3", [三个仿射曲面：单位球面 $V(x^2+y^2+z^2-1)$、锥面 $V(x^2+y^2-z^2)$ 与惠特尼伞面 $V(x^2+y^2z)$], figrow((
-  image("../figures/fig-10.svg", width: 100%),
-  image("../figures/fig-11.svg", width: 100%),
-  image("../figures/fig-12.svg", width: 100%),
+  image("../figures/fig-10.png", width: 100%),
+  image("../figures/fig-11.png", width: 100%),
+  image("../figures/fig-12.png", width: 100%),
 )))
 
 #ex("1.5", title: [坐标轴], [
@@ -97,7 +97,7 @@ $ f = y - x^2 in RR[x, y], $
   的零点集由满足 $a^2 + b^2 - 1$ 与 $a^2 - b^2 - c$ 同时消失的 $(a, b, c) in AA_R^3$ 组成。这条曲线在此处描绘为两个曲面的交，每个曲面对应一个定义多项式。
 ])
 
-#fig("1.4", [两个曲面 $V(x^2+y^2-1)$ 与 $V(x^2-y^2-z)$ 的交曲线], image("../figures/fig-17.svg", width: 32%))
+#fig("1.4", [两个曲面 $V(x^2+y^2-1)$ 与 $V(x^2-y^2-z)$ 的交曲线], image("../figures/fig-17.png", width: 32%))
 
 #sidenote[上面各图的基域是 $K = RR$。在 $RR$ 上我们有几何直觉；例如，我们大致知道“曲线”或“曲面”意味着什么。代数几何的目标是把这种直觉精确化到一般域上。]
 

@@ -292,13 +292,13 @@ upright(bold(X)) = mat(delim: "[", divides, divides, , divides; upright(bold(x))
 
 在这里，我们把摆杆换成了翼型（水翼），将整个系统侧放，并投入水洞中。任务不再是克服重力完成摆起并平衡摆杆，而是在水动力作用下平衡处于不稳定构型的水翼。这些水动力来自非定常的流固相互作用；与经典小车-摆系统不同，这一次我们没有一个易于处理的参数化常微分方程（ODE）模型。这正是系统辨识与迭代学习控制的绝佳用武之地。
 
-#ufig-box([#grid(columns: (1fr, 1fr, 1fr), column-gutter: 1em, [#image("data/hydro_cartpole_downright.svg", width: 100%)], [#image("data/hydro_cartpole_dynamic.svg", width: 100%)], [#image("data/hydro_cartpole_upright.svg", width: 100%)])], caption: [水动力小车-摆系统的示意动画：小车水平驱动，水翼绕被动关节转动，流体沿箭头方向流动。（整个系统水平放置，因此不受重力影响。）水翼的气动中心位于翼面中部附近；由于销关节在尾部，被动系统会像风向标一样转到稳定的“向下”平衡位置（左）。平衡控制则对应于镇定不稳定的“向上”平衡位置（右）。过渡过程（中）中的流固耦合动力学是非定常且高度非线性的。])
+#ufig-box([#grid(columns: (1fr, 1fr, 1fr), column-gutter: 1em, [#image("data/hydro_cartpole_downright.png", width: 100%)], [#image("data/hydro_cartpole_dynamic.png", width: 100%)], [#image("data/hydro_cartpole_upright.png", width: 100%)])], caption: [水动力小车-摆系统的示意动画：小车水平驱动，水翼绕被动关节转动，流体沿箭头方向流动。（整个系统水平放置，因此不受重力影响。）水翼的气动中心位于翼面中部附近；由于销关节在尾部，被动系统会像风向标一样转到稳定的“向下”平衡位置（左）。平衡控制则对应于镇定不稳定的“向上”平衡位置（右）。过渡过程（中）中的流固耦合动力学是非定常且高度非线性的。])
 
 在一系列实验中，我们首先尝试使用基于近似模型（采用#link("trajopt.html#perching")[平板理论]）推导的 LQR 控制器来镇定该系统。这个控制器表现不佳，但刚好足以在不稳定不动点附近采集到相关数据。随后我们拟合了一个线性模型，用该模型重新计算 LQR 控制器，性能得到了显著提升。
 
 为了研究更激进的动作，我们考虑让小车的期望位置发生快速阶跃变化（就像战斗机快速改变高度）。仅使用时不变的 LQR 平衡控制器并平移设定点，我们自然观察到了非常缓慢的阶跃响应。对用于平衡控制的时不变线性模型进行轨迹优化，效果可以好得多。而我们通过在该轨迹附近迭代拟合时变线性模型并执行基于模型的迭代学习控制（ILC），取得了相当更好的性能。
 
-#ufig-box([#image("data/hydro_cartpole_step_comparison.svg", width: 60%)], caption: [使用三种不同控制器的阶跃响应对比：平衡 LQR 控制器（蓝色）、基于线性时不变模型轨迹优化得到的前馈项加 LQR（红色），以及基于时变线性模型和 iLQR 的迭代学习控制（ILC）控制器（绿色）。])
+#ufig-box([#image("data/hydro_cartpole_step_comparison.png", width: 60%)], caption: [使用三种不同控制器的阶跃响应对比：平衡 LQR 控制器（蓝色）、基于线性时不变模型轨迹优化得到的前馈项加 LQR（红色），以及基于时变线性模型和 iLQR 的迭代学习控制（ILC）控制器（绿色）。])
 
 这些实验非常精妙且极具观赏性。他们在此基础上进一步研究了利用对来流的实时感知来镇定来自涡旋扰动的影响。如果你对此有任何兴趣，我建议你阅读 John Roberts 的博士论文\[247\]，甚至可以看看#link("https://www.youtube.com/watch?v=8ISAIRIRiSs")[他论文答辩的视频]。
 
@@ -366,7 +366,7 @@ upright(bold(y)) \[ n \] = & upright(bold(C)) upright(bold(A))^n upright(bold(x)
 
 标准相机的输出是一幅 RGB 图像，由 3 x 宽 x 高个实数值组成。我们当然可以把这些值排成一列向量，将其作为输出/观测 $y \( t \)$。但我不推荐这样做。这个“像素空间”并不是一个理想的空间。例如，某一帧中某个像素可能恰好是小车的颜色，但小车位置发生微小变化后，该像素（不连续地）变成了背景的颜色。深度学习为我们提供了极好的新工具，可以把原始 RGB 图像变换到更好的“特征空间”，这些特征空间足够鲁棒、可以部署到真实系统上，同时能让我们的建模工作更加容易处理。我的研究组大量使用了“关键点网络”\[252\] 和自监督的“稠密对应”\[253, 254, 255\]，将 RGB 输出转换为更易于使用的形式。
 
-#ufig-box([#image("data/shot_cartpole_balancing_keypoints.svg", width: 78%)], caption: [小车-摆平衡实验中检测到的关键点。])
+#ufig-box([#image("data/shot_cartpole_balancing_keypoints.png", width: 78%)], caption: [小车-摆平衡实验中检测到的关键点。])
 
 有了这些工具，我们就可以合理地假设：我们拥有若干刚性固定在小车和摆杆上的“关键点”的二维位置观测。例如，摆杆上任一关键点 $K$ 的位置由#link("acrobot.html#cart_pole")[小车-摆运动学]给出：
 

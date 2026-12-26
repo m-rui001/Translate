@@ -81,15 +81,15 @@
   [#strong[Action]：根据事件名称与上下文的组合编码的列，共有 12 个不同取值，例如 Group_work（34.25%）、Course_view（26.45%）、Practicals（10.48%）以及其他 9 种。],
 ])
 
-#imgtab("1", [学习分析课程 Moodle Events 数据集预览], "figures/tab_ch02_01.svg", width: 100%)
+#imgtab("1", [学习分析课程 Moodle Events 数据集预览], "figures/tab_ch02_01.png", width: 100%)
 
-#imgfig("1", [每名学生的各类动作数量], "figures/ch02_01.svg", width: 88%)
+#imgfig("1", [每名学生的各类动作数量], "figures/ch02_01.png", width: 88%)
 
 === 3.1.2　人口统计数据
 
 `Demographics.xlsx` 文件包含学生的模拟人口统计数据，包括姓名、出生日期、性别、就读地点（在校或远程）以及就业状况。表 2 展示了数据的预览。
 
-#imgtab("2", [学习分析课程人口统计数据预览], "figures/tab_ch02_02.svg", width: 92%)
+#imgtab("2", [学习分析课程人口统计数据预览], "figures/tab_ch02_02.png", width: 92%)
 
 #blist([
   [#strong[user]：学习管理系统中的用户标识符，共 130 个不同取值。],
@@ -106,9 +106,9 @@
 
 成绩数据在 `Results.xlsx` 文件中提供，包括每项作业的成绩和课程总评成绩。表 3 展示了数据的预览（预览中列名已缩写）。图 2 展示了各评分项的成绩分布。
 
-#imgtab("3", [学习分析课程成绩数据集预览], "figures/tab_ch02_03.svg", width: 100%)
+#imgtab("3", [学习分析课程成绩数据集预览], "figures/tab_ch02_03.png", width: 100%)
 
-#imgfig("2", [每名学生在各评分项上的成绩], "figures/ch02_02.svg", width: 88%)
+#imgfig("2", [每名学生在各评分项上的成绩], "figures/ch02_02.png", width: 88%)
 
 #blist([
   [#strong[user]：学习管理系统中的用户名（与此前文件一致）。],
@@ -132,7 +132,7 @@
 
 `AllCombined.xlsx` 文件包含学生的人口统计数据、成绩以及每种 LMS 动作的频率。来自学生人口统计数据与成绩的列保持不变，而事件数据则按学生和每种事件类型（Events 数据集中的 Action 列）进行了分组汇总，也就是说，每种事件类型都有一列新变量，记录每名学生该类型事件的数量。此外，新增一列 `AchievingGroup`，用来区分高成就者与低成就者。表 4 展示了此前预览中未显示的新列（列名已缩写），图 3 给出相应可视化。
 
-#imgtab("4", [学习分析课程合并数据集预览], "figures/tab_ch02_04.svg", width: 100%)
+#imgtab("4", [学习分析课程合并数据集预览], "figures/tab_ch02_04.png", width: 100%)
 
 #blist([
   [#strong[Frequency.Applications]：与“Applications”资源相关的事件数。],
@@ -151,7 +151,7 @@
   [#strong[AchievingGroup]：划分为高成就者（成绩前 50%）与低成就者（成绩后 50%）。],
 ])
 
-#imgfig("3", [事件总频次与期末成绩的关系], "figures/ch02_03.svg", width: 88%)
+#imgfig("3", [事件总频次与期末成绩的关系], "figures/ch02_03.png", width: 88%)
 
 == 3.2　阿曼某高等教育机构的学习管理系统数据
 
@@ -163,7 +163,7 @@
 
 从机构信息系统中下载的学生学业信息。数据分布在 15 个文件（以 KMS 开头）中，为方便起见合并为单个文件（`KMSmodule.RDS`）。表 5 展示了数据的预览。合并后的数据集具有如下结构：
 
-#imgtab("5", [高等教育机构学业数据预览], "figures/tab_ch02_05.svg", width: 100%)
+#imgtab("5", [高等教育机构学业数据预览], "figures/tab_ch02_05.png", width: 100%)
 
 #blist([
   [#strong[file]：包含模块开设标识符的原始文件名（例如“KMS Module 1 F19.csv”），共 15 个不同取值（每个文件一个）。],
@@ -190,7 +190,7 @@
 
 Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在每个模块中使用 Moodle LMS 的全部点击记录。这 15 个文件已合并为单个文件（`moodleEdify.RDS`）。表 6 展示了数据的预览。合并后的数据集结构如下：
 
-#imgtab("6", [高等教育机构 Moodle 数据预览], "figures/tab_ch02_06.svg", width: 100%)
+#imgtab("6", [高等教育机构 Moodle 数据预览], "figures/tab_ch02_06.png", width: 100%)
 
 #blist([
   [#strong[csv]：模块开设标识符，共 15 个不同取值（每个文件一个）。],
@@ -204,7 +204,7 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
 
 基于 Moodle 数据按学生汇总的聚合信息，包括校内与校外的活动。数据同样分布在 15 个文件（以 Activity 开头）中，为方便起见合并为单个文件（`ActivityModule.RDS`）。表 7 展示了数据的预览。合并后的数据集结构如下：
 
-#imgtab("7", [高等教育机构活动数据预览], "figures/tab_ch02_07.svg", width: 100%)
+#imgtab("7", [高等教育机构活动数据预览], "figures/tab_ch02_07.png", width: 100%)
 
 #blist([
   [#strong[file]：包含模块开设标识符的原始文件名（例如“Activity Module 1 F19.csv”），共 15 个不同取值（每个文件一个）。],
@@ -217,7 +217,7 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
 
 各模块的学生成绩数据。数据同样分布在 10 个文件（以 Result 开头）中，为方便起见合并为单个文件（`ResultModule.RDS`）。表 8 展示了数据的预览。合并后的数据集结构如下：
 
-#imgtab("8", [高等教育机构成绩数据预览], "figures/tab_ch02_08.svg", width: 100%)
+#imgtab("8", [高等教育机构成绩数据预览], "figures/tab_ch02_08.png", width: 100%)
 
 #blist([
   [#strong[file]：包含模块开设标识符的原始文件名（例如“Result Module 1 F19.csv”），共 10 个不同取值（每个文件一个）。],
@@ -232,7 +232,7 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
 
 学生在 eDify 移动应用中的聚合活动数据。数据同样分布在 15 个文件（以 VL 开头）中，为方便起见合并为单个文件（`VLModule.RDS`）。表 9 展示了数据的预览。合并后的数据集结构如下：
 
-#imgtab("9", [高等教育机构 eDify 数据预览], "figures/tab_ch02_09.svg", width: 100%)
+#imgtab("9", [高等教育机构 eDify 数据预览], "figures/tab_ch02_09.png", width: 100%)
 
 #blist([
   [#strong[file]：包含模块开设标识符的原始文件名（例如“Result Module 1 F19.csv”），共 15 个不同取值（每个文件一个）。],
@@ -249,13 +249,13 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
 
 图 4 总结了学生在两个科目上的作答，图 5 展示了一组投入测度的直方图，图 6 展示了一组自我调节测度的直方图。该数据集已在一篇文章中分析 \[63\]，作者运用潜在剖面分析（LPA）进行聚类，以识别在投入与自我调节上不同的学生群体，并比较各组之间的成绩。该数据集用于本书第 9 章 \[11\]（基于模型的聚类）。数据集以 CC BY 4.0 许可发布，只要适当署名即可共享、复制和修改。表 10 展示了数据集预览。下面描述数据集的主要变量。
 
-#imgfig("4", [学生在数学与西班牙语上的自报成绩], "figures/ch02_04.svg", width: 86%)
+#imgfig("4", [学生在数学与西班牙语上的自报成绩], "figures/ch02_04.png", width: 86%)
 
-#imgfig("5", [学校投入调查结果。(a) 情感投入 z 分数；(b) 认知投入 z 分数；(c) 行为投入 z 分数], "figures/ch02_05.svg", width: 90%)
+#imgfig("5", [学校投入调查结果。(a) 情感投入 z 分数；(b) 认知投入 z 分数；(c) 行为投入 z 分数], "figures/ch02_05.png", width: 90%)
 
-#imgfig("6", [自我调节调查结果。(a) 环境管理 z 分数；(b) 信息求助管理 z 分数；(c) 适应不良行为 z 分数；(d) 时间管理 z 分数], "figures/ch02_06.svg", width: 90%)
+#imgfig("6", [自我调节调查结果。(a) 环境管理 z 分数；(b) 信息求助管理 z 分数；(c) 适应不良行为 z 分数；(d) 时间管理 z 分数], "figures/ch02_06.png", width: 90%)
 
-#imgtab("10", [学校投入、学业成就与自我调节学习数据预览], "figures/tab_ch02_10.svg", width: 100%)
+#imgtab("10", [学校投入、学业成就与自我调节学习数据预览], "figures/tab_ch02_10.png", width: 100%)
 
 #blist([
   [#strong[alumno]：学生在学校中的标识符。],
@@ -280,9 +280,9 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
 
 表 11 展示了包含问题与回答的数据集预览，图 7 以 Likert 量表图形式呈现该调查。该数据集已采用若干统计方法进行分析 \[68\]：内容效度指数（CVI）、探索性因子分析（EFA）、验证性因子分析（CFA）、基于协方差的 SEM（CB-SEM），主要目的是确定哪些因素可能是教师职业倦怠的预测因子。在本书中，我们也将使用该数据集来说明因子分析 \[19\] 和 SEM \[20\]。与该数据集相关的文件采用 CC BY 4.0 许可，您可以共享、复制和修改该数据集，只要向作者适当署名。数据集变量描述如下。
 
-#imgtab("11", [职业倦怠调查数据回答预览], "figures/tab_ch02_11.svg", width: 100%)
+#imgtab("11", [职业倦怠调查数据回答预览], "figures/tab_ch02_11.png", width: 100%)
 
-#imgfig("7", [职业倦怠调查结果], "figures/ch02_07.svg", width: 78%)
+#imgfig("7", [职业倦怠调查结果], "figures/ch02_07.png", width: 78%)
 
 #blist([
   [#strong[教师自我概念]
@@ -331,7 +331,7 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
 
 问卷题项涉及三个维度。第一个维度是“写作基础要素”（Writing Essentials），包含三个与综合、情绪控制和语言相关的题项。第二个维度是“关系性反思写作”（Relational Reflective Writing），包含七个与通过反思建立与写作促进者及自我的关系相关的题项。第三个维度是“创造性身份”（Creative Identity），包含六个与学生实现变革性写作的差距相关的题项。此外还包括年龄、性别、高等教育就读年限、英语语言状态、英语写作状态和写作态度等人口统计数据。
 
-#imgtab("12", [SAWSES 人口统计数据预览], "figures/tab_ch02_12.svg", width: 92%)
+#imgtab("12", [SAWSES 人口统计数据预览], "figures/tab_ch02_12.png", width: 92%)
 
 该调查已在一篇发表的文章中得到验证 \[72\]。我们在第 8 章 \[12\]（聚类算法）中使用该数据集。数据集以 CC0 1.0 发布，任何人都可以复制、修改、分发甚至用于商业目的，而无需征得作者许可。下面描述数据集变量。首先介绍人口统计变量（预览见表 12）。
 
@@ -348,9 +348,9 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
 
 接下来呈现各维度的问卷作答。作答取值范围为 0–100。表 13 展示数据预览，图 8 展示问卷作答分布的箱线图。
 
-#imgtab("13", [SAWSES 问卷作答预览], "figures/tab_ch02_13.svg", width: 100%)
+#imgtab("13", [SAWSES 问卷作答预览], "figures/tab_ch02_13.png", width: 100%)
 
-#imgfig("8", [SAWSES 调查结果], "figures/ch02_08.svg", width: 80%)
+#imgfig("8", [SAWSES 调查结果], "figures/ch02_08.png", width: 80%)
 
 #blist([
   [#strong[写作基础要素（Writing Essentials）]
@@ -419,13 +419,13 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
     ])],
 ])
 
-#imgtab("14", [教育者 MOOC 讨论数据（边）预览], "figures/tab_ch02_14.svg", width: 100%)
+#imgtab("14", [教育者 MOOC 讨论数据（边）预览], "figures/tab_ch02_14.png", width: 100%)
 
-#imgfig("9", [MOOC 参与者网络], "figures/ch02_09.svg", width: 68%)
+#imgfig("9", [MOOC 参与者网络], "figures/ch02_09.png", width: 68%)
 
-#imgtab("15", [教育者 MOOC 讨论数据（节点）预览], "figures/tab_ch02_15.svg", width: 100%)
+#imgtab("15", [教育者 MOOC 讨论数据（节点）预览], "figures/tab_ch02_15.png", width: 100%)
 
-#imgtab("16", [教育者 MOOC 讨论数据（节点）预览], "figures/tab_ch02_16.svg", width: 100%)
+#imgtab("16", [教育者 MOOC 讨论数据（节点）预览], "figures/tab_ch02_16.png", width: 100%)
 
 == 3.7　高中学习者的互动（社会网络分析）
 
@@ -450,11 +450,11 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
     ])],
 ])
 
-#imgtab("17", [高中学习者互动数据（边）预览], "figures/tab_ch02_17.svg", width: 100%)
+#imgtab("17", [高中学习者互动数据（边）预览], "figures/tab_ch02_17.png", width: 100%)
 
-#imgfig("10", [高中学习者网络], "figures/ch02_10.svg", width: 70%)
+#imgfig("10", [高中学习者网络], "figures/ch02_10.png", width: 70%)
 
-#imgtab("18", [高中学习者互动数据（节点）预览], "figures/tab_ch02_18.svg", width: 92%)
+#imgtab("18", [高中学习者互动数据（节点）预览], "figures/tab_ch02_18.png", width: 92%)
 
 == 3.8　编程课程 LMS 论坛中的互动（社会网络分析）
 
@@ -480,11 +480,11 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
     ])],
 ])
 
-#imgtab("19", [编程课程互动数据（边）预览], "figures/tab_ch02_19.svg", width: 64%)
+#imgtab("19", [编程课程互动数据（边）预览], "figures/tab_ch02_19.png", width: 64%)
 
-#imgfig("11", [Moodle 讨论论坛中的用户互动], "figures/ch02_11.svg", width: 76%)
+#imgfig("11", [Moodle 讨论论坛中的用户互动], "figures/ch02_11.png", width: 76%)
 
-#imgtab("20", [编程课程互动数据（节点）预览], "figures/tab_ch02_20.svg", width: 78%)
+#imgtab("20", [编程课程互动数据（节点）预览], "figures/tab_ch02_20.png", width: 78%)
 
 == 3.9　整个学习项目中的投入与成就
 
@@ -516,9 +516,9 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
   [#strong[Final_Grade]：期末成绩（0–100）。],
 ])
 
-#imgtab("21", [八门课程的投入指标与期末成绩预览], "figures/tab_ch02_21.svg", width: 100%)
+#imgtab("21", [八门课程的投入指标与期末成绩预览], "figures/tab_ch02_21.png", width: 100%)
 
-#imgfig("12", [八门课程的投入指标与期末成绩直方图], "figures/ch02_12.svg", width: 90%)
+#imgfig("12", [八门课程的投入指标与期末成绩直方图], "figures/ch02_12.png", width: 90%)
 
 === 3.9.2　纵向投入与成就状态
 
@@ -537,9 +537,9 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
   [#strong[Gender]：性别（男/女），女性 44%，男性 56%。],
 ])
 
-#imgtab("22", [八门课程投入与成就数据集预览], "figures/tab_ch02_22.svg", width: 100%)
+#imgtab("22", [八门课程投入与成就数据集预览], "figures/tab_ch02_22.png", width: 100%)
 
-#imgfig("13", [每名学生在八门课程中的序列与投入], "figures/ch02_13.svg", width: 90%)
+#imgfig("13", [每名学生在八门课程中的序列与投入], "figures/ch02_13.png", width: 90%)
 
 == 3.10　新冠疫情期间大学生的基本需要满足、自我调节学习与幸福感
 
@@ -558,9 +558,9 @@ Moodle 数据分布在 15 个文件（以 Moodle 开头）中，包含学生在�
 
 下面描述各构念的问卷题项。可能的作答为：1 = 非常同意，2 = 同意，3 = 有点同意，4 = 不同意，5 = 非常不同意。
 
-#imgtab("23", [COVID-19 幸福感调查数据预览], "figures/tab_ch02_23.svg", width: 100%)
+#imgtab("23", [COVID-19 幸福感调查数据预览], "figures/tab_ch02_23.png", width: 100%)
 
-#imgfig("14", [COVID-19 幸福感调查结果], "figures/ch02_14.svg", width: 80%)
+#imgfig("14", [COVID-19 幸福感调查结果], "figures/ch02_14.png", width: 80%)
 
 #blist([
   [#strong[基本心理需要：关联感]

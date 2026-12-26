@@ -36,9 +36,9 @@
   draw.line(P(ox, 315), P(ox + ow, 315), stroke: st(1pt, black))
   draw.line(P(ox, 315), P(ox, 24), stroke: st(1pt, black))
   draw.line(P(ox, Y(-25)), P(ox - 8, Y(-25)), stroke: st(0.8pt, black))
-  txt(ox - 26, Y(-25), "-25", size: 12pt)
+  txt(ox - 14, Y(-25), "-25", size: 12pt, anchor: "east")
   draw.line(P(ox, Y(40)), P(ox - 8, Y(40)), stroke: st(0.8pt, black))
-  txt(ox - 16, Y(40), "40", size: 12pt)
+  txt(ox - 14, Y(40), "40", size: 12pt, anchor: "east")
   draw.line(P(X(40), 315), P(X(40), 323), stroke: st(0.8pt, black))
   txt(X(40), 342, "40", size: 12pt)
   draw.line(P(X(140), 315), P(X(140), 323), stroke: st(0.8pt, black))
@@ -69,7 +69,7 @@
       (125, 10), (132, 0), (140, -8)), t: 0.9pt, col: rgb("#222222"), dash: (5pt, 3pt))
     curve(((40, -11), (56, -2), (68, 6), (74, 9), (80, 5), (98, -3), (118, -9), (120, -22),
       (125, 9), (132, 0), (140, -8)), t: 0.9pt, col: rgb("#222222"), dash: (1.2pt, 2pt))
-    draw.content(P(ox - 4, (Y(-25) + Y(40)) / 2), text(size: 12.5pt)[#rotate(-90deg, reflow: true)[$|G_w^"RL"|$ in dB]], anchor: "center", padding: 0pt)
+    draw.content(P(4, (Y(-25) + Y(40)) / 2), text(size: 12.5pt)[#rotate(-90deg, reflow: true)[$|G_w^"RL"|$ in dB]], anchor: "center", padding: 0pt)
     txt(ox + ow / 2, 386, [(a)], size: 13pt)
   } else {
     // 参考虚线
@@ -88,7 +88,7 @@
       (124, -6), (127, 7), (132, 0), (140, -5)), t: 0.9pt, col: rgb("#555555"), dash: (5pt, 3pt))
     curve(((40, -8), (55, 0), (68, 1), (82, -1), (98, 1), (112, 3), (119, 3), (120, -22),
       (124, -6), (127, 6), (132, 0), (140, -5)), t: 0.9pt, col: rgb("#555555"), dash: (1.2pt, 2pt))
-    draw.content(P(ox - 4, (Y(-25) + Y(40)) / 2), text(size: 12.5pt)[#rotate(-90deg, reflow: true)[$|G_w^"RLC"|$ in dB]], anchor:"center", padding: 0pt)
+    draw.content(P(496, (Y(-25) + Y(40)) / 2), text(size: 12.5pt)[#rotate(-90deg, reflow: true)[$|G_w^"RLC"|$ in dB]], anchor:"center", padding: 0pt)
     txt(ox + ow / 2, 386, [(b)], size: 13pt)
   }
 }

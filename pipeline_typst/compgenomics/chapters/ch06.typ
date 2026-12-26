@@ -934,7 +934,7 @@ p + layout_karyogram(cpgi.gr, aes(x= start, y = obsExp),
                      size=0.1,rect.height=1)
 ```
 
-#figure(image("../figures/karyoCpG-1.svg", width: 50.0%),
+#figure(image("../figures/karyoCpG-1.png", width: 50.0%),
   caption: [     人类基因组上 CpG 岛及其观测/期望得分的核型图。   ]
 )
 <fig-karyoCpG>

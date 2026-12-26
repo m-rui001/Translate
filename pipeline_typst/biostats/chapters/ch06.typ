@@ -5,7 +5,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/xkcdmulttest-newspapertitle.svg", height: 8cm))
+  #align(center, image("../figures/ch06/xkcdmulttest-newspapertitle.png", height: 8cm))
 ]
 
 
@@ -57,7 +57,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-FDRvspstatic1-1.svg", width: 72%))
+  #align(center, image("../figures/ch06/fig-testing-FDRvspstatic1-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.2　做出二元（是/否）决策。这里，我们基于某个连续取值的分数 $x$（沿 $x$ 轴显示）将两种可能的决策称为“阳性”和“阴性”。蓝色阴影曲线显示其中一类（阴性）的 $x$ 分布密度，红色阴影曲线显示另一类（阳性）的分布密度。两个分布有明显区别（红色取值总体偏低），但存在一定重叠。黑色竖条标示了某个决策边界的选择，由此产生四种可能的结果，以颜色图例突出显示。我们可以把这种情形看作一个双组分混合模型：蓝色组分面积为 2/3，红色组分为 1/3，总面积为 1。]]
 ]
@@ -65,7 +65,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-FDRvspstatic2-1.svg", width: 72%))
+  #align(center, image("../figures/ch06/fig-testing-FDRvspstatic2-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.3　与图 6.2 类似，但这里我们用一个非线性、严格递增的变换函数 $p = f ( x )$ 把 $x$ 从其原始取值范围变换到 $[ 0 \, 1 ]$ 范围，并且我们选择该函数使得变换后的蓝色分布为均匀分布。这样的函数总是存在的：它就是 $x$ 的累积分布函数（我们在 3.6.7 节中已经见过）。我们把变换的结果称为#strong[p 值];。式 6.2 中对 FDR 的定义在图 6.2 和本图中同样适用。]]
 ]
@@ -73,7 +73,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-FDRvspanim-1.svg", width: 72%))
+  #align(center, image("../figures/ch06/fig-testing-FDRvspanim-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.4　这段动画突出展示了使用一般分数 $x$（如图 6.2 所示）与使用正式假设检验得到的 p 值（如图 6.3 所示）进行决策之间的相似之处。我们将在 6.10 节和图 6.17 中结合两组模型再次讨论这些概念。]]
 ]
@@ -205,7 +205,7 @@ ggplot(binomDensity) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-dbinom-1.svg", width: 52%))
+  #align(center, image("../figures/ch06/fig-testing-dbinom-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.5　参数为 $n = 100$ 和 $p = 0.5$ 的二项分布，依据公式 6.3。]]
 ]
@@ -229,7 +229,7 @@ ggplot(tibble(outcome)) + xlim(-0.5, 100.5) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-rbinom-1.svg", width: 52%))
+  #align(center, image("../figures/ch06/fig-rbinom-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.6　由 $10000$ 次模拟得到的二项分布的近似（参数与图 6.5 相同）。]]
 ]
@@ -258,7 +258,7 @@ ggplot(binomDensity) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-findrej-1.svg", width: 52%))
+  #align(center, image("../figures/ch06/fig-testing-findrej-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.7　同图 6.5，拒绝域（红色）的选取方式是：使其包含总面积不超过 $alpha = 0.05$ 的尽可能多的分组区间。]]
 ]
@@ -480,7 +480,7 @@ mean of x mean of y
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-plantgrowth-1.svg", width: 40%))
+  #align(center, image("../figures/ch06/fig-testing-plantgrowth-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.8　#raw("PlantGrowth"); 数据。]]
 ]
@@ -542,8 +542,8 @@ for (p in list(p1, p2))
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch06/fig-testing-tnull-1.svg", width: 100%),
-    image("../figures/ch06/fig-testing-tnull-2.svg", width: 100%)))
+    image("../figures/ch06/fig-testing-tnull-1.png", width: 100%),
+    image("../figures/ch06/fig-testing-tnull-2.png", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.9　模拟零分布（左）与理论零分布（右）的比较：$t$ 统计量落在两端拒绝域内的部分以红色和蓝色标出，黑色竖线标示观测到的 $t$ 统计量。]]
 ]
@@ -720,7 +720,7 @@ ggplot(tibble(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-bonferroni-1.svg", width: 40%))
+  #align(center, image("../figures/ch06/fig-testing-bonferroni-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.11　Bonferroni 方法。图中绘制了 $m = 10000$ 时式 6.6 的曲线，它是 $alpha$ 的函数。]]
 ]
@@ -786,7 +786,7 @@ ggplot(awde, aes(x = pvalue)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-awpvhist-1.svg", width: 40%))
+  #align(center, image("../figures/ch06/fig-testing-awpvhist-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.12　#raw("airway"); 数据的 p 值直方图。]]
 ]
@@ -810,7 +810,7 @@ ggplot(awde,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-awpvvisfdr-1.svg", width: 40%))
+  #align(center, image("../figures/ch06/fig-testing-awpvvisfdr-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.13　利用 p 值直方图对 FDR 进行直观估计。]]
 ]
@@ -867,7 +867,7 @@ ggplot(dplyr::filter(awde, rank <= 7000), aes(x = rank, y = pvalue)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-BH-1.svg", width: 40%))
+  #align(center, image("../figures/ch06/fig-testing-BH-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.14　Benjamini-Hochberg 方法的可视化。图中放大显示了最低的 7000 个 p 值。]]
 ]
@@ -950,7 +950,7 @@ ggplot(awdef) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-SchwederSpjotvoll-1.svg", width: 72%))
+  #align(center, image("../figures/ch06/fig-testing-SchwederSpjotvoll-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.15　Schweder–Spjøtvoll 图，如问题 6.17 的解答所述。]]
 ]
@@ -966,7 +966,7 @@ ggplot(awdef) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/xkcd1132-frequentists_vs_bayesians_2x.svg", height: 13cm))
+  #align(center, image("../figures/ch06/xkcd1132-frequentists_vs_bayesians_2x.png", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.16　来自 #link("http://xkcd.com/1132")[http:\/\/xkcd.com/1132];——频率学派只掌握当前可获得的数据，而贝叶斯学派则可以借助她对世界的理解或以往的经验。作为一名贝叶斯学者，她会具备足够的物理学知识，明白我们太阳的质量太小，不可能变成新星。即使她不懂物理，她也可能是一名#strong[经验贝叶斯学者];，从过去无数个太阳没有变成新星的日子中提取先验。]]
 ]
@@ -977,7 +977,7 @@ ggplot(awdef) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-lfdr-1.svg", height: 9cm))
+  #align(center, image("../figures/ch06/fig-testing-lfdr-1.png", height: 9cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.17　局部错误发现率与两组模型，其中 $f_(upright("alt")) ( p )$ 和 $pi_0 = 0.6$ 有若干种选择；上图为密度（顶部）和分布函数（底部）。]]
 ]
@@ -1141,7 +1141,7 @@ ggplot(awde, aes(x = asinh(baseMean))) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-basemean-hist-1.svg", width: 40%))
+  #align(center, image("../figures/ch06/fig-testing-basemean-hist-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.18　#raw("baseMean"); 的直方图。可以看到它覆盖了很大的动态范围，从接近 0 到约 330000。]]
 ]
@@ -1156,7 +1156,7 @@ ggplot(awde, aes(x = rank(baseMean), y = -log10(pvalue))) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-basemean-scp-1.svg", width: 40%))
+  #align(center, image("../figures/ch06/fig-testing-basemean-scp-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.19　#raw("baseMean"); 的秩与 p 值负对数的散点图。当 #raw("baseMean"); 较小时，不会出现小的 p 值。只有当基因在所有观测上的读段计数达到一定规模时，差异表达检验才有足够的效能给出较小的 p 值。]]
 ]
@@ -1194,7 +1194,7 @@ ggplot(awde, aes(x = pvalue)) + facet_wrap( ~ stratum, nrow = 4) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-awde-stratified-hist-1.svg", height: 9cm))
+  #align(center, image("../figures/ch06/fig-testing-awde-stratified-hist-1.png", height: 9cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.20　airway 数据的 p 值直方图，按 #raw("baseMean"); 取值递增所定义的大小相等的组进行分层。]]
 ]
@@ -1208,7 +1208,7 @@ ggplot(awde, aes(x = pvalue, col = stratum)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-awde-stratified-ecdf-1.svg", width: 52%))
+  #align(center, image("../figures/ch06/fig-testing-awde-stratified-ecdf-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.21　与图 6.20 相同的数据，以 ECDF 形式展示。]]
 ]
@@ -1264,7 +1264,7 @@ In chunk 'fig-testing-ihwplot': Warning: `aes_string()` was deprecated in ggplot
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch06/fig-testing-ihwplot-1.svg", width: 52%))
+  #align(center, image("../figures/ch06/fig-testing-ihwplot-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 6.22　由 #raw("ihw"); 函数确定的假设权重。这里该函数的默认设置选择了 22 个分层，而在我们前面的手动探索中（图 6.20、6.21）用的是 6 个；在实践中这只是个次要细节。]]
 ]

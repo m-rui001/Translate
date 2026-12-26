@@ -22,7 +22,7 @@ DMDACreate2d( communicator,
 - 边界类型是 `DMBoundaryType` 类型的值：`DM_BOUNDARY_NONE`、`DM_BOUNDARY_GHOSTED`、`DM_BOUNDARY_PERIODIC`。
 - 模板类型是 `DMStencilType` 类型，值为 `DMDA_STENCIL_BOX`、`DMDA_STENCIL_STAR`（见图32.1）。
 
-#figbox("32.1", image("../figures/starbox.svg", width: 72%), [星形与盒形模板])
+#figbox("32.1", image("../figures/starbox.png", width: 72%), [星形与盒形模板])
 
 - `gridx,gridy` 值是全局网格大小。可以用命令行选项 `da_grid_x/y/z` 设置。
 - `procx,procy` 变量显式指定处理器网格。未指定时 PETSc 会尝试寻找与域网格类似的分布。
@@ -60,7 +60,7 @@ ld: warning: dylib (/Users/eijkhout/Installation/petsc/petsc-3.16.4 was built fo
 
 （`DMDALocalInfo` 结构对 1/2/3 维相同，所以某些字段可能不适用于你的特定 PDE。）
 
-#figbox("32.2", image("../figures/dmdalocalinfo.svg", width: 78%), [DMDALocalInfo 结构各字段示意])
+#figbox("32.2", image("../figures/dmdalocalinfo.png", width: 78%), [DMDALocalInfo 结构各字段示意])
 
 === 关联向量
 

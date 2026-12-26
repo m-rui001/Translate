@@ -42,7 +42,7 @@
 
 #figblock(1, [非洲的语言语系], [
   #align(center)[
-    #image("../figures/ch26_map_zh.svg", width: 72%)
+    #image("../figures/ch26_map_zh.png", width: 72%)
     #v(0.2em)
     #block(width: 86%)[
       #set par(first-line-indent: 0pt, justify: true, leading: 0.66em)

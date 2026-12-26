@@ -33,16 +33,16 @@
     pts.push(P(..pt(ro, a)))
   }
   // 箭头燕尾尖端（外角向内收）
-  pts.push(P(..pt(ro - 26, a1 + 5)))
-  pts.push(P(..pt((ro + ri) / 2, a1 + 7)))
-  pts.push(P(..pt(ri + notch, a1 + 3)))
+  pts.push(P(..pt(ro - 6, a1 + 1)))
+  pts.push(P(..pt((ro + ri) / 2, a1 + 8)))
+  pts.push(P(..pt(ri + 6, a1 + 1)))
   // 内弧返回
   for i in range(n + 1) {
     let a = a1 - (a1 - a0) * i / n
     pts.push(P(..pt(ri, a)))
   }
-  // 起点处的燕尾缺口（与上一段箭头相接）
-  pts.push(P(..pt((ro + ri) / 2, a0 - 7)))
+  // 起点处的燕尾缺口（与上一段箭头尖端重合，形成白色 V 形缺口）
+  pts.push(P(..pt((ro + ri) / 2, a0 + 4)))
   draw.line(..pts, close: true, fill: rgb("#a8a8a8"), stroke: none)
 }
 

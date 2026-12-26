@@ -65,30 +65,32 @@
   draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
 
   // ---------- 顶部说明文字 ----------
-  txt(28, 28, [前馈], size: 8pt, anchor: "west")
-  txt(125, 28, [前馈], size: 8pt, anchor: "west")
-  txt(225, 28, [控制输入：], size: 8pt, anchor: "west", weight: "bold")
-  txt(534, 28, [前馈反馈：], size: 8pt, anchor: "west", weight: "bold")
+  txt(15, 28, [前馈], size: 8pt, anchor: "west", weight: "bold")
+  txt(88, 28, [前馈], size: 8pt, anchor: "west", weight: "bold")
+  txt(229, 28, [控制输入：], size: 8pt, anchor: "west", weight: "bold")
+  txt(545, 28, [前馈反馈：], size: 8pt, anchor: "west", weight: "bold")
   txt(35, 56, [约束、], size: 8pt, anchor: "west")
   txt(255, 56, [规定的功能], size: 8pt, anchor: "west")
-  txt(415, 56, [或], size: 8pt, anchor: "west")
-  txt(685, 56, [评估、沟通], size: 8pt, anchor: "west")
-  txt(856, 56, [以及], size: 8pt, anchor: "west")
+  txt(407, 56, [或], size: 8pt, anchor: "west")
+  txt(614, 56, [评估、沟通], size: 8pt, anchor: "west")
+  txt(840, 56, [以及], size: 8pt, anchor: "west")
   txt(50, 82, [与受限], size: 8pt, anchor: "west")
   txt(255, 82, [质量约束], size: 8pt, anchor: "west")
   txt(420, 82, [$g_s$], size: 8pt, anchor: "west")
-  txt(700, 82, [利益相关者], size: 8pt, anchor: "west")
-  txt(828, 82, [特定质量], size: 8pt, anchor: "west")
+  txt(587, 82, [利益相关者], size: 8pt, anchor: "west")
+  txt(787, 82, [特定质量], size: 8pt, anchor: "west")
   txt(58, 108, [设计空间], size: 8pt, anchor: "west")
-  txt(532, 108, [$F$ 与], size: 8pt, anchor: "west")
-  txt(668, 108, [度量], size: 8pt, anchor: "west")
-  txt(818, 108, [功能的], size: 8pt, anchor: "west")
-  txt(864, 108, [$g$], size: 8pt, anchor: "west")
+  txt(546, 108, [$F$ 与], size: 8pt, anchor: "west")
+  txt(650, 108, [度量], size: 8pt, anchor: "west")
+  txt(740, 108, [功能的], size: 8pt, anchor: "west")
+  txt(881, 108, [$g$], size: 8pt, anchor: "west")
   // 点线下划线
   ln((6, 125), (148, 125), s: (paint: ink, thickness: 0.8pt, dash: (1.5pt, 2.5pt)))
-  // 顶部散落符号（原图排版残留）
+  // 顶部散落符号（原图排版残留）：x 与竖排“需求约束”（原图为双重重印，此处按可辨字形排为单列）
   txt(512, 20, [$x$], size: 8pt)
-  txt(498, 76, [需求价], size: 8pt, angle: -90deg)
+  for (i, s) in ("需", "求", "约", "束").enumerate() {
+    txt(492, 48 + i * 15.5, s, size: 7pt)
+  }
 
   // ---------- 三行左侧标签与比较节点 ----------
   let rows = ((214, "(1) 利润"), (508, "(2) 功能"), (812, "(3) 影响"))

@@ -21,10 +21,10 @@
 #let pi = calc.pi
 
 // 左图：传递率 V
-#let X1(f) = 98 + (f - 1) / 24 * 332
+#let X1(f) = 98 + f / 25 * 332
 #let Y1(v) = 405 - v * 375
 // 右图：相位 ψ
-#let X2(f) = 560 + (f - 1) / 24 * 345
+#let X2(f) = 560 + f / 25 * 345
 #let Y2(p) = 380 - p / pi * 342
 
 #context canvas({
@@ -34,22 +34,18 @@
   draw.line(P(98, 405), P(430, 405), stroke: st(1pt, black))
   draw.line(P(98, 405), P(98, 28), stroke: st(1pt, black))
   for f in (0, 5, 10, 15, 20, 25) {
-    let px = X1(if f == 0 { 1 } else { f })
-    if f == 0 {
-      // 轴原点标 0（1 Hz 处对齐到原点）
-      txt(98, 432, "0", size: 12pt)
-    } else {
-      draw.line(P(px, 405), P(px, 413), stroke: st(0.8pt, black))
-      txt(px, 432, str(f), size: 12pt)
-    }
+    let px = X1(f)
+    draw.line(P(px, 405), P(px, 413), stroke: st(0.8pt, black))
+    txt(px, 424, str(f), size: 12pt)
   }
-  for i in range(6) {
+  // 显式刻度文字，避免 str(float) 产生 0.6000000000000001 之类噪声
+  for (i, lab) in ("0", "0.2", "0.4", "0.6", "0.8", "1").enumerate() {
     let v = i * 0.2
     draw.line(P(98, Y1(v)), P(90, Y1(v)), stroke: st(0.8pt, black))
-    txt(78, Y1(v), if i == 0 { "0" } else if i == 5 { "1" } else { str(v) }, size: 12pt)
+    txt(78, Y1(v), lab, size: 12pt)
   }
-  txt(264, 455, [频率 $f$（Hz）], size: 12pt, style: "italic")
-  txt(26, 220, [传递率 $V$], size: 12pt, rot: 90deg, style: "italic")
+  txt(264, 447, [频率 $f$（Hz）], size: 12pt, style: "italic")
+  txt(26, 220, [传递率 $V$], size: 12pt, rot: -90deg, style: "italic")
 
   // 模型曲线（灰，平滑）
   let model = ((1, 0.86), (2, 0.87), (3, 0.92), (3.6, 0.94), (4.5, 0.94), (5.5, 0.90),
@@ -100,22 +96,18 @@
   draw.line(P(560, 380), P(905, 380), stroke: st(1pt, black))
   draw.line(P(560, 380), P(560, 30), stroke: st(1pt, black))
   for f in (0, 5, 10, 15, 20, 25) {
-    let px = X2(if f == 0 { 1 } else { f })
-    if f == 0 {
-      txt(560, 406, "0", size: 12pt)
-    } else {
-      draw.line(P(px, 380), P(px, 388), stroke: st(0.8pt, black))
-      txt(px, 406, str(f), size: 12pt)
-    }
+    let px = X2(f)
+    draw.line(P(px, 380), P(px, 388), stroke: st(0.8pt, black))
+    txt(px, 399, str(f), size: 12pt)
   }
-  // y 刻度 π/2, π
+  // y 刻度 π/2, π（用文本字符，避免被局部变量 pi 当数值插值）
   draw.line(P(560, Y2(pi / 2)), P(552, Y2(pi / 2)), stroke: st(0.8pt, black))
-  txt(526, Y2(pi / 2), [$pi \/ 2$], size: 12pt)
+  txt(544, Y2(pi / 2), [π/2], size: 12pt, anchor: "east")
   draw.line(P(560, Y2(pi)), P(552, Y2(pi)), stroke: st(0.8pt, black))
-  txt(532, Y2(pi), [$pi$], size: 12pt)
-  txt(532, 367, [0], size: 12pt)
-  txt(732, 455, [频率 $f$（Hz）], size: 12pt, style: "italic")
-  txt(498, 215, [相位 $psi$], size: 12pt, rot: 90deg, style: "italic")
+  txt(544, Y2(pi), [π], size: 12pt, anchor: "east")
+  txt(544, 372, [0], size: 12pt, anchor: "east")
+  txt(732, 447, [频率 $f$（Hz）], size: 12pt, style: "italic")
+  txt(489, 215, [相位 $psi$], size: 12pt, rot: -90deg, style: "italic")
 
   // 灰模型相位
   let phmodel = ((1, 0.10), (1.5, 0.12), (2.5, 0.17), (3.5, 0.24), (5, 0.33), (7, 0.44),

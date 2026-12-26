@@ -77,7 +77,7 @@ plexprogram -dm_plex_box_faces 4,4
 plexprogram -dm_view draw -draw_pause 20
 ```
 
-#figbox("33.1", image("../figures/dmplex4x4.svg", width: 70%), [DMPLEX 网格示例])
+#figbox("33.1", image("../figures/dmplex4x4.png", width: 70%), [DMPLEX 网格示例])
 
 ```text
 plexprogram -dm_view :outputfile.tex:ascii_latex \

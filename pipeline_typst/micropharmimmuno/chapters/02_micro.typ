@@ -95,7 +95,7 @@
 
 有时某些类型的包涵体外包围有镶嵌蛋白质的磷脂单层。聚羟基丁酸酯（PHB）可由 #emph[Bacillus] 和 #emph[Pseudomonas] 属物种产生，是显示这种单层结构的包涵体例子。在工业上，PHB 也被用作生物塑料的可生物降解聚合物来源。图 2.5 展示了几种不同类型的包涵体。
 
-#figimg("2.5", [原核细胞可有各种类型的包涵体。（a）聚羟基丁酸酯脂滴的透射电子显微照片。（b）异染颗粒的光学显微照片。（c）硫颗粒的相衬显微照片。（d）磁小体的透射电子显微照片。（e）气泡的透射电子显微照片], "figures/2.5.svg", width: 16.2cm)
+#figimg("2.5", [原核细胞可有各种类型的包涵体。（a）聚羟基丁酸酯脂滴的透射电子显微照片。（b）异染颗粒的光学显微照片。（c）硫颗粒的相衬显微照片。（d）磁小体的透射电子显微照片。（e）气泡的透射电子显微照片], "figures/2.5.jpg", width: 16.2cm)
 
 === 芽孢
 
@@ -235,7 +235,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 === 鞭毛染色
 
-#figimg("2.20", [#emph[蜡样芽孢杆菌]（食源性疾病常见病因）的鞭毛染色显示该细胞具有许多用于运动的鞭毛], "figures/2.20.svg", width: 15.3cm)
+#figimg("2.20", [#emph[蜡样芽孢杆菌]（食源性疾病常见病因）的鞭毛染色显示该细胞具有许多用于运动的鞭毛], "figures/2.20.png", width: 15.3cm)
 
 鞭毛（单数 flagellum）是某些细菌、古菌和真核生物用于运动的尾状细胞结构。由于非常细，鞭毛在光学显微镜下通常看不到，除非使用专门的鞭毛染色技术。鞭毛染色首先施加媒染剂（一般为鞣酸，有时为钾明矾）包被鞭毛使其变粗；然后标本用副品红（最常用）或碱性复红染色（图 2.20）。
 
@@ -303,7 +303,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 α-变形菌纲中包括#emph[立克次体]，专性胞内病原体，需要其生活史的一部分在其他细胞（称为宿主细胞）内发生。当不在宿主细胞内生长时，#emph[Rickettsia] 在宿主细胞外代谢不活跃。它们不能合成自己的三磷酸腺苷（ATP），因此依赖细胞满足能量需求。
 
-#figimg("2.24", [#emph[Rickettsias] 需要特殊染色方法才能在显微镜下看见。此处显示引起落基山斑点热的 #emph[R. rickettsii] 感染蜱细胞], "figures/2.24.svg", width: 9.1cm)
+#figimg("2.24", [#emph[Rickettsias] 需要特殊染色方法才能在显微镜下看见。此处显示引起落基山斑点热的 #emph[R. rickettsii] 感染蜱细胞], "figures/2.24.jpg", width: 9.1cm)
 
 #emph[Rickettsia] 属包括许多严重的人类病原体。例如，#emph[R. rickettsii] 引起落基山斑点热，一种危及生命的脑膜脑炎（包裹脑的膜炎症）。#emph[R. rickettsii] 感染蜱，可通过受感染蜱的叮咬传播给人类（图 2.24）。
 
@@ -439,7 +439,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 变形菌门最小的纲是 ε-变形菌纲，为革兰阴性微需氧细菌（意味着它们只需要环境中少量氧气）。两个临床相关的 ε-变形菌纲属是 #emph[Campylobacter] 和 #emph[Helicobacter]，二者都包括人类病原体。#emph[Campylobacter] 可引起表现为严重肠炎（小肠炎症）的食物中毒。该病由 #emph[C. jejuni] 引起，在发达国家相当常见，通常因食用受污染的家禽产品。鸡常在胃肠道和粪便中携带 #emph[C. jejuni]，其肉在加工过程中可被污染。
 
-#figimg("2.30", [#emph[幽门螺杆菌]可引起慢性胃炎，进而导致溃疡和胃癌], "figures/2.30.svg", width: 10.7cm)
+#figimg("2.30", [#emph[幽门螺杆菌]可引起慢性胃炎，进而导致溃疡和胃癌], "figures/2.30.jpg", width: 10.7cm)
 
 在 #emph[Helicobacter] 属中，螺旋状、有鞭毛的细菌 #emph[H. pylori] 已被确认为胃菌群的有益成员，但它也是慢性胃炎及胃和十二指肠溃疡最常见的病因（图 2.30）。研究还表明 #emph[H. pylori] 与胃癌相关。#super[8] #emph[H. pylori] 在胃的高度酸性环境中生存的能力有些不同寻常。它产生尿素酶和其他酶，改变其环境使其酸性降低。
 
@@ -476,7 +476,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 几个螺旋体属包括人类病原体。例如，#emph[Treponema] 属包括 #emph[T. pallidum] 物种，进一步分为四个亚种：#emph[T. pallidum pallidum]、#emph[T. pallidum pertenue]、#emph[T. pallidum carateum] 和 #emph[T. pallidum endemicum]。亚种 #emph[T. pallidum pallidum] 引起称为梅毒的性传播感染，是美国第三常见的性传播细菌感染，仅次于衣原体和淋病。#emph[T. pallidum] 的其他亚种引起皮肤、骨和关节的热带传染病。
 
-#figimg("2.32", [螺旋体通常使用暗场显微镜观察（左）。然而，电子显微镜（上中、下中）提供了其细胞形态的更详细视图。螺旋体内膜和外膜之间发现的鞭毛缠绕细菌，产生用于运动的扭转运动], "figures/2.32.svg", width: 16.2cm)
+#figimg("2.32", [螺旋体通常使用暗场显微镜观察（左）。然而，电子显微镜（上中、下中）提供了其细胞形态的更详细视图。螺旋体内膜和外膜之间发现的鞭毛缠绕细菌，产生用于运动的扭转运动], "figures/2.32.jpg", width: 16.2cm)
 
 另一个螺旋体属 #emph[Borrelia] 包含许多致病物种。#emph[B. burgdorferi] 引起莱姆病，由几个蜱属（尤其是 #emph[Ixodes] 和 #emph[Amblyomma]）传播，常产生靶心状皮疹、发热、疲劳，有时还有使人虚弱的关节炎。#emph[B. recurrens] 引起称为回归热的疾病。
 
@@ -494,7 +494,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 浮霉菌门存在于水生环境中，栖息于淡水、咸水和半咸水。浮霉菌门的特殊之处在于通过出芽繁殖，即不是一个母细胞在二分裂过程中分裂为两个相等的子细胞，而是母细胞形成一个芽，芽脱落并作为独立细胞生活。这些所谓的游动细胞有动力且不附着于表面。然而，它们很快分化为固着（不运动）细胞，具有称为固着器的附属物，使其能够附着于水中表面（图 2.34）。只有固着细胞能够繁殖。
 
-#figimg("2.34", [（a）固着浮霉菌具有固着器，使其能够附着于水生环境中的表面。（b）游动细胞有动力且缺乏固着器], "figures/2.34.svg", width: 10.7cm)
+#figimg("2.34", [（a）固着浮霉菌具有固着器，使其能够附着于水生环境中的表面。（b）游动细胞有动力且缺乏固着器], "figures/2.34.jpg", width: 10.7cm)
 
 表 2.12 总结了非变形菌门一些最临床相关属的特征。
 
@@ -522,7 +522,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 一大类光养细菌包括紫色或绿色细菌，它们在细菌叶绿素帮助下进行光合作用，细菌叶绿素是与植物叶绿素相似的绿色、紫色或蓝色色素。其中一些细菌含有不同数量的红色或橙色色素，称为类胡萝卜素。其颜色从橙色到红色到紫色到绿色不等（图 2.35），能够吸收各种波长的光。传统上，这些细菌分为硫细菌和非硫细菌；并进一步按颜色区分。
 
-#figimg("2.35", [紫色和绿色硫细菌利用细菌叶绿素进行光合作用], "figures/2.35.svg", width: 9.3cm)
+#figimg("2.35", [紫色和绿色硫细菌利用细菌叶绿素进行光合作用], "figures/2.35.jpg", width: 9.3cm)
 
 硫细菌进行不产氧光合作用，利用亚硫酸盐作为电子供体并释放游离元素硫。非硫细菌利用有机底物（如琥珀酸和苹果酸）作为电子供体。
 
@@ -700,7 +700,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 一个能够成囊的原虫属是 #emph[Eimeria]，包括一些人类和动物病原体。图 2.45 展示了 #emph[Eimeria] 的生活史。
 
-#figimg("2.45", [在 #emph[Eimeria] 的有性/无性生活史中，卵囊（插图）随粪便排出，被新宿主摄入时可引起疾病], "figures/2.45.svg", width: 13.7cm)
+#figimg("2.45", [在 #emph[Eimeria] 的有性/无性生活史中，卵囊（插图）随粪便排出，被新宿主摄入时可引起疾病], "figures/2.45.jpg", width: 13.7cm)
 
 原虫具有多种繁殖机制。一些原虫无性繁殖，另一些有性繁殖；还有一些能够进行有性和无性繁殖。在原虫中，无性繁殖通过二分裂、出芽或裂体生殖发生。在裂体生殖中，细胞核在细胞分裂为许多较小细胞之前分裂多次。裂体生殖的产物称为裂殖子，储存在称为裂殖体的结构中。原虫也可有性繁殖，增加遗传多样性并可导致复杂生活史。原虫可产生单倍体配子，通过配子融合结合。然而，它们也可通过称为接合的过程连接交换 DNA 来交换遗传物质。这与细菌中发生的接合不同。原生生物接合一词指两个不同交配型细胞之间真正的真核有性生殖形式。见于纤毛虫，一个原虫群。
 
@@ -866,7 +866,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 真菌还可通过有丝分裂、有丝分裂伴出芽、菌丝断裂以及通过有丝分裂形成无性孢子进行无性繁殖。这些孢子是特化细胞，根据生物不同可具有用于生存、繁殖和扩散的独特特征。真菌表现出几种类型的无性孢子，这些在分类中很重要。
 
-#figimg("2.65", [这些图像显示无性产生的孢子。（a）该明场显微照片显示孢子从菌丝末端称为孢子囊梗的孢子囊释放。该生物是毛霉属（#emph[Mucor] sp.）真菌，一种常在室内发现的霉菌。（b）孢子囊生长在柄末端，柄呈现为此面包霉（#emph[Rhizopus stolonifer]）上的白色绒毛。面包霉的尖端是深色、含孢子的孢子囊], "figures/2.65.svg", width: 16.2cm)
+#figimg("2.65", [这些图像显示无性产生的孢子。（a）该明场显微照片显示孢子从菌丝末端称为孢子囊梗的孢子囊释放。该生物是毛霉属（#emph[Mucor] sp.）真菌，一种常在室内发现的霉菌。（b）孢子囊生长在柄末端，柄呈现为此面包霉（#emph[Rhizopus stolonifer]）上的白色绒毛。面包霉的尖端是深色、含孢子的孢子囊], "figures/2.65.jpg", width: 16.2cm)
 
 === 真菌多样性
 
@@ -890,7 +890,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 担子菌门（basidiomycetes）是具有担子（棒状结构）的真菌，在称为担子果的子实体内产生担孢子（通过出芽产生的孢子）（图 2.69）。它们作为分解者和食品很重要。该群包括锈菌、鬼笔、马勃和蘑菇。几个物种特别重要。#emph[Cryptococcus neoformans]，一种在环境中常以酵母存在的真菌，被免疫系统减弱者吸入时可引起严重肺部感染。食用草菇 #emph[Agricus campestris] 是担子菌，有毒蘑菇 #emph[Amanita phalloides]（称为毒鹅膏）也是。#emph[A. phalloides] 产生的致命毒素已被用于研究转录。
 
-#figimg("2.69", [担子菌的生活史交替单倍体世代和菌丝中存在两个细胞核（双核体）的延长阶段], "figures/2.69.svg", width: 10.5cm)
+#figimg("2.69", [担子菌的生活史交替单倍体世代和菌丝中存在两个细胞核（双核体）的延长阶段], "figures/2.69.jpg", width: 10.5cm)
 
 最后，微孢子虫是专性胞内寄生的单细胞真菌。它们缺乏线粒体、过氧化物酶体和中心粒，但其孢子释放独特的极管，刺穿宿主细胞膜使真菌进入细胞。许多微孢子虫是人类病原体，微孢子虫感染称为微孢子虫病。一个致病物种是 #emph[Enterocystozoan bieneusi]，可引起腹泻、胆囊炎（胆囊炎症）以及罕见情况下呼吸系统疾病等症状。
 
@@ -905,7 +905,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
   ),
   table.cell([#tcell([子囊菌门], size: 7.6pt, head: false)]), table.cell([#tcell([有隔菌丝#linebreak()子囊果中含子囊孢子的子囊#linebreak()分生孢子], size: 7.6pt, head: false)]), table.cell([#tcell([杯状真菌#linebreak()食用蘑菇#linebreak()羊肚菌#linebreak()松露#linebreak()#emph[Neurospora]#linebreak()#emph[Penicillium]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Aspergillus] 属#linebreak()#emph[Trichophyton] 属#linebreak()#emph[Microsporum] 属#linebreak()#emph[Epidermophyton] 属#linebreak()#emph[Blastomyces dermatitidis]#linebreak()#emph[Histoplasma capsulatum]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-1-300x208.svg", height: 2.30cm))#linebreak()#emph[Aspergillus niger]], size: 7.6pt, head: false)]),
   table.cell([#tcell([担子菌门], size: 7.6pt, head: false)]), table.cell([#tcell([担子在担子果中产生担孢子], size: 7.6pt, head: false)]), table.cell([#tcell([蕈菌#linebreak()锈菌#linebreak()鬼笔#linebreak()马勃#linebreak()蘑菇#linebreak()#emph[Cryptococcus neoformans]#linebreak()#emph[Amanita phalloides]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Cryptococcus neoformans]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-2-258x300.jpeg", height: 2.30cm))#linebreak()#emph[Amanita phalloides]], size: 7.6pt, head: false)]),
-  table.cell([#tcell([微孢子虫], size: 7.6pt, head: false)]), table.cell([#tcell([缺乏线粒体、过氧化物酶体、中心粒#linebreak()孢子产生极管], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Enterocystozoan bieneusi]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Enterocystozoan bieneusi]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-3.svg", height: 2.30cm))#linebreak()微孢子虫（未鉴定）], size: 7.6pt, head: false)]),
+  table.cell([#tcell([微孢子虫], size: 7.6pt, head: false)]), table.cell([#tcell([缺乏线粒体、过氧化物酶体、中心粒#linebreak()孢子产生极管], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Enterocystozoan bieneusi]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Enterocystozoan bieneusi]], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-3.jpg", height: 2.30cm))#linebreak()微孢子虫（未鉴定）], size: 7.6pt, head: false)]),
   table.cell([#tcell([接合菌门], size: 7.6pt, head: false)]), table.cell([#tcell([主要为腐生菌#linebreak()共胞菌丝#linebreak()单倍体核#linebreak()接合孢子], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Rhizopus stolonifera]], size: 7.6pt, head: false)]), table.cell([#tcell([#emph[Mucor] 属], size: 7.6pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.17-part-4-300x288.jpeg", height: 2.30cm))#linebreak()#emph[Rhizopus] sp.], size: 7.6pt, head: false)]),
 ))
 
@@ -939,7 +939,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 一般来说，病毒体（病毒颗粒）很小，不能用普通光学显微镜观察。它们比原核和真核细胞小得多；这是一种使病毒能够感染这些较大细胞的适应（见图 2.70）。病毒体大小可从小编病毒的 20 nm 到典型大病毒的 900 nm（见图 2.72）。然而，最近的发现鉴定了新的巨大病毒物种，如 #emph[Pandoravirus salinus] 和 #emph[Pithovirus sibericum]，大小接近细菌细胞。#super[20]
 
-#figimg("2.70", [（a）在该透射电子显微照片中，噬菌体（感染细菌的病毒）与其感染的细菌细胞相比显得很小。（b）显微照片中噬菌体的示意图], "figures/2.70.svg", width: 16.2cm)
+#figimg("2.70", [（a）在该透射电子显微照片中，噬菌体（感染细菌的病毒）与其感染的细菌细胞相比显得很小。（b）显微照片中噬菌体的示意图], "figures/2.70.jpg", width: 16.2cm)
 
 #figimg("2.71", [病毒大小相对于大多数细菌和真核细胞及其细胞器较小], "figures/2.71.jpg", width: 16.2cm)
 
@@ -1134,7 +1134,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
   ),
   table.cell([#tcell([#emph[Paramyxovirus]], size: 8.4pt, head: false)]), table.cell([#tcell([合胞体和浅淡嗜碱性胞质包涵体], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-1-300x265.png", height: 1.15cm))], size: 8.4pt, head: false)]),
   table.cell([#tcell([#emph[Poxvirus]], size: 8.4pt, head: false)]), table.cell([#tcell([粉红色嗜酸性胞质包涵体（箭头）和细胞肿胀], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-2-300x255.png", height: 1.15cm))], size: 8.4pt, head: false)]),
-  table.cell([#tcell([#emph[Herpesvirus]], size: 8.4pt, head: false)]), table.cell([#tcell([胞质丝状化（箭头）和核包涵体（虚线箭头）], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-3-300x293.svg", height: 1.15cm))], size: 8.4pt, head: false)]),
+  table.cell([#tcell([#emph[Herpesvirus]], size: 8.4pt, head: false)]), table.cell([#tcell([胞质丝状化（箭头）和核包涵体（虚线箭头）], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-3-300x293.png", height: 1.15cm))], size: 8.4pt, head: false)]),
   table.cell([#tcell([#emph[Adenovirus]], size: 8.4pt, head: false)]), table.cell([#tcell([细胞增大、变圆和特征性“葡萄样”簇], size: 8.4pt, head: false)]), table.cell([#tcell([#box(image("../figures/table-2.20-part-4-300x287.png", height: 1.15cm))], size: 8.4pt, head: false)]),
 ))
 
@@ -1170,7 +1170,7 @@ S 层是另一种细胞被膜结构；由结构蛋白和糖蛋白的混合物组
 
 #figimg("2.84", [内源性正常朊蛋白（PrPc）在遇到这种变异形式的蛋白时转化为致病形式（PrPsc）。PrPsc 可在脑组织中自发产生，尤其是在存在突变形式蛋白时，也可起源于食物中摄入的错误折叠朊粒，最终进入脑组织], "figures/2.84.jpg", width: 16.2cm)
 
-#figimg("2.85", [克雅病（CJD）是一种导致神经组织变性的致命疾病。（a）这些脑扫描比较正常脑与 CJD 脑。（b）与正常脑相比，CJD 患者脑组织充满海绵样病变，由朊蛋白异常形成引起], "figures/2.85.svg", width: 16.2cm)
+#figimg("2.85", [克雅病（CJD）是一种导致神经组织变性的致命疾病。（a）这些脑扫描比较正常脑与 CJD 脑。（b）与正常脑相比，CJD 患者脑组织充满海绵样病变，由朊蛋白异常形成引起], "figures/2.85.jpg", width: 16.2cm)
 
 人类 TSE 包括库鲁病、致死性家族性失眠症、Gerstmann-Straussler-Scheinker 病和克雅病（见图 2.85）。动物 TSE 包括疯牛病、痒病（绵羊和山羊中）和慢性消耗性疾病（麋鹿和鹿中）。TSE 可通过食用受污染肉类或动物饲料在动物间及从动物传播给人类。人间传播可通过遗传（GSS 和 CJD 常如此）或接触受污染组织（如输血或器官移植期间可能发生）。没有证据表明通过偶然接触感染者传播。表 2.21 列出了影响人类的 TSE 及其传播方式。
 
@@ -1574,7 +1574,7 @@ A-B 毒素的四个独特例子是白喉、霍乱、肉毒和破伤风毒素。�
 
 一些病原体还能产生蛋白酶保护自己免受吞噬作用。人类免疫系统产生抗体，与特定细菌上发现的表面分子（如荚膜、菌毛、鞭毛、LPS）结合。这种结合启动吞噬作用和其他抗菌杀伤和清除机制。蛋白酶通过攻击和消化抗体分子对抗抗体介导的杀伤和清除（图 2.98）。
 
-#figimg("2.98", [（a）细菌细胞周围荚膜的显微照片。（b）抗体通常通过与病原菌表面分子抗原结合发挥作用。吞噬细胞随后与抗体结合，启动吞噬作用。（c）一些细菌还产生蛋白酶，即分解宿主抗体以逃避吞噬作用的毒力因子], "figures/2.98.svg", width: 15.3cm)
+#figimg("2.98", [（a）细菌细胞周围荚膜的显微照片。（b）抗体通常通过与病原菌表面分子抗原结合发挥作用。吞噬细胞随后与抗体结合，启动吞噬作用。（c）一些细菌还产生蛋白酶，即分解宿主抗体以逃避吞噬作用的毒力因子], "figures/2.98.png", width: 15.3cm)
 
 除荚膜和蛋白酶外，一些细菌病原体产生其他使其能够逃避免疫系统的毒力因子。某些#emph[链球菌]属的菌毛含 M 蛋白，改变#emph[链球菌]表面并通过阻断协助吞噬细胞摄入细菌病原体的补体分子结合抑制吞噬作用。抗酸杆菌#emph[结核分枝杆菌]（结核病病原体）在其细胞包膜中产生称为分枝菌酸的蜡状物质。当它被肺中吞噬细胞吞噬时，保护性分枝菌酸外衣使细菌能够抵抗吞噬溶酶体内的某些杀伤机制。
 

@@ -55,7 +55,7 @@ ggplot2 库基于 Wilkinson 的图形语法 \[27\]。其核心思想是，每个
 
 现在我们用 ggplot2 创建第一个图形。示例涉及学习分析中一个被广泛研究的主题——在线活动与学业成就之间的关系。我们将用条形图表示各成就组（高成就者与低成就者）中低、中等和高活动水平的学生人数。为熟悉 ggplot2 的语法，我们将逐步重建该图形并解释其中每个元素。图 1 是我们力求达到的最终结果：
 
-#imgfig("1", [用 ggplot2 绘制的第一个图形], "figures/ch06_01.svg", width: 78%)
+#imgfig("1", [用 ggplot2 绘制的第一个图形], "figures/ch06_01.png", width: 78%)
 
 === 3.2.1　安装 ggplot2
 
@@ -91,7 +91,7 @@ ggplot2 库基于 Wilkinson 的图形语法 \[27\]。其核心思想是，每个
 
 #codeimg("code/ch06_07.png")
 
-#imgfig("2", [空图], "figures/ch06_02.svg", width: 78%)
+#imgfig("2", [空图], "figures/ch06_02.png", width: 78%)
 
 由于尚未选择图表类型或要绘制的数据变量，我们还看不到任何内容（图 2）。首先，指定要在 x 轴上绘制 `AchievingGroup` 列（高成就者与低成就者）。把数据集的列赋给图形的不同元素称为构建美学映射。这可以通过调用 ggplot2 的 `aes` 函数完成：指定把 `AchievingGroup` 列映射到 x 轴，然后把该 `aes` 调用通过 `ggplot` 的第二个参数传给图形：
 
@@ -99,15 +99,15 @@ ggplot2 库基于 Wilkinson 的图形语法 \[27\]。其核心思想是，每个
 
 === 3.2.4　添加几何组件
 
-#imgfig("3", [x 轴标签为 AchievingGroup 的空图], "figures/ch06_03.svg", width: 78%)
+#imgfig("3", [x 轴标签为 AchievingGroup 的空图], "figures/ch06_03.png", width: 78%)
 
 现在可以看到 x 轴有两个 `AchievingGroup` 的可能取值：“High achiever”和“Low achiever”（图 3）。我们还需要告诉 ggplot2 用哪种图表绘制各类学生人数。为此需要向图形添加一个几何（geom）组件，指定要使用条形图：在 `ggplot` 调用后添加 `+` 号并调用 `geom_bar()`（表示条形图的几何对象名）。
 
 #codeimg("code/ch06_09.png")
 
-#imgfig("4", [按成就组展示学生的基本条形图], "figures/ch06_04.svg", width: 78%)
+#imgfig("4", [按成就组展示学生的基本条形图], "figures/ch06_04.png", width: 78%)
 
-#imgfig("5", [把 x 轴变量转换为因子后按成就组展示学生的基本条形图], "figures/ch06_05.svg", width: 78%)
+#imgfig("5", [把 x 轴变量转换为因子后按成就组展示学生的基本条形图], "figures/ch06_05.png", width: 78%)
 
 现在图形才真正可以称为图形了。注意我们没有指定 y 轴要绘制什么；未指定时，ggplot2 假定我们要使用行计数（图 4）。
 
@@ -125,7 +125,7 @@ ggplot2 库基于 Wilkinson 的图形语法 \[27\]。其核心思想是，每个
 
 #codeimg("code/ch06_12.png")
 
-#imgfig("6", [按成就组展示学生活动水平并以活动水平着色的基本条形图], "figures/ch06_06.svg", width: 76%)
+#imgfig("6", [按成就组展示学生活动水平并以活动水平着色的基本条形图], "figures/ch06_06.png", width: 76%)
 
 同样，需要修改图例顺序，使其遵循活动水平的逻辑语义顺序（低—中—高）：
 
@@ -135,9 +135,9 @@ ggplot2 库基于 Wilkinson 的图形语法 \[27\]。其核心思想是，每个
 
 #codeimg("code/ch06_14.png")
 
-#imgfig("7", [对图例排序后按成就组展示学生活动水平并以活动水平着色的基本条形图], "figures/ch06_07.svg", width: 76%)
+#imgfig("7", [对图例排序后按成就组展示学生活动水平并以活动水平着色的基本条形图], "figures/ch06_07.png", width: 76%)
 
-#imgfig("8", [对堆叠排序后按成就组展示学生活动水平并以活动水平着色的基本条形图], "figures/ch06_08.svg", width: 76%)
+#imgfig("8", [对堆叠排序后按成就组展示学生活动水平并以活动水平着色的基本条形图], "figures/ch06_08.png", width: 76%)
 
 然而堆叠顺序仍然不对：低活动学生在条形顶部，高活动学生在底部，这可能违反直觉。要改变这一点，需要在 `geom_bar` 内使用 `position = position_stack(reverse = TRUE)` 反转条形的位置（图 8）：
 
@@ -147,25 +147,25 @@ ggplot2 库基于 Wilkinson 的图形语法 \[27\]。其核心思想是，每个
 
 #codeimg("code/ch06_16.png")
 
-#imgfig("9", [使用顺序颜色尺度的按成就组学生活动水平条形图], "figures/ch06_09.svg", width: 76%)
+#imgfig("9", [使用顺序颜色尺度的按成就组学生活动水平条形图], "figures/ch06_09.png", width: 76%)
 
 另一种选择是手动指定自选颜色的尺度。为此使用 `scale_fill_manual` 并提供 `values` 向量作为参数。需要指定与尺度中唯一元素一样多的颜色。本例有三个活动组（低、中、高活动），因此必须提供三种颜色。网上有大量资源可用于查找或创建自己的调色板（如 Coolors、Adobe Color 或 Lospec）。需要提供每种颜色的十六进制代码或 R 认可的官方颜色名称。下面是一个例子（图 10）：
 
 #codeimg("code/ch06_17.png")
 
-#imgfig("10", [使用手动颜色尺度的按成就组学生活动水平条形图], "figures/ch06_10.svg", width: 76%)
+#imgfig("10", [使用手动颜色尺度的按成就组学生活动水平条形图], "figures/ch06_10.png", width: 76%)
 
 最后，一种非常常见的颜色尺度是 Viridis，它被设计为普通色盲观众也能感知。要在图中使用它，只需添加 `scale_fill_viridis_d()`（图 11）。
 
 #codeimg("code/ch06_18.png")
 
-#imgfig("11", [使用 viridis 颜色尺度的按成就组学生活动水平条形图], "figures/ch06_11.svg", width: 76%)
+#imgfig("11", [使用 viridis 颜色尺度的按成就组学生活动水平条形图], "figures/ch06_11.png", width: 76%)
 
 Viridis 正是重现目标图形所需的调色板。不过颜色顺序需要反转，使最浓的颜色表示更高活动水平。我们通过反转调色板方向来做到这一点（图 12）：
 
 #codeimg("code/ch06_19.png")
 
-#imgfig("12", [使用反转 viridis 颜色尺度的按成就组学生活动水平条形图], "figures/ch06_12.svg", width: 76%)
+#imgfig("12", [使用反转 viridis 颜色尺度的按成就组学生活动水平条形图], "figures/ch06_12.png", width: 76%)
 
 === 3.2.6　使用主题
 
@@ -173,7 +173,7 @@ Viridis 正是重现目标图形所需的调色板。不过颜色顺序需要反
 
 #codeimg("code/ch06_20.png")
 
-#imgfig("13", [使用不同主题的条形图：theme_dark（左上）、theme_classic（右上）、theme_void（左下）与 theme_minimal（右下）], "figures/ch06_13.svg", width: 86%)
+#imgfig("13", [使用不同主题的条形图：theme_dark（左上）、theme_classic（右上）、theme_void（左下）与 theme_minimal（右下）], "figures/ch06_13.png", width: 86%)
 
 其中有深色背景和边框的 `theme_dark`、带粗坐标轴且无网格线的 `theme_classic`、完全空白的 `theme_void`，以及极简外观的 `theme_minimal`。ggplot2 文档中还有更多主题，甚至有更多第三方实现。为了重现目标图形，我们选择 `theme_minimal`。为避免此后给所有图形都逐个添加主题，可以用 `theme_set` 为整个项目设置默认主题：
 
@@ -183,7 +183,7 @@ Viridis 正是重现目标图形所需的调色板。不过颜色顺序需要反
 
 #codeimg("code/ch06_22.png")
 
-#imgfig("14", [默认使用 theme_minimal 的条形图], "figures/ch06_14.svg", width: 76%)
+#imgfig("14", [默认使用 theme_minimal 的条形图], "figures/ch06_14.png", width: 76%)
 
 === 3.2.7　更改坐标轴刻度
 
@@ -191,7 +191,7 @@ Viridis 正是重现目标图形所需的调色板。不过颜色顺序需要反
 
 #codeimg("code/ch06_23.png")
 
-#imgfig("15", [不同 y 轴断点数的条形图：15（左）、3（中）、7（右）], "figures/ch06_15.svg", width: 88%)
+#imgfig("15", [不同 y 轴断点数的条形图：15（左）、3（中）、7（右）], "figures/ch06_15.png", width: 88%)
 
 我们选择 7 个断点来得到所需结果。
 
@@ -201,19 +201,19 @@ Viridis 正是重现目标图形所需的调色板。不过颜色顺序需要反
 
 #codeimg("code/ch06_24.png")
 
-#imgfig("16", [带 y 轴标签的条形图], "figures/ch06_16.svg", width: 76%)
+#imgfig("16", [带 y 轴标签的条形图], "figures/ch06_16.png", width: 76%)
 
 对 x 轴用 `xlab`、对图例用 `labs` 做同样的事（图 17）：
 
 #codeimg("code/ch06_25.png")
 
-#imgfig("17", [带全部标签的条形图], "figures/ch06_17.svg", width: 76%)
+#imgfig("17", [带全部标签的条形图], "figures/ch06_17.png", width: 76%)
 
 更重要的是，还缺少图形的总标题。要添加标题，使用 `ggtitle` 并传入预期标题“Activity level by achievement group”。请记住，尽可能在图像外加图注，而不是在图上加标题。图注对视障用户更易访问，因为它与屏幕阅读器兼容；在科学论文中，有图注也比图内标题更常见。在社交媒体上，常常见到图上带标题，因为图像往往脱离语境被分享；不过许多社交媒体平台允许提供替代文本，屏幕阅读器会将其作为图像的替代来朗读，学习分析仪表板也是如此（图 18）。
 
 #codeimg("code/ch06_26.png")
 
-#imgfig("18", [带标题的条形图], "figures/ch06_18.svg", width: 76%)
+#imgfig("18", [带标题的条形图], "figures/ch06_18.png", width: 76%)
 
 === 3.2.9　其他修饰性修改
 
@@ -222,7 +222,7 @@ Viridis 正是重现目标图形所需的调色板。不过颜色顺序需要反
 #codeimg("code/ch06_27.png")
 #codeimg("code/ch06_28.png")
 
-#imgfig("19", [经主题修改后的条形图], "figures/ch06_19.svg", width: 76%)
+#imgfig("19", [经主题修改后的条形图], "figures/ch06_19.png", width: 76%)
 
 === 3.2.10　保存图形
 
@@ -246,19 +246,19 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 #codeimg("code/ch06_31.png")
 
-#imgfig("20", [按成就组展示学生的基本条形图], "figures/ch06_20.svg", width: 66%)
+#imgfig("20", [按成就组展示学生的基本条形图], "figures/ch06_20.png", width: 66%)
 
 请记住，可以用 `fill` 属性为图形添加“第三维”。这称为“堆叠”条形图，有助于突出比例——在本例中即学生活动水平（`ActivityGroup`）的比例（图 21）。
 
 #codeimg("code/ch06_32.png")
 
-#imgfig("21", [按活动水平填充的按成就组学生基本条形图], "figures/ch06_21.svg", width: 76%)
+#imgfig("21", [按活动水平填充的按成就组学生基本条形图], "figures/ch06_21.png", width: 76%)
 
 如果我们更关心实际人数而不是各活动水平学生的比例，可以不使用堆叠条形图，而是让每个“堆”成为各自独立的整根条形。这种图形对于比较类别之间的数值非常有用。通过向 `geom_bar` 组件传入 `position` 参数值 `"dodge"` 来实现（图 22）：
 
 #codeimg("code/ch06_33.png")
 
-#imgfig("22", [使用 position_dodge 而非堆叠的按活动水平填充条形图], "figures/ch06_22.svg", width: 76%)
+#imgfig("22", [使用 position_dodge 而非堆叠的按活动水平填充条形图], "figures/ch06_22.png", width: 76%)
 
 现在可以看到，人数最多的组是低活动低成就者，其次是高活动高成就者。
 
@@ -274,19 +274,19 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 #codeimg("code/ch06_35.png")
 
-#imgfig("23", [学生课程主页浏览次数直方图], "figures/ch06_23.svg", width: 76%)
+#imgfig("23", [学生课程主页浏览次数直方图], "figures/ch06_23.png", width: 76%)
 
 可以在 `geom_histogram` 中为 `bins` 参数提供自己的值，以个性化图形中的箱数（图 24）：
 
 #codeimg("code/ch06_36.png")
 
-#imgfig("24", [50 个箱的学生课程主页浏览次数直方图], "figures/ch06_24.svg", width: 76%)
+#imgfig("24", [50 个箱的学生课程主页浏览次数直方图], "figures/ch06_24.png", width: 76%)
 
 还可以用 `fill` 为条形背景个性化配色方案（图 25）：
 
 #codeimg("code/ch06_37.png")
 
-#imgfig("25", [带颜色、填充和线宽的课程主页浏览次数直方图], "figures/ch06_25.svg", width: 76%)
+#imgfig("25", [带颜色、填充和线宽的课程主页浏览次数直方图], "figures/ch06_25.png", width: 76%)
 
 直方图让我们看到，大多数学生有大约 400–500 个事件，另一个峰值在 900–1000 左右；超过 1000 个事件的学生很少。
 
@@ -304,7 +304,7 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 #codeimg("code/ch06_40.png")
 
-#imgfig("26", [每日事件数折线图], "figures/ch06_26.svg", width: 76%)
+#imgfig("26", [每日事件数折线图], "figures/ch06_26.png", width: 76%)
 
 学生事件的折线图使我们能够识别活动增加的时期。可以看到课程刚开始时活动较低，有一些对应作业截止日期的峰值，最后还有一个期末项目的峰值；课程结束后，活动开始减少。
 
@@ -312,27 +312,27 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 #codeimg("code/ch06_41.png")
 
-#imgfig("27", [带颜色、线宽和自定义标签的每日事件数折线图], "figures/ch06_27.svg", width: 76%)
+#imgfig("27", [带颜色、线宽和自定义标签的每日事件数折线图], "figures/ch06_27.png", width: 76%)
 
 还可以用 `geom_point` 为每个日期添加一个点标记（图 28）：
 
 #codeimg("code/ch06_42.png")
 
-#imgfig("28", [每小时事件数折线图（每小时一个点）], "figures/ch06_28.svg", width: 76%)
+#imgfig("28", [每小时事件数折线图（每小时一个点）], "figures/ch06_28.png", width: 76%)
 
 除了可视化课程所有学生的事件，还可以定位特定学生以追踪其进度并提供个性化支持。为此，需要在把数据交给 ggplot2 之前先筛选数据。可以用 dplyr 的 `filter` 函数筛选，如第 4 章 \[29\] 所学。如果尚未安装 dplyr，先安装：
 
-#codeimg("code/ch06_43.svg")
+#codeimg("code/ch06_43.png")
 
 然后照常导入：
 
-#codeimg("code/ch06_44.svg")
+#codeimg("code/ch06_44.png")
 
 现在可以筛选数据并将其传给 ggplot2（图 29）：
 
-#codeimg("code/ch06_45.svg")
+#codeimg("code/ch06_45.png")
 
-#imgfig("29", [单个学生每日事件数折线图], "figures/ch06_29.svg", width: 76%)
+#imgfig("29", [单个学生每日事件数折线图], "figures/ch06_29.png", width: 76%)
 
 === 3.3.4　抖动图
 
@@ -340,15 +340,15 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 一种选择是用 `geom_point` 把每名学生的事件计数表示为单个点：把 `Event` 列映射到 x 美学，把 `Frequency` 列映射到 y 美学，把 `User` 列映射到 `group` 美学（图 30）：
 
-#codeimg("code/ch06_46.svg")
+#codeimg("code/ch06_46.png")
 
 然而许多点相互重叠。如果改用 `geom_jitter`，就可以利用事件名称之间的水平空隙分散各点，避免重叠：
 
-#codeimg("code/ch06_47.svg")
+#codeimg("code/ch06_47.png")
 
-#imgfig("30", [使用 geom_point 的按成就组事件数抖动图], "figures/ch06_30.svg", width: 76%)
+#imgfig("30", [使用 geom_point 的按成就组事件数抖动图], "figures/ch06_30.png", width: 76%)
 
-#imgfig("31", [使用 geom_jitter 的按成就组事件数抖动图], "figures/ch06_31.svg", width: 76%)
+#imgfig("31", [使用 geom_jitter 的按成就组事件数抖动图], "figures/ch06_31.png", width: 76%)
 
 图形显示高成就学生的事件数总体上高于低成就学生（图 31）。
 
@@ -356,9 +356,9 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 当数据点过多时，可视化汇总统计往往比展示所有点更有用。箱线图在概括数据分布方面非常有用。我们可以用 `geom_boxplot` 为各成就组的事件数创建箱线图：
 
-#codeimg("code/ch06_48.svg")
+#codeimg("code/ch06_48.png")
 
-#imgfig("32", [各成就组活动量的箱线图], "figures/ch06_32.svg", width: 76%)
+#imgfig("32", [各成就组活动量的箱线图], "figures/ch06_32.png", width: 76%)
 
 每个箱子的下铰链表示 25% 分位数，中间粗线是中位数，上铰链是 75% 分位数。上须从铰链延伸到 1.5 倍 IQR（四分位距）内的最大值，下须延伸到铰链 1.5 倍 IQR 内的最小值。须外的点表示分布中的离群值（即超出 1.5 倍 IQR 范围的值）。正如抖动图已经暗示的，高成就组的事件数中位数更高（图 32）。
 
@@ -366,31 +366,31 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 我们也可以用 `geom_violin` 小提琴图可视化各组事件数的分布，不过建议在数据量很大时使用（图 33）：
 
-#codeimg("code/ch06_49.svg")
+#codeimg("code/ch06_49.png")
 
-#imgfig("33", [各成就组总活动量的小提琴图], "figures/ch06_33.svg", width: 76%)
+#imgfig("33", [各成就组总活动量的小提琴图], "figures/ch06_33.png", width: 76%)
 
 === 3.3.7　散点图
 
 到目前为止的例子处理的是单个变量或按类别划分的变量绘图。另一个常见场景是研究两个或多个变量之间的直接关系。散点图用于可视化两个数值变量如何相互关联。例如，可以用它查看 LMS 活动如何与成绩相关（图 34）。
 
-#codeimg("code/ch06_50.svg")
+#codeimg("code/ch06_50.png")
 
-#imgfig("34", [事件数与期末成绩散点图], "figures/ch06_34.svg", width: 76%)
+#imgfig("34", [事件数与期末成绩散点图], "figures/ch06_34.png", width: 76%)
 
 图中每个点代表一名学生：位于图形右侧的学生活动较高，位于左侧的学生活动较低；同时低成绩学生靠近图形底部，高成绩学生靠近顶部。总体上呈现上升趋势，活动更高的学生确实获得更好的成绩。
 
 我们可以通过按另一变量给点着色来添加另一个维度。例如按高成就者与低成就者给点着色（图 35），从而看出两组的划分位置：
 
-#codeimg("code/ch06_51.svg")
+#codeimg("code/ch06_51.png")
 
-#imgfig("35", [按成就组着色的活动量与期末成绩散点图], "figures/ch06_35.svg", width: 76%)
+#imgfig("35", [按成就组着色的活动量与期末成绩散点图], "figures/ch06_35.png", width: 76%)
 
 还可以把 `size` 美学映射到另一个变量，添加又一个维度，例如 `Frequency.Group_work`（表示与小组工作相关的事件数）（图 36）：
 
-#codeimg("code/ch06_52.svg")
+#codeimg("code/ch06_52.png")
 
-#imgfig("36", [按成就组着色、按小组工作频率确定点大小的活动量与期末成绩散点图], "figures/ch06_36.svg", width: 76%)
+#imgfig("36", [按成就组着色、按小组工作频率确定点大小的活动量与期末成绩散点图], "figures/ch06_36.png", width: 76%)
 
 == 3.4　高级特性
 
@@ -398,47 +398,47 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 有时把所有信息放在单个图形中会让人应接不暇且难以解释。例如，下面这个折线图展示课程各在线组件的每日事件数（图 37）：
 
-#codeimg("code/ch06_53.svg")
+#codeimg("code/ch06_53.png")
 
-#imgfig("37", [多序列折线图], "figures/ch06_37.svg", width: 78%)
+#imgfig("37", [多序列折线图], "figures/ch06_37.png", width: 78%)
 
 如果只有少数几条（2–5 条）线，图形可能看起来不错；但随着类别数量增加，图形会变得难以理解。与其把所有线放在一起，不如让每个组件各有自己的图形，这样更容易理解。为此，不把 `Action` 列映射到 `color` 美学，而是用 `facet_wrap` 添加一个新组件，并把列名作为字符串（`"Action"`）传入。可以把 `geom_line` 改为 `geom_area` 来增强可视化（图 38）。
 
-#codeimg("code/ch06_54.svg")
+#codeimg("code/ch06_54.png")
 
-#imgfig("38", [多个图形的网格], "figures/ch06_38.svg", width: 80%)
+#imgfig("38", [多个图形的网格], "figures/ch06_38.png", width: 80%)
 
 === 3.4.2　组合多个图形
 
 上一个例子展示了如何把一个图形拆分为多个图形；那么如果想组合多个相互独立的图形呢？为此可以使用 patchwork 库。如果尚未安装，先安装：
 
-#codeimg("code/ch06_55.svg")
+#codeimg("code/ch06_55.png")
 
 导入 patchwork 库：
 
-#codeimg("code/ch06_56.svg")
+#codeimg("code/ch06_56.png")
 
 我们需要创建要组合的图形，并把每个图形赋给不同变量。可以使用本章前面的例子，把它们赋给名为 `p1`、`p2`、`p3` 的变量。
 
-#codeimg("code/ch06_57.svg")
+#codeimg("code/ch06_57.png")
 
 现在，如果把三个变量用 `+` 号分隔相加，图形会水平并排（图 39）：
 
-#codeimg("code/ch06_58.svg")
+#codeimg("code/ch06_58.png")
 
-#imgfig("39", [水平堆叠的多个图形], "figures/ch06_39.svg", width: 90%)
+#imgfig("39", [水平堆叠的多个图形], "figures/ch06_39.png", width: 90%)
 
 如果改用 `/` 字符，则图形垂直排列（图 40）：
 
-#codeimg("code/ch06_59.svg")
+#codeimg("code/ch06_59.png")
 
-#imgfig("40", [垂直堆叠的多个图形], "figures/ch06_40.svg", width: 80%)
+#imgfig("40", [垂直堆叠的多个图形], "figures/ch06_40.png", width: 80%)
 
 还可以组合两种符号，甚至留出空白，如下所示（图 41）：
 
-#codeimg("code/ch06_60.svg")
+#codeimg("code/ch06_60.png")
 
-#imgfig("41", [网格中的多个图形], "figures/ch06_41.svg", width: 88%)
+#imgfig("41", [网格中的多个图形], "figures/ch06_41.png", width: 88%)
 
 把图形并排放置对于比较数据集并讨论差异非常有用。一些发表场合限制文章的图数或页数，因此组合多个图形有助于克服这一限制。
 
@@ -446,29 +446,29 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 本章前面已经看到适合学习分析中多种场景的多类可视化。不过，我们也不能忘记报告结果或指标的另一种主要方式——表格。在 RStudio 中显示 data frame 时，默认以表格呈现；但我们需要能够提取该表格并显示在仪表板、报告或科学文章中以供使用。gt 库可以帮助我们完成这项工作。首先，如果尚未安装则安装它：
 
-#codeimg("code/ch06_61.svg")
+#codeimg("code/ch06_61.png")
 
 然后照常导入：
 
-#codeimg("code/ch06_62.svg")
+#codeimg("code/ch06_62.png")
 
 我们来创建一个表格，例如显示学生 LMS 事件的描述统计。使用 events 数据集，首先用 dplyr 的 `group_by` 和 `count` 计算每名学生（`user`）每种事件类型（`Event.name`）的事件数：
 
-#codeimg("code/ch06_63.svg")
-#codeimg("code/ch06_64.svg")
-#codeimg("code/ch06_65.svg")
+#codeimg("code/ch06_63.png")
+#codeimg("code/ch06_64.png")
+#codeimg("code/ch06_65.png")
 
 现在有了所需形状的 data frame，只需在操作管道中加入 `gt`，即可用 gt 创建格式化表格（表 1）：
 
-#codeimg("code/ch06_66.svg")
+#codeimg("code/ch06_66.png")
 
-#imgtab("1", [用 gt 创建的表格], "figures/ch06_01.svg", width: 88%)
+#imgtab("1", [用 gt 创建的表格], "figures/ch06_01.png", width: 88%)
 
 我们可以通过强制数值列保留两位小数、把第一列左对齐来添加一些调整；还可以使用 gtExtras 库为表格应用主题（表 2）。
 
-#codeimg("code/ch06_67.svg")
+#codeimg("code/ch06_67.png")
 
-#imgtab("2", [使用 gt 格式化后的表格], "figures/ch06_02.svg", width: 88%)
+#imgtab("2", [使用 gt 格式化后的表格], "figures/ch06_02.png", width: 88%)
 
 = 5　讨论
 
@@ -476,13 +476,13 @@ ggplot2 库提供多种图形类型（或几何对象），可以选择用来以
 
 正如本章通篇所见，处理分类变量或数值变量、绘制单个或两个（或多个）变量时，我们常常使用不同的图形。此外，有时需要非常详细的信息，表格可能比图形更有信息量。作为对可能可视化的总结，表 3 按变量数量与数据类型汇集了本章所见最常用的可视化类型，并指出用于创建每种可视化的 ggplot2 几何对象。
 
-#imgtab("3", [各数据类型与变量数量对应的可视化类型汇总], "figures/ch06_03.svg", width: 98%)
+#imgtab("3", [各数据类型与变量数量对应的可视化类型汇总], "figures/ch06_03.png", width: 98%)
 
 选择使用哪种可视化的另一种方式是思考我们想讲述什么样的故事，或想突出数据的哪个方面。图 42 展示了一个流程图，可帮助为数据选择最合适的可视化。网上还有许多为此目的制作的其他决策图。例如“From Data to Viz”#footnote[From Data to Viz：#link("https://www.data-to-viz.com/")[https://www.data-to-viz.com/]。]会引导你为数据选择最合适的图形，还链接到构建图形的代码并列出应避免的常见陷阱。
 
 在本书余下部分，我们还会看到特定学习方法所固有的其他数据可视化形式。例如在第 15 章 \[31\] 中，我们将学习如何以社会网络的形式表示学生的讨论；在第 10 章 \[32\] 中，我们将用序列分析表示学生的活动序列。本章所学的基础对于理解学习分析中更复杂的可视化至关重要，当然也可以迁移到其他领域。我们鼓励读者参考下一节推荐的资源来扩展数据可视化知识。特别是希望把自己的可视化提升到更高水平的读者，应考虑使用 shiny#footnote[Shiny：#link("https://mastering-shiny.org/")[https://mastering-shiny.org/]。]——一个 R 的 Web 框架，可用于为数据分析（如仪表板）创建完全交互式的 Web 应用。
 
-#imgfig("42", [用于确定最适合数据的可视化的流程图], "figures/ch06_42.svg", width: 90%)
+#imgfig("42", [用于确定最适合数据的可视化的流程图], "figures/ch06_42.png", width: 90%)
 
 = 6　补充材料
 

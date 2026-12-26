@@ -533,7 +533,7 @@ S. 先生总是说偏转条上强度最大处的位置与……狭窄未偏转�
   align(center)[
     #text(size: 9pt, weight: "bold")[铂箔系统]\
     #v(-0.15em)
-    #image("../figures/ch08_f14.svg", width: 62%)
+    #image("../figures/ch08_f14.png", width: 62%)
   ]
 })
 

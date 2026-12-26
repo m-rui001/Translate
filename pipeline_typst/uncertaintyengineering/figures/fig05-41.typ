@@ -79,21 +79,18 @@
   draw.line(P(130, 210), P(520, 210), stroke: (paint: black, thickness: 0.4pt, dash: (8pt, 4pt, 1pt, 4pt)))
 
   // ---------- 载荷与位移矢量 ----------
-  // F_op 向下
-  draw.line(P(312, 32), P(312, 58), stroke: st(1pt, black))
-  draw.line(P(312, 40), P(310, 32), stroke: st(3pt, black))
-  arr((312, 100), (312, 166), t: 1pt)
-  draw.line(P(312, 160), P(310, 152), stroke: st(3pt, black))
-  // e 向上（轴中心相对轴承中心偏移）
-  draw.content(P(312, 44), text(size: 9.5pt)[$F_"op"$], anchor: "south", padding: 0pt)
-  draw.content(P(322, 186), text(size: 10pt)[$e$], anchor: "west", padding: 0pt)
-  // 向下箭头
-  arr((312, 150), (312, 190), t: 1pt)
+  // F_op 向下（标签置于箭头上方，不与箭身/油口引线相压）
+  arr((312, 34), (312, 62), t: 1pt)
+  txt(312, 26, [$F_"op"$], size: 9.5pt)
+  // 轴心向下箭头（自轴瓦穿过至轴心）
+  arr((312, 100), (312, 180), t: 1pt)
+  // e（轴中心相对轴承中心偏移）
+  draw.content(P(322, 164), text(size: 10pt)[$e$], anchor: "west", padding: 0pt)
 
   // ---------- 油压/流量 ----------
-  // 入口 p_in, Q_in
-  draw.line(P(318, 62), P(328, 74), stroke: st(0.8pt, black))
-  draw.content(P(374, 52), text(size: 9.5pt)[$p_"in" , Q_"in"$], anchor: "west", padding: 0pt)
+  // 入口 p_in, Q_in：引线自油孔右缘斜向右上，避开 F_op 箭头
+  draw.line(P(300, 80), P(336, 62), stroke: st(0.8pt, black))
+  draw.content(P(340, 56), text(size: 9.5pt)[$p_"in" , Q_"in"$], anchor: "west", padding: 0pt)
   // 出口左右
   arr((150, 150), (108, 150), t: 1.2pt)
   draw.content(P(88, 138), text(size: 9.5pt)[$Q_"out" / 2$], anchor: "center", padding: 0pt)
@@ -113,9 +110,8 @@
     P(430, 124), P(410, 118), P(392, 130), P(376, 152), P(360, 180),
     stroke: (paint: black, thickness: 0.6pt, dash: (5pt, 3pt)),
   )
-  // 底部力流箭头（指向轴心）
-  arr((352, 182), (322, 156), t: 0.8pt)
-  arr((372, 182), (316, 162), t: 0.8pt)
+  // 底部力流箭头（合并为单支，指向轴心）
+  arr((350, 178), (322, 158), t: 0.8pt)
 
   // ---------- 引线与标签 ----------
   // 轴瓦
@@ -130,9 +126,9 @@
   // 轴
   txt(24, 198, [轴], size: 10.5pt, anchor: "west", style: "italic")
   ln((72, 200), (140, 196), t: 0.7pt)
-  // 力流标注
+  // 力流标注（引线避开滚动轴承与右侧轴瓦）
   txt(182, 280, [力流 $F_"pb"$], size: 10.5pt, style: "italic")
-  ln((250, 262), (282, 158), t: 0.7pt)
+  ln((238, 262), (296, 160), t: 0.7pt)
   txt(354, 280, [力流 $F_"rb"$], size: 10.5pt, style: "italic")
-  ln((430, 262), (392, 132), t: 0.7pt)
+  ln((368, 262), (372, 188), t: 0.7pt)
 })

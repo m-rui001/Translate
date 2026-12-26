@@ -3,7 +3,7 @@
 
 1914 年 10 月 18 日，复活节岛玛纳探险队（Mana Expedition to Easter Island）的两位共同领队——凯瑟琳·劳特利奇（Katherine Routledge，1866–1935）与其丈夫威廉·斯科尔斯比·劳特利奇（William Scoresby Routledge，1859–1939）——正扎营于阿胡汤加里基（Ahu Tongariki）附近，并在拉帕努伊（Rapa Nui）#footnote[该岛的现代名称写作 Rapa Nui（拉帕努伊）；其居民与语言的名称则为 Rapanui。]的拉诺拉拉库（Rano Raraku）采石场发掘独石雕像（摩艾，moai）（图 18.1）。同一天，在遥远的美国布鲁克林展望公园（Prospect Park, Brooklyn），一个名叫罗达·布本迪（Rhoda Bubendey）的女婴出生了。罗达长大后成为著名的文化人类学家，并于 1942 年与阿尔弗雷德·梅特罗（Alfred Métraux）结婚。两年前，梅特罗出版了《复活节岛民族志》（Ethnography of Easter Island），这是一部至今仍不可或缺的奠基之作。作为 1934–35 年法比考察队（Franco–Belgian Expedition to Easter Island）的成员，阿尔弗雷德·梅特罗直接追随了凯瑟琳·劳特利奇的足迹（图 18.2）；劳特利奇在岛上居留 17 个月后，已于 1915 年 8 月 18 日离开拉帕努伊。梅特罗与先前的劳特利奇一样，仰仗一位名叫胡安·特帕诺·阿·拉诺（Juan Tepano a Rano，通称胡安·特帕诺，Juan Tepano）的非凡拉帕努伊人担任田野向导，并靠他引荐当年凯瑟琳采访过的那批长老——只是在隔开的二十年里，那些可敬的人物中已有许多辞世。本文透过凯瑟琳·劳特利奇与胡安·特帕诺的“智慧之眼”，一窥拉帕努伊考古调查的早期发展；这两位来自天差地别之文化背景的非凡人物，凭借共同的人类品质与相近的感知，缔造了一份具有重大价值的学术遗产。
 
-#figimg("18.1", [拉帕努伊地图，标示关键地点或遗址。], "figures/fig18_1.svg", source: [来源：制图：爱丽丝·霍姆（Alice Hom），复活节岛雕像项目（Easter Island Statue Project）。], width: 100%)
+#figimg("18.1", [拉帕努伊地图，标示关键地点或遗址。], "figures/fig18_1.png", source: [来源：制图：爱丽丝·霍姆（Alice Hom），复活节岛雕像项目（Easter Island Statue Project）。], width: 100%)
 #figimg("18.2", [凯瑟琳·皮斯·劳特利奇（Katherine Pease Routledge，1866–1935），约 1919 年。], "figures/fig18_2.jpg", source: [来源：已故彼得·巴克尔（Peter Bucknall）摄。], width: 85%)
 
 #sec[回望]

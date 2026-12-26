@@ -52,9 +52,9 @@
   draw.rect(P(0, 0), P(1000, 485), fill: white, stroke: none)
 
   // 分隔虚线
-  draw.line(P(680, 4), P(680, 460), stroke: c-dash)
-  draw.content(P(8, 476), text(size: 11pt)[模型/软件], anchor: "west")
-  draw.content(P(690, 476), text(size: 11pt)[模型/硬件], anchor: "west")
+  draw.line(P(680, 4), P(680, 430), stroke: c-dash)
+  draw.content(P(8, 456), text(size: 11pt)[模型/软件], anchor: "west")
+  draw.content(P(690, 456), text(size: 11pt)[模型/硬件], anchor: "west")
 
   // ===================== 左：软件模型 =====================
   // 路面输入
@@ -75,7 +75,7 @@
   // z̈r
   draw.line(P(121, 196), P(246, 196), stroke: 1.0pt + c-ink)
   head(246, 196, "r")
-  draw.content(P(136, 186), text(size: 10pt)[$dot(dot(z))_r$], anchor: "west")
+  draw.content(P(136, 186), text(size: 8pt)[$dot(dot(z))_r$], anchor: "west")
   // żr
   draw.line(P(121, 216), P(246, 216), stroke: 1.0pt + c-ink)
   head(246, 216, "r")
@@ -83,7 +83,7 @@
   // zr
   draw.line(P(121, 236), P(246, 236), stroke: 1.0pt + c-ink)
   head(246, 236, "r")
-  draw.content(P(136, 227), text(size: 8pt)[$z_r$], anchor: "west")
+  draw.content(P(136, 226), text(size: 8pt)[$z_r$], anchor: "west")
 
   // 控制器的前三个输入（来自路面输入）
   path-r(((121, 236), (161, 236), (161, 39), (521, 39))) // z_r
@@ -95,7 +95,7 @@
   path-r(((389, 236), (460, 236), (460, 157), (521, 157))) // z
   // 控制器输入标签
   for (lab, yy) in (($z_r$, 39), ($dot(z)_r$, 64), ($dot(dot(z))_r$, 89), ($dot(dot(z))_b$, 113), ($dot(z)$, 136), ($z$, 157)) {
-    draw.content(P(506, yy), text(size: 9pt)[#lab], anchor: "east")
+    draw.content(P(508, yy), text(size: 7.5pt)[#lab], anchor: "east")
   }
 
   // 控制器（带预览）
@@ -104,9 +104,9 @@
   draw.content(P(583, 116), text(size: 10pt)[带], anchor: "center")
   draw.content(P(583, 146), text(size: 10pt)[预览], anchor: "center")
 
-  // QZC 控制器
-  box(114, 286, 179, 321, text(style: "italic", size: 10pt)[QZC])
-  box(114, 332, 179, 368, text(style: "italic", size: 10pt)[QZC])
+  // ZQC 控制器
+  box(114, 286, 179, 321, text(style: "italic", size: 10pt)[ZQC])
+  box(114, 332, 179, 368, text(style: "italic", size: 10pt)[ZQC])
   // 输出箭头与标签
   arr-r(179, 246, 304)
   draw.content(P(210, 290), text(size: 9pt)[$F^*$], anchor: "center")
@@ -137,7 +137,7 @@
   // 虚线框出的 G_act 环节
   draw.line(P(700, 116), P(712, 116), stroke: 1.0pt + c-ink)
   draw.content(P(748, 88), text(size: 10pt)[$Delta F_"act"$], anchor: "center")
-  draw.content(P(748, 116), text(size: 10.5pt)[$G_"act"$], anchor: "center")
+  draw.content(P(748, 142), text(size: 10.5pt)[$G_"act"$], anchor: "center")
   draw.line(P(786, 116), P(942, 116), stroke: 1.0pt + c-ink)
   draw.line(P(942, 116), P(942, 241), stroke: 1.0pt + c-ink)
   head(942, 249, "d")
@@ -164,10 +164,10 @@
   head(942, 340, "d")
   box(767, 340, 822, 387, $G_("sen,z")$, fs: 10pt)
   box(915, 340, 965, 387, $G_("sen,F")$, fs: 10pt)
-  // z_measured：G_sen,z 底部 → 左下方 → QZC1
-  draw.line(P(795, 387), P(795, 400), P(57, 400), P(57, 304), P(114, 304), stroke: 1.0pt + c-ink)
-  draw.content(P(694, 416), text(size: 10pt)[$z_"measured"$], anchor: "west")
-  // F_measured：G_sen,F 底部 → 左下方 → QZC2
-  draw.line(P(940, 387), P(940, 429), P(79, 429), P(79, 350), P(114, 350), stroke: 1.0pt + c-ink)
-  draw.content(P(694, 444), text(size: 10pt)[$F_"measured"$], anchor: "west")
+  // z_measured：G_sen,z 底部 → 左下方 → ZQC1
+  draw.line(P(795, 387), P(795, 413), P(57, 413), P(57, 304), P(114, 304), stroke: 1.0pt + c-ink)
+  draw.content(P(698, 398), text(size: 10pt)[$z_"measured"$], anchor: "west")
+  // F_measured：G_sen,F 底部 → 左下方 → ZQC2
+  draw.line(P(940, 387), P(940, 438), P(79, 438), P(79, 350), P(114, 350), stroke: 1.0pt + c-ink)
+  draw.content(P(812, 424), text(size: 10pt)[$F_"measured"$], anchor: "west")
 })

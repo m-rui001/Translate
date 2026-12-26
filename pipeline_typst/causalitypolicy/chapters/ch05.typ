@@ -66,7 +66,7 @@ truth %>%
 
 俄勒冈是唯一一个多数受访者支持这一政策提案的州。请注意，图 5.1 很可能高估了支持此类政策的总人口百分比，因为自我认同的民主党人在 CES 样本中过度代表。但尽管如此，这些总体层面参数将成为评估 MRP 估计表现的有用目标。
 
-#fig("5.1", [各州支持减少警察预算的 CES 受访者百分比。这些是我们的目标估计量。], image("../figures/fig_5_1.svg", width: 78%), width: 84%)
+#fig("5.1", [各州支持减少警察预算的 CES 受访者百分比。这些是我们的目标估计量。], image("../figures/fig_5_1.png", width: 78%), width: 84%)
 
 #subsec[5.3.1　抽取样本]
 
@@ -102,7 +102,7 @@ sample_summary
 
 在只有 1,000 名受访者的样本中，有几个州的受访者非常少（或没有）。例如注意，这一样本只包含四名阿肯色州受访者，其中零人支持减少警察预算。简单地分解并取样本均值不太可能产生好的估计，正如把这些样本均值与真值相比较所看到的那样（图 5.2）。
 
-#fig("5.2", [来自分解样本数据的估计。], image("../figures/fig_5_2.svg", width: 78%), width: 84%)
+#fig("5.2", [来自分解样本数据的估计。], image("../figures/fig_5_2.png", width: 78%), width: 84%)
 
 ```r
 # 一个把州级估计与真值对照绘图的函数
@@ -187,7 +187,7 @@ compare_to_truth(poststratified_estimates, truth)
 
 这些估计虽然与真值的相关仍不完美，但比之前来自分解的估计好得多。特别要注意，阿肯色州的估计从 0% 上升到大约 39%，反映了利用比样本中四名阿肯色人所能提供的信息更多的信息所带来的显著改进。
 
-#fig("5.3", [来自完全合并模型的欠拟合 MRP 估计。], image("../figures/fig_5_3.svg", width: 78%), width: 84%)
+#fig("5.3", [来自完全合并模型的欠拟合 MRP 估计。], image("../figures/fig_5_3.png", width: 78%), width: 84%)
 
 但我们仍然可以做得更好。在以下各节中，我将展示对第一阶段模型的逐次改进如何产生更可靠的事后分层估计。
 
@@ -195,7 +195,7 @@ compare_to_truth(poststratified_estimates, truth)
 
 社会科学家构建模型时的一种常见本能是采取“厨房水槽”路径，纳入尽可能多的解释变量（Achen, 2005）。当目标是样本外预测准确性时，这适得其反。为作说明，让我们估计一个为每个州设置单独截距项的模型——一个“固定效应”模型。因为我们的样本包含若干观测非常少的州，这些州特定截距将对抽样变异性过度拟合（图 5.4）。
 
-#fig("5.4", [来自固定效应模型的过度拟合 MRP 估计。], image("../figures/fig_5_4.svg", width: 78%), width: 84%)
+#fig("5.4", [来自固定效应模型的过度拟合 MRP 估计。], image("../figures/fig_5_4.png", width: 78%), width: 84%)
 
 ```r
 # 拟合模型
@@ -226,7 +226,7 @@ compare_to_truth(poststratified_estimates, truth)
 
 更好的路径是估计一个多层次模型（也称为“变截距”或“随机效应”模型），纳入组层面协变量。在下面的模型中，我按美国人口普查分区估计变截距，并纳入该州 2020 年民主党得票率作为协变量。结果相比图 5.3 有明显改进（特别是俄勒冈、华盛顿与加利福尼亚等西海岸州）（图 5.5）。
 
-#fig("5.5", [来自部分合并模型的 MRP 估计。], image("../figures/fig_5_5.svg", width: 78%), width: 84%)
+#fig("5.5", [来自部分合并模型的 MRP 估计。], image("../figures/fig_5_5.png", width: 78%), width: 84%)
 
 ```r
 library(lme4)
@@ -281,7 +281,7 @@ poststratified_estimates <- psframe %>%
 compare_to_truth(poststratified_estimates, truth)
 ```
 
-#fig("5.6", [调查样本为 5,000 人时的事后分层估计。], image("../figures/fig_5_6.svg", width: 78%), width: 84%)
+#fig("5.6", [调查样本为 5,000 人时的事后分层估计。], image("../figures/fig_5_6.png", width: 78%), width: 84%)
 
 现在 MRP 真正大放异彩了。有了更多观测，第一阶段模型能更好地预测样本外受访者的意见，从而大幅改善事后分层估计。
 
@@ -291,7 +291,7 @@ compare_to_truth(poststratified_estimates, truth)
 
 在下面的代码中，我将展示模型集成——使用同一组预测变量但用不同方法把它们组合成预测——如何能产生优于单个多层次回归模型的表现。具体而言，我将拟合一个“堆叠回归”（Breiman, 1996），它基于多个模型的加权平均作出预测，权重由交叉验证预测表现分配（van der Laan et al., 2007）。关于集成模型的文献很广泛，但作为好的切入点，我推荐 Breiman（1996）、Breiman（2001）与 Montgomery 等人（2012）（图 5.7）。
 
-#fig("5.7", [来自集成第一阶段模型的估计。], image("../figures/fig_5_7.svg", width: 78%), width: 84%)
+#fig("5.7", [来自集成第一阶段模型的估计。], image("../figures/fig_5_7.png", width: 78%), width: 84%)
 
 ```r
 # 构造事后分层框
@@ -404,7 +404,7 @@ synthetic_psframe <- psframe %>%
 
 然后，使用合成事后分层框照常进行事后分层（图 5.8）。
 
-#fig("5.8", [来自合成事后分层的估计，包含额外协变量。], image("../figures/fig_5_8.svg", width: 78%), width: 84%)
+#fig("5.8", [来自合成事后分层的估计，包含额外协变量。], image("../figures/fig_5_8.png", width: 78%), width: 84%)
 
 ```r
 # 作出预测
@@ -424,7 +424,7 @@ compare_to_truth(poststratified_estimates, truth)
 
 作为最后一个演示，假设我们可以访问这些协变量的完整联合分布，并且我们的第一阶段模型是一个 Super Learner 集成。这一组合产生了迄今表现最佳的估计（图 5.9）。
 
-#fig("5.9", [使用大调查样本、集成第一阶段模型与完整预测变量集的表现最佳估计。], image("../figures/fig_5_9.svg", width: 78%), width: 84%)
+#fig("5.9", [使用大调查样本、集成第一阶段模型与完整预测变量集的表现最佳估计。], image("../figures/fig_5_9.png", width: 78%), width: 84%)
 
 ```r
 # 构造事后分层框

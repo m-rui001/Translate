@@ -32,10 +32,12 @@
   draw.line(P(78, 288), P(78, 8), stroke: st(1pt, black))
   for a in (0, -20, -40) {
     draw.line(P(78, Yt(a)), P(70, Yt(a)), stroke: st(0.8pt, black))
-    txt(48, Yt(a), str(a), size: 11pt)
+    // 负号用 ASCII 连字符，避免 str() 的 U+2212 在 Times 字体中缺字形
+    txt(68, Yt(a), if a < 0 { "-" + str(-a) } else { str(a) }, size: 10.5pt, anchor: "east")
   }
-  draw.content(P(24, 150), text(size: 12pt, style: "italic", rotate(-90deg, reflow: true)[acceleration in m/s#super[2]]), anchor: "center", padding: 0pt)
-  draw.content(P(24, 172), text(size: 12pt, style: "italic", rotate(-90deg, reflow: true)[$x$ 方向]), anchor: "center", padding: 0pt)
+  // 纵轴两行标题并排（旋转 −90°，沿轴向自下而上阅读；两行各占约 20 px）
+  draw.content(P(6, 150), text(size: 8.5pt, style: "italic", rotate(-90deg, reflow: true)[acceleration in m/s#super[2]]), anchor: "center", padding: 0pt)
+  draw.content(P(23, 150), text(size: 8.5pt, style: "italic", rotate(-90deg, reflow: true)[$x$ 方向]), anchor: "center", padding: 0pt)
   // 上曲线
   let pts = ()
   for i in range(0, 1400) {
@@ -65,10 +67,10 @@
   draw.line(P(78, 548), P(78, 310), stroke: st(1pt, black))
   for a in (0, 20, 40, 60) {
     draw.line(P(78, Yb(a)), P(70, Yb(a)), stroke: st(0.8pt, black))
-    txt(48, Yb(a), str(a), size: 11pt)
+    txt(68, Yb(a), str(a), size: 10.5pt, anchor: "east")
   }
-  draw.content(P(24, 412), text(size: 12pt, style: "italic", rotate(-90deg, reflow: true)[acceleration in m/s#super[2]]), anchor: "center", padding: 0pt)
-  draw.content(P(24, 434), text(size: 12pt, style: "italic", rotate(-90deg, reflow: true)[$y$ 方向]), anchor: "center", padding: 0pt)
+  draw.content(P(6, 412), text(size: 8.5pt, style: "italic", rotate(-90deg, reflow: true)[acceleration in m/s#super[2]]), anchor: "center", padding: 0pt)
+  draw.content(P(23, 412), text(size: 8.5pt, style: "italic", rotate(-90deg, reflow: true)[$y$ 方向]), anchor: "center", padding: 0pt)
   // 下曲线
   let pts2 = ()
   for i in range(0, 1400) {
@@ -101,23 +103,22 @@
   txt(440, 603, [时间 $t$（s）], size: 12pt, style: "italic")
 
   // ============ 标注 ============
-  // 上：reversal point
-  txt(300, 30, [换向点], size: 12pt, style: "italic")
-  draw.line(P(420, 42), P(472, 54), stroke: st(0.8pt, black))
-  // 上：phase shift of 90°
-  txt(300, 78, [phase shift of 90°], size: 12pt, style: "italic")
-  draw.line(P(218, 90), P(188, 152), stroke: st(0.8pt, black))
-  draw.line(P(218, 90), P(218, 130), stroke: (paint: black, thickness: 0.6pt, dash: (4pt, 3pt)))
-  draw.line(P(218, 288), P(218, 560), stroke: (paint: black, thickness: 0.6pt, dash: (4pt, 3pt)))
-  // 上：centripetal component
-  txt(634, 120, [向心], size: 12pt, style: "italic")
-  txt(634, 146, [分量], size: 12pt, style: "italic")
-  draw.line(P(540, 112), P(460, 200), stroke: st(0.8pt, black))
-  // 下：reversal point
+  // 上：换向点（引线指向 t≈2.44 s 的波峰）
+  txt(300, 34, [换向点], size: 12pt, style: "italic")
+  draw.line(P(330, 44), P(448, 82), stroke: st(0.8pt, black))
+  // 上/下：相位偏移 90°（竖直虚线位于 t≈0.63 s，贯通两幅子图）
+  txt(300, 78, [90° 相位偏移], size: 12pt, style: "italic")
+  draw.line(P(242, 88), P(184, 132), stroke: st(0.8pt, black))
+  draw.line(P(175.3, 88), P(175.3, 564), stroke: (paint: black, thickness: 0.6pt, dash: (4pt, 3pt)))
+  // 上：向心分量（引线指向峰值后的陡降段）
+  txt(596, 120, [向心], size: 12pt, style: "italic")
+  txt(596, 146, [分量], size: 12pt, style: "italic")
+  draw.line(P(566, 112), P(457, 214), stroke: st(0.8pt, black))
+  // 下：换向点（引线指向 t≈2.44 s 的波谷）
   txt(330, 496, [换向点], size: 12pt, style: "italic")
-  draw.line(P(418, 490), P(470, 500), stroke: st(0.8pt, black))
-  // 下：centripetal component
-  txt(640, 458, [向心], size: 12pt, style: "italic")
-  txt(640, 484, [分量], size: 12pt, style: "italic")
-  draw.line(P(590, 452), P(470, 402), stroke: st(0.8pt, black))
+  draw.line(P(358, 500), P(451, 526), stroke: st(0.8pt, black))
+  // 下：向心分量（引线指向波谷后的陡升段）
+  txt(604, 458, [向心], size: 12pt, style: "italic")
+  txt(604, 484, [分量], size: 12pt, style: "italic")
+  draw.line(P(578, 452), P(466, 390), stroke: st(0.8pt, black))
 })

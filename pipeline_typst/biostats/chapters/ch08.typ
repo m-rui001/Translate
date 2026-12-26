@@ -5,7 +5,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/xkcd-1725-linear_regression_2x.svg", width: 45%))
+  #align(center, image("../figures/ch08/xkcd-1725-linear_regression_2x.png", width: 45%))
 ]
 
 
@@ -159,7 +159,7 @@ FBgn0020372       27
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-normalization-1.svg", width: 40%))
+  #align(center, image("../figures/ch08/fig-countdata-normalization-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.1　大小因子估计。图中的点对应于假设的基因，它们在两个样本中的计数由其 $x$ 坐标和 $y$ 坐标给出。两条线表示正文中解释的两种不同的大小因子估计方法。]]
 ]
@@ -191,7 +191,7 @@ ggplot(tibble(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-sfvssum-1.svg", width: 72%))
+  #align(center, image("../figures/ch08/fig-countdata-sfvssum-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.2　pasilla 数据的大小因子与列和的比较。]]
 ]
@@ -233,7 +233,7 @@ ggplot(tibble(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-varmean-1.svg", width: 72%))
+  #align(center, image("../figures/ch08/fig-countdata-varmean-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.3　（经大小因子校正的）#raw("counts"); 数据的方差与均值。坐标轴为对数刻度。图中还画出了过原点、斜率分别为 1（绿色）和 2（红色）的直线。]]
 ]
@@ -424,7 +424,7 @@ ggplot(as(res, "data.frame"), aes(x = pvalue)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-hist1-1.svg", width: 62%))
+  #align(center, image("../figures/ch08/fig-countdata-hist1-1.png", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.4　差异表达分析的 p 值直方图。]]
 ]
@@ -446,7 +446,7 @@ plotMA(pasilla, ylim = c( -2, 2))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-MA-1.svg", width: 62%))
+  #align(center, image("../figures/ch08/fig-countdata-MA-1.png", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.5　#link("https://en.wikipedia.org/wiki/MA_plot")[MA 图];：倍数变化对尺寸因子标准化计数均值作图。两个坐标轴均采用对数标度。默认情况下，校正后 p 值小于 0.1 的点标为红色。落在 $y$ 轴范围之外的点以三角形绘制。]]
 ]
@@ -463,7 +463,7 @@ plotPCA(pas_rlog, intgroup=c("condition", "type")) + coord_fixed()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-PCA-1.svg", width: 52%))
+  #align(center, image("../figures/ch08/fig-countdata-PCA-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.6　PCA 图。7 个样本显示在由其前两个主成分张成的二维平面上。]]
 ]
@@ -496,7 +496,7 @@ pheatmap( assay(pas_rlog)[select, ],
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-figHeatmap-1-1.svg", height: 10cm))
+  #align(center, image("../figures/ch08/fig-figHeatmap-1-1.png", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.7　表达量最高的 30 个基因经正则化对数变换后数据的热图。]]
 ]
@@ -743,7 +743,7 @@ ggplot(reshape2::melt(df, id.vars = "x"),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-mestimator-1.svg", width: 72%))
+  #align(center, image("../figures/ch08/fig-countdata-mestimator-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.8　取某个 $s = 2$ 值时 $rho_s ( epsilon )$ 的图形。]]
 ]
@@ -915,7 +915,7 @@ ggplot(tibble(pOne = res$pvalue,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-scpres1res2-1.svg", width: 52%))
+  #align(center, image("../figures/ch08/fig-countdata-scpres1res2-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.9　单因素（condition）模型与双因素（type + condition）模型的 p 值比较。坐标轴对应于 $( - log_10 p )^(1 / 6)$，这是一个人为选取的单调递减变换，用于压缩 p 值的动态范围以便可视化。可以看到，联合分布有位于对角线上方的趋势，这表明双因素分析中的小 p 值总体上比单因素分析中的更小。]]
 ]
@@ -1010,8 +1010,8 @@ simple analysis FALSE TRUE  Sum
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch08/fig-countdata-posterior-1.svg", width: 100%),
-    image("../figures/ch08/fig-countdata-posterior-2.svg", width: 100%)))
+    image("../figures/ch08/fig-countdata-posterior-1.png", width: 100%),
+    image("../figures/ch08/fig-countdata-posterior-2.png", width: 100%)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.10　在 #strong[#link("https://bioconductor.org/packages/DESeq2/")[DESeq2];]; 中利用经验先验对对数倍数变化估计进行收缩估计。图中以绿色和蓝色突出显示了两个平均计数和对数倍数变化的最大似然估计都相似的基因。这两个基因的标准化计数（a）显示，蓝色基因的离散度较低，而绿色基因的离散度较高。在（b）中，给出了绿色基因和蓝色基因的归一化似然（实线）与后验（虚线）的密度图。此外，黑色实线表示由所有基因的最大似然估计估计出的先验。由于绿色基因的离散度较高，其似然更宽、更不尖锐（表明信息量较少），因此先验对其后验的影响比蓝色基因的情形更大。]]
 ]
@@ -1070,7 +1070,7 @@ ggplot(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-plotvst-1.svg", width: 52%))
+  #align(center, image("../figures/ch08/fig-countdata-plotvst-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.11　其中一个样本数据的方差稳定变换图，同时为便于比较也给出了 $log_2$ 变换的图。方差稳定变换即使在计数接近零时也具有有限的取值和有限的斜率，而 $log_2$ 的斜率在小计数时会变得非常陡峭，且在计数为零时无定义。对于较大的计数，两种变换本质上相同。]]
 ]
@@ -1124,7 +1124,7 @@ gridExtra::grid.arrange(
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-meansd-1.svg", width: 72%))
+  #align(center, image("../figures/ch08/fig-countdata-meansd-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.12　对于平移对数 $log_2 ( n + 1 )$、方差稳定化变换（vst）和 rlog，每个基因的标准差（sd，跨样本计算）对均值秩作图。注意，最左侧的 $approx$ 2,500 个基因的计数全为零，因此它们的标准差为零。对于计数非零的基因，均值-标准差之间的依赖关系变得更有意思。另请注意，使用平移对数时，检测信号较弱（但计数并非全为零）的基因的标准差取值很高；并将其与方差稳定化变换下相对平坦的均值-标准差关系形状进行比较。]]
 ]
@@ -1181,7 +1181,7 @@ myMA("less",         -1   )
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-lfcThresh-1.svg", height: 9cm))
+  #align(center, image("../figures/ch08/fig-countdata-lfcThresh-1.png", height: 9cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.13　针对某一阈值，对 $log_2$ 倍数变化进行检验的 MA 图。从上到下依次是 #raw("altHypothesis = \"greaterAbs\"");、#raw("\"lessAbs\"");、#raw("\"greater\""); 和 #raw("\"less\""); 的检验。]]
 ]
@@ -1282,7 +1282,7 @@ ggplot(pvals, aes(x = p.value)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch08/fig-countdata-exbatch-1.svg", height: 9cm))
+  #align(center, image("../figures/ch08/fig-countdata-exbatch-1.png", height: 9cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 8.14　在 #raw("x1"); 和 #raw("x2"); 上进行检验所得的 p 值（参见代码）。]]
 ]

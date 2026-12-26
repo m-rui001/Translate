@@ -6,7 +6,7 @@
 
 现在需要找到进程与线程的正确平衡，因为两者都能让核心完全忙碌。更复杂的是，节点可能有多个 socket 及对应 NUMA 域。
 
-#figbox("45.1", image("../figures/mpi-omp-hybrid.svg", width: 78%), [多核集群上 MPI/OpenMP 使用的三种模式])
+#figbox("45.1", image("../figures/mpi-omp-hybrid.png", width: 78%), [多核集群上 MPI/OpenMP 使用的三种模式])
 
 图45.1说明三种模式：纯 MPI 无多线程；每节点一个 MPI 进程且完全多线程；每节点两个 MPI 进程（每 socket 一个），每个 socket 上多线程。
 
@@ -48,7 +48,7 @@
 
 前面章节大多把所有 MPI 节点或 OpenMP 线程看成平坦池。但高性能需要考虑亲和性：哪个进程或线程放在哪里，以及它们能多高效交互。
 
-#figbox("45.2", image("../figures/ranger-numa.svg", width: 78%), [Ranger 节点的 NUMA 结构])
+#figbox("45.2", image("../figures/ranger-numa.png", width: 78%), [Ranger 节点的 NUMA 结构])
 
 以下是亲和性成为问题的一些情况：
 
@@ -63,11 +63,11 @@
 
 要优化亲和性，首先应了解硬件。工具 `hwloc` 有价值 [11]（https://www.open-mpi.org/projects/hwloc/）。
 
-#figbox("45.3", image("../figures/stampede-compute.svg", width: 78%), [Stampede 计算节点结构])
+#figbox("45.3", image("../figures/stampede-compute.png", width: 78%), [Stampede 计算节点结构])
 
 #figbox("45.4", image("../figures/img/stampede-largemem.png", width: 78%), [Stampede 大内存四 socket 计算节点结构])
 
-#figbox("45.5", image("../figures/ls5.svg", width: 78%), [Lonestar5 计算节点结构])
+#figbox("45.5", image("../figures/ls5.png", width: 78%), [Lonestar5 计算节点结构])
 
 图45.3描绘 Stampede 计算节点（双 socket Intel Sandybridge 设计）；图45.4为 Stampede 大内存节点（四 socket 设计）；图45.5为 Lonestar5 计算节点（双 socket、12 核 Intel Haswell，每个有两个硬件线程）。
 
@@ -135,7 +135,7 @@ Omp procs total: 48
 
 虽然 OpenMP `proc` 计数使 MPI 进程不会超订核心，但进程和线程的实际放置并未在这里表达。这种分配称为亲和性，由 MPI/OpenMP 运行时决定。通常可通过环境变量控制，但人们希望默认分配合理。
 
-#figbox("45.6", image("../figures/knl-affinity.svg", width: 78%), [Intel Knights Landing 上的进程和线程放置])
+#figbox("45.6", image("../figures/knl-affinity.png", width: 78%), [Intel Knights Landing 上的进程和线程放置])
 
 图45.6说明 Intel Knights Landing 的情况：
 

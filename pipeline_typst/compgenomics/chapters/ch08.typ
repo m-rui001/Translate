@@ -799,7 +799,7 @@ pheatmap(tpm[selectedGenes,],
              show_rownames = FALSE)
 ```
 
-#figure(image("../figures/ruvdiagnose1-1.svg", width: 55.0%),
+#figure(image("../figures/ruvdiagnose1-1.png", width: 55.0%),
   caption: [     用于观察的诊断图。   ]
 )
 <fig-ruvdiagnose1>

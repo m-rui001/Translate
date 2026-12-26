@@ -6,12 +6,12 @@
 // =====================================================================
 #import "@preview/cetz:0.5.3": canvas, draw
 
-#let W = 1000
-#let H = 273
+#let W = 991
+#let H = 340
 #let wcm = 15.0
 #let u = wcm / W * 1cm
 #let P(x, y) = (x * u, -y * u)
-#set page(width: wcm * 1cm + 0.50 * 1cm, height: H * u + 0.50 * 1cm, margin: 0.25cm)
+#set page(width: wcm * 1cm, height: H * u, margin: 0pt)
 #set text(font: ("Times New Roman", "Noto Serif SC"), size: 6.5pt, lang: "zh", region: "cn")
 
 #let st(t, paint) = (paint: paint, thickness: t)
@@ -74,9 +74,9 @@
 }
 // 孔口照片（灰度示意）
 #let photo(x0, y0, w: 136, h: 192, thread: false) = {
-  draw.rect(P(x0, y0), P(x0 + w, y0 + h), fill: rgb("#3a3a3a"), stroke: none)
+  draw.rect(P(x0, y0), P(x0 + w, y0 + h), fill: rgb("#6e6e6e"), stroke: none)
   // 顶部亮带（试样表面）
-  draw.rect(P(x0, y0), P(x0 + w, y0 + 24), fill: rgb("#4a4a4a"), stroke: none)
+  draw.rect(P(x0, y0), P(x0 + w, y0 + 24), fill: rgb("#555555"), stroke: none)
   // 中央孔（椭圆亮环 + 深色内孔）
   let cx = x0 + w / 2
   let cy = y0 + h * 0.5
@@ -102,52 +102,51 @@
 #context canvas({
   draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
 
+  // 引线（白底 + 灰细线，箭头指向照片中的特征）
+  let leader(a, b) = {
+    draw.line(P(a.at(0), a.at(1)), P(b.at(0), b.at(1)), stroke: st(1.4pt, white))
+    draw.line(P(a.at(0), a.at(1)), P(b.at(0), b.at(1)), stroke: st(0.6pt, rgb("#666666")), mark: (start: "stealth", fill: white, scale: 0.55))
+  }
+
   // ============ (a) 锪孔工艺 ============
   // 标题（原图多行/错落排布）
-  txt(140, 16, [最终], size: 15pt)
-  txt(250, 16, [几何], size: 15pt)
-  txt(320, 16, [的], size: 15pt)
-  txt(217, 50, [锪孔工艺], size: 15pt)
+  txt(154, 23, [最终], size: 12.5pt)
+  txt(254, 23, [几何], size: 12.5pt)
+  txt(318, 23, [的], size: 12.5pt)
+  txt(219, 51, [锪孔工艺], size: 12.5pt)
   // 剖视图
-  hole(24, 62, w: 170, h: 192, countersink: true)
+  hole(9, 71, w: 130, h: 219, countersink: true)
   // 照片
-  photo(216, 62, w: 136, h: 192)
-  // 引线标注（照片 → 右侧文字）
-  let arrow-lbl(x0, y0, x1, y1, lx, ly, lines) = {
-    draw.line(P(x0, y0), P(x1, y1), stroke: st(1pt, white))
-    draw.line(P(x0, y0), P(x1, y1), stroke: st(0.5pt, rgb("#888888")))
-    draw.content(P(lx, ly), text(size: 15pt, lang: "zh", region: "cn")[#lines], anchor: "west", padding: 0pt)
-  }
+  photo(154, 71, w: 162, h: 219)
   // 试样表面
-  draw.line(P(330, 86), P(420, 72), stroke: st(1.1pt, white))
-  draw.line(P(330, 86), P(420, 72), stroke: st(0.5pt, rgb("#666666")))
-  txt(436, 58, [试样], size: 15pt, anchor: "west")
-  txt(436, 86, [表面], size: 15pt, anchor: "west")
+  leader((280, 104), (346, 96))
+  txt(363, 96, [试样], size: 12.5pt, anchor: "west")
+  leader((268, 145), (346, 127))
+  txt(363, 127, [表面], size: 12.5pt, anchor: "west")
   // 倒角
-  draw.line(P(318, 130), P(420, 118), stroke: st(1.1pt, white))
-  txt(436, 116, [倒角], size: 15pt, anchor: "west")
+  leader((255, 190), (346, 190))
+  txt(363, 190, [倒角], size: 12.5pt, anchor: "west")
   // 预钻孔
-  draw.line(P(300, 158), P(420, 176), stroke: st(1.1pt, white))
-  txt(436, 160, [预钻], size: 15pt, anchor: "west")
-  txt(436, 192, [孔], size: 15pt, anchor: "west")
-  txt(400, 260, [(a)], size: 15pt)
+  leader((255, 255), (346, 255))
+  txt(363, 255, [预钻], size: 12.5pt, anchor: "west")
+  txt(363, 285, [孔], size: 12.5pt, anchor: "west")
+  txt(213, 318, [(a)], size: 13pt)
 
   // ============ (b) 后续攻丝 ============
-  txt(640, 14, [最终], size: 15pt)
-  txt(750, 14, [几何], size: 15pt)
-  txt(820, 14, [的], size: 15pt)
-  txt(718, 46, [后续攻丝], size: 15pt)
-  txt(690, 76, [过程], size: 15pt)
-  hole(530, 62, w: 170, h: 192, countersink: false, thread: true)
-  photo(716, 62, w: 136, h: 192, thread: true)
+  txt(723, 23, [最终], size: 12.5pt)
+  txt(823, 23, [几何], size: 12.5pt)
+  txt(888, 23, [的], size: 12.5pt)
+  txt(788, 51, [后续攻丝过程], size: 12.5pt)
+  hole(553, 71, w: 130, h: 219, countersink: false, thread: true)
+  photo(699, 71, w: 163, h: 219, thread: true)
   // 引线标注
-  draw.line(P(830, 86), P(916, 72), stroke: st(1.1pt, white))
-  draw.line(P(830, 86), P(916, 72), stroke: st(0.5pt, rgb("#666666")))
-  txt(932, 50, [试样], size: 15pt, anchor: "west")
-  txt(932, 78, [表面], size: 15pt, anchor: "west")
-  draw.line(P(812, 130), P(916, 118), stroke: st(1.1pt, white))
-  txt(932, 116, [倒角], size: 15pt, anchor: "west")
-  draw.line(P(800, 158), P(916, 176), stroke: st(1.1pt, white))
-  txt(932, 160, [螺纹], size: 15pt, anchor: "west")
-  txt(900, 260, [(b)], size: 15pt)
+  leader((825, 104), (891, 96))
+  txt(908, 96, [试样], size: 12.5pt, anchor: "west")
+  leader((815, 145), (891, 127))
+  txt(908, 127, [表面], size: 12.5pt, anchor: "west")
+  leader((800, 190), (891, 190))
+  txt(908, 190, [倒角], size: 12.5pt, anchor: "west")
+  leader((800, 255), (891, 255))
+  txt(908, 255, [螺纹], size: 12.5pt, anchor: "west")
+  txt(791, 318, [(b)], size: 13pt)
 })

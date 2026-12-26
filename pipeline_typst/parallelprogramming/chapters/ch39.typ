@@ -28,7 +28,7 @@ cudaDeviceSynchronize();
 
 需要 `cudaDeviceSynchronize` 函数，使主机等待所有设备动作完成。
 
-#figbox("42.1", image("../figures/hostgpuoverlap.svg", width: 78%), [主机与设备活动])
+#figbox("42.1", image("../figures/hostgpuoverlap.png", width: 78%), [主机与设备活动])
 
 通常主机和设备动作可以并发进行；见图42.1。
 
@@ -80,7 +80,7 @@ __global__ void some_cuda_function( /* parameters */ );
 
 主机和设备有分离内存，所以可能需要把主机数据同步到设备。机制取决于内存如何分配。
 
-#figbox("42.2", image("../figures/gpu-memory-types.svg", width: 78%), [主机与设备内存一致性])
+#figbox("42.2", image("../figures/gpu-memory-types.png", width: 78%), [主机与设备内存一致性])
 
 图42.2说明这些类型及它们之间的一致性机制。
 
@@ -188,7 +188,7 @@ if (row < height && col < width) {
 }
 ```
 
-#figbox("42.3", image("../figures/cuthreadblock.svg", width: 72%), [二维线程排序])
+#figbox("42.3", image("../figures/cuthreadblock.png", width: 72%), [二维线程排序])
 
 许多应用中只需知道每个线程能计算数据元素的唯一位置。图42.3说明线程上的递归字典序。
 
@@ -200,11 +200,11 @@ if (row < height && col < width) {
 
 #subsec("42.3.3", "Grace Hopper 架构")
 
-#figbox("42.4", image("../figures/grace-hopper-paging.svg", width: 80%), [Grace Hopper GPU 的页表])
+#figbox("42.4", image("../figures/grace-hopper-paging.png", width: 80%), [Grace Hopper GPU 的页表])
 
 这些内存类型在 NVidia Grace-Hopper GPU 架构上的实现如图42.4。
 
-#figbox("42.5", image("../figures/grace-hopper-architecture.svg", width: 80%), [Grace-Hopper 超级芯片硬件图])
+#figbox("42.5", image("../figures/grace-hopper-architecture.png", width: 80%), [Grace-Hopper 超级芯片硬件图])
 
 硬件规格见图42.5。
 
@@ -212,13 +212,13 @@ if (row < height && col < width) {
 
 #subsec("42.4.1", "内部结构")
 
-#figbox("42.6", image("../figures/gpu-memory-hierarchy.svg", width: 80%), [GPU 中的内存类型])
+#figbox("42.6", image("../figures/gpu-memory-hierarchy.png", width: 80%), [GPU 中的内存类型])
 
 图42.6说明 GPU 内不同内存类型。
 
 #subsec("42.4.2", "共享内存")
 
-#figbox("42.7", image("../figures/nvidia-gpu-memory.svg", width: 80%), [GPU 内存结构])
+#figbox("42.7", image("../figures/nvidia-gpu-memory.png", width: 80%), [GPU 内存结构])
 
 目前编码方式是从 GPU 主内存流式读取数据。更高性能需要使用块内线程的*共享内存*；见图42.7。它像受管理的缓存：重复访问的数据项最好先复制到共享内存。
 
@@ -234,13 +234,13 @@ __shared__ float tmp[BLOCKSIZE];
 
 $y_(i j) <- 4x_(i j) - x_(i-1,j) - x_(i+1,j) - x_(i,j-1) - x_(i,j+1)$
 
-#figbox("42.8", image("../figures/gpusmooth0.svg", width: 72%), [五点模板的带边界域])
+#figbox("42.8", image("../figures/gpusmooth0.png", width: 72%), [五点模板的带边界域])
 
 为便于编码（并适应带晕轮区域的 MPI 场景），使用带边界域；见图42.8。用内联函数计算全局定位（片段 `cusmoothglobal`、`cusmoothpos` 未能提取）。
 
 现在用全局内存编程操作相对容易（`cu5ptglobal`）。
 
-#figbox("42.9", image("../figures/gpusmooth1.svg", width: 72%), [带边界的共享内存])
+#figbox("42.9", image("../figures/gpusmooth1.png", width: 72%), [带边界的共享内存])
 
 然而每个元素被多次读取，可能低效。因此把全局数据复制到共享内存块（`cusmoothshared`），它像全局数据一样带边界，如图42.9。先复制数据，每个线程一个元素（`cusmoothsharedcopy1`）。边界稍难：让边缘线程复制边界数据（`cusmoothsharedcopy2`）。然后平滑操作为 `cusmoothsmoothshared`。
 
@@ -331,7 +331,7 @@ nvprof --metrics branch_efficiency your_program
 
 #subsec("42.7.3", "内存相关")
 
-#figbox("42.10", image("../figures/GPUcopyfromhost.svg", width: 70%), [从主机到设备的内存传输])
+#figbox("42.10", image("../figures/GPUcopyfromhost.png", width: 70%), [从主机到设备的内存传输])
 
 - 局部内存：DRAM。
 - 共享内存：片上，线程块间共享，用 `__shared__` 指示。
@@ -353,13 +353,13 @@ nvprof --metrics branch_efficiency your_program
 
 这种方法递归消除一半活动线程。问题在于 warp 分歧：warp 中不同线程通过条件走不同控制路径。
 
-#figbox("42.11", image("../figures/reduct1.svg", width: 72%), [递归归约])
+#figbox("42.11", image("../figures/reduct1.png", width: 72%), [递归归约])
 
 #subsec("42.8.2", "实现 2")
 
 另一种方法是使用连续的活动线程块，并保持 warp 中所有线程活动。线程现在访问间隔越来越大的数据；见图42.12（`cureductkernel2`）。
 
-#figbox("42.12", image("../figures/reduct2.svg", width: 72%), [使用连续线程的递归归约])
+#figbox("42.12", image("../figures/reduct2.png", width: 72%), [使用连续线程的递归归约])
 
 两种方法都只在线程块内归约。由于 GPU 内不能在这些块间同步，需要主机上的最后阶段（`cureductblocks`）。
 

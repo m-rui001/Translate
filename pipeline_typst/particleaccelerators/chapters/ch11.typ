@@ -76,7 +76,7 @@
 
 线性FFAG的概念是循环加速器的最新创新之一。它是在 20 世纪 90 年代末设计的，当时是在希格斯和其他中微子工厂的晶格研发和短寿命 μ 子束快速加速的背景下设计的。
 
-#fig("11.1", [早期 1/2 F D 1/2 F 固定场 AG FODO 单元设计，用于 4-16 GeV 快速 μ 子加速器，用于注入 $mu^(+) - mu^(-)$ 希格斯工厂对撞机 \[2\]。这里是 4 GeV 光学元件的情况——当场固定时，光学函数随能量变化], "figures/fig_11_0.svg", width: 86%)
+#fig("11.1", [早期 1/2 F D 1/2 F 固定场 AG FODO 单元设计，用于 4-16 GeV 快速 μ 子加速器，用于注入 $mu^(+) - mu^(-)$ 希格斯工厂对撞机 \[2\]。这里是 4 GeV 光学元件的情况——当场固定时，光学函数随能量变化], "figures/fig_11_0.png", width: 86%)
 
 快速加速的线性FFAG环靠
 
@@ -94,7 +94,7 @@
 
 光源式色不变最小化允许最小化色散函数，从而最小化偶极子尺寸 \[4\]。
 
-#fig("11.2", [中微子工厂示意图 \[5\]。 GeV 范围内的质子束以$tilde.op$50 Hz 重复率达到了π介子产生目标。介子在几十米内衰变成介子。它们分布在巨大的 6D 相空间中（参见束流线章节，图 12.17 和 12.18）。随后是聚束和冷却，然后是直线加速器中的 200 MeV 至 5 GeV 加速，以及 FFAG1 和 FFAG2 中高达 10-30 GeV 的加速。后者充满高梯度 200 MHz SCRF 腔], "figures/fig_11_1.svg", width: 86%)
+#fig("11.2", [中微子工厂示意图 \[5\]。 GeV 范围内的质子束以$tilde.op$50 Hz 重复率达到了π介子产生目标。介子在几十米内衰变成介子。它们分布在巨大的 6D 相空间中（参见束流线章节，图 12.17 和 12.18）。随后是聚束和冷却，然后是直线加速器中的 200 MeV 至 5 GeV 加速，以及 FFAG1 和 FFAG2 中高达 10-30 GeV 的加速。后者充满高梯度 200 MHz SCRF 腔], "figures/fig_11_1.png", width: 86%)
 
 由于使用固定场线性磁铁，电子感应加速器的音调在加速过程中减弱。此外，可以在半整数范围内寻求大的细胞调谐变化，以便允许在加速范围内最大动量扫描。加速期间调谐变化的结果是必须交叉许多水平和垂直整数调谐值，这本质上限制了该光学元件在快速加速系统中的使用。
 
@@ -104,9 +104,9 @@
 
 基于线性FFAG技术的用于μ子束快速加速的中微子工厂的设计于2000年代初完成（图11.2）\[5\]。在此背景下提出了线性 FFAG 环的实验电子模型 \[7\]，该模型于 2007 年至 2012 年期间在 Daresbury 实验室建成并投入使用 \[8, 9\]，图 11.3。
 
-#fig("11.4", [直线加速器环对撞机的 eRHIC 21.2 GeV ERL 项目，具有两个线性 FFAG 再循环回路，分别为 1.3–5.3 GeV (FFAG1) 和 6.6–21.2 GeV (FFAG2)，以及 RHIC 离子环。 1.322 GeV SCRF 直线加速器位于 RHIC 相互作用区域 2，它通过其上游（分别是下游）端的合并（分别是扩展器）部分连接到 FFAG 环路], "figures/fig_11_3.svg", width: 86%)
+#fig("11.4", [直线加速器环对撞机的 eRHIC 21.2 GeV ERL 项目，具有两个线性 FFAG 再循环回路，分别为 1.3–5.3 GeV (FFAG1) 和 6.6–21.2 GeV (FFAG2)，以及 RHIC 离子环。 1.322 GeV SCRF 直线加速器位于 RHIC 相互作用区域 2，它通过其上游（分别是下游）端的合并（分别是扩展器）部分连接到 FFAG 环路], "figures/fig_11_3.png", width: 86%)
 
-#fig("11.5", [CBETA ERL \[14\]。永磁体 8 通道线性 FFAG 回路将 42、78、114 和 150 MeV 束流在单个 2 英寸直径真空管中上下循环以进行能量回收], "figures/fig_11_4.svg", width: 86%)
+#fig("11.5", [CBETA ERL \[14\]。永磁体 8 通道线性 FFAG 回路将 42、78、114 和 150 MeV 束流在单个 2 英寸直径真空管中上下循环以进行能量回收], "figures/fig_11_4.png", width: 86%)
 
 线性 FFAG 方法的进一步成果包括设计多通道能量回收直线加速器 eRHIC 的圆形返回弧，该直线加速器位于 RHIC 重离子对撞机隧道中，为布鲁克海文国家实验室的电子离子直线加速器环对撞机提供 21 GeV 电子束 \[10-12\]（图 11.4）。提出了 eRHIC FFAG ERL 返回环路的原型设计，并引发了 CBETA ERL 实验 \[13, 14\]（图 11.5）。 CBETA 由原理验证 8 遍（4 上、4 下）永磁体返回回路组成 \[15\]，于 2015 年至 2020 年期间建成并投入使用，旨在展示能量的 4 倍以及完全能量回收。
 
@@ -124,11 +124,11 @@
 
 线性 FFAG 单元通常由具有一定径向偏移的二重态（FODO、FD）或三重态（FDF、DFD）四极子和/或组合功能偶极子组成。漂移空间为仪器、射频系统等提供了空间。FFAG 单元的设计具有较大的动量接受能力，$p_(upright("max")) / p_(upright("min"))$ 高达 4 倍或更多。细胞动量接受范围内的任何周期轨道都会经历曲率$2 pi / N$，因此N个细胞组成一个环。根据动量的不同，轨道曲率在细胞磁体中可能具有相同的符号或相反的符号。动量增加的周期轨道几乎到处移动，从内径向偏移到外径向偏移。这些基本方面在图 11.6 中以中微子工厂 5$arrow.r$10 GeV FFAG 环的 FD 单元为例进行了说明 \[18\]。有关线性 FFAG 单元磁体设计的更多详细信息，包括作为光学参数优化一部分的 OPERA 场图中的射线追踪，可以在 \[17\] 中找到。
 
-#fig("11.6", [中微子工厂 10 GeV FFAG 环的光学特性 \[18\]。穿过一对细胞的周期性轨道； b 它们在相空间中的坐标为$s = 0$； c 沿细胞周期轨道的磁场], "figures/fig_11_5.svg", width: 86%)
+#fig("11.6", [中微子工厂 10 GeV FFAG 环的光学特性 \[18\]。穿过一对细胞的周期性轨道； b 它们在相空间中的坐标为$s = 0$； c 沿细胞周期轨道的磁场], "figures/fig_11_5.png", width: 86%)
 
-#fig("11.7", [单元调谐 $( nu_x thin nu_y )$，随着束流能量的增加而减小], "figures/fig_11_6.svg", width: 86%)
+#fig("11.7", [单元调谐 $( nu_x thin nu_y )$，随着束流能量的增加而减小], "figures/fig_11_6.png", width: 86%)
 
-#fig("11.8", [飞行时间对能量的二次依赖性，中微子工厂$5 arrow.r 10$ GeV μ子环], "figures/fig_11_7.svg", width: 86%)
+#fig("11.8", [飞行时间对能量的二次依赖性，中微子工厂$5 arrow.r 10$ GeV μ子环], "figures/fig_11_7.png", width: 86%)
 
 设计单元时的两个主要约束是轨道偏移和准等时性：
 
@@ -183,9 +183,9 @@ phi.alt_(upright(f p i_1)) = pi - phi.alt_s thin & delta_(upright(f p i_2)) = - 
 phi.alt_(upright(f p i_2)) = phi.alt_s thin & delta_(upright(f p i_1)) = 0 &
 $)
 
-#fig("11.9", [纵向天沟运动的轮廓，$cal(H) ( phi.alt thin delta ) =$ 常数 \[18\]，以及稳定 ($upright("pfS")_(1 thin 2)$) 和不稳定 ($upright("pfI")_(1 thin 2)$) 固定点。这里的案例是$phi.alt_s = 0 thin Delta = 1$和$eta_1 / eta_0 = 1$], "figures/fig_11_8.svg", width: 86%)
+#fig("11.9", [纵向天沟运动的轮廓，$cal(H) ( phi.alt thin delta ) =$ 常数 \[18\]，以及稳定 ($upright("pfS")_(1 thin 2)$) 和不稳定 ($upright("pfI")_(1 thin 2)$) 固定点。这里的案例是$phi.alt_s = 0 thin Delta = 1$和$eta_1 / eta_0 = 1$], "figures/fig_11_8.png", width: 86%)
 
-#fig("11.10", [纵向天沟运动的轮廓 ($phi.alt_s = 0 thin eta_1 / eta_0 = 1$)，从左到右，$Delta = 0.7 thin 1$ 和 1.3], "figures/fig_11_9.svg", width: 86%)
+#fig("11.10", [纵向天沟运动的轮廓 ($phi.alt_s = 0 thin eta_1 / eta_0 = 1$)，从左到右，$Delta = 0.7 thin 1$ 和 1.3], "figures/fig_11_9.png", width: 86%)
 
 这导致了两种加速一堆的可能性，即，
 
@@ -241,7 +241,7 @@ $)
 
 对弯道进行积分，$D_x$和$D'_x$色散函数及其导数，$T_(5 i)$一阶映射的轨迹延长系数（$i = 1 thin 2 thin 5 thin 6$分别代表x， $x'$、$delta l$、$delta p / p$坐标）。
 
-#fig("11.11", [平均能量损失（左轴）和能量扩散（右轴）。实线：理论，分别为式（11.6）和11.7。标记：$E : thin 6.322 arrow.r 21.164 thin upright("step") 1.322$ GeV 再循环，来自 Monte Carlo SR 跟踪。下水平刻度：$a = 1.16 thin times 10^(- 3)$是电子旋磁异常], "figures/fig_11_10.svg", width: 86%)
+#fig("11.11", [平均能量损失（左轴）和能量扩散（右轴）。实线：理论，分别为式（11.6）和11.7。标记：$E : thin 6.322 arrow.r 21.164 thin upright("step") 1.322$ GeV 再循环，来自 Monte Carlo SR 跟踪。下水平刻度：$a = 1.16 thin times 10^(- 3)$是电子旋磁异常], "figures/fig_11_10.png", width: 86%)
 
 作为说明，图 11.11 显示了 3.8 公里长的 eRHIC ERL（能量回收直线加速器）返回回路的情况，该回路由 6 个弧组成，每弧 120 个单元，基于 练习 11.2 中研究的单元。十一条束流在环中循环，能量为 $E : thin 6.322 arrow.r 21.164 thin upright("step") 1.322$ GeV。能量损失的能量依赖性在 $a gamma = 30 - 35$ 区域显示出局部最小值，这与等磁晶格中经典的 $gamma^4$ 依赖性不同（式（5.14），因为曲率半径在 7.9 $arrow.r$ 21.2 GeV 能量范围内变化很大） （图11.11）。
 
@@ -266,7 +266,7 @@ sigma_phi.alt = overline(Delta phi.alt^2)^(1 / 2) = sqrt(frac(omega alpha^2 s^3,
 upright(" or, given ") s = 2 pi rho thin quad sigma_phi.alt / sigma_E = 8.23 upright("[rad/GeV/turn]")
 $)
 
-#fig("11.12", [在每次通过时从弯曲平面旋转扩散（不累积）。 5,000 个电子束跟踪的情况（空心圆圈），来自 式（11.8）（虚线）], "figures/fig_11_11.svg", width: 86%)
+#fig("11.12", [在每次通过时从弯曲平面旋转扩散（不累积）。 5,000 个电子束跟踪的情况（空心圆圈），来自 式（11.8）（虚线）], "figures/fig_11_11.png", width: 86%)
 
 作为说明，图 11.12 显示了在上述 3.8 km 长的 eRHIC 返回环路中，自旋角度相对于弯曲平面的 rms 值$sigma_phi.alt$ 的演变。 $sigma_phi.alt$ 在每次通过时计算 12 种不同的能量 $E : thin 6.322 arrow.r 21.164 thin upright("step") 1.322$ GeV。这是练习 11.2的成果。
 
@@ -284,7 +284,7 @@ $)
 
 图 11.13 显示了 EMMA 环的概要，这是当前练习的结果。
 
-#fig("11.13", [EMMA 环及其注入和提取踢隔系统，以及 15 MeV 轨道（四极透镜中的粗线，蓝色）。使用zpop获得的图表，菜单7：1/1打开ZGOUBI.plt； 2/\[42, 48\] 为 $X thin Y$ 实验室坐标； 7 绘制], "figures/fig_11_12.svg", width: 86%)
+#fig("11.13", [EMMA 环及其注入和提取踢隔系统，以及 15 MeV 轨道（四极透镜中的粗线，蓝色）。使用zpop获得的图表，菜单7：1/1打开ZGOUBI.plt； 2/\[42, 48\] 为 $X thin Y$ 实验室坐标； 7 绘制], "figures/fig_11_12.png", width: 86%)
 
 (a) 构建 EMMA 单元。参数如表 11.1 所示。
 
@@ -461,11 +461,11 @@ $bullet$ 对于四极透镜的硬边模型：使用 MULTIPOL\[$X E = X S = 0$, $
 
 $bullet$ 对于考虑边缘场的四极模型：使用 MULTIPOL\[$X E = X S = 5$ cm, $lambda_E = lambda_S = 2$ cm\]（边缘范围 $lambda_(upright("E,S"))$ 与四极透镜孔径）。因此，在表 11.3 中替换
 
-#codefig("figures/fig_11_13.svg", width: 90%)
+#codefig("figures/fig_11_13.png", width: 90%)
 
 作者：
 
-#codefig("figures/fig_11_14.svg", width: 90%)
+#codefig("figures/fig_11_14.png", width: 90%)
 
 $bullet$ 使用偶极子的单元模型\[$R M arrow.r oo$\]：输入数据文件可以在\[26，表3\]中找到，它产生的磁场可以在\[26，图5\]中找到。
 
@@ -475,31 +475,31 @@ $bullet$ 使用偶极子的单元模型\[$R M arrow.r oo$\]：输入数据文件
 
 完成所有三个模型的结果由读者完成。类似的情况可以在 ZGOUBI SourceForge 存储库 https:\//SourceForge.net/p/ZGOUBI/code/HEAD/tree/branches/exemples/ 文件夹中的各种示例中找到。
 
-#tabimg("11.3", [输入数据文件：EMMA 单元 EMMACell.inc。该文件定义了双单元段\#S\_cell 到\#E\_cell，以供进一步问题使用。按原样运行，它计算 11 个不同能量的一阶映射，从 10 到 20 MeV，步长 1 MeV], "figures/tab_11_2.svg", width: 87.4%)
+#tabimg("11.3", [输入数据文件：EMMA 单元 EMMACell.inc。该文件定义了双单元段\#S\_cell 到\#E\_cell，以供进一步问题使用。按原样运行，它计算 11 个不同能量的一阶映射，从 10 到 20 MeV，步长 1 MeV], "figures/tab_11_2.png", width: 87.4%)
 
-#fig("11.14", [沿着一对细胞的闭合轨道。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[42,48\] $X_(upright("lab"))$ 与 $Y_(upright("lab"))$； 7 绘制], "figures/fig_11_15.svg", width: 86%)
+#fig("11.14", [沿着一对细胞的闭合轨道。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； 2/\[42,48\] $X_(upright("lab"))$ 与 $Y_(upright("lab"))$； 7 绘制], "figures/fig_11_15.png", width: 86%)
 
-#fig("11.15", [边缘场模型中沿闭合轨道的场。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； BZ 与 s 为 2/\[6,32\]； 7 绘制], "figures/fig_11_16.svg", width: 86%)
+#fig("11.15", [边缘场模型中沿闭合轨道的场。使用zpop获得的图表：菜单7； 1/1 打开ZGOUBI.plt； BZ 与 s 为 2/\[6,32\]； 7 绘制], "figures/fig_11_16.png", width: 86%)
 
-#fig("11.16", [贝塔函数和沿单元的色散（在重叠边缘场区域存在一些伪影）], "figures/fig_11_17.svg", width: 86%)
+#fig("11.16", [贝塔函数和沿单元的色散（在重叠边缘场区域存在一些伪影）], "figures/fig_11_17.png", width: 86%)
 
-#fig("11.17", [调谐和飞行时间抛物线作为粒子能量的函数], "figures/fig_11_18.svg", width: 86%)
+#fig("11.17", [调谐和飞行时间抛物线作为粒子能量的函数], "figures/fig_11_18.png", width: 86%)
 
 问题(c)中需要注入时的周期束流矩阵。 REBELOTE 扫描第一步的值是：
 
-#codefig("figures/fig_11_19.svg", width: 90%)
+#codefig("figures/fig_11_19.png", width: 90%)
 
 (b) 最大稳定振幅。
 
 它们是使用 ZGOUBI 包 \[30\] 中的 \[pathTo\]/ZGOUBI-code/toolbox/searchStabLim 工具计算的。结果如图 11.18 和 11.19 所示。
 
-#fig("11.18", [最大稳定水平振幅，在 10、13、15、17 和 20 MeV 处从内到外不变], "figures/fig_11_20.svg", width: 86%)
+#fig("11.18", [最大稳定水平振幅，在 10、13、15、17 和 20 MeV 处从内到外不变], "figures/fig_11_20.png", width: 86%)
 
-#fig("11.19", [最大稳定垂直振幅，在 10、13、15、17 和 20 MeV 处从内到外不变], "figures/fig_11_21.svg", width: 86%)
+#fig("11.19", [最大稳定垂直振幅，在 10、13、15、17 和 20 MeV 处从内到外不变], "figures/fig_11_21.png", width: 86%)
 
 (c) 蛇形加减速循环。
 
-#tabimg("11.4", [左输入数据文件，EMMA2Cells+CAV.inc：EMMA双单元和加速腔。该文件定义了单元段\#S\_2cells-withCAV 到\#E\_2cells-withCAV 包含在完整环的右侧文件中。右输入数据文件：EMMA环中加速-减速的300个电子束], "figures/tab_11_3.svg", width: 90%)
+#tabimg("11.4", [左输入数据文件，EMMA2Cells+CAV.inc：EMMA双单元和加速腔。该文件定义了单元段\#S\_2cells-withCAV 到\#E\_2cells-withCAV 包含在完整环的右侧文件中。右输入数据文件：EMMA环中加速-减速的300个电子束], "figures/tab_11_3.png", width: 90%)
 
 表 11.4 中给出了该模拟的输入数据文件：以每腔 68 kV 的加速率在 17 圈内跟踪 300 个电子束。粒子数据依次记录在 ZGOUBI.fai 中。跟踪结果如图11.20所示。
 
@@ -515,25 +515,25 @@ $)
 
 与目前的工作假设一致（实际的环设计略有不同，它由六个 102 单元弧、弧之间的色散抑制器 FFAG 部分组成 \[11\]，以及直线加速器末端的合并器和组合器部分）。最好先在 ZGOUBI.res 中检查运行此文件时获得的单元格长度。
 
-#fig("11.20", [EMMA 环中$10 lt.eq E lt.eq 20$ MeV 范围内的加速-减速循环的纵向相空间。此处显示了超过 17 个回合的逐回合记录。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[18, 19\] 用于 E 与 RF 相位； 7 绘制], "figures/fig_11_22.svg", width: 86%)
+#fig("11.20", [EMMA 环中$10 lt.eq E lt.eq 20$ MeV 范围内的加速-减速循环的纵向相空间。此处显示了超过 17 个回合的逐回合记录。使用zpop获得的图表：菜单7； 1/5 打开ZGOUBI.fai； 2/\[18, 19\] 用于 E 与 RF 相位； 7 绘制], "figures/fig_11_22.png", width: 86%)
 
-#tabimg("11.5", [输入数据文件：eRHIC DF 四极双联池。事实上，它为 6.622 GeV 的 DF 单元生成传输矩阵和周期束流矩阵。该文件定义段 S\_eRHIC\_BDCell:E\_eRHIC\_BDCell 用于后续输入数据文件中的 INCLUDE], "figures/tab_11_4.svg", width: 90%)
+#tabimg("11.5", [输入数据文件：eRHIC DF 四极双联池。事实上，它为 6.622 GeV 的 DF 单元生成传输矩阵和周期束流矩阵。该文件定义段 S\_eRHIC\_BDCell:E\_eRHIC\_BDCell 用于后续输入数据文件中的 INCLUDE], "figures/tab_11_4.png", width: 90%)
 
 (b) DF 单元的光学参数。
 
-#tabimg("11.6", [输入数据文件：MATRIX 计算的 do-loop 扫描。结果记录在 ZGOUBI.MATRIX.out 中（MATRIX\[PRINT\] 的结果）。该文件包括从表 11.5 的输入数据文件中抓取的 S\_eRHIC\_BDCell:E\_eRHIC\_BDCell 段], "figures/tab_11_5.svg", width: 90%)
+#tabimg("11.6", [输入数据文件：MATRIX 计算的 do-loop 扫描。结果记录在 ZGOUBI.MATRIX.out 中（MATRIX\[PRINT\] 的结果）。该文件包括从表 11.5 的输入数据文件中抓取的 S\_eRHIC\_BDCell:E\_eRHIC\_BDCell 段], "figures/tab_11_5.png", width: 90%)
 
 扫描负责为 12 次扫描中的每一次生成细胞参数。表 11.6 给出了一个典型的输入数据文件，它在 MATRIX 计算上循环，从而生成波数和其他参数的扫描，记录在 ZGOUBI.MATRIX.out 中。后者是使用 gnuplot 脚本读取并绘制的（表 11.6）。结果如图 11.21 所示。
 
-#fig("11.21", [扫描细胞调谐$nu_Y$（方形标记）和$nu_Z$（圆形），以了解$6.622 arrow.r 21.164$ GeV eRHIC FFAG2 回路中的 12 个再循环能量。实线是为了引导眼睛], "figures/fig_11_23.svg", width: 86%)
+#fig("11.21", [扫描细胞调谐$nu_Y$（方形标记）和$nu_Z$（圆形），以了解$6.622 arrow.r 21.164$ GeV eRHIC FFAG2 回路中的 12 个再循环能量。实线是为了引导眼睛], "figures/fig_11_23.png", width: 86%)
 
 使用 OBJET\[KOBJ $=$ 6\] 和 MATRIX\[IORD $=$ 2, IFOC $=$ 11\] 添加色品计算。或者也可以使用 TWISS 命令，但它需要更长的时间，因为它比 MATRIX 执行更多操作。
 
 周期轨道：OPTIONS\[.plt, 2\] (表 11.6) 导致 ZGOUBI.plt 中四极透镜上的逐步粒子数据的对数。这些数据包括周期性轨道坐标以及沿后者的磁场。要获取图表，可以使用 SourceForge 中 ZGOUBI 工具箱中的 gnuplot 脚本，该脚本位于文件夹 \[pathTo\]/ZGOUBI-code/toolbox/gnuplot\_Zplt 中。例如，$B_Z ( s )$使用gnuplot\_Zplt\_sBZ.gnu。轨迹使用 gnuplot\_Zplt\_sYZ.gnu。表 11.6 中再现了 gnuplot 命令。预期结果如图 11.22 所示。
 
-#fig("11.22", [左红色曲线：12 个周期轨道穿过 FFAG 单元四极透镜的横向偏移（垂直为空）。右图：在硬边模型中沿着这 12 个轨道经历的磁场], "figures/fig_11_24.svg", width: 86%)
+#fig("11.22", [左红色曲线：12 个周期轨道穿过 FFAG 单元四极透镜的横向偏移（垂直为空）。右图：在硬边模型中沿着这 12 个轨道经历的磁场], "figures/fig_11_24.png", width: 86%)
 
-#fig("11.23", [6.622 GeV（左）和 21.164 GeV（右）的光学函数，来自 FFAG2 单元的逐步射线追踪], "figures/fig_11_25.svg", width: 86%)
+#fig("11.23", [6.622 GeV（左）和 21.164 GeV（右）的光学函数，来自 FFAG2 单元的逐步射线追踪], "figures/fig_11_25.png", width: 86%)
 
 Betatron 功能：上一个练习中处理了类似的问题（参见图 11.16），这里应用相同的方法。预期结果如图 11.23 所示。
 
@@ -560,13 +560,13 @@ Betatron 功能：上一个练习中处理了类似的问题（参见图 11.16�
 
 感兴趣的信息恰好在 ZGOUBI.res 中——不需要任何其他日志文件。即，在 SRPRNT 下发现的“每次通过的每个粒子的平均能量损失”和“辐射光子的平均能量”。图 11.24 显示了一个图表，该图表是使用表 11.7 中给出的 gnuplot 脚本获得的。对照理论预期进行检查的工作留给读者。
 
-#tabimg("11.7", [输入数据文件：传输 5000 个电子束，考虑 SR 能量损失。初始 6D 发射率为空。环由 720 个单元组成（无长直道）], "figures/tab_11_6.svg", width: 83.7%)
+#tabimg("11.7", [输入数据文件：传输 5000 个电子束，考虑 SR 能量损失。初始 6D 发射率为空。环由 720 个单元组成（无长直道）], "figures/tab_11_6.png", width: 83.7%)
 
-#fig("11.24", [FFAG2 再循环回路上 12 个再循环能量下的平均能量损失（左轴，实心方块）和辐射光子的均方根能量（右轴，空心圆圈）的能量依赖性。实线是为了引导眼睛], "figures/fig_11_26.svg", width: 86%)
+#fig("11.24", [FFAG2 再循环回路上 12 个再循环能量下的平均能量损失（左轴，实心方块）和辐射光子的均方根能量（右轴，空心圆圈）的能量依赖性。实线是为了引导眼睛], "figures/fig_11_26.png", width: 86%)
 
 FAISCEAU 计算此处 5,000 个粒子的浓度椭圆。因此，同步加速器辐射引起的发射度增长图可以通过与 SR 损耗图类似的方式获得（参见 gnuplot 脚本，表 11.7），通过在 ZGOUBI.res 的 FAISCEAU 下找到的“(Y, T)”、“(Z, P)”和“(t, K)”的 grep 来获得，例如（最后的情况，21.164 GeV 再循环）：
 
-#codefig("figures/fig_11_27.svg", width: 90%)
+#codefig("figures/fig_11_27.png", width: 90%)
 
 (d) 添加旋转。
 
@@ -574,7 +574,7 @@ SPNTRK\[KSO $=$ 1\]（沿 X 轴的初始旋转，纵向）包含在表 11.7 (c) 
 
 因此，只需根据之前的问题结果生成一个图表即可。有多种方法可以根据循环末端的 5000 个电子样本计算 rms 自旋角。可以使用辅助程序，gnuplot 脚本中的 awk 命令是另一种可能性。结果如图 11.25 所示，其中还显示了 3 个不同通道（第 6、8 和 11）处的纵向旋转分量的直方图，说明了初始垂直抖动。
 
-#fig("11.25", [左：由于能量扩散、跟踪（标记）和式（11.9）（虚线）导致的偏振损耗。右图：在存在初始 $delta Z = 0.1$ mm 垂直束流抖动的情况下，第 6、8 和 11 遍的垂直旋转角直方图], "figures/fig_11_28.svg", width: 86%)
+#fig("11.25", [左：由于能量扩散、跟踪（标记）和式（11.9）（虚线）导致的偏振损耗。右图：在存在初始 $delta Z = 0.1$ mm 垂直束流抖动的情况下，第 6、8 和 11 遍的垂直旋转角直方图], "figures/fig_11_28.png", width: 86%)
 
 #exer("11.3", [eRHIC 22 GeV ERL，从开始到结束])
 
@@ -586,9 +586,9 @@ eRHIC 120 m, 1.322 GeV 直线加速器本质上基于 CAVITE。 CAVITE\[IOPT $=$
 
 eRHIC 直线加速器仿真输入数据文件如表 11.8 所示。跟踪结果如图11.26所示。
 
-#tabimg("11.8", [输入数据文件。左：linacModule.inc，定义了 eRHIC 直线加速器的模块。右：linac.INC.dat，定义 42 模块，120 m 长 1.322 GeV 直线加速器], "figures/tab_11_7.svg", width: 90%)
+#tabimg("11.8", [输入数据文件。左：linacModule.inc，定义了 eRHIC 直线加速器的模块。右：linac.INC.dat，定义 42 模块，120 m 长 1.322 GeV 直线加速器], "figures/tab_11_7.png", width: 90%)
 
-#fig("11.26", [初始 1000 个粒子束，所有横向粒子坐标均取给定不变量$gamma u^2 + 2 alpha u u' + beta u' ""^2 = epsilon.alt_u / pi$，从直线加速器的入口到出口进行跟踪（u 代表 Y 或 Z；$epsilon.alt_Y = epsilon.alt_Z = 25 thin pi mu$m，归一化，此处为 6.622 GeV）。该图显示了直线加速器入口（会聚椭圆）和出口（发散椭圆）处的水平（左图）和垂直（右图）相空间], "figures/fig_11_29.svg", width: 86%)
+#fig("11.26", [初始 1000 个粒子束，所有横向粒子坐标均取给定不变量$gamma u^2 + 2 alpha u u' + beta u' ""^2 = epsilon.alt_u / pi$，从直线加速器的入口到出口进行跟踪（u 代表 Y 或 Z；$epsilon.alt_Y = epsilon.alt_Z = 25 thin pi mu$m，归一化，此处为 6.622 GeV）。该图显示了直线加速器入口（会聚椭圆）和出口（发散椭圆）处的水平（左图）和垂直（右图）相空间], "figures/fig_11_29.png", width: 86%)
 
 (b) eRHIC，从开始到结束。
 

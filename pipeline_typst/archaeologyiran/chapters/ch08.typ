@@ -37,9 +37,9 @@ Köhne Shahar（也称为拉瓦兹）遗址位于伊朗西北部靠近土耳其�
 圆形房屋和一个带有围墙、街道和公共开放区域的低层城镇，所有这些都可以在超过10公顷的面积上以表面痕迹的形式看到，其中一些已经被挖掘出来（图8.3-8.6）（Kleiss 和 Kroll 1979；Kroll 2005a；Summers 2013b）。Köhne Shahar 的发掘发现了 ETC II-III 阶段的陶器（图8.7），与南高加索和东安纳托利亚的陶器相当，而不是来自亚尼克特佩和 戈丁特佩的材料，加上
 
 #fig("8.3", [从南部拍摄的 Köhne Shahar（K. Alizadeh 等人，2015年：图3）（图片由 Karim Alizadeh 提供）。], "figures/fig_8.3.jpg", width-ratio: 64.0%)
-#fig("8.4", [Köhne Shahar，东部街区的挖掘结构，12J21号海沟，棕色为 III 期，灰色为 IV-V 期（Samei 和 Alizadeh 2020：图4a）（图片由 Karim Alizadeh 提供）。], "figures/fig_8.4.svg", width-ratio: 31.6%)
-#fig("8.5", [Köhne Shahar，东部街区的挖掘结构，第13I5号海沟，棕色为 III 期，灰色为 IV-V 期（Samei 和 Alizadeh 2020：图4a）。图片由卡里姆·阿里扎德提供）。], "figures/fig_8.5.svg", width-ratio: 31.6%)
-#fig("8.6", [Köhne Shahar，东部街区的挖掘结构，13J1号沟渠，棕色为 III 期，灰色为 IV-V 期（Samei 和 Alizadeh 2020：图4a）（图片由 Karim Alizadeh 提供）。], "figures/fig_8.6.svg", width-ratio: 31.8%)
+#fig("8.4", [Köhne Shahar，东部街区的挖掘结构，12J21号海沟，棕色为 III 期，灰色为 IV-V 期（Samei 和 Alizadeh 2020：图4a）（图片由 Karim Alizadeh 提供）。], "figures/fig_8.4.jpg", width-ratio: 31.6%)
+#fig("8.5", [Köhne Shahar，东部街区的挖掘结构，第13I5号海沟，棕色为 III 期，灰色为 IV-V 期（Samei 和 Alizadeh 2020：图4a）。图片由卡里姆·阿里扎德提供）。], "figures/fig_8.5.jpg", width-ratio: 31.6%)
+#fig("8.6", [Köhne Shahar，东部街区的挖掘结构，13J1号沟渠，棕色为 III 期，灰色为 IV-V 期（Samei 和 Alizadeh 2020：图4a）（图片由 Karim Alizadeh 提供）。], "figures/fig_8.6.jpg", width-ratio: 31.8%)
 #fig("8.7", [Köhne Shahar，ETC 陶器（K. Alizadeh 等人，2015年：图17-19）（图片由 Karim Alizadeh 提供）。], "figures/fig_8.7.jpg", width-ratio: 73.0%)
 罕见的 ETC 彩绘器皿与美索不达米亚上游西南部的尼尼微5号彩绘器皿之间存在着微弱的联系（K. Alizadeh 等，2015）。在曲线和直线建筑环境中也存在广泛的专业工艺生产领域（图8.4-8.6），包括使用进口沥青以及对石珠、骨头、鹿角、牛角和纺织品进行专业加工（K. Alizadeh 等人，2018b；Samei 和 Alizadeh，2020）。
 
@@ -60,13 +60,13 @@ Kohneh Pasgah 的重要地点在某个阶段会被 Khoda Afarin 大坝的水淹�
 #fig("8.12", [Kohneh Tepesi，双面燧石镰状元件（Jayez 等人，2017年：图6（照片来源：Mozhgan Jayez）。], "figures/fig_8.12.jpg", width-ratio: 50.3%)
 密集而复杂的圆形房屋（图8.13-8.14）（Summers 2013b：图9.1）。圆形建筑物的直径为3-5 m，有一些更复杂的结构，包括垃圾箱、平台、壁龛和标准化形式的烹饪装置，包括平烤箱、装有火石的下沉式火坑和石膏托盘。其中一栋建筑，即“Circle 1”，有两堵同心墙和内隔墙，建筑物之间有公共开放空间。屋顶由轻质荆条和涂抹物建造，覆盖在木制上层建筑上，并由木柱支撑。有相当多的证据表明，定居点的重要区域被烧毁，建筑物在被火灾摧毁后不断得到重建，总共有
 
-#fig("8.13", [亚尼克特佩，ETC II 15层规划（Summers 2013b：图61）（图片由 Geoffrey Summers 和 Peeters Publishing 提供）。], "figures/fig_8.13.svg", width-ratio: 92.4%)
+#fig("8.13", [亚尼克特佩，ETC II 15层规划（Summers 2013b：图61）（图片由 Geoffrey Summers 和 Peeters Publishing 提供）。], "figures/fig_8.13.jpg", width-ratio: 92.4%)
 #fig("8.14", [亚尼克特佩，ETC II 14级圆形结构（Summers 2013b：图73）（图片由 Geoffrey Summers 和 Peeters Publishing 提供）。], "figures/fig_8.14.jpg", width-ratio: 51.6%)
 ETC II 阶段的14个地层。一个巨大的石头建筑，上面覆盖着泥砖上层，既可以作为防御围墙，也可以作为通向定居点中心高架公共区域的平台。无论哪种情况，这个巨大的结构都表明了其规划和建设的一定程度的公共参与。
 
 亚尼克的早期 ETC 级别（ETC IIA）陶器包含很大比例的带有切割和切除装饰的器皿，烧制后几乎总是填充白色糊状物（图8.15）。装饰图案包括双螺旋、鸟类、高度风格化的野山羊以及几何带和面板。然而，在 ETC II 圆形建造阶段的某个时刻，有一个逐渐但明显的变化，即装饰陶器几乎完全在 ETC IIB 阶段停止。随后，随着家用器皿的不断发展，具有高度抛光黑色光泽的精美杯子的产量也有所增加。亚尼克的所有 ETC 陶器都是手工制作的。后续阶段
 
-#fig("8.15", [亚尼克特佩，ECII 陶器，带有白色填充的切割和切除装饰（Summers 2004：图9）（图片由 Geoffrey Summers 和 Peeters Publishing 提供）。], "figures/fig_8.15.svg", width-ratio: 91.6%)
+#fig("8.15", [亚尼克特佩，ECII 陶器，带有白色填充的切割和切除装饰（Summers 2004：图9）（图片由 Geoffrey Summers 和 Peeters Publishing 提供）。], "figures/fig_8.15.jpg", width-ratio: 91.6%)
 #fig("8.16", [亚尼克特佩，ETC III 直线建筑（照片来源：Charles Burney，由 Geoffrey Summers 提供）。], "figures/fig_8.16.jpg", width-ratio: 51.1%)
 ETC III 期的亚尼克的特点是建筑布局的转变，从圆形到直线形，偶尔还有两层建筑，随着时间的推移经常重建（图8.16）（2013年夏季 b：图9.3）。亚尼克的 ETC IIB 和 ETC III 级别之间可能存在不确定持续时间的间断。ETC III 结构包括与早期圆形建筑相同的内部配件，表明家庭活动的连续性。亚尼克的 ETC III 陶器展示了之前 ETC IIB 级别的发展，进一步强调朴素、未装饰的陶器。乌尔米耶湖东侧的其他早期青铜时代遗址也进行了调查，包括 Topraghli Tepe 和 Tepe Shiramin（Omrani 等，2012），这些地方的 ETC 似乎对当地文化产生了不同程度的影响。
 
@@ -84,7 +84,7 @@ ETC 存在的重要证据来自德黑兰以西的加兹温平原地区。Tepe Sh
 #sec-heading(4, [ETC 边境2：扎格罗斯中部地区])
 扎格罗斯中部最重要的具有 ETC 证据的地点是多时期的戈丁特佩土丘，位于 ETC 撞击的最南端边缘（Young 1969；Young 和 Levine 1974；Rothman 2011）。在废弃铜石并用时代晚期的椭圆形围墙（第6章）和可能的占领中断之后，ETC 定居点在戈丁的 IV 级发展起来（Rothman 2011：162；Potts 2013b：206）。在戈丁 IV 中，它从大约250年前持续了大约250年。公元前2900年，有几个建筑阶段，从 IV:2阶段的适度直线建筑开始，到 IV:1阶段的实质性结构，大部分是直线但有一些弯曲的墙壁。戈丁的大部分 ETC 设施都在使用大型两室建筑3号楼（图8.17）。3号楼的前厅两侧有黑色的长凳，一面墙上有简单的线条图案（Rothman 2011：图5.10）。前厅内有大量动物骨头和一些陶器器皿，可能是这座特殊建筑中宴会留下的遗骸。这
 
-#fig("8.17", [戈丁特佩，IV:1a2时期的规划（Rothman 2011：图5.17）（图片由 Hilary Gopnik 提供）。], "figures/fig_8.17.svg", width-ratio: 55.8%)
+#fig("8.17", [戈丁特佩，IV:1a2时期的规划（Rothman 2011：图5.17）（图片由 Hilary Gopnik 提供）。], "figures/fig_8.17.jpg", width-ratio: 55.8%)
 3号楼的后室存放着用于准备食物的物品，包括奎恩、磨石、切割工具和餐具。该建筑被解释为服务于“公共功能，可能作为祭祀或公共宴会的场所”（Rothman 2011：184）。戈丁的其他 ETC 建筑似乎都是简陋的房屋，有一系列家庭活动的证据。ETC 占领的最后阶段包括一个抹灰的白色平台，该平台可能是朝向土丘顶峰的崇拜中心的一部分。
 
 戈丁 IV 的 ETC 陶器在后续阶段中相当一致（Levine 和 Young 1987；Rothman 2011：167-174）。花盆是手工制作的，有多种颜色，包括黑色、灰棕色、灰色和浅红色。容器通常经过抛光，织物和烧制技术很基础，在低温下烧制（Henrickson 2011a），但在戈丁的 ETC 层或伊朗的其他 ETC 地点没有发现陶窑或专用工艺生产区，但戈丁的 IV:1a 层的金属加工装置可能是个例外（Rothman 2011：175）以及来自 Köhne Shahar 的重要工艺证据。戈丁 IV 级的一个新属性是在织物中加入磨碎的陶器碎片或熟料作为回火，这种做法随着 ETC 占领的结束而在戈丁停止。正如梅森和库珀（1999：27）所说，
@@ -141,7 +141,7 @@ ETC 世界中重要社会等级制度的罕见暗示并非来自伊朗，而是�
 
 我们有一些证据证明伊朗境内以及安纳托利亚和高加索地区的 ETC 定居点具有经济性（Marro 2011：301）。这一假设主要基于伊朗境外 ETC 遗址的信息（Kohl 2007：94-95；Rothman 2011：154-155；Batiuk 2013；Decaix 等人2019b，2019a），即伊朗 ETC 社区本质上是农业村庄，放牧绵羊、山羊和牛，同时种植小麦、大麦和豆类，这一点很少得到证实哈夫塔万特佩 (Summers 1982) 以及在马赞德兰的 Ghal-e Ben 更全面的报道（Fazeli Nashli 等人在 press-a 中；在 press-b 中）。对伊朗西北部 Kohneh Pasgah、Köhne Shahar、库尔特佩和其他 ETC 地点的动物群落分析（图8.20）（Davoudi 等人，2018年；Decaix 等人，2019a；Samei 等人，2019年；Samei 和 Alizadeh，2020年）表明，对绵羊和山羊的放牧非常重视，一些牛和山羊对猪的剥削可以忽略不计，对野生动物的狩猎也很少。来自南高加索 ETC 遗址的证据表明，
 
-#fig("8.20", [伊朗西北部 ETC 地点的动物群光谱，按已识别标本数量 (NISP) 和已识别标本重量 (WISP) 的百分比划分（Davoudi 等人，2018年：图3）。], "figures/fig_8.20.svg", width-ratio: 98.0%)
+#fig("8.20", [伊朗西北部 ETC 地点的动物群光谱，按已识别标本数量 (NISP) 和已识别标本重量 (WISP) 的百分比划分（Davoudi 等人，2018年：图3）。], "figures/fig_8.20.jpg", width-ratio: 98.0%)
 对谷物的依赖，高海拔地区以大麦为主，豆类等非谷类作物的证据很少，同时还存在对绵羊和山羊进行游牧放牧的因素（Hovsepyan 2015）。牛可能被用作耕犁动物，伊朗阿塞拜疆的一些 ETC 遗址（例如 Kohneh Pasgah 和哈夫塔万特佩）显示出人们更喜欢牛而不是山羊作为主要肉类资源，并且表现出表明使用牛作为役畜的病理特征（Mohaseb 和 Mashkour 2017；Decaix 等人2019a）。马赞德兰 Ghal-e Ben 的动物遗骸显示，在 ETC 占领阶段，重点关注绵羊和山羊饲养，而在 ETC 占领后，该地点养猪的频率有所增加（Fazeli Nashli 等人，见 press-a）。ETC 世界各地的泥人似乎都集中在有角的动物，尤其是牛，这表明牛可能作为役用动物以及肉类和乳制品的来源具有特殊意义（Knudsen 和 Greenberg 2019；Samei 和 Alizadeh 2020）。
 
 有迹象表明，葡萄酒对 ETC 社会很重要，Stephen Batiuk（2013；另见 Edens 1995：54）巧妙地阐述了这一观点，他提出葡萄栽培和葡萄栽培作为移民 ETC 群体所处的经济利基发挥着重要作用，同时利用葡萄酒作为一种高地位商品，使 ETC 移民能够长期维持其独特的社会身份，正如物质证据所表明的那样。有趣的是，来自 Kohneh Pasgah 的罕见 ETC 考古植物学证据包括大量烧焦的葡萄籽（图8.21）（Decaix 等人，2019a）。支持 Batiuk 观点的事实是，伊朗境内外的绝大多数 ETC 地点都位于每年降雨量400-600毫米的地区，具有丰富但相当特殊的农业潜力，非常适合葡萄栽培。恰如其分的是，葡萄栽培和葡萄栽培的最早证据来自外高加索地区，正如我们所见，ETC 的故乡（McGovern 等人，2003年；Batiuk 2013：459）。美食在定义和维持 ETC 身份方面的作用，无论是建立在饮用葡萄酒还是啤酒的基础上，都支持 Wilkinson (2014: 219) 将 ETC 解释为“另一种仪式经济”，有意识地关注房屋和家庭，而不是乌鲁克/晚期苏萨二世世界的美索不达米亚和胡齐斯坦的寺庙焦点。
@@ -151,7 +151,7 @@ ETC 世界中重要社会等级制度的罕见暗示并非来自伊朗，而是�
 #sec-heading(3, [ETC陶器——锅等于人？])
 与 ETC 世界的其他地方一样，在 ETC 占领开始时，黑色、红色和深灰色的雕刻手工陶器和圆形泥砖结构的出现，强烈暗示了新民族的入侵（Abay 2005）。伊朗新的 ETC 定居点的特点是材料发生巨大变化
 
-#fig("8.21", [Kohneh Pasgah，烧焦的水果：朴树、无花果、葡萄藤（Decaix 等人，2019b：图8）。], "figures/fig_8.21.svg", width-ratio: 92.7%)
+#fig("8.21", [Kohneh Pasgah，烧焦的水果：朴树、无花果、葡萄藤（Decaix 等人，2019b：图8）。], "figures/fig_8.21.jpg", width-ratio: 92.7%)
 文化传统，很少暗示陶器或其他风格的当地演变。正如 Mason 和 Cooper (1999: 28, 30) 所强调的那样，ETC 陶器代表了“陶器技术与该地区先前和后续实践的彻底背离”，以至于“陶器与人之间的等式似乎非常合理”。在乌尔米亚盆地，存在可能与 ETC 陶器一起发展的当地陶器风格的唯一线索是在哈桑卢 VII 级遇到的人们知之甚少的彩绘橙色陶器和哈桑阿里陶器，这些陶器是在萨尔达什特的 Barveh Tepe 的发掘中发现的（Sharifi 2020），以及在乌尔米亚盆地的调查中（Kroll 2004、2005a；Summers 2013b：167）
 
 自从首次发现 ETC 陶器以来，如何解释西南亚早期青铜时代大片地区陶器风格的相当同质性一直困扰着考古学家。在对来自 ETC 世界两端、伊朗西北部和黎凡特南部的陶器进行的回顾中，露丝·阿米兰 (Ruth Amiran，1965：165) 提出了至今仍被最广泛接受的观点：“陶器文化的传播到如此程度，需要对源自该文化发源地的民族运动进行解释，即外高加索地区”，尽管今天大多数学者可能会质疑该声明中“民族”一词的使用。事实上，“ETC 的扩张……是一场人口迁移”（Rothman 2011：142；另见 Kohl 2007：97），或者更好的是，“我们可能看到的是许多较小的向外迁移，甚至可能是在很长一段时间内向后迁移，而不是一次或几次大规模迁移”（Rothman 2011：149；Marro 2011：293）。Batiuk (2013: 452) 的细致分析还将 ETC 定居点数据解释为“多次迁移——首先是在该地区初次接触的牧民和/或商人，随后是农民在土著定居点系统的郊区定居，受到某些社会、政治或经济需求的吸引或推动”，并且从未完全融入或同化到他们的新家园。相比之下，Palumbi 和 Chataigner（2014：256；Palumbi 2019）表明，至少在某些地点和地区，包括幼发拉底河上游的阿尔斯兰特佩和戈丁特佩的坎加瓦尔河谷，从复杂的、集中组织的、拥有正式公共建筑的铜石并用时代晚期定居点，过渡到在荆条和涂抹小屋中的 ETC“棚户区”占领，可能是由原住民这些地点，特别是当地的牧民社区，他们可能“特别容易接受库拉-阿拉克斯文化体系”，这种文化适应模式可能与 ETC 运动和移民一起存在。这种特定模式可能与伊朗西北部的 ETC 遗址最为相关，那里的陶器技术和风格似乎从铜石并用时代晚期到 ETC 具有一定的连续性（Abedi 2016b）。
@@ -175,7 +175,7 @@ Mitchell Rothman (Rothman 2003b, 2011: 158) 提出，ETC 社区被吸引到南�
 
 其次，从公元前4000年起，南高加索地区的气候最适宜，使得以橡树为主的森林遍布了此前因过于干燥和寒冷而无法树木生长的地区，这可能给该地区的农业社区带来灾难性的后果：“对于依赖家畜和农作物的农民来说，森林树冠下以前可耕地的消失将导致经济困难，特别是对于需要光照的谷物作物”（Connor 和 Sagona） 2007：30-31；康纳和克瓦瓦泽2014）。在
 
-#fig("8.22", [根据乔治亚州南部伊梅拉湖和阿利戈尔湖的岩心得出的古环境变化（Connor 和 Sagona 2007年之后：图5）。], "figures/fig_8.22.svg", width-ratio: 57.7%)
+#fig("8.22", [根据乔治亚州南部伊梅拉湖和阿利戈尔湖的岩心得出的古环境变化（Connor 和 Sagona 2007年之后：图5）。], "figures/fig_8.22.jpg", width-ratio: 57.7%)
 从伊梅拉湖和阿利戈尔湖的核心来看，有明显的木炭证据表明公元前4000-3000年期间火灾大量增加（Connor 和 Sagona 2007：图3-5），这被解释为人类试图阻止林地植被蔓延到以前的耕地的结果。来自约公元前3000年，伊梅拉和阿利戈尔的记录表明，这场战斗的胜利不是人类，而是树木，其环境特点是橡树占主导地位的稀树草原，而且从公元前3000年起就缺乏湖心木炭，这表明人们在试图从森林中夺回土地的过程中已经投降。安纳托利亚东部 ETC 遗址中的熊和马鹿等野生动物群表明，在公元前四千年和三千年期间，幼发拉底河上游地区的大部分地区也被茂密的森林覆盖（Marro 2011：302）。
 
 这些有趣的环境指标肯定需要该地区及其他地区进一步的气候代理记录的支持，表明南高加索的铜石并用时代晚期和早期ETC社会在公元前四千年和三千年的气候最佳时期对环境条件的重大变化做出了反应，他们通过物理迁移到更高的地方，在那里他们发展了越来越灵活的农牧业组合，并试图通过大规模有针对性的使用火来阻止树木的蔓延。从公元前3000年开始，有迹象表明，这两种应对措施都未能支持该地区以前能够维持的农业人口，因此迁移到新牧场的吸引力实际上是不可抗拒的。正是在此时，我们看到 ETC 社区首次向南大规模扩散到安纳托利亚东南部和伊朗西北部，这绝非巧合。事实上，新定居地区（例如加兹温平原）内的许多 ETC 基金会不是建立在平原本身，而是建立在邻近的高地地区，这一事实可能表明，外来者更愿意维持他们在高加索地区适应自大约1900年以来的环境变化时所采用的混合高地农业/畜牧策略。公元前4000年。
@@ -202,10 +202,10 @@ Danti (2013a: 13, 147) 推测，伊朗西北部中世纪青铜时代的这些主
 
 伊朗西北部青铜时代中晚期的这些发展为随后的早期铁器时代的哈桑鲁、扎德卡内和科德拉等遗址的完善奠定了基础（第11章）。正如 Danti (2013a: 22) 所说，“哈桑卢 IVb 的考古文化起源于第二个千年中期，不是通过断断续续的文化变迁或浪潮移民到达的，而是通过根植于本土传统的逐步发展来实现的。”
 
-#fig("8.23", [哈桑卢，V 层柱状大厅建筑和内门（Danti 2013b：图17.6）（图片由 Michael Danti 提供）。], "figures/fig_8.23.svg", width-ratio: 91.5%)
+#fig("8.23", [哈桑卢，V 层柱状大厅建筑和内门（Danti 2013b：图17.6）（图片由 Michael Danti 提供）。], "figures/fig_8.23.jpg", width-ratio: 91.5%)
 #fig("8.24", [Bayazid Abad，石砌坟墓（Amelirad 和 Khanmohamadi 2016：图2）（照片来源：Sheler Amelirad）。], "figures/fig_8.24.jpg", width-ratio: 48.8%)
 #fig("8.25", [Bayazid Abad，从坟墓中挑选出的圆筒密封件（Amelirad 和 Khanmohamadi 2016：图1-8）（图片由 Sheler Amelirad 提供）。], "figures/fig_8.25.jpg", width-ratio: 67.4%)
-#fig("8.26", [Khanghah Gilavan，中世纪青铜时代坟墓和陪葬品（Rezalou 和 Ayremlou 2016：图9-12）（图片由 Reza Rezalou 提供）。], "figures/fig_8.26.svg", width-ratio: 80.9%)
+#fig("8.26", [Khanghah Gilavan，中世纪青铜时代坟墓和陪葬品（Rezalou 和 Ayremlou 2016：图9-12）（图片由 Reza Rezalou 提供）。], "figures/fig_8.26.jpg", width-ratio: 80.9%)
 #sec-heading(2, [伊朗中部高原，公元前3000年至公元前1250年])
 正如第6章所讨论的，伊朗中北部的人类居住区，包括加兹温平原、德黑兰和卡尚平原，从大约1970年开始，其规模和强度都经历了显著减少。公元前3400年和公元前第三个千年的大部分时间，原因尚未完全清楚（Vidale 等人，2018）。在公元前第二个千年，人类对伊朗中部高原的占领在某种程度上从这一重大的放弃或紧缩事件中恢复过来，尽管情况还远未明朗（Fazeli Nashli 和 Abbasnegad Seresty 2005；Fazeli Nashli 和 Nokandeh 2019）。
 
@@ -218,7 +218,7 @@ Danti (2013a: 13, 147) 推测，伊朗西北部中世纪青铜时代的这些主
 总之，关于伊朗中部高原平原和丘陵侧翼的青铜时代人类居住和社会的动态，我们还有很多东西需要了解。最近和正在进行的研究至少使我们能够认识到
 
 #fig("8.27", [Kafarved-Varzaneh，051号公墓的抢劫坑（Ilkhan 等人，2019年：图2）（图片由 Ilkhan Tabasom 提供）。], "figures/fig_8.27.jpg", width-ratio: 38.7%)
-#fig("8.28", [Kafarved-Varzaneh，在051号墓地挖掘出的墓葬（Ilkhan 等人，2019年：图4-5）（图片由 Ilkhan Tabasom 提供）。], "figures/fig_8.28.svg", width-ratio: 45.8%)
+#fig("8.28", [Kafarved-Varzaneh，在051号墓地挖掘出的墓葬（Ilkhan 等人，2019年：图4-5）（图片由 Ilkhan Tabasom 提供）。], "figures/fig_8.28.jpg", width-ratio: 45.8%)
 这是跨越青铜时代-铁器时代过渡时期文化连续性的重要证据，灰器陶器传统的广泛发展和采用在公元前第二个千年无缝持续。我们还可以强调跨区域联系的证据，包括公元前第二个千年中亚对陶器风格的影响（Fazeli Nashli 和 Nokandeh 2019）。
 
 #sec-heading(2, [卢里斯坦和死者的埋葬，公元前3000年至公元前1200年])
@@ -249,14 +249,14 @@ Saimarreh 河（图8.31）是卢里斯坦的主要排水特征，也是从胡齐
 
 #tabblock("8.3", [卢里斯坦、戈丁特佩与下美索不达米亚年表之间的近似对应（Haernick 2011；Henrickson 2011b：210；Potts 2013b：206；Renette 2015：图5之后）], table(columns: (0.7fr, 0.85fr, 0.85fr, 1.35fr,), align: left + top, inset: 3.6pt, stroke: 0.35pt + luma(170), table.header(thead[日期 BC], thead[卢里斯坦时期], thead[戈丁时期], thead[下美索不达米亚时期]), tcell[1600–1300], tcell[青铜时代晚期], tcell[后 III:2-III:1], tcell[卡西特], tcell[1900–1600], tcell[青铜时代中期], tcell[三：3–三：2], tcell[后来的伊辛-拉尔萨/古巴比伦语], tcell[2300–1900], tcell[早期青铜时代 IV], tcell[三：5–三：4], tcell[后来的阿卡德/古田/乌尔三世/早期的伊辛-拉尔萨], tcell[2450–2300], tcell[早期青铜时代 III], tcell[三：5], tcell[早期王朝 IIIB/早期阿卡德], tcell[2750–2450], tcell[早期青铜时代 II-III], tcell[三：6], tcell[早期王朝 II-IIIA], tcell[2800–2750], tcell[青铜时代早期II], tcell[中断], tcell[早期王朝一至二期], tcell[2900–2800], tcell[青铜时代早期II], tcell[四号], tcell[早王朝一世], tcell[3100–2900], tcell[青铜时代早期 I], tcell[VI:1和中断], tcell[杰姆代特奈斯尔/早期早期王朝一世]))
 #fig("8.32", [特佩吉扬，土丘景观（照片来源：Roger Matthews）。], "figures/fig_8.32.jpg", width-ratio: 72.0%)
-#fig("8.33", [Mir Khair，EBA I 墓葬和随葬品（Haerinck 和 Overlaet 2002：图3）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.33.svg", width-ratio: 86.0%)
+#fig("8.33", [Mir Khair，EBA I 墓葬和随葬品（Haerinck 和 Overlaet 2002：图3）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.33.jpg", width-ratio: 86.0%)
 Neumann 2014）与公元前三千年早期美索不达米亚中东部的陶器有密切的联系，特别是与西北部哈姆林地区的艾哈迈德哈图遗址以及巴格达东北部下迪亚拉山谷的遗址有密切的联系（Eickhoff 1993；Potts 2013b：207）。
 
 在 Ilam 镇西北部，Kalleh Nisar 墓地又挖掘了19座 EBA I 墓葬（Haerinck 和 Overlaet 2008）。这里的一些坟墓足够大，可以集体埋葬，其中两个有微弱的拱形屋顶。过渡性多色类型的彩绘单色和多色陶器以及圆筒印章（Vanden Berghe 和 Tourovets 1994）与西边的美索不达米亚遗址有很好的相似之处（图8.34），包括迪亚拉地区，如 Khafajah、Tell Asmar 和 Tell Agrab，以及哈姆林地区，如 Gubba、Razuk 和 Ahmad al-Hattu（Haerinck 和Overlaet 2008：27-28；Haerinck 2011：60；Potts 2013b：207）。正如 Del Bravo (2014: 134) 所指出的，EBA I-II 阶段哈姆林地区的遗址可能充当了下迪亚拉城市化定居点与卢里斯坦高地流动人口较多的中间人的角色。Kalleh Nisar 出产的金属物品，包括戒指和别针，均由特意的铜和锡合金制成，锡含量为3.5%，是西南亚任何地方最早的真正的锡青铜（Fleming 等人，2005年；Helwing 2009年）。锡可能是从附近的 Deh Hosein 矿源开采出来的，但目前尚未得到证实（Nezafati 等人，2006年、2009年；Helwing 2009年）。EBA I 日期的其他埋葬地点已在 Ilam 镇内发现（Soto Riesle 1983；Haerinck 和 Overlaet 2010b：282；Haerinck 2011：61）以及 Mir Khair 东北部的 Tepe Jarali（Thrane 1964；Haerinck 2011：68）。
 
 卢里斯坦东部霍拉马巴德附近的昆吉洞遗址发现了8个坟墓，里面至少有33个人，全部是成年人，沉积在洞口下方的斜坡上（图8.35）（Emberling et al. 2002；Haerinck 2011；Potts 2013b：207-208）。被埋葬者的龋齿程度较高，表明以农业为基础的生活方式对谷物的大量消耗，表明这些人有良好的获取农产品的机会（Emberling et al. 2002：57）。坟墓中出土的陶器包括所谓的“水果摊”和许多彩绘器皿，可与来自美索不达米亚、苏西亚那和马里安的早期王朝一类陶器相媲美。单一铅碗在马尔扬、苏萨、Ahmad al-Hattu 和 Ur 有相似之处（Haerinck 2011：71）。代赫洛兰平原上的 Aliabad 和 Musiyan 的带有彩绘陶器的坟墓似乎也可以追溯到这一阶段（Helwing and Neumann 2014：48-49）。
 
-#fig("8.34", [EBA I 双色和彩色陶器以及后来 Kalleh Nisar 的陶器（图片由 Bruno Overlaet 提供）。], "figures/fig_8.34.svg", width-ratio: 45.6%)
+#fig("8.34", [EBA I 双色和彩色陶器以及后来 Kalleh Nisar 的陶器（图片由 Bruno Overlaet 提供）。], "figures/fig_8.34.jpg", width-ratio: 45.6%)
 #fig("8.35", [Kunji 洞、坟墓 D/F 及其内容物（Emberling 等人，2002年：图6-8）（照片来源：John Speth；图片由密歇根大学人类学考古博物馆提供）。], "figures/fig_8.35.jpg", width-ratio: 94.4%)
 在 EBA I 的卢里斯坦墓葬中，金属物品相对罕见。米尔·凯尔 (Mir Khair) 和卡勒·尼萨尔 (Kalleh Nisar) 出土的刀子和匕首、斧子、戒指和手镯，全部是铜制的（图8.36）（Begemann 等人，2008年：4，图2），有一些迹象表明铜和锡合金化以生产青铜戒指、手镯和别针（Fleming 等人，2005年：37；Pigot） 2008：56-57），是西南亚最早的锡青铜器之一（Weeks 2013b：280）。Luristan 东北部 Deh Hosein 的锡源（Nezafati 等人，2009年）对于表明 EBA 锡的可能来源可能具有重要意义。戈丁特佩 (戈丁特佩) 出土的锡青铜器大约可追溯到公元100年。公元前2600年，III 级：6（框架2010：1705）。
 
@@ -273,12 +273,12 @@ Bani Surmah 坟墓中的圆筒印章（图8.39）的范围从杰姆代特奈斯�
 
 #fig("8.38", [Bani Surmah，猩红色陶器风格的彩绘陶器（Haerinck 和 Overlaet 2002：图6）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.38.jpg", width-ratio: 71.5%)
 #fig("8.39", [来自 Bani Surmah 坟墓的精选圆筒密封件和/或其现代印象（Tourovets 1996：图2、4-6、8-9）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.39.jpg", width-ratio: 64.6%)
-#fig("8.40", [卢里斯坦选定地点的墓葬物品显示了与代赫洛兰平原的联系（Haerinck 和 Overlaet 2002：图7）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.40.svg", width-ratio: 55.3%)
+#fig("8.40", [卢里斯坦选定地点的墓葬物品显示了与代赫洛兰平原的联系（Haerinck 和 Overlaet 2002：图7）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.40.jpg", width-ratio: 55.3%)
 （Henrickson 2011a；见下文）。小型 EBA I-III 遗址位于霍拉马巴德 (霍拉马巴德) 的谷底，陶器连接主要与西南部 (Hole 2007: 76-77)。
 
 在卢里斯坦东南部的科吉卢耶/Boyer-Ahmad 省 Deh Dumen 的15个石室墓穴中进行了抢救性挖掘，发现了锡青铜器皿，其中一个碗上刻有动物大师的场景，另一个碗中央浮雕着一只狮子，暗示着公元前三千年中后期与伊朗东南部的联系（图8.42-8.43）（Oudbashi）等，2016；Sołtysiak 和 Naseri，2019；
 
-#fig("8.41", [Dar Tanha，1号坟墓和随葬品显示与戈丁 III:6的联系（Haerinck 和 Overlaet 2002：图8）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.41.svg", width-ratio: 74.4%)
+#fig("8.41", [Dar Tanha，1号坟墓和随葬品显示与戈丁 III:6的联系（Haerinck 和 Overlaet 2002：图8）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.41.jpg", width-ratio: 74.4%)
 #fig("8.42", [Deh Dumen，现场和挖掘的战壕视图（Sołtysiak 等人，2019b：图2）（图片由 Reza Naseri 提供）。], "figures/fig_8.42.jpg", width-ratio: 91.6%)
 #fig("8.43", [Deh Dumen，青铜时代坟墓中的青铜器皿（Oudbashi 等人，2016年：图5a-b）（图片由 Reza Naseri 提供）。], "figures/fig_8.43.jpg", width-ratio: 84.0%)
 2019b）。该地点位于连接伊朗东南部和美索不达米亚的一条可能的路线上，途经克尔曼、法尔斯和胡齐斯坦。同一地区的 Deh Pāyeen 被掠夺地点似乎也是公元前三千年的主要墓地（Ghasemi 和 Watson 2014），而对喇嘛墓地人类遗骸的研究表明男性个体具有一定程度的流动性（Sołtysiak 等人2010a；Sołtysiak 2013；Mucheshi 和 Jafari 2016）。值得注意的是，所有这些墓地都位于扎格罗斯山脉的缓坡山坡上。
@@ -288,7 +288,7 @@ Bani Surmah 坟墓中的圆筒印章（图8.39）的范围从杰姆代特奈斯�
 #sec-heading(4, [戈丁三世：1200年的家庭生活])
 在坎加瓦尔平原的戈丁特佩 (戈丁特佩)，在 ETC 占领该地点（见上文）后经历了一段废弃事件之后，第三期第6段见证了从约1970年起新陶器风格的引入。公元前2750年，主要是轮制的单色浅黄色器皿，与公元前三千年早期的抛光手工灰黑色器皿截然不同，尽管有一些器皿继续以旧的 ETC 方式制造（R. C. Henrickson 1986, 1987, 2011a, 2011b: 251；Helwing 和 Neumann 2014：50–52）。戈丁这一时期的建筑包括多房间的泥砖住宅，戈丁第三时期的建筑持续了一千多年，结束于公元1000年。公元前1400年（图8.44）。戈丁三世千年延续的家庭生活被中断，泥砖房年久失修，地震破坏的证据表明，人类骨骼和完整的罐子埋在倒塌的砖块碎片下（Henrickson 2011b：215）。戈丁三世有意埋葬的人类全部都是成年人，这表明埋葬了
 
-#fig("8.44", [戈丁特佩，III:4c 期规划（Henrickson 2011b：图6.3）（图片由 Hilary Gopnik 提供）。], "figures/fig_8.44.svg", width-ratio: 92.9%)
+#fig("8.44", [戈丁特佩，III:4c 期规划（Henrickson 2011b：图6.3）（图片由 Hilary Gopnik 提供）。], "figures/fig_8.44.jpg", width-ratio: 92.9%)
 #fig("8.45", [戈丁特佩，绘制了 III:5时期的船只（Henrickson 2011b：图6.24）（图片由 Hilary Gopnik 提供）。], "figures/fig_8.45.jpg", width-ratio: 91.5%)
 挖掘过程中没有遇到过的地点的婴儿，以及随葬品——首先是陶器和金属器皿——暗示着某种社会分层。戈丁 III:2中的一具成人骨骼包括嵌入两块铰接椎骨中的金属矛尖，这是公元前二千年早期人际冲突的明确证据（Henrickson 2011b：235）。
 
@@ -298,8 +298,8 @@ Levine 和 Young（1987）指出，戈丁 III:6陶器与来自 Luristan 墓地�
 
 至于戈丁三世的后期阶段，对克尔曼沙赫南部的萨菲鲁扎巴德平原和东部哈辛地区的深入调查发现，公元前二千年早期和青铜时代晚期出现了定居热潮（Naseri 和 Chehri 2016；Niknami 等人2016；Niknami 和 Mirghaderi 2019）。戈丁的一个场外墓地似乎可以追溯到戈丁三世末期——一个有趣的坟墓里有一套最不寻常的木匠工具，包括锯子、刀片、凿子和锤子（图8.47）（Dellovin 2011），在某些方面与伊朗历史上证实的木工工具相似（Wulff 1966：80-88）。没有更富有
 
-#fig("8.46", [Chogha Maran，粘土密封件上的气缸密封件压痕（Pittman 2014之后：图7-8）。], "figures/fig_8.46.svg", width-ratio: 92.9%)
-#fig("8.47", [戈丁特佩，青铜时代晚期坟墓中出土的第三时期木匠工具箱（Dellovin 2011之后：图1）。], "figures/fig_8.47.svg", width-ratio: 66.0%)
+#fig("8.46", [Chogha Maran，粘土密封件上的气缸密封件压痕（Pittman 2014之后：图7-8）。], "figures/fig_8.46.jpg", width-ratio: 92.9%)
+#fig("8.47", [戈丁特佩，青铜时代晚期坟墓中出土的第三时期木匠工具箱（Dellovin 2011之后：图1）。], "figures/fig_8.47.jpg", width-ratio: 66.0%)
 伊朗中西部戈丁三世的总结可以在罗伯特·亨里克森（Robert Henrickson）的权威调查（1986：28）的结论段落中找到：
 
 戈丁 III:6-2陶器在伊朗中西部的分布变化反映了当地民族群体融入松散联邦的社会政治和经济一体化的动态过程。来自美索不达米亚低地的长途贸易和政治经济压力，加上当地经济和地理因素，促成了这一发展。即使在一体化达到最大程度、中西部高地表现出相当大的整体文化同质性时，仍然存在地区差异，这可能标志着不同的民族群体。经过一段时期的强势和相对统一后，区域组织解体为一个更简单、更地方化的经济体，随着戈丁三世传统的结束，畜牧业显然占主导地位。
@@ -307,7 +307,7 @@ Levine 和 Young（1987）指出，戈丁 III:6陶器与来自 Luristan 墓地�
 #sec-heading(3, [青铜时代早期第四代及以后的卢里斯坦])
 EBA IV 仅在海林克 I 区得到证实，即卢里斯坦西北部，那里与美索不达米亚的联系最为丰富。在 Kalleh Nisar、Darvand A、Gululal-e Galbi 和 Sardant 等遗址，所谓的“古田”类型的小型墓葬可以追溯到阿卡德晚期到伊辛-拉萨时期，跨越了公元前三千年末到二千年早期的过渡期（Haerinck 和 Overlaet 2010a：115；Potts 2013b：210-211）。随葬品材料包括由折叠青铜板制成的轴孔轴（Fleming 等人，2005年：图3）以及显示与西部美索不达米亚和东北部戈丁相连的陶器器皿（图8.48）（Begemann 等人，2008年：7-8）。锡青铜器出现在 EBA IV 时期的一些墓葬中，但比 EBA 早期阶段的情况要少得多
 
-#fig("8.48", [Kalleh Nisar，EBA IV 墓及其内容物（Begemann 等人，2008年：第2页）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.48.svg", width-ratio: 82.2%)
+#fig("8.48", [Kalleh Nisar，EBA IV 墓及其内容物（Begemann 等人，2008年：第2页）（图片由 Bruno Overlaet 提供）。], "figures/fig_8.48.jpg", width-ratio: 82.2%)
 （Bellelli 2002；Fleming 等人2005：38；Helwing 2009）。在霍拉马巴德山谷中，调查中仅发现了一处 EBA IV 日期，其占领之后，山谷中的定居中断了700年（Hole 2007：77）。
 
 卢里斯坦的 EBA 坟墓通常一直持续使用到公元前二千年（Haerinck 和 Overlaet 2004a：128），而其他新墓地的陶器与戈丁三世和特佩吉扬的青铜时代中期阶段有相似之处。从青铜时代中期开始，青铜器皿变得越来越普遍，戈丁特佩、Chigha Sabz、Tepe Jamshidi 和 Luristan 的其他遗址都证明了这一点（Potts 2013b：211）。到了青铜时代晚期，在石墓墓地埋葬死者的做法逐渐衰落，已知的例子屈指可数，例如《Pusht-e Kuh》中的萨拉布 Bagh（Haerinck 和 Overlaet 2004a：128）和《Rumishgan》中的 Zarde Savar（Schmidt 等，1989）。该地区一个重要的青铜时代晚期遗址是 Surkh Dum-e Luri，施密特在那里挖掘了一个多房间的结构（图8.49-8.51）（Schmidt 1989；van Loon 1989e）。在这个非凡的遗址中发现的大部分沉积物都可以追溯到铁器时代（第11章），包括青铜时代晚期的陶器、青铜器、带有卡西特名字的楔形文字铭文的石珠和多个圆筒印章，其中包括一个属于卡西特国王库里加尔祖（Kurigalzu）官员的一枚印章（这个名字有几个国王；Brinkman 1976：48）以及中埃兰、米坦尼和中古的其他印章亚述类型（van Loon 1989f：218-220）。
@@ -315,7 +315,7 @@ EBA IV 仅在海林克 I 区得到证实，即卢里斯坦西北部，那里与�
 呼来兰的特佩古兰土丘最初是作为新石器时代遗址定居的（第5章），在青铜时代晚期被重新占领并用作墓地，其中的陶器表明了广泛的联系，包括上美索不达米亚的哈布尔器皿以及卡西特和中埃兰风格的经典高脚杯（Thrane 1999，2001）。Khabur Ware 也出现在戈丁特佩 III:2、特佩吉扬 II 的坟墓以及 Jamshidi 和巴巴詹 (Henrickson 1987: 213)。与古兰一样，戈丁特佩 (戈丁特佩) 土丘上有一座青铜时代晚期墓地 (Dellovin 2011)，并且有一个
 
 #fig("8.49", [Surkh Dum-e Luri，1938年发掘（Schmidt 等人，1989年：第38页）（图片由芝加哥大学东方研究所提供）。], "figures/fig_8.49.jpg", width-ratio: 46.4%)
-#fig("8.50", [Surkh Dum-e Luri，2C 层平面图（Schmidt 等人，1989年：第51页）（图片由芝加哥大学东方研究所提供）。], "figures/fig_8.50.svg", width-ratio: 46.4%)
+#fig("8.50", [Surkh Dum-e Luri，2C 层平面图（Schmidt 等人，1989年：第51页）（图片由芝加哥大学东方研究所提供）。], "figures/fig_8.50.jpg", width-ratio: 46.4%)
 #fig("8.51", [Surkh Dum-e Luri，青铜时代晚期圆筒密封件（现代印象）（Schmidt 等人，1989年：第134页）（图片由芝加哥大学东方研究所提供）。], "figures/fig_8.51.jpg", width-ratio: 91.6%)
 返回青铜时代晚期的霍拉马巴德山谷（Hole 2007：77-78）和巴赫蒂亚里高地（Azadi 2015）的定居点。巴巴詹的一座坟墓包含十个青铜矛头（实际上可能是箭头 - Thrane 2001：48）、各种珠子、陶器和一个石盖，与已故的戈丁三世和吉扬二世有很好的相似之处，因此可以追溯到公元前二千年中期（Goff 1976：26；Henrickson 2011c）。在特佩吉扬 I 发掘了多个青铜时代晚期的坟墓（Contenau 和 Ghirshman 1935）。该地区的许多遗址似乎在青铜时代晚期末期已被废弃（Overlaet 2005：9）。
 
@@ -340,7 +340,7 @@ EBA IV 仅在海林克 I 区得到证实，即卢里斯坦西北部，那里与�
 
 在那次衰落之前，特别是卢里斯坦的 EBA I-II 墓葬群与当代陶器的紧密联系得到了证明，例如西北部哈姆林地区和美索不达米亚中东部的下迪亚拉的过渡性彩陶和猩红色器皿（Del Bravo 2014），这表明陶器存在着强大的联系。
 
-#fig("8.52", [美索不达米亚和卢里斯坦铜基文物的铅同位素数据（Begemann 等人，2008年：图11）。], "figures/fig_8.52.svg", width-ratio: 99.9%)
+#fig("8.52", [美索不达米亚和卢里斯坦铜基文物的铅同位素数据（Begemann 等人，2008年：图11）。], "figures/fig_8.52.jpg", width-ratio: 99.9%)
 卢里斯坦社会在将珍贵材料从高地地区经哈姆林输送到下迪亚拉及其他地区新兴的 EBA 城镇方面发挥了重要作用。这些陶器联系显然支撑着扎格罗斯侧翼的两伊边境不同地区及其异常地区之间更深层次的社会文化联系。因此，Haerinck (2011) 的 Luristan 1区遗址，包括 Bani Surmah、Kalleh Nisar 和 Mir Khair，随着时间的推移，呈现出从单个墓葬到多个墓葬的趋势，这与 Hamrin 地区遗址的类似趋势相匹配，包括 Ahmed al-Hattu 和 Kheit Qasim I（Forest 1980；Eickhoff 1993）。简而言之，只有通过在广泛的地理框架内调查其状况和作用，才能开始了解卢里斯坦的青铜时代墓地。
 
 #sec-heading(2, [青铜时代法尔斯的区域动态，公元前2900-1100年])

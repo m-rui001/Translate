@@ -35,7 +35,7 @@ $ hat(θ)_k = μ + ε_k + ζ_k $ <eq-mlm1>
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch10_ch10-0016_0_multilevel-model_col_sep.svg", width: 100%),), [图 10.1　传统随机效应模型的多级结构。])
+#fig-block((image("../figures/ch10_ch10-0016_0_multilevel-model_col_sep.png", width: 100%),), [图 10.1　传统随机效应模型的多级结构。])
 
 #v(2.0mm)
 
@@ -72,7 +72,7 @@ $ θ_k = μ + ζ_k $ <eq-mlm3>
 
 #v(2.0mm)
 
-#fig-block((image("../figures/ch10_ch10-0035_0_multilevel-model2_col_sep.svg", width: 100%),), [图 10.2　三水平元分析的多层数据结构示意图])
+#fig-block((image("../figures/ch10_ch10-0035_0_multilevel-model2_col_sep.png", width: 100%),), [图 10.2　三水平元分析的多层数据结构示意图])
 
 #v(2.0mm)
 
@@ -212,7 +212,7 @@ $ hat(θ)_(i j) = μ + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm7>
 
 #r-code("plot(i2)")
 
-#fig-block((image("../figures/ch10_ch10-0106_0_unnamed-chunk-279-1.svg", width: 55%),), [图 10.3　研究间异质性 I² 分布图])
+#fig-block((image("../figures/ch10_ch10-0106_0_unnamed-chunk-279-1.png", width: 55%),), [图 10.3　研究间异质性 I² 分布图])
 
 
 === 10.2.3　比较模型
@@ -296,7 +296,7 @@ $ hat(θ)_(i j) = θ + β x_i + ζ_((2)i j) + ζ_((3)j) + ε_(i j) $ <eq-mlm8>
 
 当一项研究中的多个效应量基于同一样本时，我们预计它们的抽样误差（分别是第 10.1 节和第 10.3 节中方程10.7和10.8中的$ε_(i j)$项）是#strong[相关的]。然而，我们的三层模型尚未捕捉到这一点。我们上面的模型假设，在聚类/研究中，采样误差之间的相关性（以及协方差）为零。或者，换句话来说，它假设#strong[在]一个集群或研究中#strong[，效应大小估计是]独立的。
 
-#fig-block((image("../figures/ch10_ch10-0146_0_multilevel-model3_col_sep.svg", width: 100%),), [图 10.4　在其原始形式中，三级（分层）模型假设研究或集群内的效应大小估计是独立的。])
+#fig-block((image("../figures/ch10_ch10-0146_0_multilevel-model3_col_sep.png", width: 100%),), [图 10.4　在其原始形式中，三级（分层）模型假设研究或集群内的效应大小估计是独立的。])
 
 因此，在本节中，我们将花一些时间讨论扩展的三层架构，即所谓的#strong[相关和层次效应]（CHE）模型@pustejovsky2021meta#h(0pt)。与我们之前的（分层）三级模型一样，CHE 模型允许根据某些共性（例如，因为它们来自相同的研究、工作组、文化区域等）将多个效应大小组合成更大的集群。
 
@@ -456,7 +456,7 @@ Hedges、Tipton 和 Jackson @hedges2010robust#h(0pt) 的 #strong[“原始”RVE
 
 #r-code("plot(cw.boot, \n     fill = \"lightblue\", \n     alpha = 0.5)")
 
-#fig-block((image("../figures/ch10_ch10-0223_0_unnamed-chunk-299-1.svg", width: 75%),), [图 10.5　聚类自助法（wild bootstrap）结果图])
+#fig-block((image("../figures/ch10_ch10-0223_0_unnamed-chunk-299-1.png", width: 75%),), [图 10.5　聚类自助法（wild bootstrap）结果图])
 
 ■
 

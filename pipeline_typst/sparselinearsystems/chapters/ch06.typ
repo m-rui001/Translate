@@ -138,7 +138,7 @@ $ L_(1:k-1, 1:k-1) U_(1:k-1, k) = A_(1:k-1, k). $
 还有其他剪枝方式。例如，若对某个 $s > 1$ 存在路径 $j arrow.r^(cal(G)(L^T)) s$ 和 $j arrow.r^(cal(G)(U)) s$，则对一切 $k > s$，*对称路径剪枝*从 $cal(G)(U)$ 和 $cal(G)(L^T)$ 中删除边 $(j arrow.r k)$。再次考虑图 6.6。中间为对称剪枝后的稀疏模式，右侧为对称路径剪枝得到的约简稀疏模式。边 $(1 arrow.r 6)$ 在 $G'(L^T)$ 或 $G'(U)$ 中不需要，因为存在路径
 $ 1 arrow.r^(cal(G)(L^T)) 2 arrow.r^(cal(G)(L^T)) 4 arrow.r^(cal(G)(L^T)) 5 arrow.r^(cal(G)(L^T)) 6 quad "和" quad 1 arrow.r^(cal(G)(U)) 3 arrow.r^(cal(G)(U)) 6. $
 
-#fig("6.6", [对称剪枝的例子。左图为 $cal(S){L + U}$，中图为对称剪枝得到的约简稀疏模式，右图为对称路径剪枝得到的约简稀疏模式。], image("../figures/fig6.6.svg", width: 90%), width: 94%)
+#fig("6.6", [对称剪枝的例子。左图为 $cal(S){L + U}$，中图为对称剪枝得到的约简稀疏模式，右图为对称路径剪枝得到的约简稀疏模式。], image("../figures/fig6.6.png", width: 90%), width: 94%)
 
 === 6.1.5　非对称矩阵的消去树
 

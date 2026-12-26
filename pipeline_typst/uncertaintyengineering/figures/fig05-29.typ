@@ -40,10 +40,9 @@
     fill: white, stroke: st(0.8pt, black))
   txt((x0 + x1) / 2, (y0 + y1) / 2 + 1, [刀具], size: 9pt)
   if with-down {
-    draw.line(P(x1 + 30, y0 + 4), P(x1 + 30, y0 + 18), stroke: st(2.4pt, black),
-      mark: (start: "stealth", end: "stealth", fill: black, scale: 0.4))
-    draw.line(P(x1 + 30, y0 + 11), P(x1 + 30, y1 - 4), stroke: st(2.4pt, black),
-      mark: (end: "stealth", fill: black, scale: 0.4))
+    // 竖直双箭头置于刀具框上方（原图位置），线宽与箭头比例协调，避免与水平箭头交叠成星状
+    draw.line(P(x1 - 22, y0 - 16), P(x1 - 22, y0 + 2), stroke: st(1.2pt, black),
+      mark: (start: "stealth", end: "stealth", fill: black, scale: 0.5))
   }
 }
 
@@ -53,8 +52,9 @@
   // ============ 左侧工艺阶段轴 ============
   arr((52, 24), (52, 420), t: 1.1pt)
   txt(20, 228, [工艺阶段], size: 10pt, rot: 270deg)
-  // 阶段编号框
-  for (yy, label) in ((34, [I]), (148, [II]), (248, [III]), (358, [IV])) {
+  // 阶段编号框（原图阶段 I 方框留空，仅 II/III/IV 标注）
+  draw.rect(P(62, 34), P(96, 68), fill: none, stroke: st(0.7pt, black))
+  for (yy, label) in ((148, "II"), (248, "III"), (358, "IV")) {
     draw.rect(P(62, yy), P(96, yy + 34), fill: none, stroke: st(0.7pt, black))
     txt(79, yy + 18, label, size: 10pt)
   }
@@ -74,7 +74,7 @@
   draw.line(P(150, 106), P(580, 106), stroke: (paint: black, thickness: 0.5pt, dash: (4pt, 3pt)))
   // 刀具
   toolbox(150, 22, 240, 52)
-  draw.line(P(172, 12), P(172, 30), stroke: st(2.6pt, black), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.4))
+  draw.line(P(172, 8), P(172, 32), stroke: st(1.2pt, black), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.5))
   arr((212, 28), (250, 28), t: 4.2pt)
   txt(536, 36, [管], size: 9pt)
   // 管右端断开斜线
@@ -89,19 +89,18 @@
   draw.line(P(118, 152), P(160, 158), P(160, 168), close: true, fill: rgb("#c8c8c8"), stroke: none)
   // 管上小的凸起（成形特征）
   draw.line(P(258, 152), P(266, 164), P(276, 164), P(284, 152), close: true, fill: rgb("#8a8a8a"), stroke: none)
-  // 芯棒（中间一段）
+  // 芯棒（中间一段；原图本阶段不标“芯棒”文字）
   draw.rect(P(240, 182), P(492, 216), fill: rgb("#9a9a9a"), stroke: none)
-  txt(300, 200, [芯棒], size: 9pt, fill: white)
   draw.circle(P(474, 199), radius: 3.5 * u, fill: white, stroke: none)
   // 两个深黑夹紧块
   draw.rect(P(300, 182), P(330, 218), fill: rgb("#111111"), stroke: none)
   draw.rect(P(446, 182), P(476, 218), fill: rgb("#111111"), stroke: none)
   // 夹具（左侧小块）
   draw.rect(P(110, 176), P(122, 200), fill: rgb("#b8b8b8"), stroke: st(0.5pt, rgb("#666666")))
-  ln((126, 194), (240, 198), t: 0.7pt)
+  ln((136, 236), (120, 204), t: 0.7pt)
   // 箭头与标记
   arr((264, 198), (230, 198), t: 1.4pt)
-  txt(166, 196, [夹紧夹具], size: 9pt)
+  txt(168, 238, [夹紧夹具], size: 9pt)
   txt(602, 190, [功能], size: 9pt, anchor: "west")
   txt(602, 214, [材料], size: 9pt, anchor: "west")
   // 虚线
@@ -139,12 +138,13 @@
   // 黑块
   draw.rect(P(248, 390), P(276, 420), fill: rgb("#111111"), stroke: none)
   draw.rect(P(344, 390), P(372, 420), fill: rgb("#111111"), stroke: none)
-  // F_pre 预紧力双箭头
-  draw.line(P(286, 405), P(334, 405), stroke: st(1pt, black), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.4))
+  // F_pre 预紧力双箭头（由两侧夹块指向中间）
+  arr((284, 405), (306, 405), t: 1pt)
+  arr((336, 405), (314, 405), t: 1pt)
   txt(310, 392, [$F_"pre"$], size: 9pt)
   // 刀具
-  toolbox(516, 366, 620, 394, with-down: true)
-  arr((615, 376), (650, 376), t: 4pt)
+  toolbox(500, 366, 604, 394, with-down: true)
+  arr((599, 376), (634, 376), t: 4pt)
   // 虚线
   draw.line(P(112, 424), P(560, 424), stroke: (paint: black, thickness: 0.5pt, dash: (4pt, 3pt)))
   arr((602, 420), (636, 420), t: 1.2pt)

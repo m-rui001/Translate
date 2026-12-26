@@ -477,7 +477,7 @@ Jørgensen 和 Sjøberg #super([958]); 的一项研究调查了开发人员预�
 
 #codeblock[#raw("library(\"segmented\")\nplot(t2$fortnight, t2$freq, type=\"l\", col=pal_col[2], xaxs=\"i\",\n        xlab=\"Fortnights\", ylab=\"Recalls\\n\")\nal_mod=glm(freq ~ fortnight, data=t2) # 像往常一样拟合模型", block: true)]
 
-#fig("figures/11.24.svg", [图 11.24　由 cpt.mean 检测到的变点，上方使用 method="AMOC"，下方使用 method="PELT"。数据来自 Alemzadeh 等人#super([30]);。], 68.7%)
+#fig("figures/11.24.png", [图 11.24　由 cpt.mean 检测到的变点，上方使用 method="AMOC"，下方使用 method="PELT"。数据来自 Alemzadeh 等人#super([30]);。], 68.7%)
 
 当变点的位置已知，或者 #raw("segmented", lang: "r"); 函数未能找到合理的拟合时，可以使用 #raw("glm", lang: "r"); 对突变进行建模，从而有效地拟合多个方程；即在每个不连续点分隔的区间内使用一个方程。虽然每个方程都可以通过对 #raw("glm", lang: "r"); 的独立调用来拟合，但也可以构建一个包含每个不连续点的单一模型。
 
@@ -954,7 +954,7 @@ Nagappan、Zeller、Zimmermann、Herzig 和 Murphy#super([1345]);进行的一项
 
 拟合回归模型的传统技术涉及最小化某种指定的误差度量，其中误差定义为实际值与预测值之间的差值，例如平方误差和，其方程为：
 
-#fig("figures/11.47.svg", [图 11.47　表 11.3 中所列函数的示例图。这些方程可以反转，因此它们从高处开始并向下延伸。], 57.4%)
+#fig("figures/11.47.png", [图 11.47　表 11.3 中所列函数的示例图。这些方程可以反转，因此它们从高处开始并向下延伸。], 57.4%)
 
 (yi −ˆyi)#super([2]);SSE =惩罚回归修改了该方程，以包含模型中 P 个系数（下式中的 β）的惩罚项（下式中的 λ）。(yi −ˆyi)#super([2]); +λ1SSEenet =这种同时使用一阶和二阶惩罚项的技术被称为弹性网络。当仅使用一阶项 λ1 时，它被称为最小绝对收缩和选择算子方法（lasso）。当仅使用二阶项 λ2 时，它被称为岭回归。
 

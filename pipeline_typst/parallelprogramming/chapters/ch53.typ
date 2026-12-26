@@ -131,7 +131,7 @@ MPI 的典型应用来自计算科学与工程，如 N 体问题、空气动力�
 
 引入 `MPI_Comm_rank` 作为区分 MPI 进程的方式。要求学生写一个只有某进程打印 `MPI_Comm_size` 输出的程序。
 
-#figure(image("../figures/picirc.svg", width: 65%), caption: [用黎曼和计算 $pi/4$])
+#figure(image("../figures/picirc.png", width: 65%), caption: [用黎曼和计算 $pi/4$])
 
 有不同执行但不一定有不同数据，是“函数式并行”的情况。此时可布置的例子很少。例如用黎曼和计算积分（$pi/4 = integral_0^1 sqrt(1-x^2) d x$ 是流行例子）需要最后求和集合操作，此时尚未教。
 
@@ -153,7 +153,7 @@ MPI 的典型应用来自计算科学与工程，如 N 体问题、空气动力�
 
 作为下面点对点例程讨论的动机，现在引入分布式数据概念。最简单形式中，并行程序操作维数超过任何单进程内存的线性数组。
 
-#figbox("53.1", image("../figures/mpi-array.svg", width: 72%), [分布式数组与多个局部数组])
+#figbox("53.1", image("../figures/mpi-array.png", width: 72%), [分布式数组与多个局部数组])
 
 讲师强调分布式数组的全局结构只“在程序员心中”：每个 MPI 进程看到索引从零开始的数组。给出以下代码片段供学生后续练习使用：
 
@@ -175,7 +175,7 @@ for (int ilocal=0; ilocal<nlocal; ilocal++) {
 
 在“所有者计算”体制下，存储位置 $y_i$ 的进程执行该量完整计算，我们看到需要通信来计算 $y$ 局部部分的首尾元素：
 
-#figure(image("../figures/threepoint.svg", width: 72%))
+#figure(image("../figures/threepoint.png", width: 72%))
 
 然后说明这种数据传输在 MPI 中通过双边发送/接收对实现。
 

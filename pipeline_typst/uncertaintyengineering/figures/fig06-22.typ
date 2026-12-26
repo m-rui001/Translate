@@ -47,28 +47,40 @@
   let ytop = 150
   ln((80, ytop), (680, ytop), t: 0.8pt)
 
-  // 阴影区边界曲线
+  // 阴影区：顶部为设计性能水平线 ytop，下边界为波动曲线；内部另有一条平滑上界曲线
   let x0 = 236
   let x1 = 586
-  let upper = ((236, 150), (330, 160), (420, 195), (490, 210), (540, 190), (586, 150))
   let lower = ((236, 300), (262, 292), (290, 268), (330, 250), (360, 240), (400, 238),
     (440, 232), (470, 236), (500, 220), (530, 200), (560, 175), (586, 150))
-  // 阴影填充
-  let pts = ()
-  for (xx, yy) in upper { pts.push(P(xx, yy)) }
+  let smooth = ((236, 300), (280, 274), (330, 250), (380, 226), (430, 204), (480, 186),
+    (520, 170), (555, 158), (580, 150))
+  // 阴影填充（水平顶边 + 波动下边界）
+  let pts = ((x0, ytop), (x1, ytop))
   for i in range(lower.len() - 1, step: -1) {
     let (xx, yy) = lower.at(i)
-    pts.push(P(xx, yy))
+    pts.push((xx, yy))
   }
-  draw.line(..pts, close: true, fill: rgb("#cfcfcf"), stroke: none)
-  // 阴影斜线
-  let d = (x0 - 300)
-  while d < (x1 - x0) {
-    let xx = x0 + calc.max(0, d)
-    draw.line(P(xx, 300), P(xx + 210, 150), stroke: st(0.6pt, rgb("#555555")))
-    d += 42
+  draw.line(..pts.map(p => P(p.at(0), p.at(1))), close: true, fill: rgb("#cfcfcf"), stroke: st(0.3pt, rgb("#cfcfcf")))
+  // 阴影斜线（陡斜线，裁剪在阴影区内）
+  let slope = 0.24
+  let xt = x0
+  while xt <= x1 + slope * (300 - ytop) {
+    let seg = ()
+    for k in range(0, 160) {
+      let yy = ytop + k * (300 - ytop) / 159
+      let xx = xt - slope * (yy - ytop)
+      if xx >= x0 and xx <= x1 and yy <= interp(xx, lower) {
+        seg.push((xx, yy))
+      } else if seg.len() > 0 {
+        break
+      }
+    }
+    if seg.len() > 1 {
+      draw.line(..seg.map(p => P(p.at(0), p.at(1))), stroke: st(0.6pt, rgb("#555555")))
+    }
+    xt += 38
   }
-  // 上下边界曲线（细黑）
+  // 下边界曲线与内部平滑曲线
   let drawcurve(tab) = {
     let p = ()
     for i in range(0, 200) {
@@ -77,8 +89,8 @@
     }
     draw.line(..p, stroke: st(1pt, black))
   }
-  drawcurve(upper)
   drawcurve(lower)
+  draw.line(..smooth.map(p => P(p.at(0), p.at(1))), stroke: st(0.9pt, rgb("#666666")))
 
   // t_pre / t_post 竖线
   ln((x0, 374), (x0, 140), t: 0.8pt)

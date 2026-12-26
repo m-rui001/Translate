@@ -128,7 +128,7 @@ upright("subject to") & quad upright(bold(A)) upright(bold(X)) - upright(bold(B)
 
 #ueq($ f \( x \) = x^2 + 3 sin^2 \( x \) . $)
 
-#ufig-box([#image("data/shot_pl_inequality.svg", width: 78%)], caption: [函数 $f(x) = x^2 + 3 sin^2 x$ 的图像。])
+#ufig-box([#image("data/shot_pl_inequality.png", width: 78%)], caption: [函数 $f(x) = x^2 + 3 sin^2 x$ 的图像。])
 
 通过观察到对于 $a = pi / 4$、$b = frac(3 pi, 4)$，有
 

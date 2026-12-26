@@ -26,7 +26,7 @@
 
 学校结构体现了贝加莫会议对建筑师新培训的建议：它摆脱任何预先确定的方法，
 
-#fig("8.2", [CIAM 暑期学校学生设计（1949）。引自《Architects’ Journal》，1949 年 9 月 15 日，276–7。由《Architects’ Journal》提供。], "figures/fig_8.2.svg")
+#fig("8.2", [CIAM 暑期学校学生设计（1949）。引自《Architects’ Journal》，1949 年 9 月 15 日，276–7。由《Architects’ Journal》提供。], "figures/fig_8.2.png")
 
 倾向于一种开放的教学经验，学生、导师与各学科专家可以共享。
 

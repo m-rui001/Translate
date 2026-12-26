@@ -1,12 +1,12 @@
 // =====================================================================
 // 图 6.17 —— 成形设备/工艺的“自由度—灵活性”分类矩阵（连续/非连续成形过程）
-// 原图：figures/fig06-17.png（901×733）
+// 原图：figures/fig06-17.png（901×701）
 // 说明：2 行 × 3 列分类框，机械原理图标为简化矢量示意。
 // =====================================================================
 #import "@preview/cetz:0.5.3": canvas, draw
 
 #let W = 901
-#let H = 733
+#let H = 701
 #let wcm = 14.5
 #let u = wcm / W
 #let P(x, y) = (x * u, -y * u)
@@ -49,28 +49,28 @@
   let hy = y0 + 44
   draw.rect(P(x0, y0), P(x1, hy), fill: hdr-fill, stroke: st(1pt, black))
   txt((x0 + x1) / 2, y0 + 22, header, size: 11pt, fill: black)
-  icon((x0 + x1) / 2, y0 + (if y0 > 400 { 108 } else { 122 }))
+  icon((x0 + x1) / 2, y0 + (if y0 > 400 { 104 } else { 130 }))
   let n = bottom.len()
-  let lh = 24
+  let lh = 22
   for (i, s) in bottom.enumerate() {
-    txt((x0 + x1) / 2, y1 - 24 - (n - 1 - i) * lh, s, size: 10.5pt)
+    txt((x0 + x1) / 2, y1 - 16 - (n - 1 - i) * lh, s, size: 10.5pt)
   }
 }
 
 #context canvas({
   draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
 
-  // ---------- 顶部黑色横幅（带燕尾/箭头尾） ----------
-  draw.line(P(0, 0), P(890, 0), P(880, 36), P(860, 72), P(10, 72), P(0, 36), close: true, fill: rgb("#111111"), stroke: none)
-  txt(455, 36, [设备、产品与工艺灵活性], size: 15pt, fill: white)
+  // ---------- 顶部黑色横幅（右侧带斜角箭尾） ----------
+  draw.line(P(9, 26), P(811, 26), P(811, 8), P(889, 58), P(9, 58), close: true, fill: rgb("#111111"), stroke: none)
+  txt(430, 42, [设备、产品与工艺灵活性], size: 13pt, fill: white)
   // 第一行灰色带
-  draw.rect(P(0, 80), P(900, 132), fill: rgb("#e4e4e4"), stroke: none)
-  txt(450, 106, [连续成形过程], size: 11.5pt, fill: black)
+  draw.rect(P(9, 74), P(889, 128), fill: rgb("#e4e4e4"), stroke: none)
+  txt(450, 101, [连续成形过程], size: 11.5pt, fill: black)
 
   // ============ 第一行（连续） ============
   // 1 自由度：旋转
   cell(2, 140, 250, 382, [1 自由度], (cx, cy) => {
-    txt(cx, cy - 80, [旋转], size: 10.5pt)
+    txt(cx, cy - 70, [旋转], size: 10.5pt)
     // 上下两滚轮
     for sy in (-34, 34) {
       draw.circle(P(cx, cy + sy), radius: 22 * u, fill: rgb("#e8e8e8"), stroke: st(0.9pt, black))
@@ -85,7 +85,7 @@
 
   // 2 自由度：旋转+平移
   cell(318, 140, 566, 382, [2 自由度], (cx, cy) => {
-    txt(cx, cy - 80, [旋转+平移], size: 10.5pt)
+    txt(cx, cy - 70, [旋转+平移], size: 10.5pt)
     for sy in (-34, 34) {
       draw.circle(P(cx, cy + sy), radius: 22 * u, fill: rgb("#e8e8e8"), stroke: st(0.9pt, black))
       draw.circle(P(cx, cy + sy), radius: 4 * u, fill: black, stroke: none)
@@ -97,7 +97,7 @@
 
   // 3 自由度：2 旋转 + 1 平移
   cell(634, 140, 896, 382, [3 自由度], (cx, cy) => {
-    txt(cx, cy - 80, [2 旋转+1 平移], size: 10.5pt)
+    txt(cx, cy - 70, [2 旋转+1 平移], size: 10.5pt)
     // 球面（椭圆）+ 三轴箭头 + 弯曲板
     draw.circle(P(cx + 4, cy + 4), radius: (26 * u, 42 * u), fill: rgb("#dcdcdc"), stroke: st(0.9pt, black))
     arrow2((cx - 22, cy + 2), (cx + 24, cy + 2), t: 1pt)
@@ -115,18 +115,18 @@
   // ============ 第二行（非连续） ============
   // 1 自由度：平移（拉深）
   cell(2, 464, 268, 648, [1 自由度], (cx, cy) => {
-    txt(cx, cy - 64, [平移], size: 10.5pt)
+    txt(cx, cy - 47, [平移], size: 10.5pt)
     // U 形模具（左右灰块）+ 压头向下箭头
     draw.rect(P(cx - 58, cy - 20), P(cx - 40, cy + 42), fill: rgb("#8a8a8a"), stroke: none)
     draw.rect(P(cx + 40, cy - 20), P(cx + 58, cy + 42), fill: rgb("#8a8a8a"), stroke: none)
     draw.rect(P(cx - 58, cy + 34), P(cx + 58, cy + 46), fill: rgb("#777777"), stroke: none)
     draw.rect(P(cx - 24, cy - 26), P(cx + 24, cy + 14), fill: rgb("#bcbcbc"), stroke: st(0.8pt, black))
-    draw.line(P(cx, cy - 40), P(cx, cy + 30), stroke: st(2pt, white), mark: (end: "stealth", fill: white, scale: 0.5))
-  }, ([例如拉深],), hdr-fill: rgb("#b8b8b8"))
+    draw.line(P(cx, cy - 30), P(cx, cy + 30), stroke: st(2pt, rgb("#333333")), mark: (end: "stealth", fill: rgb("#333333"), scale: 0.5))
+  }, ([例如拉深　拉深],), hdr-fill: rgb("#b8b8b8"))
 
   // 2 自由度：旋转+平移（摆动辊压）
   cell(304, 464, 604, 648, [2 自由度], (cx, cy) => {
-    txt(cx, cy - 64, [旋转+平移], size: 10.5pt)
+    txt(cx, cy - 47, [旋转+平移], size: 10.5pt)
     // 倾斜灰块 + 双向弯箭头 + 底座弧形
     draw.line(P(cx - 26, cy - 34), P(cx + 20, cy - 22), P(cx + 12, cy + 10), P(cx - 34, cy - 2), close: true, fill: rgb("#9a9a9a"), stroke: st(0.8pt, black))
     rot-arrow(cx - 4, cy - 10, 20, -70, 70)
@@ -137,17 +137,20 @@
 
   // 3 自由度：3 个平移（单点渐进成形）
   cell(608, 464, 896, 648, [3 自由度], (cx, cy) => {
-    txt(cx, cy - 64, [3 个平移], size: 10.5pt)
-    draw.line(P(cx + 8, cy + 20), P(cx + 8, cy - 26), P(cx + 18, cy - 36), P(cx + 34, cy - 36), P(cx + 44, cy - 26), P(cx + 44, cy + 20), stroke: st(1.1pt, black))
-    arrow2((cx - 10, cy - 12), (cx + 38, cy - 12), t: 1pt)
-    arrow2((cx + 14, cy - 26), (cx + 14, cy + 18), t: 1pt)
-    arrow2((cx - 34, cy + 2), (cx - 6, cy + 2), t: 1pt)
-    for d in (-1, 1) {
-      draw.line(P(cx - 40, cy + 2 + d * 8), P(cx - 30, cy + 2), stroke: st(1pt, black))
-    }
-  }, ([例如单点渐进成形],), hdr-fill: rgb("#9a9a9a"))
+    txt(cx, cy - 47, [3 个平移], size: 10.5pt)
+    // 板材（水平线）与其下方的鼓起成形区（圆弧顶 + 平底）
+    let dome = ((cx - 22, cy + 26), (cx - 22, cy + 2), (cx - 16, cy - 6), (cx - 8, cy - 10),
+      (cx + 8, cy - 10), (cx + 16, cy - 6), (cx + 22, cy + 2), (cx + 22, cy + 26))
+    draw.line(..dome.map(p => P(p.at(0), p.at(1))), close: true, fill: rgb("#d8d8d8"), stroke: st(0.9pt, black))
+    draw.line(P(cx - 48, cy - 10), P(cx + 54, cy - 10), stroke: st(1.2pt, black))
+    // 三向平移箭头（坐标架示意）
+    let axis(a, b) = draw.line(P(a.at(0), a.at(1)), P(b.at(0), b.at(1)), stroke: st(1pt, black), mark: (end: "stealth", fill: black, scale: 0.38))
+    axis((cx - 64, cy - 2), (cx - 86, cy - 16))
+    axis((cx - 64, cy - 2), (cx - 74, cy + 26))
+    axis((cx - 64, cy - 2), (cx - 48, cy + 28))
+  }, ([例如单点], [渐进　成形]), hdr-fill: rgb("#9a9a9a"))
 
-  // ---------- 底部黑色燕尾横幅 ----------
-  draw.line(P(0, 660), P(880, 660), P(901, 700), P(860, 700), P(901, 733), P(0, 733), close: true, fill: rgb("#111111"), stroke: none)
-  txt(455, 700, [需求灵活性], size: 15pt, fill: white)
+  // ---------- 底部黑色横幅（左侧带下斜箭尾） ----------
+  draw.line(P(0, 648), P(889, 648), P(889, 677), P(98, 677), P(98, 693), close: true, fill: rgb("#111111"), stroke: none)
+  txt(450, 663, [需求　灵活性], size: 13pt, fill: white)
 })

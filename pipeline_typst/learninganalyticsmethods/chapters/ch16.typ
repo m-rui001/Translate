@@ -86,7 +86,7 @@
 
 #codeimg("code/ch16_07.png")
 
-#imgfig("1", [使用 plot 函数得到的 \[52\] 数据集 Replies 的图], "figures/ch16_01.svg", width: 86%)
+#imgfig("1", [使用 plot 函数得到的 \[52\] 数据集 Replies 的图], "figures/ch16_01.png", width: 86%)
 
 任何时候都可以对图应用社区检测算法。在图 1 中，我们观察到图不连通且有向。因此只能应用一部分社区发现算法，如 Girvan–Newman、Infomap、标签传播或 Walktrap（注意 R 会为 Girvan–Newman 触发警告，因为边权重在模块度计算和边介数社区检测中含义不同）。为本例目的，我们将应用 Infomap 算法——由于它基于随机游走，我们提供随机种子以便复现。
 
@@ -94,48 +94,48 @@
 
 对 `cluster_infomap()` 函数的基本调用接受图作为参数（其他参数包括边权重、节点权重、划分网络的尝试次数以及是否需要计算模块度；本例函数默认把 `weight` 边属性作为边权重），并返回一个社区对象。我们可以观察其结构：
 
-#codeimg("figures/code_ch16_09.svg")
-#codeimg("figures/code_ch16_10.svg")
+#codeimg("code/ch16_09.png")
+#codeimg("code/ch16_10.png")
 
 社区对象的属性包括每个节点所属的组、描述随机游走者一步的编码长度或平均长度（该参数仅在随机游走算法中取值）、节点名、节点数以及用于把网络划分为社区的算法。还可以使用不同函数（如 `length()`、`sizes()` 或 `membership()`）访问社区对象的值，分别返回社区数、每个社区大小和每个节点的归属。此时可以绘制图和社区（图 2）：
 
-#codeimg("figures/code_ch16_11.svg")
+#codeimg("code/ch16_11.png")
 
-#imgfig("2", [使用 Infomap 社区发现算法从 Replies 数据集涌现的社区], "figures/ch16_02.svg", width: 86%)
+#imgfig("2", [使用 Infomap 社区发现算法从 Replies 数据集涌现的社区], "figures/ch16_02.png", width: 86%)
 
 更多细节见 `help(plot.communities)`；该方法接受 `communities` 对象作为第一参数、`igraph` 对象作为第二参数。默认情况下，它为每个社区用不同颜色给节点及其周围“气泡”着色，并用红色标记跨社区边。在许多网络中这会产生非常重叠且不清晰的图。
 
 由于图 2 尚未提供有用信息，我们必须清理图。首先，我们通过合并节点间的多条边为单一权重（本例并非严格必需，因为原始边数据已包含计算的权重）并去除自边来简化图。此外，由于孤立节点不属于任何社区（它们自成一社区），可以从图中移除它们。然后对简化图重新计算 Infomap 聚类并再次绘制（图 3）。我们看到自环和重复边已消失。
 
-#codeimg("figures/code_ch16_12.svg")
+#codeimg("code/ch16_12.png")
 
 现在可以进一步改进图的可视化以更好突出社区：
 
-#imgfig("3", [使用 Infomap 社区发现算法从简化 Replies 数据集涌现的社区可视化], "figures/ch16_03.svg", width: 86%)
+#imgfig("3", [使用 Infomap 社区发现算法从简化 Replies 数据集涌现的社区可视化], "figures/ch16_03.png", width: 86%)
 
-#codeimg("figures/code_ch16_13.svg")
+#codeimg("code/ch16_13.png")
 
 我们将很快介绍更高级的可视化工具。
 
-#imgfig("4", [简化图的微调可视化], "figures/ch16_04.svg", width: 86%)
+#imgfig("4", [简化图的微调可视化], "figures/ch16_04.png", width: 86%)
 
-#codeimg("figures/code_ch16_14.svg")
+#codeimg("code/ch16_14.png")
 
 从图 4 可清楚观察到 19 个社区，其中 18 个对应学生小组，剩余一个（图中部）对应课程教师。即使在这种具有相对清晰模块结构的网络中，不同社区检测算法也可能返回不同结果。例如，`cluster_spinglass()`（允许通过 gamma 参数调整存在边与缺失边的重要性）返回不同划分：
 
-#codeimg("figures/code_ch16_15.svg")
+#codeimg("code/ch16_15.png")
 
-#imgfig("5", [用 spinglass 社区得到的简化图可视化], "figures/ch16_05.svg", width: 86%)
+#imgfig("5", [用 spinglass 社区得到的简化图可视化], "figures/ch16_05.png", width: 86%)
 
-#codeimg("figures/code_ch16_16.svg")
+#codeimg("code/ch16_16.png")
 
 图 5 显示教师现在被纳入一个学生社区，另一个学生小组中一个连接较弱的成员分裂为自己的社区；两个没有直接桥接边的组也被聚在一起。这种行为在块建模中更常见（块建模寻找连接相似性而非直接链接来识别群体），但也可能出现在标准社区检测方法中。
 
 此外，还可以通过只绘制社区及其相互间关系进一步简化网络图。为此，我们使用 Infomap 聚类构建一个凝聚图，其中每个节点概括该社区所有成员的信息（图 6）。
 
-#codeimg("figures/code_ch16_17.svg")
+#codeimg("code/ch16_17.png")
 
-#imgfig("6", [使用简化版 Replies 数据集显示 Infomap 社区之间链接的网络图], "figures/ch16_06.svg", width: 82%)
+#imgfig("6", [使用简化版 Replies 数据集显示 Infomap 社区之间链接的网络图], "figures/ch16_06.png", width: 82%)
 
 还值得注意的是，`igraph` 包含一个函数 `compare()`，接受来自不同划分方法的不同社区对象，并允许基于不同方法比较它们，如信息变异、归一化互信息、分裂–合并距离或 Rand 与调整 Rand 指数。这里我们没有包含示例，因为解释结果需要关于比较度量的额外知识，但可参见 `help(igraph::compare)` 的参考文献。
 
@@ -145,65 +145,65 @@
 
 === 4.1.1　visNetwork
 
-#codeimg("figures/code_ch16_18.svg")
-#codeimg("figures/code_ch16_19.svg")
+#codeimg("code/ch16_18.png")
+#codeimg("code/ch16_19.png")
 
 然后需要构建 `visNetwork` 能读取的数据集。为此，需要创建一个包含所有原始数据（本例为对应简化图的数据集）的数据框，并向其中添加每个节点所属的组。创建该数据框的第一步是构建包含节点社区（列 `group`）和节点 id 列表的数据框，最后一行把行号重置为从 1 开始的序列。这一步关键的是要把表示组分配的列重命名为 `group`，因为该字段会被 `visNetwork` 内部解释为网络的不同社区。
 
-#codeimg("figures/code_ch16_20.svg")
+#codeimg("code/ch16_20.png")
 
 `memberships` 数据框现在有一列组（社区）编号和一列原始节点 id 编号：
 
-#codeimg("figures/code_ch16_21.svg")
+#codeimg("code/ch16_21.png")
 
 接着，我们使用 `as_data_frame` 函数获取原始节点和边列表作为数据集。虽然可以用参数 `what = "both"` 一步提取两个数据集，但本例分别提取以保持每个数据集所需操作的清晰。
 
-#codeimg("figures/code_ch16_22.svg")
+#codeimg("code/ch16_22.png")
 
 在节点列表中（并非绝对必要），我们把行号重置为从 1 开始的序列。之后，需要把原始 `name` 和 `User` 列重命名为 `id` 和 `title`。前者允许我们使用 `memberships` 对象中的信息向数据集添加组编号，后者供 `visNetwork` 识别不同节点。
 
-#codeimg("figures/code_ch16_23.svg")
+#codeimg("code/ch16_23.png")
 
 最后，把节点数据集与成员关系数据集合并。
 
-#codeimg("figures/code_ch16_24.svg")
+#codeimg("code/ch16_24.png")
 
 为可视化目的，我们添加一列表示可视化中节点的大小。
 
-#codeimg("figures/code_ch16_25.svg")
+#codeimg("code/ch16_25.png")
 
 最后进行图的交互式可视化。为此，我们调用 `visNetwork` 函数，并把不同可视化选项（`|>`）管道应用于可视化对象：（1）手动随机种子确保可复现；（2）图例在查看器右侧显示不同社区；（3）选中时高亮连接节点，并允许按 `id` 和 `group` 下拉菜单选择；（4）允许在网络上拖动/缩放，导航按钮显示在查看器下方（见图 7）。
 
-#codeimg("figures/code_ch16_26.svg")
+#codeimg("code/ch16_26.png")
 
-#imgfig("7", [使用 visNetwork 对简化版 Replies 数据集进行交互式可视化], "figures/ch16_07.svg", width: 86%)
+#imgfig("7", [使用 visNetwork 对简化版 Replies 数据集进行交互式可视化], "figures/ch16_07.png", width: 86%)
 
 === 4.1.2　networkD3
 
 `networkD3` 是用于网络交互式可视化的高级库。它创建 D3 网络图，也基于 `htmlwidgets` 框架，因此简化了包导出图的语法，并允许与 RStudio、RMarkdown 和 Shiny Web 应用集成。要访问其函数，首先加载库。
 
-#codeimg("figures/code_ch16_27.svg")
+#codeimg("code/ch16_27.png")
 
 `networkD3` 库的一个优点是它提供函数 `igraph_to_networkD3()`，允许直接加载 `igraph` 网络为与 `networkD3` 兼容的图。这种情况下，类似于前面的 `visNetwork` 例子，我们将可视化简化网络。我们向 `igraph_to_networkD3` 函数提供两个参数：原始 `igraph` 对象以及同样此前借助 `igraph` 获得的节点成员列表。
 
-#codeimg("figures/code_ch16_28.svg")
+#codeimg("code/ch16_28.png")
 
 类似于 `visNetwork` 例子，我们添加节点大小以改进可视化。
 
-#codeimg("figures/code_ch16_29.svg")
+#codeimg("code/ch16_29.png")
 
 最后，使用 `forceNetwork` 函数显示图。本例把交互式可视化存储在对象中，以便稍后使用 `htmlwidgets` 框架增强图例行为。下面例子无需对原始数据集作额外操作。
 
 `forceNetwork()` 函数需要边（`Links`）和节点（`Nodes`）数据框，以及边数据框中源和目标列的名称、节点数据框中节点 id 和 group 列的名称。下面代码还值得注意的是，用于显示节点大小的参数指的是列号而非列名，并且可以使用 `charge` 参数提供不同排斥值——节点排斥强度（负值）或吸引（正值）。
 
-#codeimg("figures/code_ch16_30.svg")
-#codeimg("figures/code_ch16_31.svg")
+#codeimg("code/ch16_30.png")
+#codeimg("code/ch16_31.png")
 
 在前面的可视化中，图例在放大、缩小或拖动图时会移动。修复图例的一个变通方法是使用 `htmlwidgets` 库 \[55\]。交互式可视化最终结果如图 8 所示。
 
-#codeimg("figures/code_ch16_32.svg")
+#codeimg("code/ch16_32.png")
 
-#imgfig("8", [使用 networkD3 对简化版 Replies 数据集进行交互式可视化], "figures/ch16_08.svg", width: 86%)
+#imgfig("8", [使用 networkD3 对简化版 Replies 数据集进行交互式可视化], "figures/ch16_08.png", width: 86%)
 
 = 5　结语
 

@@ -29,15 +29,15 @@
   draw.line(P(x, y - r), P(x, y - r - 15), stroke: 1.1pt + c-ink)
 }
 
-// 阀（上下弧 + 斜穿箭头）
+// 阀（上下两条向中心收拢的弧 + 斜穿箭头）
 #let valve(x, y) = {
   let top-pts = range(13).map(i => {
     let t = -1 + 2 * i / 12
-    (x + 38 * t, y - 8 - 11 * (1 - t * t))
+    (x + 38 * t, y - 22 + 22 * (1 - t * t))
   })
   let bot-pts = range(13).map(i => {
     let t = -1 + 2 * i / 12
-    (x + 38 * t, y + 8 + 11 * (1 - t * t))
+    (x + 38 * t, y + 22 - 22 * (1 - t * t))
   })
   draw.line(..top-pts.map(p => P(p.at(0), p.at(1))), stroke: 1.0pt + c-ink)
   draw.line(..bot-pts.map(p => P(p.at(0), p.at(1))), stroke: 1.0pt + c-ink)

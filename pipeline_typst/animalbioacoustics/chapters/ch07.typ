@@ -10,7 +10,7 @@
 
 虽然“声音景观”一词在文献中有不同的用法，但国际标准化组织正式将“声音景观”定义为“在特定情境下由一个人或人们感知或体验和/或理解的声学环境”，并将“声学环境”定义为“经环境修正后接收者处来自所有
 
-#imgfig("7.1", [Scopus 收录的摘要中含“soundscape”的文章数量与出版年份的关系；检索于 2022 年 6 月 10 日], "figures/fig_7_1.svg")
+#imgfig("7.1", [Scopus 收录的摘要中含“soundscape”的文章数量与出版年份的关系；检索于 2022 年 6 月 10 日], "figures/fig_7_1.png")
 声源的声音”（国际标准化组织\[ISO\] 2014）。因此，声音景观是一种需要人类聆听者的感知建构，而声学环境是一种物理现象，其频率延伸超出人类听觉极限，包括次声和超声。然而，在水下声学领域，声音景观是“环境声音在其空间、时间和频率属性以及对声场有贡献的声源类型方面的表征”（国际标准化组织\[ISO\] 2017）。因此，水下声学中的“声音景观”不需要聆听者。本质上，“声音景观”一词在文献中的用法是可变的，可能与具体研究目标有关（Scarpelli et al. 2020）。
 
 声音景观的组成部分可按其来源进行分组。动物产生的声音归类为生物声（biophony），大气或地球物理事件产生的声音构成地球声（geophony），人类活动或机械产生的声音称为人类声（anthropophony）（图7.2; Krause 2008）。机械产生的声音（包括发电机、电动机等）有时归类为技术声（technophony）（Mullet et al. 2016），这是人类声中通常与噪声污染相关的组成部分。声音景观组成部分的识别是生态声学（ecoacoustics）研究领域的关键要素，该领域研究自然声音和人为声音在空间和时间多尺度上与环境的相互关系（Farina and Gage 2017）。声音景观生态学（soundscape ecology）研究领域探讨生物与其环境之间通过声音中介的相互作用（Pijanowski et al. 2011a, b）。例如，分布在环境中的声源提供声学线索（即声音标记，soundmarks），动物可借此定向、导航和选择栖息地（Slabbekoorn and Bouton 2008）。根据声学栖息地假说（Acoustic Habitat Hypothesis），依赖声音的物种所选择和占据的栖息地表现出适合该物种功能需求的声学特征，并与其发声和接收能力相匹配（Mullet et al. 2017a）。声学栖息地专化种是指其声学栖息地独特且对其功能需求至关重要的物种，而声学栖息地泛化种占据的声学栖息地虽不那么独特但对物种功能需求仍然重要（Mullet et al. 2017a）。根据声学适应假说（Acoustic Adaptation Hypothesis），发声动物的声音进化出在动物栖息地内优化传播的特性（Morton 1975），其特征由声音景观和声音传播条件所决定。根据声学生态位假说（Acoustic Niche Hypothesis），动物进化出特定频率波段和时间模式的物种特异性声音，以最小化与其他动物和环境声音的竞争（即掩蔽）（Krause 1993）。一个有趣且相关的问题是，动物（和人类）聆听者如何理解从各个方向接收到的、在频率和时间上重叠从而相互掩蔽的无数声音。聆听者必须分离属于不同声源的部分，并合并属于同一来源的部分，才能理解
@@ -41,7 +41,7 @@ Vergne et al. 2009, 2011; Reber et al. 2017）。鳄鱼幼体在孵化前、孵�
 Catharus aurantiirostris、Arremon aurantiirostris、Phaeothlypis fulvicauda 和 Formicarius analis）。下方声谱图记录于同一地点，恰在蝉晨鸣开始之后。\# Hart et al. (2015); https://academic.oup.com/view-large/figure/79529274/ beheco\_arv018\_f0001.jpeg。依据 CC BY 3.0 发布；https://creativecommons.org/licenses/by/3.0/哺乳动物物种发声的频率对某些类群而言与其体型成反比（Bowling et al. 2017）。例如，非洲象（Loxodonta africana）和亚洲象（Elephas maximus）在次声范围内发声（即 \<20 Hz；基本频率低至 14 Hz）。这些低频鸣叫的功能是在远达 2.5 km 的距离上协调移动并宣告个体的
 
 #imgfig("7.5", [欧洲蜜蜂（Apis mellifera；a）和日本黄胡蜂（Vespa simillima xanthoptera；b）飞行声音的声谱图。声音文件来自 Kawakita and Ichikawa (2019)。意大利 Colli Euganei 一个池塘中合唱蛙类的声谱图。黄腹铃蟾（Bombina variegata）具有 500-Hz], "assets/figs/fig_7_5.png")
-#imgfig("7.6", [雄性（a）和雌性（b）美国短吻鳄（Alligator mississippiensis）可能在求偶和领域防御期间发出的吼声（Vergne et al. 2009）。修改自 Reber et al. (2017)。\# Reber et al.], "figures/fig_7_6.svg")
+#imgfig("7.6", [雄性（a）和雌性（b）美国短吻鳄（Alligator mississippiensis）可能在求偶和领域防御期间发出的吼声（Vergne et al. 2009）。修改自 Reber et al. (2017)。\# Reber et al.], "figures/fig_7_6.png")
 繁殖状态（Soltis 2010）。大象还产生通过基质传播的振动，从而为倾听的同种个体提供额外线索（Payne et al. 1986; O'Connell-Rodwell et al. 2000）。大多数空中觅食蝙蝠处于体型尺度的另一端，产生超声范围内的短回声定位鸣叫（生物声呐）（15–110 kHz），用于导航和捕猎（Fenton et al. 1998）。蝙蝠的社会性鸣叫，可能与对抗性遭遇和求偶有关，纯音和泛音，以及欧洲树蛙（Hyla arborea）从约 5 s 开始的高音调宽带声音，其强度和带宽从 13 s 起增加（c）。录音由 Marco Pesente 提供也具有延伸至超声范围的谐波特征（图 7.7; Behr and van Helversen 2004; Lattenkamp et al. 2019）。
 
 灵长类发声覆盖广泛的频率范围，从西部大猩猩（Gorilla gorilla; Salmi et al. 2013）的约 100 Hz 到倭狨（Cebuella pygmaea; Pola and Snowdon 1975）的 16 kHz。灵长类发声在群间交流中发挥重要作用，主要促进社会互动和群体移动（Cheney and Seyfarth 1996,
@@ -51,7 +51,7 @@ Catharus aurantiirostris、Arremon aurantiirostris、Phaeothlypis fulvicauda 和
 
 海洋哺乳动物，如北极熊（Ursus maritimus）、鳍足类（即海豹、海狮和海象）以及海獭（Enhydra lutris nereis）也会产生空气中声音。哺乳期的雌性北极熊在与幼崽发起或持续身体接触时，经常发出低强度、重复的脉冲声（20 Hz–2 kHz；Wemmer et al. 1976）。鳍足类产生的空气中声音主要能量\<9 kHz（图7.8）。母兽和幼崽通过各自独特的叫声相互识别，这有助于它们在群体中所有其他个体之间重新团聚（Insley et al. 2010），而雄性在争斗行为中发出各自独特的叫声（如Fernández-Juricic et al. 1999；Van Parijs and Kovacs 2002）。雌性
 
-#imgfig("7.8", [（a）新西兰毛皮海狮（Arctocephalus forsteri）和（b）澳大利亚海狮（Neophoca cinerea）发出的空气中发声。\# Erbe et al. (2017)；https://doi.org/10.1007/s40857-017-0101-z。按 CC BY 4.0 许可发布；https://creativecommons.org/licenses/by/4.0/], "figures/fig_7_8.svg")
+#imgfig("7.8", [（a）新西兰毛皮海狮（Arctocephalus forsteri）和（b）澳大利亚海狮（Neophoca cinerea）发出的空气中发声。\# Erbe et al. (2017)；https://doi.org/10.1007/s40857-017-0101-z。按 CC BY 4.0 许可发布；https://creativecommons.org/licenses/by/4.0/], "figures/fig_7_8.png")
 #imgfig("7.9", [狗吠声（a）和咩咩叫的羊（b）的声谱图示例。羊的咩叫声由一只母羊（实线框）、她的羔羊（虚线框）和一只远处的羔羊（点线框）发出], "assets/figs/fig_7_9.png")
 和幼崽海獭产生各自独特的叫声，主要能量\<5 kHz，这些叫声似乎也起到分离个体之间联络叫声的作用（McShane et al. 1995）。
 
@@ -103,7 +103,7 @@ Kaatz（2011）估计有超过1200种鱼类能产生声音，其中800种被确�
 #imgfig("7.14", [构成澳大利亚达尔文港九个鱼类合唱（50 Hz–3 kHz）的鱼类叫声声谱图。中间面板显示了合唱声级随时间的变化，以相对于日出和日落的小时数表示。日落后不久合唱活动出现峰值。图根据 Parsons et al. (2016) 的材料制作，经 Oxford University Press 许可。Parsons MJG,], "assets/figs/fig_7_14.png")
 glacialis）和南露脊鲸（E. australis）的上扫叫声（即upcall；50–235 Hz）似乎被用作联络叫声（图7.15a; Clark 1982; Parks et al. 2007）。该物种的另一种特征性叫声是强烈、短暂的宽带脉冲，能量高达16 kHz（称为枪击声）， Salgado-Kent CP, Marley SA, 等，表征达尔文港鱼类合唱的多样性与变异。ICES J Mar Sci 73:2058–2074; https://doi.org/10.1093/ icesjms/fsw037。\# International Council for the Exploration of the Sea, 2016; https://global.oup.com/academic/ rights/permissions/。版权所有。再利用需获得 OUP 许可可能作为广告叫声和/或争斗叫声由雄性个体发出（Parks et al. 2006）。然而，雌性露脊鲸有时也会发出这种声音（Gerstein et al. 2014）。觅食中的座头鲸（Megaptera novaeangliae）发出一种特征性的音调叫声
 
-#imgfig("7.15", [海洋哺乳动物声音的声谱图。（a）南露脊鲸的上行叫声。（b）座头鲸的歌声。（c）短吻真海豚（Delphinus delphis）的哨叫声和（d）咔嗒声与爆发脉冲声。（e）豹海豹（Hydrurga], "figures/fig_7_15.svg")
+#imgfig("7.15", [海洋哺乳动物声音的声谱图。（a）南露脊鲸的上行叫声。（b）座头鲸的歌声。（c）短吻真海豚（Delphinus delphis）的哨叫声和（d）咔嗒声与爆发脉冲声。（e）豹海豹（Hydrurga], "figures/fig_7_15.png")
 其基频在400 Hz至1 kHz之间（Cerchio and Dahlheim 2001），可能具有驱赶猎物、协调群体移动或将个体招募到觅食群体中的功能（Cerchio and Dahlheim 2001; Fournet et al. 2018）。
 
 leptonyx）和 (f) 罗斯海豹（Ommatophoca rossii），均在水下。\# Erbe et al. (2017); https://doi.org/10.1007/ s40857-017-0101-z。依据 CC BY 4.0 发布；https:// creativecommons.org/licenses/by/4.0/蓝鲸（Balaenoptera musculus）、弓头鲸（Balaena mysticetus）、长须鲸（Balaenoptera physalus）等将叫声组织成有规律的歌声，可持续数小时至数天。座头鲸的歌声结构尤为复杂，由多种单元组成其峰值频率在20 Hz至6 kHz之间（图7.15b; Payne and McVay 1971）。鲸歌的功能可能包括吸引雌性、雄性间互动以及远程声呐（Herman 2017; Mercado 2018）。齿鲸的回声定位咔嗒声峰值能量在约10至约150 kHz之间，用于导航和捕获猎物（Au 1993）。齿鲸的音调叫声（即哨叫声）基频在约1至约50 kHz之间，以及宽带爆发脉冲声，用于交流（图7.15c, d; Herzing 1996）。某些齿鲸物种也用咔嗒声进行交流（例如抹香鲸 Physeter macrocephalus 和鼠海豚科 Phocoenidae; Weilgart and Whitehead 1993; Clausen et al. 2010）。海豚科动物可能将其哨叫声和爆发脉冲声组织成有规律的序列（例如虎鲸 Orcinus orca, Wellard et al. 2020; 和领航鲸 Globicephala melas, Courts et al. 2020）。海豹、海狮和海象在水下发声，尤其是在繁殖季节和社会互动期间（Schusterman et al. 1966; Stirling et al. 1987; Van Parijs and Kovacs 2002）。大多数鳍足类水下发声的频率范围在10 Hz至6 kHz之间（图7.15e, f），尽管发现威德尔海豹（Leptonychotes weddellii）发出的叫声含有高达13 kHz的能量（Thomas and Kuechle 1982）。须鲸、齿鲸和鳍足类也通过跃出水面、胸鳍拍击和尾鳍拍击产生非发声性的水面生成声音（例如 Dunlop et al. 2007）。
@@ -138,7 +138,7 @@ leptonyx）和 (f) 罗斯海豹（Ommatophoca rossii），均在水下。\# Erbe
 #h2[7.4 声景随空间和时间的变化]
 声景可能在一系列空间尺度上变化，表现出时间周期（例如由于昼行性动物行为、动物周期性出现或季节性天气事件；Erbe et al. 2015; Caruso et al. 2017; McWilliam et al. 2017），或在较长时期内逐渐变化。这些变化可能是自然的，也可能直接或间接与人类活动有关。理解自然变异性对于将声景（1）用作研究动物行为的生态工具和（2）用作管理人类活动潜在影响的工具非常重要。我们对动物鸣叫功能以及自然或人为干扰的理解基于有限的观测数据（Slabbekoorn et al. 2018），因此解释声音的变化更加困难。例如，Gavrilov et al. (2012) 记录了 2002 年、2006 年和 2010 年 5 月 21 日至 27 日澳大利亚露纹角附近的水下声景。在
 
-#imgfig("7.19", [澳大利亚露纹角近海声景的功率谱密度（PSD），显示长须鲸和南极蓝鲸特征声音的声级在八年间的升高和频率的降低。图由澳大利亚珀斯科廷大学的 Sasha Gavrilov 提供], "figures/fig_7_19.svg")
+#imgfig("7.19", [澳大利亚露纹角近海声景的功率谱密度（PSD），显示长须鲸和南极蓝鲸特征声音的声级在八年间的升高和频率的降低。图由澳大利亚珀斯科廷大学的 Sasha Gavrilov 提供], "figures/fig_7_19.png")
 不同年份之间，在长须鲸和南极蓝鲸（Balaenoptera musculus intermedia）特征频率处的声级出现了增加（图 7.19）。这可能是由于鲸种群规模增加或迁徙路线改变（即更靠近记录仪）。作者进一步指出，南极蓝鲸叫声的频率因未知原因而下降。
 
 #h2[7.4.1 空间格局]
@@ -175,7 +175,7 @@ Danielsen and Heegaard (1995) 比较了印度尼西亚苏门答腊东部未受�
 
 由于已知声源通常覆盖特定频段，因此在有意选择的频段或标准倍频程或1/3倍频程频段内计算声压级是有益的。Buscaino et al. (2016) 使用中心频率从62.5 Hz到64 kHz的倍频程频带级（OBLs）来研究地中海浅水海洋保护区的
 
-#imgfig("7.21", [法属波利尼西亚波拉波拉岛周围三个地点 24 小时记录期的宽带（20 Hz–22 kHz）声压级声谱图（上）和时间序列（下）。记录计划设为每 10 min 记录 60 s。注意夜间（阴影区域）声级的升高以及 60 s 片段之间声级的强烈波动（Bertucci et al. 2020）。], "figures/fig_7_21.svg")
+#imgfig("7.21", [法属波利尼西亚波拉波拉岛周围三个地点 24 小时记录期的宽带（20 Hz–22 kHz）声压级声谱图（上）和时间序列（下）。记录计划设为每 10 min 记录 60 s。注意夜间（阴影区域）声级的升高以及 60 s 片段之间声级的强烈波动（Bertucci et al. 2020）。], "figures/fig_7_21.png")
 声景中的时间模式。由于冬季风增强和夏季鼓虾活动增加，在低频段（63 Hz–1 kHz）和高频段（4–64 kHz）OBLs中分别观察到了季节性模式。相比之下，2 kHz倍频程频带内的声级保持稳定，因为风和鼓虾的声音都进入该频段，从而减弱了季节性波动。以63和125 Hz为中心的1/3倍频程频带内的声级被欧盟委员会联合研究中心设定为船舶噪声指标（Tasker et al. 2010）。然而，浅水中的船舶噪声研究强调，自然声源（即风）和传播特性可能使这些指标在沿海地区不太有用，并且应纳入200和315 Hz的频带级，特别是在小型休闲船只频繁出没的区域（Garrett et al. 2016; Picciulin et al. 2016）。
 
 经 Springer Nature 许可转载。Bertucci F, Guerra AS, Sturny V, 等，法属波利尼西亚波拉波拉岛潟湖三个位点的初步声学评估。Environ Biol Fishes 103:891– 902; https://doi.org/10.1007/s10641-020-01000-8。\# Springer Nature, 2020。版权所有
@@ -229,7 +229,7 @@ Maglio et al.（2015）开发了一个近实时模型，显示利古里亚海中
 
 这些指数及其他指数被编写在共享软件R包中，如seewave（Sueur et al. 2008a; Sueur 2018）、soundecology（Villanueva-Rivera and Pijanowski 2018）和bioacoustics（Marchal et al. 2020）。然而，对长期录音的分析也可以旨在通过聆听、观察声谱图以及使用声音识别工具来识别各个
 
-#imgfig("7.31", [意大利萨索弗拉蒂诺完整自然保护区三个地点的生物声学指数（BI）和声学复杂度指数（ACI），显示出强烈的日出峰值，随后逐渐下降，并在日落时出现第二个峰值。], "figures/fig_7_31.svg")
+#imgfig("7.31", [意大利萨索弗拉蒂诺完整自然保护区三个地点的生物声学指数（BI）和声学复杂度指数（ACI），显示出强烈的日出峰值，随后逐渐下降，并在日落时出现第二个峰值。], "figures/fig_7_31.png")
 物种的特征，以确定特定声音模型的存在和重现。R包monitoR（Katz et al. 2016）可用于识别用户定义的声音模型。
 
 应当指出，在两种不同环境中应用的声学指数可能产生混杂的结果，因此这些指数对环境变化和不同声景组成的稳健性受到了质疑（Harris et al. 2016; Bolgan et al. 2018a）。Parks et al.（2014）发现地震气枪脉冲干扰了熵指数，因此在大西洋中经常检测到地震勘探的区域，该指数未能准确反映物种丰富度。Bolgan et al.（2018a）评估了声学复杂度指数对鱼类声音丰度（即声音数量）和多样性（即不同叫声数量）细微变化的稳健性；两者均改变了指数值。因此，很难推断该指数的变化究竟源于鱼类丰度的变化还是鱼类物种多样性的变化。生物声和人为声在频率和时间上可以重叠，也可以随频率和时间而变化。声学指数的表现很大程度上取决于计算各种量时所使用的频率和时间分辨率，并受到时间（和空间）模式以及局部（且随时间变化的）声音传播条件的影响（Mooney et al. 2020）。因此，声学指数有时针对特定环境进行调校，限制了跨环境和跨时间的可比性。

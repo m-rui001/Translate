@@ -46,15 +46,16 @@
   draw.line(P(96, 315), P(96, 26), stroke: st(1pt, black))
   for f in (0, 5, 10, 15, 20, 25) {
     let px = XL(f)
-    draw.line(P(px, 315), P(px, 323), stroke: st(0.8pt, black))
-    txt(px, 342, str(f), size: 11.5pt)
+    draw.line(P(px, 315), P(px, 321), stroke: st(0.8pt, black))
+    txt(px, 329, str(f), size: 10.5pt)
   }
-  for i in range(5) {
+  // 显式刻度文字，避免 str(float) 出现 0.15000000000000002
+  for (i, lab) in ("0", "0.05", "0.1", "0.15", "0.2").enumerate() {
     let v = i * 0.05
     draw.line(P(96, YL(v)), P(88, YL(v)), stroke: st(0.8pt, black))
-    txt(74, YL(v), if i == 0 { "0" } else { str(v) }, size: 11.5pt)
+    txt(74, YL(v), lab, size: 11.5pt)
   }
-  txt(264, 352, [频率（Hz）], size: 12.5pt, style: "italic")
+  txt(264, 348, [频率（Hz）], size: 11.5pt, style: "italic")
   draw.content(P(34, 170), text(size: 12.5pt, style: "italic", rotate(-90deg, reflow: true)[$|dot(dot(z))_b arrow.l n|$ in m/s#super[2]]), anchor: "center", padding: 0pt)
 
   // 被动桥（灰）：低频尖峰 + 平台 + 10.5Hz 隆起
@@ -77,24 +78,24 @@
   draw-spec(pas-a, rgb("#a8a8a8"), noise: 0.0045, seed: 1)
   draw-spec(act-a, rgb("#222222"), noise: 0.0045, seed: 2)
 
-  txt(244, 120, [被动], size: 12.5pt, style: "italic")
-  draw.line(P(240, 132), P(152, 190), stroke: st(0.8pt, black))
-  txt(256, 162, [主动], size: 12.5pt, style: "italic")
-  draw.line(P(252, 172), P(186, 202), stroke: st(0.8pt, black))
+  txt(244, 116, [被动], size: 12.5pt, style: "italic")
+  draw.line(P(232, 128), P(154, 224), stroke: st(0.8pt, black))
+  txt(256, 158, [主动], size: 12.5pt, style: "italic")
+  draw.line(P(246, 170), P(192, 236), stroke: st(0.8pt, black))
 
   // ============ (b) 轮载谱 ============
   draw.line(P(556, 315), P(860, 315), stroke: st(1pt, black))
   draw.line(P(556, 315), P(556, 26), stroke: st(1pt, black))
   for f in (0, 5, 10, 15, 20, 25) {
     let px = XR(f)
-    draw.line(P(px, 315), P(px, 323), stroke: st(0.8pt, black))
-    txt(px, 342, str(f), size: 11.5pt)
+    draw.line(P(px, 315), P(px, 321), stroke: st(0.8pt, black))
+    txt(px, 329, str(f), size: 10.5pt)
   }
   for v in (0, 20, 40, 60, 80) {
     draw.line(P(556, YR(v)), P(548, YR(v)), stroke: st(0.8pt, black))
     txt(534, YR(v), str(v), size: 11.5pt)
   }
-  txt(710, 352, [频率（Hz）], size: 12.5pt, style: "italic")
+  txt(710, 348, [频率（Hz）], size: 11.5pt, style: "italic")
   draw.content(P(492, 170), text(size: 12.5pt, style: "italic", rotate(-90deg, reflow: true)[$|F_w arrow.l n|$ in N]), anchor: "center", padding: 0pt)
 
   let pas-b = ((0, 2), (1, 10), (1.5, 45), (2.0, 35), (2.5, 26), (3.5, 25), (5, 28), (7, 38),

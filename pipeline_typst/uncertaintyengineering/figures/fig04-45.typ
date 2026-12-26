@@ -52,8 +52,12 @@
   ball(115, 80, r: 17)
   ball(330, 140, r: 16)
   ball(535, 225, r: 16)
-  // 不确定性区域椭圆
-  draw.line(..rot-ellipse(330, 155, 255, 72, 20deg).map(p => P(p.at(0), p.at(1))), close: true, stroke: 1.1pt + c-ink)
+  // 不确定性区域椭圆（原图为细点线）
+  draw.line(
+    ..rot-ellipse(330, 155, 255, 72, 20deg).map(p => P(p.at(0), p.at(1))),
+    close: true,
+    stroke: (paint: c-ink, thickness: 1.0pt, dash: (1.2pt, 2.2pt)),
+  )
 
   // ===================== 右侧：张拉整体装配体 =====================
   // 顶部与中部节点
@@ -95,12 +99,16 @@
   for p in top { ball(p.at(0), p.at(1), r: 7) }
   for p in mid { ball(p.at(0), p.at(1), r: 7) }
   for p in low { ball(p.at(0), p.at(1), r: 6) }
-  // 顶部装配位置椭圆
-  draw.line(..rot-ellipse(620, 54, 92, 25, -6deg).map(p => P(p.at(0), p.at(1))), close: true, stroke: 1.1pt + c-ink)
-  // 两个椭圆之间的虚线对应关系
+  // 顶部装配位置椭圆（原图为细点线）
+  draw.line(
+    ..rot-ellipse(620, 54, 92, 25, -6deg).map(p => P(p.at(0), p.at(1))),
+    close: true,
+    stroke: (paint: c-ink, thickness: 1.0pt, dash: (1.2pt, 2.2pt)),
+  )
+  // 两个椭圆之间的虚线对应关系（原图为细点线）
   draw.line(
     P(190, 78), P(580, 28),
-    stroke: (paint: c-ink, thickness: 1.0pt, dash: (5pt, 5pt)),
+    stroke: (paint: c-ink, thickness: 1.0pt, dash: (1.5pt, 2pt)),
   )
 
   // ===================== 标注与引线 =====================

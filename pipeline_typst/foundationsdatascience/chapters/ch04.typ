@@ -893,7 +893,7 @@ $v$ 的 PageRank 是顶点 $v$ 在随机重启下的平稳概率。如果我们�
 
 #figimg("4.9", [证明 commute($x, y  = 2 "mr"_(x y)$ 的示意图，其中 $m$ 是无向图中的边数，$r_(x y)$ 是 $x$ 与 $y.$ 之间的有效电阻], "/figures/ch04_fig4_9.svg", width: 86%)
 
-#figimg("4.13", [添加自环对PageRank的影响], "/figures/ch04_fig4_13.svg", width: 86%)
+#figimg("4.13", [添加自环对PageRank的影响], "/figures/ch04_fig4_13.png", width: 86%)
 
 
 #heading(level: 2)[4.10　习题]

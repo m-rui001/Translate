@@ -210,11 +210,11 @@ bold(z) & mapsto bold(z)^(\( m \)) \( bold(z) \) = (z_(1 \, 1 \, dots.h \, 1) \,
 代码清单 9.1 提供了一个示例，从 I × J × 3 = 180 × 50 × 3 的输入张量 x#super[(0)]; 开始，并得到一个 q#sub[5]; = 60 维的学习表示$bold(z)^(\( 5 : 1 \)) \( bold(x)^(\( 0 \)) \) in bb(R)^60$。
 
 #envblock([代码清单 9.1 keras 中的 CN 网络架构], [
-#align(center)[#image("../figures/fig_ch09_x01.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch09_x01.png", width: 100%)]
 ], listing: true)
 
 #envblock([代码清单 9.2 CN 网络架构汇总], [
-#align(center)[#image("../figures/fig_ch09_x02.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch09_x02.png", width: 100%)]
 ], listing: true)
 
 代码清单 9.2 给出了该架构的汇总，提供了降维映射（编码）。
@@ -247,7 +247,7 @@ bold(z) & mapsto bold(z)^(\( m \)) \( bold(z) \) = (z_(1 \, 1 \, dots.h \, 1) \,
 
 图 9.1 展示了这三名驾驶员 A（上）、B（中）和 C（下）各自的前三个行程 x#sub[s];，每个行程 T = 180 秒；注意这 180 秒是在每个行程内的随机位置选取的。第一行红色线条显示加速度模式 (a#sub[t];)#sub[1≤t≤T];，第二行黑色线条显示角度变化模式 (Δ#sub[t];)#sub[1≤t≤T];，最后一行蓝色线条显示速度模式 (v#sub[t];)#sub[1≤t≤T];。
 
-#fig("9.1", [驾驶员 A（上）、驾驶员 B（中）和驾驶员 C（下）的前 3 个行程；每个行程为 180 秒，红色显示加速度模式 (a#sub[t];)#sub[t];，黑色显示角度变化模式 (Δ#sub[t];)#sub[t];，蓝色显示速度模式 (v#sub[t];)#sub[t];], [#image("../figures/fig_ch09_9_1.svg", width: 76%)])
+#fig("9.1", [驾驶员 A（上）、驾驶员 B（中）和驾驶员 C（下）的前 3 个行程；每个行程为 180 秒，红色显示加速度模式 (a#sub[t];)#sub[t];，黑色显示角度变化模式 (Δ#sub[t];)#sub[t];，蓝色显示速度模式 (v#sub[t];)#sub[t];], [#image("../figures/fig_ch09_9_1.png", width: 76%)])
 
 表 9.1 总结了可用数据。我们总共有 932 个单独行程，并随机将这些行程划分为由 744 个行程组成的学习数据$cal(L)$和包含其余行程的测试数据$cal(T)$。目标是训练一个分类模型，将测试数据$cal(T)$正确分配给正确的驾驶员。作为特征信息，我们使用长度为 180 秒的远程信息处理数据 x#sub[s];。我们设计一个具有响应集$cal(Y) = { upright(A) \, upright(B) \, upright(C) }$的逻辑分类回归模型。因此，我们得到一个向量值参数 EF，其响应具有 3 个水平，见第 2.1.4 节。
 
@@ -300,13 +300,13 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[总�
  & quad bb(R)^(T times 3) arrow.r \( 0 \, 1 \)^3 . $)
 
 #envblock([清单 9.3 用于单次汽车行程分配的 CN 网络架构], [
-#align(center)[#image("../figures/fig_ch09_x03.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch09_x03.png", width: 100%)]
 ], listing: true)
 
 第一个 CN 与池化层 z#super[(Max1)]; ∘z#super[(CN1)]; 使用 12 个滤波器将维度 180 × 3 映射为维度 58 × 12 的张量；最大池化使用向下取整 (9.11)。第二个 CN 与池化层 z#super[(Max2)]; ∘z#super[(CN2)]; 使用 10 个滤波器映射为 18 × 10，第三个 CN 与池化层 z#super[(Max3)]; ∘z#super[(CN3)]; 使用 8 个滤波器映射为 1 × 8。实际上，最后一个最大池化层是全局最大池化层，提取 8 个滤波器中的每一个的最大值。接下来，我们应用丢弃率为 30% 的丢弃层以防止过拟合。最后，我们应用全连接 FN 层，使用 softmax 输出激活函数将 8 个神经元映射到 3 个类别输出，该函数提供逻辑类别指数族（EF）的典范连接。网络架构汇总见清单 9.4。总共涉及 1’237 个需要拟合的网络参数。
 
 #envblock([清单 9.4 个体汽车行程分配的 CN 网络架构汇总], [
-#align(center)[#image("../figures/fig_ch09_x04.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch09_x04.png", width: 100%)]
 ], listing: true)
 
 我们选择学习数据$cal(L)$中的 744 个行程训练该网络以完成分类任务，见表 9.1。我们使用多类交叉熵损失函数，见 (4.19)，将学习数据$cal(L)$的 80% 作为训练数据$cal(U)$，其余 20% 作为验证数据$cal(V)$，以跟踪过拟合。我们使用回调函数取回验证损失最小的网络，回调函数参见清单 7.3。由于学习数据相对较小，且为减少随机性，我们使用 nagging 预测器，对 10 个不同的网络拟合结果（使用不同随机种子）取平均。这些拟合后的网络随后为我们提供映射
@@ -365,7 +365,7 @@ table.cell(colspan: 3, fill: luma(238), align: center + horizon)[#text(weight: "
 回看期为 τ = 5。LSTM 单元将该张量/矩阵编码为 20 维向量，随后将其与国家代码和性别代码的嵌入 (8.24) 拼接。我们在此使用相同架构，只是将 LSTM 部分替换为 (8.25) 中的 CN 网络，相应代码见代码清单 9.5 的第 14–17 行。
 
 #envblock([代码清单 9.5 用于直接处理原始死亡率 (M#sub[x,t];)#sub[x,t]; 的 CN 网络架构], [
-#align(center)[#image("../figures/fig_ch09_x05.svg", width: 86%)]
+#align(center)[#image("../figures/fig_ch09_x05.png", width: 86%)]
 ], listing: true)
 
 第 15 行将输入张量 5 × 100 × 1 映射为具有 10 个滤波器的张量 1 × 96 × 10，最大池化层将该张量缩减为 1 × 12 × 10，展平层将该张量编码为 120 维向量。随后将该向量与国家代码和性别代码的嵌入向量拼接，由此得到 r = 12′570 个网络参数，因此，LSTM 架构与 CN 网络架构使用的待拟合网络参数数量大致相同。我们接着采用与第 8.4.2 节相同的训练、验证和测试数据划分，即我们使用 1950 至 2003 年的数据拟合网络架构，随后用该架构预测 2004 至 2018 日历年。结果见表 9.3。

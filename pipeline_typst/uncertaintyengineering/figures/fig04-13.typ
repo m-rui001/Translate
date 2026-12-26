@@ -191,8 +191,8 @@
   // 闪电符号（冲突）
   draw.line(..((736, 588), (728, 601), (738, 601), (731, 614)).map(p => P(p.at(0), p.at(1))), stroke: 1.3pt + c-ink)
   draw.line(P(644, 632), P(755, 632), stroke: 1.0pt + c-ink)
-  for (lab, xx) in (("Q_1", 660), ("Q_2", 700), ("Q_3", 740)) {
-    draw.content(P(xx, 653), text(size: 9pt)[$#lab$], anchor: "center")
+  for (lab, xx) in (($Q_1$, 660), ($Q_2$, 700), ($Q_3$, 740)) {
+    draw.content(P(xx, 653), text(size: 9pt)[#lab], anchor: "center")
   }
 
   // ---- (iii) 敏感化/可视化 ----

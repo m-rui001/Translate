@@ -550,7 +550,7 @@ $ upright("cost") = - sum_i \( n_(G_x)^i \)^2 \, $
 
 其中 $n_(G_x)^i$ 是裁剪点云中第 $i$ 个点表达在夹爪坐标系中的 $x$ 分量。
 
-#figure(image("figures/grasp_candidate_evaluation.svg", width: 80.0%),
+#figure(image("figures/grasp_candidate_evaluation.png", width: 80.0%),
   caption: [
     候选抓取评价示意。
   ]
@@ -879,7 +879,7 @@ Grasped?”返回真；如果球没抓住，就执行动作“Grasp Ball”。
   Bin”时，一个粗鲁的人把球从机器人手中打落。球滚到机器人还能看到、但相当远的位置。按照行为树的逻辑，哪个条件会失败，因此会执行哪个动作？
 + 数学上建模计算的另一种方式是有限状态机（FSM）。有限状态机由状态、转换和事件组成。我们可以用有限状态机编码拾取任务的行为树，如下图所示：
 
-#figure(image("figures/fsm_blanked.svg", width: 99.0%),
+#figure(image("figures/fsm_blanked.png", width: 99.0%),
   caption: [
     待填写的有限状态机。
   ]

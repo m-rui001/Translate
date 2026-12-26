@@ -81,7 +81,7 @@ $!omp end parallel
 
 循环前和循环后的代码在每个线程中相同地执行；循环迭代分配给四个线程。
 
-#figbox("19.1", image("../figures/parallel-do.svg", width: 80%), [循环内部与外部并行代码的执行])
+#figbox("19.1", image("../figures/parallel-do.png", width: 80%), [循环内部与外部并行代码的执行])
 
 `do` 和 `for` pragma 本身不创建并行性：它们接收当前活动的线程组，把循环迭代分给他们。这意味着 `omp for` 或 `omp do` 指令必须位于并行区域内。在并行区域外它们会顺序执行。
 
@@ -356,11 +356,11 @@ iota_view( static_cast<size_t>(0),data.size() )
 
 首先要区分静态和动态调度。静态调度完全根据迭代数和线程数（以及稍后说的 `chunk` 参数）分配迭代。动态调度则把迭代分配给空闲线程。如果迭代耗时不可预测、需要负载均衡，动态调度是好选择。
 
-#figbox("19.4", image("../figures/scheduling.svg", width: 80%), [静态轮转调度与动态调度的示意])
+#figbox("19.4", image("../figures/scheduling.png", width: 80%), [静态轮转调度与动态调度的示意])
 
 图19.4说明了这一点：假设每个核心分配到两块（块）迭代，这些块耗时逐渐减少。从左图看到线程 1 得到两个相当长的块，而线程 4 得到两个短块，因此早得多完成。（线程工作量不等这一现象称为负载不均衡。）另一方面，右图中线程 4 得到块 5，因为它较早完成第一组块。效果是完美的负载均衡。
 
-#figbox("19.5", image("../figures/schedules.svg", width: 80%), [循环迭代调度策略示意])
+#figbox("19.5", image("../figures/schedules.png", width: 80%), [循环迭代调度策略示意])
 
 默认静态调度是给每个线程分配一个连续迭代块。如果想要不同大小的块，可以定义调度 chunk 大小：
 

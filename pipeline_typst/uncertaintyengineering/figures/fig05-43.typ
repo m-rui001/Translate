@@ -49,7 +49,7 @@
   }
   // 轴标题
   txt(ox + pw / 2, oy + 62, [$omega_"shaft"$（rpm）], size: 11.5pt, style: "italic")
-  txt(ox - 58, oy - ph / 2, [刚度 $c_"cb"$（kN/μm）], size: 11.5pt, rot: 90deg, style: "italic")
+  txt(ox - 58, oy - ph / 2, [刚度 $c_"cb"$（kN/μm）], size: 11.5pt, rot: 270deg, style: "italic")
 
   // 参考线 2c_rb
   draw.line(P(ox, Y(1.15)), P(ox + pw, Y(1.15)), stroke: (paint: black, thickness: 0.6pt, dash: (5pt, 3pt, 1pt, 3pt)))

@@ -88,8 +88,9 @@
   draw.content(P(804, 375), text(size: 9.5pt)[$Delta z$], anchor: "center")
   draw.rect(P(805, 438), P(838, 468), fill: white, stroke: 1.0pt + c-ink)
   draw.content(P(821, 453), text(size: 10pt, style: "italic")[$z$], anchor: "center")
-  // 从试验台/试件到 z 的连线
-  draw.line(P(750, 440), P(750, 453), P(805, 453), stroke: 0.9pt + c-ink)
+  // 从试件向下到 z 传感器框的竖直箭头
+  draw.line(P(821, 390), P(821, 428), stroke: 1.0pt + c-ink)
+  arrow-head(821, 436, "d")
 
   // ===================== 左侧：simulation 框图 =====================
   // 四分之一车辆模型块
@@ -107,9 +108,9 @@
 
   // 两个 ZQC 控制器及其输出
   block(109, 360, 173, 392)
-  draw.content(P(141, 376), text(size: 10pt, style: "italic")[QZC], anchor: "center")
+  draw.content(P(141, 376), text(size: 10pt, style: "italic")[ZQC], anchor: "center")
   block(109, 408, 173, 440)
-  draw.content(P(141, 424), text(size: 10pt, style: "italic")[QZC], anchor: "center")
+  draw.content(P(141, 424), text(size: 10pt, style: "italic")[ZQC], anchor: "center")
   hline(173, 220, 376)
   hline(173, 220, 424)
   draw.content(P(191, 346), text(size: 9.5pt)[$F^*$], anchor: "center")
@@ -122,13 +123,13 @@
   draw.content(P(521, 245), text(size: 10pt)[带], anchor: "center")
   draw.content(P(521, 290), text(size: 10pt)[预览], anchor: "center")
 
-  // 模型输出到控制器（经竖直走线）
-  draw.line(P(342, 340), P(355, 340), P(355, 172), P(464, 172), stroke: 1.0pt + c-ink)
-  arrow-head(464, 172, "r")
-  draw.line(P(342, 365), P(380, 365), P(380, 198), P(464, 198), stroke: 1.0pt + c-ink)
-  arrow-head(464, 198, "r")
-  draw.line(P(342, 390), P(405, 390), P(405, 224), P(464, 224), stroke: 1.0pt + c-ink)
-  arrow-head(464, 224, "r")
+  // 左侧路面输入 z̈r、żr、zr 分支向上进入控制器顶部三输入
+  draw.line(P(140, 298), P(140, 170), P(464, 170), stroke: 1.0pt + c-ink)
+  arrow-head(464, 170, "r")
+  draw.line(P(165, 325), P(165, 195), P(464, 195), stroke: 1.0pt + c-ink)
+  arrow-head(464, 195, "r")
+  draw.line(P(190, 352), P(190, 220), P(464, 220), stroke: 1.0pt + c-ink)
+  arrow-head(464, 220, "r")
 
   // 控制器下三输入 z̈b、Δż、Δz
   draw.line(P(342, 330), P(435, 330), P(435, 250), P(464, 250), stroke: 1.0pt + c-ink)
@@ -137,8 +138,9 @@
   arrow-head(464, 276, "r")
   draw.line(P(342, 370), P(415, 370), P(415, 302), P(464, 302), stroke: 1.0pt + c-ink)
   arrow-head(464, 302, "r")
-  for (lab, yy) in (($dot(dot(z))_b$, 250), ($Delta dot(z)$, 276), ($Delta z$, 302)) {
-    draw.content(P(457, yy), text(size: 9.5pt)[#lab], anchor: "east")
+  // 标签置于各自输入线上方，避开箭头与走线
+  for (lab, yy) in (($dot(dot(z))_b$, 236), ($Delta dot(z)$, 262), ($Delta z$, 288)) {
+    draw.content(P(402, yy), text(size: 9pt)[#lab], anchor: "center")
   }
 
   // 模型右侧性能指标
@@ -170,15 +172,15 @@
   draw.content(P(588, 338), text(size: 10pt, style: "italic")[$z$], anchor: "center")
 
   // ===================== 反馈线 =====================
-  // Δz_measured：z 框 → 左下方（y=468）
-  draw.line(P(821, 468), P(821, 482), P(58, 482), stroke: 1.0pt + c-ink)
+  // Δz_measured：z 框 → 下方（y=472）→ 左侧
+  draw.line(P(821, 468), P(821, 472), P(58, 472), stroke: 1.0pt + c-ink)
   // 接入 ZQC 的两条竖直反馈
-  draw.line(P(58, 482), P(58, 376), P(109, 376), stroke: 1.0pt + c-ink)
-  draw.line(P(78, 482), P(78, 424), P(109, 424), stroke: 1.0pt + c-ink)
-  draw.content(P(640, 436), text(size: 10pt)[$Delta z_"measured"$], anchor: "west")
+  draw.line(P(58, 472), P(58, 376), P(109, 376), stroke: 1.0pt + c-ink)
+  draw.line(P(78, 472), P(78, 424), P(109, 424), stroke: 1.0pt + c-ink)
+  draw.content(P(640, 453), text(size: 8.5pt)[$Delta z_"measured"$], anchor: "west")
 
   // F_measured：从顶部 F 框 → 右侧竖线 → 底部（y=496）→ 左侧
   draw.line(P(844, 97), P(931, 97), P(931, 496), P(58, 496), stroke: 1.0pt + c-ink)
-  draw.line(P(58, 496), P(58, 482), stroke: 1.0pt + c-ink)
-  draw.content(P(640, 466), text(size: 10pt)[$F_"measured"$], anchor: "west")
+  draw.line(P(58, 496), P(58, 472), stroke: 1.0pt + c-ink)
+  draw.content(P(640, 481), text(size: 8.5pt)[$F_"measured"$], anchor: "west")
 })

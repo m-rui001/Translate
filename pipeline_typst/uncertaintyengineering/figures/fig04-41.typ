@@ -78,9 +78,11 @@
     let ry0 = rows.at(i)
     let ry1 = rows.at(i + 1)
     draw.content(P(x0 + 14, ry0 + 28), text(size: if title.len() > 4 { 9.5pt } else { 11pt })[#title], anchor: "west")
-    let step = if i == 4 { 22 } else { 26 }
+    // 行 5 有 5 行小字，行距 24 px、字号 9.5 pt，避免相邻行压字
+    let step = if i == 4 { 24 } else { 27 }
+    let fs = if i == 4 { 9.5pt } else { 10pt }
     for (j, s) in det.enumerate() {
-      draw.content(P(xm + 12, ry0 + 26 + j * step), text(size: 10pt)[#s], anchor: "west")
+      draw.content(P(xm + 12, ry0 + 24 + j * step), text(size: fs)[#s], anchor: "west")
     }
     // 左侧示意小图
     let gx0 = x0 + 12
@@ -168,7 +170,7 @@
   draw.line(P(742, 100), P(742, 930), stroke: 1.0pt + c-ink)
   for (y0, y1, title, kind, sub) in boxes {
     field-box(bx0, y0, bx1, y1, title, kind, sub: sub)
-    plus-box(970, (y0 + y1) / 2, s: 10)
+    plus-box(966, (y0 + y1) / 2, s: 8)
     draw.line(P(742, (y0 + y1) / 2), P(bx0, (y0 + y1) / 2), stroke: 0.9pt + c-ink)
     // 左侧连接点与细竖线
     draw.line(P(742, (y0 + y1) / 2), P(730, (y0 + y1) / 2), stroke: 0.9pt + c-ink)

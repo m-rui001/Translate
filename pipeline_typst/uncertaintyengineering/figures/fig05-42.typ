@@ -114,12 +114,13 @@
   draw.line(P(612, 66), P(612, 340), stroke: st(0.8pt, black), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.45))
   draw.line(P(600, 66), P(612, 66), stroke: st(0.6pt, black))
   draw.line(P(600, 340), P(612, 340), stroke: st(0.6pt, black))
-  txt(630, 188, [140 mm], size: 11.5pt, rot: 90deg)
+  // 原图为水平文字，位于尺寸线左侧
+  txt(602, 84, [140 mm], size: 11.5pt, anchor: "east")
   // 底部 100 mm（沿左前缘）
   draw.line(P(210, 404), P(360, 438), stroke: st(0.8pt, black), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.45))
   draw.line(P(202, 396), P(210, 404), stroke: st(0.6pt, black))
   draw.line(P(352, 430), P(360, 438), stroke: st(0.6pt, black))
-  draw.content(P(292, 432), text(size: 11.5pt, rotate(-12deg, reflow: true)[100 mm]), anchor: "center", padding: 0pt)
+  draw.content(P(296, 441), text(size: 11.5pt, rotate(-12deg, reflow: true)[100 mm]), anchor: "center", padding: 0pt)
   // 底部 120 mm（沿右前缘向右上）
   draw.line(P(430, 408), P(572, 340), stroke: st(0.8pt, black), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.45))
   draw.line(P(422, 404), P(430, 408), stroke: st(0.6pt, black))

@@ -430,7 +430,7 @@ legend('topright',paste(c('Fourier (','B-Spline ('),c(nboF,nboBS),
  col=1:2,lty=rep(1,2),bty='n')
 ```
 
-#figx("figures/ch14_14_Fig9.svg", "14.9", [例 14.1 受扰动数据集中 Fourier 和 B 样条表示在不同基函数数量(L₂)下的 BIC 行为], width: 15.76cm)
+#figx("figures/ch14_14_Fig9.png", "14.9", [例 14.1 受扰动数据集中 Fourier 和 B 样条表示在不同基函数数量(L₂)下的 BIC 行为], width: 15.76cm)
 
 === 例 14.3
 

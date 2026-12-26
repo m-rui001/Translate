@@ -185,8 +185,8 @@
   block(712, 82, 932, 155, [])
   draw.content(P(820, 120), text(size: 12pt)[$m_b$], anchor: "center")
   draw.line(P(822, 155), P(822, 188), stroke: 1.0pt + c-ink)
-  draw.rect(P(738, 188), P(912, 236), fill: white, stroke: 1.1pt + c-ink)
-  draw.content(P(825, 215), text(size: 10pt)[$F_0 + Delta F_p + Delta F_a$], anchor: "center")
+  draw.rect(P(730, 186), P(930, 238), fill: white, stroke: 1.1pt + c-ink)
+  draw.content(P(830, 212), text(size: 8.5pt)[$F_0 + Delta F_p + Delta F_a$], anchor: "center")
   draw.line(P(822, 236), P(822, 270), stroke: 1.0pt + c-ink)
   // m_w 与弹簧阻尼
   block(760, 270, 860, 330, [])
@@ -208,7 +208,7 @@
   draw.line(P(955, 204), P(916, 230), stroke: 1.0pt + c-ink)
   draw.line(P(959, 211), P(920, 237), stroke: 1.0pt + c-ink)
   head(930, 225, 904, 244, size: 15)
-  draw.content(P(950, 186), text(size: 11pt)[$P_a$], anchor: "center")
+  draw.content(P(934, 174), text(size: 11pt)[$P_a$], anchor: "center")
   // 底部能量流（双线竖直箭头）
   draw.line(P(723, 540), P(723, 512), stroke: 1.0pt + c-ink)
   draw.line(P(730, 540), P(730, 512), stroke: 1.0pt + c-ink)

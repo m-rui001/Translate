@@ -472,7 +472,7 @@ forall t in \[ t_0 \, t_f \] \, quad & u^(*) = "argmin"_(upright(bold(u)) in cal
 
 #link("https://colab.research.google.com/github/RussTedrake/underactuated/blob/master/book/acrobot/acrobot.ipynb")[在 Colab 中打开笔记本]
 
-#ufig-box([#image("figures/differential_flatness.svg", width: 100%)], caption: [平面四旋翼的微分平坦性：通过求解一个简单优化问题找到 $x(t)$ 与 $y(t)$ 的光滑轨迹，即可反推出 $theta(t)$ 乃至 $bold(u)(t)$。])
+#ufig-box([#image("figures/differential_flatness.png", width: 100%)], caption: [平面四旋翼的微分平坦性：通过求解一个简单优化问题找到 $x(t)$ 与 $y(t)$ 的光滑轨迹，即可反推出 $theta(t)$ 乃至 $bold(u)(t)$。])
 ]
 
 上述例子表明，平面四旋翼系统在输出 $x \( t \)$、$y \( t \)$ 上是微分平坦的。更一般地，如果我们有一个动力学系统
@@ -545,7 +545,7 @@ iLQR 的一个关键局限是，它仅支持无约束轨迹优化------至少通
 #ubox("例", [绕过障碍物的运动规划])[
 让我们考虑一个简单问题：为一个点机器人规划绕过障碍物的路径（甚至不涉及任何动力学）。这是我们在轨迹优化表述中可能遇到的一种典型的非凸约束。
 
-#ufig-box([#image("figures/planning_around_obstacles.svg", width: 80%)], caption: [点机器人绕过障碍物从起点到目标的路径规划示意。])
+#ufig-box([#image("figures/planning_around_obstacles.png", width: 80%)], caption: [点机器人绕过障碍物从起点到目标的路径规划示意。])
 
 在下面的笔记本中，我实现了多种不同的方法，将这个问题转录为优化问题。
 
@@ -632,7 +632,7 @@ iLQR 的一个关键局限是，它仅支持无约束轨迹优化------至少通
 m dot.double(y) & = F_1 sin theta - F_2 cos theta - m g\
 I dot.double(theta) & = r F_1 $)
 
-#ufig-box([#image("figures/differential_flatness.svg", width: 60%)], caption: [受机体固连力控制的平面刚体。])
+#ufig-box([#image("figures/differential_flatness.png", width: 60%)], caption: [受机体固连力控制的平面刚体。])
 
 #enum(numbering: "(a)",
   [证明该系统在输出 $Z$（即振荡中心）下是微分平坦的，其中 $upright(bold(z)) = \( z_1 \, z_2 \)$ $ z_1 = x - frac(I, m r) sin theta quad quad z_2 = y + frac(I, m r) cos theta $。换句话说，你必须证明：给定一条足够光滑的轨迹 $upright(bold(z)) \( t \)$，可以唯一确定轨迹 $upright(bold(x)) \( t \)$（除了 $theta$ 中存在 $pi$ 的歧义）。~#emph[提示：] 证明 $theta$ 由 $z_1$ 和 $z_2$ 的某些高阶导数唯一确定。然后证明 $dot.double(x)_1$ 和 $dot.double(x)_2$ 由 $z_1$ 和 $z_2$ 的某些高阶导数唯一确定。~#emph[提示：] 第 10.8.1 节和例 10.3 是很好的参考。将 $dot.double(z)_1$、$dot.double(z)_2$ 代入 $dot.double(x)$ 和 $dot.double(y)$ 的表达式。],

@@ -87,7 +87,7 @@ $Q$ 的一个重要属性是假设它（大约）遵循 $χ^2$ 分布。 $χ^2$ 
 
 这些是 #emph[R] 为我们绘制的图：
 
-#fig-block((image("../figures/ch05_ch05-0042_0_unnamed-chunk-127-1.svg", width: 100%), image("../figures/ch05_ch05-0042_1_unnamed-chunk-127-2.svg", width: 100%), image("../figures/ch05_ch05-0042_2_unnamed-chunk-127-3.svg", width: 100%), image("../figures/ch05_ch05-0042_3_unnamed-chunk-127-4.svg", width: 100%),), [图 5.1　模拟分布直方图], cols: 2)
+#fig-block((image("../figures/ch05_ch05-0042_0_unnamed-chunk-127-1.png", width: 100%), image("../figures/ch05_ch05-0042_1_unnamed-chunk-127-2.png", width: 100%), image("../figures/ch05_ch05-0042_2_unnamed-chunk-127-3.png", width: 100%), image("../figures/ch05_ch05-0042_3_unnamed-chunk-127-4.png", width: 100%),), [图 5.1　模拟分布直方图], cols: 2)
 
 如果您发现我们用于生成图的代码难以理解，请不要担心。我们仅将其用于此模拟，并且这些不是作为实际荟萃分析的一部分生成的图。
 
@@ -380,7 +380,7 @@ $ hat(μ) &± t_(K-1, 0.975)sqrt("SE"_(hat(μ))^2+hat(τ)^2) \ hat(μ) &± t_(K-
 
 #r-code("plot(m.gen.inf, \"baujat\")")
 
-#fig-block((image("../figures/ch05_ch05-0188_0_baujat_col_sep.svg", width: 70%),), [图 5.2　Baujat 图：各研究对总体效应量与异质性的影响])
+#fig-block((image("../figures/ch05_ch05-0188_0_baujat_col_sep.png", width: 70%),), [图 5.2　Baujat 图：各研究对总体效应量与异质性的影响])
 
 Baujat 图 @baujat2002graphical#h(0pt) 是诊断图，用于检测过度影响荟萃分析中异质性的研究。该图在#strong[水平]轴上显示了每项研究对总体#strong[异质性]（通过 Cochran $Q$ 测量）的贡献，以及在#strong[垂直]轴上对#strong[汇总效应大小]的#strong[影响]。
 
@@ -397,7 +397,7 @@ Baujat 图 @baujat2002graphical#h(0pt) 是诊断图，用于检测过度影响�
 
 #r-code("plot(m.gen.inf, \"influence\")")
 
-#fig-block((image("../figures/ch05_ch05-0196_0_influence_col_sep.svg", width: 70%),), [图 5.3　影响诊断图：逐一剔除研究后的敏感性分析])
+#fig-block((image("../figures/ch05_ch05-0196_0_influence_col_sep.png", width: 70%),), [图 5.3　影响诊断图：逐一剔除研究后的敏感性分析])
 
 我们看到该图显示了每个研究的不同影响措施的值。这些措施用于描述哪些研究适合我们的荟萃分析模型，哪些不适合。为了理解诊断的含义，让我们从左到右、从上到下简要地浏览一下它们。
 
@@ -484,7 +484,7 @@ $ "hat_k" > 3 frac(1, k). $ <eq-het13>
 
 #r-code("plot(m.gen.inf, \"es\")\nplot(m.gen.inf, \"i2\")")
 
-#fig-block((image("../figures/ch05_ch05-0236_0_forestesi2_col_sep.svg", width: 100%),), [图 5.4　不同 I² 估计方法下的森林图对比])
+#fig-block((image("../figures/ch05_ch05-0236_0_forestesi2_col_sep.png", width: 100%),), [图 5.4　不同 I² 估计方法下的森林图对比])
 
 在这两个森林图中，我们看到重新计算的汇总效应，每次都省略一项研究。在这两个图中，都有一个阴影区域，其中心有一条虚线。这代表原始汇总效应大小和估计汇总效应本身的 95% 置信区间。
 
@@ -527,7 +527,7 @@ $ "hat_k" > 3 frac(1, k). $ <eq-het13>
 
 #r-code("plot(res.gosh, alpha = 0.01)")
 
-#fig-block((image("../figures/ch05_ch05-0258_0_gosh0_sep.svg", width: 50%),), [图 5.5　GOSH 图：不同研究子集的效应量分布])
+#fig-block((image("../figures/ch05_ch05-0258_0_gosh0_sep.png", width: 50%),), [图 5.5　GOSH 图：不同研究子集的效应量分布])
 
 我们在数据中发现了一个有趣的模式：虽然大多数值集中在具有相对较高影响和较高异质性的集群中，但 $I^2$ 值的分布严重右偏和双峰。似乎有一些研究组合的估计异质性要低得多，但合并效应大小也较小，导致形状具有“彗星状”尾巴。
 
@@ -565,9 +565,9 @@ $ "hat_k" > 3 frac(1, k). $ <eq-het13>
 
 #r-code("plot(res.gosh.diag)")
 
-#fig-block((image("../figures/ch05_ch05-0279_0_gosh1_col_sep.svg", width: 100%),), [图 5.6　GOSH 诊断图：效应量与异质性组合])
+#fig-block((image("../figures/ch05_ch05-0279_0_gosh1_col_sep.png", width: 100%),), [图 5.6　GOSH 诊断图：效应量与异质性组合])
 
-#fig-block((image("../figures/ch05_ch05-0280_0_gosh2_col_sep.svg", width: 80%),), [图 5.7　GOSH 诊断图：离群研究识别])
+#fig-block((image("../figures/ch05_ch05-0280_0_gosh2_col_sep.png", width: 80%),), [图 5.7　GOSH 诊断图：离群研究识别])
 
 这会产生几个图。前三个图显示每个算法找到的聚类解决方案以及每个聚类中每个研究的聚类不平衡量。根据此信息，为每个研究计算库克距离值，该距离值用于确定研究是否可能对检测到的聚类产生较大影响（因此可能是有影响力的案例）。
 

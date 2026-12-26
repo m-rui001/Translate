@@ -66,7 +66,7 @@ Mandelbulb 常用来三维表示 Mandelbrot 集,由 White \[21\] 与 Nylander \[
        }
     }
 ```
-#align(center, image("../figures/ch33_eq10.svg", width: 12.34cm))
+#align(center, image("../figures/ch33_eq10.png", width: 12.34cm))
 
 
 #heading(level: 2)[33.3　实现]

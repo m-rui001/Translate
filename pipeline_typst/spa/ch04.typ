@@ -84,11 +84,11 @@ $ limits(⊓) X ⊑ X and forall y in S : y ⊑ X ==> y ⊑ limits(⊓) X $
 
 任何有限偏序都可以用 *Hasse 图* 表示：元素是节点，序关系是从低节点指向高节点的边的传递闭包。用这种记号，下面所有这些偏序也都是格：
 
-#fig(image("figures/hasse_lattices.svg", width: 88%), caption: [构成格的有限偏序的 Hasse 图。])
+#fig(image("figures/hasse_lattices.png", width: 88%), caption: [构成格的有限偏序的 Hasse 图。])
 
 而下面这些偏序不是格：
 
-#fig(image("figures/hasse_nonlattices.svg", width: 46%), caption: [不构成格的有限偏序的 Hasse 图。])
+#fig(image("figures/hasse_nonlattices.png", width: 46%), caption: [不构成格的有限偏序的 Hasse 图。])
 
 #ex(4.6)[为什么这两个图不定义格？]
 

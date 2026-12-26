@@ -5,7 +5,7 @@
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/xkcd-plotting.svg", width: 45%))
+  #align(center, image("../figures/ch03/xkcd-plotting.png", width: 45%))
 ]
 
 
@@ -74,7 +74,7 @@ plot(DNase$conc, DNase$density)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-basicplotting1-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-basicplotting1-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.2　DNase 的 ELISA 实验中浓度与密度的关系图。]]
 ]
@@ -94,7 +94,7 @@ plot(DNase$conc, DNase$density,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-basicplotting2-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-basicplotting2-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.3　与图 3.2 相同的数据，但使用了更清晰的坐标轴标签和不同的绘图符号。]]
 ]
@@ -124,8 +124,8 @@ boxplot(density ~ Run, data = DNase)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch03/fig-graphics-basicplotting3-1.svg", height: 6cm),
-    image("../figures/ch03/fig-graphics-basicplotting3-2.svg", height: 6cm)))
+    image("../figures/ch03/fig-graphics-basicplotting3-1.png", height: 6cm),
+    image("../figures/ch03/fig-graphics-basicplotting3-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.4　(a) ELISA 实验所得密度的直方图，(b) 按实验批次分层的这些数值的箱线图。由于批次是以文本字符串形式存储的，因此各箱沿坐标轴按字典序排列。我们可以使用 R 的类型转换函数来实现按数值排序。]]
 ]
@@ -248,7 +248,7 @@ ggplot(DNase, aes(x = conc, y = density)) + geom_point()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-figredobasicplottingwithggplot-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-figredobasicplottingwithggplot-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.6　我们用 #strong[#link("https://cran.r-project.org/web/packages/ggplot2/")[ggplot2];]; 绘制的第一幅图，与 base 绘图系统绘制的图 3.2 类似。]]
 ]
@@ -268,7 +268,7 @@ ggplot(groups, aes(x = sampleGroup, y = n)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-qplot1-1.svg", width: 62%))
+  #align(center, image("../figures/ch03/fig-graphics-qplot1-1.png", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.7　用 #raw("ggplot"); 函数根据小鼠单细胞数据中各分组大小的表格生成的条形图。]]
 ]
@@ -307,7 +307,7 @@ ggplot(groups, aes(x = sampleGroup, y = n, fill = sampleGroup)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-qplot2-1.svg", width: 62%))
+  #align(center, image("../figures/ch03/fig-graphics-qplot2-1.png", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.8　与图 3.7 类似，但条形带有颜色，条形标签也更清晰。]]
 ]
@@ -390,7 +390,7 @@ ggplot( dftx, aes( x = X1426642_at, y = X1418765_at )) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-scp2layers1-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-scp2layers1-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.9　一个包含三个图层的散点图，展示同一数据的不同统计量：点(#raw("geom_point");)、平滑回归线以及置信区间带(后两者来自 #raw("geom_smooth");)。]]
 ]
@@ -412,7 +412,7 @@ ggplot(dftx, aes(x = X1426642_at, y = X1418765_at))  +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-scp2layers2-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-scp2layers2-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.10　与图 3.9 相同，但额外按时间点和细胞谱系（如图 3.8 中所定义）对点着色。现在我们可以看到，基因 Timd2（由探针 1418765\_at 检测，对应 y 轴）的表达值在早期时间点持续较高，而在第 3.5 天和第 4.5 天的 EPI 样本中其表达下降。在 FGF4-KO 中，这种下降有所延迟——在 E3.5 时，其表达仍然很高。相反，基因 Fn1（1426642\_at，对应 x 轴）在早期时间点不表达，随后在第 3.5 天和第 4.5 天表达上调。PE 样本（绿色）表现出高度的细胞间变异。]]
 ]
@@ -469,7 +469,7 @@ ggplot(dfx, aes(x = `20 E3.25`)) + geom_histogram(binwidth = 0.2)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-hists-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-hists-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.11　某个特定样本（第 20 号细胞，来自 E3.25 天）的探针信号强度直方图。]]
 ]
@@ -510,7 +510,7 @@ pb
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-figbpempty-1.svg", width: 40%))
+  #align(center, image("../figures/ch03/fig-graphics-figbpempty-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.12　#raw("pb");：由于没有几何对象（即 #raw("geom");），绘图区域保持空白。在默认样式参数下，$x$ 轴上的刻度标签难以辨认。]]
 ]
@@ -530,7 +530,7 @@ pb
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-bpgg3-1.svg", width: 62%))
+  #align(center, image("../figures/ch03/fig-graphics-bpgg3-1.png", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.13　完整呈现的图形对象 #raw("bp");。]]
 ]
@@ -554,7 +554,7 @@ pb.polar
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-bpgg7-1.svg", width: 62%))
+  #align(center, image("../figures/ch03/fig-graphics-bpgg7-1.png", width: 62%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.14　极坐标系中的条形图。]]
 ]
@@ -620,7 +620,7 @@ ggplot(genes, aes(x = gene, y = value)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-onedbp1-1.svg", width: 40%))
+  #align(center, image("../figures/ch03/fig-graphics-onedbp1-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.15　条形图，显示来自四个探针的表达测量值分布的均值。]]
 ]
@@ -643,7 +643,7 @@ ggplot(genes, aes( x = gene, y = value, fill = gene)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-onedbp2-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-onedbp2-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.16　带误差棒的条形图，误差棒表示均值的标准误。]]
 ]
@@ -666,7 +666,7 @@ p + geom_boxplot()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-onedboxpl-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-onedboxpl-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.17　箱线图。]]
 ]
@@ -693,8 +693,8 @@ p + geom_beeswarm(aes(color = gene))
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch03/fig-graphics-oneddot-1.svg", height: 6cm),
-    image("../figures/ch03/fig-graphics-oneddot-2.svg", height: 6cm)))
+    image("../figures/ch03/fig-graphics-oneddot-1.png", height: 6cm),
+    image("../figures/ch03/fig-graphics-oneddot-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.18　(a) 点图，使用 #strong[#link("https://cran.r-project.org/web/packages/ggplot2/")[ggplot2];]; 中的 #raw("geom_dotplot"); 绘制。(b) 蜂群图，使用 #strong[#link("https://cran.r-project.org/web/packages/ggbeeswarm/")[ggbeeswarm];]; 中的 #raw("geom_beeswarm"); 绘制。]]
 ]
@@ -719,7 +719,7 @@ ggplot(genes, aes( x = value, color = gene)) + geom_density()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-oneddens-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-oneddens-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.19　密度图。]]
 ]
@@ -744,7 +744,7 @@ p + geom_violin()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-onedviolin-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-onedviolin-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.20　小提琴图。]]
 ]
@@ -765,7 +765,7 @@ ggplot(genes, aes(x = value, y = gene, fill = gene)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-onedridge4-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-onedridge4-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.21　山脊图。]]
 ]
@@ -783,7 +783,7 @@ ggplot(g42, aes(x = value, y = probe))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-onedridge42-1.svg", height: 10cm))
+  #align(center, image("../figures/ch03/fig-graphics-onedridge42-1.png", height: 10cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.22　与图 3.21 类似，但包含更多基因。]]
 ]
@@ -823,7 +823,7 @@ ggplot(aes(x = sx, y = index)) + geom_step()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-ecdfexample-1.svg", width: 72%))
+  #align(center, image("../figures/ch03/fig-graphics-ecdfexample-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.23　#raw("simdata"); 的排序值与其索引的关系图。这就是 #raw("simdata"); 的经验累积分布函数。]]
 ]
@@ -839,7 +839,7 @@ ggplot(genes, aes( x = value, color = gene)) + stat_ecdf()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-onedecdf-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-onedecdf-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.24　经验累积分布函数（ECDF）。]]
 ]
@@ -882,8 +882,8 @@ ggplot(dfx, aes(x = 2 ^ `64 E4.5 (EPI)`)) +
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch03/fig-graphics-onedtrsf-1.svg", height: 6cm),
-    image("../figures/ch03/fig-graphics-onedtrsf-2.svg", height: 6cm)))
+    image("../figures/ch03/fig-graphics-onedtrsf-1.png", height: 6cm),
+    image("../figures/ch03/fig-graphics-onedtrsf-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.26　同一组数据在取对数与不取对数两种情况下的直方图。(a) 数据按其在数据对象 #raw("x"); 中存储的尺度显示，该尺度来自对微阵列荧光强度 #raw("( Irizarry et al. 2003 )"); 的（以 2 为底的）对数变换；(b) 将其重新指数化还原到荧光尺度后的结果。为了更充分地利用空间，我们将 $x$ 轴的范围截断在 1500。]]
 ]
@@ -916,7 +916,7 @@ scp + geom_point()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-twodsp1-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-twodsp1-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.27　两个样本的 45101 个表达测量值的散点图。]]
 ]
@@ -935,7 +935,7 @@ scp  + geom_point(alpha = 0.1)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-twodsp2-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-twodsp2-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.28　与图 3.27 相同，但使用了半透明的点，以解决部分过度绘制的问题。]]
 ]
@@ -954,7 +954,7 @@ scp + geom_density2d()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-twodsp3-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-twodsp3-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.29　与图 3.27 相同，但以二维密度估计的等高线图形式绘制。]]
 ]
@@ -976,8 +976,8 @@ scp + stat_density2d(h = c(0.5, 0.5), bins = 60,
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch03/fig-graphics-twodsp4-1.svg", height: 6cm),
-    image("../figures/ch03/fig-graphics-twodsp4-2.svg", height: 6cm)))
+    image("../figures/ch03/fig-graphics-twodsp4-1.png", height: 6cm),
+    image("../figures/ch03/fig-graphics-twodsp4-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.30　二维密度图。(a) 与图 3.29 相同，但平滑带宽更小，且为绘制等高线采用了更细密的分箱。(b) 带颜色填充。]]
 ]
@@ -1005,8 +1005,8 @@ scp + geom_hex(binwidth = c(0.2, 0.2)) + colorscale +
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch03/fig-graphics-twodsp6-1.svg", height: 6cm),
-    image("../figures/ch03/fig-graphics-twodsp6-2.svg", height: 6cm)))
+    image("../figures/ch03/fig-graphics-twodsp6-1.png", height: 6cm),
+    image("../figures/ch03/fig-graphics-twodsp6-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.31　六边形分箱。(a) 默认参数。(b) 更细的分箱尺寸和自定义的色标。]]
 ]
@@ -1042,8 +1042,8 @@ sp + coord_fixed(ratio = ratio)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch03/fig-graphics-banking-1.svg", height: 6cm),
-    image("../figures/ch03/fig-graphics-banking-2.svg", height: 6cm)))
+    image("../figures/ch03/fig-graphics-banking-1.png", height: 6cm),
+    image("../figures/ch03/fig-graphics-banking-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.32　太阳黑子数据。在 (a) 中，图形形状大致为正方形，这是一种常见的默认选择。在 (b) 中，使用了一种称为 #strong[banking];（斜率调整）的技术来选择图形形状。（注意：此图中刻度标签的位置不太理想，可以通过自定义加以改进。）]]
 ]
@@ -1089,7 +1089,7 @@ ggplot(dftx, aes(x = X1426642_at, y = X1418765_at)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-facet1-1.svg", width: 72%))
+  #align(center, image("../figures/ch03/fig-graphics-facet1-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.33　#strong[分面];示例：数据与图 3.9 相同，但按分类变量 #raw("lineage"); 拆分。]]
 ]
@@ -1107,7 +1107,7 @@ ggplot(dftx,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-facet2-1.svg", width: 72%))
+  #align(center, image("../figures/ch03/fig-graphics-facet2-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.34　#strong[分面];：数据与图 3.9 相同，按分类变量 #raw("Embryonic.day");（行）和 #raw("lineage");（列）拆分。]]
 ]
@@ -1125,7 +1125,7 @@ ggplot(mutate(dftx, Tdgf1 = cut(X1450989_at, breaks = 4)),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-facet3-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-facet3-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.35　#strong[分面];：数据与图 3.9 相同，按连续变量 #raw("X1450989_at"); 拆分，并用 #raw("facet_wrap"); 排列。]]
 ]
@@ -1187,7 +1187,7 @@ plot_ly(economics, x = ~ date, y = ~ unemploy / pop)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/chap3-rglvolcano.svg", width: 72%))
+  #align(center, image("../figures/ch03/chap3-rglvolcano.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.36　用 #strong[#link("https://cran.r-project.org/web/packages/rgl/")[rgl];]; 渲染的 #raw("volcano"); 数据，即 Maunga Whau（伊甸山）的地形信息，它是奥克兰火山群中约 50 座火山之一。]]
 ]
@@ -1242,7 +1242,7 @@ pie(rep(1, 8), col=1:8)
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-simplecolorpie-1.svg", width: 40%))
+  #align(center, image("../figures/ch03/fig-graphics-simplecolorpie-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.37　基础 R 调色板中的前八种颜色。]]
 ]
@@ -1264,7 +1264,7 @@ ggplot(tibble(u = factor(1:8), v = 1),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-ggplot2colorpie-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-ggplot2colorpie-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.38　#strong[#link("https://cran.r-project.org/web/packages/ggplot2/")[ggplot2];]; 调色板中的前八种颜色。]]
 ]
@@ -1280,7 +1280,7 @@ display.brewer.all()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-RColorBrewer-1.svg", height: 13cm))
+  #align(center, image("../figures/ch03/fig-graphics-RColorBrewer-1.png", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.39　RColorBrewer 调色板。]]
 ]
@@ -1362,7 +1362,7 @@ image(matrix(1:100, nrow = 100, ncol = 10), col = mypalette,
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-colorRampPalette-1.svg", width: 40%))
+  #align(center, image("../figures/ch03/fig-graphics-colorRampPalette-1.png", width: 40%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.40　一种准连续型配色方案，通过在颜色 #raw("darkorange3");、#raw("white"); 和 #raw("darkblue"); 之间插值得到。]]
 ]
@@ -1395,7 +1395,7 @@ pheatmap(rowCenter(dfx[topGenes, ]),
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-heatmap-1.svg", width: 72%))
+  #align(center, image("../figures/ch03/fig-graphics-heatmap-1.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.41　相对表达量热图，即相对于该基因（行）在所有样本（列）中平均表达量的对数倍数变化。颜色标尺使用发散型配色方案，其中点位于 0。]]
 ]
@@ -1467,8 +1467,8 @@ groupColor[1]
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch03/fig-graphics-hcl-1.svg", height: 6cm),
-    image("../figures/ch03/fig-graphics-hcl-2.svg", height: 6cm)))
+    image("../figures/ch03/fig-graphics-hcl-1.png", height: 6cm),
+    image("../figures/ch03/fig-graphics-hcl-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.42　HCL 颜色空间中的圆圈。(a) 亮度 $L$ 固定为 $75$，角坐标 $H$（色调）从 0 变化到 360，径向坐标 $C$ 取值 $0 \, 10 \, . . . \, 60$。(b) 彩度 $C$ 固定为 $50$，$H$ 同上，径向坐标为亮度 $L$，取值 $10 \, 20 \, . . . \, 90$。]]
 ]
@@ -1509,8 +1509,8 @@ gg + geom_point(aes(x = rank(A)), size = 0.2)
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
   #align(center, grid(columns: (1fr, 1fr), column-gutter: 8pt, align: center + bottom,
-    image("../figures/ch03/fig-graphics-MA-1.svg", height: 6cm),
-    image("../figures/ch03/fig-graphics-MA-2.svg", height: 6cm)))
+    image("../figures/ch03/fig-graphics-MA-1.png", height: 6cm),
+    image("../figures/ch03/fig-graphics-MA-2.png", height: 6cm)))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.43　秩变换对依赖关系视觉感知的影响。]]
 ]
@@ -1548,7 +1548,7 @@ ggplot(tibble(nu  = 1:15, Omega = volume(1, nu)), aes(x = nu, y = Omega)) +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-mathnot-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-mathnot-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.44　半径为 $rho = 1$ 的 $nu$ 维球的体积 $Omega$，其中 $nu = 1 \, . . . \, 15$。]]
 ]
@@ -1565,7 +1565,7 @@ ggplot(genes, aes( x = value, color = gene)) + stat_ecdf() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-timesfont-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-timesfont-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.45　与图 3.24 相同，但使用不同的字体。]]
 ]
@@ -1576,7 +1576,7 @@ ggplot(genes, aes( x = value, color = gene)) + stat_ecdf() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/chap3-ecdfs-bauhaus93font.svg", width: 72%))
+  #align(center, image("../figures/ch03/chap3-ecdfs-bauhaus93font.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.46　与图 3.24 相同，但使用字体“Bauhaus 93”。]]
 ]
@@ -1593,7 +1593,7 @@ ggplot(genes, aes( x = value, color = gene)) + stat_ecdf() +
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/EBI-genomebrowser-rnaseq.svg", width: 72%))
+  #align(center, image("../figures/ch03/EBI-genomebrowser-rnaseq.png", width: 72%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.47　Ensembl 基因组浏览器的截图，显示了一个基因组区域的基因注释以及一个 RNA-Seq 实验的读段堆叠可视化。]]
 ]
@@ -1617,7 +1617,7 @@ plotIdeogram(hg19IdeogramCyto, subchr = "chr1")
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-ideogram-1-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-ideogram-1-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.48　人类基因组的 1 号染色体：模式图（ideogram）。]]
 ]
@@ -1636,7 +1636,7 @@ autoplot(darned_hg19_subset500, layout = "karyogram",
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-darned1-1.svg", width: 52%))
+  #align(center, image("../figures/ch03/fig-graphics-darned1-1.png", width: 52%))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.49　标注 RNA 编辑位点的核型图。#raw("exReg"); 表示位点位于编码区（C）、3'-UTR 还是 5'-UTR。]]
 ]
@@ -1664,7 +1664,7 @@ autoplot(dn, layout = "karyogram", aes(color = exReg, fill = exReg))
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/fig-graphics-darned2-1.svg", height: 13cm))
+  #align(center, image("../figures/ch03/fig-graphics-darned2-1.png", height: 13cm))
   #v(0.45em)
   #align(center)[#set par(first-line-indent: 0pt, justify: false, leading: 0.72em); #text(size: 9pt, fill: luma(55))[图 3.50　图 3.49 的改进版本。]]
 ]
@@ -1771,7 +1771,7 @@ ggcars + theme_minimal()
 
 #block(width: 100%, breakable: false, above: 1.0em, below: 1.0em)[
   #set par(first-line-indent: 0pt, justify: false)
-  #align(center, image("../figures/ch03/xkcdgraph.svg", width: 45%))
+  #align(center, image("../figures/ch03/xkcdgraph.png", width: 45%))
 ]
 
 

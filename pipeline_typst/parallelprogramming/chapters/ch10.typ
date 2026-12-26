@@ -145,7 +145,7 @@ mpifile.write_at
 
 向文件写数据最简单的方式很像发送调用：用通常的计数/数据类型指定缓冲区，并给出文件中的目标位置。例程 `MPI_File_write_at` 用 `MPI_Offset` 类型参数以绝对方式给出位置，单位为字节。
 
-#figbox("10.1", image("../figures/write-at-offset.svg", width: 72%), [在偏移处写入])
+#figbox("10.1", image("../figures/write-at-offset.png", width: 72%), [在偏移处写入])
 
 #exercise-box("10.1", [
 在每个进程上创建长度为 `nwords=3` 的缓冲区，并用 `MPI_File_write_at` 把这些缓冲区依次写入一个文件。（本练习骨架代码见 `blockwrite`。）
@@ -181,7 +181,7 @@ MPI_File_set_view
    "native",MPI_INFO_NULL);
 ```
 
-#figbox("10.2", image("../figures/write-at-view.svg", width: 72%), [在视图处写入])
+#figbox("10.2", image("../figures/write-at-view.png", width: 72%), [在视图处写入])
 
 #exercise-box("10.4", [
 （本练习骨架代码见 `viewwrite`。）用与练习10.1相同的方式写文件，但现在使用 `MPI_File_write`，并使用 `MPI_File_set_view` 设置决定数据写到何处的视图。
@@ -189,7 +189,7 @@ MPI_File_set_view
 
 把视图设为派生数据类型可以得到非常有创意的效果。
 
-#figbox("10.3", image("../figures/write-at-derived.svg", width: 72%), [在派生类型处写入])
+#figbox("10.3", image("../figures/write-at-derived.png", width: 72%), [在派生类型处写入])
 
 #notebox("Fortran", [偏移量字面量], [
 在 Fortran 中必须确保位移参数的 `kind` 为 `MPI_OFFSET_KIND`。特别地，不能把字面量零 `0` 作为位移；应使用 `0_MPI_OFFSET_KIND`。

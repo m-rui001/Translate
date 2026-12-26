@@ -74,7 +74,7 @@
   // 机床标注与引线
   txt(670, 26, [DMG MORI 公司], size: 11.5pt, style: "italic")
   txt(662, 52, [DMC850v 机床], size: 11.5pt, style: "italic")
-  ln((635, 48), (560, 86), t: 0.8pt)
+  ln((620, 66), (574, 82), t: 0.8pt)
   txt(745, 96, [PC/服务器], size: 11.5pt, style: "italic")
   ln((724, 86), (710, 120), t: 0.8pt)
 
@@ -100,11 +100,11 @@
   ln((730, 318), (730, 350), t: 0.9pt)
   ln((730, 350), (746, 350), t: 0.9pt)
 
-  // numeric control 小框
+  // numeric control 小框（标签置于“传感器数据”框下方、控制面板右侧）
   dashbox(512, 306, 646, 386)
-  txt(668, 286, [数控], size: 11.5pt, style: "italic")
-  txt(668, 310, [控制], size: 11.5pt, style: "italic")
-  ln((652, 302), (632, 330), t: 0.8pt)
+  txt(688, 322, [数控], size: 11.5pt, style: "italic")
+  txt(688, 344, [控制], size: 11.5pt, style: "italic")
+  ln((664, 334), (632, 344), t: 0.8pt)
   // 控制面板图标
   draw.rect(P(536, 326), P(600, 366), fill: white, stroke: st(1pt, black), radius: 2pt)
   draw.rect(P(544, 334), P(570, 356), fill: rgb("#333333"), stroke: none)
@@ -115,17 +115,17 @@
   arr((648, 386), (576, 386))
   txt(692, 426, [阶段 2], size: 11pt, style: "italic")
 
-  // WiFi 符号与弧线
+  // WiFi 符号与弧线（弧线朝左、圆点在右，与 OPC-UA 方向一致，不压 WiFi 文字）
   draw.circle(P(847, 380), radius: 3.5 * u, fill: black, stroke: none)
   for (r, t) in ((14, 1.1pt), (24, 1.1pt), (34, 1.1pt)) {
     let pts = ()
     for i in range(9) {
-      let a = -55deg + i * 110deg / 8
+      let a = 125deg + i * 110deg / 8
       pts.push(P(847 + r * calc.cos(a), 380 + r * calc.sin(a)))
     }
     draw.line(..pts, stroke: st(t, black))
   }
-  arr((834, 380), (760, 386))
+  arr((810, 382), (760, 386))
   txt(868, 398, [WiFi], size: 11.5pt, style: "italic")
   // WiFi 右侧长反馈线 → 底部系统
   draw.line(P(880, 380), P(962, 380), P(962, 610), P(868, 610), stroke: st(0.9pt, black))
@@ -175,8 +175,9 @@
   arr((242, 554), (272, 554))
   arr((422, 554), (452, 554))
   arr((600, 554), (636, 554))
-  // 前端：sensors 左侧输入（来自切削过程）
-  ln((42, 358), (42, 554), t: 0.9pt)
+  // 前端：sensors 左侧输入（来自切削过程虚线框左缘）
+  ln((68, 300), (42, 300), t: 0.9pt)
+  ln((42, 300), (42, 554), t: 0.9pt)
   ln((42, 554), (108, 554), t: 0.9pt)
   arr((86, 554), (108, 554))
   ln((260, 280), (390, 240), t: 0.8pt)

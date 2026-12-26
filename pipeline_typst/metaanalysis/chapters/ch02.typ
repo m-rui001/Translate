@@ -32,7 +32,7 @@
 + 下载并安装好 #emph[R] 之后，你就可以从 #link("https://rstudio.com/products/rstudio/download/")[R Studio 网站]下载"R Studio Desktop"。R Studio 也有一些需要购买许可证的版本，但我们的目的完全不需要这些。只需下载并安装免费版的 R Studio Desktop 即可。
 + 第一次打开 RStudio 时，界面看起来很可能与 图 2.1 中所示相差无几。RStudio 中有三个窗格。右上角是 #strong[Environment]（环境）窗格，其中显示我们在 #emph[R] 内部定义（即保存）的对象。右下角是 #strong[Files, Plots, Packages and Help]（文件、绘图、包和帮助）窗格。这个窗格有多种用途，例如显示电脑中的文件、展示图形和已安装的包，以及访问帮助页面。不过，RStudio 的核心在左侧，也就是 #strong[Console]（控制台）。所有 #emph[R] 代码都在控制台中输入并运行。
 
-#fig-block((image("../figures/ch02_ch02-0016_0_rstudio_1_col_sep.svg", width: 100%),), [图 2.1　RStudio 中的窗格。])
+#fig-block((image("../figures/ch02_ch02-0016_0_rstudio_1_col_sep.png", width: 100%),), [图 2.1　RStudio 中的窗格。])
 
 + RStudio 中还有第四个窗格，它在初始状态下通常不会显示，这就是 #strong[source]（源代码编辑器）窗格。点击菜单栏中的 #strong[File] \> #strong[New File] \> #strong[R Script] 即可打开 source 窗格。此时左上角会打开一个新窗格，其中包含一个空的 #emph[R] #strong[脚本]（script）。#emph[R] 脚本是将代码集中存放在一处的好方法；你还可以将其保存为扩展名为 “.R” 的文件（例如 #strong[myscript.R]）存储在电脑上。要运行 #emph[R] 脚本中的代码，先用光标拖选所有相关行，然后点击右侧的 “Run” 按钮。代码随后会被发送到控制台中进行求值。相应的快捷键是 Ctrl + R（Windows）或 Cmd + R（Mac）。
 
@@ -61,7 +61,7 @@
 
 只需将上面的代码输入控制台，然后按 Enter 键即可开始安装（见 图 2.1）。
 
-#fig-block((image("../figures/ch02_ch02-0031_0_rstudio_2_col.svg", width: 75%),), [图 2.2　安装包。])
+#fig-block((image("../figures/ch02_ch02-0031_0_rstudio_2_col.png", width: 75%),), [图 2.2　安装包。])
 
 #callout("boximportant", [重要提示])[
 不要忘记将包名放入#strong[引号]中（`""`），否则会出现错误信息。
@@ -142,7 +142,7 @@
 
 然后启动 RStudio，并在左下角的 #strong[Files] 窗格中打开您新建的文件夹。打开文件夹后，您刚保存在其中的 #emph[Excel] 文件应该会显示出来。接着，点击该窗格顶部的小齿轮图标，然后在弹出菜单中点击 #strong[Set as working directory]（设为工作目录），即可将此文件夹设置为工作目录。这样，当前打开的文件夹就会成为工作目录。
 
-#fig-block((image("../figures/ch02_ch02-0071_0_wd_col_sep.svg", width: 100%),), [图 2.3　设置工作目录；数据集已加载到 R 环境中。])
+#fig-block((image("../figures/ch02_ch02-0071_0_wd_col_sep.png", width: 100%),), [图 2.3　设置工作目录；数据集已加载到 R 环境中。])
 
 现在我们可以继续将数据导入 #emph[R] 了。在 #strong[Files] 窗格中，只需点击 #strong["SuicidePrevention.xlsx"] 文件，然后点击 #strong[Import Dataset...]。这时会弹出一个导入助手，同时还会加载数据预览。这一步有时比较耗时，因此如果愿意，可以跳过这一步，直接点击 #strong[Import]。
 

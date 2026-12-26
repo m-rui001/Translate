@@ -101,7 +101,7 @@ $ PP_RR^1 = AA_RR^1 ⊔ {infinity}. $
 
 #sidenote[我们在 $PP^n$ 中使用“极限”在这里仅是直观说法，因为使极限精确化需要拓扑。]
 
-#fig("9.1", [$PP_RR^1 = AA_RR^1 ⊔ {infinity}$ 的环状描绘：沿 $AA_RR^1$ 的任一方向走远都趋向同一个无穷远点], image("../figures/fig-58.svg", width: 56%))
+#fig("9.1", [$PP_RR^1 = AA_RR^1 ⊔ {infinity}$ 的环状描绘：沿 $AA_RR^1$ 的任一方向走远都趋向同一个无穷远点], image("../figures/fig-58.png", width: 56%))
 
 对 $n > 1$，给出 $PP^n$ 的直观表示变得更为困难，但同样的视角仍然成立。例如，我们有
 $ PP_RR^2 = AA_RR^2 ⊔ {"无穷远点"}. $
@@ -786,7 +786,7 @@ $ I_P(V_P(I)) = K[x_0, dots, x_n] != ⟨x_0, dots, x_n⟩ = sqrt(I), $
   或者把 $I$ 视为在 $AA^3$ 中定义仿射簇，我们看到 $V_A(I)$ 是以原点为顶点的圆锥面，如下图所示。（在图中，$x_0$ 是竖直坐标。）射影簇 $V_P(I)$——我们已将其等同于单位圆——在图中可见为 $V_A(I)$ 与平面 $x_0 = 1$ 的交。此外注意到，$V_A(I)$ 可以看作所有过原点直线的并，这些直线在推论 9.10 的双射下对应于 $V_P(I)$ 的点。
 ]
 
-#fig("9.5", [例 9.54 中的仿射锥 $V_A(I) subset.eq AA^3$ 及其与平面 $x_0 = 1$ 的交（对应 $V_P(I)$）], image("../figures/fig-65.svg", width: 42%))
+#fig("9.5", [例 9.54 中的仿射锥 $V_A(I) subset.eq AA^3$ 及其与平面 $x_0 = 1$ 的交（对应 $V_P(I)$）], image("../figures/fig-65.png", width: 42%))
 
 前一个例子中 $V_A(I)$ 是圆锥面并非巧合：锥面 $C subset.eq AA^3$ 具有如下性质：只要 $(a_0, a_1, a_2) in C$，整条直线
 $ {(lambda a_0, lambda a_1, lambda a_2) | lambda in K} $

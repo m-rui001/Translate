@@ -138,15 +138,15 @@
   // 黑色标签框 actuator
   draw.rect(P(482, 208), P(646, 256), fill: rgb("#222222"), stroke: none)
   txt(556, 232, [执行器], size: 13pt, style: "italic", fill: white)
-  // force sensor 文字与引线
-  txt(624, 156, [力], size: 13pt, style: "italic", fill: white)
-  txt(624, 180, [传感器], size: 13pt, style: "italic", fill: white)
-  draw.rect(P(608, 108), P(694, 196), fill: none, stroke: st(0.8pt, rgb("#888888")))
-  // 640 mm 尺寸
+  // 力传感器标注：原图写在顶部横梁上（黑字），置于横梁浅灰底上而非深色加载块上
+  txt(590, 82, [力], size: 10.5pt, style: "italic")
+  txt(590, 103, [传感器], size: 10.5pt, style: "italic")
+  draw.rect(P(608, 138), P(694, 190), fill: none, stroke: st(0.7pt, rgb("#888888")))
+  // 640 mm 尺寸（竖排文字自下而上）
   draw.line(P(742, 194), P(742, 344), stroke: st(0.9pt, black), mark: (start: "stealth", end: "stealth", fill: black, scale: 0.42))
   draw.line(P(714, 194), P(748, 194), stroke: st(0.6pt, black))
   draw.line(P(714, 344), P(748, 344), stroke: st(0.6pt, black))
-  txt(772, 268, [640 mm], size: 12pt, rot: 90deg)
+  txt(774, 268, [640 mm], size: 12pt, rot: -90deg)
   // 底部说明
   txt(650, 668, [单轴试验台], size: 13pt, style: "italic")
 })

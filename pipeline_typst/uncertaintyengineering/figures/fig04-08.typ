@@ -83,7 +83,7 @@
 
   // ======================= 1. 毛坯 =======================
   draw.rect(P(12, 152), P(118, 332), fill: white, stroke: 1.2pt + c-ink)
-  centerline(65, 128, 352)
+  centerline(65, 137, 352)
   draw.content(P(68, 128), text(size: 12pt)[毛坯], anchor: "center")
 
   // ======================= 2. 钻孔 =======================
@@ -100,7 +100,7 @@
 
   // ======================= 3. 预钻孔截面 =======================
   section-block(382, 487, 155, 335, 411, 459, 292, cone: 18)
-  centerline(435, 120, 345)
+  centerline(435, 140, 345)
   draw.content(P(433, 98), text(size: 12pt)[预钻], anchor: "center")
   draw.content(P(433, 130), text(size: 12pt)[孔], anchor: "center")
 

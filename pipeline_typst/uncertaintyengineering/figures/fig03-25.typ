@@ -33,25 +33,25 @@
   draw.rect(P(0, 0), P(1000, 396), fill: white, stroke: none)
 
   // ============ (a) 桁架 + 电磁摩擦制动器 ============
-  photo(20, 20, 320, 330)
+  photo(20, 8, 320, 330)
   // 桁架杆件
   draw.line(P(70, 90), P(250, 90), stroke: 3.0pt + g2)
   draw.line(P(70, 280), P(250, 280), stroke: 3.0pt + g2)
   draw.line(P(70, 90), P(70, 280), stroke: 3.0pt + g2)
   draw.line(P(250, 90), P(250, 280), stroke: 3.0pt + g2)
-  for i in range(4) {
+  for i in range(3) {
     draw.line(P(70 + i * 60, 280), P(130 + i * 60, 90), stroke: 2.4pt + g2)
     draw.line(P(70 + i * 60, 90), P(130 + i * 60, 280), stroke: 1.2pt + g2)
   }
   // 制动器（顶部圆柱）
   draw.rect(P(120, 50), P(200, 85), fill: g1, stroke: 1.0pt + ink)
-  draw.circle(P(160, 48), radius: 14 * u, fill: g2, stroke: 0.8pt + ink)
+  draw.circle(P(160, 50), radius: 12 * u, fill: g2, stroke: 0.8pt + ink)
   // 导向元件
   draw.rect(P(60, 170), P(80, 210), fill: ink, stroke: none)
   draw.rect(P(240, 170), P(260, 210), fill: ink, stroke: none)
   // 标注
-  draw.content(P(130, 28), text(size: 7.5pt)[电磁摩擦制动器], anchor: "center")
-  draw.line(P(130, 36), P(145, 55), stroke: 0.7pt + ink)
+  draw.content(P(118, 20), text(size: 7.5pt)[电磁摩擦制动器], anchor: "center")
+  draw.line(P(122, 31), P(152, 44), stroke: 0.7pt + ink)
   draw.content(P(30, 150), text(size: 7.5pt)[导向元件], anchor: "center")
   draw.line(P(55, 160), P(70, 175), stroke: 0.7pt + ink)
   scalebar(100, 310)
@@ -71,8 +71,8 @@
   draw.line(P(455, 48), P(465, 48), stroke: 0.7pt + ink)
   draw.content(P(560, 180), text(size: 7.5pt)[梁], anchor: "center")
   draw.line(P(540, 180), P(520, 180), stroke: 0.7pt + ink)
-  scalebar(430, 330)
-  draw.content(P(500, 368), text(size: 9.5pt)[(b)], anchor: "center")
+  scalebar(430, 336)
+  draw.content(P(500, 380), text(size: 9.5pt)[(b)], anchor: "center")
 
   // ============ (c) 应变片传感杆 ============
   photo(690, 20, 980, 330)

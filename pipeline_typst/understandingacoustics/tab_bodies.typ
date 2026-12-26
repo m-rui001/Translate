@@ -1069,9 +1069,9 @@
 )
   ],
   "A.1": [
-#image("tables/roots_10344.svg", width: 100%)
+#image("tables/roots_10344.png", width: 100%)
   ],
   "A.2": [
-#image("tables/roots_10345.svg", width: 100%)
+#image("tables/roots_10345.png", width: 100%)
   ],
 )

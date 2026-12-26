@@ -22,7 +22,7 @@
 
 #fig("5.1", "figures/fig_5_1.jpg", [鳍脚类不同声音类型示例（tonal、pulsed、burst-pulsed、click-like 与 noisy）], width: 84%, maxh: 10.8cm)
 
-#fig("5.2", "figures/fig_5_2.svg", [威德尔海豹 trill 频谱图：从单频到调幅边带再到脉冲的渐变], width: 80%, maxh: 10.4cm)
+#fig("5.2", "figures/fig_5_2.png", [威德尔海豹 trill 频谱图：从单频到调幅边带再到脉冲的渐变], width: 80%, maxh: 10.4cm)
 
 #fig("5.3", "figures/fig_5_3.jpg", [繁殖群体中鳍脚类在空气中发声的照片], width: 74%, maxh: 9.4cm)
 
@@ -71,7 +71,7 @@
 
 基础频谱特征比较（图 5.4）：海豹科峰值与最小频率中位数低于海狮科，最大频率更高，故带宽更大；文献测量离散度也更大；海豹科叫声时长通常更长。Martin et al.(2017) 报道两科最低频率相似，但海豹科空气与水下最大频率总体更高，认为与体型差异有关；生态、环境（极地与温带）与选择压力也驱动叫声特征。
 
-#fig("5.4", "figures/fig_5_4.svg", [海豹科与海狮科叫声特征比较（峰值/最小/最大频率、带宽与时长）], width: 84%, maxh: 11.0cm)
+#fig("5.4", "figures/fig_5_4.png", [海豹科与海狮科叫声特征比较（峰值/最小/最大频率、带宽与时长）], width: 84%, maxh: 11.0cm)
 
 #fig("5.5", "figures/fig_5_5.jpg", [极地与非极地鳍脚类叫声特征比较], width: 84%, maxh: 11.0cm)
 
@@ -89,7 +89,7 @@
 
 #fig("5.6", "figures/fig_5_6.jpg", [幼体与成体鳍脚类叫声特征比较], width: 84%, maxh: 11.0cm)
 
-#fig("5.7", "figures/fig_5_7.svg", [雄性、雌性与幼崽鳍脚类叫声特征比较], width: 84%, maxh: 11.0cm)
+#fig("5.7", "figures/fig_5_7.png", [雄性、雌性与幼崽鳍脚类叫声特征比较], width: 84%, maxh: 11.0cm)
 
 === 5.4.6　性别
 幼崽叫声声学特征可因性别而异：雄性港海豹幼崽叫声频率较低，可能因性别体型或喉壁厚度影响共振峰。个体性方面，雌性竖琴海豹幼崽叫声正确分类比例显著高于雄性，提示雌性幼崽发声更具个体特异性。比较雌雄声音，唯一统计显著差异是雄性最小频率更低，可能与体型相关（图 5.7）。
@@ -107,12 +107,12 @@
 
 文献综述显示，IUCN 列出的 34 种现生鳍脚类中，32 种有空气中录音，22 种有水下录音；未记录物种基于生物形态生理与谱系推断可能在两种介质发声。报道来自 IUCN 18 个全球区域中的 13 个，缺少加勒比、中印度洋、阿拉伯、东非与东亚区域（在当前已知鳍脚类分布之外）。声学特征研究最多在北极（IUCN 区域 1），其次南极（区域 2）与圈养环境（图 5.8）。表 5.1 按物种汇总空气与水下声学特征：峰值频率为文献峰值均值，带宽、时长与源级为各研究均值，最小/最大频率为各研究均值的最小/最大值，时长同理。
 
-#fig("5.8", "figures/fig_5_8.svg", [按 IUCN 区域统计的鳍脚类声学特征论文数量], width: 76%, maxh: 9.6cm)
+#fig("5.8", "figures/fig_5_8.png", [按 IUCN 区域统计的鳍脚类声学特征论文数量], width: 76%, maxh: 9.6cm)
 
 === 5.5.1　海象科：海象
 海象（Odobenus rosmarus）有两个亚种：太平洋海象（O. r. divergens）与大西洋海象（O. r. rosmarus），虽地理隔离但发声曲目相似，声特征合并总结。海象在空气与水下发声。雄性发刻板、个体独特、重复的歌曲，由水面与水下部分组成，合计平均 3.9–9.3 min（图 5.9），主要有四类歌曲：潜水发声、中间、coda 与异常歌曲及其变体；差异在 knocks、铃样（教堂钟）声、taps 与 strums（如水下拨弦）及水面呼吸间 knocks、whistles、taps 的组成与序列。雄性可连续唱数小时甚至 2–3 天。水下海象还发柔和铃声、burps、buzzes、soft chuffs、chugging、clicks、glubs、grunts（黑猩猩声）、knocks、moans、rasps 与 roars，频率 100–4800 Hz，峰值能量 200–2000 Hz（铃声可达 5000 Hz），持续 0.015–5.8 s；knocks 源级 168–197 dB re 1 μPa（峰-峰）与 147–194 dB re 1 μPa（均方根），铃声与 moans 最大源级分别 147 与 166 dB re 1 μPa。空气中发 barks、clacks、flatulent 声、grunts、motorboat calls、sneezes、snorts、短粗 whistles 与 rutting whistles，频率 50–1350 Hz，峰值能量 100–1900 Hz，持续 0.1–10 s；rutting whistle 圈养源级 111 dB re 20 μPa m。Barks 在所有年龄与性别组高度可变；除雌性对幼崽吠叫外，成年海象几乎总在顺从情境吠叫，幼崽多种情境吠叫。幼崽成长中 bark 变长、变低（基频下降）、谐波减少、噪声增加、bark 融合、脉冲化更明显，逐渐类似成体。大西洋海象雌性与幼崽 bark 个体不同，雌性对自己幼崽 bark 反应强于其他。Grunts 与 snorts 可能为轻度威胁，guttural 声与打斗相关，高强度威胁与 roars 可能警示。圈养海象可学习新声音或组合：一头雄性海象发明引人注意的声音，后被雌性同种复制，方法是用橡胶玩具在水下对着窗框小孔以特定方式“buzzing”产生尖锐喇叭声（小孔因至少一头海象拆下螺栓而存在）。海象非发声声：knocks 可用牙齿产生，与 roars 一样可传播数公里；whistles 由抬头发声时卷唇吹气并弓背产生，雄性可能辨别陌生雄性 whistle（仅两头圈养个体测试）。繁殖季成熟雄性在水下发响亮的节律性 clapping，峰值能量约 500 Hz（最大频率 48 kHz），持续 0.015 s，声级 195–210 dB re 1 μPa（峰-峰）；左腕关节拍右掌产生小空化气泡内爆发声（图 5.11），目前仅圈养观察到。觅食大西洋海象录到两类声音，峰值能量约 480 Hz（1 型）与 520 Hz（2 型），最大频率 \<25 kHz，均持续 0.1 s：1 型被比作开酒瓶声，对应海象用舌从埋沙双壳贝壳中吸出软组织；2 型假定为咬碎贝壳再嚼软组织，提示海象可在海底摄食双壳类，可能是新觅食方法。亚种差异：大西洋海象 bark 调频少于太平洋海象；圈养雌性太平洋海象比野生雌性大西洋海象 bark 频率更高、时长更短。
 
-#fig("5.9", "figures/fig_5_9.svg", [海象潜水发声周期示意图], width: 76%, maxh: 9.8cm)
+#fig("5.9", "figures/fig_5_9.png", [海象潜水发声周期示意图], width: 76%, maxh: 9.8cm)
 
 
 #fig("5.11", "figures/fig_5_11.jpg", [雄性冠海豹鼻囊膨胀阶段], width: 64%, maxh: 8.6cm)
@@ -122,12 +122,12 @@
 ==== 5.5.2.1　Arctocephalus australis：南美海狗
 南美海狗在空气中发声，尚无水下录音。雌雄频率 290–1590 Hz，峰值能量 720–1500 Hz，持续 0.08–2.5 s；幼崽叫声较高，850–2260 Hz，峰值约 1100–1360 Hz，持续 0.6–0.7 s。Phillips 和 Stirling(2001) 把 11 种声音按行为分为四组：探究、威胁、顺从与亲和叫声（图 5.12）。Barks 多用于非攻击性接近同种，归为探究；威胁叫声含 snorts、growls、chuffs、puffs、full-threat calls、低强度威胁与 guttural threats（“guug-guug-guug”）；从属雄性与雌性在攻击互动后用顺从或安抚叫声并示顺从姿态；亲和叫声含 FAC 与 PAC，个体独特并用于相互识别。雌性叫声基频变异最大，幼崽叫声主要靠共振峰样频率范围区分；雌性个体变异大于幼崽。
 
-#fig("5.12", "figures/fig_5_12.svg", [南美海狗叫声频谱图], width: 82%, maxh: 10.6cm)
+#fig("5.12", "figures/fig_5_12.png", [南美海狗叫声频谱图], width: 82%, maxh: 10.6cm)
 
 ==== 5.5.2.2　Arctocephalus forsteri：新西兰海狗/长鼻海狗
 声音多为描述性，仅少数研究测空气声特征；水下未知。空气中频率 160–7060 Hz，峰值能量 440–2200 Hz，持续 0.1–2 s。雌性、幼崽与一头雄性在攻击互动中通过颌拍产生“fawp”。威胁叫包括 whimpering、snarling、重复 barking、growls、高强度 guttural threat（choke call/full-threat call）与低/高强度威胁或 roars，其中 trumpeted roar 为远距离威胁，多由领域雄性使用，个体间变异。这些威胁叫及可能的雄性低强度威胁、barking 与 guttural challenge（snorting）可能用于雄性个体识别。其他声音含 moans 与高音顺从 screeches/squeals（像狗吠泣）；雌性对幼崽主要发产后低鸣声与响亮穿透的 PAC（类似母牛低鸣）；幼崽以 FAC（像小羊 bleat，随成长变低沉）回应，接触或问候时像小狗 whimpering。FAC 与 PAC 刻板且个体变异，用于识别。新西兰海狗、亚南极海狗与南极海狗在澳大利亚 Macquarie 岛杂交，多数为南极与亚南极杂交；杂交个体雄性 bark 与 PAC 介于纯种之间，而 full-threat 与 FAC 无中间模式，所有杂交叫声不同于亲本；杂交频率 200–1740 Hz，峰值 520–1200 Hz，持续 0.14–3.6 s（图 5.13）。
 
-#fig("5.13", "figures/fig_5_13.svg", [南极海狗与杂交海狗叫声频谱图比较], width: 82%, maxh: 10.6cm)
+#fig("5.13", "figures/fig_5_13.png", [南极海狗与杂交海狗叫声频谱图比较], width: 82%, maxh: 10.6cm)
 
 ==== 5.5.2.3　Arctocephalus galapagoensis：加拉帕戈斯海狗
 水下与空气声信息很少。水下发 100–1500 Hz 拖长 growls 与 snaps/knocks（0.04–0.06 s），snaps/knocks 似对觅食重要。空气中仅雌性与幼崽记录，叫声个体可区分：雌性远距离 PAC 650–1500 Hz，近距离幼崽接触叫声；幼崽寻找母兽时 bleating，接触后 staccato 问候；幼崽峰值能量 1000–1800 Hz。
@@ -146,7 +146,7 @@ IUCN 将其与 Guadalupe 海狗列为独立种。发声曲目知之甚少：空�
 ===== 5.5.2.7.1　A. p. doriferus：澳洲海狗
 尚无水下发声记录。空气中较发声，繁殖季尤其多；成体叫声 90–3180 Hz，峰值能量 210–830 Hz，持续 0.1–1.8 s。雄性 bark 序列平均 3.6 s（可达 9.9 s；图 5.15）；bark 个体不同，雄性可区分邻居与陌生人；雄性根据情境改变 bark 率，对抗通常快于宣示领域；雌性较少 bark。雌雄攻击互动发 guttural threat，退却时发顺从叫声；growl 仅雌性在攻击互动中发。PAC 与 FAC 个体变异并用于识别；FAC 第一年内频率降低、时长与部分数变化；基频、第一谐波带最小频率与时长似为个体特异特征。幼崽与一岁幼体声音 410–1770 Hz，峰值 800–1300 Hz，持续 0.4–1.1 s。
 
-#fig("5.15", "figures/fig_5_15.svg", [雄性澳洲海狗 bark 序列频谱图], width: 78%, maxh: 10.0cm)
+#fig("5.15", "figures/fig_5_15.png", [雄性澳洲海狗 bark 序列频谱图], width: 78%, maxh: 10.0cm)
 
 ===== 5.5.2.7.2　A. p. pusillus：南非海狗
 无水下记录；空气中叫声近期才描述。空气声 60–3510 Hz，峰值能量 290–1180 Hz，持续 0.03–2.3 s（平均 0.1–1.4 s）。雌性与幼崽寻找彼此发个体独特吸引叫声，用于远近距离交流；雄雌攻击互动用柔和长 growls 与 barks；bark 随年龄与性别变化，也见于交配、领域行为与幼崽玩耍。高唤醒对峙雄兽 bark 率与 bark 基频能量分别提高 17% 与 20%，同时提高附近亚成体警觉。叫声类型存在地理变异；多数叫声个体独特，吸引叫声与雄兽领域 bark 比亚成体或雌性 bark 更具个体性。雌性产后 2–4 h 学会识别幼崽叫声，幼崽出生后 4–6 h 可区分母兽叫声。母兽返回岸上（觅食或游泳后），幼崽在寻找初期比母兽更活跃；尽管雌性叫声更长、发声时间相似，幼崽发声次数更多、叫声率更高、间隔更短。
@@ -155,9 +155,9 @@ IUCN 将其与 Guadalupe 海狗列为独立种。发声曲目知之甚少：空�
 ==== 5.5.2.8　Arctocephalus tropicalis：亚南极海狗
 空气中声音能量 180–4490 Hz，峰值 390–3620 Hz，持续 0.07–8.3 s；尚无水下记录。雄性领域期发多种威胁叫：bark（whickers）、full-threat、远距离领地叫声与两部分 guttural challenges（growl 后接 puff），个体变异，用于识别彼此并区分邻居与陌生雄性。雌性觅食归来寻找幼崽时发长而响的 PAC，幼崽以高频 bleat 样 FAC 回应（也在寻找母兽或饥饿时用）；PAC 与 FAC 携个体识别信息（图 5.17）。幼崽主要靠能量谱与调频模式识别母兽，母兽主要靠调频模式区分幼崽。FAC 随年龄变化（如 15 日龄后“quavering”颤抖消失；图 5.18），雌性仍能长期识别幼崽；雌性出生后数小时内似乎识别幼崽叫声，幼崽需约 2–5 天学习母兽个体叫声；雌性会调整首次觅食出发时间，等幼崽学会其特异声交流后再离开。
 
-#fig("5.17", "figures/fig_5_17.svg", [四头雌性亚南极海狗空气中叫声频谱图], width: 82%, maxh: 10.6cm)
+#fig("5.17", "figures/fig_5_17.png", [四头雌性亚南极海狗空气中叫声频谱图], width: 82%, maxh: 10.6cm)
 
-#fig("5.18", "figures/fig_5_18.svg", [亚南极海狗幼崽叫声随年龄变化的频谱图], width: 78%, maxh: 10.0cm)
+#fig("5.18", "figures/fig_5_18.png", [亚南极海狗幼崽叫声随年龄变化的频谱图], width: 78%, maxh: 10.0cm)
 
 ==== 5.5.2.9　Callorhinus ursinus：北海狗
 主要在空气中记录：声音持续 0.02–5 s，频率 30–3330 Hz，峰值能量 300–1800 Hz；Poulter(1968) 也描述水下声音，部分空气叫声与水下相似，常由系列 click 组成。领域雄性用 trumpeted roars 威胁，常针对其他雄性，个体变异（少量测试）；雄性还发 guttural snoring、low roar（woofing/harem cry）与 whicker（像喉切除术后狗吠），与威胁或求偶相关；boundary puffing 用于边界展示，雄性顺从时 whine 像高频 squeal；所有年龄雌雄发 bleating，雄兽最低、幼崽最高。雌性繁殖期发 PAC 与所谓 estrus calls；幼崽受惊发短响 FAC；FAC 与 PAC 个体独特，母幼至少 4 年记得并识别彼此。
@@ -168,12 +168,12 @@ IUCN 将其与 Guadalupe 海狗列为独立种。发声曲目知之甚少：空�
 ==== 5.5.2.11　Neophoca cinerea：澳洲海狮
 尚无水下记录，空气中发声。雌雄 bark、click、huff、bleat、roar 与 hiss；带幼崽雌性发像牛 moo 的 PAC，幼崽以 harsh 羊样 bleat、squeal 或压力情境低沉 bleat 的 FAC 回应。声音频率 370–4500 Hz（guttural threat 与 hiss 分别可达 14,000 与 15,000 Hz），峰值能量 400–1300 Hz，持续 0.03–1.5 s。雄性 bark 随群体不同，南澳与西澳群体差异更大，能区分本群体与不同群体同种；bark 时间间隔提供威胁信息，“加速节奏”bark 序列引起更强反应；bark 个体差异可用于辨别个体；雄性偶发似雌性叫声，功能不明，类似雌性与幼崽相互寻找叫声。雌性与幼崽叫个体不同（振幅与调频差异）；雌性产后 48 h 内学会区分幼崽叫声，幼崽需 10 天至 2 月识别母兽叫声，记忆持久，断奶后 2 年仍可识别母兽。母幼寻找接近时声音为第一线索，近距离视觉与嗅觉（嗅闻）才有效；幼崽识别母兽叫声比视觉线索更重要。叫声声传播环境（传播条件与环境噪声）影响可传播与保持个体可辨的距离：沙地或灌木区 16 m 仍可靠区分，草本植被限制在 \<8 m（图 5.19）。
 
-#fig("5.19", "figures/fig_5_19.svg", [澳洲海狮叫声在沙地、灌木与草本植被中的传播距离示意], width: 76%, maxh: 9.8cm)
+#fig("5.19", "figures/fig_5_19.png", [澳洲海狮叫声在沙地、灌木与草本植被中的传播距离示意], width: 76%, maxh: 9.8cm)
 
 ==== 5.5.2.12　Otaria byronia：南美海狮
 空气中交流，尚无水下记录。成年雄性攻击互动发高音叫声与 bark，与雌性互动发 growl，攻击对峙后呼气声；雌性与其他雌性攻击发 grunt，抚育幼崽发 PAC，幼崽以 FAC 回应；一岁幼体用 yearling primary call 向母兽求乳或保护。频率 90–1810 Hz，峰值 240–1090 Hz，持续 0.16–1.8 s。高音叫声与 bark 及雌性/幼崽 primary calls 个体变异；母幼 primary calls 在远距离群体间有地理差异。雌性觅食归来与幼崽重聚依赖发声：远距离叫声通常无方向，近距离母幼相互接近时双方发定向叫声；1 月龄内幼崽不一定回应母兽叫声，2 月龄时全部回应返回雌性叫声；雌性找到幼崽成功率与叫声率正相关（叫得更多更易找到；Trimble and Insley 2010）。
 
-#fig("5.20", "figures/fig_5_20.svg", [雄性南美海狮叫声频谱图], width: 80%, maxh: 10.4cm)
+#fig("5.20", "figures/fig_5_20.png", [雄性南美海狮叫声频谱图], width: 80%, maxh: 10.4cm)
 
 ==== 5.5.2.13　Phocarctos hookeri：新西兰海狮
 未找到水下或空气录音。Marlow(1975) 描述幼崽 FAC 像羊 bleat，雌性 PAC 为 guttural rolling moo 且个体可区分；雄性对打斗雌性 grunt，雄性互斗发 guttural warning barks。
@@ -209,12 +209,12 @@ IUCN 将其与 Guadalupe 海狗列为独立种。发声曲目知之甚少：空�
 ==== 5.5.3.5　Hydrurga leptonyx：豹海豹
 水下发声 35–7160 Hz，谱峰 70–3500 Hz，持续 0.3–10 s，源级 153–177 dB re 1 μPa m。豹海豹发多种 trill（图 5.25），由快速脉冲串组成（低、中、高单/双 trill），可上升或下降，trill 可跟在 hoot 后；亚成体雄性 trill 变体频率成分不同。Rogers(2007) 把 trill 称 broadcast calls，可能用于繁殖季雌雄远距离交流；local calls 多用于近距离攻击互动，含 growls、nose blasts（口出气泡）、roars、snorts 与 thump pulses。圈养个体水下录到 5–160 kHz 超声 buzzes、chirps、clicks 与 sweeps，超声峰约 55 kHz，持续 0.009–0.1 s。空气中 Stirling 和 Siniff(1979) 提到低 trill；受扰时发“喉音 k-k-k”；水下叫声在空气中有时也清晰可闻。豹海豹发声个体、体型、年龄与地理上均有变异。
 
-#fig("5.25", "figures/fig_5_25.svg", [雄性豹海豹水下声类型频谱图], width: 82%, maxh: 10.6cm)
+#fig("5.25", "figures/fig_5_25.png", [雄性豹海豹水下声类型频谱图], width: 82%, maxh: 10.6cm)
 
 ==== 5.5.3.6　Leptonychotes weddellii：威德尔海豹
 水下与空气曲目记录充分，部分水下类型也在空气中发出；若干水下叫声可透过冰在空气中听见并用于交流。水下声多在 10–13,000 Hz（超声发声可达 50 kHz），峰值能量 200–3720 Hz，持续 0.01–109 s（平均 0.03–76 s），源级 153–193 dB re 1 μPa m；超声峰能量 11–36 kHz，持续 1.2–21 s。不同作者把声类型分为 12、13、13 类（对应 34、50、33 种水下声；图 5.26），但多数研究记录以 trills、whistles 与 chugs 为主；超声声分九类，含下扫 chirps、trills 与 whistles。多数水下叫声（71%）在水深 10–35 m 发出（水深 >300 m 处）。性别差异：Oetelaar et al.(2003) 报道雌性独有上升 whistle，雄性独有 mew、roar 及所有 trill 变体；仅雄性观察到 clicks、cricket calls 与低强度威胁（guttural thump、glug）；雄性更发声、类型更广；但部分曾认为雄性独有的复杂水下声也由带标记带仔雌性发出。繁殖雄性记录到水下叫声序列，常见模式为低频 roar、高频 roar、中频 roar、trill、最后 whistle-ascending grunt。空气中声 50–7200 Hz，峰值 280–460 Hz，持续 0.1–3.3 s，含 barks、chirps、grunts、howls、moans、snorts、上升/下降单频、whistles、whoops 与 teeth chatter；领地内有同种（尤其他雄性）时雄海豹发 chirps，领域内有雌性时主要发 growls、mews、trills 与 trills+knocks；雌性社交时发 chirps 与颌 clap。母幼通过接触叫（类似 FAC/PAC）或 primary calls 交流：幼崽发“aa”、bawl 与“ma”哭叫，后者也可水下发出（如学游泳时想离水）；约 2 周龄起幼崽叫声个体变异，主要基频与谱能分布不同，但回放中雌性未识别或不同回应自己与陌生幼崽叫声；重聚时幼崽多主动发 initiating calls，雌性发 responding calls；雌性寻找幼崽的接触叫个体变异，幼崽可识别母兽；接触叫声声特征也随社会情境变化。不同地点威德尔海豹声类型与使用程度及频率/时长特征不同；成年雄性 trill 在南极六个地点间变异，提示繁殖场忠诚；两个种群母幼接触叫差异主要在基频与谐波间能量谱。Rouget et al.(2007) 观察到叫声率昼夜变化且随季节变化：7 月（隆冬）白天低、夜间高，夜间接近 11 月繁殖季白天（24 h 日照）叫声率。
 
-#fig("5.26", "figures/fig_5_26.svg", [威德尔海豹声类型频谱图示例], width: 82%, maxh: 10.6cm)
+#fig("5.26", "figures/fig_5_26.png", [威德尔海豹声类型频谱图示例], width: 82%, maxh: 10.6cm)
 
 ==== 5.5.3.7　Lobodon carcinophagus：食蟹海豹
 空气中：人接近干扰时粗吠叫与 hiss，幼崽与母兽分离时大声 bawl；三头康复幼体录到短、中、长 moans 与受激时经鼻孔呼气产生的 hiss，雌性幼体还发 croaks；moans 与 croaks 为爆发脉冲声，moans 主频可达 1240 Hz，croaks 可达 2890 Hz，hiss 可达 20,910 Hz；moans 持续 0.4–2.3 s，croaks 0.09–0.25 s，hisses 1–2.5 s。水下：繁殖期发高与低 moans，繁殖季前海冰形成时录到新描述的短 moan，另有长、短 groans；whistles、screeches、grunts 与短 groans 可能与觅食相关；频率 10–2550 Hz，峰值能量 600–1310 Hz；最短 grunt 0.13 s，长 groan 可达 6.01 s。
@@ -238,12 +238,12 @@ IUCN 将其与 Guadalupe 海狗列为独立种。发声曲目知之甚少：空�
 ==== 5.5.3.12　Ommatophoca rossii：罗斯海豹
 空气与水下声音相似，频率略有差异；以 siren 声著称，单频在下降与上升扫频间交替。空气中 sirens、pulses 与 downsweeps（chugs）频率 100–1000 Hz，持续 0.25–1.5 s。水下发声 110–12,300 Hz，谱峰 200–2000 Hz，持续 2.5–4 s；除高、中、低 siren（图 5.29）外，还发 whoosh（含单频与宽带元素，有时分为两声类型）。
 
-#fig("5.29", "figures/fig_5_29.svg", [罗斯海豹 siren 叫声频谱图], width: 78%, maxh: 10.0cm)
+#fig("5.29", "figures/fig_5_29.png", [罗斯海豹 siren 叫声频谱图], width: 78%, maxh: 10.0cm)
 
 ==== 5.5.3.13　Pagophilus groenlandicus：竖琴海豹
 空气与水下发声，曲目大，含窄带、宽带、调频与调幅声。Møhl et al.(1975) 与 Terhune(1994) 描述野外围水下声 1–19 型（图 5.30）；Serrano(2001) 与 Serrano-Solis(1998) 在圈养水下录音增加 20–27 型，并描述圈养雄性空气中 type 1。多数文献以 chirp、click、distressed blackbird、dove cooing、frequency shift keying、grunt、double grunt、gull's cry、morse call、knocking、passerine call、sine wave、single growl、squeak、tink（像锤击小金属物）、tjok、trill、warble 与 whistle 描述；或按短—短、长—长、短—长模式分类。水下频率 100–6000 Hz，峰值能量 200–3320 Hz（type 16 click 峰可达 30,000 Hz），持续 0.2–1 s，源级可达 180 dB re 1 μPa m；低声环境噪声时群体叫声可达 48 km 外听见。空气中含 type 26，雌雄频率 400–3500 Hz，峰值 200–700 Hz，持续约 5 s；雌性用两类声：一类抚育幼崽，另一类长、响、粗叫威胁外来幼崽、雌性或人。竖琴海豹大群聚集，演化抗掩蔽策略：除用较短叫声外，群体个体使用不同类型；同种叫声率越高，每叫元素数越多。幼崽声音 140–2040 Hz，持续 0.3–1.5 s；格陵兰海雌性幼崽比雄性幼崽叫声更具个体性，且比纽芬兰种群幼崽叫得更长；纽芬兰种群雌雄幼崽无差异。
 
-#fig("5.30", "figures/fig_5_30.svg", [竖琴海豹水下声类型频谱示意], width: 82%, maxh: 10.6cm)
+#fig("5.30", "figures/fig_5_30.png", [竖琴海豹水下声类型频谱示意], width: 82%, maxh: 10.6cm)
 
 ==== 5.5.3.14　Phoca largha：斑海豹
 多数空气与水下录音来自圈养个体；野外仅水下记录，发 drum、growl、knock 与 sweep，持续 0.002–1.5 s，频率 90–660 Hz，峰值 260–500 Hz；knocks 常重复成 knock trains。圈养空气与水下，雌雄发 barks、buzzes、chirps、creaky door、drums、growls、grunts、gurgle grunts、moo 与 snorts，雄性发声频率为雌性 2.5 倍；雄性还发 burps、knocks/knock trains、moans、pulses 与 rumbles；growls 最常见，其次 knocks/knock trains；声音持续 0.02–9.4 s，频率 200–3500 Hz，峰值能量 60–1300 Hz（图 5.31）；空气中峰-峰声级 100–130 dB re 20 μPa。Drums、buzzes 与 gurgle grunts 可能用于展示，growls 与 grunts 多伴领域行为，grunts、snorts 与 barks 表示攻击。空气中幼崽与一岁幼体叫声 0.4–0.7 s，频率 600–1420 Hz，峰值能量 970–1110 Hz，声级 103–119 dB re 20 μPa；1 岁内幼崽峰值频率、时长与源级随性别与年龄变化，1–3 月龄最低，源级与时长随年龄增加；雄性幼崽通常源级与峰值频率高于雌性，雌性幼崽叫得更长。

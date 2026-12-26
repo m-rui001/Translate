@@ -64,7 +64,7 @@ Borenstein 和同事@borenstein2011introduction[第 19 章]#h(0pt) 认为所有�
 
 图 7.1 可视化固定效应（复数）模型，假设子组内的研究遵循随机效应模型。
 
-#fig-block((image("../figures/ch07_ch07-0030_0_subgroups_sep.svg", width: 90%),), [图 7.1　固定效应（复数）模型的可视化，假设子组内有随机效应模型。])
+#fig-block((image("../figures/ch07_ch07-0030_0_subgroups_sep.png", width: 90%),), [图 7.1　固定效应（复数）模型的可视化，假设子组内有随机效应模型。])
 
 #callout("boxinfo", [#strong[固定水平的子组变量的一些示例]])[
 #v(4.0mm)

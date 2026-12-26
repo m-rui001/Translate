@@ -535,7 +535,7 @@ $ Delta w = x^- (y^+ - y^-) $
 ) <fig-bp-compute-delta>
 
 #figure(
-  image("/figures/fig_generec_compute_delta.svg", width: 70%),
+  image("/figures/fig_generec_compute_delta.png", width: 70%),
   caption: [三层网络中 GeneRec/XCAL 计算的图示，用于与上一图展示的反向传播比较。激活在期望/减相中稳定，响应呈现给输入层的输入激活。激活双向流动，使隐藏单元既受输入驱动，也受输出单元上出现的激活驱动。在结果/加相中，“目标”值驱动输出单元激活，并通过双向连接在加相中也影响隐藏单元。在数学上，根据隐藏层激活状态在加相与减相之间的差异改变权重，会得到反向传播所计算的 delta 值的非常接近的近似。然后同样的规则用于改变从输入单元到隐藏单元的权重（delta 乘以发送激活），其形式与反向传播中使用的相同，也与 delta 规则形式相同。],
 ) <fig-generec-compute-delta>
 

@@ -38,7 +38,7 @@
 
 受影响区域的大小取决于清除速度与局部重组率。非常快的清除（大 $s$）携带大单倍型，原因很简单：重组没有时间把它削减太多；类似地，在低重组率区域清除区域也会更大。作为距受选择位点距离 $x$ 的函数的杂合度降低可近似为 $1 - e^(-tau r x)$，其中 $tau = 2 log(2N)\/s$，$r$ 是局部重组率#footnote[该近似假设最近完成的强清除；推导见 Coop（2020）第 13 章；Stephan W, Wiehe THE, Lenz MW. The effect of strongly selected substitutions on neutral polymorphism: analytical results based on diffusion theory. *Theoretical Population Biology*. 1992;41(2):237-54。]。注意被清除区域大小取决于比率 $r\/s$：
 
-#fig("2.97", fitimg("figures/fig2.97.svg", width: 88%), [由于搭便车，清除位点周围遗传多样性降低。图中显示假设位置 0 处最近完成清除时，相对于中性位点平均杂合度的期望降低。受影响区域大小取决于 $s$ 和局部重组率。参数：左图 $r = 0.5 times 10^(-8)$/bp，右图 $2 times 10^(-8)$/bp；$N = 10\,000$。图受 Coop（2020）图 13.5 启发。])
+#fig("2.97", fitimg("figures/fig2.97.png", width: 88%), [由于搭便车，清除位点周围遗传多样性降低。图中显示假设位置 0 处最近完成清除时，相对于中性位点平均杂合度的期望降低。受影响区域大小取决于 $s$ 和局部重组率。参数：左图 $r = 0.5 times 10^(-8)$/bp，右图 $2 times 10^(-8)$/bp；$N = 10\,000$。图受 Coop（2020）图 13.5 启发。])
 
 从这一关于清除如何影响变异模式的直觉出发，已有大量工作研究用遗传数据检测选择性清除的方法#footnote[综述见 Nielsen R, et al. Recent and ongoing selection in the human genome. *Nature Reviews Genetics*. 2007;8(11):857-68。]。简言之，这些方法利用数据中的各种特征检测正选择：
 

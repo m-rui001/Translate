@@ -66,8 +66,8 @@
   txt(72, 58, [模具], size: 10pt)
   ln((468, 108), (400, 196), t: 0.7pt)
   txt(492, 98, [金属管], size: 10pt)
-  ln((466, 322), (350, 270), t: 0.7pt)
-  txt(486, 330, [压电环], size: 10pt)
+  ln((468, 334), (350, 272), t: 0.7pt)
+  txt(486, 342, [压电环], size: 10pt)
   ln((380, 412), (300, 300), t: 0.7pt)
   txt(405, 420, [端盖], size: 10pt)
   ln((350, 242), (398, 268), t: 0.6pt)
@@ -90,7 +90,7 @@
   let pts = ()
   for i in range(0, 150) {
     let x = 650 + i * 1.0
-    let ph = i / 11.0
+    let ph = i / 18.0
     let decay = calc.exp(-i / 105.0)
     let y = 108 - (calc.abs(40 * decay * calc.sin(ph * 2 * calc.pi)) + 8 * decay)
     pts.push(P(x, y))
@@ -118,5 +118,5 @@
   draw.line(P(682, 419), P(682, 429), stroke: st(1pt, black))
   draw.line(P(712, 419), P(712, 429), stroke: st(1pt, black))
   txt(712, 444, [10 mm], size: 10.5pt)
-  txt(680, 448, [(c)], size: 11pt)
+  txt(660, 448, [(c)], size: 11pt)
 })

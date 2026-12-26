@@ -30,11 +30,17 @@
   // ============ (a) 频响函数 ============
   draw.line(P(116, 382), P(436, 382), stroke: st(1pt, black))
   draw.line(P(116, 382), P(116, 24), stroke: st(1pt, black))
-  draw.line(P(116, 324), P(108, 324), stroke: st(0.8pt, black))
-  txt(88, 324, "0.2", size: 12pt)
-  draw.line(P(116, 40), P(108, 40), stroke: st(0.8pt, black))
-  txt(88, 40, "200", size: 12pt)
-  txt(276, 424, [频率 $f$（Hz）], size: 12.5pt, style: "italic")
+  // 纵轴为对数刻度：0.2 位于轴底 y=382，200 位于轴顶 y=26
+  draw.line(P(116, 382), P(108, 382), stroke: st(0.8pt, black))
+  txt(88, 382, "0.2", size: 12pt)
+  draw.line(P(116, 26), P(108, 26), stroke: st(0.8pt, black))
+  txt(88, 26, "200", size: 12pt)
+  // 横轴刻度 100 / 300
+  for (f, lab) in ((100, "100"), (300, "300")) {
+    draw.line(P(XL(f), 382), P(XL(f), 390), stroke: st(0.8pt, black))
+    txt(XL(f), 405, lab, size: 12pt)
+  }
+  txt(276, 428, [频率 $f$（Hz）], size: 12pt, style: "italic")
   draw.content(P(30, 200), text(size: 12.5pt)[#rotate(-90deg, reflow: true)[$|G_y^"RL"|, |G_y^"RLC"|$ in m/s#super[2]/V]], anchor: "center", padding: 0pt)
 
   // 水平参考虚线
@@ -70,7 +76,7 @@
   // 黑粗实线（主峰最高）
   curve(f => base(f) + 118 * calc.exp(-((f - 170) / 6.0) * ((f - 170) / 6.0)) + 10.5 * calc.exp(-((f - 230) / 10) * ((f - 230) / 10)),
     t: 1.4pt, col: rgb("#111111"))
-  txt(276, 402, [(a)], size: 12pt)
+  txt(276, 451, [(a)], size: 12pt)
 
   // ============ (b) 概率密度直方图 ============
   let x0 = 580
@@ -84,8 +90,13 @@
   draw.line(P(x0, yb), P(x0, yt), stroke: st(1pt, black))
   draw.line(P(x0, yt), P(x0 - 8, yt), stroke: st(0.8pt, black))
   txt(x0 - 26, yt, "0.3", size: 12pt)
-  txt(x0 - 14, yb - 10, "0", size: 12pt)
-  txt((x0 + x1) / 2, 424, [$tilde(G)_y^"RL", tilde(G)_y^"RLC"$ in m/s#super[2]/V], size: 11.5pt, style: "italic")
+  txt(x0 - 14, yb, "0", size: 12pt, anchor: "east")
+  // 横轴刻度 0 / 50
+  for (v, lab) in ((0, "0"), (50, "50")) {
+    draw.line(P(XB(v), yb), P(XB(v), yb + 8), stroke: st(0.8pt, black))
+    txt(XB(v), 405, lab, size: 12pt)
+  }
+  txt((x0 + x1) / 2, 428, [$tilde(G)_y^"RL", tilde(G)_y^"RLC"$ in m/s#super[2]/V], size: 11pt, style: "italic")
   draw.content(P(496, 200), text(size: 12.5pt)[#rotate(-90deg, reflow: true)[$p(tilde(G)_y^"RL"), p(tilde(G)_y^"RLC")$]], anchor: "center", padding: 0pt)
 
   // 直方图柱（两组分布的混合）
@@ -101,10 +112,10 @@
     }
   }
   // 竖线（Σ 与 Q^95）
-  for (v, label, lx) in ((4.0, [$Sigma_"RLC"$], 602), (15.5, [$Q_"RLC"^"95"$], 652),
-      (29.0, [$Sigma_"RL"$], 722), (39.0, [$Q_"RL"^"95"$], 804)) {
+  for (v, label, lx) in ((4.0, [$Sigma_"RLC"$], XB(4.0)), (15.5, [$Q_"RLC"^"95"$], XB(15.5)),
+      (29.0, [$Sigma_"RL"$], XB(29.0)), (39.0, [$Q_"RL"^"95"$], XB(39.0))) {
     draw.line(P(XB(v), yt), P(XB(v), yb), stroke: st(0.7pt, rgb("#555555")))
     draw.content(P(lx, 14), text(size: 9.5pt)[#label], anchor: "center", padding: 0pt)
   }
-  txt(716, 402, [(b)], size: 12pt)
+  txt(716, 451, [(b)], size: 12pt)
 })

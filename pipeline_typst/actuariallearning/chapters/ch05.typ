@@ -4,7 +4,7 @@
 
 前几章的大部分理论都基于不同观测之间具有相似性（或同质性）这一假设。这通过对观测值作独立同分布（i.i.d.）假设来表达，例如参见第 3.3.2 节。在许多实际应用中，这种同质性假设并不合理，例如可以想到汽车保险定价，其中不同汽车驾驶员具有不同的驾驶经验，并且驾驶不同的汽车；或者健康保险，其中投保人可能具有不同的性别和年龄。图 5.1 展示了一个健康保险示例，其中索赔额取决于投保人的性别和年龄。能够处理此类异质数据的最常用统计模型是广义线性模型（GLMs）。GLMs 的概念由 Nelder–Wedderburn \[283\] 于 1972 年的开创性工作中引入。他们的工作提出了一个统一程序，用于对含有可由解释变量描述的系统性差异（效应）的数据，在指数离散族（EDF）内对分布进行建模与拟合。如今，GLMs 已成为包括统计学、精算学和经济学在内的许多应用领域中最先进的统计模型。然而，GLMs 在不同领域中的具体用途可能大相径庭。在精算学等领域，这些模型主要用于预测建模；而在经济学或社会科学等其他领域，GLMs 已成为探索和解释（希望是）因果关系的主要工具。关于“预测”与“解释”的讨论，参见 Shmueli \[338\]。
 
-#fig("5.1", [健康保险中的索赔额随投保人年龄变化的关系，并按性别分组], [#image("../figures/fig_ch05_5_1.svg", width: 76%)])
+#fig("5.1", [健康保险中的索赔额随投保人年龄变化的关系，并按性别分组], [#image("../figures/fig_ch05_5_1.png", width: 76%)])
 
 很难为 GLMs 给出一个完善的参考文献列表，因为 GLMs 及其衍生模型几乎出现在每一部统计建模出版物和每一门统计学课程中。经典的统计学参考文献包括 McCullagh–Nelder \[265\]、Fahrmeir–Tutz \[123\] 和 Dobson \[107\] 的著作；在精算文献中，我们提及 Charpentier \[67\]、De Jong–Heller \[89\]、Denuit 等 \[99–101\]、Frees \[134\] 和 Ohlsson–Johansson \[290\] 的教科书（按字母顺序），但这份列表远非完整。
 
@@ -276,7 +276,7 @@ Newton–Raphson 算法提供了一种求解得分方程的数值方案。它要
 
 最小化 (5.18) 于是试图在这个流形$frak(M) subset bb(R)^n$中找到点 μ(β)，使其关于观测同时最小化所有单位偏差$frak(d) \( Y_i \, dot.op \)$。换言之，最优参数 β 是通过将观测 Y “投影”到该流形$frak(M)$上得到的，其中“投影”理解为损失函数$sum_(i = 1)^n v_i / phi med frak(d) \( Y_i \, mu_i \)$的同时最小化，见图 5.2。在未加权的高斯情形下，这对应于通常的正交投影，如下一例所示；而在非高斯情形下，则按公式 (4.11) 所展示的 KL 散度最小化意义来理解。
 
-#fig("5.2", [观测的二维流形$frak(M) subset bb(R)^3$；直线示出将 Y 投影到$frak(M)$上（关于单位偏差距离$frak(d)$）的过程，该投影给出满足$bold(mu) \( hat(bold(beta))^(upright(M L E)) \) in frak(M)$的 MLE $hat(bold(beta))^(upright(M L E))$], [#image("../figures/fig_ch05_5_2.svg", width: 76%)])
+#fig("5.2", [观测的二维流形$frak(M) subset bb(R)^3$；直线示出将 Y 投影到$frak(M)$上（关于单位偏差距离$frak(d)$）的过程，该投影给出满足$bold(mu) \( hat(bold(beta))^(upright(M L E)) \) in frak(M)$的 MLE $hat(bold(beta))^(upright(M L E))$], [#image("../figures/fig_ch05_5_2.png", width: 76%)])
 
 #envblock([例 5.9（高斯情形）], [
 假设我们处于高斯 EDF 情形 κ(θ) = θ#super[2];∕2，其典范连接为 g(μ) = h(μ) = μ。在这种情况下，流形 (5.19) 是由设计矩阵$frak(X)$的各列张成的线性空间
@@ -593,7 +593,7 @@ Newton–Raphson 算法提供了一种求解得分方程的数值方案。它要
 
 对于分类变量和二元变量，我们使用5.2.2节所述的虚拟变量编码。我们有两个分类变量VehBrand和Region，以及一个二元变量VehGas，见清单13.2。我们选择第一个水平作为参考水平，其余水平由(K − 1)维嵌入(5.21)刻画。这为我们提供了VehBrand的K − 1 = 10个参数、Region的K − 1 = 21个参数以及VehGas的K − 1 = 1个参数。
 
-#fig("5.3", [分类变量（左）VehBrand、（中）Region和（右）VehGas各水平上的经验边际频率], [#image("../figures/fig_ch05_5_3.svg", width: 100%)])
+#fig("5.3", [分类变量（左）VehBrand、（中）Region和（右）VehGas各水平上的经验边际频率], [#image("../figures/fig_ch05_5_3.png", width: 100%)])
 
 图5.3显示了分类特征分量VehBrand、Region和VehGas所有水平上的经验边际频率$overline(lambda) = sum N_i \/ sum v_i$。此外，蓝色区域（彩色版本中）给出了（在Poisson假设下的）置信界限，见例3.22。这些置信界限越窄，这些经验边际估计背后的业务量$sum v_i$就越大。
 
@@ -601,7 +601,7 @@ Newton–Raphson 算法提供了一种求解得分方程的数值方案。它要
 
 我们考虑对连续变量 Area、VehPower、VehAge、DrivAge、BonusMalus 和 log-Density（对数尺度上的 Density）进行特征工程；注意我们将 Area 代码 (A, …, F)↦(1, …, 6) 进行映射。这些变量中的一些在经验边际频率图中既不显示单调性也不显示对数线性，见图 5.4。
 
-#fig("5.4", [连续变量的经验边际频率：顶行（左）Area，（中）VehPower，（右）VehAge，底行（左）DrivAge，（中）BonusMalus，（右）log-Density，即对数尺度上的 Density；注意 DrivAge 和 BonusMalus 在这些图中具有不同的 y 轴尺度。], [#image("../figures/fig_ch05_5_4.svg", width: 90%)])
+#fig("5.4", [连续变量的经验边际频率：顶行（左）Area，（中）VehPower，（右）VehAge，底行（左）DrivAge，（中）BonusMalus，（右）log-Density，即对数尺度上的 Density；注意 DrivAge 和 BonusMalus 在这些图中具有不同的 y 轴尺度。], [#image("../figures/fig_ch05_5_4.png", width: 90%)])
 
 这些非单调性和非对数线性表明，第一步应为这些特征分量构建同质类别，并对所得类别使用哑变量编码。我们在此做出以下选择（受图 5.4 的边际图启发）：
 
@@ -633,7 +633,7 @@ Density：选择对数密度作为连续对数线性特征分量。
 维度为 q + 1 = 1 + 1 + 5 + 2 + 6 + 1 + 10 + 1 + 1 + 21 = 49。用于连续变量预处理的 R 代码\[307\] 显示在代码清单 5.1 中；分类变量不需要任何特殊处理，因为因子类型的变量在 R 内部通过哑变量编码进行处理；我们将该模型称为 Poisson GLM1。
 
 #envblock([代码清单 5.1 模型 Poisson GLM1 在 R 中的特征预处理], [
-#align(center)[#image("../figures/fig_ch05_x01.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch05_x01.png", width: 100%)]
 ], listing: true)
 
 ==== 学习样本与测试样本的选择
@@ -686,7 +686,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[经�
 与第4.2节不同，我们还将特征信息和风险暴露信息纳入$cal(L)$和$cal(T)$。
 
 #envblock([代码清单5.2 将数据划分为学习样本$cal(L)$和测试样本$cal(T)$], [
-#align(center)[#image("../figures/fig_ch05_x02.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch05_x02.png", width: 100%)]
 ], listing: true)
 
 ==== 最大似然估计与结果
@@ -709,7 +709,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[经�
 frak(D) \( cal(T) \, hat(bold(beta))_(cal(L))^(upright(M L E)) \) &= 2 / T sum_(t = 1)^T v_t^dagger (hat(mu) \( bold(x)_t^dagger \) - Y_t^dagger - Y_t^dagger log (frac(hat(mu) \( bold(x)_t^dagger \), Y_t^dagger))) med gt.eq med 0 . $)
 
 #envblock([清单 5.3 使用 R 命令 glm 得到的模型 Poisson GLM1 的结果], [
-#align(center)[#image("../figures/fig_ch05_x03.svg", width: 86%)]
+#align(center)[#image("../figures/fig_ch05_x03.png", width: 86%)]
 ], listing: true)
 
 我们在 R 中使用函数 glm \[307\] 将该广义线性模型实现于清单 5.1 的数据（并包括分类特征），结果的简要概览见清单 5.3。该概览展示了所实现的回归模型、参数估计$hat(bold(beta))_(cal(L))^(upright(M L E))$的摘录、由估计的 Fisher 信息矩阵$cal(I)_n \( hat(bold(beta))_(cal(L))^(upright(M L E)) \)$之逆的对角线元素取平方根得到的标准误，参见 (5.17)；其余各列将在第 5.3.2 节关于 Wald 检验 (5.33) 的内容中描述。输出的最后一行表明 Fisher 评分算法经 6 次迭代收敛，给出称为残差偏差的样本内偏差损失$n frak(D) \( cal(L) \, hat(bold(beta))_(cal(L))^(upright(M L E)) \)$（未按观测数缩放），以及赤池信息准则(AIC)，关于 AIC 参见第 4.2.3 节。注意，我们实现了泊松版本 (5.27)，其中风险暴露进入偏移项，见清单 5.3 的第 2–4 行；这对于理解 AIC 是基于（未缩放的）索赔次数 N#sub[i]; 计算得到的很重要。
@@ -803,7 +803,7 @@ frak(D) \( cal(T) \, hat(bold(beta))_(cal(L))^(upright(M L E)) \) &= 2 / T sum_(
 
 这强调了泊松情形下两类残差在观测值 Y#sub[i]; 附近的不同行为。尺度$mu_i^(1 \/ 3)$在 McCullagh–Nelder \[265\] 中的动机在于，使所得对数似然函数在 Y#sub[i]; = 1 处围绕众数呈现对称行为，见图 5.5（左图）。
 
-#fig("5.5", [在 Y = 1 时，对数似然 ℓ#sub[Y];(μ) 作为 μ 的函数，分别以（左图）泊松情形下的 μ#super[1∕3];、（中图）形状参数 α = 1 的伽马情形下的 μ#super[−1∕3]; 和（右图）α = 1 的逆高斯情形下的 μ#super[−1]; 为横轴绘制], [#image("../figures/fig_ch05_5_5.svg", width: 100%)])
+#fig("5.5", [在 Y = 1 时，对数似然 ℓ#sub[Y];(μ) 作为 μ 的函数，分别以（左图）泊松情形下的 μ#super[1∕3];、（中图）形状参数 α = 1 的伽马情形下的 μ#super[−1∕3]; 和（右图）α = 1 的逆高斯情形下的 μ#super[−1]; 为横轴绘制], [#image("../figures/fig_ch05_5_5.png", width: 100%)])
 
 $square.filled.medium$
 ])
@@ -831,7 +831,7 @@ $square.filled.medium$
 
 其中。
 
-#fig("5.6", [泊松情形下，期望单位偏差$v bb(E)_mu \[ frak(d) \( Y \, mu \) \]$作为$bb(E) \[ N \] = bb(E) \[ v Y \] = v mu$的函数；两幅图仅在 x 轴尺度上不同。], [#image("../figures/fig_ch05_5_6.svg", width: 100%)])
+#fig("5.6", [泊松情形下，期望单位偏差$v bb(E)_mu \[ frak(d) \( Y \, mu \) \]$作为$bb(E) \[ N \] = bb(E) \[ v Y \] = v mu$的函数；两幅图仅在 x 轴尺度上不同。], [#image("../figures/fig_ch05_5_6.png", width: 100%)])
 
 在图 5.6 中，我们绘制了泊松模型中的期望单位偏差$v mu mapsto v bb(E)_mu \[ frak(d) \( Y \, mu \) \]$。在表 5.3 的例子中，我们有$bb(E)_mu \[ v Y \] = v mu approx 3.89 %$，这导致期望单位偏差为$v bb(E)_mu \[ frak(d) \( Y \, mu \) \] approx 25.52 dot.op 10^(- 2) < 1$。这与表 5.3 中的损失一致。因此，期望偏差为$n bb(E)_(bold(mu)_n) [frak(D) \( bold(Y)_n \, bold(mu)_n \)] approx n \/ 4 < n$。所以它显著小于 n。但这意味着$n frak(D) \( bold(Y)_n \, bold(mu)_n \)$不能渐近服从$chi_(n - \( q + 1 \))^2$分布，因为后者的期望值为 n − (q + 1) ≈ n（当 n →∞ 时）。事实上，在这个例子中偏差离散度估计不是相合的，而若要得到相合估计，应当依赖 Pearson 偏差估计。
 
@@ -912,13 +912,13 @@ Wald 统计量度量全模型中的 MLE $I_r hat(bold(beta))^(upright(M L E))$�
 我们重新考察第 5.2.4 节的 MTPL 索赔频率例子，以说明变量选择过程。基于代码清单 5.3 中给出的模型，我们使用 R 命令 anova 运行 ANOVA 分析，结果见代码清单 5.4。
 
 #listingblock([代码清单 5.4 模型泊松 GLM1 的 ANOVA 表], [
-#image("../figures/fig_ch05_x04.svg", width: 100%)
+#image("../figures/fig_ch05_x04.png", width: 100%)
 ])
 
 代码清单 5.4 展示了从零模型开始、逐一依次纳入特征分量所形成的模型层级。Df 列给出所涉及的回归参数个数，偏差列给出纳入该特征分量所导致的偏差损失减少量。最大的模型改进来自奖惩等级和驾驶员年龄，鉴于图 5.3 和图 5.4 以及第 13.1 节中的实证分析，这并不令人意外。另一端是 Area 代码，它似乎仅能边际地改进模型。然而，这尚不意味着该变量应被剔除。有两点需要考虑：（1）也许对 Area 的特征预处理尚未以适当方式进行，并且该变量对于所选连接函数不具有正确的函数形式；（2）Area 是代码清单 5.4 模型中最后纳入的变量，而且也许在较小模型中已有其他变量承担了 Area 的作用；如果特征分量之间存在相关性，这是可能的。在我们的数据中，Area 与 Density 高度相关。因此，我们交换这两个分量的顺序并再次运行相同的分析；我们将该模型称为泊松 GLM1B（它当然提供与泊松 GLM1 相同的预测模型）。
 
 #listingblock([代码清单 5.5 模型泊松 GLM1B 的 ANOVA 表], [
-#image("../figures/fig_ch05_x05.svg", width: 100%)
+#image("../figures/fig_ch05_x05.png", width: 100%)
 ])
 
 清单 5.5 展示了交换这两个变量的顺序后的方差分析表。我们观察到，两个变量之间偏差损失减少量的相对大小发生了对调。总体而言，Density 似乎略更具预测性，并且我们可以考虑从模型中剔除 Area，还因为 Density 与 Area 之间的相关性非常高。
@@ -926,7 +926,7 @@ Wald 统计量度量全模型中的 MLE $I_r hat(bold(beta))^(upright(M L E))$�
 如果我们想进行向后剔除（逐个依次剔除变量），可以使用 R 命令 drop1。对于小模型这是可行的，而对于较大的模型则计算要求较高。
 
 #listingblock([清单 5.6 模型 Poisson GLM1 的 drop1 分析], [
-#image("../figures/fig_ch05_x06.svg", width: 100%)
+#image("../figures/fig_ch05_x06.png", width: 100%)
 ])
 
 在清单 5.6 中，我们给出了这一 drop1 分析的结果。无论依据 AIC 还是依据 LRT，我们都应保留模型中的所有变量。同样，Area 和 Density 给出的 LRT 统计量 Λ 最小，这说明了这两个变量之间存在高度共线性（注意，清单 5.6 中的值分别与清单 5.4 和 5.5 中的值相同）。
@@ -1048,7 +1048,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 ]])
 
 #envblock([清单 5.7 模型泊松 GLM2 的 drop1 分析], [
-#align(center)[#image("../figures/fig_ch05_x07.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch05_x07.png", width: 100%)]
 ], listing: true)
 
 建模者现在繁琐的任务是找出所有这些系统性效应，并以适当形式将其纳入模型。这里仍然可行，因为模型相对较小。然而，如果有数百个特征分量，这种人工分析就变得难以处理。其他回归模型，如网络回归模型，应优先考虑，或至少应用于发现系统性效应。但是也应牢记，最终选定的模型应尽可能简单（简约）。
@@ -1248,7 +1248,7 @@ upright(V a r)_theta \( tilde(Y) \) &= tilde(phi) / v med kappa^('') \( theta \)
 ])
 
 #envblock([清单 5.8 模型 NB GLM3 的实现], [
-#align(center)[#image("../figures/fig_ch05_x08.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch05_x08.png", width: 100%)]
 ], listing: true)
 
 #envblock([例 5.23（索赔次数的负二项分布）], [
@@ -1315,7 +1315,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 )
 ]])
 
-#fig("5.7", [泊松对数预测变量与负二项对数预测变量], [#image("../figures/fig_ch05_5_7.svg", width: 76%)])
+#fig("5.7", [泊松对数预测变量与负二项对数预测变量], [#image("../figures/fig_ch05_5_7.png", width: 76%)])
 
 #tab("5.8", [样本外偏差损失：预测占优。最优模型以粗体突出显示], [#tablebody[
 #table(
@@ -1390,7 +1390,7 @@ table.cell(colspan: 6, fill: luma(238), align: center + horizon)[#text(weight: "
 ]])
 
 #listingblock([代码清单 5.9：模型 NB GLM3 的 drop1 分析], [
-#image("../figures/fig_ch05_x09.svg", width: 100%)
+#image("../figures/fig_ch05_x09.png", width: 100%)
 ])
 
 我们通过给出代码清单 5.9 中的 drop1 分析来结束本示例。由该分析我们得出结论：特征分量 Area 应被剔除。当然，这证实了 Density 与 Area 之间存在高度共线性，意味着模型中不需要同时保留这两个变量。我们指出，代码清单 5.9 中的 AIC 值并不采用我们的标度，正如备注 5.22 所述。$square.filled.medium$
@@ -1440,7 +1440,7 @@ R 软件包 pscl \[401\] 有一个名为 zeroinfl 的函数，它使用通用优
 在保险应用中，如果不同保险单 i 具有不同的风险暴露 v#sub[i]; \> 0，ZIP 的应用可能会出现问题。在采用典范连接的泊松 GLM 情形中，我们通常将不同的风险暴露纳入偏移项，见(5.27)。然而，是否以及如何将不同的风险暴露纳入零膨胀概率 π#sub[0]; 尚不明确。自然可以认为较短的风险暴露应提高 π#sub[0];，但这种提高的显式函数形式仍有争议；Lee \[239\] 的第5节讨论了一些选项。在接下来的应用中，我们简单地选择与风险暴露无关的 π#sub[0];，但这当然不是最佳的建模选择。
 
 #envblock([代码清单 5.10 模型 ZIP GLM3 的实现], [
-#align(center)[#image("../figures/fig_ch05_x10.svg", width: 100%)]
+#align(center)[#image("../figures/fig_ch05_x10.png", width: 100%)]
 ], listing: true)
 
 #tab("5.10", [运行时间、参数个数、AIC、样本内和样本外偏差损失（单位为 10#super[−2];），以及零模型（Poisson、负二项和 ZIP）与 Poisson、负二项和 ZIP GLM 的样本内平均频率。最优模型以粗体突出显示], [#tablebody[
@@ -1604,7 +1604,7 @@ table.cell(colspan: 6, fill: luma(238), align: center + horizon)[#text(weight: "
 )
 ]])
 
-#fig("5.8", [NB 和 ZIP GLM 的线性预测变量与泊松 GLM 的线性预测变量的比较], [#image("../figures/fig_ch05_5_8.svg", width: 76%)])
+#fig("5.8", [NB 和 ZIP GLM 的线性预测变量与泊松 GLM 的线性预测变量的比较], [#image("../figures/fig_ch05_5_8.png", width: 76%)])
 
 图 5.8 在对数尺度上比较了所得的预测变量。从该图我们得出结论：在我们的示例中，ZIP GLM 的预测变量比 NB GLM 的预测变量更接近泊松模型的预测变量。下一步，可以通过纳入风险暴露和更多特征信息来改进零膨胀概率 π#sub[0]; 的建模。这将带来模型的进一步改进。这里我们暂不这样做，并结束本示例；在下文例 6.19 中，我们将研究 hurdle 泊松模型。$square.filled.medium$
 ])
@@ -1613,7 +1613,7 @@ table.cell(colspan: 6, fill: luma(238), align: center + horizon)[#text(weight: "
 
 作为第二个示例，我们考虑 GLM 中的索赔额建模。对于本例，我们不使用法国 MTPL 索赔数据，因为图 13.15 中的经验密度图表明 GLM 将无法拟合该数据。法国 MTPL 数据似乎有三个明显不同的峰，这表明应使用混合分布。此外，双对数图表明尾部呈正则变化，而原始观测尺度上的 EDF 无法捕捉这种尾部；我们将在下文例 6.14 中研究该数据。这里，我们使用瑞典摩托车数据，该数据曾在 Ohlsson–Johansson \[290\] 的教材中使用，并在第 13.2 节中描述。从图 5.9 我们看到，经验密度只有一个峰，且双对数图支持轻尾，即 Gamma 模型可能是该数据的合适选择。因此，我们选择带有对数连接 g 的 Gamma GLM。如上所述，对数连接并非 Gamma EDF 分布的典范连接，但它确保相对于线性预测变量 η#sub[i]; = 〈β, x#sub[i];〉 具有正确的符号。在 Gamma 模型中使用对数连接将意味着平衡性质无法得到满足。
 
-#fig("5.9", [（左）经验密度、（中）经验分布和（右）第 13.2 节所示瑞典摩托车数据的索赔额的双对数图], [#image("../figures/fig_ch05_5_9.svg", width: 100%)])
+#fig("5.9", [（左）经验密度、（中）经验分布和（右）第 13.2 节所示瑞典摩托车数据的索赔额的双对数图], [#image("../figures/fig_ch05_5_9.png", width: 100%)])
 
 ==== 特征工程
 
@@ -1662,10 +1662,10 @@ table.cell(colspan: 6, fill: luma(238), align: center + horizon)[#text(weight: "
 
 这就是 Wilson–Hilferty \[383\] 推导出的立方根变换。这表明，如果$Y_i^(1 \/ 3)$的经验分布看起来大致为高斯分布，我们就可以使用伽马分布。图 5.10 左侧给出了 Y#sub[i]; 的经验密度，右侧给出了$Y_i^(1 \/ 3)$的经验密度。后者看起来大致为高斯分布（接近 4 的第二个众数除外），这支持使用伽马模型。
 
-#fig("5.10", [（左图）Y#sub[i]; 的经验密度与（右图）$Y_i^(1 \/ 3)$的经验密度], [#image("../figures/fig_ch05_5_10.svg", width: 100%)])
+#fig("5.10", [（左图）Y#sub[i]; 的经验密度与（右图）$Y_i^(1 \/ 3)$的经验密度], [#image("../figures/fig_ch05_5_10.png", width: 100%)])
 
 #envblock([代码清单 5.11 使用 R 命令 glm 得到的模型 Gamma GLM1 的结果], [
-#align(center)[#image("../figures/fig_ch05_x11.svg", width: 86%)]
+#align(center)[#image("../figures/fig_ch05_x11.png", width: 86%)]
 ], listing: true)
 
 代码清单 5.11 给出了拟合模型 Gamma GLM1 的汇总统计量；注意，我们通过缩放将索赔次数 n#sub[i]; 纳入权重。我们有 q + 1 = 9 个回归参数，从这些汇总统计量可以观察到并非所有变量都应保留在模型中。如果我们在每一步使用 drop1 进行向后剔除，参见第 5.3.3 节，我们首先剔除 BonusClass，然后剔除 Gender，从而得到一个具有 7 个参数的简化模型。我们将这个简化模型称为 Gamma GLM2。
@@ -1730,7 +1730,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 我们观察到，离散度估计约为 1.5，由此得到形状参数 α = 1∕φ 的估计为 2∕3。形状参数小于 1 意味着 Gamma 分布密度严格递减，见图 2.1。这通常是模型未能充分拟合数据的一个迹象；如果我们用该模型进行模拟，与真实数据相比，可能会得到过多接近零的观测值。形状参数小于 1 可能源于数据中的异质性高于所选 Gamma GLM 所允许的程度，或源于无法由当前 Gamma 密度结构解释的大额索赔。因此，这里有一些迹象表明，数据的尾部比我们所选模型所暗示的更重。另一方面，可能还需要用回归模型对形状参数建模；这可以通过 Gamma 模型的向量值参数 EF 表示来实现，见第 2.1.3 节。鉴于图 5.10（rhs），也可能是因为特征信息不足以描述 4 中的第二个众数，因此我们可能需要更多的解释性信息来降低离散度。
 
-#fig("5.11", [（lhs）拟合模型 Gamma GLM2 的 Tukey–Anscombe 图，以及（rhs）拟合模型 Gamma GLM2 的 QQ 图], [#image("../figures/fig_ch05_5_11.svg", width: 100%)])
+#fig("5.11", [（lhs）拟合模型 Gamma GLM2 的 Tukey–Anscombe 图，以及（rhs）拟合模型 Gamma GLM2 的 QQ 图], [#image("../figures/fig_ch05_5_11.png", width: 100%)])
 
 在图5.11中，我们给出了Tukey–Anscombe图和QQ图。注意，n#sub[i]; = 1 的观测服从形状参数为 α、尺度参数为 c#sub[i]; = α∕μ#sub[i]; = −αθ#sub[i]; 的伽马分布。因此，如果我们对 Y#sub[i];∕μ#sub[i]; 进行缩放，就得到独立同分布的伽马随机变量，其形状参数和尺度参数均等于 α。这进而使我们能够对 n#sub[i]; = 1，在QQ图中将$Y_i \/ hat(mu)_i$的经验分布与 Γ(α, α) 对照绘图，其中我们用Pearson离散度估计来估计 1∕α。Tukey–Anscombe图看起来合理，但QQ图表明伽马模型并不能完全拟合数据。从这个图中，我们无法判断是伽马分布导致了问题，还是回归结构中缺失了某项。我们只能看到数据过度离散，导致观测的尾部比理论伽马模型所能解释的更重，并由过多的小观测进行补偿（这由过度离散引起，即形状参数小于1）。在网络章节中，我们将改进回归函数，同时保留伽马假设，以理解是建模的哪一部分造成了困难。
 
@@ -1895,7 +1895,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 因此，为了逆变换回原始观测尺度，我们需要用干扰参数 σ#super[2]; 进行调整。此时通常就是困难的开始。良好的逆变换往往涉及依赖于特征的方差参数 σ#super[2];(x#sub[i];)；因此，在许多实际应用中，同方差假设并不成立，而选择常数方差参数会导致原始观测尺度上的模型较差。
 
-#fig("5.12", [(lhs) 拟合高斯模型$hat(mu) \( bold(x)_i \)$对取对数后的索赔额$Y_i = log \( Z_i \)$的 Tukey–Anscombe 图，(rhs) 估计均值$hat(mu)_(Z_i)$作为$hat(mu) \( bold(x)_i \)$的函数，且考虑异方差$hat(sigma) \( bold(x)_i \)$], [#image("../figures/fig_ch05_5_12.svg", width: 100%)])
+#fig("5.12", [(lhs) 拟合高斯模型$hat(mu) \( bold(x)_i \)$对取对数后的索赔额$Y_i = log \( Z_i \)$的 Tukey–Anscombe 图，(rhs) 估计均值$hat(mu)_(Z_i)$作为$hat(mu) \( bold(x)_i \)$的函数，且考虑异方差$hat(sigma) \( bold(x)_i \)$], [#image("../figures/fig_ch05_5_12.png", width: 100%)])
 
 对 σ#super[2];(x#sub[i];) 的合适估计可能相当困难。图 5.12 说明了这一点。该图的左侧展示了同方差情形的 Tukey–Anscombe 图，给出了对数尺度上未缩放（σ#super[2]; ≡ 1）的 Pearson 残差
 
@@ -2156,7 +2156,7 @@ table.cell(fill: luma(238), align: center + horizon)[#text(weight: "bold")[平�
 
 所考虑的双 GLM 的参数维数分别为$bold(beta) in bb(R)^7$和$bold(gamma) in bb(R)^6$。为了与第 5.3.7 节的 AIC 具有可比性，我们在观测值 S#sub[i];∕n#sub[i]; 中评估双 GLM 的 AIC（而非在 Y#sub[i]; 中；即与 Gamma GLM 类似）。我们观察到，与模型 Gamma GLM2 相比，它的 AIC 值有所改善。因此，在此示例中（在 GLM2 回归结构下），离散度建模确实似乎是必要的。我们不在双 GLM 中计算样本内损失和交叉验证损失，因为在表 5.15 的其他两个模型中，我们在这些统计量中设 φ = 1。然而，φ = 1 的模型 Gamma GLM2 的样本内损失对应于（齐次的）偏差离散估计（相差缩放因子 n∕(n − (q + 1))），并且该样本内损失 1.719 可直接与平均估计离散度$m^(- 1) sum_(i = 1)^m hat(phi)_i = 1.721$（表 5.15 圆括号中的值）比较。不利的一面是，双 GLM 具有更大的偏差，需要进行调整。
 
-#fig("5.13", [（左图）拟合模型 Gamma GLM2 和双 GLM 的正态图，（右图）估计离散参数$hat(phi)_i$对对数估计均值$log \( hat(mu)_i \)$的图（橙线给出模型 Gamma GLM2 的样本内损失）], [#image("../figures/fig_ch05_5_13.svg", width: 100%)])
+#fig("5.13", [（左图）拟合模型 Gamma GLM2 和双 GLM 的正态图，（右图）估计离散参数$hat(phi)_i$对对数估计均值$log \( hat(mu)_i \)$的图（橙线给出模型 Gamma GLM2 的样本内损失）], [#image("../figures/fig_ch05_5_13.png", width: 100%)])
 
 在图 5.13（左图）中，我们给出模型 Gamma GLM2 和双 Gamma GLM 模型的正态图。该图是通过使用相应的估计 Gamma 模型将观测值变换为正态分位数而得到的。我们看到两个估计 Gamma 模型之间有相当大的相似性。两个模型似乎具有类似的不足，即离散度建模改善了对观测值的解释，然而，要么回归函数，要么 Gamma 分布假设未能充分拟合数据，尤其是对于小额索赔。最后，在图 5.13（右图）中，我们将估计离散参数$hat(phi)_i$对对数估计均值$log \( hat(mu)_i \)$（线性预测项）绘图。我们观察到，估计离散度作为期望索赔额的函数呈（弱的）U 形，这表明尾部无法被我们的模型完全捕捉。本示例到此结束。
 
@@ -2210,7 +2210,7 @@ MLE $hat(bold(beta))^(upright(M L E))$在 IRLS 算法收敛时满足，见 (5.12
 
 后者是拟合线性预测器。该帽子矩阵 H 的对角元素 h#sub[i,i]; 满足 0 ≤ h#sub[i,i]; ≤ 1，接近 1 的值对应于极端数据点 i；特别地，当 h#sub[i,i]; = 1 时，只有观测$tilde(Y)_i$影响$hat(eta)_i$，而当 h#sub[i,i]; = 0 时，观测$tilde(Y)_i$对$hat(eta)_i$没有影响。
 
-#fig("5.14", [第5.5.4节示例中两个帽子矩阵的对角元素 h#sub[i,i];：（左）针对均值$hat(mu)_i$和响应 Y#sub[i];，（右）针对离散度$hat(phi)_i$和响应$frak(d)_i$], [#image("../figures/fig_ch05_5_14.svg", width: 100%)])
+#fig("5.14", [第5.5.4节示例中两个帽子矩阵的对角元素 h#sub[i,i];：（左）针对均值$hat(mu)_i$和响应 Y#sub[i];，（右）针对离散度$hat(phi)_i$和响应$frak(d)_i$], [#image("../figures/fig_ch05_5_14.png", width: 100%)])
 
 图5.14给出了第5.5.4节双伽马 GLM 所得的帽子矩阵。左侧展示索赔额响应 Y#sub[i]; 的对角元素 h#sub[i,i];（用于估计 μ#sub[i];），右侧展示偏差响应$frak(d)_i$的相应图形（用于估计 φ#sub[i];）。这些对角元素 h#sub[i,i]; 在 x 轴上按线性预测变量$hat(eta)_i$排序。由此图我们可以得出结论：在我们的示例中，对于非常小的响应，帽子矩阵的对角元素更大，并且离散度图中有几个更特殊的观测值可能需要进一步分析。
 

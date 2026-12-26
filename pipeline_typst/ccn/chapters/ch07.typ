@@ -72,7 +72,7 @@
 ) <fig-hcmp-rfs>
 
 #figure(
-  image("/figures/fig_patsep_clr.svg", width: 30%),
+  image("/figures/fig_patsep_clr.png", width: 30%),
   caption: [更稀疏的活动水平如何仅因重叠几率低得多就能产生模式分离的示意图。在图形上，这很明显地表现为海马体中较小的圆圈（更稀疏的激活）比皮层中较大的圆圈更不容易重叠。],
 ) <fig-patsep-clr>
 
