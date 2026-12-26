@@ -13,10 +13,31 @@
 }, length: 1cm)
 #let venn2 = canvas({
   import draw: *
-  circle((-0.55, 0), radius: 1.0, fill: rgb("#eef6fb"), stroke: 0.9pt + black)
-  circle((0.55, 0), radius: 1.0, fill: rgb("#fdf2ea"), stroke: 0.9pt + black)
+  let r = 1.0
+  let d = 1.1
+  let c1 = (-d / 2, 0)
+  let c2 = (d / 2, 0)
+  // 两圆底色
+  circle(c1, radius: r, fill: rgb("#eef6fb"), stroke: none)
+  circle(c2, radius: r, fill: rgb("#fdf2ea"), stroke: none)
+  // 交集透镜区域：左圆右弧 + 右圆左弧
+  let theta = calc.acos(d / (2 * r))
+  let arc1 = range(0, 33).map(i => {
+    let a = -theta + 2 * theta * i / 32
+    (c1.at(0) + r * calc.cos(a), c1.at(1) + r * calc.sin(a))
+  })
+  let arc2 = range(0, 33).map(i => {
+    let a = 180deg - theta + 2 * theta * i / 32
+    (c2.at(0) + r * calc.cos(a), c2.at(1) + r * calc.sin(a))
+  })
+  line(..arc1, ..arc2, close: true, fill: rgb("#c2d5e6"), stroke: none)
+  // 重描两圆轮廓
+  circle(c1, radius: r, fill: none, stroke: 0.9pt + black)
+  circle(c2, radius: r, fill: none, stroke: 0.9pt + black)
   content((-1.15, 1.2), text(size: 10pt)[$S$])
   content((1.15, 1.2), text(size: 10pt)[$T$])
+  // 从标签引向交集区域
+  line((0, -1.12), (0, -0.82), stroke: 0.6pt + black, mark: (end: "stealth", scale: 0.35, fill: black))
   content((0, -1.3), text(size: 7.5pt)[$S inter T$])
 }, length: 1cm)
 #let funcgraph = canvas({
