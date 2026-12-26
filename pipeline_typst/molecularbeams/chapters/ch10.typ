@@ -125,14 +125,16 @@
 
   // 黄铜管 M（截面圆）与穿过其中心的铁丝 D
   circle((cx, cy), radius: r-in, fill: white, stroke: lw + ink)
-  line((9.2, 7.65), (13.5, 11.3), stroke: 0.8pt + ink)
+  // 铁丝只在管内画一小段，避免引出线横穿整幅截面图
+  line((cx - 0.62, cy - 0.44), (cx + 0.62, cy + 0.44), stroke: 1.1pt + ink)
 
-  // 右面板标注
-  content((13.4, 11.5), lab[M])
-  line((13.25, 11.4), (cx + 0.3, cy + 0.85), mark: (end: "stealth", fill: ink), stroke: lead)
+  // 右面板标注：箭头均止于被标注部件边缘，互不穿越
+  content((13.4, 11.55), lab[M])
+  line((13.25, 11.4), (cx + 0.6, cy + 0.75), mark: (end: "stealth", fill: ink), stroke: lead)
   content((15.3, 10.95), lab[H])
-  line((15.1, 10.85), (cx + 1.3, cy - 0.85), mark: (end: "stealth", fill: ink), stroke: lead)
-  content((8.8, 7.3), lab[D])
+  line((15.1, 10.85), (cx + 1.32, cy - 0.72), mark: (end: "stealth", fill: ink), stroke: lead)
+  content((11.2, 8.55), lab[D])
+  line((11.35, 8.85), (cx - 0.6, cy - 0.42), mark: (end: "stealth", fill: ink), stroke: lead)
 
   // 右面板图例
   content((9.8, 4.1), anchor: "west", leg[M　=　黄铜管])

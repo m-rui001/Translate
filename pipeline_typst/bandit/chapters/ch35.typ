@@ -150,11 +150,11 @@ $S_t = sum_(s=1)^t Z_s$。令 $p_t(s) = (alpha + s)/(alpha + beta + t - 1)$，�
 
 引理 35.5，自然的选择是用分段二次函数 $w_t$ 来近似。令 $tilde(w)_(n+1) (mu) = 0$，则
 
-#ceq($ bar(w)_t (mu) = max ( (n - t + 1) mu^2 , mu + sqrt(1/(2 pi)) integral_(-infinity)^(infinity) exp(- x^2/(2 sigma_t^2)) tilde(w)_(t+1) (mu + x) d x ) $)
+#ceq($ overline(w)_t (mu) = max ( (n - t + 1) mu^2 , mu + sqrt(1/(2 pi)) integral_(-infinity)^(infinity) exp(- x^2/(2 sigma_t^2)) tilde(w)_(t+1) (mu + x) d x ) $)
 
-然后令 $-infinity < x_1 <= x_2 <= ... <= x_N < infinity$，并对 $mu in [x_i, x_(i+1)]$ 定义 $tilde(w)_t (mu) = a_i mu^2 + b_i mu + c_i$ 为 $bar(w)_t (mu)$ 的唯一二次逼近，使得
+然后令 $-infinity < x_1 <= x_2 <= ... <= x_N < infinity$，并对 $mu in [x_i, x_(i+1)]$ 定义 $tilde(w)_t (mu) = a_i mu^2 + b_i mu + c_i$ 为 $overline(w)_t (mu)$ 的唯一二次逼近，使得
 
-#ceq($ tilde(w)_t (x_i) = bar(w)_t (x_i) ,  tilde(w)_t (x_(i+1)) = bar(w)_t (x_(i+1)) ,  tilde(w)_t ((x_i + x_(i+1))/2) = bar(w)_t ((x_i + x_(i+1))/2) $)
+#ceq($ tilde(w)_t (x_i) = overline(w)_t (x_i) ,  tilde(w)_t (x_(i+1)) = overline(w)_t (x_(i+1)) ,  tilde(w)_t ((x_i + x_(i+1))/2) = overline(w)_t ((x_i + x_(i+1))/2) $)
 
 对 $mu < x_1$，我们近似 $w_t (mu) = (n - t + 1) mu^2$；对 $mu > x_N$，由引理 35.5，线性逼近 $tilde(w)_t (mu) = (n - t + 1) mu$ 是合理的。计算所有 $t$ 与 $i in [N]$ 的系数 $a_i$、$b_i$、$c_i$ 的计算时间为 $O(N n)$。我们鼓励读者实现该算法并将其与自然的频率派（frequentist）竞争对手（习⁠题 35.11）进行比较。
 

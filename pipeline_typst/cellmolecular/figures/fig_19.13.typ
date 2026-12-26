@@ -1,80 +1,114 @@
 // 图 19.13 细胞周期检验点（G1、G2、M 与 G0）
 #import "_kit.typ": *
 
-// 厚环形箭头
-#let ring_arrow(P, cx, cy, r, a0, a1, w, col, headw) = {
-  let n = 40
-  let outer = ()
-  let inner = ()
+// 三次贝塞尔采样为折线点（像素坐标），用于绘制光滑连接线
+#let cubic_pts(p0, p1, p2, p3, n: 18) = {
+  let out = ()
   for k in range(n + 1) {
-    let a = (a0 + (a1 - a0) * k / n) * 1deg
-    outer.push((cx + (r + w / 2) * calc.cos(a), cy + (r + w / 2) * calc.sin(a)))
-    inner.push((cx + (r - w / 2) * calc.cos(a), cy + (r - w / 2) * calc.sin(a)))
+    let t = k / n
+    let a = (1 - t) * (1 - t) * (1 - t)
+    let b = 3 * (1 - t) * (1 - t) * t
+    let c = 3 * (1 - t) * t * t
+    let d = t * t * t
+    out.push((
+      a * p0.at(0) + b * p1.at(0) + c * p2.at(0) + d * p3.at(0),
+      a * p0.at(1) + b * p1.at(1) + c * p2.at(1) + d * p3.at(1),
+    ))
   }
-  // 将所有点合并
+  out
+}
+
+// 曲线末端箭头：tip 为尖端像素坐标，dir 为指向方向向量
+#let head(P, tip, dir, l: 14, w: 6.5, color: black) = {
+  let n = calc.sqrt(dir.at(0) * dir.at(0) + dir.at(1) * dir.at(1))
+  let ux = dir.at(0) / n
+  let uy = dir.at(1) / n
+  let bx = tip.at(0) - ux * l
+  let by = tip.at(1) - uy * l
+  poly((P(tip.at(0), tip.at(1)), P(bx - uy * w, by + ux * w), P(bx + uy * w, by - ux * w)), close: true, fill: color, color: color, lw: 0.1pt)
+}
+
+// 厚环形箭头：沿圆弧 a0→ab 的宽带，箭头尖端在 atip（整个箭头为单一闭合轮廓，无拼接缝）
+#let ring_arrow(P, cx, cy, rin, rout, a0, ab, atip, col) = {
+  let edge = rgb(70, 110, 150)
+  let n = calc.max(8, int((ab - a0) / 6))
   let q = ()
-  for pt in outer { q.push(P(pt.at(0), pt.at(1))) }
-  for i in range(inner.len()) {
-    let pt = inner.at(inner.len() - 1 - i)
-    q.push(P(pt.at(0), pt.at(1)))
+  // 外缘：a0 → ab
+  for k in range(n + 1) {
+    let a = (a0 + (ab - a0) * k / n) * 1deg
+    q.push((cx + rout * calc.cos(a), cy + rout * calc.sin(a)))
   }
-  poly(q, close: true, fill: col, color: rgb(80, 110, 140), lw: 2pt)
-  // 箭头头部（在 a1 端）
-  let a = a1 * 1deg
-  let dir = if a1 > a0 { 1 } else { -1 }
-  let tang = a + dir * 90deg
-  let bx = cx + r * calc.cos(a)
-  let by = cy + r * calc.sin(a)
-  let tipx = bx + dir * 40 * calc.cos(a + 90deg)
-  let tipy = by + dir * 40 * calc.sin(a + 90deg)
-  let nx = calc.cos(a); let ny = calc.sin(a)
-  poly((P(tipx, tipy), P(bx + nx * headw, by + ny * headw), P(bx - nx * headw, by - ny * headw)), close: true, fill: col, color: rgb(80, 110, 140), lw: 2pt)
+  // 箭头外肩 → 尖端 → 内肩
+  let abr = ab * 1deg
+  let atr = atip * 1deg
+  let rm = (rin + rout) / 2
+  q.push((cx + (rout + 7) * calc.cos(abr), cy + (rout + 7) * calc.sin(abr)))
+  q.push((cx + rm * calc.cos(atr), cy + rm * calc.sin(atr)))
+  q.push((cx + (rin - 7) * calc.cos(abr), cy + (rin - 7) * calc.sin(abr)))
+  // 内缘：ab → a0
+  for k in range(n + 1) {
+    let a = (ab + (a0 - ab) * k / n) * 1deg
+    q.push((cx + rin * calc.cos(a), cy + rin * calc.sin(a)))
+  }
+  poly(q.map(t => P(t.at(0), t.at(1))), close: true, fill: col, color: edge, lw: 1.2pt)
 }
 
 #fig(768, 735, (u, P) => {
-  let fs(n) = fpt(n, u) * 0.3963
-  let blue = rgb(150, 195, 245)
+  let blue = rgb(150, 200, 245)
   let mag = rgb(235, 20, 220)
-  // 右侧黑色竖条
-  rect(P(742, 0), P(768, 735), fill: black, color: black, lw: 0.1pt)
-  txt(P(360, 45), "细胞周期", size: fs(56), weight: "bold")
-  txt(P(590, 45), "检查点", size: fs(56), weight: "bold", fill: mag)
-  let cx = 390; let cy = 395; let r = 220; let w = 62
-  // 四段环形箭头（顺时针）
-  ring_arrow(P, cx, cy, r, 195, 330, w, blue, 45)
-  ring_arrow(P, cx, cy, r, 340, 460, w, blue, 45)
-  ring_arrow(P, cx, cy, r, 470, 590, w, blue, 45)
-  ring_arrow(P, cx, cy, r, 600, 730, w, blue, 45)
-  // 标签 M, G1, S, G2
-  txt(P(330, 175), "M", size: fs(50), weight: "bold")
-  txt(P(365, 185), "C", size: fs(50), weight: "bold")
-  txt(P(315, 225), "M", size: fs(50), weight: "bold")
-  txt(P(448, 470), "G₁", size: fs(48), weight: "bold")
-  txt(P(210, 640), "S", size: fs(50), weight: "bold")
-  txt(P(140, 445), "G₂", size: fs(50), weight: "bold")
+  let green = rgb(120, 60, 150)
+
+  // 右侧黑色竖条（与原图一致）
+  rect(P(748, 0), P(768, 735), fill: black, color: black, lw: 0.1pt)
+
+  // 标题
+  txt(P(360, 34), [细胞周期#text(fill: mag)[检查点]], size: 15pt, weight: "bold")
+
+  // 环形三段粗箭头（顺时针：G2 → M/C → G1 → S）
+  let cx = 315
+  let cy = 430
+  ring_arrow(P, cx, cy, 213, 287, 190, 248, 262, blue)
+  ring_arrow(P, cx, cy, 213, 287, 282, 393, 409, blue)
+  ring_arrow(P, cx, cy, 213, 287, 61, 169, 183, blue)
+
+  // M / C 分界与灰色分隔条
+  seg(P(315, 105), P(315, 195), lw: 3.2pt, color: rgb(160, 160, 160))
+  txt(P(301, 180), "M", size: 11pt, weight: "bold")
+  txt(P(345, 180), "C", size: 11pt, weight: "bold")
+
+  // 各时期标签
+  txt(P(316, 252), "M", size: 11pt, weight: "bold")
+  txt(P(170, 378), "G₂", size: 10.5pt, weight: "bold")
+  txt(P(447, 420), "G₁", size: 10.5pt, weight: "bold")
+  txt(P(210, 668), "S", size: 11pt, weight: "bold")
+  txt(P(716, 402), "G₀", size: 11.5pt, weight: "bold")
+
   // 粉色对勾
   let check(x, y) = {
-    poly((P(x, y), P(x + 12, y + 16), P(x + 34, y - 22)), lw: 6pt, color: mag)
+    poly((P(x, y), P(x + 9, y + 13), P(x + 24, y - 18)), lw: 3.2pt, color: mag)
   }
-  check(320, 255)
-  check(470, 490)
-  check(165, 470)
-  // 检验点黑线
-  seg(P(8, 380), P(130, 470), lw: 9pt, color: black)
-  seg(P(510, 490), P(650, 512), lw: 9pt, color: black)
-  // 有丝分裂出口检查点（顶部的 M C 竖线 + 弯箭头到两个细胞）
-  seg(P(430, 130), P(430, 200), lw: 8pt, color: rgb(160, 160, 160))
-  bez((P(445, 160), P(500, 150), P(560, 130), P(600, 110)), lw: 3pt, color: black)
-  arrow(P(590, 115), P(610, 102), lw: 3pt, color: black, head: 12)
-  // 两个小细胞（紫色核）
-  circ(P(720, 95), 14, fill: white, stroke: (paint: black, thickness: 2pt))
-  circ(P(720, 95), 7, fill: rgb(120, 60, 150))
-  circ(P(720, 140), 14, fill: white, stroke: (paint: black, thickness: 2pt))
-  circ(P(720, 140), 7, fill: rgb(120, 60, 150))
-  // G0 分支
-  bez((P(570, 350), P(650, 340), P(700, 380), P(730, 450)), lw: 3pt, color: black)
-  arrow(P(722, 425), P(732, 455), lw: 3pt, color: black, head: 12)
-  bez((P(730, 500), P(710, 560), P(650, 590), P(590, 560)), lw: 3pt, color: black)
-  arrow(P(605, 570), P(585, 555), lw: 3pt, color: black, head: 12)
-  txt(P(740, 440), "G₀", size: fs(50), weight: "bold")
+  check(326, 248)
+  check(200, 384)
+  check(470, 428)
+
+  // 检验点粗黑线
+  seg(P(10, 315), P(150, 385), lw: 3.8pt, color: black)
+  seg(P(512, 450), P(640, 465), lw: 3.8pt, color: black)
+
+  // 有丝分裂出口：弯箭头指向两个子细胞
+  let ex = cubic_pts((378, 158), (425, 130), (470, 120), (514, 117))
+  poly(ex.map(q => P(q.at(0), q.at(1))), lw: 1.5pt, color: black)
+  head(P, (532, 110), (1, -0.34), l: 17, w: 7.5)
+  for cyc in (103, 148) {
+    circ(P(548, cyc), 15, fill: white, stroke: (paint: black, thickness: 1.3pt))
+    circ(P(548, cyc), 7, fill: green)
+  }
+
+  // G0 分支：去 G0 与回环的弯箭头
+  let g0a = cubic_pts((568, 296), (620, 285), (660, 310), (674, 346))
+  poly(g0a.map(q => P(q.at(0), q.at(1))), lw: 1.8pt, color: black)
+  head(P, (681, 364), (13, 36), l: 18, w: 8)
+  let g0b = cubic_pts((704, 450), (660, 490), (608, 512), (579, 507))
+  poly(g0b.map(q => P(q.at(0), q.at(1))), lw: 1.8pt, color: black)
+  head(P, (560, 505), (-30, -5), l: 18, w: 8)
 })

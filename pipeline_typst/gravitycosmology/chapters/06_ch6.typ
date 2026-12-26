@@ -185,9 +185,9 @@ $g^((0))$ 是静态构型，$h$ 是扰动，$|h| << |g^((0))|$。扰动函数依
 
 来自中子星的引力波可用于推断恒星质量与半径，这对 EOS 是重要约束。假设我们从探测到的 $f$ 模或 $p$ 模提取了频率和阻尼时间，原则上可以推出恒星质量与半径 [19]。为克服对 EOS 的依赖或不确定性，我们转向构造普适关系 [3,4]。我们可以考虑由重标度频率与阻尼时间构建的普适关系。在 [8] 中，通过用恒星中心压强 $p_c$（单位 $"cm"^(-2)$）重标度 $w$ 模的实部与虚部，使得
 
-#eqn("27", $ bar(ω)_R = 2 π frac(1, sqrt(p_c)) frac(10^3, c) ω ("kHz") , quad bar(ω)_I = frac(1, sqrt(p_c)) frac(10^6, c) frac(1, τ) ("µs"^(-1)) , $)
+#eqn("27", $ overline(ω)_R = 2 π frac(1, sqrt(p_c)) frac(10^3, c) ω ("kHz") , quad overline(ω)_I = frac(1, sqrt(p_c)) frac(10^6, c) frac(1, τ) ("µs"^(-1)) , $)
 
-其中 $c$ 是光速（单位 cm/s），重标度量 $bar(ω)_R$ 与 $bar(ω)_I$ 之间的关系变得相当独立于所考虑的 EOS。
+其中 $c$ 是光速（单位 cm/s），重标度量 $overline(ω)_R$ 与 $overline(ω)_I$ 之间的关系变得相当独立于所考虑的 EOS。
 
 === 2.2　替代引力中的中子星：$R^2$ 引力
 
@@ -210,16 +210,16 @@ Einstein 参考系与 Jordan 参考系通过度规共形变换相联系。两个
 #eqn("31", $ G_(μ ν) = T_(μ ν)^((phi)) + 8 π T_(μ ν)^(("matter")) - 1/2 V(phi) g_(μ ν) , $)
 #eqn("32", $ nabla_mu nabla^mu phi = -4 π frac(1, A) frac(d A, d phi) T^(("matter")) + 1/4 frac(d V, d phi) , $)
 
-此外还有 Jordan 参考系中物质的 EOS $bar(p)(bar(ρ))$。恒星内部静态函数的方程为
+此外还有 Jordan 参考系中物质的 EOS $overline(p)(overline(ρ))$。恒星内部静态函数的方程为
 
 #eqn("33", $ frac(1, r^2) frac(d, d r) [r (1 - e^(-2 λ))] = 8 π ρ + e^(-2 λ) (frac(d phi, d r))^2 + 1/2 V , $)
 #eqn("34", $ frac(2, r) e^(-2 λ) frac(d ν, d r) - frac(1, r^2) (1 - e^(-2 λ)) = 8 π p + e^(-2 λ) (frac(d phi, d r))^2 - 1/2 V , $)
 #eqn("35", $ frac(d^2 phi, d r^2) + (frac(d ν, d r) - frac(d λ, d r) + 2/r) frac(d phi, d r) = 4 π (ρ - 3 p) frac(d ln A, d phi) e^(2 λ) + 1/4 frac(d V, d phi) e^(2 λ) , $)
 #eqn("36", $ frac(d p, d r) = -(ρ + p) (frac(d ν, d r) + frac(d ln A, d phi) frac(d phi, d r)) . $)
 
-密度与压强由 $ρ = A^4 bar(ρ)$ 与 $p = A^4 bar(p)$ 给出，以物理 Jordan 参考系（带上划线）表示。
+密度与压强由 $ρ = A^4 overline(ρ)$ 与 $p = A^4 overline(p)$ 给出，以物理 Jordan 参考系（带上划线）表示。
 
-边界条件要求恒星中心 $r = 0$ 正则：$λ(0) = 0$，$frac(d phi, d r)(0) = 0$，$bar(ρ)(0) = bar(ρ)_c$，其中 $bar(ρ)_c$ 是中心能量密度。我们还要求无穷远渐近平坦：$lim_(r arrow.r oo) ν(r) = 0$，$lim_(r arrow.r oo) phi(r) = 0$。
+边界条件要求恒星中心 $r = 0$ 正则：$λ(0) = 0$，$frac(d phi, d r)(0) = 0$，$overline(ρ)(0) = overline(ρ)_c$，其中 $overline(ρ)_c$ 是中心能量密度。我们还要求无穷远渐近平坦：$lim_(r arrow.r oo) ν(r) = 0$，$lim_(r arrow.r oo) phi(r) = 0$。
 
 这里简要讨论中子星的轴向扰动。$h_0(t, r)$ 与 $h_1(t, r)$ 的轴向扰动方程为
 
@@ -228,11 +228,11 @@ Einstein 参考系与 Jordan 参考系通过度规共形变换相联系。两个
 
 它们由场方程使用度规扰动式 (13) 与 Regge-Wheeler 规范导出。我们可以把式 (38) 代入式 (37)，得到关于 $h_1$ 的单个方程。进一步，若定义 $X = h_1 e^(ν - λ) r$，轴向扰动由以下含时方程描述：
 
-#eqn("39", $ frac(partial^2 X, partial t^2) - e^(ν - λ) frac(partial, partial r) (e^(ν - λ) frac(partial X, partial r)) + e^(2 ν) [frac(l(l+1), r^2) - frac(3, r^2) (1 - e^(-2 λ)) + 4 π A^4 (bar(ρ) - bar(p)) + 1/2 V] X = 0 . $)
+#eqn("39", $ frac(partial^2 X, partial t^2) - e^(ν - λ) frac(partial, partial r) (e^(ν - λ) frac(partial X, partial r)) + e^(2 ν) [frac(l(l+1), r^2) - frac(3, r^2) (1 - e^(-2 λ)) + 4 π A^4 (overline(ρ) - overline(p)) + 1/2 V] X = 0 . $)
 
 接着令 $X(r, t) = X(r) e^(i ω t)$，得到不含时方程：
 
-#eqn("40", $ frac(d, d r) (e^(ν - λ) frac(d X, d r)) e^(ν - λ) + [ω^2 - e^(2 ν) (frac(l(l+1), r^2) - frac(3, r^2) (1 - e^(-2 λ)) + 4 π A^4 (bar(ρ) - bar(p)) + 1/2 V)] X = 0 . $)
+#eqn("40", $ frac(d, d r) (e^(ν - λ) frac(d X, d r)) e^(ν - λ) + [ω^2 - e^(2 ν) (frac(l(l+1), r^2) - frac(3, r^2) (1 - e^(-2 λ)) + 4 π A^4 (overline(ρ) - overline(p)) + 1/2 V)] X = 0 . $)
 
 关于轴向扰动的详细讨论与结果见 [10]。下一节聚焦恒星的极向扰动及其相应结果。
 
@@ -256,13 +256,13 @@ Einstein 参考系与 Jordan 参考系通过度规共形变换相联系。两个
 
 其中 $phi_1$ 是 $r$、$l$、$m$ 的函数。这里用函数 $V$、$W$、$H_0$ 的以下组合定义扰动函数 $X$：
 
-#eqn("44", $ X = ω^2 (bar(p)^((0)) + bar(ρ)^((0))) e^(-ν) V - frac(1, r) frac(d bar(p)^((0)), d r) e^(ν - λ) W + 1/2 (bar(p)^((0)) + bar(ρ)^((0))) e^ν H_0 . $)
+#eqn("44", $ X = ω^2 (overline(p)^((0)) + overline(ρ)^((0))) e^(-ν) V - frac(1, r) frac(d overline(p)^((0)), d r) e^(ν - λ) W + 1/2 (overline(p)^((0)) + overline(ρ)^((0))) e^ν H_0 . $)
 
 于是一阶微分方程组给出为
 
 #eqn("45", $ frac(d bold(Φ), d r) + bold(σ) bold(Φ) = 0 , $)
 
-其中 $bold(Φ) = (K, H_1, W, X, phi_1, (d phi_1)/(d r))$，$bold(σ)$ 依赖静态函数 $ν$、$λ$、$phi^((0))$、$bar(p)^((0))$、$bar(ρ)^((0))$、本征值 $ω$ 与角数 $l$。
+其中 $bold(Φ) = (K, H_1, W, X, phi_1, (d phi_1)/(d r))$，$bold(σ)$ 依赖静态函数 $ν$、$λ$、$phi^((0))$、$overline(p)^((0))$、$overline(ρ)^((0))$、本征值 $ω$ 与角数 $l$。
 
 注意标量场出射扰动的渐近行为为 $Z_s^"out" tilde e^(i k r)$，其中 $k$ 满足色散关系 $k^2 = ω^2 - m_phi^2$。也就是说，标量场扰动不能像时空扰动那样以光速传播。
 

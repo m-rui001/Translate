@@ -80,7 +80,7 @@ $ f_(e 0) &= (n_1)/(n_e) (m_e/(2 pi k_B T_1))^(3\/2) exp(-(m_e v^2)/(2 k_B T_1))
 
 然后让我们考虑波与粒子之间若干小的共振相互作用的效应，这可以导致波的阻尼或放大。这些相互作用的综合效应称为粒子分布在速度空间中的扩散。
 
-Kennel 和 Engelmann（1966）引入了非相对论粒子扩散过程的简单图示说明。令 $Delta W = bar(h) omega$ 是粒子与波短暂相互作用期间获得或损失的能量量子。平行动量的变化可以写为 $m Delta v_parallel = bar(h) k_parallel$，给出 $Delta W = m Delta v_parallel omega\/k_parallel$。另一方面，假设单次相互作用的能量增量相对于粒子总能量很小，能量变化可展开为 $Delta W = m(v_parallel Delta v_parallel + v_perp Delta v_perp)$。令这两个能量变化表达式相等，得到
+Kennel 和 Engelmann（1966）引入了非相对论粒子扩散过程的简单图示说明。令 $Delta W = overline(h) omega$ 是粒子与波短暂相互作用期间获得或损失的能量量子。平行动量的变化可以写为 $m Delta v_parallel = overline(h) k_parallel$，给出 $Delta W = m Delta v_parallel omega\/k_parallel$。另一方面，假设单次相互作用的能量增量相对于粒子总能量很小，能量变化可展开为 $Delta W = m(v_parallel Delta v_parallel + v_perp Delta v_perp)$。令这两个能量变化表达式相等，得到
 #eqn("5.8")[$ v_parallel Delta v_parallel + v_perp Delta v_perp = Delta v_parallel omega/k_parallel , $]
 其积分为
 #eqn("5.9")[$ v_perp^2 + (v_parallel - omega/k_parallel)^2 = "constant" . $]

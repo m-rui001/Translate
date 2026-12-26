@@ -318,7 +318,7 @@ $\( x_d \, z_d \)$。实现它的控制器很容易推出；在点手指情况�
 
 让我们拥抱间接力控制，提出另一种翻起盒子的方法。在料箱中间翻起盒子需要非常明确地推理力，以保持在盒子左下角摩擦锥内。但还有另一种策略，不需要那么精确地控制力。让我们先把盒子推到角落，#emph[然后]再翻起它。
 
-#figure(image("figures/impedance-based-flip-up.svg", width: 70.0%),
+#figure(image("figures/impedance-based-flip-up.jpeg", width: 70.0%),
   caption: [
     通过推到角落并翻起盒子。
   ]
@@ -567,7 +567,7 @@ iiwa 硬件上，我们通常用 \[800., 600, 600, 600, 400, 200, 200\] Nm/rad
 机械臂力控制的一个经典问题（受机器人装配启发）是在严格运动学公差下把两个零件配合在一起。也许最干净、最著名的版本是把（圆形）轴插入（圆形）孔。如果你的#link("https://en.wikipedia.org/wiki/Square_peg_in_a_round_hole")[轴是方的而孔是圆的]，我也没办法。有趣的是，这个主题在
 1970 年代末和 1980 年代初的许多文献都出自 MIT 和 Draper 实验室。
 
-#figure(image("figures/peg-in-hole.svg", width: 35.0%),
+#figure(image("figures/peg-in-hole.png", width: 35.0%),
   caption: [
     （左）运动学公差为 $c$
     的轴孔插入问题。（中）对接触力的期望响应。（右）对接触力矩的期望响应。图转载自
@@ -575,13 +575,13 @@ iiwa 硬件上，我们通常用 \[800., 600, 600, 600, 400, 200, 200\] Nm/rad
   ]
 )
 
-#figure(image("figures/peg-in-hole-force.svg", width: 18.0%),
+#figure(image("figures/peg-in-hole-force.png", width: 18.0%),
   caption: [
     对接触力的期望响应。
   ]
 )
 
-#figure(image("figures/peg-in-hole-moment.svg", width: 16.0%),
+#figure(image("figures/peg-in-hole-moment.png", width: 16.0%),
   caption: [
     对接触力矩的期望响应。
   ]
@@ -592,7 +592,7 @@ iiwa 硬件上，我们通常用 \[800., 600, 600, 600, 400, 200, 200\] Nm/rad
 关键洞见是：我们想要的转动刚度应该导致绕零件/接触点旋转，而不是绕夹爪旋转。我们可以用刚度控制来编程；但对于非常紧的公差，传感和带宽要求会成为真正的限制。力控制中最酷的结果之一是意识到可以用巧妙的物理机构完全机械地产生“远端柔顺中心”（RCC），具有无限带宽且不需要传感
 [125]！
 
-#figure(image("figures/passive_remote_center_compliance.svg", width: 40.0%),
+#figure(image("figures/passive_remote_center_compliance.png", width: 40.0%),
   caption: [
     被动远端柔顺中心装置。（左）来自 [125]
     的概念示意。（右）机械实现示意；图片致谢
@@ -642,7 +642,7 @@ $ e = \( x - x_d \)^2 + \( f^(F_c) - f_(d e s i r e d)^(F_c) \)^2 $
 $theta approx 0$。令 $B$ 为盒子，$A$ 为盒子的支点，$C$ 为手指与盒子 $B$
 的接触点。假设力仍可近似为轴对齐，但地面接触只施加在支点 $A$。
 
-#figure(image("figures/pivot.svg", width: 70.0%),
+#figure(image("figures/pivot.png", width: 70.0%),
   caption: [
     翻起盒子受力示意。
   ]

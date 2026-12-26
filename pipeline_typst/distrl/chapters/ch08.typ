@@ -516,9 +516,9 @@ $bb(E)_pi[(sum_(t=0)^oo gamma^t R_t - Q^pi(x,a))^m | X_0 = x, A_0 = a]$
 
 这些中心矩可以由相应的非中心矩推导得到；例如，回报分布 $eta^pi(x,a)$ 的方差可由前两个非中心矩通过式 (8.2) 得到。
 
-也可以直接对中心矩进行动态规划，如第 5.4 节中对均值和方差的讨论所示（习题 8.14 要求你推导更一般情形下前 $m$ 阶中心矩的贝尔曼算子）。对于状态-动作对，回报方差 $bar(M)^pi(·, ·, 2) in bb(R)^(cal(X) times cal(A))$ 的贝尔曼方程为
+也可以直接对中心矩进行动态规划，如第 5.4 节中对均值和方差的讨论所示（习题 8.14 要求你推导更一般情形下前 $m$ 阶中心矩的贝尔曼算子）。对于状态-动作对，回报方差 $overline(M)^pi(·, ·, 2) in bb(R)^(cal(X) times cal(A))$ 的贝尔曼方程为
 
-#eqn("8.17")[$ bar(M)^pi(x, a, 2) = op("Var")^pi(R | X = x, A = a) + gamma^2 op("Var")^pi(Q^pi(X', A') | X = x, A = a) + bb(E)_pi[bar(M)^pi(X', A', 2) | X = x, A = a], $]
+#eqn("8.17")[$ overline(M)^pi(x, a, 2) = op("Var")^pi(R | X = x, A = a) + gamma^2 op("Var")^pi(Q^pi(X', A') | X = x, A = a) + bb(E)_pi[overline(M)^pi(X', A', 2) | X = x, A = a], $]
 
 可将其与式 (5.20) 对照。
 

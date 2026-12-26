@@ -19,17 +19,17 @@
 
 我们研究 $(2,2)$-双正则树中*活跃节点*的 $3$-着色问题。如果两个活跃节点共享一个被动邻居，我们说它们*相邻*。
 
-为了编码定向，我们对每种颜色标号使用两个版本：例如 $1$ 和 $bar(1)$。分别称为*常规*标号和*带横线*标号。对于 $3$-着色，有以下问题 $Pi_0 = (Sigma_0, bold(A)_0, bold(P)_0)$：
+为了编码定向，我们对每种颜色标号使用两个版本：例如 $1$ 和 $overline(1)$。分别称为*常规*标号和*带横线*标号。对于 $3$-着色，有以下问题 $Pi_0 = (Sigma_0, bold(A)_0, bold(P)_0)$：
 
-$ Sigma_0 &= { 1,bar(1),2,bar(2),3,bar(3) }, \ bold(A)_0 &= { [ 1, bar(1) ], [2,bar(2)], [3,bar(3)] }, \ bold(P)_0 &= { [ 1, bar(2)], [1, bar(3)], [2, bar(1)], [2, bar(3)], [3,bar(1)], [3,bar(2)] }. $
+$ Sigma_0 &= { 1,overline(1),2,overline(2),3,overline(3) }, \ bold(A)_0 &= { [ 1, overline(1) ], [2,overline(2)], [3,overline(3)] }, \ bold(P)_0 &= { [ 1, overline(2)], [1, overline(3)], [2, overline(1)], [2, overline(3)], [3,overline(1)], [3,overline(2)] }. $
 
-$3$-着色的编码如图 11.1 所示。活跃配置确保每个节点选择一种颜色及其边的定向：可以把标有 $bar(1)$、$bar(2)$、$bar(3)$ 的边看作出边，常规标号看作入边。被动配置确保相邻活跃节点被正常着色，且被动节点被正确定向（关联标号具有不同类型）。
+$3$-着色的编码如图 11.1 所示。活跃配置确保每个节点选择一种颜色及其边的定向：可以把标有 $overline(1)$、$overline(2)$、$overline(3)$ 的边看作出边，常规标号看作入边。被动配置确保相邻活跃节点被正常着色，且被动节点被正确定向（关联标号具有不同类型）。
 
-还需要定义使用更多颜色的着色。如果 $1 tilde.op bar(1)$、$2 tilde.op bar(2)$ 等，我们说标号与其带横线版本*匹配*。标号与其他标号*不匹配*：例如 $1 ≁ bar(2)$。
+还需要定义使用更多颜色的着色。如果 $1 tilde.op overline(1)$、$2 tilde.op overline(2)$ 等，我们说标号与其带横线版本*匹配*。标号与其他标号*不匹配*：例如 $1 ≁ overline(2)$。
 
 如下定义 $c$-着色问题 $Pi = (Sigma, bold(A), bold(P))$：
 
-$ Sigma &= { 1,bar(1),2,bar(2),dots.h,c,bar(c) }, \ bold(A) &= { [ x, bar(x) ] | x in {1,2,dots.h,c} }, \ bold(P) &= { [ x, bar(y) ] | x, y in {1,2,dots.h,c}, x ≁ bar(y) }. $
+$ Sigma &= { 1,overline(1),2,overline(2),dots.h,c,overline(c) }, \ bold(A) &= { [ x, overline(x) ] | x in {1,2,dots.h,c} }, \ bold(P) &= { [ x, overline(y) ] | x, y in {1,2,dots.h,c}, x ≁ overline(y) }. $
 
 === 着色的输出问题
 
@@ -44,21 +44,21 @@ $ Sigma &= { 1,bar(1),2,bar(2),dots.h,c,bar(c) }, \ bold(A) &= { [ x, bar(x) ] |
 
 得到
 
-$ bold(A)_1 = { [X,Y] | X subset.eq {1,2,3}, Y subset.eq {bar(1),bar(2),bar(3)}, forall x in X, y in Y: x ≁ y }. $
+$ bold(A)_1 = { [X,Y] | X subset.eq {1,2,3}, Y subset.eq {overline(1),overline(2),overline(3)}, forall x in X, y in Y: x ≁ y }. $
 
 接下来使集合极大：当某个标号的常规版本和带横线版本都不包含在两个集合中时，可以把对应版本加入任一集合。于是极大活跃配置把颜色集*分裂*到它们的边上：
 
-$ bold(A)_1 = { & [{1},{bar(2),bar(3)}], [{2},{bar(1),bar(3)}], [{3},{bar(1),bar(2)}], \ & [{bar(1)},{2,3}], [{bar(2)},{1,3}], [{bar(3)},{1,2}] }. $
+$ bold(A)_1 = { & [{1},{overline(2),overline(3)}], [{2},{overline(1),overline(3)}], [{3},{overline(1),overline(2)}], \ & [{overline(1)},{2,3}], [{overline(2)},{1,3}], [{overline(3)},{1,2}] }. $
 
 没有标号可以加入任何配置，且上述标号包含所有活跃配置。
 
 字母表为：
 
-$ Sigma_1 = { & {1}, {2}, {3}, {1,2},{1,3}, {2,3}, \ & {bar(1)}, {bar(2)}, {bar(3)}, {bar(1),bar(2)},{bar(1),bar(3)}, {bar(2),bar(3)} }. $
+$ Sigma_1 = { & {1}, {2}, {3}, {1,2},{1,3}, {2,3}, \ & {overline(1)}, {overline(2)}, {overline(3)}, {overline(1),overline(2)},{overline(1),overline(3)}, {overline(2),overline(3)} }. $
 
 最后，被动配置由所有满足以下条件的集合对组成：可以从中选择匹配的常规标号和带横线标号，构成 $bold(A)_0$ 中的配置：
 
-$ bold(P)_1 = { [X,Y] | (1 in X, bar(1) in Y) or (2 in X, bar(2) in Y) or (3 in X, bar(3) in Y) }. $
+$ bold(P)_1 = { [X,Y] | (1 in X, overline(1) in Y) or (2 in X, overline(2) in Y) or (3 in X, overline(3) in Y) }. $
 
 === 简化
 
@@ -68,21 +68,21 @@ $3$-着色的输出问题看起来比开始时的问题复杂得多。如果继�
 
 现在考虑 $3$-着色的输出问题 $Pi_1$。把常规标号的不同集合视为颜色类。每个这样的集合与唯一的带横线标号集合配对。枚举所有选项，如下重命名标号以匹配 $6$-着色的字母表：
 
-$ {1} &|-> 1, & {bar(2),bar(3)} &|-> bar(1), \ {2} &|-> 2, & {bar(1),bar(3)} &|-> bar(2), \ {3} &|-> 3, & {bar(1),bar(2)} &|-> bar(3), \ {1,2} &|-> 4, & {bar(3)} &|-> bar(4), \ {1,3} &|-> 5, & {bar(2)} &|-> bar(5), \ {2,3} &|-> 6, & {bar(1)} &|-> bar(6). $
+$ {1} &|-> 1, & {overline(2),overline(3)} &|-> overline(1), \ {2} &|-> 2, & {overline(1),overline(3)} &|-> overline(2), \ {3} &|-> 3, & {overline(1),overline(2)} &|-> overline(3), \ {1,2} &|-> 4, & {overline(3)} &|-> overline(4), \ {1,3} &|-> 5, & {overline(2)} &|-> overline(5), \ {2,3} &|-> 6, & {overline(1)} &|-> overline(6). $
 
 现在验证这确实是 $6$-着色。重命名后，活跃配置为
 
-$ bold(A)_1 = { [1,bar(1)], [2,bar(2)], [3,bar(3)], [bar(6),6], [bar(5),5], [bar(4),4] }. $
+$ bold(A)_1 = { [1,overline(1)], [2,overline(2)], [3,overline(3)], [overline(6),6], [overline(5),5], [overline(4),4] }. $
 
 通过重新排列可以看出这些恰好匹配 $6$-着色的定义。重命名前，被动配置是集合对：一个由常规标号组成，另一个由带横线标号组成，并且包含匹配标号。得到
 
-$ bold(P)_1 = & { [1, x] | x in { bar(2), bar(3), bar(6) } } \ & union { [2, x] | x in { bar(1), bar(3), bar(5) } } \ & union { [3, x] | x in { bar(1), bar(2), bar(4) } } \ & union { [4, x] | x in { bar(1), bar(2), bar(3), bar(5), bar(6) } } \ & union { [5, x] | x in { bar(1), bar(2), bar(3), bar(4), bar(6) } } \ & union { [6, x] | x in { bar(1), bar(2), bar(3), bar(4), bar(5) } }. $
+$ bold(P)_1 = & { [1, x] | x in { overline(2), overline(3), overline(6) } } \ & union { [2, x] | x in { overline(1), overline(3), overline(5) } } \ & union { [3, x] | x in { overline(1), overline(2), overline(4) } } \ & union { [4, x] | x in { overline(1), overline(2), overline(3), overline(5), overline(6) } } \ & union { [5, x] | x in { overline(1), overline(2), overline(3), overline(4), overline(6) } } \ & union { [6, x] | x in { overline(1), overline(2), overline(3), overline(4), overline(5) } }. $
 
 注意到这些是 $6$-着色被动配置的子集：颜色 $1$、$2$、$3$ 不能与某些不匹配颜色配对。这意味着 $Pi_1$ *至少与* $6$-着色一样难求解。
 
 可以*放宽*输出问题 $Pi_1$，如下构造新问题 $Pi'_1 = (Sigma'_1, bold(A)'_1, bold(P)'_1)$：
 
-$ bold(A)'_1 &= bold(A)_1, \ bold(P)'_1 = & { [1, x] | x in { bar(2), bar(3), bar(4), bar(5), bar(6) } } \ & union { [2, x] | x in { bar(1), bar(3), bar(4), bar(5), bar(6) } } \ & union { [3, x] | x in { bar(1), bar(2), bar(4), bar(5), bar(6) } } \ & union { [4, x] | x in { bar(1), bar(2), bar(3), bar(5), bar(6) } } \ & union { [5, x] | x in { bar(1), bar(2), bar(3), bar(4), bar(6) } } \ & union { [6, x] | x in { bar(1), bar(2), bar(3), bar(4), bar(5) } }. $
+$ bold(A)'_1 &= bold(A)_1, \ bold(P)'_1 = & { [1, x] | x in { overline(2), overline(3), overline(4), overline(5), overline(6) } } \ & union { [2, x] | x in { overline(1), overline(3), overline(4), overline(5), overline(6) } } \ & union { [3, x] | x in { overline(1), overline(2), overline(4), overline(5), overline(6) } } \ & union { [4, x] | x in { overline(1), overline(2), overline(3), overline(5), overline(6) } } \ & union { [5, x] | x in { overline(1), overline(2), overline(3), overline(4), overline(6) } } \ & union { [6, x] | x in { overline(1), overline(2), overline(3), overline(4), overline(5) } }. $
 
 注意 $Pi'_1$ 恰好就是 $6$-着色问题。由于 $bold(A)'_1 = bold(A)_1$ 且 $bold(P)'_1 supset.eq bold(P)_1$，$Pi_1$ 的任何解也是 $Pi'_1$ 的解。因此，如果能在 $T$ 轮内求解问题 $Pi_0$，就能*恰好*快一轮求解 $Pi_1 = re(Pi_0)$，也能*至少*快一轮求解其放宽问题 $Pi'_1$。
 
@@ -92,25 +92,25 @@ $ bold(A)'_1 &= bold(A)_1, \ bold(P)'_1 = & { [1, x] | x in { bar(2), bar(3), ba
 
 现在考虑对 $c$-着色问题应用轮消除。令 $re(Pi_0) = Pi_1 = (Sigma_1,bold(A)_1, bold(P)_1)$ 表示 $c$-着色 $Pi_0$ 的输出问题。
 
-同样，$bold(A)_1$ 中的活跃配置由颜色的所有分裂组成。对集合 $X subset.eq {1,2,dots.h,c}$，令 $bar(X)$ 表示 *$X$ 的带横线补集*：
+同样，$bold(A)_1$ 中的活跃配置由颜色的所有分裂组成。对集合 $X subset.eq {1,2,dots.h,c}$，令 $overline(X)$ 表示 *$X$ 的带横线补集*：
 
-$ bar(X) = { bar(x) | x in { 1,2,dots.h,c} without X }. $
+$ overline(X) = { overline(x) | x in { 1,2,dots.h,c} without X }. $
 
 则活跃配置为
 
-$ bold(A)_1 = { [X, bar(X)] | emptyset != X "且" X != {1,2,dots.h,c} }. $
+$ bold(A)_1 = { [X, overline(X)] | emptyset != X "且" X != {1,2,dots.h,c} }. $
 
 标号分别是常规标号和带横线标号的所有非空非全集子集。$bold(P)_1$ 中的被动配置由集合对组成，使得可以从中选择匹配的常规标号和带横线标号：
 
-$ bold(P)_1 = { [X,Y] | x in X, bar(x) in Y: x tilde.op bar(x) }. $
+$ bold(P)_1 = { [X,Y] | x in X, overline(x) in Y: x tilde.op overline(x) }. $
 
-我们做与上一节完全相同的重命名技巧。常规标号上总共有 $2^c - 2$ 个不同集合。用整数 $1$ 到 $2^c-2$ 按某种顺序重命名它们。对每个重命名为整数 $y$ 的集合 $X$，把唯一的带横线补集 $bar(X)$ 重命名为 $bar(y)$。重命名后的活跃配置为
+我们做与上一节完全相同的重命名技巧。常规标号上总共有 $2^c - 2$ 个不同集合。用整数 $1$ 到 $2^c-2$ 按某种顺序重命名它们。对每个重命名为整数 $y$ 的集合 $X$，把唯一的带横线补集 $overline(X)$ 重命名为 $overline(y)$。重命名后的活跃配置为
 
-$ bold(A)_1 = { [x,bar(x)] | x in {1,2,dots.h, 2^c-2} }. $
+$ bold(A)_1 = { [x,overline(x)] | x in {1,2,dots.h, 2^c-2} }. $
 
-注意到被动配置从不包含 $[x,bar(x)]$（对任意 $x$）。这是因为 $bar(x)$ 表示 $x$ 作为集合的补集：不可能从 $x$ 和 $bar(x)$ 中选取匹配元素。因此可以再次把被动配置*放宽*为 $c$-着色的配置：
+注意到被动配置从不包含 $[x,overline(x)]$（对任意 $x$）。这是因为 $overline(x)$ 表示 $x$ 作为集合的补集：不可能从 $x$ 和 $overline(x)$ 中选取匹配元素。因此可以再次把被动配置*放宽*为 $c$-着色的配置：
 
-$ bold(P)_1 = { [x,bar(y)] | x, y in {1,2,dots.h,2^c-2}, x ≁ bar(y) }. $
+$ bold(P)_1 = { [x,overline(y)] | x, y in {1,2,dots.h,2^c-2}, x ≁ overline(y) }. $
 
 所得问题*至少与* $c$-着色的输出问题一样容易：如果 $c$-着色能在 $T$ 轮内求解，则使用 $2^c-2$ 种颜色的着色可以在*至多* $T-1$ 轮内求解。
 
@@ -226,7 +226,7 @@ $0$ 轮着色算法失败概率的界与引理 11.2 结合表明：在随机 $PN
 #proof[
   令 $Pi_0 = (Sigma_0, bold(A)_0, bold(P)_0)$ 表示对某个 $c$ 的 $c$-着色问题，$Pi_1 = re(Pi_0) = (Sigma_1, bold(A)_1, bold(P)_1)$ 表示 $c$-着色的输出问题。假设存在 $T$ 轮随机算法 $A$ 求解 $Pi_0$，局部失败概率为 $q$。考虑任意 $Pi_1$-活跃节点 $u$ 及其固定 $(T-1)$-邻域 $ball_N(u,T-1)$（包括随机输入）。
 
-  被动配置 $bold(P)_0$ 由不匹配的对 $[x, bar(y)]$ 组成。如果算法 $A$ 在 $Pi_0$-被动节点的关联边上输出任意 $x$ 和 $bar(x)$，或输出两个同类型标号，则失败。如果给定 $ball_N(u,T-1)$ 后，算法 $A$ 在标记 $u$ 的关联边时失败的概率小于 $t^2$，我们说 $(T-1)$-邻域 $ball_N(u,T-1)$ 是*幸运的*。这里 $t$ 是频繁标号的概率阈值；稍后选择 $t$ 的值。
+  被动配置 $bold(P)_0$ 由不匹配的对 $[x, overline(y)]$ 组成。如果算法 $A$ 在 $Pi_0$-被动节点的关联边上输出任意 $x$ 和 $overline(x)$，或输出两个同类型标号，则失败。如果给定 $ball_N(u,T-1)$ 后，算法 $A$ 在标记 $u$ 的关联边时失败的概率小于 $t^2$，我们说 $(T-1)$-邻域 $ball_N(u,T-1)$ 是*幸运的*。这里 $t$ 是频繁标号的概率阈值；稍后选择 $t$ 的值。
 
   希望证明大多数随机比特分配必定是幸运的，且在幸运邻域中模拟以良好概率成功。忽略其他情况，简单假设那些情况下模拟可能失败。
 

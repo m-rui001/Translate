@@ -96,6 +96,6 @@
   draw.line(P(140, 848), P(245, 890), stroke: 1pt + ink)
 
   // 轴标题
-  draw.content(P(32, 600), anchor: "center", text(size: 15pt, weight: "bold", fill: ink, rotate(-90deg, reflow: true)[Absorption Coefficient  [$bar(alpha) \/ rho_s$]  (dB/100 m·atm)]))
+  draw.content(P(32, 600), anchor: "center", text(size: 15pt, weight: "bold", fill: ink, rotate(-90deg, reflow: true)[Absorption Coefficient  [$overline(alpha) \/ rho_s$]  (dB/100 m·atm)]))
   draw.content(P(560, 1315), anchor: "center", text(size: 16pt, fill: ink)[Frequency/pressure (Hz/atm)])
 })

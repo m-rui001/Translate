@@ -15,7 +15,7 @@
 
 本章的主要目标是证明关于任意一致策略行为的如下定理，并讨论其含义。
 
-#thm("25.1")[假设 $A subset.eq RR^d$ 是有限集且张成 $RR^d$，并且某个策略是一致的（满足式 (25.1)）。对任意这样的参数 $theta ∈ RR^d$，使得存在唯一的最优动作，并令 $bar(G)_n = EE_theta sum_(t=1)^n A_t A_t^⊺$，则 $bar(G)_n ≻ 0$。]
+#thm("25.1")[假设 $A subset.eq RR^d$ 是有限集且张成 $RR^d$，并且某个策略是一致的（满足式 (25.1)）。对任意这样的参数 $theta ∈ RR^d$，使得存在唯一的最优动作，并令 $overline(G)_n = EE_theta sum_(t=1)^n A_t A_t^⊺$，则 $overline(G)_n ≻ 0$。]
 
 $liminf_(n -> infinity) frac(lambda_(min)(overline(G)_n), log(n)) > 0$。此外，对任意 $a in A$，都成立
 
@@ -53,11 +53,11 @@ $liminf_(n -> infinity) frac(lambda_(min)(overline(G)_n), log(n)) > 0$。此外�
 
 #eqn("(25.2)", $ P(E) + P_0(E^c) &>= 1/2 exp(-D(P, P_0)) \
   &= 1/2 exp(-EE[1/2 sum_(t=1)^n ⟨A_t, theta - theta_0⟩^2]) \
-  &= 1/2 exp(-1/2 norm(theta - theta_0, bar(G)_n)^2) $)
+  &= 1/2 exp(-1/2 norm(theta - theta_0, overline(G)_n)^2) $)
 
 一个简单的重排给出
 
-#ceq($ 1/2 norm(theta - theta_0, bar(G)_n)^2 >= log (1 / (2 P(E) + 2 P_0(E^c))) $)
+#ceq($ 1/2 norm(theta - theta_0, overline(G)_n)^2 >= log (1 / (2 P(E) + 2 P_0(E^c))) $)
 
 现在我们遵循通常的计划，选择 $theta_0$ 接近 $theta$，但使 $theta_0$ 所确定的赌博机中的最优动作不是 $a^*$。令 $Delta_(min) = min \{Delta_a : a in A, Delta_a > 0\}$，$epsilon in (0, Delta_(min))$，并令 $H$ 为待定的正定矩阵，满足 $norm(a - a^*, H)^2 > 0$。然后定义
 
@@ -81,49 +81,49 @@ $liminf_(n -> infinity) frac(lambda_(min)(overline(G)_n), log(n)) > 0$。此外�
 
 注意这对任意满足 $norm(a - a^*, H) > 0$ 的 $H$ 的选择都成立。逻辑上的下一步是选择 $H$（这决定了 $theta_0$），使式 (25.2) 尽可能大。主要困难在于这依赖于 $n$，因此我们改为选择 $H$，使得该量在无穷多个 $n$ 上足够大。我们先只做一些重排：
 
-#ceq($ 1/2 norm(theta - theta_0, bar(G)_n)^2 = ((Delta_a + epsilon)^2 / 2) dot (norm(a - a^*, H)^2 bar(G)_n H) / norm(a - a^*, H)^4 = ((Delta_a + epsilon)^2) / (2 norm(a - a^*, bar(G)_n^(-1))^2) rho_n(H), $)
+#ceq($ 1/2 norm(theta - theta_0, overline(G)_n)^2 = ((Delta_a + epsilon)^2 / 2) dot (norm(a - a^*, H)^2 overline(G)_n H) / norm(a - a^*, H)^4 = ((Delta_a + epsilon)^2) / (2 norm(a - a^*, overline(G)_n^(-1))^2) rho_n(H), $)
 
 其中我们引入了
 
-#ceq($ rho_n(H) = (norm(a - a^*, bar(G)_n^(-1))^2 norm(a - a^*, H bar(G)_n H)^2) / norm(a - a^*, H)^4. $)
+#ceq($ rho_n(H) = (norm(a - a^*, overline(G)_n^(-1))^2 norm(a - a^*, H overline(G)_n H)^2) / norm(a - a^*, H)^4. $)
 
 因此，令 $E$ 为事件 $T_(a^*)(n) < n/2$，并使用 (25.3) 与 (25.2)，我们得到
 
-#ceq($ ( (Delta_a + epsilon)^2 / (2 k a - a* k^2_(bar(G)_n^(-1)) ) ) rho_n (H) >= log ( n epsilon / (4 R_n + 4 R_n^0 ) ) $)
+#ceq($ ( (Delta_a + epsilon)^2 / (2 k a - a* k^2_(overline(G)_n^(-1)) ) ) rho_n (H) >= log ( n epsilon / (4 R_n + 4 R_n^0 ) ) $)
 
 经过重新排列，得到
 
-#ceq($ ( (Delta_a + epsilon)^2 rho_n (H) ) / ( 2 log(n) k a - a* k^2_(bar(G)_n^(-1)) ) >= 1 - log((4 R_n + 4 R_n^0) / epsilon) / log(n) $)
+#ceq($ ( (Delta_a + epsilon)^2 rho_n (H) ) / ( 2 log(n) k a - a* k^2_(overline(G)_n^(-1)) ) >= 1 - log((4 R_n + 4 R_n^0) / epsilon) / log(n) $)
 
 一致性的定义意味着 $R_n$ 与 $R_n^0$ 都是次多项式的，这推出前式中的第二项对于大的 $n$ 趋于零，因此令 $epsilon$ 趋于零，
 
-#eqn("(25.4)", $ lim inf_(n -> infinity) ( rho_n (H) dot 2 Delta_a^2 ) / ( log(n) k a - a* k^2_(bar(G)_n^(-1)) ) >= 2 $)
+#eqn("(25.4)", $ lim inf_(n -> infinity) ( rho_n (H) dot 2 Delta_a^2 ) / ( log(n) k a - a* k^2_(overline(G)_n^(-1)) ) >= 2 $)
 
 我们用反证法完成该结果。假设
 
-#eqn("(25.5)", $ lim sup_(n -> infinity) log(n) k a - a* k^2_(bar(G)_n^(-1)) > Delta_a^2 / 2 $)
+#eqn("(25.5)", $ lim sup_(n -> infinity) log(n) k a - a* k^2_(overline(G)_n^(-1)) > Delta_a^2 / 2 $)
 
 则存在一个 $epsilon > 0$ 与无穷集合 $S subset.eq NN$，使得
 
-#ceq($ log(n) k a - a* k^2_(bar(G)_n^(-1)) >= (Delta_a + epsilon)^2 / 2 quad "for" "all" quad n in S. $)
+#ceq($ log(n) k a - a* k^2_(overline(G)_n^(-1)) >= (Delta_a + epsilon)^2 / 2 quad "for" "all" quad n in S. $)
 
-因此，由 (25.4)，$lim inf_(n in S) rho_n (H) > 1$。我们现在令 $H$ 为序列 $(bar(G)_n^(-1) / k bar(G)_n k)_(n in S)$ 的一个聚点，其中 $k bar(G)_n k$ 是矩阵 $bar(G)_n$ 的谱范数。这样的点必然存在，因为该序列中的矩阵由定义满足单位谱范数，且此类矩阵的集合是紧的。我们令 $S' subset.eq S$ 为一个子集，使得 $bar(G)_n^(-1) / k bar(G)_n k$ 在 $n in S'$ 时收敛到 $H$。我们现在检查 $k a - a* k_H > 0$：
+因此，由 (25.4)，$lim inf_(n in S) rho_n (H) > 1$。我们现在令 $H$ 为序列 $(overline(G)_n^(-1) / k overline(G)_n k)_(n in S)$ 的一个聚点，其中 $k overline(G)_n k$ 是矩阵 $overline(G)_n$ 的谱范数。这样的点必然存在，因为该序列中的矩阵由定义满足单位谱范数，且此类矩阵的集合是紧的。我们令 $S' subset.eq S$ 为一个子集，使得 $overline(G)_n^(-1) / k overline(G)_n k$ 在 $n in S'$ 时收敛到 $H$。我们现在检查 $k a - a* k_H > 0$：
 
-#ceq($ k a - a* k^2_H = lim_(n in S') ( k a - a* k^2_(bar(G)_n^(-1)) ) / k bar(G)_n^(-1) k > 0 $)
+#ceq($ k a - a* k^2_H = lim_(n in S') ( k a - a* k^2_(overline(G)_n^(-1)) ) / k overline(G)_n^(-1) k > 0 $)
 
 其中最后一个不等式由 (25.5) 中的假设和定理的第一部分得出。因此，
 
-#ceq($ 1 < lim inf_(n in S') rho_n (H) <= lim inf_(n in S') ( k a - a* k^2_(bar(G)_n^(-1)) k a - a* k^2_H bar(G)_n H ) / ( k a - a* k^4_H ) = 1 $)
+#ceq($ 1 < lim inf_(n in S') rho_n (H) <= lim inf_(n in S') ( k a - a* k^2_(overline(G)_n^(-1)) k a - a* k^2_H overline(G)_n H ) / ( k a - a* k^4_H ) = 1 $)
 
 这是矛盾的，故 (25.5) 不成立。于是，
 
-#ceq($ lim sup_(n -> infinity) log(n) k a - a* k^2_(bar(G)_n^(-1)) <= Delta_a^2 / 2 $)
+#ceq($ lim sup_(n -> infinity) log(n) k a - a* k^2_(overline(G)_n^(-1)) <= Delta_a^2 / 2 $)
 
 证明推论留给读者作为习⁠题。不过，本质上，任何一致的算法都必须选择其动作，使得期望下
 
-#ceq($ k a - a* k^2_(bar(G)_n^(-1)) <= (1 + o(1)) Delta_a^2 / (2 log(n)) $)
+#ceq($ k a - a* k^2_(overline(G)_n^(-1)) <= (1 + o(1)) Delta_a^2 / (2 log(n)) $)
 
-现在，由于 $a^*$ 通常会被线性地选中，对于次优的 $a$，常常可以轻易证明 $lim_(n→∞) (||a-a^*||_(bar(G)_n^(-1)))/(||a||_(bar(G)_n^(-1))) → 1$。这给算法的动作带来了所需的约束，相关推论中的优化问题就是通过在该约束下最小化遗憾得到的。
+现在，由于 $a^*$ 通常会被线性地选中，对于次优的 $a$，常常可以轻易证明 $lim_(n→∞) (||a-a^*||_(overline(G)_n^(-1)))/(||a||_(overline(G)_n^(-1))) → 1$。这给算法的动作带来了所需的约束，相关推论中的优化问题就是通过在该约束下最小化遗憾得到的。
 
 #heading(level: 2)[乐观主义的阴云]
 

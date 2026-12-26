@@ -110,7 +110,7 @@ $ abs(d g/d w(w)) = ((1 - abs(g w)^2)/(1 - abs(w)^2)) 。$
 $ I(g) = { w in bb(C) : d g/d w(w) = 1 } = { w in bb(C) : abs(c w + d) = 1 } 。$
 ]
 
-当且仅当 $g(0)=0$ 时 $c=0$，而这又当且仅当 $g in op("Stab")_(op("PSU")(1,1))(0)$。在此情形下，$g w = (d/bar(d)) w$，其中 $abs(d/bar(d))=1$，即为绕原点的旋转。否则，$c ne 0$，此时 $I(g)$ 是半径为 $1/abs(c)$、中心为 $-d/c in bb(C)$ 的圆。
+当且仅当 $g(0)=0$ 时 $c=0$，而这又当且仅当 $g in op("Stab")_(op("PSU")(1,1))(0)$。在此情形下，$g w = (d/overline(d)) w$，其中 $abs(d/overline(d))=1$，即为绕原点的旋转。否则，$c ne 0$，此时 $I(g)$ 是半径为 $1/abs(c)$、中心为 $-d/c in bb(C)$ 的圆。
 
 *37.2.9.* 总结而言，对于所有 $g in "PSU"(1,1)$，都有
 $ rho(w,0) < rho(g w,0) $ 当且仅当 $w in e x t(I(g))$；

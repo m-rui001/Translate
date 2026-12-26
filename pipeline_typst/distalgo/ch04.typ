@@ -95,12 +95,12 @@ $ y = max { x-1, Delta+1 }, $
 
   如果 $f(v) > max C(v)$，我们说节点是*活跃的*；否则是*被动的*。也就是说，活跃节点的颜色是局部最大值。令
 
-  $ bar(C)(v) = {1,2,dots.h} without C(v) $
+  $ overline(C)(v) = {1,2,dots.h} without C(v) $
 
   为 $v$ 邻域中的*空闲颜色*集合。
 + 节点 $v in V$ 输出
 
-  $ g(v) = cases(f(v) & "若" v "被动", min bar(C)(v) & "若" v "活跃"). $
+  $ g(v) = cases(f(v) & "若" v "被动", min overline(C)(v) & "若" v "活跃"). $
 
 非正式地说，颜色为局部最大值的节点用第一个可用的空闲颜色给自己重新着色。
 
@@ -125,11 +125,11 @@ $ y = max { x-1, Delta+1 }, $
 
   + $f(v) > max C(v)$。此时 $v$ 是活跃的，且
 
-    $ g(v) = min bar(C)(v). $
+    $ g(v) = min overline(C)(v). $
 
     至少存在一个值 $i in {1,2,dots.h,|C(v)|+1}$ 满足 $i in.not C(v)$；因此
 
-    $ min bar(C)(v) <= |C(v)| + 1 <= deg_G(v) + 1 <= Delta + 1 <= y. $
+    $ min overline(C)(v) <= |C(v)| + 1 <= deg_G(v) + 1 <= Delta + 1 <= y. $
 
   接下来证明 $g$ 是 $G$ 的正常顶点着色。设 ${u,v} in E$。如果 $u$ 和 $v$ 都是被动的，则
 

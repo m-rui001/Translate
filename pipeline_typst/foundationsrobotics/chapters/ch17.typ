@@ -15,7 +15,7 @@
 #subsec[17.2.2　项目描述]
 我们首先总结六足系统的需求。如第 12 章所述，六足机器人有六条腿，每条腿包含四个执行器。六足机器人采用第 8 章讨论的三足步态运动。首先，我们驱动腿的基座做侧向运动。接着，三个旋转连杆对紧随第一个执行器之后，构成腿组件的其余部分，如图 17.1 所示。
 
-#fig("figures/472420_1_En_17_Fig1_HTML.svg", "17.1", [所提出六足平台单腿的渲染图。Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]], w: 82%)
+#fig("figures/472420_1_En_17_Fig1_HTML.png", "17.1", [所提出六足平台单腿的渲染图。Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]], w: 82%)
 
 第 12 章所述原始案例研究中使用的执行器是旋转式 Dynamixel MX28r（Dynamixel，2021）执行器。每个 MX28r 都包含一个微控制器，该微控制器运行带编码器的底层 PID 控制回路。这些底层控制器使六足案例研究的原始开发人员能够下达执行器期望角度和速度的指令，并确信其行为会正确执行。
 
@@ -65,7 +65,7 @@
 
 ]
 
-#fig("figures/472420_1_En_17_Fig2_HTML.svg", "17.2", [表 17.1 所示 DH 参数的可视化。我们用红色坐标系标出末端执行器（EE）位置，世界坐标系则显示为蓝色。注意，所示构型中四个关节处于任意角度。], w: 82%)
+#fig("figures/472420_1_En_17_Fig2_HTML.png", "17.2", [表 17.1 所示 DH 参数的可视化。我们用红色坐标系标出末端执行器（EE）位置，世界坐标系则显示为蓝色。注意，所示构型中四个关节处于任意角度。], w: 82%)
 
 #subsec[17.3.3　项目任务]
 #subsubsec[17.3.3.1　任务一：编写 DH 参数代码]
@@ -111,9 +111,9 @@
 
 因此，我们从图 3 和图 4 所示机器人系统的两幅图像开始。这两幅图像用于计算正运动学变换。图 17.3 显示了垂直于 Z 轴的俯视图，可观察 X 轴和 Y 轴以及机械臂 EE 在这些轴中的位置。或者，图 17.4 展示了机器人腿的侧视图，突出显示了最后三个执行器的位置。该图还突出显示了 EE 的 Z 位置。在两幅图像中，EE 位置都是腿末端的红色节点。这些图像还包含变量 mx，用于标示腿的伸展长度。请注意，两幅图的坐标轴均来自图 17.2 的基座/世界坐标系。
 
-#fig("figures/472420_1_En_17_Fig3_HTML.svg", "17.3", [从俯视图观察机器人腿，可突出显示我们末端执行器（EE）的 #emph[x-] 和 #emph[y] 位置], w: 82%)
+#fig("figures/472420_1_En_17_Fig3_HTML.png", "17.3", [从俯视图观察机器人腿，可突出显示我们末端执行器（EE）的 #emph[x-] 和 #emph[y] 位置], w: 82%)
 
-#fig("figures/472420_1_En_17_Fig4_HTML.svg", "17.4", [通过从侧视图观察我们的机械臂，我们显示最后三个执行器的位置，以及 mx 的长度和 #emph[z] 位移], w: 82%)
+#fig("figures/472420_1_En_17_Fig4_HTML.png", "17.4", [通过从侧视图观察我们的机械臂，我们显示最后三个执行器的位置，以及 mx 的长度和 #emph[z] 位移], w: 82%)
 
 我们首先从图 17.4 估计 mx 和 z 的值。理解这些值的一种方法是：mx = a #emph[1] + w #emph[2] + w #emph[3] + w #emph[4]，z = h #emph[2] + h#emph[3] + h#emph[4]。下面的方程可以用标准三角函数明确表示这些变量。
 
@@ -175,7 +175,7 @@
 
 现在来看代码中的位移操作。注意这里我们使用 C++ 而非 Python。代码段 6 演示了图 17.5 所示的操作，其中我们将单个有符号 16 位数拆分为两个无符号 8 位数，并且还执行了将这两个无符号 8 位整数重新合并的步骤。
 
-#fig("figures/472420_1_En_17_Fig5_HTML.svg", "17.5", [将有符号 16 位整数拆分为两个无符号 8 位整数], w: 82%)
+#fig("figures/472420_1_En_17_Fig5_HTML.png", "17.5", [将有符号 16 位整数拆分为两个无符号 8 位整数], w: 82%)
 
 #subsec[代码段 6. 一个简单的 C++ 示例，展示编码场景下的位移操作]
 #codeblock("cpp", "#include <iostream>\n#include <string>\nusing namespace std;\n\n//Our functions for bit shifting and altering data\n#define UPPER_BYTE(b) (b >> 8)\n#define LOWER_BYTE(b) (b & 0xff)\n#define INT_JOIN_BYTE(u, l) (u << 8) | l\nint main()\n{\n     int16_t exampleNumber = 1058;\n\n     //Manipulates our 16-bit integer in a variety of methods\n     uint8_t upper = UPPER_BYTE(exampleNumber);//will be 4\n     uint8_t lower = LOWER_BYTE(exampleNumber);//will be 34\n     int16_t rejoined = INT_JOIN_BYTE(upper, lower);//will be 1058\n\n     //print the newly calculated variables\n     cout << \"input = \" << exampleNumber << endl;\n     cout << \"lower = \" << int(lower) << endl;\n     cout << \"upper = \" << int(upper) << endl;\n     cout << \"rejoined = \" << rejoined << endl;\n     return 0;\n}")

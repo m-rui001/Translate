@@ -1,1 +1,1 @@
-$ v_(i t) = [lambda - (1 - p) gamma bar(A)_(t-1)]. $
+$ v_(i t) = [lambda - (1 - p) gamma overline(A)_(t-1)]. $

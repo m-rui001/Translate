@@ -100,7 +100,7 @@ MeshCat 的图形界面取消勾选真实模型的可视化（右图），这样
 D415 的匹配范围约为 0.3m 到 1.5m。这意味着在接近物体的最后
 30cm------同样是你可能希望相机处于最佳状态的阶段------物体实际上消失了！
 
-#figure(image("figures/dishloading_cameras.svg", width: 360pt),
+#figure(image("figures/dishloading_cameras.png", width: 360pt),
   caption: [
     当条件允许时，我们会尽量在机器人环境中放置尽可能多的相机。在
     #link("https://www.tri.global/news/tri-taking-on-the-hard-problems-in-manipulation-re-2019-6-27")[TRI]
@@ -820,7 +820,7 @@ $ zws^O p^(m_1) = vec(1, 0) #h(2em) zws^O p^(m_2) = vec(- 1, 0) #h(2em) zws^W p^
 只是根据最近邻确定对应。给定朴素 ICP 代价（两两距离平方和），我们可以用
 $p_x \, p_y \, a \, b$ 参数化二维位姿 $X^O$，并把所得优化写成：
 
-$ min_(p_x \, p_y \, a \, b) quad & sum_i #scale(x: 240%, y: 240%)[parallel] vec(p_x, p_y) + mat(delim: "(", a, - b; b, a) zws^O p^(m_(c_i)) - zws^W p^(s_i) #scale(x: 240%, y: 240%)[parallel]^2\
+$ min_(p_x \, p_y \, a \, b) quad & sum_i #scale(x: 240%, y: 240%)[$parallel$] vec(p_x, p_y) + mat(delim: "(", a, - b; b, a) zws^O p^(m_(c_i)) - zws^W p^(s_i) #scale(x: 240%, y: 240%)[$parallel$]^2\
 upright("s.t.") quad & a^2 + b^2 = 1 . $
 
 + 当位姿的初始猜测产生基于最近邻的正确对应时，证明 ICP 代价在

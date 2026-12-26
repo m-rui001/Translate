@@ -46,7 +46,7 @@ $overline(R)_n = sum_(i=1)^(k) T_i(n)\ Delta_i,$
 
 Bretagnolle–Huber 不等式（定理 14.2）与散度分解（引理 15.1）给出
 
-#ceq($ P(bar(R)_n >= Δ_n/2) &>= P{ T_i(n) >= n/2 } + P_0{ T_i(n) < n/2 } \
+#ceq($ P(overline(R)_n >= Δ_n/2) &>= P{ T_i(n) >= n/2 } + P_0{ T_i(n) < n/2 } \
   &>= 1/2 exp(-D(P, P_0)) >= exp(-2B Δ_n^(n/(k-1))) >= 2δ $)
 
 最后一行成立是通过选择
@@ -61,7 +61,7 @@ Bretagnolle–Huber 不等式（定理 14.2）与散度分解（引理 15.1）�
 
 就存在某个赌博机问题 ν ∈ E#super[k]，使得
 
-#eqn("(17.7)", $ P( bar(R)_n (π, ν) >= min(n, (n(k-1)/2) log(1/(4δ))) ) \
+#eqn("(17.7)", $ P( overline(R)_n (π, ν) >= min(n, (n(k-1)/2) log(1/(4δ))) ) \
   &>= δ $)
 
 #proof[
@@ -71,7 +71,7 @@ Bretagnolle–Huber 不等式（定理 14.2）与散度分解（引理 15.1）�
 ]]
 
 #cor("17.3", title: [])[设 k ≥ 2，p ∈ (0, 1) 且 B > 0。则不存在这样的策略 π，使得对所有 n ≥ 1、δ ∈ (0, 1) 和 ν ∈ E#super[k]，都有
-#ceq($ P( bar(R)_n (π, ν) >= B (k-1) n log^p(1/δ) ) < δ. $)
+#ceq($ P( overline(R)_n (π, ν) >= B (k-1) n log^p(1/δ) ) < δ. $)
 
 #proof[
 我们仍用反证法。设这样的策略存在。通过充分取小 δ 且充分取大 n，可以确保

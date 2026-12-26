@@ -118,7 +118,7 @@
   arrow((735, 392), (706, 371), stroke: black + 1.3pt, fill: black, head: 11, wing: 4.5)
   arrow((757, 392), (782, 371), stroke: black + 1.3pt, fill: black, head: 11, wing: 4.5)
   // 轴标签
-  txt(690, 366, [$y[bar(1)011]$], size: 11pt)
+  txt(690, 366, [$y[overline(1)011]$], size: 11pt)
   txt(808, 358, [$z[10bar(1)2]$], size: 11pt)
-  txt(742, 452, [$x[bar(1)2bar(1)0]$], size: 11pt)
+  txt(742, 452, [$x[overline(1)2bar(1)0]$], size: 11pt)
 })

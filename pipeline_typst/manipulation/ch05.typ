@@ -56,7 +56,7 @@ YCB 数据集 [48]
 
 #link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/clutter/falling_things.ipynb")[Colab 笔记本]
 
-#figure(image("figures/ycb_clutter.svg", width: 70.0%),
+#figure(image("figures/ycb_clutter.png", width: 70.0%),
   caption: [
     三维 YCB 杂物料箱。
   ]
@@ -133,7 +133,7 @@ collision 两种几何角色都发布到 Meshcat（参见 Drake
 
 #link("https://colab.research.google.com/github/RussTedrake/manipulation/blob/master/book/robot/inspector.ipynb")[Colab 笔记本]
 
-#figure(image("figures/ur3e_collision_geo.svg", width: 50.0%),
+#figure(image("figures/ur3e_collision_geo.png", width: 50.0%),
   caption: [
     可视化 UR3e 的视觉几何与碰撞几何。
   ]
@@ -200,7 +200,7 @@ $x$ 和 $y$
 接触力和接触坐标系在哪里？如果我们只使用盒对盒几何，那么在“面对面”接触期间，接触力位置的选择不是唯一的；在三维中更是如此（三维中三个力就足够了）。让我们暂时假设接触引擎确定了两个接触点------盒子的两个角各一个。（为了在使用点接触模型时帮助接触引擎做出鲁棒的选取，我们有时实际上#link("data/foam_brick_contact_geometry.html")[会用小球的碰撞几何标注盒子的八个角]；使用流体弹性接触时则不需要这样做。）我在下面的草图中把坐标系标为
 $C_1$ 和 $C_2$。
 
-#figure(image("figures/brick_on_half_plane.svg"),
+#figure(image("figures/brick_on_half_plane.jpg"),
   caption: [
     半平面上的泡沫积木受力示意。
   ]
@@ -278,7 +278,7 @@ x-y
 
 如果拿上一个例子，但把桌子相对重力倾斜一个角度，那么水平力就开始变得重要了。在过方程之前，先检查一下你的直觉：在这种构型中，两个角上的力的大小会保持不变吗？还是低处的角会受到更大的接触力？
 
-#figure(image("figures/brick_incline.svg"),
+#figure(image("figures/brick_incline.jpg"),
   caption: [
     倾斜半平面上的积木受力示意。
   ]

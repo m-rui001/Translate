@@ -13,7 +13,7 @@
 
 #heading(level: 3)[镜像下降]
 
-镜像下降的基本版本在 $n$ 和 $A$ 之外还带有两个额外参数：学习率 $eta > 0$，以及一个凸函数 $F : RR^d -> bar(RR)$，其定义域为 $D = dom(F)$。通常 $F$ 将是勒让德的（Legendre）。该函数 $F$ 被称为势函数（potential function）或正则化器（regulariser）。在第一个回合中，镜像下降预测
+镜像下降的基本版本在 $n$ 和 $A$ 之外还带有两个额外参数：学习率 $eta > 0$，以及一个凸函数 $F : RR^d -> overline(RR)$，其定义域为 $D = dom(F)$。通常 $F$ 将是勒让德的（Legendre）。该函数 $F$ 被称为势函数（potential function）或正则化器（regulariser）。在第一个回合中，镜像下降预测
 
 #eqn("(28.1)", $ a_1 = op("argmin")_(a in A) F(a) $)
 
@@ -232,14 +232,14 @@
 
 #algo("16", [在线随机镜像下降 / 正则化跟随领先者], [
 #algoline("1:")[输入 Legendre 势函数 $F$、动作集 $A$ 与学习率 $eta > 0$]
-#algoline("2:")[选取 $bar(A)_1 = argmin_(a in A inter dom(F)) F(a)$]
+#algoline("2:")[选取 $overline(A)_1 = argmin_(a in A inter dom(F)) F(a)$]
 #algoline("3:")[for $t = 1, ..., n$ do]
-#algoline("4:")[选择 $A$ 上的测度 $P_t$，其均值为 $bar(A)_t$]
+#algoline("4:")[选择 $A$ 上的测度 $P_t$，其均值为 $overline(A)_t$]
 #algoline("5:")[从 $P_t$ 中采样动作 $A_t$，并观察 $⟨h_(A_t), y_t⟩$]
 #algoline("6:")[计算损失向量 $y_t$ 的估计量 $hat(Y)_t$]
 #algoline("7:")[更新：
-$ bar(A)_(t+1) = argmin_(a in A inter dom(F)) eta ⟨a, hat(Y)_t⟩ + D_F(a, bar(A)_t) $（镜像下降）
-$ bar(A)_(t+1) = argmin_(a in A inter dom(F)) eta sum_(s=1)^t ⟨a, hat(Y)_s⟩ + F(a) $（正则化跟随领先者）]
+$ overline(A)_(t+1) = argmin_(a in A inter dom(F)) eta ⟨a, hat(Y)_t⟩ + D_F(a, overline(A)_t) $（镜像下降）
+$ overline(A)_(t+1) = argmin_(a in A inter dom(F)) eta sum_(s=1)^t ⟨a, hat(Y)_s⟩ + F(a) $（正则化跟随领先者）]
 #algoline("8:")[end for]
 ])
 
@@ -251,9 +251,9 @@ $ R_n = O(sqrt(d n log(n))) . $
 
 出人意料的是，采用精心选取的势函数的正则化跟随领先者算法比该界改善了一个因子 $sqrt(d)$。
 
-在本节剩余部分，记 $||  dot  || = ||  dot  ||_2$ 为标准欧氏范数，并令 $A = B_2^d$ 为标准单位球。为实例化正则化跟随领先者算法，我们需要一个势函数、一个采样规则、一个无偏估计量以及一个学习率。注意，唯一的随机性来源是算法中的随机化。因此，令 $E_t [ dot ] = E[ dot  | A_1, ..., A_(t-1)]$。我们先从采样规则和估计量说起。回忆一下，在第 $t$ 轮中，我们需要选择一个均值为 $bar(A)_t$、且足够有变化、以使估计量的方差不至于太大的 $A$ 上的分布。给定过去的信息，令 $E_t$ 与 $U_t$ 相互独立，其中 $E_t in \{0, 1\}$ 满足 $E_t [E_t] = 1 - ||bar(A)_t||$，且 $U_t$ 在 $\{±e_1, ..., ±e_d\}$ 上均匀分布。算法作出选择
+在本节剩余部分，记 $||  dot  || = ||  dot  ||_2$ 为标准欧氏范数，并令 $A = B_2^d$ 为标准单位球。为实例化正则化跟随领先者算法，我们需要一个势函数、一个采样规则、一个无偏估计量以及一个学习率。注意，唯一的随机性来源是算法中的随机化。因此，令 $E_t [ dot ] = E[ dot  | A_1, ..., A_(t-1)]$。我们先从采样规则和估计量说起。回忆一下，在第 $t$ 轮中，我们需要选择一个均值为 $overline(A)_t$、且足够有变化、以使估计量的方差不至于太大的 $A$ 上的分布。给定过去的信息，令 $E_t$ 与 $U_t$ 相互独立，其中 $E_t in \{0, 1\}$ 满足 $E_t [E_t] = 1 - ||overline(A)_t||$，且 $U_t$ 在 $\{±e_1, ..., ±e_d\}$ 上均匀分布。算法作出选择
 
-$ A_t = E_t U_t + (1 - E_t) bar(A)_t / ||bar(A)_t|| . $
+$ A_t = E_t U_t + (1 - E_t) overline(A)_t / ||overline(A)_t|| . $
 
 也就是说，$E_t = 1$ 表示算法进行探索，发生这种情况的概率为 $1 - ||overline(A)_t||$。显然，$E[A_t] = overline(A)_t$。（采样分布 $P_t$ 不过是给定过去之后 $A_t$ 的分布，其始终是隐式的。）对于估计量，我们使用上一章重要性加权估计量的一种变体：
 
@@ -291,13 +291,13 @@ $a^* = op("argmin")_(a in A) sum_(t=1)^n ⟨a, y_t⟩$
 此不等式由 $A$ 的定义以及 Cauchy–Schwarz 不等式得出。由定理 26.13 与定理 28.10，只要 $F$ 的 Hessian 在其定义域内部是可逆的，
 #eqn("(28.14)", $ R_n(r a^*) <= "diam"_F(tilde(A)) / η + η/2 E sum_(t=1)^n ||hat(Y)_t||_((∇^2 F(Z_t))^(-1))^2 $)
 
-算法在下述意义下是稳定的：无论损失如何选择，$bar(A)_(t+1)$ 都不能离 $bar(A)_t$ 太远。这也意味着 $Z_t$ 接近 $bar(A)_t$。由定义，$η k hat(Y)_t k <= η d/(1 - r) = 1/2$。将这与式 (28.13) 结合可得
-#ceq($ 1 - k Z_t k / (1 - k bar(A)_t k) <= sup_(α in [0,1]) (1 - k α bar(A)_t + (1 - α) bar(A)_(t+1) k) / (1 - k bar(A)_t k) = max \{1, (1 - k bar(A)_(t+1) k) / (1 - k bar(A)_t k)\} $)
+算法在下述意义下是稳定的：无论损失如何选择，$overline(A)_(t+1)$ 都不能离 $overline(A)_t$ 太远。这也意味着 $Z_t$ 接近 $overline(A)_t$。由定义，$η k hat(Y)_t k <= η d/(1 - r) = 1/2$。将这与式 (28.13) 结合可得
+#ceq($ 1 - k Z_t k / (1 - k overline(A)_t k) <= sup_(α in [0,1]) (1 - k α overline(A)_t + (1 - α) overline(A)_(t+1) k) / (1 - k overline(A)_t k) = max \{1, (1 - k overline(A)_(t+1) k) / (1 - k overline(A)_t k)\} $)
 #ceq($ <= max \{1, (1 + η k hat(L)_(t-1) k)/(1 + η k hat(L)_t k)\} <= max \{1, (1 + η k hat(L)_(t-1) k)/(1/2 + η k hat(L)_(t-1) k)\} <= 2. $)
-其中第二个不等式是通过注意到，如果最大者不等于 1，则 $k bar(A)_(t+1) k < k bar(A)_t k$ 来证明的。下一步是求出 $F$ 的 Hessian，它为
+其中第二个不等式是通过注意到，如果最大者不等于 1，则 $k overline(A)_(t+1) k < k overline(A)_t k$ 来证明的。下一步是求出 $F$ 的 Hessian，它为
 #ceq($ ∇^2 F(a) = I/(1 - k a k) + a a^T/(k a k (1 - k a k)^2) + I/(1 - k a k) $)
 这验证了 Hessian 在 $F$ 的内部可逆，从而合理解释了式 (28.14)。现在我们还有 $(∇^2 F(a))^(-1) <= (1 - k a k) I$，因此
-#ceq($ E ||hat(Y)_t||_((∇^2 F(Z_t))^(-1))^2 <= E (1 - k Z_t k) ||hat(Y)_t||_2^2 = d^2 E ((1 - k Z_t k) ⟨U_t, y_t⟩^2/(1 - k bar(A)_t k)^2) <= 2d $)
+#ceq($ E ||hat(Y)_t||_((∇^2 F(Z_t))^(-1))^2 <= E (1 - k Z_t k) ||hat(Y)_t||_2^2 = d^2 E ((1 - k Z_t k) ⟨U_t, y_t⟩^2/(1 - k overline(A)_t k)^2) <= 2d $)
 直径满足 $"diam"_F(tilde(A)) <= log(1/(1 - r))$，从而
 #ceq($ R_n <= (1 - r) n + 1/η log(1/(1 - r)) + η n d $)
 #ceq($ = 1/η log(1/(2η d)) + 3η n d <= 2 sqrt(3 n d log(n)) $)

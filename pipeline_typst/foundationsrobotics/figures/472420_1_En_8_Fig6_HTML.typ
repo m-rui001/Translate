@@ -2,7 +2,7 @@
 // 原图 1358×844
 #import "_kit.typ": *
 #fig(1358, 844, wcm: 14, h => {
-  let (P, rect, circle, txt, ln, pl, arr, arc, lines) = (h.P, h.rect, h.circle, h.txt, h.ln, h.pl, h.arr, h.arc, h.lines)
+  let (P, rect, circle, txt, ln, pl, arr, arc, lines, curve) = (h.P, h.rect, h.circle, h.txt, h.ln, h.pl, h.arr, h.arc, h.lines, h.curve)
   // 尺寸标注
   ln((228, 10), (230, 130), stroke: st(ink, 1.4pt))
   ln((446, 10), (448, 130), stroke: st(ink, 1.4pt))
@@ -32,10 +32,9 @@
   ln((188, 212), icr, stroke: st(ink, 1.2pt, dash: "dashed"))
   ln((456, 198), icr, stroke: st(ink, 1.2pt, dash: "dashed"))
   ln((305, 650), icr, stroke: st(ink, 1.2pt, dash: "dashed"))
-  arc(1340, 650, 118, -148, -84, stroke: st(blue, 2pt))
-  // 顶部 phi 弧与底部 phi 弧
-  arc(305, 200, 90, -90, -60, stroke: st(ink, 1.3pt))
-  txt(372, 120, [$phi$], size: 12pt)
+  // 蓝色弧形箭头表示转向方向，箭头指向瞬时转动中心
+  curve(((1292, 412), (1340, 470), (1358, 560), (1340, 646)), stroke: st(blue, 2pt), mark: (end: "stealth", scale: 0.7, fill: blue))
+  // 瞬时转动中心处的夹角 φ
   arc(1100, 650, 100, -180, -133, stroke: st(ink, 1.3pt))
   txt(1052, 572, [$phi$], size: 12pt)
   // 文字与 Rr

@@ -184,7 +184,8 @@ C-REMI [4] 就是这样一种“最先进”的动量成像装置。图 3 给出
   rect((4.1, 5.15), (10.3, 5.55), stroke: 0.6pt + rgb("#8b5a2b"), fill: rgb("#f3e6d8"), radius: 0.15)
   rect((4.1, 0.65), (10.3, 1.05), stroke: 0.6pt + rgb("#8b5a2b"), fill: rgb("#f3e6d8"), radius: 0.15)
   content((7.2, 5.78), text(size: 7.5pt, fill: rgb("#7a4a1d"))[磁场线圈])
-  content((7.2, 0.38), text(size: 7.5pt, fill: rgb("#7a4a1d"))[磁场线圈])
+  // 下方标签右移，避开穿过线圈的超声气体射流箭头
+  content((7.45, 0.36), anchor: "west", text(size: 7.5pt, fill: rgb("#7a4a1d"))[磁场线圈])
   // 电场透镜
   for k in (0, 1, 2, 3, 4) {
     line((4.6 + k * 1.15, 1.55), (4.6 + k * 1.15, 4.65), stroke: (paint: luma(175), thickness: 0.7pt))
@@ -311,8 +312,26 @@ C-REMI [4] 就是这样一种“最先进”的动量成像装置。图 3 给出
   line((ox, 0.75), (ox, 4.45), stroke: (paint: luma(170), thickness: 0.4pt))
   content((12.35, oy - 0.28), text(size: 6.5pt)[$x$])
   content((ox + 0.2, 4.38), text(size: 6.5pt)[$y$])
+  // 光滑正弦波（光子）：按法向偏移采样，避免折线锯齿
+  let wcol = rgb("#1f5fa8")
+  let wave(a, b, amp: 0.13, cycles: 4, lw: 0.75pt) = {
+    let (x0, y0) = a
+    let (x1, y1) = b
+    let dx = x1 - x0
+    let dy = y1 - y0
+    let len = calc.sqrt(dx * dx + dy * dy)
+    let nx = -dy / len
+    let ny = dx / len
+    let pts = ()
+    for i in range(121) {
+      let t = i / 120
+      let off = amp * calc.sin(2 * calc.pi * cycles * t)
+      pts.push((x0 + dx * t + nx * off, y0 + dy * t + ny * off))
+    }
+    line(..pts, stroke: (paint: wcol, thickness: lw))
+  }
   // 入射光子波
-  line((0.9, oy), (1.4, oy + 0.15), (1.9, oy - 0.15), (2.4, oy + 0.15), (2.9, oy - 0.15), (3.4, oy + 0.15), (3.9, oy - 0.15), (4.4, oy), stroke: (paint: rgb("#1f5fa8"), thickness: 0.7pt))
+  wave((0.9, oy), (4.45, oy), amp: 0.13, cycles: 4.25)
   // 入射光子动量 P_gamma
   line((ox, oy), (ox + 2.7, oy), mark: (end: "stealth"), stroke: 1.0pt + luma(35))
   content((ox + 1.35, oy + 0.33), box(fill: white, inset: 1pt)[$bold(P)_gamma$])
@@ -325,16 +344,17 @@ C-REMI [4] 就是这样一种“最先进”的动量成像装置。图 3 给出
   // 散射光子 P_gamma'（右上较陡）
   line((ox, oy), (ox + 1.35, oy + 1.95), mark: (end: "stealth"), stroke: 1.0pt + luma(35))
   content((ox + 1.20, oy + 2.08), box(fill: white, inset: 1pt)[$bold(P)_(gamma')$])
-  // 散射光子波
-  line((6.9, 4.35), (7.15, 4.5), (7.4, 4.2), (7.65, 4.5), (7.9, 4.2), (8.15, 4.5), (8.4, 4.2), (8.65, 4.38), stroke: (paint: rgb("#1f5fa8"), thickness: 0.7pt))
+  // 散射光子波（带出射箭头）
+  wave((6.9, 4.35), (8.55, 4.35), amp: 0.13, cycles: 3.5)
+  line((8.55, 4.35), (8.95, 4.35), mark: (end: "stealth"), stroke: 0.75pt + wcol)
   // 初态与末态总动量（点线）
   line((ox, oy), (ox + 2.7, oy - 1.65), mark: (end: "stealth"), stroke: (paint: luma(60), thickness: 0.8pt, dash: "dotted"))
   content((ox + 1.25, oy - 1.02), box(fill: white, inset: 1pt)[$bold(P)_("Sum initial")$])
   line((ox + 1.35, oy + 1.95), (ox + 2.7, oy - 1.65), mark: (end: "stealth"), stroke: (paint: luma(60), thickness: 0.8pt, dash: "dotted"))
   content((ox + 3.05, oy - 1.38), box(fill: white, inset: 1pt)[$bold(P)_("Sum final")$], anchor: "west")
   // 入射光子标签
-  content((1.55, oy + 0.35), text(size: 7pt, fill: rgb("#1f5fa8"))[入射光子 $bold(P)_gamma$])
-  content((8.2, 4.78), text(size: 7pt, fill: rgb("#1f5fa8"))[散射光子 $bold(P)_(gamma')$])
+  content((2.55, oy + 0.38), text(size: 7pt, fill: wcol)[入射光子 $bold(P)_gamma$])
+  content((7.75, 4.78), text(size: 7pt, fill: wcol)[散射光子 $bold(P)_(gamma')$])
 }))
 
 == 附录 C

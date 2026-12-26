@@ -114,7 +114,7 @@ $Q_w(x,a) = bb(E)_(Z ~ eta_w(x,a))[Z] = sum_(i=1)^m p_i(x,a,w) theta_i,$
 
 *学习。*样本目标由更新步骤和投影步骤组合得到。根据第 9.5 节，给定一次转移 $(x,a,r,x^prime)$，样本目标为
 
-$bar(eta)(x,a) = sum_(j=1)^m bar(p)_j delta_(theta_j) = Pi_c (b_(r,gamma))_("#") eta_(tilde(w))(x^prime, a_(tilde(w))(x^prime)),$
+$overline(eta)(x,a) = sum_(j=1)^m overline(p)_j delta_(theta_j) = Pi_c (b_(r,gamma))_("#") eta_(tilde(w))(x^prime, a_(tilde(w))(x^prime)),$
 
 其中
 
@@ -122,15 +122,15 @@ $a_(tilde(w))(x^prime) = arg max_(a^prime in cal(A)) Q_(tilde(w))(x^prime,a^prim
 
 是由诱导状态-动作价值函数 $Q_(tilde(w))$ 得到的贪心动作。与线性情形一样，该样本目标用于构造并最小化交叉熵损失（式 (9.18)）：
 
-$L(w) = - sum_(j=1)^m bar(p)_j log p_j(x,a,w).$
+$L(w) = - sum_(j=1)^m overline(p)_j log p_j(x,a,w).$
 
 沿该损失负梯度方向更新参数 $w$，可得（一阶）半梯度更新规则：
 
-$w arrow.r w + alpha sum_(i=1)^m (bar(p)_i - p_i(x,a,w)) nabla_w phi_i(x,a,w).$
+$w arrow.r w + alpha sum_(i=1)^m (overline(p)_i - p_i(x,a,w)) nabla_w phi_i(x,a,w).$
 
 将上述规则与线性 CTD 的半梯度更新规则（式 (9.19)）进行对照会很有帮助：
 
-$w_i arrow.r w_i + alpha (bar(p)_i - p_i(x,a,w)) phi(x,a).$
+$w_i arrow.r w_i + alpha (overline(p)_i - p_i(x,a,w)) phi(x,a).$
 
 在线性 CTD 中，更新规则形式简单：先计算逐粒子的分类 TD 误差 $p_tilde_i - p_i(x,a,w)$，再使权重向量 $w_i$ 沿 $phi(x,a)$ 的方向移动，移动幅度与该误差成比例。这之所以可行，是因为 softmax 参数 $phi_i(x,a,w) = phi(x,a)^T w_i$ 关于 $phi$ 呈线性，因此
 
@@ -199,13 +199,13 @@ $L_(tau,tau')(w) = rho_H^tau (r + gamma theta_(tilde(w)) (x', a_(tilde(w)) (x'),
 
 $L(w) = 1/(m_1 m_2) sum_(i=1)^(m_1) sum_(j=1)^(m_2) L_(tau_i,tau'_j)(w).$
 
-风险敏感控制。采用隐式参数化的一个引人注目的附带优势是，只需改变式 (10.3) 中的采样分布，就能计算许多风险敏感目标。例如，给定预测的分位数函数 $theta_w (x,a,dot)$，并令其对应的随机变量为 $G_w (x,a)$，回顾一下，对于给定水平 $bar(tau) in (0,1)$，$G_w (x,a)$ 的 CVaR 在积分形式下定义如下（见式 7.20）：
+风险敏感控制。采用隐式参数化的一个引人注目的附带优势是，只需改变式 (10.3) 中的采样分布，就能计算许多风险敏感目标。例如，给定预测的分位数函数 $theta_w (x,a,dot)$，并令其对应的随机变量为 $G_w (x,a)$，回顾一下，对于给定水平 $overline(tau) in (0,1)$，$G_w (x,a)$ 的 CVaR 在积分形式下定义如下（见式 7.20）：
 
-$op("CVaR")_(bar(tau)) G_w (x,a) = 1/bar(tau) integral_0^(bar(tau)) theta_w (x,a,tau) dif tau.$
+$op("CVaR")_(overline(tau)) G_w (x,a) = 1/overline(tau) integral_0^(overline(tau)) theta_w (x,a,tau) dif tau.$
 
-与估计 $G_w (x,a)$ 期望值的过程（式 10.3）类似，可以通过采样 $m$ 个水平 $tau_1, dots, tau_m$ 来近似该积分，不过此时采样区间为 $(0,bar(tau))$：
+与估计 $G_w (x,a)$ 期望值的过程（式 10.3）类似，可以通过采样 $m$ 个水平 $tau_1, dots, tau_m$ 来近似该积分，不过此时采样区间为 $(0,overline(tau))$：
 
-$op("CVaR")_(bar(tau)) G_w (x,a) approx 1/m sum_(i=1)^m theta_w (x,a,tau_i), quad tau_i tilde U([0,bar(tau)]).$
+$op("CVaR")_(overline(tau)) G_w (x,a) approx 1/m sum_(i=1)^m theta_w (x,a,tau_i), quad tau_i tilde U([0,overline(tau)]).$
 
 将分布参数作为网络输入，为多种不同算法打开了大门，而 IQN 只是其中一种具体实现。尤其是在动作取实数值的问题中（例如控制机械臂时），通常也会将动作 $a$ 作为网络的输入。
 

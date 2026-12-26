@@ -359,9 +359,9 @@ EFT 的另一个有信息检验是取非相对论极限。为此利用函数 $F(
 
 假设要使亚里士多德 EFT 在伽利略推动下不变。空间导数无需处理，它们本身已伽利略不变。时间导数可通过与流 (14.41) 缩并来修正。用体坐标 $X^i$ 与介质速度 $dot(bold(x))$ 表示，这相当于把破缺内部对称性的 NG 场 $pi^a$ 的时间导数替换为 $J^mu partial_mu pi^a = det cal(M) (partial_0 pi^a + dot(bold(x)) dot nabla pi^a) equiv det cal(M) (nabla_0 pi^a)$。有效拉格朗日量 (8.33) 两部分导数项的最小修改随后读作
 
-#eqn("14.55", $ L_"eff"^((2,0)) &= -1/2 kappa_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) nabla pi_a dot nabla pi_b \ &quad - 1/2 lambda_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) epsilon^(r s) partial_r pi_a partial_s pi_b , \ L_"eff"^((0,2)) &= 1/2 bar(kappa)_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) nabla_0 pi_a nabla_0 pi_b . $)
+#eqn("14.55", $ L_"eff"^((2,0)) &= -1/2 kappa_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) nabla pi_a dot nabla pi_b \ &quad - 1/2 lambda_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) epsilon^(r s) partial_r pi_a partial_s pi_b , \ L_"eff"^((0,2)) &= 1/2 overline(kappa)_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) nabla_0 pi_a nabla_0 pi_b . $)
 
-来自替换 $partial_0 pi^a -> J^mu partial_mu pi^a$ 的两个 $det cal(M)$ 因子不失一般性吸收到 $bar(kappa)_(a b)(|bold(Xi)|)$ 中。为保持作用于 $pi^a$ 的内部对称性，耦合函数 $kappa_(a b)(|bold(Xi)|)$、$bar(kappa)_(a b)(|bold(Xi)|)$ 与 $lambda_(a b)(|bold(Xi)|)$ 必须对所有 $X^i(bold(x))$ 取值满足约束 (8.34) 与 （8.35）。耦合函数对 $|bold(Xi)|$ 的确切依赖可通过测量有效耦合 $kappa_(a b)$、$bar(kappa)_(a b)$、$lambda_(a b)$ 作为底层介质密度的函数来固定。
+来自替换 $partial_0 pi^a -> J^mu partial_mu pi^a$ 的两个 $det cal(M)$ 因子不失一般性吸收到 $overline(kappa)_(a b)(|bold(Xi)|)$ 中。为保持作用于 $pi^a$ 的内部对称性，耦合函数 $kappa_(a b)(|bold(Xi)|)$、$overline(kappa)_(a b)(|bold(Xi)|)$ 与 $lambda_(a b)(|bold(Xi)|)$ 必须对所有 $X^i(bold(x))$ 取值满足约束 (8.34) 与 （8.35）。耦合函数对 $|bold(Xi)|$ 的确切依赖可通过测量有效耦合 $kappa_(a b)$、$overline(kappa)_(a b)$、$lambda_(a b)$ 作为底层介质密度的函数来固定。
 
 EFT (8.33) “伽利略化”中唯一非平凡的一点在于拉格朗日量具有单个时间导数的部分 $L_"eff"^((0,1))$。若它也严格在内部对称性下不变，可提升为
 
@@ -379,9 +379,9 @@ EFT (8.33) “伽利略化”中唯一非平凡的一点在于拉格朗日量具
 
 最后看若把伽利略不变性要求换为相对论庞加莱不变性，上述论证需如何修改。此时两部分导数拉格朗日量只能具有正确缩并的洛伦兹指标。把反对称 $lambda_(a b)$ 项嵌入洛伦兹不变算符可以通过替换 $epsilon^(r s) partial_r pi^a partial_s pi^b -> epsilon^(lambda mu nu) J_lambda partial_mu pi^a partial_nu pi^b$。类似地，空间梯度算符 $nabla pi^a dot nabla pi^b$ 应嵌入到 $-g^(mu nu) partial_mu pi^a partial_nu pi^b$。为在底层介质局域静止系中保持两部分导数拉格朗日量形式，方便地把它写为
 
-#eqn("14.58", $ L_"eff"^((2,0)) &= 1/2 kappa_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) partial_mu pi_a partial^mu pi_b \ &quad - 1/2 lambda_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) epsilon^(lambda mu nu) J_lambda partial_mu pi_a partial_nu pi_b , \ L_"eff"^((0,2)) &= 1/2 [bar(kappa)_(c d)(|bold(Xi)|) - kappa_(c d)(|bold(Xi)|)] omega_c^a(pi) omega_d^b(pi) (J^mu partial_mu pi_a)(J^nu partial_nu pi_b) . $)
+#eqn("14.58", $ L_"eff"^((2,0)) &= 1/2 kappa_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) partial_mu pi_a partial^mu pi_b \ &quad - 1/2 lambda_(c d)(|bold(Xi)|) omega_c^a(pi) omega_d^b(pi) epsilon^(lambda mu nu) J_lambda partial_mu pi_a partial_nu pi_b , \ L_"eff"^((0,2)) &= 1/2 [overline(kappa)_(c d)(|bold(Xi)|) - kappa_(c d)(|bold(Xi)|)] omega_c^a(pi) omega_d^b(pi) (J^mu partial_mu pi_a)(J^nu partial_nu pi_b) . $)
 
-这自然纳入 A 型 NG 玻色子以与光速无关的速度传播同时保持完整庞加莱不变性的可能性。耦合函数 $kappa_(a b)(|bold(Xi)|)$、$bar(kappa)_(a b)(|bold(Xi)|)$ 与 $lambda_(a b)(|bold(Xi)|)$ 仍对所有 $X^i(bold(x))$ 取值受约束 （8.34）、（8.35）。单导数拉格朗日量 $L_"eff"^((0,1))$ 若严格不变，可通过稍作修改 (14.56) 耦合到介质，
+这自然纳入 A 型 NG 玻色子以与光速无关的速度传播同时保持完整庞加莱不变性的可能性。耦合函数 $kappa_(a b)(|bold(Xi)|)$、$overline(kappa)_(a b)(|bold(Xi)|)$ 与 $lambda_(a b)(|bold(Xi)|)$ 仍对所有 $X^i(bold(x))$ 取值受约束 （8.34）、（8.35）。单导数拉格朗日量 $L_"eff"^((0,1))$ 若严格不变，可通过稍作修改 (14.56) 耦合到介质，
 
 #eqn("14.59", $ L_"eff"^((0,1)) = -sigma_b(|bold(Xi)|) omega_a^b(pi) J^mu partial_mu pi^a . $)
 

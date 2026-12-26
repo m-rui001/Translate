@@ -24,9 +24,9 @@ Cook 把非线性与吸收效应分离，并在同一空间传播步长上叠加
 
 其中 $p$ 为声压，$tau = t - x/c_0$ 为沿 $+x$ 方向以小信号声速 $c_0$ 传播的延迟时间，$rho_0$ 为环境密度，$beta$ 为非线性系数，$delta$ 为热黏性流体声扩散率。球面与柱面扩散及介质非均匀性留到 11.2.4 节。算法宜用无量纲变量表示：设 $p_0$ 表征声压幅值、$omega_0$ 为位于 $x = 0$ 的源信号角频率（对脉冲可取有效重复频率或源波形的主谱分量），定义
 
-#eqn("11.2")[$ P = p/p_0, quad sigma = x/bar(x), quad theta = omega_0 tau, quad A = alpha_0 bar(x) $]
+#eqn("11.2")[$ P = p/p_0, quad sigma = x/overline(x), quad theta = omega_0 tau, quad A = alpha_0 overline(x) $]
 
-其中 $bar(x) = rho_0 c_0^3/(beta p_0 omega_0)$ 为源条件 $p = p_0 sin omega_0 t$ 时无损平面波激波形成距离，$alpha_0 = delta omega_0^2/(2 c_0^3)$ 为频率 $omega_0$ 处热黏性衰减系数。于是式（11.1）变为
+其中 $overline(x) = rho_0 c_0^3/(beta p_0 omega_0)$ 为源条件 $p = p_0 sin omega_0 t$ 时无损平面波激波形成距离，$alpha_0 = delta omega_0^2/(2 c_0^3)$ 为频率 $omega_0$ 处热黏性衰减系数。于是式（11.1）变为
 
 #eqn("11.3")[$ (partial P)/(partial sigma) = P (partial P)/(partial theta) + A (partial^2 P)/(partial theta^2) $]
 
@@ -74,7 +74,7 @@ Pishchal'nikov 等（1996）提出大幅减少含激波波形非线性畸变计�
 
 #eqn("11.13")[$ n^2 A -> A_n + j D_n $]
 
-其中 $A_n$、$D_n$ 分别为吸收与频散系数，$D_n = n omega_0 bar(x)(c_n^(-1) - c_0^(-1))$ 计入第 $n$ 次谐波相速度 $c_n$ 相对参考声速 $c_0$ 的偏离。频散项在耦合谱方程中的效应由 Korpel（1980）详论。图 5.3 给出基于式（11.10）并计入弛豫吸收与频散及经典热黏性吸收的计算例子。
+其中 $A_n$、$D_n$ 分别为吸收与频散系数，$D_n = n omega_0 overline(x)(c_n^(-1) - c_0^(-1))$ 计入第 $n$ 次谐波相速度 $c_n$ 相对参考声速 $c_0$ 的偏离。频散项在耦合谱方程中的效应由 Korpel（1980）详论。图 5.3 给出基于式（11.10）并计入弛豫吸收与频散及经典热黏性吸收的计算例子。
 
 最后，频域中很容易计及来自 $sigma = sigma_r$ 表面、频率 $n omega_0$ 处复反射系数为 $R_n$ 的反射：主要假定入射波与反射波的互非线性相互作用相对各自独立的非线性畸变可忽略（对脉冲尤其合理，因重叠只发生在距反射器约一个脉长量级的距离内）。由入射波在反射面处的解 $P_n^i(sigma_r)$，令 $P_n^r(sigma_r) = R_n P_n^i(sigma_r)$ 初始化反射波谱幅，随后按入射波同样算法继续传播。Van Buren 与 Breazeale（1968）早期基于类似 Cook（1962）算法的方法用于研究反射，主要涉及全反射（$|R_n| = 1$）且相移为 $90 d e g r e e$ 与 $180 d e g r e e$ 的情形：对自由表面（$180 d e g r e e$），在激波前区域反射且不计吸收时，反射时反相的波形会反畸变回原始源波形。
 

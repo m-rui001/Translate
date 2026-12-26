@@ -55,17 +55,17 @@
 该集合通常如此之大，以至于寻找由 Kiefer–Wolfowitz 探索分布（算法 15）确定的中心最小体积包围椭球的核心集合几乎不可能。其次，从所得指数权重分布有效采样也许不可行。这些问题没有“银弹”。组合赌博机可以建模旅行商问题的重复版本，而即使近似求解也颇具挑战。由于一个 $O(n^p)$ 遗憾（$p < 1$）的在线学习算法可用于近似最优解，因此不存在此类算法能够计算高效。不过，确实有特殊情况存在高效算法，本章结尾将给出相关文献的指引。使计算显著减轻的一个修改，是将最优的 Kiefer–Wolfowitz 探索分布替换为一种可以高效计算并从中高效采样的分布，这点在 定理 27.1 之后已作说明。
 
 在半赌博机设定中，学习者观察所选动作的所有非零坐标所对应的损失。通过注意到 $y_t$ 现在可以在每个坐标中估计，进一步信息被利用。令
-#ceq($ hat(Y)_(t i) = (A_(t i) y_(t i)) / bar(A)_(t i) $)
-其中 $bar(A)_(t i) = E[A_(t i) | F_(t-1)]$，而 $F_t = sigma(A_1, ..., A_t)$。一个简单计算表明 $E[hat(Y)_t | F_(t-1)] = y_t$，因此该估计仍然无偏。不意外地，我们再次使用在线随机镜像下降法，该设定下的算法汇总于 算法 18。
+#ceq($ hat(Y)_(t i) = (A_(t i) y_(t i)) / overline(A)_(t i) $)
+其中 $overline(A)_(t i) = E[A_(t i) | F_(t-1)]$，而 $F_t = sigma(A_1, ..., A_t)$。一个简单计算表明 $E[hat(Y)_t | F_(t-1)] = y_t$，因此该估计仍然无偏。不意外地，我们再次使用在线随机镜像下降法，该设定下的算法汇总于 算法 18。
 
 #algo("18", [半赌博机在线随机镜像下降], [
   #algoline("1:")[输入 $A$，$eta$，$F$]
-  #algoline("2:")[$bar(A)_1 = op("argmin")_(a in c o(A)) F(a)$]
+  #algoline("2:")[$overline(A)_1 = op("argmin")_(a in c o(A)) F(a)$]
   #algoline("3:")[对于 $t = 1, ..., n$]
-  #algoline("4:")[选择 $A$ 上的分布 $P_t$，使得 $sum_(a in A) P_t(a) a = bar(A)_t$]
+  #algoline("4:")[选择 $A$ 上的分布 $P_t$，使得 $sum_(a in A) P_t(a) a = overline(A)_t$]
   #algoline("5:")[采样 $A_t ~ P_t$，并观察 $A_(t_1) y_(t_1), ..., A_(t d) y_(t d)$]
-  #algoline("6:")[对所有 $i in [d]$ 计算 $hat(Y)_(t i) = A_(t i) y_(t i) / bar(A)_(t i)$]
-  #algoline("7:")[更新 $bar(A)_(t+1) = op("argmin")_(a in c o(A)) eta ⟨a, hat(Y)_t⟩ + D_F(a, bar(A)_t)$]
+  #algoline("6:")[对所有 $i in [d]$ 计算 $hat(Y)_(t i) = A_(t i) y_(t i) / overline(A)_(t i)$]
+  #algoline("7:")[更新 $overline(A)_(t+1) = op("argmin")_(a in c o(A)) eta ⟨a, hat(Y)_t⟩ + D_F(a, overline(A)_t)$]
   #algoline("8:")[结束 for 循环]
 ])
 
@@ -158,7 +158,7 @@ $∇ ∫_(RR^d) φ(x + z) d Q(z) = ∫_(RR^d) a(x + z) d Q(z)$ 对所有 $x ∈ 
 
 #ceq($P_t(a) = P(a(Z_t - eta hat(L)_(t-1)) = a | F_(t-1))$)
 
-剩下的工作是选择损失估计量。自然的选择是与式 (30.1) 相同，即 $hat(Y)_(t i) = A_(t i) y_(t i) / P_(t i)$，其中 $P_(t i) = P(A_(t i) = 1 | F_(t-1)) = bar(A)_(t i)$。问题在于 $P_(t i)$ 一般没有闭式解。而且虽然 $P_(t i)$ 可以通过采样来估计，但为了达到足够的精度所需的样本数可能相当大。下一个想法是用一个条件期望等于 $1/P_(t i)$ 的随机变量来替代重要性加权估计量中的 $1/P_(t i)$。这基于以下众所周知的结果：
+剩下的工作是选择损失估计量。自然的选择是与式 (30.1) 相同，即 $hat(Y)_(t i) = A_(t i) y_(t i) / P_(t i)$，其中 $P_(t i) = P(A_(t i) = 1 | F_(t-1)) = overline(A)_(t i)$。问题在于 $P_(t i)$ 一般没有闭式解。而且虽然 $P_(t i)$ 可以通过采样来估计，但为了达到足够的精度所需的样本数可能相当大。下一个想法是用一个条件期望等于 $1/P_(t i)$ 的随机变量来替代重要性加权估计量中的 $1/P_(t i)$。这基于以下众所周知的结果：
 
 #lem("30.3")[设 $U in \{1, 2, ...\}$ 服从参数为 $theta in [0, 1]$ 的几何分布，即 $P(U = j) = (1 - theta)^(j-1) theta$。则 $EE[U] = 1/theta$。]
 
@@ -195,12 +195,12 @@ $eta = sqrt(2(1 + log(d)) / ((1 + e^2) d n m)), quad beta = 1 / (eta m).$
   #algoline("10:")[end for]
 ])
 
-证明。首先注意 $A_t$ 几乎必然唯一定义，因而 $bar(A)_t = E[A_t | F_(t-1)]$ 也几乎必然唯一定义。因此，通过分离损失估计量中的偏差项，并借助习⁠题 30.6，我们可以应用定理 28.4，得到
+证明。首先注意 $A_t$ 几乎必然唯一定义，因而 $overline(A)_t = E[A_t | F_(t-1)]$ 也几乎必然唯一定义。因此，通过分离损失估计量中的偏差项，并借助习⁠题 30.6，我们可以应用定理 28.4，得到
 #eqn("(30.6)", $ R_n(a) &= E[ sum_(t=1)^n ⟨A_t - a, y_t⟩ ] \
-  &= E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t⟩ ] \
-  &= E[ sum_(t=1)^n ⟨bar(A)_t - a, hat(Y)_t⟩ ] + E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t - hat(Y)_t⟩ ] \
-  &<= "diam"_F(A)/η + E[ 1/η sum_(t=1)^n D_F(bar(A)_t, bar(A)_(t+1)) ] \
-  &quad + E[ sum_(t=1)^n ⟨bar(A)_t - a, y_t - hat(Y)_t⟩ ] $)
+  &= E[ sum_(t=1)^n ⟨overline(A)_t - a, y_t⟩ ] \
+  &= E[ sum_(t=1)^n ⟨overline(A)_t - a, hat(Y)_t⟩ ] + E[ sum_(t=1)^n ⟨overline(A)_t - a, y_t - hat(Y)_t⟩ ] \
+  &<= "diam"_F(A)/η + E[ 1/η sum_(t=1)^n D_F(overline(A)_t, overline(A)_(t+1)) ] \
+  &quad + E[ sum_(t=1)^n ⟨overline(A)_t - a, y_t - hat(Y)_t⟩ ] $)
 
 三项中，直径最容易界定。对 $Z ~ Q$，
 #eqn("(30.7)", $ F(a) &= sup_(x in RR^d) (⟨a, x⟩ - F^*(x)) \
@@ -214,7 +214,7 @@ $eta = sqrt(2(1 + log(d)) / ((1 + e^2) d n m)), quad beta = 1 / (eta m).$
 
 并且由泰勒定理（在定理 26.12 中），存在一个 $alpha in [0, 1]$ 和 $xi = -eta hat(L)_(t-1) - alpha eta hat(Y)_t$，使得
 
-#eqn("(30.9)", $ D_F(bar(A)_t, bar(A)_(t+1)) &= D_(F^*)(∇F(bar(A)_(t+1)), ∇F(bar(A)_t)) \
+#eqn("(30.9)", $ D_F(overline(A)_t, overline(A)_(t+1)) &= D_(F^*)(∇F(overline(A)_(t+1)), ∇F(overline(A)_t)) \
   &= D_(F^*)(-η hat(L)_(t-1) - η hat(Y)_t, -η hat(L)_(t-1)) \
   &= (η^2/2) hat(Y)_t^T ∇^2 F^*(ξ) hat(Y)_t $)
 
@@ -238,7 +238,7 @@ $eta = sqrt(2(1 + log(d)) / ((1 + e^2) d n m)), quad beta = 1 / (eta m).$
 
 将各部分链接起来并取期望可知，
 
-#ceq($ E[D_F(bar(A)_t, bar(A)_(t+1))] ≤ (e^2 η^2/2) E[sum_(i=1)^d sum_(j=1)^d P_(t i) K_(t i) A_(t i) K_(t j) A_(t j)] &= (e^2 η^2/2) E[sum_(i=1)^d sum_(j=1)^d (A_(t i) A_(t j))/(P_(t j))] ≤ (e^2 m d η^2)/2 $)
+#ceq($ E[D_F(overline(A)_t, overline(A)_(t+1))] ≤ (e^2 η^2/2) E[sum_(i=1)^d sum_(j=1)^d P_(t i) K_(t i) A_(t i) K_(t j) A_(t j)] &= (e^2 η^2/2) E[sum_(i=1)^d sum_(j=1)^d (A_(t i) A_(t j))/(P_(t j))] ≤ (e^2 m d η^2)/2 $)
 
 最后一步是控制偏差项。为此，先注意到，由于
 
@@ -247,7 +247,7 @@ $A_(t i) y_(t i) in \{0, 1\}$,
 
 其中最后一条等式由 $K_(t i)$ 的定义经直接计算得到。因此，
 $E[hat(Y)_(t i) | F_(t-1)] = (1 - (1 - P_(t i))^(beta)) y_(t i)$，并且
-#ceq($ E[ sum_(t=1)^(n) ⟨bar(A)_(t) - a, y_(t) - hat(Y)_(t)⟩ ]  &= E[ sum_(t=1)^(n) ⟨bar(A)_(t), y_(t) - hat(Y)_(t)⟩ ]  &= E[ sum_(t=1)^(n) sum_(i=1)^(d) y_(t i) P_(t i) (1 - P_(t i))^(beta) ]  &<= frac(d n, 2 beta) = frac(d n m eta, 2) , $)
+#ceq($ E[ sum_(t=1)^(n) ⟨overline(A)_(t) - a, y_(t) - hat(Y)_(t)⟩ ]  &= E[ sum_(t=1)^(n) ⟨overline(A)_(t), y_(t) - hat(Y)_(t)⟩ ]  &= E[ sum_(t=1)^(n) sum_(i=1)^(d) y_(t i) P_(t i) (1 - P_(t i))^(beta) ]  &<= frac(d n, 2 beta) = frac(d n m eta, 2) , $)
 
 其中最后一个不等式来自这样一个事实：对于 $x in [0, 1]$ 与 $s > 0$，
 $x(1 - x)^(s) <= x e^(-s x) <= 1/s$。将所有部分代入式 (30.6)，得到
@@ -274,7 +274,7 @@ $x(1 - x)^(s) <= x e^(-s x) <= 1/s$。将所有部分代入式 (30.6)，得到
 
 #noteitem("5", [其中 $d z_(-j)$ 是 $d z_1 d z_2, ..., d z_(j-1) d z_(j+1), ..., d z_d$ 的简写。你被要求完成所有细节，参见习⁠题 30.9。不幸的是，这一结果并不对每个动作集成立（习⁠题 30.10）。])
 
-#noteitem("6", [为了用赌博机或半赌博机信息实现镜像下降或正则化跟随领先者，需要求解两个优化问题：(a) 形如 $argmin_(a in c o(A)) F(a)$ 的凸优化问题，其中 $F$ 是某个凸函数；以及 (b) 找到一个分布 $P$，其支集为 $A$ 且均值为 $bar(a) in c o(A)$ 的线性优化问题。一个高效的 $c o(A)$ 成员 oracle 和 $F$ 的求值 oracle 大致是充分的 [Grötschel et al., 2012, Lee et al., 2018]。对于赌博机，还必须确定一个探索分布，这一点我们在第 27 章的 notes 与参考文献注记中讨论。不过，对于半赌博机而言，这并不是必需的，至少在使用 算法 18 中的负熵势时如此。])
+#noteitem("6", [为了用赌博机或半赌博机信息实现镜像下降或正则化跟随领先者，需要求解两个优化问题：(a) 形如 $argmin_(a in c o(A)) F(a)$ 的凸优化问题，其中 $F$ 是某个凸函数；以及 (b) 找到一个分布 $P$，其支集为 $A$ 且均值为 $overline(a) in c o(A)$ 的线性优化问题。一个高效的 $c o(A)$ 成员 oracle 和 $F$ 的求值 oracle 大致是充分的 [Grötschel et al., 2012, Lee et al., 2018]。对于赌博机，还必须确定一个探索分布，这一点我们在第 27 章的 notes 与参考文献注记中讨论。不过，对于半赌博机而言，这并不是必需的，至少在使用 算法 18 中的负熵势时如此。])
 
 #heading(level: 2)[文献注记]
 

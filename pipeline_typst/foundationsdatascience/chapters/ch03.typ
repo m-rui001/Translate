@@ -588,7 +588,7 @@ $sigma$ 且均值相距 ∆，则
 
 对 ${1, 2, dots, n},$ 的子集 $S$，定义 $2k$ 维向量
 
-#eqn($ w(S) = (u_1(S), v_1(bar(S)), u_2(S), v_2(bar(S)), dots.c, u_k(S), v_k(bar(S))). $)
+#eqn($ w(S) = (u_1(S), v_1(overline(S)), u_2(S), v_2(overline(S)), dots.c, u_k(S), v_k(overline(S))). $)
 
 如果我们拥有所有这类向量的列表，就能为其中每个向量求出 $sum_(i =1)^k sigma_i u$ i $( S ) v$ i( ¯$S$ 并取最大值。共有 $2^n$ 个子集 $S ,$，但若干 $S$ 可能具有相同的 $w ( S )$，此时只需列出其中一个。将每个 $u$ i 的每个坐标四舍五入到最接近的 $frac(1, "nk"^2) .$ 的整数倍。称取整后的向量为 ˜ui。类似地得到 ˜vi。令 ˜w $( S)$) 表示向量 (˜u1 $( S ) ,$ ˜v1 $( S ) ,$¯ ˜u2 $( S ) ,$ ˜v2 $( S ) , . . . ,$¯ ˜uk $( S ) ,$ ˜vk $( S ).$¯。我们将构造所有可能的向量 ˜w $( S ).$ 的列表。同样，若若干不同的 $S$ 导致相同的向量 ˜w $( S ),$，我们只在列表中保留一个。该列表将通过动态规划构造。对于递推步骤，假设我们已经得到 $S subset.eq{1, 2, ..., i}$ 的所有此类向量的列表，并希望构造 $S subset.eq{1, 2, ..., i + 1}.$ 的列表。每个 $S subset.eq{1, 2, ..., i}$ 对应两个可能的 $S^prime subset.eq{1, 2, ..., i + 1},$，即 $S$ 和 $S  ∪  {i + 1}.$。在第一种情况下，向量为 ˜w $(S^prime) = ()$˜u1 $(S),$ ˜v1 $(S)$¯) + ˜$v_(1, i+1),$ ˜u2 $(S),$ ˜v2 $(S)$¯) + ˜$v_(2, i+1), ..., dots.c.$。在第二种情况下，向量为 ˜w $(S^prime) = ()$˜u1 $(S)$) + ˜$u_(1, i+1),$ ˜v1 $(S),$¯ ˜u2 $(S)$) + ˜$u_(2, i+1),$ ˜v2 $(S), ..., dots.c.$¯。我们为前一个列表中的每个向量都加入这两个向量。然后，关键的一步是剪枝，即消除重复项。
 
@@ -600,7 +600,7 @@ $sigma$ 且均值相距 ∆，则
 
 #eqrows((
   $ k^k sqrt(2 3 / 2 2) $,
-  $ sum sigma_i tilde(u)_i(S) tilde(v)_i(bar(S)) - sum sigma_i u_i(S) v_i(S) 3 k sigma_1 n / k <= 3 n / k <= n / k, $,
+  $ sum sigma_i tilde(u)_i(S) tilde(v)_i(overline(S)) - sum sigma_i u_i(S) v_i(S) 3 k sigma_1 n / k <= 3 n / k <= n / k, $,
   $ i = 1_(i = 1) <= $
 ))
 

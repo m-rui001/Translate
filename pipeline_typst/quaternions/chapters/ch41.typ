@@ -320,7 +320,7 @@ $W T(@ F R A K _ n @) = (Theta(@ F R A K _ n @)_(i j))_(i,j) =: Theta(@ F R A K 
 
 事实上，若 $alpha in I_j I_i^(-1)$，则
 #eqn("41.4.9")[$alpha in I_j I_i^(-1) = I_i^(-1)I_j = (nrd(I_j)/nrd(I_i))I_i I_j^(-1),$]
-因为对可逆的 $R$-格 $I$，有 $I bar(I)=nrd(I)$，所以
+因为对可逆的 $R$-格 $I$，有 $I overline(I)=nrd(I)$，所以
 $alpha^(-1) in @ F R A K _ n @^(-1)I_i I_j^(-1) = beta_i I_(i')I_j^(-1)"。"$
 
 因此，$beta_i^(-1) alpha^(-1) in I_(i') I_j^(-1)$，如所声称的那样。又因 $op("nrd")(alpha)=n_(i j)$，有 $op("nrd")(alpha^(-1))=n_(j i)^(-1)$，故 $op("nrd")(beta_i^(-1) alpha^(-1))=n_(j i')$。反向运行这一论证可得到逆映射，从而得出该映射是双射。

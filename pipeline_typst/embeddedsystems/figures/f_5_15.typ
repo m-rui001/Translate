@@ -11,13 +11,13 @@
   rect(190, 104, 310, 180, fill: white, stroke: ink, lw: 0.9, radius: 0.15cm)
   txt(250, 142, [RTC], px: 23)
   // 输入/输出区间标注
-  txt(70, 132, $[bar(alpha)^l, bar(alpha)^u]$, px: 21)
+  txt(70, 132, $[overline(alpha)^l, overline(alpha)^u]$, px: 21)
   arr(10, 150, 188, 150, lw: 0.9, scale: 0.35)
   txt(390, 132, $[tilde(alpha)^l, tilde(alpha)^u]$, px: 21)
   arr(312, 150, 450, 150, lw: 0.9, scale: 0.35)
   txt(462, 150, [...], px: 22)
   // 顶部 [βbar^l, βbar^u] 输入
-  txt(250, 62, $[bar(beta)^l, bar(beta)^u]$, px: 21)
+  txt(250, 62, $[overline(beta)^l, overline(beta)^u]$, px: 21)
   pl(((250, 78), (250, 80), (250, 102)), lw: 0.9)
   arr(250, 80, 250, 102, lw: 0.9, scale: 0.3)
   // 底部输出 [βtilde^l, βtilde^u]
@@ -28,7 +28,7 @@
   rect(190, 284, 310, 360, fill: white, stroke: ink, lw: 0.9, radius: 0.15cm)
   txt(250, 322, [RTC'], px: 23)
   // RTC' 输入与输出
-  txt(70, 312, $[bar(alpha)^l, bar(alpha)^u]$, px: 21)
+  txt(70, 312, $[overline(alpha)^l, overline(alpha)^u]$, px: 21)
   arr(10, 330, 188, 330, lw: 0.9, scale: 0.35)
   txt(390, 312, $[tilde(alpha)^l, tilde(alpha)^u]$, px: 21)
   arr(312, 330, 450, 330, lw: 0.9, scale: 0.35)

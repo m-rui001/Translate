@@ -252,11 +252,11 @@ $ rad(Q) := V^perp = {x in V : T(x, y) = 0 " for all " y in V}. $
 
 *主定理 4.4.1 的证明.* 若 $B = F$，则标准对合是恒等映射，且 $op("nrd")$ 非退化。若 $dim_F K = 2$，则配方后可写为 $K tilde.eq F[x]/(x^2 - a)$；在基 $1, x$ 下，我们得到 $op("nrd") tilde.eq chevron.l 1, a chevron.r$。根据例 4.3.5，$op("nrd")$ 非退化，当且仅当 $a in F^times$，也即当且仅当 $K$ 是 $F$ 的二次域扩张，或 $K tilde.eq F times F$。
 
-假设 $dim_F B > 2$。取 $1, i, j$ 作为 $B$ 关于二次型 $op("nrd")$ 的一组规范化基的一部分。于是 $T(1, i) = op("trd")(i) = 0$，因此 $i^2 = a in F^times$，因为 $op("nrd")$ 非退化。特别要注意，$i = -bar(i)$。同理，$j^2 = b in F^times$；由式 (4.2.16)，有 $op("trd")(i j) = i j + j i = 0$。又有 $T(1, i j) = op("trd")(i j) = 0$，且
+假设 $dim_F B > 2$。取 $1, i, j$ 作为 $B$ 关于二次型 $op("nrd")$ 的一组规范化基的一部分。于是 $T(1, i) = op("trd")(i) = 0$，因此 $i^2 = a in F^times$，因为 $op("nrd")$ 非退化。特别要注意，$i = -overline(i)$。同理，$j^2 = b in F^times$；由式 (4.2.16)，有 $op("trd")(i j) = i j + j i = 0$。又有 $T(1, i j) = op("trd")(i j) = 0$，且
 $T(i j, i) = op("trd")(i(i j)) = -a op("trd")(j) = 0$，
 同理 $T(i j, j) = 0$，故 $i j in {1, i, j}^perp$。若 $i j = 0$，则 $i(i j) = a j = 0$，从而 $j = 0$，矛盾。由于 $op("nrd")$ 非退化，集合 $1, i, j, i j$ 因此线性无关。
 
-因此，由 $i, j$ 生成的 $B$ 的子代数 $A$ 满足 $A tilde.eq (a, b | F)$；若 $dim_F B = 4$，结论即得。于是设 $k in A^perp$；那么 $op("trd")(k) = 0$ 且 $k^2 = c in F^times$。因此 $k in B^times$，且 $k^(-1) = c^(-1)k$。由 4.2.13，因 $k = -bar(k)$，对任意 $alpha in A$ 都有 $k alpha = alpha k$。但于是
+因此，由 $i, j$ 生成的 $B$ 的子代数 $A$ 满足 $A tilde.eq (a, b | F)$；若 $dim_F B = 4$，结论即得。于是设 $k in A^perp$；那么 $op("trd")(k) = 0$ 且 $k^2 = c in F^times$。因此 $k in B^times$，且 $k^(-1) = c^(-1)k$。由 4.2.13，因 $k = -overline(k)$，对任意 $alpha in A$ 都有 $k alpha = alpha k$。但于是
 
 #eqn("4.4.3")[$k(i j) = (i j)k = j i k = j k i = k(j i).$]
 
@@ -338,7 +338,7 @@ $1 arrow.r {plus.minus 1} arrow.r B^1 arrow.r SO(op("nrd")|_(B_0))(F) arrow.r 1,
 
 *证明.* 令 $Q = op("nrd")|_(B_0)$。我们在 4.5.8 中看到，$B^times$ 的作用由等距变换给出，故其像落在 $O(Q)(F)$ 中。根据 Cartan–Dieudonné 定理（定理 4.5.7，习题 4.17 的较弱版本已足够），每个等距变换都是反射的乘积；由行列式可知，等距变换是特殊的，当且仅当它是偶数个反射的乘积。对 $x in V = B_0$ 且 $Q(x) = op("nrd")(x) ne 0$，关于 $x$ 的反射为
 #eqn("4.5.12")[$tau_x(v) = v - frac(T(v,x), Q(x))x = v - frac(op("trd")(v x), op("nrd")(x))x$ \ $= v - (v x + x v)x^(-1) = -x v x^(-1) = x v x^(-1),$]
-最后一个等号由 $x = -bar(x)$（因为 $x in B_0$）得到。因此，两个这样的反射的乘积具有 $v mapsto alpha v alpha^(-1)$ 的形式，其中 $alpha in B^times$。于是 $B^times$ 通过特殊等距变换作用，而且每个特殊等距变换都由此得到：映射 $B^times arrow.r O(Q)(F)$ 满射到 $SO(Q)(F)$。作用的核由所有满足对每个 $v in B_0$ 都有 $alpha v alpha^(-1) = v$ 的 $alpha in B^times$ 组成，即 $alpha in Z(B^times) = F^times$。
+最后一个等号由 $x = -overline(x)$（因为 $x in B_0$）得到。因此，两个这样的反射的乘积具有 $v mapsto alpha v alpha^(-1)$ 的形式，其中 $alpha in B^times$。于是 $B^times$ 通过特殊等距变换作用，而且每个特殊等距变换都由此得到：映射 $B^times arrow.r O(Q)(F)$ 满射到 $SO(Q)(F)$。作用的核由所有满足对每个 $v in B_0$ 都有 $alpha v alpha^(-1) = v$ 的 $alpha in B^times$ 组成，即 $alpha in Z(B^times) = F^times$。
 
 第二个结论由 $B^times = B^1 F^times$ 直接得到。□
 
@@ -351,7 +351,7 @@ $PGL_2(F) tilde.eq SO(chevron.l 1, -1, -1 chevron.r)(F).$]
 
 *4.5.15.* 在习题 2.17 中，我们证明了存在正合列
 $1 arrow.r {plus.minus 1} arrow.r HH^1 times HH^1 arrow.r SO(4) arrow.r 1,$
-其中 $HH^1 times HH^1$ 在 $HH tilde.eq RR^4$ 上的作用为 $v mapsto alpha v beta^(-1) = alpha v bar(beta)$，其中 $alpha, beta in HH^1$。
+其中 $HH^1 times HH^1$ 在 $HH tilde.eq RR^4$ 上的作用为 $v mapsto alpha v beta^(-1) = alpha v overline(beta)$，其中 $alpha, beta in HH^1$。
 
 更一般地，设 $B$ 是 $F$ 上的四元数代数。则 $B^times times B^times$ 在 $B$ 上有左作用：
 #eqn("4.5.16")[$B^times times B^times times B arrow.r B$ \ $(alpha, beta) cdot v = alpha v beta^(-1).$]
@@ -375,10 +375,10 @@ $1 arrow.r {plus.minus 1} arrow.r B^1 times B^1 arrow.r SO(op("nrd"))(F) arrow.r
 接下来，映射 $B^times times B^times arrow.r G S O(op("nrd"))(F)$ 是满射。若 $f in G S O(op("nrd"))(F)$，则对所有 $x in B$ 都有 $op("nrd")(f(x)) = u op("nrd")(x)$，特别地 $u in op("nrd")(B^times)$。每个这样的相似变换因子都能取到，因为 $(alpha,1)$ 的相似变换因子为 $op("nrd")(alpha)$。因此，只需证明映射
 ${(alpha,beta) in B^times times B^times : op("nrd")(alpha) = op("nrd")(beta)} arrow.r SO(op("nrd"))(F)$
 是满射。我们再次使用 Cartan–Dieudonné 定理；由与式 (4.5.12) 相同的计算可得，关于 $x in B^times$ 的反射为
-$tau_x(v) = -x bar(v) x^(-1).$
+$tau_x(v) = -x overline(v) x^(-1).$
 
 两个关于 $x,y in B^times$ 的反射的乘积因而具有如下形式：
-$v mapsto -y(-bar(x)^(-1) v x)y^(-1) = (y bar(x)^(-1))v(y x)^(-1) = alpha v beta^(-1).$
+$v mapsto -y(-overline(x)^(-1) v x)y^(-1) = (y overline(x)^(-1))v(y x)^(-1) = alpha v beta^(-1).$
 
 *其中* $alpha = y x^(-1)$ *且* $beta = overline(alpha)$，特别地，该作用是由特殊相似变换给出的。由此我们得到，式 (4.5.18) 和第二个正合列都是正合的。
 

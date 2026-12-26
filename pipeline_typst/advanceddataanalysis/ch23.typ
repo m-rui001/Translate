@@ -1068,7 +1068,7 @@ http://bactra.org/notebooks/prediction-process.html.
 
 #deq("23.81")[$m_n ≡ 1/n sum_(t=1)^n bb(E)[X_t], quad V_n ≡ sum_(t=1)^n sum_(s=1)^n "Cov"[X_t, X_s].$]
 
-证明：若 $V_n = o(n^2)$，则 $bb(E)[(m_n - bar(X)_n)^2] -> 0$，从而 $bar(X)_n - m_n -> 0$。这个结果是否在 §23.2.2.1 的条件下蕴含式 23.15？你能从式 23.15 推出这个结果吗？
+证明：若 $V_n = o(n^2)$，则 $bb(E)[(m_n - overline(X)_n)^2] -> 0$，从而 $overline(X)_n - m_n -> 0$。这个结果是否在 §23.2.2.1 的条件下蕴含式 23.15？你能从式 23.15 推出这个结果吗？
 
 23.9 #emph[状态估计的递推方程]
 

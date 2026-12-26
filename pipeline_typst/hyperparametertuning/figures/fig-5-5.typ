@@ -18,7 +18,7 @@
   seg(u, 170, Y(0.0), 1030, Y(0.0), color: ink, thick: 1.0pt, dash: (1pt, 2.5pt))
   seg(u, X(90), 35, X(90), 470, color: ink, thick: 1.2pt, dash: (1pt, 2.5pt))
   seg(u, X(200), 35, X(200), 470, color: ink, thick: 1.2pt, dash: (1pt, 2.5pt))
-  lbl(u, X(90), 25, [$bar(y)$], size: 11pt)
+  lbl(u, X(90), 25, [$overline(y)$], size: 11pt)
   lbl(u, X(200), 25, [$Delta$], size: 11pt)
   rect(u, 170, 35, 1030, 470, fill: none, color: ink, thick: 1.2pt)
   for (v, s) in ((0, "0"), (50, "50"), (100, "100"), (150, "150"), (200, "200"), (250, "250")) { seg(u, X(v), 470, X(v), 482, color: ink, thick: 1.1pt); lbl(u, X(v), 508, s, size: 10.5pt) }

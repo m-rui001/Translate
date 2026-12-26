@@ -162,7 +162,7 @@
 
 具有明确传播方向的初始扰动的演化，可用类似于热黏性流体有限振幅声束的 Kuznetsov–Zabolotskaya–Khokhlov 方程的非线性抛物方程描述（3.9 节）。对各向同性固体中的纵向波（Zabolotskaya，1986b）及各向异性固体中的波已导出 KZK 型方程。在各向同性固体中，横向运动在二阶近似下无畸变；Zabolotskaya（1986b）计入四阶弹性系数，发现三次非线性产生三次谐波，与基波混合产生横向二次谐波；对线极化高斯束的计算表明二次谐波极化方向垂直于基波。
 
-以各向同性固体中纵向波运动的最简情形说明 KZK 型方程的推导。采用 3.9 节流体声束阶次排序步骤的推广：引入延迟时间 $tau = t - a_1/c_l$ 与缩放变量 $bar(a)_1 = epsilon a_1$、$(bar(a)_2, bar(a)_3) = epsilon^(1/2)(a_2, a_3)$，其中 $epsilon << 1$ 为特征声马赫数。计入内能损失，设阻尼很小并按 $(eta, zeta, chi) = epsilon(bar(eta), bar(zeta), bar(chi))$ 缩放。设位移、速度与应力的形式为 $(U_1, u_1, P_11, P_22, P_33) = epsilon(bar(U)_1, bar(u)_1, bar(P)_11, bar(P)_22, bar(P)_33)$，$(U_i, u_i, P_(1 i), P_(i 1)) = epsilon^(3/2)(bar(U)_i, bar(u)_i, bar(P)_(1 i), bar(P)_(i 1))$（$i = 2, 3$），$(P_23, P_32) = epsilon^2(bar(P)_23, bar(P)_32)$。运动方程式（9.6）可写为拟一阶系统：
+以各向同性固体中纵向波运动的最简情形说明 KZK 型方程的推导。采用 3.9 节流体声束阶次排序步骤的推广：引入延迟时间 $tau = t - a_1/c_l$ 与缩放变量 $overline(a)_1 = epsilon a_1$、$(overline(a)_2, overline(a)_3) = epsilon^(1/2)(a_2, a_3)$，其中 $epsilon << 1$ 为特征声马赫数。计入内能损失，设阻尼很小并按 $(eta, zeta, chi) = epsilon(overline(eta), overline(zeta), overline(chi))$ 缩放。设位移、速度与应力的形式为 $(U_1, u_1, P_11, P_22, P_33) = epsilon(overline(U)_1, overline(u)_1, overline(P)_11, overline(P)_22, overline(P)_33)$，$(U_i, u_i, P_(1 i), P_(i 1)) = epsilon^(3/2)(overline(U)_i, overline(u)_i, overline(P)_(1 i), overline(P)_(i 1))$（$i = 2, 3$），$(P_23, P_32) = epsilon^2(overline(P)_23, overline(P)_32)$。运动方程式（9.6）可写为拟一阶系统：
 
 #eqn("9.34")[$ (partial U_i)/(partial t) = u_i $]
 
@@ -170,7 +170,7 @@
 
 #eqn("9.36")[$ (partial P_(i j))/(partial t) = (partial P_(i j))/(partial F_(k l)) (partial u_k)/(partial a_l) $]
 
-代入缩放变量后式（9.34）简化为 $partial bar(U)_i/partial tau = bar(u)_i$；三个方向的力平衡等给出相应的 KZK 型抛物方程（含衍射、吸收与三次非线性项），用于描述固体有限振幅定向声束的演化。
+代入缩放变量后式（9.34）简化为 $partial overline(U)_i/partial tau = overline(u)_i$；三个方向的力平衡等给出相应的 KZK 型抛物方程（含衍射、吸收与三次非线性项），用于描述固体有限振幅定向声束的演化。
 
 == 参考文献
 

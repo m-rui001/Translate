@@ -87,7 +87,7 @@
   draw.line(P(ox + 3.2, oy - 3.2), P(ox - 3.2, oy + 3.2), stroke: black + 1.2pt)
   arrow((ox, oy - 5), (ox, oy - 40), stroke: black + 1.2pt, fill: black, head: 8, wing: 3.2)
   arrow((ox + 5, oy), (ox + 42, oy), stroke: black + 1.2pt, fill: black, head: 8, wing: 3.2)
-  txt(ox - 30, oy - 50, [$z$:[$bar(1)bar(1)2$]], size: 9pt)
+  txt(ox - 30, oy - 50, [$z$:[$overline(1)overline(1)2$]], size: 9pt)
   txt(ox - 32, oy + 16, [$y$:[110]], size: 9pt)
   txt(ox + 53, oy + 16, xlab, size: 9pt)
 }
@@ -153,7 +153,7 @@
   txt(914, 298, [b], size: 10pt)
   txt(724, 524, [c], size: 10pt)
   txt(914, 524, [d], size: 10pt)
-  mini-tripod(900, 70, [$x$:[$bar(1)$11]])
+  mini-tripod(900, 70, [$x$:[$overline(1)$11]])
 
   // =================== (b) Ta ===================
   txt(10, 576, [(b) Ta], size: 12pt, anchor: "west")
@@ -208,5 +208,5 @@
   txt(914, 832, [b], size: 10pt)
   txt(724, 1042, [c], size: 10pt)
   txt(914, 1042, [d], size: 10pt)
-  mini-tripod(900, 610, [$x$:[$bar(1)$11]])
+  mini-tripod(900, 610, [$x$:[$overline(1)$11]])
 })

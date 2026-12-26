@@ -497,9 +497,9 @@ $hat(O)(U_k, X_k, Y_k) = 0.8U_k(y) + w_k$
 
 由于噪声可能在任意时间步增大估计值 $U_k$ 与不动点 $U^*$ 之间的误差，要保证收敛，我们需要逐步减小步长 $alpha_k$。第二条 Robbins–Monro 条件足以满足这一要求；借助它，可以通过更精细的论证证明归纳步骤。另一个挑战是，基例（即 $op("sup")_(k >= 0) norm(U_k - U^*)_infinity < oo$）不再显而易见；要证明这一事实，需要单独的论证。序列 $(U_k)_(k >= 0)$ 的这一性质称为稳定性，通常也是增量算法收敛性证明中较难处理的部分之一。
 
-本节最后给出一个对理解噪声如何影响算法至关重要的结果。在本章的分析中，只有该结果的证明需要用到高级概率论工具。*命题 6.4。* 设 $(Z_k)_(k >= 0)$ 是取值于 $bb(R)^m$ 的随机变量序列，$(alpha_k)_(k >= 0)$ 是一组步长。给定 $bar(Z)_0 = 0$，考虑由下式定义的序列：
+本节最后给出一个对理解噪声如何影响算法至关重要的结果。在本章的分析中，只有该结果的证明需要用到高级概率论工具。*命题 6.4。* 设 $(Z_k)_(k >= 0)$ 是取值于 $bb(R)^m$ 的随机变量序列，$(alpha_k)_(k >= 0)$ 是一组步长。给定 $overline(Z)_0 = 0$，考虑由下式定义的序列：
 
-$bar(Z)_(k+1) = (1 - alpha_k)bar(Z)_k + alpha_k Z_k$
+$overline(Z)_(k+1) = (1 - alpha_k)overline(Z)_k + alpha_k Z_k$
 
 假设下列条件以概率 $1$ 成立：
 
@@ -507,15 +507,15 @@ $bb(E)[Z_k | Z_(0:k-1), alpha_(0:k)] = 0, quad op("sup")_(k >= 0) bb(E)[norm(Z_k
 
 $sum_(k=0)^oo alpha_k = oo, quad sum_(k=0)^oo alpha_k^2 < oo$
 
-那么 $bar(Z)_k arrow.r 0$，且该结论以概率 $1$ 成立。
+那么 $overline(Z)_k arrow.r 0$，且该结论以概率 $1$ 成立。
 
 证明见注记 6.2；这里我们提供一些无需查阅证明便能获得的直觉。
 
-首先，可以将此结果与强大数定律联系起来。展开 $bar(Z)_k$ 的定义可得：
+首先，可以将此结果与强大数定律联系起来。展开 $overline(Z)_k$ 的定义可得：
 
-$bar(Z)_k = (1 - alpha_k) dot ... dot (1 - alpha_1)alpha_0 Z_0 + (1 - alpha_k) dot ... dot (1 - alpha_2)alpha_1 Z_1 + ... + alpha_k Z_k$
+$overline(Z)_k = (1 - alpha_k) dot ... dot (1 - alpha_1)alpha_0 Z_0 + (1 - alpha_k) dot ... dot (1 - alpha_2)alpha_1 Z_1 + ... + alpha_k Z_k$
 
-因此，$bar(Z)_k$ 是均值为零的项 $(Z_l)_(l=0)^k$ 的加权平均。如果 $alpha_k = 1/(k + 1)$，那么就得到强大数定律中出现的通常的均匀加权平均。我们还注意到，与标准的强大数定律不同，噪声项 $(Z_l)_(l=0)^k$ 不一定相互独立。尽管如此，我们仍有理由认为，这个序列应当表现出与强大数定律中那些平均值相似的行为。这也进一步帮助我们理解
+因此，$overline(Z)_k$ 是均值为零的项 $(Z_l)_(l=0)^k$ 的加权平均。如果 $alpha_k = 1/(k + 1)$，那么就得到强大数定律中出现的通常的均匀加权平均。我们还注意到，与标准的强大数定律不同，噪声项 $(Z_l)_(l=0)^k$ 不一定相互独立。尽管如此，我们仍有理由认为，这个序列应当表现出与强大数定律中那些平均值相似的行为。这也进一步帮助我们理解
 
 具体而言，这里用到的是超鞅收敛定理；该结果是 Robbins–Siegmund 定理（Robbins 和 Siegmund，1971）的一个特例。
 
@@ -527,9 +527,9 @@ $bar(Z)_k = (1 - alpha_k) dot ... dot (1 - alpha_1)alpha_0 Z_0 + (1 - alpha_k) d
 
 其次，对于熟悉随机梯度下降的读者，我们可以将更新方案改写为
 
-$bar(Z)_(k+1) = bar(Z)_k + alpha_k (-bar(Z)_k + Z_k).$
+$overline(Z)_(k+1) = overline(Z)_k + alpha_k (-overline(Z)_k + Z_k).$
 
-这是针对损失函数 $L(bar(Z)_k) = 1/2 ||bar(Z)_k||^2$ 的随机梯度更新（该函数的最小值在原点处取得）。该损失函数的负梯度为 $-bar(Z)_k$，$Z_k$ 是对该梯度的零均值扰动，而 $alpha_k$ 是更新所用的步长。因此，命题 6.4 可以解释为：在步长和噪声满足必要条件时，针对这个特定损失函数的随机梯度下降会收敛到原点。或许令人意外的是，只要理解随机梯度下降在这个特定情形下的行为，就足以理解式 (6.18) 所表达的一般算法类。
+这是针对损失函数 $L(overline(Z)_k) = 1/2 ||overline(Z)_k||^2$ 的随机梯度更新（该函数的最小值在原点处取得）。该损失函数的负梯度为 $-overline(Z)_k$，$Z_k$ 是对该梯度的零均值扰动，而 $alpha_k$ 是更新所用的步长。因此，命题 6.4 可以解释为：在步长和噪声满足必要条件时，针对这个特定损失函数的随机梯度下降会收敛到原点。或许令人意外的是，只要理解随机梯度下降在这个特定情形下的行为，就足以理解式 (6.18) 所表达的一般算法类。
 
 
 == 增量算法的收敛性\*
@@ -574,40 +574,40 @@ $ op("sup")_(k >= 0) lr(|| U_k ||)_infinity < B $
 
 $ lr(|| O U ||)_infinity <= lr(|| O U - U^* ||)_infinity + lr(|| U^* ||)_infinity <= beta lr(|| U - U^* ||)_infinity + lr(|| U^* ||)_infinity <= beta lr(|| U ||)_infinity + D, $
 
-其中 $D = (1 + beta) lr(|| U^\* ||)_infinity$。取 $bar(B) > D / (1 - beta)$，使得 $bar(B) > beta bar(B) + D$，并定义 $psi in (beta, 1)$，使得 $beta bar(B) + D = psi bar(B)$。于是，对于任意满足 $lr(|| U ||)_infinity >= bar(B)$ 的 $U$，都有
+其中 $D = (1 + beta) lr(|| U^\* ||)_infinity$。取 $overline(B) > D / (1 - beta)$，使得 $overline(B) > beta overline(B) + D$，并定义 $psi in (beta, 1)$，使得 $beta overline(B) + D = psi overline(B)$。于是，对于任意满足 $lr(|| U ||)_infinity >= overline(B)$ 的 $U$，都有
 
-$ lr(|| O U ||)_infinity <= beta lr(|| U ||)_infinity + D = beta lr(|| U ||)_infinity + (psi - beta) bar(B) <= beta lr(|| U ||)_infinity + (psi - beta) lr(|| U ||)_infinity = psi lr(|| U ||)_infinity. $
+$ lr(|| O U ||)_infinity <= beta lr(|| U ||)_infinity + D = beta lr(|| U ||)_infinity + (psi - beta) overline(B) <= beta lr(|| U ||)_infinity + (psi - beta) lr(|| U ||)_infinity = psi lr(|| U ||)_infinity. $
 
-其次，我们按如下方式构造一列界 $(bar(B)_k)_(k >= 0)$，使其与迭代序列 $(U_k)_(k >= 0)$ 相关。引入 $1 + epsilon = psi^(-1)$，即上面压缩因子 $psi$ 的倒数，会使后续推导更加方便。令 $bar(B)_0 = max(bar(B), lr(|| U_0 ||)_infinity)$，并递归定义
+其次，我们按如下方式构造一列界 $(overline(B)_k)_(k >= 0)$，使其与迭代序列 $(U_k)_(k >= 0)$ 相关。引入 $1 + epsilon = psi^(-1)$，即上面压缩因子 $psi$ 的倒数，会使后续推导更加方便。令 $overline(B)_0 = max(overline(B), lr(|| U_0 ||)_infinity)$，并递归定义
 
-$ bar(B)_(k+1) = cases(bar(B)_k & "若" lr(|| U_(k+1) ||)_infinity <= (1 + epsilon) bar(B)_k, min{(1 + epsilon)^l bar(B)_0 : l in bb(N)^+, lr(|| U_(k+1) ||)_infinity <= (1 + epsilon)^l bar(B)_0} & "否则"). $
+$ overline(B)_(k+1) = cases(overline(B)_k & "若" lr(|| U_(k+1) ||)_infinity <= (1 + epsilon) overline(B)_k, min{(1 + epsilon)^l overline(B)_0 : l in bb(N)^+, lr(|| U_(k+1) ||)_infinity <= (1 + epsilon)^l overline(B)_0} & "否则"). $
 
-因此，$(bar(B)_k)_(k >= 0)$ 为 $(lr(|| U_k ||)_infinity)_(k >= 0)$ 构成了一种较宽松的“上包络”：只有当某个范数至少超过前一界 $bar(B)_k$ 的 $(1 + epsilon)$ 倍时，这个上界才会更新。注意，$(lr(|| U_k ||)_infinity)_(k >= 0)$ 无界，当且仅当 $bar(B)_k -> oo$。
+因此，$(overline(B)_k)_(k >= 0)$ 为 $(lr(|| U_k ||)_infinity)_(k >= 0)$ 构成了一种较宽松的“上包络”：只有当某个范数至少超过前一界 $overline(B)_k$ 的 $(1 + epsilon)$ 倍时，这个上界才会更新。注意，$(lr(|| U_k ||)_infinity)_(k >= 0)$ 无界，当且仅当 $overline(B)_k -> oo$。
 
-现在，我们利用 $(bar(B)_k)_(k >= 0)$ 定义一个“重新归一化”的噪声序列 $(tilde(w)_k)_(k >= 0)$，使其满足可以应用命题 6.4 的条件。令 $tilde(w)_k = w_k / bar(B)_k$，并递归定义 $tilde(W)_k$：令 $tilde(W)_0 = w_0$，且
+现在，我们利用 $(overline(B)_k)_(k >= 0)$ 定义一个“重新归一化”的噪声序列 $(tilde(w)_k)_(k >= 0)$，使其满足可以应用命题 6.4 的条件。令 $tilde(w)_k = w_k / overline(B)_k$，并递归定义 $tilde(W)_k$：令 $tilde(W)_0 = w_0$，且
 
 $ tilde(W)_(k+1)(x) = (1 - alpha_k(x)) tilde(W)_k(x) + alpha_k(x) tilde(w)_k(x). $
 
 由假设 6.6 可知，仍有 $bb(E)[tilde(w)_k | F_k] = 0$，并且 $bb(E)[lr(|| tilde(w)_k ||)_infinity^2 | F_k]$ 一致有界。利用假设 6.5，现在可以应用命题 6.4，从而得到 $tilde(W)_k -> 0$ 以概率 $1$ 成立。
 
-特别地，存在一个（随机）时刻 $K$，使得对所有 $k >= K$ 和 $x in cal(X)$，都有 $lr(|| tilde(W)_k(x) ||) < epsilon$。现在假设 $bar(B)_k -> oo$，还可以进一步选取 $K$，使得 $lr(|| U_K ||)_infinity <= bar(B)_K$。下面用归纳法证明，对所有 $k >= K$，均有
+特别地，存在一个（随机）时刻 $K$，使得对所有 $k >= K$ 和 $x in cal(X)$，都有 $lr(|| tilde(W)_k(x) ||) < epsilon$。现在假设 $overline(B)_k -> oo$，还可以进一步选取 $K$，使得 $lr(|| U_K ||)_infinity <= overline(B)_K$。下面用归纳法证明，对所有 $k >= K$，均有
 
-$ lr(|| U_k ||)_infinity <= (1 + epsilon) bar(B)_K "且" lr(|| U_k - W_k ||)_infinity < bar(B)_K, $
+$ lr(|| U_k ||)_infinity <= (1 + epsilon) overline(B)_K "且" lr(|| U_k - W_k ||)_infinity < overline(B)_K, $
 
 归纳基础由上述结论立即成立。
 
-对于归纳步骤，假设某个 $k >= K$ 满足 $lr(|| U_k ||)_infinity <= (1 + epsilon) bar(B)_K$ 且 $lr(|| U_k - W_k ||)_infinity < bar(B)_K$。注意到
+对于归纳步骤，假设某个 $k >= K$ 满足 $lr(|| U_k ||)_infinity <= (1 + epsilon) overline(B)_K$ 且 $lr(|| U_k - W_k ||)_infinity < overline(B)_K$。注意到
 
 $ lr(|| U_(k+1)(x) - W_(k+1)(x) ||) $
 $ = lr(|| (1 - alpha_k(x)) U_k(x) + alpha_k(x)(O U_k)(x) + alpha_k(x) w_k(x) - W_(k+1)(x) ||) $
 $ <= (1 - alpha_k(x)) lr(|| U_k(x) - W_k(x) ||) + alpha_k(x) lr(|| (O U_k)(x) ||) $
-$ <= (1 - alpha_k(x)) bar(B)_K + alpha_k(x)(beta lr(|| U_k ||)_infinity + D) $
-$ <= (1 - alpha_k(x)) bar(B)_K + alpha_k(x) psi (1 + epsilon) bar(B)_K $
-$ <= bar(B)_K. $
+$ <= (1 - alpha_k(x)) overline(B)_K + alpha_k(x)(beta lr(|| U_k ||)_infinity + D) $
+$ <= (1 - alpha_k(x)) overline(B)_K + alpha_k(x) psi (1 + epsilon) overline(B)_K $
+$ <= overline(B)_K. $
 
 此外，
 
-$ lr(|| U_(k+1) ||)_infinity <= lr(|| U_(k+1) - W_(k+1) ||)_infinity + lr(|| W_(k+1) ||)_infinity <= bar(B)_K + epsilon bar(B)_K = (1 + epsilon) bar(B)_K, $
+$ lr(|| U_(k+1) ||)_infinity <= lr(|| U_(k+1) - W_(k+1) ||)_infinity + lr(|| W_(k+1) ||)_infinity <= overline(B)_K + epsilon overline(B)_K = (1 + epsilon) overline(B)_K, $
 
 如所需。
 
@@ -863,27 +863,27 @@ $L_tau(theta) = L_tau(theta') < L_tau(theta'')$。
 
 根据随机梯度下降收敛性的标准论证，在适当条件下即可得出收敛性；例如，参见 Kushner 和 Yin（2003）。⁴
 
-注记 6.2（命题 6.4 的证明）。我们的目标是证明 $‖bar(Z)_k‖_2^2$ 的行为类似于非负超鞅，由此可依据超鞅收敛定理得出收敛性（例如，参见 Billingsley，2012）。首先，我们递归地表示序列各项的欧几里得范数平方。记 $F_k = sigma(Z_(0:k-1), alpha_(0:k))$：
+注记 6.2（命题 6.4 的证明）。我们的目标是证明 $‖overline(Z)_k‖_2^2$ 的行为类似于非负超鞅，由此可依据超鞅收敛定理得出收敛性（例如，参见 Billingsley，2012）。首先，我们递归地表示序列各项的欧几里得范数平方。记 $F_k = sigma(Z_(0:k-1), alpha_(0:k))$：
 
-$bb(E)[‖bar(Z)_(k+1)(x)‖_2^2 | F_k] = bb(E)[‖(1 - alpha_k) bar(Z)_k + alpha_k Z_k‖_2^2 | F_k]$
+$bb(E)[‖overline(Z)_(k+1)(x)‖_2^2 | F_k] = bb(E)[‖(1 - alpha_k) overline(Z)_k + alpha_k Z_k‖_2^2 | F_k]$
 
-$= (1 - alpha_k)^2 ‖bar(Z)_k‖_2^2 + alpha_k^2 bb(E)[‖Z_k‖_2^2 | F_k] quad (a)$
+$= (1 - alpha_k)^2 ‖overline(Z)_k‖_2^2 + alpha_k^2 bb(E)[‖Z_k‖_2^2 | F_k] quad (a)$
 
-$<= (1 - alpha_k)^2 ‖bar(Z)_k‖_2^2 + alpha_k^2 B quad (b)$
+$<= (1 - alpha_k)^2 ‖overline(Z)_k‖_2^2 + alpha_k^2 B quad (b)$
 
-#eqn("6.29")[$ <= (1 - alpha_k)‖bar(Z)_k‖_2^2 + alpha_k^2 B . $]
+#eqn("6.29")[$ <= (1 - alpha_k)‖overline(Z)_k‖_2^2 + alpha_k^2 B . $]
 
 这里，(a) 是通过展开范数平方并利用 $bb(E)[Z_k | F_k] = 0$ 得出的；(b) 则来自序列 $(Z_k)_(k >= 0)$ 的条件方差有界，其中 $B$ 是这些方差的一个上界。
 
 由于右侧存在加项 $alpha_k^2 B$，这一不等式并不能确立超鞅性质。不过，可以运用 Robbins–Siegmund 定理（Robbins 和 Siegmund，1971）背后的思想来处理这一项。首先构造序列
 
-$Lambda_k = ‖bar(Z)_k‖_2^2 + sum_(s=0)^(k-1) alpha_s ‖bar(Z)_s‖_2^2 - B sum_(s=0)^(k-1) alpha_s^2 .$
+$Lambda_k = ‖overline(Z)_k‖_2^2 + sum_(s=0)^(k-1) alpha_s ‖overline(Z)_s‖_2^2 - B sum_(s=0)^(k-1) alpha_s^2 .$
 
 由上面的不等式 (6.29) 可知，$(Lambda_k)_(k >= 0)$ 是一个超鞅，但它不一定具有一致的下界，因此仍无法应用超鞅收敛定理。对每个 $q in bb(N)$，定义停时
 
 $t_q = op("inf") {k >= 0 : B sum_(s=0)^(k-1) alpha_s^2 > q}$
 
-（约定 $op("inf") emptyset = oo$）。每个停时过程 $(Lambda_(k and t_q))_(k >= 0)$ 都是下界为 $-q$ 的超鞅，因此根据超鞅收敛定理，每个这样的过程都以概率 $1$ 收敛。然而，根据假设，$sum_(s=0)^oo alpha_s^2 < oo$ 以概率 $1$ 成立，因此以概率 $1$，当 $q$ 足够大时 $t_q = oo$，从而 $Lambda_k$ 以概率 $1$ 收敛。又根据假设，$sum_(k=0)^oo alpha_k = oo$ 以概率 $1$ 成立。为了使 $Lambda_k$ 收敛到有限极限，必然有 $‖bar(Z)_k‖_2^2 arrow.r 0$（当 $k arrow.r oo$），至此得证。尽管论证过程稍显繁琐，习题 6.13 展示了这一论证的必要性。⁴
+（约定 $op("inf") emptyset = oo$）。每个停时过程 $(Lambda_(k and t_q))_(k >= 0)$ 都是下界为 $-q$ 的超鞅，因此根据超鞅收敛定理，每个这样的过程都以概率 $1$ 收敛。然而，根据假设，$sum_(s=0)^oo alpha_s^2 < oo$ 以概率 $1$ 成立，因此以概率 $1$，当 $q$ 足够大时 $t_q = oo$，从而 $Lambda_k$ 以概率 $1$ 收敛。又根据假设，$sum_(k=0)^oo alpha_k = oo$ 以概率 $1$ 成立。为了使 $Lambda_k$ 收敛到有限极限，必然有 $‖overline(Z)_k‖_2^2 arrow.r 0$（当 $k arrow.r oo$），至此得证。尽管论证过程稍显繁琐，习题 6.13 展示了这一论证的必要性。⁴
 
 
 == 文献评注

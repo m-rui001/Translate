@@ -90,13 +90,13 @@ SNR 通常以分贝表示：$"SNR"_"dB" = 10 log_10 "SNR"$。SNR 为使用滤波
 
 *移动平均*(moving average)是另一种简单滤波方法。假定噪声均值为零，移动平均滤波器可以简单地通过对若干先前测量样本求平均来估计真值：
 
-$ bar(X) = 1/n sum_(i=t-n)^t X_i, $ <eq24.3>
+$ overline(X) = 1/n sum_(i=t-n)^t X_i, $ <eq24.3>
 
-其中 $bar(X)$ 是滤波值，$X_i$ 是 $i$ 处的值，$t$ 是当前时间，$n$ 是窗口大小。这种方法的缺点是如果传感器采样频率低，其响应可能感觉“滞后”。
+其中 $overline(X)$ 是滤波值，$X_i$ 是 $i$ 处的值，$t$ 是当前时间，$n$ 是窗口大小。这种方法的缺点是如果传感器采样频率低，其响应可能感觉“滞后”。
 
 *单指数平滑*(single exponential smoothing)，也称为一阶平滑，是另一种平滑技术：
 
-$ bar(X)_i = alpha X_i + (1 - alpha) bar(X)_(i-1), $ <eq24.4>
+$ overline(X)_i = alpha X_i + (1 - alpha) overline(X)_(i-1), $ <eq24.4>
 
 其中 $alpha$ 是平滑因子 $0 < alpha < 1$。想法是控制较旧传感器读数的贡献。当平滑因子 $alpha$ 增加时，滤波值更接近最新传感器值。当它减少时，有更多滞后但更少抖动。在双指数平滑中，平滑被执行两次以处理信号中的二次趋势。
 
@@ -111,9 +111,9 @@ $ bar(X)_i = alpha X_i + (1 - alpha) bar(X)_(i-1), $ <eq24.4>
 
 $ alpha = 1/(1 + tau/T_e), $ <eq24.5>
 
-其中 $tau = 1 \/ (2 pi f_c)$ 且 $f_c = f_(c min) + beta |dot(bar(X))_i|$。滤波值变为
+其中 $tau = 1 \/ (2 pi f_c)$ 且 $f_c = f_(c min) + beta |dot(overline(X))_i|$。滤波值变为
 
-$ bar(X)_i = (X_i + tau/T_e dot bar(X)_(i-1)) alpha. $ <eq24.6>
+$ overline(X)_i = (X_i + tau/T_e dot overline(X)_(i-1)) alpha. $ <eq24.6>
 
 这些方程背后的直觉是：当光标快速移动时，光标响应性保持高，而当鼠标缓慢移动时，准确性保持高。
 ])

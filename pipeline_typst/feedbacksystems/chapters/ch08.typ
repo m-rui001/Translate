@@ -298,13 +298,13 @@ $frac( dif hat (x), dif t) = (A - B K - L C)hat(x) + L y + B k_"f" r = mat(-l_1 
 
 === 线性系统的卡尔曼分解
 
-在本章和前一章中，我们已经看到线性输入/输出系统的两个基本性质是能达性和能观性。事实证明，这两个性质可用于对系统的动力学进行分类。关键结果是卡尔曼分解定理，该定理指出线性系统可以划分为四个子系统：$ Sigma_("ro")$——既能达又能观，$ Sigma_(r bar(o))$——能达但不能观，$ Sigma_(bar(r) o)$——不能达但能观，以及 $ Sigma_(bar(r) bar(o))$——既不能达也不能观。我们首先考虑只有一个输入和一个输出且矩阵 $A$ 具有互异特征值的特殊情形。在此情形下，可以找到一组坐标使得 $A$ 矩阵为对角阵，并且通过对状态进行适当的重新排列，系统可以写成
+在本章和前一章中，我们已经看到线性输入/输出系统的两个基本性质是能达性和能观性。事实证明，这两个性质可用于对系统的动力学进行分类。关键结果是卡尔曼分解定理，该定理指出线性系统可以划分为四个子系统：$ Sigma_("ro")$——既能达又能观，$ Sigma_(r overline(o))$——能达但不能观，$ Sigma_(overline(r) o)$——不能达但能观，以及 $ Sigma_(overline(r) overline(o))$——既不能达也不能观。我们首先考虑只有一个输入和一个输出且矩阵 $A$ 具有互异特征值的特殊情形。在此情形下，可以找到一组坐标使得 $A$ 矩阵为对角阵，并且通过对状态进行适当的重新排列，系统可以写成
 
-#eqn("8.19")[$ frac( dif x, dif t) = mat(A_"ro", 0, 0, 0; 0, A_(r bar(o)), 0, 0; 0, 0, A_(bar(r) o), 0; 0, 0, 0, A_(bar(r) bar(o)))x + mat(B_("ro"); B_(r bar(o)); 0; 0)u, $]
+#eqn("8.19")[$ frac( dif x, dif t) = mat(A_"ro", 0, 0, 0; 0, A_(r overline(o)), 0, 0; 0, 0, A_(overline(r) o), 0; 0, 0, 0, A_(overline(r) overline(o)))x + mat(B_("ro"); B_(r overline(o)); 0; 0)u, $]
 
-$y = mat(C_("ro"), 0, C_(bar(r) o), 0)x + D u.$
+$y = mat(C_("ro"), 0, C_(overline(r) o), 0)x + D u.$
 
-所有满足 $B_k != 0$ 的状态 $x_k$ 都是能达的，所有满足 $C_k != 0$ 的状态都是能观的。若将初始状态设为零（或者等价地，在 $A$ 稳定时考察稳态响应），则由 $x_(bar(r) o)$ 和 $x_(bar(r) bar(o))$ 给出的状态将为零，且 $x_(r bar(o))$ 不影响输出。因此，输出 $y$ 可由系统
+所有满足 $B_k != 0$ 的状态 $x_k$ 都是能达的，所有满足 $C_k != 0$ 的状态都是能观的。若将初始状态设为零（或者等价地，在 $A$ 稳定时考察稳态响应），则由 $x_(overline(r) o)$ 和 $x_(overline(r) overline(o))$ 给出的状态将为零，且 $x_(r overline(o))$ 不影响输出。因此，输出 $y$ 可由系统
 
 $frac(d x_("ro"), d t) = A_("ro") x_("ro") + B_("ro") u, quad y = C_("ro") x_("ro") + D u$
 
@@ -314,7 +314,7 @@ $frac(d x_("ro"), d t) = A_("ro") x_("ro") + B_("ro") u, quad y = C_("ro") x_("r
 
 卡尔曼分解的一般情形更为复杂，需要一些额外的线性代数知识；参见 Kalman、Ho 和 Narendra 的原始论文 [176]。关键结果是状态空间仍可分解为四个部分，但存在额外的耦合，使得方程具有如下形式
 
-$frac(d x, d t) = mat(A_("ro"), 0, *, 0; *, A_(r bar(o)), *, *; 0, 0, A_(bar(r) o), 0; 0, 0, *, A_(bar(r) bar(o))) x + mat(B_("ro"); B_(r bar(o)); 0; 0) u, quad y = mat(C_("ro"), 0, C_(bar(r) o), 0) x,$
+$frac(d x, d t) = mat(A_("ro"), 0, *, 0; *, A_(r overline(o)), *, *; 0, 0, A_(overline(r) o), 0; 0, 0, *, A_(overline(r) overline(o))) x + mat(B_("ro"); B_(r overline(o)); 0; 0) u, quad y = mat(C_("ro"), 0, C_(overline(r) o), 0) x,$
 
 其中 $*$ 表示适当维数的分块矩阵。若 $x_("ro")(0) = 0$，则系统的输入/输出响应由
 
@@ -336,7 +336,7 @@ $frac(d hat(x), d t) = A hat(x) + B u + L(y - C hat(x)), quad u = -K hat(x) + k_
 
 $frac(d mat(x; tilde(x)), d t) = mat(A - B K, B K; 0, A - L C) mat(x; tilde(x)) + mat(B k_f; 0) r, quad y = mat(C, 0) mat(x; tilde(x)),$
 
-这是一个卡尔曼分解，类似于图 8.9b 所示，但只有两个子系统 $ Sigma_("ro")$ 和 $ Sigma_(bar(r) o)$。子系统 $ Sigma_("ro")$（状态为 $x$）是能达且能观的，而子系统 $ Sigma_(bar(r) o)$（状态为 $tilde(x)$）是不能达的但能观的。状态 $tilde(x)$ 不能从参考信号 $r$ 到达是很自然的，因为设计一个参考信号的变化能产生观测器误差的系统是没有意义的。参考信号 $r$ 与输出 $y$ 之间的关系为
+这是一个卡尔曼分解，类似于图 8.9b 所示，但只有两个子系统 $ Sigma_("ro")$ 和 $ Sigma_(overline(r) o)$。子系统 $ Sigma_("ro")$（状态为 $x$）是能达且能观的，而子系统 $ Sigma_(overline(r) o)$（状态为 $tilde(x)$）是不能达的但能观的。状态 $tilde(x)$ 不能从参考信号 $r$ 到达是很自然的，因为设计一个参考信号的变化能产生观测器误差的系统是没有意义的。参考信号 $r$ 与输出 $y$ 之间的关系为
 
 $frac(d x, d t) = (A - B K)x + B k_f r, quad y = C x,$
 
@@ -358,7 +358,7 @@ $E(v[k]) = 0, quad E(w[k]) = 0, quad E(v[k] v^T[j]) = cases(0 & "若" k != j, R_
 
 的零均值高斯白噪声过程。$E(v[k])$ 表示 $v[k]$ 的期望值，$E(v[k] v^T[j])$ 是协方差矩阵。矩阵 $R_v$ 和 $R_w$ 分别是过程扰动 $v$ 和测量噪声 $w$ 的协方差矩阵。（若扰动不影响所有状态，则允许 $R_v$ 为奇异矩阵。）我们假设初始条件也建模为高斯随机变量，满足
 
-$E(x[0]) = bar(x)_0, quad E((x[0] - bar(x)_0)(x[0] - bar(x)_0)^T) = P_0.$
+$E(x[0]) = overline(x)_0, quad E((x[0] - overline(x)_0)(x[0] - overline(x)_0)^T) = P_0.$
 
 我们希望找到使均方误差
 
@@ -376,7 +376,7 @@ $L[k] = A P[k] C^T (R_w + C P[k] C^T)^(-1),$
 
 其中
 
-$P[k+1] = (A - L C) P[k] (A - L C)^T + R_v + L R_w L^T, quad P[0] = E((x[0] - bar(x)_0)(x[0] - bar(x)_0)^T).$
+$P[k+1] = (A - L C) P[k] (A - L C)^T + R_v + L R_w L^T, quad P[0] = E((x[0] - overline(x)_0)(x[0] - overline(x)_0)^T).$
 
 在证明该结果之前，我们先思考其形式和功能。首先，注意卡尔曼滤波器具有递推滤波器的形式：给定时刻 $k$ 的均方误差 $P[k] = E((x[k] - hat(x)[k])(x[k] - hat(x)[k])^T)$，我们可以计算估计值和误差如何变化。因此我们不需要跟踪输出的旧值。此外，卡尔曼滤波器给出估计值 $hat(x)[k]$ 和误差协方差 $P[k]$，因此我们可以看到估计的可靠程度。还可以证明，卡尔曼滤波器提取了关于输出数据的最大可能信息。如果我们构造测量输出与估计输出之间的残差
 

@@ -682,13 +682,13 @@ KL）来训练提议分布。
 具体而言，在唤醒-睡眠算法的"睡眠阶段"，它训练推断网络，使其匹配已学习生成模型的后验
 $p \( X \| Y \; theta \)$，并对来自生成模型的样本 $p \( Y \; theta \)$
 取平均。
-$  & - nabla_phi.alt med bb(E)_(p \( Y thin \; thin theta \)) [upright("KL") #scale(x: 120%, y: 120%)[\(] p \( X divides Y \; theta \) med #scale(x: 120%, y: 120%)[parallel] med q \( X divides Y \; phi.alt \) #scale(x: 120%, y: 120%)[\)]]\
+$  & - nabla_phi.alt med bb(E)_(p \( Y thin \; thin theta \)) [upright("KL") #scale(x: 120%, y: 120%)[\(] p \( X divides Y \; theta \) med #scale(x: 120%, y: 120%)[$parallel$] med q \( X divides Y \; phi.alt \) #scale(x: 120%, y: 120%)[\)]]\
  & #h(2em) #h(2em) = bb(E)_(p \( Y thin \; thin theta \) med p \( X divides Y thin \; thin theta \)) [- nabla_phi.alt log frac(p \( X divides Y \; theta \), q \( X divides Y \; phi.alt \))]\
  & #h(2em) #h(2em) = bb(E)_(p \( Y \, X thin \; thin theta \)) [nabla_phi.alt log q \( X divides Y \; phi.alt \)] . $
 通过对来自模型的 $Y$
 取平均，这个梯度很容易估计，因为我们始终可以从联合分布中生成样本
 $Y^b \, X^b tilde.op p \( Y \, X \; theta \)$。
-$ nabla_phi.alt #h(0em) bb(E)_(p \( Y \; theta \)) #h(-1em) [upright("KL") #scale(x: 120%, y: 120%)[\(] p \( X thin \| thin Y \; theta \) thin #scale(x: 120%, y: 120%)[parallel] thin q \( X thin \| thin Y \; phi.alt \) #scale(x: 120%, y: 120%)[\)]] tilde.eq 1 / B sum_(b = 1)^B nabla_phi.alt #h(0em) log q \( X^b thin \| thin Y^b \; phi.alt \) . $
+$ nabla_phi.alt #h(0em) bb(E)_(p \( Y \; theta \)) #h(-1em) [upright("KL") #scale(x: 120%, y: 120%)[\(] p \( X thin \| thin Y \; theta \) thin #scale(x: 120%, y: 120%)[$parallel$] thin q \( X thin \| thin Y \; phi.alt \) #scale(x: 120%, y: 120%)[\)]] tilde.eq 1 / B sum_(b = 1)^B nabla_phi.alt #h(0em) log q \( X^b thin \| thin Y^b \; phi.alt \) . $
 
 #strong[重加权唤醒-睡眠]~虽然唤醒-睡眠是一种完全有效的学习算法，但在学习初期，推断网络获得的学习信号可能相当差，因为模型起初可能还不够好，无法在真实数据分布附近生成样本。这一问题可能严重到也会对模型学习产生负面影响，因为用于学习模型参数的较差近似后验样本可能导致有偏梯度等问题。[13]
 提出的#emph[重加权]唤醒-睡眠算法通过修改唤醒-睡眠算法，使其全程使用重要性加权，尤其是在唤醒阶段对
@@ -700,7 +700,7 @@ $ w^(b \, l) & = frac(p \( Y^b \, X^(b \, l) \; theta \), q \( X^(b \, l) thin \
 $ bb(E)_(p^(upright("data")) \( Y \)) #h(-1em) [nabla_theta #h(0em) log p \( Y \; theta \)] tilde.eq 1 / B sum_(b = 1)^B sum_(l = 1)^L frac(w^(b \, l), sum_(l' = 1)^L w^(b \, l')) nabla_theta log p \( Y^b \, X^(b \, l) \; theta \) . $
 类似地，重加权唤醒-睡眠以类似于公式~（8.24） 的方式最小化期望包含式 KL
 散度，
-$  & bb(E)_(p^(upright("data")) \( Y \)) #h(-1em) [- nabla_phi.alt med upright("KL") #scale(x: 120%, y: 120%)[\(] p \( X thin \| thin Y \; theta \) thin #scale(x: 120%, y: 120%)[parallel] thin q \( X thin \| thin Y \; phi.alt \) #scale(x: 120%, y: 120%)[\)]] tilde.eq\
+$  & bb(E)_(p^(upright("data")) \( Y \)) #h(-1em) [- nabla_phi.alt med upright("KL") #scale(x: 120%, y: 120%)[\(] p \( X thin \| thin Y \; theta \) thin #scale(x: 120%, y: 120%)[$parallel$] thin q \( X thin \| thin Y \; phi.alt \) #scale(x: 120%, y: 120%)[\)]] tilde.eq\
  & #h(2em) #h(2em) 1 / B sum_(b = 1)^B sum_(l = 1)^L frac(w^(b \, l), sum_(l' = 1)^L w^(b \, l')) nabla_phi.alt log q \( X^(b \, l) divides Y^b \; phi.alt \) . $
 唤醒阶段对 $theta$
 的更新不同于原始唤醒-睡眠算法中的更新：我们使用重要性采样来近似边缘似然的梯度，而不是计算下界的梯度；如前所述，这会降低梯度估计的偏差。唤醒阶段对

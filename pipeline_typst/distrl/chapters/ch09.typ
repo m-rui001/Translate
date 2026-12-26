@@ -421,29 +421,29 @@ $nabla_(w_i) rho_(tau_i)(r + gamma phi(x')^T w_i - phi(x)^T w_i) != (tau_i - 1{g
 
 $eta_w(x) = sum_(i=1)^m p_i(x, w) delta_(theta_i)$
 
-描述的是一个合法的概率分布。因此，我们构造样本目标 $bar(eta)(x)$：
+描述的是一个合法的概率分布。因此，我们构造样本目标 $overline(eta)(x)$：
 
-$bar(eta)(x) = Pi^c((b_(r,gamma))_("#") eta_w(x')) = Pi^c(sum_(i=1)^m p_i(x', w) delta_(r + gamma theta_i))$
-$= sum_(i=1)^m bar(p)_i delta_(theta_i),$
+$overline(eta)(x) = Pi^c((b_(r,gamma))_("#") eta_w(x')) = Pi^c(sum_(i=1)^m p_i(x', w) delta_(r + gamma theta_i))$
+$= sum_(i=1)^m overline(p)_i delta_(theta_i),$
 
-其中，$bar(p)_i$ 表示样本目标 $bar(eta)(x)$ 在位置 $theta_i$ 上分配的概率。用 CTD 系数（式 (6.10)）表示时，概率 $bar(p)_i$ 为
+其中，$overline(p)_i$ 表示样本目标 $overline(eta)(x)$ 在位置 $theta_i$ 上分配的概率。用 CTD 系数（式 (6.10)）表示时，概率 $overline(p)_i$ 为
 
-$bar(p)_i = sum_(j=1)^m zeta_(i,j)(r) p_j(x', w).$
+$overline(p)_i = sum_(j=1)^m zeta_(i,j)(r) p_j(x', w).$
 
-与分位数回归一样，我们通过梯度下降过程调整权重 $w$。这里，我们使用 $eta_w(x)$ 与 $bar(eta)(x)$ 之间的交叉熵损失：#eqn("9.18")[$ L(w) = -sum_(i=1)^m bar(p)_i log p_i(x, w). $]
+与分位数回归一样，我们通过梯度下降过程调整权重 $w$。这里，我们使用 $eta_w(x)$ 与 $overline(eta)(x)$ 之间的交叉熵损失：#eqn("9.18")[$ L(w) = -sum_(i=1)^m overline(p)_i log p_i(x, w). $]
 
 结合 softmax 函数，式 (9.18) 可写为
 
-$L(w) = -sum_(i=1)^m bar(p)_i (phi(x)^T w_i - log(sum_(j=1)^m e^(phi(x)^T w_j))).$
+$L(w) = -sum_(i=1)^m overline(p)_i (phi(x)^T w_i - log(sum_(j=1)^m e^(phi(x)^T w_j))).$
 
 经过一些代数运算，并再次应用链式法则，可得损失关于权重 $w_i$ 的梯度为
 
-$nabla_(w_i) L(w) = -(bar(p)_i - p_i(x, w)) phi(x).$
+$nabla_(w_i) L(w) = -(overline(p)_i - p_i(x, w)) phi(x).$
 
 沿该梯度的反方向调整权重，即可得到更新规则
 
-$w_i arrow.l w_i + alpha (bar(p)_i - p_i(x, w)) phi(x).$
-#eqn("9.19")[$ quad underbrace((bar(p)_i - p_i(x, w)) phi(x))_("CTD 误差") $]
+$w_i arrow.l w_i + alpha (overline(p)_i - p_i(x, w)) phi(x).$
+#eqn("9.19")[$ quad underbrace((overline(p)_i - p_i(x, w)) phi(x))_("CTD 误差") $]
 
 选择交叉熵损失是合理的，因为它是与 softmax 函数相匹配的损失函数，而且二者结合后会得到一个凸目标（Auer 等，1995；另见 Bishop，2006，第 4.3.6 节）。
 
@@ -784,13 +784,13 @@ $norm(Pi_phi u' - Pi_phi u)_2 <= norm(u' - u)_2 quad "但" quad norm(Pi_phi u' -
 习题 9.8. 设 $xi_0$ 为某个初始分布，$pi$ 为一个策略。定义折扣状态访问分布
 
 $
-bar(xi)(x^prime) = (1 - gamma) xi_0(x^prime) + gamma sum_(x in cal(X)) P_pi(X^prime = x^prime | X = x) bar(xi)(x), quad forall x^prime in cal(X).
+overline(xi)(x^prime) = (1 - gamma) xi_0(x^prime) + gamma sum_(x in cal(X)) P_pi(X^prime = x^prime | X = x) overline(xi)(x), quad forall x^prime in cal(X).
 $
 
-沿用引出引理 9.6 的推理，证明投影贝尔曼算子 $Pi_(phi,bar(xi)) T^pi$ 在以 $bar(xi)$ 加权的 $L^2$ 度量下是一个 $gamma^(1/2)$-压缩映射：
+沿用引出引理 9.6 的推理，证明投影贝尔曼算子 $Pi_(phi,overline(xi)) T^pi$ 在以 $overline(xi)$ 加权的 $L^2$ 度量下是一个 $gamma^(1/2)$-压缩映射：
 
 $
-|| Pi_(phi,bar(xi)) T^pi ||_(bar(xi),2) <= gamma^(1/2).
+|| Pi_(phi,overline(xi)) T^pi ||_(overline(xi),2) <= gamma^(1/2).
 $
 
 习题 9.9. 设 $xi in cal(P)(cal(X))$。假设特征矩阵 $Phi in bb(R)^(cal(X) times n)$ 的列线性无关，并且对于所有 $x in cal(X)$ 都有 $xi(x) > 0$。证明，作为式 (9.2) 的解的唯一最优权重向量 $w^star$ 满足

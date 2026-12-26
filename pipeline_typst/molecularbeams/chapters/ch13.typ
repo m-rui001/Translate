@@ -59,12 +59,13 @@
   let ry = oy + a * calc.cos(t0) * calc.sin(ang) + b * calc.sin(t0) * calc.cos(ang)
   line((ox, oy), (rx, ry), stroke: (paint: rgb("#c0392b"), thickness: 1.4pt), mark: (end: "stealth", fill: rgb("#c0392b"), scale: 0.65))
   circle((rx, ry), radius: 0.1, fill: rgb("#c0392b"))
-  // 绿色轴向运动
+  // 绿色轴向运动（光滑正弦波）
   line((ox, oy), (ox, oy + 3.2), stroke: (paint: rgb("#2e8b57"), thickness: 1.2pt), mark: (both: "stealth", fill: rgb("#2e8b57"), scale: 0.55))
-  for k in range(0, 24) {
-    let xx = ox - 0.38 + k * 0.032
-    line((xx, oy + 2.15 + 0.12 * calc.sin(k * 1.1)), (ox - 0.38 + (k + 1) * 0.032, oy + 2.15 + 0.12 * calc.sin((k + 1) * 1.1)), stroke: (paint: rgb("#2e8b57"), thickness: 1.1pt))
-  }
+  let zpts = range(0, 49).map(k => {
+    let t = k / 48
+    (ox - 0.48 + t * 0.96, oy + 2.15 + 0.12 * calc.sin(t * 8 * calc.pi))
+  })
+  line(..zpts, stroke: (paint: rgb("#2e8b57"), thickness: 1.1pt))
   // 坐标三轴
   line((0.5, 0.4), (2.1, 1.1), stroke: (paint: black, thickness: 1.1pt), mark: (end: "stealth", fill: black, scale: 0.55))
   line((0.5, 0.4), (-0.5, 1.15), stroke: (paint: black, thickness: 1.1pt), mark: (end: "stealth", fill: black, scale: 0.55))
@@ -79,11 +80,13 @@
   content((ox - 1.95, oy + 1.05), text(size: 8pt, fill: rgb("#2a5bd7"))[$nu_-$])
   content((rx + 0.55, ry + 0.15), text(size: 8pt, fill: rgb("#2a5bd7"))[$nu_+$])
   content((ox + 0.55, oy + 2.85), text(size: 8pt, fill: rgb("#2e8b57"))[$nu_z$])
-  content((ox - 0.85, oy + 0.75), text(size: 8pt, fill: rgb("#c0392b"))[$rho_+$])
-  content((ox + 0.45, oy + 1.45), text(size: 8pt, fill: rgb("#2e8b57"))[$rho_z$])
-  content((ox + 0.35, oy - 0.55), text(size: 8pt, fill: rgb("#2a5bd7"))[$rho_-$])
-  // 从标注到小回旋圈的引线
-  line((ox + 1.75, oy - 1.95), (pts.at(28).at(0), pts.at(28).at(1)), stroke: (paint: rgb("#2a5bd7"), thickness: 0.7pt))
+  // 物理量标注：ρ_- 为磁控管轨道半径（中心到引导中心），ρ_+ 为小回旋半径，z 为轴向振幅
+  content((ox - 1.05, oy + 0.75), text(size: 8pt, fill: rgb("#c0392b"))[$rho_-$])
+  content((ox + 2.15, oy - 0.35), text(size: 8pt, fill: rgb("#2a5bd7"))[$rho_+$])
+  content((ox - 0.28, oy + 1.55), text(size: 8pt, fill: rgb("#2e8b57"))[$z$])
+  // 引线：磁控管运动 → 大椭圆轨道；修正回旋运动 → 小回旋圈
+  line((ox + 0.1, oy - 1.85), (ox + 0.43, oy - 1.08), mark: (end: "stealth", fill: rgb("#2a5bd7"), scale: 0.45), stroke: (paint: rgb("#2a5bd7"), thickness: 0.7pt))
+  line((ox + 2.15, oy - 1.85), (pts.at(58).at(0) + 0.05, pts.at(58).at(1) - 0.12), mark: (end: "stealth", fill: rgb("#2a5bd7"), scale: 0.45), stroke: (paint: rgb("#2a5bd7"), thickness: 0.7pt))
 }), width: 72%)
 
 == 3　由感应镜像电流探测单离子

@@ -20,7 +20,7 @@
   // ---------- (b) jXL ----------
   axes(280, 90)
   arr(u, (280, 90), (280, 28), col: bc, t: 1.6pt, scale: 0.5)
-  txt(u, 288, 42, "$bar(Z) = j X_L = j 2 pi f L$", size: 7pt, anchor: "left")
+  txt(u, 288, 42, "$overline(Z) = j X_L = j 2 pi f L$", size: 7pt, anchor: "left")
   // 电感符号
   rect(u, 290, 162, 304, 180, fill: dk, stroke: 0.5pt + dk)
   txt(u, 312, 172, "$L$", size: 7pt)
@@ -28,7 +28,7 @@
   // ---------- (c) -jXC ----------
   axes(110, 268)
   arr(u, (110, 268), (110, 332), col: bc, t: 1.6pt, scale: 0.5)
-  txt(u, 118, 318, "$bar(Z) = -j X_C = -j frac(1, 2 pi f C)$", size: 7pt, anchor: "left")
+  txt(u, 118, 318, "$overline(Z) = -j X_C = -j frac(1, 2 pi f C)$", size: 7pt, anchor: "left")
   // 电容符号
   ln(u, (160, 218), (160, 228), stroke: 0.8pt + dk)
   ln(u, (150, 228), (170, 228), stroke: 1.2pt + dk)
@@ -41,7 +41,7 @@
   arr(u, (280, 268), (320, 228), col: bc, t: 1.6pt, scale: 0.5)
   ln(u, (320, 268), (320, 228), stroke: 0.7pt + gray, dash: (4pt, 3pt))
   ln(u, (280, 228), (320, 228), stroke: 0.7pt + gray, dash: (4pt, 3pt))
-  txt(u, 288, 250, "$bar(Z) = R + j 2 pi f L$", size: 7pt)
+  txt(u, 288, 250, "$overline(Z) = R + j 2 pi f L$", size: 7pt)
   txt(u, 308, 216, "$Z = R + j 2 pi f L$", size: 7pt, anchor: "left")
   // L 与 R
   rect(u, 248, 322, 262, 338, fill: dk, stroke: 0.5pt + dk)

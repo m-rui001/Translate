@@ -47,7 +47,7 @@
   draw.line(P(80, 108), P(96, 116), stroke: 1.4pt + ink)
   draw.line(P(628, 108), P(612, 100), stroke: 1.4pt + ink)
   draw.line(P(628, 108), P(612, 116), stroke: 1.4pt + ink)
-  draw.content(P(354, 72), anchor: "center", text(size: 22pt, fill: ink)[$|bar(r)| cos(theta)$])
+  draw.content(P(354, 72), anchor: "center", text(size: 22pt, fill: ink)[$|overline(r)| cos(theta)$])
 
   // 右侧 |r̄|sin(θ) 标注（竖直花括号）
   draw.line(P(698, 178), P(698, 598), stroke: 1.6pt + ink)
@@ -57,7 +57,7 @@
   draw.line(P(698, 178), P(706, 194), stroke: 1.4pt + ink)
   draw.line(P(698, 598), P(690, 582), stroke: 1.4pt + ink)
   draw.line(P(698, 598), P(706, 582), stroke: 1.4pt + ink)
-  draw.content(P(752, 388), anchor: "west", text(size: 22pt, fill: ink)[$|bar(r)| sin(theta)$])
+  draw.content(P(752, 388), anchor: "west", text(size: 22pt, fill: ink)[$|overline(r)| sin(theta)$])
 
   // 复数表达式
   draw.content(P(646, 142), anchor: "west", text(size: 22pt, fill: ink)[$z = x + j y$])

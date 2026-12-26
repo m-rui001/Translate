@@ -497,7 +497,7 @@ $E_i$ 是动量为 $p_i$、质量为 $m_i$ 的粒子的相对论能量，$E_i(p_
 
 在 $k_B T ~ $ 几个 MeV 时，唯一的相对论性粒子是电子与正电子、三代中微子（$nu_e$、$nu_mu$、$nu_tau$）及其反粒子，以及光子。中微子通过以下类型的反应保持平衡（其中 $x = e, mu, tau$）：
 
-#eqn("2.85")[$ nu_x + bar(nu)_x arrow.l.r e^- + e^+ $]
+#eqn("2.85")[$ nu_x + overline(nu)_x arrow.l.r e^- + e^+ $]
 #eqn("2.86")[$ nu_x + e^- arrow.l.r nu_x + e^- $]
 
 这些弱相互作用过程的截面为 $sigma approx G_F^2 T^2$，其中 $G_F$ 是费米常数。由于粒子数密度随温度按 $n prop T^3$ 标度，每个中微子的相互作用率为：
@@ -577,8 +577,8 @@ $E_i$ 是动量为 $p_i$、质量为 $m_i$ 的粒子的相对论能量，$E_i(p_
 在 $1 "MeV" ≪ k_B T ≪ m_(p,n)$ 时，在原子核能够形成之前，质子与中子的平衡丰度通过β衰变与逆β衰变等弱相互作用维持：
 
 #eqn("2.101")[$ n + nu_e arrow.l.r p + e^- $]
-#eqn("2.102")[$ p + bar(nu)_e arrow.l.r n + e^+ $]
-#eqn("2.103")[$ n arrow.r p + e^- + bar(nu)_e $]
+#eqn("2.102")[$ p + overline(nu)_e arrow.l.r n + e^+ $]
+#eqn("2.103")[$ n arrow.r p + e^- + overline(nu)_e $]
 
 在这段时间，考虑到质子与中子的统计权重相等（$g_p = g_n = 2$），中子与质子之比为：
 
@@ -672,7 +672,7 @@ $E_i$ 是动量为 $p_i$、质量为 $m_i$ 的粒子的相对论能量，$E_i(p_
 
 宇宙中实际的密度场并非由这样的单一模式组成，而是不同幅度模式的叠加。为了研究密度涨落的统计性质，引入密度扰动场的空间傅里叶变换。这种统计描述还使得观测与理论预言之间的比较成为可能。$delta(bold(x))$ 的空间傅里叶变换为：
 
-#eqn("2.119")[$ bar(delta)(bold(k)) = 1/((2 pi)^(3\/2)) integral delta(bold(x)) e^(-i bold(k) dot bold(x)) dif^3 x . $]
+#eqn("2.119")[$ overline(delta)(bold(k)) = 1/((2 pi)^(3\/2)) integral delta(bold(x)) e^(-i bold(k) dot bold(x)) dif^3 x . $]
 
 功率谱则定义为给定波数 $bold(k)$ 处傅里叶分量幅度的方差（由于涨落的统计性质是各向同性的，$P(bold(k)) = P(k)$）：
 

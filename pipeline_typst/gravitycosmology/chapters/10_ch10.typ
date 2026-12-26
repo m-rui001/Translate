@@ -134,7 +134,7 @@ $cal(R)_(n, A)$ 称为复制流形，见图 1 左图。在 $Z(1)$ 流形中旋�
 现在考虑一个诱导区间 $A$ 长度 $L = x_2 - x_1$ 变化 $δ L$ 的坐标变换，然后积分 $δ log Z(n)$ 以找出 $Z(n)$ 对 $x_1$ 与 $x_2$ 的依赖。例如可选非共形变换 $x' = x + θ(x - x_0) δ L$，其中 $x_1 < x_0 < x_2$。它确实产生 $L' = x_2' - x_1' = L + δ L$。于是
 
 #eqn("23", $ δ log Z(n) = -frac(δ L, 2 π) ∫ T_(x x) δ(x - x_0) d x d t_E = -frac(δ L, 2 π) ∫ T_(x x)(x_0, t_E) d t_E $)
-#eqn("24", $ = -δ L [∫_(x_1) (d ζ, 2 π i) T_(ζ ζ)(ζ) - ∫_(x_1) (d bar(ζ), 2 π i) T_(bar(ζ) bar(ζ))(bar(ζ))] $)
+#eqn("24", $ = -δ L [∫_(x_1) (d ζ, 2 π i) T_(ζ ζ)(ζ) - ∫_(x_1) (d overline(ζ), 2 π i) T_(overline(ζ) overline(ζ))(overline(ζ))] $)
 
 第二行中移到复坐标 $ζ = x + i t_E$，把沿 $x = x_0$ 的整个无限 $t_E$ 范围的围道变形为绕 $x_1$ 的 $ζ$（$x_2$ 同样可选），见图 2。现在还需知道 $T_(ζ ζ)$。在坐标 $z$ 的正则复平面上，由于旋转与平移不变性应力张量期望值为零。复制流形可通过共形变换
 
@@ -167,7 +167,7 @@ $cal(R)_(n, A)$ 称为复制流形，见图 1 左图。在 $Z(1)$ 流形中旋�
 
 #eqn("29", $ chevron.l T_(ζ ζ)(ζ) chevron.r_(cal(R)_(n, A))^"L,R" = frac(chevron.l T_(ζ ζ)^((i))(ζ) T_n(x_1) tilde(T)_n(x_2) chevron.r_(L^((n)), bb(C)), chevron.l T_n(x_1) tilde(T)_n(x_2) chevron.r_(L^((n)), bb(C))) , $)
 
-其中 $x_1$、$x_2$ 更一般地简写扭曲场位置 $(ζ_1, bar(ζ)_1)$、$(ζ_2, bar(ζ)_2)$，为清晰起见包含了指定求期望值理论的指标。右端分母是我们要求出的 $Z(n)$。对初级扭曲场 [23]，它具有形式 $1/|x_1 - x_2|^(2 d_n)$，$d_n$ 是 $T_n$ 与 $tilde(T)_n$ 的未知标度维数。右端分子随后可用扭曲场两点函数重写为
+其中 $x_1$、$x_2$ 更一般地简写扭曲场位置 $(ζ_1, overline(ζ)_1)$、$(ζ_2, overline(ζ)_2)$，为清晰起见包含了指定求期望值理论的指标。右端分母是我们要求出的 $Z(n)$。对初级扭曲场 [23]，它具有形式 $1/|x_1 - x_2|^(2 d_n)$，$d_n$ 是 $T_n$ 与 $tilde(T)_n$ 的未知标度维数。右端分子随后可用扭曲场两点函数重写为
 
 #eqn("30", $ chevron.l T_(ζ ζ)^((i))(ζ) T_n(x_1) tilde(T)_n(x_2) chevron.r = frac(d_n, n) frac((x_1 - x_2)^2, 2 (ζ - x_1)^2 (x_2 - ζ)^2) chevron.l T_n(x_1) tilde(T)_n(x_2) chevron.r , $)
 
@@ -175,34 +175,34 @@ $cal(R)_(n, A)$ 称为复制流形，见图 1 左图。在 $Z(1)$ 流形中旋�
 
 这一视角的一个主要优点是：共形两点函数 (21) 在共形变换下的已知变换行为立即给出 $log Z(n)$ 的公式，从而给出共形相关几何中的纠缠 $S_A$，下面简要讨论。
 
-在当前设置的记号 $f = x + i t_E$、$bar(f) = x - i t_E$ 下，度规为 $d s^2 = d f d bar(f) = d t_E^2 + d x^2$，态为在 $f$ 坐标中测得的真空态 $|0_f chevron.r$，我们有
+在当前设置的记号 $f = x + i t_E$、$overline(f) = x - i t_E$ 下，度规为 $d s^2 = d f d overline(f) = d t_E^2 + d x^2$，态为在 $f$ 坐标中测得的真空态 $|0_f chevron.r$，我们有
 
-#eqn("31", $ S_A = frac(c, 3) log frac(|f_1 - f_2|, sqrt(ε_f ε_(bar(f)))) $)
+#eqn("31", $ S_A = frac(c, 3) log frac(|f_1 - f_2|, sqrt(ε_f ε_(overline(f)))) $)
 
 其中
 
-#eqn("32", $ chevron.l T_n(f_1, bar(f)_1) tilde(T)_n(f_2, bar(f)_2) chevron.r = |f_1 - f_2|^(-(c/6)(n - 1/n)) . $)
+#eqn("32", $ chevron.l T_n(f_1, overline(f)_1) tilde(T)_n(f_2, overline(f)_2) chevron.r = |f_1 - f_2|^(-(c/6)(n - 1/n)) . $)
 
-在共形变换 $f = f(z)$、$bar(f) = bar(f)(bar(z))$ 下，度规变换为 $d s^2 = |partial f \/ partial z|^2 d z d bar(z) equiv Ω(z, bar(z)) d z d bar(z)$，Weyl 因子为 $Ω$，于是 $z$ 坐标中的纠缠成为
+在共形变换 $f = f(z)$、$overline(f) = overline(f)(overline(z))$ 下，度规变换为 $d s^2 = |partial f \/ partial z|^2 d z d overline(z) equiv Ω(z, overline(z)) d z d overline(z)$，Weyl 因子为 $Ω$，于是 $z$ 坐标中的纠缠成为
 
-#eqn("33", $ S_A = frac(c, 6) log frac(|(f(z_1) - f(z_2))(bar(f)(bar(z)_1) - bar(f)(bar(z)_2))|, |f'(z_1) f'(z_2) bar(f)'(bar(z)_1) bar(f)'(bar(z)_2)| ε_z ε_(bar(z))) . $)
+#eqn("33", $ S_A = frac(c, 6) log frac(|(f(z_1) - f(z_2))(overline(f)(overline(z)_1) - overline(f)(overline(z)_2))|, |f'(z_1) f'(z_2) overline(f)'(overline(z)_1) overline(f)'(overline(z)_2)| ε_z ε_(overline(z))) . $)
 
 这来自
 
-#eqn("34", $ chevron.l T_n(z_1, bar(z)_1) tilde(T)_n(z_2, bar(z)_2) chevron.r = |frac(f(z_1) - f(z_2), f'(z_1) f'(z_2))|^(-(c/6)(n - 1/n)) $)
-#eqn("35", $ = |f'(z_1) f'(z_2)|^(d_n) chevron.l T_n(f_1, bar(f)_1) tilde(T)_n(f_2, bar(f)_2) chevron.r $)
+#eqn("34", $ chevron.l T_n(z_1, overline(z)_1) tilde(T)_n(z_2, overline(z)_2) chevron.r = |frac(f(z_1) - f(z_2), f'(z_1) f'(z_2))|^(-(c/6)(n - 1/n)) $)
+#eqn("35", $ = |f'(z_1) f'(z_2)|^(d_n) chevron.l T_n(f_1, overline(f)_1) tilde(T)_n(f_2, overline(f)_2) chevron.r $)
 
-其中对维数 $h = bar(h) = d_n \/ 2$ 的扭曲场在 $f(z)$ 变换下使用了初级场变换行为 $O(z, bar(z)) = |partial z \/ partial z'|^h |partial bar(z) \/ partial bar(z')|^(bar(h)) O(z', bar(z'))$。
+其中对维数 $h = overline(h) = d_n \/ 2$ 的扭曲场在 $f(z)$ 变换下使用了初级场变换行为 $O(z, overline(z)) = |partial z \/ partial z'|^h |partial overline(z) \/ partial overline(z')|^(overline(h)) O(z', overline(z'))$。
 
 由比较 (31) 与 (33) 可见，在 $f$ 或 $z$ 坐标中测得的 UV 截断由 [46] 联系：
 
 #eqn("36", $ ε_f = |f'(z)| ε_z $)
 
-（并写 $sqrt(ε_f ε_(bar(f)))$ 为 $ε_f$）。事实上，由 $f(z + δ z) approx f(z) + δ z f'(z)$（$δ z equiv δ z$）可得 $δ f equiv ε_f$ 由上式给出。
+（并写 $sqrt(ε_f ε_(overline(f)))$ 为 $ε_f$）。事实上，由 $f(z + δ z) approx f(z) + δ z f'(z)$（$δ z equiv δ z$）可得 $δ f equiv ε_f$ 由上式给出。
 
 公式 (33) 可直接应用于图 4 所示 $z$ 柱面上的区间情形。
 
-#figimg("4", [左：柱面 $φ = Σ$ 上区间 $z_1 = bar(z)_1 = u$、$z_2 = bar(z)_2 = v$ 的有限尺寸公式 $S_A = (c/3) log((Σ/π) sin(π(v - u)\/Σ))$ 由 (33) 取 $f(z) = exp(2 π i z \/ Σ)$ 得到，它把平面的 $f$ 坐标与紧致 $φ = upright("Re") z$ 的 $z$ 柱面坐标联系起来。右：柱面 $τ = β$ 上同区间的有限温度公式 $S_A = (c/3) log((β/π) sinh(π(v - u)\/β))$ 由 (33) 取 $f(z) = exp(2 π z \/ β)$ 得到，它把平面的 $f$ 坐标与紧致 $τ = upright("Im") z$ 的 $z$ 柱面坐标联系起来。], "figures/ch10_fig4.svg", width: 84%)
+#figimg("4", [左：柱面 $φ = Σ$ 上区间 $z_1 = overline(z)_1 = u$、$z_2 = overline(z)_2 = v$ 的有限尺寸公式 $S_A = (c/3) log((Σ/π) sin(π(v - u)\/Σ))$ 由 (33) 取 $f(z) = exp(2 π i z \/ Σ)$ 得到，它把平面的 $f$ 坐标与紧致 $φ = upright("Re") z$ 的 $z$ 柱面坐标联系起来。右：柱面 $τ = β$ 上同区间的有限温度公式 $S_A = (c/3) log((β/π) sinh(π(v - u)\/β))$ 由 (33) 取 $f(z) = exp(2 π z \/ β)$ 得到，它把平面的 $f$ 坐标与紧致 $τ = upright("Im") z$ 的 $z$ 柱面坐标联系起来。], "figures/ch10_fig4.svg", width: 84%)
 
 === 1.3　与热熵的关系
 
@@ -210,7 +210,7 @@ $cal(R)_(n, A)$ 称为复制流形，见图 1 左图。在 $Z(1)$ 流形中旋�
 
 坐标的共形改变诱导理论算符基的变换，并通过幺正变换影响密度矩阵，而 (13) 中的迹对此不敏感。此外，变换后 Hamiltonian 的反常（$tilde c$）贡献只影响未归一化密度矩阵（从而例如 $log Z$），而不影响 von Neumann 熵 (13) 中出现的归一化密度矩阵。也就是说纠缠熵是共形不变的，因此其计算可通过考虑精心选择的共形映射简化。
 
-我们考虑第 1.2 节同一理论 $Z equiv Z(1)$，复坐标 $ζ = x + i t_E$、$bar(ζ) = x - i t_E$。首先把区间 $A$ 从 $x = [x_1, x_2]$ 平移到 $x = [0, L]$。系统真空态见图 5a。然后考虑共形变换到 $w = (ζ - x_1)\/(x_2 - ζ)$ 或
+我们考虑第 1.2 节同一理论 $Z equiv Z(1)$，复坐标 $ζ = x + i t_E$、$overline(ζ) = x - i t_E$。首先把区间 $A$ 从 $x = [x_1, x_2]$ 平移到 $x = [0, L]$。系统真空态见图 5a。然后考虑共形变换到 $w = (ζ - x_1)\/(x_2 - ζ)$ 或
 
 #eqn("37", $ w = frac(ζ, L - ζ) , $)
 
@@ -333,7 +333,7 @@ $L_z$ 是图 5c 柱面的完整（发散）长度 $A$，由 $β\/π log(L\/ε)$ 
 
 *TFD 的全息对偶*
 
-扩展的 $(2 + 1)$ 维 AdS-Schwarzschild 黑洞或 BTZ 解 [9] 如图 8c 所示，其 Hartle-Hawking 态通过在 Poincaré 圆盘 $d s^2 = 4 d w d bar(w) \/ (1 - w bar(w))^2$ 上演化制备。这一 $(2 + 1)$ 维几何有两个渐近边界，两个对偶 CFT 副本生活其上。它是 $(1 + 1)$ 维 CFT 的 TFD 态的全息对偶 [59]。事实上，当把 CFT 被抑制的类空坐标 $x_z$ 加回图 8c Penrose 图的 Euclidean 半部时，共形边界上的 AdS TFD 态就成为图 (47) 或 (52) 的 CFT TFD 态，取决于 $x_z$ 是无限还是紧致范围。
+扩展的 $(2 + 1)$ 维 AdS-Schwarzschild 黑洞或 BTZ 解 [9] 如图 8c 所示，其 Hartle-Hawking 态通过在 Poincaré 圆盘 $d s^2 = 4 d w d overline(w) \/ (1 - w overline(w))^2$ 上演化制备。这一 $(2 + 1)$ 维几何有两个渐近边界，两个对偶 CFT 副本生活其上。它是 $(1 + 1)$ 维 CFT 的 TFD 态的全息对偶 [59]。事实上，当把 CFT 被抑制的类空坐标 $x_z$ 加回图 8c Penrose 图的 Euclidean 半部时，共形边界上的 AdS TFD 态就成为图 (47) 或 (52) 的 CFT TFD 态，取决于 $x_z$ 是无限还是紧致范围。
 
 #figcetz("8", [a Minkowski 时空、b 扩展 Schwarzschild 黑洞、c 扩展 AdS-Schwarzschild 或 BTZ 黑洞的 Penrose 图，由 $(t, x)$ 坐标全范围覆盖。黑洞情形中 $(t, x)$ 是 Kruskal 坐标。叠加的是 TFD 态的 Euclidean 制备，它提供 Hartle-Hawking 态。该态随后可在 Lorentz 时间中进一步演化。对分别处于 Rindler 楔、（单侧）Schwarzschild 几何与（单侧）BTZ 几何（均以浅蓝标记）中的观测者，态呈现热性。覆盖这些区域的（Lorentz）时间坐标 $t_S$ 被 Wick 旋转 $t_S = i τ$ 为热场双态构造的周期坐标 $τ$。], cetz-fig10-8(), width: 88%)
 
@@ -343,9 +343,9 @@ $L_z$ 是图 5c 柱面的完整（发散）长度 $A$，由 $β\/π log(L\/ε)$ 
 
 本节最后，我们聚焦图 8a 的 Minkowski 几何，并遵循 Hartman 与 Maldacena [42] 确定图 9 所示区域 $A$ 的纠缠对 Lorentz 时间 $t_b$ 的依赖。该区域由每个 Rindler 楔中半直线 $x_z > 0$ 组成，采用柱面坐标 $d x_z^2 - d t_S^2$。
 
-在时刻 $t_b = 0$，定义 $A$ 的 Cauchy 切片就在 $t = 0$。此时左 Rindler 楔中的点 $P_1$ 具有 Rindler 时间坐标 $τ = 0$、$x_z = 0$，而右 Rindler 楔中的点 $P_2$ 具有坐标 $τ = β\/2$、$x_z = 0$ 或 $(z_2, bar(z)_2) = (i β\/2, -i β\/2)$。接着可把 Cauchy 切片向上推，时间坐标 $t_b$ 在右 Rindler 楔等于 $t_S$，在左楔等于 $-t_S$。通过解析延拓，区间端点 $partial A$ 的位置为
+在时刻 $t_b = 0$，定义 $A$ 的 Cauchy 切片就在 $t = 0$。此时左 Rindler 楔中的点 $P_1$ 具有 Rindler 时间坐标 $τ = 0$、$x_z = 0$，而右 Rindler 楔中的点 $P_2$ 具有坐标 $τ = β\/2$、$x_z = 0$ 或 $(z_2, overline(z)_2) = (i β\/2, -i β\/2)$。接着可把 Cauchy 切片向上推，时间坐标 $t_b$ 在右 Rindler 楔等于 $t_S$，在左楔等于 $-t_S$。通过解析延拓，区间端点 $partial A$ 的位置为
 
-#eqn("61", $ (z_1, bar(z)_1) = (-t_b, t_b) , quad (z_2, bar(z)_2) = (t_b + (i β)/2, -t_b - (i β)/2) . $)
+#eqn("61", $ (z_1, overline(z)_1) = (-t_b, t_b) , quad (z_2, overline(z)_2) = (t_b + (i β)/2, -t_b - (i β)/2) . $)
 
 用这些值以及平面坐标 $f(z) = exp(2 π z \/ β)$ 应用式 (33)，得到时间依赖：
 
@@ -519,7 +519,7 @@ BTZ 弦时空 (82) 只是三维 AdS 的另一种（即双曲）切片。到 Poin
 
 对图 15 中每个 Euclidean 体图像，图 16 给出相应 Lorentz 图像。在 Lorentz 号差中，Poincaré 坐标 $(Z, t, x)$ 覆盖 AdS-Poincaré 视界内的 AdS 区域。该视界在图 6a Minkowski 时空 Penrose 图的类空边界处与 AdS 边界相交，BTZ 弦坐标描述每个 Rindler 楔的体对偶。
 
-#figimg("13", [a 图 7a 的热 CFT 配分函数通过 AdS/CFT 等于 AdS 引力黑弦解的热配分函数 $Z_"grav"(β)$，由相应实心柱面表示。b 实心柱面的 $(r, τ)$ 切片画成雪茄，U(1) 不动点在 $r = r_+$，或 Poincaré 圆盘 $d s^2 = 4 d w d bar(w) \/ (1 - w bar(w))^2$，$w = (r - r_+)\/(r + r_+) exp(i r_+ τ)$。], "figures/ch10_fig13.svg", width: 84%)
+#figimg("13", [a 图 7a 的热 CFT 配分函数通过 AdS/CFT 等于 AdS 引力黑弦解的热配分函数 $Z_"grav"(β)$，由相应实心柱面表示。b 实心柱面的 $(r, τ)$ 切片画成雪茄，U(1) 不动点在 $r = r_+$，或 Poincaré 圆盘 $d s^2 = 4 d w d overline(w) \/ (1 - w overline(w))^2$，$w = (r - r_+)\/(r + r_+) exp(i r_+ τ)$。], "figures/ch10_fig13.svg", width: 84%)
 
 #figimg("14", [双曲坐标中 $"AdS"_3$ 的 Poincaré 圆盘等时切片，显示常数 $r$ 线（实）与常数 $x_z$ 线（虚线）。BTZ 弦度规 (82) 覆盖圆盘的一半。], "figures/ch10_fig14.svg", width: 46%)
 

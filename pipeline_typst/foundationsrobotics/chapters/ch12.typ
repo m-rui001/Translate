@@ -80,7 +80,7 @@
 
 然而，不利的一面是，参数化三维建模系统需要具备专业技能和知识的专门操作人员，而这些技能和知识需要大量时间和培训才能掌握（Tornincasa & Di Monaco，2010，第 II-5 至 II-7 页），（Alba，2018，March）。此外，还需要进行周密规划，确保模型、特征和文件结构合理，从而避免模型在演化过程中出现问题。如图 12.2 所示，CREO 窗口左侧显示有特征历史树，可用于管理和编辑模型。
 
-#fig("figures/472420_1_En_12_Fig2_HTML.svg", "12.2", [动力关节的三维模型。来自 Parametric Technology Corporation（PTC）的 Creo（版本 7，2020）参数化三维建模系统], w: 82%)
+#fig("figures/472420_1_En_12_Fig2_HTML.png", "12.2", [动力关节的三维模型。来自 Parametric Technology Corporation（PTC）的 Creo（版本 7，2020）参数化三维建模系统], w: 82%)
 
 #strong[直接建模]：在这种系统中，不存在参数化关联。因此，可通过移动、旋转、删除面、边等特征来快速、轻松地编辑模型特征，而无需考虑模型历史（Tornincasa & Di Monaco，2010，第 II-7 页）。这还使设计人员更容易处理由他人创建的模型。由于模型可以快速、轻松地生成，直接建模系统在设计过程的早期阶段可能非常有效。另一个优点是直接建模系统只需很短时间即可学会。其缺点是编辑操作可能导致零件不再可靠。例如，如果旋转轴的中心线被意外移动，可能导致该轴与其他零件发生干涉。或者，如果某项更改无意中改变了两个零件之间的公差，就可能导致运行时过度磨损。如今许多 CAD 系统采用混合方法，将参数化三维建模与直接建模融合在一起（Tornincasa & Di Monaco，2010，第 II-8 页）。这些系统在保持模型完整性的同时，获得了直接建模的灵活性和自由度。
 
@@ -92,7 +92,7 @@
 
 在特征历史树中，每个零件文件也可以展开，以列出用于对该零件几何形状建模的所有特征。这可以在图 12.3 中看到，其中“DRIVE\_JOINT\_SKEL.PRT”文件的特征历史树（模型树）已展开，以显示其所有特征。
 
-#fig("figures/472420_1_En_12_Fig3_HTML.svg", "12.3", [在窗口左侧的模型树中，DRIVE\_JOINT\_SKEL.PRT 零件文件已展开，以显示其所有特征。该模型由 Parametric Technology Corporation（PTC）的 Creo（7 版，2020）参数化三维建模系统创建。], w: 82%)
+#fig("figures/472420_1_En_12_Fig3_HTML.png", "12.3", [在窗口左侧的模型树中，DRIVE\_JOINT\_SKEL.PRT 零件文件已展开，以显示其所有特征。该模型由 Parametric Technology Corporation（PTC）的 Creo（7 版，2020）参数化三维建模系统创建。], w: 82%)
 
 在三维 CAD 参数化建模中，构建每个零件时也需要进行平移视图操作（Bodein 等，2014，第 136 页）。在每个零件文件内，特征的选择、特征的组织方式以及参考的选择，对于维持软硬件性能并确保零件在需要时易于修改至关重要。构建不良的 CAD 模型在创建、编辑和重新生成时，可能比构建良好的模型耗费多得多的时间。因此，在开始建立 CAD 模型之前，操作人员需要了解一些用于组织和构建装配文件与零件文件的基本建模准则。#strong[面向装配文件的] #strong[通用 CAD 建模准则：]设计产品时，设计人员通常先以装配形式对产品进行草绘和绘图。这样，随着设计逐步演进，设计人员可以连同所有零件一起推进设计。自顶向下的设计开发方式同样适用于在 CAD 中对产品进行建模和设计。需要指出的是，尽管本章使用 CREO 来说明 CAD 的工作原理，但这些建模准则可应用于所有参数化三维 CAD 建模软件包。
 
@@ -120,9 +120,9 @@ CAD 模型#strong[验证]：如今大多数 CAD 系统都具备易于使用的�
 
 还可以对模型进行剖切以检查零件如何装配在一起（见图 12.7），并生成爆炸视图以查看所有零件（见图 12.8）。
 
-#fig("figures/472420_1_En_12_Fig8_HTML.svg", "12.7", [六足机器人的剖视图。使用 Autodesk 的 Fusion 360 参数化三维建模系统建模。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
+#fig("figures/472420_1_En_12_Fig8_HTML.png", "12.7", [六足机器人的剖视图。使用 Autodesk 的 Fusion 360 参数化三维建模系统建模。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
-#fig("figures/472420_1_En_12_Fig9_HTML.svg", "12.8", [六足机器人的爆炸视图。使用 Autodesk 的 Fusion 360 参数化三维建模系统建模。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
+#fig("figures/472420_1_En_12_Fig9_HTML.png", "12.8", [六足机器人的爆炸视图。使用 Autodesk 的 Fusion 360 参数化三维建模系统建模。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
 #sec[12.8　CAD 参数化建模——工程图文件]
 CAD 工程图文件用于生成技术图样，以传达制造和装配说明。如今，制造零件对技术图样的需求已减少。这是因为 CAD 零件文件可以转换为多种格式，并直接发送给制造商（Xometry，2020）。不过，务必始终联系制造商，确认其需要何种文件格式或需要哪些技术图样。从 CAD 模型生成技术图样是一个相当容易的过程，但需要掌握以下基本知识：
@@ -151,7 +151,7 @@ CAD 工程图文件用于生成技术图样，以传达制造和装配说明。�
 
 技术图样 #strong[图纸结构]：在为由多个零件构成的产品（装配体）生成技术图样时，成套图纸保持一定的结构十分重要。一种方法是将图纸分为以下三组：第一组包含装配图，用于展示产品装配后的形态。这是图纸集中的第一张（或第一批）图纸。通常，装配图上只标出产品的总体尺寸，使制造商能够了解产品的外观和大体尺寸、各零件如何配合以及如何装配产品，如图 12.9 所示。
 
-#fig("figures/472420_1_En_12_Fig10_HTML.svg", "12.9", [铰链的装配图示例。该图使用 Parametric Technology Corporation（PTC）的 Creo（7 版，2020）参数化三维建模系统创建。], w: 82%)
+#fig("figures/472420_1_En_12_Fig10_HTML.png", "12.9", [铰链的装配图示例。该图使用 Parametric Technology Corporation（PTC）的 Creo（7 版，2020）参数化三维建模系统创建。], w: 82%)
 
 第二组包含零件明细表图纸。每个零件的说明、材料、所需数量及其他信息均列于表中，如图 12.10 所示。
 
@@ -159,7 +159,7 @@ CAD 工程图文件用于生成技术图样，以传达制造和装配说明。�
 
 第三组包含每个零件的图纸。每个零件的技术图样应包含制造该零件所需的全部信息，无需再参照装配图和零件明细表，如图 12.11 所示。这样，可将需要不同制造工艺（制作、铸造、锻造、机械加工等）的零件图纸分开，并发送给具备相应制造能力的制造商。例如，若某产品的装配体包含两个零件，其中零件一为砂型铸造，零件二由钣金制成，则在图纸集中，第 1 张图纸可为装配图，第 2 张为零件明细表，第 3 至第 5 张用于零件一，第 6 和第 7 张用于零件二。因此，为制造这两个零件，可将图纸 3 至 5 发给专门从事砂型铸造的制造商，而将图纸 6 和 7 发给钣金加工商。
 
-#fig("figures/472420_1_En_12_Fig12_HTML.svg", "12.11", [Hinge\_Bent\_Arm 零件的技术零件图示例。该图使用 Parametric Technology Corporation（PTC）的 Creo（7 版，2020）参数化三维建模系统创建。], w: 82%)
+#fig("figures/472420_1_En_12_Fig12_HTML.png", "12.11", [Hinge\_Bent\_Arm 零件的技术零件图示例。该图使用 Parametric Technology Corporation（PTC）的 Creo（7 版，2020）参数化三维建模系统创建。], w: 82%)
 
 技术图样 #strong[图纸幅面尺寸]：技术图样的图纸幅面采用 ISO-A 和 ISO-B 系列。务必查阅所在国家的标准，以确定优先采用哪一种。建议所有技术图样的图纸均设置图框，以标明图纸所载信息的范围。推荐的典型图纸幅面和图框尺寸如表 12.3 和表 12.4 所示。
 
@@ -218,11 +218,11 @@ CAD 工程图文件用于生成技术图样，以传达制造和装配说明。�
 
 正交投影有两种类型——第一角投影和第三角投影，如图 12.12 所示。
 
-#fig("figures/472420_1_En_12_Fig13_HTML.svg", "12.12", [第一角和第三角投影。（Williams，1993）], w: 58%)
+#fig("figures/472420_1_En_12_Fig13_HTML.png", "12.12", [第一角和第三角投影。（Williams，1993）], w: 58%)
 
 在技术图纸上，必须用符号标明所采用的正交投影类型，如图 12.13 所示。此外，在一组图纸中，所有视图都必须采用第一角投影或第三角投影。同一组图纸中不得混用第一角投影和第三角投影。技术图纸中第三角投影的应用见图 12.9 和图 12.11。尽管第三角投影是最常用的方法，但务必查阅所在国家的标准，以确定优先采用哪一种。
 
-#fig("figures/472420_1_En_12_Fig14_HTML.svg", "12.13", [第一角和第三角投影符号。这些符号的放置位置和尺寸示例见图 12.9 和图 12.11，其中包含‘第三角投影符号’], w: 82%)
+#fig("figures/472420_1_En_12_Fig14_HTML.png", "12.13", [第一角和第三角投影符号。这些符号的放置位置和尺寸示例见图 12.9 和图 12.11，其中包含‘第三角投影符号’], w: 82%)
 
 技术#strong[绘图比例]：建议技术制图的正交视图最好按以下比例绘制。机械技术制图的推荐 ISO 比例见表 12.5。
 
@@ -232,32 +232,11 @@ CAD 工程图文件用于生成技术图样，以传达制造和装配说明。�
   #set par(first-line-indent: 0pt, justify: false, leading: 0.68em, spacing: 0.35em)
   #set text(size: 9pt)
   #show table.cell: set align(left + top)
-  #table(columns: (auto, 1fr, 1fr, 1fr), inset: 4.5pt, stroke: 0.4pt + rgb("#8a8a8a"),
-    table.header([#strong[类别]], [table.cell(colspan: 3)[#strong[推荐比例]]]),
-    [table.cell(rowspan: 2)[#strong[放大比例]]],
-    [50:1],
-    [20:1],
-    [10:1],
-    [5:1],
-    [2:1],
-    [],
-    [#strong[原值比例]],
-    [],
-    [],
-    [1:1],
-    [table.cell(rowspan: 4)[#strong[缩小比例]]],
-    [1:2],
-    [1:5],
-    [1:10],
-    [1:20],
-    [1:50],
-    [1:100],
-    [1:200],
-    [1:500],
-    [1:1000],
-    [1:2000],
-    [1:5000],
-    [1:10,000])
+  #table(columns: (auto, 1fr), inset: 4.5pt, stroke: 0.4pt + rgb("#8a8a8a"),
+    table.header([#strong[类别]], [#strong[推荐比例]]),
+    [#strong[放大比例]], [50:1、20:1、10:1、5:1、2:1],
+    [#strong[原值比例]], [1:1],
+    [#strong[缩小比例]], [1:2、1:5、1:10、1:20、1:50、1:100、1:200、1:500、1:1000、1:2000、1:5000、1:10,000])
 ]
 
 ]
@@ -295,7 +274,7 @@ CAD 工程图文件用于生成技术图样，以传达制造和装配说明。�
 #sec[12.13　案例研究——六足机器人项目]
 引言：本案例研究将探讨澳大利亚堪培拉大学（University of Canberra，UC）的两名荣誉学位学生（Christopher Lane 和 Bryce Cronin）如何应用设计流程和 CAD 来设计和制造一台六足机器人。该项目的目标是设计并制造一台可作为堪培拉大学机器人学课程实用教学资源的机器人。该项目的最终成果是设计并制造出一台六足机器人，如图 12.16 所示。传统六足机器人设计通常每条肢体具有两到三个自由度（Degrees of Freedom，DoF），与此不同，UC 六足机器人每条肢体具有四个自由度。
 
-#fig("figures/472420_1_En_12_Fig17_HTML.svg", "12.16", [UC 六足机器人三维 CAD 模型。使用 Fusion 360 CAD 软件构建。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
+#fig("figures/472420_1_En_12_Fig17_HTML.png", "12.16", [UC 六足机器人三维 CAD 模型。使用 Fusion 360 CAD 软件构建。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
 #strong[六足机器人的设计流程]
 
@@ -324,9 +303,9 @@ CAD 工程图文件用于生成技术图样，以传达制造和装配说明。�
 
 #fig("figures/472420_1_En_12_Fig19_HTML.png", "12.18", [现成电子元件], w: 82%)
 
-#fig("figures/472420_1_En_12_Fig20_HTML.svg", "12.19", [UC 六足机器人初始概念设计。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
+#fig("figures/472420_1_En_12_Fig20_HTML.png", "12.19", [UC 六足机器人初始概念设计。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
-#fig("figures/472420_1_En_12_Fig21_HTML.svg", "12.20", [UC 六足机器人初始概念机械臂设计。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
+#fig("figures/472420_1_En_12_Fig21_HTML.png", "12.20", [UC 六足机器人初始概念机械臂设计。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
 #strong[改进 CAD 模型与原型制作（设计流程步骤 3）] 从初始概念 CAD 模型中识别出若干设计改进，以简化并减少零件数量、改善关节功能、扩展设计的模块化程度（使其可重新配置），并使机器人更易于装配。
 
@@ -350,13 +329,13 @@ CAD 工程图文件用于生成技术图样，以传达制造和装配说明。�
 
 #fig("figures/472420_1_En_12_Fig28_HTML.png", "12.24", [螺栓自行松脱问题已解决的最终腿部设计，将相关位置用红圈标出。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
-#fig("figures/472420_1_En_12_Fig29_HTML.svg", "12.25", [UC 六足机器人腿部三维 CAD 模型爆炸视图。使用 Fusion 360 CAD 构建。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
+#fig("figures/472420_1_En_12_Fig29_HTML.png", "12.25", [UC 六足机器人腿部三维 CAD 模型爆炸视图。使用 Fusion 360 CAD 构建。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
 六足机器人的最终三维 CAD 模型见图 12.26、图 12.27 和图 12.28。六足机器人模型的 CAD 爆炸视图（见图 12.25 和图 12.27）展示了零件与装配体的模块化设计。
 
 #fig("figures/472420_1_En_12_Fig30_HTML.png", "12.26", [UC 六足机器人三维 CAD 模型。使用 Fusion 360 CAD 软件构建。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
-#fig("figures/472420_1_En_12_Fig31_HTML.svg", "12.27", [UC 六足机器人三维 CAD 模型爆炸视图。使用 Fusion 360 CAD 软件构建。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
+#fig("figures/472420_1_En_12_Fig31_HTML.png", "12.27", [UC 六足机器人三维 CAD 模型爆炸视图。使用 Fusion 360 CAD 软件构建。（衍生自 Bryce Cronin 的“Anansi Hexapod Robot”，CC BY 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
 #fig("figures/472420_1_En_12_Fig32_HTML.png", "12.28", [UC 六足机器人三维 CAD 模型渲染图。使用 Fusion 360 CAD 软件构建。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
@@ -414,7 +393,7 @@ CAD 工程图文件用于生成技术图样，以传达制造和装配说明。�
 
 #fig("figures/472420_1_En_12_Fig34_HTML.png", "12.30", [正在装配的 UC 六足机器人最终设计。所有零件的说明参见表 12.7。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
-#fig("figures/472420_1_En_12_Fig35_HTML.svg", "12.31", [最终可正常工作的 UC 六足机器人。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
+#fig("figures/472420_1_En_12_Fig35_HTML.png", "12.31", [最终可正常工作的 UC 六足机器人。（Bryce Cronin/CC BY-NC-ND 4.0。#link("http://www.cronin.cloud/hexapod")[www.cronin.cloud/hexapod]）], w: 82%)
 
 一台功能完备的六足机器人（见图 12.31）已按时、按预算交付，并附有完整文档（1. 完整的 Fusion 360（参数化）CAD 模型；2. 用户手册；3. 最终报告，概述开发过程，并提出六足机器人的未来开发建议）。
 

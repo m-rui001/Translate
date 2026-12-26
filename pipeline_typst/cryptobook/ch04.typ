@@ -932,22 +932,22 @@ $2 cal(E)$上的中间相遇攻击
 #proof[
 令
 $macron(x) := ( x_1 \, dots.h \, x_Q )$，$macron(y) := ( y_1 \, dots.h \, y_Q )$。为了简化符号，我们用：
-$ bar(y) = E_2 ( ( cal(k)_1 , cal(k)_2 ) , #h(0em) bar(x) ) = E ( cal(k)_2 , #h(0em) E ( cal(k)_1 , bar(x) ) ) $
+$ overline(y) = E_2 ( ( cal(k)_1 , cal(k)_2 ) , #h(0em) overline(x) ) = E ( cal(k)_2 , #h(0em) E ( cal(k)_1 , overline(x) ) ) $
 来描述式 (4.9) 中的 $Q$ 个映射。我们也可以把它写成：
 #eqn("4.10")[
-  $ D ( cal(k)_2 , bar(y) ) = E ( cal(k)_1 , bar(x) ) $
+  $ D ( cal(k)_2 , overline(y) ) = E ( cal(k)_1 , overline(x) ) $
 ] 为了找到能满足式 (4.10) 的一对
 $( cal(k)_1 , cal(k)_2 )$，算法 $cal(A)_(upright(E) X)$
 进行以下操作：
 
 步骤 $1$：对于所有的
 $cal(k)_1 in cal(K)$，构建一张包含所有数对
-$( cal(k)_1 , #h(0em) E ( cal(k)_1 , bar(x) ) )$ 的表 $T$ \
+$( cal(k)_1 , #h(0em) E ( cal(k)_1 , overline(x) ) )$ 的表 $T$ \
 步骤 $2$：对于所有的 $cal(k)_2 in cal(K)$，进行如下操作：
 \
-计算 $bar(x) arrow.l D ( cal(k)_2 , bar(y) )$ \
+计算 $overline(x) arrow.l D ( cal(k)_2 , overline(y) )$ \
 查表：如果 $T$ 中包含数对 $( dot.op \, macron(x) )$，则 \
-令 $( cal(k)_1 , bar(x) )$ 为该数对，输出
+令 $( cal(k)_1 , overline(x) )$ 为该数对，输出
 $( cal(k)_1 , cal(k)_2 )$ 并停机
 
 图 4.10 描述了这种中间相遇攻击。根据构造，算法输出的数对
@@ -3580,7 +3580,7 @@ $cal(b) in upright("Range") ( overline(Pi)_(f ( mu )) )$，则令
 $cal(a) arrow.l overline(Pi)_(f ( mu ))^(- 1) ( cal(b) )$，返回
 $cal(a)$ \
 \2.
-$cal(a) arrow.l^(upright(R)) cal(X) without upright("Domain") ( bar(Pi)_(f ( mu )) )$
+$cal(a) arrow.l^(upright(R)) cal(X) without upright("Domain") ( overline(Pi)_(f ( mu )) )$
 \
 \3. $( cal(a) , cal(b) )$ 添加到 $overline(Pi)_(f ( mu ))$
 中 \

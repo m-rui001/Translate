@@ -1,71 +1,115 @@
-// 图 19.3 真核细胞周期研究第一步：3H-胸苷脉冲标记与放射自显影
+// 图 19.3 真核细胞周期研究第一步：³H-胸苷脉冲标记与放射自显影
+// 布局：左侧培养细胞 → 标记、铺片 → 右侧四张倾斜玻片（铺片/涂乳胶/显影/对齐）→ 底部结论
 #import "_kit.typ": *
 
-// 培养细胞（圆内橙核；分裂期画成橙色 X）
+// 培养细胞：间期细胞（白底 + 橙色核），有丝分裂细胞（浅橙底 + 纺锤丝 + 橙色染色体）
 #let cell(P, x, y, r, mitotic: false) = {
-  circ(P(x, y), r, fill: white, stroke: (paint: rgb(60, 60, 60), thickness: 1.5pt))
-  let org = rgb(240, 130, 30)
   if mitotic {
-    oval(P(x, y), r * 0.62, r * 0.4, fill: rgb(255, 220, 200), color: rgb(180, 120, 90), lw: 1.2pt)
-    // 十字/纺锤线（棕/灰）
-    seg(P(x - r * 0.5, y - r * 0.35), P(x + r * 0.5, y + r * 0.35), lw: 1.5pt, color: rgb(140, 100, 80))
-    seg(P(x - r * 0.5, y + r * 0.35), P(x + r * 0.5, y - r * 0.35), lw: 1.5pt, color: rgb(140, 100, 80))
-    // 两个小块染色体（橙色 X 状）
-    seg(P(x - r * 0.3, y - r * 0.3), P(x + r * 0.1, y + r * 0.3), lw: 3pt, color: org)
-    seg(P(x - r * 0.1, y - r * 0.35), P(x + r * 0.3, y + r * 0.25), lw: 3pt, color: org)
+    circ(P(x, y), r, fill: rgb(255, 240, 225), stroke: (paint: rgb(90, 90, 90), thickness: 1.1pt))
+    // 纺锤丝
+    seg(P(x - r * 0.55, y - r * 0.35), P(x + r * 0.55, y + r * 0.35), lw: 0.9pt, color: rgb(150, 120, 100))
+    seg(P(x - r * 0.55, y + r * 0.35), P(x + r * 0.55, y - r * 0.35), lw: 0.9pt, color: rgb(150, 120, 100))
+    // 两条浓缩染色体
+    seg(P(x - r * 0.35, y - r * 0.3), P(x + r * 0.1, y + r * 0.35), lw: 1.8pt, color: rgb(235, 120, 20))
+    seg(P(x - r * 0.05, y - r * 0.4), P(x + r * 0.35, y + r * 0.2), lw: 1.8pt, color: rgb(235, 120, 20))
   } else {
-    oval(P(x, y), r * 0.34, r * 0.38, fill: org, color: rgb(170, 90, 20), lw: 1pt)
+    circ(P(x, y), r, fill: white, stroke: (paint: rgb(80, 80, 80), thickness: 1.1pt))
+    oval(P(x, y), r * 0.38, r * 0.42, fill: rgb(245, 145, 35), color: rgb(190, 100, 20), lw: 0.8pt)
   }
 }
 
-// 玻片（白色平行四边形 + 黑色边框）
-#let slide(P, x0, y0, w, h) = {
-  poly((P(x0, y0), P(x0 + w, y0 - h * 0.45), P(x0 + w, y0 - h * 0.45 + h), P(x0, y0 + h)), close: true, fill: rgb(245, 245, 245), color: black, lw: 4pt)
+// 倾斜玻片：yb 为下边缘 y，xl/xr 为下边缘左右端，dx 为向右错位量，h 为高度
+#let slab(P, yb, fill: rgb(226, 226, 226), color: black, lw: 2.6pt, xl: 460, xr: 892, dx: 132, h: 112) = {
+  poly((P(xl, yb), P(xr, yb), P(xr + dx, yb - h), P(xl + dx, yb - h)), close: true, fill: fill, color: color, lw: lw)
 }
-#let slide_inner(P, x0, y0, w, h) = {
-  poly((P(x0 + 20, y0 + 14), P(x0 + w - 20, y0 - h * 0.45 + 24), P(x0 + w - 20, y0 - h * 0.45 + h - 14), P(x0 + 20, y0 + h - 14)), close: true, fill: rgb(235, 235, 235), color: rgb(150, 150, 150), lw: 1.5pt)
-}
+// 玻片内坐标 (s, t) → 像素坐标；s 沿长度方向，t 沿倾斜高度方向（0 底部，1 顶部）
+#let slab_pt(xl, xr, dx, h, yb, s, t) = (xl + s * (xr - xl) + t * dx, yb - t * h)
 
-#fig(1046, 793, (u, P) => {
-  let fs(n) = fpt(n, u) * 0.5755
-  txtl(P(523, 15), ("计算真核细胞周期", "– 步骤 1"), size: fs(52), lh: 1.05, weight: "bold")
-  // 左侧培养细胞
-  txtl(P(85, 150), ("培养的", "细胞"), size: fs(46), lh: 1.02, weight: "bold")
-  cell(P, 95, 245, 18)
-  cell(P, 130, 220, 18, mitotic: true)
-  cell(P, 70, 280, 18)
-  cell(P, 128, 265, 18)
-  cell(P, 85, 318, 18)
-  cell(P, 128, 308, 18)
-  // 箭头与说明
-  arrow(P(160, 250), P(495, 250), lw: 5pt, color: black, head: 14)
-  txt(P(320, 200), "用 3H-T 孵育细胞 5’；", size: fs(40), weight: "bold")
-  txt(P(350, 290), "将细胞铺在载玻片上", size: fs(40), weight: "bold")
-  // 右上文字
-  txtl(P(760, 130), ("大多数细胞处于间期", "（事实上​​，只有 7% 处于有丝分裂状态）。"), size: fs(42), lh: 1.05, weight: "bold")
-  // 第 1 张玻片：铺展细胞
-  slide(P, 455, 235, 565, 90)
-  let cells1 = ((520, 275, 16, false), (560, 300, 16, false), (600, 280, 16, true), (640, 305, 16, false), (675, 285, 16, false), (715, 300, 16, false), (750, 280, 16, true), (785, 300, 16, false), (825, 280, 16, false), (860, 295, 16, false), (895, 275, 16, false), (580, 325, 16, false), (650, 340, 16, false), (720, 335, 16, true), (790, 330, 16, false), (860, 325, 16, false), (545, 350, 16, true), (610, 365, 16, false), (680, 370, 16, false), (760, 360, 16, false), (830, 355, 16, false), (900, 340, 16, false), (940, 315, 16, true))
-  for (x, y, r, m) in cells1 { cell(P, x, y, r, mitotic: m) }
-  // 第 2 张玻片：涂乳胶/胶片
-  txtl(P(50, 380), ("在载玻片上涂上乳液或", "用薄膜覆盖；暴露..."), size: fs(40), lh: 1.05, weight: "bold", style: "italic", anchor: "left")
-  slide(P, 455, 390, 565, 90)
-  slide_inner(P, 455, 390, 565, 90)
-  // 第 3 张玻片：显影（黑点）
-  txtl(P(50, 540), ("制作幻灯片或胶片以", "获取放射自显影"), size: fs(40), lh: 1.05, weight: "bold", style: "italic", anchor: "left")
-  slide(P, 455, 530, 565, 90)
-  slide_inner(P, 455, 530, 565, 90)
-  let spots = ((600, 565), (660, 575), (705, 560), (760, 590), (825, 575), (870, 560), (720, 610), (640, 620))
-  for (x, y) in spots { circ(P(x, y), 9, fill: black) }
-  // 第 4 张玻片：对齐黑点与细胞
-  txtl(P(50, 690), ("将胶片上的黑点与", "载玻片上的细胞"), size: fs(40), lh: 1.05, weight: "bold", style: "italic", anchor: "left")
-  slide(P, 455, 680, 565, 90)
-  slide_inner(P, 455, 680, 565, 90)
-  let cells2 = ((520, 715, 16, false), (560, 740, 16, false), (600, 720, 16, true), (640, 745, 16, false), (675, 725, 16, false), (715, 740, 16, false), (750, 720, 16, true), (785, 740, 16, false), (825, 720, 16, false), (860, 735, 16, false), (895, 715, 16, false), (580, 765, 16, false), (650, 780, 16, false), (720, 775, 16, true), (790, 770, 16, false), (860, 765, 16, false), (545, 790, 16, true), (610, 805, 16, false), (680, 810, 16, false), (760, 800, 16, false), (830, 795, 16, false), (900, 780, 16, false), (940, 755, 16, true))
-  for (x, y, r, m) in cells2 { cell(P, x, y, r, mitotic: m) }
-  // 叠加黑色放射斑点（仅在间期细胞上）
-  let spots2 = ((515, 710), (555, 735), (635, 740), (670, 720), (710, 735), (780, 739), (820, 720), (855, 735), (890, 710), (575, 760), (645, 775), (785, 765), (855, 760), (610, 800), (675, 805), (755, 795), (825, 790), (895, 775))
-  for (x, y) in spots2 { circ(P(x + 4, y + 4), 8, fill: black) }
+// 间期/有丝分裂细胞在玻片上的网格位置（3 行 × 8 列），s、t 为玻片内归一化坐标
+#let grid_cells = {
+  let out = ()
+  for r in range(3) {
+    for c in range(8) {
+      out.push((s: 0.12 + c * 0.105, t: 0.20 + r * 0.29))
+    }
+  }
+  out
+}
+// 有丝分裂细胞的下标（约 2/24，对应约 7%）
+#let mitotic_idx = (8, 21)
+
+#fig(1058, 838, (u, P) => {
+  // 标题
+  txt(P(529, 26), "计算真核细胞周期", size: 13pt, weight: "bold")
+  txt(P(529, 72), "— 步骤 1", size: 11.5pt, weight: "bold")
+
+  // 左侧：培养的细胞
+  txt(P(96, 128), "培养的", size: 9.2pt, weight: "bold")
+  txt(P(96, 160), "细胞", size: 9.2pt, weight: "bold")
+  cell(P, 100, 238, 21)
+  cell(P, 141, 230, 21, mitotic: true)
+  cell(P, 68, 272, 21)
+  cell(P, 123, 280, 21)
+  cell(P, 92, 314, 21)
+  cell(P, 140, 306, 21)
+
+  // 标记与铺片说明（箭头上方两行）
+  txt(P(340, 200), "用 ³H-T 孵育细胞 5 分钟；", size: 8.3pt, weight: "bold")
+  txt(P(340, 229), "将细胞铺在载玻片上", size: 8.3pt, weight: "bold")
+  arrow(P(186, 272), P(448, 272), lw: 2.2pt, color: black, head: 12)
+
+  // 右上说明：大多数细胞处于间期
+  txt(P(790, 122), "大多数细胞处于间期", size: 8.3pt, weight: "bold")
+  txt(P(790, 152), "（实际上，只有 7% 处于有丝分裂）", size: 8.1pt, weight: "bold")
+
+  // ---------- 第 1 张玻片：铺展细胞（细胞均在玻片内） ----------
+  let yb1 = 330
+  slab(P, yb1)
+  for i in range(grid_cells.len()) {
+    let g = grid_cells.at(i)
+    let (x, y) = slab_pt(460, 892, 132, 112, yb1, g.s, g.t)
+    cell(P, x, y, 15, mitotic: i in mitotic_idx)
+  }
+
+  // ---------- 第 2 张玻片：涂乳胶 / 覆盖胶片 ----------
+  let yb2 = 482
+  txtl(P(42, 396), ("在载玻片上涂布乳胶", "或覆盖胶片；曝光"), size: 8.3pt, lh: 1.45, weight: "bold", style: "italic", anchor: "left")
+  slab(P, yb2)
+  // 内层浅色区域示意乳胶层
+  poly((P(476, yb2 - 12), P(878, yb2 - 12), P(1004, yb2 - 100), P(604, yb2 - 100)), close: true, fill: rgb(240, 240, 240), color: rgb(150, 150, 150), lw: 1pt)
+
+  // ---------- 第 3 张玻片：显影得到放射自显影黑点 ----------
+  let yb3 = 634
+  txtl(P(42, 552), ("显影载玻片或胶片", "获得放射自显影图"), size: 8.3pt, lh: 1.45, weight: "bold", style: "italic", anchor: "left")
+  slab(P, yb3)
+  poly((P(476, yb3 - 12), P(878, yb3 - 12), P(1004, yb3 - 100), P(604, yb3 - 100)), close: true, fill: rgb(240, 240, 240), color: rgb(150, 150, 150), lw: 1pt)
+  let spots3 = ((0.20, 0.25), (0.40, 0.22), (0.62, 0.27), (0.30, 0.52), (0.54, 0.56), (0.76, 0.50), (0.22, 0.78), (0.46, 0.76), (0.70, 0.78))
+  for (s, t) in spots3 {
+    let (x, y) = slab_pt(460, 892, 132, 112, yb3, s, t)
+    circ(P(x, y), 8.5, fill: black)
+  }
+
+  // ---------- 第 4 张玻片：胶片黑点与载玻片细胞对齐 ----------
+  let yb4 = 786
+  txtl(P(42, 706), ("将胶片上的黑点与", "载玻片上的细胞对准"), size: 8.3pt, lh: 1.45, weight: "bold", style: "italic", anchor: "left")
+  slab(P, yb4)
+  // 细胞
+  for i in range(grid_cells.len()) {
+    let g = grid_cells.at(i)
+    let (x, y) = slab_pt(460, 892, 132, 112, yb4, g.s, g.t)
+    cell(P, x, y, 15, mitotic: i in mitotic_idx)
+  }
+  // 胶片上的黑点：覆盖所有间期细胞，有丝分裂细胞无黑点
+  for i in range(grid_cells.len()) {
+    if i not in mitotic_idx {
+      let g = grid_cells.at(i)
+      let (x, y) = slab_pt(460, 892, 132, 112, yb4, g.s, g.t)
+      circ(P(x + 1, y - 1), 8, fill: black)
+    }
+  }
+  // 覆盖胶片的外轮廓（略偏移，示意两层对齐）
+  poly((P(446, yb4 - 8), P(878, yb4 - 8), P(1010, yb4 - 112), P(578, yb4 - 112)), close: true, fill: none, color: rgb(90, 90, 90), lw: 1.1pt)
+
   // 底部结论
-  txt(P(520, 775), "结论：有丝分裂中的细胞没有放射性！", size: fs(44), weight: "bold")
+  txt(P(530, 818), "结论：处于有丝分裂的细胞没有放射性！", size: 10.2pt, weight: "bold")
 })

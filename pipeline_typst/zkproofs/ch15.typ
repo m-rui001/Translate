@@ -441,9 +441,9 @@ Bulletproofs 提取器（第 14.4 节）给出了一个过程：取根结点的�
 
   $ (1, r) times (1, r^2) times (1, r^4) = (1, r, r^2, dots, r^7). $
 
-  对 $i in {1, dots, log n}$，令 $bar(i) = log(n) - i$。可以验证，向量 $y$ 的上述张量结构导出如下等式：
+  对 $i in {1, dots, log n}$，令 $overline(i) = log(n) - i$。可以验证，向量 $y$ 的上述张量结构导出如下等式：
 
-  $ y^((log n)) = product_(i=1)^(log n) (alpha_i + alpha_i^(-1) r^(2^bar(i))). $ #h(1fr) (15.16)
+  $ y^((log n)) = product_(i=1)^(log n) (alpha_i + alpha_i^(-1) r^(2^overline(i))). $ #h(1fr) (15.16)
 
 显然，式 (15.16) 的右端可以在 $O(log n)$ 时间内计算出来。
 

@@ -1,49 +1,35 @@
 // =====================================================================
-// 图 8.9 —— 中期染色体的端粒与着丝粒（电镜图示意）
+// 图 8.9 —— 中期染色体的端粒与着丝粒（显微照片 + 中文标注）
 // 原图：figures/fig_8.9.jpeg（524×305）
-// 原图为模糊 X 形染色体显微照片，本重绘用多层灰阶椭圆叠加示意，
-// 保留 telomeres / centromere 标注与引线。
+// 底图采用已清除原英文标注的显微照片 fig_8.9_clean.png，
+// 再用 CeTZ 叠加中文标签与引线：端粒（两端）、着丝粒（中央缢缩）。
 // =====================================================================
-#import "@preview/cetz:0.5.3": canvas, draw
-#import "_kit3.typ": kit, ink, st
+#import "_kit.typ": *
 
 #let W = 524
 #let H = 305
-#let k = kit(W, H, wcm: 11.0)
-#let (P, ellipse, ln, txt, u) = (k.P, k.ellipse, k.ln, k.txt, k.u)
+#let u = 11.0 / W
 
-#set page(width: 11.0cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 2.14pt, lang: "zh", region: "cn")
+#set page(
+  width: 11.0cm,
+  height: H * u * 1cm,
+  margin: 0pt,
+  // 底图：已清除英文标注的染色体显微照片
+  background: image("fig_8.9_clean.png", width: 11.0cm, height: H * u * 1cm),
+)
+#set text(font: ("Arial", "Noto Sans SC"), size: 8pt, lang: "zh", region: "cn")
 
-#context canvas({
-  draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
+#context canvas(length: u * 1cm, {
+  let P(x, y) = (x, -y)
+  // 透明满幅锚定框：保证 canvas 包围盒与页面重合，像素坐标不偏移
+  draw.rect(P(0, 0), P(W, H), fill: none, stroke: none)
 
-  // 灰阶模糊的 X 形染色体：沿两条臂叠加半透明感灰阶椭圆
-  // 左臂（左上→右下）
-  for i in range(24) {
-    let t = i / 23
-    let x = 175 + t * 120 + 6 * calc.sin(i * 1.7)
-    let y = 90 + t * 120 + 5 * calc.cos(i * 1.3)
-    let g = 95 + calc.rem(i * 7, 60)
-    ellipse(x, y, 26 - t * 4, 22 - t * 4, fill: rgb(g, g, g))
-  }
-  // 右臂（右上→左下），与左臂在着丝粒处交叉
-  for i in range(24) {
-    let t = i / 23
-    let x = 345 - t * 120 + 6 * calc.sin(i * 1.9)
-    let y = 95 + t * 125 + 5 * calc.cos(i * 1.4)
-    let g = 100 + calc.rem(i * 9 + 20, 55)
-    ellipse(x, y, 24 - t * 3, 22 - t * 4, fill: rgb(g, g, g))
-  }
-  // 中心高亮与暗部
-  ellipse(265, 150, 30, 26, fill: rgb("#7a7a7a"))
-  ellipse(235, 125, 22, 18, fill: rgb("#a8a8a8"))
-  ellipse(300, 170, 24, 20, fill: rgb("#b0b0b0"))
+  // ---------------- 端粒（染色体两端） ----------------
+  txt(P(266, 86), [端粒], size: 10pt, weight: "bold")
+  arrow(P(243, 92), P(58, 116), lw: 1.6pt, head: 13)
+  arrow(P(289, 91), P(468, 100), lw: 1.6pt, head: 13)
 
-  // 标注
-  txt(55, 58, [端粒], size: 6.14pt, weight: "bold", anchor: "west")
-  ln((100, 75), (172, 105), stroke: st(ink, 2.2pt))
-  ln((105, 80), (182, 118), stroke: st(ink, 2.2pt))
-  txt(420, 255, [着丝粒], size: 6.14pt, weight: "bold", anchor: "east")
-  ln((325, 190), (265, 150), stroke: st(ink, 2.2pt))
+  // ---------------- 着丝粒（中央缢缩） ----------------
+  txt(P(300, 160), [着丝粒], size: 10pt, weight: "bold")
+  arrow(P(306, 177), P(308, 266), lw: 1.6pt, head: 13)
 })

@@ -155,7 +155,7 @@ $nrd tilde.eq [1,a] o p p l u s [b,a b],$
 
 现在假设 $dim_F B>2$。由于 $B$ 有非退化标准对合，存在元素 $i in B$ 使得 $T(i,1)=trd(i) ne 0$。由于 $trd(F)={0}$，有 $i in.not F$。将 $i$ 适当缩放，可设 $trd(i)=1$，于是 $i^2=i+a$，其中 $a in F$，且 $nrd|_(F+F i)=[1,a]$。（我们已经开始了引理 6.3.7 的证明；在这个特殊情形下，$1,i$ 是规范化基的一部分。）
 
-由非退化性，存在 $j in {1,i}^perp$ 使得 $nrd(j)=b ne 0$。于是 $trd(j)=0$，所以 $j=bar(j)$ 且 $j^2=b in F^times$。此外，
+由非退化性，存在 $j in {1,i}^perp$ 使得 $nrd(j)=b ne 0$。于是 $trd(j)=0$，所以 $j=overline(j)$ 且 $j^2=b in F^times$。此外，
 $0=trd(i j)=i j+j i=i j+j(i+1),$
 因此 $i j=j(i+1)$。于是 $i,j$ 生成一个 $F$-子代数 $A tilde.eq [a,b)_F$。
 
@@ -243,7 +243,7 @@ $cases(
 #lem("6.4.12")[设 $K sup F$ 是域的二次扩张。则 $K$ 是 $B$ 的分裂域，当且仅当存在一个单射 $F$-代数同态 $K to B$。]
 
 *证明.* 若 $iota:K to B$ 且 $K=F(alpha)$，则 $1 otimes alpha-iota(alpha) otimes 1$ 是 $B otimes_F K$ 中的零因子，因为
-#eqn("6.4.13")[$(1 otimes alpha-iota(alpha) otimes 1)(1 otimes alpha-iota(bar(alpha)) otimes 1)=0,$]
+#eqn("6.4.13")[$(1 otimes alpha-iota(alpha) otimes 1)(1 otimes alpha-iota(overline(alpha)) otimes 1)=0,$]
 所以 $B otimes_F K tilde.eq M_2(K)$，且 $K$ 是一个分裂域。
 
 反过来，设 $K=F(alpha)$ 且 $B otimes_F K tilde.eq M_2(K)$。若 $B tilde.eq M_2(F)$，我们可以取一个嵌入，将 $alpha$ 映到具有相同有理标准形的矩阵。因此设 $B=[a,b)_F$ 是一个除环。由定理 6.4.11(iv)（在 $K$ 上）和 6.4.3，存在 $x,y,z,u,v,w in F$，它们不全为零，并且

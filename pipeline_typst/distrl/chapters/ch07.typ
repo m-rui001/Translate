@@ -410,10 +410,10 @@ $
 *定义 7.12。* 对于给定的马尔可夫决策过程 $M$，非平稳马尔可夫最优回报分布函数的集合为
 
 $
-eta^"nmo" = { eta^bar(pi) : bar(pi) = (pi_k)_(k >= 0), pi_k in pi^"ms" "在" M "中最优", forall k in bb(N) }.
+eta^"nmo" = { eta^overline(pi) : overline(pi) = (pi_k)_(k >= 0), pi_k in pi^"ms" "在" M "中最优", forall k in bb(N) }.
 $#super[4]
 
-特别地，任何满足上述定义的依赖历史的策略 $bar(pi)$ 也是 $M$ 的最优策略。
+特别地，任何满足上述定义的依赖历史的策略 $overline(pi)$ 也是 $M$ 的最优策略。
 
 *定理 7.13。* 设 $T^G$ 是使用某个贪心选择规则实例化的分布贝尔曼最优算子，并令 $p in [1, oo]$。在假设 4.29($p$) 下，对于任意初始条件 $eta_0 in cal(P)^p(bb(R))^cal(X)$，迭代序列 $eta_(k+1) = T^G eta_k$ 收敛到集合 $eta^"nmo"$，其含义是
 
@@ -424,12 +424,12 @@ $
 *证明。* 按照定理 7.9 的证明思路，必然存在某个时刻 $K in bb(N)$，使得在此之后的贪心策略 $pi_k$（$k >= K$）都是最优的。对于 $l in bb(N)^+$，构造依赖历史的策略
 
 $
-bar(pi) = pi_(K+l-1), pi_(K+l-2), dots, pi_(K+1), pi_K, pi^ast, pi^ast, dots,
+overline(pi) = pi_(K+l-1), pi_(K+l-2), dots, pi_(K+1), pi_K, pi^ast, pi^ast, dots,
 $
 
-其中 $pi^ast$ 是某个平稳马尔可夫最优策略。将该策略从状态—动作对 $(x, a)$ 出发所得到的回报记为 $G^(bar(pi))(x, a)$，其回报分布函数记为 $eta^(bar(pi))$。由于 $bar(pi)$ 是最优策略，因此有 $eta^(bar(pi)) in eta^"nmo"$。
+其中 $pi^ast$ 是某个平稳马尔可夫最优策略。将该策略从状态—动作对 $(x, a)$ 出发所得到的回报记为 $G^(overline(pi))(x, a)$，其回报分布函数记为 $eta^(overline(pi))$。由于 $overline(pi)$ 是最优策略，因此有 $eta^(overline(pi)) in eta^"nmo"$。
 
-对于每个 $k in bb(N)$，令 $G_k$ 是 $eta_k$ 的一个实例。现在，固定 $x in cal(X)$ 和 $a in cal(A)$，令 $(X_t, A_t, R_t)_(t=0)^(l)$ 表示一条随机轨迹的初始片段：该轨迹从 $X_0 = x$、$A_0 = a$ 开始，并遵循策略 $bar(pi)$ 生成。更准确地说，对于 $t = 1, dots, l$，有
+对于每个 $k in bb(N)$，令 $G_k$ 是 $eta_k$ 的一个实例。现在，固定 $x in cal(X)$ 和 $a in cal(A)$，令 $(X_t, A_t, R_t)_(t=0)^(l)$ 表示一条随机轨迹的初始片段：该轨迹从 $X_0 = x$、$A_0 = a$ 开始，并遵循策略 $overline(pi)$ 生成。更准确地说，对于 $t = 1, dots, l$，有
 
 $
 A_t | (X_(0:t), A_(0:t-1), R_(0:t-1)) ~ pi_(K+l-t)( dot | X_t).
@@ -438,7 +438,7 @@ $
 由此可写出
 
 $
-G^(bar(pi))(x, a)
+G^(overline(pi))(x, a)
 =
 sum_(t=0)^(l-1) gamma^t R_t + gamma^l G^(pi^ast)(X_l, A_l).
 $
@@ -451,13 +451,13 @@ $G_(K+l)(x,a) = D(sum_(t=0)^(l-1) gamma^t R_t + gamma^l G_K(X_l, A_l)).$
 
 因此，
 
-$W_p(eta_(K+l)(x,a), eta_(bar(pi))(x,a)) = W_p(G_(K+l)(x,a), G_(bar(pi))(x,a))$
+$W_p(eta_(K+l)(x,a), eta_(overline(pi))(x,a)) = W_p(G_(K+l)(x,a), G_(overline(pi))(x,a))$
 
 $= W_p(sum_(t=0)^(l-1) gamma^t R_t + gamma^l G_K(X_l, A_l), sum_(t=0)^(l-1) gamma^t R_t + gamma^l G_(pi^\*)(X_l, A_l)).$
 
 于是，
 
-$W_p(eta_(K+l)(x,a), eta_(bar(pi))(x,a)) <= W_p(gamma^l G_K(X_l, A_l), gamma^l G_(pi^\*)(X_l, A_l))$
+$W_p(eta_(K+l)(x,a), eta_(overline(pi))(x,a)) <= W_p(gamma^l G_K(X_l, A_l), gamma^l G_(pi^\*)(X_l, A_l))$
 
 $= gamma^l W_p(G_K(X_l, A_l), G_(pi^\*)(X_l, A_l))$
 
@@ -951,13 +951,13 @@ Rockafellar 和 Uryasev 提出了一种方法，用于设计一个相对于可�
 
 提示：考虑形如 $1/3 sum_(i=1)^3 delta_(theta_i)$ 的奖励分布。△
 
-练习 7.7（\*）。考虑 $1$-Wasserstein 距离 $w_1$ 及其上确界扩展 $bar(w)_1$。此外，设 $d$ 是 $cal(P)(cal(A))$ 上的度量。假设给定映射
+练习 7.7（\*）。考虑 $1$-Wasserstein 距离 $w_1$ 及其上确界扩展 $overline(w)_1$。此外，设 $d$ 是 $cal(P)(cal(A))$ 上的度量。假设给定映射
 
 $tilde(G): cal(P)(bb(R))^(cal(X) times cal(A)) -> pi_("ms")$
 
 并且该映射在每个状态处连续，意即对于任意 $epsilon > 0$，存在 $delta > 0$，使得对于任意回报函数 $eta, eta'$，都有
 
-$bar(w)_1(eta, eta') < delta => max_(x in cal(X)) d(tilde(G)(eta)(dot | x), tilde(G)(eta')(dot | x)) < epsilon.$
+$overline(w)_1(eta, eta') < delta => max_(x in cal(X)) d(tilde(G)(eta)(dot | x), tilde(G)(eta')(dot | x)) < epsilon.$
 
 证明该映射不可能是定义 7.6 意义下的贪心选择规则。△
 

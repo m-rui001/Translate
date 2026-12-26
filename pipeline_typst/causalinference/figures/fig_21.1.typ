@@ -44,7 +44,7 @@
   tree-node(draw, P, base, 756, 866, 53, $L_1=1$, $A_1=0$)
   tree-node(draw, P, base, 756, 983, 53, $L_1=1$, $A_1=1$)
   draw.content(P(1032, 64), text(size: base * 0.84pt, $N$), anchor: "center")
-  draw.content(P(1191, 64), text(size: base * 0.84pt, $E[Y|bar(A),L_1]$), anchor: "center")
+  draw.content(P(1191, 64), text(size: base * 0.84pt, $E[Y|overline(A),L_1]$), anchor: "center")
   draw.line(P(988, 118), P(1409, 118), stroke: _stroke)
   draw.content(P(1032, 171), text(size: base * 0.8pt, $2400$), anchor: "center")
   draw.content(P(1191, 171), text(size: base * 0.8pt, $84$), anchor: "center")

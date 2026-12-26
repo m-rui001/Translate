@@ -45,7 +45,7 @@
   seg(u, RX(1.05), 96, RX(1.05), 545, color: ink, thick: 1.2pt, dash: "dashed")
   seg(u, 820, RY(0.8), 1230, RY(0.8), color: ink, thick: 1.2pt, dash: (6pt, 3pt, 1pt, 3pt))
   seg(u, 820, RY(0.1), 1230, RY(0.1), color: ink, thick: 1.1pt, dash: (1pt, 2.5pt))
-  lbl(u, RX(1.05), 530, [$bar(y)$], size: 11pt)
+  lbl(u, RX(1.05), 530, [$overline(y)$], size: 11pt)
   lbl(u, RX(3.4), RY(0.1) - 16, [p 值], size: 10.5pt)
   rect(u, 820, 96, 1230, 545, fill: none, color: ink, thick: 1.2pt)
   for (v, s) in ((0, "0"), (1, "1"), (2, "2"), (3, "3"), (4, "4")) { seg(u, RX(v), 545, RX(v), 557, color: ink, thick: 1.1pt); lbl(u, RX(v), 583, s, size: 10pt) }

@@ -439,8 +439,8 @@ $1 in I I^(-1)$，才有 $1 in I_(p) (I^(-1))_(p)$。$square$
     subset.neq O$]
   中，我们看到 $I$ 不可逆，并且该乘积不相容。
 
-  从另一种角度看，我们有 $bar(I) = I$；而在相容乘积
-  #eqn("16.5.16")[$I^2 = I bar(I) = I I
+  从另一种角度看，我们有 $overline(I) = I$；而在相容乘积
+  #eqn("16.5.16")[$I^2 = I overline(I) = I I
     = p bb(Z) plus p bb(Z)i plus p bb(Z)j plus bb(Z)i j$]
   中，有 $i,j in O_L(I^2) = O_R(I^2)$，但 $i,j in.not O$；因此根据引理 16.5.11，$I$ 不可逆。事实上，
   $O_L(I^2) = O_R(I^2) = p^(-1) I^2 = bb(Z) + p^(-1) O$。

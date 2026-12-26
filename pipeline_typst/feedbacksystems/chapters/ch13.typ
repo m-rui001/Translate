@@ -495,13 +495,13 @@ $2 abs(1 - e^(i phi_m))^2 >= sigma_m (2 + abs(P(i omega))^2 + 1/abs(P(i omega))^
 
 === 扰动加权
 
-$H_infinity$ 控制试图寻找一个控制器，使得外部信号（图 13.16a 中的 $chi$ 或图 13.16b 中的 $nu$ 和 $w$）对广义误差 $xi$ 的影响最小化，即使矩阵 $norm(G(P, C))_inf$ 的最大奇异值尽可能小。通过引入权重 $W$ 可以改变问题的解，如图 13.17a 所示。图 13.17b 和图 13.17c 展示了如何将由权重 $W$ 构成的问题转化为与图 13.17a 相同形式的问题。这使得加权问题可以使用与未加权问题相同的工具来求解。在转化后的问题中，过程传递函数 $P$ 被替换为 $bar(P) = P W$，控制器传递函数被替换为 $bar(C) = W^(-1) C$。转化后信号之间的关系变为
+$H_infinity$ 控制试图寻找一个控制器，使得外部信号（图 13.16a 中的 $chi$ 或图 13.16b 中的 $nu$ 和 $w$）对广义误差 $xi$ 的影响最小化，即使矩阵 $norm(G(P, C))_inf$ 的最大奇异值尽可能小。通过引入权重 $W$ 可以改变问题的解，如图 13.17a 所示。图 13.17b 和图 13.17c 展示了如何将由权重 $W$ 构成的问题转化为与图 13.17a 相同形式的问题。这使得加权问题可以使用与未加权问题相同的工具来求解。在转化后的问题中，过程传递函数 $P$ 被替换为 $overline(P) = P W$，控制器传递函数被替换为 $overline(C) = W^(-1) C$。转化后信号之间的关系变为
 
-$bar(xi) = mat(bar(y); bar(u)) = mat(1/(1 + bar(P) bar(C)), bar(P)/(1 + bar(P) bar(C)); bar(P) bar(C)/(1 + bar(P) bar(C)), 1/(1 + bar(P) bar(C))) mat(bar(v); -w) = G(bar(P), bar(C)) bar(xi)$
+$overline(xi) = mat(overline(y); overline(u)) = mat(1/(1 + overline(P) overline(C)), overline(P)/(1 + overline(P) overline(C)); overline(P) overline(C)/(1 + overline(P) overline(C)), 1/(1 + overline(P) overline(C))) mat(overline(v); -w) = G(overline(P), overline(C)) overline(xi)$
 
 #fig("13.17", width: 12.95cm)[说明负载扰动频率加权的框图。(a) 中在负载扰动上引入了频率权 $W$。(b) 中通过框图变换得到标准形式的系统，并在 (c) 中使用 $P = P W$ 和 $C = W^(-1)C$ 重新绘制。]
 
-注意 $bar(P) bar(C) = P C$，这意味着矩阵 $G(bar(P), bar(C))$ 中只有非对角块元素与 $G(P, C)$ 中的不同。因此加权不会改变灵敏度函数和补灵敏度函数。对应于负载扰动的矩阵元素从 $P/(1 + P C)$ 变为 $P W/(1 + P C)$，对应于测量噪声的矩阵元素从 $C/(1 + P C)$ 变为 $C W^(-1)/(1 + P C)$。选定所需的权重 $W$ 后，加权 $H_infinity$ 问题的解给出控制器 $bar(C)$。再变换回去即得实际控制器 $C = W bar(C)$。选择合适的权重使设计者能够获得反映设计指标的控制器。若 $W$ 是大于 1 的标量，则意味着我们增大了负载扰动的影响并减小了测量噪声的影响。加权还可以与频率相关。例如，选择权重 $W = k/s$ 将自动给出具有积分作用的控制器。类似地，强调高频的加权将给出具有高频滚降特性的控制器。频率加权使设计者能够修改解以满足各种不同的设计指标，使 $H_infinity$ 回路整形成为一种非常强大的设计方法。
+注意 $overline(P) overline(C) = P C$，这意味着矩阵 $G(overline(P), overline(C))$ 中只有非对角块元素与 $G(P, C)$ 中的不同。因此加权不会改变灵敏度函数和补灵敏度函数。对应于负载扰动的矩阵元素从 $P/(1 + P C)$ 变为 $P W/(1 + P C)$，对应于测量噪声的矩阵元素从 $C/(1 + P C)$ 变为 $C W^(-1)/(1 + P C)$。选定所需的权重 $W$ 后，加权 $H_infinity$ 问题的解给出控制器 $overline(C)$。再变换回去即得实际控制器 $C = W overline(C)$。选择合适的权重使设计者能够获得反映设计指标的控制器。若 $W$ 是大于 1 的标量，则意味着我们增大了负载扰动的影响并减小了测量噪声的影响。加权还可以与频率相关。例如，选择权重 $W = k/s$ 将自动给出具有积分作用的控制器。类似地，强调高频的加权将给出具有高频滚降特性的控制器。频率加权使设计者能够修改解以满足各种不同的设计指标，使 $H_infinity$ 回路整形成为一种非常强大的设计方法。
 
 === 鲁棒设计的极限
 
@@ -559,8 +559,8 @@ $(dif G_(y r))/(dif F) = (C P)/(1 + P C), quad (dif G_(y r))/(dif C) = (F P)/(1 
 
 其中前馈控制器的 $G_(y r)$ 对 $P$ 的灵敏度为 $-P P_1$，反馈控制器的 $G_(y v)$ 对 $P$ 的灵敏度为 $S$，前馈与反馈组合控制器的 $G_(y r)$ 对 $P$ 的灵敏度为 $S$。
 
-*13.12* （$H^infinity$ 控制）考虑式（13.32）中的矩阵 $G(P, C)$。证明其奇异值为 $ sigma _1 = 0$，$ sigma _2 = bar( sigma ) = sup_omega sqrt(frac((1 + abs(P(i omega))^2)(1 + abs(C(i omega))^2), abs(1 + P(i omega) C(i omega))^2)) = norm(G(P, C))_infinity$。
+*13.12* （$H^infinity$ 控制）考虑式（13.32）中的矩阵 $G(P, C)$。证明其奇异值为 $ sigma _1 = 0$，$ sigma _2 = overline( sigma ) = sup_omega sqrt(frac((1 + abs(P(i omega))^2)(1 + abs(C(i omega))^2), abs(1 + P(i omega) C(i omega))^2)) = norm(G(P, C))_infinity$。
 
-另证明 $bar( sigma ) = 1/delta_nu(P, -1/C)$，这意味着 $1/bar( sigma )$ 是奈奎斯特图到临界点最近距离的推广，因而也可作为稳定裕度的度量。
+另证明 $overline( sigma ) = 1/delta_nu(P, -1/C)$，这意味着 $1/overline( sigma )$ 是奈奎斯特图到临界点最近距离的推广，因而也可作为稳定裕度的度量。
 
 *13.13* （扰动加权）考虑一个带有扰动加权 $W$ 的 $H^infinity$ 控制问题（$P = P W$ 且 $C = W^(-1) C$）。证明 $norm(G(P, C))_infinity >= sup_omega (abs(S(i omega)) + abs(T(i omega)))$。

@@ -89,7 +89,7 @@ $ f : RR -> V(y - x^2) subset RR^2, quad lambda |-> (lambda, lambda^2). $
 
 #example[考虑 $K[x, y]$ 中的三个理想 $I_1 = chevron.l x^2 - y^2 chevron.r$、$I_2 = chevron.l x^2 - 2 y^2 chevron.r$ 与 $I_3 = chevron.l x^2 + y^2 chevron.r$。第一个对任何 $K$ 都不是素理想；第二个对 $K = RR$ 或 $CC$ 不是素理想，但当 $K = QQ$ 时是素理想；第三个对 $K = CC$ 不是素理想，但对 $K = QQ$ 或 $RR$ 是素理想。
 
-我们证明最后一个结论。设 $f g in I_3 subset RR[x, y]$，即 $f g = (x^2 + y^2) dot h$，其中 $f, g, h in RR[x, y]$。由代数基本定理，二元齐次多项式 $p$ 可以唯一地（相差常数倍）表示为复系数线性形式的乘积 $p = product l_j$。若 $p$ 有实系数，则该分解在复共轭下稳定：对每个 $j$，要么 $l_j$ 有实系数，要么 $bar(l_j)$ 也出现在分解中。我们有 $x^2 + y^2 = (x + i y)(x - i y)$。在环 $CC[x, y]$ 中，不妨设 $(x + i y) | f$；但由上述论证，$(x - i y) | f$ 也成立。于是 $f = (x + i y)(x - i y) product_i tilde(l)_i$，其中 $tilde(l)_i in CC[x, y]$。而 $product_i tilde(l)_i$ 在共轭下稳定，即定义一个实多项式，因此 $x^2 + y^2$ 在 $RR[x, y]$ 中整除 $f$。]
+我们证明最后一个结论。设 $f g in I_3 subset RR[x, y]$，即 $f g = (x^2 + y^2) dot h$，其中 $f, g, h in RR[x, y]$。由代数基本定理，二元齐次多项式 $p$ 可以唯一地（相差常数倍）表示为复系数线性形式的乘积 $p = product l_j$。若 $p$ 有实系数，则该分解在复共轭下稳定：对每个 $j$，要么 $l_j$ 有实系数，要么 $overline(l_j)$ 也出现在分解中。我们有 $x^2 + y^2 = (x + i y)(x - i y)$。在环 $CC[x, y]$ 中，不妨设 $(x + i y) | f$；但由上述论证，$(x - i y) | f$ 也成立。于是 $f = (x + i y)(x - i y) product_i tilde(l)_i$，其中 $tilde(l)_i in CC[x, y]$。而 $product_i tilde(l)_i$ 在共轭下稳定，即定义一个实多项式，因此 $x^2 + y^2$ 在 $RR[x, y]$ 中整除 $f$。]
 
 许多模型在应用中作为多项式映射的像出现。需要指出的是，当 $K = CC$ 时像不必是闭的；当 $K = RR$ 时像也不必在其 Zariski 闭包中稠密。这将在第 4 章详细讨论。以下定义起着重要作用。
 
@@ -148,25 +148,25 @@ $ V(f_1, dots, f_k) = \{[a_0 : dots : a_n] in PP(V) : f_i(a_0, dots, a_n) = 0 "�
 #eqn("2.4", $ dim(X) := dim(hat(X)) - 1 quad "与" quad "degree"(X) := "degree"(hat(X)). $)
 通常更倾向于使用射影簇：代数几何在 $PP^n$ 中比在 $K^n$ 中简单。例如，$K^2$ 中的平行线不相交，但 $PP^2$ 中任意两条直线都相交。若 $X$ 是任意次数 $>= 2$ 的射影簇，则仿射锥 $hat(X)$ 总在点 $0 in V$ 处奇异；不过，若这是 $hat(X)$ 的唯一奇点，则 $X subset PP^n$ 是光滑的。
 
-若 $Y$ 是 $K^n$ 中的任意簇，则存在 $PP^n$ 中相联的射影簇 $bar(Y)$，称为 $Y$ 的*射影闭包*，它通过其理想来定义。若 $I subset K[x_1, dots, x_n]$ 是 $Y$ 的理想，则 $bar(Y)$ 的理想 $bar(I)$ 位于 $K[x_0, x_1, dots, x_n]$ 中，由以下无限多个齐次多项式生成：
+若 $Y$ 是 $K^n$ 中的任意簇，则存在 $PP^n$ 中相联的射影簇 $overline(Y)$，称为 $Y$ 的*射影闭包*，它通过其理想来定义。若 $I subset K[x_1, dots, x_n]$ 是 $Y$ 的理想，则 $overline(Y)$ 的理想 $overline(I)$ 位于 $K[x_0, x_1, dots, x_n]$ 中，由以下无限多个齐次多项式生成：
 #eqn("2.5", $ \{x_0^(deg(g)) dot g(x_1/x_0, dots, x_n/x_0) : g in I\}. $)
-下面给出计算射影闭包 $bar(Y)$ 的理想 $bar(I)$ 的算法。
+下面给出计算射影闭包 $overline(Y)$ 的理想 $overline(I)$ 的算法。
 
-#prop[设 $I$ 是 $K[x_1, dots, x_n]$ 中的理想，$G$ 是它关于某个次数相容单项式序的约化 Gröbner 基。则 $bar(I)$ 由 (2.5) 中的齐次多项式生成，其中 $g$ 遍历 $G$。]
+#prop[设 $I$ 是 $K[x_1, dots, x_n]$ 中的理想，$G$ 是它关于某个次数相容单项式序的约化 Gröbner 基。则 $overline(I)$ 由 (2.5) 中的齐次多项式生成，其中 $g$ 遍历 $G$。]
 
-#proof[设 $f = f(x_0, x_1, dots, x_n)$ 是 $bar(I)$ 中的任意齐次多项式，$G = \{g_1, g_2, dots, g_s\}$。去齐次化 $f(1, x_1, dots, x_n)$ 属于 $I$，因而它模 Gröbner 基 $G$ 的正规形为零，这给出表示
+#proof[设 $f = f(x_0, x_1, dots, x_n)$ 是 $overline(I)$ 中的任意齐次多项式，$G = \{g_1, g_2, dots, g_s\}$。去齐次化 $f(1, x_1, dots, x_n)$ 属于 $I$，因而它模 Gröbner 基 $G$ 的正规形为零，这给出表示
 $ f(1, x_1, dots, x_n) = sum_(i = 1)^s h_i(x_1, dots, x_n) g_i(x_1, dots, x_n), $
 其中对所有 $i$ 有 $deg(h_i g_i) <= deg(f)$。把该恒等式中的各项齐次化，得到
 $ f(x_0, x_1, dots, x_n) = sum_(i = 1)^s x_0^(deg(f)) dot h_i(x_1/x_0, dots, x_n/x_0) dot g_i(x_1/x_0, dots, x_n/x_0). $
 因此 $f$ 属于由 (2.5) 中把 $I$ 换成 $G$ 所得集合生成的理想。]
 
-#cor[固定 degrevlex 单项式序。仿射簇 $Y subset K^n$ 的维数与次数在其射影闭包 $bar(Y) subset PP^n$ 中保持不变：$dim(bar(Y)) = dim(Y)$，$ "degree"(bar(Y)) = "degree"(Y)$。]
+#cor[固定 degrevlex 单项式序。仿射簇 $Y subset K^n$ 的维数与次数在其射影闭包 $overline(Y) subset PP^n$ 中保持不变：$dim(overline(Y)) = dim(Y)$，$ "degree"(overline(Y)) = "degree"(Y)$。]
 
-#proof[$bar(I)$ 的初始理想与 $I$ 的初始理想有相同的生成元，这些 $x_1, dots, x_n$ 中的单项式决定维数与次数。注意 $bar(I)$ 位于多一个变量的环中，这使维数增加 $1$ 而不改变次数；但由 (2.4) 中的定义，射影簇的维数比其上仿射锥的维数少 $1$，由此得证。]
+#proof[$overline(I)$ 的初始理想与 $I$ 的初始理想有相同的生成元，这些 $x_1, dots, x_n$ 中的单项式决定维数与次数。注意 $overline(I)$ 位于多一个变量的环中，这使维数增加 $1$ 而不改变次数；但由 (2.4) 中的定义，射影簇的维数比其上仿射锥的维数少 $1$，由此得证。]
 
-#example[设 $I$ 是由 $x_i - x_1^i$（$i = 2, 3, dots, n$）生成的理想，则 $Y = V(I)$ 是 $K^n$ 中次数为 $n$ 的曲线。对次数逆字典序 $≺$，约化 Gröbner 基有 $binom(n, 2)$ 个元素，且 $op("in")_≺ (I) = chevron.l x_1, x_2, dots, x_(n - 1) chevron.r^2$。理想 $bar(I)$ 由 $2 times n$ 矩阵
+#example[设 $I$ 是由 $x_i - x_1^i$（$i = 2, 3, dots, n$）生成的理想，则 $Y = V(I)$ 是 $K^n$ 中次数为 $n$ 的曲线。对次数逆字典序 $≺$，约化 Gröbner 基有 $binom(n, 2)$ 个元素，且 $op("in")_≺ (I) = chevron.l x_1, x_2, dots, x_(n - 1) chevron.r^2$。理想 $overline(I)$ 由 $2 times n$ 矩阵
 $ mat(x_0, x_1, x_2, dots.c, x_(n - 1); x_1, x_2, x_3, dots.c, x_n) $
-的 $2 times 2$ 子式极小生成。这些 $binom(n, 2)$ 个子式的初始单项式是反对角线乘积。射影簇 $bar(Y) = V(bar(I))$ 是 $PP^n$ 中次数为 $n$ 的有理正规曲线。]
+的 $2 times 2$ 子式极小生成。这些 $binom(n, 2)$ 个子式的初始单项式是反对角线乘积。射影簇 $overline(Y) = V(overline(I))$ 是 $PP^n$ 中次数为 $n$ 的有理正规曲线。]
 
 现在回到射影簇的良好性质。
 

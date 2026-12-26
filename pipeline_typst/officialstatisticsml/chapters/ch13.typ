@@ -365,11 +365,11 @@ CodIA 采用自然语言处理（NLP）技术构建。下文将描述这一过�
     [$cal(I)_(arrow.l)^(m y)$], [参考时期早于 $m y$ 的地域与部门分类及采集附随数据值集合],
     [$cal(I)_(arrow.t.b)^(m y)(tau)$], [参考时期 $m y$ 截至第 $tau$ 天的地域与部门分类及采集附随数据值集合],
     [$cal(F)^(m y)(tau)$], [$cal(F)_(arrow.l)^(m y)$、$cal(F)_(arrow.t.b)^(m y)(tau)$、$cal(I)_(arrow.l)^(m y)$ 与 $cal(I)_(arrow.t.b)^(m y)(tau)$ 的值集合],
-    [$bar(cal(F))_(arrow.l, "unit")^(m y)$], [利用每个单元 $k$ 自身变量分别构建的特征集合],
-    [$bar(cal(F))_(arrow.l, "aggr")^(m y)$], [利用参考时期早于 $m y$ 的值、以包含单元 $k$ 的组上的汇总度量构建的特征集合],
-    [$bar(cal(F))_(arrow.t.b, "aggr")^(m y)(tau)$], [利用参考时期 $m y$ 的值、以包含单元 $k$ 的组上的汇总度量构建的特征集合],
-    [$bar(cal(F))^(m y)$], [$bar(cal(F))_(arrow.l, "unit")^(m y)$、$bar(cal(F))_(arrow.l, "aggr")^(m y)$ 与 $bar(cal(F))_(arrow.t.b, "aggr")^(m y)(tau)$ 的并集],
-    [$cal(D)^(m y)(tau)$], [特征集合 $bar(cal(F))^(m y)$ 与 $s^(m y)$ 单元的已验证营业额值的并集],
+    [$overline(cal(F))_(arrow.l, "unit")^(m y)$], [利用每个单元 $k$ 自身变量分别构建的特征集合],
+    [$overline(cal(F))_(arrow.l, "aggr")^(m y)$], [利用参考时期早于 $m y$ 的值、以包含单元 $k$ 的组上的汇总度量构建的特征集合],
+    [$overline(cal(F))_(arrow.t.b, "aggr")^(m y)(tau)$], [利用参考时期 $m y$ 的值、以包含单元 $k$ 的组上的汇总度量构建的特征集合],
+    [$overline(cal(F))^(m y)$], [$overline(cal(F))_(arrow.l, "unit")^(m y)$、$overline(cal(F))_(arrow.l, "aggr")^(m y)$ 与 $overline(cal(F))_(arrow.t.b, "aggr")^(m y)(tau)$ 的并集],
+    [$cal(D)^(m y)(tau)$], [特征集合 $overline(cal(F))^(m y)$ 与 $s^(m y)$ 单元的已验证营业额值的并集],
     [$cal(D)_"train"^(m y)(tau)$], [$cal(D)^(m y)(tau)$ 中取值截至参考时期 $(m y) - 2$（早于 $m y$ 两个月）的子集],
     [$cal(D)_"test"^(m y)(tau)$], [$cal(D)^(m y)(tau)$ 中取值为参考时期 $(m y) - 1$（早于 $m y$ 一个月）的子集],
     [$Z_(U_d)^(m y)$], [领域 $d$ 与参考时期 $m y$ 的营业额总体总量],
@@ -381,14 +381,14 @@ CodIA 采用自然语言处理（NLP）技术构建。下文将描述这一过�
 
 接下来，定义 $cal(F)^(m y)(tau) = cal(F)_(arrow.l)^(m y) union cal(F)_(arrow.t.b)^(m y)(tau) union cal(I)_(arrow.l)^(m y) union cal(I)_(arrow.t.b)^(m y)$。注意，来自过去历史的值在生产流程先前的执行中已经过验证（可能并非最终形式，但大体如此），而来自当前时期的值对应有回答的单元。因此，数据集中不存在缺失值。
 
-对每个单元 $k in s^(m y)$ 以及单元组，我们开展不同的计算，得到三类派生变量，从而特征集合 $bar(cal(F))^(m y)(tau)$ 可分解为 $bar(cal(F))^(m y)(tau) = bar(cal(F))_(arrow.l, "unit")^(m y) union bar(cal(F))_(arrow.l, "aggr")^(m y) union bar(cal(F))_(arrow.t.b, "aggr")^(m y)(tau)$，其中：
+对每个单元 $k in s^(m y)$ 以及单元组，我们开展不同的计算，得到三类派生变量，从而特征集合 $overline(cal(F))^(m y)(tau)$ 可分解为 $overline(cal(F))^(m y)(tau) = overline(cal(F))_(arrow.l, "unit")^(m y) union overline(cal(F))_(arrow.l, "aggr")^(m y) union overline(cal(F))_(arrow.t.b, "aggr")^(m y)(tau)$，其中：
 
 #bullet-list[
-  $bar(cal(F))_(arrow.l, "unit")^(m y)$ 包含对每个单元 $k in s^(m y)$ 用同一单元的变量构建的特征。例如，${}_1 bar(x)_k^(m y)$ 可以是过去 3 个月的移动平均值，因而只涉及同一单元 $k$ 过去（$arrow.l$）的值（unit）。
+  $overline(cal(F))_(arrow.l, "unit")^(m y)$ 包含对每个单元 $k in s^(m y)$ 用同一单元的变量构建的特征。例如，${}_1 overline(x)_k^(m y)$ 可以是过去 3 个月的移动平均值，因而只涉及同一单元 $k$ 过去（$arrow.l$）的值（unit）。
 ][
-  $bar(cal(F))_(arrow.l, "aggr")^(m y)$ 包含对每个单元 $k in s^(m y)$、以单元 $k$ 所属组上的汇总度量且只使用过去（$arrow.l$）的值构建的特征。例如，${}_2 bar(x)_k^(m y)$ 可以是单元 $k$ 所属经济活动小类（四位分类代码）上移动平均值 ${}_1 bar(x)_k^(m y)$ 的第 95 百分位数。
+  $overline(cal(F))_(arrow.l, "aggr")^(m y)$ 包含对每个单元 $k in s^(m y)$、以单元 $k$ 所属组上的汇总度量且只使用过去（$arrow.l$）的值构建的特征。例如，${}_2 overline(x)_k^(m y)$ 可以是单元 $k$ 所属经济活动小类（四位分类代码）上移动平均值 ${}_1 overline(x)_k^(m y)$ 的第 95 百分位数。
 ][
-  $bar(cal(F))_(arrow.t.b, "aggr")^(m y)(tau)$ 包含对每个单元 $k in s^(m y)$、以单元 $k$ 所属组上的汇总度量且使用当前时期（$arrow.t.b$）截至第 $tau$ 天的值构建的特征。例如，${}_3 bar(x)_k^(m y)$ 可以是单元 $k$ 所属经济活动小类上 $z_k^(m y)(tau)$ 的营业额分布的第 95 百分位数。
+  $overline(cal(F))_(arrow.t.b, "aggr")^(m y)(tau)$ 包含对每个单元 $k in s^(m y)$、以单元 $k$ 所属组上的汇总度量且使用当前时期（$arrow.t.b$）截至第 $tau$ 天的值构建的特征。例如，${}_3 overline(x)_k^(m y)$ 可以是单元 $k$ 所属经济活动小类上 $z_k^(m y)(tau)$ 的营业额分布的第 95 百分位数。
 ]
 
 特征及其对分类变量编码的详细列表见 Barragán et al. (2022)。注意，在时刻 $tau$，可以为所有单元 $k in s^(m y)$ 分配特征，因为这不需要 $z_k^(m y)$ 的值。这一特征集合用目标值 ${z_k^(m y)(tau_f)}_(k in s^(m y))$ 补全，构成数据集 $cal(D)^(m y)(tau)$。接着，我们把 $cal(D)^(m y)(tau)$ 划分为训练数据#footnote[我们重载记号，用 $(m y) - k$ 表示参考时期 $(m y)$ 之前 $k$ 个月的时期。注意，这在许多遵循面向对象范式的编程语言中很容易转换。] $cal(D)_"train"^(m y)(tau) = union_(overline(m) overline(y) <= (m y) - 2) cal(D)^(overline(m) overline(y))(tau)$ 与测试数据 $cal(D)_"test"^(m y)(tau) = cal(D)^((m y) - 1)(tau)$。我们在 $cal(D)_"train"^(m y)(tau)$ 上训练模型，在 $cal(D)_"test"^(m y)(tau)$ 上执行模型选择，在 $cal(D)_"train"^(m y) union cal(D)_"test"^(m y)$ 上再训练模型，并将其应用于 $cal(D)^(m y)(tau)$ 以计算预测值 ${hat(z)_k^(m y)(tau)}_(k in s^(m y))$。细节见 Barragán et al. (2022)。

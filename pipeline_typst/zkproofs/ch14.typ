@@ -129,19 +129,19 @@ $ h^(r^*) dot g^(chevron.l u^*, y chevron.r) = c_v^e dot c_(chevron.l d,y chevro
 $ h^(hat(r)) dot g^(chevron.l hat(u), y chevron.r) = c_v^(e') dot c_(chevron.l d,y chevron.r). $ #h(1fr) (14.8)
 
 令
-$ bar(u) := (u^* - hat(u)) dot (e - e')^(-1) mod |G|, $
-$ r_(bar(u)) := (r_(u^*) - r_(hat(u))) dot (e - e')^(-1) mod |G|, $
+$ overline(u) := (u^* - hat(u)) dot (e - e')^(-1) mod |G|, $
+$ r_(overline(u)) := (r_(u^*) - r_(hat(u))) dot (e - e')^(-1) mod |G|, $
 以及
-$ r_(bar(v)) := (r^* - hat(r)) dot (e - e')^(-1) mod |G|. $
+$ r_(overline(v)) := (r^* - hat(r)) dot (e - e')^(-1) mod |G|. $
 
 将式 (14.5) 除以式 (14.6) 可得
-$ h^(r_(bar(v))) dot product_(i=1)^n g_i^(bar(u)_i) = c_u, $
+$ h^(r_(overline(v))) dot product_(i=1)^n g_i^(overline(u)_i) = c_u, $
 
 将式 (14.7) 除以式 (14.8) 可得：
 
-$ h^bar(r) dot g^chevron.l bar(u), y chevron.r = c_v. $
+$ h^overline(r) dot g^chevron.l overline(u), y chevron.r = c_v. $
 
-也就是说，$(bar(u), r_(bar(u)))$ 是 $c_u$ 的一个打开，而 $(chevron.l bar(u), y chevron.r, r_(bar(v)))$ 是 $c_v$ 的一个打开，且这两个打开满足所声称的关系：$c_v$ 所承诺的值等于 $c_u$ 所承诺的向量与 $y$ 的内积。
+也就是说，$(overline(u), r_(overline(u)))$ 是 $c_u$ 的一个打开，而 $(chevron.l overline(u), y chevron.r, r_(overline(v)))$ 是 $c_v$ 的一个打开，且这两个打开满足所声称的关系：$c_v$ 所承诺的值等于 $c_u$ 所承诺的向量与 $y$ 的内积。
 
 为了确立诚实验证者完美零知识性，考虑如下模拟器。为生成一个接受的转录 $((c_d, c_(chevron.l d, y chevron.r)), e, (u', r_(u'), r_(v')))$，模拟器按如下方式进行。首先，它从 ${0, dots, p-1}$ 中随机选取验证者的挑战 $e$，然后从 ${0, 1, dots, p-1}^n$ 中随机选取向量 $u'$，并从 ${0, 1, dots, p-1}$ 中随机选取 $r_(u')$ 和 $r_(v')$。最后，它选取 $c_d$ 和 $c_(chevron.l d, y chevron.r)$ 为使转录被接受的唯一取值，即 $c_d$ 被置为 $c_u^(-e) dot h^(r_(u')) dot product_(i=1)^n g_i^(u'_i)$，而 $c_(chevron.l d, y chevron.r)$ 被置为 $c_v dot h^(r_(v')) dot g^(-e chevron.l u', y chevron.r)$。$c_d$ 和 $c_v$ 的这些取值是特意选定的，以确保生成的转录是一个被接受的转录。可以通过在模拟器输出的转录与诚实验证者和诚实证明者交互所产生的转录之间建立一一对应关系，来证明该模拟器生成的接受转录上的分布与诚实验证者与诚实证明者交互所生成的分布相同（细节从略）。
 

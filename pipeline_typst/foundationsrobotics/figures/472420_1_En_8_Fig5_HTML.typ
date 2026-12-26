@@ -2,7 +2,7 @@
 // 原图 1358×912
 #import "_kit.typ": *
 #fig(1358, 912, wcm: 14, h => {
-  let (P, rect, circle, txt, ln, pl, arr, arc, lines) = (h.P, h.rect, h.circle, h.txt, h.ln, h.pl, h.arr, h.arc, h.lines)
+  let (P, rect, circle, txt, ln, pl, arr, arc, lines, curve) = (h.P, h.rect, h.circle, h.txt, h.ln, h.pl, h.arr, h.arc, h.lines, h.curve)
   // ---- 尺寸标注 W / B / Rr ----
   ln((228, 0), (230, 130), stroke: st(ink, 1.4pt))
   ln((446, 0), (448, 130), stroke: st(ink, 1.4pt))
@@ -34,8 +34,8 @@
   let icr = (1340, 650)
   ln((305, 298), icr, stroke: st(ink, 1.2pt, dash: "dashed"))
   ln((305, 650), icr, stroke: st(ink, 1.2pt, dash: "dashed"))
-  // 蓝色弧形箭头
-  arc(1340, 650, 118, -148, -84, stroke: st(blue, 2pt))
+  // 蓝色弧形箭头表示转向方向，箭头指向瞬时转动中心
+  curve(((1292, 412), (1340, 470), (1358, 560), (1340, 646)), stroke: st(blue, 2pt), mark: (end: "stealth", scale: 0.7, fill: blue))
   // 底部 phi 弧
   arc(1100, 650, 100, -180, -133, stroke: st(ink, 1.3pt))
   txt(1052, 572, [$phi$], size: 12pt)

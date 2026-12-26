@@ -749,7 +749,7 @@ $(1 - frac(1, n))^(n - k) tilde.op = e^(-1)$ 用 $n - k tilde.op = n , binom(n, 
 若检测结果表明产品有缺陷，那么该产品有缺陷的概率 $op("Prob")(A | B)$ 是多少？假设 $op("Prob")(A) = 0.001, op("Prob")(B | A) = 0.99,$ 且 $op("Prob")(B | A) = 0.02.$¯ 那么
 
 #eqrows((
-  $ op("Prob")(B) = op("Prob")(B | A) op("Prob")(A) + op("Prob")(B | bar(A)) op("Prob")(bar(A)) $,
+  $ op("Prob")(B) = op("Prob")(B | A) op("Prob")(A) + op("Prob")(B | overline(A)) op("Prob")(overline(A)) $,
   $ = 0.99 times 0.001 + 0.02 times 0.999 $,
   $ = 0.02087 $
 ))

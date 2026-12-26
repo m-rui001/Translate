@@ -175,13 +175,13 @@
 
 #eqn("29", $ exp(-frac(2 β φ, M_"pl")) = f'(R) . $)
 
-其中 $β = sqrt(1/6)$ [5]。在 Einstein 参考系中，我们可把度规写成 $bar(g)_(μ ν)$，共形变换定义为
+其中 $β = sqrt(1/6)$ [5]。在 Einstein 参考系中，我们可把度规写成 $overline(g)_(μ ν)$，共形变换定义为
 
-#eqn("30", $ bar(g)_(μ ν) = e^(-frac(2 β φ, M_"pl")) g_(μ ν) , $)
+#eqn("30", $ overline(g)_(μ ν) = e^(-frac(2 β φ, M_"pl")) g_(μ ν) , $)
 
 因此可把 (28) 改写为
 
-#eqn("31", $ S = ∫ d^4 x sqrt(-bar(g)) [frac(bar(R), 2 κ^2) - partial_mu φ partial_nu φ - V(φ) + S_m [e^(frac(2 β φ, M_"pl"))]] , $)
+#eqn("31", $ S = ∫ d^4 x sqrt(-overline(g)) [frac(overline(R), 2 κ^2) - partial_mu φ partial_nu φ - V(φ) + S_m [e^(frac(2 β φ, M_"pl"))]] , $)
 
 其中
 

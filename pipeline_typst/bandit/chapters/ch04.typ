@@ -215,7 +215,7 @@ $(Omega_n, F_n)$ 上的概率测度依赖于环境和策略。我们的策略的
 随机遗憾或伪遗憾由下式定义：
 
 #ceq($ hat(R)_n = n mu^* - sum_(t=1)^n X_t, quad "(random regret)" $)
-#ceq($ bar(R)_n = n mu^* - sum_(t=1)^n mu_(A_t), quad "(pseudo-regret)" $)
+#ceq($ overline(R)_n = n mu^* - sum_(t=1)^n mu_(A_t), quad "(pseudo-regret)" $)
 
 而 $hat(R)_n$ 受到奖励中的噪声 $X_t - mu_(A_t)$ 的影响，伪遗憾则将这一噪声滤除，而且这或许使它成为衡量赌博机策略“技能”的更好基础。由于这些随机遗憾度量往往极度偏斜，用方差来评估风险不仅会遇到惩罚上行风险（upside risk）的问题，还会失败于捕捉分布的偏斜。
 

@@ -310,7 +310,7 @@ JWST 于 2021 年 12 月发射，其首张壮观科学图像之一就是一个�
 
 我们假设暗物质由只非常微弱地相互作用的粒子组成（也称为无碰撞气体），并且这些粒子具有各向异性的初始速度分布。于是可以写下这种气体的状态方程：
 
-#eqn("3.52")[$ p(r) = rho(r) dot sigma_r^2 = rho(r) chevron.l (v_x - bar(v)_x)^2 chevron.r , $]
+#eqn("3.52")[$ p(r) = rho(r) dot sigma_r^2 = rho(r) chevron.l (v_x - overline(v)_x)^2 chevron.r , $]
 
 其中 $p$ 是压强，$sigma_r$ 是一维速度弥散（注意对于各向同性系统有 $sigma_r = sigma_theta = sigma_phi$）。若对系统施加流体静力平衡条件，即压强与引力平衡：
 

@@ -349,7 +349,7 @@ Metropolis-Hastings算法是一种设计马尔可夫链的一般方法，使其�
 
 对于一个划分成若干组的过程，我们依据4.3、4.4、4.5和4.6来指定哪些组已足够。尽管我们以一条技术性观察(4.8)开始(4.7)的证明，但该证明将涉及两个巧妙的思路：概率流的概念，以及用两种不同的方式计算概率流。首先是技术性观察：若 $sum_(i >= i_0 +1) (1 - v_i ) pi_i <= epsilon$ 为 2，则由(4.3)即可完成。因此现在假设 $sum_(i >= i_0 +1) (1 - v_i ) pi_i > epsilon/ 2$，由此推出 $sum_(i >= i_0 +1) pi_i >= epsilon/ 2$，于是，对于重节点的任意子集 $A$，
 
-#eq("(4.8)", $ min(pi(A), pi(bar(A))) >= frac(epsilon, 2) pi(A) . $)
+#eq("(4.8)", $ min(pi(A), pi(overline(A))) >= frac(epsilon, 2) pi(A) . $)
 
 现在我们定义这些子集。$G_1$ 将只是 ${1} .$。一般情况下，假设 $G_1, G_2, dots.c, G_(s - 1)$ 已经定义。我们从 $i_s$ = 1+（$G_(s - 1) .$ 的末尾开始定义 $G_s$。令 $i_s$ = $k .$。我们将把 $l ,$ 的最后一个元素 $G_s$ 定义为大于或等于 $k$ 且不超过 $i_0$ 的最大整数，使得
 
@@ -389,7 +389,7 @@ Metropolis-Hastings算法是一种设计马尔可夫链的一般方法，使其�
 
 并且根据 Φ 的定义，利用式(4.8)
 
-#eqn($ sum_(i <= k < j) pi_j p_(j i) >= op("Phi Min")(op("Pi")(A), op("Pi")(bar(A))) >= epsilon op("Phi") gamma_k / 2 $)
+#eqn($ sum_(i <= k < j) pi_j p_(j i) >= op("Phi Min")(op("Pi")(A), op("Pi")(overline(A))) >= epsilon op("Phi") gamma_k / 2 $)
 
 我们有，$sum_(i <= k) pi_j p_(j i)$ =$sum_(i <= k<j) pi_j p_(j i) - sum_(i <= k   j <= l) pi_j p_(j i) >= epsilon Phi gamma_k / 4 .$ 将其代入不等式 $(4.9)^(j>l)$ 可得
 
@@ -420,7 +420,7 @@ $A$ 二维格
 
 由于在这种情况下 $| S | >= frac(n^2, 4) ,$
 
-#eqn($ Phi(S) >= Omega(frac(1, n), op("min")(frac(S, n^2), frac(bar(S), n^2))) = Omega(frac(1, n)). $)
+#eqn($ Phi(S) >= Omega(frac(1, n), op("min")(frac(S, n^2), frac(overline(S), n^2))) = Omega(frac(1, n)). $)
 
 若 $| S | < frac(n^2, 4) ,$ 具有给定大小且离开边数最少的子集 $S$ 由位于网格左下角的一个方格组成（习题4.24）。若 $| S |$ 不是完全平方数，则 $S$ 的最右一列较短。因此 $S$ 中至少有 $2  | S |$ 个点与 $S.$¯ 中的点相邻。这些点各自向流($S, S  .$¯ 贡献 $pi_i p_(i j)$ = Ω($frac(1, n^2)$。因此，
 

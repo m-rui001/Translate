@@ -93,7 +93,7 @@ $D_f (x, y) = sum_(i: x_i > 0) x_i log(x_i / y_i) + sum_(i=1)^d (y_i - x_i)$。
 
 其直觉是：集合 $\{(x, f (x)) : x in dom(f)\}$ 是一个形如“盘子”的图形，其边缘朝向定义域边界时逐渐变得更陡。Legendre 函数具有一些非常方便的性质：
 
-#thm("26.6")[设 $f : R^d -> bar(RR)$ 为 Legendre 函数。则，
+#thm("26.6")[设 $f : R^d -> overline(RR)$ 为 Legendre 函数。则，
 (a) $nabla f$ 是从 $op("int")(dom(f))$ 到 $integral(dom(f^*))$ 的双射，其逆为 $(nabla f)^(-1) = nabla f^*$；
 (b) 对所有 $x, y in op("int")(dom(f))$，$D_f (x, y) = D_(f^*) (nabla f (y), nabla f (x))$；且
 (c) Fenchel 共轭 $f^*$ 是 Legendre 函数。]

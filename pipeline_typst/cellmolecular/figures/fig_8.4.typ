@@ -1,154 +1,204 @@
 // =====================================================================
-// 图 8.4 —— Hershey & Chase 噬菌体侵染实验（32P 标记 DNA，35S 标记蛋白）
+// 图 8.4 —— 赫尔希–蔡斯实验（T2 噬菌体侵染大肠杆菌）
 // 原图：figures/fig_8.4.png（1348×855）
-// 两行平行实验：标记→感染→高速搅拌→离心→电镜观察放射性位置；
-// 结论：DNA 含病毒基因（进入细胞沉淀），蛋白质留在上清。
+// 两行平行实验：
+//   上排：³²P 标记噬菌体 DNA → 感染 → 高速搅拌 → 离心 →
+//         放射性 DNA 位于沉淀的细胞中（上清为无放射性的空衣壳）。
+//   下排：³⁵S 标记噬菌体蛋白质 → 感染 → 高速搅拌 → 离心 →
+//         放射性蛋白质留在上清液中（沉淀细胞无放射性）。
+// 底部结论：沉淀细胞确实被感染，继续培养会裂解并释放新噬菌体 → DNA 含病毒基因。
 // =====================================================================
-#import "@preview/cetz:0.5.3": canvas, draw
-#import "_kit3.typ": kit, ink, st
+#import "_kit.typ": *
 
 #let W = 1348
 #let H = 855
-#let k = kit(W, H, wcm: 14.0)
-#let (P, rect, ellipse, circle, ln, arr, poly, curve, txt, u) = (k.P, k.rect, k.ellipse, k.circle, k.ln, k.arr, k.poly, k.curve, k.txt, k.u)
+#let redc = rgb("#d92020")
+#let oliv = rgb("#92921f")
+#let olivl = rgb("#b0b040")
+#let olivd = rgb("#5c5c12")
 
-#set page(width: 14.0cm, height: H * u * 1cm, margin: 0pt)
-#set text(font: ("Arial", "Noto Sans SC"), size: 2.4pt, lang: "zh", region: "cn")
+#fig(W, H, (u, P) => {
+  let pix(pts) = pts.map(p => P(p.at(0), p.at(1)))
 
-#let oliv = rgb("#8a8a18")
-#let redc = rgb("#e01010")
-
-// 锥形瓶
-#let flask(cx, y0) = {
-  ellipse(cx, y0 + 8, 42, 11, fill: white, stroke: st(ink, 1.4pt))
-  ln((cx - 25, y0 + 18), (cx - 32, y0 + 82), stroke: st(ink, 1.4pt))
-  ln((cx + 25, y0 + 18), (cx + 32, y0 + 82), stroke: st(ink, 1.4pt))
-  poly(((cx - 32, y0 + 82), (cx - 78, y0 + 200), (cx - 78, y0 + 210),
-        (cx - 60, y0 + 225), (cx + 60, y0 + 225), (cx + 78, y0 + 210),
-        (cx + 78, y0 + 200), (cx + 32, y0 + 82)), stroke: st(ink, 1.4pt), close: true)
-  ellipse(cx, y0 + 202, 68, 15, fill: oliv, stroke: st(rgb("#5a5a10"), 1pt))
-  ln((cx - 64, y0 + 200), (cx + 64, y0 + 200), stroke: st(rgb("#5a5a10"), 1.2pt))
-  // 内部均匀橄榄色液体
-  poly(((cx - 68, y0 + 202), (cx - 55, y0 + 225), (cx + 55, y0 + 225), (cx + 68, y0 + 202)),
-       fill: oliv, stroke: none, close: true)
-}
-
-// 高速搅拌器（圆柱 + 底座）
-#let blender(cx, y0) = {
-  ellipse(cx, y0, 38, 10, fill: white, stroke: st(ink, 1.4pt))
-  ln((cx - 38, y0), (cx - 38, y0 + 110), stroke: st(ink, 1.4pt))
-  ln((cx + 38, y0), (cx + 38, y0 + 110), stroke: st(ink, 1.4pt))
-  ellipse(cx, y0 + 110, 38, 10, fill: white, stroke: st(ink, 1.4pt))
-  // 液体
-  poly(((cx - 37, y0 + 55), (cx + 37, y0 + 55), (cx + 37, y0 + 108), (cx - 37, y0 + 108)),
-       fill: oliv, stroke: none, close: true)
-  ellipse(cx, y0 + 55, 37, 9, fill: oliv, stroke: st(rgb("#5a5a10"), 1pt))
-  ellipse(cx, y0 + 108, 37, 9, fill: oliv, stroke: st(rgb("#5a5a10"), 1pt))
-  // 底座
-  poly(((cx - 48, y0 + 128), (cx + 48, y0 + 128), (cx + 68, y0 + 185), (cx - 68, y0 + 185)),
-       stroke: st(ink, 1.4pt), close: true)
-}
-
-// 离心管
-#let tube(cx, y0) = {
-  ellipse(cx, y0, 11, 4, fill: white, stroke: st(ink, 1.2pt))
-  ln((cx - 11, y0), (cx - 11, y0 + 100), stroke: st(ink, 1.2pt))
-  ln((cx + 11, y0), (cx + 11, y0 + 100), stroke: st(ink, 1.2pt))
-  ellipse(cx, y0 + 100, 11, 4, fill: white, stroke: st(ink, 1.2pt))
-  poly(((cx - 10, y0 + 65), (cx + 10, y0 + 65), (cx + 10, y0 + 99), (cx - 10, y0 + 99)),
-       fill: oliv, stroke: none, close: true)
-  ellipse(cx, y0 + 65, 10, 3.5, fill: oliv, stroke: st(rgb("#5a5a10"), 0.8pt))
-}
-
-// 小噬菌体（简化）
-#let miniphage(cx, cy, col: ink) = {
-  ellipse(cx, cy - 8, 8, 10, fill: white, stroke: st(col, 1.4pt))
-  ln((cx - 3, cy + 2), (cx - 6, cy + 14), stroke: st(col, 1.3pt))
-  ln((cx + 3, cy + 2), (cx + 6, cy + 14), stroke: st(col, 1.3pt))
-  ln((cx - 1, cy + 2), (cx - 2, cy + 12), stroke: st(col, 1.1pt))
-}
-
-// 小细菌（胶囊）
-#let minicell(cx, cy, w, h, red) = {
-  rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, fill: white, stroke: st(ink, 1.4pt), radius: 12pt)
-  if red {
-    curve(((cx - 10, cy - 4), (cx - 4, cy - 12), (cx + 8, cy - 6), (cx + 6, cy + 8),
-           (cx - 6, cy + 8)), stroke: st(redc, 2pt))
+  // ---------------- 小图形助手 ----------------
+  // 锥形瓶：cx 瓶身中心，yt 瓶口高度
+  let flask(cx, yt) = {
+    let body = pix(((cx - 16, yt + 4), (cx - 20, yt + 58), (cx - 72, yt + 168),
+      (cx - 72, yt + 176), (cx - 56, yt + 192), (cx + 56, yt + 192),
+      (cx + 72, yt + 176), (cx + 72, yt + 168), (cx + 20, yt + 58), (cx + 16, yt + 4)))
+    poly(body, close: true, fill: white, color: black, lw: 1.5pt)
+    // 橄榄色培养液
+    let liq = pix(((cx - 52, yt + 104), (cx - 68, yt + 160), (cx - 66, yt + 170),
+      (cx - 52, yt + 182), (cx + 52, yt + 182), (cx + 66, yt + 170),
+      (cx + 68, yt + 160), (cx + 52, yt + 104)))
+    poly(liq, close: true, fill: oliv, color: oliv, lw: 0.1pt)
+    oval(P(cx, yt + 104), 52, 9, fill: olivl, color: olivd, lw: 1pt)
+    // 瓶口
+    oval(P(cx, yt), 16, 5, fill: white, color: black, lw: 1.5pt)
+    for s in (-1, 1) {
+      seg(P(cx + s * 16, yt), P(cx + s * 20, yt + 58), lw: 1.5pt)
+      seg(P(cx + s * 20, yt + 58), P(cx + s * 72, yt + 168), lw: 1.5pt)
+      seg(P(cx + s * 72, yt + 168), P(cx + s * 72, yt + 176), lw: 1.5pt)
+      seg(P(cx + s * 72, yt + 176), P(cx + s * 56, yt + 192), lw: 1.5pt)
+    }
+    seg(P(cx - 56, yt + 192), P(cx + 56, yt + 192), lw: 1.5pt)
   }
-}
 
-#context canvas({
-  draw.rect(P(0, 0), P(W, H), fill: white, stroke: none)
+  // 高速搅拌器：cx 中心，base 顶部基线（机身占 base..base+205）
+  let blender(cx, base) = {
+    // 底座（先画，被机身下缘压住）
+    poly(pix(((cx - 48, base + 150), (cx + 48, base + 150),
+      (cx + 80, base + 205), (cx - 80, base + 205))),
+      close: true, fill: white, color: black, lw: 1.5pt)
+    // 杯体白色底
+    poly(pix(((cx - 42, base + 8), (cx - 42, base + 140),
+      (cx + 42, base + 140), (cx + 42, base + 8))),
+      close: true, fill: white, color: white, lw: 0.1pt)
+    oval(P(cx, base + 140), 42, 10, fill: white, color: black, lw: 1.5pt)
+    // 培养液
+    oval(P(cx, base + 140), 42, 10, fill: oliv, color: olivd, lw: 1pt)
+    poly(pix(((cx - 42, base + 72), (cx + 42, base + 72),
+      (cx + 42, base + 140), (cx - 42, base + 140))),
+      close: true, fill: oliv, color: oliv, lw: 0.1pt)
+    oval(P(cx, base + 72), 42, 9, fill: olivl, color: olivd, lw: 1pt)
+    // 杯壁与杯口
+    seg(P(cx - 42, base + 8), P(cx - 42, base + 140), lw: 1.5pt)
+    seg(P(cx + 42, base + 8), P(cx + 42, base + 140), lw: 1.5pt)
+    oval(P(cx, base + 140), 42, 10, fill: none, color: black, lw: 1.5pt)
+    oval(P(cx, base + 8), 42, 10, fill: white, color: black, lw: 1.5pt)
+    // 搅拌轴
+    seg(P(cx, base + 14), P(cx, base + 64), lw: 1.4pt)
+    poly(pix(((cx - 14, base + 64), (cx, base + 60), (cx + 14, base + 64))),
+      lw: 1.4pt)
+  }
+
+  // 离心管：cx 中心，base 顶部基线（管身占 base..base+205）
+  let tube(cx, base) = {
+    poly(pix(((cx - 17, base + 8), (cx - 17, base + 196),
+      (cx + 17, base + 196), (cx + 17, base + 8))),
+      close: true, fill: white, color: white, lw: 0.1pt)
+    oval(P(cx, base + 196), 17, 7, fill: white, color: black, lw: 1.3pt)
+    // 培养液
+    oval(P(cx, base + 196), 15, 5.6, fill: oliv, color: olivd, lw: 0.8pt)
+    poly(pix(((cx - 15, base + 96), (cx + 15, base + 96),
+      (cx + 15, base + 196), (cx - 15, base + 196))),
+      close: true, fill: oliv, color: oliv, lw: 0.1pt)
+    oval(P(cx, base + 96), 15, 4.6, fill: olivl, color: olivd, lw: 0.9pt)
+    // 管壁与管口
+    seg(P(cx - 17, base + 8), P(cx - 17, base + 196), lw: 1.3pt)
+    seg(P(cx + 17, base + 8), P(cx + 17, base + 196), lw: 1.3pt)
+    oval(P(cx, base + 8), 17, 5, fill: white, color: black, lw: 1.3pt)
+    oval(P(cx, base + 196), 17, 7, fill: none, color: black, lw: 1.3pt)
+  }
+
+  // 噬菌体：六边形头部 + 尾鞘 + 尾丝
+  let phage(cx, cy, col, s: 1, lw: 1.25pt) = {
+    let hp = ((cx - 9, cy - 18), (cx + 9, cy - 18), (cx + 12, cy - 7),
+      (cx + 7, cy + 4), (cx - 7, cy + 4), (cx - 12, cy - 7))
+    poly(hp.map(p => P(cx + (p.at(0) - cx) * s, cy + (p.at(1) - cy) * s)),
+      close: true, fill: white, color: col, lw: lw)
+    seg(P(cx - 4 * s, cy + 4 * s), P(cx + 4 * s, cy + 4 * s), lw: lw, color: col)
+    seg(P(cx, cy + 4 * s), P(cx, cy + 12 * s), lw: lw, color: col)
+    let tips = ((-9, 20), (-3, 22), (3, 22), (9, 20))
+    for t in tips {
+      seg(P(cx, cy + 12 * s), P(cx + t.at(0) * s, cy + t.at(1) * s), lw: lw * 0.85, color: col)
+    }
+  }
+
+  // 细菌（胶囊形）+ 内部 DNA
+  let cell(cx, cy, dna_col) = {
+    rect(P(cx - 43, cy - 16), P(cx + 43, cy + 16), fill: white, color: black, lw: 1.4pt, r: 16)
+    poly(pix(((cx - 26, cy + 1), (cx - 17, cy - 8), (cx - 8, cy + 7),
+      (cx + 1, cy - 8), (cx + 10, cy + 7), (cx + 19, cy - 6), (cx + 27, cy + 1))),
+      lw: 1.5pt, color: dna_col)
+  }
+
+  // 噬菌体衣壳（上清）
+  let coats(cx, base, col) = {
+    phage(cx - 58, base + 22, col, s: 0.82)
+    phage(cx, base + 15, col, s: 0.82)
+    phage(cx + 64, base + 22, col, s: 0.82)
+    phage(cx - 36, base + 54, col, s: 0.82)
+  }
+
+  // 多行说明文字：逐行显式定位（避免中文字体默认行距过大造成压行）
+  let cap(x, y, lines, size: 7.5pt) = {
+    for (i, line) in lines.enumerate() {
+      txt(P(x, y + i * 32), line, size: size, weight: "bold")
+    }
+  }
 
   // ---------------- 标题 ----------------
-  txt(670, 28, [赫尔希-蔡斯实验], size: 9.92pt, weight: "bold")
+  txt(P(W / 2, 34), [赫尔希–蔡斯实验], size: 12.5pt, weight: "bold")
 
-  // ================= 上排：32P（DNA） =================
-  draw.content(P(8, 128), anchor: "north-west", text(size: 7.81pt, weight: "bold")[
-    #text(fill: redc)[#super[32]P]-labeled T2 \ bacteriophage \ + #text(style: "italic")[大肠杆菌] cells
-  ])
-  flask(285, 62)
-  txt(285, 398, [培养\烧瓶], size: 8.42pt, weight: "bold")
+  // ---------------- 单行实验流程 ----------------
+  // base：该行器械的顶部基线；with-dna：32P 行（沉淀含红色 DNA）
+  let experiment_row(base, with-dna: true) = {
+    // 左侧说明：标记噬菌体 + 大肠杆菌
+    let iso-lbl = if with-dna {
+      [#text(fill: redc)[³²P] 标记的]
+    } else {
+      [#text(fill: redc)[³⁵S] 标记的]
+    }
+    txt(P(122, base + 58), iso-lbl, size: 8.1pt, weight: "bold")
+    txt(P(122, base + 90), [T2 噬菌体], size: 8.1pt, weight: "bold")
+    txt(P(122, base + 122), [＋ 大肠杆菌细胞], size: 8.1pt, weight: "bold")
 
-  ln((385, 188), (615, 188), stroke: st(ink, 3.4pt), mark: (end: "stealth", scale: 0.7, fill: ink))
-  // 孵育：细菌 + 噬菌体
-  minicell(535, 245, 100, 42, true)
-  miniphage(508, 208, col: redc)
-  miniphage(535, 282, col: redc)
-  txt(530, 385, [最短\培养\时间\（感染\所需）], size: 7.81pt, weight: "bold")
+    // 1) 培养瓶
+    flask(330, base + 2)
+    cap(330, base + 232, ([培养瓶],))
 
-  blender(740, 100)
-  txt(740, 330, [高速\搅拌器\（将噬菌体从\细胞上洗脱）], size: 7.81pt, weight: "bold")
-  ln((790, 188), (860, 188), stroke: st(ink, 3.4pt), mark: (end: "stealth", scale: 0.7, fill: ink))
-  tube(922, 170)
-  txt(925, 335, [离心\分离\噬菌体外壳与\细胞], size: 7.81pt, weight: "bold")
+    // 箭头：培养瓶 → 搅拌器
+    arrow(P(424, base + 82), P(596, base + 82), lw: 2.6pt, head: 18)
+    // 感染示意：细菌 + 吸附的噬菌体
+    cell(506, base + 148, if with-dna { redc } else { black })
+    phage(476, base + 114, redc, s: 0.6, lw: 1.2pt)
+    phage(538, base + 176, redc, s: 0.6, lw: 1.2pt)
+    cap(506, base + 232, ([最短培养时间], [（感染所需）]))
 
-  // 分支：上清（噬菌体衣壳） vs 沉淀（细胞）
-  ln((945, 240), (1005, 135), stroke: st(ink, 3pt), mark: (end: "stealth", scale: 0.65, fill: ink))
-  ln((945, 265), (1005, 310), stroke: st(ink, 3pt), mark: (end: "stealth", scale: 0.65, fill: ink))
-  // 上清：噬菌体外壳
-  miniphage(1055, 110, col: ink)
-  miniphage(1125, 100, col: ink)
-  miniphage(1185, 105, col: ink)
-  miniphage(1210, 155, col: ink)
-  minicell(1160, 285, 90, 40, true)
-  minicell(1105, 330, 90, 40, true)
-  draw.content(P(1000, 165), anchor: "north-west", text(size: 8.12pt, weight: "bold")[
-    #text(fill: redc)[放射性DNA] is \ in pelleted cells
-  ])
-  txt(1070, 420, [在电子显微镜下观察], size: 8.42pt, weight: "bold")
+    // 2) 高速搅拌器
+    blender(720, base + 2)
+    cap(720, base + 232, ([高速搅拌器], [（使噬菌体], [从细胞上脱落）]))
 
-  // ================= 下排：35S（蛋白） =================
-  draw.content(P(8, 560), anchor: "north-west", text(size: 7.81pt, weight: "bold")[
-    #text(fill: redc)[#super[35]S]-labeled T2 \ bacteriophage \ + #text(style: "italic")[大肠杆菌] cells
-  ])
-  flask(285, 495)
-  ln((385, 635), (615, 635), stroke: st(ink, 3.4pt), mark: (end: "stealth", scale: 0.7, fill: ink))
-  minicell(535, 692, 100, 42, false)
-  miniphage(508, 655, col: ink)
-  miniphage(535, 728, col: ink)
+    // 箭头：搅拌器 → 离心管
+    arrow(P(812, base + 82), P(922, base + 82), lw: 2.6pt, head: 18)
 
-  blender(720, 545)
-  ln((790, 635), (860, 635), stroke: st(ink, 3.4pt), mark: (end: "stealth", scale: 0.7, fill: ink))
-  tube(922, 615)
+    // 3) 离心管
+    tube(950, base + 2)
+    cap(950, base + 232, ([离心分离], [噬菌体衣壳], [与细胞]))
 
-  // 分支
-  ln((945, 685), (1005, 590), stroke: st(ink, 3pt), mark: (end: "stealth", scale: 0.65, fill: ink))
-  ln((945, 710), (1005, 760), stroke: st(ink, 3pt), mark: (end: "stealth", scale: 0.65, fill: ink))
-  // 上清：红色蛋白衣壳
-  miniphage(1055, 555, col: redc)
-  miniphage(1120, 545, col: redc)
-  miniphage(1170, 560, col: redc)
-  miniphage(1075, 605, col: redc)
-  // 沉淀：细胞（无放射）
-  minicell(1160, 715, 90, 40, false)
-  minicell(1100, 765, 90, 40, false)
-  draw.content(P(1000, 630), anchor: "north-west", text(size: 8.12pt, weight: "bold")[
-    #text(fill: redc)[放射性蛋白质] \ are in pelleted cells
-  ])
+    // 分支箭头：上清（上） / 沉淀（下）
+    arrow(P(978, base + 104), P(1040, base + 40), lw: 2.4pt, head: 16)
+    arrow(P(978, base + 104), P(1040, base + 176), lw: 2.4pt, head: 16)
+
+    // 上清：噬菌体衣壳（32P 行为无放射性的黑色空壳；35S 行为红色放射性衣壳）
+    coats(1142, base + 4, if with-dna { black } else { redc })
+
+    // 沉淀：两个细胞（32P 行含红色 DNA；35S 行无放射性）
+    cell(1106, base + 170, if with-dna { redc } else { grey })
+    cell(1198, base + 194, if with-dna { redc } else { grey })
+
+    // 结果说明（放在分支之间，语义对应噬菌体衣壳与沉淀细胞）
+    if with-dna {
+      txt(P(1146, base + 100), [#text(fill: redc)[放射性 DNA] 位于],
+        size: 8.1pt, weight: "bold")
+      txt(P(1146, base + 132), [沉淀的细胞中], size: 8.1pt, weight: "bold")
+    } else {
+      txt(P(1146, base + 100), [#text(fill: redc)[放射性蛋白质] 留在],
+        size: 8.1pt, weight: "bold")
+      txt(P(1146, base + 132), [上清液中], size: 8.1pt, weight: "bold")
+    }
+  }
+
+  experiment_row(70, with-dna: true)
+  // 32P 行右下：电子显微镜观察（单独一行，避免与器械说明相连）
+  txt(P(1146, 384), [用电子显微镜观察], size: 7.8pt, weight: "bold")
+
+  experiment_row(435, with-dna: false)
 
   // ---------------- 底部结论 ----------------
-  draw.content(P(674, 795), anchor: "center", text(size: 8.42pt, weight: "bold")[
-    Pelleted cells were indeed infected; when cultured for more time, they \ lyse, releasing new phage. Conclusion: DNA contains viral genes.
-  ])
+  txt(P(W / 2, 790),
+    [沉淀的细胞确实被感染；继续培养后细胞裂解，释放新的噬菌体。],
+    size: 9.0pt, weight: "bold")
+  txt(P(W / 2, 830), [结论：DNA 含有病毒基因。], size: 9.0pt, weight: "bold")
 })

@@ -269,11 +269,11 @@ $ <= ||P|psi⟩|| + sqrt(frac(2,2^m)) $
 与无结构搜索情形类似的计算表明，经过 $t$ 次查询后，
 $||P Phi Q|ψ⟩|| <= sqrt(t/2^m) ||Q|ψ⟩||$。
 
-具体而言，与式 (26.34) 中相同的计算表明，一次相位查询会将 $Q$ 的支撑中的基态 $|x,z,bot_x,y_(bar(x))⟩$ 映射为
+具体而言，与式 (26.34) 中相同的计算表明，一次相位查询会将 $Q$ 的支撑中的基态 $|x,z,bot_x,y_(overline(x))⟩$ 映射为
 
-$ P Phi Q|x,z,bot_x,y_(bar(x))⟩ = 1/sqrt(2^m) sum_(y_x in y_(bar(x))) |x,z,y_x,y_(bar(x))⟩, $
+$ P Phi Q|x,z,bot_x,y_(overline(x))⟩ = 1/sqrt(2^m) sum_(y_x in y_(overline(x))) |x,z,y_x,y_(overline(x))⟩, $
 
-其中，$y_(bar(x))$ 表示预言机中除 $x$ 以外各寄存器的内容，而 $y_x in y_(bar(x))$ 表示 $y_x$ 是 $y_(bar(x))$ 中任意一个非 $bot$ 项。由于 $y_(bar(x))$ 中至多有 $t$ 个非 $bot$ 项，该态的范数平方至多为 $t/2^m$，因此其范数至多为 $sqrt(t/2^m)$。
+其中，$y_(overline(x))$ 表示预言机中除 $x$ 以外各寄存器的内容，而 $y_x in y_(overline(x))$ 表示 $y_x$ 是 $y_(overline(x))$ 中任意一个非 $bot$ 项。由于 $y_(overline(x))$ 中至多有 $t$ 个非 $bot$ 项，该态的范数平方至多为 $t/2^m$，因此其范数至多为 $sqrt(t/2^m)$。
 
 类似地，可以证明
 $||P Phi R|ψ⟩|| <= sqrt(t/2^m) ||R|ψ⟩||$。此外，同样有

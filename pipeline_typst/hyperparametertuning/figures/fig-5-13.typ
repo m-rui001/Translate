@@ -18,7 +18,7 @@
   seg(u, X(0.5), Y(1.02), X(0.5), Y(0.0), color: ink, thick: 1.2pt, dash: "dashed")
   seg(u, X(0.7), Y(1.02), X(0.7), Y(0.0), color: ink, thick: 1.2pt, dash: "dashed")
   lbl(u, X(0.5), Y(0.0) + 24, [$mu_1$], size: 11pt)
-  lbl(u, X(0.7), Y(0.0) + 24, [$bar(y)$], size: 11pt)
+  lbl(u, X(0.7), Y(0.0) + 24, [$overline(y)$], size: 11pt)
   rect(u, 185, 42, 1185, 440, fill: none, color: ink, thick: 1.2pt)
   for (v, s) in ((0.0, "0.0"), (0.5, "0.5"), (1.0, "1.0"), (1.5, "1.5")) { seg(u, X(v), 440, X(v), 452, color: ink, thick: 1.1pt); lbl(u, X(v), 478, s, size: 10.5pt) }
   for (v, s) in ((0.0, "0.0"), (0.2, "0.2"), (0.4, "0.4"), (0.6, "0.6"), (0.8, "0.8"), (1.0, "1.0")) { seg(u, 173, Y(v), 185, Y(v), color: ink, thick: 1.1pt); lbl(u, 165, Y(v) + 1, s, size: 10.5pt, anchor: "east") }

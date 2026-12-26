@@ -378,15 +378,15 @@ $ < sigma v > = (2 pi)^(5/2) (Z_1 Z_2 e^2 R_0 omega Gamma_(12) D)/(mu^(1/2) (k T
 
 考虑中子反应，即 $q=0$，此时我们处理的是与能量无关的部分宽度。在 $q=0$ 的情形下，这也意味着 $Gamma_1=0$。由式（2.53）可得
 
-#eqn("2.58")[$ R_1(0,bar(a),bar(b),bar(g);0,0,0) = integral_0^infinity upright(d)x exp(-bar(g)^2 x) sum_(k=0)^infinity ((-1)^k)/(k!) x^k sum_(k_1=0)^(2k) binom(2k,k_1) (-1)^(k_1) bar(b)^(2k-k_1) integral_0^infinity upright(d)t t^(nu+k_1) exp(-bar(a)t) $]
+#eqn("2.58")[$ R_1(0,overline(a),overline(b),overline(g);0,0,0) = integral_0^infinity upright(d)x exp(-overline(g)^2 x) sum_(k=0)^infinity ((-1)^k)/(k!) x^k sum_(k_1=0)^(2k) binom(2k,k_1) (-1)^(k_1) overline(b)^(2k-k_1) integral_0^infinity upright(d)t t^(nu+k_1) exp(-overline(a)t) $]
 
 其中
 
-#eqn("2.59")[$ bar(a)=1/(k T), quad bar(b)=E_r, quad bar(g)=1/2 Gamma_0 $]
+#eqn("2.59")[$ overline(a)=1/(k T), quad overline(b)=E_r, quad overline(g)=1/2 Gamma_0 $]
 
 考虑式（2.53），由式（2.58）得到
 
-#eqn("2.60")[$ R_1(0,bar(a),bar(b),bar(g);0,0,0) = sum_(k=0)^infinity ((-1)^k)/(bar(g)^2 (bar(g)^2)^k) sum_(k_1=0)^(2k) binom(2k,k_1) (-1)^(k_1) bar(b)^(2k-k_1) ((nu+k_1)!)/(bar(a) (bar(a))^(nu+k_1)) $]
+#eqn("2.60")[$ R_1(0,overline(a),overline(b),overline(g);0,0,0) = sum_(k=0)^infinity ((-1)^k)/(overline(g)^2 (overline(g)^2)^k) sum_(k_1=0)^(2k) binom(2k,k_1) (-1)^(k_1) overline(b)^(2k-k_1) ((nu+k_1)!)/(overline(a) (overline(a))^(nu+k_1)) $]
 
 利用式（2.60），即可得到中子反应共振热核反应率的闭式表示。
 

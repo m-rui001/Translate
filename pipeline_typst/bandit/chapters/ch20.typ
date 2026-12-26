@@ -174,11 +174,11 @@ Laplace 近似表明
 结果由定理 20.4 得出。]
 
 #proof[证明定理 20.4. 令 $H = λ I ∈ R^(d×d)$，$h = N(0, H^(-1))$，并且
-#ceq($bar(M)_t = ∫_(R^d) M_t(x) d h(x)$)
+#ceq($overline(M)_t = ∫_(R^d) M_t(x) d h(x)$)
 #ceq($= sqrt(1/((2π)^d det(H^(-1)))) ∫_(R^d) exp(h x, S t i − 1/2 k x k_(V_t)^2 − 1/2 k x k_H^2) d x.$)
-由引理 20.3，$bar(M)_t$ 是非负上鞅，因此最大不等式（定理 3.9）表明
-#eqn("(20.7)", $P(sup_(t∈N) log(bar(M)_t) ≥ log(1/δ)) = P(sup_(t∈N) bar(M)_t ≥ 1/δ) ≤ δ.$)
-现在我们转向研究 $bar(M)_t$。在 $bar(M)_t$ 的定义中配方，得到
+由引理 20.3，$overline(M)_t$ 是非负上鞅，因此最大不等式（定理 3.9）表明
+#eqn("(20.7)", $P(sup_(t∈N) log(overline(M)_t) ≥ log(1/δ)) = P(sup_(t∈N) overline(M)_t ≥ 1/δ) ≤ δ.$)
+现在我们转向研究 $overline(M)_t$。在 $overline(M)_t$ 的定义中配方，得到
 #ceq($1/2 h x, S t i − 1/2 k x k_(V_t)^2 − 1/2 k x k_H^2 = 1/2 k S t k_((H+V_t)^(-1))^2 − 1/2 k x − (H+V_t)^(-1) S t k_(H+V_t)^2.$)
 第一项 $k S t k_((H+V_t)^(-1))^2$ 不依赖于 $x$，并且可以被移出]
 )

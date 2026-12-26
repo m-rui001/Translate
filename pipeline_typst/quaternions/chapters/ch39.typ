@@ -223,7 +223,7 @@ $mu(Y(Gamma)) = 2 pi (2g - 2 + sum_(i=1)^k (1 - 1 / e_i) + delta).$
 
 数 $m_q$ 由二次序嵌入四元数序的嵌入数决定，详见第 30 章。
 
-*39.4.3.* 令 $q in bb(Z)_(ge 2)$。假设 $m_q > 0$，则 $cal(O)^1$ 有一个阶为 $2q$ 的极大有限子群 $chevron.l gamma chevron.r subset.eq cal(O)^1$。于是域 $K_q = F(zeta_(2q)) supset F$ 是一个二次域扩张，且 $K_q arrow.r B$；其中 $zeta_(2q)$ 是一个本原 $2q$ 次单位根，并且由 $gamma$ 和 $bar(gamma)$ 给出两个最优嵌入
+*39.4.3.* 令 $q in bb(Z)_(ge 2)$。假设 $m_q > 0$，则 $cal(O)^1$ 有一个阶为 $2q$ 的极大有限子群 $chevron.l gamma chevron.r subset.eq cal(O)^1$。于是域 $K_q = F(zeta_(2q)) supset F$ 是一个二次域扩张，且 $K_q arrow.r B$；其中 $zeta_(2q)$ 是一个本原 $2q$ 次单位根，并且由 $gamma$ 和 $overline(gamma)$ 给出两个最优嵌入
 $S = F(gamma) sect cal(O) arrow.r cal(O)$。
 反过来，对每个嵌入 $phi: K_q arrow.r B$，我们关联序 $S = phi(K_q) sect cal(O)$ 和有限子群 $S^times_"tors" subset.eq cal(O)^1$。
 

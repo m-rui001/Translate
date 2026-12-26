@@ -2104,27 +2104,27 @@ $U(beta) := product_(j=0)^(t-1) u_j^(beta^j).$
 
 $(u^omega)(beta) = u^(omega(beta)).$
 
-我们再引入一些额外的记号。对于 $U, U in G^t$，我们定义 $U dot U in G^t$ 为通过逐分量相乘得到的群元素向量。采用此记号，对 $u, bar(u) in G$、次数小于 $t$ 的 $omega, bar(omega) in ZZ_q[x]$，以及 $beta in ZZ_q$，我们有
+我们再引入一些额外的记号。对于 $U, U in G^t$，我们定义 $U dot U in G^t$ 为通过逐分量相乘得到的群元素向量。采用此记号，对 $u, overline(u) in G$、次数小于 $t$ 的 $omega, overline(omega) in ZZ_q[x]$，以及 $beta in ZZ_q$，我们有
 
-$(u^omega dot bar(u)^bar(omega))(beta) = u^(omega(beta)) dot bar(u)^(bar(omega)(beta)).$
+$(u^omega dot overline(u)^overline(omega))(beta) = u^(omega(beta)) dot overline(u)^(overline(omega)(beta)).$
 
 对于 $U in G^t$ 和 $beta in ZZ_q$，我们将把 $U^beta$ 记为通过逐分量取幂得到的群元素向量。
 
-我们假设除生成元 $g in G$ 之外，我们还有一个第二随机生成元 $bar(g) in G$。我们将假设 $G$ 中的离散对数问题是困难的，特别地，计算 $log_g bar(g)$ 是不可行的。（生成元 $bar(g)$ 例如可以是建模为随机预言机的哈希函数的输出，或者可以用安全的 DKG 协议生成；事实上，我们其实可以直接使用第 22.4.2.4 节末尾讨论的用公开公告板构建的 DKG 协议，因为对 $bar(g)$ 的唯一要求就是难以计算 $log_g bar(g)$。）
+我们假设除生成元 $g in G$ 之外，我们还有一个第二随机生成元 $overline(g) in G$。我们将假设 $G$ 中的离散对数问题是困难的，特别地，计算 $log_g overline(g)$ 是不可行的。（生成元 $overline(g)$ 例如可以是建模为随机预言机的哈希函数的输出，或者可以用安全的 DKG 协议生成；事实上，我们其实可以直接使用第 22.4.2.4 节末尾讨论的用公开公告板构建的 DKG 协议，因为对 $overline(g)$ 的唯一要求就是难以计算 $log_g overline(g)$。）
 
 ===== 23.6.2.1 掩码 VESS
 
-我们门限 MPC 协议中的一个关键工具是对第 22.4.2.1 节引入的 VESS 方案概念的一个推广。我们称这一推广为掩码 VESS 方案。这样的方案工作方式如下。给定两个次数小于 $t$ 的多项式 $omega, bar(omega) in ZZ_q[x]$，我们可以生成一个转录 $(C, U, pi)$，其中
+我们门限 MPC 协议中的一个关键工具是对第 22.4.2.1 节引入的 VESS 方案概念的一个推广。我们称这一推广为掩码 VESS 方案。这样的方案工作方式如下。给定两个次数小于 $t$ 的多项式 $omega, overline(omega) in ZZ_q[x]$，我们可以生成一个转录 $(C, U, pi)$，其中
 
 - $C = (c_1, ..., c_N)$ 是一个密文向量，其中每个 $c_i$ 是
 
-$(alpha_i, bar(alpha)_i) := (omega(i), bar(omega)(i)) in ZZ_q times ZZ_q$
+$(alpha_i, overline(alpha)_i) := (omega(i), overline(omega)(i)) in ZZ_q times ZZ_q$
 
 在 $P_i$ 的公钥下的加密；
-- $U := g^omega dot bar(g)^bar(omega) in G^t$；
-- $pi$ 是一个非交互式零知识证明，证明 $c_i$ 确实是 $(alpha_i, bar(alpha)_i) in ZZ_q times ZZ_q$ 在 $upright("pk")_i$ 的公钥下满足
+- $U := g^omega dot overline(g)^overline(omega) in G^t$；
+- $pi$ 是一个非交互式零知识证明，证明 $c_i$ 确实是 $(alpha_i, overline(alpha)_i) in ZZ_q times ZZ_q$ 在 $upright("pk")_i$ 的公钥下满足
 
-$g^(alpha_i) bar(g)^(bar(alpha)_i) = U(i)$
+$g^(alpha_i) overline(g)^(overline(alpha)_i) = U(i)$
 
 的加密，对 $i = 1, ..., N$ 成立。
 
@@ -2138,48 +2138,48 @@ $omega := kappa_0 + kappa_1 x dots.h + kappa_(t-1) x^(t-1).$
 
 于是，$omega$ 是一个次数小于 $t$ 的随机多项式，并满足 $omega(0) = alpha$。假设我们还选取一个随机多项式
 
-$bar(omega) := bar(kappa)_0 + bar(kappa)_1 x dots.h + bar(kappa)_(t-1) x^(t-1) in ZZ_q[x]$
+$overline(omega) := overline(kappa)_0 + overline(kappa)_1 x dots.h + overline(kappa)_(t-1) x^(t-1) in ZZ_q[x]$
 
-（次数小于 $t$），然后如上由 $omega, bar(omega)$ 构造转录 $(C, U, pi)$。我们称这是秘密 $alpha$ 的一个随机转录。
+（次数小于 $t$），然后如上由 $omega, overline(omega)$ 构造转录 $(C, U, pi)$。我们称这是秘密 $alpha$ 的一个随机转录。
 
-我们论证敌手不会学到关于 $alpha$ 的任何信息。我们假设敌手控制一个腐败参与方集合 $L$，其中 $|L| <= L$。为简单起见，假设 $|L| = L$。那么敌手可以解密 $C$ 中发往腐败参与方的密文，得到 $ell in L$ 对应的 $(alpha_(ell), bar(alpha)_(ell))$。正如我们已经知道的（见定理 22.3），这些份额都是随机的，且与 $(kappa_0, bar(kappa)_0) = (alpha, bar(kappa)_0)$ 独立。此外，多项式承诺 $U$ 的第一个分量 $g^alpha bar(g)^(bar(kappa)_0)$ 是一个与 $alpha$ 独立的随机群元素，而 $U$ 的所有其他分量都可以由该第一个分量和值 $(alpha_(ell), bar(alpha)_(ell))$ 通过指数插值计算得到；因此，多项式承诺 $U$ 不泄露关于 $alpha$ 的任何信息。而且，由语义安全性，$C$ 中发往诚实参与方的密文不泄露任何信息，并且由于零知识性质，证明 $pi$ 也不泄露任何信息。这就是为什么我们称这样的方案为掩码 VESS 方案——它不泄露关于秘密 $alpha$ 的任何信息，甚至不泄露 $g^alpha$，这与普通的“未掩码”VESS 方案不同。
+我们论证敌手不会学到关于 $alpha$ 的任何信息。我们假设敌手控制一个腐败参与方集合 $L$，其中 $|L| <= L$。为简单起见，假设 $|L| = L$。那么敌手可以解密 $C$ 中发往腐败参与方的密文，得到 $ell in L$ 对应的 $(alpha_(ell), overline(alpha)_(ell))$。正如我们已经知道的（见定理 22.3），这些份额都是随机的，且与 $(kappa_0, overline(kappa)_0) = (alpha, overline(kappa)_0)$ 独立。此外，多项式承诺 $U$ 的第一个分量 $g^alpha overline(g)^(overline(kappa)_0)$ 是一个与 $alpha$ 独立的随机群元素，而 $U$ 的所有其他分量都可以由该第一个分量和值 $(alpha_(ell), overline(alpha)_(ell))$ 通过指数插值计算得到；因此，多项式承诺 $U$ 不泄露关于 $alpha$ 的任何信息。而且，由语义安全性，$C$ 中发往诚实参与方的密文不泄露任何信息，并且由于零知识性质，证明 $pi$ 也不泄露任何信息。这就是为什么我们称这样的方案为掩码 VESS 方案——它不泄露关于秘密 $alpha$ 的任何信息，甚至不泄露 $g^alpha$，这与普通的“未掩码”VESS 方案不同。
 
-以上（在直观层面上）描述了由诚实参与方生成的秘密的随机转录的安全性质。现在我们（同样在直观层面上）考虑由腐败参与方创建的转录的安全性质。我们假设这样的转录是有效的，即证明 $pi$ 是有效的。设 $I$ 为诚实参与方的集合。由证明系统的可靠性，这意味着对 $i in I$ 的解密 $(alpha_i, bar(alpha)_i)$ 都是正确的，即
+以上（在直观层面上）描述了由诚实参与方生成的秘密的随机转录的安全性质。现在我们（同样在直观层面上）考虑由腐败参与方创建的转录的安全性质。我们假设这样的转录是有效的，即证明 $pi$ 是有效的。设 $I$ 为诚实参与方的集合。由证明系统的可靠性，这意味着对 $i in I$ 的解密 $(alpha_i, overline(alpha)_i)$ 都是正确的，即
 
-$g^(alpha_i) bar(g)^(bar(alpha)_i) = U(i)$（对 $i in I$）。
+$g^(alpha_i) overline(g)^(overline(alpha)_i) = U(i)$（对 $i in I$）。
 
-由我们的假设 $N > 3L$，我们有 $|I| = N - L >= t = L + 1$（事实上，$N > 2L$ 就已足够）。这意味着我们（或一个模拟器）可以选取 $t$ 个诚实参与方的子集 $I$，并对其份额进行插值，得到次数小于 $t$ 的多项式 $omega, bar(omega) in ZZ_q[x]$，使得 $g^omega dot bar(g)^bar(omega) = U$。必然有：对所有 $i in I$，$(alpha_i, bar(alpha)_i) = (omega(i), bar(omega)(i))$，假设（如我们所假设的）计算 $log_g bar(g)$ 是困难的。确实，若 $(alpha_i, bar(alpha)_i) eq (omega(i), bar(omega)(i))$，则它们将是 $U(i)$ 关于 $g$ 和 $bar(g)$ 的两个不同的表示（如第 10.6.1 节中那样），这将使我们能够计算 $log_g bar(g)$。类似地，若腐败参与方 $P_(ell)$ 后来揭示 $(alpha_(ell), bar(alpha)_(ell))$ 满足
+由我们的假设 $N > 3L$，我们有 $|I| = N - L >= t = L + 1$（事实上，$N > 2L$ 就已足够）。这意味着我们（或一个模拟器）可以选取 $t$ 个诚实参与方的子集 $I$，并对其份额进行插值，得到次数小于 $t$ 的多项式 $omega, overline(omega) in ZZ_q[x]$，使得 $g^omega dot overline(g)^overline(omega) = U$。必然有：对所有 $i in I$，$(alpha_i, overline(alpha)_i) = (omega(i), overline(omega)(i))$，假设（如我们所假设的）计算 $log_g overline(g)$ 是困难的。确实，若 $(alpha_i, overline(alpha)_i) eq (omega(i), overline(omega)(i))$，则它们将是 $U(i)$ 关于 $g$ 和 $overline(g)$ 的两个不同的表示（如第 10.6.1 节中那样），这将使我们能够计算 $log_g overline(g)$。类似地，若腐败参与方 $P_(ell)$ 后来揭示 $(alpha_(ell), overline(alpha)_(ell))$ 满足
 
-$g^(alpha_(ell)) bar(g)^(bar(alpha)_(ell)) = U(ell)$
+$g^(alpha_(ell)) overline(g)^(overline(alpha)_(ell)) = U(ell)$
 
 则必然有
 
-$(alpha_(ell), bar(alpha)_(ell)) = (omega(ell), bar(omega)(ell)),$
+$(alpha_(ell), overline(alpha)_(ell)) = (omega(ell), overline(omega)(ell)),$
 
-假设计算 $log_g bar(g)$ 是困难的。我们称 $omega, bar(omega)$ 为该转录的底层多项式。
+假设计算 $log_g overline(g)$ 是困难的。我们称 $omega, overline(omega)$ 为该转录的底层多项式。
 
 ===== 23.6.2.2 共享
 
-与 Beaver 的 MPC 协议一样，我们的门限 MPC 协议求值一个定义在 $ZZ_q$ 上的算术电路，并基于共享的概念。然而，当一个值被共享时，份额的导出方式如同 Shamir 的秘密共享方案，但带有一个变化。若一个值 $alpha in ZZ_q$ 在 $P_1, ..., P_N$ 之间被共享，则存在次数小于 $t$ 的多项式 $omega, bar(omega) in ZZ_q[x]$ 使得 $omega(0) = alpha$，且每个诚实参与方 $P_i$ 持有的份额是数对
+与 Beaver 的 MPC 协议一样，我们的门限 MPC 协议求值一个定义在 $ZZ_q$ 上的算术电路，并基于共享的概念。然而，当一个值被共享时，份额的导出方式如同 Shamir 的秘密共享方案，但带有一个变化。若一个值 $alpha in ZZ_q$ 在 $P_1, ..., P_N$ 之间被共享，则存在次数小于 $t$ 的多项式 $omega, overline(omega) in ZZ_q[x]$ 使得 $omega(0) = alpha$，且每个诚实参与方 $P_i$ 持有的份额是数对
 
-$(alpha_i, bar(alpha)_i) := (omega(i), bar(omega)(i)) in ZZ_q times ZZ_q.$
+$(alpha_i, overline(alpha)_i) := (omega(i), overline(omega)(i)) in ZZ_q times ZZ_q.$
 
 与这样一个份额相关联的是一个多项式承诺 $U in G^t$，它是公开的，并被所有诚实参与方一致认同，且满足
 
-$U = g^omega dot bar(g)^bar(omega).$
+$U = g^omega dot overline(g)^overline(omega).$
 
-按设计，多项式 $omega, bar(omega)$ 保证存在，并且可以从诚实参与方（汇总地）可获得的信息中高效计算出来，假设 VESS 证明系统是可靠的且计算 $log_g bar(g)$ 是困难的。我们称 $omega, bar(omega)$ 为该共享的底层多项式。
+按设计，多项式 $omega, overline(omega)$ 保证存在，并且可以从诚实参与方（汇总地）可获得的信息中高效计算出来，假设 VESS 证明系统是可靠的且计算 $log_g overline(g)$ 是困难的。我们称 $omega, overline(omega)$ 为该共享的底层多项式。
 
 注意，对每个诚实参与方 $P_i$，我们有
 
-$g^(alpha_i) bar(g)^(bar(alpha)_i) = U(i).$ (23.21)
+$g^(alpha_i) overline(g)^(overline(alpha)_i) = U(i).$ (23.21)
 
-对任意参与方 $P_i$（无论诚实或腐败），若 (23.21) 成立，我们就称来自 $P_i$ 的一个（所谓的）份额 $(alpha_i, bar(alpha)_i)$ 是有效的。假设计算 $log_g bar(g)$ 是困难的，来自 $P_i$ 的有效份额必然等于 $(omega(i), bar(omega)(i))$。
+对任意参与方 $P_i$（无论诚实或腐败），若 (23.21) 成立，我们就称来自 $P_i$ 的一个（所谓的）份额 $(alpha_i, overline(alpha)_i)$ 是有效的。假设计算 $log_g overline(g)$ 是困难的，来自 $P_i$ 的有效份额必然等于 $(omega(i), overline(omega)(i))$。
 
 正如我们在 Beaver 的协议中所做的那样，我们将用 $[alpha]$ 表示这样一个共享。对每个共享 $[alpha]$，诚实参与方 $P_i$ 存储以下本地数据：
 
 - 一个多项式承诺 $U in G^t$，以及
-- 一个份额 $(alpha_i, bar(alpha)_i) in ZZ_q times ZZ_q$。
+- 一个份额 $(alpha_i, overline(alpha)_i) in ZZ_q times ZZ_q$。
 
 ===== 23.6.2.3 可靠广播
 
@@ -2226,13 +2226,13 @@ _输入线。_每个诚实参与方 $P_i$ 执行如下操作：
 
 + 使用可靠广播协议，从每个参与方可靠地接收一条消息。
 
-+ 对电路的每个输入 $alpha$，找到与该输入相关联的转录 $(C, U, pi)$，并记录共享 $[alpha]$ 的本地数据，包括：(1) 多项式承诺 $U$，以及 (2) 通过解密 $C$ 中发往 $P_i$ 的密文得到的份额 $(alpha_i, bar(alpha)_i)$。（注意，共享 $[alpha]$ 的底层多项式与转录 $(C, U, pi)$ 的底层多项式相同。）
++ 对电路的每个输入 $alpha$，找到与该输入相关联的转录 $(C, U, pi)$，并记录共享 $[alpha]$ 的本地数据，包括：(1) 多项式承诺 $U$，以及 (2) 通过解密 $C$ 中发往 $P_i$ 的密文得到的份额 $(alpha_i, overline(alpha)_i)$。（注意，共享 $[alpha]$ 的底层多项式与转录 $(C, U, pi)$ 的底层多项式相同。）
 
-_加法门。_这些门可以在本地非常容易地处理，无需任何通信。假设我们有共享 $[alpha]$ 和 $[alpha]$，我们想计算共享 $[alpha + alpha]$。我们假设每个参与方 $P_i$ 拥有相应的份额 $(alpha_i, bar(alpha)_i)$ 和 $(alpha_i, bar(alpha)'_i)$，以及相应的多项式承诺 $U$ 和 $U$。它关于 $alpha + alpha$ 的份额可以在本地计算为 $(alpha_i + alpha_i, bar(alpha)_i + bar(alpha)'_i)$，相应的多项式承诺可以在本地计算为 $U dot U$。
+_加法门。_这些门可以在本地非常容易地处理，无需任何通信。假设我们有共享 $[alpha]$ 和 $[alpha]$，我们想计算共享 $[alpha + alpha]$。我们假设每个参与方 $P_i$ 拥有相应的份额 $(alpha_i, overline(alpha)_i)$ 和 $(alpha_i, overline(alpha)'_i)$，以及相应的多项式承诺 $U$ 和 $U$。它关于 $alpha + alpha$ 的份额可以在本地计算为 $(alpha_i + alpha_i, overline(alpha)_i + overline(alpha)'_i)$，相应的多项式承诺可以在本地计算为 $U dot U$。
 
-可以看出，若 $[alpha]$ 的底层多项式为 $omega, bar(omega)$，而 $[alpha]$ 的底层多项式为 $omega, bar(omega)'$，则共享 $[alpha + alpha]$ 的底层多项式为 $omega + omega$ 和 $bar(omega) + bar(omega)'$。
+可以看出，若 $[alpha]$ 的底层多项式为 $omega, overline(omega)$，而 $[alpha]$ 的底层多项式为 $omega, overline(omega)'$，则共享 $[alpha + alpha]$ 的底层多项式为 $omega + omega$ 和 $overline(omega) + overline(omega)'$。
 
-_标量乘法门。_这些门同样可以在本地非常容易地处理，无需任何通信。假设我们有一个共享 $[alpha]$ 和一个常数 $gamma in ZZ_q$，我们想计算共享 $[gamma alpha]$。我们假设每个参与方 $P_i$ 拥有相应的份额 $(alpha_i, bar(alpha)_i)$ 和多项式承诺 $U$。它关于 $gamma alpha$ 的份额可以在本地计算为 $(gamma alpha_i, gamma bar(alpha)_i)$，相应的多项式承诺可以在本地计算为 $U^gamma$。
+_标量乘法门。_这些门同样可以在本地非常容易地处理，无需任何通信。假设我们有一个共享 $[alpha]$ 和一个常数 $gamma in ZZ_q$，我们想计算共享 $[gamma alpha]$。我们假设每个参与方 $P_i$ 拥有相应的份额 $(alpha_i, overline(alpha)_i)$ 和多项式承诺 $U$。它关于 $gamma alpha$ 的份额可以在本地计算为 $(gamma alpha_i, gamma overline(alpha)_i)$，相应的多项式承诺可以在本地计算为 $U^gamma$。
 
 可以看到，若 $[alpha]$ 的底层多项式为 $omega, overline(omega)$，则 $[gamma alpha]$ 的底层多项式为 $gamma omega$ 和 $gamma overline(omega)$。
 

@@ -506,8 +506,8 @@ Kaplan & Bresnan (1982) 最先证明不受限制的 LFG 语法的识别问题不
 #ex(28)[
   设 #box[$c$] 是终结符串为 #box[$s$]、f-结构为 #box[$f$] 的带标注 c-结构。我们说递归子推导 #box[$c_n^(n′)$]
   #grid(columns: (auto, 1fr), column-gutter: 0.45em, row-gutter: 0.3em, align: (left + horizon, left + horizon),
-    [a.], [在 #box[$f_k$] 中是 f-锚定的，若存在 #box[$c_n^(n′)$] 的一个节点 #box[$bar(n)$] 使得 #box[$phi(bar(n)) = f_k$]；并且],
-    [b.], [在 #box[$s_j$] 中是 s-锚定的，若存在 #box[$c_n^(n′)$] 的一个节点 #box[$bar(n)$] 使得 #box[$bar(n)$] 或 #box[$phi^(-1) compose phi(bar(n))$] 中的一个节点支配 #box[$s_j$]。]
+    [a.], [在 #box[$f_k$] 中是 f-锚定的，若存在 #box[$c_n^(n′)$] 的一个节点 #box[$overline(n)$] 使得 #box[$phi(overline(n)) = f_k$]；并且],
+    [b.], [在 #box[$s_j$] 中是 s-锚定的，若存在 #box[$c_n^(n′)$] 的一个节点 #box[$overline(n)$] 使得 #box[$overline(n)$] 或 #box[$phi^(-1) compose phi(overline(n))$] 中的一个节点支配 #box[$s_j$]。]
   )
   我们把 #box[$f_k$] 和 #box[$s_j$] 称为 #box[$c_n^(n′)$] 的 f-锚点和 s-锚点。
 ]

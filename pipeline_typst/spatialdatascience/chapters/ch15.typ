@@ -25,7 +25,7 @@ Tobler（1970）与 Olsson（1970）发表在同一期《Economic Geography》�
 
 $ I = frac(n sum_((2)) w_(i j) z_i z_j, S_0 sum_(i=1)^n z_i^2) $
 
-其中 $x_i, i = 1, ..., n$ 是关注数值变量的 $n$ 个观测，$z_i = x_i - bar(x)$，$bar(x) = sum_(i=1)^n x_i \/ n$，$sum_((2)) = sum_(i=1)^n sum_(j=1)^n$（限定 $i != j$），$w_(i j)$ 是空间权重，$S_0 = sum_((2)) w_(i j)$。首先我们使用 Moran 检验检验一个随机变量，这里在正态性假设下（参数 `randomisation=FALSE`，默认 `TRUE`）。推断针对统计量 $Z(I) = frac(I - E(I), sqrt("Var"(I)))$，在所选假设下把 z 值与关于 $E(I)$ 和 $"Var"(I)$ 的正态分布比较；这个 `x` 在这些空间权重下不显示空间自相关：
+其中 $x_i, i = 1, ..., n$ 是关注数值变量的 $n$ 个观测，$z_i = x_i - overline(x)$，$overline(x) = sum_(i=1)^n x_i \/ n$，$sum_((2)) = sum_(i=1)^n sum_(j=1)^n$（限定 $i != j$），$w_(i j)$ 是空间权重，$S_0 = sum_((2)) w_(i j)$。首先我们使用 Moran 检验检验一个随机变量，这里在正态性假设下（参数 `randomisation=FALSE`，默认 `TRUE`）。推断针对统计量 $Z(I) = frac(I - E(I), sqrt("Var"(I)))$，在所选假设下把 z 值与关于 $E(I)$ 和 $"Var"(I)$ 的正态分布比较；这个 `x` 在这些空间权重下不显示空间自相关：
 
 #codeblock("library(spdep) |> suppressPackageStartupMessages()\nlibrary(parallel)\nglance_htest <- function(ht) c(ht$estimate, \n    \"Std deviate\" = unname(ht$statistic), \n    \"p.value\" = unname(ht$p.value))\nset.seed(1)\n(pol_pres15 |> \n    nrow() |> \n    rnorm() -> x) |> \n    moran.test(lw_q_B, randomisation = FALSE,\n               alternative = \"two.sided\") |> \n    glance_htest()\n# Moran I statistic       Expectation          Variance \n#         -0.004772         -0.000401          0.000140 \n#       Std deviate           p.value \n#         -0.369320          0.711889", size: 7.3pt)
 

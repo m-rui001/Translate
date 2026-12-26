@@ -25,7 +25,7 @@
   // 柱：8 根，x 中心、数值
   let bars = ((121, 0.96), (217, 0.99), (292, 0.80), (410, 1.72), (506, 2.31), (614, 0.47), (704, 0.80), (798, 2.27))
   for (xc, v) in bars {
-    bar(xc - 17, base - v * k, base, 34, fill: nv)
+    overline(xc - 17, base - v * k, base, 34, fill: nv)
   }
   // 柱下标签（各自一至两行）
   let labels = (

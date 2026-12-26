@@ -57,7 +57,7 @@
   spline(u, sc.map(p => (RX(p.at(0)), RY(p.at(1)))), color: ink, thick: 2.0pt)
   seg(u, RX(0.28), 160, RX(0.28), 637, color: ink, thick: 1.3pt, dash: "dashed")
   seg(u, RX(0.5), 160, RX(0.5), 637, color: ink, thick: 1.3pt, dash: (6pt, 3pt, 1pt, 3pt))
-  lbl(u, RX(0.28), 668, [$bar(y)$], size: 10pt)
+  lbl(u, RX(0.28), 668, [$overline(y)$], size: 10pt)
   lbl(u, RX(0.5) + 12, 668, [$mu_1$], size: 10pt)
   rect(u, 915, 160, 1325, 650, fill: none, color: ink, thick: 1.2pt)
   for v in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0) { seg(u, RX(v), 650, RX(v), 662, color: ink, thick: 1.1pt); lbl(u, RX(v), 690, v, size: 10.5pt, rot: 35deg) }

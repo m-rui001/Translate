@@ -1,78 +1,84 @@
-// 图 12.11  铰链装配体零件明细表（Parts List）
-// 原图 1181×1010
+// 图 12.10  铰链装配体零件明细表（Parts List）
+// 原图 1181×1010；按原图边框与单元格位置重排为中文工程图表格。
 #import "_kit.typ": *
+
 #fig(1181, 1010, wcm: 14, h => {
-  let (P, rect, txt, ln, pl) = (h.P, h.rect, h.txt, h.ln, h.pl)
+  let (P, rect, txt, ln) = (h.P, h.rect, h.txt, h.ln)
   let blk = rgb("#111111")
-  let lw = st(blk, 1.6pt)
-  let fnt = "Consolas"
-  // 内边框
+  let lw = st(blk, 1.2pt)
+  let thin = st(blk, 0.8pt)
+  let fnt = "Noto Sans SC"
+  // 外边框
   rect(60, 52, 1126, 960, fill: white, stroke: lw)
-  // 零件表列边界与行边界
-  let cols = (60, 158, 638, 962, 1040, 1126)
+
+  // ---- 零件明细表：位于图幅中下部 ----
+  let cols = (60, 158, 638, 930, 1020, 1126)
   let row-y = (290, 342, 394, 446, 498, 550, 602)
-  for (i, y) in row-y.enumerate() {
-    ln((60, y), (1126, y), stroke: lw)
-  }
-  // 表头上方空白区与表格下方空白区的分隔横线
+  // 横线
   ln((60, 290), (1126, 290), stroke: lw)
+  for y in row-y.slice(1) {
+    ln((60, y), (1126, y), stroke: thin)
+  }
   ln((60, 602), (1126, 602), stroke: lw)
   // 竖线
-  ln((158, 290), (158, 602), stroke: lw)
-  ln((638, 290), (638, 602), stroke: lw)
-  ln((962, 290), (962, 602), stroke: lw)
-  ln((1040, 290), (1040, 602), stroke: lw)
-  ln((1126, 290), (1126, 602), stroke: lw)
+  for c in cols.slice(1, 5) {
+    ln((c, 290), (c, 602), stroke: thin)
+  }
   // 表内数据（自上而下）
   let rows = (
-    ("5", "HINGE_SPACER", "STAINLESS STEEL 304", "7", "1"),
-    ("4", "HINGE_PIN_CAP", "STAINLESS STEEL 304", "6", "1"),
-    ("3", "HINGE_PIN", "STAINLESS STEEL 304", "5", "1"),
-    ("2", "HINGE_ARM_STRAIGHT", "STAINLESS STEEL 304", "4", "1"),
-    ("1", "HINGE_ARM_BENT", "STAINLESS STEEL 304", "3", "1"),
-    ("ITEM", "DESCRIPTION", "MATERIAL", "SHT", "QTY"),
+    ("5", "铰链垫片", "不锈钢 304", "7", "1"),
+    ("4", "铰链销帽", "不锈钢 304", "6", "1"),
+    ("3", "铰链销", "不锈钢 304", "5", "1"),
+    ("2", "铰链直臂", "不锈钢 304", "4", "1"),
+    ("1", "铰链弯臂", "不锈钢 304", "3", "1"),
+    ("序号", "名称", "材料", "图页", "数量"),
   )
   for (ri, r) in rows.enumerate() {
-    let cy = row-y.at(ri) + 26
-    txt(cols.at(0) + 16, cy, r.at(0), size: 19pt, anchor: "west", font: fnt)
-    txt(cols.at(1) + 14, cy, r.at(1), size: 19pt, anchor: "west", font: fnt)
-    txt(cols.at(2) + 22, cy, r.at(2), size: 19pt, anchor: "west", font: fnt)
-    txt((cols.at(3) + cols.at(4)) / 2, cy, r.at(3), size: 19pt, anchor: "center", font: fnt)
-    txt((cols.at(4) + cols.at(5)) / 2, cy, r.at(4), size: 19pt, anchor: "center", font: fnt)
+    let cy = row-y.at(ri) + 27
+    let is-head = ri == 5
+    let wt = if is-head { "bold" } else { "regular" }
+    txt(cols.at(0) + 28, cy, r.at(0), size: 10.5pt, anchor: "center", font: fnt, weight: wt)
+    txt(cols.at(1) + 20, cy, r.at(1), size: 10.5pt, anchor: "west", font: fnt, weight: wt)
+    txt(cols.at(2) + 20, cy, r.at(2), size: 10.5pt, anchor: "west", font: fnt, weight: wt)
+    txt((cols.at(3) + cols.at(4)) / 2, cy, r.at(3), size: 10.5pt, anchor: "center", font: fnt, weight: wt)
+    txt((cols.at(4) + cols.at(5)) / 2, cy, r.at(4), size: 10.5pt, anchor: "center", font: fnt, weight: wt)
   }
-  // 标题栏
+
+  // ---- 标题栏 ----
   ln((60, 660), (1126, 660), stroke: lw)
   ln((436, 660), (436, 960), stroke: lw)
-  ln((650, 660), (1126, 660), stroke: lw)
-  ln((886, 660), (886, 798), stroke: lw)
-  ln((650, 880), (1126, 880), stroke: lw)
-  ln((800, 880), (800, 960), stroke: lw)
-  ln((960, 880), (960, 960), stroke: lw)
-  ln((1070, 880), (1070, 960), stroke: lw)
-  // 通用说明
+  ln((436, 770), (1126, 770), stroke: thin)
+  ln((436, 880), (1126, 880), stroke: lw)
+  // 底部四栏
+  ln((640, 880), (640, 960), stroke: thin)
+  ln((850, 880), (850, 960), stroke: thin)
+  ln((1060, 880), (1060, 960), stroke: thin)
+
+  // 左侧技术说明
   let notes = (
-    "UNLESS OTHERWISE STATED:",
-    "-  GENERAL TOLERANCES TO",
-    "   BE ±0.2",
-    "-  ALL DIMENSIONS IN",
-    "   MILLIMETERS",
-    "-  DRAWN TO AS1100",
+    "除非另有说明：",
+    "· 一般公差 ±0.2",
+    "· 所有尺寸单位为毫米",
+    "· 按 AS1100 标准绘制",
   )
   for (i, s) in notes.enumerate() {
-    txt(78, 700 + i * 29, s, size: 15.5pt, anchor: "west", font: fnt)
+    let fsz = if i == 0 { 10.5pt } else { 10pt }
+    txt(78, 706 + i * 42, s, size: fsz, anchor: "west", font: fnt, weight: if i == 0 { "bold" } else { "regular" })
   }
-  // NAME / TITLE 栏
-  txt(452, 676, "名称", size: 14pt, anchor: "west", font: fnt)
-  txt(742, 720, "堪培拉大学", size: 25pt, anchor: "center", font: fnt)
-  txt(452, 790, "标题", size: 14pt, anchor: "west", font: fnt)
-  txt(884, 742, "铰链装配", size: 26pt, anchor: "center", font: fnt)
-  txt(884, 790, "零件清单", size: 26pt, anchor: "center", font: fnt)
+
+  // 名称 / 标题
+  txt(452, 682, "名称", size: 9.5pt, anchor: "west", font: fnt, fill: rgb("#444444"))
+  txt(781, 734, "堪培拉大学", size: 15pt, anchor: "center", font: fnt, weight: "bold")
+  txt(452, 792, "标题", size: 9.5pt, anchor: "west", font: fnt, fill: rgb("#444444"))
+  txt(781, 810, "铰链装配", size: 14pt, anchor: "center", font: fnt, weight: "bold")
+  txt(781, 852, "零件清单", size: 14pt, anchor: "center", font: fnt, weight: "bold")
+
   // 底部信息栏
-  txt(452, 860, "日期", size: 14pt, anchor: "west", font: fnt)
-  txt(550, 905, "25-8-2021", size: 19pt, anchor: "center", font: fnt)
-  txt(654, 860, "比例", size: 14pt, anchor: "west", font: fnt)
-  txt(725, 905, "NA", size: 19pt, anchor: "center", font: fnt)
-  txt(804, 860, "图号", size: 14pt, anchor: "west", font: fnt)
-  txt(880, 905, "第 2 页，共 7 页", size: 19pt, anchor: "center", font: fnt)
-  txt(1060, 905, "A4", size: 24pt, anchor: "center", font: fnt)
+  txt(452, 894, "日期", size: 9.5pt, anchor: "west", font: fnt, fill: rgb("#444444"))
+  txt(538, 934, "25-8-2021", size: 10.5pt, anchor: "center", font: fnt)
+  txt(654, 894, "比例", size: 9.5pt, anchor: "west", font: fnt, fill: rgb("#444444"))
+  txt(745, 934, "NA", size: 10.5pt, anchor: "center", font: fnt)
+  txt(864, 894, "图号", size: 9.5pt, anchor: "west", font: fnt, fill: rgb("#444444"))
+  txt(955, 934, "第 2 / 7 页", size: 10.5pt, anchor: "center", font: fnt)
+  txt(1093, 934, "A4", size: 10.5pt, anchor: "center", font: fnt, weight: "bold")
 })

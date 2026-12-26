@@ -206,25 +206,25 @@ $Delta[0] <- X(∂C_k ⊗ C_1)$
 
 = 12.5 闭树状空间
 
-对许多(单纯或拓扑)操作子 $P$,零元运算空间 $P(0)$ 可缩甚至单点(如小 $n$-立方操作子 $E_n$)。本节研究计入此条件的理论变体;证明零元运算空间均可缩的树状 Segal 空间可弱等价替换为这些空间为单点的,且此 ∞-操作子同伦理论可由闭树范畴 $bar(Omega)$ 上的预层呈示。
+对许多(单纯或拓扑)操作子 $P$,零元运算空间 $P(0)$ 可缩甚至单点(如小 $n$-立方操作子 $E_n$)。本节研究计入此条件的理论变体;证明零元运算空间均可缩的树状 Segal 空间可弱等价替换为这些空间为单点的,且此 ∞-操作子同伦理论可由闭树范畴 $overline(Omega)$ 上的预层呈示。
 
-#defn("12.46")[闭树状空间范畴是闭树范畴上的单纯预层范畴:$"cdSpaces" := "sSets"^(bar(Omega)^("op"))$。]
-#defn("12.47")[树状空间 $X$ 弱闭,若对每个树 $T in Omega$ 及其闭包 $bar(T) subset.eq T$,限制 $X(T) -> X(bar(T))$ 弱等价。]
-#rem("12.48")[弱闭在投射或 Reedy 弱等价下不变;故任何弱闭 $X$ 有仍弱闭的 Reedy 纤维替代 $Y$,且对这样的 $Y$, $Y(T) -> Y(bar(T))$ 是平凡纤维化。]
+#defn("12.46")[闭树状空间范畴是闭树范畴上的单纯预层范畴:$"cdSpaces" := "sSets"^(overline(Omega)^("op"))$。]
+#defn("12.47")[树状空间 $X$ 弱闭,若对每个树 $T in Omega$ 及其闭包 $overline(T) subset.eq T$,限制 $X(T) -> X(overline(T))$ 弱等价。]
+#rem("12.48")[弱闭在投射或 Reedy 弱等价下不变;故任何弱闭 $X$ 有仍弱闭的 Reedy 纤维替代 $Y$,且对这样的 $Y$, $Y(T) -> Y(overline(T))$ 是平凡纤维化。]
 
-#prop("12.49")[设 $X$ 为树状 Segal 空间,以下等价:(1) $X$ 弱闭;(2) 对树 $T$ 中每个零元顶点 $v$,映射 $X(T) -> X(∂_v T)$ 是平凡纤维化;(3) $X(eta) -> X(bar(eta))$ 是平凡纤维化。]
-*证明* (3) 是 (2) 取 $T = eta$ 的特例;(1) 由对 $T - bar(T)$ 的零元顶点反复应用 (2) 得到;(2) 由注意到 $X(T) -> X(∂_v T) ×_(X(bar(eta))) X(bar(T))$ 由 Segal 条件为弱等价而由 (3) 得到。□
+#prop("12.49")[设 $X$ 为树状 Segal 空间,以下等价:(1) $X$ 弱闭;(2) 对树 $T$ 中每个零元顶点 $v$,映射 $X(T) -> X(∂_v T)$ 是平凡纤维化;(3) $X(eta) -> X(overline(eta))$ 是平凡纤维化。]
+*证明* (3) 是 (2) 取 $T = eta$ 的特例;(1) 由对 $T - overline(T)$ 的零元顶点反复应用 (2) 得到;(2) 由注意到 $X(T) -> X(∂_v T) ×_(X(overline(eta))) X(overline(T))$ 由 Segal 条件为弱等价而由 (3) 得到。□
 
-由命题,弱闭树状 Segal 空间是 $"dSpaces"^("RS")$ 关于 $eta -> bar(eta)$ 的左 Bousfield 局部化的纤维对象,记局部化为 $"dSpaces"^("RS", "wcl")$;类似记 $"dSpaces"^("RSC")$, $"dSpaces"^("PS")$, $"dSpaces"^("PSC")$ 的类似局部化。注意 $eta -> bar(eta)$ 是 Reedy 上纤维化但非投射上纤维化。
+由命题,弱闭树状 Segal 空间是 $"dSpaces"^("RS")$ 关于 $eta -> overline(eta)$ 的左 Bousfield 局部化的纤维对象,记局部化为 $"dSpaces"^("RS", "wcl")$;类似记 $"dSpaces"^("RSC")$, $"dSpaces"^("PS")$, $"dSpaces"^("PSC")$ 的类似局部化。注意 $eta -> overline(eta)$ 是 Reedy 上纤维化但非投射上纤维化。
 
-闭树与一般树范畴间有伴随对 $Omega ⇄ bar(Omega)$(包含与闭包 $bar(T) = "cl"(T)$),诱导单纯预层的伴随对:
+闭树与一般树范畴间有伴随对 $Omega ⇄ overline(Omega)$(包含与闭包 $overline(T) = "cl"(T)$),诱导单纯预层的伴随对:
 $"cdSpaces" ⇄ "dSpaces"$ ($"incl"_!, "cl"_!$ 与 $"incl"^ast$, $"cl"^ast$),
-满足 $"cl"_! "incl"_! = "id"$, $"cl"^ast = "incl"_!$。 $"incl"_!$ 全忠实,把 $"cdSpaces"$ 嵌入为全子范畴,其本质像恰为使 $X(T) -> X(bar(T))$ 为同构的树状空间。这些伴随对关于投射结构是 Quillen 对。 $"cdSpaces"$ 也带 Reedy 结构,生成上纤维化为 $∂_"cl" T ⊠ Delta[n] ∪ bar(T) ⊠ ∂Delta[n] -> bar(T) ⊠ Delta[n]$($bar(T)$ 为闭树, $∂_"cl" T$ 为其所有闭面之并——内面加上根面若存在)。这些映射在 $"dSpaces"$ 中也是 Reedy 上纤维化,易证 $"incl"_!$ 关于 Reedy 结构也是左 Quillen;但 $"cl"_!$ 不然(它不保正规单态射)。
+满足 $"cl"_! "incl"_! = "id"$, $"cl"^ast = "incl"_!$。 $"incl"_!$ 全忠实,把 $"cdSpaces"$ 嵌入为全子范畴,其本质像恰为使 $X(T) -> X(overline(T))$ 为同构的树状空间。这些伴随对关于投射结构是 Quillen 对。 $"cdSpaces"$ 也带 Reedy 结构,生成上纤维化为 $∂_"cl" T ⊠ Delta[n] ∪ overline(T) ⊠ ∂Delta[n] -> overline(T) ⊠ Delta[n]$($overline(T)$ 为闭树, $∂_"cl" T$ 为其所有闭面之并——内面加上根面若存在)。这些映射在 $"dSpaces"$ 中也是 Reedy 上纤维化,易证 $"incl"_!$ 关于 Reedy 结构也是左 Quillen;但 $"cl"_!$ 不然(它不保正规单态射)。
 
-对闭树 $T$,其内部顶点对应的闭冠之并构成闭脊 $"Sp"_"cl"[T] = union_v C_v -> bar(T)$。投射与 Reedy 范畴 $"cdSpaces"^P$、$"cdSpaces"^R$ 关于闭脊包含局部化得 $"cdSpaces"^("PS")$、$"cdSpaces"^("RS")$;后者的纤维对象称闭树状 Segal 空间。
+对闭树 $T$,其内部顶点对应的闭冠之并构成闭脊 $"Sp"_"cl"[T] = union_v C_v -> overline(T)$。投射与 Reedy 范畴 $"cdSpaces"^P$、$"cdSpaces"^R$ 关于闭脊包含局部化得 $"cdSpaces"^("PS")$、$"cdSpaces"^("RS")$;后者的纤维对象称闭树状 Segal 空间。
 
 #prop("12.50")[函子 $"incl"_!$, $"cl"_!$ 定义左 Quillen 函子 $"incl"_!: "cdSpaces"^("PS") -> "dSpaces"^("PS")$,$"incl"_!: "cdSpaces"^("RS") -> "dSpaces"^("RS")$,$"cl"_!: "dSpaces"^("PS") -> "cdSpaces"^("PS")$。]
-*证明* 关于投射与 Reedy 结构已见为左 Quillen;只需证它们把局部化映射送到弱等价。对 $"incl"_!$,须证闭脊包含 $"Sp"_"cl"[T] -> bar(T)$ 在 $"dSpaces"^("RS")$ 中平凡上纤维化;对 $T$ 大小归纳由闭冠到闭树的嫁接性质即得:把 $T$ 的零元顶点 $v$ 所附边 $e$ 与闭冠 $C_k$ 根边认同,嫁接到 $∂_v T$ 得新树 $T'$,则闭脊包含分解为 $"Sp"_"cl"[T'] -> T ∪_eta C_k -> T'$;首映射是归纳假设的推出故平凡上纤维化,次映射位于方形 $(∂_v T ∪_eta eta) ∪_eta C_k -> ∂_v T ∪_eta C_k$, $T ∪_eta C_k -> T'$,竖映射内 anodyne,故下映射平凡上纤维化。
+*证明* 关于投射与 Reedy 结构已见为左 Quillen;只需证它们把局部化映射送到弱等价。对 $"incl"_!$,须证闭脊包含 $"Sp"_"cl"[T] -> overline(T)$ 在 $"dSpaces"^("RS")$ 中平凡上纤维化;对 $T$ 大小归纳由闭冠到闭树的嫁接性质即得:把 $T$ 的零元顶点 $v$ 所附边 $e$ 与闭冠 $C_k$ 根边认同,嫁接到 $∂_v T$ 得新树 $T'$,则闭脊包含分解为 $"Sp"_"cl"[T'] -> T ∪_eta C_k -> T'$;首映射是归纳假设的推出故平凡上纤维化,次映射位于方形 $(∂_v T ∪_eta eta) ∪_eta C_k -> ∂_v T ∪_eta C_k$, $T ∪_eta C_k -> T'$,竖映射内 anodyne,故下映射平凡上纤维化。
 
 对 $"cl"_!$ 略复杂(需用投射结构):对树 $S$ 的叶 $e$ 与闭冠 $C_k$,证导出 $"L cl"_!$ 把 $S ∪_e C_k -> S$ 送到 $"cdSpaces"^("PS")$(等价地 $"cdSpaces"^("RS")$)中弱等价。由 $eta ⊠ ∂Delta[1] -> S ⨿ C_k$(上映射取 $S$ 中边 $e$ 与 $C_k$ 根)与 $eta ⊠ Delta[1]$ 的推出 A 是 $S ∪_e C_k$ 的投射余纤维替代; $"cl"_!(A)$ 即同一描述的推出 $A'$。 $A'$ 是 $S ∪_eta C_k$ 的投射余纤维替代,而 $S ∪_eta C_k -> S'$ 由引理 12.7 的闭类比是 $"dSpaces"^("RS")$ 弱等价。□
 
@@ -232,35 +232,35 @@ $"cdSpaces" ⇄ "dSpaces"$ ($"incl"_!, "cl"_!$ 与 $"incl"^ast$, $"cl"^ast$),
 *证明* Reedy 结构与投射结构 Quillen 等价,两论断可同时借图
 $"cdSpaces"^("PS") -> "dSpaces"^("PS") -> "dSpaces"^("PS", "wcl")$,
 $"cdSpaces"^("PS") -> "dSpaces"^("PS") -> "dSpaces"^("PS", "wcl")$
-(映射 $"incl"_!, "f"_!, "id"_!, "cl"_!, "g"_!$)证明。 $f_!$ 为 $"id"_! "incl"_!$; $"cl"_!$ 把局部化映射 $eta -> bar(eta)$ 送到同构,故经左 Quillen 函子 $g_!$ 分解; $g_! f_! = "id"$,且对 $X$ 与 $T$,$g^ast f^ast X(T) = X(bar(T))$, 自然映射 $g^ast f^ast(X) -> X$(实为 $( "incl"_!, "incl"^ast )$ 的余单位)在 $X$ 为 $"dSpaces"^("PS", "wcl")$ 中局部对象时为弱等价。□
+(映射 $"incl"_!, "f"_!, "id"_!, "cl"_!, "g"_!$)证明。 $f_!$ 为 $"id"_! "incl"_!$; $"cl"_!$ 把局部化映射 $eta -> overline(eta)$ 送到同构,故经左 Quillen 函子 $g_!$ 分解; $g_! f_! = "id"$,且对 $X$ 与 $T$,$g^ast f^ast X(T) = X(overline(T))$, 自然映射 $g^ast f^ast(X) -> X$(实为 $( "incl"_!, "incl"^ast )$ 的余单位)在 $X$ 为 $"dSpaces"^("PS", "wcl")$ 中局部对象时为弱等价。□
 
-#cor("12.52")[每个弱闭树状 Segal 空间弱等价于某个使 $X(T) -> X(bar(T))$ 对每个 $T$ 为同构的树状 Segal 空间 $X$。]
+#cor("12.52")[每个弱闭树状 Segal 空间弱等价于某个使 $X(T) -> X(overline(T))$ 对每个 $T$ 为同构的树状 Segal 空间 $X$。]
 *证明* 由定理及此类 $X$ 恰为 $"incl"_! = "cl"^ast$ 本质像中的对象。□
 
-由注 4.14,树状集张量积限制到闭树状集, $"cl"_!$ 尊重张量积。逐次数定义闭树上的单纯预层张量积,得 $"cdSpaces"$ 上张量积, $"incl"_!$, $"cl"_!$ 仍幺半:$"cl"_!(X ⊗ Y) ≅ "cl"_!(X) ⊗ "cl"_!(Y)$,$"incl"_!(X ⊗ Y) ≅ "incl"_!(X) ⊗ "incl"_!(Y)$。但 $"incl"_!$ 不保单位($"cdSpaces"$ 中单位为 $bar(eta)$, $"dSpaces"$ 中为 $eta$)。由命题 4.26,张量积在闭树状集上行为优于一般情形:对闭树状集正规单态射 $A -> B$ 与 $C -> D$,推出-积 $A ⊗ D ∪_(B ⊗ C) B ⊗ D$ 仍为正规单态射。故 $"cdSpaces"^("RS")$ 行为很像对称幺半模型范畴,唯一缺陷是结合映射对余纤维对象只是平凡上纤维化而非同构。
+由注 4.14,树状集张量积限制到闭树状集, $"cl"_!$ 尊重张量积。逐次数定义闭树上的单纯预层张量积,得 $"cdSpaces"$ 上张量积, $"incl"_!$, $"cl"_!$ 仍幺半:$"cl"_!(X ⊗ Y) ≅ "cl"_!(X) ⊗ "cl"_!(Y)$,$"incl"_!(X ⊗ Y) ≅ "incl"_!(X) ⊗ "incl"_!(Y)$。但 $"incl"_!$ 不保单位($"cdSpaces"$ 中单位为 $overline(eta)$, $"dSpaces"$ 中为 $eta$)。由命题 4.26,张量积在闭树状集上行为优于一般情形:对闭树状集正规单态射 $A -> B$ 与 $C -> D$,推出-积 $A ⊗ D ∪_(B ⊗ C) B ⊗ D$ 仍为正规单态射。故 $"cdSpaces"^("RS")$ 行为很像对称幺半模型范畴,唯一缺陷是结合映射对余纤维对象只是平凡上纤维化而非同构。
 
 #thm("12.53")[闭树状空间张量积满足:(a) 若 $A -> B$、$C -> D$ 为正规单态射则 $A ⊗ D ∪_(B ⊗ C) B ⊗ D$ 亦然;若其中之一还是弱等价,则它是弱等价。(b) 对正规闭树状空间 $A_1,...,A_n$,结合映射 $A_1 ⊗ dots.c ⊗ (A_i ⊗ dots.c ⊗ A_j) ⊗ dots.c ⊗ A_n -> A_1 ⊗ dots.c ⊗ A_n$ 是 $"cdSpaces"^("RS")$ 中平凡上纤维化。]
 
 = 12.6 约化树状空间
 
-上节考虑零元运算空间 $X(-;x)$ 对每个颜色 $x$ 可缩的 ∞-操作子,并以闭树上的单纯预层呈示。本节进一步要求一元运算可逆,将它们与闭树范畴 $bar(Omega)$ 的满子范畴 $bar(Omega)^"red"$(闭且无一元顶点的树,称约化闭树)上的单纯预层联系。
+上节考虑零元运算空间 $X(-;x)$ 对每个颜色 $x$ 可缩的 ∞-操作子,并以闭树上的单纯预层呈示。本节进一步要求一元运算可逆,将它们与闭树范畴 $overline(Omega)$ 的满子范畴 $overline(Omega)^"red"$(闭且无一元顶点的树,称约化闭树)上的单纯预层联系。
 
-#defn("12.54")[约化树状空间范畴是约化闭树范畴上的单纯预层范畴:$"rcdSpaces" := "sSets"^((bar(Omega)^"red")^("op"))$。]
+#defn("12.54")[约化树状空间范畴是约化闭树范畴上的单纯预层范畴:$"rcdSpaces" := "sSets"^((overline(Omega)^"red")^("op"))$。]
 #defn("12.55")[树状空间 $X$ 弱约化,若它弱闭且对 Ω 中每个退化 $sigma: T -> S$,映射 $sigma^ast: X(S) -> X(T)$ 弱等价。]
 #rem("12.56")[对(无色)操作子术语更严格:单纯或拓扑操作子 $P$ 称约化(弱约化),若 $P(0)$ 与 $P(1)$ 为单点(弱可缩)。如 $E_n$ 弱约化。]
 #rem("12.57")[弱约化在弱等价下不变。]
 
-范畴 $"rcdSpaces"$ 在若干方面更简单: $bar(Omega)^"red"$ 组合更简单;且对弱约化树状空间,完备性冗余,在此理论中不起作用。
+范畴 $"rcdSpaces"$ 在若干方面更简单: $overline(Omega)^"red"$ 组合更简单;且对弱约化树状空间,完备性冗余,在此理论中不起作用。
 
-#prop("12.58")[设 $X$ 为弱闭树状 Segal 空间,以下等价:(1) $X$ 弱约化;(2) 由退化 $C_1 -> bar(eta)$ 给出的 $X(bar(eta)) -> X(C_1)$ 是弱等价;(3) 对 Ω 中每个从树 $T$ 到无一元顶点树 $S$ 的满射 $T -> S$, $X(S) -> X(T)$ 弱等价。]
+#prop("12.58")[设 $X$ 为弱闭树状 Segal 空间,以下等价:(1) $X$ 弱约化;(2) 由退化 $C_1 -> overline(eta)$ 给出的 $X(overline(eta)) -> X(C_1)$ 是弱等价;(3) 对 Ω 中每个从树 $T$ 到无一元顶点树 $S$ 的满射 $T -> S$, $X(S) -> X(T)$ 弱等价。]
 *证明* (3) 中映射是退化复合,故由 (1) 得 (3);(2) 是 (3) 与 (1) 的特例;只需证 (2)$=>$(1)。设 $sigma_v: T -> S$ 删去 $T$ 的一元顶点 $v$ 的退化,写 $T = T_1 ∘ C_v ∘ T_2$($C_v$ 为顶点 $v$ 的一元冠)。由 Segal 条件,图中水平映射 $X(S) -> X(T_1) ×_(X(eta)) X(T_2)$ 与 $X(T) -> X(T_1) ×_(X(eta)) X(C_1) ×_(X(eta)) X(T_2)$ 为弱等价;右映射是弱等价 $X(eta) -> X(C_1)$ 沿投影 $X(T_1) ×_(X(eta)) X(C_1) ×_(X(eta)) X(T_2) -> X(C_1)$ 的拉回,由 $X$ Reedy 纤维该投影为纤维化,故拉回也弱等价。□
 
-由命题,弱约化树状 Segal 空间是 $"dSpaces"^("RS", "wcl")$ 关于 $C_1 -> bar(eta)$ 的左 Bousfield 局部化的纤维对象,记 $"dSpaces"^("RS", "wred")$。它事实上也是完备树状 Segal 空间模型范畴的局部化:
+由命题,弱约化树状 Segal 空间是 $"dSpaces"^("RS", "wcl")$ 关于 $C_1 -> overline(eta)$ 的左 Bousfield 局部化的纤维对象,记 $"dSpaces"^("RS", "wred")$。它事实上也是完备树状 Segal 空间模型范畴的局部化:
 
 #prop("12.59")[每个弱约化树状 Segal 空间完备。]
 *证明* 考虑使 $X(i_!N) -> X(i_!M)$ 为平凡纤维化的单纯集单态射 $M -> N$ 类;它由 Segal 含内 anodyne,由命题含两个包含 $Delta[0] -> Delta[1]$,饱和故含所有 anodyne 映射,特别含 $Delta[0] -> J$;故 $X(J) -> X(eta)$ 平凡纤维化, $X$ 完备。□
 
-$Omega^"red"$ 从 Ω 继承 Reedy 结构, $"rcdSpaces"$ 有投射与 Reedy 结构,并可关于闭脊包含局部化得方形 $"rcdSpaces"^P -> "rcdSpaces"^R$、$"rcdSpaces"^("PS") -> "rcdSpaces"^("RS")$ 且横向 Quillen 等价。包含函子 $"incl": bar(Omega)^"red" -> bar(Omega)$ 有左伴随 $"red": bar(Omega) -> bar(Omega)^"red"$,把闭树 $T$ 送到约化 $"red"(T)$,单位 $T -> "incl"("red"(T))$ 是收缩所有一元顶点的最大退化。这些函子诱导投射结构的 Quillen 对:
+$Omega^"red"$ 从 Ω 继承 Reedy 结构, $"rcdSpaces"$ 有投射与 Reedy 结构,并可关于闭脊包含局部化得方形 $"rcdSpaces"^P -> "rcdSpaces"^R$、$"rcdSpaces"^("PS") -> "rcdSpaces"^("RS")$ 且横向 Quillen 等价。包含函子 $"incl": overline(Omega)^"red" -> overline(Omega)$ 有左伴随 $"red": overline(Omega) -> overline(Omega)^"red"$,把闭树 $T$ 送到约化 $"red"(T)$,单位 $T -> "incl"("red"(T))$ 是收缩所有一元顶点的最大退化。这些函子诱导投射结构的 Quillen 对:
 $"rcdSpaces"^P ⇄ "cdSpaces"^P$($"incl"_!, "incl"^ast$),
 $"cdSpaces"^P ⇄ "rcdSpaces"^P$($"red"_!, "red"^ast$),
 且 $"red"_! "incl"_! = "id"$; $"incl"_!$ 显然保 Reedy 上纤维化(事实上保闭树的闭边界),故也诱导 Quillen 对 $"rcdSpaces"^R ⇄ "cdSpaces"^R$。
@@ -269,7 +269,7 @@ $"cdSpaces"^P ⇄ "rcdSpaces"^P$($"red"_!, "red"^ast$),
 *证明* 先验证与 Segal 条件局部化相容。 $"incl"_!$ 显然保闭脊,故给左 Quillen 函子 $"incl"_!: "rcdSpaces"^("RS") -> "cdSpaces"^("RS")$。为证 $"red"_!$ 同理给出 $"cdSpaces"^("PS") -> "rcdSpaces"^("PS")$,如命题 12.50 考虑投射余纤维替代;归纳只需证对闭树 $T$ 及把零元顶点 $v$ 换成闭冠 $C_n$ 所得嫁接 $T' = T ∘_eta C_n$,$"L red"_!$ 把 $T ∪_eta C_n -> T'$ 送到 $"rcdSpaces"^("PS")$ 弱等价。取 $A -> T ∪_eta C_n$ 的投射余纤维替代为 $eta ⊠ ∂Delta[1] -> T ⨿ C_n$, $eta ⊠ Delta[1] -> B$ 的推出。若 $n = 1$, $"red"_!$ 把它送到推出 $eta ⨿ eta -> "red"_! T ⨿ eta$, $eta ⊠ Delta[1] -> B'$; $B'$ 还位于方形 $eta -> "red"_! T$,$eta ⊠ Delta[1] -> B'$(同构标记),而 $"red"_!(T') = "red"_!(T)$,故 $B' -> "red"_!(T')$ 弱等价。若 $n > 1$,$"red"_!(B)$ 为推出 $eta ⊠ ∂Delta[1] -> "red"_! T ⨿ C_n$, $eta ⊠ Delta[1] -> B''$。 $B''$ 恰定义 $"red"_!(T')$ 的投射余纤维替代; $B'' -> "red"_!(T')$ 弱等价。考虑图
 $"rcdSpaces"^("PS") -> "cdSpaces"^("PS") -> "cdSpaces"^("PS", "wred")$,
 $"rcdSpaces"^("PS") -> "cdSpaces"^("PS") -> "cdSpaces"^("PS", "wred")$
-(映射 $"incl"_!, "f"_!, "id"_!, "red"_!, "g"_!$)。 $"red"_!$ 把局部化映射 $C_1 -> bar(eta)$ 送到同构,故经左 Quillen 函子 $g_!$ 分解; $"red"_! "incl"_! = "id"$,且对 $X in "cdSpaces"$ 与闭树 $T$,$"incl"_! "incl"^ast (X)(T) = "red"^ast "incl"^ast (X)(T) = X("red"(T))$;对局部 $X$,余单位 $"incl"_! "incl"^ast (X) -> X$ 由定义为弱等价。故 $"L f"_!$ 与 $"L g"_!$ 互为准逆。□
+(映射 $"incl"_!, "f"_!, "id"_!, "red"_!, "g"_!$)。 $"red"_!$ 把局部化映射 $C_1 -> overline(eta)$ 送到同构,故经左 Quillen 函子 $g_!$ 分解; $"red"_! "incl"_! = "id"$,且对 $X in "cdSpaces"$ 与闭树 $T$,$"incl"_! "incl"^ast (X)(T) = "red"^ast "incl"^ast (X)(T) = X("red"(T))$;对局部 $X$,余单位 $"incl"_! "incl"^ast (X) -> X$ 由定义为弱等价。故 $"L f"_!$ 与 $"L g"_!$ 互为准逆。□
 
 #cor("12.61")[伴随对 $"rcdSpaces"^("RS") ⇄ "dSpaces"^("RS", "wred")$ 与 $"dSpaces"^("PS", "wred") ⇄ "rcdSpaces"^("PS")$ 是 Quillen 等价。]
 

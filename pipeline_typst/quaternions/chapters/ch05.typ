@@ -564,11 +564,11 @@ $Z(A) subset.eq F + F e_1 e_2 e_3$。
 *5.6.4.* 由引理 5.6.1，$Q$ 恰好有两个定向 $zeta$，它们相差一个符号：在同构 $Z(Clf Q) tilde.eq F times F$ 下，两个定向分别为 $(-1,1)$ 和 $(1,-1)$。更内蕴地，给定一个定向 $zeta$，我们有一个投影 $K arrow.r K/(zeta - 1) tilde.eq F$；反过来，给定一个投影 $pi: K arrow.r F$，存在唯一的定向 $zeta$ 使得 $pi(zeta) = 1$（另一个定向由 $F$-线性映射到 $-1$）。
 
 #defn("5.6.5")[设 $zeta,zeta'$ 分别是 $Q,Q'$ 上的定向。等距 $f: V arrow.r V'$ 称为关于 $zeta,zeta'$ 定向的，如果诱导映射
-$bar(f): Z(Clf Q) arrow.r Z(Clf Q')$
-满足 $bar(f)(zeta) = zeta'$。]
+$overline(f): Z(Clf Q) arrow.r Z(Clf Q')$
+满足 $overline(f)(zeta) = zeta'$。]
 
 *5.6.6.* 当 $V tilde.eq F^n$（仍令 $n$ 为奇数）时，定向等距与特殊等距（定义 4.5.1）相同，理由如下。令 $A = Clf Q$。设 $e_1, dots, e_n$ 是如引理 5.6.1 证明中所取的适配基，并令 $delta = e_1 dots e_n$。于是 $Z(A)$ 由 $delta$ 生成，且 $delta^2 = 1$。若 $f in O(Q)(F)$，则
-$bar(f)(delta) = (det f)delta$，
+$overline(f)(delta) = (det f)delta$，
 所以当且仅当 $det(f) = 1$ 时，$zeta = plus.minus delta$ 被保持，而这与所选定向无关。
 
 因此，我们通过选择一个定向并令
@@ -625,7 +625,7 @@ $ m_zeta: V arrow.r B, quad v mapsto v zeta; $
 由于 $v,zeta in Clf_1 Q$，故 $v zeta in Clf_0 Q = B$。
 
 现在证明 $m_zeta$ 诱导出一个定向等距
-$bar(m)_zeta: V arrow.r B_0$。为此，取 $V tilde.eq F^3$，并选择一组正交基 $e_1,e_2,e_3$，使得 $Q tilde.eq chevron.l a,b,c chevron.r$ 且 $-a b c = 1$。如 5.3.23 中所述，我们识别
+$overline(m)_zeta: V arrow.r B_0$。为此，取 $V tilde.eq F^3$，并选择一组正交基 $e_1,e_2,e_3$，使得 $Q tilde.eq chevron.l a,b,c chevron.r$ 且 $-a b c = 1$。如 5.3.23 中所述，我们识别
 $B tilde.eq (-a b,-b c | F)$，其中 $i = e_1e_2$，$j = e_2e_3$；令 $k = i j = -b e_3e_1$，于是
 $k^2 = b^2(-a c) = b$。
 

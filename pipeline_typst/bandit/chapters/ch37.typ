@@ -245,11 +245,11 @@ $a - b = S^(>) w$。
 #eqn("(37.10)", $ ⟨tilde(c) - tilde(a), u_(a_i)⟩ + ⟨tilde(c) - tilde(b), u_(b_i)⟩ = (1 - alpha) ⟨tilde(b) - tilde(a), u_(a_i)⟩ + alpha ⟨tilde(a) - tilde(b), u_(b_i)⟩ = Delta $)
 
 这意味着 $max(⟨tilde(c) - tilde(a), u_(a_i)⟩, ⟨tilde(c) - tilde(b), u_(b_i)⟩) >= Delta/2$。将 $overline(T)(n)$ 定义为属于 $N_(a b)$ 且在 $u_(a_i)$ 下次优至少 $Delta/2$ 的臂被拉起的次数：
-#ceq($ bar(T)(n) = sum_(c in N_("ab")) I(⟨tilde(c) - tilde(a), u_(a_i)⟩ >= Delta/2) T_c(n) $)
+#ceq($ overline(T)(n) = sum_(c in N_("ab")) I(⟨tilde(c) - tilde(a), u_(a_i)⟩ >= Delta/2) T_c(n) $)
 
 由式 (37.10) 还可知，若 $c in N_(a b)$ 且 $⟨tilde(c) - tilde(a), u_(a_i)⟩ < Delta/2$，则 $⟨tilde(c) - tilde(b), u_(b_i)⟩ >= Delta/2$。因此，在 $u_b$ 下，随机伪遗憾 $sum_c T_c(n) ⟨tilde(c) - tilde(b), u_(b_i)⟩$ 至少为 $(n - overline(T)(n))Delta/2$。设 $Delta$ 充分小，使得 $Delta k norm(q, 1) <= epsilon/2$。由上述，
 #ceq($ R_n(pi, u_a) + R_n(pi, u_b) &= EE_(u_a) [ sum_(c in [k]) T_c(n) ⟨tilde(c) - tilde(a), u_(a_i)⟩ ] + EE_(u_b) [ sum_(c in [k]) T_c(n) ⟨tilde(c) - tilde(b), u_(b_i)⟩ ] \
-  &= epsilon/2 EE_(u_a) [ tilde(T)(n) + n Delta/4 PP_(u_a)(bar(T)(n) >= n/2) + PP_(u_b)(bar(T)(n) < n/2) ] \
+  &= epsilon/2 EE_(u_a) [ tilde(T)(n) + n Delta/4 PP_(u_a)(overline(T)(n) >= n/2) + PP_(u_b)(overline(T)(n) < n/2) ] \
   &= epsilon/2 EE_(u_a) tilde(T)(n) + n Delta/8 exp(- D(PP_(u_a), PP_(u_b))) \
   &= epsilon/2 EE_(u_a) tilde(T)(n) + n Delta/8 exp(- tilde(C)_u Delta^2 EE_(u_a) tilde(T)(n)) $)
 
@@ -586,7 +586,7 @@ $r_a = sum_(b in "des" c_T (a)) q_b/|"anc"_T (b)|$
 
 #ceq($lim sup_(n -> infinity) sqrt(R_n/n) <= 8(2 + m) sqrt(2 k_"loc" log(k))$)
 
-#noteitem("13", [线性遗憾在绝望的游戏中不可避免，但这并不意味着这里无事可做。Rustichini [1999] 考虑了一种捕捉这种严苛设定下策略表现的遗憾版本。给定 $p in P_(d-1)$，定义集合 $I(p) subset.eq P_(d-1)$：$I(p)=\{ q in P_(d-1) : sum_(i=1)^d (p_i-q_i) 1_(Phi_(a_i)=f)=0$，对任意 $a in [k]$ 和 $f in [m]$ 成立。这是被学习者通过任何动作与 $p$ 不可区分的结果分布的集合。然后定义 $f(p)=max_(q in I(p)) min_(a in [k]) sum_(i=1)^d q_i L_(a_i)$。Rustichini [1999] 证明存在这样的策略，使得 $lim_(n -> infinity) max_(i_(1:n)) E[ (1/n) sum_(t=1)^n L_(a_t) - f(bar(u)_n) ] = 0$，其中 $bar(u)_n = 1/n sum_(t=1)^n e_(i_t) in P_(d-1)$ 是对手选择的平均结果。直观地说，这意味着学习者并不与事后关于实际结果的最优动作竞争。相反，学习者与事后关于与实际结果序列不可区分的结果序列的最优动作竞争。Rustichini 未证明极限收敛的速率。这些近来已被改进，并在参考书目评注中给出若干引用。])
+#noteitem("13", [线性遗憾在绝望的游戏中不可避免，但这并不意味着这里无事可做。Rustichini [1999] 考虑了一种捕捉这种严苛设定下策略表现的遗憾版本。给定 $p in P_(d-1)$，定义集合 $I(p) subset.eq P_(d-1)$：$I(p)=\{ q in P_(d-1) : sum_(i=1)^d (p_i-q_i) 1_(Phi_(a_i)=f)=0$，对任意 $a in [k]$ 和 $f in [m]$ 成立。这是被学习者通过任何动作与 $p$ 不可区分的结果分布的集合。然后定义 $f(p)=max_(q in I(p)) min_(a in [k]) sum_(i=1)^d q_i L_(a_i)$。Rustichini [1999] 证明存在这样的策略，使得 $lim_(n -> infinity) max_(i_(1:n)) E[ (1/n) sum_(t=1)^n L_(a_t) - f(overline(u)_n) ] = 0$，其中 $overline(u)_n = 1/n sum_(t=1)^n e_(i_t) in P_(d-1)$ 是对手选择的平均结果。直观地说，这意味着学习者并不与事后关于实际结果的最优动作竞争。相反，学习者与事后关于与实际结果序列不可区分的结果序列的最优动作竞争。Rustichini 未证明极限收敛的速率。这些近来已被改进，并在参考书目评注中给出若干引用。])
 
 #noteitem("14", [部分监控仍然相当不了解。除少数例外，我们不知道遗憾应如何依赖于 $d$、$k$、$m$ 或 $G$ 的结构。依赖这些量的下界也仍缺失，而第 37.4 节证明的下界无疑非常保守。我们希望本章能激发该领域更多活跃。注 13 中描述的设定甚至更开放，其中对 $n$ 的依赖关系仍未钉死。])
 
