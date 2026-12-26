@@ -1,5 +1,6 @@
 #import "_b1_cover.typ": b1-cover
 #import "figures.typ": figmap, figsize
+#import "figures_restore.typ": restoremap
 
 // ===== 全书统一版式（通过 #show: book 生效）=====
 #let book(body) = {
@@ -73,7 +74,7 @@
 
 // ===== 插图与图注 =====
 #let fig(id, caption, width: none) = {
-  let path = figmap.at(id)
+  let path = if id in restoremap { restoremap.at(id) } else { figmap.at(id) }
   let sz = figsize.at(id)
   let ar = sz.h / sz.w
   let w = if width != none {
